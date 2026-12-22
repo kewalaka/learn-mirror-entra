@@ -37,13 +37,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Use the `eeid-onboarding` skill to choose an authentication experience for your app, create an implementation plan or apply approved code changes, and get tenant configuration instructions. You make the authentication choices, approve application changes, and complete tenant setup manually.
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 ## Prerequisites
 
-- Completion of [Install the AI agent toolkit](how-to-install-ai-agent-toolkit).
+- Completion of [Install the AI agent toolkit](how-to-install-ai-agent-toolkit.md).
 - Your application's source code, available to your coding agent.
-- A Microsoft Entra external tenant and its tenant ID. If you need a tenant, [create an external tenant](how-to-create-external-tenant-portal).
+- A Microsoft Entra external tenant and its tenant ID. If you need a tenant, [create an external tenant](how-to-create-external-tenant-portal.md).
 - An account with permission to complete the tenant configuration steps for your selected authentication experience.
 - Your project's existing build and test tools, if you choose to implement code changes.
 

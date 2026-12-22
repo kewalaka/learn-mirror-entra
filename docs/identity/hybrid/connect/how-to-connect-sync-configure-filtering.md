@@ -60,13 +60,13 @@ Microsoft doesn't support modifying or operating Microsoft Entra Connect Sync ou
 
 In Microsoft Entra Connect Sync, you can enable filtering at any time. If you start with a default configuration of directory synchronization and then configure filtering, the objects that are filtered out are no longer synchronized to Microsoft Entra ID. Because of this change, any objects in Microsoft Entra ID that were previously synchronized but were then filtered are deleted in Microsoft Entra ID.
 
-Before you start making changes to filtering, make sure that you disable the built-in scheduler or [switch the server to staging mode](/en-us/entra/identity/hybrid/connect/how-to-connect-sync-staging-server#change-currently-active-sync-server-to-staging-mode), so you don't accidentally export changes that you haven't yet verified to be correct.
+Before you start making changes to filtering, make sure that you disable the built-in scheduler or [switch the server to staging mode](how-to-connect-sync-staging-server.md#change-currently-active-sync-server-to-staging-mode), so you don't accidentally export changes that you haven't yet verified to be correct.
 
 Because filtering can remove many objects at the same time, you want to make sure that your new filters are correct before you start exporting any changes to Microsoft Entra ID. After you've completed the configuration steps, we strongly recommend that you follow the verification steps before you export and make changes to Microsoft Entra ID.
 
-To protect you from deleting many objects by accident, the feature "[prevent accidental deletes](how-to-connect-sync-feature-prevent-accidental-deletes)" is on by default. If you delete many objects due to filtering (500 by default), you need to follow the steps in this article to allow the deletes to go through to Microsoft Entra ID.
+To protect you from deleting many objects by accident, the feature "[prevent accidental deletes](how-to-connect-sync-feature-prevent-accidental-deletes.md)" is on by default. If you delete many objects due to filtering (500 by default), you need to follow the steps in this article to allow the deletes to go through to Microsoft Entra ID.
 
-If you use a build before November 2015 ([1.0.9125](reference-connect-version-history)), make a change to a filter configuration, and use password hash synchronization, then you need to trigger a full sync of all passwords after you've completed the configuration. For steps on how to trigger a password full sync, see [Trigger a full sync of all passwords](tshoot-connect-password-hash-synchronization#trigger-a-full-sync-of-all-passwords). If you're on build 1.0.9125 or later, then the regular **full synchronization** action also calculates whether passwords should be synchronized and if this extra step is no longer required.
+If you use a build before November 2015 ([1.0.9125](reference-connect-version-history.md)), make a change to a filter configuration, and use password hash synchronization, then you need to trigger a full sync of all passwords after you've completed the configuration. For steps on how to trigger a password full sync, see [Trigger a full sync of all passwords](tshoot-connect-password-hash-synchronization.md#trigger-a-full-sync-of-all-passwords). If you're on build 1.0.9125 or later, then the regular **full synchronization** action also calculates whether passwords should be synchronized and if this extra step is no longer required.
 
 If **user** objects were inadvertently deleted in Microsoft Entra ID because of a filtering error, you can recreate the user objects in Microsoft Entra ID by removing your filtering configurations. Then you can synchronize your directories again. This action restores the users from the recycle bin in Microsoft Entra ID. However, you can't undelete other object types. For example, if you accidentally delete a security group and it was used to ACL a resource, the group and its ACLs can't be recovered.
 
@@ -109,11 +109,11 @@ You can use multiple filtering options at the same time. For example, you can us
 
 This section provides you with the steps to configure your domain filter. If you added or removed domains in your forest after you installed Microsoft Entra Connect, you also have to update the filtering configuration.
 
-To change domain-based filtering, run the installation wizard: [domain and OU filtering](how-to-connect-install-custom#domain-and-ou-filtering). The installation wizard automates all the tasks that are documented in this topic.
+To change domain-based filtering, run the installation wizard: [domain and OU filtering](how-to-connect-install-custom.md#domain-and-ou-filtering). The installation wizard automates all the tasks that are documented in this topic.
 
 ## Organizational unit–based filtering
 
-To change OU-based filtering, run the installation wizard: [domain and OU filtering](how-to-connect-install-custom#domain-and-ou-filtering). The installation wizard automates all the tasks that are documented in this topic.
+To change OU-based filtering, run the installation wizard: [domain and OU filtering](how-to-connect-install-custom.md#domain-and-ou-filtering). The installation wizard automates all the tasks that are documented in this topic.
 
 Important
 
@@ -121,13 +121,13 @@ If you explicitly select an OU for synchronization, Microsoft Entra Connect will
 
 ## Attribute-based filtering
 
-Make sure that you're using the November 2015 ([1.0.9125](reference-connect-version-history)) or later build for these steps to work.
+Make sure that you're using the November 2015 ([1.0.9125](reference-connect-version-history.md)) or later build for these steps to work.
 
 Important
 
 Microsoft recommends to not modify the default rules created by **Microsoft Entra Connect**. If you want to modify the rule, then clone it, and disable the original rule. Make any changes to the cloned rule. Please note that by doing so (disabling original rule) you will miss any bug fixes or features enabled through that rule.
 
-Attribute-based filtering is the most flexible way to filter objects. You can use the power of [declarative provisioning](concept-azure-ad-connect-sync-declarative-provisioning) to control almost every aspect of when an object is synchronized to Microsoft Entra ID.
+Attribute-based filtering is the most flexible way to filter objects. You can use the power of [declarative provisioning](concept-azure-ad-connect-sync-declarative-provisioning.md) to control almost every aspect of when an object is synchronized to Microsoft Entra ID.
 
 You can apply inbound filtering from Active Directory to the metaverse, and outbound filtering from the metaverse to Microsoft Entra ID. We recommend that you apply inbound filtering because that is the easiest to maintain. You should only use outbound filtering if it's required to join objects from more than one forest before the evaluation can take place.
 
@@ -139,7 +139,7 @@ Note that Microsoft Entra Connect is designed to clean up the objects it was res
 
 In inbound filtering, you use the power of **scope** to determine which objects to synchronize or not synchronize. This is where you make adjustments to fit your own organization's requirements. The scope module has a **group** and a **clause** to determine when a sync rule is in scope. A group contains one or many clauses. There is a logical "AND" between multiple clauses, and a logical "OR" between multiple groups.
 
-Let us look at an example: ![A screenshot showing an example of adding scoping filters.](media/how-to-connect-sync-configure-filtering/scope.png) This should be read as **(department = IT) OR (department = Sales AND c = US)**.
+Let us look at an example: ![A screenshot showing an example of adding scoping filters.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-configure-filtering/scope.png) This should be read as **(department = IT) OR (department = Sales AND c = US)**.
 
 In the following samples and steps, you use the user object as an example, but you can use this for all object types.
 
@@ -152,10 +152,10 @@ In the following example, you filter out (not synchronize) all users where **ext
 1. Sign in to the server that is running Microsoft Entra Connect Sync by using an account that is a member of the **ADSyncAdmins** security group.
 2. Start **Synchronization Rules Editor** from the **Start** menu.
 3. Make sure **Inbound** is selected, and click **Add New Rule**.
-4. Give the rule a descriptive name, such as "*In from AD – User DoNotSyncFilter*". Select the correct forest, select **User** as the **CS object type**, and select **Person** as the **MV object type**. In **Link Type**, select **Join**. In **Precedence**, type a value that isn't currently used by another synchronization rule (for example 50), and then click **Next**. ![Inbound 1 description](media/how-to-connect-sync-configure-filtering/inbound1.png)
-5. In **Scoping filter**, click **Add Group**, and click **Add Clause**. In **Attribute**, select **ExtensionAttribute15**. Make sure that **Operator** is set to **EQUAL**, and type the value **NoSync** in the **Value** box. Click **Next**. ![Inbound 2 scope](media/how-to-connect-sync-configure-filtering/inbound2.png)
+4. Give the rule a descriptive name, such as "*In from AD – User DoNotSyncFilter*". Select the correct forest, select **User** as the **CS object type**, and select **Person** as the **MV object type**. In **Link Type**, select **Join**. In **Precedence**, type a value that isn't currently used by another synchronization rule (for example 50), and then click **Next**. ![Inbound 1 description](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-configure-filtering/inbound1.png)
+5. In **Scoping filter**, click **Add Group**, and click **Add Clause**. In **Attribute**, select **ExtensionAttribute15**. Make sure that **Operator** is set to **EQUAL**, and type the value **NoSync** in the **Value** box. Click **Next**. ![Inbound 2 scope](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-configure-filtering/inbound2.png)
 6. Leave the **Join** rules empty, and then click **Next**.
-7. Click **Add Transformation**, select the **FlowType** as **Constant**, and select **cloudFiltered** as the **Target Attribute**. In the **Source** text box, type **True**. Click **Add** to save the rule. ![Inbound 3 transformation](media/how-to-connect-sync-configure-filtering/inbound3.png)
+7. Click **Add Transformation**, select the **FlowType** as **Constant**, and select **cloudFiltered** as the **Target Attribute**. In the **Source** text box, type **True**. Click **Add** to save the rule. ![Inbound 3 transformation](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-configure-filtering/inbound3.png)
 8. To complete the configuration, you need to run a **Full sync**. Continue reading the section Apply and verify changes.
 
 #### Positive filtering: "only sync these"
@@ -169,14 +169,14 @@ In the following example, you only synchronize user objects where the department
 1. Sign in to the server that is running Microsoft Entra Connect Sync by using an account that is a member of the **ADSyncAdmins** security group.
 2. Start **Synchronization Rules Editor** from the **Start** menu.
 3. Make sure **Inbound** is selected, and click **Add New Rule**.
-4. Give the rule a descriptive name, such as "*In from AD – User Sales sync*". Select the correct forest, select **User** as the **CS object type**, and select **Person** as the **MV object type**. In **Link Type**, select **Join**. In **Precedence**, type a value that isn't currently used by another synchronization rule (for example 51), and then click **Next**. ![Inbound 4 description](media/how-to-connect-sync-configure-filtering/inbound4.png)
-5. In **Scoping filter**, click **Add Group**, and click **Add Clause**. In **Attribute**, select **department**. Make sure that Operator is set to **EQUAL**, and type the value **Sales** in the **Value** box. Click **Next**. ![Inbound 5 scope](media/how-to-connect-sync-configure-filtering/inbound5.png)
+4. Give the rule a descriptive name, such as "*In from AD – User Sales sync*". Select the correct forest, select **User** as the **CS object type**, and select **Person** as the **MV object type**. In **Link Type**, select **Join**. In **Precedence**, type a value that isn't currently used by another synchronization rule (for example 51), and then click **Next**. ![Inbound 4 description](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-configure-filtering/inbound4.png)
+5. In **Scoping filter**, click **Add Group**, and click **Add Clause**. In **Attribute**, select **department**. Make sure that Operator is set to **EQUAL**, and type the value **Sales** in the **Value** box. Click **Next**. ![Inbound 5 scope](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-configure-filtering/inbound5.png)
 6. Leave the **Join** rules empty, and then click **Next**.
-7. Click **Add Transformation**, select **Constant** as the **FlowType**, and select the **cloudFiltered** as the **Target Attribute**. In the **Source** box, type **False**. Click **Add** to save the rule. ![Inbound 6 transformation](media/how-to-connect-sync-configure-filtering/inbound6.png) This is a special case where you explicitly set cloudFiltered to **False**.
-8. We now have to create the catch-all sync rule. Give the rule a descriptive name, such as "*In from AD – User Catch-all filter*". Select the correct forest, select **User** as the **CS object type**, and select **Person** as the **MV object type**. In **Link Type**, select **Join**. In **Precedence**, type a value that isn't currently used by another Synchronization Rule (for example 99). You've selected a precedence value that is higher (lower precedence) than the previous sync rule. But you've also left some room so that you can add more filtering sync rules later when you want to start synchronizing additional departments. Click **Next**. ![Inbound 7 description](media/how-to-connect-sync-configure-filtering/inbound7.png)
+7. Click **Add Transformation**, select **Constant** as the **FlowType**, and select the **cloudFiltered** as the **Target Attribute**. In the **Source** box, type **False**. Click **Add** to save the rule. ![Inbound 6 transformation](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-configure-filtering/inbound6.png) This is a special case where you explicitly set cloudFiltered to **False**.
+8. We now have to create the catch-all sync rule. Give the rule a descriptive name, such as "*In from AD – User Catch-all filter*". Select the correct forest, select **User** as the **CS object type**, and select **Person** as the **MV object type**. In **Link Type**, select **Join**. In **Precedence**, type a value that isn't currently used by another Synchronization Rule (for example 99). You've selected a precedence value that is higher (lower precedence) than the previous sync rule. But you've also left some room so that you can add more filtering sync rules later when you want to start synchronizing additional departments. Click **Next**. ![Inbound 7 description](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-configure-filtering/inbound7.png)
 9. Leave **Scoping filter** empty, and click **Next**. An empty filter indicates that the rule is to be applied to all objects.
 10. Leave the **Join** rules empty, and then click **Next**.
-11. Click **Add Transformation**, select **Constant** as the **FlowType**, and select **cloudFiltered** as the **Target Attribute**. In the **Source** box, type **True**. Click **Add** to save the rule. ![Inbound 3 transformation](media/how-to-connect-sync-configure-filtering/inbound3.png)
+11. Click **Add Transformation**, select **Constant** as the **FlowType**, and select **cloudFiltered** as the **Target Attribute**. In the **Source** box, type **True**. Click **Add** to save the rule. ![Inbound 3 transformation](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-configure-filtering/inbound3.png)
 12. To complete the configuration, you need to run a **Full sync**. Continue reading the section Apply and verify changes.
 
 If you need to, you can create more rules of the first type where you include more objects in the synchronization.
@@ -205,12 +205,12 @@ If you changed the configuration by using **domain** or **organizational-unit** 
 
 If you changed the configuration by using **attribute** filtering, then you need to do a **Full Synchronization**.
 
-As a best practice, make sure your server is in [Staging mode](/en-us/entra/identity/hybrid/connect/how-to-connect-sync-staging-server#change-currently-active-sync-server-to-staging-mode)and start an **Initial** sync cycle which will run a full import and full synchronization on all connectors using the PowerShell command `Start-ADSyncSyncCycle -PolicyType Initial`.
+As a best practice, make sure your server is in [Staging mode](how-to-connect-sync-staging-server.md#change-currently-active-sync-server-to-staging-mode)and start an **Initial** sync cycle which will run a full import and full synchronization on all connectors using the PowerShell command `Start-ADSyncSyncCycle -PolicyType Initial`.
 
 To manually start a run profile, do the following steps:
 
 1. Start **Synchronization Service** from the **Start** menu.
-2. Select **Connectors**. In the **Connectors** list, select the Connector where you made a configuration change earlier. In **Actions**, select **Run**. ![Connector run](media/how-to-connect-sync-configure-filtering/connectorrun.png)
+2. Select **Connectors**. In the **Connectors** list, select the Connector where you made a configuration change earlier. In **Actions**, select **Run**. ![Connector run](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-configure-filtering/connectorrun.png)
 3. In **Run profiles**, select the operation that was mentioned in the previous section. If you need to run two actions, run the second after the first one has finished. (The **State** column is **Idle** for the selected connector.)
 
 After the synchronization, all changes are staged to be exported. Before you actually make the changes in Microsoft Entra ID, you want to verify that all these changes are correct.
@@ -225,13 +225,13 @@ When you're satisfied, export the changes to Microsoft Entra ID.
 
 1. Select **Connectors**. In the **Connectors** list, select the Microsoft Entra Connector. In **Actions**, select **Run**.
 2. In **Run profiles**, select **Export**.
-3. If your configuration changes delete many objects, then you see an error in the export when the number is more than the configured threshold (by default 500). If you see this error, then you need to temporarily disable the "[prevent accidental deletes](how-to-connect-sync-feature-prevent-accidental-deletes)" feature.
+3. If your configuration changes delete many objects, then you see an error in the export when the number is more than the configured threshold (by default 500). If you see this error, then you need to temporarily disable the "[prevent accidental deletes](how-to-connect-sync-feature-prevent-accidental-deletes.md)" feature.
 
 Now it's time to re-enable the sync scheduler.
 
 ## Group-based filtering
 
-You can configure group-based filtering the first time that you install Microsoft Entra Connect by using [custom installation](how-to-connect-install-custom#sync-filtering-based-on-groups). It's intended for a pilot deployment where you want only a small set of objects to be synchronized. When you disable group-based filtering, it can't be enabled again. It's *not supported* to use group-based filtering in a custom configuration. It's only supported to configure this feature by using the installation wizard. When you've completed your pilot, then use one of the other filtering options in this topic. When using OU-based filtering in conjunction with group-based filtering, the OU(s) where the group and its members are located must be included.
+You can configure group-based filtering the first time that you install Microsoft Entra Connect by using [custom installation](how-to-connect-install-custom.md#sync-filtering-based-on-groups). It's intended for a pilot deployment where you want only a small set of objects to be synchronized. When you disable group-based filtering, it can't be enabled again. It's *not supported* to use group-based filtering in a custom configuration. It's only supported to configure this feature by using the installation wizard. When you've completed your pilot, then use one of the other filtering options in this topic. When using OU-based filtering in conjunction with group-based filtering, the OU(s) where the group and its members are located must be included.
 
 When synchronizing multiple AD forests, you can configure group-based filtering by specifying a different group for each AD connector. If you wish to synchronize a user in one AD forest and the same user has one or more corresponding objects in other AD forests, you must ensure that the user object and all its corresponding objects are within group-based filtering scope. For examples:
 

@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Staged rollout (SRO) is intended as a temporary testing mechanism for organizations with federated domains and allows to test cloud authentication with a group of users before [transitioning the entire domain from federated to managed](migrate-from-federation-to-cloud-authentication#convert-domains-from-federated-to-managed). These features include Microsoft Entra multifactor authentication, Conditional Access, Identity Protection for leaked credentials, Identity Governance, and more. This approach allows you to validate functionality and user experience before fully transitioning your domains from federated to managed.
+Staged rollout (SRO) is intended as a temporary testing mechanism for organizations with federated domains and allows to test cloud authentication with a group of users before [transitioning the entire domain from federated to managed](migrate-from-federation-to-cloud-authentication.md#convert-domains-from-federated-to-managed). These features include Microsoft Entra multifactor authentication, Conditional Access, Identity Protection for leaked credentials, Identity Governance, and more. This approach allows you to validate functionality and user experience before fully transitioning your domains from federated to managed.
 
 Before you begin the Staged Rollout, you should consider the implications if one or more of the following conditions is true:
 
@@ -46,13 +46,13 @@ Before you begin the Staged Rollout, you should consider the implications if one
 - Your current server offers certain federation-only features.
 - You're moving from a third-party federation solution to managed services.
 
-Before you try this feature, we suggest that you review our guide on choosing the right authentication method. For more information, see the "Comparing methods" table in [Choose the right authentication method for your Microsoft Entra hybrid identity solution](choose-ad-authn#comparing-methods).
+Before you try this feature, we suggest that you review our guide on choosing the right authentication method. For more information, see the "Comparing methods" table in [Choose the right authentication method for your Microsoft Entra hybrid identity solution](choose-ad-authn.md#comparing-methods).
 
 For an overview of the feature, view this "What is Staged Rollout?" video:
 
 Note
 
-Staged rollout is **not** designed to be a permanent configuration. Organizations should maintain a federated identity provider (IdP) as a fallback during staged rollout testing. Continuing to use staged rollout after migrating to managed authentication without a federated IdP in place can lead to unexpected authentication failures and degraded user experiences. To ensure a smooth transition, we recommend completing the [domain cut over to managed authentication](migrate-from-federation-to-cloud-authentication#convert-domains-from-federated-to-managed) once testing is successful.
+Staged rollout is **not** designed to be a permanent configuration. Organizations should maintain a federated identity provider (IdP) as a fallback during staged rollout testing. Continuing to use staged rollout after migrating to managed authentication without a federated IdP in place can lead to unexpected authentication failures and degraded user experiences. To ensure a smooth transition, we recommend completing the [domain cut over to managed authentication](migrate-from-federation-to-cloud-authentication.md#convert-domains-from-federated-to-managed) once testing is successful.
 
 ## Best Practices for Using Staged Rollout
 
@@ -64,17 +64,17 @@ Staged rollout is **not** designed to be a permanent configuration. Organization
 
 ## Prerequisites
 
-- You have a Microsoft Entra tenant with [federated domains](whatis-fed).
+- You have a Microsoft Entra tenant with [federated domains](whatis-fed.md).
 - You have decided to move one of the following options:
 
-    - **Password hash synchronization (sync)**. For more information, see [What is password hash sync](whatis-phs)
-    - **Pass-through authentication**. For more information, see [What is pass-through authentication](how-to-connect-pta)
-    - **Microsoft Entra Certificate-based authentication (CBA) settings**. For more information, see [Overview of Microsoft Entra certificate-based authentication](../../authentication/concept-certificate-based-authentication)
+    - **Password hash synchronization (sync)**. For more information, see [What is password hash sync](whatis-phs.md)
+    - **Pass-through authentication**. For more information, see [What is pass-through authentication](how-to-connect-pta.md)
+    - **Microsoft Entra Certificate-based authentication (CBA) settings**. For more information, see [Overview of Microsoft Entra certificate-based authentication](../../authentication/concept-certificate-based-authentication.md)
 
-    For both options, we recommend enabling single sign-on (SSO) to achieve a silent sign-in experience. For Windows 7 or 8.1 domain-joined devices, we recommend using seamless SSO. For more information, see [What is seamless SSO](how-to-connect-sso). For Windows 10, Windows Server 2016 and later versions, use SSO through [Primary Refresh Token (PRT)](../../devices/concept-primary-refresh-token). For [Microsoft Entra joined devices](../../devices/concept-directory-join), [Microsoft Entra hybrid joined devices](../../devices/concept-hybrid-join) or [personal registered devices](../../devices/concept-device-registration) use Add Work or School Account.
+    For both options, we recommend enabling single sign-on (SSO) to achieve a silent sign-in experience. For Windows 7 or 8.1 domain-joined devices, we recommend using seamless SSO. For more information, see [What is seamless SSO](how-to-connect-sso.md). For Windows 10, Windows Server 2016 and later versions, use SSO through [Primary Refresh Token (PRT)](../../devices/concept-primary-refresh-token.md). For [Microsoft Entra joined devices](../../devices/concept-directory-join.md), [Microsoft Entra hybrid joined devices](../../devices/concept-hybrid-join.md) or [personal registered devices](../../devices/concept-device-registration.md) use Add Work or School Account.
 - You need to configure all the appropriate tenant-branding and Conditional Access policies you need for users who are being migrated to cloud authentication.
-- If you moved from federated to cloud authentication, you must verify that the DirSync setting `synchronizeUpnForManagedUsersEnabled` is set to `true`, otherwise Microsoft Entra ID doesn't allow sync updates to the UPN or alternate login ID for licensed user accounts that use managed authentication. For more information, see [Microsoft Entra Connect Sync service features](how-to-connect-syncservice-features).
-- If you plan to use Microsoft Entra multifactor authentication, we recommend enabling [combined registration](../../authentication/concept-registration-mfa-sspr-combined). This allows users to register their authentication methods once for both self-service password reset (SSPR) and multifactor authentication. Note- when using SSPR to reset password or change password using MyProfile page while in Staged Rollout, Microsoft Entra Connect needs to sync the new password hash that can take up to 2 minutes after reset.
+- If you moved from federated to cloud authentication, you must verify that the DirSync setting `synchronizeUpnForManagedUsersEnabled` is set to `true`, otherwise Microsoft Entra ID doesn't allow sync updates to the UPN or alternate login ID for licensed user accounts that use managed authentication. For more information, see [Microsoft Entra Connect Sync service features](how-to-connect-syncservice-features.md).
+- If you plan to use Microsoft Entra multifactor authentication, we recommend enabling [combined registration](../../authentication/concept-registration-mfa-sspr-combined.md). This allows users to register their authentication methods once for both self-service password reset (SSPR) and multifactor authentication. Note- when using SSPR to reset password or change password using MyProfile page while in Staged Rollout, Microsoft Entra Connect needs to sync the new password hash that can take up to 2 minutes after reset.
 - To use the Staged Rollout feature, you need to be a Hybrid Identity Administrator on your tenant.
 - To enable *seamless SSO* on a specific Active Directory forest, you need to be a domain administrator.
 - If you're deploying Hybrid Microsoft Entra ID or Microsoft Entra join, you must upgrade to Windows 10 1903 update.
@@ -88,7 +88,7 @@ The following scenarios are supported for Staged Rollout. The feature works only
 - There's no limit on the number of users in a group. However, you can use a maximum of 10 groups per feature, 10 groups each for password hash sync, pass-through authentication, and seamless SSO.
 - Windows 10 Hybrid Join or Microsoft Entra join primary refresh token acquisition without line-of-sight to the federation server for Windows 10 version 1903 and newer, when user's UPN is routable and domain suffix is verified in Microsoft Entra ID.
 - Autopilot enrollment is supported in Staged Rollout with Windows 10 version 1909 or later.
-- Self-service password reset (SSPR) with password writeback to an on-premises domain for users in password hash synchronization (PHS) staged rollout. To use this scenario, [enable password writeback with Microsoft Entra Cloud Sync](../../authentication/tutorial-enable-cloud-sync-sspr-writeback).
+- Self-service password reset (SSPR) with password writeback to an on-premises domain for users in password hash synchronization (PHS) staged rollout. To use this scenario, [enable password writeback with Microsoft Entra Cloud Sync](../../authentication/tutorial-enable-cloud-sync-sspr-writeback.md).
 
 ## Unsupported scenarios
 
@@ -104,30 +104,30 @@ The following scenarios aren't supported for Staged Rollout:
     - Dynamic groups aren't supported for Staged Rollout.
     - Contact objects inside the group block the group from being added.
 - When you first add a security group for Staged Rollout, you're limited to 200 users to avoid a UX time-out. After you've added the group, you can add more users directly to it, as required.
-- While users are in Staged Rollout with Password Hash Synchronization (PHS), by default no password expiration is applied. Password expiration can be applied by enabling "CloudPasswordPolicyForPasswordSyncedUsersEnabled". When "CloudPasswordPolicyForPasswordSyncedUsersEnabled" is enabled, password expiration policy is set to 90 days from the time password was set on-prem with no option to customize it. Programmatically updating PasswordPolicies attribute isn't supported while users are in Staged Rollout. To learn how to set 'CloudPasswordPolicyForPasswordSyncedUsersEnabled' see [Password expiration policy](how-to-connect-password-hash-synchronization#cloudpasswordpolicyforpasswordsyncedusersenabled).
+- While users are in Staged Rollout with Password Hash Synchronization (PHS), by default no password expiration is applied. Password expiration can be applied by enabling "CloudPasswordPolicyForPasswordSyncedUsersEnabled". When "CloudPasswordPolicyForPasswordSyncedUsersEnabled" is enabled, password expiration policy is set to 90 days from the time password was set on-prem with no option to customize it. Programmatically updating PasswordPolicies attribute isn't supported while users are in Staged Rollout. To learn how to set 'CloudPasswordPolicyForPasswordSyncedUsersEnabled' see [Password expiration policy](how-to-connect-password-hash-synchronization.md#cloudpasswordpolicyforpasswordsyncedusersenabled).
 - Windows 10 Hybrid Join or Microsoft Entra join primary refresh token acquisition for Windows 10 version older than 1903. This scenario falls back to the WS-Trust endpoint of the federation server, even if the user signing in is in scope of Staged Rollout.
 - Windows 10 Hybrid Join or Microsoft Entra join primary refresh token acquisition for all versions, when user's on-premises UPN isn't routable. This scenario falls back to the WS-Trust endpoint while in Staged Rollout mode, but stops working when staged migration is complete and user sign-on is no longer relying on federation server.
-- If you have a nonpersistent VDI setup with Windows 10, version 1903 or later, you must remain on a federated domain. Moving to a managed domain isn't supported on nonpersistent VDI. For more information, see [Device identity and desktop virtualization](../../devices/howto-device-identity-virtual-desktop-infrastructure).
+- If you have a nonpersistent VDI setup with Windows 10, version 1903 or later, you must remain on a federated domain. Moving to a managed domain isn't supported on nonpersistent VDI. For more information, see [Device identity and desktop virtualization](../../devices/howto-device-identity-virtual-desktop-infrastructure.md).
 - If you have a Windows Hello for Business hybrid certificate trust with certs that are issued via your federation server acting as Registration Authority or smartcard users, the scenario isn't supported on a Staged Rollout.
 
     Note
 
-    You still need to make the final cut over from federated to cloud authentication by using Microsoft Entra Connect or PowerShell. Staged Rollout doesn't switch domains from federated to managed. For more information about domain cut over see [convert domain from federated to managed](migrate-from-federation-to-cloud-authentication#convert-domains-from-federated-to-managed).
+    You still need to make the final cut over from federated to cloud authentication by using Microsoft Entra Connect or PowerShell. Staged Rollout doesn't switch domains from federated to managed. For more information about domain cut over see [convert domain from federated to managed](migrate-from-federation-to-cloud-authentication.md#convert-domains-from-federated-to-managed).
 
 ## Get started with Staged Rollout
 
 To test the *password hash sync* sign-in by using Staged Rollout, follow the prework instructions in the next section.
 
-For information about which PowerShell cmdlets to use, see [Microsoft Entra ID 2.0 preview](/en-us/powershell/module/azuread/?view=azureadps-2.0-preview&amp;preserve-view=true#staged_rollout).
+For information about which PowerShell cmdlets to use, see [Microsoft Entra ID 2.0 preview](https://learn.microsoft.com/en-us/powershell/module/azuread/?view=azureadps-2.0-preview&preserve-view=true#staged_rollout).
 
 ## Prework for password hash sync
 
-1. Enable *password hash sync* from the [Optional features](how-to-connect-install-custom#optional-features) page in Microsoft Entra Connect. 
+1. Enable *password hash sync* from the [Optional features](how-to-connect-install-custom.md#optional-features) page in Microsoft Entra Connect. 
 
-    ![Screenshot of the &quot;Optional features&quot; page in Microsoft Entra Connect](media/how-to-connect-staged-rollout/staged-1.png)
-2. Ensure that a full *password hash sync* cycle has run so that all the users' password hashes have been synchronized to Microsoft Entra ID. To check the status of *password hash sync*, you can use the PowerShell diagnostics in [Troubleshoot password hash sync with Microsoft Entra Connect Sync](tshoot-connect-password-hash-synchronization).
+    ![Screenshot of the &quot;Optional features&quot; page in Microsoft Entra Connect](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-staged-rollout/staged-1.png)
+2. Ensure that a full *password hash sync* cycle has run so that all the users' password hashes have been synchronized to Microsoft Entra ID. To check the status of *password hash sync*, you can use the PowerShell diagnostics in [Troubleshoot password hash sync with Microsoft Entra Connect Sync](tshoot-connect-password-hash-synchronization.md).
 
-    ![Screenshot of the Microsoft Entra Connect Troubleshooting log](media/how-to-connect-staged-rollout/staged-2.png)
+    ![Screenshot of the Microsoft Entra Connect Troubleshooting log](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-staged-rollout/staged-2.png)
 
 If you want to test *pass-through authentication* sign-in by using Staged Rollout, enable it by following the prework instructions in the next section.
 
@@ -135,10 +135,10 @@ If you want to test *pass-through authentication* sign-in by using Staged Rollou
 
 1. Identify a server that's running Windows Server 2012 R2 or later where you want the *pass-through authentication* agent to run.
 
-    **Don't** choose the Microsoft Entra Connect server. Ensure that the server is domain-joined, can authenticate selected users with Active Directory, and can communicate with Microsoft Entra ID on outbound ports and URLs. For more information, see the "Step 1: Check the prerequisites" section of [Quickstart: Microsoft Entra seamless single sign-on](how-to-connect-sso-quick-start).
+    **Don't** choose the Microsoft Entra Connect server. Ensure that the server is domain-joined, can authenticate selected users with Active Directory, and can communicate with Microsoft Entra ID on outbound ports and URLs. For more information, see the "Step 1: Check the prerequisites" section of [Quickstart: Microsoft Entra seamless single sign-on](how-to-connect-sso-quick-start.md).
 2. [Download the Microsoft Entra Connect authentication agent](https://aka.ms/getauthagent), and install it on the server.
-3. To enable [high availability](how-to-connect-sso-quick-start), install extra authentication agents on other servers.
-4. Make sure that you've configured your [Smart Lockout settings](../../authentication/howto-password-smart-lockout) appropriately. Doing so helps ensure that your users' on-premises Active Directory accounts don't get locked out by bad actors.
+3. To enable [high availability](how-to-connect-sso-quick-start.md), install extra authentication agents on other servers.
+4. Make sure that you've configured your [Smart Lockout settings](../../authentication/howto-password-smart-lockout.md) appropriately. Doing so helps ensure that your users' on-premises Active Directory accounts don't get locked out by bad actors.
 
 We recommend enabling *seamless SSO* irrespective of the sign-in method (*password hash sync* or *pass-through authentication*) you select for Staged Rollout. To enable *seamless SSO*, follow the prework instructions in the next section.
 
@@ -163,10 +163,10 @@ Enable *seamless SSO* by doing the following tasks:
 5. Run PowerShell as an administrator. In PowerShell, call `New-AzureADSSOAuthenticationContext`. This command opens a pane where you can enter your tenant's Hybrid Identity Administrator credentials.
 6. Call `Get-AzureADSSOStatus | ConvertFrom-Json`. This command displays a list of Active Directory forests (see the "Domains" list) on which this feature has been enabled. By default, it's set to false at the tenant level.
 
-    ![Example of the PowerShell output](media/how-to-connect-staged-rollout/staged-3.png)
+    ![Example of the PowerShell output](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-staged-rollout/staged-3.png)
 7. Call `$creds = Get-Credential`. At the prompt, enter the domain administrator credentials for the intended Active Directory forest.
 8. Call `Enable-AzureADSSOForest -OnPremCredentials $creds`. This command creates the AZUREADSSOACC computer account from the on-premises domain controller for the Active Directory forest that's required for *seamless SSO*.
-9. *Seamless SSO* requires URLs to be in the intranet zone. To deploy those URLs by using group policies, see [Quickstart: Microsoft Entra seamless single sign-on](how-to-connect-sso-quick-start#step-3-roll-out-the-feature).
+9. *Seamless SSO* requires URLs to be in the intranet zone. To deploy those URLs by using group policies, see [Quickstart: Microsoft Entra seamless single sign-on](how-to-connect-sso-quick-start.md#step-3-roll-out-the-feature).
 10. For a complete walkthrough, you can also download our [deployment plans](https://aka.ms/SeamlessSSODPDownload) for *seamless SSO*.
 
 ## Enable Staged Rollout
@@ -185,10 +185,10 @@ You can roll out these options:
 
 To configure Staged Rollout, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Connect sync**.
 3. On the *Microsoft Entra Connect* page, under the *Staged rollout of cloud authentication*, select the **Enable staged rollout for managed user sign-in** link.
-4. On the *Enable staged rollout feature* page, select the options you want to enable: [Password Hash Sync](whatis-phs), [Pass-through authentication](how-to-connect-pta), [Seamless single sign-on](how-to-connect-sso), or [Certificate-based Authentication](../../authentication/certificate-based-authentication-federation-get-started). For example, if you want to enable **Password Hash Sync** and **Seamless single sign-on**, slide both controls to **On**.
+4. On the *Enable staged rollout feature* page, select the options you want to enable: [Password Hash Sync](whatis-phs.md), [Pass-through authentication](how-to-connect-pta.md), [Seamless single sign-on](how-to-connect-sso.md), or [Certificate-based Authentication](../../authentication/certificate-based-authentication-federation-get-started.md). For example, if you want to enable **Password Hash Sync** and **Seamless single sign-on**, slide both controls to **On**.
 5. Add groups to the features you selected. For example, *pass-through authentication* and *seamless SSO*. To avoid a time-out, ensure that the security groups contain no more than 200 members initially.
 
     Note
@@ -201,7 +201,7 @@ To configure Staged Rollout, follow these steps:
 
 1. **User added to Staged Rollout.** When a user is added to a Staged Rollout group, or when a group they belong to is enabled for Staged Rollout, the authentication experience doesn't switch from federated to managed immediately. The user must complete one additional interactive sign-in using their existing federated authentication method. After this sign-in, Microsoft Entra updates the user's state and applies managed authentication for subsequent sign-ins.
 2. **User removed from Staged Rollout.** When a user is removed from a Staged Rollout group, or when their group is removed from Staged Rollout, the user continues to use managed authentication. The user must complete one additional interactive sign-in through Microsoft Entra. After this sign-in, Microsoft Entra switches the user back to federated authentication, and subsequent sign-ins redirect to the federated identity provider.
-3. **Microsoft Entra ID Protection remediation events.** Certain account recovery and [Microsoft Entra ID Protection remediation actions](../../../id-protection/howto-identity-protection-remediate-unblock#how-risk-remediation-works), including self-service password reset (SSPR), risk remediation, and risk dismissal, can reset the user's Staged Rollout state. As a result, the user might be redirected to the federated identity provider on their next sign-in. The user must complete one additional interactive sign-in using their existing federated authentication method. After this sign-in, Microsoft Entra reestablishes managed authentication for subsequent sign-ins.
+3. **Microsoft Entra ID Protection remediation events.** Certain account recovery and [Microsoft Entra ID Protection remediation actions](../../../id-protection/howto-identity-protection-remediate-unblock.md#how-risk-remediation-works), including self-service password reset (SSPR), risk remediation, and risk dismissal, can reset the user's Staged Rollout state. As a result, the user might be redirected to the federated identity provider on their next sign-in. The user must complete one additional interactive sign-in using their existing federated authentication method. After this sign-in, Microsoft Entra reestablishes managed authentication for subsequent sign-ins.
 
 ### Workaround to avoid one additional federated sign-in
 
@@ -242,23 +242,23 @@ We've enabled audit events for the various actions we perform for Staged Rollout
 
     An audit event is logged when *seamless SSO* is turned on by using Staged Rollout.
 
-    ![The &quot;Create rollout policy for feature&quot; pane - Activity tab](media/how-to-connect-staged-rollout/staged-7.png)
+    ![The &quot;Create rollout policy for feature&quot; pane - Activity tab](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-staged-rollout/staged-7.png)
 
-    ![The &quot;Create rollout policy for feature&quot; pane - Modified Properties tab](media/how-to-connect-staged-rollout/staged-8.png)
+    ![The &quot;Create rollout policy for feature&quot; pane - Modified Properties tab](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-staged-rollout/staged-8.png)
 - Audit event when a group is added to *password hash sync*, *pass-through authentication*, or *seamless SSO*.
 
     Note
 
     An audit event is logged when a group is added to *password hash sync* for Staged Rollout.
 
-    ![The &quot;Add a group to feature rollout&quot; pane - Activity tab](media/how-to-connect-staged-rollout/staged-9.png)
+    ![The &quot;Add a group to feature rollout&quot; pane - Activity tab](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-staged-rollout/staged-9.png)
 
-    ![The &quot;Add a group to feature rollout&quot; pane - Modified Properties tab](media/how-to-connect-staged-rollout/staged-10.png)
+    ![The &quot;Add a group to feature rollout&quot; pane - Modified Properties tab](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-staged-rollout/staged-10.png)
 - Audit event when a user who was added to the group is enabled for Staged Rollout.
 
-    ![The &quot;Add user to feature rollout&quot; pane - Activity tab](media/how-to-connect-staged-rollout/staged-11.png)
+    ![The &quot;Add user to feature rollout&quot; pane - Activity tab](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-staged-rollout/staged-11.png)
 
-    ![The &quot;Add user to feature rollout&quot; pane - Target(s) tab](media/how-to-connect-staged-rollout/staged-12.png)
+    ![The &quot;Add user to feature rollout&quot; pane - Target(s) tab](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-staged-rollout/staged-12.png)
 
 ## Validation
 
@@ -267,16 +267,16 @@ To test the sign-in with *password hash sync* or *pass-through authentication* (
 1. On the extranet, go to the [Apps page](https://myapps.microsoft.com) in a private browser session, and then enter the UserPrincipalName (UPN) of the user account that's selected for Staged Rollout.
 
     Users who have been targeted for Staged Rollout aren't redirected to your federated login page. Instead, they're asked to sign in on the Microsoft Entra tenant-branded sign-in page.
-2. Ensure that the sign-in successfully appears in the [Microsoft Entra sign-in activity report](../../monitoring-health/concept-sign-ins) by filtering with the UserPrincipalName.
+2. Ensure that the sign-in successfully appears in the [Microsoft Entra sign-in activity report](../../monitoring-health/concept-sign-ins.md) by filtering with the UserPrincipalName.
 
 To test sign-in with *seamless SSO*:
 
 1. On the intranet, go to the [Apps page](https://myapps.microsoft.com) using a browser session, and then enter the UserPrincipalName (UPN) of the user account that's selected for Staged Rollout.
 
     Users who have been targeted for Staged Rollout of *seamless SSO* are presented with a "Trying to sign you in ..." message before they're silently signed in.
-2. Ensure that the sign-in successfully appears in the [Microsoft Entra sign-in activity report](../../monitoring-health/concept-sign-ins) by filtering with the UserPrincipalName.
+2. Ensure that the sign-in successfully appears in the [Microsoft Entra sign-in activity report](../../monitoring-health/concept-sign-ins.md) by filtering with the UserPrincipalName.
 
-    To track user sign-ins that still occur on Active Directory Federation Services (AD FS) for selected Staged Rollout users, follow the instructions at [AD FS troubleshooting: Events and logging](/en-us/windows-server/identity/ad-fs/troubleshooting/ad-fs-tshoot-logging#types-of-events). Check vendor documentation about how to check this on third-party federation providers.
+    To track user sign-ins that still occur on Active Directory Federation Services (AD FS) for selected Staged Rollout users, follow the instructions at [AD FS troubleshooting: Events and logging](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/troubleshooting/ad-fs-tshoot-logging#types-of-events). Check vendor documentation about how to check this on third-party federation providers.
 
     Note
 
@@ -286,7 +286,7 @@ To test sign-in with *seamless SSO*:
 
 You can monitor the users and groups added or removed from Staged Rollout and users sign-ins while in Staged Rollout, using the new Hybrid Auth workbooks in the [Microsoft Entra admin center](https://entra.microsoft.com).
 
-![Hybrid Auth workbooks](media/how-to-connect-staged-rollout/staged-13.png)
+![Hybrid Auth workbooks](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-staged-rollout/staged-13.png)
 
 ## Remove a user from Staged Rollout
 
@@ -308,4 +308,4 @@ A: No, this feature is designed for testing cloud authentication. After successf
 
 **Q: Can I use PowerShell to perform Staged Rollout?**
 
-A: Yes. To learn how to use PowerShell to perform Staged Rollout, see [Microsoft Entra ID Preview](/en-us/powershell/module/azuread/?view=azureadps-2.0-preview&amp;preserve-view=true#staged_rollout).
+A: Yes. To learn how to use PowerShell to perform Staged Rollout, see [Microsoft Entra ID Preview](https://learn.microsoft.com/en-us/powershell/module/azuread/?view=azureadps-2.0-preview&preserve-view=true#staged_rollout).

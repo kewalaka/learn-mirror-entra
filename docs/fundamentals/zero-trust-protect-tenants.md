@@ -48,9 +48,9 @@ A threat actor or a well-intentioned but uninformed employee can create a new Mi
 
 Enable the **Restrict non-admin users from creating tenants** setting. For users that need the ability to create tenants, assign them the Tenant Creator role. You can also review tenant creation events in the Microsoft Entra audit logs.
 
-- [Restrict member users' default permissions](/en-us/entra/fundamentals/users-default-permissions#restrict-member-users-default-permissions)
-- [Assign the Tenant Creator role](/en-us/entra/identity/role-based-access-control/permissions-reference#tenant-creator)
-- [Review tenant creation events](/en-us/entra/identity/monitoring-health/reference-audit-activities#core-directory). Look for OperationName=="Create Company", Category == "DirectoryManagement".
+- [Restrict member users' default permissions](users-default-permissions.md#restrict-member-users-default-permissions)
+- [Assign the Tenant Creator role](../identity/role-based-access-control/permissions-reference.md#tenant-creator)
+- [Review tenant creation events](../identity/monitoring-health/reference-audit-activities.md#core-directory). Look for OperationName=="Create Company", Category == "DirectoryManagement".
 
 ### Protected actions are enabled for high-impact management tasks
 
@@ -60,7 +60,7 @@ Protected actions let administrators secure these tasks with extra security cont
 
 **Remediation action**
 
-- [Add, test, or remove protected actions in Microsoft Entra ID](/en-us/entra/identity/role-based-access-control/protected-actions-add)
+- [Add, test, or remove protected actions in Microsoft Entra ID](../identity/role-based-access-control/protected-actions-add.md)
 
 ### Enable protected actions to secure Conditional Access policy creation and changes
 
@@ -70,7 +70,7 @@ Protected actions let administrators secure Conditional Access policy creation a
 
 **Remediation action**
 
-- [Add, test, or remove protected actions in Microsoft Entra ID](/en-us/entra/identity/role-based-access-control/protected-actions-add)
+- [Add, test, or remove protected actions in Microsoft Entra ID](../identity/role-based-access-control/protected-actions-add.md)
 
 ### Guest access is limited to approved tenants
 
@@ -80,7 +80,7 @@ Organizations should take inventory and configure an allowlist or blocklist to c
 
 **Remediation action**
 
-- Learn how to [set up a list of approved domains](/en-us/entra/external-id/allow-deny-list#add-an-allowlist).
+- Learn how to [set up a list of approved domains](../external-id/allow-deny-list.md#add-an-allowlist).
 
 ### Guests are not assigned high privileged directory roles
 
@@ -90,7 +90,7 @@ When threat actors obtain access through compromised guest accounts with elevate
 
 **Remediation action**
 
-- [Remove Guest users from privileged roles](/en-us/entra/identity/role-based-access-control/best-practices)
+- [Remove Guest users from privileged roles](../identity/role-based-access-control/best-practices.md)
 
 ### Guests can't invite other guests
 
@@ -100,7 +100,7 @@ Allowing external users to onboard other external users increases the risk of un
 
 **Remediation action**
 
-- [Restrict who can invite guests to only users assigned to specific admin roles](/en-us/entra/external-id/external-collaboration-settings-configure#to-configure-guest-invite-settings)
+- [Restrict who can invite guests to only users assigned to specific admin roles](../external-id/external-collaboration-settings-configure.md#to-configure-guest-invite-settings)
 
 ### Guests have restricted access to directory objects
 
@@ -110,7 +110,7 @@ External accounts with permissions to read directory object permissions provide 
 
 **Remediation action**
 
-- [Restrict guest access to their own directory objects](/en-us/entra/external-id/external-collaboration-settings-configure#to-configure-guest-user-access)
+- [Restrict guest access to their own directory objects](../external-id/external-collaboration-settings-configure.md#to-configure-guest-user-access)
 
 ### App instance property lock is configured for all applications
 
@@ -118,7 +118,7 @@ App instance property lock prevents changes to sensitive properties of an applic
 
 **Remediation action** Enable the app instance property lock for all applications, including single-tenant and multitenant applications, and specify the properties to lock.
 
-- [Configure an app instance lock](/en-us/entra/identity-platform/howto-configure-app-instance-property-locks#configure-an-app-instance-lock)
+- [Configure an app instance lock](../identity-platform/howto-configure-app-instance-property-locks.md#configure-an-app-instance-lock)
 
 ### Guests don't have long lived sign-in sessions
 
@@ -132,7 +132,7 @@ Without proper session controls, threat actors can achieve lateral movement acro
 
 **Remediation action**
 
-- [Configure adaptive session lifetime policies](/en-us/entra/identity/conditional-access/howto-conditional-access-session-lifetime) so sign-in frequency policies have shorter live sign-in sessions.
+- [Configure adaptive session lifetime policies](../identity/conditional-access/howto-conditional-access-session-lifetime.md) so sign-in frequency policies have shorter live sign-in sessions.
 
 ### Guest access is protected by strong authentication methods
 
@@ -144,9 +144,9 @@ Once an attacker gains access to an account without MFA or a session with weak M
 
 **Remediation action**
 
-- [Deploy a Conditional Access policy to enforce authentication strength for guests](/en-us/entra/identity/conditional-access/policy-guests-mfa-strength).
+- [Deploy a Conditional Access policy to enforce authentication strength for guests](../identity/conditional-access/policy-guests-mfa-strength.md).
 - For organizations with a closer business relationship and vetting on their MFA practices, consider deploying cross-tenant access settings to accept the MFA claim.
-    - [Configure B2B collaboration cross-tenant access settings](/en-us/entra/external-id/cross-tenant-access-settings-b2b-collaboration#to-change-inbound-trust-settings-for-mfa-and-device-claims)
+    - [Configure B2B collaboration cross-tenant access settings](../external-id/cross-tenant-access-settings-b2b-collaboration.md#to-change-inbound-trust-settings-for-mfa-and-device-claims)
 
 ### Guest self-service sign-up via user flow is disabled
 
@@ -158,7 +158,7 @@ Additionally, compromised guest identities can be used to establish credential p
 
 **Remediation action**
 
-- [Configure guest self-service sign-up With Microsoft Entra External ID](/en-us/entra/external-id/external-collaboration-settings-configure#to-configure-guest-self-service-sign-up)
+- [Configure guest self-service sign-up With Microsoft Entra External ID](../external-id/external-collaboration-settings-configure.md#to-configure-guest-self-service-sign-up)
 
 ### Outbound cross-tenant access settings are configured
 
@@ -168,9 +168,9 @@ Without vetting the security of organizations you collaborate with, malicious ex
 
 **Remediation action**
 
-- [Cross-tenant access overview](/en-us/entra/external-id/cross-tenant-access-overview)
-- [Configure cross-tenant access settings](/en-us/entra/external-id/cross-tenant-access-settings-b2b-collaboration#configure-default-settings)
-- [Modify outbound access settings](/en-us/entra/external-id/cross-tenant-access-settings-b2b-collaboration)
+- [Cross-tenant access overview](../external-id/cross-tenant-access-overview.md)
+- [Configure cross-tenant access settings](../external-id/cross-tenant-access-settings-b2b-collaboration.md#configure-default-settings)
+- [Modify outbound access settings](../external-id/cross-tenant-access-settings-b2b-collaboration.md)
 
 ### Guests don't own apps in the tenant
 
@@ -181,7 +181,7 @@ This attack vector is dangerous because guest-owned applications can be configur
 **Remediation action**
 
 - Remove guest users as owners from applications and service principals, and implement controls to prevent future guest user application ownership.
-- [Restrict guest user access permissions](/en-us/entra/identity/users/users-restrict-guest-permissions)
+- [Restrict guest user access permissions](../identity/users/users-restrict-guest-permissions.md)
 
 ### All guests have a sponsor
 
@@ -197,8 +197,8 @@ Mandating that every guest account is assigned to a sponsor directly mitigates t
 **Remediation action**
 
 - For each guest user that has no sponsor, assign a sponsor in Microsoft Entra ID.
-    - [Add a sponsor to a guest user in the Microsoft Entra admin center](/en-us/entra/external-id/b2b-sponsors)
-    - [Add a sponsor to a guest user using Microsoft Graph](/en-us/graph/api/user-post-sponsors?view=graph-rest-1.0&amp;preserve-view=true)
+    - [Add a sponsor to a guest user in the Microsoft Entra admin center](../external-id/b2b-sponsors.md)
+    - [Add a sponsor to a guest user using Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/user-post-sponsors?view=graph-rest-1.0&preserve-view=true)
 
 ### Inactive guest identities are disabled or removed from the tenant
 
@@ -212,7 +212,7 @@ The prolonged dormancy of these accounts provides attackers with extended dwell 
 
 **Remediation action**
 
-- [Monitor and clean up stale guest accounts](/en-us/entra/identity/users/clean-up-stale-guest-accounts)
+- [Monitor and clean up stale guest accounts](../identity/users/clean-up-stale-guest-accounts.md)
 
 ### All entitlement management policies have an expiration date
 
@@ -220,7 +220,7 @@ Entitlement management policies without expiration dates create persistent acces
 
 **Remediation action**
 
-- [Configure expiration settings for access packages](/en-us/entra/id-governance/entitlement-management-access-package-lifecycle-policy#specify-a-lifecycle)
+- [Configure expiration settings for access packages](../id-governance/entitlement-management-access-package-lifecycle-policy.md#specify-a-lifecycle)
 
 ### All entitlement management assignment policies that apply to external users require connected organizations
 
@@ -228,8 +228,8 @@ Access packages configured to allow "All users" instead of specific connected or
 
 **Remediation action**
 
-- [Define trusted organizations as connected organizations](/en-us/entra/id-governance/entitlement-management-organization#view-the-list-of-connected-organizations)
-- [Configure access packages to only allow specific connected organizations](/en-us/entra/id-governance/entitlement-management-access-package-create#allow-users-not-in-your-directory-to-request-the-access-package)
+- [Define trusted organizations as connected organizations](../id-governance/entitlement-management-organization.md#view-the-list-of-connected-organizations)
+- [Configure access packages to only allow specific connected organizations](../id-governance/entitlement-management-access-package-create.md#allow-users-not-in-your-directory-to-request-the-access-package)
 
 ### All entitlement management assignment policies that apply to external users require approval
 
@@ -237,8 +237,8 @@ Access package assignment policies that allow external users to request access s
 
 **Remediation action**
 
-- [Configure approval for access package assignment policies](/en-us/entra/id-governance/entitlement-management-access-package-approval-policy)
-- [Review access package policies for external users](/en-us/entra/id-governance/entitlement-management-access-package-request-policy)
+- [Configure approval for access package assignment policies](../id-governance/entitlement-management-access-package-approval-policy.md)
+- [Review access package policies for external users](../id-governance/entitlement-management-access-package-request-policy.md)
 
 ### All entitlement management packages that apply to guests have expirations or access reviews configured in their assignment policies
 
@@ -246,8 +246,8 @@ Access packages for guest users without expiration dates or access reviews allow
 
 **Remediation action**
 
-- [Configure lifecycle settings](/en-us/entra/id-governance/entitlement-management-access-package-lifecycle-policy)
-- [Configure access reviews](/en-us/entra/id-governance/entitlement-management-access-reviews-create)
+- [Configure lifecycle settings](../id-governance/entitlement-management-access-package-lifecycle-policy.md)
+- [Configure access reviews](../id-governance/entitlement-management-access-reviews-create.md)
 
 ### Manage the local administrators on Microsoft Entra joined devices
 
@@ -255,7 +255,7 @@ When local administrators on Microsoft Entra joined devices aren't properly mana
 
 **Remediation action**
 
-- [Manage the local administrators on Microsoft Entra joined devices](/en-us/entra/identity/devices/assign-local-admin#manage-the-microsoft-entra-joined-device-local-administrator-role)
+- [Manage the local administrators on Microsoft Entra joined devices](../identity/devices/assign-local-admin.md#manage-the-microsoft-entra-joined-device-local-administrator-role)
 
 ### Restrict nonadministrator users from recovering the BitLocker keys for their owned devices
 
@@ -265,4 +265,4 @@ Without proper restrictions, a single compromised user account provides immediat
 
 **Remediation action**
 
-- [Restrict non-admin users from recovering the BitLocker key(s) for their owned devices](/en-us/entra/identity/devices/manage-device-identities#configure-device-settings)
+- [Restrict non-admin users from recovering the BitLocker key(s) for their owned devices](../identity/devices/manage-device-identities.md#configure-device-settings)

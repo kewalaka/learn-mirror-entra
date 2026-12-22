@@ -60,11 +60,11 @@ Microsoft is continuously expanding the number of supported scenarios.
 
 ## Which non-Microsoft workloads are supported?
 
-The backup authentication system automatically provides incremental resilience to tens of thousands of supported non-Microsoft applications based on their authentication patterns. See the appendix for a list of the most common non-Microsoft applications and their coverage status. For an in depth explanation of which authentication patterns are supported, see the article [Understanding Application Support for the backup authentication system](backup-authentication-system-apps) article.
+The backup authentication system automatically provides incremental resilience to tens of thousands of supported non-Microsoft applications based on their authentication patterns. See the appendix for a list of the most common non-Microsoft applications and their coverage status. For an in depth explanation of which authentication patterns are supported, see the article [Understanding Application Support for the backup authentication system](backup-authentication-system-apps.md) article.
 
 - Native applications using the Open Authorization (OAuth) 2.0 protocol to access resource applications, such as popular non-Microsoft e-mail and IM clients like: Apple Mail, Aqua Mail, Gmail, Samsung Email, and Spark.
 - Line of business web applications configured to authenticate with OpenID Connect using only ID tokens.
-- Web applications that use Security Assertion Markup Language (SAML) 2.0 single sign-on (SSO) for both identity provider (IdP)-initiated and service provider (SP)-initiated flows, such as Salesforce, ServiceNow, and Atlassian. Protection requires assertion-only signing, unencrypted assertions, the default signing algorithm, and no mandatory signed AuthnRequest verification. For full details, see [SAML 2.0 application requirements](backup-authentication-system-apps#saml-20-single-sign-on-sso).
+- Web applications that use Security Assertion Markup Language (SAML) 2.0 single sign-on (SSO) for both identity provider (IdP)-initiated and service provider (SP)-initiated flows, such as Salesforce, ServiceNow, and Atlassian. Protection requires assertion-only signing, unencrypted assertions, the default signing algorithm, and no mandatory signed AuthnRequest verification. For full details, see [SAML 2.0 application requirements](backup-authentication-system-apps.md#saml-20-single-sign-on-sso).
 
 ### Non-Microsoft application types that aren't protected
 
@@ -79,7 +79,7 @@ During an outage, a user can authenticate using the backup authentication system
 1. The user successfully authenticated using the same app and device in the last three days.
 2. The user isn't required to authenticate interactively
 3. The user is accessing a resource as a member of their home tenant, rather than exercising a B2B or B2C scenario.
-4. The user isn't subject to Conditional Access policies that limit the backup authentication system, like disabling [resilience defaults](../identity/conditional-access/resilience-defaults).
+4. The user isn't subject to Conditional Access policies that limit the backup authentication system, like disabling [resilience defaults](../identity/conditional-access/resilience-defaults.md).
 5. The user hasn't been subject to a revocation event, such as a credential change since their last successful authentication.
 
 ### How does interactive authentication and user activity affect resilience?
@@ -88,13 +88,13 @@ The backup authentication system relies on metadata from a prior authentication 
 
 ### How do Conditional Access policies affect resilience?
 
-Certain policies can't be evaluated in real-time by the backup authentication system and must rely on prior evaluations of these policies. Under outage conditions, the service uses a prior evaluation by default to maximize resilience. For example, access that is conditioned on a user having a particular role (like Application Administrator) continues during an outage based on the role the user had during that latest authentication. If the outage-only use of a previous evaluation needs to be restricted, tenant administrators can choose a strict evaluation of all Conditional Access policies, even under outage conditions, by disabling resilience defaults. This decision should be taken with care because disabling [resilience defaults](../identity/conditional-access/resilience-defaults) for a given policy disables those users from using backup authentication. Resilience defaults must be reenabled before an outage occurs for the backup system to provide resilience.
+Certain policies can't be evaluated in real-time by the backup authentication system and must rely on prior evaluations of these policies. Under outage conditions, the service uses a prior evaluation by default to maximize resilience. For example, access that is conditioned on a user having a particular role (like Application Administrator) continues during an outage based on the role the user had during that latest authentication. If the outage-only use of a previous evaluation needs to be restricted, tenant administrators can choose a strict evaluation of all Conditional Access policies, even under outage conditions, by disabling resilience defaults. This decision should be taken with care because disabling [resilience defaults](../identity/conditional-access/resilience-defaults.md) for a given policy disables those users from using backup authentication. Resilience defaults must be reenabled before an outage occurs for the backup system to provide resilience.
 
-With resilience defaults enabled, existing sessions can continue during an outage for up to the three-day backup window, even when a [sign-in frequency control](../identity/conditional-access/concept-conditional-access-session#sign-in-frequency) is configured. Sessions aren't extended if resilience defaults are disabled for the policy, or if other Conditional Access controls or backup authentication prerequisites prevent backup authentication from being used.
+With resilience defaults enabled, existing sessions can continue during an outage for up to the three-day backup window, even when a [sign-in frequency control](../identity/conditional-access/concept-conditional-access-session.md#sign-in-frequency) is configured. Sessions aren't extended if resilience defaults are disabled for the policy, or if other Conditional Access controls or backup authentication prerequisites prevent backup authentication from being used.
 
 Certain other types of policies don't support use of the backup authentication system. Use of the following policies reduce resilience:
 
-- Use of the [authentication methods policy](../identity/conditional-access/concept-conditional-access-grant#require-authentication-strength).
+- Use of the [authentication methods policy](../identity/conditional-access/concept-conditional-access-grant.md#require-authentication-strength).
 - Use of classic Conditional Access policies (deprecated — classic policies stopped functioning after July 10, 2024).
 
 #### Evaluation of report-only Conditional Access policies
@@ -107,7 +107,7 @@ To enhance its resilience posture, the backup authentication system can't perfor
 
 ## Workload identity resilience in the backup authentication system
 
-In addition to user authentication, the backup authentication system provides resilience for [managed identities](../identity/managed-identities-azure-resources/overview) and other key Azure infrastructure by offering a regionally isolated authentication service that is redundantly layered with the primary authentication service. This system enables the infrastructure authentication within an Azure region to be resilient to issues that might occur in another region or within the larger Microsoft Entra service. This system complements Azure's cross-region architecture. Building your own applications using MI and following Azure's [best practices for resilience and availability](/en-us/azure/well-architected/reliability/principles) ensures your applications are highly resilient. In addition to MI, this regionally resilient backup system protects key Azure infrastructure and services that keep the cloud functional.
+In addition to user authentication, the backup authentication system provides resilience for [managed identities](../identity/managed-identities-azure-resources/overview.md) and other key Azure infrastructure by offering a regionally isolated authentication service that is redundantly layered with the primary authentication service. This system enables the infrastructure authentication within an Azure region to be resilient to issues that might occur in another region or within the larger Microsoft Entra service. This system complements Azure's cross-region architecture. Building your own applications using MI and following Azure's [best practices for resilience and availability](https://learn.microsoft.com/en-us/azure/well-architected/reliability/principles) ensures your applications are highly resilient. In addition to MI, this regionally resilient backup system protects key Azure infrastructure and services that keep the cloud functional.
 
 ### Summary of infrastructure authentication support
 
@@ -190,7 +190,7 @@ The backup authentication system is supported in all cloud environments except M
 
 Note
 
-\* SAML 2.0 applications can be protected for both SP-initiated and IdP-initiated sign-ins when they follow the configuration guidance in [Application requirements for the backup authentication system](backup-authentication-system-apps).
+\* SAML 2.0 applications can be protected for both SP-initiated and IdP-initiated sign-ins when they follow the configuration guidance in [Application requirements for the backup authentication system](backup-authentication-system-apps.md).
 
 ### Azure resources and their status
 

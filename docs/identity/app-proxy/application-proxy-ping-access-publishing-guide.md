@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Microsoft partnered with PingAccess to provide more access applications. PingAccess provides another option beyond integrated [header-based single sign-on](application-proxy-configure-single-sign-on-with-headers).
+Microsoft partnered with PingAccess to provide more access applications. PingAccess provides another option beyond integrated [header-based single sign-on](application-proxy-configure-single-sign-on-with-headers.md).
 
 ## What's PingAccess for Microsoft Entra ID?
 
@@ -50,7 +50,7 @@ Users don't notice anything different when they sign in to use corporate applica
 
 You need a license for PingAccess and Microsoft Entra ID. However, Microsoft Entra ID P1 or P2 subscriptions include a basic PingAccess license that covers up to 20 applications. If you need to publish more than 20 header-based applications, you can purchase more licenses from PingAccess.
 
-For more information, see [Microsoft Entra editions](../../fundamentals/licensing).
+For more information, see [Microsoft Entra editions](../../fundamentals/licensing.md).
 
 ## Publish your application in Microsoft Entra
 
@@ -62,9 +62,9 @@ Some of the instructions exist on the Ping Identity site.
 
 ### Install a private network connector
 
-The private network connector is a Windows Server service that directs traffic from your remote employees to your published applications. For more detailed installation instructions, see [Tutorial: Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application).
+The private network connector is a Windows Server service that directs traffic from your remote employees to your published applications. For more detailed installation instructions, see [Tutorial: Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application.md).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Application proxy**.
 3. Select **Download connector service**.
 4. Follow the installation instructions.
@@ -89,12 +89,12 @@ To publish your own on-premises application:
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an Application Administrator.
 2. Browse to **Enterprise applications** &gt; **New application** &gt; **Add an on-premises application**. The **Add your own on-premises application** page appears.
 
-    ![Application configuration form with fields for name, internal URL, and external URL settings.](media/application-proxy-configure-single-sign-on-with-ping-access/add-your-own-on-premises-application.png)
+    ![Application configuration form with fields for name, internal URL, and external URL settings.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-single-sign-on-with-ping-access/add-your-own-on-premises-application.png)
 3. Fill in the required fields with information about your new application. Use the guidance for the settings.
 
     Note
 
-    For a more detailed walkthrough of this step, see [Add an on-premises app to Microsoft Entra ID](application-proxy-add-on-premises-application).
+    For a more detailed walkthrough of this step, see [Add an on-premises app to Microsoft Entra ID](application-proxy-add-on-premises-application.md).
 
     1. **Internal URL**: Normally you provide the URL that takes you to the app's sign-in page when you're on the corporate network. For this scenario, the connector needs to treat the PingAccess proxy as the front page of the application. Use this format: `https://<host name of your PingAccess server>:<port>`. The port is 3000 by default, but you can configure it in PingAccess.
 
@@ -113,7 +113,7 @@ Now assign a user for application testing and choose header-based single sign-on
 
 1. From the application sidebar, select **Users and groups** &gt; **Add user** &gt; **Users and groups (&lt;Number&gt; Selected)**. A list of users and groups appears for you to choose from.
 
-    ![Users and groups assignment page for the application.](media/application-proxy-configure-single-sign-on-with-ping-access/users-and-groups.png)
+    ![Users and groups assignment page for the application.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-single-sign-on-with-ping-access/users-and-groups.png)
 2. Select a user for application testing, and select **Select**. Make sure the test account has access to the on-premises application.
 3. Select **Assign**.
 4. From the application sidebar, select **Single sign-on** &gt; **Header-based**.
@@ -122,7 +122,7 @@ Now assign a user for application testing and choose header-based single sign-on
 
     Install PingAccess the first time you use header-based single sign-on. To make sure your Microsoft Entra subscription is automatically associated with your PingAccess installation, use the link on the single sign-on page to download PingAccess. You can open the download site now, or come back to this page later.
 
-    ![Header-based sign-on configuration page with PingAccess download link.](media/application-proxy-configure-single-sign-on-with-ping-access/sso-header.png)
+    ![Header-based sign-on configuration page with PingAccess download link.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-single-sign-on-with-ping-access/sso-header.png)
 5. Select **Save**.
 
 Then make sure your redirect URL is set to your external URL:
@@ -139,7 +139,7 @@ Finally, set up the on-premises application so that users have `read` access and
 
 1. From the **App registrations** sidebar for your application, select **API permissions** &gt; **Add a permission** &gt; **Microsoft APIs** &gt; **Microsoft Graph**. The **Request API permissions** page for **Microsoft Graph** appears, which contains the permissions for Microsoft Graph.
 
-    ![Request API permissions page for Microsoft Graph API selection.](media/application-proxy-configure-single-sign-on-with-ping-access/required-permissions.png)
+    ![Request API permissions page for Microsoft Graph API selection.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-single-sign-on-with-ping-access/required-permissions.png)
 2. Select **Delegated permissions** &gt; **User** &gt; **User.Read**.
 3. Select **Application permissions** &gt; **Application** &gt; **Application.ReadWrite.All**.
 4. Select **Add permissions**.
@@ -162,7 +162,7 @@ To collect this information:
 3. Next the **Directory (tenant) ID** value, also select **Copy to clipboard**, then copy and save it. You specify this value later as PingAccess's issuer.
 4. From the sidebar of the **App registrations** for your application, select **Certificates and secrets** &gt; **New client secret**. The **Add a client secret** page appears.
 
-    ![Client secret creation form with expiration settings.](media/application-proxy-configure-single-sign-on-with-ping-access/add-a-client-secret.png)
+    ![Client secret creation form with expiration settings.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-single-sign-on-with-ping-access/add-a-client-secret.png)
 5. In **Description**, type `PingAccess key`.
 6. Under **Expires**, choose how to set the PingAccess key: **In 1 year**, **In 2 years**, or **Never**.
 7. Select **Add**. The PingAccess key appears in the table of client secrets, with a random string that autofills in the **VALUE** field.
@@ -170,7 +170,7 @@ To collect this information:
 
 **Update the `acceptMappedClaims` field:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Select your username in the upper-right corner. Verify you're signed in to a directory that uses application proxy. If you need to change directories, select **Switch directory** and choose a directory that uses application proxy.
 3. Browse to **Entra ID** &gt; **App registrations** and select your application.
 4. From the sidebar of the **App registrations** page for your application, select **Manifest**. The manifest JSON code for your application's registration appears.
@@ -179,7 +179,7 @@ To collect this information:
 
 ### Use of optional claims (optional)
 
-Optional claims allow you to add standard-but-not-included-by-default claims that every user and tenant has. You can configure optional claims for your application by modifying the application manifest. For more info, see the [Understanding the Microsoft Entra application manifest article](../../identity-platform/reference-app-manifest).
+Optional claims allow you to add standard-but-not-included-by-default claims that every user and tenant has. You can configure optional claims for your application by modifying the application manifest. For more info, see the [Understanding the Microsoft Entra application manifest article](../../identity-platform/reference-app-manifest.md).
 
 Example to include email address into the access\_token that PingAccess consumes:
 
@@ -200,21 +200,21 @@ Example to include email address into the access\_token that PingAccess consumes
 
 ### Use of claims mapping policy (optional)
 
-Claims mapping lets you migrate old on-premises apps to the cloud by adding more custom claims that back your Active Directory Federation Services (ADFS) or user objects. For more information, see [Claims Customization](/en-us/entra/identity-platform/reference-claims-mapping-policy-type#claims-customization-using-a-policy).
+Claims mapping lets you migrate old on-premises apps to the cloud by adding more custom claims that back your Active Directory Federation Services (ADFS) or user objects. For more information, see [Claims Customization](https://learn.microsoft.com/en-us/entra/identity-platform/reference-claims-mapping-policy-type#claims-customization-using-a-policy).
 
-To use a custom claim and include more fields in your application. [Created a custom claims mapping policy and assigned it to the application](../../identity-platform/saml-claims-customization).
+To use a custom claim and include more fields in your application. [Created a custom claims mapping policy and assigned it to the application](../../identity-platform/saml-claims-customization.md).
 
 Note
 
 To use a custom claim, you must also have a custom policy defined and assigned to the application. The policy should include all required custom attributes.
 
-You can do policy definition and assignment through PowerShell or Microsoft Graph. If you're doing them in PowerShell, you need to first use `New-AzureADPolicy` and then assign it to the application with `Add-AzureADServicePrincipalPolicy`. For more information, see [Claims mapping policy assignment](../../identity-platform/saml-claims-customization).
+You can do policy definition and assignment through PowerShell or Microsoft Graph. If you're doing them in PowerShell, you need to first use `New-AzureADPolicy` and then assign it to the application with `Add-AzureADServicePrincipalPolicy`. For more information, see [Claims mapping policy assignment](../../identity-platform/saml-claims-customization.md).
 
 Note
 
 Azure AD and MSOnline PowerShell modules are deprecated as of March 30, 2024. To learn more, read the [deprecation update](https://techcommunity.microsoft.com/t5/microsoft-entra-blog/important-azure-ad-graph-retirement-and-powershell-module/ba-p/3848270). After this date, support for these modules are limited to migration assistance to Microsoft Graph PowerShell SDK and security fixes. The deprecated modules will continue to function through March, 30 2025.
 
-We recommend migrating to [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview) to interact with Microsoft Entra ID (formerly Azure AD). For common migration questions, refer to the [Migration FAQ](/en-us/powershell/azure/active-directory/migration-faq). *Note:* Versions 1.0.x of MSOnline may experience disruption after June 30, 2024.
+We recommend migrating to [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview) to interact with Microsoft Entra ID (formerly Azure AD). For common migration questions, refer to the [Migration FAQ](https://learn.microsoft.com/en-us/powershell/azure/active-directory/migration-faq). *Note:* Versions 1.0.x of MSOnline may experience disruption after June 30, 2024.
 
 Example:
 

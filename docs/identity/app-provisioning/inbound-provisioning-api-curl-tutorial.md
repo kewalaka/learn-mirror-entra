@@ -36,12 +36,12 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Introduction
 
-[cURL](https://curl.se/) is a popular, free, open-source, command-line tool used by API developers, and it's [available by default on Windows 10/11](https://curl.se/windows/microsoft.html). This tutorial describes how you can quickly test [API-driven inbound provisioning](inbound-provisioning-api-concepts) with cURL.
+[cURL](https://curl.se/) is a popular, free, open-source, command-line tool used by API developers, and it's [available by default on Windows 10/11](https://curl.se/windows/microsoft.html). This tutorial describes how you can quickly test [API-driven inbound provisioning](inbound-provisioning-api-concepts.md) with cURL.
 
 ## Pre-requisites
 
-- You configured [API-driven inbound provisioning app](inbound-provisioning-api-configure-app).
-- You [configured a service principal and it has access](inbound-provisioning-api-grant-access) to the inbound provisioning API. Make note of the `ClientId` and `ClientSecret` of your service principal app for use in this tutorial.
+- You configured [API-driven inbound provisioning app](inbound-provisioning-api-configure-app.md).
+- You [configured a service principal and it has access](inbound-provisioning-api-grant-access.md) to the inbound provisioning API. Make note of the `ClientId` and `ClientSecret` of your service principal app for use in this tutorial.
 
 ## Upload user data to the inbound provisioning API
 
@@ -68,7 +68,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 4. Open the Provisioning blade. The landing page displays the status of the last run.
 5. Select **View provisioning logs** to open the provisioning logs blade. Alternatively, you can select the menu option **Monitor** &gt; **Provisioning logs**.
 
-    [![Screenshot of provisioning logs in menu.](media/inbound-provisioning-api-curl-tutorial/access-provisioning-logs.png)](media/inbound-provisioning-api-curl-tutorial/access-provisioning-logs.png#lightbox)
+    [![Screenshot of provisioning logs in menu.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-curl-tutorial/access-provisioning-logs.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-curl-tutorial/access-provisioning-logs.png#lightbox)
 6. Select any record in the provisioning logs to view more processing details.
 7. The provisioning log details screen displays all the steps executed for a specific user.
 

@@ -35,9 +35,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Add Apple for customer sign-in - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
-By setting up federation with Apple, you can let customers sign in to your applications by using their own Apple accounts. Learn more about [authentication methods and identity providers for customers](concept-authentication-methods-customers).
+By setting up federation with Apple, you can let customers sign in to your applications by using their own Apple accounts. Learn more about [authentication methods and identity providers for customers](concept-authentication-methods-customers.md).
 
 ## Create an Apple application
 
@@ -110,7 +110,7 @@ After you create the Apple app, in this step you set the Apple app details in Mi
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **All identity providers**.
 3. Under the Built-in tab, select **Apple**.
 
-    ![Screenshot of the Apple identity provider configuration page in the Microsoft Entra admin center with fields for client ID, team ID, key ID, and client secret key.](media/how-to-apple-federation-customers/configure-apple-identity-provider.png)
+    ![Screenshot of the Apple identity provider configuration page in the Microsoft Entra admin center with fields for client ID, team ID, key ID, and client secret key.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-apple-federation-customers/configure-apple-identity-provider.png)
 4. The **Name***Apple* is autopopulated. It cannot be changed.
 5. Enter the following details:
 
@@ -120,8 +120,8 @@ After you create the Apple app, in this step you set the Apple app details in Mi
     - **Client secret (.p8) key**: The client secret key of the Apple application you created in the previous step.
 6. Select **Save**. You see Apple listed as a configured identity provider.
 
-    ![Screenshot of the All identity providers list showing Apple as a configured built-in identity provider.](media/how-to-apple-federation-customers/configured-apple-identity-provider.png)
+    ![Screenshot of the All identity providers list showing Apple as a configured built-in identity provider.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-apple-federation-customers/configured-apple-identity-provider.png)
 
 ## Enable users to sign in and sign up with the identity provider
 
-After you configure Apple as an identity provider, add it to a user flow to allow sign-in and sign-up with the identity provider. See [Add an identity provider to a user flow](how-to-add-identity-provider-to-user-flow-customers).
+After you configure Apple as an identity provider, add it to a user flow to allow sign-in and sign-up with the identity provider. See [Add an identity provider to a user flow](how-to-add-identity-provider-to-user-flow-customers.md).

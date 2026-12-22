@@ -32,9 +32,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Automate Microsoft Entra ID Governance tasks with Azure Automation - Microsoft Entra ID Governance
 
-[Azure Automation](/en-us/azure/automation/overview) is an Azure cloud service that allows you to automate common or repetitive systems management and processes. Microsoft Graph is the Microsoft unified API endpoint for Microsoft Entra features that manage users, groups, access packages, access reviews, and other resources in the directory.
+[Azure Automation](https://learn.microsoft.com/en-us/azure/automation/overview) is an Azure cloud service that allows you to automate common or repetitive systems management and processes. Microsoft Graph is the Microsoft unified API endpoint for Microsoft Entra features that manage users, groups, access packages, access reviews, and other resources in the directory.
 
-You can manage Microsoft Entra ID at scale from the PowerShell command line, using the [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/get-started). You can also include the Microsoft Graph PowerShell cmdlets from a [PowerShell-based runbook in Azure Automation](/en-us/azure/automation/automation-intro), so that you can automate Microsoft Entra tasks from a simple script.
+You can manage Microsoft Entra ID at scale from the PowerShell command line, using the [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/get-started). You can also include the Microsoft Graph PowerShell cmdlets from a [PowerShell-based runbook in Azure Automation](https://learn.microsoft.com/en-us/azure/automation/automation-intro), so that you can automate Microsoft Entra tasks from a simple script.
 
 Azure Automation and the PowerShell Graph SDK supports certificate-based authentication and application permissions, so you can have Azure Automation runbooks authenticate to Microsoft Entra ID without needing a user context.
 
@@ -42,7 +42,7 @@ This article shows you how to get started using Azure Automation for Microsoft E
 
 ## Create an Azure Automation account
 
-Azure Automation provides a cloud-hosted environment for [runbook execution](/en-us/azure/automation/automation-runbook-execution). Those runbooks can start automatically based on a schedule, or be triggered by webhooks or by Logic Apps.
+Azure Automation provides a cloud-hosted environment for [runbook execution](https://learn.microsoft.com/en-us/azure/automation/automation-runbook-execution). Those runbooks can start automatically based on a schedule, or be triggered by webhooks or by Logic Apps.
 
 Using Azure Automation requires you to have an Azure subscription.
 
@@ -61,7 +61,7 @@ If you already have a key pair for authenticating your service to Microsoft Entr
 
 To generate a self-signed certificate,
 
-1. Follow the instructions in [how to create a self-signed certificate](../identity-platform/howto-create-self-signed-certificate), option 2, to create and export a certificate with its private key.
+1. Follow the instructions in [how to create a self-signed certificate](../identity-platform/howto-create-self-signed-certificate.md), option 2, to create and export a certificate with its private key.
 2. Display the thumbprint of the certificate.
 
     ```powershell
@@ -92,7 +92,7 @@ By default, Azure Automation doesn't have any PowerShell modules preloaded for M
 
 Next, you create an app registration in Microsoft Entra ID, so that Microsoft Entra ID recognizes your Azure Automation runbook's certificate for authentication.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations**.
 3. Select **New registration**.
 4. Type a name for the application and select **Register**.
@@ -112,7 +112,7 @@ Next, you create an app registration in Microsoft Entra ID, so that Microsoft En
 
 The application created in the previous section has permissions that require someone with at least the Privileged Role Administrator role to approve before it works as intended.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **Entra ID** &gt; **App registrations** &gt; **All applications**.
 3. Select the app that was created in the previous section.
 4. Select **API permissions** and review the permissions required.
@@ -185,21 +185,21 @@ Param
 )
 ```
 
-The format of the allowed parameters depends upon the calling service. If your runbook does take parameters from the caller, then you need to add validation logic to your runbook to ensure that the parameter values supplied are appropriate for how the runbook could be started. For example, if your runbook is started by a [webhook](/en-us/azure/automation/automation-webhooks), Azure Automation doesn't perform any authentication on a webhook request as long as it's made to the correct URL, so you need an alternate means of validating the request.
+The format of the allowed parameters depends upon the calling service. If your runbook does take parameters from the caller, then you need to add validation logic to your runbook to ensure that the parameter values supplied are appropriate for how the runbook could be started. For example, if your runbook is started by a [webhook](https://learn.microsoft.com/en-us/azure/automation/automation-webhooks), Azure Automation doesn't perform any authentication on a webhook request as long as it's made to the correct URL, so you need an alternate means of validating the request.
 
-Once you [configure runbook input parameters](/en-us/azure/automation/runbook-input-parameters), then when you test your runbook you can provide values through the Test page. Later, when the runbook is published, you can provide parameters when starting the runbook from PowerShell, the REST API, or a Logic App.
+Once you [configure runbook input parameters](https://learn.microsoft.com/en-us/azure/automation/runbook-input-parameters), then when you test your runbook you can provide values through the Test page. Later, when the runbook is published, you can provide parameters when starting the runbook from PowerShell, the REST API, or a Logic App.
 
 ## Parse the output of an Azure Automation account in Logic Apps (optional)
 
 Once your runbook is published, you can create a schedule in Azure Automation, and link your runbook to that schedule to run automatically. Scheduling runbooks from Azure Automation is suitable for runbooks that don't need to interact with other Azure or Office 365 services that don't have PowerShell interfaces.
 
-If you wish to send the output of your runbook to another service, then you might wish to consider using [Azure Logic Apps](/en-us/azure/logic-apps/logic-apps-overview) to start your Azure Automation runbook, as Logic Apps can also parse the results.
+If you wish to send the output of your runbook to another service, then you might wish to consider using [Azure Logic Apps](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview) to start your Azure Automation runbook, as Logic Apps can also parse the results.
 
 1. In Azure Logic Apps, create a Logic App in the Logic Apps Designer starting with **Recurrence**.
 2. Add the operation **Create job** from **Azure Automation**. Authenticate to Microsoft Entra ID, and select the Subscription, Resource Group, Automation Account created earlier. Select **Wait for Job**.
 3. Add the parameter **Runbook name** and type the name of the runbook to be started. If the runbook has input parameters, then you can provide the values to them.
 4. Select **New step** and add the operation **Get job output**. Select the same Subscription, Resource Group, Automation Account as the previous step, and select the Dynamic value of the **Job ID** from the previous step.
-5. You can then add more operations to the Logic App, such as the [**Parse JSON** action](/en-us/azure/logic-apps/logic-apps-perform-data-operations#parse-json-action) that uses the **Content** returned when the runbook completes. (If you're auto-generating the **Parse JSON** schema from a sample payload, be sure to account for PowerShell script potentially returning null; you might need to change some of the `"type": ​"string"` to `"type": [​"string",​ "null"​]` in the schema.)
+5. You can then add more operations to the Logic App, such as the [**Parse JSON** action](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-perform-data-operations#parse-json-action) that uses the **Content** returned when the runbook completes. (If you're auto-generating the **Parse JSON** schema from a sample payload, be sure to account for PowerShell script potentially returning null; you might need to change some of the `"type": ​"string"` to `"type": [​"string",​ "null"​]` in the schema.)
 
 In Azure Automation, a PowerShell runbook can fail to complete if it tries to write a large amount of data to the output stream at once. You can typically work around this issue by having the runbook output just the information needed by the Logic App, such as by using the `Select-Object -Property` cmdlet to exclude unneeded properties.
 

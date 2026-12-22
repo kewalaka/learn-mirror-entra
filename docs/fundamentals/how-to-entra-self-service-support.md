@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra Self-Service Support - Microsoft Entra
 
-Microsoft Entra Self-Service Support is an AI-driven conversational support experience that enables IT admins to troubleshoot identity and access issues and get answers to product questions. This feature uses Microsoft public documentation from [learn.microsoft.com](/en-us/) as its knowledge base.
+Microsoft Entra Self-Service Support is an AI-driven conversational support experience that enables IT admins to troubleshoot identity and access issues and get answers to product questions. This feature uses Microsoft public documentation from [learn.microsoft.com](https://learn.microsoft.com/en-us/) as its knowledge base.
 
 Self-Service Support analyzes product logs accessed with the Microsoft Graph API to identify the root cause of issues and provide relevant resolution guidance. The assistant is offered at no cost to Microsoft Entra customers. This article describes how to use Self-Service Support.
 
@@ -42,31 +42,31 @@ Self-Service Support analyzes product logs accessed with the Microsoft Graph API
 
 Self-Service Support provides a conversational chat interface where users in the Microsoft Entra admin center can interact using natural language prompts. The chat experience can be initiated through the **Diagnose and solve problems** page.
 
-Self-Service Support uses Microsoft Graph data and public documentation from [learn.microsoft.com](/en-us/) as a knowledge base to analyze failures and suggest step-by-step resolutions through guided troubleshooting. As you interact with Self-Service Support, it uses this knowledge base to provide context, explanations, and guidance.
+Self-Service Support uses Microsoft Graph data and public documentation from [learn.microsoft.com](https://learn.microsoft.com/en-us/) as a knowledge base to analyze failures and suggest step-by-step resolutions through guided troubleshooting. As you interact with Self-Service Support, it uses this knowledge base to provide context, explanations, and guidance.
 
 If issues remain unresolved, you can seamlessly escalate them to Microsoft support. The assistant includes a feedback loop that lets you submit ratings and comments to help enhance the quality of responses.
 
 ## Prerequisites
 
-Self-Service Support is available to users with permissions to create and manage support tickets, such as [Helpdesk Administrator](../identity/role-based-access-control/permissions-reference#helpdesk-administrator) and [Reports Reader](../identity/role-based-access-control/permissions-reference#reports-reader).
+Self-Service Support is available to users with permissions to create and manage support tickets, such as [Helpdesk Administrator](../identity/role-based-access-control/permissions-reference.md#helpdesk-administrator) and [Reports Reader](../identity/role-based-access-control/permissions-reference.md#reports-reader).
 
-For a full list of roles, see [Least privileged role by task](../identity/role-based-access-control/delegate-by-task).
+For a full list of roles, see [Least privileged role by task](../identity/role-based-access-control/delegate-by-task.md).
 
 ## How to work with the Microsoft Entra Support Assistant
 
-1. Sign in to the Microsoft Entra admin center as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the Microsoft Entra admin center as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference.md#reports-reader).
 2. Go to **Diagnose and solve problems**.
 3. Select **Self-Service Support**.
 
-    [![Screenshot of the Microsoft Entra Support Assistant interface.](media/how-to-entra-support-assistant/support-assistant-button.png)](media/how-to-entra-support-assistant/support-assistant-button.png#lightbox)
+    [![Screenshot of the Microsoft Entra Support Assistant interface.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-entra-support-assistant/support-assistant-button.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-entra-support-assistant/support-assistant-button.png#lightbox)
 4. Either select one of the prebuilt prompts or enter a natural language question in the text box.
 5. Some responses provide the option to answer more questions or select a specific event to troubleshoot. Select an option to troubleshoot further.
 
-    [![Screenshot of the Microsoft Entra Support Assistant with event option buttons highlighted.](media/how-to-entra-support-assistant/support-assistant-event-options.png)](media/how-to-entra-support-assistant/support-assistant-event-options.png#lightbox)
+    [![Screenshot of the Microsoft Entra Support Assistant with event option buttons highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-entra-support-assistant/support-assistant-event-options.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-entra-support-assistant/support-assistant-event-options.png#lightbox)
 6. As you continue to provide further clarification or select specific events to troubleshoot, Self-Service Support uses Microsoft public documentation to provide context, explanations, and guidance. Select the appropriate option or enter more natural language prompts to continue.
 7. After your initial question, you can ask follow-up questions to refine the troubleshooting process. On the third response (after two follow-up questions), the option to create a support request appears at the top of the window.
 
-    [![Screenshot of the Microsoft Entra Support Assistant with the create support request option highlighted.](media/how-to-entra-support-assistant/support-assistant-support-request.png)](media/how-to-entra-support-assistant/support-assistant-support-request.png#lightbox)
+    [![Screenshot of the Microsoft Entra Support Assistant with the create support request option highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-entra-support-assistant/support-assistant-support-request.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-entra-support-assistant/support-assistant-support-request.png#lightbox)
 
 ### Special considerations
 

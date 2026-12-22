@@ -46,7 +46,7 @@ To get started, you need the following items:
 
 - A Microsoft Entra subscription. If you don't have a subscription, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - Reprints Desk - Article Galaxy single sign-on (SSO) enabled subscription.
-- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference).
+- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference.md).
 
 ## Scenario description
 
@@ -59,12 +59,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Reprints Desk - Article Galaxy into Microsoft Entra ID, you need to add Reprints Desk - Article Galaxy from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Reprints Desk - Article Galaxy** in the search box.
 4. Select **Reprints Desk - Article Galaxy** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Reprints Desk - Article Galaxy
 
@@ -83,16 +83,16 @@ To configure and test Microsoft Entra SSO with Reprints Desk - Article Galaxy, p
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Reprints Desk - Article Galaxy** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows to edit Basic S A M L Configuration.](common/edit-urls.png)
+    ![Screenshot shows to edit Basic S A M L Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, the application is pre-configured and the necessary URLs are already pre-populated with Azure. The user needs to save the configuration by selecting the **Save** button.
 6. Reprints Desk - Article Galaxy application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![Screenshot shows the image of Reprints Desk application.](common/default-attributes.png)
+    ![Screenshot shows the image of Reprints Desk application.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 7. In addition to above, Reprints Desk - Article Galaxy application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -101,14 +101,14 @@ Follow these steps to enable Microsoft Entra SSO.
     | lastname | user.surname |
 8. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/metadataxml.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 9. On the **Set up Reprints Desk - Article Galaxy** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Screenshot shows to copy configuration appropriate U R L.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration appropriate U R L.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Reprints Desk - Article Galaxy SSO
 
@@ -123,4 +123,4 @@ In this section, a user called B.Simon is created in Reprints Desk - Article Gal
 In this section, you test your Microsoft Entra single sign-on configuration with following options.
 
 - Select **Test this application**, and you should be automatically signed in to the Reprints Desk - Article Galaxy for which you set up the SSO.
-- You can use Microsoft My Apps. When you select the Reprints Desk - Article Galaxy tile in the My Apps, you should be automatically signed in to the Reprints Desk - Article Galaxy for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+- You can use Microsoft My Apps. When you select the Reprints Desk - Article Galaxy tile in the My Apps, you should be automatically signed in to the Reprints Desk - Article Galaxy for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

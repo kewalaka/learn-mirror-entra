@@ -57,7 +57,7 @@ Agent tokens include specialized claims that identify the type and role of entit
 
 ## Token flow patterns
 
-Agents participate in several distinct token flow patterns, each designed for specific operational scenarios. For more information, see [auth protocols in Microsoft agent identity platform](agent-oauth-protocols).
+Agents participate in several distinct token flow patterns, each designed for specific operational scenarios. For more information, see [auth protocols in Microsoft agent identity platform](agent-oauth-protocols.md).
 
 ### Tokens in user delegation scenarios
 
@@ -110,7 +110,7 @@ All tokens contain a tenant ID (`tid`) representing the organization's tenant. T
 
 Clients using agent identities are expected to treat the access tokens issued to them to use at resource servers as opaque, and not try to parse them. However, resource servers that receive access tokens issued to agents need to parse the tokens to validate them and extract claims for authorization purposes.
 
-Use the API's authentication middleware to validate the token before reading claims. For framework setup and permission enforcement, see [Secure a web API with Microsoft Entra ID](how-to-validate-agent-tokens-downstream-api).
+Use the API's authentication middleware to validate the token before reading claims. For framework setup and permission enforcement, see [Secure a web API with Microsoft Entra ID](how-to-validate-agent-tokens-downstream-api.md).
 
 Resource servers should validate agent tokens by:
 
@@ -128,7 +128,7 @@ Token claims enable policy engines to:
 
 ## Validate tokens from agent identities
 
-Validate tokens issued for an agent identity or its dedicated user account with the API's supported authentication library. Validate the signature, issuer, audience, and lifetime, then enforce the required scopes or roles. See [Validate agent tokens in a downstream API](how-to-validate-agent-tokens-downstream-api). The following identity metadata checks don't replace token validation or API authorization:
+Validate tokens issued for an agent identity or its dedicated user account with the API's supported authentication library. Validate the signature, issuer, audience, and lifetime, then enforce the required scopes or roles. See [Validate agent tokens in a downstream API](how-to-validate-agent-tokens-downstream-api.md). The following identity metadata checks don't replace token validation or API authorization:
 
 - Check if a token was issued for an agent identity and for which agent blueprint.
 

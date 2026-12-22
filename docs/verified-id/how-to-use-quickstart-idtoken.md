@@ -34,17 +34,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-A [rules definition](rules-and-display-definitions-model#rulesmodel-type) that uses the [idTokens attestation](rules-and-display-definitions-model#idtokenattestation-type) produces an issuance flow where you're required to do an interactive sign-in to an OpenID Connect (OIDC) identity provider in Microsoft Authenticator. Claims in the ID token that the identity provider returns can be used to populate the issued verifiable credential. The claims mapping section in the rules definition specifies which claims are used.
+A [rules definition](rules-and-display-definitions-model.md#rulesmodel-type) that uses the [idTokens attestation](rules-and-display-definitions-model.md#idtokenattestation-type) produces an issuance flow where you're required to do an interactive sign-in to an OpenID Connect (OIDC) identity provider in Microsoft Authenticator. Claims in the ID token that the identity provider returns can be used to populate the issued verifiable credential. The claims mapping section in the rules definition specifies which claims are used.
 
 ## Create a custom credential with the idTokens attestation type
 
 In the **Azure portal**, when you select **Add credential**, you get the option to launch two quickstarts. Select **custom credential**, and then select **Next**.
 
-![Screenshot of the issue credentials quickstart for creating a custom credential.](media/how-to-use-quickstart/quickstart-startscreen.png)
+![Screenshot of the issue credentials quickstart for creating a custom credential.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart/quickstart-startscreen.png)
 
 On the **Create a new credential** page, enter the JSON code for the display and the rules definitions. In the **Credential name** box, give the credential a type name. To create the credential, select **Create**.
 
-![Screenshot of the Create a new credential page, displaying JSON samples for the display and rules files.](media/how-to-use-quickstart/quickstart-create-new.png)
+![Screenshot of the Create a new credential page, displaying JSON samples for the display and rules files.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart/quickstart-create-new.png)
 
 ## Sample JSON display definitions
 
@@ -95,7 +95,7 @@ The JSON display definition is nearly the same, regardless of attestation type. 
 
 ## Sample JSON rules definitions
 
-The JSON attestation definition should contain the **idTokens** name, the [OIDC configuration details](rules-and-display-definitions-model#idtokenattestation-type) (clientId, configuration, redirectUri, and scope) and the claims mapping section. The expected JSON for the rules definitions is the inner content of the rules attribute, which starts with the attestation attribute.
+The JSON attestation definition should contain the **idTokens** name, the [OIDC configuration details](rules-and-display-definitions-model.md#idtokenattestation-type) (clientId, configuration, redirectUri, and scope) and the claims mapping section. The expected JSON for the rules definitions is the inner content of the rules attribute, which starts with the attestation attribute.
 
 The claims mapping in the following example requires that you configure the token as explained in the Claims in the ID token from the identity provider section.
 
@@ -177,7 +177,7 @@ In the code, replace &lt;your-tenantId&gt; with your tenant ID. To get the extra
 
 Important
 
-Effective May 1, 2025, Azure Active Directory B2C (Azure AD B2C) is no longer available for new customers to purchase. To learn more, see [Is Azure AD B2C still available to purchase?](/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ.
+Effective May 1, 2025, Azure Active Directory B2C (Azure AD B2C) is no longer available for new customers to purchase. To learn more, see [Is Azure AD B2C still available to purchase?](https://learn.microsoft.com/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ.
 
 ## Claims in the ID token from the identity provider
 
@@ -185,7 +185,7 @@ Claims must exist in the returned identity provider so that they can successfull
 
 If the claims don't exist, there's no value in the issued verifiable credential. Most OIDC identity providers don't issue a claim in an ID token if the claim has a null value in your profile. Be sure to include the claim in the ID token definition, and ensure that you enter a value for the claim in your user profile.
 
-**For Microsoft Entra ID**: To configure the claims to include in your token, see [Provide optional claims to your app](../identity-platform/optional-claims). The configuration is per application, so this configuration should be for the app that has the application ID specified in the client ID in the rules definition.
+**For Microsoft Entra ID**: To configure the claims to include in your token, see [Provide optional claims to your app](../identity-platform/optional-claims.md). The configuration is per application, so this configuration should be for the app that has the application ID specified in the client ID in the rules definition.
 
 To match the display and rules definitions, you should make your application's optionalClaims JSON look like the following example:
 
@@ -222,7 +222,7 @@ To match the display and rules definitions, you should make your application's o
 },
 ```
 
-**For Azure Active Directory B2C**: Configuring other claims in your ID token depends on whether your B2C policy is a *user flow* or a *custom policy*. For information about user flows, see [Set up a sign-up and sign-in flow in Azure Active Directory B2C](/en-us/azure/active-directory-b2c/add-sign-up-and-sign-in-policy?pivots=b2c-user-flow). For information about custom policy, see [Provide optional claims to your app](/en-us/azure/active-directory-b2c/configure-tokens?pivots=b2c-custom-policy#provide-optional-claims-to-your-app).
+**For Azure Active Directory B2C**: Configuring other claims in your ID token depends on whether your B2C policy is a *user flow* or a *custom policy*. For information about user flows, see [Set up a sign-up and sign-in flow in Azure Active Directory B2C](https://learn.microsoft.com/en-us/azure/active-directory-b2c/add-sign-up-and-sign-in-policy?pivots=b2c-user-flow). For information about custom policy, see [Provide optional claims to your app](https://learn.microsoft.com/en-us/azure/active-directory-b2c/configure-tokens?pivots=b2c-custom-policy#provide-optional-claims-to-your-app).
 
 For other identity providers, see the relevant documentation.
 
@@ -236,4 +236,4 @@ To configure your sample code to issue and verify your custom credentials, you n
 
 The easiest way to find this information for a custom credential is to go to your credential in the Azure portal. Select **Issue credential**. Then you have access to a text box with a JSON payload for the Request Service API. Replace the placeholder values with your environment's information. The issuer’s DID is the authority value.
 
-![Screenshot of the quickstart custom credential issue.](media/how-to-use-quickstart/quickstart-config-sample-2.png)
+![Screenshot of the quickstart custom credential issue.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart/quickstart-config-sample-2.png)

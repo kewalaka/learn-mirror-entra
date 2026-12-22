@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Managed identities for Azure resources sign-ins are sign-ins that were performed by resources that have their secrets managed by Azure to simplify credential management. A virtual machine with managed credentials uses Microsoft Entra ID to get an access token.
 
-![Screenshot of the managed identity sign-in log.](media/concept-managed-identity-sign-ins/sign-in-logs-managed-identity.png)
+![Screenshot of the managed identity sign-in log.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-managed-identity-sign-ins/sign-in-logs-managed-identity.png)
 
 You can't customize the fields shown in this report.
 

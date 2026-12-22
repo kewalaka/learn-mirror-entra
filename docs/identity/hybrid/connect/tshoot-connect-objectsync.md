@@ -39,7 +39,7 @@ This article provides steps for troubleshooting issues with object synchronizati
 
 ## Troubleshooting task
 
-For Microsoft Entra Connect deployments of version 1.1.749.0 or later, use the troubleshooting task in the wizard to troubleshoot object sync issues. For earlier versions, you can [troubleshoot manually](tshoot-connect-object-not-syncing).
+For Microsoft Entra Connect deployments of version 1.1.749.0 or later, use the troubleshooting task in the wizard to troubleshoot object sync issues. For earlier versions, you can [troubleshoot manually](tshoot-connect-object-not-syncing.md).
 
 ### Run the troubleshooting task in the wizard
 
@@ -52,7 +52,7 @@ To run the troubleshooting task:
 5. On the **Troubleshooting** page, select **Launch** to start the troubleshooting menu in PowerShell.
 6. In the main menu, select **Troubleshoot Object Synchronization**.
 
-![Screenshot that shows the Troubleshoot object sync option highlighted in Microsoft Entra Connect.](media/tshoot-connect-objectsync/objsynch11.png)
+![Screenshot that shows the Troubleshoot object sync option highlighted in Microsoft Entra Connect.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-objectsync/objsynch11.png)
 
 ### Troubleshoot input parameters
 
@@ -62,7 +62,7 @@ The troubleshooting task requires the following input parameters:
 - **AD Connector Name**: The name of the Windows Server Active Directory (Windows Server AD) forest where the object resides.
 - Microsoft Entra tenant Hybrid Identity Administrator credentials.
 
-![Screenshot that shows the credentials dialog on a PowerShell terminal background.](media/tshoot-connect-objectsync/objsynch1.png)
+![Screenshot that shows the credentials dialog on a PowerShell terminal background.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-objectsync/objsynch1.png)
 
 ### Understand the results of the troubleshooting task
 
@@ -82,15 +82,15 @@ Check for the UPN mismatch issues that are described in the next sections.
 
 ### UPN suffix is not verified with the Microsoft Entra tenant
 
-When the UPN or alternate login ID suffix isn't verified with the Microsoft Entra tenant, Microsoft Entra ID replaces the UPN suffixes with the default domain name `onmicrosoft.com`. To resolve this issue, add the UPN suffix as a verified domain on your tenant. For more information visit [Managing custom domain names in your Microsoft Entra ID](../../users/domains-manage).
+When the UPN or alternate login ID suffix isn't verified with the Microsoft Entra tenant, Microsoft Entra ID replaces the UPN suffixes with the default domain name `onmicrosoft.com`. To resolve this issue, add the UPN suffix as a verified domain on your tenant. For more information visit [Managing custom domain names in your Microsoft Entra ID](../../users/domains-manage.md).
 
-![Screenshot that shows an example of an unverified UPN suffix error in PowerShell.](media/tshoot-connect-objectsync/objsynch2.png)
+![Screenshot that shows an example of an unverified UPN suffix error in PowerShell.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-objectsync/objsynch2.png)
 
 ### Microsoft Entra tenant DirSync feature SynchronizeUpnForManagedUsers is disabled
 
-When the Microsoft Entra tenant DirSync feature SynchronizeUpnForManagedUsers is disabled, Microsoft Entra ID doesn't allow sync updates to the UPN or alternate login ID for licensed user accounts that use managed authentication. To learn how to enable SynchronizeUpnForManagedUsers feature, visit [Microsoft Entra Connect Sync service features](how-to-connect-syncservice-features).
+When the Microsoft Entra tenant DirSync feature SynchronizeUpnForManagedUsers is disabled, Microsoft Entra ID doesn't allow sync updates to the UPN or alternate login ID for licensed user accounts that use managed authentication. To learn how to enable SynchronizeUpnForManagedUsers feature, visit [Microsoft Entra Connect Sync service features](how-to-connect-syncservice-features.md).
 
-![Screenshot that shows an example of a UPN sync for managed users error in PowerShell.](media/tshoot-connect-objectsync/objsynch4.png)
+![Screenshot that shows an example of a UPN sync for managed users error in PowerShell.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-objectsync/objsynch4.png)
 
 ## Object is filtered due to domain filtering
 
@@ -100,34 +100,34 @@ Check for the domain filtering issues that are described in the next sections.
 
 The object is out of scope because the domain hasn't been configured. In the example in the following figure, the object is out of sync scope because the domain that it belongs to is filtered from sync.
 
-![Screenshot that shows an example of an error caused by a domain that's not in sync scope.](media/tshoot-connect-objectsync/objsynch5.png)
+![Screenshot that shows an example of an error caused by a domain that's not in sync scope.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-objectsync/objsynch5.png)
 
 ### Domain is configured to sync but is missing run profiles or run steps
 
 The object is out of scope because the domain is missing run profiles or run steps. In the example in the following figure, the object is out of sync scope because the domain that it belongs to is missing run steps for the Full Import run profile.
 
-![Screenshot that shows an example of an error caused by missing run steps.](media/tshoot-connect-objectsync/objsynch6.png)
+![Screenshot that shows an example of an error caused by missing run steps.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-objectsync/objsynch6.png)
 
 ## Object is filtered due to OU filtering
 
 The object is out of sync scope because of the OU filtering configuration. In the example in the following figure, the object belongs to `OU=NoSync,DC=bvtadwbackdc,DC=com`. This OU is not included in the sync scope.
 
-![Screenshot that shows an example of an OU filtering error in PowerShell.](media/tshoot-connect-objectsync/objsynch7.png)
+![Screenshot that shows an example of an OU filtering error in PowerShell.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-objectsync/objsynch7.png)
 
 ## Linked mailbox issue
 
 A linked mailbox is supposed to be associated with an external primary account that's located in a different trusted account forest. If the primary account doesn't exist, Microsoft Entra Connect doesn't sync the user account that corresponds to the linked mailbox in the Exchange forest to the Microsoft Entra tenant.
 
-![Screenshot that shows an example of a linked mailbox error in PowerShell.](media/tshoot-connect-objectsync/objsynch12.png)
+![Screenshot that shows an example of a linked mailbox error in PowerShell.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-objectsync/objsynch12.png)
 
 ## Dynamic distribution group issue
 
 Due to various differences between on-premises Windows Server AD and Microsoft Entra ID, Microsoft Entra Connect doesn't sync dynamic distribution groups to the Microsoft Entra tenant.
 
-![Screenshot that shows an example of a dynamic distribution group error in PowerShell.](media/tshoot-connect-objectsync/objsynch13.png)
+![Screenshot that shows an example of a dynamic distribution group error in PowerShell.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-objectsync/objsynch13.png)
 
 ## HTML report
 
 In addition to analyzing the object, the troubleshooting task generates an HTML report that includes everything that's known about the object. The HTML report can be shared with the support team for further troubleshooting if needed.
 
-![Screenshot that shows an example of an HTML report in PowerShell.](media/tshoot-connect-objectsync/objsynch8.png)
+![Screenshot that shows an example of an HTML report in PowerShell.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-objectsync/objsynch8.png)

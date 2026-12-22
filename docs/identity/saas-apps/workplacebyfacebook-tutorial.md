@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Workplace by Meta single sign-on (SSO) enabled subscription.
 
@@ -63,19 +63,19 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 - Workplace by Meta supports **SP** initiated SSO.
 - Workplace by Meta supports **just-in-time provisioning**.
-- Workplace by Meta supports **[automatic User Provisioning](workplace-by-facebook-provisioning-tutorial)**.
+- Workplace by Meta supports **[automatic User Provisioning](https://learn.microsoft.com/en-us/entra/identity/saas-apps/workplace-by-facebook-provisioning-tutorial)**.
 - Workplace by Meta Mobile application can now be configured with Microsoft Entra ID for enabling SSO. In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 ## Adding Workplace by Meta from the gallery
 
 To configure the integration of Workplace by Meta into Microsoft Entra ID, you need to add Workplace by Meta from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Workplace by Meta** in the search box.
 4. Select **Workplace by Meta** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Workplace by Meta
 
@@ -94,12 +94,12 @@ To configure and test Microsoft Entra SSO with Workplace by Meta, perform the fo
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Workplace by Meta** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     a. In the **Sign on URL** (found in WorkPlace as the Recipient URL) text box, type a URL using the following pattern: `https://.workplace.com/work/saml.php`
@@ -113,14 +113,14 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't the real. Update these values with the actual Sign-On URL, Identifier and Reply URL. See the Authentication page of the Workplace Company Dashboard for the correct values for your Workplace community, this is explained later in the article.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Workplace by Meta** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Workplace by Meta SSO
 
@@ -131,7 +131,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     As part of the SAML authentication process, Workplace may utilize query strings of up to 2.5 kilobytes in size in order to pass parameters to Microsoft Entra ID.
 2. Navigate to **Admin Panel** &gt; **Security** &gt; **Authentication** tab.
 
-    ![Admin Panel](media/workplacebyfacebook-tutorial/security.png)
+    ![Admin Panel](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workplacebyfacebook-tutorial/security.png)
 
     a. Check the **Single-sign on(SSO)** option.
 
@@ -144,7 +144,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     Make sure you check the Password login checkbox too. Admins may need this option for login while doing the certificate rollover in order to stop themselves getting locked out.
 3. In the **Single Sign-On (SSO) Setup** pop-up window, perform the following steps:
 
-    ![Authentication Tab](media/workplacebyfacebook-tutorial/single-sign-on-setup.png)
+    ![Authentication Tab](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workplacebyfacebook-tutorial/single-sign-on-setup.png)
 
     a. In the **Name of the SSO Provider**, enter the SSO instance name like Azureadsso.
 
@@ -203,16 +203,16 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 1. Open Workplace by Meta Mobile application. On the sign in page, select **LOG IN**.
 
-    ![The sign in](media/workplacebyfacebook-tutorial/test05.png)
+    ![The sign in](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workplacebyfacebook-tutorial/test05.png)
 2. Enter your business email and select **CONTINUE**.
 
-    ![The email](media/workplacebyfacebook-tutorial/test02.png)
+    ![The email](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workplacebyfacebook-tutorial/test02.png)
 3. Select **JUST ONCE**.
 
-    ![The once](media/workplacebyfacebook-tutorial/test04.png)
+    ![The once](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workplacebyfacebook-tutorial/test04.png)
 4. Select **Allow**.
 
-    ![The Allow](media/workplacebyfacebook-tutorial/test03.png)
+    ![The Allow](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workplacebyfacebook-tutorial/test03.png)
 5. Finally after successful sign in, the application homepage is displayed.
 
-    ![The Home page](media/workplacebyfacebook-tutorial/test01.png)
+    ![The Home page](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workplacebyfacebook-tutorial/test01.png)

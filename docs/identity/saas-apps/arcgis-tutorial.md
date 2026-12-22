@@ -41,7 +41,7 @@ In this article, you learn how to integrate ArcGIS Online with Microsoft Entra I
 - Enable your users to be automatically signed-in to ArcGIS Online with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-ArcGIS Online is available in the following [national cloud deployments](/en-us/graph/deployments).
+ArcGIS Online is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - ArcGIS Online single sign-on (SSO) enabled subscription.
 
@@ -69,12 +69,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of ArcGIS Online into Microsoft Entra ID, you need to add ArcGIS Online from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **ArcGIS Online** in the search box.
 4. Select **ArcGIS Online** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for ArcGIS Online
 
@@ -93,12 +93,12 @@ To configure and test Microsoft Entra SSO with ArcGIS Online, perform the follow
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **ArcGIS Online** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type a URL using the following pattern: `<COMPANY_NAME>.maps.arcgis.com`
@@ -112,13 +112,13 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign on URL. Contact [ArcGIS Online Client support team](https://support.esri.com/en/) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. To automate the configuration within **ArcGIS Online**, you need to install **My Apps Secure Sign-in browser extension** by selecting **Install the extension**.
 8. After adding extension to the browser, select **setup ArcGIS Online** directs you to the ArcGIS Online application. From there, provide the admin credentials to sign into ArcGIS Online. The browser extension automatically configures the application for you and automate steps in section **Configure ArcGIS Online Single Sign-On**.
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure ArcGIS Online SSO
 
@@ -126,13 +126,13 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. Go to the **Organization** &gt; **Settings**.
 3. In the left menu, select **Security** and select **New SAML login** in the Logins tab.
 
-    ![Screenshot shows Security.](media/arcgis-tutorial/security.png)
+    ![Screenshot shows Security.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/arcgis-tutorial/security.png)
 4. In the **Set SAML login** window, choose the configuration as **One identity provider** and select **Next**.
 
-    ![Screenshot shows Enterprise Logins.](media/arcgis-tutorial/identity-provider.png)
+    ![Screenshot shows Enterprise Logins.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/arcgis-tutorial/identity-provider.png)
 5. On the **Specify properties** tab, perform the following steps:
 
-    ![Screenshot shows Set Identity Provider.](media/arcgis-tutorial/set-saml-login.png)
+    ![Screenshot shows Set Identity Provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/arcgis-tutorial/set-saml-login.png)
 
     a. In the **Name** textbox, type your organization’s name.
 
@@ -152,16 +152,16 @@ In order to enable Microsoft Entra users to log into ArcGIS Online, they must be
 2. Go to the **Organization** &gt; **Members** and select **Invite members**.
 3. Select **Add members without sending invitations** method, and then select **Next**.
 
-    ![Screenshot shows Add Members Automatically.](media/arcgis-tutorial/add-members.png)
+    ![Screenshot shows Add Members Automatically.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/arcgis-tutorial/add-members.png)
 4. In the **Compile member list**, select **New member** and select **Next**.
 5. Fill the required fields in the following page and select **Next**.
 
-    ![Screenshot shows Add and review.](media/arcgis-tutorial/review.png)
+    ![Screenshot shows Add and review.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/arcgis-tutorial/review.png)
 6. In the next page, select the member you want to add and select **Next**.
 7. Set the required member properties in the next page and select **Next**.
 8. In the **Confirm and complete** tab, select **Add members** .
 
-    ![Screenshot shows Add member.](media/arcgis-tutorial/add.png)
+    ![Screenshot shows Add member.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/arcgis-tutorial/add.png)
 
     Note
 

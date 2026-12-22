@@ -38,7 +38,7 @@ This article describes how to set up SCIM provisioning to the Azure Databricks a
 
 Note
 
-You can also sync users and groups from Microsoft Entra ID using [automatic identity management](/en-us/azure/databricks/admin/users-groups/automatic-identity-management/). Automatic identity management does not require you to configure an application in Microsoft Entra ID. It also supports syncing Microsoft Entra ID service principals and nested groups to Azure Databricks, which is not supported using SCIM provisioning. Automatic identity management is enabled by default for accounts created after August 1, 2025.
+You can also sync users and groups from Microsoft Entra ID using [automatic identity management](https://learn.microsoft.com/en-us/azure/databricks/admin/users-groups/automatic-identity-management/). Automatic identity management does not require you to configure an application in Microsoft Entra ID. It also supports syncing Microsoft Entra ID service principals and nested groups to Azure Databricks, which is not supported using SCIM provisioning. Automatic identity management is enabled by default for accounts created after August 1, 2025.
 
 Note
 
@@ -49,9 +49,9 @@ Note
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - An Azure Databricks account with the [Premium plan](https://databricks.com/product/pricing/platform-addons).
 - The **Cloud Application Administrator** role in Microsoft Entra ID.
@@ -60,7 +60,7 @@ Note
 
 Note
 
-To enable the account console and establish your first account admin, see [Establish your first account admin](/en-us/azure/databricks/admin/admin-concepts#establish-first-account-admin).
+To enable the account console and establish your first account admin, see [Establish your first account admin](https://learn.microsoft.com/en-us/azure/databricks/admin/admin-concepts#establish-first-account-admin).
 
 ## Step 1: Configure Azure Databricks
 
@@ -78,7 +78,7 @@ The SCIM token is restricted to the Account SCIM API `/api/2.1/accounts/{account
 
 Before configuring Azure Databricks for automatic user provisioning with Microsoft Entra ID, you need to add Azure Databricks from the Microsoft Entra application gallery to your list of managed SaaS applications.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, search for and select **Azure Databricks SCIM Provisioning Connector**.
 4. Enter a **Name** for the application and select **Add**.
@@ -89,11 +89,11 @@ This section guides you through the steps to configure the Microsoft Entra provi
 
 Important
 
-If you already have SCIM connectors that sync identities directly to your workspaces, you must disable those SCIM connectors when the account-level SCIM connector is enabled. See [Migrate workspace-level SCIM provisioning to the account level](/en-us/azure/databricks/admin/users-groups/scim/aad#migrate).
+If you already have SCIM connectors that sync identities directly to your workspaces, you must disable those SCIM connectors when the account-level SCIM connector is enabled. See [Migrate workspace-level SCIM provisioning to the account level](https://learn.microsoft.com/en-us/azure/databricks/admin/users-groups/scim/aad#migrate).
 
 ### Configure provisioning credentials
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**, and select your **Azure Databricks SCIM Provisioning Connector** application.
 3. Under the **Manage** menu, select **Provisioning**.
 4. Set **Provisioning Mode** to **Automatic**.
@@ -108,7 +108,7 @@ Users and groups assigned to the SCIM application will be provisioned to the Azu
 
 Note
 
-Microsoft Entra ID does not support the automatic provisioning of service principals to Azure Databricks. You can add service principals to your Azure Databricks account by following [Add service principals to your account](/en-us/azure/databricks/admin/users-groups/manage-service-principals#add-sp).
+Microsoft Entra ID does not support the automatic provisioning of service principals to Azure Databricks. You can add service principals to your Azure Databricks account by following [Add service principals to your account](https://learn.microsoft.com/en-us/azure/databricks/admin/users-groups/manage-service-principals#add-sp).
 
 Microsoft Entra ID does not support the automatic provisioning of nested groups to Azure Databricks. Microsoft Entra ID can only read and provision users that are immediate members of the explicitly assigned group. As a workaround, explicitly assign the groups that contain the users who need to be provisioned.
 
@@ -131,9 +131,9 @@ If you remove a user from the account-level SCIM application, that user is deact
 
 Once you configure provisioning, use the following resources to monitor your deployment:
 
-1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs) to determine which users are provisioned successfully or unsuccessfully
-2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user) to see the status of the provisioning cycle and how close it's to completion
-3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status) article.
+1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs.md) to determine which users are provisioned successfully or unsuccessfully
+2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md) to see the status of the provisioning cycle and how close it's to completion
+3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status.md) article.
 
 ## Provisioning tips
 
@@ -152,16 +152,16 @@ Once you configure provisioning, use the following resources to monitor your dep
 
 ## (Optional) Automate SCIM provisioning using Microsoft Graph
 
-[Microsoft Graph](/en-us/graph/auth/auth-concepts) includes authentication and authorization libraries that you can integrate into your application to automate provisioning of users and groups to your Azure Databricks account or workspaces, instead of configuring a SCIM provisioning connector application.
+[Microsoft Graph](https://learn.microsoft.com/en-us/graph/auth/auth-concepts) includes authentication and authorization libraries that you can integrate into your application to automate provisioning of users and groups to your Azure Databricks account or workspaces, instead of configuring a SCIM provisioning connector application.
 
-1. Follow the [instructions for registering an application with Microsoft Graph](/en-us/graph/auth-register-app-v2). Make a note of the **Application ID** and the **Tenant ID** for the application.
+1. Follow the [instructions for registering an application with Microsoft Graph](https://learn.microsoft.com/en-us/graph/auth-register-app-v2). Make a note of the **Application ID** and the **Tenant ID** for the application.
 2. Go to the application's **Overview**page:
     1. Configure a client secret for the application, and make a note of the secret.
     2. Grant the application these permissions:
         - `Application.ReadWrite.All`
         - `Application.ReadWrite.OwnedBy`
-3. Ask a Microsoft Entra ID administrator to [grant admin consent](/en-us/azure/active-directory/manage-apps/grant-admin-consent).
-4. Update your application's code to [add support for Microsoft Graph](/en-us/graph/migrate-azure-ad-graph-planning-checklist).
+3. Ask a Microsoft Entra ID administrator to [grant admin consent](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/grant-admin-consent).
+4. Update your application's code to [add support for Microsoft Graph](https://learn.microsoft.com/en-us/graph/migrate-azure-ad-graph-planning-checklist).
 
 ## Troubleshooting
 
@@ -180,4 +180,4 @@ After the initial sync, Microsoft Entra ID does not sync immediately after you c
 
 ### Microsoft Entra ID provisioning service IP range not accessible
 
-The Microsoft Entra ID provisioning service operates under specific IP ranges. If you need to restrict network access, you must allow traffic from the IP addresses for `AzureActiveDirectory` in the [Azure IP Ranges and Service Tags – Public Cloud](https://www.microsoft.com/en-us/download/) file. Use the `AzureActiveDirectory` service tag, not a subtag such as `AzureActiveDirectory.ServiceEndpoint`. Subtag IP ranges do not include all SCIM provisioning traffic IPs. For more information, see [IP Ranges](/en-us/azure/active-directory/app-provisioning/use-scim-to-provision-users-and-groups).
+The Microsoft Entra ID provisioning service operates under specific IP ranges. If you need to restrict network access, you must allow traffic from the IP addresses for `AzureActiveDirectory` in the [Azure IP Ranges and Service Tags – Public Cloud](https://www.microsoft.com/en-us/download/) file. Use the `AzureActiveDirectory` service tag, not a subtag such as `AzureActiveDirectory.ServiceEndpoint`. Subtag IP ranges do not include all SCIM provisioning traffic IPs. For more information, see [IP Ranges](https://learn.microsoft.com/en-us/azure/active-directory/app-provisioning/use-scim-to-provision-users-and-groups).

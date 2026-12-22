@@ -42,11 +42,11 @@ Before you begin, check your Verified ID and Face Check setup and the permission
 
 ## Prerequisites
 
-- Microsoft Entra ID P1 or an eligible higher license. See [Identity verification licensing](../fundamentals/licensing#identity-verification).
+- Microsoft Entra ID P1 or an eligible higher license. See [Identity verification licensing](../fundamentals/licensing.md#identity-verification).
 - A tenant in the Microsoft public cloud. This preview isn't available in national or sovereign clouds.
-- Users who meet the [high assurance user eligibility requirements](high-assurance#user-eligibility). Invited or external guest users and users who authenticate through federation aren't supported during preview.
-- [Verified ID](verifiable-credentials-configure-tenant-quick) enabled and [Face Check](using-facecheck) configured in your tenant.
-- The [Authentication Policy Administrator](../identity/role-based-access-control/permissions-reference#authentication-policy-administrator) or [Global Administrator](../identity/role-based-access-control/permissions-reference#global-administrator) role in the tenant. Use Authentication Policy Administrator for least privilege. Use Global Administrator only if no other role combination meets your needs.
+- Users who meet the [high assurance user eligibility requirements](high-assurance.md#user-eligibility). Invited or external guest users and users who authenticate through federation aren't supported during preview.
+- [Verified ID](verifiable-credentials-configure-tenant-quick.md) enabled and [Face Check](using-facecheck.md) configured in your tenant.
+- The [Authentication Policy Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-policy-administrator) or [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) role in the tenant. Use Authentication Policy Administrator for least privilege. Use Global Administrator only if no other role combination meets your needs.
 - The Contributor or Billing Administrator role for your Azure subscription (required for identity verification provider subscription).
 - An identity verification provider configuration or a tenant-issued credential in Verified ID with required claims, such as a photo, depending on the profile purpose. Identity verification providers are configured and purchased through the [Microsoft Security Store](https://securitystore.microsoft.com/).
 
@@ -60,19 +60,19 @@ The **Getting started** tab shows the setup checklist and identity verification 
 
     | Setup task | What to configure |
     | --- | --- |
-    | **Set up Face Check for Verified ID** | Configure [Face Check](using-facecheck) to match a live selfie to a verified credential. |
+    | **Set up Face Check for Verified ID** | Configure [Face Check](using-facecheck.md) to match a live selfie to a verified credential. |
     | **Choose how to verify identities** | Subscribe to or select an identity verification provider through the [Microsoft Security Store](https://securitystore.microsoft.com/), or use a tenant-issued credential in Verified ID, depending on the profile purpose. |
     | **Turn on passkeys** | For account recovery, enable passkeys (FIDO2) in the Authentication methods policy so users can register a passkey after recovering access. |
     | **Create your first identity verification profile** | Start the wizard to configure the profile's purpose, mode, user groups, verification method, and account validation. |
 
-    [![Screenshot of the Getting started tab with the Face Check, verification method, passkeys, and first-profile setup checklist.](media/how-to-create-id-verification-profile/getting-started.png)](media/how-to-create-id-verification-profile/getting-started.png#lightbox)
+    [![Screenshot of the Getting started tab with the Face Check, verification method, passkeys, and first-profile setup checklist.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/getting-started.png)](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/getting-started.png#lightbox)
 4. Select **Create your first identity verification profile** to start the wizard. If you already have profiles, select **Profiles** &gt; **Create profile** instead.
 
-The checklist shows your tenant's setup status. The completed tasks in the screenshot are examples, not confirmation that those tasks are complete in your tenant. For account recovery, profile creation doesn't replace [enabling the tenant's Account recovery policy](../identity/authentication/how-to-account-recovery-enable).
+The checklist shows your tenant's setup status. The completed tasks in the screenshot are examples, not confirmation that those tasks are complete in your tenant. For account recovery, profile creation doesn't replace [enabling the tenant's Account recovery policy](../identity/authentication/how-to-account-recovery-enable.md).
 
 Tip
 
-For account recovery, select **Estimate savings** on the Account recovery overview page to compare potential cost savings and time gained against help desk recovery. For details, see [Estimate cost savings for account recovery](../identity/authentication/how-to-account-recovery-cost-savings-estimator).
+For account recovery, select **Estimate savings** on the Account recovery overview page to compare potential cost savings and time gained against help desk recovery. For details, see [Estimate cost savings for account recovery](../identity/authentication/how-to-account-recovery-cost-savings-estimator.md).
 
 ## Add profile details
 
@@ -89,7 +89,7 @@ Choose the purpose for the scenario you're configuring:
     For account recovery, select **Recovery**. To use tenant-issued credentials for verification at sign-in, select **Verification**.
 3. Select **Next**.
 
-[![Screenshot of profile details with name, description, and the four profile-purpose choices.](media/how-to-create-id-verification-profile/profile-details.png)](media/how-to-create-id-verification-profile/profile-details.png#lightbox)
+[![Screenshot of profile details with name, description, and the four profile-purpose choices.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/profile-details.png)](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/profile-details.png#lightbox)
 
 ## Choose a profile mode
 
@@ -107,7 +107,7 @@ Note
 
 Start with **Evaluation** mode and a small group of users. Successful evaluation doesn't recover an account or complete onboarding. Move the profile to **Production** when you're ready to enable the full journey.
 
-[![Screenshot of Evaluation and Production modes showing their different verification and recovery outcomes.](media/how-to-create-id-verification-profile/profile-mode.png)](media/how-to-create-id-verification-profile/profile-mode.png#lightbox)
+[![Screenshot of Evaluation and Production modes showing their different verification and recovery outcomes.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/profile-mode.png)](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/profile-mode.png#lightbox)
 
 ## Select user groups
 
@@ -122,7 +122,7 @@ Important
 3. Review **Exclude** carefully. Exclusions are feature-wide.
 4. Select **Next**.
 
-[![Screenshot of user group selection with a selected group included in the profile.](media/how-to-create-id-verification-profile/user-groups.png)](media/how-to-create-id-verification-profile/user-groups.png#lightbox)
+[![Screenshot of user group selection with a selected group included in the profile.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/user-groups.png)](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/user-groups.png#lightbox)
 
 ## Select a verification method
 
@@ -133,9 +133,9 @@ The available methods depend on the profile purpose:
 3. If you choose **Tenant issued credentials**, select a credential configured in your tenant.
 4. Select **Next**.
 
-![Screenshot of the two verification methods available for a Verification-purpose profile.](media/how-to-create-id-verification-profile/verification-method.png)
+![Screenshot of the two verification methods available for a Verification-purpose profile.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/verification-method.png)
 
-![Screenshot of the Tenant issued credentials method with Verified Employee selected.](media/how-to-create-id-verification-profile/tenant-issued-credential.png)
+![Screenshot of the Tenant issued credentials method with Verified Employee selected.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/tenant-issued-credential.png)
 
 Tenant-issued credentials aren't available for Onboarding or Recovery. If you need tenant-issued credentials, return to **Profile details** and confirm that **Verification** is selected. Create separate profiles if you need both verification methods.
 
@@ -162,7 +162,7 @@ Configure how claims from the selected verification method are matched against u
 
 The screenshot shows a provider-based name-matching example. **Matches exactly** and **Contains** are example selections, not recommended defaults. Choose mappings and rules that work with the selected credential, your directory data, and your verification requirements.
 
-[![Screenshot of first-name and last-name mappings with example match rules and optional additional checks.](media/how-to-create-id-verification-profile/account-validation.png)](media/how-to-create-id-verification-profile/account-validation.png#lightbox)
+[![Screenshot of first-name and last-name mappings with example match rules and optional additional checks.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/account-validation.png)](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/account-validation.png#lightbox)
 
 For identity verification profiles that use directory matching, verify that the mapped user properties are populated and satisfy the configured match rules before enabling the journey. Blank or mismatched values can prevent account validation. If you use only a custom authentication extension, validate user readiness against the extension's requirements instead.
 
@@ -173,7 +173,7 @@ For account recovery, one custom authentication extension is currently supported
 Use a custom authentication extension to validate verified claims against your organization's records. The extension can supplement directory matching or replace it entirely:
 
 1. Turn on **Turn on additional checks**.
-2. Select an existing **Custom authentication extension**. If you need a new extension, use **Create new extension** and follow [Create a custom authentication extension for account recovery claim validation](../identity-platform/tutorial-custom-authentication-extension-account-recovery).
+2. Select an existing **Custom authentication extension**. If you need a new extension, use **Create new extension** and follow [Create a custom authentication extension for account recovery claim validation](../identity-platform/tutorial-custom-authentication-extension-account-recovery.md).
 3. Review the claims sent to the extension.
 4. Choose how the extension participates in account validation:
 
@@ -182,7 +182,7 @@ Use a custom authentication extension to validate verified claims against your o
 
 If you use only directory matching and don't need a custom extension, leave **Turn on additional checks** off. After reviewing the selected validation approach, select **Next**.
 
-[![Screenshot of additional checks enabled with a custom extension and the extension-only validation option.](media/how-to-create-id-verification-profile/custom-extension.png)](media/how-to-create-id-verification-profile/custom-extension.png#lightbox)
+[![Screenshot of additional checks enabled with a custom extension and the extension-only validation option.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/custom-extension.png)](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/custom-extension.png#lightbox)
 
 ## Review Conditional Access
 
@@ -196,9 +196,9 @@ For a **Verification** profile to take effect at sign-in, a Conditional Access p
 
 Creating a profile doesn't automatically create a Conditional Access policy. If you choose to prefill a policy, review and save it separately after creating the profile. Choosing **Skip for now** doesn't remove the policy requirement for verification at sign-in.
 
-[![Screenshot of the options to skip Conditional Access setup or prefill a policy after profile creation.](media/how-to-create-id-verification-profile/conditional-access.png)](media/how-to-create-id-verification-profile/conditional-access.png#lightbox)
+[![Screenshot of the options to skip Conditional Access setup or prefill a policy after profile creation.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/conditional-access.png)](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/conditional-access.png#lightbox)
 
-For recovery policy considerations, see [Protect onboarding and recovery with Conditional Access](../identity/conditional-access/policy-require-identity-verification).
+For recovery policy considerations, see [Protect onboarding and recovery with Conditional Access](../identity/conditional-access/policy-require-identity-verification.md).
 
 ## Review and finalize
 
@@ -224,9 +224,9 @@ Creating a profile also turns on Verified ID as an authentication method for all
 5. Confirm that the profile appears in **Profiles**.
 6. Reopen the profile and verify that the saved settings match your choices.
 
-[![Screenshot of a sample profile review with purpose, mode, user group, and verification provider.](media/how-to-create-id-verification-profile/review-finalize.png)](media/how-to-create-id-verification-profile/review-finalize.png#lightbox)
+[![Screenshot of a sample profile review with purpose, mode, user group, and verification provider.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/review-finalize.png)](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/review-finalize.png#lightbox)
 
-![Screenshot of the review summary showing claim mappings, match confidence, and the selected custom authentication extension.](media/how-to-create-id-verification-profile/review-validation.png)
+![Screenshot of the review summary showing claim mappings, match confidence, and the selected custom authentication extension.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/review-validation.png)
 
 ## Manage ID verification profiles
 
@@ -250,13 +250,13 @@ Use the **Profiles** tab to review existing profiles and maintain their configur
     | Copy action | Duplicate a profile as a starting point for another profile. |
     | Delete action | Remove a profile you no longer need. |
 
-[![Screenshot of the Profiles tab with profile priority, mode, status, management commands, and copy and delete actions.](media/how-to-create-id-verification-profile/profiles-list.png)](media/how-to-create-id-verification-profile/profiles-list.png#lightbox)
+[![Screenshot of the Profiles tab with profile priority, mode, status, management commands, and copy and delete actions.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/profiles-list.png)](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-create-id-verification-profile/profiles-list.png#lightbox)
 
 ## Verify user profiles are ready for account recovery
 
 For recovery profiles that use directory matching, check the user properties mapped in the profile. The steps below apply to profiles that map first-name and last-name claims. For other directory mappings, check the corresponding user properties instead. If the profile uses only a custom authentication extension, validate readiness against the extension's requirements rather than this name-field checklist.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Go to **Entra ID** &gt; **Users** &gt; **All users**, and select a user in the recovery profile's scope.
 3. Select **Edit properties**.
 4. Confirm that **First name** and **Last name** are filled in and match the user's government-issued identification. Correct blank or inaccurate properties before enabling recovery for that user, and save any changes.

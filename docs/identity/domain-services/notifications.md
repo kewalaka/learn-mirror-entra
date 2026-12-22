@@ -44,7 +44,7 @@ To alert you of issues with a managed domain, you can configure email notificati
 
 The following example email notification indicates a critical warning or alert was generated on the managed domain:
 
-![Example email notification](media/entra-domain-services-alerts/email-alert.png)
+![Example email notification](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-alerts/email-alert.png)
 
 Warning
 
@@ -52,13 +52,13 @@ Always make sure that the email comes from a verified Microsoft sender before yo
 
 ### Why would I receive email notifications?
 
-Domain Services sends email notifications for important updates about the managed domain. These notifications are only for urgent issues that impact the service and should be addressed immediately. Each email notification is triggered by an alert on the managed domain. The alerts also appear in the Microsoft Entra admin center and can be viewed on the [Domain Services health page](check-health).
+Domain Services sends email notifications for important updates about the managed domain. These notifications are only for urgent issues that impact the service and should be addressed immediately. Each email notification is triggered by an alert on the managed domain. The alerts also appear in the Microsoft Entra admin center and can be viewed on the [Domain Services health page](check-health.md).
 
 Domain Services doesn't send emails for advertisement, updates, or sales purposes.
 
 ### When do I receive email notifications?
 
-A notification is sent immediately when a [new alert](troubleshoot-alerts) is found on a managed domain. If the alert isn't resolved, another email notification is sent as a reminder every four days.
+A notification is sent immediately when a [new alert](troubleshoot-alerts.md) is found on a managed domain. If the alert isn't resolved, another email notification is sent as a reminder every four days.
 
 ### Who should receive the email notifications?
 
@@ -72,7 +72,7 @@ You can also choose to have highly privileged roles in the Microsoft Entra direc
 
 To review the existing email notification recipients, or add recipients, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator).
 2. Search for and select **Microsoft Entra Domain Services**.
 3. Select your managed domain, such as *aaddscontoso.com*.
 4. On the left-hand side of the Domain Services resource window, select **Notification settings**. The existing recipients for email notifications are shown.

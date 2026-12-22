@@ -43,7 +43,7 @@ This scenario works **only** when AD FS is the federated identity provider that 
 
 ## Prerequisites
 
-- AD FS federated as an identity provider for single sign-on; see [Setting up AD FS and Enabling Single Sign-On to Office 365](/en-us/archive/blogs/canitpro/step-by-step-setting-up-ad-fs-and-enabling-single-sign-on-to-office-365) for an example.
+- AD FS federated as an identity provider for single sign-on; see [Setting up AD FS and Enabling Single Sign-On to Office 365](https://learn.microsoft.com/en-us/archive/blogs/canitpro/step-by-step-setting-up-ad-fs-and-enabling-single-sign-on-to-office-365) for an example.
 - A rest client to make HTTP requests.
 
 ## Scenario overview
@@ -54,7 +54,7 @@ The SAML assertion is posted to the OAuth token endpoint. The endpoint processes
 
 ### Register the application with Microsoft Entra ID
 
-To register the application with Microsoft Entra ID, complete the steps in the [Register an application with the Microsoft identity platform](quickstart-register-app) article.
+To register the application with Microsoft Entra ID, complete the steps in the [Register an application with the Microsoft identity platform](quickstart-register-app.md) article.
 
 ### Get the SAML assertion from AD FS
 

@@ -76,7 +76,7 @@ By default, *BypassDirSyncOverridesEnabled* feature is turned off. Enabling *Byp
 
 ### Enable the BypassDirSyncOverridesEnabled feature:
 
-To enable BypassDirSyncOverridesEnabled feature, use the [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview) module.
+To enable BypassDirSyncOverridesEnabled feature, use the [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview) module.
 
 ```powershell
 Connect-MgGraph -Scopes "Directory.ReadWrite.All"

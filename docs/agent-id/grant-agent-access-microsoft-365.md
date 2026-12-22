@@ -51,15 +51,15 @@ You can grant delegated permissions to an agent identity in three ways:
 | Admin consent endpoint | An administrator, for the organization | The permission requires administrator consent, or the organization approves the agent in advance. |
 | Microsoft Graph | An administrator or automation, for the organization or one user | You grant consent programmatically, such as when you provision an agent. |
 
-Methods 1 and 2 use the agent identity's client ID; method 3 uses its service principal object ID. For identifier meanings, see [Record the identifiers for your scenario](key-concepts#record-the-identifiers-for-your-scenario).
+Methods 1 and 2 use the agent identity's client ID; method 3 uses its service principal object ID. For identifier meanings, see [Record the identifiers for your scenario](key-concepts.md#record-the-identifiers-for-your-scenario).
 
-For an introduction to scopes and consent, see [OAuth 2.0 scopes and OpenID Connect scopes](/en-us/entra/identity-platform/scopes-oidc) and [Permissions and consent in the Microsoft identity platform](/en-us/entra/identity-platform/permissions-consent-overview).
+For an introduction to scopes and consent, see [OAuth 2.0 scopes and OpenID Connect scopes](../identity-platform/scopes-oidc.md) and [Permissions and consent in the Microsoft identity platform](../identity-platform/permissions-consent-overview.md).
 
 ## Choose delegated permissions
 
 Start with the operations the agent performs, and identify the least-privileged delegated permissions that support them:
 
-- For Microsoft Graph, use the [Microsoft Graph permissions reference](/en-us/graph/permissions-reference).
+- For Microsoft Graph, use the [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference).
 - For a custom API, use the scopes exposed by the API owner.
 - Check whether each permission allows user consent or requires administrator consent.
 
@@ -83,7 +83,7 @@ https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/authorize
 
 Replace the example scope with the fully qualified downstream scopes the agent needs. Validate `state` when the browser returns to the redirect URI to prevent request forgery.
 
-For authorization-request parameters, see the [OAuth 2.0 authorization code flow](/en-us/entra/identity-platform/v2-oauth2-auth-code-flow).
+For authorization-request parameters, see the [OAuth 2.0 authorization code flow](../identity-platform/v2-oauth2-auth-code-flow.md).
 
 ## Method 2: Request administrator consent with the admin consent endpoint
 

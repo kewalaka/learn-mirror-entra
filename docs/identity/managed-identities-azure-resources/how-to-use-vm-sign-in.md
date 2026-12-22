@@ -41,22 +41,22 @@ This article provides PowerShell and CLI script examples for sign-in using manag
 
 Note
 
-We recommend that you use the Azure Az PowerShell module to interact with Azure. See [Install Azure PowerShell](/en-us/powershell/azure/install-azure-powershell) to get started. To learn how to migrate to the Az PowerShell module, see [Migrate Azure PowerShell from AzureRM to Az](/en-us/powershell/azure/migrate-from-azurerm-to-az).
+We recommend that you use the Azure Az PowerShell module to interact with Azure. See [Install Azure PowerShell](https://learn.microsoft.com/en-us/powershell/azure/install-azure-powershell) to get started. To learn how to migrate to the Az PowerShell module, see [Migrate Azure PowerShell from AzureRM to Az](https://learn.microsoft.com/en-us/powershell/azure/migrate-from-azurerm-to-az).
 
 ## Prerequisites
 
-- If you're not familiar with the managed identities for Azure resources feature, see this [overview](overview). If you don't have an Azure account, [sign up for a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you continue.
+- If you're not familiar with the managed identities for Azure resources feature, see this [overview](overview.md). If you don't have an Azure account, [sign up for a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you continue.
 
-If you plan to use the Azure PowerShell or Azure CLI examples in this article, be sure to install the latest version of [Azure PowerShell](/en-us/powershell/azure/install-azure-powershell) or [Azure CLI](/en-us/cli/azure/install-azure-cli).
+If you plan to use the Azure PowerShell or Azure CLI examples in this article, be sure to install the latest version of [Azure PowerShell](https://learn.microsoft.com/en-us/powershell/azure/install-azure-powershell) or [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli).
 
 Important
 
-- All sample script in this article assumes the command-line client is running on a VM with managed identities for Azure resources enabled. Use the VM "Connect" feature in the Azure portal, to remotely connect to your VM. For details on enabling managed identities for Azure resources on a VM, see [Configure managed identities for Azure resources on a VM using the Azure portal](qs-configure-portal-windows-vm), or one of the variant articles (using PowerShell, CLI, a template, or an Azure SDK).
-- To prevent errors during resource access, the VM's managed identity must be given at least "Reader" access at the appropriate scope (the VM or higher) to allow Azure Resource Manager operations on the VM. See [Assign managed identities for Azure resources access to a resource using the Azure portal](grant-managed-identity-resource-access-azure-portal) for details.
+- All sample script in this article assumes the command-line client is running on a VM with managed identities for Azure resources enabled. Use the VM "Connect" feature in the Azure portal, to remotely connect to your VM. For details on enabling managed identities for Azure resources on a VM, see [Configure managed identities for Azure resources on a VM using the Azure portal](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-portal-windows-vm), or one of the variant articles (using PowerShell, CLI, a template, or an Azure SDK).
+- To prevent errors during resource access, the VM's managed identity must be given at least "Reader" access at the appropriate scope (the VM or higher) to allow Azure Resource Manager operations on the VM. See [Assign managed identities for Azure resources access to a resource using the Azure portal](grant-managed-identity-resource-access-azure-portal.md) for details.
 
 ## Overview
 
-Managed identities for Azure resources provide a [service principal object](../../identity-platform/developer-glossary#service-principal-object) , which is [created upon enabling managed identities for Azure resources](overview) on the VM. The service principal can be given access to Azure resources, and used as an identity by script/command-line clients for sign-in and resource access. Traditionally, in order to access secured resources under its own identity, a script client would need to:
+Managed identities for Azure resources provide a [service principal object](../../identity-platform/developer-glossary.md#service-principal-object) , which is [created upon enabling managed identities for Azure resources](overview.md) on the VM. The service principal can be given access to Azure resources, and used as an identity by script/command-line clients for sign-in and resource access. Traditionally, in order to access secured resources under its own identity, a script client would need to:
 
 - be registered and consented with Microsoft Entra ID as a confidential/web client application
 - sign in under its service principal, using the app's credentials (which are likely embedded in the script)
@@ -95,7 +95,7 @@ The following script demonstrates how to:
 
 ## Resource IDs for Azure services
 
-See [Azure services that support Microsoft Entra authentication](managed-identities-status) for a list of resources that support Microsoft Entra ID and have been tested with managed identities for Azure resources, and their respective resource IDs.
+See [Azure services that support Microsoft Entra authentication](managed-identities-status.md) for a list of resources that support Microsoft Entra ID and have been tested with managed identities for Azure resources, and their respective resource IDs.
 
 ## Error handling guidance
 

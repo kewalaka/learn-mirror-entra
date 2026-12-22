@@ -45,7 +45,7 @@ If you can't use Microsoft Cloud Sync as recommended by the wizard, you can run 
 
 If you provision Microsoft 365 groups to AD DS, you can keep using Group Writeback v1.
 
-Group writeback is a feature that you can use to write cloud groups back to your on-premises Active Directory instance by using Microsoft Entra Connect Sync. Group writeback V2 using Microsoft Entra Connect was deprecated. Group writeback V1 using Microsoft Entra Connect still functions, and you should use it if you're synchronizing Microsoft 365 groups. This version of group writeback is being replaced with [Microsoft Entra Cloud Sync group provisioning to Active Directory](../group-writeback-cloud-sync). The V1 functionality continues to work until Microsoft Entra Cloud Sync supports synchronizing Microsoft 365 groups.
+Group writeback is a feature that you can use to write cloud groups back to your on-premises Active Directory instance by using Microsoft Entra Connect Sync. Group writeback V2 using Microsoft Entra Connect was deprecated. Group writeback V1 using Microsoft Entra Connect still functions, and you should use it if you're synchronizing Microsoft 365 groups. This version of group writeback is being replaced with [Microsoft Entra Cloud Sync group provisioning to Active Directory](../group-writeback-cloud-sync.md). The V1 functionality continues to work until Microsoft Entra Cloud Sync supports synchronizing Microsoft 365 groups.
 
 This article provides information and walks you through how to enable group writeback V1.
 
@@ -86,7 +86,7 @@ To enable group writeback, follow these steps:
 
     Groups that are written back from Microsoft Entra ID to Active Directory have a source of authority in the cloud. Any changes made on-premises to groups that are written back from Microsoft Entra ID are overwritten in the next sync cycle.
 
-    [![Screenshot that shows selecting the Writeback group Distinguished Name with cloud Display Name option.](media/how-to-connect-group-writeback/optional-group-writeback-1.png)](media/how-to-connect-group-writeback/optional-group-writeback-1.png#lightbox)
+    [![Screenshot that shows selecting the Writeback group Distinguished Name with cloud Display Name option.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-group-writeback/optional-group-writeback-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-group-writeback/optional-group-writeback-1.png#lightbox)
 8. On the **Ready to configure** page, select **Configure**.
 9. When the wizard is complete, on the **Configuration complete** page, select **Exit**.
 10. Open Windows PowerShell as an administrator on the Microsoft Entra Connect server, and run the following commands:
@@ -103,7 +103,7 @@ To enable group writeback, follow these steps:
     Set-ADSyncUnifiedGroupWritebackPermissions -ADConnectorAccountDN $AzureADConnectSWritebackAccountDN -ADObjectDN $GroupWritebackOU
     ```
 
-For more information on how to configure Microsoft 365 groups, see [Configure Microsoft 365 groups with on-premises Exchange hybrid](/en-us/exchange/hybrid-deployment/set-up-microsoft-365-groups#enable-group-writeback-in-azure-ad-connect).
+For more information on how to configure Microsoft 365 groups, see [Configure Microsoft 365 groups with on-premises Exchange hybrid](https://learn.microsoft.com/en-us/exchange/hybrid-deployment/set-up-microsoft-365-groups#enable-group-writeback-in-azure-ad-connect).
 
 ## Disable group writeback
 
@@ -114,7 +114,7 @@ To disable group writeback, follow these steps:
 
     When you disable group writeback, any groups that were previously created with this feature are deleted from your local Active Directory instance on the next sync cycle.
 
-    ![Screenshot that shows the Group writeback checkbox to clear.](media/how-to-connect-group-writeback/group-1.png)
+    ![Screenshot that shows the Group writeback checkbox to clear.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-group-writeback/group-1.png)
 3. Select **Next**.
 4. Select **Configure**.
 
@@ -129,12 +129,12 @@ The following sections provide guidance on how to modify the default behavior fo
 Because the default synchronization rule that limits the group size is created when group writeback is enabled, you must complete the following steps after you enable group writeback:
 
 1. On your Microsoft Entra Connect server, open a PowerShell prompt as an administrator.
-2. Disable the [Microsoft Entra Connect Sync scheduler](how-to-connect-sync-feature-scheduler):
+2. Disable the [Microsoft Entra Connect Sync scheduler](how-to-connect-sync-feature-scheduler.md):
 
     ```PowerShell
     Set-ADSyncScheduler -SyncCycleEnabled $false 
     ```
-3. Open the [Synchronization Rules Editor](how-to-connect-create-custom-sync-rule).
+3. Open the [Synchronization Rules Editor](how-to-connect-create-custom-sync-rule.md).
 4. Set the direction to **Outbound**.
 5. Locate and disable the **Out to AD – Group Writeback Member Limit** synchronization rule.
 6. Enable the Microsoft Entra Connect Sync scheduler:

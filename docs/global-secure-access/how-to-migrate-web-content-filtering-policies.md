@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Global Secure Access provides a guided experience to migrate your existing web content filtering (V1) policies to the web filtering (V2) object model. Migration aggregates the V1 policies linked to a security profile into rules under a single, enabled V2 web filtering policy. It preserves each policy's destinations, action, and priority while maintaining continuous enforcement, so you don't have to recreate policies by hand. Because V1 and V2 evaluate policies differently, the combined outcome across profiles might change after migration.
 
-This article explains how the migration experience works, which scenarios are supported and unsupported, what migration does to your policies, and how to monitor migration status. For a conceptual overview of the V2 model, see [Web filtering in Global Secure Access (V2)](concept-web-filtering).
+This article explains how the migration experience works, which scenarios are supported and unsupported, what migration does to your policies, and how to monitor migration status. For a conceptual overview of the V2 model, see [Web filtering in Global Secure Access (V2)](concept-web-filtering.md).
 
 ## Overview
 
@@ -52,7 +52,7 @@ Existing V1 web content filtering policies continue to function unchanged until 
 
 - The Global Secure Access Administrator role to manage web filtering policies and security profiles.
 - One or more existing V1 web content filtering policies linked to a security profile.
-- A review of the V2 concepts before you migrate. For more information, see [Web filtering in Global Secure Access (V2)](concept-web-filtering).
+- A review of the V2 concepts before you migrate. For more information, see [Web filtering in Global Secure Access (V2)](concept-web-filtering.md).
 
 ## How the guided migration works
 
@@ -117,7 +117,7 @@ A tenant with two V1 web filtering policies, `WebFiltering-Allow` and `WebFilter
 
 Important
 
-The FQDN destination type doesn't exist in V2. When a V1 FQDN policy is migrated, its destination is expressed as a URL and follows URL matching logic, which can match sub-paths rather than only the exact host. Review migrated FQDN destinations to confirm they match the traffic you intend. For more information, see [Web filtering in Global Secure Access (V2)](concept-web-filtering).
+The FQDN destination type doesn't exist in V2. When a V1 FQDN policy is migrated, its destination is expressed as a URL and follows URL matching logic, which can match sub-paths rather than only the exact host. Review migrated FQDN destinations to confirm they match the traffic you intend. For more information, see [Web filtering in Global Secure Access (V2)](concept-web-filtering.md).
 
 ## V1 and V2 coexistence during migration
 
@@ -130,7 +130,7 @@ Migration preserves each individual policy's configuration, but because V1 and V
 - V1 policies stack across all profiles; a V2 policy doesn't. In V1, every policy linked to every applicable profile is evaluated. In V2, only the first profile that has a V2 policy is consulted. Profiles below it aren't evaluated by the V2 module.
 - A V2 policy always produces an outcome (a matched rule or its default action), whereas a V1 policy acts only when a rule matches.
 
-For details about how the two modules run in sequence, see [Web filtering in Global Secure Access (V2)](concept-web-filtering). Review the following scenarios and revalidate enforcement after you migrate.
+For details about how the two modules run in sequence, see [Web filtering in Global Secure Access (V2)](concept-web-filtering.md). Review the following scenarios and revalidate enforcement after you migrate.
 
 ### A V1 allow-all can stop shadowing a block after migration
 

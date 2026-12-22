@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Use [Rego](https://www.openpolicyagent.org/docs/policy-language) to author a custom Microsoft Entra resource policy when a built-in policy doesn't meet your requirements. Rego evaluates structured data against declarative rules. Resource policy uses those rules to identify noncompliant Microsoft Graph requests.
 
-You don't need to author Rego to [assign a built-in policy](resource-policy-quickstart-portal).
+You don't need to author Rego to [assign a built-in policy](resource-policy-quickstart-portal.md).
 
 ## Required policy structure
 
@@ -61,13 +61,13 @@ An assignment's own `uniqueName` is a separate identifier. It uses the same char
 
 The optional metadata `category` accepts `notSpecified`, `workloadIdentity`, `identityAndTenant`, `privilegedAccess`, `zeroTrust`, `agenticIdentity`, or `networkAccess`.
 
-Resource policy supports a restricted set of native Rego built-ins. Check [Disabled Rego built-in functions](resource-policy-service-limits#disabled-rego-built-in-functions) before using a function from the broader Rego language.
+Resource policy supports a restricted set of native Rego built-ins. Check [Disabled Rego built-in functions](resource-policy-service-limits.md#disabled-rego-built-in-functions) before using a function from the broader Rego language.
 
 For general language guidance, see the [Open Policy Agent policy language documentation](https://www.openpolicyagent.org/docs/policy-language).
 
 ## Applicability metadata
 
-In `__metadata__.selector`, set `resourceName` to a [supported resource type or action](resource-policy-supported-resources). Set `operations` to a nonempty array of the operations that the policy evaluates. Use the exact casing shown for resource names and operations.
+In `__metadata__.selector`, set `resourceName` to a [supported resource type or action](resource-policy-supported-resources.md). Set `operations` to a nonempty array of the operations that the policy evaluates. Use the exact casing shown for resource names and operations.
 
 | Operation | Use |
 | --- | --- |
@@ -115,7 +115,7 @@ This policy targets creation only. An update payload can omit unchanged properti
 
 ## Format policy source
 
-Keep each line within 1,024 characters. Longer lines return `line exceeds maximum column width of 1024`, even when the policy is within the [definition-size limit](resource-policy-service-limits#definitions-assignments-and-content).
+Keep each line within 1,024 characters. Longer lines return `line exceeds maximum column width of 1024`, even when the policy is within the [definition-size limit](resource-policy-service-limits.md#definitions-assignments-and-content).
 
 Split objects, arrays, and rule bodies across lines. For a long description, use a raw multiline string enclosed in backticks, as in this metadata fragment:
 
@@ -143,7 +143,7 @@ The `deny` rule can return a Boolean or an object with a Boolean `result` and a 
 - A false result identifies a compliant request.
 - A true result identifies a noncompliant request.
 
-The rule doesn't determine whether the request is blocked. The assignment's `enforcementMode` controls that behavior. See [How resource policy evaluation works](resource-policy-evaluation).
+The rule doesn't determine whether the request is blocked. The assignment's `enforcementMode` controls that behavior. See [How resource policy evaluation works](resource-policy-evaluation.md).
 
 Note
 
@@ -162,7 +162,7 @@ The service normalizes the request into an `input` object before evaluation.
 | `input.request.resourceKeys` | Keys of the target resource, when the request identifies an existing resource. |
 | `input.resource` | The normalized request body, when the request has a body. |
 
-For example, the following request creates a security group with two existing users as members. It includes the [required group properties](/en-us/graph/api/group-post-groups?view=graph-rest-1.0&amp;preserve-view=true) and uses `members@odata.bind` for the member references:
+For example, the following request creates a security group with two existing users as members. It includes the [required group properties](https://learn.microsoft.com/en-us/graph/api/group-post-groups?view=graph-rest-1.0&preserve-view=true) and uses `members@odata.bind` for the member references:
 
 ```http
 POST https://graph.microsoft.com/v1.0/groups
@@ -221,7 +221,7 @@ The request URI contributes only the `groups` segment to `input.request.uriSegme
 
 Properties can be absent. For example, the request might not have a body or a target resource key. Don't treat an absent property as proof of a particular identity type. `input.request.authContext.isAppOnly` is a Boolean.
 
-Use the evaluation action's `includeNormalizedRequestInput` option to inspect the service-generated input. See [Test and troubleshoot a resource policy](resource-policy-test-troubleshoot).
+Use the evaluation action's `includeNormalizedRequestInput` option to inspect the service-generated input. See [Test and troubleshoot a resource policy](resource-policy-test-troubleshoot.md).
 
 ## Parameters and defaults
 
@@ -239,13 +239,13 @@ For example, use `params.required_prefix` after this import. Update the import w
 
 Rego `default` declarations must use constant expressions. Don't put references to `input`, other rules, or function calls in a default declaration.
 
-For schema and assignment-value examples, see [Resource policy parameters](resource-policy-parameters).
+For schema and assignment-value examples, see [Resource policy parameters](resource-policy-parameters.md).
 
 ## Read additional Microsoft Graph data
 
 Some requirements need information that isn't in the request body. Use `fetchAsPolicy()` for additional read-only Microsoft Graph requests. It uses a configured, customer-owned privileged-read application independently of the request caller's permissions.
 
-Configure the [privileged-read application](resource-policy-privileged-read-app) before creating or updating a definition that uses this function.
+Configure the [privileged-read application](resource-policy-privileged-read-app.md) before creating or updating a definition that uses this function.
 
 The function takes a request object containing `relativePathUri`, including the Microsoft Graph API version. The result contains an HTTP response `code` and response `data`.
 
@@ -326,9 +326,9 @@ This fragment focuses on fetching and processing a collection. It assumes applic
 **Additional read considerations**
 
 - Live reads of entities or entity collections require `$select` with explicit properties when the entity type has selectable properties. Wildcards aren't supported. Direct property and `/$ref` requests don't require a root `$select`. Expanded entities also require explicit selections, except for count-only expansions. Simulated fetch responses don't enforce these requirements.
-- Additional reads increase latency and consume Microsoft Graph request capacity. Request only the properties you need, prefer a specific resource to a collection, and don't rely on paging. Keep calls within the [additional-read limits](resource-policy-service-limits#additional-read-limits).
-- The [privileged-read application](resource-policy-privileged-read-app) can access data that the request caller can't. A policy can expose that data in its results, such as denial reasons. Grant the application only the read permissions your policies need, and don't include sensitive data in reasons.
-- To use [evaluatePolicy](/en-us/graph/api/resourcepolicyroot-evaluatepolicy?view=graph-rest-beta&amp;preserve-view=true) with live `fetchAsPolicy()` reads, the calling app needs `ResourcePolicyDefinition.ReadWrite.All` in addition to `ResourcePolicyEvaluation.Read.All`. For delegated access, the signed-in user also needs the [Resource Policy Administrator](../../identity/role-based-access-control/permissions-reference#resource-policy-administrator) or [Global Administrator](../../identity/role-based-access-control/permissions-reference#global-administrator) role. The additional permission and roles aren't required for simulated fetch responses.
+- Additional reads increase latency and consume Microsoft Graph request capacity. Request only the properties you need, prefer a specific resource to a collection, and don't rely on paging. Keep calls within the [additional-read limits](resource-policy-service-limits.md#additional-read-limits).
+- The [privileged-read application](resource-policy-privileged-read-app.md) can access data that the request caller can't. A policy can expose that data in its results, such as denial reasons. Grant the application only the read permissions your policies need, and don't include sensitive data in reasons.
+- To use [evaluatePolicy](https://learn.microsoft.com/en-us/graph/api/resourcepolicyroot-evaluatepolicy?view=graph-rest-beta&preserve-view=true) with live `fetchAsPolicy()` reads, the calling app needs `ResourcePolicyDefinition.ReadWrite.All` in addition to `ResourcePolicyEvaluation.Read.All`. For delegated access, the signed-in user also needs the [Resource Policy Administrator](../../identity/role-based-access-control/permissions-reference.md#resource-policy-administrator) or [Global Administrator](../../identity/role-based-access-control/permissions-reference.md#global-administrator) role. The additional permission and roles aren't required for simulated fetch responses.
 
 ## Test before assignment
 

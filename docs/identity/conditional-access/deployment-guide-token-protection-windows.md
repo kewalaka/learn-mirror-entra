@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This guide covers the steps required to deploy and enforce Token Protection for sign-in session tokens on Windows platform.
 
-For an overview of Token Protection and supported platforms, see [Token Protection in Microsoft Entra Conditional Access](concept-token-protection). Review the overview documentation before using this deployment guide.
+For an overview of Token Protection and supported platforms, see [Token Protection in Microsoft Entra Conditional Access](concept-token-protection.md). Review the overview documentation before using this deployment guide.
 
 ## Prerequisites
 
@@ -55,7 +55,7 @@ Token Protection can be applied to the following applications:
 - Exchange PowerShell module
 - Microsoft Copilot
 - Microsoft Edge (support for sign-in to Edge profile only)\*
-- Microsoft Graph PowerShell with [EnableLoginByWAM](/en-us/powershell/module/microsoft.graph.authentication/set-mggraphoption#example-1-set-web-account-manager-support) option
+- Microsoft Graph PowerShell with [EnableLoginByWAM](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.authentication/set-mggraphoption#example-1-set-web-account-manager-support) option
 - Microsoft Loop
 - Microsoft Teams
 - Microsoft To Do
@@ -63,7 +63,7 @@ Token Protection can be applied to the following applications:
 - OneDrive
 - Outlook
 - Power BI desktop
-- PowerQuery extension for Excel (only available for users on [Current Channel](/en-us/microsoft-365-apps/updates/overview-update-channels#current-channel-overview))
+- PowerQuery extension for Excel (only available for users on [Current Channel](https://learn.microsoft.com/en-us/microsoft-365-apps/updates/overview-update-channels#current-channel-overview))
 - Visual Studio Code
 - Visual Studio when using the 'Windows authentication broker' Sign-in option
 - Windows App
@@ -91,14 +91,14 @@ Token Protection on Windows platforms can be used to protect the following resou
 - The following Windows client devices aren't supported:
     - Surface Hub
     - Windows-based Microsoft Teams Rooms (MTR) systems
-- [External users](/en-us/entra/external-id/what-is-b2b) who meet the token protection device registration requirements in their home tenant are supported. However, users who don't meet these requirements see an unclear error message with no indication of the root cause.
+- [External users](../../external-id/what-is-b2b.md) who meet the token protection device registration requirements in their home tenant are supported. However, users who don't meet these requirements see an unclear error message with no indication of the root cause.
 - Devices registered with Microsoft Entra ID using the following methods are unsupported:
-    - Microsoft Entra joined [Azure Virtual Desktop session hosts](/en-us/azure/virtual-desktop/azure-ad-joined-session-hosts).
-    - Windows devices deployed using [bulk enrollment](/en-us/mem/intune-service/enrollment/windows-bulk-enroll).
-    - [Cloud PCs deployed by Windows 365](/en-us/windows-365/enterprise/identity-authentication#device-join-types) that are Microsoft Entra joined.
-    - Power Automate hosted machine groups that are [Microsoft Entra joined](/en-us/power-automate/desktop-flows/hosted-machine-groups#general-network-requirements).
-    - Windows Autopilot devices deployed using [self-deploying mode](/en-us/autopilot/self-deploying).
-    - Windows virtual machines deployed in Azure using the virtual machine (VM) extension that are enabled for [Microsoft Entra ID authentication](/en-us/entra/identity/devices/howto-vm-sign-in-azure-ad-windows).
+    - Microsoft Entra joined [Azure Virtual Desktop session hosts](https://learn.microsoft.com/en-us/azure/virtual-desktop/azure-ad-joined-session-hosts).
+    - Windows devices deployed using [bulk enrollment](https://learn.microsoft.com/en-us/mem/intune-service/enrollment/windows-bulk-enroll).
+    - [Cloud PCs deployed by Windows 365](https://learn.microsoft.com/en-us/windows-365/enterprise/identity-authentication#device-join-types) that are Microsoft Entra joined.
+    - Power Automate hosted machine groups that are [Microsoft Entra joined](https://learn.microsoft.com/en-us/power-automate/desktop-flows/hosted-machine-groups#general-network-requirements).
+    - Windows Autopilot devices deployed using [self-deploying mode](https://learn.microsoft.com/en-us/autopilot/self-deploying).
+    - Windows virtual machines deployed in Azure using the virtual machine (VM) extension that are enabled for [Microsoft Entra ID authentication](../devices/howto-vm-sign-in-azure-ad-windows.md).
 
 To identify the impacted devices due to unsupported registration types listed previously, inspect the `tokenProtectionStatusDetails` attribute in the sign-in logs. Token requests that are blocked due to an unsupported device registration type, can be identified with a `signInSessionStatusCode` value of 1003.
 
@@ -117,7 +117,7 @@ For users, the deployment of a Conditional Access policy to enforce token protec
 To minimize the likelihood of user disruption due to app or device incompatibility, follow these recommendations:
 
 - Start with a pilot group of users and expand over time.
-- Create a Conditional Access policy in [report-only mode](concept-conditional-access-report-only) before enforcing token protection.
+- Create a Conditional Access policy in [report-only mode](concept-conditional-access-report-only.md) before enforcing token protection.
 - Capture both interactive and non-interactive sign-in logs.
 - Analyze these logs long enough to cover normal application use.
 - Add known, reliable users to an enforcement policy.
@@ -126,11 +126,11 @@ This process helps assess your users' client and app compatibility for token pro
 
 ## Create a Conditional Access policy
 
-Users who perform specialized roles like those described in [Privileged access security levels](/en-us/security/privileged-access-workstations/privileged-access-security-levels#specialized) are possible targets for this functionality. Pilot with a small subset to begin.
+Users who perform specialized roles like those described in [Privileged access security levels](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-security-levels#specialized) are possible targets for this functionality. Pilot with a small subset to begin.
 
 The following steps help you create a Conditional Access policy to require token protection for Exchange Online and SharePoint Online on Windows devices.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Give your policy a name. Create a meaningful standard for the names of your policies.
@@ -169,7 +169,7 @@ The following steps help you create a Conditional Access policy to require token
 9. Confirm your settings and set **Enable policy** to **Report-only**.
 10. Select **Create** to enable your policy.
 
-After confirming your settings using [policy impact or report-only mode](concept-conditional-access-report-only#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
+After confirming your settings using [policy impact or report-only mode](concept-conditional-access-report-only.md#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
 
 Tip
 
@@ -177,20 +177,20 @@ Because Conditional Access policies requiring token protection are currently onl
 
 In addition, you should configure the following policies:
 
-- [Block access from unknown platforms](policy-all-users-device-unknown-unsupported)
-- [Require device compliance for all known platforms](policy-all-users-device-compliance)
+- [Block access from unknown platforms](policy-all-users-device-unknown-unsupported.md)
+- [Require device compliance for all known platforms](policy-all-users-device-compliance.md)
 
 ## Capture logs and analyze
 
-Monitor Conditional Access enforcement of token protection before and after enforcement by using features like [Policy impact](concept-conditional-access-report-only#policy-impact), Sign-in logs, and Log Analytics.
+Monitor Conditional Access enforcement of token protection before and after enforcement by using features like [Policy impact](concept-conditional-access-report-only.md#policy-impact), Sign-in logs, and Log Analytics.
 
 ### Sign-in logs
 
 Use Microsoft Entra sign-in log to verify the outcome of a token protection enforcement policy in report only mode or in enabled mode.
 
-[![Screenshot showing an example of a policy not being satisfied.](media/deployment-guide-token-protection-windows/sign-in-log-sample.png)](media/deployment-guide-token-protection-windows/sign-in-log-sample.png#lightbox)
+[![Screenshot showing an example of a policy not being satisfied.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/deployment-guide-token-protection-windows/sign-in-log-sample.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/deployment-guide-token-protection-windows/sign-in-log-sample.png#lightbox)
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Sign-in logs**.
 3. Select a specific request to determine if the policy is applied or not.
 4. Go to the **Conditional Access** or **Report-Only** pane depending on its state and select the name of your policy requiring token protection.
@@ -204,7 +204,7 @@ Use Microsoft Entra sign-in log to verify the outcome of a token protection enfo
         4. 1006: The request is unbound because the OS version is unsupported.
         5. 1008: The request is unbound because the client isn't integrated with the platform broker, such as Windows Account Manager (WAM).
 
-[![Screenshot showing a sample sign-in with the Token Protection - Sign In Session attribute highlighted. ](media/deployment-guide-token-protection-windows/sign-in-log-sample-unbound-status-code-1002.png)](media/deployment-guide-token-protection-windows/sign-in-log-sample-unbound-status-code-1002.png#lightbox)
+[![Screenshot showing a sample sign-in with the Token Protection - Sign In Session attribute highlighted. ](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/deployment-guide-token-protection-windows/sign-in-log-sample-unbound-status-code-1002.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/deployment-guide-token-protection-windows/sign-in-log-sample-unbound-status-code-1002.png#lightbox)
 
 Note
 
@@ -212,7 +212,7 @@ Note
 
 ### Log Analytics
 
-You can also use [Log Analytics](../monitoring-health/tutorial-configure-log-analytics-workspace) to query the sign-in logs (interactive and non-interactive) for blocked requests due to token protection enforcement failure. These queries are only samples and are subject to change.
+You can also use [Log Analytics](../monitoring-health/tutorial-configure-log-analytics-workspace.md) to query the sign-in logs (interactive and non-interactive) for blocked requests due to token protection enforcement failure. These queries are only samples and are subject to change.
 
 **Sample queries**:
 
@@ -246,7 +246,7 @@ AADNonInteractiveUserSignInLogs
 
 The result of this query should be similar to the following screenshot:
 
-[![Screenshot showing example results of a Log Analytics query looking for token protection policies.](media/concept-token-protection/log-analytics-results.png)](media/concept-token-protection/log-analytics-results.png#lightbox)
+[![Screenshot showing example results of a Log Analytics query looking for token protection policies.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-token-protection/log-analytics-results.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-token-protection/log-analytics-results.png#lightbox)
 
 The following query example looks at the non-interactive sign-in log for the last seven days, highlighting **Blocked** versus **Allowed** requests by **User**.
 
@@ -298,12 +298,12 @@ A user that registered or enrolled their supported device doesn't experience any
 
 A user who hasn't registered or enrolled their device and if the token protection policy is enabled will be prompted to register the device.
 
-![Screenshot of the token protection register in line screen.](media/deployment-guide-token-protection-windows/token-protection-register-prompt.png)
+![Screenshot of the token protection register in line screen.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/deployment-guide-token-protection-windows/token-protection-register-prompt.png)
 
 For users who have not yet updated to the latest September 2026 Windows update will continue to see the below message:
 
-![Screenshot of the token protection error message when your device isn't registered or enrolled.](media/deployment-guide-token-protection-windows/token-protection-register-or-enroll-device.png)
+![Screenshot of the token protection error message when your device isn't registered or enrolled.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/deployment-guide-token-protection-windows/token-protection-register-or-enroll-device.png)
 
 A user that isn't using a supported application when the token protection policy is enabled will see the following screenshot after authenticating.
 
-![Screenshot of the error message when a token protection policy blocks access.](media/deployment-guide-token-protection-windows/token-protection-required-error-message.png)
+![Screenshot of the error message when a token protection policy blocks access.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/deployment-guide-token-protection-windows/token-protection-required-error-message.png)

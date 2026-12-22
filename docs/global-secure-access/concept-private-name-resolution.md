@@ -53,7 +53,7 @@ A high-level Private DNS flow for Windows clients is shown in the following diag
 3. The connector server sends the DNS query to the DNS servers configured at operating system level.
 4. DNS proxy responds back to the client with the internal IP. The client stores the internal IP address and returns a synthetic IP to the application.
 
-![Screenshot of a diagram showing DNS queries resolved via Private DNS when a DNS suffix is configured in Quick Access.](media/concept-private-name-resolution/queries.png)
+![Screenshot of a diagram showing DNS queries resolved via Private DNS when a DNS suffix is configured in Quick Access.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-private-name-resolution/queries.png)
 
 When a DNS suffix is configured in Quick Access, all DNS queries for a fully qualified domain name (FQDN) that ends with the matching suffixes are resolved by Private DNS, including those used to define Enterprise Apps.
 

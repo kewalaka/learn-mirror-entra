@@ -45,13 +45,13 @@ Be aware that you can't run the installation wizard while a synchronization is i
 
 You can find the installation wizard in the start menu named **Microsoft Entra Connect**.
 
-![Start menu](media/how-to-connect-installation-wizard/startmenu.png)
+![Start menu](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-installation-wizard/startmenu.png)
 
 When you start the installation wizard, you see a page with these options:
 
-![Page with a list of other tasks](media/how-to-connect-installation-wizard/additionaltasks.png)
+![Page with a list of other tasks](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-installation-wizard/additionaltasks.png)
 
-If you have installed ADFS with Microsoft Entra Connect, you have even more options. The other options you have for ADFS are documented in [ADFS management](how-to-connect-fed-management#manage-ad-fs).
+If you have installed ADFS with Microsoft Entra Connect, you have even more options. The other options you have for ADFS are documented in [ADFS management](how-to-connect-fed-management.md#manage-ad-fs).
 
 Select one of the tasks and click **Next** to continue.
 
@@ -63,7 +63,7 @@ While the installation is wizard open, all operations in the sync engine are sus
 
 This option gives you a quick view of your currently configured options.
 
-![Page with a list of all options and their state](media/how-to-connect-installation-wizard/viewconfig.png)
+![Page with a list of all options and their state](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-installation-wizard/viewconfig.png)
 
 Click **Previous** to go back. If you select **Exit**, you close the installation wizard.
 
@@ -71,10 +71,10 @@ Click **Previous** to go back. If you select **Exit**, you close the installatio
 
 This option is used to make changes to the sync configuration. You see a subset of options from the custom configuration installation path. You see this option even if you used express installation initially.
 
-- [Add more directories](how-to-connect-install-custom#connect-your-directories).
-- [Change Domain and OU filtering](how-to-connect-install-custom#domain-and-ou-filtering).
+- [Add more directories](how-to-connect-install-custom.md#connect-your-directories).
+- [Change Domain and OU filtering](how-to-connect-install-custom.md#domain-and-ou-filtering).
 - Remove Group filtering.
-- [Change optional features](how-to-connect-install-custom#optional-features).
+- [Change optional features](how-to-connect-install-custom.md#optional-features).
 
 The other options from the initial installation can't be changed and aren't available. These options are:
 
@@ -88,18 +88,18 @@ This option is used if you have changed the schema in one of your on-premises AD
 
 When you select this option, all the directories in your configuration are listed. You can keep the default setting and refresh all forests or unselect some of them.
 
-![Page with a list of all directories in the environment](media/how-to-connect-installation-wizard/refreshschema.png)
+![Page with a list of all directories in the environment](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-installation-wizard/refreshschema.png)
 
 ## Configure staging mode
 
-This option allows you to enable and disable staging mode on the server. More information about staging mode and how it's used can be found in [Operations](how-to-connect-sync-staging-server).
+This option allows you to enable and disable staging mode on the server. More information about staging mode and how it's used can be found in [Operations](how-to-connect-sync-staging-server.md).
 
-The option shows if staging is currently enabled or disabled:![Screenshot that shows staging mode disabled.](media/how-to-connect-installation-wizard/stagingmodecurrentstate.png)
+The option shows if staging is currently enabled or disabled:![Screenshot that shows staging mode disabled.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-installation-wizard/stagingmodecurrentstate.png)
 
-To change the state, select this option and select or unselect the checkbox.![Option that is also showing the current state of staging mode](media/how-to-connect-installation-wizard/stagingmodeenable.png)
+To change the state, select this option and select or unselect the checkbox.![Option that is also showing the current state of staging mode](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-installation-wizard/stagingmodeenable.png)
 
 ## Change user sign-in
 
 This option allows you to change the user sign-in method to and from password hash sync, pass-through authentication or federation. You can't change to **do not configure**.
 
-For more information on this option, see [user sign-in](plan-connect-user-signin#changing-the-user-sign-in-method).
+For more information on this option, see [user sign-in](plan-connect-user-signin.md#changing-the-user-sign-in-method).

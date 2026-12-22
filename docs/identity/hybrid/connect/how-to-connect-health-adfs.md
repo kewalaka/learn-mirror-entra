@@ -37,9 +37,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra Connect Health agents for AD FS - Microsoft Entra ID
 
-In this article, you learn how to install and configure the Microsoft Entra Connect Health agents. The following documentation is specific to installation and monitoring your AD FS infrastructure with Microsoft Entra Connect Health. For information on monitoring Microsoft Entra Connect (Sync) with Microsoft Entra Connect Health, see [Using Microsoft Entra Connect Health for Sync](how-to-connect-health-sync). Additionally, for information on monitoring Active Directory Domain Services with Microsoft Entra Connect Health, see [Using Microsoft Entra Connect Health with AD DS](how-to-connect-health-adds).
+In this article, you learn how to install and configure the Microsoft Entra Connect Health agents. The following documentation is specific to installation and monitoring your AD FS infrastructure with Microsoft Entra Connect Health. For information on monitoring Microsoft Entra Connect (Sync) with Microsoft Entra Connect Health, see [Using Microsoft Entra Connect Health for Sync](how-to-connect-health-sync.md). Additionally, for information on monitoring Active Directory Domain Services with Microsoft Entra Connect Health, see [Using Microsoft Entra Connect Health with AD DS](how-to-connect-health-adds.md).
 
-Learn how to [download the agents](how-to-connect-install-roadmap#download-and-install-azure-ad-connect-health-agent).
+Learn how to [download the agents](how-to-connect-install-roadmap.md#download-and-install-azure-ad-connect-health-agent).
 
 Note
 
@@ -51,14 +51,14 @@ The following table lists requirements for using Microsoft Entra Connect Health:
 
 | Requirement | Description |
 | --- | --- |
-| You have a Microsoft Entra ID P1 or P2 subscription. | Microsoft Entra Connect Health is a feature of Microsoft Entra ID P1 or P2. For more information, see [Sign up for Microsoft Entra ID P1 or P2](../../../fundamentals/get-started-premium). To start a free 30-day trial, see [Start a trial](https://azure.microsoft.com/trial/get-started-active-directory/). |
-| You're a Global Administrator in Microsoft Entra ID. | Currently, only Global Administrator accounts can install and configure health agents.  By using Azure role-based access control (Azure RBAC), you can allow other users in your organization to access Microsoft Entra Connect Health. For more information, see [Azure RBAC for Microsoft Entra Connect Health](how-to-connect-health-operations#manage-access-with-azure-rbac). **Important**: Use a work or school account to install the agents. You can't use a Microsoft account to install the agents. For more information, see [Sign up for Azure as an organization](../../../fundamentals/sign-up-organization). |
+| You have a Microsoft Entra ID P1 or P2 subscription. | Microsoft Entra Connect Health is a feature of Microsoft Entra ID P1 or P2. For more information, see [Sign up for Microsoft Entra ID P1 or P2](../../../fundamentals/get-started-premium.md). To start a free 30-day trial, see [Start a trial](https://azure.microsoft.com/trial/get-started-active-directory/). |
+| You're a Global Administrator in Microsoft Entra ID. | Currently, only Global Administrator accounts can install and configure health agents.  By using Azure role-based access control (Azure RBAC), you can allow other users in your organization to access Microsoft Entra Connect Health. For more information, see [Azure RBAC for Microsoft Entra Connect Health](how-to-connect-health-operations.md#manage-access-with-azure-rbac). **Important**: Use a work or school account to install the agents. You can't use a Microsoft account to install the agents. For more information, see [Sign up for Azure as an organization](https://learn.microsoft.com/en-us/entra/fundamentals/sign-up-organization). |
 | The Microsoft Entra Connect Health agent is installed on each targeted server. | Health agents must be installed and configured on targeted servers so that they can receive data and provide monitoring and analytics capabilities. For example, to get data from your Active Directory Federation Services (AD FS) infrastructure, you must install the agent on the AD FS server and on the Web Application Proxy server. Similarly, to get data from your on-premises AD Domain Services infrastructure, you must install the agent on the domain controllers. |
 | The agent is installed on a supported Windows Server version. | The Microsoft Entra Connect Health agent for AD FS is supported on Windows Server 2016, 2019, 2022, and 2025. |
-| The Azure service endpoints have outbound connectivity. | During installation and runtime, the agent requires connectivity to Microsoft Entra Connect Health service endpoints. If firewalls block outbound connectivity, add the [outbound connectivity endpoints](how-to-connect-health-agent-install#outbound-connectivity-to-azure-service-endpoints) to an allowlist. |
+| The Azure service endpoints have outbound connectivity. | During installation and runtime, the agent requires connectivity to Microsoft Entra Connect Health service endpoints. If firewalls block outbound connectivity, add the [outbound connectivity endpoints](how-to-connect-health-agent-install.md#outbound-connectivity-to-azure-service-endpoints) to an allowlist. |
 | Outbound connectivity is based on IP addresses. | For information about firewall filtering based on IP addresses, see [Azure IP ranges](https://www.microsoft.com/download/details.aspx?id=56519). |
-| TLS inspection for outbound traffic is filtered or disabled. | The agent registration step or data upload operations might fail if there's TLS inspection or termination for outbound traffic at the network layer. For more information, see [Set up TLS inspection](/en-us/previous-versions/tn-archive/ee796230%28v=technet.10%29). |
-| Firewall ports on the server are running the agent. | The agent requires the following firewall ports to be open so that it can communicate with the Microsoft Entra Connect Health service endpoints: - TCP port 443 - TCP port 5671 The latest version of the agent doesn't require port 5671. Upgrade to the latest version so that only port 443 is required. For more information, see [Hybrid identity required ports and protocols](reference-connect-ports). |
+| TLS inspection for outbound traffic is filtered or disabled. | The agent registration step or data upload operations might fail if there's TLS inspection or termination for outbound traffic at the network layer. For more information, see [Set up TLS inspection](https://learn.microsoft.com/en-us/previous-versions/tn-archive/ee796230%28v=technet.10%29). |
+| Firewall ports on the server are running the agent. | The agent requires the following firewall ports to be open so that it can communicate with the Microsoft Entra Connect Health service endpoints: - TCP port 443 - TCP port 5671 The latest version of the agent doesn't require port 5671. Upgrade to the latest version so that only port 443 is required. For more information, see [Hybrid identity required ports and protocols](reference-connect-ports.md). |
 | If Internet Explorer enhanced security is enabled, allow specified websites. | If Internet Explorer enhanced security is enabled, allow the following websites on the server where you install the agent:- `https://login.microsoftonline.com`- `https://secure.aadcdn.microsoftonline-p.com`- `https://login.windows.net`- `https://aadcdn.msftauth.net`- The federation server for your organization that's trusted by Microsoft Entra ID (for example, `https://sts.contoso.com`). For more information, see [How to configure Internet Explorer](https://support.microsoft.com/help/815141/internet-explorer-enhanced-security-configuration-changes-the-browsing). If you have a proxy in your network, see the note that appears at the end of this table. |
 | PowerShell version 5.0 or later is installed. | Windows Server 2016 includes PowerShell version 5.0. |
 
@@ -91,12 +91,12 @@ These URLs allow communication with Microsoft Entra Connect Health service endpo
 
 To download and install the Microsoft Entra Connect Health agent:
 
-- Make sure that you satisfy the [prerequisites](how-to-connect-health-agent-install#prerequisites) to install Microsoft Entra Connect Health.
+- Make sure that you satisfy the [prerequisites](how-to-connect-health-agent-install.md#prerequisites) to install Microsoft Entra Connect Health.
 - Get started using Microsoft Entra Connect Health for AD FS:
     - [Download the Microsoft Entra Connect Health agent for AD FS](https://go.microsoft.com/fwlink/?LinkID=518973).
     - See the installation instructions.
 - Get started using Microsoft Entra Connect Health for sync:
-    - [Download and install the latest version of Microsoft Entra Connect](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted). The health agent for sync is installed as part of the Microsoft Entra Connect installation [version 2.5.79.0 or higher](reference-connect-version-history).
+    - [Download and install the latest version of Microsoft Entra Connect](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted). The health agent for sync is installed as part of the Microsoft Entra Connect installation [version 2.5.79.0 or higher](reference-connect-version-history.md).
 - Get started using Microsoft Entra Connect Health for AD Domain Services:
     - [Download the Microsoft Entra Connect Health agent for AD Domain Services](https://go.microsoft.com/fwlink/?LinkID=820540).
 
@@ -108,21 +108,21 @@ Your AD FS server should be separate from your sync server. Don't install the AD
 
 Note
 
-The health agent for sync is installed as part of the Microsoft Entra Connect installation ([version 2.5.79.0 or higher](reference-connect-version-history)). If you attempt to install an earlier version of the health agent for AD FS on the Microsoft Entra Connect server, you will get an error. If you need to install the health agent for AD FS on the machine, you should [download the latest version](https://go.microsoft.com/fwlink/?LinkID=518973) and then uninstall the version that was installed during the Microsoft Entra Connect installation.
+The health agent for sync is installed as part of the Microsoft Entra Connect installation ([version 2.5.79.0 or higher](reference-connect-version-history.md)). If you attempt to install an earlier version of the health agent for AD FS on the Microsoft Entra Connect server, you will get an error. If you need to install the health agent for AD FS on the machine, you should [download the latest version](https://go.microsoft.com/fwlink/?LinkID=518973) and then uninstall the version that was installed during the Microsoft Entra Connect installation.
 
 Before you install the agent, make sure your AD FS server host name is unique and isn't present in the AD FS service.
 
 To start the agent installation, double-click the *.exe* file you downloaded. In the first dialog, select **Install**.
 
-![Screenshot that shows the installation window for the Microsoft Entra Connect Health AD FS agent.](media/how-to-connect-health-agent-install/install-1.png)
+![Screenshot that shows the installation window for the Microsoft Entra Connect Health AD FS agent.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-agent-install/install-1.png)
 
 When you're prompted, sign in by using a Microsoft Entra account that has permissions to register the agent. By default, the Hybrid Identity Administrator account has permissions.
 
-![Screenshot that shows the sign-in window for Microsoft Entra Connect Health AD FS.](media/how-to-connect-health-agent-install/install3.png)
+![Screenshot that shows the sign-in window for Microsoft Entra Connect Health AD FS.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-agent-install/install3.png)
 
 After you sign in, the installation process will complete and you can close the window.
 
-![Screenshot that shows the confirmation message for the Microsoft Entra Connect Health AD FS agent installation.](media/how-to-connect-health-agent-install/install2.png)
+![Screenshot that shows the confirmation message for the Microsoft Entra Connect Health AD FS agent installation.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-agent-install/install2.png)
 
 At this point, the agent services should start to automatically allow the agent to securely upload the required data to the cloud service.
 
@@ -131,7 +131,7 @@ To verify that the agent was installed, look for the following services on the s
 - Microsoft Entra Connect Agent Updater
 - Microsoft Entra Connect Health Agent
 
-![Screenshot that shows Microsoft Entra Connect Health AD FS services.](media/how-to-connect-health-agent-install/install5.png)
+![Screenshot that shows Microsoft Entra Connect Health AD FS services.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-agent-install/install5.png)
 
 ### Enable auditing for AD FS
 
@@ -170,7 +170,7 @@ Open a PowerShell window, and then run the following command:
 
 `Set-AdfsProperties -AuditLevel Verbose`
 
-The "basic" audit level is enabled by default. For more information, see [AD FS audit enhancement in Windows Server 2016](/en-us/windows-server/identity/ad-fs/technical-reference/auditing-enhancements-to-ad-fs-in-windows-server).
+The "basic" audit level is enabled by default. For more information, see [AD FS audit enhancement in Windows Server 2016](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/technical-reference/auditing-enhancements-to-ad-fs-in-windows-server).
 
 #### Verify verbose logging
 
@@ -196,9 +196,9 @@ After enabling AD FS audit logs, you should be able to check the AD FS audit log
 3. In the right pane, select **Filter Current Logs**.
 4. For **Event sources**, select **AD FS Auditing**.
 
-For more information about audit logs, see [Operations questions](reference-connect-health-faq).
+For more information about audit logs, see [Operations questions](reference-connect-health-faq.md).
 
-![Screenshot that shows the Filter Current Log window, with AD FS auditing selected.](media/how-to-connect-health-agent-install/adfsaudit.png)
+![Screenshot that shows the Filter Current Log window, with AD FS auditing selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-agent-install/adfsaudit.png)
 
 Warning
 
@@ -247,13 +247,13 @@ The `Role` parameter currently takes the following values:
 
 Note
 
-To use the connectivity tool, you must first register the agent. If you can't complete the agent registration, make sure that you meet all the [prerequisites](how-to-connect-health-agent-install#prerequisites) for Microsoft Entra Connect Health. Connectivity is tested by default during agent registration.
+To use the connectivity tool, you must first register the agent. If you can't complete the agent registration, make sure that you meet all the [prerequisites](how-to-connect-health-agent-install.md#prerequisites) for Microsoft Entra Connect Health. Connectivity is tested by default during agent registration.
 
 ## Monitor AD FS using Microsoft Entra Connect Health
 
 Open [Microsoft Entra Connect Health](https://aka.ms/aadconnecthealth), select **AD FS services**, and then select a service. The service page provides federation server status, alerts, performance and usage charts, and security reports.
 
-[![Screenshot of the Connect Health AD FS service overview with callouts for server details, Quick Start, service properties, and alerts.](media/how-to-connect-health-adfs/connect-health-active-directory-federation-services-overview.png)](media/how-to-connect-health-adfs/connect-health-active-directory-federation-services-overview.png#lightbox)
+[![Screenshot of the Connect Health AD FS service overview with callouts for server details, Quick Start, service properties, and alerts.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adfs/connect-health-active-directory-federation-services-overview.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adfs/connect-health-active-directory-federation-services-overview.png#lightbox)
 
 ## Alerts for AD FS
 
@@ -273,13 +273,13 @@ Select **View Usage Details** to open a detailed panel and change the displayed 
 
 The **Performance Monitoring** section shows token requests per second for federation servers alongside application visit volume from the past 24 hours. Use the charts together to compare federation traffic with the applications generating that traffic. Select **View detailed monitoring** below either visualization to change the time range and refine the displayed data.
 
-[![Screenshot of Connect Health AD FS performance and usage monitoring with callouts for token-request throughput, application visits, and detailed monitoring.](media/how-to-connect-health-adfs/connect-health-active-directory-federation-services-performance-and-usage.png)](media/how-to-connect-health-adfs/connect-health-active-directory-federation-services-performance-and-usage.png#lightbox)
+[![Screenshot of Connect Health AD FS performance and usage monitoring with callouts for token-request throughput, application visits, and detailed monitoring.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adfs/connect-health-active-directory-federation-services-performance-and-usage.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adfs/connect-health-active-directory-federation-services-performance-and-usage.png#lightbox)
 
 ## Security reports for AD FS
 
 The **Security Reporting** section provides entry points to bad-password and risky-IP reports. Use the summary cards to review recent activity, and then open a report for detailed trends, affected users or IP addresses, notification settings, and export actions.
 
-[![Screenshot of Connect Health AD FS security reporting cards with callouts for bad-password trends and risky IP activity.](media/how-to-connect-health-adfs/connect-health-active-directory-federation-services-security-reports.png)](media/how-to-connect-health-adfs/connect-health-active-directory-federation-services-security-reports.png#lightbox)
+[![Screenshot of Connect Health AD FS security reporting cards with callouts for bad-password trends and risky IP activity.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adfs/connect-health-active-directory-federation-services-security-reports.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adfs/connect-health-active-directory-federation-services-security-reports.png#lightbox)
 
 ### Top 50 users with failed username/password logins
 

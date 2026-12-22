@@ -36,14 +36,14 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Graph documents soft deletion and recovery for application and agent identity objects. Its public delete API references don't specify whether deleting a blueprint or blueprint principal also deletes child agent identities or associated agent user accounts. Don't rely on a cascade unless Microsoft confirms the behavior for your scenario.
 
-For details on documented behavior and unresolved related-object behavior, see [Agent identity deletion](concept-agent-identity-deletion).
+For details on documented behavior and unresolved related-object behavior, see [Agent identity deletion](concept-agent-identity-deletion.md).
 
 ## Prerequisites
 
 To delete and restore agent identity objects, you need:
 
-- [Agent ID Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#agent-id-administrator) to view and manage agent identity objects.
-- [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator) to delete the blueprint application and its service principal.
+- [Agent ID Administrator](../identity/role-based-access-control/permissions-reference.md#agent-id-administrator) to view and manage agent identity objects.
+- [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator) to delete the blueprint application and its service principal.
 - The `Application.ReadWrite.All` permission for Microsoft Graph operations on blueprint applications and service principals.
 - The `AgentIdentity.DeleteRestore.All` permission for Microsoft Graph delete and restore operations on agent identities.
 - The `AgentIdentity.ReadWrite.All` permission for permanent deletion of soft-deleted agent identities, or `AgentIdentityBlueprintPrincipal.ReadWrite.All` to permanently delete a soft-deleted blueprint principal.
@@ -58,7 +58,7 @@ The blueprint application and blueprint principal are separate directory objects
 
 Note
 
-Deleting an application moves it to the deleted items container, where it can be restored within 30 days. The [agentIdentity delete API](/en-us/graph/api/agentidentity-delete?view=graph-rest-beta&amp;preserve-view=true) documents the same recovery period for an agent identity. The Graph delete API references don't specify whether deleting a blueprint application or principal also deletes child agent identities or associated agent user accounts.
+Deleting an application moves it to the deleted items container, where it can be restored within 30 days. The [agentIdentity delete API](https://learn.microsoft.com/en-us/graph/api/agentidentity-delete?view=graph-rest-beta&preserve-view=true) documents the same recovery period for an agent identity. The Graph delete API references don't specify whether deleting a blueprint application or principal also deletes child agent identities or associated agent user accounts.
 
 # [Microsoft Graph API](#tab/microsoft-graph-api)
 To delete the blueprint application:
@@ -75,7 +75,7 @@ DELETE https://graph.microsoft.com/v1.0/servicePrincipals/{blueprint-principal-o
 
 Note
 
-For permissions and current behavior, see the Microsoft Graph [delete application](/en-us/graph/api/application-delete) and [delete servicePrincipal](/en-us/graph/api/serviceprincipal-delete) references.
+For permissions and current behavior, see the Microsoft Graph [delete application](https://learn.microsoft.com/en-us/graph/api/application-delete) and [delete servicePrincipal](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-delete) references.
 
 # [Microsoft Entra PowerShell](#tab/microsoft-entra-powershell)
 To delete the blueprint application:
@@ -94,7 +94,7 @@ Remove-EntraServicePrincipal -ObjectId '<blueprint-principal-object-id>'
 
 ---
 
-The public Graph API references describe deletion of the addressed object, but don't specify cascade behavior for child agent identities or associated agent user accounts. Record their object IDs before deletion and check their states independently afterward. For more information, see [Agent identity deletion](concept-agent-identity-deletion).
+The public Graph API references describe deletion of the addressed object, but don't specify cascade behavior for child agent identities or associated agent user accounts. Record their object IDs before deletion and check their states independently afterward. For more information, see [Agent identity deletion](concept-agent-identity-deletion.md).
 
 Important
 
@@ -108,11 +108,11 @@ Use the agentIdentity-specific Graph operation to delete one agent identity. The
 DELETE https://graph.microsoft.com/beta/servicePrincipals/{agent-identity-object-id}/microsoft.graph.agentIdentity
 ```
 
-For the API's permissions and current behavior, see [Delete agentIdentity](/en-us/graph/api/agentidentity-delete?view=graph-rest-beta&amp;preserve-view=true).
+For the API's permissions and current behavior, see [Delete agentIdentity](https://learn.microsoft.com/en-us/graph/api/agentidentity-delete?view=graph-rest-beta&preserve-view=true).
 
 ## Restore a blueprint principal
 
-You can restore a soft-deleted blueprint principal within 30 days. Restoring an application doesn't automatically restore its associated service principal, so restore the blueprint principal separately. Restoring agent identity objects isn't supported in the Microsoft Entra admin center. Use Microsoft Graph API or Microsoft Entra PowerShell. For details, see [Restore deleted items](/en-us/graph/api/directory-deleteditems-restore).
+You can restore a soft-deleted blueprint principal within 30 days. Restoring an application doesn't automatically restore its associated service principal, so restore the blueprint principal separately. Restoring agent identity objects isn't supported in the Microsoft Entra admin center. Use Microsoft Graph API or Microsoft Entra PowerShell. For details, see [Restore deleted items](https://learn.microsoft.com/en-us/graph/api/directory-deleteditems-restore).
 
 # [Microsoft Graph API](#tab/microsoft-graph-api)
 ```http
@@ -220,7 +220,7 @@ The agentIdentity delete API doesn't specify what happens to an associated agent
 DELETE https://graph.microsoft.com/beta/users/microsoft.graph.agentUser/{agent-user-object-id}
 ```
 
-For the API's permissions and current behavior, see [Delete agentUser](/en-us/graph/api/agentuser-delete?view=graph-rest-beta&amp;preserve-view=true).
+For the API's permissions and current behavior, see [Delete agentUser](https://learn.microsoft.com/en-us/graph/api/agentuser-delete?view=graph-rest-beta&preserve-view=true).
 
 # [Microsoft Entra PowerShell](#tab/microsoft-entra-powershell)
 ```powershell

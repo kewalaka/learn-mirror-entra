@@ -51,7 +51,7 @@ Use gMSAs as the account type for on-premises services unless a service, such as
 
 Important
 
-Test your service with gMSAs before it goes to production. Set up a test environment to ensure the application uses the gMSA, then accesses resources. For more information, see [Support for group managed service accounts](/en-us/system-center/scom/support-group-managed-service-accounts?view=sc-om-2022&amp;preserve-view=true).
+Test your service with gMSAs before it goes to production. Set up a test environment to ensure the application uses the gMSA, then accesses resources. For more information, see [Support for group managed service accounts](https://learn.microsoft.com/en-us/system-center/scom/support-group-managed-service-accounts?view=sc-om-2022&preserve-view=true).
 
 If a service doesn't support gMSAs, you can use a standalone managed service account (sMSA). An sMSA has the same functionality, but is intended for deployment on a single server.
 
@@ -109,7 +109,7 @@ To manage gMSAs, use the following Active Directory PowerShell cmdlets:
 
 Note
 
-In Windows Server 2012, and later versions, the \*-ADServiceAccount cmdlets work with gMSAs. Learn more: [Get started with group managed service accounts](/en-us/windows-server/security/group-managed-service-accounts/getting-started-with-group-managed-service-accounts).
+In Windows Server 2012, and later versions, the \*-ADServiceAccount cmdlets work with gMSAs. Learn more: [Get started with group managed service accounts](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/getting-started-with-group-managed-service-accounts).
 
 ## Move to a gMSA
 
@@ -117,12 +117,12 @@ gMSAs are a secure service account type for on-premises. It's recommended you us
 
 Note
 
-Before you configure your service to use the gMSA, see [Get started with group managed service accounts](/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/jj128431%28v=ws.11%29).
+Before you configure your service to use the gMSA, see [Get started with group managed service accounts](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/jj128431%28v=ws.11%29).
 
 To move to a gMSA:
 
-1. Ensure the Key Distribution Service (KDS) root key is deployed in the forest. This is a one-time operation. See, [Create the Key Distribution Services KDS Root Key](/en-us/windows-server/security/group-managed-service-accounts/create-the-key-distribution-services-kds-root-key).
-2. Create a new gMSA. See, [Getting Started with Group Managed Service Accounts](/en-us/windows-server/security/group-managed-service-accounts/getting-started-with-group-managed-service-accounts).
+1. Ensure the Key Distribution Service (KDS) root key is deployed in the forest. This is a one-time operation. See, [Create the Key Distribution Services KDS Root Key](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/create-the-key-distribution-services-kds-root-key).
+2. Create a new gMSA. See, [Getting Started with Group Managed Service Accounts](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/getting-started-with-group-managed-service-accounts).
 3. Install the new gMSA on hosts that run the service.
 4. Change your service identity to gMSA.
 5. Specify a blank password.

@@ -42,7 +42,7 @@ Use the graphical interface or command-line interface (CLI) to run diagnostics a
 
 ## Prerequisites
 
-- Global Secure Access client for Windows version 2.35.136 or later. For installation instructions, see [Install the Global Secure Access client for Windows](how-to-install-windows-client).
+- Global Secure Access client for Windows version 2.35.136 or later. For installation instructions, see [Install the Global Secure Access client for Windows](how-to-install-windows-client.md).
 - Private Access enabled in your tenant policy and active on the endpoint.
 
 For the version documented in this article, neither the graphical tool nor the CLI requires administrator elevation.
@@ -63,7 +63,7 @@ Use the **RTT** tab to view round-trip time (RTT) along the Private Access path 
 6. Review the hop-by-hop and total RTT results. The view includes current RTT, average, P95, and sample count, plus history entries with timestamps and path metrics.
 7. To save the collected results, select **Export CSV**.
 
-[![Screenshot of GSATraceRT RTT diagnostics showing per-hop latency, summary metrics, and measurement history.](media/how-to-use-gsatracert/gsatracert-rtt-diagnostics.png)](media/how-to-use-gsatracert/gsatracert-rtt-diagnostics.png#lightbox)
+[![Screenshot of GSATraceRT RTT diagnostics showing per-hop latency, summary metrics, and measurement history.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-use-gsatracert/gsatracert-rtt-diagnostics.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-use-gsatracert/gsatracert-rtt-diagnostics.png#lightbox)
 
 ## Measure throughput to the Global Secure Access edge
 
@@ -76,7 +76,7 @@ Use the **Throughput** tab to measure download and upload throughput between the
 5. Review the download and upload throughput values in Mbps. The view also includes average and P95 download and upload throughput, PoP location, and history.
 6. To save the results, select **Export CSV**.
 
-[![Screenshot of GSATraceRT throughput diagnostics showing payload controls, download and upload results, and history.](media/how-to-use-gsatracert/gsatracert-throughput-diagnostics.png)](media/how-to-use-gsatracert/gsatracert-throughput-diagnostics.png#lightbox)
+[![Screenshot of GSATraceRT throughput diagnostics showing payload controls, download and upload results, and history.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-use-gsatracert/gsatracert-throughput-diagnostics.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-use-gsatracert/gsatracert-throughput-diagnostics.png#lightbox)
 
 ## Run diagnostics from the command line
 

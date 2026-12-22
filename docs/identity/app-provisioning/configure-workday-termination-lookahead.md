@@ -69,7 +69,7 @@ This adjustment ensures the termination data is available earlier for workers in
 4. Open the Provisioning blade, then click **Overview**.
 5. In the **Properties** tab, select the edit/pencil icon to open the edit pane. Under **Termination lookahead**, select the checkbox **Enable termination lookahead query**.
 
-    ![Screenshot showing the selection of Enabling the Termination lookahead query box.](media/configure-workday-termination-lookahead/enable-termination-lookahead-box.png)
+    ![Screenshot showing the selection of Enabling the Termination lookahead query box.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/configure-workday-termination-lookahead/enable-termination-lookahead-box.png)
 6. Click **Apply**.
 7. Expand **Mappings** and open the attribute mapping page. Depending on your provisioning job type, update the expression logic for the account status attribute. If your provisioning target is Microsoft Entra ID, follow steps in the next section. If your provisioning target is on-premises AD, follow steps in the section Workday to AD job settings.
 
@@ -105,11 +105,11 @@ The expression checks for the presence of `StatusTerminationLastDayOfWork`, whic
     So the DateAdd hour value above is set to **-7**.
 - If the attribute `StatusTerminationLastDayOfWork` is missing, then it uses the default expression based on the **Active** flag associated with the user.
 
-![A screenshot of the Edit Attribute fields.](media/configure-workday-termination-lookahead/edit-attribute-mapping.png)
+![A screenshot of the Edit Attribute fields.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/configure-workday-termination-lookahead/edit-attribute-mapping.png)
 
 - If your Workday provisioning job target is **Entra ID**, you can also flow the `StatusTerminationLastDayOfWork` to the `employeeLeaveDateTime` attribute and then trigger Leaver Lifecycle Workflows based on the `employeeLeaveDateTime`.
 
-[![A screenshot of Microsoft Entra ID and Workday attribute mappings.](media/configure-workday-termination-lookahead/entra-id-workday-attribute-mappings.png)](media/configure-workday-termination-lookahead/entra-id-workday-attribute-mappings.png#lightbox)
+[![A screenshot of Microsoft Entra ID and Workday attribute mappings.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/configure-workday-termination-lookahead/entra-id-workday-attribute-mappings.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/configure-workday-termination-lookahead/entra-id-workday-attribute-mappings.png#lightbox)
 
 - After changing any settings, save the provisioning job.
 
@@ -157,7 +157,7 @@ The expression checks for the presence of `StatusTerminationLastDayOfWork`, whic
 
 In Workday, terminate a user and set the user’s termination date and last day of work to a date that is 24 hours into the future, using Pacific Time zone as reference.
 
-[![A screenshot of business process history of an employee.](media/configure-workday-termination-lookahead/workday-worker-history.png)](media/configure-workday-termination-lookahead/workday-worker-history.png#lightbox)
+[![A screenshot of business process history of an employee.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/configure-workday-termination-lookahead/workday-worker-history.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/configure-workday-termination-lookahead/workday-worker-history.png#lightbox)
 
 For example, in the test scenario shown above, the terminated worker is in the Melbourne time zone and his last day of work is set to May 28, 2025 Melbourne time. If this was a usual provisioning job run (without the lookahead query), the connector wouldn't see this termination event until the end of day Pacific time on May 28, 2025, which corresponds to May 29, 2025 5pm Melbourne time. However, with lookahead query, you'll now see the change show up as early as May 28, 2025 10am Melbourne time, so the connector can disable the account based on the expression mapping logic.
 
@@ -165,7 +165,7 @@ For example, in the test scenario shown above, the terminated worker is in the M
 
 With the lookahead query, the last day of work for the user was fetched and the `accountEnabled` flag was updated to **False**.
 
-![A screenshot showing modified attributes.](media/configure-workday-termination-lookahead/modified-attributes.png)
+![A screenshot showing modified attributes.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/configure-workday-termination-lookahead/modified-attributes.png)
 
 ### Verify incremental sync performing termination lookahead
 

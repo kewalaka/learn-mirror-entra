@@ -46,7 +46,7 @@ The following video shows how you can use managed identities:
 Here are some of the benefits of using managed identities:
 
 - You don't need to manage credentials. Credentials aren’t even accessible to you.
-- You can use managed identities to authenticate to any resource that supports [Microsoft Entra authentication](../authentication/overview-authentication), including your own applications.
+- You can use managed identities to authenticate to any resource that supports [Microsoft Entra authentication](../authentication/overview-authentication.md), including your own applications.
 - Managed identities can be used at no extra cost.
 
 ## Managed identity types
@@ -114,8 +114,8 @@ Typically, you use managed identities in the following steps:
 
 Workload Identity Federation enables using a managed identity as a credential, just like certificate or password, on Entra ID Applications. Whenever an Entra ID app is required, this is the recommended way to be credential-free. There's a limit of 20 FICs when using managed identities as FIC on an Entra ID App.
 
-A workload acting in the capacity of Entra ID application can be hosted on any Azure compute which has a managed identity. The workload uses the managed identity to acquire a token to be exchanged for an Entra ID Application token, via workload identity federation. This feature is also referred to as managed identity as FIC (Federated Identity Credentials). For more information, see [configure an application to trust a managed identity](/en-us/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity).
+A workload acting in the capacity of Entra ID application can be hosted on any Azure compute which has a managed identity. The workload uses the managed identity to acquire a token to be exchanged for an Entra ID Application token, via workload identity federation. This feature is also referred to as managed identity as FIC (Federated Identity Credentials). For more information, see [configure an application to trust a managed identity](../../workload-id/workload-identity-federation-config-app-trust-managed-identity.md).
 
 ## Azure services that support managed identities
 
-Managed identities for Azure resources can be used to authenticate to services that support Microsoft Entra authentication. For a list of supported Azure services, see [services that support managed identities for Azure resources](managed-identities-status).
+Managed identities for Azure resources can be used to authenticate to services that support Microsoft Entra authentication. For a list of supported Azure services, see [services that support managed identities for Azure resources](managed-identities-status.md).

@@ -43,11 +43,11 @@ This article explains how traffic distribution works with your application proxy
 
 Connectors establish their connections based on principles for high availability. There's no guarantee that traffic is evenly distributed across connectors and there's no session affinity. However, usage varies and requests are randomly sent to application proxy service instances. As a result, traffic is typically distributed almost evenly across the connectors. The diagram and steps illustrate how connections are established between users and connectors.
 
-![Diagram showing connections between users and connectors](media/application-proxy-high-availability-load-balancing/application-proxy-connections.png)
+![Diagram showing connections between users and connectors](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-high-availability-load-balancing/application-proxy-connections.png)
 
 1. A user on a client device tries to access an on-premises application published through application proxy.
 2. The request goes through an Azure Load Balancer to determine which application proxy service instance should take the request. There are tens of instances available to accept the requests for all traffic in the region. This method helps to evenly distribute the traffic across the service instances.
-3. The request is sent to [Service Bus](/en-us/azure/service-bus-messaging/).
+3. The request is sent to [Service Bus](https://learn.microsoft.com/en-us/azure/service-bus-messaging/).
 4. Service Bus signals to an available connector. The connector then picks up the request from Service Bus.
     - In step 2, requests go to different application proxy service instances, so connections are more likely to be made with different connectors. As a result, connectors are almost evenly used within the group.
 5. The connector passes the request to the application’s back-end server. Then the application sends the response back to the connector.
@@ -73,7 +73,7 @@ Another key area where high availability is a factor is the connection between c
 2. The private network connector pulls the HTTP request of the client from the application proxy service.
 3. The private network connector connects to the target application. The connector uses its own IP address for establishing the connection.
 
-![Diagram of user connecting to an application via application proxy](media/application-proxy-high-availability-load-balancing/application-proxy-three-hops.png)
+![Diagram of user connecting to an application via application proxy](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-high-availability-load-balancing/application-proxy-three-hops.png)
 
 ### X-Forwarded-For header field considerations
 

@@ -52,7 +52,7 @@ To get started, you need the following items:
 
 To configure the integration of Lexmark Cloud Services (OIDC) into Microsoft Entra ID, you need to add Lexmark Cloud Services (OIDC) from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Browse Microsoft Entra App Gallery** section, enter **Lexmark Cloud Services (OIDC)** in the search box.
 4. Select **Lexmark Cloud Services (OIDC)** in the results panel and then add the app. Wait a few seconds while the app is added to your tenant.
@@ -61,34 +61,34 @@ To configure the integration of Lexmark Cloud Services (OIDC) into Microsoft Ent
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Lexmark Cloud Services (OIDC)** &gt; **Single sign-on**.
 3. Perform the following steps:
 
     1. Select **Go to application**.
 
-        [![Screenshot of showing the identity configuration.](media/lexmark-oidc-tutorial/go-to-application.png)](media/lexmark-oidc-tutorial/go-to-application.png#lightbox)
+        [![Screenshot of showing the identity configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lexmark-oidc-tutorial/go-to-application.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lexmark-oidc-tutorial/go-to-application.png#lightbox)
     2. Copy **Application (client) ID**. You'll use it later in the Lexmark Cloud Services (OIDC) SSO configuration.
 
-        [![Screenshot of application client values.](common/application-id.png)](common/application-id.png#lightbox)
+        [![Screenshot of application client values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-id.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-id.png#lightbox)
     3. Under **Endpoints** tab, copy **OpenID Connect metadata document** link. You'll use it later in the Lexmark Cloud Services (OIDC) SSO configuration.
 
-        ![Screenshot of showing the endpoints on tab.](common/endpoints.png)
+        ![Screenshot of showing the endpoints on tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/endpoints.png)
 4. Navigate to **Certificates & secrets** on the left menu and perform the following steps:
 
     1. Go to **Client secrets** tab and select **+New client secret**.
     2. Enter a valid **Description** in the textbox and select **Expires** days from the drop-down as per your requirement and select **Add**.
 
-        [![Screenshot of showing the client secrets value.](media/lexmark-oidc-tutorial/client-secret.png)](media/lexmark-oidc-tutorial/client-secret.png#lightbox)
+        [![Screenshot of showing the client secrets value.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lexmark-oidc-tutorial/client-secret.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lexmark-oidc-tutorial/client-secret.png#lightbox)
     3. Once you add a client secret, **Value** is generated. Copy the value. You'll use it later in the Lexmark Cloud Services (OIDC) SSO configuration.
 
-        [![Screenshot of showing how to add a client secret.](common/client.png)](common/client.png#lightbox)
+        [![Screenshot of showing how to add a client secret.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client.png#lightbox)
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -102,7 +102,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to Lexmark Cloud Services (OIDC).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Lexmark Cloud Services (OIDC)**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment**dialog.
@@ -116,10 +116,10 @@ To complete the steps in this section, ensure you have the Organization Administ
 ## Configure your organization for SSO with OIDC
 
 1. Log in to Lexmark Cloud Services as an Organization Administrator.
-2. From the Lexmark Cloud services dashboard or from the navigation menu on the right side of the screen, select **Account Management**. ![Screenshot of selecting Account Management.](media/lexmark-oidc-tutorial/select-account-management.png)
-3. If necessary, select your organization, and then select **Next**. ![Screenshot of selecting organization.](media/lexmark-oidc-tutorial/select-organization.png)
-4. In the Organization section, select **Authentication Provider**. ![Screenshot of selecting Authentication Provider.](media/lexmark-oidc-tutorial/select-authentication-provider.png)
-5. Select **Configure** on **Authentication Provider** pane. ![Screenshot of configure an Authentication Provider.](media/lexmark-oidc-tutorial/select-configure-auth-provider.png)
+2. From the Lexmark Cloud services dashboard or from the navigation menu on the right side of the screen, select **Account Management**. ![Screenshot of selecting Account Management.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lexmark-oidc-tutorial/select-account-management.png)
+3. If necessary, select your organization, and then select **Next**. ![Screenshot of selecting organization.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lexmark-oidc-tutorial/select-organization.png)
+4. In the Organization section, select **Authentication Provider**. ![Screenshot of selecting Authentication Provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lexmark-oidc-tutorial/select-authentication-provider.png)
+5. Select **Configure** on **Authentication Provider** pane. ![Screenshot of configure an Authentication Provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lexmark-oidc-tutorial/select-configure-auth-provider.png)
 6. From the **Authentication Provider Type** menu, select **OIDC**.
 7. Enter the required information copied from Microsoft Entra ID:
 
@@ -131,7 +131,7 @@ Note
 
 The Domains field allows Lexmark Cloud Services to automatically establish a new user account after the user logs in. Listing each organization's domain is not required. If no domain is set, then the new users must be manually added to the organization before they log in.
 
-1. Select **Configure Authentication Provider**. ![Screenshot of Configure Authentication Provider.](media/lexmark-oidc-tutorial/configure-authentication-provider.png)
+1. Select **Configure Authentication Provider**. ![Screenshot of Configure Authentication Provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lexmark-oidc-tutorial/configure-authentication-provider.png)
 
 Note
 

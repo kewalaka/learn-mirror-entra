@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Risk policies - Microsoft Entra ID Protection
 
-There are two types of [risk policies](concept-identity-protection-policies) in Microsoft Entra Conditional Access you can set up. You can use these policies to automate the response to risks allowing users to self-remediate when risk is detected:
+There are two types of [risk policies](concept-identity-protection-policies.md) in Microsoft Entra Conditional Access you can set up. You can use these policies to automate the response to risks allowing users to self-remediate when risk is detected:
 
 - User risk policy
 - Sign-in risk policy
@@ -44,17 +44,17 @@ Warning
 
 Don't combine sign-in risk and user risk conditions in the same Conditional Access policy. Create separate policies for each risk condition.
 
-![Screenshot of a Conditional Access policy showing risk as conditions.](media/howto-identity-protection-configure-risk-policies/sign-in-risk-conditions.png)
+![Screenshot of a Conditional Access policy showing risk as conditions.](https://learn.microsoft.com/en-us/entra/id-protection/media/howto-identity-protection-configure-risk-policies/sign-in-risk-conditions.png)
 
 ## Prerequisites
 
 - The Microsoft Entra ID P2 or Microsoft Entra Suite license is required for full access to Microsoft Entra ID Protection features.
 
-    - For a detailed list of capabilities for each license tier, see [What is Microsoft Entra ID Protection](overview-identity-protection).
-- The [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) role is the least privileged role required to **create or edit Conditional Access policies**.
-- If your policy requires identity verification, [create an eligible identity verification profile](../identity/authentication/concept-authentication-verified-id#create-and-manage-identity-verification-profiles) before configuring the policy. Set **Profile purpose** to **All** or **Verification**, and choose a provider and credential type that support your risk scenario. **All** supports identity verification providers; for tenant-issued credentials, select **Verification**. Don't use an **Onboarding**- or **Recovery**-purpose profile for this resource-access policy.
-- For identity verification tests, prepare eligible test users, permissions for the verification and investigation views, and the applicable [identity verification licensing](../fundamentals/licensing#identity-verification).
-- To view verification status and history during validation, enable verification data collection. See the [Verified ID authentication method prerequisites](../identity/authentication/concept-authentication-verified-id#prerequisites).
+    - For a detailed list of capabilities for each license tier, see [What is Microsoft Entra ID Protection](overview-identity-protection.md).
+- The [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) role is the least privileged role required to **create or edit Conditional Access policies**.
+- If your policy requires identity verification, [create an eligible identity verification profile](../identity/authentication/concept-authentication-verified-id.md#create-and-manage-identity-verification-profiles) before configuring the policy. Set **Profile purpose** to **All** or **Verification**, and choose a provider and credential type that support your risk scenario. **All** supports identity verification providers; for tenant-issued credentials, select **Verification**. Don't use an **Onboarding**- or **Recovery**-purpose profile for this resource-access policy.
+- For identity verification tests, prepare eligible test users, permissions for the verification and investigation views, and the applicable [identity verification licensing](../fundamentals/licensing.md#identity-verification).
+- To view verification status and history during validation, enable verification data collection. See the [Verified ID authentication method prerequisites](../identity/authentication/concept-authentication-verified-id.md#prerequisites).
 
     Note
 
@@ -66,11 +66,11 @@ Organizations must decide the level of risk they want to require access control 
 
 Choosing to apply access control on a **High** risk level reduces the number of times a policy is triggered and minimizes friction for users. However, it excludes **Low** and **Medium** risks from the policy, which might not block an attacker from exploiting a compromised identity. Selecting **Medium** and/or **Low** risk levels usually introduces more user interrupts.
 
-Configured trusted [network locations](../identity/conditional-access/concept-assignment-network#trusted-locations) are used by Microsoft Entra ID Protection in some risk detections to reduce false positives.
+Configured trusted [network locations](../identity/conditional-access/concept-assignment-network.md#trusted-locations) are used by Microsoft Entra ID Protection in some risk detections to reduce false positives.
 
 ### Risk remediation
 
-Organizations can choose to block access when risk is detected. Blocking sometimes stops legitimate users from doing what they need to. A better solution is to configure user and sign-in risk-based Conditional Access policies that [allow users to self-remediate](howto-identity-protection-remediate-unblock#end-user-self-remediation).
+Organizations can choose to block access when risk is detected. Blocking sometimes stops legitimate users from doing what they need to. A better solution is to configure user and sign-in risk-based Conditional Access policies that [allow users to self-remediate](howto-identity-protection-remediate-unblock.md#end-user-self-remediation).
 
 Warning
 
@@ -95,28 +95,28 @@ When **Require risk remediation** is selected, two settings are automatically ap
 
 Require Microsoft Entra multifactor authentication when sign-in risk level is **Medium** or **High**. This configuration allows users to prove it's them by using one of their registered authentication methods, remediating the sign-in risk.
 
-We also recommend including the [sign-in frequency session control](../identity/conditional-access/concept-session-lifetime#require-reauthentication-every-time) to require reauthentication for risky sign-ins. For policies that require multifactor authentication, successful strong authentication via multifactor authentication or passwordless authentication remediates sign-in risk.
+We also recommend including the [sign-in frequency session control](../identity/conditional-access/concept-session-lifetime.md#require-reauthentication-every-time) to require reauthentication for risky sign-ins. For policies that require multifactor authentication, successful strong authentication via multifactor authentication or passwordless authentication remediates sign-in risk.
 
 For the separate identity verification remediation path, see Configure identity verification for risk.
 
 ## Enable policies
 
-Organizations can choose to deploy risk-based policies in Conditional Access using the following steps or use [Conditional Access templates](../identity/conditional-access/concept-conditional-access-policy-common).
+Organizations can choose to deploy risk-based policies in Conditional Access using the following steps or use [Conditional Access templates](../identity/conditional-access/concept-conditional-access-policy-common.md).
 
-Before organizations enable these policies, they should take action to [investigate](howto-identity-protection-investigate-risk) and [remediate](howto-identity-protection-remediate-unblock) any active risks.
+Before organizations enable these policies, they should take action to [investigate](howto-identity-protection-investigate-risk.md) and [remediate](howto-identity-protection-remediate-unblock.md) any active risks.
 
 ### Policy exclusions
 
 Conditional Access policies are powerful tools. We recommend excluding the following accounts from your policies:
 
 - **Emergency access** or **break-glass**accounts to prevent lockout due to policy misconfiguration. In the unlikely scenario where all administrators are locked out, your emergency access administrative account can be used to sign in and recover access.
-    - More information can be found in the article, [Manage emergency access accounts in Microsoft Entra ID](../identity/role-based-access-control/security-emergency-access).
+    - More information can be found in the article, [Manage emergency access accounts in Microsoft Entra ID](../identity/role-based-access-control/security-emergency-access.md).
 - **Service accounts** and **Service principals**, such as the Microsoft Entra Connect Sync Account. Service accounts are noninteractive accounts that aren't tied to any specific user. They're typically used by backend services to allow programmatic access to applications, but they're also used to sign in to systems for administrative purposes. Calls made by service principals aren't blocked by Conditional Access policies scoped to users. Use Conditional Access for workload identities to define policies that target service principals.
-    - If your organization uses these accounts in scripts or code, replace them with [managed identities](../identity/managed-identities-azure-resources/overview).
+    - If your organization uses these accounts in scripts or code, replace them with [managed identities](../identity/managed-identities-azure-resources/overview.md).
 
 ### User risk policy in Conditional Access
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access**.
 3. Select **New policy**.
 4. Give your policy a name. We recommend that organizations create a meaningful standard for the names of their policies.
@@ -126,7 +126,7 @@ Conditional Access policies are powerful tools. We recommend excluding the follo
     3. Select **Done**.
 6. Under **Target resources** &gt; **Include**, select **All resources (formerly 'All cloud apps')**.
 7. Under **Conditions** &gt; **User risk**, set **Configure** to **Yes**.
-    1. Under **Configure user risk levels needed for policy to be enforced**, select **High**. [This guidance is based on Microsoft recommendations and might be different for each organization](howto-identity-protection-configure-risk-policies#choosing-acceptable-risk-levels)
+    1. Under **Configure user risk levels needed for policy to be enforced**, select **High**. [This guidance is based on Microsoft recommendations and might be different for each organization](howto-identity-protection-configure-risk-policies.md#choosing-acceptable-risk-levels)
     2. Select **Done**.
 8. Under **Access controls** &gt; **Grant**, select **Grant access**.
     1. Select **Require risk remediation**. The **Require authentication strength** grant control is automatically selected. Choose the strength appropriate for your organization.
@@ -135,11 +135,11 @@ Conditional Access policies are powerful tools. We recommend excluding the follo
 10. Confirm your settings and set **Enable policy** to **Report-only**.
 11. Select **Create** to create your policy.
 
-After confirming your settings using [policy impact or report-only mode](../identity/conditional-access/concept-conditional-access-report-only#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
+After confirming your settings using [policy impact or report-only mode](../identity/conditional-access/concept-conditional-access-report-only.md#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
 
 ### Sign-in risk policy in Conditional Access
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access**.
 3. Select **New policy**.
 4. Give your policy a name. We recommend that organizations create a meaningful standard for the names of their policies.
@@ -149,7 +149,7 @@ After confirming your settings using [policy impact or report-only mode](../iden
     3. Select **Done**.
 6. Under **Cloud apps or actions** &gt; **Include**, select **All resources (formerly 'All cloud apps')**.
 7. Under **Conditions** &gt; **Sign-in risk**, set **Configure** to **Yes**.
-    1. Under **Select the sign-in risk level this policy will apply to**, select **High** and **Medium**. [This guidance is based on Microsoft recommendations and might be different for each organization](howto-identity-protection-configure-risk-policies#choosing-acceptable-risk-levels)
+    1. Under **Select the sign-in risk level this policy will apply to**, select **High** and **Medium**. [This guidance is based on Microsoft recommendations and might be different for each organization](howto-identity-protection-configure-risk-policies.md#choosing-acceptable-risk-levels)
     2. Select **Done**.
 8. Under **Access controls** &gt; **Grant**, select **Grant access**.
     1. Select **Require authentication strength**, then select the built-in **Multifactor authentication** authentication strength from the list.
@@ -161,11 +161,11 @@ After confirming your settings using [policy impact or report-only mode](../iden
 10. Confirm your settings and set **Enable policy** to **Report-only**.
 11. Select **Create** to create to enable your policy.
 
-After confirming your settings using [policy impact or report-only mode](../identity/conditional-access/concept-conditional-access-report-only#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
+After confirming your settings using [policy impact or report-only mode](../identity/conditional-access/concept-conditional-access-report-only.md#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
 
 ### Passwordless scenarios
 
-For organizations that adopt [passwordless authentication methods](/en-us/entra/identity/authentication/howto-authentication-passwordless-deployment) make the following changes:
+For organizations that adopt [passwordless authentication methods](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-deployment) make the following changes:
 
 #### Update your passwordless sign-in risk policy
 
@@ -175,7 +175,7 @@ For organizations that adopt [passwordless authentication methods](/en-us/entra/
     3. Select **Done**.
 2. Under **Cloud apps or actions** &gt; **Include**, select **All resources** (formerly 'All cloud apps').
 3. Under **Conditions** &gt; **Sign-in risk**, set **Configure** to **Yes**.
-    1. Under **Select the sign-in risk level this policy will apply to**, select **High** and **Medium**. For more information on risk levels, see [Choosing acceptable risk levels](howto-identity-protection-configure-risk-policies#choosing-acceptable-risk-levels).
+    1. Under **Select the sign-in risk level this policy will apply to**, select **High** and **Medium**. For more information on risk levels, see [Choosing acceptable risk levels](howto-identity-protection-configure-risk-policies.md#choosing-acceptable-risk-levels).
     2. Select **Done**.
 4. Under **Access controls** &gt; **Grant**, select **Grant access**.
     1. Select **Require authentication strength**, then select the built-in **Passwordless MFA** or **Phishing-resistant MFA** based on which method the targeted users have.
@@ -208,10 +208,10 @@ Use a narrowly scoped test before rollout:
 8. Under **Conditions** &gt; **Client apps**, set **Configure** to **Yes** and select only **Browser** and **Mobile apps and desktop clients**. Legacy client types aren't supported for identity verification step-up.
 9. Under **Access controls** &gt; **Grant**, select **Grant access**, select **Require identity verification**, and select **Select**. Don't substitute **Require risk remediation** or assume that control's automatic grant and session settings apply.
 10. Review interactions with existing policies and safe-rollout guidance. Don't add broad resource exclusions as a workaround for credential issuance. Don't copy the onboarding and recovery user-action configuration into a risk-based resource-access policy.
-11. Set **Enable policy** to **Report-only** and select **Create** for initial policy-impact evaluation. See [Configure a risk-based identity verification policy](../identity/conditional-access/policy-require-identity-verification#configure-a-risk-based-policy) for the scenario boundaries.
+11. Set **Enable policy** to **Report-only** and select **Create** for initial policy-impact evaluation. See [Configure a risk-based identity verification policy](../identity/conditional-access/policy-require-identity-verification.md#configure-a-risk-based-policy) for the scenario boundaries.
 12. Record separate success criteria for verification completion, the access decision, and the expected risk outcome. Confirm whether session revocation, reauthentication, or another action applies to this flow.
 13. Use report-only evaluation to review which policies could apply. Report-only mode doesn't trigger identity verification. Test the interactive verification journey separately with approved test cases in the test environment; a nonblocking evaluation isn't proof that the user completed remediation. Don't manufacture risk on production users.
-14. Validate the [user's verification journey](concept-identity-protection-user-experience#identity-verification-for-risk), then [verify the remediation outcome](howto-identity-protection-remediate-unblock#validate-identity-verification-remediation) before expanding the policy.
+14. Validate the [user's verification journey](concept-identity-protection-user-experience.md#identity-verification-for-risk), then [verify the remediation outcome](howto-identity-protection-remediate-unblock.md#validate-identity-verification-remediation) before expanding the policy.
 
 ## Migrate risk policies to Conditional Access
 
@@ -223,12 +223,12 @@ The legacy risk policies configured in Microsoft Entra ID Protection will be ret
 
 ### Migrate to Conditional Access
 
-1. **Create equivalent**user risk-based and sign-in risk-based policies in Conditional Access in report-only mode. You can create a policy with the previous steps or using [Conditional Access templates](../identity/conditional-access/concept-conditional-access-policy-common)based on Microsoft's recommendations and your organizational requirements.
-    1. After administrators confirm the settings using [report-only mode](../identity/conditional-access/howto-conditional-access-insights-reporting), they can move the **Enable policy** toggle from **Report-only** to **On**.
+1. **Create equivalent**user risk-based and sign-in risk-based policies in Conditional Access in report-only mode. You can create a policy with the previous steps or using [Conditional Access templates](../identity/conditional-access/concept-conditional-access-policy-common.md)based on Microsoft's recommendations and your organizational requirements.
+    1. After administrators confirm the settings using [report-only mode](../identity/conditional-access/howto-conditional-access-insights-reporting.md), they can move the **Enable policy** toggle from **Report-only** to **On**.
 2. **Disable**the old risk policies in ID Protection.
     1. Browse to **ID Protection** &gt; **Dashboard** &gt; Select the **User risk** or **Sign-in risk** policy.
     2. Set **Enforce policy** to **Disabled**.
-3. Create other risk policies if needed in [Conditional Access](../identity/conditional-access/concept-conditional-access-policy-common).
+3. Create other risk policies if needed in [Conditional Access](../identity/conditional-access/concept-conditional-access-policy-common.md).
 
 #### Help and support for migrating risk policies
 

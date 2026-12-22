@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Common alerts and resolutions in Microsoft Entra Domain Services - Microsoft Entra ID
 
-As a central part of identity and authentication for applications, Microsoft Entra Domain Services sometimes has problems. If you run into issues, there are some common alerts and associated troubleshooting steps to help you get things running again. At any time, you can also [open an Azure support request](/en-us/azure/active-directory/fundamentals/how-to-get-support) for more troubleshooting help.
+As a central part of identity and authentication for applications, Microsoft Entra Domain Services sometimes has problems. If you run into issues, there are some common alerts and associated troubleshooting steps to help you get things running again. At any time, you can also [open an Azure support request](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-to-get-support) for more troubleshooting help.
 
 This article provides troubleshooting information for common alerts in Domain Services.
 
@@ -48,13 +48,13 @@ This article provides troubleshooting information for common alerts in Domain Se
 
 When you move an Azure subscription to a new Microsoft Entra directory, it usually causes this error. Additionally, deleting the old Microsoft Entra directory associated with Domain Services also causes this error.
 
-This error is unrecoverable. To resolve the alert, [delete your existing managed domain](delete-aadds) and recreate it in your new directory. If you have trouble deleting the managed domain, [open an Azure support request](/en-us/azure/active-directory/fundamentals/how-to-get-support) for more troubleshooting help.
+This error is unrecoverable. To resolve the alert, [delete your existing managed domain](https://learn.microsoft.com/en-us/entra/identity/domain-services/delete-aadds) and recreate it in your new directory. If you have trouble deleting the managed domain, [open an Azure support request](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-to-get-support) for more troubleshooting help.
 
 ## AADDS101: Azure AD B2C is running in this directory
 
 Important
 
-Effective May 1, 2025, Azure Active Directory B2C (Azure AD B2C) is no longer available for new customers to purchase. To learn more, see [Is Azure AD B2C still available to purchase?](/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ.
+Effective May 1, 2025, Azure Active Directory B2C (Azure AD B2C) is no longer available for new customers to purchase. To learn more, see [Is Azure AD B2C still available to purchase?](https://learn.microsoft.com/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ.
 
 ### Alert message
 
@@ -66,9 +66,9 @@ Domain Services automatically synchronizes with a Microsoft Entra directory. If 
 
 To use Domain Services, you must recreate your managed domain in a non-Azure AD B2C directory using the following steps:
 
-1. [Delete the managed domain](delete-aadds) from your existing Microsoft Entra directory.
+1. [Delete the managed domain](https://learn.microsoft.com/en-us/entra/identity/domain-services/delete-aadds) from your existing Microsoft Entra directory.
 2. Create a new Microsoft Entra directory that isn't an Azure AD B2C directory.
-3. [Create a replacement managed domain](tutorial-create-instance).
+3. [Create a replacement managed domain](tutorial-create-instance.md).
 
 The managed domain's health automatically updates itself within two hours and removes the alert.
 
@@ -90,14 +90,14 @@ If you own the IP address range in the internet that is configured in your virtu
 
 To resolve this alert, delete your existing managed domain and recreate it in a virtual network with a private IP address range. This process is disruptive as the managed domain is unavailable and any custom resources you created like OUs or service accounts are lost.
 
-1. [Delete the managed domain](delete-aadds) from your directory.
+1. [Delete the managed domain](https://learn.microsoft.com/en-us/entra/identity/domain-services/delete-aadds) from your directory.
 2. To update the virtual network IP address range, search for and select *Virtual network* in the Microsoft Entra admin center. Select the virtual network for Domain Services that incorrectly has a public IP address range set.
 3. Under **Settings**, select *Address Space*.
 4. Update the address range by choosing the existing address range and editing it, or by adding an address range. Make sure the new IP address range is in a private IP range. When ready, **Save** the changes.
 5. Select **Subnets** in the left-hand navigation.
 6. Choose the subnet you wish to edit, or create another subnet.
 7. Update or specify a private IP address range then **Save** your changes.
-8. [Create a replacement managed domain](tutorial-create-instance). Make sure you pick the updated virtual network subnet with a private IP address range.
+8. [Create a replacement managed domain](tutorial-create-instance.md). Make sure you pick the updated virtual network subnet with a private IP address range.
 
 The managed domain's health automatically updates itself within two hours and removes the alert.
 
@@ -111,9 +111,9 @@ The managed domain's health automatically updates itself within two hours and re
 
 Domain Services requires an active subscription, and can't be moved to a different subscription. If the Azure subscription that the managed domain was associated with is deleted, you must recreate an Azure subscription and managed domain.
 
-1. [Create an Azure subscription](/en-us/azure/cost-management-billing/manage/create-subscription).
-2. [Delete the managed domain](delete-aadds) from your existing Microsoft Entra directory.
-3. [Create a replacement managed domain](tutorial-create-instance).
+1. [Create an Azure subscription](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/create-subscription).
+2. [Delete the managed domain](https://learn.microsoft.com/en-us/entra/identity/domain-services/delete-aadds) from your existing Microsoft Entra directory.
+3. [Create a replacement managed domain](tutorial-create-instance.md).
 
 ## AADDS107: Your Azure subscription is disabled
 
@@ -125,7 +125,7 @@ Domain Services requires an active subscription, and can't be moved to a differe
 
 Domain Services requires an active subscription. If the Azure subscription that the managed domain was associated with isn't active, you must renew it to reactivate the subscription.
 
-1. [Renew your Azure subscription](/en-us/azure/cost-management-billing/manage/subscription-disabled).
+1. [Renew your Azure subscription](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/subscription-disabled).
 2. Once the subscription is renewed, a Domain Services notification lets you re-enable the managed domain.
 
 When the managed domain is enabled again, the managed domain's health automatically updates itself within two hours and removes the alert.
@@ -141,7 +141,7 @@ When the managed domain is enabled again, the managed domain's health automatica
 Domain Services requires an active subscription, and can't be moved to a different subscription. If the Azure subscription that the managed domain was associated with is moved, you have two options:
 
 - Move the subscription back to the previous directory, or
-- [Delete your managed domain](delete-aadds) from the existing directory and [create a replacement managed domain in the chosen subscription](tutorial-create-instance).
+- [Delete your managed domain](https://learn.microsoft.com/en-us/entra/identity/domain-services/delete-aadds) from the existing directory and [create a replacement managed domain in the chosen subscription](tutorial-create-instance.md).
 
 ## AADDS109: Resources for your managed domain cannot be found
 
@@ -151,7 +151,7 @@ Domain Services requires an active subscription, and can't be moved to a differe
 
 ### Resolution
 
-Domain Services creates resources to function properly, such as public IP addresses, virtual network interfaces, and a load balancer. If any of these resources are deleted, the managed domain is in an unsupported state and prevents the domain from being managed. For more information on these resources, see [Network resources used by Domain Services](network-considerations#network-resources-used-by-azure-ad-ds).
+Domain Services creates resources to function properly, such as public IP addresses, virtual network interfaces, and a load balancer. If any of these resources are deleted, the managed domain is in an unsupported state and prevents the domain from being managed. For more information on these resources, see [Network resources used by Domain Services](network-considerations.md#network-resources-used-by-azure-ad-ds).
 
 This alert is generated when one of these required resources is deleted. If the resource was deleted less than 4 hours ago, there's a chance that the Azure platform can automatically recreate the deleted resource. The following steps outline how to check the health status and timestamp for resource deletion:
 
@@ -160,7 +160,7 @@ This alert is generated when one of these required resources is deleted. If the 
 3. In the health page, select the alert with the ID *AADDS109*.
 4. The alert has a timestamp for when it was first found. If that timestamp is less than 4 hours ago, the Azure platform may be able to automatically recreate the resource and resolve the alert by itself.
 
-    For different reasons, the alert can be older than 4 hours. In that case, you can [delete the managed domain](delete-aadds) and then [create a replacement managed domain](tutorial-create-instance) for an immediate fix, or you can open a support request to fix the instance. Depending on the nature of the problem, support can require a restore from backup.
+    For different reasons, the alert can be older than 4 hours. In that case, you can [delete the managed domain](https://learn.microsoft.com/en-us/entra/identity/domain-services/delete-aadds) and then [create a replacement managed domain](tutorial-create-instance.md) for an immediate fix, or you can open a support request to fix the instance. Depending on the nature of the problem, support can require a restore from backup.
 
 ## AADDS110: The subnet associated with your managed domain is full
 
@@ -172,7 +172,7 @@ This alert is generated when one of these required resources is deleted. If the 
 
 The virtual network subnet for Domain Services needs sufficient IP addresses for the automatically created resources. This IP address space includes the need to create replacement resources if there's a maintenance event. To minimize the risk of running out of available IP addresses, don't deploy other resources, such as your own VMs, into the same virtual network subnet as the managed domain.
 
-This error is unrecoverable. To resolve the alert, [delete your existing managed domain](delete-aadds) and recreate it. If you have trouble deleting the managed domain, [open an Azure support request](/en-us/azure/active-directory/fundamentals/how-to-get-support) for more help.
+This error is unrecoverable. To resolve the alert, [delete your existing managed domain](https://learn.microsoft.com/en-us/entra/identity/domain-services/delete-aadds) and recreate it. If you have trouble deleting the managed domain, [open an Azure support request](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-to-get-support) for more help.
 
 ## AADDS111: Service principal unauthorized
 
@@ -184,7 +184,7 @@ This error is unrecoverable. To resolve the alert, [delete your existing managed
 
 Some automatically generated service principals are used to manage and create resources for a managed domain. If the access permissions for one of these service principals is changed, the domain is unable to correctly manage resources. The following steps show you how to understand and then grant access permissions to a service principal:
 
-1. Read about [Azure role-based access control and how to grant access to applications in the Microsoft Entra admin center](/en-us/azure/role-based-access-control/role-assignments-portal).
+1. Read about [Azure role-based access control and how to grant access to applications in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal).
 2. Review the access that the service principal with the ID *abba844e-bc0e-44b0-947a-dc74e5d09022* has and grant the access that was denied at an earlier date.
 
 ## AADDS112: Not enough IP address in the managed domain
@@ -199,14 +199,14 @@ The virtual network subnet for Domain Services needs enough IP addresses for the
 
 To resolve this alert, delete your existing managed domain and re-create it in a virtual network with a large enough IP address range. This process is disruptive as the managed domain is unavailable and any custom resources you've created like OUs or service accounts are lost.
 
-1. [Delete the managed domain](delete-aadds) from your directory.
+1. [Delete the managed domain](https://learn.microsoft.com/en-us/entra/identity/domain-services/delete-aadds) from your directory.
 2. To update the virtual network IP address range, search for and select *Virtual network* in the Microsoft Entra admin center. Select the virtual network for the managed domain that has the small IP address range.
 3. Under **Settings**, select *Address Space*.
 4. Update the address range by choosing the existing address range and editing it, or by adding another address range. Make sure the new IP address range is large enough for the managed domain's subnet range. When ready, **Save** the changes.
 5. Select **Subnets** in the left-hand navigation.
 6. Choose the subnet you wish to edit, or create another subnet.
 7. Update or specify a large enough IP address range then **Save** your changes.
-8. [Create a replacement managed domain](tutorial-create-instance). Make sure you pick the updated virtual network subnet with a large enough IP address range.
+8. [Create a replacement managed domain](tutorial-create-instance.md). Make sure you pick the updated virtual network subnet with a large enough IP address range.
 
 The managed domain's health automatically updates itself within two hours and removes the alert.
 
@@ -218,9 +218,9 @@ The managed domain's health automatically updates itself within two hours and re
 
 ### Resolution
 
-Domain Services creates resources to function properly, such as public IP addresses, virtual network interfaces, and a load balancer. If any of these resources are modified, the managed domain is in an unsupported state and can't be managed. For more information about these resources, see [Network resources used by Domain Services](network-considerations#network-resources-used-by-azure-ad-ds).
+Domain Services creates resources to function properly, such as public IP addresses, virtual network interfaces, and a load balancer. If any of these resources are modified, the managed domain is in an unsupported state and can't be managed. For more information about these resources, see [Network resources used by Domain Services](network-considerations.md#network-resources-used-by-azure-ad-ds).
 
-This alert is generated when one of these required resources is modified and can't automatically be recovered by Domain Services. To resolve the alert, [open an Azure support request](/en-us/azure/active-directory/fundamentals/how-to-get-support) to fix the instance.
+This alert is generated when one of these required resources is modified and can't automatically be recovered by Domain Services. To resolve the alert, [open an Azure support request](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-to-get-support) to fix the instance.
 
 ## AADDS114: Subnet invalid
 
@@ -230,7 +230,7 @@ This alert is generated when one of these required resources is modified and can
 
 ### Resolution
 
-This error is unrecoverable. To resolve the alert, [delete your existing managed domain](delete-aadds) and recreate it. If you have trouble deleting the managed domain, [open an Azure support request](/en-us/azure/active-directory/fundamentals/how-to-get-support) for more help.
+This error is unrecoverable. To resolve the alert, [delete your existing managed domain](https://learn.microsoft.com/en-us/entra/identity/domain-services/delete-aadds) and recreate it. If you have trouble deleting the managed domain, [open an Azure support request](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-to-get-support) for more help.
 
 ## AADDS115: Resources are locked
 
@@ -274,7 +274,7 @@ Warning
 
 If a custom attribute's LDAPName conflicts with an existing AD built-in schema attribute, it can't be onboarded and results in an error. Contact Microsoft Support if your scenario is blocked. For more information, see [Onboarding Custom Attributes](https://aka.ms/aadds-customattr).
 
-Review the [Domain Services Health](check-health) alert and see which Microsoft Entra extension properties failed to onboard successfully. Navigate to the **Custom Attributes** page to find the expected Domain Services LDAPName of the extension. Make sure the LDAPName doesn't conflict with another AD schema attribute, or that it's one of the allowed built-in AD attributes.
+Review the [Domain Services Health](check-health.md) alert and see which Microsoft Entra extension properties failed to onboard successfully. Navigate to the **Custom Attributes** page to find the expected Domain Services LDAPName of the extension. Make sure the LDAPName doesn't conflict with another AD schema attribute, or that it's one of the allowed built-in AD attributes.
 
 Then follow these steps to retry onboarding the custom attribute in the **Custom Attributes** page:
 
@@ -286,7 +286,7 @@ Then follow these steps to retry onboarding the custom attribute in the **Custom
         2. The AADDS DC Administrator can manually remove corresponding attributes from the **AADDSCustomAttributes** OU **if** the *addIns* section doesn't include corresponding attributes. The alert should be cleared within two hours of manual deletion.
 3. Select **Add** and choose the desired attributes again, then select **Save**.
 
-Upon successful onboarding, Domain Services back fills synchronized users and groups with the onboarded custom attribute values. The custom attribute values appear gradually, depending on the size of the tenant. To check the backfill status, go to [Domain Services Health](check-health) and verify the **Synchronization with Microsoft Entra ID** monitor timestamp has updated within the last hour.
+Upon successful onboarding, Domain Services back fills synchronized users and groups with the onboarded custom attribute values. The custom attribute values appear gradually, depending on the size of the tenant. To check the backfill status, go to [Domain Services Health](check-health.md) and verify the **Synchronization with Microsoft Entra ID** monitor timestamp has updated within the last hour.
 
 ## AADDS122: Group policy object conflict detected (preview)
 
@@ -296,7 +296,7 @@ Upon successful onboarding, Domain Services back fills synchronized users and gr
 
 ### Resolution
 
-Review the domains GPO settings and fix the entries which have issues. In the case where a GPO cannot be fixed steps are provided to restore from backup in [Restore GPO from backup](group-policy).
+Review the domains GPO settings and fix the entries which have issues. In the case where a GPO cannot be fixed steps are provided to restore from backup in [Restore GPO from backup](group-policy.md).
 
 4 alerts are sent in case of a GPO conflict after every 7 days if there is no resolution. After 30 days, the system will automatically fix any lingering issues automatically and the alerts will be cleared.
 
@@ -316,11 +316,11 @@ Windows security updates related to CVE-2026-20833 move Kerberos KDC behavior to
 
 To resolve this alert, complete the following steps:
 
-1. Turn off RC4 from the managed domain's security settings by following [Security settings](secure-your-domain). Unless you have workloads, devices, or services that are explicitly dependent on RC4, no need to go to to the next steps.
-2. Turn on security events for the managed domain by following [Enable security and DNS audits for Microsoft Entra Domain Services](security-audit-events). Use [Sample query 7](security-audit-events#sample-query-7) to identify RC4 dependencies.
+1. Turn off RC4 from the managed domain's security settings by following [Security settings](secure-your-domain.md). Unless you have workloads, devices, or services that are explicitly dependent on RC4, no need to go to to the next steps.
+2. Turn on security events for the managed domain by following [Enable security and DNS audits for Microsoft Entra Domain Services](security-audit-events.md). Use [Sample query 7](security-audit-events.md#sample-query-7) to identify RC4 dependencies.
 3. Monitor Kerberos ticket event IDs **4768** and **4769** to identify RC4 dependencies that block enforcement.
 4. For service accounts synced from on-premises via Microsoft Entra Connect that temporarily require RC4, explicitly configure the affected service account **msDS-SupportedEncryptionTypes** value in your on-premises Active Directory to include RC4 as documented in [How to manage Kerberos KDC usage of RC4 for service account ticket issuance changes related to CVE-2026-20833](https://support.microsoft.com/en-us/topic/how-to-manage-kerberos-kdc-usage-of-rc4-for-service-account-ticket-issuance-changes-related-to-cve-2026-20833-1ebcda33-720a-4da8-93c1-b0496e1910dc). The updated attribute syncs to the managed domain through Microsoft Entra Connect.
-5. Keep domain-wide Kerberos security hardened by using [Security settings](secure-your-domain) and avoid broad RC4 enablement unless no other mitigation is possible.
+5. Keep domain-wide Kerberos security hardened by using [Security settings](secure-your-domain.md) and avoid broad RC4 enablement unless no other mitigation is possible.
 6. Continue monitoring Kerberos-related system events and Domain Services health until the alert is removed.
 
 The managed domain's health automatically updates itself within two hours and removes the alert when RC4 dependencies are remediated.
@@ -542,7 +542,7 @@ Windows updates for CVE-2026-20833 enforce RC4 hardening in phases. Plan and com
 - **April 2026 - Enforcement phase (manual rollback available):** Default Kerberos KDC behavior shifts to AES-first, and RC4-dependent scenarios can start failing unless explicitly configured.
 - **July 2026 - Enforcement phase (final):** Updates remove rollback support and keep enforcement enabled.
 
-Before RC4 is permanently disabled, the Domain Services team runs a controlled advance dependency test to help you identify and remediate RC4 dependencies. For details about the schedule and how to prepare, see [RC4 deprecation advance dependency test](rc4-deprecation-advance-dependency-test).
+Before RC4 is permanently disabled, the Domain Services team runs a controlled advance dependency test to help you identify and remediate RC4 dependencies. For details about the schedule and how to prepare, see [RC4 deprecation advance dependency test](rc4-deprecation-advance-dependency-test.md).
 
 ## AADDS500: Synchronization has not completed in a while
 
@@ -552,12 +552,12 @@ Before RC4 is permanently disabled, the Domain Services team runs a controlled a
 
 ### Resolution
 
-[Check the Domain Services health](check-health) for any alerts that indicate problems in the configuration of the managed domain. Problems with the network configuration can block the synchronization from Microsoft Entra ID. If you're able to resolve alerts that indicate a configuration issue, wait two hours and check back to see if the synchronization has successfully completed.
+[Check the Domain Services health](check-health.md) for any alerts that indicate problems in the configuration of the managed domain. Problems with the network configuration can block the synchronization from Microsoft Entra ID. If you're able to resolve alerts that indicate a configuration issue, wait two hours and check back to see if the synchronization has successfully completed.
 
 The following common reasons cause synchronization to stop in a managed domain:
 
-- Required network connectivity is blocked. To learn more about how to check the Azure virtual network for problems and what's required, see [troubleshoot network security groups](alert-nsg) and the [network requirements for Domain Services](network-considerations).
-- Password synchronization wasn't set up or successfully completed when the managed domain was deployed. You can set up password synchronization for [cloud-only users](tutorial-create-instance#enable-user-accounts-for-azure-ad-ds) or [hybrid users from on-premises](tutorial-configure-password-hash-sync).
+- Required network connectivity is blocked. To learn more about how to check the Azure virtual network for problems and what's required, see [troubleshoot network security groups](alert-nsg.md) and the [network requirements for Domain Services](network-considerations.md).
+- Password synchronization wasn't set up or successfully completed when the managed domain was deployed. You can set up password synchronization for [cloud-only users](tutorial-create-instance.md#enable-user-accounts-for-azure-ad-ds) or [hybrid users from on-premises](tutorial-configure-password-hash-sync.md).
 
 ## AADDS501: A backup has not been taken in a while
 
@@ -567,7 +567,7 @@ The following common reasons cause synchronization to stop in a managed domain:
 
 ### Resolution
 
-[Check the Domain Services health](check-health) for alerts that indicate problems in the configuration of the managed domain. Problems with the network configuration can block the Azure platform from successfully taking backups. If you're able to resolve alerts that indicate a configuration issue, wait two hours and check back to see if the synchronization has successfully completed.
+[Check the Domain Services health](check-health.md) for alerts that indicate problems in the configuration of the managed domain. Problems with the network configuration can block the Azure platform from successfully taking backups. If you're able to resolve alerts that indicate a configuration issue, wait two hours and check back to see if the synchronization has successfully completed.
 
 ## AADDS503: Suspension due to disabled subscription
 
@@ -579,11 +579,11 @@ The following common reasons cause synchronization to stop in a managed domain:
 
 Warning
 
-If a managed domain is suspended for an extended period of time, there's a danger of it being deleted. Resolve the reason for suspension as quickly as possible. For more information, see [Understand the suspended states for Domain Services](suspension).
+If a managed domain is suspended for an extended period of time, there's a danger of it being deleted. Resolve the reason for suspension as quickly as possible. For more information, see [Understand the suspended states for Domain Services](suspension.md).
 
 Domain Services requires an active subscription. If the Azure subscription that the managed domain was associated with isn't active, you must renew it to reactivate the subscription.
 
-1. [Renew your Azure subscription](/en-us/azure/cost-management-billing/manage/subscription-disabled).
+1. [Renew your Azure subscription](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/subscription-disabled).
 2. Once the subscription is renewed, a Domain Services notification lets you re-enable the managed domain.
 
 When the managed domain is enabled again, the managed domain's health automatically updates itself within two hours and removes the alert.
@@ -598,9 +598,9 @@ When the managed domain is enabled again, the managed domain's health automatica
 
 Warning
 
-If a managed domain is suspended for an extended period of time, there's a danger of it being deleted. Resolve the reason for suspension as quickly as possible. For more information, see [Understand the suspended states for Domain Services](suspension).
+If a managed domain is suspended for an extended period of time, there's a danger of it being deleted. Resolve the reason for suspension as quickly as possible. For more information, see [Understand the suspended states for Domain Services](suspension.md).
 
-[Check the Domain Services health](check-health) for alerts that indicate problems in the configuration of the managed domain. If you're able to resolve alerts that indicate a configuration issue, wait two hours and check back to see if the synchronization has completed. When ready, [open an Azure support request](/en-us/azure/active-directory/fundamentals/how-to-get-support) to re-enable the managed domain.
+[Check the Domain Services health](check-health.md) for alerts that indicate problems in the configuration of the managed domain. If you're able to resolve alerts that indicate a configuration issue, wait two hours and check back to see if the synchronization has completed. When ready, [open an Azure support request](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-to-get-support) to re-enable the managed domain.
 
 ## AADDS600: Unresolved health alerts for 30 days
 
@@ -612,6 +612,6 @@ If a managed domain is suspended for an extended period of time, there's a dange
 
 Warning
 
-If a managed domain is suspended for an extended period of time, there's a danger of it being deleted. Resolve the reason for suspension as quickly as possible. For more information, see [Understand the suspended states for Domain Services](suspension).
+If a managed domain is suspended for an extended period of time, there's a danger of it being deleted. Resolve the reason for suspension as quickly as possible. For more information, see [Understand the suspended states for Domain Services](suspension.md).
 
-[Check the Domain Services health](check-health) for alerts that indicate problems in the configuration of the managed domain. If you're able to resolve alerts that indicate a configuration issue, wait six hours and check back to see if the alert is removed. [Open an Azure support request](/en-us/azure/active-directory/fundamentals/how-to-get-support) if you need assistance.
+[Check the Domain Services health](check-health.md) for alerts that indicate problems in the configuration of the managed domain. If you're able to resolve alerts that indicate a configuration issue, wait six hours and check back to see if the alert is removed. [Open an Azure support request](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-to-get-support) if you need assistance.

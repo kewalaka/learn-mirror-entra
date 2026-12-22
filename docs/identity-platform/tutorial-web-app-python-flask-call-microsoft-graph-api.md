@@ -32,9 +32,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Call Microsoft Graph API from a Python Flask web app - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
-In this tutorial, you call Microsoft Graph API from a Python Flask web app. In the [previous tutorial](tutorial-web-app-python-flask-sign-in-out), you added the sign-in and sign-out experiences to the application. Once a user signs in, the app acquires an access token to call Microsoft Graph API.
+In this tutorial, you call Microsoft Graph API from a Python Flask web app. In the [previous tutorial](tutorial-web-app-python-flask-sign-in-out.md), you added the sign-in and sign-out experiences to the application. Once a user signs in, the app acquires an access token to call Microsoft Graph API.
 
 In this tutorial, you:
 
@@ -43,11 +43,11 @@ In this tutorial, you:
 
 ## Prerequisites
 
-Complete the steps in [Tutorial: Add add sign-in to a Python Flask web app by using Microsoft identity platform](tutorial-web-app-node-sign-in-sign-out).
+Complete the steps in [Tutorial: Add add sign-in to a Python Flask web app by using Microsoft identity platform](tutorial-web-app-node-sign-in-sign-out.md).
 
 ## Define scopes and API endpoint
 
-In this example, we call the Microsoft Graph API to get the signed-in user's profile information. If your app is in a workforce tenant, on sign-in, the user consents to the scopes required by the app to access the Microsoft Graph API. If your app is in an external tenant, ensure you [grant admin consent on behalf of users in your tenant](quickstart-register-app#grant-admin-consent-external-tenants-only). The app then uses the access token to call the API and display the results.
+In this example, we call the Microsoft Graph API to get the signed-in user's profile information. If your app is in a workforce tenant, on sign-in, the user consents to the scopes required by the app to access the Microsoft Graph API. If your app is in an external tenant, ensure you [grant admin consent on behalf of users in your tenant](quickstart-register-app.md#grant-admin-consent-external-tenants-only). The app then uses the access token to call the API and display the results.
 
 In your *.env* file, add the endpoint we're calling and the scopes required to call the Microsoft Graph API:
 
@@ -152,4 +152,4 @@ Create a file called *display.html* in the *templates* folder. This page display
 
 ## Reference material
 
-The [ms_identity_python](https://github.com/azure-samples/ms-identity-python) abstracts the details of the MSAL library. For more information, see [MSAL Python documentation](/en-us/entra/msal/python/). This reference material helps you understand how you initialize an app and acquire tokens using MSAL Python.
+The [ms_identity_python](https://github.com/azure-samples/ms-identity-python) abstracts the details of the MSAL library. For more information, see [MSAL Python documentation](https://learn.microsoft.com/en-us/entra/msal/python/). This reference material helps you understand how you initialize an app and acquire tokens using MSAL Python.

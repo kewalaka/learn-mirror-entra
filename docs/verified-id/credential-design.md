@@ -44,7 +44,7 @@ Microsoft Entra Verified ID offers a limited set of options that can be used to 
 
 Microsoft Authenticator, being a decentralized identities wallet, displays verifiable credentials that are issued to users as cards. As a VC administrator, you can choose card colors, icons, and text strings to match your organization's brand.
 
-![Screenshot of a verified credential card in Authenticator, calling out key elements.](media/credential-design/detailed-view.png)
+![Screenshot of a verified credential card in Authenticator, calling out key elements.](https://learn.microsoft.com/en-us/entra/verified-id/media/credential-design/detailed-view.png)
 
 Cards also contain customizable fields. You can use these fields to let users know the purpose of the card, the attributes it contains, and more.
 
@@ -91,7 +91,7 @@ The display definition has the following structure. The logo URI, if specified a
 }
 ```
 
-For more information about properties, see [displayModel type](rules-and-display-definitions-model#displaymodel-type).
+For more information about properties, see [displayModel type](rules-and-display-definitions-model.md#displaymodel-type).
 
 ## Rules definition: Requirements from the user
 
@@ -115,16 +115,16 @@ The rules definition is a simple JSON document that describes important properti
 
 The following four attestation types are currently available to be configured in the rules definition. They are different ways of providing claims used by the Microsoft Entra Verified ID issuing service to be inserted into a verifiable credential and attest to that information with your decentralized identifier (DID). Multiple attestation types can be used in the rules definition.
 
-- **ID token**: When this option is configured, you need to provide an OpenID Connect configuration URI and include the claims that should be included in the verifiable credential. Users are prompted to **Sign in** on the **Authenticator** app to meet this requirement and add the associated claims from their account. To configure this option, see this [how-to guide](how-to-use-quickstart-idtoken).
-- **ID token hint**: The sample app and tutorial use the ID token hint. When this option is configured, the relying party app needs to provide claims that should be included in the verifiable credential in the Request Service API issuance request. Where the relying party app gets the claims from is up to the app, but it can come from the current sign-in session, from backend CRM systems or even from self-asserted user input. To configure this option, see this [how-to guide](how-to-use-quickstart).
-- **Verifiable credentials**: The end result of an issuance flow is to produce a verifiable credential but you might also ask the user to present a verifiable credential in order to issue one. The rules definition is able to take specific claims from the presented verifiable credential and include those claims in the newly issued verifiable credential from your organization. To configure this option, see this [how-to guide](how-to-use-quickstart-presentation).
-- **Self-attested claims**: When this option is selected, the user can type information directly into **Authenticator**. At this time, strings are the only supported input for self-attested claims. To configure this option, see this [how-to guide](how-to-use-quickstart-selfissued).
+- **ID token**: When this option is configured, you need to provide an OpenID Connect configuration URI and include the claims that should be included in the verifiable credential. Users are prompted to **Sign in** on the **Authenticator** app to meet this requirement and add the associated claims from their account. To configure this option, see this [how-to guide](how-to-use-quickstart-idtoken.md).
+- **ID token hint**: The sample app and tutorial use the ID token hint. When this option is configured, the relying party app needs to provide claims that should be included in the verifiable credential in the Request Service API issuance request. Where the relying party app gets the claims from is up to the app, but it can come from the current sign-in session, from backend CRM systems or even from self-asserted user input. To configure this option, see this [how-to guide](how-to-use-quickstart.md).
+- **Verifiable credentials**: The end result of an issuance flow is to produce a verifiable credential but you might also ask the user to present a verifiable credential in order to issue one. The rules definition is able to take specific claims from the presented verifiable credential and include those claims in the newly issued verifiable credential from your organization. To configure this option, see this [how-to guide](how-to-use-quickstart-presentation.md).
+- **Self-attested claims**: When this option is selected, the user can type information directly into **Authenticator**. At this time, strings are the only supported input for self-attested claims. To configure this option, see this [how-to guide](how-to-use-quickstart-selfissued.md).
 
-For more information about the rules JSON model, see [rulesModel type](rules-and-display-definitions-model#rulesmodel-type).
+For more information about the rules JSON model, see [rulesModel type](rules-and-display-definitions-model.md#rulesmodel-type).
 
 ### Credential types
 
-All verifiable credentials must declare their *type* in their [rules definition](rules-and-display-definitions-model#rulesmodel-type). The credential type distinguishes a verifiable credentials schema from other credentials and it ensures interoperability between issuers and verifiers. To indicate a credential type, provide one or more credential types that the credential satisfies. Each type is represented by a unique string. Often, a URI is used to ensure global uniqueness. The URI doesn't need to be addressable. It's treated as a string. As an example, a diploma credential issued by Contoso University might declare the following types:
+All verifiable credentials must declare their *type* in their [rules definition](rules-and-display-definitions-model.md#rulesmodel-type). The credential type distinguishes a verifiable credentials schema from other credentials and it ensures interoperability between issuers and verifiers. To indicate a credential type, provide one or more credential types that the credential satisfies. Each type is represented by a unique string. Often, a URI is used to ensure global uniqueness. The URI doesn't need to be addressable. It's treated as a string. As an example, a diploma credential issued by Contoso University might declare the following types:
 
 | Type | Purpose |
 | --- | --- |

@@ -77,7 +77,7 @@ When an enterprise application network segment overlaps Quick Access, the enterp
 
 ## Kerberos SSO and Private Access
 
-Though not in the scope of this tutorial, many organizations have Kerberos applications. At a high level, you enable Kerberos SSO by publishing your domain controllers (specific ports like 88 and 389) as an enterprise app and enabling private DNS resolution for domain controller discoverability. Once configured, clients can reach domain controllers to acquire Kerberos tickets. For more information, see [Configure Kerberos SSO](how-to-configure-kerberos-sso).
+Though not in the scope of this tutorial, many organizations have Kerberos applications. At a high level, you enable Kerberos SSO by publishing your domain controllers (specific ports like 88 and 389) as an enterprise app and enabling private DNS resolution for domain controller discoverability. Once configured, clients can reach domain controllers to acquire Kerberos tickets. For more information, see [Configure Kerberos SSO](how-to-configure-kerberos-sso.md).
 
 ### Step 1: Review Application Discovery data
 
@@ -86,7 +86,7 @@ Application Discovery shows all application segments in Quick Access that users 
 1. From the Microsoft Entra admin center, browse to **Global Secure Access** &gt; **Applications** &gt; **Application discovery**.
 2. Review the list of discovered application segments.
 
-    ![Screenshot showing the Application Discovery page with discovered application segments.](media/tutorial-private-access-app-segmentation/application-discovery-segments.png)
+    ![Screenshot showing the Application Discovery page with discovered application segments.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-private-access-app-segmentation/application-discovery-segments.png)
 3. Select a **Destination FQDN** or **Destination IP** to view more details.
 4. Review the **Usage** tab to see a graph of users, transactions, devices, or bytes over time.
 5. Select the **Users** tab to see which users accessed the application segment.
@@ -106,10 +106,10 @@ Use Application Discovery to create a new enterprise application based on discov
     **Application segment examples:**
 
     - **Single segment application**: A file server like `filesrv.contoso.com`, TCP, 445.
-    - **Multi-segment application**: Active Directory services spanning multiple ports and protocols on `dc1.contoso.com` and `dc2.contoso.com` (for example, configuring [Kerberos SSO for Private Access](how-to-configure-kerberos-sso)).
+    - **Multi-segment application**: Active Directory services spanning multiple ports and protocols on `dc1.contoso.com` and `dc2.contoso.com` (for example, configuring [Kerberos SSO for Private Access](how-to-configure-kerberos-sso.md)).
 2. Select **Add to new application**.
 
-    ![Screenshot showing how to add discovered segments to a new application.](media/tutorial-private-access-app-segmentation/application-discovery-add-to-app.png)
+    ![Screenshot showing how to add discovered segments to a new application.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-private-access-app-segmentation/application-discovery-add-to-app.png)
 3. In the **Create Global Secure Access application** screen:
 
     - Enter a **Name** for the application.
@@ -121,7 +121,7 @@ Note
 
 You can optionally check the box **Import users and groups from Quick Access application**. This option imports all users and groups assigned to the Quick Access app and assigns them to the new enterprise app. If you leave this unchecked, the application is created with no users or groups assigned. The admin must assign users as an extra step.
 
-![Screenshot showing the option to import users and groups from Quick Access.](media/tutorial-private-access-app-segmentation/application-discovery-import-users.png)
+![Screenshot showing the option to import users and groups from Quick Access.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-private-access-app-segmentation/application-discovery-import-users.png)
 
 Note
 
@@ -176,7 +176,7 @@ Conditional Access policies for per-app access are configured at the application
 6. Set **Enable policy** to **On**.
 7. Select **Create**.
 
-For more information, see [Apply Conditional Access policies to Private Access apps](how-to-target-resource-private-access-apps).
+For more information, see [Apply Conditional Access policies to Private Access apps](how-to-target-resource-private-access-apps.md).
 
 ### Step 5: Verify per-app access
 

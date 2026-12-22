@@ -36,7 +36,7 @@ If you need an answer to a question or help in solving a problem not covered in 
 
 ## Create an Azure support request
 
-![Azure support](media/common/logo_azure.svg)
+![Azure support](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/logo_azure.svg)
 
 Explore the range of [Azure support options and choose the plan](https://azure.microsoft.com/support/plans) that best fits you. The following options for creating and managing support requests are available in the Microsoft Entra admin center:
 
@@ -46,30 +46,30 @@ Explore the range of [Azure support options and choose the plan](https://azure.m
 
 ## Post a question to Microsoft Q&A
 
-![Microsoft Q&A](media/common/question-mark-icon.png)
+![Microsoft Q&A](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/question-mark-icon.png)
 
 Get answers to your identity app development questions directly from Microsoft engineers, Azure Most Valuable Professionals (MVPs), and members of our expert community.
 
-[Microsoft Q&A](/en-us/answers/products/) is Azure's recommended source of community support.
+[Microsoft Q&A](https://learn.microsoft.com/en-us/answers/products/) is Azure's recommended source of community support.
 
-If you can't find an answer to your problem by searching Microsoft Q&A, submit a new question. Use one of following tags when you ask your [high-quality question](/en-us/answers/articles/24951/how-to-write-a-quality-question.html):
+If you can't find an answer to your problem by searching Microsoft Q&A, submit a new question. Use one of following tags when you ask your [high-quality question](https://learn.microsoft.com/en-us/answers/articles/24951/how-to-write-a-quality-question.html):
 
 | Component/area | Tags |
 | --- | --- |
 | Microsoft Entra External ID / External Identities | [Microsoft Entra External ID](https://aka.ms/microsoftentraexternalid) |
-| Microsoft Entra B2B / External Identities | [Microsoft Entra External ID](/en-us/answers/tags/438/entra-external-id) |
-| Azure AD B2C | [Microsoft Entra External ID](/en-us/answers/tags/438/entra-external-id) |
-| All other Microsoft Entra areas | [Microsoft Entra ID](/en-us/answers/tags/49/azure-active-directory) |
-| Azure RBAC | [Azure Role-Based access control](/en-us/answers/tags/189/azure-rbac) |
-| Azure Key Vault | [Azure Key Vault](/en-us/answers/tags/5/azure-key-vault) |
-| Microsoft Security | [Microsoft Defender for Cloud](/en-us/answers/tags/392/defender-for-cloud) |
-| Microsoft Sentinel | [Microsoft Sentinel](/en-us/answers/tags/423/microsoft-sentinel) |
-| Microsoft Entra Domain Services | [Microsoft Entra Domain Services](/en-us/answers/tags/222/azure-active-directory-domain) |
-| Azure Windows and Linux Virtual Machines | [Azure Virtual Machines](/en-us/answers/tags/94/azure-virtual-machines) |
+| Microsoft Entra B2B / External Identities | [Microsoft Entra External ID](https://learn.microsoft.com/en-us/answers/tags/438/entra-external-id) |
+| Azure AD B2C | [Microsoft Entra External ID](https://learn.microsoft.com/en-us/answers/tags/438/entra-external-id) |
+| All other Microsoft Entra areas | [Microsoft Entra ID](https://learn.microsoft.com/en-us/answers/tags/49/azure-active-directory) |
+| Azure RBAC | [Azure Role-Based access control](https://learn.microsoft.com/en-us/answers/tags/189/azure-rbac) |
+| Azure Key Vault | [Azure Key Vault](https://learn.microsoft.com/en-us/answers/tags/5/azure-key-vault) |
+| Microsoft Security | [Microsoft Defender for Cloud](https://learn.microsoft.com/en-us/answers/tags/392/defender-for-cloud) |
+| Microsoft Sentinel | [Microsoft Sentinel](https://learn.microsoft.com/en-us/answers/tags/423/microsoft-sentinel) |
+| Microsoft Entra Domain Services | [Microsoft Entra Domain Services](https://learn.microsoft.com/en-us/answers/tags/222/azure-active-directory-domain) |
+| Azure Windows and Linux Virtual Machines | [Azure Virtual Machines](https://learn.microsoft.com/en-us/answers/tags/94/azure-virtual-machines) |
 
 ## Create a GitHub issue
 
-![GitHub-image](media/common/github.svg)
+![GitHub-image](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/github.svg)
 
 If you need help with one of the Microsoft Authentication Libraries (MSAL), open an issue in its repository on GitHub.
 
@@ -87,10 +87,10 @@ If you need help with one of the Microsoft Authentication Libraries (MSAL), open
 
 ## Stay informed of updates and new releases
 
-![Stay informed](media/common/i_blog.svg)
+![Stay informed](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/i_blog.svg)
 
 - [Azure Updates](https://azure.microsoft.com/updates/?category=identity): Learn about important product updates, roadmap, and announcements.
-- [What's new in docs](whats-new-docs): Get to know what's new in the Microsoft identity platform documentation.
+- [What's new in docs](whats-new-docs.md): Get to know what's new in the Microsoft identity platform documentation.
 - [Microsoft Entra Blog](https://techcommunity.microsoft.com/t5/microsoft-entra-azure-ad-blog/bg-p/Identity): Get news and information about Microsoft Entra ID.
 - [Tech Community](https://techcommunity.microsoft.com/t5/azure-active-directory-identity/bg-p/Identity/): Share your experiences, engage, and learn from experts.
 

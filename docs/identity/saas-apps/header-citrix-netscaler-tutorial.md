@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Citrix ADC single sign-on (SSO) enabled subscription.
 
@@ -60,18 +60,18 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 - **SP-initiated** SSO for Citrix ADC
 - **Just in time** user provisioning for Citrix ADC
 - Header-based authentication for Citrix ADC
-- [Kerberos-based authentication for Citrix ADC](citrix-netscaler-tutorial#publish-the-web-server)
+- [Kerberos-based authentication for Citrix ADC](citrix-netscaler-tutorial.md#publish-the-web-server)
 
 ## Add Citrix ADC from the gallery
 
 To integrate Citrix ADC with Microsoft Entra ID, first add Citrix ADC to your list of managed SaaS apps from the gallery:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, enter **Citrix ADC** in the search box.
 4. In the results, select **Citrix ADC**, and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Citrix ADC
 
@@ -92,12 +92,12 @@ To configure and test Microsoft Entra SSO with Citrix ADC, perform the following
 
 To enable Microsoft Entra SSO by using the Azure portal, complete these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Citrix ADC** application integration pane, under **Manage**, select **Single sign-on**.
 3. On the **Select a single sign-on method** pane, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** pane, select the pen **Edit** icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** section, to configure the application in **IDP-initiated** mode:
 
     1. In the **Identifier** text box, enter a URL that has the following pattern: `https://<Your FQDN>`
@@ -112,10 +112,10 @@ To enable Microsoft Entra SSO by using the Azure portal, complete these steps:
     - To set up SSO, the URLs must be accessible from public websites. You must enable the firewall or other security settings on the Citrix ADC side to enable Microsoft Entra ID to post the token at the configured URL.
 7. On the **Set up Single Sign-On with SAML** pane, in the **SAML Signing Certificate** section, for **App Federation Metadata Url**, copy the URL and save it in Notepad.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. The Citrix ADC application expects SAML assertions to be in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes. Select the **Edit** icon and change the attribute mappings.
 
-    ![Edit the SAML attribute mapping](common/edit-attribute.png)
+    ![Edit the SAML attribute mapping](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 9. The Citrix ADC application also expects a few more attributes to be passed back in the SAML response. In the **User Attributes** dialog box, under **User Claims**, complete the following steps to add the SAML token attributes as shown in the table:
 
     | Name | Source attribute |
@@ -131,13 +131,13 @@ To enable Microsoft Entra SSO by using the Azure portal, complete these steps:
     7. Select **Save**.
 10. In the **Set up Citrix ADC** section, copy the relevant URLs based on your requirements.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -164,7 +164,7 @@ In this section, you enable the user B.Simon to use Azure SSO by granting the us
 Select a link for steps for the kind of authentication you want to configure:
 
 - Configure Citrix ADC SSO for header-based authentication
-- [Configure Citrix ADC SSO for Kerberos-based authentication](citrix-netscaler-tutorial#publish-the-web-server)
+- [Configure Citrix ADC SSO for Kerberos-based authentication](citrix-netscaler-tutorial.md#publish-the-web-server)
 
 ### Publish the web server
 
@@ -173,7 +173,7 @@ To create a virtual server:
 1. Select **Traffic Management** &gt; **Load Balancing** &gt; **Services**.
 2. Select **Add**.
 
-    ![Citrix ADC configuration - Services pane](media/header-citrix-netscaler-tutorial/web01.png)
+    ![Citrix ADC configuration - Services pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/web01.png)
 3. Set the following values for the web server that's running the applications:
 
     - **Service Name**
@@ -181,7 +181,7 @@ To create a virtual server:
     - **Protocol**
     - **Port**
 
-        ![Citrix ADC configuration pane](media/header-citrix-netscaler-tutorial/web01.png)
+        ![Citrix ADC configuration pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/web01.png)
 
 ### Configure the load balancer
 
@@ -197,7 +197,7 @@ To configure the load balancer:
     - **Port**
 4. Select **OK**.
 
-    ![Citrix ADC configuration - Basic Settings pane](media/header-citrix-netscaler-tutorial/load01.png)
+    ![Citrix ADC configuration - Basic Settings pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/load01.png)
 
 ### Bind the virtual server
 
@@ -205,10 +205,10 @@ To bind the load balancer with the virtual server:
 
 1. In the **Services and Service Groups** pane, select **No Load Balancing Virtual Server Service Binding**.
 
-    ![Citrix ADC configuration - Load Balancing Virtual Server Service Binding pane](media/header-citrix-netscaler-tutorial/bind01.png)
+    ![Citrix ADC configuration - Load Balancing Virtual Server Service Binding pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/bind01.png)
 2. Verify the settings as shown in the following screenshot, and then select **Close**.
 
-    ![Citrix ADC configuration - Verify the virtual server services binding](media/header-citrix-netscaler-tutorial/bind02.png)
+    ![Citrix ADC configuration - Verify the virtual server services binding](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/bind02.png)
 
 ### Bind the certificate
 
@@ -216,10 +216,10 @@ To publish this service as TLS, bind the server certificate, and then test your 
 
 1. Under **Certificate**, select **No Server Certificate**.
 
-    ![Citrix ADC configuration - Server Certificate pane](media/header-citrix-netscaler-tutorial/bind03.png)
+    ![Citrix ADC configuration - Server Certificate pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/bind03.png)
 2. Verify the settings as shown in the following screenshot, and then select **Close**.
 
-    ![Citrix ADC configuration - Verify the certificate](media/header-citrix-netscaler-tutorial/bind04.png)
+    ![Citrix ADC configuration - Verify the certificate](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/bind04.png)
 
 ## Citrix ADC SAML profile
 
@@ -237,7 +237,7 @@ To create an authentication policy:
     - **Action**: Enter **SAML**, and then select **Add**.
     - **Expression**: Enter **true**.
 
-    ![Citrix ADC configuration - Create Authentication Policy pane](media/header-citrix-netscaler-tutorial/policy01.png)
+    ![Citrix ADC configuration - Create Authentication Policy pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/policy01.png)
 4. Select **Create**.
 
 ### Create an authentication SAML server
@@ -252,7 +252,7 @@ To create an authentication SAML server, go to the **Create Authentication SAML 
 3. For **Issuer Name**, enter the relevant URL.
 4. Select **Create**.
 
-![Citrix ADC configuration - Create Authentication SAML Server pane](media/header-citrix-netscaler-tutorial/server01.png)
+![Citrix ADC configuration - Create Authentication SAML Server pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/server01.png)
 
 ### Create an authentication virtual server
 
@@ -266,7 +266,7 @@ To create an authentication virtual server:
     3. For **Protocol**, select **SSL**.
     4. Select **OK**.
 
-    ![Citrix ADC configuration - Authentication Virtual Server pane](media/header-citrix-netscaler-tutorial/server02.png)
+    ![Citrix ADC configuration - Authentication Virtual Server pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/server02.png)
 
 ### Configure the authentication virtual server to use Microsoft Entra ID
 
@@ -274,25 +274,25 @@ Modify two sections for the authentication virtual server:
 
 1. On the **Advanced Authentication Policies** pane, select **No Authentication Policy**.
 
-    ![Citrix ADC configuration - Advanced Authentication Policies pane](media/header-citrix-netscaler-tutorial/virtual01.png)
+    ![Citrix ADC configuration - Advanced Authentication Policies pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/virtual01.png)
 2. On the **Policy Binding** pane, select the authentication policy, and then select **Bind**.
 
-    ![Citrix ADC configuration - Policy Binding pane](media/header-citrix-netscaler-tutorial/virtual02.png)
+    ![Citrix ADC configuration - Policy Binding pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/virtual02.png)
 3. On the **Form Based Virtual Servers** pane, select **No Load Balancing Virtual Server**.
 
-    ![Citrix ADC configuration - Form Based Virtual Servers pane](media/header-citrix-netscaler-tutorial/virtual03.png)
+    ![Citrix ADC configuration - Form Based Virtual Servers pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/virtual03.png)
 4. For **Authentication FQDN**, enter a fully qualified domain name (FQDN) (required).
 5. Select the load balancing virtual server that you want to protect with Microsoft Entra authentication.
 6. Select **Bind**.
 
-    ![Citrix ADC configuration - Load Balancing Virtual Server Binding pane](media/header-citrix-netscaler-tutorial/virtual04.png)
+    ![Citrix ADC configuration - Load Balancing Virtual Server Binding pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/virtual04.png)
 
     Note
 
     Be sure to select **Done** on the **Authentication Virtual Server Configuration** pane.
 7. To verify your changes, in a browser, go to the application URL. You should see your tenant sign-in page instead of the unauthenticated access that you would have seen previously.
 
-    ![Citrix ADC configuration - A sign-in page in a web browser](media/header-citrix-netscaler-tutorial/virtual05.png)
+    ![Citrix ADC configuration - A sign-in page in a web browser](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/virtual05.png)
 
 ## Configure Citrix ADC SSO for header-based authentication
 
@@ -304,7 +304,7 @@ To configure Citrix ADC for header-based authentication, complete the following 
 
 1. Go to **AppExpert** &gt; **Rewrite** &gt; **Rewrite Actions**.
 
-    ![Citrix ADC configuration - Rewrite Actions pane](media/header-citrix-netscaler-tutorial/header01.png)
+    ![Citrix ADC configuration - Rewrite Actions pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/header01.png)
 2. Select **Add**, and then complete the following steps:
 
     1. For **Name**, enter a name for the rewrite action.
@@ -313,13 +313,13 @@ To configure Citrix ADC for header-based authentication, complete the following 
     4. For **Expression**, enter **aaa.USER.ATTRIBUTE("mySecretID")**, where **mySecretID** is the Microsoft Entra SAML claim that was sent to Citrix ADC.
     5. Select **Create**.
 
-    ![Citrix ADC configuration - Create Rewrite Action pane](media/header-citrix-netscaler-tutorial/header02.png)
+    ![Citrix ADC configuration - Create Rewrite Action pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/header02.png)
 
 #### Create a rewrite policy
 
 1. Go to **AppExpert** &gt; **Rewrite** &gt; **Rewrite Policies**.
 
-    ![Citrix ADC configuration - Rewrite Policies pane](media/header-citrix-netscaler-tutorial/header03.png)
+    ![Citrix ADC configuration - Rewrite Policies pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/header03.png)
 2. Select **Add**, and then complete the following steps:
 
     1. For **Name**, enter a name for the rewrite policy.
@@ -327,7 +327,7 @@ To configure Citrix ADC for header-based authentication, complete the following 
     3. For **Expression**, enter **true**.
     4. Select **Create**.
 
-    ![Citrix ADC configuration - Create Rewrite Policy pane](media/header-citrix-netscaler-tutorial/header04.png)
+    ![Citrix ADC configuration - Create Rewrite Policy pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/header04.png)
 
 ### Bind a rewrite policy to a virtual server
 
@@ -335,16 +335,16 @@ To bind a rewrite policy to a virtual server by using the GUI:
 
 1. Go to **Traffic Management** &gt; **Load Balancing** &gt; **Virtual Servers**.
 2. In the list of virtual servers, select the virtual server to which you want to bind the rewrite policy, and then select **Open**.
-3. On the **Load Balancing Virtual Server** pane, under **Advanced Settings**, select **Policies**. All policies that are configured for your NetScaler instance appear in the list. ![Citrix ADC configuration - Load Balancing Virtual Server pane](media/header-citrix-netscaler-tutorial/header06.png)
+3. On the **Load Balancing Virtual Server** pane, under **Advanced Settings**, select **Policies**. All policies that are configured for your NetScaler instance appear in the list. ![Citrix ADC configuration - Load Balancing Virtual Server pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/header06.png)
 4. Select the check box next to the name of the policy you want to bind to this virtual server.
 
-    ![Citrix ADC configuration - Load Balancing Virtual Server Traffic Policy Binding pane](media/header-citrix-netscaler-tutorial/header08.png)
+    ![Citrix ADC configuration - Load Balancing Virtual Server Traffic Policy Binding pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/header08.png)
 5. In the **Choose Type** dialog box:
 
     1. For **Choose Policy**, select **Traffic**.
     2. For **Choose Type**, select **Request**.
 
-    ![Citrix ADC configuration - Policies dialog box](media/header-citrix-netscaler-tutorial/header07.png)
+    ![Citrix ADC configuration - Policies dialog box](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/header07.png)
 6. Select **OK**. A message in the status bar indicates that the policy has been configured successfully.
 
 ### Modify the SAML server to extract attributes from a claim
@@ -352,13 +352,13 @@ To bind a rewrite policy to a virtual server by using the GUI:
 1. Go to **Security** &gt; **AAA - Application Traffic** &gt; **Policies** &gt; **Authentication** &gt; **Advanced Policies** &gt; **Actions** &gt; **Servers**.
 2. Select the appropriate authentication SAML server for the application.
 
-    ![Citrix ADC configuration - Configure Authentication SAML Server pane](media/header-citrix-netscaler-tutorial/header09.png)
+    ![Citrix ADC configuration - Configure Authentication SAML Server pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/header09.png)
 3. In the **Attributes** pain, enter the SAML attributes that you want to extract, separated by commas. In our example, we enter the attribute `mySecretID`.
 
-    ![Citrix ADC configuration - Attributes pane](media/header-citrix-netscaler-tutorial/header10.png)
+    ![Citrix ADC configuration - Attributes pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/header10.png)
 4. To verify access, at the URL in a browser, look for the SAML attribute under **Headers Collection**.
 
-    ![Citrix ADC configuration - Headers Collection at the URL](media/header-citrix-netscaler-tutorial/header11.png)
+    ![Citrix ADC configuration - Headers Collection at the URL](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-citrix-netscaler-tutorial/header11.png)
 
 ### Create a Citrix ADC test user
 

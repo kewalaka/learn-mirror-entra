@@ -53,7 +53,7 @@ These steps describe the default Temporary Access Pass (TAP)-based experience. I
 3. As you're unable to use this method, select **Other ways to sign in**. You're presented with additional sign-in options.
 4. If you're unable to sign in with any methods, select **Recover your account**.
 
-    [![Screenshot that shows how to sign in to set up account recovery.](media/how-to-account-recovery-for-users/sign-in.png)](media/how-to-account-recovery-for-users/sign-in.png#lightbox)
+    [![Screenshot that shows how to sign in to set up account recovery.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/sign-in.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/sign-in.png#lightbox)
 5. You're presented with an informational screen that explains the account recovery process and provides guidance to complete identity verification through the organization's configured external identity proofing service.
 6. You're redirected to the identity proofing service configured by your organization, and you start the identity proofing process.
 
@@ -77,7 +77,7 @@ These steps describe the default Temporary Access Pass (TAP)-based experience. I
 17. When the process is complete, you get a Temporary Access Pass. Copy this code and select **Sign in**.
 18. Finally, you're redirected to [Security info](https://mysignins.microsoft.com/security-info), where you can register a new authentication method and fully regain access.
 
-    [![Screenshot that shows how to create a passkey for account recovery.](media/how-to-account-recovery-for-users/create-passkey.png)](media/how-to-account-recovery-for-users/create-passkey.png#lightbox)
+    [![Screenshot that shows how to create a passkey for account recovery.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/create-passkey.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/create-passkey.png#lightbox)
 
 ## Complete registration without a TAP
 
@@ -108,13 +108,13 @@ If you aren't sure which experience your organization enabled, ask your support 
 
 When a profile is in the default Evaluation mode, the user sees the following screen after user verification passes with the identity verification (IDV) provider and Face Check. This experience is expected in Evaluation mode. An Authentication Policy Administrator needs to place users in Production mode before they can be issued a Temporary Access Pass (TAP).
 
-[![Screenshot that shows the profile for a user is in Evaluation mode.](media/how-to-account-recovery-for-users/policy-evaluation-mode.png)](media/how-to-account-recovery-for-users/policy-evaluation-mode.png#lightbox)
+[![Screenshot that shows the profile for a user is in Evaluation mode.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/policy-evaluation-mode.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/policy-evaluation-mode.png#lightbox)
 
 ### User not issued a TAP
 
 If the user sees a red error message on the TAP screen and doesn't get a TAP issued, confirm that the claims ID info and Microsoft Graph match the real name.
 
-[![Screenshot that shows a red error message on the TAP screen.](media/how-to-account-recovery-for-users/mismatch.png)](media/how-to-account-recovery-for-users/mismatch.png#lightbox)
+[![Screenshot that shows a red error message on the TAP screen.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/mismatch.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/mismatch.png#lightbox)
 
 ### User might not see the Recover your account option when they choose other ways to sign in
 
@@ -122,13 +122,13 @@ Account recovery is designed for actively used accounts that have prior authenti
 
 If you still don't see the **Recover your account** when you sign in later, make sure that the group you include in the account recovery profile (for example, Engineering) has all the users you want to allow for self-service recovery in it. If they aren't part of the selected group, then they won't be offered the recovery task during login.
 
-[![Screenshot that shows how to choose another way to sign in.](media/how-to-account-recovery-for-users/choose-way-to-sign-in.png)](media/how-to-account-recovery-for-users/choose-way-to-sign-in.png#lightbox)
+[![Screenshot that shows how to choose another way to sign in.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/choose-way-to-sign-in.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/choose-way-to-sign-in.png#lightbox)
 
 ### User might get an error stating requests can't be completed at the start of recovery
 
 This happens when the identity verification provider set up in account recovery is unavailable or there are issues with the Security Store. Admins should review the account recovery configuration and Security Store status for the provider.
 
-[![Screenshot that shows an error and to try again.](media/how-to-account-recovery-for-users/try-again-later.png)](media/how-to-account-recovery-for-users/try-again-later.png#lightbox)
+[![Screenshot that shows an error and to try again.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/try-again-later.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/try-again-later.png#lightbox)
 
 ### Identity verification provider errors
 
@@ -138,7 +138,7 @@ The identity verification provider commonly does their own facial biometric chec
 
 Sometimes changing the lighting environment or using a different available government document can help.
 
-[![Screenshot that shows a name mismatch error during identity verification provider document validation.](media/how-to-account-recovery-for-users/mismatch.png)](media/how-to-account-recovery-for-users/mismatch.png#lightbox)
+[![Screenshot that shows a name mismatch error during identity verification provider document validation.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/mismatch.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/mismatch.png#lightbox)
 
 ### Errors when completing Face Check
 
@@ -146,11 +146,11 @@ Face Check's performance can be influenced by the user's lighting conditions and
 
 Face Check includes an active mode designed to adapt to excessively bright settings; this mode utilizes user posture cues to enhance accuracy under challenging lighting conditions.
 
-[![Screenshot that shows common errors during account recovery.](media/how-to-account-recovery-for-users/errors.png)](media/how-to-account-recovery-for-users/errors.png#lightbox)
+[![Screenshot that shows common errors during account recovery.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/errors.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/errors.png#lightbox)
 
 As part of account recovery, the photo in the presented Verified ID is matched against the active Face Check. The photo in the Verified ID may be problematic if it's too blurry or low quality, though it's usually fine since it comes from a government document and identity verification provider process. Check the Verified ID photo in the Microsoft Authenticator wallet to ensure it's clear enough for accurate face comparison.
 
-[![Screenshot that shows photo match.](media/how-to-account-recovery-for-users/photo.png)](media/how-to-account-recovery-for-users/photo.png#lightbox)
+[![Screenshot that shows photo match.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/photo.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/photo.png#lightbox)
 
 ### Temporary Access Pass code issues following Identity Verification document validation
 
@@ -158,8 +158,8 @@ After the user has shared their Verified ID with Microsoft Entra, we attempt an 
 
 ### Passkey not issued
 
-Once the user is fully verified and is redirected to MySignIns to register a new credential, any passkey registration failures should be evaluated through review of audit logs. For more guidance, see [How to register passkeys (FIDO2)](how-to-register-passkey).
+Once the user is fully verified and is redirected to MySignIns to register a new credential, any passkey registration failures should be evaluated through review of audit logs. For more guidance, see [How to register passkeys (FIDO2)](how-to-register-passkey.md).
 
 For synced passkeys, ensure the device's operating system is updated, as these passkeys are native to the operating system. If no new authentication method is registered before the Temporary Access Pass expires, the user must restart account recovery to get a new Temporary Access Pass.
 
-[![Screenshot that shows an error when a passkey isn't registered.](media/how-to-account-recovery-for-users/passkey-not-registered.png)](media/how-to-account-recovery-for-users/passkey-not-registered.png#lightbox)
+[![Screenshot that shows an error when a passkey isn't registered.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/passkey-not-registered.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-account-recovery-for-users/passkey-not-registered.png#lightbox)

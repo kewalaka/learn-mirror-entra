@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure sign-in auto-acceleration - Microsoft Entra ID
 
-This article provides an introduction to configuring Microsoft Entra authentication behavior for federated users using Home Realm Discovery (HRD) policy. It covers using auto-acceleration sign-in to skip the username entry screen and automatically forward users to federated sign-in endpoints. To learn more about HRD policy, check out the [Home Realm Discovery](home-realm-discovery-policy) article.
+This article provides an introduction to configuring Microsoft Entra authentication behavior for federated users using Home Realm Discovery (HRD) policy. It covers using auto-acceleration sign-in to skip the username entry screen and automatically forward users to federated sign-in endpoints. To learn more about HRD policy, check out the [Home Realm Discovery](home-realm-discovery-policy.md) article.
 
 ## Prerequisites
 
@@ -50,13 +50,13 @@ To configure HRD policy for an application in Microsoft Entra ID, you need:
 
 Some organizations configure domains in their Microsoft Entra tenant to federate with another identity provider (IDP), such as Active Directory Federation Services (ADFS) for user authentication. When a user signs into an application, they're first presented with a Microsoft Entra sign-in page. After they type their User Principal Name (UPN), if they are in a federated domain they're then taken to the sign-in page of the IDP serving that domain. Under certain circumstances, administrators might want to direct users to the sign-in page when they're signing in to specific applications. As a result users can skip the initial Microsoft Entra ID page. This process is referred to as "sign-in auto-acceleration."
 
-For federated users with cloud-enabled credentials, such as Short Message Service (SMS) sign-in or FIDO keys, you should prevent sign-in auto-acceleration. See [Disable auto-acceleration sign-in](prevent-domain-hints-with-home-realm-discovery) to learn how to prevent domain hints with HRD.
+For federated users with cloud-enabled credentials, such as Short Message Service (SMS) sign-in or FIDO keys, you should prevent sign-in auto-acceleration. See [Disable auto-acceleration sign-in](prevent-domain-hints-with-home-realm-discovery.md) to learn how to prevent domain hints with HRD.
 
 Important
 
 Starting April 2023, organizations who use auto-acceleration or smartlinks might begin to see a new screen added to the sign-in UI. This screen, termed the Domain Confirmation Dialog, is part of Microsoft's general commitment to security hardening and requires the user to confirm the domain of the tenant in which they are signing in to. If you see the Domain Confirmation Dialog and do not recognize the tenant domain listed, you should cancel the authentication flow and contact your IT Admin.
 
-For more information, please visit [Domain Confirmation Dialog](home-realm-discovery-policy#domain-confirmation-dialog).
+For more information, please visit [Domain Confirmation Dialog](home-realm-discovery-policy.md#domain-confirmation-dialog).
 
 ::: zone pivot="ms-powershell"
 
@@ -71,7 +71,7 @@ We use Microsoft Graph PowerShell cmdlets to walk through a few scenarios, inclu
 
 In the following examples, you create, update, link, and delete HRD policies on application service principals in Microsoft Entra ID.
 
-1. Before you begin, run the Connect command to sign in to Microsoft Entra ID with at least the [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) role:
+1. Before you begin, run the Connect command to sign in to Microsoft Entra ID with at least the [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role:
 
     ```powershell
     connect-MgGraph -scopes "Policy.Read.All"
@@ -96,7 +96,7 @@ In this example, you create a policy such that when you assign it to an applicat
 
 The following policy auto-accelerates users to a federated identity provider sign-in screen when they're signing in to an application when there's a single domain in your tenant.
 
-1. Run the Connect command to sign in to Microsoft Entra ID with at least the [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) role:
+1. Run the Connect command to sign in to Microsoft Entra ID with at least the [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role:
 
     ```powershell
     connect-MgGraph -scopes "Policy.ReadWrite.ApplicationConfiguration"
@@ -232,7 +232,7 @@ We use Microsoft Graph API calls to walk through a few scenarios, including:
 In the following examples, you create, update, link, and delete HRD policies on application service principals in Microsoft Entra ID.
 
 1. Before you begin, access the Microsoft Graph explorer window.
-2. Sign in with at least the [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) role.
+2. Sign in with at least the [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role.
 3. Grant consent to the `Policy.Read.All` permission.
 4. Run the following API call to see all the policies in your organization:
 
@@ -254,7 +254,7 @@ The following policy auto-accelerates users to a federated identity provider sig
 
 From the Microsoft Graph explorer window:
 
-1. Sign in with at least the [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) role.
+1. Sign in with at least the [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role.
 2. Grant consent to the `Policy.ReadWrite.ApplicationConfiguration` permission.
 3. POST the new policy, or PATCH to update an existing policy.
 

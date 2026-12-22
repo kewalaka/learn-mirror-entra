@@ -46,7 +46,7 @@ This article makes the following assumptions:
 
 - Microsoft Entra application proxy is deployed and has general access to non-KCD applications.
 
-    For more information, see [Get started with application proxy](application-proxy-add-on-premises-application).
+    For more information, see [Get started with application proxy](application-proxy-add-on-premises-application.md).
 - A published application is based on Internet Information Services (IIS) and the Microsoft implementation of Kerberos.
 - Server and application hosts are in a single Microsoft Entra domain.
 
@@ -59,7 +59,7 @@ This article makes the following assumptions:
 
 The following list describes foundational considerations for KCD configuration and use with Microsoft Entra application proxy:
 
-- Basic misconfigurations or general mistakes cause most issues. Before you begin to troubleshoot, check all prerequisites in [Use KCD SSO with application proxy](how-to-configure-sso-with-kcd).
+- Basic misconfigurations or general mistakes cause most issues. Before you begin to troubleshoot, check all prerequisites in [Use KCD SSO with application proxy](how-to-configure-sso-with-kcd.md).
 - Connector hosts aren't restricted to communicate with only a specific local site domain controller (DC). Check the DC you use because it might change.
 - Cross-domain scenarios rely on referrals that direct a connector host to DCs that might be outside of the local network perimeter. In these cases, it's equally important to send traffic onward to DCs that represent other respective domains. If you don't, delegation fails.
 - Avoidance of active Intrusion Prevention System (IPS) or Intrusion Detection System (IDS) devices between connector hosts and domain controllers (DCs) due to interference with core Remote Procedure Call (RPC) traffic.
@@ -70,9 +70,9 @@ The following list describes foundational considerations for KCD configuration a
 
     Both of the following screenshots show the same symptom of SSO failure: User access to the application is denied.
 
-    ![Screenshot that shows an example of an incorrect KCD configuration error, with the error Incorrect Kerberos constrained delegation highlighted.](media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic1.png)
+    ![Screenshot that shows an example of an incorrect KCD configuration error, with the error Incorrect Kerberos constrained delegation highlighted.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic1.png)
 
-    ![Screenshot that shows an example of authorization failure because of missing permissions.](media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic2.png)
+    ![Screenshot that shows an example of authorization failure because of missing permissions.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic2.png)
 
 ## Troubleshoot
 
@@ -96,16 +96,16 @@ External communications between the client and the Azure front end have no effec
 
 Browser error messages provide useful information about why sign-in fails. Record the values for `TransactionID` and `Timestamp` in the response to application sign-in. The information helps correlate the behavior to events that appear in the application proxy event log.
 
-![Screenshot that shows a Kerberos constrained delegation configuration error message.](media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic3.png)
+![Screenshot that shows a Kerberos constrained delegation configuration error message.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic3.png)
 
 The corresponding entries in the event log are event IDs 13019 or 12027. To view the connector event logs, go to **Applications and Services Logs** &gt; **Microsoft** &gt; **Microsoft Entra private network** &gt; **Connector** &gt; **Admin**.
 
 To troubleshoot a constrained delegation issue:
 
 1. In your internal Domain Name System (DNS) for the application address, use an A record, not a CNAME record.
-2. Verify that the connector host is configured with permissions to delegate to the target account’s service principal name (SPN). Verify that **Use any authentication protocol** is selected. For more information, see [SSO configuration](how-to-configure-sso-with-kcd).
+2. Verify that the connector host is configured with permissions to delegate to the target account’s service principal name (SPN). Verify that **Use any authentication protocol** is selected. For more information, see [SSO configuration](how-to-configure-sso-with-kcd.md).
 3. Verify that only one instance of the SPN exists in Microsoft Entra ID. To verify a single SPN, at a command prompt on any domain member host, run `setspn -x`.
-4. Check that a domain policy that limits the [maximum size of issued Kerberos tokens](/en-us/archive/blogs/askds/maxtokensize-and-windows-8-and-windows-server-2012) is enforced. The policy stops the connector from getting a token if the token size exceeds a set maximum.
+4. Check that a domain policy that limits the [maximum size of issued Kerberos tokens](https://learn.microsoft.com/en-us/archive/blogs/askds/maxtokensize-and-windows-8-and-windows-server-2012) is enforced. The policy stops the connector from getting a token if the token size exceeds a set maximum.
 5. Running a network trace that captures exchanges between the connector host and a domain KCD is the next best step to get more details about the issue. For more information, you can review the in-depth white paper [Troubleshooting the Microsoft Entra application proxy](https://aka.ms/proxytshootpaper).
 
 If ticketing is working correctly, the logs likely show an event that indicates authentication failed because the application returned a 401 error. This event indicates that the target application rejected the ticket. Go to the next stage of troubleshooting.
@@ -125,30 +125,30 @@ To troubleshoot an application issue:
 
     If you use Fiddler, you must temporarily disable extended protection on the application configuration in IIS.
 
-    ![Screenshot that shows a browser network inspection dialog.](media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic6.png)
+    ![Screenshot that shows a browser network inspection dialog.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic6.png)
 
     The blob in this screenshot doesn't start with `TIRMTVNTUAAB`. So in this example, Kerberos is available, and the Kerberos blob doesn’t start with `YII`.
 3. On the IIS site, temporarily remove NTLM from the providers list. Access the app directly from Internet Explorer on the connector host. NTLM is no longer in the providers list, so you can access the application only by using Kerberos. If access fails, a problem with the application’s configuration is indicated. The application isn't processing Kerberos authentication.
 4. If Kerberos isn't available, check the application’s authentication settings in IIS. Make sure that **Negotiate** is listed at the top, and NTLM is just below it. If you see **Not Negotiate**, **Kerberos or Negotiate**, or **PKU2U**, continue only if Kerberos is functional.
 
-    ![Screenshot that shows Windows authentication providers.](media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic7.png)
+    ![Screenshot that shows Windows authentication providers.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic7.png)
 5. With Kerberos and NTLM in place, in the portal, temporarily disable preauthentication for the application. Try to access the application in a browser by using the external URL. You're prompted to authenticate. Use the same account that you used in a previous step. If you can't authenticate and sign in, there's a problem with the back-end application, not with KCD.
 6. Re-enable preauthentication in the portal. Authenticate through Azure by attempting to connect to the application via its external URL. If SSO fails, you see a "forbidden" error message in the browser and event ID 13022 in the log:
 
     `Microsoft Entra private network connector can't authenticate the user because the backend server responds to Kerberos authentication attempts with an HTTP 401 error.`
 
-    ![Screenshot that shows an HTTP 401 forbidden error message.](media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic8.png)
+    ![Screenshot that shows an HTTP 401 forbidden error message.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic8.png)
 7. Check the IIS application. Make sure that the configured application pool and the SPN are configured to use the same account in Microsoft Entra ID. In IIS, go to the folder as shown in the following screenshot:
 
-    ![Screenshot that shows an IIS application configuration dialog.](media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic9.png)
+    ![Screenshot that shows an IIS application configuration dialog.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic9.png)
 
     Check the identity, and then make sure this account is configured with the SPN. At a command prompt, for example, run `setspn –q http/spn.contoso.com`.
 
-    ![Screenshot that shows the SetSPN command window.](media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic10.png)
+    ![Screenshot that shows the SetSPN command window.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic10.png)
 8. In the portal, check the defined SPN against the application settings. Make sure that the application’s app pool uses the same SPN that is set for the target Microsoft Entra account.
 9. In IIS, select the **Configuration Editor** option for the application. Go to **system.webServer/security/authentication/windowsAuthentication**. Make sure that the value for **UseAppPoolCredentials** is **True**.
 
-    ![Screenshot that shows the IIS configuration app pools credential option.](media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic12.png)
+    ![Screenshot that shows the IIS configuration app pools credential option.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-back-end-kerberos-constrained-delegation-how-to/graphic12.png)
 
     Change the value to **True** if needed. Remove all cached Kerberos tickets from the back-end server by running the following command:
 
@@ -164,6 +164,6 @@ If you still can't resolve the application authentication issue, create a suppor
 
 ## Other scenarios
 
-Microsoft Entra application proxy requests a Kerberos ticket before it sends a request to an application. Some applications don't support this method of authenticating. These applications are set up to respond to more conventional authentication steps. The first request is anonymous, which allows the application to respond with the authentication types that it supports through a 401 error. You can set up this type of Kerberos negotiation by completing the steps described in [Kerberos constrained delegation for SSO](how-to-configure-sso-with-kcd).
+Microsoft Entra application proxy requests a Kerberos ticket before it sends a request to an application. Some applications don't support this method of authenticating. These applications are set up to respond to more conventional authentication steps. The first request is anonymous, which allows the application to respond with the authentication types that it supports through a 401 error. You can set up this type of Kerberos negotiation by completing the steps described in [Kerberos constrained delegation for SSO](how-to-configure-sso-with-kcd.md).
 
-Multi-hop authentication is commonly used when an application is tiered. The tiers include a back end and a front end. Both tiers require authentication. For example, you can create a tiered application by using SQL Server Reporting Services. For more information, see [How to configure Kerberos constrained delegation for web enrollment proxy pages](/en-us/troubleshoot/windows-server/identity/configure-kerberos-constrained-delegation).
+Multi-hop authentication is commonly used when an application is tiered. The tiers include a back end and a front end. Both tiers require authentication. For example, you can create a tiered application by using SQL Server Reporting Services. For more information, see [How to configure Kerberos constrained delegation for web enrollment proxy pages](https://learn.microsoft.com/en-us/troubleshoot/windows-server/identity/configure-kerberos-constrained-delegation).

@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 After deployment, many organizations want to know how or if self-service password reset (SSPR) is really being used. The reporting feature that Microsoft Entra ID provides helps you answer questions by using prebuilt reports. If you're appropriately licensed, you can also create custom queries.
 
-![Screenshot of audit log for SSPR reporting.](media/howto-sspr-reporting/sspr-reporting.png)
+![Screenshot of audit log for SSPR reporting.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-sspr-reporting/sspr-reporting.png)
 
 The following questions can be answered by the reports that exist in the [Microsoft Entra admin center](https://entra.microsoft.com):
 
@@ -59,7 +59,7 @@ You must opt in for this data to be gathered on behalf of your organization. To 
 
 Use the following the steps to find the password reset and password reset registration events:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **Audit Logs** from the **Users** blade. This shows you all of the audit events that occurred against all the users in your directory. You can filter this view to see all the password-related events.
 4. From the **Filter** menu at the top of the pane, select the **Service** drop-down list, and change it to the **Self-service Password Management** service type.
@@ -67,7 +67,7 @@ Use the following the steps to find the password reset and password reset regist
 
 ### Combined registration
 
-[Combined registration](concept-registration-mfa-sspr-combined) security information registration and management events can be found in the audit logs under **Security** &gt; **Authentication Methods**.
+[Combined registration](concept-registration-mfa-sspr-combined.md) security information registration and management events can be found in the audit logs under **Security** &gt; **Authentication Methods**.
 
 ## Description of the report columns
 

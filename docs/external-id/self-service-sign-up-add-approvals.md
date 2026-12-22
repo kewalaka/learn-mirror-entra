@@ -35,9 +35,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Add custom approvals to self-service sign-up flows - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
-With [API connectors](api-connectors-overview), you can integrate with your own custom approval workflows with self-service sign-up so you can manage which guest user accounts are created in your tenant.
+With [API connectors](api-connectors-overview.md), you can integrate with your own custom approval workflows with self-service sign-up so you can manage which guest user accounts are created in your tenant.
 
 This article gives an example of how to integrate with an approval system. In this example, the self-service sign-up user flow collects user data during the sign-up process and passes it to your approval system. Then, the approval system can:
 
@@ -46,56 +46,56 @@ This article gives an example of how to integrate with an approval system. In th
 
 ## Register an application for your approval system
 
-You need to register your approval system as an application in your Microsoft Entra tenant so it can authenticate with Microsoft Entra ID and have permission to create users. Learn more about [authentication and authorization basics for Microsoft Graph](/en-us/graph/auth/auth-concepts).
+You need to register your approval system as an application in your Microsoft Entra tenant so it can authenticate with Microsoft Entra ID and have permission to create users. Learn more about [authentication and authorization basics for Microsoft Graph](https://learn.microsoft.com/en-us/graph/auth/auth-concepts).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **App registrations**, and then select **New registration**.
 3. Enter a **Name** for the application, for example, *Sign-up Approvals*.
 4. Select **Register**. You can leave other fields at their defaults.
 
-![Screenshot that highlights the Register button.](media/self-service-sign-up-add-approvals/register-approvals-app.png)
+![Screenshot that highlights the Register button.](https://learn.microsoft.com/en-us/entra/external-id/media/self-service-sign-up-add-approvals/register-approvals-app.png)
 
 1. Under **Manage** in the left menu, select **API permissions**, and then select **Add a permission**.
 2. On the **Request API permissions** page, select **Microsoft Graph**, and then select **Application permissions**.
 3. Under **Select permissions**, expand **User**, and then select the **User.ReadWrite.All** check box. This permission allows the approval system to create the user upon approval. Then select **Add permissions**.
 
-![Screenshot of requesting API permissions.](media/self-service-sign-up-add-approvals/request-api-permissions.png)
+![Screenshot of requesting API permissions.](https://learn.microsoft.com/en-us/entra/external-id/media/self-service-sign-up-add-approvals/request-api-permissions.png)
 
 1. On the **API permissions** page, select **Grant admin consent for (your tenant name)**, and then select **Yes**.
 2. Under **Manage** in the left menu, select **Certificates & secrets**, and then select **New client secret**.
 3. Enter a **Description** for the secret, for example *Approvals client secret*, and select the duration for when the client secret **Expires**. Then select **Add**.
 4. Copy the value of the client secret. Client secret values can be viewed only immediately after creation. Make sure to save the secret when created, before leaving the page.
 
-![Screenshot of copying the client secret. ](media/self-service-sign-up-add-approvals/client-secret-value-copy.png)
+![Screenshot of copying the client secret. ](https://learn.microsoft.com/en-us/entra/external-id/media/self-service-sign-up-add-approvals/client-secret-value-copy.png)
 
 1. Configure your approval system to use the **Application ID** as the client ID and the **client secret** you generated to authenticate with Microsoft Entra ID.
 
 ## Create the API connectors
 
-Next you'll [create the API connectors](self-service-sign-up-add-api-connector#create-an-api-connector) for your self-service sign-up user flow. Your approval system API needs two connectors and corresponding endpoints, like the examples shown below. These API connectors do the following:
+Next you'll [create the API connectors](self-service-sign-up-add-api-connector.md#create-an-api-connector) for your self-service sign-up user flow. Your approval system API needs two connectors and corresponding endpoints, like the examples shown below. These API connectors do the following:
 
 - **Check approval status**. Send a call to the approval system immediately after a user signs-in with an identity provider to check if the user has an existing approval request or has already been denied. If your approval system only does automatic approval decisions, this API connector may not be needed. Example of a "Check approval status" API connector.
 
-![Screenshot of check approval status API connector configuration.](media/self-service-sign-up-add-approvals/check-approval-status-api-connector-config-alt.png)
+![Screenshot of check approval status API connector configuration.](https://learn.microsoft.com/en-us/entra/external-id/media/self-service-sign-up-add-approvals/check-approval-status-api-connector-config-alt.png)
 
 - **Request approval** - Send a call to the approval system after a user completes the attribute collection page, but before the user account is created, to request approval. The approval request can be automatically granted or manually reviewed. Example of a "Request approval" API connector.
 
-![Screenshot of request approval API connector configuration.](media/self-service-sign-up-add-approvals/create-approval-request-api-connector-config-alt.png)
+![Screenshot of request approval API connector configuration.](https://learn.microsoft.com/en-us/entra/external-id/media/self-service-sign-up-add-approvals/create-approval-request-api-connector-config-alt.png)
 
-To create these connectors, follow the steps in [create an API connector](self-service-sign-up-add-api-connector#create-an-api-connector).
+To create these connectors, follow the steps in [create an API connector](self-service-sign-up-add-api-connector.md#create-an-api-connector).
 
 ## Enable the API connectors in a user flow
 
 Now you'll add the API connectors to a self-service sign-up user flow with these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **User flows**, and then select the user flow you want to enable the API connector for.
 3. Select **API connectors**, and then select the API endpoints you want to invoke at the following steps in the user flow:
 
     - **After federating with an identity provider during sign-up**: Select your approval status API connector, for example *Check approval status*.
     - **Before creating the user**: Select your approval request API connector, for example *Request approval*.
 
-![Screenshot of API connector in a user flow.](media/self-service-sign-up-add-approvals/api-connectors-user-flow-api.png)
+![Screenshot of API connector in a user flow.](https://learn.microsoft.com/en-us/entra/external-id/media/self-service-sign-up-add-approvals/api-connectors-user-flow-api.png)
 
 1. Select **Save**.
 
@@ -267,11 +267,11 @@ Content-type: application/json
 
 The `userMessage` in the response is displayed to the user, for example:
 
-![Example pending approval page](media/self-service-sign-up-add-approvals/approval-pending.png)
+![Example pending approval page](https://learn.microsoft.com/en-us/entra/external-id/media/self-service-sign-up-add-approvals/approval-pending.png)
 
 ## User account creation after manual approval
 
-After the custom approval system obtains manual approval, it creates a [user](/en-us/graph/azuread-users-concept-overview) account by using [Microsoft Graph](/en-us/graph/use-the-api). The way your approval system provisions the user account depends on the identity provider that was used by the user.
+After the custom approval system obtains manual approval, it creates a [user](https://learn.microsoft.com/en-us/graph/azuread-users-concept-overview) account by using [Microsoft Graph](https://learn.microsoft.com/en-us/graph/use-the-api). The way your approval system provisions the user account depends on the identity provider that was used by the user.
 
 ### For a federated Google or Facebook user and email one-time passcode
 
@@ -279,7 +279,7 @@ Important
 
 The approval system should explicitly check that `identities`, `identities[0]` and `identities[0].issuer` are present and that `identities[0].issuer` equals 'facebook', 'google' or 'mail' to use this method.
 
-If your user signed in with a Google or Facebook account or email one-time passcode, you can use the [User creation API](/en-us/graph/api/user-post-users?tabs=http).
+If your user signed in with a Google or Facebook account or email one-time passcode, you can use the [User creation API](https://learn.microsoft.com/en-us/graph/api/user-post-users?tabs=http).
 
 1. The approval system uses receives the HTTP request from the user flow.
 
@@ -339,7 +339,7 @@ Content-type: application/json
 
 ### For a federated Microsoft Entra user or Microsoft account user
 
-If a user signs in with a federated Microsoft Entra account or a Microsoft account, you must use the [invitation API](/en-us/graph/api/invitation-post) to create the user and then optionally the [user update API](/en-us/graph/api/user-update) to assign more attributes to the user.
+If a user signs in with a federated Microsoft Entra account or a Microsoft account, you must use the [invitation API](https://learn.microsoft.com/en-us/graph/api/invitation-post) to create the user and then optionally the [user update API](https://learn.microsoft.com/en-us/graph/api/user-update) to assign more attributes to the user.
 
 1. The approval system receives the HTTP request from the user flow.
 

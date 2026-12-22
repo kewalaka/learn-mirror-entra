@@ -49,15 +49,15 @@ To access the data from Usage and insights you must have:
 
 - A Microsoft Entra tenant
 - A Microsoft Entra ID P1 or P2 license to view the sign-in data
-- The least privileged role is [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
-    - [Security Reader](../role-based-access-control/permissions-reference#security-reader) and [Security Administrator](../role-based-access-control/permissions-reference#security-reader) can also view the report.
+- The least privileged role is [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
+    - [Security Reader](../role-based-access-control/permissions-reference.md#security-reader) and [Security Administrator](../role-based-access-control/permissions-reference.md#security-reader) can also view the report.
 
 ## Access Usage and insights
 
 You can access the Usage and insights reports from the Azure portal and using Microsoft Graph.
 
 # [Microsoft Entra admin center](#tab/microsoft-entra-admin-center)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Usage & insights**.
 
 The **Usage & insights** reports are also available from the **Enterprise applications** area of Microsoft Entra ID. All users can access their own sign-ins at the [My Sign-Ins portal](https://mysignins.microsoft.com/security-info).
@@ -69,7 +69,7 @@ The reports can be viewed and managed using Microsoft Graph on the `/beta` endpo
 2. Select **GET** as the HTTP method from the dropdown.
 3. Set the API version to **beta**.
 
-Refer to the section on each report in this article for the specific objects and parameters to include. For more information, see the [Microsoft Graph documentation for Identity and access reports](/en-us/graph/api/resources/report-identity-access).
+Refer to the section on each report in this article for the specific objects and parameters to include. For more information, see the [Microsoft Graph documentation for Identity and access reports](https://learn.microsoft.com/en-us/graph/api/resources/report-identity-access).
 
 ---
 
@@ -81,11 +81,11 @@ It's possible that activity for a deleted application might appear in the report
 
 To view the details of the sign-in activity for an application, select the **View sign-in activity** link for the application.
 
-![Screenshot shows Usage and insights for Application activity where you can select a range and view sign-in activity for different apps.](media/concept-usage-insights-report/usage-insights-overview.png)
+![Screenshot shows Usage and insights for Application activity where you can select a range and view sign-in activity for different apps.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-usage-insights-report/usage-insights-overview.png)
 
 The sign-in activity graph uses interactive user sign-ins. Select a day in the application usage graph to see a detailed list of the sign-in activities for the application. This detailed list is actually the sign-in log with the filter set to the selected application and date. The details of any sign-in failures appear below the table.
 
-![Screenshot of the sign-in activity details for a selected application.](media/concept-usage-insights-report/application-activity-sign-in-detail.png)
+![Screenshot of the sign-in activity details for a selected application.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-usage-insights-report/application-activity-sign-in-detail.png)
 
 This report now includes applications owned by Microsoft Services that are instantiated in customer tenants. These applications can be involved in service-to-service authentications. When you select the applications from the **Usage and insights** report, the results say "Not found" because the application is not owned by your tenant, but is only instantiated in your tenant. To see the sign-in activity for these applications, select the **View sign-in activity** link.
 
@@ -105,7 +105,7 @@ Add the following query to view the **sign-in details**, then select the **Run q
 GET https://graph.microsoft.com/beta/reports/applicationSignInDetailedSummary/{id}
 ```
 
-For more information, see [Application sign-in in Microsoft Graph](/en-us/graph/api/resources/applicationsigninsummary?view=graph-rest-beta&amp;preserve-view=true).
+For more information, see [Application sign-in in Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/resources/applicationsigninsummary?view=graph-rest-beta&preserve-view=true).
 
 ## AD FS application activity
 
@@ -119,7 +119,7 @@ Add the following query, then select the **Run query** button:
 GET https://graph.microsoft.com/beta/reports/getRelyingPartyDetailedSummary(period='{period}')
 ```
 
-For more information, see [AD FS application activity in Microsoft Graph](/en-us/graph/api/resources/relyingpartydetailedsummary?view=graph-rest-beta&amp;preserve-view=true).
+For more information, see [AD FS application activity in Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/resources/relyingpartydetailedsummary?view=graph-rest-beta&preserve-view=true).
 
 ## Authentication methods activity
 
@@ -127,7 +127,7 @@ The **Authentication methods activity** in Usage & insights displays visualizati
 
 You can also access several other reports and tools related to authentication.
 
-Are you planning on running a registration campaign to nudge users to sign up for MFA? Use the **Registration campaign** option from the side menu to set up a registration campaign. For more information, see [Nudge users to set up Microsoft Authenticator](../authentication/how-to-mfa-registration-campaign).
+Are you planning on running a registration campaign to nudge users to sign up for MFA? Use the **Registration campaign** option from the side menu to set up a registration campaign. For more information, see [Nudge users to set up Microsoft Authenticator](../authentication/how-to-mfa-registration-campaign.md).
 
 Looking for the details of a user and their authentication methods? Look at the **User registration details** report from the side menu and search for a name or UPN. The default MFA method and other methods registered are displayed. You can also see if the user is capable of registering for one of the authentication methods.
 
@@ -143,11 +143,11 @@ Last activity can include partial sign-ins and other incomplete activity that do
 
 During preview, some partial sign-in activity can be incorrectly classified as application-authentication (app-only) activity. This is a classification limitation in the current preview, which is intended to be resolved in the future.
 
-[![Screenshot of the service principal sign-in activity report.](media/concept-usage-insights-report/service-principal-sign-ins.png)](media/concept-usage-insights-report/service-principal-sign-ins.png#lightbox)
+[![Screenshot of the service principal sign-in activity report.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-usage-insights-report/service-principal-sign-ins.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-usage-insights-report/service-principal-sign-ins.png#lightbox)
 
 Select the **View more details** link to locate the client and object IDs for the application and specific service principal sign-in activity.
 
-[![Screenshot of the service principal sign-in activity details.](media/concept-usage-insights-report/service-principal-sign-in-activity-details.png)](media/concept-usage-insights-report/service-principal-sign-in-activity-details.png#lightbox)
+[![Screenshot of the service principal sign-in activity details.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-usage-insights-report/service-principal-sign-in-activity-details.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-usage-insights-report/service-principal-sign-in-activity-details.png#lightbox)
 
 ### Service principal sign-in activity using Microsoft Graph
 
@@ -189,7 +189,7 @@ Example response:
 }
 ```
 
-For more information, see [List service principal activity in Microsoft Graph](/en-us/graph/api/reportroot-list-serviceprincipalsigninactivities?view=graph-rest-beta&amp;preserve-view=true).
+For more information, see [List service principal activity in Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/reportroot-list-serviceprincipalsigninactivities?view=graph-rest-beta&preserve-view=true).
 
 ## Application credential activity (preview)
 
@@ -197,11 +197,11 @@ The Application credential activity (preview) report provides the last credentia
 
 To view the details of the application credential activity, select the **View more details** link. These details include the application object, service principal, and resource IDs. You can also see if the credential origin is the application or the service principal.
 
-[![Screenshot of the app credential activity report.](media/concept-usage-insights-report/app-credential-activity.png)](media/concept-usage-insights-report/app-credential-activity.png#lightbox)
+[![Screenshot of the app credential activity report.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-usage-insights-report/app-credential-activity.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-usage-insights-report/app-credential-activity.png#lightbox)
 
 When you select the **View more details** link, you can see the application object ID and resource ID, in addition to the details visible in the report.
 
-[![Screenshot of the app credential activity details.](media/concept-usage-insights-report/app-credential-activity-details.png)](media/concept-usage-insights-report/app-credential-activity-details.png#lightbox)
+[![Screenshot of the app credential activity details.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-usage-insights-report/app-credential-activity-details.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-usage-insights-report/app-credential-activity-details.png#lightbox)
 
 ### Application credential activity using Microsoft Graph
 
@@ -240,4 +240,4 @@ Example response:
 }   
 ```
 
-For more information, see [Application credential activity in Microsoft Graph](/en-us/graph/api/resources/appcredentialsigninactivity?view=graph-rest-beta&amp;preserve-view=true).
+For more information, see [Application credential activity in Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/resources/appcredentialsigninactivity?view=graph-rest-beta&preserve-view=true).

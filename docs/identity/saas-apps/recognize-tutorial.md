@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Recognize single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of Recognize into Microsoft Entra ID, you need to add Recognize from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Recognize** in the search box.
 4. Select **Recognize** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Recognize
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with Recognize, perform the following 
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Recognize** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you have **Service Provider metadata file**, perform the following steps:
 
     Note
@@ -101,11 +101,11 @@ Follow these steps to enable Microsoft Entra SSO.
 
     a. Select **Upload metadata file**.
 
-    ![Upload metadata file](common/upload-metadata.png)
+    ![Upload metadata file](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/upload-metadata.png)
 
     b. Select **folder logo** to select the metadata file and select **Upload**.
 
-    ![choose metadata file](common/browse-upload-metadata.png)
+    ![choose metadata file](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/browse-upload-metadata.png)
 
     c. After the metadata file is successfully uploaded, the **Identifier** value get auto populated in Basic SAML Configuration section.
 
@@ -116,27 +116,27 @@ Follow these steps to enable Microsoft Entra SSO.
     If the **Identifier** value don't get auto populated, you get the Identifier value by opening the Service Provider Metadata URL from the SSO Settings section that's explained later in the **Configure Recognize Single Sign-On** section of the article. The Sign-on URL value isn't real. Update the value with the actual Sign-on URL. Contact [Recognize Client support team](mailto:support@recognizeapp.com) to get the value. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Recognize** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Recognize SSO
 
 1. In a different web browser window, sign in to your Recognize tenant as an administrator.
 2. On the upper right corner, select **Menu**. Go to **Company Admin**.
 
-    ![Screenshot shows Company Admin selected from the Settings menu.](media/recognize-tutorial/menu.png)
+    ![Screenshot shows Company Admin selected from the Settings menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/recognize-tutorial/menu.png)
 3. On the left navigation pane, select **Settings**.
 
-    ![Screenshot shows Settings selected from the navigation page.](media/recognize-tutorial/settings.png)
+    ![Screenshot shows Settings selected from the navigation page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/recognize-tutorial/settings.png)
 4. Perform the following steps on **SSO Settings** section.
 
-    ![Screenshot shows S S O Settings where you can enter the values described.](media/recognize-tutorial/values.png)
+    ![Screenshot shows S S O Settings where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/recognize-tutorial/values.png)
 
     a. As **Enable SSO**, select **ON**.
 
@@ -151,10 +151,10 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     f. Select the **Save settings** button.
 5. Beside the **SSO Settings** section, copy the URL under **Service Provider Metadata url**.
 
-    ![Screenshot shows Notes, where you can copy the Service Provider Metadata.](media/recognize-tutorial/metadata.png)
+    ![Screenshot shows Notes, where you can copy the Service Provider Metadata.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/recognize-tutorial/metadata.png)
 6. Open the **Metadata URL link** under a blank browser to download the metadata document. Then copy the EntityDescriptor value(entityID) from the file and paste it in **Identifier** textbox in **Basic SAML Configuration** on Azure portal.
 
-    ![Screenshot shows a text box with plain text X M L where you can get the entity I D.](media/recognize-tutorial/descriptor.png)
+    ![Screenshot shows a text box with plain text X M L where you can get the entity I D.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/recognize-tutorial/descriptor.png)
 
 ### Create Recognize test user
 
@@ -169,7 +169,7 @@ This app doesn't support SCIM provisioning but has an alternate user sync that p
 3. On the left navigation pane, select **Settings**.
 4. Perform the following steps on **User Sync** section.
 
-    ![New User](media/recognize-tutorial/user.png)
+    ![New User](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/recognize-tutorial/user.png)
 
     a. As **Sync Enabled**, select **ON**.
 

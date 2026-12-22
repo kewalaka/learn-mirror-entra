@@ -34,9 +34,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Frequently asked questions about Microsoft Entra Workload ID - Microsoft Entra Workload ID
 
-[Microsoft Entra Workload ID](workload-identities-overview) is available in two editions: **Free** and **Microsoft Entra Workload ID Premium**. The free edition of workload identities is included with a subscription of a commercial online service such as [Azure](https://azure.microsoft.com/) and [Power Platform](https://powerplatform.microsoft.com/). The Workload ID Premium offering is available through a Microsoft representative, the [Open Volume License Program](https://www.microsoft.com/licensing/how-to-buy/how-to-buy), and the [Cloud Solution Providers program](/en-us/azure/lighthouse/concepts/cloud-solution-provider). Azure and Microsoft 365 subscribers can purchase Workload ID Premium online.
+[Microsoft Entra Workload ID](workload-identities-overview.md) is available in two editions: **Free** and **Microsoft Entra Workload ID Premium**. The free edition of workload identities is included with a subscription of a commercial online service such as [Azure](https://azure.microsoft.com/) and [Power Platform](https://powerplatform.microsoft.com/). The Workload ID Premium offering is available through a Microsoft representative, the [Open Volume License Program](https://www.microsoft.com/licensing/how-to-buy/how-to-buy), and the [Cloud Solution Providers program](https://learn.microsoft.com/en-us/azure/lighthouse/concepts/cloud-solution-provider). Azure and Microsoft 365 subscribers can purchase Workload ID Premium online.
 
-For more information, see [what are workload identities?](workload-identities-overview)
+For more information, see [what are workload identities?](workload-identities-overview.md)
 
 Note
 
@@ -46,7 +46,7 @@ Learn more about [Workload ID pricing](https://www.microsoft.com/security/busine
 
 This document addresses Microsoft Entra Workload ID most frequent customer questions.
 
-[Microsoft Entra Workload ID](workload-identities-overview) (Workload ID Premium) is generally available through a Microsoft representative, the Open Volume License Program, and the Cloud Solution Providers program. Azure and Office 365 subscribers can buy it online. Workload ID Premium is a standalone stock-keeping unit (SKU), $3 per workload identity per month, and not part of another SKU.
+[Microsoft Entra Workload ID](workload-identities-overview.md) (Workload ID Premium) is generally available through a Microsoft representative, the Open Volume License Program, and the Cloud Solution Providers program. Azure and Office 365 subscribers can buy it online. Workload ID Premium is a standalone stock-keeping unit (SKU), $3 per workload identity per month, and not part of another SKU.
 
 The free features come with a subscription for a commercial online service such as Azure, Power Platform, and others. Examples are managed identities and workload identity federation.
 
@@ -75,13 +75,13 @@ The [Microsoft Entra Workload ID Premium](https://www.microsoft.com/security/bus
 
 Note
 
-Learn about [Conditional Access for workload identities](../identity/conditional-access/workload-identity).
+Learn about [Conditional Access for workload identities](../identity/conditional-access/workload-identity.md).
 
 ## How many licenses do I need? Do I need to license all workload identities, including Microsoft applications and managed identities?
 
-Only workload identities eligible for premium features require licensing. License enterprise apps and service principals listed appear in the first category, on the Workload ID landing page, in the Microsoft Entra admin center. To use premium features for a subset of enterprise apps and service principals, procure needed licenses tailored to your requirements. An exception appears if you use [access reviews](../id-governance/privileged-identity-management/pim-create-roles-and-resource-roles-review) for managed identities. Obtain licenses based on the number of managed identities in the graph.
+Only workload identities eligible for premium features require licensing. License enterprise apps and service principals listed appear in the first category, on the Workload ID landing page, in the Microsoft Entra admin center. To use premium features for a subset of enterprise apps and service principals, procure needed licenses tailored to your requirements. An exception appears if you use [access reviews](../id-governance/privileged-identity-management/pim-create-roles-and-resource-roles-review.md) for managed identities. Obtain licenses based on the number of managed identities in the graph.
 
-You can use Conditional Access for workload identities for single-tenant applications. [ID Protection](../id-protection/concept-workload-identity-risk) protects single and multitenant applications under Enterprise apps/Service Principals. Microsoft apps and managed identities aren't eligible for Conditional Access and ID Protection. Access reviews are applicable for Service Principals assigned to privileged roles, including managed identities. This feature requires Microsoft Entra ID P2 licenses for reviewers, and Workload ID Premium licenses for access review Service Principles.
+You can use Conditional Access for workload identities for single-tenant applications. [ID Protection](../id-protection/concept-workload-identity-risk.md) protects single and multitenant applications under Enterprise apps/Service Principals. Microsoft apps and managed identities aren't eligible for Conditional Access and ID Protection. Access reviews are applicable for Service Principals assigned to privileged roles, including managed identities. This feature requires Microsoft Entra ID P2 licenses for reviewers, and Workload ID Premium licenses for access review Service Principles.
 
 ## How do I purchase a Workload ID Premium plan?
 
@@ -95,7 +95,7 @@ No, license assignment isn't required. One license in the tenant unlocks all fea
 
 Unfortunately, we don’t provide a dashboard to track that information. You can track enabled Conditional Access policies targeting workload identities in the **Insights and reporting** area.
 
-![Screenshot of the impact summary under Service Principal sign-ins.](media/workload-identities-faqs/insights-and-reportin.png)
+![Screenshot of the impact summary under Service Principal sign-ins.](https://learn.microsoft.com/en-us/entra/workload-id/media/workload-identities-faqs/insights-and-reportin.png)
 
 ## Can I get a free trial of Workload ID Premium?
 

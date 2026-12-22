@@ -39,11 +39,11 @@ Agents use specialized token claims to identify different entity types and their
 
 Clients using agent identities are expected to treat the access tokens issued to them to use at resource servers as opaque, and not try to parse them. However, resource servers that receive access tokens issued to agents need to parse the tokens to validate them and extract claims for authorization purposes.
 
-Resource servers must validate the signature, issuer, audience, and lifetime before using any claims. Agent identity claims describe the caller and its relationships; they don't replace the delegated scope or application role required by an operation. For implementation guidance, see [Validate Agent ID tokens in a downstream API](how-to-validate-agent-tokens-downstream-api).
+Resource servers must validate the signature, issuer, audience, and lifetime before using any claims. Agent identity claims describe the caller and its relationships; they don't replace the delegated scope or application role required by an operation. For implementation guidance, see [Validate Agent ID tokens in a downstream API](how-to-validate-agent-tokens-downstream-api.md).
 
 ## Core token claim types
 
-Tokens issued for identities used for resource access include claims that you'd normally expect to see in access tokens that Microsoft Entra issues. For more information, see [access token claim reference](/en-us/entra/identity-platform/access-token-claims-reference). The following example shows a sample access token issued to an agent acting autonomously.
+Tokens issued for identities used for resource access include claims that you'd normally expect to see in access tokens that Microsoft Entra issues. For more information, see [access token claim reference](../identity-platform/access-token-claims-reference.md). The following example shows a sample access token issued to an agent acting autonomously.
 
 ```json
 {

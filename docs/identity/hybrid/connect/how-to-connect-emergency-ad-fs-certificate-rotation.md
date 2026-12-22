@@ -42,7 +42,7 @@ Rotating certificates in the AD FS environment revokes the old certificates imme
 
 Note
 
-We highly recommend that you use a Hardware Security Module (HSM) to protect and secure certificates. For more information, see the [Hardware Security Module](/en-us/windows-server/identity/ad-fs/deployment/best-practices-securing-ad-fs#hardware-security-module-hsm) section in the best practices for securing AD FS.
+We highly recommend that you use a Hardware Security Module (HSM) to protect and secure certificates. For more information, see the [Hardware Security Module](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/best-practices-securing-ad-fs#hardware-security-module-hsm) section in the best practices for securing AD FS.
 
 ## Determine your Token Signing Certificate thumbprint
 
@@ -104,7 +104,7 @@ To generate the new token-signing certificates, do the following:
 
 If you're not using the default automatically generated, self-signed token signing and token decryption certificates, you must renew and configure these certificates manually. Doing so involves creating two new token-signing certificates and importing them. Then, you promote one to primary, revoke the old certificate, and configure the second certificate as the secondary certificate.
 
-First, you must obtain two new certificates from your certificate authority and import them into the local machine personal certificate store on each federation server. For instructions, see [Import a Certificate](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc754489%28v=ws.11%29).
+First, you must obtain two new certificates from your certificate authority and import them into the local machine personal certificate store on each federation server. For instructions, see [Import a Certificate](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc754489%28v=ws.11%29).
 
 Important
 
@@ -145,7 +145,7 @@ Now that you've added the first certificate, made it primary, and removed the ol
 1. Connect to Microsoft Entra ID by running the following command:
 
     `Connect-Entra -Scopes 'Domain.Read.All'`
-2. Enter your [Hybrid Identity Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator) credentials.
+2. Enter your [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) credentials.
 3. Optionally, verify whether an update is required by checking the current certificate information in Microsoft Entra ID. To do so, run the following command:
 
     `Get-EntraFederationProperty -DomainName <your_domain.com> | FL Source, SigningCertificate` and convert the Base64 Encoded cert to a readable format to check the certificate expiration and thumbprint.
@@ -157,15 +157,15 @@ Now that you've added the first certificate, made it primary, and removed the ol
 
     `Get-EntraFederationProperty -DomainName your_domain.com`
 
-    ![Screenshot shows output of the Get-EntraFederationProperty cmdlet.](media/how-to-connect-install-multiple-domains/entra-fed-property.png)
+    ![Screenshot shows output of the Get-EntraFederationProperty cmdlet.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-multiple-domains/entra-fed-property.png)
 
 ## Replace SSL certificates
 
 If you need to replace your token-signing certificate because of a compromise, you should also revoke and replace the Secure Sockets Layer (SSL) certificates for AD FS and your Web Application Proxy (WAP) servers.
 
-Revoking your SSL certificates must be done at the certificate authority (CA) that issued the certificate. These certificates are often issued by third-party providers, such as GoDaddy. For an example, see [Revoke a certificate | SSL Certificates - GoDaddy Help US](https://www.godaddy.com/help/revoke-a-certificate-4747). For more information, see [How certificate revocation works](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/ee619754%28v=ws.10%29).
+Revoking your SSL certificates must be done at the certificate authority (CA) that issued the certificate. These certificates are often issued by third-party providers, such as GoDaddy. For an example, see [Revoke a certificate | SSL Certificates - GoDaddy Help US](https://www.godaddy.com/help/revoke-a-certificate-4747). For more information, see [How certificate revocation works](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/ee619754%28v=ws.10%29).
 
-After the old SSL certificate has been revoked and a new one issued, you can replace the SSL certificates. For more information, see [Replace the SSL certificate for AD FS](/en-us/windows-server/identity/ad-fs/operations/manage-ssl-certificates-ad-fs-wap#replacing-the-ssl-certificate-for-ad-fs).
+After the old SSL certificate has been revoked and a new one issued, you can replace the SSL certificates. For more information, see [Replace the SSL certificate for AD FS](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/manage-ssl-certificates-ad-fs-wap#replacing-the-ssl-certificate-for-ad-fs).
 
 ## Remove your old certificates
 
@@ -187,4 +187,4 @@ If your federation partners can't consume your federation metadata, you must man
 
 ## Revoke the refresh tokens via PowerShell
 
-Now you want to revoke the refresh tokens for users who might have them and force them to log in again and get new tokens. This logs users out of their phones, current webmail sessions, and other places that are using tokens and refresh tokens. For more information, see [Revoke-EntraUserAllRefreshToken](/en-us/powershell/module/microsoft.entra.authentication/revoke-entrauserallrefreshtoken). Also see [Revoke user access in Microsoft Entra ID](../../users/users-revoke-access).
+Now you want to revoke the refresh tokens for users who might have them and force them to log in again and get new tokens. This logs users out of their phones, current webmail sessions, and other places that are using tokens and refresh tokens. For more information, see [Revoke-EntraUserAllRefreshToken](https://learn.microsoft.com/en-us/powershell/module/microsoft.entra.authentication/revoke-entrauserallrefreshtoken). Also see [Revoke user access in Microsoft Entra ID](../../users/users-revoke-access.md).

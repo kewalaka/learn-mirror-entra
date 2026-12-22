@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - GoTo single sign-on (SSO) enabled subscription.
 
@@ -58,18 +58,18 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - GoTo supports **SP and IDP** initiated SSO.
-- GoTo supports [Automated user provisioning](goto-provisioning-tutorial).
+- GoTo supports [Automated user provisioning](goto-provisioning-tutorial.md).
 
 ## Adding GoTo from the gallery
 
 To configure the integration of GoTo into Microsoft Entra ID, you need to add GoTo from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **GoTo** in the search box.
 4. Select **GoTo** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for GoTo
 
@@ -88,36 +88,36 @@ To configure and test Microsoft Entra SSO with GoTo, perform the following steps
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **GoTo** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, the user doesn't have to perform any steps as the app is already pre-integrated with Azure.
 6. Select **Set additional URLs** and perform the following steps if you wish to configure the application in **SP** initiated mode:
 
     a. In the **Sign-on URL** text box, type the URL: `https://authentication.gotoinc.com/login?service=https%3A%2F%2Fmyaccount.gotoinc.com`
 7. Your GoTo application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes, whereas **Unique User Identifier** is mapped with **user.userprincipalname**. GoTo application expects **Unique User Identifier** to be mapped with **user.mail**, so you need to edit the attribute mapping by selecting **Edit** icon and change the attribute mapping.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 8. On the **Set up single sign-on with SAML** page, In the **SAML Signing Certificate** section, select copy button to copy **App Federation Metadata Url** and save it on your computer.
 
-    ![The Certificate download link](common/copy-metadataurl.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 9. On the **Set up GoTo** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure GoTo SSO
 
 1. In a different web browser window, sign in to your GoTo company site as an administrator
 2. Go to the **Identity Provider** tab and in the **Metadata url** textbox, paste the **Federation Metadata URL**, which you copied previously.
 
-    ![Screenshot for Federation Metadata URL.](media/goto-tutorial/configuration.png)
+    ![Screenshot for Federation Metadata URL.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/goto-tutorial/configuration.png)
 3. Select **Save**.
 
 ### Create GoTo test user
@@ -125,14 +125,14 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 1. In a different browser window, log in to your GoTo website as an administrator.
 2. Go to the **Users** tab and select **Add a user**.
 
-    ![Screenshot for Add a user button.](media/goto-tutorial/add-user.png)
+    ![Screenshot for Add a user button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/goto-tutorial/add-user.png)
 3. Fill the required fields in the following page and select **Save**.
 
-    ![Screenshot for user fields.](media/goto-tutorial/create-user.png)
+    ![Screenshot for user fields.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/goto-tutorial/create-user.png)
 
 Note
 
-GoTo also supports automatic user provisioning, you can find more details [here](goto-provisioning-tutorial) on how to configure automatic user provisioning.
+GoTo also supports automatic user provisioning, you can find more details [here](goto-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 

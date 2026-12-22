@@ -50,7 +50,7 @@ This article describes security best practices for the following application pro
 
 ## Identity type
 
-You're likely here to learn about security best practices for [Microsoft Entra applications](how-applications-are-added) - also referred to as app registrations or app objects. However, there's another identity type that can be used to access Entra-protected resources, called [managed identities for Azure resources](../identity/managed-identities-azure-resources/overview).
+You're likely here to learn about security best practices for [Microsoft Entra applications](how-applications-are-added.md) - also referred to as app registrations or app objects. However, there's another identity type that can be used to access Entra-protected resources, called [managed identities for Azure resources](../identity/managed-identities-azure-resources/overview.md).
 
 Azure managed identities are secure by default and require little to no ongoing maintenance or overhead. Consider using a managed identity instead of a Microsoft Entra application for your app identity if all of the following are true:
 
@@ -61,7 +61,7 @@ Azure managed identities are secure by default and require little to no ongoing 
 
 Note
 
-Managed identities can be used to access resources outside of Azure, including [Microsoft Graph](/en-us/graph/overview).
+Managed identities can be used to access resources outside of Azure, including [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview).
 
 The rest of this article covers security best practices for properties of Entra app registrations.
 
@@ -69,25 +69,25 @@ The rest of this article covers security best practices for properties of Entra 
 
 Credentials are a vital part of an application when it's used as a confidential client. Under the **Certificates and secrets** page for the application in the Azure portal, credentials can be added or removed.
 
-![Screenshot that shows where the certificates and secrets are located.](media/application-registration-best-practices/credentials.png)
+![Screenshot that shows where the certificates and secrets are located.](https://learn.microsoft.com/en-us/entra/identity-platform/media/application-registration-best-practices/credentials.png)
 
 Consider the following guidance related to certificates and secrets:
 
-- Use a [managed identity](../identity/managed-identities-azure-resources/overview) as a credential whenever possible. This is strongly recommended, as managed identities are both the most secure option and don't require any ongoing credential management. Follow [this guidance](../workload-id/workload-identity-federation-config-app-trust-managed-identity) to configure a managed identity as a credential. However, this option may only be possible if the service the app is used in runs on Azure.
-- If the service the app is used in doesn't run on Azure, but does run on another platform that offers automated credential management, consider [using an identity from that platform as a credential](../workload-id/workload-identity-federation-create-trust). For example, a [GitHub actions workflow can be configured as a credential](../workload-id/workload-identity-federation-create-trust#github-actions), eliminating the need to manage and secure credentials for the GitHub actions pipeline. Use caution with this approach and only configure federated credentials from platforms you trust. An app is only as secure as the identity platform it has configured as a credential.
-- If using a managed identity or other secure external identity provider isn't possible, use [certificate credentials](certificate-credentials). **Don't use password credentials, also known as *secrets***. While it's convenient to use password secrets as a credential, password credentials are often mismanaged and can be easily compromised.
+- Use a [managed identity](../identity/managed-identities-azure-resources/overview.md) as a credential whenever possible. This is strongly recommended, as managed identities are both the most secure option and don't require any ongoing credential management. Follow [this guidance](../workload-id/workload-identity-federation-config-app-trust-managed-identity.md) to configure a managed identity as a credential. However, this option may only be possible if the service the app is used in runs on Azure.
+- If the service the app is used in doesn't run on Azure, but does run on another platform that offers automated credential management, consider [using an identity from that platform as a credential](../workload-id/workload-identity-federation-create-trust.md). For example, a [GitHub actions workflow can be configured as a credential](../workload-id/workload-identity-federation-create-trust.md#github-actions), eliminating the need to manage and secure credentials for the GitHub actions pipeline. Use caution with this approach and only configure federated credentials from platforms you trust. An app is only as secure as the identity platform it has configured as a credential.
+- If using a managed identity or other secure external identity provider isn't possible, use [certificate credentials](certificate-credentials.md). **Don't use password credentials, also known as *secrets***. While it's convenient to use password secrets as a credential, password credentials are often mismanaged and can be easily compromised.
 - If a certificate must be used instead of a managed identity, store that certificate in a secure key vault, like [Azure Key Vault](https://azure.microsoft.com/products/key-vault).
 - If a certificate must be used instead of a managed identity, use a certificate from a trusted certificate authority (CA) instead of a self-signed certificate. [Configure a policy](https://devblogs.microsoft.com/identity/app-management-policy/) to enforce that certificates come from trusted issuers. However, if using a trusted CA isn't possible, self-signed certificates are still preferred over passwords.
-- Configure [application management policies](/en-us/graph/api/resources/applicationauthenticationmethodpolicy) to govern the use of secrets by limiting their lifetimes or blocking their use altogether.
+- Configure [application management policies](https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy) to govern the use of secrets by limiting their lifetimes or blocking their use altogether.
 - If an application is used only as a public or installed client (for example, mobile or desktop apps that are installed on the end user machine), make sure that there are no credentials specified on the application object.
 - Review the credentials used in applications for freshness of use and their expiration. An unused credential on an application can result in a security breach. Rollover credentials frequently and don't share credentials across applications. Don't have many credentials on one application.
-- Monitor your production pipelines to prevent credentials of any kind from being committed into code repositories. [Credential Scanner](/en-us/previous-versions/azure/security/develop/security-code-analysis-overview#credential-scanner) is a static analysis tool that can be used to detect credentials (and other sensitive content) in source code and build output.
+- Monitor your production pipelines to prevent credentials of any kind from being committed into code repositories. [Credential Scanner](https://learn.microsoft.com/en-us/previous-versions/azure/security/develop/security-code-analysis-overview#credential-scanner) is a static analysis tool that can be used to detect credentials (and other sensitive content) in source code and build output.
 
 ## Redirect URIs
 
 It's important to keep Redirect URIs of your application up to date. Under **Authentication** for the application in the Azure portal, a platform must be selected for the application and then the **Redirect URI** property can be defined.
 
-![Screenshot that shows where the redirect U R I property is located.](media/application-registration-best-practices/redirect-uri.png)
+![Screenshot that shows where the redirect U R I property is located.](https://learn.microsoft.com/en-us/entra/identity-platform/media/application-registration-best-practices/redirect-uri.png)
 
 Consider the following guidance for redirect URIs:
 
@@ -100,17 +100,17 @@ Consider the following guidance for redirect URIs:
 
 Scenarios that required **implicit flow** can now use **Auth code flow** to reduce the risk of compromise associated with implicit flow misuse. Under **Authentication** for the application in the Azure portal, a platform must be selected for the application and then the **Access tokens (used for implicit flows)** property can be set.
 
-![Screenshot that shows where the implicit flow property is located.](media/application-registration-best-practices/implict-grant-flow.png)
+![Screenshot that shows where the implicit flow property is located.](https://learn.microsoft.com/en-us/entra/identity-platform/media/application-registration-best-practices/implict-grant-flow.png)
 
 ## Application ID URI (also known as Identifier URI)
 
 The **Application ID URI** property of the application specifies the globally unique URI used to identify the web API. It's the prefix for the scope value in requests to Microsoft Entra. It's also the value of the audience (`aud`) claim in v1.0 access tokens. For multitenant applications, the value must also be globally unique. It's also referred to as an **Identifier URI**. Under **Expose an API** for the application in the Azure portal, the **Application ID URI** property can be defined.
 
-![Screenshot that shows where the Application I D U R I is located.](media/application-registration-best-practices/app-id-uri.png)
+![Screenshot that shows where the Application I D U R I is located.](https://learn.microsoft.com/en-us/entra/identity-platform/media/application-registration-best-practices/app-id-uri.png)
 
-Best practices for defining the Application ID URI change depending on if the app is issued v1.0 or v2.0 access tokens. If you're unsure whether an app is issued v1.0 access tokens, check the `requestedAccessTokenVersion` of the [app manifest](reference-microsoft-graph-app-manifest). A value of `null` or `1` indicates that the app receives v1.0 access tokens. A value of `2` indicates that the app receives v2.0 access tokens.
+Best practices for defining the Application ID URI change depending on if the app is issued v1.0 or v2.0 access tokens. If you're unsure whether an app is issued v1.0 access tokens, check the `requestedAccessTokenVersion` of the [app manifest](reference-microsoft-graph-app-manifest.md). A value of `null` or `1` indicates that the app receives v1.0 access tokens. A value of `2` indicates that the app receives v2.0 access tokens.
 
-For applications that are issued v1.0 access tokens, only the default URIs should be used. The default URIs are `api://<appId>` and `api://<tenantId>/<appId>`. - Configure the `nonDefaultUriAddition` restriction in [application management policies](/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&amp;preserve-view=true) to enforce this best practice for future updates to applications in your organization.
+For applications that are issued v1.0 access tokens, only the default URIs should be used. The default URIs are `api://<appId>` and `api://<tenantId>/<appId>`. - Configure the `nonDefaultUriAddition` restriction in [application management policies](https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) to enforce this best practice for future updates to applications in your organization.
 
 For applications that are issued v2.0 access tokens, use the following guidelines when defining the App ID URI:
 
@@ -136,7 +136,7 @@ The following API and HTTP scheme-based application ID URI formats are supported
 - *&lt;string&gt;* - The string value for the host or the api path segment.
 - *&lt;tenantId&gt;* - A GUID generated by Azure to represent the tenant within Azure.
 - *&lt;tenantInitialDomain&gt;* - *&lt;tenantInitialDomain&gt;.onmicrosoft.com*, where *&lt;tenantInitialDomain&gt;* is the initial domain name the tenant creator specified at tenant creation.
-- *&lt;verifiedCustomDomain&gt;* - A [verified custom domain](../fundamentals/add-custom-domain) configured for your Microsoft Entra tenant.
+- *&lt;verifiedCustomDomain&gt;* - A [verified custom domain](../fundamentals/add-custom-domain.md) configured for your Microsoft Entra tenant.
 
 Note
 
@@ -156,13 +156,13 @@ This section is only applicable to resource applications - meaning applications 
 
 Resource applications that have configured custom identifier URIs should use the v2.0 access token format. To check if an app should use v2.0 access tokens, look at the `identifierUris` property in the [App registrations manifest page](https://aka.ms/ra/prod) for the app.
 
-[![Screenshot of identifier URI modification experience in the manifest editor.](media/identifier-uri-restrictions/screenshot-identifier-uri-manifest-configuration-cropped.png)](media/identifier-uri-restrictions/screenshot-identifier-uri-manifest-configuration.png#lightbox)
+[![Screenshot of identifier URI modification experience in the manifest editor.](https://learn.microsoft.com/en-us/entra/identity-platform/media/identifier-uri-restrictions/screenshot-identifier-uri-manifest-configuration-cropped.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/identifier-uri-restrictions/screenshot-identifier-uri-manifest-configuration.png#lightbox)
 
 If there are any values configured there not in the format `api://{appId}` or `api://{tenantId}/{appId}`, then the app should use v2.0 access tokens.
 
-To upgrade to v2.0 access tokens, first ensure the app can handle [v2.0 token claims](access-token-claims-reference). Then, update the access token version the application is issued using the manifest editor.
+To upgrade to v2.0 access tokens, first ensure the app can handle [v2.0 token claims](access-token-claims-reference.md). Then, update the access token version the application is issued using the manifest editor.
 
-[![Screenshot of update token version experience.](media/identifier-uri-restrictions/update-access-token-version-cropped.png)](media/identifier-uri-restrictions/update-access-token-version.png#lightbox)
+[![Screenshot of update token version experience.](https://learn.microsoft.com/en-us/entra/identity-platform/media/identifier-uri-restrictions/update-access-token-version-cropped.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/identifier-uri-restrictions/update-access-token-version.png#lightbox)
 
 After the application configuration has been updated to use v2.0 tokens, ensure the application's audience validation logic is modified to **only** accept its `appId`.
 
@@ -170,21 +170,21 @@ After the application configuration has been updated to use v2.0 tokens, ensure 
 
 When an application has a service principal provisioned into a tenant, that service principal can be customized by a tenant admin. This is true regardless of whether that tenant is the application's home tenant or a foreign tenant. Those customization abilities can allow for modifications that the app owner didn't expect, leading to security risks. For example, credentials can be added to the service principal, even though credentials should typically be owned and controlled by the app developer and owner.
 
-To reduce this risk, applications should [configure app instance lock](howto-configure-app-instance-property-locks). When configuring app instance lock, always lock every sensitive property available. This is especially critical for multitenant applications, but single-tenant applications should also use app instance lock to protect their sensitive properties.
+To reduce this risk, applications should [configure app instance lock](howto-configure-app-instance-property-locks.md). When configuring app instance lock, always lock every sensitive property available. This is especially critical for multitenant applications, but single-tenant applications should also use app instance lock to protect their sensitive properties.
 
 ## Permissions
 
 Your application may need to be granted permissions to access protected resources or APIs. When requesting permissions, always ensure the following:
 
-- Follow [least privilege](secure-least-privileged-access) principles. Only request the permission that grants the least permissive access required to perform the action the app needs to take. If calling Microsoft Graph, use the [API documentation](/en-us/graph/api/overview) to identify the least permissive permission for a given API call. Periodically review your app's permissions to check if a less privileged option is available. If an app no longer needs a permission, remove it.
-- Whenever possible, use [delegated access](delegated-access-primer) instead of [app-only access](app-only-access-primer).
-- Review the [permissions and consent](permissions-consent-overview) documentation to ensure you understand permission fundamentals.
+- Follow [least privilege](secure-least-privileged-access.md) principles. Only request the permission that grants the least permissive access required to perform the action the app needs to take. If calling Microsoft Graph, use the [API documentation](https://learn.microsoft.com/en-us/graph/api/overview) to identify the least permissive permission for a given API call. Periodically review your app's permissions to check if a less privileged option is available. If an app no longer needs a permission, remove it.
+- Whenever possible, use [delegated access](delegated-access-primer.md) instead of [app-only access](app-only-access-primer.md).
+- Review the [permissions and consent](permissions-consent-overview.md) documentation to ensure you understand permission fundamentals.
 
 ## App ownership configuration
 
-Owners can manage all aspects of a registered application. It's important to regularly review the ownership of all applications in the organization. For more information, see [Microsoft Entra access reviews](../id-governance/access-reviews-overview). Under **Owners** for the application in the Azure portal, the owners of the application can be managed.
+Owners can manage all aspects of a registered application. It's important to regularly review the ownership of all applications in the organization. For more information, see [Microsoft Entra access reviews](../id-governance/access-reviews-overview.md). Under **Owners** for the application in the Azure portal, the owners of the application can be managed.
 
-![Screenshot that shows where owners of the application are managed.](media/application-registration-best-practices/app-ownership.png)
+![Screenshot that shows where owners of the application are managed.](https://learn.microsoft.com/en-us/entra/identity-platform/media/application-registration-best-practices/app-ownership.png)
 
 Consider the following guidance related to specifying application owners:
 
@@ -193,4 +193,4 @@ Consider the following guidance related to specifying application owners:
 
 ## Check Entra recommendations
 
-The [Microsoft Entra recommendations](../identity/monitoring-health/overview-recommendations) feature helps monitor the status of your tenant so you don't have to. These recommendations help ensure your tenant is in a secure and healthy state while also helping you maximize the value of the features available in Microsoft Entra ID. Periodically review any active Microsoft Entra recommendations that pertain to app properties or app configuration to keep your app ecosystem in a healthy state.
+The [Microsoft Entra recommendations](../identity/monitoring-health/overview-recommendations.md) feature helps monitor the status of your tenant so you don't have to. These recommendations help ensure your tenant is in a secure and healthy state while also helping you maximize the value of the features available in Microsoft Entra ID. Periodically review any active Microsoft Entra recommendations that pertain to app properties or app configuration to keep your app ecosystem in a healthy state.

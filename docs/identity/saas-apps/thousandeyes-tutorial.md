@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - ThousandEyes single sign-on (SSO) enabled subscription.
 
@@ -58,7 +58,7 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - ThousandEyes supports **SP and IDP** initiated SSO.
-- ThousandEyes supports [**Automated** user provisioning](thousandeyes-provisioning-tutorial).
+- ThousandEyes supports [**Automated** user provisioning](thousandeyes-provisioning-tutorial.md).
 
 Note
 
@@ -68,12 +68,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of ThousandEyes into Microsoft Entra ID, you need to add ThousandEyes from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **ThousandEyes** in the search box.
 4. Select **ThousandEyes** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for ThousandEyes
 
@@ -92,42 +92,42 @@ To configure and test Microsoft Entra SSO with ThousandEyes, perform the followi
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **ThousandEyes** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, the application is pre-configured and the necessary URLs are already pre-populated with Azure. The user needs to save the configuration by selecting the **Save** button.
 6. Select **Set additional URLs** and perform the following step if you wish to configure the application in **SP** initiated mode:
 
     In the **Sign-on URL** text box, type the URL: `https://app.thousandeyes.com/login/sso`
 7. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. On the **Set up ThousandEyes** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure ThousandEyes SSO
 
 1. In a different web browser window, sign on to your **ThousandEyes** company site as an administrator.
 2. In the menu on the top, select **Settings**.
 
-    ![Screenshot shows the ThousandEyes site with Settings selected.](media/thousandeyes-tutorial/settings-tab.png)
+    ![Screenshot shows the ThousandEyes site with Settings selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/thousandeyes-tutorial/settings-tab.png)
 3. Select **Account**
 
-    ![Screenshot shows Account selected from the Settings menu.](media/thousandeyes-tutorial/menu.png)
+    ![Screenshot shows Account selected from the Settings menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/thousandeyes-tutorial/menu.png)
 4. Select the **Security & Authentication** tab.
 
-    ![Security &amp; Authentication](media/thousandeyes-tutorial/security.png)
+    ![Security &amp; Authentication](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/thousandeyes-tutorial/security.png)
 5. In the **Setup Single Sign-On** section, perform the following steps:
 
-    ![Setup Single Sign-On](media/thousandeyes-tutorial/configuration.png)
+    ![Setup Single Sign-On](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/thousandeyes-tutorial/configuration.png)
 
     a. Select **Enable Single Sign-On**.
 
@@ -143,23 +143,23 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
 ### Create ThousandEyes test user
 
-The objective of this section is to create a user called Britta Simon in ThousandEyes. ThousandEyes supports automatic user provisioning, which is by default enabled. You can find more details [here](thousandeyes-provisioning-tutorial) on how to configure automatic user provisioning.
+The objective of this section is to create a user called Britta Simon in ThousandEyes. ThousandEyes supports automatic user provisioning, which is by default enabled. You can find more details [here](thousandeyes-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 **If you need to create user manually, perform following steps:**
 
 1. Sign in to your ThousandEyes company site as an administrator.
 2. Select **Settings**.
 
-    ![Screenshot shows the ThousandEyes site with Settings selected.](media/thousandeyes-tutorial/settings-tab.png)
+    ![Screenshot shows the ThousandEyes site with Settings selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/thousandeyes-tutorial/settings-tab.png)
 3. Select **Account**.
 
-    ![Screenshot shows Account selected from the Settings menu.](media/thousandeyes-tutorial/menu.png)
+    ![Screenshot shows Account selected from the Settings menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/thousandeyes-tutorial/menu.png)
 4. Select the **Accounts & Users** tab.
 
-    ![Accounts &amp; Users](media/thousandeyes-tutorial/user.png)
+    ![Accounts &amp; Users](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/thousandeyes-tutorial/user.png)
 5. In the **Add Users & Accounts** section, perform the following steps:
 
-    ![Add User Accounts](media/thousandeyes-tutorial/add-user.png)
+    ![Add User Accounts](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/thousandeyes-tutorial/add-user.png)
 
     a. In **Name** textbox, type the name of user like **B.Simon**.
 

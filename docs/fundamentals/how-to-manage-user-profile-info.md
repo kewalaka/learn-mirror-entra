@@ -41,7 +41,7 @@ The user profile is the digital representation of a user's identity that should,
 
 A user's profile information and settings can be managed on an individual basis and for all users in your directory. When you look at these settings together, you can see how permissions, restrictions, and other connections work together.
 
-This article covers how to add user profile information, such as a profile picture and job title. You can also choose to allow users to connect their LinkedIn accounts or restrict access to the Microsoft Entra administration portal. Some settings might be managed in more than one area, such as the uploading [Organizational data in Microsoft 365](/en-us/viva/organizational-data).
+This article covers how to add user profile information, such as a profile picture and job title. You can also choose to allow users to connect their LinkedIn accounts or restrict access to the Microsoft Entra administration portal. Some settings might be managed in more than one area, such as the uploading [Organizational data in Microsoft 365](https://learn.microsoft.com/en-us/viva/organizational-data).
 
 ## Prerequisites
 
@@ -57,14 +57,14 @@ The required role of least privilege varies based on the type of user you're add
 
 When new users are created, only a few details are added to their user profile. If your organization needs more details, they can be added after the user is created.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 
-    ![Screenshot of the All users page in Microsoft Entra ID.](media/how-to-manage-user-profile-info/all-users.png)
+    ![Screenshot of the All users page in Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-user-profile-info/all-users.png)
 3. Select a user.
 4. There are two ways to edit user profile details. Either select **Edit properties** from the top of the page or select **Properties**.
 
-    ![Screenshot of the overview page for a selected user, with the edit options highlighted.](media/how-to-manage-user-profile-info/user-profile-overview.png)
+    ![Screenshot of the overview page for a selected user, with the edit options highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-user-profile-info/user-profile-overview.png)
 5. After making any changes, select the **Save** button.
 
 If you selected the **Edit properties** option:
@@ -73,7 +73,7 @@ If you selected the **Edit properties** option:
 - To edit properties based on the category, select a category from the top of the page.
 - Select the **Save** button at the bottom of the page to save any changes.
 
-![Screenshot a selected user's details, with the detail categories and save button highlighted.](media/how-to-manage-user-profile-info/user-profile-properties-tabbed-view.png)
+![Screenshot a selected user's details, with the detail categories and save button highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-user-profile-info/user-profile-properties-tabbed-view.png)
 
 If you selected the **Properties** tab option:
 
@@ -81,7 +81,7 @@ If you selected the **Properties** tab option:
 - To edit a property, select the pencil icon next to the category heading.
 - Select the **Save** button at the bottom of the page to save any changes.
 
-![Screenshot the Properties tab, with the edit options highlighted.](media/how-to-manage-user-profile-info/user-profile-properties-single-page-view.png)
+![Screenshot the Properties tab, with the edit options highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-user-profile-info/user-profile-properties-single-page-view.png)
 
 ### Profile categories
 
@@ -116,7 +116,7 @@ Use the following tips when adding and editing the name properties of a user:
 
 Note
 
-Data from your organization's HR system can be synced to Microsoft Entra ID using HR driven provisioning. Consider the user name guidance before syncing the legal name of a user. For more information, see [**What is HR driven provisioning**](../identity/app-provisioning/what-is-hr-driven-provisioning).
+Data from your organization's HR system can be synced to Microsoft Entra ID using HR driven provisioning. Consider the user name guidance before syncing the legal name of a user. For more information, see [**What is HR driven provisioning**](../identity/app-provisioning/what-is-hr-driven-provisioning.md).
 
 ### User name examples
 
@@ -158,46 +158,46 @@ If you're having issues updating a user's profile picture, ensure that your Offi
 
 In the **User settings** area, you can adjust several settings that affect all users. Some settings are managed in a separate area linked from this page. These settings require the Global Administrator role.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../identity/role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator).
 2. Browse to **Entra ID** &gt; **Users** &gt; **User settings**.
 
-    [![Screenshot of the Microsoft Entra user settings options.](media/how-to-manage-user-profile-info/user-settings.png)](media/how-to-manage-user-profile-info/user-settings.png#lightbox)
+    [![Screenshot of the Microsoft Entra user settings options.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-user-profile-info/user-settings.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-user-profile-info/user-settings.png#lightbox)
 
 The following settings can be managed from **User settings**.
 
 - Allow users to register their own applications
 - Prevent non-admins from creating their own tenants
-    - For more information, see [default user permissions](users-default-permissions#restrict-member-users-default-permissions)
+    - For more information, see [default user permissions](users-default-permissions.md#restrict-member-users-default-permissions)
 - Allow users to create security groups
 - Guest user access restrictions
     - Guest users have the same access as members (most inclusive)
     - Guest users have limited access to properties and memberships of directory objects
     - Guest user access is restricted to properties and memberships of their own directory objects (most restrictive)
 - Restrict access to the Microsoft Entra administration portal
-- [Allow users to connect their work or school account with LinkedIn](../identity/users/linkedin-user-consent)
-- [Enable the "Stay signed in?" prompt](how-to-manage-stay-signed-in-prompt)
+- [Allow users to connect their work or school account with LinkedIn](../identity/users/linkedin-user-consent.md)
+- [Enable the "Stay signed in?" prompt](how-to-manage-stay-signed-in-prompt.md)
 - Manage external collaboration settings
-    - [Guest user access](../identity/users/users-restrict-guest-permissions)
-    - [Guest invite setting](../external-id/external-collaboration-settings-configure)
-    - [External user leave settings](../external-id/self-service-sign-up-user-flow#enable-self-service-sign-up-for-your-tenant)
+    - [Guest user access](../identity/users/users-restrict-guest-permissions.md)
+    - [Guest invite setting](../external-id/external-collaboration-settings-configure.md)
+    - [External user leave settings](../external-id/self-service-sign-up-user-flow.md#enable-self-service-sign-up-for-your-tenant)
     - Collaboration restrictions
 
 ## Edit multiple users at once
 
-This new Microsoft Entra admin center update allows editing certain user attributes in bulk. On the All Users page, you can select up to 60 users at a time and update their attributes at once. For information about how to add users in bulk, see [Bulk create users in Microsoft Entra ID](../identity/users/users-bulk-add).
+This new Microsoft Entra admin center update allows editing certain user attributes in bulk. On the All Users page, you can select up to 60 users at a time and update their attributes at once. For information about how to add users in bulk, see [Bulk create users in Microsoft Entra ID](../identity/users/users-bulk-add.md).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 
-    [![Screenshot of the Microsoft Entra all users settings options.](media/how-to-manage-user-profile-info/all-users.png)](media/how-to-manage-user-profile-info/all-users.png#lightbox)
+    [![Screenshot of the Microsoft Entra all users settings options.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-user-profile-info/all-users.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-user-profile-info/all-users.png#lightbox)
 3. Select the users you want to edit. You can edit up to 60 users at a time.
 
     Select **Edit** from the top of the page.
 
-    ![Screenshot of the multiple user settings options in Microsoft Entra admin center.](media/how-to-manage-user-profile-info/multiple-user-settings.png)
+    ![Screenshot of the multiple user settings options in Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-user-profile-info/multiple-user-settings.png)
 4. There are two ways to update the users. Either select **Edit** from the top of the page or right click on the selected users.
 
-![Screenshot of the multiple user settings edit options in Microsoft Entra admin center.](media/how-to-manage-user-profile-info/multiple-user-settings-edit.png)
+![Screenshot of the multiple user settings edit options in Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-user-profile-info/multiple-user-settings-edit.png)
 
 1. Select one of the available user management actions in the drop down to perform on your selected users.
 2. If you select the **Edit properties** action, the following properties are available to edit:

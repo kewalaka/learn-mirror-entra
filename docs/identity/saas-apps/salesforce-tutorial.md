@@ -45,7 +45,7 @@ Note
 
 **Updated: July 24, 2026** - Starting June 29, 2026, Microsoft Entra ID will automatically include Authentication Method References (`amr`) and Authentication Context References (`acr`) claims in tokens issued for SAML 2.0 and OpenID Connect (OIDC) applications using the Microsoft identity platform v2.0 token. **If you have configured External MFA Provider with Entra ID and if that provider is sending AMR signals then Entra ID will forward that AMR signal to Salesforce or other 3P applications as needed.** These claims provide additional information about how the user authenticated and the authentication context satisfied during sign-in. No configuration changes are required in Microsoft Entra ID for Salesforce single sign-on. To help satisfy Salesforce [phishing-resistant MFA requirements](https://help.salesforce.com/s/articleView?id=005321563&amp;type=1) for Salesforce admins, and [device activation changes for Single Sign-On (SSO) Logins](https://help.salesforce.com/s/articleView?id=005237070&amp;type=1) customers should apply Microsoft Entra Conditional Access policies that require phishing-resistant authentication methods for Salesforce administrator sign-ins.
 
-For customers using AD FS as the federation provider with Entra ID, please follow the [MFA expected inbound assertions guidance for SAML 2.0 federated IdPs](../authentication/how-to-mfa-expected-inbound-assertions#using-saml-20-federated-idp) so that Entra ID will have this claim in the SAML token.
+For customers using AD FS as the federation provider with Entra ID, please follow the [MFA expected inbound assertions guidance for SAML 2.0 federated IdPs](../authentication/how-to-mfa-expected-inbound-assertions.md#using-saml-20-federated-idp) so that Entra ID will have this claim in the SAML token.
 
 If you are using any other federation provider then we are still working on standardizing the AMR and ACR signals first and will provide the update soon.
 
@@ -55,9 +55,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Salesforce single sign-on (SSO) enabled subscription.
 
@@ -66,7 +66,7 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - Salesforce supports **SP** initiated SSO.
-- Salesforce supports [**Automated** user provisioning and deprovisioning](salesforce-provisioning-tutorial) (recommended).
+- Salesforce supports [**Automated** user provisioning and deprovisioning](salesforce-provisioning-tutorial.md) (recommended).
 - Salesforce supports **Just In Time** user provisioning.
 - Salesforce Mobile application can now be configured with Microsoft Entra ID for enabling SSO. In this article, you configure and test Microsoft Entra SSO in a test environment.
 
@@ -74,12 +74,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Salesforce into Microsoft Entra ID, you need to add Salesforce from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Salesforce** in the search box.
 4. Select **Salesforce** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Salesforce
 
@@ -98,12 +98,12 @@ To configure and test Microsoft Entra SSO with Salesforce, perform the following
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Salesforce** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the edit/pen icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     a. In the **Identifier** textbox, type the value using the following pattern:
@@ -129,57 +129,57 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL, and Sign-on URL. Contact [Salesforce Client support team](https://help.salesforce.com/support) to get these values.
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. On the **Set up Salesforce** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Salesforce SSO
 
 1. In a different web browser window, sign in to your up Salesforce company site as an administrator
 2. Select the **Setup** under **settings icon** on the top right corner of the page.
 
-    ![Configure Single Sign-On settings icon](media/salesforce-tutorial/configure1.png)
+    ![Configure Single Sign-On settings icon](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/salesforce-tutorial/configure1.png)
 3. Scroll down to the **SETTINGS** in the navigation pane, select **Identity** to expand the related section. Then select **Single Sign-On Settings**.
 
-    ![Configure Single Sign-On Settings](media/salesforce-tutorial/sf-admin-sso.png)
+    ![Configure Single Sign-On Settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/salesforce-tutorial/sf-admin-sso.png)
 4. On the **Single Sign-On Settings** page, select the **Edit** button.
 
-    ![Configure Single Sign-On Edit](media/salesforce-tutorial/sf-admin-sso-edit.png)
+    ![Configure Single Sign-On Edit](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/salesforce-tutorial/sf-admin-sso-edit.png)
 
     Note
 
     If you're unable to enable single sign-on settings for your Salesforce account, you may need to contact [Salesforce Client support team](https://help.salesforce.com/support).
 5. Select **SAML Enabled**, and then select **Save**.
 
-    ![Configure Single Sign-On SAML Enabled](media/salesforce-tutorial/sf-enable-saml.png)
+    ![Configure Single Sign-On SAML Enabled](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/salesforce-tutorial/sf-enable-saml.png)
 6. To configure your SAML single sign-on settings, select **New from Metadata File**.
 
-    ![Configure Single Sign-On New from Metadata File](media/salesforce-tutorial/sf-admin-sso-new.png)
+    ![Configure Single Sign-On New from Metadata File](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/salesforce-tutorial/sf-admin-sso-new.png)
 7. Select **Choose File** to upload the metadata XML file which you have downloaded and select **Create**.
 
-    ![Configure Single Sign-On Choose File](media/salesforce-tutorial/xmlchoose.png)
+    ![Configure Single Sign-On Choose File](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/salesforce-tutorial/xmlchoose.png)
 8. On the **SAML Single Sign-On Settings** page, fields populate automatically, if you want to use SAML JIT, select the **User Provisioning Enabled** and select **SAML Identity Type** as **Assertion contains the Federation ID from the User object** otherwise, unselect the **User Provisioning Enabled** and select **SAML Identity Type** as **Assertion contains the User's Salesforce username**. Select **Save**.
 
-    ![Configure Single Sign-On User Provisioning Enabled](media/salesforce-tutorial/salesforcexml.png)
+    ![Configure Single Sign-On User Provisioning Enabled](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/salesforce-tutorial/salesforcexml.png)
 
     Note
 
     If you configured SAML JIT, you must add the required SAML token attributes in the **Configure Microsoft Entra SSO** section. The Salesforce application expects specific SAML assertions, which requires you to have specific attributes in your SAML token attributes configuration. The following screenshot shows the list of required attributes by Salesforce.
 
-    ![Screenshot that shows the JIT required attributes pane.](media/salesforce-tutorial/just-in-time-attributes-required.png)
+    ![Screenshot that shows the JIT required attributes pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/salesforce-tutorial/just-in-time-attributes-required.png)
 
     If you still have issues with getting users provisioned with SAML JIT, see [Just-in-time provisioning requirements and SAML assertion fields](https://help.salesforce.com/s/articleView?id=sf.sso_jit_requirements.htm&amp;type=5). Generally, when JIT fails, you might see an error like `We can't log you in because of an issue with single sign-on. Contact your Salesforce admin for help.`
 9. On the left navigation pane in Salesforce, select **Company Settings** to expand the related section, and then select **My Domain**.
 
-    ![Configure Single Sign-On My Domain](media/salesforce-tutorial/sf-my-domain.png)
+    ![Configure Single Sign-On My Domain](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/salesforce-tutorial/sf-my-domain.png)
 10. Scroll down to the **Authentication Configuration** section, and select the **Edit** button.
 
-    ![Configure Single Sign-On Authentication Configuration](media/salesforce-tutorial/sf-edit-auth-config.png)
+    ![Configure Single Sign-On Authentication Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/salesforce-tutorial/sf-edit-auth-config.png)
 11. In the **Authentication Configuration** section, Check the **Login Page** and **AzureSSO** as **Authentication Service** of your SAML SSO configuration, and then select **Save**.
 
     Note
@@ -188,7 +188,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
 ### Create Salesforce test user
 
-In this section, a user called B.Simon is created in Salesforce. Salesforce supports just-in-time provisioning, which is enabled by default. There's no action item for you in this section. If a user doesn't already exist in Salesforce, a new one is created when you attempt to access Salesforce. Salesforce also supports automatic user provisioning. For more details, see [Configure Salesforce automatic user provisioning](salesforce-provisioning-tutorial).
+In this section, a user called B.Simon is created in Salesforce. Salesforce supports just-in-time provisioning, which is enabled by default. There's no action item for you in this section. If a user doesn't already exist in Salesforce, a new one is created when you attempt to access Salesforce. Salesforce also supports automatic user provisioning. For more details, see [Configure Salesforce automatic user provisioning](salesforce-provisioning-tutorial.md).
 
 ## Test SSO
 
@@ -204,23 +204,23 @@ Perform the following steps to test SSO in the Salesforce mobile app:
 
 1. Open Salesforce mobile application. On the sign-in page, select **Use Custom Domain**.
 
-    ![Salesforce mobile app Use Custom Domain](media/salesforce-tutorial/mobile-app1.png)
+    ![Salesforce mobile app Use Custom Domain](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/salesforce-tutorial/mobile-app1.png)
 2. In the **Custom Domain** textbox, enter your registered custom domain name and select **Continue**.
 
-    ![Salesforce mobile app Custom Domain](media/salesforce-tutorial/mobile-app2.png)
+    ![Salesforce mobile app Custom Domain](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/salesforce-tutorial/mobile-app2.png)
 3. Enter your Microsoft Entra credentials to sign in to the Salesforce application and select **Next**.
 
-    ![Salesforce mobile app Microsoft Entra credentials](media/salesforce-tutorial/mobile-app3.png)
+    ![Salesforce mobile app Microsoft Entra credentials](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/salesforce-tutorial/mobile-app3.png)
 4. On the **Allow Access** page as shown below, select **Allow** to give access to the Salesforce application.
 
-    ![Salesforce mobile app Allow Access](media/salesforce-tutorial/mobile-app4.png)
+    ![Salesforce mobile app Allow Access](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/salesforce-tutorial/mobile-app4.png)
 5. Finally after successful sign-in, the application homepage is displayed.
 
-    ![Salesforce mobile app homepage](media/salesforce-tutorial/mobile-app5.png)![Salesforce mobile app](media/salesforce-tutorial/mobile-app6.png)
+    ![Salesforce mobile app homepage](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/salesforce-tutorial/mobile-app5.png)![Salesforce mobile app](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/salesforce-tutorial/mobile-app6.png)
 
 ## Discover existing users in Salesforce
 
-Prior to integration with Microsoft Entra, your Salesforce account may already have one or more users. Using the account discovery functionality, you can generate a report of all the users in Salesforce, identify which users have matching accounts in Entra, and which users are local to Salesforce with one click. Learn more in [How to use account discovery for application provisioning](../app-provisioning/how-to-account-discovery). This enables you to simplify onboarding to Entra, while also periodically monitoring for unauthorized access.
+Prior to integration with Microsoft Entra, your Salesforce account may already have one or more users. Using the account discovery functionality, you can generate a report of all the users in Salesforce, identify which users have matching accounts in Entra, and which users are local to Salesforce with one click. Learn more in [How to use account discovery for application provisioning](../app-provisioning/how-to-account-discovery.md). This enables you to simplify onboarding to Entra, while also periodically monitoring for unauthorized access.
 
 ## Prevent application access through local accounts
 

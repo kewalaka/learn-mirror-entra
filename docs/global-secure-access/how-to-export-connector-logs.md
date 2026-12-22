@@ -40,9 +40,9 @@ This article describes how to extract private network connector logs from connec
 To complete the steps in this process, you must have the following prerequisites in place:
 
 - An active Azure subscription.
-- An on-premises Windows machine running Microsoft Entra Private Network Connector that you want to connect to Azure Log Analytics. For more information, see [Understand the Microsoft Entra private network connector](concept-connectors).
+- An on-premises Windows machine running Microsoft Entra Private Network Connector that you want to connect to Azure Log Analytics. For more information, see [Understand the Microsoft Entra private network connector](concept-connectors.md).
 - Access to navigate and execute commands in the Azure portal.
-- A Microsoft Azure Arc account to manage on-premises and multicloud resources. For more information, see [Azure Arc overview](/en-us/azure/azure-arc/overview).
+- A Microsoft Azure Arc account to manage on-premises and multicloud resources. For more information, see [Azure Arc overview](https://learn.microsoft.com/en-us/azure/azure-arc/overview).
 
 ## Extract connector logs
 
@@ -281,5 +281,5 @@ By following these steps, you can securely open your Azure Log Analytics workspa
 
 ## Useful Links
 
-- [Understand the Microsoft Entra private network connector](concept-connectors)
-- [Learn about Microsoft Entra Private Access](concept-private-access)
+- [Understand the Microsoft Entra private network connector](concept-connectors.md)
+- [Learn about Microsoft Entra Private Access](concept-private-access.md)

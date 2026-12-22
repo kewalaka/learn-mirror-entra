@@ -47,10 +47,10 @@ Security Copilot in Entra currently supports commercial cloud tenants, **not** t
 
 Understanding the core concepts of Security Copilot in Entra is the first step toward running a successful PoC. Start with the learning path for the product features in this section:
 
-- [Get started with Security Copilot](/en-us/copilot/security/get-started-security-copilot)
-- [Prepare your environment for Security Copilot](/en-us/security/zero-trust/copilots/zero-trust-microsoft-copilot-for-security)
+- [Get started with Security Copilot](https://learn.microsoft.com/en-us/copilot/security/get-started-security-copilot)
+- [Prepare your environment for Security Copilot](https://learn.microsoft.com/en-us/security/zero-trust/copilots/zero-trust-microsoft-copilot-for-security)
 - [Security Copilot pricing](https://aka.ms/CopilotforSecurity_Pricing)
-- [Security Copilot frequently asked questions](/en-us/copilot/security/faq-security-copilot)
+- [Security Copilot frequently asked questions](https://learn.microsoft.com/en-us/copilot/security/faq-security-copilot)
 
 ## PoC prerequisites
 
@@ -64,7 +64,7 @@ To conduct this Security Copilot in Entra PoC, ensure the following prerequisite
     - Security Administrator
     - Billing Administrator
 
-Learn more about agent-specific prerequisites in [Conditional Access Optimization Agent documentation](/en-us/entra/security-copilot/conditional-access-agent-optimization).
+Learn more about agent-specific prerequisites in [Conditional Access Optimization Agent documentation](../security-copilot/conditional-access-agent-optimization.md).
 
 ## Overview of scenarios
 
@@ -81,28 +81,28 @@ The following table has key scenarios, and the capabilities Security Copilot in 
 
 | Scenario | Capabilities |
 | --- | --- |
-| Microsoft Entra ID | [Tenants](/en-us/entra/security-copilot/entra-id-scenarios)[Users](/en-us/entra/security-copilot/entra-id-scenarios)[Groups](/en-us/entra/security-copilot/entra-id-scenarios)[Domains](/en-us/entra/security-copilot/entra-id-scenarios)[Licenses](/en-us/entra/security-copilot/entra-id-scenarios)[Sign-in logs](/en-us/entra/security-copilot/entra-id-scenarios)[Audit logs](/en-us/entra/security-copilot/entra-id-scenarios)[Provisioning logs](/en-us/entra/security-copilot/entra-id-scenarios)[Recommendations](/en-us/entra/security-copilot/entra-id-scenarios)[Health monitoring alerts](/en-us/entra/security-copilot/entra-id-scenarios)[Service-level agreements](/en-us/entra/security-copilot/entra-id-scenarios)[Roles and administrators](/en-us/entra/security-copilot/entra-id-scenarios)[Devices](/en-us/entra/security-copilot/entra-id-scenarios)[Conditional Access](/en-us/entra/security-copilot/entra-id-scenarios)[Authentication](/en-us/entra/security-copilot/entra-id-scenarios) |
-| Microsoft Entra ID Protection | [Risky users](/en-us/entra/security-copilot/entra-id-protection-scenarios)[Application risk](/en-us/entra/security-copilot/entra-id-protection-scenarios) |
-| Microsoft Entra ID Governance | [Access reviews](/en-us/entra/security-copilot/entra-id-governance-scenarios)[Entitlement management](/en-us/entra/security-copilot/entra-id-governance-scenarios)[Privileged Identity Management (PIM)](/en-us/entra/security-copilot/entra-id-governance-scenarios)[PIM write access](/en-us/entra/security-copilot/entra-id-governance-scenarios)[Lifecycle workflows](/en-us/entra/security-copilot/entra-id-governance-scenarios) |
-| Microsoft Entra Internet AccessMicrosoft Entra Private Access | [Global secure access](/en-us/entra/security-copilot/entra-internet-access-private-access-scenarios) |
+| Microsoft Entra ID | [Tenants](../security-copilot/entra-id-scenarios.md)[Users](../security-copilot/entra-id-scenarios.md)[Groups](../security-copilot/entra-id-scenarios.md)[Domains](../security-copilot/entra-id-scenarios.md)[Licenses](../security-copilot/entra-id-scenarios.md)[Sign-in logs](../security-copilot/entra-id-scenarios.md)[Audit logs](../security-copilot/entra-id-scenarios.md)[Provisioning logs](../security-copilot/entra-id-scenarios.md)[Recommendations](../security-copilot/entra-id-scenarios.md)[Health monitoring alerts](../security-copilot/entra-id-scenarios.md)[Service-level agreements](../security-copilot/entra-id-scenarios.md)[Roles and administrators](../security-copilot/entra-id-scenarios.md)[Devices](../security-copilot/entra-id-scenarios.md)[Conditional Access](../security-copilot/entra-id-scenarios.md)[Authentication](../security-copilot/entra-id-scenarios.md) |
+| Microsoft Entra ID Protection | [Risky users](../security-copilot/entra-id-protection-scenarios.md)[Application risk](../security-copilot/entra-id-protection-scenarios.md) |
+| Microsoft Entra ID Governance | [Access reviews](../security-copilot/entra-id-governance-scenarios.md)[Entitlement management](../security-copilot/entra-id-governance-scenarios.md)[Privileged Identity Management (PIM)](../security-copilot/entra-id-governance-scenarios.md)[PIM write access](../security-copilot/entra-id-governance-scenarios.md)[Lifecycle workflows](../security-copilot/entra-id-governance-scenarios.md) |
+| Microsoft Entra Internet AccessMicrosoft Entra Private Access | [Global secure access](../security-copilot/entra-internet-access-private-access-scenarios.md) |
 
 Note
 
-Security Copilot in Entra uses on-behalf-of (OBO) authentication, provided by OAuth 2.0, an authentication flow from delegation in OAuth. When a Security Operations user issues a prompt, Security Copilot in Entra passes the user identity and permissions through the request chain. This action prevents the user from gaining permissions to resources for which they shouldn’t have access. For more information about OBO authentication, see [Microsoft identity platform and OAuth2.0 on-behalf-of flow](/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow).
+Security Copilot in Entra uses on-behalf-of (OBO) authentication, provided by OAuth 2.0, an authentication flow from delegation in OAuth. When a Security Operations user issues a prompt, Security Copilot in Entra passes the user identity and permissions through the request chain. This action prevents the user from gaining permissions to resources for which they shouldn’t have access. For more information about OBO authentication, see [Microsoft identity platform and OAuth2.0 on-behalf-of flow](../identity-platform/v2-oauth2-on-behalf-of-flow.md).
 
 ## Set up Security Copilot in Entra
 
 Security Copilot in Entra is included in the Microsoft 365 E5 subscription. E5 customers receive zero-click activation, meaning Security Copilot in Entra is provisioned and ready to use, when enabled. No further action is needed.
 
-If your subscription doesn’t include Security Copilot in Entra, proceed to the instructions to [onboard Security Copilot](/en-us/copilot/security/get-started-security-copilot). If you aren’t an E5 customer, a minimum of one Security Compute Unit (SCU) is needed. We recommend 15-20 SCUs.
+If your subscription doesn’t include Security Copilot in Entra, proceed to the instructions to [onboard Security Copilot](https://learn.microsoft.com/en-us/copilot/security/get-started-security-copilot). If you aren’t an E5 customer, a minimum of one Security Compute Unit (SCU) is needed. We recommend 15-20 SCUs.
 
 ### Identify use cases
 
 A Security Copilot in Entra PoC begins with your organization’s unique security challenges and objectives. In the [Microsoft Entra admin center](https://entra.microsoft.com/), select **Copilot**. Prompts appear to get you started. You can explore these prompts or enter your prompt in the chat box. You can view the graph query used to derive results.
 
-![Screenshot of the Microsoft Entra admin center.](media/security-copilot-entra-poc/admin-center.png)
+![Screenshot of the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/architecture/media/security-copilot-entra-poc/admin-center.png)
 
-![Screenshot of Copilot topic history.](media/security-copilot-entra-poc/method-open-list.png)
+![Screenshot of Copilot topic history.](https://learn.microsoft.com/en-us/entra/architecture/media/security-copilot-entra-poc/method-open-list.png)
 
 ### Persona functions
 
@@ -186,7 +186,7 @@ The following scenarios relate to user authentication, multifactor authenticatio
 | Insight quality | Security Copilot in Entra delivers natural‑language explanations of changes, who initiated them, when, in addition to context. |
 | Security posture | Detect potentially risky or unexpected administrative changes, such as unapproved exports, or unowned Service Principals to help with remediation or escalation. |
 
-Learn more about [Microsoft Entra ID scenarios](/en-us/entra/security-copilot/entra-id-scenarios).
+Learn more about [Microsoft Entra ID scenarios](../security-copilot/entra-id-scenarios.md).
 
 ## PoC scenarios: Microsoft Entra ID Protection
 
@@ -226,7 +226,7 @@ In the following section learn about the risk profile of a user, such as risky b
 | Insight quality | Security Copilot in Entra delivers explanations in natural language, underlying signals, and detection types. |
 | Security posture | Analysts decide to remediate, confirm safe, or dismiss the risk. |
 
-Learn more about [Microsoft Entra ID Protection scenarios](/en-us/entra/security-copilot/entra-id-protection-scenarios).
+Learn more about [Microsoft Entra ID Protection scenarios](../security-copilot/entra-id-protection-scenarios.md).
 
 ## PoC scenarios: Microsoft Entra agents
 
@@ -245,29 +245,29 @@ The Conditional Access Optimization Agent evaluates policies such as:
 
 **Goal**: The agent evaluates enabled policies to propose potential consolidation of similar policies. When the agent identifies a suggestion, it updates the associated policy with one click.
 
-Find out more about [Conditional Access Optimization Agent prerequisites](/en-us/entra/security-copilot/conditional-access-agent-optimization).
+Find out more about [Conditional Access Optimization Agent prerequisites](../security-copilot/conditional-access-agent-optimization.md).
 
 **Execution**: Use the Conditional Access Optimization Agent to analyze your access posture, discover optimization opportunities, and take remediation actions.
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a Security Administrator.
 2. On the home page, from the agent notification card, select **Go to agents**, or select **Agents** from the left navigation menu.
 
-    ![Screenshot of agents options in the admin center.](media/security-copilot-entra-poc/agents-options.png)
+    ![Screenshot of agents options in the admin center.](https://learn.microsoft.com/en-us/entra/architecture/media/security-copilot-entra-poc/agents-options.png)
 3. Under Conditional Access Optimization agents, select **View details**.
 
-    ![Screenshot of the View details option.](media/security-copilot-entra-poc/view-details.png)
+    ![Screenshot of the View details option.](https://learn.microsoft.com/en-us/entra/architecture/media/security-copilot-entra-poc/view-details.png)
 4. Select **Start agent**.
 
     Note
 
     Avoid using an account with a role activated by Privileged Identity Management (PIM).
 
-    ![Screenshot of the Start agent option.](media/security-copilot-entra-poc/start-agent.png)
+    ![Screenshot of the Start agent option.](https://learn.microsoft.com/en-us/entra/architecture/media/security-copilot-entra-poc/start-agent.png)
 5. Next to the agent activity summary is the **Agent activity map**. See agent outcomes in a workflow chart.
 6. Review the suggestions and note how scenarios align to agent logic.
 7. Apply or dismiss the recommendation.
 
-    ![Screenshot of the Review suggestion options.](media/security-copilot-entra-poc/review-suggestion.png)
+    ![Screenshot of the Review suggestion options.](https://learn.microsoft.com/en-us/entra/architecture/media/security-copilot-entra-poc/review-suggestion.png)
 8. To update or consolidate policies, apply one-click remediation, or mark the suggestion as **Reviewed**.
 9. Select **Remediation** to update or consolidate policies.
 

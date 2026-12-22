@@ -45,9 +45,9 @@ To complete this tutorial, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, the first tutorial [creates and configures a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
+    - If needed, the first tutorial [creates and configures a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
 - A user account that's a part of the managed domain.
 - Unique Linux VM names that are a maximum of 15 characters to avoid truncated names that might cause conflicts in Active Directory.
 
@@ -57,9 +57,9 @@ If you have an existing SLE Linux VM in Azure, connect to it using SSH, then con
 
 If you need to create a SLE Linux VM, or want to create a test VM for use with this article, you can use one of the following methods:
 
-- [Microsoft Entra admin center](/en-us/azure/virtual-machines/linux/quick-create-portal)
-- [Azure CLI](/en-us/azure/virtual-machines/linux/quick-create-cli)
-- [Azure PowerShell](/en-us/azure/virtual-machines/linux/quick-create-powershell)
+- [Microsoft Entra admin center](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-portal)
+- [Azure CLI](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-cli)
+- [Azure PowerShell](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-powershell)
 
 When you create the VM, pay attention to the virtual network settings to make sure that the VM can communicate with the managed domain:
 
@@ -109,7 +109,7 @@ To join the managed domain using **SSSD** and the *User Logon Management* module
 
     The module opens with an overview showing different network properties of your computer and the authentication method currently in use, as shown in the following example screenshot:
 
-    ![Example screenshot of the User Login Management window in YaST](media/join-suse-linux-vm/overview-window.png)
+    ![Example screenshot of the User Login Management window in YaST](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/join-suse-linux-vm/overview-window.png)
 
     To start editing, select **Change Settings**.
 
@@ -125,8 +125,8 @@ To join the VM to the managed domain, complete the following steps:
 
     If everything is correct, the following example dialog is shown to indicate the VM discovered the managed domain but that you're *Not yet enrolled*.
 
-    ![Example screenshot of the Active Directory enrollment window in YaST](media/join-suse-linux-vm/enroll-window.png)
-6. In the dialog, specify the *Username* and *Password* of a user that's a part of the managed domain. If needed, [add a user account to a group in Microsoft Entra ID](/en-us/azure/active-directory/fundamentals/how-to-manage-groups).
+    ![Example screenshot of the Active Directory enrollment window in YaST](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/join-suse-linux-vm/enroll-window.png)
+6. In the dialog, specify the *Username* and *Password* of a user that's a part of the managed domain. If needed, [add a user account to a group in Microsoft Entra ID](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-to-manage-groups).
 
     To make sure that the current domain is enabled for Samba, activate *Overwrite Samba configuration to work with this AD*.
 7. To enroll, select **OK**.
@@ -134,7 +134,7 @@ To join the VM to the managed domain, complete the following steps:
 
 After the VM is enrolled in the managed domain, configure the client using *Manage Domain User Logon*, as shown in the following example screenshot:
 
-![Example screenshot of the Manage Domain User Logon window in YaST](media/join-suse-linux-vm/manage-domain-user-logon-window.png)
+![Example screenshot of the Manage Domain User Logon window in YaST](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/join-suse-linux-vm/manage-domain-user-logon-window.png)
 
 1. To allow sign-ins using data provided by the managed domain, check the box for *Allow Domain User Logon*.
 2. Optionally, under *Enable domain data source*, check additional data sources as needed for your environment. These options include which users are allowed to use **sudo** or which network drives are available.
@@ -152,7 +152,7 @@ To join the managed domain using **winbind** and the *Windows Domain Membership*
 1. In YaST, select **Network Services &gt; Windows Domain Membership**.
 2. Enter the domain to join at *Domain or Workgroup* in the *Windows Domain Membership* screen. Enter the managed domain name, such as *aaddscontoso.com*.
 
-    ![Example screenshot of the Windows Domain Membership window in YaST](media/join-suse-linux-vm/samba-client-window.png)
+    ![Example screenshot of the Windows Domain Membership window in YaST](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/join-suse-linux-vm/samba-client-window.png)
 3. To use the SMB source for Linux authentication, check the option for *Use SMB Information for Linux Authentication*.
 4. To automatically create a local home directory for managed domain users on the VM, check the option for *Create Home Directory on Login*.
 5. Check the option for *Offline Authentication* to allow your domain users to sign in even if the managed domain is temporarily unavailable.
@@ -161,7 +161,7 @@ To join the managed domain using **winbind** and the *Windows Domain Membership*
 8. Select **OK** and confirm the domain join when prompted for it.
 9. Provide the password for an administrator in the managed domain and select **OK**.
 
-    ![Example screenshot of the authentication dialog prompt when you join a SLE VM to the managed domain](media/join-suse-linux-vm/domain-join-authentication-prompt.png)
+    ![Example screenshot of the authentication dialog prompt when you join a SLE VM to the managed domain](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/join-suse-linux-vm/domain-join-authentication-prompt.png)
 
 After you have joined the managed domain, you can sign in to it from your workstation using the display manager of your desktop or the console.
 

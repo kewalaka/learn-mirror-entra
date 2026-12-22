@@ -37,32 +37,32 @@ Microsoft Entra ID Protection helps protect your organization by automatically d
 
 ## Access the risk reports
 
-The [ID Protection Dashboard](id-protection-dashboard) provides a summary of important insights that you can use at any time to identify potential risks.
+The [ID Protection Dashboard](id-protection-dashboard.md) provides a summary of important insights that you can use at any time to identify potential risks.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../identity/role-based-access-control/permissions-reference#security-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader).
 2. Browse to **ID Protection** &gt; **Dashboard**.
 3. Select a report from the ID Protection navigation menu.
 
-[![Screenshot showing the Microsoft Entra ID Protection dashboard.](media/concept-risk-reports/dashboard.png)](media/concept-risk-reports/dashboard-expanded.png#lightbox)
+[![Screenshot showing the Microsoft Entra ID Protection dashboard.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-risk-reports/dashboard.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-risk-reports/dashboard-expanded.png#lightbox)
 
-Each report launches with a list of all detections for the period shown at the top of the report. You can filter and add or remove columns based on your preference. Download the data in .CSV or .JSON format for further processing. To integrate the reports with Security Information and Event Management (SIEM) tools for further analysis, see [Configure diagnostic settings](../identity/monitoring-health/howto-configure-diagnostic-settings).
+Each report launches with a list of all detections for the period shown at the top of the report. You can filter and add or remove columns based on your preference. Download the data in .CSV or .JSON format for further processing. To integrate the reports with Security Information and Event Management (SIEM) tools for further analysis, see [Configure diagnostic settings](../identity/monitoring-health/howto-configure-diagnostic-settings.md).
 
 ## View details and take action
 
-Select an entry in a report to view more details, which differ based on the report you're viewing. From the details pane, you can also take action on the selected user or sign-in. You can select one or multiple entries and either confirm the risk or dismiss it. You can also start a password reset flow from the user. These capabilities have different role requirements, so if an option is greyed out, you need a higher privileged role. For more information, see [ID Protection required roles](overview-identity-protection#required-roles).
+Select an entry in a report to view more details, which differ based on the report you're viewing. From the details pane, you can also take action on the selected user or sign-in. You can select one or multiple entries and either confirm the risk or dismiss it. You can also start a password reset flow from the user. These capabilities have different role requirements, so if an option is greyed out, you need a higher privileged role. For more information, see [ID Protection required roles](overview-identity-protection.md#required-roles).
 
 ### Risky users
 
-The details of a selected risky user provide information on the risk that was remediated, dismissed, or is still currently at risk and needs investigation. You're also provided details about the associated risk detections. For a detailed overview, see [Risky user report](concept-risky-user-report).
+The details of a selected risky user provide information on the risk that was remediated, dismissed, or is still currently at risk and needs investigation. You're also provided details about the associated risk detections. For a detailed overview, see [Risky user report](concept-risky-user-report.md).
 
 A user becomes a risky user when:
 
 - They have one or more risky sign-ins.
-- They have one or more [risks](concept-identity-protection-risks) detected on their account, like leaked credentials.
+- They have one or more [risks](concept-identity-protection-risks.md) detected on their account, like leaked credentials.
 
 #### Security Copilot
 
-If you also have Security Copilot, you have access to a [summary in natural language](../security-copilot/entra-risky-user-summarization) for scenarios such as why the user risk level was elevated and guidance on how to mitigate and respond.
+If you also have Security Copilot, you have access to a [summary in natural language](../security-copilot/entra-risky-user-summarization.md) for scenarios such as why the user risk level was elevated and guidance on how to mitigate and respond.
 
 ### Risky sign-ins
 
@@ -78,7 +78,7 @@ The Risky sign-ins report lists sign-ins that are at risk, confirmed compromised
 
 The **Risky sign-ins** report contains filterable data for up to the past 30 days (one month). ID Protection evaluates risk for all authentication flows, whether it's interactive or non-interactive. The Risky sign-ins report shows both interactive and non-interactive sign-ins. To modify this view, use the "sign-in type" filter.
 
-[![Screenshot showing the Risky sign-ins report.](media/concept-risk-reports/risky-sign-ins-report.png)](media/concept-risk-reports/risky-sign-ins-report.png#lightbox)
+[![Screenshot showing the Risky sign-ins report.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-risk-reports/risky-sign-ins-report.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-risk-reports/risky-sign-ins-report.png#lightbox)
 
 If the action buttons are greyed out, you need a higher privileged role. Administrators can take action on risky sign-in events and choose to:
 
@@ -86,11 +86,11 @@ If the action buttons are greyed out, you need a higher privileged role. Adminis
 - **Confirm sign-in safe** – This action confirms the sign-in is a false positive. Similar sign-ins shouldn't be considered risky in the future.
 - **Dismiss sign-in risk** – This action is used for a benign true positive. This sign-in risk we detected is real, but not malicious, like those from a known penetration test or known activity generated by an approved application. Similar sign-ins should continue being evaluated for risk going forward.
 
-To learn more about when to take each of these actions, see [How does Microsoft use my risk feedback](howto-identity-protection-risk-feedback#how-does-microsoft-use-my-risk-feedback)
+To learn more about when to take each of these actions, see [How does Microsoft use my risk feedback](howto-identity-protection-risk-feedback.md#how-does-microsoft-use-my-risk-feedback)
 
 ### Risky agents
 
-ID Protection can help you identify risky agents in your organization. This report includes all identities within the [Microsoft Entra Agent ID](../agent-id/identity-professional/what-is-microsoft-entra-agent-id) platform. The **Risky Agents** report provides an overview of the risk detections for each agent, with tools to help you take action directly from the report.
+ID Protection can help you identify risky agents in your organization. This report includes all identities within the [Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/identity-professional/what-is-microsoft-entra-agent-id) platform. The **Risky Agents** report provides an overview of the risk detections for each agent, with tools to help you take action directly from the report.
 
 **Risky agent details** include:
 
@@ -99,15 +99,15 @@ ID Protection can help you identify risky agents in your organization. This repo
 - Agent type
 - Agent sponsors
 
-An agent becomes a risky agent when it has one or more risk events detected on its account. For more information, see [ID Protection for agents](concept-risky-agents).
+An agent becomes a risky agent when it has one or more risk events detected on its account. For more information, see [ID Protection for agents](concept-risky-agents.md).
 
 ### Risky Workload IDs
 
-A [workload identity](../workload-id/workload-identities-overview) is an identity that allows an application access to resources, sometimes in the context of a user. From the Risky Workload ID details page, you can access service principal sign-in and audit logs for further analysis.
+A [workload identity](../workload-id/workload-identities-overview.md) is an identity that allows an application access to resources, sometimes in the context of a user. From the Risky Workload ID details page, you can access service principal sign-in and audit logs for further analysis.
 
 Important
 
-Full risk details and risk-based access controls are available to Workload Identities Premium customers; however, customers without a **[Workload Identities Premium](../workload-id/workload-identities-faqs)** license still receive all detections with limited reporting details.
+Full risk details and risk-based access controls are available to Workload Identities Premium customers; however, customers without a **[Workload Identities Premium](../workload-id/workload-identities-faqs.md)** license still receive all detections with limited reporting details.
 
 **Risky Workload IDs details** include:
 
@@ -128,7 +128,7 @@ The Risk detections report provides insights into the various risk detections as
 
 The Risk detections report contains filterable data for up to the past 90 days (three months).
 
-[![Screenshot showing the Risk detections report.](media/concept-risk-reports/risk-detections-report.png)](media/concept-risk-reports/risk-detections-report.png#lightbox)
+[![Screenshot showing the Risk detections report.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-risk-reports/risk-detections-report.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-risk-reports/risk-detections-report.png#lightbox)
 
 With the information provided by the Risk detections report, administrators can find:
 
@@ -137,7 +137,7 @@ With the information provided by the Risk detections report, administrators can 
 - Other risks triggered at the same time
 - Sign-in attempt location
 - Link to more detail from Microsoft Defender for Cloud Apps
-- [Agent detections](concept-risky-agents) (Preview)
+- [Agent detections](concept-risky-agents.md) (Preview)
 
 Administrators can then choose to return to the user's risk or sign-ins report to take actions based on information gathered.
 

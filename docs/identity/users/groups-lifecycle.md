@@ -52,13 +52,13 @@ Note
 
 Configuring and using the expiration policy for Microsoft 365 groups requires you to possess but not necessarily assign Microsoft Entra ID P1 or P2 licenses for the members of all groups to which the expiration policy is applied.
 
-For information on how to download and install Microsoft Graph PowerShell cmdlets, see [Install the Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation).
+For information on how to download and install Microsoft Graph PowerShell cmdlets, see [Install the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 
 Note
 
 Azure AD and MSOnline PowerShell modules are deprecated as of March 30, 2024. To learn more, read the [deprecation update](https://techcommunity.microsoft.com/t5/microsoft-entra-blog/important-azure-ad-graph-retirement-and-powershell-module/ba-p/3848270). After this date, support for these modules are limited to migration assistance to Microsoft Graph PowerShell SDK and security fixes. The deprecated modules will continue to function through March, 30 2025.
 
-We recommend migrating to [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview) to interact with Microsoft Entra ID (formerly Azure AD). For common migration questions, refer to the [Migration FAQ](/en-us/powershell/azure/active-directory/migration-faq). *Note:* Versions 1.0.x of MSOnline may experience disruption after June 30, 2024.
+We recommend migrating to [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview) to interact with Microsoft Entra ID (formerly Azure AD). For common migration questions, refer to the [Migration FAQ](https://learn.microsoft.com/en-us/powershell/azure/active-directory/migration-faq). *Note:* Versions 1.0.x of MSOnline may experience disruption after June 30, 2024.
 
 ## Activity-based automatic renewal
 
@@ -92,7 +92,7 @@ The following user actions cause automatic group renewal:
 
 Administrators can get a list of automatically renewed groups from the activity audit logs in Microsoft Entra ID.
 
-![Screenshot that shows automatic renewal of groups based on activity.](media/groups-lifecycle/audit-logs-autorenew-group.png)
+![Screenshot that shows automatic renewal of groups based on activity.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-lifecycle/audit-logs-autorenew-group.png)
 
 ## Roles and permissions
 
@@ -103,15 +103,15 @@ The following roles can configure and use expiration for Microsoft 365 groups in
 | Groups Administrator, or User Administrator | Can create, read, update, or delete the Microsoft 365 groups expiration policy settingsCan renew any Microsoft 365 group |
 | User | Can renew a Microsoft 365 group that they ownCan restore a Microsoft 365 group that they ownCan read the expiration policy settings |
 
-For more information on permissions to restore a deleted group, see [Restore a deleted Microsoft 365 group in Microsoft Entra ID](groups-restore-deleted).
+For more information on permissions to restore a deleted group, see [Restore a deleted Microsoft 365 group in Microsoft Entra ID](groups-restore-deleted.md).
 
 ## Set group expiration
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Select **Identity**.
 3. Select **Groups** &gt; **All groups**, and then select **Expiration** to open the expiration settings.
 
-    ![Screenshot that shows expiration settings for groups.](media/groups-lifecycle/expiration-settings.png)
+    ![Screenshot that shows expiration settings for groups.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-lifecycle/expiration-settings.png)
 4. On the **Expiration** page, you can:
 
     - Set the group lifetime in days. You can select one of the preset values or a custom value. It should be 30 days or more.
@@ -136,7 +136,7 @@ If groups aren't automatically renewed, email notifications like the following e
 
 The groups owner's preferred language or the Microsoft Entra language setting determines the language of the email. If the group owner defined a preferred language, or multiple owners have the same preferred language, that language is used. For all other cases, the Microsoft Entra language setting is used.
 
-![Screenshot that shows expiration email notifications.](media/groups-lifecycle/expiration-notification.png)
+![Screenshot that shows expiration email notifications.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-lifecycle/expiration-notification.png)
 
 From the **Renew group** notification email, group owners can directly access the group details page in the [Access Panel](https://account.activedirectory.windowsazure.com/r#/applications). There, users can get more information about the group, such as its description, when it was last renewed, when it expires, and also the ability to renew the group. The group details page now also includes links to the Microsoft 365 group resources so that the group owner can conveniently view the content and activity in their group.
 
@@ -146,15 +146,15 @@ If there's any problem with the notification emails and they aren't sent out or 
 
 When a group expires, the group is deleted one day after the expiration date. An email notification such as this one is sent to the Microsoft 365 group owners informing them about the expiration and subsequent deletion of their Microsoft 365 group.
 
-![Screenshot that shows group deletion email notifications.](media/groups-lifecycle/deletion-notification.png)
+![Screenshot that shows group deletion email notifications.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-lifecycle/deletion-notification.png)
 
-You can restore the group within 30 days of its deletion by selecting **Restore group** or by using PowerShell cmdlets. For more information, see [Restore a deleted Microsoft 365 group in Microsoft Entra ID](groups-restore-deleted). The 30-day group restoration period isn't customizable.
+You can restore the group within 30 days of its deletion by selecting **Restore group** or by using PowerShell cmdlets. For more information, see [Restore a deleted Microsoft 365 group in Microsoft Entra ID](groups-restore-deleted.md). The 30-day group restoration period isn't customizable.
 
 If the group you're restoring contains documents, SharePoint sites, or other persistent objects, it might take up to 24 hours to fully restore the group and its contents.
 
 ## Retrieve the Microsoft 365 group expiration date
 
-In addition to using Access Panel to view group details like expiration date and last renewed date, you can retrieve the expiration date of a Microsoft 365 group from Microsoft Graph REST API Beta. The group property `expirationDateTime` is enabled in Microsoft Graph Beta. You can retrieve it with a GET request. For more information, see [this example](/en-us/graph/api/group-get?view=graph-rest-beta&amp;preserve-view=true#example).
+In addition to using Access Panel to view group details like expiration date and last renewed date, you can retrieve the expiration date of a Microsoft 365 group from Microsoft Graph REST API Beta. The group property `expirationDateTime` is enabled in Microsoft Graph Beta. You can retrieve it with a GET request. For more information, see [this example](https://learn.microsoft.com/en-us/graph/api/group-get?view=graph-rest-beta&preserve-view=true#example).
 
 Note
 
@@ -178,13 +178,13 @@ Here are examples of how you can use PowerShell cmdlets to configure the expirat
     Install-Module Microsoft.Graph -Scope CurrentUser
     Connect-MgGraph -Scopes "Directory.ReadWrite.All"
     ```
-2. Configure the expiration settings. Use the [New-MgGroupLifecyclePolicy](/en-us/powershell/module/microsoft.graph.groups/new-mggrouplifecyclepolicy) cmdlet to set the lifetime for all Microsoft 365 groups in the Microsoft Entra organization to 365 days. Renewal notifications for Microsoft 365 groups without owners are sent to `emailaddress@contoso.com`.
+2. Configure the expiration settings. Use the [New-MgGroupLifecyclePolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/new-mggrouplifecyclepolicy) cmdlet to set the lifetime for all Microsoft 365 groups in the Microsoft Entra organization to 365 days. Renewal notifications for Microsoft 365 groups without owners are sent to `emailaddress@contoso.com`.
 
     ```PowerShell
     New-MgGroupLifecyclePolicy -AlternateNotificationEmails emailaddress@contoso.com `
        -GroupLifetimeInDays 365 -ManagedGroupTypes All
     ```
-3. Retrieve the existing policy by using [Get-MgGroupLifecyclePolicy](/en-us/powershell/module/microsoft.graph.groups/get-mggrouplifecyclepolicy). This cmdlet retrieves the current Microsoft 365 group expiration settings that were configured.
+3. Retrieve the existing policy by using [Get-MgGroupLifecyclePolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/get-mggrouplifecyclepolicy). This cmdlet retrieves the current Microsoft 365 group expiration settings that were configured.
 
     ```powershell
     Get-MgGroupLifecyclePolicy
@@ -201,28 +201,28 @@ Here are examples of how you can use PowerShell cmdlets to configure the expirat
     --                                   --------------------------- ------------------- -----------------
     1aaaaaa1-2bb2-3cc3-4dd4-5eeeeeeeeee5 emailaddress@contoso.com    365                 All
     ```
-4. Update the existing policy by using [Update-MgGroupLifecyclePolicy](/en-us/powershell/module/microsoft.graph.groups/update-mggrouplifecyclepolicy). This cmdlet is used to update an existing policy. In the following example, the group lifetime in the existing policy is changed from 365 days to 180 days.
+4. Update the existing policy by using [Update-MgGroupLifecyclePolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/update-mggrouplifecyclepolicy). This cmdlet is used to update an existing policy. In the following example, the group lifetime in the existing policy is changed from 365 days to 180 days.
 
     ```powershell
     Update-MgGroupLifecyclePolicy -GroupLifecyclePolicyId "1aaaaaa1-2bb2-3cc3-4dd4-5eeeeeeeeee5" -GroupLifetimeInDays 180 -AlternateNotificationEmails "emailaddress@contoso.com"
     ```
-5. Add specific groups to the policy by using [Add-MgGroupToLifecyclePolicy](/en-us/powershell/module/microsoft.graph.groups/add-mggrouptolifecyclepolicy). This cmdlet adds a group to the lifecycle policy. As an example:
+5. Add specific groups to the policy by using [Add-MgGroupToLifecyclePolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/add-mggrouptolifecyclepolicy). This cmdlet adds a group to the lifecycle policy. As an example:
 
     ```powershell
     Add-MgGroupToLifecyclePolicy -GroupLifecyclePolicyId "1aaaaaa1-2bb2-3cc3-4dd4-5eeeeeeeeee5" -GroupId "cffd97bd-6b91-4c4e-b553-6918a320211c"
     ```
-6. Remove the existing policy by using [Remove-MgGroupLifecyclePolicy](/en-us/powershell/module/microsoft.graph.groups/remove-mggrouplifecyclepolicy). This cmdlet deletes the Microsoft 365 group expiration settings but requires the policy ID. This cmdlet disables expiration for Microsoft 365 groups.
+6. Remove the existing policy by using [Remove-MgGroupLifecyclePolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/remove-mggrouplifecyclepolicy). This cmdlet deletes the Microsoft 365 group expiration settings but requires the policy ID. This cmdlet disables expiration for Microsoft 365 groups.
 
     ```powershell
     Remove-MgGroupLifecyclePolicy -GroupLifecyclePolicyId "1aaaaaa1-2bb2-3cc3-4dd4-5eeeeeeeeee5"
     ```
 
-You can use the following cmdlets to configure the policy in more detail. For more information, see [Microsoft Graph PowerShell documentation](/en-us/powershell/microsoftgraph/).
+You can use the following cmdlets to configure the policy in more detail. For more information, see [Microsoft Graph PowerShell documentation](https://learn.microsoft.com/en-us/powershell/microsoftgraph/).
 
-- [Get-MgGroupLifecyclePolicy](/en-us/powershell/module/microsoft.graph.groups/get-mggrouplifecyclepolicy)
-- [New-MgGroupLifecyclePolicy](/en-us/powershell/module/microsoft.graph.groups/new-mggrouplifecyclepolicy)
-- [Remove-MgGroupLifecyclePolicy](/en-us/powershell/module/microsoft.graph.groups/remove-mggrouplifecyclepolicy)
-- [Update-MgGroupLifecyclePolicy](/en-us/powershell/module/microsoft.graph.groups/update-mggrouplifecyclepolicy)
-- [Add-MgGroupToLifecyclePolicy](/en-us/powershell/module/microsoft.graph.groups/add-mggrouptolifecyclepolicy)
-- [Remove-MgGroupFromLifecyclePolicy](/en-us/powershell/module/microsoft.graph.groups/remove-mggroupfromlifecyclepolicy)
-- [Invoke-MgRenewGroup](/en-us/powershell/module/microsoft.graph.groups/invoke-mgrenewgroup)
+- [Get-MgGroupLifecyclePolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/get-mggrouplifecyclepolicy)
+- [New-MgGroupLifecyclePolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/new-mggrouplifecyclepolicy)
+- [Remove-MgGroupLifecyclePolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/remove-mggrouplifecyclepolicy)
+- [Update-MgGroupLifecyclePolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/update-mggrouplifecyclepolicy)
+- [Add-MgGroupToLifecyclePolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/add-mggrouptolifecyclepolicy)
+- [Remove-MgGroupFromLifecyclePolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/remove-mggroupfromlifecyclepolicy)
+- [Invoke-MgRenewGroup](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/invoke-mgrenewgroup)

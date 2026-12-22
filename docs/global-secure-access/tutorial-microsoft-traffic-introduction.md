@@ -50,7 +50,7 @@ The Microsoft traffic profile routes supported Microsoft service traffic through
 
 The Microsoft traffic profile is optimized for Microsoft traffic. Traffic available for acquisition in the Microsoft traffic profile can only be acquired in the Microsoft traffic profile. Even if the Internet Access profile is the one profile enabled, Microsoft traffic isn't acquired by the Internet Access profile.
 
-For more information, see [Microsoft traffic profile overview](concept-microsoft-traffic-profile).
+For more information, see [Microsoft traffic profile overview](concept-microsoft-traffic-profile.md).
 
 ## Key use cases
 
@@ -58,9 +58,9 @@ Use the Microsoft traffic profile when you want to improve access controls and o
 
 | Use case | Recommended configuration |
 | --- | --- |
-| Preserve the original user source IP in Microsoft Entra sign-in logs. | Configure [source IP restoration](tutorial-microsoft-traffic-source-ip-restoration). |
-| Require users to connect through your tenant's Global Secure Access service before accessing apps integrated with Microsoft Entra ID. | Configure the [compliant network check](tutorial-microsoft-traffic-compliant-network). |
-| Restrict sign-ins to authorized external tenants from managed devices and networks. | Configure [universal tenant restrictions](tutorial-microsoft-traffic-tenant-restrictions). |
+| Preserve the original user source IP in Microsoft Entra sign-in logs. | Configure [source IP restoration](tutorial-microsoft-traffic-source-ip-restoration.md). |
+| Require users to connect through your tenant's Global Secure Access service before accessing apps integrated with Microsoft Entra ID. | Configure the [compliant network check](tutorial-microsoft-traffic-compliant-network.md). |
+| Restrict sign-ins to authorized external tenants from managed devices and networks. | Configure [universal tenant restrictions](tutorial-microsoft-traffic-tenant-restrictions.md). |
 
 ## How to run the lab exercises
 
@@ -84,7 +84,7 @@ Each lab builds on the previous one and follows a logical progression.
 
 | Exercise | What you learn |
 | --- | --- |
-| [Enable the Microsoft traffic profile](tutorial-microsoft-traffic-enable-profile) | How the Microsoft traffic profile works and how to route Microsoft 365 and Microsoft Entra ID traffic through Global Secure Access. |
-| [Enable source IP restoration](tutorial-microsoft-traffic-source-ip-restoration) | How to preserve the original client IP in Microsoft Entra sign-in logs for accurate policy evaluation and investigation. |
-| [Enable the compliant network check](tutorial-microsoft-traffic-compliant-network) | How to require traffic to flow through Global Secure Access before granting access to apps integrated with Microsoft Entra ID. |
-| [Configure universal tenant restrictions](tutorial-microsoft-traffic-tenant-restrictions) | How to block sign-ins to unauthorized external tenants from managed devices. |
+| [Enable the Microsoft traffic profile](tutorial-microsoft-traffic-enable-profile.md) | How the Microsoft traffic profile works and how to route Microsoft 365 and Microsoft Entra ID traffic through Global Secure Access. |
+| [Enable source IP restoration](tutorial-microsoft-traffic-source-ip-restoration.md) | How to preserve the original client IP in Microsoft Entra sign-in logs for accurate policy evaluation and investigation. |
+| [Enable the compliant network check](tutorial-microsoft-traffic-compliant-network.md) | How to require traffic to flow through Global Secure Access before granting access to apps integrated with Microsoft Entra ID. |
+| [Configure universal tenant restrictions](tutorial-microsoft-traffic-tenant-restrictions.md) | How to block sign-ins to unauthorized external tenants from managed devices. |

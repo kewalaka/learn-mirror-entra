@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure Cofense Recipient Sync for automatic user provisioning with Microsoft Entra ID - Microsoft Entra ID
 
-This article describes the steps you need to perform in both Cofense Recipient Sync and Microsoft Entra ID to configure automatic user provisioning. When configured, Microsoft Entra ID automatically provisions and de-provisions users to [Cofense Recipient Sync](https://cofense.com/) using the Microsoft Entra provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+This article describes the steps you need to perform in both Cofense Recipient Sync and Microsoft Entra ID to configure automatic user provisioning. When configured, Microsoft Entra ID automatically provisions and de-provisions users to [Cofense Recipient Sync](https://cofense.com/) using the Microsoft Entra provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 ## Capabilities Supported
 
@@ -49,38 +49,38 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A standard operator account in Cofense PhishMe.
 
 ## Step 1: Plan your provisioning deployment
 
-1. Learn about [how the provisioning service works](../app-provisioning/user-provisioning).
-2. Determine who's in [scope for provisioning](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-3. Determine what data to [map between Microsoft Entra ID and Cofense Recipient Sync](../app-provisioning/customize-application-attributes).
+1. Learn about [how the provisioning service works](../app-provisioning/user-provisioning.md).
+2. Determine who's in [scope for provisioning](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+3. Determine what data to [map between Microsoft Entra ID and Cofense Recipient Sync](../app-provisioning/customize-application-attributes.md).
 
 ## Step 2: Configure Cofense Recipient Sync to support provisioning with Microsoft Entra ID
 
 1. Login to Cofense PhishMe. Navigate to **Recipients &gt; Recipient Sync**.
 2. Accept the terms and conditions and then select **Get Started**.
 
-    ![Recipient Sync tnc](media/cofense-provisioning-tutorial/recipient-sync-toc.png)
+    ![Recipient Sync tnc](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cofense-provisioning-tutorial/recipient-sync-toc.png)
 3. Copy the values from the **URL** and **Token** fields.
 
-    ![Recipient Sync](media/cofense-provisioning-tutorial/recipient-sync-getting-started.png)
+    ![Recipient Sync](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cofense-provisioning-tutorial/recipient-sync-getting-started.png)
 
 ## Step 3: Add Cofense Recipient Sync from the Microsoft Entra application gallery
 
-Add Cofense Recipient Sync from the Microsoft Entra application gallery to start managing provisioning to Cofense Recipient Sync. If you have previously setup Cofense Recipient Sync for SSO, you can use the same application. However, we recommend that you create a separate app when testing out the integration initially. Learn more about adding an application from the gallery [here](../enterprise-apps/add-application-portal).
+Add Cofense Recipient Sync from the Microsoft Entra application gallery to start managing provisioning to Cofense Recipient Sync. If you have previously setup Cofense Recipient Sync for SSO, you can use the same application. However, we recommend that you create a separate app when testing out the integration initially. Learn more about adding an application from the gallery [here](../enterprise-apps/add-application-portal.md).
 
 ## Step 4: Define who is in scope for provisioning
 
-The Microsoft Entra provisioning service allows you to scope who is provisioned based on assignment to the application, or based on attributes of the user or group. If you choose to scope who is provisioned to your app based on assignment, you can use the [steps to assign users and groups to the application](../enterprise-apps/assign-user-or-group-access-portal). If you choose to scope who is provisioned based solely on attributes of the user or group, you can [use a scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
+The Microsoft Entra provisioning service allows you to scope who is provisioned based on assignment to the application, or based on attributes of the user or group. If you choose to scope who is provisioned to your app based on assignment, you can use the [steps to assign users and groups to the application](../enterprise-apps/assign-user-or-group-access-portal.md). If you choose to scope who is provisioned based solely on attributes of the user or group, you can [use a scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
 
-- Start small. Test with a small set of users and groups before rolling out to everyone. When scope for provisioning is set to assigned users and groups, you can control this by assigning one or two users or groups to the app. When scope is set to all users and groups, you can specify an [attribute based scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-- If you need extra roles, you can [update the application manifest](../../identity-platform/howto-add-app-roles-in-apps) to add new roles.
+- Start small. Test with a small set of users and groups before rolling out to everyone. When scope for provisioning is set to assigned users and groups, you can control this by assigning one or two users or groups to the app. When scope is set to all users and groups, you can specify an [attribute based scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+- If you need extra roles, you can [update the application manifest](../../identity-platform/howto-add-app-roles-in-apps.md) to add new roles.
 
 ## Step 5: Configure automatic user provisioning to Cofense Recipient Sync
 
@@ -88,25 +88,25 @@ This section guides you through the steps to configure the Microsoft Entra provi
 
 ### To configure automatic user provisioning for Cofense Recipient Sync in Microsoft Entra ID:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**
 
-    ![Enterprise applications blade](common/enterprise-applications.png)
+    ![Enterprise applications blade](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select **Cofense Recipient Sync**.
 
-    ![The Cofense link in the Applications list](common/all-applications.png)
+    ![The Cofense link in the Applications list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Provisioning** tab.
 
-    ![Provisioning tab](common/provisioning.png)
+    ![Provisioning tab](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 5. Set the **Provisioning Mode** to **Automatic**.
 
-    ![Provisioning tab automatic](common/provisioning-automatic.png)
+    ![Provisioning tab automatic](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-automatic.png)
 6. Under the **Admin Credentials** section, input the **SCIM 2.0 base url and SCIM Authentication Token** value retrieved earlier from Step 2. Select **Test Connection** to ensure Microsoft Entra ID can connect to Cofense Recipient Sync. If the connection fails, ensure your Cofense Recipient Sync account has Admin permissions and try again.
 
-    ![Tenant URL Token](common/provisioning-testconnection-tenanturltoken.png)
+    ![Tenant URL Token](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-testconnection-tenanturltoken.png)
 7. In the **Notification Email** field, enter the email address of a person or group who should receive the provisioning error notifications and select the **Send an email notification when a failure occurs** check box.
 
-    ![Notification Email](common/provisioning-notification-email.png)
+    ![Notification Email](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-notification-email.png)
 8. Select **Save**.
 9. Under the **Mappings** section, select **Synchronize Microsoft Entra users to Cofense Recipient Sync**.
 10. Review the user attributes that are synchronized from Microsoft Entra ID to Cofense Recipient Sync in the **Attribute-Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Cofense Recipient Sync for update operations. Select the **Save** button to commit any changes.
@@ -149,16 +149,16 @@ This section guides you through the steps to configure the Microsoft Entra provi
     | urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:costCenter | String |  |
     | urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:division | String |  |
     | urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:organization | String |  |
-11. To configure scoping filters, refer to the following instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
+11. To configure scoping filters, refer to the following instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
 12. To enable the Microsoft Entra provisioning service for Cofense Recipient Sync, change the **Provisioning Status** to **On** in the **Settings** section.
 
-    ![Provisioning Status Toggled On](common/provisioning-toggle-on.png)
+    ![Provisioning Status Toggled On](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-toggle-on.png)
 13. Define the users and/or groups that you would like to provision to Cofense Recipient Sync by choosing the desired values in **Scope** in the **Settings** section.
 
-    ![Provisioning Scope](common/provisioning-scope.png)
+    ![Provisioning Scope](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-scope.png)
 14. When you're ready to provision, select **Save**.
 
-    ![Saving Provisioning Configuration](common/provisioning-configuration-save.png)
+    ![Saving Provisioning Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-configuration-save.png)
 
 This operation starts the initial synchronization cycle of all users and groups defined in **Scope** in the **Settings** section. The initial cycle takes longer to perform than subsequent cycles, which occur approximately every 40 minutes as long as the Microsoft Entra provisioning service is running.
 
@@ -166,9 +166,9 @@ This operation starts the initial synchronization cycle of all users and groups 
 
 Once you configure provisioning, use the following resources to monitor your deployment:
 
-1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs) to determine which users are provisioned successfully or unsuccessfully
-2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user) to see the status of the provisioning cycle and how close it's to completion
-3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status) article.
+1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs.md) to determine which users are provisioned successfully or unsuccessfully
+2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md) to see the status of the provisioning cycle and how close it's to completion
+3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status.md) article.
 
 ## Change log
 

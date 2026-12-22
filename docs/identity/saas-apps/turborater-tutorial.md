@@ -42,7 +42,7 @@ Integrating TurboRater with Microsoft Entra ID provides you with the following b
 - You can enable your users to be automatically signed in to TurboRater (single sign-on) with their Microsoft Entra accounts.
 - You can manage your accounts in one central location: the Azure portal.
 
-For details about software as a service (SaaS) app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID?](../enterprise-apps/what-is-single-sign-on).
+For details about software as a service (SaaS) app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID?](../enterprise-apps/what-is-single-sign-on.md).
 
 ## Prerequisites
 
@@ -61,7 +61,7 @@ TurboRater supports IDP-initiated single sign-on (SSO).
 
 To configure the integration of TurboRater into Microsoft Entra ID, you need to add TurboRater from the Azure Marketplace to your list of managed SaaS apps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **TurboRater** in the search box.
 4. Select **TurboRater** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
@@ -85,19 +85,19 @@ In this section, you enable Microsoft Entra single sign-on.
 
 To configure Microsoft Entra single sign-on with TurboRater, take the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **TurboRater** application integration page, select **Single sign-on**.
 
-    ![Configure single sign-on option](common/select-sso.png)
+    ![Configure single sign-on option](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-sso.png)
 3. On the **Select a single sign-on method** pane, select **SAML/WS-Fed** mode to enable single sign-on.
 
-    ![Single sign-on select mode](common/select-saml-option.png)
+    ![Single sign-on select mode](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-saml-option.png)
 4. On the **Set up Single Sign-On with SAML** page, select **Edit** (the pencil icon) to open the **Basic SAML Configuration** pane.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** pane, do the following steps:
 
-    ![TurboRater domain and URLs single sign-on information](common/idp-intiated.png)
+    ![TurboRater domain and URLs single sign-on information](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/idp-intiated.png)
 
     1. In the **Identifier (Entity ID)** box, enter a URL:
 
@@ -114,14 +114,14 @@ To configure Microsoft Entra single sign-on with TurboRater, take the following 
     These values aren't real. Update these values with the actual identifier and reply URL. To get these values, contact the [TurboRater support team](https://www.getitc.com/support). You can also refer to the patterns shown in the **Basic SAML Configuration** pane.
 6. On the **Set up Single Sign-On with SAML** pane, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options and save it on your computer.
 
-    ![The Federation Metadata XML download option](common/metadataxml.png)
+    ![The Federation Metadata XML download option](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. In the **Set up TurboRater** section, copy the URL or URLs that you need:
 
     - **Login URL**
     - **Microsoft Entra Identifier**
     - **Logout URL**
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Configure TurboRater single sign-on
 
@@ -131,7 +131,7 @@ To configure single sign-on on the TurboRater side, you need to send the downloa
 
 In this section, you create a test user named Britta Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -147,16 +147,16 @@ In this section, you enable B. Simon to use Azure single sign-on by granting the
 
 1. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **TurboRater**.
 
-    ![Enterprise applications pane](common/enterprise-applications.png)
+    ![Enterprise applications pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 2. In the applications list, select **TurboRater**.
 
-    ![TurboRater in the applications list](common/all-applications.png)
+    ![TurboRater in the applications list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 3. In the left pane, under **MANAGE**, select **Users and groups**.
 
-    ![The &quot;Users and groups&quot; option](common/users-groups-blade.png)
+    ![The &quot;Users and groups&quot; option](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/users-groups-blade.png)
 4. Select **+ Add user**, and then select **Users and groups** in the **Add Assignment** pane.
 
-    ![The Add Assignment pane](common/add-assign-user.png)
+    ![The Add Assignment pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/add-assign-user.png)
 5. In the **Users and groups** pane, select **B. Simon** in the **Users** list, and then choose **Select** at the bottom of the pane.
 6. If you're expecting a role value in the SAML assertion, then in the **Select Role** pane, select the appropriate role for the user from the list. At the bottom of the pane, choose **Select**.
 7. In the **Add Assignment** pane, select **Assign**.

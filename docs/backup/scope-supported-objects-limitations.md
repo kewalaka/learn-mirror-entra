@@ -92,7 +92,7 @@ Note
 
 Manager and sponsor changes aren't in scope.
 
-For reference, view the full set of user properties in the [Microsoft Graph user resource type](/en-us/graph/api/resources/user#properties).
+For reference, view the full set of user properties in the [Microsoft Graph user resource type](https://learn.microsoft.com/en-us/graph/api/resources/user#properties).
 
 ## Group
 
@@ -115,15 +115,15 @@ Note
 
 Group ownership changes aren't in scope. Dynamic groups can be restored or soft-deleted during recovery, but dynamic group rule changes aren't in scope.
 
-For reference, view the full set of group properties in the [Microsoft Graph group resource type](/en-us/graph/api/resources/group#properties).
+For reference, view the full set of group properties in the [Microsoft Graph group resource type](https://learn.microsoft.com/en-us/graph/api/resources/group#properties).
 
 ## Conditional access policy
 
-All properties of conditional access policies are in scope. View all conditional access policy properties in the [Microsoft Graph conditionalAccessPolicy resource type](/en-us/graph/api/resources/conditionalaccesspolicy#properties).
+All properties of conditional access policies are in scope. View all conditional access policy properties in the [Microsoft Graph conditionalAccessPolicy resource type](https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicy#properties).
 
 ## Named location policy
 
-All properties of named location policies are in scope. View all named location policy properties in the [Microsoft Graph namedLocation resource type](/en-us/graph/api/resources/namedlocation#properties).
+All properties of named location policies are in scope. View all named location policy properties in the [Microsoft Graph namedLocation resource type](https://learn.microsoft.com/en-us/graph/api/resources/namedlocation#properties).
 
 ## Authorization policy
 
@@ -140,7 +140,7 @@ Here's a mapping of guest user role IDs with guest user permission levels:
 | Guest User | Guest users have limited access to properties and memberships of directory objects | `10dae51f-b6af-4016-8d66-8c2a99b929b3` |
 | Restricted Guest User | Guest user access is restricted to properties and memberships of their own directory objects | `2af84b1e-32c8-42b7-82bc-daa82404023b` |
 
-For reference, view the full set of authorization policy properties in the [Microsoft Graph authorizationPolicy resource type](/en-us/graph/api/resources/authorizationpolicy#properties).
+For reference, view the full set of authorization policy properties in the [Microsoft Graph authorizationPolicy resource type](https://learn.microsoft.com/en-us/graph/api/resources/authorizationpolicy#properties).
 
 ## Authentication methods policy
 
@@ -155,11 +155,11 @@ Recovery supports these authentication method policies:
 - Temporary Access Pass
 - Certificate-based authentication
 
-For reference, view the full set of authentication methods policy properties in the [Microsoft Graph authenticationMethodConfiguration resource type](/en-us/graph/api/resources/authenticationmethodconfiguration).
+For reference, view the full set of authentication methods policy properties in the [Microsoft Graph authenticationMethodConfiguration resource type](https://learn.microsoft.com/en-us/graph/api/resources/authenticationmethodconfiguration).
 
 ## Authentication strength policy
 
-All properties of authentication strength policies are in scope for backup and recovery. View all authentication strength policy properties in the [Microsoft Graph authenticationStrengthPolicy resource type](/en-us/graph/api/resources/authenticationstrengthpolicy#properties).
+All properties of authentication strength policies are in scope for backup and recovery. View all authentication strength policy properties in the [Microsoft Graph authenticationStrengthPolicy resource type](https://learn.microsoft.com/en-us/graph/api/resources/authenticationstrengthpolicy#properties).
 
 ## Application
 
@@ -185,7 +185,7 @@ Recovery for **application** objects supports these properties:
 - `ServicePrincipalLockConfiguration`
 - `AppInformationalUrl`
 
-For reference, view the full set of application properties in the [Microsoft Graph application resource type](/en-us/graph/api/resources/application#properties).
+For reference, view the full set of application properties in the [Microsoft Graph application resource type](https://learn.microsoft.com/en-us/graph/api/resources/application#properties).
 
 ## Service principal
 
@@ -206,7 +206,7 @@ Recovery for **service principal** objects supports these properties:
 - `SamlSingleSignOnSettings`
 - `ServicePrincipalName`
 
-For reference, view the full set of service principal properties in the [Microsoft Graph servicePrincipal resource type](/en-us/graph/api/resources/serviceprincipal#properties).
+For reference, view the full set of service principal properties in the [Microsoft Graph servicePrincipal resource type](https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal#properties).
 
 Service principal recovery is the anchor for related permissions. When a service principal is recovered, Microsoft Entra Backup and Recovery also restores:
 
@@ -220,13 +220,13 @@ An OAuth2 permission grant represents the delegated permissions granted to an ap
 - User consent grants have `consentType` = `Principal` and `principalId` set to the user's ID.
 - Administrator consent grants on behalf of all users have `consentType` = `AllPrincipals` and `principalId` = `null`.
 
-View OAuth2 (delegated) permission grant properties in the [Microsoft Graph oauth2PermissionGrant resource type](/en-us/graph/api/resources/oauth2permissiongrant#properties).
+View OAuth2 (delegated) permission grant properties in the [Microsoft Graph oauth2PermissionGrant resource type](https://learn.microsoft.com/en-us/graph/api/resources/oauth2permissiongrant#properties).
 
 OAuth2 permission grants aren’t recovered independently. For difference report and recovery scoping, service principals, OAuth2 permission grants, and app role assignments are grouped under a single filter in the Microsoft Entra admin center.
 
 ### App role assignment
 
-An app role assignment records when a user, group, or service principal is assigned an app role for an app. All properties of app role assignment are in scope. View all app role assignment details and properties in the [Microsoft Graph appRoleAssignment resource type](/en-us/graph/api/resources/approleassignment).
+An app role assignment records when a user, group, or service principal is assigned an app role for an app. All properties of app role assignment are in scope. View all app role assignment details and properties in the [Microsoft Graph appRoleAssignment resource type](https://learn.microsoft.com/en-us/graph/api/resources/approleassignment).
 
 App role assignments aren’t recovered independently. For difference report and recovery scoping, service principals, OAuth2 permission grants, and app role assignments are grouped under a single filter in the Microsoft Entra admin center.
 
@@ -240,24 +240,24 @@ Recovery for the organization object supports these properties:
 
     - `availableMFAMethods`
 
-        ![Screenshot showing the availableMFAMethods property under StrongAuthenticationDetails.](media/scope-supported-objects-limitations/organization-available-mfa-methods.png#lightbox)
+        ![Screenshot showing the availableMFAMethods property under StrongAuthenticationDetails.](https://learn.microsoft.com/en-us/entra/backup/media/scope-supported-objects-limitations/organization-available-mfa-methods.png#lightbox)
     - `IsApplicationPasswordBlocked`
 
-        ![Screenshot showing the IsApplicationPasswordBlocked property under StrongAuthenticationDetails.](media/scope-supported-objects-limitations/organization-app-password-blocked.png#lightbox)
+        ![Screenshot showing the IsApplicationPasswordBlocked property under StrongAuthenticationDetails.](https://learn.microsoft.com/en-us/entra/backup/media/scope-supported-objects-limitations/organization-app-password-blocked.png#lightbox)
     - `IsRememberDevicesEnabled`
 
-        ![Screenshot showing the IsRememberDevicesEnabled property under StrongAuthenticationDetails.](media/scope-supported-objects-limitations/organization-remember-devices-enabled.png#lightbox)
+        ![Screenshot showing the IsRememberDevicesEnabled property under StrongAuthenticationDetails.](https://learn.microsoft.com/en-us/entra/backup/media/scope-supported-objects-limitations/organization-remember-devices-enabled.png#lightbox)
     - `rememberDevicesDurationInDays`
 
-        ![Screenshot showing the rememberDevicesDurationInDays property under StrongAuthenticationDetails.](media/scope-supported-objects-limitations/organization-remember-devices-duration.png#lightbox)
+        ![Screenshot showing the rememberDevicesDurationInDays property under StrongAuthenticationDetails.](https://learn.microsoft.com/en-us/entra/backup/media/scope-supported-objects-limitations/organization-remember-devices-duration.png#lightbox)
 - `StrongAuthenticationPolicy`
 
     - `enabled`
 
-        ![Screenshot showing the enabled property under StrongAuthenticationPolicy.](media/scope-supported-objects-limitations/organization-strong-authentication-policy-enabled.png#lightbox)
+        ![Screenshot showing the enabled property under StrongAuthenticationPolicy.](https://learn.microsoft.com/en-us/entra/backup/media/scope-supported-objects-limitations/organization-strong-authentication-policy-enabled.png#lightbox)
     - `ipAllowList`
 
-        ![Screenshot showing the ipAllowList property under StrongAuthenticationPolicy.](media/scope-supported-objects-limitations/organization-strong-authentication-policy-allowed-list.png#lightbox)
+        ![Screenshot showing the ipAllowList property under StrongAuthenticationPolicy.](https://learn.microsoft.com/en-us/entra/backup/media/scope-supported-objects-limitations/organization-strong-authentication-policy-allowed-list.png#lightbox)
 
 ## Limitations
 
@@ -277,7 +277,7 @@ After any required data loading completes, the operation moves into processing. 
 
 Microsoft Entra Backup and Recovery doesn't support the recovery or re-creation of hard-deleted objects. Only soft-deleted or modified objects can be restored.
 
-Soft-deleted users, Microsoft 365 Groups, cloud security groups, application registrations, and service principals can be restored for 30 days. For more information about how soft deletion relates to Backup and Recovery, see [Soft deletion in Microsoft Entra Backup and Recovery](soft-deletion). Backup and Recovery focuses on restoring supported properties and links from retained backups and doesn't replace soft-delete recovery.
+Soft-deleted users, Microsoft 365 Groups, cloud security groups, application registrations, and service principals can be restored for 30 days. For more information about how soft deletion relates to Backup and Recovery, see [Soft deletion in Microsoft Entra Backup and Recovery](soft-deletion.md). Backup and Recovery focuses on restoring supported properties and links from retained backups and doesn't replace soft-delete recovery.
 
 ### Objects managed in on-premises Active Directory Domain Services
 
@@ -287,7 +287,7 @@ If a user or group is converted to cloud-managed after the backup was taken, rec
 
 ### Broader recoverability
 
-Microsoft Entra Backup and Recovery should be used as part of a broader approach to recoverability that helps your organization be more resilient. To reduce the risk of malicious and accidental directory data loss, follow [recoverability best practices in Microsoft Entra ID](/en-us/entra/architecture/recover-from-deletions). These practices include:
+Microsoft Entra Backup and Recovery should be used as part of a broader approach to recoverability that helps your organization be more resilient. To reduce the risk of malicious and accidental directory data loss, follow [recoverability best practices in Microsoft Entra ID](../architecture/recover-from-deletions.md). These practices include:
 
 - Establishing preventative operational security measures
 - Regularly documenting the known good state by using Microsoft Graph APIs

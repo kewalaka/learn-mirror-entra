@@ -39,17 +39,17 @@ The Lifecycle Workflows history feature allows you to view details about the act
 
 To download the history report of a workflow by using the Microsoft Entra admin center, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **Workflows**.
 3. Select the workflow you want to download the history of.
 4. On the workflow overview screen, select **Workflow history** under the **Activity** bar on the left.
-5. The Workflow history screen shows the history of a workflow from the view of Users, runs, and Tasks. For more information on workflow history, see [Lifecycle Workflows history](lifecycle-workflow-history). ![Screenshot of the workflow history screen.](media/download-workflow-history/workflow-history-screen.png)
-6. On the workflow history page that you want to download a report of, the applied filters are included in your report. When these selected filters match what you want in your report, select **Download**. ![Screenshot of download location on workflow history screen.](media/download-workflow-history/workflow-history-screen-download.png)
+5. The Workflow history screen shows the history of a workflow from the view of Users, runs, and Tasks. For more information on workflow history, see [Lifecycle Workflows history](lifecycle-workflow-history.md). ![Screenshot of the workflow history screen.](https://learn.microsoft.com/en-us/entra/id-governance/media/download-workflow-history/workflow-history-screen.png)
+6. On the workflow history page that you want to download a report of, the applied filters are included in your report. When these selected filters match what you want in your report, select **Download**. ![Screenshot of download location on workflow history screen.](https://learn.microsoft.com/en-us/entra/id-governance/media/download-workflow-history/workflow-history-screen-download.png)
 7. On the download pane, you see the type of report you're downloading at the top, and it's also present in the default name of the CSV report.
 
-    ![Screenshot of the workflow history download pane.](media/download-workflow-history/history-download-pane.png)
+    ![Screenshot of the workflow history download pane.](https://learn.microsoft.com/en-us/entra/id-governance/media/download-workflow-history/history-download-pane.png)
 8. Select **Download**.
 
 Note
 
-You can download up to 100,000 records in a report. If you want to download more, use the [Lifecycle Workflow reporting API](/en-us/graph/api/resources/identitygovernance-lifecycleworkflows-reporting-overview).
+You can download up to 100,000 records in a report. If you want to download more, use the [Lifecycle Workflow reporting API](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-lifecycleworkflows-reporting-overview).

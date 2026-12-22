@@ -61,7 +61,7 @@ Many developers already have tenants through services or subscriptions that are 
 
 To check the tenant:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Tenant Creator](../identity/role-based-access-control/permissions-reference#tenant-creator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Tenant Creator](../identity/role-based-access-control/permissions-reference.md#tenant-creator).
 2. Check the upper-right corner. If you have a tenant, you'll automatically be signed in. You see the tenant name directly under your account name.
     - Hover over your account name to see your name, email address, directory or tenant ID (a GUID), and domain.
     - If your account is associated with multiple tenants, you can select your account name to open a menu where you can switch between tenants. Each tenant has its own tenant ID.
@@ -77,7 +77,7 @@ If you don't have a tenant associated with your account, you'll see a GUID under
 
 ### Create a new Microsoft Entra tenant
 
-If you don't already have a Microsoft Entra tenant or if you want to create a new one for development, see [Create a new tenant in Microsoft Entra ID](../fundamentals/create-new-tenant). If you want to create a tenant for app testing, see [build a test environment](test-setup-environment).
+If you don't already have a Microsoft Entra tenant or if you want to create a new one for development, see [Create a new tenant in Microsoft Entra ID](../fundamentals/create-new-tenant.md). If you want to create a tenant for app testing, see [build a test environment](test-setup-environment.md).
 
 You'll provide the following information to create your new tenant:
 
@@ -92,4 +92,4 @@ When naming your tenant, use alphanumeric characters. Special characters aren't 
 
 ## Social and local accounts
 
-To begin building external facing applications that sign in social and local accounts, create a tenant with external configurations. To begin, see [Create a tenant with external configuration](../external-id/customers/quickstart-tenant-setup).
+To begin building external facing applications that sign in social and local accounts, create a tenant with external configurations. To begin, see [Create a tenant with external configuration](../external-id/customers/quickstart-tenant-setup.md).

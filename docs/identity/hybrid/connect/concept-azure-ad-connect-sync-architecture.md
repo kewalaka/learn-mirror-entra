@@ -49,7 +49,7 @@ The sync engine encapsulates interaction with a connected data source within a m
 
 Connectors make API calls to exchange identity information (both read and write) with a connected data source. It is also possible to add a custom Connector using the extensible connectivity framework. The following illustration shows how a Connector connects a connected data source to the sync engine.
 
-![Diagram shows a connected data source and a sync engine associated by a line called Connector.](media/concept-azure-ad-connect-sync-architecture/arch1.png)
+![Diagram shows a connected data source and a sync engine associated by a line called Connector.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-architecture/arch1.png)
 
 Data can flow in either direction, but it can't flow in both directions simultaneously. A Connector can be configured to allow data to flow from the connected data source to sync engine or from sync engine to the connected data source. But, only one of those operations can occur at any one time for one object and attribute. The direction can be different for different objects and for different attributes.
 
@@ -76,7 +76,7 @@ The **metaverse** is a storage area that contains the aggregated identity inform
 
 The following illustration shows the connector space namespace and the metaverse namespace within the sync engine.
 
-![Diagram shows a connected data source and a sync engine, which is separated into connector space and metaverse namespaces, associated by a line called Connector.](media/concept-azure-ad-connect-sync-architecture/arch2.png)
+![Diagram shows a connected data source and a sync engine, which is separated into connector space and metaverse namespaces, associated by a line called Connector.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-architecture/arch2.png)
 
 ## Sync engine identity objects
 
@@ -114,13 +114,13 @@ A staging object can be an import object or an export object. The sync engine cr
 
 The following illustration shows an import object that represents an object in the connected data source.
 
-![Diagram shows an import object brought from the connected data source to the connector space namespace in the sync engine.](media/concept-azure-ad-connect-sync-architecture/arch3.png)
+![Diagram shows an import object brought from the connected data source to the connector space namespace in the sync engine.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-architecture/arch3.png)
 
 The sync engine creates an export object by using object information in the metaverse. Export objects are exported to the connected data source during the next communication session. From the perspective of the sync engine, export objects don't exist in the connected data source yet. Therefore, the anchor attribute for an export object is not available. After it receives the object from sync engine, the connected data source creates a unique value for the anchor attribute of the object.
 
 The following illustration shows how an export object is created by using identity information in the metaverse.
 
-![Diagram shows an export object brought from the metaverse to the connector space namespace, then to the connected data source.](media/concept-azure-ad-connect-sync-architecture/arch4.png)
+![Diagram shows an export object brought from the metaverse to the connector space namespace, then to the connected data source.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-architecture/arch4.png)
 
 The sync engine confirms the export of the object by reimporting the object from the connected data source. Export objects become import objects when sync engine receives them during the next import from that connected data source.
 
@@ -152,7 +152,7 @@ When a staging object becomes a joined object during synchronization, attributes
 
 A single connector space object can be linked to only one metaverse object. However, each metaverse object can be linked to multiple connector space objects in the same or in different connector spaces, as shown in the following illustration.
 
-![Diagram shows two connected data objects associated by connectors to a sync engine, which has joined objects and a disjoined object.](media/concept-azure-ad-connect-sync-architecture/arch5.png)
+![Diagram shows two connected data objects associated by connectors to a sync engine, which has joined objects and a disjoined object.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-architecture/arch5.png)
 
 Only rules that you specify can remove the persistent linked relationship between the staging object and a metaverse object.
 
@@ -178,7 +178,7 @@ During the export process, sync engine pushes out changes that are staged on sta
 
 The following illustration shows where each of the processes occurs as identity information flows from one connected data source to another.
 
-![Diagram shows the flow of identity information from connected data to connector space (import) to metaverse to connector space (synchronization) to connected data (export).](media/concept-azure-ad-connect-sync-architecture/arch6.png)
+![Diagram shows the flow of identity information from connected data to connector space (import) to metaverse to connector space (synchronization) to connected data (export).](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-architecture/arch6.png)
 
 ### Import process
 
@@ -197,7 +197,7 @@ When sync engine finds a staging object that matches by distinguished name but n
 - If the object located in the connector space has no anchor, then sync engine removes this object from the connector space and marks the metaverse object it's linked to as **retry provisioning on next synchronization run**. Then it creates the new import object.
 - If the object located in the connector space has an anchor, then sync engine assumes that this object is renamed or deleted in the connected directory. It assigns a temporary, new distinguished name for the connector space object so that it can stage the incoming object. The old object then becomes **transient**, waiting for the Connector to import the rename or deletion to resolve the situation.
 
-Transient objects aren't always a problem, and you might see them even in a healthy environment. With [Microsoft Entra Connect Sync V2 endpoint API](how-to-connect-sync-endpoint-api-v2), transient objects should autoresolve in subsequent delta synchronization cycles. A common example where you might find transient objects being generated occurs on Microsoft Entra Connect servers installed in staging mode. This happens when an admin permanently deletes an object directly in Microsoft Entra ID using PowerShell and later synchronizes the object again.
+Transient objects aren't always a problem, and you might see them even in a healthy environment. With [Microsoft Entra Connect Sync V2 endpoint API](how-to-connect-sync-endpoint-api-v2.md), transient objects should autoresolve in subsequent delta synchronization cycles. A common example where you might find transient objects being generated occurs on Microsoft Entra Connect servers installed in staging mode. This happens when an admin permanently deletes an object directly in Microsoft Entra ID using PowerShell and later synchronizes the object again.
 
 If sync engine locates a staging object that corresponds to the object specified in the Connector, it determines what kind of changes to apply. For example, sync engine might rename or delete the object in the connected data source, or it might only update the object’s attribute values.
 
@@ -278,6 +278,6 @@ For example, a process in the connected data source could change the object’s 
 
 The sync engine stores export and import status information about each staging object. If values of the attributes that are specified in the attribute inclusion list have changed since the last export, the storage of import and export status enables sync engine to react appropriately. Sync engine uses the import process to confirm attribute values that have been exported to the connected data source. A comparison between the imported and exported information, as shown in the following illustration, enables sync engine to determine whether the export was successful or if it needs to be repeated.
 
-![Diagram shows the synchronization of an object between connector space and connected data over the connector.](media/concept-azure-ad-connect-sync-architecture/arch7.png)
+![Diagram shows the synchronization of an object between connector space and connected data over the connector.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-architecture/arch7.png)
 
 For example, if sync engine exports attribute C, which has a value of 5, to a connected data source, it stores C=5 in its export status memory. Each additional export on this object results in an attempt to export C=5 to the connected data source again because sync engine assumes that this value hasn't been persistently applied to the object (that is, unless a different value was imported recently from the connected data source). The export memory is cleared when C=5 is received during an import operation on the object.

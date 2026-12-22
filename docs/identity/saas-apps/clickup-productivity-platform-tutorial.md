@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - ClickUp Productivity Platform single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of ClickUp Productivity Platform into Microsoft Entra ID, you need to add ClickUp Productivity Platform from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **ClickUp Productivity Platform** in the search box.
 4. Select **ClickUp Productivity Platform** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for ClickUp Productivity Platform
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with ClickUp Productivity Platform, pe
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **ClickUp Productivity Platform** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Sign on URL** text box, type the URL: `https://app.clickup.com/login/sso`
@@ -104,45 +104,45 @@ Follow these steps to enable Microsoft Entra SSO.
     The Identifier value isn't real. Update this value with the actual Identifier, which is explained later in this article.
 6. On the **Set up Single Sign-On with SAML** page, In the **SAML Signing Certificate** section, select copy button to copy **App Federation Metadata Url** and save it on your computer.
 
-    ![The Certificate download link](common/copy-metadataurl.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure ClickUp Productivity Platform SSO
 
 1. In a different web browser window, sign-on to your ClickUp Productivity Platform tenant as an administrator.
 2. Select the **User profile**, and then select **Settings**.
 
-    ![Screenshot shows the ClickUp Productivity tenant with the Settings icon selected.](media/clickup-productivity-platform-tutorial/configure-0.png)
+    ![Screenshot shows the ClickUp Productivity tenant with the Settings icon selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clickup-productivity-platform-tutorial/configure-0.png)
 
-    ![Screenshot shows Settings.](media/clickup-productivity-platform-tutorial/configure-1.png)
+    ![Screenshot shows Settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clickup-productivity-platform-tutorial/configure-1.png)
 3. Select **Microsoft**, under Single Sign-On (SSO) Provider.
 
-    ![Screenshot shows the Authentication pane with Microsoft selected.](media/clickup-productivity-platform-tutorial/configure-2.png)
+    ![Screenshot shows the Authentication pane with Microsoft selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clickup-productivity-platform-tutorial/configure-2.png)
 4. On the **Configure Microsoft Single Sign On** page, perform the following steps:
 
-    ![Screenshot shows the Configure Microsoft Single Sign On page where you can copy the Entity I D and save the Azure Federation Metadata U R L.](media/clickup-productivity-platform-tutorial/configure-3.png)
+    ![Screenshot shows the Configure Microsoft Single Sign On page where you can copy the Entity I D and save the Azure Federation Metadata U R L.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clickup-productivity-platform-tutorial/configure-3.png)
 
     a. Select **Copy** to copy the Entity ID value and paste it into the **Identifier (Entity ID)** textbox in the **Basic SAML Configuration** section.
 
     b. In the **Azure Federation Metadata URL** textbox, paste the App Federation Metadata URL value, which you have copied and then select **Save**.
 5. To complete the setup, select **Authenticate With Microsoft to complete setup** and authenticate with microsoft account.
 
-    ![Screenshot shows the Authenticate with Microsoft to complete setup button.](media/clickup-productivity-platform-tutorial/configure-4.png)
+    ![Screenshot shows the Authenticate with Microsoft to complete setup button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clickup-productivity-platform-tutorial/configure-4.png)
 
 ### Create ClickUp Productivity Platform test user
 
 1. In a different web browser window, sign-on to your ClickUp Productivity Platform tenant as an administrator.
 2. Select the **User profile**, and then select **People**.
 
-    ![Screenshot shows the ClickUp Productivity tenant.](media/clickup-productivity-platform-tutorial/configure-0.png)
+    ![Screenshot shows the ClickUp Productivity tenant.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clickup-productivity-platform-tutorial/configure-0.png)
 
-    ![Screenshot shows the People link selected.](media/clickup-productivity-platform-tutorial/user-1.png)
+    ![Screenshot shows the People link selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clickup-productivity-platform-tutorial/user-1.png)
 3. Enter the email address of the user in the textbox and select **Invite**.
 
-    ![Screenshot shows Team Users Settings where you can invite people by email.](media/clickup-productivity-platform-tutorial/user-2.png)
+    ![Screenshot shows Team Users Settings where you can invite people by email.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clickup-productivity-platform-tutorial/user-2.png)
 
     Note
 

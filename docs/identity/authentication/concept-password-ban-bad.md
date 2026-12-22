@@ -39,7 +39,7 @@ As a general rule, security guidance recommends that you don't use the same pass
 
 With Microsoft Entra Password Protection, default global banned password lists are automatically applied to all users in a Microsoft Entra tenant. To support your own business and security needs, you can define entries in a custom banned password list. When users change or reset their passwords, these banned password lists are checked to enforce the use of strong passwords.
 
-You should use other features like [Microsoft Entra multifactor authentication](concept-mfa-howitworks), not just rely on strong passwords enforced by Microsoft Entra Password Protection. For more information on using multiple layers of security for your sign-in events, see [Your Pa$$word doesn't matter](https://techcommunity.microsoft.com/t5/Azure-Active-Directory-Identity/Your-Pa-word-doesn-t-matter/ba-p/731984).
+You should use other features like [Microsoft Entra multifactor authentication](concept-mfa-howitworks.md), not just rely on strong passwords enforced by Microsoft Entra Password Protection. For more information on using multiple layers of security for your sign-in events, see [Your Pa$$word doesn't matter](https://techcommunity.microsoft.com/t5/Azure-Active-Directory-Identity/Your-Pa-word-doesn-t-matter/ba-p/731984).
 
 Important
 
@@ -77,7 +77,7 @@ The custom banned password list is limited to a maximum of 1,000 terms. It isn't
 
 To fully apply the benefits of the custom banned password list, first understand how are passwords evaluated before you add terms to the custom banned list. This approach lets you efficiently detect and block large numbers of weak passwords and their variants.
 
-![Modify the custom banned password list under Authentication Methods](media/tutorial-configure-custom-password-protection/enable-configure-custom-banned-passwords-cropped.png)
+![Modify the custom banned password list under Authentication Methods](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-configure-custom-password-protection/enable-configure-custom-banned-passwords-cropped.png)
 
 Let's consider a customer named *Contoso*. The company is based in London and makes a product named *Widget*. For this example customer, it would be wasteful and less secure to try to block specific variations of these terms:
 
@@ -117,7 +117,7 @@ Although the global banned list is small in comparison to some third-party bulk 
 
 Many organizations have a hybrid identity model that includes on-premises Active Directory Domain Services (AD DS) environments. To extend the security benefits of Microsoft Entra Password Protection into your AD DS environment, you can install components on your on-premises servers. These agents require password change events in the on-premises AD DS environment to comply with the same password policy as in Microsoft Entra ID.
 
-For more information, see [Enforce Microsoft Entra Password Protection for AD DS](concept-password-ban-bad-on-premises).
+For more information, see [Enforce Microsoft Entra Password Protection for AD DS](concept-password-ban-bad-on-premises.md).
 
 ## How are passwords evaluated
 

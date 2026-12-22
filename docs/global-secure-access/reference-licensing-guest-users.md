@@ -38,7 +38,7 @@ This article outlines the pricing structure for Microsoft Entra Private Access l
 
 ## Monthly active users (MAU) billing model
 
-Global Secure Access uses Monthly Active User (MAU) licensing for guest users. This model is different from licensing for employees. For complete details on licensing for employees, see [Global Secure Access licensing overview](overview-what-is-global-secure-access#licensing-overview).
+Global Secure Access uses Monthly Active User (MAU) licensing for guest users. This model is different from licensing for employees. For complete details on licensing for employees, see [Global Secure Access licensing overview](overview-what-is-global-secure-access.md#licensing-overview).
 
 Under the guest billing model, guests are identified by a `userType` of `Guest` regardless of where the user authenticates. A `userType` of `Guest` is the default `userType` for all B2B invitation methods and can also be set by an identity administrator. Monthly active usage for Global Secure Access is measured when a guest user initiates at least one sign-in during a given month to Microsoft Entra Private Access tunnels using the Global Secure Access client solution. For pricing details, see the [Microsoft Entra External ID pricing page](https://www.microsoft.com/en-us/security/pricing/microsoft-entra-external-id/).
 
@@ -61,7 +61,7 @@ These sign-in log filters are provided as guidance for identifying billable gues
 
 Global Secure Access external user access licensing is supported through Microsoft Entra External ID subscription linking. The administrator must link the subscription in the resource tenant so guest users can access private resources and usage is billed correctly.
 
-To link the subscription in the resource tenant, follow the steps in [Link a workforce tenant to a subscription](../external-id/external-identities-pricing#link-your-azure-ad-tenant-to-a-subscription).
+To link the subscription in the resource tenant, follow the steps in [Link a workforce tenant to a subscription](../external-id/external-identities-pricing.md#link-your-azure-ad-tenant-to-a-subscription).
 
 If you need help with billing or subscription linking, contact your Microsoft account team for details.
 

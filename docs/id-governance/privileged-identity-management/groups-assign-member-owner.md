@@ -47,7 +47,7 @@ When a membership or ownership is assigned, the assignment:
 
 Note
 
-Every user who is eligible for membership in or ownership of a PIM for Groups must have a Microsoft Entra ID P2 or Microsoft Entra ID Governance license. For more information, see [License requirements to use Privileged Identity Management](../licensing-fundamentals).
+Every user who is eligible for membership in or ownership of a PIM for Groups must have a Microsoft Entra ID P2 or Microsoft Entra ID Governance license. For more information, see [License requirements to use Privileged Identity Management](../licensing-fundamentals.md).
 
 ## Permissions
 
@@ -76,17 +76,17 @@ Administrators and group owners can manage groups through the Groups experience 
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Groups**.
 3. Here you can view groups that are already enabled for PIM for Groups.
 
-    [![Screenshot of where to view groups that are already enabled for PIM for Groups.](media/pim-for-groups/pim-group-1.png)](media/pim-for-groups/pim-group-1.png#lightbox)
+    [![Screenshot of where to view groups that are already enabled for PIM for Groups.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-1.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-1.png#lightbox)
 4. Select the group you need to manage.
 5. Select **Assignments**.
 6. Use **Eligible assignments** and **Active assignments** blades to review existing membership or ownership assignments for selected group.
 
-    [![Screenshot of where to review existing membership or ownership assignments for selected group.](media/pim-for-groups/pim-group-3.png)](media/pim-for-groups/pim-group-3.png#lightbox)
+    [![Screenshot of where to review existing membership or ownership assignments for selected group.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-3.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-3.png#lightbox)
 7. Select **Add assignments**.
 8. Under **Select role**, choose between **Member** and **Owner** to assign membership or ownership.
 9. Select the members or owners you want to make eligible for the group.
 
-    [![Screenshot of where to select the members or owners you want to make eligible for the group.](media/pim-for-groups/pim-group-4.png)](media/pim-for-groups/pim-group-4.png#lightbox)
+    [![Screenshot of where to select the members or owners you want to make eligible for the group.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-4.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-4.png#lightbox)
 10. Select **Next**.
 11. In the **Assignment type** list, select **Eligible** or **Active**. Privileged Identity Management provides two distinct assignment types:
 
@@ -97,16 +97,16 @@ Administrators and group owners can manage groups through the Groups experience 
     For groups used for elevating into Microsoft Entra roles, Microsoft recommends that you require an approval process for eligible member assignments. Assignments that can be activated without approval can leave you vulnerable to a security risk from another administrator with permission to reset an eligible user's passwords.
 
     - Active assignments don't require the member to perform any activations to use the role. Members or owners assigned as active have the privileges assigned to the role always.
-12. If the assignment should be permanent (permanently eligible or permanently assigned), select the **Permanently** check box. Depending on the group's settings, the check box might not appear or might not be editable. For more information, check out the [Configure PIM for Groups settings in Privileged Identity Management](groups-role-settings#assignment-duration) article.
+12. If the assignment should be permanent (permanently eligible or permanently assigned), select the **Permanently** check box. Depending on the group's settings, the check box might not appear or might not be editable. For more information, check out the [Configure PIM for Groups settings in Privileged Identity Management](groups-role-settings.md#assignment-duration) article.
 
-    [![Screenshot of where to configure the setting for add assignments.](media/pim-for-groups/pim-group-5.png)](media/pim-for-groups/pim-group-5.png#lightbox)
+    [![Screenshot of where to configure the setting for add assignments.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-5.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-5.png#lightbox)
 13. Select **Assign**.
 
 ## Convert active membership or ownership assignments to eligible assignments (preview)
 
 Use the enhanced **Assignments** experience to change selected active group membership or ownership assignments to eligible assignments. This experience is in preview and is rolling out.
 
-The required permissions and [PIM for Groups licensing requirements](../licensing-fundamentals#privileged-identity-management) still apply.
+The required permissions and [PIM for Groups licensing requirements](../licensing-fundamentals.md#privileged-identity-management) still apply.
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with the required permissions.
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Groups**.
@@ -116,7 +116,7 @@ The required permissions and [PIM for Groups licensing requirements](../licensin
 6. Change the assignment type to **Eligible**, and save your changes.
 7. Review **Eligible assignments** to confirm that the selected membership or ownership assignments are eligible.
 
-Users must [activate their eligible group membership or ownership](groups-activate-roles) when they need to use it.
+Users must [activate their eligible group membership or ownership](groups-activate-roles.md) when they need to use it.
 
 ## Update or remove an existing role assignment
 
@@ -130,10 +130,10 @@ Administrators and group owners can manage groups through the Groups experience 
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Groups**.
 3. Here you can view groups that are already enabled for PIM for Groups.
 
-    [![Screenshot of where to view groups that are already enabled for PIM for Groups.](media/pim-for-groups/pim-group-1.png)](media/pim-for-groups/pim-group-1.png#lightbox)
+    [![Screenshot of where to view groups that are already enabled for PIM for Groups.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-1.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-1.png#lightbox)
 4. Select the group you need to manage.
 5. Select **Assignments**.
 6. Use **Eligible assignments** and **Active assignments** blades to review existing membership or ownership assignments for selected group.
 
-    [![Screenshot of where to review existing membership or ownership assignments for selected group.](media/pim-for-groups/pim-group-3.png)](media/pim-for-groups/pim-group-3.png#lightbox)
+    [![Screenshot of where to review existing membership or ownership assignments for selected group.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-3.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-3.png#lightbox)
 7. Select **Update** or **Remove** to update or remove the membership or ownership assignment.

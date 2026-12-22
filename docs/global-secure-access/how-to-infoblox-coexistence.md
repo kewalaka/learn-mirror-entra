@@ -53,14 +53,14 @@ Before you begin:
 
 Configure Microsoft Entra Private Access so Global Secure Access can handle private application traffic.
 
-1. Enable the [Microsoft Entra Private Access traffic forwarding profile](how-to-manage-private-access-profile).
-2. Install a [Private Network Connector](how-to-configure-connectors) for Microsoft Entra Private Access.
+1. Enable the [Microsoft Entra Private Access traffic forwarding profile](how-to-manage-private-access-profile.md).
+2. Install a [Private Network Connector](how-to-configure-connectors.md) for Microsoft Entra Private Access.
 
     Note
 
     Private Network Connectors are required for Microsoft Entra Private Access applications.
-3. Configure Global Secure Access Enterprise Applications and Quick Access for your private resources, and set up Private DNS and DNS suffixes. For more information, see [How to configure Quick Access](how-to-configure-quick-access).
-4. Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client) or [Global Secure Access client for macOS](how-to-install-macos-client).
+3. Configure Global Secure Access Enterprise Applications and Quick Access for your private resources, and set up Private DNS and DNS suffixes. For more information, see [How to configure Quick Access](how-to-configure-quick-access.md).
+4. Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client.md) or [Global Secure Access client for macOS](how-to-install-macos-client.md).
 
 ## Create Infoblox Threat Defense Internal Domains
 
@@ -113,7 +113,7 @@ Verify the client configuration and test traffic to confirm that Global Secure A
 
     Note
 
-    For information about troubleshooting health check failures, see [Troubleshoot the Global Secure Access client: Health check](troubleshoot-global-secure-access-client-diagnostics-health-check).
+    For information about troubleshooting health check failures, see [Troubleshoot the Global Secure Access client: Health check](troubleshoot-global-secure-access-client-diagnostics-health-check.md).
 4. In the system tray, right-click **Global Secure Access Client**, select **Advanced Diagnostics**, select the **Traffic** tab, and select **Start collecting**.
 5. In a browser, access `bing.com`, `salesforce.com`, and `Instagram.com`.
 6. In **Advanced Diagnostics**, select the **Traffic** tab and verify that the Global Secure Access client isn't capturing traffic from these websites.

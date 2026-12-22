@@ -47,7 +47,7 @@ To get started, you need the following items:
 
 - A Microsoft Entra subscription. If you don't have a subscription, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - NS1 SSO for Azure single sign-on (SSO) enabled subscription.
-- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference).
+- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference.md).
 
 ## Scenario description
 
@@ -63,12 +63,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of NS1 SSO for Azure into Microsoft Entra ID, you need to add NS1 SSO for Azure from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **NS1 SSO for Azure** in the search box.
 4. Select **NS1 SSO for Azure** from the results panel, and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for NS1 SSO for Azure
 
@@ -90,12 +90,12 @@ Here are the general steps to configure and test Microsoft Entra SSO with NS1 SS
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **NS1 SSO for Azure** application integration page, find the **Manage** section. Select **single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot of set up single sign-on with SAML page, with pencil icon highlighted.](common/edit-urls.png)
+    ![Screenshot of set up single sign-on with SAML page, with pencil icon highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** text box, type the following URL: `https://api.nsone.net/saml/metadata`
@@ -110,16 +110,16 @@ Follow these steps to enable Microsoft Entra SSO.
     The Reply URL value isn't real. Update Reply URL value with the actual Reply URL. Contact the [NS1 SSO for Azure Client support team](mailto:techops@nsone.net) to get the value. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. The NS1 SSO for Azure application expects the SAML assertions in a specific format. Configure the following claims for this application. You can manage the values of these attributes from the **User Attributes & Claims** section on the application integration page. On the **Set up Single Sign-On with SAML** page, select the pencil icon to open the **User Attributes** dialog box.
 
-    ![Screenshot of User Attributes &amp; Claims section, with pencil icon highlighted.](media/ns1-sso-for-azure-tutorial/attribute-edit-option.png)
+    ![Screenshot of User Attributes &amp; Claims section, with pencil icon highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/ns1-sso-for-azure-tutorial/attribute-edit-option.png)
 8. Select the attribute name to edit the claim.
 
-    ![Screenshot of User Attributes &amp; Claims section, with attribute name highlighted.](media/ns1-sso-for-azure-tutorial/attribute-claim-edit.png)
+    ![Screenshot of User Attributes &amp; Claims section, with attribute name highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/ns1-sso-for-azure-tutorial/attribute-claim-edit.png)
 9. Select **Transformation**.
 
-    ![Screenshot of Manage claim section, with Transformation highlighted.](media/ns1-sso-for-azure-tutorial/prefix-edit.png)
+    ![Screenshot of Manage claim section, with Transformation highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/ns1-sso-for-azure-tutorial/prefix-edit.png)
 10. In the **Manage transformation** section, perform the following steps:
 
-    ![Screenshot of Manage transformation section, with various fields highlighted.](media/ns1-sso-for-azure-tutorial/prefix-added.png)
+    ![Screenshot of Manage transformation section, with various fields highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/ns1-sso-for-azure-tutorial/prefix-added.png)
 
     1. Select **ExactMailPrefix()** as **Transformation**.
     2. Select **user.userprincipalname** as **Parameter 1**.
@@ -127,11 +127,11 @@ Follow these steps to enable Microsoft Entra SSO.
     4. Select **Save**.
 11. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, select the copy button. This copies the **App Federation Metadata Url** and saves it on your computer.
 
-    ![Screenshot of the SAML Signing Certificate, with the copy button highlighted.](common/copy-metadataurl.png)
+    ![Screenshot of the SAML Signing Certificate, with the copy button highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure NS1 SSO for Azure SSO
 
@@ -154,4 +154,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, and you should be automatically signed in to the NS1 SSO for Azure for which you set up the SSO.
 
-You can also use Microsoft My Apps to test the application in any mode. When you select the NS1 SSO for Azure tile in the My Apps, if configured in SP mode you would be redirected to the application sign-on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the NS1 SSO for Azure for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+You can also use Microsoft My Apps to test the application in any mode. When you select the NS1 SSO for Azure tile in the My Apps, if configured in SP mode you would be redirected to the application sign-on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the NS1 SSO for Azure for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

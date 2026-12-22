@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - SpaceIQ single sign-on enabled subscription.
 
@@ -58,7 +58,7 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra single sign-on in a test environment.
 
 - SpaceIQ supports **IDP** initiated SSO.
-- SpaceIQ supports [Automated user provisioning](spaceiq-provisioning-tutorial).
+- SpaceIQ supports [Automated user provisioning](spaceiq-provisioning-tutorial.md).
 
 Note
 
@@ -68,12 +68,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of SpaceIQ into Microsoft Entra ID, you need to add SpaceIQ from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **SpaceIQ** in the search box.
 4. Select **SpaceIQ** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for SpaceIQ
 
@@ -92,12 +92,12 @@ To configure and test Microsoft Entra SSO with SpaceIQ, perform the following st
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **SpaceIQ** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Set up Single Sign-On with SAML** page, perform the following steps:
 
     a. In the **Identifier** text box, type the URL: `https://api.spaceiq.com`
@@ -109,27 +109,27 @@ Follow these steps to enable Microsoft Entra SSO.
     Update these values with the actual Reply URL and identifier which is explained later in the article.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up SpaceIQ** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure SpaceIQ SSO
 
 1. Open a new browser window, and then sign in to your SpaceIQ environment as an administrator.
 2. Once you're logged in, select the puzzle sign at the top right, then select **Integrations**
 
-    ![Account settings](media/spaceiq-tutorial/setting.png)
+    ![Account settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/spaceiq-tutorial/setting.png)
 3. Under **All PROVISIONING & SSO**, select the **Azure** tile to add an instance of Azure as IDP.
 
-    ![SAML icon](media/spaceiq-tutorial/azure.png)
+    ![SAML icon](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/spaceiq-tutorial/azure.png)
 4. In the **SSO** dialog box, perform the following steps:
 
-    ![SAML Authentication Settings](media/spaceiq-tutorial/configuration.png)
+    ![SAML Authentication Settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/spaceiq-tutorial/configuration.png)
 
     a. In the **SAML Issuer URL** box, paste the **Microsoft Entra Identifier** value copied from the Microsoft Entra application configuration window.
 
@@ -145,7 +145,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
 In this section, you create a user called Britta Simon in SpaceIQ. Work [SpaceIQ support team](mailto:eng@spaceiq.com) to add the users in the SpaceIQ platform. Users must be created and activated before you use single sign-on.
 
-SpaceIQ also supports automatic user provisioning, you can find more details [here](spaceiq-provisioning-tutorial) on how to configure automatic user provisioning.
+SpaceIQ also supports automatic user provisioning, you can find more details [here](spaceiq-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 

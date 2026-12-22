@@ -43,7 +43,7 @@ You can automatically install all the prerequisites for the AADCloudSyncTools mo
 Here are some details about what you need:
 
 - The AADCloudSyncTools module uses Microsoft Authentication Library (MSAL) authentication, so it requires installation of the MSAL.PS module. To verify the installation, in a PowerShell window, run `Get-module MSAL.PS -ListAvailable`. If the module is installed correctly, you'll get a response. If necessary, you can use `Install-AADCloudSyncToolsPrerequisites` to install the latest version of MSAL.PS.
-- Although the [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview) module is not required for any functionality of the AADCloudSyncTools module, it is useful. So it's automatically installed when you use `Install-AADCloudSyncToolsPrerequisites`.
+- Although the [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview) module is not required for any functionality of the AADCloudSyncTools module, it is useful. So it's automatically installed when you use `Install-AADCloudSyncToolsPrerequisites`.
 - Installing modules from the PowerShell Gallery requires Transport Layer Security (TLS) 1.2 enforcement. The cmdlet `Install-AADCloudSyncToolsPrerequisites` sets TLS 1.2 enforcement before installing all the prerequisites. To ensure that you can manually install modules, set the following in the PowerShell session before using the cmdlet:
 
     ```
@@ -65,7 +65,7 @@ Here are some details about what you need:
 
     All prerequisites should now be installed.
 
-    ![Screenshot of the notification in the PowerShell window that says the prerequisites were installed successfully.](media/reference-powershell/install-1.png)
+    ![Screenshot of the notification in the PowerShell window that says the prerequisites were installed successfully.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/reference-powershell/install-1.png)
 8. Every time you want to use the AADCloudSyncTools module in a new PowerShell session, run the following command:
 
     ```
@@ -76,7 +76,7 @@ Here are some details about what you need:
 
 Note
 
-Before using AADCloudSyncTools module make sure the Microsoft Entra Connect cloud provisioning agent is running and the configuration wizard has finished successfully. To troubleshoot wizard issues, you can find trace logs in the folder *C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace*, see [Cloud sync troubleshooting](how-to-troubleshoot) for more information.
+Before using AADCloudSyncTools module make sure the Microsoft Entra Connect cloud provisioning agent is running and the configuration wizard has finished successfully. To troubleshoot wizard issues, you can find trace logs in the folder *C:\ProgramData\Microsoft\Azure AD Connect Provisioning Agent\Trace*, see [Cloud sync troubleshooting](how-to-troubleshoot.md) for more information.
 
 ### Connect-AADCloudSyncTools
 

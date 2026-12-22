@@ -56,7 +56,7 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 ## Add ICIMS from the gallery
 
-To configure the integration of ICIMS into Microsoft Entra ID, you need to use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides) Configure and test Microsoft Entra SSO with ICIMS using a test user called **B.Simon**. For SSO to work, you need to establish a link relationship between a Microsoft Entra user and the related user in ICIMS.
+To configure the integration of ICIMS into Microsoft Entra ID, you need to use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides) Configure and test Microsoft Entra SSO with ICIMS using a test user called **B.Simon**. For SSO to work, you need to establish a link relationship between a Microsoft Entra user and the related user in ICIMS.
 
 To configure and test Microsoft Entra SSO with ICIMS, perform the following steps:
 
@@ -74,7 +74,7 @@ To configure and test Microsoft Entra SSO with ICIMS, perform the following step
 
 Follow these steps to create a Microsoft Entra Application Registration for your iCIMS application.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. If you have access to multiple tenants, use the Settings icon in the top menu to switch to the tenant in which you want to register the application from the Directories + subscriptions menu.
 3. Browse to **Entra ID** &gt; **App registrations** and select **New registration**.
 4. Enter a display Name for your application. Users of your application might see the display name when they use the app, for example during sign-in. You can change the display name at any time and multiple app registrations can share the same name.
@@ -130,7 +130,7 @@ In this section, you add a permission to your application to sign in users and r
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -144,7 +144,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to ICIMS.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **ICIMS**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment**dialog.

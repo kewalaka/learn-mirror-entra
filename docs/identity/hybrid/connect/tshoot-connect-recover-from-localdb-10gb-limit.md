@@ -65,7 +65,7 @@ First, determine whether the Synchronization Service is still running or not:
 
 ### Shrink the database
 
-Use the Shrink operation to free up enough DB space to start the Synchronization Service. It frees up DB space by removing whitespaces in the database. This step is best-effort as it is not guaranteed that you can always recover space. To learn more about Shrink operation, read this article [Shrink a database](/en-us/sql/relational-databases/databases/shrink-a-database).
+Use the Shrink operation to free up enough DB space to start the Synchronization Service. It frees up DB space by removing whitespaces in the database. This step is best-effort as it is not guaranteed that you can always recover space. To learn more about Shrink operation, read this article [Shrink a database](https://learn.microsoft.com/en-us/sql/relational-databases/databases/shrink-a-database).
 
 Important
 
@@ -106,5 +106,5 @@ This step is to reduce the likelihood of running into the 10-GB limit issue afte
 
 In general, the issue is indicative that 10-GB database size is no longer sufficient for Microsoft Entra Connect to synchronize your on-premises Active Directory to Microsoft Entra ID. It is recommended that you switch to using the full version of SQL server. You cannot directly replace the LocalDB of an existing Microsoft Entra Connect deployment with the database of the full version of SQL. Instead, you must deploy a new Microsoft Entra Connect server with the full version of SQL. It is recommended that you do a swing migration where the new Microsoft Entra Connect server (with SQL DB) is deployed as a staging server, next to the existing Microsoft Entra Connect server (with LocalDB).
 
-- For instruction on how to configure remote SQL with Microsoft Entra Connect, refer to article [Custom installation of Microsoft Entra Connect](how-to-connect-install-custom).
-- For instructions on swing migration for Microsoft Entra Connect upgrade, refer to article [Microsoft Entra Connect: Upgrade from a previous version to the latest](how-to-upgrade-previous-version#swing-migration).
+- For instruction on how to configure remote SQL with Microsoft Entra Connect, refer to article [Custom installation of Microsoft Entra Connect](how-to-connect-install-custom.md).
+- For instructions on swing migration for Microsoft Entra Connect upgrade, refer to article [Microsoft Entra Connect: Upgrade from a previous version to the latest](how-to-upgrade-previous-version.md#swing-migration).

@@ -64,7 +64,7 @@ Identifier formats can vary by target application. For application provisioning,
 
 In the GET response, `sourceAnchor` contains the stored source identifier and `targetAnchor` contains the stored target identifier. Verify both values before deleting a connection.
 
-The service principal object ID and job ID identify the provisioning job, not the source or target object. To find them, see [Find the required identifiers](manage-object-connections#find-the-required-identifiers).
+The service principal object ID and job ID identify the provisioning job, not the source or target object. To find them, see [Find the required identifiers](manage-object-connections.md#find-the-required-identifiers).
 
 ## Preserve the identifier format
 

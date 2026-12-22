@@ -63,7 +63,7 @@ Don't assume revocation immediately ends access to every resource. Investigate t
 
 ## Check both the application and service principal
 
-Use Microsoft Graph to read `tokenRevocations` for both object types in the affected tenant. Your tenant might contain only the application object, only the service principal object, or both for the same application ID. A revocation can be recorded on either object. For background, see [Application and service principal objects](../identity-platform/app-objects-and-service-principals).
+Use Microsoft Graph to read `tokenRevocations` for both object types in the affected tenant. Your tenant might contain only the application object, only the service principal object, or both for the same application ID. A revocation can be recorded on either object. For background, see [Application and service principal objects](../identity-platform/app-objects-and-service-principals.md).
 
 Use an account authorized to read the affected objects. The following requests use the Microsoft Graph `/beta` endpoint.
 
@@ -82,7 +82,7 @@ Use an account authorized to read the affected objects. The following requests u
 
 Tip
 
-You can run these requests in [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer). Sign in to the affected tenant with an authorized account; the unsigned-in sample tenant doesn't show your configuration. Select **GET** and **beta**, paste a request URL with `{appId}` replaced, and select **Run query**. The signed-in account needs appropriate access, and Graph Explorer needs consent for the required Microsoft Graph permissions. For help, see [Use Graph Explorer](/en-us/graph/graph-explorer/graph-explorer-overview).
+You can run these requests in [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer). Sign in to the affected tenant with an authorized account; the unsigned-in sample tenant doesn't show your configuration. Select **GET** and **beta**, paste a request URL with `{appId}` replaced, and select **Run query**. The signed-in account needs appropriate access, and Graph Explorer needs consent for the required Microsoft Graph permissions. For help, see [Use Graph Explorer](https://learn.microsoft.com/en-us/graph/graph-explorer/graph-explorer-overview).
 
 ### Interpret the response
 
@@ -144,18 +144,18 @@ The example response in the previous section contains this value. You can also u
 
 Look for the update that recorded the revocation on the affected object:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) in the affected tenant as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) in the affected tenant as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Audit logs**.
 3. Set the date range to include the revocation. Look for an **Update application** or **Update service principal** activity for the affected object.
 4. Open the event and review its target, changed properties, and initiator. A corresponding revocation update initiated by **Azure Active Directory Protection Services** means that Microsoft revoked the credential.
 
-Check that the event relates to the affected object and revocation, rather than an unrelated update. If you can't find the event, check the time range and your tenant's [audit log retention](../identity/monitoring-health/reference-reports-data-retention). Missing audit history alone doesn't establish who revoked the credential.
+Check that the event relates to the affected object and revocation, rather than an unrelated update. If you can't find the event, check the time range and your tenant's [audit log retention](../identity/monitoring-health/reference-reports-data-retention.md). Missing audit history alone doesn't establish who revoked the credential.
 
 ## Restore application access
 
 Investigate the credential and any unauthorized changes with your security team before restoring access. If Microsoft revoked it, treat the revocation as an indication that the credential was compromised.
 
-The recommended recovery is to replace the compromised credential and update the workload to use the replacement. Leave the compromised credential revoked, and remove credentials or access that a threat actor added. For application credential setup, see [Add and manage application credentials](../identity-platform/how-to-add-credentials).
+The recommended recovery is to replace the compromised credential and update the workload to use the replacement. Leave the compromised credential revoked, and remove credentials or access that a threat actor added. For application credential setup, see [Add and manage application credentials](../identity-platform/how-to-add-credentials.md).
 
 ### Remove a revocation
 

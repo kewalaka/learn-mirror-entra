@@ -39,7 +39,7 @@ The objective of this article is to demonstrate the steps to be performed in Rob
 
 Note
 
-This article describes a connector built on top of the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+This article describes a connector built on top of the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 ## Prerequisites
 
@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 - [A Robin tenant](https://robinpowered.com/pricing/).
 - A user account in Robin with Admin permissions.
 
@@ -59,7 +59,7 @@ Microsoft Entra ID uses a concept called *assignments* to determine which users 
 
 Before configuring and enabling automatic user provisioning, you should decide which users and/or groups in Microsoft Entra ID need access to Robin. Once decided, you can assign these users and/or groups to Robin by following the instructions here:
 
-- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal)
+- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal.md)
 
 ## Important tips for assigning users to Robin
 
@@ -70,10 +70,10 @@ Before configuring and enabling automatic user provisioning, you should decide w
 
 1. Sign in to your [Robin Admin Console](https://dashboard.robinpowered.com/login). Navigate to **Manage &gt; Integrations &gt; SCIM &gt; Manage**.
 
-    ![robin powered Admin Console](media/robin-provisioning-tutorial/robin-admin.png)
+    ![robin powered Admin Console](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/robin-provisioning-tutorial/robin-admin.png)
 2. Generate a new organization token. If you lose this token, you can always make a new one without affecting existing users.
 
-    ![robin powered Add SCIM](media/robin-provisioning-tutorial/robin-token.png)
+    ![robin powered Add SCIM](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/robin-provisioning-tutorial/robin-token.png)
 3. Copy the **SCIM Authentication Token**. This value is entered in the Secret Token field in the Provisioning tab of your Robin application.
 
 ## Add Robin from the gallery
@@ -82,12 +82,12 @@ Before configuring Robin for automatic user provisioning with Microsoft Entra ID
 
 **To add Robin from the Microsoft Entra application gallery, perform the following steps:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Robin**, select **Robin** in the search box.
 4. Select **Robin** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-    ![Robin in the results list.](common/search-new-app.png)
+    ![Robin in the results list.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 
 ## Configuring automatic user provisioning to Robin
 
@@ -95,42 +95,42 @@ This section guides you through the steps to configure the Microsoft Entra provi
 
 Tip
 
-You may also choose to enable SAML-based single sign-on for Robin, following the instructions provided in the [Robin Single sign-on article](robin-tutorial). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other
+You may also choose to enable SAML-based single sign-on for Robin, following the instructions provided in the [Robin Single sign-on article](robin-tutorial.md). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other
 
 ### To configure automatic user provisioning for Robin in Microsoft Entra ID:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**
 
-    ![Screenshot of the Enterprise applications blade.](common/enterprise-applications.png)
+    ![Screenshot of the Enterprise applications blade.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select **Robin**.
 
-    ![Screenshot of the Robin link in the Applications list.](common/all-applications.png)
+    ![Screenshot of the Robin link in the Applications list.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Provisioning** tab.
 
-    ![Screenshot of the Manage options with the Provisioning option called out.](common/provisioning.png)
+    ![Screenshot of the Manage options with the Provisioning option called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 5. Select **+ New configuration**.
 
-    ![Screenshot of Provisioning tab automatic.](common/application-provisioning.png)
+    ![Screenshot of Provisioning tab automatic.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 6. In the **Tenant URL** field, enter your Robin Tenant URL and Secret Token. Select **Test Connection** to ensure Microsoft Entra ID can connect to Robin. If the connection fails, ensure your Robin account has the required admin permissions and try again.
 
     Note
 
     Enter `https://api.robinpowered.com/v1.0/scim-2` in the **Tenant URL**.
 
-    ![Screenshot of Provisioning test connection.](common/provisioning-test-connection.png)
+    ![Screenshot of Provisioning test connection.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-test-connection.png)
 7. Select **Create** to create your configuration.
 8. Select **Properties** on the **Overview** page.
 9. In the **Notification Email** field, enter the email address of a person who should receive the provisioning error notifications and select the **Send an email notification when a failure occurs** check box.
 
-    ![Screenshot of the Provisioning properties page showing notification and deletion settings.](common/provisioning-properties.png)
+    ![Screenshot of the Provisioning properties page showing notification and deletion settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 10. Select **Attribute Mapping** in the left panel and select **users**.
-11. Review the user attributes that are synchronized from Microsoft Entra ID to Robin in the **Attribute-Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Robin for update operations. If you choose to change the [matching target attribute](../app-provisioning/customize-application-attributes), you need to ensure that the Robin API supports filtering users based on that attribute. Select the **Save** button to commit any changes.
+11. Review the user attributes that are synchronized from Microsoft Entra ID to Robin in the **Attribute-Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Robin for update operations. If you choose to change the [matching target attribute](../app-provisioning/customize-application-attributes.md), you need to ensure that the Robin API supports filtering users based on that attribute. Select the **Save** button to commit any changes.
 
-    ![Screenshot of the Robin powered User Attributes.](media/robin-provisioning-tutorial/robin-user-attribute-mapping.png)
+    ![Screenshot of the Robin powered User Attributes.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/robin-provisioning-tutorial/robin-user-attribute-mapping.png)
 12. Review the group attributes that are synchronized from Microsoft Entra ID to Robin in the **Attribute Mapping** section. The attributes selected as **Matching** properties are used to match the groups in Robin for update operations. Select the **Save** button to commit any changes.
 
-    ![Screenshot of the Robin powered Group Attributes.](media/robin-provisioning-tutorial/robin-group-attribute-mapping.png)
-13. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-14. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+    ![Screenshot of the Robin powered Group Attributes.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/robin-provisioning-tutorial/robin-group-attribute-mapping.png)
+13. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+14. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 15. When you're ready to provision, select **Start Provisioning** from the **Overview** page.

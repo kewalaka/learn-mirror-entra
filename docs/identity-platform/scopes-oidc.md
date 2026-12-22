@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Scopes and permissions in the Microsoft identity platform - Microsoft identity platform
 
-The Microsoft identity platform implements the [OAuth 2.0](v2-protocols) authorization protocol. OAuth 2.0 is a method through which a third-party app can access web-hosted resources on behalf of a user. Any web-hosted resource that integrates with the Microsoft identity platform has a resource identifier, or *application ID URI*.
+The Microsoft identity platform implements the [OAuth 2.0](v2-protocols.md) authorization protocol. OAuth 2.0 is a method through which a third-party app can access web-hosted resources on behalf of a user. Any web-hosted resource that integrates with the Microsoft identity platform has a resource identifier, or *application ID URI*.
 
 In this article, you learn about scopes and permissions in the identity platform.
 
@@ -69,19 +69,19 @@ In requests to the authorization, token or consent endpoints for the Microsoft i
 
 Although a consumer user might grant an application access to this kind of data, organizational users can't grant access to the same set of sensitive company data. If your application requests access to one of these permissions from an organizational user, the user receives an error message that says they're not authorized to consent to your app's permissions.
 
-If the application requests application permissions and an administrator grants these permissions this grant isn't done on behalf of any specific user. Instead, the client application is granted permissions *directly*. These types of permissions should only be used by daemon services and other non-interactive applications that run in the background. For more information on the direct access scenario, see [Access scenarios in the Microsoft identity platform](permissions-consent-overview).
+If the application requests application permissions and an administrator grants these permissions this grant isn't done on behalf of any specific user. Instead, the client application is granted permissions *directly*. These types of permissions should only be used by daemon services and other non-interactive applications that run in the background. For more information on the direct access scenario, see [Access scenarios in the Microsoft identity platform](permissions-consent-overview.md).
 
-For a step by step guide on how to expose scopes in a web API, see [Configure an application to expose a web API](quickstart-configure-app-expose-web-apis).
+For a step by step guide on how to expose scopes in a web API, see [Configure an application to expose a web API](quickstart-configure-app-expose-web-apis.md).
 
 ## OpenID Connect scopes
 
 The Microsoft identity platform implementation of OpenID Connect has a few well-defined scopes that are also hosted on Microsoft Graph: `openid`, `email`, `profile`, and `offline_access`. The `address` and `phone` OpenID Connect scopes aren't supported. These scopes are sometimes optional and considered for ID token enrichment. These scopes will not always appear in separate lines in a consent prompt to a user.
 
-If you request the OpenID Connect scopes and a token, you get a token to call the [UserInfo endpoint](userinfo).
+If you request the OpenID Connect scopes and a token, you get a token to call the [UserInfo endpoint](userinfo.md).
 
 ### The `openid` scope
 
-If an app signs in by using [OpenID Connect](v2-protocols), it must request the `openid` scope. The `openid` scope appears on the work account consent page as the **Sign you in** permission.
+If an app signs in by using [OpenID Connect](v2-protocols.md), it must request the `openid` scope. The `openid` scope appears on the work account consent page as the **Sign you in** permission.
 
 An app uses this permission to receive a unique identifier for the user in the form of the `sub` claim. The permission also gives the app access to the UserInfo endpoint. The `openid` scope can be used at the Microsoft identity platform token endpoint to acquire ID tokens. The app can use these tokens for authentication.
 
@@ -95,7 +95,7 @@ The `email` claim is included in a token only if an email address is associated 
 
 The `profile` scope can be used with the `openid` scope and any other scope. It gives the app access to a large amount of information about the user. The information it can access includes, but not limited to, the user's given name, surname, preferred username, and object ID.
 
-For a complete list of the `profile` claims available in the `id_tokens` parameter for a specific user, see the [`id_tokens` reference](id-tokens).
+For a complete list of the `profile` claims available in the `id_tokens` parameter for a specific user, see the [`id_tokens` reference](id-tokens.md).
 
 ### The `offline_access` scope
 
@@ -105,13 +105,13 @@ If any delegated permission is granted, offline\_access is implicitly granted. Y
 
 Note
 
-This permission currently appears on all consent pages, even for flows that don't provide a refresh token (such as the [implicit flow](v2-oauth2-implicit-grant-flow)). This setup addresses scenarios where a client can begin within the implicit flow and then move to the code flow where a refresh token is expected.
+This permission currently appears on all consent pages, even for flows that don't provide a refresh token (such as the [implicit flow](v2-oauth2-implicit-grant-flow.md)). This setup addresses scenarios where a client can begin within the implicit flow and then move to the code flow where a refresh token is expected.
 
-On the Microsoft identity platform (requests made to the v2.0 endpoint), your app must explicitly request the `offline_access` scope, to receive refresh tokens. So when you redeem an authorization code in the [OAuth 2.0 authorization code flow](v2-protocols), you receive an access token from the `/token` endpoint.
+On the Microsoft identity platform (requests made to the v2.0 endpoint), your app must explicitly request the `offline_access` scope, to receive refresh tokens. So when you redeem an authorization code in the [OAuth 2.0 authorization code flow](v2-protocols.md), you receive an access token from the `/token` endpoint.
 
 The access token is valid for around one hour. At that point, your app needs to redirect the user back to the `/authorize` endpoint to request a new authorization code. During this redirect and depending on app type, the user may need to enter their credentials again or consent to permissions again.
 
-The refresh token has a longer expiry than the access token and is typically valid for 90 days. For more information about how to get and use refresh tokens, see the [Microsoft identity platform protocol reference](v2-protocols).
+The refresh token has a longer expiry than the access token and is typically valid for 90 days. For more information about how to get and use refresh tokens, see the [Microsoft identity platform protocol reference](v2-protocols.md).
 
 The inclusion of the refresh token in the response can depend on several factors, including the specific configuration of your application and the scopes requested during the authorization process. If you expect to receive a refresh token in the response but fail to, consider the following factors:
 
@@ -127,7 +127,7 @@ The scope parameter value is constructed by using the identifier URI for the res
 
 Using `scope={resource-identifier}/.default` is functionally the same as `resource={resource-identifier}` on the v1.0 endpoint (where `{resource-identifier}` is the identifier URI for the API, for example `https://graph.microsoft.com` for Microsoft Graph).
 
-The `.default` scope can be used in any OAuth 2.0 flow and to initiate [admin consent](v2-admin-consent). Its use is required in the [On-Behalf-Of flow](v2-oauth2-on-behalf-of-flow) and [client credentials flow](v2-oauth2-client-creds-grant-flow).
+The `.default` scope can be used in any OAuth 2.0 flow and to initiate [admin consent](v2-admin-consent.md). Its use is required in the [On-Behalf-Of flow](v2-oauth2-on-behalf-of-flow.md) and [client credentials flow](v2-oauth2-client-creds-grant-flow.md).
 
 Clients can't combine static (`.default`) consent and dynamic consent in a single request. So `scope=https://graph.microsoft.com/.default Mail.Read` results in an error because it combines scope types.
 
@@ -155,7 +155,7 @@ When the client requests a token for `scope=https://graph.microsoft.com/.default
 
 In this example, the user has already consented to `Mail.Read` for the client. The client has registered for the `Contacts.Read` scope.
 
-The client first performs a sign-in with `scope=https://graph.microsoft.com/.default`. Based on the `scopes` parameter of the response, the application's code detects that only `Mail.Read` has been granted. The client then initiates a second sign-in using `scope=https://graph.microsoft.com/.default`, and this time forces consent using `prompt=consent`. If the user is allowed to consent for all the permissions that the application registered, they're shown the consent prompt. (If not, they're shown an error message or the [admin consent request](../identity/enterprise-apps/configure-admin-consent-workflow) form.) Both `Contacts.Read` and `Mail.Read` are in the consent prompt. If consent is granted and the sign-in continues, the token returned is for Microsoft Graph, and contains `Mail.Read` and `Contacts.Read`.
+The client first performs a sign-in with `scope=https://graph.microsoft.com/.default`. Based on the `scopes` parameter of the response, the application's code detects that only `Mail.Read` has been granted. The client then initiates a second sign-in using `scope=https://graph.microsoft.com/.default`, and this time forces consent using `prompt=consent`. If the user is allowed to consent for all the permissions that the application registered, they're shown the consent prompt. (If not, they're shown an error message or the [admin consent request](../identity/enterprise-apps/configure-admin-consent-workflow.md) form.) Both `Contacts.Read` and `Mail.Read` are in the consent prompt. If consent is granted and the sign-in continues, the token returned is for Microsoft Graph, and contains `Mail.Read` and `Contacts.Read`.
 
 ### Using the `.default` scope with the client
 
@@ -174,17 +174,17 @@ GET https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize
 
 This code example produces a consent page for all registered permissions if the preceding descriptions of consent and `.default` apply to the scenario. Then the code returns an `id_token`, rather than an access token.
 
-New clients targeting the Microsoft identity platform shouldn't use this setup. Make sure to [Migrate to the Microsoft Authentication Library (MSAL)](msal-migration) from Azure AD Authentication Library (ADAL).
+New clients targeting the Microsoft identity platform shouldn't use this setup. Make sure to [Migrate to the Microsoft Authentication Library (MSAL)](msal-migration.md) from Azure AD Authentication Library (ADAL).
 
 ### Client credentials grant flow and `.default`
 
-Another use of `.default` is to request app roles (also known as application permissions) in a non-interactive application like a daemon app that uses the [client credentials](v2-oauth2-client-creds-grant-flow) grant flow to call a web API.
+Another use of `.default` is to request app roles (also known as application permissions) in a non-interactive application like a daemon app that uses the [client credentials](v2-oauth2-client-creds-grant-flow.md) grant flow to call a web API.
 
-To define app roles (application permissions) for a web API, see [Add app roles in your application](howto-add-app-roles-in-apps).
+To define app roles (application permissions) for a web API, see [Add app roles in your application](howto-add-app-roles-in-apps.md).
 
 Client credentials requests in your client service *must* include `scope={resource}/.default`. Here, `{resource}` is the web API that your app intends to call, and wishes to obtain an access token for. Issuing a client credentials request by using individual application permissions (roles) is *not* supported. All the app roles (application permissions) that have been granted for that web API are included in the returned access token.
 
-To grant access to the app roles you define, including granting admin consent for the application, see [Configure a client application to access a web API](quickstart-configure-app-access-web-apis).
+To grant access to the app roles you define, including granting admin consent for the application, see [Configure a client application to access a web API](quickstart-configure-app-access-web-apis.md).
 
 ### Trailing slash and `.default`
 

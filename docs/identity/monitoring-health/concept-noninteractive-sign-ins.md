@@ -41,7 +41,7 @@ Microsoft Entra monitoring and health provides several types of sign-in logs to 
 
 Non-interactive sign-ins are done *on behalf of a* user. These delegated sign-ins were performed by a client app or OS components on behalf of a user and don't require the user to provide an authentication factor. Instead, Microsoft Entra ID recognizes when the user's token needs to be refreshed and does so behind the scenes, without interrupting the user's session. In general, the user perceives these sign-ins as happening in the background.
 
-[![Screenshot of the non-interactive user sign-in log.](media/concept-noninteractive-sign-ins/sign-in-logs-user-noninteractive.png)](media/concept-noninteractive-sign-ins/sign-in-logs-user-noninteractive-expanded.png#lightbox)
+[![Screenshot of the non-interactive user sign-in log.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-noninteractive-sign-ins/sign-in-logs-user-noninteractive.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-noninteractive-sign-ins/sign-in-logs-user-noninteractive-expanded.png#lightbox)
 
 ## Log details
 
@@ -67,7 +67,7 @@ Entries in the sign-in logs are system generated and can't be changed or deleted
 
 To make it easier to digest the data, non-interactive sign-in events are grouped. Clients often create many non-interactive sign-ins on behalf of the same user in a short time period. The non-interactive sign-ins share the same characteristics except for the time the sign-in was attempted. For example, a client might get an access token once per hour on behalf of a user. If the state of the user or client doesn't change, the IP address, resource, and all other information is the same for each access token request. The only state that does change is the date and time of the sign-in.
 
-[![Screenshot of an aggregate sign-in expanded to show all rows.](media/concept-noninteractive-sign-ins/aggregate-sign-in.png)](media/concept-noninteractive-sign-ins/aggregate-sign-in-expanded.png#lightbox)
+[![Screenshot of an aggregate sign-in expanded to show all rows.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-noninteractive-sign-ins/aggregate-sign-in.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-noninteractive-sign-ins/aggregate-sign-in-expanded.png#lightbox)
 
 When Microsoft Entra logs multiple sign-ins that are identical other than time and date, those sign-ins are from the same entity and are aggregated into a single row. A row with multiple identical sign-ins (except for date and time issued) has a value greater than one in the *# sign-ins* column. These aggregated sign-ins might also appear to have the same time stamps. The **Time aggregate** filter can set to 1 hour, 6 hours, or 24 hours. You can expand the row to see all the different sign-ins and their different time stamps.
 
@@ -81,5 +81,5 @@ Sign-ins are aggregated in the non-interactive users when the following data mat
 
 ## Special considerations
 
-- The IP address of non-interactive sign-ins performed by [confidential clients](../../identity-platform/msal-client-applications) doesn't match the actual source IP of where the refresh token request is coming from. Instead, it shows the original IP used for the original token issuance.
+- The IP address of non-interactive sign-ins performed by [confidential clients](../../identity-platform/msal-client-applications.md) doesn't match the actual source IP of where the refresh token request is coming from. Instead, it shows the original IP used for the original token issuance.
 - As of April 11, 2025, all new sign-ins that obtain a refresh token with FIDO2 keys are now logged in the non-interactive sign-in logs.

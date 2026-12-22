@@ -33,13 +33,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Expose scopes in a protected web API - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 This article explains how to add scopes to an application for a protected web API.
 
 ## Prerequisites
 
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
 
@@ -53,7 +53,7 @@ During app registration, define these parameters:
 - One or more scopes
 - One or more app roles
 
-By default, the application registration portal recommends that you use the resource URI `api://{clientId}`. This URI is unique but not human readable. If you change the URI, make sure the new value is unique. The application registration portal ensures that you use a [configured publisher domain](howto-configure-publisher-domain).
+By default, the application registration portal recommends that you use the resource URI `api://{clientId}`. This URI is unique but not human readable. If you change the URI, make sure the new value is unique. The application registration portal ensures that you use a [configured publisher domain](howto-configure-publisher-domain.md).
 
 To client applications, scopes show up as *delegated permissions* and app roles show up as *application permissions* for your web API.
 
@@ -62,11 +62,11 @@ Scopes also appear on the consent window that's presented to users of your app. 
 - As seen by a user.
 - As seen by a tenant admin, who can grant admin consent.
 
-App roles can't be consented to by a user (as they're used by an application that calls the web API on behalf of itself). A tenant administrator needs to consent to client applications of your web API exposing app roles. See [Admin consent](v2-admin-consent) for details.
+App roles can't be consented to by a user (as they're used by an application that calls the web API on behalf of itself). A tenant administrator needs to consent to client applications of your web API exposing app roles. See [Admin consent](v2-admin-consent.md) for details.
 
 ### Expose delegated permissions (scopes)
 
-To expose delegated permissions, or *scopes*, follow the steps in [Configure an application to expose a web API](quickstart-configure-app-expose-web-apis).
+To expose delegated permissions, or *scopes*, follow the steps in [Configure an application to expose a web API](quickstart-configure-app-expose-web-apis.md).
 
 If you're following along with the web API scenario described in this set of articles, use these settings:
 
@@ -89,7 +89,7 @@ Expose *application permissions* instead of delegated permissions if your API sh
 
 #### Expose application permissions (app roles)
 
-To expose application permissions, follow the steps in [Add app roles to your app](howto-add-app-roles-in-apps).
+To expose application permissions, follow the steps in [Add app roles to your app](howto-add-app-roles-in-apps.md).
 
 In the **Create app role** pane under **Allowed member types**, select **Applications**. Or, add the role by using the **Application manifest editor** as described in the article.
 

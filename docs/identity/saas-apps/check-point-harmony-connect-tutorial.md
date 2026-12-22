@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Check Point Harmony Connect single sign-on (SSO) enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Check Point Harmony Connect into Microsoft Entra ID, you need to add Check Point Harmony Connect from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Check Point Harmony Connect** in the search box.
 4. Select **Check Point Harmony Connect** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Check Point Harmony Connect
 
@@ -91,18 +91,18 @@ To configure and test Microsoft Entra SSO with Check Point Harmony Connect, perf
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Check Point Harmony Connect** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     In the **Sign on URL** text box, type the URL: `https://cloudinfra-gw.portal.checkpoint.com/api/saml/sso`
 6. Check Point Harmony Connect application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 7. In addition to above, Check Point Harmony Connect application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -110,28 +110,28 @@ Follow these steps to enable Microsoft Entra SSO.
     | groups | user.groups |
 8. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 9. On the **Set up Check Point Harmony Connect** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Check Point Harmony Connect SSO
 
 1. Log in to your Check Point Harmony Connect website as an administrator.
 2. Select **SETTINGS**, then go to the **Identity Provider** and select **CONNECT NOW**.
 
-    ![screenshot for identity provider.](media/check-point-harmony-connect-tutorial/identity-provider.png)
+    ![screenshot for identity provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/check-point-harmony-connect-tutorial/identity-provider.png)
 3. Select **Microsoft Entra ID** as your identity provider and select **NEXT**.
 4. On the **Verify Domain** page, enter your organization domain and enter this generated DNS record to your DNS server as TXT record, select **NEXT**.
 
-    ![screenshot for Domain value.](media/check-point-harmony-connect-tutorial/domain.png)
+    ![screenshot for Domain value.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/check-point-harmony-connect-tutorial/domain.png)
 5. In the Allow Connectivity page, perform the following steps:
 
-    ![screenshot for Allow Connectivity page.](media/check-point-harmony-connect-tutorial/allow-connectivity.png)
+    ![screenshot for Allow Connectivity page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/check-point-harmony-connect-tutorial/allow-connectivity.png)
 
     a. Copy **ENTITY ID** value, paste this value into the **Identifier** text box in the **Basic SAML Configuration** section.
 
@@ -146,10 +146,10 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 1. Log in to your Check Point Harmony Connect website as an administrator.
 2. Go to the **Policy** &gt; **Access Control** and create a **new rule** and select **(+)** to add **New User**.
 
-    ![screenshot for create new user.](media/check-point-harmony-connect-tutorial/add-new-user.png)
+    ![screenshot for create new user.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/check-point-harmony-connect-tutorial/add-new-user.png)
 3. In the **ADD USER** window, enter the Name and User Name in their respective text boxes and select **ADD**.
 
-    ![screenshot for create user.](media/check-point-harmony-connect-tutorial/add-user.png)
+    ![screenshot for create user.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/check-point-harmony-connect-tutorial/add-user.png)
 
 ## Test SSO
 

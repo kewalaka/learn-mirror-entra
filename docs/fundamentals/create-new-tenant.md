@@ -52,9 +52,9 @@ After you sign in to the [Azure portal](https://portal.azure.com), you can creat
 
 Note
 
-- If you're unable to create a Microsoft Entra ID or Azure AD B2C tenant, review your user settings page to ensure that tenant creation isn't switched off. If it isn't enabled you must be assigned at least the [Tenant Creator](../identity/role-based-access-control/permissions-reference#tenant-creator) role.
-- This article doesn't cover creating an *external* tenant configuration for consumer-facing apps; learn more about using [Microsoft Entra External ID](../external-id/customers/overview-customers-ciam) for your customer identity and access management (CIAM) scenarios.
-- If you're unable to create a Governed Workforce tenant, verify that you have either an [Enterprise Agreement (EA)](/en-us/azure/cost-management-billing/manage/understand-ea-roles) or [Pay-As-You-Go](https://azure.microsoft.com/pricing/offers/ms-azr-0003p?cid=msft_learn) subscription. Both [Microsoft Online Subscription Agreement (MOSA)](/en-us/azure/cost-management-billing/manage/view-all-accounts#microsoft-online-services-program) and [Microsoft Customer Agreement (MCA)](/en-us/azure/cost-management-billing/manage/view-all-accounts#microsoft-customer-agreement) billing accounts are supported. You also need the required Azure Resource Manager (ARM) permissions for the selected subscription through the Tenant Contributor or Subscription Owner/Creator role. To identify your billing account type, see [View your billing accounts in the Azure portal](/en-us/azure/cost-management-billing/manage/view-all-accounts).
+- If you're unable to create a Microsoft Entra ID or Azure AD B2C tenant, review your user settings page to ensure that tenant creation isn't switched off. If it isn't enabled you must be assigned at least the [Tenant Creator](../identity/role-based-access-control/permissions-reference.md#tenant-creator) role.
+- This article doesn't cover creating an *external* tenant configuration for consumer-facing apps; learn more about using [Microsoft Entra External ID](../external-id/customers/overview-customers-ciam.md) for your customer identity and access management (CIAM) scenarios.
+- If you're unable to create a Governed Workforce tenant, verify that you have either an [Enterprise Agreement (EA)](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/understand-ea-roles) or [Pay-As-You-Go](https://azure.microsoft.com/pricing/offers/ms-azr-0003p?cid=msft_learn) subscription. Both [Microsoft Online Subscription Agreement (MOSA)](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/view-all-accounts#microsoft-online-services-program) and [Microsoft Customer Agreement (MCA)](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/view-all-accounts#microsoft-customer-agreement) billing accounts are supported. You also need the required Azure Resource Manager (ARM) permissions for the selected subscription through the Tenant Contributor or Subscription Owner/Creator role. To identify your billing account type, see [View your billing accounts in the Azure portal](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/view-all-accounts).
 
 ### To create a new tenant
 
@@ -64,14 +64,14 @@ Note
 3. Navigate to **Entra ID** &gt; **Overview** &gt; **Manage tenants**.
 4. Select **Create**.
 
-    ![Screenshot of Microsoft Entra ID - Overview page - Create a tenant.](media/create-new-tenant/portal.png)
+    ![Screenshot of Microsoft Entra ID - Overview page - Create a tenant.](https://learn.microsoft.com/en-us/entra/fundamentals/media/create-new-tenant/portal.png)
 5. On the Basics tab, select the type of tenant you want to create, either **Microsoft Entra ID** or **Microsoft Entra ID (B2C)**.
 
     Choose **Microsoft Entra ID** to create a workforce tenant for your organization's users and resources. Choose **Microsoft Entra ID (B2C)** only if you need an Azure AD B2C tenant. If **Microsoft Entra ID** is unavailable, review the prerequisites in the previous note, including paid customer requirements, tenant creation settings, and the Tenant Creator role.
 6. Select **Next: Configuration** to move to the Configuration tab.
 7. On the Configuration tab, enter the following information:
 
-    ![Screenshot of Microsoft Entra ID - Create a tenant page - configuration tab.](media/create-new-tenant/create-new-tenant.png)
+    ![Screenshot of Microsoft Entra ID - Create a tenant page - configuration tab.](https://learn.microsoft.com/en-us/entra/fundamentals/media/create-new-tenant/create-new-tenant.png)
 
     - Type your desired Organization name (for example *Contoso Organization*) into the **Organization name** box.
     - Type your desired Initial domain name (for example *Contosoorg*) into the **Initial domain name** box.
@@ -81,7 +81,7 @@ Note
 Your new tenant is created with the domain contoso.onmicrosoft.com.
 
 # [Secure add-on tenant creation](#tab/governed-workforce)
-Use the secure add-on tenant creation flow to create a new Governed Workforce tenant. This process creates the tenant and automatically establishes a [governance relationship](../id-governance/tenant-governance/governance-relationships) with your home tenant.
+Use the secure add-on tenant creation flow to create a new Governed Workforce tenant. This process creates the tenant and automatically establishes a [governance relationship](../id-governance/tenant-governance/governance-relationships.md) with your home tenant.
 
 ### Define the default governance policy template
 
@@ -110,22 +110,22 @@ In order to automatically establish governance relationships with add-on tenants
 
     Note
 
-    Use either an [Enterprise Agreement (EA)](/en-us/azure/cost-management-billing/manage/understand-ea-roles) or [Pay-As-You-Go](https://azure.microsoft.com/pricing/offers/ms-azr-0003p?cid=msft_learn) subscription. Both [Microsoft Online Subscription Agreement (MOSA)](/en-us/azure/cost-management-billing/manage/view-all-accounts#microsoft-online-services-program) and [Microsoft Customer Agreement (MCA)](/en-us/azure/cost-management-billing/manage/view-all-accounts#microsoft-customer-agreement) billing accounts are supported. You also need the required Azure Resource Manager (ARM) permissions for the selected subscription through the Tenant Contributor or Subscription Owner/Creator role. To identify your billing account type, see [View your billing accounts in the Azure portal](/en-us/azure/cost-management-billing/manage/view-all-accounts).
+    Use either an [Enterprise Agreement (EA)](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/understand-ea-roles) or [Pay-As-You-Go](https://azure.microsoft.com/pricing/offers/ms-azr-0003p?cid=msft_learn) subscription. Both [Microsoft Online Subscription Agreement (MOSA)](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/view-all-accounts#microsoft-online-services-program) and [Microsoft Customer Agreement (MCA)](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/view-all-accounts#microsoft-customer-agreement) billing accounts are supported. You also need the required Azure Resource Manager (ARM) permissions for the selected subscription through the Tenant Contributor or Subscription Owner/Creator role. To identify your billing account type, see [View your billing accounts in the Azure portal](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/view-all-accounts).
 7. Select **Next: Review + Create**. Review the information you entered and if the information is correct, select **Create** in the lower left corner.
 
 Your new tenant is created with the domain contoso.onmicrosoft.com. If you defined a governance policy template, a tenant governance relationship is automatically formed between your home tenant and your newly created tenant. Your billing account now shows a Microsoft Entra ID Free billing asset linked to your newly created tenant under the selected subscription and resource group.
 
-To learn more about governance relationships and policy templates, see [Governance relationships](../id-governance/tenant-governance/governance-relationships) and [Governance policy templates](../id-governance/tenant-governance/governance-policy-templates).
+To learn more about governance relationships and policy templates, see [Governance relationships](../id-governance/tenant-governance/governance-relationships.md) and [Governance policy templates](../id-governance/tenant-governance/governance-policy-templates.md).
 
 ---
 
 ## Your user account in the new tenant
 
-By default, the user who creates a Microsoft Entra tenant is automatically assigned the [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator) role.
+By default, the user who creates a Microsoft Entra tenant is automatically assigned the [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) role.
 
-By default, you're also listed as the [technical contact](/en-us/microsoft-365/admin/manage/change-address-contact-and-more#what-do-these-fields-mean) for the tenant. Technical contact information is something you can change in [**Properties**](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Properties).
+By default, you're also listed as the [technical contact](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/change-address-contact-and-more#what-do-these-fields-mean) for the tenant. Technical contact information is something you can change in [**Properties**](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Properties).
 
-Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out. These accounts should be created following the [emergency access account recommendations](/en-us/entra/identity/role-based-access-control/security-emergency-access).
+Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out. These accounts should be created following the [emergency access account recommendations](../identity/role-based-access-control/security-emergency-access.md).
 
 ## Clean up resources
 
@@ -136,4 +136,4 @@ If you're not going to continue to use this tenant, you can delete the tenant us
 
     The tenant and its associated information are deleted.
 
-    ![Screenshot of Overview page, with highlighted Delete directory button.](media/create-new-tenant/delete-new-tenant.png)
+    ![Screenshot of Overview page, with highlighted Delete directory button.](https://learn.microsoft.com/en-us/entra/fundamentals/media/create-new-tenant/delete-new-tenant.png)

@@ -33,11 +33,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Quickstart - Call a web API in a sample daemon app - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
-In this quickstart, you use a sample daemon application to acquire an access token and call a protected web API by using the [Microsoft Authentication Library (MSAL)](msal-overview).
+In this quickstart, you use a sample daemon application to acquire an access token and call a protected web API by using the [Microsoft Authentication Library (MSAL)](msal-overview.md).
 
-Before you begin, use the **Choose a tenant type** selector at the top of this page to select tenant type. Microsoft Entra ID provides two tenant configurations, [workforce](../external-id/tenant-configurations#workforce-tenants) and [external](../external-id/tenant-configurations#external-tenants). A workforce tenant configuration is for your employees, internal apps, and other organizational resources. An external tenant is for your customer-facing apps.
+Before you begin, use the **Choose a tenant type** selector at the top of this page to select tenant type. Microsoft Entra ID provides two tenant configurations, [workforce](../external-id/tenant-configurations.md#workforce-tenants) and [external](../external-id/tenant-configurations.md#external-tenants). A workforce tenant configuration is for your employees, internal apps, and other organizational resources. An external tenant is for your customer-facing apps.
 
 ::: zone pivot="workforce"
 
@@ -50,11 +50,11 @@ The sample app you use in this quickstart acquires an access token to call Micro
     - Application Administrator
     - Application Developer
     - Cloud Application Administrator
-- A workforce tenant. You can use your Default Directory or [set up a new tenant](quickstart-create-new-tenant).
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- A workforce tenant. You can use your Default Directory or [set up a new tenant](quickstart-create-new-tenant.md).
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](how-to-add-credentials?tabs=client-secret).
+- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret).
 
 # [.NET](#tab/asp-dot-net-core-workforce)
 - A minimum requirement of [.NET 6.0 SDK](https://dotnet.microsoft.com/download/dotnet).
@@ -242,7 +242,7 @@ Once the application runs successfully, it displays a response similar to the fo
 
 ### How it works
 
-A daemon application acquires a token on behalf of itself (not on behalf of a user). Users can't interact with a daemon application because it requires its own identity. This type of application requests an access token by using its application identity by presenting its application ID, credential (secret or certificate), and an application ID URI. The daemon application uses the standard [OAuth 2.0 client credentials grant flow](v2-oauth2-client-creds-grant-flow) to acquire an access token.
+A daemon application acquires a token on behalf of itself (not on behalf of a user). Users can't interact with a daemon application because it requires its own identity. This type of application requests an access token by using its application identity by presenting its application ID, credential (secret or certificate), and an application ID URI. The daemon application uses the standard [OAuth 2.0 client credentials grant flow](v2-oauth2-client-creds-grant-flow.md) to acquire an access token.
 
 The app acquires an access token from Microsoft identity platform. The access token is scoped for the Microsoft Graph API. The app then uses the access token to request its own application registration details from Microsoft Graph API. The app can request any resource from Microsoft Graph API as long as the access token has the right permissions.
 
@@ -287,7 +287,7 @@ If the app runs successfully, you should see a JSON formatted output representin
 
 ### How it works
 
-A daemon application acquires a token on behalf of itself (not on behalf of a user). Users can't interact with a daemon application because it requires its own identity. This type of application requests an access token by using its application identity by presenting its application ID, credential (secret or certificate), and an application ID URI. The daemon application uses the standard [OAuth 2.0 client credentials grant flow](v2-oauth2-client-creds-grant-flow) to acquire an access token.
+A daemon application acquires a token on behalf of itself (not on behalf of a user). Users can't interact with a daemon application because it requires its own identity. This type of application requests an access token by using its application identity by presenting its application ID, credential (secret or certificate), and an application ID URI. The daemon application uses the standard [OAuth 2.0 client credentials grant flow](v2-oauth2-client-creds-grant-flow.md) to acquire an access token.
 
 The app acquires an access token from Microsoft identity platform. The access token is scoped for the Microsoft Graph API. The app then uses the access token to read all users in the tenant from Microsoft Graph API. The app can request any resource from Microsoft Graph API as long as the access token has the right permissions. In this case, we granted the app **User.Read.All** app permission so that it read all users' full profiles.
 
@@ -332,7 +332,7 @@ If the app runs successfully, you should see a JSON formatted output representin
 
 ### How it works
 
-A daemon application acquires a token on behalf of itself (not on behalf of a user). Users can't interact with a daemon application because it requires its own identity. This type of application requests an access token by using its application identity by presenting its application ID, credential (secret or certificate), and an application ID URI. The daemon application uses the standard [OAuth 2.0 client credentials grant flow](v2-oauth2-client-creds-grant-flow) to acquire an access token.
+A daemon application acquires a token on behalf of itself (not on behalf of a user). Users can't interact with a daemon application because it requires its own identity. This type of application requests an access token by using its application identity by presenting its application ID, credential (secret or certificate), and an application ID URI. The daemon application uses the standard [OAuth 2.0 client credentials grant flow](v2-oauth2-client-creds-grant-flow.md) to acquire an access token.
 
 The app acquires an access token from Microsoft identity platform. The access token is scoped for the Microsoft Graph API. The app then uses the access token to read all users in the tenant from Microsoft Graph API. The app can request any resource from Microsoft Graph API as long as the access token has the right permissions. In this case, we granted the app **User.Read.All** app permission so that it read all users' full profiles.
 
@@ -381,7 +381,7 @@ If the app runs successfully, you should see a JSON formatted output representin
 
 ### How it works
 
-A daemon application acquires a token on behalf of itself (not on behalf of a user). Users can't interact with a daemon application because it requires its own identity. This type of application requests an access token by using its application identity by presenting its application ID, credential (secret or certificate), and an application ID URI. The daemon application uses the standard [OAuth 2.0 client credentials grant flow](v2-oauth2-client-creds-grant-flow) to acquire an access token.
+A daemon application acquires a token on behalf of itself (not on behalf of a user). Users can't interact with a daemon application because it requires its own identity. This type of application requests an access token by using its application identity by presenting its application ID, credential (secret or certificate), and an application ID URI. The daemon application uses the standard [OAuth 2.0 client credentials grant flow](v2-oauth2-client-creds-grant-flow.md) to acquire an access token.
 
 The app acquires an access token from Microsoft identity platform. The access token is scoped for the Microsoft Graph API. The app then uses the access token to read all users in the tenant from Microsoft Graph API. The app can request any resource from Microsoft Graph API as long as the access token has the right permissions. In this case, we granted the app **User.Read.All** app permission so that it read all users' full profiles.
 
@@ -402,8 +402,8 @@ The sample demonstrates how an unattended job or Windows service can run with an
     - Cloud Application Administrator
 - An external tenant. To create one, choose from the following methods:
     - (Recommended) Use the [Microsoft Entra External ID extension](https://aka.ms/ciamvscode/samples/marketplace) to set up an external tenant directly in Visual Studio Code.
-    - [Create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal) in the Microsoft Entra admin center.
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com) with the following configuration. For more information, see [Register an application](quickstart-register-app).
+    - [Create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal.md) in the Microsoft Entra admin center.
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com) with the following configuration. For more information, see [Register an application](quickstart-register-app.md).
     - **Name**: *ciam-daemon-app*
     - **Supported account types**: *Accounts in this organizational directory only (Single tenant)*
 - [Visual Studio Code](https://code.visualstudio.com/download) or another code editor.
@@ -422,8 +422,8 @@ Create a client secret for the registered application. The application uses the 
 
 When you create credentials for a confidential client application:
 
-- Microsoft recommends that you use a certificate instead of a client secret before moving the application to a production environment. For more information on how to use a certificate, see instructions in [Microsoft identity platform application authentication certificate credentials](certificate-credentials).
-- For testing purposes, you can create a self-signed certificate and configure your apps to authenticate with it. However, **in production**, you should purchase a certificate signed by a well-known certificate authority, then use [Azure Key Vault](/en-us/azure/key-vault/general/overview) to manage certificate access and lifetime.
+- Microsoft recommends that you use a certificate instead of a client secret before moving the application to a production environment. For more information on how to use a certificate, see instructions in [Microsoft identity platform application authentication certificate credentials](certificate-credentials.md).
+- For testing purposes, you can create a self-signed certificate and configure your apps to authenticate with it. However, **in production**, you should purchase a certificate signed by a well-known certificate authority, then use [Azure Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/general/overview) to manage certificate access and lifetime.
 
 ## Grant API permissions to the daemon app
 
@@ -442,7 +442,7 @@ When you create credentials for a confidential client application:
 
 ## Configure app roles
 
-An API needs to publish a minimum of one app role for applications, also called [Application permission](permissions-consent-overview), for the client apps to obtain an access token as themselves. Application permissions are the type of permissions that APIs should publish when they want to enable client applications to successfully authenticate as themselves and not need to sign-in users. To publish an application permission, follow these steps:
+An API needs to publish a minimum of one app role for applications, also called [Application permission](permissions-consent-overview.md), for the client apps to obtain an access token as themselves. Application permissions are the type of permissions that APIs should publish when they want to enable client applications to successfully authenticate as themselves and not need to sign-in users. To publish an application permission, follow these steps:
 
 1. From the **App registrations** page, select the application that you created (such as *ciam-ToDoList-api*) to open its **Overview** page.
 2. Under **Manage**, select **App roles**.
@@ -513,7 +513,7 @@ To use your app registration details in the client web app sample, use the follo
 2. Find the placeholder:
 
     - `Enter_the_Application_Id_Here` and replace it with the Application (client) ID of the daemon app you registered earlier.
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
     - `Enter_the_Client_Secret_Here` and replace it with the daemon app secret value you copied earlier.
     - `Enter_the_Web_Api_Application_Id_Here` and replace it with the Application (client) ID of the web API you copied earlier.
 
@@ -524,14 +524,14 @@ To use your app registration in the web API sample:
 
     - `Enter_the_Application_Id_Here` and replace it with the Application (client) ID of the web API you copied.
     - `Enter_the_Tenant_Id_Here` and replace it with the Directory (tenant) ID you copied earlier.
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
 
 # [.NET](#tab/asp-dot-net-core-external)
 1. In your code editor, open *ms-identity-ciam-dotnet-tutorial/2-Authorization/3-call-own-api-dotnet-core-daemon/ToDoListClient/appsettings.json* file.
 2. Find the placeholder:
 
     - `Enter_the_Application_Id_Here` and replace it with the Application (client) ID of the daemon application you registered earlier.
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
     - `Enter_the_Client_Secret_Here` and replace it with the daemon application secret value you copied earlier.
     - `Enter_the_Web_Api_Application_Id_Here` and replace it with the Application (client) ID of the web API you copied earlier.
 
@@ -542,7 +542,7 @@ To use your app registration in the web API sample:
 
     - `Enter_the_Application_Id_Here` and replace it with the Application (client) ID of the web API you copied.
     - `Enter_the_Tenant_Id_Here` and replace it with the Directory (tenant) ID you copied earlier.
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
 
 ---
 
@@ -586,7 +586,7 @@ If your daemon app and web API successfully run, you should see something simila
 
 ### How it works
 
-The Node.js app uses the [OAuth 2.0 client credentials grant flow](v2-oauth2-client-creds-grant-flow) to acquire an access token for itself and not for the user. The access token that the app requests contains the permissions represented as roles. The client credential flow uses this set of permissions in place of user scopes for application tokens. You exposed these application permissions in the web API earlier, then granted them to the daemon app.
+The Node.js app uses the [OAuth 2.0 client credentials grant flow](v2-oauth2-client-creds-grant-flow.md) to acquire an access token for itself and not for the user. The access token that the app requests contains the permissions represented as roles. The client credential flow uses this set of permissions in place of user scopes for application tokens. You exposed these application permissions in the web API earlier, then granted them to the daemon app.
 
 On the API side, a sample .NET web API, the API must verify that the access token has the required permissions (application permissions). The web API can't accept an access token that doesn't have the required permissions.
 
@@ -645,7 +645,7 @@ A Web API endpoint should be prepared to accept calls from both users and applic
 
 ## How it works
 
-The daemon application uses the [OAuth 2.0 client credentials grant flow](v2-oauth2-client-creds-grant-flow) to acquire an access token for itself and not for the user. The access token that the app requests contains the permissions represented as roles. The client credential flow uses this set of permissions in place of user scopes for application tokens. You exposed these application permissions in the web API earlier, then granted them to the daemon app. The daemon app in this article uses [Microsoft Authentication Library for .NET](/en-us/entra/msal/dotnet/) to simplify the process of acquiring a token.
+The daemon application uses the [OAuth 2.0 client credentials grant flow](v2-oauth2-client-creds-grant-flow.md) to acquire an access token for itself and not for the user. The access token that the app requests contains the permissions represented as roles. The client credential flow uses this set of permissions in place of user scopes for application tokens. You exposed these application permissions in the web API earlier, then granted them to the daemon app. The daemon app in this article uses [Microsoft Authentication Library for .NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/) to simplify the process of acquiring a token.
 
 On the API side, a sample .NET web API, the API must verify that the access token has the required permissions (application permissions). The web API rejects access tokens that don't have the required permissions.
 
@@ -654,11 +654,11 @@ On the API side, a sample .NET web API, the API must verify that the access toke
 ## Related content
 
 # [Node](#tab/node-external)
-- [Acquire an access token, then call a web API in your own Node.js daemon app](/en-us/entra/external-id/customers/tutorial-daemon-node-call-api-prepare-tenant).
-- [Use a client certificate instead of a secret for authentication in your Node.js confidential app](/en-us/entra/external-id/customers/how-to-web-app-node-use-certificate).
+- [Acquire an access token, then call a web API in your own Node.js daemon app](https://learn.microsoft.com/en-us/entra/external-id/customers/tutorial-daemon-node-call-api-prepare-tenant).
+- [Use a client certificate instead of a secret for authentication in your Node.js confidential app](https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-web-app-node-use-certificate).
 
 # [.NET](#tab/asp-dot-net-core-external)
-- [Use our multi-part tutorial series to build this .NET daemon app from scratch](/en-us/entra/external-id/customers/tutorial-daemon-dotnet-call-api-prepare-tenant)
+- [Use our multi-part tutorial series to build this .NET daemon app from scratch](https://learn.microsoft.com/en-us/entra/external-id/customers/tutorial-daemon-dotnet-call-api-prepare-tenant)
 
 ---
 

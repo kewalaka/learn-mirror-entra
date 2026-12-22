@@ -44,11 +44,11 @@ Azure AD Connect V1 is retired as of August 31, 2022 and is no longer supported.
 
 ## Consider moving to Microsoft Entra Cloud Sync
 
-Microsoft Entra Cloud Sync is the new sync client that works from the cloud and allows customers to set up and manage their sync preferences online. We recommend that you use Cloud Sync because we are introducing new features that improve the sync experiences through Cloud Sync. You can avoid future migrations by choosing Cloud Sync if that's the right option for you. Use the [supported sync scenarios comparison](../common-scenarios) to see if Cloud Sync is the right sync client for you.
+Microsoft Entra Cloud Sync is the new sync client that works from the cloud and allows customers to set up and manage their sync preferences online. We recommend that you use Cloud Sync because we are introducing new features that improve the sync experiences through Cloud Sync. You can avoid future migrations by choosing Cloud Sync if that's the right option for you. Use the [supported sync scenarios comparison](../common-scenarios.md) to see if Cloud Sync is the right sync client for you.
 
 View the following video to understand how Cloud sync provides value to your business.
 
-For more information, see [What is cloud sync?](/en-us/azure/active-directory/cloud-sync/what-is-cloud-sync)
+For more information, see [What is cloud sync?](https://learn.microsoft.com/en-us/azure/active-directory/cloud-sync/what-is-cloud-sync)
 
 ## What are the major changes?
 
@@ -58,7 +58,7 @@ The previous versions of Microsoft Entra Connect shipped with a SQL Server 2012 
 
 ### MSAL authentication library
 
-The previous versions of Microsoft Entra Connect shipped with the ADAL authentication library. This library is deprecated as of December 2022. The V2 release ships with the newer MSAL library. For more information, see [Overview of the MSAL library](../../../identity-platform/msal-overview).
+The previous versions of Microsoft Entra Connect shipped with the ADAL authentication library. This library is deprecated as of December 2022. The V2 release ships with the newer MSAL library. For more information, see [Overview of the MSAL library](../../../identity-platform/msal-overview.md).
 
 ### Visual C++ Redist 14
 
@@ -70,13 +70,13 @@ Important
 
 Version 2.3.20.0 is a security update. With this update, Microsoft Entra Connect requires TLS 1.2. Ensure that you have TLS 1.2 enabled before updating to this version.
 
-All versions of [Windows Server support TLS 1.2](/en-us/windows-server/security/tls/tls-ssl-schannel-ssp-overview). If TLS 1.2 is not enabled on your server, you need to enable this before you can deploy Microsoft Entra Connect V2.0.
+All versions of [Windows Server support TLS 1.2](https://learn.microsoft.com/en-us/windows-server/security/tls/tls-ssl-schannel-ssp-overview). If TLS 1.2 is not enabled on your server, you need to enable this before you can deploy Microsoft Entra Connect V2.0.
 
-For a PowerShell script to check whether TLS 1.2 is enabled, see [PowerShell script to check TLS](reference-connect-tls-enforcement#powershell-script-to-check-tls-12)
+For a PowerShell script to check whether TLS 1.2 is enabled, see [PowerShell script to check TLS](reference-connect-tls-enforcement.md#powershell-script-to-check-tls-12)
 
-For more information about TLS 1.2, see [Microsoft Security Advisory 2960358](/en-us/security-updates/SecurityAdvisories/2015/2960358). For more information on enabling TLS 1.2, see [how to enable TLS 1.2](reference-connect-tls-enforcement)
+For more information about TLS 1.2, see [Microsoft Security Advisory 2960358](https://learn.microsoft.com/en-us/security-updates/SecurityAdvisories/2015/2960358). For more information on enabling TLS 1.2, see [how to enable TLS 1.2](reference-connect-tls-enforcement.md)
 
-TLS1.0 and TLS 1.1 are protocols that are deemed unsafe. Microsoft is deprecating them. This release of Microsoft Entra Connect only supports TLS 1.2. All versions of Windows Server that are supported for Microsoft Entra Connect V2 already default to TLS 1.2. If your server doesn't support TLS 1.2 you'll need to enable this before you can deploy Microsoft Entra Connect V2. For more information, see [TLS 1.2 enforcement for Microsoft Entra Connect](reference-connect-tls-enforcement).
+TLS1.0 and TLS 1.1 are protocols that are deemed unsafe. Microsoft is deprecating them. This release of Microsoft Entra Connect only supports TLS 1.2. All versions of Windows Server that are supported for Microsoft Entra Connect V2 already default to TLS 1.2. If your server doesn't support TLS 1.2 you'll need to enable this before you can deploy Microsoft Entra Connect V2. For more information, see [TLS 1.2 enforcement for Microsoft Entra Connect](reference-connect-tls-enforcement.md).
 
 ### All binaries signed with SHA2
 
@@ -90,13 +90,13 @@ SQL Server 2019 requires Windows Server 2016 or newer as a server operating syst
 
 You can't install this version on an older Windows Server version. We suggest you upgrade your Microsoft Entra Connect server to Windows Server 2019, which is the most recent version of the Windows Server operating system.
 
-This [article](/en-us/windows-server/get-started/install-upgrade-migrate) describes the upgrade from older Windows Server versions to Windows Server 2019.
+This [article](https://learn.microsoft.com/en-us/windows-server/get-started/install-upgrade-migrate) describes the upgrade from older Windows Server versions to Windows Server 2019.
 
 ### PowerShell 5.0
 
 This release of Microsoft Entra Connect contains several cmdlets that require PowerShell 5.0, so this requirement is a new prerequisite for Microsoft Entra Connect.
 
-More details about PowerShell prerequisites can be found [here](/en-us/powershell/scripting/windows-powershell/install/windows-powershell-system-requirements#windows-powershell-50).
+More details about PowerShell prerequisites can be found [here](https://learn.microsoft.com/en-us/powershell/scripting/windows-powershell/install/windows-powershell-system-requirements#windows-powershell-50).
 
 Note
 
@@ -110,9 +110,9 @@ This upgrade is especially important since we've had to update our prerequisites
 
 **Is there any new functionality I need to know about?** No – the V2.0 release doesn't contain any new functionality. This release only contains updates of some of the foundational components on Microsoft Entra Connect.
 
-**Can I upgrade from any previous version to V2?** Yes – upgrades from any previous version of Microsoft Entra Connect to Microsoft Entra Connect V2 is supported. Follow the guidance in [this article](how-to-upgrade-previous-version) to determine what is the best upgrade strategy for you. Before upgrading, you should consider moving to Microsoft Entra Cloud Sync.
+**Can I upgrade from any previous version to V2?** Yes – upgrades from any previous version of Microsoft Entra Connect to Microsoft Entra Connect V2 is supported. Follow the guidance in [this article](how-to-upgrade-previous-version.md) to determine what is the best upgrade strategy for you. Before upgrading, you should consider moving to Microsoft Entra Cloud Sync.
 
-**Can I export the configuration of my current server and import it in Microsoft Entra Connect V2?** Yes, you can do that, and it's a great way to migrate to Microsoft Entra Connect V2 – especially if you're also upgrading to a new operating system version. You can read more about the Import/export configuration feature and how you can use it in this [article](how-to-connect-import-export-config).
+**Can I export the configuration of my current server and import it in Microsoft Entra Connect V2?** Yes, you can do that, and it's a great way to migrate to Microsoft Entra Connect V2 – especially if you're also upgrading to a new operating system version. You can read more about the Import/export configuration feature and how you can use it in this [article](how-to-connect-import-export-config.md).
 
 **I have enabled auto upgrade for Microsoft Entra Connect – will I get this new version automatically?** Yes - your Microsoft Entra Connect server is upgraded to the latest release if you enabled the auto-upgrade feature. However, we can only upgrade your server if you're using Windows Server 2016 or newer and you enabled TLS 1.2.
 
@@ -120,7 +120,7 @@ This upgrade is especially important since we've had to update our prerequisites
 
 **I use an external SQL database and don't use SQL 2012 LocalDb – do I still have to upgrade?** Yes, you still need to upgrade to remain in a supported state even if you don't use SQL Server 2012, due to the TLS1.0/1.1 and ADAL deprecation. Note that SQL Server 2012 can still be used as an external SQL database with Microsoft Entra Connect V2. The SQL 2019 drivers in Microsoft Entra Connect V2 are compatible with SQL Server 2012.
 
-**After the upgrade of my Microsoft Entra Connect instance to V2, will the SQL 2012 components automatically get uninstalled?** No, the upgrade to SQL 2019 doesn't remove any SQL 2012 components from your server. If you no longer need these components, then you should follow [the SQL Server uninstallation instructions](/en-us/sql/sql-server/install/uninstall-an-existing-instance-of-sql-server-setup).
+**After the upgrade of my Microsoft Entra Connect instance to V2, will the SQL 2012 components automatically get uninstalled?** No, the upgrade to SQL 2019 doesn't remove any SQL 2012 components from your server. If you no longer need these components, then you should follow [the SQL Server uninstallation instructions](https://learn.microsoft.com/en-us/sql/sql-server/install/uninstall-an-existing-instance-of-sql-server-setup).
 
 **What happens if I don't upgrade?** Until one of the components that are being retired are actually deprecated, you won't see any impact. Microsoft Entra Connect keeps on working.
 

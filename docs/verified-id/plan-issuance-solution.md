@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-It’s important to plan your issuance solution so that in addition to issuing credentials, you have a complete view of the architectural and business impacts of your solution. If you haven’t, review the [Microsoft Entra Verified ID architecture overview](introduction-to-verifiable-credentials-architecture) for foundational information.
+It’s important to plan your issuance solution so that in addition to issuing credentials, you have a complete view of the architectural and business impacts of your solution. If you haven’t, review the [Microsoft Entra Verified ID architecture overview](introduction-to-verifiable-credentials-architecture.md) for foundational information.
 
 ## Scope of guidance
 
@@ -49,7 +49,7 @@ As part of your plan for an issuance solution, you must design a solution that e
 
 ### Microsoft VC issuance solution architecture
 
-![Diagram showing the various components of an issuance solution.](media/plan-issuance-solution/plan-for-issuance-solution-architecture.png)
+![Diagram showing the various components of an issuance solution.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-issuance-solution/plan-for-issuance-solution-architecture.png)
 
 ### Microsoft Entra tenant
 
@@ -59,7 +59,7 @@ Each tenant uses the multitenant Microsoft Entra Verified ID service, and has a 
 
 ### Microsoft Azure services
 
-![Diagram showing components of an issuance solution, focusing on Azure services.](media/plan-issuance-solution/plan-for-issuance-solution-azure-services.png)
+![Diagram showing components of an issuance solution, focusing on Azure services.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-issuance-solution/plan-for-issuance-solution-azure-services.png)
 
 The **Azure Key Vault** service stores your issuer keys, which are generated when you initiate the Microsoft Entra Verified ID issuance service. The keys and metadata are used to execute credential management operations and provide message security.
 
@@ -67,14 +67,14 @@ Each issuer has a single key set used for signing, updating, and recovery. This 
 
 **Microsoft Entra Verified ID Service** is used to store credential metadata and definitions; specifically, the rules and display definitions for your credentials.
 
-- Display definitions determine how claims are displayed in the holder’s wallet and also includes branding and other elements. The Display definition can be localized into multiple languages. See [How to customize your verifiable credentials](credential-design).
+- Display definitions determine how claims are displayed in the holder’s wallet and also includes branding and other elements. The Display definition can be localized into multiple languages. See [How to customize your verifiable credentials](credential-design.md).
 - Rules are an issuer-defined model that describes the required inputs of a verifiable credential. Rules also define trusted input sources, and the mapping of input claims to output claims stored in the VC. Depending on the type of attestation defined in the rules definition, the input claims can come from different providers. Input claims may come from an OIDC Identity Provider, from an id\_token\_hint, or from self-asserted claims during issuance via user input in the wallet.
 
     - **Input** – A subset of the model in the rules file for client consumption. The subset must describe the set of inputs, where to obtain the inputs and the endpoint to call to obtain a verifiable credential.
 
 ### Microsoft Entra Verified ID service
 
-![Diagram of Microsoft Entra Verified ID service.](media/plan-issuance-solution/plan-for-issuance-solution-verifiable-credentials-vc-services.png)
+![Diagram of Microsoft Entra Verified ID service.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-issuance-solution/plan-for-issuance-solution-verifiable-credentials-vc-services.png)
 
 The Microsoft Entra Verified ID service enables you to issue and revoke VCs based on your configuration. The service:
 
@@ -85,19 +85,19 @@ The Microsoft Entra Verified ID service enables you to issue and revoke VCs base
 
 ### Trust system
 
-![Screenshot highlighting the trust system in the architecture.](media/plan-issuance-solution/plan-for-issuance-solution-ion.png)
+![Screenshot highlighting the trust system in the architecture.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-issuance-solution/plan-for-issuance-solution-ion.png)
 
 Microsoft Entra Verified ID currently supports Web as trust system [DID Web](https://w3c-ccg.github.io/did-method-web/), where the DID document is hosted on the issuer’s web server.
 
 ### Microsoft Authenticator application
 
-![Diagram showing Microsoft Authenticator as the wallet of the verifiable credential solution.](media/plan-issuance-solution/plan-for-issuance-solution-authenticator.png)
+![Diagram showing Microsoft Authenticator as the wallet of the verifiable credential solution.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-issuance-solution/plan-for-issuance-solution-authenticator.png)
 
 Microsoft Authenticator is the mobile application. The Authenticator orchestrates the interactions between the user, the Microsoft Entra Verified ID service and the contract used to issue VCs. It acts as a digital wallet in which the holder of the VC stores the VC, including the private key of the subject of the VC. Authenticator is also the mechanism used to present VCs for verification.
 
 ### Issuance business logic
 
-![Diagram showing the Verified ID issuance business logic.](media/plan-issuance-solution/plan-for-issuance-solution-business-logic.png)
+![Diagram showing the Verified ID issuance business logic.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-issuance-solution/plan-for-issuance-solution-business-logic.png)
 
 Your issuance solution includes a web front end where users request a VC, an identity store and or other attribute store to obtain values for claims about the subject, and other backend services.
 
@@ -109,7 +109,7 @@ These services provide supporting roles that don't necessarily need to integrate
 - **Attribute stores** – Attribute stores might be outside of directory services and provide attributes needed to issue a VC. For example, a student information system might provide claims about degrees earned.
 - **Additional middle-tier services** that contain business rules for lookups, validating, billing, and any other runtime checks and workflows needed to issue credentials.
 
-For more information on setting up your web front end, see the tutorial [Configure your Microsoft Entra ID to issue verifiable credentials](verifiable-credentials-configure-tenant).
+For more information on setting up your web front end, see the tutorial [Configure your Microsoft Entra ID to issue verifiable credentials](verifiable-credentials-configure-tenant.md).
 
 ## Credential design considerations
 
@@ -131,11 +131,11 @@ With Microsoft Entra Verified ID, the most common credential use cases are:
 
 This kind of credential is a good fit for identity onboarding scenarios of new employees, partners, service providers, students, and other instances where identity verification is essential.
 
-![Diagram showing the identity verification use case.](media/plan-issuance-solution/plan-for-issuance-solution-identity-verification-use-case.png)
+![Diagram showing the identity verification use case.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-issuance-solution/plan-for-issuance-solution-identity-verification-use-case.png)
 
 **Proof of employment/membership**: a credential is issued to prove a relationship between the user and an institution. This kind of credential is a good fit to access loosely coupled business-to-business applications, such as retailers offering discounts to employees or students. One main value of VCs is their portability: Once issued, the user can use the VC in many scenarios.
 
-![Diagram showing the proof of employment use case.](media/plan-issuance-solution/plan-for-issuance-solution-employment-proof-use-case.png)
+![Diagram showing the proof of employment use case.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-issuance-solution/plan-for-issuance-solution-employment-proof-use-case.png)
 
 For more use cases, see [Verifiable Credentials Use Cases (w3.org)](https://www.w3.org/TR/vc-use-cases/).
 
@@ -149,7 +149,7 @@ Common schemas are an area where standards are still emerging. One example of su
 
 After establishing the use case for a credential, you need to decide the credential type and what attributes to include in the credential. Verifiers can read the claims in the VC presented by the users.
 
-All verifiable credentials must declare their *type* in their [rules definition](rules-and-display-definitions-model#rulesmodel-type). The credential type distinguishes a verifiable credentials schema from other credentials and it ensures interoperability between issuers and verifiers. To indicate a credential type, provide one or more credential types that the credential satisfies. Each type is a unique string. Often, a URI is used to ensure global uniqueness. The URI doesn't need to be addressable. It's treated as a string. As an example, a diploma credential issued by Contoso University might declare the following types:
+All verifiable credentials must declare their *type* in their [rules definition](rules-and-display-definitions-model.md#rulesmodel-type). The credential type distinguishes a verifiable credentials schema from other credentials and it ensures interoperability between issuers and verifiers. To indicate a credential type, provide one or more credential types that the credential satisfies. Each type is a unique string. Often, a URI is used to ensure global uniqueness. The URI doesn't need to be addressable. It's treated as a string. As an example, a diploma credential issued by Contoso University might declare the following types:
 
 | **Type** | **Purpose** |
 | --- | --- |
@@ -161,7 +161,7 @@ In addition to the industry-specific standards and schemas that might be applica
 
 - **Minimize private information**: Meet the use cases with the minimal amount of private information necessary. For example, a VC used for e-commerce websites that offers discounts to employees and alumni can be fulfilled by presenting the credential with just the first and last name claims. Additional information such as hiring date, title, department, aren't needed.
 - **Favor abstract claims**: Each claim should meet the need while minimizing the detail. For example, a claim named “ageOver” with discrete values such as 13, 21, 60, is more abstract than a date of birth claim.
-- **Plan for revocability**: Define an index claim to enable mechanisms to find and revoke credentials. You're limited to defining one index claim per contract. It's important to note that values for indexed claims aren't stored in the backend, only a hash of the claim value. For more information, see [Revoke a previously issued verifiable credential](how-to-issuer-revoke).
+- **Plan for revocability**: Define an index claim to enable mechanisms to find and revoke credentials. You're limited to defining one index claim per contract. It's important to note that values for indexed claims aren't stored in the backend, only a hash of the claim value. For more information, see [Revoke a previously issued verifiable credential](how-to-issuer-revoke.md).
 
 For other considerations on credential attributes, refer to the [Verifiable Credentials Data Model 1.0 (w3.org)](https://www.w3.org/TR/vc-data-model/) specification.
 
@@ -178,13 +178,13 @@ The following section covers areas to consider when planning for performance:
 
 Model based on throughput:
 
-- The Issuer service is subject to [Azure Key Vault service limits](/en-us/azure/key-vault/general/service-limits).
+- The Issuer service is subject to [Azure Key Vault service limits](https://learn.microsoft.com/en-us/azure/key-vault/general/service-limits).
 - For Azure Key Vault, there are three signing operations involved in each VC issuance:
 
     - One for issuance request from the website
     - One for the VC created
     - One for the contract download
-- You can't control throttling; however, review the [Azure Key Vault throttling guidance](/en-us/azure/key-vault/general/overview-throttling).
+- You can't control throttling; however, review the [Azure Key Vault throttling guidance](https://learn.microsoft.com/en-us/azure/key-vault/general/overview-throttling).
 - If you're planning a large rollout and onboarding of VCs, consider batching VC creation to ensure you don't exceed limits.
 
 As part of your plan for performance, determine what you monitor to better understand the performance of the solution. In addition to application-level website monitoring, consider the following as you define your VC issuance monitoring strategy:
@@ -204,7 +204,7 @@ For scalability, consider implementing metrics for the following items:
     - Time spent (latency)
 - Monitor Azure Key Vault using the following link:
 
-    - [Azure Key Vault monitoring and alerting](/en-us/azure/key-vault/general/alert)
+    - [Azure Key Vault monitoring and alerting](https://learn.microsoft.com/en-us/azure/key-vault/general/alert)
 - Monitor the components used for your business logic layer.
 
 ### Plan for reliability
@@ -213,7 +213,7 @@ To plan for reliability:
 
 - After you define your availability and redundancy goals, use the following guides to understand how to achieve your goals:
 
-    - [Azure Key Vault availability and redundancy - Azure Key Vault](/en-us/azure/key-vault/general/disaster-recovery-guidance)
+    - [Azure Key Vault availability and redundancy - Azure Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/general/disaster-recovery-guidance)
 - For frontend and business layer, your solution can manifest in an unlimited number of ways. As with any solution, for the dependencies you identify, ensure that the dependencies are resilient and monitored.
 
 If the rare event that the Microsoft Entra Verified ID issuance service or Azure Key Vault services become unavailable, the entire solution becomes unavailable.
@@ -224,7 +224,7 @@ Your organization may have specific compliance needs related to your industry, t
 
 **Data residency**: The Microsoft Entra Verified ID issuance service is deployed in a subset of Azure regions. The service is used for compute functions only. Values of verifiable credentials aren't stored in Microsoft systems. However, as part of the issuance process, personal data is sent and used when issuing VCs. Using the VC service shouldn't impact data residency requirements. If you store any personal information as a part of identity verification, ensure you store it in a manner and region that meets your compliance requirements. For Azure-related guidance, visit the [Microsoft Trust Center](https://www.microsoft.com/trust-center/product-overview?msockid=2ce50c5bc6a76e4f228818f9c7c66f79).
 
-**Revoking credentials**: Determine if your organization needs to revoke credentials. For example, an admin may need to revoke credentials when an employee leaves the company. For more information, see [Revoke a previously issued verifiable credential](how-to-issuer-revoke).
+**Revoking credentials**: Determine if your organization needs to revoke credentials. For example, an admin may need to revoke credentials when an employee leaves the company. For more information, see [Revoke a previously issued verifiable credential](how-to-issuer-revoke.md).
 
 **Expiring credentials**: Determine how your credentials expire. For example, if you issue a VC as proof of having a driver’s license, it might expire after a few years. Other VCs can have a shorter validity to ensure users come back periodically to update their VC.
 
@@ -244,15 +244,15 @@ As part of your design considerations focused on security, consider the followin
 - For key management:
 
     - Create a dedicated Key Vault for VC issuance. Limit Azure Key Vault permissions to the Microsoft Entra Verified ID issuance service and the issuance service frontend website service principal.
-    - Treat Azure Key Vault as a highly privileged system - Azure Key Vault issues credentials to customers. No human identities should have standing permissions over the Azure Key Vault service. Administrators should have only just-in-time access to Key Vault. For more best practices for Azure Key Vault usage, refer to [Azure Security Baseline for Key Vault](/en-us/security/benchmark/azure/baselines/key-vault-security-baseline).
+    - Treat Azure Key Vault as a highly privileged system - Azure Key Vault issues credentials to customers. No human identities should have standing permissions over the Azure Key Vault service. Administrators should have only just-in-time access to Key Vault. For more best practices for Azure Key Vault usage, refer to [Azure Security Baseline for Key Vault](https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/key-vault-security-baseline).
 - For service principal that represents the issuance frontend website:
 
-    - Define a dedicated service principal to authorize access Azure Key Vault. If your website is on Azure, use an [Azure Managed Identity](../identity/managed-identities-azure-resources/overview).
+    - Define a dedicated service principal to authorize access Azure Key Vault. If your website is on Azure, use an [Azure Managed Identity](../identity/managed-identities-azure-resources/overview.md).
     - Treat the service principal that represents the website and the user as a single trust boundary. While it's possible to create multiple websites, there's only one key set for the issuance solution.
 
 For security logging and monitoring, we recommend the following items:
 
-- Enable logging and alerting of Azure Key Vault to track credential issuance operations, key extraction attempts, permission changes, and to monitor and send alert for configuration changes. More information can be found at [How to enable Key Vault logging](/en-us/azure/key-vault/general/howto-logging).
+- Enable logging and alerting of Azure Key Vault to track credential issuance operations, key extraction attempts, permission changes, and to monitor and send alert for configuration changes. More information can be found at [How to enable Key Vault logging](https://learn.microsoft.com/en-us/azure/key-vault/general/howto-logging).
 - Archive logs in a security information and event management (SIEM) systems, such as [Microsoft Sentinel](https://azure.microsoft.com/services/azure-sentinel) for long-term retention.
 - Mitigate spoofing risks by using the following
 
@@ -261,10 +261,10 @@ For security logging and monitoring, we recommend the following items:
     - Trusted branding the end user recognizes.
 - Mitigate distributed denial of service (DDOS) and Key Vault resource exhaustion risks. Every request that triggers a VC issuance request generates Key Vault signing operations that accrue towards service limits. We recommend protecting traffic by incorporating authentication or captcha before generating issuance requests.
 
-For guidance on managing your Azure environment, we recommend you review the [Microsoft cloud security benchmark](/en-us/security/benchmark/azure/) and [Securing Azure environments with Microsoft Entra ID](https://aka.ms/AzureADSecuredAzure). These guides provide best practices for managing the underlying Azure resources, including Azure Key Vault, Azure Storage, websites, and other Azure-related services and capabilities.
+For guidance on managing your Azure environment, we recommend you review the [Microsoft cloud security benchmark](https://learn.microsoft.com/en-us/security/benchmark/azure/) and [Securing Azure environments with Microsoft Entra ID](https://aka.ms/AzureADSecuredAzure). These guides provide best practices for managing the underlying Azure resources, including Azure Key Vault, Azure Storage, websites, and other Azure-related services and capabilities.
 
 ## Other considerations
 
 When you complete your POC, gather all the information and documentation generated, and consider tearing down the issuer configuration.
 
-For more information on Key Vault implementation and operation, refer to [Best practices to use Key Vault](/en-us/azure/key-vault/general/best-practices). For more information on Securing your Microsoft Entra tenants using Microsoft Entra ID, refer to [Introduction to delegated administration and isolated environments](https://aka.ms/AzureADSecuredAzure).
+For more information on Key Vault implementation and operation, refer to [Best practices to use Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/general/best-practices). For more information on Securing your Microsoft Entra tenants using Microsoft Entra ID, refer to [Introduction to delegated administration and isolated environments](https://aka.ms/AzureADSecuredAzure).

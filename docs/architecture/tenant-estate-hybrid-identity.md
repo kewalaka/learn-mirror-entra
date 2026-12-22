@@ -39,12 +39,12 @@ Designing your Microsoft Entra **tenant estate** — the set of tenants your org
 
 This article series describes the following common tenant architecture patterns that Microsoft has observed across real-world deployments.
 
-- [Microsoft Entra tenant estate guidance introduction](tenant-estate-guide)
-- [Primary production tenant](tenant-estate-primary)
-- [Collaborating production tenants](tenant-estate-collaborating)
-- [Nonproduction environments](tenant-estate-nonproduction)
-- [Isolated tenants for critical production systems](tenant-estate-critical-production)
-- [Isolated tenants for business partner access](tenant-estate-business-partner)
+- [Microsoft Entra tenant estate guidance introduction](tenant-estate-guide.md)
+- [Primary production tenant](tenant-estate-primary.md)
+- [Collaborating production tenants](tenant-estate-collaborating.md)
+- [Nonproduction environments](tenant-estate-nonproduction.md)
+- [Isolated tenants for critical production systems](tenant-estate-critical-production.md)
+- [Isolated tenants for business partner access](tenant-estate-business-partner.md)
 
 This article describes hybrid identity and isolation. A multitenant architecture can provide strong isolation at the cloud layer. However, many organizations operate a hybrid identity model. Hybrid identity supports resource access and device management across on-premises and cloud environments. However, it increases attack surface and operational complexity. It requires a larger investment to deploy, monitor, and maintain.
 

@@ -34,14 +34,14 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Acquire a token to call a web API using integrated Windows authentication (desktop app) - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 To sign in a domain user on a domain or Microsoft Entra joined machine, use integrated Windows authentication (IWA).
 
 ## Constraints
 
 - Integrated Windows authentication is available for *federated+* users only, that is, users created in Active Directory and backed by Microsoft Entra ID. Users created directly in Microsoft Entra ID without Active Directory backing, known as *managed* users, can't use this authentication flow. This limitation doesn't affect the username and password flow.
-- IWA doesn't bypass [multifactor authentication (MFA)](../identity/authentication/concept-mfa-howitworks). If MFA is configured, IWA might fail if an MFA challenge is required, because MFA requires user interaction.
+- IWA doesn't bypass [multifactor authentication (MFA)](../identity/authentication/concept-mfa-howitworks.md). If MFA is configured, IWA might fail if an MFA challenge is required, because MFA requires user interaction.
 
     IWA is non-interactive, but MFA requires user interactivity. You don't control when the identity provider requests MFA to be performed, the tenant admin does. From our observations, MFA is required when you sign in from a different country/region, when not connected via VPN to a corporate network, and sometimes even when connected via VPN. Don't expect a deterministic set of rules. Microsoft Entra ID uses AI to continuously learn if MFA is required. Fall back to a user prompt like interactive authentication or device code flow if IWA fails.
 - The authority passed in `PublicClientApplicationBuilder` needs to be:
@@ -55,12 +55,12 @@ To sign in a domain user on a domain or Microsoft Entra joined machine, use inte
     - Or, the tenant admin must have previously consented to all users in the tenant to use the application.
     - In other words:
         - Either you as a developer selected the **Grant** button in the Azure portal for yourself.
-        - Or, a tenant admin selected the **Grant/revoke admin consent for {tenant domain}** button on the **API permissions** tab of the registration for the application. For more information, see [Add permissions to access your web API](quickstart-configure-app-access-web-apis#add-permissions-to-access-your-web-api).
-        - Or, you've provided a way for users to consent to the application. For more information, see [Requesting individual user consent](permissions-consent-overview#user-consent).
-        - Or, you've provided a way for the tenant admin to consent to the application. For more information, see [Admin consent](permissions-consent-overview#administrator-consent).
+        - Or, a tenant admin selected the **Grant/revoke admin consent for {tenant domain}** button on the **API permissions** tab of the registration for the application. For more information, see [Add permissions to access your web API](quickstart-configure-app-access-web-apis.md#add-permissions-to-access-your-web-api).
+        - Or, you've provided a way for users to consent to the application. For more information, see [Requesting individual user consent](permissions-consent-overview.md#user-consent).
+        - Or, you've provided a way for the tenant admin to consent to the application. For more information, see [Admin consent](permissions-consent-overview.md#administrator-consent).
 - This flow is enabled for .NET desktop, .NET, and UWP apps.
 
-For more information on consent, see the [Microsoft identity platform permissions and consent](permissions-consent-overview).
+For more information on consent, see the [Microsoft identity platform permissions and consent](permissions-consent-overview.md).
 
 ## Learn how to use it
 
@@ -151,7 +151,7 @@ static async Task GetATokenForGraph()
 }
 ```
 
-For the list of possible modifiers on AcquireTokenByIntegratedWindowsAuthentication, see [AcquireTokenByIntegratedWindowsAuthParameterBuilder](/en-us/dotnet/api/microsoft.identity.client.acquiretokenbyintegratedwindowsauthparameterbuilder#methods).
+For the list of possible modifiers on AcquireTokenByIntegratedWindowsAuthentication, see [AcquireTokenByIntegratedWindowsAuthParameterBuilder](https://learn.microsoft.com/en-us/dotnet/api/microsoft.identity.client.acquiretokenbyintegratedwindowsauthparameterbuilder#methods).
 
 # [Java](#tab/java)
 This extract is from the [MSAL Java code samples](https://github.com/AzureAD/microsoft-authentication-library-for-java/blob/dev/msal4j-sdk/src/samples/public-client/IntegratedWindowsAuthenticationFlow.java).

@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 Welcome! This probably isn't the page you were expecting. We're currently working on a fix, but for now, please use the link below - it should take you to the right article:
 
 > 
-> [Quickstart: Sign in users and call Microsoft Graph from an Android app](quickstart-mobile-app-android-sign-in)
+> [Quickstart: Sign in users and call Microsoft Graph from an Android app](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-mobile-app-android-sign-in)
 
 We apologize for the inconvenience and appreciate your patience while we work to get this resolved.
 
@@ -56,7 +56,7 @@ Applications must be represented by an app object in Microsoft Entra ID so that 
 
 For the code sample in this quickstart to work, add a **Redirect URI** compatible with the Auth broker.
 
-![Already configured](media/quickstart-v2-android/green-check.png) Your application is configured with these attributes
+![Already configured](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-v2-android/green-check.png) Your application is configured with these attributes
 
 ### Step 2: Download the project
 
@@ -66,7 +66,7 @@ Run the project using Android Studio.
 
 We have configured your project with values of your app's properties and it's ready to run. The sample app starts on the **Single Account Mode** screen. A default scope, **user.read**, is provided by default, which is used when reading your own profile data during the Microsoft Graph API call. The URL for the Microsoft Graph API call is provided by default. You can change both of these if you wish.
 
-![MSAL sample app showing single and multiple account usage](media/quickstart-v2-android/quickstart-sample-app.png)
+![MSAL sample app showing single and multiple account usage](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-v2-android/quickstart-sample-app.png)
 
 Use the app menu to change between single and multiple account modes.
 
@@ -83,7 +83,7 @@ Note
 
 ## How the sample works
 
-![Screenshot of the sample app](media/quickstart-v2-android/android-intro.svg)
+![Screenshot of the sample app](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-v2-android/android-intro.svg)
 
 The code is organized into fragments that show how to write a single and multiple accounts MSAL app. The code files are organized as follows:
 
@@ -303,7 +303,7 @@ private void callGraphAPI(final IAuthenticationResult authenticationResult) {
 
 This is the configuration file for a MSAL app that uses a single account.
 
-See [Understand the Android MSAL configuration file](msal-configuration) for an explanation of these fields.
+See [Understand the Android MSAL configuration file](https://learn.microsoft.com/en-us/entra/identity-platform/msal-configuration) for an explanation of these fields.
 
 Note the presence of `"account_mode" : "SINGLE"`, which configures this app to use a single account.
 
@@ -458,7 +458,7 @@ mMultipleAccountApp.removeAccount(accountList.get(accountListSpinner.getSelected
 
 This is the configuration file for a MSAL app that uses multiple accounts.
 
-See [Understand the Android MSAL configuration file](msal-configuration) for an explanation of the various fields.
+See [Understand the Android MSAL configuration file](https://learn.microsoft.com/en-us/entra/identity-platform/msal-configuration) for an explanation of the various fields.
 
 Unlike the auth_config_single_account.json configuration file, this config file has `"account_mode" : "MULTIPLE"` instead of `"account_mode" : "SINGLE"` because this is a multiple account app.
 
@@ -485,4 +485,4 @@ Unlike the auth_config_single_account.json configuration file, this config file 
 
 ## Help and support
 
-If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options).
+If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options.md).

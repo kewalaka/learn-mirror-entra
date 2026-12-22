@@ -67,7 +67,7 @@ Starting with version 2.0.2, Microsoft Single Sign-on for Linux uses `Microsoft 
 
 - Existing devices upgraded from earlier versions must be re-joined and re-enrolled.
 - Before deploying version 2.0.2 or later, administrators must ensure that users are permitted by the `Users may join devices to Microsoft Entra` setting in Microsoft Entra admin center &gt; Devices &gt; Device settings. The `Users may register their devices with Microsoft Entra` setting is no longer sufficient.
-- For more information, see [Manage Device Identities](manage-device-identities) in Microsoft Entra ID.
+- For more information, see [Manage Device Identities](manage-device-identities.md) in Microsoft Entra ID.
 
 ## Instructions to add package repositories
 
@@ -203,7 +203,7 @@ To add the appropriate package repository for your Linux distribution, follow th
 
 ### 3.0.2 - April 27, 2026
 
-**Support for Ubuntu 26.04 LTS and notice of deprecation for Ubuntu 22.04 LTS** Microsoft Intune now supports Ubuntu 26.04 LTS. Support for Ubuntu 22.04 LTS ends in August 2026. Devices already enrolled on Ubuntu 22.04 remain enrolled, but you should notify users to upgrade to a supported Ubuntu version. You can identify devices running Ubuntu 22.04 in the Intune admin center by going to Devices &gt; All devices, filtering by Linux, and adding the OS version column. For more information, see [Enroll Linux desktop devices in Microsoft Intune](/en-us/intune/device-enrollment/guide-linux).
+**Support for Ubuntu 26.04 LTS and notice of deprecation for Ubuntu 22.04 LTS** Microsoft Intune now supports Ubuntu 26.04 LTS. Support for Ubuntu 22.04 LTS ends in August 2026. Devices already enrolled on Ubuntu 22.04 remain enrolled, but you should notify users to upgrade to a supported Ubuntu version. You can identify devices running Ubuntu 22.04 in the Intune admin center by going to Devices &gt; All devices, filtering by Linux, and adding the OS version column. For more information, see [Enroll Linux desktop devices in Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-enrollment/guide-linux).
 
 **Fixes/Improvements**
 
@@ -331,7 +331,7 @@ Preview update to use a newly rewritten C++ broker instead of the previous Java-
 
 ### Broker Support for MSAL Python and MSAL .NET on Linux - June 13, 2025
 
-- As of 2.0.1, the `microsoft.identity.broker` now supports using [Using MSAL Python with an Auth Broker on Linux](/en-us/entra/msal/python/advanced/linux-broker-py) and [Using MSAL.NET with broker on Linux](/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/linux-dotnet-sdk) to make token requests via broker.
+- As of 2.0.1, the `microsoft.identity.broker` now supports using [Using MSAL Python with an Auth Broker on Linux](https://learn.microsoft.com/en-us/entra/msal/python/advanced/linux-broker-py) and [Using MSAL.NET with broker on Linux](https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/linux-dotnet-sdk) to make token requests via broker.
 
 ### 2.0.1 - November 18, 2024
 

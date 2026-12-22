@@ -52,7 +52,7 @@ To get started, you need the following items:
 
 To configure the integration of Spyglass into Microsoft Entra ID, you need to add Spyglass from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, enter **Spyglass** in the search box.
 4. Select **Spyglass** in the results panel and then add the app. Wait a few seconds while the app is added to your tenant.
@@ -61,17 +61,17 @@ To configure the integration of Spyglass into Microsoft Entra ID, you need to ad
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Spyglass** &gt; **Single sign-on**.
 3. Perform the following steps in the below section:
 
     a. Select **Go to application**.
 
-    ![Screenshot of showing the identity configuration.](common/go-to-application.png)
+    ![Screenshot of showing the identity configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/go-to-application.png)
 
     b. Copy **Application (client) ID** and **Directory (tenant) ID** and use it later in the Spyglass side configuration.
 
-    ![Screenshot of application client values.](media/spyglass-tutorial/application-id.png)
+    ![Screenshot of application client values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/spyglass-tutorial/application-id.png)
 
     c. Generate the **Issuer URL** using the following pattern : `https://login.microsoftonline.com/<Tenant_ID>/oauth2`
 
@@ -82,11 +82,11 @@ Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin ce
 
     a. Go to **Client secrets** tab and select **+New client secret**. b. Enter a valid **Description** in the textbox and select **Expires** days from the drop-down as per your requirement and select **Add**.
 
-    ![Screenshot of showing the client secrets value.](common/client-secret.png)
+    ![Screenshot of showing the client secrets value.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client-secret.png)
 
     c. Once you add a client secret, **Value** is generated. Copy the value and use it later in the Spyglass side configuration.
 
-    ![Screenshot of showing how to add a client secret.](common/client.png)
+    ![Screenshot of showing how to add a client secret.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client.png)
 
 Note
 
@@ -96,7 +96,7 @@ In the **Authentication** section, the **Redirect URIs** value is auto populate,
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -110,7 +110,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to Spyglass.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Spyglass**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment**dialog.

@@ -40,9 +40,9 @@ Global Secure Access integrates with Microsoft Sentinel, so organizations can st
 
 To integrate Global Secure Access with Microsoft Sentinel, you need the following configurations and permissions:
 
-- Microsoft Sentinel, enabled on a Log Analytics workspace. For more information, see [create a Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace).
+- Microsoft Sentinel, enabled on a Log Analytics workspace. For more information, see [create a Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace).
 - Global Secure Access, configured with traffic forwarding profiles such as Microsoft 365, Internet Access, and Private Access.
-- A Microsoft Entra ID data connector, configured according to the instructions in [Send data to Microsoft Sentinel using the Microsoft Entra ID data connector](/en-us/azure/sentinel/connect-azure-active-directory).
+- A Microsoft Entra ID data connector, configured according to the instructions in [Send data to Microsoft Sentinel using the Microsoft Entra ID data connector](https://learn.microsoft.com/en-us/azure/sentinel/connect-azure-active-directory).
 - An active Azure subscription.
 - **Microsoft Entra Security Administrator** role to configure diagnostic settings.
 - **Microsoft Sentinel Contributor** permissions for the resource group that the workspace belongs to, to install or manage solutions and configure analytics in the content hub.
@@ -52,7 +52,7 @@ To integrate Global Secure Access with Microsoft Sentinel, you need the followin
 
 To configure Microsoft Entra diagnostic settings so Global Secure Access can stream data to your Log Analytics workspace:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Diagnostic settings**. The **General** settings appear by default.
 3. Select **Add diagnostic setting** to create a new setting.
 4. Enter a **Diagnostic setting name**.
@@ -60,14 +60,14 @@ To configure Microsoft Entra diagnostic settings so Global Secure Access can str
 
     | Diagnostic setting category | Sentinel or Log Analytics table | Microsoft Entra navigation | What the portal shows | Main use cases |
     | --- | --- | --- | --- | --- |
-    | [NetworkAccessTrafficLogs](how-to-view-traffic-logs) | `NetworkAccessTraffic` | **Global Secure Access** &gt; **Monitor** &gt; **Traffic logs** | Transaction-level visibility for every HTTP and HTTPS request that flows through Global Secure Access (Internet, Microsoft 365, and Private Access). Shows destination, full URL (when TLS-inspected), user, device, app, policy, action, bytes, threat intelligence, and AI or agent signals. | Traffic investigation and forensics. Policy enforcement validation. Shadow IT and shadow AI discovery. Threat detection (command and control, risky destinations). Data exfiltration analysis. |
-    | [NetworkAccessConnectionEvents](how-to-view-traffic-logs) | `NetworkAccessConnectionEvents` | **Global Secure Access** &gt; **Monitor** &gt; **Connection logs** | Connection-level lifecycle view (start and end) with identity, device, point of presence (PoP) region, security profile, and policy decisions. One connection can map to many traffic rows. | Troubleshoot access and policy issues. Add device and user context to traffic. Cross-tenant access visibility. Geographic and PoP analysis. |
-    | [NetworkAccessGenerativeAIInsights](concept-generative-ai-insights) | `NetworkAccessGenerativeAIInsights` | **Global Secure Access** &gt; **Monitor** &gt; **Gen AI insights logs** | Visibility into generative AI and Model Context Protocol (MCP) activity, including prompt content, MCP client and server names, tool invocations, and transaction linkage to traffic logs. | Shadow AI and shadow MCP discovery. AI usage auditing and governance. Prompt-level inspection. AI agent behavior profiling. |
-    | [RemoteNetworkHealthLogs](how-to-remote-network-health-logs) | `RemoteNetworkHealthLogs` | **Global Secure Access** &gt; **Monitor** &gt; **Remote network health logs** | Health and performance of IPsec tunnels and Border Gateway Protocol (BGP) sessions for branch and remote networks, including status, uptime, throughput, and connect or disconnect events. | Branch and site connectivity monitoring. Tunnel-flapping detection. Service-level agreement (SLA) and availability tracking. Network operations troubleshooting. |
-    | [NetworkAccessAlerts](concept-alerts) | `NetworkAccessAlerts` | **Global Secure Access** &gt; **Monitor** &gt; **Alerts** | Security and policy alerts that Global Secure Access generates natively, with severity, description, related entities, and timestamps. Examples include the **Increased External Tenant Activity** alert, the **Token or Device Inconsistency** alert, and the **Unhealthy Remote Network** alert. | Real-time threat detection. Alert triage. Incident response. |
+    | [NetworkAccessTrafficLogs](how-to-view-traffic-logs.md) | `NetworkAccessTraffic` | **Global Secure Access** &gt; **Monitor** &gt; **Traffic logs** | Transaction-level visibility for every HTTP and HTTPS request that flows through Global Secure Access (Internet, Microsoft 365, and Private Access). Shows destination, full URL (when TLS-inspected), user, device, app, policy, action, bytes, threat intelligence, and AI or agent signals. | Traffic investigation and forensics. Policy enforcement validation. Shadow IT and shadow AI discovery. Threat detection (command and control, risky destinations). Data exfiltration analysis. |
+    | [NetworkAccessConnectionEvents](how-to-view-traffic-logs.md) | `NetworkAccessConnectionEvents` | **Global Secure Access** &gt; **Monitor** &gt; **Connection logs** | Connection-level lifecycle view (start and end) with identity, device, point of presence (PoP) region, security profile, and policy decisions. One connection can map to many traffic rows. | Troubleshoot access and policy issues. Add device and user context to traffic. Cross-tenant access visibility. Geographic and PoP analysis. |
+    | [NetworkAccessGenerativeAIInsights](concept-generative-ai-insights.md) | `NetworkAccessGenerativeAIInsights` | **Global Secure Access** &gt; **Monitor** &gt; **Gen AI insights logs** | Visibility into generative AI and Model Context Protocol (MCP) activity, including prompt content, MCP client and server names, tool invocations, and transaction linkage to traffic logs. | Shadow AI and shadow MCP discovery. AI usage auditing and governance. Prompt-level inspection. AI agent behavior profiling. |
+    | [RemoteNetworkHealthLogs](how-to-remote-network-health-logs.md) | `RemoteNetworkHealthLogs` | **Global Secure Access** &gt; **Monitor** &gt; **Remote network health logs** | Health and performance of IPsec tunnels and Border Gateway Protocol (BGP) sessions for branch and remote networks, including status, uptime, throughput, and connect or disconnect events. | Branch and site connectivity monitoring. Tunnel-flapping detection. Service-level agreement (SLA) and availability tracking. Network operations troubleshooting. |
+    | [NetworkAccessAlerts](concept-alerts.md) | `NetworkAccessAlerts` | **Global Secure Access** &gt; **Monitor** &gt; **Alerts** | Security and policy alerts that Global Secure Access generates natively, with severity, description, related entities, and timestamps. Examples include the **Increased External Tenant Activity** alert, the **Token or Device Inconsistency** alert, and the **Unhealthy Remote Network** alert. | Real-time threat detection. Alert triage. Incident response. |
 6. In the **Destination details** section, select **Send to Log Analytics workspace**.
 7. From the **Log Analytics workspace** menu, select your Sentinel workspace.
-8. Select **Save**.[![Screenshot of the Diagnostic setting screen showing the selected log categories and destination details.](media/how-to-sentinel-integration/diagnostic-settings.png)](media/how-to-sentinel-integration/diagnostic-settings.png#lightbox)
+8. Select **Save**.[![Screenshot of the Diagnostic setting screen showing the selected log categories and destination details.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-sentinel-integration/diagnostic-settings.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-sentinel-integration/diagnostic-settings.png#lightbox)
 
 ## Install the Global Secure Access solution from the Sentinel content hub
 
@@ -75,9 +75,9 @@ The Global Secure Access solution includes three workbooks and seven analytics r
 
 1. Sign in to the [Microsoft Defender portal](https://security.microsoft.com/).
 2. Browse to **Microsoft Sentinel** &gt; **Content management** &gt; **Content hub**.
-3. In the **Search** field, enter **Global Secure Access** to filter the catalog. [![Screenshot of the Global Secure Access solution as a search result.](media/how-to-sentinel-integration/solution-search-result.png)](media/how-to-sentinel-integration/solution-search-result.png#lightbox)
+3. In the **Search** field, enter **Global Secure Access** to filter the catalog. [![Screenshot of the Global Secure Access solution as a search result.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-sentinel-integration/solution-search-result.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-sentinel-integration/solution-search-result.png#lightbox)
 4. Select the **Global Secure Access** solution. Its description opens.
-5. Select **Install** to add the solution to your workspace. [![Screenshot of the solution description with the Install button highlighted.](media/how-to-sentinel-integration/install-solution.png)](media/how-to-sentinel-integration/install-solution-expanded.png#lightbox)
+5. Select **Install** to add the solution to your workspace. [![Screenshot of the solution description with the Install button highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-sentinel-integration/install-solution.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-sentinel-integration/install-solution-expanded.png#lightbox)
 
 After the solution installs, you can enable its workbooks and analytics rules. The **Network Traffic Insights** and **MCP Servers Dashboard** workbooks need only the Global Secure Access diagnostic settings you already configured. The **Enriched Microsoft 365 logs** workbook also requires Microsoft 365 audit data, which you enable through a separate Sentinel data connector. See the next section.
 
@@ -89,11 +89,11 @@ The **Enriched Microsoft 365 logs** workbook correlates Microsoft 365 audit even
 
 To enable enriched Microsoft 365 logs:
 
-1. Confirm that [Microsoft 365 unified audit logging](/en-us/purview/audit-log-enable-disable) is turned on for your tenant. Unified audit logging is on by default for most tenants.
+1. Confirm that [Microsoft 365 unified audit logging](https://learn.microsoft.com/en-us/purview/audit-log-enable-disable) is turned on for your tenant. Unified audit logging is on by default for most tenants.
 2. Sign in to the [Microsoft Defender portal](https://security.microsoft.com/).
 3. Browse to **Microsoft Sentinel** &gt; **Configuration** &gt; **Data connectors**.
 4. Search for and open the **Microsoft 365** (Office 365) data connector. Select **Open connector page**.
-5. Under **Configuration**, select the workloads you want to stream (**Exchange**, **SharePoint**, and **Teams**), and then select **Apply Changes**. For full guidance, see [Connect Office 365 logs to Microsoft Sentinel](/en-us/azure/sentinel/connect-office-365).
+5. Under **Configuration**, select the workloads you want to stream (**Exchange**, **SharePoint**, and **Teams**), and then select **Apply Changes**. For full guidance, see [Connect Office 365 logs to Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/connect-office-365).
 6. Confirm that the same Microsoft Sentinel workspace receives both `NetworkAccessTraffic` and `OfficeActivity` data. The workbook can only correlate events that land in the same workspace.
 
 To verify that `OfficeActivity` is ingesting data, follow Validate the data flow and confirm that `OfficeActivity` appears in **Advanced hunting** &gt; **Log Management** alongside the Global Secure Access tables.
@@ -112,7 +112,7 @@ To validate the data flow from Global Secure Access to Microsoft Sentinel:
     - `NetworkAccessAlerts`
     - `OfficeActivity` (if you enabled enriched Microsoft 365 logs)
 
-[![Screenshot of the workspace tables showing the Sentinel tables.](media/how-to-sentinel-integration/workspace-tables.png)](media/how-to-sentinel-integration/workspace-tables.png#lightbox)
+[![Screenshot of the workspace tables showing the Sentinel tables.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-sentinel-integration/workspace-tables.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-sentinel-integration/workspace-tables.png#lightbox)
 
 Note
 
@@ -120,9 +120,9 @@ Microsoft Sentinel creates tables when it ingests data into the Log Analytics wo
 
 ### Enable analytics rules
 
-You can enable or customize analytics rules from the Global Secure Access solution. For more information, see [Create and manage analytics rules in Microsoft Sentinel](/en-us/azure/sentinel/tutorial-detect-threats).
+You can enable or customize analytics rules from the Global Secure Access solution. For more information, see [Create and manage analytics rules in Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/tutorial-detect-threats).
 
-[![Screenshot of Global Secure Access-related analytics rules.](media/how-to-sentinel-integration/analytics-rules.png)](media/how-to-sentinel-integration/analytics-rules.png#lightbox)
+[![Screenshot of Global Secure Access-related analytics rules.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-sentinel-integration/analytics-rules.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-sentinel-integration/analytics-rules.png#lightbox)
 
 The Global Secure Access solution includes the following analytics rules:
 
@@ -185,4 +185,4 @@ To view a workbook dashboard:
 4. Select one of the preconfigured workbooks.
 5. Select **View Template**. The workbook dashboard opens.
 
-[![Screenshot of the Network Traffic Insights dashboard showing a graph of usage over time.](media/how-to-sentinel-integration/workbook-dashboard.png)](media/how-to-sentinel-integration/workbook-dashboard-expanded.png#lightbox)
+[![Screenshot of the Network Traffic Insights dashboard showing a graph of usage over time.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-sentinel-integration/workbook-dashboard.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-sentinel-integration/workbook-dashboard-expanded.png#lightbox)

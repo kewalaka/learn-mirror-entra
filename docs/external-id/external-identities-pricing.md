@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # External ID Pricing - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](tenant-configurations.md))
 
 This article outlines the pricing and billing structure for Microsoft Entra External ID. External ID uses a basic monthly active users (MAU) billing model with optional premium add-ons for advanced scenarios. It also describes how to link your tenant to an Azure subscription to ensure correct billing and feature access.
 
@@ -50,20 +50,20 @@ MAU billing helps reduce your costs by offering a free tier and flexible, predic
 
 The MAU billing model for External ID applies to all guest users. Guest users include:
 
-- External guests for B2B collaboration in Microsoft Entra [workforce tenants](tenant-configurations#workforce-tenants). These users sign in with *external* credentials. Their `UserType` property is set to `Guest`.
+- External guests for B2B collaboration in Microsoft Entra [workforce tenants](tenant-configurations.md#workforce-tenants). These users sign in with *external* credentials. Their `UserType` property is set to `Guest`.
 
     Note
 
     If you own and operate multiple tenants, your member users can authenticate across your tenants without being counted in the MAU total. For B2B collaboration, the MAU billing model applies only to external users who have a `UserType` value of `Guest`. It doesn't apply to users who originate from within the organization and have a `UserType` value of `Member`.
 - Internal guests in Microsoft Entra. These users sign in with `internal` credentials. Their `UserType` property is set to `Guest`.
-- External users in Microsoft Entra [external tenants](tenant-configurations#external-tenants):
+- External users in Microsoft Entra [external tenants](tenant-configurations.md#external-tenants):
 
     - Consumers and business guests (users without directory roles)
     - Admins (users with directory roles)
 
     MAU billing applies to all users in an external tenant regardless of their `UserType` setting.
 
-For more info about the differences between internal and external guests, see [Understand and manage the properties of B2B guest users](user-properties).
+For more info about the differences between internal and external guests, see [Understand and manage the properties of B2B guest users](user-properties.md).
 
 ## Premium add-ons
 
@@ -72,9 +72,9 @@ In addition to the basic MAU billing, External ID provides premium add-ons that 
 | Add-on | Tenant configuration | Billing model | Description |
 | --- | --- | --- | --- |
 | **M2M Authentication** | External | Transaction-based | Authentication using OAuth 2.0 client credentials flows for machine-to-machine (M2M) authentication scenarios without user interaction. Charges are based on the number of authentication transactions. |
-| **SMS Phone Authentication** | Workforce, External | Transaction-based | Additional charges for each SMS-based authentication event (text only; voice isn't supported). For more information, see [Features and licenses for Microsoft Entra multifactor authentication](../identity/authentication/concept-mfa-licensing). |
+| **SMS Phone Authentication** | Workforce, External | Transaction-based | Additional charges for each SMS-based authentication event (text only; voice isn't supported). For more information, see [Features and licenses for Microsoft Entra multifactor authentication](../identity/authentication/concept-mfa-licensing.md). |
 | **Go-Local** | External | MAU-based | Store external identity data in a specific geographic region to meet data residency requirements. Currently available only in Australia and Japan. |
-| **ID Governance** | Workforce | MAU-based | Govern guest users with premium features in Microsoft Entra ID Governance. For more information, see [Microsoft Entra ID Governance licensing for guest users](../id-governance/microsoft-entra-id-governance-licensing-for-guest-users). |
+| **ID Governance** | Workforce | MAU-based | Govern guest users with premium features in Microsoft Entra ID Governance. For more information, see [Microsoft Entra ID Governance licensing for guest users](../id-governance/microsoft-entra-id-governance-licensing-for-guest-users.md). |
 | **GSA for Guests** | Workforce | MAU-based | Global Secure Access (GSA) coverage for guest users in workforce tenants. |
 
 Note
@@ -83,7 +83,7 @@ Premium add-on charges are in addition to the basic MAU billing. For the latest 
 
 ## Billing scenarios
 
-The following examples illustrate how basic MAU billing and premium add-ons work together. Each scenario indicates the tenant configurations it applies to (workforce or external). For more information, see [Tenant configurations](tenant-configurations). These scenarios are conceptual and don't include specific prices. For current pricing, see [External ID pricing](https://aka.ms/ExternalIDPricing).
+The following examples illustrate how basic MAU billing and premium add-ons work together. Each scenario indicates the tenant configurations it applies to (workforce or external). For more information, see [Tenant configurations](tenant-configurations.md). These scenarios are conceptual and don't include specific prices. For current pricing, see [External ID pricing](https://aka.ms/ExternalIDPricing).
 
 ### Scenario 1: Consumer app with basic sign-in (external tenant)
 
@@ -125,7 +125,7 @@ An organization invites 2,000 external business partners as B2B collaboration gu
 - **Applicable add-on SKU**: ID Governance
 - **Meter type**: MAU
 - **MAU count**: 2,000
-- **Description**: Charges for guests who trigger governance actions during the month, such as machine learning assisted access reviews; for more information, see [Microsoft Entra ID Governance licensing for guest users](../id-governance/microsoft-entra-id-governance-licensing-for-guest-users).
+- **Description**: Charges for guests who trigger governance actions during the month, such as machine learning assisted access reviews; for more information, see [Microsoft Entra ID Governance licensing for guest users](../id-governance/microsoft-entra-id-governance-licensing-for-guest-users.md).
 - **Result**: Microsoft Entra External ID Basic MAU charges plus ID Governance add-on charges.
 
 ### Scenario 5: Consumer app with data residency (external tenant)
@@ -160,10 +160,10 @@ Microsoft Entra workforce tenants must be linked to an Azure subscription for pr
 4. Under **Subscriptions**, select **Linked subscriptions**.
 5. In the tenant list, select the checkbox next to the tenant, and then select **Link subscription**.
 
-    ![Screenshot of actions for linking a subscription.](media/external-identities-pricing/linked-subscriptions.png)
+    ![Screenshot of actions for linking a subscription.](https://learn.microsoft.com/en-us/entra/external-id/media/external-identities-pricing/linked-subscriptions.png)
 6. On the **Link a subscription** pane, select a subscription and a resource group. Then select **Apply**. (If no subscriptions are listed, see What if I can't find a subscription? later in this article.)
 
-    ![Screenshot of boxes for selecting a subscription and a resource group.](media/external-identities-pricing/link-subscription-resource.png)
+    ![Screenshot of boxes for selecting a subscription and a resource group.](https://learn.microsoft.com/en-us/entra/external-id/media/external-identities-pricing/link-subscription-resource.png)
 
 After you complete these steps, your Azure subscription is billed based on your Azure direct or Enterprise Agreement details, if applicable.
 
@@ -176,10 +176,10 @@ If no subscriptions are available on the **Link a subscription** pane, here are 
     1. On the Microsoft Entra admin center toolbar, select **Settings**.
     2. On the **Directories + subscriptions** pane, find your workforce tenant in the list. Then select **Switch**.
 - You don't have the appropriate permissions. Be sure to sign in by using an Azure account that has at least the Contributor role within the subscription or a resource group within the subscription.
-- A subscription exists, but it isn't associated with your directory yet. You can [associate an existing subscription with your tenant](../fundamentals/how-subscriptions-associated-directory) and then repeat the steps for linking it to your tenant.
+- A subscription exists, but it isn't associated with your directory yet. You can [associate an existing subscription with your tenant](../fundamentals/how-subscriptions-associated-directory.md) and then repeat the steps for linking it to your tenant.
 - No subscription exists. On the **Link a subscription** pane, you can create a subscription by selecting the link **If you don't already have a subscription you may create one here**.
 
-    After you create a new subscription, you need to [create a resource group](/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal) in the new subscription. Then, repeat the steps for linking it to your tenant.
+    After you create a new subscription, you need to [create a resource group](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal) in the new subscription. Then, repeat the steps for linking it to your tenant.
 
 ## Link an external tenant to a subscription
 
@@ -194,16 +194,16 @@ Depending on how you created your external tenant, it might already be linked to
 
     - If your tenant is linked to a subscription, the subscription ID appears in this section. You can select the ID to view subscription details.
 
-        ![Screenshot that shows an example external tenant linked to a subscription.](media/external-identities-pricing/billing-section-subscription.png)
+        ![Screenshot that shows an example external tenant linked to a subscription.](https://learn.microsoft.com/en-us/entra/external-id/media/external-identities-pricing/billing-section-subscription.png)
     - If your tenant isn't yet linked to a subscription, in the **Billing** section, select the **Click here to upgrade** link. Then select the **Add Subscription** button.
 
-        ![Screenshot that shows an example external tenant that has no subscriptions.](media/external-identities-pricing/billing-section-no-subscription.png)
+        ![Screenshot that shows an example external tenant that has no subscriptions.](https://learn.microsoft.com/en-us/entra/external-id/media/external-identities-pricing/billing-section-no-subscription.png)
 
 ## Change the subscription that your external tenant is linked to
 
 You can move an external tenant to another subscription, as long as the subscription that you want to use is in the same Microsoft Entra workforce tenant as the current subscription. Moving to a subscription in a *different* Microsoft Entra workforce tenant isn't currently supported.
 
-To move your external tenant resources to the new subscription, use Azure Resource Manager as described in [Move Azure resources to a new resource group or subscription](/en-us/azure/azure-resource-manager/management/move-resource-group-and-subscription). Before you start, read the article to fully understand the limitations and requirements. The article also contains other critical information, such as a pre-move checklist and steps for validating the move operation.
+To move your external tenant resources to the new subscription, use Azure Resource Manager as described in [Move Azure resources to a new resource group or subscription](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/move-resource-group-and-subscription). Before you start, read the article to fully understand the limitations and requirements. The article also contains other critical information, such as a pre-move checklist and steps for validating the move operation.
 
 ## Can I change the ownership of a subscription?
 

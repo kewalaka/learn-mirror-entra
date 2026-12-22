@@ -37,14 +37,14 @@ Deployment scenarios are guidance on how to combine and test Microsoft Security 
 
 The following products and services appear in this guide:
 
-- [Microsoft Entra ID Governance](../id-governance/identity-governance-overview)
-- [Microsoft Entra](../fundamentals/what-is-entra)
-- [Entitlement management](../id-governance/entitlement-management-overview)
-- [Azure Logic Apps](/en-us/azure/logic-apps/logic-apps-overview)
-- Privileged Identity Management [(PIM) for Groups](../id-governance/privileged-identity-management/concept-pim-for-groups)
-- [Identity Governance dashboard](../id-governance/governance-dashboard)
+- [Microsoft Entra ID Governance](../id-governance/identity-governance-overview.md)
+- [Microsoft Entra](../fundamentals/what-is-entra.md)
+- [Entitlement management](../id-governance/entitlement-management-overview.md)
+- [Azure Logic Apps](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview)
+- Privileged Identity Management [(PIM) for Groups](../id-governance/privileged-identity-management/concept-pim-for-groups.md)
+- [Identity Governance dashboard](../id-governance/governance-dashboard.md)
 
-Use this scenario to help determine the need for [Microsoft Entra ID Governance](../id-governance/identity-governance-overview) to create and grant access for your organization. Learn how to manage guest users in your environment.
+Use this scenario to help determine the need for [Microsoft Entra ID Governance](../id-governance/identity-governance-overview.md) to create and grant access for your organization. Learn how to manage guest users in your environment.
 
 ## Timelines
 
@@ -60,7 +60,7 @@ Timelines show approximate delivery stage duration and are based on scenario com
 
 To enable the scenario, ensure the following requirements are met:
 
-- [Microsoft Entra ID](../fundamentals/licensing) P1 or P2 license
+- [Microsoft Entra ID](../fundamentals/licensing.md) P1 or P2 license
 - Microsoft Entra ID Governance SKU
     - Microsoft Logic Apps and auto assignment policies
 - Two tenants, target and source
@@ -76,11 +76,11 @@ To enable the scenario, ensure the following requirements are met:
 
 To collaborate with guest users, you can let them use their preferred identity to sign in to your app or other enterprise apps: SaaS, custom-developed, and more. Typically, B2B collaboration users are in your directory as guest users.
 
-Learn more in the overview, [B2B collaboration with external guests for your workforce](../external-id/what-is-b2b).
+Learn more in the overview, [B2B collaboration with external guests for your workforce](../external-id/what-is-b2b.md).
 
 ## Provision guest users in Microsoft Entra ID
 
-Users can use Microsoft Entra [entitlement management](../id-governance/entitlement-management-overview) self-service features to sign up for access. Learn about [self-service sign-up](../external-id/self-service-sign-up-overview), and how to [manage external access with entitlement management](6-secure-access-entitlement-managment).
+Users can use Microsoft Entra [entitlement management](../id-governance/entitlement-management-overview.md) self-service features to sign up for access. Learn about [self-service sign-up](../external-id/self-service-sign-up-overview.md), and how to [manage external access with entitlement management](6-secure-access-entitlement-managment.md).
 
 ### Entitlement management or self-service signup
 
@@ -92,13 +92,13 @@ Use the following table to ease decision making.
 
 ## Onboarding and discovery
 
-With the [Microsoft Identity Governance dashboard](../id-governance/governance-dashboard), discover usage information about identity features configured in your tenant. See the current state of your environment, determine response actions, and find links to documentation.
+With the [Microsoft Identity Governance dashboard](../id-governance/governance-dashboard.md), discover usage information about identity features configured in your tenant. See the current state of your environment, determine response actions, and find links to documentation.
 
 ### External user insights
 
 Over time, external user accounts are created in the Microsoft Entra tenant. When external users, or guests, stop accessing the tenant, the external user account becomes stale.
 
-You can [monitor and clean up stale guest access accounts using access reviews](../identity/users/clean-up-stale-guest-accounts).
+You can [monitor and clean up stale guest access accounts using access reviews](../identity/users/clean-up-stale-guest-accounts.md).
 
 ### External user attribute management
 
@@ -106,63 +106,63 @@ Approvers allow or deny requests for access packages. To help Approvers make acc
 
 ## Entitlement management
 
-Decentralized identity solutions enable individuals to control their digital identities and manage identity data without reliance on a centralized authority or intermediary. Reduce the need for new employees or business partners to perform self-attestation. Simplify approval processes and simplify your compliance posture. Learn more about [Microsoft Verified ID](../verified-id/decentralized-identifier-overview) in entitlement management.
+Decentralized identity solutions enable individuals to control their digital identities and manage identity data without reliance on a centralized authority or intermediary. Reduce the need for new employees or business partners to perform self-attestation. Simplify approval processes and simplify your compliance posture. Learn more about [Microsoft Verified ID](../verified-id/decentralized-identifier-overview.md) in entitlement management.
 
 ### External user assignments and access packages
 
 When external users request initial access, they're invited to your directory and assigned access. In entitlement management, use access packages to assign access to multiple resources. Ensure access packages are in a container called a catalog, which has resources you can add to access package.
 
-- [Govern access for external users in entitlement management](../id-governance/entitlement-management-external-users)
-- [Create an access package in entitlement management](../id-governance/entitlement-management-access-package-create)
-- [View, add, and remove assignments for an access package](../id-governance/entitlement-management-access-package-assignments)
+- [Govern access for external users in entitlement management](../id-governance/entitlement-management-external-users.md)
+- [Create an access package in entitlement management](../id-governance/entitlement-management-access-package-create.md)
+- [View, add, and remove assignments for an access package](../id-governance/entitlement-management-access-package-assignments.md)
 
 ## Deploy external user access
 
-1. [Add connected organization](/en-us/azure/active-directory/governance/entitlement-management-organization).
-2. [Learn settings for external users](/en-us/azure/active-directory/governance/entitlement-management-external-users).
-3. [Create an access package in entitlement management](/en-us/azure/active-directory/governance/entitlement-management-access-package-create).
-4. [Change the Hidden setting](/en-us/azure/active-directory/governance/entitlement-management-access-package-edit).
-5. [Create an access package with Verified ID requirements](/en-us/azure/active-directory/governance/entitlement-management-verified-id-settings).
-6. [Assign users](/en-us/azure/active-directory/governance/entitlement-management-access-package-assignments).
-7. [Share a link to request an access package in entitlement management](/en-us/azure/active-directory/governance/entitlement-management-access-package-settings).
+1. [Add connected organization](https://learn.microsoft.com/en-us/azure/active-directory/governance/entitlement-management-organization).
+2. [Learn settings for external users](https://learn.microsoft.com/en-us/azure/active-directory/governance/entitlement-management-external-users).
+3. [Create an access package in entitlement management](https://learn.microsoft.com/en-us/azure/active-directory/governance/entitlement-management-access-package-create).
+4. [Change the Hidden setting](https://learn.microsoft.com/en-us/azure/active-directory/governance/entitlement-management-access-package-edit).
+5. [Create an access package with Verified ID requirements](https://learn.microsoft.com/en-us/azure/active-directory/governance/entitlement-management-verified-id-settings).
+6. [Assign users](https://learn.microsoft.com/en-us/azure/active-directory/governance/entitlement-management-access-package-assignments).
+7. [Share a link to request an access package in entitlement management](https://learn.microsoft.com/en-us/azure/active-directory/governance/entitlement-management-access-package-settings).
 
-For more detail, see [Govern access for external users in entitlement management](../id-governance/entitlement-management-external-users).
+For more detail, see [Govern access for external users in entitlement management](../id-governance/entitlement-management-external-users.md).
 
 ### Assign and remove resources
 
-To learn how to assign access, remove it, and more guidance, go to [Scenario 2: Assign employee access to resources](governance-deployment-employee-access).
+To learn how to assign access, remove it, and more guidance, go to [Scenario 2: Assign employee access to resources](governance-deployment-employee-access.md).
 
 ### Custom workflows with Azure Logic Apps
 
-To create and run automated workflows with [Azure Logic Apps](/en-us/azure/logic-apps/), learn about custom use cases and more, or go to [Scenario 2: Assign employee access to resources](governance-deployment-employee-access).
+To create and run automated workflows with [Azure Logic Apps](https://learn.microsoft.com/en-us/azure/logic-apps/), learn about custom use cases and more, or go to [Scenario 2: Assign employee access to resources](governance-deployment-employee-access.md).
 
 ## Manage the external user lifecycle
 
 In entitlement management, external users have three states: governed, ungoverned, and blank. External users invited to your tenant are ungoverned. The ungoverned can lose their last access package assignment yet remain in the tenant indefinitely. To manage the lifecycle, convert the ungoverned to governed while they have access.
 
-Learn to [govern access for external users in entitlement management](../id-governance/entitlement-management-external-users).
+Learn to [govern access for external users in entitlement management](../id-governance/entitlement-management-external-users.md).
 
 ## Deploy guest user lifecycle
 
-- [Create an access package in entitlement management](/en-us/azure/active-directory/governance/entitlement-management-access-package-create)
-- [Create an automatic assignment policy](/en-us/azure/active-directory/governance/entitlement-management-access-package-auto-assignment-policy)
-- [Manage guest user lifecycle in the Microsoft Entra admin center](/en-us/azure/active-directory/governance/entitlement-management-access-package-manage-lifecycle)
+- [Create an access package in entitlement management](https://learn.microsoft.com/en-us/azure/active-directory/governance/entitlement-management-access-package-create)
+- [Create an automatic assignment policy](https://learn.microsoft.com/en-us/azure/active-directory/governance/entitlement-management-access-package-auto-assignment-policy)
+- [Manage guest user lifecycle in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/azure/active-directory/governance/entitlement-management-access-package-manage-lifecycle)
 
 ### Access reviews
 
-To learn to enable recurring access reviews, go to [Scenario 2: Assign employee access to resources](governance-deployment-employee-access).
+To learn to enable recurring access reviews, go to [Scenario 2: Assign employee access to resources](governance-deployment-employee-access.md).
 
 ### Multistage reviews
 
-Learn about multistage reviews that ease reviewer burdens, go to [Scenario 2: Assign employee access to resources](governance-deployment-employee-access).
+Learn about multistage reviews that ease reviewer burdens, go to [Scenario 2: Assign employee access to resources](governance-deployment-employee-access.md).
 
 ### Inactive users
 
-You can conduct inactive user reviews to discern stale accounts. To learn more, go to [Scenario 2: Assign employee access to resources](governance-deployment-employee-access).
+You can conduct inactive user reviews to discern stale accounts. To learn more, go to [Scenario 2: Assign employee access to resources](governance-deployment-employee-access.md).
 
 ### User-to-Group Affiliation
 
-The User-to-Group Affiliation feature helps you make access decisions based on machine-learning derived recommendations. To learn more, go to [Scenario 2: Assign employee access to resources](governance-deployment-employee-access).
+The User-to-Group Affiliation feature helps you make access decisions based on machine-learning derived recommendations. To learn more, go to [Scenario 2: Assign employee access to resources](governance-deployment-employee-access.md).
 
 ### Guest user risk in Microsoft Teams and Microsoft 365 Groups
 
@@ -170,10 +170,10 @@ Access reviews include new groups with guest users and groups with recently adde
 
 Learn more:
 
-- [Guest access in Microsoft Teams](/en-us/microsoftteams/guest-access)
-- [Manage guest access in Microsoft 365 Groups](/en-us/microsoft-365/admin/create-groups/manage-guest-access-in-groups?view=o365-worldwide&amp;preserve-view=true)
-- [Overview of Microsoft 365 Groups for Administrators](/en-us/microsoft-365/admin/create-groups/office-365-groups?view=o365-worldwide&amp;preserve-view=true)
-- [Microsoft 365 guest sharing settings reference](/en-us/microsoft-365/solutions/microsoft-365-guest-settings?view=o365-worldwide&amp;preserve-view=true)
+- [Guest access in Microsoft Teams](https://learn.microsoft.com/en-us/microsoftteams/guest-access)
+- [Manage guest access in Microsoft 365 Groups](https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/manage-guest-access-in-groups?view=o365-worldwide&preserve-view=true)
+- [Overview of Microsoft 365 Groups for Administrators](https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/office-365-groups?view=o365-worldwide&preserve-view=true)
+- [Microsoft 365 guest sharing settings reference](https://learn.microsoft.com/en-us/microsoft-365/solutions/microsoft-365-guest-settings?view=o365-worldwide&preserve-view=true)
 
 ### Guest user access reviews
 
@@ -181,12 +181,12 @@ When conducting access reviews, you can review groups that have guest user membe
 
 The **New access review** dialog, with the **Review type** tab, and guest user options highlighted.
 
-[![Screenshot of the New access review dialog with guest user options highlighted.](media/governance-deployment/guest-user-options.png)](media/governance-deployment/guest-user-options-expanded.png#lightbox)
+[![Screenshot of the New access review dialog with guest user options highlighted.](https://learn.microsoft.com/en-us/entra/architecture/media/governance-deployment/guest-user-options.png)](https://learn.microsoft.com/en-us/entra/architecture/media/governance-deployment/guest-user-options-expanded.png#lightbox)
 
 ### Access review history report
 
-To learn more about downloadable review-history reports, see [Scenario 2: Assign employee access to resources](governance-deployment-employee-access).
+To learn more about downloadable review-history reports, see [Scenario 2: Assign employee access to resources](governance-deployment-employee-access.md).
 
 ## Deploy access review guide
 
-For deployment instructions, go to [Scenario 2: Assign employee access to resources](governance-deployment-employee-access).
+For deployment instructions, go to [Scenario 2: Assign employee access to resources](governance-deployment-employee-access.md).

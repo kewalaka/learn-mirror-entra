@@ -45,21 +45,21 @@ For external tenants, branding themes is generally available. For Microsoft Entr
 
 Important
 
-The modern authentication experience, new customization capabilities, and redesigned branding themes experience for Microsoft Entra External ID are scheduled to become available in public preview on December 7, 2026. For more information, see the [Microsoft Entra External ID customization overview](../external-id/customization-overview).
+The modern authentication experience, new customization capabilities, and redesigned branding themes experience for Microsoft Entra External ID are scheduled to become available in public preview on December 7, 2026. For more information, see the [Microsoft Entra External ID customization overview](../external-id/customization-overview.md).
 
 ## Prerequisites
 
 - For external tenants, there isn't a license requirement. For Microsoft Entra ID tenants, you must have an [Microsoft Entra ID P1 or P2 license](https://www.microsoft.com/security/business/microsoft-entra-pricing).
-- Have at least the [Organizational Branding Administrator](../identity/role-based-access-control/permissions-reference#organizational-branding-administrator) role.
-- Have at least the [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator) role for applications that you want to apply a theme to.
-- A registered application in your tenant. If you haven't registered an application yet, see [Register an application](../identity-platform/quickstart-register-app).
+- Have at least the [Organizational Branding Administrator](../identity/role-based-access-control/permissions-reference.md#organizational-branding-administrator) role.
+- Have at least the [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator) role for applications that you want to apply a theme to.
+- A registered application in your tenant. If you haven't registered an application yet, see [Register an application](../identity-platform/quickstart-register-app.md).
 - Review the file size requirements for each image you want to add. Use a photo editor if needed to create correctly sized and formatted images: PNG, JPG, or JPEG with image size 245x36px and maximum file size 10KB.
 
 ## Branding theme properties
 
 When you create a branding theme, here are some of the properties you can customize.
 
-[![Screenshot of the sign-in page, with each of the default branding elements highlighted.](media/how-to-customize-branding-themes-apps/sign-in-page-map.png)](media/how-to-customize-branding-themes-apps/sign-in-page-map.png#lightbox)
+[![Screenshot of the sign-in page, with each of the default branding elements highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/sign-in-page-map.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/sign-in-page-map.png#lightbox)
 
 | Property | Description |
 | --- | --- |
@@ -104,15 +104,15 @@ Here are some of the limits and constraints for branding themes.
 
 ## Create a new theme
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as [Organizational Branding Administrator](../identity/role-based-access-control/permissions-reference#organizational-branding-administrator) and [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as [Organizational Branding Administrator](../identity/role-based-access-control/permissions-reference.md#organizational-branding-administrator) and [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Custom branding**.
 3. On the **Company branding** page, select **Branding themes** and then select the **Themes** tab.
 
-    [![Screenshot of the Company Branding page and the Themes tab.](media/how-to-customize-branding-themes-apps/create-new-theme.png)](media/how-to-customize-branding-themes-apps/create-new-theme.png#lightbox)
+    [![Screenshot of the Company Branding page and the Themes tab.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/create-new-theme.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/create-new-theme.png#lightbox)
 4. Select **Create new theme**.
 5. On the **Basics** tab, enter a **Name** for your theme.
 
-    [![Screenshot of the Create a theme page and the Basics tab to apply themes to applications.](media/how-to-customize-branding-themes-apps/add-application-to-theme.png)](media/how-to-customize-branding-themes-apps/add-application-to-theme.png#lightbox)
+    [![Screenshot of the Create a theme page and the Basics tab to apply themes to applications.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/add-application-to-theme.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/add-application-to-theme.png#lightbox)
 6. To select the applications that will use this theme, under **Apply theme to**, select **Add applications**. (Or you can add applications later.)
 7. On the **Layout** tab, select the placement of web page elements on the sign-in page.
 
@@ -120,10 +120,10 @@ Here are some of the limits and constraints for branding themes.
     - **Header** – To show an image in a page header, select the checkbox and browse for the image you want to display. Requirements: Transparent PNG, JPG, or JPEG with image size 245x36px and maximum file size 10KB.
     - **Footer** – To show a page footer that includes links to your published privacy and cookies and/or terms of use statements, select the appropriate checkbox, enter the link text, and add the URL for your content.
 
-    [![Screenshot of the Create a theme page and the Layout tab to specify the sign-in experience.](media/how-to-customize-branding-themes-apps/layout-tab.png)](media/how-to-customize-branding-themes-apps/layout-tab.png#lightbox)
+    [![Screenshot of the Create a theme page and the Layout tab to specify the sign-in experience.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/layout-tab.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/layout-tab.png#lightbox)
 8. Select the **Preview** button to see your changes to the layout.
 
-    [![Screenshot of the Preview button to preview a layout.](media/how-to-customize-branding-themes-apps/preview-button.png)](media/how-to-customize-branding-themes-apps/preview-button.png#lightbox)
+    [![Screenshot of the Preview button to preview a layout.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/preview-button.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/preview-button.png#lightbox)
 9. On the **Styling** tab, modify any of the background elements.
 
     - **Background color** – The color that replaces the background image whenever the image can't be loaded, for example due to connection latency.
@@ -132,16 +132,16 @@ Here are some of the limits and constraints for branding themes.
     - **Banner logo** – Displays on the sign-in page and in the user's access panel.
     - **Square logo (light theme)** – Represents user accounts in your tenant.
     - **Square logo (dark theme)** – If the light theme square logo displays poorly on dark backgrounds, you can upload a logo to be used in its place when dark backgrounds are used.
-    - **Custom CSS** – Upload your own CSS file to replace default Microsoft styling with your own styling for: color, font, text size, position of elements, and displays for different devices and screen sizes. For more information, see [CSS template reference guide](reference-company-branding-css-template).
+    - **Custom CSS** – Upload your own CSS file to replace default Microsoft styling with your own styling for: color, font, text size, position of elements, and displays for different devices and screen sizes. For more information, see [CSS template reference guide](reference-company-branding-css-template.md).
 
         Important
 
-        To align with the [Microsoft Secure Future Initiative](https://www.microsoft.com/trust-center/security/secure-future-initiative) and its focus on identity security and phishing resistance, Microsoft Entra ID is retiring support for custom CSS *layout and positioning properties* in company branding. After July 21, 2026, tenants created before January 6, 2026, that don't already use custom CSS can't configure custom CSS. Later, the properties will be deprecated globally and stop functioning. Eventually, custom CSS will be retired entirely. For the full list of deprecated properties and steps to update your CSS, see [CSS template reference guide](reference-company-branding-css-template#deprecation-of-custom-css-positioning-properties). For more information, see the blog post [Microsoft Entra ID enhances security of branded sign-ins](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/microsoft-entra-id-enhances-security-of-branded-sign-ins/4537471).
+        To align with the [Microsoft Secure Future Initiative](https://www.microsoft.com/trust-center/security/secure-future-initiative) and its focus on identity security and phishing resistance, Microsoft Entra ID is retiring support for custom CSS *layout and positioning properties* in company branding. After July 21, 2026, tenants created before January 6, 2026, that don't already use custom CSS can't configure custom CSS. Later, the properties will be deprecated globally and stop functioning. Eventually, custom CSS will be retired entirely. For the full list of deprecated properties and steps to update your CSS, see [CSS template reference guide](reference-company-branding-css-template.md#deprecation-of-custom-css-positioning-properties). For more information, see the blog post [Microsoft Entra ID enhances security of branded sign-ins](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/microsoft-entra-id-enhances-security-of-branded-sign-ins/4537471).
 
-    [![Screenshot of the Create a theme page and the Styling tab settings.](media/how-to-customize-branding-themes-apps/styling-tab.png)](media/how-to-customize-branding-themes-apps/styling-tab.png#lightbox)
+    [![Screenshot of the Create a theme page and the Styling tab settings.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/styling-tab.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/styling-tab.png#lightbox)
 10. Select the **Preview** button to see your styling changes.
 
-    [![Screenshot of the customized Sign in experience.](media/how-to-customize-branding-themes-apps/sign-in.png)](media/how-to-customize-branding-themes-apps/sign-in.png#lightbox)
+    [![Screenshot of the customized Sign in experience.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/sign-in.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/sign-in.png#lightbox)
 11. On the **Custom text** tab, select the **Default** link for one of the pages, such as the **Sign-in** page.
 
     - **Sign-in** – The page where users enter their credentials to sign in.
@@ -149,12 +149,12 @@ Here are some of the limits and constraints for branding themes.
     - **Attribute collection** – The page where users provide additional information during sign-up or profile editing.
     - **One-time code** – The page where users enter a one-time code sent to their email or phone for verification.
 
-    [![Screenshot of the Create a theme page and the Custom text tab settings.](media/how-to-customize-branding-themes-apps/custom-text-tab.png)](media/how-to-customize-branding-themes-apps/custom-text-tab.png#lightbox)
+    [![Screenshot of the Create a theme page and the Custom text tab settings.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/custom-text-tab.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/custom-text-tab.png#lightbox)
 12. Customize the text for the selected page and then select **Add**.
 
     Custom text set for a theme might impact localized UX as they will not be localized. To ensure full localization of all text, set custom text for each theme language.
 
-    [![Screenshot of the Edit custom text page for the Sign-in page.](media/how-to-customize-branding-themes-apps/custom-text-edit.png)](media/how-to-customize-branding-themes-apps/custom-text-edit.png#lightbox)
+    [![Screenshot of the Edit custom text page for the Sign-in page.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/custom-text-edit.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/custom-text-edit.png#lightbox)
 
     On the **Sign-in** page, you can customize the **Display message box** text. This text appears at the bottom of the Microsoft Entra ID sign-in page and in the Microsoft Entra ID Join experience on Windows. Use this text to convey instructions or tips. Anyone can see your sign-in page, so don't put sensitive info here. It has a maximum of 1024 characters. Use the following syntax to format text including bold, italics, underline, or clickable link:
 
@@ -173,13 +173,13 @@ In this section, you apply a theme to applications in your tenant.
 2. Select a theme you created to open the overview.
 3. Under **Basics**, select the pencil edit icon.
 
-    [![Screenshot of the Overview tab of the edit theme page.](media/how-to-customize-branding-themes-apps/edit-theme-overview.png)](media/how-to-customize-branding-themes-apps/edit-theme-overview.png#lightbox)
+    [![Screenshot of the Overview tab of the edit theme page.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/edit-theme-overview.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/edit-theme-overview.png#lightbox)
 4. Under **Apply theme to**, select **Edit** to edit the list of applications.
 
-    [![Screenshot of the Edit Basics page to edit the list of applications.](media/how-to-customize-branding-themes-apps/edit-basics.png)](media/how-to-customize-branding-themes-apps/edit-basics.png#lightbox)
+    [![Screenshot of the Edit Basics page to edit the list of applications.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/edit-basics.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/edit-basics.png#lightbox)
 5. Search for or browse to your application. Select the check box, and then choose **Select**.
 
-    [![Screenshot of the Add applications page to select applications.](media/how-to-customize-branding-themes-apps/select-application.png)](media/how-to-customize-branding-themes-apps/select-application.png#lightbox)
+    [![Screenshot of the Add applications page to select applications.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/select-application.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/select-application.png#lightbox)
 
 ## Edit a theme
 
@@ -199,10 +199,10 @@ In this section, you add a language to a theme.
 
     The steps for customizing the language are similar to customizing branding theme.
 
-    [![Screenshot of the Languages tab to add a language.](media/how-to-customize-branding-themes-apps/languages-tab.png)](media/how-to-customize-branding-themes-apps/languages-tab.png#lightbox)
+    [![Screenshot of the Languages tab to add a language.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/languages-tab.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/languages-tab.png#lightbox)
 4. On the **Basics** tab, select a language.
 
-    [![Screenshot of the Add a language page and Basics tab to select a language.](media/how-to-customize-branding-themes-apps/language-basics-tab.png)](media/how-to-customize-branding-themes-apps/language-basics-tab.png#lightbox)
+    [![Screenshot of the Add a language page and Basics tab to select a language.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/language-basics-tab.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding-themes-apps/language-basics-tab.png#lightbox)
 
     The following languages are supported:
 

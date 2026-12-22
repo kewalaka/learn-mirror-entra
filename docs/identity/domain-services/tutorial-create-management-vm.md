@@ -52,14 +52,14 @@ To complete this tutorial, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, see the first tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
+    - If needed, see the first tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
 - A Windows Server VM that is joined to the managed domain.
-    - If needed, see the previous tutorial to [create a Windows Server VM and join it to a managed domain](join-windows-vm).
+    - If needed, see the previous tutorial to [create a Windows Server VM and join it to a managed domain](join-windows-vm.md).
 - A user account that's a member of the *Microsoft Entra DC administrators* group in your Microsoft Entra tenant.
 - An Azure Bastion host deployed in your Domain Services virtual network.
-    - If needed, [create an Azure Bastion host](/en-us/azure/bastion/tutorial-create-host-portal).
+    - If needed, [create an Azure Bastion host](https://learn.microsoft.com/en-us/azure/bastion/tutorial-create-host-portal).
 
 ## Sign in to the Microsoft Entra admin center
 
@@ -89,7 +89,7 @@ The managed domain is locked down, so you don't have privileges to do certain ad
 
 ## Sign in to the Windows Server VM
 
-In the previous tutorial, a Windows Server VM was created and joined to the managed domain. Use that VM to install the management tools. If needed, [follow the steps in the tutorial to create and join a Windows Server VM to a managed domain](join-windows-vm).
+In the previous tutorial, a Windows Server VM was created and joined to the managed domain. Use that VM to install the management tools. If needed, [follow the steps in the tutorial to create and join a Windows Server VM to a managed domain](join-windows-vm.md).
 
 Note
 
@@ -102,10 +102,10 @@ To get started, connect to the Windows Server VM as follows:
 1. In the Microsoft Entra admin center, select **Resource groups** on the left-hand side. Choose the resource group where your VM was created, such as *myResourceGroup*, then select the VM, such as *myVM*.
 2. In the **Overview** pane for your VM, select **Connect**, then **Bastion**.
 
-    ![Connect to Windows virtual machine using Bastion in the Microsoft Entra admin center](media/join-windows-vm/connect-to-vm.png)
+    ![Connect to Windows virtual machine using Bastion in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/join-windows-vm/connect-to-vm.png)
 3. Enter the credentials for your VM, then select **Connect**.
 
-    ![Connect through the Bastion host in the Microsoft Entra admin center](media/join-windows-vm/connect-to-bastion.png)
+    ![Connect through the Bastion host in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/join-windows-vm/connect-to-bastion.png)
 
 If needed, allow your web browser to open pop-ups for the Bastion connection to be displayed. It takes a few seconds to make the connection to your VM.
 
@@ -125,7 +125,7 @@ To install the Active Directory Administration tools on a domain-joined VM, comp
 
     Choose **AD DS and AD LDS Tools** feature from the list of role administration tools, then select **Next**.
 
-    ![Install the 'AD DS and AD LDS Tools' from the Features page](media/tutorial-create-management-vm/install-features.png)
+    ![Install the 'AD DS and AD LDS Tools' from the Features page](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-create-management-vm/install-features.png)
 8. On the **Confirmation** page, select **Install**. It may take a minute or two to install the administrative tools.
 9. When feature installation is complete, select **Close** to exit the **Add Roles and Features** wizard.
 
@@ -135,16 +135,16 @@ With the administrative tools installed, let's see how to use them to administer
 
 1. From the **Start** menu, select **Windows Administrative Tools**. The AD administrative tools installed in the previous step are listed.
 
-    ![List of Administrative Tools installed on the server](media/tutorial-create-management-vm/list-admin-tools.png)
+    ![List of Administrative Tools installed on the server](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-create-management-vm/list-admin-tools.png)
 2. Select **Active Directory Administrative Center**.
 3. To explore the managed domain, choose the domain name in the left pane, such as *aaddscontoso*. Two containers named *AADDC Computers* and *AADDC Users* are at the top of the list.
 
-    ![List the available containers part of the managed domain](media/tutorial-create-management-vm/entra-administrative-center.png)
+    ![List the available containers part of the managed domain](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-create-management-vm/entra-administrative-center.png)
 4. To see the users and groups that belong to the managed domain, select the **AADDC Users** container. The user accounts and groups from your Microsoft Entra tenant are listed in this container.
 
     In the following example output, a user account named *Contoso Admin* and a group for *AAD DC Administrators* are shown in this container.
 
-    ![View the list of Domain Services domain users in the Active Directory Administrative Center](media/tutorial-create-management-vm/list-azure-ad-users.png)
+    ![View the list of Domain Services domain users in the Active Directory Administrative Center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-create-management-vm/list-azure-ad-users.png)
 5. To see the computers that are joined to the managed domain, select the **AADDC Computers** container. An entry for the current virtual machine, such as *myVM*, is listed. Computer accounts for all devices that are joined to the managed domain are stored in this *AADDC Computers* container.
 
 Common Active Directory Administrative Center actions such as resetting a user account password or managing group membership are available. These actions only work for users and groups created directly in the managed domain. Identity information only synchronizes *from* Microsoft Entra ID to Domain Services. There's no write back from Domain Services to Microsoft Entra ID. You can't change passwords or managed group membership for users synchronized from Microsoft Entra ID and have those changes synchronized back.

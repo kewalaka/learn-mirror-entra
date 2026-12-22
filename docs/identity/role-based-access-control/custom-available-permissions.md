@@ -49,7 +49,7 @@ Single-tenant applications are defined as having **Supported account types** set
 
 To grant access to manage only single-tenant applications, use the permissions indicated as follows with the subtype **applications.myOrganization**. For example, microsoft.directory/applications.myOrganization/basic/update.
 
-See the [custom roles overview](custom-overview) for an explanation of the terms subtype, permission, and property set. The following information is specific to application registrations.
+See the [custom roles overview](custom-overview.md) for an explanation of the terms subtype, permission, and property set. The following information is specific to application registrations.
 
 ## Create and delete
 
@@ -67,7 +67,7 @@ If both permissions are assigned, the /create permission takes precedence. Thoug
 
 Create permissions grant access to the **New registration** command.
 
-[![Screenshot of permissions to grant access to the New Registration portal command.](media/custom-available-permissions/new-custom-role.png)](media/custom-available-permissions/new-custom-role.png#lightbox)
+[![Screenshot of permissions to grant access to the New Registration portal command.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/new-custom-role.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/new-custom-role.png#lightbox)
 
 There are two permissions available for granting the ability to delete app registrations:
 
@@ -79,7 +79,7 @@ Grants the ability to delete app registrations regardless of subtype including b
 
 Grants the ability to delete app registrations restricted to those that are accessible only to accounts in your organization or single-tenant applications (myOrganization subtype).
 
-[![Screenshot of permissions to grant access to the Delete app registration command.](media/custom-available-permissions/delete-app-registration.png)](media/custom-available-permissions/delete-app-registration.png#lightbox)
+[![Screenshot of permissions to grant access to the Delete app registration command.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/delete-app-registration.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/delete-app-registration.png#lightbox)
 
 Note
 
@@ -101,7 +101,7 @@ Grants the same permissions as microsoft.directory/applications/allProperties/re
 
 Grants the ability to read owners property on single-tenant and multitenant applications. Grants access to all fields on the application registration owners page:
 
-[![Screenshot of permissions to grant access to the app registration owners page.](media/custom-available-permissions/app-registration-owners.png)](media/custom-available-permissions/app-registration-owners.png#lightbox)
+[![Screenshot of permissions to grant access to the app registration owners page.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/app-registration-owners.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/app-registration-owners.png#lightbox)
 
 #### microsoft.directory/applications/standard/read
 
@@ -127,7 +127,7 @@ Grants the same permissions as microsoft.directory/applications/allProperties/up
 
 Allows the ability to update the supported account type (signInAudience) property on single-tenant and multitenant applications.
 
-[![Screenshot of permission to grant access to app registration supported account type property on authentication page.](media/custom-available-permissions/supported-account-types.png)](media/custom-available-permissions/supported-account-types.png#lightbox)
+[![Screenshot of permission to grant access to app registration supported account type property on authentication page.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/supported-account-types.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/supported-account-types.png#lightbox)
 
 #### microsoft.directory/applications.myOrganization/audience/update
 
@@ -137,7 +137,7 @@ Grants the same permissions as microsoft.directory/applications/audience/update,
 
 Allows the ability to update the reply URL, sign-out URL, implicit flow, and publisher domain properties on single-tenant and multitenant applications. Grants access to all fields on the application registration authentication page except supported account types:
 
-[![Screenshot of permissions to grant access to app registration authentication, but not supported account types.](media/custom-available-permissions/supported-account-types.png)](media/custom-available-permissions/supported-account-types.png#lightbox)
+[![Screenshot of permissions to grant access to app registration authentication, but not supported account types.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/supported-account-types.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/supported-account-types.png#lightbox)
 
 #### microsoft.directory/applications.myOrganization/authentication/update
 
@@ -147,7 +147,7 @@ Grants the same permissions as microsoft.directory/applications/authentication/u
 
 Allows the ability to update the name, logo, homepage URL, terms of service URL, and privacy statement URL properties on single-tenant and multitenant applications. Grants access to all fields on the application registration branding page:
 
-[![Screenshot of permission to grant access to the app registration branding page.](media/custom-available-permissions/app-registration-branding.png)](media/custom-available-permissions/app-registration-branding.png#lightbox)
+[![Screenshot of permission to grant access to the app registration branding page.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/app-registration-branding.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/app-registration-branding.png#lightbox)
 
 #### microsoft.directory/applications.myOrganization/basic/update
 
@@ -157,7 +157,7 @@ Grants the same permissions as microsoft.directory/applications/basic/update, bu
 
 Allows the ability to update the certificates and client secrets properties on single-tenant and multitenant applications. Grants access to all fields on the application registration certificates & secrets page:
 
-[![Screenshot of permission to grant access to the app registration certificates &amp; secrets page.](media/custom-available-permissions/app-registration-secrets.png)](media/custom-available-permissions/app-registration-secrets.png#lightbox)
+[![Screenshot of permission to grant access to the app registration certificates &amp; secrets page.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/app-registration-secrets.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/app-registration-secrets.png#lightbox)
 
 #### microsoft.directory/applications.myOrganization/credentials/update
 
@@ -171,7 +171,7 @@ Allows the ability to update whether an application is enabled for users to sign
 
 Allows the ability to update the owner property on single-tenant and multitenant. Grants access to all fields on the application registration owners page:
 
-[![Screenshot of permissions to grant access to the app registration owners page.](media/custom-available-permissions/app-registration-owners.png)](media/custom-available-permissions/app-registration-owners.png#lightbox)
+[![Screenshot of permissions to grant access to the app registration owners page.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/app-registration-owners.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/app-registration-owners.png#lightbox)
 
 #### microsoft.directory/applications.myOrganization/owners/update
 
@@ -181,9 +181,9 @@ Grants the same permissions as microsoft.directory/applications/owners/update, b
 
 This permission allows updates to various properties on single-tenant and multitenant applications, including delegated permissions, application permissions, authorized client applications, required permissions, and consent properties. It doesn't grant the ability to perform consent. Grants access to all fields on the application registration API permissions and Expose an API pages:
 
-[![Screenshot of permissions to grant access to the app registration API permissions page.](media/custom-available-permissions/app-registration-api-permissions.png)](media/custom-available-permissions/app-registration-api-permissions.png#lightbox)
+[![Screenshot of permissions to grant access to the app registration API permissions page.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/app-registration-api-permissions.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/app-registration-api-permissions.png#lightbox)
 
-[![Screenshot of permissions to grant access to the app registration Expose an API page.](media/custom-available-permissions/app-registration-expose-api.png)](media/custom-available-permissions/app-registration-expose-api.png#lightbox)
+[![Screenshot of permissions to grant access to the app registration Expose an API page.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/app-registration-expose-api.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-available-permissions/app-registration-expose-api.png#lightbox)
 
 #### microsoft.directory/applications.myOrganization/permissions/update
 

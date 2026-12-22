@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 To ensure the security and manageability of agent identities for Microsoft customers, Microsoft Entra Agent ID provides a default inactivity policy to all tenants. This policy identifies inactive agent identities, notifies relevant users, and then proceeds to disable the identity if no new activity is detected. Organizations can use this default policy to clean up inactive agent identities regardless of their licensing status.
 
-The Agent ID default inactivity policy allows only limited customization. Customers who want to create custom lifecycle policies using additional policy rules and customization should ensure they have the appropriate license. More details here: [Agent lifecycle policies](/en-us/entra/id-governance/agent-lifecycle-policies)
+The Agent ID default inactivity policy allows only limited customization. Customers who want to create custom lifecycle policies using additional policy rules and customization should ensure they have the appropriate license. More details here: [Agent lifecycle policies](agent-lifecycle-policies.md)
 
 Important
 
@@ -51,9 +51,9 @@ No license is required to use the Agent ID default inactivity policy.
 
 One of the following roles:
 
-- [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator)
-- [AI Administrator](../identity/role-based-access-control/permissions-reference#ai-administrator)
-- [Agent ID Administrator](../identity/role-based-access-control/permissions-reference#agent-id-administrator)
+- [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator)
+- [AI Administrator](../identity/role-based-access-control/permissions-reference.md#ai-administrator)
+- [Agent ID Administrator](../identity/role-based-access-control/permissions-reference.md#agent-id-administrator)
 
 ## Enable the Agent ID default inactivity policy
 
@@ -109,4 +109,4 @@ Customers with appropriate licenses can create multiple agent identity lifecycle
 
 The default inactivity policy is always the last policy applied. Any active custom policies take precedence.
 
-To learn more, see [Microsoft Entra Agent ID lifecycle policies](agent-lifecycle-policies).
+To learn more, see [Microsoft Entra Agent ID lifecycle policies](agent-lifecycle-policies.md).

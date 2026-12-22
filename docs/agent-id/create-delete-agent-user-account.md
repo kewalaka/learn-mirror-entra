@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 An agent's user account is a specialized identity that lets an agent act as a digital worker—appearing to other systems as a user identity rather than a service principal. Agent user accounts aren't created automatically. You must explicitly create one and associate it with a specific agent identity.
 
-For background on what an agent's user account is and when to use one, see [The agent's user account in Microsoft Entra Agent ID](agent-users).
+For background on what an agent's user account is and when to use one, see [The agent's user account in Microsoft Entra Agent ID](agent-users.md).
 
 Note
 
@@ -44,11 +44,11 @@ Creating an agent's user account through the Microsoft Graph API establishes the
 
 ## Prerequisites
 
-- An [agent identity blueprint](create-blueprint) and at least one [agent identity](create-delete-agent-identities) created from it. Record the agent identity's object ID.
+- An [agent identity blueprint](create-blueprint.md) and at least one [agent identity](create-delete-agent-identities.md) created from it. Record the agent identity's object ID.
 - The blueprint app registration must have the `AgentIdUser.ReadWrite.IdentityParentedBy` application permission granted with admin consent. See Grant the blueprint permission to create agent user accounts.
 - An access token for the blueprint app registration with `https://graph.microsoft.com/.default` scope. The blueprint authenticates to Microsoft Graph to create and delete agent user accounts on behalf of the agent identity it parents.
 
-The `identityParentId` value is the agent identity's object ID. The agent user's separate `id` is used to delete the user account. For identifier meanings, see [Record the identifiers for your scenario](key-concepts#record-the-identifiers-for-your-scenario).
+The `identityParentId` value is the agent identity's object ID. The agent user's separate `id` is used to delete the user account. For identifier meanings, see [Record the identifiers for your scenario](key-concepts.md#record-the-identifiers-for-your-scenario).
 
 ## Grant the blueprint permission to create agent user accounts
 
@@ -110,4 +110,4 @@ DELETE https://graph.microsoft.com/v1.0/users/microsoft.graph.agentUser/<agent-u
 Authorization: Bearer <blueprint-access-token>
 ```
 
-A successful request returns `204 No Content`. The agent identity itself is not deleted by this call. To also remove the agent identity, see [Create and delete agent identities](create-delete-agent-identities).
+A successful request returns `204 No Content`. The agent identity itself is not deleted by this call. To also remove the agent identity, see [Create and delete agent identities](create-delete-agent-identities.md).

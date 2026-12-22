@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 A Microsoft Entra service principal is the local representation of an application object in a tenant or directory. It's the identity of the application instance. Service principals define application access and resources the application accesses. A service principal is created in each tenant where the application is used and references the globally unique application object. The tenant secures the service principal sign-in and access to resources.
 
-Learn more: [Application and service principal objects in Microsoft Entra ID](../identity-platform/app-objects-and-service-principals)
+Learn more: [Application and service principal objects in Microsoft Entra ID](../identity-platform/app-objects-and-service-principals.md)
 
 ## Tenant-service principal relationships
 
@@ -54,7 +54,7 @@ The terms **application** and **service principal** are used interchangeably, wh
 
 The ApplicationID represents the global application and is the same for application instances, across tenants. The ObjectID is a unique value for an application object. As with users, groups, and other resources, the ObjectID helps to identify an application instance in Microsoft Entra ID.
 
-To learn more, see [Application and service principal relationship in Microsoft Entra ID](../identity-platform/app-objects-and-service-principals)
+To learn more, see [Application and service principal relationship in Microsoft Entra ID](../identity-platform/app-objects-and-service-principals.md)
 
 ### Create an application and its service principal object
 
@@ -67,13 +67,13 @@ You can create an application and its service principal object (ObjectID) in a t
 - The Azure portal
 - Other tools
 
-![Screenshot of Application or Client ID and Object ID on the New App page.](media/govern-service-accounts/secure-principal-image-1.png)
+![Screenshot of Application or Client ID and Object ID on the New App page.](https://learn.microsoft.com/en-us/entra/architecture/media/govern-service-accounts/secure-principal-image-1.png)
 
 ## Service principal authentication
 
 There are two mechanisms for authentication, when using service principals—client certificates and client secrets.
 
-![Screenshot of Certificates and Client secrets under New App, Certificates and secrets.](media/govern-service-accounts/secure-principal-certificates.png)
+![Screenshot of Certificates and Client secrets under New App, Certificates and secrets.](https://learn.microsoft.com/en-us/entra/architecture/media/govern-service-accounts/secure-principal-certificates.png)
 
 Because certificates are more secure, it's recommended you use them, when possible. Unlike client secrets, client certificates can't be embedded in code, accidentally. When possible, use Azure Key Vault for certificate and secrets management to encrypt assets with keys protected by hardware security modules:
 
@@ -85,8 +85,8 @@ Because certificates are more secure, it's recommended you use them, when possib
 
 For more information on Azure Key Vault and how to use it for certificate and secret management, see:
 
-- [About Azure Key Vault](/en-us/azure/key-vault/general/overview)
-- [Assign a Key Vault access policy](/en-us/azure/key-vault/general/assign-access-policy)
+- [About Azure Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/general/overview)
+- [Assign a Key Vault access policy](https://learn.microsoft.com/en-us/azure/key-vault/general/assign-access-policy)
 
 ### Challenges and mitigations
 
@@ -97,7 +97,7 @@ When using service principals, use the following table to match challenges and m
 | Access reviews for service principals assigned to privileged roles | This functionality is in preview |
 | Service principal access reviews | Manual check of resource access control list using the Azure portal |
 | Over-permissioned service principals | When you create automation service accounts, or service principals, grant permissions for the task. Evaluate service principals to reduce privileges. |
-| Identify modifications to service principal credentials or authentication methods | - See, [Sensitive operations report workbook](../identity/monitoring-health/workbook-sensitive-operations-report) - See the Tech Community blog post, [Microsoft Entra workbook to help you assess Solorigate risk](https://techcommunity.microsoft.com/t5/azure-active-directory-identity/azure-ad-workbook-to-help-you-assess-solorigate-risk/ba-p/2010718) |
+| Identify modifications to service principal credentials or authentication methods | - See, [Sensitive operations report workbook](../identity/monitoring-health/workbook-sensitive-operations-report.md) - See the Tech Community blog post, [Microsoft Entra workbook to help you assess Solorigate risk](https://techcommunity.microsoft.com/t5/azure-active-directory-identity/azure-ad-workbook-to-help-you-assess-solorigate-risk/ba-p/2010718) |
 
 ## Find accounts using service principals
 
@@ -106,7 +106,7 @@ To find accounts, run the following commands using service principals with Azure
 - Azure CLI - `az ad sp list`
 - PowerShell - `Get-MgServicePrincipal -All:$true`
 
-For more information, see [Get-MgServicePrincipal](/en-us/powershell/module/microsoft.graph.applications/get-mgserviceprincipal)
+For more information, see [Get-MgServicePrincipal](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/get-mgserviceprincipal)
 
 ## Assess service principal security
 
@@ -120,16 +120,16 @@ To assess the security, evaluate privileges and credential storage. Use the foll
 | Can't manage service principal sign-in with Conditional Access | Monitor the sign-ins using the Microsoft Entra sign-in logs |
 | Contributor is the default Azure role-based access control (Azure RBAC) role | Evaluate needs and apply the least possible permissions |
 
-Learn more: [What is Conditional Access?](../identity/conditional-access/overview)
+Learn more: [What is Conditional Access?](../identity/conditional-access/overview.md)
 
 ## Move from a user account to a service principal
 
 If you're using an Azure user account as a service principal, evaluate if you can move to a managed identity or a service principal. If you can't use a managed identity, grant a service principal enough permissions and scope to run the required tasks. You can create a service principal by registering an application, or with PowerShell.
 
-When using Microsoft Graph, check the API documentation. Ensure the permission type for application is supported. See, [Create servicePrincipal](/en-us/graph/api/serviceprincipal-post-serviceprincipals?view=graph-rest-1.0&amp;tabs=http&amp;preserve-view=true)
+When using Microsoft Graph, check the API documentation. Ensure the permission type for application is supported. See, [Create servicePrincipal](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-post-serviceprincipals?view=graph-rest-1.0&tabs=http&preserve-view=true)
 
 Learn more:
 
-- [How to use managed identities for App Service and Azure Functions](/en-us/azure/app-service/overview-managed-identity?tabs=dotnet)
-- [Create a Microsoft Entra application and service principal that can access resources](../identity-platform/howto-create-service-principal-portal)
-- [Use Azure PowerShell to create a service principal with a certificate](../identity-platform/howto-authenticate-service-principal-powershell)
+- [How to use managed identities for App Service and Azure Functions](https://learn.microsoft.com/en-us/azure/app-service/overview-managed-identity?tabs=dotnet)
+- [Create a Microsoft Entra application and service principal that can access resources](../identity-platform/howto-create-service-principal-portal.md)
+- [Use Azure PowerShell to create a service principal with a certificate](../identity-platform/howto-authenticate-service-principal-powershell.md)

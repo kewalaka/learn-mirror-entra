@@ -42,7 +42,7 @@ This article covers the core policy and related user authentication information 
 
 ## Authentication methods policy
 
-The Authentication methods policy is the recommended way to manage authentication methods, including modern methods like passwordless authentication. [Authentication Policy Administrators](../role-based-access-control/permissions-reference#authentication-policy-administrator) can edit this policy to enable authentication methods for all users or specific groups.
+The Authentication methods policy is the recommended way to manage authentication methods, including modern methods like passwordless authentication. [Authentication Policy Administrators](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) can edit this policy to enable authentication methods for all users or specific groups.
 
 Methods enabled in the Authentication methods policy can typically be used anywhere in Microsoft Entra ID, for both authentication and password reset scenarios. The exception is that some methods are inherently limited to use in authentication, such as FIDO2 and Windows Hello for Business, and others are limited to use in password reset, such as security questions. For more control over which methods are usable in a given authentication scenario, consider using the **Authentication Strengths** feature.
 
@@ -50,11 +50,11 @@ Most methods also have configuration parameters to more precisely control how th
 
 Or let's say you want to enable passwordless authentication with Microsoft Authenticator. You can set extra parameters like showing the user sign-in location or the name of the app being signed into. These options provide more context for users when they sign-in and help prevent accidental MFA approvals.
 
-To manage the Authentication methods policy, sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) and browse to **Entra ID** &gt; **Authentication methods** &gt; **Policies**.
+To manage the Authentication methods policy, sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) and browse to **Entra ID** &gt; **Authentication methods** &gt; **Policies**.
 
-![Screenshot of Authentication methods policy.](media/concept-authentication-methods-manage/authentication-methods-policy.png)
+![Screenshot of Authentication methods policy.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-methods-manage/authentication-methods-policy.png)
 
-Only the [converged registration experience](concept-registration-mfa-sspr-combined) is aware of the Authentication methods policy. Users in scope of the Authentication methods policy but not the converged registration experience won't see the correct methods to register.
+Only the [converged registration experience](concept-registration-mfa-sspr-combined.md) is aware of the Authentication methods policy. Users in scope of the Authentication methods policy but not the converged registration experience won't see the correct methods to register.
 
 ### Known issues and limitations
 
@@ -75,25 +75,25 @@ Authentication methods that are no longer available due to **Require re-register
 
 The following illustrative example shows **Credential assurance** for a passkey on the user's **Authentication methods** page. Usability and assurance are separate: an assurance label doesn't establish that a method can currently sign in.
 
-For the meanings of **Low**, **Medium**, and **High**, see [Credential assurance classification](concept-authentication-passkeys-fido2#credential-assurance-classification-preview). During preview, credential assurance classification and provenance are available only for passkeys.
+For the meanings of **Low**, **Medium**, and **High**, see [Credential assurance classification](concept-authentication-passkeys-fido2.md#credential-assurance-classification-preview). During preview, credential assurance classification and provenance are available only for passkeys.
 
-[![Illustrative screenshot of John Doe's authentication methods showing a usable passkey with High assurance and an expired Temporary Access Pass with no assurance level.](media/concept-authentication-methods-manage/credential-assurance.png)](media/concept-authentication-methods-manage/credential-assurance.png#lightbox)
+[![Illustrative screenshot of John Doe's authentication methods showing a usable passkey with High assurance and an expired Temporary Access Pass with no assurance level.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-methods-manage/credential-assurance.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-methods-manage/credential-assurance.png#lightbox)
 
 ### Credential provenance (preview)
 
 Credential provenance records how a passkey was established and is separate from the user's account-level identity verification status. During preview, credential provenance is available only for passkeys.
 
-To review credential assurance and provenance, open the user's **Authentication methods** page and select a passkey to view its details. The method details show **Credential assurance**, registration history, and **Credential provenance**. For more information, see [Passkey credential provenance](concept-authentication-passkeys-fido2#credential-provenance).
+To review credential assurance and provenance, open the user's **Authentication methods** page and select a passkey to view its details. The method details show **Credential assurance**, registration history, and **Credential provenance**. For more information, see [Passkey credential provenance](concept-authentication-passkeys-fido2.md#credential-provenance).
 
 ### Identity verification status and history
 
-To view a user's identity verification status and history, use at least the [Security Reader](../role-based-access-control/permissions-reference#security-reader) role.
+To view a user's identity verification status and history, use at least the [Security Reader](../role-based-access-control/permissions-reference.md#security-reader) role.
 
 Open the user's **Identity verification** page to review current identity verification status and verification history. This is a separate page in the user's navigation, not part of **Authentication methods** or an authentication method's details.
 
 The user's **Overview** also summarizes identity verification status. Select **View details** in the **Identity verification** card to review more information.
 
-[![Screenshot of John Doe's user overview with the example account john.doe@caldova.com, an identity verification status summary, and an Identity verification card with View details.](media/concept-authentication-methods-manage/user-overview-identity-verification.png)](media/concept-authentication-methods-manage/user-overview-identity-verification.png#lightbox)
+[![Screenshot of John Doe's user overview with the example account john.doe@caldova.com, an identity verification status summary, and an Identity verification card with View details.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-methods-manage/user-overview-identity-verification.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-methods-manage/user-overview-identity-verification.png#lightbox)
 
 The **Identity verification** page shows the current status, verification event count, current event ID, and verification history.
 
@@ -103,7 +103,7 @@ A planned enhancement to source information for identity verification events wil
 
 Note
 
-To view status and history, first enable tenant-wide **Collect identity verification history**. See [Identity verification collection prerequisites](concept-authentication-verified-id#prerequisites). Check [Identity verification licensing](../../fundamentals/licensing#identity-verification) to confirm that reporting is available for your organization. An unavailable view isn't evidence that verification failed.
+To view status and history, first enable tenant-wide **Collect identity verification history**. See [Identity verification collection prerequisites](concept-authentication-verified-id.md#prerequisites). Check [Identity verification licensing](../../fundamentals/licensing.md#identity-verification) to confirm that reporting is available for your organization. An unavailable view isn't evidence that verification failed.
 
 | View | Question it answers | Interpretation boundary |
 | --- | --- | --- |
@@ -115,11 +115,11 @@ The first two views are on **Identity verification**. Credential provenance is i
 
 Current status and historical events describe different points in the verification lifecycle. Credential or document issuance, verification recorded by Microsoft Entra ID, expiration, and later credential presentation aren't the same event. Don't treat a later presentation date as the date of the original identity proofing.
 
-Verification and passkey registration are separate outcomes. Completing verification doesn't establish that onboarding or recovery finished, that every existing method is usable, or that access was granted. For method-level context, see [Passkey credential provenance](concept-authentication-passkeys-fido2#credential-provenance).
+Verification and passkey registration are separate outcomes. Completing verification doesn't establish that onboarding or recovery finished, that every existing method is usable, or that access was granted. For method-level context, see [Passkey credential provenance](concept-authentication-passkeys-fido2.md#credential-provenance).
 
-For service-level operations and failure investigation, see [Verified ID audit activities](../monitoring-health/reference-audit-activities#verified-id). Audit events don't replace the account's current verification status or an individual passkey's credential assurance.
+For service-level operations and failure investigation, see [Verified ID audit activities](../monitoring-health/reference-audit-activities.md#verified-id). Audit events don't replace the account's current verification status or an individual passkey's credential assurance.
 
-For reporting entitlements, see [Identity verification licensing](../../fundamentals/licensing#identity-verification).
+For reporting entitlements, see [Identity verification licensing](../../fundamentals/licensing.md#identity-verification).
 
 ### Manage identity verification for a user
 
@@ -130,11 +130,11 @@ Administrators can overwrite identity verification events and credential provena
 
 Review account-level verification events on the user's **Identity verification** page and credential-level provenance in the selected passkey's details under **Authentication methods**. An administrative overwrite isn't evidence that the user completed identity verification.
 
-For operation-specific entitlements, see [Identity verification licensing](../../fundamentals/licensing#identity-verification).
+For operation-specific entitlements, see [Identity verification licensing](../../fundamentals/licensing.md#identity-verification).
 
 ## Migration from legacy policies
 
-The following sections explain legacy policy settings, how policies work together, and migration states. For automated and manual migration procedures, see [Migrate to the Authentication methods policy](how-to-authentication-methods-manage).
+The following sections explain legacy policy settings, how policies work together, and migration states. For automated and manual migration procedures, see [Migrate to the Authentication methods policy](how-to-authentication-methods-manage.md).
 
 ### Legacy MFA and SSPR policies
 
@@ -146,11 +146,11 @@ In March 2023, we announced the deprecation of managing authentication methods i
 
 To manage the legacy MFA policy, Browse to **Entra ID** &gt; **Multifactor authentication** &gt; **Getting started** &gt; **Configure** &gt; **Additional cloud-based multifactor authentication settings**.
 
-![Screenshot of MFA service settings.](media/concept-authentication-methods-manage/service-settings.png)
+![Screenshot of MFA service settings.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-methods-manage/service-settings.png)
 
 To manage authentication methods for self-service password reset (SSPR), browse to **Entra ID** &gt; **Password reset** &gt; **Authentication methods**. The **Mobile phone** option in this policy allows either voice calls or text message to be sent to a mobile phone. The **Office phone** option allows only voice calls.
 
-![Screenshot of password reset settings.](media/concept-authentication-methods-manage/password-reset.png)
+![Screenshot of password reset settings.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-methods-manage/password-reset.png)
 
 ### How policies work together
 
@@ -176,7 +176,7 @@ Similarly, let's suppose you enable **Voice calls** for a group. After you enabl
 
 The Authentication methods policy provides a migration guide to help unify administration of all authentication methods. All desired methods can be enabled in the Authentication methods policy if the policy targets intended user groups, or all users. The authentication methods migration guide automates the steps to audit your current policy settings for MFA and SSPR, and consolidate them in the Authentication methods policy. You can access the guide from the [Microsoft Entra admin center](https://entra.microsoft.com) by browsing to **Entra ID** &gt; **Authentication methods** &gt; **Policies**.
 
-![Screenshot of the Authentication methods policy blade with highlighted wizard entry point.](media/how-to-authentication-methods-manage/wizard-entry-point.png)
+![Screenshot of the Authentication methods policy blade with highlighted wizard entry point.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-manage/wizard-entry-point.png)
 
 You can also migrate policy settings manually. The migration has three settings to let you move at your own pace, and avoid problems with sign-in or SSPR during the transition.
 
@@ -188,7 +188,7 @@ Security questions can only be enabled today by using the legacy SSPR policy. If
 
 To view the migration options, open the Authentication methods policy and click **Manage migration**.
 
-![Screenshot of migration options.](media/concept-authentication-methods-manage/manage-migration.png)
+![Screenshot of migration options.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-methods-manage/manage-migration.png)
 
 The following table describes each option.
 
@@ -200,7 +200,7 @@ The following table describes each option.
 
 Tenants are set to either Pre-migration or Migration in Progress by default, depending on their tenant's current state. If you start in Pre-migration, you can move to any of the states at any time. If you started in Migration in Progress, you can move between Migration in Progress and Migration Complete at any time, but won't be allowed to move to Pre-migration. If you move to Migration Complete, and then choose to roll back to an earlier state, we'll ask why so we can evaluate performance of the product.
 
-![Screenshot of reasons for rollback.](media/concept-authentication-methods-manage/reason.png)
+![Screenshot of reasons for rollback.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-methods-manage/reason.png)
 
 Note
 

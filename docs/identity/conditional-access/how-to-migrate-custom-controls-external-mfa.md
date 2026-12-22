@@ -48,8 +48,8 @@ Custom controls are deprecated. Adding new custom controls and editing existing 
 Before you begin, ensure you have:
 
 - Microsoft Entra ID P1 or P2 license.
-- [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) role (or Global Administrator).
-- [Privileged Role Administrator](../role-based-access-control/permissions-reference#privileged-role-administrator) role to grant admin consent for the provider's application.
+- [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) role (or Global Administrator).
+- [Privileged Role Administrator](../role-based-access-control/permissions-reference.md#privileged-role-administrator) role to grant admin consent for the provider's application.
 - Metadata from your external MFA provider:
     - **Application ID**: App Registration ID (typically multitenant).
     - **Client ID**: Identifies Microsoft Entra requests to the provider.
@@ -85,7 +85,7 @@ The high-level migration process includes the following steps:
 
 Before making changes, document your current state. To identify Conditional Access policies using custom controls:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Protection** &gt; **Conditional Access** &gt; **Policies**.
 3. Review each policy and note any that use custom controls under the **Grant** controls.
 4. For each policy, record:
@@ -120,7 +120,7 @@ Large tenants might have dozens or hundreds of Conditional Access policies. Expo
 This step registers your external MFA provider as a recognized authentication method in Microsoft Entra ID. We recommend configuring your external MFA provider in the Microsoft Entra admin center for better visibility and easier management, but you can also use the Microsoft Graph API and PowerShell.
 
 # [Microsoft Entra admin center](#tab/microsoft-entra-admin-center)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Protection** &gt; **Authentication methods** &gt; **Policies**.
 3. Select **Add external method** (or **Add method** &gt; **External Authentication Method**).
 4. Fill in the required fields:
@@ -215,7 +215,7 @@ If users need to be registered for the external authentication method, admins ca
 4. Select **External authentication method**.
 5. Select one or more external MFA methods, and select **Save**.
 
-For more information about bulk registration options, see [Manage external MFA in Microsoft Entra ID](../authentication/how-to-authentication-external-method-manage).
+For more information about bulk registration options, see [Manage external MFA in Microsoft Entra ID](../authentication/how-to-authentication-external-method-manage.md).
 
 ### Confirm registration across the test group
 
@@ -256,7 +256,7 @@ Due to caching and replication, it might take up to a few hours for a new policy
 
 ### Create the policy in the Microsoft Entra admin center
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Protection** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **+ New policy**.
 4. Configure the policy:

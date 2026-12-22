@@ -45,9 +45,9 @@ Conditional Access policy plans are in preview. Preview features are available u
 
 To migrate Conditional Access policies, sign in with the Conditional Access Administrator role.
 
-For license requirements, see [Conditional Access license requirements](overview#license-requirements).
+For license requirements, see [Conditional Access license requirements](overview.md#license-requirements).
 
-Before you begin, read [What are Conditional Access policy plans?](concept-conditional-access-policy-plans) to understand how shared conditions and rules interact, and how plan rules evaluate alongside existing policies.
+Before you begin, read [What are Conditional Access policy plans?](concept-conditional-access-policy-plans.md) to understand how shared conditions and rules interact, and how plan rules evaluate alongside existing policies.
 
 ## Before you begin
 
@@ -64,7 +64,7 @@ When you plan your migration:
 
 After you identify a related set of policies, use the migration experience to review and create a proposed plan:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. On the **Policies** page, locate the **Migrate to Conditional Access Policy plans (Preview)** banner, and then select **Get started**.
 4. Select the existing policies that you want to consolidate into a single plan. Choose policies that share a common intent. You can search for specific policies or filter on policy attributes.
@@ -90,7 +90,7 @@ After you configure the rules to **Report-only**, use the built-in policy impact
 3. Compare the plan rule behavior against the original policy behavior. The results should be equivalent.
 4. When you're satisfied with the results, return to **Entra ID** &gt; **Conditional Access** &gt; **Policy plans (Preview)**, open the plan, and set each rule's **State** to **On**.
 
-For more information about validating policy behavior before enforcement, see [Analyze Conditional Access policy impact](concept-conditional-access-report-only).
+For more information about validating policy behavior before enforcement, see [Analyze Conditional Access policy impact](concept-conditional-access-report-only.md).
 
 ## Decommission the original policies
 

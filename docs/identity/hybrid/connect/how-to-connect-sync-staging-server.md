@@ -71,7 +71,7 @@ To apply this method, follow these steps:
 
 #### Prepare
 
-1. Install Microsoft Entra Connect, select **staging mode**, and unselect **start synchronization** on the last page in the installation wizard. This mode allows you to run the sync engine manually. ![Screenshot shows the Ready to configure page in the Microsoft Entra Connect dialog box.](media/how-to-connect-sync-staging-server/readytoconfigure.png)
+1. Install Microsoft Entra Connect, select **staging mode**, and unselect **start synchronization** on the last page in the installation wizard. This mode allows you to run the sync engine manually. ![Screenshot shows the Ready to configure page in the Microsoft Entra Connect dialog box.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-staging-server/readytoconfigure.png)
 2. Sign off/sign in and from the start menu select **Synchronization Service**.
 
 #### Configuration
@@ -118,7 +118,7 @@ Note
 
 You cannot set up Microsoft Entra Connect in an Active-Active setup. It must be Active-Passive. Ensure that only 1 Microsoft Entra Connect server is actively syncing changes.
 
-For more information on setting up a Microsoft Entra Connect Sync server in Staging Mode, see [staging mode](how-to-connect-sync-staging-server)
+For more information on setting up a Microsoft Entra Connect Sync server in Staging Mode, see [staging mode](how-to-connect-sync-staging-server.md)
 
 You may need to perform a failover of the Sync Servers for several reasons, such as upgrading the version of Microsoft Entra Connect, or receiving an alert that the health service of the Sync Service isn't receiving up to date information. In these events, you can attempt a failover of the Sync Servers by following the below steps.
 
@@ -132,9 +132,9 @@ Switching a staging server to active mode can have a severe impact in the synchr
 - One staging Microsoft Entra Connect Sync Server
 - The staging server has the synchronization scheduler enabled and has synchronized with Microsoft Entra ID recently
 - In case of any updates in synchronization rules or in sync scope, run an initial sync cycle
-- Confirm that your Microsoft Entra Connect Sync Server is configured to [prevent accidental deletes](how-to-connect-sync-feature-prevent-accidental-deletes)
+- Confirm that your Microsoft Entra Connect Sync Server is configured to [prevent accidental deletes](how-to-connect-sync-feature-prevent-accidental-deletes.md)
 - Verifythe pending exports and confirm that there aren't significant updates, and such updates are expected
-- Check if [Microsoft Entra Connect Health](whatis-azure-ad-connect#what-is-microsoft-entra-connect-health) agent is updated by checking the server in [Microsoft Entra Connect Health](https://aka.ms/aadconnecthealth) portal
+- Check if [Microsoft Entra Connect Health](whatis-azure-ad-connect.md#what-is-microsoft-entra-connect-health) agent is updated by checking the server in [Microsoft Entra Connect Health](https://aka.ms/aadconnecthealth) portal
 - Switch the current active server to staging mode, before switching the staging server to active
 
 #### Change currently Active Sync Server to staging mode
@@ -143,19 +143,19 @@ We need to ensure that only one Sync Server is syncing changes at any given time
 
 1. For the currently active Microsoft Entra Connect server, open the Microsoft Entra Connect wizard and select "Configure staging mode" then Next:
 
-![Screenshot shows Staging Mode highlighted in the Active Microsoft Entra Connect dialog box.](media/how-to-connect-sync-staging-server/active-server-menu.png)
+![Screenshot shows Staging Mode highlighted in the Active Microsoft Entra Connect dialog box.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-staging-server/active-server-menu.png)
 
 1. You need to sign into Microsoft Entra ID with Hybrid Identity Administrator credentials:
 
-![Screenshot shows Sign in prompt in the Active Microsoft Entra Connect dialog box.](media/how-to-connect-sync-staging-server/active-server-sign-in.png)
+![Screenshot shows Sign in prompt in the Active Microsoft Entra Connect dialog box.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-staging-server/active-server-sign-in.png)
 
 1. Tick the box for Staging Mode and select Next:
 
-![Screenshot shows Staging Mode configuration in the Active Microsoft Entra Connect dialog box.](media/how-to-connect-sync-staging-server/active-server-staging-mode.png)
+![Screenshot shows Staging Mode configuration in the Active Microsoft Entra Connect dialog box.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-staging-server/active-server-staging-mode.png)
 
 1. The Microsoft Entra Connect server checks for installed components and then prompt you whether you want to start the sync process when the configuration change completes:
 
-![Screenshot shows Ready to Configure screen in the Active Microsoft Entra Connect dialog box.](media/how-to-connect-sync-staging-server/active-server-config.png)
+![Screenshot shows Ready to Configure screen in the Active Microsoft Entra Connect dialog box.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-staging-server/active-server-config.png)
 
 Since the server is in staging mode, it won't write changes to Microsoft Entra ID, but retains any changes to the AD in its Connector Space, ready to write them. It's recommended to leave the sync process on for the server in Staging Mode, so if it becomes active, it will quickly take over and won't have to do a large sync to catch up to the current state of the Active Directory / Microsoft Entra objects in scope.
 
@@ -169,7 +169,7 @@ Get-ADSyncScheduler
 
 From the results, verify the value of the "StagingModeEnabled" setting. If the server was successfully switched to staging mode, the value of this setting should be ***True*** like in the following example:
 
-![Screenshot shows Sync Service console on the Active Microsoft Entra Connect dialog box.](media/how-to-connect-sync-staging-server/staging-server-verification.png)
+![Screenshot shows Sync Service console on the Active Microsoft Entra Connect dialog box.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-staging-server/staging-server-verification.png)
 
 #### Change current Staging Sync server to active mode
 
@@ -185,7 +185,7 @@ We can now move our Staging Sync Server to Active mode and actively sync changes
 
 Select "Configure staging mode" and select Next:
 
-![Screenshot shows Staging Mode highlighted in the Staging Microsoft Entra Connect dialog box.](media/how-to-connect-sync-staging-server/staging-server-menu.png)
+![Screenshot shows Staging Mode highlighted in the Staging Microsoft Entra Connect dialog box.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-staging-server/staging-server-menu.png)
 
 The message at the bottom of the wizard indicates this server is in Staging Mode.
 
@@ -193,7 +193,7 @@ The message at the bottom of the wizard indicates this server is in Staging Mode
 
 Untick the box for Staging Mode and select Next.
 
-![Screenshot shows Staging Mode configuration in the Staging Microsoft Entra Connect dialog box.](media/how-to-connect-sync-staging-server/staging-server-staging-mode.png)
+![Screenshot shows Staging Mode configuration in the Staging Microsoft Entra Connect dialog box.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-staging-server/staging-server-staging-mode.png)
 
 As per the warning on this page, it's important to ensure no other Microsoft Entra Connect server is actively syncing.
 
@@ -201,15 +201,15 @@ There should only be one active Microsoft Entra Connect Sync server at any time.
 
 1. When you're prompted to start the sync process, tick this box and select Configure:
 
-![Screenshot shows Ready to Configure screen in the Staging Microsoft Entra Connect dialog box.](media/how-to-connect-sync-staging-server/staging-server-config.png)
+![Screenshot shows Ready to Configure screen in the Staging Microsoft Entra Connect dialog box.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-staging-server/staging-server-config.png)
 
 1. Once the process is finished you should get the below confirmation screen where you can select Exit to finish:
 
-![Screenshot shows Confirmation screen in the Staging Microsoft Entra Connect dialog box.](media/how-to-connect-sync-staging-server/staging-server-confirmation.png)
+![Screenshot shows Confirmation screen in the Staging Microsoft Entra Connect dialog box.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-staging-server/staging-server-confirmation.png)
 
 1. You can confirm that this process is working by opening the Sync Service Console and checking if Export steps are running:
 
-![Screenshot shows Sync Service console on the Staging Microsoft Entra Connect dialog box.](media/how-to-connect-sync-staging-server/staging-server-sync-server-mgmr.png)
+![Screenshot shows Sync Service console on the Staging Microsoft Entra Connect dialog box.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-staging-server/staging-server-sync-server-mgmr.png)
 
 ## Disaster recovery
 
@@ -233,7 +233,7 @@ A viable strategy is to plan for a server rebuild when needed. Usually, installi
 
 The sync engine server doesn't store any state about the objects so the database can be rebuilt from the data in Active Directory and Microsoft Entra ID. The **sourceAnchor** attribute is used to join the objects from on-premises and the cloud. If you rebuild the server with existing objects on-premises and the cloud, then the sync engine matches those objects together again on reinstallation. The things you need to document and save are the configuration changes made to the server, such as filtering and synchronization rules. These custom configurations must be reapplied before you start synchronizing.
 
-You can also rebuild a server using the [Import and export Microsoft Entra Connect configuration](/en-us/entra/identity/hybrid/connect/how-to-connect-import-export-config) method, so make sure you have a backup of an up-to-date export of the server configuration.
+You can also rebuild a server using the [Import and export Microsoft Entra Connect configuration](how-to-connect-import-export-config.md) method, so make sure you have a backup of an up-to-date export of the server configuration.
 
 ### Have a spare standby server - staging mode
 

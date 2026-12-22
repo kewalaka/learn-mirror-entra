@@ -57,19 +57,19 @@ To complete this tutorial, you need the following resources and privileges:
 - A working Microsoft Entra tenant with Microsoft Entra ID P1 or trial licenses enabled.
 
     - If you need to, [create one for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- An account with at least the [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator) role. Some MFA settings can also be managed by an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+- An account with at least the [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator) role. Some MFA settings can also be managed by an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 - A non-administrator account with a password that you know. For this tutorial, we created such an account, named *testuser*. In this tutorial, you test the end-user experience of configuring and using Microsoft Entra multifactor authentication.
 
-    - If you need information about creating a user account, see [Add or delete users using Microsoft Entra ID](../../fundamentals/how-to-create-delete-users).
+    - If you need information about creating a user account, see [Add or delete users using Microsoft Entra ID](../../fundamentals/how-to-create-delete-users.md).
 - A group that the non-administrator user is a member of. For this tutorial, we created such a group, named *MFA-Test-Group*. In this tutorial, you enable Microsoft Entra multifactor authentication for this group.
 
-    - If you need more information about creating a group, see [Create a basic group and add members using Microsoft Entra ID](/en-us/entra/fundamentals/how-to-manage-groups).
+    - If you need more information about creating a group, see [Create a basic group and add members using Microsoft Entra ID](../../fundamentals/how-to-manage-groups.md).
 
 ## Create a Conditional Access policy
 
 The recommended way to enable and use Microsoft Entra multifactor authentication is with Conditional Access policies. Conditional Access lets you create and define policies that react to sign-in events and that request additional actions before a user is granted access to an application or service.
 
-[![Overview diagram of how Conditional Access works to secure the sign-in process](media/tutorial-enable-azure-mfa/conditional-access-overview.png)](media/tutorial-enable-azure-mfa/conditional-access-overview.png#lightbox)
+[![Overview diagram of how Conditional Access works to secure the sign-in process](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-azure-mfa/conditional-access-overview.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-azure-mfa/conditional-access-overview.png#lightbox)
 
 Conditional Access policies can be applied to specific users, groups, and apps. The goal is to protect your organization while also providing the right levels of access to the users who need it.
 
@@ -77,24 +77,24 @@ In this tutorial, we create a basic Conditional Access policy to prompt for MFA 
 
 First, create a Conditional Access policy and assign your test group of users as follows:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; Overview , select **+ Create new policy**.
 
-![A screenshot of the Conditional Access page, where you select 'New policy' and then select 'Create new policy'.](media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-conditional-access-menu-new-policy.png)
+![A screenshot of the Conditional Access page, where you select 'New policy' and then select 'Create new policy'.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-conditional-access-menu-new-policy.png)
 
 1. Enter a name for the policy, such as *MFA Pilot*.
 2. Under **Assignments**, select the current value under **Users or workload identities**.
 
-    ![A screenshot of the Conditional Access page, where you select the current value under 'Users or workload identities'.](media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-conditional-access-menu-users.png)
+    ![A screenshot of the Conditional Access page, where you select the current value under 'Users or workload identities'.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-conditional-access-menu-users.png)
 3. Under **What does this policy apply to?**, verify that **Users and groups** is selected.
 4. Under **Include**, choose **Select users and groups**, and then select **Users and groups**.
 
-    ![A screenshot of the page for creating a new policy, where you select options to specify users and groups.](media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-conditional-access-menu-select-users-groups.png)
+    ![A screenshot of the page for creating a new policy, where you select options to specify users and groups.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-conditional-access-menu-select-users-groups.png)
 
     Since no one is assigned yet, the list of users and groups (shown in the next step) opens automatically.
 5. Browse for and select your Microsoft Entra group, such as *MFA-Test-Group*, then choose **Select**.
 
-    ![A screenshot of the list of users and groups, with results filtered by the letters M F A, and 'MFA-Test-Group' selected.](media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-conditional-access-select-mfa-test-group.png)
+    ![A screenshot of the list of users and groups, with results filtered by the letters M F A, and 'MFA-Test-Group' selected.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-conditional-access-select-mfa-test-group.png)
 
 We've selected the group to apply the policy to. In the next section, we configure the conditions under which to apply the policy.
 
@@ -116,7 +116,7 @@ For this tutorial, configure the Conditional Access policy to require multifacto
     You can choose to apply the Conditional Access policy to **All resources (formerly 'All cloud apps')** or **Select resources**. To provide flexibility, you can also exclude certain apps from the policy.
 3. Browse the list of available sign-in events that can be used. For this tutorial, select **Windows Azure Service Management API** so that the policy applies to sign-in events. Then choose **Select**.
 
-    ![A screenshot of the Conditional Access page, where you select the app, Windows Azure Service Management API, to which the new policy will apply.](media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-conditional-access-menu-select-apps.png)
+    ![A screenshot of the Conditional Access page, where you select the app, Windows Azure Service Management API, to which the new policy will apply.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-conditional-access-menu-select-apps.png)
 
 ### Configure multifactor authentication for access
 
@@ -126,10 +126,10 @@ In this tutorial, configure the access controls to require multifactor authentic
 
 1. Under **Access controls**, select the current value under **Grant**, and then select **Grant access**.
 
-    ![A screenshot of the Conditional Access page, where you select 'Grant' and then select 'Grant access'.](media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-conditional-access-menu-grant-access.png)
+    ![A screenshot of the Conditional Access page, where you select 'Grant' and then select 'Grant access'.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-conditional-access-menu-grant-access.png)
 2. Select **Require multifactor authentication**, and then choose **Select**.
 
-    ![A screenshot of the options for granting access, where you select 'Require multi-factor authentication'.](media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-conditional-access-select-require-mfa.png)
+    ![A screenshot of the options for granting access, where you select 'Require multi-factor authentication'.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-conditional-access-select-require-mfa.png)
 
 ### Activate the policy
 
@@ -137,7 +137,7 @@ Conditional Access policies can be set to **Report-only** if you want to see how
 
 1. Under **Enable policy**, select **On**.
 
-    ![A screenshot of the control that's near the bottom of the web page where you specify whether the policy is enabled.](media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-conditional-access-enable-policy-on.png)
+    ![A screenshot of the control that's near the bottom of the web page where you specify whether the policy is enabled.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-conditional-access-enable-policy-on.png)
 2. To apply the Conditional Access policy, select **Create**.
 
 ## Test Microsoft Entra multifactor authentication
@@ -161,24 +161,24 @@ You configured the Conditional Access policy to require additional authenticatio
 
     You're required to register for and use Microsoft Entra multifactor authentication.
 
-    ![A prompt that says 'More information required.' This is a prompt to configure a method of multi-factor authentication for this user.](media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-browser-prompt-more-info.png)
+    ![A prompt that says 'More information required.' This is a prompt to configure a method of multi-factor authentication for this user.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-browser-prompt-more-info.png)
 3. Select **Next** to begin the process.
 
     You can choose to configure an authentication phone, an office phone, or a mobile app for authentication. *Authentication phone* supports text messages and phone calls, *office phone* supports calls to numbers that have an extension, and *mobile app* supports using a mobile app to receive notifications for authentication or to generate authentication codes.
 
-    ![A prompt that says, 'Additional security verification.' This is a prompt to configure a method of multi-factor authentication for this user. You can choose as the method an authentication phone, an office phone, or a mobile app.](media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-additional-security-verification-mobile-app.png)
+    ![A prompt that says, 'Additional security verification.' This is a prompt to configure a method of multi-factor authentication for this user. You can choose as the method an authentication phone, an office phone, or a mobile app.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-additional-security-verification-mobile-app.png)
 4. Complete the instructions on the screen to configure the method of multifactor authentication that you've selected.
 5. Close the browser window, and sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) again to test the authentication method that you configured. For example, if you configured a mobile app for authentication, you should see a prompt like the following.
 
-    ![To sign in, follow the prompts in your browser and then the prompt on the device that you registered for multifactor authentication.](media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-browser-prompt.png)
+    ![To sign in, follow the prompts in your browser and then the prompt on the device that you registered for multifactor authentication.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-browser-prompt.png)
 6. Close the browser window.
 
 ## Clean up resources
 
 If you no longer want to use the Conditional Access policy that you configured as part of this tutorial, delete the policy by using the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Policies** &gt; **Conditional Access**, and then select the policy that you created, such as **MFA Pilot**.
 3. select **Delete**, and then confirm that you want to delete the policy.
 
-    ![To delete the Conditional Access policy that you've opened, select Delete which is located under the name of the policy.](media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-delete-policy.png)
+    ![To delete the Conditional Access policy that you've opened, select Delete which is located under the name of the policy.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-delete-policy.png)

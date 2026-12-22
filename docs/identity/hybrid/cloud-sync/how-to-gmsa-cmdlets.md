@@ -68,11 +68,11 @@ The following prerequisites are required to use these cmdlets.
 
 | Permission type | Description |
 | --- | --- |
-| BasicRead | See [BasicRead](../connect/how-to-connect-configure-ad-ds-connector-account#configure-basic-read-only-permissions) permissions for Microsoft Entra Connect |
-| PasswordHashSync | See [PasswordHashSync](../connect/how-to-connect-configure-ad-ds-connector-account#permissions-for-password-hash-synchronization) permissions for Microsoft Entra Connect |
-| PasswordWriteBack | See [PasswordWriteBack](../connect/how-to-connect-configure-ad-ds-connector-account#permissions-for-password-writeback) permissions for Microsoft Entra Connect |
-| HybridExchangePermissions | See [HybridExchangePermissions](../connect/how-to-connect-configure-ad-ds-connector-account#permissions-for-exchange-hybrid-deployment) permissions for Microsoft Entra Connect |
-| ExchangeMailPublicFolderPermissions | See [ExchangeMailPublicFolderPermissions](../connect/how-to-connect-configure-ad-ds-connector-account#permissions-for-exchange-mail-public-folders) permissions for Microsoft Entra Connect |
+| BasicRead | See [BasicRead](../connect/how-to-connect-configure-ad-ds-connector-account.md#configure-basic-read-only-permissions) permissions for Microsoft Entra Connect |
+| PasswordHashSync | See [PasswordHashSync](../connect/how-to-connect-configure-ad-ds-connector-account.md#permissions-for-password-hash-synchronization) permissions for Microsoft Entra Connect |
+| PasswordWriteBack | See [PasswordWriteBack](../connect/how-to-connect-configure-ad-ds-connector-account.md#permissions-for-password-writeback) permissions for Microsoft Entra Connect |
+| HybridExchangePermissions | See [HybridExchangePermissions](../connect/how-to-connect-configure-ad-ds-connector-account.md#permissions-for-exchange-hybrid-deployment) permissions for Microsoft Entra Connect |
+| ExchangeMailPublicFolderPermissions | See [ExchangeMailPublicFolderPermissions](../connect/how-to-connect-configure-ad-ds-connector-account.md#permissions-for-exchange-mail-public-folders) permissions for Microsoft Entra Connect |
 | UserGroupCreateDelete | Permissions for Microsoft Entra Cloud Sync's Group Provision to AD. Applies 'Create/delete User objects' on 'This object and all descendant objects' and Applies 'Create/delete group objects' on 'This object and all descendant objects' |
 | All | Applies all the above permissions |
 

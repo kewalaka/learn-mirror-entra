@@ -41,7 +41,7 @@ Microsoft Entra monitoring and health provides several types of sign-in logs to 
 
 Interactive sign-ins are performed *by* a user. They provide an authentication factor to Microsoft Entra ID. That authentication factor could also interact with a helper app, such as the Microsoft Authenticator app. Users can provide passwords, responses to MFA challenges, biometric factors, or QR codes to Microsoft Entra ID or to a helper app. This log also includes federated sign-ins from identity providers that are federated to Microsoft Entra ID.
 
-[![Screenshot of the interactive user sign-in log.](media/concept-interactive-sign-ins/sign-in-logs-user-interactive.png)](media/concept-interactive-sign-ins/sign-in-logs-user-interactive-expanded.png#lightbox)
+[![Screenshot of the interactive user sign-in log.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-interactive-sign-ins/sign-in-logs-user-interactive.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-interactive-sign-ins/sign-in-logs-user-interactive-expanded.png#lightbox)
 
 ## Log details
 

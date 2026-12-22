@@ -41,9 +41,9 @@ The Microsoft Authentication Library (MSAL) is part of the Microsoft identity pl
 
 Learn more:
 
-- [Overview of the Microsoft Authentication Library](../identity-platform/msal-overview)
-- [What is the Microsoft identity platform?](../identity-platform/v2-overview)
-- [Microsoft identity platform documentation](../identity-platform/)
+- [Overview of the Microsoft Authentication Library](../identity-platform/msal-overview.md)
+- [What is the Microsoft identity platform?](../identity-platform/v2-overview.md)
+- [Microsoft identity platform documentation](../identity-platform/index.md)
 
 MSAL caches tokens and uses a silent token acquisition pattern. MSAL serializes the token cache on operating systems that natively provide secure storage like Universal Windows Platform (UWP), iOS, and Android. Customize the serialization behavior when you're using:
 
@@ -55,13 +55,13 @@ MSAL caches tokens and uses a silent token acquisition pattern. MSAL serializes 
 Learn more:
 
 - [Token cache serialization](https://github.com/AzureAD/microsoft-identity-web/wiki/token-cache-serialization)
-- [Token cache serialization in MSAL.NET](/en-us/entra/msal/dotnet/how-to/token-cache-serialization)
-- [Custom token cache serialization in MSAL for Java](/en-us/entra/msal/java/advanced/msal-java-token-cache-serialization)
-- [Custom token cache serialization in MSAL for Python](/en-us/entra/msal/python/advanced/msal-python-token-cache-serialization).
+- [Token cache serialization in MSAL.NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/token-cache-serialization)
+- [Custom token cache serialization in MSAL for Java](https://learn.microsoft.com/en-us/entra/msal/java/advanced/msal-java-token-cache-serialization)
+- [Custom token cache serialization in MSAL for Python](https://learn.microsoft.com/en-us/entra/msal/python/advanced/msal-python-token-cache-serialization).
 
-    ![Diagram of a device and and application using MSAL to call Microsoft Identity](media/resilience-client-app/resilience-with-microsoft-authentication-library.png)
+    ![Diagram of a device and and application using MSAL to call Microsoft Identity](https://learn.microsoft.com/en-us/entra/architecture/media/resilience-client-app/resilience-with-microsoft-authentication-library.png)
 
-When you're using MSAL, token caching, refreshing, and silent acquisition is supported. Use simple patterns to acquire the tokens for authentication. There's support for many languages. Find code sample on, [Microsoft identity platform code samples](../identity-platform/sample-v2-code).
+When you're using MSAL, token caching, refreshing, and silent acquisition is supported. Use simple patterns to acquire the tokens for authentication. There's support for many languages. Find code sample on, [Microsoft identity platform code samples](../identity-platform/sample-v2-code.md).
 
 # [C#](#tab/csharp)
 ```csharp
@@ -118,13 +118,13 @@ If you don't use MSAL, use resilient patterns for token handling. The MSAL libra
 
 Generally, applications using modern authentication call an endpoint to retrieve tokens that authenticate the user, or authorize the application to call protected APIs. MSAL handles authentication and implements patterns to improve resilience. If you don't use MSAL, use the guidance in this section for best practices. Otherwise, MSAL implements best practices automatically.
 
-The [Microsoft Entra ID backup authentication system](backup-authentication-system) provides resilience to applications that use supported protocols and flows. For more information on the application requirements to benefit from backup authentication, see [application requirements for the backup authentication system](backup-authentication-system-apps).
+The [Microsoft Entra ID backup authentication system](backup-authentication-system.md) provides resilience to applications that use supported protocols and flows. For more information on the application requirements to benefit from backup authentication, see [application requirements for the backup authentication system](backup-authentication-system-apps.md).
 
 ### Cache tokens
 
 Ensure apps cache tokens accurately from the Microsoft identity platform. After your app receives tokens, the HTTP response with tokens has an `expires_in` property that indicates the duration to cache, and when to reuse it. Confirm application don't attempt to decode an API access token.
 
-![Diagram of an app calling to Microsoft identity platform, through a token cache on the device running the application.](media/resilience-client-app/token-cache.png)
+![Diagram of an app calling to Microsoft identity platform, through a token cache on the device running the application.](https://learn.microsoft.com/en-us/entra/architecture/media/resilience-client-app/token-cache.png)
 
 Cached tokens prevent unnecessary traffic between an app and the Microsoft identity platform. This scenario makes the app less susceptible to token acquisition failures by reducing token acquisition calls. Cached tokens improve application performance, because the app blocks acquiring tokens less frequently. Users remain signed in to your application for the token lifetime.
 
@@ -134,10 +134,10 @@ Ensure apps serialize their token cache securely to persist the tokens between a
 
 Learn more:
 
-- [Refresh the access tokens](../identity-platform/v2-oauth2-auth-code-flow#refresh-the-access-token)
-- [Microsoft identity platform access tokens](../identity-platform/access-tokens)
+- [Refresh the access tokens](../identity-platform/v2-oauth2-auth-code-flow.md#refresh-the-access-token)
+- [Microsoft identity platform access tokens](../identity-platform/access-tokens.md)
 
-    ![Diagram of an app calling to Microsoft identity platform, through a token cache and token store on the device running the application.](media/resilience-client-app/token-store.png)
+    ![Diagram of an app calling to Microsoft identity platform, through a token cache and token store on the device running the application.](https://learn.microsoft.com/en-us/entra/architecture/media/resilience-client-app/token-store.png)
 
 Ensure persistent token storage has access control and encryption, in relation to the user-owner, or process identity. On various operating systems, there are credential storage features.
 
@@ -145,7 +145,7 @@ Ensure persistent token storage has access control and encryption, in relation t
 
 Authenticating a user or retrieving authorization to call an API entails multiple steps in Microsoft identity platform. For example, users signing in for the first time enter credentials and perform a multifactor authentication. Each step affects the resource that provides the service. The best user experience with the least dependencies is silent token acquisition.
 
-![Diagram of Microsoft identity platform services that help complete user authentication or authorization.](media/resilience-client-app/external-dependencies.png)
+![Diagram of Microsoft identity platform services that help complete user authentication or authorization.](https://learn.microsoft.com/en-us/entra/architecture/media/resilience-client-app/external-dependencies.png)
 
 Silent token acquisition starts with a valid token from the app token cache. If there's no valid token, the app attempts to acquire a token using an available refresh token, and the token endpoint. If neither option is available, the app acquires a token using the `prompt=none` parameter. This action uses the authorization endpoint, but no UI appears for the user. If possible, the Microsoft identity platform provides a token to the app without user interaction. If no method results in a token, then the user manually reauthenticates.
 
@@ -177,8 +177,8 @@ Identity (ID) tokens and access tokens have standard claims that provide informa
 
 Learn more:
 
-- [Microsoft identity platform ID tokens](../identity-platform/id-tokens)
-- [Microsoft identity platform access tokens](../identity-platform/access-tokens)
+- [Microsoft identity platform ID tokens](../identity-platform/id-tokens.md)
+- [Microsoft identity platform access tokens](../identity-platform/access-tokens.md)
 
 Note
 
@@ -188,12 +188,12 @@ Augment standard token claims with optional claims, such as groups. The **Applic
 
 Learn more:
 
-- [Provide optional claims to your app](../identity-platform/optional-claims)
-- [Configuring groups optional claims](../identity-platform/optional-claims#configure-groups-optional-claims)
+- [Provide optional claims to your app](../identity-platform/optional-claims.md)
+- [Configuring groups optional claims](../identity-platform/optional-claims.md#configure-groups-optional-claims)
 
 We recommend you use and include app roles, which customers manage by using the portal or APIs. Assign roles to users and groups to control access. When a token is issued, the assigned roles are in the token roles claim. Information derived from a token prevents more APIs calls.
 
-See, [Add app roles to your application and receive them in the token](../identity-platform/howto-add-app-roles-in-apps)
+See, [Add app roles to your application and receive them in the token](../identity-platform/howto-add-app-roles-in-apps.md)
 
 Add claims based on tenant information. For example, an extension has an enterprise-specific User ID.
 
@@ -207,7 +207,7 @@ Apps require one token to access Microsoft 365, which is more resilient than pre
 
 When using Microsoft Graph APIs, use a Microsoft Graph SDK that simplifies building resilient applications that access Microsoft Graph.
 
-See, [Microsoft Graph SDK overview](/en-us/graph/sdks/sdks-overview)
+See, [Microsoft Graph SDK overview](https://learn.microsoft.com/en-us/graph/sdks/sdks-overview)
 
 For authorization, consider using token claims instead of some Microsoft Graph calls. Request groups, app roles, and optional claims in tokens. Microsoft Graph for authorization requires more network calls that rely on the Microsoft identity platform and Microsoft Graph. However, if your application relies on Microsoft Graph as its data layer, then Microsoft Graph for authorization isn't more risk.
 
@@ -215,14 +215,14 @@ For authorization, consider using token claims instead of some Microsoft Graph c
 
 On mobile devices, an authentication broker like Microsoft Authenticator improves resilience. The authentication broker uses a primary refresh token (PRT) with claims about the user and device. Use PRT for authentication tokens to access other applications from the device. When a PRT requests application access, Microsoft Entra ID trusts its device and MFA claims. This increases resilience by reducing steps to authenticate the device. Users aren't challenged with multiple MFA prompts on the same device.
 
-See, [What is a Primary Refresh Token?](../identity/devices/concept-primary-refresh-token)
+See, [What is a Primary Refresh Token?](../identity/devices/concept-primary-refresh-token.md)
 
-![Diagram of an app calling Microsoft identity platform, through a token cache and token store, and authentication broker on the device running the application.](media/resilience-client-app/authentication-broker.png)
+![Diagram of an app calling Microsoft identity platform, through a token cache and token store, and authentication broker on the device running the application.](https://learn.microsoft.com/en-us/entra/architecture/media/resilience-client-app/authentication-broker.png)
 
 MSAL supports broker authentication. Learn more:
 
-- [SSO through Authentication broker on iOS](/en-us/entra/msal/objc/single-sign-on-macos-ios#sso-through-authentication-broker-on-ios)
-- [Enable cross-app SSO on Android using MSAL](../identity-platform/msal-android-single-sign-on)
+- [SSO through Authentication broker on iOS](https://learn.microsoft.com/en-us/entra/msal/objc/single-sign-on-macos-ios#sso-through-authentication-broker-on-ios)
+- [Enable cross-app SSO on Android using MSAL](https://learn.microsoft.com/en-us/entra/identity-platform/msal-android-single-sign-on)
 
 ## Continuous Access Evaluation
 
@@ -230,10 +230,10 @@ Continuous Access Evaluation (CAE) increases application security and resilience
 
 Learn more:
 
-- [Continuous Access Evaluation](../identity/conditional-access/concept-continuous-access-evaluation)
-- [Securing applications with Continuous Access Evaluation](/en-us/security/zero-trust/develop/secure-with-cae)
-- [Critical event evaluation](../identity/conditional-access/concept-continuous-access-evaluation#critical-event-evaluation)
-- [Conditional Access policy evaluation](../identity/conditional-access/concept-continuous-access-evaluation#conditional-access-policy-evaluation)
-- [How to use CAE enabled APIs in your applications](../identity-platform/app-resilience-continuous-access-evaluation)
+- [Continuous Access Evaluation](../identity/conditional-access/concept-continuous-access-evaluation.md)
+- [Securing applications with Continuous Access Evaluation](https://learn.microsoft.com/en-us/security/zero-trust/develop/secure-with-cae)
+- [Critical event evaluation](../identity/conditional-access/concept-continuous-access-evaluation.md#critical-event-evaluation)
+- [Conditional Access policy evaluation](../identity/conditional-access/concept-continuous-access-evaluation.md#conditional-access-policy-evaluation)
+- [How to use CAE enabled APIs in your applications](../identity-platform/app-resilience-continuous-access-evaluation.md)
 
 If you develop resource APIs, go to `openid.net` for [Shared Signals – A Secure Webhooks Framework](https://openid.net/wg/sse/).

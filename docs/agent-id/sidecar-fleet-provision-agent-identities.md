@@ -39,14 +39,14 @@ When an agent is deployed to the fleet, the provisioning service gets an app-onl
 
 ## Prerequisites
 
-- Complete [Set up an agent identity blueprint for a fleet](set-up-blueprint-agent-fleet).
+- Complete [Set up an agent identity blueprint for a fleet](set-up-blueprint-agent-fleet.md).
 - A user or group to assign as each agent's sponsor.
 - A verified domain in the tenant for agent's user account user principal names, if agents need them.
 - A persistent store for the agent directory, such as a database table.
 
 ## Configure a provisioning sidecar
 
-Run a sidecar for the provisioning service with the blueprint credential, as described in [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities). Set `AzureAd:ClientId` to the fleet's blueprint client ID, and keep identity overrides disabled on this provisioning instance. Add an app-only Microsoft Graph profile:
+Run a sidecar for the provisioning service with the blueprint credential, as described in [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities.md). Set `AzureAd:ClientId` to the fleet's blueprint client ID, and keep identity overrides disabled on this provisioning instance. Add an app-only Microsoft Graph profile:
 
 ```json
 {
@@ -218,7 +218,7 @@ async function provisionAgent(agentId, displayName, sponsorUserId, agentUpn) {
 
 The code saves the agent directory entry after each Microsoft Graph call and reuses saved identities on retries. This isn't an atomic transaction with Microsoft Graph. Serialize provisioning for each agent ID, and reconcile a successful Graph call whose response or directory write failed before retrying, to avoid duplicate identities.
 
-Pass a user principal name only for agents that need an agent's user account. Use a verified domain and a unique alias for each agent. Creating the account doesn't assign licenses, a mailbox, or team membership. For those steps, see [Access Microsoft 365 as an agent's user account](sidecar-call-microsoft-365-as-agent-user#configure-the-account).
+Pass a user principal name only for agents that need an agent's user account. Use a verified domain and a unique alias for each agent. Creating the account doesn't assign licenses, a mailbox, or team membership. For those steps, see [Access Microsoft 365 as an agent's user account](sidecar-call-microsoft-365-as-agent-user.md#configure-the-account).
 
 A new agent identity can take a short time to become available for token requests. If the agent's first token request reports that the identity can't be found, retry with backoff.
 
@@ -226,10 +226,10 @@ A new agent identity can take a short time to become available for token request
 
 After the agent identity exists, grant it the access that this agent needs. Grant application permissions, delegated permissions, Azure role assignments, and access to other resources directly to the agent identity. Each agent's access then stays separate and visible on its own identity.
 
-- [Grant application permissions](grant-application-permissions-agent-identity)
-- [Grant delegated permissions](grant-agent-access-microsoft-365)
+- [Grant application permissions](grant-application-permissions-agent-identity.md)
+- [Grant delegated permissions](grant-agent-access-microsoft-365.md)
 
-Permissions that are [inherited from the blueprint](set-up-blueprint-agent-fleet#optionally-configure-inheritable-permissions) apply to the new agent identity without another grant.
+Permissions that are [inherited from the blueprint](set-up-blueprint-agent-fleet.md#optionally-configure-inheritable-permissions) apply to the new agent identity without another grant.
 
 ## Retire an agent
 
@@ -287,10 +287,10 @@ async function retireAgent(agentId) {
 
 ---
 
-Deleted agent identities can be restored for a limited time. For details, see [Delete and restore agent identity objects](howto-delete-agent-identity).
+Deleted agent identities can be restored for a limited time. For details, see [Delete and restore agent identity objects](howto-delete-agent-identity.md).
 
 In production, make retirement retry-safe by treating `404 Not Found` as already deleted and reconciling the directory after partial failures.
 
 ## Use Agent 365 provisioning instead
 
-If agents are created through Agent 365, Agent 365 creates the agent identity. Instead of calling Microsoft Graph, listen for Agent 365 agent provisioning events, read the agent identity ID from each event, and save it in the agent directory. For event details, see the [Agent 365 developer documentation](/en-us/microsoft-agent-365/developer/).
+If agents are created through Agent 365, Agent 365 creates the agent identity. Instead of calling Microsoft Graph, listen for Agent 365 agent provisioning events, read the agent identity ID from each event, and save it in the agent directory. For event details, see the [Agent 365 developer documentation](https://learn.microsoft.com/en-us/microsoft-agent-365/developer/).

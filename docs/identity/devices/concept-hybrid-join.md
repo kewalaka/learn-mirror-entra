@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Organizations with existing Active Directory implementations can benefit from some of the functionality provided by Microsoft Entra ID by implementing Microsoft Entra hybrid joined devices. These devices are joined to your on-premises Active Directory and registered with Microsoft Entra ID.
 
-Microsoft Entra hybrid joined devices require network line of sight to your on-premises domain controllers periodically. Without this connection, devices become unusable. If this requirement is a concern, consider [Microsoft Entra joining](concept-directory-join) your devices.
+Microsoft Entra hybrid joined devices require network line of sight to your on-premises domain controllers periodically. Without this connection, devices become unusable. If this requirement is a concern, consider [Microsoft Entra joining](concept-directory-join.md) your devices.
 
 | Microsoft Entra hybrid join | Description |
 | --- | --- |
@@ -53,21 +53,21 @@ Microsoft Entra hybrid joined devices require network line of sight to your on-p
 |  | Domain join by Windows Autopilot and autojoin via Microsoft Entra Connect or AD FS config |
 | **Device sign in options** | Organizational accounts using: |
 |  | Password |
-|  | [Passwordless](../authentication/concept-authentication-passkeys-fido2) options like [Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/hello-planning-guide) and FIDO2.0 security keys. |
-| **Device management** | [Group Policy](/en-us/mem/configmgr/comanage/faq#my-environment-has-too-many-group-policy-objects-and-legacy-authenticated-apps--do-i-have-to-use-hybrid-azure-ad-) |
-|  | [Configuration Manager standalone or co-management with Microsoft Intune](/en-us/mem/configmgr/comanage/overview) |
+|  | [Passwordless](../authentication/concept-authentication-passkeys-fido2.md) options like [Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-planning-guide) and FIDO2.0 security keys. |
+| **Device management** | [Group Policy](https://learn.microsoft.com/en-us/mem/configmgr/comanage/faq#my-environment-has-too-many-group-policy-objects-and-legacy-authenticated-apps--do-i-have-to-use-hybrid-azure-ad-) |
+|  | [Configuration Manager standalone or co-management with Microsoft Intune](https://learn.microsoft.com/en-us/mem/configmgr/comanage/overview) |
 | **Key capabilities** | single sign-on (SSO) to both cloud and on-premises resources |
 |  | Conditional Access through Domain join or through Intune if co-managed |
-|  | [Self-service Password Reset and Windows Hello PIN reset on lock screen](../authentication/howto-sspr-windows) |
+|  | [Self-service Password Reset and Windows Hello PIN reset on lock screen](../authentication/howto-sspr-windows.md) |
 
-When enabled, Microsoft Entra Cloud Sync can synchronize Active Directory computer objects to Microsoft Entra ID for Microsoft Entra hybrid join. It doesn't configure AD FS or other federation settings. For configuration steps, see [Configure device sync with Microsoft Entra Cloud Sync](../hybrid/cloud-sync/device-sync).
+When enabled, Microsoft Entra Cloud Sync can synchronize Active Directory computer objects to Microsoft Entra ID for Microsoft Entra hybrid join. It doesn't configure AD FS or other federation settings. For configuration steps, see [Configure device sync with Microsoft Entra Cloud Sync](../hybrid/cloud-sync/device-sync.md).
 
-![Diagram showing Active Directory Domain Services sending device information to Microsoft Entra ID for hybrid join.](media/concept-hybrid-join/azure-ad-hybrid-joined-device.png)
+![Diagram showing Active Directory Domain Services sending device information to Microsoft Entra ID for hybrid join.](https://learn.microsoft.com/en-us/entra/identity/devices/media/concept-hybrid-join/azure-ad-hybrid-joined-device.png)
 
 ## Scenarios
 
 Use Microsoft Entra hybrid joined devices if:
 
-- You want to continue to use [Group Policy](/en-us/mem/configmgr/comanage/faq#my-environment-has-too-many-group-policy-objects-and-legacy-authenticated-apps--do-i-have-to-use-hybrid-azure-ad-) to manage device configuration.
+- You want to continue to use [Group Policy](https://learn.microsoft.com/en-us/mem/configmgr/comanage/faq#my-environment-has-too-many-group-policy-objects-and-legacy-authenticated-apps--do-i-have-to-use-hybrid-azure-ad-) to manage device configuration.
 - You want to continue to use existing imaging solutions to deploy and configure devices.
 - You have Win32 apps deployed to these devices that rely on Active Directory machine authentication.

@@ -48,7 +48,7 @@ As a delegated approver, you receive an email notification when a Microsoft Entr
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Approve requests**.
 
-    ![Screenshot showing the Approve requests page showing request to review Microsoft Entra roles.](media/azure-ad-pim-approval-workflow/resources-approve-pane.png)
+    ![Screenshot showing the Approve requests page showing request to review Microsoft Entra roles.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/azure-ad-pim-approval-workflow/resources-approve-pane.png)
 
     In the **Requests for role activations** section, you can see a list of requests pending your approval.
 

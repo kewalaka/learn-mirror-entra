@@ -34,9 +34,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure a web app that calls web APIs - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
-This article will show you how to configure the application code, and modify your web app so that it not only signs users in but also now calls web APIs. The application you create uses the [OAuth 2.0 authorization code flow](v2-oauth2-auth-code-flow) to sign the user in. This flow has two steps:
+This article will show you how to configure the application code, and modify your web app so that it not only signs users in but also now calls web APIs. The application you create uses the [OAuth 2.0 authorization code flow](v2-oauth2-auth-code-flow.md) to sign the user in. This flow has two steps:
 
 1. Request an authorization code. This part delegates a private dialogue with the user to the Microsoft identity platform. During that dialogue, the user signs in and consents to the use of web APIs. When the private dialogue ends successfully, the web app receives an authorization code on its redirect URI.
 2. Request an access token for the API by redeeming the authorization code.
@@ -46,7 +46,7 @@ This article will show you how to configure the application code, and modify you
 - An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn). This account must have permissions to manage applications. Use any of the following roles needed to register the application:
     - Application Administrator
     - Application Developer
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
 
@@ -56,14 +56,14 @@ The following Microsoft libraries support web apps:
 
 | Language / framework | Project onGitHub | Package | Gettingstarted | Sign in users | Access web APIs | Generally available (GA)*or*Public preview^1^ |
 | --- | --- | --- | --- | --- | --- | --- |
-| .NET | [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet) | [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client) | — | ![Library cannot request ID tokens for user sign-in.](media/common/no.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | GA |
-| .NET | [Microsoft.IdentityModel](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet) | [Microsoft.IdentityModel](https://www.nuget.org/packages?q=Microsoft.IdentityModel) | — | ![Library cannot request ID tokens for user sign-in.](media/common/no.png)^2^ | ![Library cannot request access tokens for protected web APIs.](media/common/no.png)^2^ | GA |
-| ASP.NET Core | [Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web) | [Microsoft.Identity.Web](https://www.nuget.org/packages/Microsoft.Identity.Web) | [Quickstart](quickstart-web-app-dotnet-core-sign-in) | ![Library can request ID tokens for user sign-in.](media/common/yes.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | GA |
-| Java | [MSAL4J](https://github.com/AzureAD/microsoft-authentication-library-for-java) | [msal4j](https://central.sonatype.com/artifact/com.microsoft.azure/msal4j) | [Quickstart](quickstart-web-app-java-sign-in) | ![Library can request ID tokens for user sign-in.](media/common/yes.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | GA |
-| Spring | [spring-cloud-azure-starter-active-directory](https://github.com/Azure/azure-sdk-for-java/tree/spring-cloud-azure-autoconfigure_4.3.0/sdk/spring/spring-cloud-azure-starter-active-directory) | [spring-cloud-azure-starter-active-directory](https://central.sonatype.com/artifact/com.azure.spring/spring-cloud-azure-starter-active-directory) | [Tutorial](/en-us/azure/developer/java/spring-framework/configure-spring-boot-starter-java-app-with-azure-active-directory) | ![Library can request ID tokens for user sign-in.](media/common/yes.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | GA |
-| Node.js | [MSAL Node](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node) | [msal-node](https://www.npmjs.com/package/@azure/msal-node) | [Quickstart](quickstart-web-app-nodejs-sign-in) | ![Library can request ID tokens for user sign-in.](media/common/yes.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | GA |
-| Python | [MSAL Python](https://github.com/AzureAD/microsoft-authentication-library-for-python) | [msal](https://pypi.org/project/msal) | — | ![Library can request ID tokens for user sign-in.](media/common/yes.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | GA |
-| Python | [identity](https://github.com/rayluo/identity) | [identity](https://pypi.org/project/identity/) | [Quickstart](quickstart-web-app-python-flask) | ![Library can request ID tokens for user sign-in.](media/common/yes.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | -- |
+| .NET | [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet) | [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client) | — | ![Library cannot request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | GA |
+| .NET | [Microsoft.IdentityModel](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet) | [Microsoft.IdentityModel](https://www.nuget.org/packages?q=Microsoft.IdentityModel) | — | ![Library cannot request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png)^2^ | ![Library cannot request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png)^2^ | GA |
+| ASP.NET Core | [Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web) | [Microsoft.Identity.Web](https://www.nuget.org/packages/Microsoft.Identity.Web) | [Quickstart](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-dotnet-core-sign-in) | ![Library can request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | GA |
+| Java | [MSAL4J](https://github.com/AzureAD/microsoft-authentication-library-for-java) | [msal4j](https://central.sonatype.com/artifact/com.microsoft.azure/msal4j) | [Quickstart](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-java-sign-in) | ![Library can request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | GA |
+| Spring | [spring-cloud-azure-starter-active-directory](https://github.com/Azure/azure-sdk-for-java/tree/spring-cloud-azure-autoconfigure_4.3.0/sdk/spring/spring-cloud-azure-starter-active-directory) | [spring-cloud-azure-starter-active-directory](https://central.sonatype.com/artifact/com.azure.spring/spring-cloud-azure-starter-active-directory) | [Tutorial](https://learn.microsoft.com/en-us/azure/developer/java/spring-framework/configure-spring-boot-starter-java-app-with-azure-active-directory) | ![Library can request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | GA |
+| Node.js | [MSAL Node](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node) | [msal-node](https://www.npmjs.com/package/@azure/msal-node) | [Quickstart](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-nodejs-sign-in) | ![Library can request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | GA |
+| Python | [MSAL Python](https://github.com/AzureAD/microsoft-authentication-library-for-python) | [msal](https://pypi.org/project/msal) | — | ![Library can request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | GA |
+| Python | [identity](https://github.com/rayluo/identity) | [identity](https://pypi.org/project/identity/) | [Quickstart](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-python-flask) | ![Library can request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | -- |
 
 ^(1)^[Universal License Terms for Online Services](https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all) apply to libraries in *Public preview*.
 
@@ -228,11 +228,11 @@ As with web APIs, you can choose various token cache implementations. For detail
 
 The following image shows the various possibilities of *Microsoft.Identity.Web* and their effect on the *Startup.cs* file:
 
-![Block diagram showing service configuration options in startup dot C S for calling a web API and specifying a token cache implementation](media/scenarios/microsoft-identity-web-startup-cs.svg)
+![Block diagram showing service configuration options in startup dot C S for calling a web API and specifying a token cache implementation](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/microsoft-identity-web-startup-cs.svg)
 
 Note
 
-To fully understand the code examples here, be familiar with [ASP.NET Core fundamentals](/en-us/aspnet/core/fundamentals), and in particular with [dependency injection](/en-us/aspnet/core/fundamentals/dependency-injection) and [options](/en-us/aspnet/core/fundamentals/configuration/options).
+To fully understand the code examples here, be familiar with [ASP.NET Core fundamentals](https://learn.microsoft.com/en-us/aspnet/core/fundamentals), and in particular with [dependency injection](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection) and [options](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/options).
 
 # [ASP.NET](#tab/aspnet)
 ## Client secrets or client certificates
@@ -409,11 +409,11 @@ You can choose various token cache implementations. For details, see [Microsoft.
 
 The following image shows the various possibilities of *Microsoft.Identity.Web* and their effect on the *Startup.cs* file:
 
-![Block diagram showing service configuration options in startup dot C S for calling a web API and specifying a token cache implementation](media/scenarios/microsoft-identity-web-startup-cs.svg)
+![Block diagram showing service configuration options in startup dot C S for calling a web API and specifying a token cache implementation](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/microsoft-identity-web-startup-cs.svg)
 
 Note
 
-To fully understand the code examples here, be familiar with [ASP.NET Core fundamentals](/en-us/aspnet/core/fundamentals/), and in particular with [dependency injection](/en-us/aspnet/core/fundamentals/dependency-injection) and [options](/en-us/aspnet/core/fundamentals/configuration/options).
+To fully understand the code examples here, be familiar with [ASP.NET Core fundamentals](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/), and in particular with [dependency injection](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection) and [options](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/options).
 
 Code examples in this article and the following one are extracted from the [ASP.NET Web app sample](https://github.com/Azure-Samples/ms-identity-aspnet-webapp-openidconnect). You might want to refer to that sample for full implementation details.
 
@@ -603,7 +603,7 @@ The `getAuthResultByAuthCode` method is defined in [AuthHelper.java#L176](https:
 ```
 
 # [Python](#tab/python)
-Refer to [Tutorial: Sign-in users to a Python Flask web app by using Microsoft identity platform](tutorial-web-app-python-flask-sign-in-out)
+Refer to [Tutorial: Sign-in users to a Python Flask web app by using Microsoft identity platform](tutorial-web-app-python-flask-sign-in-out.md)
 
 The Microsoft sign-in screen sends the authorization code to the `/getAToken` URL that was specified in the app registration. The `auth_response` route handles that URL, calling `auth.complete_login` to process the authorization code, and then either returning an error or redirecting to the home page.
 
@@ -620,16 +620,16 @@ See *app.py* for the full context of that code.
 
 ---
 
-Instead of a client secret, the confidential client application can also prove its identity by using a client certificate or a client assertion. The use of client assertions is an advanced scenario, detailed in [Client assertions](/en-us/entra/msal/dotnet/acquiring-tokens/msal-net-client-assertions).
+Instead of a client secret, the confidential client application can also prove its identity by using a client certificate or a client assertion. The use of client assertions is an advanced scenario, detailed in [Client assertions](https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/msal-net-client-assertions).
 
 ## Token cache
 
 Important
 
-The token-cache implementation for web apps or web APIs is different from the implementation for desktop applications, which is often [file based](/en-us/entra/msal/dotnet/how-to/token-cache-serialization). For security and performance reasons, it's important to ensure that for web apps and web APIs there is one token cache per user account. You must serialize the token cache for each account.
+The token-cache implementation for web apps or web APIs is different from the implementation for desktop applications, which is often [file based](https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/token-cache-serialization). For security and performance reasons, it's important to ensure that for web apps and web APIs there is one token cache per user account. You must serialize the token cache for each account.
 
 # [ASP.NET Core](#tab/aspnetcore)
-The ASP.NET core tutorial uses dependency injection to let you decide the token cache implementation in the Startup.cs file for your application. Microsoft.Identity.Web comes with prebuilt token-cache serializers described in [Token cache serialization](/en-us/entra/msal/dotnet/how-to/token-cache-serialization). An interesting possibility is to choose ASP.NET Core [distributed memory caches](/en-us/aspnet/core/performance/caching/distributed#distributed-memory-cache):
+The ASP.NET core tutorial uses dependency injection to let you decide the token cache implementation in the Startup.cs file for your application. Microsoft.Identity.Web comes with prebuilt token-cache serializers described in [Token cache serialization](https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/token-cache-serialization). An interesting possibility is to choose ASP.NET Core [distributed memory caches](https://learn.microsoft.com/en-us/aspnet/core/performance/caching/distributed#distributed-memory-cache):
 
 ```csharp
 // Use a distributed token cache by adding:
@@ -661,7 +661,7 @@ services.AddDistributedSqlServerCache(options =>
 For details about the token-cache providers, see also Microsoft.Identity.Web's [Token cache serialization](https://aka.ms/ms-id-web/token-cache-serialization) article, and the [ASP.NET Core web app tutorials | Token caches](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/2-WebApp-graph-user/2-2-TokenCache) phase of the web apps tutorial.
 
 # [ASP.NET](#tab/aspnet)
-The ASP.NET tutorial uses dependency injection to let you decide the token cache implementation in the *Startup.Auth.cs* file for your application. *Microsoft.Identity.Web* comes with prebuilt token-cache serializers described in [Token cache serialization](/en-us/entra/msal/dotnet/how-to/token-cache-serialization). An interesting possibility is to choose ASP.NET Core [distributed memory caches](/en-us/aspnet/core/performance/caching/distributed#distributed-memory-cache):
+The ASP.NET tutorial uses dependency injection to let you decide the token cache implementation in the *Startup.Auth.cs* file for your application. *Microsoft.Identity.Web* comes with prebuilt token-cache serializers described in [Token cache serialization](https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/token-cache-serialization). An interesting possibility is to choose ASP.NET Core [distributed memory caches](https://learn.microsoft.com/en-us/aspnet/core/performance/caching/distributed#distributed-memory-cache):
 
 ```csharp
 var services = owinTokenAcquirerFactory.Services;
@@ -690,7 +690,7 @@ services.AddDistributedSqlServerCache(options =>
 
 For details about the token-cache providers, see also the *Microsoft.Identity.Web*[Token cache serialization](https://aka.ms/ms-id-web/token-cache-serialization) article, and the [ASP.NET Core web app tutorials | Token caches](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/2-WebApp-graph-user/2-2-TokenCache) phase of the web app's tutorial.
 
-For details see [Token cache serialization for MSAL.NET](/en-us/entra/msal/dotnet/how-to/token-cache-serialization).
+For details see [Token cache serialization for MSAL.NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/token-cache-serialization).
 
 # [Java](#tab/java)
 MSAL Java provides methods to serialize and deserialize the token cache. The Java sample handles the serialization from the session, as shown in the `getAuthResultBySilentFlow` method in [AuthHelper.java#L99-L122](https://github.com/Azure-Samples/ms-identity-java-webapp/blob/d55ee4ac0ce2c43378f2c99fd6e6856d41bdf144/src/main/java/com/microsoft/azure/msalwebsample/AuthHelper.java#L99-L122):

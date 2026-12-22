@@ -42,7 +42,7 @@ Microsoft Entra recommendation emails are currently in PREVIEW. This information
 
 ## Prerequisites
 
-To update the Microsoft Entra recommendation email notification settings for your tenant, you need to have the [Security Administrator](../role-based-access-control/permissions-reference#security-administrator) role.
+To update the Microsoft Entra recommendation email notification settings for your tenant, you need to have the [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator) role.
 
 ## What do the recommendation emails contain?
 
@@ -50,19 +50,19 @@ The email notifications provide a basic summary of the specific recommendation w
 
 ## Who receives email notifications?
 
-Not all Microsoft Entra recommendations send email notifications. For those recommendations that do send email notifications, the administrative roles that receive the notifications vary. For details, see the [Recommendations overview table](overview-recommendations#recommendations-overview-table).
+Not all Microsoft Entra recommendations send email notifications. For those recommendations that do send email notifications, the administrative roles that receive the notifications vary. For details, see the [Recommendations overview table](overview-recommendations.md#recommendations-overview-table).
 
 ## How to update your email notification settings
 
 Tenants are opted in to receive Microsoft Entra recommendation emails by default. To turn off these emails, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Entra ID** &gt; **Overview** &gt; **Recommendations**.
 3. Select **Email settings**.
 
-    [![Screenshot of the recommendations page with the email settings button highlighted.](media/howto-configure-recommendation-email-notifications/recommendation-email-settings.png)](media/howto-configure-recommendation-email-notifications/recommendation-email-settings.png#lightbox)
+    [![Screenshot of the recommendations page with the email settings button highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-configure-recommendation-email-notifications/recommendation-email-settings.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-configure-recommendation-email-notifications/recommendation-email-settings.png#lightbox)
 4. In the **Recommendation email settings** panel that opens, uncheck the **Send email notifications for new recommendations** box and select the **Submit** button.
 
-    [![Screenshot of the email notifications checkbox.](media/howto-configure-recommendation-email-notifications/recommendation-email-settings-checkbox.png)](media/howto-configure-recommendation-email-notifications/recommendation-email-settings-checkbox.png#lightbox)
+    [![Screenshot of the email notifications checkbox.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-configure-recommendation-email-notifications/recommendation-email-settings-checkbox.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-configure-recommendation-email-notifications/recommendation-email-settings-checkbox.png#lightbox)
 
 All email notifications for all Microsoft Entra recommendations are now blocked for the entire tenant and are no longer sent to the tenant's administrative roles.

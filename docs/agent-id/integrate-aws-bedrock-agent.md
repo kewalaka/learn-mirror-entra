@@ -45,11 +45,11 @@ Before you begin, make sure you have:
 - A Microsoft Entra tenant.
 - An Azure subscription for the Microsoft Entra and optional Azure deployment resources.
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (macOS/Windows) or Docker Engine with Compose v2 (Linux).
-- [PowerShell 7+](/en-us/powershell/scripting/install/installing-powershell).
-- [Azure CLI](/en-us/cli/azure/install-azure-cli).
+- [PowerShell 7+](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell).
+- [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli).
 - [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
 - An AWS account with Bedrock model access enabled for Anthropic Claude 3 Haiku (or your preferred model). Enable access in the AWS Bedrock console under **Model access** &gt; **Manage model access**.
-- **Global Administrator** role for the first-time Microsoft Entra setup and consent steps. Use [Privileged Identity Management (PIM)](/en-us/entra/id-governance/privileged-identity-management/pim-configure) to activate this role only when needed.
+- **Global Administrator** role for the first-time Microsoft Entra setup and consent steps. Use [Privileged Identity Management (PIM)](../id-governance/privileged-identity-management/pim-configure.md) to activate this role only when needed.
 
 ## Clone the sample repository
 
@@ -64,7 +64,7 @@ Before you begin, make sure you have:
 
 The Microsoft Entra ID Auth SDK sidecar is the token broker between the agent and Microsoft Entra ID. The agent requests an `Authorization` header from the sidecar and passes the header to the downstream API. Bedrock authentication remains separate: the agent container uses the AWS credential that you configure for model inference.
 
-[![Diagram showing the token flow between the Bedrock agent, sidecar, Microsoft Entra ID, and Weather API.](media/integrate-aws-bedrock-agent/bedrock-sidecar-token-flow.png)](media/integrate-aws-bedrock-agent/bedrock-sidecar-token-flow.png#lightbox)
+[![Diagram showing the token flow between the Bedrock agent, sidecar, Microsoft Entra ID, and Weather API.](https://learn.microsoft.com/en-us/entra/agent-id/media/integrate-aws-bedrock-agent/bedrock-sidecar-token-flow.png)](https://learn.microsoft.com/en-us/entra/agent-id/media/integrate-aws-bedrock-agent/bedrock-sidecar-token-flow.png#lightbox)
 
 The sample runs three containers on a Docker bridge network:
 
@@ -141,7 +141,7 @@ If you're reusing a previous setup, confirm that its blueprint, agent identity, 
 
 Run the following commands once per tenant to create the agent identity blueprint, agent identity, and the SPA app used for OBO sign-in.
 
-1. Create the agent identity blueprint and agent identity for the autonomous flow by following the PowerShell workflow in [Create an agent identity blueprint](create-blueprint) and [Create agent identities](create-delete-agent-identities). At the end you have:
+1. Create the agent identity blueprint and agent identity for the autonomous flow by following the PowerShell workflow in [Create an agent identity blueprint](create-blueprint.md) and [Create agent identities](create-delete-agent-identities.md). At the end you have:
 
     - **`TENANT_ID`:** Your Microsoft Entra tenant ID.
     - **`BLUEPRINT_APP_ID`:** Client ID of the blueprint app registration.

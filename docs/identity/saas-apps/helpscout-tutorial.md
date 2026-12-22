@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Help Scout single sign-on enabled subscription.
 
@@ -64,12 +64,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of Help Scout into Microsoft Entra ID, you need to add Help Scout from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Help Scout** in the search box.
 4. Select **Help Scout** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Help Scout
 
@@ -88,12 +88,12 @@ To configure and test Microsoft Entra SSO with Help Scout, perform the following
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Help Scout** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, If you wish to configure the application in **IDP** initiated mode, perform the following steps:
 
     a. **Identifier** is the **Audience URI (Service Provider Entity ID)** from Help Scout, starts with `urn:`
@@ -108,16 +108,16 @@ Follow these steps to enable Microsoft Entra SSO.
     In the **Sign-on URL** textbox, type the URL: `https://secure.helpscout.net/members/login/`
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. On the **Set up Help Scout** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -131,7 +131,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to Help Scout.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Help Scout**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment**dialog.
@@ -144,20 +144,20 @@ In this section, you enable B.Simon to use single sign-on by granting access to 
 1. In a different web browser window, sign in to your Help Scout company site as an administrator
 2. Select **Manage** from the top menu and then select **Company** from the dropdown menu.
 
-    ![Screenshot shows the Manage menu with Company selected.](media/helpscout-tutorial/settings.png)
+    ![Screenshot shows the Manage menu with Company selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/helpscout-tutorial/settings.png)
 3. Select **Authentication** from the left navigation pane.
 
-    ![Screenshot shows Authentication selected.](media/helpscout-tutorial/authentication.png)
+    ![Screenshot shows Authentication selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/helpscout-tutorial/authentication.png)
 4. This takes you to the SAML settings section and perform the following steps:
 
-    ![Screenshot shows the Single Sign-On tab where you enter the specified information.](media/helpscout-tutorial/configuration.png)
+    ![Screenshot shows the Single Sign-On tab where you enter the specified information.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/helpscout-tutorial/configuration.png)
 
     a. Copy the **Post-back URL (Assertion Consumer Service URL)** value and paste the value in the **Reply URL** text box in the **Basic SAML Configuration** section.
 
     b. Copy the **Audience URI (Service Provider Entity ID)** value and paste the value in the **Identifier** text box in the **Basic SAML Configuration** section.
 5. Toggle **Enable SAML** on and perform the following steps:
 
-    ![Screenshot shows the Single Sign-On tab where you enable SAML and add other information.](media/helpscout-tutorial/information.png)
+    ![Screenshot shows the Single Sign-On tab where you enable SAML and add other information.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/helpscout-tutorial/information.png)
 
     a. In **Single Sign-On URL** textbox, paste the value of **Login URL**.
 

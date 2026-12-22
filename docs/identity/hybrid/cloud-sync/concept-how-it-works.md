@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview of components
 
-![How it works](media/concept-how-it-works/how-1.png)
+![How it works](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/concept-how-it-works/how-1.png)
 
 Cloud sync is built on top of the Microsoft Entra services and has two key components:
 
@@ -75,7 +75,7 @@ The Microsoft Entra Connect cloud provisioning agent uses SCIM with Microsoft En
 
 ## Synchronization flow
 
-![provisioning](media/concept-how-it-works/provisioning-4.png)
+![provisioning](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/concept-how-it-works/provisioning-4.png)
 
 Once you've installed the agent and enabled provisioning, the following flow occurs.
 
@@ -90,16 +90,16 @@ Once you've installed the agent and enabled provisioning, the following flow occ
 
 The following scenarios are supported for cloud sync.
 
-- **Existing hybrid customer with a new forest**: Microsoft Entra Connect Sync is used for primary forests. Cloud sync is used for provisioning from an AD forest (including disconnected). For more information, see the tutorial [here](tutorial-existing-forest).
+- **Existing hybrid customer with a new forest**: Microsoft Entra Connect Sync is used for primary forests. Cloud sync is used for provisioning from an AD forest (including disconnected). For more information, see the tutorial [here](tutorial-existing-forest.md).
 
-![Existing hybrid](media/tutorial-existing-forest/existing-forest-new-forest-2.png)
+![Existing hybrid](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-existing-forest/existing-forest-new-forest-2.png)
 
-- **New hybrid customer**: Microsoft Entra Connect Sync isn't used. Cloud sync is used for provisioning from an AD forest. For more information, see the tutorial [here](tutorial-single-forest).
+- **New hybrid customer**: Microsoft Entra Connect Sync isn't used. Cloud sync is used for provisioning from an AD forest. For more information, see the tutorial [here](tutorial-single-forest.md).
 
-![New customers](../../../includes/governance/media/tutorial-single-forest/diagram-2.png)
+![New customers](https://learn.microsoft.com/en-us/entra/includes/governance/media/tutorial-single-forest/diagram-2.png)
 
-- **Existing hybrid customer**: Microsoft Entra Connect Sync is used for primary forests. Cloud sync is piloted for a small set of users in the primary forests [here](tutorial-existing-forest).
+- **Existing hybrid customer**: Microsoft Entra Connect Sync is used for primary forests. Cloud sync is piloted for a small set of users in the primary forests [here](tutorial-existing-forest.md).
 
-![Existing pilot](media/tutorial-migrate-aadc-aadccp/diagram-2.png)
+![Existing pilot](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-migrate-aadc-aadccp/diagram-2.png)
 
-For more information, see [Supported topologies](plan-cloud-sync-topologies).
+For more information, see [Supported topologies](plan-cloud-sync-topologies.md).

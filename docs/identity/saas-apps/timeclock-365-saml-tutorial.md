@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Timeclock 365 SAML single sign-on (SSO) enabled subscription.
 
@@ -58,18 +58,18 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - Timeclock 365 SAML supports **SP** initiated SSO.
-- Timeclock 365 SAML supports [Automated user provisioning](timeclock-365-saml-provisioning-tutorial).
+- Timeclock 365 SAML supports [Automated user provisioning](timeclock-365-saml-provisioning-tutorial.md).
 
 ## Adding Timeclock 365 SAML from the gallery
 
 To configure the integration of Timeclock 365 SAML into Microsoft Entra ID, you need to add Timeclock 365 SAML from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Timeclock 365 SAML** in the search box.
 4. Select **Timeclock 365 SAML** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Timeclock 365 SAML
 
@@ -88,29 +88,29 @@ To configure and test Microsoft Entra SSO with Timeclock 365 SAML, perform the f
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Timeclock 365 SAML** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     In the **Sign-on URL** text box, type the URL: `https://live.timeclock365.com/login`
 6. On the **Set up single sign-on with SAML** page, In the **SAML Signing Certificate** section, select copy button to copy **App Federation Metadata Url** and save it on your computer.
 
-    ![The Certificate download link](common/copy-metadataurl.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Timeclock 365 SAML SSO
 
 1. In a different web browser window, sign in to your up Timeclock 365 SAML company site as an administrator
 2. Perform the below mentioned steps.
 
-    ![Timeclock configuration](media/timeclock-365-saml-tutorial/saml-configuration.png)
+    ![Timeclock configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/timeclock-365-saml-tutorial/saml-configuration.png)
 
     a. Go to the **Settings &gt; Company profile &gt; Settings** tab.
 
@@ -123,15 +123,15 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 1. Open a new tab in your browser, and sign in to your Timeclock 365 SAML company site as an administrator.
 2. Go to the **Users &gt; Add new user**.
 
-    ![Create test user1](media/timeclock-365-saml-tutorial/add-user-1.png)
+    ![Create test user1](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/timeclock-365-saml-tutorial/add-user-1.png)
 3. Provide all the required information in the **User information** page and select **Save**.
 
-    ![Create test user2](media/timeclock-365-saml-tutorial/add-user-2.png)
+    ![Create test user2](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/timeclock-365-saml-tutorial/add-user-2.png)
 4. Select **Create** button to create the test user.
 
 Note
 
-Timeclock 365 SAML also supports automatic user provisioning, you can find more details [here](timeclock-365-saml-provisioning-tutorial) on how to configure automatic user provisioning.
+Timeclock 365 SAML also supports automatic user provisioning, you can find more details [here](timeclock-365-saml-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 

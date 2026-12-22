@@ -35,43 +35,43 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Configuration management in Microsoft Entra Tenant Governance lets you capture current settings, define configuration baselines, standardize baselines as templates, deploy configuration, and monitor tenants for drift.
 
-Configuration management supports operations in the **home tenant** and in **other tenants** that are connected through [governance relationships](governance-relationships). The home tenant is the tenant where you manage the operation. Other tenants are governed tenants that you select as targets.
+Configuration management supports operations in the **home tenant** and in **other tenants** that are connected through [governance relationships](governance-relationships.md). The home tenant is the tenant where you manage the operation. Other tenants are governed tenants that you select as targets.
 
-Tenant Governance Basic includes both home-tenant and cross-tenant configuration management. Tenant Governance Premium isn't required solely to manage configuration across governed tenants; Premium licenses add monitoring and snapshot capacity. For details, see [Microsoft Entra Tenant Governance licensing](licensing).
+Tenant Governance Basic includes both home-tenant and cross-tenant configuration management. Tenant Governance Premium isn't required solely to manage configuration across governed tenants; Premium licenses add monitoring and snapshot capacity. For details, see [Microsoft Entra Tenant Governance licensing](licensing.md).
 
 The monitor view shows the configuration management navigation, monitor definitions, and entry points for results and drifts.
 
-[![Screenshot of monitors with Tenant Governance navigation and results and drifts tabs.](../media/tenant-governance-configuration-management/monitors-overview.png)](../media/tenant-governance-configuration-management/monitors-overview.png#lightbox)
+[![Screenshot of monitors with Tenant Governance navigation and results and drifts tabs.](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/monitors-overview.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/monitors-overview.png#lightbox)
 
 Note
 
-Configuration management is built on the Microsoft Graph [Tenant Configuration Management APIs](/en-us/graph/unified-tenant-configuration-management-concept-overview), which are generally available. These APIs provide the configuration-as-code capabilities described in this article, including snapshots, baselines, monitors, and drift detection.
+Configuration management is built on the Microsoft Graph [Tenant Configuration Management APIs](https://learn.microsoft.com/en-us/graph/unified-tenant-configuration-management-concept-overview), which are generally available. These APIs provide the configuration-as-code capabilities described in this article, including snapshots, baselines, monitors, and drift detection.
 
 ## Resources
 
 A **resource** represents a macro configuration component that you can manage through configuration-as-code. The tenant configuration management solution supports hundreds of resource types that you can include in your configuration baselines. Each resource defines multiple properties that the solution can manage.
 
-For example, a Conditional Access policy in Microsoft Entra ID is represented by the `microsoft.entra.conditionalaccesspolicy` resource. That resource exposes properties such as `ExcludedUsers`, `IncludedGroups`, and `State` that you can define in your configuration baseline. For a full list of resources, see [Overview of Tenant Configuration Management](/en-us/graph/unified-tenant-configuration-management-concept-overview).
+For example, a Conditional Access policy in Microsoft Entra ID is represented by the `microsoft.entra.conditionalaccesspolicy` resource. That resource exposes properties such as `ExcludedUsers`, `IncludedGroups`, and `State` that you can define in your configuration baseline. For a full list of resources, see [Overview of Tenant Configuration Management](https://learn.microsoft.com/en-us/graph/unified-tenant-configuration-management-concept-overview).
 
 ## Baselines
 
 A **baseline** is the JSON representation of the configuration you want to monitor or deploy for a given tenant. It consists of a list of resources and the defined values for their associated properties. A baseline can contain multiple instances of a given resource type.
 
-For example, a configuration baseline can define multiple instances of Exchange Online transport rules as part of its definition. To learn more about configuration baselines, see [Configuration baseline](/en-us/graph/api/resources/configurationbaseline?view=graph-rest-1.0&amp;preserve-view=true).
+For example, a configuration baseline can define multiple instances of Exchange Online transport rules as part of its definition. To learn more about configuration baselines, see [Configuration baseline](https://learn.microsoft.com/en-us/graph/api/resources/configurationbaseline?view=graph-rest-1.0&preserve-view=true).
 
 ## Configuration baseline templates (Preview)
 
 A **configuration baseline template** is a reusable baseline definition. Use Configuration baseline templates to standardize baseline definitions across monitors and deployments. Templates help you reuse approved settings and simplify setup across environments and tenants.
 
-A configuration baseline template defines resource settings. It's different from a [governance policy template](governance-policy-templates), which defines access through a governance relationship.
+A configuration baseline template defines resource settings. It's different from a [governance policy template](governance-policy-templates.md), which defines access through a governance relationship.
 
-For lifecycle and versioning guidance, see [Configuration baseline templates](configuration-baseline-templates).
+For lifecycle and versioning guidance, see [Configuration baseline templates](configuration-baseline-templates.md).
 
 ## Configuration deployments (Preview)
 
 A **configuration deployment** applies baseline-defined settings to a target tenant. Use Configuration deployments to apply baseline-defined configuration to the home tenant or governed tenants.
 
-Deployments change configuration; monitors evaluate it. After deployment, use a monitor to verify that the target tenant aligns with the baseline and to detect later changes. For status and failure handling, see [Configuration deployments](configuration-deployments).
+Deployments change configuration; monitors evaluate it. After deployment, use a monitor to verify that the target tenant aligns with the baseline and to detect later changes. For status and failure handling, see [Configuration deployments](configuration-deployments.md).
 
 ## Monitors
 
@@ -83,13 +83,13 @@ A monitor targets either the home tenant or another tenant connected through an 
 
 Choose **Monitors** under **Tenant management** for the home tenant, or **Monitors (Preview)** under **Other tenants** for a governed tenant. Select a governed target in the other-tenant creation wizard. Review results and drift records in the context of that target tenant.
 
-[![Screenshot of governed-tenant monitors with target tenant and run status columns.](../media/tenant-governance-configuration-management/governed-tenant-monitors.png)](../media/tenant-governance-configuration-management/governed-tenant-monitors.png#lightbox)
+[![Screenshot of governed-tenant monitors with target tenant and run status columns.](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/governed-tenant-monitors.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/governed-tenant-monitors.png#lightbox)
 
 Note
 
-The Unified Tenant Configuration Management service principal must have read permissions for the resource types defined in the associated baselines. This requirement applies to both monitors and snapshot jobs. See [Authentication setup](/en-us/graph/utcm-authentication-setup) to learn how to grant the required permissions.
+The Unified Tenant Configuration Management service principal must have read permissions for the resource types defined in the associated baselines. This requirement applies to both monitors and snapshot jobs. See [Authentication setup](https://learn.microsoft.com/en-us/graph/utcm-authentication-setup) to learn how to grant the required permissions.
 
-To learn more about monitors, see [configurationMonitor](/en-us/graph/api/resources/configurationmonitor?view=graph-rest-1.0&amp;preserve-view=true).
+To learn more about monitors, see [configurationMonitor](https://learn.microsoft.com/en-us/graph/api/resources/configurationmonitor?view=graph-rest-1.0&preserve-view=true).
 
 ## Monitoring results
 
@@ -99,13 +99,13 @@ Monitoring results can describe runs in the home tenant or governed tenants. Use
 
 If drifts are detected, the monitoring result reports their presence but doesn't include drift details. To get detailed information about each drift, query the associated configuration drift objects.
 
-To learn more about monitoring results, see [configurationMonitoringResult](/en-us/graph/api/configurationmonitoringresult-get?view=graph-rest-1.0&amp;preserve-view=true).
+To learn more about monitoring results, see [configurationMonitoringResult](https://learn.microsoft.com/en-us/graph/api/configurationmonitoringresult-get?view=graph-rest-1.0&preserve-view=true).
 
 ## Configuration drifts
 
 When a delta exists between what a configuration baseline defines and the actual settings on a tenant, Tenant Governance reports a **configuration drift**. Configuration drifts are associated with a monitor and contain detailed information about the detected delta. Each drift object identifies the affected resource and lists each property whose current value differs from the baseline definition.
 
-Drift records belong to the monitor's target tenant, whether it's the home tenant or a governed tenant. After you remediate a detected drift, the next monitor execution automatically marks the configuration drift object as `fixed` if the resource matches the baseline. To learn more about configuration drifts, see [configurationDrift](/en-us/graph/api/resources/configurationdrift?view=graph-rest-1.0&amp;preserve-view=true).
+Drift records belong to the monitor's target tenant, whether it's the home tenant or a governed tenant. After you remediate a detected drift, the next monitor execution automatically marks the configuration drift object as `fixed` if the resource matches the baseline. To learn more about configuration drifts, see [configurationDrift](https://learn.microsoft.com/en-us/graph/api/resources/configurationdrift?view=graph-rest-1.0&preserve-view=true).
 
 ## Snapshot jobs
 
@@ -117,4 +117,4 @@ Snapshot jobs and their associated snapshots have a retention period of 7 days, 
 
 The generated snapshot schema matches the schema of configuration baselines. Use a snapshot to create a baseline template, deployment, or monitor. Review the captured values before using them as your desired configuration.
 
-To learn more about snapshot jobs, see [configurationSnapshotJob](/en-us/graph/api/resources/configurationsnapshotjob?view=graph-rest-1.0&amp;preserve-view=true).
+To learn more about snapshot jobs, see [configurationSnapshotJob](https://learn.microsoft.com/en-us/graph/api/resources/configurationsnapshotjob?view=graph-rest-1.0&preserve-view=true).

@@ -72,7 +72,7 @@ Properties that are defined for an application can affect how the user interacts
 - **Logo** - The application logo that users see on the My Apps portal.
 - **Visible to users** - Makes the application visible in the My Apps portal. When this value is set to **Yes**, applications still don't appear in the My Apps portal if they don’t yet have users or groups assigned to it. Only assigned users are able to see the application in the My Apps portal.
 
-For more information, see [Properties of an enterprise application](application-properties).
+For more information, see [Properties of an enterprise application](application-properties.md).
 
 ### Discover applications
 
@@ -82,23 +82,23 @@ In the My Apps portal, to search for an application, enter an application name i
 
 Note
 
-End users are no longer be able to add password SSO apps in My Apps. If you need to add a password SSO app for your end users, you can do so in the Microsoft Entra admin center. For more information, see [Add an application for password-based single sign-on](configure-password-single-sign-on-non-gallery-applications).
+End users are no longer be able to add password SSO apps in My Apps. If you need to add a password SSO app for your end users, you can do so in the Microsoft Entra admin center. For more information, see [Add an application for password-based single sign-on](configure-password-single-sign-on-non-gallery-applications.md).
 
-![Screenshot that shows the search box for the My Apps portal.](media/myapps-overview/myapp-app-list.png)
+![Screenshot that shows the search box for the My Apps portal.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/myapps-overview/myapp-app-list.png)
 
 Important
 
 It can take several minutes for an application to appear in the My Apps portal after it has been added to the tenant in the Microsoft Entra admin center. There may also be a delay in how soon users can access the application after it has been added.
 
-Applications can be hidden. For more information, see [Hide an Enterprise application](hide-application-from-user-portal).
+Applications can be hidden. For more information, see [Hide an Enterprise application](hide-application-from-user-portal.md).
 
 ## Assign company branding
 
 In the Microsoft Entra admin center, define the logo and name for the application to represent company branding in the My Apps portal. The banner logo appears at the top of the page, such as the following Contoso demo logo.
 
-![Screenshot that shows the banner logo in the My Apps portal.](media/myapps-overview/banner-logo.png)
+![Screenshot that shows the banner logo in the My Apps portal.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/myapps-overview/banner-logo.png)
 
-For more information, see [Add branding to your organization's sign-in page](../../fundamentals/how-to-customize-branding).
+For more information, see [Add branding to your organization's sign-in page](../../fundamentals/how-to-customize-branding.md).
 
 ## Manage access to applications
 
@@ -148,15 +148,15 @@ Enable users to discover and request access to applications by using the My Apps
 
 When users request access, they request access to the underlying group, and group owners can be delegated permission to manage the group membership and application access. Approval workflows are available for explicit approval to access applications. Users who are approvers receive notifications within the My Apps portal when there are pending requests for access to the application.
 
-For more information, see [Enable self-service application assignment](manage-self-service-access)
+For more information, see [Enable self-service application assignment](manage-self-service-access.md)
 
 ### Single sign-on
 
-Enable single sign-on (SSO) in the Microsoft Entra admin center for all applications that are made available in the My Apps portal whenever possible. If SSO is set up, users have a seamless experience without the need to enter their credentials. To learn more, see [Single sign-on options in Microsoft Entra ID](what-is-single-sign-on#single-sign-on-options).
+Enable single sign-on (SSO) in the Microsoft Entra admin center for all applications that are made available in the My Apps portal whenever possible. If SSO is set up, users have a seamless experience without the need to enter their credentials. To learn more, see [Single sign-on options in Microsoft Entra ID](what-is-single-sign-on.md#single-sign-on-options).
 
 Applications can be added by using the Linked SSO option. Configure an application tile that links to the URL of the existing web application. Linked SSO allows the direction of users to the My Apps portal without migrating all the applications to Microsoft Entra SSO. Gradually move to Microsoft Entra SSO-configured applications to prevent disrupting the users’ experience.
 
-For more information, see [Add linked single sign-on to an application](configure-linked-sign-on).
+For more information, see [Add linked single sign-on to an application](configure-linked-sign-on.md).
 
 ## Create collections
 
@@ -169,7 +169,7 @@ Users can also customize their experience by:
 
 Applications can be hidden from the My Apps portal by a user or administrator. A hidden application can still be accessed from other locations, such as the Microsoft 365 portal. Only 950 applications to which a user has access can be accessed through the My Apps portal.
 
-For more information, see [Create collections on the My Apps portal](access-panel-collections).
+For more information, see [Create collections on the My Apps portal](access-panel-collections.md).
 
 Important
 

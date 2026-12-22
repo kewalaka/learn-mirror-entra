@@ -36,10 +36,10 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This operations reference guide describes the checks and actions you should take to secure and maintain the following areas:
 
-- **[Identity and access management](ops-guide-iam)** - ability to manage the lifecycle of identities and their entitlements.
-- **[Authentication management](ops-guide-auth)** - ability to manage credentials, define authentication experience, delegate assignment, measure usage, and define access policies based on enterprise security posture.
-- **[Governance](ops-guide-govern)** - ability to assess and attest the access granted nonprivileged and privileged identities, audit, and control changes to the environment.
-- **[Operations](ops-guide-ops)** - optimize the operations Microsoft Entra ID.
+- **[Identity and access management](ops-guide-iam.md)** - ability to manage the lifecycle of identities and their entitlements.
+- **[Authentication management](ops-guide-auth.md)** - ability to manage credentials, define authentication experience, delegate assignment, measure usage, and define access policies based on enterprise security posture.
+- **[Governance](ops-guide-govern.md)** - ability to assess and attest the access granted nonprivileged and privileged identities, audit, and control changes to the environment.
+- **[Operations](ops-guide-ops.md)** - optimize the operations Microsoft Entra ID.
 
 Some recommendations here might not be applicable to all customers' environment, for example, AD FS best practices might not apply if your organization uses password hash sync.
 

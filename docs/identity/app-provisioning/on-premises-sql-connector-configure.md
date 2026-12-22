@@ -38,7 +38,7 @@ The following documentation provides configuration and tutorial information demo
 
 This document describes the steps you need to perform to automatically provision and deprovision users from Microsoft Entra ID into an SQL database.
 
-For important details on what this service does, how it works, and frequently asked questions, check out the [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](user-provisioning) and [on-premises application provisioning architecture](on-premises-application-provisioning-architecture) articles.
+For important details on what this service does, how it works, and frequently asked questions, check out the [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](user-provisioning.md) and [on-premises application provisioning architecture](on-premises-application-provisioning-architecture.md) articles.
 
 The following video provides an overview of on-premises provisioning.
 
@@ -49,7 +49,7 @@ The following video provides an overview of on-premises provisioning.
 The application relies upon an SQL database, in which records for users can be created, updated, and deleted. The computer that runs the provisioning agent should have:
 
 - Windows Server 2016 or a later version.
-- Connectivity to the target database system, and with outbound connectivity to login.microsoftonline.com, [other Microsoft Online Services](/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges) and [Azure](/en-us/azure/azure-portal/azure-portal-safelist-urls) domains. An example is a Windows Server 2016 virtual machine hosted in Azure IaaS or behind a proxy.
+- Connectivity to the target database system, and with outbound connectivity to login.microsoftonline.com, [other Microsoft Online Services](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges) and [Azure](https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-safelist-urls) domains. An example is a Windows Server 2016 virtual machine hosted in Azure IaaS or behind a proxy.
 - At least 3 GB of RAM.
 - .NET Framework 4.7.2.
 - The ODBC driver for the SQL database.
@@ -110,23 +110,23 @@ In the configuration of each run profile of the connector, you'll specify whethe
 - If you select the Stored Procedure method, then your database will need to have four stored procedures: read a page of users, add a user, update a user and delete a user, you'll configure the Microsoft Entra connector with the names and parameters of those stored procedures to call. This approach requires more configuration in your SQL database and would typically only be needed if your application requires more processing for each change to a user, of for paging through large result sets.
 - If you select the SQL Query method, then you'll type in the specific SQL statements you want the connector to issue during a run profile. You'll configure the connector with the parameters that the connector should populate in your SQL statements, such as to page through result sets during an import, or to set the attributes of a new user being created during an export.
 
-This article illustrates how to use the table method to interact with the sample database table `Employees`, in the **Export** and **Full Import** run profiles. To learn more about configuring the Stored Procedure or SQL Query methods, see the [Generic SQL configuration guide](/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-genericsql) that provides more details and specific requirements.
+This article illustrates how to use the table method to interact with the sample database table `Employees`, in the **Export** and **Full Import** run profiles. To learn more about configuring the Stored Procedure or SQL Query methods, see the [Generic SQL configuration guide](https://learn.microsoft.com/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-genericsql) that provides more details and specific requirements.
 
 ## Choose the unique identifiers in your application's database schema
 
-Most applications will have a unique identifier for each user of the application. If you're provisioning into an existing database table, you should identify a column of that table that has a value for each user, where that value is unique and doesn't change. This column will be the **Anchor**, which Microsoft Entra ID uses to identify existing rows to be able to update or delete them. For more information on anchors, see [About anchor attributes and distinguished names](on-premises-application-provisioning-architecture#about-anchor-attributes-and-distinguished-names).
+Most applications will have a unique identifier for each user of the application. If you're provisioning into an existing database table, you should identify a column of that table that has a value for each user, where that value is unique and doesn't change. This column will be the **Anchor**, which Microsoft Entra ID uses to identify existing rows to be able to update or delete them. For more information on anchors, see [About anchor attributes and distinguished names](on-premises-application-provisioning-architecture.md#about-anchor-attributes-and-distinguished-names).
 
-If your application's database already exists, has users in it, and you want to have Microsoft Entra ID keep those users up to date, then you'll need to have an identifier for each user that is the same between the application's database and the Microsoft Entra schema. For example, if you assign a user to the application in Microsoft Entra ID, and that user is already in that database, then changes to that user in Microsoft Entra ID should update an existing row for that user, rather than add a new row. Since Microsoft Entra ID likely doesn't store an application's internal identifier for that user, you'll want to select another column for **querying** the database. The value of this column could be a user principal name, or an email address, employee ID, or other identifier that is present in Microsoft Entra ID on each user that is in scope of the application. If the user identifier that the application uses isn't an attribute stored in the Microsoft Entra representation of the user, then you don't need to extend the Microsoft Entra user schema with an extension attribute, and populate that attribute from your database. You can extend the Microsoft Entra schema and set extension values using [PowerShell](/en-us/powershell/azure/active-directory/using-extension-attributes-sample).
+If your application's database already exists, has users in it, and you want to have Microsoft Entra ID keep those users up to date, then you'll need to have an identifier for each user that is the same between the application's database and the Microsoft Entra schema. For example, if you assign a user to the application in Microsoft Entra ID, and that user is already in that database, then changes to that user in Microsoft Entra ID should update an existing row for that user, rather than add a new row. Since Microsoft Entra ID likely doesn't store an application's internal identifier for that user, you'll want to select another column for **querying** the database. The value of this column could be a user principal name, or an email address, employee ID, or other identifier that is present in Microsoft Entra ID on each user that is in scope of the application. If the user identifier that the application uses isn't an attribute stored in the Microsoft Entra representation of the user, then you don't need to extend the Microsoft Entra user schema with an extension attribute, and populate that attribute from your database. You can extend the Microsoft Entra schema and set extension values using [PowerShell](https://learn.microsoft.com/en-us/powershell/azure/active-directory/using-extension-attributes-sample).
 
 ## Map attributes in Microsoft Entra ID to the database schema
 
 When Microsoft Entra ID has established a link between a user in Microsoft Entra ID and a record in the database, either for a user already in the database or a new user, then Microsoft Entra ID can provision attribute changes from the Microsoft Entra user into the database. In addition to the unique identifiers, inspect your database to identify if there are any other required properties. If there are, then ensure that the users who will be provisioned into the database have attributes that can be mapped onto the required properties.
 
-You can also configure [deprovisioning](how-provisioning-works#deprovisioning) behavior. If a user that is assigned to the application is deleted in Microsoft Entra ID, then Microsoft Entra ID will send a delete operation to the database. You may also wish to have Microsoft Entra ID update the database when a user goes out of scope of being able to use the application. If a user is unassigned from an app, soft-deleted in Microsoft Entra ID, or blocked from sign-in, then you can configure Microsoft Entra ID to send an attribute change. If you're provisioning into an existing database table, then you'll want to have a column of that table to map to **isSoftDeleted**. When the user goes out of scope, Microsoft Entra ID will set the value for that user to **True**.
+You can also configure [deprovisioning](how-provisioning-works.md#deprovisioning) behavior. If a user that is assigned to the application is deleted in Microsoft Entra ID, then Microsoft Entra ID will send a delete operation to the database. You may also wish to have Microsoft Entra ID update the database when a user goes out of scope of being able to use the application. If a user is unassigned from an app, soft-deleted in Microsoft Entra ID, or blocked from sign-in, then you can configure Microsoft Entra ID to send an attribute change. If you're provisioning into an existing database table, then you'll want to have a column of that table to map to **isSoftDeleted**. When the user goes out of scope, Microsoft Entra ID will set the value for that user to **True**.
 
 ## 1. Install the ODBC driver
 
-The Windows Server where you'll be installing the provisioning agent requires an ODBC driver for your target database. If you're planning to connect to SQL Server or Azure SQL database, then you should download the [ODBC driver for SQL Server (x64)](/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server) and install that on the Windows Server. For other SQL databases, please refer to the guidance by the independent software vendor on how to install the ODBC driver.
+The Windows Server where you'll be installing the provisioning agent requires an ODBC driver for your target database. If you're planning to connect to SQL Server or Azure SQL database, then you should download the [ODBC driver for SQL Server (x64)](https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server) and install that on the Windows Server. For other SQL databases, please refer to the guidance by the independent software vendor on how to install the ODBC driver.
 
 ## 2. Create a DSN connection file
 
@@ -134,35 +134,35 @@ The generic SQL connector requires a Data Source Name (DSN) file to connect to t
 
 1. Start the ODBC management utility on your server. Use the 64-bit version.
 
-    ![Screenshot that shows ODBC management.](../../includes/media/app-provisioning-sql/odbc.png)
+    ![Screenshot that shows ODBC management.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/odbc.png)
 2. Select the **File DSN** tab, and select **Add**.
 
-    ![Screenshot that shows the File DSN tab.](../../includes/media/app-provisioning-sql/dsn-2.png)
+    ![Screenshot that shows the File DSN tab.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/dsn-2.png)
 3. If you're using SQL Server or Azure SQL, select **SQL Server Native Client 11.0** and select **Next**. If you're using another database, select its ODBC driver.
 
-    ![Screenshot that shows choosing a native client.](../../includes/media/app-provisioning-sql/dsn-3.png)
-4. Give the file a name, such as **GenericSQL**, and select **Next**. ![Screenshot that shows naming the connector.](../../includes/media/app-provisioning-sql/dsn-4.png)
+    ![Screenshot that shows choosing a native client.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/dsn-3.png)
+4. Give the file a name, such as **GenericSQL**, and select **Next**. ![Screenshot that shows naming the connector.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/dsn-4.png)
 5. Select **Finish**.
 
-    ![Screenshot that shows Finish.](../../includes/media/app-provisioning-sql/dsn-5.png)
+    ![Screenshot that shows Finish.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/dsn-5.png)
 6. Now configure the connection. The following steps will differ depending upon which ODBC driver you're using. This illustration assumes you're using the driver to connect to SQL Server. If the SQL Server is located on a different server computer, then enter the name of the server. Then, select **Next**.
 
-    ![Screenshot that shows entering a server name.](../../includes/media/app-provisioning-sql/dsn-6.png)
+    ![Screenshot that shows entering a server name.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/dsn-6.png)
 7. If the user you're running this step as has permissions to connect to the database, then keep Windows authentication selected. If the SQL Server administrator requires a SQL local account, then provide those credentials instead. Then select **Next**.
 
-    ![Screenshot that shows Windows authentication.](../../includes/media/app-provisioning-sql/dsn-7.png)
+    ![Screenshot that shows Windows authentication.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/dsn-7.png)
 8. Enter the name of the database, which in this sample is **CONTOSO**.
 
-    ![Screenshot that shows entering a database name.](../../includes/media/app-provisioning-sql/dsn-8.png)
+    ![Screenshot that shows entering a database name.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/dsn-8.png)
 9. Keep everything default on this screen, and select **Finish**.
 
-    ![Screenshot that shows selecting Finish.](../../includes/media/app-provisioning-sql/dsn-9.png)
+    ![Screenshot that shows selecting Finish.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/dsn-9.png)
 10. To check everything is working as expected, select **Test Data Source**.
 
-    ![Screenshot that shows Test Data Source.](../../includes/media/app-provisioning-sql/dsn-10.png)
+    ![Screenshot that shows Test Data Source.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/dsn-10.png)
 11. Make sure the test is successful.
 
-    ![Screenshot that shows success.](../../includes/media/app-provisioning-sql/dsn-11.png)
+    ![Screenshot that shows success.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/dsn-11.png)
 12. Select **OK** twice. Close the ODBC Data Source Administrator. The DSN connection file is saved by default to your **Documents** folder.
 
     Note
@@ -180,24 +180,24 @@ If you have already downloaded the provisioning agent and configured it for anot
 5. Select **Get started**.
 6. On the **Provisioning** page, change the mode to **Automatic**.
 
-[![Screenshot of selecting Automatic.](../../includes/media/app-provisioning-sql/configure-7.png)](../../includes/media/app-provisioning-sql/configure-7.png#lightbox)
+[![Screenshot of selecting Automatic.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-7.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-7.png#lightbox)
 
 1. Under **On-premises Connectivity**, select **Download and install**, and select **Accept terms & download**.
 
-[![Screenshot of download location for agent.](../../includes/media/app-provisioning-sql/download-1.png)](../../includes/media/app-provisioning-sql/download-1.png#lightbox)
+[![Screenshot of download location for agent.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/download-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/download-1.png#lightbox)
 
 1. Leave the portal and run the provisioning agent installer, agree to the terms of service, and select **Install**.
 2. Wait for the Microsoft Entra provisioning agent configuration wizard and then select **Next**.
 3. In the **Select Extension** step, select **On-premises application provisioning** and then select **Next**.
 4. The provisioning agent will use the operating system's web browser to display a popup window for you to authenticate to Microsoft Entra ID, and potentially also your organization's identity provider. If you are using Internet Explorer as the browser on Windows Server, then you may need to add Microsoft web sites to your browser's trusted site list to allow JavaScript to run correctly.
-5. Provide credentials for a Microsoft Entra administrator when you're prompted to authorize. The user is required to have at least the [Hybrid Identity Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator) role.
+5. Provide credentials for a Microsoft Entra administrator when you're prompted to authorize. The user is required to have at least the [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role.
 6. Select **Confirm** to confirm the setting. Once installation is successful, you can select **Exit**, and also close the Provisioning Agent Package installer.
 
 ## 4. Configure the On-premises ECMA app
 
 1. Back in the portal, on the **On-Premises Connectivity** section, select the agent that you deployed and select **Assign Agent(s)**.
 
-    ![Screenshot that shows how to select and assign and agent.](../../includes/media/app-provisioning-sql/configure-7a.png)
+    ![Screenshot that shows how to select and assign and agent.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-7a.png)
 2. Keep this browser window open, as you complete the next step of configuration using the configuration wizard.
 
 ## 5. Configure the Microsoft Entra ECMA Connector Host certificate
@@ -205,7 +205,7 @@ If you have already downloaded the provisioning agent and configured it for anot
 1. On the Windows Server where the provisioning agent is installed, right click the **Microsoft ECMA2Host Configuration Wizard** from the start menu, and run as administrator. Running as a Windows administrator is necessary for the wizard to create the necessary Windows event logs.
 2. After the ECMA Connector Host Configuration starts, if it's the first time you have run the wizard, it will ask you to create a certificate. Leave the default port **8585** and select **Generate certificate** to generate a certificate. The autogenerated certificate will be self-signed as part of the trusted root. The certificate SAN matches the host name.
 
-    [![Screenshot that shows configuring your settings.](../../includes/media/app-provisioning-sql/configure-1.png)](../../includes/media/app-provisioning-sql/configure-1.png#lightbox)
+    [![Screenshot that shows configuring your settings.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-1.png#lightbox)
 3. Select **Save**.
 
 Note
@@ -246,7 +246,7 @@ After having provided credentials, the ECMA Connector Host will be ready to retr
 
 1. On the **Schema 1** page, you'll specify the list of object types. In this sample, there's a single object type, `User`. Fill in the boxes with the values specified in the table that follows the image and select **Next**.
 
-    [![Screenshot that shows the Schema 1 page.](../../includes/media/app-provisioning-sql/conn-3.png)](../../includes/media/app-provisioning-sql/conn-3.png#lightbox)
+    [![Screenshot that shows the Schema 1 page.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-3.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-3.png#lightbox)
 
     | Property | Value |
     | --- | --- |
@@ -254,7 +254,7 @@ After having provided credentials, the ECMA Connector Host will be ready to retr
     | Fixed value list/Table/View/SP | User |
 2. Once you select **Next**, the next page will automatically appear, for the configuration of the `User` object type. On the **Schema 2** page, you'll indicate how users are represented in your database. In this sample, it's a single SQL table, named `Employees`. Fill in the boxes with the values specified in the table that follows the image and select **Next**.
 
-    [![Screenshot that shows the Schema 2 page.](../../includes/media/app-provisioning-sql/conn-4.png)](../../includes/media/app-provisioning-sql/conn-4.png#lightbox)
+    [![Screenshot that shows the Schema 2 page.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-4.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-4.png#lightbox)
 
     | Property | Value |
     | --- | --- |
@@ -266,7 +266,7 @@ After having provided credentials, the ECMA Connector Host will be ready to retr
     If an error occurs, check your database configuration to ensure that the user you specified on the **Connectivity** page has read access to the database's schema.
 3. Once you select **Next**, the next page will automatically appear, for you to select the columns of the table you specified earlier, such as the `Employees` table in this sample, that are to be used as the `Anchor` and `DN` of users. These columns contain unique identifiers in your database. You can use the same or different columns, but ensure that any rows already in this database have unique values in these columns. On the **Schema 3** page, fill in the boxes with the values specified in the table that follows the image and select **Next**.
 
-    [![Screenshot that shows the Schema 3 page.](../../includes/media/app-provisioning-sql/conn-5.png)](../../includes/media/app-provisioning-sql/conn-5.png#lightbox)
+    [![Screenshot that shows the Schema 3 page.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-5.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-5.png#lightbox)
 
     | Property | Description |
     | --- | --- |
@@ -274,10 +274,10 @@ After having provided credentials, the ECMA Connector Host will be ready to retr
     | Select DN attribute for User | The column of the database to be used for the DN attribute, such as `AzureID` |
 4. Once you select **Next**, the next page will automatically appear, for you to confirm the data type of each of the columns of the `Employee` table, and whether the connector should import or export them. On the **Schema 4** page, leave the defaults and select **Next**.
 
-    [![Screenshot that shows the Schema 4 page.](../../includes/media/app-provisioning-sql/conn-6.png)](../../includes/media/app-provisioning-sql/conn-6.png#lightbox)
+    [![Screenshot that shows the Schema 4 page.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-6.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-6.png#lightbox)
 5. On the **Global** page, fill in the boxes and select **Next**. Use the table that follows the image for guidance on the individual boxes.
 
-    [![Screenshot that shows the Global page.](../../includes/media/app-provisioning-sql/conn-7.png)](../../includes/media/app-provisioning-sql/conn-7.png#lightbox)
+    [![Screenshot that shows the Global page.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-7.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-7.png#lightbox)
 
     | Property | Description |
     | --- | --- |
@@ -286,7 +286,7 @@ After having provided credentials, the ECMA Connector Host will be ready to retr
     | Data Source Date Time Format | For SQL Server, `yyyy-MM-dd HH:mm:ss` and for IBM DB2, `YYYY-MM-DD` |
 6. On the **Partitions** page, select **Next**.
 
-    [![Screenshot that shows the Partitions page.](../../includes/media/app-provisioning-sql/conn-8.png)](../../includes/media/app-provisioning-sql/conn-8.png#lightbox)
+    [![Screenshot that shows the Partitions page.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-8.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-8.png#lightbox)
 
 ### 6.3 Configure the run profiles
 
@@ -296,7 +296,7 @@ Continue with the SQL connection configuration:
 
 1. On the **Run Profiles** page, keep the **Export** checkbox selected. Select the **Full import** checkbox and select **Next**.
 
-    [![Screenshot that shows the Run Profiles page.](../../includes/media/app-provisioning-sql/conn-9.png)](../../includes/media/app-provisioning-sql/conn-9.png#lightbox)
+    [![Screenshot that shows the Run Profiles page.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-9.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-9.png#lightbox)
 
     | Property | Description |
     | --- | --- |
@@ -305,7 +305,7 @@ Continue with the SQL connection configuration:
     | Delta import | Run profile that will import only changes from SQL since the last full or delta import. |
 2. Once you select **Next**, the next page will automatically appear, for you to configure the method for the **Export** run profile. On the **Export** page, fill in the boxes and select **Next**. Use the table that follows the image for guidance on the individual boxes.
 
-    [![Screenshot that shows the Export page.](../../includes/media/app-provisioning-sql/conn-10.png)](../../includes/media/app-provisioning-sql/conn-10.png#lightbox)
+    [![Screenshot that shows the Export page.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-10.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-10.png#lightbox)
 
     | Property | Description |
     | --- | --- |
@@ -313,7 +313,7 @@ Continue with the SQL connection configuration:
     | Table/View/SP | The same table as configured on the Schema 2 tab, such as `Employees` |
 3. On the **Full Import** page, fill in the boxes and select **Next**. Use the table that follows the image for guidance on the individual boxes.
 
-    [![Screenshot that shows the Full Import page.](../../includes/media/app-provisioning-sql/conn-11.png)](../../includes/media/app-provisioning-sql/conn-11.png#lightbox)
+    [![Screenshot that shows the Full Import page.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-11.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-11.png#lightbox)
 
     | Property | Description |
     | --- | --- |
@@ -328,7 +328,7 @@ In the last step of the SQL connection settings, configure how attributes are su
 
     - **Anchor**: The values of this attribute should be unique for each object in the target database. The Microsoft Entra provisioning service will query the ECMA connector host by using this attribute after the initial cycle. This anchor value should be the same as the anchor column you configured earlier on the **Schema 3** page.
     - **Query Attribute**: This attribute should be the same as the Anchor.
-    - **DN**: The **Autogenerated** option should be selected in most cases. If it isn't selected, ensure that the DN attribute is mapped to an attribute in Microsoft Entra ID that stores the DN in this format: `CN = anchorValue, Object = objectType`. For more information on anchors and the DN, see [About anchor attributes and distinguished names](on-premises-application-provisioning-architecture#about-anchor-attributes-and-distinguished-names).
+    - **DN**: The **Autogenerated** option should be selected in most cases. If it isn't selected, ensure that the DN attribute is mapped to an attribute in Microsoft Entra ID that stores the DN in this format: `CN = anchorValue, Object = objectType`. For more information on anchors and the DN, see [About anchor attributes and distinguished names](on-premises-application-provisioning-architecture.md#about-anchor-attributes-and-distinguished-names).
 
     | Property | Description |
     | --- | --- |
@@ -341,7 +341,7 @@ In the last step of the SQL connection settings, configure how attributes are su
 
 The **Attribute** dropdown list shows any attribute that was discovered in the target database and *wasn't* chosen on the previous **Select Attributes** page. Once all the relevant attributes have been added, select **Next**.
 
-[![Screenshot of attribute dropdown list.](../../includes/media/app-provisioning-sql/attribute-1.png)](../../includes/media/app-provisioning-sql/attribute-1.png#lightbox)
+[![Screenshot of attribute dropdown list.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/attribute-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/attribute-1.png#lightbox)
 
 1. On the **Deprovisioning** page, under **Disable flow**, select **Delete**. The attributes selected on the previous page won't be available to select on the Deprovisioning page. Select **Finish**.
 
@@ -349,7 +349,7 @@ Note
 
 If you use the **Set attribute value** be aware that only boolean values are allowed.
 
-[![Screenshot that shows the Deprovisioning page.](../../includes/media/app-provisioning-sql/conn-14.png)](../../includes/media/app-provisioning-sql/conn-14.png#lightbox)
+[![Screenshot that shows the Deprovisioning page.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-14.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/conn-14.png#lightbox)
 
 ## 7. Ensure the ECMA2Host service is running
 
@@ -357,7 +357,7 @@ If you use the **Set attribute value** be aware that only boolean values are all
 2. Enter **run** and enter **services.msc** in the box.
 3. In the **Services** list, ensure that **Microsoft ECMA2Host** is present and running. If not, select **Start**.
 
-    [![Screenshot that shows the service is running.](../../includes/media/app-provisioning-sql/configure-2.png)](../../includes/media/app-provisioning-sql/configure-2.png#lightbox)
+    [![Screenshot that shows the service is running.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-2.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-2.png#lightbox)
 
 If you are connecting to a new database or one that is empty and has no users, then continue at the next section. Otherwise, follow these steps to confirm that the connector has identified existing users from the database.
 
@@ -387,10 +387,10 @@ If you are connecting to a new database or one that is empty and has no users, t
     If you just assigned the agent to the application, please wait 10 minutes for the registration to complete. The connectivity test won't work until the registration completes. Forcing the agent registration to complete by restarting the provisioning agent on your server can speed up the registration process. Go to your server, search for **services** in the Windows search bar, identify the **Microsoft Entra Connect Provisioning Agent Service**, right-click the service, and restart.
 4. Select **Test Connection**, and wait one minute.
 
-    ![Screenshot that shows assigning an agent.](../../includes/media/app-provisioning-sql/configure-5.png)
+    ![Screenshot that shows assigning an agent.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-5.png)
 5. After the connection test is successful and indicates that the supplied credentials are authorized to enable provisioning, select **Save**.
 
-    ![Screenshot that shows testing an agent.](../../includes/media/app-provisioning-sql/configure-9.png)
+    ![Screenshot that shows testing an agent.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-9.png)
 
 ## 9. Configure attribute mappings
 
@@ -398,29 +398,29 @@ Now you need to map attributes between the representation of the user in Microso
 
 You'll use the Azure portal to configure the mapping between the Microsoft Entra user's attributes and the attributes that you previously selected in the ECMA Host configuration wizard.
 
-1. Ensure that the Microsoft Entra schema includes the attributes that are required by the database. If the database requires users to have an attribute, such as `uidNumber`, and that attribute is not already part of your Microsoft Entra schema for a user, then you will need to use the [directory extension feature](user-provisioning-sync-attributes-for-mapping) to add that attribute as an extension.
+1. Ensure that the Microsoft Entra schema includes the attributes that are required by the database. If the database requires users to have an attribute, such as `uidNumber`, and that attribute is not already part of your Microsoft Entra schema for a user, then you will need to use the [directory extension feature](user-provisioning-sync-attributes-for-mapping.md) to add that attribute as an extension.
 2. In the Microsoft Entra admin center, under **Enterprise applications**, select the **On-premises ECMA app** application, and then the **Provisioning** page.
 3. Select **Edit provisioning**, and wait 10 seconds.
 4. Expand **Mappings** and select the **Provision Microsoft Entra ID Users** mapping. If this is the first time you've configured the attribute mappings for this application, this will be the only mapping present, for a placeholder.
 
-    ![Screenshot that shows provisioning a user.](../../includes/media/app-provisioning-sql/configure-10.png)
+    ![Screenshot that shows provisioning a user.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-10.png)
 5. To confirm that the schema of the database is available in Microsoft Entra ID, select the **Show advanced options** checkbox and select **Edit attribute list for ScimOnPremises**. Ensure that all the attributes selected in the configuration wizard are listed. If not, then wait several minutes for the schema to refresh, and then reload the page. Once you see the attributes listed, close the page to return to the mappings list.
 6. Now, click on the **userPrincipalName** PLACEHOLDER mapping. This mapping is added by default when you first configure on-premises provisioning.
 
-[![Screenshot of placeholder.](../../includes/media/app-provisioning-sql/configure-11.png)](../../includes/media/app-provisioning-sql/configure-11.png#lightbox) Change the attribute's values to match the following:
+[![Screenshot of placeholder.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-11.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-11.png#lightbox) Change the attribute's values to match the following:
 
 | Mapping type | Source attribute | Target attribute |
 | --- | --- | --- |
 | Direct | userPrincipalName | urn:ietf:params:scim:schemas:extension:ECMA2Host:2.0:User:ContosoLogin |
 
-[![Screenshot of changing value.](../../includes/media/app-provisioning-sql/attribute-2.png)](../../includes/media/app-provisioning-sql/attribute-2.png#lightbox)
+[![Screenshot of changing value.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/attribute-2.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/attribute-2.png#lightbox)
 
 1. Now select **Add New Mapping**, and repeat the next step for each mapping.
 
-    [![Screenshot that shows Add New Mapping.](../../includes/media/app-provisioning-sql/configure-11.png)](../../includes/media/app-provisioning-sql/configure-11.png#lightbox)
+    [![Screenshot that shows Add New Mapping.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-11.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-11.png#lightbox)
 2. Specify the source and target attributes for each of the mappings in the following table.
 
-    [![Screenshot that shows saving the mapping.](../../includes/media/app-provisioning-sql/app-6.png)](../../includes/media/app-provisioning-sql/app-6.png#lightbox)
+    [![Screenshot that shows saving the mapping.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-6.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-6.png#lightbox)
 
     | Mapping type | Source attribute | Target attribute |
     | --- | --- | --- |
@@ -440,7 +440,7 @@ Important
 
 If you were signed in using a Hybrid Identity Administrator role, you need to sign-out and sign-in with an account that has at least the Application Administrator role for this section. The Hybrid Identity Administrator role doesn't have permissions to assign users to applications.
 
-If there are existing users in the SQL database, then you should create application role assignments for those existing users. To learn more about how to create application role assignments in bulk, see [governing an application's existing users in Microsoft Entra ID](../../id-governance/identity-governance-applications-existing-users).
+If there are existing users in the SQL database, then you should create application role assignments for those existing users. To learn more about how to create application role assignments in bulk, see [governing an application's existing users in Microsoft Entra ID](../../id-governance/identity-governance-applications-existing-users.md).
 
 Otherwise, if there are no current users of the application, then select a test user from Microsoft Entra who will be provisioned to the application.
 
@@ -450,16 +450,16 @@ Otherwise, if there are no current users of the application, then select a test 
 4. On the left, under **Manage**, select **Users and groups**.
 5. Select **Add user/group**.
 
-    [![Screenshot that shows adding a user.](../../includes/media/app-provisioning-sql/app-2.png)](../../includes/media/app-provisioning-sql/app-2.png#lightbox)
+    [![Screenshot that shows adding a user.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-2.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-2.png#lightbox)
 6. Under **Users**, select **None Selected**.
 
-    [![Screenshot that shows None Selected.](../../includes/media/app-provisioning-sql/app-3.png)](../../includes/media/app-provisioning-sql/app-3.png#lightbox)
+    [![Screenshot that shows None Selected.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-3.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-3.png#lightbox)
 7. Select users from the right and select the **Select** button.
 
-    ![Screenshot that shows Select users.](../../includes/media/app-provisioning-sql/app-4.png)
+    ![Screenshot that shows Select users.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-4.png)
 8. Now select **Assign**.
 
-    [![Screenshot that shows Assign users.](../../includes/media/app-provisioning-sql/app-5.png)](../../includes/media/app-provisioning-sql/app-5.png#lightbox)
+    [![Screenshot that shows Assign users.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-5.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-5.png#lightbox)
 
 ## 11. Test provisioning
 
@@ -471,14 +471,14 @@ Now that your attributes are mapped and users are assigned, you can test on-dema
 4. Select **Provision on demand**.
 5. Search for one of your test users, and select **Provision**.
 
-    [![Screenshot that shows testing provisioning.](../../includes/media/app-provisioning-sql/configure-13.png)](../../includes/media/app-provisioning-sql/configure-13.png#lightbox)
+    [![Screenshot that shows testing provisioning.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-13.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-13.png#lightbox)
 6. After several seconds, then the message **Successfully created user in target system** will appear, with a list of the user attributes.
 
 ## 12. Start provisioning users
 
 1. After on-demand provisioning is successful, change back to the provisioning configuration page. Ensure that the scope is set to only assigned users and groups, turn provisioning **On**, and select **Save**.
 
-    [![Screenshot that shows Start provisioning.](../../includes/media/app-provisioning-sql/configure-14.png)](../../includes/media/app-provisioning-sql/configure-14.png#lightbox)
+    [![Screenshot that shows Start provisioning.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-14.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-14.png#lightbox)
 2. Wait several minutes for provisioning to start. It might take up to 40 minutes. After the provisioning job has been completed, as described in the next section, if you're done testing, you can change the provisioning status to **Off**, and select **Save**. This action stops the provisioning service from running in the future.
 
 ## Troubleshooting provisioning errors
@@ -493,7 +493,7 @@ For more information, change to the **Troubleshooting & Recommendations** tab. I
 
 After waiting, check the SQL database to ensure users are being provisioned.
 
-[![Screenshot checking that users are provisioned.](../../includes/media/app-provisioning-sql/configure-15.png)](../../includes/media/app-provisioning-sql/configure-15.png#lightbox)
+[![Screenshot checking that users are provisioned.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-15.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-15.png#lightbox)
 
 ## Appendix A
 

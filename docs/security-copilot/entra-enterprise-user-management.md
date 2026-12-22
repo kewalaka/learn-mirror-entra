@@ -50,23 +50,23 @@ Use the prompts and examples in this article to compile your findings into actio
 
 ## Prerequisites
 
-- A tenant with Security Copilot enabled. Refer to [Get started with Microsoft Security Copilot](/en-us/copilot/security/get-started-security-copilot#option-2-provision-capacity-in-azure) for more information.
+- A tenant with Security Copilot enabled. Refer to [Get started with Microsoft Security Copilot](https://learn.microsoft.com/en-us/copilot/security/get-started-security-copilot#option-2-provision-capacity-in-azure) for more information.
 - The following roles and licenses are required for different governance and optimization use cases:
 
     | Use Case | Role(s) | License | Tenant |
     | --- | --- | --- | --- |
-    | Tenant information | [Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader) | Any Microsoft Entra ID license | Any tenant |
-    | User management | [User Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#user-administrator) | Any Microsoft Entra ID license | Any tenant |
-    | Group management | [Directory Writer](/en-us/entra/identity/role-based-access-control/permissions-reference#directory-writer), [Groups Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#groups-administrator), or [User Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#user-administrator) | Free Microsoft Entra license | Any public cloud tenant with groups |
-    | Domain management | [Domain Name Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#domain-name-administrator) | Any Microsoft Entra ID license | Any tenant |
-    | License usage | [Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader) | [Microsoft Entra ID Governance license](/en-us/entra/id-governance/licensing-fundamentals) | Any tenant |
+    | Tenant information | [Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader) | Any Microsoft Entra ID license | Any tenant |
+    | User management | [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator) | Any Microsoft Entra ID license | Any tenant |
+    | Group management | [Directory Writer](../identity/role-based-access-control/permissions-reference.md#directory-writer), [Groups Administrator](../identity/role-based-access-control/permissions-reference.md#groups-administrator), or [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator) | Free Microsoft Entra license | Any public cloud tenant with groups |
+    | Domain management | [Domain Name Administrator](../identity/role-based-access-control/permissions-reference.md#domain-name-administrator) | Any Microsoft Entra ID license | Any tenant |
+    | License usage | [Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader) | [Microsoft Entra ID Governance license](../id-governance/licensing-fundamentals.md) | Any tenant |
 
 ## Launch Security Copilot in Microsoft Entra
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with the appropriate administrative role(s) for your scenario based off the specific use cases.
 2. Launch Security Copilot from the **Copilot** button in the Microsoft Entra admin center.
 
-    ![Screenshot that shows Security Copilot in the Microsoft Entra admin center.](media/copilot-security-entra/security-copilot-entra-admin-center.png)
+    ![Screenshot that shows Security Copilot in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/security-copilot/media/copilot-security-entra/security-copilot-entra-admin-center.png)
 3. Refer to the following use cases and prompts to retrieve information or perform actions using natural language queries.
 
 Note

@@ -47,14 +47,14 @@ The ServiceNow integration and least-privileged access suggestions for agent ide
 
 ## Prerequisites
 
-- You must have at least the [Microsoft Entra ID P1](../identity/conditional-access/overview#license-requirements) license.
-- You must have available [security compute units (SCU)](/en-us/copilot/security/manage-usage).
+- You must have at least the [Microsoft Entra ID P1](../identity/conditional-access/overview.md#license-requirements) license.
+- You must have available [security compute units (SCU)](https://learn.microsoft.com/en-us/copilot/security/manage-usage).
     - On average, each agent run consumes less than one SCU.
 - You must have the appropriate Microsoft Entra role.
-    - [Security Reader](../identity/role-based-access-control/permissions-reference#security-reader) and [Global Reader](../identity/role-based-access-control/permissions-reference#global-reader) roles can *view the agent and any suggestions, but can't take any actions*.
-    - [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) and [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) roles can *view the agent and take action on the suggestions*.
-    - [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) role can *view and act on Microsoft Defender* alerts in the Microsoft Defender portal.
-    - For more information, see [Assign Security Copilot access](/en-us/copilot/security/authentication#assign-security-copilot-access).
+    - [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader) and [Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader) roles can *view the agent and any suggestions, but can't take any actions*.
+    - [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) and [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) roles can *view the agent and take action on the suggestions*.
+    - [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) role can *view and act on Microsoft Defender* alerts in the Microsoft Defender portal.
+    - For more information, see [Assign Security Copilot access](https://learn.microsoft.com/en-us/copilot/security/authentication#assign-security-copilot-access).
 
 ### Limitations
 
@@ -85,11 +85,11 @@ Select **Review suggestion** to review a thorough overview of the suggestion, in
 
 The default view of the suggestion provides the policy details, including a high-level description at the top followed by the details that are used in the policy.
 
-[![Screenshot of the agent with the policy suggestion details open.](media/conditional-access-agent-optimization-review-suggestions/review-suggestions-details.png)](media/conditional-access-agent-optimization-review-suggestions/review-suggestions-details-expanded.png#lightbox)
+[![Screenshot of the agent with the policy suggestion details open.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/review-suggestions-details.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/review-suggestions-details-expanded.png#lightbox)
 
-From the policy details, you can take action on the suggestion using several options. At the top of the page, you can edit, duplicate, download, or delete the policy. You can also use the [Chat with agent](conditional-access-agent-optimization-chat) feature.
+From the policy details, you can take action on the suggestion using several options. At the top of the page, you can edit, duplicate, download, or delete the policy. You can also use the [Chat with agent](conditional-access-agent-optimization-chat.md) feature.
 
-[![Screenshot of the policy details with the buttons highlighted.](media/conditional-access-agent-optimization-review-suggestions/policy-details-buttons.png)](media/conditional-access-agent-optimization-review-suggestions/policy-details-buttons.png#lightbox)
+[![Screenshot of the policy details with the buttons highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/policy-details-buttons.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/policy-details-buttons.png#lightbox)
 
 Below the policy suggestion summary, you can take several actions. The options change based on the type of suggestion. For example, suggestions to turn on a new policy have different options than a suggestion to update the settings of an existing policy.
 
@@ -106,17 +106,17 @@ The policy suggestions detail page is detailed and provides every option needed 
 
 From the details panel that opens, select **Policy impact** to see a visualization of the potential impact of the policy.
 
-Adjust the filters and the display as needed. Select a point on the graph to see a sample of the data that the policy affects. For example, for a policy to require multifactor authentication (MFA), the graph shows a sample of sign-in events where the Conditional Access policy wasn't applied. For more information, see [Policy impact](../identity/conditional-access/concept-conditional-access-report-only#reviewing-results).
+Adjust the filters and the display as needed. Select a point on the graph to see a sample of the data that the policy affects. For example, for a policy to require multifactor authentication (MFA), the graph shows a sample of sign-in events where the Conditional Access policy wasn't applied. For more information, see [Policy impact](../identity/conditional-access/concept-conditional-access-report-only.md#reviewing-results).
 
 ## View agent's full activity
 
 To see a detailed summary of the agent's activity and how it calculated the suggestion, select **View agent's full activity**. The agent's activity assesses policy drift, or gaps in policy coverage, for users and apps. The agent also looks for policies that can be merged or consolidated.
 
-[![Screenshot of the agent activity map with clickable user list option highlighted.](media/conditional-access-agent-optimization-review-suggestions/agent-activity-detail.png)](media/conditional-access-agent-optimization-review-suggestions/agent-activity-detail-expanded.png#lightbox)
+[![Screenshot of the agent activity map with clickable user list option highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/agent-activity-detail.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/agent-activity-detail-expanded.png#lightbox)
 
 If the policy suggestion includes adding specific users or applications to the policy, you can view the list of applications or users directly from the map. For example, in the following example you'd select the **8 users** link to see the eight users the agent identified as not being included in the policy.
 
-[![Screenshot of the agent activity map.](media/conditional-access-agent-optimization-review-suggestions/agent-activity-map-view-users.png)](media/conditional-access-agent-optimization-review-suggestions/agent-activity-map-view-users.png#lightbox)
+[![Screenshot of the agent activity map.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/agent-activity-map-view-users.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/agent-activity-map-view-users.png#lightbox)
 
 The **Summary of agent activity** is a natural language description of the activity illustrated in the map. These details can help you understand the logic behind the suggestion so you can make an informed decision about whether to apply the suggestion.
 
@@ -127,13 +127,13 @@ If the agent suggests modifying an existing policy, select **Review policy chang
 - Policy details are provided as both a list of all the details that are changing and a JSON view of the entire policy, with the changes highlighted.
 - For policy changes that affect users or applications, you can download a JSON file of the users and applications affected by the policy change.
 
-[![Screenshot of the policy details with the review policy changes button highlighted.](media/conditional-access-agent-optimization-review-suggestions/review-policy-changes.png)](media/conditional-access-agent-optimization-review-suggestions/review-policy-changes.png#lightbox)
+[![Screenshot of the policy details with the review policy changes button highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/review-policy-changes.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/review-policy-changes.png#lightbox)
 
 ## Deep analysis
 
 Deep analysis performs an in-depth review of Conditional Access policies for scenarios such as blocking legacy authentication, blocking device code flow, and policies that require device or MFA controls. It evaluates the targeted users, groups, and roles to identify coverage gaps, overlapping or redundant policies, and consolidation opportunities. It also analyzes exclusions and flags policies that exclude a large portion of users or recommends explicit exclusion of break‑glass accounts to reduce the risk of accidental lockout.
 
-[![Screenshot of a policy suggestion provided by the deep analysis feature.](media/conditional-access-agent-optimization-review-suggestions/agent-deep-analysis.png)](media/conditional-access-agent-optimization-review-suggestions/agent-deep-analysis.png#lightbox)
+[![Screenshot of a policy suggestion provided by the deep analysis feature.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/agent-deep-analysis.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/agent-deep-analysis.png#lightbox)
 
 Because the policy suggestions that come through deep analysis might have a significant impact on your environment, consider using the "snooze" option to give you time to investigate the suggestion and the "notes" option to provide context and rationale for your decision-making process.
 
@@ -152,15 +152,15 @@ Deep analysis includes an MFA gap analysis that scans all enabled Conditional Ac
 
 Some suggestions are generated from Microsoft Defender threat insights. These suggestions are identified by a **Linked to Defender alert** tag in the suggestions list.
 
-When you open a Defender-linked suggestion in the Conditional Access Optimization Agent, the details include a **Defender insight** section that explains the Defender context that contributed to the suggestion. Administrators with the [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) role can navigate directly to the related alerts and incidents in Microsoft Defender. Without those permissions, you can still review and act on the Conditional Access suggestion.
+When you open a Defender-linked suggestion in the Conditional Access Optimization Agent, the details include a **Defender insight** section that explains the Defender context that contributed to the suggestion. Administrators with the [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) role can navigate directly to the related alerts and incidents in Microsoft Defender. Without those permissions, you can still review and act on the Conditional Access suggestion.
 
-For more information about how Microsoft Defender threat insights are used by the agent, see [Microsoft Defender integration](conditional-access-agent-optimization#microsoft-defender-integration).
+For more information about how Microsoft Defender threat insights are used by the agent, see [Microsoft Defender integration](conditional-access-agent-optimization.md#microsoft-defender-integration).
 
 ## Microsoft Teams agent suggestion notifications
 
 Microsoft Teams can be used to receive notifications from the Conditional Access Optimization Agent when new suggestions are available. This feature allows you to configure who you want to receive notifications when new suggestions are identified by the agent. The Teams integration currently provides one-way communication with the agent and a direct link to the policy suggestion in the Microsoft Entra admin center.
 
-For more information, see the **Notifications** section of [Conditional Access Optimization Agent Settings](conditional-access-agent-optimization-settings#notifications).
+For more information, see the **Notifications** section of [Conditional Access Optimization Agent Settings](conditional-access-agent-optimization-settings.md#notifications).
 
 ## Apply suggestions
 
@@ -172,10 +172,10 @@ The agent could suggest modifying an existing policy or consolidating overlappin
 
 - From the **Policy details** page, select **Apply suggestion** to apply the changes to the policy.
 
-    [![Screenshot of a modify policy details page with the apply suggestion button highlighted.](media/conditional-access-agent-optimization-review-suggestions/policy-update-details.png)](media/conditional-access-agent-optimization-review-suggestions/policy-update-details.png#lightbox)
+    [![Screenshot of a modify policy details page with the apply suggestion button highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/policy-update-details.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/policy-update-details.png#lightbox)
 - From the **Review policy changes** page, you can also select **Approve suggested changes** from the bottom of the page.
 
-    [![Screenshot of the review policy page with the approve suggested changes button highlighted.](media/conditional-access-agent-optimization-review-suggestions/approve-suggested-changes.png)](media/conditional-access-agent-optimization-review-suggestions/approve-suggested-changes.png#lightbox)
+    [![Screenshot of the review policy page with the approve suggested changes button highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/approve-suggested-changes.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/approve-suggested-changes.png#lightbox)
 
 Tip
 
@@ -188,7 +188,7 @@ When the agent suggests a new policy, it creates the policy in report-only mode.
 - Select **Turn on policy** to have the agent apply the changes to the policy *in report-only mode*.
 - From Conditional Access, select the policy and then change the **Enable policy** toggle from **Report-only** to **On**.
 
-    [![Screenshot of the report-only mode toggle in Conditional Access.](media/conditional-access-agent-optimization-review-suggestions/report-only-mode-toggle.png)](media/conditional-access-agent-optimization-review-suggestions/report-only-mode-toggle.png#lightbox)
+    [![Screenshot of the report-only mode toggle in Conditional Access.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/report-only-mode-toggle.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/report-only-mode-toggle.png#lightbox)
 
 Tip
 
@@ -207,6 +207,6 @@ To view a policy review report:
 1. Select **Review suggestion** to view the details of the suggested policy review.
 2. On the policy details page, select **Review report**. A detailed report with a visualization of the activity related to the policy appears.
 
-    [![Screenshot of the policy details for a report with the Review report button highlighted.](media/conditional-access-agent-optimization-review-suggestions/agent-policy-report-button.png)](media/conditional-access-agent-optimization-review-suggestions/agent-policy-report-button.png#lightbox)
+    [![Screenshot of the policy details for a report with the Review report button highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/agent-policy-report-button.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-review-suggestions/agent-policy-report-button.png#lightbox)
 3. Review the report and investigate the policy as needed.
 4. From the policy details page, select **Mark suggestion as reviewed** or **Snooze for 14 days**. Optionally, you can add notes about what you learned and any changes you made to the related policy.

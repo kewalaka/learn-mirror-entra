@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # API-driven inbound provisioning with PowerShell script - Microsoft Entra ID
 
-This tutorial describes how to use a PowerShell script to implement Microsoft Entra ID [API-driven inbound provisioning](inbound-provisioning-api-concepts). Using the steps in this tutorial, you can convert a CSV file containing HR data into a bulk request payload and send it to the Microsoft Entra provisioning [/bulkUpload](/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API endpoint. The article also provides guidance on how the same integration pattern can be used with any system of record.
+This tutorial describes how to use a PowerShell script to implement Microsoft Entra ID [API-driven inbound provisioning](inbound-provisioning-api-concepts.md). Using the steps in this tutorial, you can convert a CSV file containing HR data into a bulk request payload and send it to the Microsoft Entra provisioning [/bulkUpload](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API endpoint. The article also provides guidance on how the same integration pattern can be used with any system of record.
 
 ## Integration scenario
 
@@ -51,7 +51,7 @@ From an implementation perspective:
 - In your PowerShell script, you don't want to implement the complex logic of comparing identity data between your system of record and target directory.
 - You want to use Microsoft Entra provisioning service to apply your IT managed provisioning rules to automatically create/update/enable/disable accounts in the target directory (on-premises Active Directory or Microsoft Entra ID).
 
-[![Graphic of PowerShell-based integration.](media/inbound-provisioning-api-powershell/powershell-integration-overview.png)](media/inbound-provisioning-api-powershell/powershell-integration-overview.png#lightbox)
+[![Graphic of PowerShell-based integration.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/powershell-integration-overview.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/powershell-integration-overview.png#lightbox)
 
 ### Integration scenario variations
 
@@ -59,12 +59,12 @@ While this tutorial uses a CSV file as a system of record, you can customize the
 
 | # | System of record | Integration guidance on using PowerShell to read source data |
 | --- | --- | --- |
-| 1 | Database table | If you're using an Azure SQL database or an on-premises SQL Server, you can use the [Read-SqlTableData](/en-us/powershell/module/sqlserver/read-sqltabledata) cmdlet to read data stored in a table of a SQL database. You can use the [Invoke-SqlCmd](/en-us/powershell/module/sqlserver/invoke-sqlcmd) cmdlet to run Transact-SQL or XQuery scripts.  If you're using an Oracle / MySQL / Postgres database, you can find a PowerShell module either published by the vendor or available in the [PowerShell Gallery](https://www.powershellgallery.com/). Use the module to read data from your database table. |
+| 1 | Database table | If you're using an Azure SQL database or an on-premises SQL Server, you can use the [Read-SqlTableData](https://learn.microsoft.com/en-us/powershell/module/sqlserver/read-sqltabledata) cmdlet to read data stored in a table of a SQL database. You can use the [Invoke-SqlCmd](https://learn.microsoft.com/en-us/powershell/module/sqlserver/invoke-sqlcmd) cmdlet to run Transact-SQL or XQuery scripts.  If you're using an Oracle / MySQL / Postgres database, you can find a PowerShell module either published by the vendor or available in the [PowerShell Gallery](https://www.powershellgallery.com/). Use the module to read data from your database table. |
 | 2 | LDAP server | Use the `System.DirectoryServices.Protocols` .NET API or one of the LDAP modules available in the [PowerShell Gallery](https://www.powershellgallery.com/packages?q=ldap) to query your LDAP server. Understand the LDAP schema and hierarchy to retrieve user data from the LDAP server. |
-| 3 | Any system that exposes REST APIs | To read data from a REST API endpoint using PowerShell, you can use the [Invoke-RestMethod](/en-us/powershell/module/microsoft.powershell.utility/invoke-restmethod) cmdlet from the `Microsoft.PowerShell.Utility` module. Check the documentation of your REST API and find out what parameters and headers it expects, what format it returns, and what authentication method it uses. You can then adjust your `Invoke-RestMethod` command accordingly. |
-| 4 | Any system that exposes SOAP APIs | To read data from a SOAP API endpoint using PowerShell, you can use the [New-WebServiceProxy](/en-us/powershell/module/microsoft.powershell.management/new-webserviceproxy) cmdlet from the `Microsoft.PowerShell.Management` module. Check the documentation of your SOAP API and find out what parameters and headers it expects, what format it returns, and what authentication method it uses. You can then adjust your `New-WebServiceProxy` command accordingly. |
+| 3 | Any system that exposes REST APIs | To read data from a REST API endpoint using PowerShell, you can use the [Invoke-RestMethod](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-restmethod) cmdlet from the `Microsoft.PowerShell.Utility` module. Check the documentation of your REST API and find out what parameters and headers it expects, what format it returns, and what authentication method it uses. You can then adjust your `Invoke-RestMethod` command accordingly. |
+| 4 | Any system that exposes SOAP APIs | To read data from a SOAP API endpoint using PowerShell, you can use the [New-WebServiceProxy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/new-webserviceproxy) cmdlet from the `Microsoft.PowerShell.Management` module. Check the documentation of your SOAP API and find out what parameters and headers it expects, what format it returns, and what authentication method it uses. You can then adjust your `New-WebServiceProxy` command accordingly. |
 
-After reading the source data, apply your pre-processing rules and convert the output from your system of record into a bulk request that can be sent to the Microsoft Entra provisioning [bulkUpload](/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API endpoint.
+After reading the source data, apply your pre-processing rules and convert the output from your system of record into a bulk request that can be sent to the Microsoft Entra provisioning [bulkUpload](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API endpoint.
 
 Important
 
@@ -82,10 +82,10 @@ The sample PowerShell script is provided "as-is" for implementation reference. I
 | --- | --- | --- | --- |
 | 1 | Read worker data from the CSV file. | Download the PowerShell script. It has out-of-the-box logic to read data from any CSV file. Refer to CSV2SCIM PowerShell usage details to get familiar with the different execution modes of this script. | If your system of record is different, check guidance provided in the section Integration scenario variations on how you can customize the PowerShell script. |
 | 2 | Pre-process and convert data to SCIM format. | By default, the PowerShell script converts each record in the CSV file to a SCIM Core User + Enterprise User representation. Follow the steps in the section Generate bulk request payload with standard schema to get familiar with this process. | If your CSV file has different fields, tweak the AttributeMapping.psd file to generate a valid SCIM user. You can also generate bulk request with custom SCIM schema. Update the PowerShell script to include any custom CSV data validation logic. |
-| 3 | Use a certificate for authentication to Microsoft Entra ID. | [Create a service principal that can access](inbound-provisioning-api-grant-access) the inbound provisioning API. Refer to steps in the section Configure client certificate for service principal authentication to learn how to use client certificate for authentication. | If you'd like to use managed identity instead of a service principal for authentication, then review the use of `Connect-MgGraph` in the sample script and update it to use [managed identities](/en-us/powershell/microsoftgraph/authentication-commands#using-managed-identity). |
-| 4 | Provision accounts in on-premises Active Directory or Microsoft Entra ID. | Configure [API-driven inbound provisioning app](inbound-provisioning-api-configure-app). This generates a unique [/bulkUpload](/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API endpoint. To run the script using a service principal with certificate-based authentication, refer to the steps in the section Upload bulk request payload using client certificate authentication. Validate the attribute flow and customize the attribute mappings per your integration requirements. | If you plan to use bulk request with custom SCIM schema, then extend the provisioning app schema to include your custom SCIM schema elements. |
+| 3 | Use a certificate for authentication to Microsoft Entra ID. | [Create a service principal that can access](inbound-provisioning-api-grant-access.md) the inbound provisioning API. Refer to steps in the section Configure client certificate for service principal authentication to learn how to use client certificate for authentication. | If you'd like to use managed identity instead of a service principal for authentication, then review the use of `Connect-MgGraph` in the sample script and update it to use [managed identities](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-managed-identity). |
+| 4 | Provision accounts in on-premises Active Directory or Microsoft Entra ID. | Configure [API-driven inbound provisioning app](inbound-provisioning-api-configure-app.md). This generates a unique [/bulkUpload](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API endpoint. To run the script using a service principal with certificate-based authentication, refer to the steps in the section Upload bulk request payload using client certificate authentication. Validate the attribute flow and customize the attribute mappings per your integration requirements. | If you plan to use bulk request with custom SCIM schema, then extend the provisioning app schema to include your custom SCIM schema elements. |
 | 5 | Scan the provisioning logs and retry provisioning for failed records. | Refer to the steps in the section Get provisioning logs of the latest sync cycles to learn how to fetch and analyze provisioning log data. Identify failed user records and include them in the next upload cycle. | - |
-| 6 | Deploy your PowerShell based automation to production. | Once you have verified your API-driven provisioning flow and customized the PowerShell script to meet your requirements, you can deploy the automation as a [PowerShell Workflow runbook in Azure Automation](/en-us/azure/automation/learn/automation-tutorial-runbook-textual) or as a server process [scheduled to run on a Windows server](/en-us/troubleshoot/windows-server/system-management-components/schedule-server-process). | - |
+| 6 | Deploy your PowerShell based automation to production. | Once you have verified your API-driven provisioning flow and customized the PowerShell script to meet your requirements, you can deploy the automation as a [PowerShell Workflow runbook in Azure Automation](https://learn.microsoft.com/en-us/azure/automation/learn/automation-tutorial-runbook-textual) or as a server process [scheduled to run on a Windows server](https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/schedule-server-process). | - |
 
 ## Download the PowerShell script
 
@@ -119,7 +119,7 @@ The sample PowerShell script is provided "as-is" for implementation reference. I
 
 This section explains how to generate a bulk request payload with standard SCIM Core User and Enterprise User attributes from a CSV file. To illustrate the procedure, let's use the CSV file `Samples/csv-with-2-records.csv`.
 
-1. Open the CSV file `Samples/csv-with-2-records.csv` in Notepad++ or Excel to check the columns present in the file. [![Screenshot of columns in Excel.](media/inbound-provisioning-api-powershell/columns.png)](media/inbound-provisioning-api-powershell/columns.png#lightbox)
+1. Open the CSV file `Samples/csv-with-2-records.csv` in Notepad++ or Excel to check the columns present in the file. [![Screenshot of columns in Excel.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/columns.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/columns.png#lightbox)
 2. In Notepad++ or a source code editor like Visual Studio Code, open the PowerShell data file `Samples/AttributeMapping.psd1` that enables mapping of CSV file columns to SCIM standard schema attributes. The file that's shipped out-of-the-box already has pre-configured mapping of CSV file columns to corresponding SCIM schema attributes.
 
     ```powershell
@@ -175,17 +175,17 @@ This section explains how to generate a bulk request payload with standard SCIM 
     ```
 6. Let's say the `AttributeMapping` file has an invalid SCIM attribute called **userId**, then the `ValidateAttributeMapping` mode displays the following error.
 
-    [![Screenshot of a mapping error.](media/inbound-provisioning-api-powershell/mapping-error.png)](media/inbound-provisioning-api-powershell/mapping-error.png#lightbox)
+    [![Screenshot of a mapping error.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/mapping-error.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/mapping-error.png#lightbox)
 7. Once you verified that the `AttributeMapping` file is valid, run the following command to generate a bulk request in the file `BulkRequestPayload.json` that includes the two records present in the CSV file.
 
     ```powershell
     .\CSV2SCIM.ps1 -Path '..\Samples\csv-with-2-records.csv' -AttributeMapping $AttributeMapping > BulkRequestPayload.json
     ```
 8. You can open the contents of the file `BulkRequestPayload.json` to verify if the SCIM attributes are set as per mapping defined in the file `AttributeMapping.psd1`.
-9. You can post the file generated above as-is to the [/bulkUpload](/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API endpoint associated with your provisioning app using Graph Explorer or cURL. Reference:
+9. You can post the file generated above as-is to the [/bulkUpload](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API endpoint associated with your provisioning app using Graph Explorer or cURL. Reference:
 
-    - [Quick start with Graph Explorer](inbound-provisioning-api-graph-explorer)
-    - [Quick start with cURL](inbound-provisioning-api-curl-tutorial)
+    - [Quick start with Graph Explorer](inbound-provisioning-api-graph-explorer.md)
+    - [Quick start with cURL](inbound-provisioning-api-curl-tutorial.md)
 10. To directly upload the generated payload to the API endpoint using the same PowerShell script refer to the next section.
 
 ## Configure client certificate for service principal authentication
@@ -202,7 +202,7 @@ The instructions here show how to generate a self-signed certificate. Self-signe
     ```
  The generated certificate is stored **Current User\Personal\Certificates**. You can view it using the **Control Panel** &gt; **Manage user certificates** option.
 2. To associate this certificate with a valid service principal, log in to your Microsoft Entra admin center as Application Administrator.
-3. Open [the service principal you configured](inbound-provisioning-api-grant-access#configure-a-service-principal) under **App Registrations**.
+3. Open [the service principal you configured](inbound-provisioning-api-grant-access.md#configure-a-service-principal) under **App Registrations**.
 4. Copy the **Object ID** from the **Overview** blade. Use the value to replace the string `<AppObjectId>`. Copy the **Application (client) Id**. We will use it later and it is referenced as `<AppClientId>`.
 5. Run the following command to upload your certificate to the registered service principal. 
 
@@ -214,16 +214,16 @@ The instructions here show how to generate a self-signed certificate. Self-signe
        Key = $ClientCertificate.RawData
     }
     ```
- You should see the certificate under the **Certificates & secrets** blade of your registered app. [![Screenshot of client certificate.](media/inbound-provisioning-api-powershell/client-certificate.png)](media/inbound-provisioning-api-powershell/client-certificate.png#lightbox)
+ You should see the certificate under the **Certificates & secrets** blade of your registered app. [![Screenshot of client certificate.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/client-certificate.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/client-certificate.png#lightbox)
 6. Add the following two **Application** permission scopes to the service principal app: **Application.Read.All** and **Synchronization.Read.All**. These are required for the PowerShell script to look up the provisioning app by `ServicePrincipalId` and fetch the provisioning `JobId`.
 
 ## Upload bulk request payload using client certificate authentication
 
 This section explains how to send the generated bulk request payload to your inbound provisioning API endpoint using a trusted client certificate.
 
-1. Open the API-driven provisioning app that you [configured](inbound-provisioning-api-configure-app). Copy the `ServicePrincipalId` associated with your provisioning app from **Provisioning App** &gt; **Properties** &gt; **Object ID**.
+1. Open the API-driven provisioning app that you [configured](inbound-provisioning-api-configure-app.md). Copy the `ServicePrincipalId` associated with your provisioning app from **Provisioning App** &gt; **Properties** &gt; **Object ID**.
 
-    [![Screenshot of the Object ID.](media/inbound-provisioning-api-powershell/object-id.png)](media/inbound-provisioning-api-powershell/object-id.png#lightbox)
+    [![Screenshot of the Object ID.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/object-id.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/object-id.png#lightbox)
 2. Run the following command by providing the correct values for `ServicePrincipalId`, `ClientId` and `TenantId`.
 
     ```powershell
@@ -256,7 +256,7 @@ This section describes how to generate a bulk request with custom SCIM schema na
      .\CSV2SCIM.ps1 -Path '..\Samples\csv-with-2-records.csv' -AttributeMapping $AttributeMapping -ScimSchemaNamespace "urn:ietf:params:scim:schemas:extension:contoso:1.0:User"  > BulkRequestPayloadWithCustomNamespace.json
     ```
 
-    The CSV fields will show up under the custom SCIM schema namespace. [![Screenshot of user details under custom schema.](media/inbound-provisioning-api-powershell/user-details-under-custom-schema.png)](media/inbound-provisioning-api-powershell/user-details-under-custom-schema.png#lightbox)
+    The CSV fields will show up under the custom SCIM schema namespace. [![Screenshot of user details under custom schema.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/user-details-under-custom-schema.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/user-details-under-custom-schema.png#lightbox)
 
 ## Extending provisioning job schema
 
@@ -272,7 +272,7 @@ To illustrate the procedure, we'll use the CSV file `Samples/csv-with-2-records.
 
 1. Open the CSV file `Samples/csv-with-2-records.csv` in a Notepad, Excel, or TextPad to check the columns present in the file.
 
-    [![Screenshot of how to check CSV columns.](media/inbound-provisioning-api-powershell/check-columns.png)](media/inbound-provisioning-api-powershell/check-columns.png#lightbox)
+    [![Screenshot of how to check CSV columns.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/check-columns.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/check-columns.png#lightbox)
 2. Run the following command:
 
     ```powershell
@@ -291,7 +291,7 @@ After sending the bulk request, you can query the logs of the latest sync cycles
     .\CSV2SCIM.ps1 -ServicePrincipalId <servicePrincipalId> -TenantId "contoso.onmicrosoft.com" -GetPreviousCycleLogs -NumberOfCycles 1
     ```
 
-    [![Screenshot of sync statistics.](media/inbound-provisioning-api-powershell/stats.png)](media/inbound-provisioning-api-powershell/stats.png#lightbox)
+    [![Screenshot of sync statistics.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/stats.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/stats.png#lightbox)
 
     Note
 
@@ -313,7 +313,7 @@ After sending the bulk request, you can query the logs of the latest sync cycles
 
     - To see the details of a specific record we can loop into the collection or select a specific index of it, for example: `$logs[0]`
 
-        ![Screenshot of a selected index.](media/inbound-provisioning-api-powershell/index.png)
+        ![Screenshot of a selected index.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/index.png)
     - We can also use the `where-object` statement to search for a specific record using the sourceID or DisplayName. In the **ProvisioningLogs** property, we can find all the details of the operation done for that specific record.
 
         ```powershell
@@ -321,10 +321,10 @@ After sending the bulk request, you can query the logs of the latest sync cycles
         $user.ProvisioningLogs | fl
         ```
 
-        ![Screenshot of provisioning logs.](media/inbound-provisioning-api-powershell/logs.png)
+        ![Screenshot of provisioning logs.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/logs.png)
     - We can see the specific user affected properties on the **ModifiedProperties** attribute. `$user.ProvisioningLogs.ModifiedProperties`
 
-        ![Screenshot of properties.](media/inbound-provisioning-api-powershell/properties.png)
+        ![Screenshot of properties.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/properties.png)
 
 ## Appendix
 
@@ -368,7 +368,7 @@ This file is used to map columns in the CSV file to standard SCIM Core User and 
 
 In the next example, we mapped the following columns in the CSV file to their counterpart SCIM Core User and Enterprise User attributes.
 
-[![Screenshot of CSV columns for mapped attributes.](media/inbound-provisioning-api-powershell/csv-columns.png)](media/inbound-provisioning-api-powershell/csv-columns.png#lightbox)
+[![Screenshot of CSV columns for mapped attributes.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/csv-columns.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-powershell/csv-columns.png#lightbox)
 
 ```powershell
     @{

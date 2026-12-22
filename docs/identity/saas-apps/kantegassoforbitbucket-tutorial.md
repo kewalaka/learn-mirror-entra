@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Kantega SSO for Bitbucket single sign-on enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of Kantega SSO for Bitbucket into Microsoft Entra ID, you need to add Kantega SSO for Bitbucket from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Kantega SSO for Bitbucket** in the search box.
 4. Select **Kantega SSO for Bitbucket** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Kantega SSO for Bitbucket
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with Kantega SSO for Bitbucket, perfor
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Kantega SSO for Bitbucket** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, If you wish to configure the application in **IDP** initiated mode, perform the following steps:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<server-base-url>/plugins/servlet/no.kantega.saml/sp/<uniqueid>/login`
@@ -107,39 +107,39 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL, and Sign-On URL. These values are received during the configuration of Bitbucket plugin which is explained later in the article.
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 8. On the **Set up Kantega SSO for Bitbucket** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Kantega SSO for Bitbucket SSO
 
 1. In a different web browser window, sign in to your Bitbucket admin portal as an administrator.
 2. Select cog and select the **Find new add-ons**.
 
-    ![Screenshot shows BitBucket Administration with Find new add-ons selected.](media/kantegassoforbitbucket-tutorial/admin.png)
+    ![Screenshot shows BitBucket Administration with Find new add-ons selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbitbucket-tutorial/admin.png)
 3. Search **Kantega SSO for Bitbucket SAML & Kerberos** and select **Install** button to install the new SAML plugin.
 
-    ![Screenshot shows Kantega SSO for Bitbucket SAML &amp; Kerberos with the option to install.](media/kantegassoforbitbucket-tutorial/menu.png)
+    ![Screenshot shows Kantega SSO for Bitbucket SAML &amp; Kerberos with the option to install.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbitbucket-tutorial/menu.png)
 4. The plugin installation starts.
 
-    ![Screenshot shows Installing progress.](media/kantegassoforbitbucket-tutorial/installation.png)
+    ![Screenshot shows Installing progress.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbitbucket-tutorial/installation.png)
 5. Once the installation is complete. Select **Close**.
 
-    ![Screenshot shows the Close button.](media/kantegassoforbitbucket-tutorial/license.png)
+    ![Screenshot shows the Close button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbitbucket-tutorial/license.png)
 6. In the **Kantega SSO for Bitbucket SAML Kerberos** page, select **Manage**.
 7. Select **Configure** to configure the new plugin.
 
-    ![Screenshot shows User-installed add-ons with Configure selected.](media/kantegassoforbitbucket-tutorial/profile.png)
+    ![Screenshot shows User-installed add-ons with Configure selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbitbucket-tutorial/profile.png)
 8. In the **SAML** section, select **Microsoft Entra ID** from the **Add identity provider** dropdown.
 9. In the **Kantega Single Sign-on** page, select **Basic**.
 10. On the **App properties** section, perform following steps:
 
-    ![Screenshot shows the App properties section where you can provide the information in this step.](media/kantegassoforbitbucket-tutorial/properties.png)
+    ![Screenshot shows the App properties section where you can provide the information in this step.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbitbucket-tutorial/properties.png)
 
     a. Copy the **App ID URI** value and use it as **Identifier, Reply URL, and Sign-On URL** on the **Basic SAML Configuration** section in Azure portal.
 
@@ -148,17 +148,17 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 12. Select **Browse file** to upload the metadata file that you previously downloaded, then select **Next**.
 13. On the **Name and SSO location** section, perform following steps:
 
-    ![Screenshot shows the Name and S S O location where Microsoft Entra ID is the identity provider name.](media/kantegassoforbitbucket-tutorial/location.png)
+    ![Screenshot shows the Name and S S O location where Microsoft Entra ID is the identity provider name.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbitbucket-tutorial/location.png)
 
     a. Add Name of the Identity Provider in **Identity provider name** textbox (such as Microsoft Entra ID).
 
     b. Select **Next**.
 14. Verify the Signing certificate and select **Next**.
 
-    ![Screenshot shows Signature verification.](media/kantegassoforbitbucket-tutorial/certificate.png)
+    ![Screenshot shows Signature verification.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbitbucket-tutorial/certificate.png)
 15. On the **Bitbucket user accounts** section, perform following steps:
 
-    ![Screenshot shows BitBucket user accounts where you have the option to create users.](media/kantegassoforbitbucket-tutorial/accounts.png)
+    ![Screenshot shows BitBucket user accounts where you have the option to create users.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbitbucket-tutorial/accounts.png)
 
     a. Select **Create users in Bitbucket's internal Directory if needed** and enter the appropriate name of the group for users (can be multiple no. of groups separated by comma).
 
@@ -181,16 +181,16 @@ To enable Microsoft Entra users to sign in to Bitbucket, they must be provisione
 1. Sign in to your Bitbucket company site as an administrator.
 2. Select settings icon.
 
-    ![Screenshot shows the Settings icon.](media/kantegassoforbitbucket-tutorial/user.png)
+    ![Screenshot shows the Settings icon.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbitbucket-tutorial/user.png)
 3. Under **Administration** tab section, select **Users**.
 
-    ![Screenshot shows BitBucket Administration with Users selected.](media/kantegassoforbitbucket-tutorial/add-user.png)
+    ![Screenshot shows BitBucket Administration with Users selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbitbucket-tutorial/add-user.png)
 4. Select **Create user**.
 
-    ![Screenshot shows BitBucket Administration with Create user selected.](media/kantegassoforbitbucket-tutorial/create-user.png)
+    ![Screenshot shows BitBucket Administration with Create user selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbitbucket-tutorial/create-user.png)
 5. On the **Create User** dialog page, perform the following steps:
 
-    ![Screenshot shows the Create user dialog box where you can perform these steps.](media/kantegassoforbitbucket-tutorial/details.png)
+    ![Screenshot shows the Create user dialog box where you can perform these steps.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbitbucket-tutorial/details.png)
 
     a. In the **Username** textbox, type the email of user like Brittasimon@contoso.com.
 
@@ -217,4 +217,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, and you should be automatically signed in to the Kantega SSO for Bitbucket for which you set up the SSO.
 
-You can also use Microsoft My Apps to test the application in any mode. When you select the Kantega SSO for Bitbucket tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Kantega SSO for Bitbucket for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+You can also use Microsoft My Apps to test the application in any mode. When you select the Kantega SSO for Bitbucket tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Kantega SSO for Bitbucket for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

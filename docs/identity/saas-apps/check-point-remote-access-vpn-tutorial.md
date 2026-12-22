@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Check Point Remote Secure Access VPN single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Check Point Remote Secure Access VPN into Microsoft Entra ID, you need to add Check Point Remote Secure Access VPN from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Check Point Remote Secure Access VPN** in the search box.
 4. Select **Check Point Remote Secure Access VPN** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Check Point Remote Secure Access VPN
 
@@ -89,12 +89,12 @@ To configure and test Microsoft Entra SSO with Check Point Remote Secure Access 
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Check Point Remote Secure Access VPN** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     1. In the **Identifier (Entity ID)** text box, type a URL using the following pattern: `https://<GATEWAY_IP>/saml-vpn/spPortal/ACS/ID/<IDENTIFIER_UID>`
@@ -106,14 +106,14 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign on URL. Contact [Check Point Remote Secure Access VPN Client support team](mailto:support@checkpoint.com) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. On the **Set up Check Point Remote Secure Access VPN** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Check Point Remote Secure Access VPN SSO
 
@@ -167,7 +167,7 @@ This section is needed only if you don't want to use an on-premises Active Direc
 2. In SmartConsole, in the **Gateways & Servers** view, select **New &gt; More &gt; User/Identity &gt; Identity Provider**.
 3. Perform the following steps in **New Identity Provider** window.
 
-    ![screenshot for Identity Provider section.](media/check-point-remote-access-vpn-tutorial/new-identity-provider.png)
+    ![screenshot for Identity Provider section.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/check-point-remote-access-vpn-tutorial/new-identity-provider.png)
 
     a. In the **Gateway** field, select the Security Gateway, which needs to perform the SAML authentication.
 
@@ -194,19 +194,19 @@ This section is needed only if you don't want to use an on-premises Active Direc
 
     b. Add a new object or edit an existing realm.
 
-    ![screenshot for to Add a new object.](media/check-point-remote-access-vpn-tutorial/add-new-object.png)
+    ![screenshot for to Add a new object.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/check-point-remote-access-vpn-tutorial/add-new-object.png)
 3. Enter a name and a display name, and add/edit an authentication method: In case the Login Option is used on GWs who participate in MEP, in order to allow smooth user experience the Name should start with `SAMLVPN_` prefix.
 
-    ![screenshot about Login Option.](media/check-point-remote-access-vpn-tutorial/login-option.png)
+    ![screenshot about Login Option.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/check-point-remote-access-vpn-tutorial/login-option.png)
 4. Select the option **Identity Provider**, select the green `+` button and select the applicable Identity Provider object.
 
-    ![screenshot to select the applicable Identity Provider object.](media/check-point-remote-access-vpn-tutorial/green-button.png)
+    ![screenshot to select the applicable Identity Provider object.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/check-point-remote-access-vpn-tutorial/green-button.png)
 5. In the Multiple Logon Options window: From the left pane, select **User Directories** and then select **Manual configuration**. There are two options:
 
     1. If you don't want to use an on-premises Active Directory (LDAP), select only External User Profiles and select OK.
     2. If you do want to use an on-premises Active Directory (LDAP), select only LDAP users and in the LDAP Lookup Type select email. Then select OK.
 
-    ![Screenshot of manual configuration.](media/check-point-remote-access-vpn-tutorial/manual-configuration.png)
+    ![Screenshot of manual configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/check-point-remote-access-vpn-tutorial/manual-configuration.png)
 6. Configure the required settings in the management database:
 
     1. Close SmartConsole.
@@ -286,8 +286,8 @@ In this section, you create a user called Britta Simon in Check Point Remote Sec
 
 1. Open the VPN client and select **Connect to...**.
 
-    ![screenshot for Connect to.](media/check-point-remote-access-vpn-tutorial/connect.png)
+    ![screenshot for Connect to.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/check-point-remote-access-vpn-tutorial/connect.png)
 2. Select **Site** from the dropdown and select **Connect**.
 
-    ![screenshot for selecting site.](media/check-point-remote-access-vpn-tutorial/site.png)
+    ![screenshot for selecting site.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/check-point-remote-access-vpn-tutorial/site.png)
 3. In Microsoft Entra login pop up, sign in using Microsoft Entra credentials which you have created in the **Create a Microsoft Entra test user** section.

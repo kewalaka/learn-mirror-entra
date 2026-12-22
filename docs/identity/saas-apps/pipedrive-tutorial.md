@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Pipedrive single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Pipedrive into Microsoft Entra ID, you need to add Pipedrive from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Pipedrive** in the search box.
 4. Select **Pipedrive** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Pipedrive
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with Pipedrive, perform the following 
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Pipedrive** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, enter the values for the following fields:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<COMPANY-NAME>.pipedrive.com/sso/auth/samlp/metadata.xml`
@@ -107,7 +107,7 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign-on URL. Contact [Pipedrive Client support team](mailto:support@pipedrive.com) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. Pipedrive application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 8. In addition to above, Pipedrive application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -115,27 +115,27 @@ Follow these steps to enable Microsoft Entra SSO.
     | email | user.mail |
 9. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer and also copy the **App Federation Metadata Url** and save it on your computer.
 
-    ![The Certificate download link](media/pipedrive-tutorial/certificate-data.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/pipedrive-tutorial/certificate-data.png)
 10. On the **Set up Pipedrive** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Pipedrive SSO
 
 1. In a different browser window, sign into Pipedrive website as an administrator.
 2. Select **User Profile** and select **Settings**.
 
-    ![Screenshot that shows &quot;Settings&quot; selected from the &quot;User Profile&quot; menu.](media/pipedrive-tutorial/configure-1.png)
+    ![Screenshot that shows &quot;Settings&quot; selected from the &quot;User Profile&quot; menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/pipedrive-tutorial/configure-1.png)
 3. Scroll down to Defender for Cloud and select **Single sign-on**.
 
-    ![Screenshot that shows &quot;Single sign-on&quot; selected in the &quot;Defender for Cloud&quot;.](media/pipedrive-tutorial/configure-2.png)
+    ![Screenshot that shows &quot;Single sign-on&quot; selected in the &quot;Defender for Cloud&quot;.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/pipedrive-tutorial/configure-2.png)
 4. On the **SAML configuration for pipedrive** section, perform the following steps:
 
-    ![Screenshot that shows the &quot;S A M L configuration for Pipedrive&quot; section with all text boxes highlighted.](media/pipedrive-tutorial/configure-3.png)
+    ![Screenshot that shows the &quot;S A M L configuration for Pipedrive&quot; section with all text boxes highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/pipedrive-tutorial/configure-3.png)
 
     a. In the **Issuer** textbox, paste the **App Federation Metadata Url** value, which you copied previously.
 
@@ -150,13 +150,13 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 1. In a different browser window, sign into Pipedrive website as an administrator.
 2. Scroll down to company and select **manage users**.
 
-    ![Screenshot that shows &quot;Manage users&quot; selected from the &quot;Company&quot; menu.](media/pipedrive-tutorial/user-1.png)
+    ![Screenshot that shows &quot;Manage users&quot; selected from the &quot;Company&quot; menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/pipedrive-tutorial/user-1.png)
 3. Select **Add users**.
 
-    ![Screenshot that shows the &quot;Manage users&quot; page with the &quot;Add users&quot; button selected on the right side.](media/pipedrive-tutorial/user-2.png)
+    ![Screenshot that shows the &quot;Manage users&quot; page with the &quot;Add users&quot; button selected on the right side.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/pipedrive-tutorial/user-2.png)
 4. On the **Manage users** section, perform the following steps:
 
-    ![Pipedrive Configuration](media/pipedrive-tutorial/user-3.png)
+    ![Pipedrive Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/pipedrive-tutorial/user-3.png)
 
     a. In the **Email** textbox, enter the email address of the user like `B.Simon@contoso.com`.
 

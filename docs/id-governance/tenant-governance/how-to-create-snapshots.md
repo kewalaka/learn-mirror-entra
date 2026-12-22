@@ -39,17 +39,17 @@ Use a snapshot as the starting point for a configuration baseline template, depl
 
 ## Prerequisites
 
-- Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference#global-administrator).
-- The tenant has licenses for **Tenant Governance Basic** or **Tenant Governance Premium**. For current licensing requirements, see [Microsoft Entra Tenant Governance licensing](licensing).
+- Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference.md#global-administrator).
+- The tenant has licenses for **Tenant Governance Basic** or **Tenant Governance Premium**. For current licensing requirements, see [Microsoft Entra Tenant Governance licensing](licensing.md).
 - Tenant Governance Basic includes a quota for the number of resources that you can snapshot. A tenant gets additional quota for snapshotted resources for each Tenant Governance Premium license it has. If your tenant exceeds its monthly quota, you can't create new snapshots.
 - You have read permissions for every resource type included in the snapshot.
-- The Tenant Configuration Management service has service authorization for every workload and resource type included in the snapshot. To assign or remove permissions for the service, see [Configure configuration management service permissions](how-to-set-up-permissions-tenant-monitoring).
+- The Tenant Configuration Management service has service authorization for every workload and resource type included in the snapshot. To assign or remove permissions for the service, see [Configure configuration management service permissions](how-to-set-up-permissions-tenant-monitoring.md).
 
 ## Create a snapshot
 
 To create a configuration snapshot, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference.md#global-administrator).
 2. Browse to **Tenant Governance** &gt; **Snapshots**.
 3. Select **New snapshot**.
 4. On the service and resource selection step, select the resource types to include in the snapshot.
@@ -71,7 +71,7 @@ Snapshot creation is asynchronous. A snapshot progresses from **Not started** to
 
 The snapshot list shows creation and expiration times alongside each snapshot's status.
 
-[![Screenshot of snapshots with the New snapshot command, status, creation time, and expiration time.](../media/tenant-governance-configuration-management/snapshots.png)](../media/tenant-governance-configuration-management/snapshots.png#lightbox)
+[![Screenshot of snapshots with the New snapshot command, status, creation time, and expiration time.](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/snapshots.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/snapshots.png#lightbox)
 
 ## View snapshot details
 
@@ -92,7 +92,7 @@ To turn captured settings into a reusable standard, follow these steps:
 1. Open a completed snapshot and review its status and errors. If it's partially successful, identify any missing resources before using it as a baseline.
 2. On **Configuration baseline**, download the generated JSON.
 3. Review the resource settings and update them to reflect your approved configuration.
-4. [Create a configuration baseline template](how-to-use-configuration-baseline-templates#create-a-template) by uploading the reviewed JSON or importing the snapshot.
+4. [Create a configuration baseline template](how-to-use-configuration-baseline-templates.md#create-a-template) by uploading the reviewed JSON or importing the snapshot.
 
 Store approved baseline versions separately from the snapshot so that snapshot expiration doesn't remove your source configuration.
 
@@ -102,14 +102,14 @@ To create a configuration monitor from a completed snapshot, follow these steps:
 
 1. Open a completed snapshot.
 2. Select **Create as monitor**.
-3. The monitor creation wizard opens with the snapshot baseline imported. Snapshot-only fields, such as `@odata` metadata and object ID, are removed from the baseline. Continue with the remaining steps in the monitor creation experience, such as setting a name for the monitor and reviewing permissions, as described in [Create a configuration monitor](how-to-create-monitor).
+3. The monitor creation wizard opens with the snapshot baseline imported. Snapshot-only fields, such as `@odata` metadata and object ID, are removed from the baseline. Continue with the remaining steps in the monitor creation experience, such as setting a name for the monitor and reviewing permissions, as described in [Create a configuration monitor](how-to-create-monitor.md).
 
 ## Create a deployment from a snapshot baseline (Preview)
 
 To apply captured configuration to a target tenant, follow these steps:
 
 1. Open a completed snapshot and review or download its baseline JSON.
-2. Start a [configuration deployment](how-to-create-configuration-deployment).
+2. Start a [configuration deployment](how-to-create-configuration-deployment.md).
 3. Select the home tenant or another tenant connected through a governance relationship.
 4. Import the snapshot, upload the reviewed JSON, or use a template created from it.
 5. Review tenant-specific resource references, proposed settings, and permission readiness before creating the deployment.

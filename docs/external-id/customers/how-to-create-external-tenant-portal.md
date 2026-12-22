@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Create an External Tenant - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 Microsoft Entra External ID offers a customer identity access management (CIAM) solution that lets you create secure, customized sign-in experiences for your apps and services. With these built-in CIAM features, Microsoft Entra External ID can serve as the identity provider and access management service for your customer scenarios. You'll need to create an external tenant in the Microsoft Entra admin center to get started. Once the external tenant is created, you can access it in both the Microsoft Entra admin center and the Azure portal.
 
@@ -47,31 +47,31 @@ In this article, you learn how to:
 ## Prerequisites
 
 - An Azure subscription. If you don't have one, create a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
-- An Azure account that's been assigned at least the [Tenant Creator](/en-us/entra/identity/role-based-access-control/permissions-reference#tenant-creator) role scoped to the subscription or to a resource group within the subscription.
+- An Azure account that's been assigned at least the [Tenant Creator](../../identity/role-based-access-control/permissions-reference.md#tenant-creator) role scoped to the subscription or to a resource group within the subscription.
 
 ## Create a new external tenant
 
-1. Sign in to your organization's [Microsoft Entra admin center](https://entra.microsoft.com/) as at least a [Tenant Creator](/en-us/entra/identity/role-based-access-control/permissions-reference#tenant-creator).
+1. Sign in to your organization's [Microsoft Entra admin center](https://entra.microsoft.com/) as at least a [Tenant Creator](../../identity/role-based-access-control/permissions-reference.md#tenant-creator).
 2. Browse to **Entra ID** &gt; **Overview** &gt; **Manage tenants**.
 3. Select **Create**.
 
-    ![Screenshot of the create tenant option.](media/how-to-create-external-tenant-portal/create-tenant.png)
+    ![Screenshot of the create tenant option.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-create-external-tenant-portal/create-tenant.png)
 4. Select **External**, and then **Continue**.
 
-    ![Screenshot of the select tenant type screen.](media/how-to-create-external-tenant-portal/select-tenant-type.png)
+    ![Screenshot of the select tenant type screen.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-create-external-tenant-portal/select-tenant-type.png)
 5. If you're creating an external tenant for the first time, you have the option to create a trial tenant that doesn't require an Azure subscription. Otherwise, use the Azure Subscription option to continue to the next step.
 6. If you choose the 30-day free trial, an Azure subscription isn't required.
 7. If you choose **Use Azure Subscription** option, then the admin center displays the tenant creation page. On the **Basics** tab, in the **Create a tenant for customers** page, enter the following information:
 
-    ![Screenshot of the Basics tab.](media/how-to-create-external-tenant-portal/add-basics-to-external-tenant.png)
+    ![Screenshot of the Basics tab.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-create-external-tenant-portal/add-basics-to-external-tenant.png)
 
     - Type your desired **Tenant Name** (for example *Contoso Customers*).
     - Type your desired **Domain Name** (for example *Contosocustomers*).
 8. Select your desired **Country/Region**. This selection can't be changed later.
 
-    If you select a country/region that supports the Go-Local add-on, such as Australia or Japan, a **Go-Local data residency** option appears. You can elect to have your Microsoft Entra ID Core Store data and Microsoft Entra ID components and service data stored in the selected location. For more information, see [Go-Local add-on](../../fundamentals/data-residency#go-local-add-on).
+    If you select a country/region that supports the Go-Local add-on, such as Australia or Japan, a **Go-Local data residency** option appears. You can elect to have your Microsoft Entra ID Core Store data and Microsoft Entra ID components and service data stored in the selected location. For more information, see [Go-Local add-on](../../fundamentals/data-residency.md#go-local-add-on).
 
-    ![Screenshot of the Basics tab and the Go-Local data residency option.](media/how-to-create-external-tenant-portal/go-local-add-on-option.png)
+    ![Screenshot of the Basics tab and the Go-Local data residency option.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-create-external-tenant-portal/go-local-add-on-option.png)
 9. Select **Next: Add a subscription**.
 10. On the **Add a subscription** tab, enter the following information:
 
@@ -79,10 +79,10 @@ In this article, you learn how to:
     - Next to **Resource group**, select a resource group from the menu. If there are no available resource groups, select **Create new**, type a **Name**, and then select **OK**.
     - If **Resource group location** appears, select the geographic location of the resource group from the menu.
 
-    ![Screenshot that shows the subscription settings.](media/how-to-create-external-tenant-portal/add-subscription.png)
+    ![Screenshot that shows the subscription settings.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-create-external-tenant-portal/add-subscription.png)
 11. Select **Next: Review + Create**. If the information that you entered is correct, select **Create**. The tenant creation process can take up to 30 minutes. You can monitor the progress of the tenant creation process in the **Notifications** pane. Once the external tenant is created, you can access it in both the Microsoft Entra admin center and the Azure portal.
 
-    ![Screenshot that shows the link to the new external tenant.](media/how-to-create-external-tenant-portal/tenant-successfully-created.png)
+    ![Screenshot that shows the link to the new external tenant.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-create-external-tenant-portal/tenant-successfully-created.png)
 
 Note
 
@@ -92,12 +92,12 @@ You can also use the [Microsoft Entra External ID extension for Visual Studio Co
 
 If you're not sure which directory contains your external tenant, you can find the tenant name and ID both in the Microsoft Entra admin center and in the Azure portal.
 
-1. If you have access to multiple tenants, select the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant from the **Directories + subscriptions** menu.
+1. If you have access to multiple tenants, select the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant from the **Directories + subscriptions** menu.
 
-    ![Screenshot of the Directories + subscriptions icon.](media/how-to-create-external-tenant-portal/directories-subscription.png)
+    ![Screenshot of the Directories + subscriptions icon.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-create-external-tenant-portal/directories-subscription.png)
 2. On the **Portal settings | Directories + subscriptions** page, find your external tenant in the **Directory name** list, and then select **Switch**. This step brings you to the tenant's home page.
 3. Select **Tenant overview** under **Quick navigation**. You can find the tenant **Name**, **Tenant ID** and **Primary domain** under the **Overview** tab.
 
-    ![Screenshot of the tenant details.](media/how-to-create-external-tenant-portal/tenant-overview.png)
+    ![Screenshot of the tenant details.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-create-external-tenant-portal/tenant-overview.png)
 
 You can find the same details if you go to **Microsoft Entra ID** in the Azure portal. On the **Microsoft Entra ID** page, you can find the tenant **Name**, **Tenant ID** and **Primary domain** under **Overview** &gt; **Basic information**.

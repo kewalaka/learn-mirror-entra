@@ -45,7 +45,7 @@ When migrating synchronization platforms, validate steps in this article against
 
 When you switch from Okta provisioning to Microsoft Entra ID, there are two choices. Use a Microsoft Entra Connect server or Microsoft Entra cloud provisioning.
 
-Learn more: [Comparison between Microsoft Entra Connect and cloud sync](../hybrid/cloud-sync/connect-to-cloud-sync-decision-guide#comparison-between-microsoft-entra-connect-and-cloud-sync).
+Learn more: [Comparison between Microsoft Entra Connect and cloud sync](../hybrid/cloud-sync/connect-to-cloud-sync-decision-guide.md#comparison-between-microsoft-entra-connect-and-cloud-sync).
 
 Microsoft Entra cloud provisioning is the most familiar migration path for Okta customers who use Universal Sync or User Sync. The cloud provisioning agents are lightweight. You can install them on, or near, domain controllers like the Okta directory sync agents. Don't install them on the same server.
 
@@ -60,7 +60,7 @@ To use Microsoft Entra Connect, you need to sign in with a Hybrid Identity Admin
 
 Note
 
-Take all prerequisites into consideration when you install Microsoft Entra Connect or Microsoft Entra cloud provisioning. Before you continue with installation, see [Prerequisites for Microsoft Entra Connect](../hybrid/connect/how-to-connect-install-prerequisites).
+Take all prerequisites into consideration when you install Microsoft Entra Connect or Microsoft Entra cloud provisioning. Before you continue with installation, see [Prerequisites for Microsoft Entra Connect](../hybrid/connect/how-to-connect-install-prerequisites.md).
 
 ## Confirm ImmutableID attribute synchronized by Okta
 
@@ -77,7 +77,7 @@ Connect-MgGraph
 If you have the module, a warning might appear to update to the latest version.
 
 1. Import the installed module.
-2. In the authentication window, sign in as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+2. In the authentication window, sign in as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 3. Connect to the tenant.
 4. Verify ImmutableID value settings. The following example is the default of converting the objectGUID into the ImmutableID.
 5. Manually confirm the conversion from objectGUID to Base64 on-premises. To test an individual value, use these commands:
@@ -122,7 +122,7 @@ The following command gets on-premises Microsoft Entra users and exports a list 
 
 After you prepare your list of source and destination targets, install a Microsoft Entra Connect server. If you use Microsoft Entra Connect cloud provisioning, skip this section.
 
-1. Download and install Microsoft Entra Connect on a server. See, [Custom installation of Microsoft Entra Connect](../hybrid/connect/how-to-connect-install-custom).
+1. Download and install Microsoft Entra Connect on a server. See, [Custom installation of Microsoft Entra Connect](../hybrid/connect/how-to-connect-install-custom.md).
 2. In the left panel, select **Identifying users**.
 3. On the **Uniquely identifying your users** page, under **Select how users should be identified with Microsoft Entra ID**, select **Choose a specific attribute**.
 4. If you didn't modify the Okta default, select **mS-DS-ConsistencyGUID**.
@@ -170,7 +170,7 @@ Before you continue, ensure user attributes are syncing and appear on the **Pend
 
 ## Install Microsoft Entra Connect cloud sync agents
 
-After you prepare your list of source and destination targets, install and configure Microsoft Entra Connect cloud sync agents. See, [Tutorial: Integrate a single forest with a single Microsoft Entra tenant](../hybrid/cloud-sync/tutorial-single-forest).
+After you prepare your list of source and destination targets, install and configure Microsoft Entra Connect cloud sync agents. See, [Tutorial: Integrate a single forest with a single Microsoft Entra tenant](../hybrid/cloud-sync/tutorial-single-forest.md).
 
 Note
 
@@ -186,12 +186,12 @@ After you verify the Microsoft Entra Connect installation, disable Okta provisio
 4. Select the **Provisioning** tab.
 5. Select the **Integration** section.
 
-    ![Screenshot of the Integration section in the Okta portal.](media/migrate-okta-sync-provisioning/integration-section.png)
+    ![Screenshot of the Integration section in the Okta portal.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-okta-sync-provisioning/integration-section.png)
 6. Select **Edit**.
 7. Clear the **Enable API integration** option.
 8. Select **Save**.
 
-    ![Screenshot of the Integration section in the Okta portal. A message states provisioning is not enabled.](media/migrate-okta-sync-provisioning/edit-api-integration.png)
+    ![Screenshot of the Integration section in the Okta portal. A message states provisioning is not enabled.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-okta-sync-provisioning/edit-api-integration.png)
 
     Note
 
@@ -222,7 +222,7 @@ If you use Microsoft Entra Connect cloud sync agents, skip this section.
 
 After you disable Okta provisioning, the Microsoft Entra Connect cloud sync agent can synchronize objects.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Connect Sync**.
 3. Select **Configuration** profile.
 4. Select **Enable**.

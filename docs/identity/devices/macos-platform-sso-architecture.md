@@ -53,7 +53,7 @@ With Microsoft Entra ID:
 - **Microsoft Entra ID** verifies the registered credential, validates the user and device proofs, and issues the Platform SSO Primary Refresh Token (PRT).
 - **Applications and browsers** request access to resources and receive only the tokens or sessions intended for them.
 
-[![Diagram that shows Platform SSO roles and responsibilities.](media/macos-platform-sso-architecture/platform-sso-public-01-architecture.png)](media/macos-platform-sso-architecture/platform-sso-public-01-architecture.png#lightbox)
+[![Diagram that shows Platform SSO roles and responsibilities.](https://learn.microsoft.com/en-us/entra/identity/devices/media/macos-platform-sso-architecture/platform-sso-public-01-architecture.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/macos-platform-sso-architecture/platform-sso-public-01-architecture.png#lightbox)
 
 *Figure 1. Device management deploys PSSO, Microsoft registers the device and user, macOS orchestrates authentication, and applications benefit from SSO.*
 
@@ -103,7 +103,7 @@ The supported methods are:
 - UserSecureEnclaveKey
 - Smart Card
 
-[![Diagram that shows the Platform SSO device and user registration sequence.](media/macos-platform-sso-architecture/platform-sso-public-02-registration.png)](media/macos-platform-sso-architecture/platform-sso-public-02-registration.png#lightbox)
+[![Diagram that shows the Platform SSO device and user registration sequence.](https://learn.microsoft.com/en-us/entra/identity/devices/media/macos-platform-sso-architecture/platform-sso-public-02-registration.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/macos-platform-sso-architecture/platform-sso-public-02-registration.png#lightbox)
 
 *Figure 2. Device registration establishes device trust; user registration associates a user and authentication method with the Mac.*
 
@@ -146,7 +146,7 @@ With the Smart Card method, the user proves their identity by using a certificat
 3. The PRT request includes the signed assertion, the associated certificate information, and device proof that binds the request to the registered Mac.
 4. Microsoft Entra certificate-based authentication validates the certificate, user mapping, signed assertion, and device proof before Microsoft Entra ID issues the Platform SSO PRT.
 
-[![Diagram that shows a comparison of Platform SSO authentication methods.](media/macos-platform-sso-architecture/platform-sso-public-04-authentication-methods.png)](media/macos-platform-sso-architecture/platform-sso-public-04-authentication-methods.png#lightbox)
+[![Diagram that shows a comparison of Platform SSO authentication methods.](https://learn.microsoft.com/en-us/entra/identity/devices/media/macos-platform-sso-architecture/platform-sso-public-04-authentication-methods.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/macos-platform-sso-architecture/platform-sso-public-04-authentication-methods.png#lightbox)
 
 *Figure 3. Password, UserSecureEnclaveKey, and Smart Card are alternative methods for producing user authentication proof.*
 
@@ -182,7 +182,7 @@ The Microsoft Entra SSO credential used by PSSO is a hardware-bound PRT. The use
 
 The user's password, private key used by UserSecureEnclaveKey, or smart-card private key isn't converted into a PRT. Those credentials prove the user's identity. Microsoft Entra ID issues the PRT after validating that proof and the registered device context.
 
-[![Diagram that shows how macOS obtains and protects the Platform SSO PRT.](media/macos-platform-sso-architecture/platform-sso-public-03-authentication.png)](media/macos-platform-sso-architecture/platform-sso-public-03-authentication.png#lightbox)
+[![Diagram that shows how macOS obtains and protects the Platform SSO PRT.](https://learn.microsoft.com/en-us/entra/identity/devices/media/macos-platform-sso-architecture/platform-sso-public-03-authentication.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/macos-platform-sso-architecture/platform-sso-public-03-authentication.png#lightbox)
 
 *Figure 4. macOS sends the device-bound authentication request, protects the returned Platform SSO PRT, and shares it with the Microsoft SSO extension.*
 
@@ -214,7 +214,7 @@ A supported app or browser starts a normal Microsoft Entra authentication operat
 
 The resulting resource token remains scoped to the requesting client and resource. PSSO provides the reusable device and user authentication foundation; it doesn't give one application access to another application's tokens.
 
-[![Diagram that shows the Platform SSO application and browser sign-in sequence.](media/macos-platform-sso-architecture/platform-sso-public-05-app-sso.png)](media/macos-platform-sso-architecture/platform-sso-public-05-app-sso.png#lightbox)
+[![Diagram that shows the Platform SSO application and browser sign-in sequence.](https://learn.microsoft.com/en-us/entra/identity/devices/media/macos-platform-sso-architecture/platform-sso-public-05-app-sso.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/macos-platform-sso-architecture/platform-sso-public-05-app-sso.png#lightbox)
 
 *Figure 5. The extension uses the Platform SSO PRT to complete SSO while each application receives only its own authorization.*
 
@@ -230,7 +230,7 @@ With supported Microsoft Entra scenarios, the Secure Enclave Platform Credential
 4. The Secure Enclave key signs the WebAuthn assertion.
 5. Microsoft Entra ID verifies the assertion using the registered public key.
 
-[![Diagram that shows Platform Credential passkey authentication.](media/macos-platform-sso-architecture/platform-sso-public-06-passkey.png)](media/macos-platform-sso-architecture/platform-sso-public-06-passkey.png#lightbox)
+[![Diagram that shows Platform Credential passkey authentication.](https://learn.microsoft.com/en-us/entra/identity/devices/media/macos-platform-sso-architecture/platform-sso-public-06-passkey.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/macos-platform-sso-architecture/platform-sso-public-06-passkey.png#lightbox)
 
 *Figure 6. A passkey operation uses the registered hardware-bound credential for WebAuthn without exporting its private key.*
 

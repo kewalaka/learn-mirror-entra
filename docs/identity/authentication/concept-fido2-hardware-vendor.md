@@ -40,7 +40,7 @@ In the Microsoft Entra ID authentication methods policy, an Authentication Polic
 
 Note
 
-Microsoft Entra ID supports device-bound and synced passkeys (FIDO2). For more information about how to enable passkeys (FIDO2), see [Enable passkeys (FIDO2) for your organization](how-to-authentication-passkeys-fido2).
+Microsoft Entra ID supports device-bound and synced passkeys (FIDO2). For more information about how to enable passkeys (FIDO2), see [Enable passkeys (FIDO2) for your organization](how-to-authentication-passkeys-fido2.md).
 
 ## Attestation requirements
 

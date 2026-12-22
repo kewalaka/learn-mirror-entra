@@ -37,15 +37,15 @@ This article shows you how to install the Microsoft Entra provisioning agent by 
 
 Note
 
-This article deals with installing the provisioning agent by using the command-line interface (CLI). For information on how to install the Microsoft Entra provisioning agent by using the wizard, see [Install the Microsoft Entra provisioning agent](how-to-install).
+This article deals with installing the provisioning agent by using the command-line interface (CLI). For information on how to install the Microsoft Entra provisioning agent by using the wizard, see [Install the Microsoft Entra provisioning agent](how-to-install.md).
 
 ## Prerequisite
 
-The Windows server must have TLS 1.2 enabled before you install the Microsoft Entra provisioning agent by using PowerShell cmdlets. To enable TLS 1.2, follow the steps in [Prerequisites for Microsoft Entra Cloud Sync](how-to-prerequisites#tls-requirements).
+The Windows server must have TLS 1.2 enabled before you install the Microsoft Entra provisioning agent by using PowerShell cmdlets. To enable TLS 1.2, follow the steps in [Prerequisites for Microsoft Entra Cloud Sync](how-to-prerequisites.md#tls-requirements).
 
 Important
 
-The following installation instructions assume that all the [prerequisites](how-to-prerequisites) were met.
+The following installation instructions assume that all the [prerequisites](how-to-prerequisites.md) were met.
 
 ## Install the Microsoft Entra provisioning agent by using PowerShell cmdlets
 
@@ -53,10 +53,10 @@ Note
 
 By default, the Microsoft Entra provisioning agent is installed in the default Azure environment.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 
-    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
+    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
 
 1. Select **Manage**.
 2. Select **Download provisioning agent**
@@ -123,4 +123,4 @@ By default, the Microsoft Entra provisioning agent is installed in the default A
 
 ## Provisioning agent gMSA PowerShell cmdlets
 
-After you install the agent, you can apply more granular permissions to the gMSA. For information and step-by-step instructions on how to configure the permissions, see [Microsoft Entra Connect cloud provisioning agent gMSA PowerShell cmdlets](how-to-gmsa-cmdlets).
+After you install the agent, you can apply more granular permissions to the gMSA. For information and step-by-step instructions on how to configure the permissions, see [Microsoft Entra Connect cloud provisioning agent gMSA PowerShell cmdlets](how-to-gmsa-cmdlets.md).

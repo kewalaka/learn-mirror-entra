@@ -44,7 +44,7 @@ The Global Secure Access client runs in the background and routes relevant netwo
 
 The **Services** section shows the active services running in the traffic forwarding profiles.
 
-![Screenshot of the Services section in the Global Secure Access mobile client.](media/troubleshoot-global-secure-access-mobile-client-advanced-diagnostics/services-section.png)
+![Screenshot of the Services section in the Global Secure Access mobile client.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-mobile-client-advanced-diagnostics/services-section.png)
 
 ## Troubleshooting section
 
@@ -64,7 +64,7 @@ This troubleshooting function allows users to collect logs from the client and s
 
 The user can copy and share the Incident ID with Microsoft Support for their reference.
 
-![Screenshot of a sample pop-up Incident ID message.](media/troubleshoot-global-secure-access-mobile-client-advanced-diagnostics/incident-id.png)
+![Screenshot of a sample pop-up Incident ID message.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-mobile-client-advanced-diagnostics/incident-id.png)
 
 ### Advanced diagnostics
 
@@ -82,7 +82,7 @@ The **Health Check** runs a series of device and policy tests to verify that the
 
 To update the health check status, select **Refresh Health Check**.
 
-![Screenshot of the Health Check view showing that the completed device and policy tests passed.](media/troubleshoot-global-secure-access-mobile-client-advanced-diagnostics/refresh-health-check.png)
+![Screenshot of the Health Check view showing that the completed device and policy tests passed.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-mobile-client-advanced-diagnostics/refresh-health-check.png)
 
 #### Network and hostname traffic
 
@@ -98,4 +98,4 @@ To review the captured traffic, go to the **NETWORK** and **HOSTNAME** tabs.
 
 To download the captured traffic to share with Microsoft Support, select **DOWNLOAD**.
 
-![Screenshot of Network and hostname traffic view showing a list of sample network traffic.](media/troubleshoot-global-secure-access-mobile-client-advanced-diagnostics/network-host-name.png)
+![Screenshot of Network and hostname traffic view showing a list of sample network traffic.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-mobile-client-advanced-diagnostics/network-host-name.png)

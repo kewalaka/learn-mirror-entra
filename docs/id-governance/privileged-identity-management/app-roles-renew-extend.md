@@ -53,7 +53,7 @@ Use the following entry point for the procedures in this article:
 
 The assignee can request to extend role assignments that are about to expire and request to renew role assignments that are already expired. Only users with permissions to manage these assignments can complete an extension or renewal on behalf of an assignee.
 
-To initiate an extension or renewal on behalf of an assignee, you need one of the administrative roles listed in [Permissions for app role assignments](app-roles-assign#permissions), or you must own the target service principal.
+To initiate an extension or renewal on behalf of an assignee, you need one of the administrative roles listed in [Permissions for app role assignments](app-roles-assign.md#permissions), or you must own the target service principal.
 
 ## When are notifications sent?
 
@@ -65,7 +65,7 @@ App-role notification recipients, schedules, and message contents haven't been v
 
 Extend an assignment before it expires. The following steps outline the process for requesting, resolving, or administering an extension of a role assignment.
 
-Extending an eligible assignment changes its assignment period; it doesn't replace [activating the role](app-roles-activate). For background on eligible and active app role assignments, see [PIM for app roles (preview)](concept-pim-for-app-roles).
+Extending an eligible assignment changes its assignment period; it doesn't replace [activating the role](app-roles-activate.md). For background on eligible and active app role assignments, see [PIM for app roles (preview)](concept-pim-for-app-roles.md).
 
 ### Self-extend expiring assignments
 
@@ -94,7 +94,7 @@ When approving an extension request, an approver can change the assignment's sta
 4. Review the original assignment and the reason for the request. When approving, adjust the start and end dates and times and assignment type as needed.
 5. Complete any required decision fields, and submit the approval or denial.
 
-For the related approval workflow, see [Approve or deny app role requests in PIM (preview)](app-roles-approval-workflow).
+For the related approval workflow, see [Approve or deny app role requests in PIM (preview)](app-roles-approval-workflow.md).
 
 ### Admin initiated extension
 

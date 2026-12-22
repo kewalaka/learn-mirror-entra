@@ -35,13 +35,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ::: zone pivot="azure-portal"
 
-This article describes how to create a REST API with a [token issuance start event](custom-claims-provider-overview#token-issuance-start-event-listener) using Azure Functions in the Azure portal. You create an Azure Function app and an HTTP trigger function which can return extra claims for your token.
+This article describes how to create a REST API with a [token issuance start event](custom-claims-provider-overview.md#token-issuance-start-event-listener) using Azure Functions in the Azure portal. You create an Azure Function app and an HTTP trigger function which can return extra claims for your token.
 
 This video outlines the procedure of mapping claims from external systems into security tokens using Microsoft Entra custom claims provider.
 
 ## Prerequisites
 
-- A basic understanding of the concepts covered in [Custom authentication extensions overview](custom-extension-overview).
+- A basic understanding of the concepts covered in [Custom authentication extensions overview](custom-extension-overview.md).
 - An Azure subscription with the ability to create Azure Functions. If you don't have an existing Azure account, sign up for a [free trial](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) or use your [Visual Studio Subscription](https://visualstudio.microsoft.com/subscriptions/) benefits when you [create an account](https://account.windowsazure.com/Home/Index).
 - A Microsoft Entra ID tenant. You can use either a customer or workforce tenant for this how-to guide.
 
@@ -49,15 +49,15 @@ This video outlines the procedure of mapping claims from external systems into s
 
 ::: zone pivot="nuget-library"
 
-This article describes how to create a REST API for a [token issuance start event](custom-claims-provider-overview#token-issuance-start-event-listener) using the [Microsoft.Azure.WebJobs.Extensions.AuthenticationEvents](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/entra/Microsoft.Azure.WebJobs.Extensions.AuthenticationEvents) NuGet library and set it up for authentication. You'll create an HTTP trigger function in Visual Studio or Visual Studio Code, configure it for authentication, and deploy it to the Azure portal, where it can be accessed through Azure Functions.
+This article describes how to create a REST API for a [token issuance start event](custom-claims-provider-overview.md#token-issuance-start-event-listener) using the [Microsoft.Azure.WebJobs.Extensions.AuthenticationEvents](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/entra/Microsoft.Azure.WebJobs.Extensions.AuthenticationEvents) NuGet library and set it up for authentication. You'll create an HTTP trigger function in Visual Studio or Visual Studio Code, configure it for authentication, and deploy it to the Azure portal, where it can be accessed through Azure Functions.
 
 ## Prerequisites
 
-- A basic understanding of the concepts covered in [Custom authentication extensions overview](custom-extension-overview).
+- A basic understanding of the concepts covered in [Custom authentication extensions overview](custom-extension-overview.md).
 - An Azure subscription with the ability to create Azure Functions. If you don't have an existing Azure account, sign up for a [free trial](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) or use your [Visual Studio Subscription](https://visualstudio.microsoft.com/subscriptions/) benefits when you [create an account](https://account.windowsazure.com/Home/Index).
 - A Microsoft Entra ID tenant. You can use either a customer or workforce tenant for this how-to guide.
 - One of the following IDEs and configurations:
-    - Visual Studio with [Azure Development workload for Visual Studio](/en-us/dotnet/azure/configure-visual-studio) configured.
+    - Visual Studio with [Azure Development workload for Visual Studio](https://learn.microsoft.com/en-us/dotnet/azure/configure-visual-studio) configured.
     - Visual Studio Code, with the [Azure Functions](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-azurefunctions) extension enabled.
 
 Note
@@ -72,7 +72,7 @@ The [Microsoft.Azure.WebJobs.Extensions.AuthenticationEvents](https://github.com
 
 In the Azure portal, create an Azure Function app and its associated resource, before continuing to create the HTTP trigger function.
 
-1. Sign in to the [Azure portal](https://portal.azure.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference#application-developer) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference#authentication-administrator).
+1. Sign in to the [Azure portal](https://portal.azure.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-developer) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-administrator).
 2. From the Azure portal menu or the **Home** page, select **Create a resource**.
 3. Search for and select **Function App** and select **Create**.
 4. On the **Create Function App** page, select **Consumption**, then **Select**.
@@ -81,7 +81,7 @@ In the Azure portal, create an Azure Function app and its associated resource, b
     | Setting | Suggested value | Description |
     | --- | --- | --- |
     | **Subscription** | Your subscription | The subscription under which the new function app will be created. |
-    | **[Resource Group](/en-us/azure/azure-resource-manager/management/overview)** | *myResourceGroup* | Select and existing resource group, or name for the new one in which you'll create your function app. |
+    | **[Resource Group](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview)** | *myResourceGroup* | Select and existing resource group, or name for the new one in which you'll create your function app. |
     | **Function App name** | Globally unique name | A name that identifies the new function app. Valid characters are `a-z` (case insensitive), `0-9`, and `-`. |
     | **Deploy code or container image** | Code | Option to publish code files or a Docker container. For this tutorial, select **Code**. |
     | **Runtime stack** | .NET | Your preferred programming language. For this tutorial, select **.NET**. |
@@ -89,7 +89,7 @@ In the Azure portal, create an Azure Function app and its associated resource, b
     | **Region** | Preferred region | Select a [region](https://azure.microsoft.com/regions/) that's near you or near other services that your functions can access. |
     | **Operating System** | Windows | The operating system is preselected for you based on your runtime stack selection. |
 
-    [![Screenshot that shows how to choose the development environment, and template.](media/custom-extension-tokenissuancestart-setup/create-azure-function.png)](media/custom-extension-tokenissuancestart-setup/create-azure-function.png#lightbox)
+    [![Screenshot that shows how to choose the development environment, and template.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-tokenissuancestart-setup/create-azure-function.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-tokenissuancestart-setup/create-azure-function.png#lightbox)
 6. Select **Review + create** to review the app configuration selections and then select **Create**. Deployment takes a few minutes.
 7. Once deployed, select **Go to resource** to view your new function app.
 
@@ -104,7 +104,7 @@ After the Azure Function app is created, create an HTTP trigger function within 
 
 ## Edit the function
 
-The code reads the incoming JSON object and Microsoft Entra ID sends the [JSON object](custom-claims-provider-reference) to your API. In this example, it reads the correlation ID value. Then, the code returns a collection of customized claims, including the original `CorrelationId`, the `ApiVersion` of your Azure Function, a `DateOfBirth` and `CustomRoles` that is returned to Microsoft Entra ID.
+The code reads the incoming JSON object and Microsoft Entra ID sends the [JSON object](custom-claims-provider-reference.md) to your API. In this example, it reads the correlation ID value. Then, the code returns a collection of customized claims, including the original `CorrelationId`, the `ApiVersion` of your Azure Function, a `DateOfBirth` and `CustomRoles` that is returned to Microsoft Entra ID.
 
 1. From the menu, under **Developer**, select **Code + Test**.
 2. Replace the entire code with the following snippet, then select **Save**.
@@ -204,7 +204,7 @@ To create an Azure Function app, follow these steps:
 3. Select the Azure extension icon on the left-hand side of the screen. Sign in to your Azure account if you haven't already.
 4. Under the **Workspace** bar, select the **Azure Functions** icon &gt; **Create New Project**.
 
-    ![Screenshot that shows how to add an Azure function in Visual Studio Code.](media/custom-extension-tokenissuancestart-setup/visual-studio-code-add-azure-function.png)
+    ![Screenshot that shows how to add an Azure function in Visual Studio Code.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-tokenissuancestart-setup/visual-studio-code-add-azure-function.png)
 5. In the top bar, select the location to create the project.
 6. Select **C#** as the language, and **.NET 6.0 LTS** as the .NET runtime.
 7. Select **HTTP trigger** as the template.
@@ -234,7 +234,7 @@ After creating the project, you'll need to install the required NuGet packages a
 
 ### Add the sample code
 
-The function API is the source of extra claims for your token. For the purposes of this article, we're hardcoding the values for the sample app. In production, you can fetch information about the user from external data store. Refer to the [WebJobsAuthenticationEventsContext Class](/en-us/dotnet/api/microsoft.azure.webjobs.extensions.authenticationevents.tokenissuancestart.webjobsauthenticationeventscontext#properties) for existing properties.
+The function API is the source of extra claims for your token. For the purposes of this article, we're hardcoding the values for the sample app. In production, you can fetch information about the user from external data store. Refer to the [WebJobsAuthenticationEventsContext Class](https://learn.microsoft.com/en-us/dotnet/api/microsoft.azure.webjobs.extensions.authenticationevents.tokenissuancestart.webjobsauthenticationeventscontext#properties) for existing properties.
 
 In your *AuthEventsTrigger.cs* file, replace the entire contents of the file with the following code:
 
@@ -409,7 +409,7 @@ The function needs to be deployed to Azure using our IDE. Check that you're corr
     | --- | --- | --- |
     | **Name** | Globally unique name | A name that identifies the new function app. Valid characters are `a-z` (case insensitive), `0-9`, and `-`. |
     | **Subscription** | Your subscription | The subscription under which the new function app is created. |
-    | **[Resource Group](/en-us/azure/azure-resource-manager/management/overview)** | *myResourceGroup* | Select an existing resource group, or name the new one in which you'll create your function app. |
+    | **[Resource Group](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview)** | *myResourceGroup* | Select an existing resource group, or name the new one in which you'll create your function app. |
     | **Plan type** | Consumption (Serverless) | Hosting plan that defines how resources are allocated to your function app. |
     | **Location** | Preferred region | Select a [region](https://azure.microsoft.com/regions/) that's near you or near other services that your functions can access. |
     | **Azure Storage** | Your storage account | An Azure storage account is required by the Functions runtime. Select New to configure a general-purpose storage account. |
@@ -433,20 +433,20 @@ There are three ways to set up authentication for your Azure Function:
 
 - Set up authentication in the Azure portal using environment variables (recommended)
 - Set up authentication in your code using `WebJobsAuthenticationEventsTriggerAttribute`
-- [Azure App service authentication and authorization](/en-us/azure/app-service/configure-authentication-provider-aad?tabs=workforce-tenant)
+- [Azure App service authentication and authorization](https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-provider-aad?tabs=workforce-tenant)
 
-By default, the code has been set up for authentication in the Azure portal using environment variables. Use the tabs below to select your preferred method of implementing environment variables, or alternatively, refer to the built-in [Azure App service authentication and authorization](/en-us/azure/app-service/overview-authentication-authorization). For setting up environment variables, use the following values:
+By default, the code has been set up for authentication in the Azure portal using environment variables. Use the tabs below to select your preferred method of implementing environment variables, or alternatively, refer to the built-in [Azure App service authentication and authorization](https://learn.microsoft.com/en-us/azure/app-service/overview-authentication-authorization). For setting up environment variables, use the following values:
 
 | Name | Value |
 | --- | --- |
-| *AuthenticationEvents\_\_AudienceAppId* | *Custom authentication extension app ID* which is set up in [Configure a custom claim provider for a token issuance event](custom-extension-tokenissuancestart-configuration) |
+| *AuthenticationEvents\_\_AudienceAppId* | *Custom authentication extension app ID* which is set up in [Configure a custom claim provider for a token issuance event](custom-extension-tokenissuancestart-configuration.md) |
 | *AuthenticationEvents\_\_AuthorityUrl* | • Workforce tenant `https://login.microsoftonline.com/<tenantID>` • External tenant `https://<mydomain>.ciamlogin.com/<tenantID>` |
 | *AuthenticationEvents\_\_AuthorizedPartyAppId* | `99045fe1-7639-4a75-9d4a-577b6ca3810f` or another authorized party |
 
 # [Set up authentication in Azure portal](#tab/azure-portal)
 ### Set up authentication in the Azure portal using environment variables
 
-1. Sign in to the [Azure portal](https://portal.azure.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference#application-developer) or [Authentication Administrator](../identity/role-based-access-control/permissions-reference#authentication-administrator).
+1. Sign in to the [Azure portal](https://portal.azure.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-developer) or [Authentication Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-administrator).
 2. Navigate to the function app you created, and under **Settings**, select **Configuration**.
 3. Under **Application settings**, select **New application setting** and add the environment variables from the table and their associated values.
 4. Select **Save** to save the application settings.

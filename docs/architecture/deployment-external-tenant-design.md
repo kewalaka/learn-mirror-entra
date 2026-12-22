@@ -53,7 +53,7 @@ The following table has attributes to define your user model, and in which scena
 
 The following diagram illustrates how the options in the previous table integrate into a user flow.
 
-[![Diagram of a user flow integration based on options.](media/deployment-external/user-flow-integration.png)](media/deployment-external/user-flow-integration-expanded.png#lightbox)
+[![Diagram of a user flow integration based on options.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-external/user-flow-integration.png)](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-external/user-flow-integration-expanded.png#lightbox)
 
 ### Attributes in the user directory
 
@@ -63,7 +63,7 @@ To use Microsoft Entra External ID extension attributes, a schema extension is a
 
 When you define the extension attribute, the name stored in the directory follows the format: **extension\_GUID\_Name**. The GUID is the Application ID of the application object, which the schema extension is registered against. This value is directory specific. The following screenshot shows the **b2c-extensions-app**, its Application ID, and the attribute name returned by Microsoft Graph API.
 
-[![Diagram of the B2C extension attributes.](media/deployment-external/b2c-extensions-app.png)](media/deployment-external/b2c-extensions-app-expanded.png#lightbox)
+[![Diagram of the B2C extension attributes.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-external/b2c-extensions-app.png)](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-external/b2c-extensions-app-expanded.png#lightbox)
 
 **GET**: `https://graph.microsoft.com/v1.0/applications/{application-id}/extensionProperties`
 
@@ -98,7 +98,7 @@ When migrating to Microsoft Entra External ID, consider the primary keys, foreig
 - **Audit history**- When investigating activities, refer to archived logs from the legacy system. A join key across systems facilitates this scenario. Help meet compliance requirements such as:
     - Payment Card Industry - Data Security Standard ([PCI-DSS](https://www.pcisecuritystandards.org/))
     - Health Insurance Portability and Accountability Act of 1996 ([HIPAA](https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html))
-    - System and Organization Controls 2 ([SOC 2](/en-us/compliance/regulatory/offering-soc-2))
+    - System and Organization Controls 2 ([SOC 2](https://learn.microsoft.com/en-us/compliance/regulatory/offering-soc-2))
 - **Continued function of integrated systems** - Migration might involve consolidation of identity systems that use different primary identifiers. Preserve the identifiers to enable the configuration of application-specific token shapes with the correct subject or name identifiers. Applications function as expected. **Example**: An order management system shows past purchases for the user, post-migration.
 
 Document information to prevent potential issues later. Establish an attribute dictionary for current and future application developers. In the following table is a sample.
@@ -131,7 +131,7 @@ When possible, refer to the product documentation rather than duplicate the cont
 
 In Microsoft Entra ID, if another administrator or nonadministrator needs to manage Microsoft Entra resources, assign them a Microsoft Entra role with the permissions they need.
 
-Learn more about [Microsoft Entra built-in roles](../identity/role-based-access-control/permissions-reference).
+Learn more about [Microsoft Entra built-in roles](../identity/role-based-access-control/permissions-reference.md).
 
 While there are no restrictions to user role assignments in the external identities directory, we recommend you invite administrative accounts from the enterprise workforce directory.
 
@@ -149,9 +149,9 @@ Microsoft backs up directory data regularly, and it’s available for Microsoft 
 
 The directory creates some values during object creation, such as object and application IDs. They can't be duplicated or re-created with the same values.
 
-You can [restore or permanently remove recently deleted users](../fundamentals/users-restore).
+You can [restore or permanently remove recently deleted users](../fundamentals/users-restore.md).
 
-For objects relevant to external identities, such as users, groups and service principals, see [recover from deletions in Microsoft Entra ID](recover-from-deletions).
+For objects relevant to external identities, such as users, groups and service principals, see [recover from deletions in Microsoft Entra ID](recover-from-deletions.md).
 
 We recommend all batch jobs that process directory data, for maintenance or sync tasks, generate activity logs in addition to the system generated audit logs. Inspect them after the batch operation.
 
@@ -159,7 +159,7 @@ We recommend all batch jobs that process directory data, for maintenance or sync
 
 Gather the compliance requirements the directory is subjected. Base this information on the markets of operations. In some industries, or country-region of operations, these details can change.
 
-To learn more, see the [Azure compliance documentation](/en-us/azure/compliance/).
+To learn more, see the [Azure compliance documentation](https://learn.microsoft.com/en-us/azure/compliance/).
 
 Although the platform adheres to certain standards, the operator is responsible for directory data upkeep and ensuring compliance for customers. For instance, Microsoft Entra products are General Data Protection Regulation (GDPR) compliant and have APIs for directory operations. Thus, Microsoft is the data processor. The directory owner in the Controller role provides user with a forget-me option. The owner executes API to remove the user from the directory.
 
@@ -195,14 +195,14 @@ The following table lists key scenarios and service components for designing sol
 
 | Scenario | Component | Throttling guidance |
 | --- | --- | --- |
-| Administrative tasks performing create, read, update, and delete (CRUD) on Microsoft Entra External ID tenants, such as user flows or objects | Microsoft Graph API | - [Graph throttling guidance](/en-us/graph/throttling) - [Graph service throttling limits](/en-us/graph/throttling-limits) |
-| Sign up, sign in, and password reset with user flows | Microsoft Entra External ID | [Microsoft Entra External ID service limits](../external-id/customers/reference-service-limits) |
+| Administrative tasks performing create, read, update, and delete (CRUD) on Microsoft Entra External ID tenants, such as user flows or objects | Microsoft Graph API | - [Graph throttling guidance](https://learn.microsoft.com/en-us/graph/throttling) - [Graph service throttling limits](https://learn.microsoft.com/en-us/graph/throttling-limits) |
+| Sign up, sign in, and password reset with user flows | Microsoft Entra External ID | [Microsoft Entra External ID service limits](../external-id/customers/reference-service-limits.md) |
 
 Microsoft Graph API has various limit types and associated quotas. The enforcement precedence is highest priority **application + tenant**, and lowest priority **tenant**. Because Microsoft Entra External ID doesn't support multitenant applications, the per application limit doesn't apply.
 
 As an example, an application + tenant hits its quota limit before the tenant quota is reached. This action enables other applications to communicate with the tenant.
 
-With one-time large volume directory operations such as user migration, increase the throughput by using [batch operations](/en-us/graph/throttling) and up to six application registrations to perform Microsoft Graph operations.
+With one-time large volume directory operations such as user migration, increase the throughput by using [batch operations](https://learn.microsoft.com/en-us/graph/throttling) and up to six application registrations to perform Microsoft Graph operations.
 
 This approach can exceed tenant throttling limits. When applications reach limits, they can't interact with the directory, which can cause other workloads to fail. Use care when multiple applications increase the throughput of one workload.
 

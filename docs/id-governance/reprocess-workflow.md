@@ -39,12 +39,12 @@ Reprocessing workflows is a feature that allows workflows created using lifecycl
 
 To reprocess a workflow using the Microsoft Entra admin center, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **workflows**.
 3. On the workflow list screen, select the workflow you want to reprocess.
 4. On the workflow overview page, select **Workflow history**.
 5. On the workflow history screen, the **Users** tab is automatically open, allowing you to see a list of users processed by the workflow.
-6. To reprocess a workflow for a user, select the user you want to reprocess a workflow for, and select **Reprocess**. ![Screenshot of reprocessing a workflow.](media/reprocess-workflow/reprocess-workflow.png)
+6. To reprocess a workflow for a user, select the user you want to reprocess a workflow for, and select **Reprocess**. ![Screenshot of reprocessing a workflow.](https://learn.microsoft.com/en-us/entra/id-governance/media/reprocess-workflow/reprocess-workflow.png)
 
     Note
 

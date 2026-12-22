@@ -46,18 +46,18 @@ When you cancel a workflow run, keep the following behavior in mind:
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 ## Cancel a workflow run in the Microsoft Entra admin center
 
 To cancel a workflow run:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **Workflows**.
 3. Select the workflow that contains the run you want to cancel.
 4. On the workflow page, select **Workflow History**.
 
-    ![Screenshot of the workflow overview page with the Workflow history link highlighted in the left navigation.](media/cancel-workflow-runs/workflow-history-cancel.png)
+    ![Screenshot of the workflow overview page with the Workflow history link highlighted in the left navigation.](https://learn.microsoft.com/en-us/entra/id-governance/media/cancel-workflow-runs/workflow-history-cancel.png)
 5. Select the **Runs** tab.
 6. Select a run that has a status of **In progress** or **Queued**.
 

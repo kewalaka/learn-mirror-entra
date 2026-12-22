@@ -42,7 +42,7 @@ Note
 
 Microsoft Entra Connect Health agents are updated automatically when new version is released.
 
-Microsoft Entra Connect Health for Sync is integrated with Microsoft Entra Connect installation. Read more about [Microsoft Entra Connect release history](reference-connect-version-history).
+Microsoft Entra Connect Health for Sync is integrated with Microsoft Entra Connect installation. Read more about [Microsoft Entra Connect release history](reference-connect-version-history.md).
 
 For feature feedback, vote at [Connect Health User Voice channel](https://feedback.azure.com/d365community/forum/22920db1-ad25-ec11-b6e6-000d3a4f0789)
 
@@ -377,7 +377,7 @@ Microsoft Entra Connect Health AD DS and ADFS Health Agents (version 3.2.2256.26
 
 **New preview features:**
 
-- [Microsoft Entra Connect Health for AD DS](how-to-connect-health-adds).
+- [Microsoft Entra Connect Health for AD DS](how-to-connect-health-adds.md).
 
 ## January 2016
 
@@ -387,17 +387,17 @@ Microsoft Entra Connect Health AD DS and ADFS Health Agents (version 3.2.2256.26
 
 **New features:**
 
-- [Test Connectivity Tool for Microsoft Entra Connect Health Agents](how-to-connect-health-agent-install#test-connectivity-to-azure-ad-connect-health-service)
+- [Test Connectivity Tool for Microsoft Entra Connect Health Agents](how-to-connect-health-agent-install.md#test-connectivity-to-azure-ad-connect-health-service)
 
 ## November 2015
 
 **New features:**
 
-- Support for [Azure role-based access control (Azure RBAC)](how-to-connect-health-operations#manage-access-with-azure-rbac)
+- Support for [Azure role-based access control (Azure RBAC)](how-to-connect-health-operations.md#manage-access-with-azure-rbac)
 
 **New preview features:**
 
-- [Microsoft Entra Connect Health for sync](how-to-connect-health-sync).
+- [Microsoft Entra Connect Health for sync](how-to-connect-health-sync.md).
 
 **Fixed issues:**
 

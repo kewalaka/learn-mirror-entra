@@ -39,7 +39,7 @@ When you sign in to an AI agent that uses Microsoft Entra Agent ID, a consent pa
 
 This article explains how to assess that request, decide whether to approve it, and get help if the agent looks suspicious. The following image shows an example consent page:
 
-![Screenshot of a sample consent page for signing in to an AI agent.](media/sign-in-process/consent-page.png)
+![Screenshot of a sample consent page for signing in to an AI agent.](https://learn.microsoft.com/en-us/entra/agent-id/media/sign-in-process/consent-page.png)
 
 ## Sign-in to an agent
 
@@ -70,7 +70,7 @@ The consent page includes information to help you assess the trustworthiness of 
 - The organization that published the agent
 - Whether the agent is built by Microsoft
 
-For details about the consent page, see [Application consent experience](../identity-platform/application-consent-experience).
+For details about the consent page, see [Application consent experience](../identity-platform/application-consent-experience.md).
 
 **If you did not intentionally sign-in to this agent, always deny access. Never sign-in to apps or agents you're unfamiliar with.**
 
@@ -78,7 +78,7 @@ For details about the consent page, see [Application consent experience](../iden
 
 AI agents can't participate in your organization unless a member approves them. When you add an agent to your organization, the agent becomes available to you and other employees or members to use. The agent is able to sign-in other members and request access to their data and information.
 
-An agent might also use a dedicated agent account to access resources that require a user account, such as a mailbox. Adding the agent doesn't give it unlimited permission to create accounts or access resources. Account creation and resource access remain subject to the permissions and policies approved by your administrator. For more information, see [Agent's user accounts](agent-users).
+An agent might also use a dedicated agent account to access resources that require a user account, such as a mailbox. Adding the agent doesn't give it unlimited permission to create accounts or access resources. Account creation and resource access remain subject to the permissions and policies approved by your administrator. For more information, see [Agent's user accounts](agent-users.md).
 
 **If you're uncertain whether to add an agent to your organization, pause and contact your administrator.**
 
@@ -95,7 +95,7 @@ It doesn't give the agent unlimited access. It only gets the specific items show
 
 ## Disable an agent or its permissions
 
-You (or an administrator) can remove or disable the agent or its permissions. For more information, see [Manage agents in the end-user experience](manage-agent-identities-end-user). For global removal, administrators can delete the agent identity using Microsoft Graph API or Microsoft Entra PowerShell.
+You (or an administrator) can remove or disable the agent or its permissions. For more information, see [Manage agents in the end-user experience](manage-agent-identities-end-user.md). For global removal, administrators can delete the agent identity using Microsoft Graph API or Microsoft Entra PowerShell.
 
 ## Criteria to report a suspicious agent
 

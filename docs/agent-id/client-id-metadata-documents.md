@@ -54,7 +54,7 @@ CIMD is defined by the [OAuth Client ID Metadata Document specification](https:/
 
 A typical CIMD authorization flow has the following steps:
 
-[![Swimlane diagram showing a user connecting an MCP client to an MCP server. The client discovers Microsoft Entra ID, sends an authorization request with a CIMD URL as its client ID, and Entra retrieves and validates the metadata document. Entra obtains consent if required, creates an agent identity if needed, and issues an access token that the client uses to call the MCP server.](media/client-id-metadata-documents/client-id-metadata-document-authorization-flow.svg)](media/client-id-metadata-documents/client-id-metadata-document-authorization-flow.svg#lightbox)
+[![Swimlane diagram showing a user connecting an MCP client to an MCP server. The client discovers Microsoft Entra ID, sends an authorization request with a CIMD URL as its client ID, and Entra retrieves and validates the metadata document. Entra obtains consent if required, creates an agent identity if needed, and issues an access token that the client uses to call the MCP server.](https://learn.microsoft.com/en-us/entra/agent-id/media/client-id-metadata-documents/client-id-metadata-document-authorization-flow.svg)](https://learn.microsoft.com/en-us/entra/agent-id/media/client-id-metadata-documents/client-id-metadata-document-authorization-flow.svg#lightbox)
 
 1. An MCP client discovers that an MCP server uses Microsoft Entra ID as its authorization server.
 2. The client reads the authorization server metadata and determines that CIMD is supported.
@@ -69,7 +69,7 @@ The CIMD URL is the durable identity of the client. Moving the document to anoth
 
 ## How Microsoft Entra represents a CIMD client
 
-Microsoft Entra ID represents a CIMD client as an [agent identity](what-are-agent-identities) in each tenant where the client is approved.
+Microsoft Entra ID represents a CIMD client as an [agent identity](what-are-agent-identities.md) in each tenant where the client is approved.
 
 A CIMD-backed agent identity:
 
@@ -114,15 +114,15 @@ The following table is a non-exhaustive list of Microsoft MCP servers that have 
 
 | MCP server | Remote MCP server URL | CIMD testing status |
 | --- | --- | --- |
-| Custom enterprise-built MCP server | -- | Supported, see [guide here](/en-us/entra/agent-id/secure-mcp-server-with-entra-id). |
+| Custom enterprise-built MCP server | -- | Supported, see [guide here](secure-mcp-server-with-entra-id.md). |
 | [Microsoft MCP for IT Admins](https://github.com/microsoft/EnterpriseMCP) | `https://mcp.svc.cloud.microsoft/admin` | Not supported yet. |
-| [Azure Management MCP (ARM)](/en-us/azure/azure-resource-manager/management/azure-resource-manager-mcp-quickstart) | `https://mcp.management.azure.com` | Not supported yet. |
-| [Azure DevOps MCP](/en-us/azure/devops/mcp-server/remote-mcp-server) | `https://mcp.dev.azure.com/{organization}` | Not supported yet. |
-| [Work IQ MCP](/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/quickstart/github-copilot-cli) | `https://workiq.svc.cloud.microsoft/mcp` | Not supported yet. |
-| [Fabric IQ MCP](/en-us/fabric/iq/connectors/fabric-iq-mcp) | `https://fabriciq.svc.cloud.microsoft/v1/mcp/fabriciq` | Not supported yet. |
-| [Foundry MCP](/en-us/azure/foundry/mcp/get-started) | `https://mcp.ai.azure.com` | Not supported yet. |
-| [Microsoft Sentinel MCP](/en-us/azure/sentinel/datalake/sentinel-mcp-tools-overview) | `https://sentinel.microsoft.com/mcp/data-exploration` | Not supported yet. |
-| [Dataverse MCP](/en-us/power-apps/maker/data-platform/data-platform-mcp) | `https://{dataverseOrgName}.crm.dynamics.com/api/mcp` | Not supported yet. |
+| [Azure Management MCP (ARM)](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-resource-manager-mcp-quickstart) | `https://mcp.management.azure.com` | Not supported yet. |
+| [Azure DevOps MCP](https://learn.microsoft.com/en-us/azure/devops/mcp-server/remote-mcp-server) | `https://mcp.dev.azure.com/{organization}` | Not supported yet. |
+| [Work IQ MCP](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/quickstart/github-copilot-cli) | `https://workiq.svc.cloud.microsoft/mcp` | Not supported yet. |
+| [Fabric IQ MCP](https://learn.microsoft.com/en-us/fabric/iq/connectors/fabric-iq-mcp) | `https://fabriciq.svc.cloud.microsoft/v1/mcp/fabriciq` | Not supported yet. |
+| [Foundry MCP](https://learn.microsoft.com/en-us/azure/foundry/mcp/get-started) | `https://mcp.ai.azure.com` | Not supported yet. |
+| [Microsoft Sentinel MCP](https://learn.microsoft.com/en-us/azure/sentinel/datalake/sentinel-mcp-tools-overview) | `https://sentinel.microsoft.com/mcp/data-exploration` | Not supported yet. |
+| [Dataverse MCP](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp) | `https://{dataverseOrgName}.crm.dynamics.com/api/mcp` | Not supported yet. |
 
 ## Supported capabilities and limitations
 
@@ -165,20 +165,20 @@ Entra treats clients using CIMD as unverified, and honors existing tenant consen
 
 | Tenant Setting | What users can consent to |
 | --- | --- |
-| Default consent policy | Users can sign-in to CIMD clients. This creates an agent identity in the tenant. Users can only grant a very limited set of OAuth scopes to CIMD clients, such as `openid` and `User.Read` in Microsoft Graph. [Risk-based step up](/en-us/entra/identity/enterprise-apps/configure-risk-based-step-up-consent) prevents users from granting any other permissions to CIMD clients. |
+| Default consent policy | Users can sign-in to CIMD clients. This creates an agent identity in the tenant. Users can only grant a very limited set of OAuth scopes to CIMD clients, such as `openid` and `User.Read` in Microsoft Graph. [Risk-based step up](../identity/enterprise-apps/configure-risk-based-step-up-consent.md) prevents users from granting any other permissions to CIMD clients. |
 | Do not allow user consent | In tenants that have disabled user consent via the **Do not allow user consent** setting in Entra Admin Center, users cannot consent to CIMD clients. This means they cannot add CIMD clients to their tenant, nor can they grant OAuth scopes to CIMD clients. |
-| Other consent policy | Using [consent policy](/en-us/entra/identity/enterprise-apps/manage-app-consent-policies), tenants can allow users to consent to CIMD clients. Administrators have fine-grained control over the conditions when user consent is allowed. |
+| Other consent policy | Using [consent policy](../identity/enterprise-apps/manage-app-consent-policies.md), tenants can allow users to consent to CIMD clients. Administrators have fine-grained control over the conditions when user consent is allowed. |
 
 ## Admin controls for CIMD
 
-Tenants can prevent users from adding CIMD clients or granting them new permissions via [consent policy](/en-us/entra/identity/enterprise-apps/manage-app-consent-policies). Use either of these approaches:
+Tenants can prevent users from adding CIMD clients or granting them new permissions via [consent policy](../identity/enterprise-apps/manage-app-consent-policies.md). Use either of these approaches:
 
 - Block all user consent, via the **Do not allow user consent** setting in Entra Admin Center.
 - Allow user consent only for apps from verified publishers.
 
-Either of these policies will prevent non-admin users from adding CIMD clients to a tenant. Follow [Manage app consent policies](/en-us/entra/identity/enterprise-apps/manage-app-consent-policies) to configure consent policy in your tenant.
+Either of these policies will prevent non-admin users from adding CIMD clients to a tenant. Follow [Manage app consent policies](../identity/enterprise-apps/manage-app-consent-policies.md) to configure consent policy in your tenant.
 
-To enable the use of a specific agent or client using CIMD, administrators can individually add agent identities to their tenant by providing the CIMD URL. This can be done via Entra Admin Center or Microsoft Graph APIs. See [Managing CIMD clients](manage-client-id-metadata-document-clients).
+To enable the use of a specific agent or client using CIMD, administrators can individually add agent identities to their tenant by providing the CIMD URL. This can be done via Entra Admin Center or Microsoft Graph APIs. See [Managing CIMD clients](manage-client-id-metadata-document-clients.md).
 
 ## Governance considerations
 

@@ -34,11 +34,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Prepare Your Environment for User SOA - Microsoft Entra ID
 
-Once you decide that you want to minimize your on-premises footprint by using Source of Authority for users, you must prepare your Active Directory environment based on how users are configured. How you choose to prepare your environment is based on many factors. For other things to consider, see: [Prerequisites for Transferring User SOA](user-source-of-authority-overview#prerequisites-for-transferring-user-soa) and [Guidance for using User Source of Authority (SOA)](user-source-of-authority-guidance).
+Once you decide that you want to minimize your on-premises footprint by using Source of Authority for users, you must prepare your Active Directory environment based on how users are configured. How you choose to prepare your environment is based on many factors. For other things to consider, see: [Prerequisites for Transferring User SOA](user-source-of-authority-overview.md#prerequisites-for-transferring-user-soa) and [Guidance for using User Source of Authority (SOA)](user-source-of-authority-guidance.md).
 
 The flow for preparing for user SOA is as follows:
 
-![Screenshot of steps to prepare for source of authority.](media/prepare-user-source-of-authority-environment/prepare-source-of-authority-overview.png)
+![Screenshot of steps to prepare for source of authority.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/prepare-user-source-of-authority-environment/prepare-source-of-authority-overview.png)
 
 This article walks you through what needs to be completed to prepare Microsoft Exchange, HR integration, and Microsoft Identity Manager environments before switching user SOA.
 
@@ -50,11 +50,11 @@ Before transferring the SOA of users, retrieve the objects from your Active Dire
 - Confirm that all attributes you have, or plan to modify, on those users are being synched to Microsoft Entra and are visible as either directory attributes, or as *directory schema extensions*: `/graph/api/resources/extensionproperty` in Microsoft Graph.
 - Confirm there are no reference-valued attributes populated on those user objects in Active Directory other than the user's manager's attribute, and Active Directory backlinks such as `memberof`. Other reference-valued attributes aren't supported for SOA transfer.
 - Confirm that the value of the manager and member attributes, if set, must be references to users in the same Active Directory domain and that they're synchronized to Microsoft Entra. They can’t refer to other object types, or to objects that aren’t synchronized from this domain to Microsoft Entra.
-- Confirm that there are no attributes on the objects that are updated by another Microsoft on-premises technology, other than Active Directory Domain Services (AD DS) itself. For example, don’t change the SOA of a user whose `userCertificate` attribute is maintained by [Active Directory Certificate Services](/en-us/windows-server/identity/ad-cs/active-directory-certificate-services-overview).
+- Confirm that there are no attributes on the objects that are updated by another Microsoft on-premises technology, other than Active Directory Domain Services (AD DS) itself. For example, don’t change the SOA of a user whose `userCertificate` attribute is maintained by [Active Directory Certificate Services](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/active-directory-certificate-services-overview).
 
 ## Update Active Directory
 
-If you’re planning to only change the SOA for some Active Directory users, and all your users are currently in a single OU using Kerberos applications that don’t use LDAP, we recommend that you create a new AD DS OU for these objects. Having them in a separate OU will enable you to avoid inadvertently making updates to them in Active Directory after the SOA change. Users, whose SOA isn’t changing, can continue to be managed using Active Directory Users and Computers, Active Directory Module for PowerShell, or other Active Directory management tools. After creating an OU, move the objects to that OU. For more information, see: [Move-ADObject](/en-us/powershell/module/activedirectory/move-adobject?view=windowsserver2025-ps&amp;preserve-view=true).
+If you’re planning to only change the SOA for some Active Directory users, and all your users are currently in a single OU using Kerberos applications that don’t use LDAP, we recommend that you create a new AD DS OU for these objects. Having them in a separate OU will enable you to avoid inadvertently making updates to them in Active Directory after the SOA change. Users, whose SOA isn’t changing, can continue to be managed using Active Directory Users and Computers, Active Directory Module for PowerShell, or other Active Directory management tools. After creating an OU, move the objects to that OU. For more information, see: [Move-ADObject](https://learn.microsoft.com/en-us/powershell/module/activedirectory/move-adobject?view=windowsserver2025-ps&preserve-view=true).
 
 ## Prepare your Microsoft Exchange setup
 
@@ -66,13 +66,13 @@ In case you have Exchange Hybrid setup with Microsoft 365 Exchange Online, prepa
 4. (Optional) To secure your environment, remove the organization relationship, Fed Trust, and oauth trust set up between Exchange Server and Exchange Online by HCW.
 5. Stop writing to on-premises Exchange for the object and sync the object to cloud to ensure EXO has the latest changes from on-premises.
 
-For more information on disabling Exchange Hybrid, see: see: [Manage recipients in Exchange Hybrid environments using Management tools](/en-us/Exchange/manage-hybrid-exchange-recipients-with-management-tools).
+For more information on disabling Exchange Hybrid, see: see: [Manage recipients in Exchange Hybrid environments using Management tools](https://learn.microsoft.com/en-us/Exchange/manage-hybrid-exchange-recipients-with-management-tools).
 
 ## Shift the configuration of users in provisioning from the HR system
 
 The next step in setting up SOA is to determine your provisioning strategy for your HR system. In the pre-SOA world, users from your HR system are first provisioned in on-premises Active Directory and then synced to Microsoft Entra ID using Microsoft Entra Connect Sync or Cloud Sync. If you’re using Microsoft Entra provisioning service, you have most likely configured one of the following apps: Workday to AD user provisioning, SAP SuccessFactors to AD user provisioning or API-driven provisioning to AD. The following diagram depicts the data flow in this configuration.
 
-![Screenshot of HR system before transferring source of authority.](media/prepare-user-source-of-authority-environment/before-conversion.png)
+![Screenshot of HR system before transferring source of authority.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/prepare-user-source-of-authority-environment/before-conversion.png)
 
 To update this configuration, first identify employees from your HR system who can be provisioned into Microsoft Entra ID directly, and are no longer needed in Active Directory. You can take a phased approach to identify such employees using grouping constructs available in HR, for example: transferring SOA of users by department, cost center, or location. Then update your Microsoft Entra provisioning configuration as described in the following section:
 
@@ -90,18 +90,18 @@ Once you identify the employees for SOA conversion, follow these steps:
 
 The following diagram depicts the new SOA-aware provisioning configuration:
 
-![Screenshot of HR system source of authority after conversion.](media/prepare-user-source-of-authority-environment/after-conversion.png)
+![Screenshot of HR system source of authority after conversion.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/prepare-user-source-of-authority-environment/after-conversion.png)
 
 ## Prepare your MIM setup
 
 For customers using Microsoft Identity Manager(MIM), you can update the sync rules in MIM to determine which objects continue to be provisioned into Active Directory, and which ones are provisioned into Microsoft Entra ID.
 
-![Screenshot of MIM Set up for SOA.](media/prepare-user-source-of-authority-environment/prepare-identity-setup.png)
+![Screenshot of MIM Set up for SOA.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/prepare-user-source-of-authority-environment/prepare-identity-setup.png)
 
 To prepare your MIM setup for user SOA, do the following steps:
 
 1. Select the attributes that will be the unique identifiers for users that are the same in both Active Directory and Microsoft Entra.
-2. Add the [Microsoft Identity Manager connector for Microsoft Graph](/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-connector-graph) to MIM sync, configure a join of the existing Active Directory users brought in from this connector.
+2. Add the [Microsoft Identity Manager connector for Microsoft Graph](https://learn.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-connector-graph) to MIM sync, configure a join of the existing Active Directory users brought in from this connector.
 3. Check the precedence settings on the user.
 4. Perform a full import from Microsoft Entra using the Microsoft Graph connector.
 5. Confirm that all the users planned for the SOA conversion are joined between the metaverse and the Microsoft Graph connector.
@@ -112,7 +112,7 @@ To prepare your MIM setup for user SOA, do the following steps:
 10. Add to your run profile schedules a run of exporting changes from MIM to Microsoft Entra ID using the Microsoft Graph connector.
 11. If you’re no longer exporting any changes to other users in Active Directory, then remove the export to AD run profile from your run profile schedules.
 
-Once these steps are completed, your MIM-synced hybrid environment should follow this diagram: ![Screenshot of a diagram of an environment that's ready to use user SOA.](media/prepare-user-source-of-authority-environment/identity-ready-for-source-of-authority.png)
+Once these steps are completed, your MIM-synced hybrid environment should follow this diagram: ![Screenshot of a diagram of an environment that's ready to use user SOA.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/prepare-user-source-of-authority-environment/identity-ready-for-source-of-authority.png)
 
 ## Sequence of steps for using SOA
 

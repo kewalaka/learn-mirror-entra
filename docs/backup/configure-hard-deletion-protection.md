@@ -82,11 +82,11 @@ In the Microsoft Entra admin center, you can protect up to 20 objects of one obj
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a **Microsoft Entra Backup Administrator**.
 2. Browse to **Backup and recovery** &gt; **Hard deletion protection**.
 
-    ![Screenshot of the Hard deletion protection page with the Add protection button and permanent-protection warning.](media/configure-hard-deletion-protection/hard-deletion-protection-page.png#lightbox)
+    ![Screenshot of the Hard deletion protection page with the Add protection button and permanent-protection warning.](https://learn.microsoft.com/en-us/entra/backup/media/configure-hard-deletion-protection/hard-deletion-protection-page.png#lightbox)
 3. Select **Add protection**.
 4. Select one supported object type.
 5. Search for and select up to 20 objects of that type.
 
-    ![Screenshot of the Select objects pane with Users selected, an Add control for object IDs, and the permanent-protection warning.](media/configure-hard-deletion-protection/select-hard-deletion-protection-objects.png#lightbox)
+    ![Screenshot of the Select objects pane with Users selected, an Add control for object IDs, and the permanent-protection warning.](https://learn.microsoft.com/en-us/entra/backup/media/configure-hard-deletion-protection/select-hard-deletion-protection-objects.png#lightbox)
 6. Review the permanent-protection warning, and then select **Save**.
 7. Review the protected-object counts on the **Hard deletion protection** page. To view protected objects of a specific type, select the corresponding link.

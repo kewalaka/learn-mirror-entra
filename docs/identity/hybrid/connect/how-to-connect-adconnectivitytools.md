@@ -55,7 +55,7 @@ On the **Connect your directories** page, in the Microsoft Entra Connect Wizard,
 
 Whenever any of these issues are found, a related error message is displayed in the Microsoft Entra Connect Wizard:
 
-![Error](media/how-to-connect-adconnectivitytools/error1.png)
+![Error](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-adconnectivitytools/error1.png)
 
 For example, when we're attempting to add a directory on the **Connect your directories** screen, Microsoft Entra Connect needs to verify this and expects to be able to communicate with a domain controller over port 389. If it can't, we'll see the error that is shown in the screenshot.
 
@@ -67,7 +67,7 @@ Finally, a detailed log file is generated whenever the tool is called from the w
 
 After Microsoft Entra Connect is installed, any of the functions in the ADConnectivityTools PowerShell module can be used.
 
-You can find reference information on the functions in the [ADConnectivityTools Reference](reference-connect-adconnectivitytools)
+You can find reference information on the functions in the [ADConnectivityTools Reference](reference-connect-adconnectivitytools.md)
 
 ### Start-ConnectivityValidation
 

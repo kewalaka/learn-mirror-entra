@@ -37,9 +37,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft 365 offers cloud-based productivity and collaboration services like Exchange, SharePoint, and Microsoft Teams. In Conditional Access, the Microsoft 365 suite of applications appears under **Office 365**. These cloud services are deeply integrated, which means some apps like Microsoft Teams depend on others like SharePoint or Exchange.
 
-The Office 365 app grouping makes it possible to target these services all at once. Use the Office 365 grouping instead of targeting individual cloud apps to avoid issues with [service dependencies](service-dependencies). Targeting this group helps avoid issues that might arise from inconsistent policies and dependencies. For example, Exchange Online is tied to traditional Exchange Online data like mail, calendar, and contact information, but related metadata might be exposed through different resources like search. Assigning policies to the Office 365 app helps ensure that all related metadata is protected as intended.
+The Office 365 app grouping makes it possible to target these services all at once. Use the Office 365 grouping instead of targeting individual cloud apps to avoid issues with [service dependencies](service-dependencies.md). Targeting this group helps avoid issues that might arise from inconsistent policies and dependencies. For example, Exchange Online is tied to traditional Exchange Online data like mail, calendar, and contact information, but related metadata might be exposed through different resources like search. Assigning policies to the Office 365 app helps ensure that all related metadata is protected as intended.
 
-For more information about when to use this app grouping, see [Office 365](concept-conditional-access-cloud-apps#office-365).
+For more information about when to use this app grouping, see [Office 365](concept-conditional-access-cloud-apps.md#office-365).
 
 ## About this list
 

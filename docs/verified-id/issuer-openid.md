@@ -53,7 +53,7 @@ Examples of the HTTP request sent to your identity provider are included in the 
 
 To receive a verifiable credential, your users need to sign into your IDP from the **Microsoft Authenticator** app.
 
-To enable this exchange, register an application with your identity provider. If you're using Microsoft Entra ID, you can find the instructions in [Register an application](../identity-platform/quickstart-register-app). Use the following values when registering.
+To enable this exchange, register an application with your identity provider. If you're using Microsoft Entra ID, you can find the instructions in [Register an application](../identity-platform/quickstart-register-app.md). Use the following values when registering.
 
 | Setting | Value |
 | --- | --- |

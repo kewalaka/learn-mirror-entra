@@ -38,7 +38,7 @@ Important
 
 Effective September 1, 2018 new auth providers may no longer be created. Existing auth providers may continue to be used and updated, but migration is no longer possible. Multifactor authentication continues to be available as a feature in Microsoft Entra ID P1 or P2 licenses.
 
-Two-step verification is available by default for administrators in Microsoft Entra ID, and Microsoft 365 users. However, if you wish to take advantage of [advanced features](howto-mfa-mfasettings) then you should enable Microsoft Entra multifactor authentication by using Conditional Access. For more information, see [Common Conditional Access policy: Require MFA for all users](../conditional-access/howto-conditional-access-policy-all-users-mfa).
+Two-step verification is available by default for administrators in Microsoft Entra ID, and Microsoft 365 users. However, if you wish to take advantage of [advanced features](howto-mfa-mfasettings.md) then you should enable Microsoft Entra multifactor authentication by using Conditional Access. For more information, see [Common Conditional Access policy: Require MFA for all users](https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-conditional-access-policy-all-users-mfa).
 
 A Microsoft Entra multifactor authentication provider is used to take advantage of features provided by Microsoft Entra multifactor authentication for users who **don't have licenses**.
 
@@ -64,7 +64,7 @@ Caution
 
 There's no confirmation when deleting an authentication provider. Selecting **Delete** is a permanent process.
 
-Authentication providers can be found in the [Microsoft Entra admin center](https://entra.microsoft.com). Sign in as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator). Browse to **Entra ID** &gt; **Multifactor authentication** &gt; **Providers**. Click the listed providers to see details and configurations associated with that provider.
+Authentication providers can be found in the [Microsoft Entra admin center](https://entra.microsoft.com). Sign in as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator). Browse to **Entra ID** &gt; **Multifactor authentication** &gt; **Providers**. Click the listed providers to see details and configurations associated with that provider.
 
 Before removing an authentication provider, take note of any customized settings configured in your provider. Decide what settings need to be migrated to general MFA settings from your provider and complete the migration of those settings.
 
@@ -78,7 +78,7 @@ Microsoft Entra multifactor authentication Servers linked to providers need to b
 - licenseKey
 - pkey
 
-![Delete an authentication provider](media/concept-mfa-authprovider/authentication-provider-removal.png)
+![Delete an authentication provider](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-mfa-authprovider/authentication-provider-removal.png)
 
 After you confirm that all settings are migrated, browse to **Providers** and select the ellipses **...** and select **Delete**.
 

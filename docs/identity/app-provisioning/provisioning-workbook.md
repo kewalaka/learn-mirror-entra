@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Provisioning insights workbook - Microsoft Entra ID
 
-The Provisioning workbook provides a flexible canvas for data analysis. This workbook brings together all of the provisioning logs from various sources and allows you to gain insight, in a single area. The workbook allows you to create rich visual reports within the Azure portal. To learn more, see [Microsoft Entra Workbooks overview](../monitoring-health/overview-workbooks).
+The Provisioning workbook provides a flexible canvas for data analysis. This workbook brings together all of the provisioning logs from various sources and allows you to gain insight, in a single area. The workbook allows you to create rich visual reports within the Azure portal. To learn more, see [Microsoft Entra Workbooks overview](../monitoring-health/overview-workbooks.md).
 
 This workbook is intended for Hybrid Identity Administrators who use provisioning to sync users from various data sources to various data repositories. It allows admins to gain insights into sync status and details.
 
@@ -46,7 +46,7 @@ This workbook:
 
 ## Enabling provisioning logs
 
-You should already be familiar with Azure monitoring and Log Analytics. If not, jump over to learn about them and then come back to learn about application provisioning logs. To learn more about Azure monitoring, see [Azure Monitor overview](/en-us/azure/azure-monitor/overview). To learn more about Azure Monitor logs and Log Analytics, see [Overview of log queries in Azure Monitor](/en-us/azure/azure-monitor/logs/log-query-overview) and [Provisioning Logs for troubleshooting cloud sync](../hybrid/cloud-sync/how-to-troubleshoot).
+You should already be familiar with Azure monitoring and Log Analytics. If not, jump over to learn about them and then come back to learn about application provisioning logs. To learn more about Azure monitoring, see [Azure Monitor overview](https://learn.microsoft.com/en-us/azure/azure-monitor/overview). To learn more about Azure Monitor logs and Log Analytics, see [Overview of log queries in Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-query-overview) and [Provisioning Logs for troubleshooting cloud sync](../hybrid/cloud-sync/how-to-troubleshoot.md).
 
 ## Source and Target
 
@@ -60,7 +60,7 @@ Note
 
 Source and target are required. If you do not select a source and target, you won't see any data.
 
-[![Screenshot of fields.](media/provisioning-workbook/fields-1.png)](media/provisioning-workbook/fields-1.png#lightbox)
+[![Screenshot of fields.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provisioning-workbook/fields-1.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provisioning-workbook/fields-1.png#lightbox)
 
 | Field | Description |
 | --- | --- |
@@ -88,7 +88,7 @@ The sync summary section provides a summary of your organizations synchronizatio
 - Provisioning success rate
 - Top provisioning errors
 
-[![Screenshot of the synchronization summary.](media/provisioning-workbook/sync-summary-1.png)](media/provisioning-workbook/sync-summary-1.png#lightbox)
+[![Screenshot of the synchronization summary.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provisioning-workbook/sync-summary-1.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provisioning-workbook/sync-summary-1.png#lightbox)
 
 ## Sync details
 
@@ -102,7 +102,7 @@ Note
 
 The grid is filterable on any of the above filters but you can also click the tiles under under **Objects synced by Status** and **Action**.
 
-[![Screenshot of the synchronization details.](media/provisioning-workbook/sync-details-1.png)](media/provisioning-workbook/sync-details-1.png#lightbox)
+[![Screenshot of the synchronization details.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provisioning-workbook/sync-details-1.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provisioning-workbook/sync-details-1.png#lightbox)
 
 You can further drill in to the sync log details for additional information.
 
@@ -118,7 +118,7 @@ The sync details by cycle tab allow you to get more granular with the synchroniz
 - Objects synced by action
 - Sync log details
 
-[![Screenshot of the synchronization details by cycle tab.](media/provisioning-workbook/sync-details-2.png)](media/provisioning-workbook/sync-details-2.png#lightbox)
+[![Screenshot of the synchronization details by cycle tab.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provisioning-workbook/sync-details-2.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provisioning-workbook/sync-details-2.png#lightbox)
 
 You can further drill in to the sync log details for additional information.
 
@@ -143,20 +143,20 @@ To target a specific user, you can add one of the following parameters, for that
 - UPN
 - UserID
 
-[![Screenshot of the single user view.](media/provisioning-workbook/single-user-1.png)](media/provisioning-workbook/single-user-1.png#lightbox)
+[![Screenshot of the single user view.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provisioning-workbook/single-user-1.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provisioning-workbook/single-user-1.png#lightbox)
 
 ## Details
 
 By clicking on the Source ID in the **Sync details** or the **Sync details by cycle** views, you can see additional information on the object synchronized.
 
-[![Screenshot of the details of an object.](media/provisioning-workbook/details-1.png)](media/provisioning-workbook/details-1.png#lightbox)
+[![Screenshot of the details of an object.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provisioning-workbook/details-1.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provisioning-workbook/details-1.png#lightbox)
 
 ## Custom queries
 
-You can create custom queries and show the data on Azure dashboards. To learn how, see [Create and share dashboards of Log Analytics data](/en-us/azure/azure-monitor/logs/get-started-queries). Also, be sure to check out [Overview of log queries in Azure Monitor](/en-us/azure/azure-monitor/logs/log-query-overview).
+You can create custom queries and show the data on Azure dashboards. To learn how, see [Create and share dashboards of Log Analytics data](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries). Also, be sure to check out [Overview of log queries in Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-query-overview).
 
 ## Custom alerts
 
 Azure Monitor lets you configure custom alerts so that you can get notified about key events related to Provisioning. For example, you might want to receive an alert on spikes in failures. Or perhaps spikes in disables or deletes. Another example of where you might want to be alerted is a lack of any provisioning, which indicates something is wrong.
 
-To learn more about alerts, see [Azure Monitor Log Alerts](/en-us/azure/azure-monitor/alerts/alerts-create-new-alert-rule).
+To learn more about alerts, see [Azure Monitor Log Alerts](https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-create-new-alert-rule).

@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A LoginRadius single sign-on enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of LoginRadius into Microsoft Entra ID, you need to add LoginRadius from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **LoginRadius** in the search box.
 4. Select **LoginRadius** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for LoginRadius
 
@@ -91,12 +91,12 @@ To configure and test Microsoft Entra SSO with LoginRadius, perform the followin
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **LoginRadius** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     1. In the **Identifier (Entity ID)** text box, enter the URL `https://lr.hub.loginradius.com/`
@@ -104,14 +104,14 @@ Follow these steps to enable Microsoft Entra SSO.
     3. In the **Sign on URL** text box, enter the URL `https://secure.loginradius.com/login`
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. In the **Set up LoginRadius** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure LoginRadius SSO
 
@@ -121,10 +121,10 @@ In this section, you enable Microsoft Entra single sign-on in the LoginRadius Ad
 2. Go to your **Team Management** section in the [LoginRadius Admin Console](https://www.loginradius.com/legacy/docs/api/v2/admin-console/overview/).
 3. Select the **Single Sign-On** tab, and then select **Microsoft Entra ID**:
 
-    ![Screenshot that shows the single-sign-on menu in the LoginRadius Team Management console](media/loginradius-tutorial/azure-ad.png)
+    ![Screenshot that shows the single-sign-on menu in the LoginRadius Team Management console](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/loginradius-tutorial/azure-ad.png)
 4. In the Microsoft Entra setup page, complete the following steps:
 
-    ![Screenshot that shows Microsoft Entra configuration in the LoginRadius Team Management console](media/loginradius-tutorial/single-sign-on.png)
+    ![Screenshot that shows Microsoft Entra configuration in the LoginRadius Team Management console](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/loginradius-tutorial/single-sign-on.png)
 
     1. In **ID Provider Location**, enter the SIGN-ON ENDPOINT, which you get from your Microsoft Entra account.
     2. In **ID Provider Logout URL**, enter the SIGN-OUT ENDPOINT, which you get from your Microsoft Entra account.
@@ -161,7 +161,7 @@ In this section, you enable Microsoft Entra single sign-on in the LoginRadius Ad
 1. Log in to your LoginRadius [Admin Console](https://adminconsole.loginradius.com/login) account.
 2. Go to your team management section in the LoginRadius Admin Console.
 
-    ![Screenshot that shows the LoginRadius Admin Console](media/loginradius-tutorial/team-management.png)
+    ![Screenshot that shows the LoginRadius Admin Console](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/loginradius-tutorial/team-management.png)
 3. Select **Add Team Member** in the side menu to open the form.
 4. In the **Add Team Member** form, you create a user called Britta Simon in your LoginRadius site by providing the user's details and assigning the permissions you want the user to have. To know more about the permissions based on roles, see the [Role Access Permissions](https://www.loginradius.com/docs/) section of the LoginRadius [Manage Team Members](https://www.loginradius.com/docs/) document. Users must be created and activated before you use single sign-on.
 

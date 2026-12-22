@@ -39,7 +39,7 @@ Most attributes are represented the same way in Microsoft Entra ID as they are i
 
 Some attributes have two representations in Microsoft Entra ID. Both the on-premises value and a calculated value are stored. These extra attributes are called shadow attributes. The two most common attributes where you see this behavior are **userPrincipalName** and **proxyAddress**. The sync engine in Microsoft Entra Connect and cloud sync exports the value to the shadow attribute and then Microsoft Entra ID processes this attribute to calculate the final value. The sync engine also imports values from the shadow attribute, so even if the final calculated value is different, from the sync engine perspective, it's able to confirm the original value that was exported. You can't see the shadow attributes using the [Microsoft Entra admin center](https://entra.microsoft.com) or with PowerShell, but understanding this concept helps you to troubleshoot certain scenarios where the attribute has different values on-premises and in the cloud.
 
-To better understand the behavior, look at this example from Fabrikam:![Screenshot shows the Active Directory UPN Suffix for several examples with a corresponding Microsoft Entra Domain value of Not Added, Not Verified, and Verified.](media/how-to-connect-syncservice-shadow-attributes/domains.png) They have multiple UserPrincipalName (UPN) suffixes in their on-premises Active Directory, but only one is verified in Microsoft Entra ID.
+To better understand the behavior, look at this example from Fabrikam:![Screenshot shows the Active Directory UPN Suffix for several examples with a corresponding Microsoft Entra Domain value of Not Added, Not Verified, and Verified.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-syncservice-shadow-attributes/domains.png) They have multiple UserPrincipalName (UPN) suffixes in their on-premises Active Directory, but only one is verified in Microsoft Entra ID.
 
 ### userPrincipalName
 
@@ -98,7 +98,7 @@ The user is considered a shared resource when its CloudMSExchRecipientDisplayTyp
 
 Note
 
-CloudMSExchRecipientDisplayType isn't visible from the Microsoft Entra ID side and can only be viewed using Exchange Online cmdlet [Get-Recipient](/en-us/powershell/module/exchange/get-recipient).
+CloudMSExchRecipientDisplayType isn't visible from the Microsoft Entra ID side and can only be viewed using Exchange Online cmdlet [Get-Recipient](https://learn.microsoft.com/en-us/powershell/module/exchange/get-recipient).
 
 Example:
 
@@ -114,4 +114,4 @@ The ProxyCalc logic has some additional behaviors for advanced scenarios not doc
 
 ### Quarantined attribute values
 
-Shadow attributes are also used when there are duplicate attribute values. For more information, see [duplicate attribute resiliency](how-to-connect-syncservice-duplicate-attribute-resiliency).
+Shadow attributes are also used when there are duplicate attribute values. For more information, see [duplicate attribute resiliency](how-to-connect-syncservice-duplicate-attribute-resiliency.md).

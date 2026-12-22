@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Authorize an agent according to the resource it needs to access: Azure roles govern Azure resources, Microsoft Entra roles govern directory administration, and API permissions govern calls to Microsoft Graph and other APIs. Microsoft Entra Agent ID restricts high-privilege assignments to limit what an autonomous agent can do.
 
-This article explains those downstream permission controls. Permissions to call a downstream API don't determine who can invoke the agent itself; for that separate boundary, see [Control access to agents with app roles](control-user-access-agents).
+This article explains those downstream permission controls. Permissions to call a downstream API don't determine who can invoke the agent itself; for that separate boundary, see [Control access to agents with app roles](control-user-access-agents.md).
 
 ## Why agent identity authorization is important
 
@@ -54,7 +54,7 @@ Microsoft has created the Agent ID Administrator and Agent ID Developer roles fo
 
 ## Microsoft Entra roles allowed for agents
 
-The following is the list of [Microsoft Entra roles](../identity/role-based-access-control/permissions-reference) that can be assigned to agent identities:
+The following is the list of [Microsoft Entra roles](../identity/role-based-access-control/permissions-reference.md) that can be assigned to agent identities:
 
 - AI Administrator
 - Attack Payload Author
@@ -162,28 +162,28 @@ What's blocked are the tenant-scoped privileges that go beyond a single user or 
 
 ## When to Use Azure roles, Microsoft Entra roles, or Microsoft Graph permissions
 
-Depending on what an agent needs to do, administrators can grant access in different ways to keep the scope appropriate. This includes assigning Azure roles, Microsoft Entra roles, OAuth permission grants including Graph permissions, application role assignments, [access package assignments](agent-access-packages), and group memberships.
+Depending on what an agent needs to do, administrators can grant access in different ways to keep the scope appropriate. This includes assigning Azure roles, Microsoft Entra roles, OAuth permission grants including Graph permissions, application role assignments, [access package assignments](agent-access-packages.md), and group memberships.
 
 ### Azure roles
 
-**If an agent needs to access Azure resources**: Assign Azure roles for those specific resources. For example, **Key Vault Reader** allows reading vault metadata, not secret values. Reading secret values requires a data-plane role such as **Key Vault Secrets User** on a vault configured for Azure RBAC. Assign the role at the narrowest required scope. For more information, see [Azure built-in roles for Key Vault](/en-us/azure/role-based-access-control/built-in-roles/security#key-vault-secrets-user) and [Assign Azure roles using the Azure portal](/en-us/azure/role-based-access-control/role-assignments-portal).
+**If an agent needs to access Azure resources**: Assign Azure roles for those specific resources. For example, **Key Vault Reader** allows reading vault metadata, not secret values. Reading secret values requires a data-plane role such as **Key Vault Secrets User** on a vault configured for Azure RBAC. Assign the role at the narrowest required scope. For more information, see [Azure built-in roles for Key Vault](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/security#key-vault-secrets-user) and [Assign Azure roles using the Azure portal](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal).
 
 ### Microsoft Entra roles
 
-**If an agent needs to perform directory-level actions**: Use Microsoft Entra roles only if a suitable lower privileged role exists. For example, if an agent just needs to read basic directory info, you might use a Directory Reader-type role. If you need to grant an agent write access, review the implications and select the least privileged role. There might not be an appropriate built-in role that isn't blocked. In those cases, you might choose to rely on Microsoft Graph permissions instead (with the understanding of their limits). For more information, see [Assign Microsoft Entra roles](../identity/role-based-access-control/manage-roles-portal).
+**If an agent needs to perform directory-level actions**: Use Microsoft Entra roles only if a suitable lower privileged role exists. For example, if an agent just needs to read basic directory info, you might use a Directory Reader-type role. If you need to grant an agent write access, review the implications and select the least privileged role. There might not be an appropriate built-in role that isn't blocked. In those cases, you might choose to rely on Microsoft Graph permissions instead (with the understanding of their limits). For more information, see [Assign Microsoft Entra roles](../identity/role-based-access-control/manage-roles-portal.md).
 
 ### Delegated Microsoft Graph permissions
 
-**If an agent acts on behalf of a user (user-centric scenarios)**: Use delegated Microsoft Graph permissions. These require user or administrator consent, and the agent can't exceed the user's access. For example, an agent scheduling meetings for Alice uses delegated calendar API permissions. A hosted agent's OBO flow can't display an interactive consent prompt; configure consent before the downstream call. For supported consent paths, see [Grant delegated permissions to an agent identity](grant-agent-access-microsoft-365).
+**If an agent acts on behalf of a user (user-centric scenarios)**: Use delegated Microsoft Graph permissions. These require user or administrator consent, and the agent can't exceed the user's access. For example, an agent scheduling meetings for Alice uses delegated calendar API permissions. A hosted agent's OBO flow can't display an interactive consent prompt; configure consent before the downstream call. For supported consent paths, see [Grant delegated permissions to an agent identity](grant-agent-access-microsoft-365.md).
 
 ### Microsoft Graph application permissions
 
 **If an agent runs autonomously across the tenant (service scenarios)**: Use Microsoft Graph application permissions sparingly. Grant only the specific app permissions needed, and only if they aren't high-privilege. For example, an agent that generates organizational org-charts might need User.Read.All app permission to read all profiles – that could be acceptable (and isn't on the blocked list), whereas User.ReadWrite.All would be rejected.
 
-Always review the permission's scope: tenant-wide read access might be fine for certain data, but tenant-wide write or control isn't allowed for agents. Administrators must explicitly consent to any app permission an agent gets, so there's an opportunity to review these requests carefully. For more information, see [Overview of permissions and consent in the Microsoft identity platform](../identity-platform/permissions-consent-overview).
+Always review the permission's scope: tenant-wide read access might be fine for certain data, but tenant-wide write or control isn't allowed for agents. Administrators must explicitly consent to any app permission an agent gets, so there's an opportunity to review these requests carefully. For more information, see [Overview of permissions and consent in the Microsoft identity platform](../identity-platform/permissions-consent-overview.md).
 
 ## Inheritable permissions for agent identities
 
 Multi-instance agent identity blueprints support inheritable permissions, which let administrators configure eligible blueprint grants for use by child agent identities. This capability reduces repeated consent setup across a fleet. A single-instance blueprint has no blueprint principal; grant permissions directly to its agent identity instead.
 
-For more information about how inheritable permissions, required resource access, and direct grants work together, see [Inheritable permissions](concept-inheritable-permissions).
+For more information about how inheritable permissions, required resource access, and direct grants work together, see [Inheritable permissions](concept-inheritable-permissions.md).

@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 The following documentation provides configuration and tutorial information. It demonstrates how the generic PowerShell connector and the Extensible Connectivity (ECMA) Connector host are used to integrate Microsoft Entra ID with external systems that offer Windows PowerShell-based APIs.
 
-For additional information, see [Windows PowerShell Connector technical reference](/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-powershell)
+For additional information, see [Windows PowerShell Connector technical reference](https://learn.microsoft.com/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-powershell)
 
 ## Prerequisites for provisioning via PowerShell
 
@@ -57,7 +57,7 @@ The connector provides a bridge between the capabilities of the ECMA Connector H
 - Windows PowerShell 2.0, 3.0, or 4.0
 - Connectivity between hosting server, the connector, and the target system that the PowerShell scripts interact with.
 - The execution policy on the server must be configured to allow the connector to run Windows PowerShell scripts. Unless the scripts the connector runs are digitally signed, configure the execution policy by running this command:`Set-ExecutionPolicy -ExecutionPolicy RemoteSigned`
-- Deploying this connector requires one or more PowerShell scripts. Some Microsoft products may provide scripts for use with this connector, and the support statement for those scripts would be provided by that product. If you're developing your own scripts for use with this connector, you need to have familiarity with the [Extensible Connectivity Management Agent API](/en-us/previous-versions/windows/desktop/forefront-2010/hh859557%28v=vs.100%29?redirectedfrom=MSDN) to develop and maintain those scripts. If you're integrating with third party systems using your own scripts in a production environment, we recommend you work with the third party vendor or a deployment partner for help, guidance and support for this integration.
+- Deploying this connector requires one or more PowerShell scripts. Some Microsoft products may provide scripts for use with this connector, and the support statement for those scripts would be provided by that product. If you're developing your own scripts for use with this connector, you need to have familiarity with the [Extensible Connectivity Management Agent API](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/forefront-2010/hh859557%28v=vs.100%29?redirectedfrom=MSDN) to develop and maintain those scripts. If you're integrating with third party systems using your own scripts in a production environment, we recommend you work with the third party vendor or a deployment partner for help, guidance and support for this integration.
 
 ### Cloud requirements
 
@@ -69,10 +69,10 @@ The connector provides a bridge between the capabilities of the ECMA Connector H
 
 If you've downloaded the provisioning agent and configured it for another on-premises application, then continue reading in the next section.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync** &gt; **Agents**.
 
-[![Screenshot of new UX screen.](../../includes/media/entra-cloud-sync-how-to-install/new-ux-1.png)](../../includes/media/entra-cloud-sync-how-to-install/new-ux-1.png#lightbox)
+[![Screenshot of new UX screen.](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/new-ux-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/new-ux-1.png#lightbox)
 
 1. Select **Download on-premises agent**, review the terms of service, then select **Accept terms & download**.
 
@@ -82,12 +82,12 @@ If you've downloaded the provisioning agent and configured it for another on-pre
 2. Open the provisioning agent installer, agree to the terms of service, and select **Install**.
 3. When the Microsoft Entra provisioning agent configuration wizard opens, continue to the **Select Extension** tab and select **On-premises application provisioning** when prompted for the extension you want to enable.
 4. The provisioning agent uses the operating system's web browser to display a popup window for you to authenticate to Microsoft Entra ID, and potentially also your organization's identity provider. If you're using Internet Explorer as the browser on Windows Server, then you may need to add Microsoft web sites to your browser's trusted site list to allow JavaScript to run correctly.
-5. Provide credentials for a Microsoft Entra administrator when you're prompted to authorize. The user is required to have at least the [Hybrid Identity Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator) role.
+5. Provide credentials for a Microsoft Entra administrator when you're prompted to authorize. The user is required to have at least the [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role.
 6. Select **Confirm** to confirm the setting. Once installation is successful, you can select **Exit**, and also close the Provisioning Agent Package installer.
 
 ## Configure the On-premises ECMA app
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select **New application**.
 4. Search for the **On-premises ECMA app** application, give the app a name, and select **Create** to add it to your tenant.
@@ -133,7 +133,7 @@ Before you can create the PowerShell connector for this tutorial, you need to co
     | Secret Token | Enter your secret token here. It should be 12 characters minimum. |
     | Extension DLL | For the PowerShell connector, select **Microsoft.IAM.Connector.PowerShell.dll**. |
 
-[![Screenshot of general screen.](media/on-premises-powershell-connector/powershell-1.png)](media/on-premises-powershell-connector/powershell-1.png#lightbox)
+[![Screenshot of general screen.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-powershell-connector/powershell-1.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-powershell-connector/powershell-1.png#lightbox)
 
 ### Connectivity
 
@@ -141,7 +141,7 @@ The connectivity tab allows you to supply configuration parameters for connectin
 
 - On the **Connectivity** page, all of the information should be populated. The table is provided as reference. Select **Next**.
 
-[![Screenshot of the connectivity screen.](media/on-premises-powershell-connector/powershell-2.png)](media/on-premises-powershell-connector/powershell-2.png#lightbox)
+[![Screenshot of the connectivity screen.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-powershell-connector/powershell-2.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-powershell-connector/powershell-2.png#lightbox)
 
 | Parameter | Value | Purpose |
 | --- | --- | --- |
@@ -151,7 +151,7 @@ The connectivity tab allows you to supply configuration parameters for connectin
 | Password | &lt;Blank&gt; | Password of the credential to store for use when the connector is run. |
 | Impersonate Connector Account | Unchecked | When true, the synchronization service runs the Windows PowerShell scripts in the context of the credentials supplied. When possible, it's recommended that the **$Credentials** parameter is passed to each script is used instead of impersonation. |
 | Load User Profile When Impersonating | Unchecked | Instructs Windows to load the user profile of the connector’s credentials during impersonation. If the impersonated user has a roaming profile, the connector doesn't load the roaming profile. |
-| Logon Type When Impersonating | None | Logon type during impersonation. For more information, see the [dwLogonType](/en-us/windows/win32/api/winbase/nf-winbase-logonusera#parameters) documentation. |
+| Logon Type When Impersonating | None | Logon type during impersonation. For more information, see the [dwLogonType](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-logonusera#parameters) documentation. |
 | Signed Scripts Only | Unchecked | If true, the Windows PowerShell connector validates that each script has a valid digital signature. If false, ensure that the Synchronization Service server’s Windows PowerShell execution policy is RemoteSigned or Unrestricted. |
 | Common Module Script Name (with extension) | xADSyncPSConnectorModule.psm1 | The connector allows you to store a shared Windows PowerShell module in the configuration. When the connector runs a script, it extracts the Windows PowerShell module to the file system so that each script can import it. |
 | Common Module Script | [AD Sync PowerShell Connector Module code](https://github.com/microsoft/MIMPowerShellConnectors/blob/master/src/ECMA2HostCSV/Scripts/CommonModule.psm1) as value. This module will be automatically created by the ECMA2Host when the connector is running. |  |
@@ -166,7 +166,7 @@ The capabilities tab defines the behavior and functionality of the connector. Th
 
 - On the **Capabilities** page, all of the information should be populated. The table is provided as reference. Select **Next**.
 
-[![Screenshot of the capabilities screen.](media/on-premises-powershell-connector/powershell-4.png)](media/on-premises-powershell-connector/powershell-4.png#lightbox)
+[![Screenshot of the capabilities screen.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-powershell-connector/powershell-4.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-powershell-connector/powershell-4.png#lightbox)
 
 | Parameter | Value | Purpose |
 | --- | --- | --- |
@@ -193,7 +193,7 @@ The Global Parameters tab enables you to configure the Windows PowerShell script
 
 - On the **Global Parameters** page, all of the information should be populated. The table is provided as reference. Select **Next**.
 
-[![Screenshot of the global screen.](media/on-premises-powershell-connector/powershell-5.png)](media/on-premises-powershell-connector/powershell-5.png#lightbox)
+[![Screenshot of the global screen.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-powershell-connector/powershell-5.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-powershell-connector/powershell-5.png#lightbox)
 
 | Parameter | Value |
 | --- | --- |
@@ -222,7 +222,7 @@ Configure the object types tab with the information provided in the table.
 
 - On the **Object types** page, all of the information should be populated. The table is provided as reference. Select **Next**.
 
-[![Screenshot of the object types screen.](media/on-premises-powershell-connector/powershell-13.png)](media/on-premises-powershell-connector/powershell-13.png#lightbox)
+[![Screenshot of the object types screen.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-powershell-connector/powershell-13.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-powershell-connector/powershell-13.png#lightbox)
 
 | Parameter | Value |
 | --- | --- |
@@ -244,7 +244,7 @@ Ensure that the following attributes are selected:
 - UserName
 - Email
 
-[![Screenshot of the select attributes screen.](media/on-premises-powershell-connector/powershell-15.png)](media/on-premises-powershell-connector/powershell-15.png#lightbox)
+[![Screenshot of the select attributes screen.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-powershell-connector/powershell-15.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-powershell-connector/powershell-15.png#lightbox)
 
 ### Deprovisioning
 
@@ -252,7 +252,7 @@ On the Deprovisioning page, you can specify if you wish to have Microsoft Entra 
 
 - On the **Deprovisioning** page, all of the information should be populated. The table is provided as reference. Select **Next**.
 
-[![Screenshot of the deprovisioning screen.](media/on-premises-powershell-connector/powershell-16.png)](media/on-premises-powershell-connector/powershell-16.png#lightbox)
+[![Screenshot of the deprovisioning screen.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-powershell-connector/powershell-16.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-powershell-connector/powershell-16.png#lightbox)
 
 ## Ensure ECMA2Host service is running and can read from file via PowerShell
 
@@ -283,7 +283,7 @@ Follow these steps to confirm the connector host is started and has identified a
 
     If the window had timed out, then you need to re-select the agent.
 
-    1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+    1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
     2. Browse to **Entra ID** &gt; **Enterprise apps**.
     3. Select the **On-premises ECMA app** application.
     4. Select **Provisioning**.
@@ -309,7 +309,7 @@ Note
 
 If the window had timed out, then you need to re-select the agent.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select the **On-premises ECMA app** application.
 4. Select **Provisioning**.
@@ -333,7 +333,7 @@ Now you need to map attributes between the representation of the user in Microso
 
 You'll use the Azure portal to configure the mapping between the Microsoft Entra user's attributes and the attributes that you previously selected in the ECMA Host configuration wizard.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select the **On-premises ECMA app** application.
 4. Select **Provisioning**.
@@ -358,7 +358,7 @@ You'll use the Azure portal to configure the mapping between the Microsoft Entra
     | Direct | mail | urn:ietf:params:scim:schemas:extension:ECMA2Host:2.0:User:Email |
     | Expression | Switch([IsSoftDeleted],, "False", "True", "True", "False") | urn:ietf:params:scim:schemas:extension:ECMA2Host:2.0:User:IsActive |
 
-    [![Screenshot of attribute mappings.](media/on-premises-powershell-connector/powershell-8.png)](media/on-premises-powershell-connector/powershell-8.png#lightbox)
+    [![Screenshot of attribute mappings.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-powershell-connector/powershell-8.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-powershell-connector/powershell-8.png#lightbox)
 11. Once all of the mappings have been added, select **Save**.
 
 ## Assign users to an application
@@ -369,12 +369,12 @@ Important
 
 If you were signed in using a Hybrid Identity Administrator role, you need to sign-out and sign-in with an account that's at least the Application Administrator role for this section. The Hybrid Identity Administrator role doesn't have permissions to assign users to applications.
 
-If there are existing users in the InputFile.txt, then you should create application role assignments for those existing users. To learn more about how to create application role assignments in bulk, see [governing an application's existing users in Microsoft Entra ID](../../id-governance/identity-governance-applications-existing-users).
+If there are existing users in the InputFile.txt, then you should create application role assignments for those existing users. To learn more about how to create application role assignments in bulk, see [governing an application's existing users in Microsoft Entra ID](../../id-governance/identity-governance-applications-existing-users.md).
 
 Otherwise, if there are no current users of the application, then select a test user from Microsoft Entra who will be provisioned to the application.
 
 1. Ensure that the user selected has all the properties, mapped to the required attributes of the schema.
-2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 3. Browse to **Entra ID** &gt; **Enterprise apps**.
 4. Select the **On-premises ECMA app** application.
 5. On the left, under **Manage**, select **Users and groups**.
@@ -387,7 +387,7 @@ Otherwise, if there are no current users of the application, then select a test 
 
 Now that your attributes are mapped and users are assigned, you can test on-demand provisioning with one of your users.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select the **On-premises ECMA app** application.
 4. Select **Provisioning**.

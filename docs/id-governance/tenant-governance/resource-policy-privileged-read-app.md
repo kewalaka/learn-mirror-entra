@@ -33,16 +33,16 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure a privileged-read app for Microsoft Entra resource policy (preview) - Microsoft Entra ID Governance
 
-Follow these steps to let resource policies read Microsoft Graph data through `fetchAsPolicy()`, independently of the caller's permissions. For function details, see [Read additional Microsoft Graph data](resource-policy-rego#read-additional-microsoft-graph-data).
+Follow these steps to let resource policies read Microsoft Graph data through `fetchAsPolicy()`, independently of the caller's permissions. For function details, see [Read additional Microsoft Graph data](resource-policy-rego.md#read-additional-microsoft-graph-data).
 
 The trust values below apply to the global service. Confirm resource policy availability and trust values before using another cloud.
 
 ## Prerequisites
 
 - An existing single-tenant application registration and its service principal in the target tenant.
-- A work or school member account in that tenant that owns the application registration and has an active [Resource Policy Administrator](resource-policy-concepts#roles-and-api-permissions) role. Application ownership lets you manage its federated identity credential without a tenant-wide application administrator role. See [Create a federated identity credential](/en-us/graph/api/federatedidentitycredential-post).
+- A work or school member account in that tenant that owns the application registration and has an active [Resource Policy Administrator](resource-policy-concepts.md#roles-and-api-permissions) role. Application ownership lets you manage its federated identity credential without a tenant-wide application administrator role. See [Create a federated identity credential](https://learn.microsoft.com/en-us/graph/api/federatedidentitycredential-post).
 - [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer), signed in to that tenant with this account, with admin consent for the delegated `Application.ReadWrite.All` and `ResourcePolicyConfiguration.ReadWrite.All` permissions for the setup requests.
-- An administrator with the [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator) role to [grant tenant-wide admin consent](../../identity/enterprise-apps/grant-admin-consent) for the read application's Microsoft Graph **application permissions**.
+- An administrator with the [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator) role to [grant tenant-wide admin consent](../../identity/enterprise-apps/grant-admin-consent.md) for the read application's Microsoft Graph **application permissions**.
 - The read application's permission list, determined from the Microsoft Graph API reference for each read your policies make. The live-read validation example uses the `Application.Read.All` application permission.
 
 Activate any eligible roles through Privileged Identity Management (PIM) before starting. Graph Explorer's delegated setup permissions are separate from the privileged-read application's application permissions.
@@ -87,13 +87,13 @@ Continue with the following Graph Explorer procedures using the application owne
 
 ### Create the federated identity credential
 
-1. In Graph Explorer, call [getFederatedIdentityCredentialSubject](/en-us/graph/api/resourcepolicyconfiguration-getfederatedidentitycredentialsubject?view=graph-rest-beta&amp;preserve-view=true). Use the application's client ID:
+1. In Graph Explorer, call [getFederatedIdentityCredentialSubject](https://learn.microsoft.com/en-us/graph/api/resourcepolicyconfiguration-getfederatedidentitycredentialsubject?view=graph-rest-beta&preserve-view=true). Use the application's client ID:
 
     ```http
     GET https://graph.microsoft.com/beta/admin/resourcePolicy/configuration/getFederatedIdentityCredentialSubject(appId='<application-client-id>')
     ```
 2. Copy the response's `value` exactly. The subject is specific to the tenant and app; don't construct it or reuse another app's subject.
-3. [Create the credential](/en-us/graph/api/federatedidentitycredential-post) with the following request. Replace every placeholder, using the application object's ID in the path:
+3. [Create the credential](https://learn.microsoft.com/en-us/graph/api/federatedidentitycredential-post) with the following request. Replace every placeholder, using the application object's ID in the path:
 
     ```http
     POST https://graph.microsoft.com/v1.0/applications/<application-object-id>/federatedIdentityCredentials
@@ -136,7 +136,7 @@ Match issuer, subject, and audience exactly, including case. Don't use `common`,
     ```
 3. Read the configuration again and confirm the intended app ID is saved.
 
-For initial configuration, omit `If-Match` because the empty configuration has no ETag. For later updates, use the latest ETag; after `412 Precondition Failed`, reread the configuration before retrying. See [Update resourcePolicyConfiguration](/en-us/graph/api/resourcepolicyconfiguration-update?view=graph-rest-beta&amp;preserve-view=true).
+For initial configuration, omit `If-Match` because the empty configuration has no ETag. For later updates, use the latest ETag; after `412 Precondition Failed`, reread the configuration before retrying. See [Update resourcePolicyConfiguration](https://learn.microsoft.com/en-us/graph/api/resourcepolicyconfiguration-update?view=graph-rest-beta&preserve-view=true).
 
 Configure the application before creating or updating a policy definition that uses `fetchAsPolicy()`.
 
@@ -146,8 +146,8 @@ After configuring the app or changing its credentials or consent, use this test 
 
 For this validation, you need:
 
-- A work or school account in the target tenant with an active [Resource Policy Administrator](resource-policy-concepts#roles-and-api-permissions) role.
-- The [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation), with admin consent for Microsoft Graph PowerShell's delegated `ResourcePolicyEvaluation.Read.All` and `ResourcePolicyDefinition.ReadWrite.All` permissions. A grant to Graph Explorer doesn't grant these permissions to Microsoft Graph PowerShell.
+- A work or school account in the target tenant with an active [Resource Policy Administrator](resource-policy-concepts.md#roles-and-api-permissions) role.
+- The [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation), with admin consent for Microsoft Graph PowerShell's delegated `ResourcePolicyEvaluation.Read.All` and `ResourcePolicyDefinition.ReadWrite.All` permissions. A grant to Graph Explorer doesn't grant these permissions to Microsoft Graph PowerShell.
 - The configured privileged-read app with the consented `Application.Read.All`**application permission**, and an existing application's object ID in the same tenant. The evaluation client's permissions don't replace the app's permission.
 
 Activate an eligible role through Privileged Identity Management (PIM) before signing in. Run these steps in the same PowerShell session:
@@ -193,7 +193,7 @@ Activate an eligible role through Privileged Identity Management (PIM) before si
         isResultDetailed = $true
     }
     ```
-3. Submit the request to [evaluatePolicy](/en-us/graph/api/resourcepolicyroot-evaluatepolicy?view=graph-rest-beta&amp;preserve-view=true). The request omits `fetchResponses` so that the service performs a real read, not a simulated response:
+3. Submit the request to [evaluatePolicy](https://learn.microsoft.com/en-us/graph/api/resourcepolicyroot-evaluatepolicy?view=graph-rest-beta&preserve-view=true). The request omits `fetchResponses` so that the service performs a real read, not a simulated response:
 
     ```powershell
     $result = Invoke-MgGraphRequest -Method POST `
@@ -236,4 +236,4 @@ This change disables privileged reads tenant-wide and affects every policy that 
     }
     ```
 
-For configuration or read failures, see [Troubleshoot unexpected results](resource-policy-test-troubleshoot#troubleshoot-unexpected-results). Don't treat a failed read as evidence of compliance; test how your policies handle read errors.
+For configuration or read failures, see [Troubleshoot unexpected results](resource-policy-test-troubleshoot.md#troubleshoot-unexpected-results). Don't treat a failed read as evidence of compliance; test how your policies handle read errors.

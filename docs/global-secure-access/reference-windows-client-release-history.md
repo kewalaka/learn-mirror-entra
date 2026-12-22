@@ -43,9 +43,9 @@ Starting in January 2027, the client also receives upgrades through Windows Upda
 
 You can download the current version of the Global Secure Access client from the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Client download**.
-3. Select **Download Client**. [![Screenshot of the client download screen with the Download Client button highlighted.](media/reference-windows-client-release-history/client-download-screen.png)](media/reference-windows-client-release-history/client-download-screen.png#lightbox)
+3. Select **Download Client**. [![Screenshot of the client download screen with the Download Client button highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/reference-windows-client-release-history/client-download-screen.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/reference-windows-client-release-history/client-download-screen.png#lightbox)
 
 ## Automatic upgrades from Windows Update
 
@@ -93,7 +93,7 @@ Released for download on October 19, 2026.
 
 ### Functional changes
 
-- Adds support for [Web sign-in for Windows](/en-us/windows/security/identity-protection/web-sign-in).
+- Adds support for [Web sign-in for Windows](https://learn.microsoft.com/en-us/windows/security/identity-protection/web-sign-in).
 - When Private Access is enabled and the device isn't directly connected to the corporate network, Windows Firewall doesn't activate the domain profile.
 - The **Forwarding profile** tab in the **Advanced diagnostics** tool displays the name of each traffic forwarding profile as it appears in the Microsoft Entra admin center.
 - Adds support for Conditional Access sign-in frequency for Private Access applications.
@@ -157,7 +157,7 @@ Released for download on April 27, 2026.
 
 ### Functional changes
 
-- The **Sign Out** button shows by default only on Microsoft Entra-registered devices. For Microsoft Entra-joined devices, the option is hidden and you can show it by setting a registry key. For details, see [Hide or unhide system tray menu buttons](how-to-install-windows-client#hide-or-unhide-system-tray-menu-buttons).
+- The **Sign Out** button shows by default only on Microsoft Entra-registered devices. For Microsoft Entra-joined devices, the option is hidden and you can show it by setting a registry key. For details, see [Hide or unhide system tray menu buttons](how-to-install-windows-client.md#hide-or-unhide-system-tray-menu-buttons).
 - The **Sign Out** button is now in the user interface in the account control in the main Global Secure Access client window. It's no longer available in the system tray menu.
 - A user can sign out from the Global Secure Access client and sign in as a different user in a different tenant onboarded to Global Secure Access.
 - When the client is signed out, the **Sign In** button replaces **Sign Out** in the account control in the main Global Secure Access client window.
@@ -179,7 +179,7 @@ Released for download on February 9, 2026.
 
 ### Functional changes
 
-- Support for Private Access for Microsoft Entra-registered devices (preview). For more information, see [Bring Your Own Device](concept-bring-your-own-device).
+- Support for Private Access for Microsoft Entra-registered devices (preview). For more information, see [Bring Your Own Device](concept-bring-your-own-device.md).
 - Removes **Device is Microsoft Entra Joined** and **Entra user signed in to Windows** from health check tests since these checks are no longer prerequisites. The client supports Microsoft Entra-registered devices.
 - Optimizes Intelligent Local Access (ILA) detection by reevaluating the status on each network change.
 - The client interface adds **Join type** to indicate whether the device is registered or joined to the user's Microsoft Entra ID tenant.
@@ -203,10 +203,10 @@ Released for download on December 3, 2025.
 
 ### Functional changes
 
-- Support for [Intelligent Local Access](enable-intelligent-local-access).
-- Support for [B2B guest access](concept-external-user-access).
+- Support for [Intelligent Local Access](enable-intelligent-local-access.md).
+- Support for [B2B guest access](concept-external-user-access.md).
 - The client package includes a `tracert` tool.
-- Support to display the **Disable Private Access** button when the **Disable** button is hidden. For details, see [Hide or unhide system tray menu buttons](how-to-install-windows-client#hide-or-unhide-system-tray-menu-buttons).
+- Support to display the **Disable Private Access** button when the **Disable** button is hidden. For details, see [Hide or unhide system tray menu buttons](how-to-install-windows-client.md#hide-or-unhide-system-tray-menu-buttons).
 - The Global Secure Access interface includes a **View account** link to the user's Microsoft Entra **My Account** homepage.
 
 ### Other changes

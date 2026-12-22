@@ -46,11 +46,11 @@ Cross-tenant delegated administration has two permission layers:
 
 ### Relationship-level permissions
 
-Before delegated administrators can access a governed tenant, a [governance relationship](governance-relationships) (or GDAP relationship) is established between the governing tenant and the governed tenant. This relationship establishes the trust boundary and defines the delegated administration policies: the roles and permissions available to administrators from the governing tenant.
+Before delegated administrators can access a governed tenant, a [governance relationship](governance-relationships.md) (or GDAP relationship) is established between the governing tenant and the governed tenant. This relationship establishes the trust boundary and defines the delegated administration policies: the roles and permissions available to administrators from the governing tenant.
 
-In Tenant Governance, delegated administration roles are defined in a [governance policy template](governance-policy-templates). The template identifies the Microsoft Entra built-in roles that are enabled for administration and maps those roles to security groups in the governing tenant. When the relationship is established, remote tenant groups (or group proxies) are created in the governed tenant. Each group proxy maps back to a security group in the governing tenant, so you manage membership in the governing tenant while access is represented in the governed tenant. The roles assigned to these group proxies, as defined in the relationship, are GDAP role assignments.
+In Tenant Governance, delegated administration roles are defined in a [governance policy template](governance-policy-templates.md). The template identifies the Microsoft Entra built-in roles that are enabled for administration and maps those roles to security groups in the governing tenant. When the relationship is established, remote tenant groups (or group proxies) are created in the governed tenant. Each group proxy maps back to a security group in the governing tenant, so you manage membership in the governing tenant while access is represented in the governed tenant. The roles assigned to these group proxies, as defined in the relationship, are GDAP role assignments.
 
-For more information about relationship-level permissions in Partner Center, see [Granular delegated admin privileges (GDAP)](/en-us/partner-center/customers/gdap-introduction).
+For more information about relationship-level permissions in Partner Center, see [Granular delegated admin privileges (GDAP)](https://learn.microsoft.com/en-us/partner-center/customers/gdap-introduction).
 
 ### Workload-specific permissions
 
@@ -69,7 +69,7 @@ The following table summarizes how each permission type is configured and contro
 | Defender RBAC or Unified RBAC roles | In the governed (customer) tenant, after the relationship exists | An admin in the governed (customer) tenant | Access to Defender or related workload permissions |
 | Security group membership | In the governing (partner) tenant | The governing (partner) tenant | Which partner users receive the delegated access that the group represents |
 
-For more information about delegated administration in Microsoft Defender, see [Configure delegated access with governance relationships for multitenant organizations](/en-us/unified-secops/governance-relationships).
+For more information about delegated administration in Microsoft Defender, see [Configure delegated access with governance relationships for multitenant organizations](https://learn.microsoft.com/en-us/unified-secops/governance-relationships).
 
 ## Recommended practices for customers
 
@@ -85,11 +85,11 @@ If a governing tenant admin asks you to assign permissions to a remote tenant gr
 
 ### Monitor delegated administrator activity
 
-Use the governed tenant's sign-in logs and audit logs to monitor administrator activity. A governed tenant can track governing tenant administrator activity in its sign-in and audit logs. For more information, see [Monitor governing tenant admin activity in a governed tenant](how-to-monitor-governing-activity).
+Use the governed tenant's sign-in logs and audit logs to monitor administrator activity. A governed tenant can track governing tenant administrator activity in its sign-in and audit logs. For more information, see [Monitor governing tenant admin activity in a governed tenant](how-to-monitor-governing-activity.md).
 
 ### Use preventive controls where available
 
-For Azure role assignments, consider using [Azure Policy](/en-us/azure/governance/policy/overview) to restrict assignments to remote tenant groups if your organization doesn't want tenant administrators to grant those permissions.
+For Azure role assignments, consider using [Azure Policy](https://learn.microsoft.com/en-us/azure/governance/policy/overview) to restrict assignments to remote tenant groups if your organization doesn't want tenant administrators to grant those permissions.
 
 ## Recommended practices for partners and governing tenants
 
@@ -103,4 +103,4 @@ Assign named security groups to delegated administration roles, and manage techn
 
 ### Monitor for unexpected workload assignments
 
-Establish a process to detect and review workload-specific role assignments to remote tenant groups, such as Azure and Defender role assignments. Consider aggregating Azure logs and Microsoft 365 logs through [Log Analytics](/en-us/azure/azure-monitor/logs/log-analytics-overview). To find Azure and Defender role assignments in your audit logs, see [Microsoft Defender XDR auditing](/en-us/defender-xdr/microsoft-xdr-auditing).
+Establish a process to detect and review workload-specific role assignments to remote tenant groups, such as Azure and Defender role assignments. Consider aggregating Azure logs and Microsoft 365 logs through [Log Analytics](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview). To find Azure and Defender role assignments in your audit logs, see [Microsoft Defender XDR auditing](https://learn.microsoft.com/en-us/defender-xdr/microsoft-xdr-auditing).

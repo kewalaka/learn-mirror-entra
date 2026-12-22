@@ -41,7 +41,7 @@ In this article, you learn how to integrate Alibaba Cloud Service (Role-based SS
 - Enable your users to be automatically signed-in to Alibaba Cloud Service (Role-based SSO) with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Alibaba Cloud Service is available in the following [national cloud deployments](/en-us/graph/deployments).
+Alibaba Cloud Service is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Alibaba Cloud Service (Role-based SSO) single sign-on (SSO) enabled subscription.
 
@@ -69,15 +69,15 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Alibaba Cloud Service (Role-based SSO) into Microsoft Entra ID, you need to add Alibaba Cloud Service (Role-based SSO) from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Alibaba Cloud Service (Role-based SSO)** in the search box.
 4. Select **Alibaba Cloud Service (Role-based SSO)** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 5. On the **Alibaba Cloud Service (Role-based SSO)** page, select **Properties** in the left-side navigation pane, and copy the **object ID** and save it on your computer for subsequent use.
 
-    ![Properties config](media/alibaba-cloud-service-role-based-sso-tutorial/properties.png)
+    ![Properties config](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/alibaba-cloud-service-role-based-sso-tutorial/properties.png)
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Alibaba Cloud Service (Role-based SSO)
 
@@ -97,12 +97,12 @@ To configure and test Microsoft Entra SSO with Alibaba Cloud Service (Role-based
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Alibaba Cloud Service (Role-based SSO)** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the edit/pen icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you have **Service Provider metadata file**, perform the following steps:
 
     a. Select **Upload metadata file**.
@@ -119,17 +119,17 @@ Follow these steps to enable Microsoft Entra SSO.
     Note
 
     If the **Identifier** and **Reply URL** values don't get auto populated, then fill in the values manually according to your requirement.
-6. Alibaba Cloud Service (Role-based SSO) require roles to be configured in Microsoft Entra ID. The role claim is pre-configured so you don't have to configure it but you still need to create them in Microsoft Entra ID using this [article](../../identity-platform/howto-add-app-roles-in-apps#app-roles-ui).
+6. Alibaba Cloud Service (Role-based SSO) require roles to be configured in Microsoft Entra ID. The role claim is pre-configured so you don't have to configure it but you still need to create them in Microsoft Entra ID using this [article](../../identity-platform/howto-add-app-roles-in-apps.md#app-roles-ui).
 7. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 8. On the **Set up Alibaba Cloud Service (Role-based SSO)** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Role-Based Single Sign-On in Alibaba Cloud Service
 
@@ -150,24 +150,24 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     1. Sign in to the [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer).
     2. Select **modify permissions** to obtain required permissions for creating a role.
 
-        ![Graph config1](media/alibaba-cloud-service-role-based-sso-tutorial/graph01.png)
+        ![Graph config1](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/alibaba-cloud-service-role-based-sso-tutorial/graph01.png)
     3. Select the following permissions from the list and select **Modify Permissions**, as shown in the following figure.
 
-        ![Graph config2](media/alibaba-cloud-service-role-based-sso-tutorial/graph02.png)
+        ![Graph config2](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/alibaba-cloud-service-role-based-sso-tutorial/graph02.png)
 
         Note
 
         After permissions are granted, sign in to the Graph Explorer again.
     4. On the Graph Explorer page, select **GET** from the first drop-down list and **beta** from the second drop-down list. Then enter `https://graph.microsoft.com/beta/servicePrincipals` in the field next to the drop-down lists, and select **Run Query**.
 
-        ![Graph config3](media/alibaba-cloud-service-role-based-sso-tutorial/graph03.png)
+        ![Graph config3](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/alibaba-cloud-service-role-based-sso-tutorial/graph03.png)
 
         Note
 
         If you're using multiple directories, you can enter `https://graph.microsoft.com/beta/contoso.com/servicePrincipals` in the field of the query.
     5. In the **Response Preview** section, extract the appRoles property from the 'Service Principal' for subsequent use.
 
-        ![Graph config4](media/alibaba-cloud-service-role-based-sso-tutorial/graph05.png)
+        ![Graph config4](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/alibaba-cloud-service-role-based-sso-tutorial/graph05.png)
 
         Note
 
@@ -220,17 +220,17 @@ In this section, you create a user called Britta Simon in Alibaba Cloud Service 
 
 After the preceding configurations are completed, test Alibaba Cloud Service (Role-based SSO) by following these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Alibaba Cloud Service (Role-based SSO)**.
 3. Select **Single sign-on**, and select **Test**.
 
-    ![Test config1](media/alibaba-cloud-service-role-based-sso-tutorial/test03.png)
+    ![Test config1](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/alibaba-cloud-service-role-based-sso-tutorial/test03.png)
 4. Select **Sign in as current user**.
 
-    ![Test config2](media/alibaba-cloud-service-role-based-sso-tutorial/test04.png)
+    ![Test config2](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/alibaba-cloud-service-role-based-sso-tutorial/test04.png)
 5. On the account selection page, select u2.
 
-    ![Test config3](media/alibaba-cloud-service-role-based-sso-tutorial/test05.png)
+    ![Test config3](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/alibaba-cloud-service-role-based-sso-tutorial/test05.png)
 6. The following page is displayed, indicating that role-based SSO is successful.
 
-    ![Test config4](media/alibaba-cloud-service-role-based-sso-tutorial/test06.png)
+    ![Test config4](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/alibaba-cloud-service-role-based-sso-tutorial/test06.png)

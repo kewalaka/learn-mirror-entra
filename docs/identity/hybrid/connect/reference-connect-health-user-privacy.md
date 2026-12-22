@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra Connect Health and user privacy - Microsoft Entra ID
 
-This article describes Microsoft Entra Connect Health and user privacy. For information about Microsoft Entra Connect and user privacy, see [User privacy and Microsoft Entra Connect](reference-connect-user-privacy).
+This article describes Microsoft Entra Connect Health and user privacy. For information about Microsoft Entra Connect and user privacy, see [User privacy and Microsoft Entra Connect](reference-connect-user-privacy.md).
 
 Note
 
@@ -48,7 +48,7 @@ Microsoft Entra Connect Health falls into the *data processor* category of GDPR 
 
 Microsoft Entra Connect Health doesn't generate reports, perform analytics, or provide insights beyond 30 days. Therefore, Microsoft Entra Connect Health doesn't store, process, or retain any data beyond 30 days. This design is compliant with the GDPR regulations, Microsoft privacy compliance regulations, and Microsoft Entra data retention policies.
 
-Servers that have active **Health service data is not up to date** error alerts for more than 30 consecutive days suggest that no data has reached Connect Health during that time. These servers will be disabled and not shown in the Connect Health portal. To re-enable the servers, you must uninstall and [reinstall the health agent](how-to-connect-health-agent-install). This doesn't apply to *warnings* for the same alert type. Warnings indicate that partial data is missing from the server you're alerted for.
+Servers that have active **Health service data is not up to date** error alerts for more than 30 consecutive days suggest that no data has reached Connect Health during that time. These servers will be disabled and not shown in the Connect Health portal. To re-enable the servers, you must uninstall and [reinstall the health agent](how-to-connect-health-agent-install.md). This doesn't apply to *warnings* for the same alert type. Warnings indicate that partial data is missing from the server you're alerted for.
 
 ## Disable data collection and monitoring
 
@@ -71,11 +71,11 @@ If you stop data collection and monitoring for an individual monitored server or
 
 ### Disable data collection and monitoring for a monitored server
 
-See [How to remove a server from Microsoft Entra Connect Health](how-to-connect-health-operations#delete-a-server-from-the-azure-ad-connect-health-service).
+See [How to remove a server from Microsoft Entra Connect Health](how-to-connect-health-operations.md#delete-a-server-from-the-azure-ad-connect-health-service).
 
 ### Disable data collection and monitoring for an instance of a monitored service
 
-See [How to remove a service instance from Microsoft Entra Connect Health](how-to-connect-health-operations#delete-a-service-instance-from-azure-ad-connect-health-service).
+See [How to remove a service instance from Microsoft Entra Connect Health](how-to-connect-health-operations.md#delete-a-service-instance-from-azure-ad-connect-health-service).
 
 ### Disable data collection and monitoring for all monitored services
 
@@ -86,18 +86,18 @@ If you want to stop data collection on a specific server, complete the steps to 
 1. In the main menu under **Configuration**, select **General Settings**.
 2. In the command bar, select **Stop Data Collection**. Other options for configuring the tenant settings are disabled after the process starts.
 
-    ![Screenshot that shows the command to stop data collection in the portal.](media/reference-connect-health-user-privacy/gdpr4.png)
+    ![Screenshot that shows the command to stop data collection in the portal.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/reference-connect-health-user-privacy/gdpr4.png)
 3. Check the list of onboarded services that are affected by stopping data collections.
 4. Enter the exact tenant name to enable the **Delete** button.
 5. Select **Delete** to initiate the deletion of all services. Microsoft Entra Connect Health will stop receiving, processing, and reporting any data that's sent from your onboarded services. The entire process of might take up to 24 hours. *This step isn't reversible*.
 
 When the process is finished, you won't see any registered services in Microsoft Entra Connect Health.
 
-![Screenshot that shows the message that appears after data collection is stopped.](media/reference-connect-health-user-privacy/gdpr5.png)
+![Screenshot that shows the message that appears after data collection is stopped.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/reference-connect-health-user-privacy/gdpr5.png)
 
 ## Re-enable data collection and monitoring
 
-To re-enable monitoring in Microsoft Entra Connect Health for a previously deleted monitored service, you must uninstall and [reinstall the health agent](how-to-connect-health-agent-install) on all the servers.
+To re-enable monitoring in Microsoft Entra Connect Health for a previously deleted monitored service, you must uninstall and [reinstall the health agent](how-to-connect-health-agent-install.md) on all the servers.
 
 ### Re-enable data collection and monitoring for all monitored services
 
@@ -110,7 +110,7 @@ The following steps are available beginning 24 hours after a disable action. Aft
 1. In the main menu under **Configuration**, select **General Settings**.
 2. In the command bar, select **Enable Data Collection**.
 
-    ![Screenshot that shows the Enable Data Collection command in the portal.](media/reference-connect-health-user-privacy/gdpr6.png)
+    ![Screenshot that shows the Enable Data Collection command in the portal.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/reference-connect-health-user-privacy/gdpr6.png)
 3. Enter the exact tenant name to activate the **Enable** button.
 4. Select **Enable** to grant permissions for data collection in the Microsoft Entra Connect Health service. The change will be applied shortly.
-5. Follow the [installation process](how-to-connect-health-agent-install) to reinstall the agent in the servers to be monitored. The services will be present in the portal.
+5. Follow the [installation process](how-to-connect-health-agent-install.md) to reinstall the agent in the servers to be monitored. The services will be present in the portal.

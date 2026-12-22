@@ -56,7 +56,7 @@ Note
 
 Action is only required for apps authenticating without a service principal found in the "Service principal sign-ins" (app-only) sign-in logs. *User* sign-in logs will include Microsoft applications and services that are authenticating without a service principal. Sign-ins and authentication without a service principal by Microsoft apps is expected, and no action is required by customers.
 
-First, you'll need to verify that access by the named applications to the resources listed is necessary. The application’s sign-in activity can be reviewed by the resource tenant’s administrator via [sign-in logs](../identity/monitoring-health/concept-sign-ins). The service principal ID of an application making a service principal-less authentication is shown as `00000000-0000-0000-0000-000000000000` in the sign-in logs of the resource tenant. 
+First, you'll need to verify that access by the named applications to the resources listed is necessary. The application’s sign-in activity can be reviewed by the resource tenant’s administrator via [sign-in logs](../identity/monitoring-health/concept-sign-ins.md). The service principal ID of an application making a service principal-less authentication is shown as `00000000-0000-0000-0000-000000000000` in the sign-in logs of the resource tenant. 
 
 1. Navigate to the [Microsoft Entra admin center](https://entra.microsoft.com/).
 2. On the left navigation panel, go to **Entra ID** &gt; **Monitoring & health** &gt; **Sign-in logs**.
@@ -65,13 +65,13 @@ First, you'll need to verify that access by the named applications to the resour
 5. Set the date range to **Last 1 month**.
 6. Click on a log entry to view the details, and identify the app's **Application ID**. You'll need this in the next step.
 
-[![Screenshot showing sign-in logs page of the Microsoft Entra admin center with filters applied to extract on SP-less auth sign ins.](media/retire-service-principal-less-authentication/sign-in-logs.png)](media/retire-service-principal-less-authentication/sign-in-logs.png#lightbox)
+[![Screenshot showing sign-in logs page of the Microsoft Entra admin center with filters applied to extract on SP-less auth sign ins.](https://learn.microsoft.com/en-us/entra/identity-platform/media/retire-service-principal-less-authentication/sign-in-logs.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/retire-service-principal-less-authentication/sign-in-logs.png#lightbox)
 
 ## Create a service principal
 
 Once you've identified an application authenticating without a service principal, use the details in the sign-in logs to decide whether it's expected and should continue to authenticate in your tenant.
 
-If you don't recognize the app and wish to block it, [create a service principal](/en-us/entra/identity/enterprise-apps/create-service-principal-cross-tenant?pivots=msgraph-powershell) for the app, and then [disable the service principal](/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal?pivots=portal). Disabling the app's service principal will block all future sign-in and authentication attempts by that app in your tenant.
+If you don't recognize the app and wish to block it, [create a service principal](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/create-service-principal-cross-tenant?pivots=msgraph-powershell) for the app, and then [disable the service principal](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal?pivots=portal). Disabling the app's service principal will block all future sign-in and authentication attempts by that app in your tenant.
 
 ## Verify the changes you made
 

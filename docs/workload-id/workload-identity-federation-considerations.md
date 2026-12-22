@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article describes important considerations, restrictions, and limitations for federated identity credentials on Microsoft Entra apps and user-assigned managed identities.
 
-For more information on the scenarios enabled by federated identity credentials, see [workload identity federation overview](workload-identity-federation).
+For more information on the scenarios enabled by federated identity credentials, see [workload identity federation overview](workload-identity-federation.md).
 
 ## General federated identity credential considerations
 
@@ -101,7 +101,7 @@ Creating multiple federated identity credentials under the same user-assigned ma
 
 When you use automation or Azure Resource Manager templates (ARM templates) to create federated identity credentials under the same parent identity, create the federated credentials sequentially. Federated identity credentials under different managed identities can be created in parallel without any restrictions.
 
-If federated identity credentials are provisioned in a loop, you can [provision them serially](/en-us/azure/azure-resource-manager/templates/copy-resources#serial-or-parallel) by setting *"mode": "serial"*.
+If federated identity credentials are provisioned in a loop, you can [provision them serially](https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/copy-resources#serial-or-parallel) by setting *"mode": "serial"*.
 
 You can also provision multiple new federated identity credentials sequentially using the *dependsOn* property. The following Azure Resource Manager template (ARM template) example creates three new federated identity credentials sequentially on a user-assigned managed identity by using the *dependsOn* property:
 
@@ -178,7 +178,7 @@ You can also provision multiple new federated identity credentials sequentially 
 
 *Applies to: applications and user-assigned managed identities*
 
-It's possible to use a deny [Azure Policy](/en-us/azure/governance/policy/overview) as in the following ARM template example:
+It's possible to use a deny [Azure Policy](https://learn.microsoft.com/en-us/azure/governance/policy/overview) as in the following ARM template example:
 
 ```json
 {
@@ -202,10 +202,10 @@ The following table describes limits on requests to the user-assigned managed id
 
 | Operation | Requests-per-second per Microsoft Entra tenant | Requests-per-second per subscription | Requests-per-second per resource |
 | --- | --- | --- | --- |
-| [Create or update](/en-us/rest/api/managedidentity/2022-01-31-preview/user-assigned-identities/create-or-update) requests | 10 | 2 | 0.25 |
-| [Get](/en-us/rest/api/managedidentity/2022-01-31-preview/user-assigned-identities/get) requests | 30 | 10 | 0.5 |
-| [List by resource group](/en-us/rest/api/managedidentity/2022-01-31-preview/user-assigned-identities/list-by-resource-group) or [List by subscription](/en-us/rest/api/managedidentity/2022-01-31-preview/user-assigned-identities/list-by-subscription) requests | 15 | 5 | 0.25 |
-| [Delete](/en-us/rest/api/managedidentity/2022-01-31-preview/user-assigned-identities/delete) requests | 10 | 2 | 0.25 |
+| [Create or update](https://learn.microsoft.com/en-us/rest/api/managedidentity/2022-01-31-preview/user-assigned-identities/create-or-update) requests | 10 | 2 | 0.25 |
+| [Get](https://learn.microsoft.com/en-us/rest/api/managedidentity/2022-01-31-preview/user-assigned-identities/get) requests | 30 | 10 | 0.5 |
+| [List by resource group](https://learn.microsoft.com/en-us/rest/api/managedidentity/2022-01-31-preview/user-assigned-identities/list-by-resource-group) or [List by subscription](https://learn.microsoft.com/en-us/rest/api/managedidentity/2022-01-31-preview/user-assigned-identities/list-by-subscription) requests | 15 | 5 | 0.25 |
+| [Delete](https://learn.microsoft.com/en-us/rest/api/managedidentity/2022-01-31-preview/user-assigned-identities/delete) requests | 10 | 2 | 0.25 |
 
 ## Errors
 

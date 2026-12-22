@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Provision users from SAP Human Capital Management (HCM) to Microsoft Entra ID - Microsoft Entra ID
 
-This article helps with planning to provision users from SAP HCM to Microsoft Entra ID, including architectural considerations for organizations [migrating from SAP IDM to Microsoft Entra](../../id-governance/scenarios/migrate-from-sap-idm).
+This article helps with planning to provision users from SAP HCM to Microsoft Entra ID, including architectural considerations for organizations [migrating from SAP IDM to Microsoft Entra](../../id-governance/scenarios/migrate-from-sap-idm.md).
 
 At a high level, this document describes three integration options for SAP HCM, including SAP HCM for SAP S/4HANA On-Premise:
 
@@ -45,7 +45,7 @@ At a high level, this document describes three integration options for SAP HCM, 
 
 There's also a fourth option,
 
-- Option 4: Organizations that use both SAP SuccessFactors and SAP HCM can also bring identities into Microsoft Entra ID, by using SAP Integration Suite to synchronize lists of workers between SAP HCM and SAP SuccessFactors. From there, you can bring identities for employees [from SuccessFactors into Microsoft Entra ID](sap-successfactors-inbound-provisioning-cloud-only-tutorial) or provision them [from SuccessFactors into on-premises Active Directory](sap-successfactors-inbound-provisioning-tutorial), by using Microsoft Entra ID connectors.
+- Option 4: Organizations that use both SAP SuccessFactors and SAP HCM can also bring identities into Microsoft Entra ID, by using SAP Integration Suite to synchronize lists of workers between SAP HCM and SAP SuccessFactors. From there, you can bring identities for employees [from SuccessFactors into Microsoft Entra ID](sap-successfactors-inbound-provisioning-cloud-only-tutorial.md) or provision them [from SuccessFactors into on-premises Active Directory](sap-successfactors-inbound-provisioning-tutorial.md), by using Microsoft Entra ID connectors.
 
 ## Terminology
 
@@ -83,7 +83,7 @@ WHERE p0.STAT2 = 3 and p0.ENDDA > SYSDATE()
 
 This section describes options that SAP HCM customers can consider for implementing inbound provisioning from SAP HCM to Microsoft Entra / on-premises Active Directory. Use the following decision tree to determine which option to use.
 
-![Diagram of SAP HCM to Entra ID decision tree workflow.](media/sap-hcm-microsoft-entra-identity-provisioning/diagram-sap-hcm-entra-identity-sync.png)
+![Diagram of SAP HCM to Entra ID decision tree workflow.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-hcm-microsoft-entra-identity-provisioning/diagram-sap-hcm-entra-identity-sync.png)
 
 ## Option 1: CSV-file based inbound provisioning
 
@@ -103,7 +103,7 @@ Only customers with this side-by-side deployment configuration are eligible to u
 
 This diagram illustrates the high-level data flow and configuration steps.
 
-![Diagram of high-level data flow from SAP HCM to Entra ID.](media/sap-hcm-microsoft-entra-identity-provisioning/diagram-sap-hcm-entra-identity-csv-file-dataflow.png)
+![Diagram of high-level data flow from SAP HCM to Entra ID.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-hcm-microsoft-entra-identity-provisioning/diagram-sap-hcm-entra-identity-csv-file-dataflow.png)
 
 - **Step 1**: In SAP HCM, configure periodic export of CSV files with employee data. When running the integration for the very first time, we recommend performing a full export for the initial sync. Once initial sync is complete, you can perform incremental exports that only capture changes. The exported CSV files can be stored on SFTP server or Azure File shares in encrypted format.
     - References:
@@ -116,12 +116,12 @@ This diagram illustrates the high-level data flow and configuration steps.
     CSV Files can have delta (or incremental) data.
 - **Step 2**: In Microsoft Entra, configure the API-driven provisioning app to receive employee data from SAP HCM.
     - References:
-        - [API-driven inbound provisioning concepts](../app-provisioning/inbound-provisioning-api-concepts)
-        - [Configure API-driven inbound provisioning app](../app-provisioning/inbound-provisioning-api-configure-app)
+        - [API-driven inbound provisioning concepts](../app-provisioning/inbound-provisioning-api-concepts.md)
+        - [Configure API-driven inbound provisioning app](../app-provisioning/inbound-provisioning-api-configure-app.md)
 - **Step 3**: Configure middleware tool to decrypt/read the CSV, convert it to SCIM bulk payload, then send the data to the API endpoint configured in Step 2. The CSV file can be stored in a staging location like Azure File Share. It's recommended to implement validation and circuit-breaking logic in the middleware tool to keep out bad data from flowing into Entra. For example, if `employeeType`is invalid, then skip the record and if a certain percentage of HR records have invalid data, stop the bulk upload operation.
     - References:
-        - [API-driven inbound provisioning with PowerShell script](../app-provisioning/inbound-provisioning-api-powershell)
-        - [API-driven inbound provisioning with Azure Logic Apps](../app-provisioning/inbound-provisioning-api-logic-apps)
+        - [API-driven inbound provisioning with PowerShell script](../app-provisioning/inbound-provisioning-api-powershell.md)
+        - [API-driven inbound provisioning with Azure Logic Apps](../app-provisioning/inbound-provisioning-api-logic-apps.md)
 
 ### Deployment variations
 
@@ -131,10 +131,10 @@ If you don't have access to the SAP provided add-on integration module or don't 
 
 ### When to use this approach
 
-Use this approach if you don't have SAP SuccessFactors deployed and the solution architecture calls for a scheduled periodic sync using Azure Logic Apps due to system constraints or deployment requirements. This integration uses the [Azure Logic Apps SAP connector](/en-us/azure/logic-apps/connectors/sap). Azure Logic Apps ships two connector types for SAP:
+Use this approach if you don't have SAP SuccessFactors deployed and the solution architecture calls for a scheduled periodic sync using Azure Logic Apps due to system constraints or deployment requirements. This integration uses the [Azure Logic Apps SAP connector](https://learn.microsoft.com/en-us/azure/logic-apps/connectors/sap). Azure Logic Apps ships two connector types for SAP:
 
-- [SAP built-in connector](/en-us/azure/logic-apps/connectors/built-in/reference/sap), which is available only for Standard workflows in single-tenant Azure Logic Apps.
-- [SAP managed connector](/en-us/azure/logic-apps/connectors/sap) that's hosted and run in multitenant Azure. It’s available with both Standard and Consumption logic app workflows.
+- [SAP built-in connector](https://learn.microsoft.com/en-us/azure/logic-apps/connectors/built-in/reference/sap), which is available only for Standard workflows in single-tenant Azure Logic Apps.
+- [SAP managed connector](https://learn.microsoft.com/en-us/azure/logic-apps/connectors/sap) that's hosted and run in multitenant Azure. It’s available with both Standard and Consumption logic app workflows.
 
 The SAP "built-in connector" has certain advantages over the managed connector” for the reasons documented in this article. For example, With the SAP built-in connector, on-premises connections don't require the on-premises data gateway and dedicated actions provide better experience for stateful BAPIs and RFC transactions.
 
@@ -151,9 +151,9 @@ The diagram depicts the deployment components for the Azure Logic Apps SAP built
 - If you prefer using the Azure Logic Apps SAP managed connector, then consider using Azure Express Route that permits peering of Logic App Standard network with that of on-premises SAP deployment. The on-premises data gateway component isn't recommended as it leads to diminished security.
 - If the SAP HCM system is already running on Azure, the connection from Logic Apps to your SAP system can be done in the same VNET (without the need for on-premises data gateway).
 
-![Diagram of high-level data flow of deployment components for SAP BAPI-based inbound provisioning.](media/sap-hcm-microsoft-entra-identity-provisioning/diagram-prereqs-deployment-components-sap-azure-logic-apps-built-in-connector.png)
+![Diagram of high-level data flow of deployment components for SAP BAPI-based inbound provisioning.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-hcm-microsoft-entra-identity-provisioning/diagram-prereqs-deployment-components-sap-azure-logic-apps-built-in-connector.png)
 
-- **Step 1**: Configure [prerequisites](/en-us/azure/logic-apps/connectors/sap#prerequisites) in SAP HCM to use the SAP built-in connector. This includes setting up an SAP system account with appropriate authorizations to invoke the following BAPI function modules. The `RPY*` and `SWO*` function modules enable you to use the dedicated BAPI actions that allow listing the available business objects and discovering which ABAP methods are available to act upon these objects. For better discoverability and more specific metadata for the input-output, we recommend this over direct call of the RFC implementation of the BAPI method.
+- **Step 1**: Configure [prerequisites](https://learn.microsoft.com/en-us/azure/logic-apps/connectors/sap#prerequisites) in SAP HCM to use the SAP built-in connector. This includes setting up an SAP system account with appropriate authorizations to invoke the following BAPI function modules. The `RPY*` and `SWO*` function modules enable you to use the dedicated BAPI actions that allow listing the available business objects and discovering which ABAP methods are available to act upon these objects. For better discoverability and more specific metadata for the input-output, we recommend this over direct call of the RFC implementation of the BAPI method.
 
     - `RFC_READ_DATA`
     - `RFC_READ_TABLE`
@@ -172,12 +172,12 @@ If you have defined custom function modules, then those should be included in th
 - **Step 2**: In Microsoft Entra, configure the API-driven provisioning app to receive employee data from SAP HCM.
 
     - References:
-        - [API-driven inbound provisioning concepts](../app-provisioning/inbound-provisioning-api-concepts)
-        - [Configure API-driven inbound provisioning app](../app-provisioning/inbound-provisioning-api-configure-app)
-- **Step 3**: Configure a logic app workflow that invokes the appropriate BAPI function modules preferably via [BAPI call method in SAP](/en-us/azure/logic-apps/connectors/built-in/reference/sap/#%5Bbapi%5D-call-method-in-sap), processes the response, builds a SCIM payload and sends the response to the Microsoft Entra provisioning API endpoint. As a best practice to stay within [API-driven provisioning usage limits](../../id-governance/licensing-fundamentals#api-driven-provisioning), we recommend batching multiple changes into a single SCIM bulk request rather than submitting one SCIM bulk request for each change.
+        - [API-driven inbound provisioning concepts](../app-provisioning/inbound-provisioning-api-concepts.md)
+        - [Configure API-driven inbound provisioning app](../app-provisioning/inbound-provisioning-api-configure-app.md)
+- **Step 3**: Configure a logic app workflow that invokes the appropriate BAPI function modules preferably via [BAPI call method in SAP](https://learn.microsoft.com/en-us/azure/logic-apps/connectors/built-in/reference/sap/#%5Bbapi%5D-call-method-in-sap), processes the response, builds a SCIM payload and sends the response to the Microsoft Entra provisioning API endpoint. As a best practice to stay within [API-driven provisioning usage limits](../../id-governance/licensing-fundamentals.md#api-driven-provisioning), we recommend batching multiple changes into a single SCIM bulk request rather than submitting one SCIM bulk request for each change.
 
     - References:
-        - [API-driven inbound provisioning with Azure Logic Apps](../app-provisioning/inbound-provisioning-api-logic-apps)
+        - [API-driven inbound provisioning with Azure Logic Apps](../app-provisioning/inbound-provisioning-api-logic-apps.md)
 - **Step 4**: Query the Entra ID provisioning logs endpoints to check the status of the provisioning operation. Record successful operations and retry failures.
 
 ### Define a custom RFC for delta imports
@@ -222,11 +222,11 @@ Use these steps to create a custom RFC in the SAP GUI/ABAP Workbench. This custo
     a. Test the RFC locally and remotely to verify its functionality. b. Deploy the RFC in your ECC system and document its usage.
 5. **Configure RFC call in Logic Apps**
 
-    a. Specify the SAP system details, including the RFC name you created in SAP ECC.![Screenshot of Call get user changes RFC function in SAP.](media/sap-hcm-microsoft-entra-identity-provisioning/screenshot-sap-call-user-changes-rfc-function-sap.png) b. Input any required parameters for the RFC (for example, in the previous screenshot, the parameter BEGDA points to a watermark date stored in Azure Blob Storage corresponding to the previous run, while ENDDA is the start date of the current logic app run.).
-6. Parse the JSON Response from the RFC Call and use it to create the SCIM bulk request payload. ![Screenshot of the output for Call get user changes RFC function in SAP.](media/sap-hcm-microsoft-entra-identity-provisioning/screenshot-outputs-call-user-changes-rfc-function-sap.png)
+    a. Specify the SAP system details, including the RFC name you created in SAP ECC.![Screenshot of Call get user changes RFC function in SAP.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-hcm-microsoft-entra-identity-provisioning/screenshot-sap-call-user-changes-rfc-function-sap.png) b. Input any required parameters for the RFC (for example, in the previous screenshot, the parameter BEGDA points to a watermark date stored in Azure Blob Storage corresponding to the previous run, while ENDDA is the start date of the current logic app run.).
+6. Parse the JSON Response from the RFC Call and use it to create the SCIM bulk request payload. ![Screenshot of the output for Call get user changes RFC function in SAP.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-hcm-microsoft-entra-identity-provisioning/screenshot-outputs-call-user-changes-rfc-function-sap.png)
 
 - References:
-    - [API-driven inbound provisioning with Azure Logic Apps](../app-provisioning/inbound-provisioning-api-logic-apps)
+    - [API-driven inbound provisioning with Azure Logic Apps](../app-provisioning/inbound-provisioning-api-logic-apps.md)
 
 ## Option 3: SAP IDocs-based inbound provisioning
 
@@ -236,10 +236,10 @@ Use this approach if you don't have SAP SuccessFactors deployed and the solution
 
 This integration uses the Azure Logic Apps SAP Connector. Azure Logic Apps ships two connector types for SAP:
 
-- [SAP built-in connector](/en-us/azure/logic-apps/connectors/built-in/reference/sap), which is available only for Standard workflows in single-tenant Azure Logic Apps.
-- [SAP managed connector](/en-us/azure/logic-apps/connectors/sap), which is hosted and run in multitenant Azure. It’s available with both Standard and Consumption logic app workflows.
+- [SAP built-in connector](https://learn.microsoft.com/en-us/azure/logic-apps/connectors/built-in/reference/sap), which is available only for Standard workflows in single-tenant Azure Logic Apps.
+- [SAP managed connector](https://learn.microsoft.com/en-us/azure/logic-apps/connectors/sap), which is hosted and run in multitenant Azure. It’s available with both Standard and Consumption logic app workflows.
 
-The SAP built-in connector has certain advantages over the managed connector for the reasons documented [in this article](/en-us/azure/logic-apps/connectors/sap#connector-differences). For example, with the SAP built-in connector, on-premises connections don't require the on-premises data gateway, it supports IDoc deduplication and has better support for handling IDoc file formats in the trigger [when a message is received](/en-us/azure/logic-apps/connectors/built-in/reference/sap#when-a-message-is-received).
+The SAP built-in connector has certain advantages over the managed connector for the reasons documented [in this article](https://learn.microsoft.com/en-us/azure/logic-apps/connectors/sap#connector-differences). For example, with the SAP built-in connector, on-premises connections don't require the on-premises data gateway, it supports IDoc deduplication and has better support for handling IDoc file formats in the trigger [when a message is received](https://learn.microsoft.com/en-us/azure/logic-apps/connectors/built-in/reference/sap#when-a-message-is-received).
 
 ### High level data flow and configuration steps
 
@@ -252,13 +252,13 @@ The diagram depicts the deployment components for the Azure Logic Apps SAP built
 **Networking considerations**:
 
 - If you prefer using the Azure Logic Apps SAP managed connector, then consider using Azure Express Route that permits peering of the Logic Apps Standard network with on-premises SAP deployment. The on-premises data gateway component isn't recommended as it leads to diminished security.
-- If the SAP HCM system is already running on Azure, the connection from Azure Logic Apps to the customers SAP system could be done in the same VNET (without the need for on-premises data gateway). ![Diagram of high-level data flow of deployment components for the Azure Logic Apps SAP built-in connector.](media/sap-hcm-microsoft-entra-identity-provisioning/diagram-deployment-components-sap-azure-logic-apps-connector.png)
+- If the SAP HCM system is already running on Azure, the connection from Azure Logic Apps to the customers SAP system could be done in the same VNET (without the need for on-premises data gateway). ![Diagram of high-level data flow of deployment components for the Azure Logic Apps SAP built-in connector.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-hcm-microsoft-entra-identity-provisioning/diagram-deployment-components-sap-azure-logic-apps-connector.png)
 - **Step 1**: Configure prerequisites in SAP HCM to use the Azure Logic Apps SAP built-in connector. This step includes setting up an SAP system account with appropriate authorizations to invoke BAPI function modules and IDoc messages. Complete the steps to set up and test sending IDocs from SAP to your logic app workflow.
 - **Step 2**: In Microsoft Entra, configure API-driven provisioning app to receive employee data from SAP HCM.
 
     - References:
-        - [API-driven inbound provisioning concepts](../app-provisioning/inbound-provisioning-api-concepts)
-        - [Configure API-driven inbound provisioning app](../app-provisioning/inbound-provisioning-api-configure-app)
+        - [API-driven inbound provisioning concepts](../app-provisioning/inbound-provisioning-api-concepts.md)
+        - [Configure API-driven inbound provisioning app](../app-provisioning/inbound-provisioning-api-configure-app.md)
 - **Step 3**: Build a logic app workflow that is initiated with the trigger when message is received, process the IDocs message, build a SCIM payload and send the response to the Microsoft Entra provisioning API endpoint. As a best practice to stay within API-driven provisioning usage limits, we recommend batching multiple changes into a single SCIM bulk request rather than submitting one SCIM bulk request for each change.
 
     - References:
@@ -267,7 +267,7 @@ The diagram depicts the deployment components for the Azure Logic Apps SAP built
 
 ## Configure Writeback to SAP HCM
 
-After a worker record from SAP HCM is provisioned in Entra ID, there's often a business need to write back IT-managed attributes like email and username to SAP HCM. We recommend using Microsoft Entra ID Governance -&gt; Joiner Lifecycle Workflow with a custom Logic Apps extension for this scenario. The flow schematic is as shown in this diagram. ![Diagram of Joiner Lifecycle Workflow with Azure Logic Apps and SAP built-in connector.](media/sap-hcm-microsoft-entra-identity-provisioning/diagram-joiner-lifecycle-workflow-azure-logic-apps.png)
+After a worker record from SAP HCM is provisioned in Entra ID, there's often a business need to write back IT-managed attributes like email and username to SAP HCM. We recommend using Microsoft Entra ID Governance -&gt; Joiner Lifecycle Workflow with a custom Logic Apps extension for this scenario. The flow schematic is as shown in this diagram. ![Diagram of Joiner Lifecycle Workflow with Azure Logic Apps and SAP built-in connector.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-hcm-microsoft-entra-identity-provisioning/diagram-joiner-lifecycle-workflow-azure-logic-apps.png)
 
 Follow these steps to configure writeback:
 

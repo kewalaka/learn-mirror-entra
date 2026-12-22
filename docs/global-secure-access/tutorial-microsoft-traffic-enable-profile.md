@@ -63,11 +63,11 @@ When you enable the Microsoft 365 traffic forwarding profile, the Global Secure 
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Traffic forwarding**.
 3. If the banner **Traffic Forwarding Profiles v2 is here** is visible, select **Switch to v2** then click **Okay** to confirm.
 
-    [![Screenshot of the Traffic Forwarding Profiles v2 banner with Switch to v2 highlighted.](media/tutorial-microsoft-traffic/traffic-forwarding-profile-v2.png)](media/tutorial-microsoft-traffic/traffic-forwarding-profile-v2.png#lightbox)
+    [![Screenshot of the Traffic Forwarding Profiles v2 banner with Switch to v2 highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/traffic-forwarding-profile-v2.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/traffic-forwarding-profile-v2.png#lightbox)
 4. Select **Microsoft 365 traffic forwarding profile**.
 5. Set **Status** to **Enable** and click **Save**.
 
-    [![Screenshot of the Traffic forwarding page with the enabled Microsoft 365 traffic forwarding profile highlighted.](media/tutorial-microsoft-traffic/microsoft-365-forwarding-profile-v2.png)](media/tutorial-microsoft-traffic/microsoft-365-forwarding-profile-v2.png#lightbox)
+    [![Screenshot of the Traffic forwarding page with the enabled Microsoft 365 traffic forwarding profile highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/microsoft-365-forwarding-profile-v2.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/microsoft-365-forwarding-profile-v2.png#lightbox)
 
 ## Step 2: Assign users and groups
 
@@ -91,7 +91,7 @@ Microsoft 365 traffic is now forwarded from client devices to Microsoft's SSE pr
 2. Select the downloaded file and complete the wizard to install the Global Secure Access client.
 3. After installation is complete, verify that the Global Secure Access client icon appears in the Windows system tray.
 
-    [![Screenshot that shows the Global Secure Access client icon in the Windows system tray.](media/tutorial-microsoft-traffic/global-secure-access-tray-icon.png)](media/tutorial-microsoft-traffic/global-secure-access-tray-icon.png#lightbox)
+    [![Screenshot that shows the Global Secure Access client icon in the Windows system tray.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/global-secure-access-tray-icon.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/global-secure-access-tray-icon.png#lightbox)
 
 ## Step 4: Verify results
 
@@ -100,7 +100,7 @@ Microsoft 365 traffic is now forwarded from client devices to Microsoft's SSE pr
 3. Verify that the Microsoft Entra rules and Microsoft 365 rules are present.
 4. Optionally, review the **Health check** tab results.
 
-[![Screenshot that shows Microsoft 365 rules and Entra rules in the Global Secure Access client forwarding profile.](media/tutorial-microsoft-traffic/global-secure-access-client-forwarding-profile-rules.png)](media/tutorial-microsoft-traffic/global-secure-access-client-forwarding-profile-rules.png#lightbox)
+[![Screenshot that shows Microsoft 365 rules and Entra rules in the Global Secure Access client forwarding profile.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/global-secure-access-client-forwarding-profile-rules.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/global-secure-access-client-forwarding-profile-rules.png#lightbox)
 
 The Global Secure Access client automatically checks for traffic forwarding profile updates every five minutes. You can see the date and time of the last check next to the **Forwarding profile last checked** field on the **Forwarding profile** tab. If you don't see the results you expect, wait five minutes and then select **Refresh**.
 
@@ -120,11 +120,11 @@ To view the traffic acquisition rules:
 
 The policy groups are listed with a checkbox that indicates whether the policy group is enabled. Expand a policy group to view the IP addresses and FQDNs included in the group.
 
-[![Screenshot that shows the Microsoft traffic profile policy groups.](media/tutorial-microsoft-traffic/microsoft-traffic-policies.png)](media/tutorial-microsoft-traffic/microsoft-traffic-policies.png#lightbox)
+[![Screenshot that shows the Microsoft traffic profile policy groups.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/microsoft-traffic-policies.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/microsoft-traffic-policies.png#lightbox)
 
 The following example shows the Exchange Online policy group expanded with its rules.
 
-[![Screenshot that shows Exchange Online rules in the Microsoft traffic profile.](media/tutorial-microsoft-traffic/exchange-online-rules.png)](media/tutorial-microsoft-traffic/exchange-online-rules.png#lightbox)
+[![Screenshot that shows Exchange Online rules in the Microsoft traffic profile.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/exchange-online-rules.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/exchange-online-rules.png#lightbox)
 
 ## What you learned
 

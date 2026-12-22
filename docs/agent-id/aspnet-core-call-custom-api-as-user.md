@@ -42,11 +42,11 @@ You'll extend the agent API from the authentication walkthrough and test the com
 
 ## Prerequisites
 
-- Complete [Authenticate users to an ASP.NET Core agent API](aspnet-core-authenticate-users).
-- A credential on the agent identity blueprint. For local testing, use the [certificate registered during provisioning](create-single-instance-agent#add-a-certificate-for-confidential-clients) and the [local certificate configuration](call-api-custom#configure-a-local-development-credential). For production, configure a [managed identity federated credential](create-blueprint#configure-credentials-for-the-agent-identity-blueprint).
+- Complete [Authenticate users to an ASP.NET Core agent API](aspnet-core-authenticate-users.md).
+- A credential on the agent identity blueprint. For local testing, use the [certificate registered during provisioning](create-single-instance-agent.md#add-a-certificate-for-confidential-clients) and the [local certificate configuration](call-api-custom.md#configure-a-local-development-credential). For production, configure a [managed identity federated credential](create-blueprint.md#configure-credentials-for-the-agent-identity-blueprint).
 - An existing custom API's delegated scope, HTTPS endpoint, and user authorization requirements, or permission to set up the local test API.
 - The management client and consent permissions from the authentication walkthrough, to grant the test user's downstream access.
-- An app role assigned to the user if the agent uses [app roles to control access](control-user-access-agents).
+- An app role assigned to the user if the agent uses [app roles to control access](control-user-access-agents.md).
 
 The authentication walkthrough establishes client-to-agent consent. You also need agent-to-API consent; one grant doesn't replace the other.
 
@@ -56,8 +56,8 @@ For an existing API, ask its owner for the application (client) ID, enterprise a
 
 To create an isolated local API:
 
-1. [Register a single-tenant application](../identity-platform/quickstart-register-app) named **Agent downstream test API**.
-2. [Expose a delegated permission](../identity-platform/quickstart-configure-app-expose-web-apis) with application ID URI `api://<custom-api-client-id>` and scope value `read_data`. Record the scope's GUID. In the app manifest, set `api.requestedAccessTokenVersion` to `2`.
+1. [Register a single-tenant application](../identity-platform/quickstart-register-app.md) named **Agent downstream test API**.
+2. [Expose a delegated permission](../identity-platform/quickstart-configure-app-expose-web-apis.md) with application ID URI `api://<custom-api-client-id>` and scope value `read_data`. Record the scope's GUID. In the app manifest, set `api.requestedAccessTokenVersion` to `2`.
 3. Record the corresponding enterprise application's **Object ID** for consent. Don't use its client ID in place of this object ID.
 4. Create a web API project in a separate directory:
 
@@ -98,7 +98,7 @@ The test endpoint returns only the authenticated caller's identity. For real dat
 
 ## Grant downstream access
 
-Declare the API's delegated scope on the blueprint using [Declare the API permissions](create-single-instance-agent#declare-the-api-permissions). Use the downstream API's client ID for `resourceAppId` and its scope GUID with `"type": "Scope"`. A declaration isn't consent.
+Declare the API's delegated scope on the blueprint using [Declare the API permissions](create-single-instance-agent.md#declare-the-api-permissions). Use the downstream API's client ID for `resourceAppId` and its scope GUID with `"type": "Scope"`. A declaration isn't consent.
 
 Through the authorized management client, check for an existing grant:
 
@@ -106,7 +106,7 @@ Through the authorized management client, check for an existing grant:
 GET https://graph.microsoft.com/v1.0/oauth2PermissionGrants?$filter=clientId eq '<agent-identity-object-id>' and resourceId eq '<custom-api-service-principal-object-id>'
 ```
 
-Follow pagination. If an applicable grant already includes the scope, reuse it. If a grant for this user lacks the scope, [update the OAuth2 permission grant](/en-us/graph/api/oauth2permissiongrant-update) with the union of existing and required scopes. Otherwise, grant access for the same user who signs in through the test client:
+Follow pagination. If an applicable grant already includes the scope, reuse it. If a grant for this user lacks the scope, [update the OAuth2 permission grant](https://learn.microsoft.com/en-us/graph/api/oauth2permissiongrant-update) with the union of existing and required scopes. Otherwise, grant access for the same user who signs in through the test client:
 
 ```http
 POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants
@@ -121,14 +121,14 @@ Content-Type: application/json
 }
 ```
 
-Expect `201 Created` and save the grant's `id` for cleanup. For an existing API, replace `read_data` with its scope value, without the `api://` prefix. For other consent options, see [Grant delegated permissions to an agent identity](grant-agent-access-microsoft-365).
+Expect `201 Created` and save the grant's `id` for cleanup. For an existing API, replace `read_data` with its scope value, without the `api://` prefix. For other consent options, see [Grant delegated permissions to an agent identity](grant-agent-access-microsoft-365.md).
 
 ## Configure the blueprint credential
 
 Keep the agent API's existing `AzureAd` settings from the authentication walkthrough. Add the credential for where you run the API.
 
 # [Local workstation](#tab/local)
-Follow [Configure a local development credential](call-api-custom#configure-a-local-development-credential) to add the registered certificate in `appsettings.Development.json` and supply its password through the environment.
+Follow [Configure a local development credential](call-api-custom.md#configure-a-local-development-credential) to add the registered certificate in `appsettings.Development.json` and supply its password through the environment.
 
 Keep the tenant ID and agent client ID from the authentication walkthrough. Don't use the downstream API's client ID for the agent, and don't add a managed identity credential to the local configuration.
 
@@ -155,7 +155,7 @@ Use the following `appsettings.json` configuration only on an Azure host with th
 
 Warning
 
-Client secrets shouldn't be used as client credentials in production environments for agent identity blueprints due to security risks. Instead, use more secure authentication methods such as [federated identity credentials (FIC) with managed identities](/en-us/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) or client certificates. These methods provide enhanced security by eliminating the need to store sensitive secrets directly within your application configuration.
+Client secrets shouldn't be used as client credentials in production environments for agent identity blueprints due to security risks. Instead, use more secure authentication methods such as [federated identity credentials (FIC) with managed identities](../workload-id/workload-identity-federation-config-app-trust-managed-identity.md) or client certificates. These methods provide enhanced security by eliminating the need to store sensitive secrets directly within your application configuration.
 
 ## Configure token validation and OBO
 
@@ -231,12 +231,12 @@ app.Run();
 
 The returned authorization header includes the `Bearer` scheme. Send it only to the intended custom API, and don't return or log it.
 
-The custom API must validate the token and enforce both the delegated scope and resource-level access for the user. For protocol details, see [OAuth protocols in Microsoft Entra Agent ID](agent-oauth-protocols#hosted-agent-that-acts-for-a-signed-in-user) and the [OAuth 2.0 On-Behalf-Of flow](/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow).
+The custom API must validate the token and enforce both the delegated scope and resource-level access for the user. For protocol details, see [OAuth protocols in Microsoft Entra Agent ID](agent-oauth-protocols.md#hosted-agent-that-acts-for-a-signed-in-user) and the [OAuth 2.0 On-Behalf-Of flow](../identity-platform/v2-oauth2-on-behalf-of-flow.md).
 
 ## Verify delegated access
 
 1. If the downstream API isn't already running, start it at `https://localhost:5002`. Leave it running while you start the agent API in its own terminal with `dotnet run --urls https://localhost:5001`.
-2. In the [test client](aspnet-core-authenticate-users#run-the-test-client), change only the request URL from `https://localhost:5001/whoami` to `https://localhost:5001/custom-api-for-user`. Keep the requested scope as `api://<agent-client-id>/access_agent`, not the downstream scope.
+2. In the [test client](aspnet-core-authenticate-users.md#run-the-test-client), change only the request URL from `https://localhost:5001/whoami` to `https://localhost:5001/custom-api-for-user`. Keep the requested scope as `api://<agent-client-id>/access_agent`, not the downstream scope.
 3. Run the test client and sign in as the user in both consent grants. Expect `HTTP 200`. For the local API, the response must contain the same user and tenant IDs returned by `/whoami`.
 4. Call the agent endpoint without a bearer token. Expect `401`. A token issued for the agent must also be rejected if sent directly to the downstream API because its audience is wrong.
 5. For an existing API, test a resource the signed-in user isn't allowed to access. The local identity-only endpoint doesn't expose another user's records, so this resource-level test doesn't apply to it.
@@ -247,4 +247,4 @@ If OBO reports missing consent, check front-end access to the agent separately f
 
 ## Clean up the local test
 
-Stop the three projects. Through the management client, delete test-only grants with `DELETE https://graph.microsoft.com/v1.0/oauth2PermissionGrants/<grant-id>` before deleting their client or resource registrations. Delete the test client's and downstream API's app registrations only if you created them for this test. For a test-only agent, follow [Delete agent identity objects](howto-delete-agent-identity). Don't delete shared registrations, scopes, or grants.
+Stop the three projects. Through the management client, delete test-only grants with `DELETE https://graph.microsoft.com/v1.0/oauth2PermissionGrants/<grant-id>` before deleting their client or resource registrations. Delete the test client's and downstream API's app registrations only if you created them for this test. For a test-only agent, follow [Delete agent identity objects](howto-delete-agent-identity.md). Don't delete shared registrations, scopes, or grants.

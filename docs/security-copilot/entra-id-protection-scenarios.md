@@ -44,30 +44,30 @@ Security Copilot is integrated into the Microsoft Entra admin center and works s
 
 | Scenario | Role(s) | License | Tenant |
 | --- | --- | --- | --- |
-| Risky users | [Identity Governance Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator) | [Microsoft Entra ID P2 license](/en-us/entra/id-protection/overview-identity-protection#license-requirements) | Any |
-| Application risk | [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)[Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator) | Workload Identity Premium or [Microsoft Entra ID P2 license](/en-us/entra/id-protection/overview-identity-protection#license-requirements) | Any with Risky Service Principal prompts |
+| Risky users | [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator) | [Microsoft Entra ID P2 license](../id-protection/overview-identity-protection.md#license-requirements) | Any |
+| Application risk | [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator)[Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator) | Workload Identity Premium or [Microsoft Entra ID P2 license](../id-protection/overview-identity-protection.md#license-requirements) | Any with Risky Service Principal prompts |
 
 ### Risky users
 
-Microsoft Entra ID Protection applies the capabilities of Security Copilot to [summarize a user's risk level](entra-risky-user-summarization), provide insights relevant to the incident at hand, and provide recommendations for rapid mitigation. Identity risk investigation is a crucial step to defend an organization. Security Copilot helps reduce the time to resolution by providing IT admins and security operations center (SOC) analysts the right context to investigate and remediate identity risk and identity-based incidents. Risky user summarization provides admins and responders quick access to the most critical information in context to aid their investigation.
+Microsoft Entra ID Protection applies the capabilities of Security Copilot to [summarize a user's risk level](entra-risky-user-summarization.md), provide insights relevant to the incident at hand, and provide recommendations for rapid mitigation. Identity risk investigation is a crucial step to defend an organization. Security Copilot helps reduce the time to resolution by providing IT admins and security operations center (SOC) analysts the right context to investigate and remediate identity risk and identity-based incidents. Risky user summarization provides admins and responders quick access to the most critical information in context to aid their investigation.
 
 You can add your own prompts in the Copilot window for the following use cases;
 
-- [List or Identify Users Based on Risk](entra-risky-user-summarization#list-or-identify-users-based-on-risk)
-- [User-Specific Risk Information](entra-risky-user-summarization#user-specific-risk-information)
-- [User Risk History](entra-risky-user-summarization#user-risk-history)
+- [List or Identify Users Based on Risk](entra-risky-user-summarization.md#list-or-identify-users-based-on-risk)
+- [User-Specific Risk Information](entra-risky-user-summarization.md#user-specific-risk-information)
+- [User Risk History](entra-risky-user-summarization.md#user-risk-history)
 
-![Screenshot that shows the ID Protection risky user summarization details.](media/copilot-entra-risky-user-summarization/risky-user-details.png)
+![Screenshot that shows the ID Protection risky user summarization details.](https://learn.microsoft.com/en-us/entra/security-copilot/media/copilot-entra-risky-user-summarization/risky-user-details.png)
 
 ### Application risk
 
 Identity administrators and security analysts can use Microsoft Security Copilot to quickly assess the risk level of applications from workload identities. By using natural language queries, you can easily discover the granted permissions, unused apps in your tenant, and the risk level of applications. This allows admins to take appropriate actions to mitigate risks and ensure the security of your organization's applications.
 
-Refer to the prompts and examples in [Assess application risks using Microsoft Security Copilot in Microsoft Entra](entra-investigate-risky-apps) to learn how to use Microsoft Security Copilot to assess application risk for the following use-cases;
+Refer to the prompts and examples in [Assess application risks using Microsoft Security Copilot in Microsoft Entra](entra-investigate-risky-apps.md) to learn how to use Microsoft Security Copilot to assess application risk for the following use-cases;
 
-- [Explore Microsoft Entra risky service principals](entra-investigate-risky-apps#explore-microsoft-entra-risky-service-principals)
-- [Explore Microsoft Entra service principals](entra-investigate-risky-apps#explore-microsoft-entra-service-principals)
-- [Explore Microsoft Entra applications](entra-investigate-risky-apps#explore-microsoft-entra-applications)
-- [View the permissions granted on a Microsoft Entra service principal](entra-investigate-risky-apps#explore-microsoft-entra-risky-service-principals)
-- [Explore unused Microsoft Entra applications](entra-investigate-risky-apps#explore-unused-microsoft-entra-applications)
-- [Explore Microsoft Entra Applications outside my tenant](entra-investigate-risky-apps#explore-microsoft-entra-applications-outside-my-tenant)
+- [Explore Microsoft Entra risky service principals](entra-investigate-risky-apps.md#explore-microsoft-entra-risky-service-principals)
+- [Explore Microsoft Entra service principals](entra-investigate-risky-apps.md#explore-microsoft-entra-service-principals)
+- [Explore Microsoft Entra applications](entra-investigate-risky-apps.md#explore-microsoft-entra-applications)
+- [View the permissions granted on a Microsoft Entra service principal](entra-investigate-risky-apps.md#explore-microsoft-entra-risky-service-principals)
+- [Explore unused Microsoft Entra applications](entra-investigate-risky-apps.md#explore-unused-microsoft-entra-applications)
+- [Explore Microsoft Entra Applications outside my tenant](entra-investigate-risky-apps.md#explore-microsoft-entra-applications-outside-my-tenant)

@@ -38,15 +38,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article explains how the Microsoft Entra Cloud Sync provisioning engine processes objects when it provisions **users, groups, and memberships** from Microsoft Entra ID to on-premises Active Directory Domain Services (AD DS). Understanding this behavior helps you plan a deployment, predict what happens on create, update, or delete, and troubleshoot unexpected results.
 
-For an introduction to the feature and the scenarios it supports, see [Overview of provisioning from Microsoft Entra ID to Active Directory](overview-provision-entra-id-to-active-directory).
+For an introduction to the feature and the scenarios it supports, see [Overview of provisioning from Microsoft Entra ID to Active Directory](overview-provision-entra-id-to-active-directory.md).
 
 ## The provisioning pipeline
 
 Microsoft Entra ID is the source of authority. Each sync cycle, the provisioning service:
 
-1. **Reads scope.** It determines which users and groups are in scope, based on your [scoping filters](how-to-configure-entra-to-active-directory#configure-scoping-filters).
+1. **Reads scope.** It determines which users and groups are in scope, based on your [scoping filters](how-to-configure-entra-to-active-directory.md#configure-scoping-filters).
 2. **Matches.** For each in-scope object, it looks for an existing AD object to update. For more information, see How matching works.
-3. **Applies attribute mappings.** It transforms Microsoft Entra ID attributes to AD attributes by using the configured [attribute mappings](how-to-configure-entra-to-active-directory#configure-attribute-mapping).
+3. **Applies attribute mappings.** It transforms Microsoft Entra ID attributes to AD attributes by using the configured [attribute mappings](how-to-configure-entra-to-active-directory.md#configure-attribute-mapping).
 4. **Writes.** It creates, updates, or deletes the AD object through the Cloud Sync provisioning agent, which translates the request to a Lightweight Directory Access Protocol (LDAP) operation.
 
 The provisioning service processes changes incrementally. Only objects that changed since the last cycle are evaluated, which keeps delta cycles fast.
@@ -69,11 +69,11 @@ Note
 ## How users are provisioned
 
 - **Cloud-native users** are created as new AD user objects in the target container.
-- **Users whose Source of Authority (SOA) is converted to the cloud** are matched to their existing AD object and updated in place. Their **original organizational unit (OU) is preserved** by the default target-container expression, so cloud updates flow back to the user's original location. For more information, see [Configure the target container](how-to-configure-entra-to-active-directory#configure-the-target-container).
+- **Users whose Source of Authority (SOA) is converted to the cloud** are matched to their existing AD object and updated in place. Their **original organizational unit (OU) is preserved** by the default target-container expression, so cloud updates flow back to the user's original location. For more information, see [Configure the target container](how-to-configure-entra-to-active-directory.md#configure-the-target-container).
 - **Business-to-business (B2B) guest users** can be provisioned into AD where required.
 - **Identity continuity** is maintained by preserving key attributes such as the security identifier (SID) on SOA-converted users.
 
-Because a user's on-premises location is derived from their `onPremisesDistinguishedName` attribute when that attribute is populated, the target container you configure applies only to users who don't already have one. To move an already-provisioned user, see [Move a provisioned user to a different organizational unit](how-to-configure-entra-to-active-directory#move-a-provisioned-user-to-a-different-organizational-unit).
+Because a user's on-premises location is derived from their `onPremisesDistinguishedName` attribute when that attribute is populated, the target container you configure applies only to users who don't already have one. To move an already-provisioned user, see [Move a provisioned user to a different organizational unit](how-to-configure-entra-to-active-directory.md#move-a-provisioned-user-to-a-different-organizational-unit).
 
 ### User SOA scenarios
 
@@ -111,7 +111,7 @@ Attribute changes made in Microsoft Entra ID flow to AD on the next cycle. Becau
 - Only **security groups** are provisioned. Mail-enabled groups and distribution groups aren't supported.
 - Groups are provisioned as **Universal** security groups and matched by the same `msDS-ExternalDirectoryObjectId` anchor.
 - **Membership** is resolved per member. A member reference is written only when that member has an AD account. A cloud-managed member gets one when the configuration also provisions users and that member is in scope. Whether the parent group itself is provisioned depends on its source of authority.
-- **Provisioning membership to on-premises users** is off by default and must be explicitly enabled in the scoping wizard. See [Group membership to on-premises users](how-to-configure-entra-to-active-directory#group-membership-to-on-premises-users).
+- **Provisioning membership to on-premises users** is off by default and must be explicitly enabled in the scoping wizard. See [Group membership to on-premises users](how-to-configure-entra-to-active-directory.md#group-membership-to-on-premises-users).
 - An in-scope group with no eligible members is provisioned with **empty membership**.
 
 ### Group membership SOA scenarios
@@ -131,7 +131,7 @@ The following table describes how group membership is provisioned when the sourc
 
 Important
 
-The rows that write references for on-premises members apply only when membership provisioning to on-premises users is turned on. This setting is off by default. Enable it in the **Configure group membership** step of the scoping wizard, as described in [Group membership to on-premises users](how-to-configure-entra-to-active-directory#group-membership-to-on-premises-users).
+The rows that write references for on-premises members apply only when membership provisioning to on-premises users is turned on. This setting is off by default. Enable it in the **Configure group membership** step of the scoping wizard, as described in [Group membership to on-premises users](how-to-configure-entra-to-active-directory.md#group-membership-to-on-premises-users).
 
 The following table describes how group membership is provisioned when the source is Active Directory.
 
@@ -178,9 +178,9 @@ Self-service password reset (SSPR) handles password writeback to the provisioned
 
 Note
 
-During a move to cloud authentication, users in [password hash synchronization (PHS) staged rollout](../connect/how-to-connect-staged-rollout#supported-scenarios) can use SSPR writeback with Microsoft Entra Cloud Sync. Microsoft Entra Connect Sync doesn't support password writeback for users in staged rollout. For more information, see [How SSPR password writeback works](../../authentication/concept-sspr-writeback).
+During a move to cloud authentication, users in [password hash synchronization (PHS) staged rollout](../connect/how-to-connect-staged-rollout.md#supported-scenarios) can use SSPR writeback with Microsoft Entra Cloud Sync. Microsoft Entra Connect Sync doesn't support password writeback for users in staged rollout. For more information, see [How SSPR password writeback works](../../authentication/concept-sspr-writeback.md).
 
-See how to [configure password writeback for users provisioned to AD](how-to-configure-password-writeback).
+See how to [configure password writeback for users provisioned to AD](how-to-configure-password-writeback.md).
 
 ## Sync frequency
 
@@ -188,11 +188,11 @@ The provisioning service runs on a recurring schedule. Changes are picked up inc
 
 ## Common tasks
 
-The following tasks are covered step by step in [Configure provisioning to Active Directory](how-to-configure-entra-to-active-directory).
+The following tasks are covered step by step in [Configure provisioning to Active Directory](how-to-configure-entra-to-active-directory.md).
 
 | Task | Description |
 | --- | --- |
-| [Move a provisioned user to a different organizational unit](how-to-configure-entra-to-active-directory#move-a-provisioned-user-to-a-different-organizational-unit) | Change the OU of a user who's already provisioned. |
-| [Preserve a group's original organizational unit](how-to-configure-entra-to-active-directory#preserve-a-groups-original-organizational-unit) | Keep a SOA-converted group in the OU it already occupies. |
-| [Preserve a group's original common name](how-to-configure-entra-to-active-directory#preserve-a-groups-original-common-name) | Keep a SOA-converted group's existing name. |
-| [Roll back a SOA-converted user or group](how-to-configure-entra-to-active-directory#roll-back-a-soa-converted-user-or-group) | Return an object to on-premises control. |
+| [Move a provisioned user to a different organizational unit](how-to-configure-entra-to-active-directory.md#move-a-provisioned-user-to-a-different-organizational-unit) | Change the OU of a user who's already provisioned. |
+| [Preserve a group's original organizational unit](how-to-configure-entra-to-active-directory.md#preserve-a-groups-original-organizational-unit) | Keep a SOA-converted group in the OU it already occupies. |
+| [Preserve a group's original common name](how-to-configure-entra-to-active-directory.md#preserve-a-groups-original-common-name) | Keep a SOA-converted group's existing name. |
+| [Roll back a SOA-converted user or group](how-to-configure-entra-to-active-directory.md#roll-back-a-soa-converted-user-or-group) | Return an object to on-premises control. |

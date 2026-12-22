@@ -47,7 +47,7 @@ To get started, you need the following items:
 
 - A Microsoft Entra subscription. If you don't have a subscription, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - Per Angusta single sign-on (SSO) enabled subscription.
-- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference).
+- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference.md).
 
 ## Scenario description
 
@@ -59,12 +59,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Per Angusta into Microsoft Entra ID, you need to add Per Angusta from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Per Angusta** in the search box.
 4. Select **Per Angusta** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Per Angusta
 
@@ -83,12 +83,12 @@ To configure and test Microsoft Entra SSO with Per Angusta, perform the followin
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Per Angusta** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** text box, type a value using the following pattern: `<SUBDOMAIN>.per-angusta.com`
@@ -102,26 +102,26 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign-on URL. Contact [Per Angusta Client support team](mailto:support@per-angusta.com) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up single sign-on with SAML** page, In the **SAML Signing Certificate** section, select copy button to copy **App Federation Metadata Url** and save it on your computer.
 
-    ![The Certificate download link](common/copy-metadataurl.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Per Angusta SSO
 
 1. Log in to your Per Angusta company site as an administrator.
 2. Go to Administration tab.
 
-    ![Screenshot that shows the Admin Account](media/per-angusta-tutorial/users.png)
+    ![Screenshot that shows the Admin Account](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/per-angusta-tutorial/users.png)
 3. In the left-side menu under **CONFIGURATION**, select **SSO SAML**.
 
-    ![Screenshot that shows the Configuration](media/per-angusta-tutorial/general.png)
+    ![Screenshot that shows the Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/per-angusta-tutorial/general.png)
 4. Perform the following steps in the configuration page:
 
-    ![Screenshot that shows the metadata](media/per-angusta-tutorial/certificate.png)
+    ![Screenshot that shows the metadata](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/per-angusta-tutorial/certificate.png)
 
-    ![Screenshot that shows the SSO SAML Certificate](media/per-angusta-tutorial/claims.png)
+    ![Screenshot that shows the SSO SAML Certificate](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/per-angusta-tutorial/claims.png)
 
     1. Copy **Reply URL** value, paste this value into the **Reply URL** text box in the **Basic SAML Configuration** section.
     2. Copy **Entity ID** value, paste this value into the **Identifier** text box in the **Basic SAML Configuration** section.

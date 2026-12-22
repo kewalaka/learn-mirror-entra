@@ -38,17 +38,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Privileged Identity Management (PIM) in Microsoft Entra ID enables you to view activity, activations, and audit history for Azure resource roles within your organization. This includes subscriptions, resource groups, and even virtual machines. Any resource within the Microsoft Entra admin center that uses the Azure role-based access control functionality can take advantage of the security and lifecycle management capabilities in Privileged Identity Management. If you want to keep audit data for longer than the default retention period, you can use Azure Monitor to route it to an Azure storage account. For more information, see [Archive Microsoft Entra logs to an Azure storage account](../../identity/monitoring-health/howto-archive-logs-to-storage-account).
+Privileged Identity Management (PIM) in Microsoft Entra ID enables you to view activity, activations, and audit history for Azure resource roles within your organization. This includes subscriptions, resource groups, and even virtual machines. Any resource within the Microsoft Entra admin center that uses the Azure role-based access control functionality can take advantage of the security and lifecycle management capabilities in Privileged Identity Management. If you want to keep audit data for longer than the default retention period, you can use Azure Monitor to route it to an Azure storage account. For more information, see [Archive Microsoft Entra logs to an Azure storage account](../../identity/monitoring-health/howto-archive-logs-to-storage-account.md).
 
 Note
 
-If your organization has outsourced management functions to a service provider who uses [Azure Lighthouse](/en-us/azure/lighthouse/overview), role assignments authorized by that service provider won't be shown here.
+If your organization has outsourced management functions to a service provider who uses [Azure Lighthouse](https://learn.microsoft.com/en-us/azure/lighthouse/overview), role assignments authorized by that service provider won't be shown here.
 
 ## View activity and activations
 
 To see the actions a specific user took in various resources, view the Azure resource activity associated with their activation period.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Azure resources**.
 3. Select the resource you want to view activity and activations for.
 4. Select **Roles** or **Members**.
@@ -56,55 +56,55 @@ To see the actions a specific user took in various resources, view the Azure res
 
     You see a summary of the user's actions in Azure resources by date. It also shows the recent role activations over that same time period.
 
-    ![Screenshot of user details with resource activity summary and role activations.](media/azure-pim-resource-rbac/rbac-user-details.png)
+    ![Screenshot of user details with resource activity summary and role activations.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/azure-pim-resource-rbac/rbac-user-details.png)
 6. Select a specific role activation to see details and corresponding Azure resource activity that occurred while that user was active.
 
-    ![Screenshot of role activation selected and activity details.](media/azure-pim-resource-rbac/export-membership.png)
+    ![Screenshot of role activation selected and activity details.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/azure-pim-resource-rbac/export-membership.png)
 
 ## Export role assignments with children
 
 You might have a compliance requirement where you must provide a complete list of role assignments to auditors. Privileged Identity Management enables you to query role assignments at a specific resource, which includes role assignments for all child resources. Previously, it was difficult for administrators to get a complete list of role assignments for a subscription and they had to export role assignments for each specific resource. Using Privileged Identity Management, you can query for all active and eligible role assignments in a subscription including role assignments for all resource groups and resources.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Azure resources**.
 3. Select the resource you want to export role assignments for, such as a subscription.
 4. Select **Assignments**.
 5. Select **Export** to open the Export membership pane.
 
-    ![Screenshot showing the export membership pane to export all members.](media/azure-pim-resource-rbac/export-membership.png)
+    ![Screenshot showing the export membership pane to export all members.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/azure-pim-resource-rbac/export-membership.png)
 6. Select **Export all members** to export all role assignments in a CSV file.
 
-    ![Screenshot showing exported role assignments in CSV file as displayed in Excel.](media/azure-pim-resource-rbac/export-csv.png)
+    ![Screenshot showing exported role assignments in CSV file as displayed in Excel.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/azure-pim-resource-rbac/export-csv.png)
 
 ## View resource audit history
 
 Resource audit gives you a view of all role activity for a resource.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Azure resources**.
 3. Select the resource you want to view audit history for.
 4. Select **Resource audit**.
 5. Filter the history using a predefined date or custom range.
 
-    ![Screenshot showing resource audit list with filters.](media/azure-pim-resource-rbac/rbac-resource-audit.png)
+    ![Screenshot showing resource audit list with filters.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/azure-pim-resource-rbac/rbac-resource-audit.png)
 6. For **Audit type**, select **Activate (Assigned + Activated)**.
 
-    ![Screenshot showing the resource audit list filtered by Activate audit type.](media/azure-pim-resource-rbac/rbac-audit-activity.png)
+    ![Screenshot showing the resource audit list filtered by Activate audit type.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/azure-pim-resource-rbac/rbac-audit-activity.png)
 7. Under **Action**, select **(activity)** for a user to see that user's activity detail in Azure resources.
 
-    ![Screenshot showing user activity details for a particular action.](media/azure-pim-resource-rbac/rbac-audit-activity-details.png)
+    ![Screenshot showing user activity details for a particular action.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/azure-pim-resource-rbac/rbac-audit-activity-details.png)
 
 ## View my audit
 
 My audit enables you to view your personal role activity.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Azure resources**.
 3. Select the resource you want to view audit history for.
 4. Select **My audit**.
 5. Filter the history using a predefined date or custom range.
 
-    ![Screenshot showing an audit list for the current user.](media/azure-pim-resource-rbac/my-audit-time.png)
+    ![Screenshot showing an audit list for the current user.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/azure-pim-resource-rbac/my-audit-time.png)
 
 Note
 
@@ -112,24 +112,24 @@ Access to audit history requires at least the Privileged Role Administrator role
 
 ## Get reason, approver, and ticket number for approval events
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Audit logs**.
 3. Use the **Service** filter to display only audit events for the Privileged Identity Management service. On the **Audit logs** page, you can:
 
     - See the reason for an audit event in the **Status reason** column.
     - See the approver in the **Initiated by (actor)** column for the "add member to role request approved" event.
 
-    ![Screenshot showing filtering the audit log for the PIM service.](media/azure-pim-resource-rbac/filter-audit-logs.png)
+    ![Screenshot showing filtering the audit log for the PIM service.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/azure-pim-resource-rbac/filter-audit-logs.png)
 4. Select an audit log event to see the ticket number on the **Activity** tab of the **Details** pane.
 
-    ![Screenshot showing the ticket number for the audit event.](media/azure-pim-resource-rbac/audit-event-ticket-number.png)
+    ![Screenshot showing the ticket number for the audit event.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/azure-pim-resource-rbac/audit-event-ticket-number.png)
 5. You can view the requester (person activating the role) on the **Targets** tab of the **Details** pane for an audit event. There are three target types for Azure resource roles:
 
     - The role (**Type** = Role)
     - The requester (**Type** = Other)
     - The approver (**Type** = User)
 
-    ![Screenshot showing how to check the target type.](media/azure-pim-resource-rbac/audit-event-target-type.png)
+    ![Screenshot showing how to check the target type.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/azure-pim-resource-rbac/audit-event-target-type.png)
 
 Typically, the log event immediately above the approval event is an event for **Add member to role completed** where the **Initiated by (actor)** is the requester. In most cases, you won't need to find the requester in the approval request from an auditing perspective.
 
@@ -193,7 +193,7 @@ For graphical recordings, use Session Recordings. Recordings have separate setup
 
 ### Session Analytics prerequisites
 
-Microsoft Entra ID Governance licensing is required for Session Analytics in preview. See [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals).
+Microsoft Entra ID Governance licensing is required for Session Analytics in preview. See [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals.md).
 
 Configure diagnostic settings on each Azure Bastion host you want to monitor to send `BastionAuditLogs` to a Log Analytics workspace. Use a workspace in the same tenant. Only Azure Bastion audit logs need this routing for Session Analytics. You don't need to route additional PIM log sources to the workspace.
 
@@ -210,10 +210,10 @@ For setup with an existing Log Analytics workspace, use these recommended roles:
 | Azure Bastion host | **Monitoring Contributor** | The Azure Bastion resource. |
 | Existing Log Analytics workspace | **Monitoring Contributor** | The Log Analytics workspace. |
 
-These are sufficient built-in setup recommendations, not minimum permissions. Custom roles can grant narrower permissions. See [Monitoring Contributor permissions](/en-us/azure/azure-monitor/fundamentals/roles-permissions-security#monitoring-contributor) and [Log Analytics workspace permissions](/en-us/azure/azure-monitor/logs/manage-access#azure-rbac).
+These are sufficient built-in setup recommendations, not minimum permissions. Custom roles can grant narrower permissions. See [Monitoring Contributor permissions](https://learn.microsoft.com/en-us/azure/azure-monitor/fundamentals/roles-permissions-security#monitoring-contributor) and [Log Analytics workspace permissions](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/manage-access#azure-rbac).
 
-1. Create or reuse a Log Analytics workspace in the same tenant. Follow [Create a Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace) for creation steps and permissions.
-2. For each Azure Bastion host you want to monitor, follow [Diagnostic settings in Azure Monitor](/en-us/azure/azure-monitor/data-collection/diagnostic-settings) to configure a setting, for example, `SendToLogAnalytics`, that sends `BastionAuditLogs` to the workspace. For the log category and `MicrosoftAzureBastionAuditLogs` table, see [Azure Bastion resource logs](/en-us/azure/bastion/monitor-bastion-reference#resource-logs).
+1. Create or reuse a Log Analytics workspace in the same tenant. Follow [Create a Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace) for creation steps and permissions.
+2. For each Azure Bastion host you want to monitor, follow [Diagnostic settings in Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/diagnostic-settings) to configure a setting, for example, `SendToLogAnalytics`, that sends `BastionAuditLogs` to the workspace. For the log category and `MicrosoftAzureBastionAuditLogs` table, see [Azure Bastion resource logs](https://learn.microsoft.com/en-us/azure/bastion/monitor-bastion-reference#resource-logs).
 3. Before viewing Bastion activity in PIM, verify the host's connection records in the destination workspace.
 
 ### Verify Bastion log collection
@@ -221,7 +221,7 @@ These are sufficient built-in setup recommendations, not minimum permissions. Cu
 Use the **Log Analytics Reader** role on the destination Log Analytics workspace to check for Bastion connection records before viewing Bastion activity in PIM.
 
 1. Sign in to the [Azure portal](https://portal.azure.com).
-2. After a user connects through a monitored Bastion host, check for that connection's records in the workspace's `MicrosoftAzureBastionAuditLogs` table. Use `_ResourceId` to identify the Bastion host, `TargetResourceId` to identify the virtual machine, and `SessionStartTime` to check the connection time. For column details, see [MicrosoftAzureBastionAuditLogs](/en-us/azure/azure-monitor/reference/tables/microsoftazurebastionauditlogs).
+2. After a user connects through a monitored Bastion host, check for that connection's records in the workspace's `MicrosoftAzureBastionAuditLogs` table. Use `_ResourceId` to identify the Bastion host, `TargetResourceId` to identify the virtual machine, and `SessionStartTime` to check the connection time. For column details, see [MicrosoftAzureBastionAuditLogs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftazurebastionauditlogs).
 
     If the expected record isn't present, verify the host's diagnostic settings, the destination workspace, and the time range you're checking before viewing Bastion activity in PIM.
 
@@ -234,7 +234,7 @@ To view Session Analytics, you need both of the following:
 - At least the **Reports Reader** role in Microsoft Entra ID.
 - The **Azure resource and Log Analytics workspace viewing roles**.
 
-If your directory role assignment is eligible, activate it before viewing Session Analytics. See [Microsoft Entra activity-log prerequisites](../../identity/monitoring-health/howto-access-activity-logs#prerequisites).
+If your directory role assignment is eligible, activate it before viewing Session Analytics. See [Microsoft Entra activity-log prerequisites](../../identity/monitoring-health/howto-access-activity-logs.md#prerequisites).
 
 The following Azure resource and workspace viewing roles apply at the listed resource scopes. These are separate from the setup roles.
 
@@ -251,7 +251,7 @@ The following Azure resource and workspace viewing roles apply at the listed res
 3. Under **Activity**, select **Session Analytics (Preview)**.
 4. Use **Date range** or search by identity, role, or scope to find the activity you want to view.
 
-    [![Screenshot of Session Analytics showing a role activation with its scope, start and end times, and filtering controls.](media/azure-pim-resource-rbac/session-analytics-activity.png)](media/azure-pim-resource-rbac/session-analytics-activity.png#lightbox)
+    [![Screenshot of Session Analytics showing a role activation with its scope, start and end times, and filtering controls.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/azure-pim-resource-rbac/session-analytics-activity.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/azure-pim-resource-rbac/session-analytics-activity.png#lightbox)
 5. View the identity, activated role, scope, scope type, and start and end times. Select **Refresh** to reload the results.
 
 ## View Azure Bastion session recordings (preview)
@@ -260,9 +260,9 @@ Use Session Recordings to find recording-enabled Azure Bastion hosts in the sele
 
 ### Session Recordings prerequisites
 
-- Microsoft Entra ID Governance licensing is required for the PIM Session Recordings view in preview. See [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals).
-- Azure Bastion must use the **Premium** SKU with session recording and storage configured. Follow [Record Bastion sessions](/en-us/azure/bastion/session-recording) for setup and storage requirements.
-- To view or list recordings in Azure Bastion, you need the **Storage Blob Data Reader** role. Follow the [Bastion recording guide](/en-us/azure/bastion/session-recording#prerequisites) for the viewing requirements.
+- Microsoft Entra ID Governance licensing is required for the PIM Session Recordings view in preview. See [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals.md).
+- Azure Bastion must use the **Premium** SKU with session recording and storage configured. Follow [Record Bastion sessions](https://learn.microsoft.com/en-us/azure/bastion/session-recording) for setup and storage requirements.
+- To view or list recordings in Azure Bastion, you need the **Storage Blob Data Reader** role. Follow the [Bastion recording guide](https://learn.microsoft.com/en-us/azure/bastion/session-recording#prerequisites) for the viewing requirements.
 
 ### Azure Bastion recording support
 
@@ -275,7 +275,7 @@ A recording-enabled Azure Bastion Premium host records RDP and SSH connections t
 | **RDP** | Microsoft Entra ID. | Azure portal (browser). | Not supported concurrently with Microsoft Entra ID RDP. |
 | **RDP or SSH** | Any authentication method. | Native client. | Not supported. |
 
-Use this table when selecting a connection method for a recording requirement. For recording setup and considerations, see [Record Bastion sessions](/en-us/azure/bastion/session-recording). For Microsoft Entra connection requirements, see [Configure Microsoft Entra ID authentication for Azure Bastion](/en-us/azure/bastion/bastion-entra-id-authentication).
+Use this table when selecting a connection method for a recording requirement. For recording setup and considerations, see [Record Bastion sessions](https://learn.microsoft.com/en-us/azure/bastion/session-recording). For Microsoft Entra connection requirements, see [Configure Microsoft Entra ID authentication for Azure Bastion](https://learn.microsoft.com/en-us/azure/bastion/bastion-entra-id-authentication).
 
 ### Session Recordings (Preview)
 
@@ -285,5 +285,5 @@ After recording setup is complete, use the PIM view to locate the host and open 
 2. Open **Privileged Identity Management** and select **Azure resources**. Use the scope selector to select the **subscription or resource group that contains the Azure Bastion host** whose recordings you want to view.
 3. Under **Activity**, select **Session Recordings (Preview)**.
 
-    [![Screenshot of Session Recordings listing Azure Bastion hosts with recording enabled.](media/azure-pim-resource-rbac/session-recordings-hosts.png)](media/azure-pim-resource-rbac/session-recordings-hosts.png#lightbox)
+    [![Screenshot of Session Recordings listing Azure Bastion hosts with recording enabled.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/azure-pim-resource-rbac/session-recordings-hosts.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/azure-pim-resource-rbac/session-recordings-hosts.png#lightbox)
 4. Select a Bastion host to open its recordings in the Bastion experience.

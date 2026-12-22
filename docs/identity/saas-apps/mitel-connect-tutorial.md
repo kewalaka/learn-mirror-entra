@@ -46,9 +46,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A Mitel MiCloud Connect account or Mitel CloudLink account, depending on the application you want to configure.
 
@@ -62,12 +62,12 @@ In this article, you configure and test Microsoft Entra single sign-on (SSO).
 
 To configure the integration of Mitel Connect into Microsoft Entra ID, you need to add Mitel Connect from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Mitel Connect** in the search box.
 4. Select **Mitel Connect** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO
 
@@ -104,16 +104,16 @@ To configure MiCloud Connect with SSO for Microsoft Entra ID, it's easiest to op
     The Connect single sign-on Settings dialog box appears.
 3. Select the **Enable Single Sign-On** check box.
 
-    ![Screenshot that shows the Mitel Connect Single Sign-On Settings page, with the Enable Single Sign-On check box selected.](media/mitel-connect-tutorial/mitel-connect-enable.png)
+    ![Screenshot that shows the Mitel Connect Single Sign-On Settings page, with the Enable Single Sign-On check box selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mitel-connect-tutorial/mitel-connect-enable.png)
 4. In the Azure portal, select the **Edit** icon in the **Basic SAML Configuration** section.
 
-    ![Screenshot shows the Set up Single Sign-On with SAML page with the edit icon selected.](common/edit-urls.png)
+    ![Screenshot shows the Set up Single Sign-On with SAML page with the edit icon selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 
     The Basic SAML Configuration dialog box appears.
 5. Copy the URL from the **Mitel Identifier (Entity ID)** field in the Mitel Account portal and paste it into the **Identifier (Entity ID)** field.
 6. Copy the URL from the **Reply URL (Assertion Consumer Service URL)** field in the Mitel Account portal and paste it into the **Reply URL (Assertion Consumer Service URL)** field.
 
-    ![Screenshot shows Basic SAML Configuration in the Azure portal and the Set Up Identity Provider section in the Mitel Account portal with lines indicating the relationship between them.](media/mitel-connect-tutorial/mitel-azure-basic-configuration.png)
+    ![Screenshot shows Basic SAML Configuration in the Azure portal and the Set Up Identity Provider section in the Mitel Account portal with lines indicating the relationship between them.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mitel-connect-tutorial/mitel-azure-basic-configuration.png)
 7. In the **Sign-on URL** text box, type one of the following URLs:
 
     1. **https://portal.shoretelsky.com** - to use the Mitel Account portal as your default Mitel application
@@ -125,10 +125,10 @@ To configure MiCloud Connect with SSO for Microsoft Entra ID, it's easiest to op
 8. Select **Save** in the **Basic SAML Configuration** dialog box.
 9. In the **SAML Signing Certificate** section on the **SAML-based sign-on** page in the Azure portal, select **Download** next to **Certificate (Base64)** to download the **Signing Certificate** and save it to your computer.
 
-    ![Screenshot shows the SAML Signing Certificate pane where you can download a certificate.](media/mitel-connect-tutorial/azure-signing-certificate.png)
+    ![Screenshot shows the SAML Signing Certificate pane where you can download a certificate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mitel-connect-tutorial/azure-signing-certificate.png)
 10. Open the Signing Certificate file in a text editor, copy all data in the file, and then paste the data in the **Signing Certificate** field in the Mitel Account portal.
 
-    ![Screenshot shows the Signing Certificate field.](media/mitel-connect-tutorial/mitel-connect-signing-certificate.png)
+    ![Screenshot shows the Signing Certificate field.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mitel-connect-tutorial/mitel-connect-signing-certificate.png)
 11. In the **Setup Mitel Connect** section on the **SAML-based sign-on** page of the Azure portal:
 
     1. Copy the URL from the **Login URL** field and paste it into the **Sign-in URL** field in the Mitel Account portal.
@@ -137,7 +137,7 @@ To configure MiCloud Connect with SSO for Microsoft Entra ID, it's easiest to op
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ### Create a Mitel MiCloud Connect test user
 
@@ -174,7 +174,7 @@ To configure CloudLink platform with single sign-on for Microsoft Entra ID, it's
     1. On the **Mitel Connect** application integration page, select **Single sign-on**.
     2. In the **Select a Single sign-on method** dialog box, select **SAML**. The **SAML-based Sign-on** page opens, displaying the **Basic SAML Configuration** section.
 
-        ![Screenshot shows the SAML-based Sign-on page with Basic SAML Configuration.](media/mitel-connect-tutorial/mitel-azure-saml-settings.png)
+        ![Screenshot shows the SAML-based Sign-on page with Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mitel-connect-tutorial/mitel-azure-saml-settings.png)
 2. To access the **Microsoft Entra Single Sign On** configuration panel in the CloudLink Accounts portal:
 
     1. Go to the **Account Information** page of the customer account with which you want to enable the integration.
@@ -184,19 +184,19 @@ To configure CloudLink platform with single sign-on for Microsoft Entra ID, it's
         The **Microsoft Entra Single Sign On** is enabled for the customer account and is added to the **Integrations** section of the **Account Information** page.
     4. Select **Complete Setup**. The **Microsoft Entra Single Sign On** configuration panel opens.
 
-        ![Screenshot shows Microsoft Entra Single Sign-On configuration.](media/mitel-connect-tutorial/mitel-cloudlink-sso-setup.png)
+        ![Screenshot shows Microsoft Entra Single Sign-On configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mitel-connect-tutorial/mitel-cloudlink-sso-setup.png)
 
         Mitel recommends that the **Enabled Mitel Credentials (Optional)** check box in the **Optional Mitel credentials** section isn't selected. Select this check box only if you want the user to sign in to the CloudLink application using the Mitel credentials in addition to the single sign-on option.
 3. In the Azure portal, from the **SAML-based Sign-on** page, select the **Edit** icon in the **Basic SAML Configuration** section. The **Basic SAML Configuration** panel opens.
 
-    ![Screenshot shows the Basic SAML Configuration pane with the Edit icon selected.](media/mitel-connect-tutorial/mitel-azure-saml-basic.png)
+    ![Screenshot shows the Basic SAML Configuration pane with the Edit icon selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mitel-connect-tutorial/mitel-azure-saml-basic.png)
 4. Copy the URL from the **Mitel Identifier (Entity ID)** field in the CloudLink Accounts portal and paste it into the **Identifier (Entity ID)** field.
 5. Copy the URL from the **Reply URL (Assertion Consumer Service URL)** field in the CloudLink Accounts portal and paste it into the **Reply URL (Assertion Consumer Service URL)** field.
 
-    ![Screenshot shows the relation between pages in the CloudLink Accounts portal and the Azure portal.](media/mitel-connect-tutorial/mitel-cloudlink-saml-mapping.png)
+    ![Screenshot shows the relation between pages in the CloudLink Accounts portal and the Azure portal.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mitel-connect-tutorial/mitel-cloudlink-saml-mapping.png)
 6. In the **Sign-on URL** text box, type the URL `https://accounts.mitel.io` to use the CloudLink Accounts portal as your default Mitel application.
 
-    ![Screenshot shows the Sign on U R L text box.](media/mitel-connect-tutorial/mitel-cloudlink-sign-on-url.png)
+    ![Screenshot shows the Sign on U R L text box.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mitel-connect-tutorial/mitel-cloudlink-sign-on-url.png)
 
     Note
 
@@ -204,7 +204,7 @@ To configure CloudLink platform with single sign-on for Microsoft Entra ID, it's
 7. Select **Save** in the **Basic SAML Configuration** dialog box.
 8. In the **SAML Signing Certificate** section on the **SAML-based sign-on** page in the Azure portal, select **Download** beside **Certificate (Base64)** to download the **Signing Certificate**. Save the certificate on your computer.
 
-    ![Screenshot shows the SAML Signing Certificate section where you can download a Base64 certificate.](media/mitel-connect-tutorial/mitel-cloudlink-save-certificate.png)
+    ![Screenshot shows the SAML Signing Certificate section where you can download a Base64 certificate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mitel-connect-tutorial/mitel-cloudlink-save-certificate.png)
 9. Open the Signing Certificate file in a text editor, copy all data in the file, and then paste the data into the **Signing Certificate** field in the CloudLink Accounts portal.
 
     Note
@@ -215,14 +215,14 @@ To configure CloudLink platform with single sign-on for Microsoft Entra ID, it's
     1. Copy the URL from the **Login URL** field and paste it into the **Sign-in URL** field in the CloudLink Accounts portal.
     2. Copy the URL from the **Microsoft Entra Identifier** field and paste it into the **IDP Identifier (Entity ID)** field in the CloudLink Accounts portal.
 
-        ![Screenshot shows the source for the values described here in Mintel Connect.](media/mitel-connect-tutorial/mitel-cloudlink-copy-settings.png)
+        ![Screenshot shows the source for the values described here in Mintel Connect.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mitel-connect-tutorial/mitel-cloudlink-copy-settings.png)
 11. Select **Save** on the **Microsoft Entra Single Sign On** panel in the CloudLink Accounts portal.
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -236,7 +236,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to Mitel Connect.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Mitel Connect**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Added Assignment**dialog.

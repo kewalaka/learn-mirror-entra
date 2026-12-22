@@ -62,7 +62,7 @@ The Microsoft Entra admin center provides a centralized interface to view all ag
 
 To search for a specific agent, enter the **name** or **object ID** in the search box, or add the **Blueprint App ID** filter. You can customize which columns are shown by selecting the **Choose columns** button. Available columns include **Name**, **Created On**, **Status**, **Object ID**, **View Access**, **Blueprint App ID**, **Owners and Sponsors**, and **Uses agent identity**.
 
-For detailed instructions on filtering, column customization, and viewing agents from this view, see [View and filter agent identities in your tenant](agent-lists).
+For detailed instructions on filtering, column customization, and viewing agents from this view, see [View and filter agent identities in your tenant](agent-lists.md).
 
 ## Manage agent identity blueprints
 
@@ -81,13 +81,13 @@ From a blueprint's management page, you can:
 - **View sign-in logs**: Monitor authentication events.
 - **Disable the blueprint**: Select **Disable** in the command bar.
 
-For detailed instructions, see [View and manage agent identity blueprints in your tenant](manage-agent-blueprint).
+For detailed instructions, see [View and manage agent identity blueprints in your tenant](manage-agent-blueprint.md).
 
 ## Configure inheritable permissions for blueprints
 
 Inheritable permissions can make permissions granted to a blueprint principal available to its agent identities. The current Microsoft Graph beta reference documents delegated scope inheritance through `inheritableScopes`. The broader Agent ID permission model also describes application-role inheritance, but the public Graph reference doesn't define an application-role property or payload. Confirm Graph support before relying on application-role inheritance.
 
-Inheritance requires both a resource app to be configured as inheritable and the permission to be granted to the blueprint principal. Required resource access declares requested permissions for consent review; it doesn't grant access by itself. For static consent, include the permission in required resource access. For dynamic consent, explicitly request the permission. For details, see [Inheritable permissions and required resource access](concept-inheritable-permissions) and the [Microsoft Graph `inheritablePermission` resource](/en-us/graph/api/resources/inheritablepermission?view=graph-rest-beta&amp;preserve-view=true).
+Inheritance requires both a resource app to be configured as inheritable and the permission to be granted to the blueprint principal. Required resource access declares requested permissions for consent review; it doesn't grant access by itself. For static consent, include the permission in required resource access. For dynamic consent, explicitly request the permission. For details, see [Inheritable permissions and required resource access](concept-inheritable-permissions.md) and the [Microsoft Graph `inheritablePermission` resource](https://learn.microsoft.com/en-us/graph/api/resources/inheritablepermission?view=graph-rest-beta&preserve-view=true).
 
 Two inheritance patterns are supported per resource app:
 
@@ -98,9 +98,9 @@ Two inheritance patterns are supported per resource app:
 
 Start with enumerated scopes using only essential permissions, then expand as needed. This approach follows the principle of least privilege and makes it easier to audit which permissions agents actually use.
 
-For current API constraints and platform restrictions, see [Inheritable permissions limitations](configure-inheritable-permissions-blueprints#inheritable-permissions-limitations).
+For current API constraints and platform restrictions, see [Inheritable permissions limitations](configure-inheritable-permissions-blueprints.md#inheritable-permissions-limitations).
 
-Inheritable permissions are configured via the `inheritablePermissions` navigation property on the `agentIdentityBlueprint` application resource using Microsoft Graph. For step-by-step API examples (add, update, delete), see [Configure inheritable permissions for agent identity blueprints](configure-inheritable-permissions-blueprints).
+Inheritable permissions are configured via the `inheritablePermissions` navigation property on the `agentIdentityBlueprint` application resource using Microsoft Graph. For step-by-step API examples (add, update, delete), see [Configure inheritable permissions for agent identity blueprints](configure-inheritable-permissions-blueprints.md).
 
 ## Control agent access to resources
 
@@ -117,7 +117,7 @@ Important
 
 Conditional Access enforcement applies when an agent identity or agent's user account requests a token for any resource. It does **not** apply when an agent identity blueprint acquires a token to create agent identities or agent's user accounts.
 
-For detailed policy configuration, step-by-step walkthroughs, and business scenario examples, see [Conditional Access for Agent ID](/en-us/entra/identity/conditional-access/agent-id).
+For detailed policy configuration, step-by-step walkthroughs, and business scenario examples, see [Conditional Access for Agent ID](../identity/conditional-access/agent-id.md).
 
 ## Monitor agent activity
 
@@ -130,19 +130,19 @@ Agent identity activities are captured in Microsoft Entra audit and sign-in logs
 
 To view agent sign-in logs:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Sign-in logs**.
 3. Use the following filters:
     - **Agent type**: Choose from **Agent ID user**, **Agent Identity**, **Agent Identity Blueprint**, or **Not Agentic**.
     - **Is Agent**: Choose from **No** or **Yes**.
 
-This Microsoft Graph example retrieves only service principal sign-in events for agent identities. It doesn't return every sign-in type associated with agents; see [Microsoft Entra Agent ID logs](sign-in-audit-logs-agents) for the other log types and filtering options.
+This Microsoft Graph example retrieves only service principal sign-in events for agent identities. It doesn't return every sign-in type associated with agents; see [Microsoft Entra Agent ID logs](sign-in-audit-logs-agents.md) for the other log types and filtering options.
 
 ```http
 GET https://graph.microsoft.com/beta/auditLogs/signIns?$filter=signInEventTypes/any(t: t eq 'servicePrincipal') and agent/agentType eq 'AgentIdentity'
 ```
 
-For full details on log types and access methods, see [Microsoft Entra Agent ID logs](sign-in-audit-logs-agents).
+For full details on log types and access methods, see [Microsoft Entra Agent ID logs](sign-in-audit-logs-agents.md).
 
 ## Detect and remediate agent risk
 
@@ -156,7 +156,7 @@ ID Protection for agents requires a Microsoft Entra ID P2 license during preview
 
 When you confirm an agent as compromised, the risk level is set to **High**. If you have a Conditional Access policy configured to block on High Agent Risk, the agent is automatically blocked from accessing resources.
 
-For the full risk detection table, response actions, Graph API details, and report walkthrough, see [Identity Protection for agents](/en-us/entra/id-protection/concept-risky-agents).
+For the full risk detection table, response actions, Graph API details, and report walkthrough, see [Identity Protection for agents](../id-protection/concept-risky-agents.md).
 
 ### Respond to agent security incidents
 
@@ -171,7 +171,7 @@ When agent activity triggers a risk detection or security concern, follow this s
     - If false positive: dismiss the risk and re-enable the agent.
     - If true compromise: rotate credentials before re-enabling, or retire the agent identity.
 
-For detailed information on risk types, detection mechanisms, and response actions, see [Identity Protection for agents](/en-us/entra/id-protection/concept-risky-agents).
+For detailed information on risk types, detection mechanisms, and response actions, see [Identity Protection for agents](../id-protection/concept-risky-agents.md).
 
 ## Govern agent identities and sponsor oversight
 
@@ -185,7 +185,7 @@ Each agent identity should have an accountable human sponsor responsible for lif
 
 Access packages can grant Security Group memberships, Application OAuth API permissions (including Microsoft Graph application permissions), and Microsoft Entra roles.
 
-For the full governance overview including access package configuration and sponsor policies, see [Governing Agent Identities](/en-us/entra/id-governance/agent-id-governance-overview).
+For the full governance overview including access package configuration and sponsor policies, see [Governing Agent Identities](../id-governance/agent-id-governance-overview.md).
 
 ### Automate sponsor notifications with Lifecycle Workflows
 
@@ -196,7 +196,7 @@ Lifecycle Workflows provides two automated tasks for agent identity sponsorship:
 
 Both tasks are **mover and leaver** category tasks: they trigger only under mover or leaver workflow templates, not joiner templates. This ensures continuity of sponsorship when an agent's sponsor changes roles or leaves the organization.
 
-For step-by-step workflow configuration, see [Agent identity sponsor tasks in Lifecycle Workflows](/en-us/entra/id-governance/agent-sponsor-tasks).
+For step-by-step workflow configuration, see [Agent identity sponsor tasks in Lifecycle Workflows](../id-governance/agent-sponsor-tasks.md).
 
 ## Automate agent management at scale
 
@@ -211,9 +211,9 @@ Organizations can control agent identity usage at three levels, depending on the
 
 | Scope | What it does | Details |
 | --- | --- | --- |
-| **Individual agent** | Disable a specific agent identity to block its access and token issuance. Administrators use the admin center; owners and sponsors use the My Account portal. | [View and filter agent identities in your tenant](agent-lists) · [Manage agents in end user experience](manage-agent-identities-end-user) |
-| **Blueprint-level** | Disable an agent identity blueprint from its management page. This prevents new agent identities from being created from that blueprint and blocks existing ones. | [View and manage agent identity blueprints in your tenant](manage-agent-blueprint) |
-| **Tenant-wide** | Block all agent identity authentication using Conditional Access policies, and optionally block creation of new agent identities through product-specific controls (Microsoft Entra ID, Security Copilot, Copilot Studio, Azure AI Foundry, Microsoft Teams). | [Disable agent identities in your tenant](disable-agent-identities) |
+| **Individual agent** | Disable a specific agent identity to block its access and token issuance. Administrators use the admin center; owners and sponsors use the My Account portal. | [View and filter agent identities in your tenant](agent-lists.md) · [Manage agents in end user experience](manage-agent-identities-end-user.md) |
+| **Blueprint-level** | Disable an agent identity blueprint from its management page. This prevents new agent identities from being created from that blueprint and blocks existing ones. | [View and manage agent identity blueprints in your tenant](manage-agent-blueprint.md) |
+| **Tenant-wide** | Block all agent identity authentication using Conditional Access policies, and optionally block creation of new agent identities through product-specific controls (Microsoft Entra ID, Security Copilot, Copilot Studio, Azure AI Foundry, Microsoft Teams). | [Disable agent identities in your tenant](disable-agent-identities.md) |
 
 Re-enabling a disabled agent identity at any scope restores access and token issuance.
 

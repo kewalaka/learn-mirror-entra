@@ -54,7 +54,7 @@ The compliant network is different from IPv4, IPv6, or geographic named location
 
 Note
 
-You must [enable source IP restoration](tutorial-microsoft-traffic-source-ip-restoration) in order to target the compliant network in Conditional Access.
+You must [enable source IP restoration](tutorial-microsoft-traffic-source-ip-restoration.md) in order to target the compliant network in Conditional Access.
 
 ## Step 1: Create the compliant network Conditional Access policy
 
@@ -82,7 +82,7 @@ A typical policy blocks all network locations except compliant networks. Start w
 3. Open a new browser session and try to sign in again.
 4. Confirm that Microsoft Entra ID blocks access.
 
-    [![Screenshot that shows a Microsoft sign-in error stating that the user can't access the resource right now.](media/tutorial-microsoft-traffic/compliant-network-block.png)](media/tutorial-microsoft-traffic/compliant-network-block.png#lightbox)
+    [![Screenshot that shows a Microsoft sign-in error stating that the user can't access the resource right now.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/compliant-network-block.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/compliant-network-block.png#lightbox)
 5. Re-enable the Global Secure Access client and confirm that access is restored.
 
 If you're already signed in to an application, access isn't interrupted immediately. Microsoft Entra ID reevaluates the compliant network check the next time sign-in is required, such as when the application session expires. Use a fresh browser session or sign out first when you validate.

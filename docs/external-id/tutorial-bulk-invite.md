@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Bulk invite B2B users - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 If you use Microsoft Entra B2B collaboration to work with external partners, you can invite multiple guest users to your organization at the same time. In this tutorial, you learn how to use the Microsoft Entra admin center to send bulk invitations to external users. Specifically, you follow these steps:
 
@@ -51,20 +51,20 @@ If you use Microsoft Entra B2B collaboration to work with external partners, you
 
 ## Invite guest users in bulk
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **Bulk operations** &gt; **Bulk invite**.
 
-    ![Screenshot of the bulk invite button.](media/tutorial-bulk-invite/bulk-invite-button.png)
-4. On the **Bulk invite users** page, select **Download** to get a [valid .csv template](tutorial-bulk-invite#understand-the-csv-template) with invitation properties.
+    ![Screenshot of the bulk invite button.](https://learn.microsoft.com/en-us/entra/external-id/media/tutorial-bulk-invite/bulk-invite-button.png)
+4. On the **Bulk invite users** page, select **Download** to get a [valid .csv template](tutorial-bulk-invite.md#understand-the-csv-template) with invitation properties.
 
-    ![Screenshot of the download the csv file button.](media/tutorial-bulk-invite/download-button.png)
+    ![Screenshot of the download the csv file button.](https://learn.microsoft.com/en-us/entra/external-id/media/tutorial-bulk-invite/download-button.png)
 5. Open the .csv template and add a line for each guest user. Required values are:
 
     - **Email address to invite** - the user to whom you want to send an invitation.
     - **Redirection url** - the URL to which the invited user is forwarded after accepting the invitation. If you want to forward the user to the My Apps page, you must change this value to https://myapps.microsoft.com or https://myapplications.microsoft.com.
 
-    ![Screenshot of the example csv file with guest users entered.](media/tutorial-bulk-invite/bulk-invite-csv.png)
+    ![Screenshot of the example csv file with guest users entered.](https://learn.microsoft.com/en-us/entra/external-id/media/tutorial-bulk-invite/bulk-invite-csv.png)
 
     Note
 
@@ -75,14 +75,14 @@ If you use Microsoft Entra B2B collaboration to work with external partners, you
 9. When your file passes validation, select **Submit** to start the Azure bulk operation that adds the invitations.
 10. To view the job status, select **Click here to view the status of each operation**. Or, you can select **Bulk operation results** in the **Activity** section. For details about each line item within the bulk operation, select the values under the **# Success**, **# Failure**, or **Total Requests** columns. If failures occurred, the reasons for failure are listed.
 
-    [![Screenshot of the bulk operation results.](media/tutorial-bulk-invite/bulk-operation-results.png)](media/tutorial-bulk-invite/bulk-operation-results.png#lightbox)
+    [![Screenshot of the bulk operation results.](https://learn.microsoft.com/en-us/entra/external-id/media/tutorial-bulk-invite/bulk-operation-results.png)](https://learn.microsoft.com/en-us/entra/external-id/media/tutorial-bulk-invite/bulk-operation-results.png#lightbox)
 11. When the job completes, a notification appears indicating that the bulk operation succeeded.
 
 ## Understand the CSV template
 
 A template is available to help you invite Microsoft Entra guest users in bulk. Download and fill in the bulk upload CSV template, which looks something like this example:
 
-![Screenshot of a spreadsheet with callouts explaining the purpose and values for each row and column.](media/tutorial-bulk-invite/understand-template.png)
+![Screenshot of a spreadsheet with callouts explaining the purpose and values for each row and column.](https://learn.microsoft.com/en-us/entra/external-id/media/tutorial-bulk-invite/understand-template.png)
 
 ### CSV template structure
 
@@ -105,13 +105,13 @@ Check to see that the guest users you added exist in the directory either in the
 
 ### View guest users in the Microsoft Entra admin center
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Under **Show**, select **Guest users only** and verify the users you added are listed.
 
 ### View guest users with PowerShell
 
-To view guest users with PowerShell, you need the [`Microsoft.Graph.Users` PowerShell module](/en-us/powershell/module/microsoft.graph.users/?view=graph-powershell-1.0&amp;viewFallbackFrom=graph-powershell-beta&amp;preserve-view=true). Then sign in using the `Connect-MgGraph` command with an admin account to consent to the required scopes:
+To view guest users with PowerShell, you need the [`Microsoft.Graph.Users` PowerShell module](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/?view=graph-powershell-1.0&viewFallbackFrom=graph-powershell-beta&preserve-view=true). Then sign in using the `Connect-MgGraph` command with an admin account to consent to the required scopes:
 
 ```powershell
 Connect-MgGraph -Scopes "User.Read.All"

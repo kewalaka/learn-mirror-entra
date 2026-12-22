@@ -47,12 +47,12 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Palo Alto Networks - Admin UI single sign-on (SSO) enabled subscription.
-- It's a requirement that the service should be public available. Please refer [this](../../identity-platform/single-sign-on-saml-protocol) page for more information.
+- It's a requirement that the service should be public available. Please refer [this](../../identity-platform/single-sign-on-saml-protocol.md) page for more information.
 
 ## Scenario description
 
@@ -65,12 +65,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of Palo Alto Networks - Admin UI into Microsoft Entra ID, you need to add Palo Alto Networks - Admin UI from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Palo Alto Networks - Admin UI** in the search box.
 4. Select **Palo Alto Networks - Admin UI** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Palo Alto Networks - Admin UI
 
@@ -89,12 +89,12 @@ To configure and test Microsoft Entra single sign-on with Palo Alto Networks - A
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Palo Alto Networks - Admin UI** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** box, type a URL using the following pattern: `https://<Customer Firewall FQDN>:443/SAML20/SP`
@@ -113,7 +113,7 @@ Follow these steps to enable Microsoft Entra SSO.
 > Port 443 is required on the **Identifier** and the **Reply URL** as these values are hardcoded into the Palo Alto Firewall. Removing the port number results in an error during login if removed.
 6. The Palo Alto Networks - Admin UI application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 
     Note
 
@@ -138,27 +138,27 @@ Follow these steps to enable Microsoft Entra SSO.
     - [Device access domain for Admin UI (accessdomain)](https://docs.paloaltonetworks.com/pan-os/8-0/pan-os-web-interface-help/device/device-access-domain.html)
 8. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 9. On the **Set up Palo Alto Networks - Admin UI** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Palo Alto Networks - Admin UI SSO
 
 1. Open the Palo Alto Networks Firewall Admin UI as an administrator in a new window.
 2. Select the **Device** tab.
 
-    ![Screenshot shows the Device tab.](media/paloaltoadmin-tutorial/device.png)
+    ![Screenshot shows the Device tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/paloaltoadmin-tutorial/device.png)
 3. In the left pane, select **SAML Identity Provider**, and then select **Import** to import the metadata file.
 
-    ![Screenshot shows the Import metadata file button.](media/paloaltoadmin-tutorial/admin.png)
+    ![Screenshot shows the Import metadata file button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/paloaltoadmin-tutorial/admin.png)
 4. In the **SAML Identify Provider Server Profile Import** window, do the following:
 
-    ![Screenshot shows the &quot;SAML Identify Provider Server Profile Import&quot; window.](media/paloaltoadmin-tutorial/profile.png)
+    ![Screenshot shows the &quot;SAML Identify Provider Server Profile Import&quot; window.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/paloaltoadmin-tutorial/profile.png)
 
     a. In the **Profile Name** box, provide a name (for example, **Microsoft Entra Admin UI**).
 
@@ -171,10 +171,10 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     e. To commit the configurations on the firewall, select **Commit**.
 5. In the left pane, select **SAML Identity Provider**, and then select the SAML Identity Provider Profile (for example, **Microsoft Entra Admin UI**) that you created in the preceding step.
 
-    ![Screenshot shows the SAML Identity Provider Profile](media/paloaltoadmin-tutorial/azure.png)
+    ![Screenshot shows the SAML Identity Provider Profile](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/paloaltoadmin-tutorial/azure.png)
 6. In the **SAML Identity Provider Server Profile** window, do the following:
 
-    ![Screenshot shows the &quot;SAML Identity Provider Server Profile&quot; window.](media/paloaltoadmin-tutorial/server.png)
+    ![Screenshot shows the &quot;SAML Identity Provider Server Profile&quot; window.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/paloaltoadmin-tutorial/server.png)
 
     a. In the **Identity Provider SLO URL** box, replace the previously imported SLO URL with the following URL: `https://login.microsoftonline.com/common/wsfederation?wa=wsignout1.0`
 
@@ -183,12 +183,12 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 8. Select the **Add** button.
 9. In the **Admin Role Profile** window, in the **Name** box, provide a name for the administrator role (for example, **fwadmin**). The administrator role name should match the SAML Admin Role attribute name that was sent by the Identity Provider. The administrator role name and value were created in **User Attributes** section.
 
-    ![Configure Palo Alto Networks Admin Role.](media/paloaltoadmin-tutorial/role.png)
+    ![Configure Palo Alto Networks Admin Role.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/paloaltoadmin-tutorial/role.png)
 10. On the Firewall's Admin UI, select **Device**, and then select **Authentication Profile**.
 11. Select the **Add** button.
 12. In the **Authentication Profile** window, do the following:
 
-    ![Screenshot shows the &quot;Authentication Profile&quot; window.](media/paloaltoadmin-tutorial/authentication.png)
+    ![Screenshot shows the &quot;Authentication Profile&quot; window.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/paloaltoadmin-tutorial/authentication.png)
 
     a. In the **Name** box, provide a name (for example, **AzureSAML\_Admin\_AuthProfile**).
 
@@ -202,17 +202,17 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
     f. Select the **Advanced** tab and then, under **Allow List**, select **Add**.
 
-    ![Screenshot shows the Add button on the Advanced tab.](media/paloaltoadmin-tutorial/allowlist.png)
+    ![Screenshot shows the Add button on the Advanced tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/paloaltoadmin-tutorial/allowlist.png)
 
     g. Select the **All** check box, or select the users and groups that can authenticate with this profile. When a user authenticates, the firewall matches the associated username or group against the entries in this list. If you don’t add entries, no users can authenticate.
 
     h. Select **OK**.
 13. To enable administrators to use SAML SSO by using Azure, select **Device** &gt; **Setup**. In the **Setup** pane, select the **Management** tab and then, under **Authentication Settings**, select the **Settings** ("gear") button.
 
-    ![Screenshot shows the Settings button.](media/paloaltoadmin-tutorial/setup.png)
+    ![Screenshot shows the Settings button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/paloaltoadmin-tutorial/setup.png)
 14. Select the SAML Authentication profile that you created in the Authentication Profile window(for example, **AzureSAML\_Admin\_AuthProfile**).
 
-    ![Screenshot shows the Authentication Profile field.](media/paloaltoadmin-tutorial/settings.png)
+    ![Screenshot shows the Authentication Profile field.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/paloaltoadmin-tutorial/settings.png)
 15. Select **OK**.
 16. To commit the configuration, select **Commit**.
 

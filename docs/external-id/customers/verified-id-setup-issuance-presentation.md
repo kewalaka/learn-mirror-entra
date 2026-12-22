@@ -45,9 +45,9 @@ Advanced setup and Face Check aren't available in external tenants. Quick setup 
 
 ## Prerequisites
 
-- A Microsoft Entra External ID tenant with a [registered custom domain](/en-us/entra/identity/users/domains-manage). Without a registered custom domain, there isn't a supported Verified ID setup path for an external tenant.
-- The [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator) role to configure Verified ID.
-- The [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator) role if you need to register an application.
+- A Microsoft Entra External ID tenant with a [registered custom domain](../../identity/users/domains-manage.md). Without a registered custom domain, there isn't a supported Verified ID setup path for an external tenant.
+- The [Authentication Policy Administrator](../../identity/role-based-access-control/permissions-reference.md#authentication-policy-administrator) role to configure Verified ID.
+- The [Application Administrator](../../identity/role-based-access-control/permissions-reference.md#application-administrator) role if you need to register an application.
 - A mobile device with the latest version of Microsoft Authenticator.
 - For the .NET sample application, [Git](https://git-scm.com/downloads), [Visual Studio Code](https://code.visualstudio.com/Download) or a similar code editor, [.NET 8.0](https://dotnet.microsoft.com/download/dotnet/8.0), and an [ngrok](https://ngrok.com/) account.
 
@@ -62,7 +62,7 @@ Use Quick setup to configure Verified ID without deploying Azure Key Vault or ma
 5. If your tenant has multiple registered domains, select the domain to use for Verified ID.
 6. Wait for setup to finish, and verify that the default workplace credential appears.
 
-Quick setup creates a DID in the format `did:web:verifiedid.entra.microsoft.com:<tenant-id>:<authority-id>`. For more information about Quick setup and the default credential, see [Quick Microsoft Entra Verified ID setup](/en-us/entra/verified-id/verifiable-credentials-configure-tenant-quick).
+Quick setup creates a DID in the format `did:web:verifiedid.entra.microsoft.com:<tenant-id>:<authority-id>`. For more information about Quick setup and the default credential, see [Quick Microsoft Entra Verified ID setup](../../verified-id/verifiable-credentials-configure-tenant-quick.md).
 
 ## Register an application
 
@@ -79,7 +79,7 @@ Register an application so it can get access tokens to call the Verified ID Requ
 9. Select **Application permissions**, expand **VerifiableCredential.Create.All**, and select **Add permissions**.
 10. Select **Grant admin consent for &lt;your tenant name&gt;**.
 
-You can grant issuance and presentation permissions to separate applications if you need to separate those responsibilities. For the complete registration procedure, see [Register an application in Microsoft Entra ID](/en-us/entra/verified-id/verifiable-credentials-configure-tenant#register-an-application-in-microsoft-entra-id).
+You can grant issuance and presentation permissions to separate applications if you need to separate those responsibilities. For the complete registration procedure, see [Register an application in Microsoft Entra ID](../../verified-id/verifiable-credentials-configure-tenant.md#register-an-application-in-microsoft-entra-id).
 
 ## Create a credential type
 
@@ -95,7 +95,7 @@ Create a custom credential with display and rules definitions for the claims tha
 8. Select **Issue credential** for the credential that you created.
 9. Record the authority DID, manifest URL, and tenant ID. You use these values to configure the issuing application.
 
-For a sample display definition, rules definition, and credential, see [Issue Microsoft Entra Verified ID credentials from an application](/en-us/entra/verified-id/verifiable-credentials-configure-issuer).
+For a sample display definition, rules definition, and credential, see [Issue Microsoft Entra Verified ID credentials from an application](../../verified-id/verifiable-credentials-configure-issuer.md).
 
 ## Issue a credential
 
@@ -109,7 +109,7 @@ Configure an issuing application to request a credential for a user and add it t
 6. Follow the prompts in Microsoft Authenticator to add the credential.
 7. Return to the sample application, and verify that it reports a successful issuance.
 
-For the sample configuration and complete testing procedure, see [Issue Microsoft Entra Verified ID credentials from an application](/en-us/entra/verified-id/verifiable-credentials-configure-issuer).
+For the sample configuration and complete testing procedure, see [Issue Microsoft Entra Verified ID credentials from an application](../../verified-id/verifiable-credentials-configure-issuer.md).
 
 ## Configure credential presentation
 
@@ -121,7 +121,7 @@ Configure a relying-party application to request a credential and process the ve
 4. Create a presentation request for the credential type.
 5. Configure the application to receive the authenticated callback and use the verified claims to make its access decision.
 
-The issuer and verifier can use the same tenant or separate organizations and tenants. When they're separate, configure the verifier with its own tenant identifier and DID. For the complete sample configuration, see [Configure Microsoft Entra Verified ID verifier](/en-us/entra/verified-id/verifiable-credentials-configure-verifier).
+The issuer and verifier can use the same tenant or separate organizations and tenants. When they're separate, configure the verifier with its own tenant identifier and DID. For the complete sample configuration, see [Configure Microsoft Entra Verified ID verifier](../../verified-id/verifiable-credentials-configure-verifier.md).
 
 ## Present and verify a credential
 

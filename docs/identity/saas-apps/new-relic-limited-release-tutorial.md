@@ -40,7 +40,7 @@ In this article, you learn how to integrate New Relic with Microsoft Entra ID. W
 - Enable your users to be automatically signed-in to New Relic with their Microsoft Entra accounts.
 - Manage your accounts in one central location: the Azure portal.
 
-New Relic is available in the following [national cloud deployments](/en-us/graph/deployments).
+New Relic is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -52,9 +52,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A New Relic organization on the [New Relic One account/user model](https://docs.newrelic.com/docs/accounts/accounts-billing/new-relic-one-user-management/introduction-managing-users/#user-models) and on either Pro or Enterprise edition. For more information, see [New Relic requirements](https://docs.newrelic.com/docs/accounts/accounts-billing/new-relic-one-user-management/authentication-domains-saml-sso-scim-more).
 
@@ -63,18 +63,18 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - New Relic supports SSO that's initiated by either the service provider or the identity provider.
-- New Relic supports [Automated user provisioning](new-relic-by-organization-provisioning-tutorial).
+- New Relic supports [Automated user provisioning](new-relic-by-organization-provisioning-tutorial.md).
 
 ## Add New Relic from the gallery
 
 To configure the integration of New Relic into Microsoft Entra ID, you need to add **New Relic (By Organization)** from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. On the **Browse Microsoft Entra Gallery** page, type **New Relic (By Organization)** in the search box.
 4. Select **New Relic (By Organization)** from the results, and then select **Create**. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for New Relic
 
@@ -93,12 +93,12 @@ To configure and test Microsoft Entra SSO with New Relic:
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New Relic by Organization** application integration page, find the **Manage** section. Then select **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot of Set up Single Sign-On with SAML, with pencil icon highlighted.](common/edit-urls.png)
+    ![Screenshot of Set up Single Sign-On with SAML, with pencil icon highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** section, fill in values for **Identifier** and **Reply URL**.
 
     - Retrieve these values from the [New Relic authentication domain UI](https://docs.newrelic.com/docs/accounts/accounts-billing/new-relic-one-user-management/authentication-domains-saml-sso-scim-more/#ui). From there:
@@ -114,7 +114,7 @@ Follow these steps to enable Microsoft Entra SSO.
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure New Relic SSO
 
@@ -144,7 +144,7 @@ In this section, you create a user called B.Simon in New Relic.
 
 Note
 
-New Relic also supports automatic user provisioning, you can find more details [here](new-relic-by-organization-provisioning-tutorial) on how to configure automatic user provisioning.
+New Relic also supports automatic user provisioning, you can find more details [here](new-relic-by-organization-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 

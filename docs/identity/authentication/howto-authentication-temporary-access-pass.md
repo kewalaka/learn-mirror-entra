@@ -44,7 +44,7 @@ A Temporary Access Pass (TAP) is a time-limited passcode that can be configured 
 
 Note
 
-For identity-verified onboarding (preview), use Microsoft Entra Lifecycle Workflows to orchestrate identity verification before credential bootstrap. See the [high assurance onboarding overview](../../verified-id/high-assurance#supported-journeys) and [Create and manage identity verification profiles](concept-authentication-verified-id#create-and-manage-identity-verification-profiles). This journey requires separate configuration; issuing a TAP alone doesn't enable identity-verified onboarding.
+For identity-verified onboarding (preview), use Microsoft Entra Lifecycle Workflows to orchestrate identity verification before credential bootstrap. See the [high assurance onboarding overview](../../verified-id/high-assurance.md#supported-journeys) and [Create and manage identity verification profiles](concept-authentication-verified-id.md#create-and-manage-identity-verification-profiles). This journey requires separate configuration; issuing a TAP alone doesn't enable identity-verified onboarding.
 
 This article shows you how to enable and use a TAP using the [Microsoft Entra admin center](https://entra.microsoft.com). You can also perform these actions using REST APIs.
 
@@ -54,21 +54,21 @@ A TAP policy defines settings, such as the lifetime of passes created in the ten
 
 Before users can sign in with a TAP, you need to enable this method in the Authentication methods policy and choose which users and groups can sign in by using a TAP.
 
-You need the [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) role to update the TAP Authentication methods policy.
+You need the [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) role to update the TAP Authentication methods policy.
 
 To configure TAP in the Authentication methods policy:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt; **Policies**.
 3. From the list of available authentication methods, select **Temporary Access Pass**.
 
-    ![Screenshot of how to manage Temporary Access Pass within the Authentication methods policy experience.](media/how-to-authentication-temporary-access-pass/select-temporary-access-pass-policy.png)
+    ![Screenshot of how to manage Temporary Access Pass within the Authentication methods policy experience.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-temporary-access-pass/select-temporary-access-pass-policy.png)
 4. Select **Enable** and then select users to include or exclude from the policy.
 
-    ![Screenshot of how to enable Temporary Access Pass in the Authentication methods policy.](media/how-to-authentication-temporary-access-pass/enable-temporary-access-pass.png)
+    ![Screenshot of how to enable Temporary Access Pass in the Authentication methods policy.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-temporary-access-pass/enable-temporary-access-pass.png)
 5. (Optional) Select **Configure** to modify the default Temporary Access Pass settings, such as setting maximum lifetime, or length, and select **Update**.
 
-    ![Screenshot of how to customize the settings for Temporary Access Pass.](media/how-to-authentication-temporary-access-pass/configure-temporary-access-pass.png)
+    ![Screenshot of how to customize the settings for Temporary Access Pass.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-temporary-access-pass/configure-temporary-access-pass.png)
 6. Select **Save** to apply the policy.
 
     The default value and the range of allowed values are described in the following table.
@@ -85,28 +85,28 @@ To configure TAP in the Authentication methods policy:
 
 After you enable a TAP policy, you can create a TAP policy for users in Microsoft Entra ID. The following roles can perform various actions related to a TAP.
 
-- [Privileged Authentication Administrators](../role-based-access-control/permissions-reference#privileged-authentication-administrator) can create, delete, and view a TAP for admins and members (except themselves).
-- [Authentication Administrators](../role-based-access-control/permissions-reference#authentication-administrator) can create, delete, and view a TAP for members (except themselves).
-- [Authentication Policy Administrators](../role-based-access-control/permissions-reference#authentication-policy-administrator) can enable TAP, include or exclude groups, and edit the Authentication methods policy.
-- [Global Readers](../role-based-access-control/permissions-reference#global-reader) can view TAP details for the user (without reading the code itself).
+- [Privileged Authentication Administrators](../role-based-access-control/permissions-reference.md#privileged-authentication-administrator) can create, delete, and view a TAP for admins and members (except themselves).
+- [Authentication Administrators](../role-based-access-control/permissions-reference.md#authentication-administrator) can create, delete, and view a TAP for members (except themselves).
+- [Authentication Policy Administrators](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) can enable TAP, include or exclude groups, and edit the Authentication methods policy.
+- [Global Readers](../role-based-access-control/permissions-reference.md#global-reader) can view TAP details for the user (without reading the code itself).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference#authentication-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference.md#authentication-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select the user you would like to create a TAP for.
 4. Select **Authentication methods** and select **Add authentication method**.
 
-    ![Screenshot of how to create a Temporary Access Pass.](media/how-to-authentication-temporary-access-pass/create.png)
+    ![Screenshot of how to create a Temporary Access Pass.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-temporary-access-pass/create.png)
 5. Select **Temporary Access Pass**.
 6. Define a custom activation time or duration and select **Add**.
 
-    ![Screenshot of adding a method - Temporary Access Pass.](media/how-to-authentication-temporary-access-pass/add-method.png)
+    ![Screenshot of adding a method - Temporary Access Pass.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-temporary-access-pass/add-method.png)
 7. Once added, the details of the TAP are shown.
 
     Important
 
     Make a note of the actual TAP value, because you provide this value to the user. You can't view this value after you select **Ok**.
 
-    ![Screenshot of Temporary Access Pass details.](media/how-to-authentication-temporary-access-pass/details.png)
+    ![Screenshot of Temporary Access Pass details.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-temporary-access-pass/details.png)
 8. Select **OK** when you're done.
 
 The following commands show how to create and get a TAP using PowerShell.
@@ -133,7 +133,7 @@ Id                                   CreatedDateTime       IsUsable IsUsableOnce
 
 ```
 
-For more information, see [New-MgUserAuthenticationTemporaryAccessPassMethod](/en-us/powershell/module/microsoft.graph.identity.signins/new-mguserauthenticationtemporaryaccesspassmethod) and [Get-MgUserAuthenticationTemporaryAccessPassMethod](/en-us/powershell/module/microsoft.graph.identity.signins/get-mguserauthenticationtemporaryaccesspassmethod).
+For more information, see [New-MgUserAuthenticationTemporaryAccessPassMethod](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/new-mguserauthenticationtemporaryaccesspassmethod) and [Get-MgUserAuthenticationTemporaryAccessPassMethod](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mguserauthenticationtemporaryaccesspassmethod).
 
 ## Use a Temporary Access Pass
 
@@ -144,7 +144,7 @@ The most common use for a TAP is for a user to register authentication details d
 3. If the user is included in the TAP policy, they see a screen to enter their TAP.
 4. Enter the TAP that was displayed in the Microsoft Entra admin center.
 
-    ![Screenshot of how to enter a Temporary Access Pass.](media/how-to-authentication-temporary-access-pass/enter.png)
+    ![Screenshot of how to enter a Temporary Access Pass.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-temporary-access-pass/enter.png)
 
 Note
 
@@ -156,7 +156,7 @@ The user is now signed in and can update or register a method such as FIDO2 secu
 
 Users managing their [Security info](https://mysignins.microsoft.com/security-info) see an entry for the Temporary Access Pass. If a user doesn't have any other registered methods, they get a banner at the top of the screen that says to add a new sign-in method. Users can also see the TAP expiration time, and delete the TAP if it's no longer needed.
 
-![Screenshot of how users can manage a Temporary Access Pass in My Security Info.](media/how-to-authentication-temporary-access-pass/tap-my-security-info.png)
+![Screenshot of how users can manage a Temporary Access Pass in My Security Info.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-temporary-access-pass/tap-my-security-info.png)
 
 ### Device enrollment and passwordless registration
 
@@ -175,7 +175,7 @@ For devices that are joined to Microsoft Entra ID:
 
 - During the Microsoft Entra join setup process, users can authenticate with a TAP (no password required) to join the device and register Windows Hello for Business.
 - On already-joined devices, users must first authenticate with another method such as a password, smartcard, or FIDO2 key, before using TAP to set up Windows Hello for Business.
-- If the [Web sign-in](/en-us/windows/client-management/mdm/policy-csp-authentication#authentication-enablewebsignin) feature on Windows is also enabled, the user can use TAP to sign into the device. This is intended only for completing initial device setup, or recovery when the user doesn't know or have a password.
+- If the [Web sign-in](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-authentication#authentication-enablewebsignin) feature on Windows is also enabled, the user can use TAP to sign into the device. This is intended only for completing initial device setup, or recovery when the user doesn't know or have a password.
 
 For hybrid-joined devices, users must first authenticate with another method such as a password, smartcard or FIDO2 key, before using TAP to set up Windows Hello for Business.
 
@@ -186,7 +186,7 @@ For federated domains, the **FederatedIdpMfaBehavior** setting changes the behav
 - If set to **enforceMfaByFederatedIdp**, the user is redirected to the federated identity provider (IdP) for MFA and isn't prompted for a TAP to set up Windows Hello for Business.
 - If set to **acceptIfMfaDoneByFederatedIdp**, the user sees a TAP prompt in Microsoft Entra ID during MFA for Windows Hello for Business provisioning.
 
-![Screenshot of how to enter Temporary Access Pass when setting up Windows.](media/how-to-authentication-temporary-access-pass/windows-10-tap.png)
+![Screenshot of how to enter Temporary Access Pass when setting up Windows.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-temporary-access-pass/windows-10-tap.png)
 
 ### Using TAP with Microsoft Authenticator
 
@@ -194,15 +194,15 @@ Users can also use their TAP to register Microsoft Authenticator with their acco
 
 For more information, see [Add your work or school account to the Microsoft Authenticator app](https://support.microsoft.com/account-billing/add-your-work-or-school-account-to-the-microsoft-authenticator-app-43a73ab5-b4e8-446d-9e54-2a4cb8e4e93c).
 
-![Screenshot of how to enter a Temporary Access Pass using work or school account.](media/how-to-authentication-temporary-access-pass/enter-work-school.png)
+![Screenshot of how to enter a Temporary Access Pass using work or school account.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-temporary-access-pass/enter-work-school.png)
 
 ### Guest access
 
-You can add a TAP as a sign-in method to an internal guest, but not other types of guests. An internal guest has user object **UserType** set to **Guest**. They have authentication methods registered in Microsoft Entra ID. For more information about internal guests and other guest accounts, see [B2B guest user properties](/en-us/entra/external-id/user-properties).
+You can add a TAP as a sign-in method to an internal guest, but not other types of guests. An internal guest has user object **UserType** set to **Guest**. They have authentication methods registered in Microsoft Entra ID. For more information about internal guests and other guest accounts, see [B2B guest user properties](../../external-id/user-properties.md).
 
 If you try to add a TAP to an external guest account in the Microsoft Entra admin center or in Microsoft Graph, you'll receive an error stating **Temporary Access Pass cannot be added to an external guest user.**
 
-External guest users can sign in to a resource tenant with a TAP issued by their home tenant if the TAP meets the home tenant authentication requirements and Cross Tenant Access policies have been configured to trust MFA from the users home tenant, see [Manage cross-tenant access settings for B2B collaboration](/en-us/entra/external-id/cross-tenant-access-settings-b2b-collaboration).
+External guest users can sign in to a resource tenant with a TAP issued by their home tenant if the TAP meets the home tenant authentication requirements and Cross Tenant Access policies have been configured to trust MFA from the users home tenant, see [Manage cross-tenant access settings for B2B collaboration](../../external-id/cross-tenant-access-settings-b2b-collaboration.md).
 
 ### Expiration
 
@@ -210,13 +210,13 @@ An expired or deleted TAP can’t be used for interactive or non-interactive aut
 
 Users need to reauthenticate with different authentication methods after the TAP is expired or deleted.
 
-Tokens (session tokens, refresh tokens, access tokens, and so on) issued during a TAP sign-in have their maximum lifetime capped at the TAP expiration time at the moment of issuance. However, TAP expiration doesn't retroactively invalidate sessions that are already established. Session token lifetime is governed by [Conditional Access session controls](/en-us/entra/identity/conditional-access/concept-session-lifetime), so a user who signs in with a TAP could retain access longer than the TAP lifetime depending on the Conditional Access configuration. To limit how long access lasts after a TAP sign-in, configure the [sign-in frequency](/en-us/entra/identity/conditional-access/howto-conditional-access-session-lifetime#sign-in-frequency) policy.
+Tokens (session tokens, refresh tokens, access tokens, and so on) issued during a TAP sign-in have their maximum lifetime capped at the TAP expiration time at the moment of issuance. However, TAP expiration doesn't retroactively invalidate sessions that are already established. Session token lifetime is governed by [Conditional Access session controls](../conditional-access/concept-session-lifetime.md), so a user who signs in with a TAP could retain access longer than the TAP lifetime depending on the Conditional Access configuration. To limit how long access lasts after a TAP sign-in, configure the [sign-in frequency](../conditional-access/howto-conditional-access-session-lifetime.md#sign-in-frequency) policy.
 
 ## Delete an expired Temporary Access Pass
 
 Under the **Authentication methods** for a user, the **Detail** column shows when the TAP expired. You can delete an expired TAP using the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference#authentication-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference.md#authentication-administrator).
 2. Browse to **Entra ID** &gt; **Users**, select a user, such as *Tap User*, then choose **Authentication methods**.
 3. On the right-hand side of the **Temporary Access Pass** authentication method shown in the list, select **Delete**.
 
@@ -227,7 +227,7 @@ You can also use PowerShell:
 Remove-MgUserAuthenticationTemporaryAccessPassMethod -UserId user3@contoso.com -TemporaryAccessPassAuthenticationMethodId 00aa00aa-bb11-cc22-dd33-44ee44ee44ee
 ```
 
-For more information, see [Remove-MgUserAuthenticationTemporaryAccessPassMethod](/en-us/powershell/module/microsoft.graph.identity.signins/remove-mguserauthenticationtemporaryaccesspassmethod).
+For more information, see [Remove-MgUserAuthenticationTemporaryAccessPassMethod](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/remove-mguserauthenticationtemporaryaccesspassmethod).
 
 ## Replace a Temporary Access Pass
 
@@ -243,7 +243,7 @@ For more information about NIST standards for onboarding and recovery, see [NIST
 Keep these limitations in mind:
 
 - When using a one-time TAP to register a passwordless method such as a FIDO2 security key or phone sign-in, the user must complete the registration within 10 minutes of sign-in with the one-time TAP. This limitation doesn't apply to a TAP that can be used more than once.
-- Users in scope for self service password reset (SSPR) registration policy *or*[Microsoft Entra ID Protection multifactor authentication registration policy](../../id-protection/howto-identity-protection-configure-mfa-policy) are required to register authentication methods after they've signed in with a TAP using a browser. Users in scope for these policies are redirected to the [Interrupt mode of the combined registration](concept-registration-mfa-sspr-combined#combined-registration-modes). This experience doesn't currently support FIDO2 and phone sign-in registration.
+- Users in scope for self service password reset (SSPR) registration policy *or*[Microsoft Entra ID Protection multifactor authentication registration policy](../../id-protection/howto-identity-protection-configure-mfa-policy.md) are required to register authentication methods after they've signed in with a TAP using a browser. Users in scope for these policies are redirected to the [Interrupt mode of the combined registration](concept-registration-mfa-sspr-combined.md#combined-registration-modes). This experience doesn't currently support FIDO2 and phone sign-in registration.
 - A TAP can't be used with the Network Policy Server (NPS) extension and Active Directory Federation Services (AD FS) adapter.
 - It can take a few minutes for changes to replicate. Because of this, after a TAP is added to an account, it can take a while for the prompt to appear. For the same reason, after a TAP expires, users may still see a prompt for TAP.
 

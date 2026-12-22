@@ -33,154 +33,154 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # What's new in Azure Active Directory application provisioning - Microsoft Entra ID
 
-Welcome to what's new in Azure Active Directory application provisioning documentation. This article lists new docs that have been added and those that have had significant updates in the last three months. To learn what's new with the provisioning service, see [What's new in Azure Active Directory](../../fundamentals/whats-new).
+Welcome to what's new in Azure Active Directory application provisioning documentation. This article lists new docs that have been added and those that have had significant updates in the last three months. To learn what's new with the provisioning service, see [What's new in Azure Active Directory](../../fundamentals/whats-new.md).
 
 ## March 2022
 
 ### Updated articles
 
-- [How Azure Active Directory provisioning integrates with SAP SuccessFactors](sap-successfactors-integration-reference)
-- [How Azure Active Directory provisioning integrates with Workday](workday-integration-reference)
-- [Tutorial: Develop a sample SCIM endpoint in Azure Active Directory](use-scim-to-build-users-and-groups-endpoints)
-- [Skip deletion of user accounts that go out of scope in Azure Active Directory](skip-out-of-scope-deletions)
-- [Azure Active Directory application provisioning: What's new](whats-new-docs)
+- [How Azure Active Directory provisioning integrates with SAP SuccessFactors](sap-successfactors-integration-reference.md)
+- [How Azure Active Directory provisioning integrates with Workday](workday-integration-reference.md)
+- [Tutorial: Develop a sample SCIM endpoint in Azure Active Directory](use-scim-to-build-users-and-groups-endpoints.md)
+- [Skip deletion of user accounts that go out of scope in Azure Active Directory](skip-out-of-scope-deletions.md)
+- [Azure Active Directory application provisioning: What's new](whats-new-docs.md)
 
 ## February 2022
 
 ### Updated articles
 
-- [Reference for writing expressions for attribute mappings in Azure Active Directory](functions-for-customizing-application-data)
+- [Reference for writing expressions for attribute mappings in Azure Active Directory](functions-for-customizing-application-data.md)
 
 ## January 2022
 
 ### Updated articles
 
-- [How Azure Active Directory provisioning integrates with SAP SuccessFactors](sap-successfactors-integration-reference)
-- [Reference for writing expressions for attribute mappings in Azure Active Directory](functions-for-customizing-application-data)
+- [How Azure Active Directory provisioning integrates with SAP SuccessFactors](sap-successfactors-integration-reference.md)
+- [Reference for writing expressions for attribute mappings in Azure Active Directory](functions-for-customizing-application-data.md)
 
 ## December 2021
 
 ### Updated articles
 
-- [How Application Provisioning works in Azure Active Directory](how-provisioning-works)
+- [How Application Provisioning works in Azure Active Directory](how-provisioning-works.md)
 
 ## November 2021
 
 ### New articles
 
-- [Troubleshoot HR attribute retrieval issues](hr-attribute-retrieval-issues)
-- [Troubleshoot HR manager update issues](hr-manager-update-issues)
-- [Troubleshoot HR user update issues](hr-user-update-issues)
-- [Troubleshoot HR write back issues](hr-writeback-issues)
-- [Troubleshoot HR user creation issues](hr-user-creation-issues)
+- [Troubleshoot HR attribute retrieval issues](hr-attribute-retrieval-issues.md)
+- [Troubleshoot HR manager update issues](hr-manager-update-issues.md)
+- [Troubleshoot HR user update issues](hr-user-update-issues.md)
+- [Troubleshoot HR write back issues](hr-writeback-issues.md)
+- [Troubleshoot HR user creation issues](hr-user-creation-issues.md)
 
 ### Updated articles
 
-- [Troubleshoot HR attribute retrieval issues](hr-attribute-retrieval-issues)
-- [Troubleshoot HR manager update issues](hr-manager-update-issues)
-- [Troubleshoot HR user update issues](hr-user-update-issues)
-- [Troubleshoot HR write back issues](hr-writeback-issues)
-- [Reference for writing expressions for attribute mappings in Azure Active Directory](functions-for-customizing-application-data)
+- [Troubleshoot HR attribute retrieval issues](hr-attribute-retrieval-issues.md)
+- [Troubleshoot HR manager update issues](hr-manager-update-issues.md)
+- [Troubleshoot HR user update issues](hr-user-update-issues.md)
+- [Troubleshoot HR write back issues](hr-writeback-issues.md)
+- [Reference for writing expressions for attribute mappings in Azure Active Directory](functions-for-customizing-application-data.md)
 
 ## October 2021
 
 ### New articles
 
-- [Configuring Azure AD to provision users into LDAP directories](on-premises-ldap-connector-configure)
+- [Configuring Azure AD to provision users into LDAP directories](on-premises-ldap-connector-configure.md)
 
 ## September 2021
 
 ### New articles
 
-- [Enable accidental deletions prevention in the Azure AD provisioning service (Preview)](accidental-deletions)
+- [Enable accidental deletions prevention in the Azure AD provisioning service (Preview)](accidental-deletions.md)
 
 ### Updated articles
 
-- [How Application Provisioning works in Azure Active Directory](how-provisioning-works)
+- [How Application Provisioning works in Azure Active Directory](how-provisioning-works.md)
 
 ## August 2021
 
 ### Updated articles
 
-- [Reference for writing expressions for attribute mappings in Azure Active Directory](functions-for-customizing-application-data)
-- [Known issues and resolutions with SCIM 2.0 protocol compliance of the Azure AD User Provisioning service](application-provisioning-config-problem-scim-compatibility)
-- [Tutorial - Customize user provisioning attribute-mappings for SaaS applications in Azure Active Directory](customize-application-attributes)
+- [Reference for writing expressions for attribute mappings in Azure Active Directory](functions-for-customizing-application-data.md)
+- [Known issues and resolutions with SCIM 2.0 protocol compliance of the Azure AD User Provisioning service](application-provisioning-config-problem-scim-compatibility.md)
+- [Tutorial - Customize user provisioning attribute-mappings for SaaS applications in Azure Active Directory](customize-application-attributes.md)
 
 ## July 2021
 
 ### Updated articles
 
-- [Reference for writing expressions for attribute mappings in Azure Active Directory](functions-for-customizing-application-data)
-- [Configure provisioning using Microsoft Graph APIs](application-provisioning-configuration-api)
-- [Plan an automatic user provisioning deployment in Azure Active Directory](plan-auto-user-provisioning)
-- [Plan cloud HR application to Azure Active Directory user provisioning](plan-cloud-hr-provision)
-- [Known issues for application provisioning in Azure Active Directory](known-issues)
-- [Azure AD ECMA Connector Host generic SQL connector tutorial](tutorial-ecma-sql-connector)
-- [What is app provisioning in Azure Active Directory?](user-provisioning)
-- [Troubleshoot ECMA Connector Host issues](on-premises-ecma-troubleshoot)
-- [Export a Microsoft Identity Manager connector for use with the Azure AD ECMA Connector Host](on-premises-migrate-microsoft-identity-manager)
-- [Azure AD on-premises application provisioning to SCIM-enabled apps](on-premises-scim-provisioning)
-- [Azure AD ECMA Connector Host generic SQL connector configuration](on-premises-sql-connector-configure)
+- [Reference for writing expressions for attribute mappings in Azure Active Directory](functions-for-customizing-application-data.md)
+- [Configure provisioning using Microsoft Graph APIs](application-provisioning-configuration-api.md)
+- [Plan an automatic user provisioning deployment in Azure Active Directory](plan-auto-user-provisioning.md)
+- [Plan cloud HR application to Azure Active Directory user provisioning](plan-cloud-hr-provision.md)
+- [Known issues for application provisioning in Azure Active Directory](known-issues.md)
+- [Azure AD ECMA Connector Host generic SQL connector tutorial](tutorial-ecma-sql-connector.md)
+- [What is app provisioning in Azure Active Directory?](user-provisioning.md)
+- [Troubleshoot ECMA Connector Host issues](on-premises-ecma-troubleshoot.md)
+- [Export a Microsoft Identity Manager connector for use with the Azure AD ECMA Connector Host](on-premises-migrate-microsoft-identity-manager.md)
+- [Azure AD on-premises application provisioning to SCIM-enabled apps](on-premises-scim-provisioning.md)
+- [Azure AD ECMA Connector Host generic SQL connector configuration](on-premises-sql-connector-configure.md)
 
 ## June 2021
 
 ### New articles
 
-- [Configure provisioning using Microsoft Graph APIs](application-provisioning-configuration-api)
-- [Understand how expression builder in Application Provisioning works](expression-builder)
+- [Configure provisioning using Microsoft Graph APIs](application-provisioning-configuration-api.md)
+- [Understand how expression builder in Application Provisioning works](expression-builder.md)
 
 ### Updated articles
 
-- [How Application Provisioning works in Azure Active Directory](how-provisioning-works)
-- [Plan cloud HR application to Azure Active Directory user provisioning](plan-cloud-hr-provision)
-- [How Azure Active Directory provisioning integrates with Workday](workday-integration-reference)
+- [How Application Provisioning works in Azure Active Directory](how-provisioning-works.md)
+- [Plan cloud HR application to Azure Active Directory user provisioning](plan-cloud-hr-provision.md)
+- [How Azure Active Directory provisioning integrates with Workday](workday-integration-reference.md)
 
 ## May 2021
 
 ### Updated articles
 
-- [Tutorial: Develop a sample SCIM endpoint in Azure Active Directory](use-scim-to-build-users-and-groups-endpoints)
-- [Tutorial: Develop and plan provisioning for a SCIM endpoint in Azure Active Directory](use-scim-to-provision-users-and-groups)
-- [Syncing extension attributes for Azure Active Directory Application Provisioning](user-provisioning-sync-attributes-for-mapping)
-- [What is automated SaaS app user provisioning in Azure Active Directory?](user-provisioning)
-- [Workday attribute reference for Azure Active Directory](workday-attribute-reference)
-- [How Azure Active Directory provisioning integrates with Workday](workday-integration-reference)
-- [Enable automatic user provisioning for your multi-tenant application in Azure Active Directory](isv-automatic-provisioning-multi-tenant-apps)
-- [Known issues for Application Provisioning in Azure Active Directory](known-issues)
-- [Plan an automatic user provisioning deployment in Azure Active Directory](plan-auto-user-provisioning)
-- [Plan cloud HR application to Azure Active Directory user provisioning](plan-cloud-hr-provision)
-- [On-demand provisioning in Azure Active Directory](provision-on-demand)
-- [Azure Active Directory Connect Provisioning Agent: Version release history](provisioning-agent-release-version-history)
-- [SAP SuccessFactors attribute reference for Azure Active Directory](sap-successfactors-attribute-reference)
-- [How Azure Active Directory provisioning integrates with SAP SuccessFactors](sap-successfactors-integration-reference)
-- [Using SCIM and Microsoft Graph together to provision users and enrich your application with the data it needs](scim-graph-scenarios)
-- [Skip deletion of user accounts that go out of scope in Azure Active Directory](skip-out-of-scope-deletions)
-- [No users are being provisioned](application-provisioning-config-problem-no-users-provisioned)
-- [Known issues and resolutions with SCIM 2.0 protocol compliance of the Azure AD User Provisioning service](application-provisioning-config-problem-scim-compatibility)
-- [Problem configuring user provisioning to an Azure AD Gallery application](troubleshoot)
-- [Understand how provisioning integrates with Azure Monitor logs](application-provisioning-log-analytics)
-- [Application provisioning in quarantine status](application-provisioning-quarantine-status)
-- [Check the status of user provisioning](application-provisioning-when-will-provisioning-finish-specific-user)
-- [Tutorial: Reporting on automatic user account provisioning](check-status-user-account-provisioning)
-- [Managing user account provisioning for enterprise apps in the Azure portal](configure-automatic-user-provisioning-portal)
-- [Tutorial - Customize user provisioning attribute-mappings for SaaS applications in Azure Active Directory](customize-application-attributes)
-- [Attribute-based application provisioning with scoping filters](define-conditional-rules-for-provisioning-user-accounts)
-- [How-to: Export provisioning configuration and roll back to a known good state](export-import-provisioning-configuration)
-- [Reference for writing expressions for attribute mappings in Azure Active Directory](functions-for-customizing-application-data)
-- [How Application Provisioning works in Azure Active Directory](how-provisioning-works)
+- [Tutorial: Develop a sample SCIM endpoint in Azure Active Directory](use-scim-to-build-users-and-groups-endpoints.md)
+- [Tutorial: Develop and plan provisioning for a SCIM endpoint in Azure Active Directory](use-scim-to-provision-users-and-groups.md)
+- [Syncing extension attributes for Azure Active Directory Application Provisioning](user-provisioning-sync-attributes-for-mapping.md)
+- [What is automated SaaS app user provisioning in Azure Active Directory?](user-provisioning.md)
+- [Workday attribute reference for Azure Active Directory](workday-attribute-reference.md)
+- [How Azure Active Directory provisioning integrates with Workday](workday-integration-reference.md)
+- [Enable automatic user provisioning for your multi-tenant application in Azure Active Directory](isv-automatic-provisioning-multi-tenant-apps.md)
+- [Known issues for Application Provisioning in Azure Active Directory](known-issues.md)
+- [Plan an automatic user provisioning deployment in Azure Active Directory](plan-auto-user-provisioning.md)
+- [Plan cloud HR application to Azure Active Directory user provisioning](plan-cloud-hr-provision.md)
+- [On-demand provisioning in Azure Active Directory](provision-on-demand.md)
+- [Azure Active Directory Connect Provisioning Agent: Version release history](provisioning-agent-release-version-history.md)
+- [SAP SuccessFactors attribute reference for Azure Active Directory](sap-successfactors-attribute-reference.md)
+- [How Azure Active Directory provisioning integrates with SAP SuccessFactors](sap-successfactors-integration-reference.md)
+- [Using SCIM and Microsoft Graph together to provision users and enrich your application with the data it needs](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/scim-graph-scenarios)
+- [Skip deletion of user accounts that go out of scope in Azure Active Directory](skip-out-of-scope-deletions.md)
+- [No users are being provisioned](application-provisioning-config-problem-no-users-provisioned.md)
+- [Known issues and resolutions with SCIM 2.0 protocol compliance of the Azure AD User Provisioning service](application-provisioning-config-problem-scim-compatibility.md)
+- [Problem configuring user provisioning to an Azure AD Gallery application](troubleshoot.md)
+- [Understand how provisioning integrates with Azure Monitor logs](application-provisioning-log-analytics.md)
+- [Application provisioning in quarantine status](application-provisioning-quarantine-status.md)
+- [Check the status of user provisioning](application-provisioning-when-will-provisioning-finish-specific-user.md)
+- [Tutorial: Reporting on automatic user account provisioning](check-status-user-account-provisioning.md)
+- [Managing user account provisioning for enterprise apps in the Azure portal](configure-automatic-user-provisioning-portal.md)
+- [Tutorial - Customize user provisioning attribute-mappings for SaaS applications in Azure Active Directory](customize-application-attributes.md)
+- [Attribute-based application provisioning with scoping filters](define-conditional-rules-for-provisioning-user-accounts.md)
+- [How-to: Export provisioning configuration and roll back to a known good state](export-import-provisioning-configuration.md)
+- [Reference for writing expressions for attribute mappings in Azure Active Directory](functions-for-customizing-application-data.md)
+- [How Application Provisioning works in Azure Active Directory](how-provisioning-works.md)
 
 ## April 2021
 
 ### Updated articles
 
-- [Syncing extension attributes for app provisioning](user-provisioning-sync-attributes-for-mapping)
+- [Syncing extension attributes for app provisioning](user-provisioning-sync-attributes-for-mapping.md)
 
 ## March 2021
 
 ### Updated articles
 
-- [Syncing extension attributes for app provisioning](user-provisioning-sync-attributes-for-mapping)
-- [Application provisioning in quarantine status](application-provisioning-quarantine-status)
-- [Managing user account provisioning for enterprise apps in the Azure portal](configure-automatic-user-provisioning-portal)
-- [Reference for writing expressions for attribute mappings in Azure AD](functions-for-customizing-application-data)
-- [Tutorial: Develop a sample SCIM endpoint](use-scim-to-build-users-and-groups-endpoints)
+- [Syncing extension attributes for app provisioning](user-provisioning-sync-attributes-for-mapping.md)
+- [Application provisioning in quarantine status](application-provisioning-quarantine-status.md)
+- [Managing user account provisioning for enterprise apps in the Azure portal](configure-automatic-user-provisioning-portal.md)
+- [Reference for writing expressions for attribute mappings in Azure AD](functions-for-customizing-application-data.md)
+- [Tutorial: Develop a sample SCIM endpoint](use-scim-to-build-users-and-groups-endpoints.md)

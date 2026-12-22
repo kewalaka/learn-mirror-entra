@@ -35,11 +35,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Combined password policy and check for weak passwords in Microsoft Entra ID - Microsoft Entra ID
 
-Beginning in October 2021, Microsoft Entra validation for compliance with password policies also includes a check for [known weak passwords](concept-password-ban-bad) and their variants. This article explains details about the password policy criteria checked by Microsoft Entra ID.
+Beginning in October 2021, Microsoft Entra validation for compliance with password policies also includes a check for [known weak passwords](concept-password-ban-bad.md) and their variants. This article explains details about the password policy criteria checked by Microsoft Entra ID.
 
 ## Microsoft Entra password policies
 
-A password policy is applied to all user and admin accounts that are created and managed directly in Microsoft Entra ID. You can [ban weak passwords](concept-password-ban-bad) and define parameters to [lock out an account](howto-password-smart-lockout) after repeated bad password attempts. Other password policy settings can't be modified.
+A password policy is applied to all user and admin accounts that are created and managed directly in Microsoft Entra ID. You can [ban weak passwords](concept-password-ban-bad.md) and define parameters to [lock out an account](howto-password-smart-lockout.md) after repeated bad password attempts. Other password policy settings can't be modified.
 
 The Microsoft Entra password policy doesn't apply to user accounts synchronized from an on-premises AD DS environment using Microsoft Entra Connect unless you enable CloudPasswordPolicyForPasswordSyncedUsersEnabled. If CloudPasswordPolicyForPasswordSyncedUsersEnabled and password writeback are enabled, Microsoft Entra password expiration policy applies, but the on-premises password policy takes precedence for length, complexity, and so on.
 
@@ -56,11 +56,11 @@ The following Microsoft Entra password policy requirements apply for all passwor
 
 ## Password expiration policies
 
-Password expiration policies are unchanged but they're included in this article for completeness. Those assigned at least the [User Administrator](../role-based-access-control/permissions-reference#user-administrator) role can use the [Microsoft Graph PowerShell cmdlets](/en-us/powershell/microsoftgraph/) to set user passwords not to expire.
+Password expiration policies are unchanged but they're included in this article for completeness. Those assigned at least the [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator) role can use the [Microsoft Graph PowerShell cmdlets](https://learn.microsoft.com/en-us/powershell/microsoftgraph/) to set user passwords not to expire.
 
 Note
 
-By default, only passwords for user accounts that aren't synchronized through Microsoft Entra Connect can be configured to not expire. For more information about directory synchronization, see [Connect AD with Microsoft Entra ID](../hybrid/connect/how-to-connect-password-hash-synchronization#password-expiration-policy).
+By default, only passwords for user accounts that aren't synchronized through Microsoft Entra Connect can be configured to not expire. For more information about directory synchronization, see [Connect AD with Microsoft Entra ID](../hybrid/connect/how-to-connect-password-hash-synchronization.md#password-expiration-policy).
 
 You can also use PowerShell to remove the never-expires configuration, or to see user passwords that are set to never expire.
 
@@ -68,5 +68,5 @@ The following expiration requirements apply to other providers that use Microsof
 
 | Property | Requirements |
 | --- | --- |
-| Password expiry duration (Maximum password age) | Default value: **90** days.The value is configurable by using the [Update-MgDomain](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdomain) cmdlet from the Microsoft Graph PowerShell module. |
-| Password expiry (Let passwords never expire) | Default value: **false** (indicates that password's have an expiration date).The value can be configured for individual user accounts by using the [Update-MgUser](/en-us/powershell/module/microsoft.graph.users/update-mguser) cmdlet. |
+| Password expiry duration (Maximum password age) | Default value: **90** days.The value is configurable by using the [Update-MgDomain](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdomain) cmdlet from the Microsoft Graph PowerShell module. |
+| Password expiry (Let passwords never expire) | Default value: **false** (indicates that password's have an expiration date).The value can be configured for individual user accounts by using the [Update-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/update-mguser) cmdlet. |

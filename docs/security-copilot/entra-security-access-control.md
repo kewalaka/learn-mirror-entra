@@ -47,22 +47,22 @@ This article describes how to use Microsoft Security Copilot to undertake a secu
 
 ## Prerequisites
 
-- A tenant with Security Copilot enabled. Refer to [Get started with Microsoft Security Copilot](/en-us/copilot/security/get-started-security-copilot#option-2-provision-capacity-in-azure) for more information.
+- A tenant with Security Copilot enabled. Refer to [Get started with Microsoft Security Copilot](https://learn.microsoft.com/en-us/copilot/security/get-started-security-copilot#option-2-provision-capacity-in-azure) for more information.
 - The following roles and licenses are required for different security and access control use cases:
 
     | Use case | Role | License | Tenant |
     | --- | --- | --- | --- |
-    | **Role management** | [Directory Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#directory-readers) or [Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader) | Any Microsoft Entra ID license | Any tenant |
+    | **Role management** | [Directory Reader](../identity/role-based-access-control/permissions-reference.md#directory-readers) or [Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader) | Any Microsoft Entra ID license | Any tenant |
     | **Device management** | Available to any user | Free Microsoft Entra ID license | Any tenant |
-    | **Authentication management** | [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator) (tenant) or [Privileged Authentication Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-authentication-administrator) (user) | Any Microsoft Entra ID license | Any tenant |
-    | **Conditional Access** | [Security Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#security-administrator), [Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader), or [Security Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#security-reader) | [Microsoft Entra ID P1 license](/en-us/entra/id-protection/overview-identity-protection#license-requirements) | Tenant with CA policies |
+    | **Authentication management** | [Authentication Policy Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-policy-administrator) (tenant) or [Privileged Authentication Administrator](../identity/role-based-access-control/permissions-reference.md#privileged-authentication-administrator) (user) | Any Microsoft Entra ID license | Any tenant |
+    | **Conditional Access** | [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator), [Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader), or [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader) | [Microsoft Entra ID P1 license](../id-protection/overview-identity-protection.md#license-requirements) | Tenant with CA policies |
 
 ## Launch Security Copilot in Microsoft Entra
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with the appropriate administrative role(s) for your scenario based off the specific use cases.
 2. Launch Security Copilot from the **Copilot** button in the Microsoft Entra admin center.
 
-    ![Screenshot that shows Security Copilot in the Microsoft Entra admin center.](media/copilot-security-entra/security-copilot-entra-admin-center.png)
+    ![Screenshot that shows Security Copilot in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/security-copilot/media/copilot-security-entra/security-copilot-entra-admin-center.png)
 3. Refer to the following use cases and prompts to retrieve information or perform actions using natural language queries.
 
 Note

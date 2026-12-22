@@ -38,7 +38,7 @@ Cross-Origin Resource Sharing (CORS) controls whether browser code can read a re
 
 Android and iOS apps that call the API through native HTTP transports don't need CORS or a CORS proxy. They call the configured service authority directly. The requirements in this article apply to browser requests, not those native API calls.
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 **Authentication approach:** Embedded native authentication.
 
@@ -77,7 +77,7 @@ For example, the service authority might be `https://login.contoso.com/aaaabbbb-
 
 The JavaScript SDK resolves returned HAL links against the origin of `customAuth.authApiProxyUrl`, preserving their paths and query strings. Proxies must handle both initial OAuth requests and tenant-prefixed paths from returned links.
 
-For these browser integrations, don't configure a `ciamlogin.com` address as the application's service API authority. Platform-managed origin routing behind a verified custom domain doesn't replace this requirement. Non-browser clients using native HTTP transports don't require a custom domain. See [Configure the API authority](how-to-native-authentication-configure-app#configure-the-api-authority).
+For these browser integrations, don't configure a `ciamlogin.com` address as the application's service API authority. Platform-managed origin routing behind a verified custom domain doesn't replace this requirement. Non-browser clients using native HTTP transports don't require a custom domain. See [Configure the API authority](how-to-native-authentication-configure-app.md#configure-the-api-authority).
 
 ## Proxy contract
 
@@ -94,15 +94,15 @@ Configure these settings in your reverse proxy. Forward API bodies and service s
 | **Caching** | Disable proxy and CDN caching. Add `Cache-Control: no-store` to every response. |
 | **Redirects and failures** | Disable automatic upstream redirects and remove response `Location` headers. Return explicit proxy errors for connection failures and timeouts. |
 
-The [API reference](reference-native-authentication) defines the operation-specific methods, headers, request bodies, and responses.
+The [API reference](reference-native-authentication.md) defines the operation-specific methods, headers, request bodies, and responses.
 
 ## Proxy implementations
 
 Choose an implementation for your local, test, or production environment that meets the same proxy contract:
 
-- [Local proxy](how-to-native-authentication-cors-local) for local browser development and debugging. It isn't appropriate for shared test environments or production.
-- [Azure Functions proxy](how-to-native-authentication-cors-azure-functions) for integration testing in hosted, non-production environments. The sample isn't appropriate for production as provided.
-- [Azure Front Door proxy](how-to-native-authentication-cors-front-door) for production environments with CORS policy on the tenant's custom authentication domain.
+- [Local proxy](how-to-native-authentication-cors-local.md) for local browser development and debugging. It isn't appropriate for shared test environments or production.
+- [Azure Functions proxy](how-to-native-authentication-cors-azure-functions.md) for integration testing in hosted, non-production environments. The sample isn't appropriate for production as provided.
+- [Azure Front Door proxy](how-to-native-authentication-cors-front-door.md) for production environments with CORS policy on the tenant's custom authentication domain.
 
 Warning
 
@@ -110,6 +110,6 @@ A publicly accessible proxy can be abused to relay authentication traffic or con
 
 Review these risks for your environment and adapt the deployment to your organization's security standards. Depending on your requirements, consider rate limiting, network restrictions, monitoring, and request and response header policies while preserving the authentication flows.
 
-The [JavaScript SDK quickstart](quickstart-native-authentication) uses CORS policy at the custom-domain edge.
+The [JavaScript SDK quickstart](quickstart-native-authentication.md) uses CORS policy at the custom-domain edge.
 
 Before production use of the Front Door approach, validate the deployment and review capacity, cost, access controls, diagnostics retention, and recovery procedures for your environment.

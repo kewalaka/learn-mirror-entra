@@ -39,7 +39,7 @@ If your organization is federated with Microsoft Entra ID, use Microsoft Entra m
 
 Note
 
-Set the domain setting [federatedIdpMfaBehavior](/en-us/graph/api/resources/internaldomainfederation?view=graph-rest-beta&amp;preserve-view=true#federatedidpmfabehavior-values) to `enforceMfaByFederatedIdp` (recommended) or **SupportsMFA** to `$True`. The **federatedIdpMfaBehavior** setting overrides **SupportsMFA** when both are set.
+Set the domain setting [federatedIdpMfaBehavior](https://learn.microsoft.com/en-us/graph/api/resources/internaldomainfederation?view=graph-rest-beta&preserve-view=true#federatedidpmfabehavior-values) to `enforceMfaByFederatedIdp` (recommended) or **SupportsMFA** to `$True`. The **federatedIdpMfaBehavior** setting overrides **SupportsMFA** when both are set.
 
 ## Secure Microsoft Entra resources using AD FS
 
@@ -49,18 +49,18 @@ To secure your cloud resource, set up a claims rule so that Active Directory Fed
 2. On the left, select **Relying Party Trusts**.
 3. Right-select on **Microsoft Office 365 Identity Platform** and select **Edit Claim Rules**.
 
-    ![ADFS Console - Relying Party Trusts](media/howto-mfa-adfs/trustedip1.png)
+    ![ADFS Console - Relying Party Trusts](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-adfs/trustedip1.png)
 4. On Issuance Transform Rules, select **Add Rule**.
 
-    ![Editing Issuance Transform Rules](media/howto-mfa-adfs/trustedip2.png)
+    ![Editing Issuance Transform Rules](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-adfs/trustedip2.png)
 5. On the Add Transform Claim Rule Wizard, select **Pass Through or Filter an Incoming Claim** from the drop-down and select **Next**.
 
-    ![Screenshot shows Add Transform Claim Rule Wizard where you select a Claim rule template.](media/howto-mfa-adfs/trustedip3.png)
+    ![Screenshot shows Add Transform Claim Rule Wizard where you select a Claim rule template.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-adfs/trustedip3.png)
 6. Give your rule a name.
 7. Select **Authentication Methods References** as the Incoming claim type.
 8. Select **Pass through all claim values**.
 
-    ![Screenshot shows Add Transform Claim Rule Wizard where you select Pass through all claim values.](media/howto-mfa-adfs/configurewizard.png)
+    ![Screenshot shows Add Transform Claim Rule Wizard where you select Pass through all claim values.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-adfs/configurewizard.png)
 9. Select **Finish**. Close the AD FS Management console.
 
 ## Trusted IPs for federated users
@@ -77,17 +77,17 @@ The first thing we need to do is to configure the AD FS claims. Create two claim
 2. On the left, select **Relying Party Trusts**.
 3. Right-select on **Microsoft Office 365 Identity Platform** and select **Edit Claim Rules…**
 
-    ![ADFS Console - Edit Claim Rules](media/howto-mfa-adfs/trustedip1.png)
+    ![ADFS Console - Edit Claim Rules](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-adfs/trustedip1.png)
 4. On Issuance Transform Rules, select **Add Rule.**
 
-    ![Adding a Claim Rule](media/howto-mfa-adfs/trustedip2.png)
+    ![Adding a Claim Rule](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-adfs/trustedip2.png)
 5. On the Add Transform Claim Rule Wizard, select **Pass Through or Filter an Incoming Claim** from the drop-down and select **Next**.
 
-    ![Screenshot shows Add Transform Claim Rule Wizard where you select Pass Through or Filter an Incoming Claim.](media/howto-mfa-adfs/trustedip3.png)
+    ![Screenshot shows Add Transform Claim Rule Wizard where you select Pass Through or Filter an Incoming Claim.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-adfs/trustedip3.png)
 6. In the box next to Claim rule name, give your rule a name. For example: InsideCorpNet.
 7. From the drop-down, next to Incoming claim type, select **Inside Corporate Network**.
 
-    ![Adding Inside Corporate Network claim](media/howto-mfa-adfs/trustedip4.png)
+    ![Adding Inside Corporate Network claim](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-adfs/trustedip4.png)
 8. Select **Finish**.
 9. On Issuance Transform Rules, select **Add Rule**.
 10. On the Add Transform Claim Rule Wizard, select **Send Claims Using a Custom Rule** from the drop-down and select **Next**.
@@ -99,7 +99,7 @@ The first thing we need to do is to configure the AD FS claims. Create two claim
             => issue(claim = c); 
     ```
 
-    ![Create custom claim to keep users signed in](media/howto-mfa-adfs/trustedip5.png)
+    ![Create custom claim to keep users signed in](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-adfs/trustedip5.png)
 13. Select **Finish**.
 14. Select **Apply**.
 15. Select **Ok**.
@@ -109,11 +109,11 @@ The first thing we need to do is to configure the AD FS claims. Create two claim
 
 Now that the claims are in place, we can configure trusted IPs.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Conditional Access** &gt; **Named locations**.
 3. From the **Conditional Access - Named locations** blade, select **Configure MFA trusted IPs**
 
-    ![Microsoft Entra Conditional Access named locations Configure MFA trusted IPs](media/howto-mfa-adfs/trustedip6.png)
+    ![Microsoft Entra Conditional Access named locations Configure MFA trusted IPs](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-adfs/trustedip6.png)
 4. On the Service Settings page, under **trusted IPs**, select **Skip multifactor-authentication for requests from federated users on my intranet**.
 5. Select **save**.
 

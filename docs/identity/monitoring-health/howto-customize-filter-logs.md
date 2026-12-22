@@ -42,37 +42,37 @@ This article shows you how to customize the columns and then filter the logs to 
 ## Prerequisites
 
 - A working Microsoft Entra tenant with the appropriate Microsoft Entra license associated with it.
-    - For a full list of license requirements, see [Microsoft Entra monitoring and health licensing](../../fundamentals/licensing#microsoft-entra-monitoring-and-health).
-- [Reports Reader](../role-based-access-control/permissions-reference#reports-reader)is the least privileged role required to access the activity logs.
-    - For a full list of roles, see [Least privileged role by task](../role-based-access-control/delegate-by-task#monitoring-and-health---audit-and-sign-in-logs-least-privileged-roles).
+    - For a full list of license requirements, see [Microsoft Entra monitoring and health licensing](../../fundamentals/licensing.md#microsoft-entra-monitoring-and-health).
+- [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader)is the least privileged role required to access the activity logs.
+    - For a full list of roles, see [Least privileged role by task](../role-based-access-control/delegate-by-task.md#monitoring-and-health---audit-and-sign-in-logs-least-privileged-roles).
 
 ## How to access the activity logs in the Microsoft Entra admin center
 
 You can always access your own sign-in history at https://mysignins.microsoft.com. You can also access the sign-in logs from **Users** and **Enterprise applications** in Microsoft Entra ID.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Audit logs**/**Sign-in logs**/**Provisioning logs**.
 
 # [Audit logs](#tab/audit-logs)
 With the information in the Microsoft Entra audit logs, you can access all records of system activities for compliance purposes. Audit logs can be accessed from the **Monitoring and health** section of Microsoft Entra ID, where you can sort and filter on every category and activity. You can also access audit logs in the area of the admin center for the service you're investigating.
 
-![Screenshot of the audit logs option on the side menu.](media/howto-customize-filter-logs/audit-logs-navigation.png)
+![Screenshot of the audit logs option on the side menu.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-customize-filter-logs/audit-logs-navigation.png)
 
 For example, if you're looking into changes to Microsoft Entra groups, you can access the Audit logs from **Microsoft Entra ID** &gt; **Groups**. When you access the audit logs from the service, the filter is automatically adjusted according to the service.
 
-![Screenshot of the audit logs option from the Groups menu.](media/howto-customize-filter-logs/audit-logs-groups.png)
+![Screenshot of the audit logs option from the Groups menu.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-customize-filter-logs/audit-logs-groups.png)
 
 ### Customize the layout of the audit logs
 
 You can customize the columns in the audit logs to view only the information you need. The **Service**, **Category**, and **Activity** columns are related to each other, so these columns should always be visible.
 
-![Screenshot of the Columns button on the audit logs.](media/howto-customize-filter-logs/audit-log-columns.png)
+![Screenshot of the Columns button on the audit logs.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-customize-filter-logs/audit-log-columns.png)
 
 ### Filter the audit logs
 
-When you filter the logs by **Service**, the **Category**, and **Activity** details automatically change. In some cases, there might only be one Category or Activity. For a detailed table of all potential combinations of these details, see [Audit activities](reference-audit-activities).
+When you filter the logs by **Service**, the **Category**, and **Activity** details automatically change. In some cases, there might only be one Category or Activity. For a detailed table of all potential combinations of these details, see [Audit activities](reference-audit-activities.md).
 
-[![Screenshot of the audit log filter with Conditional Access as the service.](media/howto-customize-filter-logs/audit-log-activities-filter.png)](media/howto-customize-filter-logs/audit-log-activities-filter-expanded.png#lightbox)
+[![Screenshot of the audit log filter with Conditional Access as the service.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-customize-filter-logs/audit-log-activities-filter.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-customize-filter-logs/audit-log-activities-filter-expanded.png#lightbox)
 
 - **Service**: Defaults to all available services, but you can filter the list to one or more by selecting an option from the dropdown list.
 - **Category**: Defaults to all categories, but can be filtered to view the category of activity, such as changing a policy or activating an eligible Microsoft Entra role.
@@ -87,12 +87,12 @@ When you filter the logs by **Service**, the **Category**, and **Activity** deta
 # [Sign-in logs](#tab/sign-in-logs)
 On the sign-in logs page, you can switch between four sign-in log types.
 
-[![Screenshot of the four sign-in log types.](media/howto-customize-filter-logs/sign-in-logs-types.png)](media/howto-customize-filter-logs/sign-in-logs-types-expanded.png#lightbox)
+[![Screenshot of the four sign-in log types.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-customize-filter-logs/sign-in-logs-types.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-customize-filter-logs/sign-in-logs-types-expanded.png#lightbox)
 
-- [**Interactive user sign-ins:**](concept-interactive-sign-ins) Sign-ins where a user provides an authentication factor, such as a password, a response through an MFA app, a biometric factor, or a QR code.
-- [**Non-interactive user sign-ins:**](concept-noninteractive-sign-ins) Sign-ins performed by a client on behalf of a user. These sign-ins don't require any interaction or authentication factor from the user. For example, authentication and authorization using refresh and access tokens that don't require a user to enter credentials.
-- [**Service principal sign-ins:**](concept-service-principal-sign-ins) Sign-ins by apps and service principals that don't involve any user. In these sign-ins, the app or service provides a credential on its own behalf to authenticate or access resources.
-- [**Managed identities for Azure resources sign-ins:**](concept-managed-identity-sign-ins) Sign-ins by Azure resources that have secrets managed by Azure. For more information, see [What are managed identities for Azure resources?](../managed-identities-azure-resources/overview).
+- [**Interactive user sign-ins:**](concept-interactive-sign-ins.md) Sign-ins where a user provides an authentication factor, such as a password, a response through an MFA app, a biometric factor, or a QR code.
+- [**Non-interactive user sign-ins:**](concept-noninteractive-sign-ins.md) Sign-ins performed by a client on behalf of a user. These sign-ins don't require any interaction or authentication factor from the user. For example, authentication and authorization using refresh and access tokens that don't require a user to enter credentials.
+- [**Service principal sign-ins:**](concept-service-principal-sign-ins.md) Sign-ins by apps and service principals that don't involve any user. In these sign-ins, the app or service provides a credential on its own behalf to authenticate or access resources.
+- [**Managed identities for Azure resources sign-ins:**](concept-managed-identity-sign-ins.md) Sign-ins by Azure resources that have secrets managed by Azure. For more information, see [What are managed identities for Azure resources?](../managed-identities-azure-resources/overview.md).
 
 ### Customize the layout of the sign-in logs
 
@@ -101,7 +101,7 @@ You can customize the columns for the interactive user sign-in log using over 30
 1. Select **Columns** from the menu at the top of the log.
 2. Select the columns you want to view and select the **Save** button at the bottom of the window.
 
-![Screenshot of the sign-in logs page with the Columns option highlighted.](media/howto-customize-filter-logs/sign-in-logs-columns.png)
+![Screenshot of the sign-in logs page with the Columns option highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-customize-filter-logs/sign-in-logs-columns.png)
 
 ### Filter the sign-in logs
 
@@ -111,10 +111,10 @@ Some filter options prompt you to select more options. Follow the prompts to mak
 
 1. Select the **Add filters** button, choose a filter option, and select **Apply**.
 
-    ![Screenshot of the sign-in logs page with the Add filters option highlighted.](media/howto-customize-filter-logs/sign-in-logs-add-filters.png)
+    ![Screenshot of the sign-in logs page with the Add filters option highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-customize-filter-logs/sign-in-logs-add-filters.png)
 2. Either enter a specific detail - such as a Request ID - or select another filter option.
 
-    ![Screenshot of the filter options with a field to enter filter details open.](media/howto-customize-filter-logs/sign-in-logs-filter-options.png)
+    ![Screenshot of the filter options with a field to enter filter details open.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-customize-filter-logs/sign-in-logs-filter-options.png)
 
 You can filter on several details. The following table describes some commonly used filters. *Not all filter options are described.*
 
@@ -133,23 +133,23 @@ You can filter on several details. The following table describes some commonly u
 
 Now that your sign-in logs table is formatted for your needs, you can more effectively analyze the data. Further analysis and retention of sign-in data can be accomplished by exporting the logs to other tools.
 
-Customizing the columns and adjusting the filter helps to look at logs with similar characteristics. To look at the details of a sign-in, select a row in the table to open the **Activity Details** panel. There are several tabs in the panel to explore. For more information, see [Sign-in log activity details](concept-sign-in-log-activity-details).
+Customizing the columns and adjusting the filter helps to look at logs with similar characteristics. To look at the details of a sign-in, select a row in the table to open the **Activity Details** panel. There are several tabs in the panel to explore. For more information, see [Sign-in log activity details](concept-sign-in-log-activity-details.md).
 
-[![Screenshot of the sign-in activity details.](media/howto-customize-filter-logs/sign-in-activity-details.png)](media/howto-customize-filter-logs/sign-in-activity-details-expanded.png#lightbox)
+[![Screenshot of the sign-in activity details.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-customize-filter-logs/sign-in-activity-details.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-customize-filter-logs/sign-in-activity-details-expanded.png#lightbox)
 
 ### Client app filter
 
 When reviewing where a sign-in originated, you might need to use the **Client app** filter. Client app has two subcategories: **Modern authentication clients** and **Legacy authentication clients**. Modern authentication clients have two more subcategories: **Browser** and **Mobile apps and desktop clients**. There are several subcategories for Legacy authentication clients, which are defined in the Legacy authentication client details table.
 
-![Screenshot of the client app filter selected, with the categories highlighted.](media/howto-customize-filter-logs/client-app-filter.png)
+![Screenshot of the client app filter selected, with the categories highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-customize-filter-logs/client-app-filter.png)
 
 **Browser** sign-ins include all sign-in attempts from web browsers. When you view the details of a sign-in from a browser, the **Basic info** tab shows **Client app: Browser**.
 
-![Screenshot of the sign-in details, with the client app detail highlighted.](media/howto-customize-filter-logs/client-app-browser.png)
+![Screenshot of the sign-in details, with the client app detail highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-customize-filter-logs/client-app-browser.png)
 
 On the **Device info** tab, **Browser** shows the details of the web browser. The browser type and version are listed, but in some cases, the name of the browser and version isn't available. You might see something like **Rich Client 4.0.0.0**.
 
-![Screenshot of the sign-in activity details with a Rich Client browser example highlighted.](media/howto-customize-filter-logs/browser-rich-client.png)
+![Screenshot of the sign-in activity details with a Rich Client browser example highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-customize-filter-logs/browser-rich-client.png)
 
 #### Legacy authentication client details
 
@@ -161,7 +161,7 @@ The following table provides the details for each of the *Legacy authentication 
 | Autodiscover | Used by Outlook and EAS clients to find and connect to mailboxes in Exchange Online. |
 | Exchange ActiveSync | This filter shows all sign-in attempts where the EAS protocol was attempted. |
 | Exchange ActiveSync | Shows all sign-in attempts from users with client apps using Exchange ActiveSync to connect to Exchange Online |
-| Exchange Online PowerShell | Used to connect to Exchange Online with remote PowerShell. If you block basic authentication for Exchange Online PowerShell, you need to use the Exchange Online PowerShell module to connect. For instructions, see [Connect to Exchange Online PowerShell using multifactor authentication](/en-us/powershell/exchange/connect-to-exchange-online-powershell). |
+| Exchange Online PowerShell | Used to connect to Exchange Online with remote PowerShell. If you block basic authentication for Exchange Online PowerShell, you need to use the Exchange Online PowerShell module to connect. For instructions, see [Connect to Exchange Online PowerShell using multifactor authentication](https://learn.microsoft.com/en-us/powershell/exchange/connect-to-exchange-online-powershell). |
 | Exchange Web Services | A programming interface that's used by Outlook, Outlook for Mac, and non-Microsoft apps. |
 | IMAP4 | A legacy mail client using IMAP to retrieve email. |
 | MAPI over HTTP | Used by Outlook 2010 and later. |
@@ -182,7 +182,7 @@ The provisioning log has a default view, but you can customize columns.
 1. Select **Columns** from the menu at the top of the log.
 2. Select the columns you want to view and select the **Save** button at the bottom of the window.
 
-![Screenshot that shows the button for customizing columns.](media/howto-customize-filter-logs/provisioning-logs-columns.png)
+![Screenshot that shows the button for customizing columns.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-customize-filter-logs/provisioning-logs-columns.png)
 
 ## Filter the results
 
@@ -194,7 +194,7 @@ You can search by the name or ID of the object. The ID varies by scenario.
 
 - If you're provisioning an object *from Microsoft Entra ID to Salesforce*, the **source ID** is the object ID of the user in Microsoft Entra ID. The **target ID** is the ID of the user at Salesforce.
 - If you're provisioning *from Workday to Microsoft Entra ID*, the **source ID** is the Workday worker employee ID. The **target ID** is the ID of the user in Microsoft Entra ID.
-- If you're provisioning users for [cross-tenant synchronization](../multi-tenant-organizations/cross-tenant-synchronization-configure), the **source ID** is ID of the user in the source tenant. The **target ID** is ID of the user in the target tenant.
+- If you're provisioning users for [cross-tenant synchronization](../multi-tenant-organizations/cross-tenant-synchronization-configure.md), the **source ID** is ID of the user in the source tenant. The **target ID** is ID of the user in the target tenant.
 
 Note
 
@@ -230,6 +230,6 @@ In addition to the filters of the default view, you can set the following filter
 - **Change ID**: The change ID is a unique identifier for the provisioning event. You can share this ID with product support to look up the provisioning event.
 - **Source System**: You can specify where the identity is getting provisioned from. For example, when you're provisioning an object from Microsoft Entra ID to ServiceNow, the source system is Microsoft Entra ID.
 - **Target System**: You can specify where the identity is getting provisioned to. For example, when you're provisioning an object from Microsoft Entra ID to ServiceNow, the target system is ServiceNow.
-- **Application**: You can show only records of applications with a display name or object ID that contains a specific string. For [cross-tenant synchronization](../multi-tenant-organizations/cross-tenant-synchronization-configure), use the object ID of the configuration and not the application ID.
+- **Application**: You can show only records of applications with a display name or object ID that contains a specific string. For [cross-tenant synchronization](../multi-tenant-organizations/cross-tenant-synchronization-configure.md), use the object ID of the configuration and not the application ID.
 
 ---

@@ -49,7 +49,7 @@ Some organizations haven't moved to hybrid authentication for the following reas
 
 To move toward hybrid authentication, you can configure Microsoft Entra ID to let users sign in with their email as an alternate login ID. For example, if *Contoso* rebranded to *Fabrikam*, rather than continuing to sign in with the legacy `ana@contoso.com` UPN, email as an alternate login ID can be used. To access an application or service, users would sign in to Microsoft Entra ID using their non-UPN email, such as `ana@fabrikam.com`.
 
-![Diagram of email as an alternate login ID.](media/howto-authentication-use-email-signin/email-alternate-login-id.png)
+![Diagram of email as an alternate login ID.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-authentication-use-email-signin/email-alternate-login-id.png)
 
 This article shows you how to enable and use email as an alternate login ID.
 
@@ -59,11 +59,11 @@ Here's what you need to know about email as an alternate login ID:
 
 - The feature is available in Microsoft Entra ID Free edition and higher.
 - The feature enables sign-in with *ProxyAddresses*, in addition to UPN, for cloud-authenticated Microsoft Entra users. More on how this applies to Microsoft Entra business-to-business (B2B) collaboration in the B2B section.
-- When a user signs in with a non-UPN email, the `unique_name` and `preferred_username` claims (if present) in the [ID token](../../identity-platform/id-tokens)will return the non-UPN email.
+- When a user signs in with a non-UPN email, the `unique_name` and `preferred_username` claims (if present) in the [ID token](../../identity-platform/id-tokens.md)will return the non-UPN email.
     - If the non-UPN email in use becomes stale (no longer belongs to the user), these claims will return the UPN instead.
 - The feature supports managed authentication with Password Hash Sync (PHS) or Pass-Through Authentication (PTA).
 - There are two options for configuring the feature:
-    - Home Realm Discovery (HRD) policy - Use this option to enable the feature for the entire tenant. At least the [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) role is required.
+    - Home Realm Discovery (HRD) policy - Use this option to enable the feature for the entire tenant. At least the [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role is required.
     - Staged rollout policy - Use this option to test the feature with specific Microsoft Entra groups. When you first add a security group for staged rollout, you're limited to 200 users to avoid a UX time-out. After you've added the group, you can add more users directly to it, as required.
 
 ## Preview limitations
@@ -77,14 +77,14 @@ In the current preview state, the following limitations apply to email as an alt
     - On some Microsoft sites and apps, such as Microsoft Office, the *Account Manager* control typically displayed in the upper right may display the user's UPN instead of the non-UPN email used to sign in.
 - **Unsupported flows** - Some flows are currently not compatible with non-UPN emails, such as the following:
 
-    - Microsoft Entra ID Protection doesn't match non-UPN emails with *Leaked Credentials* risk detection. This risk detection uses the UPN to match credentials that have been leaked. For more information, see [How To: Investigate risk](../../id-protection/howto-identity-protection-investigate-risk).
+    - Microsoft Entra ID Protection doesn't match non-UPN emails with *Leaked Credentials* risk detection. This risk detection uses the UPN to match credentials that have been leaked. For more information, see [How To: Investigate risk](../../id-protection/howto-identity-protection-investigate-risk.md).
     - When a user is signed-in with a non-UPN email, they cannot change their password. Microsoft Entra self-service password reset (SSPR) should work as expected. During SSPR, the user may see their UPN if they verify their identity using a non-UPN email.
 - **Unsupported scenarios** - The following scenarios are not supported. Sign-in with non-UPN email for:
 
-    - [Microsoft Entra hybrid joined devices](../devices/concept-hybrid-join)
-    - [Microsoft Entra joined devices](../devices/concept-directory-join)
-    - [Microsoft Entra registered devices](../devices/concept-device-registration)
-    - [Single Sign-On and App Protection Policies on Mobile Platform](../../identity-platform/mobile-sso-support-overview)
+    - [Microsoft Entra hybrid joined devices](../devices/concept-hybrid-join.md)
+    - [Microsoft Entra joined devices](../devices/concept-directory-join.md)
+    - [Microsoft Entra registered devices](../devices/concept-device-registration.md)
+    - [Single Sign-On and App Protection Policies on Mobile Platform](../../identity-platform/mobile-sso-support-overview.md)
     - Legacy authentication such as POP3 and SMTP
 - **Unsupported apps** - Some third-party applications may not work as expected if they assume that the `unique_name` or `preferred_username` claims are immutable or will always match a specific user attribute, such as UPN.
 - **Logging** - Changes made to the feature's configuration in HRD policy are not explicitly shown in the audit logs.
@@ -117,15 +117,15 @@ A different approach is to synchronize the Microsoft Entra ID and on-premises UP
 
 | Option | Description |
 | --- | --- |
-| [Alternate Login ID for AD FS](/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id) | Enable sign-in with an alternate attribute (such as Mail) for AD FS users. |
-| [Alternate Login ID in Microsoft Entra Connect](../hybrid/connect/plan-connect-userprincipalname#alternate-login-id) | Synchronize an alternate attribute (such as Mail) as the Microsoft Entra UPN. |
+| [Alternate Login ID for AD FS](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id) | Enable sign-in with an alternate attribute (such as Mail) for AD FS users. |
+| [Alternate Login ID in Microsoft Entra Connect](../hybrid/connect/plan-connect-userprincipalname.md#alternate-login-id) | Synchronize an alternate attribute (such as Mail) as the Microsoft Entra UPN. |
 | Email as an Alternate Login ID | Enable sign-in with verified domain *ProxyAddresses* for Microsoft Entra users. |
 
 ## Synchronize sign-in email addresses to Microsoft Entra ID
 
 Traditional Active Directory Domain Services (AD DS) or Active Directory Federation Services (AD FS) authentication happens directly on your network and is handled by your AD DS infrastructure. With hybrid authentication, users can instead sign in directly to Microsoft Entra ID.
 
-To support this hybrid authentication approach, you synchronize your on-premises AD DS environment to Microsoft Entra ID using [Microsoft Entra Connect](../hybrid/connect/whatis-azure-ad-connect) and configure it to use PHS or PTA. For more information, see [Choose the right authentication method for your Microsoft Entra hybrid identity solution](../hybrid/connect/choose-ad-authn).
+To support this hybrid authentication approach, you synchronize your on-premises AD DS environment to Microsoft Entra ID using [Microsoft Entra Connect](../hybrid/connect/whatis-azure-ad-connect.md) and configure it to use PHS or PTA. For more information, see [Choose the right authentication method for your Microsoft Entra hybrid identity solution](../hybrid/connect/choose-ad-authn.md).
 
 In both configuration options, the user submits their username and password to Microsoft Entra ID, which validates the credentials and issues a ticket. When users sign in to Microsoft Entra ID, it removes the need for your organization to host and manage an AD FS infrastructure.
 
@@ -135,13 +135,13 @@ Important
 
 Only emails in verified domains for the tenant are synchronized to Microsoft Entra ID. Each Microsoft Entra tenant has one or more verified domains, for which you have proven ownership, and are uniquely bound to your tenant.
 
-For more information, see [Add and verify a custom domain name in Microsoft Entra ID](../../fundamentals/add-custom-domain).
+For more information, see [Add and verify a custom domain name in Microsoft Entra ID](../../fundamentals/add-custom-domain.md).
 
 ## B2B guest user sign-in with an email address
 
-![Diagram of email as an alternate login ID for B 2 B guest user sign-in.](media/howto-authentication-use-email-signin/email-alternate-login-id-b2b.png)
+![Diagram of email as an alternate login ID for B 2 B guest user sign-in.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-authentication-use-email-signin/email-alternate-login-id-b2b.png)
 
-Email as an alternate login ID applies to [Microsoft Entra B2B collaboration](../../external-id/what-is-b2b) under a "bring your own sign-in identifiers" model. When email as an alternate login ID is enabled in the home tenant, Microsoft Entra users can perform guest sign in with non-UPN email on the resource tenant endpoint. No action is required from the resource tenant to enable this functionality.
+Email as an alternate login ID applies to [Microsoft Entra B2B collaboration](../../external-id/what-is-b2b.md) under a "bring your own sign-in identifiers" model. When email as an alternate login ID is enabled in the home tenant, Microsoft Entra users can perform guest sign in with non-UPN email on the resource tenant endpoint. No action is required from the resource tenant to enable this functionality.
 
 Note
 
@@ -151,7 +151,7 @@ When an alternate login ID is used on a resource tenant endpoint that does not h
 
 Note
 
-This configuration option uses HRD policy. For more information, see [homeRealmDiscoveryPolicy resource type](/en-us/graph/api/resources/homerealmdiscoverypolicy).
+This configuration option uses HRD policy. For more information, see [homeRealmDiscoveryPolicy resource type](https://learn.microsoft.com/en-us/graph/api/resources/homerealmdiscoverypolicy).
 
 Once users with the *ProxyAddresses* attribute applied are synchronized to Microsoft Entra ID using Microsoft Entra Connect, you need to enable the feature for users to sign in with email as an alternate login ID for your tenant. This feature tells the Microsoft Entra login servers to not only check the sign-in identifier against UPN values, but also against *ProxyAddresses* values for the email address.
 
@@ -159,15 +159,15 @@ You can use either Microsoft Entra admin center or Graph PowerShell to set up th
 
 ### Microsoft Entra admin center
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Connect Sync**
 3. Select Email as alternate login ID\*\*.
 
-    ![Screenshot of email as alternate login ID option in the Microsoft Entra admin center.](media/howto-authentication-use-email-signin/azure-ad-connect-screen.png)
+    ![Screenshot of email as alternate login ID option in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-authentication-use-email-signin/azure-ad-connect-screen.png)
 4. Click the checkbox next to *Email as an alternate login ID*.
 5. Click **Save**.
 
-    ![Screenshot of email as alternate login ID blade in the Microsoft Entra admin center.](media/howto-authentication-use-email-signin/email-alternate-login-id-screen.png)
+    ![Screenshot of email as alternate login ID blade in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-authentication-use-email-signin/email-alternate-login-id-screen.png)
 
 With the policy applied, it can take up to one hour to propagate and for users to be able to sign in using their alternate login ID.
 
@@ -175,7 +175,7 @@ With the policy applied, it can take up to one hour to propagate and for users t
 
 Note
 
-This configuration option uses HRD policy. For more information, see [homeRealmDiscoveryPolicy resource type](/en-us/graph/api/resources/homeRealmDiscoveryPolicy?view=graph-rest-1.0&amp;preserve-view=true).
+This configuration option uses HRD policy. For more information, see [homeRealmDiscoveryPolicy resource type](https://learn.microsoft.com/en-us/graph/api/resources/homeRealmDiscoveryPolicy?view=graph-rest-1.0&preserve-view=true).
 
 Once users with the *ProxyAddresses* attribute applied are synchronized to Microsoft Entra ID using Microsoft Entra Connect, you need to enable the feature for users to sign-in with email as an alternate login ID for your tenant. This feature tells the Microsoft Entra login servers to not only check the sign-in identifier against UPN values, but also against *ProxyAddresses* values for the email address.
 
@@ -185,7 +185,7 @@ Once users with the *ProxyAddresses* attribute applied are synchronized to Micro
     Install-Module Microsoft.Graph
     ```
 
-    For more information on installation, see [Install the Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation).
+    For more information on installation, see [Install the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 2. Sign-in to your Microsoft Entra tenant using the `Connect-MgGraph` cmdlet:
 
     ```powershell
@@ -289,18 +289,18 @@ Remove-MgPolicyHomeRealmDiscoveryPolicy -HomeRealmDiscoveryPolicyId "HRD_POLICY_
 
 Note
 
-This configuration option uses staged rollout policy. For more information, see [featureRolloutPolicy resource type](/en-us/graph/api/resources/featurerolloutpolicy).
+This configuration option uses staged rollout policy. For more information, see [featureRolloutPolicy resource type](https://learn.microsoft.com/en-us/graph/api/resources/featurerolloutpolicy).
 
 Staged rollout policy allows tenant administrators to enable features for specific Microsoft Entra groups. It is recommended that tenant administrators use staged rollout to test user sign-in with an email address. When administrators are ready to deploy this feature to their entire tenant, they should use HRD policy.
 
-1. Open a PowerShell session as an administrator, then install the *Microsoft.Graph.Beta* module using the [Install-Module](/en-us/powershell/module/powershellget/install-module) cmdlet:
+1. Open a PowerShell session as an administrator, then install the *Microsoft.Graph.Beta* module using the [Install-Module](https://learn.microsoft.com/en-us/powershell/module/powershellget/install-module) cmdlet:
 
     ```powershell
     Install-Module Microsoft.Graph.Beta
     ```
 
     If prompted, select **Y** to install NuGet or to install from an untrusted repository.
-2. Sign in to your Microsoft Entra tenant using the [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) cmdlet:
+2. Sign in to your Microsoft Entra tenant using the [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) cmdlet:
 
     ```powershell
     Connect-MgGraph -Scopes "Directory.ReadWrite.All"
@@ -378,15 +378,15 @@ If users have trouble signing in with their email address, review the following 
 
 ### Sign-in logs
 
-![Screenshot of Microsoft Entra sign-in logs showing email as alternate login ID activity.](media/howto-authentication-use-email-signin/email-alternate-login-id-logs.png)
+![Screenshot of Microsoft Entra sign-in logs showing email as alternate login ID activity.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-authentication-use-email-signin/email-alternate-login-id-logs.png)
 
-You can review the [sign-in logs in Microsoft Entra ID](../monitoring-health/concept-sign-ins) for more information. Sign-ins with email as an alternate login ID will emit `proxyAddress` in the *Sign-in identifier type* field and the inputted username in the *Sign-in identifier* field.
+You can review the [sign-in logs in Microsoft Entra ID](../monitoring-health/concept-sign-ins.md) for more information. Sign-ins with email as an alternate login ID will emit `proxyAddress` in the *Sign-in identifier type* field and the inputted username in the *Sign-in identifier* field.
 
 ### Conflicting values between cloud-only and synced users
 
 Within a tenant, a cloud-only user's UPN may take on the same value as another user's proxy address synced from the on-premises directory. In this scenario, with the feature enabled, the cloud-only user will not be able to sign in with their UPN. Here are the steps for detecting instances of this issue.
 
-1. Open a PowerShell session as an administrator, then install Microsoft Graph by using the [Install-Module](/en-us/powershell/module/powershellget/install-module) cmdlet:
+1. Open a PowerShell session as an administrator, then install Microsoft Graph by using the [Install-Module](https://learn.microsoft.com/en-us/powershell/module/powershellget/install-module) cmdlet:
 
     ```powershell
     Install-Module Microsoft.Graph.Authentication

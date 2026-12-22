@@ -43,24 +43,24 @@ Single sign-on (SSO) lets your users access an application without authenticatin
 
 To configure SSO, first make sure that your application is configured for preauthentication through Microsoft Entra ID.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Select your username in the upper-right corner. Verify you're signed in to a directory that uses application proxy. If you need to change directories, select **Switch directory** and choose a directory that uses application proxy.
 3. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Application proxy**.
 
 Look for the **Pre Authentication** field, and make sure that it's set.
 
-For more information about preauthentication methods, see step 4 of [Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application).
+For more information about preauthentication methods, see step 4 of [Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application.md).
 
-![Screenshot that shows the pre-authentication method in the Microsoft Entra admin center.](media/application-proxy-config-sso-how-to/app-proxy.png)
+![Screenshot that shows the pre-authentication method in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-config-sso-how-to/app-proxy.png)
 
 ## Configure single sign-on modes for application proxy applications
 
 Configure the specific type of single sign-on. The sign-on methods are classified based on what type of authentication the backend application uses. Application proxy applications support four types of sign-on:
 
-- **Password-based sign-on:** Password-based sign-on can be used for any application that uses username and password fields to sign in. Configuration steps are in [Configure password single sign-on for a Microsoft Entra gallery application](../enterprise-apps/configure-password-single-sign-on-non-gallery-applications).
-- **Integrated Windows authentication:** For applications using integrated Windows authentication (IWA), single sign-on is enabled through Kerberos Constrained Delegation (KCD). This method gives private network connectors permission in Active Directory to impersonate users, and to send and receive tokens on their behalf. For details about configuring KCD, see [Single sign-on with KCD](how-to-configure-sso-with-kcd).
-- **Header-based sign-on:** Header-based sign-on provides single sign-on capabilities using HTTP headers. To learn more, see [Header-based single sign-on](application-proxy-configure-single-sign-on-with-headers).
-- **SAML single sign-on:** With Security Assertion Markup Language (SAML) single sign-on, Microsoft Entra ID authenticates to the application by using the user's Microsoft Entra account. Microsoft Entra ID communicates the sign-in information to the application through a connection protocol. With SAML-based single sign-on, you can map users to specific application roles based on rules you define in your SAML claims. For information about setting up SAML single sign-on, see [SAML for single sign-on with application proxy](conceptual-sso-apps).
+- **Password-based sign-on:** Password-based sign-on can be used for any application that uses username and password fields to sign in. Configuration steps are in [Configure password single sign-on for a Microsoft Entra gallery application](../enterprise-apps/configure-password-single-sign-on-non-gallery-applications.md).
+- **Integrated Windows authentication:** For applications using integrated Windows authentication (IWA), single sign-on is enabled through Kerberos Constrained Delegation (KCD). This method gives private network connectors permission in Active Directory to impersonate users, and to send and receive tokens on their behalf. For details about configuring KCD, see [Single sign-on with KCD](how-to-configure-sso-with-kcd.md).
+- **Header-based sign-on:** Header-based sign-on provides single sign-on capabilities using HTTP headers. To learn more, see [Header-based single sign-on](application-proxy-configure-single-sign-on-with-headers.md).
+- **SAML single sign-on:** With Security Assertion Markup Language (SAML) single sign-on, Microsoft Entra ID authenticates to the application by using the user's Microsoft Entra account. Microsoft Entra ID communicates the sign-in information to the application through a connection protocol. With SAML-based single sign-on, you can map users to specific application roles based on rules you define in your SAML claims. For information about setting up SAML single sign-on, see [SAML for single sign-on with application proxy](conceptual-sso-apps.md).
 
 To find these options, go to your application in **Enterprise apps**, and open the **Single sign-on** page on the left menu. If your application was created in the old portal, you might not see all these options.
 

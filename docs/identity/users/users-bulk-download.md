@@ -50,7 +50,7 @@ Both admin and standard users can download user lists.
 3. Select **Users** &gt; **All users** &gt; **Download users**. By default, all user profiles are exported.
 4. On the **Download users** page, select **Start** to receive a CSV file listing user profile properties. If there are errors, you can download and view the results file on the **Bulk operation results** page. The file contains the reason for each error.
 
-    ![Screenshot of selecting where you want to list the users you want to download.](media/users-bulk-download/bulk-download.png)
+    ![Screenshot of selecting where you want to list the users you want to download.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-download/bulk-download.png)
 
 Note
 
@@ -88,7 +88,7 @@ The following user attributes are included:
 
 You can see the status of your pending bulk requests in the **Bulk operation results** page.
 
-[![Screenshot showing status in the Bulk Operations Results page.](media/users-bulk-download/bulk-center.png)](media/users-bulk-download/bulk-center.png#lightbox)
+[![Screenshot showing status in the Bulk Operations Results page.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-download/bulk-center.png)](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-download/bulk-center.png#lightbox)
 
 If you experience errors, you can download and view the results file on the **Bulk operation results** page. The file contains the reason for each error. The file submission must match the provided template and include the exact column names. For more information about bulk operations limitations, see Bulk download service limits.
 
@@ -96,7 +96,7 @@ If you experience errors, you can download and view the results file on the **Bu
 
 Note
 
-When performing bulk operations, such as import or create, you can encounter a problem if the bulk operation doesn't complete within the hour. To work around this issue, we recommend splitting the number of records processed per batch. For example, before starting an export you could limit the result set by filtering on a group type or user name to reduce the size of the results. By refining your filters, essentially you limit the data returned by the bulk operation. For more information, see [Bulk operations service limitations](../../fundamentals/bulk-operations-service-limitations).
+When performing bulk operations, such as import or create, you can encounter a problem if the bulk operation doesn't complete within the hour. To work around this issue, we recommend splitting the number of records processed per batch. For example, before starting an export you could limit the result set by filtering on a group type or user name to reduce the size of the results. By refining your filters, essentially you limit the data returned by the bulk operation. For more information, see [Bulk operations service limitations](../../fundamentals/bulk-operations-service-limitations.md).
 
 ## Improved bulk user download in Microsoft Entra admin center (Preview)
 
@@ -146,10 +146,10 @@ The bulk download process is now up to 12 to 15 times faster, improving experien
 
 1. Select the **Download users (Preview)** button from the command bar on the **All users** page.
 
-    ![Screenshot of the Download users option](media/users-bulk-download/download-users.png)
+    ![Screenshot of the Download users option](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-download/download-users.png)
 2. When the context pane opens, select **Start download** and when that succeeds, select **File is ready! Click here to download** to download the CSV.
 
-    ![Screenshot of download button that starts the download](media/users-bulk-download/start-download.png)
+    ![Screenshot of download button that starts the download](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-download/start-download.png)
 3. On the left menu, go to **Bulk operation results (Preview)** to view the status of your bulk download request. Only the preview download results will appear in this preview tab.
 
-    [![Screenshot of checking the status in the Bulk Operations Results page.](media/users-bulk-download/bulk-download-results.png)](media/users-bulk-download/bulk-center.png#lightbox)
+    [![Screenshot of checking the status in the Bulk Operations Results page.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-download/bulk-download-results.png)](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-download/bulk-center.png#lightbox)

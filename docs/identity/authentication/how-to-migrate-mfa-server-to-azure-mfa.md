@@ -53,9 +53,9 @@ There are multiple possible end states to your migration, depending on your goal
 | User authentication | Continue to use federation for Microsoft Entra authentication. | Move to Microsoft Entra ID with Password Hash Synchronization (preferred) or Passthrough Authentication **and** Seamless single sign-on (SSO). | Move to Microsoft Entra ID with Password Hash Synchronization (preferred) or Passthrough Authentication **and** SSO. |
 | Application authentication | Continue to use AD FS authentication for your applications. | Continue to use AD FS authentication for your applications. | Move apps to Microsoft Entra ID before migrating to Microsoft Entra multifactor authentication. |
 
-If you can, move both your multifactor authentication and your user authentication to Azure. For step-by-step guidance, see [Moving to Microsoft Entra multifactor authentication and Microsoft Entra user authentication](how-to-migrate-mfa-server-to-mfa-user-authentication).
+If you can, move both your multifactor authentication and your user authentication to Azure. For step-by-step guidance, see [Moving to Microsoft Entra multifactor authentication and Microsoft Entra user authentication](how-to-migrate-mfa-server-to-mfa-user-authentication.md).
 
-If you can't move your user authentication, see the step-by-step guidance for [Moving to Microsoft Entra multifactor authentication with federation](how-to-migrate-mfa-server-to-mfa-with-federation).
+If you can't move your user authentication, see the step-by-step guidance for [Moving to Microsoft Entra multifactor authentication with federation](how-to-migrate-mfa-server-to-mfa-with-federation.md).
 
 ## Prerequisites
 
@@ -63,7 +63,7 @@ If you can't move your user authentication, see the step-by-step guidance for [M
     - Upgrade to AD FS for Windows Server 2019, Farm behavior level (FBL) 4. This upgrade enables you to select authentication provider based on group membership for a more seamless user transition. While it's possible to migrate while on AD FS for Windows Server 2016 FBL 3, it isn't as seamless for users. During the migration, users are prompted to select an authentication provider (MFA Server or Microsoft Entra multifactor authentication) until the migration is complete.
 - Permissions
     - Enterprise Administrator role in Active Directory to configure AD FS farm for Microsoft Entra multifactor authentication
-    - A [Global Administrator](../role-based-access-control/permissions-reference#global-administrator) is needed to manage this feature.
+    - A [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) is needed to manage this feature.
 
 ## Considerations for all migration paths
 
@@ -73,17 +73,17 @@ Migrating from MFA Server to Microsoft Entra multifactor authentication involves
 
 Common ways to think about moving users in batches include moving them by regions, departments, or roles such as administrators. You should move user accounts iteratively, starting with test and pilot groups, and make sure you have a rollback plan in place.
 
-You can use the [MFA Server Migration Utility](how-to-mfa-server-migration-utility) to synchronize MFA data stored in the on-premises Azure MFA Server to Microsoft Entra multifactor authentication and use [Staged Rollout](../hybrid/connect/how-to-connect-staged-rollout) to reroute users to Microsoft Entra multifactor authentication. Staged Rollout helps you test without making any changes to your domain federation settings.
+You can use the [MFA Server Migration Utility](how-to-mfa-server-migration-utility.md) to synchronize MFA data stored in the on-premises Azure MFA Server to Microsoft Entra multifactor authentication and use [Staged Rollout](../hybrid/connect/how-to-connect-staged-rollout.md) to reroute users to Microsoft Entra multifactor authentication. Staged Rollout helps you test without making any changes to your domain federation settings.
 
 To help users to differentiate the newly added account from the old account linked to the MFA Server, make sure the Account name for the Mobile App on the MFA Server is named in a way to distinguish the two accounts. For example, the Account name that appears under Mobile App on the MFA Server has been renamed to **On-Premises MFA Server**. The account name on Microsoft Authenticator will change with the next push notification to the user.
 
-Migrating phone numbers can also lead to stale numbers being migrated and make users more likely to stay on phone-based MFA instead of setting up more secure methods like Microsoft Authenticator in passwordless mode. We therefore recommend that regardless of the migration path you choose, that you have all users register for [combined security information](howto-registration-mfa-sspr-combined).
+Migrating phone numbers can also lead to stale numbers being migrated and make users more likely to stay on phone-based MFA instead of setting up more secure methods like Microsoft Authenticator in passwordless mode. We therefore recommend that regardless of the migration path you choose, that you have all users register for [combined security information](howto-registration-mfa-sspr-combined.md).
 
 #### Migrating hardware security keys
 
-Microsoft Entra ID provides support for hardware OATH tokens. You can use the [MFA Server Migration Utility](how-to-mfa-server-migration-utility) to synchronize MFA settings between MFA Server and Microsoft Entra multifactor authentication and use [Staged Rollout](../hybrid/connect/how-to-connect-staged-rollout) to test user migrations without changing domain federation settings.
+Microsoft Entra ID provides support for hardware OATH tokens. You can use the [MFA Server Migration Utility](how-to-mfa-server-migration-utility.md) to synchronize MFA settings between MFA Server and Microsoft Entra multifactor authentication and use [Staged Rollout](../hybrid/connect/how-to-connect-staged-rollout.md) to test user migrations without changing domain federation settings.
 
-If you only want to migrate hardware OATH tokens, you need to [upload tokens to Microsoft Entra ID by using a CSV file](concept-authentication-oath-tokens#hardware-oath-tokens-preview), commonly referred to as a "seed file". The seed file contains the secret keys, token serial numbers, and other necessary information needed to upload the tokens into Microsoft Entra ID.
+If you only want to migrate hardware OATH tokens, you need to [upload tokens to Microsoft Entra ID by using a CSV file](concept-authentication-oath-tokens.md#hardware-oath-tokens-preview), commonly referred to as a "seed file". The seed file contains the secret keys, token serial numbers, and other necessary information needed to upload the tokens into Microsoft Entra ID.
 
 If you no longer have the seed file with the secret keys, it isn't possible to export the secret keys from MFA Server. If you no longer have access to the secret keys, contact your hardware vendor for support.
 
@@ -103,17 +103,17 @@ Our recommendations:
 - Use Microsoft Entra ID for authentication as it enables more robust security and governance
 - Move applications to Microsoft Entra ID if possible
 
-To select the best user authentication method for your organization, see [Choose the right authentication method for your Microsoft Entra hybrid identity solution](../hybrid/connect/choose-ad-authn). We recommend that you use Password Hash Synchronization (PHS).
+To select the best user authentication method for your organization, see [Choose the right authentication method for your Microsoft Entra hybrid identity solution](../hybrid/connect/choose-ad-authn.md). We recommend that you use Password Hash Synchronization (PHS).
 
 ### Passwordless authentication
 
-As part of enrolling users to use Microsoft Authenticator as a second factor, we recommend you enable passwordless phone sign-in as part of their registration. For more information, including other passwordless methods such as FIDO2 security keys and Windows Hello for Business, visit [Plan a passwordless authentication deployment with Microsoft Entra ID](howto-authentication-passwordless-deployment#plan-for-and-deploy-microsoft-authenticator).
+As part of enrolling users to use Microsoft Authenticator as a second factor, we recommend you enable passwordless phone sign-in as part of their registration. For more information, including other passwordless methods such as FIDO2 security keys and Windows Hello for Business, visit [Plan a passwordless authentication deployment with Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-deployment#plan-for-and-deploy-microsoft-authenticator).
 
 ### Microsoft Identity Manager self-service password reset
 
 Microsoft Identity Manager (MIM) SSPR can use MFA Server to invoke SMS one-time passcodes as part of the password reset flow. MIM can't be configured to use Microsoft Entra multifactor authentication. We recommend you evaluate moving your SSPR service to Microsoft Entra SSPR. You can use the opportunity of users registering for Microsoft Entra multifactor authentication to use the combined registration experience to register for Microsoft Entra SSPR.
 
-If you can't move your SSPR service, or you use MFA Server to invoke MFA requests for Privileged Access Management (PAM) scenarios, we recommend you update to an [alternate third-party MFA option](/en-us/microsoft-identity-manager/working-with-custommfaserver-for-mim).
+If you can't move your SSPR service, or you use MFA Server to invoke MFA requests for Privileged Access Management (PAM) scenarios, we recommend you update to an [alternate third-party MFA option](https://learn.microsoft.com/en-us/microsoft-identity-manager/working-with-custommfaserver-for-mim).
 
 ### RADIUS clients and Microsoft Entra multifactor authentication
 
@@ -135,21 +135,21 @@ There are limitations when using NPS for RADIUS clients, and we recommend evalua
 
 Note
 
-The password encryption algorithm used between the RADIUS client and the NPS system, and the input methods the client can use affect which authentication methods are available. For more information, see [Determine which authentication methods your users can use](howto-mfa-nps-extension).
+The password encryption algorithm used between the RADIUS client and the NPS system, and the input methods the client can use affect which authentication methods are available. For more information, see [Determine which authentication methods your users can use](howto-mfa-nps-extension.md).
 
-Common RADIUS client integrations include applications such as [Remote Desktop Gateways](howto-mfa-nps-extension-rdg) and [VPN Servers](howto-mfa-nps-extension-vpn). Others might include:
+Common RADIUS client integrations include applications such as [Remote Desktop Gateways](howto-mfa-nps-extension-rdg.md) and [VPN Servers](howto-mfa-nps-extension-vpn.md). Others might include:
 
 - Citrix Gateway
     - [Citrix Gateway](https://docs.citrix.com/en-us/citrix-gateway) supports both RADIUS and NPS extension integration, and a SAML integration.
 - Cisco VPN
-    - The Cisco VPN supports both RADIUS and [SAML authentication for SSO](../saas-apps/cisco-secure-firewall-secure-client).
+    - The Cisco VPN supports both RADIUS and [SAML authentication for SSO](../saas-apps/cisco-secure-firewall-secure-client.md).
     - By moving from RADIUS authentication to SAML, you can integrate the Cisco VPN without deploying the NPS extension.
 - All VPNs
-    - We recommend federating your VPN as a SAML app if possible. This federation allows you to use Conditional Access. For more information, see a [list of VPN vendors that are integrated into the Microsoft Entra ID](../enterprise-apps/secure-hybrid-access#secure-hybrid-access-through-azure-ad-partner-integrations) App gallery.
+    - We recommend federating your VPN as a SAML app if possible. This federation allows you to use Conditional Access. For more information, see a [list of VPN vendors that are integrated into the Microsoft Entra ID](../enterprise-apps/secure-hybrid-access.md#secure-hybrid-access-through-azure-ad-partner-integrations) App gallery.
 
 ### Resources for deploying NPS
 
-- [Adding new NPS infrastructure](/en-us/windows-server/networking/technologies/nps/nps-top)
+- [Adding new NPS infrastructure](https://learn.microsoft.com/en-us/windows-server/networking/technologies/nps/nps-top)
 - [NPS deployment best practices](https://www.youtube.com/watch?v=qV9wddunpCY)
 - [Microsoft Entra multifactor authentication NPS extension health check script](https://github.com/Azure-Samples/azure-mfa-nps-extension-health-check)
-- [Integrating existing NPS infrastructure with Microsoft Entra multifactor authentication](howto-mfa-nps-extension-vpn)
+- [Integrating existing NPS infrastructure with Microsoft Entra multifactor authentication](howto-mfa-nps-extension-vpn.md)

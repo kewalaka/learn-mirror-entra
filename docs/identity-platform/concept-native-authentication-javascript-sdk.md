@@ -40,9 +40,9 @@ The React Next.js and Angular samples share SDK entry points, result states, and
 
 ## Prerequisites
 
-- An external tenant and an application configured for native authentication. Complete [Configure an application](how-to-native-authentication-configure-app).
+- An external tenant and an application configured for native authentication. Complete [Configure an application](how-to-native-authentication-configure-app.md).
 - The application ID and directory tenant GUID for your configuration.
-- Browser transport configured according to [Native authentication CORS concepts](concept-native-authentication-cors).
+- Browser transport configured according to [Native authentication CORS concepts](concept-native-authentication-cors.md).
 - A user flow and test accounts configured for the authentication methods you want to test.
 
 ## SDK availability and scope

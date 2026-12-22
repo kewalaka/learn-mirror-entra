@@ -56,7 +56,7 @@ These enhancements aren't currently available for Azure AD B2C tenants.
 
 The columns and filters available on the **All users** page have been updated. In addition to the existing columns for managing your list of users, the option to add more user properties as columns and filters including employee ID, employee hire date, on-premises attributes, and more has been added.
 
-![Screenshot of new user properties displayed on All users page and user profile pages.](media/users-search-enhanced/user-properties.png)
+![Screenshot of new user properties displayed on All users page and user profile pages.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-search-enhanced/user-properties.png)
 
 ### Reorder columns
 
@@ -78,7 +78,7 @@ The overview tab contains key properties and insights about a user, such as:
 - Selectable aggregate values such as the number of groups that the user is a member of, the number of apps to which they have access, and the number of licenses that are assigned to them
 - Quick alerts and insights about a user such as their current account enabled status, the last time they signed in, whether they can use multifactor authentication, and B2B collaboration options
 
-![Screenshot of new user profile displaying the Overview tab contents.](media/users-search-enhanced/user-profile-overview.png)
+![Screenshot of new user profile displaying the Overview tab contents.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-search-enhanced/user-profile-overview.png)
 
 Note
 
@@ -92,11 +92,11 @@ The monitoring tab is the new home for the chart showing user sign-ins over the 
 
 The properties tab now contains more user properties. Properties are broken up into categories including Identity, Job information, Contact information, Parental controls, Settings, and On-premises.
 
-![Screenshot of new user profile displaying the Properties tab contents.](media/users-search-enhanced/user-profile-properties.png)
+![Screenshot of new user profile displaying the Properties tab contents.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-search-enhanced/user-profile-properties.png)
 
 You can edit properties by selecting the pencil icon next to any category, which will then redirect you to a new editing experience. Here, you can search for specific properties or scroll through property categories. You can edit one or many properties, across categories, before selecting **Save**.
 
-![Screenshot of user profile properties open for editing.](media/users-search-enhanced/user-properties-edit.png)
+![Screenshot of user profile properties open for editing.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-search-enhanced/user-properties-edit.png)
 
 Note
 

@@ -50,14 +50,14 @@ The following scenarios are supported:
 
 The following scenarios *aren't* supported:
 
-- Detection of users with [leaked credentials](../../../id-protection/overview-identity-protection).
+- Detection of users with [leaked credentials](../../../id-protection/overview-identity-protection.md).
 - Microsoft Entra Domain Services needs Password Hash Synchronization to be enabled on the tenant. Therefore tenants that use Pass-through Authentication *only* don't work for scenarios that need Microsoft Entra Domain Services.
-- Pass-through Authentication isn't integrated with [Microsoft Entra Connect Health](whatis-azure-ad-connect).
+- Pass-through Authentication isn't integrated with [Microsoft Entra Connect Health](whatis-azure-ad-connect.md).
 - Signing in to Microsoft Entra joined (AADJ) devices with a temporary or expired password isn't supported for Pass-through authentication users. The error "the sign-in method you're trying to use isn't allowed" will appear. These users must sign in to a browser to update their temporary password.
 
 Important
 
-As a workaround for unsupported scenarios *only* (except Microsoft Entra Connect Health integration), enable Password Hash Synchronization on the [Optional features](how-to-connect-install-custom#optional-features) page in the Microsoft Entra Connect wizard.
+As a workaround for unsupported scenarios *only* (except Microsoft Entra Connect Health integration), enable Password Hash Synchronization on the [Optional features](how-to-connect-install-custom.md#optional-features) page in the Microsoft Entra Connect wizard.
 
 Note
 

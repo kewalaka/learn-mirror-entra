@@ -34,13 +34,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 Welcome! This probably isn't the page you were expecting. While we work on a fix, this link should take you to the right article:
 
 > 
-> [Quickstart: Acquire a token and call Microsoft Graph from a Python daemon app](quickstart-daemon-app-python-acquire-token)
+> [Quickstart: Acquire a token and call Microsoft Graph from a Python daemon app](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-daemon-app-python-acquire-token)
 
 We apologize for the inconvenience and appreciate your patience while we work to get this resolved.
 
 # Quickstart: Acquire a token and call Microsoft Graph API from a Python console app using app's identity
 
-In this quickstart, you download and run a code sample that demonstrates how a Python application can get an access token using the app's identity to call the Microsoft Graph API and display a [list of users](/en-us/graph/api/user-list) in the directory. The code sample demonstrates how an unattended job or Windows service can run with an application identity, instead of a user's identity.
+In this quickstart, you download and run a code sample that demonstrates how a Python application can get an access token using the app's identity to call the Microsoft Graph API and display a [list of users](https://learn.microsoft.com/en-us/graph/api/user-list) in the directory. The code sample demonstrates how an unattended job or Windows service can run with an application identity, instead of a user's identity.
 
 ## Prerequisites
 
@@ -55,7 +55,7 @@ To run this sample, you need:
 
 For the code sample in this quickstart to work, create a client secret and add Graph API's **User.Read.All** application permission.
 
-![Already configured](media/quickstart-v2-netcore-daemon/green-check.png) Your application is configured with these attributes.
+![Already configured](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-v2-netcore-daemon/green-check.png) Your application is configured with these attributes.
 
 #### Step 2: Download the Python project
 
@@ -95,7 +95,7 @@ This quickstart application uses a client secret to identify itself as confident
 
 ### MSAL Python
 
-[MSAL Python](https://github.com/AzureAD/microsoft-authentication-library-for-python) is the library used to sign in users and request tokens used to access an API protected by Microsoft identity platform. As described, this quickstart requests tokens by using the application own identity instead of delegated permissions. The authentication flow used in this case is known as *[client credentials oauth flow](v2-oauth2-client-creds-grant-flow)*. For more information on how to use MSAL Python with daemon apps, see [this article](scenario-daemon-app-configuration).
+[MSAL Python](https://github.com/AzureAD/microsoft-authentication-library-for-python) is the library used to sign in users and request tokens used to access an API protected by Microsoft identity platform. As described, this quickstart requests tokens by using the application own identity instead of delegated permissions. The authentication flow used in this case is known as *[client credentials oauth flow](v2-oauth2-client-creds-grant-flow.md)*. For more information on how to use MSAL Python with daemon apps, see [this article](scenario-daemon-app-configuration.md).
 
 You can install MSAL Python by running the following pip command.
 
@@ -154,4 +154,4 @@ For more information, please see the [reference documentation for `AcquireTokenF
 
 ## Help and support
 
-If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options).
+If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options.md).

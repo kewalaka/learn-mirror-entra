@@ -49,7 +49,7 @@ In this article,you learn how to integrate Confluence SAML SSO by Microsoft with
 
 Use your Microsoft Entra account with Atlassian Confluence server to enable single sign-on. This way all your organization users can use the Microsoft Entra credentials to sign in into the Confluence application. This plugin uses SAML 2.0 for federation.
 
-Confluence is available in the following [national cloud deployments](/en-us/graph/deployments).
+Confluence is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -61,9 +61,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Confluence server application installed on a Windows 64-bit server (on-premises or on the cloud IaaS infrastructure).
 - Confluence server is HTTPS enabled.
@@ -85,7 +85,7 @@ To get started, you need the following items:
 
 Note
 
-For the information on application proxy configuration for Confluence, please refer [this](confluence-app-proxy-tutorial) article.
+For the information on application proxy configuration for Confluence, please refer [this](confluence-app-proxy-tutorial.md) article.
 
 ## Supported versions of Confluence
 
@@ -111,12 +111,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Confluence SAML SSO by Microsoft into Microsoft Entra ID, you need to add Confluence SAML SSO by Microsoft from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Confluence SAML SSO by Microsoft** in the search box.
 4. Select **Confluence SAML SSO by Microsoft** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Confluence SAML SSO by Microsoft
 
@@ -135,12 +135,12 @@ To configure and test Microsoft Entra SSO with Confluence SAML SSO by Microsoft,
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Confluence SAML SSO by Microsoft** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows how to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows how to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** box, type a URL using the following pattern: `https://<DOMAIN:PORT>/`
@@ -154,21 +154,21 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL, and Sign-on URL. Port is optional in case it’s a named URL. These values are received during the configuration of Confluence plugin, which is explained later in the article.
 6. On the **Set up single sign-on with SAML** page, In the **SAML Signing Certificate** section, select copy button to copy **App Federation Metadata Url** and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/copy-metadataurl.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Confluence SAML SSO by Microsoft SSO
 
 1. In a different web browser window, sign in to your Confluence instance as an administrator.
 2. Hover on cog and select the **Add-ons**.
 
-    ![Screenshot that shows the &quot;Cog&quot; icon selected, and &quot;Add-ons&quot; highlighted in the drop-down menu.](media/confluencemicrosoft-tutorial/add-on-1.png)
+    ![Screenshot that shows the &quot;Cog&quot; icon selected, and &quot;Add-ons&quot; highlighted in the drop-down menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/confluencemicrosoft-tutorial/add-on-1.png)
 3. Download the plugin from [Microsoft Download Center](https://www.microsoft.com/download/details.aspx?id=56503). Manually upload the plugin provided by Microsoft using **Upload add-on** menu. The download of plugin is covered under [Microsoft Service Agreement](https://www.microsoft.com/servicesagreement/).
 
-    ![Screenshot that shows the &quot;Manage add-ons&quot; page with the &quot;Upload add-on&quot; action selected.](media/confluencemicrosoft-tutorial/add-on-12.png)
+    ![Screenshot that shows the &quot;Manage add-ons&quot; page with the &quot;Upload add-on&quot; action selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/confluencemicrosoft-tutorial/add-on-12.png)
 4. For running the Confluence reverse proxy scenario or load balancer scenario perform the following steps:
 
     Note
@@ -179,11 +179,11 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
     `scheme="https" proxyName="<subdomain.domain.com>" proxyPort="<proxy_port>" secure="true"`
 
-    ![Screenshot that shows the &quot;server.xml&quot; file with the attribute added to the &quot;connector&quot; port.](media/confluencemicrosoft-tutorial/reverse-proxy-1.png)
+    ![Screenshot that shows the &quot;server.xml&quot; file with the attribute added to the &quot;connector&quot; port.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/confluencemicrosoft-tutorial/reverse-proxy-1.png)
 
     b. Change **Base URL** in **System Settings** according to proxy/load balancer.
 
-    ![Screenshot that shows the &quot;Administration - Settings&quot; page with &quot;Base URL&quot; highlighted.](media/confluencemicrosoft-tutorial/reverse-proxy-2.png)
+    ![Screenshot that shows the &quot;Administration - Settings&quot; page with &quot;Base URL&quot; highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/confluencemicrosoft-tutorial/reverse-proxy-2.png)
 5. Once the plugin is installed, it appears in **User Installed** add-ons section of **Manage Add-on** section. Select **Configure** to configure the new plugin.
 6. Perform following steps on configuration page:
 
@@ -191,7 +191,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
     Ensure that there is only one certificate mapped against the app so that there is no error in resolving the metadata. If there are multiple certificates, admin gets an error upon resolving the metadata.
 
-    ![Screenshot that shows the single sign-on configuration page.](media/confluencemicrosoft-tutorial/sso-plugin-configuration-page.png)
+    ![Screenshot that shows the single sign-on configuration page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/confluencemicrosoft-tutorial/sso-plugin-configuration-page.png)
 
     1. In the **Metadata URL** textbox, paste **App Federation Metadata Url** value which you have copied and select the **Resolve** button. It reads the IdP metadata URL and populates all the fields information.
     2. Copy the **Identifier, Reply URL and Sign on URL** values and paste them in **Identifier, Reply URL and Sign on URL** textboxes respectively in **Basic SAML Configuration** section.
@@ -213,12 +213,12 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
         Note
 
         To enable the default login form for admin login on the login page when the force azure login is enabled, add the query parameter in the browser URL. `https://<DOMAIN:PORT>/login.action?force_azure_login=false`
-    13. **Enable Use of Application Proxy** checkbox, if you have configured your on-premise atlassian application in an application proxy setup. For App proxy setup , follow the steps on the [Microsoft Entra application proxy Documentation](../app-proxy/overview-what-is-app-proxy).
+    13. **Enable Use of Application Proxy** checkbox, if you have configured your on-premise atlassian application in an application proxy setup. For App proxy setup , follow the steps on the [Microsoft Entra application proxy Documentation](../app-proxy/overview-what-is-app-proxy.md).
     14. Select **Save** button to save the settings.
 
         Note
 
-        For more information about installation and troubleshooting, visit [MS Confluence SSO Connector Admin Guide](ms-confluence-jira-plugin-adminguide). There's also an [FAQ](ms-confluence-jira-plugin-adminguide) for your assistance.
+        For more information about installation and troubleshooting, visit [MS Confluence SSO Connector Admin Guide](ms-confluence-jira-plugin-adminguide.md). There's also an [FAQ](ms-confluence-jira-plugin-adminguide.md) for your assistance.
 
 ### Create Confluence SAML SSO by Microsoft test user
 
@@ -229,10 +229,10 @@ To enable Microsoft Entra users to sign in to Confluence on-premises server, the
 1. Sign in to your Confluence on-premises server as an administrator.
 2. Hover on cog and select the **User management**.
 
-    ![Add Employee](media/confluencemicrosoft-tutorial/user-1.png)
+    ![Add Employee](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/confluencemicrosoft-tutorial/user-1.png)
 3. Under Users section, select **Add users** tab. On the **Add a User** dialog page, perform the following steps:
 
-    ![Screenshot that shows the &quot;Confluence administration&quot; with the &quot;Add Users&quot; tab selected and &quot;Add a User&quot; information entered.](media/confluencemicrosoft-tutorial/user-2.png)
+    ![Screenshot that shows the &quot;Confluence administration&quot; with the &quot;Add Users&quot; tab selected and &quot;Add a User&quot; information entered.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/confluencemicrosoft-tutorial/user-2.png)
 
     a. In the **Username** textbox, type the email of user like B.Simon.
 

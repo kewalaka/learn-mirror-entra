@@ -36,8 +36,8 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra admin center provides you with a centralized interface to view and filter your agent identities. This comes with the ability to search, filter, sort, and customize columns to find specific agent identities in your tenant.
 
-- To view and manage your agent identity blueprint principals, see [View and manage agent identity blueprints using Microsoft Entra admin center](manage-agent-blueprint).
-- To view and manage agents registered in the Agent Registry without an identity, see [manage agent identity blueprints with no identities](manage-agents-without-identity).
+- To view and manage your agent identity blueprint principals, see [View and manage agent identity blueprints using Microsoft Entra admin center](manage-agent-blueprint.md).
+- To view and manage agents registered in the Agent Registry without an identity, see [manage agent identity blueprints with no identities](manage-agents-without-identity.md).
 
 ## Prerequisites
 
@@ -58,7 +58,7 @@ To view agent identities in your tenant:
 2. Browse to **Entra ID** &gt; **Agents** &gt; **Agent identities**.
 3. Select any agent identity you'd like to manage.
 
-This page contains a list of all agent identities in your organization. This includes both [agent identity objects](agent-identities) and [agents using a service principal](agent-service-principals).
+This page contains a list of all agent identities in your organization. This includes both [agent identity objects](agent-identities.md) and [agents using a service principal](agent-service-principals.md).
 
 ## Search for an agent identity
 
@@ -86,6 +86,6 @@ To customize your view of agent identities, you can change filters or select whi
 | **Status** | Current operational state (Active, or Disabled) | ✓ | ✓ |  |
 | **Object ID** | Unique identifier for agent identity | ✗ | ✓ |  |
 | **View Access** | Direct link to agent identity's permissions | ✗ | ✗ | Navigates to the Agent's Access pane, on Permissions tab |
-| **Blueprint App ID** | Unique identifier for the agent identity blueprint of this agent identity | ✗ | ✓ | Will be blank for [agents using service principals](agent-service-principals) |
+| **Blueprint App ID** | Unique identifier for the agent identity blueprint of this agent identity | ✗ | ✓ | Will be blank for [agents using service principals](agent-service-principals.md) |
 | **Owners and Sponsors** | Direct link to the owners and sponsors for a given agent identity | ✗ | ✗ |  |
 | **Uses agent identity** | Represents whether or not this agent has an agent identity object, or utilizes a service principal | ✗ | ✗ | If the answer is "yes," then it uses an agent identity object. If "no" this agent utilizes a service principal |

@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Druva single sign-on (SSO) enabled subscription.
 
@@ -58,7 +58,7 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - Druva supports **IDP** initiated SSO.
-- Druva supports [Automated user provisioning](druva-provisioning-tutorial).
+- Druva supports [Automated user provisioning](druva-provisioning-tutorial.md).
 
 Note
 
@@ -68,12 +68,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Druva into Microsoft Entra ID, you need to add Druva from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Druva** in the search box.
 4. Select **Druva** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Druva
 
@@ -92,12 +92,12 @@ To configure and test Microsoft Entra SSO with Druva, perform the following step
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Druva** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type the string value: `DCP-login`.
@@ -106,7 +106,7 @@ Follow these steps to enable Microsoft Entra SSO.
 6. Select **Save**.
 7. Druva application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 8. In addition to above, Druva application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -115,27 +115,27 @@ Follow these steps to enable Microsoft Entra SSO.
     | druva\_auth\_token | SSO Token generated from DCP Admin Console, without quotation marks. For example: X-XXXXX-XXXX-S-A-M-P-L-E+TXOXKXEXNX=. Azure automatically adds quotation marks around the auth token. |
 9. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 10. On the **Set up Druva** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Druva SSO
 
 1. In a different web browser window, sign in to your Druva company site as an administrator.
 2. Select the Druva logo on top left corner and then select **Druva Cloud Settings**.
 
-    ![Settings](media/druva-tutorial/cloud.png)
+    ![Settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/druva-tutorial/cloud.png)
 3. On the **Single Sign-On** tab, select **Edit**.
 
-    ![Screenshot that shows the &quot;Access Settings - Single Sign-On&quot; tab with the &quot;Edit&quot; button selected.](media/druva-tutorial/edit-tab.png)
+    ![Screenshot that shows the &quot;Access Settings - Single Sign-On&quot; tab with the &quot;Edit&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/druva-tutorial/edit-tab.png)
 4. On the **Edit Single Sign-On Settings** page, perform the following steps:
 
-    ![Single Sign-On Settings](media/druva-tutorial/configuration.png)
+    ![Single Sign-On Settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/druva-tutorial/configuration.png)
 
     1. In **ID Provider Login URL** textbox, paste the value of **Login URL**.
     2. Open your base-64 encoded certificate in notepad, copy the content of it into your clipboard, and then paste it to the **ID Provider Certificate** textbox.
@@ -149,7 +149,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
 In this section, a user called B.Simon is created in Druva. Druva supports just-in-time user provisioning, which is enabled by default. There's no action item for you in this section. If a user doesn't already exist in Druva, a new one is created after authentication.
 
-Druva also supports automatic user provisioning, you can find more details [here](druva-provisioning-tutorial) on how to configure automatic user provisioning.
+Druva also supports automatic user provisioning, you can find more details [here](druva-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 

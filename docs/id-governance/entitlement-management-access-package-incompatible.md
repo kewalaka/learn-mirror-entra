@@ -38,7 +38,7 @@ In entitlement management, you can configure multiple policies, with different s
 
 With the separation of duties settings on an access package, you can configure that a user who is a member of a security group or who already has an assignment to one access package can't request another access package.
 
-![myaccess experience for attempting to request incompatible access](media/entitlement-management-access-package-incompatible/request-prevented.png)
+![myaccess experience for attempting to request incompatible access](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-incompatible/request-prevented.png)
 
 ## Scenarios for separation of duties checks
 
@@ -62,7 +62,7 @@ To use entitlement management and assign users to access packages, you must have
 
 Follow these steps to change the list of incompatible groups or other access packages for an existing access package:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -73,13 +73,13 @@ Follow these steps to change the list of incompatible groups or other access pac
 5. The list on the **Incompatible access packages** tab is of other access packages. If a user already has an assignment to an access package on that list, they won't be allowed to request this access package.
 6. If you wish to prevent users who have another access package assignment already from requesting this access package, select on **Add access package** and select the access package that the user would already be assigned. That access package will then be added to the list of access packages on the **Incompatible access packages** tab.
 
-    ![configuration of incompatible access packages](media/entitlement-management-access-package-incompatible/select-incompatible-ap.png)
+    ![configuration of incompatible access packages](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-incompatible/select-incompatible-ap.png)
 7. If you wish to prevent users who have an existing group membership from requesting this access package, then select on **Add group** and select the security-enabled group that the user would already be in. That group will then be added to the list of groups on the **Incompatible groups** tab.
 8. If you want the users who are assigned to this access package to not be able to request that access package, as each incompatible access package relationship is unidirectional, then change to that access package, and add this access package as incompatible. For example, you want to have users with the **Western Territory** access package not to be able to request the **Eastern Territory** access package, and users with the **Eastern Territory** access package to not be able to request the **Western Territory** access package. If first on the **Western Territory** access package you added the **Eastern Territory** access package as incompatible, then next change to the **Eastern Territory** access package, and add the **Western Territory** access package as incompatible.
 
 ### Configure incompatible access packages programmatically through Graph
 
-You can configure the groups and other access packages that are incompatible with an access package using Microsoft Graph. A user in an appropriate role with an application that has the delegated `EntitlementManagement.ReadWrite.All` permission, an application with the `EntitlementManagement.ReadWrite.All` application permission, or an application with a catalog role, can call the API to add, remove, and list the incompatible groups and access packages [of an access package](/en-us/graph/api/resources/accesspackage).
+You can configure the groups and other access packages that are incompatible with an access package using Microsoft Graph. A user in an appropriate role with an application that has the delegated `EntitlementManagement.ReadWrite.All` permission, an application with the `EntitlementManagement.ReadWrite.All` application permission, or an application with a catalog role, can call the API to add, remove, and list the incompatible groups and access packages [of an access package](https://learn.microsoft.com/en-us/graph/api/resources/accesspackage).
 
 ### Configure incompatible access packages through Microsoft PowerShell
 
@@ -103,7 +103,7 @@ New-MgEntitlementManagementAccessPackageIncompatibleAccessPackageByRef -AccessPa
 
 Follow these steps to view the list of other access packages that have indicated that they're incompatible with an existing access package:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -119,7 +119,7 @@ If you've configured incompatible access settings on an access package that alre
 
 Follow these steps to view the list of users who have assignments to two access packages.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -129,7 +129,7 @@ Follow these steps to view the list of users who have assignments to two access 
 4. In the left menu, select **Separation of duties**.
 5. In the table, if there's a non-zero value in the Additional access column for the second access package, then that indicates there are one or more users with assignments.
 
-    ![Screenshot of an access package marked as incompatible with existing access assignments.](media/entitlement-management-access-package-incompatible/incompatible-ap.png)
+    ![Screenshot of an access package marked as incompatible with existing access assignments.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-incompatible/incompatible-ap.png)
 6. Select that count to view the list of incompatible assignments.
 7. If you wish, you can select the **Download** button to save that list of assignments as a CSV file.
 
@@ -139,7 +139,7 @@ If you're configuring incompatible access settings on an access package that alr
 
 Follow these steps to view the list of users who have assignments to two access packages.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -159,7 +159,7 @@ Follow these steps to view the list of users who have assignments to two access 
 
 ### Identifying users who already have incompatible access programmatically
 
-You can retrieve assignments to an access package using Microsoft Graph, that are scoped to just those users who also have an assignment to another access package. A user in an administrative role with an application that has the delegated `EntitlementManagement.Read.All` or `EntitlementManagement.ReadWrite.All` permission can call the API to [list additional access](/en-us/graph/api/accesspackageassignment-additionalaccess?view=graph-rest-1.0&amp;preserve-view=true).
+You can retrieve assignments to an access package using Microsoft Graph, that are scoped to just those users who also have an assignment to another access package. A user in an administrative role with an application that has the delegated `EntitlementManagement.Read.All` or `EntitlementManagement.ReadWrite.All` permission can call the API to [list additional access](https://learn.microsoft.com/en-us/graph/api/accesspackageassignment-additionalaccess?view=graph-rest-1.0&preserve-view=true).
 
 ### Identifying users who already have incompatible access using PowerShell
 
@@ -203,10 +203,10 @@ This policy could have as its lifecycle settings a shorter expiration number of 
 
 You can use Azure Monitor workbooks to get insights on how users have been receiving their access.
 
-1. Configure Microsoft Entra ID to [send audit events to Azure Monitor](entitlement-management-logs-and-reporting).
+1. Configure Microsoft Entra ID to [send audit events to Azure Monitor](entitlement-management-logs-and-reporting.md).
 2. The workbook named *Access Package Activity* displays each event related to a particular access package.
 
-    ![View access package events](media/entitlement-management-logs-and-reporting/view-events-access-package.png)
+    ![View access package events](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-logs-and-reporting/view-events-access-package.png)
 3. To see if there have been changes to application role assignments for an application that weren't created due to access package assignments, then you can select the workbook named *Application role assignment activity*. If you select to omit entitlement activity, then only changes to application roles that weren't made by entitlement management are shown. For example, you would see a row if a Global Administrator had directly assigned a user to an application role.
 
-    ![View app role assignments](media/entitlement-management-access-package-incompatible/workbook-ara.png)
+    ![View app role assignments](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-incompatible/workbook-ara.png)

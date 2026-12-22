@@ -77,7 +77,7 @@ If you saved the backup to the wrong account, or need to change the recovery acc
 - To complete setup on the new phone, open the account and sign in again.
 - You might see red text that says **"Sign in to add your account."**
 
-    ![Screenshot of a restored work account in Microsoft Authenticator showing the Sign in to add your account message.](media/how-to-transfer-authenticator-new-phone/authenticator-sign-in-to-add-account.jpg)
+    ![Screenshot of a restored work account in Microsoft Authenticator showing the Sign in to add your account message.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-transfer-authenticator-new-phone/authenticator-sign-in-to-add-account.jpg)
 - If passkeys are enforced for the account, set up a passkey for the new phone before removing the old device.
 
 Steps to set up a passkey on the new phone:

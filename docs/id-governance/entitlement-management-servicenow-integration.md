@@ -65,7 +65,7 @@ For installation and configuration instructions, see the [Microsoft Entra ID Gov
 
 In ServiceNow, open **Service Catalog** &gt; **Microsoft Entra ID Governance**. The **Access Package** and **Request History** options are available to requestors, while **Approvals** is available to designated approvers.
 
-[![Screenshot of the Microsoft Entra ID Governance application in ServiceNow showing Access Package, Request History, and Approvals.](media/entitlement-management-servicenow-integration/servicenow-entra-id-governance-application.png)](media/entitlement-management-servicenow-integration/servicenow-entra-id-governance-application.png#lightbox)
+[![Screenshot of the Microsoft Entra ID Governance application in ServiceNow showing Access Package, Request History, and Approvals.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/servicenow-entra-id-governance-application.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/servicenow-entra-id-governance-application.png#lightbox)
 
 *Figure 1. Microsoft Entra ID Governance application in ServiceNow.*
 
@@ -73,7 +73,7 @@ In ServiceNow, open **Service Catalog** &gt; **Microsoft Entra ID Governance**. 
 
 Select **Access Package**, open the **Available** tab, choose an access package, provide the information required by its assignment policy, and submit the request. Use the **Active** and **Expired** tabs to view current and past access.
 
-[![Screenshot of the Access Packages page in ServiceNow showing available packages that a user can request.](media/entitlement-management-servicenow-integration/servicenow-request-access-package.png)](media/entitlement-management-servicenow-integration/servicenow-request-access-package.png#lightbox)
+[![Screenshot of the Access Packages page in ServiceNow showing available packages that a user can request.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/servicenow-request-access-package.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/servicenow-request-access-package.png#lightbox)
 
 *Figure 2. Access Packages page in ServiceNow.*
 
@@ -81,7 +81,7 @@ Select **Access Package**, open the **Available** tab, choose an access package,
 
 Select **Request History** to view submitted requests and their current status. Select **View** to open additional request details.
 
-[![Screenshot of the Request History page in ServiceNow showing a submitted access package request and its status.](media/entitlement-management-servicenow-integration/servicenow-request-history.png)](media/entitlement-management-servicenow-integration/servicenow-request-history.png#lightbox)
+[![Screenshot of the Request History page in ServiceNow showing a submitted access package request and its status.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/servicenow-request-history.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/servicenow-request-history.png#lightbox)
 
 *Figure 3. Request History page in ServiceNow.*
 
@@ -89,6 +89,6 @@ Select **Request History** to view submitted requests and their current status. 
 
 Select **Approvals**, then select **Review** to open a request assigned to you. Review the details, and select **Approve** or **Deny**.
 
-[![Screenshot of the Approvals page in ServiceNow showing an access package request assigned to an approver.](media/entitlement-management-servicenow-integration/servicenow-approvals.png)](media/entitlement-management-servicenow-integration/servicenow-approvals.png#lightbox)
+[![Screenshot of the Approvals page in ServiceNow showing an access package request assigned to an approver.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/servicenow-approvals.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/servicenow-approvals.png#lightbox)
 
 *Figure 4. Approvals page in ServiceNow.*

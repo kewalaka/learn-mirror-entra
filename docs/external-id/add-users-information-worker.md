@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Add B2B collaboration users as an information worker - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 After a guest user is added to the directory in Microsoft Entra ID, an application owner sends the guest user a direct link to the app they want to share. Microsoft Entra admins can set up self-service management for gallery or SAML-based apps in their Microsoft Entra tenant. This way, application owners manage their guest users, even if the guest users aren't added to the directory yet. When an app is configured for self-service, the application owner uses their Access Panel to invite a guest user to an app or add a guest user to a group that has access to the app.
 
@@ -47,7 +47,7 @@ Self-service app management for gallery and SAML-based apps requires some initia
 
 Note
 
-- This article describes how to set up self-service management for gallery and SAML-based apps that you’ve added to your Microsoft Entra tenant. You can also [set up self-service Microsoft 365 groups](../identity/users/groups-self-service-management) so your users can manage access to their own Microsoft 365 groups. For more ways users can share Office files and apps with guest users, see [Guest access in Microsoft 365 groups](https://support.office.com/article/guest-access-in-office-365-groups-bfc7a840-868f-4fd6-a390-f347bf51aff6) and [Share SharePoint files or folders](https://support.office.com/article/share-sharepoint-files-or-folders-1fe37332-0f9a-4719-970e-d2578da4941c).
+- This article describes how to set up self-service management for gallery and SAML-based apps that you’ve added to your Microsoft Entra tenant. You can also [set up self-service Microsoft 365 groups](../identity/users/groups-self-service-management.md) so your users can manage access to their own Microsoft 365 groups. For more ways users can share Office files and apps with guest users, see [Guest access in Microsoft 365 groups](https://support.office.com/article/guest-access-in-office-365-groups-bfc7a840-868f-4fd6-a390-f347bf51aff6) and [Share SharePoint files or folders](https://support.office.com/article/share-sharepoint-files-or-folders-1fe37332-0f9a-4719-970e-d2578da4941c).
 - Users are only able to invite guests if they have the **Guest inviter** role.
 
 ## Invite someone to join a group that has access to the app
@@ -58,25 +58,25 @@ After you configure an app for self-service, you can invite guest users to the g
 2. Open your Access Panel by going to `https://myapps.microsoft.com`.
 3. Select the **Groups** app.
 
-![Screenshot showing the Groups app in the Access Panel.](media/add-users-iw/access-panel-groups.png)
+![Screenshot showing the Groups app in the Access Panel.](https://learn.microsoft.com/en-us/entra/external-id/media/add-users-iw/access-panel-groups.png)
 
 1. In **Groups I own**, select the group that has access to the app you want to share.
 
-![Screenshot showing where to select a group under the Groups I own.](media/add-users-iw/access-panel-groups-i-own.png)
+![Screenshot showing where to select a group under the Groups I own.](https://learn.microsoft.com/en-us/entra/external-id/media/add-users-iw/access-panel-groups-i-own.png)
 
 1. At the top of the group members list, select the **+** button.
 
-![Screenshot showing the plus symbol for adding members to the group.](media/add-users-iw/access-panel-groups-add-member.png)
+![Screenshot showing the plus symbol for adding members to the group.](https://learn.microsoft.com/en-us/entra/external-id/media/add-users-iw/access-panel-groups-add-member.png)
 
 1. In the **Add members** search box, enter the guest user's email address. Optionally, include a welcome message.
 
-![Screenshot showing the Add members window for adding a guest.](media/add-users-iw/access-panel-invitation.png)
+![Screenshot showing the Add members window for adding a guest.](https://learn.microsoft.com/en-us/entra/external-id/media/add-users-iw/access-panel-invitation.png)
 
 1. Select **Add** to automatically send the invitation to the guest user. After you send the invitation, the user account is automatically added to the directory as a guest.
 
 ## Prerequisites
 
-Self-service app management requires some initial setup by a Microsoft Entra admin. As part of this setup, you configure the app for self-service and assign a group to the app that the application owner can manage. You can also set up the group to let anyone request membership but require a group owner's approval. (Learn more about [self-service group management](../identity/users/groups-self-service-management).)
+Self-service app management requires some initial setup by a Microsoft Entra admin. As part of this setup, you configure the app for self-service and assign a group to the app that the application owner can manage. You can also set up the group to let anyone request membership but require a group owner's approval. (Learn more about [self-service group management](../identity/users/groups-self-service-management.md).)
 
 Note
 
@@ -84,7 +84,7 @@ You can't add guest users to a dynamic group or to a group that is synced with o
 
 ### Enable self-service group management for your tenant
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups**.
 3. Under **Settings**, select **General**.
 4. Under **Self Service Group Management**, next to **Owners can manage group membership requests in the Access Panel**, select **Yes**.
@@ -92,7 +92,7 @@ You can't add guest users to a dynamic group or to a group that is synced with o
 
 ### Create a group to assign to the app and make the user an owner
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups**.
 3. Select **New group**.
 4. Under **Group type**, select **Security**.
@@ -104,11 +104,11 @@ You can't add guest users to a dynamic group or to a group that is synced with o
 
 ### Configure the app for self-service and assign the group to the app
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select **All applications**, in the application list, find and open the app.
-4. Under **Manage**, select **Single sign-on**, and set up the application for single sign-on. (For details, see [how to manage single sign-on for enterprise apps](../identity/enterprise-apps/add-application-portal-setup-sso).)
-5. Under **Manage**, select **Self-service**, and set up self-service app access. (For details, see [how to use self-service app access](../identity/enterprise-apps/manage-self-service-access).)
+4. Under **Manage**, select **Single sign-on**, and set up the application for single sign-on. (For details, see [how to manage single sign-on for enterprise apps](../identity/enterprise-apps/add-application-portal-setup-sso.md).)
+5. Under **Manage**, select **Self-service**, and set up self-service app access. (For details, see [how to use self-service app access](../identity/enterprise-apps/manage-self-service-access.md).)
 
     Note
 

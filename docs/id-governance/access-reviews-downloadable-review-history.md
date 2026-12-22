@@ -38,19 +38,19 @@ With access reviews, you can create a downloadable review history to help your o
 
 ## Who can access and request review history
 
-Review history and request review history are available for any user if they're authorized to view access reviews. To see which roles can view and create access reviews, see [What resource types can be reviewed?](deploy-access-reviews#what-resource-types-can-be-reviewed). Least privilege roles that can create history reports include Privileged Role Administrator, Identity Governance Administrator, User Administrator, Security Reader, Global Reader, and Security Administrator role.
+Review history and request review history are available for any user if they're authorized to view access reviews. To see which roles can view and create access reviews, see [What resource types can be reviewed?](deploy-access-reviews.md#what-resource-types-can-be-reviewed). Least privilege roles that can create history reports include Privileged Role Administrator, Identity Governance Administrator, User Administrator, Security Reader, Global Reader, and Security Administrator role.
 
 ## How to create a review history report
 
 **Prerequisite role:** All users authorized to view access reviews
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Access Reviews** &gt; **Review History**.
 3. Select **New report**.
 4. Specify a review start and end date.
 5. Select the review types and review results you want to include in the report.
 
-    ![Access Reviews - Access Review History Report - Create](media/access-reviews-downloadable-review-history/create-review-history.png)
+    ![Access Reviews - Access Review History Report - Create](https://learn.microsoft.com/en-us/entra/id-governance/media/access-reviews-downloadable-review-history/create-review-history.png)
 6. Then select **Create** to create an Access Review History Report.
 
 ## How to download review history reports
@@ -79,7 +79,7 @@ The reports provide details on a per-user basis showing the following informatio
 | CreatedDateTime | Creation datetime of the review |
 | ReviewStartDate | Start date of the review |
 | ReviewEndDate | End date of the review |
-| ReviewStatus | Status of the review. For all review statuses, see the access review status table [here](create-access-review) |
+| ReviewStatus | Status of the review. For all review statuses, see the access review status table [here](create-access-review.md) |
 | OwnerId | Reviewer owner ID |
 | OwnerName | Reviewer owner name |
 | OwnerUPN | Reviewer owner User Principal Name |

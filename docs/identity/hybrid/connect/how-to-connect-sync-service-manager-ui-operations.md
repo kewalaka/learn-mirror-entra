@@ -36,13 +36,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra Connect Synchronization Service Manager Operations - Microsoft Entra ID
 
-![Sync Service Manager](media/how-to-connect-sync-service-manager-ui-operations/operations.png)
+![Sync Service Manager](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-service-manager-ui-operations/operations.png)
 
 The operations tab shows the results from the most recent operations. This tab is key to understand and troubleshoot issues.
 
 ## Understand the information visible in the operations tab
 
-The top half shows all runs in chronological order. By default, the operations log keeps information about the last seven days, but this setting can be changed with the [scheduler](how-to-connect-sync-feature-scheduler). You want to look for any run that doesn't show a success status. You can change the sorting by selecting the headers.
+The top half shows all runs in chronological order. By default, the operations log keeps information about the last seven days, but this setting can be changed with the [scheduler](how-to-connect-sync-feature-scheduler.md). You want to look for any run that doesn't show a success status. You can change the sorting by selecting the headers.
 
 The **Status** column is the most important information and shows the most severe problem for a run. Here is a quick summary of the most common statuses in order of priority to investigate (where \* indicate several possible error strings).
 
@@ -56,4 +56,4 @@ The **Status** column is the most important information and shows the most sever
 
 When you select a row, the bottom updates to show the details of that run. To the far left of the bottom, you might have a list saying **Step #**. This list only appears if you have multiple domains in your forest where each domain is represented by a step. The domain name can be found under the heading **Partition**. Under **Synchronization Statistics**, you can find more information about the number of changes that were processed. You can select the links to get a list of the changed objects. If you have objects with errors, the errors show up under **Synchronization Errors**.
 
-For more information, see [troubleshoot an object that isn't synchronizing](tshoot-connect-object-not-syncing)
+For more information, see [troubleshoot an object that isn't synchronizing](tshoot-connect-object-not-syncing.md)

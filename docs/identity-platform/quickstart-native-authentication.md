@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Quickstart: Sign in with Embedded native authentication - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 **Authentication approach:** Embedded native authentication.
 
@@ -42,13 +42,13 @@ In this quickstart, you configure a React Next.js sample for Embedded native aut
 
 ## Prerequisites
 
-- An external tenant and a public client application configured for Embedded native authentication. Complete [Configure an application](how-to-native-authentication-configure-app).
+- An external tenant and a public client application configured for Embedded native authentication. Complete [Configure an application](how-to-native-authentication-configure-app.md).
 - A tenant-verified custom domain, the application ID, and the directory tenant GUID.
-- CORS at the custom-domain edge configured for the sample's browser origin, `http://localhost:3000`. Apply the [shared proxy contract](concept-native-authentication-cors#proxy-contract) for origins, preflight, SDK headers, and success and error responses.
+- CORS at the custom-domain edge configured for the sample's browser origin, `http://localhost:3000`. Apply the [shared proxy contract](concept-native-authentication-cors.md#proxy-contract) for origins, preflight, SDK headers, and success and error responses.
 - A customer account with email and password. If tenant policy requires multifactor authentication (MFA), prepare an enabled email or SMS factor for this sample journey.
 - Node.js 20.9.0 or later, npm, Git, and a code editor.
 - Port 3000 available for the application.
-- For an existing V1 integration, review [SDK compatibility and migration from V1](how-to-migrate-native-authentication-v1-v2#sdk-compatibility).
+- For an existing V1 integration, review [SDK compatibility and migration from V1](how-to-migrate-native-authentication-v1-v2.md#sdk-compatibility).
 
 ## Get the sample
 

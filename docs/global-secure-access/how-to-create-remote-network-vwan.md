@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Simulate remote network connectivity using Azure vWAN - Global Secure Access
 
-This article explains how to simulate remote network connectivity by using a remote virtual wide-area network (vWAN). To simulate remote network connectivity by using an Azure virtual network gateway (VNG), see [Simulate remote network connectivity using Azure VNG](/en-us/entra/global-secure-access/how-to-simulate-remote-network).
+This article explains how to simulate remote network connectivity by using a remote virtual wide-area network (vWAN). To simulate remote network connectivity by using an Azure virtual network gateway (VNG), see [Simulate remote network connectivity using Azure VNG](how-to-simulate-remote-network.md).
 
 ## Prerequisites
 
@@ -42,8 +42,8 @@ To complete the steps in this process, you need the following prerequisites:
 
 - An Azure subscription and permission to create resources in the [Azure portal](https://portal.azure.com).
 - A basic understanding of virtual wide area networks (vWAN).
-- A basic understanding of [site-to-site VPN connections](/en-us/azure/vpn-gateway/tutorial-site-to-site-portal).
-- A Microsoft Entra tenant with the [Global Secure Access Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-secure-access-administrator) role assigned.
+- A basic understanding of [site-to-site VPN connections](https://learn.microsoft.com/en-us/azure/vpn-gateway/tutorial-site-to-site-portal).
+- A Microsoft Entra tenant with the [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator) role assigned.
 - A basic understanding of Azure virtual desktops or Azure virtual machines.
 
 This document uses the following example values, along with the values in the images and steps. Feel free to configure these settings according to your own requirements.
@@ -84,7 +84,7 @@ There are three main steps to set up a vWAN:
 
 ### Create a vWAN
 
-Create a vWAN to connect to your resources in Azure. For more information about vWAN, see the [vWAN Overview](/en-us/azure/virtual-wan/virtual-wan-about).
+Create a vWAN to connect to your resources in Azure. For more information about vWAN, see the [vWAN Overview](https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about).
 
 1. From the Microsoft Azure portal, in the **Search resources** bar, type **vWAN** in the search box and select **Enter**.
 2. Select **vWANs** from the results. On the vWANs page, select **+ Create** to open the **Create WAN** page.
@@ -94,7 +94,7 @@ Create a vWAN to connect to your resources in Azure. For more information about 
     - **Resource group location**: Choose a resource location from the dropdown. A WAN is a global resource and doesn't live in a particular region. However, you must select a region to manage and locate the WAN resource that you create.
     - **Name**: Type the name that you want to call your vWAN.
     - **Type**: Basic or Standard. Select **Standard**. If you select Basic, understand that Basic vWANs can only contain Basic hubs. Basic hubs can only be used for site-to-site connections.
-4. After filling out the fields, at the bottom of the page, select **Review + create**. [![Screenshot of the Create WAN page with completed fields.](media/how-to-create-remote-network-vwan/create-vwan.png)](media/how-to-create-remote-network-vwan/create-vwan-expanded.png#lightbox)
+4. After filling out the fields, at the bottom of the page, select **Review + create**. [![Screenshot of the Create WAN page with completed fields.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/create-vwan.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/create-vwan-expanded.png#lightbox)
 5. Once validation passes, select the **Create** button.
 
 ### Create a virtual hub with a VPN gateway
@@ -107,14 +107,14 @@ Next, create a virtual hub with a site-to-site virtual private network (VPN) gat
     - **Region**: Select the region in which you want to deploy the virtual hub.
     - **Name**: Enter the name for the virtual hub.
     - **Hub private address space**: Use 10.101.0.0/24 for this example. To create a hub, the address range must be in Classless Inter-Domain Routing (CIDR) notation and have a minimum address space of /24.
-    - **Virtual hub capacity**: For this example, select **2 Routing Infrastructure Units, 3 Gbps Router, Supports 2000 VMs**. For more information, see [Virtual hub settings](/en-us/azure/virtual-wan/hub-settings).
-    - **Hub routing preference**: Leave as default. For more information, see [Virtual hub routing preference](/en-us/azure/virtual-wan/about-virtual-hub-routing-preference).
-    - Select **Next : Site to site &gt;**. [![Screenshot of the Create virtual hub page, on the Basics tab, with completed fields.](media/how-to-create-remote-network-vwan/vwan-create-new-hub-basics.png)](media/how-to-create-remote-network-vwan/vwan-create-new-hub-basics-expanded.png#lightbox)
+    - **Virtual hub capacity**: For this example, select **2 Routing Infrastructure Units, 3 Gbps Router, Supports 2000 VMs**. For more information, see [Virtual hub settings](https://learn.microsoft.com/en-us/azure/virtual-wan/hub-settings).
+    - **Hub routing preference**: Leave as default. For more information, see [Virtual hub routing preference](https://learn.microsoft.com/en-us/azure/virtual-wan/about-virtual-hub-routing-preference).
+    - Select **Next : Site to site &gt;**. [![Screenshot of the Create virtual hub page, on the Basics tab, with completed fields.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/vwan-create-new-hub-basics.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/vwan-create-new-hub-basics-expanded.png#lightbox)
 4. On the **Site to site**tab, complete the following fields:
     - Select **Yes**to create a Site-to-site (VPN gateway).
         - **AS Number**: You can't edit the **AS Number** field.
     - **Gateway scale units**: Select **1 scale unit - 500 Mbps x 2** for this example. This value should align with the aggregate throughput of the VPN gateway being created in the virtual hub.
-    - **Routing preference**: For this example, select **Microsoft network** for how to route your traffic between Azure and the internet. For more information about routing preference via a Microsoft network or Internet Service Provider (ISP), see the [Routing preference](/en-us/azure/virtual-network/ip-services/routing-preference-overview) article. [![Screenshot of the Create virtual hub page, on the Site to site tab, with completed fields.](media/how-to-create-remote-network-vwan/vwan-create-new-hub-site-to-site.png)](media/how-to-create-remote-network-vwan/vwan-create-new-hub-site-to-site-expanded.png#lightbox)
+    - **Routing preference**: For this example, select **Microsoft network** for how to route your traffic between Azure and the internet. For more information about routing preference via a Microsoft network or Internet Service Provider (ISP), see the [Routing preference](https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/routing-preference-overview) article. [![Screenshot of the Create virtual hub page, on the Site to site tab, with completed fields.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/vwan-create-new-hub-site-to-site.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/vwan-create-new-hub-site-to-site-expanded.png#lightbox)
 5. Leave the remaining tab options set to their defaults and select **Review + create** to validate.
 6. Select **Create** to create the hub and gateway. *This process can take up to 30 minutes*.
 7. After 30 minutes, **Refresh** to view the hub on the **Hubs** page, and then select **Go to resource** to go to the resource.
@@ -126,7 +126,7 @@ To create a remote network in the Microsoft Entra admin center, you need to view
 1. Within the new vWAN, under **Connectivity**, select **Hubs**.
 2. Select the virtual hub.
 3. Select **VPN (Site to site)**.
-4. On the Virtual Hub page, select the **VPN Gateway** link. [![Screenshot of the VPN (Site to site) page, with the VPN Gateway link visible.](media/how-to-create-remote-network-vwan/vwan-create-new-hub-access-hub-hub-1-vpn-gateway.png)](media/how-to-create-remote-network-vwan/vwan-create-new-hub-access-hub-hub-1-vpn-gateway-expanded.png#lightbox)
+4. On the Virtual Hub page, select the **VPN Gateway** link. [![Screenshot of the VPN (Site to site) page, with the VPN Gateway link visible.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/vwan-create-new-hub-access-hub-hub-1-vpn-gateway.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/vwan-create-new-hub-access-hub-hub-1-vpn-gateway-expanded.png#lightbox)
 5. On the VPN Gateway page, select **JSON View**.
 6. Copy the JSON text into a file for reference in upcoming steps. Make note of the **autonomous system number (ASN)**, device **IP address**, and the device **border gateway protocol (BGP) address** to use in the Microsoft Entra admin center in the next step. 
 
@@ -169,12 +169,12 @@ You can't change the ASN value.
 
 In this step, use the network information from the VPN gateway to create a remote network in the Microsoft Entra admin center. The first step is to provide the name and location of your remote network.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
 2. Navigate to **Global Secure Access** &gt; **Connect** &gt; **Remote networks**.
 3. Select the **Create remote network**button and provide the details.
     - **Name**: For this example, use Azure\_vWAN.
     - **Region**: For this example, select **South Central US**.
-4. Select **Next: Connectivity** to proceed to the **Connectivity** tab. [![Screenshot of the Create a remote network page on the Basics tab, with the Next: Connectivity button highlighted.](media/how-to-create-remote-network-vwan/entra-create-remote-network-basics-tab.png)](media/how-to-create-remote-network-vwan/entra-create-remote-network-basics-tab-expanded.png#lightbox)
+4. Select **Next: Connectivity** to proceed to the **Connectivity** tab. [![Screenshot of the Create a remote network page on the Basics tab, with the Next: Connectivity button highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/entra-create-remote-network-basics-tab.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/entra-create-remote-network-basics-tab-expanded.png#lightbox)
 5. On the **Connectivity** tab, add device links for the remote network. Create one link for the VPN gateway's *Instance0* and another link for the VPN gateway's *Instance1*:
     1. Select **+ Add a link**.
     2. Complete the fields on the **General** tab in the **Add a link** form, using the VPN gateway's *Instance0*configuration from the JSON view:
@@ -190,15 +190,15 @@ In this step, use the network information from the VPN gateway to create a remot
         - **Bandwidth capacity (Mbps)**: Specify tunnel bandwidth. For this example, set to **250 Mbps**.
         - **Local BGP address**: Use a BGP IP address that *isn't* part of your on-premises network where your CPE resides, such as **192.168.10.10**.
 
-            - Refer to the [valid BGP addresses](reference-remote-network-configurations#valid-bgp-addresses) list for reserved values that can't be used.
+            - Refer to the [valid BGP addresses](reference-remote-network-configurations.md#valid-bgp-addresses) list for reserved values that can't be used.
 
-            ![Screenshot of the Add a link form with arrows showing the relationship between the JSON code and the link information.](media/how-to-create-remote-network-vwan/vwan-json-add-a-link-general-crop.png)
+            ![Screenshot of the Add a link form with arrows showing the relationship between the JSON code and the link information.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/vwan-json-add-a-link-general-crop.png)
     3. Select the **Next** button to view the **Details** tab. Keep the default settings.
     4. Select the **Next** button to view the **Security** tab.
     5. Enter the **Preshared key (PSK)**. The same secret key must be used on your CPE.
     6. Select the **Save** button.
 
-For more information about links, see the article, [How to manage remote network device links](how-to-manage-remote-network-device-links).
+For more information about links, see the article, [How to manage remote network device links](how-to-manage-remote-network-device-links.md).
 
 1. Repeat the above steps to create a second device link using the VPN gateway's *Instance1*configuration.
     1. Select **+ Add a link**.
@@ -222,7 +222,7 @@ For more information about links, see the article, [How to manage remote network
 
 Navigate to the Remote network page to view the details of the new remote network. There should be one **Region** and two **Links**.
 
-1. Under **Connectivity details**, select the **View configuration** link. [![Screenshot of the Remote network page with the newly created region, its two links, and the View configuration link highlighted.](media/how-to-create-remote-network-vwan/vwan-view-configuration.png)](media/how-to-create-remote-network-vwan/vwan-view-configuration-expanded.png#lightbox)
+1. Under **Connectivity details**, select the **View configuration** link. [![Screenshot of the Remote network page with the newly created region, its two links, and the View configuration link highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/vwan-view-configuration.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/vwan-view-configuration-expanded.png#lightbox)
 2. Copy the Remote network configuration text into a file for reference in upcoming steps. Make note of the **Endpoint**, **ASN**, and **BGP address** for each of the links (**Instance0** and **Instance1**). 
 
     ```json
@@ -278,7 +278,7 @@ In this step, create a VPN site, associate the VPN site with the hub, and then v
     - **Link provider name**: Set to **Other** for both links.
     - **Link IP address / FQDN**: Use the Endpoint address. For this example, **203.0.113.32**; **203.0.113.34**.
     - **Link BGP address**: Use the BGP address, **192.168.10.10**; **192.168.10.11**.
-    - **Link ASN**: Use the ASN. For this example, **65476** for both links. ![Screenshot of the Create VPN page, on the Links tab, with completed fields.](media/how-to-create-remote-network-vwan/create-vwan-create-new-vpn-site-links-enhanced.png)
+    - **Link ASN**: Use the ASN. For this example, **65476** for both links. ![Screenshot of the Create VPN page, on the Links tab, with completed fields.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/create-vwan-create-new-vpn-site-links-enhanced.png)
 6. Select **Review + create**.
 7. Select **Create**.
 
@@ -287,11 +287,11 @@ In this step, create a VPN site, associate the VPN site with the hub, and then v
 In this step, associate the VPN site from the previous step with the hub. Next, remove the default hub association:
 
 1. Navigate to **Connectivity** &gt; **VPN (Site to site)**.
-2. Select the **X** to remove the default **Hub association : Connected to this hub** filter so the VPN site appears on the list of available VPN sites. [![Screenshot of the VPN (Site to site) page with the X highlighted for the hub association filter.](media/how-to-create-remote-network-vwan/clear-hub-association-filter.png)](media/how-to-create-remote-network-vwan/clear-hub-association-filter-expanded.png#lightbox)
+2. Select the **X** to remove the default **Hub association : Connected to this hub** filter so the VPN site appears on the list of available VPN sites. [![Screenshot of the VPN (Site to site) page with the X highlighted for the hub association filter.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/clear-hub-association-filter.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/clear-hub-association-filter-expanded.png#lightbox)
 3. Select the VPN site from the list and select **Connect VPN sites**.
 4. In the Connect sites form, type the same **Pre-shared key (PSK)** used for the Microsoft Entra admin center.
 5. Select **Connect**.
-6. After about 30 minutes, the VPN site updates to show success icons for both the **Connection provisioning status** and **Connectivity status**. [![Screenshot of the VPN (Site to site) page showing a successful status for both Connection provisioning and Connectivity.](media/how-to-create-remote-network-vwan/provisioning-status-succeeded.png)](media/how-to-create-remote-network-vwan/provisioning-status-succeeded-expanded.png#lightbox)
+6. After about 30 minutes, the VPN site updates to show success icons for both the **Connection provisioning status** and **Connectivity status**. [![Screenshot of the VPN (Site to site) page showing a successful status for both Connection provisioning and Connectivity.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/provisioning-status-succeeded.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/provisioning-status-succeeded-expanded.png#lightbox)
 
 ### Check BGP connectivity and learned routes in Microsoft Azure portal
 
@@ -304,9 +304,9 @@ In this step, use the BGP Dashboard to check the list of learned routes that the
     The BGP dashboard lists the **BGP Peers** (VPN gateways and VPN site), which should have a **Status** of **Connected**.
 4. To view the list of learned routes, select **Routes the site-to-site gateway is learning**.
 
-The list of **Learned Routes** shows that the site-to-site gateway is learning the Microsoft 365 routes listed in the Microsoft 365 traffic profile. [![Screenshot of the Learned Routes page with the learned Microsoft 365 routes highlighted.](media/how-to-create-remote-network-vwan/list-of-bgp-learned-routes.png)](media/how-to-create-remote-network-vwan/list-of-bgp-learned-routes-expanded.png#lightbox)
+The list of **Learned Routes** shows that the site-to-site gateway is learning the Microsoft 365 routes listed in the Microsoft 365 traffic profile. [![Screenshot of the Learned Routes page with the learned Microsoft 365 routes highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/list-of-bgp-learned-routes.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/list-of-bgp-learned-routes-expanded.png#lightbox)
 
-The following image shows the traffic profile **Policies & rules** for the Microsoft 365 profile, which should match the routes learned from the site-to-site gateway. [![Screenshot of the Microsoft 365 traffic forwarding profiles, showing the matching learned routes.](media/how-to-create-remote-network-vwan/traffic-profile-match.png)](media/how-to-create-remote-network-vwan/traffic-profile-match-expanded.png#lightbox)
+The following image shows the traffic profile **Policies & rules** for the Microsoft 365 profile, which should match the routes learned from the site-to-site gateway. [![Screenshot of the Microsoft 365 traffic forwarding profiles, showing the matching learned routes.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/traffic-profile-match.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/traffic-profile-match-expanded.png#lightbox)
 
 ### Check connectivity in Microsoft Entra admin center
 
@@ -317,7 +317,7 @@ View the Remote network health logs to validate connectivity in the Microsoft En
 3. Select **Source IP** and type the source IP address for the VPN gateway's *Instance0* or *Instance1* IP address. Select **Apply**.
 4. The connectivity should be **"Remote network alive"**.
 
-You can also validate by filtering by **tunnelConnected** or **BGPConnected**. For more information, see [What are remote network health logs?](/en-us/entra/global-secure-access/how-to-remote-network-health-logs).
+You can also validate by filtering by **tunnelConnected** or **BGPConnected**. For more information, see [What are remote network health logs?](how-to-remote-network-health-logs.md).
 
 ## Configure security features for testing
 
@@ -334,7 +334,7 @@ In this step, use the Azure portal to create a virtual network.
 5. In the **Azure Bastion** section, select **Enable Bastion**.
 
     - Type the **Azure Bastion host name**. For this example, use **Virtual\_network\_01-bastion**.
-    - Select the **Azure Bastion public IP address**. For this example, select **(New) default**. ![Screenshot of the Create virtual network screen, on the Security tab, showing the Bastion settings.](media/how-to-create-remote-network-vwan/vwan-bastion-settings.png)
+    - Select the **Azure Bastion public IP address**. For this example, select **(New) default**. ![Screenshot of the Create virtual network screen, on the Security tab, showing the Bastion settings.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/vwan-bastion-settings.png)
 6. Select **Next** to proceed to the **IP addresses tab** tab. Configure the address space of the virtual network with one or more IPv4 or IPv6 address ranges.
 
     Tip
@@ -354,7 +354,7 @@ In this step, connect the virtual network to the vWAN.
     - **Subscription**: Contoso Azure Subscription
     - **Resource group**: GlobalSecureAccess\_Documentation
     - **Virtual network**: VirtualNetwork
-4. Leave the remaining fields set to their default values and select **Create**. [![Screenshot of the Add connection form with example information in the required fields.](media/how-to-create-remote-network-vwan/vwan-add-connection.png)](media/how-to-create-remote-network-vwan/vwan-add-connection-expanded.png#lightbox)
+4. Leave the remaining fields set to their default values and select **Create**. [![Screenshot of the Add connection form with example information in the required fields.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/vwan-add-connection.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/vwan-add-connection-expanded.png#lightbox)
 
 ### Create an Azure Virtual Desktop
 
@@ -412,10 +412,10 @@ To avoid asymmetric routing problems with remote networks, use one of these work
 
 - Use Azure Bastion
 
-    [Azure Bastion](/en-us/azure/bastion/bastion-overview) eliminates asymmetric routing for remote management scenarios like RDP. By using Bastion, your PC connects to the Bastion service over HTTPS, and Bastion initiates the RDP session to the VM by using its private IP address. The VM responds directly to Bastion within the virtual network. Because both directions of the connection stay inside the virtual network, traffic never passes through the Global Secure Access gateway, and routing remains symmetric.
+    [Azure Bastion](https://learn.microsoft.com/en-us/azure/bastion/bastion-overview) eliminates asymmetric routing for remote management scenarios like RDP. By using Bastion, your PC connects to the Bastion service over HTTPS, and Bastion initiates the RDP session to the VM by using its private IP address. The VM responds directly to Bastion within the virtual network. Because both directions of the connection stay inside the virtual network, traffic never passes through the Global Secure Access gateway, and routing remains symmetric.
 - Use point-to-site (P2S) VPN with your VNG
 
-    If you configure a virtual network gateway (VNG) for [point-to-site (P2S) connectivity](/en-us/azure/vpn-gateway/point-to-site-about), your client device receives a private IP address from the VNG address pool by using the [Azure VPN Client](/en-us/azure/vpn-gateway/point-to-site-vpn-client-certificate-windows-azure-vpn-client). All traffic to the VM flows through the VNG tunnel and returns the same way, keeping routing symmetric.
+    If you configure a virtual network gateway (VNG) for [point-to-site (P2S) connectivity](https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about), your client device receives a private IP address from the VNG address pool by using the [Azure VPN Client](https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-vpn-client-certificate-windows-azure-vpn-client). All traffic to the VM flows through the VNG tunnel and returns the same way, keeping routing symmetric.
 
 ### Test the tenant restriction
 
@@ -424,14 +424,14 @@ Before testing, enable tenant restrictions on the virtual network.
 1. In Microsoft Entra admin center, navigate to **Global Secure Access** &gt; **Settings** &gt; **Session management**.
 2. Set the **Enable tagging to enforce tenant restrictions on your network** toggle to on.
 3. Select **Save**.
-4. You can modify the cross-tenant access policy by navigating to **Entra ID** &gt; **External Identities** &gt; **Cross-tenant access settings**. For more information, see the article, [Cross-tenant access overview](../external-id/cross-tenant-access-overview).
+4. You can modify the cross-tenant access policy by navigating to **Entra ID** &gt; **External Identities** &gt; **Cross-tenant access settings**. For more information, see the article, [Cross-tenant access overview](../external-id/cross-tenant-access-overview.md).
 5. Keep the default settings, which prevent users from logging in with external accounts on managed devices.
 
 To test:
 
 1. Sign in to the Azure Virtual Desktop virtual machine created in the previous steps.
 2. Go to https://www.office.com and sign in with an internal organization ID. This test should pass successfully.
-3. Repeat the previous step, but with an *external account*. This test should fail due to blocked access.![Screenshot of the 'Access is blocked' message.](media/how-to-create-remote-network-vwan/access-blocked-troubleshooting-details-without-highlight.png)
+3. Repeat the previous step, but with an *external account*. This test should fail due to blocked access.![Screenshot of the 'Access is blocked' message.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/access-blocked-troubleshooting-details-without-highlight.png)
 
 ### Test source IP restoration
 
@@ -440,19 +440,19 @@ Before testing, enable Conditional Access.
 1. In Microsoft Entra admin center, navigate to **Global Secure Access** &gt; **Settings** &gt; **Session management**.
 2. Select the **Adaptive Access** tab.
 3. Set the **Enable Global Secure Access signaling in Conditional Access** toggle to on.
-4. Select **Save**. For more information, see the article, [Source IP restoration](how-to-source-ip-restoration).
+4. Select **Save**. For more information, see the article, [Source IP restoration](how-to-source-ip-restoration.md).
 
 To test (option 1): Repeat the tenant restriction test from the previous section:
 
 1. Sign in to the Azure Virtual Desktop virtual machine created in the previous steps.
 2. Go to https://www.office.com and sign in with an internal organization ID. This test should pass successfully.
-3. Repeat the previous step, but with an *external account*. This test should fail because the source **IP address** in the error message is coming from the VPN gateway public IP address instead of the Microsoft SSE proxying the request to Microsoft Entra.![Screenshot of the 'Access is blocked' message with the IP address highlighted.](media/how-to-create-remote-network-vwan/access-blocked-troubleshooting-details-with-highlight.png)
+3. Repeat the previous step, but with an *external account*. This test should fail because the source **IP address** in the error message is coming from the VPN gateway public IP address instead of the Microsoft SSE proxying the request to Microsoft Entra.![Screenshot of the 'Access is blocked' message with the IP address highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/access-blocked-troubleshooting-details-with-highlight.png)
 
 To test (option 2):
 
 1. In Microsoft Entra admin center, navigate to **Global Secure Access** &gt; **Monitor** &gt; **Remote network health logs**.
 2. Select **Add Filter**.
-3. Select **Source IP** and type the VPN gateway public IP address. Select **Apply**. ![Screenshot of the Remote network health logs page with the Add filter menu open ready to type the Source IP.](media/how-to-create-remote-network-vwan/remote-network-health-logs-filter.png)
+3. Select **Source IP** and type the VPN gateway public IP address. Select **Apply**. ![Screenshot of the Remote network health logs page with the Add filter menu open ready to type the Source IP.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-vwan/remote-network-health-logs-filter.png)
 
 The system restores the branch office's customer premises equipment (CPE) IP address. Because the VPN gateway represents the CPE, the health logs show the public IP address of the VPN gateway, not the proxy's IP address.
 

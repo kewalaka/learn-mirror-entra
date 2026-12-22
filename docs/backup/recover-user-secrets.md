@@ -53,12 +53,12 @@ Before recovery is needed, organizations should establish clear controls and red
 
 **Recommended practices:**
 
-- **Require multifactor authentication (MFA) for all users.** Use [Conditional Access](/en-us/entra/identity/conditional-access/overview), [authentication strengths](/en-us/entra/identity/authentication/concept-authentication-strengths), or [Identity Protection policies](/en-us/entra/id-protection/overview-identity-protection) to ensure users authenticate with strong methods rather than relying solely on passwords.
-- **Require multiple authentication methods per user.** While Microsoft Entra ID doesn't enforce a strict "two-method minimum," organizations should encourage users to register at least two strong methods to prevent lockouts if one method is lost or deleted. This can be reinforced through authentication strengths, [self-service password reset (SSPR) policies that require multiple methods](/en-us/entra/identity/authentication/tutorial-enable-sspr#select-authentication-methods-and-registration-options), and operational checks (for example, periodic reporting using [Microsoft Graph reporting APIs](/en-us/graph/api/resources/userregistrationdetails?view=graph-rest-1.0&amp;preserve-view=true)).
-- **Favor phishing-resistant methods.** Encourage users to register FIDO2 security keys, passkeys, or Windows Hello for Business to strengthen resilience against account compromise. Use synced passkeys for most end users and device-bound passkeys for higher-assurance roles. For more information, see the [passkey deployment guide](/en-us/entra/identity/authentication/how-to-deploy-phishing-resistant-passwordless-authentication).
-- **Restrict authentication method management through Microsoft Entra role-based access control (RBAC).** Limit management of authentication methods to [Authentication Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-administrator) or [Privileged Authentication Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-authentication-administrator), assigned only to trusted, least-privileged users and elevated through [Privileged Identity Management](/en-us/entra/id-governance/privileged-identity-management/pim-configure) (PIM). For helpdesk scenarios, use Authentication Administrator, which allows support staff to reset or remove authentication methods for standard users while preventing changes to privileged accounts.
-- **Protect user authentication-method registration with Conditional Access.**[Require](/en-us/entra/identity/conditional-access/policy-all-users-security-info-registration) strong sign-in (for example, compliant devices or trusted networks) when users access the Security info registration portal.
-- **Use protected actions for destructive operations.** Limit the ability to permanently delete users to highly privileged administrators by using [protected actions](/en-us/entra/identity/role-based-access-control/protected-actions-overview).
+- **Require multifactor authentication (MFA) for all users.** Use [Conditional Access](../identity/conditional-access/overview.md), [authentication strengths](../identity/authentication/concept-authentication-strengths.md), or [Identity Protection policies](../id-protection/overview-identity-protection.md) to ensure users authenticate with strong methods rather than relying solely on passwords.
+- **Require multiple authentication methods per user.** While Microsoft Entra ID doesn't enforce a strict "two-method minimum," organizations should encourage users to register at least two strong methods to prevent lockouts if one method is lost or deleted. This can be reinforced through authentication strengths, [self-service password reset (SSPR) policies that require multiple methods](../identity/authentication/tutorial-enable-sspr.md#select-authentication-methods-and-registration-options), and operational checks (for example, periodic reporting using [Microsoft Graph reporting APIs](https://learn.microsoft.com/en-us/graph/api/resources/userregistrationdetails?view=graph-rest-1.0&preserve-view=true)).
+- **Favor phishing-resistant methods.** Encourage users to register FIDO2 security keys, passkeys, or Windows Hello for Business to strengthen resilience against account compromise. Use synced passkeys for most end users and device-bound passkeys for higher-assurance roles. For more information, see the [passkey deployment guide](../identity/authentication/how-to-deploy-phishing-resistant-passwordless-authentication.md).
+- **Restrict authentication method management through Microsoft Entra role-based access control (RBAC).** Limit management of authentication methods to [Authentication Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-administrator) or [Privileged Authentication Administrator](../identity/role-based-access-control/permissions-reference.md#privileged-authentication-administrator), assigned only to trusted, least-privileged users and elevated through [Privileged Identity Management](../id-governance/privileged-identity-management/pim-configure.md) (PIM). For helpdesk scenarios, use Authentication Administrator, which allows support staff to reset or remove authentication methods for standard users while preventing changes to privileged accounts.
+- **Protect user authentication-method registration with Conditional Access.**[Require](../identity/conditional-access/policy-all-users-security-info-registration.md) strong sign-in (for example, compliant devices or trusted networks) when users access the Security info registration portal.
+- **Use protected actions for destructive operations.** Limit the ability to permanently delete users to highly privileged administrators by using [protected actions](../identity/role-based-access-control/protected-actions-overview.md).
 
 ## Determine the nature of the change
 
@@ -126,12 +126,12 @@ Most authentication methods in Microsoft Entra ID continue to function normally 
 
 Because most authentication methods are fully usable after being restored, only two credentials typically require action:
 
-1. **Set a new password for the user.** Backup and Recovery doesn't restore passwords, so [setting a new password](/en-us/entra/fundamentals/users-reset-password-azure-portal) might be needed to allow the user to sign in normally after recovery.
+1. **Set a new password for the user.** Backup and Recovery doesn't restore passwords, so [setting a new password](../fundamentals/users-reset-password-azure-portal.md) might be needed to allow the user to sign in normally after recovery.
 
     Note
 
     If your organization enforces passwordless authentication through authentication strengths, this step might not be required.
-2. **Issue a new Temporary Access Pass (TAP), if needed.** TAPs are time-bound and typically expired after restore. [Generate a new TAP](/en-us/entra/identity/authentication/howto-authentication-temporary-access-pass#create-a-temporary-access-pass) if the user requires it to complete sign-in or reconfigure methods.
+2. **Issue a new Temporary Access Pass (TAP), if needed.** TAPs are time-bound and typically expired after restore. [Generate a new TAP](../identity/authentication/howto-authentication-temporary-access-pass.md#create-a-temporary-access-pass) if the user requires it to complete sign-in or reconfigure methods.
 
 In most cases, no additional re-registration is required unless specific methods were intentionally removed during recovery.
 
@@ -163,7 +163,7 @@ After you restore the user, proceed with removing all authentication methods. Us
 
 **Step 3: Set a new password for the user**
 
-Before enrolling any new authentication methods, [set a new password for the user](/en-us/entra/fundamentals/users-reset-password-azure-portal) to establish a clean, trusted credential for the recovered account. Backup and Recovery doesn't restore passwords, so issuing a new one ensures the user begins from a known, administrator-issued baseline.
+Before enrolling any new authentication methods, [set a new password for the user](../fundamentals/users-reset-password-azure-portal.md) to establish a clean, trusted credential for the recovered account. Backup and Recovery doesn't restore passwords, so issuing a new one ensures the user begins from a known, administrator-issued baseline.
 
 Reset the password in the **Microsoft Entra admin center** or through Microsoft Graph (`POST /users/{id}/changePassword`). Require the user to set a new, strong password at their next sign-in, unless your tenant enforces passwordless-only authentication through authentication strengths.
 
@@ -174,7 +174,7 @@ Reset the password in the **Microsoft Entra admin center** or through Microsoft 
     - FIDO2 security keys
     - Passkeys (device-bound or cross-device)
     - Windows Hello for Business (for managed devices)
-3. **Use identity verification (recommended).** When available, organizations should consider using the Identity Verification capability released as part of [account recovery](/en-us/entra/identity/authentication/concept-account-recovery-overview). Identity verification provides a higher-assurance and more secure alternative to Temporary Access Pass for re-establishing user trust before new authentication methods are enrolled.
+3. **Use identity verification (recommended).** When available, organizations should consider using the Identity Verification capability released as part of [account recovery](../identity/authentication/concept-account-recovery-overview.md). Identity verification provides a higher-assurance and more secure alternative to Temporary Access Pass for re-establishing user trust before new authentication methods are enrolled.
 4. **If identity verification isn't available, provide a Temporary Access Pass (TAP)** to allow secure initial sign-in and method setup.
 5. **Confirm new methods appear correctly** under the user's authentication-methods list.
 

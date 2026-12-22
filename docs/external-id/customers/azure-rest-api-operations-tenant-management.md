@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tenant management with Azure REST API - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 You can manage your external tenant by using the Azure REST API. Tenant management resources support the following API operations. Each link in the following sections targets the corresponding page in the Azure REST API reference for that operation.
 
@@ -43,9 +43,9 @@ You can manage your external tenant by using the Azure REST API. Tenant manageme
 
 You can perform tenant management operations for your external tenant by using the following operations:
 
-- [Create or Update](/en-us/rest/api/activedirectory/ciam-tenants/create)
-- [Delete](/en-us/rest/api/activedirectory/ciam-tenants/delete)
-- [Get](/en-us/rest/api/activedirectory/ciam-tenants/get)
-- [List by Resource Group](/en-us/rest/api/activedirectory/ciam-tenants/list-by-resource-group)
-- [List by Subscription](/en-us/rest/api/activedirectory/ciam-tenants/list-by-subscription)
-- [Update](/en-us/rest/api/activedirectory/ciam-tenants/update)
+- [Create or Update](https://learn.microsoft.com/en-us/rest/api/activedirectory/ciam-tenants/create)
+- [Delete](https://learn.microsoft.com/en-us/rest/api/activedirectory/ciam-tenants/delete)
+- [Get](https://learn.microsoft.com/en-us/rest/api/activedirectory/ciam-tenants/get)
+- [List by Resource Group](https://learn.microsoft.com/en-us/rest/api/activedirectory/ciam-tenants/list-by-resource-group)
+- [List by Subscription](https://learn.microsoft.com/en-us/rest/api/activedirectory/ciam-tenants/list-by-subscription)
+- [Update](https://learn.microsoft.com/en-us/rest/api/activedirectory/ciam-tenants/update)

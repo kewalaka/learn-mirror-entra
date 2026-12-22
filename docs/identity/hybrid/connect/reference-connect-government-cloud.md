@@ -39,7 +39,7 @@ Note
 
 To integrate a Microsoft Active Directory environment (either on-premises or hosted in an IaaS that is part of the same cloud instance) with the Azure Government cloud, you need to upgrade to the latest release of [Microsoft Entra Connect](https://www.microsoft.com/download/details.aspx?id=47594).
 
-For a full list of United States government Department of Defense endpoints, refer to the [documentation](/en-us/microsoft-365/enterprise/microsoft-365-u-s-government-dod-endpoints).
+For a full list of United States government Department of Defense endpoints, refer to the [documentation](https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-u-s-government-dod-endpoints).
 
 ## Microsoft Entra pass-through authentication
 
@@ -54,9 +54,9 @@ Important
 The following guidance applies only to the following:
 
 - the pass-through authentication agent
-- [Microsoft Entra private network connector](../../app-proxy/overview-what-is-app-proxy)
+- [Microsoft Entra private network connector](../../app-proxy/overview-what-is-app-proxy.md)
 
-For information on URLS for the Microsoft Entra provisioning agent see the [installation pre-requisites](/en-us/azure/active-directory/cloud-sync/how-to-prerequisites) for cloud sync.
+For information on URLS for the Microsoft Entra provisioning agent see the [installation pre-requisites](https://learn.microsoft.com/en-us/azure/active-directory/cloud-sync/how-to-prerequisites) for cloud sync.
 
 | URL | How it's used |
 | --- | --- |

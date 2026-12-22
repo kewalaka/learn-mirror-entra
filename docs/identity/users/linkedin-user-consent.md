@@ -43,7 +43,7 @@ To see LinkedIn information in Microsoft apps and services, users must consent t
 
 Note
 
-For information about viewing or deleting personal data, please review Microsoft's guidance on the [Windows data subject requests for the GDPR](/en-us/microsoft-365/compliance/gdpr-dsr-windows) site. For general information about GDPR, see the [GDPR section of the Microsoft Trust Center](https://www.microsoft.com/trust-center/privacy/gdpr-overview) and the [GDPR section of the Service Trust portal](https://servicetrust.microsoft.com/ViewPage/GDPRGetStarted).
+For information about viewing or deleting personal data, please review Microsoft's guidance on the [Windows data subject requests for the GDPR](https://learn.microsoft.com/en-us/microsoft-365/compliance/gdpr-dsr-windows) site. For general information about GDPR, see the [GDPR section of the Microsoft Trust Center](https://www.microsoft.com/trust-center/privacy/gdpr-overview) and the [GDPR section of the Service Trust portal](https://servicetrust.microsoft.com/ViewPage/GDPRGetStarted).
 
 ## Benefits of sharing LinkedIn information
 
@@ -51,13 +51,13 @@ Access to LinkedIn information within Microsoft apps and services makes it easie
 
 The image shows an example of how LinkedIn information appears on the profile card in Microsoft apps:
 
-![Screenshot of enabling LinkedIn integration in your organization.](media/linkedin-user-consent/display-example.png)
+![Screenshot of enabling LinkedIn integration in your organization.](https://learn.microsoft.com/en-us/entra/identity/users/media/linkedin-user-consent/display-example.png)
 
 ## Enable and announce LinkedIn integration
 
 You must be a Microsoft Entra Admin to manage the setting for your organization. You can enable it for all users, or for a specific set of users.
 
-1. To enable or disable the integration, follow the steps in [Consent to LinkedIn integration for your Microsoft Entra organization](linkedin-integration).
+1. To enable or disable the integration, follow the steps in [Consent to LinkedIn integration for your Microsoft Entra organization](linkedin-integration.md).
 2. When you announce the LinkedIn integration in your organization, point your users to the FAQ about [LinkedIn information in Microsoft apps and services](https://support.office.com/article/about-linkedin-information-and-features-in-microsoft-apps-and-services-dc81cc70-4d64-4755-9f1c-b9536e34d381). The article provides information about where LinkedIn information shows up, [data sharing and privacy](https://support.microsoft.com/office/your-data-ae9c08a7-4d06-45b5-a065-320a97bc1400), [how to connect accounts](https://support.microsoft.com/office/connect-your-linkedin-and-work-or-school-accounts-c7c245f2-fa56-4c9b-ba20-3fceb23c5772) and more.
 
 You must announce LinkedIn integration to your users and provide them all the information related to [data sharing and privacy with LinkedIn integration](https://support.microsoft.com/office/your-data-ae9c08a7-4d06-45b5-a065-320a97bc1400).

@@ -35,17 +35,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Learn to use the Microsoft identity platform and Microsoft Entra ID to increase the resilience of daemon applications. Find information about background processes, services, server to server apps, and applications without users.
 
-See, [What is the Microsoft identity platform?](../identity-platform/v2-overview)
+See, [What is the Microsoft identity platform?](../identity-platform/v2-overview.md)
 
 The following diagram illustrates a daemon application making a call to Microsoft identity platform.
 
-![A daemon application making a call to Microsoft identity platform.](media/resilience-daemon-app/calling-microsoft-identity.png)
+![A daemon application making a call to Microsoft identity platform.](https://learn.microsoft.com/en-us/entra/architecture/media/resilience-daemon-app/calling-microsoft-identity.png)
 
 ## Managed identities for Azure resources
 
 If you're building daemon apps on Microsoft Azure, use managed identities for Azure resources, which handle secrets and credentials. The feature improves resilience by handling certificate expiry, rotation, or trust.
 
-See, [What are managed identities for Azure resources?](../identity/managed-identities-azure-resources/overview)
+See, [What are managed identities for Azure resources?](../identity/managed-identities-azure-resources/overview.md)
 
 Managed identities use long-lived access tokens and information from Microsoft identity platform to acquire new tokens before tokens expire. Your app runs while acquiring new tokens.
 
@@ -55,7 +55,7 @@ Managed identities use regional endpoints, which help prevent out-of-region fail
 
 If you develop daemon apps and don't use managed identities, use the Microsoft Authentication Library (MSAL) for authentication and authorization. MSAL eases the process of providing client credentials. For example, your application doesn't need to create and sign JSON web token assertions with certificate-based credentials.
 
-See, [Overview of the Microsoft Authentication Library (MSAL)](../identity-platform/msal-overview)
+See, [Overview of the Microsoft Authentication Library (MSAL)](../identity-platform/msal-overview.md)
 
 ### Microsoft.Identity.Web for .NET developers
 
@@ -63,7 +63,7 @@ If you develop daemon apps on ASP.NET Core, use the Microsoft.Identity.Web libra
 
 Learn more:
 
-- [Microsoft Identity Web authentication library](/en-us/entra/msal/dotnet/microsoft-identity-web/)
+- [Microsoft Identity Web authentication library](https://learn.microsoft.com/en-us/entra/msal/dotnet/microsoft-identity-web/)
 - [Distributed token cache](https://github.com/AzureAD/microsoft-identity-web/wiki/token-cache-serialization#distributed-token-cache)
 
 ## Cache and store tokens
@@ -72,7 +72,7 @@ If you don't use MSAL for authentication and authorization, there are best pract
 
 An application acquires tokens from an identity provider (IdP) to authorize the application to call protected APIs. When your app receives tokens, the response with the tokens contains an `expires\_in` property that tells the application how long to cache, and reuse, the token. Ensure applications use the `expires\_in` property to determine token lifespan. Confirm application don't attempt to decode an API access token. Using the cached token prevents unnecessary traffic between an app and Microsoft identity platform. Users are signed in to your application for the token's lifetime.
 
-The [Microsoft Entra ID backup authentication system](backup-authentication-system) provides resilience to applications that use supported protocols and flows. For more information on the application requirements to benefit from backup authentication, see [application requirements for the backup authentication system](backup-authentication-system-apps).
+The [Microsoft Entra ID backup authentication system](backup-authentication-system.md) provides resilience to applications that use supported protocols and flows. For more information on the application requirements to benefit from backup authentication, see [application requirements for the backup authentication system](backup-authentication-system-apps.md).
 
 ## HTTP 429 and 5xx error codes
 

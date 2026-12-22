@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Enable Kerberos SSO to on-premises Active Directory and Microsoft Entra ID Kerberos Resources in Platform SSO - Microsoft Entra ID
 
-The macOS Platform single sign-on (PSSO) is a capability on macOS that is enabled using the [Microsoft Enterprise Single Sign-on Extension](../../identity-platform/apple-sso-plugin). Platform SSO enables users to Entra join their macOS devices and sign in using a hardware-bound key, smart card, or their Microsoft Entra ID password through a PSSO Primary Refresh Token (PRT).
+The macOS Platform single sign-on (PSSO) is a capability on macOS that is enabled using the [Microsoft Enterprise Single Sign-on Extension](../../identity-platform/apple-sso-plugin.md). Platform SSO enables users to Entra join their macOS devices and sign in using a hardware-bound key, smart card, or their Microsoft Entra ID password through a PSSO Primary Refresh Token (PRT).
 
 In addition to the PSSO PRT, Microsoft Entra also issues both on-premises and cloud-based Kerberos Ticket Granting Tickets (TGTs) which are then shared with the native Kerberos stack in macOS via TGT mapping in PSSO. Customers have the flexibility to determine how these TGTs are utilized in their environment and can configure either the Kerberos SSO extension file accordingly. The Kerberos SSO extension, owned and maintained by Apple, is designed to provide seamless single sign-on for Kerberos-based resources on macOS. For any help needed with Kerberos SSO extension configuration, please engage with Apple.
 
@@ -57,19 +57,19 @@ Customers can customize the TGT mapping setting using the below key/value in the
 
 Configuration example:
 
-![Screenshot of customizing Kerberos TGT SSO setting.](media/device-join-macos-platform-single-sign-on-kerberos-configuration/customize-tgt-setting.png)
+![Screenshot of customizing Kerberos TGT SSO setting.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-macos-platform-single-sign-on-kerberos-configuration/customize-tgt-setting.png)
 
 ## Prerequisites
 
 - A minimum version of **macOS 14.6 Sonoma**.
-- [Microsoft Intune Company Portal](/en-us/mem/intune/apps/apps-company-portal-macos) version 5.2408.0 or later
+- [Microsoft Intune Company Portal](https://learn.microsoft.com/en-us/mem/intune/apps/apps-company-portal-macos) version 5.2408.0 or later
 - A Mac device enrolled in mobile device management (MDM).
-- A configured SSO extension MDM payload with Platform SSO settings by an administrator, already deployed to the device. Refer to the [Platform SSO documentation](macos-psso) or [Intune deployment guide](/en-us/mem/intune/configuration/platform-sso-macos) if Intune is your MDM.
-- Deploy Microsoft Entra Kerberos, which is required for some Kerberos capabilities in on-premises Active Directory. For more information, see the [Cloud Kerberos trust deployment guide for Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust) or refer directly to the [Cloud Kerberos trust configuration instructions](/en-us/entra/identity/authentication/howto-authentication-passwordless-security-key-on-premises#install-the-azureadhybridauthenticationmanagement-module) to begin the setup. If you have already deployed Windows Hello for Business with Cloud Kerberos trust or passwordless security key sign-in for Windows, then this step has already been completed.
+- A configured SSO extension MDM payload with Platform SSO settings by an administrator, already deployed to the device. Refer to the [Platform SSO documentation](macos-psso.md) or [Intune deployment guide](https://learn.microsoft.com/en-us/mem/intune/configuration/platform-sso-macos) if Intune is your MDM.
+- Deploy Microsoft Entra Kerberos, which is required for some Kerberos capabilities in on-premises Active Directory. For more information, see the [Cloud Kerberos trust deployment guide for Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust) or refer directly to the [Cloud Kerberos trust configuration instructions](../authentication/howto-authentication-passwordless-security-key-on-premises.md#install-the-azureadhybridauthenticationmanagement-module) to begin the setup. If you have already deployed Windows Hello for Business with Cloud Kerberos trust or passwordless security key sign-in for Windows, then this step has already been completed.
 
 ## Set up your macOS device
 
-Refer to the [Microsoft Entra ID macOS Platform SSO documentation](macos-psso) to configure and deploy Platform SSO. Platform SSO should be deployed on Enterprise-managed Macs regardless of whether you choose to deploy Kerberos SSO using this guide.
+Refer to the [Microsoft Entra ID macOS Platform SSO documentation](macos-psso.md) to configure and deploy Platform SSO. Platform SSO should be deployed on Enterprise-managed Macs regardless of whether you choose to deploy Kerberos SSO using this guide.
 
 ## Kerberos SSO MDM profile configuration for on-premises Active Directory
 
@@ -261,9 +261,9 @@ If you use Intune as your MDM, you can perform the following steps to deploy the
 9. Click the folder icon to upload your **Configuration profile file**. Choose the *kerberos.mobileconfig* file you [saved previously](#Kerberos SSO MDM profile configuration for on-premises Active Directory) after customizing the template.
 10. Select **Next**.
 11. In **Scope tags** (optional), assign a tag to filter the profile to specific IT groups, such as `US-NC IT Team` or `JohnGlenn_ITDepartment`. Select **Next**.
-    - For more information about scope tags, see [Use RBAC roles and scope tags for distributed IT](/en-us/mem/intune/fundamentals/scope-tags).
+    - For more information about scope tags, see [Use RBAC roles and scope tags for distributed IT](https://learn.microsoft.com/en-us/mem/intune/fundamentals/scope-tags).
 12. In **Assignments**, select the users or user groups that will receive your profile. Platform SSO policies are user-based policies. Don't assign the platform SSO policy to devices.
-    - For more information on assigning profiles, see [Assign user and device profiles](/en-us/mem/intune/configuration/device-profile-assign).
+    - For more information on assigning profiles, see [Assign user and device profiles](https://learn.microsoft.com/en-us/mem/intune/configuration/device-profile-assign).
 13. Select **Next**.
 14. In **Review + create**, review your settings. When you select **Create**, your changes are saved, and the profile is assigned. The policy is also shown in the profiles list.
 15. Repeat this process if you need to deploy both profiles because you will use both on-premises Kerberos SSO and Microsoft Entra ID Cloud Kerberos.
@@ -280,7 +280,7 @@ app-sso platform -s
 
 You should have two Kerberos tickets, one for your on-premises AD with the ticketKeyPath value of **tgt\_ad** and one for your Microsoft Entra ID tenant with the ticketKeyPath value of **tgt\_cloud**. The output should resemble the following:
 
-![Screenshot of the output of app-sso platform -s in the macOS Terminal app.](media/device-registration-macos-platform-single-sign-on/platform-sso-kerberos-terminal-output.png)
+![Screenshot of the output of app-sso platform -s in the macOS Terminal app.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-macos-platform-single-sign-on/platform-sso-kerberos-terminal-output.png)
 
 Validate your configuration is working by testing with appropriate Kerberos-capable resources:
 
@@ -293,11 +293,11 @@ Note that Microsoft's Platform SSO implementation is responsible for issuing the
 
 ## Use Cloud Kerberos TGT to access Azure File Storage
 
-Cloud TGTs issued through Platform SSO enable seamless access to Azure file shares without prompting users for interactive credentials. Access to Azure file shares by using the Platform SSO Kerberos TGT is in public preview. For setup steps, see [Enable Microsoft Entra Kerberos authentication for Azure Files on macOS with Platform SSO](/en-us/azure/storage/files/identity-kerberos-authentication-macos).
+Cloud TGTs issued through Platform SSO enable seamless access to Azure file shares without prompting users for interactive credentials. Access to Azure file shares by using the Platform SSO Kerberos TGT is in public preview. For setup steps, see [Enable Microsoft Entra Kerberos authentication for Azure Files on macOS with Platform SSO](https://learn.microsoft.com/en-us/azure/storage/files/identity-kerberos-authentication-macos).
 
 Note
 
-When you mount the file share over SMB, make sure that the identifier URI in the storage account's app registration uses a lowercase `cifs` prefix. If it uses an uppercase `CIFS` prefix, macOS can't mount the share. For steps, see [Update the app registration identifier URI](/en-us/azure/storage/files/identity-kerberos-authentication-macos#update-the-app-registration-identifier-uri).
+When you mount the file share over SMB, make sure that the identifier URI in the storage account's app registration uses a lowercase `cifs` prefix. If it uses an uppercase `CIFS` prefix, macOS can't mount the share. For steps, see [Update the app registration identifier URI](https://learn.microsoft.com/en-us/azure/storage/files/identity-kerberos-authentication-macos#update-the-app-registration-identifier-uri).
 
 ## Known Issues
 
@@ -305,7 +305,7 @@ When you mount the file share over SMB, make sure that the identifier URI in the
 
 When deploying support for Kerberos SSO with Platform SSO, the standard Kerberos SSO extension capabilities of macOS are still used. Like with a deployment of the native [Kerberos SSO extension](https://support.apple.com/guide/deployment/kerberos-sso-extension-depe6a1cda64/web) without Platform SSO, the Kerberos SSO extension menu extra will appear in the macOS menu bar:
 
-![Screenshot of the macOS Kerberos SSO extension menu extra.](media/device-registration-macos-platform-single-sign-on/platform-sso-kerberos-menu-bar-applet.png)
+![Screenshot of the macOS Kerberos SSO extension menu extra.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-macos-platform-single-sign-on/platform-sso-kerberos-menu-bar-applet.png)
 
 When deploying Kerberos support with Platform SSO, users don't need to interact with the Kerberos SSO extension menu extra to have Kerberos functionality work. Kerberos SSO functionality will still operate if the user doesn't sign into the menu bar extra and the menu bar extra reports "Not signed in". You may instruct users to ignore the menu bar extra when deploying with Platform SSO, per this article. Instead, make sure that you validate that kerberos functionality works as expected without interaction with the menu bar extra, as outlined in the Testing Kerberos SSO section of this article.
 
@@ -315,8 +315,8 @@ Some browsers require additional configuration to enable Kerberos SSO support, i
 
 - Safari: supports Kerberos SSO by default
 - Microsoft Edge:
-    - Configure the **AuthNegotiateDelegateAllowlist** setting to include your on-premises Active Directory forest information: [AuthNegotiateDelegateAllowlist](/en-us/DeployEdge/microsoft-edge-policies#authnegotiatedelegateallowlist)
-    - Configure the **AuthServerAllowlist** setting to include your on-premises Active Directory forest information: [AuthServerAllowlist](/en-us/DeployEdge/microsoft-edge-policies#authserverallowlist)
+    - Configure the **AuthNegotiateDelegateAllowlist** setting to include your on-premises Active Directory forest information: [AuthNegotiateDelegateAllowlist](https://learn.microsoft.com/en-us/DeployEdge/microsoft-edge-policies#authnegotiatedelegateallowlist)
+    - Configure the **AuthServerAllowlist** setting to include your on-premises Active Directory forest information: [AuthServerAllowlist](https://learn.microsoft.com/en-us/DeployEdge/microsoft-edge-policies#authserverallowlist)
 - Google Chrome
     - Configure the **AuthNegotiateDelegateAllowlist** setting to include your on-premises Active Directory forest information: [AuthNegotiateDelegateAllowlist](https://chromeenterprise.google/policies/#AuthNegotiateDelegateAllowlist)
     - Configure the **AuthServerAllowlist** setting to include your on-premises Active Directory forest information: [AuthServerAllowlist](https://chromeenterprise.google/policies/#AuthServerAllowlist)

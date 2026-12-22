@@ -65,7 +65,7 @@ Following are some common issues folks run into when their users can't sign in t
     - Make sure the user’s account is **not locked out.**
     - Make sure the **user’s account exists** in Microsoft Entra ID. Check if a user account exists in Microsoft Entra ID
     - Make sure the user’s account is **enabled** for sign-ins. Check a user’s account status
-    - Make sure the user’s **password is not expired or forgotten.**Reset a user’s password or [Enable self-service password reset](../authentication/tutorial-enable-sspr)
+    - Make sure the user’s **password is not expired or forgotten.**Reset a user’s password or [Enable self-service password reset](../authentication/tutorial-enable-sspr.md)
     - Make sure **multifactor authentication** isn't blocking user access. Check a user’s multifactor authentication status or Check a user’s authentication contact info
     - Make sure a **Conditional Access policy** or **legacy Identity Protection** policy isn't blocking user access. Check a specific Conditional Access policy or Check a specific application’s Conditional Access policy or Disable a specific Conditional Access policy
     - Make sure that a user’s **authentication contact info** is up to date to allow multifactor authentication or Conditional Access policies to be enforced. Check a user’s multifactor authentication status or Check a user’s authentication contact info
@@ -100,7 +100,7 @@ Application access can be blocked due to a problem with a user that is assigned 
 
 To check if a user’s account is present, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. **Search** for the user you're interested in and select the row with the user's details.
 4. Check the properties of the user object to be sure that they look as you expect and no data is missing.
@@ -109,7 +109,7 @@ To check if a user’s account is present, follow these steps:
 
 To check a user’s account status, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. **Search** for the user you're interested in and select the row with the user's details.
 4. Select **Profile**.
@@ -119,7 +119,7 @@ To check a user’s account status, follow these steps:
 
 To reset a user’s password, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. **Search** for the user you're interested in and select the row with the user's details.
 4. Select the **Reset password** button at the top of the user pane.
@@ -131,14 +131,14 @@ To reset a user’s password, follow these steps:
 
 To enable self-service password reset, follow the deployment steps in the following section:
 
-- [Enable users to reset their Microsoft Entra passwords](../authentication/tutorial-enable-sspr)
-- [Enable users to reset or change their Active Directory on-premises passwords](../authentication/tutorial-enable-sspr)
+- [Enable users to reset their Microsoft Entra passwords](../authentication/tutorial-enable-sspr.md)
+- [Enable users to reset or change their Active Directory on-premises passwords](../authentication/tutorial-enable-sspr.md)
 
 ### Check a user’s multifactor authentication status
 
 To check a user’s multifactor authentication status, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select the **multifactor authentication** button at the top of the pane.
 4. Once the **multifactor authentication Administration portal** loads, ensure you are on the **Users** tab.
@@ -151,7 +151,7 @@ To check a user’s multifactor authentication status, follow these steps:
 
 To check a user’s authentication contact info used for multifactor authentication, Conditional Access, and Password Reset, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. **Search** for the user you're interested in and select the row with the user's details.
 4. Select **Profile**.
@@ -162,7 +162,7 @@ To check a user’s authentication contact info used for multifactor authenticat
 
 To check a user’s group memberships, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. **Search** for the user you're interested in and select the row with the user's details.
 4. Select **Groups** to see which groups the user is a member of.
@@ -171,7 +171,7 @@ To check a user’s group memberships, follow these steps:
 
 To check a user’s assigned licenses, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. **Search** for the user you're interested in and select the row with the user's details.
 4. Select **Licenses** to see which licenses the user currently has assigned.
@@ -180,7 +180,7 @@ To check a user’s assigned licenses, follow these steps:
 
 To assign a license to a user, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. **Search** for the user you're interested in and select the row with the user's details.
 4. Select **Licenses** to see which licenses the user currently has assigned.
@@ -203,7 +203,7 @@ Application access can be blocked due to a problem with a group that is assigned
 
 To check a group’s membership, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator) or [groups administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator) or [groups administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All Groups**.
 3. Search for the group you're interested in and select the row with the group's details.
 4. Select **Members** to review the list of users assigned to this group.
@@ -212,7 +212,7 @@ To check a group’s membership, follow these steps:
 
 To check a dynamic group’s membership criteria, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator) or [groups administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator) or [groups administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All Groups**.
 3. Search for the group you're interested in and select the row with the group's details.
 4. Select **Dynamic membership rules.**
@@ -222,7 +222,7 @@ To check a dynamic group’s membership criteria, follow these steps:
 
 To check a group’s assigned licenses, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator) or [groups administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator) or [groups administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All Groups**.
 3. Search for the group you're interested in and select the row with the group's details.
 4. Select **Licenses** to see which licenses the group currently has assigned.
@@ -231,7 +231,7 @@ To check a group’s assigned licenses, follow these steps:
 
 To reprocess a group’s assigned licenses, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator) or [groups administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator) or [groups administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All Groups**.
 3. Search for the group you're interested in and select the row with the group's details.
 4. Select **Licenses** to see which licenses the group currently has assigned.
@@ -245,7 +245,7 @@ To reprocess a group’s assigned licenses, follow these steps:
 
 To assign a license to a group, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator) or [groups administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator) or [groups administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All Groups**.
 3. Search for the group you're interested in and select the row with the group's details.
 4. Select **Licenses** to see which licenses the group currently has assigned.
@@ -264,7 +264,7 @@ To assign a license to a group, follow these steps:
 
 To check or validate a single Conditional Access policy:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select the **Conditional Access** navigation item.
 4. Select the policy you're interested in inspecting.
@@ -278,7 +278,7 @@ To check or validate a single Conditional Access policy:
 
 To check or validate a single application’s currently configured Conditional Access policy:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Search for the application you're interested in, or the user is attempting to sign in to by application display name or application ID.
 4. Select the **Conditional Access** navigation item.
@@ -293,7 +293,7 @@ To check or validate a single application’s currently configured Conditional A
 
 To check or validate a single Conditional Access policy:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select the **Conditional Access** navigation item.
 4. Select the policy you're interested in inspecting.
@@ -311,19 +311,19 @@ Application access can be blocked because the proper permissions consent operati
 ### Perform a user-level consent operation
 
 - For any OpenID Connect-enabled application that requests permissions, navigating to the application’s sign-in screen performs a user level consent to the application for the signed-in user.
-- If you wish to do this programmatically, see [Requesting individual user consent](../../identity-platform/permissions-consent-overview#user-consent).
+- If you wish to do this programmatically, see [Requesting individual user consent](../../identity-platform/permissions-consent-overview.md#user-consent).
 
 ### Perform administrator-level consent operation for any application
 
 - For **only applications developed using the V1 application model**, you can force this administrator level consent to occur by adding “**?prompt=admin\_consent**” to the end of an application’s sign-in URL.
-- For **any application developed using the V2 application model**, you can enforce this administrator-level consent to occur by following the instructions under the **Request the permissions from a directory admin** section of [Using the admin consent endpoint](../../identity-platform/permissions-consent-overview#administrator-consent).
+- For **any application developed using the V2 application model**, you can enforce this administrator-level consent to occur by following the instructions under the **Request the permissions from a directory admin** section of [Using the admin consent endpoint](../../identity-platform/permissions-consent-overview.md#administrator-consent).
 
 ### Perform administrator-level consent for a single-tenant application
 
 - For **single-tenant applications** that request permissions (like those you're developing or own in your organization), you can perform an **administrative-level consent** operation on behalf of all users by signing in as a Privileged Role Administrator and clicking on the **Grant permissions** button at the top of the **Application Registry -&gt; All Applications -&gt; Select an App -&gt; Required Permissions** pane.
-- For **any application developed using the V1 or V2 application model**, you can enforce this administrator-level consent to occur by following the instructions under the **Request the permissions from a directory admin** section of [Using the admin consent endpoint](../../identity-platform/permissions-consent-overview#administrator-consent).
+- For **any application developed using the V1 or V2 application model**, you can enforce this administrator-level consent to occur by following the instructions under the **Request the permissions from a directory admin** section of [Using the admin consent endpoint](../../identity-platform/permissions-consent-overview.md#administrator-consent).
 
 ### Perform administrator-level consent for a multitenant application
 
 - For **multitenant applications** that request permissions (like an application a third party, or Microsoft, develops), you can perform an **administrative-level consent** operation. Sign in as a Privileged Role Administrator and select the **Grant permissions** button under the **Enterprise Applications -&gt; All Applications -&gt; Select an App -&gt; Permissions** pane (available soon).
-- You can also enforce this administrator-level consent to occur by following the instructions under the **Request the permissions from a directory admin** section of [Using the admin consent endpoint](../../identity-platform/permissions-consent-overview#administrator-consent).
+- You can also enforce this administrator-level consent to occur by following the instructions under the **Request the permissions from a directory admin** section of [Using the admin consent endpoint](../../identity-platform/permissions-consent-overview.md#administrator-consent).

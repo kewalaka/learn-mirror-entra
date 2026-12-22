@@ -39,13 +39,13 @@ Microsoft Entra Privileged Identity Management (PIM) for app roles is in preview
 
 ## Overview
 
-Microsoft Entra Privileged Identity Management (PIM) enables you to configure app roles so that they require approval for activation, and choose users or groups from your Microsoft Entra organization as delegated approvers. Configure delegated approvers in the application's [role settings](app-roles-settings).
+Microsoft Entra Privileged Identity Management (PIM) enables you to configure app roles so that they require approval for activation, and choose users or groups from your Microsoft Entra organization as delegated approvers. Configure delegated approvers in the application's [role settings](app-roles-settings.md).
 
 For activation requests, being designated as an approver in the app role's settings is sufficient to approve or deny requests. You don't need an additional administrative role.
 
-For assignment extension and renewal requests, you must own the target service principal or have one of the administrative roles listed in [Permissions for app role assignments](app-roles-assign#permissions) to approve or deny requests.
+For assignment extension and renewal requests, you must own the target service principal or have one of the administrative roles listed in [Permissions for app role assignments](app-roles-assign.md#permissions) to approve or deny requests.
 
-For the requester's workflow, see [Activate app roles in PIM](app-roles-activate) and [Extend or renew app role assignments in PIM](app-roles-renew-extend).
+For the requester's workflow, see [Activate app roles in PIM](app-roles-activate.md) and [Extend or renew app role assignments in PIM](app-roles-renew-extend.md).
 
 ## View pending requests
 
@@ -76,7 +76,7 @@ Follow these steps to approve a pending activation request.
 4. After submitting the decision, select **Refresh** in **Requests for role activations** to check that the approved request is no longer listed.
 5. To check the resulting PIM assignment state, open **Assignments** &gt; **Active assignments** and check for **Activated** in the **State** column for the user's app role.
 
-An approval decision isn't confirmation that the application has started granting access. For activation status and the application-access considerations, see [Activate app roles in PIM](app-roles-activate).
+An approval decision isn't confirmation that the application has started granting access. For activation status and the application-access considerations, see [Activate app roles in PIM](app-roles-activate.md).
 
 ## Deny requests
 

@@ -49,16 +49,16 @@ Microsoft Entra support for LAPS includes the following capabilities:
 
 Note
 
-Windows LAPS with Microsoft Entra ID is not supported for Windows devices that are [Microsoft Entra registered](concept-device-registration).
+Windows LAPS with Microsoft Entra ID is not supported for Windows devices that are [Microsoft Entra registered](concept-device-registration.md).
 
 Local Administrator Password Solution isn't supported on non-Windows platforms.
 
 To learn about Windows LAPS in more detail, start with the following articles in the Windows documentation:
 
-- [What is Windows LAPS?](/en-us/windows-server/identity/laps/laps-scenarios-azure-active-directory) – Introduction to Windows LAPS and the Windows LAPS documentation set.
-- [Windows LAPS CSP](/en-us/windows/client-management/mdm/laps-csp) – View the full details for LAPS settings and options. Intune policy for LAPS uses these settings to configure the LAPS CSP on devices.
-- [Microsoft Intune support for Windows LAPS](/en-us/mem/intune/protect/windows-laps-overview)
-- [Windows LAPS architecture](/en-us/windows-server/identity/laps/laps-concepts-overview#windows-laps-architecture)
+- [What is Windows LAPS?](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-azure-active-directory) – Introduction to Windows LAPS and the Windows LAPS documentation set.
+- [Windows LAPS CSP](https://learn.microsoft.com/en-us/windows/client-management/mdm/laps-csp) – View the full details for LAPS settings and options. Intune policy for LAPS uses these settings to configure the LAPS CSP on devices.
+- [Microsoft Intune support for Windows LAPS](https://learn.microsoft.com/en-us/mem/intune/protect/windows-laps-overview)
+- [Windows LAPS architecture](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-concepts-overview#windows-laps-architecture)
 
 ## Requirements
 
@@ -90,22 +90,22 @@ LAPS is available to all customers with Microsoft Entra ID Free or higher licens
 
 ### Required roles or permission
 
-Other than the built-in Microsoft Entra roles like [Cloud Device Administrator](../role-based-access-control/permissions-reference#cloud-device-administrator) and [Intune Administrator](../role-based-access-control/permissions-reference#intune-administrator) that are granted *device.LocalCredentials.Read.All*, you can use [Microsoft Entra custom roles](../role-based-access-control/custom-create) or administrative units to authorize local administrator password recovery. For example:
+Other than the built-in Microsoft Entra roles like [Cloud Device Administrator](../role-based-access-control/permissions-reference.md#cloud-device-administrator) and [Intune Administrator](../role-based-access-control/permissions-reference.md#intune-administrator) that are granted *device.LocalCredentials.Read.All*, you can use [Microsoft Entra custom roles](../role-based-access-control/custom-create.md) or administrative units to authorize local administrator password recovery. For example:
 
-- Custom roles must be assigned the *microsoft.directory/deviceLocalCredentials/password/read* permission to authorize local administrator password recovery. You can [create a custom role](../role-based-access-control/custom-create) and grant permissions using the [Microsoft Entra admin center](https://entra.microsoft.com), Microsoft Graph API, or PowerShell. Once you create a custom role, you can assign it to users.
-- You can also create a Microsoft Entra ID [administrative unit](../role-based-access-control/administrative-units), add devices, and assign the Cloud Device Administrator role scoped to the administrative unit to authorize local administrator password recovery.
+- Custom roles must be assigned the *microsoft.directory/deviceLocalCredentials/password/read* permission to authorize local administrator password recovery. You can [create a custom role](../role-based-access-control/custom-create.md) and grant permissions using the [Microsoft Entra admin center](https://entra.microsoft.com), Microsoft Graph API, or PowerShell. Once you create a custom role, you can assign it to users.
+- You can also create a Microsoft Entra ID [administrative unit](../role-based-access-control/administrative-units.md), add devices, and assign the Cloud Device Administrator role scoped to the administrative unit to authorize local administrator password recovery.
 
 ## Enabling Windows LAPS with Microsoft Entra ID
 
-To enable Windows LAPS with Microsoft Entra ID, you must take actions in Microsoft Entra ID and the devices you wish to manage. We recommend organizations [manage Windows LAPS using Microsoft Intune](/en-us/mem/intune/protect/windows-laps-policy). If your devices are Microsoft Entra joined but not using or don't support Microsoft Intune, you can deploy Windows LAPS for Microsoft Entra ID manually. For more information, see the article [Configure Windows LAPS policy settings](/en-us/windows-server/identity/laps/laps-management-policy-settings).
+To enable Windows LAPS with Microsoft Entra ID, you must take actions in Microsoft Entra ID and the devices you wish to manage. We recommend organizations [manage Windows LAPS using Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/protect/windows-laps-policy). If your devices are Microsoft Entra joined but not using or don't support Microsoft Intune, you can deploy Windows LAPS for Microsoft Entra ID manually. For more information, see the article [Configure Windows LAPS policy settings](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Device Administrator](../role-based-access-control/permissions-reference#cloud-device-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Device Administrator](../role-based-access-control/permissions-reference.md#cloud-device-administrator).
 2. Browse to **Entra ID** &gt; **Devices** &gt; **Overview** &gt; **Device settings**
-3. Select **Yes** for the **Enable Local Administrator Password Solution (LAPS)** setting, then select **Save**. You might also use the Microsoft Graph API [Update deviceRegistrationPolicy](/en-us/graph/api/deviceregistrationpolicy-update?view=graph-rest-beta&amp;preserve-view=true) to complete this task.
+3. Select **Yes** for the **Enable Local Administrator Password Solution (LAPS)** setting, then select **Save**. You might also use the Microsoft Graph API [Update deviceRegistrationPolicy](https://learn.microsoft.com/en-us/graph/api/deviceregistrationpolicy-update?view=graph-rest-beta&preserve-view=true) to complete this task.
 4. Configure a client-side policy and set the **BackUpDirectory** to be Microsoft Entra ID.
 
-    - If you're using Microsoft Intune to manage client side policies, see [Manage Windows LAPS using Microsoft Intune](/en-us/mem/intune/protect/windows-laps-policy)
-    - If you're using Group Policy Objects (GPOs) to manage client side policies, see [Windows LAPS Group Policy](/en-us/windows-server/identity/laps/laps-management-policy-settings#windows-laps-group-policy)
+    - If you're using Microsoft Intune to manage client side policies, see [Manage Windows LAPS using Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/protect/windows-laps-policy)
+    - If you're using Group Policy Objects (GPOs) to manage client side policies, see [Windows LAPS Group Policy](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings#windows-laps-group-policy)
 
 ## Recovering local administrator password and password metadata
 
@@ -117,15 +117,15 @@ The following built-in roles are granted these actions by default:
 
 | Built-in role | microsoft.directory/deviceLocalCredentials/standard/read and microsoft.directory/deviceLocalCredentials/password/read | microsoft.directory/deviceLocalCredentials/standard/read |
 | --- | --- | --- |
-| [Cloud Device Administrator](../role-based-access-control/permissions-reference#cloud-device-administrator) | Yes | Yes |
-| [Intune Service Administrator](../role-based-access-control/permissions-reference#intune-administrator) | Yes | Yes |
-| [Helpdesk Administrator](../role-based-access-control/permissions-reference#helpdesk-administrator) | No | Yes |
-| [Security Administrator](../role-based-access-control/permissions-reference#security-administrator) | No | Yes |
-| [Security Reader](../role-based-access-control/permissions-reference#security-reader) | No | Yes |
+| [Cloud Device Administrator](../role-based-access-control/permissions-reference.md#cloud-device-administrator) | Yes | Yes |
+| [Intune Service Administrator](../role-based-access-control/permissions-reference.md#intune-administrator) | Yes | Yes |
+| [Helpdesk Administrator](../role-based-access-control/permissions-reference.md#helpdesk-administrator) | No | Yes |
+| [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator) | No | Yes |
+| [Security Reader](../role-based-access-control/permissions-reference.md#security-reader) | No | Yes |
 
 Any roles not listed are granted neither action.
 
-You can also use Microsoft Graph API [Get deviceLocalCredentialInfo](/en-us/graph/api/devicelocalcredentialinfo-get?view=graph-rest-beta&amp;preserve-view=true) to recover local administrative password. If you use the Microsoft Graph API, the password returned is in Base64 encoded value that you need to decode before using it.
+You can also use Microsoft Graph API [Get deviceLocalCredentialInfo](https://learn.microsoft.com/en-us/graph/api/devicelocalcredentialinfo-get?view=graph-rest-beta&preserve-view=true) to recover local administrative password. If you use the Microsoft Graph API, the password returned is in Base64 encoded value that you need to decode before using it.
 
 ## List all Windows LAPS enable devices
 
@@ -137,7 +137,7 @@ To view audit events, you can browse to **Entra ID** &gt; **Devices** &gt; **Ove
 
 ## Conditional Access policies for local administrator password recovery
 
-Conditional Access policies can be scoped to the built-in roles to protect access to recover local administrator passwords. You can find an example of a policy that requires multifactor authentication in the article, [Common Conditional Access policy: Require MFA for administrators](../conditional-access/policy-old-require-mfa-admin).
+Conditional Access policies can be scoped to the built-in roles to protect access to recover local administrator passwords. You can find an example of a policy that requires multifactor authentication in the article, [Common Conditional Access policy: Require MFA for administrators](../conditional-access/policy-old-require-mfa-admin.md).
 
 Note
 
@@ -147,11 +147,11 @@ Other role types including administrative unit-scoped roles and custom roles are
 
 ### Is Windows LAPS with Microsoft Entra management configuration supported using Group Policy Objects (GPOs)?
 
-Yes, for [Microsoft Entra hybrid joined](concept-hybrid-join) devices only. See see [Windows LAPS Group Policy](/en-us/windows-server/identity/laps/laps-management-policy-settings#windows-laps-group-policy).
+Yes, for [Microsoft Entra hybrid joined](concept-hybrid-join.md) devices only. See see [Windows LAPS Group Policy](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings#windows-laps-group-policy).
 
 ### Is Windows LAPS with Microsoft Entra management configuration supported using MDM?
 
-Yes, for [Microsoft Entra join](concept-directory-join)/[Microsoft Entra hybrid join](concept-hybrid-join) ([co-managed](/en-us/mem/configmgr/comanage/overview)) devices. Customers can use [Microsoft Intune](/en-us/mem/intune/protect/windows-laps-overview) or any other third-party mobile device management (MDM) of their choice.
+Yes, for [Microsoft Entra join](concept-directory-join.md)/[Microsoft Entra hybrid join](concept-hybrid-join.md) ([co-managed](https://learn.microsoft.com/en-us/mem/configmgr/comanage/overview)) devices. Customers can use [Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/protect/windows-laps-overview) or any other third-party mobile device management (MDM) of their choice.
 
 ### What happens when a device is deleted in Microsoft Entra ID?
 

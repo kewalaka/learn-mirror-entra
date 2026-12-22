@@ -88,7 +88,7 @@ Account recovery operates through a structured identity verification and trust r
 ### Core components
 
 - **Identity verification providers (IDV)** — Trusted third-party services that validate user identity using government-issued documents, biometric verification, and other high-assurance methods. These providers issue verifiable credentials that attest to the user's verified identity. Providers are available through the [Microsoft Security Store](https://securitystore.microsoft.com/).
-- **Microsoft Entra Verified ID** — The decentralized identity service that enables users to present cryptographically secure identity credentials during recovery. These credentials provide tamper-evident proof of identity verification without exposing sensitive personal information. For more information, see [Introduction to Microsoft Entra Verified ID](/en-us/entra/verified-id/decentralized-identifier-overview).
+- **Microsoft Entra Verified ID** — The decentralized identity service that enables users to present cryptographically secure identity credentials during recovery. These credentials provide tamper-evident proof of identity verification without exposing sensitive personal information. For more information, see [Introduction to Microsoft Entra Verified ID](../../verified-id/decentralized-identifier-overview.md).
 - **Identity verification profiles** — Configuration objects in the Microsoft Entra admin center that define how account recovery works for a specific group of users. Each profile specifies the recovery mode, target user groups, identity verification provider, and account validation rules. Organizations can create multiple profiles to support different user populations with different requirements.
 - **Custom authentication extensions** — Optional Azure Function, Logic App, or REST API endpoints that add organization-specific account validation logic during recovery. Verified claims from the identity verification provider are passed to the extension, which validates them against organizational data such as a human resources information system (HRIS) or an employee directory. Extensions should use managed identities or other secretless authentication for service-to-service communication. All data processed by the extension stays within the organization's trust boundary — no organizational data is shared with Microsoft.
 
@@ -169,13 +169,13 @@ Recovery requires identity verification. Configure the tenant's Account recovery
 
 In the new Account recovery policy experience, the policy is disabled by default for both new and existing tenants. Enable the policy before users can recover their accounts. Tenants that used an earlier preview also need to enable the new policy to continue using recovery; existing profiles alone aren't sufficient.
 
-Tenant-level enablement is separate from TAP issuance and stale-credential cleanup. See [Enable the Account recovery policy](how-to-account-recovery-enable#enable-the-account-recovery-policy).
+Tenant-level enablement is separate from TAP issuance and stale-credential cleanup. See [Enable the Account recovery policy](how-to-account-recovery-enable.md#enable-the-account-recovery-policy).
 
 ### Shared profiles and recovery settings
 
 Manage shared profiles in **Verified ID** &gt; **ID verification profiles** &gt; **Profiles**. Tenant-level recovery enablement and actions after recovery are configured in the Account recovery settings blade.
 
-Use [Create an ID verification profile](../../verified-id/how-to-create-id-verification-profile) for shared profile setup and [Configure recovery settings](how-to-account-recovery-enable#configure-recovery-settings) to choose a registration path.
+Use [Create an ID verification profile](../../verified-id/how-to-create-id-verification-profile.md) for shared profile setup and [Configure recovery settings](how-to-account-recovery-enable.md#configure-recovery-settings) to choose a registration path.
 
 ### Registration with or without a TAP (preview)
 
@@ -194,13 +194,13 @@ When passkey attestation is required, turning off TAP issuance is supported only
 
 ### Conditional Access and verification evidence
 
-You can also apply Conditional Access to onboarding and recovery, adding an extra layer of security to the recovery flow. See [Protect onboarding and recovery with Conditional Access](../conditional-access/policy-require-identity-verification#configure-an-onboarding-and-recovery-policy) for configuration guidance.
+You can also apply Conditional Access to onboarding and recovery, adding an extra layer of security to the recovery flow. See [Protect onboarding and recovery with Conditional Access](../conditional-access/policy-require-identity-verification.md#configure-an-onboarding-and-recovery-policy) for configuration guidance.
 
 Note
 
-**Terms of use**, **Require authentication strength**, and most other Microsoft Entra-specific controls aren't supported for the onboarding and recovery user action. Review the [control limitations](../conditional-access/policy-require-identity-verification#review-control-limitations) and test policy enforcement before rollout.
+**Terms of use**, **Require authentication strength**, and most other Microsoft Entra-specific controls aren't supported for the onboarding and recovery user action. Review the [control limitations](../conditional-access/policy-require-identity-verification.md#review-control-limitations) and test policy enforcement before rollout.
 
-Identity verification status shows the user's current verification state, and verification history records the user's verification events. Successful recovery writes verification history to the user's account. When the user registers a passkey during recovery, credential provenance is recorded on that passkey to describe how it was established. For more information, see [User verification status and history](concept-authentication-methods-manage#identity-verification-status-and-history) and [Passkey credential provenance](concept-authentication-passkeys-fido2#credential-provenance).
+Identity verification status shows the user's current verification state, and verification history records the user's verification events. Successful recovery writes verification history to the user's account. When the user registers a passkey during recovery, credential provenance is recorded on that passkey to describe how it was established. For more information, see [User verification status and history](concept-authentication-methods-manage.md#identity-verification-status-and-history) and [Passkey credential provenance](concept-authentication-passkeys-fido2.md#credential-provenance).
 
 Note
 

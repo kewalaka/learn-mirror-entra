@@ -46,14 +46,14 @@ To complete this tutorial, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, the first tutorial [creates and configures a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
+    - If needed, the first tutorial [creates and configures a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
 - A user account that's a part of the *AAD DC Administrators* group.
 
 ## Azure Resource Manager template overview
 
-Resource Manager templates let you define Azure infrastructure in code. The required resources, network connections, or configuration of VMs can all be defined in a template. These templates create consistent, reproducible deployments each time, and can be versioned as you make changes. For more information, see [Azure Resource Manager templates overview](/en-us/azure/azure-resource-manager/templates/overview).
+Resource Manager templates let you define Azure infrastructure in code. The required resources, network connections, or configuration of VMs can all be defined in a template. These templates create consistent, reproducible deployments each time, and can be versioned as you make changes. For more information, see [Azure Resource Manager templates overview](https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/overview).
 
 Each resource is defined in a template using JavaScript Object Notation (JSON). The following JSON example uses the *Microsoft.Compute/virtualMachines/extensions* resource type to install the Active Directory domain join extension. Parameters are used that you specify at deployment time. When the extension is deployed, the VM is joined to the specified managed domain.
 

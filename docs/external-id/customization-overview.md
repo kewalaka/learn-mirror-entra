@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra External ID Customization - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](tenant-configurations.md))
 
 Every sign-in shapes how your users experience your brand. Make that interaction distinctly yours, with recognizable design, clear guidance, and support where your users need it. Microsoft Entra External ID is introducing a new, modern authentication experience and expanded customization capabilities to help you deliver that experience without building and maintaining authentication controls yourself.
 
@@ -53,10 +53,10 @@ All options build on the familiar branding themes platform, so each application 
 
 | Customization option | What you can deliver |
 | --- | --- |
-| [Modern authentication experience (Fluent)](modern-authentication-experience) | Your brand identity layered onto a polished, modern foundation with built-in branding and content properties, clear guidance, and familiar controls. |
-| [Basic styling](styling#configure-basic-styling) | Your brand color carried across supported UI elements in light and dark modes, configurable in minutes. |
-| [Advanced styling](styling#configure-advanced-styling) | Your design system reflected in supported typography, spacing, and UI details, with precise styling control. |
-| [Custom HTML and JavaScript](custom-html-javascript) | Your own page layout and content, shaped with HTML and brought to life with JavaScript for step-aware guidance, while the familiar Microsoft authentication experience remains underneath. |
+| [Modern authentication experience (Fluent)](modern-authentication-experience.md) | Your brand identity layered onto a polished, modern foundation with built-in branding and content properties, clear guidance, and familiar controls. |
+| [Basic styling](styling.md#configure-basic-styling) | Your brand color carried across supported UI elements in light and dark modes, configurable in minutes. |
+| [Advanced styling](styling.md#configure-advanced-styling) | Your design system reflected in supported typography, spacing, and UI details, with precise styling control. |
+| [Custom HTML and JavaScript](custom-html-javascript.md) | Your own page layout and content, shaped with HTML and brought to life with JavaScript for step-aware guidance, while the familiar Microsoft authentication experience remains underneath. |
 
 ## Modern authentication experience (Fluent)
 
@@ -64,19 +64,19 @@ The modern authentication experience is more than a visual refresh. Using Micros
 
 Essential customization is built into this foundation. Add supported logos, backgrounds, text, and links through the same familiar branding themes experience, without writing code. New properties for dark mode assets keep your brand recognizable across themes, while new content properties let you add custom guidance where your users need it.
 
-[![Screenshot of the Contoso sign-in experience in light mode with a branded background, logo, and guidance.](customers/media/modern-ux-customization/overview-modern-light.png)](customers/media/modern-ux-customization/overview-modern-light.png#lightbox)
+[![Screenshot of the Contoso sign-in experience in light mode with a branded background, logo, and guidance.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/overview-modern-light.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/overview-modern-light.png#lightbox)
 
-[![Screenshot of the Contoso sign-in experience in dark mode with a dark background and sign-in box.](customers/media/modern-ux-customization/overview-modern-dark.png)](customers/media/modern-ux-customization/overview-modern-dark.png#lightbox)
+[![Screenshot of the Contoso sign-in experience in dark mode with a dark background and sign-in box.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/overview-modern-dark.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/overview-modern-dark.png#lightbox)
 
-Learn how to enable and personalize the experience in [Modern authentication experience](modern-authentication-experience).
+Learn how to enable and personalize the experience in [Modern authentication experience](modern-authentication-experience.md).
 
 ## Basic styling
 
 Your brand color sets the tone for a cohesive authentication experience. Start by entering your brand color to generate coordinated light and dark palettes. Basic styling then carries that color automatically across supported buttons, links, and other UI elements, giving you a branded experience in minutes without styling each element individually.
 
-[![Screenshot of the light-theme and dark-theme brand-color ramps in the admin center, each with 16 stops numbered 10 through 160.](customers/media/modern-ux-customization/brand-color-ramp.png)](customers/media/modern-ux-customization/brand-color-ramp.png#lightbox)
+[![Screenshot of the light-theme and dark-theme brand-color ramps in the admin center, each with 16 stops numbered 10 through 160.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/brand-color-ramp.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/brand-color-ramp.png#lightbox)
 
-Learn how to [apply your brand color with basic styling](styling#configure-basic-styling).
+Learn how to [apply your brand color with basic styling](styling.md#configure-basic-styling).
 
 ## Advanced styling
 
@@ -84,9 +84,9 @@ When color alone isn't enough, bring the finer details of your design system int
 
 Build on your basic styling palette with targeted changes to the visual details that matter to your application, or define your styling from the ground up using supported tokens. Separate light and dark configurations let you adapt colors, contrast, and visual details to suit each mode.
 
-[![Screenshot of a Contoso Airways sign-in page with customized purple colors, typography, and rounded controls.](customers/media/modern-ux-customization/overview-advanced-styling.png)](customers/media/modern-ux-customization/overview-advanced-styling.png#lightbox)
+[![Screenshot of a Contoso Airways sign-in page with customized purple colors, typography, and rounded controls.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/overview-advanced-styling.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/overview-advanced-styling.png#lightbox)
 
-Learn how to [customize your authentication experience with advanced styling](styling#configure-advanced-styling).
+Learn how to [customize your authentication experience with advanced styling](styling.md#configure-advanced-styling).
 
 ## Custom HTML and JavaScript
 
@@ -96,9 +96,9 @@ Pair custom HTML with advanced styling to carry your page's design into the sign
 
 Custom JavaScript enables dynamic content that adapts to your users' current step, from relevant instructions during verification to progress indication throughout the flow, using documented events for screen changes and action processing. The page doesn't just look branded. It helps your users move forward.
 
-[![Screenshot of a Contoso Journeys custom HTML page with branded navigation, contextual guidance, and a progress indicator around the sign-in box.](customers/media/modern-ux-customization/overview-custom-html.png)](customers/media/modern-ux-customization/overview-custom-html.png#lightbox)
+[![Screenshot of a Contoso Journeys custom HTML page with branded navigation, contextual guidance, and a progress indicator around the sign-in box.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/overview-custom-html.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/overview-custom-html.png#lightbox)
 
-Learn how to [build branded, interactive authentication pages with custom HTML and JavaScript](custom-html-javascript).
+Learn how to [build branded, interactive authentication pages with custom HTML and JavaScript](custom-html-javascript.md).
 
 ## Availability and scope
 
@@ -125,7 +125,7 @@ Features in preview might change or not work as expected. Some edge-case screens
 - Branding theme language settings in the Microsoft Entra admin center don't support the new properties. You can still configure these properties per locale through the API.
 - New properties aren't available through tenant-wide company branding and don't apply to custom interfaces built with native authentication.
 
-For theme creation and assignment, see [Customize branding themes](../fundamentals/how-to-customize-branding-themes-apps).
+For theme creation and assignment, see [Customize branding themes](../fundamentals/how-to-customize-branding-themes-apps.md).
 
 The preview also introduces a redesigned branding themes experience in the Microsoft Entra admin center, with a new, modern layout for configuring your customizations.
 
@@ -134,11 +134,11 @@ The preview also introduces a redesigned branding themes experience in the Micro
 After enabling the preview, start with a test application and choose the customization options that fit your brand and your users' needs. Combine built-in branding, styling, and custom HTML and JavaScript as needed.
 
 1. Identify the branding, guidance, and languages your application's audience needs.
-2. [Create or select a branding theme and assign it to your test application](../fundamentals/how-to-customize-branding-themes-apps).
-3. Configure the [modern authentication experience](modern-authentication-experience) with your text, assets, and theme mode.
-4. Add [Basic or Advanced styling](styling) to customize supported visual properties. Use [custom HTML and JavaScript](custom-html-javascript#set-up-a-custom-page) to create your own page layout and add content that adapts to each step of your users' journey.
+2. [Create or select a branding theme and assign it to your test application](../fundamentals/how-to-customize-branding-themes-apps.md).
+3. Configure the [modern authentication experience](modern-authentication-experience.md) with your text, assets, and theme mode.
+4. Add [Basic or Advanced styling](styling.md) to customize supported visual properties. Use [custom HTML and JavaScript](custom-html-javascript.md#set-up-a-custom-page) to create your own page layout and add content that adapts to each step of your users' journey.
 5. Test the complete supported journey across languages, light and dark modes, and mobile layouts, including error and recovery paths. If you use externally hosted resources, confirm that your users can still complete authentication when those resources are unavailable.
 
 ## Programmatic customization
 
-Microsoft Graph provides the [branding theme](/en-us/graph/api/resources/organizationalbrandingtheme?view=graph-rest-beta&amp;preserve-view=true) and [theme localization](/en-us/graph/api/resources/organizationalbrandingthemelocalization?view=graph-rest-beta&amp;preserve-view=true) references for automated or programmatic configuration.
+Microsoft Graph provides the [branding theme](https://learn.microsoft.com/en-us/graph/api/resources/organizationalbrandingtheme?view=graph-rest-beta&preserve-view=true) and [theme localization](https://learn.microsoft.com/en-us/graph/api/resources/organizationalbrandingthemelocalization?view=graph-rest-beta&preserve-view=true) references for automated or programmatic configuration.

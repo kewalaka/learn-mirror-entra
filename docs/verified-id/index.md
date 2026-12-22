@@ -36,35 +36,35 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Explore guidance for IT admins, developers, partners, and end users who set up, build with, integrate, or use Microsoft Entra Verified ID. 
 
-![](/en-us/media/hubs/shared/icon-overview.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-overview.svg?branch=main)
 
 Overview
-[Introduction to Microsoft Entra Verified ID](decentralized-identifier-overview)
+[Introduction to Microsoft Entra Verified ID](decentralized-identifier-overview.md)
 
-![](/en-us/media/hubs/shared/icon-tutorial.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-tutorial.svg?branch=main)
 
 Tutorial
-[Issue a credential for directory-based claims](how-to-use-quickstart-verifiedemployee)
+[Issue a credential for directory-based claims](how-to-use-quickstart-verifiedemployee.md)
 
-![](/en-us/media/hubs/shared/icon-architecture.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-architecture.svg?branch=main)
 
 Architecture
-[Microsoft Entra Verified ID architecture](introduction-to-verifiable-credentials-architecture)
+[Microsoft Entra Verified ID architecture](introduction-to-verifiable-credentials-architecture.md)
 
-![](/en-us/media/hubs/shared/icon-overview.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-overview.svg?branch=main)
 
 Overview
 [Microsoft Entra Verified ID pricing](https://azure.microsoft.com/en-us/pricing/details/microsoft-entra-verified-id/?msockid=3c2f5dfa1b84682d126a4af31ae069c2)
 
-![](/en-us/media/hubs/shared/icon-tutorial.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-tutorial.svg?branch=main)
 
 Tutorial
-[Use Face Check](using-facecheck)
+[Use Face Check](using-facecheck.md)
 
-![](/en-us/media/hubs/shared/icon-whats-new.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-whats-new.svg?branch=main)
 
 What's new
-[What's new](whats-new)
+[What's new](whats-new.md)
 
 ## Configure and build
 
@@ -72,18 +72,18 @@ Find setup and development guidance that matches what you want to do.
 
 ### IT admin
 
-- [Set up Microsoft Entra Verified ID](verifiable-credentials-configure-tenant-quick)
-- [Configure advanced setup](verifiable-credentials-configure-tenant)
-- [Register your decentralized ID](how-to-register-didwebsite)
-- [Verify domain ownership](how-to-dnsbind)
-- [Rotate signing keys](how-to-rotate-keys)
+- [Set up Microsoft Entra Verified ID](verifiable-credentials-configure-tenant-quick.md)
+- [Configure advanced setup](verifiable-credentials-configure-tenant.md)
+- [Register your decentralized ID](how-to-register-didwebsite.md)
+- [Verify domain ownership](how-to-dnsbind.md)
+- [Rotate signing keys](how-to-rotate-keys.md)
 
 ### Developer
 
-- [Get started with the Request API](get-started-request-api)
-- [Issue credentials from an application](verifiable-credentials-configure-issuer)
-- [Verify credentials from an application](verifiable-credentials-configure-verifier)
-- [Get started with the Admin API](admin-api)
+- [Get started with the Request API](get-started-request-api.md)
+- [Issue credentials from an application](verifiable-credentials-configure-issuer.md)
+- [Verify credentials from an application](verifiable-credentials-configure-verifier.md)
+- [Get started with the Admin API](admin-api.md)
 
 ## Integrate and use
 
@@ -91,45 +91,45 @@ Find partner integration and credential usage guidance.
 
 ### Partner
 
-- [Use the Verified ID Network API](vc-network-api)
-- [Explore identity verification partners](idv-partners)
-- [Explore services partners](services-partners)
-- [Use the Verified ID Network](how-use-vcnetwork)
+- [Use the Verified ID Network API](vc-network-api.md)
+- [Explore identity verification partners](idv-partners.md)
+- [Explore services partners](services-partners.md)
+- [Use the Verified ID Network](how-use-vcnetwork.md)
 
 ### End user
 
-- [Use Verified ID with Microsoft Authenticator](using-authenticator)
-- [Review frequently asked questions](verifiable-credentials-faq)
+- [Use Verified ID with Microsoft Authenticator](using-authenticator.md)
+- [Review frequently asked questions](verifiable-credentials-faq.md)
 
 ## Browse scenario categories
 
 Explore common scenarios for employee lifecycles, external identities, application development, security, and partner integrations.
 
-[Employee lifecycle](remote-onboarding-new-employees-id-verification)
+[Employee lifecycle](remote-onboarding-new-employees-id-verification.md)
 Use Verified ID for remote onboarding and identity verification for employee support and account recovery.
 
-[Consumer and external user](../id-governance/entitlement-management-verified-id-settings)
+[Consumer and external user](../id-governance/entitlement-management-verified-id-settings.md)
 Secure onboarding, identity verification, and account recovery for consumers and external users.
 
-[Developer platform](issuer-openid)
+[Developer platform](issuer-openid.md)
 Understand communication between an identity provider and an issuer service.
 
-[Security and compliance](signing-key-upgrade)
+[Security and compliance](signing-key-upgrade.md)
 Upgrade signing keys to support FIPS-compliant signing.
 
-[Partner ecosystem](integration-guidance)
+[Partner ecosystem](integration-guidance.md)
 Integrate Verified APIs into your applications and services.
 
 ## Plan and manage your solution
 
-[Plan credential issuance](plan-issuance-solution)
+[Plan credential issuance](plan-issuance-solution.md)
 Design an issuance solution for the credentials your organization provides.
 
-[Review supported standards](verifiable-credentials-standards)
+[Review supported standards](verifiable-credentials-standards.md)
 Learn about the standards that Microsoft Entra Verified ID supports.
 
-[Customize credentials](credential-design)
+[Customize credentials](credential-design.md)
 Define the claims and visual presentation of a Verified ID credential.
 
-[Review API reference](issuance-request-api)
+[Review API reference](issuance-request-api.md)
 Find specifications for issuance, presentation, administration, and the Verified ID Network.

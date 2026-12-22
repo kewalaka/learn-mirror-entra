@@ -47,11 +47,11 @@ This article discusses how to improve the security of user sign-in by adding the
 
 When a user receives a passwordless phone sign-in or multifactor authentication (MFA) push notification in Authenticator, they see the name of the application that requests the approval and the location based on the IP address from where the sign-in originated.
 
-![Screenshot that shows additional context in the MFA push notification.](media/howto-authentication-passwordless-phone/location.png)
+![Screenshot that shows additional context in the MFA push notification.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-authentication-passwordless-phone/location.png)
 
-Admins can combine additional context with [number matching](how-to-mfa-number-match) to further improve sign-in security.
+Admins can combine additional context with [number matching](how-to-mfa-number-match.md) to further improve sign-in security.
 
-![Screenshot that shows additional context with number matching in the MFA push notification.](media/howto-authentication-passwordless-phone/location-with-number-match.png)
+![Screenshot that shows additional context with number matching in the MFA push notification.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-authentication-passwordless-phone/location-with-number-match.png)
 
 ### Policy schema changes
 
@@ -70,7 +70,7 @@ Identify your single target group for each of the features. Then use the followi
 GET https://graph.microsoft.com/v1.0/authenticationMethodsPolicy/authenticationMethodConfigurations/MicrosoftAuthenticator
 ```
 
-For more information, see [microsoftAuthenticatorAuthenticationMethodConfiguration resource type](/en-us/graph/api/resources/microsoftAuthenticatorAuthenticationMethodConfiguration).
+For more information, see [microsoftAuthenticatorAuthenticationMethodConfiguration resource type](https://learn.microsoft.com/en-us/graph/api/resources/microsoftAuthenticatorAuthenticationMethodConfiguration).
 
 #### Example of how to enable additional context for all users
 
@@ -373,24 +373,24 @@ To turn off additional context, you need to `PATCH``displayAppInformationRequire
 
 To enable the application name or geographic location in the Microsoft Entra admin center, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt; **Microsoft Authenticator**.
 3. On the **Basics** tab, select **Yes** and **All users** to enable the policy for everyone. Change **Authentication mode** to **Any**.
 
     Only users who are enabled for Authenticator here are included in the policy to show the application name or geographic location of the sign-in, or excluded from it. Users who aren't enabled for Authenticator can't see the application name or geographic location.
 
-    ![Screenshot that shows how to enable Authenticator settings for Any authentication mode.](media/how-to-mfa-additional-context/enable-settings-additional-context.png)
+    ![Screenshot that shows how to enable Authenticator settings for Any authentication mode.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-additional-context/enable-settings-additional-context.png)
 4. On the **Configure** tab, for **Show application name in push and passwordless notifications**, change **Status** to **Enabled**. Choose who to include or exclude from the policy, and then select **Save**.
 
-    ![Screenshot that shows how to enable the application name.](media/how-to-mfa-additional-context/enable-app-name.png)
+    ![Screenshot that shows how to enable the application name.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-additional-context/enable-app-name.png)
 
     Then do the same for **Show geographic location in push and passwordless notifications**.
 
-    ![Screenshot that shows how to enable the geographic location.](media/how-to-mfa-additional-context/enable-geolocation.png)
+    ![Screenshot that shows how to enable the geographic location.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-additional-context/enable-geolocation.png)
 
     You can configure the application name and geographic location separately. For example, the following policy enables the application name and geographic location for all users but excludes the Operations group from seeing the geographic location.
 
-    ![Screenshot that shows how to enable the application name and geographic location separately.](media/how-to-mfa-additional-context/exclude.png)
+    ![Screenshot that shows how to enable the application name and geographic location separately.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-additional-context/exclude.png)
 
 ## Known issues
 
@@ -402,4 +402,4 @@ To enable the application name or geographic location in the Microsoft Entra adm
     - Authenticator version 6.2309.6329 or earlier on Android
     - Authenticator version 6.7.16 or earlier on iOS
 
-    To find which users run older versions of Authenticator, use [Microsoft Graph APIs](/en-us/graph/api/resources/microsoftauthenticatorauthenticationmethod#properties).
+    To find which users run older versions of Authenticator, use [Microsoft Graph APIs](https://learn.microsoft.com/en-us/graph/api/resources/microsoftauthenticatorauthenticationmethod#properties).

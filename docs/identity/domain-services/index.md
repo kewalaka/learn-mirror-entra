@@ -41,66 +41,66 @@ Learn how to use Microsoft Entra Domain Services to provide Kerberos or NTLM aut
 
 ### Overview
 
-- [What is Microsoft Entra Domain Services?](overview)
-- [Compare identity solutions](compare-identity-solutions)
+- [What is Microsoft Entra Domain Services?](overview.md)
+- [Compare identity solutions](compare-identity-solutions.md)
 
 ### Concept
 
-- [How does synchronization work?](synchronization)
-- [FAQs](faqs)
+- [How does synchronization work?](synchronization.md)
+- [FAQs](faqs.md)
 
 ## Get started
 
 ### Deploy
 
-- [Create a managed domain](tutorial-create-instance)
+- [Create a managed domain](tutorial-create-instance.md)
 
 ### Tutorial
 
-- [Domain-join a Windows Server VM](join-windows-vm)
-- [Install management tools](tutorial-create-management-vm)
+- [Domain-join a Windows Server VM](join-windows-vm.md)
+- [Install management tools](tutorial-create-management-vm.md)
 
 ## Configure
 
 ### Tutorial
 
-- [Configure secure LDAP](tutorial-configure-ldaps)
+- [Configure secure LDAP](tutorial-configure-ldaps.md)
 
 ### How-To Guide
 
-- [Enable password hash synchronization](tutorial-configure-password-hash-sync)
-- [Create an organizational unit (OU)](create-ou)
-- [Configure Kerberos Constrained Delegation](deploy-kcd)
-- [Secure managed domain](secure-your-domain)
+- [Enable password hash synchronization](tutorial-configure-password-hash-sync.md)
+- [Create an organizational unit (OU)](create-ou.md)
+- [Configure Kerberos Constrained Delegation](deploy-kcd.md)
+- [Secure managed domain](secure-your-domain.md)
 
 ## Manage
 
 ### How-To Guide
 
-- [Administer group policy](manage-group-policy)
-- [Manage DNS](manage-dns)
-- [Check health status](check-health)
-- [Configure email notifications](notifications)
-- [Enable security audits](security-audit-events)
-- [Restore group policy from backup](group-policy)
+- [Administer group policy](manage-group-policy.md)
+- [Manage DNS](manage-dns.md)
+- [Check health status](check-health.md)
+- [Configure email notifications](notifications.md)
+- [Enable security audits](security-audit-events.md)
+- [Restore group policy from backup](group-policy.md)
 
 ## Domain-join VMs
 
 ### Tutorial
 
-- [Windows Server](join-windows-vm)
+- [Windows Server](join-windows-vm.md)
 
 ### How-To Guide
 
-- [Ubuntu Server](join-ubuntu-linux-vm)
-- [Red Hat Enterprise Linux](join-rhel-linux-vm)
-- [SUSE Linux Enterprise](join-suse-linux-vm)
+- [Ubuntu Server](join-ubuntu-linux-vm.md)
+- [Red Hat Enterprise Linux](join-rhel-linux-vm.md)
+- [SUSE Linux Enterprise](join-suse-linux-vm.md)
 
 ## Troubleshoot
 
 ### How-To Guide
 
-- [Common issues](troubleshoot)
-- [Common alert messages](troubleshoot-alerts)
-- [Network security group issues](alert-nsg)
-- [Secure LDAP issues](alert-ldaps)
+- [Common issues](troubleshoot.md)
+- [Common alert messages](troubleshoot-alerts.md)
+- [Network security group issues](alert-nsg.md)
+- [Secure LDAP issues](alert-ldaps.md)

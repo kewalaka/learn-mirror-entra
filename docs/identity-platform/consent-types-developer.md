@@ -38,7 +38,7 @@ In this article, you learn about the different types of consent and how to reque
 
 Note
 
-For applications in external tenants customers can't consent to permissions themselves. An administrator will need to grant consent for the application to access resources on their behalf. For more information, see [Grant admin consent](quickstart-register-app#grant-admin-consent-external-tenants-only).
+For applications in external tenants customers can't consent to permissions themselves. An administrator will need to grant consent for the application to access resources on their behalf. For more information, see [Grant admin consent](quickstart-register-app.md#grant-admin-consent-external-tenants-only).
 
 ## Static user consent
 
@@ -64,7 +64,7 @@ This enables tenant admins to consent on behalf of all their users in the portal
 
 ## Requesting individual user consent
 
-In an [OpenID Connect or OAuth 2.0](v2-protocols) authorization request, an application can request the permissions it needs by using the `scope` query parameter. For example, when a user signs in to an app, the application sends a request like the following example. (Line breaks are added for legibility).
+In an [OpenID Connect or OAuth 2.0](v2-protocols.md) authorization request, an application can request the permissions it needs by using the `scope` query parameter. For example, when a user signs in to an app, the application sends a request like the following example. (Line breaks are added for legibility).
 
 ```HTTP
 GET https://login.microsoftonline.com/common/oauth2/v2.0/authorize?
@@ -86,7 +86,7 @@ In the following example, the `offline_access` ("Maintain access to data you gra
 
 The `offline_access` permission gives the application access to refresh tokens that are critical for native apps and web apps. The `User.Read` permission gives access to the `sub` claim. It allows the client or application to correctly identify the user over time and access rudimentary user information.
 
-[![Example screenshot that shows work account consent.](media/consent-types-developer/request-permissions-through-consent.png)](media/consent-framework/grant-consent.png#lightbox)
+[![Example screenshot that shows work account consent.](https://learn.microsoft.com/en-us/entra/identity-platform/media/consent-types-developer/request-permissions-through-consent.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/consent-framework/grant-consent.png#lightbox)
 
 When the user approves the permission request, consent is recorded. The user doesn't have to consent again when they later sign in to the application.
 
@@ -96,9 +96,9 @@ Requesting consent for an entire tenant requires admin consent. Admin consent do
 
 ### Admin Consent for Delegated Permissions
 
-When your app requests [delegated permissions that require admin consent](scopes-oidc#admin-restricted-permissions), users see an "unauthorized to consent" error and need to ask an administrator for access. Once an admin grants consent for the entire tenant, users aren't prompted again unless consent is revoked or new permissions are added.
+When your app requests [delegated permissions that require admin consent](scopes-oidc.md#admin-restricted-permissions), users see an "unauthorized to consent" error and need to ask an administrator for access. Once an admin grants consent for the entire tenant, users aren't prompted again unless consent is revoked or new permissions are added.
 
-Administrators using the same application see the admin consent prompt. The admin consent prompt provides a checkbox that allows them to grant the application access to the requested data on behalf of the users for the entire tenant. For more information on the user and admin consent experience, see [Application consent experience](application-consent-experience).
+Administrators using the same application see the admin consent prompt. The admin consent prompt provides a checkbox that allows them to grant the application access to the requested data on behalf of the users for the entire tenant. For more information on the user and admin consent experience, see [Application consent experience](application-consent-experience.md).
 
 Examples of delegated permissions for Microsoft Graph that require admin consent are:
 
@@ -106,11 +106,11 @@ Examples of delegated permissions for Microsoft Graph that require admin consent
 - Write data to an organization's directory by using Directory.ReadWrite.All
 - Read all groups in an organization's directory by using Groups.Read.All
 
-To view the full list of Microsoft Graph permissions, see [Microsoft Graph permissions reference](/en-us/graph/permissions-reference).
+To view the full list of Microsoft Graph permissions, see [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference).
 
-You can also configure permissions on your own resources to require admin consent. For more information on how to add scopes that require admin consent, see [Add a scope that requires admin consent](quickstart-configure-app-expose-web-apis#add-a-scope-requiring-admin-consent).
+You can also configure permissions on your own resources to require admin consent. For more information on how to add scopes that require admin consent, see [Add a scope that requires admin consent](quickstart-configure-app-expose-web-apis.md#add-a-scope-requiring-admin-consent).
 
-Some organizations might change the default user consent policy for the tenant. When your application requests access to permissions they're evaluated against these policies. The user might need to request admin consent even when not required by default. To learn how administrators manage consent policies for applications, see [Manage app consent policies](../identity/enterprise-apps/manage-app-consent-policies).
+Some organizations might change the default user consent policy for the tenant. When your application requests access to permissions they're evaluated against these policies. The user might need to request admin consent even when not required by default. To learn how administrators manage consent policies for applications, see [Manage app consent policies](../identity/enterprise-apps/manage-app-consent-policies.md).
 
 Note
 
@@ -118,11 +118,11 @@ In Microsoft identity platform authorization, token, or consent requests, omitti
 
 ### Admin Consent for Application permissions
 
-Application permissions always require admin consent. Application permissions don't have a user context and the consent grant isn't done on behalf of any specific user. Instead, the client application is granted permissions directly. These types of permissions are used only by daemon services and other non-interactive applications that run in the background. Administrators need to configure the permissions upfront and [grant admin consent](../identity/enterprise-apps/grant-admin-consent) through the Microsoft Entra admin center.
+Application permissions always require admin consent. Application permissions don't have a user context and the consent grant isn't done on behalf of any specific user. Instead, the client application is granted permissions directly. These types of permissions are used only by daemon services and other non-interactive applications that run in the background. Administrators need to configure the permissions upfront and [grant admin consent](../identity/enterprise-apps/grant-admin-consent.md) through the Microsoft Entra admin center.
 
 ### Admin consent for multitenant applications
 
-In case the application requesting the permission is a multitenant application, its application registration only exists in the tenant where it was created, therefore permissions can't be configured in the local tenant. If the application requests permissions that require admin consent, the administrator needs to consent on behalf of the users. To consent to these permissions, the administrators need to sign in to the application themselves, so the admin consent sign-in experience is triggered. To learn how to set up the admin consent experience for multitenant applications, see [Enable multitenant log-ins](howto-convert-app-to-be-multi-tenant#understand-user-and-admin-consent-and-make-appropriate-code-changes)
+In case the application requesting the permission is a multitenant application, its application registration only exists in the tenant where it was created, therefore permissions can't be configured in the local tenant. If the application requests permissions that require admin consent, the administrator needs to consent on behalf of the users. To consent to these permissions, the administrators need to sign in to the application themselves, so the admin consent sign-in experience is triggered. To learn how to set up the admin consent experience for multitenant applications, see [Enable multitenant log-ins](howto-convert-app-to-be-multi-tenant.md#understand-user-and-admin-consent-and-make-appropriate-code-changes)
 
 An administrator can grant consent for an application with the following options.
 
@@ -138,7 +138,7 @@ In many cases, it makes sense for the application to show the "connect" view onl
 
 When you sign the user into your app, you can identify the organization to which the admin belongs before you ask them to approve the necessary permissions. Although this step isn't strictly necessary, it can help you create a more intuitive experience for your organizational users.
 
-To sign the user in, follow the [Microsoft identity platform protocol tutorials](v2-protocols).
+To sign the user in, follow the [Microsoft identity platform protocol tutorials](v2-protocols.md).
 
 ### Request the permissions in the Microsoft Entra app registration portal
 
@@ -148,13 +148,13 @@ In general, the permissions should be statically defined for a given application
 
 Note
 
-Application permissions can be requested only by using [`.default`](scopes-oidc#the-default-scope). So if your application needs application permissions, make sure they're listed in the Microsoft Entra app registration portal.
+Application permissions can be requested only by using [`.default`](scopes-oidc.md#the-default-scope). So if your application needs application permissions, make sure they're listed in the Microsoft Entra app registration portal.
 
 To configure the list of statically requested permissions for an application:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations** &gt; **All applications**.
-3. Select an application, or [create an app](quickstart-register-app) if you haven't already.
+3. Select an application, or [create an app](quickstart-register-app.md) if you haven't already.
 4. On the application's **Overview** page, under **Manage**, select **API Permissions** &gt; **Add a permission**.
 5. Select **Microsoft Graph** from the list of available APIs. Then add the permissions that your application requires.
 6. Select **Add Permissions**.
@@ -209,4 +209,4 @@ Content-Type: application/json
 
 You can use the resulting access token in HTTP requests to the resource. It reliably indicates to the resource that your application has the proper permission to do a specific task.
 
-For more information about the OAuth 2.0 protocol and how to get access tokens, see the [Microsoft identity platform endpoint protocol reference](v2-protocols).
+For more information about the OAuth 2.0 protocol and how to get access tokens, see the [Microsoft identity platform endpoint protocol reference](v2-protocols.md).

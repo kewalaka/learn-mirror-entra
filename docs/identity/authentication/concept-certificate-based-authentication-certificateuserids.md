@@ -45,7 +45,7 @@ User objects in Microsoft Entra ID have an attribute named certificateUserIds.
 
 Note
 
-Although each value must be unique in Microsoft Entra ID, you can map a single certificate to multiple accounts by implementing multiple username bindings. For more information, see [Multiple username bindings](concept-certificate-based-authentication-technical-deep-dive#secure-microsoft-entra-configuration-by-using-multiple-username-bindings).
+Although each value must be unique in Microsoft Entra ID, you can map a single certificate to multiple accounts by implementing multiple username bindings. For more information, see [Multiple username bindings](concept-certificate-based-authentication-technical-deep-dive.md#secure-microsoft-entra-configuration-by-using-multiple-username-bindings).
 
 ## Supported patterns for certificate user IDs
 
@@ -76,7 +76,7 @@ Active Directory administrators can make changes that impact the certificateUser
 
 Certificate UserIds follow a certain pattern for its values as per the UserName binding configurations on the tenant. The following PowerShell command helps an admin to retrieve the exact values for Certificate UserIds attribute for a user from an end user certificate. Admin can also get the current values in Certificate UserIds attribute for a user for a given username binding and set the value of the Certificate UserIds attribute.
 
-More information at [Microsoft Entra PowerShell Installation](/en-us/powershell/entra-powershell/installation) and [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation).
+More information at [Microsoft Entra PowerShell Installation](https://learn.microsoft.com/en-us/powershell/entra-powershell/installation) and [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 
 1. Start PowerShell.
 2. Install and import the Microsoft Graph PowerShell SDK.
@@ -92,7 +92,7 @@ More information at [Microsoft Entra PowerShell Installation](/en-us/powershell/
         Install-Module -Name Microsoft.Entra
     ```
 
-More information on CertificateBasedAuthentication module [here](/en-us/powershell/module/microsoft.entra)
+More information on CertificateBasedAuthentication module [here](https://learn.microsoft.com/en-us/powershell/module/microsoft.entra)
 
 ### Get-EntraUserCBAAuthorizationInfo
 
@@ -240,23 +240,23 @@ This example sets the certificate user IDs for the specified user using a certif
 
 Use the following steps to update certificateUserIds for users:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Authentication Administrator](../role-based-access-control/permissions-reference#privileged-authentication-administrator) for cloud-only users or as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator) for synchronized users.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Authentication Administrator](../role-based-access-control/permissions-reference.md#privileged-authentication-administrator) for cloud-only users or as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) for synchronized users.
 2. Search for and select **All users**.
 
-    ![Screenshot of test user account.](media/concept-certificate-based-authentication-certificateuserids/user.png)
+    ![Screenshot of test user account.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificateuserids/user.png)
 3. Select a user, and select **Edit Properties**.
 4. Next to **Authorization info**, select **View**.
 
-    ![Screenshot of View authorization info.](media/concept-certificate-based-authentication-certificateuserids/view.png)
+    ![Screenshot of View authorization info.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificateuserids/view.png)
 5. Select **Edit certificate user IDs**.
 
-    ![Screenshot of Edit certificate user IDs.](media/concept-certificate-based-authentication-certificateuserids/edit-cert.png)
+    ![Screenshot of Edit certificate user IDs.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificateuserids/edit-cert.png)
 6. Select **Add**.
 
-    ![Screenshot of how to add a certificateUserIds.](media/concept-certificate-based-authentication-certificateuserids/add.png)
+    ![Screenshot of how to add a certificateUserIds.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificateuserids/add.png)
 7. Enter the value and select **Save**. You can add up to four values, each of 120 characters.
 
-    ![Screenshot of a value to enter for certificateUserIds.](media/concept-certificate-based-authentication-certificateuserids/save.png)
+    ![Screenshot of a value to enter for certificateUserIds.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificateuserids/save.png)
 
 ## Update certificateUserIds using Microsoft Graph queries
 
@@ -264,7 +264,7 @@ The following examples show how to use Microsoft Graph to look up certificateUse
 
 ### Look up certificateUserIds
 
-Authorized callers can run Microsoft Graph queries to find all the users with a given certificateUserId value. On the Microsoft Graph [user](/en-us/graph/api/resources/user) object, the collection of certificateUserIds is stored in the **authorizationInfo** property.
+Authorized callers can run Microsoft Graph queries to find all the users with a given certificateUserId value. On the Microsoft Graph [user](https://learn.microsoft.com/en-us/graph/api/resources/user) object, the collection of certificateUserIds is stored in the **authorizationInfo** property.
 
 To retrieve certificateUserIds of all user objects:
 
@@ -309,7 +309,7 @@ Content-Type: application/json
 
 ## Update certificateUserIds using Microsoft Graph PowerShell commands
 
-For this configuration, you can use [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation).
+For this configuration, you can use [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 
 1. Start PowerShell with administrator privileges.
 2. Install and import the Microsoft Graph PowerShell SDK.
@@ -379,7 +379,7 @@ Before you begin, make sure all user accounts that are synchronized from on-prem
 - No value with more than 1,024 characters
 - No duplicate values
 
-    Carefully consider if a duplicate value is meant to map a single certificate to multiple on-premises Active Directory accounts. For more information, see [Multiple username bindings](concept-certificate-based-authentication-technical-deep-dive#secure-microsoft-entra-configuration-by-using-multiple-username-bindings).
+    Carefully consider if a duplicate value is meant to map a single certificate to multiple on-premises Active Directory accounts. For more information, see [Multiple username bindings](concept-certificate-based-authentication-technical-deep-dive.md#secure-microsoft-entra-configuration-by-using-multiple-username-bindings).
 
     Note
 
@@ -398,13 +398,13 @@ Follow these steps to configure Microsoft Entra Connect to synchronize userPrinc
 1. On the Microsoft Entra Connect server, find and start the **Synchronization Rules Editor**.
 2. Select **Direction**, and select **Outbound**.
 
-    ![Screenshot of outbound synchronization rule.](media/concept-certificate-based-authentication-certificateuserids/outbound.png)
+    ![Screenshot of outbound synchronization rule.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificateuserids/outbound.png)
 3. Find the rule **Out to Microsoft Entra ID – User Identity**, select **Edit**, and select **Yes** to confirm.
 
-    ![Screenshot of user identity.](media/concept-certificate-based-authentication-certificateuserids/user-identity.png)
+    ![Screenshot of user identity.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificateuserids/user-identity.png)
 4. Enter a high number in the **Precedence** field, and then select **Next**.
 
-    ![Screenshot of a precedence value.](media/concept-certificate-based-authentication-certificateuserids/precedence.png)
+    ![Screenshot of a precedence value.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificateuserids/precedence.png)
 5. Select **Transformations** &gt; **Add transformation**. You may need to scroll down the list of transformations before you can create a new one.
 
 ### Synchronize X509:&lt;PN&gt;PrincipalNameValue
@@ -415,7 +415,7 @@ To synchronize X509:&lt;PN&gt;PrincipalNameValue, create an outbound synchroniza
 "X509:<PN>"&[userPrincipalName]
 ```
 
-![Screenshot of how to sync x509.](media/concept-certificate-based-authentication-certificateuserids/pnexpression.png)
+![Screenshot of how to sync x509.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificateuserids/pnexpression.png)
 
 ### Synchronize X509:&lt;RFC822&gt;RFC822Name
 
@@ -425,18 +425,18 @@ To synchronize X509:&lt;RFC822&gt;RFC822Name, create an outbound synchronization
 "X509:<RFC822>"&[userPrincipalName]
 ```
 
-![Screenshot of how to sync RFC822Name.](media/concept-certificate-based-authentication-certificateuserids/rfc822expression.png)
+![Screenshot of how to sync RFC822Name.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificateuserids/rfc822expression.png)
 
 1. Select **Target Attribute**, select **certificateUserIds**, select **Source**, select **userPrincipalName**, and then select **Save**.
 
-    ![Screenshot of how to save a rule.](media/concept-certificate-based-authentication-certificateuserids/edit-rule.png)
+    ![Screenshot of how to save a rule.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificateuserids/edit-rule.png)
 2. Select **OK** to confirm.
 
 Important
 
-The preceding examples use userPrincipalName attribute as a source attribute in the transform rule. You can use any available attribute with the appropriate value. For example, some organizations use the mail attribute. For more complex transform rules, see [Microsoft Entra Connect Sync: Understanding Declarative Provisioning Expressions](../hybrid/connect/concept-azure-ad-connect-sync-declarative-provisioning-expressions)
+The preceding examples use userPrincipalName attribute as a source attribute in the transform rule. You can use any available attribute with the appropriate value. For example, some organizations use the mail attribute. For more complex transform rules, see [Microsoft Entra Connect Sync: Understanding Declarative Provisioning Expressions](../hybrid/connect/concept-azure-ad-connect-sync-declarative-provisioning-expressions.md)
 
-For more information about declarative provisioning expressions, see [Microsoft Entra Connect: Declarative Provisioning Expressions](../hybrid/connect/concept-azure-ad-connect-sync-declarative-provisioning-expressions).
+For more information about declarative provisioning expressions, see [Microsoft Entra Connect: Declarative Provisioning Expressions](../hybrid/connect/concept-azure-ad-connect-sync-declarative-provisioning-expressions.md).
 
 ## Synchronize altSecurityIdentities attribute from Active Directory to Microsoft Entra certificateUserIds
 
@@ -444,10 +444,10 @@ The altSecurityIdentities attribute isn't part of the default attributes set. An
 
 1. Open Metaverse Designer and select the person object. To create the alternativeSecurityId attribute, select **New attribute**. Select **String (non-indexable)** to create an attribute size up to 1024 characters, which is the maximum supported length for certificateUserIds. If you select **String (indexable)**, the maximum size of an attribute value is 448 characters. Make sure you select **Multi-valued**.
 
-    ![Screenshot of how to create a new attribute.](media/concept-certificate-based-authentication-certificateuserids/new-attribute.png)
+    ![Screenshot of how to create a new attribute.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificateuserids/new-attribute.png)
 2. Open Metaverse Designer, and select alternativeSecurityId to add it to the person object.
 
-    ![Screenshot of how to add alternativeSecurityId to the person object.](media/concept-certificate-based-authentication-certificateuserids/alt-security-identity-add.png)
+    ![Screenshot of how to add alternativeSecurityId to the person object.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificateuserids/alt-security-identity-add.png)
 3. Create an inbound synchronization rule to transform from altSecurityIdentities to alternativeSecurityId attribute.
 
     In the inbound rule, use the following options.
@@ -462,7 +462,7 @@ The altSecurityIdentities attribute isn't part of the default attributes set. An
 
     Then select **Transformations** and create a direct mapping to the target attribute alternativeSecurityId from the source attribute altSecurityIdentities, as shown in the following screenshot.
 
-    ![Screenshot of how to transform from altSecurityIdentities to alternateSecurityId attribute.](media/concept-certificate-based-authentication-certificateuserids/alt-security-identity-inbound.png)
+    ![Screenshot of how to transform from altSecurityIdentities to alternateSecurityId attribute.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificateuserids/alt-security-identity-inbound.png)
 4. Create an outbound synchronization rule to transform from the alternativeSecurityId attribute to the certificateUserIds attribute in Microsoft Entra ID.
 
     | Option | Value |
@@ -475,15 +475,15 @@ The altSecurityIdentities attribute isn't part of the default attributes set. An
 
     Then select **Transformations** and create a direct mapping to the target attribute certificateUserIds from the source attribute alternativeSecurityId, as shown in the following screenshot.
 
-    ![Screenshot of outbound synchronization rule to transform from alternateSecurityId attribute to certificateUserIds.](media/concept-certificate-based-authentication-certificateuserids/alt-security-identity-outbound.png)
+    ![Screenshot of outbound synchronization rule to transform from alternateSecurityId attribute to certificateUserIds.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificateuserids/alt-security-identity-outbound.png)
 5. Run the synchronization to populate data to the certificateUserIds attribute.
 6. To verify success, view the Authorization info of a user in Microsoft Entra ID.
 
-    ![Screenshot of successful synchronization.](media/concept-certificate-based-authentication-certificateuserids/auth-info.png)
+    ![Screenshot of successful synchronization.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificateuserids/auth-info.png)
 
 To map a subset of values from the altSecurityIdentities attribute, replace the Transformation in step 4 with an Expression. To use an Expression, proceed to the **Transformations** tab and change your FlowType option to Expression, the target attribute to certificateUserIds, and then input the expression into the Source field. The following example filters only values that align to the SKI and SHA1PublicKey Certificate mapping fields:
 
-![Screenshot of an Expression.](media/concept-certificate-based-authentication-certificateuserids/view-rule.png)
+![Screenshot of an Expression.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificateuserids/view-rule.png)
 
 **Expression code**:
 

@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Unexpected Error When Performing Consent to an Application - Microsoft Entra ID
 
-This article discusses errors that can occur during the process of consenting to an application. If you're troubleshooting unexpected consent prompts that don't contain any error messages, see [Authentication scenarios for Microsoft Entra ID](../../identity-platform/authentication-vs-authorization).
+This article discusses errors that can occur during the process of consenting to an application. If you're troubleshooting unexpected consent prompts that don't contain any error messages, see [Authentication scenarios for Microsoft Entra ID](../../identity-platform/authentication-vs-authorization.md).
 
 Many applications that integrate with Microsoft Entra ID require permissions to access other resources in order to function. When these resources are also integrated with Microsoft Entra ID, the permission to access them is often requested through the common consent framework. A consent prompt appears, generally the first time that an application is in use. It can also occur on a subsequent use of the application.
 
@@ -94,7 +94,7 @@ This error occurs when the app that a user is trying to consent to requests perm
 
     This app might be risky. Only continue if you trust this app.
 
-These messages appear when Microsoft determines that the consent request might be risky. Among many other factors, these errors might occur if a [verified publisher](../../identity-platform/publisher-verification-overview) isn't added to the app registration. The first error code and message appear to users when the [admin consent workflow](configure-admin-consent-workflow) is turned off. The second code and message appear to users and to admins when the admin consent workflow is turned on.
+These messages appear when Microsoft determines that the consent request might be risky. Among many other factors, these errors might occur if a [verified publisher](../../identity-platform/publisher-verification-overview.md) isn't added to the app registration. The first error code and message appear to users when the [admin consent workflow](configure-admin-consent-workflow.md) is turned off. The second code and message appear to users and to admins when the admin consent workflow is turned on.
 
 Users can't grant consent to apps that Microsoft detects as risky. Admins can grant the consent, but they should evaluate the app carefully and proceed with caution. If the app seems suspicious upon further review, admins can report it to Microsoft from the consent dialog.
 

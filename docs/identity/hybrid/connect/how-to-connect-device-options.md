@@ -42,11 +42,11 @@ The following documentation provides information about the various device option
 
 ## Configure device options in Microsoft Entra Connect
 
-1. Run Microsoft Entra Connect. In the **Additional tasks** page, select **Configure device options**. Click **Next**. ![Configure device options](media/how-to-connect-device-options/deviceoptions.png)
+1. Run Microsoft Entra Connect. In the **Additional tasks** page, select **Configure device options**. Click **Next**. ![Configure device options](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-device-options/deviceoptions.png)
 
-    The **Overview** page displays the details. ![Overview](media/how-to-connect-device-options/deviceoverview.png)
+    The **Overview** page displays the details. ![Overview](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-device-options/deviceoverview.png)
 
     Note
 
     The new Configure device options is available only in version 1.1.819.0 and newer.
-2. After providing the credentials for Microsoft Entra ID, you can chose the operation to be performed on the Device options page. ![Device operations](media/how-to-connect-device-options/deviceoptionsselection.png)
+2. After providing the credentials for Microsoft Entra ID, you can chose the operation to be performed on the Device options page. ![Device operations](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-device-options/deviceoptionsselection.png)

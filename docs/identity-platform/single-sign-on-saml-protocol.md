@@ -37,11 +37,11 @@ This article covers the SAML 2.0 (Security Assertion Markup Language) authentica
 
 The following protocol diagram describes the single sign-on sequence. The cloud service (the service provider) uses an HTTP Redirect binding to pass an `AuthnRequest` (authentication request) element to Microsoft Entra ID (the identity provider). Microsoft Entra ID then uses an HTTP post binding to post a `Response` element to the cloud service.
 
-![Screenshot of the Single Sign-On (SSO) Workflow.](media/single-sign-on-saml-protocol/saml-single-sign-on-workflow.png)
+![Screenshot of the Single Sign-On (SSO) Workflow.](https://learn.microsoft.com/en-us/entra/identity-platform/media/single-sign-on-saml-protocol/saml-single-sign-on-workflow.png)
 
 Note
 
-This article discusses using SAML for single sign-on. For more information on other ways to handle single sign-on (for example, by using OpenID Connect or integrated Windows authentication), see [Single sign-on to applications in Microsoft Entra ID](../identity/enterprise-apps/what-is-single-sign-on).
+This article discusses using SAML for single sign-on. For more information on other ways to handle single sign-on (for example, by using OpenID Connect or integrated Windows authentication), see [Single sign-on to applications in Microsoft Entra ID](../identity/enterprise-apps/what-is-single-sign-on.md).
 
 ## AuthnRequest
 
@@ -61,7 +61,7 @@ To request a user authentication, cloud services send an `AuthnRequest` element 
 | --- | --- | --- |
 | `ID` | Required | Microsoft Entra ID uses this attribute to populate the `InResponseTo` attribute of the returned response. ID must not begin with a number, so a common strategy is to prepend a string like "ID" to the string representation of a GUID. For example, `id6c1c178c166d486687be4aaf5e482730` is a valid ID. |
 | `Version` | Required | This parameter should be set to `2.0`. |
-| `IssueInstant` | Required | This is a DateTime string with a UTC value and [round-trip format ("o")](/en-us/dotnet/standard/base-types/standard-date-and-time-format-strings). Microsoft Entra ID expects a DateTime value of this type, but doesn't evaluate or use the value. |
+| `IssueInstant` | Required | This is a DateTime string with a UTC value and [round-trip format ("o")](https://learn.microsoft.com/en-us/dotnet/standard/base-types/standard-date-and-time-format-strings). Microsoft Entra ID expects a DateTime value of this type, but doesn't evaluate or use the value. |
 | `AssertionConsumerServiceURL` | Optional | If provided, this parameter must match the `RedirectUri` of the cloud service in Microsoft Entra ID. Entra ID will honor the ACS URL if it's present in the SAML Request. |
 | `ForceAuthn` | Optional | This is a boolean value. If true, it means that the user will be forced to reauthenticate, even if they have a valid session with Microsoft Entra ID. |
 | `IsPassive` | Optional | This is a boolean value that specifies whether Microsoft Entra ID should authenticate the user silently, without user interaction, using the session cookie if one exists. If this is true, Microsoft Entra ID attempts to authenticate the user using the session cookie. |
@@ -395,7 +395,7 @@ Note
 
 Microsoft Entra ID automatically includes detailed granular authentication information when it issues SAML assertions for the Salesforce and Salesforce Sandbox gallery apps. For other Salesforce integrations, Microsoft Entra ID can also recognize the app by its **Identifier (Entity ID)** if the identifier uses HTTPS and its hostname ends in `.my.salesforce.com`, such as `https://contoso.my.salesforce.com`. Microsoft Entra ID doesn't use the **Reply URL (Assertion Consumer Service URL)** or the **Sign-on URL** for this check.
 
-If your SAML integration doesn't receive this information automatically, open the application manifest for its app registration. Under `optionalClaims.saml2Token`, add or update the `amr` claim and include `include_granular_amr` in the claim's `additionalProperties` array. Preserve any existing optional claims. For a manifest example, see [Configure granular AMR values for a SAML application](optional-claims#configure-granular-amr-values-for-a-saml-application).
+If your SAML integration doesn't receive this information automatically, open the application manifest for its app registration. Under `optionalClaims.saml2Token`, add or update the `amr` claim and include `include_granular_amr` in the claim's `additionalProperties` array. Preserve any existing optional claims. For a manifest example, see [Configure granular AMR values for a SAML application](optional-claims.md#configure-granular-amr-values-for-a-saml-application).
 
 The `multipleauthn` and `mfa` values are emitted only when the user has completed MFA.
 

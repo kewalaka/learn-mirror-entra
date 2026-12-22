@@ -47,7 +47,7 @@ A memorandum 22-09 requirement is at least one device-based signal for authoriza
 | --- | --- |
 | Device is managed | Integration with Intune or another mobile device management (MDM) solution supporting integration. |
 | Microsoft Entra hybrid joined | Active Directory manages the device, and it qualifies. |
-| Device is compliant | Integration with Intune or another MDM solution supporting the integration. See, [Create a compliance policy in Microsoft Intune](/en-us/mem/intune/protect/device-compliance-get-started). |
+| Device is compliant | Integration with Intune or another MDM solution supporting the integration. See, [Create a compliance policy in Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/protect/device-compliance-get-started). |
 | Threat signals | Microsoft Defender for Endpoint and other endpoint detection and response (EDR) tools have Microsoft Entra ID and Intune integrations that send threat signals to deny access. Threat signals support the compliant status signal. |
 | Cross-tenant access policies (public preview) | Trust device signals from devices in other organizations. |
 
@@ -57,9 +57,9 @@ Use role-based access control (RBAC) to enforce authorizations through role assi
 
 Learn more:
 
-- [What is entitlement management?](../id-governance/entitlement-management-overview)
-- [Create a new access package in entitlement management](../id-governance/entitlement-management-access-package-create)
-- [What are access reviews?](../id-governance/access-reviews-overview)
+- [What is entitlement management?](../id-governance/entitlement-management-overview.md)
+- [Create a new access package in entitlement management](../id-governance/entitlement-management-access-package-create.md)
+- [What are access reviews?](../id-governance/access-reviews-overview.md)
 
 ## Attribute-based controls
 
@@ -69,7 +69,7 @@ Attribute-based access control (ABAC) uses metadata assigned to a user or resour
 
 Use attributes assigned to users, stored in Microsoft Entra ID, to create user authorizations. Users are automatically assigned to dynamic membership groups based on a rule set you define during group creation. Rules add or remove a user from the group based on rule evaluation against the user and their attributes. We recommend you maintain attributes and don't set static attributes on creation day.
 
-Learn more: [Create or update a dynamic group in Microsoft Entra ID](../identity/users/groups-create-rule)
+Learn more: [Create or update a dynamic group in Microsoft Entra ID](../identity/users/groups-create-rule.md)
 
 ### Attributes assigned to data
 
@@ -81,15 +81,15 @@ Combine dynamic membership groups with authentication context to control user ac
 
 Learn more:
 
-- [Conditional Access: Cloud apps, actions, and authentication context](../identity/conditional-access/concept-conditional-access-cloud-apps)
-- [Developer guide to Conditional Access authentication context](../identity-platform/developer-guide-conditional-access-authentication-context)
-- [Session policies](/en-us/defender-cloud-apps/session-policy-aad)
+- [Conditional Access: Cloud apps, actions, and authentication context](../identity/conditional-access/concept-conditional-access-cloud-apps.md)
+- [Developer guide to Conditional Access authentication context](../identity-platform/developer-guide-conditional-access-authentication-context.md)
+- [Session policies](https://learn.microsoft.com/en-us/defender-cloud-apps/session-policy-aad)
 
 ### Attributes assigned to resources
 
 Azure includes attribute-based access control (Azure ABAC) for storage. Assign metadata tags on data stored in an Azure Blob Storage account. Assign the metadata to users by using role assignments to grant access.
 
-Learn more: [What is Azure attribute-based access control?](/en-us/azure/role-based-access-control/conditions-overview)
+Learn more: [What is Azure attribute-based access control?](https://learn.microsoft.com/en-us/azure/role-based-access-control/conditions-overview)
 
 ## Privileged access management
 
@@ -101,5 +101,5 @@ Use PIM for a privileged role, when it's implemented with Microsoft Entra identi
 
 Learn more:
 
-- [What is Microsoft Entra Privileged Identity Management?](../id-governance/privileged-identity-management/pim-configure)
-- [Plan a Privileged Identity Management deployment](../id-governance/privileged-identity-management/pim-deployment-plan)
+- [What is Microsoft Entra Privileged Identity Management?](../id-governance/privileged-identity-management/pim-configure.md)
+- [Plan a Privileged Identity Management deployment](../id-governance/privileged-identity-management/pim-deployment-plan.md)

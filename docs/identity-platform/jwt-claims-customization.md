@@ -33,15 +33,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Customize app JSON Web Token (JWT) claims - Microsoft identity platform
 
-The Microsoft identity platform supports [single sign-on (SSO)](../identity/enterprise-apps/what-is-single-sign-on) with most pre-integrated applications in the Microsoft Entra application gallery and custom applications. When a user authenticates to an application through the Microsoft identity platform using the OIDC protocol, it sends a token to the application. The application validates and uses the token to sign the user in instead of prompting for a username and password.
+The Microsoft identity platform supports [single sign-on (SSO)](../identity/enterprise-apps/what-is-single-sign-on.md) with most pre-integrated applications in the Microsoft Entra application gallery and custom applications. When a user authenticates to an application through the Microsoft identity platform using the OIDC protocol, it sends a token to the application. The application validates and uses the token to sign the user in instead of prompting for a username and password.
 
-These JSON Web tokens (JWT) used by OIDC and OAuth applications contain pieces of information about the user known as *claims*. A claim is information that an identity provider states about a user inside the token they issue for that user. In an [OIDC response](v2-protocols-oidc), claims data is typically contained in the ID Token issued by the identity provider in the form of a JWT.
+These JSON Web tokens (JWT) used by OIDC and OAuth applications contain pieces of information about the user known as *claims*. A claim is information that an identity provider states about a user inside the token they issue for that user. In an [OIDC response](v2-protocols-oidc.md), claims data is typically contained in the ID Token issued by the identity provider in the form of a JWT.
 
 ## View or edit claims
 
 Optional JWT claims can be configured in the the original application registration, however they can also be configured in the enterprise application. To view or edit the claims issued in the JWT to the application:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Select the application, select **Single sign-on** in the left-hand menu, and then select **Edit** in the **Attributes & Claims** section.
 
@@ -113,7 +113,7 @@ You can use regular expressions to transform claims. A maximum of 20 total regex
 
 The following image shows an example of the first level of transformation:
 
-![Screenshot of the first level of transformation.](media/jwt-claims-customization/regexreplace-transform1.png)
+![Screenshot of the first level of transformation.](https://learn.microsoft.com/en-us/entra/identity-platform/media/jwt-claims-customization/regexreplace-transform1.png)
 
 The following table provides information about the first level of transformations. The actions listed in the table correspond to the labels in the previous image. Select **Edit** to open the claims transformation blade.
 
@@ -128,7 +128,7 @@ The following table provides information about the first level of transformation
 
 The following image shows an example of the second level of transformation:
 
-![Screenshot of second level of claims transformation.](media/jwt-claims-customization/regexreplace-transform2.png)
+![Screenshot of second level of claims transformation.](https://learn.microsoft.com/en-us/entra/identity-platform/media/jwt-claims-customization/regexreplace-transform2.png)
 
 The following table provides information about the second level of transformations. The actions listed in the table correspond to the labels in the previous image.
 
@@ -144,7 +144,7 @@ The following table provides information about the second level of transformatio
 
 The following image shows an example of testing the transformations:
 
-![Screenshot of testing the transformation.](media/jwt-claims-customization/regexreplace-transform3.png)
+![Screenshot of testing the transformation.](https://learn.microsoft.com/en-us/entra/identity-platform/media/jwt-claims-customization/regexreplace-transform3.png)
 
 The following table provides information about testing the transformations. The actions listed in the table correspond to the labels in the previous image.
 
@@ -209,7 +209,7 @@ Applications that receive tokens rely on claim values that can't be tampered wit
 - Configure a custom signing key
 - update the application manifest to accept mapped claims.
 
-Without this, Microsoft Entra ID returns an [AADSTS50146 error code](reference-error-codes#aadsts-error-codes).
+Without this, Microsoft Entra ID returns an [AADSTS50146 error code](reference-error-codes.md#aadsts-error-codes).
 
 ## Configure a custom signing key
 
@@ -217,9 +217,9 @@ For multitenant apps, a custom signing key should be used. Don't set `acceptMapp
 
 Add the following information to the service principal:
 
-- Private key (as a [key credential](/en-us/graph/api/resources/keycredential?view=graph-rest-1.0&amp;preserve-view=true))
-- Password (as a [password credential](/en-us/graph/api/resources/passwordcredential?view=graph-rest-1.0&amp;preserve-view=true))
-- Public key (as a [key credential](/en-us/graph/api/resources/keycredential?view=graph-rest-1.0&amp;preserve-view=true))
+- Private key (as a [key credential](https://learn.microsoft.com/en-us/graph/api/resources/keycredential?view=graph-rest-1.0&preserve-view=true))
+- Password (as a [password credential](https://learn.microsoft.com/en-us/graph/api/resources/passwordcredential?view=graph-rest-1.0&preserve-view=true))
+- Public key (as a [key credential](https://learn.microsoft.com/en-us/graph/api/resources/keycredential?view=graph-rest-1.0&preserve-view=true))
 
 Extract the private and public key base-64 encoded from the PFX file export of your certificate. Make sure that the `keyId` for the `keyCredential` used for "Sign" matches the `keyId` of the `passwordCredential`. You can generate the `customkeyIdentifier` by getting the hash of the cert's thumbprint.
 
@@ -227,7 +227,7 @@ Extract the private and public key base-64 encoded from the PFX file export of y
 
 Note
 
-First disable any [service principal lock configuration](howto-configure-app-instance-property-locks) on newly created apps from the Microsoft Entra admin center app registrations blade before attempting to do a PATCH on the service principal, resulting in a 400 Bad Request.
+First disable any [service principal lock configuration](howto-configure-app-instance-property-locks.md) on newly created apps from the Microsoft Entra admin center app registrations blade before attempting to do a PATCH on the service principal, resulting in a 400 Bad Request.
 
 The following example shows the format of the HTTP PATCH request to add a custom signing key to a service principal. The "key" value in the `keyCredentials` property is shortened for readability. The value is base-64 encoded. For the private key, the property usage is `Sign`. For the public key, the property usage is `Verify`.
 
@@ -275,7 +275,7 @@ Authorization: Bearer {token}
 
 ## Configure a custom signing key using PowerShell
 
-Use PowerShell to [instantiate an MSAL Public Client Application](/en-us/entra/msal/dotnet/getting-started/initializing-client-applications#initializing-a-public-client-application-from-code) and use the [Authorization Code Grant](v2-oauth2-auth-code-flow) flow to obtain a delegated permission access token for Microsoft Graph. Use the access token to call Microsoft Graph and configure a custom signing key for the service principal. After you configure the custom signing key, your application code needs to validate the token signing key.
+Use PowerShell to [instantiate an MSAL Public Client Application](https://learn.microsoft.com/en-us/entra/msal/dotnet/getting-started/initializing-client-applications#initializing-a-public-client-application-from-code) and use the [Authorization Code Grant](v2-oauth2-auth-code-flow.md) flow to obtain a delegated permission access token for Microsoft Graph. Use the access token to call Microsoft Graph and configure a custom signing key for the service principal. After you configure the custom signing key, your application code needs to validate the token signing key.
 
 To run this script, you need:
 
@@ -417,7 +417,7 @@ Invoke-MgGraphRequest -Method PATCH -Uri $graphuri -Body $object
 
 ## Validate token signing key
 
-Apps that have claims mapping enabled must validate their token signing keys by appending `appid={client_id}` to their [OpenID Connect metadata requests](v2-protocols-oidc#fetch-the-openid-configuration-document). The following example shows the format of the OpenID Connect metadata document you should use:
+Apps that have claims mapping enabled must validate their token signing keys by appending `appid={client_id}` to their [OpenID Connect metadata requests](v2-protocols-oidc.md#fetch-the-openid-configuration-document). The following example shows the format of the OpenID Connect metadata document you should use:
 
 ```http
 https://login.microsoftonline.com/{tenant}/v2.0/.well-known/openid-configuration?appid={client-id}
@@ -425,7 +425,7 @@ https://login.microsoftonline.com/{tenant}/v2.0/.well-known/openid-configuration
 
 ## Update the application manifest
 
-For single tenant apps, you can set the `acceptMappedClaims` property to `true` in the [application manifest](reference-app-manifest). As documented on the [`apiApplication` resource type](/en-us/graph/api/resources/apiapplication?view=graph-rest-1.0&amp;preserve-view=true#properties). Setting the property allows an application to use claims mapping without specifying a custom signing key.
+For single tenant apps, you can set the `acceptMappedClaims` property to `true` in the [application manifest](reference-app-manifest.md). As documented on the [`apiApplication` resource type](https://learn.microsoft.com/en-us/graph/api/resources/apiapplication?view=graph-rest-1.0&preserve-view=true#properties). Setting the property allows an application to use claims mapping without specifying a custom signing key.
 
 Warning
 

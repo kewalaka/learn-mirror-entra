@@ -41,7 +41,7 @@ In this article, you learn how to integrate Replicon with Microsoft Entra ID. Wh
 - Enable your users to be automatically signed-in to Replicon with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Replicon is available in the following [national cloud deployments](/en-us/graph/deployments).
+Replicon is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Replicon single sign-on (SSO) enabled subscription.
 
@@ -69,12 +69,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Replicon into Microsoft Entra ID, you need to add Replicon from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Replicon** in the search box.
 4. Select **Replicon** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Replicon
 
@@ -93,12 +93,12 @@ To configure and test Microsoft Entra SSO with Replicon, perform the following s
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Replicon** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** page, perform the following steps:
 
     a. In the **Sign-on URL** text box, type a URL using the following pattern: `https://global.replicon.com/!/saml2/<client name>/sp-sso/post`
@@ -112,24 +112,24 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Sign-On URL, Identifier and Reply URL. Contact [Replicon Client support team](https://www.replicon.com/customerzone/contact-support) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. Select the pencil icon for **SAML Signing Certificate** to edit the settings.
 
-    ![Signing Algorithm](common/signing-algorithm.png)
+    ![Signing Algorithm](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/signing-algorithm.png)
 
     1. Select **Sign SAML assertion** as the **Signing Option**.
     2. Select **SHA-256** as the **Signing Algorithm**.
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Replicon SSO
 
 1. In a different web browser window, sign into your Replicon company site as an administrator.
 2. To configure SAML 2.0, perform the following steps:
 
-    ![Enable SAML authentication](media/replicon-tutorial/authentication.png)
+    ![Enable SAML authentication](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/replicon-tutorial/authentication.png)
 
     a. To display the **EnableSAML Authentication2** dialog, append the following to your URL, after your company key: `/services/SecurityService1.svc/help/test/EnableSAMLAuthentication2`
 
@@ -152,13 +152,13 @@ The objective of this section is to create a user called B.Simon in Replicon.
 1. In a web browser window, sign into your Replicon company site as an administrator.
 2. Go to **Administration** &gt; **Users**.
 
-    ![Users](media/replicon-tutorial/administration.png)
+    ![Users](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/replicon-tutorial/administration.png)
 3. Select **+Add User**.
 
-    ![Add User](media/replicon-tutorial/user.png)
+    ![Add User](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/replicon-tutorial/user.png)
 4. In the **User Profile** section, perform the following steps:
 
-    ![User profile](media/replicon-tutorial/profile.png)
+    ![User profile](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/replicon-tutorial/profile.png)
 
     a. In the **Login Name** textbox, type the Microsoft Entra ID email address of the Microsoft Entra user you want to provision like `B.Simon@contoso.com`.
 

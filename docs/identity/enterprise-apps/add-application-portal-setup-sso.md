@@ -39,7 +39,7 @@ In this article, you use the Microsoft Entra admin center to enable single sign-
 
 Microsoft Entra ID has a gallery that contains thousands of preintegrated applications that use SSO. This article uses an enterprise application named **Microsoft Entra SAML Toolkit 1** as an example, but the concepts apply for most preconfigured enterprise applications in the Microsoft Entra application gallery.
 
-If your application doesn't integrate directly with Microsoft Entra ID for single sign-on, and instead tokens are provided to the application by a relying party Security Token Service (STS), then see the article [Enable single sign-on for an enterprise application with a relying party security token service](add-application-portal-setup-sso-rpsts).
+If your application doesn't integrate directly with Microsoft Entra ID for single sign-on, and instead tokens are provided to the application by a relying party Security Token Service (STS), then see the article [Enable single sign-on for an enterprise application with a relying party security token service](add-application-portal-setup-sso-rpsts.md).
 
 We recommend that you use a nonproduction environment to test the steps in this article.
 
@@ -49,7 +49,7 @@ To configure SSO, you need:
 
 - A Microsoft Entra user account. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles: Cloud Application Administrator, Application Administrator, or owner of the service principal.
-- Completion of the steps in [Quickstart: Create and assign a user account](add-application-portal-assign-users).
+- Completion of the steps in [Quickstart: Create and assign a user account](add-application-portal-assign-users.md).
 
 Note
 
@@ -59,14 +59,14 @@ SAML SSO is only configurable on single tenant applications or gallery applicati
 
 To enable SSO for an application:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Enter the name of the existing application in the search box, and then select the application from the search results. For example, **Microsoft Entra SAML Toolkit 1**.
 4. In the **Manage** section of the left menu, select **Single sign-on** to open the **Single sign-on** pane for editing.
 5. Select **SAML** to open the SSO configuration page. After the application is configured, users can sign in to it by using their credentials from the Microsoft Entra tenant.
 6. The process of configuring an application to use Microsoft Entra ID for SAML-based SSO varies depending on the application. For any of the enterprise applications in the gallery, use the **configuration guide** link to find information about the steps needed to configure the application. The steps for the **Microsoft Entra SAML Toolkit 1** are listed in this article.
 
-    ![Screenshot showing how to configure single sign-on for an enterprise application.](media/add-application-portal-setup-sso/saml-configuration.png)
+    ![Screenshot showing how to configure single sign-on for an enterprise application.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/add-application-portal-setup-sso/saml-configuration.png)
 7. In the **Set up Microsoft Entra SAML Toolkit 1** section, record the values of the **Login URL**, **Microsoft Entra Identifier**, and **Logout URL** properties to be used later.
 
 ## Configure single sign-on in the tenant

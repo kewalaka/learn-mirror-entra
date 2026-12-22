@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - iLMS single sign-on (SSO) enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of iLMS into Microsoft Entra ID, you need to add iLMS from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **iLMS** in the search box.
 4. Select **iLMS** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for iLMS
 
@@ -91,12 +91,12 @@ To configure and test Microsoft Entra SSO with iLMS, perform the following steps
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **iLMS** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** page, if you wish to configure the application in **IDP** initiated mode, perform the following steps:
 
     a. In the **Identifier** text box, paste the **Identifier** value you copy from **Service Provider** section of SAML settings in iLMS admin portal.
@@ -133,39 +133,39 @@ Follow these steps to enable Microsoft Entra SSO.
     g. Select **Save**.
 9. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 10. On the **Set up iLMS** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure iLMS SSO
 
 1. In a different web browser window, sign in to your **iLMS admin portal** as an administrator.
 2. Select **SSO:SAML** under **Settings** tab to open SAML settings and perform the following steps:
 
-    ![Screenshot shows the I L M S settings tab where you can select S S O: SAML.](media/ilms-tutorial/settings.png)
+    ![Screenshot shows the I L M S settings tab where you can select S S O: SAML.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/ilms-tutorial/settings.png)
 3. Expand the **Service Provider** section and copy the **Identifier** and **Endpoint (URL)** value.
 
-    ![Screenshot shows SAML Settings where you can get the values.](media/ilms-tutorial/values.png)
+    ![Screenshot shows SAML Settings where you can get the values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/ilms-tutorial/values.png)
 4. Under **Identity Provider** section, select **Import Metadata**.
 5. Select the **Federation Metadata** file downloaded from the **SAML Signing Certificate** section.
 
-    ![Screenshot shows SAML Settings where you can select the metadata file.](media/ilms-tutorial/certificate.png)
+    ![Screenshot shows SAML Settings where you can select the metadata file.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/ilms-tutorial/certificate.png)
 6. If you want to enable JIT provisioning to create iLMS accounts for un-recognize users, follow below steps:
 
     a. Check **Create Un-recognized User Account**.
 
-    ![Screenshot shows Create Un-recognized User Account option.](media/ilms-tutorial/accounts.png)
+    ![Screenshot shows Create Un-recognized User Account option.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/ilms-tutorial/accounts.png)
 
     b. Map the attributes in Microsoft Entra ID with the attributes in iLMS. In the attribute column, specify the attributes name or the default value.
 
     c. Go to **Business Rules** tab and perform the following steps:
 
-    ![Screenshot shows Business Rules settings where you can enter the information in this step.](media/ilms-tutorial/rules.png)
+    ![Screenshot shows Business Rules settings where you can enter the information in this step.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/ilms-tutorial/rules.png)
 
     d. Check **Create Un-recognized Regions, Divisions and Departments** to create Regions, Divisions, and Departments that don't already exist at the time of Single Sign-on.
 
@@ -176,7 +176,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     g. Check **Send Error Notification Email** and enter the email of the user where you want to receive the error notification email.
 7. Select **Save** button to save the settings.
 
-    ![Screenshot shows the Save button.](media/ilms-tutorial/save.png)
+    ![Screenshot shows the Save button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/ilms-tutorial/save.png)
 
 ### Create iLMS test user
 
@@ -187,10 +187,10 @@ If you need to create a user manually, then follow below steps:
 1. Sign in to your iLMS company site as an administrator.
 2. Select **Register User** under **Users** tab to open **Register User** page.
 
-    ![Screenshot shows the I L M S settings tab where you can select Register User.](media/ilms-tutorial/user.png)
+    ![Screenshot shows the I L M S settings tab where you can select Register User.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/ilms-tutorial/user.png)
 3. On the **Register User** page, perform the following steps.
 
-    ![Screenshot shows the Register User page where you enter the specified information.](media/ilms-tutorial/add-user.png)
+    ![Screenshot shows the Register User page where you enter the specified information.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/ilms-tutorial/add-user.png)
 
     a. In the **First Name** textbox, type the first name like Britta.
 

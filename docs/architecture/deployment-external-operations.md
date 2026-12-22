@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra External ID deployment guide for security operations - Microsoft Entra
 
-This document outlines security operations considerations to deploy [Microsoft Entra External ID](/en-us/entra/external-id/external-identities-overview), an extensible solution to add customer identity and access management (CIAM) solutions to your apps. This document emphasizes edge-based attacks, particularly bots targeting sign-up, and sign-in endpoints. These vectors are commonly exploited in external identity systems and demand layered, proactive, defense strategies.
+This document outlines security operations considerations to deploy [Microsoft Entra External ID](../external-id/external-identities-overview.md), an extensible solution to add customer identity and access management (CIAM) solutions to your apps. This document emphasizes edge-based attacks, particularly bots targeting sign-up, and sign-in endpoints. These vectors are commonly exploited in external identity systems and demand layered, proactive, defense strategies.
 
 Key topics covered include:
 
@@ -46,11 +46,11 @@ Key topics covered include:
 
 Special attention goes to processes to safeguard the sign-up and sign-in journeys from automated fraud, such as credential stuffing and International Revenue Share Fraud (IRSF). Find information on the importance of monitoring and alerting, continuous validation, usage tracking, and anomaly detection. These are actions essential for early threat detection and response. See the following diagram of a security operations flow.
 
-[![Diagram of a security operations flow.](media/deployment-external/security-operations.png)](media/deployment-external/security-operations-expanded.png#lightbox)
+[![Diagram of a security operations flow.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-external/security-operations.png)](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-external/security-operations-expanded.png#lightbox)
 
 ## Tenant security with edge protection from DDoS and bot attacks
 
-[Microsoft Entra tenants](/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/azure-ad-define) expose publicly accessible endpoints over the internet to enable user authentication and service access. These areas include authentication and metadata endpoints. The endpoints are accessible anonymously; therefore potential targets for distributed denial-of-service (DDoS) attacks and malicious automated activity, such as fraudulent account creation. An edge-based protection strategy helps ensure service availability and user security.
+[Microsoft Entra tenants](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/azure-ad-define) expose publicly accessible endpoints over the internet to enable user authentication and service access. These areas include authentication and metadata endpoints. The endpoints are accessible anonymously; therefore potential targets for distributed denial-of-service (DDoS) attacks and malicious automated activity, such as fraudulent account creation. An edge-based protection strategy helps ensure service availability and user security.
 
 To prevent service disruptions and ensure secure, reliable access, use a layered defense strategy. Microsoft strengthens identity protection by integrating with leading non-Microsoft WAF and bot mitigation providers. The integrations enable real-time analysis and filtering high-risk or malicious traffic, before it reaches your identity endpoints.
 
@@ -66,11 +66,11 @@ In Microsoft Entra External ID, you can change the domain name to one that you o
 
 With branding capabilities, use a custom domain name to enable integration of a WAF solution, which has more protection from bots and malicious actors.
 
-Learn more about [custom URL domains in external tenants](../external-id/customers/concept-custom-url-domain).
+Learn more about [custom URL domains in external tenants](../external-id/customers/concept-custom-url-domain.md).
 
 In the following diagram, see the custom domain example.
 
-[![Diagram of a custom domain.](media/deployment-external/custom-domain.png)](media/deployment-external/custom-domain-expanded.png#lightbox)
+[![Diagram of a custom domain.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-external/custom-domain.png)](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-external/custom-domain-expanded.png#lightbox)
 
 ## WAF configuration considerations
 
@@ -85,7 +85,7 @@ Use the following table to learn about security controls and their descriptions.
 | IP and ASN throttling | Similar to geo-fencing, you can restrict or rate-limit traffic based on IP address or Autonomous System Number (ASN). While customer identities typically originate from diverse but low-volume IPs, review exceptions such as kiosks or high-throughput systems for instance, insurance agents. Unusually, high request volumes from a single IP or ASN trigger scrutiny. |
 | Block traffic to default domain | When using WAF protection, block access to the default **ciamlogin.com** domain name. Otherwise, attackers use the domain name and bypass WAF protections. |
 
-Microsoft Entra External ID enables you to integrate with leading Web Application Firewall (WAF) providers, such as [Cloudflare](../external-id/customers/how-to-configure-waf-integration) and [Akamai](../external-id/customers/how-to-configure-akamai-integration), to deliver edge-level protection against DDoS attacks, OWASP Top 10 vulnerabilities, and malicious bots. This integration ensures filtering of harmful traffic before it reaches your tenant. We strongly recommend customers use these WAF solutions to enhance and enforce the security controls in the previous table.
+Microsoft Entra External ID enables you to integrate with leading Web Application Firewall (WAF) providers, such as [Cloudflare](../external-id/customers/how-to-configure-waf-integration.md) and [Akamai](../external-id/customers/how-to-configure-akamai-integration.md), to deliver edge-level protection against DDoS attacks, OWASP Top 10 vulnerabilities, and malicious bots. This integration ensures filtering of harmful traffic before it reaches your tenant. We strongly recommend customers use these WAF solutions to enhance and enforce the security controls in the previous table.
 
 ## Application security: Credential and secret management
 
@@ -105,7 +105,7 @@ Configure token lifetime to help minimize exposure from compromised tokens.
 
 | Security control | Details |
 | --- | --- |
-| Configure token lifetime | Reduce the access token lifetime to help mitigate risk. Malicious actors use a compromised access or ID token. The tokens can't be revoked. Tokens need frequent refreshes, so the trade-off is a potential effect on performance. For more information, see [Configurable token lifetimes in the Microsoft identity platform](../identity-platform/configurable-token-lifetimes). |
+| Configure token lifetime | Reduce the access token lifetime to help mitigate risk. Malicious actors use a compromised access or ID token. The tokens can't be revoked. Tokens need frequent refreshes, so the trade-off is a potential effect on performance. For more information, see [Configurable token lifetimes in the Microsoft identity platform](../identity-platform/configurable-token-lifetimes.md). |
 
 ## Custom authentication extensions
 
@@ -127,13 +127,13 @@ In this section, learn how to protect users from sign-up fraud. The user flow de
 | Reputation email filtering | To mitigate the risk of fraudulent email accounts, implement domain validation. Restrict sign-up from email addresses with poor reputations, or known associations with malicious activity. Microsoft Entra External ID supports custom extensions during sign-up. To evaluate the reputation of the email domain, invoke a REST API during the sign-up flow. Based on the reputation score, the system allows or blocks the sign-up request. |
 | IP email filtering | To reduce the risk of fraudulent account creation, we advise you to restrict sign-ups from anonymous proxies or IP addresses tied to Autonomous System Numbers (ASNs) outside your organization's business regions. This strategy helps reduce exposure to high-risk or untrusted traffic sources. Microsoft Entra External ID supports custom authentication extensions to invoke during the sign-up process. Use these extensions to call a REST API to assess the reputation or geolocation of the IP address initiating the sign-up request. Use this process during email one-time password (OTP) verification. |
 | Excessive OTPs from one IP address or ASN | Implement monitoring and alerting when a high volume of email OTP requests originates from the same IP address, ASN, or location. For example, trigger an alert if email OTPs come from a single IP or similar geo-coordinates in a short time. |
-| Sign-up protection (Security Store) | Use Microsoft-built integrations with [Arkose Labs](../external-id/customers/how-to-integrate-fraud-protection?pivots=arkose) and [HUMAN Security](../external-id/customers/how-to-integrate-fraud-protection?pivots=human) to detect and block bot-driven sign-ups and fake account creation in Microsoft-hosted sign-up flows. Configured through the Microsoft Security Store in the Microsoft Entra admin center. |
+| Sign-up protection (Security Store) | Use Microsoft-built integrations with [Arkose Labs](https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-integrate-fraud-protection?pivots=arkose) and [HUMAN Security](https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-integrate-fraud-protection?pivots=human) to detect and block bot-driven sign-ups and fake account creation in Microsoft-hosted sign-up flows. Configured through the Microsoft Security Store in the Microsoft Entra admin center. |
 
-For Microsoft-hosted sign-up flows, Microsoft Entra External ID integrates with non-Microsoft fraud protection providers through the [Microsoft Security Store](https://securitystore.microsoft.com). Microsoft-built integrations are available for **Arkose Labs** and **HUMAN Security** to detect bots and prevent fake-account creation. For configuration steps, see [Integrate Microsoft Entra External ID with Arkose Labs and HUMAN Security for fraud protection](../external-id/customers/how-to-integrate-fraud-protection).
+For Microsoft-hosted sign-up flows, Microsoft Entra External ID integrates with non-Microsoft fraud protection providers through the [Microsoft Security Store](https://securitystore.microsoft.com). Microsoft-built integrations are available for **Arkose Labs** and **HUMAN Security** to detect bots and prevent fake-account creation. For configuration steps, see [Integrate Microsoft Entra External ID with Arkose Labs and HUMAN Security for fraud protection](../external-id/customers/how-to-integrate-fraud-protection.md).
 
 ### International Revenue Share Fraud
 
-An International Revenue Share Fraud (IRSF) is a financially driven attack possible when you expose short message service (SMS) verification on a publicly accessible endpoint. When you enable [Microsoft Entra multifactor authentication (MFA) on Microsoft Entra External ID](../external-id/customers/concept-multifactor-authentication-customers), IRSF attacks are possible. With SMS verification enabled, Microsoft Entra has two built-in protections:
+An International Revenue Share Fraud (IRSF) is a financially driven attack possible when you expose short message service (SMS) verification on a publicly accessible endpoint. When you enable [Microsoft Entra multifactor authentication (MFA) on Microsoft Entra External ID](../external-id/customers/concept-multifactor-authentication-customers.md), IRSF attacks are possible. With SMS verification enabled, Microsoft Entra has two built-in protections:
 
 - **Telephony throttling** helps mitigate the risk of service outages and performance degradation
 - **CAPTCHA for SMS-based MFA** helps defend against automated attacks by distinguishing human users from bots. If a user is deemed high-risk, access is blocked, or a CAPTCHA challenge appears before an SMS verification code is sent.
@@ -143,7 +143,7 @@ As another layer of defense, we recommend you review the following table to cons
 | Security control | Description |
 | --- | --- |
 | WAF: Bot protection | To trigger OTP messages during sign-up, enable the frontline of defense against IRSF attacks, typically driven by bots that generate high-volume traffic. |
-| Regions that require MFA telephony verification opt-in | Help prevent telephony-based fraud: Microsoft doesn't automatically enable phone-based MFA verification for some country or region codes. To support sign-in from these regions, an administrator submits a support request to opt in and enable telephony verification for those codes. To allow traffic from deactivated regions, activate them with the Microsoft Graph API. For more information, see [Regional opt-in for MFA telephony verification with external tenants](../external-id/customers/how-to-region-code-opt-in). |
+| Regions that require MFA telephony verification opt-in | Help prevent telephony-based fraud: Microsoft doesn't automatically enable phone-based MFA verification for some country or region codes. To support sign-in from these regions, an administrator submits a support request to opt in and enable telephony verification for those codes. To allow traffic from deactivated regions, activate them with the Microsoft Graph API. For more information, see [Regional opt-in for MFA telephony verification with external tenants](../external-id/customers/how-to-region-code-opt-in.md). |
 | Excessive SMS OTPs from one IP address or ASN. | Implement monitoring and alerting for a high volume of SMS one-time password (OTP) requests originating from the same IP address, ASN, or geographic location. For example, trigger an alert for excessive SMS OTPs from a single IP or geo-coordinates in a short time. This scenario can indicate an IRSF attack. To improve accuracy and reduce noise, refine the alert criteria. Focus on unsuccessful OTP requests by users. In IRSF scenarios, attackers typically don't complete authentication. Then want to generate SMS traffic to phone numbers for financial gain. Use this approach to see potentially malicious activity while minimizing false positives. |
 
 ## Sign-in protection: Account takeover
@@ -154,9 +154,9 @@ Use multiple layers of defense to reduce the account compromise rate. Employ a c
 
 | Security control | Details |
 | --- | --- |
-| Microsoft Entra Conditional Access policy: Step-up MFA with authentication context | Apps can dynamically enforce [Microsoft Entra multifactor authentication (MFA)](../external-id/customers/concept-multifactor-authentication-customers) by using authentication context in [Conditional Access](../identity/conditional-access/overview) policies. Use [step-up MFA](../external-id/customers/concept-multifactor-authentication-customers#step-up-mfa-with-conditional-access-authentication-context) for high-value activities like financial transactions, access to sensitive data, or privileged operations. MFA isn't required for the entire app — it's prompted only when the app requests the authentication context. This approach supports Zero Trust principles by enforcing least-privilege access while keeping lower-risk interactions frictionless.For example, a user browses an ecommerce site and adds items to their cart without an MFA prompt. At checkout, the app requests the authentication context, and the Conditional Access policy prompts the user for MFA before the payment completes. App developers add the request from inside the app using [Conditional Access authentication context](../identity-platform/developer-guide-conditional-access-authentication-context). |
+| Microsoft Entra Conditional Access policy: Step-up MFA with authentication context | Apps can dynamically enforce [Microsoft Entra multifactor authentication (MFA)](../external-id/customers/concept-multifactor-authentication-customers.md) by using authentication context in [Conditional Access](../identity/conditional-access/overview.md) policies. Use [step-up MFA](../external-id/customers/concept-multifactor-authentication-customers.md#step-up-mfa-with-conditional-access-authentication-context) for high-value activities like financial transactions, access to sensitive data, or privileged operations. MFA isn't required for the entire app — it's prompted only when the app requests the authentication context. This approach supports Zero Trust principles by enforcing least-privilege access while keeping lower-risk interactions frictionless.For example, a user browses an ecommerce site and adds items to their cart without an MFA prompt. At checkout, the app requests the authentication context, and the Conditional Access policy prompts the user for MFA before the payment completes. App developers add the request from inside the app using [Conditional Access authentication context](../identity-platform/developer-guide-conditional-access-authentication-context.md). |
 | Conditional Access policy: Access control by location | You can restrict user sign-ins based on geographic location. Configure Conditional Access policies using country or region filters, or IP address ranges. You can block access from regions in which your organization doesn't anticipate legitimate user activity. We recommend you use this control with WAF geo-fencing. WAF blocks traffic at the edge before user sign-in. Conditional Access is an enforcement layer at the identity level. |
-| Monitoring: Excessive authentication failures | Monitor and generate alerts for excessive failed authentication attempts from a user account. For example, trigger an alert if the user authentication failure rate exceeds a threshold, like 10% an hour. This measure increases visibility into, and awareness of, potential account compromise or automated attack activity. For more information, see [Gain insights into your app users' activity](../external-id/customers/how-to-user-insights) and [Set up Azure Monitor in external tenants](../external-id/customers/how-to-azure-monitor). |
+| Monitoring: Excessive authentication failures | Monitor and generate alerts for excessive failed authentication attempts from a user account. For example, trigger an alert if the user authentication failure rate exceeds a threshold, like 10% an hour. This measure increases visibility into, and awareness of, potential account compromise or automated attack activity. For more information, see [Gain insights into your app users' activity](../external-id/customers/how-to-user-insights.md) and [Set up Azure Monitor in external tenants](../external-id/customers/how-to-azure-monitor.md). |
 
 ## Audit and monitor
 
@@ -166,11 +166,11 @@ An audit is actions taken to understand a system, its user activities, and relat
 
 Microsoft Entra External ID stores sign-in and audit logs for 30 days. For retention and analysis, export this information to an external storage or tool.
 
-Configure Azure Monitor as a bridge to export logs. See the following diagram of Microsoft Entra External ID log exports with Azure Monitor. For more information, see [Set up Azure Monitor in external tenants](../external-id/customers/how-to-azure-monitor).
+Configure Azure Monitor as a bridge to export logs. See the following diagram of Microsoft Entra External ID log exports with Azure Monitor. For more information, see [Set up Azure Monitor in external tenants](../external-id/customers/how-to-azure-monitor.md).
 
-[![Diagram of log exports with Azure Monitor.](media/deployment-external/log-export.png)](media/deployment-external/log-export-expanded.png#lightbox)
+[![Diagram of log exports with Azure Monitor.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-external/log-export.png)](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-external/log-export-expanded.png#lightbox)
 
-This configuration requires projecting a [Microsoft Azure resource group](/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal) with the resources from the enterprise tenant to the Microsoft Entra tenant.
+This configuration requires projecting a [Microsoft Azure resource group](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal) with the resources from the enterprise tenant to the Microsoft Entra tenant.
 
 ### Monitor and alert
 
@@ -192,7 +192,7 @@ Microsoft has a goal to enable client-side telemetry using analytics tools such 
 
 The following diagram illustrates monitoring and alerting setup.
 
-[![Diagram of the setup for monitoring and alerting.](media/deployment-external/alerting-setup.png)](media/deployment-external/alerting-setup-expanded.png#lightbox)
+[![Diagram of the setup for monitoring and alerting.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-external/alerting-setup.png)](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-external/alerting-setup-expanded.png#lightbox)
 
 ### Service degradation and failure alerting setup
 
@@ -215,7 +215,7 @@ Synthetic transactions can reference applications and APIs used for token acquis
 
 ### Dashboards: Operational telemetry and security insights
 
-Microsoft Entra External ID has built-in dashboards with useful telemetry from key areas such as authentication trends, MFA usage, and protections related to SMS verification. Use insights to maintain visibility into your identity system health and threat posture. For your deployment and operational strategy, we recommend you incorporate regular metrics monitoring. Detect anomalies, assess risk exposure, and ensure the effectiveness of security controls. Use the following table to see metrics and details. For more information, see [Gain insights into your app users' activity](../external-id/customers/how-to-user-insights).
+Microsoft Entra External ID has built-in dashboards with useful telemetry from key areas such as authentication trends, MFA usage, and protections related to SMS verification. Use insights to maintain visibility into your identity system health and threat posture. For your deployment and operational strategy, we recommend you incorporate regular metrics monitoring. Detect anomalies, assess risk exposure, and ensure the effectiveness of security controls. Use the following table to see metrics and details. For more information, see [Gain insights into your app users' activity](../external-id/customers/how-to-user-insights.md).
 
 | Metric | Details |
 | --- | --- |
@@ -225,9 +225,9 @@ Microsoft Entra External ID has built-in dashboards with useful telemetry from k
 
 ## Microsoft Entra External ID core offer and add-ons
 
-Microsoft Entra External ID pricing consists of a core offer and premium add-ons. Core offer billing is based on monthly active users ([MAUs](../external-id/external-identities-pricing)), the count of unique external users who authenticate to your tenants in a calendar month. A total comes from a combination of MAUs from workforce and external tenants linked to a subscription.
+Microsoft Entra External ID pricing consists of a core offer and premium add-ons. Core offer billing is based on monthly active users ([MAUs](../external-id/external-identities-pricing.md)), the count of unique external users who authenticate to your tenants in a calendar month. A total comes from a combination of MAUs from workforce and external tenants linked to a subscription.
 
-See more information on the [pricing structure and billing model for Microsoft Entra External ID](../external-id/external-identities-pricing).
+See more information on the [pricing structure and billing model for Microsoft Entra External ID](../external-id/external-identities-pricing.md).
 
 ### Costs and analysis
 
@@ -235,8 +235,8 @@ View incurred costs on the cost analysis area of the subscription/resource group
 
 In the [Microsoft Entra admin center](https://entra.microsoft.com), for the Microsoft Entra External ID tenant, use the usage and insight dashboard to view utilization details, even when usage is below the free tier.
 
-- Learn how to [list monthly activeUsers in Microsoft Graph](/en-us/graph/api/monthlyuserinsightmetricsroot-list-activeusers?view=graph-rest-beta&amp;tabs=http&amp;preserve-view=true).
-- See the graph resource types in [dailyUserInsightMetricsRoot resource type](/en-us/graph/api/resources/dailyuserinsightmetricsroot?view=graph-rest-beta&amp;preserve-view=true).
+- Learn how to [list monthly activeUsers in Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/monthlyuserinsightmetricsroot-list-activeusers?view=graph-rest-beta&tabs=http&preserve-view=true).
+- See the graph resource types in [dailyUserInsightMetricsRoot resource type](https://learn.microsoft.com/en-us/graph/api/resources/dailyuserinsightmetricsroot?view=graph-rest-beta&preserve-view=true).
 
     Note
 
@@ -246,15 +246,15 @@ The following table correlates metric and a Microsoft Graph reference.
 
 | Metric | Graph reference | Description |
 | --- | --- | --- |
-| activeUsers | [activeUsersMetric](/en-us/graph/api/resources/activeusersmetric?view=graph-rest-beta&amp;preserve-view=true) |  |
-| authentications | [authenticationsMetric](/en-us/graph/api/resources/authenticationsmetric?view=graph-rest-beta&amp;preserve-view=true) |  |
-| mfaCompletions | [mfaCompletionMetric](/en-us/graph/api/resources/mfacompletionmetric?view=graph-rest-beta&amp;preserve-view=true) |  |
-| signUps | [userSignUpMetric](/en-us/graph/api/resources/usersignupmetric?view=graph-rest-beta&amp;preserve-view=true) |  |
-| summary | [insightSummary](/en-us/graph/api/resources/insightsummary?view=graph-rest-beta&amp;preserve-view=true) |  |
-| userCount | [userCountMetric](/en-us/graph/api/resources/usercountmetric?view=graph-rest-beta&amp;preserve-view=true) |  |
+| activeUsers | [activeUsersMetric](https://learn.microsoft.com/en-us/graph/api/resources/activeusersmetric?view=graph-rest-beta&preserve-view=true) |  |
+| authentications | [authenticationsMetric](https://learn.microsoft.com/en-us/graph/api/resources/authenticationsmetric?view=graph-rest-beta&preserve-view=true) |  |
+| mfaCompletions | [mfaCompletionMetric](https://learn.microsoft.com/en-us/graph/api/resources/mfacompletionmetric?view=graph-rest-beta&preserve-view=true) |  |
+| signUps | [userSignUpMetric](https://learn.microsoft.com/en-us/graph/api/resources/usersignupmetric?view=graph-rest-beta&preserve-view=true) |  |
+| summary | [insightSummary](https://learn.microsoft.com/en-us/graph/api/resources/insightsummary?view=graph-rest-beta&preserve-view=true) |  |
+| userCount | [userCountMetric](https://learn.microsoft.com/en-us/graph/api/resources/usercountmetric?view=graph-rest-beta&preserve-view=true) |  |
 
 ### Usage & insights dashboard
 
 In the [Microsoft Entra admin center](https://entra.microsoft.com), under Monitoring and health, select **Usage & insights**. View user data, over time, and other areas such as authentication, and MFA usage.
 
-[![Diagram of the usage and insights dashboard.](media/deployment-external/usage-insights.png)](media/deployment-external/usage-insights-expanded.png#lightbox)
+[![Diagram of the usage and insights dashboard.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-external/usage-insights.png)](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-external/usage-insights-expanded.png#lightbox)

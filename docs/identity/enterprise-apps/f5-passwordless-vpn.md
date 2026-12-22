@@ -41,24 +41,24 @@ In this tutorial, learn how to integrate F5 BIG-IP based secure socket layer vir
 Enabling a BIG-IP SSL-VPN for Microsoft Entra single sign-on (SSO) provides many benefits, including:
 
 - Zero Trust governance through Microsoft Entra preauthentication and Conditional Access.
-    - [Conditional Access](../conditional-access/overview)
+    - [Conditional Access](../conditional-access/overview.md)
 - [Passwordless authentication](https://www.microsoft.com/security/business/identity/passwordless) to the VPN service
 - Identity and access management from a single control plane, the [Microsoft Entra admin center](https://entra.microsoft.com)
 
 To learn about more benefits, see
 
-- [F5 BIG-IP integration with Microsoft Entra ID](f5-integration)
-- [SSO in Microsoft Entra ID](what-is-single-sign-on)
+- [F5 BIG-IP integration with Microsoft Entra ID](f5-integration.md)
+- [SSO in Microsoft Entra ID](what-is-single-sign-on.md)
 
     Note
 
-    Classic VPNs remain network orientated, often providing little to no fine-grained access to corporate applications. We encourage a more identity-centric approach to achieve Zero Trust. Learn more: [Five steps for integrating all your apps with Microsoft Entra ID](../../fundamentals/five-steps-to-full-application-integration).
+    Classic VPNs remain network orientated, often providing little to no fine-grained access to corporate applications. We encourage a more identity-centric approach to achieve Zero Trust. Learn more: [Five steps for integrating all your apps with Microsoft Entra ID](../../fundamentals/five-steps-to-full-application-integration.md).
 
 ## Scenario description
 
 In this scenario, the BIG-IP Access Policy Manager (APM) instance of the SSL-VPN service is configured as a Security Assertion Markup Language (SAML) service provider (SP) and Microsoft Entra ID is the trusted SAML identity provider (IdP). Single sign-on (SSO) from Microsoft Entra ID is through claims-based authentication to the BIG-IP APM, a seamless virtual private network (VPN) access experience.
 
-![Diagram of integration architecture.](media/f5-passwordless-vpn/ssl-vpn-architecture.png)
+![Diagram of integration architecture.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/ssl-vpn-architecture.png)
 
 Note
 
@@ -70,10 +70,10 @@ Prior experience or knowledge of F5 BIG-IP isn't necessary, however, you need:
 
 - A Microsoft Entra subscription
     - If you don't have one, you can get an [Azure free account](https://azure.microsoft.com/trial/get-started-active-directory/)
-- User identities [synchronized from their on-premises directory](../hybrid/connect/how-to-connect-sync-whatis) to Microsoft Entra ID
+- User identities [synchronized from their on-premises directory](../hybrid/connect/how-to-connect-sync-whatis.md) to Microsoft Entra ID
 - One of the following roles: Cloud Application Administrator, or Application Administrator
 - BIG-IP infrastructure with client traffic routing to and from the BIG-IP
-    - Or [deploy a BIG-IP Virtual Edition into Azure](f5-bigip-deployment-guide)
+    - Or [deploy a BIG-IP Virtual Edition into Azure](f5-bigip-deployment-guide.md)
 - A record for the BIG-IP published VPN service in a public domain name server (DNS)
     - Or a test client localhost file while testing
 - The BIG-IP provisioned with the needed SSL certificates for publishing services over HTTPS
@@ -82,9 +82,9 @@ To improve the tutorial experience, you can learn industry-standard terminology 
 
 ## Add F5 BIG-IP from the Microsoft Entra gallery
 
-Set up a SAML federation trust between the BIG-IP to allow the Microsoft Entra BIG-IP to hand off the preauthentication and [Conditional Access](../conditional-access/overview) to Microsoft Entra ID, before it grants access to the published VPN service.
+Set up a SAML federation trust between the BIG-IP to allow the Microsoft Entra BIG-IP to hand off the preauthentication and [Conditional Access](../conditional-access/overview.md) to Microsoft Entra ID, before it grants access to the published VPN service.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**, then select **New application**.
 3. In the gallery, search for *F5* and select **F5 BIG-IP APM Microsoft Entra ID integration**.
 4. Enter a name for the application.
@@ -110,7 +110,7 @@ Set up a SAML federation trust between the BIG-IP to allow the Microsoft Entra B
 
     An SLO URL ensures a user session terminates, at BIG-IP and Microsoft Entra ID, after the user signs out. BIG-IP APM has an option to terminate all sessions when calling an application URL. Learn more on the F5 article, [K12056: Overview of the Logout URI Include option](https://support.f5.com/csp/article/K12056).
 
-![Screenshot of basic SAML configuration URLs.](media/f5-passwordless-vpn/basic-saml-configuration.png).
+![Screenshot of basic SAML configuration URLs.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/basic-saml-configuration.png).
 
 Note
 
@@ -120,9 +120,9 @@ From TMOS v16, the SAML SLO endpoint has changed to /saml/sp/profile/redirect/sl
 2. Skip the SSO test prompt.
 3. In **User Attributes & Claims** properties, observe the details.
 
-    ![Screenshot of user attributes and claims properties.](media/f5-passwordless-vpn/user-attributes-claims.png)
+    ![Screenshot of user attributes and claims properties.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/user-attributes-claims.png)
 
-You can add other claims to your BIG-IP published service. Claims defined in addition to the default set are issued if they're in Microsoft Entra ID. Define directory [roles or group](../hybrid/connect/how-to-connect-fed-group-claims) memberships against a user object in Microsoft Entra ID, before they can be issued as a claim.
+You can add other claims to your BIG-IP published service. Claims defined in addition to the default set are issued if they're in Microsoft Entra ID. Define directory [roles or group](../hybrid/connect/how-to-connect-fed-group-claims.md) memberships against a user object in Microsoft Entra ID, before they can be issued as a claim.
 
 SAML signing certificates created by Microsoft Entra ID have a lifespan of three years.
 
@@ -136,7 +136,7 @@ By default, Microsoft Entra ID issues tokens to users with granted access to a s
 4. In the **Users and groups** dialog, add the user groups authorized to access the VPN
 5. Select **Select** &gt; **Assign**.
 
-    ![Screenshot of the Add User option.](media/f5-passwordless-vpn/add-user-link.png)
+    ![Screenshot of the Add User option.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/add-user-link.png)
 
 You can set up BIG-IP APM to publish the SSL-VPN service. Configure it with corresponding properties to complete the trust for SAML preauthentication.
 
@@ -149,11 +149,11 @@ To complete federating the VPN service with Microsoft Entra ID, create the BIG-I
 1. Go to **Access** &gt; **Federation** &gt; **SAML Service Provider** &gt; **Local SP Services**.
 2. Select **Create**.
 
-    ![Screenshot of the Create option on the Local SP Services page.](media/f5-passwordless-vpn/bigip-saml-configuration.png)
+    ![Screenshot of the Create option on the Local SP Services page.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/bigip-saml-configuration.png)
 3. Enter a **Name** and the **Entity ID** defined in Microsoft Entra ID.
 4. Enter the Host fully qualified domain name (FQDN) to connect to the application.
 
-    ![Screenshot of Name and Entity entries.](media/f5-passwordless-vpn/create-new-saml-sp.png)
+    ![Screenshot of Name and Entity entries.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/create-new-saml-sp.png)
 
     Note
 
@@ -161,20 +161,20 @@ To complete federating the VPN service with Microsoft Entra ID, create the BIG-I
 5. Scroll down to select the new **SAML SP object**.
 6. Select **Bind/UnBind IDP Connectors**.
 
-    ![Screenshot of the Bind Unbind IDP Connections option on the Local SP Services page.](media/f5-passwordless-vpn/federation-local-sp-service.png)
+    ![Screenshot of the Bind Unbind IDP Connections option on the Local SP Services page.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/federation-local-sp-service.png)
 7. Select **Create New IDP Connector**.
 8. From the drop-down menu, select **From Metadata**
 
-    ![Screenshot of the From Metadata option on the Edit SAML IdPs page.](media/f5-passwordless-vpn/create-new-idp-connector.png)
+    ![Screenshot of the From Metadata option on the Edit SAML IdPs page.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/create-new-idp-connector.png)
 9. Browse to the federation metadata XML file you downloaded.
 10. For the APM object, provide an **Identity Provider Name** that represents the external SAML IdP.
 11. To select the new Microsoft Entra external IdP connector, select **Add New Row**.
 
-    ![Screenshot of SAML IdP Connectors option on the Edit SAML IdP page.](media/f5-passwordless-vpn/external-idp-connector.png)
+    ![Screenshot of SAML IdP Connectors option on the Edit SAML IdP page.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/external-idp-connector.png)
 12. Select **Update**.
 13. Select **OK**.
 
-    ![Screenshot of the Common, VPN Azure link on the Edit SAML IdPs page.](media/f5-passwordless-vpn/saml-idp-using-sp.png)
+    ![Screenshot of the Common, VPN Azure link on the Edit SAML IdPs page.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/saml-idp-using-sp.png)
 
 ### Webtop configuration
 
@@ -187,7 +187,7 @@ Enable the SSL-VPN to be offered to users via the BIG-IP web portal.
 5. Complete the remaining preferences.
 6. Select **Finished**.
 
-    ![Screenshot of name and type entries in General Properties.](media/f5-passwordless-vpn/webtop-configuration.png)
+    ![Screenshot of name and type entries in General Properties.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/webtop-configuration.png)
 
 ### VPN configuration
 
@@ -201,7 +201,7 @@ VPN elements control aspects of the overall service.
 6. Select **Add**.
 7. Select **Finished**.
 
-    ![Screenshot of name and member list entries in General Properties.](media/f5-passwordless-vpn/vpn-configuration.png)
+    ![Screenshot of name and member list entries in General Properties.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/vpn-configuration.png)
 
 A Network access list provisions the service with IP and DNS settings from the VPN pool, user routing permissions, and can launch applications.
 
@@ -210,12 +210,12 @@ A Network access list provisions the service with IP and DNS settings from the V
 3. Provide a name for the VPN access list and caption, for example, Contoso-VPN.
 4. Select **Finished**.
 
-    ![Screenshot of name entry in General Properties, and caption entry in Customization Settings for English.](media/f5-passwordless-vpn/vpn-configuration-network-access-list.png)
+    ![Screenshot of name entry in General Properties, and caption entry in Customization Settings for English.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/vpn-configuration-network-access-list.png)
 5. From the top ribbon, select **Network Settings**.
 6. For **Supported IP version**: IPV4.
 7. For **IPV4 Lease Pool**, select the VPN pool created, for example, Contoso\_vpn\_pool
 
-    ![Screenshot of the IPV4 Lease Pool entry in General Settings.](media/f5-passwordless-vpn/contoso-vpn-pool.png)
+    ![Screenshot of the IPV4 Lease Pool entry in General Settings.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/contoso-vpn-pool.png)
 
     Note
 
@@ -236,7 +236,7 @@ A BIG-IP connection profile is required to configure VPN client-type settings th
 3. Enter a profile name.
 4. Set the parent profile to **/Common/connectivity**, for example, Contoso\_VPN\_Profile.
 
-    ![Screenshot of Profile Name and Parent Name entries in Create New Connectivity Profile.](media/f5-passwordless-vpn/create-connectivity-profile.png)
+    ![Screenshot of Profile Name and Parent Name entries in Create New Connectivity Profile.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/create-connectivity-profile.png)
 
 ## Access profile configuration
 
@@ -249,18 +249,18 @@ An access policy enables the service for SAML authentication.
 5. Scroll down and add at least one language to the **Accepted Languages** list
 6. Select **Finished**.
 
-    ![Screenshot of Name, Profile Type, and Language entries on New Profile.](media/f5-passwordless-vpn/general-properties.png)
+    ![Screenshot of Name, Profile Type, and Language entries on New Profile.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/general-properties.png)
 7. In the new access profile, on the Per-Session Policy field, select **Edit**.
 8. The visual policy editor opens in a new tab.
 
-    ![Screenshot of the Edit option on Access Profiles, presession policies.](media/f5-passwordless-vpn/per-session-policy.png)
+    ![Screenshot of the Edit option on Access Profiles, presession policies.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/per-session-policy.png)
 9. Select the **+** sign.
 10. In the menu, select **Authentication** &gt; **SAML Auth**.
 11. Select **Add Item**.
 12. In the SAML authentication SP configuration, select the VPN SAML SP object you created
 13. Select **Save**.
 
-    ![Screenshot of the AAA Server entry under SAML Authentication SP, on the Properties tab.](media/f5-passwordless-vpn/saml-authentication.png)
+    ![Screenshot of the AAA Server entry under SAML Authentication SP, on the Properties tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/saml-authentication.png)
 14. For the Successful branch of SAML auth, select **+** .
 15. From the Assignment tab, select **Advanced Resource Assign**.
 16. Select **Add Item**.
@@ -269,22 +269,22 @@ An access policy enables the service for SAML authentication.
 19. In the window, select **Network Access**.
 20. Select the Network Access profile you created.
 
-    ![Screenshot of the Add new entry button on Resource Assignment, on the Properties tab.](media/f5-passwordless-vpn/add-new-entry.png)
+    ![Screenshot of the Add new entry button on Resource Assignment, on the Properties tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/add-new-entry.png)
 21. Go to the **Webtop** tab.
 22. Add the Webtop object you created.
 
-    ![Screenshot of the created webtop on the Webtop tab.](media/f5-passwordless-vpn/add-webtop-object.png)
+    ![Screenshot of the created webtop on the Webtop tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/add-webtop-object.png)
 23. Select **Update**.
 24. Select**Save**.
 25. To change the Successful branch, select the link in the upper **Deny** box.
 26. The Allow label appears.
 27. **Save**.
 
-    ![Screenshot of the Deny option on Access Policy.](media/f5-passwordless-vpn/vizual-policy-editor.png)
+    ![Screenshot of the Deny option on Access Policy.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/vizual-policy-editor.png)
 28. Select **Apply Access Policy**
 29. Close the visual policy editor tab.
 
-    ![Screenshot of the Apply Access Policy option.](media/f5-passwordless-vpn/access-policy-manager.png)
+    ![Screenshot of the Apply Access Policy option.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/access-policy-manager.png)
 
 ## Publish the VPN service
 
@@ -297,14 +297,14 @@ The APM requires a front-end virtual server to listen for clients connecting to 
 5. Set the Service Port to **443 HTTPS**.
 6. For **State**, ensure **Enabled** is selected.
 
-    ![Screenshot of Name and Destination Address or Mask entries on General Properties.](media/f5-passwordless-vpn/new-virtual-server.png)
+    ![Screenshot of Name and Destination Address or Mask entries on General Properties.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/new-virtual-server.png)
 7. Set the **HTTP Profile** to **http**.
 8. Add the SSL Profile (Client) for the public SSL certificate you created.
 
-    ![Screenshot of HTTP Profile entry for client, and SSL Profile selected entries for client.](media/f5-passwordless-vpn/ssl-profile.png)
+    ![Screenshot of HTTP Profile entry for client, and SSL Profile selected entries for client.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/ssl-profile.png)
 9. To use the created VPN objects, under Access Policy, set the **Access Profile** and **Connectivity Profile**.
 
-    ![Screenshot of Access Profile and Connectivity Profile entries on Access Policy.](media/f5-passwordless-vpn/access-policy.png)
+    ![Screenshot of Access Profile and Connectivity Profile entries on Access Policy.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-passwordless-vpn/access-policy.png)
 10. Select **Finished**.
 
 Your SSL-VPN service is published and accessible via SHA, either with its URL or through Microsoft application portals.

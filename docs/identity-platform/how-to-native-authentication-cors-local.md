@@ -38,15 +38,15 @@ Configure a local Cross-Origin Resource Sharing (CORS) proxy for browser develop
 
 CORS applies to browser API calls from single-page applications with Embedded native authentication and Bring Your Own UX (BYO UX) websites. Native Android and iOS HTTP clients don't need this CORS proxy.
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 **Authentication approach:** Embedded native authentication.
 
 ## Prerequisites
 
-- An external tenant and a [configured application](how-to-native-authentication-configure-app).
-- A [tenant-verified custom authentication domain](../external-id/customers/how-to-custom-url-domain), such as `login.contoso.com`, and the tenant GUID.
-- Node.js and npm versions that meet the [Angular prerequisites](tutorial-native-authentication-angular#prerequisites) or [React Next.js prerequisites](tutorial-native-authentication-react#prerequisites) for your chosen sample.
+- An external tenant and a [configured application](how-to-native-authentication-configure-app.md).
+- A [tenant-verified custom authentication domain](../external-id/customers/how-to-custom-url-domain.md), such as `login.contoso.com`, and the tenant GUID.
+- Node.js and npm versions that meet the [Angular prerequisites](tutorial-native-authentication-angular.md#prerequisites) or [React Next.js prerequisites](tutorial-native-authentication-react.md#prerequisites) for your chosen sample.
 - An Angular or React Next.js sample checkout from the [JavaScript sample repository](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples).
 - Port 3001 available for the proxy.
 
@@ -241,7 +241,7 @@ Start the proxy from the sample directory and keep its terminal running. The exa
 
 ## Route the browser's requests
 
-Use the local proxy for browser transport without changing the service authority. The JavaScript SDK resolves returned HAL links, including absolute links, against the origin of `customAuth.authApiProxyUrl`, preserving their paths and query strings. For production SDK integration, use [CORS policy on the custom-domain edge](how-to-native-authentication-cors-front-door) and see [SDK compatibility](how-to-migrate-native-authentication-v1-v2#sdk-compatibility).
+Use the local proxy for browser transport without changing the service authority. The JavaScript SDK resolves returned HAL links, including absolute links, against the origin of `customAuth.authApiProxyUrl`, preserving their paths and query strings. For production SDK integration, use [CORS policy on the custom-domain edge](how-to-native-authentication-cors-front-door.md) and see [SDK compatibility](how-to-migrate-native-authentication-v1-v2.md#sdk-compatibility).
 
 1. Open `src/app/config/auth-config.ts` for Angular or `src/config/auth-config.ts` for React Next.js. Keep `auth.authority` set to your external tenant's service authority.
 2. Set `customAuth.authApiProxyUrl` to `http://localhost:3001/api`.
@@ -318,7 +318,7 @@ This implementation answers validated preflight locally with HTTP `204`. The ser
 3. Confirm that the proxy preserves upstream non-success status codes, response bodies, and applicable retry headers.
 4. Confirm that a redirect or unreachable upstream produces an explicit proxy failure. Check `Cache-Control: no-store` and keep authentication bodies out of diagnostics.
 
-Don't change the loopback binding to publish this development server. For shared hosting, use a deployment that meets the [shared proxy contract](concept-native-authentication-cors#proxy-contract).
+Don't change the loopback binding to publish this development server. For shared hosting, use a deployment that meets the [shared proxy contract](concept-native-authentication-cors.md#proxy-contract).
 
 ## Clean up resources
 

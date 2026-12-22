@@ -39,7 +39,7 @@ Microsoft Entra B2B collaboration is currently subject to the limitations descri
 
 ## Possible double multifactor authentication
 
-With Microsoft Entra B2B, you can enforce multifactor authentication at the resource organization (the inviting organization). The reasons for this approach are detailed in [Conditional Access for B2B collaboration users](authentication-conditional-access). If a partner already has multifactor authentication set up and enforced, their users might have to perform the authentication once in their home organization and then again in yours.
+With Microsoft Entra B2B, you can enforce multifactor authentication at the resource organization (the inviting organization). The reasons for this approach are detailed in [Conditional Access for B2B collaboration users](authentication-conditional-access.md). If a partner already has multifactor authentication set up and enforced, their users might have to perform the authentication once in their home organization and then again in yours.
 
 ## Instant-on
 
@@ -47,4 +47,4 @@ In the B2B collaboration flows, we add users to the directory and dynamically up
 
 ## Microsoft Entra directories
 
-Microsoft Entra B2B is subject to Microsoft Entra service directory limits. For details about the number of directories a user can create and the number of directories to which a user or guest user can belong, see [Microsoft Entra service limits and restrictions](../identity/users/directory-service-limits-restrictions).
+Microsoft Entra B2B is subject to Microsoft Entra service directory limits. For details about the number of directories a user can create and the number of directories to which a user or guest user can belong, see [Microsoft Entra service limits and restrictions](../identity/users/directory-service-limits-restrictions.md).

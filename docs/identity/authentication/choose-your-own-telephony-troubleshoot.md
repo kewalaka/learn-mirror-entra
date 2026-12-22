@@ -56,7 +56,7 @@ Each request passes through four stages, and each stage is recorded in its own l
 3. Set the **Date range**, and add these filters: **Service: Azure MFA** and **Category: Authentication**.
 4. Leave **Activity** set to **All** so you see both successful and failed requests.
 
-[![Screenshot of Audit logs filtered by Service Azure MFA and Category Authentication, showing CyotDeliverySucceeded and CyotDeliveryFailed activities.](media/choose-your-own-telephony-troubleshoot/audit-logs.png)](media/choose-your-own-telephony-troubleshoot/audit-logs.png#lightbox)
+[![Screenshot of Audit logs filtered by Service Azure MFA and Category Authentication, showing CyotDeliverySucceeded and CyotDeliveryFailed activities.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-troubleshoot/audit-logs.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-troubleshoot/audit-logs.png#lightbox)
 
 Select the request to open **Audit Log Details**, and note these values:
 
@@ -69,7 +69,7 @@ Select the request to open **Audit Log Details**, and note these values:
 | Correlation ID | The identifier to share with support. |
 | FailureReason | Why a failed request didn't complete. |
 
-[![Screenshot of Audit Log Details for CyotDeliverySucceeded with DeliveryMethod Cyot and Channel Voice.](media/choose-your-own-telephony-troubleshoot/audit-log-details.png)](media/choose-your-own-telephony-troubleshoot/audit-log-details.png#lightbox)
+[![Screenshot of Audit Log Details for CyotDeliverySucceeded with DeliveryMethod Cyot and Channel Voice.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-troubleshoot/audit-log-details.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-troubleshoot/audit-log-details.png#lightbox)
 
 ## Check sign-in logs
 
@@ -122,7 +122,7 @@ When a request times out, check your provider's records before you try again. Yo
 
 | Contact | Covers | How to reach |
 | --- | --- | --- |
-| Microsoft support | Authentication method policy, Microsoft Entra authentication, and the request to your endpoint | [Get support for Microsoft Entra](/en-us/entra/fundamentals/how-to-get-support) |
+| Microsoft support | Authentication method policy, Microsoft Entra authentication, and the request to your endpoint | [Get support for Microsoft Entra](../../fundamentals/how-to-get-support.md) |
 | Your Azure team | Your Function App, its configuration, and Azure resources | Internal. For Azure platform issues, contact Azure support. |
 | Your telephony provider | Provider account, delivery, fraud controls, and usage charges | For CYOT, use the provider's [Microsoft Security Store](https://securitystore.microsoft.com/) listing. For BYOT, use support details supplied directly by your provider. |
 

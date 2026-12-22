@@ -38,40 +38,40 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-This article describes the key steps to configure cross-tenant synchronization using Microsoft Graph PowerShell or Microsoft Graph API. When configured, Microsoft Entra ID automatically provisions and de-provisions B2B users in your target tenant. For detailed steps using the Microsoft Entra admin center, see [Configure cross-tenant synchronization](cross-tenant-synchronization-configure).
+This article describes the key steps to configure cross-tenant synchronization using Microsoft Graph PowerShell or Microsoft Graph API. When configured, Microsoft Entra ID automatically provisions and de-provisions B2B users in your target tenant. For detailed steps using the Microsoft Entra admin center, see [Configure cross-tenant synchronization](cross-tenant-synchronization-configure.md).
 
-[![Diagram that shows cross-tenant synchronization between source tenant and target tenant.](media/common/configure-diagram.png)](media/common/configure-diagram.png#lightbox)
+[![Diagram that shows cross-tenant synchronization between source tenant and target tenant.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/common/configure-diagram.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/common/configure-diagram.png#lightbox)
 
 ## Prerequisites
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
-- Microsoft Entra ID P1 or P2 license. For more information, see [License requirements](cross-tenant-synchronization-overview#license-requirements).
-- [Security Administrator](../role-based-access-control/permissions-reference#security-administrator) role to configure cross-tenant access settings.
-- [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator) role to configure cross-tenant synchronization.
-- [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator) or [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) role to assign users to a configuration and to delete a configuration.
-- [Privileged Role Administrator](../role-based-access-control/permissions-reference#privileged-role-administrator) role to consent to required permissions.
+- Microsoft Entra ID P1 or P2 license. For more information, see [License requirements](cross-tenant-synchronization-overview.md#license-requirements).
+- [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator) role to configure cross-tenant access settings.
+- [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role to configure cross-tenant synchronization.
+- [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) or [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role to assign users to a configuration and to delete a configuration.
+- [Privileged Role Administrator](../role-based-access-control/permissions-reference.md#privileged-role-administrator) role to consent to required permissions.
 
-![Icon for the target tenant.](../../media/common/icons/entra-id.png)**Target tenant**
+![Icon for the target tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)**Target tenant**
 
-- Microsoft Entra ID P1 or P2 license. For more information, see [License requirements](cross-tenant-synchronization-overview#license-requirements).
-- [Security Administrator](../role-based-access-control/permissions-reference#security-administrator) role to configure cross-tenant access settings.
-- [Privileged Role Administrator](../role-based-access-control/permissions-reference#privileged-role-administrator) role to consent to required permissions.
+- Microsoft Entra ID P1 or P2 license. For more information, see [License requirements](cross-tenant-synchronization-overview.md#license-requirements).
+- [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator) role to configure cross-tenant access settings.
+- [Privileged Role Administrator](../role-based-access-control/permissions-reference.md#privileged-role-administrator) role to consent to required permissions.
 
 ## Step 1: Sign in to the target tenant
 
-![Icon for the target tenant.](../../media/common/icons/entra-id.png)**Target tenant**
+![Icon for the target tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)**Target tenant**
 
 # [PowerShell](#tab/ms-powershell)
 1. Start PowerShell.
-2. If necessary, install the [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation).
+2. If necessary, install the [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 3. Get the tenant ID of the source and target tenants and initialize variables.
 
     ```powershell
     $SourceTenantId = "<SourceTenantId>"
     $TargetTenantId = "<TargetTenantId>"
     ```
-4. Use the [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) command to sign in to the target tenant and consent to the following required permissions.
+4. Use the [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) command to sign in to the target tenant and consent to the following required permissions.
 
     - `Policy.Read.All`
     - `Policy.ReadWrite.CrossTenantAccess`
@@ -87,7 +87,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
 2. Sign in to the target tenant.
 3. Select your profile and then select **Consent to permissions**.
 
-    [![Screenshot of Microsoft Graph Explorer profile with Consent to permissions link.](media/cross-tenant-synchronization-configure-graph/graph-explorer-profile.png)](media/cross-tenant-synchronization-configure-graph/graph-explorer-profile.png#lightbox)
+    [![Screenshot of Microsoft Graph Explorer profile with Consent to permissions link.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure-graph/graph-explorer-profile.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure-graph/graph-explorer-profile.png#lightbox)
 4. Consent to the following required permissions.
 
     - `Policy.Read.All`
@@ -101,10 +101,10 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
 
 ## Step 2: Enable user synchronization in the target tenant
 
-![Icon for the target tenant.](../../media/common/icons/entra-id.png)**Target tenant**
+![Icon for the target tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)**Target tenant**
 
 # [PowerShell](#tab/ms-powershell)
-1. In the target tenant, use the [New-MgPolicyCrossTenantAccessPolicyPartner](/en-us/powershell/module/microsoft.graph.identity.signins/new-mgpolicycrosstenantaccesspolicypartner) command to create a new partner configuration in a cross-tenant access policy between the target tenant and the source tenant. Use the source tenant ID in the request.
+1. In the target tenant, use the [New-MgPolicyCrossTenantAccessPolicyPartner](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/new-mgpolicycrosstenantaccesspolicypartner) command to create a new partner configuration in a cross-tenant access policy between the target tenant and the source tenant. Use the source tenant ID in the request.
 
     If you get the error `New-MgPolicyCrossTenantAccessPolicyPartner_Create: Another object with the same value for property tenantId already exists`, you might already have an existing configuration. For more information, see Symptom - New-MgPolicyCrossTenantAccessPolicyPartner_Create error.
 
@@ -131,7 +131,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
                                    System.Collections.Generic.Dictionary`2[System.String,System.Object]], [protectedContentSharing,
                                    System.Collections.Generic.Dictionary`2[System.String,System.Object]]}
     ```
-2. Use the [Invoke-MgGraphRequest](/en-us/powershell/microsoftgraph/authentication-commands#using-invoke-mggraphrequest) command to enable user synchronization in the target tenant.
+2. Use the [Invoke-MgGraphRequest](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-invoke-mggraphrequest) command to enable user synchronization in the target tenant.
 
     If you get a `Request_MultipleObjectsWithSameKeyValue` error, you might already have an existing policy. For more information, see Symptom - Request_MultipleObjectsWithSameKeyValue error.
 
@@ -143,7 +143,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
     }
     Invoke-MgGraphRequest -Method PUT -Uri "https://graph.microsoft.com/v1.0/policies/crossTenantAccessPolicy/partners/$SourceTenantId/identitySynchronization" -Body $Params
     ```
-3. Use the [Get-MgPolicyCrossTenantAccessPolicyPartnerIdentitySynchronization](/en-us/powershell/module/microsoft.graph.identity.signins/get-mgpolicycrosstenantaccesspolicypartneridentitysynchronization) command to verify `IsSyncAllowed` is set to True.
+3. Use the [Get-MgPolicyCrossTenantAccessPolicyPartnerIdentitySynchronization](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgpolicycrosstenantaccesspolicypartneridentitysynchronization) command to verify `IsSyncAllowed` is set to True.
 
     ```powershell
     (Get-MgPolicyCrossTenantAccessPolicyPartnerIdentitySynchronization -CrossTenantAccessPolicyConfigurationPartnerTenantId $SourceTenantId).UserSyncInbound
@@ -156,7 +156,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
     ```
 
 # [Microsoft Graph](#tab/ms-graph)
-1. In the target tenant, use the [Create crossTenantAccessPolicyConfigurationPartner](/en-us/graph/api/crosstenantaccesspolicy-post-partners) API to create a new partner configuration in a cross-tenant access policy between the target tenant and the source tenant. Use the source tenant ID in the request.
+1. In the target tenant, use the [Create crossTenantAccessPolicyConfigurationPartner](https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicy-post-partners) API to create a new partner configuration in a cross-tenant access policy between the target tenant and the source tenant. Use the source tenant ID in the request.
 
     If you get a `Request_MultipleObjectsWithSameKeyValue` error, you might already have an existing configuration. For more information, see Symptom - Request_MultipleObjectsWithSameKeyValue error.
 
@@ -199,7 +199,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
       }
     }
     ```
-2. Use the [Create identitySynchronization](/en-us/graph/api/crosstenantaccesspolicyconfigurationpartner-put-identitysynchronization) API to enable user synchronization in the target tenant.
+2. Use the [Create identitySynchronization](https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationpartner-put-identitysynchronization) API to enable user synchronization in the target tenant.
 
     If you get a `Request_MultipleObjectsWithSameKeyValue` error, you might already have an existing policy. For more information, see Symptom - Request_MultipleObjectsWithSameKeyValue error.
 
@@ -228,10 +228,10 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
 
 ## Step 3: Automatically redeem invitations in the target tenant
 
-![Icon for the target tenant.](../../media/common/icons/entra-id.png)**Target tenant**
+![Icon for the target tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)**Target tenant**
 
 # [PowerShell](#tab/ms-powershell)
-1. In the target tenant, use the [Update-MgPolicyCrossTenantAccessPolicyPartner](/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicycrosstenantaccesspolicypartner) command to automatically redeem invitations and suppress consent prompts for inbound access.
+1. In the target tenant, use the [Update-MgPolicyCrossTenantAccessPolicyPartner](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicycrosstenantaccesspolicypartner) command to automatically redeem invitations and suppress consent prompts for inbound access.
 
     ```powershell
     $AutomaticUserConsentSettings = @{
@@ -241,7 +241,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
     ```
 
 # [Microsoft Graph](#tab/ms-graph)
-1. In the target tenant, use the [Update crossTenantAccessPolicyConfigurationPartner](/en-us/graph/api/crosstenantaccesspolicyconfigurationpartner-update) API to automatically redeem invitations and suppress consent prompts for inbound access.
+1. In the target tenant, use the [Update crossTenantAccessPolicyConfigurationPartner](https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationpartner-update) API to automatically redeem invitations and suppress consent prompts for inbound access.
 
     **Request**
 
@@ -268,7 +268,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
 
 ## Step 4: Sign in to the source tenant
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 # [PowerShell](#tab/ms-powershell)
 1. Start an instance of PowerShell.
@@ -278,7 +278,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
     $SourceTenantId = "<SourceTenantId>"
     $TargetTenantId = "<TargetTenantId>"
     ```
-3. Use the [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) command to sign in to the source tenant and consent to the following required permissions.
+3. Use the [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) command to sign in to the source tenant and consent to the following required permissions.
 
     - `Policy.Read.All`
     - `Policy.ReadWrite.CrossTenantAccess`
@@ -307,10 +307,10 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
 
 ## Step 5: Automatically redeem invitations in the source tenant
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 # [PowerShell](#tab/ms-powershell)
-1. In the source tenant, use the [New-MgPolicyCrossTenantAccessPolicyPartner](/en-us/powershell/module/microsoft.graph.identity.signins/new-mgpolicycrosstenantaccesspolicypartner) command to create a new partner configuration in a cross-tenant access policy between the source tenant and the target tenant. Use the target tenant ID in the request.
+1. In the source tenant, use the [New-MgPolicyCrossTenantAccessPolicyPartner](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/new-mgpolicycrosstenantaccesspolicypartner) command to create a new partner configuration in a cross-tenant access policy between the source tenant and the target tenant. Use the target tenant ID in the request.
 
     If you get the error `New-MgPolicyCrossTenantAccessPolicyPartner_Create: Another object with the same value for property tenantId already exists`, you might already have an existing configuration. For more information, see Symptom - New-MgPolicyCrossTenantAccessPolicyPartner_Create error.
 
@@ -338,7 +338,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
                                    System.Collections.Generic.Dictionary`2[System.String,System.Object]]}
     
     ```
-2. Use the [Update-MgPolicyCrossTenantAccessPolicyPartner](/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicycrosstenantaccesspolicypartner) command to automatically redeem invitations and suppress consent prompts for outbound access.
+2. Use the [Update-MgPolicyCrossTenantAccessPolicyPartner](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicycrosstenantaccesspolicypartner) command to automatically redeem invitations and suppress consent prompts for outbound access.
 
     ```powershell
     $AutomaticUserConsentSettings = @{
@@ -348,7 +348,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
     ```
 
 # [Microsoft Graph](#tab/ms-graph)
-1. In the source tenant, use the [Create crossTenantAccessPolicyConfigurationPartner](/en-us/graph/api/crosstenantaccesspolicy-post-partners) API to create a new partner configuration in a cross-tenant access policy between the source tenant and the target tenant. Use the target tenant ID in the request.
+1. In the source tenant, use the [Create crossTenantAccessPolicyConfigurationPartner](https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicy-post-partners) API to create a new partner configuration in a cross-tenant access policy between the source tenant and the target tenant. Use the target tenant ID in the request.
 
     If you get a `Request_MultipleObjectsWithSameKeyValue` error, you might already have an existing configuration. For more information, see Symptom - Request_MultipleObjectsWithSameKeyValue error.
 
@@ -391,7 +391,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
       }
     }
     ```
-2. Use the [Update crossTenantAccessPolicyConfigurationPartner](/en-us/graph/api/crosstenantaccesspolicyconfigurationpartner-update) API to automatically redeem invitations and suppress consent prompts for outbound access.
+2. Use the [Update crossTenantAccessPolicyConfigurationPartner](https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationpartner-update) API to automatically redeem invitations and suppress consent prompts for outbound access.
 
     **Request**
 
@@ -417,15 +417,15 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
 
 ## Step 6: Create a configuration application in the source tenant
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 # [PowerShell](#tab/ms-powershell)
-1. In the source tenant, use the [Invoke-MgInstantiateApplicationTemplate](/en-us/powershell/module/microsoft.graph.applications/invoke-mginstantiateapplicationtemplate) command to add an instance of a configuration application from the Microsoft Entra application gallery into your tenant.
+1. In the source tenant, use the [Invoke-MgInstantiateApplicationTemplate](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/invoke-mginstantiateapplicationtemplate) command to add an instance of a configuration application from the Microsoft Entra application gallery into your tenant.
 
     ```powershell
     Invoke-MgInstantiateApplicationTemplate -ApplicationTemplateId "518e5f48-1fc8-4c48-9387-9fdf28b0dfe7" -DisplayName "Fabrikam"
     ```
-2. Use the [Get-MgServicePrincipal](/en-us/powershell/module/microsoft.graph.applications/get-mgserviceprincipal) command to get the service principal ID and app role ID.
+2. Use the [Get-MgServicePrincipal](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/get-mgserviceprincipal) command to get the service principal ID and app role ID.
 
     ```powershell
     Get-MgServicePrincipal -Filter "DisplayName eq 'Fabrikam'" | Format-List
@@ -479,7 +479,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
     ```
 
 # [Microsoft Graph](#tab/ms-graph)
-1. In the source tenant, use the [applicationTemplate: instantiate](/en-us/graph/api/applicationtemplate-instantiate) API to add an instance of a configuration application from the Microsoft Entra application gallery into your tenant.
+1. In the source tenant, use the [applicationTemplate: instantiate](https://learn.microsoft.com/en-us/graph/api/applicationtemplate-instantiate) API to add an instance of a configuration application from the Microsoft Entra application gallery into your tenant.
 
     **Request**
 
@@ -655,10 +655,10 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
 
 ## Step 7: Test the connection to the target tenant
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 # [PowerShell](#tab/ms-powershell)
-1. In the source tenant, use the [Invoke-MgGraphRequest](/en-us/powershell/microsoftgraph/authentication-commands#using-invoke-mggraphrequest) command to test the connection to the target tenant and validate the credentials.
+1. In the source tenant, use the [Invoke-MgGraphRequest](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-invoke-mggraphrequest) command to test the connection to the target tenant and validate the credentials.
 
     ```powershell
     $Params = @{
@@ -679,7 +679,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
     ```
 
 # [Microsoft Graph](#tab/ms-graph)
-1. In the source tenant, use the [synchronizationJob: validateCredentials](/en-us/graph/api/synchronization-synchronizationjob-validatecredentials) API to test the connection to the target tenant and validate the credentials.
+1. In the source tenant, use the [synchronizationJob: validateCredentials](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-validatecredentials) API to test the connection to the target tenant and validate the credentials.
 
     **Request**
 
@@ -713,7 +713,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
 
 ## Step 8: Create a provisioning job in the source tenant
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 In the source tenant, to enable provisioning, create a provisioning job.
 
@@ -721,7 +721,7 @@ In the source tenant, to enable provisioning, create a provisioning job.
 1. Determine the synchronization template to use, such as `Azure2Azure`.
 
     A template has pre-configured synchronization settings.
-2. In the source tenant, use the [New-MgServicePrincipalSynchronizationJob](/en-us/powershell/module/microsoft.graph.applications/new-mgserviceprincipalsynchronizationjob) command to create a provisioning job based on a template.
+2. In the source tenant, use the [New-MgServicePrincipalSynchronizationJob](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/new-mgserviceprincipalsynchronizationjob) command to create a provisioning job based on a template.
 
     ```powershell
     New-MgServicePrincipalSynchronizationJob -ServicePrincipalId $ServicePrincipalId -TemplateId "Azure2Azure" | Format-List
@@ -744,10 +744,10 @@ In the source tenant, to enable provisioning, create a provisioning job.
     ```
 
 # [Microsoft Graph](#tab/ms-graph)
-1. Determine the [synchronization template](/en-us/graph/api/resources/synchronization-synchronizationtemplate) to use, such as `Azure2Azure`.
+1. Determine the [synchronization template](https://learn.microsoft.com/en-us/graph/api/resources/synchronization-synchronizationtemplate) to use, such as `Azure2Azure`.
 
     A template has pre-configured synchronization settings.
-2. In the source tenant, use the [Create synchronizationJob](/en-us/graph/api/synchronization-synchronization-post-jobs) API to create a provisioning job based on a template.
+2. In the source tenant, use the [Create synchronizationJob](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronization-post-jobs) API to create a provisioning job based on a template.
 
     **Request**
 
@@ -807,10 +807,10 @@ In the source tenant, to enable provisioning, create a provisioning job.
 
 ## Step 9: Save your credentials
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 # [PowerShell](#tab/ms-powershell)
-1. In the source tenant, use the [Invoke-MgGraphRequest](/en-us/powershell/microsoftgraph/authentication-commands#using-invoke-mggraphrequest) command to save your credentials.
+1. In the source tenant, use the [Invoke-MgGraphRequest](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-invoke-mggraphrequest) command to save your credentials.
 
     ```powershell
     $Params = @{
@@ -829,7 +829,7 @@ In the source tenant, to enable provisioning, create a provisioning job.
     ```
 
 # [Microsoft Graph](#tab/ms-graph)
-1. In the source tenant, use the [Add synchronization secrets](/en-us/graph/api/synchronization-serviceprincipal-put-synchronization) API to save your credentials.
+1. In the source tenant, use the [Add synchronization secrets](https://learn.microsoft.com/en-us/graph/api/synchronization-serviceprincipal-put-synchronization) API to save your credentials.
 
     **Request**
 
@@ -869,12 +869,12 @@ In the source tenant, to enable provisioning, create a provisioning job.
 
 ## Step 10: Assign a user to the configuration
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 For cross-tenant synchronization to work, at least one internal user must be assigned to the configuration.
 
 # [PowerShell](#tab/ms-powershell)
-1. In the source tenant, use the [New-MgServicePrincipalAppRoleAssignedTo](/en-us/powershell/module/microsoft.graph.applications/new-mgserviceprincipalapproleassignedto) command to assign an internal user to the configuration.
+1. In the source tenant, use the [New-MgServicePrincipalAppRoleAssignedTo](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/new-mgserviceprincipalapproleassignedto) command to assign an internal user to the configuration.
 
     ```powershell
     $Params = @{
@@ -899,7 +899,7 @@ For cross-tenant synchronization to work, at least one internal user must be ass
     ```
 
 # [Microsoft Graph](#tab/ms-graph)
-1. In the source tenant, use the [Grant an appRoleAssignment for a service principal](/en-us/graph/api/serviceprincipal-post-approleassignedto) API to assign an internal user to the configuration.
+1. In the source tenant, use the [Grant an appRoleAssignment for a service principal](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-post-approleassignedto) API to assign an internal user to the configuration.
 
     **Request**
 
@@ -937,12 +937,12 @@ For cross-tenant synchronization to work, at least one internal user must be ass
 
 ## Step 11: Test provision on demand
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 Now that you have a configuration, you can test on-demand provisioning with one of your users.
 
 # [PowerShell](#tab/ms-powershell)
-1. In the source tenant, use the [Get-MgServicePrincipalSynchronizationJobSchema](/en-us/powershell/module/microsoft.graph.applications/get-mgserviceprincipalsynchronizationjobschema) command to get the schema rule ID.
+1. In the source tenant, use the [Get-MgServicePrincipalSynchronizationJobSchema](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/get-mgserviceprincipalsynchronizationjobschema) command to get the schema rule ID.
 
     ```powershell
     $SynchronizationSchema = Get-MgServicePrincipalSynchronizationJobSchema -ServicePrincipalId $ServicePrincipalId -SynchronizationJobId $JobId
@@ -967,7 +967,7 @@ Now that you have a configuration, you can test on-demand provisioning with one 
     ```powershell
     $RuleId = "<RuleId>"
     ```
-3. Use the [New-MgServicePrincipalSynchronizationJobOnDemand](/en-us/powershell/module/microsoft.graph.applications/new-mgserviceprincipalsynchronizationjobondemand) command to provision a test user on demand.
+3. Use the [New-MgServicePrincipalSynchronizationJobOnDemand](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/new-mgserviceprincipalsynchronizationjobondemand) command to provision a test user on demand.
 
     ```powershell
     $Params = @{
@@ -996,7 +996,7 @@ Now that you have a configuration, you can test on-demand provisioning with one 
     ```
 
 # [Microsoft Graph](#tab/ms-graph)
-1. In the source tenant, use the [Get synchronizationSchema](/en-us/graph/api/synchronization-synchronizationschema-get) API to get the schema rule ID.
+1. In the source tenant, use the [Get synchronizationSchema](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationschema-get) API to get the schema rule ID.
 
     **Request**
 
@@ -1025,7 +1025,7 @@ Now that you have a configuration, you can test on-demand provisioning with one 
     
                 ...
     ```
-2. In the source tenant, use the [synchronizationJob: provisionOnDemand](/en-us/graph/api/synchronization-synchronizationjob-provisionondemand) API to provision a test user on demand.
+2. In the source tenant, use the [synchronizationJob: provisionOnDemand](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-provisionondemand) API to provision a test user on demand.
 
     **Request**
 
@@ -1063,17 +1063,17 @@ Now that you have a configuration, you can test on-demand provisioning with one 
 
 ## Step 12: Start the provisioning job
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 # [PowerShell](#tab/ms-powershell)
-1. Now that the provisioning job is configured, in the source tenant, use the [Start-MgServicePrincipalSynchronizationJob](/en-us/powershell/module/microsoft.graph.applications/start-mgserviceprincipalsynchronizationjob) command to start the provisioning job.
+1. Now that the provisioning job is configured, in the source tenant, use the [Start-MgServicePrincipalSynchronizationJob](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/start-mgserviceprincipalsynchronizationjob) command to start the provisioning job.
 
     ```powershell
     Start-MgServicePrincipalSynchronizationJob -ServicePrincipalId $ServicePrincipalId -SynchronizationJobId $JobId
     ```
 
 # [Microsoft Graph](#tab/ms-graph)
-1. Now that the provisioning job is configured, in the source tenant, use the [Start synchronizationJob](/en-us/graph/api/synchronization-synchronizationjob-start) API to start the provisioning job.
+1. Now that the provisioning job is configured, in the source tenant, use the [Start synchronizationJob](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-start) API to start the provisioning job.
 
     **Request**
 
@@ -1091,10 +1091,10 @@ Now that you have a configuration, you can test on-demand provisioning with one 
 
 ## Step 13: Monitor provisioning
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 # [PowerShell](#tab/ms-powershell)
-1. Now that the provisioning job is running, in the source tenant, use the [Get-MgServicePrincipalSynchronizationJob](/en-us/powershell/module/microsoft.graph.applications/get-mgserviceprincipalsynchronizationjob) command to monitor the progress of the current provisioning cycle as well as statistics to date such as the number of users and groups that have been created in the target system.
+1. Now that the provisioning job is running, in the source tenant, use the [Get-MgServicePrincipalSynchronizationJob](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/get-mgserviceprincipalsynchronizationjob) command to monitor the progress of the current provisioning cycle as well as statistics to date such as the number of users and groups that have been created in the target system.
 
     ```powershell
     Get-MgServicePrincipalSynchronizationJob -ServicePrincipalId $ServicePrincipalId -SynchronizationJobId $JobId | Format-List
@@ -1110,7 +1110,7 @@ Now that you have a configuration, you can test on-demand provisioning with one 
     AdditionalProperties       : {[@odata.context, https://graph.microsoft.com/v1.0/$metadata#servicePrincipals('<ServicePrincipalId>')/synchro
                                  nization/jobs/$entity]}
     ```
-2. In addition to monitoring the status of the provisioning job, use the [Get-MgAuditLogProvisioning](/en-us/powershell/module/microsoft.graph.reports/get-mgauditlogprovisioning) command to retrieve the provisioning logs and get all the provisioning events that occur. For example, query for a particular user and determine if they were successfully provisioned.
+2. In addition to monitoring the status of the provisioning job, use the [Get-MgAuditLogProvisioning](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.reports/get-mgauditlogprovisioning) command to retrieve the provisioning logs and get all the provisioning events that occur. For example, query for a particular user and determine if they were successfully provisioned.
 
     ```powershell
     Get-MgAuditLogDirectoryAudit | Select -First 10 | Format-List
@@ -1162,7 +1162,7 @@ Now that you have a configuration, you can test on-demand provisioning with one 
     ```
 
 # [Microsoft Graph](#tab/ms-graph)
-1. Now that the provisioning job is running, in the source tenant, use the [Get synchronizationJob](/en-us/graph/api/synchronization-synchronizationjob-get) API to monitor the progress of the current provisioning cycle as well as statistics to date such as the number of users and groups that have been created in the target system.
+1. Now that the provisioning job is running, in the source tenant, use the [Get synchronizationJob](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-get) API to monitor the progress of the current provisioning cycle as well as statistics to date such as the number of users and groups that have been created in the target system.
 
     **Request**
 
@@ -1229,7 +1229,7 @@ Now that you have a configuration, you can test on-demand provisioning with one 
         ]
     }
     ```
-2. In addition to monitoring the status of the provisioning job, use the [List provisioningObjectSummary](/en-us/graph/api/provisioningobjectsummary-list) API to retrieve the provisioning logs and get all the provisioning events that occur. For example, query for a particular user and determine if they were successfully provisioned.
+2. In addition to monitoring the status of the provisioning job, use the [List provisioningObjectSummary](https://learn.microsoft.com/en-us/graph/api/provisioningobjectsummary-list) API to retrieve the provisioning logs and get all the provisioning events that occur. For example, query for a particular user and determine if they were successfully provisioned.
 
     **Request**
 
@@ -1363,7 +1363,7 @@ Either the signed-in user doesn't have sufficient privileges, or you need to con
 **Solution**
 
 1. Make sure you're assigned the required roles. See Prerequisites earlier in this article.
-2. When you sign in with [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph), make sure you specify the required scopes. See Step 1: Sign in to the target tenant and Step 4: Sign in to the source tenant earlier in this article.
+2. When you sign in with [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph), make sure you specify the required scopes. See Step 1: Sign in to the target tenant and Step 4: Sign in to the source tenant earlier in this article.
 
 #### Symptom - New-MgPolicyCrossTenantAccessPolicyPartner\_Create error
 
@@ -1378,8 +1378,8 @@ You are likely trying to create a configuration or object that already exists, p
 **Solution**
 
 1. Verify your syntax and that you are using the correct tenant ID.
-2. Use the [Get-MgPolicyCrossTenantAccessPolicyPartner](/en-us/powershell/module/microsoft.graph.identity.signins/get-mgpolicycrosstenantaccesspolicypartner) command to list the existing object.
-3. If you have an existing object, you might need to make an update using [Update-MgPolicyCrossTenantAccessPolicyPartner](/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicycrosstenantaccesspolicypartner)
+2. Use the [Get-MgPolicyCrossTenantAccessPolicyPartner](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgpolicycrosstenantaccesspolicypartner) command to list the existing object.
+3. If you have an existing object, you might need to make an update using [Update-MgPolicyCrossTenantAccessPolicyPartner](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicycrosstenantaccesspolicypartner)
 
 #### Symptom - Request\_MultipleObjectsWithSameKeyValue error
 
@@ -1399,12 +1399,12 @@ You are likely trying to create a policy that already exists, possibly from a pr
 **Solution**
 
 1. Verify your syntax and that you are using the correct tenant ID.
-2. Use the [Get-MgPolicyCrossTenantAccessPolicyPartnerIdentitySynchronization](/en-us/powershell/module/microsoft.graph.identity.signins/get-mgpolicycrosstenantaccesspolicypartneridentitysynchronization) command to list the `IsSyncAllowed` setting.
+2. Use the [Get-MgPolicyCrossTenantAccessPolicyPartnerIdentitySynchronization](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgpolicycrosstenantaccesspolicypartneridentitysynchronization) command to list the `IsSyncAllowed` setting.
 
     ```powershell
     (Get-MgPolicyCrossTenantAccessPolicyPartnerIdentitySynchronization -CrossTenantAccessPolicyConfigurationPartnerTenantId $SourceTenantId).UserSyncInbound
     ```
-3. If you have an existing policy, you might need to make an update using [Set-MgPolicyCrossTenantAccessPolicyPartnerIdentitySynchronization](/en-us/powershell/module/microsoft.graph.identity.signins/set-mgpolicycrosstenantaccesspolicypartneridentitysynchronization) command to enable user synchronization.
+3. If you have an existing policy, you might need to make an update using [Set-MgPolicyCrossTenantAccessPolicyPartnerIdentitySynchronization](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/set-mgpolicycrosstenantaccesspolicypartneridentitysynchronization) command to enable user synchronization.
 
     ```powershell
     $Params = @{
@@ -1454,8 +1454,8 @@ You are likely trying to create a configuration or object that already exists, p
 2. Make a `GET` request to list the existing object.
 3. If you have an existing object, instead of making a create request using `POST` or `PUT`, you might need to make an update request using `PATCH`, such as:
 
-    - [Update crossTenantAccessPolicyConfigurationPartner](/en-us/graph/api/crosstenantaccesspolicyconfigurationpartner-update)
-    - [Update crossTenantIdentitySyncPolicyPartner](/en-us/graph/api/crosstenantidentitysyncpolicypartner-update)
+    - [Update crossTenantAccessPolicyConfigurationPartner](https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationpartner-update)
+    - [Update crossTenantIdentitySyncPolicyPartner](https://learn.microsoft.com/en-us/graph/api/crosstenantidentitysyncpolicypartner-update)
 
 #### Symptom - Directory\_ObjectNotFound error
 
@@ -1476,6 +1476,6 @@ You are likely trying to update an object that doesn't exist using `PATCH`.
 2. Make a `GET` request to verify the object doesn't exist.
 3. If object doesn't exist, instead of making an update request using `PATCH`, you might need to make a create request using `POST` or `PUT`, such as:
 
-    - [Create identitySynchronization](/en-us/graph/api/crosstenantaccesspolicyconfigurationpartner-put-identitysynchronization)
+    - [Create identitySynchronization](https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationpartner-put-identitysynchronization)
 
 ---

@@ -33,13 +33,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Quickstart - Sign in users in a sample web app - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 ::: zone pivot="workforce"
 
-In this quickstart, you use a sample web app to show you how to sign in users and call Microsoft Graph API in your workforce tenant. The sample app uses the [Microsoft Authentication Library](msal-overview) to handle authentication.
+In this quickstart, you use a sample web app to show you how to sign in users and call Microsoft Graph API in your workforce tenant. The sample app uses the [Microsoft Authentication Library](msal-overview.md) to handle authentication.
 
-Before you begin, use the **Choose a tenant type** selector at the top of this page to select tenant type. Microsoft Entra ID provides two tenant configurations, [workforce](../external-id/tenant-configurations#workforce-tenants) and [external](../external-id/tenant-configurations#external-tenants). A workforce tenant configuration is for your employees, internal apps, and other organizational resources. An external tenant is for your customer-facing apps.
+Before you begin, use the **Choose a tenant type** selector at the top of this page to select tenant type. Microsoft Entra ID provides two tenant configurations, [workforce](../external-id/tenant-configurations.md#workforce-tenants) and [external](../external-id/tenant-configurations.md#external-tenants). A workforce tenant configuration is for your employees, internal apps, and other organizational resources. An external tenant is for your customer-facing apps.
 
 ## Prerequisites
 
@@ -47,27 +47,27 @@ Before you begin, use the **Choose a tenant type** selector at the top of this p
 - This Azure account must have permissions to manage applications. Any of the following Microsoft Entra roles include the required permissions:
     - Application Administrator
     - Application Developer
-- A workforce tenant. You can use your Default Directory or [set up a new tenant](quickstart-create-new-tenant).
+- A workforce tenant. You can use your Default Directory or [set up a new tenant](quickstart-create-new-tenant.md).
 - [Visual Studio Code](https://code.visualstudio.com/download) or another code editor.
 
 # [Node](#tab/node-workforce)
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `http://localhost:3000/auth/redirect`
     - **Front-channel logout URL**: `https://localhost:5001/signout-callback-oidc`
-- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](how-to-add-credentials?tabs=client-secret).
+- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret).
 - [Node.js](https://nodejs.org/en/download/package-manager)
 
 # [ASP.NET Core](#tab/asp-dot-net-core-workforce)
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `https://localhost:5001/signin-oidc`
     - **Front-channel logout URL**: `https://localhost:5001/signout-callback-oidc`
-- Add a self-signed certificate to your app registration. **Do not** use self-signed certificates in production apps. Use a certificate from a trusted certificate authority or federated credentials instead. For more information, see [add credentials to your application](how-to-add-credentials?tabs=certificate). Create the certificate using the following command: 
+- Add a self-signed certificate to your app registration. **Do not** use self-signed certificates in production apps. Use a certificate from a trusted certificate authority or federated credentials instead. For more information, see [add credentials to your application](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=certificate). Create the certificate using the following command: 
 
     ```console
     dotnet dev-certs https -ep ./certificate.crt --trust
@@ -75,13 +75,13 @@ Before you begin, use the **Choose a tenant type** selector at the top of this p
 - A minimum requirement of [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet)
 
 # [Python Flask](#tab/python-flask-workforce)
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `http://localhost:5000/getAToken`
 - [Python 3 +](https://www.python.org/downloads/)
-- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](how-to-add-credentials?tabs=client-secret).
+- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret).
 
 ---
 
@@ -244,7 +244,7 @@ The sample hosts a web server on localhost, port 3000. When a web browser access
 3. Follow the steps and enter the necessary details to sign in with your Microsoft account. You're requested to provide an email address so a one time passcode can be sent to you. Enter the code when prompted.
 4. The application requests permission to maintain access to data you have given it access to, and to sign you in and read your profile. Select **Accept**. The following screenshot appears. It indicates that you're signed-in to the application and are viewing your profile details from the Microsoft Graph API.
 
-    [![Screenshot depicting the results of the API call.](media/common-web-app/dotnet-core/display-api-call-results-dotnet-core.png)](media/common-web-app/dotnet-core/display-api-call-results-dotnet-core.png#lightbox)
+    [![Screenshot depicting the results of the API call.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common-web-app/dotnet-core/display-api-call-results-dotnet-core.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/common-web-app/dotnet-core/display-api-call-results-dotnet-core.png#lightbox)
 
 ### Sign out from the application
 
@@ -282,16 +282,16 @@ The sample hosts a web server on localhost, port 3000. When a web browser access
 5. Follow the steps and enter the necessary details to sign in with your Microsoft account. You're requested to provide an email address and password to sign in.
 6. The application requests permission to maintain access to data you allow access to, and to sign you in and then read your profile, as shown in the screenshot. Select **Accept**.
 
-    ![Diagram that shows the sample app requesting for consent to access the required permissions.](media/python-webapp/consent.png)
+    ![Diagram that shows the sample app requesting for consent to access the required permissions.](https://learn.microsoft.com/en-us/entra/identity-platform/media/python-webapp/consent.png)
 7. The following screenshot appears, which indicates that you've successfully signed in to the application.
 
-![Diagram that shows how the sample app has successfully signed in a user.](media/python-webapp/signed-in-user.png)
+![Diagram that shows how the sample app has successfully signed in a user.](https://learn.microsoft.com/en-us/entra/identity-platform/media/python-webapp/signed-in-user.png)
 
 ### How the app works
 
 The following diagram demonstrates how the sample app works:
 
-![Diagram that shows how the sample app generated by this quickstart works.](media/quickstart-v2-python-webapp/topology.png)
+![Diagram that shows how the sample app generated by this quickstart works.](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-v2-python-webapp/topology.png)
 
 1. The application uses the [`identity` package](https://github.com/azure-samples/ms-identity-python) to obtain an access token from the Microsoft identity platform. This package is built on top of the Microsoft Authentication Library (MSAL) for Python to simplify authentication and authorization in web apps.
 2. The access token you obtain in the previous step is used as a bearer token to authenticate the user when calling the Microsoft Graph API.
@@ -302,9 +302,9 @@ The following diagram demonstrates how the sample app works:
 
 ::: zone pivot="external"
 
-In this quickstart, you use a sample web app to show you how to sign in users in your external tenant. The sample app uses the [Microsoft Authentication Library](msal-overview) to handle authentication.
+In this quickstart, you use a sample web app to show you how to sign in users in your external tenant. The sample app uses the [Microsoft Authentication Library](msal-overview.md) to handle authentication.
 
-Before you begin, use the **Choose a tenant type** selector at the top of this page to select tenant type. Microsoft Entra ID provides two tenant configurations, [workforce](../external-id/tenant-configurations#workforce-tenants) and [external](../external-id/tenant-configurations#external-tenants). A workforce tenant configuration is for your employees, internal apps, and other organizational resources. An external tenant is for your customer-facing apps.
+Before you begin, use the **Choose a tenant type** selector at the top of this page to select tenant type. Microsoft Entra ID provides two tenant configurations, [workforce](../external-id/tenant-configurations.md#workforce-tenants) and [external](../external-id/tenant-configurations.md#external-tenants). A workforce tenant configuration is for your employees, internal apps, and other organizational resources. An external tenant is for your customer-facing apps.
 
 ## Prerequisites
 
@@ -314,51 +314,51 @@ Before you begin, use the **Choose a tenant type** selector at the top of this p
     - Application Developer
 - An external tenant. To create one, choose from the following methods:
     - Use the [Microsoft Entra External ID extension](https://aka.ms/ciamvscode/samples/marketplace) to set up an external tenant directly in Visual Studio Code. *(Recommended)*
-    - [Create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal) in the Microsoft Entra admin center.
-- A user flow. For more information, refer to [create self-service sign-up user flows for apps in external tenants](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers). This user flow can be used for multiple applications.
+    - [Create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal.md) in the Microsoft Entra admin center.
+- A user flow. For more information, refer to [create self-service sign-up user flows for apps in external tenants](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers.md). This user flow can be used for multiple applications.
 - [Visual Studio Code](https://code.visualstudio.com/download) or another code editor.
 
 # [Node](#tab/node-external)
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `http://localhost:3000/auth/redirect`
     - **Front-channel logout URL**: `https://localhost:5001/signout-callback-oidc`
-- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](how-to-add-credentials?tabs=client-secret).
-- [Add your application to the user flow](/en-us/entra/external-id/customers/how-to-user-flow-add-application)
+- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret).
+- [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application.md)
 - [Node.js](https://nodejs.org/en/download/package-manager)
 
 # [ASP.NET Core](#tab/asp-dot-net-core-external)
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `https://localhost:5001/signin-oidc`
     - **Front-channel logout URL**: `https://localhost:5001/signout-callback-oidc`
-- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](how-to-add-credentials?tabs=client-secret).
-- [Add your application to the user flow](/en-us/entra/external-id/customers/how-to-user-flow-add-application)
+- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret).
+- [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application.md)
 - A minimum version of [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet).
 
 # [Python Django](#tab/python-django-external)
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `http://localhost:5000/getAToken`
-- [Add your application to the user flow](/en-us/entra/external-id/customers/how-to-user-flow-add-application)
+- [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application.md)
 - [Python 3 +](https://www.python.org/downloads/)
-- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](how-to-add-credentials?tabs=client-secret).
+- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret).
 
 # [Python Flask](#tab/python-flask-external)
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `http://localhost:5000/getAToken`
-- [Add your application to the user flow](/en-us/entra/external-id/customers/how-to-user-flow-add-application)
+- [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application.md)
 - [Python 3 +](https://www.python.org/downloads/)
-- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](how-to-add-credentials?tabs=client-secret).
+- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret).
 
 ---
 
@@ -484,7 +484,7 @@ For you to sign in users with the sample app, you need to update it with your ap
 2. Find the placeholder:
 
     - `Enter_the_Application_Id_Here` and replace it with the Application (client) ID of the app you registered earlier.
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](/en-us/entra/external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details).
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details).
     - `Enter_the_Client_Secret_Here` and replace it with the app secret value you copied earlier.
 
 # [ASP.NET Core](#tab/asp-dot-net-core-external)
@@ -505,7 +505,7 @@ For you to sign in users with the sample app, you need to update it with your ap
 
     1. `CLIENT_ID` which is the Application (client) ID of the app you registered earlier.
     2. `CLIENT_SECRET` which is the app secret value you copied earlier.
-    3. `AUTHORITY` which is the URL that identifies a token authority. It should be of the format *https://{subdomain}.ciamlogin.com/{subdomain}.onmicrosoft.com*. Replace *subdomain* with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant subdomain, learn how to [read your tenant details](/en-us/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    3. `AUTHORITY` which is the URL that identifies a token authority. It should be of the format *https://{subdomain}.ciamlogin.com/{subdomain}.onmicrosoft.com*. Replace *subdomain* with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant subdomain, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
     4. `REDIRECT_URI` which should be similar to the redirect URI you registered earlier should match your configuration.
 
 # [Python Flask](#tab/python-flask-external)
@@ -515,7 +515,7 @@ For you to sign in users with the sample app, you need to update it with your ap
 
     - `CLIENT_ID` which is the Application (client) ID of the app you registered earlier.
     - `CLIENT_SECRET` which is the app secret value you copied earlier.
-    - `AUTHORITY` which is the URL that identifies a token authority. It should be of the format *https://{subdomain}.ciamlogin.com/{subdomain}.onmicrosoft.com*. Replace *subdomain* with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant subdomain, learn how to [read your tenant details](/en-us/entra/external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details).
+    - `AUTHORITY` which is the URL that identifies a token authority. It should be of the format *https://{subdomain}.ciamlogin.com/{subdomain}.onmicrosoft.com*. Replace *subdomain* with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant subdomain, learn how to [read your tenant details](https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details).
 4. Confirm that the redirect URI is well configured. The redirect URI you registered earlier should match your configuration. This sample by default sets the redirect URI path to `/getAToken`. This configuration is in the *app\_config.py* file as *REDIRECT\_PATH*.
 
 ---
@@ -532,12 +532,12 @@ You can now test the sample Node.js web app. You need to start the Node.js serve
     ```
 2. Open your browser, then go to `http://localhost:3000`. You should see the page similar to the following screenshot:
 
-    ![Screenshot of sign in into a node web app.](media/how-to-web-app-node-sample-sign-in/web-app-node-sign-in.png)
+    ![Screenshot of sign in into a node web app.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-web-app-node-sample-sign-in/web-app-node-sign-in.png)
 3. After the page completes loading, select **Sign in** when prompted.
 4. On the sign-in page, type your **Email address**, select **Next**, type your **Password**, then select **Sign in**. If you don't have an account, select **No account? Create one** link, which starts the sign-up flow.
 5. If you choose the sign-up option, after filling in your email, one-time passcode, new password, and more account details, you complete the whole sign-up flow. You see a page similar to the following screenshot. You see a similar page if you choose the sign-in option.
 
-    ![Screenshot of view ID token claims.](media/how-to-web-app-node-sample-sign-in/web-app-node-view-claims.png)
+    ![Screenshot of view ID token claims.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-web-app-node-sample-sign-in/web-app-node-view-claims.png)
 6. Select **Sign out** to sign the user out of the web app or select **View ID token claims** to view ID token claims returned by Microsoft Entra.
 
 ### How it works
@@ -546,7 +546,7 @@ When users select the **Sign in** link, the app initiates an authentication requ
 
 When the users select the **Sign out** link, the app clears its session, then redirect the user to Microsoft Entra External ID sign-out endpoint to notify it that the user has signed out.
 
-If you want to build an app similar to the sample you've run, complete the steps in [Sign in users in your own Node.js web application](/en-us/entra/external-id/customers/tutorial-web-app-node-sign-in-prepare-tenant) article.
+If you want to build an app similar to the sample you've run, complete the steps in [Sign in users in your own Node.js web application](https://learn.microsoft.com/en-us/entra/external-id/customers/tutorial-web-app-node-sign-in-prepare-tenant) article.
 
 # [ASP.NET Core](#tab/asp-dot-net-core-external)
 1. From your shell or command line, execute the following commands:
@@ -558,7 +558,7 @@ If you want to build an app similar to the sample you've run, complete the steps
 3. Sign-in with an account registered to the external tenant.
 4. Once signed in the display name is shown next to the **Sign out** button as shown in the following screenshot.
 
-    ![Screenshot of sign in into a ASP.NET Core web app.](media/tutorial-web-app-dotnet-sign-in-sign-in-out/display-aspnet-welcome.png)
+    ![Screenshot of sign in into a ASP.NET Core web app.](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-web-app-dotnet-sign-in-sign-in-out/display-aspnet-welcome.png)
 5. To sign out from the application, select the **Sign out** button.
 
 # [Python Django](#tab/python-django-external)
@@ -573,13 +573,13 @@ Run the app to see the sign-in experience at play.
     You can use a port number of your choice.
 2. Open your browser, then go to `http://localhost:5000`. You should see a page similar to the following screenshot:
 
-    ![Screenshot of Django web app sample sign-in page.](media/sample-web-app-django-sign-in/django-sign-in-page.png)
+    ![Screenshot of Django web app sample sign-in page.](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-web-app-django-sign-in/django-sign-in-page.png)
 3. After the page completes loading, select **Sign In** link. You're prompted to sign in.
 4. On the sign-in page, type your **Email address**, select **Next**, type your **Password**, then select **Sign in**. If you don't have an account, select **No account? Create one** link, which starts the sign-up flow.
 5. If you choose the sign-up option, you go through the sign-up flow. Fill in your email, one-time passcode, new password, and more account details to complete the whole sign-up flow.
 6. After you sign in or sign up, you're redirected back to the web app. You see a page that looks similar to the following screenshot:
 
-    ![Screenshot of flask web app sample after successful authentication.](media/sample-web-app-django-sign-in/django-authenticated-page.png)
+    ![Screenshot of flask web app sample after successful authentication.](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-web-app-django-sign-in/django-authenticated-page.png)
 7. Select **Logout** to sign the user out of the web app or select **Call a downstream API** to make a call to a Microsoft Graph endpoint.
 
 ### How it works
@@ -600,13 +600,13 @@ Run the app to see the sign-in experience at play.
     You can use the port of your choice. This should be similar to the port of the redirect URI you registered earlier.
 2. Open your browser, then go to `http://localhost:3000`. You should see the page similar to the following screenshot:
 
-    ![Screenshot of flask web app sample sign-in page.](../external-id/customers/media/includes/run-app/flask-sign-in-page.png)
+    ![Screenshot of flask web app sample sign-in page.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/includes/run-app/flask-sign-in-page.png)
 3. After the page completes loading, select **Sign In** link. You're prompted to sign in.
 4. On the sign-in page, type your **Email address**, select **Next**, type your **Password**, then select **Sign in**. If you don't have an account, select **No account? Create one** link, which starts the sign-up flow.
 5. If you choose the sign-up option, you'll go through the sign-uo flow. Fill in your email, one-time passcode, new password and more account details to complete the whole sign-up flow.
 6. After you sign in or sign up, you're redirected back to the web app. You'll see a page that looks similar to the following screenshot:
 
-    ![Screenshot of flask web app sample after successful authentication.](../external-id/customers/media/includes/run-app/flask-authenticated-page.png)
+    ![Screenshot of flask web app sample after successful authentication.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/includes/run-app/flask-authenticated-page.png)
 7. Select **Logout** to sign the user out of the web app or select **Call a downstream API** to make a call to a Microsoft Graph endpoint.
 
 ### How it works
@@ -620,23 +620,23 @@ When the users select the **Logout** link, the app clears its session, the redir
 ## Related content
 
 # [Node](#tab/node-external)
-- [Sign in users in your Node.js web application](/en-us/entra/external-id/customers/tutorial-web-app-node-sign-in-prepare-tenant)
-- [Quickstart - Sign in users and call a web API in sample Node.js web app](quickstart-web-app-node-sign-in-call-api)
-- [Quickstart - Edit profile in a sample Node.js web app](quickstart-web-app-node-sign-in-edit-profile)
+- [Sign in users in your Node.js web application](https://learn.microsoft.com/en-us/entra/external-id/customers/tutorial-web-app-node-sign-in-prepare-tenant)
+- [Quickstart - Sign in users and call a web API in sample Node.js web app](quickstart-web-app-node-sign-in-call-api.md)
+- [Quickstart - Edit profile in a sample Node.js web app](quickstart-web-app-node-sign-in-edit-profile.md)
 
 # [ASP.NET Core](#tab/asp-dot-net-core-external)
-- [Use our multi-part tutorial series to build this ASP.NET web application from scratch](/en-us/entra/external-id/customers/tutorial-web-app-dotnet-sign-in-prepare-app)
-- [Enable password reset](/en-us/entra/external-id/customers/how-to-enable-password-reset-customers)
-- [Customize the default branding](/en-us/entra/external-id/customers/how-to-customize-branding-customers)
+- [Use our multi-part tutorial series to build this ASP.NET web application from scratch](https://learn.microsoft.com/en-us/entra/external-id/customers/tutorial-web-app-dotnet-sign-in-prepare-app)
+- [Enable password reset](../external-id/customers/how-to-enable-password-reset-customers.md)
+- [Customize the default branding](../external-id/customers/how-to-customize-branding-customers.md)
 
 # [Python Django](#tab/python-django-external)
-- [Sign in users using a sample Flask web application](/en-us/entra/external-id/customers/sample-web-app-python-flask-sign-in)
-- [Enable password reset](/en-us/entra/external-id/customers/how-to-enable-password-reset-customers)
-- [Customize the default branding](/en-us/entra/external-id/customers/how-to-customize-branding-customers)
+- [Sign in users using a sample Flask web application](https://learn.microsoft.com/en-us/entra/external-id/customers/sample-web-app-python-flask-sign-in)
+- [Enable password reset](../external-id/customers/how-to-enable-password-reset-customers.md)
+- [Customize the default branding](../external-id/customers/how-to-customize-branding-customers.md)
 
 # [Python Flask](#tab/python-flask-external)
-- [Enable password reset](/en-us/entra/external-id/customers/how-to-enable-password-reset-customers)
-- [Customize the default branding](/en-us/entra/external-id/customers/how-to-customize-branding-customers)
+- [Enable password reset](../external-id/customers/how-to-enable-password-reset-customers.md)
+- [Customize the default branding](../external-id/customers/how-to-customize-branding-customers.md)
 
 ---
 

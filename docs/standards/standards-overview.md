@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra identity standards overview - Microsoft Entra
 
-In today's world of interconnected infrastructures, compliance with governmental and industry frameworks and standards is often mandatory. Microsoft engages with governments, regulators, and standards bodies to understand and meet compliance requirements for Azure. There are [90 Azure compliance certifications](/en-us/azure/compliance/), which include many for various countries/regions. Azure has 35 compliance offerings for key industries including,
+In today's world of interconnected infrastructures, compliance with governmental and industry frameworks and standards is often mandatory. Microsoft engages with governments, regulators, and standards bodies to understand and meet compliance requirements for Azure. There are [90 Azure compliance certifications](https://learn.microsoft.com/en-us/azure/compliance/), which include many for various countries/regions. Azure has 35 compliance offerings for key industries including,
 
 - Health
 - Government
@@ -50,12 +50,12 @@ Compliance is a shared responsibility for Microsoft, cloud service providers (CS
 
 CSPs, government agencies, and those who work with them, must meet one or more sets of government standards, which can include:
 
-- [US Federal Risk and Authorization Management Program (FedRAMP)](/en-us/azure/compliance/offerings/offering-fedramp)
-- [National Institute of Standards and Technologies (NIST)](/en-us/azure/compliance/offerings/offering-nist-800-53)
+- [US Federal Risk and Authorization Management Program (FedRAMP)](https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-fedramp)
+- [National Institute of Standards and Technologies (NIST)](https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-nist-800-53)
 
 CSPs and organizations in industries such as healthcare and finance have standards, such as:
 
-- [Health Insurance Portability and Accountability Act of 1996 (HIPPA)](/en-us/azure/compliance/offerings/offering-hipaa-us)
-- [Sarbanes-Oxley Act of 2002 (SOX)](/en-us/compliance/regulatory/offering-sox)
+- [Health Insurance Portability and Accountability Act of 1996 (HIPPA)](https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-hipaa-us)
+- [Sarbanes-Oxley Act of 2002 (SOX)](https://learn.microsoft.com/en-us/compliance/regulatory/offering-sox)
 
-To learn more about supported compliance frameworks, see [Azure compliance offerings](/en-us/azure/compliance/offerings/).
+To learn more about supported compliance frameworks, see [Azure compliance offerings](https://learn.microsoft.com/en-us/azure/compliance/offerings/).

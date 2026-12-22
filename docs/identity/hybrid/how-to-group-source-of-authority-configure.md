@@ -35,59 +35,59 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure Group Source of Authority (SOA) in Microsoft Entra ID - Microsoft Entra ID
 
-This article explains the prerequisites and steps to configure Group Source of Authority (SOA), how to revert changes, and limitations. For more information about Group SOA, see [Embrace cloud-first posture: Convert Group Source of Authority to the cloud](concept-source-of-authority-overview).
+This article explains the prerequisites and steps to configure Group Source of Authority (SOA), how to revert changes, and limitations. For more information about Group SOA, see [Embrace cloud-first posture: Convert Group Source of Authority to the cloud](concept-source-of-authority-overview.md).
 
 ## Prerequisites
 
 | Requirement | Description |
 | --- | --- |
-| **Roles** | [Hybrid Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#hybrid-administrator) is required to call the Microsoft Graph APIs to read and update SOA of groups.[Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator) or [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator) is required to grant user consent to the required permissions to Microsoft Graph Explorer or the app used to call the Microsoft Graph APIs. |
+| **Roles** | [Hybrid Administrator](../role-based-access-control/permissions-reference.md#hybrid-administrator) is required to call the Microsoft Graph APIs to read and update SOA of groups.[Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) or [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) is required to grant user consent to the required permissions to Microsoft Graph Explorer or the app used to call the Microsoft Graph APIs. |
 | **Permissions** | For apps calling into the onPremisesSyncBehavior Microsoft Graph API, the Group-OnPremisesSyncBehavior.ReadWrite.All permission scope needs to be granted. For more information, see how to grant this permission to Graph Explorer or an existing app in your tenant. |
 | **License needed** | Microsoft Entra Free license. |
-| **Sync client** | Before applying SOA, make sure you are on a supported version of your sync client so the client will honor the SOA setting. If you use Connect Sync, upgrade to the minimum version [2.5.76.0](/en-us/entra/identity/hybrid/connect/reference-connect-version-history#25760). If you use Cloud Sync, upgrade to minimum version [1.1.1370.0](/en-us/entra/identity/hybrid/cloud-sync/reference-version-history#1113700). |
-| **Provisioning to AD DS (optional)** | To provision a SOA converted group from Microsoft Entra ID to Active Directory Domain Services (AD DS), you need to use Cloud Sync. You also need to complete steps to prepare the groups for provisioning to AD DS with their original OU path. For more information, see [Prepare groups for Group SOA conversion and provisioning](concept-group-source-of-authority-guidance#prepare-groups-for-group-soa-conversion-and-provisioning). |
+| **Sync client** | Before applying SOA, make sure you are on a supported version of your sync client so the client will honor the SOA setting. If you use Connect Sync, upgrade to the minimum version [2.5.76.0](connect/reference-connect-version-history.md#25760). If you use Cloud Sync, upgrade to minimum version [1.1.1370.0](cloud-sync/reference-version-history.md#1113700). |
+| **Provisioning to AD DS (optional)** | To provision a SOA converted group from Microsoft Entra ID to Active Directory Domain Services (AD DS), you need to use Cloud Sync. You also need to complete steps to prepare the groups for provisioning to AD DS with their original OU path. For more information, see [Prepare groups for Group SOA conversion and provisioning](concept-group-source-of-authority-guidance.md#prepare-groups-for-group-soa-conversion-and-provisioning). |
 
 ### Download Connect Sync client
 
-1. Download Connect Sync build version [2.5.76.0](/en-us/entra/identity/hybrid/connect/reference-connect-version-history#25760) or later.
+1. Download Connect Sync build version [2.5.76.0](connect/reference-connect-version-history.md#25760) or later.
 2. Go to **Programs** in Control Panel and confirm the version of Microsoft Entra Connect Sync.
 
 ### Download Cloud Sync client
 
-1. Download Cloud Sync build version [1.1.1370.0](/en-us/entra/identity/hybrid/cloud-sync/reference-version-history#1113700) or later.
-2. Learn how to [identify the agent's current version](/en-us/azure/active-directory/hybrid/cloud-sync/how-to-automatic-upgrade).
-3. Follow the [instructions to configure provisioning from AD DS to Microsoft Entra ID](/en-us/entra/identity/hybrid/cloud-sync/how-to-configure).
+1. Download Cloud Sync build version [1.1.1370.0](cloud-sync/reference-version-history.md#1113700) or later.
+2. Learn how to [identify the agent's current version](https://learn.microsoft.com/en-us/azure/active-directory/hybrid/cloud-sync/how-to-automatic-upgrade).
+3. Follow the [instructions to configure provisioning from AD DS to Microsoft Entra ID](cloud-sync/how-to-configure.md).
 
 ## Grant permission to apps
 
-You can grant permission in the Microsoft Entra admin center or in Graph Explorer. This highly privileged operation requires the Application Administrator or Cloud Application Administrator role. You can also grant consent by using PowerShell. For more information, see [Grant consent on behalf of a single user](/en-us/entra/identity/enterprise-apps/grant-consent-single-user?pivots=ms-graph).
+You can grant permission in the Microsoft Entra admin center or in Graph Explorer. This highly privileged operation requires the Application Administrator or Cloud Application Administrator role. You can also grant consent by using PowerShell. For more information, see [Grant consent on behalf of a single user](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/grant-consent-single-user?pivots=ms-graph).
 
 ### Custom apps
 
-Follow these steps to grant `Group-OnPremisesSyncBehavior.ReadWrite.All` permission to the corresponding app. For more information about how to add new permissions to your app registration and grant consent, see [Update an app's requested permissions in Microsoft Entra ID](/en-us/entra/identity-platform/howto-update-permissions).
+Follow these steps to grant `Group-OnPremisesSyncBehavior.ReadWrite.All` permission to the corresponding app. For more information about how to add new permissions to your app registration and grant consent, see [Update an app's requested permissions in Microsoft Entra ID](../../identity-platform/howto-update-permissions.md).
 
 ### Use Microsoft Entra admin center to grant permission to apps
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) or a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) or a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Enterprise Applications** &gt; ***App name***.
 3. Select **Permissions** &gt; **Grant admin consent for *tenant name***.
-4. Sign in again as an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) or a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+4. Sign in again as an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) or a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 5. Review the list of permissions that require your consent, and select **Accept**.
 6. You can see the list of permissions that you granted:
 
-    ![Screenshot of how to grant permission.](media/how-to-group-source-of-authority-configure/permission.png)
+    ![Screenshot of how to grant permission.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/permission.png)
 
 ### Use Graph Explorer to grant permission to apps
 
-1. Open [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) and sign in as an [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator) or [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Open [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) and sign in as an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) or [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Select the profile icon, and select **Consent to permissions**.
 3. Search for Group-OnPremisesSyncBehavior, and select **Consent** for the permission.
 
-[![Screenshot of how to grant consent to Group-OnPremisesSyncBehavior.ReadWrite permission.](media/how-to-group-source-of-authority-configure/consent.png)](media/how-to-group-source-of-authority-configure/consent.png#lightbox)
+[![Screenshot of how to grant consent to Group-OnPremisesSyncBehavior.ReadWrite permission.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/consent.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/consent.png#lightbox)
 
 ### Connect with Microsoft Graph PowerShell
 
-As an alternative to Graph Explorer, use Microsoft Graph PowerShell. First, [install Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation), including the `Microsoft.Graph.Groups` module.
+As an alternative to Graph Explorer, use Microsoft Graph PowerShell. First, [install Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation), including the `Microsoft.Graph.Groups` module.
 
 Permissions are granted to the application that calls Microsoft Graph. Consent granted to Graph Explorer doesn't grant permissions to the Microsoft Graph PowerShell application. Have an Application Administrator or Cloud Application Administrator grant the `Group-OnPremisesSyncBehavior.ReadWrite.All` delegated permission to the PowerShell application by using the consent procedure.
 
@@ -98,7 +98,7 @@ Import-Module Microsoft.Graph.Groups
 Connect-MgGraph -TenantId "<tenant-id>" -Scopes "Group-OnPremisesSyncBehavior.ReadWrite.All"
 ```
 
-By default, the connection targets the global cloud. For another cloud, add `-Environment China`, `-Environment USGov`, or `-Environment USGovDoD`, as appropriate. Use the same tenant and cloud settings whenever you reconnect. For more information, see [Microsoft Graph PowerShell cloud authentication](/en-us/powershell/microsoftgraph/authentication-commands#use-get-mgenvironment).
+By default, the connection targets the global cloud. For another cloud, add `-Environment China`, `-Environment USGov`, or `-Environment USGovDoD`, as appropriate. Use the same tenant and cloud settings whenever you reconnect. For more information, see [Microsoft Graph PowerShell cloud authentication](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#use-get-mgenvironment).
 
 The SOA permission doesn't grant permission to update group properties such as `displayName`. The display-name tests in the following procedure also require `Group.ReadWrite.All`, with consent granted to the application you use for those tests.
 
@@ -113,7 +113,7 @@ If you want to provision the group back to AD DS, plan to complete the following
 5. Convert the Source of Authority (SOA) when ready.
 6. Use custom expressions to ensure Cloud Sync provisions groups back to AD DS with the same CN and OU values.
 
-For more information, see [Provision groups to Active Directory Domain Services by using Microsoft Entra Cloud Sync](cloud-sync/how-to-configure-entra-to-active-directory).
+For more information, see [Provision groups to Active Directory Domain Services by using Microsoft Entra Cloud Sync](cloud-sync/how-to-configure-entra-to-active-directory.md).
 
 ## Convert SOA for a test group
 
@@ -126,14 +126,14 @@ Follow these steps to convert the SOA for a test group:
     Start-ADSyncSyncCycle
     ```
 3. Verify that the group appears in the Microsoft Entra admin center as a synced group.
-4. Use Microsoft Graph API to convert the SOA of the group object (*isCloudManaged*=true). Open [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) and sign in as a [Hybrid Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#hybrid-administrator). Alternatively, use Microsoft Graph PowerShell to perform the following operations with the cmdlets linked in Related content.
-5. Let's check the existing SOA status. We didn’t update the SOA yet, so the *isCloudManaged* attribute value should be false. Replace the *{ID}* in the following examples with the object ID of your group. For more information about this API, see [Get onPremisesSyncBehavior](/en-us/graph/api/onpremisessyncbehavior-get).
+4. Use Microsoft Graph API to convert the SOA of the group object (*isCloudManaged*=true). Open [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) and sign in as a [Hybrid Administrator](../role-based-access-control/permissions-reference.md#hybrid-administrator). Alternatively, use Microsoft Graph PowerShell to perform the following operations with the cmdlets linked in Related content.
+5. Let's check the existing SOA status. We didn’t update the SOA yet, so the *isCloudManaged* attribute value should be false. Replace the *{ID}* in the following examples with the object ID of your group. For more information about this API, see [Get onPremisesSyncBehavior](https://learn.microsoft.com/en-us/graph/api/onpremisessyncbehavior-get).
 
     ```https
     GET https://graph.microsoft.com/v1.0/groups/{ID}/onPremisesSyncBehavior?$select=isCloudManaged
     ```
 
-    ![Screenshot of how to use Microsoft Graph Explorer to get the SOA value of a group.](media/how-to-group-source-of-authority-configure/get-group.png)
+    ![Screenshot of how to use Microsoft Graph Explorer to get the SOA value of a group.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/get-group.png)
 6. Confirm that the synced group is read-only. Because the group is managed on-premises, any write attempts to the group in the cloud fail. The error message differs for mail-enabled groups, but updates still aren't allowed.
 
     Note
@@ -147,13 +147,13 @@ Follow these steps to convert the SOA for a test group:
        }   
     ```
 
-    ![Screenshot of an attempt to update a group to verify it's read-only.](media/how-to-group-source-of-authority-configure/try-update.png)
+    ![Screenshot of an attempt to update a group to verify it's read-only.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/try-update.png)
 7. Search the Microsoft Entra admin center for the group. Verify that all group fields are greyed out, and that source is Windows Server AD DS:
 
-    ![Screenshot of basic group properties.](media/how-to-group-source-of-authority-configure/basic.png)
+    ![Screenshot of basic group properties.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/basic.png)
 
-    ![Screenshot of advanced group properties.](media/how-to-group-source-of-authority-configure/properties.png)
-8. Now you can update the SOA of the group to be cloud-managed. Run the following HTTP operation in Microsoft Graph Explorer, or use `Update-MgGroupOnPremiseSyncBehavior -GroupId "<group-object-id>" -BodyParameter @{ isCloudManaged = $true }` in Microsoft Graph PowerShell. Replace `<group-object-id>` with the object ID of the group you want to convert to the cloud. For more information about this API, see [Update onPremisesSyncBehavior](/en-us/graph/api/onpremisessyncbehavior-update).
+    ![Screenshot of advanced group properties.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/properties.png)
+8. Now you can update the SOA of the group to be cloud-managed. Run the following HTTP operation in Microsoft Graph Explorer, or use `Update-MgGroupOnPremiseSyncBehavior -GroupId "<group-object-id>" -BodyParameter @{ isCloudManaged = $true }` in Microsoft Graph PowerShell. Replace `<group-object-id>` with the object ID of the group you want to convert to the cloud. For more information about this API, see [Update onPremisesSyncBehavior](https://learn.microsoft.com/en-us/graph/api/onpremisessyncbehavior-update).
 
     ```https
     PATCH https://graph.microsoft.com/v1.0/groups/{ID}/onPremisesSyncBehavior
@@ -162,17 +162,17 @@ Follow these steps to convert the SOA for a test group:
        }   
     ```
 
-    ![Screenshot of PATCH operation to update group properties.](media/how-to-group-source-of-authority-configure/switch.png)
+    ![Screenshot of PATCH operation to update group properties.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/switch.png)
 9. To validate the change, call GET to verify *isCloudManaged* is true.
 
     ```https
     GET https://graph.microsoft.com/v1.0/groups/{ID}/onPremisesSyncBehavior?$select=isCloudManaged
     ```
 
-    ![Screenshot of GET call to verify group properties.](media/how-to-group-source-of-authority-configure/cloud-managed.png)
+    ![Screenshot of GET call to verify group properties.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/cloud-managed.png)
 10. Confirm the change in the Audit Logs. To access Audit Logs in the Azure portal, open **Manage Microsoft Entra ID** &gt; **Monitoring** &gt; **Audit Logs**, or search for *audit logs*. Select **Change Source of Authority from AD to cloud** as the activity.
 
-    ![Screenshot of change to group properties in Audit Logs.](media/how-to-group-source-of-authority-configure/audit.png)
+    ![Screenshot of change to group properties in Audit Logs.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/audit.png)
 11. Check that the group can be updated in the cloud.
 
     ```https
@@ -182,10 +182,10 @@ Follow these steps to convert the SOA for a test group:
        }   
     ```
 
-    ![Screenshot of a retry to change group properties.](media/how-to-group-source-of-authority-configure/retry-update.png)
+    ![Screenshot of a retry to change group properties.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/retry-update.png)
 12. Open Microsoft Entra admin center and confirm that the group **Source** property is **Cloud**.
 
-    ![Screenshot of how to confirm group source property.](media/how-to-group-source-of-authority-configure/source-cloud.png)
+    ![Screenshot of how to confirm group source property.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/source-cloud.png)
 
 ## Connect Sync client
 
@@ -196,20 +196,20 @@ Follow these steps to convert the SOA for a test group:
     ```
 2. To look at the group object with converted SOA, in the **Synchronization Service Manager**, go to **Connectors**:
 
-    ![Screenshot of Connectors.](media/how-to-group-source-of-authority-configure/connectors.png)
+    ![Screenshot of Connectors.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/connectors.png)
 3. Right-click **Active Directory Domain Services Connector**. Search for the group by the relative domain name (RDN) setting "CN=&lt;GroupName&gt;":
 
-    ![Screenshot of how to search for RDN.](media/how-to-group-source-of-authority-configure/search.png)
+    ![Screenshot of how to search for RDN.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/search.png)
 4. Double-click the searched entry, and select **Lineage** &gt; **Metaverse Object Properties**.
 
-    ![Screenshot of how to view lineage.](media/how-to-group-source-of-authority-configure/lineage.png)
+    ![Screenshot of how to view lineage.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/lineage.png)
 5. Select **Connectors** and double-click the **Entra ID object** with "CN={&lt;Alphanumeric Characters&gt;}".
 6. You can see that the **blockOnPremisesSync** property is set to true on the Entra ID object. This property value means that any changes made in the corresponding AD DS object don't flow to the Entra ID object:
 
-    ![Screenshot of how to block data flow.](media/how-to-group-source-of-authority-configure/block.png)
+    ![Screenshot of how to block data flow.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/block.png)
 7. Let’s update the on-premises group object. We'll change the group name from *SecGroup1* to *SecGroup1.1*:
 
-    ![Screenshot of how to change the object name.](media/how-to-group-source-of-authority-configure/change-name.png)
+    ![Screenshot of how to change the object name.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/change-name.png)
 8. Run the following command to start Connect Sync:
 
     ```powershell
@@ -217,7 +217,7 @@ Follow these steps to convert the SOA for a test group:
     ```
 9. Open Event viewer and filter the Application log for event ID 6956. This event ID is reserved to inform the customers that the object isn't synced to the cloud because the SOA of the object is in the cloud.
 
-    ![Screenshot of event ID 6956.](media/how-to-group-source-of-authority-configure/event-6956.png)
+    ![Screenshot of event ID 6956.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/event-6956.png)
 
 ## Bulk updates for Group SOA
 
@@ -378,7 +378,7 @@ The following table explains the status for *isCloudManaged* and *onPremisesSync
 
 Important
 
-Make sure that the groups that you roll back have no cloud references. Remove cloud users from SOA converted groups, and remove these groups from access packages before you roll back the group to AD DS. The sync client takes over the object in the next sync cycle. For a sample PowerShell script to identify and remove cloud users from groups, see: [Script to identify cloud members (users) of a group](how-to-group-source-of-authority-configure#script-to-identify-cloud-members-users-of-a-group).
+Make sure that the groups that you roll back have no cloud references. Remove cloud users from SOA converted groups, and remove these groups from access packages before you roll back the group to AD DS. The sync client takes over the object in the next sync cycle. For a sample PowerShell script to identify and remove cloud users from groups, see: [Script to identify cloud members (users) of a group](how-to-group-source-of-authority-configure.md#script-to-identify-cloud-members-users-of-a-group).
 
 You can run this operation to roll back the SOA update and revert the SOA to on-premises.
 
@@ -389,7 +389,7 @@ PATCH https://graph.microsoft.com/v1.0/groups/{ID}/onPremisesSyncBehavior
    }   
 ```
 
-![Screenshot of API call to revert SOA.](media/how-to-group-source-of-authority-configure/rollback.png)
+![Screenshot of API call to revert SOA.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/rollback.png)
 
 Note
 
@@ -399,7 +399,7 @@ The change of *isCloudManaged* to `false` allows an AD DS object that's in scope
 
 Select activity as **Undo changes to Source of Authority from AD DS to cloud**:
 
-![Screenshot of Undo Changes in Audit Logs.](media/how-to-group-source-of-authority-configure/audit-undo-changes.png)
+![Screenshot of Undo Changes in Audit Logs.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/audit-undo-changes.png)
 
 ## Validate in Connect Sync client
 
@@ -410,7 +410,7 @@ Select activity as **Undo changes to Source of Authority from AD DS to cloud**:
     ```
 2. Open the object in the **Synchronization Server Manager** (details are in the Connect Sync Client section). You can see the state of the Microsoft Entra ID connector object is **Awaiting Export Confirmation** and *blockOnPremisesSync* = false, which means the object SOA is taken over by the on-premises again.
 
-    ![Screenshot of an object awaiting export.](media/how-to-group-source-of-authority-configure/await-export.png)
+    ![Screenshot of an object awaiting export.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-group-source-of-authority-configure/await-export.png)
 
 ## Limitations
 
@@ -572,7 +572,7 @@ This script is being provided as an example and should not be considered as offi
 
 To scope a group for Source of Authority operations within an Administrative Unit, do the following steps:
 
-1. Create a unit to use as the scope for the group. For steps on creating a unit, see: [Create an administrative unit](../role-based-access-control/admin-units-manage#create-an-administrative-unit).
-2. Add the group as a Hybrid Identity Administrator within the scope. [![Screenshot of assigning a hybrid admin role to an Administrative unit scope.](media/how-to-user-source-of-authority-configure/assign-scope-role.png)](media/how-to-user-source-of-authority-configure/assign-scope-role.png#lightbox)
-3. Add the group to the unit. For information on this, see: [Add users, groups, or devices to an administrative unit](../role-based-access-control/admin-units-members-add).
-4. Transfer the SOA of a group within the scope of the unit. For a guide on transferring the SOA of groups, see: [Convert SOA for a test group](how-to-group-source-of-authority-configure#convert-soa-for-a-test-group).
+1. Create a unit to use as the scope for the group. For steps on creating a unit, see: [Create an administrative unit](../role-based-access-control/admin-units-manage.md#create-an-administrative-unit).
+2. Add the group as a Hybrid Identity Administrator within the scope. [![Screenshot of assigning a hybrid admin role to an Administrative unit scope.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-user-source-of-authority-configure/assign-scope-role.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/how-to-user-source-of-authority-configure/assign-scope-role.png#lightbox)
+3. Add the group to the unit. For information on this, see: [Add users, groups, or devices to an administrative unit](../role-based-access-control/admin-units-members-add.md).
+4. Transfer the SOA of a group within the scope of the unit. For a guide on transferring the SOA of groups, see: [Convert SOA for a test group](how-to-group-source-of-authority-configure.md#convert-soa-for-a-test-group).

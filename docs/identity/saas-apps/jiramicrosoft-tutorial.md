@@ -49,7 +49,7 @@ In this article,you learn how to integrate JIRA SAML SSO by Microsoft with Micro
 
 Use your Microsoft Entra account with Atlassian JIRA server to enable single sign-on. This way all your organization users can use the Microsoft Entra credentials to sign in into the JIRA application. This plugin uses SAML 2.0 for federation.
 
-JIRA is available in the following [national cloud deployments](/en-us/graph/deployments).
+JIRA is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -61,9 +61,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - JIRA Core and Software 7.0 to 10.5.1 or JIRA Service Desk 3.0 to 5.12.22 should be installed and configured on Windows 64-bit version.
 - JIRA server is HTTPS enabled.
@@ -86,7 +86,7 @@ To get started, you need the following items:
 
 - JIRA Core and Software: 7.0 to 10.5.1.
 - JIRA Service Desk 3.0 to 5.12.22.
-- JIRA also supports 5.2. For more details, select [Microsoft Entra single sign-on for JIRA 5.2](jira52microsoft-tutorial).
+- JIRA also supports 5.2. For more details, select [Microsoft Entra single sign-on for JIRA 5.2](jira52microsoft-tutorial.md).
 
 Note
 
@@ -107,12 +107,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of JIRA SAML SSO by Microsoft into Microsoft Entra ID, you need to add JIRA SAML SSO by Microsoft from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **JIRA SAML SSO by Microsoft** in the search box.
 4. Select **JIRA SAML SSO by Microsoft** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for JIRA SAML SSO by Microsoft
 
@@ -131,12 +131,12 @@ To configure and test Microsoft Entra SSO with JIRA SAML SSO by Microsoft, perfo
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **JIRA SAML SSO by Microsoft** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows how to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows how to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** box, type a URL using the following pattern: `https://<domain:port>/`
@@ -150,26 +150,26 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL, and Sign-on URL. Port is optional in case it’s a named URL. These values are received during the configuration of Jira plugin, which is explained later in the article.
 6. On the **Set up single sign-on with SAML** page, In the **SAML Signing Certificate** section, select copy button to copy **App Federation Metadata Url** and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/copy-metadataurl.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 7. The Name ID attribute in Microsoft Entra ID can be mapped to any desired user attribute by editing the Attributes & Claims section.
 
-    ![Screenshot showing how to edit Attributes and Claims.](common/edit-attribute.png)
+    ![Screenshot showing how to edit Attributes and Claims.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 
     a. After selecting Edit, any desired user attribute can be mapped by selecting Unique User Identifier (Name ID).
 
-    ![Screenshot showing the NameID in Attributes and Claims.](common/attribute-nameid.png)
+    ![Screenshot showing the NameID in Attributes and Claims.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/attribute-nameid.png)
 
     b. On the next screen, the desired attribute name like user.userprincipalname can be selected as an option from the Source Attribute dropdown menu.
 
-    ![Screenshot showing how to select Attributes and Claims.](common/attribute-select.png)
+    ![Screenshot showing how to select Attributes and Claims.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/attribute-select.png)
 
     c. The selection can then be saved by selecting the Save button at the top.
 
-    ![Screenshot showing how to save Attributes and Claims.](common/attribute-save.png)
+    ![Screenshot showing how to save Attributes and Claims.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/attribute-save.png)
 
     d. Now, the user.userprincipalname attribute source in Microsoft Entra ID is mapped to the Name ID attribute name in Microsoft Entra which is compared with the username attribute in Atlassian by the SSO plugin.
 
-    ![Screenshot showing how to review Attributes and Claims.](common/attribute-review.png)
+    ![Screenshot showing how to review Attributes and Claims.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/attribute-review.png)
 
     Note
 
@@ -178,15 +178,15 @@ Follow these steps to enable Microsoft Entra SSO.
 
     a. Select **pencil** icon to go to the Attributes & Claims section.
 
-    ![Screenshot showing how to edit Attributes and Claims.](common/edit-attribute.png)
+    ![Screenshot showing how to edit Attributes and Claims.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 
     b. Select **NameID** on Attributes & Claims section.
 
-    ![Screenshot showing the NameID in Attributes and Claims.](common/attribute-nameid.png)
+    ![Screenshot showing the NameID in Attributes and Claims.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/attribute-nameid.png)
 
     c. Setup the claim conditions based on the User Type.
 
-    ![Screenshot for claim conditions.](media/jiramicrosoft-tutorial/claim-conditions.png)
+    ![Screenshot for claim conditions.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jiramicrosoft-tutorial/claim-conditions.png)
 
     Note
 
@@ -196,17 +196,17 @@ Follow these steps to enable Microsoft Entra SSO.
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure JIRA SAML SSO by Microsoft SSO
 
 1. In a different web browser window, sign in to your JIRA instance as an administrator.
 2. Hover on cog and select the **Add-ons**.
 
-    ![Screenshot shows Add-ons selected from the Settings menu.](media/jiramicrosoft-tutorial/addon1.png)
+    ![Screenshot shows Add-ons selected from the Settings menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jiramicrosoft-tutorial/addon1.png)
 3. Download the plugin from [Microsoft Download Center](https://www.microsoft.com/download/details.aspx?id=56506). Manually upload the plugin provided by Microsoft using **Upload add-on** menu. The download of plugin is covered under [Microsoft Service Agreement](https://www.microsoft.com/servicesagreement/).
 
-    ![Screenshot shows Manage add-ons with the Upload add-on link called out.](media/jiramicrosoft-tutorial/addon12.png)
+    ![Screenshot shows Manage add-ons with the Upload add-on link called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jiramicrosoft-tutorial/addon12.png)
 4. For running the JIRA reverse proxy scenario or load balancer scenario perform the following steps:
 
     Note
@@ -217,15 +217,15 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
     `scheme="https" proxyName="<subdomain.domain.com>" proxyPort="<proxy_port>" secure="true"`
 
-    ![Screenshot shows the server dot x m l file in an editor with the new line added.](media/jiramicrosoft-tutorial/reverseproxy1.png)
+    ![Screenshot shows the server dot x m l file in an editor with the new line added.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jiramicrosoft-tutorial/reverseproxy1.png)
 
     b. Change **Base URL** in **System Settings** according to proxy/load balancer.
 
-    ![Screenshot shows the Administration Settings where you can change the Base U R L.](media/jiramicrosoft-tutorial/reverseproxy2.png)
+    ![Screenshot shows the Administration Settings where you can change the Base U R L.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jiramicrosoft-tutorial/reverseproxy2.png)
 5. Once the plugin is installed, it appears in **User Installed** add-ons section of **Manage Add-on** section. Select **Configure** to configure the new plugin.
 6. Perform following steps on configuration page:
 
-    ![Screenshot shows the Microsoft Entra single sign-on for Jira configuration page.](media/jiramicrosoft-tutorial/sso-plugin-configuration-page.png)
+    ![Screenshot shows the Microsoft Entra single sign-on for Jira configuration page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jiramicrosoft-tutorial/sso-plugin-configuration-page.png)
 
     Tip
 
@@ -265,13 +265,13 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
     m. Select **Enable Use of Application Proxy** if you configured your on-premises Atlassian application in an application proxy setup.
 
-    - For App proxy setup , follow the steps on the [Microsoft Entra application proxy Documentation](../app-proxy/overview-what-is-app-proxy).
+    - For App proxy setup , follow the steps on the [Microsoft Entra application proxy Documentation](../app-proxy/overview-what-is-app-proxy.md).
 
     n. Select **Save** to save the settings.
 
     Note
 
-    For more information about installation and troubleshooting, visit [MS JIRA SSO Connector Admin Guide](ms-confluence-jira-plugin-adminguide). There's also an [FAQ](ms-confluence-jira-plugin-adminguide) for your assistance.
+    For more information about installation and troubleshooting, visit [MS JIRA SSO Connector Admin Guide](ms-confluence-jira-plugin-adminguide.md). There's also an [FAQ](ms-confluence-jira-plugin-adminguide.md) for your assistance.
 
 ### Create JIRA SAML SSO by Microsoft test user
 
@@ -282,16 +282,16 @@ To enable Microsoft Entra users to sign in to JIRA on-premises server, they must
 1. Sign in to your JIRA on-premises server as an administrator.
 2. Hover on cog and select the **User management**.
 
-    ![Screenshot shows User management selected from the Settings menu.](media/jiramicrosoft-tutorial/user1.png)
+    ![Screenshot shows User management selected from the Settings menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jiramicrosoft-tutorial/user1.png)
 3. You're redirected to Administrator Access page to enter **Password** and select **Confirm** button.
 
-    ![Screenshot shows Administrator Access page where you enter your credentials.](media/jiramicrosoft-tutorial/user2.png)
+    ![Screenshot shows Administrator Access page where you enter your credentials.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jiramicrosoft-tutorial/user2.png)
 4. Under **User management** tab section, select **create user**.
 
-    ![Screenshot shows the User management tab where you can Create user.](media/jiramicrosoft-tutorial/user3.png)
+    ![Screenshot shows the User management tab where you can Create user.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jiramicrosoft-tutorial/user3.png)
 5. On the **“Create new user”** dialog page, perform the following steps:
 
-    ![Screenshot shows the Create new user dialog box where you can enter the information in this step.](media/jiramicrosoft-tutorial/user4.png)
+    ![Screenshot shows the Create new user dialog box where you can enter the information in this step.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jiramicrosoft-tutorial/user4.png)
 
     a. In the **Email address** textbox, type the email address of user like B.simon@contoso.com.
 

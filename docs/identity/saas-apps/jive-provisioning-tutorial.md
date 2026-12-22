@@ -51,7 +51,7 @@ Microsoft Entra ID uses a concept called "assignments" to determine which users 
 
 Before configuring and enabling the provisioning service, you need to decide what users and/or groups in Microsoft Entra ID represent the users who need access to your Jive app. Once decided, you can assign these users to your Jive app by following the instructions here:
 
-[Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal)
+[Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal.md)
 
 ### Important tips for assigning users to Jive
 
@@ -70,26 +70,26 @@ You may also choose to enable SAML-based single sign-on for Jive, following the 
 
 The objective of this section is to outline how to enable user provisioning of Active Directory user accounts to Jive. As part of this procedure, you're required to provide a user security token you need to request from Jive.com.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. If you have already configured Jive for single sign-on, search for your instance of Jive using the search field. Otherwise, select **Add** and search for **Jive** in the application gallery. Select Jive from the search results, and add it to your list of applications.
 4. Select your instance of Jive, then select the **Provisioning** tab.
 5. Select **+ New configuration**.
 
-    ![Screenshot of Provisioning tab automatic.](common/provisioning-automatic.png)
+    ![Screenshot of Provisioning tab automatic.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-automatic.png)
 6. In the **Tenant URL** field, enter your Jive Tenant URL and Secret Token. Select **Test Connection** to ensure Microsoft Entra ID can connect to Jive. If the connection fails, ensure your Jive account has the required admin permissions and try again.
 
-    ![Screenshot of Provisioning test connection.](common/provisioning-test-connection.png)
+    ![Screenshot of Provisioning test connection.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-test-connection.png)
 7. Select **Create** to create your configuration.
 8. Select **Properties** on the **Overview** page.
 9. Select the **Edit** icon to edit the properties. Enable notification emails and provide an email to receive quarantine notifications. Enable **Accidental deletions prevention**. Select **Apply** to save the changes.
 10. In the **Notification Email** field, enter the email address of a person who should receive the provisioning error notifications and select the **Send an email notification when a failure occurs** check box.
 
-    ![Screenshot of Provisioning properties.](common/provisioning-properties.png)
+    ![Screenshot of Provisioning properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 11. Select **Attribute Mapping** in the left panel and select **users**.
 12. In the **Attribute Mappings** section, review the user attributes that are synchronized from Microsoft Entra ID to Jive. The attributes selected as **Matching** properties are used to match the user accounts in Jive for update operations. Select the Save button to commit any changes.
-13. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-14. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+13. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+14. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 15. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
-For more information on how to read the Microsoft Entra provisioning logs, see [Reporting on automatic user account provisioning](../app-provisioning/check-status-user-account-provisioning).
+For more information on how to read the Microsoft Entra provisioning logs, see [Reporting on automatic user account provisioning](../app-provisioning/check-status-user-account-provisioning.md).

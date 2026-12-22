@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - SAML SSO for Confluence by resolution GmbH single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of SAML SSO for Confluence by resolution GmbH into Microsoft Entra ID, you need to add SAML SSO for Confluence by resolution GmbH from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **SAML SSO for Confluence by resolution GmbH** in the search box.
 4. Select **SAML SSO for Confluence by resolution GmbH** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for SAML SSO for Confluence by resolution GmbH
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with SAML SSO for Confluence by resolu
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **SAML SSO for Confluence by resolution GmbH** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, enter the values for the following fields:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<server-base-url>/plugins/servlet/samlsso`
@@ -107,45 +107,45 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign-on URL. Contact [SAML SSO for Confluence by resolution GmbH Client support team](https://www.resolution.de/go/support) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure SAML SSO for Confluence by resolution GmbH SSO
 
 1. In a different web browser window, log in to your **SAML SSO for Confluence by resolution GmbH admin portal** as an administrator.
 2. Hover on cog and select the **Add-ons**.
 
-    ![Screenshot that shows the &quot;Cog&quot; icon selected, and &quot;Add-ons&quot; selected from the drop-down.](media/saml-sso-confluence-tutorial/add-on-1.png)
+    ![Screenshot that shows the &quot;Cog&quot; icon selected, and &quot;Add-ons&quot; selected from the drop-down.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-sso-confluence-tutorial/add-on-1.png)
 3. You're redirected to Administrator Access page. Enter the password and select **Confirm** button.
 
-    ![Screenshot that shows the &quot;Administrator Access&quot; page with the &quot;Confirm&quot; button selected.](media/saml-sso-confluence-tutorial/add-on-2.png)
+    ![Screenshot that shows the &quot;Administrator Access&quot; page with the &quot;Confirm&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-sso-confluence-tutorial/add-on-2.png)
 4. Under **ATLASSIAN MARKETPLACE** tab, select **Find new add-ons**.
 
-    ![Screenshot that shows the &quot;Atlassian Marketplace&quot; tab with &quot;Find new add-ons&quot; selected.](media/saml-sso-confluence-tutorial/add-on.png)
+    ![Screenshot that shows the &quot;Atlassian Marketplace&quot; tab with &quot;Find new add-ons&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-sso-confluence-tutorial/add-on.png)
 5. Search **SAML Single Sign On (SSO) for Confluence** and select **Install** button to install the new SAML plugin.
 
-    ![Screenshot that shows the &quot;Find new add-ons&quot; page with &quot;S A M L Single Sign On (S S O) for Confluence&quot; in the search box and the &quot;Install&quot; button selected.](media/saml-sso-confluence-tutorial/add-on-7.png)
+    ![Screenshot that shows the &quot;Find new add-ons&quot; page with &quot;S A M L Single Sign On (S S O) for Confluence&quot; in the search box and the &quot;Install&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-sso-confluence-tutorial/add-on-7.png)
 6. The plugin installation will start. Select **Close**.
 
-    ![Screenshot that shows the &quot;Installing&quot; dialog.](media/saml-sso-confluence-tutorial/add-on-8.png)
+    ![Screenshot that shows the &quot;Installing&quot; dialog.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-sso-confluence-tutorial/add-on-8.png)
 
-    ![Screenshot that shows the &quot;Installed and ready to go!&quot; dialog with the &quot;Close&quot; action selected.](media/saml-sso-confluence-tutorial/add-on-9.png)
+    ![Screenshot that shows the &quot;Installed and ready to go!&quot; dialog with the &quot;Close&quot; action selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-sso-confluence-tutorial/add-on-9.png)
 7. Select **Manage**.
 8. Select **Configure** to configure the new plugin.
 
-    ![Screenshot that shows the &quot;Manage&quot; page with the &quot;Configure&quot; button selected.](media/saml-sso-confluence-tutorial/add-on-11.png)
+    ![Screenshot that shows the &quot;Manage&quot; page with the &quot;Configure&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-sso-confluence-tutorial/add-on-11.png)
 9. This new plugin can also be found under **USERS & SECURITY** tab.
 
-    ![Screenshot that shows the &quot;Users &amp; Security&quot; tab with &quot;S A M L SingleSignOn&quot; selected.](media/saml-sso-confluence-tutorial/add-on-3.png)
+    ![Screenshot that shows the &quot;Users &amp; Security&quot; tab with &quot;S A M L SingleSignOn&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-sso-confluence-tutorial/add-on-3.png)
 10. On **SAML SingleSignOn Plugin Configuration** page, select **Add new IdP** button to configure the settings of Identity Provider.
 
-    ![Screenshot that shows the &quot;S A M L SingleSignOn Plugin Configuration&quot; page, with the &quot;Add new I d P&quot; button selected.](media/saml-sso-confluence-tutorial/add-on-4.png)
+    ![Screenshot that shows the &quot;S A M L SingleSignOn Plugin Configuration&quot; page, with the &quot;Add new I d P&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-sso-confluence-tutorial/add-on-4.png)
 11. On **Choose your SAML Identity Provider** page, perform the following steps:
 
-    ![Screenshot that shows the &quot;Choose your S A M L Identity Provider&quot; page with the &quot;I d P Type&quot;, &quot;Name&quot;, and &quot;Description&quot; text boxes highlighted.](media/saml-sso-confluence-tutorial/add-on-5-a.png)
+    ![Screenshot that shows the &quot;Choose your S A M L Identity Provider&quot; page with the &quot;I d P Type&quot;, &quot;Name&quot;, and &quot;Description&quot; text boxes highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-sso-confluence-tutorial/add-on-5-a.png)
 
     a. Set **Microsoft Entra ID** as the IdP type.
 
@@ -157,7 +157,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 12. On **Identity provider configuration** page, select **Next** button.
 13. On **Import SAML IdP Metadata** page, perform the following steps:
 
-    ![Screenshot that shows the &quot;Import S A M L I d P Metadata&quot; page with the &quot;Import&quot;, &quot;Load File&quot;, and &quot;Next&quot; buttons selected.](media/saml-sso-confluence-tutorial/add-on-5-c.png)
+    ![Screenshot that shows the &quot;Import S A M L I d P Metadata&quot; page with the &quot;Import&quot;, &quot;Load File&quot;, and &quot;Next&quot; buttons selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-sso-confluence-tutorial/add-on-5-c.png)
 
     a. Select **Load File** button and pick Metadata XML file you downloaded in Step 5.
 
@@ -168,16 +168,16 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     d. Select **Next** button.
 14. On **User ID attribute and transformation** page, select **Next** button.
 
-    ![Screenshot that shows the &quot;User ID attribute and transformation&quot; page with the &quot;Next&quot; button selected.](media/saml-sso-confluence-tutorial/add-on-5-d.png)
+    ![Screenshot that shows the &quot;User ID attribute and transformation&quot; page with the &quot;Next&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-sso-confluence-tutorial/add-on-5-d.png)
 15. On **User creation and update** page, select **Save & Next** to save settings.
 
-    ![Screenshot that shows the &quot;User creation and update&quot; page with the &quot;Save &amp; Next&quot; button selected.](media/saml-sso-confluence-tutorial/add-on-6-a.png)
+    ![Screenshot that shows the &quot;User creation and update&quot; page with the &quot;Save &amp; Next&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-sso-confluence-tutorial/add-on-6-a.png)
 16. On **Test your settings** page, select **Skip test & configure manually** to skip the user test for now. This are performed in the next section and requires some settings in Azure portal.
 
-    ![Screenshot that shows the &quot;Test your settings&quot; page with the &quot;Skip test &amp; configure manually&quot; button selected.](media/saml-sso-confluence-tutorial/add-on-6-b.png)
+    ![Screenshot that shows the &quot;Test your settings&quot; page with the &quot;Skip test &amp; configure manually&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-sso-confluence-tutorial/add-on-6-b.png)
 17. In the appearing dialog reading **Skipping the test means...**, select **OK**.
 
-    ![Configure Single Sign-On](media/saml-sso-confluence-tutorial/add-on-6-c.png)
+    ![Configure Single Sign-On](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-sso-confluence-tutorial/add-on-6-c.png)
 
 ### Create SAML SSO for Confluence by resolution GmbH test user
 
@@ -188,10 +188,10 @@ To enable Microsoft Entra users to log in to SAML SSO for Confluence by resoluti
 1. Log in to your SAML SSO for Confluence by resolution GmbH company site as an administrator.
 2. Hover on cog and select the **User management**.
 
-    ![Screenshot that shows the &quot;Cog&quot; icon selected, and &quot;User management&quot; selected from the menu.](media/saml-sso-confluence-tutorial/user-1.png)
+    ![Screenshot that shows the &quot;Cog&quot; icon selected, and &quot;User management&quot; selected from the menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-sso-confluence-tutorial/user-1.png)
 3. Under Users section, select **Add users** tab. On the **“Add a User”** dialog page, perform the following steps:
 
-    ![Add Employee](media/saml-sso-confluence-tutorial/user-2.png)
+    ![Add Employee](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-sso-confluence-tutorial/user-2.png)
 
     a. In the **Username** textbox, type the email of user like Britta Simon.
 

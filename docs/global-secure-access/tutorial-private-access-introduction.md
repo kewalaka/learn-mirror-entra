@@ -64,8 +64,8 @@ Each lab builds upon the previous one, following a logical progression:
 
 | Exercise | What you learn |
 | --- | --- |
-| [Connector setup](tutorial-private-access-connector-setup) | How to set up the Private Network Connector used to broker access to private resources. |
-| [Enable traffic forwarding](tutorial-private-access-enable-traffic-forwarding) | How to enable the Private Access traffic forwarding profile, configure the Windows Global Secure Access client, and assign users or groups. |
-| [VPN replacement with Quick Access](tutorial-private-access-vpn-replacement) | How to publish broad private network access using Quick Access, including subnets, private DNS, and assignments. |
-| [Per-app access segmentation](tutorial-private-access-app-segmentation) | How to transition from broad access to least-privilege per-app enterprise applications using discovery insights, and enforce Conditional Access policies on on-premises apps. |
-| [Intelligent Local Access](tutorial-private-access-intelligent-local-access) | How to configure Intelligent Local Access (ILA) to optimize in-office/private network routing and validate traffic behavior. |
+| [Connector setup](tutorial-private-access-connector-setup.md) | How to set up the Private Network Connector used to broker access to private resources. |
+| [Enable traffic forwarding](tutorial-private-access-enable-traffic-forwarding.md) | How to enable the Private Access traffic forwarding profile, configure the Windows Global Secure Access client, and assign users or groups. |
+| [VPN replacement with Quick Access](tutorial-private-access-vpn-replacement.md) | How to publish broad private network access using Quick Access, including subnets, private DNS, and assignments. |
+| [Per-app access segmentation](tutorial-private-access-app-segmentation.md) | How to transition from broad access to least-privilege per-app enterprise applications using discovery insights, and enforce Conditional Access policies on on-premises apps. |
+| [Intelligent Local Access](tutorial-private-access-intelligent-local-access.md) | How to configure Intelligent Local Access (ILA) to optimize in-office/private network routing and validate traffic behavior. |

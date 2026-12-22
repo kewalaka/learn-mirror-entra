@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A subscription to EasySSO for BitBucket that's enabled for single sign-on (SSO).
 
@@ -64,12 +64,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of EasySSO for BitBucket into Microsoft Entra ID, you need to add EasySSO for BitBucket from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **EasySSO for BitBucket** in the search box.
 4. Select **EasySSO for BitBucket** from the results, and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for EasySSO for BitBucket
 
@@ -88,12 +88,12 @@ To configure and test Microsoft Entra SSO with EasySSO for BitBucket, perform th
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **EasySSO for BitBucket** application integration page, find the **Manage** section. Select **single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot of Set up Single Sign-On with SAML page, with pencil icon highlighted](common/edit-urls.png)
+    ![Screenshot of Set up Single Sign-On with SAML page, with pencil icon highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** section, if you want to configure the application in **IdP** initiated mode, enter the values for the following fields:
 
     a. In the **Identifier** text box, type a URL that uses the following pattern: `https://<server-base-url>/plugins/servlet/easysso/saml`
@@ -108,7 +108,7 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign-on URL. Contact the [EasySSO support team](mailto:support@techtime.co.nz) to get these values if in doubt. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. The EasySSO for BitBucket application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![Screenshot of default attributes](common/default-attributes.png)
+    ![Screenshot of default attributes](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 8. The EasySSO for BitBucket application also expects a few more attributes to be passed back in the SAML response. The following table shows these. These attributes are also pre-populated, but you can review them per your requirements.
 
     | Name | Source attribute |
@@ -122,29 +122,29 @@ Follow these steps to enable Microsoft Entra SSO.
     If your Microsoft Entra users have **sAMAccountName** configured, you have to map **urn:oid:0.9.2342.19200300.100.1.1** onto the **sAMAccountName** attribute.
 9. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, select the download links for the **Certificate (Base64)** or **Federation Metadata XML** options. Save either or both to your computer. You need it later to configure BitBucket EasySSO.
 
-    ![Screenshot of the SAML Signing Certificate section, with download links highlighted](media/easysso-for-bitbucket-tutorial/certificate.png)
+    ![Screenshot of the SAML Signing Certificate section, with download links highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/easysso-for-bitbucket-tutorial/certificate.png)
 
     If you plan to configure EasySSO for BitBucket manually with a certificate, you also need to copy **Login URL** and **Microsoft Entra Identifier**, and save those on your computer.
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure EasySSO for BitBucket SSO
 
 1. In a different web browser window, sign in to your Zoom company site as an administrator
 2. Go to the **Administration** section.
 
-    ![Screenshot of BitBucket instance, with gear icon highlighted](media/easysso-for-bitbucket-tutorial/bitbucket-admin-1.png)
+    ![Screenshot of BitBucket instance, with gear icon highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/easysso-for-bitbucket-tutorial/bitbucket-admin-1.png)
 3. Locate and select **EasySSO**.
 
-    ![Screenshot of Easy SSO option](media/easysso-for-bitbucket-tutorial/bitbucket-admin-2.png)
+    ![Screenshot of Easy SSO option](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/easysso-for-bitbucket-tutorial/bitbucket-admin-2.png)
 4. Select **SAML**. This takes you to the SAML configuration section.
 
-    ![Screenshot of EasySSO Admin page, with SAML highlighted](media/easysso-for-bitbucket-tutorial/bitbucket-admin-3.png)
+    ![Screenshot of EasySSO Admin page, with SAML highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/easysso-for-bitbucket-tutorial/bitbucket-admin-3.png)
 5. Select the **Certificates** tab, and you're presented with the following screen:
 
-    ![Screenshot of the Certificates tab, with various options highlighted](media/easysso-for-bitbucket-tutorial/bitbucket-admin-4.png)
+    ![Screenshot of the Certificates tab, with various options highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/easysso-for-bitbucket-tutorial/bitbucket-admin-4.png)
 6. Locate the **Certificate (Base64)** or **Metadata File** that you saved in the preceding section of this article. You can proceed in one of the following ways:
 
     - Use the App Federation **Metadata File** you downloaded to a local file on your computer. Select the **Upload** radio button, and follow the path specific to your operating system.
@@ -153,7 +153,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 7. Select **Save** on the bottom of the page. You'll see that the content of the metadata or certificate files is parsed into the configuration fields. EasySSO for BitBucket configuration is complete.
 8. To test the configuration, go to the **Look & Feel** tab, and select **SAML Login Button**. This enables a separate button on the BitBucket sign-in screen, specifically to test your Microsoft Entra SAML integration end-to-end. You can leave this button on, and configure its placement, color, and translation for production mode, too.
 
-    ![Screenshot of SAML page Look &amp; Feel tab, with SAML Login Button highlighted](media/easysso-for-bitbucket-tutorial/bitbucket-admin-5.png)
+    ![Screenshot of SAML page Look &amp; Feel tab, with SAML Login Button highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/easysso-for-bitbucket-tutorial/bitbucket-admin-5.png)
 
     Note
 
@@ -165,7 +165,7 @@ In this section, you create a user called Britta Simon in BitBucket. EasySSO for
 
 However, if you don't want to enable automatic user provisioning when the user first signs in, users must exist in user directories that the instance of BitBucket makes use of. For example, this directory might be LDAP or Atlassian Crowd.
 
-![Screenshot of the General section of EasySSO plug-in configuration, with Create user on successful login highlighted](media/easysso-for-bitbucket-tutorial/bitbucket-admin-6.png)
+![Screenshot of the General section of EasySSO plug-in configuration, with Create user on successful login highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/easysso-for-bitbucket-tutorial/bitbucket-admin-6.png)
 
 ## Test SSO
 

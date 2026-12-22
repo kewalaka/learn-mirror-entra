@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 You can use the cloud sync feature of Microsoft Entra Connect to test configuration changes by applying these changes to a single user. This on-demand provisioning helps you validate and verify that the changes made to the configuration were applied properly and are being correctly synchronized to Microsoft Entra ID.
 
-This article covers on-demand provisioning for configurations that provision from Active Directory to Microsoft Entra ID. If you're looking for information about provisioning from Microsoft Entra ID to Active Directory, see [On-demand provisioning - Microsoft Entra ID to Active Directory](how-to-on-demand-provision-entra-to-active-directory).
+This article covers on-demand provisioning for configurations that provision from Active Directory to Microsoft Entra ID. If you're looking for information about provisioning from Microsoft Entra ID to Active Directory, see [On-demand provisioning - Microsoft Entra ID to Active Directory](how-to-on-demand-provision-entra-to-active-directory.md).
 
 Important
 
@@ -53,20 +53,20 @@ On-demand provisioning from Active Directory to Microsoft Entra ID supports only
 
 To use on-demand provisioning, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 
-    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
+    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
 
 1. Under **Configuration**, select your configuration.
 2. On the left, select **Provision on demand**.
 3. Enter the distinguished name of a user and select the **Provision** button.
 
-[![Screenshot of user distinguished name.](media/how-to-on-demand-provision/new-ux-2.png)](media/how-to-on-demand-provision/new-ux-2.png#lightbox)
+[![Screenshot of user distinguished name.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision/new-ux-2.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision/new-ux-2.png#lightbox)
 
 1. After provisioning finishes, a success screen appears with four green check marks. Any errors appear to the left.
 
-[![Screenshot of on-demand success.](media/how-to-on-demand-provision/new-ux-3.png)](media/how-to-on-demand-provision/new-ux-3.png#lightbox)
+[![Screenshot of on-demand success.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision/new-ux-3.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision/new-ux-3.png#lightbox)
 
 ## Get details about provisioning
 
@@ -78,7 +78,7 @@ The **Import user** section provides information on the user who was imported fr
 
 By using this information, you can see the various attributes (and their values) that were imported. If you created a custom attribute mapping, you can see the value here.
 
-[![Screenshot of import user.](media/how-to-on-demand-provision/new-ux-4.png)](media/how-to-on-demand-provision/new-ux-4.png#lightbox)
+[![Screenshot of import user.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision/new-ux-4.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision/new-ux-4.png#lightbox)
 
 ### Determine if user is in scope
 
@@ -86,7 +86,7 @@ The **Determine if user is in scope** section provides information on whether th
 
 By using this information, you can see if the user is in scope.
 
-[![Screenshot of scope determination.](media/how-to-on-demand-provision/new-ux-5.png)](media/how-to-on-demand-provision/new-ux-5.png#lightbox)
+[![Screenshot of scope determination.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision/new-ux-5.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision/new-ux-5.png#lightbox)
 
 ### Match user between source and target system
 
@@ -94,7 +94,7 @@ The **Match user between source and target system** section provides information
 
 By using this information, you can see whether a match was found or if a new user is going to be created.
 
-[![Screenshot of matching user.](media/how-to-on-demand-provision/new-ux-6.png)](media/how-to-on-demand-provision/new-ux-6.png#lightbox)
+[![Screenshot of matching user.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision/new-ux-6.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision/new-ux-6.png#lightbox)
 
 The matching details show a message with one of the three following operations:
 
@@ -112,4 +112,4 @@ By using this information, you can see the values of the attributes after the co
 
 This process enables you to trace the attribute transformation as it moves through the cloud and into your Microsoft Entra tenant.
 
-[![Screenshot of perform action.](media/how-to-on-demand-provision/new-ux-7.png)](media/how-to-on-demand-provision/new-ux-7.png#lightbox)
+[![Screenshot of perform action.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision/new-ux-7.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision/new-ux-7.png#lightbox)

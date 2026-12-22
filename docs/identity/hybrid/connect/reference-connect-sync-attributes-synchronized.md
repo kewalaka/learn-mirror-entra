@@ -39,9 +39,9 @@ This topic lists the attributes that are synchronized by Microsoft Entra Connect
 
 ## Attributes to synchronize
 
-A common question is *what is the list of minimum attributes to synchronize*. The default and recommended approach is to keep the default attributes so a full GAL (Global Address List) can be constructed in the cloud and to get all features in Microsoft 365 workloads. In some cases, there are some attributes that your organization does not want synchronized to the cloud since these attributes contain sensitive personal data, like in this example: ![bad attributes](media/reference-connect-sync-attributes-synchronized/badextensionattribute.png)
+A common question is *what is the list of minimum attributes to synchronize*. The default and recommended approach is to keep the default attributes so a full GAL (Global Address List) can be constructed in the cloud and to get all features in Microsoft 365 workloads. In some cases, there are some attributes that your organization does not want synchronized to the cloud since these attributes contain sensitive personal data, like in this example: ![bad attributes](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/reference-connect-sync-attributes-synchronized/badextensionattribute.png)
 
-In this case, start with the list of attributes in this topic and identify those attributes that would contain personal data and cannot be synchronized. Then deselect those attributes during installation using [Microsoft Entra app and attribute filtering](how-to-connect-install-custom#azure-ad-app-and-attribute-filtering).
+In this case, start with the list of attributes in this topic and identify those attributes that would contain personal data and cannot be synchronized. Then deselect those attributes during installation using [Microsoft Entra app and attribute filtering](how-to-connect-install-custom.md#azure-ad-app-and-attribute-filtering).
 
 Warning
 
@@ -395,9 +395,9 @@ When deselecting attributes, you should be cautious and only deselect those attr
 This group is a set of attributes used as the minimal attributes needed for a generic workload or application. It can be used for a workload not listed in another section or for a non-Microsoft app. It is explicitly used for the following:
 
 - Yammer (only User is consumed)
-- [Hybrid Business-to-Business (B2B) cross-org collaboration scenarios offered by resources like SharePoint](/en-us/sharepoint/create-b2b-extranet)
+- [Hybrid Business-to-Business (B2B) cross-org collaboration scenarios offered by resources like SharePoint](https://learn.microsoft.com/en-us/sharepoint/create-b2b-extranet)
 
-This group is a set of attributes that can be used if the Microsoft Entra directory is not used to support Microsoft 365, Dynamics, or Intune. It has a small set of core attributes. Note that single sign-on or provisioning to some third-party applications requires configuring synchronization of attributes in addition to the attributes described here. Application requirements are described in the [SaaS app tutorial](../../saas-apps/tutorial-list) for each application.
+This group is a set of attributes that can be used if the Microsoft Entra directory is not used to support Microsoft 365, Dynamics, or Intune. It has a small set of core attributes. Note that single sign-on or provisioning to some third-party applications requires configuring synchronization of attributes in addition to the attributes described here. Application requirements are described in the [SaaS app tutorial](../../saas-apps/tutorial-list.md) for each application.
 
 | Attribute Name | User | Contact | Group | Comment |
 | --- | --- | --- | --- | --- |
@@ -421,7 +421,7 @@ This group is a set of attributes that can be used if the Microsoft Entra direct
 
 ## Windows 10
 
-A Windows 10 domain-joined computer(device) synchronizes some attributes to Microsoft Entra ID. For more information on the scenarios, see [Connect domain-joined devices to Microsoft Entra ID for Windows 10 experiences](../../devices/hybrid-join-plan). These attributes always synchronize and Windows 10 does not appear as an app you can unselect. A Windows 10 domain-joined computer is identified by having the attribute userCertificate populated.
+A Windows 10 domain-joined computer(device) synchronizes some attributes to Microsoft Entra ID. For more information on the scenarios, see [Connect domain-joined devices to Microsoft Entra ID for Windows 10 experiences](../../devices/hybrid-join-plan.md). These attributes always synchronize and Windows 10 does not appear as an app you can unselect. A Windows 10 domain-joined computer is identified by having the attribute userCertificate populated.
 
 | Attribute Name | Device | Comment |
 | --- | --- | --- |

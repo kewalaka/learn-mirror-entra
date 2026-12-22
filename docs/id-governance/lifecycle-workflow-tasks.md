@@ -39,50 +39,50 @@ Lifecycle Workflows come with many pre-configured tasks that are designed to aut
 
 ## Supported tasks
 
-Lifecycle Workflow's built-in tasks each include an identifier, known as **taskDefinitionID**, and can be used to create either new workflows from scratch, or inserted into workflow templates so that they fit the needs of your organization. For more information on templates available for use with Lifecycle Workflows, see: [Lifecycle Workflow Templates](lifecycle-workflow-templates).
+Lifecycle Workflow's built-in tasks each include an identifier, known as **taskDefinitionID**, and can be used to create either new workflows from scratch, or inserted into workflow templates so that they fit the needs of your organization. For more information on templates available for use with Lifecycle Workflows, see: [Lifecycle Workflow Templates](lifecycle-workflow-templates.md).
 
 Note
 
-Lifecycle Workflows enhances Microsoft Entra ID Governance's [HR-driven provisioning](../identity/app-provisioning/what-is-hr-driven-provisioning) by automating routine processes. While HR provisioning manages the creation and attribute updates of user accounts, Lifecycle Workflows provide additional automation of tasks.
+Lifecycle Workflows enhances Microsoft Entra ID Governance's [HR-driven provisioning](../identity/app-provisioning/what-is-hr-driven-provisioning.md) by automating routine processes. While HR provisioning manages the creation and attribute updates of user accounts, Lifecycle Workflows provide additional automation of tasks.
 
 Lifecycle Workflows currently support the following tasks:
 
 | Task | taskdefinitionID | Category | Active Directory Compatibility |
 | --- | --- | --- | --- |
-| [Send welcome email to new hire](lifecycle-workflow-tasks#send-welcome-email-to-new-hire) | 70b29d51-b59a-4773-9280-8841dfd3f2ea | Joiner |  |
-| [Send onboarding reminder email](lifecycle-workflow-tasks#send-onboarding-reminder-email) | 3C860712-2D37-42A4-928F-5C93935D26A1 | Joiner |  |
-| [Select verification profile for identity verification (Preview)](lifecycle-workflow-tasks#select-verification-profile-for-identity-verification-preview) | `9ed82537-8442-467a-8eef-9351fb7a1f9c` | Joiner |  |
-| [Send manager verification status email (Preview)](lifecycle-workflow-tasks#send-manager-verification-status-email-preview) | `c7a1f3e5-4b2d-4e8a-9f6c-3d5a7b1e2c4f` | Joiner |  |
-| [Select verification for Verified ID presentation (Preview)](lifecycle-workflow-tasks#select-verification-for-verified-id-presentation-preview) | `8314685b-de26-4c90-b086-bfa0e7a263f3` | Joiner |  |
-| [Generate Temporary Access Pass and send via email to user's manager](lifecycle-workflow-tasks#generate-temporary-access-pass-and-send-via-email-to-users-manager) | 1b555e50-7f65-41d5-b514-5894a026d10d | Joiner |  |
-| [Send email to notify manager of user move](lifecycle-workflow-tasks#send-email-to-notify-manager-of-user-move) | aab41899-9972-422a-9d97-f626014578b7 | Mover |  |
-| [Request user access package assignment](lifecycle-workflow-tasks#request-user-access-package-assignment) | c1ec1e76-f374-4375-aaa6-0bb6bd4c60be | Joiner, Mover |  |
-| [Assign licenses to user](lifecycle-workflow-tasks#assign-licenses-to-user) | 683c87a4-2ad4-420b-97d4-220d90afcd24 | Joiner, Mover |  |
-| [Add user to groups](lifecycle-workflow-tasks#add-user-to-groups) | 22085229-5809-45e8-97fd-270d28d66910 | Joiner, Leaver, Mover |  |
-| [Add user to teams](lifecycle-workflow-tasks#add-user-to-teams) | e440ed8d-25a1-4618-84ce-091ed5be5594 | Joiner, Leaver, Mover |  |
-| [Update user attributes](lifecycle-workflow-tasks#update-user-attributes) | 2c8f4a1b-7d3e-4f9c-8a5b-6e1d2c3f4a5b | Joiner, Leaver, Mover |  |
-| [Enable user account](lifecycle-workflow-tasks#enable-user-account) | 6fc52c9d-398b-4305-9763-15f42c1676fc | Joiner, Leaver |  |
-| [Run a custom task extension](lifecycle-workflow-tasks#run-a-custom-task-extension) | 4262b724-8dba-4fad-afc3-43fcbb497a0e | Joiner, Leaver, Mover |  |
-| [Disable user account](lifecycle-workflow-tasks#disable-user-account) | 1dfdfcc7-52fa-4c2e-bf3a-e3919cc12950 | Leaver |  |
-| [Remove user from selected groups](lifecycle-workflow-tasks#remove-user-from-selected-groups) | 1953a66c-751c-45e5-8bfe-01462c70da3c | Joiner, Leaver, Mover |  |
-| [Remove users from all groups](lifecycle-workflow-tasks#remove-users-from-all-groups) | b3a31406-2a15-4c9a-b25b-a658fa5f07fc | Leaver |  |
-| [Remove user from selected teams](lifecycle-workflow-tasks#remove-user-from-selected-teams) | 06aa7acb-01af-4824-8899-b14e5ed788d6 | Leaver |  |
-| [Remove user from all teams](lifecycle-workflow-tasks#remove-users-from-all-teams) | 81f7b200-2816-4b3b-8c5d-dc556f07b024 | Leaver |  |
-| [Remove access package assignment for user](lifecycle-workflow-tasks#remove-access-package-assignment-for-user) | 4a0b64f2-c7ec-46ba-b117-18f262946c50 | Leaver, Mover |  |
-| [Remove all access package assignments for user](lifecycle-workflow-tasks#remove-all-access-package-assignments-for-user) | 42ae2956-193d-4f39-be06-691b8ac4fa1d | Leaver, Mover |  |
-| [Cancel all pending access package assignment requests for user](lifecycle-workflow-tasks#cancel-all-pending-access-package-assignment-requests-for-user) | 498770d9-bab7-4e4c-b73d-5ded82a1d0b3 | Leaver |  |
-| [Remove selected license assignments from user](lifecycle-workflow-tasks#remove-selected-license-assignments-from-user) | 5fc402a8-daaf-4b7b-9203-da868b05fc5f | Leaver, Mover |  |
-| [Revoke all refresh tokens for user](lifecycle-workflow-tasks#revoke-all-refresh-tokens-for-user) | 509589a4-0466-4471-829e-49c5e502bdee | Leaver, Mover |  |
-| [Send email to manager about sponsorship changes](lifecycle-workflow-tasks#send-email-to-manager-about-sponsorship-changes) | b8c4e1f9-3a7d-4b2e-9c5f-8d6a9b1c2e3f | Leaver, Mover |  |
-| [Send email to co-sponsors about sponsor changes](lifecycle-workflow-tasks#send-email-to-co-sponsors-about-sponsor-changes) | ad3b85cd-75b1-43e7-b4b9-0e52faba3944 | Leaver, Mover |  |
-| [Transfer agent identity sponsorships to manager](lifecycle-workflow-tasks#transfer-agent-identity-sponsorships-to-manager) | b8f4c3d5-9e7a-4b1c-8f2d-6a5e8b9c7f4a | Leaver, Mover |  |
-| [Remove all license assignments from user](lifecycle-workflow-tasks#remove-all-license-assignments-from-user) | 8fa97d28-3e52-4985-b3a9-a1126f9b8b4e | Leaver |  |
-| [Delete user](lifecycle-workflow-tasks#delete-user) | 8d18588d-9ad3-4c0f-99d0-ec215f0e3dff | Leaver |  |
-| [Send email to manager before user's last day](lifecycle-workflow-tasks#send-email-to-manager-before-users-last-day) | 52853a3e-f4e5-4eb8-bb24-1ac09a1da935 | Leaver |  |
-| [Send email on user's last day](lifecycle-workflow-tasks#send-email-on-users-last-day) | 9c0a1eaf-5bda-4392-9d9e-6e155bb57411 | Leaver |  |
-| [Send email to user's manager after their last day](lifecycle-workflow-tasks#send-email-to-users-manager-after-their-last-day) | 6f22ddd4-b3a5-47a4-a846-0d7c201a49ce | Leaver |  |
-| [Send email about user inactivity](lifecycle-workflow-tasks#send-email-about-user-inactivity) | 92f74cb4-f1b6-4ec0-b766-96210f56edc2 | Leaver |  |
-| [Send email about unsponsored guest removal (Preview)](lifecycle-workflow-tasks#send-email-about-unsponsored-guest-removal-preview) | a8e4c7f2-9d1b-4a3e-b5c6-8f2e7a9d4c1b | Leaver |  |
+| [Send welcome email to new hire](lifecycle-workflow-tasks.md#send-welcome-email-to-new-hire) | 70b29d51-b59a-4773-9280-8841dfd3f2ea | Joiner |  |
+| [Send onboarding reminder email](lifecycle-workflow-tasks.md#send-onboarding-reminder-email) | 3C860712-2D37-42A4-928F-5C93935D26A1 | Joiner |  |
+| [Select verification profile for identity verification (Preview)](lifecycle-workflow-tasks.md#select-verification-profile-for-identity-verification-preview) | `9ed82537-8442-467a-8eef-9351fb7a1f9c` | Joiner |  |
+| [Send manager verification status email (Preview)](lifecycle-workflow-tasks.md#send-manager-verification-status-email-preview) | `c7a1f3e5-4b2d-4e8a-9f6c-3d5a7b1e2c4f` | Joiner |  |
+| [Select verification for Verified ID presentation (Preview)](lifecycle-workflow-tasks.md#select-verification-for-verified-id-presentation-preview) | `8314685b-de26-4c90-b086-bfa0e7a263f3` | Joiner |  |
+| [Generate Temporary Access Pass and send via email to user's manager](lifecycle-workflow-tasks.md#generate-temporary-access-pass-and-send-via-email-to-users-manager) | 1b555e50-7f65-41d5-b514-5894a026d10d | Joiner |  |
+| [Send email to notify manager of user move](lifecycle-workflow-tasks.md#send-email-to-notify-manager-of-user-move) | aab41899-9972-422a-9d97-f626014578b7 | Mover |  |
+| [Request user access package assignment](lifecycle-workflow-tasks.md#request-user-access-package-assignment) | c1ec1e76-f374-4375-aaa6-0bb6bd4c60be | Joiner, Mover |  |
+| [Assign licenses to user](lifecycle-workflow-tasks.md#assign-licenses-to-user) | 683c87a4-2ad4-420b-97d4-220d90afcd24 | Joiner, Mover |  |
+| [Add user to groups](lifecycle-workflow-tasks.md#add-user-to-groups) | 22085229-5809-45e8-97fd-270d28d66910 | Joiner, Leaver, Mover |  |
+| [Add user to teams](lifecycle-workflow-tasks.md#add-user-to-teams) | e440ed8d-25a1-4618-84ce-091ed5be5594 | Joiner, Leaver, Mover |  |
+| [Update user attributes](lifecycle-workflow-tasks.md#update-user-attributes) | 2c8f4a1b-7d3e-4f9c-8a5b-6e1d2c3f4a5b | Joiner, Leaver, Mover |  |
+| [Enable user account](lifecycle-workflow-tasks.md#enable-user-account) | 6fc52c9d-398b-4305-9763-15f42c1676fc | Joiner, Leaver |  |
+| [Run a custom task extension](lifecycle-workflow-tasks.md#run-a-custom-task-extension) | 4262b724-8dba-4fad-afc3-43fcbb497a0e | Joiner, Leaver, Mover |  |
+| [Disable user account](lifecycle-workflow-tasks.md#disable-user-account) | 1dfdfcc7-52fa-4c2e-bf3a-e3919cc12950 | Leaver |  |
+| [Remove user from selected groups](lifecycle-workflow-tasks.md#remove-user-from-selected-groups) | 1953a66c-751c-45e5-8bfe-01462c70da3c | Joiner, Leaver, Mover |  |
+| [Remove users from all groups](lifecycle-workflow-tasks.md#remove-users-from-all-groups) | b3a31406-2a15-4c9a-b25b-a658fa5f07fc | Leaver |  |
+| [Remove user from selected teams](lifecycle-workflow-tasks.md#remove-user-from-selected-teams) | 06aa7acb-01af-4824-8899-b14e5ed788d6 | Leaver |  |
+| [Remove user from all teams](lifecycle-workflow-tasks.md#remove-users-from-all-teams) | 81f7b200-2816-4b3b-8c5d-dc556f07b024 | Leaver |  |
+| [Remove access package assignment for user](lifecycle-workflow-tasks.md#remove-access-package-assignment-for-user) | 4a0b64f2-c7ec-46ba-b117-18f262946c50 | Leaver, Mover |  |
+| [Remove all access package assignments for user](lifecycle-workflow-tasks.md#remove-all-access-package-assignments-for-user) | 42ae2956-193d-4f39-be06-691b8ac4fa1d | Leaver, Mover |  |
+| [Cancel all pending access package assignment requests for user](lifecycle-workflow-tasks.md#cancel-all-pending-access-package-assignment-requests-for-user) | 498770d9-bab7-4e4c-b73d-5ded82a1d0b3 | Leaver |  |
+| [Remove selected license assignments from user](lifecycle-workflow-tasks.md#remove-selected-license-assignments-from-user) | 5fc402a8-daaf-4b7b-9203-da868b05fc5f | Leaver, Mover |  |
+| [Revoke all refresh tokens for user](lifecycle-workflow-tasks.md#revoke-all-refresh-tokens-for-user) | 509589a4-0466-4471-829e-49c5e502bdee | Leaver, Mover |  |
+| [Send email to manager about sponsorship changes](lifecycle-workflow-tasks.md#send-email-to-manager-about-sponsorship-changes) | b8c4e1f9-3a7d-4b2e-9c5f-8d6a9b1c2e3f | Leaver, Mover |  |
+| [Send email to co-sponsors about sponsor changes](lifecycle-workflow-tasks.md#send-email-to-co-sponsors-about-sponsor-changes) | ad3b85cd-75b1-43e7-b4b9-0e52faba3944 | Leaver, Mover |  |
+| [Transfer agent identity sponsorships to manager](lifecycle-workflow-tasks.md#transfer-agent-identity-sponsorships-to-manager) | b8f4c3d5-9e7a-4b1c-8f2d-6a5e8b9c7f4a | Leaver, Mover |  |
+| [Remove all license assignments from user](lifecycle-workflow-tasks.md#remove-all-license-assignments-from-user) | 8fa97d28-3e52-4985-b3a9-a1126f9b8b4e | Leaver |  |
+| [Delete user](lifecycle-workflow-tasks.md#delete-user) | 8d18588d-9ad3-4c0f-99d0-ec215f0e3dff | Leaver |  |
+| [Send email to manager before user's last day](lifecycle-workflow-tasks.md#send-email-to-manager-before-users-last-day) | 52853a3e-f4e5-4eb8-bb24-1ac09a1da935 | Leaver |  |
+| [Send email on user's last day](lifecycle-workflow-tasks.md#send-email-on-users-last-day) | 9c0a1eaf-5bda-4392-9d9e-6e155bb57411 | Leaver |  |
+| [Send email to user's manager after their last day](lifecycle-workflow-tasks.md#send-email-to-users-manager-after-their-last-day) | 6f22ddd4-b3a5-47a4-a846-0d7c201a49ce | Leaver |  |
+| [Send email about user inactivity](lifecycle-workflow-tasks.md#send-email-about-user-inactivity) | 92f74cb4-f1b6-4ec0-b766-96210f56edc2 | Leaver |  |
+| [Send email about unsponsored guest removal (Preview)](lifecycle-workflow-tasks.md#send-email-about-unsponsored-guest-removal-preview) | a8e4c7f2-9d1b-4a3e-b5c6-8f2e7a9d4c1b | Leaver |  |
 
 ## Common task parameters
 
@@ -103,7 +103,7 @@ Common task parameters are the non-unique parameters contained in every task. Wh
 
 Along with all of the basic task parameters, under **Basics** email tasks also include the ability to configure who the recipients of the email are:
 
-![Screenshot of basics email task customization.](media/lifecycle-workflow-task/email-tasks-basics.png)
+![Screenshot of basics email task customization.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/email-tasks-basics.png)
 
 Recipients of the emails can be:
 
@@ -119,12 +119,12 @@ Additional CC recipients are only available if the recipient is the user themsel
 Under **Email Customization** you're able to customize the specific email message sent out by the task. If you choose to customize the email, you're able to set the following arguments:
 
 - **Subject**: Customizes the subject of emails.
-- **Message body**: Customizes the body of the emails being sent out and can be further customized using [HTML elements](customize-workflow-email#customize-email-text).
+- **Message body**: Customizes the body of the emails being sent out and can be further customized using [HTML elements](customize-workflow-email.md#customize-email-text).
 - **Email language translation**: Overrides the email recipient's language settings. Custom text isn't customized, and it's recommended to set this language to the same language as the custom text.
 
-![Screenshot of the customization email options.](media/lifecycle-workflow-task/customize-email-concept.png)
+![Screenshot of the customization email options.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/customize-email-concept.png)
 
-For a step by step guide on this process, see: [Customize emails sent out by workflow tasks](customize-workflow-email).
+For a step by step guide on this process, see: [Customize emails sent out by workflow tasks](customize-workflow-email.md).
 
 ### Dynamic attributes within email
 
@@ -164,7 +164,7 @@ With customized emails, you're able to include dynamic attributes within the sub
 
 Note
 
-When adding these attributes to a customized email, or subject, they must be properly formatted using `{{user.graphPropertyName}}` syntax. For a step by step guide on doing this, see: [Format attributes within customized emails](customize-workflow-email).
+When adding these attributes to a customized email, or subject, they must be properly formatted using `{{user.graphPropertyName}}` syntax. For a step by step guide on doing this, see: [Format attributes within customized emails](customize-workflow-email.md).
 
 Important
 
@@ -172,11 +172,11 @@ The new `{{user.graphPropertyName}}` attribute format applies to new custom emai
 
 ## Task details
 
-In this section is each specific task, and detailed information such as parameters and prerequisites, required for them to run successfully. The parameters are noted as they appear both in the Microsoft Entra admin center, and within Microsoft Graph. For information about editing Lifecycle Workflow tasks in general, see: [Manage workflow Versions](manage-workflow-tasks).
+In this section is each specific task, and detailed information such as parameters and prerequisites, required for them to run successfully. The parameters are noted as they appear both in the Microsoft Entra admin center, and within Microsoft Graph. For information about editing Lifecycle Workflow tasks in general, see: [Manage workflow Versions](manage-workflow-tasks.md).
 
 ### Send welcome email to new hire
 
-Lifecycle Workflows allow you to automate the sending of welcome emails to new hires in your organization. You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: Welcome email task.](media/lifecycle-workflow-task/welcome-email-task.png)
+Lifecycle Workflows allow you to automate the sending of welcome emails to new hires in your organization. You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: Welcome email task.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/welcome-email-task.png)
 
 The Microsoft Entra prerequisite to run the **Send welcome email to new hire** task is:
 
@@ -225,7 +225,7 @@ Example of usage within the workflow:
 
 ### Send onboarding reminder email
 
-Lifecycle Workflows allow you to automate the sending of onboarding reminder emails to managers of new hires in your organization. You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: Send onboarding reminder email task.](media/lifecycle-workflow-task/send-onboarding-reminder-email.png)
+Lifecycle Workflows allow you to automate the sending of onboarding reminder emails to managers of new hires in your organization. You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: Send onboarding reminder email task.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/send-onboarding-reminder-email.png)
 
 The Microsoft Entra prerequisites to run the **Send onboarding reminder email** task are:
 
@@ -275,15 +275,15 @@ Example of usage within the workflow:
 
 ### Select verification profile for identity verification (Preview)
 
-This task selects an identity verification profile and sends the user an identity verification email during pre-hire onboarding. It's included in the [Pre-hire identity verification initiation (Preview)](lifecycle-workflow-templates#pre-hire-identity-verification-initiation-preview) template.
+This task selects an identity verification profile and sends the user an identity verification email during pre-hire onboarding. It's included in the [Pre-hire identity verification initiation (Preview)](lifecycle-workflow-templates.md#pre-hire-identity-verification-initiation-preview) template.
 
 You can customize the task name and description in the Microsoft Entra admin center. The task shows the **Verified ID Profile** selected for the workflow. To select or change that profile, use the workflow's **Select identity verification profile** page.
 
-[![Screenshot of the pre-hire identity verification task settings, with User as the recipient and otherMails as the recipient email address property.](media/lifecycle-workflow-task/identity-verification-profile-task.png)](media/lifecycle-workflow-task/identity-verification-profile-task.png#lightbox)
+[![Screenshot of the pre-hire identity verification task settings, with User as the recipient and otherMails as the recipient email address property.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/identity-verification-profile-task.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/identity-verification-profile-task.png#lightbox)
 
 The prerequisites to run the **Select verification profile for identity verification (Preview)** task are:
 
-- An ID verification profile with purpose set to `all` or `onboarding`, selected for the workflow. For profile configuration, see [Create an ID verification profile](../verified-id/how-to-create-id-verification-profile).
+- An ID verification profile with purpose set to `all` or `onboarding`, selected for the workflow. For profile configuration, see [Create an ID verification profile](../verified-id/how-to-create-id-verification-profile.md).
 - A populated `otherMails` attribute for the user, containing an email address the user can access.
 
 The default email settings are **User (default)** for **To recipient** and **otherMails** for **To recipient email address property**. You can also select **CC recipients**.
@@ -294,9 +294,9 @@ Access to the pre-hire identity verification link sent to the user's `otherMails
 
 Note
 
-You can customize the email subject, message body, and language under **Email Customization**. For details, see Common email task parameters and [Customize emails sent from workflow tasks](customize-workflow-email).
+You can customize the email subject, message body, and language under **Email Customization**. For details, see Common email task parameters and [Customize emails sent from workflow tasks](customize-workflow-email.md).
 
-This task is available only in Microsoft Graph `/beta`, not `/v1.0`. See [Lifecycle Workflows overview (beta)](/en-us/graph/api/resources/identitygovernance-lifecycleworkflows-overview?view=graph-rest-beta&amp;preserve-view=true).
+This task is available only in Microsoft Graph `/beta`, not `/v1.0`. See [Lifecycle Workflows overview (beta)](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-lifecycleworkflows-overview?view=graph-rest-beta&preserve-view=true).
 
 For Microsoft Graph, the parameters for the **Select verification profile for identity verification (Preview)** task are as follows:
 
@@ -350,11 +350,11 @@ Replace `<id-verification-profile-id>` with the selected profile's ID. The examp
 
 ### Send manager verification status email (Preview)
 
-This task sends the user's manager an email about the employee's verification status. It's included in both the [Pre-hire identity verification initiation (Preview)](lifecycle-workflow-templates#pre-hire-identity-verification-initiation-preview) and [New Hire employee onboarding with identity verification (Preview)](lifecycle-workflow-templates#new-hire-employee-onboarding-with-identity-verification-preview) templates.
+This task sends the user's manager an email about the employee's verification status. It's included in both the [Pre-hire identity verification initiation (Preview)](lifecycle-workflow-templates.md#pre-hire-identity-verification-initiation-preview) and [New Hire employee onboarding with identity verification (Preview)](lifecycle-workflow-templates.md#new-hire-employee-onboarding-with-identity-verification-preview) templates.
 
 You can customize the task name and description in the Microsoft Entra admin center. The task shows the **Verified ID Profile** selected for the workflow. To select or change that profile, use the workflow's **Select identity verification profile** page.
 
-[![Screenshot of the manager verification status email task settings, with Manager as the recipient and mail as the recipient email address property.](media/lifecycle-workflow-task/manager-verification-status-email-task.png)](media/lifecycle-workflow-task/manager-verification-status-email-task.png#lightbox)
+[![Screenshot of the manager verification status email task settings, with Manager as the recipient and mail as the recipient email address property.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/manager-verification-status-email-task.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/manager-verification-status-email-task.png#lightbox)
 
 The prerequisites to run the **Send manager verification status email (Preview)** task are:
 
@@ -365,9 +365,9 @@ The default email settings are **Manager (default)** for **To recipient** and **
 
 Note
 
-You can customize the email subject, message body, and language under **Email Customization**. For details, see Common email task parameters and [Customize emails sent from workflow tasks](customize-workflow-email).
+You can customize the email subject, message body, and language under **Email Customization**. For details, see Common email task parameters and [Customize emails sent from workflow tasks](customize-workflow-email.md).
 
-This task is available only in Microsoft Graph `/beta`, not `/v1.0`. See [Lifecycle Workflows overview (beta)](/en-us/graph/api/resources/identitygovernance-lifecycleworkflows-overview?view=graph-rest-beta&amp;preserve-view=true).
+This task is available only in Microsoft Graph `/beta`, not `/v1.0`. See [Lifecycle Workflows overview (beta)](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-lifecycleworkflows-overview?view=graph-rest-beta&preserve-view=true).
 
 For Microsoft Graph, the parameters for the **Send manager verification status email (Preview)** task are as follows:
 
@@ -421,19 +421,19 @@ Replace `<id-verification-profile-id>` with the selected profile's ID. The examp
 
 ### Select verification for Verified ID presentation (Preview)
 
-This task sends the user a link to present a Verified ID based on government ID verification completed through a security partner. It's included in the [New Hire employee onboarding with identity verification (Preview)](lifecycle-workflow-templates#new-hire-employee-onboarding-with-identity-verification-preview) template.
+This task sends the user a link to present a Verified ID based on government ID verification completed through a security partner. It's included in the [New Hire employee onboarding with identity verification (Preview)](lifecycle-workflow-templates.md#new-hire-employee-onboarding-with-identity-verification-preview) template.
 
-Inline passkey registration through this task isn't supported on iOS when the applicable passkey profile has **Enforce attestation** enabled, or for Android work-profile passkey registration. On Android, the inline flow uses the Verified ID in Microsoft Authenticator's personal profile and registers the passkey in that profile, not the work profile. For eligible accounts, use the existing TAP task instead, with recommended Conditional Access protection for registration. See [Choose a Day 1 registration path](how-to-onboard-users-with-identity-verification#choose-a-day-1-registration-path).
+Inline passkey registration through this task isn't supported on iOS when the applicable passkey profile has **Enforce attestation** enabled, or for Android work-profile passkey registration. On Android, the inline flow uses the Verified ID in Microsoft Authenticator's personal profile and registers the passkey in that profile, not the work profile. For eligible accounts, use the existing TAP task instead, with recommended Conditional Access protection for registration. See [Choose a Day 1 registration path](how-to-onboard-users-with-identity-verification.md#choose-a-day-1-registration-path).
 
-Inline passkey registration isn't supported for internal or external guest accounts. The current preview doesn't change this [passkey guest restriction](../identity/authentication/how-to-authentication-passkeys-fido2#guest-users).
+Inline passkey registration isn't supported for internal or external guest accounts. The current preview doesn't change this [passkey guest restriction](../identity/authentication/how-to-authentication-passkeys-fido2.md#guest-users).
 
 You can customize the task name and description in the Microsoft Entra admin center. The task shows the **Verified ID Profile** selected for the workflow. To select or change that profile, use the workflow's **Select identity verification profile** page.
 
-[![Screenshot of the Verified ID presentation task settings, with User as the recipient and otherMails as the recipient email address property.](media/lifecycle-workflow-task/verified-id-presentation-task.png)](media/lifecycle-workflow-task/verified-id-presentation-task.png#lightbox)
+[![Screenshot of the Verified ID presentation task settings, with User as the recipient and otherMails as the recipient email address property.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/verified-id-presentation-task.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/verified-id-presentation-task.png#lightbox)
 
 The prerequisites to run the **Select verification for Verified ID presentation (Preview)** task are:
 
-- An ID verification profile with purpose set to `all` or `onboarding`, selected for the workflow. For profile configuration, see [Create an ID verification profile](../verified-id/how-to-create-id-verification-profile).
+- An ID verification profile with purpose set to `all` or `onboarding`, selected for the workflow. For profile configuration, see [Create an ID verification profile](../verified-id/how-to-create-id-verification-profile.md).
 - A populated `otherMails` attribute for the user, containing an email address the user can access.
 
 The default email settings are **User (default)** for **To recipient** and **otherMails** for **To recipient email address property**. You can also select **CC recipients**.
@@ -444,9 +444,9 @@ Access to the Verified ID presentation link sent to the user's `otherMails` addr
 
 Note
 
-You can customize the email subject, message body, and language under **Email Customization**. For details, see Common email task parameters and [Customize emails sent from workflow tasks](customize-workflow-email).
+You can customize the email subject, message body, and language under **Email Customization**. For details, see Common email task parameters and [Customize emails sent from workflow tasks](customize-workflow-email.md).
 
-This task is available only in Microsoft Graph `/beta`, not `/v1.0`. See [Lifecycle Workflows overview (beta)](/en-us/graph/api/resources/identitygovernance-lifecycleworkflows-overview?view=graph-rest-beta&amp;preserve-view=true).
+This task is available only in Microsoft Graph `/beta`, not `/v1.0`. See [Lifecycle Workflows overview (beta)](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-lifecycleworkflows-overview?view=graph-rest-beta&preserve-view=true).
 
 For Microsoft Graph, the parameters for the **Select verification for Verified ID presentation (Preview)** task are as follows:
 
@@ -500,35 +500,35 @@ Replace `<id-verification-profile-id>` with the selected profile's ID. The examp
 
 ### Generate Temporary Access Pass and send via email to user's manager
 
-Microsoft Entra allows you to use a [Temporary Access Pass (TAP)](../identity/authentication/howto-authentication-temporary-access-pass) to set up password-less credentials for users. You can also use [Microsoft Entra self-service password reset](../identity/authentication/concept-sspr-howitworks) to set a regular password. With this task, Lifecycle Workflows can automatically generate a TAP and email it to the selected recipient. The task catalog name refers to manager delivery, but you can also select the user as the recipient.
+Microsoft Entra allows you to use a [Temporary Access Pass (TAP)](../identity/authentication/howto-authentication-temporary-access-pass.md) to set up password-less credentials for users. You can also use [Microsoft Entra self-service password reset](../identity/authentication/concept-sspr-howitworks.md) to set a regular password. With this task, Lifecycle Workflows can automatically generate a TAP and email it to the selected recipient. The task catalog name refers to manager delivery, but you can also select the user as the recipient.
 
 To send the TAP to the user, under **Basics**, set **To recipient** to **User** and **To recipient email address property** to **otherMails**. The user's `otherMails` attribute must contain an email address the user can access. Update **Task description** to reflect delivery to the user, for example, "Generate a Temporary Access Pass and email it to the user." You can customize the email under **Email Customization**.
 
-For the employee Day 1 alternative to inline passkey registration, see [Configure TAP with identity-verification-protected registration](how-to-onboard-users-with-identity-verification#configure-tap-with-identity-verification-protected-registration). The recommended configuration uses a Conditional Access policy for **Register security information** with **Require identity verification**. This policy isn't required to use the TAP alternative; sending a TAP alone doesn't establish identity verification.
+For the employee Day 1 alternative to inline passkey registration, see [Configure TAP with identity-verification-protected registration](how-to-onboard-users-with-identity-verification.md#configure-tap-with-identity-verification-protected-registration). The recommended configuration uses a Conditional Access policy for **Register security information** with **Require identity verification**. This policy isn't required to use the TAP alternative; sending a TAP alone doesn't establish identity verification.
 
 Note
 
-The user's employee hire date is used as the start time for the Temporary Access Pass. Make sure that the TAP lifetime task setting and the [time portion of your user's hire date](how-to-lifecycle-workflow-sync-attributes#importance-of-time) are set appropriately so that the TAP is still valid when the user starts their first day. If the hire date at the time of workflow execution is already in the past, the current time is used as the start time.
+The user's employee hire date is used as the start time for the Temporary Access Pass. Make sure that the TAP lifetime task setting and the [time portion of your user's hire date](how-to-lifecycle-workflow-sync-attributes.md#importance-of-time) are set appropriately so that the TAP is still valid when the user starts their first day. If the hire date at the time of workflow execution is already in the past, the current time is used as the start time.
 
 With this task in the Microsoft Entra admin center, you're able to give the task a name and description. You must also set:
 
 - **Activation duration**- How long the passcode is active.
-- **One time use**- If the passcode can only be used once. ![Screenshot of Workflows task: TAP task.](media/lifecycle-workflow-task/tap-task.png)
+- **One time use**- If the passcode can only be used once. ![Screenshot of Workflows task: TAP task.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/tap-task.png)
 
 The Microsoft Entra prerequisites to run the **Generate Temporary Access Pass and send via email to user's manager** task are:
 
 - For delivery to the manager, a populated `manager` relationship for the user and a populated `mail` attribute for the manager.
 - For delivery to `User/otherMails` with the default email body, a populated `manager` relationship for the user. The manager's `mail` attribute isn't required.
 - For delivery to `User/otherMails` with a custom email body, the default-body requirement for a populated `manager` relationship doesn't apply.
-- The TAP tenant policy must be enabled and the selected values for activation duration and one time use must be within the allowed range of the policy. For more information, see [Enable the Temporary Access Pass policy](../identity/authentication/howto-authentication-temporary-access-pass#enable-the-temporary-access-pass-policy)
+- The TAP tenant policy must be enabled and the selected values for activation duration and one time use must be within the allowed range of the policy. For more information, see [Enable the Temporary Access Pass policy](../identity/authentication/howto-authentication-temporary-access-pass.md#enable-the-temporary-access-pass-policy)
 
 Important
 
 A user having this task run for them in a workflow must also not have any other authentication methods, sign-ins, or Microsoft Entra role assignments for this task to work for them.
 
-TAP account-type restrictions apply independently of email delivery. Internal guest accounts can be issued a TAP, but external guest accounts can't be issued one in the resource tenant. See [TAP guest access](../identity/authentication/howto-authentication-temporary-access-pass#guest-access) for the account-type and home-tenant sign-in requirements.
+TAP account-type restrictions apply independently of email delivery. Internal guest accounts can be issued a TAP, but external guest accounts can't be issued one in the resource tenant. See [TAP guest access](../identity/authentication/howto-authentication-temporary-access-pass.md#guest-access) for the account-type and home-tenant sign-in requirements.
 
-For eligible internal guests, use the existing TAP flow separately from the employee passkey-registration paths. [Passkey (FIDO2) registration isn't supported for internal or external guests](../identity/authentication/how-to-authentication-passkeys-fido2#guest-users); TAP support doesn't remove this restriction, and the current preview doesn't add an exception.
+For eligible internal guests, use the existing TAP flow separately from the employee passkey-registration paths. [Passkey (FIDO2) registration isn't supported for internal or external guests](../identity/authentication/how-to-authentication-passkeys-fido2.md#guest-users); TAP support doesn't remove this restriction, and the current preview doesn't add an exception.
 
 For Microsoft Graph, the parameters for the **Generate Temporary Access Pass and send via email to user's manager** task are as follows:
 
@@ -583,7 +583,7 @@ Example of usage within the workflow:
 
 When a user moves within your organization Lifecycle Workflows allow you to send an email to the user's manager notifying them of the move. You're also able to customize the email that is sent to the user's manager.
 
-![Screenshot of the notify manager of user move task.](media/lifecycle-workflow-task/notify-user-move-task.png)
+![Screenshot of the notify manager of user move task.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/notify-user-move-task.png)
 
 The Microsoft Entra prerequisites to run the **Send email to notify manager of user move** task are:
 
@@ -633,9 +633,9 @@ Example of usage within the workflow:
 
 ### Request user access package assignment
 
-Allows you to request an access package assignment for users. If an approval process is configured for the access package and should take place, you must opt-into the `Enforce policy approval setting for admin direct assignments` Entitlement Management setting. For more information on access packages, see [What are access packages and what resources can I manage with them?](entitlement-management-overview#what-are-access-packages-and-what-resources-can-i-manage-with-them).
+Allows you to request an access package assignment for users. If an approval process is configured for the access package and should take place, you must opt-into the `Enforce policy approval setting for admin direct assignments` Entitlement Management setting. For more information on access packages, see [What are access packages and what resources can I manage with them?](entitlement-management-overview.md#what-are-access-packages-and-what-resources-can-i-manage-with-them).
 
-You're able to customize the task name and task description for this task. You must also select the access package and policy that's being requested for the user. ![Screenshot of the request user access package assignment task.](media/lifecycle-workflow-task/request-user-access-package-assignment-task.png)
+You're able to customize the task name and task description for this task. You must also select the access package and policy that's being requested for the user. ![Screenshot of the request user access package assignment task.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/request-user-access-package-assignment-task.png)
 
 For Microsoft Graph, the parameters for the **Request user access package assignment** task are as follows:
 
@@ -674,7 +674,7 @@ Example of usage within the workflow:
 
 Allows Licenses to be assigned to users. For a license to be assigned to the user, they must have a "*usageLocation*" attribute set.
 
-![Screenshot of the assign licenses to user task.](media/lifecycle-workflow-task/assign-license-user-task.png)
+![Screenshot of the assign licenses to user task.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/assign-license-user-task.png)
 
 | Parameter | Definition |
 | --- | --- |
@@ -682,7 +682,7 @@ Allows Licenses to be assigned to users. For a license to be assigned to the use
 | displayName | Assign licenses to user (Customizable by user) |
 | description | Assign selected licenses to the user (Customizable by user) |
 | taskDefinitionId | 683c87a4-2ad4-420b-97d4-220d90afcd24 |
-| arguments | Argument contains one parameter that has the name "*licenses*" that accepts a "*SKU ID*" value. For a full list of these values, see: [Product names and service plan identifiers for licensing](../identity/users/licensing-service-plan-reference). |
+| arguments | Argument contains one parameter that has the name "*licenses*" that accepts a "*SKU ID*" value. For a full list of these values, see: [Product names and service plan identifiers for licensing](../identity/users/licensing-service-plan-reference.md). |
 
 Example of usage within the workflow:
 
@@ -705,9 +705,9 @@ Example of usage within the workflow:
 
 ### Add user to groups
 
-Allows users to be added to Microsoft 365 and cloud-only security groups. Mail-enabled, distribution, dynamic and role-assignable groups aren't supported. To control access to on-premises AD group-based applications and resources, you need to enable group writeback. For more information, see [Microsoft Entra Cloud Sync group writeback](../identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory) and [using group writeback with entitlement management](entitlement-management-group-writeback).
+Allows users to be added to Microsoft 365 and cloud-only security groups. Mail-enabled, distribution, dynamic and role-assignable groups aren't supported. To control access to on-premises AD group-based applications and resources, you need to enable group writeback. For more information, see [Microsoft Entra Cloud Sync group writeback](../identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory.md) and [using group writeback with entitlement management](entitlement-management-group-writeback.md).
 
-You're able to customize the task name and description for this task. ![Screenshot of Workflows task: Add user to group task.](media/lifecycle-workflow-task/add-group-task.png)
+You're able to customize the task name and description for this task. ![Screenshot of Workflows task: Add user to group task.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/add-group-task.png)
 
 For Microsoft Graph, the parameters for the **Add user to groups** task are as follows:
 
@@ -741,7 +741,7 @@ Example of usage within the workflow:
 
 ### Add user to teams
 
-You're able to add a user to an existing static team. You're able to customize the task name and description for this task. ![Screenshot of Workflows task: add user to team.](media/lifecycle-workflow-task/add-team-task.png)
+You're able to add a user to an existing static team. You're able to customize the task name and description for this task. ![Screenshot of Workflows task: add user to team.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/add-team-task.png)
 
 For Microsoft Graph, the parameters for the **Add user to teams** task are as follows:
 
@@ -779,9 +779,9 @@ Lifecycle Workflows allow you to automate the updating of user attributes for us
 
 Note
 
-For users synced from on-premises AD, this task supports directory extension attributes only. For more information, see: [Update user attributes with Lifecycle Workflows](how-to-lifecycle-workflow-update-user-attributes).
+For users synced from on-premises AD, this task supports directory extension attributes only. For more information, see: [Update user attributes with Lifecycle Workflows](how-to-lifecycle-workflow-update-user-attributes.md).
 
-![Screenshot of the update user attribute task.](media/lifecycle-workflow-task/update-user-attribute-task.png)
+![Screenshot of the update user attribute task.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/update-user-attribute-task.png)
 
 For Microsoft Graph, the parameters for the **Update user attributes** task are as follows:
 
@@ -814,9 +814,9 @@ Example of usage within the workflow:
 
 ### Enable user account
 
-Allows user accounts to be enabled. For prerequisites on running this task for synced on-premises users, see: [User account tasks](lifecycle-workflow-on-premises#user-account-tasks). Users with Microsoft Entra role assignments aren't supported, nor are users with membership or ownership of role-assignable groups. You can also utilize Microsoft Entra ID's HR driven provisioning to on-premises Active Directory to disable and enable synchronized accounts with an attribute mapping to `accountDisabled` based on data from your HR source. For more information, see: [Workday Configure attribute mappings](../identity/saas-apps/workday-inbound-tutorial#part-4-configure-attribute-mappings) and [SuccessFactors Configure attribute mappings](../identity/saas-apps/sap-successfactors-inbound-provisioning-tutorial#part-4-configure-attribute-mappings). You're able to customize the task name and description for this task in the Microsoft Entra admin center.
+Allows user accounts to be enabled. For prerequisites on running this task for synced on-premises users, see: [User account tasks](lifecycle-workflow-on-premises.md#user-account-tasks). Users with Microsoft Entra role assignments aren't supported, nor are users with membership or ownership of role-assignable groups. You can also utilize Microsoft Entra ID's HR driven provisioning to on-premises Active Directory to disable and enable synchronized accounts with an attribute mapping to `accountDisabled` based on data from your HR source. For more information, see: [Workday Configure attribute mappings](../identity/saas-apps/workday-inbound-tutorial.md#part-4-configure-attribute-mappings) and [SuccessFactors Configure attribute mappings](../identity/saas-apps/sap-successfactors-inbound-provisioning-tutorial.md#part-4-configure-attribute-mappings). You're able to customize the task name and description for this task in the Microsoft Entra admin center.
 
-![Screenshot of Workflows task: enable user account.](media/lifecycle-workflow-task/enable-task.png)
+![Screenshot of Workflows task: enable user account.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/enable-task.png)
 
 For Microsoft Graph, the parameters for the **Enable user account** task are as follows:
 
@@ -852,11 +852,11 @@ Example of usage within the workflow:
 
 Workflows can be configured to launch a custom task extension. You're able to customize the task name and description for this task using the Microsoft Entra admin center.
 
-![Screenshot of Workflows task: custom extension task.](media/lifecycle-workflow-task/custom-extension-task.png)
+![Screenshot of Workflows task: custom extension task.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/custom-extension-task.png)
 
 The Microsoft Entra prerequisite to run the **Run a Custom Task Extension** task is:
 
-- A Logic App that's compatible with the custom task extension. For more information, see: [Lifecycle workflow extensibility](lifecycle-workflow-extensibility).
+- A Logic App that's compatible with the custom task extension. For more information, see: [Lifecycle workflow extensibility](lifecycle-workflow-extensibility.md).
 
 For Microsoft Graph, the parameters for the **Run a Custom Task Extension** task are as follows:
 
@@ -888,13 +888,13 @@ Example of usage within the workflow:
 
 ```
 
-For more information on setting up a Logic app to run with Lifecycle Workflows, see:[Trigger Logic Apps with custom Lifecycle Workflow tasks](trigger-custom-task).
+For more information on setting up a Logic app to run with Lifecycle Workflows, see:[Trigger Logic Apps with custom Lifecycle Workflow tasks](trigger-custom-task.md).
 
 ### Disable user account
 
-Allows user accounts to be disabled. For prerequisites on running this task for synced on-premises users, see: [User account tasks](lifecycle-workflow-on-premises#user-account-tasks). Users with Microsoft Entra role assignments aren't supported, nor are users with membership or ownership of role-assignable groups. You can utilize Microsoft Entra ID's HR driven provisioning to on-premises Active Directory to disable and enable synchronized accounts with an attribute mapping to `accountDisabled` based on data from your HR source. For more information, see: [Workday Configure attribute mappings](../identity/saas-apps/workday-inbound-tutorial#part-4-configure-attribute-mappings) and [SuccessFactors Configure attribute mappings](../identity/saas-apps/sap-successfactors-inbound-provisioning-tutorial#part-4-configure-attribute-mappings). You're able to customize the task name and description for this task in the Microsoft Entra admin center.
+Allows user accounts to be disabled. For prerequisites on running this task for synced on-premises users, see: [User account tasks](lifecycle-workflow-on-premises.md#user-account-tasks). Users with Microsoft Entra role assignments aren't supported, nor are users with membership or ownership of role-assignable groups. You can utilize Microsoft Entra ID's HR driven provisioning to on-premises Active Directory to disable and enable synchronized accounts with an attribute mapping to `accountDisabled` based on data from your HR source. For more information, see: [Workday Configure attribute mappings](../identity/saas-apps/workday-inbound-tutorial.md#part-4-configure-attribute-mappings) and [SuccessFactors Configure attribute mappings](../identity/saas-apps/sap-successfactors-inbound-provisioning-tutorial.md#part-4-configure-attribute-mappings). You're able to customize the task name and description for this task in the Microsoft Entra admin center.
 
-![Screenshot of Workflows task: disable user account.](media/lifecycle-workflow-task/disable-task.png)
+![Screenshot of Workflows task: disable user account.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/disable-task.png)
 
 For Microsoft Graph, the parameters for the **Disable user account** task are as follows:
 
@@ -928,9 +928,9 @@ Example of usage within the workflow:
 
 ### Remove user from selected groups
 
-Allows users to be removed from Microsoft 365 and cloud-only security groups. Mail-enabled, distribution, dynamic and role-assignable groups aren't supported. To control access to on-premises AD group-based applications and resources, you need to enable group writeback. For more information, see [Microsoft Entra Cloud Sync group writeback](../identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory) and [using group writeback with entitlement management](entitlement-management-group-writeback).
+Allows users to be removed from Microsoft 365 and cloud-only security groups. Mail-enabled, distribution, dynamic and role-assignable groups aren't supported. To control access to on-premises AD group-based applications and resources, you need to enable group writeback. For more information, see [Microsoft Entra Cloud Sync group writeback](../identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory.md) and [using group writeback with entitlement management](entitlement-management-group-writeback.md).
 
-You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: Remove user from select groups.](media/lifecycle-workflow-task/remove-group-task.png)
+You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: Remove user from select groups.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/remove-group-task.png)
 
 For Microsoft Graph, the parameters for the **Remove user from selected groups** task are as follows:
 
@@ -964,11 +964,11 @@ Example of usage within the workflow:
 
 ### Remove users from all groups
 
-Allows users to be removed from every Microsoft 365 and cloud-only security group they're a member of. Mail-enabled, distribution, dynamic and role-assignable groups aren't supported. To control access to on-premises AD-group-based applications and resources, you need to enable group writeback. For more information, see [Microsoft Entra Cloud Sync group writeback](../identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory).
+Allows users to be removed from every Microsoft 365 and cloud-only security group they're a member of. Mail-enabled, distribution, dynamic and role-assignable groups aren't supported. To control access to on-premises AD-group-based applications and resources, you need to enable group writeback. For more information, see [Microsoft Entra Cloud Sync group writeback](../identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory.md).
 
 You're able to customize the task name and description for this task in the Microsoft Entra admin center.
 
-![Screenshot of Workflows task: remove user from all groups.](media/lifecycle-workflow-task/remove-all-groups-task.png)
+![Screenshot of Workflows task: remove user from all groups.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/remove-all-groups-task.png)
 
 For Microsoft Graph, the parameters for the **Remove users from all groups** task are as follows:
 
@@ -996,7 +996,7 @@ Example of usage within the workflow:
 
 ### Remove User from selected Teams
 
-Allows a user to be removed from one or multiple static teams. You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: remove user from teams.](media/lifecycle-workflow-task/remove-user-team-task.png)
+Allows a user to be removed from one or multiple static teams. You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: remove user from teams.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/remove-user-team-task.png)
 
 For Microsoft Graph, the parameters for the **Remove User from Teams** task are as follows:
 
@@ -1030,7 +1030,7 @@ Example of usage within the workflow:
 
 ### Remove users from all teams
 
-Allows users to be removed from every static team they're a member of. You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: remove user from all teams.](media/lifecycle-workflow-task/remove-user-all-team-task.png)
+Allows users to be removed from every static team they're a member of. You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: remove user from all teams.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/remove-user-all-team-task.png)
 
 For Microsoft Graph, the parameters for the **Remove users from all teams** task are as follows:
 
@@ -1058,9 +1058,9 @@ Example of usage within the workflow:
 
 ### Remove access package assignment for user
 
-Allows you to remove an access package assignment for users. For more information on access packages, see [What are access packages and what resources can I manage with them?](entitlement-management-overview#what-are-access-packages-and-what-resources-can-i-manage-with-them).
+Allows you to remove an access package assignment for users. For more information on access packages, see [What are access packages and what resources can I manage with them?](entitlement-management-overview.md#what-are-access-packages-and-what-resources-can-i-manage-with-them).
 
-You're able to customize the task name and description for this task in the Microsoft Entra admin center. You also need to select the access package for which you want to remove the assignment. ![Screenshot of the remove access package assignment for user task.](media/lifecycle-workflow-task/remove-access-package-assignment-user-task.png)
+You're able to customize the task name and description for this task in the Microsoft Entra admin center. You also need to select the access package for which you want to remove the assignment. ![Screenshot of the remove access package assignment for user task.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/remove-access-package-assignment-user-task.png)
 
 For Microsoft Graph, the parameters for the **Remove access package assignment for user** task are as follows:
 
@@ -1093,9 +1093,9 @@ Example of usage within the workflow:
 
 ### Remove all access package assignments for user
 
-Allows you to remove all access package assignments for users. For more information on access packages, see [What are access packages and what resources can I manage with them?](entitlement-management-overview#what-are-access-packages-and-what-resources-can-i-manage-with-them).
+Allows you to remove all access package assignments for users. For more information on access packages, see [What are access packages and what resources can I manage with them?](entitlement-management-overview.md#what-are-access-packages-and-what-resources-can-i-manage-with-them).
 
-You're able to customize the task name, description, and whether access package assignments are removed immediately or after a certain number of days for this task in the Microsoft Entra admin center. When used in mover workflow templates, the default option is scheduled removal set to 15 days. ![Screenshot of the remove all user access package assignment task.](media/lifecycle-workflow-task/remove-all-access-package-assignment-user-task.png)
+You're able to customize the task name, description, and whether access package assignments are removed immediately or after a certain number of days for this task in the Microsoft Entra admin center. When used in mover workflow templates, the default option is scheduled removal set to 15 days. ![Screenshot of the remove all user access package assignment task.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/remove-all-access-package-assignment-user-task.png)
 
 For Microsoft Graph, the parameters for the **Remove all access package assignments for user** task are as follows:
 
@@ -1136,9 +1136,9 @@ Example of usage within the workflow:
 
 ### Cancel all pending access package assignment requests for user
 
-Allows you to cancel all pending access package assignment requests for user. For more information on access packages, see [What are access packages and what resources can I manage with them?](entitlement-management-overview#what-are-access-packages-and-what-resources-can-i-manage-with-them).
+Allows you to cancel all pending access package assignment requests for user. For more information on access packages, see [What are access packages and what resources can I manage with them?](entitlement-management-overview.md#what-are-access-packages-and-what-resources-can-i-manage-with-them).
 
-You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of the cancel all pending access package assignments requests for a user task.](media/lifecycle-workflow-task/cancel-all-pending-access-package-assignments-task.png)
+You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of the cancel all pending access package assignments requests for a user task.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/cancel-all-pending-access-package-assignments-task.png)
 
 For Microsoft Graph, the parameters for the **Cancel all pending access package assignment requests for user** task are as follows:
 
@@ -1167,7 +1167,7 @@ Example of usage within the workflow:
 
 Remove selected license assignments from a user.
 
-You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of the Remove selected license assignment from user task.](media/lifecycle-workflow-task/remove-select-license-assignments-user-task.png)
+You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of the Remove selected license assignment from user task.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/remove-select-license-assignments-user-task.png)
 
 For Microsoft Graph, the parameters for the **Remove selected license assignments from user** task are as follows:
 
@@ -1177,7 +1177,7 @@ For Microsoft Graph, the parameters for the **Remove selected license assignment
 | displayName | Remove licenses from user (Customizable by user) |
 | description | Remove selected licenses assigned to the user (Customizable by user) |
 | taskDefinitionId | 5fc402a8-daaf-4b7b-9203-da868b05fc5f |
-| arguments | Argument contains one parameter that has the name "*licenses*" that accepts a "*SKU ID*" value. For a full list of these values, see: [Product names and service plan identifiers for licensing](../identity/users/licensing-service-plan-reference). |
+| arguments | Argument contains one parameter that has the name "*licenses*" that accepts a "*SKU ID*" value. For a full list of these values, see: [Product names and service plan identifiers for licensing](../identity/users/licensing-service-plan-reference.md). |
 
 Example of usage within the workflow:
 
@@ -1202,7 +1202,7 @@ Example of usage within the workflow:
 
 Allows all refresh and browser session tokens to be revoked for a user. This invalidates all the refresh tokens and browser session tokens issued to applications for a user, except external user sign-in sessions because external users sign in through their home tenant.
 
-You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of the revoke refresh tokens task.](media/lifecycle-workflow-task/revoke-refresh-tokens-task.png)
+You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of the revoke refresh tokens task.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/revoke-refresh-tokens-task.png)
 
 For Microsoft Graph, the parameters for the **Revoke all refresh tokens for user** task are as follows:
 
@@ -1231,7 +1231,7 @@ Example of usage within the workflow:
 
 Allows an email to be sent to the manager of an employee that has moved or left. This email notifies the manager that the employee, who moved or left, was the sponsor of one or more agent IDs. This allows the manager to decide if the agent ID should have a different employee as their sponsor.
 
-You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of the send email to manager about sponsorship transfer task.](media/lifecycle-workflow-task/send-email-manager-sponsor-change.png)
+You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of the send email to manager about sponsorship transfer task.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/send-email-manager-sponsor-change.png)
 
 For Microsoft Graph, the parameters for the **Send email to manager about sponsorship changes** task are as follows:
 
@@ -1278,7 +1278,7 @@ Example of usage within the workflow:
 
 Allows an email to be sent to co-sponsors of an agent ID when a user, who was also a sponsor of the agent ID, has moved or left. This notifies cosponsors of changes happening to sponsorship of their agent ID.
 
-You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Send email to cosponsors about a change.](media/lifecycle-workflow-task/send-cosponsors-email.png)
+You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Send email to cosponsors about a change.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/send-cosponsors-email.png)
 
 For Microsoft Graph, the parameters for the **Send email to co-sponsors about sponsor changes** task are as follows:
 
@@ -1324,7 +1324,7 @@ Example of usage within the workflow:
 
 Allows all agent identity sponsorships to be transferred from a user to their manager. Accomplishes the task by retrieving the user's manager, determining each of the agent identities they sponsor, adding their manager as a sponsor, and removing the user as a sponsor.
 
-You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: transfer agent identity sponsorships to manager.](media/lifecycle-workflow-task/transfer-agent-identity-sponsorships-manager-task.png) The Microsoft Entra prerequisites to run the **Transfer agent identity sponsorships to manager** task are:
+You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: transfer agent identity sponsorships to manager.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/transfer-agent-identity-sponsorships-manager-task.png) The Microsoft Entra prerequisites to run the **Transfer agent identity sponsorships to manager** task are:
 
 - A populated manager attribute for the user.
 
@@ -1353,7 +1353,7 @@ For Microsoft Graph, the parameters for the **Transfer agent identity sponsorshi
 
 Allows all direct license assignments to be removed from a user. For group-based license assignments, you would run a task to remove the user from the group the license assignment is part of.
 
-You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: remove all licenses from users.](media/lifecycle-workflow-task/remove-license-assignment-task.png)
+You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: remove all licenses from users.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/remove-license-assignment-task.png)
 
 For Microsoft Graph, the parameters for the **Remove all license assignment from user** task are as follows:
 
@@ -1381,7 +1381,7 @@ Example of usage within the workflow:
 
 ### Delete User
 
-Allows user accounts to be deleted. For prerequisites on running this task for synced on-premises users, see: [User account tasks](lifecycle-workflow-on-premises#user-account-tasks). Users with Microsoft Entra role assignments aren't supported, nor are users with membership or ownership of role-assignable groups. You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: Delete user account.](media/lifecycle-workflow-task/delete-user-task.png)
+Allows user accounts to be deleted. For prerequisites on running this task for synced on-premises users, see: [User account tasks](lifecycle-workflow-on-premises.md#user-account-tasks). Users with Microsoft Entra role assignments aren't supported, nor are users with membership or ownership of role-assignable groups. You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: Delete user account.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/delete-user-task.png)
 
 For Microsoft Graph, the parameters for the **Delete User** task are as follows:
 
@@ -1415,7 +1415,7 @@ Example of usage within the workflow:
 
 ### Send email to manager before user's last day
 
-Allows an email to be sent to a user's manager before their last day. You're able to customize the task name and the description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: send email before user last day task.](media/lifecycle-workflow-task/send-email-before-last-day.png)
+Allows an email to be sent to a user's manager before their last day. You're able to customize the task name and the description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: send email before user last day task.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/send-email-before-last-day.png)
 
 The Microsoft Entra prerequisites to run the **Send email before user's last day** task are:
 
@@ -1465,7 +1465,7 @@ Example of usage within the workflow:
 
 ### Send email on user's last day
 
-Allows an email to be sent to a user's manager on their last day. You're able to customize the task name and the description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: task to send email last day.](media/lifecycle-workflow-task/send-email-last-day.png)
+Allows an email to be sent to a user's manager on their last day. You're able to customize the task name and the description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: task to send email last day.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/send-email-last-day.png)
 
 The Microsoft Entra prerequisites to run the **Send email on user last day** task are:
 
@@ -1515,7 +1515,7 @@ Example of usage within the workflow:
 
 ### Send email to user's manager after their last day
 
-Allows an email containing off-boarding information to be sent to the user's manager after their last day. You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: send off-boarding email to user's manager after their last day.](media/lifecycle-workflow-task/offboard-email-manager.png)
+Allows an email containing off-boarding information to be sent to the user's manager after their last day. You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: send off-boarding email to user's manager after their last day.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/offboard-email-manager.png)
 
 The Microsoft Entra prerequisites to run the **Send email to user's manager after their last day** task are:
 
@@ -1565,7 +1565,7 @@ Example of usage within the workflow:
 
 ### Send email about user inactivity
 
-Allows an email containing information about an inactive user to be sent to the user's manager after a specified number of days as their last sign-in. You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: send inactivity email.](media/lifecycle-workflow-task/send-email-user-inactivity-task.png)
+Allows an email containing information about an inactive user to be sent to the user's manager after a specified number of days as their last sign-in. You're able to customize the task name and description for this task in the Microsoft Entra admin center. ![Screenshot of Workflows task: send inactivity email.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/send-email-user-inactivity-task.png)
 
 The Microsoft Entra prerequisites to run the **Send email about user inactivity** task are:
 
@@ -1617,7 +1617,7 @@ Example of usage within the workflow:
 
 Allows you to send an email notification to specified recipients when unsponsored guests are being removed from your organization. This task is part of the automation for detecting and cleaning up sponsorless guests in Microsoft Entra ID. You're able to customize the task name and description for this task in the Microsoft Entra admin center.
 
-![Screenshot of Workflows task: send email about unsponsored guest removal task.](media/lifecycle-workflow-task/send-email-unsponsored-guest-removal-task.png)
+![Screenshot of Workflows task: send email about unsponsored guest removal task.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-task/send-email-unsponsored-guest-removal-task.png)
 
 Note
 

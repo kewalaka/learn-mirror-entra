@@ -41,13 +41,13 @@ In this article, you configure application permissions and use the sidecar to ac
 
 ## Prerequisites
 
-- Completion of [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities), including the agent's registration, client ID, and credential.
+- Completion of [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities.md), including the agent's registration, client ID, and credential.
 - An application permission exposed by the custom API.
 
 ## Configure access
 
 1. Expose an application permission on the custom API.
-2. [Grant that permission to the Agent ID and verify administrator consent](call-api-custom#grant-application-permissions). Use the shared client ID for consent and the agent identity's object ID when verifying the app role assignment.
+2. [Grant that permission to the Agent ID and verify administrator consent](call-api-custom.md#grant-application-permissions). Use the shared client ID for consent and the agent identity's object ID when verifying the app role assignment.
 3. Configure the API in the sidecar with its base URL and `api://<api-client-id>/.default` scope.
 4. Configure the API to validate the Agent ID token and required app role.
 
@@ -71,7 +71,7 @@ Add an app-only profile for the custom API. Keep identity overrides disabled as 
 }
 ```
 
-For the blueprint identity, credential, and container configuration, see [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities).
+For the blueprint identity, credential, and container configuration, see [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities.md).
 
 ## Get a token and call the API
 

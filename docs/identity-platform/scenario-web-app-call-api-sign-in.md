@@ -33,9 +33,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Remove accounts from the token cache on sign-out - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
-Sign-out is different for a web app that calls web APIs. When the user signs out from your application, or from any application, you must remove the tokens associated with that user from the token cache. Refer to [Sign in users in a sample web app](quickstart-web-app-sign-in) for details on how to implement sign-in in a web app.
+Sign-out is different for a web app that calls web APIs. When the user signs out from your application, or from any application, you must remove the tokens associated with that user from the token cache. Refer to [Sign in users in a sample web app](quickstart-web-app-sign-in.md) for details on how to implement sign-in in a web app.
 
 ## Intercept the callback after single sign-out
 

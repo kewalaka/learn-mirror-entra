@@ -39,8 +39,8 @@ Microsoft Entra Health monitoring provides a set of tenant-level health metrics 
 
 To learn more about how Microsoft Entra Health works, see:
 
-- [What is Microsoft Entra Health?](/en-us/entra/identity/monitoring-health/concept-microsoft-entra-health)
-- [How to investigate Microsoft Entra health monitoring signals and alerts](/en-us/entra/identity/monitoring-health/howto-investigate-health-scenario-alerts)
+- [What is Microsoft Entra Health?](concept-microsoft-entra-health.md)
+- [How to investigate Microsoft Entra health monitoring signals and alerts](howto-investigate-health-scenario-alerts.md)
 
 This article describes the health metrics related to internet applications blocked by Microsoft Entra Internet Access policies and how to troubleshoot a potential issue when you receive an alert.
 
@@ -53,17 +53,17 @@ This scenario:
 
 ## Prerequisites
 
-There are different roles, permissions, and license requirements to view health monitoring signals and configure and receive alerts. We recommend using a role with least privilege access to align with the [Zero Trust guidance](/en-us/security/zero-trust/zero-trust-overview).
+There are different roles, permissions, and license requirements to view health monitoring signals and configure and receive alerts. We recommend using a role with least privilege access to align with the [Zero Trust guidance](https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview).
 
-- A tenant with a [Microsoft Entra P1 or P2 license](/en-us/entra/fundamentals/get-started-premium) is required to *view* the Microsoft Entra health scenario monitoring signals.
-- A tenant with both a non-trial [Microsoft Entra P1 or P2 license](/en-us/entra/fundamentals/get-started-premium)*and* at least 100 monthly active users is required to *view alerts* and *receive alert notifications*.
-- A tenant with a Microsoft Entra Internet Access license is required. For details, see the licensing section of [What is Global Secure Access?](/en-us/entra/global-secure-access/overview-what-is-global-secure-access).
-- The [Reports Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#reports-reader) role is the least privileged role required to *view scenario monitoring signals, alerts, and alert configurations*.
-- The [Helpdesk Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#helpdesk-administrator) is the least privileged role required to *update alerts* and *update alert notification configurations*.
+- A tenant with a [Microsoft Entra P1 or P2 license](../../fundamentals/get-started-premium.md) is required to *view* the Microsoft Entra health scenario monitoring signals.
+- A tenant with both a non-trial [Microsoft Entra P1 or P2 license](../../fundamentals/get-started-premium.md)*and* at least 100 monthly active users is required to *view alerts* and *receive alert notifications*.
+- A tenant with a Microsoft Entra Internet Access license is required. For details, see the licensing section of [What is Global Secure Access?](../../global-secure-access/overview-what-is-global-secure-access.md).
+- The [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader) role is the least privileged role required to *view scenario monitoring signals, alerts, and alert configurations*.
+- The [Helpdesk Administrator](../role-based-access-control/permissions-reference.md#helpdesk-administrator) is the least privileged role required to *update alerts* and *update alert notification configurations*.
 - The `HealthMonitoringAlert.Read.All` permission is required to *view the alerts using the Microsoft Graph API*.
 - The `HealthMonitoringAlert.ReadWrite.All` permission is required to *view and modify the alerts using the Microsoft Graph API*.
-- For a full list of roles, see [Least privileged role by task](/en-us/entra/identity/role-based-access-control/delegate-by-task#microsoft-entra-health-least-privileged-roles).
-- The [Global Secure Access Log Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-secure-access-log-reader) role is required to view Microsoft Entra Internet Access traffic logs.
+- For a full list of roles, see [Least privileged role by task](../role-based-access-control/delegate-by-task.md#microsoft-entra-health-least-privileged-roles).
+- The [Global Secure Access Log Reader](../role-based-access-control/permissions-reference.md#global-secure-access-log-reader) role is required to view Microsoft Entra Internet Access traffic logs.
 
 ## Investigate the signal and alert
 
@@ -71,23 +71,23 @@ Start your investigation by comparing the alert timeframe, signal trend, and aff
 
 1. View the details of the alert.
 
-    - In the Microsoft Entra admin center, review the signal graph, alert timeframe, and affected entities. For more information, see [Investigate the signals and alerts](howto-investigate-health-scenario-alerts#investigate-the-signals-and-alerts).
-    - For Microsoft Graph guidance, see [Microsoft Graph health monitoring overview](/en-us/graph/api/resources/healthmonitoring-overview?view=graph-rest-beta&amp;preserve-view=true).
-2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least a [Reports Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#reports-reader).
+    - In the Microsoft Entra admin center, review the signal graph, alert timeframe, and affected entities. For more information, see [Investigate the signals and alerts](howto-investigate-health-scenario-alerts.md#investigate-the-signals-and-alerts).
+    - For Microsoft Graph guidance, see [Microsoft Graph health monitoring overview](https://learn.microsoft.com/en-us/graph/api/resources/healthmonitoring-overview?view=graph-rest-beta&preserve-view=true).
+2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 3. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Health**. The page opens to the Service Level Agreement (SLA) Attainment page.
 4. Select the **Health Monitoring** tab.
 5. Select the **Internet applications blocked by Entra Internet Access Policy** scenario, and then select an active alert.
 
-    [![Screenshot showing the Internet applications blocked by Entra Internet Access Policy scenario in the health monitoring dashboard.](media/howto-investigate-internet-access-signals/internet-access-blocked.png)](media/howto-investigate-internet-access-signals/internet-access-blocked.png#lightbox)
-6. Review your Microsoft Entra Internet Access content filtering policies. Check the policy rules, linked security profiles, and Conditional Access assignments. For more information, see [Configure Global Secure Access web content filtering](/en-us/entra/global-secure-access/how-to-configure-web-content-filtering).
-7. Review the Microsoft Entra Internet Access forwarding profile, including its acquire and bypass policies and user and group assignments. For more information, see [Manage the Internet Access profile](/en-us/entra/global-secure-access/how-to-manage-internet-access-profile).
-8. Review the [sign-in logs](/en-us/entra/identity/monitoring-health/concept-sign-in-log-activity-details). Look for affected users whose sign-ins have a Global Secure Access security profile applied.
-9. Review the [Global Secure Access traffic logs](/en-us/entra/global-secure-access/how-to-view-traffic-logs). Filter the logs to the alert timeframe and affected user or application. Review denied transactions and their web category.
+    [![Screenshot showing the Internet applications blocked by Entra Internet Access Policy scenario in the health monitoring dashboard.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-investigate-internet-access-signals/internet-access-blocked.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-investigate-internet-access-signals/internet-access-blocked.png#lightbox)
+6. Review your Microsoft Entra Internet Access content filtering policies. Check the policy rules, linked security profiles, and Conditional Access assignments. For more information, see [Configure Global Secure Access web content filtering](../../global-secure-access/how-to-configure-web-content-filtering.md).
+7. Review the Microsoft Entra Internet Access forwarding profile, including its acquire and bypass policies and user and group assignments. For more information, see [Manage the Internet Access profile](../../global-secure-access/how-to-manage-internet-access-profile.md).
+8. Review the [sign-in logs](concept-sign-in-log-activity-details.md). Look for affected users whose sign-ins have a Global Secure Access security profile applied.
+9. Review the [Global Secure Access traffic logs](../../global-secure-access/how-to-view-traffic-logs.md). Filter the logs to the alert timeframe and affected user or application. Review denied transactions and their web category.
 
-    [![Screenshot of Internet Access traffic logs showing blocked internet destinations.](media/howto-investigate-internet-access-signals/internet-access-traffic-logs.png)](media/howto-investigate-internet-access-signals/internet-access-traffic-logs.png#lightbox)
-10. Review the [Global Secure Access audit logs](/en-us/entra/global-secure-access/how-to-access-audit-logs) for recent changes to filtering policies, security profiles, forwarding profiles, and assignments.
+    [![Screenshot of Internet Access traffic logs showing blocked internet destinations.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-investigate-internet-access-signals/internet-access-traffic-logs.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-investigate-internet-access-signals/internet-access-traffic-logs.png#lightbox)
+10. Review the [Global Secure Access audit logs](../../global-secure-access/how-to-access-audit-logs.md) for recent changes to filtering policies, security profiles, forwarding profiles, and assignments.
 
-    [![Screenshot of audit logs filtered to the Global Secure Access service.](media/howto-investigate-internet-access-signals/global-secure-access-audit-logs.png)](media/howto-investigate-internet-access-signals/global-secure-access-audit-logs.png#lightbox)
+    [![Screenshot of audit logs filtered to the Global Secure Access service.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-investigate-internet-access-signals/global-secure-access-audit-logs.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-investigate-internet-access-signals/global-secure-access-audit-logs.png#lightbox)
 
 ## Understand the signal
 

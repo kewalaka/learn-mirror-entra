@@ -90,11 +90,11 @@ As part of the preview refresh, end users can also self-assign and activate toke
 
 In the legacy multifactor authentication (MFA) policy, hardware and software OATH tokens can only be enabled together. If you enable OATH tokens in the legacy MFA policy, end users see an option to add **Hardware OATH tokens** in their Security info page.
 
-If you don't want end users to see an option to add **Hardware OATH tokens**, migrate to the Authentication methods policy. In the Authentication methods policy, hardware and software OATH tokens can be enabled and managed separately. For more information about how to migrate to the Authentication methods policy, see [How to migrate MFA and SSPR policy settings to the Authentication methods policy for Microsoft Entra ID](how-to-authentication-methods-manage).
+If you don't want end users to see an option to add **Hardware OATH tokens**, migrate to the Authentication methods policy. In the Authentication methods policy, hardware and software OATH tokens can be enabled and managed separately. For more information about how to migrate to the Authentication methods policy, see [How to migrate MFA and SSPR policy settings to the Authentication methods policy for Microsoft Entra ID](how-to-authentication-methods-manage.md).
 
-Tenants with a Microsoft Entra ID P1 or P2 license can continue to upload hardware OATH tokens as in the original preview. For more information, see [Upload hardware OATH tokens in CSV format](how-to-mfa-upload-oath-tokens).
+Tenants with a Microsoft Entra ID P1 or P2 license can continue to upload hardware OATH tokens as in the original preview. For more information, see [Upload hardware OATH tokens in CSV format](how-to-mfa-upload-oath-tokens.md).
 
-For more information about how to enable hardware OATH tokens and Microsoft Graph APIs that you can use to upload, activate, and assign tokens, see [How to manage OATH tokens](how-to-mfa-manage-oath-tokens).
+For more information about how to enable hardware OATH tokens and Microsoft Graph APIs that you can use to upload, activate, and assign tokens, see [How to manage OATH tokens](how-to-mfa-manage-oath-tokens.md).
 
 ## OATH token icons
 
@@ -102,5 +102,5 @@ Users can add and manage OATH tokens at [Security info](https://aka.ms/mysecurit
 
 | Token registration type | Icon |
 | --- | --- |
-| OATH software token | ![Software OATH token](media/concept-authentication-methods/software-oath-token-icon.png) |
-| OATH hardware token | ![Hardware OATH token](media/concept-authentication-methods/hardware-oath-token-icon.png) |
+| OATH software token | ![Software OATH token](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-methods/software-oath-token-icon.png) |
+| OATH hardware token | ![Hardware OATH token](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-methods/hardware-oath-token-icon.png) |

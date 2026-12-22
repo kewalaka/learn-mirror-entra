@@ -61,7 +61,7 @@ To analyze your custom policies, follow these steps:
 3. Select the policies to analyze. Your selection must include a relying party (RP) policy for the analysis to complete successfully.
 4. Select **Analyze Policies** to start the assessment.
 
-    [![Screenshot of the Migration Policy Analyzer UI.](media/how-to-analyze-azure-ad-b2c-custom-policies/migration-policy-analyzer-ui.png)](media/how-to-analyze-azure-ad-b2c-custom-policies/migration-policy-analyzer-ui.png#lightbox)
+    [![Screenshot of the Migration Policy Analyzer UI.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-analyze-azure-ad-b2c-custom-policies/migration-policy-analyzer-ui.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-analyze-azure-ad-b2c-custom-policies/migration-policy-analyzer-ui.png#lightbox)
 
 When the analysis completes, the report shows:
 
@@ -137,16 +137,16 @@ Use this path when you need full UX control beyond the built-in hosted experienc
 
 | Platform | Solution | Documentation |
 | --- | --- | --- |
-| Mobile (iOS/Android) | Native Authentication SDK | [Native authentication concept](/en-us/entra/external-id/customers/concept-native-authentication) |
-| Single-page apps | MSAL.js with custom UI | [Configure SPA authentication](/en-us/entra/external-id/customers/tutorial-single-page-app-vanillajs-configure-authentication) |
+| Mobile (iOS/Android) | Native Authentication SDK | [Native authentication concept](https://learn.microsoft.com/en-us/entra/external-id/customers/concept-native-authentication) |
+| Single-page apps | MSAL.js with custom UI | [Configure SPA authentication](https://learn.microsoft.com/en-us/entra/external-id/customers/tutorial-single-page-app-vanillajs-configure-authentication) |
 
 ### Custom authentication extensions
 
-Use [custom authentication extensions](concept-custom-extensions) to replace server-side logic that ran in B2C REST API technical profiles or complex claims transformations. They call external APIs during token issuance events and support claims enrichment, custom MFA providers, validation logic, orchestration branching, conditional claim issuance, and forced password reset.
+Use [custom authentication extensions](concept-custom-extensions.md) to replace server-side logic that ran in B2C REST API technical profiles or complex claims transformations. They call external APIs during token issuance events and support claims enrichment, custom MFA providers, validation logic, orchestration branching, conditional claim issuance, and forced password reset.
 
 ### Microsoft Graph API or app-side logic
 
-Move user management and application-level logic from B2C policies into your application by using the [Microsoft Graph API](/en-us/graph/api/resources/identityuserflowattribute). Typical scenarios: profile editing, progressive profiling, account linking, username changes, attribute management, account lockout, and impersonation.
+Move user management and application-level logic from B2C policies into your application by using the [Microsoft Graph API](https://learn.microsoft.com/en-us/graph/api/resources/identityuserflowattribute). Typical scenarios: profile editing, progressive profiling, account linking, username changes, attribute management, account lockout, and impersonation.
 
 ### Platform roadmap
 
@@ -245,8 +245,8 @@ Once you review your analyzer results and understand the migration paths for you
 | What you need | Resource |
 | --- | --- |
 | End-to-end migration planning (standard and HSC mode) | [Plan your migration from Azure AD B2C to External ID](https://aka.ms/b2c-migration-guide) |
-| Create your External ID tenant | [Create an external tenant](how-to-create-external-tenant-portal) |
-| Choose browser-delegated vs. native authentication | [Choose an authentication approach](/en-us/entra/external-id/customers/concept-choose-authentication-approach) |
-| Build custom authentication extensions for custom logic | [Custom authentication extensions overview](/en-us/entra/identity-platform/custom-extension-overview) |
+| Create your External ID tenant | [Create an external tenant](how-to-create-external-tenant-portal.md) |
+| Choose browser-delegated vs. native authentication | [Choose an authentication approach](concept-choose-authentication-approach.md) |
+| Build custom authentication extensions for custom logic | [Custom authentication extensions overview](../../identity-platform/custom-extension-overview.md) |
 | Migrate users and credentials | [Plan your migration from Azure AD B2C to External ID](https://aka.ms/b2c-migration-guide) |
-| Understand service limits and rate constraints | [Service limits and restrictions](reference-service-limits) |
+| Understand service limits and rate constraints | [Service limits and restrictions](reference-service-limits.md) |

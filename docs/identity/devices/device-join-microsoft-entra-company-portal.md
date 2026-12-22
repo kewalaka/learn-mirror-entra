@@ -40,13 +40,13 @@ In this tutorial, you learn how to register a Mac device with macOS Platform Sin
 ## Prerequisites
 
 - A recommended minimum version of macOS 14 Sonoma. While macOS 13 Ventura is supported, we strongly recommend using macOS 14 Sonoma for the best experience.
-- Microsoft Intune [Company Portal app](/en-us/mem/intune/apps/apps-company-portal-macos) version 5.2404.0 or later
-- A Mac device enrolled in mobile device management (MDM) with [Microsoft Intune](/en-us/mem/intune/user-help/enroll-your-device-in-intune-macos-cp).
+- Microsoft Intune [Company Portal app](https://learn.microsoft.com/en-us/mem/intune/apps/apps-company-portal-macos) version 5.2404.0 or later
+- A Mac device enrolled in mobile device management (MDM) with [Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/user-help/enroll-your-device-in-intune-macos-cp).
 - A configured SSO extension MDM payload with PSSO settings in Intune by an administrator
 - [Microsoft Authenticator](https://support.microsoft.com/account-billing/how-to-use-the-microsoft-authenticator-app-9783c865-0308-42fb-a519-8cf666fe0acc) (recommended), the user must be registered for some form of Microsoft Entra ID multifactor authentication (MFA) to complete device registration.
-- For smart card setup, [certificate based authentication](/en-us/entra/identity/authentication/how-to-certificate-based-authentication) configured and enabled. A smart card loaded with a certificate for authentication with Microsoft Entra and the smart card paired with local account.
-- Users must have sufficient permissions to [register and join devices to Microsoft Entra ID](troubleshoot-macos-platform-single-sign-on-extension?tabs=macOS14#insufficient-permissions).
-- If you have network proxy filtering or TLS inspection enabled in your environment, be sure to review the suggested settings documented in the [Platform Single Sign-On troubleshooting guide](troubleshoot-macos-platform-single-sign-on-extension?tabs=macOS14#tls-inspection-urls-to-be-excluded-for-platform-sso)
+- For smart card setup, [certificate based authentication](../authentication/how-to-certificate-based-authentication.md) configured and enabled. A smart card loaded with a certificate for authentication with Microsoft Entra and the smart card paired with local account.
+- Users must have sufficient permissions to [register and join devices to Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension?tabs=macOS14#insufficient-permissions).
+- If you have network proxy filtering or TLS inspection enabled in your environment, be sure to review the suggested settings documented in the [Platform Single Sign-On troubleshooting guide](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension?tabs=macOS14#tls-inspection-urls-to-be-excluded-for-platform-sso)
 
 ## Intune MDM and Microsoft Entra Join using Company Portal
 
@@ -56,19 +56,19 @@ To register a Mac device with PSSO, you must first enroll your device in Microso
 2. Enter your Microsoft Entra ID credentials and select **Next**.
 3. You're prompted to **Set up {Company} access**. The placeholder "Company" is different depending on your setup. Select **Begin**, then on the next screen, select **Continue**.
 
-    ![Screenshot of the Company portal access setup window.](media/device-registration-macos-platform-single-sign-on/pssoe-company-portal-set-up-access.png)
+    ![Screenshot of the Company portal access setup window.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-macos-platform-single-sign-on/pssoe-company-portal-set-up-access.png)
 4. You're presented with steps to install the management profile. The management profile should have been set up by an administrator using Microsoft Intune. Select **Download profile**.
 
-    ![Screenshot of a Company Portal window requesting the user to download the management profile.](media/device-registration-macos-platform-single-sign-on/pssoe-company-portal-install-management-profile.png)
+    ![Screenshot of a Company Portal window requesting the user to download the management profile.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-macos-platform-single-sign-on/pssoe-company-portal-install-management-profile.png)
 5. Open **Settings** &gt; **Privacy & Security** &gt; **Profiles** if it doesn't automatically appear. Select **Management Profile**.
 
-    ![Screenshot of the Settings app Profiles showing a downloaded management profile.](media/device-registration-macos-platform-single-sign-on/pssoe-settings-profiles-management-profile.png)
+    ![Screenshot of the Settings app Profiles showing a downloaded management profile.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-macos-platform-single-sign-on/pssoe-settings-profiles-management-profile.png)
 6. Select **Install** to get access to company resources.
 
-    ![Screenshot the prompt to install the management profile in settings.](media/device-registration-macos-platform-single-sign-on/pssoe-settings-profiles-install-management-profile.png)
+    ![Screenshot the prompt to install the management profile in settings.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-macos-platform-single-sign-on/pssoe-settings-profiles-install-management-profile.png)
 7. Enter your local device password in the **Profiles** window that appears and select **Enroll**.
 
-    ![Screenshot of the profiles window requesting a password to enroll you into an MDM service.](media/device-registration-macos-platform-single-sign-on/pssoe-profiles-enroll.png)
+    ![Screenshot of the profiles window requesting a password to enroll you into an MDM service.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-macos-platform-single-sign-on/pssoe-profiles-enroll.png)
 8. You see a notification in **Company Portal** that the installation is complete. Select **Done**.
 
 ## Platform SSO registration
@@ -84,12 +84,12 @@ If the **Registration Required** popup doesn't appear or disappears before you c
 - **Repair the registration** (macOS 14+) — go to **Settings** &gt; **Users & Groups** &gt; **Network Account Server** &gt; **Edit** &gt; **Repair** to restart the registration flow.
 - If you closed the SSO authentication prompt during registration, signing out and back in restores the notification.
 
-For more troubleshooting steps, see [Platform SSO known issues and troubleshooting](troubleshoot-macos-platform-single-sign-on-extension).
+For more troubleshooting steps, see [Platform SSO known issues and troubleshooting](troubleshoot-macos-platform-single-sign-on-extension.md).
 
 # [Secure Enclave](#tab/secure-enclave)
 1. Navigate to the **Registration Required** popup at the top right of the screen. Hover over the popup and select **Register**. For macOS 14 Sonoma users, you see a prompt to register your device with Microsoft Entra. This prompt doesn't appear for macOS 13 Ventura.
 
-    ![Screenshot of a Microsoft Entra registration prompt that appears on macOS 14 after the registration required notification is selected.](media/device-join-macos-platform-single-sign-on-out-of-box/macos-14-microsoft-entra-registration-required.png)
+    ![Screenshot of a Microsoft Entra registration prompt that appears on macOS 14 after the registration required notification is selected.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-macos-platform-single-sign-on-out-of-box/macos-14-microsoft-entra-registration-required.png)
 2. Once your account is unlocked with Touch ID or password, select the account to sign in to, enter your sign-in credentials and select **Next**.
 3. MFA is required as part of this sign in flow. Open your **Authenticator app** (recommended) or use your other MFA methods you have registered, and enter the number displayed on the screen to finish registration.
 4. When the MFA flow completes and the loading screen disappears, your device should be registered with PSSO. You can now use PSSO to access Microsoft app resources.
@@ -101,7 +101,7 @@ Setting up your device using secure enclave method enables you to use the result
 1. Open the **Settings** app, and navigate to **General** &gt; **Autofill & Passwords**.
 2. Under **Autofill & Passwords**, find **Autofill from** and enable **Company Portal** through the toggle switch.
 
-    ![Screenshot of the Password Options window indicating that the use of passwords and passkeys from Company Portal has been enabled by a switch.](media/device-join-macos-platform-single-sign-on-out-of-box/password-options-enable-passkeys.png)
+    ![Screenshot of the Password Options window indicating that the use of passwords and passkeys from Company Portal has been enabled by a switch.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-macos-platform-single-sign-on-out-of-box/password-options-enable-passkeys.png)
 
 # [Smart Card](#tab/smart-card)
 ### Pair the smart card with your local account
@@ -118,10 +118,10 @@ sc_auth list
 
 1. Navigate to the **Registration Required** popup at the top right of the screen. Hover over the popup and select **Register**. If your smart card is paired with your local account, you see a prompt to enter the smart card pin
 
-    ![Screenshot of the Platform SSO registration prompting the user to enter their smart card pin.](media/device-join-macos-platform-single-sign-on-out-of-box/smartcard-paired-registration-prompt.png)
+    ![Screenshot of the Platform SSO registration prompting the user to enter their smart card pin.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-macos-platform-single-sign-on-out-of-box/smartcard-paired-registration-prompt.png)
 2. Check if your administrator has configured MFA for the device registration flow. If so, open your **Authenticator** app on your mobile device and complete the MFA flow.
 
-    ![Screenshot of the registration window prompting sign in with Microsoft.](media/device-join-macos-platform-single-sign-on-out-of-box/psso-register-device-prompt.png)
+    ![Screenshot of the registration window prompting sign in with Microsoft.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-macos-platform-single-sign-on-out-of-box/psso-register-device-prompt.png)
 3. If the certificate isn't already paired with the local account, the user sees a prompt to use the smart card. Select **Smart card**.
 4. You're prompted to enter the pin for your smart card. Enter your pin and select **Enter pin for the smart card**. When the correct pin is entered, PSSO registration with smart card authentication is complete.
 5. You can now use PSSO to access Microsoft app resources, and unlock the device with the smart card pin. You'll need to use the local password to log in after a reboot to unlock the keychain access.
@@ -131,19 +131,19 @@ sc_auth list
 
     - For macOS 13 Ventura users, you see a prompt to register your device with Microsoft Entra ID. Enter your sign-in credentials and select **Next**.
 
-    ![Screenshot of a desktop screen with a registration required popup in the top right of the screen.](media/device-join-macos-platform-single-sign-on-out-of-box/psso-registration-required-popup.png)
+    ![Screenshot of a desktop screen with a registration required popup in the top right of the screen.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-macos-platform-single-sign-on-out-of-box/psso-registration-required-popup.png)
 2. You're prompted to register your device with Microsoft Entra ID. Enter your sign-in credentials and select **Next**.
 
     1. Check if your administrator has configured MFA for the device registration flow. If so, open your **Authenticator** app on your mobile device and complete the MFA flow.
 
-    ![Screenshot of the registration window prompting sign in with Microsoft.](media/device-join-macos-platform-single-sign-on-out-of-box/psso-register-device-prompt.png)
+    ![Screenshot of the registration window prompting sign in with Microsoft.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-macos-platform-single-sign-on-out-of-box/psso-register-device-prompt.png)
 3. When a **Single Sign-On** window appears, enter your local account password and select **OK**. If you're on macOS 14, you're prompted to unlock your local account beforehand.
 
-    ![Screenshot of a single sign-on window prompting the user to enter their local account password.](media/device-join-macos-platform-single-sign-on-out-of-box/psso-enter-local-password.png)
+    ![Screenshot of a single sign-on window prompting the user to enter their local account password.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-macos-platform-single-sign-on-out-of-box/psso-enter-local-password.png)
 4. If your local password differs to your Microsoft Entra ID password, an **Authentication Required** popup appears on the top right of the screen. Hover over the banner and select **Sign-in**.
 5. When a **Microsoft Entra** window appears, enter your Microsoft Entra ID password and select **Sign In**.
 
-    ![Screenshot of a Microsoft Entra sign in window.](media/device-join-macos-platform-single-sign-on-out-of-box/psso-entra-account-password-prompt.png)
+    ![Screenshot of a Microsoft Entra sign in window.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-macos-platform-single-sign-on-out-of-box/psso-entra-account-password-prompt.png)
 6. After unlocking the Mac, you can now use PSSO to access Microsoft app resources. From this point on, your old password doesn't work because PSSO is enabled for your device.
 
 ---

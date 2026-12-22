@@ -34,13 +34,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Migrate users and credentials to Microsoft Entra External ID - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 In this guide, you learn the fundamentals of how to migrate users and credentials from your current identity provider to Microsoft Entra External ID. This guide applies to any legacy identity provider (including Azure AD B2C) and covers directory preparation, bulk user migration, credential migration setup, and the available credential migration approaches.
 
 Tip
 
-If you're migrating from Azure AD B2C specifically, see [Plan your migration from Azure AD B2C to External ID](plan-your-migration-from-b2c-to-external-id) for B2C-specific decision guidance, password preservation options, and implementation steps.
+If you're migrating from Azure AD B2C specifically, see [Plan your migration from Azure AD B2C to External ID](plan-your-migration-from-b2c-to-external-id.md) for B2C-specific decision guidance, password preservation options, and implementation steps.
 
 ## Prerequisites
 
@@ -48,13 +48,13 @@ Before you start migrating users to External ID, you need:
 
 - An external tenant. To create one, choose from the following methods:
     - Use the [Microsoft Entra External ID extension](https://aka.ms/ciamvscode/samples/marketplace) to set up an external tenant directly in Visual Studio Code.
-    - [Create a new external tenant](how-to-create-external-tenant-portal) in the Microsoft Entra admin center.
+    - [Create a new external tenant](how-to-create-external-tenant-portal.md) in the Microsoft Entra admin center.
 
 ## Preparation: Directory cleanup
 
 Before starting your user migration process, you should take the time to clean up data in your legacy identity provider directory. Doing this helps ensure that you only migrate the data you need and makes the migration process smoother.
 
-- Identify the set of user attributes to be stored in External ID, and migrate only what you need. If necessary, you can [create custom attributes](concept-user-attributes) within External ID to store more data about a user.
+- Identify the set of user attributes to be stored in External ID, and migrate only what you need. If necessary, you can [create custom attributes](concept-user-attributes.md) within External ID to store more data about a user.
 - If you're migrating from an environment with multiple authentication sources (for example, each application has its own user directory), migrate to a unified account in External ID. You might need to apply your own business logic to merge and reconcile accounts for the same user from different sources.
 - Usernames need to be unique per account in External. If multiple applications use different usernames, you need to apply your own business logic to reconcile and merge accounts. For the password, let the user choose one and set it in the directory. Only the chosen password should be stored in the External ID account.
 - Remove unused user accounts, or don't migrate stale accounts.
@@ -64,12 +64,12 @@ Before starting your user migration process, you should take the time to clean u
 The first step in the migration process is to migrate user data from your legacy identity provider to External ID. This includes usernames and any other relevant attributes. To do this, you need to:
 
 1. Read the user accounts from your legacy identity provider.
-2. Create the corresponding user accounts in your External ID directory. For information about programmatically creating user accounts, see [Manage Consumer user accounts with Microsoft Graph](/en-us/graph/api/user-post-users?view=graph-rest-1.0&amp;tabs=http#example-2-create-a-user-with-social-and-local-account-identities-in-azure-ad-b2c&amp;preserve-view=true).
+2. Create the corresponding user accounts in your External ID directory. For information about programmatically creating user accounts, see [Manage Consumer user accounts with Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/user-post-users?view=graph-rest-1.0&tabs=http#example-2-create-a-user-with-social-and-local-account-identities-in-azure-ad-b2c&preserve-view=true).
 3. If you have access to users' plaintext passwords, you can set them directly on the new accounts as you are migrating user data. If you don't have access to the plaintext passwords, you should set a random password for now that will be updated later as part of the password migration process.
 
 Note
 
-When migrating large numbers of objects, you might encounter throttling limits for Microsoft Graph. See [Throttling limits](/en-us/graph/throttling-limits) and [Throttling guidance](/en-us/graph/throttling) for best practices to handle or avoid throttling.
+When migrating large numbers of objects, you might encounter throttling limits for Microsoft Graph. See [Throttling limits](https://learn.microsoft.com/en-us/graph/throttling-limits) and [Throttling guidance](https://learn.microsoft.com/en-us/graph/throttling) for best practices to handle or avoid throttling.
 
 Not all information in your legacy identity provider needs to be migrated to your External ID directory. The following recommendations can help you determine the appropriate set of user attributes to store in External ID.
 
@@ -85,9 +85,9 @@ Not all information in your legacy identity provider needs to be migrated to you
 
 ## Alternatives to credential migration
 
-Not every migration requires credential migration. If your users authenticate through social identity providers or enterprise federation, their passwords aren't stored in your directory and don't need to be migrated. You can also skip credential migration if you're moving to passwordless authentication or if you're comfortable having users reset their password via [self-service password reset (SSPR)](how-to-enable-password-reset-customers).
+Not every migration requires credential migration. If your users authenticate through social identity providers or enterprise federation, their passwords aren't stored in your directory and don't need to be migrated. You can also skip credential migration if you're moving to passwordless authentication or if you're comfortable having users reset their password via [self-service password reset (SSPR)](how-to-enable-password-reset-customers.md).
 
-If you don't need credential migration, your user migration is complete. Return to the migrate guide to validate your environment and plan application cutover: [Stage 4: Validate, monitor, and plan cutover](migrate-from-b2c-to-external-id#stage-4-validate-monitor-and-plan-cutover).
+If you don't need credential migration, your user migration is complete. Return to the migrate guide to validate your environment and plan application cutover: [Stage 4: Validate, monitor, and plan cutover](migrate-from-b2c-to-external-id.md#stage-4-validate-monitor-and-plan-cutover).
 
 ## Stage 2: Prepare for credential migration
 
@@ -95,7 +95,7 @@ If you need to preserve existing passwords, prepare user accounts for credential
 
 ### Define an extension property for tracking migration status
 
-Define a directory extension property to track whether each user's credentials have been migrated from the legacy identity provider. Microsoft Graph supports adding custom properties to directory objects through [directory (Microsoft Entra ID) extensions](/en-us/graph/extensibility-overview#directory-microsoft-entra-id-extensions).
+Define a directory extension property to track whether each user's credentials have been migrated from the legacy identity provider. Microsoft Graph supports adding custom properties to directory objects through [directory (Microsoft Entra ID) extensions](https://learn.microsoft.com/en-us/graph/extensibility-overview#directory-microsoft-entra-id-extensions).
 
 # [Graph](#tab/graph)
 Create an extension property using the Microsoft Graph API:
@@ -151,7 +151,7 @@ Ensure that the temporary passwords are unique and strong to maintain security d
 
 ### Create users with the migration flag
 
-Create user accounts in your External ID tenant. You can create users through the [Microsoft Entra admin center](https://entra.microsoft.com/) or programmatically using the [Microsoft Graph API](/en-us/graph/api/user-post-users). For detailed instructions on user creation, see [How to create, invite, and delete users](/en-us/entra/fundamentals/how-to-create-delete-users).
+Create user accounts in your External ID tenant. You can create users through the [Microsoft Entra admin center](https://entra.microsoft.com/) or programmatically using the [Microsoft Graph API](https://learn.microsoft.com/en-us/graph/api/user-post-users). For detailed instructions on user creation, see [How to create, invite, and delete users](../../fundamentals/how-to-create-delete-users.md).
 
 The following example demonstrates how to create a user with the migration extension property set to `true` using the Microsoft Graph API. Replace `{extension-property-id}` with the actual extension property ID you constructed in the previous step.
 
@@ -179,7 +179,7 @@ Once user accounts are prepared with the migration flag, choose a credential mig
 
 In JIT migration, applications have already moved to External ID endpoints. When a user signs in, External ID uses the `OnPasswordSubmit` custom authentication extension to validate the user's credentials against the legacy IdP, writes the password to the External ID account, and flags the account as migrated. Subsequent sign-ins authenticate directly against External ID.
 
-For full implementation instructions, see [Just-in-time password migration](how-to-migrate-passwords-just-in-time).
+For full implementation instructions, see [Just-in-time password migration](how-to-migrate-passwords-just-in-time.md).
 
 ### Legacy IdP-initiated credential harvesting
 
@@ -204,11 +204,11 @@ The high-level design for the credential migration process is shown in the follo
 
 Harvest credentials from the legacy identity provider and update corresponding accounts in External ID.
 
-![A diagram showing the high-level design for the first phase of credential migration.](media/how-to-migrate-users/pre-migration-stage1.png)
+![A diagram showing the high-level design for the first phase of credential migration.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-migrate-users/pre-migration-stage1.png)
 
 Stop harvesting credentials and migrate applications to authenticate with External ID. Decommission the legacy identity provider.
 
-![A diagram showing the high-level design for the second phase of credential migration.](media/how-to-migrate-users/pre-migration-stage2.png)
+![A diagram showing the high-level design for the second phase of credential migration.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-migrate-users/pre-migration-stage2.png)
 
 Note
 
@@ -216,4 +216,4 @@ If you're using this approach, it's important to protect your REST API against b
 
 ## Complete validation and cutover
 
-After you complete user and credential migration, return to the migrate guide to validate end-to-end authentication flows and plan your application cutover: [Stage 4: Validate, monitor, and plan cutover](migrate-from-b2c-to-external-id#stage-4-validate-monitor-and-plan-cutover).
+After you complete user and credential migration, return to the migrate guide to validate end-to-end authentication flows and plan your application cutover: [Stage 4: Validate, monitor, and plan cutover](migrate-from-b2c-to-external-id.md#stage-4-validate-monitor-and-plan-cutover).

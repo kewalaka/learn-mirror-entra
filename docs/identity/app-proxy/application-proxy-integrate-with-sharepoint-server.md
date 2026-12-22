@@ -46,13 +46,13 @@ To perform the configuration, you need the following resources:
 - A SharePoint 2016 farm or newer.
 - A Microsoft Entra tenant with a plan that includes application proxy. Learn more about [Microsoft Entra ID plans and pricing](https://www.microsoft.com/security/business/microsoft-entra-pricing).
 - A Microsoft Office Web Apps Server farm to properly launch Office files from the on-premises SharePoint farm.
-- A [custom, verified domain](../../fundamentals/add-custom-domain) in the Microsoft Entra tenant.
-- On-premises Active Directory deployments synchronized with Microsoft Entra Connect, through which users can [sign in to Azure](../hybrid/connect/plan-connect-user-signin).
+- A [custom, verified domain](../../fundamentals/add-custom-domain.md) in the Microsoft Entra tenant.
+- On-premises Active Directory deployments synchronized with Microsoft Entra Connect, through which users can [sign in to Azure](../hybrid/connect/plan-connect-user-signin.md).
 - A private network connector installed and running on a machine within the corporate domain.
 
 Configuring SharePoint with application proxy requires two URLs:
 
-- An external URL, visible to end-users and determined in Microsoft Entra ID. This URL can use a custom domain. Learn more about [working with custom domains in Microsoft Entra application proxy](how-to-configure-custom-domain).
+- An external URL, visible to end-users and determined in Microsoft Entra ID. This URL can use a custom domain. Learn more about [working with custom domains in Microsoft Entra application proxy](how-to-configure-custom-domain.md).
 - An internal URL, known only within the corporate domain and never used directly.
 
 Important
@@ -73,14 +73,14 @@ This article uses the following values:
 
 In this step, you create an application in your Microsoft Entra tenant that uses application proxy. You set the external URL and specify the internal URL, both of which are used later in SharePoint.
 
-1. Create the app with the following settings. For step-by-step instructions, see [Publishing applications using Microsoft Entra application proxy](application-proxy-add-on-premises-application).
+1. Create the app with the following settings. For step-by-step instructions, see [Publishing applications using Microsoft Entra application proxy](application-proxy-add-on-premises-application.md).
 
     - **Internal URL**: SharePoint internal URL that you set later in SharePoint, such as `https://sharepoint`.
     - **Pre-Authentication**: `Microsoft Entra ID`.
     - **Translate URLs in Headers**: `No`.
     - **Translate URLs in Application Body**: `No`.
 
-    ![Screenshot of Microsoft Entra application proxy settings showing fields for Name, Internal URL, External URL, and Pre-Authentication set to Microsoft Entra ID.](media/application-proxy-integrate-with-sharepoint-server/publish-app.png)
+    ![Screenshot of Microsoft Entra application proxy settings showing fields for Name, Internal URL, External URL, and Pre-Authentication set to Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-sharepoint-server/publish-app.png)
 2. After you publish your app, follow these steps to configure the single sign-on settings.
 
     1. On the application page in the portal, select **Single sign-on**.
@@ -88,7 +88,7 @@ In this step, you create an application in your Microsoft Entra tenant that uses
     3. Set **Internal Application Service Principal Name (SPN)** to the value you set earlier. For this example, the value is `HTTP/sharepoint`.
     4. Under **Delegated Login Identity**, select the most suitable option for your Active Directory forest configuration. For example, if you have a single Active Directory domain in your forest, select **On-premises SAM account name** (as shown in the following screenshot). But if your users aren't in the same domain as SharePoint and the private network connector servers, select **On-premises user principal name** (not shown in the screenshot).
 
-    ![Screenshot of the Configure Integrated Windows Authentication dialog showing SPN set to HTTP/SharePoint and Delegated Login Identity set to On-premises SAM account name.](media/application-proxy-integrate-with-sharepoint-server/configure-iwa.png)
+    ![Screenshot of the Configure Integrated Windows Authentication dialog showing SPN set to HTTP/SharePoint and Delegated Login Identity set to On-premises SAM account name.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-sharepoint-server/configure-iwa.png)
 3. Finish setting up your application, go to the **Users and groups** section, and assign users to access this application.
 
 ## Step 2: Configure the SharePoint web application
@@ -123,7 +123,7 @@ Regardless of the zone you use, the application pool account of the SharePoint w
     3. Under **System Settings**, select **Configure Alternate Access Mappings**. The **Alternate Access Mapping Collection** box opens.
     4. Filter the display with the new web application.
 
-        ![Screenshot of Alternate Access Mappings page showing internal and public URLs for the SharePoint web application in the Default zone.](media/application-proxy-integrate-with-sharepoint-server/new-webapp-aam.png)
+        ![Screenshot of Alternate Access Mappings page showing internal and public URLs for the SharePoint web application in the Default zone.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-sharepoint-server/new-webapp-aam.png)
 - If you extend an existing web application to a new zone.
 
     1. Start the SharePoint Management Shell and run the following script.
@@ -146,7 +146,7 @@ Regardless of the zone you use, the application pool account of the SharePoint w
     1. Under **System Settings**, select **Configure Alternate Access Mappings**. The **Alternate Access Mapping Collection** box opens.
     2. Filter the display with the web application that you extended.
 
-        ![Screenshot of Alternate Access Mappings page showing internal and public URLs for Default and Extranet zones with SharePoint web application selected.](media/application-proxy-integrate-with-sharepoint-server/extend-webapp-aam.png)
+        ![Screenshot of Alternate Access Mappings page showing internal and public URLs for Default and Extranet zones with SharePoint web application selected.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-sharepoint-server/extend-webapp-aam.png)
 
 ### Make sure the SharePoint web application is running under a domain account
 
@@ -156,7 +156,7 @@ To identify the account running the application pool of the SharePoint web appli
 2. Go to **Security** and select **Configure service accounts**.
 3. Select **Web Application Pool - YourWebApplicationName**.
 
-    ![Screenshot of service account selection dialog with Web Application Pool - SharePoint 80 and domain account dropdown.](media/application-proxy-integrate-with-sharepoint-server/service-web-application.png)
+    ![Screenshot of service account selection dialog with Web Application Pool - SharePoint 80 and domain account dropdown.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-sharepoint-server/service-web-application.png)
 4. Confirm that **Select an account for this component** returns a domain account, and remember it, since you use it in the next step.
 
 ### Make sure that an HTTPS certificate is configured for the IIS site of the extranet zone
@@ -183,7 +183,7 @@ You can now access the SharePoint site externally through Microsoft Entra applic
 
 ## Step 3: Configure Kerberos Constrained Delegation
 
-Users initially authenticate in Microsoft Entra ID and then to SharePoint by using Kerberos through the Microsoft Entra private network connector. To allow the connector to obtain a Kerberos token on behalf of the Microsoft Entra user, you must configure Kerberos Constrained Delegation (KCD) with protocol transition. For more information about KCD, see [Kerberos Constrained Delegation overview](/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/jj553400%28v=ws.11%29).
+Users initially authenticate in Microsoft Entra ID and then to SharePoint by using Kerberos through the Microsoft Entra private network connector. To allow the connector to obtain a Kerberos token on behalf of the Microsoft Entra user, you must configure Kerberos Constrained Delegation (KCD) with protocol transition. For more information about KCD, see [Kerberos Constrained Delegation overview](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/jj553400%28v=ws.11%29).
 
 ### Set the Service Principal Name (SPN) for the SharePoint service account
 
@@ -191,7 +191,7 @@ In this article, the internal URL is `https://sharepoint`, and so the service pr
 
 `setspn -S HTTP/sharepoint Contoso\spapppool`
 
-The `Setspn` command searches for the SPN before it adds it. If the SPN already exists, you see a **Duplicate SPN Value** error. Remove the existing SPN. Verify that the SPN was added successfully by running the `Setspn` command with the `-L` option. For more information about the command, see [Setspn](/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/cc731241%28v=ws.11%29).
+The `Setspn` command searches for the SPN before it adds it. If the SPN already exists, you see a **Duplicate SPN Value** error. Remove the existing SPN. Verify that the SPN was added successfully by running the `Setspn` command with the `-L` option. For more information about the command, see [Setspn](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/cc731241%28v=ws.11%29).
 
 ### Make sure the connector is trusted for delegation to the SPN that you added to the SharePoint application pool account
 
@@ -207,7 +207,7 @@ To configure the KCD, follow these steps for each connector machine:
 6. In the SPN list, select the one that you created earlier for the service account.
 7. Select **OK** and then select **OK** again to save your changes.
 
-    ![Screenshot of Delegation tab showing 'Trust this computer for delegation to specified services only' and 'Use any authentication protocol' selected.](media/application-proxy-integrate-with-sharepoint-server/delegation-box2.png)
+    ![Screenshot of Delegation tab showing 'Trust this computer for delegation to specified services only' and 'Use any authentication protocol' selected.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-sharepoint-server/delegation-box2.png)
 
 You're now ready to sign in to SharePoint by using the external URL and to authenticate with Azure.
 
@@ -222,4 +222,4 @@ If you see the **BadGateway Incorrect Kerberos** error, run the following comman
 1. `$connector = Get-ADComputer -Identity "[servername]$"`
 2. `Set-ADUser -Identity "[serviceaccount]" -PrincipalsAllowedToDelegateToAccount $connector`
 
-[![Screenshot of error message stating 'BadGateway: The corporate app can't be accessed' due to incorrect Kerberos constrained delegation configuration.](media/application-proxy-integrate-with-sharepoint-server/bad-gateway-kerberos-error.png)](media/application-proxy-integrate-with-sharepoint-server/bad-gateway-kerberos-error.png#lightbox)
+[![Screenshot of error message stating 'BadGateway: The corporate app can't be accessed' due to incorrect Kerberos constrained delegation configuration.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-sharepoint-server/bad-gateway-kerberos-error.png)](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-sharepoint-server/bad-gateway-kerberos-error.png#lightbox)

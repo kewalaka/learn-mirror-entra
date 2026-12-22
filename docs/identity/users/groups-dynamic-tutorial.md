@@ -58,17 +58,17 @@ You're not required to assign licenses to the users for them to be members in dy
 
 First, you create a group for your guest users who all are from a single partner company. They need special licensing, so it's often more efficient to create a group for this purpose.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Select **Microsoft Entra ID**.
 3. Select **Groups** &gt; **All groups** &gt; **New group**.
 
-    ![Screenshot of using the Select command to start a new group.](media/groups-dynamic-tutorial/new-group.png)
+    ![Screenshot of using the Select command to start a new group.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-dynamic-tutorial/new-group.png)
 4. On the **New Group** pane:
 
     - Enter a *Guest users name*, *email address*, and *description* for the group.
     - Change **Membership type** to **Dynamic User**.
 
-    ![Screenshot of Group page where user enters the dynamic membership group details.](media/groups-dynamic-tutorial/new-dynamic-group.png)
+    ![Screenshot of Group page where user enters the dynamic membership group details.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-dynamic-tutorial/new-dynamic-group.png)
 5. Select **No owners selected** and on the **Add Owners** pane, scroll to locate the desired owners. Select on the name to add owners to the group.
 6. Select **Select** to save the owners and close the **Add Owners** pane.
 7. Select **Add dynamic query** in the **Dynamic user members** box.
@@ -101,7 +101,7 @@ Now that you have your new group, you can apply the licenses that these partner 
 
 Perhaps your ultimate administrative plan is to assign all of your guest users to their own groups by company. You can also now change the **All users** group so that you can limit it to include users in your organization. Then you can use it to assign apps and licenses that are specific to your home organization.
 
-![Screenshot of using the Change all users group to members only.](media/groups-dynamic-tutorial/all-users-edit.png)
+![Screenshot of using the Change all users group to members only.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-dynamic-tutorial/all-users-edit.png)
 
 ## Clean up resources
 
@@ -109,7 +109,7 @@ When you're finished with the tutorial, clean up the resources you created.
 
 ### Remove the guest users group
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Groups** &gt; **All groups**.
 3. Select the **Guest users** group, select the ellipsis (...), and then select **Delete**. When you delete the group, any assigned licenses are removed.
 

@@ -32,9 +32,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Sign in user in Angular single-page app (SPA) - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
-This tutorial is part 2 of a series that demonstrates building an Angular single-page application (SPA) and adding authentication using the Microsoft identity platform. In [Part 1 of this series](tutorial-single-page-apps-angular-prepare-app), you created an Angular SPA and added initial configurations.
+This tutorial is part 2 of a series that demonstrates building an Angular single-page application (SPA) and adding authentication using the Microsoft identity platform. In [Part 1 of this series](tutorial-single-page-apps-angular-prepare-app.md), you created an Angular SPA and added initial configurations.
 
 In this tutorial, you:
 
@@ -42,7 +42,7 @@ In this tutorial, you:
 
 ## Prerequisites
 
-- Completion of the prerequisites and steps in [Tutorial: Create an Angular single-page application](tutorial-single-page-apps-angular-prepare-app)
+- Completion of the prerequisites and steps in [Tutorial: Create an Angular single-page application](tutorial-single-page-apps-angular-prepare-app.md)
 
 ## Add sign-in and sign-out functionality to your app
 

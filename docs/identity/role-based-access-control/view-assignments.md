@@ -48,10 +48,10 @@ In Microsoft Entra ID, roles can be assigned at different scopes.
 
 ## Prerequisites
 
-- [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation) module when using PowerShell
+- [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) module when using PowerShell
 - Admin consent when using Graph explorer for Microsoft Graph API
 
-For more information, see [Prerequisites to use PowerShell or Graph Explorer](prerequisites).
+For more information, see [Prerequisites to use PowerShell or Graph Explorer](prerequisites.md).
 
 ## List Microsoft Entra role assignments
 
@@ -60,11 +60,11 @@ For more information, see [Prerequisites to use PowerShell or Graph Explorer](pr
 
 It's easy to list your own permissions as well. On the **Roles and administrators** page, select **Your Role** to see the roles that are currently assigned to you.
 
-[![Screenshot of Roles and administrators page in Microsoft Entra admin center.](../../media/common/entra-roles-admins.png)](../../media/common/entra-roles-admins.png#lightbox)
+[![Screenshot of Roles and administrators page in Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/media/common/entra-roles-admins.png)](https://learn.microsoft.com/en-us/entra/media/common/entra-roles-admins.png#lightbox)
 
 ### List role assignments for a user
 
-Follow these steps to list Microsoft Entra roles for a user using the Microsoft Entra admin center. Your experience will be different depending on whether you have [Microsoft Entra Privileged Identity Management (PIM)](../../id-governance/privileged-identity-management/pim-configure) enabled.
+Follow these steps to list Microsoft Entra roles for a user using the Microsoft Entra admin center. Your experience will be different depending on whether you have [Microsoft Entra Privileged Identity Management (PIM)](../../id-governance/privileged-identity-management/pim-configure.md) enabled.
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
 2. Browse to **Entra ID** &gt; **Users**.
@@ -72,11 +72,11 @@ Follow these steps to list Microsoft Entra roles for a user using the Microsoft 
 
     You can see the list of roles assigned to the user at different scopes. Additionally, you can see whether the role has been assigned directly or via a group.
 
-    [![Screenshot of roles assigned to a user.](media/view-assignments/user-role-assignments.png)](media/view-assignments/user-role-assignments.png#lightbox)
+    [![Screenshot of roles assigned to a user.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/view-assignments/user-role-assignments.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/view-assignments/user-role-assignments.png#lightbox)
 
     If you have a Microsoft Entra ID P2 license, you'll see the PIM experience, which has eligible, active, and expired role assignment details.
 
-    [![Screenshot of roles assigned to a user in PIM.](media/view-assignments/user-role-assignments-pim.png)](media/view-assignments/user-role-assignments-pim.png#lightbox)
+    [![Screenshot of roles assigned to a user in PIM.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/view-assignments/user-role-assignments-pim.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/view-assignments/user-role-assignments-pim.png#lightbox)
 
 ### List role assignments for a group
 
@@ -89,18 +89,18 @@ Follow these steps to list Microsoft Entra roles for a user using the Microsoft 
 
     You can now see all the Microsoft Entra roles assigned to this group. If you don't see the **Assigned roles** option, the group is not a role-assignable group.
 
-    [![Screenshot of roles assigned to a group.](media/view-assignments/group-role-assignments.png)](media/view-assignments/group-role-assignments.png#lightbox)
+    [![Screenshot of roles assigned to a group.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/view-assignments/group-role-assignments.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/view-assignments/group-role-assignments.png#lightbox)
 
 ### Download role assignments
 
 To download all active role assignments across all roles, including built-in and custom roles, follow these steps.
 
-Bulk operations can only run for up to 1 hour and has limitations in large tenants. For more information, see [Bulk operations](../../fundamentals/bulk-operations-service-limitations) and [Bulk create users in Microsoft Entra ID](https://go.microsoft.com/fwlink/?linkid=2103821).
+Bulk operations can only run for up to 1 hour and has limitations in large tenants. For more information, see [Bulk operations](../../fundamentals/bulk-operations-service-limitations.md) and [Bulk create users in Microsoft Entra ID](https://go.microsoft.com/fwlink/?linkid=2103821).
 
 1. On the **Roles and administrators** page, select **All roles**.
 2. Select **Download assignments**.
 
-    [![Screenshot of pane to download all role assignments.](media/view-assignments/download-role-assignments-all.png)](media/view-assignments/download-role-assignments-all.png#lightbox)
+    [![Screenshot of pane to download all role assignments.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/view-assignments/download-role-assignments-all.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/view-assignments/download-role-assignments-all.png#lightbox)
 3. Specify a file name and select **Start bulk operation**.
 
     A CSV file that lists assignments at all scopes for all roles is downloaded.
@@ -122,10 +122,10 @@ This procedure describes how to list role assignments with tenant scope.
 2. Browse to **Entra ID** &gt; **Roles & admins**.
 3. Select a role name to open the role. Don't add a check mark next to the role.
 
-    ![Screenshot of Roles and administrators page with mouse over role name.](../../media/common/entra-roles-admins-mouse.png)
+    ![Screenshot of Roles and administrators page with mouse over role name.](https://learn.microsoft.com/en-us/entra/media/common/entra-roles-admins-mouse.png)
 4. Select **Assignments** to list the role assignments.
 
-    [![Screenshot that lists role assignments with tenant scope.](media/view-assignments/role-assignments-tenant.png)](media/view-assignments/role-assignments-tenant.png#lightbox)
+    [![Screenshot that lists role assignments with tenant scope.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/view-assignments/role-assignments-tenant.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/view-assignments/role-assignments-tenant.png#lightbox)
 5. In the **Scope** column, see the role assignments with **Directory** scope.
 
 ### List role assignments with app registration scope
@@ -143,7 +143,7 @@ This section describes how to list role assignments with single-application scop
 
     Opening the assignments page from within the app registration shows you the role assignments that are scoped to this Microsoft Entra resource.
 
-    [![Screenshot that lists role assignments with application registration scope.](media/view-assignments/role-assignments-app-registration.png)](media/view-assignments/role-assignments-app-registration.png#lightbox)
+    [![Screenshot that lists role assignments with application registration scope.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/view-assignments/role-assignments-app-registration.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/view-assignments/role-assignments-app-registration.png#lightbox)
 7. In the **Scope** column, see the role assignments with **This resource** scope.
 
 ### List role assignments with administrative unit scope
@@ -157,20 +157,20 @@ You can view all the role assignments created with an administrative unit scope 
 5. Select a role name to open the role.
 6. Select **Assignments** to list the role assignments.
 
-    [![Screenshot that lists role assignments with administrative unit scope.](media/view-assignments/role-assignments-admin-unit.png)](media/view-assignments/role-assignments-admin-unit.png#lightbox)
+    [![Screenshot that lists role assignments with administrative unit scope.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/view-assignments/role-assignments-admin-unit.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/view-assignments/role-assignments-admin-unit.png#lightbox)
 7. In the **Scope** column, see the role assignments with **This resource** scope.
 
 # [PowerShell](#tab/ms-powershell)
-This section describes viewing assignments of a role with tenant scope. This section uses the [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview) module.
+This section describes viewing assignments of a role with tenant scope. This section uses the [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview) module.
 
 ### Setup
 
-1. Install the Microsoft Graph module using [Install-Module](/en-us/powershell/module/powershellget/install-module).
+1. Install the Microsoft Graph module using [Install-Module](https://learn.microsoft.com/en-us/powershell/module/powershellget/install-module).
 
     ```powershell
     Install-Module -name Microsoft.Graph
     ```
-2. Use the [Connect-MgGraph](/en-us/powershell/module/microsoft.graph.authentication/connect-mggraph) command to sign into and use Microsoft Graph PowerShell cmdlets.
+2. Use the [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.authentication/connect-mggraph) command to sign into and use Microsoft Graph PowerShell cmdlets.
 
     ```powershell
     Connect-MgGraph
@@ -178,9 +178,9 @@ This section describes viewing assignments of a role with tenant scope. This sec
 
 ### List role assignments with tenant scope
 
-Use the [Get-MgRoleManagementDirectoryRoleDefinition](/en-us/powershell/module/microsoft.graph.identity.governance/get-mgrolemanagementdirectoryroledefinition) and [Get-MgRoleManagementDirectoryRoleAssignment](/en-us/powershell/module/microsoft.graph.identity.governance/get-mgrolemanagementdirectoryroleassignment) commands to list role assignments.
+Use the [Get-MgRoleManagementDirectoryRoleDefinition](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.governance/get-mgrolemanagementdirectoryroledefinition) and [Get-MgRoleManagementDirectoryRoleAssignment](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.governance/get-mgrolemanagementdirectoryroleassignment) commands to list role assignments.
 
-The following example shows how to list the role assignments for the [Groups Administrator](permissions-reference#groups-administrator) role.
+The following example shows how to list the role assignments for the [Groups Administrator](permissions-reference.md#groups-administrator) role.
 
 ```powershell
 # Get a specific directory role by ID
@@ -222,7 +222,7 @@ BSub0kaAukSHWB4mGC_PMgzOWSgXj8FHusA4iaaTyaI-1 ffffffff-aaaa-bbbb-6666-7777777777
 
 ### List role assignments for a principal
 
-Use the [Get-MgRoleManagementDirectoryRoleAssignment](/en-us/powershell/module/microsoft.graph.identity.governance/get-mgrolemanagementdirectoryroleassignment) command to list the role assignments for a principal.
+Use the [Get-MgRoleManagementDirectoryRoleAssignment](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.governance/get-mgrolemanagementdirectoryroleassignment) command to list the role assignments for a principal.
 
 ```powershell
 # Get role assignments for a given principal
@@ -231,7 +231,7 @@ Get-MgRoleManagementDirectoryRoleAssignment -Filter "PrincipalId eq 'aaaaaaaa-bb
 
 ### List direct and transitive role assignments for a principal
 
-Use the [List transitiveRoleAssignments](/en-us/graph/api/rbacapplication-list-transitiveroleassignments) API to get roles assigned directly and transitively to a user.
+Use the [List transitiveRoleAssignments](https://learn.microsoft.com/en-us/graph/api/rbacapplication-list-transitiveroleassignments) API to get roles assigned directly and transitively to a user.
 
 ```powershell
 $response = $null
@@ -244,13 +244,13 @@ $response = (Invoke-MgGraphRequest -Uri $uri -Headers $headers -Method $method -
 
 ### List role assignments for a group
 
-Use the [Get-MgGroup](/en-us/powershell/module/microsoft.graph.groups/get-mggroup) command to get a group.
+Use the [Get-MgGroup](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/get-mggroup) command to get a group.
 
 ```powershell
 Get-MgGroup -Filter "DisplayName eq 'Contoso_Helpdesk_Administrators'"
 ```
 
-Use the [Get-MgRoleManagementDirectoryRoleAssignment](/en-us/powershell/module/microsoft.graph.identity.governance/get-mgrolemanagementdirectoryroleassignment) command to list the role assignments for the group.
+Use the [Get-MgRoleManagementDirectoryRoleAssignment](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.governance/get-mgrolemanagementdirectoryroleassignment) command to list the role assignments for the group.
 
 ```powershell
 Get-MgRoleManagementDirectoryRoleAssignment -Filter "PrincipalId eq '<object id of group>'" 
@@ -258,7 +258,7 @@ Get-MgRoleManagementDirectoryRoleAssignment -Filter "PrincipalId eq '<object id 
 
 ### List role assignments with administrative unit scope
 
-Use the [Get-MgDirectoryAdministrativeUnitScopedRoleMember](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryadministrativeunitscopedrolemember) command to list role assignments with administrative unit scope.
+Use the [Get-MgDirectoryAdministrativeUnitScopedRoleMember](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryadministrativeunitscopedrolemember) command to list role assignments with administrative unit scope.
 
 ```powershell
 $adminUnit = Get-MgDirectoryAdministrativeUnit -Filter "displayname eq 'Example_admin_unit_name'"
@@ -266,7 +266,7 @@ Get-MgDirectoryAdministrativeUnitScopedRoleMember -AdministrativeUnitId $adminUn
 ```
 
 # [Graph API](#tab/ms-graph)
-This section describes how to list role assignments with tenant scope. Use the [List unifiedRoleAssignments](/en-us/graph/api/rbacapplication-list-roleassignments) API to get the role assignments.
+This section describes how to list role assignments with tenant scope. Use the [List unifiedRoleAssignments](https://learn.microsoft.com/en-us/graph/api/rbacapplication-list-roleassignments) API to get the role assignments.
 
 ### List role assignments for a principal
 
@@ -301,7 +301,7 @@ HTTP/1.1 200 OK
 Follow these steps to list Microsoft Entra roles assigned to a user using the Microsoft Graph API in [Graph Explorer](https://aka.ms/ge).
 
 1. Sign in to the [Graph Explorer](https://aka.ms/ge).
-2. Use the [List transitiveRoleAssignments](/en-us/graph/api/rbacapplication-list-transitiveroleassignments) API to get roles assigned directly and transitively to a user. Add following query to the URL.
+2. Use the [List transitiveRoleAssignments](https://learn.microsoft.com/en-us/graph/api/rbacapplication-list-transitiveroleassignments) API to get roles assigned directly and transitively to a user. Add following query to the URL.
 
     ```http
     GET https://graph.microsoft.com/beta/rolemanagement/directory/transitiveRoleAssignments?$count=true&$filter=principalId eq 'aaaaaaaa-bbbb-cccc-1111-222222222222'
@@ -311,13 +311,13 @@ Follow these steps to list Microsoft Entra roles assigned to a user using the Mi
 
 ### List role assignments for a group
 
-Use the [Get group](/en-us/graph/api/group-get) API to get a group.
+Use the [Get group](https://learn.microsoft.com/en-us/graph/api/group-get) API to get a group.
 
 ```http
 GET https://graph.microsoft.com/v1.0/groups?$filter=displayName+eq+'Contoso_Helpdesk_Administrator'
 ```
 
-Use the [List unifiedRoleAssignments](/en-us/graph/api/rbacapplication-list-roleassignments) API to get the role assignment.
+Use the [List unifiedRoleAssignments](https://learn.microsoft.com/en-us/graph/api/rbacapplication-list-roleassignments) API to get the role assignment.
 
 ```http
 GET https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments?$filter=principalId eq
@@ -391,7 +391,7 @@ HTTP/1.1 200 OK
 
 ### List role assignments with administrative unit scope
 
-Use the [List scopedRoleMembers](/en-us/graph/api/administrativeunit-list-scopedrolemembers) API to list role assignments with administrative unit scope.
+Use the [List scopedRoleMembers](https://learn.microsoft.com/en-us/graph/api/administrativeunit-list-scopedrolemembers) API to list role assignments with administrative unit scope.
 
 Request
 

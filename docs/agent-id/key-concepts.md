@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 An agent identity lets an AI agent authenticate to APIs and other resources. Its agent identity blueprint holds authentication settings and credentials, while the agent identity receives access to resources. For example, an agent that reads a protected API needs a blueprint, an agent identity, and permission to call that API.
 
-This article explains those objects, the people who manage them, and the identifiers you record during setup. You don't need to create every object described here: follow [Choose an agent integration path](choose-agent-integration-path) for your scenario.
+This article explains those objects, the people who manage them, and the identifiers you record during setup. You don't need to create every object described here: follow [Choose an agent integration path](choose-agent-integration-path.md) for your scenario.
 
 An agent identity blueprint defines the configuration for one or more agent identities. In multi-instance mode, it provides a template for separate child identities. In single-instance mode, the blueprint and its one Agent ID share an OAuth client ID, with no blueprint principal.
 
@@ -47,23 +47,23 @@ The following concepts form the foundation of Microsoft Entra Agent ID and the M
 
 ### Agent identity
 
-An agent identity is the primary identity an AI agent uses to authenticate to systems and access resources. Credentials, when needed, are configured on its blueprint rather than on the identity. Multi-instance Agent IDs authenticate through blueprint impersonation. Single-instance Agent IDs request tokens directly with the shared client ID; public clients don't send a client credential. For more information, see [Agent identities](agent-identities).
+An agent identity is the primary identity an AI agent uses to authenticate to systems and access resources. Credentials, when needed, are configured on its blueprint rather than on the identity. Multi-instance Agent IDs authenticate through blueprint impersonation. Single-instance Agent IDs request tokens directly with the shared client ID; public clients don't send a client credential. For more information, see [Agent identities](agent-identities.md).
 
 ### Agent identity blueprint
 
-An agent identity blueprint is an object in Microsoft Entra ID that defines authentication settings and other configuration for one or more agent identities. Its [instance mode](agent-blueprint#instance-modes-preview) determines the identity relationship and token acquisition pattern. Policies and settings applied to a blueprint, such as Conditional Access, take effect for its agent identities. For more information, see [Agent identity blueprints](agent-blueprint).
+An agent identity blueprint is an object in Microsoft Entra ID that defines authentication settings and other configuration for one or more agent identities. Its [instance mode](agent-blueprint.md#instance-modes-preview) determines the identity relationship and token acquisition pattern. Policies and settings applied to a blueprint, such as Conditional Access, take effect for its agent identities. For more information, see [Agent identity blueprints](agent-blueprint.md).
 
 ### Agent identity blueprint principal
 
-A multi-instance blueprint needs a corresponding blueprint principal in the tenant. Managed creation experiences can create both objects, but creating the blueprint through Microsoft Graph doesn't create its principal. Follow [Create an agent blueprint principal](create-blueprint#create-an-agent-blueprint-principal) when you provision it yourself. This object records the blueprint's presence in the tenant and enables it to acquire tokens and appear in audit logs. A single-instance blueprint doesn't have a blueprint principal.
+A multi-instance blueprint needs a corresponding blueprint principal in the tenant. Managed creation experiences can create both objects, but creating the blueprint through Microsoft Graph doesn't create its principal. Follow [Create an agent blueprint principal](create-blueprint.md#create-an-agent-blueprint-principal) when you provision it yourself. This object records the blueprint's presence in the tenant and enables it to acquire tokens and appear in audit logs. A single-instance blueprint doesn't have a blueprint principal.
 
 ### Traditional service principal (not recommended for AI agents)
 
-Traditional service principals were designed for static, deterministic workloads. Microsoft Entra Agent ID exists because service principals lack the governance infrastructure AI agents need. There's no enforced sponsorship, no agent-aware audit entries, and no blueprint-managed lifecycle. For more information, see [Agent identities, service principals, and applications](agent-service-principals).
+Traditional service principals were designed for static, deterministic workloads. Microsoft Entra Agent ID exists because service principals lack the governance infrastructure AI agents need. There's no enforced sponsorship, no agent-aware audit entries, and no blueprint-managed lifecycle. For more information, see [Agent identities, service principals, and applications](agent-service-principals.md).
 
 ### Regular user account (not recommended for AI agents)
 
-Regular Microsoft Entra user accounts are designed for human sign-in patterns. Assigning them to AI agents causes failures across every Zero Trust enforcement layer: Conditional Access policies built for humans don't apply correctly to agents, ID Protection detections are degraded, and identity governance processes can incorrectly remove agent access. For more information, see [Plan your agent identity architecture](how-to-plan-agent-identity-architecture).
+Regular Microsoft Entra user accounts are designed for human sign-in patterns. Assigning them to AI agents causes failures across every Zero Trust enforcement layer: Conditional Access policies built for humans don't apply correctly to agents, ID Protection detections are degraded, and identity governance processes can incorrectly remove agent access. For more information, see [Plan your agent identity architecture](how-to-plan-agent-identity-architecture.md).
 
 ## Agent operation patterns
 
@@ -79,7 +79,7 @@ Autonomous agents operate independently using their own identity, not a human us
 
 ### Agent's user account
 
-An agent's user account is an optional account that pairs 1:1 with an agent identity. It functions with human user characteristics, including persistent identities and access to organizational resources such as mailboxes, calendars, Teams channels, and documents. Use an agent's user account only when the agent must access systems that require a user object. An agent's user account doesn't replace the agent identity — both must exist. For more information, see [Agent's user accounts](agent-users).
+An agent's user account is an optional account that pairs 1:1 with an agent identity. It functions with human user characteristics, including persistent identities and access to organizational resources such as mailboxes, calendars, Teams channels, and documents. Use an agent's user account only when the agent must access systems that require a user object. An agent's user account doesn't replace the agent identity — both must exist. For more information, see [Agent's user accounts](agent-users.md).
 
 ## Agent owners, sponsors, and managers
 
@@ -89,11 +89,11 @@ The agent identity platform introduces an administrative model that separates te
 - **Sponsors** provide business accountability for agents, making lifecycle decisions without technical administrative access.
 - **Managers** are human users who are designated as the hiring manager or operational owner for an agent's user account.
 
-For more information, see [Administrative relationships for agent identities (Owners, sponsors, and managers)](agent-owners-sponsors-managers)
+For more information, see [Administrative relationships for agent identities (Owners, sponsors, and managers)](agent-owners-sponsors-managers.md)
 
 ## Microsoft Entra ID Auth SDK (sidecar)
 
-The Microsoft Entra ID Auth SDK (sidecar) is a containerized web service that handles token acquisition, validation, and secure downstream API calls for agents registered in the Microsoft identity platform. It runs as a companion container alongside your application, allowing you to offload identity logic to a dedicated service. For more information, see [Microsoft Entra ID Auth SDK (sidecar)](/en-us/entra/msidweb/agent-id-sdk/overview).
+The Microsoft Entra ID Auth SDK (sidecar) is a containerized web service that handles token acquisition, validation, and secure downstream API calls for agents registered in the Microsoft identity platform. It runs as a companion container alongside your application, allowing you to offload identity logic to a dedicated service. For more information, see [Microsoft Entra ID Auth SDK (sidecar)](https://learn.microsoft.com/en-us/entra/msidweb/agent-id-sdk/overview).
 
 ## Record the identifiers for your scenario
 

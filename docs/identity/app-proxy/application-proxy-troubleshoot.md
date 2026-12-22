@@ -41,15 +41,15 @@ Use these steps to troubleshoot issues and error messages in Microsoft Entra app
 
 ## Before you begin
 
-Start by checking the connector. To learn how to debug a private network connector, see [Troubleshoot private network connectors](../../global-secure-access/troubleshoot-connectors). If you still have issues connecting to your application, return to this article to troubleshoot the application.
+Start by checking the connector. To learn how to debug a private network connector, see [Troubleshoot private network connectors](../../global-secure-access/troubleshoot-connectors.md). If you still have issues connecting to your application, return to this article to troubleshoot the application.
 
 If a user encounters an error while accessing or publishing an application, use these steps to verify that Microsoft Entra application proxy works correctly:
 
 - Open the Windows Services console. Verify that the **Microsoft Entra private network connector** service is enabled and running. Look at the application proxy service properties page.
 
-    ![Screenshot that shows the Microsoft Entra private network connector status as Running.](media/application-proxy-troubleshoot/connectorproperties.png)
+    ![Screenshot that shows the Microsoft Entra private network connector status as Running.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-troubleshoot/connectorproperties.png)
 - Open Event Viewer. Go to **Applications and Services Logs** &gt; **Microsoft** &gt; **Microsoft Entra private network** &gt; **Connector** &gt; **Admin** and check for private network connector events.
-- Review detailed logs. Learn how to [turn on private network connector session logs](application-proxy-conceptual-connectors).
+- Review detailed logs. Learn how to [turn on private network connector session logs](application-proxy-conceptual-connectors.md).
 
 ## Application configuration errors
 
@@ -77,34 +77,34 @@ A 404 error indicates that pages can't be found and that you need to publish the
 
 Your application might work but load slowly.
 
-Change your network topology to improve application speed. Review [network considerations](application-proxy-network-topology).
+Change your network topology to improve application speed. Review [network considerations](application-proxy-network-topology.md).
 
 ### Can't publish as a single application
 
-If you can't publish all resources in the same application, publish multiple applications and set up links between them. For this scenario, consider using [custom domains](how-to-configure-custom-domain). However, this solution requires that you own the certificate for your domain and that your applications use fully qualified domain names (FQDNs). For other options, [troubleshoot broken links](application-proxy-page-links-broken-problem).
+If you can't publish all resources in the same application, publish multiple applications and set up links between them. For this scenario, consider using [custom domains](how-to-configure-custom-domain.md). However, this solution requires that you own the certificate for your domain and that your applications use fully qualified domain names (FQDNs). For other options, [troubleshoot broken links](application-proxy-page-links-broken-problem.md).
 
 ### Connectivity issues for an app
 
-For causes and suggested resolutions, see [Ports to open for an application proxy application](application-proxy-add-on-premises-application).
+For causes and suggested resolutions, see [Ports to open for an application proxy application](application-proxy-add-on-premises-application.md).
 
 ### Configuration issues in the admin portal
 
-For causes and suggested resolutions, see [Single sign-on in an application proxy application](how-to-configure-sso).
+For causes and suggested resolutions, see [Single sign-on in an application proxy application](how-to-configure-sso.md).
 
 ### Back-end authentication issues
 
 For causes and suggested resolutions, see these articles:
 
-- [Troubleshoot Kerberos constrained delegation](application-proxy-back-end-kerberos-constrained-delegation-how-to)
-- [Single sign-on by using application proxy and PingAccess](application-proxy-ping-access-publishing-guide)
+- [Troubleshoot Kerberos constrained delegation](application-proxy-back-end-kerberos-constrained-delegation-how-to.md)
+- [Single sign-on by using application proxy and PingAccess](application-proxy-ping-access-publishing-guide.md)
 
 ### Can't sign in to the application
 
-If you see the error `This corporate app can’t be accessed` and you can't sign in to your application, a configuration error might have occurred. For suggested resolutions, see [Troubleshoot bad gateway time-out errors](application-proxy-sign-in-bad-gateway-timeout-error).
+If you see the error `This corporate app can’t be accessed` and you can't sign in to your application, a configuration error might have occurred. For suggested resolutions, see [Troubleshoot bad gateway time-out errors](application-proxy-sign-in-bad-gateway-timeout-error.md).
 
 ### Private network connector errors
 
-For causes and suggested resolutions, see [Install the private network connector](../../global-secure-access/troubleshoot-connectors).
+For causes and suggested resolutions, see [Install the private network connector](../../global-secure-access/troubleshoot-connectors.md).
 
 ## Kerberos errors
 
@@ -117,7 +117,7 @@ The following table describes common errors and their resolution in Kerberos set
 | `13016 - Microsoft Entra ID cannot retrieve a Kerberos ticket on behalf of the user because there's no UPN in the edge token or in the access cookie.` | There's a problem with the security token service (STS) configuration. Fix the User Principal Name (UPN) claim configuration in the STS. |
 | `13019 - Microsoft Entra ID cannot retrieve a Kerberos ticket on behalf of the user because of the following general API error.` | This event indicates incorrect configuration between Microsoft Entra ID and the domain controller server, or a problem with the time and date configuration on both computers. The domain controller declined the Kerberos ticket created by Microsoft Entra ID.  Verify that Microsoft Entra ID and the back-end application server are configured correctly, especially the service principal name (SPN) configuration. Make sure the domain controller establishes trust with Microsoft Entra ID. Both should use the same domain. Make sure the time and date configuration on Microsoft Entra ID and the domain controller are synchronized. |
 | `13020 - Microsoft Entra ID cannot retrieve a Kerberos ticket on behalf of the user because the back-end server SPN is not defined.` | This event indicates incorrect configuration between Microsoft Entra ID and the domain controller server, or a problem with the time and date configuration on both computers. The domain controller declined the Kerberos ticket created by Microsoft Entra ID.  Verify that Microsoft Entra ID and the back-end application server are configured correctly, especially the SPN configuration. Make sure the domain controller establishes trust with Microsoft Entra ID. Both should use the same domain. Make sure that the time and date configuration on Microsoft Entra ID and the domain controller are synchronized. |
-| `13022 - Microsoft Entra ID cannot authenticate the user because the back-end server responds to Kerberos authentication attempts with an HTTP 401 error.` | This event indicates incorrect configuration between Microsoft Entra ID and the back-end application server, or a problem with the time and date configuration on both computers. The back-end server declined the Kerberos ticket created by Microsoft Entra ID.  Verify that Microsoft Entra ID and the back-end application server are configured correctly. Make sure that the time and date configuration on Microsoft Entra ID and the back-end application server are synchronized.  For more information, see [Troubleshoot Kerberos constrained delegation configurations for application proxy](application-proxy-back-end-kerberos-constrained-delegation-how-to). |
+| `13022 - Microsoft Entra ID cannot authenticate the user because the back-end server responds to Kerberos authentication attempts with an HTTP 401 error.` | This event indicates incorrect configuration between Microsoft Entra ID and the back-end application server, or a problem with the time and date configuration on both computers. The back-end server declined the Kerberos ticket created by Microsoft Entra ID.  Verify that Microsoft Entra ID and the back-end application server are configured correctly. Make sure that the time and date configuration on Microsoft Entra ID and the back-end application server are synchronized.  For more information, see [Troubleshoot Kerberos constrained delegation configurations for application proxy](application-proxy-back-end-kerberos-constrained-delegation-how-to.md). |
 
 ## App user errors
 
@@ -130,6 +130,6 @@ The following table describes errors an app user might encounter when they try t
 | `This corporate app can’t be accessed. You are not authorized to access the application. Authorization failed. Make sure to assign the user with access to the application.` | This error occurs when a user tries to access an app using a Microsoft account or as a guest user. Microsoft Account users and guests can't access IWA applications. Ensure the user signs in with a corporate account matching the app's domain.To fix the issue, go to the **Application** tab, under **Users and Groups**, and assign the user or group to the app. |
 | `This corporate app can’t be accessed right now. Please try again later… The connector timed out.` | The user who tried to access the application isn't properly defined for the application in the on-premises configuration. Make sure that the user has the required on-premises permissions to access the back-end application. |
 | `This corporate app can’t be accessed. You are not authorized to access the application. Authorization failed. Make sure that the user has a license for Microsoft Entra ID P1 or P2.` | A user sees the error when they try to access the app you published if they weren't explicitly assigned with a Premium license by the subscriber’s administrator. On the subscriber’s Microsoft Entra ID **Licenses** tab, make sure that the user or user group is assigned a Premium license. |
-| `A server with the specified host name could not be found.` | A user sees the error when they try to access the app you published and the application's custom domain isn't configured correctly.  Check the certificate for the domain and configure the Domain Name System (DNS) record correctly.  For more information, see [Work with custom domains in Microsoft Entra application proxy](how-to-configure-custom-domain). |
+| `A server with the specified host name could not be found.` | A user sees the error when they try to access the app you published and the application's custom domain isn't configured correctly.  Check the certificate for the domain and configure the Domain Name System (DNS) record correctly.  For more information, see [Work with custom domains in Microsoft Entra application proxy](how-to-configure-custom-domain.md). |
 | `Forbidden: This corporate app can't be accessed OR The user could not be authorized. Make sure the user is defined in your on-premises AD and that the user has access to the app in your on-premises AD.` | The issue might be a problem with access to authorization information. To learn more, see https://support.microsoft.com/help/331951/some-applications-and-apis-require-access-to-authorization-information.  To resolve the error, add the private network connector machine account to the Windows Authorization Access Group built-in domain group. |
 | `InternalServerError: This corporate app can’t be accessed right now. Please try again later… ConnectorError:Unauthorized.` | The connector uses a client certificate to secure outbound connections to Microsoft Entra application proxy cloud service endpoints. The error occurs when the client certificate fails to reach the endpoint. For example, it might occur when a network device performs Transport Layer Security (TLS) inspection or breaks the TLS connection.  To resolve the error, avoid inline inspection and termination of outbound TLS communications. Inspection and termination must not happen between Microsoft Entra private network connectors and Microsoft Entra application proxy cloud services. |

@@ -43,9 +43,9 @@ The following table provides guidance on using the new PowerShell cmdlets in the
 
 | Old AzureADPreview cmd | New Az cmd equivalent | Description |
 | --- | --- | --- |
-| Get-AzureADMSPrivilegedResource | [Get-AzResource](/en-us/powershell/module/az.resources/get-azresource) | Get resources |
-| Get-AzureADMSPrivilegedRoleDefinition | [Get-AzRoleDefinition](/en-us/powershell/module/az.resources/get-azroledefinition) | Get role definitions |
-| Get-AzureADMSPrivilegedRoleSetting | [Get-AzRoleManagementPolicy](/en-us/powershell/module/az.resources/get-azrolemanagementpolicy) | Get the specified role management policy for a resource scope |
-| Set-AzureADMSPrivilegedRoleSetting | [Update-AzRoleManagementPolicy](/en-us/powershell/module/az.resources/update-azrolemanagementpolicy) | Update a rule defined for a role management policy |
-| Open-AzureADMSPrivilegedRoleAssignmentRequest | [New-AzRoleAssignmentScheduleRequest](/en-us/powershell/module/az.resources/new-azroleassignmentschedulerequest) | Used for Assignment RequestsCreate role assignment schedule request |
-| Open-AzureADMSPrivilegedRoleAssignmentRequest | [New-AzRoleEligibilityScheduleRequest](/en-us/powershell/module/az.resources/new-azroleeligibilityschedulerequest) | Used for Eligibility RequestsCreate role eligibility schedule request |
+| Get-AzureADMSPrivilegedResource | [Get-AzResource](https://learn.microsoft.com/en-us/powershell/module/az.resources/get-azresource) | Get resources |
+| Get-AzureADMSPrivilegedRoleDefinition | [Get-AzRoleDefinition](https://learn.microsoft.com/en-us/powershell/module/az.resources/get-azroledefinition) | Get role definitions |
+| Get-AzureADMSPrivilegedRoleSetting | [Get-AzRoleManagementPolicy](https://learn.microsoft.com/en-us/powershell/module/az.resources/get-azrolemanagementpolicy) | Get the specified role management policy for a resource scope |
+| Set-AzureADMSPrivilegedRoleSetting | [Update-AzRoleManagementPolicy](https://learn.microsoft.com/en-us/powershell/module/az.resources/update-azrolemanagementpolicy) | Update a rule defined for a role management policy |
+| Open-AzureADMSPrivilegedRoleAssignmentRequest | [New-AzRoleAssignmentScheduleRequest](https://learn.microsoft.com/en-us/powershell/module/az.resources/new-azroleassignmentschedulerequest) | Used for Assignment RequestsCreate role assignment schedule request |
+| Open-AzureADMSPrivilegedRoleAssignmentRequest | [New-AzRoleEligibilityScheduleRequest](https://learn.microsoft.com/en-us/powershell/module/az.resources/new-azroleeligibilityschedulerequest) | Used for Eligibility RequestsCreate role eligibility schedule request |

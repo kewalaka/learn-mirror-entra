@@ -36,13 +36,13 @@ A *claims challenge* is a response sent from an API indicating that an access to
 
 A *claims request* is made by the client application to redirect the user back to the identity provider to retrieve a new token with claims that satisfy the other requirements that weren't met.
 
-Applications that use enhanced security features like [Continuous Access Evaluation (CAE)](../identity/conditional-access/concept-continuous-access-evaluation) and [Conditional Access authentication context](https://techcommunity.microsoft.com/blog/identity/granular-conditional-access-for-sensitive-data-and-actions/1751775) must be prepared to handle claims challenges.
+Applications that use enhanced security features like [Continuous Access Evaluation (CAE)](../identity/conditional-access/concept-continuous-access-evaluation.md) and [Conditional Access authentication context](https://techcommunity.microsoft.com/blog/identity/granular-conditional-access-for-sensitive-data-and-actions/1751775) must be prepared to handle claims challenges.
 
-Your application receives claims challenges from popular services like [Microsoft Graph](/en-us/graph/overview) only if it declares its client capabilities in its calls to the service.
+Your application receives claims challenges from popular services like [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview) only if it declares its client capabilities in its calls to the service.
 
 ## Claims challenge header format
 
-The claims challenge is a directive as a `www-authenticate` header returned by an API when an [access token](access-tokens) presented to it isn't authorized, and a new access token with the right capabilities is required instead. The claims challenge comprises multiple parts: the HTTP status code of the response and the `www-authenticate` header, which itself has multiple parts and must contain a claims directive.
+The claims challenge is a directive as a `www-authenticate` header returned by an API when an [access token](access-tokens.md) presented to it isn't authorized, and a new access token with the right capabilities is required instead. The claims challenge comprises multiple parts: the HTTP status code of the response and the `www-authenticate` header, which itself has multiple parts and must contain a claims directive.
 
 Here's an example:
 
@@ -59,8 +59,8 @@ www-authenticate =Bearer realm="", authorization_uri="https://login.microsoftonl
 | Parameter | Required/optional | Description |
 | --- | --- | --- |
 | Authentication type | Required | Must be **Bearer.** |
-| Realm | Optional | The tenant ID or tenant domain name (for example, microsoft.com) being accessed. MUST be an empty string in the case where the authentication goes through the [common endpoint](howto-convert-app-to-be-multi-tenant#update-your-code-to-send-requests-to-common). |
-| `authorization_uri` | Required | The URI of the `authorize` endpoint where an interactive authentication can be performed if necessary. If specified in realm, the tenant information MUST be included in the authorization\_uri. If realm is an empty string, the authorization\_uri MUST be against the [common endpoint](howto-convert-app-to-be-multi-tenant#update-your-code-to-send-requests-to-common). |
+| Realm | Optional | The tenant ID or tenant domain name (for example, microsoft.com) being accessed. MUST be an empty string in the case where the authentication goes through the [common endpoint](howto-convert-app-to-be-multi-tenant.md#update-your-code-to-send-requests-to-common). |
+| `authorization_uri` | Required | The URI of the `authorize` endpoint where an interactive authentication can be performed if necessary. If specified in realm, the tenant information MUST be included in the authorization\_uri. If realm is an empty string, the authorization\_uri MUST be against the [common endpoint](howto-convert-app-to-be-multi-tenant.md#update-your-code-to-send-requests-to-common). |
 | `error` | Required | Must be "insufficient\_claims" when a claims challenge should be generated. |
 | `claims` | Required when error is "insufficient\_claims". | A quoted string containing a base 64 encoded [claims request](https://openid.net/specs/openid-connect-core-1_0.html#ClaimsParameter). The claims request should request claims for the "access\_token" at the top level of the JSON object. The value (claims requested) will be context-dependent and specified later in this document. For size reasons, relying party applications SHOULD minify the JSON before base 64 encoding. The raw JSON of the example above is `{"access_token":{"acrs":{"essential":true,"value":"cp1"}}}`. |
 
@@ -68,7 +68,7 @@ The **401** response may contain more than one `www-authenticate` header. All fi
 
 ## Claims request
 
-When an application receives a claims challenge, it indicates that the prior access token is no longer considered valid. In this scenario, the application should clear the token from any local cache or user session. Then, it should redirect the signed-in user back to Microsoft Entra ID to retrieve a new token by using the [OAuth 2.0 authorization code flow](v2-oauth2-auth-code-flow) with a *claims* parameter that will satisfy the other requirements that weren't met.
+When an application receives a claims challenge, it indicates that the prior access token is no longer considered valid. In this scenario, the application should clear the token from any local cache or user session. Then, it should redirect the signed-in user back to Microsoft Entra ID to retrieve a new token by using the [OAuth 2.0 authorization code flow](v2-oauth2-auth-code-flow.md) with a *claims* parameter that will satisfy the other requirements that weren't met.
 
 Here's an example:
 
@@ -84,7 +84,7 @@ GET https://login.microsoftonline.com/aaaabbbb-0000-cccc-1111-dddd2222eeee/oauth
 &claims=%7B%22access_token%22%3A%7B%22acrs%22%3A%7B%22essential%22%3Atrue%2C%22value%22%3A%22c1%22%7D%7D%7D
 ```
 
-The claims challenge should be passed as a part of all calls to a Microsoft Entra [/authorize](v2-oauth2-auth-code-flow#request-an-authorization-code) endpoint until a token is successfully retrieved. After the token is retrieved, it's no longer needed.
+The claims challenge should be passed as a part of all calls to a Microsoft Entra [/authorize](v2-oauth2-auth-code-flow.md#request-an-authorization-code) endpoint until a token is successfully retrieved. After the token is retrieved, it's no longer needed.
 
 To populate the claims parameter, the developer has to:
 
@@ -97,13 +97,13 @@ Upon completion of this flow, the application receives an access token that has 
 
 Client capabilities help a resources provider like a Web API detect whether the calling client application understands the claims challenge and can then customize its response accordingly. This capability might be useful when not all API clients are capable of handling claim challenges, and some earlier versions still expect a different response.
 
-Some popular applications like [Microsoft Graph](/en-us/graph/overview) send claims challenges only if the calling client app declares that it's capable of handling them by using *client capabilities*.
+Some popular applications like [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview) send claims challenges only if the calling client app declares that it's capable of handling them by using *client capabilities*.
 
 To avoid extra traffic or impacts to user experience, Microsoft Entra ID doesn't assume that your app can handle claims challenged unless you explicitly opt in. An application won't receive claims challenges (and won't be able to use the related features such as CAE tokens) unless it declares it's ready to handle them with the "cp1" capability.
 
 ### How to communicate client capabilities to Microsoft Entra ID
 
-The following example claims parameter shows how a client application communicates its capability to Microsoft Entra ID in an [OAuth 2.0 authorization code flow](v2-oauth2-auth-code-flow).
+The following example claims parameter shows how a client application communicates its capability to Microsoft Entra ID in an [OAuth 2.0 authorization code flow](v2-oauth2-auth-code-flow.md).
 
 ```json
 Claims: {"access_token":{"xms_cc":{"values":["cp1"]}}}
@@ -181,7 +181,7 @@ You would prepend the client capability in the existing **claims** payload.
 
 To receive information about whether client applications can handle claims challenges, an API implementer must request **xms\_cc** as an optional claim in its application manifest.
 
-The **xms\_cc** claim with a value of "cp1" in the access token is the authoritative way to identify a client application is capable of handling a claims challenge. **xms\_cc** is an optional claim that won't always be issued in the access token, even if the client sends a claims request with "xms\_cc". In order for an access token to contain the **xms\_cc** claim, the resource application (that is, the API implementer) must request xms\_cc as an [optional claim](optional-claims) in its application manifest. When requested as an optional claim, **xms\_cc** is added to the access token only if the client application sends **xms\_cc** in the claims request. The value of the **xms\_cc** claim request is included as the value of the **xms\_cc** claim in the access token, if it's a known value. The only currently known value is **cp1**.
+The **xms\_cc** claim with a value of "cp1" in the access token is the authoritative way to identify a client application is capable of handling a claims challenge. **xms\_cc** is an optional claim that won't always be issued in the access token, even if the client sends a claims request with "xms\_cc". In order for an access token to contain the **xms\_cc** claim, the resource application (that is, the API implementer) must request xms\_cc as an [optional claim](optional-claims.md) in its application manifest. When requested as an optional claim, **xms\_cc** is added to the access token only if the client application sends **xms\_cc** in the claims request. The value of the **xms\_cc** claim request is included as the value of the **xms\_cc** claim in the access token, if it's a known value. The only currently known value is **cp1**.
 
 The values aren't case-sensitive and unordered. If more than one value is specified in the **xms\_cc** claim request, those values will be a multi-valued collection as the value of the **xms\_cc** claim.
 
@@ -197,7 +197,7 @@ This results in a claim of the following snippet in the access token, if **cp1**
 "xms_cc": ["cp1", "foo", "bar"]
 ```
 
-After the **xms\_cc**[optional claim](optional-claims) has been requested, the app's manifest changes to look like the following:
+After the **xms\_cc**[optional claim](optional-claims.md) has been requested, the app's manifest changes to look like the following:
 
 ```c
 "optionalClaims":

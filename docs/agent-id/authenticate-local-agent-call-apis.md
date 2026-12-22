@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Call APIs as a user from a local agent (preview) - Microsoft Entra Agent ID
 
-After the local agent [signs in a user](authenticate-local-agent), request the delegated scopes required by the protected API. MSAL acquires an access token for the signed-in user and caches it for later calls. The API authorizes the request based on the user, the client Agent ID, and the scopes in the token.
+After the local agent [signs in a user](authenticate-local-agent.md), request the delegated scopes required by the protected API. MSAL acquires an access token for the signed-in user and caches it for later calls. The API authorizes the request based on the user, the client Agent ID, and the scopes in the token.
 
 ## Prerequisites
 
@@ -43,7 +43,7 @@ Important
 
 Local agent authentication is in preview. This preview is provided without a service-level agreement and isn't recommended for production workloads. Some features might be unsupported or have constrained capabilities. For more information, see [Universal License Terms for Online Services](https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all).
 
-- Complete [Sign in users from a local agent](authenticate-local-agent). The MSAL.NET snippets here continue in the same application and reuse its public-client application variable, `app`.
+- Complete [Sign in users from a local agent](authenticate-local-agent.md). The MSAL.NET snippets here continue in the same application and reuse its public-client application variable, `app`.
 - Obtain the target API's delegated scope and endpoint from its owner. Replace `<resource-client-id>`, `<delegated-scope>`, and `<resource-url>` with values for that API.
 - Arrange consent with a tenant administrator if the requested permission or tenant policy requires it.
 

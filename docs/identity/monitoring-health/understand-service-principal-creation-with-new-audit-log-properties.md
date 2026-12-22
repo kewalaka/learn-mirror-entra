@@ -49,8 +49,8 @@ Microsoft Entra audit logs capture changes to applications, groups, users, and o
 To view and use these properties in Microsoft Entra audit logs, you need:
 
 - Access to the [Microsoft Entra admin center](https://entra.microsoft.com).
-- One of the following roles (or a role with equivalent permissions): [Security administrator](../role-based-access-control/permissions-reference#security-administrator), [Security reader](../role-based-access-control/permissions-reference#security-reader), or [Reports reader](../role-based-access-control/permissions-reference#reports-reader).
-- Audit logging enabled for your tenant. For more information, see the [Microsoft Entra audit logs overview](concept-audit-logs).
+- One of the following roles (or a role with equivalent permissions): [Security administrator](../role-based-access-control/permissions-reference.md#security-administrator), [Security reader](../role-based-access-control/permissions-reference.md#security-reader), or [Reports reader](../role-based-access-control/permissions-reference.md#reports-reader).
+- Audit logging enabled for your tenant. For more information, see the [Microsoft Entra audit logs overview](concept-audit-logs.md).
 
 Note
 
@@ -66,9 +66,9 @@ The new properties are emitted for service principal creation events that appear
 
 In the [Microsoft Entra admin center](https://entra.microsoft.com), you can find these events under **Monitoring & health** &gt; **Audit logs**. When you select an **Add service principal** event, the new properties appear in the **Additional details** section and in the corresponding JSON if you export or query the logs.
 
-[![Screenshot of the Microsoft Entra admin center showing the category drop-down to Application Management.](media/understand-service-principal-creation-with-new-audit-log-properties/audit-logs-categories.png)](media/understand-service-principal-creation-with-new-audit-log-properties/audit-logs-categories.png#lightbox)
+[![Screenshot of the Microsoft Entra admin center showing the category drop-down to Application Management.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/understand-service-principal-creation-with-new-audit-log-properties/audit-logs-categories.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/understand-service-principal-creation-with-new-audit-log-properties/audit-logs-categories.png#lightbox)
 
-[![Screenshot of the Activity drop-down leading to add a service principal.](media/understand-service-principal-creation-with-new-audit-log-properties/audit-logs-activity-add-service-principal.png)](media/understand-service-principal-creation-with-new-audit-log-properties/audit-logs-activity-add-service-principal.png#lightbox)
+[![Screenshot of the Activity drop-down leading to add a service principal.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/understand-service-principal-creation-with-new-audit-log-properties/audit-logs-activity-add-service-principal.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/understand-service-principal-creation-with-new-audit-log-properties/audit-logs-activity-add-service-principal.png#lightbox)
 
 ## New audit log properties for service principal creation
 
@@ -95,7 +95,7 @@ Note
 
 You can use other audit log event properties to differentiate between these flows.
 
-You can use `ServicePrincipalProvisioningType` to separate Microsoft-driven provisioning (for example, `defaultMicrosoft`, `subscription`, `AzureResourceProvider`, `managerApplications`) from tenant-driven provisioning (for example, Other). Separating Microsoft-driven provisioning from tenant-driven provisioning helps you quickly decide whether a new service principal resulted from a Microsoft platform process or from admins, users, or custom apps in your tenant. See [View service principal details in audit log properties](howto-view-service-principal-creation-with-audit-log-properties) for more information on creating detections for new service principals in your tenant.
+You can use `ServicePrincipalProvisioningType` to separate Microsoft-driven provisioning (for example, `defaultMicrosoft`, `subscription`, `AzureResourceProvider`, `managerApplications`) from tenant-driven provisioning (for example, Other). Separating Microsoft-driven provisioning from tenant-driven provisioning helps you quickly decide whether a new service principal resulted from a Microsoft platform process or from admins, users, or custom apps in your tenant. See [View service principal details in audit log properties](howto-view-service-principal-creation-with-audit-log-properties.md) for more information on creating detections for new service principals in your tenant.
 
 ### SubscribedSkus
 
@@ -114,7 +114,7 @@ Because a single service principal can be associated with multiple service plans
 
 For example, if `SubscribedSkus` shows a service plan named `SHAREPOINTENTERPRISE` with an associated `SPE_E5` SKU, you can infer that a Microsoft 365 E5 subscription in your tenant made this Microsoft service principal eligible for provisioning. You can then use Microsoft Graph to query the `/subscribedSkus` resource and confirm which subscription and service plans are active.
 
-[![Screenshot of code showing the SubscribedSkus JSON array structure with SKU and service plan properties.](media/understand-service-principal-creation-with-new-audit-log-properties/service-principal-additional-details.png)](media/understand-service-principal-creation-with-new-audit-log-properties/service-principal-additional-details.png#lightbox)
+[![Screenshot of code showing the SubscribedSkus JSON array structure with SKU and service plan properties.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/understand-service-principal-creation-with-new-audit-log-properties/service-principal-additional-details.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/understand-service-principal-creation-with-new-audit-log-properties/service-principal-additional-details.png#lightbox)
 
 ### AppOwnerOrganizationId
 

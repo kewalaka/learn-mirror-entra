@@ -41,7 +41,7 @@ In this article, you learn how to integrate Coralogix with Microsoft Entra ID. W
 - Enable your users to be automatically signed-in to Coralogix with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-To learn more about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on).
+To learn more about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on.md).
 
 ## Prerequisites
 
@@ -49,9 +49,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Coralogix single sign-on (SSO) enabled subscription.
 
@@ -69,12 +69,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Coralogix into Microsoft Entra ID, you need to add Coralogix from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Coralogix** in the search box.
 4. Select **Coralogix** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra single sign-on for Coralogix
 
@@ -93,12 +93,12 @@ To configure and test Microsoft Entra SSO with Coralogix, complete the following
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Coralogix** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the edit/pen icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     a. In the **Sign on URL** box, enter a URL with the following pattern: `https://<SUBDOMAIN>.coralogix.com`
@@ -116,12 +116,12 @@ Follow these steps to enable Microsoft Entra SSO.
     The sign-on URL value isn't real. Update the value with the actual sign-on URL. Contact the [Coralogix Client support team](mailto:info@coralogix.com) to get the value. You can also refer to the patterns in the **Basic SAML Configuration** section.
 6. The Coralogix application expects the SAML assertions in a specific format. Configure the following claims for this application. You can manage the values of these attributes from the **User Attributes** section on the application integration page. On the **Set up Single Sign-On with SAML** page, select the **Edit** button to open the **User Attributes** dialog box.
 
-    ![Screenshot that shows the &quot;User Attributes&quot; dialog with the &quot;Edit&quot; button highlighted.](common/edit-attribute.png)
+    ![Screenshot that shows the &quot;User Attributes&quot; dialog with the &quot;Edit&quot; button highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 7. In the **User Claims** section in the **User Attributes** dialog box, edit the claims by using the **Edit** icon. You can also add the claims by using **Add new claim** to configure the SAML token attribute as shown in the previous image. Then take the following steps:
 
     a. Select the **Edit icon** to open the **Manage user claims** dialog box.
 
-    ![Screenshot that shows the &quot;User Attributes &amp; Claims&quot; dialog with the &quot;Edit&quot; button highlighted.](media/coralogix-tutorial/tutorial_usermail.png)![image](media/coralogix-tutorial/tutorial_usermailedit.png)
+    ![Screenshot that shows the &quot;User Attributes &amp; Claims&quot; dialog with the &quot;Edit&quot; button highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/coralogix-tutorial/tutorial_usermail.png)![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/coralogix-tutorial/tutorial_usermailedit.png)
 
     b. From the **Choose name identifier format** list, select **Email address**.
 
@@ -130,14 +130,14 @@ Follow these steps to enable Microsoft Entra SSO.
     d. Select **Save**.
 8. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 9. On the **Set up Coralogix** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Coralogix SSO
 

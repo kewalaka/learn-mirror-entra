@@ -40,7 +40,7 @@ This article demonstrates the steps for configuring provisioning from Microsoft 
 
 Note
 
-This article describes a connector built in the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning). SAP Cloud Identity Services also has its own separate connector to read users and groups from Microsoft Entra ID. For more information, see [SAP Cloud Identity Services - Identity Provisioning - Microsoft Entra ID as a source system](https://help.sap.com/docs/identity-provisioning/identity-provisioning/microsoft-azure-active-directory).
+This article describes a connector built in the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md). SAP Cloud Identity Services also has its own separate connector to read users and groups from Microsoft Entra ID. For more information, see [SAP Cloud Identity Services - Identity Provisioning - Microsoft Entra ID as a source system](https://help.sap.com/docs/identity-provisioning/identity-provisioning/microsoft-azure-active-directory).
 
 Note
 
@@ -49,11 +49,11 @@ A new version of the SAP Cloud Identity Services connector is Generally Availabl
 - Updated to the SCIM 2.0 standard
 - Support for group provisioning and deprovisioning to SAP Cloud Identity Services
 - Support for custom extension attributes
-- Support for the [OAuth 2.0 Client Credentials grant](../../identity-platform/v2-oauth2-client-creds-grant-flow)
+- Support for the [OAuth 2.0 Client Credentials grant](../../identity-platform/v2-oauth2-client-creds-grant-flow.md)
 
 Important
 
-If [integrating with SAP IAG](../../id-governance/entitlement-management-sap-integration), map Microsoft Entra ObjectId to username by selecting *EDIT* in the username line and set the Source and Target attribute as:
+If [integrating with SAP IAG](../../id-governance/entitlement-management-sap-integration.md), map Microsoft Entra ObjectId to username by selecting *EDIT* in the username line and set the Source and Target attribute as:
 
 - Source Attribute: objectId
 - Target Attribute: userName
@@ -64,9 +64,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - [An SAP Cloud Identity Services tenant](https://www.sap.com/products/cloud-platform.html)
 - A user account in SAP Cloud Identity Services with Admin permissions.
@@ -76,19 +76,19 @@ Note
 
 This integration is also available to use from the Microsoft Entra US Government Cloud environment. You can find this application in the Microsoft Entra US Government Cloud Application Gallery and configure it in the same way as you do from the public cloud environment.
 
-If you don't yet have users in Microsoft Entra ID, then start with the article [plan deploying Microsoft Entra for user provisioning with SAP source and target apps](../app-provisioning/plan-sap-user-source-and-target). That article illustrates how to connect Microsoft Entra with authoritative sources for the list of workers in an organization, such as SAP SuccessFactors. It also shows you how to use Microsoft Entra to set up identities for those workers, so they can sign in to one or more SAP applications, such as SAP ECC or SAP S/4HANA.
+If you don't yet have users in Microsoft Entra ID, then start with the article [plan deploying Microsoft Entra for user provisioning with SAP source and target apps](../app-provisioning/plan-sap-user-source-and-target.md). That article illustrates how to connect Microsoft Entra with authoritative sources for the list of workers in an organization, such as SAP SuccessFactors. It also shows you how to use Microsoft Entra to set up identities for those workers, so they can sign in to one or more SAP applications, such as SAP ECC or SAP S/4HANA.
 
-If you're configuring provisioning into SAP Cloud Identity Services in a production environment, where you are governing access to SAP workloads using Microsoft Entra ID Governance, then review the [prerequisites before configuring Microsoft Entra ID for identity governance](../../id-governance/identity-governance-applications-prepare#prerequisites-before-configuring-microsoft-entra-id-and-microsoft-entra-id-governance-for-identity-governance) before proceeding.
+If you're configuring provisioning into SAP Cloud Identity Services in a production environment, where you are governing access to SAP workloads using Microsoft Entra ID Governance, then review the [prerequisites before configuring Microsoft Entra ID for identity governance](../../id-governance/identity-governance-applications-prepare.md#prerequisites-before-configuring-microsoft-entra-id-and-microsoft-entra-id-governance-for-identity-governance) before proceeding.
 
 ## Set up SAP Cloud Identity Services for provisioning
 
 In this article, you add an admin system in SAP Cloud Identity Services and then configure Microsoft Entra.
 
-![Screenshot of the architecture of SSO and provisioning flow between SAP applications, SAP Cloud Identity Services and Microsoft Entra.](media/sap-cloud-platform-identity-authentication-provisioning-tutorial/architecture.png)
+![Screenshot of the architecture of SSO and provisioning flow between SAP applications, SAP Cloud Identity Services and Microsoft Entra.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-cloud-platform-identity-authentication-provisioning-tutorial/architecture.png)
 
 1. Sign in to your SAP Cloud Identity Services Admin Console, `https://<tenantID>.accounts.ondemand.com/admin` or `https://<tenantID>.trial-accounts.ondemand.com/admin` if a trial. Navigate to **Users & Authorizations &gt; Administrators**.
 
-    ![Screenshot of the SAP Cloud Identity Services Admin Console.](media/sap-cloud-platform-identity-authentication-provisioning-tutorial/admin-console.png)
+    ![Screenshot of the SAP Cloud Identity Services Admin Console.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-cloud-platform-identity-authentication-provisioning-tutorial/admin-console.png)
 2. Press the **+Add** button on the left hand panel in order to add a new administrator to the list. Choose **Add System** and enter the name of the system.
 
     Note
@@ -96,10 +96,10 @@ In this article, you add an admin system in SAP Cloud Identity Services and then
     The administrator identity in SAP Cloud Identity Services must be of type **System**. An administrator user isn't able to authenticate to the SAP SCIM API when provisioning. SAP Cloud Identity Services doesn't allow the name of a system to be changed after it's created.
 3. Under Configure Authorizations, switch on the toggle button against **Manage Users**. Then select **Save** to create the system.
 
-    ![Screenshot of the SAP Cloud Identity Services Add SCIM.](media/sap-cloud-platform-identity-authentication-provisioning-tutorial/configuration-auth.png)
+    ![Screenshot of the SAP Cloud Identity Services Add SCIM.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-cloud-platform-identity-authentication-provisioning-tutorial/configuration-auth.png)
 4. After the administrator system is created, add a new secret to that system.
 5. Copy the **Client ID** and **Client Secret** that's generated by SAP. These values are entered in the Admin Username and Admin Password fields respectively. Enter these values in the Provisioning tab of your SAP Cloud Identity Services application, which you set up in the next section.
-6. SAP Cloud Identity Services may have mappings to one or more SAP applications as target systems. Check if there are any attributes on the users that those SAP applications require to be provisioned through SAP Cloud Identity Services. This article assumes SAP Cloud Identity Services and downstream target systems require two attributes, `userName` and `emails[type eq "work"].value`. If your SAP target systems require other attributes, and those aren't part of your Microsoft Entra ID user schema, then you may need to configure [synching extension attributes](../app-provisioning/user-provisioning-sync-attributes-for-mapping).
+6. SAP Cloud Identity Services may have mappings to one or more SAP applications as target systems. Check if there are any attributes on the users that those SAP applications require to be provisioned through SAP Cloud Identity Services. This article assumes SAP Cloud Identity Services and downstream target systems require two attributes, `userName` and `emails[type eq "work"].value`. If your SAP target systems require other attributes, and those aren't part of your Microsoft Entra ID user schema, then you may need to configure [synching extension attributes](../app-provisioning/user-provisioning-sync-attributes-for-mapping.md).
 
 ## Add SAP Cloud Identity Services from the gallery
 
@@ -115,7 +115,7 @@ If you have previously configured an application registration for OpenID Connect
 
 **To add SAP Cloud Identity Services from the Microsoft Entra application gallery using the Microsoft Entra admin center, perform the following steps:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. To add the app from the gallery, type **SAP Cloud Identity Services** in the search box.
 4. Select **SAP Cloud Identity Services** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
@@ -123,7 +123,7 @@ If you have previously configured an application registration for OpenID Connect
 
 ### Adding SAP Cloud Identity Services using Microsoft Graph
 
-You can create an application and service principal by following the steps in [Configure provisioning with the Microsoft Graph API](../app-provisioning/application-provisioning-configuration-api).
+You can create an application and service principal by following the steps in [Configure provisioning with the Microsoft Graph API](../app-provisioning/application-provisioning-configuration-api.md).
 
 First, retrieve the gallery application template identifier for `SAP Cloud Identity Services`.
 
@@ -161,7 +161,7 @@ Content-type: application/json
 }
 ```
 
-As described in Configure automatic user provisioning to SAP Cloud Identity Services, you can then further configure the [provisioning job and template schema](/en-us/graph/api/synchronization-synchronizationschema-update?view=graph-rest-1.0&amp;preserve-view=true) associated with the service principal. Then, [authorize access](../app-provisioning/application-provisioning-configuration-api#step-3-authorize-access) for Microsoft Entra to authenticate to SAP Cloud Identity Services, and then [start the provisioning job](../app-provisioning/application-provisioning-configuration-api#step-4-start-the-provisioning-job).
+As described in Configure automatic user provisioning to SAP Cloud Identity Services, you can then further configure the [provisioning job and template schema](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationschema-update?view=graph-rest-1.0&preserve-view=true) associated with the service principal. Then, [authorize access](../app-provisioning/application-provisioning-configuration-api.md#step-3-authorize-access) for Microsoft Entra to authenticate to SAP Cloud Identity Services, and then [start the provisioning job](../app-provisioning/application-provisioning-configuration-api.md#step-4-start-the-provisioning-job).
 
 ## Configure automatic user provisioning to SAP Cloud Identity Services
 
@@ -171,32 +171,32 @@ This section guides you through the steps to configure the Microsoft Entra provi
 
 To configure automatic user provisioning for SAP Cloud Identity Services in Microsoft Entra ID, perform the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**
 
-    ![Screenshot of Enterprise applications blade.](common/enterprise-applications.png)
+    ![Screenshot of Enterprise applications blade.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select the application, **SAP Cloud Identity Services**.
 
-    ![Screenshot of the SAP Cloud Identity Services link in the Applications list.](common/all-applications.png)
+    ![Screenshot of the SAP Cloud Identity Services link in the Applications list.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Properties** tab.
 5. Verify that the **Assignment required?** option is set to **Yes**. If it's set to **No**, all users in your directory, including external identities, can access the application, and you can't review access to the application.
 6. Select the **Provisioning** tab.
 
-    ![Screenshot of the Manage options with the Provisioning option called out.](common/provisioning.png)
+    ![Screenshot of the Manage options with the Provisioning option called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 7. Set **+ New configuration**.
 
-    ![Screenshot of Provisioning tab automatic.](common/application-provisioning.png)
+    ![Screenshot of Provisioning tab automatic.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 8. In the **Tenant URL** field, input your SAP Cloud Identity Services Tenant URL and Secret Token. Select **Test Connection** to ensure Microsoft Entra ID can connect to SAP Cloud Identity Services. If the connection fails, ensure your SAP Cloud Identity Services account has the required admin permissions and try again.
 
-    ![Screenshot of Provisioning test connection.](common/provisioning-test-connection.png)
+    ![Screenshot of Provisioning test connection.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-test-connection.png)
 9. Select **Create** to create your configuration.
 10. Select **Properties** in the **Overview** page.
 11. Select the pencil to edit the properties. Enable notification emails and provide an email to receive quarantine emails. Enable accidental deletions prevention. Select **Apply** to save the changes.
 
-    ![Screenshot of the Provisioning properties page showing notification and deletion settings.](common/provisioning-properties.png)
+    ![Screenshot of the Provisioning properties page showing notification and deletion settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 12. Select **Attribute Mapping** in the left panel and select users.
-13. Review the user and group attributes that are synchronized from Microsoft Entra ID to SAP Cloud Identity Services in the **Attribute Mapping** section. If you don't see the attributes in your SAP Cloud Identity Services available as a target for mapping, then select **Show advanced options** and select **Edit attribute list for SAP Cloud Platform Identity Authentication Service** to [edit the list of supported attributes](../app-provisioning/customize-application-attributes#editing-the-list-of-supported-attributes). Add the attributes of your SAP Cloud Identity Services tenant.
-14. Review and record the source and target attributes selected as **Matching** properties, mappings that have a **Matching precedence**, as these attributes are used to match the users and groups in SAP Cloud Identity Services for the Microsoft Entra provisioning service to determine whether to create a new user/group or update an existing user/group. For more information on matching, see [matching users in the source and target systems](../app-provisioning/customize-application-attributes#matching-users-in-the-source-and-target--systems). In a subsequent step, you ensure that any users already in SAP Cloud Identity Services have the attributes selected as **Matching** properties populated, to prevent duplicate users from being created.
+13. Review the user and group attributes that are synchronized from Microsoft Entra ID to SAP Cloud Identity Services in the **Attribute Mapping** section. If you don't see the attributes in your SAP Cloud Identity Services available as a target for mapping, then select **Show advanced options** and select **Edit attribute list for SAP Cloud Platform Identity Authentication Service** to [edit the list of supported attributes](../app-provisioning/customize-application-attributes.md#editing-the-list-of-supported-attributes). Add the attributes of your SAP Cloud Identity Services tenant.
+14. Review and record the source and target attributes selected as **Matching** properties, mappings that have a **Matching precedence**, as these attributes are used to match the users and groups in SAP Cloud Identity Services for the Microsoft Entra provisioning service to determine whether to create a new user/group or update an existing user/group. For more information on matching, see [matching users in the source and target systems](../app-provisioning/customize-application-attributes.md#matching-users-in-the-source-and-target--systems). In a subsequent step, you ensure that any users already in SAP Cloud Identity Services have the attributes selected as **Matching** properties populated, to prevent duplicate users from being created.
 15. Confirm that there's an attribute mapping for `IsSoftDeleted`, or a function containing `IsSoftDeleted`, mapped to an attribute of the application. When a user is unassigned from the application, soft-deleted in Microsoft Entra ID, or blocked from sign-in, the Microsoft Entra provisioning service will update the attribute mapped to `isSoftDeleted`. If no attribute is mapped, users who later are unassigned from the application role will continue to exist in the application's data store.
 16. Add any additional mappings that your SAP Cloud Identity Services, or downstream target SAP systems, require.
 17. Select the **Save** button to commit any changes.
@@ -249,17 +249,17 @@ To configure automatic user provisioning for SAP Cloud Identity Services in Micr
     | `urn:sap:cloud:scim:schemas:extension:custom:2.0:Group:name` | String |  |  |
     | `urn:sap:cloud:scim:schemas:extension:custom:2.0:Group:description` | String |  |  |
     | `members` | Reference |  | ✓ |
-18. To configure scoping filters, refer to the instructions in [Define conditional rules for provisioning user accounts](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
+18. To configure scoping filters, refer to the instructions in [Define conditional rules for provisioning user accounts](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
 
-    ![Screenshot of Saving Provisioning Configuration.](common/provisioning-configuration-save.png)
-19. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+    ![Screenshot of Saving Provisioning Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-configuration-save.png)
+19. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 20. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
 ## Provision a new test user from Microsoft Entra ID to SAP Cloud Identity Services
 
 It's recommended that a single new Microsoft Entra test user is assigned to SAP Cloud Identity Services to test the automatic user provisioning configuration.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator) and a User Administrator.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) and a User Administrator.
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**.
 4. Type in the **User principal name** and **Display Name** of the new test user. The user principal name must be unique and not the same of any current or previous Microsoft Entra user or SAP Cloud Identity Services user. Select **Review + create** and **Create**.
@@ -291,7 +291,7 @@ You can also then remove the test user from SAP Cloud Identity Services.
 
 ## Identify existing users in your application and assign them to the enterprise application
 
-Microsoft Entra can discover the existing users in your application and simplify getting them assigned to the enterprise application. Click on the [discover identities](../app-provisioning/how-to-account-discovery) button in the provisioning overview page. Once the report is generated, you will have a view of all the users in your application, which users in the application match with a Microsoft Entra ID user, which users are already assigned to the enterprise application in Microsoft Entra ID, and which users in the application are not matched with a Microsoft Entra ID user. You can then run a simple PowerShell script to assign the discovered users to the application:
+Microsoft Entra can discover the existing users in your application and simplify getting them assigned to the enterprise application. Click on the [discover identities](../app-provisioning/how-to-account-discovery.md) button in the provisioning overview page. Once the report is generated, you will have a view of all the users in your application, which users in the application match with a Microsoft Entra ID user, which users are already assigned to the enterprise application in Microsoft Entra ID, and which users in the application are not matched with a Microsoft Entra ID user. You can then run a simple PowerShell script to assign the discovered users to the application:
 
 1. [Download the Assign-CorrelatedUsers PowerShell script](https://aka.ms/AssignCorrelatedUsersPowerShell).
 2. Preview which users would receive application role assignments without making changes by running the script in dry-run mode:
@@ -306,13 +306,13 @@ Microsoft Entra can discover the existing users in your application and simplify
     ```
 4. Wait one minute for changes to propagate within Microsoft Entra ID.
 
-The discovery functionality requires [Entra ID Governance](../../id-governance/licensing-fundamentals) licenses. Organizations without the necessary licenses can still follow the steps below to identify existing users in SAP CLout Identity Services and assign them to the enterprise application in Microsoft Entra.
+The discovery functionality requires [Entra ID Governance](../../id-governance/licensing-fundamentals.md) licenses. Organizations without the necessary licenses can still follow the steps below to identify existing users in SAP CLout Identity Services and assign them to the enterprise application in Microsoft Entra.
 
 ## Ensure existing SAP Cloud Identity Services users have the necessary matching attributes
 
 Before assigning non-test users to the SAP Cloud Identity Services application in Microsoft Entra ID, you should ensure that any users already in SAP Cloud Identity Services that represent the same people as the users in Microsoft Entra ID, have the mapping attributes populated in SAP Cloud Identity services.
 
-In the provisioning mapping, the attributes selected as **Matching** properties are used to match the user accounts in Microsoft Entra ID with the user accounts in SAP Cloud Identity Services. If there is a user in Microsoft Entra ID with no match in SAP Cloud Identity Services, then the Microsoft Entra provisioning service will attempt to create a new user. If there is a user in Microsoft Entra ID and a match in SAP Cloud Identity Services, then the Microsoft Entra provisioning service will update that SAP Cloud Identity Services user. For this reason, you should ensure that any users already in SAP Cloud Identity Services have the attributes selected as **Matching** properties populated, otherwise duplicate users may be created. If you need to change the matching attribute in your Microsoft Entra application attribute mapping, see [matching users in the source and target systems](../app-provisioning/customize-application-attributes#matching-users-in-the-source-and-target--systems).
+In the provisioning mapping, the attributes selected as **Matching** properties are used to match the user accounts in Microsoft Entra ID with the user accounts in SAP Cloud Identity Services. If there is a user in Microsoft Entra ID with no match in SAP Cloud Identity Services, then the Microsoft Entra provisioning service will attempt to create a new user. If there is a user in Microsoft Entra ID and a match in SAP Cloud Identity Services, then the Microsoft Entra provisioning service will update that SAP Cloud Identity Services user. For this reason, you should ensure that any users already in SAP Cloud Identity Services have the attributes selected as **Matching** properties populated, otherwise duplicate users may be created. If you need to change the matching attribute in your Microsoft Entra application attribute mapping, see [matching users in the source and target systems](../app-provisioning/customize-application-attributes.md#matching-users-in-the-source-and-target--systems).
 
 1. Sign in to your SAP Cloud Identity Services Admin Console, `https://<tenantID>.accounts.ondemand.com/admin` or `https://<tenantID>.trial-accounts.ondemand.com/admin` if a trial.
 2. Navigate to **Users & Authorizations &gt; Export Users**.
@@ -354,7 +354,7 @@ This section shows how to interact with Microsoft Entra ID by using [Microsoft G
 The first time your organization uses these cmdlets for this scenario, you need to be in a Global Administrator role to allow Microsoft Graph PowerShell to be used in your tenant. Subsequent interactions can use a lower-privileged role, such as:
 
 - User Administrator, if you anticipate creating new users.
-- Application Administrator or [Identity Governance Administrator](../role-based-access-control/permissions-reference#identity-governance-administrator), if you're just managing application role assignments.
+- Application Administrator or [Identity Governance Administrator](../role-based-access-control/permissions-reference.md#identity-governance-administrator), if you're just managing application role assignments.
 
 1. Open PowerShell.
 2. If you don't have the [Microsoft Graph PowerShell modules](https://www.powershellgallery.com/packages/Microsoft.Graph) already installed, install the `Microsoft.Graph.Users` module and others by using this command:
@@ -474,12 +474,12 @@ The first time your organization uses these cmdlets for this scenario, you need 
 9. When the script finishes, it will indicate an error if any records from the data source weren't located in Microsoft Entra ID. If not all the records for users from the application's data store could be located as users in Microsoft Entra ID, you'll need to investigate which records didn't match and why.
 
     For example, someone's email address and userPrincipalName might have been changed in Microsoft Entra ID without their corresponding `mail` property being updated in the application's data source. Or, the user might have already left the organization but is still in the application's data source. Or there might be a vendor or super-admin account in the application's data source that does not correspond to any specific person in Microsoft Entra ID.
-10. If there were users who couldn't be located in Microsoft Entra ID, or weren't active and able to sign in, but you want to have their access reviewed or their attributes updated in SAP Cloud Identity Services, the database, or directory, you'll need to update the application, the matching rule, or update or create Microsoft Entra users for them. For more information on which change to make, see [manage mappings and user accounts in applications that did not match to users in Microsoft Entra ID](../app-provisioning/application-provisioning-application-unmatched-users).
+10. If there were users who couldn't be located in Microsoft Entra ID, or weren't active and able to sign in, but you want to have their access reviewed or their attributes updated in SAP Cloud Identity Services, the database, or directory, you'll need to update the application, the matching rule, or update or create Microsoft Entra users for them. For more information on which change to make, see [manage mappings and user accounts in applications that did not match to users in Microsoft Entra ID](../app-provisioning/application-provisioning-application-unmatched-users.md).
 
     If you choose the option of creating users in Microsoft Entra ID, you can create users in bulk by using either:
 
-    - A CSV file, as described in [Bulk create users in the Microsoft Entra admin center](../users/users-bulk-add)
-    - The [New-MgUser](/en-us/powershell/module/microsoft.graph.users/new-mguser?view=graph-powershell-1.0#examples&amp;preserve-view=true) cmdlet
+    - A CSV file, as described in [Bulk create users in the Microsoft Entra admin center](../users/users-bulk-add.md)
+    - The [New-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/new-mguser?view=graph-powershell-1.0#examples&preserve-view=true) cmdlet
 
     Ensure that these new users are populated with the attributes required for Microsoft Entra ID to later match them to the existing users in the application, and the attributes required by Microsoft Entra ID, including `userPrincipalName`, `mailNickname` and `displayName`. The `userPrincipalName` must be unique among all the users in the directory.
 
@@ -591,7 +591,7 @@ Before enabling automatic user provisioning, you must decide which users in Micr
 
 Microsoft Entra ID uses a concept called *assignments* to determine which users should receive access to selected apps. In the context of automatic user provisioning, if the Settings value of **Scope** is **Sync only assigned users and groups**, then only the users and groups that have been assigned to an application role of that application in Microsoft Entra ID are synchronized with SAP Cloud Identity Services. When assigning a user to SAP Cloud Identity Services, you must select any valid application-specific role (if available) in the assignment dialog. Users with the **Default Access** role are excluded from provisioning. Currently the only available role for SAP Cloud Identity Services is **User**.
 
-If provisioning has already been enabled for the application, check that the application provisioning isn't in [quarantine](../app-provisioning/application-provisioning-quarantine-status) before assigning more users to the application. Resolve any issues that are causing the quarantine, before you proceed.
+If provisioning has already been enabled for the application, check that the application provisioning isn't in [quarantine](../app-provisioning/application-provisioning-quarantine-status.md) before assigning more users to the application. Resolve any issues that are causing the quarantine, before you proceed.
 
 ### Check for users who are present in SAP Cloud Identity Services and aren't already assigned to the application in Microsoft Entra ID
 
@@ -652,23 +652,23 @@ The previous steps have evaluated whether the users in SAP Cloud Identity Servic
 
 Once the testing is complete, a user is successfully provisioned to SAP Cloud Identity Services, and any existing SAP Cloud Identity Services users are assigned to the application role, you can assign any additional authorized users to the SAP Cloud Identity Services application by following one of the instructions here:
 
-- You can [assign each individual user to the application](../enterprise-apps/assign-user-or-group-access-portal) in the Microsoft Entra admin center,
+- You can [assign each individual user to the application](../enterprise-apps/assign-user-or-group-access-portal.md) in the Microsoft Entra admin center,
 - You can assign individual users to the application via PowerShell cmdlet `New-MgServicePrincipalAppRoleAssignedTo` as shown in the previous section, or
-- if your organization has a license for Microsoft Entra ID Governance, you can also [deploy entitlement management policies for automating access assignment](../../id-governance/identity-governance-applications-deploy#deploy-entitlement-management-policies-for-automating-access-assignment).
+- if your organization has a license for Microsoft Entra ID Governance, you can also [deploy entitlement management policies for automating access assignment](../../id-governance/identity-governance-applications-deploy.md#deploy-entitlement-management-policies-for-automating-access-assignment).
 
 Once users are assigned to the application role and are in scope for provisioning, then the Microsoft Entra provisioning service will provision them to SAP Cloud Identity Services. Note that the initial sync takes longer to perform than subsequent syncs, which occur approximately every 40 minutes as long as the Microsoft Entra provisioning service is running.
 
-If you don't see users being provisioned, review the steps in the [troubleshooting guide for no users being provisioned](../app-provisioning/application-provisioning-config-problem-no-users-provisioned). Then, check the provisioning log through the [provisioning logs in Microsoft Entra](../monitoring-health/concept-provisioning-logs) or [Graph APIs](../app-provisioning/application-provisioning-configuration-api#monitor-provisioning-events-using-the-provisioning-logs). Filter the log to the status **Failure**. If there are failures with an ErrorCode of **DuplicateTargetEntries**, this indicates an ambiguity in your provisioning matching rules, and you need to update the Microsoft Entra users or the mappings that are used for matching to ensure each Microsoft Entra user matches one application user. Then filter the log to the action **Create** and status **Skipped**. If users were skipped with the SkipReason code of **NotEffectivelyEntitled**, this may indicate that the user accounts in Microsoft Entra ID weren't matched because the user account status was **Disabled**.
+If you don't see users being provisioned, review the steps in the [troubleshooting guide for no users being provisioned](../app-provisioning/application-provisioning-config-problem-no-users-provisioned.md). Then, check the provisioning log through the [provisioning logs in Microsoft Entra](../monitoring-health/concept-provisioning-logs.md) or [Graph APIs](../app-provisioning/application-provisioning-configuration-api.md#monitor-provisioning-events-using-the-provisioning-logs). Filter the log to the status **Failure**. If there are failures with an ErrorCode of **DuplicateTargetEntries**, this indicates an ambiguity in your provisioning matching rules, and you need to update the Microsoft Entra users or the mappings that are used for matching to ensure each Microsoft Entra user matches one application user. Then filter the log to the action **Create** and status **Skipped**. If users were skipped with the SkipReason code of **NotEffectivelyEntitled**, this may indicate that the user accounts in Microsoft Entra ID weren't matched because the user account status was **Disabled**.
 
 ## Configure single-sign on
 
-You may also choose to enable SAML-based single sign-on for SAP Cloud Identity Services, following the instructions provided in [SAP Cloud Identity Services single sign-on tutorial](sap-hana-cloud-platform-identity-authentication-tutorial). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other.
+You may also choose to enable SAML-based single sign-on for SAP Cloud Identity Services, following the instructions provided in [SAP Cloud Identity Services single sign-on tutorial](sap-hana-cloud-platform-identity-authentication-tutorial.md). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other.
 
 ## Monitor provisioning
 
-You can use the **Synchronization Details** section to monitor progress and follow links to provisioning activity report, which describes all actions performed by the Microsoft Entra provisioning service on SAP Cloud Identity Services. You can also monitor the provisioning project via the Microsoft [Graph APIs](../app-provisioning/application-provisioning-configuration-api#monitor-the-provisioning-job-status).
+You can use the **Synchronization Details** section to monitor progress and follow links to provisioning activity report, which describes all actions performed by the Microsoft Entra provisioning service on SAP Cloud Identity Services. You can also monitor the provisioning project via the Microsoft [Graph APIs](../app-provisioning/application-provisioning-configuration-api.md#monitor-the-provisioning-job-status).
 
-For more information on how to read the Microsoft Entra provisioning logs, see [Reporting on automatic user account provisioning](../app-provisioning/check-status-user-account-provisioning).
+For more information on how to read the Microsoft Entra provisioning logs, see [Reporting on automatic user account provisioning](../app-provisioning/check-status-user-account-provisioning.md).
 
 ## Maintain application role assignments
 
@@ -676,8 +676,8 @@ As users that are in assigned to the application are updated in Microsoft Entra 
 
 If you have Microsoft Entra ID Governance, you can automate changes to the application role assignments for SAP Cloud Identity Services in Microsoft Entra ID, to add or remove assignments as people join the organization, or leave or change roles.
 
-- You can [perform a one-time or recurring access review of the application role assignments](../../id-governance/access-reviews-application-preparation).
-- You can [create an entitlement management access package for this application](../../id-governance/entitlement-management-access-package-create-app). You can have policies for users to be assigned access, either when they request, [directly assigned by an administrator](../../id-governance/entitlement-management-access-package-assignments#directly-assign-an-identity), [using an automatic assignment policy](../../id-governance/entitlement-management-access-package-auto-assignment-policy), or through [lifecycle workflows](../../id-governance/entitlement-management-scenarios#administrator-assign-employees-access-from-lifecycle-workflows).
+- You can [perform a one-time or recurring access review of the application role assignments](../../id-governance/access-reviews-application-preparation.md).
+- You can [create an entitlement management access package for this application](../../id-governance/entitlement-management-access-package-create-app.md). You can have policies for users to be assigned access, either when they request, [directly assigned by an administrator](../../id-governance/entitlement-management-access-package-assignments.md#directly-assign-an-identity), [using an automatic assignment policy](../../id-governance/entitlement-management-access-package-auto-assignment-policy.md), or through [lifecycle workflows](../../id-governance/entitlement-management-scenarios.md#administrator-assign-employees-access-from-lifecycle-workflows).
 
 ## Update an SAP Cloud Identity Services application to use the SAP Cloud Identity Services SCIM 2.0 endpoint
 
@@ -685,15 +685,15 @@ In September 2025, Microsoft released a SCIM 2.0 connector for SAP Cloud Identit
 
 Completing the below steps will allow customers that were already previously using the SAP Cloud Identity Services connector to switch from the SCIM 1.0 endpoint to the SCIM 2.0 endpoint.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID &gt; Enterprise Apps &gt; SAP Cloud Identity Services**.
 3. In the **Properties** section, copy the Object ID.
 
-    ![Screenshot of where to copy Object ID in the Properties blade of the SAP Cloud Identity Services connector.](media/sap-cloud-platform-identity-authentication-provisioning-tutorial/object-id.png)
+    ![Screenshot of where to copy Object ID in the Properties blade of the SAP Cloud Identity Services connector.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-cloud-platform-identity-authentication-provisioning-tutorial/object-id.png)
 4. In a new web browser window, go to [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) and sign in as the administrator for the Microsoft Entra tenant where your app is added.
 5. Check to make sure the account being used has the correct permissions. The permission "Directory.ReadWrite.All" is required to make this change.
 
-    ![Screenshot of the Permissions screen in Graph Explorer, where the admin is selecting the option to provide consent for the Directory.ReadWrite.All permission.](media/sap-cloud-platform-identity-authentication-provisioning-tutorial/graph-permissions.png)
+    ![Screenshot of the Permissions screen in Graph Explorer, where the admin is selecting the option to provide consent for the Directory.ReadWrite.All permission.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-cloud-platform-identity-authentication-provisioning-tutorial/graph-permissions.png)
 6. Using the Object ID selected from the app previously, list the existing synchronization jobs for the service principal:
 
 ```http

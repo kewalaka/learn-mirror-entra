@@ -37,16 +37,16 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-App protection policies apply [mobile application management (MAM)](/en-us/mem/intune/apps/app-management#mobile-application-management-mam-basics) to specific applications on a device. These policies let you secure data within an application for scenarios like bring your own device (BYOD).
+App protection policies apply [mobile application management (MAM)](https://learn.microsoft.com/en-us/mem/intune/apps/app-management#mobile-application-management-mam-basics) to specific applications on a device. These policies let you secure data within an application for scenarios like bring your own device (BYOD).
 
-::![Screenshot of a browser requiring the user to sign in to their Microsoft Edge profile to access an application.](media/policy-all-users-windows-app-protection/browser-sign-in-with-edge-profile.png)
+::![Screenshot of a browser requiring the user to sign in to their Microsoft Edge profile to access an application.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/policy-all-users-windows-app-protection/browser-sign-in-with-edge-profile.png)
 
-[!IMPORTANT] Windows App support for Windows MAM and app protection policies is in preview. Availability and supported environments can differ from generally available scenarios. For more information about the Windows App on Windows public preview, including configuration requirements and supported scenarios, see [Require local client device security compliance](/en-us/windows-app/require-device-security-compliance-intune).
+[!IMPORTANT] Windows App support for Windows MAM and app protection policies is in preview. Availability and supported environments can differ from generally available scenarios. For more information about the Windows App on Windows public preview, including configuration requirements and supported scenarios, see [Require local client device security compliance](https://learn.microsoft.com/en-us/windows-app/require-device-security-compliance-intune).
 
 ## Prerequisites
 
 - Policy can be applied to the Microsoft Edge browser on devices running Windows 11 and Windows 10 version 20H2 and higher with KB5031445 and the Windows App desktop client in preview.
-- Set up an app protection policy targeting Windows devices. For details, see [Configured app protection policy targeting Windows devices](/en-us/mem/intune/apps/app-protection-policy-settings-windows).
+- Set up an app protection policy targeting Windows devices. For details, see [Configured app protection policy targeting Windows devices](https://learn.microsoft.com/en-us/mem/intune/apps/app-protection-policy-settings-windows).
 - Sovereign clouds aren't supported.
 
 ## User exclusions
@@ -54,17 +54,17 @@ App protection policies apply [mobile application management (MAM)](/en-us/mem/i
 Conditional Access policies are powerful tools. We recommend excluding the following accounts from your policies:
 
 - **Emergency access** or **break-glass**accounts to prevent lockout due to policy misconfiguration. In the unlikely scenario where all administrators are locked out, your emergency access administrative account can be used to sign in and recover access.
-    - More information can be found in the article, [Manage emergency access accounts in Microsoft Entra ID](../role-based-access-control/security-emergency-access).
+    - More information can be found in the article, [Manage emergency access accounts in Microsoft Entra ID](../role-based-access-control/security-emergency-access.md).
 - **Service accounts** and **Service principals**, such as the Microsoft Entra Connect Sync Account. Service accounts are noninteractive accounts that aren't tied to any specific user. They're typically used by backend services to allow programmatic access to applications, but they're also used to sign in to systems for administrative purposes. Calls made by service principals aren't blocked by Conditional Access policies scoped to users. Use Conditional Access for workload identities to define policies that target service principals.
-    - If your organization uses these accounts in scripts or code, replace them with [managed identities](../managed-identities-azure-resources/overview).
+    - If your organization uses these accounts in scripts or code, replace them with [managed identities](../managed-identities-azure-resources/overview.md).
 
 ## Create a Conditional Access policy
 
-Start with [Report-only mode](howto-conditional-access-insights-reporting) so admins can check how the policy affects existing users. When admins are sure the policy works as intended, they can switch to **On** or stage the deployment by adding specific groups and excluding others.
+Start with [Report-only mode](howto-conditional-access-insights-reporting.md) so admins can check how the policy affects existing users. When admins are sure the policy works as intended, they can switch to **On** or stage the deployment by adding specific groups and excluding others.
 
 ### Require app protection policy for Windows devices
 
-Follow these steps to create a Conditional Access policy that requires an app protection policy when using a Windows device to use the Office 365 apps group in Conditional Access. Also set up and assign the app protection policy to users in Microsoft Intune. For details about creating the app protection policy, see [App protection policy settings for Windows](/en-us/mem/intune/apps/app-protection-policy-settings-windows). This policy includes multiple controls that let devices either use app protection policies for mobile application management (MAM) or be managed and compliant with mobile device management (MDM) policies.
+Follow these steps to create a Conditional Access policy that requires an app protection policy when using a Windows device to use the Office 365 apps group in Conditional Access. Also set up and assign the app protection policy to users in Microsoft Intune. For details about creating the app protection policy, see [App protection policy settings for Windows](https://learn.microsoft.com/en-us/mem/intune/apps/app-protection-policy-settings-windows). This policy includes multiple controls that let devices either use app protection policies for mobile application management (MAM) or be managed and compliant with mobile device management (MDM) policies.
 
 Tip
 
@@ -73,7 +73,7 @@ App protection policies (MAM) support unmanaged devices:
 - If a device is already managed through mobile device management (MDM), Intune MAM enrollment is blocked, and app protection policy settings don't apply.
 - If a device becomes managed after MAM enrollment, app protection policy settings don't apply.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Give your policy a name. Create a meaningful standard for the names of your policies.
@@ -88,7 +88,7 @@ App protection policies (MAM) support unmanaged devices:
         3. Select **Done**.
     2. **Client apps** set **Configure** to **Yes**.
         1. Select **Browser** only.
-        2. For Windows App preview, select **Mobile apps and desktop clients**. For more information about the Windows App and MAM on Windows preview, including configuration requirements and supported scenarios, see [Require local client device security compliance](/en-us/windows-app/require-device-security-compliance-intune).
+        2. For Windows App preview, select **Mobile apps and desktop clients**. For more information about the Windows App and MAM on Windows preview, including configuration requirements and supported scenarios, see [Require local client device security compliance](https://learn.microsoft.com/en-us/windows-app/require-device-security-compliance-intune).
 8. Under **Access controls** &gt; **Grant**, select **Grant access**.
     1. Select **Require app protection policy** and **Require device to be marked as compliant**.
     2. **For multiple controls**, select **Require one of the selected controls**
@@ -99,11 +99,11 @@ Note
 
 If you set to **Require all the selected controls** or just use the **Require app protection policy** control alone, you need to make sure that you only target unmanaged devices or that the devices are not MDM managed. Otherwise, the policy will block access to all applications since it cannot assess whether the application is compliant as per policy.
 
-After confirming your settings using [policy impact or report-only mode](concept-conditional-access-report-only#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
+After confirming your settings using [policy impact or report-only mode](concept-conditional-access-report-only.md#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
 
 Tip
 
-Organizations should also deploy a policy that [blocks access from unsupported or unknown device platforms](policy-all-users-device-unknown-unsupported) along with this policy.
+Organizations should also deploy a policy that [blocks access from unsupported or unknown device platforms](policy-all-users-device-unknown-unsupported.md) along with this policy.
 
 ## Sign in to Windows devices
 
@@ -111,21 +111,21 @@ When users attempt to sign in to a site that is protected by an app protection p
 
 Selecting **Switch Edge profile** opens a window listing their Work or school account along with an option to **Sign in to sync data**.
 
-![Screenshot showing the popup in Microsoft Edge asking user to sign in.](media/policy-all-users-windows-app-protection/browser-sign-in-continue-with-work-or-school-account.png)
+![Screenshot showing the popup in Microsoft Edge asking user to sign in.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/policy-all-users-windows-app-protection/browser-sign-in-continue-with-work-or-school-account.png)
 
 This process opens a window offering to allow Windows to remember your account and automatically sign you in to your apps, websites, and services. Select **Yes** to sign in and enroll your device in mobile application management.
 
-![Screenshot showing the stay signed in to all your apps window for MAM enrollment.](media/policy-all-users-windows-app-protection/stay-signed-in-to-all-your-apps.png)
+![Screenshot showing the stay signed in to all your apps window for MAM enrollment.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/policy-all-users-windows-app-protection/stay-signed-in-to-all-your-apps.png)
 
 After selecting **Yes**, you might see a progress window while policy is applied. After a few moments, you should see a window saying **You're all set**, app protection policies are applied.
 
 If your organization shows the following MDM enrollment option, select **No**. Selecting **Yes** enrolls your device in mobile device management (MDM), not mobile application management (MAM).
 
-![Screenshot showing the MDM enrollment window.](media/policy-all-users-windows-app-protection/mdm-enrollment.png)
+![Screenshot showing the MDM enrollment window.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/policy-all-users-windows-app-protection/mdm-enrollment.png)
 
 Tip
 
-Now in preview, a new property to [disable the device management UX screen](/en-us/intune/intune-service/enrollment/windows-enroll) during this flow can be applied that will not display the option to MDM enroll to end users. This can reduce accidental MDM enrollments that block MAM enrollments.
+Now in preview, a new property to [disable the device management UX screen](https://learn.microsoft.com/en-us/intune/intune-service/enrollment/windows-enroll) during this flow can be applied that will not display the option to MDM enroll to end users. This can reduce accidental MDM enrollments that block MAM enrollments.
 
 ## Troubleshooting
 

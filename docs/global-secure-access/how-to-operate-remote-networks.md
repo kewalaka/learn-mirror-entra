@@ -36,9 +36,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This guide covers day-to-day operations for Global Secure Access remote networks after deployment. Remote networks provide branch site connectivity to Global Secure Access via Generic Routing Encapsulation (GRE) or IPsec tunnels, enabling site-level traffic forwarding without requiring a per-device client agent.
 
-For initial deployment and tunnel configuration, see the [Global Secure Access deployment guide](/en-us/entra/architecture/gsa-deployment-guide-intro). For shared operational topics (roles, change management, metrics framework), see the [Common operations guide](how-to-operations-common). This article uses *GSA* as the abbreviation for Global Secure Access.
+For initial deployment and tunnel configuration, see the [Global Secure Access deployment guide](../architecture/gsa-deployment-guide-intro.md). For shared operational topics (roles, change management, metrics framework), see the [Common operations guide](how-to-operations-common.md). This article uses *GSA* as the abbreviation for Global Secure Access.
 
-Use the role assignments in this guide to identify the primary owner for each task. Role definitions live in the [Common operations guide](how-to-operations-common#roles-and-responsibilities). If your operating model uses different role names, map them to the ones used here.
+Use the role assignments in this guide to identify the primary owner for each task. Role definitions live in the [Common operations guide](how-to-operations-common.md#roles-and-responsibilities). If your operating model uses different role names, map them to the ones used here.
 
 ## Alerting and monitoring
 

@@ -44,7 +44,7 @@ Without named locations configured in Microsoft Entra ID, threat actors can expl
 
 **Remediation action**
 
-- [Configure named locations to define trusted IP ranges and geographic regions for enhanced location-based risk detection and Conditional Access policy enforcement](/en-us/entra/identity/conditional-access/concept-assignment-network)
+- [Configure named locations to define trusted IP ranges and geographic regions for enhanced location-based risk detection and Conditional Access policy enforcement](../identity/conditional-access/concept-assignment-network.md)
 
 ### Tenant restrictions v2 policy is configured
 
@@ -56,7 +56,7 @@ If this check passes, your tenant has a TRv2 policy configured but more steps ar
 
 **Remediation action**
 
-- [Set up Tenant Restrictions v2](/en-us/entra/external-id/tenant-restrictions-v2)
+- [Set up Tenant Restrictions v2](../external-id/tenant-restrictions-v2.md)
 
 ### Network validation is configured through Universal Continuous Access Evaluation
 
@@ -71,9 +71,9 @@ Without this protection:
 
 **Remediation action**
 
-- Review the [Universal CAE](/en-us/entra/global-secure-access/concept-universal-continuous-access-evaluation) capabilities for Global Secure Access.
-- Remove or modify Conditional Access policies that disable CAE for Global Secure Access workloads. For more information, see [Continuous access evaluation](/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation).
-- Configure Universal CAE to use Strict Enforcement mode for enhanced token replay protection. For more information, see [Universal Continuous Access Evaluation](/en-us/entra/global-secure-access/concept-universal-continuous-access-evaluation#strict-enforcement-mode).
+- Review the [Universal CAE](../global-secure-access/concept-universal-continuous-access-evaluation.md) capabilities for Global Secure Access.
+- Remove or modify Conditional Access policies that disable CAE for Global Secure Access workloads. For more information, see [Continuous access evaluation](../identity/conditional-access/concept-continuous-access-evaluation.md).
+- Configure Universal CAE to use Strict Enforcement mode for enhanced token replay protection. For more information, see [Universal Continuous Access Evaluation](../global-secure-access/concept-universal-continuous-access-evaluation.md#strict-enforcement-mode).
 
 ### Global Secure Access client is deployed on all managed endpoints
 
@@ -88,11 +88,11 @@ Without the Global Secure Access client:
 **Remediation action**
 
 - Install the Global Secure Access client:
-    - [Windows client](/en-us/entra/global-secure-access/how-to-install-windows-client)
-    - [macOS client](/en-us/entra/global-secure-access/how-to-install-macos-client)
-    - [iOS client](/en-us/entra/global-secure-access/how-to-install-ios-client)
-    - [Android client](/en-us/entra/global-secure-access/how-to-install-android-client)
-- Monitor the Global Secure Access client health and connection status by using the [Global Secure Access dashboard](/en-us/entra/global-secure-access/concept-traffic-dashboard).
+    - [Windows client](../global-secure-access/how-to-install-windows-client.md)
+    - [macOS client](../global-secure-access/how-to-install-macos-client.md)
+    - [iOS client](../global-secure-access/how-to-install-ios-client.md)
+    - [Android client](../global-secure-access/how-to-install-android-client.md)
+- Monitor the Global Secure Access client health and connection status by using the [Global Secure Access dashboard](../global-secure-access/concept-traffic-dashboard.md).
 
 ### Global Secure Access licenses are available in the tenant and assigned to users
 
@@ -105,11 +105,11 @@ Without this protection:
 
 **Remediation action**
 
-- Review Global Secure Access licensing requirements and purchase appropriate licenses. For more information, see [Licensing overview](/en-us/entra/global-secure-access/overview-what-is-global-secure-access#licensing-overview).
-- Assign licenses to users through the Microsoft 365 admin center. For more information, see [Assign or unassign licenses for users in the Microsoft 365 admin center](/en-us/microsoft-365/admin/manage/assign-licenses-to-users?view=o365-worldwide&amp;preserve-view=true).
-- Use group-based licensing for easier management at scale. For more information, see [Assign or unassign licenses to a group in the Microsoft 365 admin center](/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&amp;preserve-view=true).
+- Review Global Secure Access licensing requirements and purchase appropriate licenses. For more information, see [Licensing overview](../global-secure-access/overview-what-is-global-secure-access.md#licensing-overview).
+- Assign licenses to users through the Microsoft 365 admin center. For more information, see [Assign or unassign licenses for users in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/assign-licenses-to-users?view=o365-worldwide&preserve-view=true).
+- Use group-based licensing for easier management at scale. For more information, see [Assign or unassign licenses to a group in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&preserve-view=true).
 - Monitor license utilization through Microsoft 365 admin center. For more information, see [Microsoft 365 admin center](https://admin.microsoft.com/Adminportal/Home#/licenses).
-- Review Microsoft Entra Suite as an alternative that includes both Internet Access and Private Access. For more information, see [What's new in Microsoft Entra](/en-us/entra/fundamentals/whats-new#microsoft-entra-suite).
+- Review Microsoft Entra Suite as an alternative that includes both Internet Access and Private Access. For more information, see [What's new in Microsoft Entra](whats-new.md#microsoft-entra-suite).
 
 ### Internet Access forwarding profile is enabled
 
@@ -124,8 +124,8 @@ Without this protection:
 
 **Remediation action**
 
-- Enable the Internet Access forwarding profile to route traffic through the Secure Web Gateway. For more information, see [How to manage the Internet Access traffic forwarding profile](/en-us/entra/global-secure-access/how-to-manage-internet-access-profile).
-- Assign users and groups to the Internet Access profile to limit traffic forwarding to specific users. For more information, see [Global Secure Access traffic forwarding profiles](/en-us/entra/global-secure-access/concept-traffic-forwarding).
+- Enable the Internet Access forwarding profile to route traffic through the Secure Web Gateway. For more information, see [How to manage the Internet Access traffic forwarding profile](../global-secure-access/how-to-manage-internet-access-profile.md).
+- Assign users and groups to the Internet Access profile to limit traffic forwarding to specific users. For more information, see [Global Secure Access traffic forwarding profiles](../global-secure-access/concept-traffic-forwarding.md).
 
 ### Web content filtering policies are configured
 
@@ -133,7 +133,7 @@ Web content filtering policies are the foundation of internet access control in 
 
 **Remediation action**
 
-- [Configure web content filtering policies](/en-us/entra/global-secure-access/how-to-configure-web-content-filtering)
+- [Configure web content filtering policies](../global-secure-access/how-to-configure-web-content-filtering.md)
 
 ### Web content filtering uses category-based rules
 
@@ -141,8 +141,8 @@ Category-based filtering provides broader protection than URL-specific rules. Bl
 
 **Remediation action**
 
-- [Review available web content filtering categories](/en-us/entra/global-secure-access/reference-web-content-filtering-categories)
-- [Configure category-based filtering rules](/en-us/entra/global-secure-access/how-to-configure-web-content-filtering)
+- [Review available web content filtering categories](../global-secure-access/reference-web-content-filtering-categories.md)
+- [Configure category-based filtering rules](../global-secure-access/how-to-configure-web-content-filtering.md)
 
 ### Web content filtering policies are linked to security profiles
 
@@ -150,7 +150,7 @@ Creating filtering policies without linking them to a security profile or the ba
 
 **Remediation action**
 
-- [Create security profiles and link filtering policies](/en-us/entra/global-secure-access/how-to-configure-web-content-filtering#create-a-security-profile)
+- [Create security profiles and link filtering policies](../global-secure-access/how-to-configure-web-content-filtering.md#create-a-security-profile)
 
 ### Web content filtering integrates with Conditional Access
 
@@ -158,7 +158,7 @@ The baseline profile applies the same filtering rules to all users and sessions.
 
 **Remediation action**
 
-- [Link security profiles to Conditional Access policies](/en-us/entra/global-secure-access/how-to-configure-web-content-filtering#create-and-link-conditional-access-policy)
+- [Link security profiles to Conditional Access policies](../global-secure-access/how-to-configure-web-content-filtering.md#create-and-link-conditional-access-policy)
 
 ### Web content filtering blocks high-risk categories
 
@@ -172,11 +172,11 @@ Without this protection:
 
 **Remediation action**
 
-- [Configure web content filtering](/en-us/entra/global-secure-access/how-to-configure-web-content-filtering) to block high-risk web content categories **Criminal activity**, **Hacking**, and **Illegal software**.
-- Review all available [Global Secure Access web content filtering categories](/en-us/entra/global-secure-access/reference-web-content-filtering-categories).
-- [Create security profiles](/en-us/entra/global-secure-access/how-to-configure-web-content-filtering#create-a-security-profile) to group filtering policies for Conditional Access enforcement.
-- [Enable the Internet Access traffic forwarding profile](/en-us/entra/global-secure-access/how-to-manage-internet-access-profile) to route traffic through Global Secure Access for web content filtering to apply.
-- [Link security profiles to Conditional Access](/en-us/entra/global-secure-access/how-to-configure-web-content-filtering#create-and-link-conditional-access-policy) to enforce web content filtering for targeted users and groups.
+- [Configure web content filtering](../global-secure-access/how-to-configure-web-content-filtering.md) to block high-risk web content categories **Criminal activity**, **Hacking**, and **Illegal software**.
+- Review all available [Global Secure Access web content filtering categories](../global-secure-access/reference-web-content-filtering-categories.md).
+- [Create security profiles](../global-secure-access/how-to-configure-web-content-filtering.md#create-a-security-profile) to group filtering policies for Conditional Access enforcement.
+- [Enable the Internet Access traffic forwarding profile](../global-secure-access/how-to-manage-internet-access-profile.md) to route traffic through Global Secure Access for web content filtering to apply.
+- [Link security profiles to Conditional Access](../global-secure-access/how-to-configure-web-content-filtering.md#create-and-link-conditional-access-policy) to enforce web content filtering for targeted users and groups.
 
 ### TLS inspection is enabled and correctly configured for outbound traffic
 
@@ -184,7 +184,7 @@ TLS inspection decrypts and inspects HTTPS traffic, enabling visibility into enc
 
 **Remediation action**
 
-- [Configure Transport Layer Security Inspection Policies](/en-us/entra/global-secure-access/how-to-transport-layer-security)
+- [Configure Transport Layer Security Inspection Policies](../global-secure-access/how-to-transport-layer-security.md)
 
 ### TLS inspection bypass rules are regularly reviewed
 
@@ -193,8 +193,8 @@ Transport Layer Security (TLS) inspection bypass rules create exceptions where e
 **Remediation action**
 
 - Establish a quarterly review process for TLS inspection bypass rules, document a business justification for each bypass rule, and remove rules that are no longer necessary.
-- [Review and manage TLS inspection policies](/en-us/graph/api/resources/networkaccess-tlsinspectionpolicy) in the Microsoft Entra admin center under **Global Secure Access** &gt; **Secure** &gt; **TLS inspection**.
-- Review the steps in [Configure Transport Layer Security inspection policies](/en-us/entra/global-secure-access/how-to-transport-layer-security) to understand how to modify or remove bypass rules as part of the review process.
+- [Review and manage TLS inspection policies](https://learn.microsoft.com/en-us/graph/api/resources/networkaccess-tlsinspectionpolicy) in the Microsoft Entra admin center under **Global Secure Access** &gt; **Secure** &gt; **TLS inspection**.
+- Review the steps in [Configure Transport Layer Security inspection policies](../global-secure-access/how-to-transport-layer-security.md) to understand how to modify or remove bypass rules as part of the review process.
 
 ### TLS inspection certificates have a sufficient validity period
 
@@ -208,10 +208,10 @@ If a certificate expires:
 **Remediation action**
 
 - Maintain a 90-day buffer before certificate expiration to provide time to complete the renewal process. Microsoft recommends that signed certificates remain valid for at least six months.
-- Follow the steps in [Configure Transport Layer Security inspection settings](/en-us/entra/global-secure-access/how-to-transport-layer-security-settings)to:
+- Follow the steps in [Configure Transport Layer Security inspection settings](../global-secure-access/how-to-transport-layer-security-settings.md)to:
     - Create a new Certificate Signing Request (CSR) and upload a renewed certificate in the Microsoft Entra admin center.
     - Sign the CSR by using your organization's PKI infrastructure with a validity period of at least six months (Microsoft recommendation).
-- Use [Active Directory Certificate Services (ADCS)](/en-us/entra/global-secure-access/scripts/powershell-active-directory-certificate-service) or [OpenSSL](/en-us/entra/global-secure-access/scripts/powershell-open-secure-sockets-layer) to sign the CSR.
+- Use [Active Directory Certificate Services (ADCS)](../global-secure-access/scripts/powershell-active-directory-certificate-service.md) or [OpenSSL](../global-secure-access/scripts/powershell-open-secure-sockets-layer.md) to sign the CSR.
 
 ### TLS inspection failure rate is below 1%
 
@@ -221,9 +221,9 @@ Failure rates above 1% point to systemic problems. These problems include certif
 
 **Remediation action**
 
-- [Configure diagnostic settings to export traffic logs](/en-us/entra/global-secure-access/how-to-view-traffic-logs#configure-diagnostic-settings-to-export-logs) to a Log Analytics workspace. Use these logs to monitor TLS inspection success rates and investigate the root causes of failures.
-- Follow the steps in [Troubleshoot Global Secure Access Transport Layer Security inspection errors](/en-us/entra/global-secure-access/troubleshoot-transport-layer-security) to resolve common inspection failures.
-- For destinations with certificate pinning, [add TLS bypass rules](/en-us/entra/global-secure-access/how-to-transport-layer-security) to reduce failure rates while keeping inspection for other traffic.
+- [Configure diagnostic settings to export traffic logs](../global-secure-access/how-to-view-traffic-logs.md#configure-diagnostic-settings-to-export-logs) to a Log Analytics workspace. Use these logs to monitor TLS inspection success rates and investigate the root causes of failures.
+- Follow the steps in [Troubleshoot Global Secure Access Transport Layer Security inspection errors](../global-secure-access/troubleshoot-transport-layer-security.md) to resolve common inspection failures.
+- For destinations with certificate pinning, [add TLS bypass rules](../global-secure-access/how-to-transport-layer-security.md) to reduce failure rates while keeping inspection for other traffic.
 
 ### TLS inspection custom bypass rules don't duplicate system bypass destinations
 
@@ -234,7 +234,7 @@ Redundant rules consume policy capacity, create administrative overhead, and can
 **Remediation action**
 
 - Review and remove redundant custom TLS inspection bypass rules in the Microsoft Entra admin center. Navigate to **Global Secure Access** &gt; **Secure** &gt; **TLS inspection policies**.
-- Review [the destinations included in the system bypass list](/en-us/entra/global-secure-access/faq-transport-layer-security#what-destinations-are-included-in-the-system-bypass).
+- Review [the destinations included in the system bypass list](../global-secure-access/faq-transport-layer-security.md#what-destinations-are-included-in-the-system-bypass).
 
 ### Threat intelligence filtering protects internet traffic
 
@@ -250,7 +250,7 @@ The baseline security profile provides tenant-wide protection without requiring 
 
 **Remediation action**
 
-Follow the steps in [How to configure Global Secure Access threat intelligence](/en-us/entra/global-secure-access/how-to-configure-threat-intelligence) to:
+Follow the steps in [How to configure Global Secure Access threat intelligence](../global-secure-access/how-to-configure-threat-intelligence.md) to:
 
 - Configure threat intelligence filtering in Global Secure Access to block connections to destinations on the threat intelligence feed.
 - Create a security profile and link filtering policies, including threat intelligence.
@@ -270,10 +270,10 @@ Without this protection:
 
 **Remediation action**
 
-- [Configure Global Secure Access web content filtering](/en-us/entra/global-secure-access/how-to-configure-web-content-filtering), including file policies to monitor and control file transfers.
-- [Enable and manage the Microsoft traffic forwarding profile](/en-us/entra/global-secure-access/how-to-manage-microsoft-profile) that group filtering policies for enforcement through Conditional Access.
-- [Link security profiles to Conditional Access policies](/en-us/entra/identity/conditional-access/concept-conditional-access-session) for user-aware and context-aware enforcement of network security policies.
-- [Install the Global Secure Access client](/en-us/entra/global-secure-access/how-to-install-windows-client) on end-user devices to enable traffic acquisition and policy enforcement.
+- [Configure Global Secure Access web content filtering](../global-secure-access/how-to-configure-web-content-filtering.md), including file policies to monitor and control file transfers.
+- [Enable and manage the Microsoft traffic forwarding profile](../global-secure-access/how-to-manage-microsoft-profile.md) that group filtering policies for enforcement through Conditional Access.
+- [Link security profiles to Conditional Access policies](../identity/conditional-access/concept-conditional-access-session.md) for user-aware and context-aware enforcement of network security policies.
+- [Install the Global Secure Access client](../global-secure-access/how-to-install-windows-client.md) on end-user devices to enable traffic acquisition and policy enforcement.
 
 ### AI Gateway protects enterprise generative AI applications from prompt injection attacks
 
@@ -287,13 +287,13 @@ Without network-level prompt filtering:
 
 **Remediation action**
 
-- [Enable the Internet Access traffic forwarding profile to route internet traffic through Global Secure Access](/en-us/entra/global-secure-access/how-to-manage-internet-access-profile).
-- [Configure TLS inspection settings and deploy the CA certificate to allow inspection of encrypted AI application traffic](/en-us/entra/global-secure-access/how-to-transport-layer-security-settings).
-- Follow the steps in [Protect enterprise generative AI applications with Prompt Shield](/en-us/entra/global-secure-access/how-to-ai-prompt-shield)to:
+- [Enable the Internet Access traffic forwarding profile to route internet traffic through Global Secure Access](../global-secure-access/how-to-manage-internet-access-profile.md).
+- [Configure TLS inspection settings and deploy the CA certificate to allow inspection of encrypted AI application traffic](../global-secure-access/how-to-transport-layer-security-settings.md).
+- Follow the steps in [Protect enterprise generative AI applications with Prompt Shield](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-ai-prompt-shield)to:
     - Create prompt policies to scan and block malicious prompts targeting generative AI applications.
     - Link prompt policies to security profiles to organize them for Conditional Access targeting.
     - Create Conditional Access policies to apply security profiles with prompt policies to users accessing internet resources.
-- [Install the Global Secure Access client on user devices to enable traffic acquisition](/en-us/entra/global-secure-access/how-to-install-windows-client).
+- [Install the Global Secure Access client on user devices to enable traffic acquisition](../global-secure-access/how-to-install-windows-client.md).
 
 ### Global Secure Access cloud firewall protects branch office internet traffic
 
@@ -309,8 +309,8 @@ Cloud firewall policies linked to the baseline profile provide centralized egres
 
 **Remediation action**
 
-- As a prerequisite for cloud firewall, [configure remote networks for internet access](/en-us/entra/global-secure-access/how-to-create-remote-networks).
-- Follow the steps in [Configure Global Secure Access cloud firewall](/en-us/entra/global-secure-access/how-to-configure-cloud-firewall)to:
+- As a prerequisite for cloud firewall, [configure remote networks for internet access](../global-secure-access/how-to-create-remote-networks.md).
+- Follow the steps in [Configure Global Secure Access cloud firewall](../global-secure-access/how-to-configure-cloud-firewall.md)to:
     - Create a cloud firewall policy with appropriate filtering rules.
     - Add or update firewall rules based on source IP, destination IP, ports, and protocols.
     - Link the cloud firewall policy to the baseline profile for remote networks.
@@ -331,15 +331,15 @@ When any layer is missing, threat actors can exploit the gap to download tools, 
 
 Follow the remediation steps in the order shown to align with configuration dependencies across layers.
 
-1. [Enable the Internet Access traffic forwarding profile](/en-us/entra/global-secure-access/how-to-manage-internet-access-profile) to route traffic through the Secure Web Gateway.
-2. [Configure TLS inspection](/en-us/entra/global-secure-access/how-to-transport-layer-security) to enable decryption and plaintext analysis of encrypted traffic.
-3. [Configure web content filtering policies](/en-us/entra/global-secure-access/how-to-configure-web-content-filtering) to block access to malicious and policy-violating destinations.
-4. [Link filtering policies to security profiles](/en-us/entra/global-secure-access/how-to-configure-web-content-filtering#create-a-security-profile) to bind policies for enforcement.
-5. [Link security profiles to Conditional Access policies](/en-us/entra/global-secure-access/how-to-configure-web-content-filtering#create-and-link-conditional-access-policy) to enforce identity-aware policy application.
-6. [Configure threat intelligence filtering](/en-us/entra/global-secure-access/how-to-configure-threat-intelligence) to block connections to known-malicious infrastructure.
-7. [Configure AI Gateway](/en-us/entra/global-secure-access/how-to-ai-prompt-shield) prompt protection policies for generative AI services.
-8. [Configure network content filtering policies](/en-us/entra/global-secure-access/how-to-network-content-filtering) to prevent data exfiltration through file transfers.
-9. [Configure cloud firewall rules](/en-us/entra/global-secure-access/how-to-configure-cloud-firewall) for branch office internet traffic routed through remote networks.
+1. [Enable the Internet Access traffic forwarding profile](../global-secure-access/how-to-manage-internet-access-profile.md) to route traffic through the Secure Web Gateway.
+2. [Configure TLS inspection](../global-secure-access/how-to-transport-layer-security.md) to enable decryption and plaintext analysis of encrypted traffic.
+3. [Configure web content filtering policies](../global-secure-access/how-to-configure-web-content-filtering.md) to block access to malicious and policy-violating destinations.
+4. [Link filtering policies to security profiles](../global-secure-access/how-to-configure-web-content-filtering.md#create-a-security-profile) to bind policies for enforcement.
+5. [Link security profiles to Conditional Access policies](../global-secure-access/how-to-configure-web-content-filtering.md#create-and-link-conditional-access-policy) to enforce identity-aware policy application.
+6. [Configure threat intelligence filtering](../global-secure-access/how-to-configure-threat-intelligence.md) to block connections to known-malicious infrastructure.
+7. [Configure AI Gateway](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-ai-prompt-shield) prompt protection policies for generative AI services.
+8. [Configure network content filtering policies](../global-secure-access/how-to-network-content-filtering.md) to prevent data exfiltration through file transfers.
+9. [Configure cloud firewall rules](../global-secure-access/how-to-configure-cloud-firewall.md) for branch office internet traffic routed through remote networks.
 
 ### Microsoft 365 traffic is actively flowing through Global Secure Access
 
@@ -349,9 +349,9 @@ Organizations with significant bypassed traffic, whether due to incomplete clien
 
 **Remediation action**
 
-- Enable and configure the Microsoft traffic profile. For more information, see [Enable Microsoft traffic profile](/en-us/entra/global-secure-access/how-to-manage-microsoft-profile).
-- Deploy the Global Secure Access client to all managed devices. For more information, see [Deploy Global Secure Access client](/en-us/entra/global-secure-access/how-to-install-windows-client).
-- Review and configure traffic forwarding rules appropriately. For more information, see [Review traffic forwarding rules](/en-us/entra/global-secure-access/concept-microsoft-traffic-profile).
+- Enable and configure the Microsoft traffic profile. For more information, see [Enable Microsoft traffic profile](../global-secure-access/how-to-manage-microsoft-profile.md).
+- Deploy the Global Secure Access client to all managed devices. For more information, see [Deploy Global Secure Access client](../global-secure-access/how-to-install-windows-client.md).
+- Review and configure traffic forwarding rules appropriately. For more information, see [Review traffic forwarding rules](../global-secure-access/concept-microsoft-traffic-profile.md).
 
 ### Universal tenant restrictions block unauthorized external tenant access
 
@@ -361,10 +361,10 @@ Once authenticated to an external tenant, a threat actor can access Microsoft Gr
 
 **Remediation action**
 
-- [Set up tenant restrictions v2](/en-us/entra/external-id/tenant-restrictions-v2) policies to block all external tenants by default.
-- [Turn on universal tenant restrictions](/en-us/entra/global-secure-access/how-to-universal-tenant-restrictions) signaling in Global Secure Access.
-- [Deploy Global Secure Access client](/en-us/entra/global-secure-access/concept-clients) on devices.
-- [Enable the Microsoft traffic profile](/en-us/entra/global-secure-access/how-to-manage-microsoft-profile).
+- [Set up tenant restrictions v2](../external-id/tenant-restrictions-v2.md) policies to block all external tenants by default.
+- [Turn on universal tenant restrictions](../global-secure-access/how-to-universal-tenant-restrictions.md) signaling in Global Secure Access.
+- [Deploy Global Secure Access client](../global-secure-access/concept-clients.md) on devices.
+- [Enable the Microsoft traffic profile](../global-secure-access/how-to-manage-microsoft-profile.md).
 
 ### Conditional Access policies use compliant network controls
 
@@ -376,10 +376,10 @@ The compliant network check reduces this risk by requiring that authentication t
 
 **Remediation action**
 
-- Enable Global Secure Access signaling for Conditional Access. For more information, see [Enable compliant network check with Conditional Access](/en-us/entra/global-secure-access/how-to-compliant-network#enable-global-secure-access-signaling-for-conditional-access).
-- Create a Conditional Access policy that requires compliant network for access. For more information, see [Protect your resources behind the compliant network](/en-us/entra/global-secure-access/how-to-compliant-network#protect-your-resources-behind-the-compliant-network).
-- Deploy Global Secure Access clients on devices. For more information, see [Global Secure Access clients overview](/en-us/entra/global-secure-access/concept-clients).
-- Understand compliant network enforcement. For more information, see [Compliant network check enforcement](/en-us/entra/global-secure-access/how-to-compliant-network#compliant-network-check-enforcement).
+- Enable Global Secure Access signaling for Conditional Access. For more information, see [Enable compliant network check with Conditional Access](../global-secure-access/how-to-compliant-network.md#enable-global-secure-access-signaling-for-conditional-access).
+- Create a Conditional Access policy that requires compliant network for access. For more information, see [Protect your resources behind the compliant network](../global-secure-access/how-to-compliant-network.md#protect-your-resources-behind-the-compliant-network).
+- Deploy Global Secure Access clients on devices. For more information, see [Global Secure Access clients overview](../global-secure-access/concept-clients.md).
+- Understand compliant network enforcement. For more information, see [Compliant network check enforcement](../global-secure-access/how-to-compliant-network.md#compliant-network-check-enforcement).
 
 ### Global Secure Access signaling for Conditional Access is enabled
 
@@ -392,9 +392,9 @@ If you don't enable Global Secure Access signaling for Conditional Access:
 
 **Remediation action**
 
-- [Enable Global Secure Access signaling for Conditional Access](/en-us/entra/global-secure-access/how-to-source-ip-restoration#enable-global-secure-access-signaling-for-conditional-access).
-- [Enable compliant network check with Conditional Access](/en-us/entra/global-secure-access/how-to-compliant-network) to require users to connect through Global Secure Access.
-- [Understand how Universal Conditional Access works with Global Secure Access traffic profiles](/en-us/entra/global-secure-access/concept-universal-conditional-access).
+- [Enable Global Secure Access signaling for Conditional Access](../global-secure-access/how-to-source-ip-restoration.md#enable-global-secure-access-signaling-for-conditional-access).
+- [Enable compliant network check with Conditional Access](../global-secure-access/how-to-compliant-network.md) to require users to connect through Global Secure Access.
+- [Understand how Universal Conditional Access works with Global Secure Access traffic profiles](../global-secure-access/concept-universal-conditional-access.md).
 
 ### Network traffic is routed through Global Secure Access for security policy enforcement
 
@@ -413,9 +413,9 @@ If you don't enable these profiles:
 
 **Remediation action**
 
-- Enable the Microsoft traffic forwarding profile. For more information, see [Manage the Microsoft traffic profile](/en-us/entra/global-secure-access/how-to-manage-microsoft-profile).
-- Enable the Private Access traffic forwarding profile. For more information, see [Manage the Private Access traffic forwarding profile](/en-us/entra/global-secure-access/how-to-manage-private-access-profile).
-- Enable the Internet Access traffic forwarding profile. For more information, see [Manage the Internet Access traffic forwarding profile](/en-us/entra/global-secure-access/how-to-manage-internet-access-profile).
+- Enable the Microsoft traffic forwarding profile. For more information, see [Manage the Microsoft traffic profile](../global-secure-access/how-to-manage-microsoft-profile.md).
+- Enable the Private Access traffic forwarding profile. For more information, see [Manage the Private Access traffic forwarding profile](../global-secure-access/how-to-manage-private-access-profile.md).
+- Enable the Internet Access traffic forwarding profile. For more information, see [Manage the Internet Access traffic forwarding profile](../global-secure-access/how-to-manage-internet-access-profile.md).
 
 ### Traffic forwarding profiles are scoped to appropriate users and groups for controlled deployment
 
@@ -431,7 +431,7 @@ Proper scoping ensures controlled rollout—starting with pilot groups to valida
 
 **Remediation action**
 
-- Assign users and groups to traffic forwarding profiles. For more information, see [Manage users and groups assignment](/en-us/entra/global-secure-access/how-to-manage-users-groups-assignment).
+- Assign users and groups to traffic forwarding profiles. For more information, see [Manage users and groups assignment](../global-secure-access/how-to-manage-users-groups-assignment.md).
 
 ### Private network connectors are active and healthy to maintain Zero Trust access to internal resources
 
@@ -445,9 +445,9 @@ Without functional connectors:
 
 **Remediation action**
 
-- [Configure connectors for high availability](/en-us/entra/global-secure-access/how-to-configure-connectors).
+- [Configure connectors for high availability](../global-secure-access/how-to-configure-connectors.md).
 - Monitor connector health in the Microsoft Entra admin center under Global Secure Access &gt; Connect &gt; Connectors.
-- [Troubleshoot connector installation and connectivity issues](/en-us/entra/global-secure-access/troubleshoot-connectors).
+- [Troubleshoot connector installation and connectivity issues](../global-secure-access/troubleshoot-connectors.md).
 
 ### Private network connectors are running the latest version
 
@@ -461,8 +461,8 @@ If your connectors don't run the latest version:
 
 **Remediation action**
 
-- [Configure private network connectors for Microsoft Entra Private Access and Microsoft Entra application proxy](/en-us/entra/global-secure-access/how-to-configure-connectors).
-- Verify that all your connectors are up to date and install the latest [connector updates](/en-us/entra/global-secure-access/concept-connectors#connector-updates).
+- [Configure private network connectors for Microsoft Entra Private Access and Microsoft Entra application proxy](../global-secure-access/how-to-configure-connectors.md).
+- Verify that all your connectors are up to date and install the latest [connector updates](../global-secure-access/concept-connectors.md#connector-updates).
 
 ### At least two Private Access connectors are active and healthy per connector group
 
@@ -477,11 +477,11 @@ Without this protection:
 
 **Remediation action**
 
-- [Install and register an additional private network connector](/en-us/entra/global-secure-access/how-to-configure-connectors) on a Windows Server in the affected region.
-- [Learn about connector group high-availability requirements](/en-us/entra/global-secure-access/concept-connectors#connector-groups) and best practices.
-- [Review sizing and resiliency guidance](/en-us/entra/global-secure-access/concept-connectors#specifications-and-sizing-requirements) for Microsoft Entra private network connectors, including the minimum two-connector recommendation.
-- [Review high-availability load-balancing best practices](/en-us/entra/identity/app-proxy/application-proxy-high-availability-load-balancing#best-practices-for-high-availability-of-connectors) applicable to Private Access connector groups.
-- [Troubleshoot inactive or malfunctioning private network connectors](/en-us/entra/global-secure-access/troubleshoot-connectors).
+- [Install and register an additional private network connector](../global-secure-access/how-to-configure-connectors.md) on a Windows Server in the affected region.
+- [Learn about connector group high-availability requirements](../global-secure-access/concept-connectors.md#connector-groups) and best practices.
+- [Review sizing and resiliency guidance](../global-secure-access/concept-connectors.md#specifications-and-sizing-requirements) for Microsoft Entra private network connectors, including the minimum two-connector recommendation.
+- [Review high-availability load-balancing best practices](../identity/app-proxy/application-proxy-high-availability-load-balancing.md#best-practices-for-high-availability-of-connectors) applicable to Private Access connector groups.
+- [Troubleshoot inactive or malfunctioning private network connectors](../global-secure-access/troubleshoot-connectors.md).
 
 ### Private DNS is configured for internal name resolution
 
@@ -489,7 +489,7 @@ Without private DNS configuration, remote users can't resolve internal domain na
 
 **Remediation action**
 
-- [Configure private DNS for internal name resolution](/en-us/entra/global-secure-access/how-to-configure-quick-access#add-private-dns-suffixes)
+- [Configure private DNS for internal name resolution](../global-secure-access/how-to-configure-quick-access.md#add-private-dns-suffixes)
 
 ### DNS traffic for internal domains is routed through Private Access
 
@@ -503,9 +503,9 @@ Without this configuration:
 
 **Remediation action**
 
-- [Configure private DNS suffixes for Quick Access or per-app access](/en-us/entra/global-secure-access/how-to-configure-quick-access) so DNS queries for internal domains go through Global Secure Access.
-- [Configure per-app access with application segments](/en-us/entra/global-secure-access/how-to-configure-per-app-access) that include port 53 (UDP/TCP) to an internal DNS server.
-- [Learn about Microsoft Entra Private Access](/en-us/entra/global-secure-access/concept-private-access) in Global Secure Access.
+- [Configure private DNS suffixes for Quick Access or per-app access](../global-secure-access/how-to-configure-quick-access.md) so DNS queries for internal domains go through Global Secure Access.
+- [Configure per-app access with application segments](../global-secure-access/how-to-configure-per-app-access.md) that include port 53 (UDP/TCP) to an internal DNS server.
+- [Learn about Microsoft Entra Private Access](../global-secure-access/concept-private-access.md) in Global Secure Access.
 
 ### Intelligent Local Access is enabled and configured
 
@@ -513,7 +513,7 @@ Intelligent Local Access (ILA) routes Microsoft Entra Private Access traffic loc
 
 **Remediation action**
 
-- [Enable Intelligent Local Network](/en-us/entra/global-secure-access/enable-intelligent-local-access)
+- [Enable Intelligent Local Network](../global-secure-access/enable-intelligent-local-access.md)
 
 ### Quick Access is enabled and bound to a connector
 
@@ -529,10 +529,10 @@ If you bind Quick Access to a connector group with active connectors, you ensure
 
 **Remediation action**
 
-- [Configure Quick Access for Global Secure Access](/en-us/entra/global-secure-access/how-to-configure-quick-access).
-- [Configure private network connectors for Global Secure Access](/en-us/entra/global-secure-access/how-to-configure-connectors).
-- [Enable the Private Access traffic forwarding profile](/en-us/entra/global-secure-access/how-to-manage-private-access-profile).
-- [Review Microsoft Entra Private Access concepts](/en-us/entra/global-secure-access/concept-private-access).
+- [Configure Quick Access for Global Secure Access](../global-secure-access/how-to-configure-quick-access.md).
+- [Configure private network connectors for Global Secure Access](../global-secure-access/how-to-configure-connectors.md).
+- [Enable the Private Access traffic forwarding profile](../global-secure-access/how-to-manage-private-access-profile.md).
+- [Review Microsoft Entra Private Access concepts](../global-secure-access/concept-private-access.md).
 
 ### Quick Access is bound to a Conditional Access policy
 
@@ -547,7 +547,7 @@ Without policy enforcement:
 
 **Remediation action**
 
-- [Apply Conditional Access Policies to Microsoft Entra Private Access Apps](/en-us/entra/global-secure-access/how-to-target-resource-private-access-apps).
+- [Apply Conditional Access Policies to Microsoft Entra Private Access Apps](../global-secure-access/how-to-target-resource-private-access-apps.md).
 
 ### Entra Private Access Application segments are defined to enforce least-privilege access
 
@@ -563,7 +563,7 @@ Configuring per-application segmentation with tightly scoped destination hosts, 
 
 **Remediation action**
 
-- [Review and refine application segments](/en-us/entra/global-secure-access/how-to-configure-per-app-access) to use specific FQDNs, IP addresses, and specific port ranges that match application requirements rather than wide port ranges.
+- [Review and refine application segments](../global-secure-access/how-to-configure-per-app-access.md) to use specific FQDNs, IP addresses, and specific port ranges that match application requirements rather than wide port ranges.
 
 ### Domain controller RDP access is protected by phishing-resistant authentication through Global Secure Access
 
@@ -581,8 +581,8 @@ By requiring phishing-resistant authentication, organizations ensure that even i
 
 **Remediation action**
 
-- [Deploy phishing-resistant authentication methods to domain controller administrators](/en-us/entra/identity/authentication/how-to-deploy-phishing-resistant-passwordless-authentication).
-- [Require phishing-resistant authentication for administrators accessing domain controllers via RDP](/en-us/entra/global-secure-access/how-to-configure-domain-controllers).
+- [Deploy phishing-resistant authentication methods to domain controller administrators](../identity/authentication/how-to-deploy-phishing-resistant-passwordless-authentication.md).
+- [Require phishing-resistant authentication for administrators accessing domain controllers via RDP](../global-secure-access/how-to-configure-domain-controllers.md).
 
 ### Private Access sensors are enforcing strong authentication policies on domain controllers
 
@@ -596,7 +596,7 @@ If you don't deploy Private Access sensors to domain controllers:
 
 **Remediation action**
 
-- [Configure Microsoft Entra Private Access for Active Directory domain controllers](/en-us/entra/global-secure-access/how-to-configure-domain-controllers).
+- [Configure Microsoft Entra Private Access for Active Directory domain controllers](../global-secure-access/how-to-configure-domain-controllers.md).
 
 ### Quick Access has user or group assignments
 
@@ -609,7 +609,7 @@ If you don't assign users to Quick Access:
 
 **Remediation action**
 
-- [Assign users and groups to Quick Access](/en-us/entra/global-secure-access/how-to-configure-quick-access) to enable Private Access connectivity to configured application segments.
+- [Assign users and groups to Quick Access](../global-secure-access/how-to-configure-quick-access.md) to enable Private Access connectivity to configured application segments.
 
 ### All Private Access apps have user or group assignments
 
@@ -623,4 +623,4 @@ Without user assignments on Private Access applications:
 
 **Remediation action**
 
-- [Assign users and groups to Private Access applications](/en-us/entra/global-secure-access/how-to-configure-per-app-access#assign-users-and-groups) to enable Zero Trust access controls and Conditional Access enforcement.
+- [Assign users and groups to Private Access applications](../global-secure-access/how-to-configure-per-app-access.md#assign-users-and-groups) to enable Zero Trust access controls and Conditional Access enforcement.

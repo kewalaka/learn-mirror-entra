@@ -37,21 +37,21 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 An upstream client signs in the user and sends an access token to your agent API. This article configures the ASP.NET Core agent API to validate that token and shows a local test client that signs in a user and calls `/whoami`.
 
-Authentication establishes the caller's identity. [Control user access to agents](control-user-access-agents) separately determines whether that identity can invoke the agent.
+Authentication establishes the caller's identity. [Control user access to agents](control-user-access-agents.md) separately determines whether that identity can invoke the agent.
 
 ## Prerequisites
 
-- Completion of [Create an identity for your agent](create-single-instance-agent), including the tenant enablement and administrator handoff. Record the shared client ID and the agent identity's object ID.
-- The [.NET 10 SDK](/en-us/dotnet/core/install/). The examples use Microsoft.Identity.Web 4.17.0.
+- Completion of [Create an identity for your agent](create-single-instance-agent.md), including the tenant enablement and administrator handoff. Record the shared client ID and the agent identity's object ID.
+- The [.NET 10 SDK](https://learn.microsoft.com/en-us/dotnet/core/install/). The examples use Microsoft.Identity.Web 4.17.0.
 - An upstream client application that can sign in users and request an access token for the agent API, or permission to register the local test client.
-- For the preview consent step, the [management client](create-single-instance-agent#set-up-the-management-client) with administrator consent for the additional delegated Graph permission `DelegatedPermissionGrant.ReadWrite.All`. Use an administrator authorized to consent to these delegated permissions. Choose the least privileged supported role from [Grant tenant-wide admin consent](../identity/enterprise-apps/grant-admin-consent), and confirm any additional preview consent requirements with your Microsoft representative.
+- For the preview consent step, the [management client](create-single-instance-agent.md#set-up-the-management-client) with administrator consent for the additional delegated Graph permission `DelegatedPermissionGrant.ReadWrite.All`. Use an administrator authorized to consent to these delegated permissions. Choose the least privileged supported role from [Grant tenant-wide admin consent](../identity/enterprise-apps/grant-admin-consent.md), and confirm any additional preview consent requirements with your Microsoft representative.
 - A trusted local HTTPS development certificate for local testing. Run `dotnet dev-certs https --trust` and approve the trust prompt on your development machine. Don't disable certificate verification.
 
 ## Register a local test client
 
 Skip this section if you already have a client that signs in users and calls your agent. This test client is a separate, ordinary app registration, not another agent identity.
 
-1. [Register a single-tenant application](../identity-platform/quickstart-register-app) named **Agent API test client** in the agent's tenant.
+1. [Register a single-tenant application](../identity-platform/quickstart-register-app.md) named **Agent API test client** in the agent's tenant.
 2. Under **Authentication**, add the **Mobile and desktop applications** platform with redirect URI `http://localhost`. No client secret is needed.
 3. Record its **Application (client) ID**. Under **Enterprise applications**, find the corresponding application and record its **Object ID**. Token requests use the client ID; consent grants use the enterprise application's object ID.
 
@@ -61,13 +61,13 @@ The client uses a browser and PKCE. The loopback redirect receives the authoriza
 
 The upstream client needs a delegated permission to call the agent API for the signed-in user.
 
-1. On the blueprint, [expose an identifier URI and delegated scope](create-blueprint#configure-identifier-uri-and-scope). Use `access_agent` as the scope value for this walkthrough. Preserve existing scopes and set `api.requestedAccessTokenVersion` to `2`.
+1. On the blueprint, [expose an identifier URI and delegated scope](create-blueprint.md#configure-identifier-uri-and-scope). Use `access_agent` as the scope value for this walkthrough. Preserve existing scopes and set `api.requestedAccessTokenVersion` to `2`.
 2. Declare that scope in the upstream client's `requiredResourceAccess`. Use the shared agent client ID as `resourceAppId` and the exposed scope's GUID with `"type": "Scope"`.
 3. Grant the upstream client access for the test user as described in the next section. During preview, browser consent doesn't support an agent identity as the resource.
 
-For more information, see [Configure a client application to access a web API](../identity-platform/quickstart-configure-app-access-web-apis) and [Permissions and consent in the Microsoft identity platform](../identity-platform/permissions-consent-overview).
+For more information, see [Configure a client application to access a web API](../identity-platform/quickstart-configure-app-access-web-apis.md) and [Permissions and consent in the Microsoft identity platform](../identity-platform/permissions-consent-overview.md).
 
-Configure the upstream client by following the authentication flow for that client type. For example, see the [OAuth 2.0 authorization code flow](../identity-platform/v2-oauth2-auth-code-flow). Request the fully qualified agent API scope:
+Configure the upstream client by following the authentication flow for that client type. For example, see the [OAuth 2.0 authorization code flow](../identity-platform/v2-oauth2-auth-code-flow.md). Request the fully qualified agent API scope:
 
 ```text
 api://<agent-client-id>/access_agent
@@ -91,7 +91,7 @@ Connect-MgGraph -ClientId "<management-app-client-id>" `
     -ContextScope Process
 ```
 
-Use `Invoke-MgGraphRequest` as shown in [Set up the management client](create-single-instance-agent#set-up-the-management-client).
+Use `Invoke-MgGraphRequest` as shown in [Set up the management client](create-single-instance-agent.md#set-up-the-management-client).
 
 1. Check for an existing applicable grant:
 
@@ -115,7 +115,7 @@ Use `Invoke-MgGraphRequest` as shown in [Set up the management client](create-si
     }
     ```
 
-    `clientId` and `resourceId` are service principal **object IDs**, not OAuth client IDs. If a grant already exists for that user but lacks the scope, [update the OAuth2 permission grant scope](/en-us/graph/api/oauth2permissiongrant-update) with the union of existing and required scopes. Don't create a duplicate or remove unrelated scopes.
+    `clientId` and `resourceId` are service principal **object IDs**, not OAuth client IDs. If a grant already exists for that user but lacks the scope, [update the OAuth2 permission grant scope](https://learn.microsoft.com/en-us/graph/api/oauth2permissiongrant-update) with the union of existing and required scopes. Don't create a duplicate or remove unrelated scopes.
 3. Record the grant's `id` for cleanup. Sign in as that user when you run the test client. Don't force a new consent prompt against the agent resource.
 
 ## Configure token validation

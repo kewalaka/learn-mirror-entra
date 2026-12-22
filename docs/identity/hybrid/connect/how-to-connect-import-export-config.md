@@ -59,7 +59,7 @@ To import previously exported settings:
 3. Select **Import synchronization settings**. Browse for the previously exported JSON settings file.
 4. Select **Install**.
 
-    ![Screenshot that shows the Install required components screen.](media/how-to-connect-import-export-config/import-1.png)
+    ![Screenshot that shows the Install required components screen.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-import-export-config/import-1.png)
 
 Override settings on this page like the use of SQL Server instead of `LocalDB` or the use of an existing service account instead of a default virtual service account. These settings aren't imported from the configuration settings file. They're there for information and comparison purposes.
 
@@ -76,7 +76,7 @@ The following section shows the changes that you can make during the installatio
 - **On-premises directory credentials**: For each on-premises directory included in your synchronization settings, you must provide credentials to create a synchronization account or supply a precreated custom synchronization account. This procedure is identical to the clean install experience with the exception that you can't add or remove directories.
 - **Configuration options**: As with a clean install, you might choose to configure the initial settings for whether to start automatic synchronization or enable Staging mode. The main difference is that Staging mode is intentionally enabled by default to allow comparison of the configuration and synchronization results before actively exporting the results to Microsoft Entra ID.
 
-![Screenshot that shows the Connect your directories screen.](media/how-to-connect-import-export-config/import-2.png)
+![Screenshot that shows the Connect your directories screen.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-import-export-config/import-2.png)
 
 Only one synchronization server can be in the primary role and actively exporting configuration changes to Microsoft Entra ID. All other servers must be placed in Staging mode.
 
@@ -93,24 +93,24 @@ To migrate the settings:
 1. Start `AzureADConnect.msi` on the new staging server, and stop at the **Welcome** page of Microsoft Entra Connect.
 2. Copy `MigrateSettings.ps1` from the Microsoft Entra Connect\Tools directory to a location on the existing server. An example is C:\setup, where setup is a directory that was created on the existing server.
 
-    ![Screenshot that shows Microsoft Entra Connect directories.](media/how-to-connect-import-export-config/migrate-1.png)
+    ![Screenshot that shows Microsoft Entra Connect directories.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-import-export-config/migrate-1.png)
 
     If you see the error `Message: A positional parameter cannot be found that accepts argument 'True'.`:
 
-    ![Screenshot that shows the error.](media/how-to-connect-import-export-config/migrate-5.png)
+    ![Screenshot that shows the error.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-import-export-config/migrate-5.png)
 
     Then edit the `MigrateSettings.ps1` file and remove `$true` and run the script:
 
-    ![Screenshot that shows editing the config.](media/how-to-connect-import-export-config/migrate-6.png)
+    ![Screenshot that shows editing the config.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-import-export-config/migrate-6.png)
 3. Run the script as shown in the following screenshot, and save the entire downlevel server configuration directory. Copy this directory to the new staging server. You must copy the entire `Exported-ServerConfiguration-*` folder to the new server.
 
-    ![Screenshot that shows script in PowerShell.](media/how-to-connect-import-export-config/migrate-2.png)
+    ![Screenshot that shows script in PowerShell.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-import-export-config/migrate-2.png)
 
-    ![Screenshot that shows copying the Exported-ServerConfiguration-* folder.](media/how-to-connect-import-export-config/migrate-3.png)
+    ![Screenshot that shows copying the Exported-ServerConfiguration-* folder.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-import-export-config/migrate-3.png)
 4. Start **Microsoft Entra Connect** by double-clicking the icon on the desktop. Accept the Microsoft Software License Terms, and on the next page, select **Customize**.
 5. Select the **Import synchronization settings** checkbox. Select **Browse** to browse the copied-over `Exported-ServerConfiguration-*` folder. Select `MigratedPolicy.json` to import the migrated settings.
 
-    ![Screenshot that shows the Import synchronization settings option.](media/how-to-connect-import-export-config/migrate-4.png)
+    ![Screenshot that shows the Import synchronization settings option.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-import-export-config/migrate-4.png)
 
 ## Post-installation verification
 

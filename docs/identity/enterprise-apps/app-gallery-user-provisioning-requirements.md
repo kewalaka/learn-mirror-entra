@@ -36,9 +36,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # User provisioning requirements for Microsoft Entra App Gallery - Microsoft Entra ID
 
-Review these requirements before you validate and publish an application that supports user provisioning in Microsoft Entra App Gallery. For requirements that apply to every submission, see [Prerequisites to validate and publish your app](v2-howto-app-gallery-listing).
+Review these requirements before you validate and publish an application that supports user provisioning in Microsoft Entra App Gallery. For requirements that apply to every submission, see [Prerequisites to validate and publish your app](v2-howto-app-gallery-listing.md).
 
-If your application also supports SSO, see [SSO requirements for Microsoft Entra App Gallery](app-gallery-sso-requirements).
+If your application also supports SSO, see [SSO requirements for Microsoft Entra App Gallery](app-gallery-sso-requirements.md).
 
 ## SCIM API requirements
 
@@ -46,8 +46,8 @@ Your System for Cross-Domain Identity Management (SCIM) API must meet the follow
 
 - Support a SCIM 2.0 user and group endpoint. User provisioning is required. Group provisioning is recommended. (Required)
 - Support at least 25 requests per second per tenant so that users and groups are provisioned and deprovisioned without delay. (Required)
-- Validate and test user and group provisioning by using a [non-gallery application](../app-provisioning/use-scim-to-provision-users-and-groups#getting-started). (Required)
-- Validate client credentials authentication or another supported authentication method by using a [non-gallery application](../app-provisioning/use-scim-to-provision-users-and-groups#getting-started). (Required)
+- Validate and test user and group provisioning by using a [non-gallery application](../app-provisioning/use-scim-to-provision-users-and-groups.md#getting-started). (Required)
+- Validate client credentials authentication or another supported authentication method by using a [non-gallery application](../app-provisioning/use-scim-to-provision-users-and-groups.md#getting-started). (Required)
 - Support soft delete or hard delete for users. You can support both methods. (Required)
 - Return a successful response with zero results when a query doesn't match a user. Don't return a bad request. (Required)
 - Support schema discovery on the SCIM endpoint. (Required)
@@ -67,7 +67,7 @@ If you use OAuth 2.0 client credentials, meet these requirements:
 - Enable smooth secret rotation by allowing multiple active secrets and deletion of old secrets. Alternatively, let customers create a new client ID and client secret. (Required)
 - Set access tokens to expire between 60 minutes and six hours after issuance. (Required)
 
-For implementation guidance, see [OAuth 2.0 client credentials grant flow](../app-provisioning/use-scim-to-provision-users-and-groups#oauth-20-client-credentials-grant-flow).
+For implementation guidance, see [OAuth 2.0 client credentials grant flow](../app-provisioning/use-scim-to-provision-users-and-groups.md#oauth-20-client-credentials-grant-flow).
 
 ### Workload identity federation
 
@@ -86,11 +86,11 @@ As an independent software vendor (ISV), you must meet these requirements:
 
 ## Known limitations
 
-Review [Known issues for application provisioning](../app-provisioning/known-issues?pivots=app-provisioning) before submitting your integration.
+Review [Known issues for application provisioning](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/known-issues?pivots=app-provisioning) before submitting your integration.
 
 ## Validate your integration
 
-After your SCIM endpoint meets these requirements, validate it against the Microsoft Entra provisioning service and submit the results with your gallery submission. For instructions, see [Validate user provisioning for Microsoft Entra App Gallery](validate-user-provisioning-app-gallery).
+After your SCIM endpoint meets these requirements, validate it against the Microsoft Entra provisioning service and submit the results with your gallery submission. For instructions, see [Validate user provisioning for Microsoft Entra App Gallery](validate-user-provisioning-app-gallery.md).
 
 ## Prepare customer documentation
 

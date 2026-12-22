@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # New name for Azure Active Directory - Microsoft Entra
 
-Microsoft renamed Azure Active Directory (Azure AD) to Microsoft Entra ID to communicate the multicloud, multiplatform functionality of the products, alleviate confusion with Windows Server Active Directory, and unify the [Microsoft Entra](/en-us/entra) product family.
+Microsoft renamed Azure Active Directory (Azure AD) to Microsoft Entra ID to communicate the multicloud, multiplatform functionality of the products, alleviate confusion with Windows Server Active Directory, and unify the [Microsoft Entra](../index.md) product family.
 
 ## No interruptions to usage or service
 
@@ -48,11 +48,11 @@ To make the transition seamless, all existing login URLs, APIs, PowerShell cmdle
 
 Service plan display names changed on October 1, 2023. Microsoft Entra ID Free, Microsoft Entra ID P1, and Microsoft Entra ID P2 are the new names of standalone offers, and all capabilities included in the current Azure AD plans remain the same. Microsoft Entra ID – previously known as Azure AD – continues to be included in Microsoft 365 licensing plans, including Microsoft 365 E3 and Microsoft 365 E5. Details on pricing and what’s included are available on the [pricing and free trials page](https://aka.ms/PricingEntra).
 
-[![Diagram showing the new name for Azure AD and Azure AD External Identities.](media/new-name/azure-ad-new-name.png)](media/new-name/azure-ad-new-name-high-res.png#lightbox)
+[![Diagram showing the new name for Azure AD and Azure AD External Identities.](https://learn.microsoft.com/en-us/entra/fundamentals/media/new-name/azure-ad-new-name.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/new-name/azure-ad-new-name-high-res.png#lightbox)
 
 For self-service support, look for the topic path of `Microsoft Entra` or `Azure Active Directory/Microsoft Entra ID`.
 
-The product name and icons are changing, and features are now branded as Microsoft Entra instead of Azure AD. If you're updating the name to Microsoft Entra ID in your own content or experiences, see [How to: Rename Azure AD](how-to-rename-azure-ad).
+The product name and icons are changing, and features are now branded as Microsoft Entra instead of Azure AD. If you're updating the name to Microsoft Entra ID in your own content or experiences, see [How to: Rename Azure AD](how-to-rename-azure-ad.md).
 
 ## Naming changes and exceptions
 
@@ -70,9 +70,9 @@ Azure AD product icons are replaced with the Microsoft Entra ID product icon.
 
 | **Azure AD product icons** | **Microsoft Entra ID product icon** |
 | --- | --- |
-| ![Azure AD product icon](media/new-name/azure-ad-icon-1.png)![Alternative Azure AD product icon](media/new-name/azure-ad-icon-2.png) | ![Microsoft Entra ID product icon](media/new-name/microsoft-entra-id-icon.png) |
+| ![Azure AD product icon](https://learn.microsoft.com/en-us/entra/fundamentals/media/new-name/azure-ad-icon-1.png)![Alternative Azure AD product icon](https://learn.microsoft.com/en-us/entra/fundamentals/media/new-name/azure-ad-icon-2.png) | ![Microsoft Entra ID product icon](https://learn.microsoft.com/en-us/entra/fundamentals/media/new-name/microsoft-entra-id-icon.png) |
 
-You can download the Microsoft Entra ID icon here: [Microsoft Entra architecture icons](../architecture/architecture-icons)
+You can download the Microsoft Entra ID icon here: [Microsoft Entra architecture icons](../architecture/architecture-icons.md)
 
 ### Feature names
 
@@ -90,13 +90,13 @@ The following table lists terminology that's not impacted by the rename. Names a
 | **Correct terminology** | **Details** |
 | --- | --- |
 | Active Directory • Windows Server Active Directory • Active Directory Federation Services (AD FS) • Active Directory Domain Services (AD DS) • Active Directory • Any Active Directory feature(s) | Windows Server Active Directory, commonly known as Active Directory, and related features and services associated with Active Directory aren't branded with Microsoft Entra. |
-| Authentication library • Azure AD Authentication Library (ADAL) • Microsoft Authentication Library (MSAL) | Azure Active Directory Authentication Library (ADAL) is deprecated. While existing apps that use ADAL continue to work, Microsoft no longer releases security fixes on ADAL. Migrate applications to the Microsoft Authentication Library (MSAL) to avoid putting your app's security at risk. [Microsoft Authentication Library (MSAL)](../identity-platform/msal-overview) - Provides security tokens from the Microsoft identity platform to authenticate users and access secured web APIs to provide secure access to Microsoft Graph, other Microsoft APIs, third-party web APIs, or your own web API. |
-| B2C • Azure Active Directory B2C • Azure AD B2C | [Azure Active Directory B2C](/en-us/azure/active-directory-b2c) isn't being renamed. We're continuing to invest in security, availability, and reliability in Azure AD B2C and our next-generation solution for external identities, [Microsoft Entra External ID](../external-id/). Effective May 1, 2025, Azure AD B2C will no longer be available to purchase for new customers. To learn more, please see [Is Azure AD B2C still available to purchase?](/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ. |
-| Graph • Azure Active Directory Graph • Azure AD Graph • Microsoft Graph | Azure Active Directory (Azure AD) Graph is deprecated. There are no further investments in Azure AD Graph and Azure AD Graph APIs have no SLA or maintenance commitment beyond security-related fixes. Investments in new features and functionalities will only be made in Microsoft Graph.[Microsoft Graph](/en-us/graph/) - Grants programmatic access to organization, user, and application data stored in Microsoft Entra ID. |
-| PowerShell • Azure Active Directory PowerShell • Azure AD PowerShell • Microsoft Graph PowerShell | Azure AD PowerShell for Graph is planned for deprecation on March 30, 2024. For more info on the deprecation plans, see the deprecation update. We encourage you to migrate to Microsoft Graph PowerShell, which is the recommended module for interacting with Azure AD. [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview) - Acts as an API wrapper for the Microsoft Graph APIs and helps administer every Microsoft Entra ID feature that has an API in Microsoft Graph. |
-| Accounts • Microsoft account • Work or school account | For end user sign-ins and account experiences, follow guidance for work and school accounts in [Sign in with Microsoft branding guidelines](../identity-platform/howto-add-branding-in-apps). |
+| Authentication library • Azure AD Authentication Library (ADAL) • Microsoft Authentication Library (MSAL) | Azure Active Directory Authentication Library (ADAL) is deprecated. While existing apps that use ADAL continue to work, Microsoft no longer releases security fixes on ADAL. Migrate applications to the Microsoft Authentication Library (MSAL) to avoid putting your app's security at risk. [Microsoft Authentication Library (MSAL)](../identity-platform/msal-overview.md) - Provides security tokens from the Microsoft identity platform to authenticate users and access secured web APIs to provide secure access to Microsoft Graph, other Microsoft APIs, third-party web APIs, or your own web API. |
+| B2C • Azure Active Directory B2C • Azure AD B2C | [Azure Active Directory B2C](https://learn.microsoft.com/en-us/azure/active-directory-b2c) isn't being renamed. We're continuing to invest in security, availability, and reliability in Azure AD B2C and our next-generation solution for external identities, [Microsoft Entra External ID](../external-id/index.md). Effective May 1, 2025, Azure AD B2C will no longer be available to purchase for new customers. To learn more, please see [Is Azure AD B2C still available to purchase?](https://learn.microsoft.com/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ. |
+| Graph • Azure Active Directory Graph • Azure AD Graph • Microsoft Graph | Azure Active Directory (Azure AD) Graph is deprecated. There are no further investments in Azure AD Graph and Azure AD Graph APIs have no SLA or maintenance commitment beyond security-related fixes. Investments in new features and functionalities will only be made in Microsoft Graph.[Microsoft Graph](https://learn.microsoft.com/en-us/graph/) - Grants programmatic access to organization, user, and application data stored in Microsoft Entra ID. |
+| PowerShell • Azure Active Directory PowerShell • Azure AD PowerShell • Microsoft Graph PowerShell | Azure AD PowerShell for Graph is planned for deprecation on March 30, 2024. For more info on the deprecation plans, see the deprecation update. We encourage you to migrate to Microsoft Graph PowerShell, which is the recommended module for interacting with Azure AD. [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview) - Acts as an API wrapper for the Microsoft Graph APIs and helps administer every Microsoft Entra ID feature that has an API in Microsoft Graph. |
+| Accounts • Microsoft account • Work or school account | For end user sign-ins and account experiences, follow guidance for work and school accounts in [Sign in with Microsoft branding guidelines](../identity-platform/howto-add-branding-in-apps.md). |
 | Microsoft identity platform | The Microsoft identity platform encompasses all our identity and access developer assets. It continues to provide the resources to help you build applications that your users and customers can sign in to using their Microsoft identities or social accounts. |
-| • Azure AD Sync • DirSync | DirSync and Azure AD Sync aren't supported and no longer work. If you're still using DirSync or Azure AD Sync, you must upgrade to Microsoft Entra Connect to resume your sync process. For more info, see [Microsoft Entra Connect](../identity/hybrid/connect/how-to-dirsync-upgrade-get-started). |
+| • Azure AD Sync • DirSync | DirSync and Azure AD Sync aren't supported and no longer work. If you're still using DirSync or Azure AD Sync, you must upgrade to Microsoft Entra Connect to resume your sync process. For more info, see [Microsoft Entra Connect](../identity/hybrid/connect/how-to-dirsync-upgrade-get-started.md). |
 
 ## Frequently asked questions
 
@@ -116,9 +116,9 @@ The Microsoft Entra product family helps you protect all identities and secure n
 
 | Identity and access management | New identity categories | Network access |
 | --- | --- | --- |
-| [Microsoft Entra ID (previously known as Azure AD)](../) | [Microsoft Entra Verified ID](../verified-id/) | [Microsoft Entra Internet Access](https://aka.ms/GlobalSecureAccessDocs) |
-| [Microsoft Entra ID Governance](../id-governance/) |  | [Microsoft Entra Private Access](https://aka.ms/GlobalSecureAccessDocs) |
-| [Microsoft Entra External ID](../external-id/) | [Microsoft Entra Workload ID](../workload-id/) |  |
+| [Microsoft Entra ID (previously known as Azure AD)](../index.md) | [Microsoft Entra Verified ID](../verified-id/index.md) | [Microsoft Entra Internet Access](https://aka.ms/GlobalSecureAccessDocs) |
+| [Microsoft Entra ID Governance](../id-governance/index.md) |  | [Microsoft Entra Private Access](https://aka.ms/GlobalSecureAccessDocs) |
+| [Microsoft Entra External ID](../external-id/index.md) | [Microsoft Entra Workload ID](../workload-id/index.md) |  |
 
 ### Where can I manage Microsoft Entra ID?
 
@@ -212,7 +212,7 @@ Banners, alerts, and message center posts notified users of the name change. The
 
 ### What if I use the Azure AD name in my content or app?
 
-We'd like your help spreading the word about the name change and implementing it in your own experiences. If you're a content creator, author of internal documentation for IT or identity security admins, developer of Azure AD–enabled apps, independent software vendor, or Microsoft partner, you can use the naming guidance outlined in [How to: Rename Azure AD](how-to-rename-azure-ad) to make the name change in your content and product experiences.
+We'd like your help spreading the word about the name change and implementing it in your own experiences. If you're a content creator, author of internal documentation for IT or identity security admins, developer of Azure AD–enabled apps, independent software vendor, or Microsoft partner, you can use the naming guidance outlined in [How to: Rename Azure AD](how-to-rename-azure-ad.md) to make the name change in your content and product experiences.
 
 ## Glossary of updated terminology
 

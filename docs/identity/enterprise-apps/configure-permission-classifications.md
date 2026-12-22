@@ -55,7 +55,7 @@ To configure permission classifications, you need:
 
 Follow these steps to classify permissions using the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Consent and permissions** &gt; **Permission classifications**.
 3. Choose the tab for the permission classification you'd like to update.
 4. Choose **Add permissions** to classify another permission.
@@ -63,15 +63,15 @@ Follow these steps to classify permissions using the Microsoft Entra admin cente
 
 In this example, we classify the minimum set of permission required for single sign-on:
 
-![Permission classifications](media/configure-permission-classifications/permission-classifications.png)
+![Permission classifications](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/configure-permission-classifications/permission-classifications.png)
 
 ::: zone-end
 
 ::: zone pivot="entra-powershell"
 
-You can use the latest [Microsoft Entra PowerShell](/en-us/powershell/entra-powershell/?preserve-view=true&amp;view=entra-powershell) to classify permissions. Permission classifications are configured on the **ServicePrincipal** object of the API that publishes the permissions.
+You can use the latest [Microsoft Entra PowerShell](https://learn.microsoft.com/en-us/powershell/entra-powershell/?preserve-view=true&view=entra-powershell) to classify permissions. Permission classifications are configured on the **ServicePrincipal** object of the API that publishes the permissions.
 
-Run the following command to connect to Microsoft Entra PowerShell. To consent to the required scopes, sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+Run the following command to connect to Microsoft Entra PowerShell. To consent to the required scopes, sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 
 ```powershell
 Connect-Entra -scopes "Policy.ReadWrite.PermissionGrant", "Application.Read.All"
@@ -142,9 +142,9 @@ Connect-Entra -scopes "Policy.ReadWrite.PermissionGrant", "Application.Read.All"
 
 ::: zone pivot="ms-powershell"
 
-You can use [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/get-started?preserve-view=true&amp;view=graph-powershell-1.0), to classify permissions. Permission classifications are configured on the **ServicePrincipal** object of the API that publishes the permissions.
+You can use [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/get-started?preserve-view=true&view=graph-powershell-1.0), to classify permissions. Permission classifications are configured on the **ServicePrincipal** object of the API that publishes the permissions.
 
-Run the following command to connect to Microsoft Graph PowerShell. To consent to the required scopes, sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+Run the following command to connect to Microsoft Graph PowerShell. To consent to the required scopes, sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 
 ```powershell
 Connect-MgGraph -Scopes "Policy.ReadWrite.PermissionGrant", "Application.Read.All"
@@ -211,7 +211,7 @@ Remove-MgServicePrincipalDelegatedPermissionClassification -DelegatedPermissionC
 
 ::: zone pivot="ms-graph"
 
-To configure permissions classifications for an enterprise application, sign in to [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+To configure permissions classifications for an enterprise application, sign in to [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 
 You need to consent to the `Policy.ReadWrite.PermissionGrant` and `Application.Read.All` permissions.
 

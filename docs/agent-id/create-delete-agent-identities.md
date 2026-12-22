@@ -35,9 +35,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Create agent identities in Microsoft agent identity platform - Microsoft Entra Agent ID
 
-After you create an agent identity blueprint, the next step is to create one or more [agent identities](agent-identities) that represent AI agents in your tenant. Agent identity creation is typically performed when provisioning a new AI agent.
+After you create an agent identity blueprint, the next step is to create one or more [agent identities](agent-identities.md) that represent AI agents in your tenant. Agent identity creation is typically performed when provisioning a new AI agent.
 
-This procedure uses a multi-instance blueprint to provision child identities. If your blueprint uses single-instance mode, follow [Create a single-instance agent identity](create-single-instance-agent#provision-the-agent-identity) instead. Its identity shares the blueprint's client ID and doesn't use the blueprint principal provisioning path below.
+This procedure uses a multi-instance blueprint to provision child identities. If your blueprint uses single-instance mode, follow [Create a single-instance agent identity](create-single-instance-agent.md#provision-the-agent-identity) instead. Its identity shares the blueprint's client ID and doesn't use the blueprint principal provisioning path below.
 
 You can create agent identities in two ways:
 
@@ -50,10 +50,10 @@ If you want to quickly create agent identities for testing purposes, consider us
 
 To create agent identities, you need:
 
-- An [agent identity blueprint](create-blueprint). Record the agent identity blueprint app ID from the creation process.
+- An [agent identity blueprint](create-blueprint.md). Record the agent identity blueprint app ID from the creation process.
 - A web service or application (running locally or deployed to Azure) that hosts the agent identity creation logic. This prerequisite applies only if you're creating agent identities programmatically.
 
-Use the blueprint app ID as `client_id` in the token request. Save the agent identity `id` returned by the create call for the delete request. For identifier meanings, see [Record the identifiers for your scenario](key-concepts#record-the-identifiers-for-your-scenario).
+Use the blueprint app ID as `client_id` in the token request. Save the agent identity `id` returned by the create call for the delete request. For identifier meanings, see [Record the identifiers for your scenario](key-concepts.md#record-the-identifiers-for-your-scenario).
 
 ## Use the Microsoft Entra admin center
 
@@ -67,7 +67,7 @@ You can create an agent identity directly in the Microsoft Entra admin center by
     - Under **Agent blueprint**, select a blueprint to create your agent identity from.
     - Enter a name in the **Agent identity name** field and select **Next**.
 
-        [![Screenshot of the create agent identity wizard showing the Basics tab with blueprint selection and name fields.](media/create-delete-agent-identities/create-agent-identity-wizard.png)](media/create-delete-agent-identities/create-agent-identity-wizard.png#lightbox)
+        [![Screenshot of the create agent identity wizard showing the Basics tab with blueprint selection and name fields.](https://learn.microsoft.com/en-us/entra/agent-id/media/create-delete-agent-identities/create-agent-identity-wizard.png)](https://learn.microsoft.com/en-us/entra/agent-id/media/create-delete-agent-identities/create-agent-identity-wizard.png#lightbox)
 5. On the **Owners & Sponsors** tab, optionally add owners and sponsors for the identity:
 
     - Select the pencil icon next to the **Owners** field to change or add users who can manage this agent identity.
@@ -87,7 +87,7 @@ In the following steps, you'll learn how to create agent identities programmatic
 
 You use the agent identity blueprint to create each agent identity. Request an access token from Microsoft Entra using your agent identity blueprint:
 
-When using a managed identity as a credential, you must first obtain an access token using your managed identity. Managed identity tokens can be requested from an IP address locally exposed in the compute environment. Refer to the [managed identity documentation for details](/en-us/entra/identity/managed-identities-azure-resources/).
+When using a managed identity as a credential, you must first obtain an access token using your managed identity. Managed identity tokens can be requested from an IP address locally exposed in the compute environment. Refer to the [managed identity documentation for details](../identity/managed-identities-azure-resources/index.md).
 
 ```
 GET http://169.254.169.254/metadata/identity/oauth2/token?api-version=2019-08-01&resource=api://AzureADTokenExchange/.default
@@ -144,14 +144,14 @@ Authorization: Bearer <token>
 
 Note
 
-When assigning a group as sponsor, only [supported group types](agent-owners-sponsors-managers#sponsors) are accepted. Groups aren't supported as owners.
+When assigning a group as sponsor, only [supported group types](agent-owners-sponsors-managers.md#sponsors) are accepted. Groups aren't supported as owners.
 
 # [Microsoft.Identity.Web](#tab/microsoft-identity-web)
 To use *Microsoft.Identity.Web* to execute the Microsoft Graph API request to create an agent identity, add the following MISE configuration file:
 
 Warning
 
-Client secrets shouldn't be used as client credentials in production environments for agent identity blueprints due to security risks. Instead, use more secure authentication methods such as [federated identity credentials (FIC) with managed identities](/en-us/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) or client certificates. These methods provide enhanced security by eliminating the need to store sensitive secrets directly within your application configuration.
+Client secrets shouldn't be used as client credentials in production environments for agent identity blueprints due to security risks. Instead, use more secure authentication methods such as [federated identity credentials (FIC) with managed identities](../workload-id/workload-identity-federation-config-app-trust-managed-identity.md) or client certificates. These methods provide enhanced security by eliminating the need to store sensitive secrets directly within your application configuration.
 
 ```json
 {

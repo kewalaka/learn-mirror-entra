@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure mobile apps that call web APIs - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 After you create your application, you'll learn how to configure the code by using the app registration parameters. Mobile applications present some extra complexities related to fitting into their creation framework.
 
@@ -42,7 +42,7 @@ After you create your application, you'll learn how to configure the code by usi
 - An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn). This account must have permissions to manage applications. Use any of the following roles needed to register the application:
     - Application Administrator
     - Application Developer
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
 
@@ -76,9 +76,9 @@ The following Microsoft libraries support mobile apps:
 
 | Platform | Project onGitHub | Package | Gettingstarted | Sign in users | Access web APIs | Generally available (GA)*or*Public preview^1^ |
 | --- | --- | --- | --- | --- | --- | --- |
-| Android (Java) | [MSAL Android](https://github.com/AzureAD/microsoft-authentication-library-for-android) | [MSAL](https://mvnrepository.com/artifact/com.microsoft.identity.client/msal) | [Quickstart](quickstart-mobile-app-android-sign-in) | ![Library can request ID tokens for user sign-in.](media/common/yes.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | GA |
-| Android (Kotlin) | [MSAL Android](https://github.com/AzureAD/microsoft-authentication-library-for-android) | [MSAL](https://mvnrepository.com/artifact/com.microsoft.identity.client/msal) | — | ![Library can request ID tokens for user sign-in.](media/common/yes.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | GA |
-| iOS (Swift/Obj-C) | [MSAL for iOS and macOS](https://github.com/AzureAD/microsoft-authentication-library-for-objc) | [MSAL](https://cocoapods.org/pods/MSAL) | [Tutorial](tutorial-v2-ios) | ![Library can request ID tokens for user sign-in.](media/common/yes.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | GA |
+| Android (Java) | [MSAL Android](https://github.com/AzureAD/microsoft-authentication-library-for-android) | [MSAL](https://mvnrepository.com/artifact/com.microsoft.identity.client/msal) | [Quickstart](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-mobile-app-android-sign-in) | ![Library can request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | GA |
+| Android (Kotlin) | [MSAL Android](https://github.com/AzureAD/microsoft-authentication-library-for-android) | [MSAL](https://mvnrepository.com/artifact/com.microsoft.identity.client/msal) | — | ![Library can request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | GA |
+| iOS (Swift/Obj-C) | [MSAL for iOS and macOS](https://github.com/AzureAD/microsoft-authentication-library-for-objc) | [MSAL](https://cocoapods.org/pods/MSAL) | [Tutorial](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-v2-ios) | ![Library can request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | GA |
 
 ^1^[Universal License Terms for Online Services](https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all) apply to libraries in *Public preview*.
 
@@ -151,23 +151,23 @@ var pca = PublicClientApplicationBuilder
 
 ##### Find more app-building parameters
 
-For a list of all methods that are available on `PublicClientApplicationBuilder`, see the [Methods list](/en-us/dotnet/api/microsoft.identity.client.publicclientapplicationbuilder#methods).
+For a list of all methods that are available on `PublicClientApplicationBuilder`, see the [Methods list](https://learn.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplicationbuilder#methods).
 
-For a description of all options that are exposed in `PublicClientApplicationOptions`, see the [reference documentation](/en-us/dotnet/api/microsoft.identity.client.publicclientapplicationoptions).
+For a description of all options that are exposed in `PublicClientApplicationOptions`, see the [reference documentation](https://learn.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplicationoptions).
 
 ## Tasks for MSAL for iOS and macOS
 
 These tasks are necessary when you use MSAL for iOS and macOS:
 
 - Implement the `openURL` callback
-- [Enable keychain access groups](/en-us/entra/msal/objc/howto-v2-keychain-objc)
-- [Customize browsers and WebViews](/en-us/entra/msal/objc/customize-webviews)
+- [Enable keychain access groups](https://learn.microsoft.com/en-us/entra/msal/objc/howto-v2-keychain-objc)
+- [Customize browsers and WebViews](https://learn.microsoft.com/en-us/entra/msal/objc/customize-webviews)
 
 #### Tasks for UWP
 
 On UWP, you can use corporate networks. The following sections explain the tasks that you should complete in the corporate scenario.
 
-For more information, see [UWP-specific considerations with MSAL.NET](/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/uwp).
+For more information, see [UWP-specific considerations with MSAL.NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/uwp).
 
 ## Configure the application to use the broker
 
@@ -179,7 +179,7 @@ On Android and iOS, brokers enable:
 
 ### Enable the broker for MSAL for Android
 
-For information about enabling a broker on Android, see [Brokered authentication on Android](msal-android-single-sign-on).
+For information about enabling a broker on Android, see [Brokered authentication on Android](https://learn.microsoft.com/en-us/entra/identity-platform/msal-android-single-sign-on).
 
 ### Enable the broker for MSAL for iOS and macOS
 

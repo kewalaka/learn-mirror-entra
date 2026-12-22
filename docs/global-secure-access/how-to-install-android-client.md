@@ -38,8 +38,8 @@ This article describes how to deploy the Global Secure Access client to Android 
 
 ## Prerequisites
 
-- The product requires licensing. For details, see the licensing section of [What is Global Secure Access?](overview-what-is-global-secure-access). If necessary, [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
-- Enable at least one Global Secure Access [traffic forwarding profile](concept-traffic-forwarding).
+- The product requires licensing. For details, see the licensing section of [What is Global Secure Access?](overview-what-is-global-secure-access.md). If necessary, [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- Enable at least one Global Secure Access [traffic forwarding profile](concept-traffic-forwarding.md).
 - You need device installation permissions to install the client.
 - Android devices need to run Android 11.0 or later.
 - Android devices need to be Microsoft Entra registered devices:
@@ -51,7 +51,7 @@ This article describes how to deploy the Global Secure Access client to Android 
 
 ### Known limitations
 
-For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations).
+For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations.md).
 
 ## Supported scenarios
 
@@ -85,7 +85,7 @@ To deploy Microsoft Defender for Endpoint on Android, create an MDM profile and 
     3. Set **Profile Type** to **Fully Managed, Dedicated, and Corporate-Owned Work Profile Only**.
     4. Set **Targeted app** to **Microsoft Defender**.
 
-    [![Screenshot of the Basics tab in the pane for creating an app configuration policy.](media/how-to-install-android-client/create-policy-basics.png)](media/how-to-install-android-client/create-policy-basics-expanded.png#lightbox)
+    [![Screenshot of the Basics tab in the pane for creating an app configuration policy.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-android-client/create-policy-basics.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-android-client/create-policy-basics-expanded.png#lightbox)
 4. Select **Next**.
 5. On the **Settings** tab:
 
@@ -113,12 +113,12 @@ To deploy Microsoft Defender for Endpoint on Android, create an MDM profile and 
     |  | `2` | The Private Access toggle is visible and defaults to the enabled state. The user can enable or disable Private Access. |
     |  | `3` | The Private Access toggle is visible but unavailable, and it defaults to the enabled state. The user *can't* disable Private Access. |
 
-    [![Screenshot of the Settings tab in the pane for creating an app configuration policy.](media/how-to-install-android-client/create-policy-settings.png)](media/how-to-install-android-client/create-policy-settings-expanded.png#lightbox)
+    [![Screenshot of the Settings tab in the pane for creating an app configuration policy.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-android-client/create-policy-settings.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-android-client/create-policy-settings-expanded.png#lightbox)
 6. Select **Next**.
 7. On the **Scope tags** tab, configure scope tags as needed and then select **Next**.
 8. On the **Assignments** tab, select **+ Add groups** to assign the configuration policy and enable Global Secure Access.
 
-    [![Screenshot of the Assignments tab in the pane for creating an app configuration policy.](media/how-to-install-android-client/create-policy-assignments.png)](media/how-to-install-android-client/create-policy-assignments-expanded.png#lightbox)
+    [![Screenshot of the Assignments tab in the pane for creating an app configuration policy.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-android-client/create-policy-assignments.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-android-client/create-policy-assignments-expanded.png#lightbox)
 
     Tip
 
@@ -130,19 +130,19 @@ To deploy Microsoft Defender for Endpoint on Android, create an MDM profile and 
 
 Because the Android client is integrated with Defender for Endpoint, it's helpful to understand the user experience. The client appears in the Defender dashboard after you onboard to Global Secure Access. Onboarding happens by enabling a traffic forwarding profile.
 
-![Screenshot of the Global Secure Access tile on the dashboard of the Defender app.](media/how-to-install-android-client/defender-endpoint-dashboard.png)
+![Screenshot of the Global Secure Access tile on the dashboard of the Defender app.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-android-client/defender-endpoint-dashboard.png)
 
 *The client is disabled by default when it's deployed to user devices.* Users need to enable the client from the Defender app. To enable the client, tap the toggle.
 
-![Screenshot of the Global Secure Access client in a disabled state.](media/how-to-install-android-client/defender-global-secure-access-disabled.png)
+![Screenshot of the Global Secure Access client in a disabled state.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-android-client/defender-global-secure-access-disabled.png)
 
 To view client details, tap the tile on the dashboard. When the client is enabled and working properly, the dashboard displays an "Enabled" message. It also shows the date and time when the client connected to Global Secure Access.
 
-![Screenshot of the Global Secure Access client in an enabled state.](media/how-to-install-android-client/defender-global-secure-access-enabled.png)
+![Screenshot of the Global Secure Access client in an enabled state.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-android-client/defender-global-secure-access-enabled.png)
 
 If the client can't connect, a toggle appears to disable the service. Users can return later to enable the client.
 
-![Screenshot of a Global Secure Access client that's unable to connect.](media/how-to-install-android-client/defender-global-secure-access-unable.png)
+![Screenshot of a Global Secure Access client that's unable to connect.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-android-client/defender-global-secure-access-unable.png)
 
 ## Troubleshooting
 

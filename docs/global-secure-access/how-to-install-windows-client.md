@@ -35,16 +35,16 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Install the Global Secure Access Client for Windows - Global Secure Access
 
-The Global Secure Access client is an essential part of Global Secure Access. It helps organizations manage and secure network traffic on user devices. The client routes traffic that needs to be secured by Global Secure Access to the cloud service. All other traffic goes directly to the network. The [forwarding profiles](concept-traffic-forwarding) that you set up in the portal determine which traffic the Global Secure Access client routes to the cloud service.
+The Global Secure Access client is an essential part of Global Secure Access. It helps organizations manage and secure network traffic on user devices. The client routes traffic that needs to be secured by Global Secure Access to the cloud service. All other traffic goes directly to the network. The [forwarding profiles](concept-traffic-forwarding.md) that you set up in the portal determine which traffic the Global Secure Access client routes to the cloud service.
 
-This article describes how to download and install the Global Secure Access client for Windows. The Global Secure Access client is also available for [macOS](how-to-install-macos-client), [Android](how-to-install-android-client), and [iOS](how-to-install-ios-client).
+This article describes how to download and install the Global Secure Access client for Windows. The Global Secure Access client is also available for [macOS](how-to-install-macos-client.md), [Android](how-to-install-android-client.md), and [iOS](how-to-install-ios-client.md).
 
 ## Prerequisites
 
 - A Microsoft Entra tenant onboarded to Global Secure Access.
 - A device joined to or registered (preview) in the onboarded tenant:
 
-    - The device must be Microsoft Entra joined, Microsoft Entra hybrid joined, or Microsoft Entra registered. To learn more, see [Global Secure Access client overview](concept-clients).
+    - The device must be Microsoft Entra joined, Microsoft Entra hybrid joined, or Microsoft Entra registered. To learn more, see [Global Secure Access client overview](concept-clients.md).
     - If the device isn't joined or registered, the Global Secure Access client registers it to the tenant when the user signs in.
     - If the device isn't joined and has multiple registrations, sign in with the Microsoft Entra user of the tenant that Global Secure Access should connect to.
     - On Microsoft Entra registered devices, only Private Access traffic is supported.
@@ -55,23 +55,23 @@ This article describes how to download and install the Global Secure Access clie
     - Windows 365 is supported.
     - Windows on Arm devices (such as Surface Pro and Surface Laptop with Snapdragon processors) require a [separate client installer](https://aka.ms/GlobalSecureAccess-WindowsOnArm). Don't use the standard x64 installer on Arm64 devices.
 - Local admin credentials to install or upgrade the Global Secure Access client.
-- A license. For details, see the licensing section of [What is Global Secure Access?](overview-what-is-global-secure-access). If necessary, you can [buy licenses or get trial licenses](https://aka.ms/azureadlicense).
+- A license. For details, see the licensing section of [What is Global Secure Access?](overview-what-is-global-secure-access.md). If necessary, you can [buy licenses or get trial licenses](https://aka.ms/azureadlicense).
 
 ## Download the client
 
 The most current version of the Global Secure Access client is available to download from the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Go to **Global Secure Access** &gt; **Connect** &gt; **Client download**.
 3. Select **Download Client**.
 
-    ![Screenshot of the pane for client download with the Download Client button highlighted.](media/how-to-install-windows-client/client-download-screen.png)
+    ![Screenshot of the pane for client download with the Download Client button highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/client-download-screen.png)
 
 ## Install the client
 
 ### Automated installation
 
-Organizations can install the Global Secure Access client silently by using the `/quiet` switch. Or they can use mobile device management (MDM) solutions, such as [Microsoft Intune](/en-us/mem/intune/apps/apps-win32-app-management), to deploy the client to their devices.
+Organizations can install the Global Secure Access client silently by using the `/quiet` switch. Or they can use mobile device management (MDM) solutions, such as [Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/apps/apps-win32-app-management), to deploy the client to their devices.
 
 ### Use Microsoft Intune to deploy the Global Secure Access client
 
@@ -188,23 +188,23 @@ Package the installation script into an `.intunewin` file:
     ```
 2. Go to the [Microsoft Win32 Content Prep Tool](https://github.com/Microsoft/Microsoft-Win32-Content-Prep-Tool). Select `IntuneWinAppUtil.exe`.
 
-    ![Screenshot of selecting the installation file in the prep tool.](media/how-to-install-windows-client/install-content-prep-tool.png)
+    ![Screenshot of selecting the installation file in the prep tool.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/install-content-prep-tool.png)
 3. In the upper-right corner, select **More file actions** &gt; **Download**.
 
-    ![Screenshot of the Download command on the menu for more file actions.](media/how-to-install-windows-client/raw-file-download.png)
+    ![Screenshot of the Download command on the menu for more file actions.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/raw-file-download.png)
 4. Browse to and run `IntuneWinAppUtil.exe`. A command prompt opens.
 5. Enter the folder path location of the Global Secure Access `.exe` file. Select **Enter**.
 6. Enter the name of the Global Secure Access installation `.ps1` file. Select **Enter**.
 7. Enter the folder path in which to place the `.intunewin` file. Select **Enter**.
 8. Enter **N**. Select **Enter**.
 
-    ![Screenshot of command line to install a client.](media/how-to-install-windows-client/install-from-command-line.png)
+    ![Screenshot of command line to install a client.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/install-from-command-line.png)
 
 The `.intunewin` file is ready for you to deploy Microsoft Intune.
 
 #### Deploy the client
 
-For detailed guidance, see [Add a Win32 app to Intune](/en-us/mem/intune/apps/apps-win32-add#add-a-win32-app-to-intune).
+For detailed guidance, see [Add a Win32 app to Intune](https://learn.microsoft.com/en-us/mem/intune/apps/apps-win32-add#add-a-win32-app-to-intune).
 
 1. Go to the [Intune admin center](https://intune.microsoft.com/).
 2. Select **Apps** &gt; **All apps** &gt; **Add**.
@@ -213,7 +213,7 @@ For detailed guidance, see [Add a Win32 app to Intune](/en-us/mem/intune/apps/ap
 5. Choose **Select app package file**.
 6. Select the folder icon. Open the `.intunewin` file that you created in the previous section.
 
-    ![Screenshot that shows selection of an app package file.](media/how-to-install-windows-client/app-package-file.png)
+    ![Screenshot that shows selection of an app package file.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/app-package-file.png)
 7. Select **OK**.
 8. On the **App information** tab, configure these values:
 
@@ -223,7 +223,7 @@ For detailed guidance, see [Add a Win32 app to Intune](/en-us/mem/intune/apps/ap
     - **App Version***(optional)*: Enter the client version.
 9. Use the default values for the remaining settings.
 
-    [![Screenshot of adding app information to install a client.](media/how-to-install-windows-client/add-app.png)](media/how-to-install-windows-client/add-app.png#lightbox)
+    [![Screenshot of adding app information to install a client.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/add-app.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/add-app.png#lightbox)
 10. Select **Next**.
 11. On the **Program** tab, configure these values:
 
@@ -239,7 +239,7 @@ For detailed guidance, see [Add a Win32 app to Intune](/en-us/mem/intune/apps/ap
         | 3010 | Soft reboot |
         | 1618 | Retry |
 
-    [![Screenshot of the Program tab for configuring installation parameters.](media/how-to-install-windows-client/program-install-parameters.png)](media/how-to-install-windows-client/program-install-parameters.png#lightbox)
+    [![Screenshot of the Program tab for configuring installation parameters.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/program-install-parameters.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/program-install-parameters.png#lightbox)
 12. Select **Next**.
 13. On the **Requirements** tab, configure these values:
 
@@ -247,7 +247,7 @@ For detailed guidance, see [Add a Win32 app to Intune](/en-us/mem/intune/apps/ap
     - **Minimum operating system**: Select your minimum requirements.
 14. Leave the remaining boxes blank.
 
-    [![Screenshot of the Requirements tab for configuring installation parameters.](media/how-to-install-windows-client/requirements-install-parameters.png)](media/how-to-install-windows-client/requirements-install-parameters.png#lightbox)
+    [![Screenshot of the Requirements tab for configuring installation parameters.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/requirements-install-parameters.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/requirements-install-parameters.png#lightbox)
 
     Note
 
@@ -265,13 +265,13 @@ For detailed guidance, see [Add a Win32 app to Intune](/en-us/mem/intune/apps/ap
     - **Value**: Enter the client version number.
     - **Associated with a 32-bit app on 64-bit client**: Select **No**.
 
-    [![Screenshot of the pane for creating a detection rule for the client.](media/how-to-install-windows-client/detection-rule.png)](media/how-to-install-windows-client/detection-rule.png#lightbox)
+    [![Screenshot of the pane for creating a detection rule for the client.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/detection-rule.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/detection-rule.png#lightbox)
 20. Select **OK**. Then select **Next**.
 21. Select **Next** twice to go to **Assignments**.
 22. Under **Required**, select **+Add group**. Select a group of users or devices, and then choose **Select**.
 23. Set **Restart grace period** to **Enabled** to avoid disrupting users with an abrupt device reboot.
 
-    [![Screenshot of the Assignments tab that shows the required groups and the restart grace period set to Enabled.](media/how-to-install-windows-client/restart-grace-period.png)](media/how-to-install-windows-client/restart-grace-period.png#lightbox)
+    [![Screenshot of the Assignments tab that shows the required groups and the restart grace period set to Enabled.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/restart-grace-period.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/restart-grace-period.png#lightbox)
 24. Select **Next**. Then select **Create**.
 
 Note
@@ -280,7 +280,7 @@ Deploying the Global Secure Access client to a virtual machine might suppress th
 
 #### Update the client version
 
-To update to the newest client version, follow the [Update a line-of-business app](/en-us/mem/intune/apps/lob-apps-windows#update-a-line-of-business-app) steps. Be sure to update the following settings in addition to uploading the new `.intunewin` file:
+To update to the newest client version, follow the [Update a line-of-business app](https://learn.microsoft.com/en-us/mem/intune/apps/lob-apps-windows#update-a-line-of-business-app) steps. Be sure to update the following settings in addition to uploading the new `.intunewin` file:
 
 - Client version
 - Detection rule value set to the new client version number
@@ -295,7 +295,7 @@ In a production environment, it's a good practice to deploy new client versions 
 
 ### Configure Global Secure Access client settings by using Intune
 
-Administrators can use [remediation scripts](/en-us/intune/intune-service/fundamentals/remediations) in Intune to enforce client-side controls, such as preventing general users from disabling the client or hiding specific buttons.
+Administrators can use [remediation scripts](https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/remediations) in Intune to enforce client-side controls, such as preventing general users from disabling the client or hiding specific buttons.
 
 Important
 
@@ -303,7 +303,7 @@ Set `$gsaSettings` to the values that your organization requires in both the det
 
 Make sure to configure these scripts to run in 64-bit PowerShell.
 
-![Screenshot of the tab for creating custom script settings, with the option for running the script in 64-bit PowerShell set to Yes.](media/how-to-install-windows-client/run-script-64-bit.png)
+![Screenshot of the tab for creating custom script settings, with the option for running the script in 64-bit PowerShell set to Yes.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/run-script-64-bit.png)
 
 Select the PowerShell scripts to expand them.
 
@@ -403,7 +403,7 @@ Note
 
 This example acquires and blocks UDP port `443`, commonly used for HTTP/3 over QUIC. [RFC 9114, section 3.1](https://www.rfc-editor.org/rfc/rfc9114.html#section-3.1) permits HTTP/3 on any UDP port. If applications or servers use other destination ports, configure corresponding traffic acquisition and cloud firewall block rules. Blocking UDP port `443` alone doesn't block QUIC on other ports.
 
-Link the cloud firewall policy to a security profile, enable the policy link, and apply the profile to the intended users through Conditional Access. Creating a firewall rule alone doesn't configure traffic acquisition. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
+Link the cloud firewall policy to a security profile, enable the policy link, and apply the profile to the intended users through Conditional Access. Creating a firewall rule alone doesn't configure traffic acquisition. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients.md#control-quic-traffic-on-udp-port-443).
 
 If you previously disabled browser QUIC specifically for Global Secure Access, remove that browser configuration after you verify Custom Acquire and cloud firewall blocking. Review other organizational requirements before changing existing browser policies.
 
@@ -447,11 +447,11 @@ The Global Secure Access Windows client requires DNS over HTTPS to be disabled f
 
 ### Configure Firefox browser settings
 
-Admins can use [remediation scripts](/en-us/intune/intune-service/fundamentals/remediations) in Intune to disable DNS over HTTPS in the Firefox browser.
+Admins can use [remediation scripts](https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/remediations) in Intune to disable DNS over HTTPS in the Firefox browser.
 
 Make sure to configure these scripts to run in 64-bit PowerShell.
 
-![Screenshot of the tab for creating custom script settings, with the option for running the script in 64-bit PowerShell set to Yes.](media/how-to-install-windows-client/run-script-64-bit.png)
+![Screenshot of the tab for creating custom script settings, with the option for running the script in 64-bit PowerShell set to Yes.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/run-script-64-bit.png)
 
 Select the PowerShell scripts to expand them.
 
@@ -594,7 +594,7 @@ $utf8NoBomEncoding = New-Object System.Text.UTF8Encoding($false)
 2. The client is installed and silently signs you in with your Microsoft Entra credentials. If the silent sign-in fails, the installer prompts you to sign in manually.
 3. The connection icon turns green. Hover over it to open the client status notification, which should show as **Connected**.
 
-    ![Screenshot that shows a connected client.](media/how-to-install-windows-client/global-secure-access-client-installed-connected.png)
+    ![Screenshot that shows a connected client.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/global-secure-access-client-installed-connected.png)
 
 ## Client interface
 
@@ -608,7 +608,7 @@ The **Connections** view shows the client status and the channels configured for
 - To troubleshoot the client connection, you can use the information in the **Additional details** section.
 - To expand the section and view more information, select **Show more details**.
 
-![Screenshot of the Connections view of the Global Secure Access client interface.](media/how-to-install-windows-client/client-interface-connections.png)
+![Screenshot of the Connections view of the Global Secure Access client interface.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/client-interface-connections.png)
 
 ### Troubleshooting view
 
@@ -618,19 +618,19 @@ In the **Troubleshooting** view, you can:
 - Export and share logs with your IT admin.
 - Access the **Advanced diagnostics** tool, which provides an assortment of troubleshooting tools. (You can also open the **Advanced diagnostics** tool from the icon menu in the client's system tray.)
 
-![Screenshot of the Troubleshooting view of the Global Secure Access client interface.](media/how-to-install-windows-client/client-interface-troubleshooting.png)
+![Screenshot of the Troubleshooting view of the Global Secure Access client interface.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/client-interface-troubleshooting.png)
 
 ### Settings view
 
 Switch to the **Settings** view to check the installed version or access the Microsoft Privacy Statement.
 
-![Screenshot of the Settings view of the Global Secure Access client interface.](media/how-to-install-windows-client/client-interface-settings.png)
+![Screenshot of the Settings view of the Global Secure Access client interface.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/client-interface-settings.png)
 
 ## Client actions
 
 To view the available actions on the client menu, select the Global Secure Access icon in the system tray.
 
-![Screenshot that shows the complete list of Global Secure Access client actions.](media/how-to-install-windows-client/client-install-all-actions.png)
+![Screenshot that shows the complete list of Global Secure Access client actions.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/client-install-all-actions.png)
 
 Tip
 
@@ -651,24 +651,24 @@ The Global Secure Access actions on the client menu depend on your configuration
 
 Select the Global Secure Access icon to open the client status notification and view the status of each channel that you configured for the client.
 
-![Screenshot that shows a client status of Connected.](media/how-to-install-windows-client/install-windows-client-client-status.png)
+![Screenshot that shows a client status of Connected.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/install-windows-client-client-status.png)
 
 ### Client statuses in the system tray
 
 | Icon | Message | Description |
 | --- | --- | --- |
-| ![](media/how-to-install-windows-client/global-secure-access-client-icon-initializing.png) | Global Secure Access | The client is initializing and checking its connection to Global Secure Access. |
-| ![](media/how-to-install-windows-client/global-secure-access-client-icon-connected.png) | Global Secure Access - Connected | The client is connected to Global Secure Access. |
-| ![](media/how-to-install-windows-client/global-secure-access-client-icon-disabled.png) | Global Secure Access - Disabled | The client is disabled because services are offline or the user disabled the client. |
-| ![](media/how-to-install-windows-client/global-secure-access-client-icon-disconnected.png) | Global Secure Access - Disconnected | The client failed to connect to Global Secure Access. |
-| ![](media/how-to-install-windows-client/global-secure-access-client-icon-warning.png) | Global Secure Access - Some channels are unreachable | The client is partially connected to Global Secure Access. That is, the connection to at least one channel failed: Microsoft Entra, Microsoft 365, Private Access, Internet Access. |
-| ![](media/how-to-install-windows-client/global-secure-access-client-icon-warning.png) | Global Secure Access - Disabled by your organization | Your organization disabled the client. That is, all traffic forwarding profiles are disabled. |
-| ![](media/how-to-install-windows-client/global-secure-access-client-icon-warning.png) | Global Secure Access - Private Access is disabled | The user disabled Private Access on this device. |
-| ![](media/how-to-install-windows-client/global-secure-access-client-icon-warning.png) | Global Secure Access - could not connect to the Internet | The client couldn't detect an internet connection. The device is either connected to a network that doesn't have an internet connection or connected to a network that requires captive portal sign-in. |
+| ![](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/global-secure-access-client-icon-initializing.png) | Global Secure Access | The client is initializing and checking its connection to Global Secure Access. |
+| ![](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/global-secure-access-client-icon-connected.png) | Global Secure Access - Connected | The client is connected to Global Secure Access. |
+| ![](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/global-secure-access-client-icon-disabled.png) | Global Secure Access - Disabled | The client is disabled because services are offline or the user disabled the client. |
+| ![](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/global-secure-access-client-icon-disconnected.png) | Global Secure Access - Disconnected | The client failed to connect to Global Secure Access. |
+| ![](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/global-secure-access-client-icon-warning.png) | Global Secure Access - Some channels are unreachable | The client is partially connected to Global Secure Access. That is, the connection to at least one channel failed: Microsoft Entra, Microsoft 365, Private Access, Internet Access. |
+| ![](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/global-secure-access-client-icon-warning.png) | Global Secure Access - Disabled by your organization | Your organization disabled the client. That is, all traffic forwarding profiles are disabled. |
+| ![](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/global-secure-access-client-icon-warning.png) | Global Secure Access - Private Access is disabled | The user disabled Private Access on this device. |
+| ![](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/global-secure-access-client-icon-warning.png) | Global Secure Access - could not connect to the Internet | The client couldn't detect an internet connection. The device is either connected to a network that doesn't have an internet connection or connected to a network that requires captive portal sign-in. |
 
 ## Known limitations
 
-For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations).
+For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations.md).
 
 ## Troubleshooting
 
@@ -680,8 +680,8 @@ Administrators can modify the options on the Global Secure Access client menu by
 
 For more information on troubleshooting the Global Secure Access client, see the following articles:
 
-- [Troubleshoot the Global Secure Access client for Windows: Advanced diagnostics](troubleshoot-global-secure-access-client-advanced-diagnostics)
-- [Troubleshoot the Global Secure Access client for Windows: Health check tab](troubleshoot-global-secure-access-client-diagnostics-health-check)
+- [Troubleshoot the Global Secure Access client for Windows: Advanced diagnostics](troubleshoot-global-secure-access-client-advanced-diagnostics.md)
+- [Troubleshoot the Global Secure Access client for Windows: Health check tab](troubleshoot-global-secure-access-client-diagnostics-health-check.md)
 
 ## Security recommendations
 
@@ -739,7 +739,7 @@ Administrators can disable or enable Private Access for the user by setting the 
 | `IsPrivateAccessDisabledByUser` | `REG_DWORD` | `0x0` | Private Access is enabled on this device. Network traffic to private applications goes through Global Secure Access. |
 | `IsPrivateAccessDisabledByUser` | `REG_DWORD` | `0x1` | Private Access is disabled on this device. Network traffic to private applications goes directly to the network. |
 
-![Screenshot of the Registry Editor with the IsPrivateAccessDisabledByUser registry key highlighted.](media/how-to-install-windows-client/global-secure-access-registry-key-private-access-enabled.png)
+![Screenshot of the Registry Editor with the IsPrivateAccessDisabledByUser registry key highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/global-secure-access-registry-key-private-access-enabled.png)
 
 If the registry value doesn't exist, the default value is `0x0` and Private Access is enabled.
 
@@ -753,6 +753,6 @@ Administrators can show or hide specific buttons on the icon menu in the client'
 | `HideDisablePrivateAccessButton` | `REG_DWORD` | `0x0` - shown `0x1` - hidden | Hidden | Configure this setting to show or hide the **Disable Private Access** action. This option is for a scenario when the device is directly connected to the corporate network and the user prefers to access private applications directly through the network instead of through Global Secure Access. |
 | `HideDisableButton` | `REG_DWORD` | `0x0` - shown `0x1` - hidden | Shown | Configure this setting to show or hide the **Disable** action. When the action is visible, the user can disable the Global Secure Access client. The client remains disabled until the user enables it again. If the **Disable** action is hidden, a nonprivileged user can't disable the client. |
 
-![Screenshot of the Registry Editor with the HideSignOutButton and HideDisablePrivateAccessButton registry keys highlighted.](media/how-to-install-windows-client/global-secure-access-registry-key-private-hide-signout.png)
+![Screenshot of the Registry Editor with the HideSignOutButton and HideDisablePrivateAccessButton registry keys highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-windows-client/global-secure-access-registry-key-private-hide-signout.png)
 
-For more information, see [Guidance for configuring IPv6 in Windows for advanced users](/en-us/troubleshoot/windows-server/networking/configure-ipv6-in-windows).
+For more information, see [Guidance for configuring IPv6 in Windows for advanced users](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/configure-ipv6-in-windows).

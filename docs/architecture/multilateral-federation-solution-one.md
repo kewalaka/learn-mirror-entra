@@ -35,17 +35,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Solution 1 uses Microsoft Entra ID as the primary identity provider (IdP) for all applications. A managed service provides multilateral federation. In this example, Cirrus Bridge is the managed service for integration of Central Authentication Service (CAS) and multilateral federation apps.
 
-[![Diagram that shows Microsoft Entra integration with various application environments using Cirrus to provide a CAS bridge and a Security Assertion Markup Language (SAML) bridge.](media/multilateral-federation-solution-one/azure-ad-cirrus-bridge.png)](media/multilateral-federation-solution-one/cirrus-bridge.png#lightbox)
+[![Diagram that shows Microsoft Entra integration with various application environments using Cirrus to provide a CAS bridge and a Security Assertion Markup Language (SAML) bridge.](https://learn.microsoft.com/en-us/entra/architecture/media/multilateral-federation-solution-one/azure-ad-cirrus-bridge.png)](https://learn.microsoft.com/en-us/entra/architecture/media/multilateral-federation-solution-one/cirrus-bridge.png#lightbox)
 
-If you're also using an on-premises Active Directory instance, you can [configure Active Directory](../identity/hybrid/whatis-hybrid-identity) with hybrid identities. Implementing a solution of using Microsoft Entra ID with Cirrus Bridge provides:
+If you're also using an on-premises Active Directory instance, you can [configure Active Directory](../identity/hybrid/whatis-hybrid-identity.md) with hybrid identities. Implementing a solution of using Microsoft Entra ID with Cirrus Bridge provides:
 
 - **Security Assertion Markup Language (SAML) bridge:** Configure multilateral federation and participation in InCommon and eduGAIN. You can also use the SAML bridge to configure Microsoft Entra Conditional Access policies, app assignment, governance, and other features for each multilateral federation app.
 - **CAS bridge:** Provide protocol translation to support on-premises CAS apps to authenticate with Microsoft Entra ID. You can use the CAS bridge to configure Microsoft Entra Conditional Access policies, app assignment, and governance for all CAS apps as a whole.
 
 When you implement Microsoft Entra ID with Cirrus Bridge, you can take advantage of more capabilities in Microsoft Entra ID:
 
-- **Custom claims provider support:** With the [Microsoft Entra custom claims provider](../identity-platform/custom-claims-provider-overview), you can use an external attribute store (like an external LDAP directory) to add claims into tokens for individual apps. The custom claims provider uses a custom extension that calls an external REST API to fetch claims from external systems.
-- **Custom security attributes:** You can add custom attributes to objects in the directory and control who can read them. [Custom security attributes](../fundamentals/custom-security-attributes-overview) enable you to store more of your attributes directly in Microsoft Entra ID.
+- **Custom claims provider support:** With the [Microsoft Entra custom claims provider](../identity-platform/custom-claims-provider-overview.md), you can use an external attribute store (like an external LDAP directory) to add claims into tokens for individual apps. The custom claims provider uses a custom extension that calls an external REST API to fetch claims from external systems.
+- **Custom security attributes:** You can add custom attributes to objects in the directory and control who can read them. [Custom security attributes](../fundamentals/custom-security-attributes-overview.md) enable you to store more of your attributes directly in Microsoft Entra ID.
 
 ## Advantages
 
@@ -57,7 +57,7 @@ Here are some of the advantages of implementing Microsoft Entra ID with Cirrus B
     - Elimination of all on-premises identity components in a managed service can potentially lower your operational and administrative costs, reduce security risks, and free up resources for other efforts.
 - **Streamlined configuration, deployment, and support model**
 
-    - [Cirrus Bridge](../identity/saas-apps/cirrus-identity-bridge-for-azure-ad-tutorial) is registered in the Microsoft Entra app gallery.
+    - [Cirrus Bridge](../identity/saas-apps/cirrus-identity-bridge-for-azure-ad-tutorial.md) is registered in the Microsoft Entra app gallery.
     - You benefit from an established process for configuring and setting up the bridge solution.
     - Cirrus Identity provides continuous support.
 - **Conditional Access support for multilateral federation apps**
@@ -88,9 +88,9 @@ The following resources help with your migration to this solution architecture.
 
 | Migration resource | Description |
 | --- | --- |
-| [Resources for migrating applications to Microsoft Entra ID](../identity/enterprise-apps/migration-resources) | List of resources to help you migrate application access and authentication to Microsoft Entra ID |
-| [Microsoft Entra custom claims provider](../identity-platform/custom-claims-provider-overview) | Overview of the Microsoft Entra custom claims provider |
-| [Custom security attributes](../fundamentals/custom-security-attributes-manage) | Steps for managing access to custom security attributes |
-| [Microsoft Entra single sign-on integration with Cirrus Bridge](../identity/saas-apps/cirrus-identity-bridge-for-azure-ad-tutorial) | Tutorial to integrate Cirrus Bridge with Microsoft Entra ID |
+| [Resources for migrating applications to Microsoft Entra ID](../identity/enterprise-apps/migration-resources.md) | List of resources to help you migrate application access and authentication to Microsoft Entra ID |
+| [Microsoft Entra custom claims provider](../identity-platform/custom-claims-provider-overview.md) | Overview of the Microsoft Entra custom claims provider |
+| [Custom security attributes](../fundamentals/custom-security-attributes-manage.md) | Steps for managing access to custom security attributes |
+| [Microsoft Entra single sign-on integration with Cirrus Bridge](../identity/saas-apps/cirrus-identity-bridge-for-azure-ad-tutorial.md) | Tutorial to integrate Cirrus Bridge with Microsoft Entra ID |
 | [Cirrus Bridge overview](https://blog.cirrusidentity.com/documentation/azure-bridge-setup-rev-6.0) | Cirrus Identity documentation for configuring Cirrus Bridge with Microsoft Entra ID |
-| [Microsoft Entra multifactor authentication deployment considerations](../identity/authentication/howto-mfa-getstarted) | Guidance for configuring Microsoft Entra multifactor authentication |
+| [Microsoft Entra multifactor authentication deployment considerations](../identity/authentication/howto-mfa-getstarted.md) | Guidance for configuring Microsoft Entra multifactor authentication |

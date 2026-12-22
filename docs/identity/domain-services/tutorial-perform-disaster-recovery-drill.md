@@ -71,7 +71,7 @@ You need to perform these operations for each replica set in the Domain Services
 2. On the client machine, connect to one of the domain controllers using `nltest /sc_reset:[domain]\[domain controller name]`.
 3. In the Azure portal, go to the client virtual network peering and update the properties so that all traffic between the client and the replica set is blocked.
     1. Select the peered network that you want to update.
-    2. Select to block all network traffic that enters or leaves the virtual network. ![Screenshot of how to block traffic in the Azure portal](media/tutorial-perform-disaster-recovery-drill/block-traffic.png)
+    2. Select to block all network traffic that enters or leaves the virtual network. ![Screenshot of how to block traffic in the Azure portal](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-perform-disaster-recovery-drill/block-traffic.png)
 4. On the client machine, attempt to reestablish a secure connection with both domain controllers from step 2 using the same nltest command. These operations should fail as network connectivity is blocked.
 5. Run `Get-AdDomain` and `Get-AdForest` to get basic directory properties. These calls succeed because they're automatically going to one of the domain controllers in the other replica set.
 6. Reboot the client and sign-in with the same domain account. This shows that authentication is still working as expected and logins aren't blocked.

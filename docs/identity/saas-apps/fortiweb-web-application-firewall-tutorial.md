@@ -41,7 +41,7 @@ In this article, you learn how to integrate FortiWeb Web Application Firewall wi
 - Enable your users to be automatically signed-in to FortiWeb Web Application Firewall with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-FortiWeb Web Application Firewall is available in the following [national cloud deployments](/en-us/graph/deployments).
+FortiWeb Web Application Firewall is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - FortiWeb Web Application Firewall single sign-on (SSO) enabled subscription.
 
@@ -69,12 +69,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of FortiWeb Web Application Firewall into Microsoft Entra ID, you need to add FortiWeb Web Application Firewall from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **FortiWeb Web Application Firewall** in the search box.
 4. Select **FortiWeb Web Application Firewall** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for FortiWeb Web Application Firewall
 
@@ -93,12 +93,12 @@ To configure and test Microsoft Entra SSO with FortiWeb Web Application Firewall
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **FortiWeb Web Application Firewall** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pen icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     1. In the **Identifier (Entity ID)** text box, type a URL using the following pattern: `https://www.<CUSTOMER_DOMAIN>.com`
@@ -111,11 +111,11 @@ Follow these steps to enable Microsoft Entra SSO.
     `<FORTIWEB_NAME>` is a name identifier that's used later when supplying configuration to FortiWeb. Contact [FortiWeb Web Application Firewall support team](mailto:support@fortinet.com) to get the real URL values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure FortiWeb Web Application Firewall SSO
 
@@ -123,7 +123,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. Sign-in using the administrator credentials provided during the FortiWeb VM deployment.
 3. Perform the following steps in the following page.
 
-    ![Screenshot for SAML server page](media/fortiweb-web-application-firewall-tutorial/configure-sso.png)
+    ![Screenshot for SAML server page](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/fortiweb-web-application-firewall-tutorial/configure-sso.png)
 
     a. In the left-hand menu, select **User**.
 
@@ -147,7 +147,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. Sign-in using the administrator credentials provided during the FortiWeb VM deployment.
 3. Perform the following steps in the following page.
 
-    ![Screenshot for Site Publishing Rule](media/fortiweb-web-application-firewall-tutorial/site-publish-rule.png)
+    ![Screenshot for Site Publishing Rule](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/fortiweb-web-application-firewall-tutorial/site-publish-rule.png)
 
     a. In the left-hand menu, select **Application Delivery**.
 
@@ -179,7 +179,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. Sign-in using the administrator credentials provided during the FortiWeb VM deployment.
 3. Perform the following steps in the following page.
 
-    ![Screenshot for Site Publishing Policy](media/fortiweb-web-application-firewall-tutorial/site-publish-policy.png)
+    ![Screenshot for Site Publishing Policy](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/fortiweb-web-application-firewall-tutorial/site-publish-policy.png)
 
     a. In the left-hand menu, select **Application Delivery**.
 
@@ -213,7 +213,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 8. Next to **Site Publish**, select the site publishing policy you created earlier.
 9. Select **OK**.
 
-    ![Screenshot for site publish](media/fortiweb-web-application-firewall-tutorial/web-protection.png)
+    ![Screenshot for site publish](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/fortiweb-web-application-firewall-tutorial/web-protection.png)
 10. In the left-hand menu, select **Policy**.
 11. Under **Policy**, select **Server Policy**.
 12. Select the server policy used to publish the web site for which you wish to use Microsoft Entra ID for authentication.

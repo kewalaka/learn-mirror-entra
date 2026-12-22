@@ -48,9 +48,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - ProjectPlace single sign-on (SSO) enabled subscription.
 
@@ -64,12 +64,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of ProjectPlace into Microsoft Entra ID, you need to add ProjectPlace from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **ProjectPlace** in the search box.
 4. Select **ProjectPlace** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for ProjectPlace
 
@@ -88,26 +88,26 @@ To configure and test Microsoft Entra SSO with ProjectPlace, perform the followi
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **ProjectPlace** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, the application is pre-configured and the necessary URLs are already pre-populated with Azure. The user needs to save the configuration by selecting the **Save** button.
 6. If you wish to configure the application in **SP** initiated mode:
 
     In the **Sign on URL (Optional)** text box, type the URL: `https://service.projectplace.com`
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select copy **icon** to copy the **App Federation Metadata Url**, as per your requirement and save it in Notepad.
 
-    ![The Certificate download link](common/copy-metadataurl.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 8. On the **Set up ProjectPlace** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure ProjectPlace SSO
 
@@ -130,13 +130,13 @@ To enable Microsoft Entra users to sign in to ProjectPlace, you need to add them
 1. Sign in to your **ProjectPlace** company site as an admin.
 2. Go to **People**, and then select **Members**:
 
-    ![Go to People, and then select Members](media/projectplace-tutorial/members.png)
+    ![Go to People, and then select Members](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/projectplace-tutorial/members.png)
 3. Select **Add Member**:
 
-    ![Select Add Member](media/projectplace-tutorial/issues.png)
+    ![Select Add Member](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/projectplace-tutorial/issues.png)
 4. In the **Add Member** section, take the following steps.
 
-    ![Add Member section](media/projectplace-tutorial/account.png)
+    ![Add Member section](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/projectplace-tutorial/account.png)
 
     1. In the **New Members** box, enter the email address of a valid Microsoft Entra account that you want to add.
     2. Select **Send**.
@@ -160,4 +160,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, and you should be automatically signed in to the ProjectPlace for which you set up the SSO.
 
-You can also use Microsoft My Apps to test the application in any mode. When you select the ProjectPlace tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the ProjectPlace for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+You can also use Microsoft My Apps to test the application in any mode. When you select the ProjectPlace tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the ProjectPlace for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

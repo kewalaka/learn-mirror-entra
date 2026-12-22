@@ -54,10 +54,10 @@ To complete this tutorial, you need the following resources:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription that's synchronized with an on-premises directory using Microsoft Entra Connect.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
-    - If needed, [enable Microsoft Entra Connect for password hash synchronization](/en-us/azure/active-directory/hybrid/connect/how-to-connect-install-express).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [enable Microsoft Entra Connect for password hash synchronization](https://learn.microsoft.com/en-us/azure/active-directory/hybrid/connect/how-to-connect-install-express).
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
+    - If needed, [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
 
 ## Password hash synchronization using Microsoft Entra Connect
 
@@ -65,7 +65,7 @@ Microsoft Entra Connect is used to synchronize objects like user accounts and gr
 
 To authenticate users on the managed domain, Domain Services needs password hashes in a format that's suitable for NTLM and Kerberos authentication. Microsoft Entra ID doesn't store password hashes in the format that's required for NTLM or Kerberos authentication until you enable Domain Services for your tenant. For security reasons, Microsoft Entra ID also doesn't store any password credentials in clear-text form. Therefore, Microsoft Entra ID can't automatically generate these NTLM or Kerberos password hashes based on users' existing credentials.
 
-Microsoft Entra Connect can be configured to synchronize the required NTLM or Kerberos password hashes for Domain Services. Make sure that you have completed the steps to [enable Microsoft Entra Connect for password hash synchronization](/en-us/azure/active-directory/hybrid/connect/how-to-connect-install-express). If you had an existing instance of Microsoft Entra Connect, [download and update to the latest version](https://www.microsoft.com/download/details.aspx?id=47594) to make sure you can synchronize the legacy password hashes for NTLM and Kerberos. This functionality isn't available in early releases of Microsoft Entra Connect or with the legacy DirSync tool. Microsoft Entra Connect version *1.1.614.0* or later is required.
+Microsoft Entra Connect can be configured to synchronize the required NTLM or Kerberos password hashes for Domain Services. Make sure that you have completed the steps to [enable Microsoft Entra Connect for password hash synchronization](https://learn.microsoft.com/en-us/azure/active-directory/hybrid/connect/how-to-connect-install-express). If you had an existing instance of Microsoft Entra Connect, [download and update to the latest version](https://www.microsoft.com/download/details.aspx?id=47594) to make sure you can synchronize the legacy password hashes for NTLM and Kerberos. This functionality isn't available in early releases of Microsoft Entra Connect or with the legacy DirSync tool. Microsoft Entra Connect version *1.1.614.0* or later is required.
 
 Important
 
@@ -80,7 +80,7 @@ With Microsoft Entra Connect installed and configured to synchronize with Micros
 
     The **Type** indicates either *Windows Microsoft Entra ID (Microsoft)* for the Microsoft Entra connector or *Active Directory Domain Services* for the on-premises AD DS connector. Make a note of the connector names to use in the PowerShell script in the next step.
 
-    ![List the connector names in Sync Service Manager](media/tutorial-configure-password-hash-sync/service-sync-manager.png)
+    ![List the connector names in Sync Service Manager](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-configure-password-hash-sync/service-sync-manager.png)
 
     In this example screenshot, the following connectors are used:
 

@@ -46,29 +46,29 @@ Some examples of the policies you create with Defender for Cloud Apps include:
 - Use client certificates or device compliance to block access to specific applications from unmanaged devices.
 - Restrict user sessions from noncorporate networks. You can give restricted access to users accessing an application from outside your corporate network. For example, this restricted access can block the user from downloading sensitive documents.
 
-For more information, see [Protect apps with Microsoft Defender for Cloud Apps Conditional Access App Control](/en-us/defender-cloud-apps/proxy-intro-aad).
+For more information, see [Protect apps with Microsoft Defender for Cloud Apps Conditional Access App Control](https://learn.microsoft.com/en-us/defender-cloud-apps/proxy-intro-aad).
 
 ## Prerequisites
 
 - EMS E5 license, or Microsoft Entra ID P1 and Defender for Cloud Apps Standalone.
 - The on-premises application must use Kerberos Constrained Delegation (KCD).
-- Configure Microsoft Entra ID to use application proxy. Configuring application proxy includes preparing your environment and installing the private network connector. For a tutorial, see [Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application).
+- Configure Microsoft Entra ID to use application proxy. Configuring application proxy includes preparing your environment and installing the private network connector. For a tutorial, see [Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application.md).
 
 ## Add on-premises application to Microsoft Entra ID
 
-Add an on-premises application to Microsoft Entra ID. For a quickstart, see [Add an on-premises app to Microsoft Entra ID](application-proxy-add-on-premises-application). When adding the application, be sure to set two settings in the **Add your on-premises application** page so it works with Defender for Cloud Apps:
+Add an on-premises application to Microsoft Entra ID. For a quickstart, see [Add an on-premises app to Microsoft Entra ID](application-proxy-add-on-premises-application.md). When adding the application, be sure to set two settings in the **Add your on-premises application** page so it works with Defender for Cloud Apps:
 
 - **Pre Authentication**: Enter **Microsoft Entra ID**.
 - **Translate URLs in Application Body**: Choose **Yes**.
 
 ## Test the on-premises application
 
-After adding your application to Microsoft Entra ID, use the steps in [Test the application](application-proxy-add-on-premises-application#test-the-application) to add a user for testing, and test the sign-on.
+After adding your application to Microsoft Entra ID, use the steps in [Test the application](application-proxy-add-on-premises-application.md#test-the-application) to add a user for testing, and test the sign-on.
 
 ## Deploy Conditional Access App Control
 
-To configure your application with the Conditional Access Application Control, follow the instructions in [Deploy Conditional Access Application Control for Microsoft Entra apps](/en-us/defender-cloud-apps/proxy-deployment-aad).
+To configure your application with the Conditional Access Application Control, follow the instructions in [Deploy Conditional Access Application Control for Microsoft Entra apps](https://learn.microsoft.com/en-us/defender-cloud-apps/proxy-deployment-aad).
 
 ## Test Conditional Access App Control
 
-To test the deployment of Microsoft Entra applications with Conditional Access Application Control, follow the instructions in [Test the deployment for Microsoft Entra apps](/en-us/defender-cloud-apps/proxy-deployment-aad).
+To test the deployment of Microsoft Entra applications with Conditional Access Application Control, follow the instructions in [Test the deployment for Microsoft Entra apps](https://learn.microsoft.com/en-us/defender-cloud-apps/proxy-deployment-aad).

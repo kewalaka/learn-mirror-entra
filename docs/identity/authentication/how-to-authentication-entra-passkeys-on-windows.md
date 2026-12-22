@@ -82,8 +82,8 @@ If you're on a Microsoft Entra joined or Microsoft Entra registered device, sett
 
 ## Prerequisites for Microsoft Entra passkey on Windows
 
-- An account with at least [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator) permissions to configure authentication methods.
-- You need to [enable passkey sign-in](how-to-authentication-passkeys-fido2#enable-passkey-profiles) in the **Passkey (FIDO2)** policy in **Authentication methods** in the Microsoft Entra admin center.
+- An account with at least [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) permissions to configure authentication methods.
+- You need to [enable passkey sign-in](how-to-authentication-passkeys-fido2.md#enable-passkey-profiles) in the **Passkey (FIDO2)** policy in **Authentication methods** in the Microsoft Entra admin center.
 - Windows 10 or Windows 11
 - Device must support Windows Hello
 
@@ -104,18 +104,18 @@ Microsoft Entra passkey on Windows requires an Authentication Policy Administrat
 - The profile must target the specific Windows Hello AAGUIDs.
 - The profile can't **Enforce attestation**.
 
-1. Sign in to the Microsoft Entra admin center as at least an [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the Microsoft Entra admin center as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods**.
 3. On the **Authentication methods | Policies** page, select **Passkey (FIDO2)** &gt; **Configure**.
 4. Select **+ Add profile**.
 
-    [![Screenshot that shows how to add a passkey profile.](media/how-to-authentication-passkey-profiles/add-passkey-profile.png)](media/how-to-authentication-passkey-profiles/add-passkey-profile.png#lightbox)
+    [![Screenshot that shows how to add a passkey profile.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/add-passkey-profile.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/add-passkey-profile.png#lightbox)
 5. Enter a **Name** for the profile, such as **Entra passkey on Windows**.
 6. For **Passkey types**, select **Device-bound**.
 7. Select **Target specific AAGUIDS** and set **Behavior** to **Allow**.
 8. Select **+ Add AAGUID** &gt; **Windows Hello** and **Save**.
 
-    [![Screenshot of the passkey profile configuration settings showing Windows Hello AAGUIDs configuration options.](media/how-to-authentication-passkey-profiles/select-windows-hello.png)](media/how-to-authentication-passkey-profiles/select-windows-hello.png#lightbox)
+    [![Screenshot of the passkey profile configuration settings showing Windows Hello AAGUIDs configuration options.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/select-windows-hello.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/select-windows-hello.png#lightbox)
 
 ### Example: Allow Microsoft Authenticator and Windows Hello passkeys
 
@@ -129,7 +129,7 @@ To configure this profile:
 
 With this configuration, users can register passkeys with Microsoft Authenticator or with Windows Hello on Windows because both sets of AAGUIDs are in the allowed list.
 
-[![Screenshot of the Add passkey profile settings with Target specific AAGUIDs selected, Behavior set to Allow, and the Microsoft Authenticator and Windows Hello AAGUIDs added.](media/how-to-authentication-entra-passkeys-on-windows/authenticator-windows-passkey-profile.png)](media/how-to-authentication-entra-passkeys-on-windows/authenticator-windows-passkey-profile.png#lightbox)
+[![Screenshot of the Add passkey profile settings with Target specific AAGUIDs selected, Behavior set to Allow, and the Microsoft Authenticator and Windows Hello AAGUIDs added.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-entra-passkeys-on-windows/authenticator-windows-passkey-profile.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-entra-passkeys-on-windows/authenticator-windows-passkey-profile.png#lightbox)
 
 ### Example: Allow only Windows Hello Hardware Authenticators
 
@@ -143,20 +143,20 @@ To configure this restriction:
 
 With this configuration, users can register passkeys on Windows only when their device supports hardware-backed Windows Hello. Because the Windows Hello Software Authenticator AAGUID isn't in the allowed list, software-only registrations are blocked.
 
-[![Screenshot of the Add passkey profile settings with Target specific AAGUIDs selected, Behavior set to Allow, and the Windows Hello Hardware Authenticator and Windows Hello VBS Hardware Authenticator AAGUIDs added.](media/how-to-authentication-entra-passkeys-on-windows/high-assurance-passkey-profile.png)](media/how-to-authentication-entra-passkeys-on-windows/high-assurance-passkey-profile.png#lightbox)
+[![Screenshot of the Add passkey profile settings with Target specific AAGUIDs selected, Behavior set to Allow, and the Windows Hello Hardware Authenticator and Windows Hello VBS Hardware Authenticator AAGUIDs added.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-entra-passkeys-on-windows/high-assurance-passkey-profile.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-entra-passkeys-on-windows/high-assurance-passkey-profile.png#lightbox)
 
 ## Enable and target groups for a profile for Microsoft Entra passkeys on Windows
 
-1. Sign in to the Microsoft Entra admin center as at least an [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the Microsoft Entra admin center as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods**.
 3. On the **Authentication methods | Policies** page, select **Passkey (FIDO2)** &gt; **Enable and target**.
 4. On the **Enable and Target** tab, make sure **Enable** is **On**.
 5. Select **Add target**, and choose **All users** or **Select targets** to choose specific groups.
 
-    [![Screenshot that shows how to add a target for a passkey profile.](media/how-to-authentication-passkey-profiles/add-target.png)](media/how-to-authentication-passkey-profiles/add-target.png#lightbox)
+    [![Screenshot that shows how to add a target for a passkey profile.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/add-target.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/add-target.png#lightbox)
 6. Select the profile for Microsoft Entra passkey on Windows, and select **Save**.
 
-    [![Screenshot that shows how to enable and target a profile for Microsoft Entra passkey on Windows.](media/how-to-authentication-passkey-profiles/enable-target-windows.png)](media/how-to-authentication-passkey-profiles/enable-target-windows.png#lightbox)
+    [![Screenshot that shows how to enable and target a profile for Microsoft Entra passkey on Windows.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/enable-target-windows.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/enable-target-windows.png#lightbox)
 
 ## FAQ
 
@@ -184,10 +184,10 @@ Users can't register a passkey on Windows if a Windows Hello for Business creden
 
 After an admin creates the Windows passkey profile, users can register a passkey directly into the local Windows Hello container on their device.
 
-For registration steps, see [Register a Microsoft Entra passkey on Windows](how-to-register-entra-passkey-windows).
+For registration steps, see [Register a Microsoft Entra passkey on Windows](how-to-register-entra-passkey-windows.md).
 
 ## Sign in with a Microsoft Entra passkey on Windows
 
 After registration, users can sign in to Microsoft Entra ID by using the passkey stored in Windows Hello on their device.
 
-For sign-in steps, see [Sign in with a Microsoft Entra passkey on Windows](how-to-sign-in-entra-passkey-windows).
+For sign-in steps, see [Sign in with a Microsoft Entra passkey on Windows](how-to-sign-in-entra-passkey-windows.md).

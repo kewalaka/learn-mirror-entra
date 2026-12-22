@@ -35,11 +35,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article provides guidance on how to use Azure Monitor workbooks to obtain a list of all apps that use ADAL in your tenant.
 
-Azure Active Directory Authentication Library (ADAL) has been deprecated. We strongly recommend migrating to the Microsoft Authentication Library (MSAL), which replaces ADAL. Microsoft **no longer releases new features and security fixes on ADAL**. Applications using ADAL won't be able to utilize the latest security features, leaving them vulnerable to future security threats. If you have existing applications that use ADAL, be sure to [migrate them to MSAL](msal-migration).
+Azure Active Directory Authentication Library (ADAL) has been deprecated. We strongly recommend migrating to the Microsoft Authentication Library (MSAL), which replaces ADAL. Microsoft **no longer releases new features and security fixes on ADAL**. Applications using ADAL won't be able to utilize the latest security features, leaving them vulnerable to future security threats. If you have existing applications that use ADAL, be sure to [migrate them to MSAL](msal-migration.md).
 
 ## Sign-ins workbook
 
-Workbooks are a set of queries that collect and visualize information that is available in Microsoft Entra logs. [Learn more about the sign-in logs schema here](../identity/monitoring-health/reference-azure-monitor-sign-ins-log-schema).
+Workbooks are a set of queries that collect and visualize information that is available in Microsoft Entra logs. [Learn more about the sign-in logs schema here](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-azure-monitor-sign-ins-log-schema).
 
 The Sign-ins Workbook in the Microsoft Entra admin center consolidates logs from various types of sign-in events, including interactive, non-interactive, and service principal sign-ins. This aggregation offers detailed insights into the usage of ADAL applications across your tenant to help you fully understand and manage migration of your ADAL applications.
 
@@ -49,7 +49,7 @@ Below, we provide comprehensive instructions on accessing the workbook and subse
 
 Microsoft Entra ID doesn't send sign-in events to Azure Monitor by default, which the Sign-ins Workbook in Azure Monitor requires.
 
-Configure AD to send sign-in events to Azure Monitor by following the steps in [Integrate your Microsoft Entra sign-in and audit logs with Azure Monitor](../identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs). In the **Diagnostic settings** configuration step, select the **SignInLogs** check box.
+Configure AD to send sign-in events to Azure Monitor by following the steps in [Integrate your Microsoft Entra sign-in and audit logs with Azure Monitor](../identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md). In the **Diagnostic settings** configuration step, select the **SignInLogs** check box.
 
 No sign-in event that occurred *before* you configure Microsoft Entra ID to send the events to Azure Monitor will appear in the Sign-ins workbook.
 
@@ -57,25 +57,25 @@ No sign-in event that occurred *before* you configure Microsoft Entra ID to send
 
 Once you integrate your Microsoft Entra sign-in and audit logs with Azure Monitor as specified in the Azure Monitor integration, access the sign-ins workbook:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Workbooks**.
 3. In the **Usage** section, open the **Sign-ins** workbook.
 
-![Screenshot of the Microsoft Entra admin center workbooks interface highlighting the sign-ins workbook.](media/howto-get-list-of-all-auth-library-apps/sign-in-workbook.png)
+![Screenshot of the Microsoft Entra admin center workbooks interface highlighting the sign-ins workbook.](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-get-list-of-all-auth-library-apps/sign-in-workbook.png)
 
 ## Step 3: Identify apps that use ADAL
 
 The table at the bottom of the Sign-ins workbook page lists ADAL apps active in last 30 days. You can also export a list of these apps by selecting the download button. Update these apps to use MSAL.
 
-![Screenshot of sign-ins workbook displaying active apps that use Active Directory Authentication Library.](media/howto-get-list-of-all-auth-library-apps/active-apps-using-adal.png)
+![Screenshot of sign-ins workbook displaying active apps that use Active Directory Authentication Library.](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-get-list-of-all-auth-library-apps/active-apps-using-adal.png)
 
 If there are no apps using ADAL, this section of workbook displays a view as shown:
 
-![Screenshot of sign-ins workbook when no app is using Active Directory Authentication Library.](media/howto-get-list-of-all-auth-library-apps/no-active-apps-using-adal.png)
+![Screenshot of sign-ins workbook when no app is using Active Directory Authentication Library.](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-get-list-of-all-auth-library-apps/no-active-apps-using-adal.png)
 
 The following section of the workbook shows all the apps sign-in data. This includes total number of apps and sign-in activities including location and device.
 
-![Screenshot of sign-ins workbook showing detailed sign-in information for your apps.](media/howto-get-list-of-all-auth-library-apps/all-apps-sign-in-data.png)
+![Screenshot of sign-ins workbook showing detailed sign-in information for your apps.](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-get-list-of-all-auth-library-apps/all-apps-sign-in-data.png)
 
 ## Step 4: Dive deep to analyze application usage and authentication data
 
@@ -97,36 +97,36 @@ Once you've identified the applications using ADAL, proceed with updating them t
 
 **Single-page app (SPA)**
 
-- [ADAL.js to MSAL.js](msal-compare-msal-js-and-adal-js)
+- [ADAL.js to MSAL.js](msal-compare-msal-js-and-adal-js.md)
 
 **Web app**
 
-- [ADAL Node to MSAL Node](msal-node-migration)
-- [ADAL.NET to MSAL.NET](/en-us/entra/msal/dotnet/how-to/msal-net-migration)
+- [ADAL Node to MSAL Node](msal-node-migration.md)
+- [ADAL.NET to MSAL.NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/msal-net-migration)
 
 **Web API**
 
-- [ADAL Java to MSAL Java](/en-us/entra/msal/java/advanced/migrate-adal-msal-java)
-- [ADAL Python to MSAL Python](/en-us/entra/msal/python/advanced/migrate-python-adal-msal)
-- [ADAL.NET to MSAL.NET](/en-us/entra/msal/dotnet/how-to/msal-net-migration)
+- [ADAL Java to MSAL Java](https://learn.microsoft.com/en-us/entra/msal/java/advanced/migrate-adal-msal-java)
+- [ADAL Python to MSAL Python](https://learn.microsoft.com/en-us/entra/msal/python/advanced/migrate-python-adal-msal)
+- [ADAL.NET to MSAL.NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/msal-net-migration)
 
 **Desktop app**
 
-- [ADAL Java to MSAL Java](/en-us/entra/msal/java/advanced/migrate-adal-msal-java)
-- [ADAL Python to MSAL Python](/en-us/entra/msal/python/advanced/migrate-python-adal-msal)
-- [ADAL.NET to MSAL.NET](/en-us/entra/msal/dotnet/how-to/msal-net-migration)
+- [ADAL Java to MSAL Java](https://learn.microsoft.com/en-us/entra/msal/java/advanced/migrate-adal-msal-java)
+- [ADAL Python to MSAL Python](https://learn.microsoft.com/en-us/entra/msal/python/advanced/migrate-python-adal-msal)
+- [ADAL.NET to MSAL.NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/msal-net-migration)
 
 **Mobile app**
 
-- [ADAL.Android to MSAL.Android](migrate-android-adal-msal)
-- [ADAL.iOS to MSAL.iOS](/en-us/entra/msal/objc/migrate-objc-adal-msal)
+- [ADAL.Android to MSAL.Android](https://learn.microsoft.com/en-us/entra/identity-platform/migrate-android-adal-msal)
+- [ADAL.iOS to MSAL.iOS](https://learn.microsoft.com/en-us/entra/msal/objc/migrate-objc-adal-msal)
 
 **Service / daemon app**
 
-- [ADAL Python to MSAL Python](/en-us/entra/msal/python/advanced/migrate-python-adal-msal)
-- [ADAL.NET to MSAL.NET](/en-us/entra/msal/dotnet/how-to/msal-net-migration)
-- [ADAL Node to MSAL Node](msal-node-migration)
-- [ADAL Java to MSAL Java](/en-us/entra/msal/java/advanced/migrate-adal-msal-java)
+- [ADAL Python to MSAL Python](https://learn.microsoft.com/en-us/entra/msal/python/advanced/migrate-python-adal-msal)
+- [ADAL.NET to MSAL.NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/msal-net-migration)
+- [ADAL Node to MSAL Node](msal-node-migration.md)
+- [ADAL Java to MSAL Java](https://learn.microsoft.com/en-us/entra/msal/java/advanced/migrate-adal-msal-java)
 
 ## Step 6: Monitor to validate successful migration
 

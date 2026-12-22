@@ -35,17 +35,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra ID and SAP SuccessFactors integration reference - Microsoft Entra ID
 
-[Microsoft Entra user provisioning service](user-provisioning) integrates with [SAP SuccessFactors Employee Central](https://www.sap.com/products/hcm/employee-central-payroll.html) to manage the identity life cycle of users. Microsoft Entra ID offers three prebuilt integrations:
+[Microsoft Entra user provisioning service](user-provisioning.md) integrates with [SAP SuccessFactors Employee Central](https://www.sap.com/products/hcm/employee-central-payroll.html) to manage the identity life cycle of users. Microsoft Entra ID offers three prebuilt integrations:
 
-- [SuccessFactors to on-premises Active Directory user provisioning](../saas-apps/sap-successfactors-inbound-provisioning-tutorial)
-- [SuccessFactors to Microsoft Entra user provisioning](../saas-apps/sap-successfactors-inbound-provisioning-cloud-only-tutorial)
-- [SuccessFactors Writeback](../saas-apps/sap-successfactors-writeback-tutorial)
+- [SuccessFactors to on-premises Active Directory user provisioning](../saas-apps/sap-successfactors-inbound-provisioning-tutorial.md)
+- [SuccessFactors to Microsoft Entra user provisioning](../saas-apps/sap-successfactors-inbound-provisioning-cloud-only-tutorial.md)
+- [SuccessFactors Writeback](../saas-apps/sap-successfactors-writeback-tutorial.md)
 
 This article explains how the integration works and how you can customize the provisioning behavior for different HR scenarios.
 
-For SAP SuccessFactors inbound provisioning, you can configure optional single-valued source attributes to clear their mapped target attributes when SAP SuccessFactors returns a null or empty value. For configuration and verification guidance, see [Clear attribute values (Preview)](clear-attribute-values).
+For SAP SuccessFactors inbound provisioning, you can configure optional single-valued source attributes to clear their mapped target attributes when SAP SuccessFactors returns a null or empty value. For configuration and verification guidance, see [Clear attribute values (Preview)](clear-attribute-values.md).
 
-Microsoft Entra also supports single-sign on to SuccessFactors. For more information, see [Microsoft Entra single sign-on (SSO) integration with SuccessFactors](../saas-apps/successfactors-tutorial).
+Microsoft Entra also supports single-sign on to SuccessFactors. For more information, see [Microsoft Entra single sign-on (SSO) integration with SuccessFactors](../saas-apps/successfactors-tutorial.md).
 
 ## Establishing connectivity
 
@@ -183,7 +183,7 @@ To retrieve more attributes, follow the steps listed:
     If the **Edit attribute list for SuccessFactors** option doesn't show in the Microsoft Entra admin center, use the URL *https://portal.azure.com/?Microsoft_AAD_IAM_forceSchemaEditorEnabled=true* to access the page.
 3. The **API expression** column in this view displays the JSONPath expressions used by the connector.
 
-![API-Expression](media/sap-successfactors-integration-reference/jsonpath-api-expressions.png#lightbox)
+![API-Expression](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/sap-successfactors-integration-reference/jsonpath-api-expressions.png#lightbox)
 4. You can either edit an existing JSONPath value or add a new attribute with a valid JSONPath expression to the schema.
 
 The next section provides a list of common scenarios for editing the JSONPath values.
@@ -222,7 +222,7 @@ This section covers how you can customize the provisioning app for the following
 
 ### Retrieving more attributes
 
-The default Microsoft Entra SuccessFactors provisioning app schema ships with [90+ predefined attributes](sap-successfactors-attribute-reference). To add more SuccessFactors attributes to the provisioning schema, use the steps listed:
+The default Microsoft Entra SuccessFactors provisioning app schema ships with [90+ predefined attributes](sap-successfactors-attribute-reference.md). To add more SuccessFactors attributes to the provisioning schema, use the steps listed:
 
 1. Use the OData query to retrieve data for a valid test user from Employee Central.
 
@@ -303,7 +303,7 @@ Use the steps to update your mapping to retrieve these codes.
     | SuccessFactors to Active Directory User Provisioning | `accountDisabled` | `Switch([emplStatus], "True", "A", "False", "U", "False", "P", "False")` |
     | SuccessFactors to Microsoft Entra user provisioning | `accountEnabled` | `Switch([emplStatus], "False", "A", "True", "U", "True", "P", "True")` |
 6. Save the changes.
-7. Test the configuration using [provision on demand](provision-on-demand).
+7. Test the configuration using [provision on demand](provision-on-demand.md).
 8. After confirming that sync works as expected, restart the provisioning job.
 
 ### Handling worker conversion and rehiring scenarios
@@ -323,24 +323,24 @@ You can handle both scenarios so that the new employment data shows up when a co
 2. Select the **Advanced Options** dropdown and then select **Edit schema** to open the schema editor.
 
 > 
-> ![Screenshot shows the Review your schema here link that opens the schema editor.](media/sap-successfactors-integration-reference/review-schema.png#lightbox)
+> ![Screenshot shows the Review your schema here link that opens the schema editor.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/sap-successfactors-integration-reference/review-schema.png#lightbox)
 3. Click on the **Download** link to save a copy of the schema before editing.
 
 > 
-> ![Screenshot shows the Schema editor with Download select to save a copy of the schema.](media/sap-successfactors-integration-reference/download-schema.png#lightbox)
+> ![Screenshot shows the Schema editor with Download select to save a copy of the schema.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/sap-successfactors-integration-reference/download-schema.png#lightbox)
 4. In the schema editor, press Ctrl-H key to open the find-replace control.
 5. In the find text box, copy, and paste the value `$.employmentNav.results[0]`
 6. In the replace text box, copy, and paste the value `$.employmentNav.results[-1:]`. This JSONPath expression returns the latest *EmpEmployment* record.
 
 > 
-> ![find-replace-conversion](media/sap-successfactors-integration-reference/find-replace-conversion-scenario.png#lightbox)
+> ![find-replace-conversion](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/sap-successfactors-integration-reference/find-replace-conversion-scenario.png#lightbox)
 7. Click on the "replace all" option to update the schema.
 8. Save the schema.
 9. The above process updates all JSONPath expressions as follows:
 
     - Old JSONPath: `$.employmentNav.results[0].jobInfoNav.results[0].departmentNav.name_localized`
     - New JSONPath: `$.employmentNav.results[-1:].jobInfoNav.results[0].departmentNav.name_localized`
-10. Test the configuration using [provision on demand](provision-on-demand).
+10. Test the configuration using [provision on demand](provision-on-demand.md).
 11. After confirming that sync works as expected, restart the provisioning job.
 
 Note
@@ -375,7 +375,7 @@ This section describes how you can update the JSONPath settings to definitely re
     | SuccessFactors to Active Directory User Provisioning | `accountDisabled` | `Switch([activeEmploymentsCount], "False", "0", "True")` | `Switch([emplStatus], "True", "A", "False", "U", "False", "P", "False")` |
     | SuccessFactors to Microsoft Entra user provisioning | `accountEnabled` | `Switch([activeEmploymentsCount], "True", "0", "False")` | `Switch([emplStatus], "False", "A", "True", "U", "True", "P", "True")` |
 11. Save your changes. 1.
-12. Test the configuration using [provision on demand](provision-on-demand).
+12. Test the configuration using [provision on demand](provision-on-demand.md).
 13. After confirming that sync works as expected, restart the provisioning job.
 
 ### Handling global assignment scenario
@@ -406,7 +406,7 @@ To fetch attributes belonging to the standard assignment and global assignment u
 
     - `IIF(IsPresent([globalAssignmentDepartment]),[globalAssignmentDepartment],[department])`
 14. Save the mapping.
-15. Test the configuration using [provision on demand](provision-on-demand).
+15. Test the configuration using [provision on demand](provision-on-demand.md).
 16. After confirming that sync works as expected, restart the provisioning job.
 
 ### Handling concurrent jobs scenario
@@ -418,7 +418,7 @@ When a user in Employee Central has concurrent/multiple jobs, there are two *Emp
 3. Let's say you want to pull the department associated with job 1 and job 2.The predefined attribute *department* already fetches the value of department for the first job. You can define a new attribute called *secondJobDepartment* and set the JSONPath expression to `$.employmentNav.results[1].jobInfoNav.results[0].departmentNav.name_localized`
 4. You can now either flow both department values to Active Directory attributes or selectively flow a value using expression mapping.
 5. Save the mapping.
-6. Test the configuration using [provision on demand](provision-on-demand).
+6. Test the configuration using [provision on demand](provision-on-demand.md).
 7. After confirming that sync works as expected, restart the provisioning job.
 
 ### Retrieving position details
@@ -482,7 +482,7 @@ Usually the *personIdExternal* attribute value in SuccessFactors matches the *us
 
 1. Open the SuccessFactors to Microsoft Entra user provisioning app or SuccessFactors to on-premises AD user provisioning app.
 2. Ensure that `extensionAttribute[1-15]` in Microsoft Entra ID always stores the `userId` of every worker's active employment record. The record maps SuccessFactors `userId` attribute to `extensionAttribute[1-15]` in Microsoft Entra ID. 
-![Inbound UserID attribute mapping](media/sap-successfactors-integration-reference/inbound-userid-attribute-mapping.png)
+![Inbound UserID attribute mapping](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/sap-successfactors-integration-reference/inbound-userid-attribute-mapping.png)
 3. For guidance regarding JSONPath settings, refer to the section Handling worker conversion and rehiring scenarios to ensure the *userId* value of the active employment record flows into Microsoft Entra ID.
 4. Save the mapping.
 5. Run the provisioning job to ensure that the *userId* values flow into Microsoft Entra ID. 
@@ -491,13 +491,13 @@ Usually the *personIdExternal* attribute value in SuccessFactors matches the *us
     If you're using SuccessFactors to on-premises Active Directory user provisioning, configure Microsoft Entra Connect to sync the *userId* attribute value from on-premises Active Directory to Microsoft Entra ID.
 6. Open the SuccessFactors Writeback app in the Azure portal.
 7. Map the desired *extensionAttribute* that contains the userId value to the SuccessFactors *userId* attribute. 
-![Writeback UserID attribute mapping](media/sap-successfactors-integration-reference/userid-attribute-mapping.png)
+![Writeback UserID attribute mapping](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/sap-successfactors-integration-reference/userid-attribute-mapping.png)
 8. Save the mapping.
 9. Go to *Attribute mapping -&gt; Advanced -&gt; Review Schema* to open the JSON schema editor.
 10. Download a copy of the schema as backup.
 11. In the schema editor, hit Ctrl-F and search for the JSON node containing the userId mapping, where it's mapped to a source Microsoft Entra attribute.
 12. Update the flowBehavior attribute from "FlowWhenChanged" to "FlowAlways" as shown. 
-![Mapping flow behavior update](media/sap-successfactors-integration-reference/mapping-flow-behavior-update.png)
+![Mapping flow behavior update](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/sap-successfactors-integration-reference/mapping-flow-behavior-update.png)
 13. Save the mapping and test the write-back scenario with provisioning-on-demand.
 
 ### Unsupported scenarios for phone and email write-back

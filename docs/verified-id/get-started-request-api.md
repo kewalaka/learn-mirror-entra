@@ -40,11 +40,11 @@ Microsoft Entra Verified ID includes the Request Service REST API. This API allo
 
 Your application needs to include a valid access token with the required permissions so that it can access the Request Service REST API. Access tokens issued by the Microsoft identity platform contain information (scopes) that the Request Service REST API uses to validate the caller. An access token ensures that the caller has the proper permissions to perform the operation they're requesting.
 
-To get an access token, your app must be registered with the Microsoft identity platform and be authorized by an administrator for access to the Request Service REST API. If you haven't registered the *verifiable-credentials-app* application, see [how to register the app](verifiable-credentials-configure-tenant) and then [generate an application secret](verifiable-credentials-configure-issuer).
+To get an access token, your app must be registered with the Microsoft identity platform and be authorized by an administrator for access to the Request Service REST API. If you haven't registered the *verifiable-credentials-app* application, see [how to register the app](verifiable-credentials-configure-tenant.md) and then [generate an application secret](verifiable-credentials-configure-issuer.md).
 
 ### Get an access token
 
-Use the [OAuth 2.0 client credentials grant flow](../identity-platform/v2-oauth2-client-creds-grant-flow) to acquire the access token by using the Microsoft identity platform. Use a trusted library for this purpose. This tutorial uses the Microsoft Authentication Library ([MSAL](../identity-platform/msal-overview)). MSAL simplifies adding authentication and authorization to an app that can call a secure web API.
+Use the [OAuth 2.0 client credentials grant flow](../identity-platform/v2-oauth2-client-creds-grant-flow.md) to acquire the access token by using the Microsoft identity platform. Use a trusted library for this purpose. This tutorial uses the Microsoft Authentication Library ([MSAL](../identity-platform/msal-overview.md)). MSAL simplifies adding authentication and authorization to an app that can call a secure web API.
 
 # [HTTP](#tab/http)
 ```http
@@ -144,19 +144,19 @@ In the preceding code, provide the following parameters:
 
 | Parameter | Condition | Description |
 | --- | --- | --- |
-| Authority | Required | The directory tenant the application plans to operate against. For example: `https://login.microsoftonline.com/{your-tenant}`. (Replace `your-tenant` with your [tenant ID or name](/en-us/azure/active-directory-b2c/tenant-management-read-tenant-name).) |
+| Authority | Required | The directory tenant the application plans to operate against. For example: `https://login.microsoftonline.com/{your-tenant}`. (Replace `your-tenant` with your [tenant ID or name](https://learn.microsoft.com/en-us/azure/active-directory-b2c/tenant-management-read-tenant-name).) |
 | Client ID | Required | The application ID that's assigned to your app. You can find this information in the Azure portal, where you registered your app. |
 | Client secret | Required | The client secret that you generated for your app. |
 | Scopes | Required | Must be set to `3db474b9-6a0c-4840-96ac-1fceb342124f/.default`. This setting produces an access token with a **roles** claim of `VerifiableCredential.Create.All`. |
 
 For more information about how to get an access token by using a console app's identity, see one of the following articles:
 
-- [C#](../identity-platform/quickstart-daemon-app-call-api)
-- [Python](../identity-platform/quickstart-v2-python-daemon)
-- [Node.js](../identity-platform/quickstart-v2-nodejs-console)
-- [Java](../identity-platform/quickstart-v2-java-daemon)
+- [C#](../identity-platform/quickstart-daemon-app-call-api.md)
+- [Python](../identity-platform/quickstart-v2-python-daemon.md)
+- [Node.js](../identity-platform/quickstart-v2-nodejs-console.md)
+- [Java](../identity-platform/quickstart-v2-java-daemon.md)
 
-You can also [request a token with a certificate](../identity-platform/v2-oauth2-client-creds-grant-flow) instead of a client secret.
+You can also [request a token with a certificate](../identity-platform/v2-oauth2-client-creds-grant-flow.md) instead of a client secret.
 
 # [HTTP](#tab/http)
 ```http
@@ -292,14 +292,14 @@ To issue or verify a verifiable credential:
     Authorization: Bearer <token>
     ```
 3. Set the `Content-Type` header to `application/json`.
-4. Prepare and attach the [issuance](issuance-request-api#issuance-request-payload) or [presentation](presentation-request-api#presentation-request-payload) request payload to the request body.
+4. Prepare and attach the [issuance](issuance-request-api.md#issuance-request-payload) or [presentation](presentation-request-api.md#presentation-request-payload) request payload to the request body.
 5. Submit the request to the Request Service REST API.
 
-The Request Service API returns an HTTP Status Code `201 Created` on a successful call. If the API call returns an error, check the [error reference documentation](error-codes).
+The Request Service API returns an HTTP Status Code `201 Created` on a successful call. If the API call returns an error, check the [error reference documentation](error-codes.md).
 
 ## Issuance request example
 
-The following example demonstrates a verifiable credentials issuance request. For information about the payload, see [Request Service REST API issuance specification](issuance-request-api).
+The following example demonstrates a verifiable credentials issuance request. For information about the payload, see [Request Service REST API issuance specification](issuance-request-api.md).
 
 ```http
 POST https://verifiedid.did.msidentity.com/v1.0/verifiableCredentials/createIssuanceRequest
@@ -339,7 +339,7 @@ Issuance request using the `idTokenHint` attestation flow:
 ```
 
 # [With expiry date](#tab/expirydate)
-Issuance request using the `idTokenHint` attestation flow that [sets the expiry date](issuance-request-api#issuance-request-payload):
+Issuance request using the `idTokenHint` attestation flow that [sets the expiry date](issuance-request-api.md#issuance-request-payload):
 
 ```json
 {
@@ -379,7 +379,7 @@ For the complete code, see one of the following code samples:
 
 ## Presentation request example
 
-The following example demonstrates a verifiable credentials presentation request. For information about the payload, see [Request Service REST API presentation specification](presentation-request-api).
+The following example demonstrates a verifiable credentials presentation request. For information about the payload, see [Request Service REST API presentation specification](presentation-request-api.md).
 
 ```http
 POST https://verifiedid.did.msidentity.com/v1.0/verifiableCredentials/createPresentationRequest
@@ -425,7 +425,7 @@ Presentation request for a credential with a certain type and issuer:
 ```
 
 # [With claims constraints](#tab/constraints)
-Presentation request with [claims constraints](presentation-request-api#constraints-type):
+Presentation request with [claims constraints](presentation-request-api.md#constraints-type):
 
 ```json
 {
@@ -515,11 +515,11 @@ For the complete code, see one of the following code samples:
 
 ## Callback events
 
-The request payload contains the [issuance](issuance-request-api#callback-events) and [presentation](presentation-request-api#callback-events) callback endpoint. The endpoint is part of your web application and should be publicly available via the HTTPS protocol. The Request Service API calls your endpoint to inform your app on certain events. For example, such events might be when a user scans the QR code, uses the deep link to the authenticator app, or finishes the presentation process.
+The request payload contains the [issuance](issuance-request-api.md#callback-events) and [presentation](presentation-request-api.md#callback-events) callback endpoint. The endpoint is part of your web application and should be publicly available via the HTTPS protocol. The Request Service API calls your endpoint to inform your app on certain events. For example, such events might be when a user scans the QR code, uses the deep link to the authenticator app, or finishes the presentation process.
 
 The following diagram describes the call your app makes to the Request Service REST API and the callbacks to your application.
 
-![Diagram that shows the call to the API and the callback events.](media/get-started-request-api/callback-events.png)
+![Diagram that shows the call to the API and the callback events.](https://learn.microsoft.com/en-us/entra/verified-id/media/get-started-request-api/callback-events.png)
 
 Configure your endpoint to listen to incoming HTTP POST requests. The following code snippet demonstrates how to handle the issuance callback HTTP request and how to update the UI accordingly:
 

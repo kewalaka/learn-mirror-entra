@@ -39,7 +39,7 @@ The objective of this article is to demonstrate the steps to be performed in Inf
 
 Note
 
-This article describes a connector built on top of the Microsoft Entra user Provisioning Service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+This article describes a connector built on top of the Microsoft Entra user Provisioning Service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 ## Prerequisites
 
@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
     - One of the following roles:
-        - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-        - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-        - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+        - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+        - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+        - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 - [An Infor CloudSuite tenant](https://www.infor.com/products)
 - A user account in Infor CloudSuite with Admin permissions.
 
@@ -59,7 +59,7 @@ Microsoft Entra ID uses a concept called *assignments* to determine which users 
 
 Before configuring and enabling automatic user provisioning, you should decide which users and/or groups in Microsoft Entra ID need access to Infor CloudSuite. Once decided, you can assign these users and/or groups to Infor CloudSuite by following the instructions here:
 
-- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal)
+- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal.md)
 
 ## Important tips for assigning users to Infor CloudSuite
 
@@ -70,21 +70,21 @@ Before configuring and enabling automatic user provisioning, you should decide w
 
 1. Sign in to your [Infor CloudSuite Admin Console](https://www.infor.com/customer-center). Select the user icon and then navigate to **user management**.
 
-    ![Infor CloudSuite Admin Console](media/infor-cloudsuite-provisioning-tutorial/admin.png)
+    ![Infor CloudSuite Admin Console](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/infor-cloudsuite-provisioning-tutorial/admin.png)
 2. Select the menu icon on the left top corner of the screen. Select **Manage**.
 
-    ![Infor CloudSuite Add SCIM](media/infor-cloudsuite-provisioning-tutorial/manage.png)
+    ![Infor CloudSuite Add SCIM](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/infor-cloudsuite-provisioning-tutorial/manage.png)
 3. Navigate to **SCIM Accounts**.
 
-    ![Infor CloudSuite SCIM Account](media/infor-cloudsuite-provisioning-tutorial/scim.png)
+    ![Infor CloudSuite SCIM Account](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/infor-cloudsuite-provisioning-tutorial/scim.png)
 4. Add an admin user by selecting the plus icon. Provide a **SCIM Password** and type the same password under **Confirm Password**. Select the folder icon to save the password. You then see an **User Identifier** generated for the admin user.
 
-    ![Infor CloudSuite Admin user](media/infor-cloudsuite-provisioning-tutorial/newuser.png)
+    ![Infor CloudSuite Admin user](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/infor-cloudsuite-provisioning-tutorial/newuser.png)
 
-    ![Infor CloudSuite password](media/infor-cloudsuite-provisioning-tutorial/password.png)
+    ![Infor CloudSuite password](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/infor-cloudsuite-provisioning-tutorial/password.png)
 5. To generate the bearer token, copy the **User Identifier** and **SCIM Password**. Paste them in notepad++ separated by a colon. Encode the string value by navigating to **Plugins &gt; MIME Tools &gt; Basic64 Encode**.
 
-    ![Screenshot of a Notepad++ document. In the Plugins menu, MIME tools is highlighted. In the MIME tools menu, Base64 encode is highlighted.](media/infor-cloudsuite-provisioning-tutorial/token.png)
+    ![Screenshot of a Notepad++ document. In the Plugins menu, MIME tools is highlighted. In the MIME tools menu, Base64 encode is highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/infor-cloudsuite-provisioning-tutorial/token.png)
 
     To generate the bearer token using PowerShell instead of Notepad++, use the following commands:
 
@@ -102,10 +102,10 @@ Before configuring Infor CloudSuite for automatic user provisioning with Microso
 
 **To add Infor CloudSuite from the Microsoft Entra application gallery, perform the following steps:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Infor CloudSuite**, select **Infor CloudSuite** in the search box.
-4. Select **Infor CloudSuite** from results panel and then add the app. Wait a few seconds while the app is added to your tenant. ![Infor CloudSuite in the results list](common/search-new-app.png)
+4. Select **Infor CloudSuite** from results panel and then add the app. Wait a few seconds while the app is added to your tenant. ![Infor CloudSuite in the results list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 
 ## Configuring automatic user provisioning to Infor CloudSuite
 
@@ -113,37 +113,37 @@ This section guides you through the steps to configure the Microsoft Entra provi
 
 Tip
 
-You may also choose to enable SAML-based single sign-on for Infor CloudSuite, following the instructions provided in the [Infor CloudSuite Single sign-on article](infor-cloud-suite-tutorial). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other.
+You may also choose to enable SAML-based single sign-on for Infor CloudSuite, following the instructions provided in the [Infor CloudSuite Single sign-on article](infor-cloud-suite-tutorial.md). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other.
 
 ### To configure automatic user provisioning for Infor CloudSuite in Microsoft Entra ID:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**
 
-    ![Enterprise applications blade](common/enterprise-applications.png)
+    ![Enterprise applications blade](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select **Infor CloudSuite**.
 
-    ![The Infor CloudSuite link in the Applications list](common/all-applications.png)
+    ![The Infor CloudSuite link in the Applications list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Provisioning** tab.
 
-    ![Screenshot of the Manage options with the Provisioning option called out.](common/provisioning.png)
+    ![Screenshot of the Manage options with the Provisioning option called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 5. Select **+ New configuration**.
 
-    ![Screenshot of Provisioning tab automatic.](common/application-provisioning.png)
+    ![Screenshot of Provisioning tab automatic.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 6. In the **Tenant URL** field, enter your Infor CloudSuite Tenant URL and Secret Token. Select **Test Connection** to ensure Microsoft Entra ID can connect to Infor CloudSuite. If the connection fails, ensure your Infor CloudSuite account has the required admin permissions and try again.
 
     Note
 
     Enter `https://mingle-t20b-scim.mingle.awsdev.infor.com/INFORSTS_TST/v2/scim` in **Tenant URL**.
 
-    ![Screenshot of Provisioning test connection.](common/provisioning-test-connection.png)
+    ![Screenshot of Provisioning test connection.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-test-connection.png)
 7. Select **Create** to create your configuration.
 8. Select **Properties** on the **Overview** page.
 9. In the **Notification Email** field, enter the email address of a person who should receive the provisioning error notifications and select the **Send an email notification when a failure occurs** check box.
 
-    ![Screenshot of Provisioning properties.](common/provisioning-properties.png)
+    ![Screenshot of Provisioning properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 10. Select **Attribute Mapping** in the left panel and select **users**.
-11. Review the user attributes that are synchronized from Microsoft Entra ID to Infor CloudSuite in the **Attribute-Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Infor CloudSuite for update operations. If you choose to change the [matching target attribute](../app-provisioning/customize-application-attributes), you need to ensure that the Infor CloudSuite API supports filtering users based on that attribute. Select the **Save** button to commit any changes.
+11. Review the user attributes that are synchronized from Microsoft Entra ID to Infor CloudSuite in the **Attribute-Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Infor CloudSuite for update operations. If you choose to change the [matching target attribute](../app-provisioning/customize-application-attributes.md), you need to ensure that the Infor CloudSuite API supports filtering users based on that attribute. Select the **Save** button to commit any changes.
 
     | Attribute | Type | Supported for filtering | Required by Infor CloudSuite |
     | --- | --- | --- | --- |
@@ -170,17 +170,17 @@ You may also choose to enable SAML-based single sign-on for Infor CloudSuite, fo
     | displayName | String | ✓ | ✓ |
     | members | Reference |  |  |
     | externalId | String |  |  |
-13. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-14. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+13. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+14. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 15. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
 ## Step 6: Monitor your deployment
 
 Once you've configured provisioning, use the following resources to monitor your deployment:
 
-- Use the [provisioning logs](../monitoring-health/concept-provisioning-logs) to determine which users have been provisioned successfully or unsuccessfully
-- Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user) to see the status of the provisioning cycle and how close it's to completion
-- If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states [here](../app-provisioning/application-provisioning-quarantine-status).
+- Use the [provisioning logs](../monitoring-health/concept-provisioning-logs.md) to determine which users have been provisioned successfully or unsuccessfully
+- Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md) to see the status of the provisioning cycle and how close it's to completion
+- If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states [here](../app-provisioning/application-provisioning-quarantine-status.md).
 
 ## Change log
 

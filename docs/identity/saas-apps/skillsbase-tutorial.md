@@ -40,7 +40,7 @@ In this article, you will learn how to integrate Skills Base with Microsoft Entr
 - Enable your users to be automatically signed-in to Skills Base with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Skills Base is available in the following [national cloud deployments](/en-us/graph/deployments).
+Skills Base is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -52,9 +52,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A Skills Base instance with a license that includes the **Single Sign-On Module**.
 - A Skills Base Administrator account (with local login email/password).
@@ -75,12 +75,12 @@ Skills Base doesn't support **IdP** initiated SSO.
 
 To configure the integration of Skills Base with Microsoft Entra ID, you need to add Skills Base from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Skills Base** in the search box.
 4. Select **Skills Base** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Skills Base
 
@@ -99,7 +99,7 @@ To configure and test Microsoft Entra SSO with Skills Base, perform the followin
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Skills Base** Enterprise Application Overview page.
 3. Under **Getting Started** section select **Get started** under **2. Set up single sign on**.
 4. On the **Select a single sign-on method** page, select **SAML**.
@@ -107,7 +107,7 @@ Follow these steps to enable Microsoft Entra SSO.
 6. Select the **Select a file** icon and select the metadata file that you downloaded from Skills Base.
 7. Select **Add**
 
-    ![Screenshot of showing Upload SP metadata.](common/browse-upload-metadata.png)
+    ![Screenshot of showing Upload SP metadata.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/browse-upload-metadata.png)
 8. On the **Basic SAML Configuration** page, in the **Sign on URL** text box, enter your Skills Base shortcut link, which should be in the format: `https://app.skills-base.com/o/<customer-unique-key>`
 
     Note
@@ -117,38 +117,38 @@ Follow these steps to enable Microsoft Entra SSO.
 10. Close the **Basic SAML Configuration** dialog.
 11. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, next to **Federation Metadata XML**, select **Download** to download the Federation Metadata XML and save it on your computer.
 
-![Screenshot of showing The Certificate download link.](common/metadataxml.png)
+![Screenshot of showing The Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 
 ## Configure Skills Base SSO
 
 1. Log in to Skills Base as an Administrator.
 2. From the left side of menu, select **Administration &gt; Authentication**.
 
-    ![Screenshot of showing The Authentication menu.](media/skillsbase-tutorial/admin.png)
+    ![Screenshot of showing The Authentication menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/skillsbase-tutorial/admin.png)
 3. On the **Authentication** page in the **Identity Providers** section, select **Add identity provider**.
 
-    ![Screenshot shows the &quot;Add identity provider&quot; button.](media/skillsbase-tutorial/configuration.png)
+    ![Screenshot shows the &quot;Add identity provider&quot; button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/skillsbase-tutorial/configuration.png)
 4. Select **Add** to use the default settings.
 
-    ![Screenshot shows the Authentication page where you can enter the values described.](media/skillsbase-tutorial/save-configuration.png)
+    ![Screenshot shows the Authentication page where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/skillsbase-tutorial/save-configuration.png)
 5. In the **Application Details** panel, next to **SAML SP Metadata**, select **Download XML File** and save the resulting file on your computer.
 
-    ![Screenshot shows the Application Details panel where you can download the SP Metadata file.](media/skillsbase-tutorial/download-sp-metadata.png)
+    ![Screenshot shows the Application Details panel where you can download the SP Metadata file.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/skillsbase-tutorial/download-sp-metadata.png)
 6. In the **Identity Providers** section, select the **edit** button (denoted by a pencil icon) for the Identity Provider record you added.
 
-    ![Screenshot of showing Edit Identity Providers button.](media/skillsbase-tutorial/edit-identity-provider.png)
+    ![Screenshot of showing Edit Identity Providers button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/skillsbase-tutorial/edit-identity-provider.png)
 7. In the **Edit identity provider** panel, for **SAML IdP Metadata** select **Upload an XML file**
 8. Select **Browse** to choose a file. Select the Federation Metadata XML file that you downloaded from Microsoft Entra ID and select **Save**.
 
-    ![Screenshot of showing Upload certificate type.](media/skillsbase-tutorial/browse-and-save.png)
+    ![Screenshot of showing Upload certificate type.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/skillsbase-tutorial/browse-and-save.png)
 9. In the **Authentication** panel, for **Single Sign-On** select the Identity Provider you added.
 
-    ![Screenshot for Authentication panel for S S O.](media/skillsbase-tutorial/select-identity-provider.png)
+    ![Screenshot for Authentication panel for S S O.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/skillsbase-tutorial/select-identity-provider.png)
 10. Make sure the option to bypass the Skills Base login screen is **deselected** for now. You can enable this option later, once the integration is proved to be working.
 11. If you would like to enable **Just In Time** user provisioning, enable the **Automatic user account provisioning** option.
 12. Select **Save changes**.
 
-![Screenshot for Just in Time provisioning.](media/skillsbase-tutorial/identity-provider-enabled.png)
+![Screenshot for Just in Time provisioning.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/skillsbase-tutorial/identity-provider-enabled.png)
 
 Note
 
@@ -156,7 +156,7 @@ The Identity Provider you added in the **Identity Providers** panel should now h
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ### Create Skills Base test user
 

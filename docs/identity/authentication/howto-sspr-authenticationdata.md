@@ -47,7 +47,7 @@ Starting **February 2027**, SSPR will only accept explicitly registered authenti
 You can prepopulate authentication contact information if you meet the following requirements:
 
 - You formatted the data in your on-premises directory properly.
-- You configured [Microsoft Entra Connect](../hybrid/connect/how-to-connect-install-express) for your Microsoft Entra tenant.
+- You configured [Microsoft Entra Connect](../hybrid/connect/how-to-connect-install-express.md) for your Microsoft Entra tenant.
 
 Phone numbers must be in the format *+CountryCode PhoneNumber*, such as *+1 4251234567*. Further restrictions are:
 
@@ -67,9 +67,9 @@ After a user verifies their mobile phone number, the **Phone** field under **Aut
 
 ## Authentication contact information
 
-On the **Authentication methods** page for a Microsoft Entra user in the Microsoft Entra admin center, users who are assigned at least the [Privileged Authentication Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-authentication-administrator) role can manually set the authentication contact information for anyone. You can review existing methods under the **Usable authentication methods** section or by selecting **+Add authentication method**.
+On the **Authentication methods** page for a Microsoft Entra user in the Microsoft Entra admin center, users who are assigned at least the [Privileged Authentication Administrator](../role-based-access-control/permissions-reference.md#privileged-authentication-administrator) role can manually set the authentication contact information for anyone. You can review existing methods under the **Usable authentication methods** section or by selecting **+Add authentication method**.
 
-![Screenshot that shows how to manage authentication methods](media/howto-sspr-authenticationdata/user-authentication-contact-info.png)
+![Screenshot that shows how to manage authentication methods](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-sspr-authenticationdata/user-authentication-contact-info.png)
 
 The following considerations apply for this authentication contact information:
 
@@ -101,11 +101,11 @@ You can set the following fields through PowerShell:
 - **Office phone**
     - Can be set only if you're not synchronizing with an on-premises directory.
 
-You can use [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview) to interact with Microsoft Entra ID. You can also use the [Microsoft Graph REST API for managing authentication methods](/en-us/graph/api/resources/authenticationmethods-overview).
+You can use [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview) to interact with Microsoft Entra ID. You can also use the [Microsoft Graph REST API for managing authentication methods](https://learn.microsoft.com/en-us/graph/api/resources/authenticationmethods-overview).
 
 ### Use Microsoft Graph PowerShell
 
-To get started, [download and install the Microsoft Graph PowerShell module](/en-us/powershell/microsoftgraph/overview).
+To get started, [download and install the Microsoft Graph PowerShell module](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview).
 
 To quickly install from recent versions of PowerShell that support `Install-Module`, run the following commands. The first line checks to see if the module is already installed.
 

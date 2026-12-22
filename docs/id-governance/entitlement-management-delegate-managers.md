@@ -41,7 +41,7 @@ To delegate the creation and management of access packages in a catalog, you add
 - Who needs to approve the access requests
 - How long the project lasts
 
-They can create access packages and policies, including policies referencing existing [connected organizations](entitlement-management-organization). Once their access packages are created, then they can have other users request or be assigned to those access packages.
+They can create access packages and policies, including policies referencing existing [connected organizations](entitlement-management-organization.md). Once their access packages are created, then they can have other users request or be assigned to those access packages.
 
 This video provides an overview of how to delegate access governance from catalog owner to access package manager.
 
@@ -51,7 +51,7 @@ In addition to the catalog owner and access package manager roles, you can also 
 
 Follow these steps to assign a user to the access package manager role:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -60,7 +60,7 @@ Follow these steps to assign a user to the access package manager role:
 3. On the Catalogs page, open the catalog you want to add administrators to.
 4. In the left menu, select **Roles and administrators**.
 
-    ![Catalogs roles and administrators](media/entitlement-management-shared/catalog-roles-administrators.png)
+    ![Catalogs roles and administrators](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-shared/catalog-roles-administrators.png)
 5. Select **Add access package managers** to select the members for these roles.
 6. Select **Select** to add these members.
 
@@ -68,7 +68,7 @@ Follow these steps to assign a user to the access package manager role:
 
 Follow these steps to remove a user from the access package manager role:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 

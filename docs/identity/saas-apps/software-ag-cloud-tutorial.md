@@ -40,7 +40,7 @@ In this article, you learn how to integrate Software AG Cloud with Microsoft Ent
 - Enable your users to be automatically signed-in to Software AG Cloud with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Software AG Cloud is available in the following [national cloud deployments](/en-us/graph/deployments).
+Software AG Cloud is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -52,9 +52,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Software AG Cloud single sign-on (SSO) enabled subscription.
 
@@ -69,12 +69,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Software AG Cloud into Microsoft Entra ID, you need to add Software AG Cloud from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Software AG Cloud** in the search box.
 4. Select **Software AG Cloud** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Software AG Cloud
 
@@ -93,12 +93,12 @@ To configure and test Microsoft Entra SSO with Software AG Cloud, perform the fo
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Software AG Cloud** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     1. In the **Identifier (Entity ID)** text box, type a URL using the following pattern:
@@ -113,27 +113,27 @@ Follow these steps to enable Microsoft Entra SSO.
         These values aren't real. Update these values with the actual Sign on URL and Identifier. Contact [Software AG Cloud Client support team](mailto:support@softwareag.com) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. On the **Set up Software AG Cloud** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Software AG Cloud SSO
 
 1. In a different web browser window, sign into Software AG Cloud website as an administrator.
 2. Select **Administration**
 
-    ![Configuring Software AG Cloud Administration](media/software-ag-cloud-tutorial/admin.png)
+    ![Configuring Software AG Cloud Administration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/software-ag-cloud-tutorial/admin.png)
 3. Go to the **Single-sign on &gt; Add identity provider**
 
-    ![Configuring Software AG Cloud identity provider](media/software-ag-cloud-tutorial/add-identity-provider.png)
+    ![Configuring Software AG Cloud identity provider](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/software-ag-cloud-tutorial/add-identity-provider.png)
 4. Perform the following steps in the following page.
 
-    ![Configuring Software AG Cloud follow steps](media/software-ag-cloud-tutorial/configuration.png)
+    ![Configuring Software AG Cloud follow steps](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/software-ag-cloud-tutorial/configuration.png)
 
     a. In the **Identity provider display name** textbox, give the name like `azure ad`.
 

@@ -35,13 +35,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # How to migrate to the Authentication methods policy - Microsoft Entra ID
 
-You can migrate Microsoft Entra ID [legacy policy settings](concept-authentication-methods-manage#legacy-mfa-and-sspr-policies) that separately control multifactor authentication (MFA) and self-service password reset (SSPR) to unified management with the [Authentication methods policy](concept-authentication-methods-manage).
+You can migrate Microsoft Entra ID [legacy policy settings](concept-authentication-methods-manage.md#legacy-mfa-and-sspr-policies) that separately control multifactor authentication (MFA) and self-service password reset (SSPR) to unified management with the [Authentication methods policy](concept-authentication-methods-manage.md).
 
 You can use the authentication methods migration guide in the Microsoft Entra admin center to automate the migration. The guide provides a wizard to help audit your current policy settings for MFA and SSPR. Then it consolidates those settings in the Authentication methods policy, where they can be managed together more easily.
 
 You can also migrate policy settings manually on your own schedule. The migration process is fully reversible. You can continue to use tenant-wide MFA and SSPR policies while you configure authentication methods more precisely for users and groups in the Authentication methods policy.
 
-For more information about how these policies work together during migration, see [Manage authentication methods for Microsoft Entra ID](concept-authentication-methods-manage).
+For more information about how these policies work together during migration, see [Manage authentication methods for Microsoft Entra ID](concept-authentication-methods-manage.md).
 
 Note
 
@@ -51,17 +51,17 @@ The migration guide only migrates tenant policy settings. Individual user settin
 
 The automated migration guide lets you migrate where you manage authentication methods in just a few clicks. It can be accessed from the [Microsoft Entra admin center](https://entra.microsoft.com) by browsing to **Entra ID** &gt; **Authentication methods** &gt; **Policies**.
 
-![Screenshot of the Authentication methods policy blade with highlighted wizard entry point.](media/how-to-authentication-methods-manage/wizard-entry-point.png)
+![Screenshot of the Authentication methods policy blade with highlighted wizard entry point.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-manage/wizard-entry-point.png)
 
 The first page of the wizard explains what it is and how it works. It also provides links to each of the legacy policies for your reference.
 
-![Screenshot of the Authentication methods policy blade with highlighted wizard first page.](media/how-to-authentication-methods-manage/wizard-first-page.png)
+![Screenshot of the Authentication methods policy blade with highlighted wizard first page.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-manage/wizard-first-page.png)
 
 The wizard then configures the Authentication method policy based on what your organization currently has enabled in the legacy MFA and SSPR policies. If a method is enabled in either legacy policy, the recommendation is to also enable it in the Authentication method policy. With that configuration, users can continue to sign in and reset their password by using the same method they used previously.
 
 In addition, we recommend you enable the latest modern, secure methods like passkeys, Temporary Access Pass, and Microsoft Authenticator to help improve your organizations security posture. To edit the recommended configuration, select the pencil icon next to each method.
 
-![Screenshot of the Authentication methods policy blade with highlighted wizard second page.](media/how-to-authentication-methods-manage/wizard-second-page.png)
+![Screenshot of the Authentication methods policy blade with highlighted wizard second page.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-manage/wizard-second-page.png)
 
 Once you're happy with the configuration, select **Migrate**, and then confirm the migration. The Authentication methods policy gets updated to match the configuration specified in the wizard. Authentication methods in the legacy MFA and SSPR policies become grayed out and no longer apply.
 
@@ -81,12 +81,12 @@ If you aren't using SSPR and aren't yet using the Authentication methods policy,
 
 Start by documenting which methods are available in the legacy MFA policy.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Users** &gt; **Per-user MFA** &gt; **service settings** to view the settings.
 
 These settings are tenant-wide, so there's no need for user or group information.
 
-[![Screenshot the shows the legacy Microsoft Entra multifactor authentication policy.](media/how-to-authentication-methods-manage/legacy-mfa-policy.png)](media/how-to-authentication-methods-manage/legacy-mfa-policy.png#lightbox)
+[![Screenshot the shows the legacy Microsoft Entra multifactor authentication policy.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-manage/legacy-mfa-policy.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-manage/legacy-mfa-policy.png#lightbox)
 
 For each method, note whether or not it's enabled for the tenant. The following table lists methods available in the legacy MFA policy and corresponding methods in the Authentication method policy.
 
@@ -101,7 +101,7 @@ For each method, note whether or not it's enabled for the tenant. The following 
 
 To get the authentication methods available in the legacy SSPR policy, go to **Entra ID** &gt; **Users** &gt; **Password reset** &gt; **Authentication methods**. The following table lists the available methods in the legacy SSPR policy and corresponding methods in the Authentication method policy.
 
-[![Screenshot that shows the legacy Microsoft Entra SSPR policy.](media/how-to-authentication-methods-manage/legacy-sspr-policy.png)](media/how-to-authentication-methods-manage/legacy-sspr-policy.png#lightbox)
+[![Screenshot that shows the legacy Microsoft Entra SSPR policy.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-manage/legacy-sspr-policy.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-manage/legacy-sspr-policy.png#lightbox)
 
 Record which users are in scope for SSPR (either all users, one specific group, or no users) and the authentication methods they can use. Security questions aren't yet available to manage in the Authentication methods policy, and will remain manageable in the legacy SSPR Authentication Methods settings. You can review current security question information by going to **Entra ID** &gt; **Users** &gt; **Password reset** &gt; **Properties**.
 
@@ -116,12 +116,12 @@ Record which users are in scope for SSPR (either all users, one specific group, 
 
 ### Authentication methods policy
 
-To check settings in the Authentication methods policy, sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) and browse to **Entra ID** &gt; **Authentication methods** &gt; **Policies**. A new tenant has all methods **Off** by default, which makes migration easier because legacy policy settings don't need to be merged with existing settings.
+To check settings in the Authentication methods policy, sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) and browse to **Entra ID** &gt; **Authentication methods** &gt; **Policies**. A new tenant has all methods **Off** by default, which makes migration easier because legacy policy settings don't need to be merged with existing settings.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt;
 
-[![Screenshot that shows the authentication methods.](media/concept-authentication-methods-manage/authentication-methods-policy.png)](media/concept-authentication-methods-manage/authentication-methods-policy.png#lightbox)
+[![Screenshot that shows the authentication methods.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-methods-manage/authentication-methods-policy.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-methods-manage/authentication-methods-policy.png#lightbox)
 
 The Authentication methods policy has other methods that aren't available in the legacy policies, such as FIDO2 security key, Temporary Access Pass, and Microsoft Entra certificate-based authentication. These methods aren't in scope for migration and you won't need to make any changes to them if you've configured them already.
 
@@ -131,11 +131,11 @@ If you've enabled other methods in the Authentication methods policy, write down
 
 After you capture available authentication methods from the policies you're currently using, you can start the migration. Open the Authentication methods policy, select **Manage migration**, and select **Migration in progress**.
 
-[![Screenshot that shows how to start the migration process.](media/how-to-authentication-methods-manage/start-mfa-migration.png)](media/how-to-authentication-methods-manage/start-mfa-migration.png#lightbox)
+[![Screenshot that shows how to start the migration process.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-manage/start-mfa-migration.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-manage/start-mfa-migration.png#lightbox)
 
 You set this option before you make any changes as it applies your new policy to both sign-in and password reset scenarios.
 
-![Screenshot of Migration in progress.](media/concept-authentication-methods-manage/manage-migration.png)
+![Screenshot of Migration in progress.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-methods-manage/manage-migration.png)
 
 The next step is to update the Authentication methods policy to match your audit. You'll want to review each method one-by-one. If your tenant is only using the legacy MFA policy, and isn't using SSPR, the update is straightforward - you can enable each method for all users and precisely match your existing policy.
 
@@ -171,7 +171,7 @@ If **Notification through mobile app** is enabled in the legacy MFA policy, enab
 
 If **Verification code from mobile app or hardware token** is enabled in the legacy MFA policy, set **Allow use of Microsoft Authenticator OTP** to **Yes**.
 
-![Screenshot of Microsoft Authenticator OTP.](media/how-to-authentication-methods-manage/one-time-password.png)
+![Screenshot of Microsoft Authenticator OTP.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-manage/one-time-password.png)
 
 Note
 
@@ -203,4 +203,4 @@ After you update the Authentication methods policy, go through the legacy MFA, a
 
 When you determine that MFA and SSPR work as expected and you no longer need the legacy MFA and SSPR policies, you can change the migration process to **Migration Complete**. In this mode, Microsoft Entra only follows the Authentication methods policy. No changes can be made to the legacy policies if **Migration Complete** is set, except for security questions in the SSPR policy. If you need to go back to the legacy policies for some reason, you can move the migration state back to **Migration in Progress** at any time.
 
-![Screenshot of Migration complete.](media/how-to-authentication-methods-manage/migration-complete.png)
+![Screenshot of Migration complete.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-manage/migration-complete.png)

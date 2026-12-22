@@ -43,13 +43,13 @@ Microsoft Entra Connect uses the Microsoft Authentication Library (MSAL) for aut
 
 Note
 
-Azure AD Connect v1.6.xx.x uses the Active Directory Authentication Library (ADAL). The ADAL is being deprecated and support will end in June 2022. We recommend that you upgrade to the latest version of [Microsoft Entra Connect v2](whatis-azure-ad-connect-v2).
+Azure AD Connect v1.6.xx.x uses the Active Directory Authentication Library (ADAL). The ADAL is being deprecated and support will end in June 2022. We recommend that you upgrade to the latest version of [Microsoft Entra Connect v2](whatis-azure-ad-connect-v2.md).
 
 In this article, we show how Fabrikam connects to Microsoft Entra ID through its proxy. The proxy server is named `fabrikamproxy` and uses port 8080.
 
-First, make sure that [machine.config](how-to-connect-install-prerequisites#connectivity) is correctly configured and that the Microsoft Entra ID Sync service has been restarted once after the *machine.config* file update.
+First, make sure that [machine.config](how-to-connect-install-prerequisites.md#connectivity) is correctly configured and that the Microsoft Entra ID Sync service has been restarted once after the *machine.config* file update.
 
-![Screenshot that shows part of the machine dot config file.](media/tshoot-connect-connectivity/machineconfig.png)
+![Screenshot that shows part of the machine dot config file.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-connectivity/machineconfig.png)
 
 Note
 
@@ -80,7 +80,7 @@ Of these URLs, the URLs listed in the following table are the absolute bare mini
 
 ## Errors in the wizard
 
-The installation wizard uses two different security contexts. On the **Connect to Microsoft Entra ID** page, it uses the user who is currently signed in. On the **Configure** page, it changes to the [account running the service for the sync engine](reference-connect-accounts-permissions#adsync-service-account). If an issue occurs, the error most likely will appear on the **Connect to Microsoft Entra ID** page in the wizard because the proxy configuration is global.
+The installation wizard uses two different security contexts. On the **Connect to Microsoft Entra ID** page, it uses the user who is currently signed in. On the **Configure** page, it changes to the [account running the service for the sync engine](reference-connect-accounts-permissions.md#adsync-service-account). If an issue occurs, the error most likely will appear on the **Connect to Microsoft Entra ID** page in the wizard because the proxy configuration is global.
 
 The following issues are the most common errors you might encounter in the installation wizard.
 
@@ -88,21 +88,21 @@ The following issues are the most common errors you might encounter in the insta
 
 This error appears when the wizard itself can't reach the proxy.
 
-![Screenshot shows an error Unable to validate credentials.](media/tshoot-connect-connectivity/nomachineconfig.png)
+![Screenshot shows an error Unable to validate credentials.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-connectivity/nomachineconfig.png)
 
-If you see this error, verify that the [machine.config file](how-to-connect-install-prerequisites#connectivity) is correctly configured. If *machine.config* looks correct, complete the steps in Verify proxy connectivity to see if the issue is also present outside the wizard.
+If you see this error, verify that the [machine.config file](how-to-connect-install-prerequisites.md#connectivity) is correctly configured. If *machine.config* looks correct, complete the steps in Verify proxy connectivity to see if the issue is also present outside the wizard.
 
 ### A Microsoft account is used
 
 If you use a *Microsoft account* instead of a *school or organization account*, you see a generic error:
 
-![Screenshot that shows a generic credentials validation error.](media/tshoot-connect-connectivity/unknownerror.png)
+![Screenshot that shows a generic credentials validation error.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-connectivity/unknownerror.png)
 
 ### The MFA endpoint can't be reached
 
 This error appears if the endpoint `https://secure.aadcdn.microsoftonline-p.com` can't be reached and your Hybrid Identity Administrator has MFA enabled.
 
-![Screenshot that shows an example of a script error when the MFA endpoint can't be reached.](media/tshoot-connect-connectivity/nomicrosoftonlinep.png)
+![Screenshot that shows an example of a script error when the MFA endpoint can't be reached.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-connectivity/nomicrosoftonlinep.png)
 
 If you see this error, verify that the endpoint `secure.aadcdn.microsoftonline-p.com` has been added to the proxy.
 
@@ -110,7 +110,7 @@ If you see this error, verify that the endpoint `secure.aadcdn.microsoftonline-p
 
 If the installation wizard is successful in connecting to Microsoft Entra ID but the password itself can't be verified, you see this error:
 
-![Screenshot that shows an error that occurs when the password can't be verified.](media/tshoot-connect-connectivity/badpassword.png)
+![Screenshot that shows an error that occurs when the password can't be verified.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-connectivity/badpassword.png)
 
 Is the password a temporary password that must be changed? Is it actually the correct password? Try to sign in to `https://login.microsoftonline.com` on a different computer than the Microsoft Entra Connect server and verify that the account is usable.
 
@@ -122,17 +122,17 @@ PowerShell uses the configuration in *machine.config* to contact the proxy. The 
 
 If the proxy is correctly configured, a success status appears:
 
-![Screenshot that shows the success status when the proxy is configured correctly.](media/tshoot-connect-connectivity/invokewebrequest200.png)
+![Screenshot that shows the success status when the proxy is configured correctly.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-connectivity/invokewebrequest200.png)
 
 If you see the message **Unable to connect to the remote server**, PowerShell is trying to make a direct call without using the proxy or DNS isn't correctly configured. Make sure that the *machine.config* file is correctly configured.
 
-![Screenshot of an error message when PowerShell can't connect to the remote server.](media/tshoot-connect-connectivity/invokewebrequestunable.png)
+![Screenshot of an error message when PowerShell can't connect to the remote server.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-connectivity/invokewebrequestunable.png)
 
 If the proxy isn't correctly configured, a 403 or 407 error message appears:
 
-![Screenshot of a 403 proxy error in PowerShell.](media/tshoot-connect-connectivity/invokewebrequest403.png)
+![Screenshot of a 403 proxy error in PowerShell.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-connectivity/invokewebrequest403.png)
 
-![Screenshot of a 407 proxy error in PowerShell.](media/tshoot-connect-connectivity/invokewebrequest407.png)
+![Screenshot of a 407 proxy error in PowerShell.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-connectivity/invokewebrequest407.png)
 
 The following table describes 403 and 407 proxy errors:
 
@@ -229,7 +229,7 @@ Authentication was successful, but Microsoft Entra PowerShell has an authenticat
 
 ### Privileged Identity Management enabled
 
-Authentication was successful, but Privileged Identity Management has been enabled and the user currently isn't a Hybrid Identity Administrator. For more information, see [Privileged Identity Management](../../../id-governance/privileged-identity-management/pim-getting-started).
+Authentication was successful, but Privileged Identity Management has been enabled and the user currently isn't a Hybrid Identity Administrator. For more information, see [Privileged Identity Management](../../../id-governance/privileged-identity-management/pim-getting-started.md).
 
 ### Company information unavailable
 
@@ -247,18 +247,18 @@ Shown as *Unexpected error* in the installation wizard. This error might occur i
 
 In releases starting with build number 1.1.105.0 (released February 2016), the sign-in assistant was retired. Configuring the sign-in assistant should no longer be required, but the information in the next sections is included for reference.
 
-For the single sign-in assistant to work, Microsoft Windows HTTP Services (WinHTTP) must be configured. You can configure WinHTTP by using [netsh](how-to-connect-install-prerequisites#connectivity).
+For the single sign-in assistant to work, Microsoft Windows HTTP Services (WinHTTP) must be configured. You can configure WinHTTP by using [netsh](how-to-connect-install-prerequisites.md#connectivity).
 
-![Screenshot that shows a command prompt window running the netsh tool to set a proxy.](media/tshoot-connect-connectivity/netsh.png)
+![Screenshot that shows a command prompt window running the netsh tool to set a proxy.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-connectivity/netsh.png)
 
 ### The sign-in assistant isn't configured correctly
 
 This error appears when the sign-in assistant can't reach the proxy or the proxy isn't allowing the request.
 
-![Screenshot of the error Unable to validate credentials, Verify network connectivity and firewall or proxy settings.](media/tshoot-connect-connectivity/nonetsh.png)
+![Screenshot of the error Unable to validate credentials, Verify network connectivity and firewall or proxy settings.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-connectivity/nonetsh.png)
 
-If you see this error, look at the proxy configuration in [netsh](how-to-connect-install-prerequisites#connectivity) and verify that it's correct.
+If you see this error, look at the proxy configuration in [netsh](how-to-connect-install-prerequisites.md#connectivity) and verify that it's correct.
 
-![Screenshot that shows a command prompt window running the netsh tool to show the proxy configuration.](media/tshoot-connect-connectivity/netshshow.png)
+![Screenshot that shows a command prompt window running the netsh tool to show the proxy configuration.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-connectivity/netshshow.png)
 
 If the proxy configuration looks correct, complete the steps in Verify proxy connectivity to see if the issue occurs outside the wizard.

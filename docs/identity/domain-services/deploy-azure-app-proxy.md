@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 With Microsoft Entra Domain Services, you can lift-and-shift legacy applications running on-premises into Azure. Microsoft Entra application proxy then helps you support remote workers by securely publishing those internal applications part of a Domain Services managed domain so they can be accessed over the internet.
 
-If you're new to the Microsoft Entra application proxy and want to learn more, see [How to provide secure remote access to internal applications](deploy-azure-app-proxy).
+If you're new to the Microsoft Entra application proxy and want to learn more, see [How to provide secure remote access to internal applications](deploy-azure-app-proxy.md).
 
 This article shows you how to create and configure a Microsoft Entra private network connector to provide secure access to applications in a managed domain.
 
@@ -48,10 +48,10 @@ To complete this article, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
     - A **Microsoft Entra ID P1 or P2 license** is required to use the Microsoft Entra application proxy.
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
+    - If needed, [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
 
 ## Create a domain-joined Windows VM
 
@@ -61,19 +61,19 @@ The VM that runs the Microsoft Entra private network connector must be on the sa
 
 To create a VM for the Microsoft Entra private network connector, complete the following steps:
 
-1. [Create a custom OU](create-ou). You can delegate permissions to manage this custom OU to users within the managed domain. The VMs for Microsoft Entra application proxy and that run your applications must be a part of the custom OU, not the default *Microsoft Entra DC Computers* OU.
-2. [Domain-join the virtual machines](join-windows-vm), both the one that runs the Microsoft Entra private network connector, and the ones that run your applications, to the managed domain. Create these computer accounts in the custom OU from the previous step.
+1. [Create a custom OU](create-ou.md). You can delegate permissions to manage this custom OU to users within the managed domain. The VMs for Microsoft Entra application proxy and that run your applications must be a part of the custom OU, not the default *Microsoft Entra DC Computers* OU.
+2. [Domain-join the virtual machines](join-windows-vm.md), both the one that runs the Microsoft Entra private network connector, and the ones that run your applications, to the managed domain. Create these computer accounts in the custom OU from the previous step.
 
 ## Download the Microsoft Entra private network connector
 
 Perform the following steps to download the Microsoft Entra private network connector. The setup file you download is copied to your application proxy VM in the next section.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Search for and select **Enterprise applications**.
 3. Select **Application proxy** from the menu on the left-hand side. To create your first connector and enable application proxy, select the link to **download a connector**.
 4. On the download page, accept the license terms and privacy agreement, then select **Accept terms & Download**.
 
-    ![Download the Microsoft Entra private network connector](media/app-proxy/download-app-proxy-connector.png)
+    ![Download the Microsoft Entra private network connector](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/app-proxy/download-app-proxy-connector.png)
 
 ## Install and register the Microsoft Entra private network connector
 
@@ -90,11 +90,11 @@ With a VM ready to be used as the Microsoft Entra private network connector, now
     For example, if the Microsoft Entra domain is *contoso.com*, the account should be `admin@contoso.com` or another valid alias on that domain.
 
     - If Internet Explorer Enhanced Security Configuration is turned on for the VM where you install the connector, the registration screen might be blocked. To allow access, follow the instructions in the error message, or turn off Internet Explorer Enhanced Security during the install process.
-    - If connector registration fails, see [Troubleshoot Application Proxy](/en-us/azure/active-directory/app-proxy/application-proxy-troubleshoot).
+    - If connector registration fails, see [Troubleshoot Application Proxy](https://learn.microsoft.com/en-us/azure/active-directory/app-proxy/application-proxy-troubleshoot).
 4. At the end of the setup, a note is shown for environments with an outbound proxy. To configure the Microsoft Entra private network connector to work through the outbound proxy, run the provided script, such as `C:\Program Files\Microsoft Entra private network connector\ConfigureOutBoundProxy.ps1`.
 5. On the Application proxy page in the Microsoft Entra admin center, the new connector is listed with a status of *Active*, as shown in the following example:
 
-    ![The new Microsoft Entra private network connector shown as active in the Microsoft Entra admin center](media/app-proxy/connected-app-proxy.png)
+    ![The new Microsoft Entra private network connector shown as active in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/app-proxy/connected-app-proxy.png)
 
 Note
 
@@ -104,7 +104,7 @@ To provide high availability for applications authenticating through the Microso
 
 If you want to use single sign-on to your applications using integrated Windows authentication (IWA), grant the Microsoft Entra private network connectors permission to impersonate users and send and receive tokens on their behalf. To grant these permissions, you configure Kerberos constrained delegation (KCD) for the connector to access resources on the managed domain. As you don't have domain administrator privileges in a managed domain, traditional account-level KCD cannot be configured on a managed domain. Instead, use resource-based KCD.
 
-For more information, see [Configure Kerberos constrained delegation (KCD) in Microsoft Entra Domain Services](deploy-kcd).
+For more information, see [Configure Kerberos constrained delegation (KCD) in Microsoft Entra Domain Services](deploy-kcd.md).
 
 Note
 
@@ -112,7 +112,7 @@ You must be signed in to a user account that's a member of the *Microsoft Entra 
 
 The computer accounts for your private network connector VM and application VMs must be in a custom OU where you have permissions to configure resource-based KCD. You can't configure resource-based KCD for a computer account in the built-in *Microsoft Entra DC Computers* container.
 
-Use the [Get-ADComputer](/en-us/powershell/module/activedirectory/get-adcomputer) to retrieve the settings for the computer on which the Microsoft Entra private network connector is installed. From your domain-joined management VM and logged in as user account that's a member of the *Microsoft Entra DC administrators* group, run the following cmdlets.
+Use the [Get-ADComputer](https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adcomputer) to retrieve the settings for the computer on which the Microsoft Entra private network connector is installed. From your domain-joined management VM and logged in as user account that's a member of the *Microsoft Entra DC administrators* group, run the following cmdlets.
 
 The following example gets information about the computer account named *appproxy.aaddscontoso.com*. Provide your own computer name for the Microsoft Entra application proxy VM configured in the previous steps.
 
@@ -120,7 +120,7 @@ The following example gets information about the computer account named *appprox
 $ImpersonatingAccount = Get-ADComputer -Identity appproxy.aaddscontoso.com
 ```
 
-For each application server that runs the apps behind Microsoft Entra application proxy use the [Set-ADComputer](/en-us/powershell/module/activedirectory/set-adcomputer) PowerShell cmdlet to configure resource-based KCD. In the following example, the Microsoft Entra private network connector is granted permissions to use the *appserver.aaddscontoso.com* computer:
+For each application server that runs the apps behind Microsoft Entra application proxy use the [Set-ADComputer](https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adcomputer) PowerShell cmdlet to configure resource-based KCD. In the following example, the Microsoft Entra private network connector is granted permissions to use the *appserver.aaddscontoso.com* computer:
 
 ```powershell
 Set-ADComputer appserver.aaddscontoso.com -PrincipalsAllowedToDelegateToAccount $ImpersonatingAccount

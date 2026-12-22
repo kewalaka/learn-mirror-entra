@@ -38,13 +38,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra ID can automatically provision users and groups to any application or system fronted by a web service with the interface defined in the [System for Cross-Domain Identity Management (SCIM) 2.0 protocol specification](https://tools.ietf.org/html/draft-ietf-scim-api-19).
 
-Microsoft Entra support for the SCIM 2.0 protocol is described in [Using System for Cross-Domain Identity Management (SCIM) to automatically provision users and groups from Microsoft Entra ID to applications](use-scim-to-provision-users-and-groups), which lists the specific parts of the protocol that it implements in order to automatically provision users and groups from Microsoft Entra ID to applications that support SCIM 2.0.
+Microsoft Entra support for the SCIM 2.0 protocol is described in [Using System for Cross-Domain Identity Management (SCIM) to automatically provision users and groups from Microsoft Entra ID to applications](use-scim-to-provision-users-and-groups.md), which lists the specific parts of the protocol that it implements in order to automatically provision users and groups from Microsoft Entra ID to applications that support SCIM 2.0.
 
 This article describes current and past issues with the Microsoft Entra user provisioning service's adherence to the SCIM 2.0 protocol, and how to work around these issues.
 
 ## Understanding the provisioning job
 
-The provisioning service uses the concept of a job to operate against an application. The jobID can be found in the [progress bar](application-provisioning-when-will-provisioning-finish-specific-user#view-the-provisioning-progress-bar). All new provisioning applications are created with a jobID starting with `scim`. The scim job represents the current state of the service. Older jobs have the ID `customappsso`. This job represents the state of the service in 2018.
+The provisioning service uses the concept of a job to operate against an application. The jobID can be found in the [progress bar](application-provisioning-when-will-provisioning-finish-specific-user.md#view-the-provisioning-progress-bar). All new provisioning applications are created with a jobID starting with `scim`. The scim job represents the current state of the service. Older jobs have the ID `customappsso`. This job represents the state of the service in 2018.
 
 If you're using an application in the gallery, the job generally contains the name of the app (such as zoom snowFlake or dataBricks). You can skip this documentation when using a gallery application. This primarily applies for non-gallery applications with jobID SCIM or customAppSSO.
 
@@ -68,7 +68,7 @@ For the changes made in 2018, it's possible to revert back to the customappsso b
 
 Use the flags in the tenant URL of your application in order to change the default SCIM client behavior.
 
-![SCIM flags to later behavior.](media/application-provisioning-config-problem-scim-compatibility/scim-flags.png)
+![SCIM flags to later behavior.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/application-provisioning-config-problem-scim-compatibility/scim-flags.png)
 
 Use the following URL to update PATCH behavior and ensure SCIM compliance. The flag alters the following behaviors:
 
@@ -270,7 +270,7 @@ Sample requests to help outline what the sync engine currently sends versus the 
 
 Delete your existing `customappsso` job and create a new SCIM job.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Locate and select your existing SCIM application.
 4. In the **Properties** section of your existing SCIM app, copy the **Object ID**.
@@ -279,7 +279,7 @@ Delete your existing `customappsso` job and create a new SCIM job.
 
     `GET https://graph.microsoft.com/beta/servicePrincipals/[object-id]/synchronization/jobs`
 
-    ![Get Jobs](media/application-provisioning-config-problem-scim-compatibility/get-jobs.png)
+    ![Get Jobs](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/application-provisioning-config-problem-scim-compatibility/get-jobs.png)
 7. In the results, copy the full "ID" string that begins with either "customappsso" or "scim".
 8. Run the command below to retrieve the attribute-mapping configuration, so you can make a backup. Use the same [object-id] as before, and replace [job-id] with the provisioning job ID copied from the last step.
 
@@ -303,7 +303,7 @@ Delete your existing `customappsso` job and create a new SCIM job.
 
 We allow you to downgrade back to the old behavior but don't recommend it as the customappsso doesn't benefit from some of the updates we make, and may not be supported forever.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. In the **Create application** section, create a new **Non-gallery** application.
 4. In the **Properties** section of your new custom app, copy the **Object ID**.

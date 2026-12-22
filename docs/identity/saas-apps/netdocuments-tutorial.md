@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - NetDocuments single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of NetDocuments into Microsoft Entra ID, you need to add NetDocuments from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **NetDocuments** in the search box.
 4. Select **NetDocuments** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for NetDocuments
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with NetDocuments, complete the follow
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **NetDocuments** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the edit/pen icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     a. In the **Sign on URL** text box, type one of the following URL patterns:
@@ -130,17 +130,17 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Sign on URL and Reply URL. Repository ID is a value starting with **CA-** followed by 8 character code associated with your NetDocuments Repository. You can check the [NetDocuments Federated Identity support document](https://netdocuments.force.com/NetDocumentsSupport/s/article/205220410) for more information. Alternatively you can contact [NetDocuments Client support team](https://netdocuments.force.com/NetDocumentsSupport/s/) to get these values if you have difficulties configuring using the above information . You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. NetDocuments application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes, whereas **nameidentifier** is mapped with **user.userprincipalname**. NetDocuments application expects **nameidentifier** to be mapped with **ObjectID** or any other claim which is applicable to your Organization as **nameidentifier**, so you need to edit the attribute mapping by selecting **Edit** icon and change the attribute mapping.
 
-    ![image](common/edit-attribute.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 7. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **App Federation Metadata URL** and copy the URL.
 
-    ![The Certificate download link](common/copy-metadataurl.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 8. On the **Set up NetDocuments** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure NetDocuments SSO
 
@@ -148,13 +148,13 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. In the upper-right corner, select your name &gt; **Admin**.
 3. Select **Security Center**.
 
-    ![Security Center](media/netdocuments-tutorial/security-center.png)
+    ![Security Center](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netdocuments-tutorial/security-center.png)
 4. Select **Advanced Authentication**.
 
-    ![Configure advanced authentication options](media/netdocuments-tutorial/advance-authentication.png)
+    ![Configure advanced authentication options](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netdocuments-tutorial/advance-authentication.png)
 5. On the **Federated ID** tab, perform the following steps:
 
-    [![Federated Identity](media/netdocuments-tutorial/federated-id.png)](media/netdocuments-tutorial/federated-id.png#lightbox)
+    [![Federated Identity](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netdocuments-tutorial/federated-id.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netdocuments-tutorial/federated-id.png#lightbox)
 
     1. For **Federated identity server type**, select as **Windows Azure Active Directory**.
     2. Select **Choose File**, to upload the downloaded metadata file which you have downloaded previously.
@@ -169,13 +169,13 @@ To enable Microsoft Entra users to sign in to NetDocuments, they must be provisi
 1. Sign on to your **NetDocuments** company site as an administrator.
 2. In the upper-right corner, select your name &gt; **Admin**.
 
-    ![Admin](media/netdocuments-tutorial/user-admin.png)
+    ![Admin](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netdocuments-tutorial/user-admin.png)
 3. Select **Users and groups**.
 
-    ![Users and groups](media/netdocuments-tutorial/users-groups.png)
+    ![Users and groups](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netdocuments-tutorial/users-groups.png)
 4. In the **Email Address** textbox, type the email address of a valid Microsoft Entra account you want to provision, and then select **Add User**.
 
-    ![Email Address](media/netdocuments-tutorial/user-mail.png)
+    ![Email Address](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netdocuments-tutorial/user-mail.png)
 
     Note
 

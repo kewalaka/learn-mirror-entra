@@ -67,7 +67,7 @@ Certificate pinning is a security mechanism that restricts an application's TLS 
 
 ## How should I handle applications that use certificate pinning?
 
-The connection fails if TLS inspection terminates traffic from applications that use certificate pinning. To ensure your applications work as expected, use a [custom TLS bypass rule](how-to-transport-layer-security) to bypass TLS inspection only for these applications.
+The connection fails if TLS inspection terminates traffic from applications that use certificate pinning. To ensure your applications work as expected, use a [custom TLS bypass rule](how-to-transport-layer-security.md) to bypass TLS inspection only for these applications.
 
 ## What destinations are included in the system bypass?
 

@@ -45,19 +45,19 @@ This article explains how to create a remote network for Global Secure Access.
 To configure remote networks, you must have:
 
 - A **Global Secure Access Administrator** role in Microsoft Entra ID.
-- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 - Customer premises equipment (CPE) must support the following protocols:
     - Internet Protocol Security (IPSec)
     - GCMEAES128, GCMAES 192, or GCMAES256 algorithms for Internet Key Exchange (IKE) phase 2 negotiation
     - Internet Key Exchange Version 2 (IKEv2)
     - Border Gateway Protocol (BGP)
-- [Review the valid configurations for setting up remote networks](reference-remote-network-configurations).
+- [Review the valid configurations for setting up remote networks](reference-remote-network-configurations.md).
 - Remote network connectivity solution uses *RouteBased* VPN configuration with *any-to-any* (wildcard or 0.0.0.0/0) traffic selectors. Make sure that your CPE has the correct traffic selector set.
 - Remote network connectivity solution uses *Responder* modes. Your CPE must initiate the connection.
 
 ### Known limitations
 
-For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations).
+For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations.md).
 
 ## High-level steps
 
@@ -78,29 +78,29 @@ You configure remote networks on three tabs. Complete each tab in order. After y
 
 On the **Basics** tab, enter the name and location of your remote network. You must complete this tab.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Remote networks**.
 3. Select **Create remote network**and enter the details.
     - **Name**
     - **Region**
 
-![Screenshot of the basics tab of the create device link process.](media/how-to-create-remote-networks/create-basics-tab.png)
+![Screenshot of the basics tab of the create device link process.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-networks/create-basics-tab.png)
 
 ### Connectivity
 
 Add the device links for the remote network on the **Connectivity** tab. You can add device links *after* creating the remote network. For each device link, enter the device type, public IP address of your CPE, border gateway protocol (BGP) address, and autonomous system number (ASN).
 
-The details required to complete the **Connectivity** tab can be complex. For more information, see [How to manage remote network device links](how-to-manage-remote-network-device-links).
+The details required to complete the **Connectivity** tab can be complex. For more information, see [How to manage remote network device links](how-to-manage-remote-network-device-links.md).
 
 ### Traffic forwarding profiles
 
-You can assign the remote network to a traffic forwarding profile when you create the remote network. You can also assign the remote network at a later time. For more information, see [Traffic forwarding profiles](concept-traffic-forwarding).
+You can assign the remote network to a traffic forwarding profile when you create the remote network. You can also assign the remote network at a later time. For more information, see [Traffic forwarding profiles](concept-traffic-forwarding.md).
 
 1. Either select the **Next** button or select the **Traffic profiles** tab.
 2. Select the appropriate traffic forwarding profile.
 3. Select the **Review + create** button.
 
-    ![Screenshot of the Create a remote network page, open to the Traffic profiles tab, with Microsoft traffic profile selected.](media/how-to-create-remote-networks/microsoft-traffic-profile-selected.png)
+    ![Screenshot of the Create a remote network page, open to the Traffic profiles tab, with Microsoft traffic profile selected.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-networks/microsoft-traffic-profile-selected.png)
 
 #### Traffic profile enforcement on remote network device links
 
@@ -115,7 +115,7 @@ Important
 
 To avoid unintended traffic loss, associate **both** the **Microsoft traffic profile** and the **Internet Access traffic profile** with your remote network if your license permits. This configuration ensures that the appropriate profile handles all traffic forwarded over the IPsec tunnel rather than silently dropping it at the gateway.
 
-For details on available traffic forwarding profiles and their configuration, see [Global Secure Access traffic forwarding profiles](/en-us/entra/global-secure-access/concept-traffic-forwarding).
+For details on available traffic forwarding profiles and their configuration, see [Global Secure Access traffic forwarding profiles](concept-traffic-forwarding.md).
 
 The final tab in the process is to review all of the settings that you provided. Review the details provided here and select the **Create remote network** button.
 
@@ -125,7 +125,7 @@ All your remote networks appear on the **Remote network** page. Select the **Vie
 
 These details contain the connectivity information from Microsoft's side of the bidirectional communication channel that you use to set up your CPE.
 
-This process is covered in detail in the [How to configure your customer premises equipment](how-to-configure-customer-premises-equipment).
+This process is covered in detail in the [How to configure your customer premises equipment](how-to-configure-customer-premises-equipment.md).
 
 ### Set up your CPE
 
@@ -133,7 +133,7 @@ You perform this step in the management console of your CPE, not in Microsoft En
 
 Tip
 
-For guidance on enhancing the resilience of remote networks, see [Best practices for Global Secure Access remote network resilience](remote-network-resilience).
+For guidance on enhancing the resilience of remote networks, see [Best practices for Global Secure Access remote network resilience](remote-network-resilience.md).
 
 # [Microsoft Graph API](#tab/microsoft-graph-api)
 You can use Microsoft Graph on the `/beta` endpoint to view and manage Global Secure Access remote networks. Creating a remote network and assigning a traffic forwarding profile are separate API calls.
@@ -218,7 +218,7 @@ Important
 
 To avoid unintended traffic loss, associate **both** the **Microsoft traffic profile** and the **Internet Access traffic profile** with your remote network if your license permits. This configuration ensures that the appropriate profile handles all traffic forwarded over the IPsec tunnel rather than silently dropping it at the gateway.
 
-For details on available traffic forwarding profiles and their configuration, see [Global Secure Access traffic forwarding profiles](/en-us/entra/global-secure-access/concept-traffic-forwarding).
+For details on available traffic forwarding profiles and their configuration, see [Global Secure Access traffic forwarding profiles](concept-traffic-forwarding.md).
 
 ---
 
@@ -226,18 +226,18 @@ For details on available traffic forwarding profiles and their configuration, se
 
 Consider and verify a few settings when creating remote networks. You might need to double-check some settings.
 
-- **Verify IKE crypto profile**: The crypto profile (IKE phase 1 and phase 2 algorithms) set for a device link should match the CPE setting. If you choose the **default IKE policy**, ensure that your CPE is set up with the crypto profile specified in the [Remote network configurations](reference-remote-network-configurations) reference article.
-- **Verify pre-shared key**: Compare the pre-shared key (PSK) you specified when creating the device link in Microsoft Global Secure Access with the PSK you specify on your CPE. Add this detail on the **Security** tab during the **Add a link** process. For more information, see [How to manage remote network device links](how-to-manage-remote-network-device-links#add-a-link---security-tab).
+- **Verify IKE crypto profile**: The crypto profile (IKE phase 1 and phase 2 algorithms) set for a device link should match the CPE setting. If you choose the **default IKE policy**, ensure that your CPE is set up with the crypto profile specified in the [Remote network configurations](reference-remote-network-configurations.md) reference article.
+- **Verify pre-shared key**: Compare the pre-shared key (PSK) you specified when creating the device link in Microsoft Global Secure Access with the PSK you specify on your CPE. Add this detail on the **Security** tab during the **Add a link** process. For more information, see [How to manage remote network device links](how-to-manage-remote-network-device-links.md#add-a-link---security-tab).
 - **Verify local and peer BGP IP addresses**: The public IP and BGP address you use to configure the CPE must match what you use when you create a device link in Microsoft Global Secure Access.
 
-    - Refer to the [valid BGP addresses](reference-remote-network-configurations#valid-bgp-addresses)list for reserved values that you can't use.
+    - Refer to the [valid BGP addresses](reference-remote-network-configurations.md#valid-bgp-addresses)list for reserved values that you can't use.
         - The local and peer BGP addresses are reversed between the CPE and what you entered in Global Secure Access.
         - **CPE**: Local BGP IP address = IP1, Peer BGP IP address = IP2
         - **Global Secure Access**: Local BGP IP address = IP2, Peer BGP IP address = IP1
     - Choose an IP address for Global Secure Access that doesn't overlap with your on-premises network.
 - **Verify ASN**: Global Secure Access uses BGP to advertise routes between two autonomous systems: your network and Microsoft's. These autonomous systems should have different Autonomous System Numbers (ASNs).
 
-    - Refer to the [valid ASN values](reference-remote-network-configurations#valid-asn) list for reserved values that you can't use.
+    - Refer to the [valid ASN values](reference-remote-network-configurations.md#valid-asn) list for reserved values that you can't use.
     - When creating a remote network in the Microsoft Entra admin center, use your network's ASN.
     - When configuring your CPE, use Microsoft's ASN. Go to **Global Secure Access** &gt; **Devices** &gt; **Remote Networks**. Select **Links** and confirm the value in the **Link ASN** column.
 - **Verify your public IP address**: In a test environment or lab setup, the public IP address of your CPE might change unexpectedly. This change can cause the IKE negotiation to fail even though everything remains the same.

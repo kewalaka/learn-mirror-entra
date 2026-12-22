@@ -37,14 +37,14 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Some agents in a fleet need a user object for Microsoft 365 workloads, such as a mailbox or Teams membership. For those agents, look up both the agent identity and its agent's user account in the agent directory, and pass them in the `AgentIdentity` and `AgentUserId` parameters.
 
-To decide whether an agent needs an agent's user account, see [Use an agent's user account with Microsoft 365](agent-user-oauth-flow#determine-whether-the-agent-needs-a-user-object).
+To decide whether an agent needs an agent's user account, see [Use an agent's user account with Microsoft 365](agent-user-oauth-flow.md#determine-whether-the-agent-needs-a-user-object).
 
 ## Prerequisites
 
-- Complete [Call APIs as an agent in a fleet with the Auth SDK sidecar](sidecar-fleet-call-apis-as-agent).
-- An agent's user account [provisioned for the agent](sidecar-fleet-provision-agent-identities#provision-an-agent).
-- Delegated permissions for the target API, such as `Mail.ReadWrite`, [granted to the agent identity](grant-agent-access-microsoft-365) or [inherited from the blueprint](set-up-blueprint-agent-fleet#optionally-configure-inheritable-permissions).
-- The Microsoft 365 licenses and resource access that the agent's user account needs. For details, see [Configure the account](sidecar-call-microsoft-365-as-agent-user#configure-the-account).
+- Complete [Call APIs as an agent in a fleet with the Auth SDK sidecar](sidecar-fleet-call-apis-as-agent.md).
+- An agent's user account [provisioned for the agent](sidecar-fleet-provision-agent-identities.md#provision-an-agent).
+- Delegated permissions for the target API, such as `Mail.ReadWrite`, [granted to the agent identity](grant-agent-access-microsoft-365.md) or [inherited from the blueprint](set-up-blueprint-agent-fleet.md#optionally-configure-inheritable-permissions).
+- The Microsoft 365 licenses and resource access that the agent's user account needs. For details, see [Configure the account](sidecar-call-microsoft-365-as-agent-user.md#configure-the-account).
 
 ## Configure the sidecar
 

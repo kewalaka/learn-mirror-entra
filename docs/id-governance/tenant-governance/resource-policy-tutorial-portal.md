@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Observe and enforce a built-in Microsoft Entra resource policy (preview) - Microsoft Entra ID Governance
 
-Continue from [Quickstart: Assign and test a built-in resource policy](resource-policy-quickstart-portal) to see how the same assignment affects real Microsoft Graph requests. Use the [Microsoft Entra admin center](https://entra.microsoft.com/) to manage the assignment and [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) to create test applications and investigate evaluation audit events.
+Continue from [Quickstart: Assign and test a built-in resource policy](resource-policy-quickstart-portal.md) to see how the same assignment affects real Microsoft Graph requests. Use the [Microsoft Entra admin center](https://entra.microsoft.com/) to manage the assignment and [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) to create test applications and investigate evaluation audit events.
 
 In this tutorial, you:
 
@@ -48,17 +48,17 @@ Unlike the quickstart's simulated evaluations, these tests create real applicati
 
 ## Prerequisites
 
-- Complete the [built-in policy quickstart](resource-policy-quickstart-portal). Retain its assignment, version, and parameter values. If you already deleted the assignment, follow the recovery instructions in Confirm the starting assignment.
-- Keep the quickstart's Microsoft Entra ID Governance service plan to update or restore the assignment. See [licensing requirements](licensing#resource-policy-preview).
+- Complete the [built-in policy quickstart](resource-policy-quickstart-portal.md). Retain its assignment, version, and parameter values. If you already deleted the assignment, follow the recovery instructions in Confirm the starting assignment.
+- Keep the quickstart's Microsoft Entra ID Governance service plan to update or restore the assignment. See [licensing requirements](licensing.md#resource-policy-preview).
 - Use the same work or school account and test tenant in the Microsoft Entra admin center and Microsoft Graph Explorer throughout the tutorial, including cleanup.
 
 ### Microsoft Entra roles for your account
 
 | Role | Purpose in this tutorial |
 | --- | --- |
-| [Resource Policy Administrator](resource-policy-concepts#roles-and-api-permissions) | Update, restore, and delete the assignment, and repeat simulated validation if needed. |
-| [Application Developer](../../identity/role-based-access-control/permissions-reference#application-developer) | Create the test app registrations and manage the apps you own, including deleting them during cleanup. |
-| [Reports Reader](../../identity/role-based-access-control/permissions-reference#reports-reader) | Read the evaluation audit-log events. |
+| [Resource Policy Administrator](resource-policy-concepts.md#roles-and-api-permissions) | Update, restore, and delete the assignment, and repeat simulated validation if needed. |
+| [Application Developer](../../identity/role-based-access-control/permissions-reference.md#application-developer) | Create the test app registrations and manage the apps you own, including deleting them during cleanup. |
+| [Reports Reader](../../identity/role-based-access-control/permissions-reference.md#reports-reader) | Read the evaluation audit-log events. |
 
 Application Developer lets you create test apps even when **Users can register applications** is **No**. You don't need it if default user permissions already let you create and manage your own apps.
 
@@ -97,15 +97,15 @@ If the assignment isn't ready, use the matching recovery path:
 
 | Assignment state | Action |
 | --- | --- |
-| Deleted | Find it under **Tenant governance** &gt; **Deleted items** &gt; **Assignments**. Verify its identity and saved **On / Report-only** settings before [restoring it](resource-policy-manage-portal#restore-deleted-items). |
-| Settings differ from the table above | [Edit the assignment](resource-policy-manage-portal#edit-an-existing-assignment) to restore those values. |
+| Deleted | Find it under **Tenant governance** &gt; **Deleted items** &gt; **Assignments**. Verify its identity and saved **On / Report-only** settings before [restoring it](resource-policy-manage-portal.md#restore-deleted-items). |
+| Settings differ from the table above | [Edit the assignment](resource-policy-manage-portal.md#edit-an-existing-assignment) to restore those values. |
 | Neither live nor restorable | Repeat the quickstart. Don't create a second live assignment for the same policy version. |
 
-After restoring or correcting the assignment, repeat the quickstart's [simulated validation](resource-policy-quickstart-portal#2-validate-without-performing-a-write) before continuing.
+After restoring or correcting the assignment, repeat the quickstart's [simulated validation](resource-policy-quickstart-portal.md#2-validate-without-performing-a-write) before continuing.
 
 ## 2. Review real request impact
 
-Wait for [assignment changes to propagate](resource-policy-evaluation#assignment-propagation), then test both names. This report-only assignment allows both requests, but other policies or service controls can still block them.
+Wait for [assignment changes to propagate](resource-policy-evaluation.md#assignment-propagation), then test both names. This report-only assignment allows both requests, but other policies or service controls can still block them.
 
 1. In Graph Explorer, select **POST** and **beta**, and enter this request URL:
 
@@ -137,7 +137,7 @@ Wait for [assignment changes to propagate](resource-policy-evaluation#assignment
 
 Check that `policyLoadingError`, `applicabilityEvaluationError`, and `evaluationError` are null or absent. Treat errors separately from a successfully evaluated violation.
 
-These two requests don't measure the policy's impact on all production traffic. For a production rollout, [assess representative traffic](resource-policy-logs#assess-assignment-impact-from-evaluation-events) and follow [safe deployment practices](resource-policy-safe-deployment). The preview doesn't provide aggregated impact reports.
+These two requests don't measure the policy's impact on all production traffic. For a production rollout, [assess representative traffic](resource-policy-logs.md#assess-assignment-impact-from-evaluation-events) and follow [safe deployment practices](resource-policy-safe-deployment.md). The preview doesn't provide aggregated impact reports.
 
 ## 3. Enforce the policy
 
@@ -148,7 +148,7 @@ These two requests don't measure the policy's impact on all production traffic. 
 5. On **Review**, review the summary and select **Save**.
 6. Reopen **Assignment details** and confirm **Status** is **On** and **Enforcement** is **Enforce**.
 
-Wait for [assignment changes to propagate](resource-policy-evaluation#assignment-propagation), then use Graph Explorer to test enforcement. The noncompliant name should be blocked; the compliant name should create an application.
+Wait for [assignment changes to propagate](resource-policy-evaluation.md#assignment-propagation), then use Graph Explorer to test enforcement. The noncompliant name should be blocked; the compliant name should create an application.
 
 ### Test a noncompliant request
 
@@ -194,7 +194,7 @@ To stop blocking requests without removing the assignment, return it to report-o
 2. On **Settings**, keep **Status** set to **On** and change **Enforcement** to **Report-only**. Leave the parameters unchanged.
 3. On **Review**, select **Save**.
 4. Reopen **Assignment details** and confirm **On** and **Report-only**.
-5. Wait for [assignment changes to propagate](resource-policy-evaluation#assignment-propagation).
+5. Wait for [assignment changes to propagate](resource-policy-evaluation.md#assignment-propagation).
 6. In Graph Explorer, repeat **POST** to `https://graph.microsoft.com/beta/applications` with `displayName` set to `Inventory-Taker`. Expect **201 Created** unless another control blocks it, and record the returned object's `id` for cleanup.
 
 Confirm recovery with the real request, not just the saved setting or a simulated evaluation. Report-only continues to evaluate the assignment but doesn't enforce its deny effect.

@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 If you offer a Software as a Service (SaaS) application to many organizations, you can configure your application to accept sign-ins from any Microsoft Entra tenant by converting it to multitenant. Users in any Microsoft Entra tenant will be able to sign in to your application after consenting to use their account with your application.
 
-For existing apps with its own account system (or other sign-ins from other cloud providers), you should add sign-in code via OAuth2, OpenID Connect, or Security Assertion Markup Language (SAML), and put a ["Sign in with Microsoft" button](howto-add-branding-in-apps) in your application.
+For existing apps with its own account system (or other sign-ins from other cloud providers), you should add sign-in code via OAuth2, OpenID Connect, or Security Assertion Markup Language (SAML), and put a ["Sign in with Microsoft" button](howto-add-branding-in-apps.md) in your application.
 
 In this how-to guide, you undertake the four steps needed to convert a single tenant app into a Microsoft Entra multitenant app:
 
@@ -48,9 +48,9 @@ If you want to try using one of our samples, refer to [Build a multitenant SaaS 
 
 ## Prerequisites
 
-- A Microsoft Entra tenant. If you don't have one, you can create one in our [Quickstart: Create a new tenant in Microsoft Entra ID](/en-us/entra/fundamentals/create-new-tenant)
-- An application registered in the Microsoft identity platform. If you don't have one, you can create one in our [Quickstart: Register an application with the Microsoft identity platform](quickstart-register-app).
-- Familiarity with [Tenancy in Microsoft Entra ID](single-and-multi-tenant-apps).
+- A Microsoft Entra tenant. If you don't have one, you can create one in our [Quickstart: Create a new tenant in Microsoft Entra ID](../fundamentals/create-new-tenant.md)
+- An application registered in the Microsoft identity platform. If you don't have one, you can create one in our [Quickstart: Register an application with the Microsoft identity platform](quickstart-register-app.md).
+- Familiarity with [Tenancy in Microsoft Entra ID](single-and-multi-tenant-apps.md).
 - An integrated development environment (IDE) that enables you to edit your application code.
 
 ## Update registration to be multitenant
@@ -82,15 +82,15 @@ The explanations in this document use `common`. But you can replace it by `organ
 
 Web applications and web APIs receive and validate tokens from the Microsoft identity platform. Native client applications don't validate access tokens and must treat them as opaque. They instead request and receive tokens from the Microsoft identity platform, and do so to send them to APIs, where they're then validated.
 
-Multitenant applications must perform more checks when validating a token. A multitenant application is configured to consume keys metadata from `/organizations` or `/common` keys URLs. The application must validate that the `issuer` property in the published metadata matches the `iss` claim in the token, in addition to the usual check that the `iss` claim in the token contains the tenant ID (`tid`) claim. For more information, see [Validate tokens](access-tokens#validate-tokens).
+Multitenant applications must perform more checks when validating a token. A multitenant application is configured to consume keys metadata from `/organizations` or `/common` keys URLs. The application must validate that the `issuer` property in the published metadata matches the `iss` claim in the token, in addition to the usual check that the `iss` claim in the token contains the tenant ID (`tid`) claim. For more information, see [Validate tokens](access-tokens.md#validate-tokens).
 
 ## Understand user and admin consent and make appropriate code changes
 
 For a user to sign in to an application in Microsoft Entra ID, the application must be represented in the user’s tenant. The organization is then allowed to do things like apply unique policies when users from their tenant sign in to the application. For a single-tenant application, one can use the registration via the [Microsoft Entra admin center](https://entra.microsoft.com).
 
-For a multitenant application, the initial registration for the application resides in the Microsoft Entra tenant used by the developer. When a user from a different tenant signs in to the application for the first time, Microsoft Entra ID asks them to consent to the permissions requested by the application. If they consent, then a representation of the application called a *service principal* is created in the user’s tenant, and sign-in can continue. A delegation is also created in the directory that records the user’s consent to the application. For details on the application's Application and ServicePrincipal objects, and how they relate to each other, see [Application objects and service principal objects](app-objects-and-service-principals).
+For a multitenant application, the initial registration for the application resides in the Microsoft Entra tenant used by the developer. When a user from a different tenant signs in to the application for the first time, Microsoft Entra ID asks them to consent to the permissions requested by the application. If they consent, then a representation of the application called a *service principal* is created in the user’s tenant, and sign-in can continue. A delegation is also created in the directory that records the user’s consent to the application. For details on the application's Application and ServicePrincipal objects, and how they relate to each other, see [Application objects and service principal objects](app-objects-and-service-principals.md).
 
-![Diagram which illustrates a user's consent to a single-tier app.](media/howto-convert-app-to-be-multi-tenant/consent-flow-single-tier.svg)
+![Diagram which illustrates a user's consent to a single-tier app.](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-convert-app-to-be-multi-tenant/consent-flow-single-tier.svg)
 
 The permissions requested by the application affect the consent experience. The Microsoft identity platform supports two kinds of permissions;
 
@@ -99,13 +99,13 @@ The permissions requested by the application affect the consent experience. The 
 
 Regular users can consent to some permissions, while others require a tenant administrator’s consent.
 
-To learn more about user and admin consent, see [Configure the admin consent workflow](/en-us/entra/identity/enterprise-apps/configure-admin-consent-workflow).
+To learn more about user and admin consent, see [Configure the admin consent workflow](../identity/enterprise-apps/configure-admin-consent-workflow.md).
 
 ### Admin consent
 
 App-only permissions always require a tenant administrator’s consent. If your application requests an app-only permission and a user tries to sign in to the application, an error message is displayed saying the user isn’t able to consent.
 
-Certain delegated permissions also require a tenant administrator’s consent. For example, the ability to write back to Microsoft Entra ID as the signed in user requires a tenant administrator’s consent. Like app-only permissions, if an ordinary user tries to sign in to an application that requests a delegated permission that requires administrator consent, the app receives an error. The developer that published the resource determines whether a permission requires admin consent, and you can find this information in the resource's documentation. The permissions documentation for the [Microsoft Graph API](/en-us/graph/permissions-reference) indicate which permissions require admin consent.
+Certain delegated permissions also require a tenant administrator’s consent. For example, the ability to write back to Microsoft Entra ID as the signed in user requires a tenant administrator’s consent. Like app-only permissions, if an ordinary user tries to sign in to an application that requests a delegated permission that requires administrator consent, the app receives an error. The developer that published the resource determines whether a permission requires admin consent, and you can find this information in the resource's documentation. The permissions documentation for the [Microsoft Graph API](https://learn.microsoft.com/en-us/graph/permissions-reference) indicate which permissions require admin consent.
 
 If your application uses permissions that require admin consent, consider adding a button or link where the admin can initiate the action. The request your application sends for this action is the usual OAuth2/OpenID Connect authorization request that also includes the `prompt=consent` query string parameter. After the admin consents and the service principal is created in the customer’s tenant, subsequent sign-in requests don't need the `prompt=consent` parameter. Since the administrator has approved the requested permissions, no other users in the tenant are prompted for consent.
 
@@ -121,7 +121,7 @@ Your application may have multiple tiers, with each represented by its own regis
 
 #### Multiple tiers in a single tenant
 
-If your logical application consists of two or more application registrations, for example a separate client and resource, you can encounter some problems. For example, how do you get the resource into the external tenant first? Microsoft Entra ID covers this case by enabling client and resource to be consented in a single step. The user sees the sum total of the permissions requested by both the client and resource on the consent page. To enable this behavior, the resource’s application registration must include the client’s App ID as a `knownClientApplications` in its [application manifest](reference-app-manifest). For example:
+If your logical application consists of two or more application registrations, for example a separate client and resource, you can encounter some problems. For example, how do you get the resource into the external tenant first? Microsoft Entra ID covers this case by enabling client and resource to be consented in a single step. The user sees the sum total of the permissions requested by both the client and resource on the consent page. To enable this behavior, the resource’s application registration must include the client’s App ID as a `knownClientApplications` in its [application manifest](reference-app-manifest.md). For example:
 
 ```json
 "knownClientApplications": ["12ab34cd-56ef-78gh-90ij11kl12mn"]
@@ -129,7 +129,7 @@ If your logical application consists of two or more application registrations, f
 
 You can refer to the [multitenant application sample](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/blob/master/2-WebApp-graph-user/2-3-Multi-Tenant/README.md) for a demonstration. The following diagram provides an overview of consent for a multi-tier app registered in a single tenant.
 
-![Diagram which illustrates consent to multi-tier known client app.](media/howto-convert-app-to-be-multi-tenant/consent-flow-multi-tier-known-clients.svg)
+![Diagram which illustrates consent to multi-tier known client app.](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-convert-app-to-be-multi-tenant/consent-flow-multi-tier-known-clients.svg)
 
 #### Multiple tiers in multiple tenants
 
@@ -144,7 +144,7 @@ If it's an API built by an organization other than Microsoft, the developer of t
 
 The following diagram provides an overview of consent for a multi-tier app registered in different tenants.
 
-![Diagram which illustrates consent to multi-tier multi-party app.](media/howto-convert-app-to-be-multi-tenant/consent-flow-multi-tier-multi-party.svg)
+![Diagram which illustrates consent to multi-tier multi-party app.](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-convert-app-to-be-multi-tenant/consent-flow-multi-tier-multi-party.svg)
 
 ### Revoking consent
 

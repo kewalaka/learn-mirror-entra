@@ -36,8 +36,8 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Understanding collaboration helps secure external access to your resources. Use the information in this article to move external collaboration into Microsoft Entra B2B collaboration.
 
-- See, [B2B collaboration overview](../external-id/what-is-b2b)
-- Learn about: [External Identities in Microsoft Entra ID](../external-id/external-identities-overview)
+- See, [B2B collaboration overview](../external-id/what-is-b2b.md)
+- Learn about: [External Identities in Microsoft Entra ID](../external-id/external-identities-overview.md)
 
 ## Before you begin
 
@@ -60,7 +60,7 @@ Document the organizations you collaborate with, and organization users' domains
 If your users use Microsoft Entra B2B, you can discover the external Microsoft Entra tenants they're collaborating with, with the sign-in logs, PowerShell, or a workbook. Learn more:
 
 - [Get MsIdCrossTenantAccessActivity](https://github.com/AzureAD/MSIdentityTools/wiki/Get-MSIDCrossTenantAccessActivity)
-- [Cross-tenant access activity workbook](../identity/monitoring-health/workbook-cross-tenant-access-activity)
+- [Cross-tenant access activity workbook](../identity/monitoring-health/workbook-cross-tenant-access-activity.md)
 
 You can enable future collaboration with:
 
@@ -83,11 +83,11 @@ You can use an allowlist or blocklist for organizations. You can use an allowlis
 - **Allowlist** - limit collaboration to a list of domains. Other domains are on the blocklist.
 - **Blocklist** - allow collaboration with domains not on the blocklist
 
-Learn more: [Allow or block invitations to B2B users from specific organizations](../external-id/allow-deny-list)
+Learn more: [Allow or block invitations to B2B users from specific organizations](../external-id/allow-deny-list.md)
 
 Important
 
-Allowlists and blocklists don't apply to users in your directory. By default, they don't apply to OneDrive for Business and SharePoint allowlist or blocklists; these lists are separate. However, you can enable [SharePoint-OneDrive B2B integration](/en-us/sharepoint/sharepoint-azureb2b-integration).
+Allowlists and blocklists don't apply to users in your directory. By default, they don't apply to OneDrive for Business and SharePoint allowlist or blocklists; these lists are separate. However, you can enable [SharePoint-OneDrive B2B integration](https://learn.microsoft.com/en-us/sharepoint/sharepoint-azureb2b-integration).
 
 Some organizations have a blocklist of bad-actor domains from a managed security provider. For example, if the organization does business with Contoso and uses a `.com` domain, an unrelated organization can use the `.org` domain, and attempt a phishing attack.
 
@@ -99,9 +99,9 @@ You can enable collaboration across Microsoft clouds, such as Microsoft Azure op
 
 Learn more:
 
-- [Microsoft Azure operated by 21Vianet](/en-us/azure/china/overview-operations)
-- [Azure Government developer guide](/en-us/azure/azure-government/documentation-government-developer-guide)
-- [Configure Microsoft Cloud settings for B2B collaboration (Preview)](../external-id/cross-cloud-settings).
+- [Microsoft Azure operated by 21Vianet](https://learn.microsoft.com/en-us/azure/china/overview-operations)
+- [Azure Government developer guide](https://learn.microsoft.com/en-us/azure/azure-government/documentation-government-developer-guide)
+- [Configure Microsoft Cloud settings for B2B collaboration (Preview)](../external-id/cross-cloud-settings.md).
 
 You can allow inbound access to specific tenants (allowlist), and set the default policy to block access. Then, create organizational policies that allow access by user, group, or application.
 
@@ -113,7 +113,7 @@ Cross-tenant access settings, inbound access does not prevent users from sending
 
 To control external organizations users access, configure outbound access policies similarly to inbound access: allowlist and blocklist. Configure default and organization-specific policies.
 
-Learn more: [Configure cross-tenant access settings for B2B collaboration](../external-id/cross-tenant-access-settings-b2b-collaboration)
+Learn more: [Configure cross-tenant access settings for B2B collaboration](../external-id/cross-tenant-access-settings-b2b-collaboration.md)
 
 Note
 
@@ -123,46 +123,46 @@ Cross-tenant access settings apply to Microsoft Entra tenants. To control access
 
 Use entitlement management to ensure automatic guest-lifecycle governance. Create access packages and publish them to external users or to connected organizations, which support Microsoft Entra tenants and other domains. When you create an access package, restrict access to connected organizations.
 
-Learn more: [What is entitlement management?](../id-governance/entitlement-management-overview)
+Learn more: [What is entitlement management?](../id-governance/entitlement-management-overview.md)
 
 ## Control external user access
 
 To begin collaboration, invite or enable a partner to access resources. Users gain access by:
 
-- [Microsoft Entra B2B collaboration invitation redemption](../external-id/redemption-experience)
-- [Self-service sign-up](../external-id/self-service-sign-up-overview)
-- [Requesting access to an access package in entitlement management](../id-governance/entitlement-management-request-access)
+- [Microsoft Entra B2B collaboration invitation redemption](../external-id/redemption-experience.md)
+- [Self-service sign-up](../external-id/self-service-sign-up-overview.md)
+- [Requesting access to an access package in entitlement management](../id-governance/entitlement-management-request-access.md)
 
 When you enable Microsoft Entra B2B, you can invite guest users with links and email invitations. Self-service sign-up, and publishing access packages to the My Access portal, require more configuration.
 
 Note
 
-Self-service sign-up enforces no allowlist or blocklist in external collaboration settings. Instead, use cross-tenant access settings. You can integrate allowlists and blocklists with self-service sign-up using custom API connectors. See, [Add an API connector to a user flow](../external-id/self-service-sign-up-add-api-connector).
+Self-service sign-up enforces no allowlist or blocklist in external collaboration settings. Instead, use cross-tenant access settings. You can integrate allowlists and blocklists with self-service sign-up using custom API connectors. See, [Add an API connector to a user flow](../external-id/self-service-sign-up-add-api-connector.md).
 
 ### Guest User invitations
 
 Determine who can invite guest users to access resources.
 
 - Most restrictive: Allow only administrators and users with the Guest Inviter role
-    - See, [Configure external collaboration settings](../external-id/external-collaboration-settings-configure)
+    - See, [Configure external collaboration settings](../external-id/external-collaboration-settings-configure.md)
 - If security requirements permit, allow all Member UserType to invite guests
 - Determine whether Guest UserType can invite guests
     - Guest is the default Microsoft Entra B2B user account
 
-        ![Screenshot of guest invitation settings.](media/secure-external-access/5-guest-invite-settings.png)
+        ![Screenshot of guest invitation settings.](https://learn.microsoft.com/en-us/entra/architecture/media/secure-external-access/5-guest-invite-settings.png)
 
 ### External user information
 
 Use Microsoft Entra entitlement management to configure questions that external users answer. The questions appear to approvers to help them make a decision. You can configure sets of questions for each access package policy, so approvers have relevant information for access they approve. For example, ask vendors for their vendor contract number.
 
-Learn more: [Change approval and requestor information settings for an access package in entitlement management](../id-governance/entitlement-management-access-package-approval-policy)
+Learn more: [Change approval and requestor information settings for an access package in entitlement management](../id-governance/entitlement-management-access-package-approval-policy.md)
 
 If you use a self-service portal, use API connectors to collect user attributes during sign-up. Use the attributes to assign access. You can create custom attributes in the Azure portal and use them in your self-service sign-up user flows. Read and write these attributes by using the Microsoft Graph API.
 
 Learn more:
 
-- [Use API connectors to customize and extend self-service sign-up](../external-id/api-connectors-overview)
-- [Manage Azure AD B2C with Microsoft Graph](/en-us/azure/active-directory-b2c/microsoft-graph-operations)
+- [Use API connectors to customize and extend self-service sign-up](../external-id/api-connectors-overview.md)
+- [Manage Azure AD B2C with Microsoft Graph](https://learn.microsoft.com/en-us/azure/active-directory-b2c/microsoft-graph-operations)
 
 ### Troubleshoot invitation redemption to Microsoft Entra users
 
@@ -172,17 +172,17 @@ Invited guest users from a collaboration partner can have trouble redeeming an i
 - The partner's home tenant restrictions prevent external collaboration
 - The user isn't in the partner Microsoft Entra tenant. For example, users at contoso.com are in Active Directory.
     - They can redeem invitations with the email one-time password (OTP)
-    - See, [Microsoft Entra B2B collaboration invitation redemption](../external-id/redemption-experience)
+    - See, [Microsoft Entra B2B collaboration invitation redemption](../external-id/redemption-experience.md)
 
 ## External user access
 
 Generally, there are resources you can share with external users, and some you can't. You can control what external users access.
 
-Learn more: [Manage external access with Entitlement Management](6-secure-access-entitlement-managment)
+Learn more: [Manage external access with Entitlement Management](6-secure-access-entitlement-managment.md)
 
 By default, guest users see information and attributes about tenant members and other partners, including group memberships. Consider limiting external user access to this information.
 
-![Screenshot of Guest User access options on External collaboration settings.](media/secure-external-access/5-external-collaboration-settings.png)
+![Screenshot of Guest User access options on External collaboration settings.](https://learn.microsoft.com/en-us/entra/architecture/media/secure-external-access/5-external-collaboration-settings.png)
 
 We recommend the following guest-user restrictions:
 
@@ -194,13 +194,13 @@ We recommend the following guest-user restrictions:
     - You can make needed exceptions
     - Create a Conditional Access policy with all guest and external users. Implement a policy to block access.
 
-Learn more: [Conditional Access: Cloud apps, actions, and authentication context](../identity/conditional-access/concept-conditional-access-cloud-apps)
+Learn more: [Conditional Access: Cloud apps, actions, and authentication context](../identity/conditional-access/concept-conditional-access-cloud-apps.md)
 
 ## Remove users who don't need access
 
 Establish a process to review and remove users who don't need access. Include external users in your tenant as guests, and users with member accounts.
 
-Learn more: [Use Microsoft Entra ID Governance to review and remove external users who no longer have resource access](../id-governance/access-reviews-external-users)
+Learn more: [Use Microsoft Entra ID Governance to review and remove external users who no longer have resource access](../id-governance/access-reviews-external-users.md)
 
 Some organizations add external users as members (vendors, partners, and contractors). Assign an attribute, or username:
 
@@ -212,7 +212,7 @@ Evaluate external users with member accounts to determine access. You might have
 
 To find these users:
 
-- [Use Microsoft Entra ID Governance to review and remove external users who no longer have resource access](../id-governance/access-reviews-external-users)
+- [Use Microsoft Entra ID Governance to review and remove external users who no longer have resource access](../id-governance/access-reviews-external-users.md)
 - Use a sample PowerShell script on [access-reviews-samples/ExternalIdentityUse/](https://github.com/microsoft/access-reviews-samples/tree/master/ExternalIdentityUse)
 
 ## Transition current external users to Microsoft Entra B2B
@@ -227,11 +227,11 @@ Include or exclude:
 
 You can transition these internal users while maintaining current access, user principal name (UPN), and group memberships.
 
-Lear more: [Invite external users to B2B collaboration](../external-id/invite-internal-users)
+Lear more: [Invite external users to B2B collaboration](../external-id/invite-internal-users.md)
 
 ## Decommission collaboration methods
 
-To complete the transition to governed collaboration, decommission unwanted collaboration methods. Decommissioning is based on the level of control to exert on collaboration, and the security posture. See, [Determine your security posture for external access](1-secure-access-posture).
+To complete the transition to governed collaboration, decommission unwanted collaboration methods. Decommissioning is based on the level of control to exert on collaboration, and the security posture. See, [Determine your security posture for external access](1-secure-access-posture.md).
 
 ### Microsoft Teams invitation
 
@@ -241,14 +241,14 @@ By default, Teams allows external access. The organization can communicate with 
 
 Sharing through SharePoint and OneDrive adds users not in the entitlement management process.
 
-- [Secure external access to Microsoft Teams, SharePoint, and OneDrive for Business](9-secure-access-teams-sharepoint)
-- [Block OneDrive use from Office](/en-us/microsoft-365/troubleshoot/group-policy/block-onedrive-use-from-office)
+- [Secure external access to Microsoft Teams, SharePoint, and OneDrive for Business](9-secure-access-teams-sharepoint.md)
+- [Block OneDrive use from Office](https://learn.microsoft.com/en-us/microsoft-365/troubleshoot/group-policy/block-onedrive-use-from-office)
 
 ### Emailed documents and sensitivity labels
 
 Users send documents to external users by email. You can use sensitivity labels to restrict and encrypt access to documents.
 
-See, Learn about [sensitivity labels](/en-us/purview/sensitivity-labels?view=o365-worldwide&amp;preserve-view=true).
+See, Learn about [sensitivity labels](https://learn.microsoft.com/en-us/purview/sensitivity-labels?view=o365-worldwide&preserve-view=true).
 
 ### Unsanctioned collaboration tools
 
@@ -256,5 +256,5 @@ Some users likely use Google Docs, Dropbox, Slack, or Zoom. You can block use of
 
 For more information on governing applications, see:
 
-- [Governing connected apps](/en-us/defender-cloud-apps/governance-actions)
-- [Govern discovered apps](/en-us/defender-cloud-apps/governance-discovery)
+- [Governing connected apps](https://learn.microsoft.com/en-us/defender-cloud-apps/governance-actions)
+- [Govern discovered apps](https://learn.microsoft.com/en-us/defender-cloud-apps/governance-discovery)

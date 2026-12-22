@@ -83,15 +83,15 @@ Recovery operations move through these statuses as the system applies changes to
 
 If a recovery operation partially succeeds, the **Status** column shows **Completed with warnings**, allowing you to identify objects that weren't recovered. Select **Completed with warnings** to view the details of the changes that were not recovered.
 
-![Screenshot of the Recovery History page with a Completed with Warnings entry highlighted in the Status column.](media/review-recovery-history/recovery-completed-with-warnings.png#lightbox)
+![Screenshot of the Recovery History page with a Completed with Warnings entry highlighted in the Status column.](https://learn.microsoft.com/en-us/entra/backup/media/review-recovery-history/recovery-completed-with-warnings.png#lightbox)
 
 Select **Changed Attributes** or **Changed Links** of an object to view the details of the failure.
 
-![Screenshot of the Failed recovery changes page showing recovery job details and a failed object with Error Code 400.](media/review-recovery-history/failed-recovery-changes.png#lightbox)
+![Screenshot of the Failed recovery changes page showing recovery job details and a failed object with Error Code 400.](https://learn.microsoft.com/en-us/entra/backup/media/review-recovery-history/failed-recovery-changes.png#lightbox)
 
 **Value at recovery attempt** shows the attribute value at the time the recovery was attempted. **Backup value** shows the value the recovery service attempted to restore.
 
-![Screenshot of the View failed changed attributes flyout showing error details and attribute value comparison.](media/review-recovery-history/failed-changed-attributes.png#lightbox)
+![Screenshot of the View failed changed attributes flyout showing error details and attribute value comparison.](https://learn.microsoft.com/en-us/entra/backup/media/review-recovery-history/failed-changed-attributes.png#lightbox)
 
 Use failed recovery entries to:
 

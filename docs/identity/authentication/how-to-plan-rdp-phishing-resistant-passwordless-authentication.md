@@ -47,9 +47,9 @@ Review the specific considerations for each use case.
 
 Windows remote desktop protocol involves three primary components, all of which need to properly support phishing-resistant passwordless credentials for initiating a remote desktop connection session using these credentials. If any of these components isn't able to properly function or lacks support for certain passwordless credentials, then one or both scenarios outlined won't function. This guide focuses on passkey/FIDO2 support and Cert-Based Authentication (CBA) support.
 
-[![GIF showing the user experience when using Windows Hello for Business to establish a remote desktop connection session.](media/how-to-plan-rdp-phishing-resistant-passwordless-authentication/rdp-session-auth.gif)](media/how-to-plan-rdp-phishing-resistant-passwordless-authentication/rdp-session-auth.gif#lightbox)
+[![GIF showing the user experience when using Windows Hello for Business to establish a remote desktop connection session.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-plan-rdp-phishing-resistant-passwordless-authentication/rdp-session-auth.gif)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-plan-rdp-phishing-resistant-passwordless-authentication/rdp-session-auth.gif#lightbox)
 
-[![Swimlane diagram showing how phishing-resistant passwordless credentials are used when connecting via remote desktop connection](media/how-to-plan-rdp-phishing-resistant-passwordless-authentication/rdp-session-establishment.png)](media/how-to-plan-rdp-phishing-resistant-passwordless-authentication/rdp-session-establishment.png#lightbox)
+[![Swimlane diagram showing how phishing-resistant passwordless credentials are used when connecting via remote desktop connection](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-plan-rdp-phishing-resistant-passwordless-authentication/rdp-session-establishment.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-plan-rdp-phishing-resistant-passwordless-authentication/rdp-session-establishment.png#lightbox)
 
 Step through the following sections to determine if support for phishing-resistant passwordless is expected across all three components you're utilizing. Repeat this process if you have multiple scenarios that require evaluation.
 
@@ -66,7 +66,7 @@ There are several different commonly used operating systems for local clients th
 
 Support for phishing-resistant passwordless and remote desktop connection depends on the client platform having support for passkey protocols, most notably [Client To Authenticator Protocol (CTAP)](https://fidoalliance.org/specs/fido-v2.0-ps-20190130/fido-client-to-authenticator-protocol-v2.0-ps-20190130.html) and [WebAuthn](https://fidoalliance.org/fido2-2/fido2-web-authentication-webauthn/). CTAP is a communication layer between roaming authenticators, such as FIDO2 security keys or passkeys on a mobile device, and a client platform. Most client platforms support these protocols, but there are certain platforms that don't. In some cases, such as with dedicated thin client devices running specialized OSes, you should contact the vendor to confirm support.
 
-[Microsoft Entra certificate-based authentication (CBA)](concept-certificate-based-authentication) requires configuration in Microsoft Entra ID so that users can utilize certificates from your Public Key Infrastructure (PKI) for authentication. This article does not address on-premises only certificate-based authentication implementations.
+[Microsoft Entra certificate-based authentication (CBA)](concept-certificate-based-authentication.md) requires configuration in Microsoft Entra ID so that users can utilize certificates from your Public Key Infrastructure (PKI) for authentication. This article does not address on-premises only certificate-based authentication implementations.
 
 | Client Platform | FIDO Support | Microsoft Entra CBA | Notes |
 | --- | --- | --- | --- |
@@ -120,9 +120,9 @@ Client and target devices must be Microsoft Entra joined, Microsoft Entra hybrid
 
 Windows remote desktop protocol involves three primary components, all of which need to properly support phishing-resistant passwordless credentials and redirection to the local client to support in-session usage of these credentials. If any of these components isn't able to properly function or lacks support for certain passwordless credentials, then one or both scenarios outlined won't function. This guide focuses on passkey/FIDO2 support and Cert-Based Authentication (CBA) support.
 
-[![GIF showing the user experience when using Windows Hello for Business to authenticate inside a remote desktop connection session.](media/how-to-plan-rdp-phishing-resistant-passwordless-authentication/rdp-in-session-auth.gif)](media/how-to-plan-rdp-phishing-resistant-passwordless-authentication/rdp-in-session-auth.gif#lightbox)
+[![GIF showing the user experience when using Windows Hello for Business to authenticate inside a remote desktop connection session.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-plan-rdp-phishing-resistant-passwordless-authentication/rdp-in-session-auth.gif)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-plan-rdp-phishing-resistant-passwordless-authentication/rdp-in-session-auth.gif#lightbox)
 
-[![Swimlane diagram showing how phishing-resistant passwordless credentials are used inside of remote desktop connection sessions](media/how-to-plan-rdp-phishing-resistant-passwordless-authentication/rdp-in-session-auth.png)](media/how-to-plan-rdp-phishing-resistant-passwordless-authentication/rdp-in-session-auth.png#lightbox)
+[![Swimlane diagram showing how phishing-resistant passwordless credentials are used inside of remote desktop connection sessions](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-plan-rdp-phishing-resistant-passwordless-authentication/rdp-in-session-auth.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-plan-rdp-phishing-resistant-passwordless-authentication/rdp-in-session-auth.png#lightbox)
 
 Step through the following sections to determine if phishing-resistant passwordless support is expected across all three components you're utilizing. Repeat this process if you have multiple scenarios that require evaluation.
 
@@ -139,7 +139,7 @@ There are several different commonly used operating systems for local clients th
 
 Support for phishing-resistant passwordless and remote desktop connection depends on the client platform having support for passkey protocols, most notably [Client To Authenticator Protocol (CTAP)](https://fidoalliance.org/specs/fido-v2.0-ps-20190130/fido-client-to-authenticator-protocol-v2.0-ps-20190130.html) and [WebAuthn](https://fidoalliance.org/fido2-2/fido2-web-authentication-webauthn/). CTAP is a communication layer between roaming authenticators, such as FIDO2 security keys or passkeys on a mobile device, and a client platform. Most client platforms support these protocols, but there are certain platforms that don't. In some cases, such as with dedicated thin client devices running specialized OSes, you should contact the vendor to confirm support.
 
-[Microsoft Entra certificate-based authentication (CBA)](concept-certificate-based-authentication) requires configuration in Microsoft Entra ID so that users can utilize certificates from your Public Key Infrastructure (PKI) for authentication. This article does not address on-premises only certificate-based authentication implementations.
+[Microsoft Entra certificate-based authentication (CBA)](concept-certificate-based-authentication.md) requires configuration in Microsoft Entra ID so that users can utilize certificates from your Public Key Infrastructure (PKI) for authentication. This article does not address on-premises only certificate-based authentication implementations.
 
 | Client Platform | FIDO Support | Microsoft Entra CBA | Notes |
 | --- | --- | --- | --- |
@@ -250,6 +250,6 @@ To resolve this issue, direct the user to re-enable passkey access:
 1. Open **Settings** &gt; **Privacy & security** &gt; **Passkey access**.
 2. Find the app or website that needs passkey access, and select **Allow**.
 
-If the user can't navigate to the passkey access settings because the settings page is hidden, an administrator can configure [Settings page visibility](/en-us/windows/configuration/settings/page-visibility) to restore access to the **Privacy & security** &gt; **Passkey access** page.
+If the user can't navigate to the passkey access settings because the settings page is hidden, an administrator can configure [Settings page visibility](https://learn.microsoft.com/en-us/windows/configuration/settings/page-visibility) to restore access to the **Privacy & security** &gt; **Passkey access** page.
 
-For more information, see [Support for passkeys in Windows](/en-us/windows/security/identity-protection/passkeys/).
+For more information, see [Support for passkeys in Windows](https://learn.microsoft.com/en-us/windows/security/identity-protection/passkeys/).

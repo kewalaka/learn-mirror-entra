@@ -40,7 +40,7 @@ When you apply a Conditional Access authentication strength policy to external M
 
 Note
 
-Enabling MFA trust is optional for business-to-business (B2B) collaboration but is *required* for [B2B direct connect](../../external-id/b2b-direct-connect-overview#multifactor-authentication-mfa).
+Enabling MFA trust is optional for business-to-business (B2B) collaboration but is *required* for [B2B direct connect](../../external-id/b2b-direct-connect-overview.md#multifactor-authentication-mfa).
 
 In external user scenarios, the authentication methods that can satisfy authentication strengths vary, depending on whether the user is completing MFA in the home tenant or the resource tenant. The following table indicates the allowed methods in each tenant. If a resource tenant opts to trust claims from external Microsoft Entra organizations, the resource tenant for MFA accepts only the claims listed in the table's "Home tenant" column. If the resource tenant disables MFA trust, the external user must complete MFA in the resource tenant by using one of the methods listed in the "Resource tenant" column.
 
@@ -56,11 +56,11 @@ In external user scenarios, the authentication methods that can satisfy authenti
 | Windows Hello for Business | ✅ |  |
 | Certificate-based authentication | ✅ |  |
 
-For more information about how to set authentication strengths for external users, see [Require multifactor authentication strengths for external users](../conditional-access/policy-guests-mfa-strength).
+For more information about how to set authentication strengths for external users, see [Require multifactor authentication strengths for external users](../conditional-access/policy-guests-mfa-strength.md).
 
 ## User experience for external users
 
-A Conditional Access authentication strength policy works together with [MFA trust settings](../../external-id/cross-tenant-access-settings-b2b-collaboration) in your cross-tenant access settings. First, a Microsoft Entra user authenticates with their own account in the home tenant. When the user tries to access your resource, Microsoft Entra ID applies the Conditional Access authentication strength policy and checks if you enabled MFA trust:
+A Conditional Access authentication strength policy works together with [MFA trust settings](../../external-id/cross-tenant-access-settings-b2b-collaboration.md) in your cross-tenant access settings. First, a Microsoft Entra user authenticates with their own account in the home tenant. When the user tries to access your resource, Microsoft Entra ID applies the Conditional Access authentication strength policy and checks if you enabled MFA trust:
 
 - **If MFA trust is enabled**: Microsoft Entra ID checks the user's authentication session for a claim that indicates MFA was fulfilled in the user's home tenant. See the preceding table for authentication methods that are acceptable for MFA when they're completed in an external user's home tenant.
 

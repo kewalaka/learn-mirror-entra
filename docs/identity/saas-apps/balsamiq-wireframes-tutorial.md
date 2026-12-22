@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Balsamiq Wireframes single sign-on (SSO) enabled subscription.
 
@@ -68,12 +68,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Balsamiq Wireframes into Microsoft Entra ID, you need to add Balsamiq Wireframes from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Balsamiq Wireframes** in the search box.
 4. Select **Balsamiq Wireframes** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Balsamiq Wireframes
 
@@ -92,12 +92,12 @@ To configure and test Microsoft Entra SSO with Balsamiq Wireframes, perform the 
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Balsamiq Wireframes** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://balsamiq.cloud/samlsso/<ID>`
@@ -113,7 +113,7 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL, Sign-on URL and Relay State. Contact [Balsamiq Wireframes Client support team](mailto:support@balsamiq.com) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. Balsamiq Wireframes application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![Screenshot shows list of attributes.](common/default-attributes.png)
+    ![Screenshot shows list of attributes.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 7. In addition to above, Balsamiq Wireframes application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -123,27 +123,27 @@ Follow these steps to enable Microsoft Entra SSO.
     | lastName | user.surname |
 8. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 9. On the **Set up Balsamiq Wireframes** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Balsamiq Wireframes SSO
 
 1. Log in to your Balsamiq Wireframes company site as an administrator.
 2. Go to **Settings** &gt; **Space Settings** and select **Configure SSO** under Single Sign-On Authentication.
 
-    ![Screenshot shows the SSO Settings.](media/balsamiq-wireframes-tutorial/settings.png)
+    ![Screenshot shows the SSO Settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/balsamiq-wireframes-tutorial/settings.png)
 3. Copy all the required values and paste it in **Basic SAML Configuration** section in the Azure portal and select **Next**.
 
-    ![Screenshot shows the Service Provider Details.](media/balsamiq-wireframes-tutorial/details.png)
+    ![Screenshot shows the Service Provider Details.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/balsamiq-wireframes-tutorial/details.png)
 4. In the **Configure IDp** section, perform the following steps:
 
-    ![Screenshot shows the IDP Metadata.](media/balsamiq-wireframes-tutorial/certificate.png)
+    ![Screenshot shows the IDP Metadata.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/balsamiq-wireframes-tutorial/certificate.png)
 
     1. In the **SAML 2.0 Endpoint(HTTP)** textbox, paste the value of **Login URL**, which you copied previously.
     2. In the **Identity Provider Issuer** textbox, paste the value of **Microsoft Entra Identifier**, which you copied previously.
@@ -155,10 +155,10 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     If you have an IdP Metadata file to upload, the fields are automatically populated.
 5. Verify your SAML configuration, select **Test SAML Login** button and select **Next**.
 
-    ![Screenshot shows the SAML configuration.](media/balsamiq-wireframes-tutorial/configuration.png)
+    ![Screenshot shows the SAML configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/balsamiq-wireframes-tutorial/configuration.png)
 6. After the successful test configuration, select **Turn on SAML SSO Now**.
 
-    ![Screenshot shows the Test SAML.](media/balsamiq-wireframes-tutorial/testing.png)
+    ![Screenshot shows the Test SAML.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/balsamiq-wireframes-tutorial/testing.png)
 
 ### Create Balsamiq Wireframes test user
 
@@ -177,4 +177,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, and you should be automatically signed in to the Balsamiq Wireframes for which you set up the SSO.
 
-You can also use Microsoft My Apps to test the application in any mode. When you select the Balsamiq Wireframes tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Balsamiq Wireframes for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+You can also use Microsoft My Apps to test the application in any mode. When you select the Balsamiq Wireframes tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Balsamiq Wireframes for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

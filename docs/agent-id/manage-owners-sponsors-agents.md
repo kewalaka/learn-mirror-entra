@@ -36,13 +36,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Owners and sponsors play distinct governance roles for agent identity blueprints and agent identities in Microsoft Entra ID. Owners are technical administrators who can manage the configuration and operations of an agent. Sponsors are business owners who are accountable for the agent's purpose, lifecycle decisions, and access reviews.
 
-This article walks you through adding and removing owners and sponsors using the Microsoft Entra admin center. For more information about the roles and responsibilities of owners and sponsors, see [owners, sponsors, and managers](agent-owners-sponsors-managers).
+This article walks you through adding and removing owners and sponsors using the Microsoft Entra admin center. For more information about the roles and responsibilities of owners and sponsors, see [owners, sponsors, and managers](agent-owners-sponsors-managers.md).
 
 ## Prerequisites
 
 To manage owners and sponsors, you must be either:
 
-- An [Agent ID Administrator](../identity/role-based-access-control/permissions-reference#agent-id-administrator); or
+- An [Agent ID Administrator](../identity/role-based-access-control/permissions-reference.md#agent-id-administrator); or
 - An existing owner of the agent identity blueprint or agent identity you want to manage.
 
 ## Add an owner or sponsor to an agent blueprint
@@ -53,9 +53,9 @@ Note
 
 When you use a dynamic membership group as a sponsor, it can take up to 24 hours after a membership rule change or a user property change before the authorization check on sponsorship succeeds. Plan accordingly when assigning dynamic groups as sponsors for agent identities or blueprints.
 
-[![Screenshot of the owners and sponsors page for a blueprint showing the list of owners and sponsors with their roles.](media/manage-owners-sponsors-agents/blueprint-owners-sponsors.png)](media/manage-owners-sponsors-agents/blueprint-owners-sponsors.png#lightbox)
+[![Screenshot of the owners and sponsors page for a blueprint showing the list of owners and sponsors with their roles.](https://learn.microsoft.com/en-us/entra/agent-id/media/manage-owners-sponsors-agents/blueprint-owners-sponsors.png)](https://learn.microsoft.com/en-us/entra/agent-id/media/manage-owners-sponsors-agents/blueprint-owners-sponsors.png#lightbox)
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Agent ID Administrator](../identity/role-based-access-control/permissions-reference#agent-id-administrator) or owner of the agent identity blueprint.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Agent ID Administrator](../identity/role-based-access-control/permissions-reference.md#agent-id-administrator) or owner of the agent identity blueprint.
 2. Browse to **Entra ID** &gt; **Agents** &gt; **Agent blueprints**.
 3. Select the blueprint you want to manage.
 4. Under **Access** select **Owners and sponsors**.
@@ -68,7 +68,7 @@ When you use a dynamic membership group as a sponsor, it can take up to 24 hours
 
 The process for adding owners and sponsors to individual agent identities is similar to blueprints.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Agent ID Administrator](../identity/role-based-access-control/permissions-reference#agent-id-administrator) or owner of the agent identity.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Agent ID Administrator](../identity/role-based-access-control/permissions-reference.md#agent-id-administrator) or owner of the agent identity.
 2. Browse to **Entra ID** &gt; **Agents** &gt; **Agent identities**.
 3. Select the agent identity you want to manage.
 4. Under **Access** select **Owners and sponsors**.
@@ -80,7 +80,7 @@ The process for adding owners and sponsors to individual agent identities is sim
 
 ### Remove from blueprints
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Agent ID Administrator](../identity/role-based-access-control/permissions-reference#agent-id-administrator) or owner of the agent identity blueprint.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Agent ID Administrator](../identity/role-based-access-control/permissions-reference.md#agent-id-administrator) or owner of the agent identity blueprint.
 2. Browse to **Entra ID** &gt; **Agents** &gt; **Agent blueprints**.
 3. Select the blueprint you want to manage.
 4. Select **Owners and sponsors** from the left menu.
@@ -90,7 +90,7 @@ The process for adding owners and sponsors to individual agent identities is sim
 
 ### Remove from agent identities
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Agent ID Administrator](../identity/role-based-access-control/permissions-reference#agent-id-administrator) or owner of the agent identity.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Agent ID Administrator](../identity/role-based-access-control/permissions-reference.md#agent-id-administrator) or owner of the agent identity.
 2. Browse to **Entra ID** &gt; **Agents** &gt; **Agent identities**.
 3. Select the agent identity you want to manage.
 4. Under **Access** select **Owners and sponsors**.

@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - TrendMiner single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of TrendMiner into Microsoft Entra ID, you need to add TrendMiner from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **TrendMiner** in the search box.
 4. Select **TrendMiner** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for TrendMiner
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with TrendMiner, perform the following
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **TrendMiner** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the edit/pen icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, enter the values for the following fields:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<CUSTOMER>.trendminer.cloud/security/saml/metadata`
@@ -107,14 +107,14 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign-on URL. Contact [TrendMiner Client support team](mailto:support@trendminer.com) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 8. On the **Set up TrendMiner** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure TrendMiner SSO
 
@@ -122,23 +122,23 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. In the left menu, select **SECURITY &gt; Identity Provider**
 3. In the **Identity Provider** page, select **SAML** and then select **Next step**.
 
-    ![select SAML](media/trendminer-tutorial/saml.png)
+    ![select SAML](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/trendminer-tutorial/saml.png)
 4. Select **Next step** in **SAML Backup** page.
 
-    ![select SAML Backup](media/trendminer-tutorial/saml-backup.png)
+    ![select SAML Backup](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/trendminer-tutorial/saml-backup.png)
 5. Select **Next step** for **Self-Signed certificates**.
 
-    ![Self-Signed certificates page](media/trendminer-tutorial/self-signed-certificate.png)
+    ![Self-Signed certificates page](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/trendminer-tutorial/self-signed-certificate.png)
 6. You can **Skip** uploading a signing key.
 
-    ![uploading a signing key](media/trendminer-tutorial/signing-key.png)
+    ![uploading a signing key](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/trendminer-tutorial/signing-key.png)
 7. In the **SAML Configuration** screen in **Entity base URL**, enter domain URL like `https://trendminer.domain.com/`
 8. In **Identity provider metadata**, upload the **Azure Metadata file** which you have copied and then select **Next step**.
 
-    ![SAML Configuration](media/trendminer-tutorial/saml-configuration.png)
+    ![SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/trendminer-tutorial/saml-configuration.png)
 9. In the **SAML User mapping** section, enter usernames that you use to login and select **Finish**.
 
-    ![SAML User mapping](media/trendminer-tutorial/user-mapping.png)
+    ![SAML User mapping](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/trendminer-tutorial/user-mapping.png)
 
 ### Create TrendMiner test user
 

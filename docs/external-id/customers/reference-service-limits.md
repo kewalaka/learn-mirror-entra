@@ -34,9 +34,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Service limits and restrictions - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
-This article outlines the service limits and usage constraints of Microsoft Entra External ID for external tenants, which is Microsoft’s latest customer identity and access management (CIAM) solution. If you’re looking for the full set of Microsoft Entra ID service limits, see [Microsoft Entra service limits and restrictions](/en-us/entra/identity/users/directory-service-limits-restrictions).
+This article outlines the service limits and usage constraints of Microsoft Entra External ID for external tenants, which is Microsoft’s latest customer identity and access management (CIAM) solution. If you’re looking for the full set of Microsoft Entra ID service limits, see [Microsoft Entra service limits and restrictions](../../identity/users/directory-service-limits-restrictions.md).
 
 ## User/consumption related limits
 
@@ -99,8 +99,8 @@ The following table lists the administrative configuration limits in the Microso
 | String limit per attribute | 250 Chars |
 | Number of external tenants per subscription | 20 |
 | Total number of objects (user accounts and applications) per trial tenant (can't be extended) | 10000 |
-| Total number of objects (user accounts and applications) per tenant. If you want to increase this limit, contact [Microsoft Support](/en-us/entra/identity-platform/developer-support-help-options?toc=%2Fentra%2Fexternal-id%2Ftoc.json&amp;bc=%2Fentra%2Fexternal-id%2Fbreadcrumb%2Ftoc.json#create-an-azure-support-request). | 300,000 |
-| Number of [custom authentication extensions](/en-us/entra/identity-platform/custom-extension-overview) | 100 |
+| Total number of objects (user accounts and applications) per tenant. If you want to increase this limit, contact [Microsoft Support](https://learn.microsoft.com/en-us/entra/identity-platform/developer-support-help-options?toc=%2Fentra%2Fexternal-id%2Ftoc.json&bc=%2Fentra%2Fexternal-id%2Fbreadcrumb%2Ftoc.json#create-an-azure-support-request). | 300,000 |
+| Number of [custom authentication extensions](../../identity-platform/custom-extension-overview.md) | 100 |
 | Number of event listener policies | 249 |
 | Maximum custom authentication extension timeout | 2,000 ms |
 | Maximum custom authentication extension retries | 1 |
@@ -108,7 +108,7 @@ The following table lists the administrative configuration limits in the Microso
 
 ## Telephony throttling limits
 
-The following table lists the service limits we implement to prevent outages and slowdowns. [Learn more](../../identity/authentication/concept-mfa-telephony-fraud)
+The following table lists the service limits we implement to prevent outages and slowdowns. [Learn more](../../identity/authentication/concept-mfa-telephony-fraud.md)
 
 | Limit | Texts every 15 minutes | Texts every 60 minutes | Texts every 24 hours | Texts every seven days |
 | --- | --- | --- | --- | --- |

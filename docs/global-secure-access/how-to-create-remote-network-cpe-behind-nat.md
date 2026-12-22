@@ -43,7 +43,7 @@ In the standard topology, the CPE has a public IP address on its WAN interface a
 
 The upstream device might be an ISP-provided modem/router, an SD-WAN edge, a carrier CPE, or another firewall. This works because of **NAT Traversal (NAT-T)**, a standard part of IKEv2. This article explains the concept, shows how the connection is established, and describes how to configure the GSA remote network for this topology.
 
-This article is a companion to [How to create a remote network with Global Secure Access](how-to-create-remote-networks). Read that procedure first; this article only calls out what changes when a NAT device sits in front of the CPE.
+This article is a companion to [How to create a remote network with Global Secure Access](how-to-create-remote-networks.md). Read that procedure first; this article only calls out what changes when a NAT device sits in front of the CPE.
 
 ## Scenario overview
 
@@ -75,7 +75,7 @@ The solid path is what the packets physically traverse; the upstream router rewr
 
 ## Prerequisites
 
-The CPE must meet the standard GSA remote network requirements: support for IPsec, IKEv2, GCMAES128/192/256 for phase 2, BGP, and route-based VPN with any-to-any (`0.0.0.0/0`) traffic selectors. Review [Remote network valid configurations](reference-remote-network-configurations).
+The CPE must meet the standard GSA remote network requirements: support for IPsec, IKEv2, GCMAES128/192/256 for phase 2, BGP, and route-based VPN with any-to-any (`0.0.0.0/0`) traffic selectors. Review [Remote network valid configurations](reference-remote-network-configurations.md).
 
 Additionally, for this topology:
 
@@ -174,7 +174,7 @@ Note
 
 Note
 
-**Choosing the BGP addresses.** The GSA-side (Local) BGP address is an inner-plane identity the CPE reaches **over the tunnel** via a static route, so it must be a private address that sits outside every prefix the CPE routes on-premises or treats as directly connected. In this topology that means two ranges: the branch LAN (`10.1.0.0/16`) and the uplink segment (`192.168.1.0/24`). If the address overlaps a connected subnet, the CPE tries to reach it on the physical wire (ARP) instead of through the tunnel, and **BGP never establishes even though the IPsec tunnel is up**. The CPE and GSA addresses therefore live in different ranges - here `10.1.0.4` inside your space and `10.2.0.4` outside it. Avoid the reserved values listed in [Remote network valid configurations](reference-remote-network-configurations).
+**Choosing the BGP addresses.** The GSA-side (Local) BGP address is an inner-plane identity the CPE reaches **over the tunnel** via a static route, so it must be a private address that sits outside every prefix the CPE routes on-premises or treats as directly connected. In this topology that means two ranges: the branch LAN (`10.1.0.0/16`) and the uplink segment (`192.168.1.0/24`). If the address overlaps a connected subnet, the CPE tries to reach it on the physical wire (ARP) instead of through the tunnel, and **BGP never establishes even though the IPsec tunnel is up**. The CPE and GSA addresses therefore live in different ranges - here `10.1.0.4` inside your space and `10.2.0.4` outside it. Avoid the reserved values listed in [Remote network valid configurations](reference-remote-network-configurations.md).
 
 ### Step 3: Traffic forwarding profile
 

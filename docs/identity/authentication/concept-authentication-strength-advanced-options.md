@@ -43,7 +43,7 @@ An authentication strength is a Microsoft Entra Conditional Access control that 
 
 ## Create a custom authentication strength
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt; **Authentication strengths**.
 3. Select **New authentication strength**.
 4. For **Name**, provide a descriptive name for your new authentication strength.
@@ -51,7 +51,7 @@ An authentication strength is a Microsoft Entra Conditional Access control that 
 6. Select the available methods that you want to allow. For example, to create a custom authentication strength that requires QR code sign-in for a group of users such as frontline workers, expand **Single factor authentication**, and then select **QR code**.
 7. Select **Next** and review the policy configuration.
 
-![Screenshot that shows a custom authentication strength with QR code selected.](media/concept-authentication-strengths/authentication-strength-custom.png)
+![Screenshot that shows a custom authentication strength with QR code selected.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-strengths/authentication-strength-custom.png)
 
 ## Update and delete custom authentication strengths
 
@@ -65,14 +65,14 @@ You can restrict the usage of passkeys (FIDO2) based on their Authenticator Atte
 
 1. After you create a custom authentication strength, select **Passkeys (FIDO2)** &gt; **Advanced options**.
 
-    ![Screenshot that shows the link for advanced options for passkeys.](media/concept-authentication-strengths/key.png)
+    ![Screenshot that shows the link for advanced options for passkeys.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-strengths/key.png)
 2. Next to **Add AAGUID**, select the plus sign (**+**), copy the AAGUID value, and then select **Save**.
 
-    ![Screenshot that shows how to add an Authenticator Attestation GUID.](media/concept-authentication-strengths/guid.png)
+    ![Screenshot that shows how to add an Authenticator Attestation GUID.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-strengths/guid.png)
 
 ## Configure advanced options for certificate-based authentication
 
-In the [authentication binding policy](how-to-certificate-based-authentication#step-3-configure-an-authentication-binding-policy), you can configure whether certificates are bound in the system to single-factor or multifactor authentication protection levels, based on the certificate issuer or policy object identifier (OID). You can also require single-factor or multifactor authentication certificates for specific resources, based on a Conditional Access authentication strength policy.
+In the [authentication binding policy](how-to-certificate-based-authentication.md#step-3-configure-an-authentication-binding-policy), you can configure whether certificates are bound in the system to single-factor or multifactor authentication protection levels, based on the certificate issuer or policy object identifier (OID). You can also require single-factor or multifactor authentication certificates for specific resources, based on a Conditional Access authentication strength policy.
 
 By using advanced options for authentication strength, you can require a specific certificate issuer or policy OID to further restrict sign-ins to an application.
 
@@ -89,14 +89,14 @@ The next sections show how to configure advanced options for certificate-based a
 5. For **Description**, you can provide an optional description.
 6. Below the option for certificate-based authentication (either single-factor or multifactor), select **Advanced options**.
 
-    ![Screenshot that shows the link for advanced options for certificate-based authentication.](media/concept-authentication-strength-advanced-options/certificate-advanced-options.png)
+    ![Screenshot that shows the link for advanced options for certificate-based authentication.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-strength-advanced-options/certificate-advanced-options.png)
 7. Select or enter the certificate issuers, and enter the allowed policy OIDs.
 
     You can configure certificate issuers by selecting them in the **Certificate issuers from the certificate authorities in your tenant** dropdown list. The dropdown list shows all certificate authorities from the tenant, whether they're single-factor or multifactor.
 
     For scenarios where the certificate that you want to use is not uploaded to the certificate authorities in your tenant, you can enter certificate issuers in the **Other Certificate Issuers by SubjectkeyIdentifier** box. One such example is external user scenarios, where the user could be authenticating in the home tenant and the authentication strength is being enforced on the resource tenant.
 
-    ![Screenshot that shows the configuration options for certificate issuers and policy object identifiers.](media/concept-authentication-strength-advanced-options/or-other-issuer.png)
+    ![Screenshot that shows the configuration options for certificate issuers and policy object identifiers.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-strength-advanced-options/or-other-issuer.png)
 
     These conditions apply:
 
@@ -165,7 +165,7 @@ Advanced options for passkeys (FIDO2) aren't supported for external users whose 
 - A user can use only one certificate in each browser session. After the user signs in with a certificate, it's cached in the browser for the duration of the session. The user isn't prompted to choose another certificate if it doesn't meet the authentication strength requirements. The user needs to sign out and sign back in to restart the session, and then choose the relevant certificate.
 - Certificate authorities and user certificates should conform to the X.509 v3 standard. Specifically, to enforce CBA restrictions for issuer subject key identifiers (SKIs), certificates need valid authority key identifiers (AKIs).
 
-    ![Screenshot that shows an authority key identifier.](media/concept-authentication-strength-advanced-options/subject-key-identifier.png)
+    ![Screenshot that shows an authority key identifier.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-strength-advanced-options/subject-key-identifier.png)
 
     Note
 
@@ -185,7 +185,7 @@ Advanced options for passkeys (FIDO2) aren't supported for external users whose 
 
 A Conditional Access administrator can restrict access to specific security keys. When a user tries to sign in with a key that they can't use, a "You can't get there from here" message appears. The user has to restart the session and sign in with a different passkey (FIDO2).
 
-![Screenshot of a sign-in error when a user is using a restricted passkey.](media/troubleshoot-authentication-strengths/restricted-security-key.png)
+![Screenshot of a sign-in error when a user is using a restricted passkey.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/troubleshoot-authentication-strengths/restricted-security-key.png)
 
 ### You need to check the certificate issuer or policy OID
 
@@ -195,4 +195,4 @@ You can confirm that the personal certificate properties match the configuration
 2. Select **Run**, type **certmgr.msc**, and then select the Enter key.
 3. Select **Personal** &gt; **Certificates**, right-click the certificate, and then go to the **Details** tab.
 
-![Screenshot that shows selections for checking a certificate issuer or policy OID.](media/concept-authentication-strength-advanced-options/certificate-manager-msc.png)
+![Screenshot that shows selections for checking a certificate issuer or policy OID.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-strength-advanced-options/certificate-manager-msc.png)

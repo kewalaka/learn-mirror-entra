@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra authentication management operations reference guide - Microsoft Entra
 
-This section of the [Microsoft Entra operations reference guide](ops-guide-intro) describes the checks and actions you should take to secure and manage credentials, define authentication (AuthN) experience, delegate assignment, measure usage, and define access policies based on enterprise security posture.
+This section of the [Microsoft Entra operations reference guide](ops-guide-intro.md) describes the checks and actions you should take to secure and manage credentials, define authentication (AuthN) experience, delegate assignment, measure usage, and define access policies based on enterprise security posture.
 
 Note
 
@@ -65,7 +65,7 @@ As you review your list, you might find you need to either assign an owner for t
 
 #### Owner recommended reading
 
-- [Assigning administrator roles in Microsoft Entra ID](../identity/role-based-access-control/permissions-reference)
+- [Assigning administrator roles in Microsoft Entra ID](../identity/role-based-access-control/permissions-reference.md)
 
 ## Credentials management
 
@@ -77,13 +77,13 @@ Use the following table to find the recommended solution for mitigating the issu
 
 | Issue | Recommendation |
 | --- | --- |
-| No mechanism to protect against weak passwords | Enable Microsoft Entra ID [self-service password reset (SSPR)](../identity/authentication/concept-sspr-howitworks) and [password protection](../identity/authentication/concept-password-ban-bad-on-premises) |
-| No mechanism to detect leaked passwords | Enable [password hash sync (PHS)](../identity/hybrid/connect/how-to-connect-password-hash-synchronization) to gain insights |
-| Using AD FS and unable to move to managed authentication | Enable [AD FS Extranet Smart Lockout](/en-us/windows-server/identity/ad-fs/operations/configure-ad-fs-extranet-smart-lockout-protection) and / or [Microsoft Entra Smart Lockout](../identity/authentication/howto-password-smart-lockout) |
-| Password policy uses complexity-based rules such as length, multiple character sets, or expiration | Reconsider in favor of [Microsoft Recommended Practices](https://www.microsoft.com/research/publication/password-guidance/?from=http%3A%2F%2Fresearch.microsoft.com%2Fpubs%2F265143%2Fmicrosoft_password_guidance.pdf) and switch your approach to password management and deploy [Microsoft Entra password protection](../identity/authentication/concept-password-ban-bad). |
-| Users aren't registered to use multifactor authentication | [Register all user's security information](../id-protection/howto-identity-protection-configure-mfa-policy) so it can be used as a mechanism to verify the user's identity along with their password |
-| There is no revocation of passwords based on user risk | Deploy Microsoft Entra [ID Protection user risk policies](../id-protection/howto-identity-protection-configure-risk-policies) to force password changes on leaked credentials using SSPR |
-| There's no smart lockout mechanism to protect malicious authentication from bad actors coming from identified IP addresses | Deploy cloud-managed authentication with either password hash sync or [pass-through authentication (PTA)](../identity/hybrid/connect/how-to-connect-pta-quick-start) |
+| No mechanism to protect against weak passwords | Enable Microsoft Entra ID [self-service password reset (SSPR)](../identity/authentication/concept-sspr-howitworks.md) and [password protection](../identity/authentication/concept-password-ban-bad-on-premises.md) |
+| No mechanism to detect leaked passwords | Enable [password hash sync (PHS)](../identity/hybrid/connect/how-to-connect-password-hash-synchronization.md) to gain insights |
+| Using AD FS and unable to move to managed authentication | Enable [AD FS Extranet Smart Lockout](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configure-ad-fs-extranet-smart-lockout-protection) and / or [Microsoft Entra Smart Lockout](../identity/authentication/howto-password-smart-lockout.md) |
+| Password policy uses complexity-based rules such as length, multiple character sets, or expiration | Reconsider in favor of [Microsoft Recommended Practices](https://www.microsoft.com/research/publication/password-guidance/?from=http%3A%2F%2Fresearch.microsoft.com%2Fpubs%2F265143%2Fmicrosoft_password_guidance.pdf) and switch your approach to password management and deploy [Microsoft Entra password protection](../identity/authentication/concept-password-ban-bad.md). |
+| Users aren't registered to use multifactor authentication | [Register all user's security information](../id-protection/howto-identity-protection-configure-mfa-policy.md) so it can be used as a mechanism to verify the user's identity along with their password |
+| There is no revocation of passwords based on user risk | Deploy Microsoft Entra [ID Protection user risk policies](../id-protection/howto-identity-protection-configure-risk-policies.md) to force password changes on leaked credentials using SSPR |
+| There's no smart lockout mechanism to protect malicious authentication from bad actors coming from identified IP addresses | Deploy cloud-managed authentication with either password hash sync or [pass-through authentication (PTA)](../identity/hybrid/connect/how-to-connect-pta-quick-start.md) |
 
 #### Password policies recommended reading
 
@@ -93,22 +93,22 @@ Use the following table to find the recommended solution for mitigating the issu
 
 Users needing to change or reset their passwords is one of the biggest sources of volume and cost of help desk calls. In addition to cost, changing the password as a tool to mitigate a user risk is a fundamental step in improving the security posture of your organization.
 
-At a minimum, it's recommended you deploy Microsoft Entra ID [self-service password reset (SSPR)](../identity/authentication/concept-sspr-howitworks) and on-premises [password protection](../identity/authentication/howto-password-ban-bad-on-premises-deploy) to accomplish:
+At a minimum, it's recommended you deploy Microsoft Entra ID [self-service password reset (SSPR)](../identity/authentication/concept-sspr-howitworks.md) and on-premises [password protection](../identity/authentication/howto-password-ban-bad-on-premises-deploy.md) to accomplish:
 
 - Deflect help desk calls.
 - Replace the use of temporary passwords.
 - Replace any existing self-service password management solution that relies on an on-premises solution.
-- [Eliminate weak passwords](../identity/authentication/concept-password-ban-bad) in your organization.
+- [Eliminate weak passwords](../identity/authentication/concept-password-ban-bad.md) in your organization.
 
 Note
 
-For organizations with Microsoft Entra ID P2 licenses, it is recommended to deploy SSPR and use it as part of an [Microsoft Entra ID Protection risk-based Conditional Access policies](../id-protection/howto-identity-protection-configure-risk-policies).
+For organizations with Microsoft Entra ID P2 licenses, it is recommended to deploy SSPR and use it as part of an [Microsoft Entra ID Protection risk-based Conditional Access policies](../id-protection/howto-identity-protection-configure-risk-policies.md).
 
 ### Strong credential management
 
-Passwords by themselves aren't secure enough to prevent bad actors from gaining access to your environment. At a minimum, any user with a privileged account must be enabled for multifactor authentication. Ideally, you should enable [combined registration](../identity/authentication/concept-registration-mfa-sspr-combined) and require all users to register for multifactor authentication and SSPR using the [combined registration experience](https://support.microsoft.com/account-billing/set-up-your-security-info-from-a-sign-in-prompt-28180870-c256-4ebf-8bd7-5335571bf9a8). Eventually, we recommend you adopt a strategy to [provide resilience](../identity/authentication/concept-resilient-controls) to reduce the risk of lockout due to unforeseen circumstances.
+Passwords by themselves aren't secure enough to prevent bad actors from gaining access to your environment. At a minimum, any user with a privileged account must be enabled for multifactor authentication. Ideally, you should enable [combined registration](../identity/authentication/concept-registration-mfa-sspr-combined.md) and require all users to register for multifactor authentication and SSPR using the [combined registration experience](https://support.microsoft.com/account-billing/set-up-your-security-info-from-a-sign-in-prompt-28180870-c256-4ebf-8bd7-5335571bf9a8). Eventually, we recommend you adopt a strategy to [provide resilience](../identity/authentication/concept-resilient-controls.md) to reduce the risk of lockout due to unforeseen circumstances.
 
-![Combined user experience flow](media/ops-guide-auth/ops-img4.png)
+![Combined user experience flow](https://learn.microsoft.com/en-us/entra/architecture/media/ops-guide-auth/ops-img4.png)
 
 ### On-premises outage authentication resiliency
 
@@ -116,13 +116,13 @@ In addition to the benefits of simplicity and enabling leaked credential detecti
 
 If your on-premises organization is lacking an outage resiliency strategy or has one that isn't integrated with Microsoft Entra ID, you should deploy Microsoft Entra PHS and define a disaster recovery plan that includes PHS. Enabling Microsoft Entra PHS will allow users to authenticate against Microsoft Entra ID should your on-premises Active Directory be unavailable.
 
-![password hash sync flow](media/ops-guide-auth/ops-img5.png)
+![password hash sync flow](https://learn.microsoft.com/en-us/entra/architecture/media/ops-guide-auth/ops-img5.png)
 
-To better understand your authentication options, see [Choose the right authentication method for your Microsoft Entra hybrid identity solution](../identity/hybrid/connect/choose-ad-authn).
+To better understand your authentication options, see [Choose the right authentication method for your Microsoft Entra hybrid identity solution](../identity/hybrid/connect/choose-ad-authn.md).
 
 ### Programmatic usage of credentials
 
-Microsoft Entra ID scripts using PowerShell or applications using the Microsoft Graph API require secure authentication. Poor credential management executing those scripts and tools increase the risk of credential theft. If you're using scripts or applications that rely on hard-coded passwords or password prompts you should first review passwords in config files or source code, then replace those dependencies and use Azure Managed Identities, Integrated-Windows Authentication, or [certificates](../identity/monitoring-health/howto-configure-prerequisites-for-reporting-api) whenever possible. For applications where the previous solutions aren't possible, consider using [Azure Key Vault](https://azure.microsoft.com/services/key-vault/).
+Microsoft Entra ID scripts using PowerShell or applications using the Microsoft Graph API require secure authentication. Poor credential management executing those scripts and tools increase the risk of credential theft. If you're using scripts or applications that rely on hard-coded passwords or password prompts you should first review passwords in config files or source code, then replace those dependencies and use Azure Managed Identities, Integrated-Windows Authentication, or [certificates](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-configure-prerequisites-for-reporting-api) whenever possible. For applications where the previous solutions aren't possible, consider using [Azure Key Vault](https://azure.microsoft.com/services/key-vault/).
 
 If you determine that there are service principals with password credentials and you're unsure how those password credentials are secured by scripts or applications, contact the owner of the application to better understand usage patterns.
 
@@ -132,7 +132,7 @@ Microsoft also recommends you contact application owners to understand usage pat
 
 ### On-premises authentication
 
-Federated Authentication with integrated Windows authentication (IWA) or Seamless Single Sign-On (SSO) managed authentication with password hash sync or pass-through authentication is the best user experience when inside the corporate network with line-of-sight to on-premises domain controllers. It minimizes credential prompt fatigue and reduces the risk of users falling prey to phishing attacks. If you're already using cloud-managed authentication with PHS or PTA, but users still need to type in their password when authenticating on-premises, then you should immediately [deploy Seamless SSO](../identity/hybrid/connect/how-to-connect-sso). On the other hand, if you're currently federated with plans to eventually migrate to cloud-managed authentication, then you should implement Seamless SSO as part of the migration project.
+Federated Authentication with integrated Windows authentication (IWA) or Seamless Single Sign-On (SSO) managed authentication with password hash sync or pass-through authentication is the best user experience when inside the corporate network with line-of-sight to on-premises domain controllers. It minimizes credential prompt fatigue and reduces the risk of users falling prey to phishing attacks. If you're already using cloud-managed authentication with PHS or PTA, but users still need to type in their password when authenticating on-premises, then you should immediately [deploy Seamless SSO](../identity/hybrid/connect/how-to-connect-sso.md). On the other hand, if you're currently federated with plans to eventually migrate to cloud-managed authentication, then you should implement Seamless SSO as part of the migration project.
 
 ### Device trust access policies
 
@@ -140,85 +140,85 @@ Like a user in your organization, a device is a core identity you want to protec
 
 - Avoiding friction, for example, with multifactor authentication, when the device is trusted
 - Blocking access from untrusted devices
-- For Windows 10 devices, provide [single sign-on to on-premises resources seamlessly](../identity/devices/device-sso-to-on-premises-resources).
+- For Windows 10 devices, provide [single sign-on to on-premises resources seamlessly](../identity/devices/device-sso-to-on-premises-resources.md).
 
 You can carry out this goal by bringing device identities and managing them in Microsoft Entra ID by using one of the following methods:
 
-- Organizations can use [Microsoft Intune](/en-us/mem/intune/fundamentals/what-is-intune) to manage the device and enforce compliance policies, attest device health, and set Conditional Access policies based on whether the device is compliant. Microsoft Intune can manage iOS devices, Mac desktops (Via JAMF integration), Windows desktops (natively using Mobile Device Management for Windows 10, and co-management with Microsoft Configuration Manager) and Android mobile devices.
-- [Microsoft Entra hybrid join](../identity/devices/how-to-hybrid-join) provides management with Group Policies or Microsoft Configuration Manager in an environment with Active Directory domain-joined computers devices. Organizations can deploy a managed environment either through PHS or PTA with Seamless SSO. Bringing your devices to Microsoft Entra ID maximizes user productivity through SSO across your cloud and on-premises resources while enabling you to secure access to your cloud and on-premises resources with [Conditional Access](../identity/conditional-access/overview) at the same time.
+- Organizations can use [Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/fundamentals/what-is-intune) to manage the device and enforce compliance policies, attest device health, and set Conditional Access policies based on whether the device is compliant. Microsoft Intune can manage iOS devices, Mac desktops (Via JAMF integration), Windows desktops (natively using Mobile Device Management for Windows 10, and co-management with Microsoft Configuration Manager) and Android mobile devices.
+- [Microsoft Entra hybrid join](../identity/devices/how-to-hybrid-join.md) provides management with Group Policies or Microsoft Configuration Manager in an environment with Active Directory domain-joined computers devices. Organizations can deploy a managed environment either through PHS or PTA with Seamless SSO. Bringing your devices to Microsoft Entra ID maximizes user productivity through SSO across your cloud and on-premises resources while enabling you to secure access to your cloud and on-premises resources with [Conditional Access](../identity/conditional-access/overview.md) at the same time.
 
-If you have domain-joined Windows devices that aren't registered in the cloud, or domain-joined Windows devices that are registered in the cloud but without Conditional Access policies, then you should register the unregistered devices and, in either case, [use Microsoft Entra hybrid join as a control](../identity/conditional-access/concept-conditional-access-grant) in your Conditional Access policies.
+If you have domain-joined Windows devices that aren't registered in the cloud, or domain-joined Windows devices that are registered in the cloud but without Conditional Access policies, then you should register the unregistered devices and, in either case, [use Microsoft Entra hybrid join as a control](../identity/conditional-access/concept-conditional-access-grant.md) in your Conditional Access policies.
 
-![A screenshot of grant in Conditional Access policy requiring hybrid device](media/ops-guide-auth/ops-img6.png)
+![A screenshot of grant in Conditional Access policy requiring hybrid device](https://learn.microsoft.com/en-us/entra/architecture/media/ops-guide-auth/ops-img6.png)
 
-If you're managing devices with MDM or Microsoft Intune, but not using device controls in your Conditional Access policies, then we recommend using [Require device to be marked as compliant](../identity/conditional-access/concept-conditional-access-grant#require-device-to-be-marked-as-compliant) as a control in those policies.
+If you're managing devices with MDM or Microsoft Intune, but not using device controls in your Conditional Access policies, then we recommend using [Require device to be marked as compliant](../identity/conditional-access/concept-conditional-access-grant.md#require-device-to-be-marked-as-compliant) as a control in those policies.
 
-![A screenshot of grant in Conditional Access policy requiring device compliance](media/ops-guide-auth/ops-img7.png)
+![A screenshot of grant in Conditional Access policy requiring device compliance](https://learn.microsoft.com/en-us/entra/architecture/media/ops-guide-auth/ops-img7.png)
 
 #### Device trust access policies recommended reading
 
-- [How To: Plan your Microsoft Entra hybrid join implementation](../identity/devices/hybrid-join-plan)
-- [Identity and device access configurations](/en-us/microsoft-365/security/office-365-security/microsoft-365-policies-configurations)
+- [How To: Plan your Microsoft Entra hybrid join implementation](../identity/devices/hybrid-join-plan.md)
+- [Identity and device access configurations](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/microsoft-365-policies-configurations)
 
 ### Windows Hello for Business
 
-In Windows 10, [Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/hello-identity-verification) replaces passwords with strong two-factor authentication on PCs. Windows Hello for Business enables a more streamlined multifactor authentication experience for users and reduces your dependency on passwords. If you haven't begun rolling out Windows 10 devices, or have only partially deployed them, we recommend you upgrade to Windows 10 and [enable Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/hello-manage-in-organization) on all devices.
+In Windows 10, [Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-identity-verification) replaces passwords with strong two-factor authentication on PCs. Windows Hello for Business enables a more streamlined multifactor authentication experience for users and reduces your dependency on passwords. If you haven't begun rolling out Windows 10 devices, or have only partially deployed them, we recommend you upgrade to Windows 10 and [enable Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-manage-in-organization) on all devices.
 
-If you would like to learn more about passwordless authentication, see [A world without passwords with Microsoft Entra ID](../identity/authentication/concept-authentication-passkeys-fido2).
+If you would like to learn more about passwordless authentication, see [A world without passwords with Microsoft Entra ID](../identity/authentication/concept-authentication-passkeys-fido2.md).
 
 ## Application authentication and assignment
 
 ### Single sign-on for apps
 
-Providing a standardized single sign-on mechanism to the entire enterprise is crucial for best user experience, reduction of risk, ability to report, and governance. If you're using applications that support SSO with Microsoft Entra ID but are currently configured to use local accounts, you should reconfigure those applications to use SSO with Microsoft Entra ID. Likewise, if you're using any applications that support SSO with Microsoft Entra ID but are using another Identity Provider, you should reconfigure those applications to use SSO with Microsoft Entra ID as well. For applications that don't support federation protocols but do support forms-based authentication, we recommend you configure the application to use [password vaulting](../identity/app-proxy/application-proxy-configure-single-sign-on-password-vaulting) with Microsoft Entra application proxy.
+Providing a standardized single sign-on mechanism to the entire enterprise is crucial for best user experience, reduction of risk, ability to report, and governance. If you're using applications that support SSO with Microsoft Entra ID but are currently configured to use local accounts, you should reconfigure those applications to use SSO with Microsoft Entra ID. Likewise, if you're using any applications that support SSO with Microsoft Entra ID but are using another Identity Provider, you should reconfigure those applications to use SSO with Microsoft Entra ID as well. For applications that don't support federation protocols but do support forms-based authentication, we recommend you configure the application to use [password vaulting](../identity/app-proxy/application-proxy-configure-single-sign-on-password-vaulting.md) with Microsoft Entra application proxy.
 
 Note
 
 If you don't have a mechanism to discover unmanaged applications in your organization, we recommend implementing a discovery process using a cloud application security broker (CASB) such as [Microsoft Defender for Cloud Apps](https://www.microsoft.com/enterprise-mobility-security/cloud-app-security).
 
-Finally, if you have a Microsoft Entra app gallery and use applications that support SSO with Microsoft Entra ID, we recommend [listing the application in the app gallery](../identity/enterprise-apps/v2-howto-app-gallery-listing).
+Finally, if you have a Microsoft Entra app gallery and use applications that support SSO with Microsoft Entra ID, we recommend [listing the application in the app gallery](../identity/enterprise-apps/v2-howto-app-gallery-listing.md).
 
 #### Single sign-on recommended reading
 
-- [What is application access and single sign-on with Microsoft Entra ID](../identity/enterprise-apps/what-is-single-sign-on)
+- [What is application access and single sign-on with Microsoft Entra ID](../identity/enterprise-apps/what-is-single-sign-on.md)
 
 ### Migration of AD FS applications to Microsoft Entra ID
 
-[Migrating apps from AD FS to Microsoft Entra ID](../identity/enterprise-apps/migrate-adfs-apps-stages) enables additional capabilities on security, more consistent manageability, and a better collaboration experience. If you have applications configured in AD FS that support SSO with Microsoft Entra ID, then you should reconfigure those applications to use SSO with Microsoft Entra ID. If you have applications configured in AD FS with uncommon configurations unsupported by Microsoft Entra ID, you should contact the app owners to understand whether the special configuration is an absolute requirement of the application. If it isn't required, then you should reconfigure the application to use SSO with Microsoft Entra ID.
+[Migrating apps from AD FS to Microsoft Entra ID](../identity/enterprise-apps/migrate-adfs-apps-stages.md) enables additional capabilities on security, more consistent manageability, and a better collaboration experience. If you have applications configured in AD FS that support SSO with Microsoft Entra ID, then you should reconfigure those applications to use SSO with Microsoft Entra ID. If you have applications configured in AD FS with uncommon configurations unsupported by Microsoft Entra ID, you should contact the app owners to understand whether the special configuration is an absolute requirement of the application. If it isn't required, then you should reconfigure the application to use SSO with Microsoft Entra ID.
 
-![Microsoft Entra ID as the primary identity provider](media/ops-guide-auth/ops-img9.png)
+![Microsoft Entra ID as the primary identity provider](https://learn.microsoft.com/en-us/entra/architecture/media/ops-guide-auth/ops-img9.png)
 
 Note
 
-[Microsoft Entra Connect Health for AD FS](../identity/hybrid/connect/how-to-connect-health-adfs) can be used to collect configuration details about each application that can potentially be migrated to Microsoft Entra ID.
+[Microsoft Entra Connect Health for AD FS](../identity/hybrid/connect/how-to-connect-health-adfs.md) can be used to collect configuration details about each application that can potentially be migrated to Microsoft Entra ID.
 
 ### Assign users to applications
 
-[Assigning users to applications](../identity/enterprise-apps/assign-user-or-group-access-portal) is best mapped by using groups because they allow greater flexibility and ability to manage at scale. The benefits of using groups include attribute-based [dynamic membership groups](../identity/users/groups-dynamic-membership) and [delegation to app owners](/en-us/entra/fundamentals/how-to-manage-groups). Therefore, if you're already using and managing groups, we recommend you take the following actions to improve management at scale:
+[Assigning users to applications](../identity/enterprise-apps/assign-user-or-group-access-portal.md) is best mapped by using groups because they allow greater flexibility and ability to manage at scale. The benefits of using groups include attribute-based [dynamic membership groups](../identity/users/groups-dynamic-membership.md) and [delegation to app owners](../fundamentals/how-to-manage-groups.md). Therefore, if you're already using and managing groups, we recommend you take the following actions to improve management at scale:
 
 - Delegate group management and governance to application owners.
 - Allow self-service access to the application.
 - Define dynamic membership groups if user attributes can consistently determine access to applications.
-- Implement attestation to groups used for application access using [Microsoft Entra access reviews](../id-governance/access-reviews-overview).
+- Implement attestation to groups used for application access using [Microsoft Entra access reviews](../id-governance/access-reviews-overview.md).
 
-On the other hand, if you find applications that have assignment to individual users, be sure to implement [governance](../id-governance/) around those applications.
+On the other hand, if you find applications that have assignment to individual users, be sure to implement [governance](../id-governance/index.md) around those applications.
 
 #### Assign users to applications recommended reading
 
-- [Assign users and groups to an application in Microsoft Entra ID](../identity/enterprise-apps/assign-user-or-group-access-portal)
-- [Delegate app registration permissions in Microsoft Entra ID](../identity/role-based-access-control/delegate-app-roles)
-- [Dynamic membership rules for groups in Microsoft Entra ID](../identity/users/groups-dynamic-membership)
+- [Assign users and groups to an application in Microsoft Entra ID](../identity/enterprise-apps/assign-user-or-group-access-portal.md)
+- [Delegate app registration permissions in Microsoft Entra ID](../identity/role-based-access-control/delegate-app-roles.md)
+- [Dynamic membership rules for groups in Microsoft Entra ID](../identity/users/groups-dynamic-membership.md)
 
 ## Access policies
 
 ### Named locations
 
-With [named locations](../identity/conditional-access/concept-assignment-network) in Microsoft Entra ID, you can label trusted IP address ranges in your organization. Microsoft Entra ID uses named locations to:
+With [named locations](../identity/conditional-access/concept-assignment-network.md) in Microsoft Entra ID, you can label trusted IP address ranges in your organization. Microsoft Entra ID uses named locations to:
 
 - Prevent false positives in risk events. Signing in from a trusted network location lowers a user's sign-in risk.
-- Configure [location-based Conditional Access](../identity/conditional-access/concept-assignment-network).
+- Configure [location-based Conditional Access](../identity/conditional-access/concept-assignment-network.md).
 
-![Named location](media/ops-guide-auth/ops-img10.png)
+![Named location](https://learn.microsoft.com/en-us/entra/architecture/media/ops-guide-auth/ops-img10.png)
 
 Based on priority, use the following table to find the recommended solution that best meets your organization's needs:
 
@@ -234,22 +234,22 @@ Based on priority, use the following table to find the recommended solution that
 
 Microsoft Entra ID can calculate the risk for every sign-in and every user. Using risk as a criterion in access policies can provide a better user experience, for example, fewer authentication prompts, and better security, for example, only prompt users when they're needed, and automate the response and remediation.
 
-![Sign-in risk policy](media/ops-guide-auth/ops-img11.png)
+![Sign-in risk policy](https://learn.microsoft.com/en-us/entra/architecture/media/ops-guide-auth/ops-img11.png)
 
 If you already own Microsoft Entra ID P2 licenses that support using risk in access policies, but they aren't being used, we highly recommend adding risk to your security posture.
 
 #### Risk-based access policies recommended reading
 
-- [How To: Configure the sign-in risk policy](../id-protection/howto-identity-protection-configure-risk-policies)
-- [How To: Configure the user risk policy](../id-protection/howto-identity-protection-configure-risk-policies)
+- [How To: Configure the sign-in risk policy](../id-protection/howto-identity-protection-configure-risk-policies.md)
+- [How To: Configure the user risk policy](../id-protection/howto-identity-protection-configure-risk-policies.md)
 
 ### Client application access policies
 
-Microsoft Intune Application Management (MAM) provides the ability to push data protection controls such as storage encryption, PIN, remote storage cleanup, and so on. to compatible client mobile applications such as Outlook Mobile. In addition, Conditional Access policies can be created to [restrict access](../identity/conditional-access/policy-all-users-device-compliance) to cloud services such as Exchange Online from approved or compatible apps.
+Microsoft Intune Application Management (MAM) provides the ability to push data protection controls such as storage encryption, PIN, remote storage cleanup, and so on. to compatible client mobile applications such as Outlook Mobile. In addition, Conditional Access policies can be created to [restrict access](../identity/conditional-access/policy-all-users-device-compliance.md) to cloud services such as Exchange Online from approved or compatible apps.
 
 If your employees install MAM-capable applications such as Office mobile apps to access corporate resources such as Exchange Online or SharePoint in Microsoft 365, and you also support BYOD (bring your own device), we recommend you deploy application MAM policies to manage the application configuration in personally owned devices without MDM enrollment and then update your Conditional Access policies to only allow access from MAM-capable clients.
 
-![Conditional Access Grant control](media/ops-guide-auth/ops-img12.png)
+![Conditional Access Grant control](https://learn.microsoft.com/en-us/entra/architecture/media/ops-guide-auth/ops-img12.png)
 
 Should employees install MAM-capable applications against corporate resources and access is restricted on Intune Managed devices, then you should consider deploying application MAM policies to manage the application configuration for personal devices, and update Conditional Access policies to only allow access from MAM capable clients.
 
@@ -262,20 +262,20 @@ Conditional Access is an essential tool for improving the security posture of yo
 - Avoid using the **All users** as a filter and inadvertently adding **Guests**
 - **Migrate all "legacy" policies to the Azure portal**
 - Catch all criteria for users, devices, and applications
-- Use Conditional Access policies to [implement multifactor authentication](../identity/conditional-access/plan-conditional-access), rather than using a **per-user MFA**
+- Use Conditional Access policies to [implement multifactor authentication](../identity/conditional-access/plan-conditional-access.md), rather than using a **per-user MFA**
 - Have a small set of core policies that can apply to multiple applications
 - Define empty exception groups and add them to the policies to have an exception strategy
-- Plan for [break glass](../identity/role-based-access-control/security-planning#break-glass-what-to-do-in-an-emergency) accounts without multifactor authentication controls
+- Plan for [break glass](../identity/role-based-access-control/security-planning.md#break-glass-what-to-do-in-an-emergency) accounts without multifactor authentication controls
 - Ensure a consistent experience across Microsoft 365 client applications, for example, Teams, OneDrive, Outlook, and so on.) by implementing the same set of controls for services such as Exchange Online and SharePoint in Microsoft 365
 - Assignment to policies should be implemented through groups, not individuals
 - Do regular reviews of the exception groups used in policies to limit the time users are out of the security posture. If you own Microsoft Entra ID P2, then you can use access reviews to automate the process
 
 #### Conditional Access recommended reading
 
-- [Best practices for Conditional Access in Microsoft Entra ID](../identity/conditional-access/overview)
-- [Identity and device access configurations](/en-us/microsoft-365/security/office-365-security/microsoft-365-policies-configurations)
-- [Microsoft Entra Conditional Access settings reference](../identity/conditional-access/concept-conditional-access-conditions)
-- [Common Conditional Access policies](../identity/conditional-access/concept-conditional-access-policy-common)
+- [Best practices for Conditional Access in Microsoft Entra ID](../identity/conditional-access/overview.md)
+- [Identity and device access configurations](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/microsoft-365-policies-configurations)
+- [Microsoft Entra Conditional Access settings reference](../identity/conditional-access/concept-conditional-access-conditions.md)
+- [Common Conditional Access policies](../identity/conditional-access/concept-conditional-access-policy-common.md)
 
 ## Access surface area
 
@@ -290,9 +290,9 @@ Legacy authentication is a term that refers to authentication protocols used by 
 
 Attackers strongly prefer these protocols - in fact, nearly [100% of password spray attacks](https://techcommunity.microsoft.com/t5/Azure-Active-Directory-Identity/Your-Pa-word-doesn-t-matter/ba-p/731984) use legacy authentication protocols! Hackers use legacy authentication protocols, because they don't support interactive sign-in, which is needed for additional security challenges like multifactor authentication and device authentication.
 
-If legacy authentication is widely used in your environment, you should plan to migrate legacy clients to clients that support [modern authentication](/en-us/microsoft-365/enterprise/modern-auth-for-office-2013-and-2016) as soon as possible. In the same token, if you have some users already using modern authentication but others that still use legacy authentication, you should take the following steps to lock down legacy authentication clients:
+If legacy authentication is widely used in your environment, you should plan to migrate legacy clients to clients that support [modern authentication](https://learn.microsoft.com/en-us/microsoft-365/enterprise/modern-auth-for-office-2013-and-2016) as soon as possible. In the same token, if you have some users already using modern authentication but others that still use legacy authentication, you should take the following steps to lock down legacy authentication clients:
 
-1. Use [Sign-In Activity reports](../identity/monitoring-health/concept-sign-ins) to identify users who are still using legacy authentication and plan remediation:
+1. Use [Sign-In Activity reports](../identity/monitoring-health/concept-sign-ins.md) to identify users who are still using legacy authentication and plan remediation:
 
     1. Upgrade to modern authentication capable clients to affected users.
     2. Plan a cutover timeframe to lock down per steps below.
@@ -302,7 +302,7 @@ If legacy authentication is widely used in your environment, you should plan to 
 
 #### Legacy authentication recommended reading
 
-- [Enable or disable POP3 or Internet Message Access Protocol v4 (IMAP4) access to mailboxes in Exchange Server](/en-us/exchange/clients/pop3-and-imap4/configure-mailbox-access)
+- [Enable or disable POP3 or Internet Message Access Protocol v4 (IMAP4) access to mailboxes in Exchange Server](https://learn.microsoft.com/en-us/exchange/clients/pop3-and-imap4/configure-mailbox-access)
 
 ### Consent grants
 
@@ -330,12 +330,12 @@ Below are a list of apps with permissions you might want to scrutinize for Micro
 | Microsoft Graph API | Directory.AccessAsUser.All |
 | Azure REST API | user\_impersonation |
 
-To avoid this scenario, you should refer to [Detect and remediate illicit consent grants in Office 365](/en-us/microsoft-365/security/office-365-security/detect-and-remediate-illicit-consent-grants) to identify and fix any applications with illicit grants or applications that have more grants than are necessary. Next, [remove self-service altogether](../identity/enterprise-apps/configure-user-consent) and [establish governance procedures](../identity/enterprise-apps/configure-admin-consent-workflow). Finally, schedule regular reviews of app permissions and remove them when they are not needed.
+To avoid this scenario, you should refer to [Detect and remediate illicit consent grants in Office 365](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/detect-and-remediate-illicit-consent-grants) to identify and fix any applications with illicit grants or applications that have more grants than are necessary. Next, [remove self-service altogether](../identity/enterprise-apps/configure-user-consent.md) and [establish governance procedures](../identity/enterprise-apps/configure-admin-consent-workflow.md). Finally, schedule regular reviews of app permissions and remove them when they are not needed.
 
 #### Consent grants recommended reading
 
-- [Overview of Microsoft Graph permissions](/en-us/graph/permissions-overview)
-- [Microsoft Graph API permissions](/en-us/graph/permissions-reference)
+- [Overview of Microsoft Graph permissions](https://learn.microsoft.com/en-us/graph/permissions-overview)
+- [Microsoft Graph API permissions](https://learn.microsoft.com/en-us/graph/permissions-reference)
 
 ### User and group settings
 
@@ -343,11 +343,11 @@ Below are the user and group settings that can be locked down if there isn't an 
 
 #### User settings
 
-- **External Users** - external collaboration can happen organically in the enterprise with services like Teams, Power BI, SharePoint in Microsoft 365, and Azure Information Protection. If you have explicit constraints to control user-initiated external collaboration, it is recommended you enable external users by using [Microsoft Entra Entitlement management](../id-governance/entitlement-management-overview) or a controlled operation such as through your help desk. If you don't want to allow organic external collaboration for services, you can [block members from inviting external users completely](../external-id/external-collaboration-settings-configure). Alternatively, you can also [allow or block specific domains](../external-id/allow-deny-list) in external user invitations.
+- **External Users** - external collaboration can happen organically in the enterprise with services like Teams, Power BI, SharePoint in Microsoft 365, and Azure Information Protection. If you have explicit constraints to control user-initiated external collaboration, it is recommended you enable external users by using [Microsoft Entra Entitlement management](../id-governance/entitlement-management-overview.md) or a controlled operation such as through your help desk. If you don't want to allow organic external collaboration for services, you can [block members from inviting external users completely](../external-id/external-collaboration-settings-configure.md). Alternatively, you can also [allow or block specific domains](../external-id/allow-deny-list.md) in external user invitations.
 - **App Registrations** - when App registrations are enabled, end users can onboard applications themselves and grant access to their data. A typical example of App registration is users enabling Outlook plug-ins, or voice assistants such as Alexa and Siri to read their email and calendar or send emails on their behalf. If the customer decides to turn off App registration, the InfoSec and IAM teams must be involved in the management of exceptions (app registrations that are needed based on business requirements), as they would need to register the applications with an admin account, and most likely require designing a process to operationalize the process.
 - **Administration Portal** - organizations can lock down the Microsoft Entra blade in the Azure portal so that non-administrators can't access Microsoft Entra management in the Azure portal and get confused. Go to the user settings in the Microsoft Entra management portal to restrict access:
 
-![Administration portal restricted access](media/ops-guide-auth/ops-img13.png)
+![Administration portal restricted access](https://learn.microsoft.com/en-us/entra/architecture/media/ops-guide-auth/ops-img13.png)
 
 Note
 
@@ -359,34 +359,34 @@ Non-administrators can still access to the Microsoft Entra management interfaces
 
 #### Groups recommended reading
 
-- [What is Microsoft Entra B2B collaboration?](../external-id/what-is-b2b)
-- [Integrating Applications with Microsoft Entra ID](../identity-platform/quickstart-register-app)
-- [Apps, permissions, and consent in Microsoft Entra ID](../identity-platform/quickstart-register-app).
-- [Use groups to manage access to resources in Microsoft Entra ID](../fundamentals/concept-learn-about-groups)
-- [Setting up self-service application access management in Microsoft Entra ID](../identity/users/groups-self-service-management)
+- [What is Microsoft Entra B2B collaboration?](../external-id/what-is-b2b.md)
+- [Integrating Applications with Microsoft Entra ID](../identity-platform/quickstart-register-app.md)
+- [Apps, permissions, and consent in Microsoft Entra ID](../identity-platform/quickstart-register-app.md).
+- [Use groups to manage access to resources in Microsoft Entra ID](../fundamentals/concept-learn-about-groups.md)
+- [Setting up self-service application access management in Microsoft Entra ID](../identity/users/groups-self-service-management.md)
 
 ### Traffic from unexpected locations
 
-Attackers originate from various parts of the world. Manage this risk by using Conditional Access policies with location as the condition. The [location condition](../identity/conditional-access/concept-assignment-network) of a Conditional Access policy enables you to block access for locations from where there's no business reason to sign in from.
+Attackers originate from various parts of the world. Manage this risk by using Conditional Access policies with location as the condition. The [location condition](../identity/conditional-access/concept-assignment-network.md) of a Conditional Access policy enables you to block access for locations from where there's no business reason to sign in from.
 
-![Create a new named location](media/ops-guide-auth/ops-img14.png)
+![Create a new named location](https://learn.microsoft.com/en-us/entra/architecture/media/ops-guide-auth/ops-img14.png)
 
-If available, use a security information and event management (SIEM) solution to analyze and find patterns of access across regions. If you don't use a SIEM product, or it isn't ingesting authentication information from Microsoft Entra ID, we recommend you use [Azure Monitor](/en-us/azure/azure-monitor/overview) to identify patterns of access across regions.
+If available, use a security information and event management (SIEM) solution to analyze and find patterns of access across regions. If you don't use a SIEM product, or it isn't ingesting authentication information from Microsoft Entra ID, we recommend you use [Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) to identify patterns of access across regions.
 
 ## Access usage
 
 ### Microsoft Entra logs archived and integrated with incident response plans
 
-Having access to sign-in activity, audits and risk events for Microsoft Entra ID is crucial for troubleshooting, usage analytics, and forensics investigations. Microsoft Entra ID provides access to these sources through REST APIs that have a limited retention period. A security information and event management (SIEM) system, or equivalent archival technology, is key for long-term storage of audits and supportability. To enable long-term storage of Microsoft Entra logs, you must either add them to your existing SIEM solution or use [Azure Monitor](../identity/monitoring-health/concept-log-monitoring-integration-options-considerations). Archive logs that can be used as part of your incident response plans and investigations.
+Having access to sign-in activity, audits and risk events for Microsoft Entra ID is crucial for troubleshooting, usage analytics, and forensics investigations. Microsoft Entra ID provides access to these sources through REST APIs that have a limited retention period. A security information and event management (SIEM) system, or equivalent archival technology, is key for long-term storage of audits and supportability. To enable long-term storage of Microsoft Entra logs, you must either add them to your existing SIEM solution or use [Azure Monitor](../identity/monitoring-health/concept-log-monitoring-integration-options-considerations.md). Archive logs that can be used as part of your incident response plans and investigations.
 
 #### Logs recommended reading
 
-- [Microsoft Entra audit API reference](/en-us/graph/api/resources/directoryaudit)
-- [Microsoft Entra sign-in activity report API reference](/en-us/graph/api/resources/signin)
-- [Get data using the Microsoft Entra reporting API with certificates](../identity/monitoring-health/howto-configure-prerequisites-for-reporting-api)
-- [Microsoft Graph for Microsoft Entra ID Protection](../id-protection/howto-identity-protection-graph-api)
-- [Office 365 Management Activity API reference](/en-us/office/office-365-management-api/office-365-management-activity-api-reference)
-- [How to use the Microsoft Entra ID Power BI Content Pack](../identity/monitoring-health/howto-use-workbooks)
+- [Microsoft Entra audit API reference](https://learn.microsoft.com/en-us/graph/api/resources/directoryaudit)
+- [Microsoft Entra sign-in activity report API reference](https://learn.microsoft.com/en-us/graph/api/resources/signin)
+- [Get data using the Microsoft Entra reporting API with certificates](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-configure-prerequisites-for-reporting-api)
+- [Microsoft Graph for Microsoft Entra ID Protection](../id-protection/howto-identity-protection-graph-api.md)
+- [Office 365 Management Activity API reference](https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference)
+- [How to use the Microsoft Entra ID Power BI Content Pack](../identity/monitoring-health/howto-use-workbooks.md)
 
 ## Summary
 

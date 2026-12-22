@@ -41,21 +41,21 @@ Microsoft Entra app provisioning lets you automatically create and manage user i
 
 ### Overview
 
-- [What is application provisioning?](user-provisioning)
-- [What is HR-driven provisioning?](what-is-hr-driven-provisioning)
-- [How provisioning works](how-provisioning-works)
+- [What is application provisioning?](user-provisioning.md)
+- [What is HR-driven provisioning?](what-is-hr-driven-provisioning.md)
+- [How provisioning works](how-provisioning-works.md)
 
 ### Tutorial
 
-- [SAP Cloud Platform Identity Authentication provisioning](../saas-apps/sap-cloud-platform-identity-authentication-provisioning-tutorial?context=/azure/active-directory/app-provisioning/context/app-provisioning-context)
-- [Oracle Fusion Enterprise Resource Planning (ERP) provisioning](../saas-apps/oracle-fusion-erp-provisioning-tutorial?context=/azure/active-directory/app-provisioning/context/app-provisioning-context)
-- [Atlassian Cloud provisioning](../saas-apps/atlassian-cloud-provisioning-tutorial?context=/azure/active-directory/app-provisioning/context/app-provisioning-context)
+- [SAP Cloud Platform Identity Authentication provisioning](https://learn.microsoft.com/en-us/entra/identity/saas-apps/sap-cloud-platform-identity-authentication-provisioning-tutorial?context=/azure/active-directory/app-provisioning/context/app-provisioning-context)
+- [Oracle Fusion Enterprise Resource Planning (ERP) provisioning](https://learn.microsoft.com/en-us/entra/identity/saas-apps/oracle-fusion-erp-provisioning-tutorial?context=/azure/active-directory/app-provisioning/context/app-provisioning-context)
+- [Atlassian Cloud provisioning](https://learn.microsoft.com/en-us/entra/identity/saas-apps/atlassian-cloud-provisioning-tutorial?context=/azure/active-directory/app-provisioning/context/app-provisioning-context)
 
 ### How-To Guide
 
-- [Discover existing users in an application](how-to-account-discovery)
-- [Customize attribute mappings](customize-application-attributes)
-- [Use scoping filters](define-conditional-rules-for-provisioning-user-accounts)
+- [Discover existing users in an application](how-to-account-discovery.md)
+- [Customize attribute mappings](customize-application-attributes.md)
+- [Use scoping filters](define-conditional-rules-for-provisioning-user-accounts.md)
 
 ## Develop an app using System for Cross-domain Identity Management (SCIM) for provisioning
 
@@ -65,15 +65,15 @@ Microsoft Entra app provisioning lets you automatically create and manage user i
 
 ### How-To Guide
 
-- [Developing an app? Use SCIM for automatic provisioning](use-scim-to-provision-users-and-groups)
+- [Developing an app? Use SCIM for automatic provisioning](use-scim-to-provision-users-and-groups.md)
 
 ## Manage cloud HR in-bound provisioning
 
 ### Overview
 
-- [Plan a cloud HR user provisioning deployment](plan-cloud-hr-provision)
+- [Plan a cloud HR user provisioning deployment](plan-cloud-hr-provision.md)
 
 ### Tutorial
 
-- [Workday provisioning](../saas-apps/workday-inbound-tutorial?context=/azure/active-directory/app-provisioning/context/app-provisioning-context)
-- [SAP SuccessFactors provisioning](../saas-apps/sap-successfactors-inbound-provisioning-cloud-only-tutorial?context=/azure/active-directory/app-provisioning/context/app-provisioning-context)
+- [Workday provisioning](https://learn.microsoft.com/en-us/entra/identity/saas-apps/workday-inbound-tutorial?context=/azure/active-directory/app-provisioning/context/app-provisioning-context)
+- [SAP SuccessFactors provisioning](https://learn.microsoft.com/en-us/entra/identity/saas-apps/sap-successfactors-inbound-provisioning-cloud-only-tutorial?context=/azure/active-directory/app-provisioning/context/app-provisioning-context)

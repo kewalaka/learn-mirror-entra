@@ -73,7 +73,7 @@ Identities are categorized into four types:
 - **Human identities** represent people, including employees (internal and frontline workers) and external users (customers, consultants, vendors, and partners).
 - **Workload identities** represent software workloads such as an application, service, script, or container.
 - **Device identities** represent devices, including desktop computers, mobile phones, IoT sensors, and IoT-managed devices. They're distinct from human identities.
-- **Agent identities** represent AI agents that act autonomously or on behalf of users. [Microsoft Entra Agent ID](../agent-id/what-is-microsoft-entra-agent-id) provides purpose-built identity constructs to authenticate, authorize, govern, and protect these identities at enterprise scale.
+- **Agent identities** represent AI agents that act autonomously or on behalf of users. [Microsoft Entra Agent ID](../agent-id/what-is-microsoft-entra-agent-id.md) provides purpose-built identity constructs to authenticate, authorize, govern, and protect these identities at enterprise scale.
 
 ## Authentication
 
@@ -98,7 +98,7 @@ The terms authentication and authorization are sometimes used interchangeably be
 - Authentication proves the identity of a user, machine, or software component.
 - Authorization grants or denies the user, machine, or software component access to certain resources.
 
-![Diagram that shows authentication and authorization side by side.](media/identity-fundamentals/authentication-vs-authorization.svg)
+![Diagram that shows authentication and authorization side by side.](https://learn.microsoft.com/en-us/entra/fundamentals/media/identity-fundamentals/authentication-vs-authorization.svg)
 
 Here's a quick overview of authentication and authorization:
 
@@ -111,7 +111,7 @@ Here's a quick overview of authentication and authorization:
 | Information is transferred in an ID token. | Information is transferred in an access token. |
 | Often uses the OpenID Connect (OIDC) (which is built on the OAuth 2.0 protocol) or SAML protocols. | Often uses the OAuth 2.0 protocol. |
 
-For more detailed information, read [Authentication vs. authorization](../identity-platform/authentication-vs-authorization).
+For more detailed information, read [Authentication vs. authorization](../identity-platform/authentication-vs-authorization.md).
 
 ### Example
 
@@ -119,22 +119,22 @@ Suppose you want to spend the night in a hotel. You can think of authentication 
 
 If you're staying at the hotel, you first go to reception to start the "authentication process." You show an identification card and credit card and the receptionist matches your ID against the online reservation. After the receptionist verifies who you are, the receptionist grants you permission to access the room you're assigned to. You're given a keycard and can go now to your room.
 
-![Diagram that shows a person showing identification to get a hotel keycard.](media/identity-fundamentals/hotel-authentication.png)
+![Diagram that shows a person showing identification to get a hotel keycard.](https://learn.microsoft.com/en-us/entra/fundamentals/media/identity-fundamentals/hotel-authentication.png)
 
 The doors to the hotel rooms and other areas have keycard sensors. Swiping the keycard in front of a sensor is the "authorization process." The keycard only lets you open the doors to rooms you're permitted to access, such as your hotel room and the hotel exercise room. If you swipe your keycard to enter any other hotel guest room, your access is denied.
 
-Individual [permissions](users-default-permissions?context=/active-directory/roles/context/ugr-context), such as accessing the exercise room and a specific guest room, are collected into [roles](../identity/role-based-access-control/concept-understand-roles), which can be granted to individual users. When you're staying at the hotel, you're granted the Hotel Patron role. Hotel room service staff would be granted the Hotel Room Service role. This role permits access to all hotel guest rooms (but only between 11am and 4pm), the laundry room, and the supply closets on each floor.
+Individual [permissions](https://learn.microsoft.com/en-us/entra/fundamentals/users-default-permissions?context=/active-directory/roles/context/ugr-context), such as accessing the exercise room and a specific guest room, are collected into [roles](../identity/role-based-access-control/concept-understand-roles.md), which can be granted to individual users. When you're staying at the hotel, you're granted the Hotel Patron role. Hotel room service staff would be granted the Hotel Room Service role. This role permits access to all hotel guest rooms (but only between 11am and 4pm), the laundry room, and the supply closets on each floor.
 
-![Diagram that shows a user getting access to a room with a keycard.](media/identity-fundamentals/hotel-authorization.png)
+![Diagram that shows a user getting access to a room with a keycard.](https://learn.microsoft.com/en-us/entra/fundamentals/media/identity-fundamentals/hotel-authorization.png)
 
 ## Identity provider
 
 An identity provider creates, maintains, and manages identity information. It offers authentication, authorization, and auditing services.
 
-![Diagram that shows an identity icon surrounded by cloud, workstation, mobile, and database icons.](media/identity-fundamentals/identity-provider.png)
+![Diagram that shows an identity icon surrounded by cloud, workstation, mobile, and database icons.](https://learn.microsoft.com/en-us/entra/fundamentals/media/identity-fundamentals/identity-provider.png)
 
 With modern authentication, all services, including authentication services, are supplied by a central identity provider. The identity provider centrally stores and manages information used to authenticate the user with the server.
 
 A central identity provider lets organizations establish authentication and authorization policies, monitor user behavior, identify suspicious activities, and reduce malicious attacks.
 
-[Microsoft Entra](../) is an example of a cloud-based identity provider. Other examples include X, Google, Amazon, LinkedIn, and GitHub.
+[Microsoft Entra](../index.md) is an example of a cloud-based identity provider. Other examples include X, Google, Amazon, LinkedIn, and GitHub.

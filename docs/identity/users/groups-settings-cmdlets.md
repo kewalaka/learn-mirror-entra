@@ -43,11 +43,11 @@ Important
 
 Some settings require a Microsoft Entra ID P1 license. For more information, see the Template settings table.
 
-For more information on how to prevent nonadministrator users from creating security groups, set the `AllowedToCreateSecurityGroups` property to False as described in [Update-MgPolicyAuthorizationPolicy](/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicyauthorizationpolicy).
+For more information on how to prevent nonadministrator users from creating security groups, set the `AllowedToCreateSecurityGroups` property to False as described in [Update-MgPolicyAuthorizationPolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicyauthorizationpolicy).
 
 Microsoft 365 groups settings are configured using a Settings object and a SettingsTemplate object. Initially, you don't see any Settings objects in your directory, because your directory is configured with the default settings. To change the default settings, you must create a new settings object using a settings template. Microsoft provides several settings templates. To configure Microsoft 365 group settings for your directory, you use the template named "Group.Unified". To configure Microsoft 365 group settings on a single group, use the template named "Group.Unified.Guest". This template is used to manage guest access to a Microsoft 365 group.
 
-The cmdlets are part of the [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/) module. For instructions how to download and install the module on your computer, see [Install the Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation).
+The cmdlets are part of the [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/) module. For instructions how to download and install the module on your computer, see [Install the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 
 Note
 
@@ -55,7 +55,7 @@ Even with the restrictions enabled to prevent the addition of guests to Microsof
 
 ## Install PowerShell cmdlets
 
-Install the Microsoft Graph cmdlets as described in [Install the Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation).
+Install the Microsoft Graph cmdlets as described in [Install the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 
 1. Open the Windows PowerShell app as an administrator.
 2. Install the Microsoft Graph cmdlets.
@@ -143,7 +143,7 @@ These steps create settings at directory level, which apply to all Microsoft 365
        )
     }
     ```
-4. Create the directory setting by using the [New-MgBetaDirectorySetting](/en-us/powershell/module/microsoft.graph.beta.identity.directorymanagement/new-mgbetadirectorysetting):
+4. Create the directory setting by using the [New-MgBetaDirectorySetting](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.beta.identity.directorymanagement/new-mgbetadirectorysetting):
 
     ```powershell
     New-MgBetaDirectorySetting -BodyParameter $params
@@ -203,7 +203,7 @@ To update the value for UsageGuideLinesUrl in the setting template, read the cur
        )
     }
     ```
-4. Update the value by using the [Update-MgBetaDirectorySetting](/en-us/powershell/module/microsoft.graph.beta.identity.directorymanagement/update-mgbetadirectorysetting) cmdlet:
+4. Update the value by using the [Update-MgBetaDirectorySetting](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.beta.identity.directorymanagement/update-mgbetadirectorysetting) cmdlet:
 
     ```powershell
     Update-MgBetaDirectorySetting -DirectorySettingId $Setting.Id -BodyParameter $params
@@ -220,15 +220,15 @@ Here are the settings defined in the `Group.Unified SettingsTemplate`. Unless ot
 | **UsageGuidelinesUrl**Type: `String`Default: `""` | A link to the Group Usage Guidelines. |
 | **ClassificationDescriptions**Type: `String`Default: `""` | A comma-delimited list of classification descriptions. The value of `ClassificationDescriptions` is only valid in this format:`$setting["ClassificationDescriptions"] ="Classification:Description,Classification:Description"`where Classification matches an entry in the ClassificationList.This setting doesn't apply when `EnableMIPLabels == True`.Character limit for property `ClassificationDescriptions` is 300, and commas can't be escaped. |
 | **DefaultClassification**Type: `String`Default: `""` | The classification that is to be used as the default classification for a group if none was specified.This setting doesn't apply when `EnableMIPLabels == True`. This value can only be set when `ClassificationList` is set in the same call. |
-| **PrefixSuffixNamingRequirement**Type: `String`Default: `""` | String of a maximum length of 64 characters that defines the naming convention configured for Microsoft 365 groups. For more information, see [Enforce a naming policy for Microsoft 365 groups](groups-naming-policy). |
-| **CustomBlockedWordsList**Type: `String`Default: `""` | Comma-separated string of phrases that users aren't allowed to use in group names or aliases. For more information, see [Enforce a naming policy for Microsoft 365 groups](groups-naming-policy). |
+| **PrefixSuffixNamingRequirement**Type: `String`Default: `""` | String of a maximum length of 64 characters that defines the naming convention configured for Microsoft 365 groups. For more information, see [Enforce a naming policy for Microsoft 365 groups](groups-naming-policy.md). |
+| **CustomBlockedWordsList**Type: `String`Default: `""` | Comma-separated string of phrases that users aren't allowed to use in group names or aliases. For more information, see [Enforce a naming policy for Microsoft 365 groups](groups-naming-policy.md). |
 | **EnableMSStandardBlockedWords**Type: `Boolean`Default: `False` | Deprecated. Don't use. |
 | **AllowGuestsToBeGroupOwner**Type: `Boolean`Default: `False` | Boolean indicating whether or not a guest user can be an owner of groups. |
 | **AllowGuestsToAccessGroups**Type: `Boolean`Default: `True` | Boolean indicating whether or not a guest user can have access to Microsoft 365 groups content. This setting doesn't require a Microsoft Entra ID P1 license. |
 | **GuestUsageGuidelinesUrl**Type: `String`Default: `""` | The URL of a link to the guest usage guidelines. |
 | **AllowToAddGuests**Type: `Boolean`Default: `True` | A boolean indicating whether or not it is allowed to add guests to this directory. This setting might be overridden and become read-only if `EnableMIPLabels` is set to *True* and a guest policy is associated with the sensitivity label assigned to the group.If the `AllowToAddGuests` setting is set to False at the organization level, any `AllowToAddGuests` setting at the group level is ignored. If you want to enable guest access for only a few groups, you must set `AllowToAddGuests` to be true at the organization level, and then selectively disable it for specific groups. |
 | **ClassificationList**Type: `String`Default: `""` | A comma-delimited list of valid classification values that can be applied to Microsoft 365 groups. This setting doesn't apply when EnableMIPLabels == True. |
-| **EnableMIPLabels**Type: `Boolean`Default: `False` | The flag indicating whether sensitivity labels published in Microsoft Purview portal can be applied to Microsoft 365 groups. For more information, see [Assign Sensitivity Labels for Microsoft 365 groups](groups-assign-sensitivity-labels). |
+| **EnableMIPLabels**Type: `Boolean`Default: `False` | The flag indicating whether sensitivity labels published in Microsoft Purview portal can be applied to Microsoft 365 groups. For more information, see [Assign Sensitivity Labels for Microsoft 365 groups](groups-assign-sensitivity-labels.md). |
 | **NewUnifiedGroupWritebackDefault**Type: `Boolean`Default: `True` | The flag that allows an admin to create new Microsoft 365 groups without setting the groupWritebackConfiguration resource type in the request payload. This setting is applicable when group writeback is configured in Microsoft Entra Connect. `NewUnifiedGroupWritebackDefault` is a global Microsoft 365 group setting. Default value is true. Updating the setting value to false changes the default writeback behavior for newly created Microsoft 365 groups, and doesn't change the **isEnabled** property value for existing Microsoft 365 groups. Group admin needs to explicitly update the group isEnabled property value to change the writeback state for existing Microsoft 365 groups. |
 
 ## Example: Configure Guest policy for groups at the directory level
@@ -256,7 +256,7 @@ Here are the settings defined in the `Group.Unified SettingsTemplate`. Unless ot
        )
     }
     ```
-4. Next, create a new settings object by using the [New-MgBetaDirectorySetting](/en-us/powershell/module/microsoft.graph.beta.identity.directorymanagement/new-mgbetadirectorysetting) cmdlet:
+4. Next, create a new settings object by using the [New-MgBetaDirectorySetting](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.beta.identity.directorymanagement/new-mgbetadirectorysetting) cmdlet:
 
     ```powershell
     $Setting = New-MgBetaDirectorySetting -BodyParameter $params
@@ -417,8 +417,8 @@ Remove-MgBetaDirectorySetting –DirectorySettingId "c391b57d-5783-4c53-9236-cef
 
 ## Cmdlet syntax reference
 
-You can find more Microsoft Graph PowerShell documentation at [Microsoft Entra Cmdlets](/en-us/powershell/microsoftgraph/).
+You can find more Microsoft Graph PowerShell documentation at [Microsoft Entra Cmdlets](https://learn.microsoft.com/en-us/powershell/microsoftgraph/).
 
 ## Manage group settings using Microsoft Graph
 
-To configure and manage group settings using Microsoft Graph, see the [`groupSetting` resource type](/en-us/graph/api/resources/groupsetting?view=graph-rest-1.0&amp;preserve-view=true) and its associated methods.
+To configure and manage group settings using Microsoft Graph, see the [`groupSetting` resource type](https://learn.microsoft.com/en-us/graph/api/resources/groupsetting?view=graph-rest-1.0&preserve-view=true) and its associated methods.

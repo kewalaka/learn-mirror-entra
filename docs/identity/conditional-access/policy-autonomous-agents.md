@@ -49,17 +49,17 @@ Before you start, review the licensing, role, and agent setup requirements.
     - Microsoft Agent 365, paired with:
         - Microsoft Entra ID P1 or Microsoft 365 E3 for Conditional Access.
         - Microsoft Entra ID P2 or Microsoft 365 E5 when using agent risk-based Conditional Access.
-- At least the [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator) role.
+- At least the [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator) role.
 - At least one agent identity registered in your tenant.
-- The agent uses the [autonomous app OAuth flow](../../agent-id/agent-autonomous-app-oauth-flow).
+- The agent uses the [autonomous app OAuth flow](../../agent-id/agent-autonomous-app-oauth-flow.md).
 
 Important
 
-Before configuring a Conditional Access policy, read the [Conditional Access for agents](agent-id) article. It covers the authentication, service boundaries, and limitations to ensure you cover all scenarios and your corporate data and services are well protected.
+Before configuring a Conditional Access policy, read the [Conditional Access for agents](agent-id.md) article. It covers the authentication, service boundaries, and limitations to ensure you cover all scenarios and your corporate data and services are well protected.
 
 ## Allow only specific agents to access resources
 
-Create a block policy that excludes approved agent identities or agent identity blueprints. Start in report-only mode so you can review the policy's effect before you enforce it. You can do this by tagging agents and resources with [custom security attributes](/en-us/entra/fundamentals/custom-security-attributes-overview) targeted in your policy, or by manually selecting them using the enhanced object picker.
+Create a block policy that excludes approved agent identities or agent identity blueprints. Start in report-only mode so you can review the policy's effect before you enforce it. You can do this by tagging agents and resources with [custom security attributes](../../fundamentals/custom-security-attributes-overview.md) targeted in your policy, or by manually selecting them using the enhanced object picker.
 
 # [Use the enhanced object picker](#tab/use-the-enhanced-object-picker)
 ### Create Conditional Access policy using the enhanced object picker
@@ -68,7 +68,7 @@ Organizations can create a Conditional Access policy using the enhanced object p
 
 The enhanced object picker replaces the previous flat list experience in both the assignment and target resources sections of policy configuration. The new experience is meant to simplify the selection of items you want to scope in the policy.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Give your policy a name. Create a meaningful standard for the names of your policies.
@@ -87,14 +87,14 @@ The enhanced object picker replaces the previous flat list experience in both th
 8. Confirm your settings, and set **Enable policy** to **Report-only**.
 9. Select **Create** to create your policy.
 
-After confirming your settings using [policy impact or report-only mode](concept-conditional-access-report-only#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
+After confirming your settings using [policy impact or report-only mode](concept-conditional-access-report-only.md#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
 
-For more information about assignment options and the object picker, see [Target agent identities in Conditional Access policies](howto-target-agent-identities).
+For more information about assignment options and the object picker, see [Target agent identities in Conditional Access policies](howto-target-agent-identities.md).
 
 # [Use custom security attributes](#tab/use-custom-security-attributes)
 ### Create Conditional Access policy using custom security attributes
 
-The recommended approach for creating this policy is to create and assign custom security attributes to each agent or agent blueprint, then target those attributes with a Conditional Access policy. This approach uses steps similar to those documented in [Filter for applications in Conditional Access policy](concept-filter-for-applications). You can assign attributes across multiple attribute sets to an agent or cloud application.
+The recommended approach for creating this policy is to create and assign custom security attributes to each agent or agent blueprint, then target those attributes with a Conditional Access policy. This approach uses steps similar to those documented in [Filter for applications in Conditional Access policy](concept-filter-for-applications.md). You can assign attributes across multiple attribute sets to an agent or cloud application.
 
 #### Create and assign custom attributes
 
@@ -114,7 +114,7 @@ After you complete the previous steps, create a Conditional Access policy using 
 
 After you complete the previous steps, create a Conditional Access policy using custom security attributes to block all agents except those reviewed and approved by your organization.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Give your policy a name. Create a meaningful standard for the names of your policies.
@@ -136,15 +136,15 @@ After you complete the previous steps, create a Conditional Access policy using 
 8. Confirm your settings and set **Enable policy** to **Report-only**.
 9. Select **Create** to create your policy.
 
-After confirming your settings using [policy impact or report-only mode](concept-conditional-access-report-only#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
+After confirming your settings using [policy impact or report-only mode](concept-conditional-access-report-only.md#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
 
 ---
 
 ## Block high-risk agent identities
 
-Create a policy that blocks high-risk agent identities, based on [signals from Microsoft Entra ID Protection](/en-us/entra/id-protection/concept-risky-agents), from organizational resources. For details on risk detection types and response actions for agents, see [Identity Protection for agents](/en-us/entra/id-protection/concept-risky-agents). Agent risk is in Preview.
+Create a policy that blocks high-risk agent identities, based on [signals from Microsoft Entra ID Protection](../../id-protection/concept-risky-agents.md), from organizational resources. For details on risk detection types and response actions for agents, see [Identity Protection for agents](../../id-protection/concept-risky-agents.md). Agent risk is in Preview.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Enter a name for the policy.
@@ -158,14 +158,14 @@ Create a policy that blocks high-risk agent identities, based on [signals from M
 9. Set **Enable policy** to **Report-only**.
 10. Select **Create**.
 
-After confirming your settings using [policy impact or report-only mode](concept-conditional-access-report-only#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
+After confirming your settings using [policy impact or report-only mode](concept-conditional-access-report-only.md#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
 
-For details about agent risk detections, see [Microsoft Entra ID Protection and agents](../../id-protection/concept-risky-agents).
+For details about agent risk detections, see [Microsoft Entra ID Protection and agents](../../id-protection/concept-risky-agents.md).
 
 ## Policies for agent user accounts
 
-To create policies for an agent that access resources through its own user account, find agent-user policy guidance in [Secure agents that act as users with Microsoft Entra Conditional Access](policy-agent-user). The article includes the following policies:
+To create policies for an agent that access resources through its own user account, find agent-user policy guidance in [Secure agents that act as users with Microsoft Entra Conditional Access](policy-agent-user.md). The article includes the following policies:
 
-- [Block risky agent user accounts](policy-agent-user#block-risky-agent-user-accounts)
-- [Require a compliant device](policy-agent-user#require-a-compliant-device)
-- [Require a compliant network](policy-agent-user#require-a-compliant-network)
+- [Block risky agent user accounts](policy-agent-user.md#block-risky-agent-user-accounts)
+- [Require a compliant device](policy-agent-user.md#require-a-compliant-device)
+- [Require a compliant network](policy-agent-user.md#require-a-compliant-network)

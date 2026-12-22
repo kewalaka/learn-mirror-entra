@@ -48,9 +48,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - SAP Business Technology Platform single sign-on (SSO) enabled subscription.
 
@@ -68,12 +68,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of SAP Business Technology Platform into Microsoft Entra ID, you need to add SAP Business Technology Platform from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **SAP Business Technology Platform** in the search box.
 4. Select **SAP Business Technology Platform** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for SAP Business Technology Platform
 
@@ -92,12 +92,12 @@ To configure and test Microsoft Entra SSO with SAP Business Technology Platform,
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **SAP Business Technology Platform** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     a. In the **Identifier** textbox you provide your SAP Business Technology Platform's type a URL using one of the following patterns:
@@ -137,21 +137,21 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier,Reply URL and Sign on URL. Contact [SAP Business Technology Platform Client support team](https://help.sap.com/viewer/65de2977205c403bbc107264b8eccf4b/Cloud/5dd739823b824b539eee47b7860a00be.html) to get Sign-On URL and Identifier. Reply URL you can get from trust management section which is explained later in the article.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure SAP Business Technology Platform SSO
 
 1. In a different web browser window, sign on to the SAP Business Technology Platform Cockpit at `https://account.<landscape host>.ondemand.com/cockpit`(for example: https://account.hanatrial.ondemand.com/cockpit).
 2. Select the **Trust** tab.
 
-    ![Trust](media/sap-hana-cloud-platform-tutorial/account.png)
+    ![Trust](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-hana-cloud-platform-tutorial/account.png)
 3. In the Trust Management section, under **Local Service Provider**, perform the following steps:
 
-    ![Screenshot that shows the &quot;Trust Management&quot; section with the &quot;Local Service Provider&quot; tab selected and all text boxes highlighted.](media/sap-hana-cloud-platform-tutorial/service.png)
+    ![Screenshot that shows the &quot;Trust Management&quot; section with the &quot;Local Service Provider&quot; tab selected and all text boxes highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-hana-cloud-platform-tutorial/service.png)
 
     a. Select **Edit**.
 
@@ -168,7 +168,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     g. Select **Save**.
 4. After saving the **Local Service Provider** settings, perform the following to obtain the Reply URL:
 
-    ![Get Metadata](media/sap-hana-cloud-platform-tutorial/certificate.png)
+    ![Get Metadata](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-hana-cloud-platform-tutorial/certificate.png)
 
     a. Download the SAP Business Technology Platform metadata file by selecting **Get Metadata**.
 
@@ -177,14 +177,14 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     c. Copy the value of the **Location** attribute, and then paste it into the **Reply URL** field in the Microsoft Entra configuration for SAP Business Technology Platform.
 5. Select the **Trusted Identity Provider** tab, and then select **Add Trusted Identity Provider**.
 
-    ![Screenshot that shows the &quot;Trust Management&quot; page with the &quot;Trusted Identity Provider&quot; tab selected.](media/sap-hana-cloud-platform-tutorial/add-service.png)
+    ![Screenshot that shows the &quot;Trust Management&quot; page with the &quot;Trusted Identity Provider&quot; tab selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-hana-cloud-platform-tutorial/add-service.png)
 
     Note
 
     To manage the list of trusted identity providers, you need to have chosen the Custom configuration type in the Local Service Provider section. For Default configuration type, you have a non-editable and implicit trust to the SAP ID Service. For None, you don't have any trust settings.
 6. Select the **General** tab, and then select **Browse** to upload the downloaded metadata file.
 
-    ![Trust Management](media/sap-hana-cloud-platform-tutorial/general.png)
+    ![Trust Management](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-hana-cloud-platform-tutorial/general.png)
 
     Note
 
@@ -192,7 +192,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 7. Select the **Attributes** tab.
 8. On the **Attributes** tab, perform the following step:
 
-    ![Attributes](media/sap-hana-cloud-platform-tutorial/principal-attribute.png)
+    ![Attributes](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-hana-cloud-platform-tutorial/principal-attribute.png)
 
     a. Select **Add Assertion-Based Attribute**, and then add the following assertion-based attributes:
 
@@ -229,7 +229,7 @@ In order to enable Microsoft Entra users to log in to SAP Business Technology Pl
 1. Log in to your **SAP Business Technology Platform** cockpit.
 2. Perform the following:
 
-    ![Authorizations](media/sap-hana-cloud-platform-tutorial/roles.png)
+    ![Authorizations](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-hana-cloud-platform-tutorial/roles.png)
 
     a. Select **Authorization**.
 

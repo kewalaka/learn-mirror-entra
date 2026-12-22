@@ -42,10 +42,10 @@ A subscription to Microsoft Entra ID P1 or P2 is required for device writeback.
 
 The following documentation provides information on how to enable the device writeback feature in Microsoft Entra Connect. Device Writeback is used in the following scenarios:
 
-- Enable [Windows Hello for Business using hybrid certificate trust deployment](/en-us/windows/security/identity-protection/hello-for-business/hello-hybrid-cert-trust#device-registration)
+- Enable [Windows Hello for Business using hybrid certificate trust deployment](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-hybrid-cert-trust#device-registration)
 - Enable Conditional Access based on devices to ADFS (2012 R2 or higher) protected applications (relying party trusts).
 
-This provides additional security and assurance that access to applications is granted only to trusted devices. For more information on Conditional Access, see [Managing Risk with Conditional Access](../../conditional-access/overview) and [Setting up On-premises Conditional Access using Microsoft Entra Device Registration](../../devices/overview).
+This provides additional security and assurance that access to applications is granted only to trusted devices. For more information on Conditional Access, see [Managing Risk with Conditional Access](../../conditional-access/overview.md) and [Setting up On-premises Conditional Access using Microsoft Entra Device Registration](../../devices/overview.md).
 
 Important
 - Devices must be located in the same forest as the users. Since devices must be written back to a single forest, this feature does not currently support a deployment with multiple user forests.
@@ -59,18 +59,18 @@ Install Microsoft Entra Connect using Custom or Express settings. Microsoft reco
 
 1. Run the installation wizard again. Select **Configure device options** from the Additional Tasks page and select **Next**.
 
-    ![Configure device options](media/how-to-connect-device-writeback/deviceoptions.png)
+    ![Configure device options](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-device-writeback/deviceoptions.png)
 
     Note
 
     The new Configure device options is available only in version 1.1.819.0 and newer.
-2. On the device options page, select **Configure device writeback**. Option to **Disable device writeback** isn't available until device writeback is enabled. Select on **Next** to move to the next page in the wizard. ![Chose device operation](media/how-to-connect-device-writeback/configuredevicewriteback1.png)
-3. On the writeback page, you'll see the supplied domain as the default Device writeback forest. ![Custom Install device writeback target forest](media/how-to-connect-device-writeback/writebackforest.png)
+2. On the device options page, select **Configure device writeback**. Option to **Disable device writeback** isn't available until device writeback is enabled. Select on **Next** to move to the next page in the wizard. ![Chose device operation](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-device-writeback/configuredevicewriteback1.png)
+3. On the writeback page, you'll see the supplied domain as the default Device writeback forest. ![Custom Install device writeback target forest](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-device-writeback/writebackforest.png)
 4. **Device container** page provides option of preparing the active directory by using one of the two available options:
 
     a. **Provide enterprise administrator credentials**: If the enterprise administrator credentials are provided for the forest where devices need to be written back, Microsoft Entra Connect prepares the forest automatically during the configuration of device writeback.
 
-    b. **Download PowerShell script**: Microsoft Entra Connect autogenerates a PowerShell script that can prepare the active directory for device writeback. In case the enterprise administrator credentials can't be provided in Microsoft Entra Connect, it's suggested to download the PowerShell script. Provide the downloaded PowerShell script **CreateDeviceContainer.ps1** to the enterprise administrator of the forest where devices are written back to. ![Prepare active directory forest](media/how-to-connect-device-writeback/devicecontainercreds.png)
+    b. **Download PowerShell script**: Microsoft Entra Connect autogenerates a PowerShell script that can prepare the active directory for device writeback. In case the enterprise administrator credentials can't be provided in Microsoft Entra Connect, it's suggested to download the PowerShell script. Provide the downloaded PowerShell script **CreateDeviceContainer.ps1** to the enterprise administrator of the forest where devices are written back to. ![Prepare active directory forest](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-device-writeback/devicecontainercreds.png)
 
     The following operations are performed for preparing the active directory forest:
 
@@ -86,14 +86,14 @@ Device writeback should now be working properly. It can take up to 3 hours for d
 1. Launch Active Directory Administrative Center.
 2. Expand RegisteredDevices, within the Domain that is being federated.
 
-    ![Active Directory Admin Center Registered Devices](media/how-to-connect-device-writeback/devicewriteback5.png)
+    ![Active Directory Admin Center Registered Devices](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-device-writeback/devicewriteback5.png)
 3. Current registered devices are listed there.
 
-    ![Active Directory Admin Center Registered Devices List](media/how-to-connect-device-writeback/devicewriteback6.png)
+    ![Active Directory Admin Center Registered Devices List](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-device-writeback/devicewriteback6.png)
 
 ## Enable Conditional Access
 
-Detailed instructions to enable this scenario are available within [Setting up On-premises Conditional Access using Microsoft Entra Device Registration](../../devices/overview).
+Detailed instructions to enable this scenario are available within [Setting up On-premises Conditional Access using Microsoft Entra Device Registration](../../devices/overview.md).
 
 ## Troubleshooting
 
@@ -110,33 +110,33 @@ First things first:
     - Open the **Connectors** tab.
     - Find the Connector with type Active Directory Domain Services and select it.
     - Under **Actions**, select **Properties**.
-    - Go to **Connect to Active Directory Forest**. Verify that the domain and user name specified on this screen match the account provided to the script. ![Connector account in Sync Service Manager](media/how-to-connect-device-writeback/connectoraccount.png)
+    - Go to **Connect to Active Directory Forest**. Verify that the domain and user name specified on this screen match the account provided to the script. ![Connector account in Sync Service Manager](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-device-writeback/connectoraccount.png)
 
 Verify configuration in Active Directory:
 
 - Verify that the Device Registration Service is located in the following location (CN=DeviceRegistrationService,CN=Device Registration Services,CN=Device Registration Configuration,CN=Services,CN=Configuration) under configuration naming context.
 
-![Troubleshoot, DeviceRegistrationService in configuration namespace](media/how-to-connect-device-writeback/troubleshoot1.png)
+![Troubleshoot, DeviceRegistrationService in configuration namespace](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-device-writeback/troubleshoot1.png)
 
 - Verify there's only one configuration object by searching the configuration namespace. If there's more than one, delete the duplicate.
 
-![Troubleshoot, search for the duplicate objects](media/how-to-connect-device-writeback/troubleshoot2.png)
+![Troubleshoot, search for the duplicate objects](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-device-writeback/troubleshoot2.png)
 
 - On the Device Registration Service object, make sure the attribute msDS-DeviceLocation is present and has a value. Look up this location and make sure it's present with the objectType msDS-DeviceContainer.
 
-![Troubleshoot, msDS-DeviceLocation](media/how-to-connect-device-writeback/troubleshoot3.png)
+![Troubleshoot, msDS-DeviceLocation](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-device-writeback/troubleshoot3.png)
 
-![Troubleshoot, RegisteredDevices object class](media/how-to-connect-device-writeback/troubleshoot4.png)
+![Troubleshoot, RegisteredDevices object class](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-device-writeback/troubleshoot4.png)
 
 - Verify the account used by the Active Directory Connector has required permissions on the Registered Devices container found by the previous step. This is the expected permissions on this container:
 
-![Troubleshoot, verify permissions on container](media/how-to-connect-device-writeback/troubleshoot5.png)
+![Troubleshoot, verify permissions on container](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-device-writeback/troubleshoot5.png)
 
 - Verify the Active Directory account has permissions on the CN=Device Registration Configuration,CN=Services,CN=Configuration object.
 
-![Troubleshoot, verify permissions on Device Registration Configuration](media/how-to-connect-device-writeback/troubleshoot6.png)
+![Troubleshoot, verify permissions on Device Registration Configuration](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-device-writeback/troubleshoot6.png)
 
 ## Additional Information
 
-- [Managing Risk With Conditional Access](../../conditional-access/overview)
-- [Setting up On-premises Conditional Access using Microsoft Entra Device Registration](../../devices/overview)
+- [Managing Risk With Conditional Access](../../conditional-access/overview.md)
+- [Setting up On-premises Conditional Access using Microsoft Entra Device Registration](../../devices/overview.md)

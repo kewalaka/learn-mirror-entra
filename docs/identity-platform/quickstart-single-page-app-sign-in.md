@@ -33,9 +33,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Quickstart - Sign in users in a single-page app (SPA) and call the Microsoft Graph API - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
-In this quickstart, you use a sample single-page app (SPA) to show you how to sign in users by using the [authorization code flow](v2-oauth2-auth-code-flow) with Proof Key for Code Exchange (PKCE) and call the Microsoft Graph API. The sample uses the [Microsoft Authentication Library](msal-overview) to handle authentication.
+In this quickstart, you use a sample single-page app (SPA) to show you how to sign in users by using the [authorization code flow](v2-oauth2-auth-code-flow.md) with Proof Key for Code Exchange (PKCE) and call the Microsoft Graph API. The sample uses the [Microsoft Authentication Library](msal-overview.md) to handle authentication.
 
 ::: zone pivot="workforce"
 
@@ -45,38 +45,38 @@ In this quickstart, you use a sample single-page app (SPA) to show you how to si
 - This Azure account must have permissions to manage applications. Any of the following Microsoft Entra roles include the required permissions:
     - Application Administrator
     - Application Developer
-- A workforce tenant. You can use your Default Directory or [set up a new tenant](quickstart-create-new-tenant).
+- A workforce tenant. You can use your Default Directory or [set up a new tenant](quickstart-create-new-tenant.md).
 - [Visual Studio Code](https://code.visualstudio.com/download) or another code editor.
 
 # [JavaScript](#tab/javascript-workforce)
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `http://localhost:3000/`
 - [Node.js](https://nodejs.org/en/download/)
 
 # [React](#tab/react-workforce)
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `http://localhost:3000/`
 - [Node.js](https://nodejs.org/en/download/)
 
 # [Angular](#tab/angular-workforce)
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URI using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URI using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `http://localhost:4200/`
 - [Node.js](https://nodejs.org/en/download/)
 
 # [Blazor](#tab/blazor-workforce)
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `http://localhost:5000/authentication/login-callback.`
 - [.NET SDK](https://dotnet.microsoft.com/download/dotnet)
 
@@ -425,7 +425,7 @@ Run the project with a web server by using Node.js:
 3. Follow the steps and enter the necessary details to sign in with your Microsoft account. You'll be requested an email address so a one time passcode can be sent to you. Enter the code when prompted.
 4. The application will request permission to maintain access to data you have given it access to, and to sign you in and read your profile. Select **Accept**. The following screenshot appears, indicating that you have signed in to the application and have accessed your profile details from the Microsoft Graph API.
 
-    [![Screenshot of JavaScript App depicting the results of the API call.](media/quickstarts/js-spa/quickstart-js-spa-sign-in.png)](media/quickstarts/js-spa/quickstart-js-spa-sign-in.png#lightbox)
+    [![Screenshot of JavaScript App depicting the results of the API call.](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstarts/js-spa/quickstart-js-spa-sign-in.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstarts/js-spa/quickstart-js-spa-sign-in.png#lightbox)
 
 # [React](#tab/react-workforce)
 Run the project with a web server by using Node.js:
@@ -441,7 +441,7 @@ Run the project with a web server by using Node.js:
 3. Follow the steps and enter the necessary details to sign in with your Microsoft account. You're requested an email address so a one time passcode can be sent to you. Enter the code when prompted.
 4. The application requests permission to maintain access to data you have given it access to, and to sign you in and read your profile. Select **Accept**. The following screenshot appears, indicating that you have signed in to the application and have accessed your profile details from the Microsoft Graph API.
 
-    [![Screenshot of JavaScript App depicting the results of the API call.](media/common-spa/react-spa/display-api-call-results-react-spa.png)](media/common-spa/react-spa/display-api-call-results-react-spa.png#lightbox)
+    [![Screenshot of JavaScript App depicting the results of the API call.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common-spa/react-spa/display-api-call-results-react-spa.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/common-spa/react-spa/display-api-call-results-react-spa.png#lightbox)
 
 # [Angular](#tab/angular-workforce)
 Run the project with a web server by using Node.js:
@@ -457,7 +457,7 @@ Run the project with a web server by using Node.js:
 3. Follow the steps and enter the necessary details to sign in with your Microsoft account. You'll be requested an email address so a one time passcode can be sent to you. Enter the code when prompted.
 4. The application will request permission to maintain access to data you have given it access to, and to sign you in and read your profile. Select **Accept**. The following screenshot appears, indicating that you have signed in to the application and have accessed your profile details from the Microsoft Graph API.
 
-    [![Screenshot of JavaScript App depicting the results of the API call.](media/quickstarts/angular-spa/quickstart-angular-spa-sign-in.png)](media/quickstarts/angular-spa/quickstart-angular-spa-sign-in.png#lightbox)
+    [![Screenshot of JavaScript App depicting the results of the API call.](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstarts/angular-spa/quickstart-angular-spa-sign-in.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstarts/angular-spa/quickstart-angular-spa-sign-in.png#lightbox)
 
 # [Blazor](#tab/blazor-workforce)
 Run the project with a web server by using dotnet:
@@ -473,7 +473,7 @@ Run the project with a web server by using dotnet:
 3. Follow the steps and enter the necessary details to sign in with your Microsoft account. You'll be requested an email address so a one time passcode can be sent to you. Enter the code when prompted.
 4. The application will request permission to maintain access to data you have given it access to, and to sign you in and read your profile. Select **Accept**. The following screenshot appears, indicating that you have signed in to the application and have accessed your profile details from the Microsoft Graph API.
 
-    [![Screenshot of Blazor WASM SPA App depicting the results of the API call.](media/common-spa/blazor-spa/display-api-call-results-blazor-spa.png)](media/common-spa/blazor-spa/display-api-call-results-blazor-spa.png#lightbox)
+    [![Screenshot of Blazor WASM SPA App depicting the results of the API call.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common-spa/blazor-spa/display-api-call-results-blazor-spa.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/common-spa/blazor-spa/display-api-call-results-blazor-spa.png#lightbox)
 
 ---
 
@@ -489,35 +489,35 @@ Run the project with a web server by using dotnet:
     - Application Developer
 - An external tenant. To create one, choose from the following methods:
     - Use the [Microsoft Entra External ID extension](https://aka.ms/ciamvscode/samples/marketplace) to set up an external tenant directly in Visual Studio Code. *(Recommended)*
-    - [Create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal) in the Microsoft Entra admin center.
-- A user flow. For more information, refer to [create self-service sign-up user flows for apps in external tenants](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers). This user flow can be used for multiple applications.
+    - [Create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal.md) in the Microsoft Entra admin center.
+- A user flow. For more information, refer to [create self-service sign-up user flows for apps in external tenants](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers.md). This user flow can be used for multiple applications.
 - [Visual Studio Code](https://code.visualstudio.com/download) or another code editor.
 
 # [JavaScript](#tab/javascript-external)
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `http://localhost:3000/`
-- [Add your application to the user flow](/en-us/entra/external-id/customers/how-to-user-flow-add-application)
+- [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application.md)
 - [Node.js](https://nodejs.org/en/download/)
 
 # [React](#tab/react-external)
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `http://localhost:3000/`
-- [Add your application to the user flow](/en-us/entra/external-id/customers/how-to-user-flow-add-application)
+- [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application.md)
 - [Node.js](https://nodejs.org/en/download/)
 
 # [Angular](#tab/angular-external)
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `http://localhost:4200/`
-- [Add your application to the user flow](/en-us/entra/external-id/customers/how-to-user-flow-add-application)
+- [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application.md)
 - [Node.js](https://nodejs.org/en/download/)
 
 ---
@@ -558,21 +558,21 @@ To obtain the sample application, you can either clone it from GitHub or downloa
 1. Open `App/public/authConfig.js` and replace the following with the values obtained from the Microsoft Entra admin center:
 
     - `Enter_the_Application_Id_Here` and replace it with the Application (client) ID of the app you registered earlier.
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
 2. Save the file.
 
 # [React](#tab/react-external)
 1. Open `SPA\src\authConfig.js` and replace the following with the values obtained from the Microsoft Entra admin center:
 
     - `Enter_the_Application_Id_Here` and replace it with the Application (client) ID of the app you registered earlier.
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
 2. Save the file.
 
 # [Angular](#tab/angular-external)
 1. Open `SPA/src/app/auth-config.ts` and replace the following with the values obtained from the Microsoft Entra admin center:
 
     - `Enter_the_Application_Id_Here` and replace it with the Application (client) ID of the app you registered earlier.
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
 2. Save the file.
 
 ---
@@ -591,7 +591,7 @@ To obtain the sample application, you can either clone it from GitHub or downloa
 3. Sign-in with an account registered to the tenant.
 4. The following screenshot appears, indicating that you have signed in to the application and have accessed your profile details from the Microsoft Graph API.
 
-    [![Screenshot of JavaScript App depicting the results of the API call.](media/common-spa/react-spa/display-api-call-results-react-spa.png)](media/common-spa/react-spa/display-api-call-results-react-spa.png#lightbox)
+    [![Screenshot of JavaScript App depicting the results of the API call.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common-spa/react-spa/display-api-call-results-react-spa.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/common-spa/react-spa/display-api-call-results-react-spa.png#lightbox)
 
 # [React](#tab/react-external)
 1. To start the server, run the following commands from within the project directory:
@@ -617,7 +617,7 @@ To obtain the sample application, you can either clone it from GitHub or downloa
 3. Sign-in with an account registered to the external tenant.
 4. The following screenshot appears, indicating that you have signed in to the application and have accessed your profile details from the Microsoft Graph API.
 
-    [![Screenshot of JavaScript App depicting the results of the API call.](media/common-spa/angular-spa/customer-display-api-call-results-angular-spa.png)](media/common-spa/angular-spa/customer-display-api-call-results-angular-spa.png#lightbox)
+    [![Screenshot of JavaScript App depicting the results of the API call.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common-spa/angular-spa/customer-display-api-call-results-angular-spa.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/common-spa/angular-spa/customer-display-api-call-results-angular-spa.png#lightbox)
 
 ---
 

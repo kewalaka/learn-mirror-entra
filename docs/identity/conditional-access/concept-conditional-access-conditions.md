@@ -39,7 +39,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 In a Conditional Access policy, admins use one or more signals to improve policy decisions.
 
-[![Screenshot of available conditions for a Conditional Access policy in the Microsoft Entra admin center.](media/concept-conditional-access-conditions/conditional-access-conditions.png)](media/concept-conditional-access-conditions/conditional-access-conditions.png#lightbox)
+[![Screenshot of available conditions for a Conditional Access policy in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-conditional-access-conditions/conditional-access-conditions.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-conditional-access-conditions/conditional-access-conditions.png#lightbox)
 
 Admins combine multiple conditions to create specific, fine-grained Conditional Access policies.
 
@@ -52,19 +52,19 @@ When users access a sensitive application, admins might consider multiple condit
 
 ## Agent risk (Preview)
 
-Admins with access to [ID Protection](../../id-protection/overview-identity-protection) can evaluate agent risk as part of a Conditional Access policy. Agent risk shows the likelihood that an agent is compromised.
+Admins with access to [ID Protection](../../id-protection/overview-identity-protection.md) can evaluate agent risk as part of a Conditional Access policy. Agent risk shows the likelihood that an agent is compromised.
 
 ## User risk
 
-Admins with access to [ID Protection](../../id-protection/overview-identity-protection) can evaluate user risk as part of a Conditional Access policy. User risk shows the likelihood that an identity or account is compromised. Learn more about user risk in [What is risk](../../id-protection/concept-identity-protection-risks) and [How to configure and enable risk policies](../../id-protection/howto-identity-protection-configure-risk-policies).
+Admins with access to [ID Protection](../../id-protection/overview-identity-protection.md) can evaluate user risk as part of a Conditional Access policy. User risk shows the likelihood that an identity or account is compromised. Learn more about user risk in [What is risk](../../id-protection/concept-identity-protection-risks.md) and [How to configure and enable risk policies](../../id-protection/howto-identity-protection-configure-risk-policies.md).
 
 ## Sign-in risk
 
-Admins with access to [ID Protection](../../id-protection/overview-identity-protection) can evaluate sign-in risk as part of a Conditional Access policy. Sign-in risk shows the probability that an authentication request isn't made by the identity owner. Learn more about sign-in risk in the articles [What is risk](../../id-protection/concept-identity-protection-risks) and [How to configure and enable risk policies](../../id-protection/howto-identity-protection-configure-risk-policies).
+Admins with access to [ID Protection](../../id-protection/overview-identity-protection.md) can evaluate sign-in risk as part of a Conditional Access policy. Sign-in risk shows the probability that an authentication request isn't made by the identity owner. Learn more about sign-in risk in the articles [What is risk](../../id-protection/concept-identity-protection-risks.md) and [How to configure and enable risk policies](../../id-protection/howto-identity-protection-configure-risk-policies.md).
 
 ## Insider risk
 
-Admins with access to [Microsoft Purview adaptive protection](/en-us/purview/insider-risk-management-adaptive-protection) can incorporate risk signals from Microsoft Purview into Conditional Access policy decisions. Insider risk takes into account your data governance, data security, and risk and compliance configurations from Microsoft Purview. These signals are based on contextual factors such as:
+Admins with access to [Microsoft Purview adaptive protection](https://learn.microsoft.com/en-us/purview/insider-risk-management-adaptive-protection) can incorporate risk signals from Microsoft Purview into Conditional Access policy decisions. Insider risk takes into account your data governance, data security, and risk and compliance configurations from Microsoft Purview. These signals are based on contextual factors such as:
 
 - User behavior
 - Historical patterns
@@ -74,7 +74,7 @@ This condition lets admins use Conditional Access policies to take actions such 
 
 This functionality incorporates parameters that specifically address potential risks arising from within an organization. Configuring Conditional Access to consider insider risk lets admins tailor access permissions based on contextual factors such as user behavior, historical patterns, and anomaly detection.
 
-For more information, see [configure and enable an insider risk-based policy](policy-risk-based-insider-block).
+For more information, see [configure and enable an insider risk-based policy](policy-risk-based-insider-block.md).
 
 ## Agent execution environments (Preview)
 
@@ -108,9 +108,9 @@ Microsoft recommends creating a Conditional Access policy for unsupported device
 
 ## Locations
 
-[The locations condition has moved.](concept-assignment-network)
+[The locations condition has moved.](concept-assignment-network.md)
 
-For agents' user accounts, the **Network** condition applies only to agents running on endpoints that provide the required network signal, such as a device with a [Global Secure Access](/en-us/entra/global-secure-access/overview-what-is-global-secure-access) client.
+For agents' user accounts, the **Network** condition applies only to agents running on endpoints that provide the required network signal, such as a device with a [Global Secure Access](../../global-secure-access/overview-what-is-global-secure-access.md) client.
 
 ## Client apps
 
@@ -139,7 +139,7 @@ The **Configure** toggle when set to **Yes** applies to checked items, when set 
         - This option includes clients that use basic/legacy authentication protocols that don’t support modern authentication.
             - SMTP - Used by POP and IMAP clients to send email messages.
             - Autodiscover - Used by Outlook and EAS clients to find and connect to mailboxes in Exchange Online.
-            - Exchange Online PowerShell - Used to connect to Exchange Online with remote PowerShell. If you block Basic authentication for Exchange Online PowerShell, you need to use the Exchange Online PowerShell Module to connect. For instructions, see [Connect to Exchange Online PowerShell using multifactor authentication](/en-us/powershell/exchange/exchange-online/connect-to-exchange-online-powershell/mfa-connect-to-exchange-online-powershell).
+            - Exchange Online PowerShell - Used to connect to Exchange Online with remote PowerShell. If you block Basic authentication for Exchange Online PowerShell, you need to use the Exchange Online PowerShell Module to connect. For instructions, see [Connect to Exchange Online PowerShell using multifactor authentication](https://learn.microsoft.com/en-us/powershell/exchange/exchange-online/connect-to-exchange-online-powershell/mfa-connect-to-exchange-online-powershell).
             - Exchange Web Services (EWS) - A programming interface used by Outlook, Outlook for Mac, and non-Microsoft apps.
             - IMAP4 - Used by IMAP email clients.
             - MAPI over HTTP (MAPI/HTTP) - Used by Outlook 2010 and later.
@@ -182,7 +182,7 @@ Safari is supported for device-based Conditional Access on a managed device, but
 
 [Chrome 111+](https://chromeenterprise.google/policies/#CloudAPAuthEnabled) is supported for device-based Conditional Access, but "CloudApAuthEnabled" needs to be enabled.
 
-macOS devices using the Firefox browser must be running macOS version 10.15 or newer and have the [Microsoft Enterprise SSO plug-in installed](/en-us/mem/intune-service/user-help/enroll-your-device-in-intune-macos-cp) and [configured appropriately](/en-us/entra/identity-platform/apple-sso-plugin#microsoft-intune-configuration).
+macOS devices using the Firefox browser must be running macOS version 10.15 or newer and have the [Microsoft Enterprise SSO plug-in installed](https://learn.microsoft.com/en-us/mem/intune-service/user-help/enroll-your-device-in-intune-macos-cp) and [configured appropriately](../../identity-platform/apple-sso-plugin.md#microsoft-intune-configuration).
 
 #### Why do I see a certificate prompt in the browser
 
@@ -226,7 +226,7 @@ This setting has an effect on access attempts made from the following mobile app
 | Mail/Calendar/People app, Outlook 2016, Outlook 2013 (with modern authentication) | Exchange Online | Windows 10 |
 | MFA and location policy for apps. Device-based policies aren’t supported. | Any My Apps app service | Android and iOS |
 | Microsoft Teams Services - this client app controls all services that support Microsoft Teams and all its Client Apps - Windows Desktop, iOS, Android, WP, and web client | Microsoft Teams | Windows 10, iOS, Android, and macOS |
-| Office 2016 apps, Universal Office apps, Office 2013 (with modern authentication), [OneDrive sync client](/en-us/sharepoint/enable-conditional-access) | SharePoint Online | Windows 10 |
+| Office 2016 apps, Universal Office apps, Office 2013 (with modern authentication), [OneDrive sync client](https://learn.microsoft.com/en-us/sharepoint/enable-conditional-access) | SharePoint Online | Windows 10 |
 | Office 2016 (Word, Excel, PowerPoint, OneNote only). | SharePoint | macOS |
 | Office 2019 | SharePoint | Windows 10, macOS |
 | Office mobile apps | SharePoint | Android, iOS |
@@ -239,7 +239,7 @@ This setting has an effect on access attempts made from the following mobile app
 
 Note
 
-For Apple devices, as Microsoft Entra ID transitions the storage of device identity keys from Apple Keychain to Apple Secure Enclave, the Microsoft Enterprise SSO plug‑in for Apple devices must be enabled for applications that do not use the Microsoft Authentication Library (MSAL), including Safari. Enabling the Enterprise SSO plug‑in ensures that these applications can participate in device-based authentication required by Conditional Access policies, such as Require device to be marked as compliant and Filter for devices condition. For more information about this transition to Apple Secure Enclave, see [Microsoft Enterprise SSO plug‑in for Apple devices – Microsoft identity platform on Microsoft Learn](/en-us/entra/identity-platform/apple-sso-plugin#device-identity-key-storage)
+For Apple devices, as Microsoft Entra ID transitions the storage of device identity keys from Apple Keychain to Apple Secure Enclave, the Microsoft Enterprise SSO plug‑in for Apple devices must be enabled for applications that do not use the Microsoft Authentication Library (MSAL), including Safari. Enabling the Enterprise SSO plug‑in ensures that these applications can participate in device-based authentication required by Conditional Access policies, such as Require device to be marked as compliant and Filter for devices condition. For more information about this transition to Apple Secure Enclave, see [Microsoft Enterprise SSO plug‑in for Apple devices – Microsoft identity platform on Microsoft Learn](../../identity-platform/apple-sso-plugin.md#device-identity-key-storage)
 
 ### Exchange ActiveSync clients
 
@@ -251,8 +251,8 @@ If the access control assigned to the policy uses **Require approved client app*
 
 For more information, see the following articles:
 
-- [Block legacy authentication with Conditional Access](policy-block-legacy-authentication)
-- [Requiring approved client apps with Conditional Access](policy-all-users-device-compliance)
+- [Block legacy authentication with Conditional Access](policy-block-legacy-authentication.md)
+- [Requiring approved client apps with Conditional Access](policy-all-users-device-compliance.md)
 
 ### Other clients
 
@@ -268,10 +268,10 @@ Device state and filters for devices can't be used together in Conditional Acces
 
 ## Filter for devices
 
-When admins configure filter for devices as a condition, they can include or exclude devices based on a filter using a rule expression on device properties. You can author the rule expression for filter for devices using the rule builder or rule syntax. This process is similar to the one used for rules for dynamic membership groups. For more information, see [Conditional Access: Filter for devices](concept-condition-filters-for-devices).
+When admins configure filter for devices as a condition, they can include or exclude devices based on a filter using a rule expression on device properties. You can author the rule expression for filter for devices using the rule builder or rule syntax. This process is similar to the one used for rules for dynamic membership groups. For more information, see [Conditional Access: Filter for devices](concept-condition-filters-for-devices.md).
 
 For agents' user accounts, this condition applies only when the agent session is initiated from an endpoint. Use it with the **Agent execution environments** condition when you need to target specific approved devices for agents running on endpoints.
 
 ## Authentication flows (preview)
 
-Authentication flows control how your organization uses certain authentication and authorization protocols and grants. These flows can provide a seamless experience for devices that lack local input, such as shared devices or digital signage. Use this control to configure transfer methods like [device code flow or authentication transfer](concept-authentication-flows).
+Authentication flows control how your organization uses certain authentication and authorization protocols and grants. These flows can provide a seamless experience for devices that lack local input, such as shared devices or digital signage. Use this control to configure transfer methods like [device code flow or authentication transfer](concept-authentication-flows.md).

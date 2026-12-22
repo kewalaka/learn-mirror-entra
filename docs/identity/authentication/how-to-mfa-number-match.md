@@ -51,21 +51,21 @@ Number matching isn't supported for push notifications for Apple Watch or Androi
 
 ### Multifactor authentication
 
-When users respond to an MFA push notification by using Authenticator, they see a number. They need to enter that number into the app to complete the approval. For more information about how to set up MFA, see [Tutorial: Secure user sign-in events with Microsoft Entra multifactor authentication](tutorial-enable-azure-mfa).
+When users respond to an MFA push notification by using Authenticator, they see a number. They need to enter that number into the app to complete the approval. For more information about how to set up MFA, see [Tutorial: Secure user sign-in events with Microsoft Entra multifactor authentication](tutorial-enable-azure-mfa.md).
 
-![Screenshot that shows the number on the sign-in page and the updated number matching approval screen in Authenticator for Android.](media/how-to-mfa-number-match/number-matching-android.png)
+![Screenshot that shows the number on the sign-in page and the updated number matching approval screen in Authenticator for Android.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-number-match/number-matching-android.png)
 
 ### SSPR
 
-SSPR with Authenticator requires number matching when a user uses Authenticator. During SSPR, the sign-in page shows a number that the user needs to enter into the Authenticator notification. For more information about how to set up SSPR, see [Tutorial: Enable users to unlock their account or reset passwords](howto-sspr-deployment).
+SSPR with Authenticator requires number matching when a user uses Authenticator. During SSPR, the sign-in page shows a number that the user needs to enter into the Authenticator notification. For more information about how to set up SSPR, see [Tutorial: Enable users to unlock their account or reset passwords](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-sspr-deployment).
 
 ### Combined registration
 
-Combined registration with Authenticator requires number matching. When a user goes through combined registration to set up Authenticator, the user needs to approve a notification to add the account. This notification shows a number that the user needs to enter into the Authenticator notification. For more information about how to set up combined registration, see [Enable combined security information registration](howto-registration-mfa-sspr-combined).
+Combined registration with Authenticator requires number matching. When a user goes through combined registration to set up Authenticator, the user needs to approve a notification to add the account. This notification shows a number that the user needs to enter into the Authenticator notification. For more information about how to set up combined registration, see [Enable combined security information registration](howto-registration-mfa-sspr-combined.md).
 
 ### AD FS adapter
 
-The AD FS adapter requires number matching on supported versions of Windows Server. On earlier versions, users continue to see the **Approve**/**Deny** experience and don't see number matching until they upgrade. The AD FS adapter supports number matching only after they install one of the updates in the following table. For more information about how to set up the AD FS adapter, see [Configure Microsoft Entra Multifactor Authentication Server to work with AD FS in Windows Server](howto-mfaserver-adfs-windows-server).
+The AD FS adapter requires number matching on supported versions of Windows Server. On earlier versions, users continue to see the **Approve**/**Deny** experience and don't see number matching until they upgrade. The AD FS adapter supports number matching only after they install one of the updates in the following table. For more information about how to set up the AD FS adapter, see [Configure Microsoft Entra Multifactor Authentication Server to work with AD FS in Windows Server](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfaserver-adfs-windows-server).
 
 Note
 
@@ -110,7 +110,7 @@ To create the registry entry to override the **Approve**/**Deny** options in pus
 In addition:
 
 - Users who perform TOTP must have either Authenticator registered as an authentication method or some other hardware or software OATH token. Users who can't use a TOTP method always see **Approve**/**Deny** options with push notifications if they use a version of the NPS extension earlier than 1.2.2216.1.
-- The NPS server where the NPS extension is installed must be configured to use the Password Authentication Protocol (PAP). For more information, see [Determine which authentication methods your users can use](howto-mfa-nps-extension#determine-which-authentication-methods-your-users-can-use).
+- The NPS server where the NPS extension is installed must be configured to use the Password Authentication Protocol (PAP). For more information, see [Determine which authentication methods your users can use](howto-mfa-nps-extension.md#determine-which-authentication-methods-your-users-can-use).
 
     Important
 
@@ -177,7 +177,7 @@ Regardless of their default method, any user who is prompted to sign in with Aut
 
 Users who are enabled for MFA push notifications in the legacy MFA policy also see number match if the legacy MFA policy enabled **Notification through mobile app**. Users see number matching regardless of whether they're enabled for Authenticator in the Authentication methods policy.
 
-![Screenshot that shows the setting Notification through mobile app.](media/how-to-mfa-number-match/notifications-through-mobile-app.png)
+![Screenshot that shows the setting Notification through mobile app.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-number-match/notifications-through-mobile-app.png)
 
 ### Is number matching supported with Azure Multifactor Authentication Server?
 

@@ -83,7 +83,7 @@ A managed domain connects to a subnet in an Azure virtual network. Design this s
 
 The following example diagram outlines a valid design where the managed domain has its own subnet, there's a gateway subnet for external connectivity, and application workloads are in a connected subnet within the virtual network:
 
-![Recommended subnet design](media/entra-domain-services-design-guide/vnet-subnet-design.png)
+![Recommended subnet design](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-design-guide/vnet-subnet-design.png)
 
 ## Connections to the Domain Services virtual network
 
@@ -98,17 +98,17 @@ You can connect application workloads hosted in other Azure virtual networks usi
 
 Virtual network peering is a mechanism that connects two virtual networks through the Azure backbone network, allowing resources such as virtual machines (VMs) to communicate with each other directly using private IP addresses. Virtual network peering supports both regional peering, which connects VNets within the same Azure region, and global virtual network peering, which connects VNets across different Azure regions. This flexibility allows you to deploy a managed domain with your application workloads across multiple virtual networks, regardless of their regional locations.
 
-![Virtual network connectivity using peering](media/entra-domain-services-design-guide/vnet-peering.png)
+![Virtual network connectivity using peering](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-design-guide/vnet-peering.png)
 
-For more information, see [Azure virtual network peering overview](/en-us/azure/virtual-network/virtual-network-peering-overview).
+For more information, see [Azure virtual network peering overview](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview).
 
 ### Virtual Private Networking (VPN)
 
 You can connect a virtual network to another virtual network (VNet-to-VNet) in the same way that you can configure a virtual network to an on-premises site location. Both connections use a VPN gateway to create a secure tunnel using IPsec/IKE. This connection model lets you deploy the managed domain into an Azure virtual network and then connect on-premises locations or other clouds.
 
-![Virtual network connectivity using a VPN Gateway](media/entra-domain-services-design-guide/vnet-connection-vpn-gateway.jpg)
+![Virtual network connectivity using a VPN Gateway](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-design-guide/vnet-connection-vpn-gateway.jpg)
 
-For more information on using virtual private networking, read [Configure a VNet-to-VNet VPN gateway connection by using the Microsoft Entra admin center](/en-us/azure/vpn-gateway/vpn-gateway-howto-vnet-vnet-resource-manager-portal).
+For more information on using virtual private networking, read [Configure a VNet-to-VNet VPN gateway connection by using the Microsoft Entra admin center](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-vnet-vnet-resource-manager-portal).
 
 ## Name resolution when connecting virtual networks
 
@@ -125,8 +125,8 @@ Don't lock the networking resources used by Domain Services. If networking resou
 | Azure resource | Description |
 | --- | --- |
 | Network interface card | Domain Services hosts the managed domain on two domain controllers (DCs) that run on Windows Server as Azure VMs. Each VM has a virtual network interface that connects to your virtual network subnet. |
-| Dynamic standard public IP address | Domain Services communicates with the synchronization and management service using a Standard SKU public IP address. For more information about public IP addresses, see [IP address types and allocation methods in Azure](/en-us/azure/virtual-network/ip-services/public-ip-addresses). |
-| Azure standard load balancer | Domain Services uses a Standard SKU load balancer for network address translation (NAT) and load balancing (when used with secure LDAP). For more information about Azure load balancers, see [What is Azure Load Balancer?](/en-us/azure/load-balancer/load-balancer-overview) |
+| Dynamic standard public IP address | Domain Services communicates with the synchronization and management service using a Standard SKU public IP address. For more information about public IP addresses, see [IP address types and allocation methods in Azure](https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-addresses). |
+| Azure standard load balancer | Domain Services uses a Standard SKU load balancer for network address translation (NAT) and load balancing (when used with secure LDAP). For more information about Azure load balancers, see [What is Azure Load Balancer?](https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview) |
 | Network address translation (NAT) rules | Domain Services creates and uses two Inbound NAT rules on the load balancer for secure PowerShell remoting. If a Standard SKU load balancer is used, it will have an Outbound NAT Rule too. For the Basic SKU load balancer, no Outbound NAT rule is required. |
 | Load balancer rules | When a managed domain is configured for secure LDAP on TCP port 636, three rules are created and used on a load balancer to distribute the traffic. |
 
@@ -136,7 +136,7 @@ Don't delete or modify any of the network resource created by Domain Services, s
 
 ## Network security groups and required ports
 
-A [network security group (NSG)](/en-us/azure/virtual-network/network-security-groups-overview) contains a list of rules that allow or deny network traffic in an Azure virtual network. When you deploy a managed domain, a network security group is created with a set of rules that let the service provide authentication and management functions. This default network security group is associated with the virtual network subnet your managed domain is deployed into.
+A [network security group (NSG)](https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview) contains a list of rules that allow or deny network traffic in an Azure virtual network. When you deploy a managed domain, a network security group is created with a set of rules that let the service provide authentication and management functions. This default network security group is associated with the virtual network subnet your managed domain is deployed into.
 
 The following sections cover network security groups and Inbound and Outbound port requirements.
 
@@ -149,29 +149,29 @@ The following network security group Inbound rules are required for the managed 
 | Service tag | AzureActiveDirectoryDomainServices | \* | Any | WinRM | 5986 | TCP | Allow | Yes | Management of your domain. |
 | Service tag | CorpNetSaw | \* | Any | RDP | 3389 | TCP | Allow | Optional | Debugging for support |
 
-Note that the **CorpNetSaw** service tag isn't available by using the Microsoft Entra admin center, and the network security group rule for **CorpNetSaw** has to be added by using [PowerShell](powershell-create-instance#create-a-network-security-group).
+Note that the **CorpNetSaw** service tag isn't available by using the Microsoft Entra admin center, and the network security group rule for **CorpNetSaw** has to be added by using [PowerShell](powershell-create-instance.md#create-a-network-security-group).
 
 Domain Services also relies on the Default Security rules AllowVnetInBound and AllowAzureLoadBalancerInBound.
 
-![Screenshot of network security group rules.](media/network-considerations/nsg.png)
+![Screenshot of network security group rules.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/network-considerations/nsg.png)
 
-The AllowVnetInBound rule allows all traffic within the VNet which allows the DCs to properly communicate and replicate as well as allow domain join and other domain services to domain members. For more information about required ports for Windows, see [Service overview and network port requirements for Windows](/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements).
+The AllowVnetInBound rule allows all traffic within the VNet which allows the DCs to properly communicate and replicate as well as allow domain join and other domain services to domain members. For more information about required ports for Windows, see [Service overview and network port requirements for Windows](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements).
 
 The AllowAzureLoadBalancerInBound rule is also required so that the service can properly communicate over the loadbalancer to manage the DCs. This network security group secures Domain Services and is required for the managed domain to work correctly. Don't delete this network security group. The load balancer won't work correctly without it.
 
-If needed, you can [create the required network security group and rules using Azure PowerShell](powershell-create-instance#create-a-network-security-group).
+If needed, you can [create the required network security group and rules using Azure PowerShell](powershell-create-instance.md#create-a-network-security-group).
 
 Warning
 
 When you associate a misconfigured network security group or a user defined route table with the subnet in which the managed domain is deployed, you may disrupt Microsoft's ability to service and manage the domain. Synchronization between your Microsoft Entra tenant and your managed domain is also disrupted. Follow all listed requirements to avoid an unsupported configuration that could break sync, patching, or management.
 
-If you use secure LDAP, you can add the required TCP port 636 rule to allow external traffic if needed. Adding this rule doesn't place your network security group rules in an unsupported state. For more information, see [Lock down secure LDAP access over the internet](tutorial-configure-ldaps#lock-down-secure-ldap-access-over-the-internet)
+If you use secure LDAP, you can add the required TCP port 636 rule to allow external traffic if needed. Adding this rule doesn't place your network security group rules in an unsupported state. For more information, see [Lock down secure LDAP access over the internet](tutorial-configure-ldaps.md#lock-down-secure-ldap-access-over-the-internet)
 
 The Azure SLA doesn't apply to deployments that are blocked from updates or management by an improperly configured network security group or user defined route table. A broken network configuration can also prevent security patches from being applied.
 
 ### Outbound connectivity
 
-For Outbound connectivity, you can either keep **AllowVnetOutbound** and **AllowInternetOutBound** or restrict Outbound traffic by using ServiceTags listed in the following table. If you use [Log Analytics](/en-us/azure/azure-monitor/logs/logs-data-export), add **EventHub** to outbound destinations.
+For Outbound connectivity, you can either keep **AllowVnetOutbound** and **AllowInternetOutBound** or restrict Outbound traffic by using ServiceTags listed in the following table. If you use [Log Analytics](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/logs-data-export), add **EventHub** to outbound destinations.
 
 Make sure no other NSG with higher priority denies the Outbound connectivity. If Outbound connectivity is denied, replication won't work between replica sets.
 
@@ -229,7 +229,7 @@ Get-AzNetworkSecurityGroup -Name "nsg-name" -ResourceGroupName "resource-group-n
 - **Blocking communication via these ports between controllers will prevent the correct functioning of replication and data synchronization.** This causes errors in the backup process.
 - Ensure that security policies explicitly allow this internal communication to guarantee the integrity and availability of the service.
 
-For more information see [How to configure a firewall for Active Directory domains and trusts](/en-us/troubleshoot/windows-server/active-directory/config-firewall-for-ad-domains-and-trusts).
+For more information see [How to configure a firewall for Active Directory domains and trusts](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/config-firewall-for-ad-domains-and-trusts).
 
 ## User-defined routes
 

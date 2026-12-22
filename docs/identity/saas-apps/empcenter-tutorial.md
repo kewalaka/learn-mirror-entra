@@ -40,7 +40,7 @@ In this article, you learn how to integrate EmpCenter with Microsoft Entra ID. I
 - You can enable your users to be automatically signed-in to EmpCenter (Single Sign-On) with their Microsoft Entra accounts.
 - You can manage your accounts in one central location.
 
-If you want to know more details about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on). If you don't have an Azure subscription, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
+If you want to know more details about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on.md). If you don't have an Azure subscription, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
 
 ## Prerequisites
 
@@ -61,11 +61,11 @@ To configure the integration of EmpCenter into Microsoft Entra ID, you need to a
 
 **To add EmpCenter from the gallery, perform the following steps:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the search box, type **EmpCenter**, select **EmpCenter** from result panel then select **Add** button to add the application.
 
-    ![EmpCenter in the results list](common/search-new-app.png)
+    ![EmpCenter in the results list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 
 ## Configure and test Microsoft Entra single sign-on
 
@@ -86,19 +86,19 @@ In this section, you enable Microsoft Entra single sign-on.
 
 To configure Microsoft Entra single sign-on with EmpCenter, perform the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **EmpCenter** application integration page, select **Single sign-on**.
 
-    ![Configure single sign-on link](common/select-sso.png)
+    ![Configure single sign-on link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-sso.png)
 3. On the **Select a Single sign-on method** dialog, select **SAML/WS-Fed** mode to enable single sign-on.
 
-    ![Single sign-on select mode](common/select-saml-option.png)
+    ![Single sign-on select mode](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-saml-option.png)
 4. On the **Set up Single Sign-On with SAML** page, select **Edit** icon to open **Basic SAML Configuration** dialog.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
-    ![EmpCenter Domain and URLs single sign-on information](common/sp-signonurl.png)
+    ![EmpCenter Domain and URLs single sign-on information](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/sp-signonurl.png)
 
     In the **Sign-on URL** text box, type a URL using the following pattern:
 
@@ -112,10 +112,10 @@ To configure Microsoft Entra single sign-on with EmpCenter, perform the followin
     The value isn't real. Update the value with the actual Sign-On URL. Contact [EmpCenter Client support team](https://workforcesoftware.com/support-offerings/) to get the value. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. On the **Set up EmpCenter** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
     a. Login URL
 
@@ -131,7 +131,7 @@ To configure single sign-on on **EmpCenter** side, you need to send the download
 
 The objective of this section is to create a test user called Britta Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -145,13 +145,13 @@ The objective of this section is to create a test user called Britta Simon.
 
 In this section, you enable Britta Simon to use Azure single sign-on by granting access to EmpCenter.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **EmpCenter**.
 
-    ![Enterprise applications blade](common/enterprise-applications.png)
+    ![Enterprise applications blade](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select **EmpCenter**.
 
-    ![The EmpCenter link in the Applications list](common/all-applications.png)
+    ![The EmpCenter link in the Applications list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. In the app's overview page, select **Users and groups**.
 5. Select **Add user/group**, then select **Users and groups** in the **Add Assignment** dialog.
 

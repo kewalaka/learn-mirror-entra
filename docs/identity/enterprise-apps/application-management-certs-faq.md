@@ -39,15 +39,15 @@ This page answers frequently asked questions about managing the certificates for
 
 ## Is there a way to generate a list of expiring SAML signing certificates?
 
-You can export all app registrations with expiring secrets, certificates, and their owners for the specified apps from your directory in a CSV file through [PowerShell scripts](app-management-powershell-samples).
+You can export all app registrations with expiring secrets, certificates, and their owners for the specified apps from your directory in a CSV file through [PowerShell scripts](app-management-powershell-samples.md).
 
 ## Where can I find the information about soon to expire certificates renewal steps?
 
-You can find the steps [here](tutorial-manage-certificates-for-federated-single-sign-on#renew-a-certificate-that-is-set-to-expire-soon).
+You can find the steps [here](tutorial-manage-certificates-for-federated-single-sign-on.md#renew-a-certificate-that-is-set-to-expire-soon).
 
 ## How can I customize the expiration date for the certificates issued by Microsoft Entra ID?
 
-By default, Microsoft Entra ID configures a certificate to expire after three years after being created automatically during SAML single sign-on configuration. Because you can't change the date of a certificate after you save it, you need to create a new certificate. For steps on how to do so, refer [Customize the expiration date for your federation certificate and roll it over to a new certificate](tutorial-manage-certificates-for-federated-single-sign-on#customize-the-expiration-date-for-your-federation-certificate-and-roll-it-over-to-a-new-certificate).
+By default, Microsoft Entra ID configures a certificate to expire after three years after being created automatically during SAML single sign-on configuration. Because you can't change the date of a certificate after you save it, you need to create a new certificate. For steps on how to do so, refer [Customize the expiration date for your federation certificate and roll it over to a new certificate](tutorial-manage-certificates-for-federated-single-sign-on.md#customize-the-expiration-date-for-your-federation-certificate-and-roll-it-over-to-a-new-certificate).
 
 Note
 
@@ -61,9 +61,9 @@ Note
 
 You can add up to five email addresses to the Notification list (including the email address of the admin who added the application). If you need more people to be notified, use the distribution list emails.
 
-To specify the emails you want the notifications to be sent to, see [Add email notification addresses for certificate expiration](tutorial-manage-certificates-for-federated-single-sign-on#add-email-notification-addresses-for-certificate-expiration).
+To specify the emails you want the notifications to be sent to, see [Add email notification addresses for certificate expiration](tutorial-manage-certificates-for-federated-single-sign-on.md#add-email-notification-addresses-for-certificate-expiration).
 
-The option to edit or customize these email notifications received from `aadnotification@microsoft.com` doesn't exist. However, you can export app registrations with expiring secrets and certificates through [PowerShell scripts](app-management-powershell-samples).
+The option to edit or customize these email notifications received from `aadnotification@microsoft.com` doesn't exist. However, you can export app registrations with expiring secrets and certificates through [PowerShell scripts](app-management-powershell-samples.md).
 
 ## Who can update the certificates?
 
@@ -71,7 +71,7 @@ The owner of the application or Application Administrator can update the certifi
 
 ## I need more details about certificate signing options
 
-In Microsoft Entra ID, you can set up certificate signing options and the certificate signing algorithm. To learn more, see [Advanced SAML token certificate signing options for Microsoft Entra apps](certificate-signing-options).
+In Microsoft Entra ID, you can set up certificate signing options and the certificate signing algorithm. To learn more, see [Advanced SAML token certificate signing options for Microsoft Entra apps](certificate-signing-options.md).
 
 ## What type of certificate can I use for configuring the SAML Certificate for single sign-on?
 
@@ -81,31 +81,31 @@ If your organization doesn’t run its own certificate authority, get a certific
 
 ## I need to replace the certificate for Microsoft Entra application proxy applications and need more instructions
 
-To replace certificates for Microsoft Entra application proxy applications, see [PowerShell sample - Replace certificate in Application Proxy apps](../app-proxy/scripts/powershell-get-custom-domain-replace-cert).
+To replace certificates for Microsoft Entra application proxy applications, see [PowerShell sample - Replace certificate in Application Proxy apps](../app-proxy/scripts/powershell-get-custom-domain-replace-cert.md).
 
 ## How do I manage certificates for custom domains in Microsoft Entra application proxy?
 
-To configure an on-premises app to use a custom domain, you need a verified Microsoft Entra custom domain, a PFX certificate for the custom domain, and an on-premises app to configure. To learn more, see [Custom domains in Microsoft Entra application proxy](../app-proxy/how-to-configure-custom-domain).
+To configure an on-premises app to use a custom domain, you need a verified Microsoft Entra custom domain, a PFX certificate for the custom domain, and an on-premises app to configure. To learn more, see [Custom domains in Microsoft Entra application proxy](../app-proxy/how-to-configure-custom-domain.md).
 
 ## I need to update the token signing certificate on the application side. Where can I get it on Microsoft Entra ID side?
 
-You can renew a SAML X.509 Certificate [SAML Signing certificate](../../identity-platform/single-sign-on-saml-protocol).
+You can renew a SAML X.509 Certificate [SAML Signing certificate](../../identity-platform/single-sign-on-saml-protocol.md).
 
 ## What is Microsoft Entra ID signing key rollover?
 
-You can find more details [here](../../identity-platform/signing-key-rollover).
+You can find more details [here](../../identity-platform/signing-key-rollover.md).
 
 ## How do I renew application token encryption certificate?
 
-To renew an application token encryption certificate, see [How to renew a token encryption certificate for an enterprise application](howto-saml-token-encryption).
+To renew an application token encryption certificate, see [How to renew a token encryption certificate for an enterprise application](howto-saml-token-encryption.md).
 
 ## How do I renew application token signing certificate?
 
-To renew an application token signing certificate, see [How to renew a token signing certificate for an enterprise application](tutorial-manage-certificates-for-federated-single-sign-on).
+To renew an application token signing certificate, see [How to renew a token signing certificate for an enterprise application](tutorial-manage-certificates-for-federated-single-sign-on.md).
 
 ## How do I update Microsoft Entra ID after changing my federation certificates?
 
-To update Microsoft Entra ID after changing your federation certificates, see [Renew federation certificates for Microsoft 365 and Microsoft Entra ID](../hybrid/connect/how-to-connect-fed-o365-certs).
+To update Microsoft Entra ID after changing your federation certificates, see [Renew federation certificates for Microsoft 365 and Microsoft Entra ID](../hybrid/connect/how-to-connect-fed-o365-certs.md).
 
 ## Can I use the same SAML certificate across different apps?
 

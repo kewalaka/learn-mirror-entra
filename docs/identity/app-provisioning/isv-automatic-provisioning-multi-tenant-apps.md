@@ -60,8 +60,8 @@ Applications that require that a user record is present in the application befor
 
 Microsoft Entra ID provides several integration paths to enable automatic user provisioning for your application.
 
-- The [Microsoft Entra provisioning service](user-provisioning) manages the provisioning and deprovisioning of users from Microsoft Entra ID to your application (outbound provisioning) and from your application to Microsoft Entra ID (inbound provisioning). The service connects to the System for Cross-Domain Identity Management (SCIM) user management API endpoints provided by your application.
-- When using the [Microsoft Graph](/en-us/graph/), your application manages inbound and outbound provisioning of users and groups from Microsoft Entra ID to your application by querying the Microsoft Graph API.
+- The [Microsoft Entra provisioning service](user-provisioning.md) manages the provisioning and deprovisioning of users from Microsoft Entra ID to your application (outbound provisioning) and from your application to Microsoft Entra ID (inbound provisioning). The service connects to the System for Cross-Domain Identity Management (SCIM) user management API endpoints provided by your application.
+- When using the [Microsoft Graph](https://learn.microsoft.com/en-us/graph/), your application manages inbound and outbound provisioning of users and groups from Microsoft Entra ID to your application by querying the Microsoft Graph API.
 - The Security Assertion Markup Language Just in Time (SAML JIT) user provisioning can be enabled if your application is using SAML for federation. It uses claims information sent in the SAML token to provision users.
 
 To help determine which integration option to use for your application, refer to the high-level comparison table, and then see the more detailed information on each option.
@@ -84,25 +84,25 @@ To help determine which integration option to use for your application, refer to
 
 The Microsoft Entra provisioning service uses [SCIM](https://aka.ms/SCIMOverview), an industry standard for provisioning supported by many identity providers (IdPs) as well as applications (such as Slack, G Suite, Dropbox). We recommend you use the Microsoft Entra provisioning service if you want to support IdPs in addition to Microsoft Entra ID, as any SCIM-compliant IdP can connect to your SCIM endpoint. Building a simple /User endpoint, you can enable provisioning without having to maintain your own sync engine.
 
-You can also use SCIM in [external tenants](/en-us/entra/external-id/customers/overview-customers-ciam) to automatically provision users from Microsoft Entra External ID to supported apps. This keeps user information up to date without any manual work. The service uses differential queries, so only changes since the last update are synced, which helps improve performance and reduce system load.
+You can also use SCIM in [external tenants](../../external-id/customers/overview-customers-ciam.md) to automatically provision users from Microsoft Entra External ID to supported apps. This keeps user information up to date without any manual work. The service uses differential queries, so only changes since the last update are synced, which helps improve performance and reduce system load.
 
 For more information on how the Microsoft Entra provisioning service users SCIM, see:
 
 - [Learn more about the SCIM standard](https://aka.ms/SCIMOverview)
-- [Using System for Cross-Domain Identity Management (SCIM) to automatically provision users and groups from Microsoft Entra ID to applications](use-scim-to-provision-users-and-groups)
-- [Understand the Microsoft Entra SCIM implementation](use-scim-to-provision-users-and-groups)
+- [Using System for Cross-Domain Identity Management (SCIM) to automatically provision users and groups from Microsoft Entra ID to applications](use-scim-to-provision-users-and-groups.md)
+- [Understand the Microsoft Entra SCIM implementation](use-scim-to-provision-users-and-groups.md)
 
 ## Microsoft Graph for Provisioning
 
-When you use Microsoft Graph for provisioning, you have access to all the rich user data available in Graph. In addition to the details of users and groups, you can also fetch additional information like the user’s roles, manager and direct reports, owned and registered devices, and hundreds of other data pieces available in the [Microsoft Graph](/en-us/graph/api/overview).
+When you use Microsoft Graph for provisioning, you have access to all the rich user data available in Graph. In addition to the details of users and groups, you can also fetch additional information like the user’s roles, manager and direct reports, owned and registered devices, and hundreds of other data pieces available in the [Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/overview).
 
 More than 15 million organizations, and 90% of fortune 500 companies use Microsoft Entra ID while subscribing to Microsoft cloud services like Microsoft 365, Microsoft Azure, or Enterprise Mobility Suite. You can use Microsoft Graph to integrate your app with administrative workflows, such as employee onboarding (and termination), profile maintenance, and more.
 
 Learn more about using Microsoft Graph for provisioning:
 
 - [Microsoft Graph Home page](https://developer.microsoft.com/graph)
-- [Overview of Microsoft Graph](/en-us/graph/overview)
-- [Microsoft Graph Auth Overview](/en-us/graph/auth/)
+- [Overview of Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview)
+- [Microsoft Graph Auth Overview](https://learn.microsoft.com/en-us/graph/auth/)
 - [Getting started with Microsoft Graph](https://developer.microsoft.com/graph/rest-api/)
 
 ## Using SAML JIT for provisioning

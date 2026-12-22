@@ -37,13 +37,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Create and manage group policy in Microsoft Entra Domain Services - Microsoft Entra ID
 
-Settings for user and computer objects in Microsoft Entra Domain Services are often managed using Group Policy Objects (GPOs). Domain Services includes built-in GPOs for the *AADDC Users* and *AADDC Computers* containers. You can customize these built-in GPOs to configure Group Policy as needed for your environment. Members of the *AAD DC Administrators* group have Group Policy administration privileges in the Domain Services domain, and can also create custom GPOs and organizational units (OUs). For more information on what Group Policy is and how it works, see [Group Policy overview](/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831791%28v=ws.11%29).
+Settings for user and computer objects in Microsoft Entra Domain Services are often managed using Group Policy Objects (GPOs). Domain Services includes built-in GPOs for the *AADDC Users* and *AADDC Computers* containers. You can customize these built-in GPOs to configure Group Policy as needed for your environment. Members of the *AAD DC Administrators* group have Group Policy administration privileges in the Domain Services domain, and can also create custom GPOs and organizational units (OUs). For more information on what Group Policy is and how it works, see [Group Policy overview](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831791%28v=ws.11%29).
 
 In a hybrid environment, group policies configured in an on-premises AD DS environment aren't synchronized to Domain Services. To define configuration settings for users or computers in Domain Services, edit one of the default GPOs or create a custom GPO.
 
-This article shows you how to install the Group Policy Management tools, then edit the built-in GPOs and create custom GPOs. We recommend that you back up GPOs after you make any changes to them. For more information about how to back up and restore GPOs, see [Backup, restore, migrate, and copy Group Policy Objects](/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-backup-restore).
+This article shows you how to install the Group Policy Management tools, then edit the built-in GPOs and create custom GPOs. We recommend that you back up GPOs after you make any changes to them. For more information about how to back up and restore GPOs, see [Backup, restore, migrate, and copy Group Policy Objects](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-backup-restore).
 
-If you are interested in server management strategy, including machines in Azure and [hybrid connected](/en-us/azure/azure-arc/servers/overview), consider reading about the [guest configuration](/en-us/azure/governance/machine-configuration/overview) feature of [Azure Policy](/en-us/azure/governance/policy/overview).
+If you are interested in server management strategy, including machines in Azure and [hybrid connected](https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview), consider reading about the [guest configuration](https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview) feature of [Azure Policy](https://learn.microsoft.com/en-us/azure/governance/policy/overview).
 
 ## Prerequisites
 
@@ -52,11 +52,11 @@ To complete this article, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
+    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
 - A Windows Server management VM that is joined to the Domain Services managed domain.
-    - If needed, complete the tutorial to [create a Windows Server VM and join it to a managed domain](join-windows-vm).
+    - If needed, complete the tutorial to [create a Windows Server VM and join it to a managed domain](join-windows-vm.md).
 - A user account that's a member of the *AAD DC Administrators* group in your Microsoft Entra tenant.
 
 Note
@@ -67,9 +67,9 @@ For example, copy the English, United States version of the *.adml* files into t
 
 ## Install Group Policy Management tools
 
-To create and configure Group Policy Object (GPOs), you need to install the Group Policy Management tools. These tools can be installed as a feature in Windows Server. For more information on how to install the administrative tools on a Windows client, see install [Remote Server Administration Tools (RSAT)](/en-us/windows-server/remote/remote-server-administration-tools#BKMK_Thresh).
+To create and configure Group Policy Object (GPOs), you need to install the Group Policy Management tools. These tools can be installed as a feature in Windows Server. For more information on how to install the administrative tools on a Windows client, see install [Remote Server Administration Tools (RSAT)](https://learn.microsoft.com/en-us/windows-server/remote/remote-server-administration-tools#BKMK_Thresh).
 
-1. Sign in to your management VM. For steps on how to connect using the Microsoft Entra admin center, see [Connect to a Windows Server VM](join-windows-vm#connect-to-the-windows-server-vm).
+1. Sign in to your management VM. For steps on how to connect using the Microsoft Entra admin center, see [Connect to a Windows Server VM](join-windows-vm.md#connect-to-the-windows-server-vm).
 2. **Server Manager** should open by default when you sign in to the VM. If not, on the **Start** menu, select **Server Manager**.
 3. In the *Dashboard* pane of the **Server Manager** window, select **Add Roles and Features**.
 4. On the **Before You Begin** page of the *Add Roles and Features Wizard*, select **Next**.
@@ -78,7 +78,7 @@ To create and configure Group Policy Object (GPOs), you need to install the Grou
 7. On the **Server Roles** page, click **Next**.
 8. On the **Features** page, select the **Group Policy Management** feature.
 
-    ![Install the 'Group Policy Management' from the Features page](media/entra-domain-services-admin-guide/install-rsat-server-manager-add-roles-gp-management.png)
+    ![Install the 'Group Policy Management' from the Features page](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-admin-guide/install-rsat-server-manager-add-roles-gp-management.png)
 9. On the **Confirmation** page, select **Install**. It may take a minute or two to install the Group Policy Management tools.
 10. When feature installation is complete, select **Close** to exit the **Add Roles and Features** wizard.
 
@@ -93,7 +93,7 @@ To administer Group Policy in a managed domain, you must be signed in to a user 
 1. From the Start screen, select **Administrative Tools**. A list of available management tools is shown, including **Group Policy Management** installed in the previous section.
 2. To open the Group Policy Management Console (GPMC), choose **Group Policy Management**.
 
-    ![The Group Policy Management Console opens ready to edit group policy objects](media/entra-domain-services-admin-guide/gp-management-console.png)
+    ![The Group Policy Management Console opens ready to edit group policy objects](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-admin-guide/gp-management-console.png)
 
 There are two built-in Group Policy Objects (GPOs) in a managed domain - one for the *AADDC Computers* container, and one for the *AADDC Users* container. You can customize these GPOs to configure group policy as needed within your managed domain.
 
@@ -101,31 +101,31 @@ There are two built-in Group Policy Objects (GPOs) in a managed domain - one for
 
     Two built-in containers exist for *AADDC Computers* and *AADDC Users*. Each of these containers has a default GPO applied to them.
 
-    ![Built-in GPOs applied to the default 'AADDC Computers' and 'AADDC Users' containers](media/entra-domain-services-admin-guide/builtin-gpos.png)
+    ![Built-in GPOs applied to the default 'AADDC Computers' and 'AADDC Users' containers](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-admin-guide/builtin-gpos.png)
 2. These built-in GPOs can be customized to configure specific group policies on your managed domain. Right-select one of the GPOs, such as *AADDC Computers GPO*, then choose **Edit...**.
 
-    ![Choose the option to 'Edit' one of the built-in GPOs](media/entra-domain-services-admin-guide/edit-builtin-gpo.png)
+    ![Choose the option to 'Edit' one of the built-in GPOs](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-admin-guide/edit-builtin-gpo.png)
 3. The Group Policy Management Editor tool opens to let you customize the GPO, such as *Account Policies*:
 
-    ![Screenshot of the Group Policy Management Editor.](media/entra-domain-services-admin-guide/gp-editor.png)
+    ![Screenshot of the Group Policy Management Editor.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-admin-guide/gp-editor.png)
 
     When done, choose **File &gt; Save** to save the policy. Computers refresh Group Policy by default every 90 minutes and apply the changes you made.
 
 ## Create a custom Group Policy Object
 
-To group similar policy settings, you often create additional GPOs instead of applying all of the required settings in the single, default GPO. With Domain Services, you can create or import your own custom Group Policy Objects and link them to a custom OU. If you need to first create a custom OU, see [create a custom OU in a managed domain](create-ou).
+To group similar policy settings, you often create additional GPOs instead of applying all of the required settings in the single, default GPO. With Domain Services, you can create or import your own custom Group Policy Objects and link them to a custom OU. If you need to first create a custom OU, see [create a custom OU in a managed domain](create-ou.md).
 
 1. In the **Group Policy Management** console, select your custom organizational unit (OU), such as *MyCustomOU*. Right-select the OU and choose **Create a GPO in this domain, and Link it here...**:
 
-    ![Create a custom GPO in the Group Policy Management console](media/entra-domain-services-admin-guide/gp-create-gpo.png)
+    ![Create a custom GPO in the Group Policy Management console](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-admin-guide/gp-create-gpo.png)
 2. Specify a name for the new GPO, such as *My custom GPO*, then select **OK**. You can optionally base this custom GPO on an existing GPO and set of policy options.
 
-    ![Specify a name for the new custom GPO](media/entra-domain-services-admin-guide/gp-specify-gpo-name.png)
+    ![Specify a name for the new custom GPO](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-admin-guide/gp-specify-gpo-name.png)
 3. The custom GPO is created and linked to your custom OU. To now configure the policy settings, right-select the custom GPO and choose **Edit...**:
 
-    ![Choose the option to 'Edit' your custom GPO](media/entra-domain-services-admin-guide/gp-gpo-created.png)
+    ![Choose the option to 'Edit' your custom GPO](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-admin-guide/gp-gpo-created.png)
 4. The **Group Policy Management Editor** opens to let you customize the GPO:
 
-    ![Customize GPO to configure settings as required](media/entra-domain-services-admin-guide/gp-customize-gpo.png)
+    ![Customize GPO to configure settings as required](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-admin-guide/gp-customize-gpo.png)
 
     When done, choose **File &gt; Save** to save the policy. Computers refresh Group Policy by default every 90 minutes and apply the changes you made.

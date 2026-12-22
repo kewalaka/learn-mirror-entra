@@ -42,7 +42,7 @@ This article details the built-in Microsoft Entra roles you can assign for manag
 
 Important
 
-It's highly recommended to use the least privileged role required to administer the service. For more information about least privileged, see [Least privileged roles by task in Microsoft Entra ID](../identity/role-based-access-control/delegate-by-task). For more information about least privilege in Microsoft Entra ID Governance, see [The principle of least privilege with Microsoft Entra ID Governance](../id-governance/scenarios/least-privileged).
+It's highly recommended to use the least privileged role required to administer the service. For more information about least privileged, see [Least privileged roles by task in Microsoft Entra ID](../identity/role-based-access-control/delegate-by-task.md). For more information about least privilege in Microsoft Entra ID Governance, see [The principle of least privilege with Microsoft Entra ID Governance](../id-governance/scenarios/least-privileged.md).
 
 ### Security Administrator
 

@@ -39,7 +39,7 @@ As an admin, you want to have a 360-degree view of your agents for both security
 
 ## Registry information
 
-For current information about the agent registry and its convergence under Microsoft Agent 365, see [Agent Registry convergence with Microsoft Agent 365](agent-registry-convergence).
+For current information about the agent registry and its convergence under Microsoft Agent 365, see [Agent Registry convergence with Microsoft Agent 365](agent-registry-convergence.md).
 
 ## Navigate to your agent without an agent identity
 

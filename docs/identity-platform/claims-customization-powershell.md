@@ -42,22 +42,22 @@ Claims customization supports configuring claim-mapping policies for the SAML, O
 
 Note
 
-Claims Mapping Policy supersedes both Custom Claims policy and the [claims customization](saml-claims-customization) offered through the Microsoft Entra admin center. Customizing claims for an application using the Claims Mapping Policy means that tokens issued for that application will ignore the configuration in Custom Claims Policy or the configuration in [claims customization](saml-claims-customization) blade in the Microsoft Entra admin center.
+Claims Mapping Policy supersedes both Custom Claims policy and the [claims customization](saml-claims-customization.md) offered through the Microsoft Entra admin center. Customizing claims for an application using the Claims Mapping Policy means that tokens issued for that application will ignore the configuration in Custom Claims Policy or the configuration in [claims customization](saml-claims-customization.md) blade in the Microsoft Entra admin center.
 
 ## Prerequisites
 
-- Learn about [how to get a Microsoft Entra tenant](../external-id/customers/quickstart-tenant-setup).
-- Download the latest [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation).
+- Learn about [how to get a Microsoft Entra tenant](../external-id/customers/quickstart-tenant-setup.md).
+- Download the latest [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 
 ## Get started
 
 In the following examples, you create, update, link, and delete policies for service principals. Claims-mapping policies can only be assigned to service principal objects.
 
-When creating a claims-mapping policy, you can also emit a claim from a directory extension attribute in tokens. Use `ExtensionID` for the extension attribute instead of ID in the `ClaimsSchema` element. For more info on extension attributes, see [Using directory extension attributes](schema-extensions).
+When creating a claims-mapping policy, you can also emit a claim from a directory extension attribute in tokens. Use `ExtensionID` for the extension attribute instead of ID in the `ClaimsSchema` element. For more info on extension attributes, see [Using directory extension attributes](schema-extensions.md).
 
 Note
 
-The [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation) is required to configure claims-mapping policies.
+The [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) is required to configure claims-mapping policies.
 
 Open a terminal and run the following command to sign in to your Microsoft Entra admin account. Run this command each time you start a new session.
 
@@ -73,11 +73,11 @@ Now you can create a claims mapping policy and assign it to a service principal.
 - Include the EmployeeID and TenantCountry as claims in tokens
 - Use a claims transformation in tokens
 
-After creating a claims mapping policy, configure your application to acknowledge that tokens will contain customized claims. For more information, read [security considerations](jwt-claims-customization#security-considerations).
+After creating a claims mapping policy, configure your application to acknowledge that tokens will contain customized claims. For more information, read [security considerations](jwt-claims-customization.md#security-considerations).
 
 ### Omit the basic claims from tokens
 
-In this example, you create a policy that removes the [basic claim set](reference-claims-customization#claim-sets) from tokens issued to linked service principals.
+In this example, you create a policy that removes the [basic claim set](reference-claims-customization.md#claim-sets) from tokens issued to linked service principals.
 
 1. Create a claims-mapping policy. This policy, linked to specific service principals, removes the basic claim set from tokens.
 2. Using the terminal you have open, run the following command to create the policy:
@@ -131,7 +131,7 @@ In this example, you create a policy that emits a custom claim "JoinedData" to J
 
 To assign the policy to the service principal you will need the `ObjectId` of your claims mapping policy and the `objectId` of the service principal to which the policy must be assigned.
 
-1. To see all your organization's service principals, you can [query the Microsoft Graph API](/en-us/graph/api/serviceprincipal-list) or, check them in [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer).
+1. To see all your organization's service principals, you can [query the Microsoft Graph API](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-list) or, check them in [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer).
 2. To see all the claims mapping policies in your tenant, and to get the policy `ObjectId`, run the following command:
 
     ```PowerShell

@@ -62,7 +62,7 @@ MSAL treats the Microsoft account system (Live, MSA) as another tenant within th
 
 ## Account overview diagram
 
-![Account Overview Diagram](media/accounts-overview/accounts-overview.svg)
+![Account Overview Diagram](https://learn.microsoft.com/en-us/entra/identity-platform/media/accounts-overview/accounts-overview.svg)
 
 In the above diagram:
 
@@ -79,7 +79,7 @@ In the above diagram:
     - A tenant profile for `tom@live.com` exists in each of these tenants.
 - Information about Tom and Bob in other tenants may differ from that in the system of record. They may differ by attributes such as Job title, Office Location, and so on. They may be members of groups and/or roles within each organization (Microsoft Entra tenant). We refer to this information as bob@contoso.com tenant profile.
 
-In the diagram, bob@contoso.com and tom@live.com have access to resources in different Microsoft Entra tenants. For more information, see [Add Microsoft Entra B2B collaboration users in the Azure portal](../external-id/add-users-administrator).
+In the diagram, bob@contoso.com and tom@live.com have access to resources in different Microsoft Entra tenants. For more information, see [Add Microsoft Entra B2B collaboration users in the Azure portal](../external-id/add-users-administrator.md).
 
 ## Accounts and single sign-on (SSO)
 
@@ -130,11 +130,11 @@ String issuer = account.getClaims().get("iss"); // The tenant specific authority
 
 Tip
 
-To see a list of claims available from the account object, refer to the [ID token claims reference](id-token-claims-reference).
+To see a list of claims available from the account object, refer to the [ID token claims reference](id-token-claims-reference.md).
 
 Tip
 
-To include additional claims in your id\_token, refer to the optional claims documentation in [How to: Provide optional claims to your Microsoft Entra app](optional-claims)
+To include additional claims in your id\_token, refer to the optional claims documentation in [How to: Provide optional claims to your Microsoft Entra app](optional-claims.md)
 
 ### Access tenant profile claims
 

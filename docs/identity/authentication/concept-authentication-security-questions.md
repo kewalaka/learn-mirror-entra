@@ -38,7 +38,7 @@ Security questions aren't used as an authentication method during a sign-in even
 
 Warning
 
-**Security questions will be retired for Self‑Service Password Reset (SSPR) in March 2027.** After that date, users will no longer be able to reset passwords using security questions. Ensure users are set up with [supported authentication methods](tutorial-enable-sspr#select-authentication-methods-and-registration-options) in the Authentication methods policy.
+**Security questions will be retired for Self‑Service Password Reset (SSPR) in March 2027.** After that date, users will no longer be able to reset passwords using security questions. Ensure users are set up with [supported authentication methods](tutorial-enable-sspr.md#select-authentication-methods-and-registration-options) in the Authentication methods policy.
 
 This feature is being deprecated due to security risks and low reliability. Security questions are often guessable or susceptible to social engineering, increasing the risk of account takeover during SSPR. Stronger verification methods improve security and reduce reset failures and support escalations.
 
@@ -46,7 +46,7 @@ Prepare in advance to avoid user lockouts, helpdesk escalations, and failed pass
 
 When users register for SSPR, they're prompted to choose the authentication methods to use. If they choose to use security questions, they pick from a set of questions to prompt for and then provide their own answers.
 
-![Screenshot of the Microsoft Entra admin center that shows authentication methods and options for security questions](media/concept-authentication-methods/security-questions-authentication-method.png)
+![Screenshot of the Microsoft Entra admin center that shows authentication methods and options for security questions](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-methods/security-questions-authentication-method.png)
 
 Note
 

@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This tutorial shows you how to create a hybrid identity environment in Azure by using federation and Windows Server Active Directory (Windows Server AD). You can use the hybrid identity environment you create for testing or to get more familiar with how hybrid identity works.
 
-![Diagram that shows how to create a hybrid identity environment in Azure by using federation.](media/tutorial-federation/diagram.png)
+![Diagram that shows how to create a hybrid identity environment in Azure by using federation.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tutorial-federation/diagram.png)
 
 In this tutorial, you learn how to:
 
@@ -55,11 +55,11 @@ In this tutorial, you learn how to:
 
 To complete the tutorial, you need these items:
 
-- A computer with [Hyper-V](/en-us/windows-server/virtualization/hyper-v/hyper-v-technology-overview) installed. We suggest that you install Hyper-V on a [Windows 10](/en-us/virtualization/hyper-v-on-windows/about/supported-guest-os) or [Windows Server 2025](/en-us/windows-server/virtualization/hyper-v/supported-windows-guest-operating-systems-for-hyper-v-on-windows) computer.
+- A computer with [Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/hyper-v-technology-overview) installed. We suggest that you install Hyper-V on a [Windows 10](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/about/supported-guest-os) or [Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/supported-windows-guest-operating-systems-for-hyper-v-on-windows) computer.
 - An Azure subscription. If you don't have an Azure subscription, create a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
-- An [external network adapter](/en-us/virtualization/hyper-v-on-windows/quick-start/connect-to-network), so the virtual machine can connect to the internet.
+- An [external network adapter](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/quick-start/connect-to-network), so the virtual machine can connect to the internet.
 - A copy of Windows Server 2025 or Windows Server 2022.
-- A [custom domain](../../../fundamentals/add-custom-domain) that can be verified.
+- A [custom domain](../../../fundamentals/add-custom-domain.md) that can be verified.
 
 Note
 
@@ -235,7 +235,7 @@ To create a certificate:
 
 ## Create a Microsoft Entra tenant
 
-If you don't have one, follow the steps in the article [Create a new tenant in Microsoft Entra ID](../../../fundamentals/create-new-tenant) to create a new tenant.
+If you don't have one, follow the steps in the article [Create a new tenant in Microsoft Entra ID](../../../fundamentals/create-new-tenant.md) to create a new tenant.
 
 ## Create a Hybrid Identity Administrator account in Microsoft Entra ID
 
@@ -263,16 +263,16 @@ To add a custom domain name to a directory:
 2. In the left menu under **Manage**, select **Custom domain names**.
 3. Select **Add custom domain**.
 
-    ![Screenshot that shows the Add custom domain button highlighted.](media/tutorial-federation/custom1.png)
+    ![Screenshot that shows the Add custom domain button highlighted.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tutorial-federation/custom1.png)
 4. In **Custom domain names**, enter the name of your custom domain, and then select **Add domain**.
 5. In **Custom domain name**, either TXT or MX information is shown. You must add this information to the DNS information of the domain registrar under your domain. Go to your domain registrar and enter either the TXT or the MX information in the DNS settings for your domain.
 
-    ![Screenshot that shows where you get TXT or MX information.](media/tutorial-federation/custom2.png) Adding this information to your domain registrar allows Azure to verify your domain. Domain verification might take up to 24 hours.
+    ![Screenshot that shows where you get TXT or MX information.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tutorial-federation/custom2.png) Adding this information to your domain registrar allows Azure to verify your domain. Domain verification might take up to 24 hours.
 
-    For more information, see the [add a custom domain](../../../fundamentals/add-custom-domain) documentation.
+    For more information, see the [add a custom domain](../../../fundamentals/add-custom-domain.md) documentation.
 6. To ensure that the domain is verified, select **Verify**.
 
-    ![Screenshot that shows a success message after you select Verify.](media/tutorial-federation/custom3.png)
+    ![Screenshot that shows a success message after you select Verify.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tutorial-federation/custom3.png)
 
 ## Download and install Microsoft Entra Connect
 
@@ -285,7 +285,7 @@ Now it's time to download and install Microsoft Entra Connect. After it's instal
 5. In **Install required components**, select **Install**.
 6. In **User sign-in**, select **Federation with AD FS**, and then select **Next**.
 
-    ![Screenshot that shows where to select Federation with AD FS.](media/tutorial-federation/fed1.png)
+    ![Screenshot that shows where to select Federation with AD FS.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tutorial-federation/fed1.png)
 7. In **Connect to Microsoft Entra ID**, enter the username and password of the Hybrid Identity Administrator account you created earlier, and then select **Next**.
 8. In **Connect your directories**, select **Add directory**. Then select **Create new AD account** and enter the contoso\Administrator username and password. Select **OK**.
 9. Select **Next**.
@@ -300,10 +300,10 @@ Now it's time to download and install Microsoft Entra Connect. After it's instal
 18. In the search box, enter **DC1** and select it in the search results. Select **OK**.
 19. For **Certificate File**, select **adfs.contoso.com**, the certificate you created. Select **Next**.
 
-    ![Screenshot that shows where to select the certificate file you created.](media/tutorial-federation/fed2.png)
+    ![Screenshot that shows where to select the certificate file you created.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tutorial-federation/fed2.png)
 20. In **AD FS server**, select **Browse**. In the search box, enter **DC1** and select it in the search results. Select **OK**, and then select **Next**.
 
-    ![Screenshot that shows where to select your AD FS server.](media/tutorial-federation/fed3.png)
+    ![Screenshot that shows where to select your AD FS server.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tutorial-federation/fed3.png)
 21. In **Web application proxy servers**, select **Next**.
 22. In **AD FS service account**, enter the contoso\Administrator username and password, and then select **Next.**
 23. In **Microsoft Entra Domain**, select your verified custom domain, and then select **Next**.
@@ -317,11 +317,11 @@ Now you'll verify that the users in your on-premises Active Directory tenant hav
 
 To verify that the users are synced:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Users**
 3. Verify that the new users appear in your tenant.
 
-    ![Screenshot that shows verifying that users were synced in Microsoft Entra ID.](media/tutorial-federation/sync1.png)
+    ![Screenshot that shows verifying that users were synced in Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tutorial-federation/sync1.png)
 
 ## Sign in with a user account to test sync
 

@@ -35,17 +35,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Native Authentication API V2 reference - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 **Authentication approach:** Embedded native authentication.
 
 The Native Authentication API uses a response-driven flow in Microsoft Entra External ID external tenants. Start authorization, complete the returned authentication interactions, resume authorization, and exchange the authorization code for tokens. This reference defines shared operations; journey-specific references define sign-in discovery, sign-up attributes, and password reset.
 
-For an existing V1 integration, use the [V1 API reference](reference-native-authentication-api-v1). See [Migrate from V1 to V2](how-to-migrate-native-authentication-v1-v2) for package versions, migration requirements, and SDK integration details.
+For an existing V1 integration, use the [V1 API reference](reference-native-authentication-api-v1.md). See [Migrate from V1 to V2](how-to-migrate-native-authentication-v1-v2.md) for package versions, migration requirements, and SDK integration details.
 
 ## Prerequisites
 
-- An external tenant and an application configured for public client and native authentication flows. See [Configure an application](how-to-native-authentication-configure-app).
+- An external tenant and an application configured for public client and native authentication flows. See [Configure an application](how-to-native-authentication-configure-app.md).
 - A user flow associated with the application.
 - For browser-based apps, such as SPAs, a tenant-verified custom URL domain configured for service API calls.
 - The delegated permissions and consent required by your target resource, if you request access to an API.
@@ -55,7 +55,7 @@ For an existing V1 integration, use the [V1 API reference](reference-native-auth
 
 The examples use `https://{custom_domain}/{tenant}`, where `custom_domain` is a tenant-verified authentication domain, such as `login.contoso.com`, and `tenant` is its Directory (tenant) ID, a GUID. `client_id` is the Application (client) ID. In these examples, all service API call URLs use this custom domain, including authorization challenges and token exchange.
 
-The Native Authentication API V2 requires a tenant-verified custom domain for browser-based apps, such as SPAs, to help protect against cross-site request forgery (CSRF). Non-browser clients, such as iOS and Android apps using native HTTP transports, don't require a custom domain. An embedded browser or webview isn't a native HTTP transport. BYO UX remains browser-based and requires a tenant-verified custom domain. See [Configure the API authority](how-to-native-authentication-configure-app#configure-the-api-authority).
+The Native Authentication API V2 requires a tenant-verified custom domain for browser-based apps, such as SPAs, to help protect against cross-site request forgery (CSRF). Non-browser clients, such as iOS and Android apps using native HTTP transports, don't require a custom domain. An embedded browser or webview isn't a native HTTP transport. BYO UX remains browser-based and requires a tenant-verified custom domain. See [Configure the API authority](how-to-native-authentication-configure-app.md#configure-the-api-authority).
 
 Except for the initial authorization request and token exchange, use the URL advertised by the current response. Method IDs are opaque. Resolve relative links against the configured authority origin, validate the destination, and retain the returned path and query unchanged.
 
@@ -65,10 +65,10 @@ The authorization start, resume, and code exchange below describe Embedded nativ
 | --- | --- | --- |
 | **Start authorization** | `POST` | `/{tenant}/oauth2/v2.0/authorize-challenge` |
 | **Resume authorization** | `POST` | Returned `continue` link. |
-| **[Start sign-in](reference-native-authentication-sign-in)** | `POST` | Returned `sign_in` link; examples use `/{tenant}/api/v2.0/signin/start`. |
-| **[Start sign-up](reference-native-authentication-sign-up)** | `POST` | Returned `sign_up` link; examples use `/{tenant}/api/v2.0/signup/start`. |
+| **[Start sign-in](reference-native-authentication-sign-in.md)** | `POST` | Returned `sign_in` link; examples use `/{tenant}/api/v2.0/signin/start`. |
+| **[Start sign-up](reference-native-authentication-sign-up.md)** | `POST` | Returned `sign_up` link; examples use `/{tenant}/api/v2.0/signup/start`. |
 | **Submit sign-up attributes** | `POST` | Returned `submitAttributes` link. |
-| **[Start password reset](reference-native-authentication-password-reset)** | `POST` | Returned reset-password link; examples use `/{tenant}/api/v2.0/resetpassword/start`. |
+| **[Start password reset](reference-native-authentication-password-reset.md)** | `POST` | Returned reset-password link; examples use `/{tenant}/api/v2.0/resetpassword/start`. |
 | **Start inline password reset** | `POST` | Password method's returned `recover` link. |
 | **Enroll an authentication method** | `POST` | Selected method's returned `enroll` link. |
 | **Activate an authentication method** | `POST` | Returned `activate` link. |
@@ -104,7 +104,7 @@ Native authentication routes handle `OPTIONS`, but don't grant a browser origin 
 - Handles origin and routing consistently across authorization, native operations, and token exchange.
 - Preserves retry guidance, including `Retry-After`, and exposes it to browser code when needed.
 
-See [Native authentication CORS concepts](concept-native-authentication-cors) for the browser boundary and [local proxy configuration](how-to-native-authentication-cors-local) for development.
+See [Native authentication CORS concepts](concept-native-authentication-cors.md) for the browser boundary and [local proxy configuration](how-to-native-authentication-cors-local.md) for development.
 
 ## Continuation tokens
 
@@ -131,7 +131,7 @@ Successful native interaction operations return HAL JSON. The next action can di
 | **`_links`** | URLs for allowed operations. |
 | **`_embedded`** | Related resources, including available methods. |
 
-The [flow concept](concept-native-authentication-flow#the-current-response-is-the-control-model) explains the states and actions. For `interactionRequired`, handle the returned action using an allowed operation. For `continue`, resume authorization through the returned link. An individual operation's `completed` state doesn't confirm that tokens have been issued.
+The [flow concept](concept-native-authentication-flow.md#the-current-response-is-the-control-model) explains the states and actions. For `interactionRequired`, handle the returned action using an allowed operation. For `continue`, resume authorization through the returned link. An individual operation's `completed` state doesn't confirm that tokens have been issued.
 
 A native transaction that can't continue can return:
 
@@ -539,4 +539,4 @@ Retain the HTTP status, operation category, timestamp, and the `client-request-i
 
 Event configuration and contracts are specific to each extension and journey. Your app continues to select allowed operations from service responses when an extension participates in the flow.
 
-Native event coverage includes `OnOtpSend` for email and `OnTokenIssuanceStart`. `OnAttributeCollectionStart` and `OnAttributeCollectionSubmit` aren't supported for Embedded native authentication or Bring Your Own UX. See [Custom authentication extensions](../external-id/customers/concept-custom-extensions) for event-specific behavior. This event set doesn't establish password-migration hooks, password-update synchronization, or arbitrary context propagation.
+Native event coverage includes `OnOtpSend` for email and `OnTokenIssuanceStart`. `OnAttributeCollectionStart` and `OnAttributeCollectionSubmit` aren't supported for Embedded native authentication or Bring Your Own UX. See [Custom authentication extensions](../external-id/customers/concept-custom-extensions.md) for event-specific behavior. This event set doesn't establish password-migration hooks, password-update synchronization, or arbitrary context propagation.

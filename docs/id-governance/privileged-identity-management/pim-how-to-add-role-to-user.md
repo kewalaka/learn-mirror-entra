@@ -39,11 +39,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-With Microsoft Entra ID, a Global Administrator can make **permanent** Microsoft Entra admin role assignments. These role assignments can be created using the [Microsoft Entra admin center](https://entra.microsoft.com) or using [PowerShell commands](/en-us/powershell/module/azuread/#directory_roles).
+With Microsoft Entra ID, a Global Administrator can make **permanent** Microsoft Entra admin role assignments. These role assignments can be created using the [Microsoft Entra admin center](https://entra.microsoft.com) or using [PowerShell commands](https://learn.microsoft.com/en-us/powershell/module/azuread/#directory_roles).
 
 The Microsoft Entra Privileged Identity Management (PIM) service also allows Privileged Role Administrators to make permanent admin role assignments. Additionally, Privileged Role Administrators can make users **eligible** for Microsoft Entra admin roles. An eligible administrator can activate the role when they need it, and then their permissions expire once they're done.
 
-Privileged Identity Management supports both built-in and custom Microsoft Entra roles. For more information on Microsoft Entra custom roles, see [Role-based access control in Microsoft Entra ID](../../identity/role-based-access-control/custom-overview).
+Privileged Identity Management supports both built-in and custom Microsoft Entra roles. For more information on Microsoft Entra custom roles, see [Role-based access control in Microsoft Entra ID](../../identity/role-based-access-control/custom-overview.md).
 
 Note
 
@@ -58,22 +58,22 @@ When a role is assigned, the assignment:
 
 Follow these steps to make a user eligible for a Microsoft Entra admin role.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Microsoft Entra roles**.
 3. Select **Roles** to see the list of roles for Microsoft Entra permissions.
 
-    ![Screenshot of the Roles page with the Add assignments action selected.](media/pim-how-to-add-role-to-user/roles-list.png)
+    ![Screenshot of the Roles page with the Add assignments action selected.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-add-role-to-user/roles-list.png)
 4. Select **Add assignments** to open the **Add assignments** page.
 5. Select **Select a role** to open the **Select a role** page.
 
-    ![Screenshot showing the new assignment pane.](media/pim-how-to-add-role-to-user/select-role.png)
+    ![Screenshot showing the new assignment pane.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-add-role-to-user/select-role.png)
 6. Select a role you want to assign, select a member you want to assign to the role, and then select **Next**.
 
-    You can select users, groups, or agent identities. For a list of roles that you can assign to agent identities, see [Authorization in Microsoft Entra Agent ID](../../agent-id/authorization-agent-id).
+    You can select users, groups, or agent identities. For a list of roles that you can assign to agent identities, see [Authorization in Microsoft Entra Agent ID](../../agent-id/authorization-agent-id.md).
 
     Note
 
-    If you assign a Microsoft Entra built-in role to a guest user, the guest user will be elevated to have the same permissions as a member user. For information about member and guest user default permissions, see [What are the default user permissions in Microsoft Entra ID?](../../fundamentals/users-default-permissions)
+    If you assign a Microsoft Entra built-in role to a guest user, the guest user will be elevated to have the same permissions as a member user. For information about member and guest user default permissions, see [What are the default user permissions in Microsoft Entra ID?](../../fundamentals/users-default-permissions.md)
 7. In the **Assignment type** list on the **Membership settings** pane, select **Eligible** or **Active**.
 
     - **Eligible** assignments require the member of the role to perform an action to use the role. Actions might include performing a multifactor authentication (MFA) check, providing a business justification, or requesting approval from designated approvers.
@@ -87,51 +87,51 @@ Follow these steps to make a user eligible for a Microsoft Entra admin role.
 
     Active time-bound role assignment for the Global Administrator role isn't removed at expiration time if there are no other assigned active role assignments for Global Administrator present. In other words, if it’s last assigned active role assignment for Global Administrator role, it will remain. Similarly, eligible time-bound role assignment for Global Administrator role isn't removed at expiration time if there are no other assigned role assignments for Global Administrator role present, that is, if it’s the last Global Administrator role assignment. This is done to minimize the risk of administrators locking themselves out of the tenant by accident.
 
-    ![Screenshot showing Memberships settings - date and time.](media/pim-how-to-add-role-to-user/start-and-end-dates.png)
+    ![Screenshot showing Memberships settings - date and time.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-add-role-to-user/start-and-end-dates.png)
 9. After the role is assigned, an assignment status notification is displayed.
 
-    ![Screenshot showing a new assignment notification.](media/pim-how-to-add-role-to-user/assignment-notification.png)
+    ![Screenshot showing a new assignment notification.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-add-role-to-user/assignment-notification.png)
 
 ## Convert active role assignments to eligible role assignments (preview)
 
 Use the enhanced **Assignments** experience to change selected active Microsoft Entra role assignments to eligible role assignments. This experience is in preview and is rolling out.
 
-Existing PIM licensing requirements apply. For more information, see [License requirements to use Privileged Identity Management](../licensing-fundamentals#privileged-identity-management).
+Existing PIM licensing requirements apply. For more information, see [License requirements to use Privileged Identity Management](../licensing-fundamentals.md#privileged-identity-management).
 
-Before converting Global Administrator assignments, review the Global Administrator safeguards and [emergency access account guidance](../../identity/role-based-access-control/security-emergency-access).
+Before converting Global Administrator assignments, review the Global Administrator safeguards and [emergency access account guidance](../../identity/role-based-access-control/security-emergency-access.md).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Microsoft Entra roles**.
 3. Open **Assignments**, and then select **Active assignments**.
 4. Select the role assignments you want to convert, and then select **Manage Assignments**.
 5. Change the assignment type to **Eligible**, and save your changes.
 6. Review **Eligible assignments** to confirm that the selected assignments are eligible.
 
-Users must [activate their eligible Microsoft Entra role assignments](pim-how-to-activate-role) when they need to use the roles.
+Users must [activate their eligible Microsoft Entra role assignments](pim-how-to-activate-role.md) when they need to use the roles.
 
 ::: zone-end
 
 ## Assign a role with restricted scope
 
-For certain roles, the scope of the granted permissions can be restricted to a single admin unit, service principal, or application. This procedure is an example of assigning a role that has the scope of an administrative unit. For a list of roles that support scope via administrative unit, see [Assign roles with administrative unit scope](../../identity/role-based-access-control/manage-roles-portal). This feature is currently being rolled out to Microsoft Entra organizations.
+For certain roles, the scope of the granted permissions can be restricted to a single admin unit, service principal, or application. This procedure is an example of assigning a role that has the scope of an administrative unit. For a list of roles that support scope via administrative unit, see [Assign roles with administrative unit scope](../../identity/role-based-access-control/manage-roles-portal.md). This feature is currently being rolled out to Microsoft Entra organizations.
 
 ::: zone pivot="portal"
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **Entra ID** &gt; **Roles & admins**.
 3. Select the **User Administrator**.
 
-    ![Screenshot showing the Add assignment command is available when you open a role in the portal.](media/pim-how-to-add-role-to-user/add-assignment.png)
+    ![Screenshot showing the Add assignment command is available when you open a role in the portal.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-add-role-to-user/add-assignment.png)
 4. Select **Add assignments**.
 
-    ![Screenshot showing when a role supports scope, you can select a scope.](media/pim-how-to-add-role-to-user/add-scope.png)
+    ![Screenshot showing when a role supports scope, you can select a scope.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-add-role-to-user/add-scope.png)
 5. On the **Add assignments** page, you can:
 
     - Select a user or group to be assigned to the role.
     - Select the role scope (in this case, administrative units).
     - Select an administrative unit for the scope.
 
-If you try to assign a custom role that is compatible with administrative units, you aren't able to assign the role with administrative unit scope by starting from the **Roles & admins** page. To assign the custom role with administrative unit scope, you must first open the administrative unit and then assign the role. For more information, see [Assign roles with administrative unit scope](../../identity/role-based-access-control/manage-roles-portal). For information about creating administrative units, see [Create or delete administrative units](../../identity/role-based-access-control/admin-units-manage).
+If you try to assign a custom role that is compatible with administrative units, you aren't able to assign the role with administrative unit scope by starting from the **Roles & admins** page. To assign the custom role with administrative unit scope, you must first open the administrative unit and then assign the role. For more information, see [Assign roles with administrative unit scope](../../identity/role-based-access-control/manage-roles-portal.md). For information about creating administrative units, see [Create or delete administrative units](../../identity/role-based-access-control/admin-units-manage.md).
 
 ::: zone-end
 
@@ -139,13 +139,13 @@ If you try to assign a custom role that is compatible with administrative units,
 
 ## Assign a role using Microsoft Graph API
 
-For more information about Microsoft Graph APIs for PIM, see [Overview of role management through the privileged identity management (PIM) API](/en-us/graph/api/resources/privilegedidentitymanagementv3-overview).
+For more information about Microsoft Graph APIs for PIM, see [Overview of role management through the privileged identity management (PIM) API](https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview).
 
-For permissions required to use the PIM API, see [Understand the Privileged Identity Management APIs](pim-apis).
+For permissions required to use the PIM API, see [Understand the Privileged Identity Management APIs](pim-apis.md).
 
 ### Eligible with no end date
 
-This example shows an HTTP request to create an eligible assignment with no end date. For details on the API commands including request samples in languages such as C# and JavaScript, see [Create roleEligibilityScheduleRequests](/en-us/graph/api/rbacapplication-post-roleeligibilityschedulerequests).
+This example shows an HTTP request to create an eligible assignment with no end date. For details on the API commands including request samples in languages such as C# and JavaScript, see [Create roleEligibilityScheduleRequests](https://learn.microsoft.com/en-us/graph/api/rbacapplication-post-roleeligibilityschedulerequests).
 
 #### HTTP request
 
@@ -218,7 +218,7 @@ Content-Type: application/json
 
 ### Active and time-bound
 
-The example shows an HTTP request to create a time-bound active assignment. For details on the API commands including request samples in languages such as C# and JavaScript, see [Create roleAssignmentScheduleRequests](/en-us/graph/api/rbacapplication-post-roleassignmentschedulerequests).
+The example shows an HTTP request to create a time-bound active assignment. For details on the API commands including request samples in languages such as C# and JavaScript, see [Create roleAssignmentScheduleRequests](https://learn.microsoft.com/en-us/graph/api/rbacapplication-post-roleassignmentschedulerequests).
 
 #### HTTP request
 
@@ -296,17 +296,17 @@ Follow these steps to update or remove an existing role assignment.
 
 ::: zone-end
 
-You can't remove the last active role assignment for Global Administrators. Consider having an emergency access account with active permanent role assignment for Global Administrator role. For more information, see [emergency access accounts](../../identity/role-based-access-control/security-emergency-access). You can't remove the eligible role assignment for Global Administrators if there would be no assigned role assignments for the Global Administrator role left. This is done to minimize risks of administrators locking themselves out of the tenant inadvertently.
+You can't remove the last active role assignment for Global Administrators. Consider having an emergency access account with active permanent role assignment for Global Administrator role. For more information, see [emergency access accounts](../../identity/role-based-access-control/security-emergency-access.md). You can't remove the eligible role assignment for Global Administrators if there would be no assigned role assignments for the Global Administrator role left. This is done to minimize risks of administrators locking themselves out of the tenant inadvertently.
 
 ::: zone pivot="portal"
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Microsoft Entra roles**.
 3. Select **Roles** to see the list of roles for Microsoft Entra ID.
 4. Select the role that you want to update or remove.
 5. Find the role assignment on the **Eligible roles** or **Active roles** tabs.
 
-    ![Screenshot showing how to update or remove role assignment.](media/pim-how-to-add-role-to-user/remove-update-assignments.png)
+    ![Screenshot showing how to update or remove role assignment.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-add-role-to-user/remove-update-assignments.png)
 6. Select **Update** or **Remove** to update or remove the role assignment.
 
 ::: zone-end
@@ -315,7 +315,7 @@ You can't remove the last active role assignment for Global Administrators. Cons
 
 ## Remove eligible assignment via Microsoft Graph API
 
-This example shows an HTTP request to revoke an eligible assignment to a role from a principal. For details on the API commands including request samples in languages such as C# and JavaScript, see [Create roleEligibilityScheduleRequests](/en-us/graph/api/rbacapplication-post-roleeligibilityschedulerequests).
+This example shows an HTTP request to revoke an eligible assignment to a role from a principal. For details on the API commands including request samples in languages such as C# and JavaScript, see [Create roleEligibilityScheduleRequests](https://learn.microsoft.com/en-us/graph/api/rbacapplication-post-roleeligibilityschedulerequests).
 
 ### Request
 

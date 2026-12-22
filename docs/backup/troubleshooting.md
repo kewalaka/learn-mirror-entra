@@ -119,7 +119,7 @@ This section helps troubleshoot common issues related to difference reports, inc
 
 **If the difference report is running for a long time:**
 
-See the [estimated difference report generation time](backup-difference-report-recovery-model). Large tenants or large changesets might take longer to process.
+See the [estimated difference report generation time](backup-difference-report-recovery-model.md). Large tenants or large changesets might take longer to process.
 
 - Allow the report to continue running unless cancellation is required.
 
@@ -214,7 +214,7 @@ The following known limitations apply to Microsoft Entra Backup and Recovery in 
 
 ### Partial property coverage
 
-Backup and recovery **don't** cover all properties of supported objects. This limitation includes read-only properties, system-generated properties, and properties that rely on specialized business logic. See the [supported properties list](scope-supported-objects-limitations) for details. Microsoft is expanding support for more properties over time.
+Backup and recovery **don't** cover all properties of supported objects. This limitation includes read-only properties, system-generated properties, and properties that rely on specialized business logic. See the [supported properties list](scope-supported-objects-limitations.md) for details. Microsoft is expanding support for more properties over time.
 
 ### Tenant support scope
 
@@ -222,7 +222,7 @@ Microsoft Entra Backup and Recovery is supported for workforce tenants only. Ext
 
 ### Hard-deleted objects
 
-Hard-deleted objects **cannot** be recovered. These objects aren't included in the difference report and can't be recreated or restored through a recovery job. To reduce the risk of hard deletion, [configure Hard Deletion Protection](configure-hard-deletion-protection) for supported objects. You can also configure [protected actions](/en-us/entra/identity/role-based-access-control/protected-actions-overview) to protect hard-deletion permissions.
+Hard-deleted objects **cannot** be recovered. These objects aren't included in the difference report and can't be recreated or restored through a recovery job. To reduce the risk of hard deletion, [configure Hard Deletion Protection](configure-hard-deletion-protection.md) for supported objects. You can also configure [protected actions](../identity/role-based-access-control/protected-actions-overview.md) to protect hard-deletion permissions.
 
 ### On-premises synced objects
 

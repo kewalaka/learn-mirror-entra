@@ -41,7 +41,7 @@ In this article, you learn how to integrate SolarWinds with Microsoft Entra ID. 
 - Enable your users to be automatically signed-in to SolarWinds with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-SolarWinds Service Desk is available in the following [national cloud deployments](/en-us/graph/deployments).
+SolarWinds Service Desk is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - SolarWinds single sign-on (SSO) enabled subscription.
 
@@ -64,18 +64,18 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra single sign-on in a test environment.
 
 - SolarWinds supports **SP** initiated SSO.
-- SolarWinds supports [Automated user provisioning](samanage-provisioning-tutorial).
+- SolarWinds supports [Automated user provisioning](samanage-provisioning-tutorial.md).
 
 ## Add SolarWinds from the gallery
 
 To configure the integration of SolarWinds into Microsoft Entra ID, you need to add SolarWinds from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **SolarWinds** in the search box.
 4. Select **SolarWinds** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for SolarWinds
 
@@ -94,12 +94,12 @@ To configure and test Microsoft Entra SSO with SolarWinds, perform the following
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **SolarWinds** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Sign on URL** text box, type a URL using the following pattern: `https://<Company Name>.samanage.com/saml_login/<Company Name>`
@@ -111,27 +111,27 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Sign-on URL and Identifier, which is explained later in the article. For more details contact [Samanage Client support team](https://www.samanage.com/support). You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up SolarWinds** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure SolarWinds SSO
 
 1. In a different web browser window, log into your SolarWinds company site as an administrator.
 2. Select **Dashboard** and select **Setup** in left navigation pane.
 
-    ![Dashboard](media/samanage-tutorial/tutorial-samanage-1.png)
+    ![Dashboard](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samanage-tutorial/tutorial-samanage-1.png)
 3. Select **Single Sign-On**.
 
-    ![Single Sign-On](media/samanage-tutorial/tutorial-samanage-2.png)
+    ![Single Sign-On](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samanage-tutorial/tutorial-samanage-2.png)
 4. Navigate to **Login using SAML** section, perform the following steps:
 
-    ![Login using SAML](media/samanage-tutorial/tutorial-samanage-3.png)
+    ![Login using SAML](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samanage-tutorial/tutorial-samanage-3.png)
 
     a. Select **Enable Single Sign-On with SAML**.
 
@@ -158,16 +158,16 @@ To enable Microsoft Entra users to log in to SolarWinds, they must be provisione
 1. Log into your SolarWinds company site as an administrator.
 2. Select **Dashboard** and select **Setup** in left navigation pan.
 
-    ![Setup](media/samanage-tutorial/tutorial-samanage-1.png)
+    ![Setup](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samanage-tutorial/tutorial-samanage-1.png)
 3. Select the **Users** tab
 
-    ![Users](media/samanage-tutorial/tutorial-samanage-6.png)
+    ![Users](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samanage-tutorial/tutorial-samanage-6.png)
 4. Select **New User**.
 
-    ![New User](media/samanage-tutorial/tutorial-samanage-7.png)
+    ![New User](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samanage-tutorial/tutorial-samanage-7.png)
 5. Type the **Name** and the **Email Address** of a Microsoft Entra account you want to provision and select **Create user**.
 
-    ![Create User](media/samanage-tutorial/tutorial-samanage-8.png)
+    ![Create User](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samanage-tutorial/tutorial-samanage-8.png)
 
     Note
 
@@ -175,7 +175,7 @@ To enable Microsoft Entra users to log in to SolarWinds, they must be provisione
 
 Note
 
-SolarWinds also supports automatic user provisioning, you can find more details [here](samanage-provisioning-tutorial) on how to configure automatic user provisioning.
+SolarWinds also supports automatic user provisioning, you can find more details [here](samanage-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 

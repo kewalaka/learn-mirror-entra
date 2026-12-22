@@ -36,22 +36,22 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Learn how to use Microsoft Entra External ID to manage your external identities scenarios, including guest user access and customer identity and access management (CIAM) for apps. 
 
-![](/en-us/media/hubs/shared/icon-whats-new.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-whats-new.svg?branch=main)
 
 What's new
-[Find the latest in docs](whats-new-docs)
+[Find the latest in docs](whats-new-docs.md)
 
-![](/en-us/media/hubs/shared/icon-overview.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-overview.svg?branch=main)
 
 Overview
-[Microsoft Entra External ID](external-identities-overview)
+[Microsoft Entra External ID](external-identities-overview.md)
 
-![](/en-us/media/hubs/shared/icon-concept.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-concept.svg?branch=main)
 
 Concept
-[Billing model](external-identities-pricing)
+[Billing model](external-identities-pricing.md)
 
-![](/en-us/media/hubs/shared/icon-video.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-video.svg?branch=main)
 
 video
 [Learn from the experts](https://www.youtube.com/playlist?list=PL3ZTgFEc7Lythpts59O9KOVuEDLWJLLmA)
@@ -60,35 +60,35 @@ video
 
 Choose your scenario and learn about key features, setup guidance, and best practices for securing external access.
 
-![](media/index/external-identities-icon.png)
+![](https://learn.microsoft.com/en-us/entra/external-id/media/index/external-identities-icon.png)
 ### Manage guest collaboration with your workforce (B2B)
 
-- [What is B2B collaboration with external guests?](what-is-b2b)
-- [What are cross-tenant access settings?](cross-tenant-access-overview)
-- [How do I invite guests?](external-collaboration-settings-configure)
-- [How do I accept the invitation?](redemption-experience)
-- [How do I use self-service sign-up?](self-service-sign-up-user-flow)
-- [What are the different user types?](user-properties)
+- [What is B2B collaboration with external guests?](what-is-b2b.md)
+- [What are cross-tenant access settings?](cross-tenant-access-overview.md)
+- [How do I invite guests?](external-collaboration-settings-configure.md)
+- [How do I accept the invitation?](redemption-experience.md)
+- [How do I use self-service sign-up?](self-service-sign-up-user-flow.md)
+- [What are the different user types?](user-properties.md)
 
-![](media/index/b2b-icon.png)
+![](https://learn.microsoft.com/en-us/entra/external-id/media/index/b2b-icon.png)
 ### Manage identity for a consumer app (CIAM)
 
-- [What is External ID in an external tenant?](customers/overview-customers-ciam)
-- [How do I register an app?](../identity-platform/quickstart-register-app)
-- [What are the app samples and tutorials?](customers/samples-ciam-all)
-- [How do I create user flows for customers?](customers/how-to-user-flow-sign-up-sign-in-customers)
-- [How do I add my app to the user flow?](customers/how-to-user-flow-add-application)
+- [What is External ID in an external tenant?](customers/overview-customers-ciam.md)
+- [How do I register an app?](../identity-platform/quickstart-register-app.md)
+- [What are the app samples and tutorials?](customers/samples-ciam-all.md)
+- [How do I create user flows for customers?](customers/how-to-user-flow-sign-up-sign-in-customers.md)
+- [How do I add my app to the user flow?](customers/how-to-user-flow-add-application.md)
 
 ## Resources
 
 [Microsoft Entra External ID Developer Center](https://aka.ms/ciam/dev)
 Explore code samples, videos, and community links.
 
-[Microsoft identity platform](../identity-platform/)
+[Microsoft identity platform](../identity-platform/index.md)
 Learn how the Microsoft identity platform helps developers create apps that sign in users and access Microsoft APIs, including support for external identities.
 
-[Microsoft Entra PowerShell](/en-us/powershell/entra-powershell)
+[Microsoft Entra PowerShell](https://learn.microsoft.com/en-us/powershell/entra-powershell)
 Manage your external identities resources programmatically.
 
-[Get support for Microsoft Entra ID](../fundamentals/how-to-get-support)
+[Get support for Microsoft Entra ID](../fundamentals/how-to-get-support.md)
 Explore several options to get help and support for Microsoft Entra ID.

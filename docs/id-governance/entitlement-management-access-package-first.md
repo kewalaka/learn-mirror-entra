@@ -39,7 +39,7 @@ Managing access to all the resources employees need, such as groups, application
 
 In this tutorial, you work for Woodgrove Bank as an IT administrator. You've been asked to create a package of resources for a marketing campaign that internal users can use to self-service request. Requests don't require approval and user's access expires after 30 days. For this tutorial, the marketing campaign resources are just membership in a single group, but it could be a collection of groups, applications, or SharePoint Online sites.
 
-![Diagram that shows the scenario overview.](media/entitlement-management-access-package-first/elm-scenario-overview.png)
+![Diagram that shows the scenario overview.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/elm-scenario-overview.png)
 
 In this tutorial, you learn how to:
 
@@ -58,31 +58,31 @@ To use entitlement management, you must have one of the following licenses:
 - Microsoft Entra ID P2 or Microsoft Entra ID Governance
 - Enterprise Mobility + Security (EMS) E5 license
 
-For more information, see [License requirements](entitlement-management-overview#license-requirements).
+For more information, see [License requirements](entitlement-management-overview.md#license-requirements).
 
 ## Step 1: Set up users and group
 
 A resource directory has one or more resources to share. In this step, you create a group named **Marketing resources** in the Woodgrove Bank directory that is the target resource for entitlement management. You also set up an internal requestor.
 
-![Diagram that shows the users and groups for this tutorial.](media/entitlement-management-access-package-first/elm-users-groups.png)
+![Diagram that shows the users and groups for this tutorial.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/elm-users-groups.png)
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Entitlement management** &gt; **Access packages**.
-3. [Create two users](../fundamentals/how-to-create-delete-users). Use the following names or different names.
+3. [Create two users](../fundamentals/how-to-create-delete-users.md). Use the following names or different names.
 
     | Name | Directory role |
     | --- | --- |
     | **Admin1** | At least an Identity Governance Administrator. This user can be the user you're currently signed in. |
     | **Requestor1** | User |
-4. [Create a Microsoft Entra security group](/en-us/entra/fundamentals/how-to-manage-groups) named **Marketing resources** with a membership type of **Assigned**. This group is the target resource for entitlement management. The group should be empty of members to start.
+4. [Create a Microsoft Entra security group](../fundamentals/how-to-manage-groups.md) named **Marketing resources** with a membership type of **Assigned**. This group is the target resource for entitlement management. The group should be empty of members to start.
 
 ## Step 2: Create an access package
 
 An *access package* is a bundle of resources that a team or project needs and is governed with policies. Access packages are defined in containers called *catalogs*. In this step, you create a **Marketing Campaign** access package in the **General** catalog.
 
-![Diagram that describes the relationship between the access package elements.](media/entitlement-management-access-package-first/elm-access-package.png)
+![Diagram that describes the relationship between the access package elements.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/elm-access-package.png)
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -92,50 +92,50 @@ An *access package* is a bundle of resources that a team or project needs and is
 4. When opening the access package if you see **Access denied**, ensure that a Microsoft Entra ID P2 or Microsoft Entra ID Governance license is present in your directory.
 5. Select **New access package**.
 
-    ![Screenshots that shows how to create an access package.](media/entitlement-management-access-package-first/new-access-packages.png)
+    ![Screenshots that shows how to create an access package.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/new-access-packages.png)
 6. On the **Basics** tab, type the name *Marketing Campaign* access package and description *Access to resources for the campaign*.
 7. Leave the **Catalog** drop-down list set to **General**.
 
-    ![Screenshot showing how to set the basic of the access policy.](media/entitlement-management-access-package-first/new-access-package-basics.png)
+    ![Screenshot showing how to set the basic of the access policy.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/new-access-package-basics.png)
 8. Select **Next** to open the **Resource roles** tab. On this tab, select the resources and the resource role to include in the access package. You can choose to manage access to groups and teams, applications, and SharePoint Online sites. In this scenario, select **Groups and Teams**.
 
-    ![Screenshot showing how to select groups and teams.](media/entitlement-management-access-package-first/new-access-package-select-resources.png)
+    ![Screenshot showing how to select groups and teams.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/new-access-package-select-resources.png)
 9. In the **Select groups** pane, find and select the **Marketing resources** group you created earlier.
 
     By default, you see groups inside the General catalog. When you select a group outside of the General catalog, which you can see if you check the **See all** check box, it's added to the General catalog.
 
-    ![Screenshot that shows how to select the groups&quot;](media/entitlement-management-access-package-first/resource-roles-select-groups.png)
+    ![Screenshot that shows how to select the groups&quot;](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/resource-roles-select-groups.png)
 10. Choose **Select** to add the group to the list.
-11. In the **Role** drop-down list, select **Member**. If you select the Owner role, it allows users to add or remove other members or owners. For more information on selecting the appropriate roles for a resource, read [add resource roles](entitlement-management-access-package-resources#add-resource-roles).
+11. In the **Role** drop-down list, select **Member**. If you select the Owner role, it allows users to add or remove other members or owners. For more information on selecting the appropriate roles for a resource, read [add resource roles](entitlement-management-access-package-resources.md#add-resource-roles).
 
-    [![Screenshot the shows how to select the member role.](media/entitlement-management-access-package-first/resource-roles.png)](media/entitlement-management-access-package-first/resource-roles.png#lightbox)
+    [![Screenshot the shows how to select the member role.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/resource-roles.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/resource-roles.png#lightbox)
 
     Important
 
-    The [role-assignable groups](../identity/role-based-access-control/groups-concept) added to an access package will be indicated using the Sub Type **Assignable to roles**. For more information, check out the [Create a role-assignable group](../identity/role-based-access-control/groups-create-eligible) article. Keep in mind that once a role-assignable group is present in an access package catalog, administrative users who are able to manage in entitlement management, including users in the Global Administrator role, users in the Identity Governance Administrator role, and catalog owners of the catalog, will be able to control the access packages in the catalog, allowing them to choose who can be added to those groups. If you don't see a role-assignable group that you want to add or you're unable to add it, make sure you have the required Microsoft Entra role and entitlement management role to perform this operation. You might need to ask someone with the required roles add the resource to your catalog. For more information, see [Required roles to add resources to a catalog](entitlement-management-delegate#required-roles-to-add-resources-to-a-catalog).
+    The [role-assignable groups](../identity/role-based-access-control/groups-concept.md) added to an access package will be indicated using the Sub Type **Assignable to roles**. For more information, check out the [Create a role-assignable group](../identity/role-based-access-control/groups-create-eligible.md) article. Keep in mind that once a role-assignable group is present in an access package catalog, administrative users who are able to manage in entitlement management, including users in the Global Administrator role, users in the Identity Governance Administrator role, and catalog owners of the catalog, will be able to control the access packages in the catalog, allowing them to choose who can be added to those groups. If you don't see a role-assignable group that you want to add or you're unable to add it, make sure you have the required Microsoft Entra role and entitlement management role to perform this operation. You might need to ask someone with the required roles add the resource to your catalog. For more information, see [Required roles to add resources to a catalog](entitlement-management-delegate.md#required-roles-to-add-resources-to-a-catalog).
 
     Note
 
-    When using [dynamic membership groups](../identity/users/groups-create-rule) you won't see any other roles available besides owner. This is by design. ![Screenshots that shows a dynamic group available roles.](media/entitlement-management-access-package-first/dynamic-group-warning.png)
+    When using [dynamic membership groups](../identity/users/groups-create-rule.md) you won't see any other roles available besides owner. This is by design. ![Screenshots that shows a dynamic group available roles.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/dynamic-group-warning.png)
 12. Select **Next** to open the **Requests** tab. On the Requests tab, you create a request policy. A *policy* defines the rules or guardrails to access an access package. You create a policy that allows a specific user in the resource directory to request this access package.
 13. In the **Users who can request access** section, select **For users in your directory**, and then select **Specific users and groups**.
 
-    [![Screenshot of the access package requests tab.](media/entitlement-management-access-package-first/new-access-package-requests.png)](media/entitlement-management-access-package-first/new-access-package-requests.png#lightbox)
+    [![Screenshot of the access package requests tab.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/new-access-package-requests.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/new-access-package-requests.png#lightbox)
 14. Select **Add users and groups**.
 15. In the Select users and groups pane, select the **Requestor1** user you created earlier.
 
-    ![Screenshot of select users and groups.](media/entitlement-management-access-package-first/requests-select-users-groups.png)
+    ![Screenshot of select users and groups.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/requests-select-users-groups.png)
 16. Choose **Select** to add the user to the list.
 17. Scroll down to the **Approval** and **Enable requests** sections.
 18. Leave **Require approval** set to **No**.
 19. For **Enable requests**, select **Yes** to enable this access package to be requested as soon as it's created.
-20. If your organization is set up to receive verified IDs, there's an option to configure an access package to require requestors to provide a verified ID. To learn more, see: [Configure verified ID settings for an access package in entitlement management (Preview)](entitlement-management-verified-id-settings)
+20. If your organization is set up to receive verified IDs, there's an option to configure an access package to require requestors to provide a verified ID. To learn more, see: [Configure verified ID settings for an access package in entitlement management (Preview)](entitlement-management-verified-id-settings.md)
 
-    ![Screenshot of the Verified ID picker selection.](media/entitlement-management-access-package-first/verified-id-picker.png)
+    ![Screenshot of the Verified ID picker selection.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/verified-id-picker.png)
 21. Select **Next** to open the **Requestor information** tab.
 
-    ![Screenshots of the requests tab approval and enable requests settings.](media/entitlement-management-access-package-first/requests-approval-enable.png)
-22. On the **Requestor information** tab, you can ask questions to collect more information from the requestor. The questions are shown on the request form and can be either required or optional. You're also able to specify whether or not an employee's manager can request on their behalf, and if approval is required if they do so. If the policy allows managers to request on an employee's behalf, the manager would be answering questions on behalf of the employee, and not themselves. For more information on this option, see: [Request access package on-behalf-of other users(Preview)](entitlement-management-request-behalf). In this scenario, you haven't been asked to include requestor information for the access package, so you can leave these boxes empty. Select **Next** to open the **Lifecycle** tab.
+    ![Screenshots of the requests tab approval and enable requests settings.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/requests-approval-enable.png)
+22. On the **Requestor information** tab, you can ask questions to collect more information from the requestor. The questions are shown on the request form and can be either required or optional. You're also able to specify whether or not an employee's manager can request on their behalf, and if approval is required if they do so. If the policy allows managers to request on an employee's behalf, the manager would be answering questions on behalf of the employee, and not themselves. For more information on this option, see: [Request access package on-behalf-of other users(Preview)](entitlement-management-request-behalf.md). In this scenario, you haven't been asked to include requestor information for the access package, so you can leave these boxes empty. Select **Next** to open the **Lifecycle** tab.
 23. On the **Lifecycle** tab, you specify when a user's assignment to the access package expires. You can also specify whether users can extend their assignments. In the **Expiration** section:
 
     1. Set the **Access package assignments expire** to **Number of days**.
@@ -143,7 +143,7 @@ An *access package* is a bundle of resources that a team or project needs and is
     3. Leave the **Users can request specific timeline** default value, **Yes**.
     4. Set the **Require access reviews** to **No**.
 
-    ![Screenshot of the access package lifecycle tab](media/entitlement-management-access-package-first/new-access-package-lifecycle.png)
+    ![Screenshot of the access package lifecycle tab](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/new-access-package-lifecycle.png)
 24. Skip the **Custom extensions** step.
 25. Select **Next** to open the **Review + Create** tab.
 26. On the **Review + Create** tab, select **Create**. After a few moments, you should see a notification that the access package was successfully created.
@@ -152,7 +152,7 @@ An *access package* is a bundle of resources that a team or project needs and is
 
     You'll use this link for the next step.
 
-    ![Screenshot that demonstrates how to copy the link to the access policy.](media/entitlement-management-access-package-first/my-access-portal-link.png)
+    ![Screenshot that demonstrates how to copy the link to the access policy.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/my-access-portal-link.png)
 
 ## Step 3: Request access
 
@@ -167,18 +167,18 @@ In this step, you perform the steps as the **internal requestor** and request ac
     You should see the **Marketing Campaign** access package.
 4. In the **Business justification** box, type the justification *I'm working on the new marketing campaign*.
 
-    ![Screenshot of the My Access portal listing the access packages.](media/entitlement-management-access-package-first/my-access-access-packages.png)
+    ![Screenshot of the My Access portal listing the access packages.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/my-access-access-packages.png)
 5. Select **Submit**.
 6. In the left menu, select **Request history** to verify that your request was delivered. For more details, select **View**.
 
-    ![Screenshot of the My Access portal request history.](media/entitlement-management-access-package-first/my-access-access-packages-history.png)
+    ![Screenshot of the My Access portal request history.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/my-access-access-packages-history.png)
 
 ## Step 4: Validate that access has been assigned
 
 In this step, you confirm that the **internal requestor** was assigned the access package and that they're now a member of the **Marketing resources** group.
 
 1. Sign out of the My Access portal.
-2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as **Admin1**, which is at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as **Admin1**, which is at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -190,20 +190,20 @@ In this step, you confirm that the **internal requestor** was assigned the acces
     You should see Requestor1 and the Initial policy with a status of **Delivered**.
 6. Select the request to see the request details.
 
-    [![Screenshot of the access package request details.](media/entitlement-management-access-package-first/request-details.png)](media/entitlement-management-access-package-first/request-details.png#lightbox)
+    [![Screenshot of the access package request details.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/request-details.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/request-details.png#lightbox)
 7. In the left navigation, select **Entra ID**.
 8. Select **Groups** and open the **Marketing resources** group.
 9. Select **Members**.
 
     You should see **Requestor1** listed as a member.
 
-    ![Screenshot shows the requestor one has been added to the marketing resources group.](media/entitlement-management-access-package-first/group-members.png)
+    ![Screenshot shows the requestor one has been added to the marketing resources group.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-first/group-members.png)
 
 ## Step 5: Clean up resources
 
 In this step, you remove the changes you made and delete the **Marketing Campaign** access package.
 
-1. In the Microsoft Entra admin center as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator) select **ID Governance**.
+1. In the Microsoft Entra admin center as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator) select **ID Governance**.
 2. Open the **Marketing Campaign** access package.
 3. Select **Assignments**.
 4. For **Requestor1**, select the ellipsis (**...**) and then select **Remove access**. In the message that appears, select **Yes**.

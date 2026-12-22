@@ -36,13 +36,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Multifactor authentication for B2B - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 When you collaborate with external B2B guest users, protect your apps with multifactor authentication policies. External users need more than just a username and password to access your resources. In Microsoft Entra ID, you can accomplish this goal with a Conditional Access policy that requires MFA for access. You can enforce MFA policies at the tenant, app, or individual guest user level, just like for members of your own organization. The resource tenant is responsible for Microsoft Entra multifactor authentication for users, even if the guest user's organization has multifactor authentication capabilities.
 
 Example:
 
-![Diagram showing a guest user signing into a company's apps.](media/tutorial-mfa/b2b-mfa-example.png)
+![Diagram showing a guest user signing into a company's apps.](https://learn.microsoft.com/en-us/entra/external-id/media/tutorial-mfa/b2b-mfa-example.png)
 
 1. An admin or employee at Company A invites a guest user to use a cloud or on-premises application that is configured to require MFA for access.
 2. The guest user signs in with their own work, school, or social identity.
@@ -68,18 +68,18 @@ If you don't have an Azure subscription, create a [free account](https://azure.m
 To complete the scenario in this tutorial, you need:
 
 - **Access to Microsoft Entra ID P1 or P2 edition**, which includes Conditional Access policy capabilities. To enforce MFA, create a Microsoft Entra Conditional Access policy. MFA policies are always enforced at your organization, even if the partner doesn't have MFA capabilities.
-- **A valid external email account** that you can add to your tenant directory as a guest user and use to sign in. If you don't know how to create a guest account, follow the steps in [Add a B2B guest user in the Microsoft Entra admin center](add-users-administrator).
+- **A valid external email account** that you can add to your tenant directory as a guest user and use to sign in. If you don't know how to create a guest account, follow the steps in [Add a B2B guest user in the Microsoft Entra admin center](add-users-administrator.md).
 
 ## Create a test guest user in Microsoft Entra ID
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** and then **Invite external user**.
 
-    [![Screenshot of where to select the new guest user option.](media/tutorial-mfa/tutorial-mfa-new-user.png)](media/tutorial-mfa/tutorial-mfa-new-user.png#lightbox)
+    [![Screenshot of where to select the new guest user option.](https://learn.microsoft.com/en-us/entra/external-id/media/tutorial-mfa/tutorial-mfa-new-user.png)](https://learn.microsoft.com/en-us/entra/external-id/media/tutorial-mfa/tutorial-mfa-new-user.png#lightbox)
 4. Under **Identity** on the **Basics** tab, enter the email address of the external user. You can optionally include a display name and welcome message.
 
-    ![Screenshot of where to enter the guest email.](media/tutorial-mfa/tutorial-mfa-new-user-identity.png)
+    ![Screenshot of where to enter the guest email.](https://learn.microsoft.com/en-us/entra/external-id/media/tutorial-mfa/tutorial-mfa-new-user-identity.png)
 5. You can optionally add further details to the user under the **Properties** and **Assignments** tabs.
 6. Select **Review + invite** to automatically send the invitation to the guest user. A **Successfully invited user** message appears.
 7. After you send the invitation, the user account is added to the directory as a guest.
@@ -92,47 +92,47 @@ To complete the scenario in this tutorial, you need:
 
 ## Create a Conditional Access policy that requires MFA
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Name your policy, like **Require MFA for B2B portal access**. Create a meaningful standard for naming policies.
 5. Under **Assignments**, select **Users or workload identities**.
 
-    1. Under **Include**, choose **Select users and groups**, and then select **Guest or external users**. You can assign the policy to different [external user types](authentication-conditional-access#assign-conditional-access-policies-to-external-user-types), built-in directory roles, or users and groups.
+    1. Under **Include**, choose **Select users and groups**, and then select **Guest or external users**. You can assign the policy to different [external user types](authentication-conditional-access.md#assign-conditional-access-policies-to-external-user-types), built-in directory roles, or users and groups.
 
-    ![Screenshot showing selecting all guest users.](media/tutorial-mfa/tutorial-mfa-user-access.png)
+    ![Screenshot showing selecting all guest users.](https://learn.microsoft.com/en-us/entra/external-id/media/tutorial-mfa/tutorial-mfa-user-access.png)
 6. Under **Target resources** &gt; **Resources (formerly cloud apps)** &gt; **Include** &gt; **Select resources**, choose **Azure Resource Manager**, and then **Select** the resource.
 
-    [![Screenshot showing the Cloud apps page and the Select option.](media/tutorial-mfa/tutorial-mfa-app-access.png)](media/tutorial-mfa/tutorial-mfa-app-access.png#lightbox)
+    [![Screenshot showing the Cloud apps page and the Select option.](https://learn.microsoft.com/en-us/entra/external-id/media/tutorial-mfa/tutorial-mfa-app-access.png)](https://learn.microsoft.com/en-us/entra/external-id/media/tutorial-mfa/tutorial-mfa-app-access.png#lightbox)
 7. Under **Access controls** &gt; **Grant**, select **Grant access**, **Require multifactor authentication**, and select **Select**.
 
-    ![Screenshot showing the option for requiring multifactor authentication.](media/tutorial-mfa/tutorial-mfa-grant-access.png)
+    ![Screenshot showing the option for requiring multifactor authentication.](https://learn.microsoft.com/en-us/entra/external-id/media/tutorial-mfa/tutorial-mfa-grant-access.png)
 8. Under **Enable policy**, select **On**.
 9. Select **Create**.
 
 ## Use the What If option to simulate sign-in
 
-The **Conditional Access What If policy tool** helps you understand the effects of Conditional Access policies in your environment. Instead of manually testing your policies with multiple sign-ins, you can use this tool to simulate a user's sign-in. The simulation predicts how this sign-in will affect your policies and generates a report. For more information, see [Use the What If tool to understand Conditional Access policies](/en-us/entra/identity/conditional-access/what-if-tool).
+The **Conditional Access What If policy tool** helps you understand the effects of Conditional Access policies in your environment. Instead of manually testing your policies with multiple sign-ins, you can use this tool to simulate a user's sign-in. The simulation predicts how this sign-in will affect your policies and generates a report. For more information, see [Use the What If tool to understand Conditional Access policies](../identity/conditional-access/what-if-tool.md).
 
 ## Test your Conditional Access policy
 
 1. Use your test user name and password to sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
 2. You should see a request for more authentication methods. It can take some time for the policy to take effect.
 
-    ![Screenshot of the 'More information required' message.](media/tutorial-mfa/mfa-required.png)
+    ![Screenshot of the 'More information required' message.](https://learn.microsoft.com/en-us/entra/external-id/media/tutorial-mfa/mfa-required.png)
 
     Note
 
-    You can also configure [cross-tenant access settings](cross-tenant-access-overview) to trust the MFA from the Microsoft Entra home tenant. This allows external Microsoft Entra users to use the MFA registered in their own tenant rather than register in the resource tenant.
+    You can also configure [cross-tenant access settings](cross-tenant-access-overview.md) to trust the MFA from the Microsoft Entra home tenant. This allows external Microsoft Entra users to use the MFA registered in their own tenant rather than register in the resource tenant.
 3. Sign out.
 
 ## Clean up resources
 
 When no longer needed, remove the test user and the test Conditional Access policy.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select the test user, and then select **Delete user**.
-4. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+4. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 5. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 6. In the **Policy Name** list, select the context menu (…) for your test policy, then select **Delete**, and confirm by selecting **Yes**.

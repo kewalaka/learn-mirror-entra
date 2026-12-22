@@ -48,13 +48,13 @@ PIM role settings are also known as PIM policies.
 
 To open the settings for a Microsoft Entra role:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Microsoft Entra roles** &gt; **Roles**.
-3. On this page, you see a list of Microsoft Entra roles available in the tenant, including built-in and custom roles. [![Screenshot that shows the list of Microsoft Entra roles available in the tenant, including built-in and custom roles.](media/pim-how-to-change-default-settings/role-settings.png)](media/pim-how-to-change-default-settings/role-settings.png#lightbox)
+3. On this page, you see a list of Microsoft Entra roles available in the tenant, including built-in and custom roles. [![Screenshot that shows the list of Microsoft Entra roles available in the tenant, including built-in and custom roles.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-change-default-settings/role-settings.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-change-default-settings/role-settings.png#lightbox)
 4. Select the role whose settings you want to configure.
 5. Select **Role settings**. On the **Role settings** page, you can view current PIM role settings for the selected role.
 
-    [![Screenshot that shows the Role settings page with options to update assignment and activation settings.](media/pim-how-to-change-default-settings/role-settings-edit.png)](media/pim-how-to-change-default-settings/role-settings-edit.png#lightbox)
+    [![Screenshot that shows the Role settings page with options to update assignment and activation settings.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-change-default-settings/role-settings-edit.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-change-default-settings/role-settings-edit.png#lightbox)
 6. Select **Edit** to update role settings.
 7. Select **Update**.
 
@@ -72,13 +72,13 @@ You can require users who are eligible for a role to prove who they are by using
 
 Users might not be prompted for multifactor authentication if they authenticated with strong credentials or provided multifactor authentication earlier in the session.
 
-If your goal is to ensure that users must provide authentication during activation, you can use [On activation, require Microsoft Entra Conditional Access authentication context](pim-how-to-change-default-settings#on-activation-require-azure-ad-conditional-access-authentication-context) together with [Authentication Strengths](../../identity/authentication/concept-authentication-strengths). These options require users to authenticate during activation by using methods different from the one they used to sign in to the machine.
+If your goal is to ensure that users must provide authentication during activation, you can use [On activation, require Microsoft Entra Conditional Access authentication context](pim-how-to-change-default-settings.md#on-activation-require-azure-ad-conditional-access-authentication-context) together with [Authentication Strengths](../../identity/authentication/concept-authentication-strengths.md). These options require users to authenticate during activation by using methods different from the one they used to sign in to the machine.
 
 For example, if users sign in to the machine by using Windows Hello for Business, you can use **On activation, require Microsoft Entra Conditional Access authentication context** and **Authentication Strengths**. This option requires users to do passwordless sign-in with Microsoft Authenticator when they activate the role.
 
 After the user provides passwordless sign-in with Microsoft Authenticator once in this example, they can do their next activation in this session without another authentication. Passwordless sign-in with Microsoft Authenticator is already part of their token.
 
-Enable the multifactor authentication feature of Microsoft Entra ID for all users. For more information, see [Plan a Microsoft Entra multifactor authentication deployment](../../identity/authentication/howto-mfa-getstarted).
+Enable the multifactor authentication feature of Microsoft Entra ID for all users. For more information, see [Plan a Microsoft Entra multifactor authentication deployment](../../identity/authentication/howto-mfa-getstarted.md).
 
 ### On activation, require Microsoft Entra Conditional Access authentication context
 
@@ -93,25 +93,25 @@ To enforce this requirement, you create the Conditional Access authentication co
     See the steps at the end of this section about a situation when you might need two Conditional Access policies. One must be scoped to the authentication context and another must be scoped to the role.
 2. Configure authentication context in PIM settings for the role.
 
-    [![Screenshot that shows the Edit role setting - Attribute Definition Administrator page.](media/pim-how-to-change-default-settings/role-settings-page.png)](media/pim-how-to-change-default-settings/role-settings-page.png#lightbox)
+    [![Screenshot that shows the Edit role setting - Attribute Definition Administrator page.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-change-default-settings/role-settings-page.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-change-default-settings/role-settings-page.png#lightbox)
 
 If PIM settings have **On activation, require Microsoft Entra Conditional Access authentication context** configured, the Conditional Access policies define conditions a user must meet to satisfy the access requirements.
 
 This means that security principals with permissions to manage Conditional Access policies, such as Conditional Access Administrators or Security Administrators, can change requirements, remove them, or block eligible users from activating the role. Security principals that can manage the Conditional Access policies should be considered highly privileged and protected accordingly.
 
-Create and enable a Conditional Access policy for the authentication context before the authentication context is configured in PIM settings. As a backup protection mechanism, if there are no Conditional Access policies in the tenant that target authentication context configured in PIM settings, during PIM role activation, the multifactor authentication feature in Microsoft Entra ID is required as the [On activation, require multifactor authentication](pim-how-to-change-default-settings#on-activation-require-multifactor-authentication) setting would be set.
+Create and enable a Conditional Access policy for the authentication context before the authentication context is configured in PIM settings. As a backup protection mechanism, if there are no Conditional Access policies in the tenant that target authentication context configured in PIM settings, during PIM role activation, the multifactor authentication feature in Microsoft Entra ID is required as the [On activation, require multifactor authentication](pim-how-to-change-default-settings.md#on-activation-require-multifactor-authentication) setting would be set.
 
 This backup protection mechanism is designed to solely protect from a scenario when PIM settings were updated before the Conditional Access policy was created because of a configuration mistake. This backup protection mechanism isn't triggered if the Conditional Access policy is turned off, is in report-only mode, or has an eligible user excluded from the policy.
 
 To enforce reauthentication on every role activation, configure the Conditional Access policy targeting your authentication context with sign-in frequency set to **Every time** under **Session controls**. This ensures users must reauthenticate each time they activate a privileged role, even if they have an active session.
 
-[![Screenshot that shows the Edit role setting page with the Microsoft Entra Conditional Access authentication context option selected.](media/pim-how-to-change-default-settings/role-settings-conditional-access-authentication-context.png)](media/pim-how-to-change-default-settings/role-settings-conditional-access-authentication-context.png#lightbox)
+[![Screenshot that shows the Edit role setting page with the Microsoft Entra Conditional Access authentication context option selected.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-change-default-settings/role-settings-conditional-access-authentication-context.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-change-default-settings/role-settings-conditional-access-authentication-context.png#lightbox)
 
 When a user reauthenticates for one role activation, a 10-minute window applies. If the user activates another eligible role within this window, they aren't prompted to reauthenticate again. The 10-minute window applies across Microsoft Entra roles, Azure resource roles, and PIM for Groups.
 
 When a user activates an eligible role configured with an authentication context, they see the message: "A Conditional Access policy is enabled and may require additional verification. Click to continue." The user is then redirected to complete reauthentication as defined by the Conditional Access policy.
 
-[![Screenshot that shows the Activate role page with a Conditional Access policy banner requiring additional verification.](media/pim-how-to-change-default-settings/activate-role-conditional-access-verification-banner.png)](media/pim-how-to-change-default-settings/activate-role-conditional-access-verification-banner.png#lightbox)
+[![Screenshot that shows the Activate role page with a Conditional Access policy banner requiring additional verification.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-change-default-settings/activate-role-conditional-access-verification-banner.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-change-default-settings/activate-role-conditional-access-verification-banner.png#lightbox)
 
 The **On activation, require Microsoft Entra Conditional Access authentication context** setting defines the authentication context requirements that users must satisfy when they activate the role. After the role is activated, users aren't prevented from using another browsing session, device, or location to use permissions.
 
@@ -126,7 +126,7 @@ Both policies can enforce the same or different requirements depending on your n
 
 Another option is to scope Conditional Access policies that enforce certain requirements to eligible users directly. For example, you can require users who are eligible for certain roles to always use Intune-compliant devices.
 
-To learn more about Conditional Access authentication context, see [Conditional Access: Cloud apps, actions, and authentication context](../../identity/conditional-access/concept-conditional-access-cloud-apps#authentication-context).
+To learn more about Conditional Access authentication context, see [Conditional Access: Cloud apps, actions, and authentication context](../../identity/conditional-access/concept-conditional-access-cloud-apps.md#authentication-context).
 
 ### Require justification on activation
 
@@ -146,9 +146,9 @@ You'll be locked out of your tenant if all of the following conditions are true:
 
 - All Privileged Role Administrators/Global Administrators have eligible assignments, but none are active.
 - Approval is required for activation.
-- No approvers are configured. **Avoid this situation** by configuring [emergency access accounts](../../identity/role-based-access-control/security-emergency-access) and configuring specific approvers.
+- No approvers are configured. **Avoid this situation** by configuring [emergency access accounts](../../identity/role-based-access-control/security-emergency-access.md) and configuring specific approvers.
 
-To learn more about approvals, see [Approve or deny requests for Microsoft Entra roles in Privileged Identity Management](pim-approval-workflow).
+To learn more about approvals, see [Approve or deny requests for Microsoft Entra roles in Privileged Identity Management](pim-approval-workflow.md).
 
 ### Assignment duration
 
@@ -168,7 +168,7 @@ You can also choose one of these active assignment duration options.
 | Allow permanent active assignment | Resource administrators can assign permanent active assignments. |
 | Expire active assignment after | Resource administrators can require that all active assignments have a specified start and end date. |
 
-Global Administrators and Privileged Role Administrators can renew all assignments that have a specified end date. Also, users can initiate self-service requests to [extend or renew role assignments](pim-resource-roles-renew-extend).
+Global Administrators and Privileged Role Administrators can renew all assignments that have a specified end date. Also, users can initiate self-service requests to [extend or renew role assignments](pim-resource-roles-renew-extend.md).
 
 ### Require multifactor authentication on active assignment
 
@@ -193,7 +193,7 @@ One event in Privileged Identity Management can generate email notifications to 
 
 ## Manage role settings by using Microsoft Graph
 
-To manage settings for Microsoft Entra roles by using PIM APIs in Microsoft Graph, use the [unifiedRoleManagementPolicy resource type and related methods](/en-us/graph/api/resources/unifiedrolemanagementpolicy).
+To manage settings for Microsoft Entra roles by using PIM APIs in Microsoft Graph, use the [unifiedRoleManagementPolicy resource type and related methods](https://learn.microsoft.com/en-us/graph/api/resources/unifiedrolemanagementpolicy).
 
 In Microsoft Graph, role settings are referred to as rules. They're assigned to Microsoft Entra roles through container policies. Each Microsoft Entra role is assigned a specific policy object. You can retrieve all policies that are scoped to Microsoft Entra roles. For each policy, you can retrieve the associated collection of rules by using an `$expand` query parameter. The syntax for the request is as follows:
 
@@ -201,4 +201,4 @@ In Microsoft Graph, role settings are referred to as rules. They're assigned to 
 GET https://graph.microsoft.com/v1.0/policies/roleManagementPolicies?$filter=scopeId eq '/' and scopeType eq 'DirectoryRole'&$expand=rules
 ```
 
-For more information about how to manage role settings through PIM APIs in Microsoft Graph, see [Role settings and PIM](/en-us/graph/api/resources/privilegedidentitymanagementv3-overview#role-settings-and-pim). For examples of how to update rules, see [Update rules in PIM by using Microsoft Graph](/en-us/graph/how-to-pim-update-rules).
+For more information about how to manage role settings through PIM APIs in Microsoft Graph, see [Role settings and PIM](https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview#role-settings-and-pim). For examples of how to update rules, see [Update rules in PIM by using Microsoft Graph](https://learn.microsoft.com/en-us/graph/how-to-pim-update-rules).

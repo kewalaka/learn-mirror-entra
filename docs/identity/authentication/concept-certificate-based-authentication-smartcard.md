@@ -42,12 +42,12 @@ Microsoft Entra users can authenticate using X.509 certificates on their smart c
 Follow these steps to set up Windows smart card sign-in:
 
 1. Join the machine to either Microsoft Entra ID or a hybrid environment (hybrid join).
-2. Configure Microsoft Entra CBA in your tenant as described in [Configure Microsoft Entra CBA](how-to-certificate-based-authentication).
-3. Make sure the user is either on managed authentication or using [Staged Rollout](../hybrid/connect/how-to-connect-staged-rollout).
+2. Configure Microsoft Entra CBA in your tenant as described in [Configure Microsoft Entra CBA](how-to-certificate-based-authentication.md).
+3. Make sure the user is either on managed authentication or using [Staged Rollout](../hybrid/connect/how-to-connect-staged-rollout.md).
 4. Present the physical or virtual smart card to the test machine.
 5. Select the smart card icon, enter the PIN, and authenticate the user.
 
-    ![Screenshot of smart card sign-in.](media/concept-certificate-based-authentication/smartcard.png)
+    ![Screenshot of smart card sign-in.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication/smartcard.png)
 
 Users will get a primary refresh token (PRT) from Microsoft Entra ID after the successful sign-in. Depending on the CBA configuration, the PRT will contain the multifactor claim.
 
@@ -60,7 +60,7 @@ Users will get a primary refresh token (PRT) from Microsoft Entra ID after the s
 
 ### Windows rules for sending UPN for Microsoft Entra joined devices
 
-Windows will first use a principal name and if not present then RFC822Name from the SubjectAlternativeName (SAN) of the certificate being used to sign into Windows. If neither are present, the user must additionally supply a User Name Hint. For more information, see [User Name Hint](/en-us/windows/security/identity-protection/smart-cards/smart-card-group-policy-and-registry-settings#allow-user-name-hint)
+Windows will first use a principal name and if not present then RFC822Name from the SubjectAlternativeName (SAN) of the certificate being used to sign into Windows. If neither are present, the user must additionally supply a User Name Hint. For more information, see [User Name Hint](https://learn.microsoft.com/en-us/windows/security/identity-protection/smart-cards/smart-card-group-policy-and-registry-settings#allow-user-name-hint)
 
 ### Windows rules for sending UPN for Microsoft Entra hybrid joined devices
 
@@ -70,13 +70,13 @@ Some customers may maintain different and sometimes may have non-routable UPN va
 
 Note
 
-In all cases, a user supplied username login hint (X509UserNameHint) will be sent if provided. For more information, see [User Name Hint](/en-us/windows/security/identity-protection/smart-cards/smart-card-group-policy-and-registry-settings#allow-user-name-hint)
+In all cases, a user supplied username login hint (X509UserNameHint) will be sent if provided. For more information, see [User Name Hint](https://learn.microsoft.com/en-us/windows/security/identity-protection/smart-cards/smart-card-group-policy-and-registry-settings#allow-user-name-hint)
 
 Important
 
 If a user supplies a username login hint (X509UserNameHint), the value provided **MUST** be in UPN Format.
 
-For more information about the Windows flow, see [Certificate Requirements and Enumeration (Windows)](/en-us/windows/security/identity-protection/smart-cards/smart-card-certificate-requirements-and-enumeration).
+For more information about the Windows flow, see [Certificate Requirements and Enumeration (Windows)](https://learn.microsoft.com/en-us/windows/security/identity-protection/smart-cards/smart-card-certificate-requirements-and-enumeration).
 
 ## Supported Windows platforms
 

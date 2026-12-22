@@ -48,7 +48,7 @@ Further prompts can be expected in various scenarios:
 - The set of permissions required by the application has changed by the developer and needs to be granted again.
 - The user who originally consented to the application wasn't an administrator, and now a different (nonadmin) user is using the application for the first time.
 - The user who originally consented to the application was an administrator, but they didn't consent on-behalf of the entire organization.
-- The application is using [incremental and dynamic consent](../../identity-platform/permissions-consent-overview#consent) to request further permissions after consent was initially granted. Incremental and dynamic consent is often used when optional features of an application require permissions beyond those required for baseline functionality.
+- The application is using [incremental and dynamic consent](../../identity-platform/permissions-consent-overview.md#consent) to request further permissions after consent was initially granted. Incremental and dynamic consent is often used when optional features of an application require permissions beyond those required for baseline functionality.
 - Consent was revoked after being granted initially.
 - The developer has configured the application to require a consent prompt every time it's used (note: this behavior isn't best practice).
 
@@ -62,7 +62,7 @@ Further prompts can be expected in various scenarios:
 
 To ensure the permissions granted for the application are up-to-date, you can compare the permissions that are being requested by the application with the permissions already granted in the tenant.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Enter the name of the existing application in the search box, and then select the application from the search results.
 4. Under Security in the left-hand navigation, choose **Permissions**

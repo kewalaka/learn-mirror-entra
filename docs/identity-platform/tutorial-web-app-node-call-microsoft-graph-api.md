@@ -32,7 +32,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial-Call Microsoft Graph API from a Express.js web app - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 In this tutorial, you call Microsoft Graph API from a Node/Express.js web app. Once a user signs in, the app acquires an access token to call Microsoft Graph API.
 
@@ -45,7 +45,7 @@ In this tutorial, you:
 
 ## Prerequisites
 
-- Complete the steps in [Tutorial: Add add sign-in to a Node/Express.js web app by using Microsoft identity platform](tutorial-web-app-node-sign-in-sign-out).
+- Complete the steps in [Tutorial: Add add sign-in to a Node/Express.js web app by using Microsoft identity platform](tutorial-web-app-node-sign-in-sign-out.md).
 
 ## Add a UI components
 
@@ -228,5 +228,5 @@ The actual API call happens in the *fetch.js* file.
 
 ## Run and test the Node/Express.js web app
 
-1. Use the steps in [Run and test the Node/Express.js web app](tutorial-web-app-node-sign-in-sign-out#run-and-test-the-nodeexpressjs-web-app) to run your web app.
+1. Use the steps in [Run and test the Node/Express.js web app](tutorial-web-app-node-sign-in-sign-out.md#run-and-test-the-nodeexpressjs-web-app) to run your web app.
 2. Once you sign in, select **View user profile** link. If your app works correctly, you should see the signed-in user's profile as read from Microsoft Graph API.

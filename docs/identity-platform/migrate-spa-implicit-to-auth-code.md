@@ -57,14 +57,14 @@ Follow these steps for app registrations that are currently configured with **We
 2. Browse to **Entra ID** &gt; **App registrations**, select your application, and then **Authentication**.
 3. In the **Web** platform tile under **Redirect URIs**, select the warning banner indicating that you should migrate your URIs.
 
-    ![Implicit flow warning banner on web app tile in the Entra admin center.](media/migrate-spa-implicit-to-auth-code/portal-01-implicit-warning-banner.png)
+    ![Implicit flow warning banner on web app tile in the Entra admin center.](https://learn.microsoft.com/en-us/entra/identity-platform/media/migrate-spa-implicit-to-auth-code/portal-01-implicit-warning-banner.png)
 4. Select *only* those redirect URIs whose applications will use MSAL.js 2.x, and then select **Configure**.
 
-    ![Select redirect URI pane in SPA pane in the Entra admin center.](media/migrate-spa-implicit-to-auth-code/portal-02-select-redirect-uri.png)
+    ![Select redirect URI pane in SPA pane in the Entra admin center.](https://learn.microsoft.com/en-us/entra/identity-platform/media/migrate-spa-implicit-to-auth-code/portal-02-select-redirect-uri.png)
 
 These redirect URIs should now appear in the **Single-page application** platform tile, showing that CORS support with the authorization code flow and PKCE is enabled for these URIs.
 
-![Single-page application tile in app registration in Azure portal](media/migrate-spa-implicit-to-auth-code/portal-03-spa-redirect-uri-tile.png)
+![Single-page application tile in app registration in Azure portal](https://learn.microsoft.com/en-us/entra/identity-platform/media/migrate-spa-implicit-to-auth-code/portal-03-spa-redirect-uri-tile.png)
 
 ## Update your code to MSAL.js 2.x
 

@@ -32,7 +32,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Call a web API from your Node.js daemon application - Microsoft identity platform
 
-This tutorial demonstrates how to prepare your Node.js daemon client app using the [Open Authorization (OAuth) 2.0 client credentials grant flow](v2-oauth2-client-creds-grant-flow), then configure it to acquire an access token for calling a web API. You'll build a Node.js application using [Microsoft Authentication Library (MSAL) for Node](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node) to simplify adding authorization to your app.
+This tutorial demonstrates how to prepare your Node.js daemon client app using the [Open Authorization (OAuth) 2.0 client credentials grant flow](v2-oauth2-client-creds-grant-flow.md), then configure it to acquire an access token for calling a web API. You'll build a Node.js application using [Microsoft Authentication Library (MSAL) for Node](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node) to simplify adding authorization to your app.
 
 In this tutorial;
 
@@ -43,11 +43,11 @@ In this tutorial;
 
 ## Prerequisites
 
-- Register a new client app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in any organizational directory and personal Microsoft accounts*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new client app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in any organizational directory and personal Microsoft accounts*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
     - Directory (tenant) domain name (for example, *contoso.onmicrosoft.com* or *contoso.com*).
-- Add a client secret to your client app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](how-to-add-credentials?tabs=client-secret).
+- Add a client secret to your client app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret).
 - A protected web API that is running and ready to accept requests. Make sure your web API exposes the following endpoints via HTTPS:
     - `GET /api/todolist` to get all todos.
     - `POST /api/todolist` to add a TODO.
@@ -56,7 +56,7 @@ In this tutorial;
 
 ## Configure app roles
 
-An API needs to publish a minimum of one app role for applications, also called [Application permission](permissions-consent-overview), for the client apps to obtain an access token as themselves. Application permissions are the type of permissions that APIs should publish when they want to enable client applications to successfully authenticate as themselves and not need to sign-in users. To publish an application permission, follow these steps:
+An API needs to publish a minimum of one app role for applications, also called [Application permission](permissions-consent-overview.md), for the client apps to obtain an access token as themselves. Application permissions are the type of permissions that APIs should publish when they want to enable client applications to successfully authenticate as themselves and not need to sign-in users. To publish an application permission, follow these steps:
 
 1. From the **App registrations** page, select the application that you created (such as *ciam-ToDoList-api*) to open its **Overview** page.
 2. Under **Manage**, select **App roles**.
@@ -168,7 +168,7 @@ The `msalConfig` object contains a set of configuration options that you use to 
 In your *authConfig.js* file, replace:
 
 - `Enter_the_Application_Id_Here` with the Application (client) ID of the client daemon app that you registered earlier.
-- `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+- `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
 - `Enter_the_Client_Secret_Here` with the client daemon app secret value that you copied earlier.
 - `Enter_the_Web_Api_Application_Id_Here` with the Application (client) ID of the web API app that you copied earlier.
 
@@ -216,13 +216,13 @@ module.exports = {
 
 In the code:
 
-- Prepare the `tokenRequest` and `apiConfig` object. The `tokenRequest` contains the scope for which you request an access token. The scope looks something like `api://Enter_the_Web_Api_Application_Id_Here/.default`. The `apiConfig` object contains the endpoint to your web API. Learn more about [OAuth 2.0 client credentials flow](v2-oauth2-client-creds-grant-flow).
-- You create a confidential client instance by passing the `msalConfig` object to the [ConfidentialClientApplication](/en-us/javascript/api/%40azure/msal-node/confidentialclientapplication#constructors) class' constructor.
+- Prepare the `tokenRequest` and `apiConfig` object. The `tokenRequest` contains the scope for which you request an access token. The scope looks something like `api://Enter_the_Web_Api_Application_Id_Here/.default`. The `apiConfig` object contains the endpoint to your web API. Learn more about [OAuth 2.0 client credentials flow](v2-oauth2-client-creds-grant-flow.md).
+- You create a confidential client instance by passing the `msalConfig` object to the [ConfidentialClientApplication](https://learn.microsoft.com/en-us/javascript/api/%40azure/msal-node/confidentialclientapplication#constructors) class' constructor.
 
     ```javascript
     const cca = new msal.ConfidentialClientApplication(msalConfig);
     ```
-- You then use the [acquireTokenByClientCredential](/en-us/javascript/api/%40azure/msal-node/confidentialclientapplication#@azure-msal-node-confidentialclientapplication-acquiretokenbyclientcredential) function to acquire an access token. You implement this logic in the `getToken` function:
+- You then use the [acquireTokenByClientCredential](https://learn.microsoft.com/en-us/javascript/api/%40azure/msal-node/confidentialclientapplication#@azure-msal-node-confidentialclientapplication-acquiretokenbyclientcredential) function to acquire an access token. You implement this logic in the `getToken` function:
 
     ```javascript
     cca.acquireTokenByClientCredential(tokenRequest);
@@ -329,7 +329,7 @@ const todos = await fetch.callApi(auth.apiConfig.uri, authResponse.accessToken);
 
 At this point, you're ready to test your client daemon app and web API:
 
-1. Use the steps you learned in the [Secure an ASP.NET web API](tutorial-web-api-dotnet-core-build-app) tutorial to start your web API. Your web API is now ready to serve client requests. If you don't run your web API on port `44351` as specified in the *authConfig.js* file, make sure you update the *authConfig.js* file to use the correct web API's port number.
+1. Use the steps you learned in the [Secure an ASP.NET web API](tutorial-web-api-dotnet-core-build-app.md) tutorial to start your web API. Your web API is now ready to serve client requests. If you don't run your web API on port `44351` as specified in the *authConfig.js* file, make sure you update the *authConfig.js* file to use the correct web API's port number.
 2. In your terminal, make sure you're in the project folder that contains your daemon Node.js app such as `ciam-call-api-node-daemon`, then run the following command:
 
     ```console

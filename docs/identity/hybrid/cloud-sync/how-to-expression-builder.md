@@ -39,10 +39,10 @@ The expression builder is a new function in Azure located under cloud sync. It h
 
 To access the expression builder:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 
-    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
+    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
 
 1. Under **Configuration**, select your configuration.
 2. Under **Manage attributes**, select **Click to edit mappings**.
@@ -50,7 +50,7 @@ To access the expression builder:
 4. Under **Mapping type**, select **Expression**.
 5. Select \*\*Try the expression builder \*\*.
 
-    ![Screenshot that shows using expression builder.](media/how-to-expression-builder/expression-1.png)
+    ![Screenshot that shows using expression builder.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-expression-builder/expression-1.png)
 
 ## Build an expression
 
@@ -60,7 +60,7 @@ For example, by selecting **Replace** from the dropdown list, more boxes are pro
 
 For this example, when **oldValue** and **replacementValue** are provided, all occurrences of **oldValue** are replaced in the source with **replacementValue**.
 
-For more information, see [Replace](reference-expressions#replace).
+For more information, see [Replace](reference-expressions.md#replace).
 
 The first thing you need to do is select the attribute that's the source for the replace function. In this example, the **mail** attribute is selected.
 
@@ -72,15 +72,15 @@ Note
 
 Be sure to place the values in the boxes that would correspond with **oldValue** and **replacementValue** based on the syntax that occurs when you've selected **Replace**.
 
-For more information on supported expressions, see [Writing expressions for attribute mappings in Microsoft Entra ID](reference-expressions).
+For more information on supported expressions, see [Writing expressions for attribute mappings in Microsoft Entra ID](reference-expressions.md).
 
 ### Information on expression builder input boxes
 
 Depending on which function you selected, the boxes provided by the expression builder accepts multiple values. For example, the JOIN function accepts strings or the value that's associated with a given attribute. For example, we can use the value contained in the attribute value of **[givenName]** and join it with a string value of **@contoso.com** to create an email address.
 
-![Screenshot that shows input box values.](media/how-to-expression-builder/expression-8.png)
+![Screenshot that shows input box values.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-expression-builder/expression-8.png)
 
-For more information on acceptable values and how to write expressions, see [Writing expressions for attribute mappings in Microsoft Entra ID](reference-expressions).
+For more information on acceptable values and how to write expressions, see [Writing expressions for attribute mappings in Microsoft Entra ID](reference-expressions.md).
 
 ## Test an expression
 
@@ -88,20 +88,20 @@ In this section, you can test your expressions. From the dropdown list, select t
 
 The value **@contoso.com** appears in the **View expression output** box.
 
-![Screenshot that shows testing your expression.](media/how-to-expression-builder/expression-4.png)
+![Screenshot that shows testing your expression.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-expression-builder/expression-4.png)
 
 ## Deploy the expression
 
 After you're satisfied with the expression, select **Apply expression**.
 
-![Screenshot that shows adding your expression.](media/how-to-expression-builder/expression-5.png)
+![Screenshot that shows adding your expression.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-expression-builder/expression-5.png)
 
 This action adds the expression to the agent configuration.
 
-![Screenshot that shows agent configuration.](media/how-to-expression-builder/expression-6.png)
+![Screenshot that shows agent configuration.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-expression-builder/expression-6.png)
 
 ## Set a NULL value on an expression
 
 To set an attribute's value to NULL, use an expression with the value of `""`. This expression flows the NULL value to the target attribute.
 
-![Screenshot that shows a NULL value.](media/how-to-expression-builder/expression-7.png)
+![Screenshot that shows a NULL value.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-expression-builder/expression-7.png)

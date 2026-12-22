@@ -56,13 +56,13 @@ Your applications are likely using the following types of authentication:
 
 To ensure that the users can easily and securely access applications, your goal is to have a single set of access controls and policies across your on-premises and cloud environments.
 
-[Microsoft Entra ID](../../fundamentals/what-is-entra) offers a universal identity platform that provides your employees, partners, and customers a single identity to access the applications they want. The platform boosts collaboration from any platform and device.
+[Microsoft Entra ID](../../fundamentals/what-is-entra.md) offers a universal identity platform that provides your employees, partners, and customers a single identity to access the applications they want. The platform boosts collaboration from any platform and device.
 
-[![Diagram showing Microsoft Entra connectivity.](media/migrate-adfs-apps-phases-overview/connectivity.png)](media/migrate-adfs-apps-phases-overview/connectivity.png#lightbox)
+[![Diagram showing Microsoft Entra connectivity.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-adfs-apps-phases-overview/connectivity.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-adfs-apps-phases-overview/connectivity.png#lightbox)
 
 Microsoft Entra ID has a full suite of identity management capabilities. Standardizing your app authentication and authorization to Microsoft Entra ID gets you the benefits that these capabilities provide.
 
-You can find more migration resources at [https://aka.ms/migrateapps](migration-resources)
+You can find more migration resources at [https://aka.ms/migrateapps](migration-resources.md)
 
 ## Plan your migration phases and project strategy
 
@@ -72,7 +72,7 @@ When technology projects fail, it's often due to mismatched expectations, the ri
 
 Before we get into the tools, you should understand how to think through the migration process. Through several direct-to-customer workshops, we recommend the following four phases:
 
-![Diagram showing the phases of migration.](media/migrate-adfs-apps-phases-overview/phases-of-migration.png)
+![Diagram showing the phases of migration.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-adfs-apps-phases-overview/phases-of-migration.png)
 
 ### Assemble the project team
 

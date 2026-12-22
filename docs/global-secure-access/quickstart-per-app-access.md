@@ -35,30 +35,30 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-This quickstart shows you the steps needed to configure per-app access to private resources. For more information about Global Secure Access, see [What is Global Secure Access?](overview-what-is-global-secure-access)
+This quickstart shows you the steps needed to configure per-app access to private resources. For more information about Global Secure Access, see [What is Global Secure Access?](overview-what-is-global-secure-access.md)
 
 ## Prerequisites
 
-Administrators who interact with **Global Secure Access** features must have the [Global Secure Access Administrator role](/en-us/azure/active-directory/roles/permissions-reference). Some features might also require other roles.
+Administrators who interact with **Global Secure Access** features must have the [Global Secure Access Administrator role](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference). Some features might also require other roles.
 
-To follow the [Zero Trust principle of least privilege](/en-us/security/zero-trust/), consider using [Privileged Identity Management (PIM)](/en-us/azure/active-directory/privileged-identity-management/pim-configure) to activate just-in-time privileged role assignments.
+To follow the [Zero Trust principle of least privilege](https://learn.microsoft.com/en-us/security/zero-trust/), consider using [Privileged Identity Management (PIM)](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure) to activate just-in-time privileged role assignments.
 
-The product requires licensing. For details, see the licensing section of [What is Global Secure Access?](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+The product requires licensing. For details, see the licensing section of [What is Global Secure Access?](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 
 ## Configure per-app access to private resources
 
 Create specific private apps for granular segmented access to private access resources using Microsoft Entra Private Access.
 
-[![Diagram of the Global Secure Access app traffic flow for private resources.](media/quickstart-per-app-access/private-access-diagram-global-secure-access.png)](media/quickstart-per-app-access/private-access-diagram-global-secure-access.png#lightbox)
+[![Diagram of the Global Secure Access app traffic flow for private resources.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/quickstart-per-app-access/private-access-diagram-global-secure-access.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/quickstart-per-app-access/private-access-diagram-global-secure-access.png#lightbox)
 
-1. [Configure a private network connector and connector group](how-to-configure-connectors).
-2. [Create a private Global Secure Access application](how-to-configure-per-app-access).
-3. [Enable the Private Access traffic forwarding profile](how-to-manage-private-access-profile).
-4. [Install and configure the Global Secure Access Client on end-user devices](how-to-install-windows-client).
+1. [Configure a private network connector and connector group](how-to-configure-connectors.md).
+2. [Create a private Global Secure Access application](how-to-configure-per-app-access.md).
+3. [Enable the Private Access traffic forwarding profile](how-to-manage-private-access-profile.md).
+4. [Install and configure the Global Secure Access Client on end-user devices](how-to-install-windows-client.md).
 
 After you complete these steps, users with the Global Secure Access client installed on a Windows device can connect to your private resources through a Global Secure Access app and private network connector.
 
 Optionally:
 
-- [Secure Quick Access applications with Conditional Access policies](how-to-target-resource-private-access-apps).
-- [Review the Global Secure Access logs](concept-global-secure-access-logs-monitoring).
+- [Secure Quick Access applications with Conditional Access policies](how-to-target-resource-private-access-apps.md).
+- [Review the Global Secure Access logs](concept-global-secure-access-logs-monitoring.md).

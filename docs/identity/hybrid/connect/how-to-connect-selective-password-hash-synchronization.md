@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Selective Password Hash Synchronization for Microsoft Entra Connect - Microsoft Entra ID
 
-[Password hash synchronization](whatis-phs) is one of the sign-in methods used to accomplish hybrid identity. Microsoft Entra Connect synchronizes a hash, of the hash, of a user's password from an on-premises Active Directory instance to a cloud-based Microsoft Entra instance. By default, once it's set up, password hash synchronization occurs on all of the users you're synchronizing.
+[Password hash synchronization](whatis-phs.md) is one of the sign-in methods used to accomplish hybrid identity. Microsoft Entra Connect synchronizes a hash, of the hash, of a user's password from an on-premises Active Directory instance to a cloud-based Microsoft Entra instance. By default, once it's set up, password hash synchronization occurs on all of the users you're synchronizing.
 
 If you want to exclude a subset of users from synchronizing their password hash to Microsoft Entra ID, you can configure selective password hash synchronization using the guided steps in this article.
 
@@ -73,7 +73,7 @@ Both scenarios rely on setting the adminDescription attribute of users to a spec
 This attribute can be set either:
 
 - using the Active Directory Users and Computers UI
-- using `Set-ADUser` PowerShell cmdlet. For more information, see [Set-ADUser](/en-us/powershell/module/activedirectory/set-aduser).
+- using `Set-ADUser` PowerShell cmdlet. For more information, see [Set-ADUser](https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-aduser).
 
 ### Disable the synchronization scheduler:
 
@@ -86,7 +86,7 @@ Before you start either scenario, you must disable the synchronization scheduler
 
     `Get-ADSyncScheduler`
 
-For more information on the scheduler, see [Microsoft Entra Connect Sync scheduler](how-to-connect-sync-feature-scheduler).
+For more information on the scheduler, see [Microsoft Entra Connect Sync scheduler](how-to-connect-sync-feature-scheduler.md).
 
 ## Excluded users is smaller than included users
 
@@ -107,16 +107,16 @@ The steps provided to configure selective password hash synchronization only aff
 
 ### Configure the necessary synchronization rules:
 
-1. Start the Synchronization Rules Editor and set the filters **Password Sync** to **On** and **Rule Type** to **Standard**. ![Start sync rules editor](media/how-to-connect-selective-password-hash-synchronization/exclude-1.png)
-2. Select the rule **In from AD – User AccountEnabled** for the Active Directory forest Connector you want to configure selective password had hash synchronization on and select **Edit**. Select **Yes** in the next dialog box to create an editable copy of the original rule. ![Select rule](media/how-to-connect-selective-password-hash-synchronization/exclude-2.png)
-3. The first rule disables password hash sync. Provide the following name to the new custom rule: **In from AD - User AccountEnabled - Filter Users from PHS**. Change the precedence value to a number lower than 100 (for example **90** or whichever is the lowest value available in your environment). Make sure the checkboxes **Enable Password Sync** and **Disabled** are unchecked. Select **Next**. ![Edit inbound](media/how-to-connect-selective-password-hash-synchronization/exclude-3.png)
-4. In **Scoping filter**, select **Add clause**. Select **adminDescription** in the attribute column, **EQUAL** in the Operator column and enter **PHSFiltered** as the value. ![Scoping filter](media/how-to-connect-selective-password-hash-synchronization/exclude-4.png)
-5. No further changes are required. **Join rules** and **Transformations** should be left with the default copied settings so you can select **Save** now. Select **OK** in the warning dialog box informing a full synchronization to be run on the next synchronization cycle of the connector. ![Save rule](media/how-to-connect-selective-password-hash-synchronization/exclude-5.png)
-6. Next, create another custom rule with password hash synchronization enabled. Select again the default rule **In from AD – User AccountEnabled** for the Active Directory forest you want to configure selective password had synchronization on and select **Edit**. Select **yes** in the next dialog box to create an editable copy of the original rule. ![Custom rule](media/how-to-connect-selective-password-hash-synchronization/exclude-6.png)
-7. Provide the following name to the new custom rule: **In from AD - User AccountEnabled - Users included for PHS**. Change the precedence value to a number lower than the rule previously created (in this example, that'll be **89**). Make sure the checkbox **Enable Password Sync** is checked and the **Disabled** checkbox is unchecked. Select **Next**.![Edit new rule](media/how-to-connect-selective-password-hash-synchronization/exclude-7.png)
-8. In **Scoping filter**, select **Add clause**. Select **adminDescription** in the attribute column, **NOTEQUAL** in the Operator column and enter **PHSFiltered** as the value. ![Scope rule](media/how-to-connect-selective-password-hash-synchronization/exclude-8.png)
-9. No further changes are required. **Join rules** and **Transformations** should be left with the default copied settings so you can select **Save** now. Select **OK** in the warning dialog box informing a full synchronization to be run on the next synchronization cycle of the connector. ![Join rules](media/how-to-connect-selective-password-hash-synchronization/exclude-9.png)
-10. Confirm the rules creation. Remove the filters **Password Sync** **On** and **Rule Type** **Standard**. And you should see both new rules you just created. ![Confirm rules](media/how-to-connect-selective-password-hash-synchronization/exclude-10.png)
+1. Start the Synchronization Rules Editor and set the filters **Password Sync** to **On** and **Rule Type** to **Standard**. ![Start sync rules editor](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/exclude-1.png)
+2. Select the rule **In from AD – User AccountEnabled** for the Active Directory forest Connector you want to configure selective password had hash synchronization on and select **Edit**. Select **Yes** in the next dialog box to create an editable copy of the original rule. ![Select rule](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/exclude-2.png)
+3. The first rule disables password hash sync. Provide the following name to the new custom rule: **In from AD - User AccountEnabled - Filter Users from PHS**. Change the precedence value to a number lower than 100 (for example **90** or whichever is the lowest value available in your environment). Make sure the checkboxes **Enable Password Sync** and **Disabled** are unchecked. Select **Next**. ![Edit inbound](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/exclude-3.png)
+4. In **Scoping filter**, select **Add clause**. Select **adminDescription** in the attribute column, **EQUAL** in the Operator column and enter **PHSFiltered** as the value. ![Scoping filter](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/exclude-4.png)
+5. No further changes are required. **Join rules** and **Transformations** should be left with the default copied settings so you can select **Save** now. Select **OK** in the warning dialog box informing a full synchronization to be run on the next synchronization cycle of the connector. ![Save rule](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/exclude-5.png)
+6. Next, create another custom rule with password hash synchronization enabled. Select again the default rule **In from AD – User AccountEnabled** for the Active Directory forest you want to configure selective password had synchronization on and select **Edit**. Select **yes** in the next dialog box to create an editable copy of the original rule. ![Custom rule](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/exclude-6.png)
+7. Provide the following name to the new custom rule: **In from AD - User AccountEnabled - Users included for PHS**. Change the precedence value to a number lower than the rule previously created (in this example, that'll be **89**). Make sure the checkbox **Enable Password Sync** is checked and the **Disabled** checkbox is unchecked. Select **Next**.![Edit new rule](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/exclude-7.png)
+8. In **Scoping filter**, select **Add clause**. Select **adminDescription** in the attribute column, **NOTEQUAL** in the Operator column and enter **PHSFiltered** as the value. ![Scope rule](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/exclude-8.png)
+9. No further changes are required. **Join rules** and **Transformations** should be left with the default copied settings so you can select **Save** now. Select **OK** in the warning dialog box informing a full synchronization to be run on the next synchronization cycle of the connector. ![Join rules](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/exclude-9.png)
+10. Confirm the rules creation. Remove the filters **Password Sync** **On** and **Rule Type** **Standard**. And you should see both new rules you just created. ![Confirm rules](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/exclude-10.png)
 
 ### Re-enable synchronization scheduler:
 
@@ -129,13 +129,13 @@ Once you completed the steps to configure the necessary synchronization rules, r
 
     `get-adsyncscheduler`
 
-For more information on the scheduler, see [Microsoft Entra Connect Sync scheduler](how-to-connect-sync-feature-scheduler).
+For more information on the scheduler, see [Microsoft Entra Connect Sync scheduler](how-to-connect-sync-feature-scheduler.md).
 
 ### Edit users **adminDescription** attribute:
 
 Once all configurations are complete, you need edit the attribute **adminDescription** for all users you wish to **exclude** from password hash synchronization in Active Directory and add the string used in the scoping filter: **PHSFiltered**.
 
-![Edit attribute](media/how-to-connect-selective-password-hash-synchronization/exclude-11.png)
+![Edit attribute](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/exclude-11.png)
 
 You can also use the following PowerShell command to edit a user's **adminDescription** attribute:
 
@@ -162,16 +162,16 @@ The steps provided to configure selective password hash synchronization only aff
 
 ### Configure the necessary synchronization rules:
 
-1. Start the synchronization Rules Editor and set the filters **Password Sync** **On** and **Rule Type** **Standard**. ![Rule type](media/how-to-connect-selective-password-hash-synchronization/include-1.png)
-2. Select the rule **In from AD – User AccountEnabled** for the Active Directory forest you want to configure selective password had synchronization on and select **Edit**. Select **yes** in the next dialog box to create an editable copy of the original rule. ![In from AD](media/how-to-connect-selective-password-hash-synchronization/include-2.png)
-3. The first rule disables the password hash sync. Provide the following name to the new custom rule: **In from AD - User AccountEnabled - Filter Users from PHS**. Change the precedence value to a number lower than 100 (for example **90** or whichever is the lowest value available in your environment). Make sure the checkboxes **Enable Password Sync** and **Disabled** are unchecked. Select **Next**. ![Set precedence](media/how-to-connect-selective-password-hash-synchronization/include-3.png)
-4. In **Scoping filter**, select **Add clause**. Select **adminDescription** in the attribute column, **NOTEQUAL** in the Operator column and enter **PHSIncluded** as the value. ![Add clause](media/how-to-connect-selective-password-hash-synchronization/include-4.png)
-5. No further changes are required. **Join rules** and **Transformations** should be left with the default copied settings so you can select **Save** now. Select **OK** in the warning dialog box informing a full synchronization to be run on the next synchronization cycle of the connector. ![Transformation](media/how-to-connect-selective-password-hash-synchronization/include-5.png)
-6. Next, create another custom rule with password hash synchronization enabled. Select again the default rule **In from AD – User AccountEnabled** for the Active Directory forest you want to configure selective password had synchronization on and select **Edit**. Select **yes** in the next dialog box to create an editable copy of the original rule. ![User AccountEnabled](media/how-to-connect-selective-password-hash-synchronization/include-6.png)
-7. Provide the following name to the new custom rule: **In from AD - User AccountEnabled - Users included for PHS**. Change the precedence value to a number lower than the rule previously created (in this, example that'll be **89**). Make sure the checkbox **Enable Password Sync** is checked and the **Disabled** checkbox is unchecked. Select **Next**. ![Enable Password Sync](media/how-to-connect-selective-password-hash-synchronization/include-7.png)
-8. In **Scoping filter**, select **Add clause**. Select **adminDescription** in the attribute column, **EQUAL** in the Operator column and enter **PHSIncluded** as the value. ![PHSIncluded](media/how-to-connect-selective-password-hash-synchronization/include-8.png)
-9. No further changes are required. **Join rules** and **Transformations** should be left with the default copied settings so you can select **Save** now. Select **OK** in the warning dialog box informing a full synchronization to be run on the next synchronization cycle of the connector. ![Save now](media/how-to-connect-selective-password-hash-synchronization/include-9.png)
-10. Confirm the rules creation. Remove the filters **Password Sync** **On** and **Rule Type** **Standard**. And you should see both new rules you just created. ![Sync on](media/how-to-connect-selective-password-hash-synchronization/include-10.png)
+1. Start the synchronization Rules Editor and set the filters **Password Sync** **On** and **Rule Type** **Standard**. ![Rule type](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/include-1.png)
+2. Select the rule **In from AD – User AccountEnabled** for the Active Directory forest you want to configure selective password had synchronization on and select **Edit**. Select **yes** in the next dialog box to create an editable copy of the original rule. ![In from AD](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/include-2.png)
+3. The first rule disables the password hash sync. Provide the following name to the new custom rule: **In from AD - User AccountEnabled - Filter Users from PHS**. Change the precedence value to a number lower than 100 (for example **90** or whichever is the lowest value available in your environment). Make sure the checkboxes **Enable Password Sync** and **Disabled** are unchecked. Select **Next**. ![Set precedence](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/include-3.png)
+4. In **Scoping filter**, select **Add clause**. Select **adminDescription** in the attribute column, **NOTEQUAL** in the Operator column and enter **PHSIncluded** as the value. ![Add clause](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/include-4.png)
+5. No further changes are required. **Join rules** and **Transformations** should be left with the default copied settings so you can select **Save** now. Select **OK** in the warning dialog box informing a full synchronization to be run on the next synchronization cycle of the connector. ![Transformation](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/include-5.png)
+6. Next, create another custom rule with password hash synchronization enabled. Select again the default rule **In from AD – User AccountEnabled** for the Active Directory forest you want to configure selective password had synchronization on and select **Edit**. Select **yes** in the next dialog box to create an editable copy of the original rule. ![User AccountEnabled](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/include-6.png)
+7. Provide the following name to the new custom rule: **In from AD - User AccountEnabled - Users included for PHS**. Change the precedence value to a number lower than the rule previously created (in this, example that'll be **89**). Make sure the checkbox **Enable Password Sync** is checked and the **Disabled** checkbox is unchecked. Select **Next**. ![Enable Password Sync](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/include-7.png)
+8. In **Scoping filter**, select **Add clause**. Select **adminDescription** in the attribute column, **EQUAL** in the Operator column and enter **PHSIncluded** as the value. ![PHSIncluded](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/include-8.png)
+9. No further changes are required. **Join rules** and **Transformations** should be left with the default copied settings so you can select **Save** now. Select **OK** in the warning dialog box informing a full synchronization to be run on the next synchronization cycle of the connector. ![Save now](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/include-9.png)
+10. Confirm the rules creation. Remove the filters **Password Sync** **On** and **Rule Type** **Standard**. And you should see both new rules you just created. ![Sync on](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/include-10.png)
 
 ### Re-enable synchronization scheduler:
 
@@ -184,13 +184,13 @@ Once you completed the steps to configure the necessary synchronization rules, r
 
     `get-adsyncscheduler`
 
-For more information on the scheduler, see [Microsoft Entra Connect Sync scheduler](how-to-connect-sync-feature-scheduler).
+For more information on the scheduler, see [Microsoft Entra Connect Sync scheduler](how-to-connect-sync-feature-scheduler.md).
 
 ### Edit users **adminDescription** attribute:
 
 Once all configurations are complete, you need edit the attribute **adminDescription** for all users you wish to **include** for password hash synchronization in Active Directory and add the string used in the scoping filter: **PHSIncluded**.
 
-![Edit attributes](media/how-to-connect-selective-password-hash-synchronization/include-11.png)
+![Edit attributes](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-selective-password-hash-synchronization/include-11.png)
 
 You can also use the following PowerShell command to edit a user's **adminDescription** attribute:
 

@@ -42,7 +42,7 @@ This article explains how to configure Microsoft Entra application proxy and Azu
 
 With the application proxy geo-routing feature, you can optimize which region of application proxy your connector groups use. You can combine this functionality with a Traffic Manager solution of your choice. This combination enables a fully dynamic geo-aware solution based on your user location. It unlocks the rich rule set of your preferred Traffic Manager solution to prioritize how traffic is routed to the apps that you help protect by using application proxy. With this combination, users can use a single URL to access the instance of the app that's closest to them.
 
-![Diagram that shows Traffic Manager integration with application proxy.](media/application-proxy-integrate-with-traffic-manager/application-proxy-integrate-with-traffic-manager-diagram.png)
+![Diagram that shows Traffic Manager integration with application proxy.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-traffic-manager/application-proxy-integrate-with-traffic-manager-diagram.png)
 
 ## Prerequisites
 
@@ -68,7 +68,7 @@ To configure application proxy for Traffic Manager:
 3. In the Traffic Manager solution, add the regional URLs for application proxy that you created for each app as endpoints.
 4. Configure the Traffic Manager solution's load-balancing rules with a standard license.
 5. To give your Traffic Manager solution a user-friendly URL, create a `CNAME` record that points the alternate URL to the Traffic Manager solution's endpoint.
-6. Configure the alternate URL on the app by using the Microsoft Graph API to update the `alternateUrl` property on the [`onPremisesPublishing` resource type](/en-us/graph/api/resources/onpremisespublishing). The `alternateUrl` property isn't available in the Microsoft Entra admin center. You must configure it by using the Graph API. For more information, see [Update application](/en-us/graph/api/application-update).
+6. Configure the alternate URL on the app by using the Microsoft Graph API to update the `alternateUrl` property on the [`onPremisesPublishing` resource type](https://learn.microsoft.com/en-us/graph/api/resources/onpremisespublishing). The `alternateUrl` property isn't available in the Microsoft Entra admin center. You must configure it by using the Graph API. For more information, see [Update application](https://learn.microsoft.com/en-us/graph/api/application-update).
 
     The following example shows the request body for setting `alternateUrl`:
 

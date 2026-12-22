@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra ID Protection for B2B Users - Microsoft Entra ID Protection
 
-You can use your organizational credentials to sign in to another organization as a guest. This process is referred to [business-to-business or B2B collaboration](../external-id/what-is-b2b). Organizations can configure Conditional Access policies to block users from signing in if their credentials are considered [at risk](concept-identity-protection-risks). Microsoft Entra ID Protection detects compromised credentials for Microsoft Entra users, including B2B users. If your credential is detected as compromised, it means that someone else might have your password and is using it illegitimately. To prevent further risk to your account, it's important to securely reset your password so that the bad actor can no longer use your compromised password.
+You can use your organizational credentials to sign in to another organization as a guest. This process is referred to [business-to-business or B2B collaboration](../external-id/what-is-b2b.md). Organizations can configure Conditional Access policies to block users from signing in if their credentials are considered [at risk](concept-identity-protection-risks.md). Microsoft Entra ID Protection detects compromised credentials for Microsoft Entra users, including B2B users. If your credential is detected as compromised, it means that someone else might have your password and is using it illegitimately. To prevent further risk to your account, it's important to securely reset your password so that the bad actor can no longer use your compromised password.
 
 If your account is at risk and you're blocked from signing in to another organization as a guest, you might be able to self-remediate your account using the steps in this article.
 
@@ -42,7 +42,7 @@ If your account is at risk and you're blocked from signing in to another organiz
 
 If you're attempting to sign in to another organization as a guest and are blocked due to risk, you see the following block message: "Your account is blocked. We've detected suspicious activity on your account."
 
-![Screenshot of error message showing guest account blocked, contact your organization's administrator.](media/concept-identity-protection-b2b/risky-guest-user-blocked.png)
+![Screenshot of error message showing guest account blocked, contact your organization's administrator.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-identity-protection-b2b/risky-guest-user-blocked.png)
 
 If your organization enables it, you can use self-service password reset to unblock your account and get your credentials back to a safe state.
 
@@ -66,7 +66,7 @@ If password reset isn't an option for you, you can choose to manually dismiss us
 
 To dismiss user risk, go to the [Risky users report](https://portal.azure.com/#blade/Microsoft_AAD_IAM/SecurityMenuBlade/RiskyUsers) in the Microsoft Entra Security menu. Search for the impacted user using the 'User' filter and select the user. Select the **Dismiss user risk** option from the toolbar. This action might take a few minutes to complete and update the user risk state in the report.
 
-To learn more about Microsoft Entra ID Protection, see [What is ID Protection](overview-identity-protection).
+To learn more about Microsoft Entra ID Protection, see [What is ID Protection](overview-identity-protection.md).
 
 ## How does ID Protection work for B2B users?
 

@@ -66,15 +66,15 @@ Your organization might have recently acquired a new company, merged with anothe
 
 The following diagram shows how users in other tenants might not be able to access applications across tenants in your organization.
 
-[![Diagram that shows users unable to access applications across tenants.](media/overview/multi-tenant-no-access.png)](media/overview/multi-tenant-no-access.png#lightbox)
+[![Diagram that shows users unable to access applications across tenants.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/overview/multi-tenant-no-access.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/overview/multi-tenant-no-access.png#lightbox)
 
 As your organization evolves, your IT team must adapt to meet the changing needs. This often includes integrating with an existing tenant or forming a new one. Regardless of how the identity infrastructure is managed, it's critical that users have a seamless experience accessing resources and collaborating. Today, you might be using custom scripts or on-premises solutions to bring the tenants together to provide a seamless experience across tenants.
 
 ## Multitenant capabilities for multitenant organizations
 
-[Multitenant organizations in Microsoft Entra ID](multi-tenant-organization-overview) offers a portfolio of multitenant capabilities you can use to securely interact with users across your organization of multiple tenants and to automatically provision and manage those users across your tenants.
+[Multitenant organizations in Microsoft Entra ID](multi-tenant-organization-overview.md) offers a portfolio of multitenant capabilities you can use to securely interact with users across your organization of multiple tenants and to automatically provision and manage those users across your tenants.
 
-Several of these multitenant capabilities share a common technology stack with [Microsoft Entra External ID for business guests](../../external-id/external-identities-overview) and [app provisioning in Microsoft Entra ID](../app-provisioning/user-provisioning), so you might frequently find cross-references to these other areas. [Microsoft 365 for Enterprise](/en-us/microsoft-365/enterprise/plan-multi-tenant-org-overview) uses multitenant capabilities to enable or facilitate seamless multitenant collaboration experiences in Microsoft Teams and across Microsoft 365 applications.
+Several of these multitenant capabilities share a common technology stack with [Microsoft Entra External ID for business guests](../../external-id/external-identities-overview.md) and [app provisioning in Microsoft Entra ID](../app-provisioning/user-provisioning.md), so you might frequently find cross-references to these other areas. [Microsoft 365 for Enterprise](https://learn.microsoft.com/en-us/microsoft-365/enterprise/plan-multi-tenant-org-overview) uses multitenant capabilities to enable or facilitate seamless multitenant collaboration experiences in Microsoft Teams and across Microsoft 365 applications.
 
 The following set of multitenant capabilities support the needs of multitenant organizations:
 
@@ -94,39 +94,39 @@ Microsoft Entra tenant administrators staying in control of their tenant-scoped 
 
 The following diagram shows the basic cross-tenant access inbound and outbound settings capabilities.
 
-![Overview diagram of cross-tenant access settings.](../../external-id/media/cross-tenant-access-overview/cross-tenant-access-settings-overview.png)
+![Overview diagram of cross-tenant access settings.](https://learn.microsoft.com/en-us/entra/external-id/media/cross-tenant-access-overview/cross-tenant-access-settings-overview.png)
 
-For more information, see [Cross-tenant access overview](../../external-id/cross-tenant-access-overview).
+For more information, see [Cross-tenant access overview](../../external-id/cross-tenant-access-overview.md).
 
 ### B2B direct connect
 
-To enable users across tenants to collaborate in [Teams Connect shared channels](/en-us/microsoftteams/platform/concepts/build-and-test/shared-channels), you can use [Microsoft Entra B2B direct connect](../../external-id/b2b-direct-connect-overview). B2B direct connect is a feature of External ID that lets you set up a mutual trust relationship with another Microsoft Entra tenant for seamless collaboration in Teams. When the trust is established, the B2B direct connect user has single sign-on access using credentials from their home tenant.
+To enable users across tenants to collaborate in [Teams Connect shared channels](https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/shared-channels), you can use [Microsoft Entra B2B direct connect](../../external-id/b2b-direct-connect-overview.md). B2B direct connect is a feature of External ID that lets you set up a mutual trust relationship with another Microsoft Entra tenant for seamless collaboration in Teams. When the trust is established, the B2B direct connect user has single sign-on access using credentials from their home tenant.
 
 Here's the primary constraint with using B2B direct connect across multiple tenants:
 
 - Currently, B2B direct connect works only with Teams Connect shared channels.
 
-[![Diagram that shows using B2B direct connect across tenants.](media/overview/multi-tenant-b2b-direct-connect.png)](media/overview/multi-tenant-b2b-direct-connect.png#lightbox)
+[![Diagram that shows using B2B direct connect across tenants.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/overview/multi-tenant-b2b-direct-connect.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/overview/multi-tenant-b2b-direct-connect.png#lightbox)
 
-For more information, see [B2B direct connect overview](../../external-id/b2b-direct-connect-overview).
+For more information, see [B2B direct connect overview](../../external-id/b2b-direct-connect-overview.md).
 
 ### B2B collaboration
 
-To enable users across tenants to collaborate, you can use [Microsoft Entra B2B collaboration](../../external-id/what-is-b2b). B2B collaboration is a feature within External ID that lets you invite guest users to collaborate with your organization. Once the external user has redeemed their invitation or completed sign-up, they're represented in your tenant as a user object. With B2B collaboration, you can securely share your tenant's applications and services with external users, while maintaining control over your tenant's data.
+To enable users across tenants to collaborate, you can use [Microsoft Entra B2B collaboration](../../external-id/what-is-b2b.md). B2B collaboration is a feature within External ID that lets you invite guest users to collaborate with your organization. Once the external user has redeemed their invitation or completed sign-up, they're represented in your tenant as a user object. With B2B collaboration, you can securely share your tenant's applications and services with external users, while maintaining control over your tenant's data.
 
 Here are the primary constraints with using B2B collaboration across multiple tenants:
 
-- Administrators must invite users using the B2B invitation process or build an onboarding experience using the [B2B collaboration invitation manager](../../external-id/external-identities-overview#azure-ad-microsoft-graph-api-for-b2b-collaboration).
+- Administrators must invite users using the B2B invitation process or build an onboarding experience using the [B2B collaboration invitation manager](../../external-id/external-identities-overview.md#azure-ad-microsoft-graph-api-for-b2b-collaboration).
 - Administrators might have to synchronize users using custom scripts.
 - Depending on automatic redemption settings, users might need to accept a consent prompt and follow a redemption process in each tenant.
 
-[![Diagram that shows using B2B collaboration across tenants.](media/overview/multi-tenant-b2b-collaboration.png)](media/overview/multi-tenant-b2b-collaboration.png#lightbox)
+[![Diagram that shows using B2B collaboration across tenants.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/overview/multi-tenant-b2b-collaboration.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/overview/multi-tenant-b2b-collaboration.png#lightbox)
 
-For more information, see [B2B collaboration overview](../../external-id/what-is-b2b).
+For more information, see [B2B collaboration overview](../../external-id/what-is-b2b.md).
 
 ### Cross-tenant synchronization
 
-If you want users to have a more seamless collaboration experience across tenants, you can use [cross-tenant synchronization in Microsoft Entra ID](cross-tenant-synchronization-overview). Cross-tenant synchronization is a one-way synchronization service in Microsoft Entra ID that automates creating, updating, and deleting B2B collaboration users across tenants in an organization. Cross-tenant synchronization builds on the B2B collaboration functionality and utilizes existing B2B cross-tenant access settings. Users are represented in the target tenant as a B2B collaboration user object.
+If you want users to have a more seamless collaboration experience across tenants, you can use [cross-tenant synchronization in Microsoft Entra ID](cross-tenant-synchronization-overview.md). Cross-tenant synchronization is a one-way synchronization service in Microsoft Entra ID that automates creating, updating, and deleting B2B collaboration users across tenants in an organization. Cross-tenant synchronization builds on the B2B collaboration functionality and utilizes existing B2B cross-tenant access settings. Users are represented in the target tenant as a B2B collaboration user object.
 
 Here are the primary benefits with using cross-tenant synchronization:
 
@@ -139,31 +139,31 @@ Here are the primary constraints with using cross-tenant synchronization across 
 - Synchronized users will have the same cross-tenant Teams and Microsoft 365 experiences available to any other B2B collaboration user.
 - Doesn't synchronize devices or contacts.
 
-[![Diagram that shows using cross-tenant synchronization across tenants.](media/overview/multi-tenant-cross-tenant-sync.png)](media/overview/multi-tenant-cross-tenant-sync.png#lightbox)
+[![Diagram that shows using cross-tenant synchronization across tenants.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/overview/multi-tenant-cross-tenant-sync.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/overview/multi-tenant-cross-tenant-sync.png#lightbox)
 
-For more information, see [What is cross-tenant synchronization?](cross-tenant-synchronization-overview).
+For more information, see [What is cross-tenant synchronization?](cross-tenant-synchronization-overview.md).
 
 ### Microsoft 365 multitenant people search
 
-B2B collaboration users can now be enabled for collaboration in Microsoft 365, beyond the well-known [B2B collaboration guest user](../../external-id/what-is-b2b) experience.
+B2B collaboration users can now be enabled for collaboration in Microsoft 365, beyond the well-known [B2B collaboration guest user](../../external-id/what-is-b2b.md) experience.
 
 Multitenant organization people search is a collaboration feature that enables search and discovery of people across multiple tenants. If shown in address list, B2B collaboration users are available as contacts in Outlook. In addition to being shown in address list, if further elevated to user type Member, B2B collaboration member users are available in most Microsoft 365 applications.
 
 Here are the primary benefits of using Microsoft 365 people search across multiple tenants:
 
-- B2B collaboration users can be made available for collaboration in Outlook. This can be enabled using the [showInAddressList](/en-us/graph/api/resources/user#properties) property set to true for Exchange Online mail users in the host tenant, or using cross-tenant synchronization from the source tenant.
-- B2B collaboration users already shown in address lists can be made available for collaboration in most Microsoft 365 applications using the [userType](/en-us/graph/api/resources/user#properties) property set to Member, managed in [Microsoft Entra admin center](../../fundamentals/how-to-manage-user-profile-info) of the host tenant, or using cross-tenant synchronization from the source tenant.
+- B2B collaboration users can be made available for collaboration in Outlook. This can be enabled using the [showInAddressList](https://learn.microsoft.com/en-us/graph/api/resources/user#properties) property set to true for Exchange Online mail users in the host tenant, or using cross-tenant synchronization from the source tenant.
+- B2B collaboration users already shown in address lists can be made available for collaboration in most Microsoft 365 applications using the [userType](https://learn.microsoft.com/en-us/graph/api/resources/user#properties) property set to Member, managed in [Microsoft Entra admin center](../../fundamentals/how-to-manage-user-profile-info.md) of the host tenant, or using cross-tenant synchronization from the source tenant.
 
 Here are the primary constraints of using Microsoft 365 people search across multiple tenants:
 
 - For collaboration in most Microsoft 365 applications, a B2B collaboration user should be shown in address lists as well as be set to user type Member.
-- For additional address list constraints, see [Global address list limitations in multitenant organizations](multi-tenant-organization-known-issues#global-address-list-managed-in-the-host-tenant).
+- For additional address list constraints, see [Global address list limitations in multitenant organizations](multi-tenant-organization-known-issues.md#global-address-list-managed-in-the-host-tenant).
 
-For more information, see [Microsoft 365 multitenant people search](/en-us/microsoft-365/enterprise/multi-tenant-people-search).
+For more information, see [Microsoft 365 multitenant people search](https://learn.microsoft.com/en-us/microsoft-365/enterprise/multi-tenant-people-search).
 
 ### Multitenant organization
 
-[Multitenant organization](multi-tenant-organization-overview) is a feature in Microsoft Entra ID and Microsoft 365 that enables you to define a boundary around the Microsoft Entra tenants that your organization owns. In the directory, it takes the form of a tenant group that represents your organization. Each pair of tenants in the group is governed by cross-tenant access settings that you can use to configure B2B collaboration.
+[Multitenant organization](multi-tenant-organization-overview.md) is a feature in Microsoft Entra ID and Microsoft 365 that enables you to define a boundary around the Microsoft Entra tenants that your organization owns. In the directory, it takes the form of a tenant group that represents your organization. Each pair of tenants in the group is governed by cross-tenant access settings that you can use to configure B2B collaboration.
 
 Here are the primary benefits of a multitenant organization:
 
@@ -176,22 +176,22 @@ Here are the primary constraints with using a multitenant organization:
 - If you already have B2B collaboration member users in tenants that are part of the multitenant organization, those users will immediately become multitenant organization members upon multitenant organization creation. Therefore, applications with multitenant organization experiences will recognize existing B2B collaboration member users as multitenant organization users.
 - Improved Microsoft Teams collaboration relies on reciprocal provisioning of B2B collaboration member users.
 - Improved Viva Engage collaboration relies on centralized provisioning of B2B collaboration members.
-- For additional constraints, see [Limitations in multitenant organizations](multi-tenant-organization-known-issues).
+- For additional constraints, see [Limitations in multitenant organizations](multi-tenant-organization-known-issues.md).
 
-[![Diagram that shows a multitenant organization topology and cross-tenant access settings.](media/common/multi-tenant-organization-topology.png)](media/common/multi-tenant-organization-topology.png#lightbox)
+[![Diagram that shows a multitenant organization topology and cross-tenant access settings.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/common/multi-tenant-organization-topology.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/common/multi-tenant-organization-topology.png#lightbox)
 
-For more information, see [What is a multitenant organization in Microsoft Entra ID?](multi-tenant-organization-overview).
+For more information, see [What is a multitenant organization in Microsoft Entra ID?](multi-tenant-organization-overview.md).
 
 ### Microsoft 365 admin center for multitenant collaboration
 
-[Microsoft 365 admin center for multitenant collaboration](/en-us/microsoft-365/enterprise/plan-multi-tenant-org-overview) provides an intuitive admin portal experience to create your multitenant organization.
+[Microsoft 365 admin center for multitenant collaboration](https://learn.microsoft.com/en-us/microsoft-365/enterprise/plan-multi-tenant-org-overview) provides an intuitive admin portal experience to create your multitenant organization.
 
-- [Create a multitenant organization](/en-us/microsoft-365/enterprise/set-up-multi-tenant-org) in Microsoft 365 admin center.
+- [Create a multitenant organization](https://learn.microsoft.com/en-us/microsoft-365/enterprise/set-up-multi-tenant-org) in Microsoft 365 admin center.
 
 Following the creation of a multitenant organization, Microsoft offers two methods to provision employees into neighboring multitenant organization tenants at scale.
 
-- For enterprise organizations with complex identity topologies, consider using [cross-tenant synchronization in Microsoft Entra ID](cross-tenant-synchronization-overview). Cross-tenant synchronization is highly configurable and allows the provisioning of any multi-hub multi-spoke identity topology.
-- For smaller multitenant organizations where employees are to be provisioned into all tenants, consider staying in Microsoft 365 admin center to [simultaneously synchronize users into multiple tenants](/en-us/microsoft-365/enterprise/sync-users-multi-tenant-orgs) of your multitenant organization.
+- For enterprise organizations with complex identity topologies, consider using [cross-tenant synchronization in Microsoft Entra ID](cross-tenant-synchronization-overview.md). Cross-tenant synchronization is highly configurable and allows the provisioning of any multi-hub multi-spoke identity topology.
+- For smaller multitenant organizations where employees are to be provisioned into all tenants, consider staying in Microsoft 365 admin center to [simultaneously synchronize users into multiple tenants](https://learn.microsoft.com/en-us/microsoft-365/enterprise/sync-users-multi-tenant-orgs) of your multitenant organization.
 
 If you already have your own at-scale user provisioning engine, you can enjoy the new multitenant organization benefits while continuing to use your own engine to manage the lifecycle of your employees.
 
@@ -208,26 +208,26 @@ Here are the primary constraints with using Microsoft 365 admin center to create
 - Microsoft 365 admin center will pre-configure but not start cross-tenant synchronization jobs, even if you intend to use cross-tenant synchronization in Microsoft Entra admin center.
 - Complex identity topologies, such as multi-hub, multi-spoke systems, are better provisioned using cross-tenant synchronization in Microsoft Entra admin portal.
 
-For more information, see [Microsoft 365 multitenant collaboration](/en-us/microsoft-365/enterprise/plan-multi-tenant-org-overview).
+For more information, see [Microsoft 365 multitenant collaboration](https://learn.microsoft.com/en-us/microsoft-365/enterprise/plan-multi-tenant-org-overview).
 
 ## Compare multitenant capabilities
 
 Depending on the needs of your organization, you can use any combination of B2B direct connect, B2B collaboration, cross-tenant synchronization, and multitenant organization capabilities. B2B direct connect and B2B collaboration are independent capabilities, while cross-tenant synchronization and multitenant organization capabilities are independent of each other, though both rely on underlying B2B collaboration.
 
-The following table compares the capabilities of each feature. For more information about different external identity scenarios, see [Comparing External ID feature sets](../../external-id/external-identities-overview#comparing-external-identities-feature-sets).
+The following table compares the capabilities of each feature. For more information about different external identity scenarios, see [Comparing External ID feature sets](../../external-id/external-identities-overview.md#comparing-external-identities-feature-sets).
 
 | - | B2B direct connect(Org-to-org external or internal) | B2B collaboration(Org-to-org external or internal) | Cross-tenant synchronization(Org internal) | Multitenant organization(Org internal) |
 | --- | --- | --- | --- | --- |
 | **Purpose** | Users can access Teams Connect shared channels hosted in external tenants. | Users can access apps/resources hosted in external tenants, usually with limited guest privileges. Depending on automatic redemption settings, users might need to accept a consent prompt in each tenant. | Users can seamlessly access apps/resources across the same organization, even if they're hosted in different tenants. | Users can more seamlessly collaborate across a multitenant organization in new Teams and Viva Engage. |
 | **Value** | Enables external collaboration within Teams Connect shared channels only. More convenient for administrators because they don't have to manage B2B users. | Enables external collaboration. More control and monitoring for administrators by managing the B2B collaboration users. Administrators can limit the access that these external users have to their apps/resources. | Enables collaboration across organizational tenants. Administrators don't have to manually invite and synchronize users between tenants to ensure continuous access to apps/resources within the organization. | Enables collaboration across organizational tenants. Administrators continue to have full configuration ability using cross-tenant access settings. Optional cross-tenant access templates allow preconfiguration of cross-tenant access settings. |
-| **Primary administrator workflow** | Configure cross-tenant access to provide external users inbound access to tenant the credentials for their home tenant. | Add external users to resource tenant by using the B2B invitation process or build your own onboarding experience using the [B2B collaboration invitation manager](../../external-id/external-identities-overview#azure-ad-microsoft-graph-api-for-b2b-collaboration). | Configure the cross-tenant synchronization engine to synchronize users between multiple tenants as B2B collaboration users. | Create a multitenant organization, add (invite) tenants, join a multitenant organization. Use existing B2B collaboration users or use cross-tenant synchronization to provision B2B collaboration users. |
+| **Primary administrator workflow** | Configure cross-tenant access to provide external users inbound access to tenant the credentials for their home tenant. | Add external users to resource tenant by using the B2B invitation process or build your own onboarding experience using the [B2B collaboration invitation manager](../../external-id/external-identities-overview.md#azure-ad-microsoft-graph-api-for-b2b-collaboration). | Configure the cross-tenant synchronization engine to synchronize users between multiple tenants as B2B collaboration users. | Create a multitenant organization, add (invite) tenants, join a multitenant organization. Use existing B2B collaboration users or use cross-tenant synchronization to provision B2B collaboration users. |
 | **Trust level** | Mid trust. B2B direct connect users are less easy to track, mandating a certain level of trust with the external organization. | Low to mid trust. User objects can be tracked easily and managed with granular controls. | High trust. All tenants are part of the same organization, and users are typically granted member access to all apps/resources. | High trust. All tenants are part of the same organization, and users are typically granted member access to all apps/resources. |
 | **Effect on users** | Users access the resource tenant using the credentials for their home tenant. User objects aren't created in the resource tenant. | External users are added to a tenant as B2B collaboration users. | Within the same organization, users are synchronized from their home tenant to the resource tenant as B2B collaboration users. | Within the same multitenant organization, B2B collaboration users, particularly member users, benefit from enhanced, seamless collaboration across Microsoft 365. |
 | **User type** | B2B direct connect user- N/A | B2B collaboration user- External member- External guest (default) | B2B collaboration user- External member (default)- External guest | B2B collaboration user- External member (default)- External guest |
 
 The following diagram shows how B2B direct connect, B2B collaboration, and cross-tenant synchronization capabilities could be used together.
 
-[![Diagram that shows different multitenant capabilities.](media/overview/multi-tenant-capabilities.png)](media/overview/multi-tenant-capabilities.png#lightbox)
+[![Diagram that shows different multitenant capabilities.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/overview/multi-tenant-capabilities.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/overview/multi-tenant-capabilities.png#lightbox)
 
 ## Terminology
 

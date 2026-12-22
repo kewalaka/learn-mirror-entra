@@ -43,22 +43,22 @@ Start the migration from the active Connect Sync server. The migration tool can'
 
 ## Prerequisites
 
-- An account with the [**Hybrid Identity Administrator**](../../role-based-access-control/permissions-reference#hybrid-identity-administrator) role to connect to Microsoft Entra and create and manage Cloud Sync configurations.
+- An account with the [**Hybrid Identity Administrator**](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role to connect to Microsoft Entra and create and manage Cloud Sync configurations.
 - Domain Admin credentials for every selected Active Directory forest. The wizard validates these credentials and uses them to configure the group managed service account (gMSA) for the provisioning agent.
 - A supported version of Microsoft Entra Connect Sync. The migration option appears only for organizations and Connect Sync installations that are eligible for the current migration wave.
 - An environment that meets the current migration-tool limits:
     - One Active Directory forest with no more than 2,000 in-scope objects.
     - Additive organizational unit (OU) inclusion scoping with no more than 30 included containers in each domain.
     - No migration-blocking features, such as custom synchronization rules, group filtering, a custom user principal name (UPN), directory extensions, device synchronization, or unsupported writeback scenarios.
-- A review of the [supported scenarios and feature comparison](connect-to-cloud-sync-decision-guide#comparison-between-microsoft-entra-connect-and-cloud-sync) for other differences between Connect Sync and Cloud Sync.
+- A review of the [supported scenarios and feature comparison](connect-to-cloud-sync-decision-guide.md#comparison-between-microsoft-entra-connect-and-cloud-sync) for other differences between Connect Sync and Cloud Sync.
 - Access to the active Microsoft Entra Connect Sync server. You can't run the migration tool from a server in staging mode.
 - A two-week validation period after migration. Keep Microsoft Entra Connect Sync installed during this period.
 
 Note
 
-Cloud Sync can support capabilities that the current guided migration tool doesn't transfer. The limits on this page describe eligibility for the guided experience, not the complete set of Cloud Sync capabilities. Review the [migration decision guide](connect-to-cloud-sync-decision-guide#comparison-between-microsoft-entra-connect-and-cloud-sync) separately.
+Cloud Sync can support capabilities that the current guided migration tool doesn't transfer. The limits on this page describe eligibility for the guided experience, not the complete set of Cloud Sync capabilities. Review the [migration decision guide](connect-to-cloud-sync-decision-guide.md#comparison-between-microsoft-entra-connect-and-cloud-sync) separately.
 
-Cloud Sync supports device synchronization, but device synchronization is currently a migration blocker for the guided tool. Don't remove required device synchronization to bypass readiness. Review the decision guide and [Device Sync documentation](device-sync) before planning migration.
+Cloud Sync supports device synchronization, but device synchronization is currently a migration blocker for the guided tool. Don't remove required device synchronization to bypass readiness. Review the decision guide and [Device Sync documentation](device-sync.md) before planning migration.
 
 The migration tool supports transferring the following synchronization scenarios:
 
@@ -77,10 +77,10 @@ Start the guided migration from the active Microsoft Entra Connect Sync server. 
 2. Select **Configure**.
 3. Select **Transition to Cloud Sync**.
 
-    [![Screenshot of the Transition to Cloud Sync task in the Microsoft Entra Connect Sync wizard.](media/migrate-connect-sync-cloud-sync-tool/launch-migration-tool.png)](media/migrate-connect-sync-cloud-sync-tool/launch-migration-tool.png#lightbox)
+    [![Screenshot of the Transition to Cloud Sync task in the Microsoft Entra Connect Sync wizard.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/launch-migration-tool.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/launch-migration-tool.png#lightbox)
 4. Review the migration overview.
 
-    [![Screenshot of the migration overview and its five migration stages.](media/migrate-connect-sync-cloud-sync-tool/migration-overview.png)](media/migrate-connect-sync-cloud-sync-tool/migration-overview.png#lightbox)
+    [![Screenshot of the migration overview and its five migration stages.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/migration-overview.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/migration-overview.png#lightbox)
 
 ## Connect to Microsoft Entra and Active Directory
 
@@ -103,7 +103,7 @@ Use the readiness results to determine your next action:
 | Attention required | The environment contains a setting that you need to review. | Follow the linked guidance and rerun or resume the assessment as documented. |
 | Migration blocked | The environment doesn't meet the current guided-tool requirements. | Don't bypass the result. Remediate the documented condition, wait for the required capability, or request more time when applicable. |
 
-For feature, scope, and object-limit blockers, review the tool prerequisites. For device synchronization, review [Device Sync](device-sync). For accidental-deletion protection, see [Accidental deletions](how-to-accidental-deletes).
+For feature, scope, and object-limit blockers, review the tool prerequisites. For device synchronization, review [Device Sync](device-sync.md). For accidental-deletion protection, see [Accidental deletions](how-to-accidental-deletes.md).
 
 To review the assessment and proceed when eligible:
 
@@ -113,7 +113,7 @@ To review the assessment and proceed when eligible:
 4. Download the readiness report.
 5. Select the transition consent checkbox, and then select **Start Transition**.
 
-    [![Screenshot of a successful environment readiness review with the report download and transition consent options.](media/migrate-connect-sync-cloud-sync-tool/environment-readiness-review.png)](media/migrate-connect-sync-cloud-sync-tool/environment-readiness-review.png#lightbox)
+    [![Screenshot of a successful environment readiness review with the report download and transition consent options.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/environment-readiness-review.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/environment-readiness-review.png#lightbox)
 
 Important
 
@@ -128,13 +128,13 @@ The migration tool transfers supported settings automatically. It installs and r
 3. Confirm in the wizard that the transfer completed.
 4. In the Microsoft Entra admin center, verify the created Cloud Sync configurations and synchronization jobs.
 
-    [![Screenshot of the configuration transfer progress and completed migration tasks.](media/migrate-connect-sync-cloud-sync-tool/transfer-progress.png)](media/migrate-connect-sync-cloud-sync-tool/transfer-progress.png#lightbox)
+    [![Screenshot of the configuration transfer progress and completed migration tasks.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/transfer-progress.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/transfer-progress.png#lightbox)
 
 Note
 
 The newly created Cloud Sync configurations remain disabled during the transfer. Connect Sync remains the active exporter until activation.
 
-[![Screenshot of a transferred Cloud Sync configuration in a disabled state.](media/migrate-connect-sync-cloud-sync-tool/disabled-cloud-sync-configuration.png)](media/migrate-connect-sync-cloud-sync-tool/disabled-cloud-sync-configuration.png#lightbox)
+[![Screenshot of a transferred Cloud Sync configuration in a disabled state.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/disabled-cloud-sync-configuration.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/disabled-cloud-sync-configuration.png#lightbox)
 
 ## Verify the configuration with Provision on Demand
 
@@ -142,7 +142,7 @@ Use Provision on Demand to test a representative object in each migrated domain 
 
 1. In the migration wizard, select **Open Entra Portal**, and then open the newly created Cloud Sync configuration in the Microsoft Entra admin center.
 
-    [![Screenshot of the Cloud Sync verification page before Provision on Demand is confirmed.](media/migrate-connect-sync-cloud-sync-tool/verify-activate-cloud-sync.png)](media/migrate-connect-sync-cloud-sync-tool/verify-activate-cloud-sync.png#lightbox)
+    [![Screenshot of the Cloud Sync verification page before Provision on Demand is confirmed.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/verify-activate-cloud-sync.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/verify-activate-cloud-sync.png#lightbox)
 2. For each migrated domain configuration, complete these actions:
 
     1. Select **Provision on demand**.
@@ -161,7 +161,7 @@ Activation changes the active synchronization path. The migration tool enables t
 1. After you select **Complete transfer to Cloud Sync**, wait while the migration tool activates Cloud Sync.
 2. Confirm that activation completes and the initial Cloud Sync synchronization starts.
 
-    [![Screenshot of the activation confirmation showing that Cloud Sync is active and Connect Sync is in staging mode.](media/migrate-connect-sync-cloud-sync-tool/cloud-sync-activated.png)](media/migrate-connect-sync-cloud-sync-tool/cloud-sync-activated.png#lightbox)
+    [![Screenshot of the activation confirmation showing that Cloud Sync is active and Connect Sync is in staging mode.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/cloud-sync-activated.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/cloud-sync-activated.png#lightbox)
 
 Caution
 
@@ -173,10 +173,10 @@ Use the validation page to compare the Connect Sync staging result with the acti
 
 1. Compare the aggregate **Total Objects** counts and confirm that the expected counts reconcile.
 
-    [![Screenshot of the Validate Migration page showing matching object counts and passed synchronization checks.](media/migrate-connect-sync-cloud-sync-tool/validate-object-counts.png)](media/migrate-connect-sync-cloud-sync-tool/validate-object-counts.png#lightbox)
+    [![Screenshot of the Validate Migration page showing matching object counts and passed synchronization checks.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/validate-object-counts.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/validate-object-counts.png#lightbox)
 2. Review Cloud Sync job health, last synchronization information, and provisioning errors.
 
-    [![Screenshot of a healthy Cloud Sync configuration with enabled agents and synchronization status details.](media/migrate-connect-sync-cloud-sync-tool/transferred-cloud-sync-jobs.png)](media/migrate-connect-sync-cloud-sync-tool/transferred-cloud-sync-jobs.png#lightbox)
+    [![Screenshot of a healthy Cloud Sync configuration with enabled agents and synchronization status details.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/transferred-cloud-sync-jobs.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-connect-sync-cloud-sync-tool/transferred-cloud-sync-jobs.png#lightbox)
 3. Manually validate representative users, groups, memberships, and enabled writeback scenarios.
 4. Investigate any persistent object-level differences.
 5. After all required checks pass, select the validation consent checkbox, and then select **Complete Migration**.

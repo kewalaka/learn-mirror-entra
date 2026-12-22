@@ -35,9 +35,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Troubleshoot High Scale Compatibility (HSC) mode - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
-This article helps you diagnose and resolve common errors when using the [High Scale Compatibility (HSC) mode](enable-external-id-high-scale-compatibility-mode) API for Microsoft Entra External ID and Azure AD B2C tenants.
+This article helps you diagnose and resolve common errors when using the [High Scale Compatibility (HSC) mode](enable-external-id-high-scale-compatibility-mode.md) API for Microsoft Entra External ID and Azure AD B2C tenants.
 
 Important
 

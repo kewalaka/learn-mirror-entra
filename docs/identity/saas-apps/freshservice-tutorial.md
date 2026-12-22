@@ -41,7 +41,7 @@ In this article, you learn how to integrate Freshservice with Microsoft Entra ID
 - Enable your users to be automatically signed-in to Freshservice with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Freshservice is available in the following [national cloud deployments](/en-us/graph/deployments).
+Freshservice is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Freshservice single sign-on (SSO) enabled subscription.
 
@@ -64,18 +64,18 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - Freshservice supports **SP** initiated SSO.
-- Freshservice supports [Automated user provisioning](freshservice-provisioning-tutorial).
+- Freshservice supports [Automated user provisioning](freshservice-provisioning-tutorial.md).
 
 ## Add Freshservice from the gallery
 
 To configure the integration of Freshservice into Microsoft Entra ID, you need to add Freshservice from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Freshservice** in the search box.
 4. Select **Freshservice** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Freshservice
 
@@ -94,12 +94,12 @@ To configure and test Microsoft Entra SSO with Freshservice, complete the follow
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Freshservice** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     a. In the **Sign-on URL** text box, type a URL using the following pattern: `https://<company-name>.freshservice.com`
@@ -113,14 +113,14 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Sign on URL, Identifier and Reply URL. Contact [Freshservice Client support team](https://support.freshservice.com/) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Freshservice** section on the **Azure portal**, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Freshservice SSO
 
@@ -129,7 +129,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 3. In the **Security**, select **Go to Freshservice 360 Security**.
 4. In the **Security** section, perform the following steps:
 
-    ![Single Sign On](media/freshservice-tutorial/configure-3.png)
+    ![Single Sign On](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/freshservice-tutorial/configure-3.png)
 
     a. For **Single Sign On**, select **On**.
 
@@ -157,11 +157,11 @@ To enable Microsoft Entra users to sign in to FreshService, they must be provisi
 2. In the menu on the left, select **Admin**.
 3. In the **User Management** section, select **Requesters**.
 
-    ![Requesters](media/freshservice-tutorial/create-user-1.png)
+    ![Requesters](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/freshservice-tutorial/create-user-1.png)
 4. Select **New Requester**.
 
-    ![New Requesters](media/freshservice-tutorial/create-user-2.png)
-5. In the **New Requester** section, enter the required fields and select **Save**. ![New Requester](media/freshservice-tutorial/create-user-3.png)
+    ![New Requesters](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/freshservice-tutorial/create-user-2.png)
+5. In the **New Requester** section, enter the required fields and select **Save**. ![New Requester](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/freshservice-tutorial/create-user-3.png)
 
     Note
 
@@ -173,7 +173,7 @@ To enable Microsoft Entra users to sign in to FreshService, they must be provisi
 
 Note
 
-Freshservice also supports automatic user provisioning, you can find more details [here](freshservice-provisioning-tutorial) on how to configure automatic user provisioning.
+Freshservice also supports automatic user provisioning, you can find more details [here](freshservice-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 

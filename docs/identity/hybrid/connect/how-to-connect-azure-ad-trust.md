@@ -79,7 +79,7 @@ Microsoft Entra Connect doesn't update all settings for Microsoft Entra ID trust
 
 During all operations, in which, any setting is modified, Microsoft Entra Connect makes a backup of the current trust settings at **%ProgramData%\AADConnect\ADFS**
 
-![Microsoft Entra Connect page showing message about existing Microsoft Entra ID trust backup](media/how-to-connect-azure-ad-trust/backup2.png)
+![Microsoft Entra Connect page showing message about existing Microsoft Entra ID trust backup](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-azure-ad-trust/backup2.png)
 
 Note
 
@@ -118,7 +118,7 @@ The claim rules for Issue UPN and ImmutableId differ if you use non-default choi
 
 Microsoft Entra Connect version 1.1.873.0 or later makes a backup of the Microsoft Entra ID trust settings whenever an update is made to the Microsoft Entra ID trust settings. The Microsoft Entra ID trust settings are backed up at **%ProgramData%\AADConnect\ADFS**. The file name is in the following format AadTrust-&lt;date&gt;-&lt;time&gt;.txt, for example - AadTrust-20180710-150216.txt
 
-![A screenshot of example back up of Microsoft Entra ID trust](media/how-to-connect-azure-ad-trust/backup.png)
+![A screenshot of example back up of Microsoft Entra ID trust](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-azure-ad-trust/backup.png)
 
 You can restore the issuance transform rules using the suggested steps that follow:
 
@@ -135,6 +135,6 @@ Make sure that your additional rules do not conflict with the rules configured b
 
 ## Best practice for securing and monitoring the AD FS trust with Microsoft Entra ID
 
-When you federate your AD FS with Microsoft Entra ID, it's critical that the federation configuration (trust relationship configured between AD FS and Microsoft Entra ID) is monitored closely, and any unusual or suspicious activity is captured. To do so, we recommend setting up alerts and getting notified whenever any changes are made to the federation configuration. To learn how to setup alerts, see [Monitor changes to federation configuration](how-to-connect-monitor-federation-changes).
+When you federate your AD FS with Microsoft Entra ID, it's critical that the federation configuration (trust relationship configured between AD FS and Microsoft Entra ID) is monitored closely, and any unusual or suspicious activity is captured. To do so, we recommend setting up alerts and getting notified whenever any changes are made to the federation configuration. To learn how to setup alerts, see [Monitor changes to federation configuration](how-to-connect-monitor-federation-changes.md).
 
-If you're using cloud Microsoft Entra multifactor authentication, for multifactor authentication, with federated users, we highly recommend enabling additional security protection. This security protection prevents bypassing of cloud Microsoft Entra multifactor authentication when federated with Microsoft Entra ID. When enabled for a federated domain in your Microsoft Entra tenant, it ensures that a bad actor can't bypass Microsoft Entra multifactor authentication. This is achieved by preventing the bad actor from imitating that a multifactor authentication has already been performed by the identity provider. The protection can be enabled via new security setting, `federatedIdpMfaBehavior`.For more information, see [Best practices for securing Active Directory Federation Services](/en-us/windows-server/identity/ad-fs/deployment/best-practices-securing-ad-fs#enable-protection-to-prevent-by-passing-of-cloud-azure-mfa-when-federated-with-azure-ad)
+If you're using cloud Microsoft Entra multifactor authentication, for multifactor authentication, with federated users, we highly recommend enabling additional security protection. This security protection prevents bypassing of cloud Microsoft Entra multifactor authentication when federated with Microsoft Entra ID. When enabled for a federated domain in your Microsoft Entra tenant, it ensures that a bad actor can't bypass Microsoft Entra multifactor authentication. This is achieved by preventing the bad actor from imitating that a multifactor authentication has already been performed by the identity provider. The protection can be enabled via new security setting, `federatedIdpMfaBehavior`.For more information, see [Best practices for securing Active Directory Federation Services](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/best-practices-securing-ad-fs#enable-protection-to-prevent-by-passing-of-cloud-azure-mfa-when-federated-with-azure-ad)

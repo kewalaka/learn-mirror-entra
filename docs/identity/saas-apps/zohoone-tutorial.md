@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Zoho One single sign-on enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Zoho One into Microsoft Entra ID, you need to add Zoho One from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Zoho One** in the search box.
 4. Select **Zoho One** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Zoho One
 
@@ -91,12 +91,12 @@ To configure and test Microsoft Entra SSO with Zoho One, perform the following s
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Zoho One** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, perform the following steps:
 
     a. In the **Identifier** text box, type the value: `one.zoho.com`
@@ -119,24 +119,24 @@ Follow these steps to enable Microsoft Entra SSO.
     The preceding **Sign-on URL** value isn't real. You update the value with the actual Sign-On URL from the **Configure Zoho One Single Sign-On** section, which is explained later in the article.
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. On the **Set up Zoho One** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Zoho One SSO
 
 1. In a different web browser window, sign in to your Zoho One company site as an administrator.
 2. On the **Organization** tab, Select **Setup** under **SAML Authentication**.
 
-    ![Zoho One org](media/zoho-one-tutorial/set-up.png)
+    ![Zoho One org](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zoho-one-tutorial/set-up.png)
 3. On the Pop-up page perform the following steps:
 
-    ![Zoho One sig](media/zoho-one-tutorial/save.png)
+    ![Zoho One sig](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zoho-one-tutorial/save.png)
 
     a. In the **Sign-in URL** textbox, paste the value of **Login URL**.
 
@@ -147,13 +147,13 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     d. Select **Save**.
 4. After saving the SAML Authentication setup, copy the **SAML-Identifier** value and append it with the **Reply URL** in place of `<saml-identifier>`, like `https://accounts.zoho.com/samlresponse/one.zoho.com` and paste the generated value in the **Reply URL** textbox under **Basic SAML Configuration** section.
 
-    ![Zoho One saml](media/zoho-one-tutorial/saml-identifier.png)
+    ![Zoho One saml](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zoho-one-tutorial/saml-identifier.png)
 5. Go to the **Domains** tab and then select **Add Domain**.
 
-    ![Zoho One domain](media/zoho-one-tutorial/add-domain.png)
+    ![Zoho One domain](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zoho-one-tutorial/add-domain.png)
 6. On the **Add Domain** page, perform the following steps:
 
-    ![Zoho One add domain](media/zoho-one-tutorial/add-domain-name.png)
+    ![Zoho One add domain](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zoho-one-tutorial/add-domain-name.png)
 
     a. In the **Domain Name** textbox, type domain like contoso.com.
 
@@ -172,10 +172,10 @@ To enable Microsoft Entra users to sign in to Zoho One, they must be provisioned
 1. Sign in to Zoho One as a Security Administrator.
 2. On the **Users** tab, Select **user logo**.
 
-    ![Zoho One user](media/zoho-one-tutorial/user.png)
+    ![Zoho One user](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zoho-one-tutorial/user.png)
 3. On the **Add User** page, perform the following steps:
 
-    ![Zoho One add user](media/zoho-one-tutorial/add-user.png)
+    ![Zoho One add user](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zoho-one-tutorial/add-user.png)
 
     a. In **Name** text box, enter the name of user like **Britta simon**.
 

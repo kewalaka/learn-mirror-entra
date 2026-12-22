@@ -35,25 +35,25 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Secure access for AI agents with enterprise-grade access management, protection, and governance. Integrate AI agents with enterprise workflows, apply Zero Trust principles, and govern agent access at scale using the identity and network access capabilities of Microsoft Entra. 
 
-![](/en-us/media/hubs/shared/icon-overview.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-overview.svg?branch=main)
 
 Overview
-[What is Microsoft Entra Agent ID?](what-is-microsoft-entra-agent-id)
+[What is Microsoft Entra Agent ID?](what-is-microsoft-entra-agent-id.md)
 
-![](/en-us/media/hubs/shared/icon-architecture.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-architecture.svg?branch=main)
 
 Architecture
-[Plan your agent identity architecture](how-to-plan-agent-identity-architecture)
+[Plan your agent identity architecture](how-to-plan-agent-identity-architecture.md)
 
-![](/en-us/media/hubs/shared/icon-concept.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-concept.svg?branch=main)
 
 Concept
-[Security for AI overview](security-for-ai-overview)
+[Security for AI overview](security-for-ai-overview.md)
 
-![](/en-us/media/hubs/shared/icon-whats-new.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-whats-new.svg?branch=main)
 
 What's new
-[What's new in Agent ID](whats-new-agent-id)
+[What's new in Agent ID](whats-new-agent-id.md)
 
 ## Manage, govern, and protect
 
@@ -61,70 +61,70 @@ Microsoft Entra Agent ID helps you manage, govern, and protect AI agent identiti
 
 ### Manage agent identities
 
-- [Create an agent blueprint](create-blueprint)
-- [Create agent identities](create-delete-agent-identities)
-- [Manage owners and sponsors](manage-owners-sponsors-agents)
+- [Create an agent blueprint](create-blueprint.md)
+- [Create agent identities](create-delete-agent-identities.md)
+- [Manage owners and sponsors](manage-owners-sponsors-agents.md)
 
 ### Govern agent lifecycles
 
-- [ID Governance for agents](../id-governance/agent-id-governance-overview?toc=/entra/agent-id/toc.json&amp;bc=/entra/agent-id/breadcrumb/toc.json)
-- [Access packages for agents](agent-access-packages)
-- [Maintain agent sponsors and lifecycle](/en-us/entra/id-governance/agent-sponsor-tasks?toc=/entra/agent-id/toc.json&amp;bc=/entra/agent-id/breadcrumb/toc.json)
-- [Default agent inactivity policy](/en-us/entra/id-governance/agent-default-inactivity-policy?toc=/entra/agent-id/toc.json&amp;bc=/entra/agent-id/breadcrumb/toc.json)
+- [ID Governance for agents](https://learn.microsoft.com/en-us/entra/id-governance/agent-id-governance-overview?toc=/entra/agent-id/toc.json&bc=/entra/agent-id/breadcrumb/toc.json)
+- [Access packages for agents](agent-access-packages.md)
+- [Maintain agent sponsors and lifecycle](https://learn.microsoft.com/en-us/entra/id-governance/agent-sponsor-tasks?toc=/entra/agent-id/toc.json&bc=/entra/agent-id/breadcrumb/toc.json)
+- [Default agent inactivity policy](https://learn.microsoft.com/en-us/entra/id-governance/agent-default-inactivity-policy?toc=/entra/agent-id/toc.json&bc=/entra/agent-id/breadcrumb/toc.json)
 
 ### Protect agent access to resources
 
-- [Conditional Access for agents](/en-us/entra/identity/conditional-access/agent-id?toc=/entra/agent-id/toc.json&amp;bc=/entra/agent-id/breadcrumb/toc.json)
-- [ID Protection for agents](/en-us/entra/id-protection/concept-risky-agents?toc=/entra/agent-id/toc.json&amp;bc=/entra/agent-id/breadcrumb/toc.json)
-- [Network controls for agents](/en-us/entra/global-secure-access/concept-secure-web-ai-gateway-agents?toc=/entra/agent-id/toc.json&amp;bc=/entra/agent-id/breadcrumb/toc.json)
+- [Conditional Access for agents](https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id?toc=/entra/agent-id/toc.json&bc=/entra/agent-id/breadcrumb/toc.json)
+- [ID Protection for agents](https://learn.microsoft.com/en-us/entra/id-protection/concept-risky-agents?toc=/entra/agent-id/toc.json&bc=/entra/agent-id/breadcrumb/toc.json)
+- [Network controls for agents](https://learn.microsoft.com/en-us/entra/global-secure-access/concept-secure-web-ai-gateway-agents?toc=/entra/agent-id/toc.json&bc=/entra/agent-id/breadcrumb/toc.json)
 
 ### Key concepts
 
-- [Agent identities](what-are-agent-identities)
-- [Agent identity blueprints](agent-blueprint)
-- [Agent's user account](agent-users)
-- [Agent service principals](agent-service-principals)
+- [Agent identities](what-are-agent-identities.md)
+- [Agent identity blueprints](agent-blueprint.md)
+- [Agent's user account](agent-users.md)
+- [Agent service principals](agent-service-principals.md)
 
 ### Authentication and authorization
 
-- [Authorization in Agent ID](authorization-agent-id)
-- [Inheritable permissions](concept-inheritable-permissions)
-- [Authentication protocols for agents](agent-oauth-protocols)
+- [Authorization in Agent ID](authorization-agent-id.md)
+- [Inheritable permissions](concept-inheritable-permissions.md)
+- [Authentication protocols for agents](agent-oauth-protocols.md)
 
 ### Planning and decision-making
 
-- [Plan your agent identity architecture](how-to-plan-agent-identity-architecture)
-- [Agent creation channels](agent-id-creation-channels)
-- [Best practices for agent identities](best-practices-agent-id)
+- [Plan your agent identity architecture](how-to-plan-agent-identity-architecture.md)
+- [Agent creation channels](agent-id-creation-channels.md)
+- [Best practices for agent identities](best-practices-agent-id.md)
 
 ## Build on the Microsoft Entra agent identity platform
 
 Integrate agent authentication and authorization with SDKs, OAuth flows, and developer tools.
 
-[Microsoft Entra SDK for agents](microsoft-entra-sdk-for-agent-identities)
+[Microsoft Entra SDK for agents](microsoft-entra-sdk-for-agent-identities.md)
 Integrate agent authentication with familiar SDKs and developer tools.
 
-[AI-guided setup](agent-id-ai-guided-setup)
+[AI-guided setup](agent-id-ai-guided-setup.md)
 Use an AI coding agent to automate the full Agent ID onboarding workflow.
 
-[OAuth protocols for agents](agent-oauth-protocols)
+[OAuth protocols for agents](agent-oauth-protocols.md)
 Understand how agents authenticate using OAuth 2.0 flows optimized for AI workloads.
 
-[Choose an integration path](choose-agent-integration-path)
+[Choose an integration path](choose-agent-integration-path.md)
 Choose how to integrate an agent with Agent ID based on its platform and hosting model.
 
-[Call Microsoft Graph API](call-api-microsoft-graph)
+[Call Microsoft Graph API](call-api-microsoft-graph.md)
 Access Microsoft 365 data and services from your agents.
 
 ## Microsoft Agent 365
 
 The enterprise control plane for managing and governing AI agents at scale. Built on the identity foundation of Microsoft Entra.
 
-[Why Agent 365 for enterprise](/en-us/microsoft-agent-365/leadership/why-agent-365-for-enterprise)
+[Why Agent 365 for enterprise](https://learn.microsoft.com/en-us/microsoft-agent-365/leadership/why-agent-365-for-enterprise)
 Discover how Microsoft Agent 365 helps enterprises manage and govern AI agents at scale.
 
-[Microsoft Entra and Agent 365](/en-us/microsoft-agent-365/leadership/entra-agent-365)
+[Microsoft Entra and Agent 365](https://learn.microsoft.com/en-us/microsoft-agent-365/leadership/entra-agent-365)
 Learn how Microsoft Entra Agent ID provides the identity foundation for Agent 365.
 
-[Secure AI agents with Agent 365](/en-us/security/security-for-ai/agent-365-security?context=%2Fmicrosoft-agent-365%2Fcontext&amp;view=o365-worldwide)
+[Secure AI agents with Agent 365](https://learn.microsoft.com/en-us/security/security-for-ai/agent-365-security?context=%2Fmicrosoft-agent-365%2Fcontext&view=o365-worldwide)
 Understand how Agent 365 and Agent ID work together to secure AI agents.

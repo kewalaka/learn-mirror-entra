@@ -39,16 +39,16 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 Learn to configure F5 BIG-IP Access Policy Manager (APM) and Microsoft Entra ID for secure hybrid access (SHA) to form-based applications. BIG-IP published services for Microsoft Entra single sign-on (SSO) has benefits:
 
 - Improved Zero Trust governance through Microsoft Entra preauthentication and Conditional Access
-    - See [What is Conditional Access?](../conditional-access/overview)
-    - See [Zero Trust security](/en-us/azure/security/fundamentals/zero-trust)
+    - See [What is Conditional Access?](../conditional-access/overview.md)
+    - See [Zero Trust security](https://learn.microsoft.com/en-us/azure/security/fundamentals/zero-trust)
 - Full SSO between Microsoft Entra ID and BIG-IP published services
 - Managed identities and access from one control plane
     - See the [Microsoft Entra admin center](https://entra.microsoft.com)
 
 Learn more:
 
-- [Integrate F5 BIG-IP with Microsoft Entra ID](f5-integration)
-- [Enable SSO for an enterprise application](add-application-portal-setup-sso)
+- [Integrate F5 BIG-IP with Microsoft Entra ID](f5-integration.md)
+- [Enable SSO for an enterprise application](add-application-portal-setup-sso.md)
 
 ## Scenario description
 
@@ -71,7 +71,7 @@ The SHA solution has the following components:
 
 SHA supports SP- and IdP-initiated flows. The following diagram illustrates the SP-initiated flow.
 
-![Diagram of the service-provider initiated flow.](media/f5-big-ip-forms-advanced/flow-diagram.png)
+![Diagram of the service-provider initiated flow.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/flow-diagram.png)
 
 1. User connects to application endpoint (BIG-IP).
 2. BIG-IP APM access policy redirects user to Microsoft Entra ID (SAML IdP).
@@ -90,18 +90,18 @@ You need the following components:
     - If you don't have one, get an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)
 - One of the following roles: Cloud Application Administrator, or Application Administrator
 - A BIG-IP or deploy a BIG-IP Virtual Edition (VE) in Azure
-    - See [Deploy F5 BIG-IP Virtual Edition Virtual Machine in Azure](f5-bigip-deployment-guide)
+    - See [Deploy F5 BIG-IP Virtual Edition Virtual Machine in Azure](f5-bigip-deployment-guide.md)
 - Any of the following F5 BIG-IP licenses:
     - F5 BIG-IP® Best bundle
     - F5 BIG-IP Access Policy Manager™ (APM) standalone license
     - F5 BIG-IP Access Policy Manager™ (APM) add-on license on a BIG-IP F5 BIG-IP® Local Traffic Manager™ (LTM)
     - 90-day BIG-IP full feature trial. See [Free Trials](https://www.f5.com/trial/big-ip-trial.php)
 - User identities synchronized from an on-premises directory to Microsoft Entra ID
-    - See [Microsoft Entra Connect Sync: Understand and customize synchronization](../hybrid/connect/how-to-connect-sync-whatis)
+    - See [Microsoft Entra Connect Sync: Understand and customize synchronization](../hybrid/connect/how-to-connect-sync-whatis.md)
 - An SSL certificate to publish services over HTTPS, or use default certificates while testing
-    - See [SSL profile](f5-bigip-deployment-guide#ssl-profile)
+    - See [SSL profile](f5-bigip-deployment-guide.md#ssl-profile)
 - A form-based authentication application, or set up an Internet Information Services (IIS) form-based authentication (FBA) app for testing
-    - See [Forms-based authentication](/en-us/troubleshoot/developer/webapps/aspnet/development/forms-based-authentication)
+    - See [Forms-based authentication](https://learn.microsoft.com/en-us/troubleshoot/developer/webapps/aspnet/development/forms-based-authentication)
 
 ## BIG-IP configuration
 
@@ -115,7 +115,7 @@ Replace example strings or values with those from your environment.
 
 BIG-IP registration is the first step for SSO between entities. The app you create from the F5 BIG-IP gallery template is the relying party, representing the SAML SP for the BIG-IP published application.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. In the **All applications** pane, select **New application**.
 4. The **Browse Microsoft Entra Gallery** pane opens.
@@ -152,13 +152,13 @@ Note
 
 From Traffic Management Operating System (TMOS) v16 onward, the SAML SLO endpoint is `/saml/sp/profile/redirect/slo`.
 
-![Screenshot of URLs in the SAML configuration.](media/f5-big-ip-forms-advanced/basic-saml-configuration.png)
+![Screenshot of URLs in the SAML configuration.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/basic-saml-configuration.png)
 
 Note
 
 Microsoft Entra SAML signing certificates have a lifespan of three years.
 
-Learn more: [Tutorial: Manage certificates for federated single sign-on](tutorial-manage-certificates-for-federated-single-sign-on)
+Learn more: [Tutorial: Manage certificates for federated single sign-on](tutorial-manage-certificates-for-federated-single-sign-on.md)
 
 ### Assign users and groups
 
@@ -181,10 +181,10 @@ SAML SP settings define the SAML SP properties that the APM uses to overlay the 
 2. Select **Local SP Services**.
 3. Select **Create**.
 
-    ![Screenshot of the Create option on the SAML Service Provider tab.](media/f5-big-ip-forms-advanced/f5-forms-configuration.png)
+    ![Screenshot of the Create option on the SAML Service Provider tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/f5-forms-configuration.png)
 4. On **Create New SAML SP Service**, for **Name** and **Entity ID**, enter the defined name and entity ID.
 
-    ![Screenshot of the Name and Entity ID fields under Create New SAML SP Service.](media/f5-big-ip-forms-advanced/saml-sp-service.png)
+    ![Screenshot of the Name and Entity ID fields under Create New SAML SP Service.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/saml-sp-service.png)
 
     Note
 
@@ -200,22 +200,22 @@ To configure the connector:
 1. Select the new SAML service provider object.
 2. Select **Bind/UnbBind IdP Connectors**.
 
-    ![Screenshot of the Bind Unbind IdP Connectors option on the SAML Service Provider tab.](media/f5-big-ip-forms-advanced/local-services.png)
+    ![Screenshot of the Bind Unbind IdP Connectors option on the SAML Service Provider tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/local-services.png)
 3. In the **Create New IdP Connector** list, select **From Metadata**.
 
-    ![Screenshot of the From Metadata option in the Create New IdP Connector dropdown list.](media/f5-big-ip-forms-advanced/from-metadata.png)
+    ![Screenshot of the From Metadata option in the Create New IdP Connector dropdown list.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/from-metadata.png)
 4. On the **Create New SAML IdP Connector** pane, browse for the Federation Metadata XML file you downloaded.
 5. Enter an **Identity Provider Name** for the APM object that represents the external SAML IdP. For example, MyVacation\_EntraID.
 
-    ![Screenshot of Select File and Identity Provider name fields on Create New SAML IdP Connector.](media/f5-big-ip-forms-advanced/new-idp-saml-connector.png)
+    ![Screenshot of Select File and Identity Provider name fields on Create New SAML IdP Connector.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/new-idp-saml-connector.png)
 6. Select **Add New Row**.
 7. Select the new **SAML IdP Connector**.
 8. Select **Update**.
 
-    ![Screenshot of the Update option.](media/f5-big-ip-forms-advanced/add-new-row.png)
+    ![Screenshot of the Update option.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/add-new-row.png)
 9. Select **OK**.
 
-    ![Screenshot of the Edit SAML IdPs that use this SP dialog.](media/f5-big-ip-forms-advanced/edit-saml-idp-using-sp.png)
+    ![Screenshot of the Edit SAML IdPs that use this SP dialog.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/edit-saml-idp-using-sp.png)
 
 ### Configure forms-based SSO
 
@@ -231,15 +231,15 @@ Perform FBA SSO in client-initiated mode or BIG-IP-initiated mode. Both methods 
 6. For **Username Source**, enter the username source to prefill the password collection form. The default `session.sso.token.last.username` works well, because it has the signed-in user Microsoft Entra User Principal Name (UPN).
 7. For **Password Source**, keep the default `session.sso.token.last.password` the APM variable BIG-IP uses to cache user passwords.
 
-    ![Screenshot of Name and Use SSO Template options under New SSO Configuration.](media/f5-big-ip-forms-advanced/new-sso-configuration.png)
+    ![Screenshot of Name and Use SSO Template options under New SSO Configuration.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/new-sso-configuration.png)
 8. For **Start URI**, enter the FBA application logon URI. If the request URI matches this URI value, the APM form-based authentication executes SSO.
 9. For **Form Action**, leave it blank. Then, the original request URL is used for SSO.
 10. For **Form Parameter for Username**, enter the sign in form username field element. Use the browser dev tools to determine the element.
 11. For **Form Parameter for Password**, enter the sign in form password field element. Use the browser dev tools to determine the element.
 
-![Screenshot of Start URI, Form Parameter For User Name, and Form Parameter For Password fields.](media/f5-big-ip-forms-advanced/sso-method-configuration.png)
+![Screenshot of Start URI, Form Parameter For User Name, and Form Parameter For Password fields.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/sso-method-configuration.png)
 
-![Screenshot of the sign in page with callouts for username field and password field.](media/f5-big-ip-forms-advanced/contoso-example.png)
+![Screenshot of the sign in page with callouts for username field and password field.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/contoso-example.png)
 
 To learn more, go to techdocs.f5.com for [Manual Chapter: Single sign-on methods](https://techdocs.f5.com/en-us/bigip-14-1-0/big-ip-access-policy-manager-single-sign-on-concepts-configuration-14-1-0/single-sign-on-methods.html#GUID-F8588DF4-F395-4E44-881B-8D16EED91449).
 
@@ -255,47 +255,47 @@ An access profile binds the APM elements that manage access to BIG-IP virtual se
 6. For **SSO Configuration**, select the FBA SSO configuration object you created.
 7. For **Accepted Language**, select at least one language.
 
-    ![Screenshot of options and selections on Access Profiles Per Session Policies, New Profile.](media/f5-big-ip-forms-advanced/create-new-access-profile.png)
+    ![Screenshot of options and selections on Access Profiles Per Session Policies, New Profile.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/create-new-access-profile.png)
 8. In the **Per-Session Policy** column, for the profile, select **Edit**.
 9. The APM Visual Policy Editor starts.
 
-    ![Screenshot of the Edit option in the Per-Session Policy column.](media/f5-big-ip-forms-advanced/edit-per-session-policy.png)
+    ![Screenshot of the Edit option in the Per-Session Policy column.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/edit-per-session-policy.png)
 10. Under **fallback**, select the **+** sign.
 
-![Screenshot of the APM Visual Policy Editor plus-sign option under fallback.](media/f5-big-ip-forms-advanced/vpe-launched.png)
+![Screenshot of the APM Visual Policy Editor plus-sign option under fallback.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/vpe-launched.png)
 
 1. In the pop-up, select **Authentication**.
 2. Select **SAML Auth**.
 3. Select **Add Item**.
 
-![Screenshot of the SAML Auth option.](media/f5-big-ip-forms-advanced/saml-auth-add-item.png)
+![Screenshot of the SAML Auth option.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/saml-auth-add-item.png)
 
 1. On **SAML authentication SP**, change the **Name** to **Microsoft Entra auth**.
 2. In the **AAA Server** dropdown, enter the SAML service provider object you created.
 
-![Screenshot showing the Microsoft Entra authentication server settings.](media/f5-big-ip-forms-advanced/auth-server.png)
+![Screenshot showing the Microsoft Entra authentication server settings.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/auth-server.png)
 
 1. On the **Successful** branch, select the **+** sign.
 2. In the pop-up, select **Authentication**.
 3. Select **Logon Page**.
 4. Select **Add Item**.
 
-![Screenshot of the Logon Page option on the Logon tab.](media/f5-big-ip-forms-advanced/logon-page.png)
+![Screenshot of the Logon Page option on the Logon tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/logon-page.png)
 
 1. For **username**, in the **Read Only** column, select **Yes**.
 
-![Screenshot of the Yes option in the username row on the Properties tab.](media/f5-big-ip-forms-advanced/set-read-only-as-yes.png)
+![Screenshot of the Yes option in the username row on the Properties tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/set-read-only-as-yes.png)
 
 1. For the sign in page fallback, select the **+** sign. This action adds an SSO credential mapping object.
 2. In the pop-up, select the **Assignment** tab.
 3. Select **SSO Credential Mapping**.
 4. Select **Add Item**.
 
-    ![Screenshot of the SSO Credential Mapping option on the Assignment tab.](media/f5-big-ip-forms-advanced/sso-credential-mapping.png)
+    ![Screenshot of the SSO Credential Mapping option on the Assignment tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/sso-credential-mapping.png)
 5. On **Variable Assign: SSO Credential Mapping**, keep the default settings.
 6. Select **Save**.
 
-    ![Screenshot of the Save option on the Properties tab.](media/f5-big-ip-forms-advanced/save-sso-credential-mapping.png)
+    ![Screenshot of the Save option on the Properties tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/save-sso-credential-mapping.png)
 7. In the upper **Deny** box, select the link.
 8. The **Successful** branch changes to **Allow**.
 9. Select **Save**.
@@ -309,12 +309,12 @@ You can add a LogonID\_Mapping configuration. Then, the BIG-IP active sessions l
 3. Select **Variable Assign**.
 4. Select **Add Item**.
 
-    ![Screenshot of the Variable Assign option on the Assignment tab.](media/f5-big-ip-forms-advanced/variable-assign.png)
+    ![Screenshot of the Variable Assign option on the Assignment tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/variable-assign.png)
 5. On the **Properties** tab, enter a **Name**. For example, LogonID\_Mapping.
 6. Under **Variable Assign**, select **Add new entry**.
 7. Select **change**.
 
-    ![Screenshot of the Add new entry option and the change option.](media/f5-big-ip-forms-advanced/add-new-entry.png)
+    ![Screenshot of the Add new entry option and the change option.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/add-new-entry.png)
 8. For **Custom Variable**, use `session.logon.last.username`.
 9. For Session Variable, user `session.saml.last.identity`.
 10. Select **Finished**.
@@ -322,7 +322,7 @@ You can add a LogonID\_Mapping configuration. Then, the BIG-IP active sessions l
 12. Select **Apply Access Policy**.
 13. Close the Visual Policy Editor.
 
-![Screenshot of of the access policy on Apply Access Policy.](media/f5-big-ip-forms-advanced/apply-access-policy.png)
+![Screenshot of of the access policy on Apply Access Policy.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/apply-access-policy.png)
 
 ### Configure a back-end pool
 
@@ -333,12 +333,12 @@ To enable BIG-IP to forward client traffic correctly, create a BIG-IP node objec
 3. Select **Create**.
 4. Enter a **Name** for a server pool object. For example, MyApps\_VMs.
 
-    ![Screenshot of the Name field under New Pool.](media/f5-big-ip-forms-advanced/pool-list.png)
+    ![Screenshot of the Name field under New Pool.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/pool-list.png)
 5. For **Node Name**, enter a server display name. This server hosts the back-end web application.
 6. For **Address**, enter the application server host IP address.
 7. For **Service Port** enter the HTTP/S port the application is listening on.
 
-    ![Screenshot of the Node Name, Address, Service Port fields and the Add option.](media/f5-big-ip-forms-advanced/pool-member.png)
+    ![Screenshot of the Node Name, Address, Service Port fields and the Add option.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/pool-member.png)
 
     Note
 
@@ -357,22 +357,22 @@ To configure a virtual server:
 5. For **Destination Address/Mask**, select **Host** and enter an IPv4 or IPv6 address. The address receives client traffic for the published back-end application.
 6. For **Service Port**, select **Port**, enter **443**, and select **HTTPS**.
 
-    ![Screenshot of the Name, Destination Address, and Service Port fields and options.](media/f5-big-ip-forms-advanced/virtual-server.png)
+    ![Screenshot of the Name, Destination Address, and Service Port fields and options.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/virtual-server.png)
 7. For **HTTP Profile (Client)**, select **http**.
 8. For **SSL Profile (Client)**, select the profile you created, or leave the default for testing. This option enables a virtual server for Transport Layer Security (TLS) to publish services over HTTPS.
 
-    ![Screenshot of HTTP Profile Client and SSL Profile Client options.](media/f5-big-ip-forms-advanced/ssl-profile.png)
+    ![Screenshot of HTTP Profile Client and SSL Profile Client options.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/ssl-profile.png)
 9. For **Source Address Translation**, select **Auto Map**.
 
-    ![Screenshot of the Auto Map selection for Source Address Translation.](media/f5-big-ip-forms-advanced/auto-map.png)
+    ![Screenshot of the Auto Map selection for Source Address Translation.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/auto-map.png)
 10. Under **Access Policy**, in the **Access Profile** box, enter the name you created. This action binds the Microsoft Entra SAML preauthentication profile and FBA SSO policy to the virtual server.
 
-![Screenshot of the Access Profile entry under Access Policy.](media/f5-big-ip-forms-advanced/access-policy.png)
+![Screenshot of the Access Profile entry under Access Policy.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/access-policy.png)
 
 1. Under **Resources**, for **Default Pool**, select the back-end pool objects you created.
 2. Select **Finished**.
 
-![Screenshot of the Default Pool option under Resources.](media/f5-big-ip-forms-advanced/default-pool.png)
+![Screenshot of the Default Pool option under Resources.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/default-pool.png)
 
 ### Configure session management settings
 
@@ -400,7 +400,7 @@ Learn more:
 
 Your application is published and accessible with SHA with the app URL or Microsoft portals.
 
-The application appears as a target resource in Conditional Access. Learn more: [Building a Conditional Access policy](../conditional-access/concept-conditional-access-policies).
+The application appears as a target resource in Conditional Access. Learn more: [Building a Conditional Access policy](../conditional-access/concept-conditional-access-policies.md).
 
 For increased security, block direct access to the application, enforcing a path through the BIG-IP.
 
@@ -432,7 +432,7 @@ When troubleshooting, consider the following information:
     - In client-initiated mode, disable form auto submission in your SSO profile
     - Use dev tools to disable the two style properties that prevent the sign in page from appearing
 
-    ![Screenshot of the Properties page.](media/f5-big-ip-forms-advanced/properties.png)
+    ![Screenshot of the Properties page.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-forms-advanced/properties.png)
 
 ### Increase log verbosity
 
@@ -478,5 +478,5 @@ To learn more, go to techdocs.f5.com for [Manual Chapter: Session Variables](htt
 
 - Go to techdocs.f5.com for [Manual Chapter: Authentication](https://techdocs.f5.com/kb/en-us/products/big-ip_apm/manuals/product/apm-authentication-single-sign-on-12-1-0/2.html)
 - [Passwordless authentication](https://www.microsoft.com/security/business/identity/passwordless)
-- [What is Conditional Access?](../conditional-access/overview)
+- [What is Conditional Access?](../conditional-access/overview.md)
 - [Zero Trust framework to enable remote work](https://www.microsoft.com/security/blog/2020/04/02/announcing-microsoft-zero-trust-assessment-tool/)

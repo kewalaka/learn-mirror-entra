@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Sign-in event details for Microsoft Entra multifactor authentication - Microsoft Entra ID
 
-To review and understand Microsoft Entra multifactor authentication events, you can use the Microsoft Entra sign-in logs. This report shows authentication details for events when a user is prompted for multifactor authentication, and if any Conditional Access policies were in use. For detailed information on the sign-in logs, see the [overview of sign-in activity reports in Microsoft Entra ID](../monitoring-health/concept-sign-ins).
+To review and understand Microsoft Entra multifactor authentication events, you can use the Microsoft Entra sign-in logs. This report shows authentication details for events when a user is prompted for multifactor authentication, and if any Conditional Access policies were in use. For detailed information on the sign-in logs, see the [overview of sign-in activity reports in Microsoft Entra ID](../monitoring-health/concept-sign-ins.md).
 
 ## Note about interpreting MFA
 
@@ -53,16 +53,16 @@ The sign-in logs provides you with information about the usage of managed applic
 - How many users are unable to complete the MFA challenge?
 - What are the common MFA issues end users are running into?
 
-To view the sign-in activity report in the [Microsoft Entra admin center](https://entra.microsoft.com), complete the following steps. You can also query data using the [reporting API](../monitoring-health/howto-configure-prerequisites-for-reporting-api).
+To view the sign-in activity report in the [Microsoft Entra admin center](https://entra.microsoft.com), complete the following steps. You can also query data using the [reporting API](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-configure-prerequisites-for-reporting-api).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Users** from the menu on the left-hand side.
 3. From the menu on the left-hand side, select **Sign-in logs**.
 4. A list of sign-in events is shown, including the status. You can select an event to view more details.
 
     The **Conditional Access** tab of the event details shows you which policy triggered the MFA prompt.
 
-    [![Screenshot of example Microsoft Entra sign-in logs](media/howto-mfa-reporting/sign-in-report-cropped.png)](media/howto-mfa-reporting/sign-in-report.png#lightbox)
+    [![Screenshot of example Microsoft Entra sign-in logs](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-reporting/sign-in-report-cropped.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-reporting/sign-in-report.png#lightbox)
 
 If available, the authentication is shown, such as text message, Microsoft Authenticator app notification, or phone call.
 
@@ -82,7 +82,7 @@ This information allows admins to troubleshoot each step in a user’s sign-in, 
 
 While viewing the sign-in logs, select the **Authentication Details** tab:
 
-![Screenshot of the Authentication Details tab](media/howto-mfa-reporting/auth-details-tab.png)
+![Screenshot of the Authentication Details tab](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-reporting/auth-details-tab.png)
 
 Note
 
@@ -138,7 +138,7 @@ The following details are shown on the **Authentication Details** window for a s
 
 ## PowerShell reporting on users registered for MFA
 
-First, ensure that you have the [Install the Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation) installed.
+First, ensure that you have the [Install the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) installed.
 
 Identify users who have registered for MFA using the PowerShell that follows. This set of commands excludes disabled users since these accounts can't authenticate against Microsoft Entra ID:
 

@@ -52,7 +52,7 @@ The authentication process begins when a claimant asserts its control of one of 
 
 ^1^ 30-second or 60-second OATH-TOTP SHA-1 token
 
-^2^ For more information on device join states, see [Microsoft Entra device identity](../identity/devices/)
+^2^ For more information on device join states, see [Microsoft Entra device identity](../identity/devices/index.md)
 
 ## Public Switch Telephone Network (PSTN) SMS/Voice are not recommended
 

@@ -36,6 +36,6 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra Connect MV Designer' - Microsoft Entra ID
 
-![Sync Service Manager](media/how-to-connect-sync-service-manager-ui-mvdesigner/mvdesigner.png)
+![Sync Service Manager](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-service-manager-ui-mvdesigner/mvdesigner.png)
 
 For most customers, there is nothing to configure here.

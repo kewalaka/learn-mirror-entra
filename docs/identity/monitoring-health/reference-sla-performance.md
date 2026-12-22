@@ -40,7 +40,7 @@ You can use this article in discussions with app or business owners to help them
 
 Note
 
-This article applies to both workforce and external tenants. (Learn more about [tenant configurations](../../external-id/tenant-configurations)).
+This article applies to both workforce and external tenants. (Learn more about [tenant configurations](../../external-id/tenant-configurations.md)).
 
 ## How is SLA measured for Microsoft Entra ID?
 
@@ -78,7 +78,7 @@ The numbers in the table are a global total of Microsoft Entra authentications a
 | November | 99.998% | 99.999% | 99.999% | 99.998% | 99.999% | 99.999% |
 | December | 99.978% | 99.999% | 99.999% | 99.998% | 99.999% |  |
 
-\*Starting in April 2025, we updated our SLA performance calculations to provide a more complete view of the user experience with authentication availability. The new calculation includes authentication successes from Microsoft Entra's resilient infrastructure, such as when the [backup authentication system](../../architecture/backup-authentication-system) succeeds on retry. Before April 2025, these successful sign-ins weren't included in the SLA calculation. With the addition of this new calculation, the SLA performance percentages will increase. For example, the April 2025 number using the previous calculation logic would have been 99.998%. With new logic, it's 99.999%.
+\*Starting in April 2025, we updated our SLA performance calculations to provide a more complete view of the user experience with authentication availability. The new calculation includes authentication successes from Microsoft Entra's resilient infrastructure, such as when the [backup authentication system](../../architecture/backup-authentication-system.md) succeeds on retry. Before April 2025, these successful sign-ins weren't included in the SLA calculation. With the addition of this new calculation, the SLA performance percentages will increase. For example, the April 2025 number using the previous calculation logic would have been 99.998%. With new logic, it's 99.999%.
 
 ## Incident history
 
@@ -95,6 +95,6 @@ To see the tenant-level SLA:
 
 Hover your mouse over the bar for a month to view the percentage for that month. A table with the same details appears below the graph.
 
-You can also view SLA attainment using [Microsoft Graph APIs](/en-us/graph/api/resources/azureadauthentication?view=graph-rest-beta&amp;preserve-view=true).
+You can also view SLA attainment using [Microsoft Graph APIs](https://learn.microsoft.com/en-us/graph/api/resources/azureadauthentication?view=graph-rest-beta&preserve-view=true).
 
-![Screenshot of the SLA attainment report.](media/concept-microsoft-entra-health/sla-attainment.png)
+![Screenshot of the SLA attainment report.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-microsoft-entra-health/sla-attainment.png)

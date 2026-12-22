@@ -39,7 +39,7 @@ When an agent is deployed to the fleet, the provisioning service authenticates a
 
 ## Prerequisites
 
-- Complete [Set up an agent identity blueprint for a fleet](set-up-blueprint-agent-fleet).
+- Complete [Set up an agent identity blueprint for a fleet](set-up-blueprint-agent-fleet.md).
 - The .NET 8 SDK or later.
 - A user or group to assign as each agent's sponsor.
 - A verified domain in the tenant for agent's user account user principal names, if agents need them.
@@ -90,7 +90,7 @@ Add the blueprint credential and two Microsoft Graph profiles to *appsettings.js
 
 Warning
 
-Client secrets shouldn't be used as client credentials in production environments for agent identity blueprints due to security risks. Instead, use more secure authentication methods such as [federated identity credentials (FIC) with managed identities](/en-us/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) or client certificates. These methods provide enhanced security by eliminating the need to store sensitive secrets directly within your application configuration.
+Client secrets shouldn't be used as client credentials in production environments for agent identity blueprints due to security risks. Instead, use more secure authentication methods such as [federated identity credentials (FIC) with managed identities](../workload-id/workload-identity-federation-config-app-trust-managed-identity.md) or client certificates. These methods provide enhanced security by eliminating the need to store sensitive secrets directly within your application configuration.
 
 Register the downstream APIs:
 
@@ -226,7 +226,7 @@ public record AgentUserResponse(
 
 The service saves the agent directory entry after each Microsoft Graph call and reuses saved identities on retries. This isn't an atomic transaction with Microsoft Graph. Serialize provisioning for each agent ID, and reconcile a successful Graph call whose response or directory write failed before retrying, to avoid duplicate identities.
 
-Pass `agentUserPrincipalName` only for agents that need an agent's user account. Use a verified domain and a unique alias for each agent. Creating the account doesn't assign licenses, a mailbox, or team membership. For those steps, see [Use an agent's user account with Microsoft 365](agent-user-oauth-flow#provision-access).
+Pass `agentUserPrincipalName` only for agents that need an agent's user account. Use a verified domain and a unique alias for each agent. Creating the account doesn't assign licenses, a mailbox, or team membership. For those steps, see [Use an agent's user account with Microsoft 365](agent-user-oauth-flow.md#provision-access).
 
 A new agent identity can take a short time to become available for permission assignments, agent-user creation, and token requests. If Microsoft Graph or the token service reports that the newly created identity or the agent user's parent can't be found, retry with bounded backoff and reuse the saved registration. A new agent user can also take time to be recognized as the principal in a consent grant. Use the same bounded retry approach if Microsoft Graph explicitly reports that the new principal can't be found.
 
@@ -238,10 +238,10 @@ Before continuing, read the saved registration through `IAgentDirectory.FindAsyn
 
 After the agent identity exists, grant it the access that this agent needs. Grant application permissions, delegated permissions, Azure role assignments, and access to other resources directly to the agent identity. Each agent's access then stays separate and visible on its own identity.
 
-- [Grant application permissions](grant-application-permissions-agent-identity)
-- [Grant delegated permissions](grant-agent-access-microsoft-365)
+- [Grant application permissions](grant-application-permissions-agent-identity.md)
+- [Grant delegated permissions](grant-agent-access-microsoft-365.md)
 
-Permissions that are [inherited from the blueprint](set-up-blueprint-agent-fleet#optionally-configure-inheritable-permissions) apply to the new agent identity without another grant.
+Permissions that are [inherited from the blueprint](set-up-blueprint-agent-fleet.md#optionally-configure-inheritable-permissions) apply to the new agent identity without another grant.
 
 ## Retire an agent
 
@@ -276,10 +276,10 @@ public async Task RetireAsync(string agentId)
 }
 ```
 
-Add `RetireAsync` to the `AgentProvisioner` class. Deleted agent identities can be restored for a limited time. For details, see [Delete and restore agent identity objects](howto-delete-agent-identity).
+Add `RetireAsync` to the `AgentProvisioner` class. Deleted agent identities can be restored for a limited time. For details, see [Delete and restore agent identity objects](howto-delete-agent-identity.md).
 
 Use the single-type `DeleteForAppAsync<TInput>` overload because Microsoft Graph returns `204 No Content`; the two-type overload tries to deserialize a response body. In production, make retirement retry-safe by treating `404 Not Found` as already deleted and reconciling the directory after partial failures.
 
 ## Use Agent 365 provisioning instead
 
-If agents are created through Agent 365, Agent 365 creates the agent identity. Instead of calling Microsoft Graph, listen for Agent 365 agent provisioning events, read the agent identity ID from each event, and save an `AgentRegistration` in the agent directory. For event details, see the [Agent 365 developer documentation](/en-us/microsoft-agent-365/developer/).
+If agents are created through Agent 365, Agent 365 creates the agent identity. Instead of calling Microsoft Graph, listen for Agent 365 agent provisioning events, read the agent identity ID from each event, and save an `AgentRegistration` in the agent directory. For event details, see the [Agent 365 developer documentation](https://learn.microsoft.com/en-us/microsoft-agent-365/developer/).

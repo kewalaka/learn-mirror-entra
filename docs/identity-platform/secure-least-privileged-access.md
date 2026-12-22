@@ -49,7 +49,7 @@ Any application that's been granted an **unused** or **reducible** permission is
 
 An unused permission is a permission that's been granted to an application but whose API or operation exposed by that permission isn't called by the application when used as intended.
 
-- **Example**: An application displays a list of files stored in the signed-in user's OneDrive by calling the Microsoft Graph API using the [Files.Read](/en-us/graph/permissions-reference) permission. However, the application has also been granted the [Calendars.Read](/en-us/graph/permissions-reference#calendars-permissions) permission, yet it provides no calendar features and doesn't call the Calendars API.
+- **Example**: An application displays a list of files stored in the signed-in user's OneDrive by calling the Microsoft Graph API using the [Files.Read](https://learn.microsoft.com/en-us/graph/permissions-reference) permission. However, the application has also been granted the [Calendars.Read](https://learn.microsoft.com/en-us/graph/permissions-reference#calendars-permissions) permission, yet it provides no calendar features and doesn't call the Calendars API.
 - **Security risk**: Unused permissions pose a *horizontal privilege escalation* security risk. An entity that exploits a security vulnerability in the application could use an unused permission to gain access to an API or operation not normally supported or allowed by the application when it's used as intended.
 - **Mitigation**: Remove any permission that isn't used in API calls made by the application.
 
@@ -57,13 +57,13 @@ An unused permission is a permission that's been granted to an application but w
 
 A reducible permission is a permission that has a lower-privileged counterpart that would still provide the application and its users the access they need to perform their required tasks.
 
-- **Example**: An application displays the signed-in user's profile information by calling the Microsoft Graph API, but doesn't support profile editing. However, the application has been granted the [User.ReadWrite.All](/en-us/graph/permissions-reference#user-permissions) permission. The *User.ReadWrite.All* permission is considered reducible here because the less permissive *User.Read.All* permission grants sufficient read-only access to user profile data.
+- **Example**: An application displays the signed-in user's profile information by calling the Microsoft Graph API, but doesn't support profile editing. However, the application has been granted the [User.ReadWrite.All](https://learn.microsoft.com/en-us/graph/permissions-reference#user-permissions) permission. The *User.ReadWrite.All* permission is considered reducible here because the less permissive *User.Read.All* permission grants sufficient read-only access to user profile data.
 - **Security risk**: Reducible permissions pose a *vertical privilege escalation* security risk. An entity that exploits a security vulnerability in the application could use the reducible permission for unauthorized access to data or to perform operations not normally allowed by that role of the entity.
 - **Mitigation**: Replace each reducible permission in the application with its least-permissive counterpart still enabling the intended functionality of the application.
 
 ## Use consent to control access to data
 
-Most applications require access to protected data, and the owner of that data needs to [consent](consent-types-developer) to that access. Consent can be granted in several ways, including by a tenant administrator who can consent for *all* users in a Microsoft Entra tenant, or by the application users themselves who can grant access.
+Most applications require access to protected data, and the owner of that data needs to [consent](consent-types-developer.md) to that access. Consent can be granted in several ways, including by a tenant administrator who can consent for *all* users in a Microsoft Entra tenant, or by the application users themselves who can grant access.
 
 Whenever an application that runs in a device requests access to protected data, the application should ask for the consent of the user before granting access to the protected data. The user is required to grant (or deny) consent for the requested permission before the application can progress.
 
@@ -75,7 +75,7 @@ Adhere to these guidelines during application development to help avoid making i
 
 - Fully understand the permissions required for the API calls that the application needs to make.
 - Understand the least privileged permission for each API call that the application needs to make using [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer).
-- Find the corresponding [permissions](/en-us/graph/permissions-reference) from least to most privileged.
+- Find the corresponding [permissions](https://learn.microsoft.com/en-us/graph/permissions-reference) from least to most privileged.
 - Remove any duplicate sets of permissions in cases where the application makes API calls that have overlapping permissions.
 - Apply only the least privileged set of permissions to the application by choosing the least privileged permission in the permission list.
 
@@ -86,7 +86,7 @@ Organizations often hesitate to modify running applications to avoid impacting t
 Make these standard practices in an organization to help make sure that deployed applications aren't overprivileged and don't become overprivileged over time:
 
 - Evaluate the API calls being made from the applications.
-- Use [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) and the [Microsoft Graph](/en-us/graph/overview) documentation for the required and least privileged permissions.
+- Use [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) and the [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview) documentation for the required and least privileged permissions.
 - Audit privileges that are granted to users or applications.
 - Update the applications with the least privileged permission set.
 - Review permissions regularly to make sure all authorized permissions are still relevant.

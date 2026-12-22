@@ -73,8 +73,8 @@ Foreach ($file in $Files) {
 
 Save the script in a file with the ".PS1" extension. Run this script as needed.
 
-To learn more about related Microsoft Entra Connect GDPR requirements, see [this article](reference-connect-user-privacy).
+To learn more about related Microsoft Entra Connect GDPR requirements, see [this article](reference-connect-user-privacy.md).
 
 ### Note about Domain controller logs
 
-If audit logging is enabled, this product may generate security logs for your Domain Controllers. To learn more about configuring audit policies, read this [article](/en-us/previous-versions/tn-archive/dd277403%28v=technet.10%29).
+If audit logging is enabled, this product may generate security logs for your Domain Controllers. To learn more about configuring audit policies, read this [article](https://learn.microsoft.com/en-us/previous-versions/tn-archive/dd277403%28v=technet.10%29).

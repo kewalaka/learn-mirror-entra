@@ -38,9 +38,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Managing multitenant environments can add another layer of complexity when it comes to keeping up with the ever-evolving security threats facing your enterprise. Navigating across multiple tenants can be time consuming and reduce the overall efficiency of security operations center (SOC) teams. Multitenant management in [Microsoft Defender XDR](/en-us/microsoft-365/security/defender/mto-overview) provides security operation teams with a single, unified view of all the tenants they manage. This view enables teams to quickly investigate incidents and perform advanced hunting across data from multiple tenants, improving their security operations.
+Managing multitenant environments can add another layer of complexity when it comes to keeping up with the ever-evolving security threats facing your enterprise. Navigating across multiple tenants can be time consuming and reduce the overall efficiency of security operations center (SOC) teams. Multitenant management in [Microsoft Defender XDR](https://learn.microsoft.com/en-us/microsoft-365/security/defender/mto-overview) provides security operation teams with a single, unified view of all the tenants they manage. This view enables teams to quickly investigate incidents and perform advanced hunting across data from multiple tenants, improving their security operations.
 
-[Microsoft Entra ID Governance](../../id-governance/identity-governance-overview) enables you to govern the access and lifecycle of the users who are members of the SOC teams and threat hunter teams. This document explores:
+[Microsoft Entra ID Governance](../../id-governance/identity-governance-overview.md) enables you to govern the access and lifecycle of the users who are members of the SOC teams and threat hunter teams. This document explores:
 
 - The controls you can put in place for SOC teams to securely access resources across tenants.
 - Example topologies for how you can implement your lifecycle and access controls.
@@ -54,11 +54,11 @@ Microsoft Entra provides the controls needed to govern the lifecycle of a SOC us
 
 **Entitlement management, through access packages and connected organizations** allows the target tenant administrator to define collections of resources (ex: app roles, directory roles, and groups) that users from the source tenant can request access to. If the user is approved for the resources they need, but don't yet have a B2B account, entitlement management will automatically create a B2B account for the user in the target tenant. When they don't have any remaining entitlements in the target tenant, their B2B account will automatically be removed. Entitlement management can be used both within an organization and across organizations.
 
-For more information, see [entitlement management and connected organizations](../../id-governance/entitlement-management-organization).
+For more information, see [entitlement management and connected organizations](../../id-governance/entitlement-management-organization.md).
 
 **Cross-tenant synchronization** allows the source tenant to automate creating, updating, and deleting B2B users across tenants in an organization.
 
-For more information, see [cross-tenant synchronization](cross-tenant-synchronization-overview).
+For more information, see [cross-tenant synchronization](cross-tenant-synchronization-overview.md).
 
 **Comparing entitlement management and cross-tenant synchronization**
 
@@ -78,13 +78,13 @@ You can use entitlement management and cross-tenant access policies to control a
 
 Assigning Microsoft Entra roles through entitlement management access packages helps to efficiently manage role assignments at scale and improves the role assignment lifecycle. It provides a flexible request and approval process for gaining access to directory roles, app roles, and groups while also enabling automatic assignment to resources based on user attributes.
 
-For more information, see [entitlement management overview](../../id-governance/entitlement-management-overview).
+For more information, see [entitlement management overview](../../id-governance/entitlement-management-overview.md).
 
 **Cross-tenant access policies**
 
 External identities cross-tenant access settings manage how you collaborate with other Microsoft Entra organizations through B2B collaboration. These settings determine both the level of inbound access users in external Microsoft Entra organizations have to your resources, and the level of outbound access your users have to external organizations.
 
-For more information, see [cross-tenant access overview](../../external-id/cross-tenant-access-overview).
+For more information, see [cross-tenant access overview](../../external-id/cross-tenant-access-overview.md).
 
 ## Deployment topologies
 
@@ -94,19 +94,19 @@ This section describes how you can use tools such as cross-tenant synchronizatio
 
 In topology 1, the source tenant configures entitlement management and cross-tenant synchronization to provision users into the target tenant. Then, the administrator of the target tenant configures access packages to provide access to the necessary directory roles, group, and app roles in the target tenant.
 
-[![Diagram that shows topology 1. Cross-tenant synchronization pushes users across tenants and entitlement management gives access to roles.](media/defender-xdr-entra-mto/mto-defender-topology-1.png)](media/defender-xdr-entra-mto/mto-defender-topology-1.png#lightbox)
+[![Diagram that shows topology 1. Cross-tenant synchronization pushes users across tenants and entitlement management gives access to roles.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/defender-xdr-entra-mto/mto-defender-topology-1.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/defender-xdr-entra-mto/mto-defender-topology-1.png#lightbox)
 
 **Steps to configure topology 1**
 
-1. In the source tenant, configure [cross-tenant synchronization](cross-tenant-synchronization-overview) to provision internal accounts in the source tenant as external accounts in the target tenant.
+1. In the source tenant, configure [cross-tenant synchronization](cross-tenant-synchronization-overview.md) to provision internal accounts in the source tenant as external accounts in the target tenant.
 
-    As users are assigned to the cross-tenant synchronization service principal, they'll automatically be provisioned into the target tenant. As they're removed from the configuration, they'll automatically be deprovisioned. As part of your attribute mappings, you can add a new mapping of type constant to provision a [directory extension](cross-tenant-synchronization-directory-extensions) attribute on the user to indicate that they're a SOC administrator. Alternatively, if you have an attribute such as department that you can rely on for this step, you can skip creating the extension. This attribute will be used in the target tenant to provide them with access to the necessary roles.
+    As users are assigned to the cross-tenant synchronization service principal, they'll automatically be provisioned into the target tenant. As they're removed from the configuration, they'll automatically be deprovisioned. As part of your attribute mappings, you can add a new mapping of type constant to provision a [directory extension](cross-tenant-synchronization-directory-extensions.md) attribute on the user to indicate that they're a SOC administrator. Alternatively, if you have an attribute such as department that you can rely on for this step, you can skip creating the extension. This attribute will be used in the target tenant to provide them with access to the necessary roles.
 2. In the source tenant, create an access package that includes the cross-tenant synchronization service principal as a resource.
 
     As users are granted access to the package, they'll be assigned to the cross-tenant synchronization service principal. Ensure that you set up periodic access reviews of the access package or time-limit the assignments to ensure that only the users that need access to the target tenant continue to have access.
-3. In the target tenant, [create access packages](../../id-governance/entitlement-management-access-package-create) to provide the necessary roles for investigating an incident.
+3. In the target tenant, [create access packages](../../id-governance/entitlement-management-access-package-create.md) to provide the necessary roles for investigating an incident.
 
-    We recommend one [autoassigned](../../id-governance/entitlement-management-access-package-auto-assignment-policy) access package to provide the Security Reader role and one request-based package for the Security Operator and Security Administrator roles.
+    We recommend one [autoassigned](../../id-governance/entitlement-management-access-package-auto-assignment-policy.md) access package to provide the Security Reader role and one request-based package for the Security Operator and Security Administrator roles.
 
 After you've completed the setup, SOC users can navigate to myaccess.microsoft.com to request time-limited access to the necessary access packages in the source tenant. After approval, they'll automatically be provisioned into the target tenants with the Security Reader role. They can then request additional access in any tenants where they need the Security Operator or Security Administrator roles. When their access period is over or they're removed as part of an access review, they'll be deprovisioned from all the target tenants they don't need access to anymore.
 
@@ -114,11 +114,11 @@ After you've completed the setup, SOC users can navigate to myaccess.microsoft.c
 
 In topology 2 the target tenant administrator defines the access packages and resources that the source users can request access to. If the source tenant administrator would like to restrict which of their users can access the target tenant, you can use a cross-tenant access policy coupled with an access package to block all access to the target tenant, except for users that are part of a group that is included in an access package in the home tenant.
 
-[![Diagram that shows topology 2. Entitlement connected organizations enable users to request access to the target tenant and get provisioned to the necessary roles in the target tenant.](media/defender-xdr-entra-mto/mto-defender-topology-2.png)](media/defender-xdr-entra-mto/mto-defender-topology-2.png#lightbox)
+[![Diagram that shows topology 2. Entitlement connected organizations enable users to request access to the target tenant and get provisioned to the necessary roles in the target tenant.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/defender-xdr-entra-mto/mto-defender-topology-2.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/defender-xdr-entra-mto/mto-defender-topology-2.png#lightbox)
 
 **Steps to configure topology 2**
 
-1. In the target tenant, add the source tenant as a [connected organization](../../id-governance/entitlement-management-organization).
+1. In the target tenant, add the source tenant as a [connected organization](../../id-governance/entitlement-management-organization.md).
 
     This setting allows the target tenant administrator to make access packages available to the source tenant.
 2. In the target tenant, create an access package that provides the Security Reader, Security Administrator, and Security Operator roles.
@@ -138,11 +138,11 @@ If a user needs access to several tenants at one time, topology 1 makes it easy 
 
 Actions performed by a SOC analyst in Microsoft Entra are audited in the Microsoft Entra tenant that they're working in. Organizations can maintain an audit trail of actions performed, generate alerts when specific actions are performed, and analyze actions performed by pushing audit logs into Azure Monitor.
 
-For more information, see [integrate activity logs with Azure Monitor logs](../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs).
+For more information, see [integrate activity logs with Azure Monitor logs](../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md).
 
 Actions performed by a SOC analyst in Microsoft Defender for Cloud are also audited.
 
-For more information, see [audit log activities](/en-us/purview/audit-log-activities).
+For more information, see [audit log activities](https://learn.microsoft.com/en-us/purview/audit-log-activities).
 
 **Scaling deployment with PowerShell / APIs**
 
@@ -150,9 +150,9 @@ Every step that is configured through the user interface in Microsoft Entra has 
 
 | Capability | Microsoft Graph API | PowerShell |
 | --- | --- | --- |
-| Cross-tenant synchronization | [Link](cross-tenant-synchronization-configure-graph?tabs=ms-graph) | [Link](cross-tenant-synchronization-configure-graph?tabs=ms-powershell) |
-| Entitlement management | [Link](/en-us/graph/tutorial-access-package-api) | [Link](/en-us/powershell/microsoftgraph/tutorial-entitlement-management) |
-| Cross-tenant access policies | [Link](/en-us/graph/api/resources/crosstenantaccesspolicy-overview) | [Link](/en-us/powershell/module/microsoft.graph.identity.signins/new-mgpolicycrosstenantaccesspolicypartner) |
+| Cross-tenant synchronization | [Link](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure-graph?tabs=ms-graph) | [Link](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure-graph?tabs=ms-powershell) |
+| Entitlement management | [Link](https://learn.microsoft.com/en-us/graph/tutorial-access-package-api) | [Link](https://learn.microsoft.com/en-us/powershell/microsoftgraph/tutorial-entitlement-management) |
+| Cross-tenant access policies | [Link](https://learn.microsoft.com/en-us/graph/api/resources/crosstenantaccesspolicy-overview) | [Link](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/new-mgpolicycrosstenantaccesspolicypartner) |
 
 **Role-based access control**
 
@@ -161,4 +161,4 @@ Configuring the capabilities described in topology 1 and topology 2 require the 
 - Configuring cross-tenant access settings - Security Administrator
 - Configuring cross-tenant synchronization - Hybrid Identity Administrator
 - Configuring entitlement management - Identity Governance Administrator
-- [Microsoft Defender](/en-us/microsoft-365/security/defender/m365d-permissions) supports both built-in roles such as Security Reader, Security Administrator, and Security Operator and custom roles.
+- [Microsoft Defender](https://learn.microsoft.com/en-us/microsoft-365/security/defender/m365d-permissions) supports both built-in roles such as Security Reader, Security Administrator, and Security Operator and custom roles.

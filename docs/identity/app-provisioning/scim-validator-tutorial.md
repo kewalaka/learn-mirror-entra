@@ -40,7 +40,7 @@ This tutorial describes how to use the Microsoft Entra SCIM Validator to validat
 
 Note
 
-Use the Microsoft Entra SCIM Validator to test your endpoint while you build it. It isn't the validation that Microsoft Entra App Gallery onboarding requires. To publish a user provisioning integration to the gallery, run the Azure Logic Apps validation template and submit the results. For more information, see [Validate user provisioning for Microsoft Entra App Gallery](../enterprise-apps/validate-user-provisioning-app-gallery).
+Use the Microsoft Entra SCIM Validator to test your endpoint while you build it. It isn't the validation that Microsoft Entra App Gallery onboarding requires. To publish a user provisioning integration to the gallery, run the Azure Logic Apps validation template and submit the results. For more information, see [Validate user provisioning for Microsoft Entra App Gallery](../enterprise-apps/validate-user-provisioning-app-gallery.md).
 
 In this tutorial, you learn how to:
 
@@ -51,7 +51,7 @@ In this tutorial, you learn how to:
 ## Prerequisites
 
 - A Microsoft Entra account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- A SCIM endpoint that conforms to the SCIM 2.0 standard and meets the provision service requirements. To learn more, see [Tutorial: Develop and plan provisioning for a SCIM endpoint in Microsoft Entra ID](use-scim-to-provision-users-and-groups).
+- A SCIM endpoint that conforms to the SCIM 2.0 standard and meets the provision service requirements. To learn more, see [Tutorial: Develop and plan provisioning for a SCIM endpoint in Microsoft Entra ID](use-scim-to-provision-users-and-groups.md).
 
 ## Select a testing method
 
@@ -60,7 +60,7 @@ The first step is to select a testing method to validate your SCIM endpoint.
 1. Open your web browser and navigate to the SCIM Validator: https://scimvalidator.microsoft.com/.
 2. Select one of the three test options. You can use default attributes, automatically discover the schema, or upload a schema.
 
-    [![Screenshot of SCIM Validator main page.](media/scim-validator-tutorial/scim-validator.png)](media/scim-validator-tutorial/scim-validator.png#lightbox)
+    [![Screenshot of SCIM Validator main page.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/scim-validator-tutorial/scim-validator.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/scim-validator-tutorial/scim-validator.png#lightbox)
 
 **Use default attributes** - The system provides the default attributes, and you modify them to meet your need.
 
@@ -72,11 +72,11 @@ The first step is to select a testing method to validate your SCIM endpoint.
 
 Now that you've selected a testing method, the next step is to configure it.
 
-[![Screenshot of SCIM Validator attributes page.](media/scim-validator-tutorial/scim-validator-attributes.png)](media/scim-validator-tutorial/scim-validator-attributes.png#lightbox)
+[![Screenshot of SCIM Validator attributes page.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/scim-validator-tutorial/scim-validator-attributes.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/scim-validator-tutorial/scim-validator-attributes.png#lightbox)
 
 1. If you're using the default attributes option, then fill in all of the indicated fields.
 2. If you're using the discover schema option, then enter the SCIM endpoint URL and token.
-3. If you're uploading a schema, then select your .json file to upload. The option accepts a .json file exported from your sample app on the Microsoft Entra admin center. To learn how to export a schema, see [How-to: Export provisioning configuration and roll back to a known good state](export-import-provisioning-configuration#export-your-provisioning-configuration).
+3. If you're uploading a schema, then select your .json file to upload. The option accepts a .json file exported from your sample app on the Microsoft Entra admin center. To learn how to export a schema, see [How-to: Export provisioning configuration and roll back to a known good state](export-import-provisioning-configuration.md#export-your-provisioning-configuration).
 
 Note
 
@@ -98,7 +98,7 @@ Finally, you need to test and validate your endpoint.
 3. Select the **show details** tab and review and fix issues.
 4. Continue to test your schema until all tests pass.
 
-    [![Screenshot of SCIM Validator results page.](media/scim-validator-tutorial/scim-validator-results.png)](media/scim-validator-tutorial/scim-validator-results.png#lightbox)
+    [![Screenshot of SCIM Validator results page.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/scim-validator-tutorial/scim-validator-results.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/scim-validator-tutorial/scim-validator-results.png#lightbox)
 
 ### Note validations performed by SCIM Validator
 

@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 The following documentation is specific to monitoring Active Directory Domain Services with Microsoft Entra Connect Health. The supported versions of AD DS are Windows Server 2016, 2019, 2022, and 2025.
 
-For more information on monitoring AD FS with Microsoft Entra Connect Health, see [Using Microsoft Entra Connect Health with AD FS](how-to-connect-health-adfs). Additionally, for information on monitoring Microsoft Entra Connect (Sync) with Microsoft Entra Connect Health see [Using Microsoft Entra Connect Health for Sync](how-to-connect-health-sync).
+For more information on monitoring AD FS with Microsoft Entra Connect Health, see [Using Microsoft Entra Connect Health with AD FS](how-to-connect-health-adfs.md). Additionally, for information on monitoring Microsoft Entra Connect (Sync) with Microsoft Entra Connect Health see [Using Microsoft Entra Connect Health for Sync](how-to-connect-health-sync.md).
 
 Open [Microsoft Entra Connect Health](https://aka.ms/aadconnecthealth), select **AD DS services**, and then select a service. The service page provides:
 
@@ -45,7 +45,7 @@ Open [Microsoft Entra Connect Health](https://aka.ms/aadconnecthealth), select *
 - Summary cards for domain controllers, replication status, and alerts.
 - Performance charts for LDAP successful binds, NTLM authentications, and Kerberos authentications.
 
-[![Screenshot of the Connect Health AD DS service overview with callouts for forest details, the domain controller list, and replication status.](media/how-to-connect-health-adds/connect-health-adds-overview.png)](media/how-to-connect-health-adds/connect-health-adds-overview.png#lightbox)
+[![Screenshot of the Connect Health AD DS service overview with callouts for forest details, the domain controller list, and replication status.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adds/connect-health-adds-overview.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adds/connect-health-adds-overview.png#lightbox)
 
 ## Alerts for Microsoft Entra Connect Health for AD DS
 
@@ -69,16 +69,16 @@ Select a replication error to open the **Replication Error Details** panel. The 
 
 The service page shows 24-hour graphical trends for three default performance counters: LDAP successful binds, NTLM authentications, and Kerberos authentications. Compare the charts to identify authentication-volume changes, and then select **View detailed monitoring** for a metric to open a larger view and change the time range.
 
-[![Screenshot of Connect Health AD DS monitoring with callouts for comparing LDAP, NTLM, and Kerberos trends and opening detailed monitoring.](media/how-to-connect-health-adds/connect-health-adds-performance-monitoring.png)](media/how-to-connect-health-adds/connect-health-adds-performance-monitoring.png#lightbox)
+[![Screenshot of Connect Health AD DS monitoring with callouts for comparing LDAP, NTLM, and Kerberos trends and opening detailed monitoring.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adds/connect-health-adds-performance-monitoring.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adds/connect-health-adds-performance-monitoring.png#lightbox)
 
 Select **View all Performance Metrics** to open the full collection. Use **Manage counters** to select the metrics you want to display, drag charts to reorder them, and select a chart to compare data for monitored domain controllers over the available time ranges.
 
 ## Related links
 
-- [Microsoft Entra Connect Health](whatis-azure-ad-connect)
-- [Microsoft Entra Connect Health Agent Installation](how-to-connect-health-agent-install)
-- [Microsoft Entra Connect Health Operations](how-to-connect-health-operations)
-- [Using Microsoft Entra Connect Health with AD FS](how-to-connect-health-adfs)
-- [Using Microsoft Entra Connect Health for sync](how-to-connect-health-sync)
-- [Microsoft Entra Connect Health FAQ](reference-connect-health-faq)
-- [Microsoft Entra Connect Health Version History](reference-connect-health-version-history)
+- [Microsoft Entra Connect Health](whatis-azure-ad-connect.md)
+- [Microsoft Entra Connect Health Agent Installation](how-to-connect-health-agent-install.md)
+- [Microsoft Entra Connect Health Operations](how-to-connect-health-operations.md)
+- [Using Microsoft Entra Connect Health with AD FS](how-to-connect-health-adfs.md)
+- [Using Microsoft Entra Connect Health for sync](how-to-connect-health-sync.md)
+- [Microsoft Entra Connect Health FAQ](reference-connect-health-faq.md)
+- [Microsoft Entra Connect Health Version History](reference-connect-health-version-history.md)

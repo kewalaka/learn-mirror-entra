@@ -57,31 +57,31 @@ This check inspects the last 30 days of sign-in activity for each agent identity
 
 **Remediation action**
 
-- [Authenticate users in interactive agents](/en-us/entra/agent-id/interactive-agent-authentication-authorization-flow)
-- [Request delegated user authorization for interactive agents](/en-us/entra/agent-id/grant-agent-access-microsoft-365)
-- [Agent users in Microsoft Entra Agent ID](/en-us/entra/agent-id/agent-users)
-- [Microsoft Entra Agent ID overview](/en-us/entra/agent-id/what-is-microsoft-entra-agent-id)
-- [Sign-in logs in Microsoft Entra ID](/en-us/entra/identity/monitoring-health/concept-sign-ins)
+- [Authenticate users in interactive agents](../agent-id/aspnet-core-call-custom-api-as-user.md)
+- [Request delegated user authorization for interactive agents](../agent-id/grant-agent-access-microsoft-365.md)
+- [Agent users in Microsoft Entra Agent ID](../agent-id/agent-users.md)
+- [Microsoft Entra Agent ID overview](../agent-id/what-is-microsoft-entra-agent-id.md)
+- [Sign-in logs in Microsoft Entra ID](../identity/monitoring-health/concept-sign-ins.md)
 
 ### Conditional Access policies cover both agent identities and agents' user accounts
 
 When an organization deploys AI agents, those agents acquire access tokens to access organizational resources on every interaction, but without an interactive user session and device, location, or MFA signals that classic Conditional Access uses to make trust decisions for human users. Microsoft Entra Agent ID introduces two distinct identity types:
 
-- An [agent identity](/en-us/entra/agent-id/agent-identities): An identity account within Microsoft Entra ID that provides unique identification and authentication capabilities for AI agents.
-- An [agent's user account](/en-us/entra/agent-id/agent-users): An optional account that pairs 1:1 with an agent identity when the agent must access systems that require a user object.
+- An [agent identity](../agent-id/agent-identities.md): An identity account within Microsoft Entra ID that provides unique identification and authentication capabilities for AI agents.
+- An [agent's user account](../agent-id/agent-users.md): An optional account that pairs 1:1 with an agent identity when the agent must access systems that require a user object.
 
 Conditional Access treats both agent identity objects as separate principal types. So a policy that targets agent identities can't target an agent's user account, and vice versa. A tenant that enables agent workloads without at least one Conditional Access policy enforcing block-unless-approved has no enforcement boundary on autonomous AI access. Every token request from an agent identity or agent's user account is allowed by default. Threat actors seek to exploit this type of failure mode when they compromise a single agent identity or its backing agent's user account and pivot through the resources that identity can reach.
 
 **Remediation action**
 
-- [Conditional Access for Agent ID (Preview)](/en-us/entra/identity/conditional-access/agent-id)
-- [Identity Protection signals for agents](/en-us/entra/id-protection/concept-risky-agents)
-- [Filter for applications in Conditional Access](/en-us/entra/identity/conditional-access/concept-filter-for-applications)
-- [Custom security attributes in Microsoft Entra ID](/en-us/entra/fundamentals/custom-security-attributes-add)
+- [Conditional Access for Agent ID (Preview)](../identity/conditional-access/agent-id.md)
+- [Identity Protection signals for agents](../id-protection/concept-risky-agents.md)
+- [Filter for applications in Conditional Access](../identity/conditional-access/concept-filter-for-applications.md)
+- [Custom security attributes in Microsoft Entra ID](custom-security-attributes-add.md)
 
 ### Risk-based Conditional Access blocks risky agent identities
 
-When an organization enables AI agents in Microsoft Entra, [agent identities](/en-us/entra/agent-id/agent-identities) can access tokens to access organizational resources without an interactive user session and device, location, or MFA signals that classic Conditional Access uses to make trust decisions for human users. Microsoft Entra ID Protection for agents continuously evaluates each agent's behavior and emits a risk level that is driven by signals such as:
+When an organization enables AI agents in Microsoft Entra, [agent identities](../agent-id/agent-identities.md) can access tokens to access organizational resources without an interactive user session and device, location, or MFA signals that classic Conditional Access uses to make trust decisions for human users. Microsoft Entra ID Protection for agents continuously evaluates each agent's behavior and emits a risk level that is driven by signals such as:
 
 - Unfamiliar resource access (the agent reaches outside its established patterns)
 - Sign-in spikes (token replay or automation abuse)
@@ -93,8 +93,8 @@ Without a Conditional Access policy that consumes the risk level and blocks toke
 
 **Remediation action**
 
-- [ID Protection for agents](/en-us/entra/id-protection/concept-risky-agents)
-- [Conditional Access for agent identities](/en-us/entra/identity/conditional-access/agent-id)
+- [ID Protection for agents](../id-protection/concept-risky-agents.md)
+- [Conditional Access for agent identities](../identity/conditional-access/agent-id.md)
 
 ### Custom security attributes for agent identities are present
 
@@ -110,15 +110,15 @@ Policies that target all agent identities without attribute filters may still pr
 
 **Remediation action**
 
-- [Conditional Access for agent identities](/en-us/entra/identity/conditional-access/agent-id)
-- [Add or deactivate custom security attributes in Microsoft Entra ID](/en-us/entra/fundamentals/custom-security-attributes-add)
-- [Assign custom security attributes to an application](/en-us/entra/identity/enterprise-apps/custom-security-attributes-apps)
-- [Manage custom security attribute assignments using Microsoft Graph](/en-us/graph/custom-security-attributes-examples)
-- [Filter for applications in Conditional Access](/en-us/entra/identity/conditional-access/concept-filter-for-applications)
+- [Conditional Access for agent identities](../identity/conditional-access/agent-id.md)
+- [Add or deactivate custom security attributes in Microsoft Entra ID](custom-security-attributes-add.md)
+- [Assign custom security attributes to an application](../identity/enterprise-apps/custom-security-attributes-apps.md)
+- [Manage custom security attribute assignments using Microsoft Graph](https://learn.microsoft.com/en-us/graph/custom-security-attributes-examples)
+- [Filter for applications in Conditional Access](../identity/conditional-access/concept-filter-for-applications.md)
 
 ### Identity governance for agent identity sponsors is configured
 
-Microsoft Entra Agent ID requires every [agent identity](/en-us/entra/agent-id/agent-identities) and [agent identity blueprint](/en-us/entra/agent-id/agent-blueprint) to have at least one sponsor. A sponsor is a human user, or supported group, that holds business accountability for the agent's lifecycle, such as deciding when the agent is no longer needed, approving extensions when access expires, and authorizing suspension during incidents. A sponsor is different from an owner, which designates the human users responsible for technical operations and incident response.
+Microsoft Entra Agent ID requires every [agent identity](../agent-id/agent-identities.md) and [agent identity blueprint](../agent-id/agent-blueprint.md) to have at least one sponsor. A sponsor is a human user, or supported group, that holds business accountability for the agent's lifecycle, such as deciding when the agent is no longer needed, approving extensions when access expires, and authorizing suspension during incidents. A sponsor is different from an owner, which designates the human users responsible for technical operations and incident response.
 
 Sponsorship is the entry point for identity governance:
 
@@ -130,15 +130,15 @@ Without an assigned sponsor, agent identities can't be properly governed. An age
 
 **Remediation action**
 
-- [Administrative relationships in Microsoft Entra Agent ID](/en-us/entra/agent-id/agent-owners-sponsors-managers)
-- [Governing agent identities](/en-us/entra/id-governance/agent-id-governance-overview)
-- [Agent identity sponsor tasks in Lifecycle Workflows](/en-us/entra/id-governance/agent-sponsor-tasks)
-- [Access packages for agent identities](/en-us/entra/agent-id/agent-access-packages)
-- [Create an access package in entitlement management](/en-us/entra/id-governance/entitlement-management-access-package-create)
+- [Administrative relationships in Microsoft Entra Agent ID](../agent-id/agent-owners-sponsors-managers.md)
+- [Governing agent identities](../id-governance/agent-id-governance-overview.md)
+- [Agent identity sponsor tasks in Lifecycle Workflows](../id-governance/agent-sponsor-tasks.md)
+- [Access packages for agent identities](../agent-id/agent-access-packages.md)
+- [Create an access package in entitlement management](../id-governance/entitlement-management-access-package-create.md)
 
 ### Agent identities and blueprint principals have assigned technical owners and no disabled agents remain in the directory
 
-Microsoft Entra Agent ID introduced two identity types: [agent identities](/en-us/entra/agent-id/agent-identities) and [agent identity blueprint principals](/en-us/entra/agent-id/agent-blueprint). These identity objects derive from service principals, and so carry the same requirements and best practices for ownership, lifecycle management, and cleanup as any service principal. Blueprint principals are the provisioning surface from which agent identities are created and can hold grants that propagate to child agents. Having a designated owner for these objects helps in two important areas of agent identity management:
+Microsoft Entra Agent ID introduced two identity types: [agent identities](../agent-id/agent-identities.md) and [agent identity blueprint principals](../agent-id/agent-blueprint.md). These identity objects derive from service principals, and so carry the same requirements and best practices for ownership, lifecycle management, and cleanup as any service principal. Blueprint principals are the provisioning surface from which agent identities are created and can hold grants that propagate to child agents. Having a designated owner for these objects helps in two important areas of agent identity management:
 
 - Risks are contained and investigated by a responsible party
 - Disabled objects don't introduce dormant privileges
@@ -149,10 +149,10 @@ When an agent identity or agent identity blueprint is disabled, it can't acquire
 
 **Remediation action**
 
-- [Administrative relationships in Microsoft Entra Agent ID](/en-us/entra/agent-id/agent-owners-sponsors-managers)
-- [Manage agent identities in your organization](/en-us/entra/agent-id/manage-agent-identities-admin)
-- [Governing agent identities](/en-us/entra/id-governance/agent-id-governance-overview)
-- [Manage agents in end-user experience](/en-us/entra/agent-id/manage-agent-identities-end-user)
+- [Administrative relationships in Microsoft Entra Agent ID](../agent-id/agent-owners-sponsors-managers.md)
+- [Manage agent identities in your organization](../agent-id/manage-agent-identities-admin.md)
+- [Governing agent identities](../id-governance/agent-id-governance-overview.md)
+- [Manage agents in end-user experience](../agent-id/manage-agent-identities-end-user.md)
 
 ### AI administrative roles have assigned principals
 
@@ -168,5 +168,5 @@ Threat actors exploit this gap by targeting the AI control plane directly. They 
 
 **Remediation action**
 
-- [Assign a Microsoft Entra ID role via the admin center](/en-us/entra/identity/role-based-access-control/manage-roles-portal)
-- [Create a PIM-eligible assignment for a Microsoft Entra ID role](/en-us/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user)
+- [Assign a Microsoft Entra ID role via the admin center](../identity/role-based-access-control/manage-roles-portal.md)
+- [Create a PIM-eligible assignment for a Microsoft Entra ID role](../id-governance/privileged-identity-management/pim-how-to-add-role-to-user.md)

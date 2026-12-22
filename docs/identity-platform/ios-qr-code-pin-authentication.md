@@ -34,10 +34,10 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 QR code authentication method enables frontline workers to sign in quickly and easily in apps on shared device. Users are able to use unique QR code provided by their admins and enter their PIN to sign in, eliminating the need to enter usernames and passwords.
 
-You can use QR code web sign-in experience available at *login.microsoft.com*. This user entry point doesn't require any developer changes. Users select **Sign in options** &gt; **Sign in to an organization** &gt; **Sign in with a QR code**. You can optimize QR code sign-in experience by providing the entry point at your sign in page, eliminating two user clicks. To take advantage of QR code authentication method, app developers and [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference) work together:
+You can use QR code web sign-in experience available at *login.microsoft.com*. This user entry point doesn't require any developer changes. Users select **Sign in options** &gt; **Sign in to an organization** &gt; **Sign in with a QR code**. You can optimize QR code sign-in experience by providing the entry point at your sign in page, eliminating two user clicks. To take advantage of QR code authentication method, app developers and [Authentication Policy Administrator](../identity/role-based-access-control/permissions-reference.md) work together:
 
 - App developers integrate QR code authentication's optimized entry point in their app using the Microsoft Authentication Library (MSAL) for iOS and macOS.
-- Authentication Policy Administrator configures the [authentication method](/en-us/entra/identity/authentication/how-to-authentication-qr-code) in Microsoft Entra ID.
+- Authentication Policy Administrator configures the [authentication method](../identity/authentication/how-to-authentication-qr-code.md) in Microsoft Entra ID.
 
 ## Configure your app to use QR code authentication
 
@@ -78,7 +78,7 @@ It's advised to call the `getDeviceInformationWithParameters` API in MSAL to fin
 
 By default, QR code authentication prompts users for camera permission every time they need to use the camera to scan a QR code.
 
-[![Screenshot of a how to allow camera access on iOS.](media/ios-qr-code-pin-authentication/allow-camera.png)](media/ios-qr-code-pin-authentication/allow-camera.png#lightbox)
+[![Screenshot of a how to allow camera access on iOS.](https://learn.microsoft.com/en-us/entra/identity-platform/media/ios-qr-code-pin-authentication/allow-camera.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/ios-qr-code-pin-authentication/allow-camera.png#lightbox)
 
 Administrators can suppress this behavior and skip the request for camera permission. To configure the request, set the following SSO extension configuration:
 
@@ -86,7 +86,7 @@ Administrators can suppress this behavior and skip the request for camera permis
 - **Type**: Integer
 - **Value**: 1 or 0. This value is set to 0 by default.
 
-The location is the same as where you can configure preferred\_auth\_method. For more information about SSO extension configuration, see [More configuration options for Microsoft Enterprise SSO plug-in for Apple devices](/en-us/entra/identity-platform/apple-sso-plugin#more-configuration-options).
+The location is the same as where you can configure preferred\_auth\_method. For more information about SSO extension configuration, see [More configuration options for Microsoft Enterprise SSO plug-in for Apple devices](apple-sso-plugin.md#more-configuration-options).
 
 Note
 

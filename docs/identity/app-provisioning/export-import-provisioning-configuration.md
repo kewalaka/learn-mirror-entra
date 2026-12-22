@@ -47,7 +47,7 @@ In this article, you learn how to:
 
 To export your configuration:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** and choose your application.
 3. In the left navigation pane, select **Provisioning**. Under **Manage**, select **Attribute Mapping**. Select the **Advanced Options** dropdown, and then select **Edit schema**. The schema editor opens.
 4. Select download in the command bar at the top of the page to download your schema.
@@ -58,8 +58,8 @@ Exporting and saving your configuration allows you to roll back to a previous ve
 
 Some things to consider when rolling back to a previous configuration:
 
-- Users are evaluated again to determine if they should be in scope. If the scoping filters have changed, a user isn't in scope anymore because they're disabled. While the behavior is the desired in most cases, there are times where you may want to prevent it. To prevent the behavior, use the [skip out of scope deletions](skip-out-of-scope-deletions) functionality.
-- Changing your provisioning configuration restarts the service and triggers an [initial cycle](how-provisioning-works#provisioning-cycles-initial-and-incremental).
+- Users are evaluated again to determine if they should be in scope. If the scoping filters have changed, a user isn't in scope anymore because they're disabled. While the behavior is the desired in most cases, there are times where you may want to prevent it. To prevent the behavior, use the [skip out of scope deletions](skip-out-of-scope-deletions.md) functionality.
+- Changing your provisioning configuration restarts the service and triggers an [initial cycle](how-provisioning-works.md#provisioning-cycles-initial-and-incremental).
 
 ## Export and import your provisioning configuration by using the Microsoft Graph API
 
@@ -70,14 +70,14 @@ You can use the Microsoft Graph API and the Microsoft Graph Explorer to export y
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com), and navigate to the Properties section of your provisioning application. For example, if you want to export your *Workday to AD User Provisioning application* mapping navigate to the Properties section of that app.
 2. In the Properties section of your provisioning app, copy the GUID value associated with the *Object ID* field. This value is also called the **ServicePrincipalId** of your App and it's used in Microsoft Graph Explorer operations.
 
-    ![Workday App Service Principal ID](media/export-import-provisioning-configuration/wd_export_01.png)
+    ![Workday App Service Principal ID](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/export-import-provisioning-configuration/wd_export_01.png)
 
 ### Step 2: Sign into Microsoft Graph Explorer
 
 1. Launch [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer)
-2. Select the "Sign-In with Microsoft" button and sign-in as at least an [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator).
+2. Select the "Sign-In with Microsoft" button and sign-in as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 
-    ![Microsoft Graph Sign-in](media/export-import-provisioning-configuration/wd_export_02.png)
+    ![Microsoft Graph Sign-in](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/export-import-provisioning-configuration/wd_export_02.png)
 3. Upon successful sign-in, you see the user account details in the left-hand pane.
 
 ### Step 3: Retrieve the Provisioning Job ID of the Provisioning App
@@ -90,7 +90,7 @@ In the Microsoft Graph Explorer, run the following GET query replacing [serviceP
 
 You get a response as shown. Copy the `id` attribute present in the response. This value is the **ProvisioningJobId** and is used to retrieve the underlying schema metadata.
 
-[![Provisioning Job ID](media/export-import-provisioning-configuration/wd_export_03.png)](media/export-import-provisioning-configuration/wd_export_03.png#lightbox)
+[![Provisioning Job ID](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/export-import-provisioning-configuration/wd_export_03.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/export-import-provisioning-configuration/wd_export_03.png#lightbox)
 
 ### Step 4: Download the Provisioning Schema
 
@@ -116,10 +116,10 @@ In the Microsoft Graph Explorer, configure the following PUT query, replacing [s
 
 In the "Request Body" tab, copy the contents of the JSON schema file.
 
-[![Request Body](media/export-import-provisioning-configuration/wd_export_04.png)](media/export-import-provisioning-configuration/wd_export_04.png#lightbox)
+[![Request Body](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/export-import-provisioning-configuration/wd_export_04.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/export-import-provisioning-configuration/wd_export_04.png#lightbox)
 
 In the "Request Headers" tab, add the Content-Type header attribute with value “application/json”
 
-[![Request Headers](media/export-import-provisioning-configuration/wd_export_05.png)](media/export-import-provisioning-configuration/wd_export_05.png#lightbox)
+[![Request Headers](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/export-import-provisioning-configuration/wd_export_05.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/export-import-provisioning-configuration/wd_export_05.png#lightbox)
 
 Select **Run Query** to import the new schema.

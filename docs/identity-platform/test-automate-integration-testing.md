@@ -32,43 +32,43 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Run automated integration tests - Microsoft identity platform
 
-As a developer, you want to run automated integration tests on the apps you develop. Calling your API protected by Microsoft identity platform (or other protected APIs such as [Microsoft Graph](/en-us/graph/)) in automated integration tests is a challenge. Microsoft Entra ID often requires an interactive user sign-in prompt, which is difficult to automate. This article describes how you can use a non-interactive flow, called [Resource Owner Password Credential Grant (ROPC)](v2-oauth-ropc), to automatically sign in users for testing.
+As a developer, you want to run automated integration tests on the apps you develop. Calling your API protected by Microsoft identity platform (or other protected APIs such as [Microsoft Graph](https://learn.microsoft.com/en-us/graph/)) in automated integration tests is a challenge. Microsoft Entra ID often requires an interactive user sign-in prompt, which is difficult to automate. This article describes how you can use a non-interactive flow, called [Resource Owner Password Credential Grant (ROPC)](v2-oauth-ropc.md), to automatically sign in users for testing.
 
-To prepare for your automated integration tests, create some test users, create and configure an app registration, and potentially make some configuration changes to your tenant. Some of these steps require admin privileges. [Create a separate test tenant](test-setup-environment) that you are an administrator of so you can safely and effectively run your automated integration tests.
+To prepare for your automated integration tests, create some test users, create and configure an app registration, and potentially make some configuration changes to your tenant. Some of these steps require admin privileges. [Create a separate test tenant](test-setup-environment.md) that you are an administrator of so you can safely and effectively run your automated integration tests.
 
 Warning
 
-Microsoft recommends that you *do not* use the ROPC flow in a production environment. Use a more trusted method such as the [authorization code flow](v2-oauth2-auth-code-flow). In most production scenarios, more secure alternatives are available and recommended. The ROPC flow requires a very high degree of trust in the application, and carries risks which aren't present in other authentication flows. You should only use this flow for testing purposes in a [separate test tenant](test-setup-environment), and only with test users.
+Microsoft recommends that you *do not* use the ROPC flow in a production environment. Use a more trusted method such as the [authorization code flow](v2-oauth2-auth-code-flow.md). In most production scenarios, more secure alternatives are available and recommended. The ROPC flow requires a very high degree of trust in the application, and carries risks which aren't present in other authentication flows. You should only use this flow for testing purposes in a [separate test tenant](test-setup-environment.md), and only with test users.
 
 Important
 
 - The Microsoft identity platform only supports ROPC within Microsoft Entra tenants, not personal accounts. This means that you must use a tenant-specific endpoint (`https://login.microsoftonline.com/{TenantId_or_Name}`) or the `organizations` endpoint.
 - Personal accounts that are invited to a Microsoft Entra tenant can't use ROPC.
 - Accounts that don't have passwords can't sign in with ROPC, which means features like SMS sign-in, FIDO, and the Authenticator app won't work with that flow.
-- If users need to use [multifactor authentication (MFA)](../identity/authentication/concept-mfa-howitworks) to sign in to the application, they are blocked instead.
-- ROPC isn't supported in [hybrid identity federation](../identity/hybrid/connect/whatis-fed) scenarios (for example, Microsoft Entra ID and Active Directory Federation Services (AD FS) used to authenticate on-premises accounts). If users are full-page redirected to an on-premises identity provider, Microsoft Entra ID isn't able to test the username and password against that identity provider. [Pass-through authentication](../identity/hybrid/connect/how-to-connect-pta) is supported with ROPC, however.
-- An exception to a hybrid identity federation scenario would be the following: Home Realm Discovery policy with *AllowCloudPasswordValidation* set to TRUE will enable ROPC flow to work for federated users when on-premises password is synced to cloud. For more information, see [Enable direct ROPC authentication of federated users for legacy applications](../identity/enterprise-apps/home-realm-discovery-policy#enable-direct-ropc-authentication-of-federated-users-for-legacy-applications).
+- If users need to use [multifactor authentication (MFA)](../identity/authentication/concept-mfa-howitworks.md) to sign in to the application, they are blocked instead.
+- ROPC isn't supported in [hybrid identity federation](../identity/hybrid/connect/whatis-fed.md) scenarios (for example, Microsoft Entra ID and Active Directory Federation Services (AD FS) used to authenticate on-premises accounts). If users are full-page redirected to an on-premises identity provider, Microsoft Entra ID isn't able to test the username and password against that identity provider. [Pass-through authentication](../identity/hybrid/connect/how-to-connect-pta.md) is supported with ROPC, however.
+- An exception to a hybrid identity federation scenario would be the following: Home Realm Discovery policy with *AllowCloudPasswordValidation* set to TRUE will enable ROPC flow to work for federated users when on-premises password is synced to cloud. For more information, see [Enable direct ROPC authentication of federated users for legacy applications](../identity/enterprise-apps/home-realm-discovery-policy.md#enable-direct-ropc-authentication-of-federated-users-for-legacy-applications).
 
 ## Create a separate test tenant
 
-Using the ROPC authentication flow is risky in a production environment, so [create a separate tenant](test-setup-environment#set-up-a-test-environment-in-a-separate-tenant) to test your applications. You can use an existing test tenant, but you need to be an admin in the tenant since some of the following steps require admin privileges.
+Using the ROPC authentication flow is risky in a production environment, so [create a separate tenant](test-setup-environment.md#set-up-a-test-environment-in-a-separate-tenant) to test your applications. You can use an existing test tenant, but you need to be an admin in the tenant since some of the following steps require admin privileges.
 
 ## Create and configure a key vault
 
-We recommend you securely store the test usernames and passwords as [secrets](/en-us/azure/key-vault/secrets/about-secrets) in Azure Key Vault. When you run the tests later, the tests run in the context of a security principal. The security principal is a Microsoft Entra user if you're running tests locally (for example, in Visual Studio or Visual Studio Code), or a service principal or managed identity if you're running tests in Azure Pipelines or another Azure resource. The security principal must have **Read** and **List** secrets permissions so the test runner can get the test usernames and passwords from your key vault. For more information, read [Authentication in Azure Key Vault](/en-us/azure/key-vault/general/authentication).
+We recommend you securely store the test usernames and passwords as [secrets](https://learn.microsoft.com/en-us/azure/key-vault/secrets/about-secrets) in Azure Key Vault. When you run the tests later, the tests run in the context of a security principal. The security principal is a Microsoft Entra user if you're running tests locally (for example, in Visual Studio or Visual Studio Code), or a service principal or managed identity if you're running tests in Azure Pipelines or another Azure resource. The security principal must have **Read** and **List** secrets permissions so the test runner can get the test usernames and passwords from your key vault. For more information, read [Authentication in Azure Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/general/authentication).
 
-1. [Create a new key vault](/en-us/azure/key-vault/general/quick-create-portal) if you don't have one already.
+1. [Create a new key vault](https://learn.microsoft.com/en-us/azure/key-vault/general/quick-create-portal) if you don't have one already.
 2. Take note of the **Vault URI** property value (similar to `https://<your-unique-keyvault-name>.vault.azure.net/`) which is used in the example test later in this article.
-3. [Assign an access policy](/en-us/azure/key-vault/general/assign-access-policy) for the security principal running the tests. Grant the user, service principal, or managed identity **Get** and **List** secrets permissions in the key vault.
+3. [Assign an access policy](https://learn.microsoft.com/en-us/azure/key-vault/general/assign-access-policy) for the security principal running the tests. Grant the user, service principal, or managed identity **Get** and **List** secrets permissions in the key vault.
 
 ## Create test users
 
-Create some test users in your tenant for testing. Since the test users aren't actual humans, we recommend you assign complex passwords and securely store these passwords as [secrets](/en-us/azure/key-vault/secrets/about-secrets) in Azure Key Vault.
+Create some test users in your tenant for testing. Since the test users aren't actual humans, we recommend you assign complex passwords and securely store these passwords as [secrets](https://learn.microsoft.com/en-us/azure/key-vault/secrets/about-secrets) in Azure Key Vault.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** and create one or more test user accounts in your directory.
-4. The example test later in this article uses a single test user. [Add the test username and password as secrets](/en-us/azure/key-vault/secrets/quick-create-portal) in the key vault you created previously. Add the username as a secret named "TestUserName" and the password as a secret named "TestPassword".
+4. The example test later in this article uses a single test user. [Add the test username and password as secrets](https://learn.microsoft.com/en-us/azure/key-vault/secrets/quick-create-portal) in the key vault you created previously. Add the username as a secret named "TestUserName" and the password as a secret named "TestPassword".
 
 ## Create and configure an app registration
 
@@ -76,7 +76,7 @@ Register an application that acts as your client app when calling APIs during te
 
 ### Register an application
 
-Create an app registration. You can follow the steps in the [app registration quickstart](quickstart-register-app#register-an-application) and take note of the **Application (client) ID**, which is used in the example test later in this article.
+Create an app registration. You can follow the steps in the [app registration quickstart](quickstart-register-app.md#register-an-application) and take note of the **Application (client) ID**, which is used in the example test later in this article.
 
 ### Enable your app for public client flows
 
@@ -120,11 +120,11 @@ Replace *{tenant}* with your tenant ID, *{your\_client\_ID}* with the client ID 
 
 ## Exclude test apps and users from your MFA policy
 
-Your tenant likely has a Conditional Access policy that [requires multifactor authentication (MFA) for all users](../identity/conditional-access/policy-all-users-mfa-strength), as recommended by Microsoft. MFA won't work with ROPC, so you need to exempt your test applications and test users from this requirement.
+Your tenant likely has a Conditional Access policy that [requires multifactor authentication (MFA) for all users](../identity/conditional-access/policy-all-users-mfa-strength.md), as recommended by Microsoft. MFA won't work with ROPC, so you need to exempt your test applications and test users from this requirement.
 
 To exclude user accounts:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select the Conditional Access policy that requires MFA.
 4. Select **Users or workload identities**.
@@ -144,8 +144,8 @@ To exclude a test application:
 
 Now that you're set up, you can write your automated tests. The following are tests for:
 
-1. .NET example code uses [Microsoft Authentication Library (MSAL)](msal-overview) and [xUnit](https://xunit.net/), a common testing framework.
-2. JavaScript example code uses [Microsoft Authentication Library (MSAL)](msal-overview) and [Playwright](https://playwright.dev/), a common testing framework.
+1. .NET example code uses [Microsoft Authentication Library (MSAL)](msal-overview.md) and [xUnit](https://xunit.net/), a common testing framework.
+2. JavaScript example code uses [Microsoft Authentication Library (MSAL)](msal-overview.md) and [Playwright](https://playwright.dev/), a common testing framework.
 
 # [.NET](#tab/dotnet)
 ### Set up your appsettings.json file
@@ -177,9 +177,9 @@ Add the client ID of the test app you previously created, the necessary scopes, 
 
 ### Set up your client for use across all your test classes
 
-Use [SecretClient()](/en-us/dotnet/api/azure.security.keyvault.secrets.secretclient) to get the test username and password secrets from Azure Key Vault. The code uses exponential back-off for retries in case Key Vault is being throttled.
+Use [SecretClient()](https://learn.microsoft.com/en-us/dotnet/api/azure.security.keyvault.secrets.secretclient) to get the test username and password secrets from Azure Key Vault. The code uses exponential back-off for retries in case Key Vault is being throttled.
 
-[DefaultAzureCredential()](/en-us/dotnet/api/azure.identity.defaultazurecredential) authenticates with Azure Key Vault by getting an access token from a service principal configured by environment variables or a managed identity (if the code is running on an Azure resource with a managed identity). If the code is running locally, `DefaultAzureCredential` uses the local user's credentials. Read more in the [Azure Identity client library](/en-us/dotnet/api/overview/azure/identity-readme#defaultazurecredential) content.
+[DefaultAzureCredential()](https://learn.microsoft.com/en-us/dotnet/api/azure.identity.defaultazurecredential) authenticates with Azure Key Vault by getting an access token from a service principal configured by environment variables or a managed identity (if the code is running on an Azure resource with a managed identity). If the code is running locally, `DefaultAzureCredential` uses the local user's credentials. Read more in the [Azure Identity client library](https://learn.microsoft.com/en-us/dotnet/api/overview/azure/identity-readme#defaultazurecredential) content.
 
 Use Microsoft Authentication Library (MSAL) to authenticate using the ROPC flow and get an access token. The access token is passed along as a bearer token in the HTTP request.
 
@@ -298,11 +298,11 @@ export const keyVaultConfig = {
 
 ### Initialize MSAL.js and fetch the user credentials from Key Vault
 
-Initialize the MSAL.js authentication context by instantiating a [PublicClientApplication](/en-us/javascript/api/%40azure/msal-node/publicclientapplication) with a [Configuration](/en-us/javascript/api/%40azure/msal-node/publicclientapplication#@azure-msal-node-publicclientapplication-constructor) object.The minimum required configuration property is the `clientID` of the application.
+Initialize the MSAL.js authentication context by instantiating a [PublicClientApplication](https://learn.microsoft.com/en-us/javascript/api/%40azure/msal-node/publicclientapplication) with a [Configuration](https://learn.microsoft.com/en-us/javascript/api/%40azure/msal-node/publicclientapplication#@azure-msal-node-publicclientapplication-constructor) object.The minimum required configuration property is the `clientID` of the application.
 
-Use [SecretClient()](/en-us/javascript/api/%40azure/keyvault-secrets/secretclient) to get the test username and password secrets from Azure Key Vault.
+Use [SecretClient()](https://learn.microsoft.com/en-us/javascript/api/%40azure/keyvault-secrets/secretclient) to get the test username and password secrets from Azure Key Vault.
 
-[DefaultAzureCredential()](/en-us/javascript/api/@azure/identity/defaultazurecredential) authenticates with Azure Key Vault by getting an access token from a service principal configured by environment variables or a managed identity (if the code is running on an Azure resource with a managed identity). If the code is running locally, `DefaultAzureCredential` uses the local user's credentials. Read more in the [Azure Identity client library](/en-us/javascript/api/%40azure/identity/defaultazurecredential) content.
+[DefaultAzureCredential()](https://learn.microsoft.com/en-us/javascript/api/@azure/identity/defaultazurecredential) authenticates with Azure Key Vault by getting an access token from a service principal configured by environment variables or a managed identity (if the code is running on an Azure resource with a managed identity). If the code is running locally, `DefaultAzureCredential` uses the local user's credentials. Read more in the [Azure Identity client library](https://learn.microsoft.com/en-us/javascript/api/%40azure/identity/defaultazurecredential) content.
 
 Use Microsoft Authentication Library (MSAL) to authenticate using the ROPC flow and get an access token. The access token is passed along as a bearer token in the HTTP request.
 

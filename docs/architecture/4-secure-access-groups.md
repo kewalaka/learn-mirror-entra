@@ -37,9 +37,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 Groups are part of an access control strategy. You can use Microsoft Entra security groups and Microsoft 365 Groups as the basis for securing access to resources. Use groups for the following access-control mechanisms:
 
 - Conditional Access policies
-    - [What is Conditional Access?](../identity/conditional-access/overview)
+    - [What is Conditional Access?](../identity/conditional-access/overview.md)
 - Entitlement management access packages
-    - [What is entitlement management?](../id-governance/entitlement-management-overview)
+    - [What is entitlement management?](../id-governance/entitlement-management-overview.md)
 - Access to Microsoft 365 resources, Microsoft Teams, and SharePoint sites
 
 Groups have the following roles:
@@ -56,7 +56,7 @@ This article is number 4 in a series of 10 articles. We recommend you review the
 
 To develop a group strategy to secure external access to your resources, consider the security posture that you want.
 
-Learn more: [Determine your security posture for external access](1-secure-access-posture)
+Learn more: [Determine your security posture for external access](1-secure-access-posture.md)
 
 ### Group creation
 
@@ -65,11 +65,11 @@ Determine who is granted permissions to create groups: Administrators, employees
 - Tenant members can create Microsoft Entra security groups
 - Internal and external users can join groups in your tenant
 - Users can create Microsoft 365 Groups
-- [Manage who can create Microsoft 365 Groups](/en-us/microsoft-365/solutions/manage-creation-of-groups?view=o365-worldwide&amp;preserve-view=true)
+- [Manage who can create Microsoft 365 Groups](https://learn.microsoft.com/en-us/microsoft-365/solutions/manage-creation-of-groups?view=o365-worldwide&preserve-view=true)
     - Use PowerShell to configure this setting
-- [Restrict your Microsoft Entra app to a set of users in a Microsoft Entra tenant](../identity-platform/howto-restrict-your-app-to-a-set-of-users)
-- [Set up self-service group management in Microsoft Entra ID](../identity/users/groups-self-service-management)
-- [Troubleshoot and resolve groups issues](../identity/users/groups-troubleshooting)
+- [Restrict your Microsoft Entra app to a set of users in a Microsoft Entra tenant](../identity-platform/howto-restrict-your-app-to-a-set-of-users.md)
+- [Set up self-service group management in Microsoft Entra ID](../identity/users/groups-self-service-management.md)
+- [Troubleshoot and resolve groups issues](../identity/users/groups-troubleshooting.md)
 
 ### Invitations to groups
 
@@ -89,9 +89,9 @@ Users are assigned to groups manually, based on user attributes in their user ob
 
 Dynamic groups have users or devices, but not both. To assign users to the dynamic group, add queries based on user attributes. The following screenshot has queries that add users to the group if they are finance department members.
 
-![Screenshot of options and entries under Dynamic membership rules.](media/secure-external-access/4-dynamic-membership-rules.png)
+![Screenshot of options and entries under Dynamic membership rules.](https://learn.microsoft.com/en-us/entra/architecture/media/secure-external-access/4-dynamic-membership-rules.png)
 
-Learn more: [Create or update a dynamic group in Microsoft Entra ID](../identity/users/groups-create-rule)
+Learn more: [Create or update a dynamic group in Microsoft Entra ID](../identity/users/groups-create-rule.md)
 
 ### Use groups for one function
 
@@ -135,20 +135,20 @@ Use Microsoft Entra security groups to assign:
     - Microsoft 365
     - Dynamics 365
     - Enterprise Mobility + Security
-    - See, [Assign or unassign licenses to a group in the Microsoft 365 admin center](/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&amp;preserve-view=true)
+    - See, [Assign or unassign licenses to a group in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&preserve-view=true)
 - Elevated permissions
-    - See, [Use Microsoft Entra groups to manage role assignments](../identity/role-based-access-control/groups-concept)
+    - See, [Use Microsoft Entra groups to manage role assignments](../identity/role-based-access-control/groups-concept.md)
 
 Learn more:
 
-- [Manage Microsoft Entra groups and group membership](/en-us/entra/fundamentals/how-to-manage-groups)
-- [Microsoft Entra version 2 cmdlets for group management](../identity/users/groups-settings-v2-cmdlets).
+- [Manage Microsoft Entra groups and group membership](../fundamentals/how-to-manage-groups.md)
+- [Microsoft Entra version 2 cmdlets for group management](../identity/users/groups-settings-v2-cmdlets.md).
 
 Note
 
 Use security groups to assign up to 1,500 applications.
 
-![Screenshot of entries and options under New Group.](media/secure-external-access/4-create-security-group.png)
+![Screenshot of entries and options under New Group.](https://learn.microsoft.com/en-us/entra/architecture/media/secure-external-access/4-create-security-group.png)
 
 ### Mail-enabled security group
 
@@ -160,7 +160,7 @@ Hybrid organizations have infrastructure for on-premises and a Microsoft Entra I
 
 Important
 
-Protect your on-premises infrastructure from compromise. See, [Protecting Microsoft 365 from on-premises attacks](protect-m365-from-on-premises-attacks).
+Protect your on-premises infrastructure from compromise. See, [Protecting Microsoft 365 from on-premises attacks](protect-m365-from-on-premises-attacks.md).
 
 ## Microsoft 365 Groups
 
@@ -168,8 +168,8 @@ Microsoft 365 Groups is the membership service for access across Microsoft 365. 
 
 Learn more:
 
-- [Overview of Microsoft 365 Groups for administrators](/en-us/microsoft-365/admin/create-groups/office-365-groups?view=o365-worldwide&amp;preserve-view=true)
-- [Create a group in the Microsoft 365 admin center](/en-us/microsoft-365/admin/create-groups/create-groups?view=o365-worldwide&amp;preserve-view=true)
+- [Overview of Microsoft 365 Groups for administrators](https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/office-365-groups?view=o365-worldwide&preserve-view=true)
+- [Create a group in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/create-groups?view=o365-worldwide&preserve-view=true)
 - [Microsoft Entra admin center](https://entra.microsoft.com)
 - [Microsoft 365 admin center](https://admin.microsoft.com/)
 
@@ -185,7 +185,7 @@ Learn more:
     - Access everything in the group
     - Can't change group settings
     - Can invite guests to join the group
-    - [Manage guest access in Microsoft 365 groups](/en-us/microsoft-365/admin/create-groups/manage-guest-access-in-groups)
+    - [Manage guest access in Microsoft 365 groups](https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/manage-guest-access-in-groups)
 - **Guests**
     - Are members from outside your organization
     - Have some limits to functionality in Teams

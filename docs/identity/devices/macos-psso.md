@@ -41,7 +41,7 @@ There are three different authentication methods that determine the end-user exp
 - **Smart card**: The user signs in to the machine using an external smart card, or smart card-compatible hard token (for example, Yubikey). Once the device is unlocked, the smart card is used with Microsoft Entra ID to grant SSO across apps that use Microsoft Entra ID for authentication.
 - **Password as authentication method**: Syncs the user’s Microsoft Entra ID password with the local account and enables SSO across apps that use Microsoft Entra ID for authentication.
 
-Powered by the [Microsoft Enterprise SSO plug in Apple devices](../../identity-platform/apple-sso-plugin), PSSO;
+Powered by the [Microsoft Enterprise SSO plug in Apple devices](../../identity-platform/apple-sso-plugin.md), PSSO;
 
 - Allows users to go passwordless by using Touch ID.
 - Uses phish resistant credentials, based on Windows Hello for Business technology.
@@ -56,27 +56,27 @@ To deploy Platform SSO for macOS, you need the meet following minimum requiremen
 
 - A recommended minimum version of macOS 14 Sonoma. While macOS 13 Ventura is supported, we strongly recommend using macOS 14 Sonoma for the best experience.
 - [Microsoft Authenticator](https://support.microsoft.com/account-billing/how-to-use-the-microsoft-authenticator-app-9783c865-0308-42fb-a519-8cf666fe0acc)
-- Microsoft Intune [Company Portal app](/en-us/mem/intune/apps/apps-company-portal-macos) version 5.2404.0 or later installed. This version is required before users are targeted for PSSO.
-- Users must have sufficient permissions to [register and join devices to Microsoft Entra ID](troubleshoot-macos-platform-single-sign-on-extension?tabs=macOS14#insufficient-permissions).
+- Microsoft Intune [Company Portal app](https://learn.microsoft.com/en-us/mem/intune/apps/apps-company-portal-macos) version 5.2404.0 or later installed. This version is required before users are targeted for PSSO.
+- Users must have sufficient permissions to [register and join devices to Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension?tabs=macOS14#insufficient-permissions).
 
 ## Configuration
 
 You can find more information and instructions on how to configure in these articles:
 
-- [Configure Platform SSO for macOS devices in Microsoft Intune](/en-us/mem/intune/configuration/platform-sso-macos)
+- [Configure Platform SSO for macOS devices in Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/configuration/platform-sso-macos)
 
 Note
 
 If you're configuring Platform SSO for macOS devices using a third party MDM, refer to the documentation provided by your MDM vendor for specific instructions on how to configure Platform SSO.
 
-If you're a developer of a third party MDM solution, refer to the [Integrate macOS Platform Single Sign On (PSSO) into your MDM solution](macos-psso-integration-guide) guide for more information on how to integrate PSSO into your MDM solution.
+If you're a developer of a third party MDM solution, refer to the [Integrate macOS Platform Single Sign On (PSSO) into your MDM solution](macos-psso-integration-guide.md) guide for more information on how to integrate PSSO into your MDM solution.
 
 ## Deployment
 
 You can find more information and instructions on how to deploy Platform SSO for macOS in these articles.
 
-- [Join a Mac device with Microsoft Entra ID during the out of box experience](device-join-macos-platform-single-sign-on)
-- [Join a Mac device with Microsoft Entra ID using Company Portal](device-join-microsoft-entra-company-portal)
+- [Join a Mac device with Microsoft Entra ID during the out of box experience](device-join-macos-platform-single-sign-on.md)
+- [Join a Mac device with Microsoft Entra ID using Company Portal](device-join-microsoft-entra-company-portal.md)
 
 ## Passwordless authentication
 
@@ -84,8 +84,8 @@ Passwords are a primary attack vector for bad actors. They use social engineerin
 
 Learn how you can use Platform SSO for macOS to enable passwordless authentication for your organization.
 
-- [Passkeys (FIDO2) authentication method in Microsoft Entra ID](../authentication/concept-authentication-passkeys-fido2)
-- [Plan a passwordless authentication deployment in Microsoft Entra ID](../authentication/howto-authentication-passwordless-deployment)
+- [Passkeys (FIDO2) authentication method in Microsoft Entra ID](../authentication/concept-authentication-passkeys-fido2.md)
+- [Plan a passwordless authentication deployment in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-deployment)
 
 Platform Credential for macOS can also be used as a phishing resistant credential for use in WebAuthn challenges (including browser reauthentication scenarios). If you use key restrictions in your FIDO policy, then you need to add the AAGUID for the macOS Platform Credential to your list of allowed AAGUIDs: `7FD635B3-2EF9-4542-8D9D-164F2C771EFC`
 
@@ -116,7 +116,7 @@ High-security customers can opt in to enable this feature by setting a flag in t
 - Key Name: enable\_se\_key\_biometric\_policy
 - Value: true
 
-![Screenshot of the UserSecureEnclaveKeyBiometricPolicy configuration in Microsoft Intune.](media/macos-psso/enable-secure-enclave-key-biometric-policy.png)
+![Screenshot of the UserSecureEnclaveKeyBiometricPolicy configuration in Microsoft Intune.](https://learn.microsoft.com/en-us/entra/identity/devices/media/macos-psso/enable-secure-enclave-key-biometric-policy.png)
 
 #### Benefits of UserSecureEnclaveKeyBiometricPolicy
 
@@ -131,7 +131,7 @@ High-security customers can opt in to enable this feature by setting a flag in t
 
 macOS allows users to configure Platform SSO to support Kerberos-based SSO to on-premises and cloud resources, in addition to SSO to Microsoft Entra ID. Kerberos SSO is an optional capability within Platform SSO, but it's recommended if users still need to access on-premises Active Directory resources that use Kerberos for authentication.
 
-To learn more, see [Kerberos SSO to on-premises Active Directory and Microsoft Entra ID Kerberos resources](device-join-macos-platform-single-sign-on-kerberos-configuration).
+To learn more, see [Kerberos SSO to on-premises Active Directory and Microsoft Entra ID Kerberos resources](device-join-macos-platform-single-sign-on-kerberos-configuration.md).
 
 ## Graph API support
 
@@ -139,9 +139,9 @@ You can use the Microsoft Graph API to manage the PlatformCredential authenticat
 
 The following APIs are available:
 
-- [platformCredentialAuthenticationMethod resource type](/en-us/graph/api/resources/platformcredentialauthenticationmethod?preserveview=graph-rest-1.0).
-- [List platformCredentialAuthenticationMethods](/en-us/graph/api/platformcredentialauthenticationmethod-list?preserveview=graph-rest-1.0).
-- [Delete platformCredentialAuthenticationMethod](/en-us/graph/api/platformcredentialauthenticationmethod-delete?preserveview=graph-rest-1.0).
+- [platformCredentialAuthenticationMethod resource type](https://learn.microsoft.com/en-us/graph/api/resources/platformcredentialauthenticationmethod?preserveview=graph-rest-1.0).
+- [List platformCredentialAuthenticationMethods](https://learn.microsoft.com/en-us/graph/api/platformcredentialauthenticationmethod-list?preserveview=graph-rest-1.0).
+- [Delete platformCredentialAuthenticationMethod](https://learn.microsoft.com/en-us/graph/api/platformcredentialauthenticationmethod-delete?preserveview=graph-rest-1.0).
 
 ## National Institute of Standards and Technology (NIST)
 
@@ -149,9 +149,9 @@ The National Institute of Standards and Technology (NIST) is a nonregulatory fed
 
 You can learn more about using macOS Platform SSO to meet NIST requirements in these articles.
 
-- [Configure Microsoft Entra ID to meet NIST authenticator assurance levels](../../standards/nist-overview)
-- [NIST authenticator types and aligned Microsoft Entra methods](../../standards/nist-authenticator-types).
-- [NIST authenticator assurance level 3 by using Microsoft Entra ID](../../standards/nist-authenticator-assurance-level-3)
+- [Configure Microsoft Entra ID to meet NIST authenticator assurance levels](../../standards/nist-overview.md)
+- [NIST authenticator types and aligned Microsoft Entra methods](../../standards/nist-authenticator-types.md).
+- [NIST authenticator assurance level 3 by using Microsoft Entra ID](../../standards/nist-authenticator-assurance-level-3.md)
 
 ## Platform Single Sign-On (PSSO) with EnableRegistrationDuringSetup
 
@@ -161,7 +161,7 @@ To enable this capability, an administrator needs to configure PSSO through Micr
 
 When combined with Setup Assistant with modern authentication and the Company Portal SSO extension, Intune can complete identity bootstrap and device registration early in the enrollment flow - reducing prompts and ensuring the device is ready for use as soon as it reaches the desktop.
 
-For step-by-step instructions to set up PSSO with EnableRegistrationDuringSetup in Intune, check this doc: [Configure Platform Single Sign-On (PSSO) during Automated Device Enrollment for macOS devices](/en-us/mem/intune/device-configuration/settings-catalog/configure-platform-sso-during-enrollment)
+For step-by-step instructions to set up PSSO with EnableRegistrationDuringSetup in Intune, check this doc: [Configure Platform Single Sign-On (PSSO) during Automated Device Enrollment for macOS devices](https://learn.microsoft.com/en-us/mem/intune/device-configuration/settings-catalog/configure-platform-sso-during-enrollment)
 
 Note
 
@@ -169,4 +169,4 @@ Authenticating with Smart Card in Setup Assistant is not supported. If you want 
 
 ## Troubleshooting
 
-If you experience issues when implementing macOS Platform SSO, refer to our documentation on [macOS Platform single sign-on known issues and troubleshooting](troubleshoot-macos-platform-single-sign-on-extension)
+If you experience issues when implementing macOS Platform SSO, refer to our documentation on [macOS Platform single sign-on known issues and troubleshooting](troubleshoot-macos-platform-single-sign-on-extension.md)

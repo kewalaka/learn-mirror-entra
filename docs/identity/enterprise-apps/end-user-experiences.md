@@ -49,7 +49,7 @@ Which method you choose to deploy in your organization is your discretion.
 
 My Apps is a web-based portal that allows an organization user in Microsoft Entra ID to view and launch apps which they're granted access to by an admin. If you're an end user with [Microsoft Entra ID P1 or P2](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing), you can also utilize self-service group management capabilities through My Apps.
 
-By default, all applications are listed together on a single page. But you can use collections to group together related applications and present them on a separate tab, making them easier to find. For example, you can use collections to create logical groupings of applications for specific job roles, tasks, projects, and so on. For information, see [Create collections on the My Apps portal](access-panel-collections).
+By default, all applications are listed together on a single page. But you can use collections to group together related applications and present them on a separate tab, making them easier to find. For example, you can use collections to create logical groupings of applications for specific job roles, tasks, projects, and so on. For information, see [Create collections on the My Apps portal](access-panel-collections.md).
 
 [My Apps](https://myapps.microsoft.com) is separate from the Microsoft Entra admin center and doesn't require users to have an Azure subscription or Microsoft 365 subscription.
 
@@ -59,7 +59,7 @@ For more information on Microsoft Entra My Apps, see the [introduction to My App
 
 Microsoft 365 application launcher is the recommended app launching solution for organizations using Microsoft 365.
 
-For more information about the Office 365 application launcher, see [Have your app appear in the Office 365 app launcher](/en-us/previous-versions/office/office-365-api/).
+For more information about the Office 365 application launcher, see [Have your app appear in the Office 365 app launcher](https://learn.microsoft.com/en-us/previous-versions/office/office-365-api/).
 
 ## Direct sign-on to federated apps
 
@@ -71,7 +71,7 @@ Microsoft Entra ID also supports direct single sign-on links to individual appli
 
 Direct sign-on links are crafted URLs that send a user through the Microsoft Entra sign-in process for a specific application. The user doesn't need to launch the application from My Apps or Microsoft 365. These **User access URLs** can be found under the properties of available enterprise applications. In the Microsoft Entra admin center, select **Entra ID** &gt; **Enterprise apps**. Select the application, and then select **Properties**.
 
-![Example of the User access URL in X properties](media/end-user-experiences/direct-sign-on-link.png)
+![Example of the User access URL in X properties](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/end-user-experiences/direct-sign-on-link.png)
 
 Direct sign-on links can be copied and pasted anywhere you want to provide a sign-in link to the selected application. They can be placed in an email, or in any custom web-based portal that you set up for user application access. The following URL is an example of a Microsoft Entra ID direct single sign-on URL for X:
 
@@ -93,4 +93,4 @@ Note
 
 The legacy My Apps and My Staff experience settings are no longer used by the service and don't affect user behavior. These settings are being removed from the Microsoft Entra admin center. No administrator action is required.
 
-To control what your users see in My Apps, assign users and groups to applications and organize applications with collections. For more information, see [Create collections on the My Apps portal](access-panel-collections).
+To control what your users see in My Apps, assign users and groups to applications and organize applications with collections. For more information, see [Create collections on the My Apps portal](access-panel-collections.md).

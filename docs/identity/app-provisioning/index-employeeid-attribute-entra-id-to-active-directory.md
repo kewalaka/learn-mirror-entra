@@ -83,7 +83,7 @@ Enabling indexing for other attributes such as `employeeId` increases storage re
 ### Edit attribute properties
 
 1. Right-click the attribute (for example, `employeeId`), then select **Properties**.
-2. In the properties dialog, check the box labeled **Index this attribute** (or similar wording, depending on your Windows Server version).![Screenshot of the employee ID attribute properties.](media/index-employee-id-attribute-entra-id-to-active-directory/screenshot-employee-id-attributes-properties.png)
+2. In the properties dialog, check the box labeled **Index this attribute** (or similar wording, depending on your Windows Server version).![Screenshot of the employee ID attribute properties.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/index-employee-id-attribute-entra-id-to-active-directory/screenshot-employee-id-attributes-properties.png)
 
 ### Apply and replicate changes
 

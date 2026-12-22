@@ -39,17 +39,17 @@ Configuration management supports operations in the home tenant and in other ten
 
 ## Prerequisites
 
-- Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference#global-administrator).
-- The tenant has licenses for **Tenant Governance Basic** or **Tenant Governance Premium**. Basic includes monitor results and drift reporting for the home tenant and governed tenants. See [Microsoft Entra Tenant Governance licensing](licensing).
+- Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference.md#global-administrator).
+- The tenant has licenses for **Tenant Governance Basic** or **Tenant Governance Premium**. Basic includes monitor results and drift reporting for the home tenant and governed tenants. See [Microsoft Entra Tenant Governance licensing](licensing.md).
 - At least one configuration monitor exists in the tenant.
-- The Tenant Configuration Management service has the permissions required to run the monitor. If a monitor run fails because of missing service permissions, [update the service permissions](how-to-set-up-permissions-tenant-monitoring) before you rely on later run results.
+- The Tenant Configuration Management service has the permissions required to run the monitor. If a monitor run fails because of missing service permissions, [update the service permissions](how-to-set-up-permissions-tenant-monitoring.md) before you rely on later run results.
 - To view drift in another tenant, verify that the governance relationship is active and that you have the required delegated access.
 
 ## View monitors
 
 To view the configuration monitors in your tenant, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference.md#global-administrator).
 2. Browse to **Tenant Governance**. Under **Tenant management**, select **Monitors** for the home tenant. Under **Other tenants**, select **Monitors (Preview)** for governed tenants.
 3. For governed tenants, use the target-tenant filters to select the tenant you want to review.
 4. On the **Monitors** tab, review monitor definitions, create a monitor, refresh the list, or select a monitor to open its details.
@@ -64,11 +64,11 @@ To review the results of monitor runs, follow these steps:
 
 A monitor result summarizes a single monitor run. Use this page to identify failed or partially successful runs, and to find runs that detected configuration drift.
 
-[![Screenshot of monitor results showing completion times, run status, and detected drift counts.](../media/tenant-governance-configuration-management/monitor-results.png)](../media/tenant-governance-configuration-management/monitor-results.png#lightbox)
+[![Screenshot of monitor results showing completion times, run status, and detected drift counts.](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/monitor-results.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/monitor-results.png#lightbox)
 
 For governed-tenant runs, check the target tenant alongside the result.
 
-[![Screenshot of governed-tenant monitor results with target tenants and detected drift counts.](../media/tenant-governance-configuration-management/governed-tenant-monitor-results.png)](../media/tenant-governance-configuration-management/governed-tenant-monitor-results.png#lightbox)
+[![Screenshot of governed-tenant monitor results with target tenants and detected drift counts.](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/governed-tenant-monitor-results.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/governed-tenant-monitor-results.png#lightbox)
 
 ## View configuration drifts
 
@@ -81,7 +81,7 @@ To review the configuration drifts a monitor detected, follow these steps:
 
 A drift record identifies the resource and property that differ from the baseline. Confirm the target tenant when reviewing a drift. If you change tenant filters, check the selected scope on both the results and drifts pages; a tenant filter doesn't change a monitor's target or baseline.
 
-[![Screenshot of configuration drifts showing affected resources, resource types, and drifted properties.](../media/tenant-governance-configuration-management/configuration-drifts.png)](../media/tenant-governance-configuration-management/configuration-drifts.png#lightbox)
+[![Screenshot of configuration drifts showing affected resources, resource types, and drifted properties.](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/configuration-drifts.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/configuration-drifts.png#lightbox)
 
 ## Manage a monitor
 

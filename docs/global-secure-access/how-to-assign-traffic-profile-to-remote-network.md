@@ -57,36 +57,36 @@ Important
 
 To avoid unintended traffic loss, associate **both** the **Microsoft traffic profile** and the **Internet Access traffic profile** with your remote network if your license permits. This configuration ensures that the appropriate profile handles all traffic forwarded over the IPsec tunnel rather than silently dropping it at the gateway.
 
-For details on available traffic forwarding profiles and their configuration, see [Global Secure Access traffic forwarding profiles](/en-us/entra/global-secure-access/concept-traffic-forwarding).
+For details on available traffic forwarding profiles and their configuration, see [Global Secure Access traffic forwarding profiles](concept-traffic-forwarding.md).
 
 ## Prerequisites
 
 To assign a remote network to a traffic forwarding profile, you must have:
 
 - A **Global Secure Access Administrator** role in Microsoft Entra ID.
-- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 
 ### Known limitations
 
-For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations).
+For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations.md).
 
 ## Assign the remote network to Microsoft or the internet traffic profile
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Remote networks**.
 3. Select a remote network.
 4. Select **Traffic profiles**.
 5. Select (or unselect) the checkbox for **Microsoft traffic profile**.
 6. Select **Save**.
 
-    ![Screenshot of the Create a remote network page, open to the Traffic profiles tab, with Microsoft traffic profile selected.](media/how-to-assign-traffic-profile-to-remote-network/microsoft-traffic-profile-selected.png)
+    ![Screenshot of the Create a remote network page, open to the Traffic profiles tab, with Microsoft traffic profile selected.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-assign-traffic-profile-to-remote-network/microsoft-traffic-profile-selected.png)
 
 ## Assign a remote network to the Microsoft traffic forwarding profile
 
 1. Browse to **Global Secure Access** &gt; **Connect** &gt; **Traffic forwarding**.
 2. Select **Add/edit assignments** for **Microsoft traffic profile**.
 
-    [![Screenshot of the add/edit assignment on the Microsoft traffic profile.](media/how-to-assign-traffic-profile-to-remote-network/microsoft-traffic-profile-remote-network.png)](media/how-to-assign-traffic-profile-to-remote-network/microsoft-traffic-profile-remote-network.png#lightbox)
+    [![Screenshot of the add/edit assignment on the Microsoft traffic profile.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-assign-traffic-profile-to-remote-network/microsoft-traffic-profile-remote-network.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-assign-traffic-profile-to-remote-network/microsoft-traffic-profile-remote-network.png#lightbox)
 
 ### Assign a traffic profile to a remote network using the Microsoft Graph API
 

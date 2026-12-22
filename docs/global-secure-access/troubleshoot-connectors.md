@@ -67,22 +67,22 @@ The tool also provides additional information, such as certificate details (if t
 
 **How to use the tool:** After you verify the installation, you can find the tool in the connector installation folder. The default location is `C:/Program Files/Microsoft Entra Private Network Connector`. Select the application **ConnectorDiagnosticsTool** to launch the tool.
 
-[![Screenshot of the Connector Diagnostics Tool application selected in file explorer.](media/troubleshoot-connectors/diagnostics-tool-download.png)](media/troubleshoot-connectors/diagnostics-tool-download.png#lightbox)
+[![Screenshot of the Connector Diagnostics Tool application selected in file explorer.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-connectors/diagnostics-tool-download.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-connectors/diagnostics-tool-download.png#lightbox)
 
 Sample PowerShell Output:
 
-[![Screenshot of a sample diagnostics tool PowerShell output.](media/troubleshoot-connectors/powershell-output.png)](media/troubleshoot-connectors/powershell-output.png#lightbox)
+[![Screenshot of a sample diagnostics tool PowerShell output.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-connectors/powershell-output.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-connectors/powershell-output.png#lightbox)
 
 Sample User Interface Output (Starting version 1.5.4522.0):
 
-[![Screenshot of the connector diagnostics tool user interface.](media/troubleshoot-connectors/connector-diagnostics-interface.png)](media/troubleshoot-connectors/connector-diagnostics-interface.png#lightbox)
+[![Screenshot of the connector diagnostics tool user interface.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-connectors/connector-diagnostics-interface.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-connectors/connector-diagnostics-interface.png#lightbox)
 
 ## Verify connectivity to the cloud application proxy service and Microsoft sign in page
 
 **Objective:** Verify that the connector machine can connect to the application proxy registration endpoint and the Microsoft sign-in page.
 
-1. On the connector server, run a port test by using [telnet](/en-us/windows-server/administration/windows-commands/telnet) or other port testing tool to verify that ports 443 and 80 are open.
-2. Verify that the Firewall or backend proxy has access to the required domains and ports see, [configure connectors](how-to-configure-connectors).
+1. On the connector server, run a port test by using [telnet](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet) or other port testing tool to verify that ports 443 and 80 are open.
+2. Verify that the Firewall or backend proxy has access to the required domains and ports see, [configure connectors](how-to-configure-connectors.md).
 3. Open a browser tab and enter: `https://login.microsoftonline.com`. Make sure you can sign in.
 
 ## Verify machine and backend component certificate support
@@ -116,8 +116,8 @@ The possible **IsInUserStore** values are **true** and **false**. A value of **t
 
 If the value is **true**, follow these steps to verify the certificate:
 
-1. Download [PsTools.zip](/en-us/sysinternals/downloads/pstools).
-2. Extract [PsExec](/en-us/sysinternals/downloads/psexec) from the package and run **psexec -i -u "nt authority\network service" cmd.exe** from an elevated command prompt.
+1. Download [PsTools.zip](https://learn.microsoft.com/en-us/sysinternals/downloads/pstools).
+2. Extract [PsExec](https://learn.microsoft.com/en-us/sysinternals/downloads/psexec) from the package and run **psexec -i -u "nt authority\network service" cmd.exe** from an elevated command prompt.
 3. Run **certmgr.msc** in the newly appeared command prompt.
 4. In the management console, expand the Personal container and select on Certificates.
 5. Locate the certificate issued for **connectorregistrationca.msappproxy.net**.
@@ -141,7 +141,7 @@ Import-module MicrosoftEntraPrivateNetworkConnectorPSModule
 Register-MicrosoftEntraPrivateNetworkConnector
 ```
 
-For more information about the `Register-MicrosoftEntraPrivateNetworkConnector` command, see [Create an unattended installation script for the Microsoft Entra private network connector](how-to-register-connector-powershell).
+For more information about the `Register-MicrosoftEntraPrivateNetworkConnector` command, see [Create an unattended installation script for the Microsoft Entra private network connector](how-to-register-connector-powershell.md).
 
 ## Verify admin is used to install the connector
 
@@ -169,32 +169,32 @@ Once you find the connector error from the event log, use this table of common e
 
 | Error | Recommended steps |
 | --- | --- |
-| `Connector registration failed: Make sure you enabled application proxy in the Azure Management Portal and that you entered your Active Directory user name and password correctly. Error: 'One or more errors occurred.'` | If you closed the registration window without signing in to Microsoft Entra ID, run the connector wizard again and register the connector.  If the registration window opens and then immediately closes without allowing you to sign in, you get the error. The error occurs when there's a networking error on your system. Make sure you can connect from a browser to a public website and that the ports are open as specified in [configure connectors](how-to-configure-connectors). |
+| `Connector registration failed: Make sure you enabled application proxy in the Azure Management Portal and that you entered your Active Directory user name and password correctly. Error: 'One or more errors occurred.'` | If you closed the registration window without signing in to Microsoft Entra ID, run the connector wizard again and register the connector.  If the registration window opens and then immediately closes without allowing you to sign in, you get the error. The error occurs when there's a networking error on your system. Make sure you can connect from a browser to a public website and that the ports are open as specified in [configure connectors](how-to-configure-connectors.md). |
 | `Clear error is presented in the registration window. Cannot proceed` | If you see the error and then the window closes, you entered the wrong username or password. Try again. |
 | `Connector registration failed: Make sure you enabled application proxy in the Azure Management Portal and that you entered your Active Directory user name and password correctly. Error: 'AADSTS50059: No tenant-identifying information found in either the request or implied by any provided credentials and search by service principal URI has failed.` | You're trying to sign in using a Microsoft Account and not a domain that is part of the organization ID of the directory you're trying to access. The admin must be part of the same domain name as the tenant domain. For example, if the Microsoft Entra domain is `contoso.com`, the admin should be `admin@contoso.com`. |
 | `Failed to retrieve the current execution policy for running PowerShell scripts.` | If the connector installation fails, check to make sure that PowerShell execution policy isn't disabled. 1. Open the Group Policy Editor.2. Go to **Computer Configuration** &gt; **Administrative Templates** &gt; **Windows Components** &gt; **Windows PowerShell** and double-click **Turn on Script Execution**.3. The execution policy can be set to either **Not Configured** or **Enabled**. If set to **Enabled**, make sure that under Options, the Execution Policy is set to either **Allow local scripts and remote signed scripts** or to **Allow all scripts**. |
 | `Connector failed to download the configuration.` | The connector's client certificate, which is used for authentication, expired. The issue occurs if you have the connector installed behind a proxy. In this case, the connector can't access the internet and isn't able to provide applications to remote users. Renew trust manually using the `Register-MicrosoftEntraPrivateNetworkConnector` cmdlet in Windows PowerShell. If your connector is behind a proxy, it's necessary to grant internet access to the connector accounts `network services` and `local system`. Granting access is accomplished by granting access to the proxy or bypassing the proxy. |
 | `Connector registration failed: Make sure you are an Application Administrator of your Active Directory to register the connector. Error: 'The registration request was denied.'` | The alias you're trying to sign in with isn't an admin on this domain. Your connector is always installed for the directory that owns the user's domain. Make sure that the admin account you're trying to sign in with has at least Application Administrator permissions to the Microsoft Entra tenant. |
-| `The connector was unable to connect to the service due to networking issues. The connector tried to access the following URL.` | The connector is unable to connect to the application proxy cloud service. The issue happens if you have a firewall rule blocking the connection. Allow access to the correct ports and URLs listed in [configure connectors](how-to-configure-connectors). |
+| `The connector was unable to connect to the service due to networking issues. The connector tried to access the following URL.` | The connector is unable to connect to the application proxy cloud service. The issue happens if you have a firewall rule blocking the connection. Allow access to the correct ports and URLs listed in [configure connectors](how-to-configure-connectors.md). |
 
 ## Flowchart for connector issues
 
 This flowchart walks you through the steps for debugging some of the more common connector issues. For details about each step, see the table following the flowchart.
 
-![Flowchart showing steps for debugging a connector.](media/troubleshoot-connectors/connector-debugging-flowchart.png)
+![Flowchart showing steps for debugging a connector.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-connectors/connector-debugging-flowchart.png)
 
 | Step | Action | Description |
 | --- | --- | --- |
-| 1 | Find the connector group assigned to the app | You probably have a connector installed on multiple servers, in which case the connectors should be assigned to a connector group. For more information about connector groups, see [Understand Microsoft Entra private network connector groups](concept-connector-groups). |
-| 2 | Install the connector and assign a group | If you don't have a connector installed, see [configure connectors](how-to-configure-connectors). If the connector isn't assigned to a group, see [Assign the connector to a group](concept-connector-groups).If the application isn't assigned to a connector group, see [Assign the application to a connector group](concept-connector-groups#assignment-of-applications-to-your-connector-groups). |
-| 3 | Run a port test on the connector server | On the connector server, run a port test by using [telnet](/en-us/windows-server/administration/windows-commands/telnet) or other port testing tool to check if ports are configured correctly. For more information, see [configure connectors](how-to-configure-connectors). |
-| 4 | Configure the domains and ports | [Configure connectors](how-to-configure-connectors) for the connector. Certain ports must be open and URLs that your server must be able to access. For more information, see [configure connectors](how-to-configure-connectors). |
-| 5 | Check if a back-end proxy is in use | Check to see if the connectors are using back-end proxy servers or bypassing them. For details, see [Troubleshoot connector proxy problems and service connectivity issues](../identity/app-proxy/application-proxy-configure-connectors-with-proxy-servers). |
-| 6 | Update the connector and updater settings with the back-end proxy information | If a back-end proxy is in use, make sure the connector is using the same proxy. For details about troubleshooting and configuring connectors to work with proxy servers, see [Work with existing on-premises proxy servers](../identity/app-proxy/application-proxy-configure-connectors-with-proxy-servers). |
+| 1 | Find the connector group assigned to the app | You probably have a connector installed on multiple servers, in which case the connectors should be assigned to a connector group. For more information about connector groups, see [Understand Microsoft Entra private network connector groups](concept-connector-groups.md). |
+| 2 | Install the connector and assign a group | If you don't have a connector installed, see [configure connectors](how-to-configure-connectors.md). If the connector isn't assigned to a group, see [Assign the connector to a group](concept-connector-groups.md).If the application isn't assigned to a connector group, see [Assign the application to a connector group](concept-connector-groups.md#assignment-of-applications-to-your-connector-groups). |
+| 3 | Run a port test on the connector server | On the connector server, run a port test by using [telnet](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/telnet) or other port testing tool to check if ports are configured correctly. For more information, see [configure connectors](how-to-configure-connectors.md). |
+| 4 | Configure the domains and ports | [Configure connectors](how-to-configure-connectors.md) for the connector. Certain ports must be open and URLs that your server must be able to access. For more information, see [configure connectors](how-to-configure-connectors.md). |
+| 5 | Check if a back-end proxy is in use | Check to see if the connectors are using back-end proxy servers or bypassing them. For details, see [Troubleshoot connector proxy problems and service connectivity issues](../identity/app-proxy/application-proxy-configure-connectors-with-proxy-servers.md). |
+| 6 | Update the connector and updater settings with the back-end proxy information | If a back-end proxy is in use, make sure the connector is using the same proxy. For details about troubleshooting and configuring connectors to work with proxy servers, see [Work with existing on-premises proxy servers](../identity/app-proxy/application-proxy-configure-connectors-with-proxy-servers.md). |
 | 7 | Load the app's internal URL on the connector server | On the connector server, load the app's internal URL. |
-| 8 | Check internal network connectivity | There's a connectivity issue in your internal network that this debugging flow is unable to diagnose. The application must be accessible internally for the connectors to work. You can enable and view connector event logs as described in [private network connectors](concept-connectors#logs). |
-| 9 | Lengthen the time-out value on the back end | In the **Additional Settings** for your application, change the **Backend Application Timeout** setting to **Long**. See [Add an on-premises app to Microsoft Entra ID](../identity/app-proxy/application-proxy-add-on-premises-application). |
-| 10 | If issues persist, debug applications. | [Debug application proxy application issues](../identity/app-proxy/application-proxy-debug-apps). |
+| 8 | Check internal network connectivity | There's a connectivity issue in your internal network that this debugging flow is unable to diagnose. The application must be accessible internally for the connectors to work. You can enable and view connector event logs as described in [private network connectors](concept-connectors.md#logs). |
+| 9 | Lengthen the time-out value on the back end | In the **Additional Settings** for your application, change the **Backend Application Timeout** setting to **Long**. See [Add an on-premises app to Microsoft Entra ID](../identity/app-proxy/application-proxy-add-on-premises-application.md). |
+| 10 | If issues persist, debug applications. | [Debug application proxy application issues](../identity/app-proxy/application-proxy-debug-apps.md). |
 
 ## Troubleshooting connector functionality
 
@@ -209,11 +209,11 @@ If connector installation and registration are successful but you're unable to a
 
 If you can connect to the resource from the server but not from the Global Secure Access client, there might be other issues with the connector. To investigate, enable advanced connector logging by editing the file MicrosoftEntraPrivateNetworkConnectorService.exe.config located in the connector installation folder (by default, C:\Program Files\Microsoft Entra private network connector). Locate the following section in the file, remove the comment line indicators that lead and trail this section, and confirm that the referenced folder exists.
 
-![Screenshot showing the configuration file before required edits.](media/troubleshoot-connectors/connector-logging-config.png)
+![Screenshot showing the configuration file before required edits.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-connectors/connector-logging-config.png)
 
 The file contents should look as follows:
 
-![Screenshot showing an example of the expected final configuration file.](media/troubleshoot-connectors/connector-logging-config-final-example.png)
+![Screenshot showing an example of the expected final configuration file.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-connectors/connector-logging-config-final-example.png)
 
 After you enable logging, attempt to access the resource from the Global Secure Access client to reproduce the error. Then, review the log file for errors.
 
@@ -227,7 +227,7 @@ The updater service is healthy if it's running and there are no errors recorded 
 
 Important
 
-Only major versions are released for auto-upgrade. Update your connector manually only if it's necessary. For example, you can't wait for a major release, because you must fix a known problem or you want to use a new feature. For more information on new releases, the type of the release (download, auto-upgrade), bug fixes, and new features see, [Microsoft Entra private network connector: Version release history](reference-version-history).
+Only major versions are released for auto-upgrade. Update your connector manually only if it's necessary. For example, you can't wait for a major release, because you must fix a known problem or you want to use a new feature. For more information on new releases, the type of the release (download, auto-upgrade), bug fixes, and new features see, [Microsoft Entra private network connector: Version release history](reference-version-history.md).
 
 To manually upgrade a connector:
 
@@ -248,7 +248,7 @@ No, currently, this isn't possible. The registration attempt is always made on t
 
 **My back-end application is hosted on multiple web servers and requires user session persistence (stickiness). How can I achieve session persistence?**
 
-For recommendations, see [High availability and load balancing of your private network connectors and applications](../identity/app-proxy/application-proxy-high-availability-load-balancing).
+For recommendations, see [High availability and load balancing of your private network connectors and applications](../identity/app-proxy/application-proxy-high-availability-load-balancing.md).
 
 **Is TLS termination (TLS/HTTPS inspection or acceleration) on traffic from the connector servers to Azure supported?**
 
@@ -256,11 +256,11 @@ The private network connector performs certificate-based authentication to Azure
 
 **Is TLS 1.2 required for all connections?**
 
-Yes. To provide the best-in-class encryption to our customers, the application proxy service limits access to only TLS 1.2 protocols. These changes were gradually rolled out and effective since August 31, 2019. Make sure that all your client-server and browser-server combinations are updated to use TLS 1.2 to maintain connection to application proxy service. These include clients your users are using to access applications published through application proxy. See Preparing for [TLS 1.2 in Office 365](/en-us/purview/prepare-tls-1.2-in-office-365) for useful references and resources.
+Yes. To provide the best-in-class encryption to our customers, the application proxy service limits access to only TLS 1.2 protocols. These changes were gradually rolled out and effective since August 31, 2019. Make sure that all your client-server and browser-server combinations are updated to use TLS 1.2 to maintain connection to application proxy service. These include clients your users are using to access applications published through application proxy. See Preparing for [TLS 1.2 in Office 365](https://learn.microsoft.com/en-us/purview/prepare-tls-1.2-in-office-365) for useful references and resources.
 
 **Can I place a forward proxy device between the connector server(s) and the back-end application server?**
 
-This scenario is supported for both Microsoft Entra application proxy and Microsoft Entra Private Access. For application proxy, support starts from connector version 1.5.1526.0. For Private Access, support starts from connector version 1.5.3890.0. See [Work with existing on-premises proxy servers](../identity/app-proxy/application-proxy-configure-connectors-with-proxy-servers) for configuration details.
+This scenario is supported for both Microsoft Entra application proxy and Microsoft Entra Private Access. For application proxy, support starts from connector version 1.5.1526.0. For Private Access, support starts from connector version 1.5.3890.0. See [Work with existing on-premises proxy servers](../identity/app-proxy/application-proxy-configure-connectors-with-proxy-servers.md) for configuration details.
 
 **Should I create a dedicated account to register the connector with Microsoft Entra application proxy?**
 
@@ -276,7 +276,7 @@ There are Performance Monitor counters that are installed along with the connect
 
 **Does the Microsoft Entra private network connector have to be on the same subnet as the resource?**
 
-The connector isn't required to be on the same subnet. However, it needs name resolution (DNS, hosts file) to the resource and the necessary network connectivity (routing to the resource, and ports open on the resource). For recommendations, see [Network topology considerations when using Microsoft Entra application proxy](../identity/app-proxy/application-proxy-network-topology).
+The connector isn't required to be on the same subnet. However, it needs name resolution (DNS, hosts file) to the resource and the necessary network connectivity (routing to the resource, and ports open on the resource). For recommendations, see [Network topology considerations when using Microsoft Entra application proxy](../identity/app-proxy/application-proxy-network-topology.md).
 
 **Why is the connector still showing in Microsoft Entra admin center after I uninstalled the connector from the Server?**
 

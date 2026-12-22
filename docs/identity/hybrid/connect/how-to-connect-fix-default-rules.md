@@ -45,15 +45,15 @@ Modifying existing default rules to achieve a needed customization isn't support
 
 Starting with version 1.3.7.0 of Microsoft Entra Connect, it's easy to identify the modified default rule. Go to **Apps on Desktop**, and select **Synchronization Rules Editor**.
 
-![Microsoft Entra Connect, with Synchronization Rules Editor highlighted](media/how-to-connect-fix-default-rules/default1.png)
+![Microsoft Entra Connect, with Synchronization Rules Editor highlighted](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default1.png)
 
 In the Editor, any modified default rules are shown with a warning icon in front of the name.
 
-![Warning icon](media/how-to-connect-fix-default-rules/default2.png)
+![Warning icon](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default2.png)
 
 A disabled rule with same name next to it also appears (this is the standard default rule).
 
-![Synchronization Rules Editor, showing standard default rule and modified default rule](media/how-to-connect-fix-default-rules/default2a.png)
+![Synchronization Rules Editor, showing standard default rule and modified default rule](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default2a.png)
 
 ## Common customizations
 
@@ -65,7 +65,7 @@ The following are common customizations to the default rules:
 
 Before you change any rules:
 
-- Disable the sync scheduler. The scheduler runs every 30 minutes by default. Make sure it's not starting while you're making changes and troubleshooting your new rules. To temporarily disable the scheduler, start PowerShell, and run `Set-ADSyncScheduler -SyncCycleEnabled $false`. ![PowerShell commands to disable the sync scheduler](media/how-to-connect-fix-default-rules/default3.png)
+- Disable the sync scheduler. The scheduler runs every 30 minutes by default. Make sure it's not starting while you're making changes and troubleshooting your new rules. To temporarily disable the scheduler, start PowerShell, and run `Set-ADSyncScheduler -SyncCycleEnabled $false`. ![PowerShell commands to disable the sync scheduler](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default3.png)
 - The change in scoping filter can result in deletion of objects in the target directory. Be careful before making any changes in the scoping of objects. We recommend that you make changes to a staging server before making changes on the active server.
 - Run a preview on a single object, as mentioned in the Validate Sync Rule section, after adding any new rule.
 - Run a full sync after adding a new rule or modifying any custom sync rule. This sync applies new rules to all the objects.
@@ -82,7 +82,7 @@ You can do these without altering standard default rules.
 
 ### Add a new attribute
 
-If you find that an attribute is not flowing from your source directory to the target directory, use the [Microsoft Entra Connect Sync: Directory extensions](how-to-connect-sync-feature-directory-extensions) to fix this.
+If you find that an attribute is not flowing from your source directory to the target directory, use the [Microsoft Entra Connect Sync: Directory extensions](how-to-connect-sync-feature-directory-extensions.md) to fix this.
 
 If the extensions don't work for you, try adding two new sync rules, described in the following sections.
 
@@ -90,11 +90,11 @@ If the extensions don't work for you, try adding two new sync rules, described i
 
 An inbound sync rule means the source for the attribute is a connector space, and the target is the metaverse. For example, to have a new attribute flow from on-premises Active Directory to Microsoft Entra ID, create a new inbound sync rule. Launch the **Synchronization Rules Editor**, select **Inbound** as the direction, and select **Add new rule**.
 
-![Screenshot that shows the &quot;Synchronization Rules Editor&quot; with &quot;Inbound&quot; and &quot;Add new rule&quot; selected.](media/how-to-connect-fix-default-rules/default3a.png)
+![Screenshot that shows the &quot;Synchronization Rules Editor&quot; with &quot;Inbound&quot; and &quot;Add new rule&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default3a.png)
 
 Follow your own naming convention to name the rule. Here, we use **Custom In from AD - User**. This means that the rule is a custom rule, and is an inbound rule from the Active Directory connector space to the metaverse.
 
-![Create inbound synchronization rule](media/how-to-connect-fix-default-rules/default3b.png)
+![Create inbound synchronization rule](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default3b.png)
 
 Provide your own description of the rule, so that future maintenance of the rule is easy. For example, the description can be based on what the objective of the rule is, and why it's needed.
 
@@ -106,21 +106,21 @@ Keep **Scoping filter** empty. This means that the rule applies to all the objec
 
 Keep **Join rules** empty. This means this rule uses the join condition defined in the standard default rule. This is another reason not to disable or delete the standard default rule. If there is no join condition, the attribute won't flow.
 
-Add appropriate transformations for your attribute. You can assign a constant, to make a constant value flow to your target attribute. You can use direct mapping between the source or target attribute. Or, you can use an expression for the attribute. Here are various [expression functions](reference-connect-sync-functions-reference) you can use.
+Add appropriate transformations for your attribute. You can assign a constant, to make a constant value flow to your target attribute. You can use direct mapping between the source or target attribute. Or, you can use an expression for the attribute. Here are various [expression functions](reference-connect-sync-functions-reference.md) you can use.
 
 #### Add an outbound sync rule
 
 To link the attribute to the target directory, you need to create an outbound rule. This means that the source is the metaverse, and the target is the connected system. To create an outbound rule, launch the **Synchronization Rules Editor**, change the **Direction** to **Outbound**, and select **Add new rule**.
 
-![Synchronization Rules Editor](media/how-to-connect-fix-default-rules/default3c.png)
+![Synchronization Rules Editor](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default3c.png)
 
 As with the inbound rule, you can use your own naming convention to name the rule. Select the **Connected System** as the Microsoft Entra tenant, and select the connected system object to which you want to set the attribute value. Set the precedence from 0 through 99.
 
-![Create outbound synchronization rule](media/how-to-connect-fix-default-rules/default3d.png)
+![Create outbound synchronization rule](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default3d.png)
 
 Keep **Scoping filter** and **Join rules** empty. Fill in the transformation as constant, direct, or expression.
 
-You now know how to make a new attribute for a user object flow from Active Directory to Microsoft Entra ID. You can use these steps to map any attribute from any object to source and target. For more information, see [Creating custom sync rules](how-to-connect-create-custom-sync-rule) and [Prepare to provision users](/en-us/microsoft-365/enterprise/prepare-for-directory-synchronization).
+You now know how to make a new attribute for a user object flow from Active Directory to Microsoft Entra ID. You can use these steps to map any attribute from any object to source and target. For more information, see [Creating custom sync rules](how-to-connect-create-custom-sync-rule.md) and [Prepare to provision users](https://learn.microsoft.com/en-us/microsoft-365/enterprise/prepare-for-directory-synchronization).
 
 ### Override the value of an existing attribute
 
@@ -134,15 +134,15 @@ Use `AuthoritativeNull` instead of `Null` in this case. This is because the non-
 
 If you want to exclude an attribute from syncing, use the attribute filtering feature provided in Microsoft Entra Connect. Launch **Microsoft Entra Connect** from the desktop icon, and then select **Customize synchronization options**.
 
-![Microsoft Entra Connect additional tasks options](media/how-to-connect-fix-default-rules/default4.png)
+![Microsoft Entra Connect additional tasks options](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default4.png)
 
 Make sure **Microsoft Entra app and attribute filtering** is selected, and select **Next**.
 
-![Microsoft Entra Connect optional features](media/how-to-connect-fix-default-rules/default5.png)
+![Microsoft Entra Connect optional features](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default5.png)
 
 Clear the attributes that you want to exclude from syncing.
 
-![Microsoft Entra Connect attributes](media/how-to-connect-fix-default-rules/default6a.png)
+![Microsoft Entra Connect attributes](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default6a.png)
 
 ## Change scoping filter
 
@@ -167,17 +167,17 @@ You can't set this attribute in Active Directory. Set the value of this attribut
 
 We first converted the department from source (Active Directory) to lowercase. Then, using the `Left` function, we took only the first three characters and compared it with `hrd`. If it matched, the value is set to `True`, otherwise `NULL`. In setting the value to null, some other rule with lower precedence (a higher number value) can write to it with a different condition. Run preview on one object to validate sync rule, as mentioned in the Validate sync rule section.
 
-![Create inbound synchronization rule options](media/how-to-connect-fix-default-rules/default7a.png)
+![Create inbound synchronization rule options](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default7a.png)
 
 ### Organizational unit filtering
 
 You can create one or more organizational units (OUs), and move the objects you don’t want to sync to these OUs. Then, configure the OU filtering in Microsoft Entra Connect. Launch **Microsoft Entra Connect** from the desktop icon, and select the following options. You can also configure the OU filtering at the time of installation of Microsoft Entra Connect.
 
-![Microsoft Entra Connect additional tasks](media/how-to-connect-fix-default-rules/default8.png)
+![Microsoft Entra Connect additional tasks](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default8.png)
 
 Follow the wizard, and clear the OUs you don’t want to sync.
 
-![Microsoft Entra Connect Domain and OU filtering options](media/how-to-connect-fix-default-rules/default9.png)
+![Microsoft Entra Connect Domain and OU filtering options](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default9.png)
 
 ## Change join condition
 
@@ -187,32 +187,32 @@ Use the default join conditions configured by Microsoft Entra Connect. Changing 
 
 You can validate the newly added sync rule by using the preview feature, without running the full sync cycle. In Microsoft Entra Connect, select **Synchronization Service**.
 
-![Microsoft Entra Connect, with Synchronization Service highlighted](media/how-to-connect-fix-default-rules/default10.png)
+![Microsoft Entra Connect, with Synchronization Service highlighted](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default10.png)
 
 Select **Metaverse Search**. Select the scope object as **person**, select **Add Clause**, and mention your search criteria. Next, select **Search**, and double-click the object in the search results. Make sure that your data in Microsoft Entra Connect is up-to-date for that object, by running import and sync on the forest before you run this step.
 
-![Synchronization Service Manager](media/how-to-connect-fix-default-rules/default11.png)
+![Synchronization Service Manager](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default11.png)
 
 On **Metaverse Object Properties**, select **Connectors**, select the object in the corresponding connector (forest), and select **Properties…**.
 
-![Metaverse Object Properties](media/how-to-connect-fix-default-rules/default12.png)
+![Metaverse Object Properties](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default12.png)
 
 Select **Preview…**
 
-![Connector Space Object Properties](media/how-to-connect-fix-default-rules/default13a.png)
+![Connector Space Object Properties](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default13a.png)
 
 In the Preview window, select **Generate Preview** and **Import Attribute Flow** in the left pane.
 
-![Screenshot that shows the &quot;Preview&quot; window with &quot;Import Attribute Flow&quot; and &quot;Generate Preview&quot; selected.](media/how-to-connect-fix-default-rules/default14.png)
+![Screenshot that shows the &quot;Preview&quot; window with &quot;Import Attribute Flow&quot; and &quot;Generate Preview&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default14.png)
 
 Here, notice that the newly added rule is run on the object, and has set the `cloudFiltered` attribute to true.
 
-![Preview](media/how-to-connect-fix-default-rules/default15a.png)
+![Preview](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default15a.png)
 
 To compare the modified rule with the default rule, export both of the rules separately, as text files. These rules are exported as a PowerShell script file. You can compare them by using any file comparison tool (for example, windiff) to see the changes.
 
 Notice that in the modified rule, the `msExchMailboxGuid` attribute is changed to the **Expression** type, instead of **Direct**. Also, the value is changed to **NULL** and **ExecuteOnce** option. You can ignore Identified and Precedence differences.
 
-![windiff tool output](media/how-to-connect-fix-default-rules/default17.png)
+![windiff tool output](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fix-default-rules/default17.png)
 
 To fix your rules to change them back to default settings, delete the modified rule and enable the default rule. Ensure that you don't lose the customization you're trying to achieve. When you're ready, run **Full Synchronization**.

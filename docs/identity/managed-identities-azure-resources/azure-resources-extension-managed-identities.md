@@ -49,7 +49,7 @@ To work with managed identities in Visual Studio Code, you need the Azure Resour
 
 ## Create a Managed Identity
 
-You need to have a managed identity created in your Azure subscription. For more information, see [create a managed identity](how-manage-user-assigned-managed-identities).
+You need to have a managed identity created in your Azure subscription. For more information, see [create a managed identity](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities).
 
 ## Discover managed identity properties (Client ID, Object ID, etc.)
 

@@ -36,9 +36,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-[Generative artificial intelligence (AI)](/en-us/ai/playbook/technology-guidance/generative-ai/) services like [Microsoft Security Copilot](/en-us/copilot/security/microsoft-security-copilot) can bring value to your organization when used appropriately.
+[Generative artificial intelligence (AI)](https://learn.microsoft.com/en-us/ai/playbook/technology-guidance/generative-ai/) services like [Microsoft Security Copilot](https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot) can bring value to your organization when used appropriately.
 
-Apply Conditional Access policy to these generative AI services by following [our recommendation to target all resources](concept-conditional-access-cloud-apps#conditional-access-for-all-resources). These policies might include those for [all users](policy-all-users-mfa-strength), risky [users](policy-risk-based-user), [sign-ins](policy-risk-based-sign-in), [device compliance](policy-all-users-device-compliance), and users with [insider risk](policy-risk-based-insider-block).
+Apply Conditional Access policy to these generative AI services by following [our recommendation to target all resources](concept-conditional-access-cloud-apps.md#conditional-access-for-all-resources). These policies might include those for [all users](policy-all-users-mfa-strength.md), risky [users](policy-risk-based-user.md), [sign-ins](policy-risk-based-sign-in.md), [device compliance](policy-all-users-device-compliance.md), and users with [insider risk](policy-risk-based-insider-block.md).
 
 Some organizations target these services directly by using the underlying service principals and custom security attributes in their Conditional Access policies:
 
@@ -55,20 +55,20 @@ Custom security attributes are security sensitive and only delegated users can m
 
 | Role name | Description |
 | --- | --- |
-| [Attribute Assignment Administrator](../role-based-access-control/permissions-reference#attribute-assignment-administrator) | Assign custom security attribute keys and values to supported Microsoft Entra objects. |
-| [Attribute Assignment Reader](../role-based-access-control/permissions-reference#attribute-assignment-reader) | Read custom security attribute keys and values for supported Microsoft Entra objects. |
-| [Attribute Definition Administrator](../role-based-access-control/permissions-reference#attribute-definition-administrator) | Define and manage the definition of custom security attributes. |
-| [Attribute Definition Reader](../role-based-access-control/permissions-reference#attribute-definition-reader) | Read the definition of custom security attributes. |
+| [Attribute Assignment Administrator](../role-based-access-control/permissions-reference.md#attribute-assignment-administrator) | Assign custom security attribute keys and values to supported Microsoft Entra objects. |
+| [Attribute Assignment Reader](../role-based-access-control/permissions-reference.md#attribute-assignment-reader) | Read custom security attribute keys and values for supported Microsoft Entra objects. |
+| [Attribute Definition Administrator](../role-based-access-control/permissions-reference.md#attribute-definition-administrator) | Define and manage the definition of custom security attributes. |
+| [Attribute Definition Reader](../role-based-access-control/permissions-reference.md#attribute-definition-reader) | Read the definition of custom security attributes. |
 
-Assign the appropriate role to the users who manage or report on these attributes at the directory scope. For detailed steps, see [Assign Microsoft Entra roles](../role-based-access-control/manage-roles-portal#assign-roles-with-tenant-scope).
+Assign the appropriate role to the users who manage or report on these attributes at the directory scope. For detailed steps, see [Assign Microsoft Entra roles](../role-based-access-control/manage-roles-portal.md#assign-roles-with-tenant-scope).
 
 Important
 
-By default, [Global Administrator](../role-based-access-control/permissions-reference#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
+By default, [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
 
 ## Create custom security attributes
 
-Follow the instructions in the article [Add or deactivate custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-add) to add the following **Attribute set** and **New attributes**.
+Follow the instructions in the article [Add or deactivate custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-add.md) to add the following **Attribute set** and **New attributes**.
 
 - Create an **Attribute set** named *SecurityCopilotAttributeSet*.
 - Create **New attributes** named *SecurityCopilotAttribute* with **Allow multiple values to be assigned** set to **No** and **Only allow predefined values to be assigned** set to **Yes**. Add the following predefined value:
@@ -80,7 +80,7 @@ Conditional Access filters for applications only work with custom security attri
 
 ## Assign custom security attributes to applications
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator) and [Attribute Assignment Administrator](../role-based-access-control/permissions-reference#attribute-assignment-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator) and [Attribute Assignment Administrator](../role-based-access-control/permissions-reference.md#attribute-assignment-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select the apps to apply a custom security attribute to:
     1. 43d7b169-1d9e-4d32-8cd8-06c5974ed90c - Security Copilot Agent Management
@@ -95,7 +95,7 @@ Conditional Access filters for applications only work with custom security attri
 
 ## Targeting custom security attributes in Conditional Access policy
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator) and [Attribute Definition Reader](../role-based-access-control/permissions-reference#attribute-definition-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator) and [Attribute Definition Reader](../role-based-access-control/permissions-reference.md#attribute-definition-reader).
 2. Browse to **Entra ID** &gt; **Conditional Access**.
 3. Select **New policy** or select an existing policy to update.
 4. When configuring your **Target resources**, select the following options:
@@ -110,4 +110,4 @@ Conditional Access filters for applications only work with custom security attri
 
 ## Which policy is causing issues?
 
-It's sometimes hard for an admin to check which policy to update when there's an issue. Use the guidance in [Troubleshooting sign-in problems with Conditional Access](troubleshoot-conditional-access#microsoft-entra-sign-in-events) to check which policies apply, which policies don't apply, and run sign-in diagnostics to avoid ongoing issues.
+It's sometimes hard for an admin to check which policy to update when there's an issue. Use the guidance in [Troubleshooting sign-in problems with Conditional Access](troubleshoot-conditional-access.md#microsoft-entra-sign-in-events) to check which policies apply, which policies don't apply, and run sign-in diagnostics to avoid ongoing issues.

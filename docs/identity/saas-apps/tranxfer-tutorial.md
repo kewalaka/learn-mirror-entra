@@ -47,7 +47,7 @@ You'll configure and test Microsoft Entra single sign-on for Tranxfer in a test 
 To integrate Microsoft Entra ID with Tranxfer, you need:
 
 - A Microsoft Entra user account. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- One of the following roles: [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator), [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator), or [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+- One of the following roles: [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator), [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator), or [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 - A Microsoft Entra subscription. If you don't have a subscription, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - Tranxfer single sign-on (SSO) enabled subscription.
 
@@ -57,24 +57,24 @@ Before you begin the process of configuring single sign-on, you need to add the 
 
 ### Add Tranxfer from the Microsoft Entra gallery
 
-Add Tranxfer from the Microsoft Entra application gallery to configure single sign-on with Tranxfer. For more information on how to add application from the gallery, see the [Quickstart: Add application from the gallery](../enterprise-apps/add-application-portal).
+Add Tranxfer from the Microsoft Entra application gallery to configure single sign-on with Tranxfer. For more information on how to add application from the gallery, see the [Quickstart: Add application from the gallery](../enterprise-apps/add-application-portal.md).
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) article to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) article to create a test user account called B.Simon.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, and assign roles. The wizard also provides a link to the single sign-on configuration pane. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, and assign roles. The wizard also provides a link to the single sign-on configuration pane. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure Microsoft Entra SSO
 
 Complete the following steps to enable Microsoft Entra single sign-on.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Tranxfer** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:-
 
     a. In the **Identifier** textbox, type a URL using the following pattern: `https://<SUBDOMAIN>.tranxfer.com`
@@ -88,7 +88,7 @@ Complete the following steps to enable Microsoft Entra single sign-on.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign on URL. Contact [Tranxfer Client support team](mailto:soporte@tranxfer.com) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. Tranxfer application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![Screenshot shows the image of attributes configuration.](common/default-attributes.png)
+    ![Screenshot shows the image of attributes configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 7. In addition to above, Tranxfer application expects few more attributes to be passed back in SAML response, which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -96,7 +96,7 @@ Complete the following steps to enable Microsoft Entra single sign-on.
     | groups | user.groups [All] |
 8. On the **Set up single sign-on with SAML** page, In the **SAML Signing Certificate** section, select copy button to copy **App Federation Metadata Url** and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/copy-metadataurl.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 
 ## Configure Tranxfer SSO
 
@@ -115,7 +115,7 @@ You'll need to log in to your Tranxfer application with the company administrato
 
     e. FULL all of the above.
 
-    ![Screenshot shows Tranxfer SAML settings.](media/tranxfer-tutorial/tranxfer-saml-settings.png)
+    ![Screenshot shows Tranxfer SAML settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/tranxfer-tutorial/tranxfer-saml-settings.png)
 3. If you want to give any user of your organization, the simple Send and Receive permission no matter which groups they have, enable the **Empty groups with permission** option.
 4. If you want only match permissions by groups but don't want to import Microsoft Entra groups to Tranxfer groups enable the **Disable import groups** option.
 
@@ -131,4 +131,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, this option redirects to Tranxfer Sign-on URL where you can initiate the login flow.
 - Go to Tranxfer Sign-on URL directly and initiate the login flow from there.
-- You can use Microsoft My Apps. When you select the Tranxfer tile in the My Apps, this option redirects to Tranxfer Sign-on URL. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+- You can use Microsoft My Apps. When you select the Tranxfer tile in the My Apps, this option redirects to Tranxfer Sign-on URL. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

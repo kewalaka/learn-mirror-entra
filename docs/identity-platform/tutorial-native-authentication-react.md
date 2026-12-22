@@ -46,19 +46,19 @@ In this tutorial, you:
 - Follow password reset and authentication-method registration.
 - Run the sample and verify the enabled journeys.
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 **Authentication approach:** Embedded native authentication.
 
 ## Prerequisites
 
-- An external tenant and public client application configured according to [Configure an application for native authentication](how-to-native-authentication-configure-app).
+- An external tenant and public client application configured according to [Configure an application for native authentication](how-to-native-authentication-configure-app.md).
 - The application ID, directory tenant GUID, and tenant-verified custom authentication domain.
-- Familiarity with the [local cross-origin resource sharing (CORS) proxy implementation](how-to-native-authentication-cors-local#create-the-local-proxy).
+- Familiarity with the [local cross-origin resource sharing (CORS) proxy implementation](how-to-native-authentication-cors-local.md#create-the-local-proxy).
 - Node.js 20.9.0 or later, npm 10.x or later, and Git.
 - Test accounts and a user flow configured for the methods you want to test. Prepare access to the offered email or SMS verification methods.
 - Ports 3000 and 3001 available for the application and proxy.
-- Familiarity with the [JavaScript SDK scenarios and result states](concept-native-authentication-javascript-sdk).
+- Familiarity with the [JavaScript SDK scenarios and result states](concept-native-authentication-javascript-sdk.md).
 
 ## Get and configure the sample
 

@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Properties of an enterprise application - Microsoft Entra ID
 
-This article describes the properties that you can configure for an enterprise application in your Microsoft Entra tenant. To configure the properties, see [Configure enterprise application properties](add-application-portal-configure).
+This article describes the properties that you can configure for an enterprise application in your Microsoft Entra tenant. To configure the properties, see [Configure enterprise application properties](add-application-portal-configure.md).
 
 ## Activation status
 
@@ -50,9 +50,9 @@ The label alone doesn't identify which condition applies or prove that the app r
 
 | Condition | How to check | Guidance |
 | --- | --- | --- |
-| Tenant-local sign-in disablement | Check **Enabled for users to sign-in?** on the enterprise application's **Properties** page, or read the service principal's `accountEnabled` property in Microsoft Graph. | Review why sign-in was disabled before restoring it. To restore tenant-local sign-in, set **Enabled for users to sign-in?** to **Yes** and save, or set `accountEnabled=true`. See [Disable user sign-in](disable-user-sign-in-portal). |
-| App registration deactivation | Check the app registration's **State** in its home tenant, or read the application object's `isDisabled` property in Microsoft Graph. | An authorized administrator in the application's home tenant can [reactivate the app registration](deactivate-app-registration#reactivate-an-application). |
-| Microsoft disablement | Read the service principal's `disabledByMicrosoftStatus` property in Microsoft Graph. | Tenant administrators can't reverse Microsoft disablement by enabling tenant-local sign-in or reactivating the app registration. See [Protect against consent phishing](protect-against-consent-phishing#recommended-response-and-remediation) for investigation guidance and support options if you believe the disablement is an error. |
+| Tenant-local sign-in disablement | Check **Enabled for users to sign-in?** on the enterprise application's **Properties** page, or read the service principal's `accountEnabled` property in Microsoft Graph. | Review why sign-in was disabled before restoring it. To restore tenant-local sign-in, set **Enabled for users to sign-in?** to **Yes** and save, or set `accountEnabled=true`. See [Disable user sign-in](disable-user-sign-in-portal.md). |
+| App registration deactivation | Check the app registration's **State** in its home tenant, or read the application object's `isDisabled` property in Microsoft Graph. | An authorized administrator in the application's home tenant can [reactivate the app registration](deactivate-app-registration.md#reactivate-an-application). |
+| Microsoft disablement | Read the service principal's `disabledByMicrosoftStatus` property in Microsoft Graph. | Tenant administrators can't reverse Microsoft disablement by enabling tenant-local sign-in or reactivating the app registration. See [Protect against consent phishing](protect-against-consent-phishing.md#recommended-response-and-remediation) for investigation guidance and support options if you believe the disablement is an error. |
 
 You need appropriate permissions in the tenant where you make a change. Enabling tenant-local sign-in doesn't override app registration deactivation or Microsoft disablement. Reactivating the app registration doesn't enable a service principal whose `accountEnabled` remains `false`.
 
@@ -62,7 +62,7 @@ If this option is set to **Yes**, then assigned users are able to sign in to the
 
 If this option is set to **No**, then no users are able to sign in to the application, even if they're assigned to it. Tokens aren't issued for the application. This setting not only prevents users from signing in but also restricts service principals from accessing the application using application permissions.
 
-This setting maps to the service principal's `accountEnabled` property in your tenant. Setting it to **No** (`accountEnabled=false`) also makes **Activation status** show **Deactivated**, even if the app registration isn't deactivated. For instructions, see [Disable user sign-in for an application](disable-user-sign-in-portal).
+This setting maps to the service principal's `accountEnabled` property in your tenant. Setting it to **No** (`accountEnabled=false`) also makes **Activation status** show **Deactivated**, even if the app registration isn't deactivated. For instructions, see [Disable user sign-in for an application](disable-user-sign-in-portal.md).
 
 ## Name
 

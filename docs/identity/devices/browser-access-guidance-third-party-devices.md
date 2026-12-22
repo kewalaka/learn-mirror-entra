@@ -76,4 +76,4 @@ If you fail to make the requested change, your end users encounter the following
     - This certificate is used to enable browser access.
     - Once this certificate is on the device, browser access is enabled, and the user can access CA-protected resources on any browser of their choice.
 
-[![Screenshot of setting device certificates.](media/browser-access-guidance-third-party-devices/device-certificates.png)](media/browser-access-guidance-third-party-devices/device-certificates.png#lightbox)
+[![Screenshot of setting device certificates.](https://learn.microsoft.com/en-us/entra/identity/devices/media/browser-access-guidance-third-party-devices/device-certificates.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/browser-access-guidance-third-party-devices/device-certificates.png#lightbox)

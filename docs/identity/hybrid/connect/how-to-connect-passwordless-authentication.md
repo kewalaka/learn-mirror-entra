@@ -57,7 +57,7 @@ Before you can register a passwordless credential, enable the passkey or FIDO2 a
 3. Select **Passkey (FIDO2)**.
 4. Set the method to **Enabled**, and target **All users** or a specific group that contains your administrator account.
 
-    [![Screenshot of the Authentication methods Policies page in the Microsoft Entra admin center with Passkey (FIDO2) enabled for all users.](media/how-to-connect-passwordless-authentication/authentication-methods-policies.png)](media/how-to-connect-passwordless-authentication/authentication-methods-policies.png#lightbox)
+    [![Screenshot of the Authentication methods Policies page in the Microsoft Entra admin center with Passkey (FIDO2) enabled for all users.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-passwordless-authentication/authentication-methods-policies.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-passwordless-authentication/authentication-methods-policies.png#lightbox)
 
 ## Register a passwordless credential
 
@@ -89,7 +89,7 @@ Register your FIDO2 security key, such as a YubiKey:
 
 To make passwordless sign-in available in the installation wizard, install Microsoft Entra Connect Sync and set a registry key.
 
-1. Install Microsoft Entra Connect Sync. For installation steps, see [Get started with Microsoft Entra Connect Sync by using express settings](how-to-connect-install-express).
+1. Install Microsoft Entra Connect Sync. For installation steps, see [Get started with Microsoft Entra Connect Sync by using express settings](how-to-connect-install-express.md).
 2. On the server, open PowerShell and run the following command to enable passwordless authentication:
 
     ```powershell
@@ -103,10 +103,10 @@ After passwordless authentication is enabled, use your passkey or security key t
 
 1. Run the Microsoft Entra Connect Sync installer. When you're prompted to sign in to Microsoft Entra ID, select **Sign-in options**.
 
-    [![Screenshot of the Microsoft sign-in window with Sign-in options available below the sign-in dialog.](media/how-to-connect-passwordless-authentication/sign-in-options.png)](media/how-to-connect-passwordless-authentication/sign-in-options.png#lightbox)
+    [![Screenshot of the Microsoft sign-in window with Sign-in options available below the sign-in dialog.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-passwordless-authentication/sign-in-options.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-passwordless-authentication/sign-in-options.png#lightbox)
 2. Select **Face, fingerprint, PIN or security key**, and then complete the prompt with the passkey or security key that you registered.
 
-    [![Screenshot of the Sign-in options screen with Face, fingerprint, PIN or security key selected.](media/how-to-connect-passwordless-authentication/face-fingerprint-pin-security-key.png)](media/how-to-connect-passwordless-authentication/face-fingerprint-pin-security-key.png#lightbox)
+    [![Screenshot of the Sign-in options screen with Face, fingerprint, PIN or security key selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-passwordless-authentication/face-fingerprint-pin-security-key.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-passwordless-authentication/face-fingerprint-pin-security-key.png#lightbox)
 
 When sign-in succeeds, you're signed in to Microsoft Entra Connect Sync without entering a password. The same steps apply whether you sign in with a passkey or a security key.
 

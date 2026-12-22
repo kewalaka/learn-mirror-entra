@@ -40,13 +40,13 @@ The agent is installed here: "Program files\Azure AD Connect Provisioning Agent\
 
 To verify your version, right-click the executable and select properties and then details.
 
-![Agent file version](media/how-to-automatic-upgrade/agent-1.png)
+![Agent file version](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-automatic-upgrade/agent-1.png)
 
 The agent updater is installed here: "Program files\Azure AD Connect Provisioning Agent Updater\AzureADConnectAgentUpdater.exe"
 
 To verify your version, right-click the executable and select properties and then details.
 
-![Agent updater version](media/how-to-automatic-upgrade/agent-2.png)
+![Agent updater version](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-automatic-upgrade/agent-2.png)
 
 ## Uninstall the agent
 
@@ -56,4 +56,4 @@ To remove the agent, go to **Uninstall or change a program** and uninstall the f
 - **Microsoft Entra Provisioning Agent**
 - **Microsoft Entra Provisioning Agent Package**
 
-![Agent removal](media/how-to-automatic-upgrade/agent-3.png)
+![Agent removal](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-automatic-upgrade/agent-3.png)

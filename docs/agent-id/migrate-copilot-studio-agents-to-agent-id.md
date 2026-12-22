@@ -35,17 +35,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Recreate Copilot Studio agents with Microsoft Entra Agent ID - Microsoft Entra Agent ID
 
-Some older agents created in Microsoft Copilot Studio authenticate by using platform-managed service principals rather than agent identities. New agents receive an Agent ID automatically. For current lifecycle behavior, see [Manage Microsoft Entra Agent IDs in Copilot Studio](/en-us/microsoft-copilot-studio/admin-use-entra-agent-identities).
+Some older agents created in Microsoft Copilot Studio authenticate by using platform-managed service principals rather than agent identities. New agents receive an Agent ID automatically. For current lifecycle behavior, see [Manage Microsoft Entra Agent IDs in Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-use-entra-agent-identities).
 
 These service principals let agents communicate with Azure Bot Service, Microsoft Teams, and Bot Framework skills, but Microsoft Entra treats these service principals as standard applications, not as AI agents. Adopting Microsoft Entra Agent ID gives you agent-specific governance, including Conditional Access policies, centralized audit logging, and lifecycle management.
 
-This article describes the manual process of recreating Copilot Studio agents with Microsoft Entra Agent ID and decommissioning the legacy service principals. Because Copilot Studio manages the agent code, credentials, and deployment lifecycle, this process differs from custom-built agents. For agents where you own the code and identity configuration, see [Migrate custom app registrations to Agent ID](migrate-custom-app-registrations-to-agent-id).
+This article describes the manual process of recreating Copilot Studio agents with Microsoft Entra Agent ID and decommissioning the legacy service principals. Because Copilot Studio manages the agent code, credentials, and deployment lifecycle, this process differs from custom-built agents. For agents where you own the code and identity configuration, see [Migrate custom app registrations to Agent ID](migrate-custom-app-registrations-to-agent-id.md).
 
 ## Prerequisites
 
 Important
 
-Before choosing manual recreation, review the current [Copilot Studio migration options](/en-us/microsoft-copilot-studio/govern-migrate-api-entra-agent-identity). This article covers a separate recreate-and-deprecate process, not the platform's self-service migration procedure. Manual recreation creates a new agent with new identity and channel references; keep the legacy agent available until you validate its replacement.
+Before choosing manual recreation, review the current [Copilot Studio migration options](https://learn.microsoft.com/en-us/microsoft-copilot-studio/govern-migrate-api-entra-agent-identity). This article covers a separate recreate-and-deprecate process, not the platform's self-service migration procedure. Manual recreation creates a new agent with new identity and channel references; keep the legacy agent available until you validate its replacement.
 
 Before you begin, make sure you meet the following requirements:
 
@@ -53,13 +53,13 @@ Before you begin, make sure you meet the following requirements:
 - Access to the **Copilot Studio admin center** and the **Microsoft Entra admin center**.
 - **Agent ID Developer** or **Agent ID Administrator** role in Microsoft Entra to manage agent identities.
 - Permission to create and configure replacement agents in the relevant Copilot Studio environment.
-- Familiarity with [Microsoft Entra Agent ID key concepts](key-concepts).
+- Familiarity with [Microsoft Entra Agent ID key concepts](key-concepts.md).
 
 ### Licensing requirements
 
 Microsoft Entra Agent ID is a product within Microsoft Entra that provides the platform for creating and managing agent identities and agent identity blueprints. Agent ID is available for all Microsoft Entra customers.
 
-[Microsoft Agent 365](/en-us/microsoft-agent-365/overview) enables agents to operate across Microsoft 365 services and enterprise workflows, which requires a **Microsoft Agent 365** license for each user. For pricing details, see [Microsoft Agent 365 plans and pricing](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing).
+[Microsoft Agent 365](https://learn.microsoft.com/en-us/microsoft-agent-365/overview) enables agents to operate across Microsoft 365 services and enterprise workflows, which requires a **Microsoft Agent 365** license for each user. For pricing details, see [Microsoft Agent 365 plans and pricing](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing).
 
 Extending Microsoft security features to agents requires Microsoft 365 E7. Agent 365 is included with Microsoft 365 E7 and is available as an add-on to Microsoft E5/A5/Business Premium (or Microsoft Defender Suite + Microsoft Purview Suite). See our latest [Agent 365 product terms for more details](https://www.microsoft.com/licensing/terms/productoffering/Agent365/EAEAS#clause-2755-h3-1).
 
@@ -268,7 +268,7 @@ To decommission the legacy service principal, follow these steps:
 
 1. **Unpublish or delete the agent in Copilot Studio.** This step ensures the platform stops authenticating on behalf of the agent.
 2. Remove API permissions from the old app registration.
-3. Follow the [Copilot Studio identity lifecycle guidance](/en-us/microsoft-copilot-studio/admin-use-entra-agent-identities) for platform-managed credentials. Don't change those credentials independently of the platform lifecycle.
+3. Follow the [Copilot Studio identity lifecycle guidance](https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-use-entra-agent-identities) for platform-managed credentials. Don't change those credentials independently of the platform lifecycle.
 4. Delete the app registration (enters 30-day soft-delete).
 5. After 30 days, confirm permanent deletion or hard-delete if needed.
 

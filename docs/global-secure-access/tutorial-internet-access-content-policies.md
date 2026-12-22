@@ -110,7 +110,7 @@ The following video demonstrates how to configure a content policy.
     - `https://chatgpt.com/backend-api/files`
     - `https://chatgpt.com/backend-api/files/process_upload_stream`
 
-    ![Screenshot that shows the content policy rule configuration.](media/tutorial-internet-access-content-policies/content-policy-configuration.png)
+    ![Screenshot that shows the content policy rule configuration.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-content-policies/content-policy-configuration.png)
 
     Note
 
@@ -137,11 +137,11 @@ Verify that the security profile is assigned to a Microsoft Entra Conditional Ac
 3. Go to `mail.google.com`, and sign in with a Google account.
 4. Attempt to upload a PDF or Word document to Gmail, and verify that the upload fails.
 
-    ![Screenshot that shows a blocked file upload attempt.](media/tutorial-internet-access-content-policies/file-upload-blocked.png)
+    ![Screenshot that shows a blocked file upload attempt.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-content-policies/file-upload-blocked.png)
 
 ## Known limitations
 
-Refer to [official documentation](/en-us/entra/global-secure-access/how-to-network-content-filtering#known-limitations) for the list of known limitations.
+Refer to [official documentation](how-to-network-content-filtering.md#known-limitations) for the list of known limitations.
 
 ## What you learned
 

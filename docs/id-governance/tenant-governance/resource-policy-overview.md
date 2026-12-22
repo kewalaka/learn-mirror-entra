@@ -39,7 +39,7 @@ Resource policy is a feature of Microsoft Entra Tenant Governance. You can adopt
 
 ## Prevent noncompliant changes
 
-Use resource policy to express configuration requirements for [supported resource types and actions](resource-policy-supported-resources). For example, a policy can evaluate a resource name or restrict a configuration value.
+Use resource policy to express configuration requirements for [supported resource types and actions](resource-policy-supported-resources.md). For example, a policy can evaluate a resource name or restrict a configuration value.
 
 A policy assignment controls how the service handles a noncompliant request:
 
@@ -54,7 +54,7 @@ Resource policy evaluates matching requests. Assigning a policy doesn't automati
 
 Built-in policies let you apply predefined requirements without writing policy code. Select a policy, supply its required parameters, and assign it in your tenant.
 
-Start with the [built-in policy quickstart](resource-policy-quickstart-portal) to assign and test a policy with simulated requests. Then follow the [tutorial to observe and enforce the policy](resource-policy-tutorial-portal) with real requests. Assess its impact in `doNotEnforce` mode before you enforce it.
+Start with the [built-in policy quickstart](resource-policy-quickstart-portal.md) to assign and test a policy with simulated requests. Then follow the [tutorial to observe and enforce the policy](resource-policy-tutorial-portal.md) with real requests. Assess its impact in `doNotEnforce` mode before you enforce it.
 
 ## Author a custom policy
 
@@ -62,7 +62,7 @@ If a built-in policy doesn't meet your needs, author a custom policy in [Rego](h
 
 The policy's `deny` rule identifies noncompliance. The assignment's enforcement mode determines whether that result blocks the request.
 
-Learn about [resource policy parameters](resource-policy-parameters), [authoring with Rego](resource-policy-rego), and [managing policy versions](resource-policy-lifecycle).
+Learn about [resource policy parameters](resource-policy-parameters.md), [authoring with Rego](resource-policy-rego.md), and [managing policy versions](resource-policy-lifecycle.md).
 
 ## Choose a management method
 
@@ -70,7 +70,7 @@ Use the management method that fits your workflow.
 
 | Method | Use |
 | --- | --- |
-| Microsoft Entra admin center | Discover policies and manage definitions and assignments through the [admin center experience](resource-policy-manage-portal). |
+| Microsoft Entra admin center | Discover policies and manage definitions and assignments through the [admin center experience](resource-policy-manage-portal.md). |
 | Microsoft Graph REST APIs | Integrate policy management, simulated evaluation, and evaluation audit-log retrieval with your tools. |
 
 Keep Rego, tests, and assignment configuration in source control for review and repeatable API-based management.
@@ -79,9 +79,9 @@ Keep Rego, tests, and assignment configuration in source control for review and 
 
 Use simulated evaluations to test policy behavior without performing the requested write. Then use `doNotEnforce` assignments and the Microsoft Graph policy evaluation audit-log API to understand the impact on real requests. Inspect per-assignment results to identify noncompliance, affected applications and operations, and evaluation errors.
 
-The preview provides evaluation audit events, not service-generated aggregated impact reports. Diagnostic settings aren't required to retrieve events through Microsoft Graph. For the assessment workflow and optional custom analysis, see [Analyze resource policy evaluation audit logs](resource-policy-logs).
+The preview provides evaluation audit events, not service-generated aggregated impact reports. Diagnostic settings aren't required to retrieve events through Microsoft Graph. For the assessment workflow and optional custom analysis, see [Analyze resource policy evaluation audit logs](resource-policy-logs.md).
 
-Follow [safe assignment deployment practices](resource-policy-safe-deployment) before enabling enforcement.
+Follow [safe assignment deployment practices](resource-policy-safe-deployment.md) before enabling enforcement.
 
 ## Compare Tenant Governance features
 
@@ -95,8 +95,8 @@ Tenant Governance features address different parts of your governance workflow.
 | Resource policy | Evaluate matching requests and help prevent noncompliant configuration changes. |
 | Secure tenant creation | Create add-on tenants with governance and recovery capabilities. |
 
-Use [configuration management](configuration-management) to detect configuration drift and resource policy to help prevent supported changes that would introduce noncompliance. Their supported resources and permissions aren't necessarily the same.
+Use [configuration management](configuration-management.md) to detect configuration drift and resource policy to help prevent supported changes that would introduce noncompliance. Their supported resources and permissions aren't necessarily the same.
 
 ## Licensing and availability
 
-Most resource policy operations during preview require a Microsoft Entra ID Governance service plan. See [Tenant Governance licensing](licensing#resource-policy-preview) for requirements and exceptions.
+Most resource policy operations during preview require a Microsoft Entra ID Governance service plan. See [Tenant Governance licensing](licensing.md#resource-policy-preview) for requirements and exceptions.

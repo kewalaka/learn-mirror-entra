@@ -44,7 +44,7 @@ The UserInfo endpoint is typically called automatically by [OIDC-compliant libra
 
 The information in an ID token is a superset of the information available on UserInfo endpoint. Because you can get an ID token at the same time you get a token to call the UserInfo endpoint, we suggest getting the user's information from the token instead of calling the UserInfo endpoint. Using the ID token instead of calling the UserInfo endpoint eliminates up to two network requests, reducing latency in your application.
 
-If you require more details about the user like manager or job title, call the [Microsoft Graph `/user` API](/en-us/graph/api/user-get). You can also use [optional claims](optional-claims) to include additional user information in your ID and access tokens.
+If you require more details about the user like manager or job title, call the [Microsoft Graph `/user` API](https://learn.microsoft.com/en-us/graph/api/user-get). You can also use [optional claims](optional-claims.md) to include additional user information in your ID and access tokens.
 
 ## Calling the UserInfo endpoint
 
@@ -52,7 +52,7 @@ UserInfo is a standard OAuth bearer token API hosted by Microsoft Graph. Call th
 
 ### Permissions
 
-Use the following [OIDC permissions](scopes-oidc#openid-connect-scopes) to call the UserInfo API. The `openid` claim is required, and the `profile` and `email` scopes ensure that additional information is provided in the response.
+Use the following [OIDC permissions](scopes-oidc.md#openid-connect-scopes) to call the UserInfo API. The `openid` claim is required, and the `profile` and `email` scopes ensure that additional information is provided in the response.
 
 | Permission type | Permissions |
 | --- | --- |
@@ -62,7 +62,7 @@ Use the following [OIDC permissions](scopes-oidc#openid-connect-scopes) to call 
 
 Tip
 
-Copy this URL in your browser to get an access token for the UserInfo endpoint and an [ID token](id-tokens). Replace the client ID and redirect URI with values from an app registration.
+Copy this URL in your browser to get an access token for the UserInfo endpoint and an [ID token](id-tokens.md). Replace the client ID and redirect URI with values from an app registration.
 
 `https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=<yourClientID>&response_type=token+id_token&redirect_uri=<YourRedirectUri>&scope=user.read+openid+profile+email&response_mode=fragment&state=12345&nonce=678910`
 
@@ -93,10 +93,10 @@ Authorization: Bearer eyJ0eXAiOiJKV1QiLCJub25jZSI6Il…
 }
 ```
 
-The claims shown in the response are all those that the UserInfo endpoint can return. These values are the same values included in an [ID token](id-tokens).
+The claims shown in the response are all those that the UserInfo endpoint can return. These values are the same values included in an [ID token](id-tokens.md).
 
 ## Notes and caveats on the UserInfo endpoint
 
 You can't add to or customize the information returned by the UserInfo endpoint.
 
-To customize the information returned by the identity platform during authentication and authorization, use [claims mapping](saml-claims-customization) and [optional claims](optional-claims) to modify security token configuration.
+To customize the information returned by the identity platform during authentication and authorization, use [claims mapping](saml-claims-customization.md) and [optional claims](optional-claims.md) to modify security token configuration.

@@ -42,61 +42,61 @@ Microsoft’s identity solutions span on-premises and cloud-based capabilities, 
 
 ### Overview
 
-- [What is hybrid identity?](whatis-hybrid-identity)
-- [What is provisioning?](what-is-provisioning)
-- [What is inter-directory provisioning?](what-is-inter-directory-provisioning)
+- [What is hybrid identity?](whatis-hybrid-identity.md)
+- [What is provisioning?](what-is-provisioning.md)
+- [What is inter-directory provisioning?](what-is-inter-directory-provisioning.md)
 
 ## Getting started
 
 ### Get started
 
-- [Common scenarios](common-scenarios)
-- [Choose the right sync client](common-scenarios)
-- [Steps to start](get-started)
+- [Common scenarios](common-scenarios.md)
+- [Choose the right sync client](common-scenarios.md)
+- [Steps to start](get-started.md)
 
 ## Manage your deployment
 
 ### Get started
 
-- [Install your sync tool](install)
-- [Configure synchronization](configure)
-- [Configure account settings](accounts)
-- [Migrate your sync tool](cloud-sync/migrate-azure-ad-connect-to-cloud-sync)
+- [Install your sync tool](install.md)
+- [Configure synchronization](configure.md)
+- [Configure account settings](accounts.md)
+- [Migrate your sync tool](cloud-sync/migrate-azure-ad-connect-to-cloud-sync.md)
 
 ## Manage users and groups
 
 ### Get started
 
-- [Provision users on-demand](on-demand-provision)
-- [Scheduling imports](connect/how-to-connect-sync-feature-scheduler)
-- [Prevent accidental deletions](accidental-deletes)
+- [Provision users on-demand](on-demand-provision.md)
+- [Scheduling imports](connect/how-to-connect-sync-feature-scheduler.md)
+- [Prevent accidental deletions](accidental-deletes.md)
 
 ## Provision - Active Directory to Microsoft Entra ID
 
 ### Get started
 
-- [Integrate a single AD forest with a single Microsoft Entra tenant](cloud-sync/tutorial-single-forest)
-- [Integrate an existing forest and a new forest with a single Microsoft Entra tenant](cloud-sync/tutorial-existing-forest)
-- [Configuration - AD to Microsoft Entra ID](cloud-sync/how-to-configure)
-- [Attribute mapping - AD to Microsoft Entra ID](cloud-sync/how-to-attribute-mapping)
-- [Directory extensions and custom attributes - AD to Microsoft Entra ID](cloud-sync/custom-attribute-mapping)
-- [Supported topologies - AD to Microsoft Entra ID](cloud-sync/plan-cloud-sync-topologies)
+- [Integrate a single AD forest with a single Microsoft Entra tenant](cloud-sync/tutorial-single-forest.md)
+- [Integrate an existing forest and a new forest with a single Microsoft Entra tenant](cloud-sync/tutorial-existing-forest.md)
+- [Configuration - AD to Microsoft Entra ID](cloud-sync/how-to-configure.md)
+- [Attribute mapping - AD to Microsoft Entra ID](cloud-sync/how-to-attribute-mapping.md)
+- [Directory extensions and custom attributes - AD to Microsoft Entra ID](cloud-sync/custom-attribute-mapping.md)
+- [Supported topologies - AD to Microsoft Entra ID](cloud-sync/plan-cloud-sync-topologies.md)
 
 ## Provision - Microsoft Entra ID to Active Directory
 
 ### Get started
 
-- [Provision groups to Active Directory using Microsoft Entra Cloud Sync](group-writeback-cloud-sync)
-- [Govern on-premises Active Directory based apps (Kerberos) using Microsoft Entra ID Governance](cloud-sync/govern-on-premises-groups)
-- [Supported topologies - Microsoft Entra ID to AD](cloud-sync/plan-cloud-sync-topologies)
-- [Configuration - Microsoft Entra ID to AD (preview)](cloud-sync/how-to-configure-entra-to-active-directory)
-- [Scenario - Provisioning users and groups to AD (preview)](cloud-sync/tutorial-users-groups-provisioning-walkthrough)
-- [Using directory extensions when provisioning to AD](cloud-sync/tutorial-directory-extension-group-provisioning)
-- [Provisioning to Active Directory FAQ](cloud-sync/reference-provision-to-active-directory-faq)
+- [Provision groups to Active Directory using Microsoft Entra Cloud Sync](group-writeback-cloud-sync.md)
+- [Govern on-premises Active Directory based apps (Kerberos) using Microsoft Entra ID Governance](cloud-sync/govern-on-premises-groups.md)
+- [Supported topologies - Microsoft Entra ID to AD](cloud-sync/plan-cloud-sync-topologies.md)
+- [Configuration - Microsoft Entra ID to AD (preview)](cloud-sync/how-to-configure-entra-to-active-directory.md)
+- [Scenario - Provisioning users and groups to AD (preview)](cloud-sync/tutorial-users-groups-provisioning-walkthrough.md)
+- [Using directory extensions when provisioning to AD](cloud-sync/tutorial-directory-extension-group-provisioning.md)
+- [Provisioning to Active Directory FAQ](cloud-sync/reference-provision-to-active-directory-faq.md)
 
 ## Migrations
 
 ### Get started
 
-- [Migrate to Microsoft Entra Cloud Sync from Connect sync](cloud-sync/migrate-azure-ad-connect-to-cloud-sync)
-- [Migrate Microsoft Entra Connect Sync group writeback V2 to Microsoft Entra Cloud Sync](cloud-sync/migrate-group-writeback)
+- [Migrate to Microsoft Entra Cloud Sync from Connect sync](cloud-sync/migrate-azure-ad-connect-to-cloud-sync.md)
+- [Migrate Microsoft Entra Connect Sync group writeback V2 to Microsoft Entra Cloud Sync](cloud-sync/migrate-group-writeback.md)

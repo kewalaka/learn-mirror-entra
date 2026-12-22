@@ -47,8 +47,8 @@ This article shows you how to deactivate an app registration, view deactivated a
 Before you can deactivate an application, ensure you meet the following requirements:
 
 - One of the following Microsoft Entra roles:
-    - [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Administrator](../role-based-access-control/permissions-reference#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
 - OR a custom role with the following action:
     - `microsoft.directory/applications/disablement/update`
 - The following API permissions if using Microsoft Graph:
@@ -93,10 +93,10 @@ The following table outlines the different approaches in more detail:
 
 ## Deactivate an application
 
-To deactivate an application using Microsoft Graph API or Microsoft Entra admin center, you need at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator) role or a custom role with the `microsoft.directory/applications/disablement/update` action.
+To deactivate an application using Microsoft Graph API or Microsoft Entra admin center, you need at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) role or a custom role with the `microsoft.directory/applications/disablement/update` action.
 
 # [Microsoft Entra admin center](#tab/admin-center)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **App registrations**.
 3. Locate the app that needs deactivating from your list of registered apps.
 4. Once you have identified the app to deactivate, select the **Deactivate** button on its app registration page.
@@ -108,13 +108,13 @@ To deactivate an application using Microsoft Graph API or Microsoft Entra admin 
     - Previously issued access tokens will invalidate based on their lifetime. Expiration or invalidation of an access token depends on various factors such as default expiration time and token lifetime policy.
 6. Once you have confirmed you would like to deactivate the app, select the **Deactivate** button Deactivation takes place immediately and the `isDisabled` property for this application is set to `true`. You can ensure the app status reflects the change by verifying its deactivated **State** change on the **App Registration** page.
 
-    ![Screenshot of Deactivate app registration pane in Microsoft Entra admin center.](media/deactivate-app-registration/deactivate-app-registration.png)
+    ![Screenshot of Deactivate app registration pane in Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/deactivate-app-registration/deactivate-app-registration.png)
 
 Important
 
 If the app has assigned owners, this information appears in the **Deactivate app registration** pane. Before deactivating, review the list of owners and decide whether to remove any of them. To prevent others from reactivating the app, remove all other owners.
 
-![Screenshot showing the option to remove app owners before deactivating an app registration to prevent unauthorized reactivation.](media/deactivate-app-registration/remove-owners.png)
+![Screenshot showing the option to remove app owners before deactivating an app registration to prevent unauthorized reactivation.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/deactivate-app-registration/remove-owners.png)
 
 # [Microsoft Graph API](#tab/graph-api)
 1. Deactivate the application
@@ -162,7 +162,7 @@ You can view deactivated applications to monitor their status and track which ap
 3. Select the **Deactivated applications** tab.
 4. To view the related enterprise application's summary status, browse to **Enterprise apps**, select the application, and then select **Manage** &gt; **Properties** &gt; **Activation status**. This status also includes tenant-local sign-in disablement and Microsoft disablement; it isn't specific to app registration deactivation.
 
-    ![Screenshot showing the Activation status field in the Enterprise app Properties page displaying whether an application is active or deactivated.](media/deactivate-app-registration/view-activation-status.png)
+    ![Screenshot showing the Activation status field in the Enterprise app Properties page displaying whether an application is active or deactivated.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/deactivate-app-registration/view-activation-status.png)
 
 # [Microsoft Graph API](#tab/graph-api)
 1. List all deactivated applications
@@ -180,7 +180,7 @@ You can view deactivated applications to monitor their status and track which ap
 
 Important
 
-The **Deactivate** operation applies to the app registration (application object), and its deactivated state is reflected on the enterprise application (service principal object). Separately, disabling sign-in on the tenant-local service principal (`accountEnabled=false`) is sufficient for its **Activation status** to show **Deactivated**, even when the app registration isn't deactivated. The label alone doesn't identify the cause. See [Activation status](application-properties#activation-status) to distinguish the conditions and choose the appropriate recovery guidance.
+The **Deactivate** operation applies to the app registration (application object), and its deactivated state is reflected on the enterprise application (service principal object). Separately, disabling sign-in on the tenant-local service principal (`accountEnabled=false`) is sufficient for its **Activation status** to show **Deactivated**, even when the app registration isn't deactivated. The label alone doesn't identify the cause. See [Activation status](application-properties.md#activation-status) to distinguish the conditions and choose the appropriate recovery guidance.
 
 ## Investigate deactivated applications
 
@@ -190,12 +190,12 @@ Based on your investigation, take appropriate action such as escalating to secur
 
 ## Reactivate an application
 
-To reactivate an application using Microsoft Graph API or Microsoft Entra admin center, you need at least the [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator) role or a custom role with the `microsoft.directory/applications/disablement/update` action.
+To reactivate an application using Microsoft Graph API or Microsoft Entra admin center, you need at least the [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) role or a custom role with the `microsoft.directory/applications/disablement/update` action.
 
-Reactivate the app registration in its home tenant. This doesn't enable tenant-local sign-in if a service principal's `accountEnabled` remains `false`, and it doesn't override Microsoft disablement. If only tenant-local sign-in is disabled, follow [Restore tenant-local sign-in](disable-user-sign-in-portal#restore-tenant-local-sign-in) instead.
+Reactivate the app registration in its home tenant. This doesn't enable tenant-local sign-in if a service principal's `accountEnabled` remains `false`, and it doesn't override Microsoft disablement. If only tenant-local sign-in is disabled, follow [Restore tenant-local sign-in](disable-user-sign-in-portal.md#restore-tenant-local-sign-in) instead.
 
 # [Microsoft Entra admin center](#tab/admin-center)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **App registrations**.
 3. Select the **Deactivated applications** tab to locate the deactivated app you want to reactivate.
 4. Select the deactivated application from the list.
@@ -207,7 +207,7 @@ Reactivate the app registration in its home tenant. This doesn't enable tenant-l
     - Users will be able to sign in to the application.
 7. Once you have confirmed you would like to reactivate the app, select the **Reactivate** button. Reactivation takes place immediately and the `isDisabled` property for this application is set to `false`. You can ensure the app status reflects the change by verifying its **State** change on the **App Registration** page.
 
-    ![Screenshot showing the option to reactivate an application.](media/deactivate-app-registration/reactivate-app.png)
+    ![Screenshot showing the option to reactivate an application.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/deactivate-app-registration/reactivate-app.png)
 
 # [Microsoft Graph API](#tab/graph-api)
 1. Reactivate the application
@@ -232,7 +232,7 @@ Reactivate the app registration in its home tenant. This doesn't enable tenant-l
 
 ## Prevent reactivation by nonadministrators
 
-Before deactivating the application, remove all owners from the application. This ensures only users with at least the [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator) role or a custom role with the `microsoft.directory/applications/disablement/update` action can reactivate the application.
+Before deactivating the application, remove all owners from the application. This ensures only users with at least the [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) role or a custom role with the `microsoft.directory/applications/disablement/update` action can reactivate the application.
 
 ## Audit deactivation and reactivation
 
@@ -244,6 +244,6 @@ Whenever an application is deactivated or reactivated, there will be a Microsoft
 
 In the Microsoft Entra admin center, you can find these events under **Monitoring & health &gt; Audit logs**. When you select an **Update application** event, navigate to the **Modified Properties** tab in the **Audit Log Details** pane.
 
-![Screenshot showing audit log details for application deactivation with `isDisabled` property changes.](media/deactivate-app-registration/audit-log-details.png)
+![Screenshot showing audit log details for application deactivation with `isDisabled` property changes.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/deactivate-app-registration/audit-log-details.png)
 
 You will see the Property Name `isDisabled` with Old Value and New Value, where "true" is deactivated and "false" or null is activated or reactivated.

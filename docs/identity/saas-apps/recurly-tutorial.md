@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Recurly single sign-on (SSO) enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Recurly into Microsoft Entra ID, you need to add Recurly from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Recurly** in the search box.
 4. Select **Recurly** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Recurly
 
@@ -91,30 +91,30 @@ To configure and test Microsoft Entra SSO with Recurly, perform the following st
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Recurly** application integration page, find the **Manage** section and select **single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, the **Identifier** and **Reply URL** values are pre-configured with `https://app.recurly.com` and `https://app.recurly.com/login/sso` respectively. Perform the following step to complete the configuration:
 
     a. In the **Sign-on URL** text box, type the URL: `https://app.recurly.com/login/sso`
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, select **Edit**, select the `...` next to the thumbprint status, select **PEM certificate download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificate-base64-download.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificate-base64-download.png)
 7. Your Recurly application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows an example of this. The default value of **Unique User Identifier** is **user.userprincipalname** but Recurly expects this to be mapped with the user's email address. For that you can use **user.mail** attribute from the list or use the appropriate attribute value based on your organization configuration.
 
-    ![image](common/default-attributes.png)
-8. Recurly application expects to enable token encryption in order to make SSO work. To activate token encryption, Browse to **Entra ID** &gt; **Enterprise apps** &gt; select your application &gt; **Token encryption**. For more information see the article [Configure Microsoft Entra SAML token encryption](../enterprise-apps/howto-saml-token-encryption).
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
+8. Recurly application expects to enable token encryption in order to make SSO work. To activate token encryption, Browse to **Entra ID** &gt; **Enterprise apps** &gt; select your application &gt; **Token encryption**. For more information see the article [Configure Microsoft Entra SAML token encryption](../enterprise-apps/howto-saml-token-encryption.md).
 
     1. Please contact [Recurly Support](mailto:support@recurly.com) to get a copy of the certificate to import.
     2. After importing the certificate, select the `...` next to the thumbprint status, select `Activate token encryption certificate`.
-    3. For more information on configuring token encryption, please refer this [link](../enterprise-apps/howto-saml-token-encryption).
+    3. For more information on configuring token encryption, please refer this [link](../enterprise-apps/howto-saml-token-encryption.md).
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Recurly SSO
 
@@ -123,13 +123,13 @@ Follow these steps to configure single sign-on for your **Recurly** site.
 1. Log into your Recurly company site as an administrator.
 2. Navigate to **Admin** &gt; **Users**.
 
-    ![Screenshot shows Navigating to Users menu](media/recurly-tutorial/menu.png)
+    ![Screenshot shows Navigating to Users menu](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/recurly-tutorial/menu.png)
 3. Select the **Configure Single Sign on** button on the top right.
 
-    ![Screenshot shows navigating to SSO configuration page](media/recurly-tutorial/configure-button.png)
+    ![Screenshot shows navigating to SSO configuration page](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/recurly-tutorial/configure-button.png)
 4. In the **Single Sign-On** section, select the **Enabled** radio button and perform the following steps in the **Identity Provider** section:
 
-    ![Screenshot shows complete SSO configuration](media/recurly-tutorial/configuration.png)
+    ![Screenshot shows complete SSO configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/recurly-tutorial/configuration.png)
 
     a. In **PROVIDER NAME**, select **Azure**.
 
@@ -147,9 +147,9 @@ In this section, you invite a new user to join your site and require them to use
 
 1. Navigate to **Admin** &gt; **Users**, select **Invite User** and type the email address of the Azure test user that was previously created. Your invitation will default to requiring them to use SSO.
 
-    ![Screenshot shows Navigating to Invite User page](media/recurly-tutorial/user-button.png)
+    ![Screenshot shows Navigating to Invite User page](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/recurly-tutorial/user-button.png)
 
-    ![Screenshot shows Invite User page](media/recurly-tutorial/invite-user.png)
+    ![Screenshot shows Invite User page](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/recurly-tutorial/invite-user.png)
 2. The test user will receive an email from Recurly inviting them to join your site.
 3. After accepting the invite, the test user is listed under **Company Users** in your site and is able to log in using SSO.
 
@@ -166,4 +166,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, and you should be automatically signed in to the Recurly for which you set up the SSO.
 
-You can also use Microsoft My Apps to test the application in any mode. When you select the Recurly tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Recurly for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+You can also use Microsoft My Apps to test the application in any mode. When you select the Recurly tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Recurly for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

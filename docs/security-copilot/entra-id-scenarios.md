@@ -44,21 +44,21 @@ Security Copilot is integrated into the Microsoft Entra admin center and works s
 
 | Scenario | Role(s) | License | Tenant |
 | --- | --- | --- | --- |
-| Tenants | [Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader) | Any Microsoft Entra ID license | Any |
-| Users | [User Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#user-administrator) | Any Microsoft Entra ID license | Any |
-| Groups | [Directory Writer](/en-us/entra/identity/role-based-access-control/permissions-reference#directory-writer)[Groups Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#groups-administrator)[User Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#user-administrator) | Free Microsoft Entra ID license | Any public cloud tenant with more than one group |
-| Domains | [Domain Name Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#domain-name-administrator) | Any Microsoft Entra ID license | Any |
-| Licenses | [Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader) | [Microsoft Entra ID Governance license](/en-us/entra/id-governance/licensing-fundamentals) | Any |
-| Sign-in logs | [Reports Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#reports-reader)[Security Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#security-reader)[Security Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#security-administrator)[Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader) | [Microsoft Entra ID P1 or P2 license](/en-us/entra/id-protection/overview-identity-protection#license-requirements) | Any public cloud tenant with sign-in data |
-| Audit logs | [Reports Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#reports-reader)[Security Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#security-reader)[Security Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#security-administrator)[Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator) | Free Microsoft Entra ID license | Any public cloud tenant with audit activity |
-| Provisioning logs | [Reports Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#reports-reader)[Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader)[Application Owner](/en-us/entra/identity/role-based-access-control/permissions-reference#application-owner) | Free for 7 days, then [Microsoft Entra ID P1](/en-us/entra/id-protection/overview-identity-protection#license-requirements) thereafter | Any tenant using the [Microsoft Entra provisioning service](../identity/hybrid/what-is-provisioning) |
-| Recommendations | [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)[Identity Governance Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator)[Privileged Role Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator)[Conditional Access Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator)[Security Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#security-administrator)[Hybrid Identity Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator)[Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator)[Authentication Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-administrator) | Free Microsoft Entra ID license or [Microsoft Entra ID P1/P2 license](/en-us/entra/id-protection/overview-identity-protection#license-requirements) | Any (also available in Microsoft Entra Workload ID) |
-| Health monitoring alerts | [Reports Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#reports-reader)[Helpdesk Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#helpdesk-administrator)[Security Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#security-reader)[Security Operator](/en-us/entra/identity/role-based-access-control/permissions-reference#security-operator)[Security Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#security-administrator)[Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader) | [Microsoft Entra ID P2 license](/en-us/entra/id-protection/overview-identity-protection#license-requirements) | Any public cloud tenant |
-| Service Level Agreement | [Reports Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#reports-reader) | Any Microsoft Entra ID license | Any |
-| Roles and administrators | [Directory Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#directory-readers)[Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader) | Any Microsoft Entra ID license | Any |
+| Tenants | [Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader) | Any Microsoft Entra ID license | Any |
+| Users | [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator) | Any Microsoft Entra ID license | Any |
+| Groups | [Directory Writer](../identity/role-based-access-control/permissions-reference.md#directory-writer)[Groups Administrator](../identity/role-based-access-control/permissions-reference.md#groups-administrator)[User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator) | Free Microsoft Entra ID license | Any public cloud tenant with more than one group |
+| Domains | [Domain Name Administrator](../identity/role-based-access-control/permissions-reference.md#domain-name-administrator) | Any Microsoft Entra ID license | Any |
+| Licenses | [Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader) | [Microsoft Entra ID Governance license](../id-governance/licensing-fundamentals.md) | Any |
+| Sign-in logs | [Reports Reader](../identity/role-based-access-control/permissions-reference.md#reports-reader)[Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader)[Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator)[Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader) | [Microsoft Entra ID P1 or P2 license](../id-protection/overview-identity-protection.md#license-requirements) | Any public cloud tenant with sign-in data |
+| Audit logs | [Reports Reader](../identity/role-based-access-control/permissions-reference.md#reports-reader)[Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader)[Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator)[Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) | Free Microsoft Entra ID license | Any public cloud tenant with audit activity |
+| Provisioning logs | [Reports Reader](../identity/role-based-access-control/permissions-reference.md#reports-reader)[Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader)[Application Owner](../identity/role-based-access-control/permissions-reference.md#application-owner) | Free for 7 days, then [Microsoft Entra ID P1](../id-protection/overview-identity-protection.md#license-requirements) thereafter | Any tenant using the [Microsoft Entra provisioning service](../identity/hybrid/what-is-provisioning.md) |
+| Recommendations | [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator)[Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator)[Privileged Role Administrator](../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator)[Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator)[Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator)[Hybrid Identity Administrator](../identity/role-based-access-control/permissions-reference.md#hybrid-identity-administrator)[Authentication Policy Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-policy-administrator)[Authentication Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-administrator) | Free Microsoft Entra ID license or [Microsoft Entra ID P1/P2 license](../id-protection/overview-identity-protection.md#license-requirements) | Any (also available in Microsoft Entra Workload ID) |
+| Health monitoring alerts | [Reports Reader](../identity/role-based-access-control/permissions-reference.md#reports-reader)[Helpdesk Administrator](../identity/role-based-access-control/permissions-reference.md#helpdesk-administrator)[Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader)[Security Operator](../identity/role-based-access-control/permissions-reference.md#security-operator)[Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator)[Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader) | [Microsoft Entra ID P2 license](../id-protection/overview-identity-protection.md#license-requirements) | Any public cloud tenant |
+| Service Level Agreement | [Reports Reader](../identity/role-based-access-control/permissions-reference.md#reports-reader) | Any Microsoft Entra ID license | Any |
+| Roles and administrators | [Directory Reader](../identity/role-based-access-control/permissions-reference.md#directory-readers)[Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader) | Any Microsoft Entra ID license | Any |
 | Devices | Any user | Free Microsoft Entra ID license | Any |
-| Conditional Access | [Security Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#security-administrator)[Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader)[Security Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#security-reader) | [Microsoft Entra ID P1 license](/en-us/entra/id-protection/overview-identity-protection#license-requirements) | Any with Conditional Access policies configured |
-| Authentication | [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator) (tenant level)[Privileged Authentication Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-authentication-administrator) (user level) | Any Microsoft Entra ID license | Any |
+| Conditional Access | [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator)[Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader)[Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader) | [Microsoft Entra ID P1 license](../id-protection/overview-identity-protection.md#license-requirements) | Any with Conditional Access policies configured |
+| Authentication | [Authentication Policy Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-policy-administrator) (tenant level)[Privileged Authentication Administrator](../identity/role-based-access-control/permissions-reference.md#privileged-authentication-administrator) (user level) | Any Microsoft Entra ID license | Any |
 
 ## Enterprise user management scenarios
 
@@ -68,19 +68,19 @@ With Microsoft Security Copilot, administrators can now manage and investigate t
 
 Using Security Copilot, admins can ask questions about their tenant, such as the tenant ID, display name, and active licenses assigned to their tenant. It also provides insights into the technical and security compliance contacts for the tenant, and whether users can create new tenants.
 
-This feature requires a minimum of the [Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader) role in Microsoft Entra ID, and can be used with any tenant and Microsoft Entra ID license.
+This feature requires a minimum of the [Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader) role in Microsoft Entra ID, and can be used with any tenant and Microsoft Entra ID license.
 
-Refer to the prompts and examples in [Enterprise user management with Microsoft Security Copilot](entra-enterprise-user-management#understand-tenant-configuration) to learn how to use Microsoft Security Copilot for tenant information scenarios.
+Refer to the prompts and examples in [Enterprise user management with Microsoft Security Copilot](entra-enterprise-user-management.md#understand-tenant-configuration) to learn how to use Microsoft Security Copilot for tenant information scenarios.
 
 ### Users
 
 Using Security Copilot, IT administrators can quickly view user details, manage roles, and troubleshoot access issues. This helps keep user identities secure and up to date, reducing time spent navigating portals and improving response times for user-related requests.
 
-Refer to the prompts and examples in [Enterprise user management with Microsoft Security Copilot](entra-enterprise-user-management) to learn how to use Microsoft Security Copilot with user management for the following use-cases;
+Refer to the prompts and examples in [Enterprise user management with Microsoft Security Copilot](entra-enterprise-user-management.md) to learn how to use Microsoft Security Copilot with user management for the following use-cases;
 
-- [User information and details](entra-enterprise-user-management#user-information-and-details)
-- [User authentication and permissions](entra-enterprise-user-management#user-authentication-and-permissions)
-- [User filtering and organization](entra-enterprise-user-management#user-filtering-and-organization)
+- [User information and details](entra-enterprise-user-management.md#user-information-and-details)
+- [User authentication and permissions](entra-enterprise-user-management.md#user-authentication-and-permissions)
+- [User filtering and organization](entra-enterprise-user-management.md#user-filtering-and-organization)
 
 ### Groups
 
@@ -88,31 +88,31 @@ Using Security Copilot, IT administrators can quickly view group configurations,
 
 Users with the following can use this feature:
 
-Refer to the prompts and examples in [Enterprise user management with Microsoft Security Copilot](entra-enterprise-user-management) to learn how to use Microsoft Security Copilot with group management for the following use-cases;
+Refer to the prompts and examples in [Enterprise user management with Microsoft Security Copilot](entra-enterprise-user-management.md) to learn how to use Microsoft Security Copilot with group management for the following use-cases;
 
-- [Group membership and composition](entra-enterprise-user-management#group-membership-and-composition)
-- [Group configuration and roles](entra-enterprise-user-management#group-configuration-and-roles)
-- [Group organization and governance](entra-enterprise-user-management#group-organization-and-governance)
+- [Group membership and composition](entra-enterprise-user-management.md#group-membership-and-composition)
+- [Group configuration and roles](entra-enterprise-user-management.md#group-configuration-and-roles)
+- [Group organization and governance](entra-enterprise-user-management.md#group-organization-and-governance)
 
 ### Domains
 
 Security Copilot can help IT admins simplify domain management in the Microsoft Entra admin center. This feature allows administrators to quickly access domain information, verify DNS records, and manage domain settings using natural language queries.
 
-Refer to the prompts and examples in [Enterprise user management with Microsoft Security Copilot](entra-enterprise-user-management) to learn how to use Microsoft Security Copilot with domain management for the following use-case;
+Refer to the prompts and examples in [Enterprise user management with Microsoft Security Copilot](entra-enterprise-user-management.md) to learn how to use Microsoft Security Copilot with domain management for the following use-case;
 
-- [Domain details and verification](entra-enterprise-user-management#domain-details-and-verification)
+- [Domain details and verification](entra-enterprise-user-management.md#domain-details-and-verification)
 
 ### Licenses
 
 Managing license purchases and usage across your Microsoft Entra tenant can be challenging. Using Security Copilot, you can ask questions about license usage, helping your organization optimize license utilization and get the most value from your Microsoft Entra investment.
 
-Refer to the prompts and examples in [Enterprise user management with Microsoft Security Copilot](entra-enterprise-user-management) to learn how to use Microsoft Security Copilot with license usage for the following use-case;
+Refer to the prompts and examples in [Enterprise user management with Microsoft Security Copilot](entra-enterprise-user-management.md) to learn how to use Microsoft Security Copilot with license usage for the following use-case;
 
-- [License analysis and utilization](entra-enterprise-user-management#license-analysis-and-utilization)
+- [License analysis and utilization](entra-enterprise-user-management.md#license-analysis-and-utilization)
 
 For more information, see:
 
-- [Microsoft Entra licensing](../fundamentals/licensing)
+- [Microsoft Entra licensing](../fundamentals/licensing.md)
 
 ## Monitoring and Health scenarios
 
@@ -122,111 +122,111 @@ Microsoft Entra uses the capabilities of Microsoft Security Copilot to help admi
 
 With Security Copilot, IT admins can streamline the process of reviewing and troubleshooting sign-in activities in Microsoft Entra. Instead of manually sorting through complex log data, IT administrators and Helpdesk teams can quickly analyze sign-in logs, identify issues, and receive clear, actionable answers. Security Copilot also suggests helpful follow-up questions to support your troubleshooting process and guide your next steps.
 
-Refer to the prompts and examples in [Understand monitoring and operations with Microsoft Security Copilot](entra-monitoring-operations) to learn how to use Microsoft Security Copilot with sign-in logs for the following use-cases;
+Refer to the prompts and examples in [Understand monitoring and operations with Microsoft Security Copilot](entra-monitoring-operations.md) to learn how to use Microsoft Security Copilot with sign-in logs for the following use-cases;
 
-- [Application and authentication analysis](entra-monitoring-operations#application-and-authentication-analysis)
-- [Device and location analysis](entra-monitoring-operations#device-and-location-analysis)
-- [User activity and security monitoring](entra-monitoring-operations#user-activity-and-security-monitoring)
+- [Application and authentication analysis](entra-monitoring-operations.md#application-and-authentication-analysis)
+- [Device and location analysis](entra-monitoring-operations.md#device-and-location-analysis)
+- [User activity and security monitoring](entra-monitoring-operations.md#user-activity-and-security-monitoring)
 
 ### Audit logs
 
 With Security Copilot, IT admins can streamline the process of investigating and troubleshooting audit logs in Microsoft Entra. Instead of manually searching through extensive log data, IT administrators and Helpdesk teams can quickly analyze audit activities, identify issues, and receive clear, actionable answers. Security Copilot also suggests helpful follow-up questions to support your investigation and guide your next steps.
 
-Refer to the prompts and examples in [Understand monitoring and operations with Microsoft Security Copilot](entra-monitoring-operations) to learn how to use Microsoft Security Copilot with audit logs for the following use-cases;
+Refer to the prompts and examples in [Understand monitoring and operations with Microsoft Security Copilot](entra-monitoring-operations.md) to learn how to use Microsoft Security Copilot with audit logs for the following use-cases;
 
-- [Group management activities](entra-monitoring-operations#group-management-activities)
-- [Security and authentication activities](entra-monitoring-operations#security-and-authentication-activities)
+- [Group management activities](entra-monitoring-operations.md#group-management-activities)
+- [Security and authentication activities](entra-monitoring-operations.md#security-and-authentication-activities)
 
 ### Provisioning logs
 
 With Security Copilot, IT admins can provide valuable insights into provisioning activities within Microsoft Entra. By analyzing provisioning logs, administrators can quickly identify issues, track changes, and ensure that user accounts are being created, updated, and deleted as intended. These insights help maintain the integrity of your identity infrastructure and streamline user management processes.
 
-Refer to the prompts and examples in [Understand monitoring and operations with Microsoft Security Copilot](entra-monitoring-operations) to learn how to use Microsoft Security Copilot with provisioning logs for the following use-cases;
+Refer to the prompts and examples in [Understand monitoring and operations with Microsoft Security Copilot](entra-monitoring-operations.md) to learn how to use Microsoft Security Copilot with provisioning logs for the following use-cases;
 
-- [User provisioning monitoring](entra-monitoring-operations#user-provisioning-monitoring)
-- [Provisioning failure analysis](entra-monitoring-operations#provisioning-failure-analysis)
-- [Provisioning success tracking](entra-monitoring-operations#provisioning-success-tracking)
-- [Provisioning job status monitoring](entra-monitoring-operations#provisioning-job-status-monitoring)
+- [User provisioning monitoring](entra-monitoring-operations.md#user-provisioning-monitoring)
+- [Provisioning failure analysis](entra-monitoring-operations.md#provisioning-failure-analysis)
+- [Provisioning success tracking](entra-monitoring-operations.md#provisioning-success-tracking)
+- [Provisioning job status monitoring](entra-monitoring-operations.md#provisioning-job-status-monitoring)
 
 ### Recommendations
 
 With recommendations, Security Copilot can help you quickly investigate how to evolve your tenant to a secure and healthy state, by providing actionable insights and guidance. These recommendations cover features, best practices, and settings of Microsoft Entra, such as using least privileged administrator roles, configuring Self-Service Password Reset, and protecting your tenant with Conditional Access policies. Some recommendations factor into your Identity Secure Score, which can help you monitor and improve the security of your tenant. Using the capabilities of Microsoft Security Copilot, you can now interact with these recommendations using natural language, enabling your security team to quickly investigate how to evolve your tenant to a secure and healthy state.
 
-Refer to the prompts and examples in [Governance and optimization with Microsoft Security Copilot](entra-governance-optimization) to learn how to use Microsoft Security Copilot with recommendations for the following use-cases;
+Refer to the prompts and examples in [Governance and optimization with Microsoft Security Copilot](entra-governance-optimization.md) to learn how to use Microsoft Security Copilot with recommendations for the following use-cases;
 
-- [General recommendations and secure score](entra-monitoring-operations#general-recommendations-and-secure-score)
-- [Targeted recommendations by category](entra-monitoring-operations#targeted-recommendations-by-category)
-- [Application credential management](entra-monitoring-operations#application-credential-management)
+- [General recommendations and secure score](entra-monitoring-operations.md#general-recommendations-and-secure-score)
+- [Targeted recommendations by category](entra-monitoring-operations.md#targeted-recommendations-by-category)
+- [Application credential management](entra-monitoring-operations.md#application-credential-management)
 
 For more information, see;
 
-- [What are Microsoft Entra Recommendations?](../identity/monitoring-health/overview-recommendations)
-- [How to use Microsoft Entra Recommendations](../identity/monitoring-health/howto-use-recommendations)
+- [What are Microsoft Entra Recommendations?](../identity/monitoring-health/overview-recommendations.md)
+- [How to use Microsoft Entra Recommendations](../identity/monitoring-health/howto-use-recommendations.md)
 
 ### Health monitoring alerts
 
 Using Security Copilot, administrators can now investigate health monitoring alerts in External Health Monitoring to analyze scenario-specific metrics for each tenant, detect anomalies, and raise alerts. Metrics include sign-in success rates, failure rates, and counts for multifactor authentication (MFA).
 
-Refer to the prompts and examples in [Understand monitoring and operations with Microsoft Security Copilot](entra-monitoring-operations) to learn how to use Microsoft Security Copilot with health monitoring for the following use-cases;
+Refer to the prompts and examples in [Understand monitoring and operations with Microsoft Security Copilot](entra-monitoring-operations.md) to learn how to use Microsoft Security Copilot with health monitoring for the following use-cases;
 
-- [Health alert monitoring](entra-monitoring-operations#health-alert-monitoring)
-- [Scenario-specific health monitoring](entra-monitoring-operations#scenario-specific-health-monitoring)
+- [Health alert monitoring](entra-monitoring-operations.md#health-alert-monitoring)
+- [Scenario-specific health monitoring](entra-monitoring-operations.md#scenario-specific-health-monitoring)
 
 For more information, see:
 
-- [What is Microsoft Entra Health monitoring?](/en-us/entra/identity/monitoring-health/concept-microsoft-entra-health)
-- [How to investigate Microsoft Entra Health monitoring alerts](/en-us/entra/identity/monitoring-health/howto-investigate-health-scenario-alerts?tabs=admin-center)
+- [What is Microsoft Entra Health monitoring?](../identity/monitoring-health/concept-microsoft-entra-health.md)
+- [How to investigate Microsoft Entra Health monitoring alerts](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-investigate-health-scenario-alerts?tabs=admin-center)
 
 ### Service Level Agreement
 
-With Microsoft Security Copilot, IT administrators can easily access and analyze Service Level Agreement (SLA) reports for authentication availability in their Microsoft Entra tenant. Security Copilot uses the Microsoft Graph API to provide monthly look-back insights on core authentication availability, helping admins quickly identify periods where SLA attainment may have fallen below 99.99%. This enables proactive review of SLA data alongside service outages, and helps determine eligibility for service credits according to the [Microsoft Entra SLA](/en-us/entra/identity/monitoring-health/reference-sla-performance). Security Copilot streamlines the process, allowing admins to use natural language queries to investigate SLA performance and ensure their organization’s authentication reliability.
+With Microsoft Security Copilot, IT administrators can easily access and analyze Service Level Agreement (SLA) reports for authentication availability in their Microsoft Entra tenant. Security Copilot uses the Microsoft Graph API to provide monthly look-back insights on core authentication availability, helping admins quickly identify periods where SLA attainment may have fallen below 99.99%. This enables proactive review of SLA data alongside service outages, and helps determine eligibility for service credits according to the [Microsoft Entra SLA](../identity/monitoring-health/reference-sla-performance.md). Security Copilot streamlines the process, allowing admins to use natural language queries to investigate SLA performance and ensure their organization’s authentication reliability.
 
-Refer to the prompts and examples in [Understand monitoring and operations with Microsoft Security Copilot](entra-monitoring-operations) to learn how to use Microsoft Security Copilot with SLA information for the following use-cases;
+Refer to the prompts and examples in [Understand monitoring and operations with Microsoft Security Copilot](entra-monitoring-operations.md) to learn how to use Microsoft Security Copilot with SLA information for the following use-cases;
 
-- [SLA performance monitoring](entra-monitoring-operations#sla-performance-monitoring)
+- [SLA performance monitoring](entra-monitoring-operations.md#sla-performance-monitoring)
 
 For more information, see:
 
-- [SLA performance for Microsoft Entra ID](/en-us/entra/identity/monitoring-health/reference-sla-performance)
+- [SLA performance for Microsoft Entra ID](../identity/monitoring-health/reference-sla-performance.md)
 
 ## Roles and administrators
 
 Microsoft Entra role-based access control (RBAC) helps you manage who has access to Microsoft Entra resources by assigning roles to users, groups, or applications. You can use built-in roles or create custom roles with specific permissions to meet your organization's needs. You can now use Microsoft Security Copilot to investigate roles within a directory. For example, you can ask which roles a user or group has, who has a specific role, or get details about a particular role. This makes it easier for administrators and analysts to understand and manage role assignments across your environment.
 
-Refer to the prompts and examples in [Security and access control with Microsoft Security Copilot](entra-security-access-control) to learn how to use Microsoft Security Copilot with role management for the following use-cases;
+Refer to the prompts and examples in [Security and access control with Microsoft Security Copilot](entra-security-access-control.md) to learn how to use Microsoft Security Copilot with role management for the following use-cases;
 
-- [Role assignment queries](entra-security-access-control#role-assignment-queries)
-- [Role information and identification](entra-security-access-control#role-information-and-identification)
+- [Role assignment queries](entra-security-access-control.md#role-assignment-queries)
+- [Role information and identification](entra-security-access-control.md#role-information-and-identification)
 
 For more information, see:
 
-- [Overview of role-based access control in Microsoft Entra ID](/en-us/entra/identity/role-based-access-control/custom-overview)
-- [Microsoft Entra built-in roles](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
+- [Overview of role-based access control in Microsoft Entra ID](../identity/role-based-access-control/custom-overview.md)
+- [Microsoft Entra built-in roles](../identity/role-based-access-control/permissions-reference.md#application-administrator)
 
 ## Devices
 
 Microsoft Entra uses the capabilities of Security Copilot to help administrators investigate their Microsoft Entra ID devices using natural language queries. This feature allows admins to quickly access device information, such as device IDs, compliance status, activity and whether devices are Entra ID registered, joined, or hybrid joined.
 
-Refer to the prompts and examples in [Enterprise user management with Microsoft Security Copilot](entra-enterprise-user-management) to learn how to use Microsoft Security Copilot with device management for the following use-cases;
+Refer to the prompts and examples in [Enterprise user management with Microsoft Security Copilot](entra-enterprise-user-management.md) to learn how to use Microsoft Security Copilot with device management for the following use-cases;
 
-- [Device identification and status](entra-security-access-control#device-identification-and-status)
-- [Device join types and configuration](entra-security-access-control#device-join-types-and-configuration)
-- [Device activity and operating systems](entra-security-access-control#device-activity-and-operating-systems)
+- [Device identification and status](entra-security-access-control.md#device-identification-and-status)
+- [Device join types and configuration](entra-security-access-control.md#device-join-types-and-configuration)
+- [Device activity and operating systems](entra-security-access-control.md#device-activity-and-operating-systems)
 
 ## Conditional Access
 
 Microsoft Entra Conditional Access applies the capabilities of Microsoft Security Copilot to help admins easily understand and evaluate their Conditional Access policies. By combining Conditional Access APIs with the power of generative AI, Security Copilot enables analysts to ask natural language questions, such as identifying what policies apply to users or what policies use certain controls, and receive clear insights in seconds.
 
-Refer to the prompts and examples in [Security and access control with Microsoft Security Copilot](entra-security-access-control) to learn how to use Microsoft Security Copilot with Conditional Access for the following use-cases;
+Refer to the prompts and examples in [Security and access control with Microsoft Security Copilot](entra-security-access-control.md) to learn how to use Microsoft Security Copilot with Conditional Access for the following use-cases;
 
-- [Policy identification and status](entra-security-access-control#policy-identification-and-status)
-- [Policy configuration and management](entra-security-access-control#policy-configuration-and-management)
+- [Policy identification and status](entra-security-access-control.md#policy-identification-and-status)
+- [Policy configuration and management](entra-security-access-control.md#policy-configuration-and-management)
 
 ## Authentication
 
 Microsoft Security Copilot empowers administrators to quickly assess and manage authentication methods across their Microsoft Entra tenant. By using natural language queries, you can easily discover which authentication methods are enabled, understand user registration status, and identify potential gaps in your organization's authentication strategy. This capability streamlines security management, helping you ensure that strong authentication practices are in place to protect your users and resources.
 
-Refer to the prompts and examples in [Security and access control with Microsoft Security Copilot](entra-security-access-control) to learn how to use Microsoft Security Copilot with authentication methods for the following use-cases;
+Refer to the prompts and examples in [Security and access control with Microsoft Security Copilot](entra-security-access-control.md) to learn how to use Microsoft Security Copilot with authentication methods for the following use-cases;
 
-- [Authentication method configuration](entra-security-access-control#authentication-method-configuration)
-- [User authentication status](entra-security-access-control#user-authentication-status)
+- [Authentication method configuration](entra-security-access-control.md#authentication-method-configuration)
+- [User authentication status](entra-security-access-control.md#user-authentication-status)

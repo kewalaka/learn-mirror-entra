@@ -49,7 +49,7 @@ Opting out is a one-way operation. After the process finishes, your Microsoft En
 
 When you finish opting out of the Microsoft Entra Verified ID service, the following actions occur:
 
-- The decentralized identifier (DID) keys in Azure Key Vault are [soft deleted](/en-us/azure/key-vault/general/soft-delete-overview).
+- The decentralized identifier (DID) keys in Azure Key Vault are [soft deleted](https://learn.microsoft.com/en-us/azure/key-vault/general/soft-delete-overview).
 - The issuer object is deleted from the database.
 - The tenant identifier is deleted from the database.
 - All the verifiable credentials contracts are deleted from the database.
@@ -66,7 +66,7 @@ All verifiable credentials already issued continue to exist. For the ION trust s
 2. Select **Organization Settings** on the leftmost menu.
 3. In the section **Reset your organization**, select **Delete all credentials and reset service**.
 
-    ![Screenshot that shows the section on the Organization settings page where you reset your organization.](media/how-to-opt-out/settings-reset.png)
+    ![Screenshot that shows the section on the Organization settings page where you reset your organization.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-opt-out/settings-reset.png)
 4. Read the warning message and select **Delete & opt out** to continue.
 
-    ![Screenshot that shows Delete &amp; opt out.](media/how-to-opt-out/delete-and-opt-out.png)
+    ![Screenshot that shows Delete &amp; opt out.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-opt-out/delete-and-opt-out.png)

@@ -34,19 +34,19 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Recover from deletions in Microsoft Entra ID - Microsoft Entra
 
-Managing deletions in Microsoft Entra ID is a critical aspect of maintaining the integrity and availability of your organization's identity infrastructure. This article provides a comprehensive guide to understand the differences between soft and hard deletions, monitor for deletions, and recover or recreate objects in your Microsoft Entra tenant. Whether you're dealing with accidental deletions or preparing recovery strategies, this guide equips you with the knowledge and tools to minimize disruption and ensure continuity. For foundational insights, start with [Recoverability best practices](recoverability-overview).
+Managing deletions in Microsoft Entra ID is a critical aspect of maintaining the integrity and availability of your organization's identity infrastructure. This article provides a comprehensive guide to understand the differences between soft and hard deletions, monitor for deletions, and recover or recreate objects in your Microsoft Entra tenant. Whether you're dealing with accidental deletions or preparing recovery strategies, this guide equips you with the knowledge and tools to minimize disruption and ensure continuity. For foundational insights, start with [Recoverability best practices](recoverability-overview.md).
 
 ## Monitor for deletions
 
-The [Microsoft Entra audit log](../identity/monitoring-health/concept-audit-logs) contains information on all delete operations performed in your tenant. Export these logs to a security information and event management tool, such as [Microsoft Sentinel](/en-us/azure/sentinel/overview).
+The [Microsoft Entra audit log](../identity/monitoring-health/concept-audit-logs.md) contains information on all delete operations performed in your tenant. Export these logs to a security information and event management tool, such as [Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/overview).
 
-Use Microsoft Graph to audit changes, and build a custom solution to monitor differences over time. For more information on how to find deleted items by using Microsoft Graph, see [List deleted items - Microsoft Graph v1.0](/en-us/graph/api/directory-deleteditems-list?tabs=http).
+Use Microsoft Graph to audit changes, and build a custom solution to monitor differences over time. For more information on how to find deleted items by using Microsoft Graph, see [List deleted items - Microsoft Graph v1.0](https://learn.microsoft.com/en-us/graph/api/directory-deleteditems-list?tabs=http).
 
 ### Audit log
 
 The Audit log always records a "Delete &lt;object&gt;" event when an object in the tenant is removed from an active state by either a soft or hard deletion.
 
-[![Screenshot that shows an Audit log with deletions.](media/recoverability/delete-audit-log.png)](media/recoverability/delete-audit-log.png#lightbox)
+[![Screenshot that shows an Audit log with deletions.](https://learn.microsoft.com/en-us/entra/architecture/media/recoverability/delete-audit-log.png)](https://learn.microsoft.com/en-us/entra/architecture/media/recoverability/delete-audit-log.png#lightbox)
 
 A delete event for applications, users, Microsoft 365 Groups, and cloud security groups is a soft delete. For any other object type, it's a hard delete. Track the occurrence of hard-delete events by comparing "Delete &lt;object&gt;" events with the type of object that was deleted. Note the events that don't support soft delete. Also note "Hard Delete &lt;object&gt;" events.
 
@@ -66,7 +66,7 @@ Note
 
 The audit log doesn't distinguish the group type of a deleted group. Microsoft 365 Groups and cloud security groups are soft deleted. If you see a Delete group entry, it might be the soft delete of a Microsoft 365 Group or cloud security group, or the hard delete of another type of group.
 
-*It's important that your documentation of your known good state includes the group type for each group in your organization*. To learn more about documenting your known good state, see [Recoverability best practices](recoverability-overview).
+*It's important that your documentation of your known good state includes the group type for each group in your organization*. To learn more about documenting your known good state, see [Recoverability best practices](recoverability-overview.md).
 
 ### Monitor support tickets
 
@@ -110,7 +110,7 @@ The most frequent scenarios for deleting applications are:
 - An administrator intentionally deletes the application, for example, in response to a support request.
 - An automation script in Microsoft Graph or PowerShell triggers the deletion. For example, you might want a process for deleting abandoned applications that are no longer used or managed. In general, create an offboarding process for applications rather than scripting to avoid unintentional deletions.
 
-When you delete an application, the application registration by default enters the soft-deleted state. To understand the relationship between application registrations and service principals, see [Apps and service principals in Microsoft Entra ID - Microsoft identity platform](../identity-platform/app-objects-and-service-principals).
+When you delete an application, the application registration by default enters the soft-deleted state. To understand the relationship between application registrations and service principals, see [Apps and service principals in Microsoft Entra ID - Microsoft identity platform](../identity-platform/app-objects-and-service-principals.md).
 
 ### Administrative units
 
@@ -139,14 +139,14 @@ You can see soft-deleted users in the Azure portal on the **Users | Deleted user
 
 For more information on how to restore users, see the following documentation:
 
-- To restore from the Azure portal, see [Restore or permanently remove recently deleted user](../fundamentals/users-restore).
-- To restore by using Microsoft Graph, see [Restore deleted item – Microsoft Graph v1.0](/en-us/graph/api/directory-deleteditems-restore?tabs=http).
+- To restore from the Azure portal, see [Restore or permanently remove recently deleted user](../fundamentals/users-restore.md).
+- To restore by using Microsoft Graph, see [Restore deleted item – Microsoft Graph v1.0](https://learn.microsoft.com/en-us/graph/api/directory-deleteditems-restore?tabs=http).
 
 ### Groups
 
 You can see soft-deleted Microsoft 365 Groups and cloud security groups in the Azure portal on the **Groups | Deleted groups** page.
 
-![Screenshot that shows restoring groups in the Azure portal.](media/recoverability/deletion-restore-groups.png)
+![Screenshot that shows restoring groups in the Azure portal.](https://learn.microsoft.com/en-us/entra/architecture/media/recoverability/deletion-restore-groups.png)
 
 Important
 
@@ -157,20 +157,20 @@ Soft delete for security groups isn't supported in the following scenarios:
 
 For more information on how to restore soft-deleted Microsoft 365 Groups and cloud security groups, see the following documentation:
 
-- To restore from the Azure portal, see [Restore a deleted Microsoft 365 Group](../identity/users/groups-restore-deleted).
-- To restore by using Microsoft Graph, see [Restore deleted item – Microsoft Graph v1.0](/en-us/graph/api/directory-deleteditems-restore?tabs=http).
+- To restore from the Azure portal, see [Restore a deleted Microsoft 365 Group](../identity/users/groups-restore-deleted.md).
+- To restore by using Microsoft Graph, see [Restore deleted item – Microsoft Graph v1.0](https://learn.microsoft.com/en-us/graph/api/directory-deleteditems-restore?tabs=http).
 
 ### Applications and service principals
 
-Applications include two objects: the application registration and the service principal. For more information on the differences between the registration and the service principal, see [Apps and service principals in Microsoft Entra ID](../identity-platform/app-objects-and-service-principals).
+Applications include two objects: the application registration and the service principal. For more information on the differences between the registration and the service principal, see [Apps and service principals in Microsoft Entra ID](../identity-platform/app-objects-and-service-principals.md).
 
 To restore an application from the Microsoft Entra admin center, browse to **Entra ID** &gt; **App registrations** &gt; **Deleted applications**. Select the application registration to restore, and then select **Restore app registration**.
 
-Service principals can be listed, viewed, hard deleted, or restored using the deletedItems Microsoft Graph API. To restore applications using Microsoft Graph, see [Restore deleted item - Microsoft Graph v1.0.](/en-us/graph/api/directory-deleteditems-restore?tabs=http).
+Service principals can be listed, viewed, hard deleted, or restored using the deletedItems Microsoft Graph API. To restore applications using Microsoft Graph, see [Restore deleted item - Microsoft Graph v1.0.](https://learn.microsoft.com/en-us/graph/api/directory-deleteditems-restore?tabs=http).
 
 ### Administrative units
 
-Administrative units can be listed, viewed, or restored via the deletedItems Microsoft Graph API. To restore administrative units using Microsoft Graph, see [Restore deleted item - Microsoft Graph v1.0.](/en-us/graph/api/directory-deleteditems-restore?tabs=http). When an administrative unit is deleted, it remains in a soft-deleted state and can be restored for 30 days but can't be hard deleted during that time. Soft deleted administrative units are hard deleted automatically after 30 days.
+Administrative units can be listed, viewed, or restored via the deletedItems Microsoft Graph API. To restore administrative units using Microsoft Graph, see [Restore deleted item - Microsoft Graph v1.0.](https://learn.microsoft.com/en-us/graph/api/directory-deleteditems-restore?tabs=http). When an administrative unit is deleted, it remains in a soft-deleted state and can be restored for 30 days but can't be hard deleted during that time. Soft deleted administrative units are hard deleted automatically after 30 days.
 
 ### Conditional Access policies
 
@@ -178,11 +178,11 @@ You should review and validate the Conditional Access policy configuration after
 
 To restore a Conditional access policy:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Deleted policies**.
 3. Select the ellipsis (...) on the far right of the policy to restore.
 4. Select **Restore**.
-5. In the **Restore Conditional Access policy?** dialog box, you can choose to restore the policy in [Report-only mode](../identity/conditional-access/concept-conditional-access-report-only) or leave it in the state it was when deleted, which might be **On**. Make your selection and select **Restore**.
+5. In the **Restore Conditional Access policy?** dialog box, you can choose to restore the policy in [Report-only mode](../identity/conditional-access/concept-conditional-access-report-only.md) or leave it in the state it was when deleted, which might be **On**. Make your selection and select **Restore**.
 
 Warning
 
@@ -194,7 +194,7 @@ Named locations can't be deleted when marked as trusted, and when recovered from
 
 To restore a named location:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Named locations** &gt; **Deleted named locations**.
 3. Select the ellipsis (...) on the far right of the location you want to restore.
 4. Select **Restore**.
@@ -217,7 +217,7 @@ Important
 
 All other item types are hard deleted and can't be restored. They must be re-created. **Your administrators and Microsoft can't restore hard-deleted items**. Prepare by creating processes and documentation to minimize disruption.
 
-For information on how to prepare for and document current states, see [Recoverability best practices](recoverability-overview).
+For information on how to prepare for and document current states, see [Recoverability best practices](recoverability-overview.md).
 
 ### When hard deletes usually occur
 
@@ -246,7 +246,7 @@ Hard-deleted items need to be recreated and reconfigured. Avoiding unwanted hard
 
 Make sure you have a process to regularly review items in the soft-delete state and restore them if needed. To prepare:
 
-- Regularly [list deleted items](/en-us/graph/api/directory-deleteditems-list?tabs=http).
+- Regularly [list deleted items](https://learn.microsoft.com/en-us/graph/api/directory-deleteditems-list?tabs=http).
 - Define specific criteria for what to restore.
 - Assign specific roles or users to evaluate and restore items as needed.
-- Create and test a continuity management plan. Learn more in [Considerations for your Enterprise Business Continuity Management Plan](/en-us/compliance/assurance/assurance-developing-your-ebcm-plan).
+- Create and test a continuity management plan. Learn more in [Considerations for your Enterprise Business Continuity Management Plan](https://learn.microsoft.com/en-us/compliance/assurance/assurance-developing-your-ebcm-plan).

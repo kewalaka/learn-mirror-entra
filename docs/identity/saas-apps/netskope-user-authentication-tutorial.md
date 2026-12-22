@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Netskope User Authentication single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Netskope User Authentication into Microsoft Entra ID, you need to add Netskope User Authentication from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Netskope User Authentication** in the search box.
 4. Select **Netskope User Authentication** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Netskope User Authentication
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with Netskope User Authentication, com
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Netskope User Authentication** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, enter the values for the following fields:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<tenantname>.goskope.com/<customer entered string>`
@@ -111,37 +111,37 @@ Follow these steps to enable Microsoft Entra SSO.
     The Sign-on URL values isn't real. Update Sign-on URL value with the actual Sign-on URL. Contact [Netskope User Authentication Client support team](mailto:support@netskope.com) to get Sign-on URL value. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 8. On the **Set up Netskope User Authentication** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Netskope User Authentication SSO
 
 1. Open a new tab in your browser, and sign in to your Netskope User Authentication company site as an administrator.
 2. Select **Active Platform** tab.
 
-    ![Screenshot shows Active Platform selected from Settings.](media/netskope-user-authentication-tutorial/user-1.png)
+    ![Screenshot shows Active Platform selected from Settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netskope-user-authentication-tutorial/user-1.png)
 3. Scroll down to **FORWARD PROXY** and select **SAML**.
 
-    ![Screenshot shows SAML selected from Active Platform.](media/netskope-user-authentication-tutorial/configuration.png)
+    ![Screenshot shows SAML selected from Active Platform.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netskope-user-authentication-tutorial/configuration.png)
 4. On the **SAML Settings** page, perform the following steps:
 
-    ![Screenshot shows SAML Settings where you can enter the values described.](media/netskope-user-authentication-tutorial/configure-copyurls.png)
+    ![Screenshot shows SAML Settings where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netskope-user-authentication-tutorial/configure-copyurls.png)
 
     a. Copy **SAML Entity ID** value and paste it into the **Identifier** textbox in the **Basic SAML Configuration** section.
 
     b. Copy **SAML ACS URL** value and paste it into the **Reply URL** textbox in the **Basic SAML Configuration** section.
 5. Select **ADD ACCOUNT**.
 
-    ![Screenshot shows ADD ACCOUNT selected in the SAML pane.](media/netskope-user-authentication-tutorial/add-account.png)
+    ![Screenshot shows ADD ACCOUNT selected in the SAML pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netskope-user-authentication-tutorial/add-account.png)
 6. On the **Add SAML Account** page, perform the following steps:
 
-    ![Screenshot shows Add SAML Account where you can enter the values described.](media/netskope-user-authentication-tutorial/configure-settings.png)
+    ![Screenshot shows Add SAML Account where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netskope-user-authentication-tutorial/configure-settings.png)
 
     a. In the **NAME** textbox, provide the name like Microsoft Entra ID.
 
@@ -158,19 +158,19 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 1. Open a new tab in your browser, and sign in to your Netskope User Authentication company site as an administrator.
 2. Select the **Settings** tab from the left navigation pane.
 
-    ![Screenshot shows Setting selected.](media/netskope-user-authentication-tutorial/configuration-settings.png)
+    ![Screenshot shows Setting selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netskope-user-authentication-tutorial/configuration-settings.png)
 3. Select **Active Platform** tab.
 
-    ![Screenshot shows Active Platform selected from Settings.](media/netskope-user-authentication-tutorial/user-1.png)
+    ![Screenshot shows Active Platform selected from Settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netskope-user-authentication-tutorial/user-1.png)
 4. Select **Users** tab.
 
-    ![Screenshot shows Users selected from Active Platform.](media/netskope-user-authentication-tutorial/add-user.png)
+    ![Screenshot shows Users selected from Active Platform.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netskope-user-authentication-tutorial/add-user.png)
 5. Select **ADD USERS**.
 
-    ![Screenshot shows the Users dialog box where you can select ADD USERS.](media/netskope-user-authentication-tutorial/user-add.png)
+    ![Screenshot shows the Users dialog box where you can select ADD USERS.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netskope-user-authentication-tutorial/user-add.png)
 6. Enter the email address of the user you want to add and select **ADD**.
 
-    ![Screenshot shows Add Users where you can enter a list of users.](media/netskope-user-authentication-tutorial/add-user-popup.png)
+    ![Screenshot shows Add Users where you can enter a list of users.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netskope-user-authentication-tutorial/add-user-popup.png)
 
 ## Test SSO
 

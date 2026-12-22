@@ -61,7 +61,7 @@ Stale devices increase your tenant quota usage consumption. To avoid consumption
 
 Some scenarios require unique device names in the directory. This can be achieved by proper management of stale devices, or you can guarantee device name uniqueness by using some pattern in device naming.
 
-This article provides guidance for managing device identities in VDI environments. For more information about device identity, see the article [What is a device identity](overview).
+This article provides guidance for managing device identities in VDI environments. For more information about device identity, see the article [What is a device identity](overview.md).
 
 ## Supported scenarios
 
@@ -83,27 +83,27 @@ Before configuring device identities in Microsoft Entra ID for your VDI environm
 
 Important
 
-When deploying a VDI farm (persistent or non-persistent), customers should take into consideration [Entra device operation throttling limits](/en-us/graph/throttling-limits#identity-and-access-device-operation-service-limits). Microsoft recommends device registration requests to be staged at the rate of 500 requests per every 2 minutes and 30 seconds interval. Failure to stage such requests can lead to throttling errors resulting in device registration failures and longer delays for device registration to succeed.
+When deploying a VDI farm (persistent or non-persistent), customers should take into consideration [Entra device operation throttling limits](https://learn.microsoft.com/en-us/graph/throttling-limits#identity-and-access-device-operation-service-limits). Microsoft recommends device registration requests to be staged at the rate of 500 requests per every 2 minutes and 30 seconds interval. Failure to stage such requests can lead to throttling errors resulting in device registration failures and longer delays for device registration to succeed.
 
-^1^ A **Federated** identity infrastructure environment represents an environment with an identity provider (IdP) such as AD FS or other non-Microsoft IdP. In a federated identity infrastructure environment, computers follow the [federated device registration flow](device-registration-how-it-works#microsoft-entra-joined-in-federated-environments) based on the [Microsoft Windows Server Active Directory Service Connection Point (SCP) settings](hybrid-join-manual#configure-a-service-connection-point).
+^1^ A **Federated** identity infrastructure environment represents an environment with an identity provider (IdP) such as AD FS or other non-Microsoft IdP. In a federated identity infrastructure environment, computers follow the [federated device registration flow](device-registration-how-it-works.md#microsoft-entra-joined-in-federated-environments) based on the [Microsoft Windows Server Active Directory Service Connection Point (SCP) settings](hybrid-join-manual.md#configure-a-service-connection-point).
 
 ^2^**Non-Persistence support for Windows current** requires other consideration as documented in the guidance section. This scenario requires Windows 10 1803 or newer, Windows Server 2019, or Windows Server (Semi-annual channel) starting with version 1803.
 
-^3^ A **Managed** identity infrastructure environment represents an environment with Microsoft Entra ID as the identity provider deployed with either [password hash sync (PHS)](../hybrid/connect/whatis-phs) or [pass-through authentication (PTA)](../hybrid/connect/how-to-connect-pta) with [seamless single sign-on](../hybrid/connect/how-to-connect-sso).
+^3^ A **Managed** identity infrastructure environment represents an environment with Microsoft Entra ID as the identity provider deployed with either [password hash sync (PHS)](../hybrid/connect/whatis-phs.md) or [pass-through authentication (PTA)](../hybrid/connect/how-to-connect-pta.md) with [seamless single sign-on](../hybrid/connect/how-to-connect-sso.md).
 
 ^4^**Non-Persistence support for Windows current** in a Managed identity infrastructure environment is only available with following vendors:
 
 - [Omnissa Horizon 8 on-premises customer managed](https://docs.omnissa.com/bundle/Horizon8InstallUpgrade/page/SupportforAzureActiveDirectory.html) and [Horizon Cloud Service managed environments](https://docs.omnissa.com/bundle/UsingManagingHorizonCloud/page/CreateaPool.html). For any support related queries, contact [Omnissa support](https://kb.omnissa.com/s/article/6000005) directly.
 - Citrix [on-premises customer managed](https://docs.citrix.com/en-us/citrix-virtual-apps-desktops/install-configure/machine-identities/hybrid-azure-active-directory-joined) and [Cloud service managed](https://docs.citrix.com/en-us/citrix-daas/install-configure/machine-identities/hybrid-azure-active-directory-joined). For any support related queries, contact [Citrix support](https://www.citrix.com/support/) directly.
 
-^5^**Microsoft Entra join support** is available with [Azure Virtual Desktop](/en-us/azure/virtual-desktop/), [Windows 365](https://www.microsoft.com/windows-365), and [Amazon WorkSpaces](https://docs.aws.amazon.com/workspaces/latest/adminguide/launch-workspaces-tutorials.html#launch-entra-id). For any support related queries with Amazon WorkSpaces and Microsoft Entra integration, contact [Amazon support](https://aws.amazon.com/contact-us/) directly.
+^5^**Microsoft Entra join support** is available with [Azure Virtual Desktop](https://learn.microsoft.com/en-us/azure/virtual-desktop/), [Windows 365](https://www.microsoft.com/windows-365), and [Amazon WorkSpaces](https://docs.aws.amazon.com/workspaces/latest/adminguide/launch-workspaces-tutorials.html#launch-entra-id). For any support related queries with Amazon WorkSpaces and Microsoft Entra integration, contact [Amazon support](https://aws.amazon.com/contact-us/) directly.
 
 ## Microsoft's guidance
 
 Administrators should reference the following articles, based on their identity infrastructure, to learn how to configure Microsoft Entra hybrid join.
 
-- [Configure Microsoft Entra hybrid join for federated environment](how-to-hybrid-join)
-- [Configure Microsoft Entra hybrid join for managed environment](how-to-hybrid-join)
+- [Configure Microsoft Entra hybrid join for federated environment](how-to-hybrid-join.md)
+- [Configure Microsoft Entra hybrid join for managed environment](how-to-hybrid-join.md)
 
 ### Non-persistent VDI
 
@@ -116,7 +116,7 @@ When you deploy non-persistent VDI, Microsoft recommends the following guidance.
 - For Windows devices in a Federated environment (for example, AD FS):
     - Implement **dsregcmd /join** as part of VM boot sequence/order and before user signs in.
     - **DO NOT** execute dsregcmd /leave as part of VM shutdown/restart process.
-- Define and implement process for [managing stale devices](manage-stale-devices).
+- Define and implement process for [managing stale devices](manage-stale-devices.md).
     - Once you have a strategy to identify your non-persistent Microsoft Entra hybrid joined devices (such as using computer display name prefix), you should be more aggressive on the cleanup of these devices to ensure your directory doesn't get consumed with lots of stale devices.
     - For non-persistent VDI deployments, you should delete devices that have **ApproximateLastLogonTimestamp** of older than 15 days.
 
@@ -148,4 +148,4 @@ When you deploy persistent VDI, Microsoft recommends the following guidance. Fai
 - If you're relying on the System Preparation Tool (sysprep.exe) and if you're using a pre-Windows 10 1809 image for installation, make sure that image isn't from a device that is already registered with Microsoft Entra ID as Microsoft Entra hybrid joined.
 - If you're relying on a Virtual Machine (VM) snapshot to create more VMs, make sure that snapshot isn't from a VM that is already registered with Microsoft Entra ID as Microsoft Entra hybrid join.
 
-We recommend you implement a process for [managing stale devices](manage-stale-devices). This process ensures your directory doesn't accumulate stale devices if you periodically reset your VMs.
+We recommend you implement a process for [managing stale devices](manage-stale-devices.md). This process ensures your directory doesn't accumulate stale devices if you periodically reset your VMs.

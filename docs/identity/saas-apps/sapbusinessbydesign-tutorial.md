@@ -46,9 +46,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - SAP Business ByDesign single sign-on (SSO) enabled subscription.
 
@@ -62,12 +62,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of SAP Business ByDesign into Microsoft Entra ID, you need to add SAP Business ByDesign from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **SAP Business ByDesign** in the search box.
 4. Select **SAP Business ByDesign** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and set up the SSO configuration. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and set up the SSO configuration. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO
 
@@ -86,12 +86,12 @@ To configure and test Microsoft Entra SSO with SAP Business ByDesign, perform th
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **SAP Business ByDesign** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Sign on URL** text box, type a URL using the following pattern: `https://<servername>.sapbydesign.com`
@@ -103,13 +103,13 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Sign on URL and Identifier. Contact SAP Business ByDesign Client support team to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. The SAP Business ByDesign application expects the SAML assertions in a specific format. Configure the following claims for this application. You can manage the values of these attributes from the **User Attributes** section on application integration page. On the **Set up Single Sign-On with SAML** page, select **Edit** button to open **User Attributes** dialog.
 
-    ![image1](common/edit-attribute.png)
+    ![image1](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 7. Select the **Edit** icon to edit the **Name identifier value**.
 
-    ![image2](media/sapbusinessbydesign-tutorial/mail-prefix1.png)
+    ![image2](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapbusinessbydesign-tutorial/mail-prefix1.png)
 8. On the **Manage user claims** section, perform the following steps:
 
-    ![image3](media/sapbusinessbydesign-tutorial/mail-prefix2.png)
+    ![image3](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapbusinessbydesign-tutorial/mail-prefix2.png)
 
     a. Select **Transformation** as a **Source**.
 
@@ -120,14 +120,14 @@ Follow these steps to enable Microsoft Entra SSO.
     By default, SAP Business ByDesign uses the NameID format **unspecified** for user mapping. This application maps the NameID of SAML-assertions on the SAP Business ByDesign User Alias. Additionally this application supports the name ID format **emailAddress**. In this case, the application maps the NameID of the SAML assertion on the SAP Business ByDesign user e-mail address of the SAP Business ByDesign employee contact data. For more information, see [Single Sign-On (SSO) with SAP Business ByDesign](https://community.sap.com/t5/enterprise-resource-planning-blogs-by-sap/single-sign-on-sso-with-sap-business-bydesign/ba-p/13337088).
 9. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 10. On the **Set up SAP Business ByDesign** section, copy the appropriate URLs, as required for the application.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure SAP Business ByDesign SSO
 
@@ -135,16 +135,16 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. Navigate to **Application and User Management Common Task** and select the **Identity Provider** tab.
 3. Select **New Identity Provider** and select the metadata XML file that you downloaded. After you import the metadata, the application automatically uploads the required signature certificate and encryption certificate.
 
-    ![Configure Single Sign-On1](media/sapbusinessbydesign-tutorial/tutorial_sapbusinessbydesign_54.png)
+    ![Configure Single Sign-On1](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapbusinessbydesign-tutorial/tutorial_sapbusinessbydesign_54.png)
 4. To include the **Assertion Consumer Service URL** into the SAML request, select **Include Assertion Consumer Service URL**.
 5. Select **Activate Single Sign-On**.
 6. Save your changes.
 7. Select the **My System** tab.
 
-    ![Configure Single Sign-On2](media/sapbusinessbydesign-tutorial/tutorial_sapbusinessbydesign_52.png)
+    ![Configure Single Sign-On2](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapbusinessbydesign-tutorial/tutorial_sapbusinessbydesign_52.png)
 8. In the **Microsoft Entra ID Sign On URL** textbox, paste **Login URL** value, which you copied previously.
 
-    ![Configure Single Sign-On3](media/sapbusinessbydesign-tutorial/tutorial_sapbusinessbydesign_53.png)
+    ![Configure Single Sign-On3](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapbusinessbydesign-tutorial/tutorial_sapbusinessbydesign_53.png)
 9. Specify whether the employee can manually choose between logging on with user ID and password or SSO by selecting **Manual Identity Provider Selection**.
 10. In the **SSO URL** section, specify the URL that should be used by the employee to sign on to the application. In the URL Sent to Employee dropdown list, you can choose between the following options:
 

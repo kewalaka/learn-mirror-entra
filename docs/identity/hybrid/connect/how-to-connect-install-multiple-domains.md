@@ -52,7 +52,7 @@ You can view the IssuerUri by using the PowerShell command `Get-EntraDomainFeder
 
 A problem occurs when you add more than one top-level domain. For example, let's say you have set up federation between Microsoft Entra ID and your on-premises environment. For this document, the domain bmcontoso.com is used. Now a second, top-level domain, bmfabrikam.com has been added.
 
-![Screenshot of multiple top-level domains.](media/how-to-connect-install-multiple-domains/domains.png)
+![Screenshot of multiple top-level domains.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-multiple-domains/domains.png)
 
 When you attempt to federate the bmfabrikam.com domain, an error occurs. This occurs because Microsoft Entra ID doesn’t allow the IssuerUri property to have the same value for more than one domain.
 
@@ -85,7 +85,7 @@ Follow these steps to update your federation information in Entra ID:
     - `Connect-Entra -Scopes 'Domain.Read.All'`
     - `Get-EntraFederationProperty -domainname domain.com`
 
-    ![Screenshot of output of the Get-EntraFederationProperty cmdlet.](media/how-to-connect-install-multiple-domains/entra-fed-property.png)
+    ![Screenshot of output of the Get-EntraFederationProperty cmdlet.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-multiple-domains/entra-fed-property.png)
 
 Once you have copied the ID displayed in the second column from the output, run:
 
@@ -93,7 +93,7 @@ Once you have copied the ID displayed in the second column from the output, run:
 
 Follow these steps to add the new top-level domain using PowerShell:
 
-1. On a machine that has [Azure AD PowerShell module](/en-us/previous-versions/azure/jj151815%28v=azure.100%29) installed on it run the following PowerShell: `$cred=Get-Credential`.
+1. On a machine that has [Azure AD PowerShell module](https://learn.microsoft.com/en-us/previous-versions/azure/jj151815%28v=azure.100%29) installed on it run the following PowerShell: `$cred=Get-Credential`.
 2. Enter the username and password of a hybrid identity administrator for the Microsoft Entra domain you're federating with.
 3. In PowerShell, enter `Connect-Entra -Scopes 'Domain.ReadWrite.All'`
 4. Enter all the values as the below example to add a new domain:
@@ -107,12 +107,12 @@ Follow these steps to add the new top-level domain using Microsoft Entra Connect
 1. Launch Microsoft Entra Connect from the desktop or start menu
 2. Choose **Add an additional Microsoft Entra Domain**
 
-![Screenshot of the Additional tasks page with Add an additional Microsoft Entra domain selected.](media/how-to-connect-install-multiple-domains/add1.png)
+![Screenshot of the Additional tasks page with Add an additional Microsoft Entra domain selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-multiple-domains/add1.png)
 
 1. Enter your Microsoft Entra ID and Active Directory credentials
 2. Select the second domain you wish to configure for federation
 
-![Screenshot of Add an additional Microsoft Entra domain.](media/how-to-connect-install-multiple-domains/add2.png)
+![Screenshot of Add an additional Microsoft Entra domain.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-multiple-domains/add2.png)
 
 1. Select **Install**.
 
@@ -148,7 +148,7 @@ Use the following steps to add a custom claim to support subdomains.
 2. Right-click the Microsoft Online RP trust and select **Edit Claim Rules**.
 3. Select the third claim rule, and replace
 
-![Screenshot of the Edit claim dialog.](media/how-to-connect-install-multiple-domains/sub1.png)
+![Screenshot of the Edit claim dialog.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-multiple-domains/sub1.png)
 
 1. Replace the current claim:
 
@@ -162,6 +162,6 @@ with
 c:[Type == "http://schemas.xmlsoap.org/claims/UPN"] => issue(Type = "http://schemas.microsoft.com/ws/2008/06/identity/claims/issuerid", Value = regexreplace(c.Value, "^.*@([^.]+\.)*?(?<domain>([^.]+\.?){2})$", "http://${domain}/adfs/services/trust/"));
 ```
 
-![Screenshot of the Replace claim dialog.](media/how-to-connect-install-multiple-domains/sub2.png)
+![Screenshot of the Replace claim dialog.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-multiple-domains/sub2.png)
 
 1. Select **OK**, then select **Apply**, and finally select **OK** again. Close AD FS Management.

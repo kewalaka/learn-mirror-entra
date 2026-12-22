@@ -40,14 +40,14 @@ In this tutorial, you will learn how to configure a Microsoft Entra Joined Mac v
 ## Prerequisites
 
 - A required minimum version of macOS 14 Sonoma or later. While macOS 13 Ventura is supported for Platform SSO overall, only Sonoma supports the necessary tools for the Platform SSO shared Mac scenario described in this guide.
-- Microsoft Intune [Company Portal app](/en-us/mem/intune/apps/apps-company-portal-macos) version 5.2404.0 or later.
+- Microsoft Intune [Company Portal app](https://learn.microsoft.com/en-us/mem/intune/apps/apps-company-portal-macos) version 5.2404.0 or later.
 - A configured Platform SSO MDM payload in your MDM by an administrator.
 
 ## MDM configuration
 
 There are three main steps for configuring Platform SSO on a shared device:
 
-1. **Deploy Company Portal.** For more information, see [Add the Company Portal for macOS app](/en-us/mem/intune/apps/apps-company-portal-macos).
+1. **Deploy Company Portal.** For more information, see [Add the Company Portal for macOS app](https://learn.microsoft.com/en-us/mem/intune/apps/apps-company-portal-macos).
 2. **Deploy Platform SSO Configuration.** Create and deploy a settings catalog profile with the required Platform SSO Configuration.
 3. **Deploy macOS Login Screen Configuration.** The macOS Login screen configuration can be changed to allow new users to log in.
 
@@ -55,7 +55,7 @@ There are three main steps for configuring Platform SSO on a shared device:
 
 Please note the following regarding shared macOS devices:
 
-- macOS devices that are intended to be shared between users should ensure they are enrolled as user-less ([enrollment w/o user affinity for ADE](/en-us/intune/intune-service/enrollment/device-enrollment-program-enroll-macos), [direct enrollment for non-ADE](/en-us/intune/intune-service/enrollment/device-enrollment-direct-enroll-macos)).
+- macOS devices that are intended to be shared between users should ensure they are enrolled as user-less ([enrollment w/o user affinity for ADE](https://learn.microsoft.com/en-us/intune/intune-service/enrollment/device-enrollment-program-enroll-macos), [direct enrollment for non-ADE](https://learn.microsoft.com/en-us/intune/intune-service/enrollment/device-enrollment-direct-enroll-macos)).
 - Conditional access policies are not supported on macOS devices that are shared with multiple users.
 
 ### Platform SSO profile configuration
@@ -81,7 +81,7 @@ Your Platform SSO MDM profile should apply the following configurations to suppo
 
 If you use Intune as your MDM of choice, then the configuration profile settings will appear like this:
 
-![Screenshot of a Platform SSO MDM profile in Intune.](media/device-registration-macos-platform-single-sign-on/intune-psso-shared-device-profile.png)
+![Screenshot of a Platform SSO MDM profile in Intune.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-macos-platform-single-sign-on/intune-psso-shared-device-profile.png)
 
 ### macOS login screen configuration
 
@@ -113,8 +113,8 @@ Organizations can enroll shared devices into Intune using different methods depe
 
 | Enrollment method | Device Ownership | Requirements |
 | --- | --- | --- |
-| [Automated Device Enrollment with no user affinity](/en-us/mem/intune/enrollment/device-enrollment-program-enroll-ios) | Company or school owned | ✔️Registration in Apple Business Manager✔️ Automated Device Enrollment configured in Intune |
-| [Company Portal](/en-us/mem/intune/user-help/enroll-your-device-in-intune-macos-cp) | Personal | None |
+| [Automated Device Enrollment with no user affinity](https://learn.microsoft.com/en-us/mem/intune/enrollment/device-enrollment-program-enroll-ios) | Company or school owned | ✔️Registration in Apple Business Manager✔️ Automated Device Enrollment configured in Intune |
+| [Company Portal](https://learn.microsoft.com/en-us/mem/intune/user-help/enroll-your-device-in-intune-macos-cp) | Personal | None |
 
 ### Platform SSO registration
 
@@ -122,19 +122,19 @@ Once the device is MDM enrolled and has Company Portal installed, you need to re
 
 1. Navigate to the **Registration Required** popup at the top right of the screen. Hover over the popup and select **Register**.
 
-    [![Screenshot of a desktop screen with a registration required popup in the top right of the screen.](media/device-join-macos-platform-single-sign-on-out-of-box/psso-registration-required-popup.png)](media/device-join-macos-platform-single-sign-on-out-of-box/psso-registration-required-popup.png#lightbox)
+    [![Screenshot of a desktop screen with a registration required popup in the top right of the screen.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-macos-platform-single-sign-on-out-of-box/psso-registration-required-popup.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-macos-platform-single-sign-on-out-of-box/psso-registration-required-popup.png#lightbox)
 2. You're prompted to register your device with Microsoft Entra ID. Enter your sign-in credentials and select **Next**.
 
     1. Your administrator may have configured MFA for the device registration flow. If so, open your **Authenticator** app on your mobile device and complete the MFA flow.
 
-    ![Screenshot of the registration window prompting sign in with Microsoft.](media/device-join-macos-platform-single-sign-on-out-of-box/psso-register-device-prompt.png)
+    ![Screenshot of the registration window prompting sign in with Microsoft.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-macos-platform-single-sign-on-out-of-box/psso-register-device-prompt.png)
 3. When a **Single Sign-On** window appears, enter your local account password and select **OK**. 
 
-    ![Screenshot of a single sign-on window prompting the user to enter their local account password.](media/device-join-macos-platform-single-sign-on-out-of-box/psso-enter-local-password.png)
+    ![Screenshot of a single sign-on window prompting the user to enter their local account password.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-macos-platform-single-sign-on-out-of-box/psso-enter-local-password.png)
 4. If your local password differs to your Microsoft Entra ID password, an **Authentication Required** popup appears on the top right of the screen. Hover over the banner and select **Sign-in**.
 5. When a **Microsoft Entra** window appears, enter your Microsoft Entra ID password and select **Sign In**.
 
-    ![Screenshot of a Microsoft Entra sign in window.](media/device-join-macos-platform-single-sign-on-out-of-box/psso-entra-account-password-prompt.png)
+    ![Screenshot of a Microsoft Entra sign in window.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-macos-platform-single-sign-on-out-of-box/psso-entra-account-password-prompt.png)
 6. After unlocking the Mac, you can now use Platform SSO to access Microsoft app resources. From this point on, your old password doesn't work because Platform SSO is enabled for your device.
 
 ## Check your device registration status
@@ -160,11 +160,11 @@ Next you should validate that the device is ready for other users in the tenant 
 1. Log out of the Mac with the account that you used to do the initial setup.
 2. At the login screen, choose the **Other...** option to sign in with a new user account
 
-![Screenshot of the macOS login screen.](media/device-registration-macos-platform-single-sign-on/psso-new-user-login.png)
+![Screenshot of the macOS login screen.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-macos-platform-single-sign-on/psso-new-user-login.png)
 
 1. Enter a user's Microsoft Entra ID User Principal Name and password.
 
-![Screenshot of the macOS login box where a user has entered their credentials.](media/device-registration-macos-platform-single-sign-on/psso-new-user-login-upn.png)
+![Screenshot of the macOS login box where a user has entered their credentials.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-macos-platform-single-sign-on/psso-new-user-login-upn.png)
 
 1. If the User Principal Name and password were correct then the user will be logged in. The user is directed to go through several Setup Assistant dialog screens by default and then they land on the macOS desktop.
 
@@ -172,5 +172,5 @@ Next you should validate that the device is ready for other users in the tenant 
 
 If the user cannot sign in successfully, then use the following resources to troubleshoot:
 
-1. Refer to the [macOS Platform single sign-on known issues and troubleshooting](troubleshoot-macos-platform-single-sign-on-extension) guide
+1. Refer to the [macOS Platform single sign-on known issues and troubleshooting](troubleshoot-macos-platform-single-sign-on-extension.md) guide
 2. Validate that the user can successfully sign in to Microsoft Entra ID using their User Principal Name and password in a browser on another device. You can test by having the user go to a web app, such as https://myapps.microsoft.com

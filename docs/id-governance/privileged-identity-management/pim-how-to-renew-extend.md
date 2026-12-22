@@ -57,7 +57,7 @@ The following steps outline the process for requesting, resolving, or administer
 
 Users assigned to a role can extend expiring role assignments directly from the **Eligible** or **Active** tab on the **My roles** page, either under **Microsoft Entra roles** or from the top level **My roles** page of the Privileged Identity Management portal. In the portal, users can request to extend eligible or active (assigned) roles that expire in the next 14 days.
 
-![Microsoft Entra roles - My roles page listing eligible roles with an Action column.](media/pim-how-to-renew-extend/pim-extend-link-in-portal.png)
+![Microsoft Entra roles - My roles page listing eligible roles with an Action column.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-renew-extend/pim-extend-link-in-portal.png)
 
 When the assignment end date and time is within 14 days, the button to **Extend** becomes an active link in the user interface. In the following example, assume the current date is March 27.
 
@@ -65,11 +65,11 @@ Note
 
 For a group assigned to a role, the **Extend** link never becomes available so that a user with an inherited assignment can't extend the group assignment.
 
-![Screenshot showing the action column with links to Activate or Extend.](media/pim-how-to-renew-extend/pim-extend-within-fourteen.png)
+![Screenshot showing the action column with links to Activate or Extend.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-renew-extend/pim-extend-within-fourteen.png)
 
 To request an extension of this role assignment, select **Extend** to open the request form.
 
-![Screenshot showing the extend role assignment pane with a Reason box.](media/pim-how-to-renew-extend/extend-role-assignment-request.png)
+![Screenshot showing the extend role assignment pane with a Reason box.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-renew-extend/extend-role-assignment-request.png)
 
 Enter a reason for the extension request, and then select **Extend**.
 
@@ -79,11 +79,11 @@ Include the details of why the extension is necessary, and for how long the exte
 
 Administrators receive an email notification to review the extension request. If a request to extend has already been submitted, an Azure notification appears in the portal.
 
-![Screenshot showing notification explaining that there is already an existing pending role assignment extension.](media/pim-how-to-renew-extend/extend-notification.png)
+![Screenshot showing notification explaining that there is already an existing pending role assignment extension.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-renew-extend/extend-notification.png)
 
 Go to the **Pending requests** page to view the status of your request or to cancel it.
 
-![Screenshot showing Microsoft Entra roles - Pending requests page listing any pending requested and a link to Cancel.](media/pim-how-to-renew-extend/pending-requests.png)
+![Screenshot showing Microsoft Entra roles - Pending requests page listing any pending requested and a link to Cancel.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-renew-extend/pending-requests.png)
 
 ### Admin approved extension
 
@@ -91,11 +91,11 @@ When a user or group submits a request to extend a role assignment, administrato
 
 In addition to following the link from the email, administrators can approve or deny requests by going to the Privileged Identity Management administration portal and selecting **Approve requests** in the left pane.
 
-![Screenshot showing Microsoft Entra roles - Approve requests page listing requests and links to approve or deny.](media/pim-how-to-renew-extend/extend-admin-approve-list.png)
+![Screenshot showing Microsoft Entra roles - Approve requests page listing requests and links to approve or deny.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-renew-extend/extend-admin-approve-list.png)
 
 When an administrator selects **Approve** or **Deny**, the details of the request are shown, along with a field to provide a business justification for the audit logs.
 
-![Screenshot showing the Approved role assignment request with requestor reason, assignment type, start time, end time, and reason.](media/pim-how-to-renew-extend/extend-admin-approve-form.png)
+![Screenshot showing the Approved role assignment request with requestor reason, assignment type, start time, end time, and reason.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-renew-extend/extend-admin-approve-form.png)
 
 When approving a request to extend role assignment, administrators can choose a new start date, end date, and assignment type. Changing assignment type might be necessary if the administrator wants to provide limited access to complete a specific task (one day, for example). In this example, the administrator can change the assignment from **Eligible** to **Active**. This means they can provide access to the requestor without requiring them to activate.
 
@@ -105,7 +105,7 @@ If a user assigned to a role doesn't request an extension for the role assignmen
 
 To extend a role assignment, browse to the role or assignment view in Privileged Identity Management. Find the assignment that requires an extension. Then select **Extend** in the action column.
 
-![Screenshot showing Microsoft Entra roles - Assignments page listing eligible roles with links to extend.](media/pim-how-to-renew-extend/extend-admin-extend.png)
+![Screenshot showing Microsoft Entra roles - Assignments page listing eligible roles with links to extend.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-renew-extend/extend-admin-extend.png)
 
 ## Extend role assignments using Microsoft Graph API
 
@@ -183,13 +183,13 @@ While conceptually similar to the process for requesting an extension, the proce
 
 Users who can no longer access resources can access up to 30 days of expired assignment history. To do this, browse to **My Roles** in the left pane, and then select the **Expired roles** tab in the Microsoft Entra roles section.
 
-![Screenshot showing the My roles page - Expired roles tab.](media/pim-how-to-renew-extend/renew-from-myroles.png)
+![Screenshot showing the My roles page - Expired roles tab.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-renew-extend/renew-from-myroles.png)
 
 The list of roles shown defaults to **Eligible roles**. Select **Eligible** or **Active** assigned roles.
 
 To request renewal for any of the role assignments in the list, select the **Renew** action. Then provide a reason for the request. It's helpful to provide a duration in addition to any other context or a business justification that can help the administrator decide whether to approve or deny.
 
-![Screenshot showing Renew role assignment pane showing Reason box.](media/pim-how-to-renew-extend/renew-request-form.png)
+![Screenshot showing Renew role assignment pane showing Reason box.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-renew-extend/renew-request-form.png)
 
 After the request has been submitted, administrators are notified of a pending request to renew a role assignment.
 
@@ -197,11 +197,11 @@ After the request has been submitted, administrators are notified of a pending r
 
 Microsoft Entra administrators can access the renewal request from the link in the email notification, or by accessing Privileged Identity Management from the Microsoft Entra admin center and selecting **Approve requests** in PIM.
 
-![Screenshot showing the Microsoft Entra roles - Approve requests page listing requests and links to approve or deny.](media/pim-how-to-renew-extend/extend-admin-approve-list.png)
+![Screenshot showing the Microsoft Entra roles - Approve requests page listing requests and links to approve or deny.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-renew-extend/extend-admin-approve-list.png)
 
 When an administrator selects **Approve** or **Deny**, the details of the request are shown along with a field to provide a business justification for the audit logs.
 
-![Screenshot showing the Approve role assignment request page.](media/pim-how-to-renew-extend/extend-admin-approve-form.png)
+![Screenshot showing the Approve role assignment request page.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-renew-extend/extend-admin-approve-form.png)
 
 When approving a request to renew role assignment, administrators must enter a new start date, end date, and assignment type.
 
@@ -209,4 +209,4 @@ When approving a request to renew role assignment, administrators must enter a n
 
 Administrators can also renew expired role assignments from within the **Expired** roles tab of a Microsoft Entra role. To view a list of all expired role assignments, on the **Assignments** screen, select **Expired roles**.
 
-![Screenshot of the Microsoft Entra roles - Assignments page listing expired roles with links to renew.](media/pim-how-to-renew-extend/renew-from-assignments-pane.png)
+![Screenshot of the Microsoft Entra roles - Assignments page listing expired roles with links to renew.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-renew-extend/renew-from-assignments-pane.png)

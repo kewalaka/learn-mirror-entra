@@ -36,7 +36,7 @@ Directory extension attributes provide a way to store more data on directory obj
 
 Note
 
-Microsoft Graph provides three other extension mechanisms to customize Graph objects. These are the extension attributes 1-15, open extensions, and schema extensions. See the [Microsoft Graph documentation](/en-us/graph/extensibility-overview) for details. Data stored on Microsoft Graph objects using open and schema extensions aren't available as sources for claims in tokens.
+Microsoft Graph provides three other extension mechanisms to customize Graph objects. These are the extension attributes 1-15, open extensions, and schema extensions. See the [Microsoft Graph documentation](https://learn.microsoft.com/en-us/graph/extensibility-overview) for details. Data stored on Microsoft Graph objects using open and schema extensions aren't available as sources for claims in tokens.
 
 Directory extension attributes are always associated with an application in the tenant. The name of the directory attribute includes the *appId* of the application in its name.
 
@@ -46,8 +46,8 @@ The identifier for a directory extension attribute is of the form `extension_xxx
 
 Register directory extension attributes in one of the following ways:
 
-- Configure Microsoft Entra Connect to create them and to sync data into them from on-premises. See [Microsoft Entra Connect Sync Directory Extensions](../identity/hybrid/connect/how-to-connect-sync-feature-directory-extensions).
-- Use Microsoft Graph to register, set the values of, and read from [directory extensions](/en-us/graph/extensibility-overview#directory-azure-ad-extensions). [PowerShell cmdlets](/en-us/powershell/azure/active-directory/using-extension-attributes-sample) are also available.
+- Configure Microsoft Entra Connect to create them and to sync data into them from on-premises. See [Microsoft Entra Connect Sync Directory Extensions](../identity/hybrid/connect/how-to-connect-sync-feature-directory-extensions.md).
+- Use Microsoft Graph to register, set the values of, and read from [directory extensions](https://learn.microsoft.com/en-us/graph/extensibility-overview#directory-azure-ad-extensions). [PowerShell cmdlets](https://learn.microsoft.com/en-us/powershell/azure/active-directory/using-extension-attributes-sample) are also available.
 
 ### Emit claims with data from Microsoft Entra Connect
 
@@ -55,11 +55,11 @@ Directory extension attributes created and synced using Microsoft Entra Connect 
 
 ### Emit claims using Graph or PowerShell
 
-If a directory extension attribute is registered for using Microsoft Graph or PowerShell, the application can be configured to receive data in that attribute when the user signs in. The application can be configured to receive data in directory extensions that are registered on the application using [optional claims](optional-claims) that can be set in the application manifest.
+If a directory extension attribute is registered for using Microsoft Graph or PowerShell, the application can be configured to receive data in that attribute when the user signs in. The application can be configured to receive data in directory extensions that are registered on the application using [optional claims](optional-claims.md) that can be set in the application manifest.
 
 Multi-tenant applications can then register directory extension attributes for their own use. When the application is provisioned into a tenant, the associated directory extensions become available and consumed for users in that tenant. After the directory extension is available, it can be used to store and retrieve data using Microsoft Graph. The directory extension can also map to claims in tokens the Microsoft identity platform emits to applications.
 
-If an application needs to send claims with data from an extension attribute that's registered on a different application, a [claims mapping policy](saml-claims-customization) must be used to map the extension attribute to the claim.
+If an application needs to send claims with data from an extension attribute that's registered on a different application, a [claims mapping policy](saml-claims-customization.md) must be used to map the extension attribute to the claim.
 
 A common pattern for managing directory extension attributes is to register an application specifically for all the directory extensions that you need. When you use this type of application, all the extensions have the same appID in their name.
 

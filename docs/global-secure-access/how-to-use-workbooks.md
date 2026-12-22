@@ -35,21 +35,21 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Workbooks combine text, log queries, metrics, and parameters into rich interactive reports. Any team member with access to the required Azure resources can create and edit workbooks. For more information about Azure Workbooks, see [Overview of Azure Workbooks](/en-us/azure/azure-monitor/visualize/workbooks-overview).
+Workbooks combine text, log queries, metrics, and parameters into rich interactive reports. Any team member with access to the required Azure resources can create and edit workbooks. For more information about Azure Workbooks, see [Overview of Azure Workbooks](https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-overview).
 
 ## Prerequisites
 
 - Administrators who interact with **Global Secure Access**features must have one or more of the following role assignments depending on the tasks they're performing.
-    - The [Global Secure Access Administrator role](/en-us/azure/active-directory/roles/permissions-reference) role to manage the Global Secure Access features.
-    - The [Security Administrator](/en-us/azure/active-directory/roles/permissions-reference#security-administrator) to create, edit, and use workbooks.
-- An existing Log Analytics workspace. For more information about Log Analytics, see [Overview of Log Analytics in Azure Monitor](/en-us/azure/azure-monitor/logs/log-analytics-overview).
-- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+    - The [Global Secure Access Administrator role](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference) role to manage the Global Secure Access features.
+    - The [Security Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#security-administrator) to create, edit, and use workbooks.
+- An existing Log Analytics workspace. For more information about Log Analytics, see [Overview of Log Analytics in Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview).
+- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 
 ## Export Global Secure Access information to Log Analytics
 
-Global Secure Access workbooks integrate with Log Analytics. This integration allows you to monitor and analyze logs effectively. For more information about Global Secure Access log integration with Log Analytics, see [Integrate Microsoft Entra logs with Azure Monitor logs](../identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs).
+Global Secure Access workbooks integrate with Log Analytics. This integration allows you to monitor and analyze logs effectively. For more information about Global Secure Access log integration with Log Analytics, see [Integrate Microsoft Entra logs with Azure Monitor logs](../identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md).
 
-For information on how to send log information to Log Analytics, see [Send logs to Azure Monitor](../identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs#send-logs-to-azure-monitor).
+For information on how to send log information to Log Analytics, see [Send logs to Azure Monitor](../identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md#send-logs-to-azure-monitor).
 
 The Global Secure Access categories are:
 
@@ -61,7 +61,7 @@ The Global Secure Access categories are:
 | Remote Network Health Logs (Preview) | `RemoteNetworkHealthLogs` |
 | Generative AI Insights logs (Preview) | `NetworkAccessGenerativeAIInsights` |
 
-[![Screenshot of the Microsoft Entra diagnostic settings, with the Global Secure Access logs categories selected.](media/how-to-use-workbooks/add-diagnostic-setting.png)](media/how-to-use-workbooks/add-diagnostic-setting.png#lightbox)
+[![Screenshot of the Microsoft Entra diagnostic settings, with the Global Secure Access logs categories selected.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-use-workbooks/add-diagnostic-setting.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-use-workbooks/add-diagnostic-setting.png#lightbox)
 
 ## View Global Secure Access workbooks
 

@@ -77,7 +77,7 @@ Because multiple users or devices might be using a particular IP address, you sh
 
 Important
 
-Explicit Forward Proxy session management relies on IP affinity as one of the session management anchors. We recommend that you configure a Conditional Access policy that restricts the use of Explicit Forward Proxy to networks you trust. For more information, see [Explicit Forward Proxy (preview) session management](/en-us/entra/global-secure-access/concept-explicit-forward-proxy-session-management) and [Configure a Microsoft Entra Conditional Access policy for Explicit Forward Proxy (preview)](/en-us/entra/global-secure-access/how-to-configure-conditional-access-policy-for-explicit-forward-proxy).
+Explicit Forward Proxy session management relies on IP affinity as one of the session management anchors. We recommend that you configure a Conditional Access policy that restricts the use of Explicit Forward Proxy to networks you trust. For more information, see [Explicit Forward Proxy (preview) session management](concept-explicit-forward-proxy-session-management.md) and [Configure a Microsoft Entra Conditional Access policy for Explicit Forward Proxy (preview)](how-to-configure-conditional-access-policy-for-explicit-forward-proxy.md).
 
 Smart session management and HTTP headers can be enabled simultaneously. If Explicit Forward Proxy detects both HTTP headers and random session identifier, it prefers the random session identifier for session management.
 

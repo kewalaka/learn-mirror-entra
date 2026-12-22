@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Sugar CRM single sign-on (SSO) enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Sugar CRM into Microsoft Entra ID, you need to add Sugar CRM from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Sugar CRM** in the search box.
 4. Select **Sugar CRM** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Sugar CRM
 
@@ -91,12 +91,12 @@ To configure and test Microsoft Entra SSO with Sugar CRM, perform the following 
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Sugar CRM** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     a. In the **Sign-on URL** text box, type a URL using the following pattern:
@@ -115,30 +115,30 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Sign-On URL and Reply URL. Contact [Sugar CRM Client support team](https://support.sugarcrm.com/) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Sugar CRM** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Sugar CRM SSO
 
 1. In a different web browser window, sign in to your Sugar CRM company site as an administrator.
 2. Go to **Admin**.
 
-    ![Admin](media/sugarcrm-tutorial/ic795888.png)
+    ![Admin](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sugarcrm-tutorial/ic795888.png)
 3. In the **Administration** section, select **Password Management**.
 
-    ![Screenshot shows the Administration section where you can select Password Management.](media/sugarcrm-tutorial/ic795889.png)
+    ![Screenshot shows the Administration section where you can select Password Management.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sugarcrm-tutorial/ic795889.png)
 4. Select **Enable SAML Authentication**.
 
-    ![Screenshot shows the option to select SAML Authentication.](media/sugarcrm-tutorial/ic795890.png)
+    ![Screenshot shows the option to select SAML Authentication.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sugarcrm-tutorial/ic795890.png)
 5. In the **SAML Authentication** section, perform the following steps:
 
-    ![SAML Authentication](media/sugarcrm-tutorial/save.png)
+    ![SAML Authentication](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sugarcrm-tutorial/save.png)
 
     a. In the **Login URL** textbox, paste the value of **Login URL**.
 
@@ -157,22 +157,22 @@ In order to enable Microsoft Entra users to sign in to Sugar CRM, they must be p
 1. Sign in to your **Sugar CRM** company site as administrator.
 2. Go to **Admin**.
 
-    ![Admin](media/sugarcrm-tutorial/ic795888.png)
+    ![Admin](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sugarcrm-tutorial/ic795888.png)
 3. In the **Administration** section, select **User Management**.
 
-    ![Screenshot shows the Administration section where you can select User Management.](media/sugarcrm-tutorial/ic795893.png)
+    ![Screenshot shows the Administration section where you can select User Management.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sugarcrm-tutorial/ic795893.png)
 4. Go to **Users** &gt; **Create New User**.
 
-    ![Create New User](media/sugarcrm-tutorial/ic795894.png)
+    ![Create New User](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sugarcrm-tutorial/ic795894.png)
 5. On the **User Profile** tab, perform the following steps:
 
-    ![Screenshot shows the User Profile tab where you can where you can enter the values described.](media/sugarcrm-tutorial/ic795895.png)
+    ![Screenshot shows the User Profile tab where you can where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sugarcrm-tutorial/ic795895.png)
 
     - Type the **user name**, **last name**, and **email address** of a valid Microsoft Entra user into the related textboxes.
 6. As **Status**, select **Active**.
 7. On the Password tab, perform the following steps:
 
-    ![Screenshot shows the Password tab where you can where you can enter the values described.](media/sugarcrm-tutorial/ic795896.png)
+    ![Screenshot shows the Password tab where you can where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sugarcrm-tutorial/ic795896.png)
 
     a. Type the password into the related textbox.
 

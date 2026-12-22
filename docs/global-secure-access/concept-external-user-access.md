@@ -43,7 +43,7 @@ The External User access feature in Global Secure Access allows partners to use 
 
 Partners can enable the external user access feature with the Global Secure Access client, signed in to their home organization's Microsoft Entra ID account. The Global Secure Access client automatically discovers partner tenants where the user is an external user (guest or member) and offers the option to switch into the customer's tenant context. External users can access only assigned resources and only if they're included in the resource tenant's Private Access traffic forwarding profile. The client routes only traffic for the customer's private applications through the customer's Global Secure Access service.
 
-[![Diagram of external user access with Global Secure Access.](media/concept-external-user-access/client-agent.png)](media/concept-external-user-access/client-agent.png#lightbox)
+[![Diagram of external user access with Global Secure Access.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-external-user-access/client-agent.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-external-user-access/client-agent.png#lightbox)
 
 ### Prerequisites
 
@@ -51,15 +51,15 @@ To enable external user access with the Global Secure Access client, you must ha
 
 - External users (guest or member) configured in the resource tenant. For more information, see the following articles:
 
-    - [Quickstart: Add a external user and send an invitation](../external-id/b2b-quickstart-add-guest-users-portal)
-    - [Understand and manage the properties of external users](../external-id/user-properties)
-- The Global Secure Access client installed and running on the device connected to the home tenant. To install the Global Secure Access client, see [Install the Global Secure Access client for Microsoft Windows](how-to-install-windows-client).
+    - [Quickstart: Add a external user and send an invitation](../external-id/b2b-quickstart-add-guest-users-portal.md)
+    - [Understand and manage the properties of external users](../external-id/user-properties.md)
+- The Global Secure Access client installed and running on the device connected to the home tenant. To install the Global Secure Access client, see [Install the Global Secure Access client for Microsoft Windows](how-to-install-windows-client.md).
 
     Tip
 
     The home tenant doesn't need to have a Global Secure Access license.
 - Global Secure Access Private Access enabled on the resource tenant. Configure the Private Access traffic forwarding profile on the resource tenant and assign the profile to external user accounts.
-- The resource tenant linked to an Azure subscription through Microsoft Entra External ID subscription linking. The administrator must link the subscription in the resource tenant so external users can access private resources and usage is billed correctly. For more information, see [Global Secure Access licensing for guest users](reference-licensing-guest-users#link-your-tenant-to-a-subscription).
+- The resource tenant linked to an Azure subscription through Microsoft Entra External ID subscription linking. The administrator must link the subscription in the resource tenant so external users can access private resources and usage is billed correctly. For more information, see [Global Secure Access licensing for guest users](reference-licensing-guest-users.md#link-your-tenant-to-a-subscription).
 - At least one private application configured and assigned to external user accounts.
 - The external user access feature enabled on the client by setting the following registry key:`Computer\HKEY_LOCAL_MACHINE\Software\Microsoft\Global Secure Access Client`
 
@@ -68,7 +68,7 @@ To enable external user access with the Global Secure Access client, you must ha
     | GuestAccessEnabled | REG\_DWORD | 0x1 | External user access is enabled on this device. |
     | GuestAccessEnabled | REG\_DWORD | 0x0 | External user access is disabled on this device. |
 
-Administrators can use a Mobile Device Management (MDM) solution, such as [Microsoft Intune](/en-us/mem/intune/apps/apps-win32-app-management) or Group Policy, to set the registry values.
+Administrators can use a Mobile Device Management (MDM) solution, such as [Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/apps/apps-win32-app-management) or Group Policy, to set the registry values.
 
 ### Connect to the resource tenant
 
@@ -81,7 +81,7 @@ To enable external user access with the Global Secure Access client, follow thes
         Tip
 
         The home tenant doesn't need to have Global Secure Access configured for this step to work.
-    3. Verify that you're connected to the resource tenant. When true, the Global Secure Access **Organization** displays the name of the resource tenant.![Screen shot of the Global Secure Access Status pane showing that the Organization is connected to the resource tenant.](media/concept-external-user-access/organization-resource-tenant.png)
+    3. Verify that you're connected to the resource tenant. When true, the Global Secure Access **Organization** displays the name of the resource tenant.![Screen shot of the Global Secure Access Status pane showing that the Organization is connected to the resource tenant.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-external-user-access/organization-resource-tenant.png)
 
 All the Global Secure Access tunnels to the home tenant (such as Private Access, Internet Access, or Microsoft 365 tunnels) disconnect and a new Private Access tunnel is created to the resource tenant. You should be able to access private applications configured on the resource tenant.
 
@@ -134,7 +134,7 @@ These fields help administrators identify and monitor external user traffic patt
 
 You can enable Global Secure Access on Windows 365 and Azure Virtual Desktop instances that support external identities to provide external user access. With this capability, external users—such as guests, partners, and contractors—from other organizations can securely access resources in your tenant (the resource tenant). As a resource tenant administrator, you can configure Private Access, Internet Access, and Microsoft 365 traffic policies for these third-party users, helping ensure secure and controlled access to your organization's resources.
 
-[![Diagram showing an overview of external user access in Global Secure Access.](media/concept-external-user-access/guest-access-overview.png)](media/concept-external-user-access/guest-access-overview.png#lightbox)
+[![Diagram showing an overview of external user access in Global Secure Access.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-external-user-access/guest-access-overview.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-external-user-access/guest-access-overview.png#lightbox)
 
 Note
 
@@ -142,9 +142,9 @@ In this scenario, the virtual machine is domain joined to the resource tenant. T
 
 To enable external user access for Windows 365 or Azure Virtual Desktop (AVD) virtual machines (VM) with Global Secure Access, follow these steps:
 
-1. Configure your Windows 365 or Azure Virtual Desktop VM instance to use external ID linking. For more information, see [Configure external ID linking](/en-us/azure/virtual-desktop/authentication#external-identity-preview).
-2. Onboard your organization to Global Secure Access. For more information, see [onboarding instructions](/en-us/entra/global-secure-access/overview-what-is-global-secure-access#licensing-overview).
-3. Set up one or more Global Secure Access traffic forwarding profiles and assign them to users with external IDs. For more information, see [Configure traffic forwarding profiles](/en-us/entra/global-secure-access/quickstart-access-admin-center) and [Assign users to profiles](/en-us/entra/external-id/what-is-b2b).
-4. Install and configure the Global Secure Access client on the virtual machines. For more information, see [Installation guide for the Global Secure Access client](/en-us/entra/global-secure-access/how-to-install-windows-client).
+1. Configure your Windows 365 or Azure Virtual Desktop VM instance to use external ID linking. For more information, see [Configure external ID linking](https://learn.microsoft.com/en-us/azure/virtual-desktop/authentication#external-identity-preview).
+2. Onboard your organization to Global Secure Access. For more information, see [onboarding instructions](overview-what-is-global-secure-access.md#licensing-overview).
+3. Set up one or more Global Secure Access traffic forwarding profiles and assign them to users with external IDs. For more information, see [Configure traffic forwarding profiles](quickstart-access-admin-center.md) and [Assign users to profiles](../external-id/what-is-b2b.md).
+4. Install and configure the Global Secure Access client on the virtual machines. For more information, see [Installation guide for the Global Secure Access client](how-to-install-windows-client.md).
 
 Once configured, the Global Secure Access client automatically connects to the tenant associated with the VM instance by using the external ID.

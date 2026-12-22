@@ -66,16 +66,16 @@ Understanding your scenario helps in designing appropriate access controls and e
 
 A new business partner and external user solution typically involve the following areas. They are:
 
-[![Conceptual drawing of governing access to your resources.](media/external-guest-new/govern-access-new-2.png)](media/external-guest-new/govern-access-new-2.png#lightbox)
+[![Conceptual drawing of governing access to your resources.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/external-guest-new/govern-access-new-2.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/external-guest-new/govern-access-new-2.png#lightbox)
 
-- [Discover your business requirements](govern-guest-lifecycle-new-project?pivots=identity-governance-guest-discover) - Identify your current lifecycle and governance processes for external identities. This exercise will help you to determine applicable scenarios, feasibility and scope.
-- [Determine your security posture](govern-guest-lifecycle-new-project?pivots=identity-governance-guest-secur) - Assess your organization's security and collaboration needs, by scenario.
-- [Onboarding of business partners and external users](govern-guest-lifecycle-new-project?pivots=identity-governance-guest-onboard) - Onboarding, with regard to guest or external identities, is the process or processes of getting these identities set up in your organizations systems.
-- [Offboarding business partners and external users](govern-guest-lifecycle-new-project?pivots=identity-governance-guest-offboard) - Offboarding, with regard to guest or external identities, is the process or processes of getting these identities removed from your organizations systems.
+- [Discover your business requirements](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/govern-guest-lifecycle-new-project?pivots=identity-governance-guest-discover) - Identify your current lifecycle and governance processes for external identities. This exercise will help you to determine applicable scenarios, feasibility and scope.
+- [Determine your security posture](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/govern-guest-lifecycle-new-project?pivots=identity-governance-guest-secur) - Assess your organization's security and collaboration needs, by scenario.
+- [Onboarding of business partners and external users](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/govern-guest-lifecycle-new-project?pivots=identity-governance-guest-onboard) - Onboarding, with regard to guest or external identities, is the process or processes of getting these identities set up in your organizations systems.
+- [Offboarding business partners and external users](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/govern-guest-lifecycle-new-project?pivots=identity-governance-guest-offboard) - Offboarding, with regard to guest or external identities, is the process or processes of getting these identities removed from your organizations systems.
 
 ## License requirements
 
-Using some of the below features mentioned requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals)
+Using some of the below features mentioned requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals.md)
 
 ::: zone-end
 
@@ -85,9 +85,9 @@ Using some of the below features mentioned requires Microsoft Entra ID Governanc
 
 Identify your current lifecycle and governance processes for external identities. This exercise will help you to determine applicable scenarios, feasibility and scope.
 
-Review the [Govern the employee and guest lifecycle with Microsoft Entra ID Governance](govern-the-employee-lifecycle) with emphasis on external identities. The processes covered here are also needed for guest users, suppliers and other external users, to enable them to collaborate or have access to resources. This document covers actions you can take to discover your governance processes.
+Review the [Govern the employee and guest lifecycle with Microsoft Entra ID Governance](govern-the-employee-lifecycle.md) with emphasis on external identities. The processes covered here are also needed for guest users, suppliers and other external users, to enable them to collaborate or have access to resources. This document covers actions you can take to discover your governance processes.
 
-Because a governance scenario for business partners and external users uses entitlement management, you should also review [Common scenarios in entitlement management](../entitlement-management-scenarios). This will provide you with the common scenarios for entitlement management based on a user's role. You should consider these while planning your solution.
+Because a governance scenario for business partners and external users uses entitlement management, you should also review [Common scenarios in entitlement management](../entitlement-management-scenarios.md). This will provide you with the common scenarios for entitlement management based on a user's role. You should consider these while planning your solution.
 
 You can also use the following table as a guide for additional areas to consider while evaluating your current state.
 
@@ -101,13 +101,13 @@ You can also use the following table as a guide for additional areas to consider
 | Enumerate application permissions | Investigate access to your sensitive apps for awareness about external access. |
 | Detect informal sharing | If your email and network plans are enabled, you can investigate content sharing through email or unauthorized software as a service (SaaS) apps. |
 
-For more information, see [Discover the current state of external collaboration in your organization](../../architecture/2-secure-access-current-state)
+For more information, see [Discover the current state of external collaboration in your organization](../../architecture/2-secure-access-current-state.md)
 
 ### Example - Identify current lifecycle and governance processes
 
 You're the IT admin at a bustling tech company, Contoso, and often face the challenge of efficiently and securely onboarding business external users like consultants, vendors, and partners. The current onboarding process is fragmented and inconsistent, leading to security vulnerabilities and inefficiencies. To tackle this, you embark on a discovery phase to identify key requirements and understand how you could leverage Microsoft Entra.
 
-[![Conceptual drawing of an organization.](media/external-guest-new/discover-new-2.png)](media/external-guest-new/discover-new-2.png#lightbox)
+[![Conceptual drawing of an organization.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/external-guest-new/discover-new-2.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/external-guest-new/discover-new-2.png#lightbox)
 
 Some of your key requirements include,
 
@@ -115,7 +115,7 @@ Some of your key requirements include,
 - Ensuring that guest users have the least privilege necessary to perform their tasks is critical and needs robust Conditional Access policies and multifactor authentication to protect sensitive data.
 - A seamless and user friendly onboarding process for both you as an IT admin, and your external users. External users should be able to quickly and easily access the resources they require without unnecessary delays.
 - Integration with existing collaboration tools like Microsoft Teams and SharePoint, along with the option for Self-Service Sign-Up (SSSU)
-- Capability to govern guest by regularly monitoring guest user activity, set an expiration on access and periodic access reviews ensure that guest access remains appropriate over time. For more information, see [Govern the employee and guest lifecycle with Microsoft Entra ID Governance](govern-the-employee-lifecycle) and [Discover the current state of external collaboration in your organization](../../architecture/2-secure-access-current-state)
+- Capability to govern guest by regularly monitoring guest user activity, set an expiration on access and periodic access reviews ensure that guest access remains appropriate over time. For more information, see [Govern the employee and guest lifecycle with Microsoft Entra ID Governance](govern-the-employee-lifecycle.md) and [Discover the current state of external collaboration in your organization](../../architecture/2-secure-access-current-state.md)
 
 With these key requirements in mind, here are two things to consider:
 
@@ -140,7 +140,7 @@ For example:
 - Consulting agencies can use certain features to allow end users to determine the external users they collaborate with.
 - A contractor at a bank may require more control than a contractor at a software company
 
-![Bar graph of the span from full IT team control, to end-user self service.](../../architecture/media/secure-external-access/1-overall-control.png)
+![Bar graph of the span from full IT team control, to end-user self service.](https://learn.microsoft.com/en-us/entra/architecture/media/secure-external-access/1-overall-control.png)
 
 Note
 
@@ -152,7 +152,7 @@ IT teams can delegate partner access to empower employees to collaborate with pa
 
 Compile and assess your organization's scenarios to help assess employee versus business partner access to resources. Financial institutions might have compliance standards that restrict employee access to resources such as account information. Conversely, the same institutions can enable delegated partner access for projects such as marketing campaigns.
 
-![Diagram of a balance of IT team governed access to partner self-service.](../../architecture/media/secure-external-access/1-scenarios.png)
+![Diagram of a balance of IT team governed access to partner self-service.](https://learn.microsoft.com/en-us/entra/architecture/media/secure-external-access/1-scenarios.png)
 
 #### Scenario considerations
 
@@ -168,16 +168,16 @@ Organizations can start with highly managed controls to meet compliance targets,
 
 Proper security architectural design is an essential component of ensuring a secure business partner and external user scenario. You should familiarize yourself with the different types of recommended architectures while drafting your security plan. The recommended architectures that use Microsoft Identity Governance are:
 
-- [Workforce and collaboration-oriented architecture considerations](../../architecture/external-identity-deployment-architectures#workforce-and-collaboration-oriented-architecture) - enables your workforce to collaborate with business partners from external organizations.
-- [Isolated access for business partners](../../architecture/external-identity-deployment-architectures#isolated-access-for-business-partners) - isolate external users from your organization's tenant
+- [Workforce and collaboration-oriented architecture considerations](../../architecture/external-identity-deployment-architectures.md#workforce-and-collaboration-oriented-architecture) - enables your workforce to collaborate with business partners from external organizations.
+- [Isolated access for business partners](../../architecture/external-identity-deployment-architectures.md#isolated-access-for-business-partners) - isolate external users from your organization's tenant
 
 #### Suggested documentation
 
 Finally, you should review the following documentation. Reviewing this documentation will allow you to devise and create a security plan that can be used with your business partner and external user scenarios.
 
-- [Microsoft Entra External ID deployment architectures with Microsoft Entra](../../architecture/external-identity-deployment-architectures)
-- [Secure external Collaboration](../../architecture/1-secure-access-posture)
-- [Plan a Microsoft Entra B2B collaboration deployment](../../architecture/secure-external-access-resources).
+- [Microsoft Entra External ID deployment architectures with Microsoft Entra](../../architecture/external-identity-deployment-architectures.md)
+- [Secure external Collaboration](../../architecture/1-secure-access-posture.md)
+- [Plan a Microsoft Entra B2B collaboration deployment](../../architecture/secure-external-access-resources.md).
 
 ## Next step
 
@@ -220,7 +220,7 @@ Entitlement management uses catalogs, access packages, and policies to:
 - Delegate to nonadministrators the ability to create access packages.
 - Select connected organizations whose users can request access.
 
-For more information, see [What is Entitlement Management?](../entitlement-management-overview)
+For more information, see [What is Entitlement Management?](../entitlement-management-overview.md)
 
 ### Catalog, access packages, and policies
 
@@ -234,21 +234,21 @@ A typical access package may include the following:
 - Use audit logs for compliance
 - Notifications are sent confirming successful onboarding
 
-A catalog is a container of resources and access packages. You can create a catalog when you want to group related resources and access packages. For instance, you may create a business partner catalog for organizations dealings with another organization such as Contoso. Inside this catalog, you can create access packages. An access package enables you to do a one-time setup of resources and policies that automatically administers access for the life of the access package. These access packages can be tailored to the various external users and partners within Contoso and for the entire Contoso org itself. For instance, you may have an access package for Contoso vendors and one for Contoso contractors and one for the Contoso organization. For more information, see [Create and manage a catalog of resources in entitlement management](../entitlement-management-catalog-create)
+A catalog is a container of resources and access packages. You can create a catalog when you want to group related resources and access packages. For instance, you may create a business partner catalog for organizations dealings with another organization such as Contoso. Inside this catalog, you can create access packages. An access package enables you to do a one-time setup of resources and policies that automatically administers access for the life of the access package. These access packages can be tailored to the various external users and partners within Contoso and for the entire Contoso org itself. For instance, you may have an access package for Contoso vendors and one for Contoso contractors and one for the Contoso organization. For more information, see [Create and manage a catalog of resources in entitlement management](../entitlement-management-catalog-create.md)
 
-An access package enables you to do a one-time setup of resources and policies that automatically administers access for the life of the access package. All access packages must be in a container called a catalog. An access package can be used to assign access to roles of multiple resources that are in the catalog. All access packages must have at least one policy for users to be assigned to them. For more information, see [Create an access package in entitlement management](../entitlement-management-access-package-create)
+An access package enables you to do a one-time setup of resources and policies that automatically administers access for the life of the access package. All access packages must be in a container called a catalog. An access package can be used to assign access to roles of multiple resources that are in the catalog. All access packages must have at least one policy for users to be assigned to them. For more information, see [Create an access package in entitlement management](../entitlement-management-access-package-create.md)
 
 Policies specify who can request the access package, along with approval and lifecycle settings, or how access is automatically assigned.
 
-For more information, see [Onboard external users with entitlement management](../entitlement-management-onboard-external-user)
+For more information, see [Onboard external users with entitlement management](../entitlement-management-onboard-external-user.md)
 
 #### Provide onboarding access to business partners and external users
 
 With entitlement management, you can define a policy that allows users from organizations you specify to be able to self-service an access package. That policy includes whether approval is required, whether access reviews are required, and an expiration date for the access.
 
-For more information, see [Govern access for external users in entitlement management](../entitlement-management-external-users)
+For more information, see [Govern access for external users in entitlement management](../entitlement-management-external-users.md)
 
-For a specific example, see [Tutorial - Onboard external users to Microsoft Entra ID through an approval process](../entitlement-management-onboard-external-user)
+For a specific example, see [Tutorial - Onboard external users to Microsoft Entra ID through an approval process](../entitlement-management-onboard-external-user.md)
 
 ### Use lifecycle workflows to assist with onboarding tasks
 
@@ -258,23 +258,23 @@ Lifecycle workflows are an identity governance feature that enables organization
 - **Mover**: When an individual moves between boundaries within an organization. This movement might require more access or authorization. An example is a user who was in marketing and is now a member of the sales organization.
 - **Leaver**: When an individual leaves the scope of needing access. This movement might require the removal of access. Examples are an employee who's retiring or an employee who's terminated.
 
-Workflows contain specific processes that run automatically against users as they move through their lifecycle. Workflows consist of [tasks](../lifecycle-workflow-tasks) and [execution conditions](../understanding-lifecycle-workflows#understanding-lifecycle-workflows).
+Workflows contain specific processes that run automatically against users as they move through their lifecycle. Workflows consist of [tasks](../lifecycle-workflow-tasks.md) and [execution conditions](../understanding-lifecycle-workflows.md#understanding-lifecycle-workflows).
 
-Many of the tasks that will allow business partners and external users to get started, can be automated using lifecycle workflows. For more information, see [What are lifecycle workflows?](../what-are-lifecycle-workflows)
+Many of the tasks that will allow business partners and external users to get started, can be automated using lifecycle workflows. For more information, see [What are lifecycle workflows?](../what-are-lifecycle-workflows.md)
 
-For more information on how you can automate these and additional tasks, see [Automate employee and guest onboarding tasks](../tutorial-onboard-custom-workflow-portal)
+For more information on how you can automate these and additional tasks, see [Automate employee and guest onboarding tasks](../tutorial-onboard-custom-workflow-portal.md)
 
 ### Iterate additional resources via direct assignment
 
 Now you may have additional requirements that need to be assigned to guest users. This can be done through the use of Access packages and entitlement management.
 
-For instance, you may have an access package that is assigned to your regular users and you want a similar package assigned to guest users. You can use entitlement management to assign the guest users to these access packages. See [View, add, and remove assignments for an access package in entitlement management](../entitlement-management-access-package-assignments)
+For instance, you may have an access package that is assigned to your regular users and you want a similar package assigned to guest users. You can use entitlement management to assign the guest users to these access packages. See [View, add, and remove assignments for an access package in entitlement management](../entitlement-management-access-package-assignments.md)
 
 You may opt to create a new package, not touching your existing one, and assign guest users to that package. For more information see:
 
-- [Creating an access package](../entitlement-management-access-package-create)
-- [Configure an automatic assignment policy for an access package in entitlement management](../entitlement-management-access-package-auto-assignment-policy)
-- [Change lifecycle settings for an access package in entitlement management](../entitlement-management-access-package-lifecycle-policy)
+- [Creating an access package](../entitlement-management-access-package-create.md)
+- [Configure an automatic assignment policy for an access package in entitlement management](../entitlement-management-access-package-auto-assignment-policy.md)
+- [Change lifecycle settings for an access package in entitlement management](../entitlement-management-access-package-lifecycle-policy.md)
 
 The sections below provide examples of various ways that you can onboard guest users
 
@@ -284,22 +284,22 @@ As an IT admin, you have identified a project that requires onboarding external 
 
 You send out the invitations to the consultants, who receive emails with links to accept the access package. John, one of the consultants, follows the link, verifies his identity, and gains access to the necessary resources within minutes. The onboarding process is smooth and secure, allowing the consultants to start collaborating immediately. The project kicks off without delays, ensuring a productive partnership between Contoso and Fabrikam.
 
-[![Conceptual drawing of invite using entitlement management.](media/external-guest-new/user-1.png)](media/external-guest-new/user-1.png#lightbox)
+[![Conceptual drawing of invite using entitlement management.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/external-guest-new/user-1.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/external-guest-new/user-1.png#lightbox)
 
 For more information, see:
 
-- [Onboard external users with entitlement management](../entitlement-management-onboard)
-- [Configure an automatic assignment policy for an access package in entitlement management](../entitlement-management-access-package-auto-assignment-policy)
-- [Tutorial - Onboard external users to Microsoft Entra ID through an approval process](../entitlement-management-onboard-external-user)
-- [Microsoft Entra deployment scenario - Workforce and guest onboarding, identity, and access lifecycle governance across all your apps](../../architecture/deployment-scenario-workforce-guest)
+- [Onboard external users with entitlement management](../entitlement-management-onboard.md)
+- [Configure an automatic assignment policy for an access package in entitlement management](../entitlement-management-access-package-auto-assignment-policy.md)
+- [Tutorial - Onboard external users to Microsoft Entra ID through an approval process](../entitlement-management-onboard-external-user.md)
+- [Microsoft Entra deployment scenario - Workforce and guest onboarding, identity, and access lifecycle governance across all your apps](../../architecture/deployment-scenario-workforce-guest.md)
 
 ### Example - End user driven collaboration
 
 For another design project, the design team manager asked you as the IT admin to add John Doe from Global Solutions to collaborate. The primary goal is to invite the user to join your directory and collaborate. You invite external user John as a guest user by using his email. The email invite is simple and flexible and allows you to invite users from various domains and identity providers, including social identities like Gmail or Microsoft accounts. John uses his own credentials to sign in securely eliminating the need for password maintenance or account lifecycle management that simplifies the onboarding process.
 
-[![Conceptual drawing of invite using B2B.](media/external-guest-new/user-2.png)](media/external-guest-new/user-2.png#lightbox)
+[![Conceptual drawing of invite using B2B.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/external-guest-new/user-2.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/external-guest-new/user-2.png#lightbox)
 
-For more information, see [Add B2B collaboration users in the Microsoft Entra admin center](../../external-id/add-users-administrator) and [Configure external collaboration settings](../../external-id/external-collaboration-settings-configure)
+For more information, see [Add B2B collaboration users in the Microsoft Entra admin center](../../external-id/add-users-administrator.md) and [Configure external collaboration settings](../../external-id/external-collaboration-settings-configure.md)
 
 ### Example - Iterate additional resources via direct assignment
 
@@ -309,9 +309,9 @@ With everything in place, Emma moved to the assignments tab. She entered the ema
 
 Almost immediately, the external partners received their invitations. They joined the directory seamlessly and gained access to the necessary resources without any delays. This efficient setup allowed both teams to start their collaborative work right away, fostering a productive and innovative environment. For more information see:
 
-- [Creating an access package](../entitlement-management-access-package-create)
-- [Configure an automatic assignment policy for an access package in entitlement management](../entitlement-management-access-package-auto-assignment-policy)
-- [Change lifecycle settings for an access package in entitlement management](../entitlement-management-access-package-lifecycle-policy)
+- [Creating an access package](../entitlement-management-access-package-create.md)
+- [Configure an automatic assignment policy for an access package in entitlement management](../entitlement-management-access-package-auto-assignment-policy.md)
+- [Change lifecycle settings for an access package in entitlement management](../entitlement-management-access-package-lifecycle-policy.md)
 
 ## Next step
 
@@ -362,21 +362,21 @@ When an access package expires, the offboarding process should include the follo
 - Use audit logs for compliance
 - Notifications are sent confirming successful offboarding
 
-For more information, see [Govern access for external users in entitlement management](../entitlement-management-external-users)
+For more information, see [Govern access for external users in entitlement management](../entitlement-management-external-users.md)
 
 ## Use lifecycle workflows to assist with offboarding tasks
 
 Lifecycle workflows are an identity governance feature that enables organizations to manage Microsoft Entra users by automating some basic lifecycle processes.
 
-Workflows contain specific processes that run automatically against users as they move through their lifecycle. Workflows consist of [tasks](../lifecycle-workflow-tasks) and [execution conditions](../understanding-lifecycle-workflows#understanding-lifecycle-workflows).
+Workflows contain specific processes that run automatically against users as they move through their lifecycle. Workflows consist of [tasks](../lifecycle-workflow-tasks.md) and [execution conditions](../understanding-lifecycle-workflows.md#understanding-lifecycle-workflows).
 
-For more information, see [Automate employee offboarding tasks after their last day of work with the Microsoft Entra admin center](../tutorial-scheduled-leaver-portal)
+For more information, see [Automate employee offboarding tasks after their last day of work with the Microsoft Entra admin center](../tutorial-scheduled-leaver-portal.md)
 
 ### Example - Offboarding guest accounts
 
 John is a guest whose access package has expired. The system then revokes John's access to all resources linked to that package. John is removed from any group that he's a part of. Once his last active package expires, John's account is removed from the guest user directory.
 
-For more information, see [Manage user and guest user access with access reviews](../manage-access-review) and [Automate employee offboarding tasks after their last day of work with the Microsoft Entra admin center](../tutorial-scheduled-leaver-portal)
+For more information, see [Manage user and guest user access with access reviews](../manage-access-review.md) and [Automate employee offboarding tasks after their last day of work with the Microsoft Entra admin center](../tutorial-scheduled-leaver-portal.md)
 
 ## Next step
 

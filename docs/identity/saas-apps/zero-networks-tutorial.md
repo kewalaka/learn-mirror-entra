@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Zero Networks single sign-on (SSO) enabled subscription.
 
@@ -67,24 +67,24 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Zero Networks into Microsoft Entra ID, you need to add Zero Networks from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Zero Networks** in the search box.
 4. Select **Zero Networks** from results panel and select **Create** to add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure Microsoft Entra SSO
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Zero Networks**.
 3. select **Single sign-on**.
 4. On the **Select a single sign-on method** page, select **SAML**.
 5. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 6. On the **Basic SAML Configuration** section, perform the following step.
 
     a. In the **Identifier (Entity ID)** text box, type the URL: `https://<customerUrl>.zeronetworks.com/api/v1/sso/azure/metadata`
@@ -94,10 +94,10 @@ Follow these steps to enable Microsoft Entra SSO.
     c. In the **Sign on URL** text box, type the URL: `https://<customerUrl>.zeronetworks.com/#/login`
 7. On the **Set up single sign-on with SAML** page, in the **SAML Certificates** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. On the **Set up Zero Networks** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ## Configure Zero Networks SSO
 
@@ -105,7 +105,7 @@ Follow these steps to enable Microsoft Entra SSO.
 2. Navigate to **Settings** &gt; **Identity Providers**.
 3. Select **Microsoft Azure** and perform the following steps.
 
-    ![Screenshot shows settings of SSO configuration.](media/zero-networks-tutorial/settings.png)
+    ![Screenshot shows settings of SSO configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zero-networks-tutorial/settings.png)
 
     1. In the **Login URL** textbox, paste the **Login URL** value which you copied previously.
     2. In the **Logout URL** textbox, paste the **Logout URL** value which you copied previously.
@@ -114,11 +114,11 @@ Follow these steps to enable Microsoft Entra SSO.
 
 ## Configure user assignment requirement
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Zero Networks** application integration page, find the **Manage** section and select **Properties**.
 3. Change **User assignment required?** to **No**.
 
-![Screenshot for User assignment required.](media/zero-networks-tutorial/user-assignment.png)
+![Screenshot for User assignment required.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zero-networks-tutorial/user-assignment.png)
 
 ## Test SSO
 
@@ -126,4 +126,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, this option redirects to Zero Networks Sign-on URL where you can initiate the login flow.
 - Go to Zero Networks Sign-on URL directly and initiate the login flow from there.
-- You can use Microsoft My Apps. When you select the Zero Networks tile in the My Apps, this option redirects to Zero Networks Sign-on URL. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+- You can use Microsoft My Apps. When you select the Zero Networks tile in the My Apps, this option redirects to Zero Networks Sign-on URL. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

@@ -34,15 +34,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Quickstart API-driven inbound provisioning with Graph Explorer - Microsoft Entra ID
 
-This tutorial describes how you can quickly test [API-driven inbound provisioning](inbound-provisioning-api-concepts) with Microsoft Graph Explorer.
+This tutorial describes how you can quickly test [API-driven inbound provisioning](inbound-provisioning-api-concepts.md) with Microsoft Graph Explorer.
 
 ## Prerequisite
 
-- You configured [API-driven inbound provisioning app](inbound-provisioning-api-configure-app).
+- You configured [API-driven inbound provisioning app](inbound-provisioning-api-configure-app.md).
 
 Note
 
-This provisioning API is primarily meant for use within an application or service. Tenant admins can either configure a service principal or managed identity to grant permission to perform the upload. There's no separate user-assignable Microsoft Entra built-in directory role for this API. Outside of applications that acquired `SynchronizationData-User.Upload` permission with admin consent, admin users with the [User Administrator](../role-based-access-control/permissions-reference#user-administrator) role can invoke the API. This tutorial shows how you can test the API with a User Administrator role in your test setup.
+This provisioning API is primarily meant for use within an application or service. Tenant admins can either configure a service principal or managed identity to grant permission to perform the upload. There's no separate user-assignable Microsoft Entra built-in directory role for this API. Outside of applications that acquired `SynchronizationData-User.Upload` permission with admin consent, admin users with the [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator) role can invoke the API. This tutorial shows how you can test the API with a User Administrator role in your test setup.
 
 ## Upload user data to the inbound provisioning API
 
@@ -50,16 +50,16 @@ This provisioning API is primarily meant for use within an application or servic
 2. Launch the URL https://aka.ms/ge to access Microsoft Graph Explorer.
 3. Select the user profile icon to sign in.
 
-    [![Image showing the user profile icon.](media/inbound-provisioning-api-graph-explorer/provisioning-user-profile-icon.png)](media/inbound-provisioning-api-graph-explorer/provisioning-user-profile-icon.png#lightbox)
-4. Complete the login process with a user account that has [User Administrator](../role-based-access-control/permissions-reference#user-administrator) role access.
+    [![Image showing the user profile icon.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-graph-explorer/provisioning-user-profile-icon.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-graph-explorer/provisioning-user-profile-icon.png#lightbox)
+4. Complete the login process with a user account that has [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator) role access.
 5. Upon successful login, the Tenant information shows your tenant name.
 
-    [![Screenshot of Tenant name.](media/inbound-provisioning-api-graph-explorer/provisioning-tenant-name.png)](media/inbound-provisioning-api-graph-explorer/provisioning-tenant-name.png#lightbox)
+    [![Screenshot of Tenant name.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-graph-explorer/provisioning-tenant-name.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-graph-explorer/provisioning-tenant-name.png#lightbox)
 
     You're now ready to invoke the API.
 6. In the API request panel, set the HTTP request type to **POST**.
 7. Copy and paste the provisioning API endpoint retrieved from the provisioning app overview page.
-8. Under the Request headers panel, add a new key value pair of **Content-Type = application/scim+json**. [![Screenshot of request header panel.](media/inbound-provisioning-api-graph-explorer/provisioning-request-header-panel.png)](media/inbound-provisioning-api-graph-explorer/provisioning-request-header-panel.png#lightbox)
+8. Under the Request headers panel, add a new key value pair of **Content-Type = application/scim+json**. [![Screenshot of request header panel.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-graph-explorer/provisioning-request-header-panel.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-graph-explorer/provisioning-request-header-panel.png#lightbox)
 9. Under the **Request body** panel, copy-paste the bulk request with SCIM Enterprise User Schema
 10. Select on the **Run query** button to send the request to the provisioning API endpoint.
 11. If the request is sent successfully, you'll get an `Accepted 202` response from the API endpoint.
@@ -77,7 +77,7 @@ You can verify the processing either from the Microsoft Entra admin center or us
 4. Open the Provisioning blade. The landing page displays the status of the last run.
 5. Select **View provisioning logs** to open the provisioning logs blade. Alternatively, you can select the menu option **Monitor** &gt; **Provisioning logs**.
 
-    [![Screenshot of provisioning logs in menu.](media/inbound-provisioning-api-curl-tutorial/access-provisioning-logs.png)](media/inbound-provisioning-api-curl-tutorial/access-provisioning-logs.png#lightbox)
+    [![Screenshot of provisioning logs in menu.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-curl-tutorial/access-provisioning-logs.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-curl-tutorial/access-provisioning-logs.png#lightbox)
 6. Select any record in the provisioning logs to view additional processing details.
 7. The provisioning log details screen displays all the steps executed for a specific user.
 

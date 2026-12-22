@@ -35,21 +35,21 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 The proof-of-concept (PoC) guidance in this series of articles helps you to learn, deploy, and test Microsoft Entra ID Protection to detect, investigate, and remediate identity-based risks.
 
-An overview of the guidance begins with [Introduction to Microsoft Entra ID Protection proof-of-concept guidance](id-protection-guide-introduction).
+An overview of the guidance begins with [Introduction to Microsoft Entra ID Protection proof-of-concept guidance](id-protection-guide-introduction.md).
 
 Detailed guidance continues with these scenarios:
 
-- [Use real-time risk detection to grant access to protected resources](id-protection-guide-detect)
-- [Bring identity risk-related telemetry into security investigations](id-protection-guide-investigate)
-- [Allow users to self-remediate identity risk for enterprise-managed resources](id-protection-guide-remediate)
+- [Use real-time risk detection to grant access to protected resources](id-protection-guide-detect.md)
+- [Bring identity risk-related telemetry into security investigations](id-protection-guide-investigate.md)
+- [Allow users to self-remediate identity risk for enterprise-managed resources](id-protection-guide-remediate.md)
 
-This article helps identity administrators begin mastering risk analysis for effective remediation with [Azure Monitor Logs](/en-us/azure/azure-monitor/logs/data-platform-logs). The following list highlights analysis areas:
+This article helps identity administrators begin mastering risk analysis for effective remediation with [Azure Monitor Logs](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-platform-logs). The following list highlights analysis areas:
 
 - Track risk events across users and sign-ins
-- Correlate anomalies with [Microsoft Entra Conditional Access](../identity/conditional-access/overview) policies and sign-in logs
+- Correlate anomalies with [Microsoft Entra Conditional Access](../identity/conditional-access/overview.md) policies and sign-in logs
 - Identify potential threat patterns
-    - Enrich investigations and stream telemetry to [Microsoft Defender XDR](/en-us/defender-xdr/microsoft-365-defender) and [Microsoft Sentinel](/en-us/azure/sentinel/overview), a security information and event management (SIEM) tool with threat intelligence and a data-lake architecture
-    - You can [search the audit log in Microsoft Defender XDR](/en-us/defender-xdr/microsoft-xdr-auditing).
+    - Enrich investigations and stream telemetry to [Microsoft Defender XDR](https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender) and [Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/overview), a security information and event management (SIEM) tool with threat intelligence and a data-lake architecture
+    - You can [search the audit log in Microsoft Defender XDR](https://learn.microsoft.com/en-us/defender-xdr/microsoft-xdr-auditing).
 
 Use the following sections to learn how to manage common risk event types, flagged users, and risk-level patterns with Azure Monitor logs and Microsoft Entra ID Protection.
 
@@ -63,13 +63,13 @@ Use the following sections to learn how to manage common risk event types, flagg
 
 ## Enable risk analysis with the AADUserRiskEvents table
 
-Identity risks grow in speed and complexity every year. You can use risk insights to grasp the volume and details of potential identity attacks and compromises. Enable Azure Monitor Logs reference tables to analyze risk insights with [Microsoft Entra ID Protection](../id-protection/overview-identity-protection) that detects, investigates, and remediates identity risks. Risk data goes to access decisions tools, or tools for investigation and correlation. Microsoft Entra ID Protection is continuously updated to help organizations stay ahead of emerging threats. Identity risk management becomes more proactive, scalable, and effective.
+Identity risks grow in speed and complexity every year. You can use risk insights to grasp the volume and details of potential identity attacks and compromises. Enable Azure Monitor Logs reference tables to analyze risk insights with [Microsoft Entra ID Protection](../id-protection/overview-identity-protection.md) that detects, investigates, and remediates identity risks. Risk data goes to access decisions tools, or tools for investigation and correlation. Microsoft Entra ID Protection is continuously updated to help organizations stay ahead of emerging threats. Identity risk management becomes more proactive, scalable, and effective.
 
 With insights, reference tables, and more, you can investigate and remediate identity risks with Conditional Access and construct targeted policies to address your organization's risks.
 
-Learn more in the [Azure Monitor Logs overview](/en-us/azure/azure-monitor/logs/data-platform-logs).
+Learn more in the [Azure Monitor Logs overview](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-platform-logs).
 
-In Microsoft Entra ID Protection, there are six risk tables to query risk events, risky users, risky [Service Principals](/en-us/azure/databricks/admin/users-groups/service-principals), and risky agents.
+In Microsoft Entra ID Protection, there are six risk tables to query risk events, risky users, risky [Service Principals](https://learn.microsoft.com/en-us/azure/databricks/admin/users-groups/service-principals), and risky agents.
 
 - AADUserRiskEvents
 - AADRiskyUsers
@@ -91,13 +91,13 @@ To use Azure Monitor, ensure the following prerequisites are met.
 - An Azure account with an active subscription
     - Learn about [Azure accounts](https://azure.microsoft.com/pricing/purchase-options/azure-account/)
 - Microsoft.OperationalInsights/workspaces/write permissions to the resource group for the Log Analytics workspace
-    - Learn about the **Log Analytics Contributor** role in [manage access to Log Analytics workspaces](/en-us/azure/azure-monitor/logs/manage-access)
+    - Learn about the **Log Analytics Contributor** role in [manage access to Log Analytics workspaces](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/manage-access)
 
 ## Create a Log Analytics workspace
 
 A Log Analytics workspace is a data store to collect log data types from Azure and non-Azure resources and applications. We recommend you send all log data to one Log Analytics workspace.
 
-1. [Create a Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace).
+1. [Create a Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace).
 2. To incorporate the data you want to analyze, add diagnostics settings. See the following list:
 
 - AuditLogs
@@ -121,7 +121,7 @@ A Log Analytics workspace is a data store to collect log data types from Azure a
 
 Screenshot of the **KQL mode** option.
 
-![Screenshot of the KQL-mode option in the dropdown menu.](media/id-protection-guide-analyze/kql-mode.png)
+![Screenshot of the KQL-mode option in the dropdown menu.](https://learn.microsoft.com/en-us/entra/architecture/media/id-protection-guide-analyze/kql-mode.png)
 
 ## Identify risky users
 
@@ -144,7 +144,7 @@ AADUserRiskEvents
 
 Use the previous query to identify common user patterns, such as service accounts, or small user subsets generating large amounts of risk. In the example screenshot, one user accounts for significantly more risk events than others. If a single user is responsible for a disproportionate amount of risk in your tenant, we recommend requiring a secure password change.
 
-![Screenshot of risky user data from the query.](media/id-protection-guide-analyze/risky-users.png)
+![Screenshot of risky user data from the query.](https://learn.microsoft.com/en-us/entra/architecture/media/id-protection-guide-analyze/risky-users.png)
 
 ## Discern risk event types
 
@@ -176,7 +176,7 @@ While reviewing risk types, pay attention to large volumes. In the following exa
 
 See the following screenshot of results from the active user risk events query.
 
-![Screenshot of the results from the active-user risk events query.](media/id-protection-guide-analyze/risk-events.png)
+![Screenshot of the results from the active-user risk events query.](https://learn.microsoft.com/en-us/entra/architecture/media/id-protection-guide-analyze/risk-events.png)
 
 ## Examine risk levels
 
@@ -196,17 +196,17 @@ AADUserRiskEvents
 
 In the following screenshot, there are many total detections, but only three are classified as high risk. Filtering by sensitivity—low, medium, or high—helps isolate the most critical issues. Prioritizing high-risk detections first reduces noise and ensures you address the most significant threats. For these cases, we recommend implementing a baseline Conditional Access policy that enforces a secure password change for high-risk users.
 
-![Screenshot of query results that show three high-risk users.](media/id-protection-guide-analyze/three-high.png)
+![Screenshot of query results that show three high-risk users.](https://learn.microsoft.com/en-us/entra/architecture/media/id-protection-guide-analyze/three-high.png)
 
-Learn more about access control decisions: [What is Conditional Access?](../identity/conditional-access/overview)
+Learn more about access control decisions: [What is Conditional Access?](../identity/conditional-access/overview.md)
 
 ## Get started with Azure Monitor Logs reference tables
 
 To get started, explore the Azure Monitor log reference tables for Microsoft Entra ID Protection. The links below provide a list of tables by name. These logs capture key insights, including user risk events, risky users, Service Principal risk events, and risky Service Principals, among others.
 
-- [AADUserRiskEvents](/en-us/azure/azure-monitor/reference/tables/aaduserriskevents)
-- [AADRiskyUsers](/en-us/azure/azure-monitor/reference/tables/aadriskyusers)
-- [AADServicePrincipalRiskEvents](/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalriskevents)
-- [AADRiskyServicePrincipals](/en-us/azure/azure-monitor/reference/tables/aadriskyserviceprincipals)
-- [AADAgentRiskEvents](/en-us/azure/azure-monitor/reference/tables/aadagentriskevents)
-- [AADRiskyAgents](/en-us/azure/azure-monitor/reference/tables/aadriskyagents)
+- [AADUserRiskEvents](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aaduserriskevents)
+- [AADRiskyUsers](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadriskyusers)
+- [AADServicePrincipalRiskEvents](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalriskevents)
+- [AADRiskyServicePrincipals](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadriskyserviceprincipals)
+- [AADAgentRiskEvents](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadagentriskevents)
+- [AADRiskyAgents](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadriskyagents)

@@ -39,16 +39,16 @@ This article describes how to enable the SCIM Provisioning API feature in the Mi
 
 Note
 
-By enabling this feature, Microsoft Entra ID acts as the SCIM service provider (server), allowing external SCIM‑compatible clients—such as HR apps, identity platforms, orchestration tools, or custom automation frameworks—to provision and manage users and groups in Entra using standard SCIM operations at scale. This feature is intended for direct programmatic access to the SCIM API; if you want to use Entra ID's built-in [app provisioning](user-provisioning), [HR-driven provisioning](what-is-hr-driven-provisioning) or [API-driven provisioning](inbound-provisioning-api-concepts) capabilities, you don't need to enable it. For more details refer to [SCIM support in Entra ID](scim-support-in-entra-id).
+By enabling this feature, Microsoft Entra ID acts as the SCIM service provider (server), allowing external SCIM‑compatible clients—such as HR apps, identity platforms, orchestration tools, or custom automation frameworks—to provision and manage users and groups in Entra using standard SCIM operations at scale. This feature is intended for direct programmatic access to the SCIM API; if you want to use Entra ID's built-in [app provisioning](user-provisioning.md), [HR-driven provisioning](what-is-hr-driven-provisioning.md) or [API-driven provisioning](inbound-provisioning-api-concepts.md) capabilities, you don't need to enable it. For more details refer to [SCIM support in Entra ID](scim-support-in-entra-id.md).
 
-For the full API reference, see [Microsoft Entra ID SCIM API reference](entra-id-scim-api-reference).
+For the full API reference, see [Microsoft Entra ID SCIM API reference](entra-id-scim-api-reference.md).
 
 ## Prerequisites
 
 - An Entra ID P1 license or any license that contains Entra ID P1 (e.g., Entra ID P2, Microsoft 365 E3, Microsoft 365 E5, etc.)
 - An active Azure subscription to link for billing.
-- An admin with the [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator) or [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator) role to create an app registration with the permissions required to invoke the SCIM API.
-- An admin with the [Billing Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#billing-administrator) role to enable SCIM API billing and link the Azure subscription.
+- An admin with the [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) or [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) role to create an app registration with the permissions required to invoke the SCIM API.
+- An admin with the [Billing Administrator](../role-based-access-control/permissions-reference.md#billing-administrator) role to enable SCIM API billing and link the Azure subscription.
 
 ## License and billing
 
@@ -82,9 +82,9 @@ SCIM APIs operate exclusively in application context (app-only token) and do not
 
 ### Option 1: Register an application (client credentials flow)
 
-Register an application in your Microsoft Entra tenant, grant the required application permissions, and use the [OAuth 2.0 client credentials grant flow](/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow) to obtain an access token.
+Register an application in your Microsoft Entra tenant, grant the required application permissions, and use the [OAuth 2.0 client credentials grant flow](../../identity-platform/v2-oauth2-client-creds-grant-flow.md) to obtain an access token.
 
-1. [Register an application with the Microsoft identity platform](/en-us/graph/auth-register-app-v2). Save the following values from the app registration:
+1. [Register an application with the Microsoft identity platform](https://learn.microsoft.com/en-us/graph/auth-register-app-v2). Save the following values from the app registration:
 
     - The application ID (referred to as Object ID on the Microsoft Entra admin center).
     - A client secret (application password), a certificate, or a federated identity credential.
@@ -111,7 +111,7 @@ Register an application in your Microsoft Entra tenant, grant the required appli
 
     Note
 
-    For more information about these permissions, see the [Microsoft Graph permissions reference](/en-us/graph/permissions-reference).
+    For more information about these permissions, see the [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference).
 3. Grant **Admin consent** for all assigned permissions.
 4. Use the following HTTP request to obtain an access token, replacing the placeholder values to match your environment. For production usage, it's highly recommended to use client certificate or managed identity for authentication.
 
@@ -138,13 +138,13 @@ Register an application in your Microsoft Entra tenant, grant the required appli
 
 ### Option 2: Use a managed identity
 
-Assign a [managed identity](/en-us/entra/identity/managed-identities-azure-resources/overview) (system-assigned or user-assigned) to the Azure resource that hosts your SCIM client, and grant it the same Microsoft Graph application permissions listed in Option 1.
+Assign a [managed identity](../managed-identities-azure-resources/overview.md) (system-assigned or user-assigned) to the Azure resource that hosts your SCIM client, and grant it the same Microsoft Graph application permissions listed in Option 1.
 
 1. Enable a managed identity on your Azure resource (for example, a virtual machine or Azure Function).
 2. Grant the managed identity the required Microsoft Graph application permissions listed in the table in Option 1.
 3. At runtime, acquire an access token from the managed identity endpoint and include it in the `Authorization` header when calling the SCIM API.
 
-For more information on acquiring tokens with a managed identity, see [How to use managed identities for Azure resources on an Azure VM to acquire an access token](/en-us/entra/identity/managed-identities-azure-resources/how-to-use-vm-token).
+For more information on acquiring tokens with a managed identity, see [How to use managed identities for Azure resources on an Azure VM to acquire an access token](../managed-identities-azure-resources/how-to-use-vm-token.md).
 
 ## Invoke SCIM API endpoints
 
@@ -187,7 +187,7 @@ Host: graph.microsoft.com
 }
 ```
 
-For the full list of supported SCIM operations including user and group management, see the [Microsoft Entra ID SCIM API reference](entra-id-scim-api-reference).
+For the full list of supported SCIM operations including user and group management, see the [Microsoft Entra ID SCIM API reference](entra-id-scim-api-reference.md).
 
 ## View SCIM API billing information
 

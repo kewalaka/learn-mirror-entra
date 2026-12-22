@@ -46,8 +46,8 @@ As an active owner or user access administrator for an Azure resource, you're ab
 
 ### Cause
 
-This issue can occur when the User Access Administrator role for the PIM service principal was accidentally removed from the subscription. For the Privileged Identity Management service to access Azure resources, the MS-PIM service principal should always have the [User Access Administrator role](/en-us/azure/role-based-access-control/built-in-roles#user-access-administrator) assigned.
+This issue can occur when the User Access Administrator role for the PIM service principal was accidentally removed from the subscription. For the Privileged Identity Management service to access Azure resources, the MS-PIM service principal should always have the [User Access Administrator role](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#user-access-administrator) assigned.
 
 ### Resolution
 
-Assign the User Access Administrator role to the Privileged Identity Management service principal name (MS–PIM) at the subscription level. This assignment allows the Privileged Identity Management service to access the Azure resources. Assign the role at a management group level or at the subscription level, depending on your requirements. For more information about service principals, see [Assign an application to a role](../../identity-platform/howto-create-service-principal-portal#assign-a-role-to-the-application).
+Assign the User Access Administrator role to the Privileged Identity Management service principal name (MS–PIM) at the subscription level. This assignment allows the Privileged Identity Management service to access the Azure resources. Assign the role at a management group level or at the subscription level, depending on your requirements. For more information about service principals, see [Assign an application to a role](../../identity-platform/howto-create-service-principal-portal.md#assign-a-role-to-the-application).

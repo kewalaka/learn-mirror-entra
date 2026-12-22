@@ -60,21 +60,21 @@ Both **Privileged Identity Management** and **Access control (IAM)** support rol
 
 Warning
 
-Before enforcing PIM-only mode, ensure that you have an emergency recovery option if your usual administrative access becomes unavailable. Configure emergency access accounts with **permanent active Global Administrator role assignments** in Microsoft Entra ID, as described in [Manage emergency access accounts in Microsoft Entra ID](../../identity/role-based-access-control/security-emergency-access).
+Before enforcing PIM-only mode, ensure that you have an emergency recovery option if your usual administrative access becomes unavailable. Configure emergency access accounts with **permanent active Global Administrator role assignments** in Microsoft Entra ID, as described in [Manage emergency access accounts in Microsoft Entra ID](../../identity/role-based-access-control/security-emergency-access.md).
 
-Microsoft Entra Global Administrators can use [Elevate access](/en-us/azure/role-based-access-control/elevate-access-global-admin) to obtain permissions to manage access to Azure resources. In an emergency, an administrator with the required permissions can also [delete the policy assignment through Azure Policy](/en-us/azure/governance/policy/assign-policy-portal#clean-up-resources).
+Microsoft Entra Global Administrators can use [Elevate access](https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin) to obtain permissions to manage access to Azure resources. In an emergency, an administrator with the required permissions can also [delete the policy assignment through Azure Policy](https://learn.microsoft.com/en-us/azure/governance/policy/assign-policy-portal#clean-up-resources).
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Azure resources**. From the **Subscriptions** dropdown, select the Azure subscription where you want to configure PIM-only mode.
 
-    [![Screenshot that shows the list of Azure resources discovered in Privileged Identity Management.](media/pim-resource-roles-configure-role-settings/resources-list.png)](media/pim-resource-roles-configure-role-settings/resources-list.png#lightbox)
+    [![Screenshot that shows the list of Azure resources discovered in Privileged Identity Management.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/resources-list.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/resources-list.png#lightbox)
 3. Select **Assignment Policies**, and then select **+ Assign policy**.
 4. On the **Basics** tab, review the **Scope** and any **Exclusions**. Confirm that **Policy definition** is **Azure role assignment management should be restricted to Microsoft Entra Privileged Identity Management**. Keep **Policy enforcement** set to **Enabled**.
 
-    [![Screenshot of the Assign policy Basics tab with Assignment Policies selected in the left navigation.](media/pim-resource-roles-configure-role-settings/pim-only-mode-policy-basics.png)](media/pim-resource-roles-configure-role-settings/pim-only-mode-policy-basics.png#lightbox)
+    [![Screenshot of the Assign policy Basics tab with Assignment Policies selected in the left navigation.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/pim-only-mode-policy-basics.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/pim-only-mode-policy-basics.png#lightbox)
 5. On the **Parameters** tab, clear **Only show parameters that need input or review**, and confirm that **Effect** is set to **Audit**.
 
-    [![Screenshot of the Assign policy Parameters tab with Effect set to Audit and exception parameters visible.](media/pim-resource-roles-configure-role-settings/pim-only-mode-policy-parameters.png)](media/pim-resource-roles-configure-role-settings/pim-only-mode-policy-parameters.png#lightbox)
+    [![Screenshot of the Assign policy Parameters tab with Effect set to Audit and exception parameters visible.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/pim-only-mode-policy-parameters.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/pim-only-mode-policy-parameters.png#lightbox)
 6. Leave the exception parameters at their default empty lists unless you have a specific scenario that requires an exception to PIM-only mode:
 
     - **Exempted Role Definition IDs:** Exempt assignments for the listed role definition IDs from PIM-only mode restrictions.
@@ -87,9 +87,9 @@ Microsoft Entra Global Administrators can use [Elevate access](/en-us/azure/role
 
 The policy assignment appears on the **Assignment Policies** page. In **Audit** mode, noncompliant attempts to create or update assignments are allowed and recorded as audit events in the Azure Activity Log.
 
-[![Screenshot of the Assignment Policies page showing the created policy assignment and its View activity logs link.](media/pim-resource-roles-configure-role-settings/pim-only-mode-policy-assignments.png)](media/pim-resource-roles-configure-role-settings/pim-only-mode-policy-assignments.png#lightbox)
+[![Screenshot of the Assignment Policies page showing the created policy assignment and its View activity logs link.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/pim-only-mode-policy-assignments.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/pim-only-mode-policy-assignments.png#lightbox)
 
-For more information about policy assignment options, see [Create a policy assignment in the Azure portal](/en-us/azure/governance/policy/assign-policy-portal).
+For more information about policy assignment options, see [Create a policy assignment in the Azure portal](https://learn.microsoft.com/en-us/azure/governance/policy/assign-policy-portal).
 
 ## Review activity logs and configure exemptions
 
@@ -100,12 +100,12 @@ Use the Azure Activity Log to review role assignment operations before switching
 3. If a scope requires an Azure Policy exemption, select the policy assignment, and then select **Create exemption**.
 4. Specify the **Scope**, **Exemption name**, **Exemption category**, **Expiration**, and **Description**. In the description, record the business justification and owner.
 
-    [![Screenshot of the Create exemption page showing scope, exemption name, category, expiration, and description fields.](media/pim-resource-roles-configure-role-settings/pim-only-mode-create-exemption.png)](media/pim-resource-roles-configure-role-settings/pim-only-mode-create-exemption.png#lightbox)
+    [![Screenshot of the Create exemption page showing scope, exemption name, category, expiration, and description fields.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/pim-only-mode-create-exemption.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/pim-only-mode-create-exemption.png#lightbox)
 5. Select **Review + create**, review the details, and then create the exemption.
 
 Azure Policy exemptions support expiration dates and exemption categories. Review exemptions at least quarterly, and use the narrowest scope and shortest expiration that meets the need.
 
-For more information about exemption scopes, categories, and expiration, see [Azure Policy exemption structure](/en-us/azure/governance/policy/concepts/exemption-structure).
+For more information about exemption scopes, categories, and expiration, see [Azure Policy exemption structure](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/exemption-structure).
 
 ## Switch to Deny mode
 

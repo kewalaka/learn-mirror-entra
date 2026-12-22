@@ -39,12 +39,12 @@ Use the [Microsoft Entra admin center](https://entra.microsoft.com/) to assign a
 ## Prerequisites
 
 - An approved test environment.
-- A Microsoft Entra ID Governance service plan to create and activate the assignment, including report-only assignments. See [licensing requirements](licensing#resource-policy-preview).
+- A Microsoft Entra ID Governance service plan to create and activate the assignment, including report-only assignments. See [licensing requirements](licensing.md#resource-policy-preview).
 - One work or school account in the test tenant. Use this same account and tenant in the Microsoft Entra admin center and Microsoft Graph Explorer throughout the quickstart, including cleanup.
 
 ### Microsoft Entra roles for your account
 
-Use an active [Resource Policy Administrator](resource-policy-concepts#roles-and-api-permissions) role to create and delete the assignment and evaluate assigned policies.
+Use an active [Resource Policy Administrator](resource-policy-concepts.md#roles-and-api-permissions) role to create and delete the assignment and evaluate assigned policies.
 
 If the role is eligible through Privileged Identity Management (PIM), activate it before starting.
 
@@ -83,7 +83,7 @@ Use `evaluateAssignedPolicies` in Graph Explorer to compare names with and witho
 
 Another enforced assignment can block either simulated request, even when the name meets this policy's requirements.
 
-The evaluation action reflects saved assignment settings without waiting for [changes to propagate to real requests](resource-policy-evaluation#assignment-propagation).
+The evaluation action reflects saved assignment settings without waiting for [changes to propagate to real requests](resource-policy-evaluation.md#assignment-propagation).
 
 Sign in to [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) with the same account and tenant you used in the Microsoft Entra admin center. Confirm that Graph Explorer has the delegated permissions listed in Prerequisites.
 
@@ -157,7 +157,7 @@ If no other assignment blocks either request, both examples return `isBlocked: f
 
 ## 3. Clean up or continue
 
-To continue with the [tutorial](resource-policy-tutorial-portal), keep `enforce_application_name_prefix`**On** and **Report-only**, with its version and parameters unchanged. Skip deletion.
+To continue with the [tutorial](resource-policy-tutorial-portal.md), keep `enforce_application_name_prefix`**On** and **Report-only**, with its version and parameters unchanged. Skip deletion.
 
 If you're stopping here, delete the assignment. The simulated tests created no applications to clean up.
 

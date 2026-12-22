@@ -36,7 +36,7 @@ Approval delegation in My Access allows approvers to assign another individual t
 
 ## License requirements
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 ## How delegation works
 
@@ -78,7 +78,7 @@ Delegation for access reviews applies only to multi-resource (catalog) access re
 
 To enable approvers to delegate in My Access, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Entitlement Management** &gt; **Preview Features**.
 3. Select **Allow users to delegate approvals and access reviews in My Access**.
 
@@ -99,7 +99,7 @@ When both a manager restriction and a group restriction are configured, a user c
 
 To configure delegation restrictions:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Entitlement Management** &gt; **Settings**.
 3. Under **Delegate restrictions**, choose the restriction type and configure the allowed groups if applicable.
 4. Select **Save**.

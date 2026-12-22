@@ -37,12 +37,12 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Introduction
 
-After you've configured [API-driven inbound provisioning app](inbound-provisioning-api-configure-app), you need to grant access permissions so that API clients can send requests to the provisioning [/bulkUpload](/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API and query the [provisioning logs API](/en-us/graph/api/resources/provisioningobjectsummary). This tutorial walks you through the steps to configure these permissions.
+After you've configured [API-driven inbound provisioning app](inbound-provisioning-api-configure-app.md), you need to grant access permissions so that API clients can send requests to the provisioning [/bulkUpload](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API and query the [provisioning logs API](https://learn.microsoft.com/en-us/graph/api/resources/provisioningobjectsummary). This tutorial walks you through the steps to configure these permissions.
 
 Depending on how your API client authenticates with Microsoft Entra ID, you can select between two configuration options:
 
-- Configure a service principal: Follow these instructions if your API client plans to use a service principal of a [Microsoft Entra registered app](../../identity-platform/howto-create-service-principal-portal) and authenticate using OAuth client credentials grant flow.
-- Configure a managed identity: Follow these instructions if your API client plans to use a Microsoft Entra [managed identity](../managed-identities-azure-resources/overview).
+- Configure a service principal: Follow these instructions if your API client plans to use a service principal of a [Microsoft Entra registered app](../../identity-platform/howto-create-service-principal-portal.md) and authenticate using OAuth client credentials grant flow.
+- Configure a managed identity: Follow these instructions if your API client plans to use a Microsoft Entra [managed identity](../managed-identities-azure-resources/overview.md).
 
 ## Configure a service principal
 
@@ -51,8 +51,8 @@ This configuration registers an app in Microsoft Entra ID that represents the ex
 1. Log in to Microsoft Entra admin center (https://entra.microsoft.com) with at least [Application Administrator](https://go.microsoft.com/fwlink/?linkid=2247823) login credentials.
 2. Browse to **Entra ID** &gt; **App registrations**.
 3. Click on the option **New registration**.
-4. Provide an app name, select the default options, and click on **Register**. [![Screenshot of app registration.](media/inbound-provisioning-api-grant-access/register-app.png)](media/inbound-provisioning-api-grant-access/register-app.png#lightbox)
-5. Copy the **Application (client) ID** and **Directory (tenant) ID** values from the Overview blade and save it for later use in your API client. [![Screenshot of app client ID.](media/inbound-provisioning-api-grant-access/app-client-id.png)](media/inbound-provisioning-api-grant-access/app-client-id.png#lightbox)
+4. Provide an app name, select the default options, and click on **Register**. [![Screenshot of app registration.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-grant-access/register-app.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-grant-access/register-app.png#lightbox)
+5. Copy the **Application (client) ID** and **Directory (tenant) ID** values from the Overview blade and save it for later use in your API client. [![Screenshot of app client ID.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-grant-access/app-client-id.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-grant-access/app-client-id.png#lightbox)
 6. In the context menu of the app, select **Certificates & secrets** option.
 7. Create a new client secret. Provide a description for the secret and expiry date.
 8. Copy the generated value of the client secret and save it for later use in your API client.
@@ -63,18 +63,18 @@ This configuration registers an app in Microsoft Entra ID that represents the ex
     Note
 
     If you're configuring the service principal for use by an HR ISV that will instantiate the API-driven provisioning app in your tenant, consider granting the `Application.ReadWrite.OwnedBy` and `SynchronizationData-User.Upload.OwnedBy` application permissions. This ensures that the ISV can only upload data to the `/bulkUpload` API endpoint associated with the app it creates.
-13. Click on **Grant admin consent** on the next screen to complete the permission assignment. Click Yes on the confirmation dialog. Your app should have the following permission sets. [![Screenshot of app permissions.](media/inbound-provisioning-api-grant-access/api-client-permissions.png)](media/inbound-provisioning-api-grant-access/api-client-permissions.png#lightbox)
+13. Click on **Grant admin consent** on the next screen to complete the permission assignment. Click Yes on the confirmation dialog. Your app should have the following permission sets. [![Screenshot of app permissions.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-grant-access/api-client-permissions.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-grant-access/api-client-permissions.png#lightbox)
 14. You're now ready to use the service principal with your API client.
-15. For production workloads, we recommend using [client certificate-based authentication](../../identity-platform/howto-authenticate-service-principal-powershell) with the service principal or managed identities.
+15. For production workloads, we recommend using [client certificate-based authentication](../../identity-platform/howto-authenticate-service-principal-powershell.md) with the service principal or managed identities.
 
 ## Configure a managed identity
 
 This section describes how you can assign the necessary permissions to a managed identity.
 
-1. Configure a [managed identity](../managed-identities-azure-resources/overview) for use with your Azure resource.
+1. Configure a [managed identity](../managed-identities-azure-resources/overview.md) for use with your Azure resource.
 2. Copy the name of your managed identity from the Microsoft Entra admin center. For example: The screenshot below shows the name of a system assigned managed identity associated with an Azure Logic Apps workflow called "CSV2SCIMBulkUpload".
 
-    [![Screenshot of managed identity name.](media/inbound-provisioning-api-grant-access/managed-identity-name.png)](media/inbound-provisioning-api-grant-access/managed-identity-name.png#lightbox)
+    [![Screenshot of managed identity name.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-grant-access/managed-identity-name.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-grant-access/managed-identity-name.png#lightbox)
 3. Run the following PowerShell script to assign permissions to your managed identity.
 
     ```powershell
@@ -95,6 +95,6 @@ This section describes how you can assign the necessary permissions to a managed
     $managedID = Get-MgServicePrincipal -Filter "DisplayName eq 'CSV2SCIMBulkUpload'"
     New-MgServicePrincipalAppRoleAssignment -PrincipalId $managedID.Id -ServicePrincipalId $managedID.Id -ResourceId $graphApp.Id -AppRoleId $AppRole.Id
     ```
-4. To confirm that the permission was applied, find the managed identity service principal under **Enterprise Applications** in Microsoft Entra ID. Remove the **Application type** filter to see all service principals. [![Screenshot of managed identity principal.](media/inbound-provisioning-api-grant-access/managed-identity-principal.png)](media/inbound-provisioning-api-grant-access/managed-identity-principal.png#lightbox)
-5. Click on the **Permissions** blade under **Security**. Ensure the permission is set. [![Screenshot of managed identity permissions.](media/inbound-provisioning-api-grant-access/managed-identity-permissions.png)](media/inbound-provisioning-api-grant-access/managed-identity-permissions.png#lightbox)
+4. To confirm that the permission was applied, find the managed identity service principal under **Enterprise Applications** in Microsoft Entra ID. Remove the **Application type** filter to see all service principals. [![Screenshot of managed identity principal.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-grant-access/managed-identity-principal.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-grant-access/managed-identity-principal.png#lightbox)
+5. Click on the **Permissions** blade under **Security**. Ensure the permission is set. [![Screenshot of managed identity permissions.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-grant-access/managed-identity-permissions.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-grant-access/managed-identity-permissions.png#lightbox)
 6. You're now ready to use the managed identity with your API client.

@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Frequently asked questions about telephony providers - Microsoft Entra ID
 
-These are common questions about Choose Your Own Telephony Provider (CYOT) and Bring Your Own Telephony (BYOT) in Microsoft Entra ID. For an overview, see [Choose your own telephony provider for SMS and voice authentication](concept-telephony-providers). For BYOT setup, see [Set up SMS and voice with your own telephony provider by using APIs (BYOT)](bring-your-own-telephony-set-up).
+These are common questions about Choose Your Own Telephony Provider (CYOT) and Bring Your Own Telephony (BYOT) in Microsoft Entra ID. For an overview, see [Choose your own telephony provider for SMS and voice authentication](concept-telephony-providers.md). For BYOT setup, see [Set up SMS and voice with your own telephony provider by using APIs (BYOT)](bring-your-own-telephony-set-up.md).
 
 This FAQ covers:
 
@@ -54,11 +54,11 @@ CYOT and BYOT are generally available for Microsoft Entra ID workforce tenants i
 
 ### Can I purchase a telephony provider offer in my country or region?
 
-For CYOT, check [Microsoft Marketplace geographic availability](/en-us/partner-center/marketplace-offers/marketplace-geo-availability-currencies) for purchase availability in your billing country or region. If Marketplace purchasing is unavailable, contact your Microsoft field team to discuss BYOT. For BYOT, confirm account availability and telephony coverage directly with your provider. Marketplace purchase availability is separate from telephony coverage.
+For CYOT, check [Microsoft Marketplace geographic availability](https://learn.microsoft.com/en-us/partner-center/marketplace-offers/marketplace-geo-availability-currencies) for purchase availability in your billing country or region. If Marketplace purchasing is unavailable, contact your Microsoft field team to discuss BYOT. For BYOT, confirm account availability and telephony coverage directly with your provider. Marketplace purchase availability is separate from telephony coverage.
 
 ### Which telephony providers can I use?
 
-For CYOT, you can choose Soprano, Telesign, or Infobip. For coverage, pricing, and terms, see [Available telephony providers](concept-telephony-providers#available-telephony-providers) and each provider's [Microsoft Security Store](https://securitystore.microsoft.com/) listing. For BYOT, obtain your provider's ready-to-deploy integration package and setup instructions. See [Set up SMS and voice with your own telephony provider by using APIs (BYOT)](bring-your-own-telephony-set-up).
+For CYOT, you can choose Soprano, Telesign, or Infobip. For coverage, pricing, and terms, see [Available telephony providers](concept-telephony-providers.md#available-telephony-providers) and each provider's [Microsoft Security Store](https://securitystore.microsoft.com/) listing. For BYOT, obtain your provider's ready-to-deploy integration package and setup instructions. See [Set up SMS and voice with your own telephony provider by using APIs (BYOT)](bring-your-own-telephony-set-up.md).
 
 ### Can I use my existing account with a provider?
 
@@ -66,7 +66,7 @@ For both CYOT and BYOT, check with your provider. Your provider might also need 
 
 ### Can I use a provider that isn't on the list?
 
-CYOT supports the providers listed in [Available telephony providers](concept-telephony-providers#available-telephony-providers). Check that list for providers as they're added. Use BYOT only when regulatory, compliance, or other specific requirements call for a provider outside these offerings. Your provider must supply a ready-to-deploy integration package and setup instructions. See [Set up SMS and voice with your own telephony provider by using APIs (BYOT)](bring-your-own-telephony-set-up).
+CYOT supports the providers listed in [Available telephony providers](concept-telephony-providers.md#available-telephony-providers). Check that list for providers as they're added. Use BYOT only when regulatory, compliance, or other specific requirements call for a provider outside these offerings. Your provider must supply a ready-to-deploy integration package and setup instructions. See [Set up SMS and voice with your own telephony provider by using APIs (BYOT)](bring-your-own-telephony-set-up.md).
 
 ### Can I use different providers for SMS and voice?
 
@@ -84,7 +84,7 @@ No. CYOT and BYOT support SMS and voice as verification methods, not as primary 
 
 Important
 
-Microsoft recommends phishing-resistant methods such as [passkeys](concept-authentication-passkeys-fido2). Use SMS or voice only for users with a business, regulatory, or technical need for it.
+Microsoft recommends phishing-resistant methods such as [passkeys](concept-authentication-passkeys-fido2.md). Use SMS or voice only for users with a business, regulatory, or technical need for it.
 
 ### How does voice verification work with CYOT?
 
@@ -107,7 +107,7 @@ For CYOT, your provider sets SMS and voice charges under the offer you purchase 
 
 ### How can I contain SMS and voice costs?
 
-Move users to phishing-resistant authentication methods, such as [passkeys](concept-authentication-passkeys-fido2), wherever possible. Keep SMS or voice only for user populations that have a business, regulatory, or technical requirement for telephony-based authentication.
+Move users to phishing-resistant authentication methods, such as [passkeys](concept-authentication-passkeys-fido2.md), wherever possible. Keep SMS or voice only for user populations that have a business, regulatory, or technical requirement for telephony-based authentication.
 
 - **Channel-based cost planning:**
     1. **WhatsApp and RCS:** Consider these channels first where they are available and appropriate for your users and regions. Contact your CYOT provider to configure WhatsApp or RCS and confirm availability, coverage, commercial terms, and supported authentication scenarios.
@@ -131,13 +131,13 @@ For CYOT:
 4. Evaluate the integration.
 5. Roll out traffic to your provider.
 
-For details, see [Set up SMS and voice with your own telephony provider in the Microsoft Entra admin center (CYOT)](choose-your-own-telephony-set-up).
+For details, see [Set up SMS and voice with your own telephony provider in the Microsoft Entra admin center (CYOT)](choose-your-own-telephony-set-up.md).
 
-For BYOT, set up your account directly with your provider, deploy its published integration, and configure the authentication method policy through APIs. See [Set up SMS and voice with your own telephony provider by using APIs (BYOT)](bring-your-own-telephony-set-up). For both options, preserve existing production SMS and voice targets. Test targeting changes in a test tenant.
+For BYOT, set up your account directly with your provider, deploy its published integration, and configure the authentication method policy through APIs. See [Set up SMS and voice with your own telephony provider by using APIs (BYOT)](bring-your-own-telephony-set-up.md). For both options, preserve existing production SMS and voice targets. Test targeting changes in a test tenant.
 
 ### Can I test CYOT or BYOT before I move traffic?
 
-Yes. Evaluation mode sends requests to your integration while Microsoft continues to deliver codes to users. For CYOT, set the **Evaluation sampling percentage** in your profile, then switch to **Production** at a low traffic percentage to test provider delivery. For BYOT, set `isEvaluationModeEnabled` to `true` and use `migrationPercentage` for evaluation sampling. To test provider credentials and actual delivery, set `isEvaluationModeEnabled` to `false` with a low `migrationPercentage`. See [Set up SMS and voice with your own telephony provider by using APIs (BYOT)](bring-your-own-telephony-set-up#step-5-test-the-integration).
+Yes. Evaluation mode sends requests to your integration while Microsoft continues to deliver codes to users. For CYOT, set the **Evaluation sampling percentage** in your profile, then switch to **Production** at a low traffic percentage to test provider delivery. For BYOT, set `isEvaluationModeEnabled` to `true` and use `migrationPercentage` for evaluation sampling. To test provider credentials and actual delivery, set `isEvaluationModeEnabled` to `false` with a low `migrationPercentage`. See [Set up SMS and voice with your own telephony provider by using APIs (BYOT)](bring-your-own-telephony-set-up.md#step-5-test-the-integration).
 
 ### Can I move traffic gradually?
 
@@ -155,11 +155,11 @@ Copy the deployment summary as soon as the script finishes. Cloud Shell sessions
 
 ### What should I do if SMS or voice codes aren't arriving?
 
-If you're partway through a rollout, pause it. Then use [Monitor and troubleshoot SMS and voice with your own telephony provider](choose-your-own-telephony-troubleshoot#monitor-and-troubleshoot-your-own-telephony-provider) to find where the request stopped and who to contact.
+If you're partway through a rollout, pause it. Then use [Monitor and troubleshoot SMS and voice with your own telephony provider](choose-your-own-telephony-troubleshoot.md#monitor-and-troubleshoot-your-own-telephony-provider) to find where the request stopped and who to contact.
 
 ### How do I plan for high availability?
 
-You can deploy the integration across multiple Azure regions, review your provider's redundancy, and add a secondary provider. The multi-region and secondary-provider designs are sample-only guidance. Test failover before you rely on it. See [Plan for resiliency and high availability](choose-your-own-telephony-reliability).
+You can deploy the integration across multiple Azure regions, review your provider's redundancy, and add a secondary provider. The multi-region and secondary-provider designs are sample-only guidance. Test failover before you rely on it. See [Plan for resiliency and high availability](choose-your-own-telephony-reliability.md).
 
 ## Support
 
@@ -175,6 +175,6 @@ You can deploy the integration across multiple Azure regions, review your provid
 
 | Issue | Contact |
 | --- | --- |
-| Microsoft Entra authentication, code validation, or the handoff to your endpoint | [Microsoft Support](/en-us/entra/fundamentals/how-to-get-support) |
+| Microsoft Entra authentication, code validation, or the handoff to your endpoint | [Microsoft Support](../../fundamentals/how-to-get-support.md) |
 | Your Azure Function or Azure resources | Your Azure team |
 | Delivery, sender registration, destinations, fraud controls, or charges | Your telephony provider. For CYOT, use its [Security Store](https://securitystore.microsoft.com/) listing. For BYOT, use support details supplied directly by your provider. |

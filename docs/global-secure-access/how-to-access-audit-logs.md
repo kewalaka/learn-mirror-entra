@@ -45,11 +45,11 @@ To access the audit log for your tenant, you must have one of the following role
 - Security Reader
 - Security Administrator
 
-Audit logs are available in [all editions of Microsoft Entra](/en-us/azure/active-directory/reports-monitoring/concept-audit-logs). Storage and integration with analysis and monitoring tools may require additional licenses and roles.
+Audit logs are available in [all editions of Microsoft Entra](https://learn.microsoft.com/en-us/azure/active-directory/reports-monitoring/concept-audit-logs). Storage and integration with analysis and monitoring tools may require additional licenses and roles.
 
 ## Access the audit logs
 
-There are several ways to view the audit logs. For more information on the options and recommendations for when to use each option, see [How to access activity logs](/en-us/azure/active-directory/reports-monitoring/howto-access-activity-logs).
+There are several ways to view the audit logs. For more information on the options and recommendations for when to use each option, see [How to access activity logs](https://learn.microsoft.com/en-us/azure/active-directory/reports-monitoring/howto-access-activity-logs).
 
 ### Access audit logs from the Microsoft Entra admin center
 
@@ -72,6 +72,6 @@ You can access the audit logs from **Global Secure Access** and from **Microsoft
 
 Audit log data is only kept for 30 days by default, which may not be long enough for every organization. You might also want to integrate your logs with other services for enhanced monitoring and analysis if you need to view or query logs after 30 days.
 
-- [Stream activity logs to an event hub](/en-us/azure/active-directory/reports-monitoring/tutorial-azure-monitor-stream-logs-to-event-hub) to integrate with other tools, like Azure Monitor or Splunk.
-- [Export activity logs for storage](/en-us/azure/active-directory/reports-monitoring/quickstart-azure-monitor-route-logs-to-storage-account).
-- [Monitor activity in real-time with Microsoft Sentinel](/en-us/azure/sentinel/quickstart-onboard).
+- [Stream activity logs to an event hub](https://learn.microsoft.com/en-us/azure/active-directory/reports-monitoring/tutorial-azure-monitor-stream-logs-to-event-hub) to integrate with other tools, like Azure Monitor or Splunk.
+- [Export activity logs for storage](https://learn.microsoft.com/en-us/azure/active-directory/reports-monitoring/quickstart-azure-monitor-route-logs-to-storage-account).
+- [Monitor activity in real-time with Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/quickstart-onboard).

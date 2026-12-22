@@ -36,9 +36,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure provisioning using Microsoft Graph APIs - Microsoft Entra ID
 
-The Microsoft Entra admin center is a convenient way to configure provisioning for individual apps one at a time. But if you're creating several—or even hundreds—of instances of an application, or migrating application configuration from one environment to another, it can be easier to automate app creation and configuration with the Microsoft Graph APIs. This article outlines how to automate provisioning configuration through APIs. This method is commonly used for applications like [Amazon Web Services](../saas-apps/amazon-web-service-tutorial#configure-azure-ad-sso).
+The Microsoft Entra admin center is a convenient way to configure provisioning for individual apps one at a time. But if you're creating several—or even hundreds—of instances of an application, or migrating application configuration from one environment to another, it can be easier to automate app creation and configuration with the Microsoft Graph APIs. This article outlines how to automate provisioning configuration through APIs. This method is commonly used for applications like [Amazon Web Services](../saas-apps/amazon-web-service-tutorial.md#configure-azure-ad-sso).
 
-This article illustrates the process with APIs in the [Microsoft Graph beta endpoint](/en-us/graph/api/overview?view=graph-rest-beta&amp;preserve-view=true) and Microsoft Graph Explorer; similar APIs are also available in the [Microsoft Graph v1.0 endpoint](/en-us/graph/api/overview?view=graph-rest-1.0&amp;preserve-view=true). For an example of configuring provisioning with Graph v1.0 and PowerShell, see steps 6-13 of [Configure cross-tenant synchronization using PowerShell or Microsoft Graph API](../multi-tenant-organizations/cross-tenant-synchronization-configure-graph?tabs=ms-powershell).
+This article illustrates the process with APIs in the [Microsoft Graph beta endpoint](https://learn.microsoft.com/en-us/graph/api/overview?view=graph-rest-beta&preserve-view=true) and Microsoft Graph Explorer; similar APIs are also available in the [Microsoft Graph v1.0 endpoint](https://learn.microsoft.com/en-us/graph/api/overview?view=graph-rest-1.0&preserve-view=true). For an example of configuring provisioning with Graph v1.0 and PowerShell, see steps 6-13 of [Configure cross-tenant synchronization using PowerShell or Microsoft Graph API](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure-graph?tabs=ms-powershell).
 
 **Overview of steps for using Microsoft Graph APIs to automate provisioning configuration**
 
@@ -57,12 +57,12 @@ If you are provisioning to an on-premises application, then you will also need t
 ### Sign in to Microsoft Graph Explorer (recommended), or any other API client you use
 
 1. Start [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer).
-2. Select the "Sign-In with Microsoft" button and sign in with a user with the [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator) role.
+2. Select the "Sign-In with Microsoft" button and sign in with a user with the [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role.
 3. Upon successful sign-in, you'll see the user account details in the left-hand pane.
 
 ### Retrieve the gallery application template identifier
 
-Applications in the Microsoft Entra application gallery each have an [application template](/en-us/graph/api/applicationtemplate-list?tabs=http&amp;view=graph-rest-beta&amp;preserve-view=true) that describes the metadata for that application. Using this template, you can create an instance of the application and service principal in your tenant for management. Retrieve the identifier of the application template for **AWS Single-Account Access** and from the response, record the value of the **id** property to use later in this tutorial.
+Applications in the Microsoft Entra application gallery each have an [application template](https://learn.microsoft.com/en-us/graph/api/applicationtemplate-list?tabs=http&view=graph-rest-beta&preserve-view=true) that describes the metadata for that application. Using this template, you can create an instance of the application and service principal in your tenant for management. Retrieve the identifier of the application template for **AWS Single-Account Access** and from the response, record the value of the **id** property to use later in this tutorial.
 
 #### Request
 
@@ -102,7 +102,7 @@ Content-type: application/json
 
 ### Create the gallery application
 
-Use the template ID retrieved for your application in the last step to [create an instance](/en-us/graph/api/applicationtemplate-instantiate?tabs=http&amp;view=graph-rest-beta&amp;preserve-view=true) of the application and service principal in your tenant.
+Use the template ID retrieved for your application in the last step to [create an instance](https://learn.microsoft.com/en-us/graph/api/applicationtemplate-instantiate?tabs=http&view=graph-rest-beta&preserve-view=true) of the application and service principal in your tenant.
 
 #### Request
 
@@ -158,7 +158,7 @@ Content-type: application/json
 
 ### Retrieve the template for the provisioning connector
 
-Applications in the gallery that are enabled for provisioning have templates to streamline configuration. Use the request below to [retrieve the template for the provisioning configuration](/en-us/graph/api/synchronization-synchronization-list-templates?preserve-view=true&amp;tabs=http&amp;view=graph-rest-beta). Note that you will need to provide the ID. The ID is that of the servicePrincipal resource, created in the preceding step.
+Applications in the gallery that are enabled for provisioning have templates to streamline configuration. Use the request below to [retrieve the template for the provisioning configuration](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronization-list-templates?preserve-view=true&tabs=http&view=graph-rest-beta). Note that you will need to provide the ID. The ID is that of the servicePrincipal resource, created in the preceding step.
 
 #### Request
 
@@ -187,7 +187,7 @@ HTTP/1.1 200 OK
 
 ### Create the provisioning job
 
-To enable provisioning, you'll first need to [create a job](/en-us/graph/api/synchronization-synchronization-post-jobs?preserve-view=true&amp;tabs=http&amp;view=graph-rest-beta). Use the following request to create a provisioning job. Use the templateId from the previous step when specifying the template to be used for the job.
+To enable provisioning, you'll first need to [create a job](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronization-post-jobs?preserve-view=true&tabs=http&view=graph-rest-beta). Use the following request to create a provisioning job. Use the templateId from the previous step when specifying the template to be used for the job.
 
 #### Request
 
@@ -234,7 +234,7 @@ Content-type: application/json
 
 ### Test the connection to the application
 
-Test the connection with the third-party application. The following example is for an application that requires a client secret and secret token. Each application has its own requirements. Applications often use a base address in place of a client secret. To determine what credentials your app requires, go to the provisioning configuration page for your application, and in developer mode, click **test connection**. The network traffic will show the parameters used for credentials. For a full list of credentials, see [synchronizationJob: validateCredentials](/en-us/graph/api/synchronization-synchronizationjob-validatecredentials?tabs=http&amp;view=graph-rest-beta&amp;preserve-view=true). Most applications, such as Azure Databricks, rely on a BaseAddress and SecretToken. The BaseAddress is referred to as a tenant URL in the Microsoft Entra admin center.
+Test the connection with the third-party application. The following example is for an application that requires a client secret and secret token. Each application has its own requirements. Applications often use a base address in place of a client secret. To determine what credentials your app requires, go to the provisioning configuration page for your application, and in developer mode, click **test connection**. The network traffic will show the parameters used for credentials. For a full list of credentials, see [synchronizationJob: validateCredentials](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-validatecredentials?tabs=http&view=graph-rest-beta&preserve-view=true). Most applications, such as Azure Databricks, rely on a BaseAddress and SecretToken. The BaseAddress is referred to as a tenant URL in the Microsoft Entra admin center.
 
 #### Request
 
@@ -261,7 +261,7 @@ HTTP/1.1 204 No Content
 
 ### Save your credentials
 
-Configuring provisioning requires establishing a trust between Microsoft Entra ID and the application to authorize Microsoft Entra to have the ability to call the third-party application. The following example is specific to an application that requires a client secret and a secret token. Each application has its own requirements. Review the [API documentation](/en-us/graph/api/synchronization-synchronizationjob-validatecredentials?tabs=http&amp;view=graph-rest-beta&amp;preserve-view=true) to see the available options.
+Configuring provisioning requires establishing a trust between Microsoft Entra ID and the application to authorize Microsoft Entra to have the ability to call the third-party application. The following example is specific to an application that requires a client secret and a secret token. Each application has its own requirements. Review the [API documentation](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-validatecredentials?tabs=http&view=graph-rest-beta&preserve-view=true) to see the available options.
 
 #### Request
 
@@ -288,7 +288,7 @@ HTTP/1.1 204 No Content
 
 ## Step 4: Start the provisioning job
 
-Now that the provisioning job is configured, use the following command to [start the job](/en-us/graph/api/synchronization-synchronizationjob-start?tabs=http&amp;view=graph-rest-beta&amp;preserve-view=true).
+Now that the provisioning job is configured, use the following command to [start the job](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-start?tabs=http&view=graph-rest-beta&preserve-view=true).
 
 #### Request
 
@@ -306,7 +306,7 @@ HTTP/1.1 204 No Content
 
 ### Monitor the provisioning job status
 
-Now that the provisioning job is running, use the following command to track the progress. Each [synchronization job](/en-us/graph/api/resources/synchronization-synchronizationjob) in the response includes the [status](/en-us/graph/api/resources/synchronization-synchronizationstatus) of the current provisioning cycle as well as statistics to date such as the number of users and groups that have been created in the target system.
+Now that the provisioning job is running, use the following command to track the progress. Each [synchronization job](https://learn.microsoft.com/en-us/graph/api/resources/synchronization-synchronizationjob) in the response includes the [status](https://learn.microsoft.com/en-us/graph/api/resources/synchronization-synchronizationstatus) of the current provisioning cycle as well as statistics to date such as the number of users and groups that have been created in the target system.
 
 #### Request
 
@@ -356,7 +356,7 @@ Content-type: application/json
 
 ### Monitor provisioning events using the provisioning logs
 
-In addition to monitoring the status of the provisioning job, you can use the [provisioning logs](/en-us/graph/api/provisioningobjectsummary-list?tabs=http&amp;view=graph-rest-beta&amp;preserve-view=true) to query for all the events that are occurring. For example, query for a particular user and determine if they were successfully provisioned.
+In addition to monitoring the status of the provisioning job, you can use the [provisioning logs](https://learn.microsoft.com/en-us/graph/api/provisioningobjectsummary-list?tabs=http&view=graph-rest-beta&preserve-view=true) to query for all the events that are occurring. For example, query for a particular user and determine if they were successfully provisioned.
 
 #### Request
 

@@ -55,11 +55,11 @@ To complete this tutorial, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
-- You need [Application Administrator](/en-us/azure/active-directory/roles/permissions-reference#application-administrator) and [Groups Administrator](/en-us/azure/active-directory/roles/permissions-reference#groups-administrator) Microsoft Entra roles in your tenant to enable Domain Services.
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+- You need [Application Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#application-administrator) and [Groups Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#groups-administrator) Microsoft Entra roles in your tenant to enable Domain Services.
 - You need Domain Services Contributor Azure role to create the required Domain Services resources.
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, the first tutorial [creates and configures a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
+    - If needed, the first tutorial [creates and configures a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
 
 ## Sign in to the Microsoft Entra admin center
 
@@ -84,7 +84,7 @@ Usually, you only use one of these network connectivity options. The choice is o
 
 In this tutorial, you only need to configure one these virtual network connectivity options.
 
-For more information on how to plan and configure the virtual network, see [networking considerations for Microsoft Entra Domain Services](network-considerations).
+For more information on how to plan and configure the virtual network, see [networking considerations for Microsoft Entra Domain Services](network-considerations.md).
 
 ## Create a virtual network subnet
 
@@ -99,13 +99,13 @@ To create a virtual network subnet for VMs and application workloads, complete t
 
     In the following example, an additional IP address range of *10.0.3.0/24* is added. When ready, select **Save**.
 
-    ![Add an additional virtual network IP address range in the Microsoft Entra admin center](media/tutorial-configure-networking/add-vnet-address-range.png)
+    ![Add an additional virtual network IP address range in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-configure-networking/add-vnet-address-range.png)
 3. Next, in the left-hand menu of the virtual network window, select **Subnets**, then choose **+ Subnet** to add a subnet.
 4. Enter a name for the subnet, such as *workloads*. If needed, update the **Address range** if you want to use a subset of the IP address range configured for the virtual network in the previous steps. For now, leave the defaults for options like network security group, route table, service endpoints.
 
     In the following example, a subnet named *workloads* is created that uses the *10.0.3.0/24* IP address range:
 
-    ![Add an additional virtual network subnet in the Microsoft Entra admin center](media/tutorial-configure-networking/add-vnet-subnet.png)
+    ![Add an additional virtual network subnet in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-configure-networking/add-vnet-subnet.png)
 5. When ready, select **OK**. It takes a few moments to create the virtual network subnet.
 
 When you create a VM that needs to use the managed domain, make sure you select this virtual network subnet. Don't create VMs in the default *aadds-subnet*. If you select a different virtual network, there's no network connectivity and DNS resolution to reach the managed domain unless you configure virtual network peering.
@@ -116,7 +116,7 @@ You may have an existing Azure virtual network for VMs, or wish to keep your man
 
 With Azure virtual network peering, two virtual networks are connected together, without the need for a virtual private network (VPN) device. Network peering lets you quickly connect virtual networks and define traffic flows across your Azure environment.
 
-For more information on peering, see [Azure virtual network peering overview](/en-us/azure/virtual-network/virtual-network-peering-overview).
+For more information on peering, see [Azure virtual network peering overview](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview).
 
 To peer a virtual network to the managed domain virtual network, complete the followings steps:
 
@@ -130,12 +130,12 @@ To peer a virtual network to the managed domain virtual network, complete the fo
     - **Virtual network**: The virtual network you want to peer to, such as *myVnet*
     - **Name of the peering from myVnet to aadds-vnet**: A descriptive identifier of the two networks, such as *myvnet-to-aadds-vnet*
 
-    ![Configure virtual network peering in the Microsoft Entra admin center](media/tutorial-configure-networking/create-peering.png)
+    ![Configure virtual network peering in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-configure-networking/create-peering.png)
 
     Leave any other defaults for virtual network access or forwarded traffic unless you have specific requirements for your environment, then select **OK**.
 4. It takes a few moments to create the peering on both the Domain Services virtual network and the virtual network you selected. When ready, the **Peering status** reports *Connected*, as shown in the following example:
 
-    ![Successfully connected peered networks in the Microsoft Entra admin center](media/tutorial-configure-networking/connected-peering.png)
+    ![Successfully connected peered networks in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-configure-networking/connected-peering.png)
 
 Before VMs in the peered virtual network can use the managed domain, configure the DNS servers to allow for correct name resolution.
 
@@ -152,7 +152,7 @@ In this tutorial, let's configure the Azure virtual network DNS servers to direc
 2. In the left-hand menu of the virtual network window, select **DNS servers**.
 3. By default, a virtual network uses the built-in Azure-provided DNS servers. Choose to use **Custom** DNS servers. Enter the IP addresses for the Domain Services domain controllers, which are usually *10.0.2.4* and *10.0.2.5*. Confirm these IP addresses on the **Overview** window of your managed domain in the portal.
 
-    ![Configure the virtual network DNS servers to use the Domain Services domain controllers](media/tutorial-configure-networking/custom-dns.png)
+    ![Configure the virtual network DNS servers to use the Domain Services domain controllers](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-configure-networking/custom-dns.png)
 4. When ready, select **Save**. It takes a few moments to update the DNS servers for the virtual network.
 5. To apply the updated DNS settings to the VMs, restart VMs connected to the peered virtual network.
 

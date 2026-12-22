@@ -42,17 +42,17 @@ When users, groups, or devices in an administrative unit no longer need access, 
 - Microsoft Entra ID P1 or P2 license for each administrative unit administrator
 - Microsoft Entra ID Free licenses for administrative unit members
 - Privileged Role Administrator
-- [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation) module when using PowerShell
+- [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) module when using PowerShell
 - Admin consent when using Graph Explorer for Microsoft Graph API
 
-For more information, see [Prerequisites to use PowerShell or Graph Explorer](prerequisites).
+For more information, see [Prerequisites to use PowerShell or Graph Explorer](prerequisites.md).
 
 # [Admin center](#tab/admin-center)
 You can remove users, groups, or devices from administrative units individually using the Microsoft Entra admin center. You can also remove users in a bulk operation.
 
 ### Remove a single user, group, or device from administrative units
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference.md#privileged-role-administrator).
 2. Browse to **Entra ID**.
 3. Browse to one of the following:
 
@@ -64,11 +64,11 @@ You can remove users, groups, or devices from administrative units individually 
 6. Add check marks next to the administrative units you want to remove the user, group, or device from.
 7. Select **Remove from administrative unit**.
 
-    [![Screenshot of Devices and Administrative units page with Remove from administrative unit option.](media/admin-units-members-remove/device-admin-unit-remove.png)](media/admin-units-members-remove/device-admin-unit-remove.png#lightbox)
+    [![Screenshot of Devices and Administrative units page with Remove from administrative unit option.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-members-remove/device-admin-unit-remove.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-members-remove/device-admin-unit-remove.png#lightbox)
 
 ### Remove users, groups, or devices from a single administrative unit
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference.md#privileged-role-administrator).
 2. Browse to **Entra ID** &gt; **Roles & admins** &gt; **Admin units**.
 3. Select the administrative unit that you want to remove users, groups, or devices from.
 4. Select one of the following:
@@ -79,16 +79,16 @@ You can remove users, groups, or devices from administrative units individually 
 5. Add check marks next to the users, groups, or devices you want to remove.
 6. Select **Remove member**, **Remove**, or **Remove device**.
 
-    [![Screenshot showing a list of users in an administrative unit with check marks and a Remove member option.](media/admin-units-members-remove/admin-units-remove-user.png)](media/admin-units-members-remove/admin-units-remove-user.png#lightbox)
+    [![Screenshot showing a list of users in an administrative unit with check marks and a Remove member option.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-members-remove/admin-units-remove-user.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-members-remove/admin-units-remove-user.png#lightbox)
 
 ### Remove users from an administrative unit in a bulk operation
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference.md#privileged-role-administrator).
 2. Browse to **Entra ID** &gt; **Roles & admins** &gt; **Admin units**.
 3. Select the administrative unit that you want to remove users from.
 4. Select **Users** &gt; **Bulk operations** &gt; **Bulk remove members**.
 
-    [![Screenshot of Users page that shows the Bulk remove members link.](media/admin-units-members-remove/bulk-user-remove.png)](media/admin-units-members-remove/bulk-user-remove.png#lightbox)
+    [![Screenshot of Users page that shows the Bulk remove members link.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-members-remove/bulk-user-remove.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-members-remove/bulk-user-remove.png#lightbox)
 5. In the **Bulk remove members** pane, download the comma-separated values (CSV) template.
 6. Edit the downloaded CSV template with the list of users you want to remove.
 
@@ -97,7 +97,7 @@ You can remove users, groups, or devices from administrative units individually 
 8. Select **Submit**.
 
 # [PowerShell](#tab/ms-powershell)
-Use the [Remove-MgDirectoryAdministrativeUnitMemberByRef](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/remove-mgdirectoryadministrativeunitmemberbyref) command to remove users, groups, or devices from an administrative unit.
+Use the [Remove-MgDirectoryAdministrativeUnitMemberByRef](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/remove-mgdirectoryadministrativeunitmemberbyref) command to remove users, groups, or devices from an administrative unit.
 
 ### Remove users from an administrative unit
 
@@ -122,7 +122,7 @@ Remove-MgDirectoryAdministrativeUnitMemberByRef -AdministrativeUnitId $adminUnit
 ```
 
 # [Graph API](#tab/ms-graph)
-Use the [Remove a member](/en-us/graph/api/administrativeunit-delete-members) API to remove users, groups, or devices from an administrative unit. For `{member-id}`, specify the user, group, or device ID.
+Use the [Remove a member](https://learn.microsoft.com/en-us/graph/api/administrativeunit-delete-members) API to remove users, groups, or devices from an administrative unit. For `{member-id}`, specify the user, group, or device ID.
 
 ```http
 DELETE https://graph.microsoft.com/v1.0/directory/administrativeUnits/{admin-unit-id}/members/{member-id}/$ref

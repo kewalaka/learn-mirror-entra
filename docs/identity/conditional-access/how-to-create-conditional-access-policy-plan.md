@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Create a Conditional Access policy plan (preview) - Microsoft Entra ID
 
-This article shows you how to create a Conditional Access policy plan in the Microsoft Entra admin center, either from a built-in template or from scratch. For background on how plans work and why to use them, see [What are Conditional Access policy plans?](concept-conditional-access-policy-plans).
+This article shows you how to create a Conditional Access policy plan in the Microsoft Entra admin center, either from a built-in template or from scratch. For background on how plans work and why to use them, see [What are Conditional Access policy plans?](concept-conditional-access-policy-plans.md).
 
 Before you create a plan, identify its security objective. For example, a plan might protect employees at a specific location, secure agent activity, or require compliant devices. Add only the assignments and conditions that apply to every scenario to the plan's shared conditions. Configure variations of the objective as individual rules.
 
@@ -47,16 +47,16 @@ Conditional Access policy plans are in preview. Preview features are available u
 
 To create, modify, or delete a policy plan, sign in with the Conditional Access Administrator role.
 
-For license requirements, see [Conditional Access license requirements](overview#license-requirements).
+For license requirements, see [Conditional Access license requirements](overview.md#license-requirements).
 
-Before you begin, read [What are Conditional Access policy plans?](concept-conditional-access-policy-plans) to understand how shared conditions and rules interact.
+Before you begin, read [What are Conditional Access policy plans?](concept-conditional-access-policy-plans.md) to understand how shared conditions and rules interact.
 
 ## User exclusions
 
 Conditional Access policies are powerful tools. We recommend excluding the following accounts from your policies:
 
-- **Emergency access** accounts to prevent lockout because of policy misconfiguration. In the unlikely scenario where all administrators are locked out, your emergency access administrative account can be used to sign in and recover access. For more information, see [Manage emergency access accounts in Microsoft Entra ID](../role-based-access-control/security-emergency-access).
-- **Service accounts** and **service principals**, such as the Microsoft Entra Connect Sync Account. Service accounts are noninteractive accounts that aren't tied to a specific user. They're typically used by back-end services to allow programmatic access to applications. Calls made by service principals aren't blocked by Conditional Access policies scoped to users. Use [Conditional Access for workload identities](workload-identity) to define policies that target service principals.
+- **Emergency access** accounts to prevent lockout because of policy misconfiguration. In the unlikely scenario where all administrators are locked out, your emergency access administrative account can be used to sign in and recover access. For more information, see [Manage emergency access accounts in Microsoft Entra ID](../role-based-access-control/security-emergency-access.md).
+- **Service accounts** and **service principals**, such as the Microsoft Entra Connect Sync Account. Service accounts are noninteractive accounts that aren't tied to a specific user. They're typically used by back-end services to allow programmatic access to applications. Calls made by service principals aren't blocked by Conditional Access policies scoped to users. Use [Conditional Access for workload identities](workload-identity.md) to define policies that target service principals.
 
 Tip
 
@@ -66,7 +66,7 @@ With policy plans, add emergency access accounts and service accounts to the pla
 
 Templates provide preconfigured shared conditions and rules for common Conditional Access scenarios, including plans that secure agent activity. Starting from a template creates the plan, shared conditions, and one or more rules in a single flow.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policy plans (Preview)**.
 3. Select **Create policy from template**.
 4. Browse the available templates, select **Use template** for one or more templates, and then select **Create plan**.
@@ -75,7 +75,7 @@ Templates provide preconfigured shared conditions and rules for common Condition
 7. In the **Rules** list, review the prepopulated rules. Select a rule to edit its name, conditions, or grant controls. Each rule is evaluated independently at sign-in time.
 8. For each rule, change **State** from **Off** to **Report-only**. Report-only mode lets you validate the effect in sign-in logs before enforcement begins.
 
-After you review the effect by using [report-only mode](concept-conditional-access-report-only), return to each rule, set **State** to **On**, and save your changes.
+After you review the effect by using [report-only mode](concept-conditional-access-report-only.md), return to each rule, set **State** to **On**, and save your changes.
 
 ## Create a custom policy plan
 
@@ -83,7 +83,7 @@ Build a plan from scratch when your scenario isn't covered by a template, or whe
 
 ### Create the plan
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policy plans (Preview)**, and then select **Create policy**.
 3. On the **Create policy plan** tab, enter a name. Optionally, add a description and tags. Your account is automatically added as an owner. Add other individual or group owners as needed to record accountability. The owner field is for accountability only and doesn't grant permissions to policy plans.
 
@@ -114,4 +114,4 @@ Every plan must have at least one rule. Each rule inherits the plan's shared ass
 8. Review the plan and its initial rule, and then select **Create**.
 9. Repeat these steps for each additional scenario. Each rule appears as an independent entry in sign-in logs.
 
-After you review the impact with the built-in policy impact metrics or in sign-in logs by using [report-only mode](concept-conditional-access-report-only), return to each rule, set **State** to **On**, and save your changes.
+After you review the impact with the built-in policy impact metrics or in sign-in logs by using [report-only mode](concept-conditional-access-report-only.md), return to each rule, set **State** to **On**, and save your changes.

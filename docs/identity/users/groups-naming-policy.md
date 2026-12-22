@@ -96,11 +96,11 @@ Some administrator roles are exempted from these policies, across all group work
 
 ## Configure a naming policy
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Group Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Group Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Select **Microsoft Entra ID**.
 3. Select **All groups** &gt; **Groups**, and then select **Naming policy** to open the **Naming policy** page.
 
-    ![Screenshot that shows opening the Naming policy page in the admin center.](media/groups-naming-policy/policy.png)
+    ![Screenshot that shows opening the Naming policy page in the admin center.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-naming-policy/policy.png)
 
 ### View or edit the prefix-suffix naming policy
 
@@ -113,20 +113,20 @@ Some administrator roles are exempted from these policies, across all group work
 
 1. On the **Naming policy** page, select **Blocked words**.
 
-    ![Screenshot that shows editing and uploading a blocked words list for a naming policy.](media/groups-naming-policy/blockedwords.png)
+    ![Screenshot that shows editing and uploading a blocked words list for a naming policy.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-naming-policy/blockedwords.png)
 2. View or edit the current list of custom blocked words by selecting **Download**. You must add new entries to the existing entries.
 3. Upload the new list of custom blocked words by selecting the **file** icon.
 4. Save your changes for the new policy to go into effect by selecting **Save**.
 
 ## Install PowerShell cmdlets
 
-Install the Microsoft Graph cmdlets as described in [Install the Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation).
+Install the Microsoft Graph cmdlets as described in [Install the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 
 Note
 
 Azure AD and MSOnline PowerShell modules are deprecated as of March 30, 2024. To learn more, read the [deprecation update](https://techcommunity.microsoft.com/t5/microsoft-entra-blog/important-azure-ad-graph-retirement-and-powershell-module/ba-p/3848270). After this date, support for these modules are limited to migration assistance to Microsoft Graph PowerShell SDK and security fixes. The deprecated modules will continue to function through March, 30 2025.
 
-We recommend migrating to [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview) to interact with Microsoft Entra ID (formerly Azure AD). For common migration questions, refer to the [Migration FAQ](/en-us/powershell/azure/active-directory/migration-faq). *Note:* Versions 1.0.x of MSOnline may experience disruption after June 30, 2024.
+We recommend migrating to [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview) to interact with Microsoft Entra ID (formerly Azure AD). For common migration questions, refer to the [Migration FAQ](https://learn.microsoft.com/en-us/powershell/azure/active-directory/migration-faq). *Note:* Versions 1.0.x of MSOnline may experience disruption after June 30, 2024.
 
 1. Open the Windows PowerShell app as an administrator.
 2. Install the Microsoft Graph cmdlets.
@@ -150,7 +150,7 @@ We recommend migrating to [Microsoft Graph PowerShell](/en-us/powershell/microso
     ```
 
     On the **Sign in to your Account** screen that opens, enter your admin account and password to connect to your service.
-3. Follow the steps in [Microsoft Entra cmdlets for configuring group settings](groups-settings-cmdlets) to create group settings for this organization.
+3. Follow the steps in [Microsoft Entra cmdlets for configuring group settings](groups-settings-cmdlets.md) to create group settings for this organization.
 
 ### View the current settings
 
@@ -198,7 +198,7 @@ That's it. You set your naming policy and added your blocked words.
 
 ## Export or import custom blocked words
 
-For more information, see [Microsoft Entra cmdlets for configuring group settings](groups-settings-cmdlets).
+For more information, see [Microsoft Entra cmdlets for configuring group settings](groups-settings-cmdlets.md).
 
 Here's an example of a PowerShell script to export multiple blocked words.
 

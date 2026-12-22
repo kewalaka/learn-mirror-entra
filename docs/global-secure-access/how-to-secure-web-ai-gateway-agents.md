@@ -41,20 +41,20 @@ Microsoft Entra integrates with Microsoft Copilot Studio to provide network secu
 
 To configure network security for Copilot Studio agents, you must have:
 
-- A [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator) role in Microsoft Entra ID to manage Global Secure Access features.
-- A [Power Platform Administrator](/en-us/power-platform/admin/use-service-admin-role-manage-tenant) role to manage Copilot Studio environments.
-- A Power Platform environment with Dataverse added to the environment. For more information, see [Create and manage environments in the Power Platform admin center](/en-us/power-platform/admin/create-environment).
+- A [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator) role in Microsoft Entra ID to manage Global Secure Access features.
+- A [Power Platform Administrator](https://learn.microsoft.com/en-us/power-platform/admin/use-service-admin-role-manage-tenant) role to manage Copilot Studio environments.
+- A Power Platform environment with Dataverse added to the environment. For more information, see [Create and manage environments in the Power Platform admin center](https://learn.microsoft.com/en-us/power-platform/admin/create-environment).
 
 ## Enable network controls for Copilot Studio agents
 
 To enable network controls for Copilot Studio agents, you must first enable traffic forwarding from these agents in the Power Platform Admin Center.
 
-1. Sign in to the [Power Platform Admin Center](https://admin.powerplatform.microsoft.com) as a [Power Platform Administrator](/en-us/power-platform/admin/use-service-admin-role-manage-tenant).
+1. Sign in to the [Power Platform Admin Center](https://admin.powerplatform.microsoft.com) as a [Power Platform Administrator](https://learn.microsoft.com/en-us/power-platform/admin/use-service-admin-role-manage-tenant).
 2. Browse to **Security** &gt; **Identity & access** &gt; **Global Secure Access for Agents**.
 3. Select the appropriate environment or environment group and select **Set up**.
 4. Enable **Global Secure Access for Agents** for the selection.
 
-[![Screenshot of Power Platform Admin Center showing Global Secure Access for Agents setup page with environment selection and toggle enabled.](media/how-to-secure-web-ai-gateway-agents/screenshot-power-platform-gsa-agents-ui.png)](media/how-to-secure-web-ai-gateway-agents/screenshot-power-platform-gsa-agents-ui.png#lightbox)
+[![Screenshot of Power Platform Admin Center showing Global Secure Access for Agents setup page with environment selection and toggle enabled.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-secure-web-ai-gateway-agents/screenshot-power-platform-gsa-agents-ui.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-secure-web-ai-gateway-agents/screenshot-power-platform-gsa-agents-ui.png#lightbox)
 
 Note
 
@@ -64,7 +64,7 @@ After enabling Global Secure Access for Agents in the environment or environment
 
 After enabling network controls, you can enforce Global Secure Access security policies on agent traffic. You can apply web content filtering, threat intelligence filtering, and other security policies. The following example shows how to configure a web content filtering policy:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Secure** &gt; **Web content filtering policies**.
 3. Select **Create policy**.
 4. Enter a descriptive name and a description for the policy, then select **Next**.
@@ -73,13 +73,13 @@ After enabling network controls, you can enforce Global Secure Access security p
 7. Select **Next** to review the policy.
 8. Select **Create policy**.
 
-Next, you can create policies like [threat intelligence](how-to-configure-threat-intelligence) to protect agents against malicious destinations or [content policy](how-to-network-content-filtering) to safeguard against unintended data exposure and prevent inline data leaks.
+Next, you can create policies like [threat intelligence](how-to-configure-threat-intelligence.md) to protect agents against malicious destinations or [content policy](how-to-network-content-filtering.md) to safeguard against unintended data exposure and prevent inline data leaks.
 
 ## Link policies to the baseline profile
 
 Group your security policies by linking them to the baseline profile to apply them to Copilot Studio agent traffic. Security profiles linked to Conditional Access policies aren't currently supported for Copilot Studio agents.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Secure** &gt; **Security profiles**.
 3. Select the **Baseline profile** tab.
 4. Select **Edit** to edit the baseline profile rules.
@@ -91,7 +91,7 @@ Group your security policies by linking them to the baseline profile to apply th
 
 Regular monitoring and maintenance ensure your security configuration remains effective:
 
-1. **Review traffic logs** regularly for unusual patterns or blocked legitimate traffic. For more information, see [Global Secure Access network traffic logs](how-to-view-traffic-logs).
+1. **Review traffic logs** regularly for unusual patterns or blocked legitimate traffic. For more information, see [Global Secure Access network traffic logs](how-to-view-traffic-logs.md).
 2. **Update filtering policies** as new services or requirements emerge.
 3. **Test policy changes** in a development environment before applying to production.
 
@@ -107,5 +107,5 @@ Configuration changes in the Global Secure Access experience related to web cont
 - Network requests to Dataverse and Azure SQL knowledge sources aren't supported.
 - Network requests to the following custom tools aren't supported: prompt, agent flow, Computer Use, and child agents.
 - Network requests to Large Language Model (LLM), either for orchestration or results enhancement, aren't supported.
-- Only specific Copilot Studio connectors are supported with network security controls. Refer to the [Copilot Studio documentation](/en-us/power-platform/admin/security/secure-web-ai-gateway-agents) for the list of supported connectors.
+- Only specific Copilot Studio connectors are supported with network security controls. Refer to the [Copilot Studio documentation](https://learn.microsoft.com/en-us/power-platform/admin/security/secure-web-ai-gateway-agents) for the list of supported connectors.
 - Currently the Agent Name returned in the Global Secure Access traffic logs is the agent's unique *schema name*.

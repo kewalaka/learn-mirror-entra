@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Authenticate an embedded webview from a native app - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 **Authentication approach:** Embedded native authentication.
 
@@ -46,10 +46,10 @@ The resource-token pattern for embedded webviews is generally available. It esta
 
 ## Prerequisites
 
-- An app configured for Embedded native authentication in an external tenant. See [Configure an application](how-to-native-authentication-configure-app).
-- A native app with a working sign-in flow. See the [sign-in reference](reference-native-authentication-sign-in).
-- An HTTPS web resource with exposed delegated scopes and server-side token validation. See [Expose a web API](quickstart-configure-app-expose-web-apis#add-a-scope).
-- Permission for the native app to request those scopes. See [Configure access to your web API](quickstart-configure-app-access-web-apis#add-permissions-to-access-your-web-api).
+- An app configured for Embedded native authentication in an external tenant. See [Configure an application](how-to-native-authentication-configure-app.md).
+- A native app with a working sign-in flow. See the [sign-in reference](reference-native-authentication-sign-in.md).
+- An HTTPS web resource with exposed delegated scopes and server-side token validation. See [Expose a web API](quickstart-configure-app-expose-web-apis.md#add-a-scope).
+- Permission for the native app to request those scopes. See [Configure access to your web API](quickstart-configure-app-access-web-apis.md#add-permissions-to-access-your-web-api).
 - An embedded webview that can send an `Authorization` header with its initial request.
 
 ## Sign in with native authentication
@@ -61,13 +61,13 @@ Request access for the resource you intend to open, rather than reusing a token 
 3. When the service returns `state: continue`, follow `_links.continue` to resume authorization.
 4. Exchange the returned authorization code for tokens. Use the response's `access_token` for the web resource, not the `id_token` or a continuation token.
 
-For the authorization and token request contracts, see the [Native Authentication API reference](reference-native-authentication).
+For the authorization and token request contracts, see the [Native Authentication API reference](reference-native-authentication.md).
 
-For existing V1 integrations, see the [V1 API reference](reference-native-authentication-api-v1) and its [SDK library references](reference-native-authentication-api-v1#sdk-references) for your platform.
+For existing V1 integrations, see the [V1 API reference](reference-native-authentication-api-v1.md) and its [SDK library references](reference-native-authentication-api-v1.md#sdk-references) for your platform.
 
 The following diagram illustrates the resource-token flow with a V1 SDK:
 
-![Sequence diagram showing an app signing in through an SDK and sending an access token in the embedded webview request.](media/native-authentication/common/native-application-sign-in-with-web-view-authentication.png)
+![Sequence diagram showing an app signing in through an SDK and sending an access token in the embedded webview request.](https://learn.microsoft.com/en-us/entra/identity-platform/media/native-authentication/common/native-application-sign-in-with-web-view-authentication.png)
 
 ## Retrieve the access token
 
@@ -77,9 +77,9 @@ Before opening the webview, get a valid, unexpired access token for the resource
 2. If the app doesn't have a usable token for the required resource and scopes, complete authorization to obtain one before loading the page.
 3. Keep the token in the native app's protected authentication state until you construct the request. Don't expose it in page scripts, diagnostics, or a URL.
 
-Access tokens are validated by the receiving resource, not by the native client. See [Access tokens](access-tokens).
+Access tokens are validated by the receiving resource, not by the native client. See [Access tokens](access-tokens.md).
 
-For V1 SDK token acquisition, use the platform's [SDK library reference](reference-native-authentication-api-v1#sdk-references). Request the scopes described in Limitations and configuration requirements.
+For V1 SDK token acquisition, use the platform's [SDK library reference](reference-native-authentication-api-v1.md#sdk-references). Request the scopes described in Limitations and configuration requirements.
 
 ## Load the web view with authentication
 
@@ -105,7 +105,7 @@ Use the resource's token-validation middleware before returning protected conten
 3. Verify the delegated scopes required for the requested operation and the user's authorization to access the data.
 4. Reject the request if validation or authorization fails. Don't create a session from an invalid token.
 
-For the audience and permission checks, see [Validate access-token claims](claims-validation).
+For the audience and permission checks, see [Validate access-token claims](claims-validation.md).
 
 ### Persist the session
 

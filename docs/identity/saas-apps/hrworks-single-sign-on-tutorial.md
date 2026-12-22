@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - HRworks Single Sign-On single sign-on (SSO) enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of HRworks Single Sign-On into Microsoft Entra ID, you need to add HRworks Single Sign-On from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **HRworks Single Sign-On** in the search box.
 4. Select **HRworks Single Sign-On** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for HRworks Single Sign-On
 
@@ -91,12 +91,12 @@ To configure and test Microsoft Entra SSO with HRworks Single Sign-On, perform t
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **HRworks Single Sign-On** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following step:
 
     In the **Sign-on URL** text box, type a URL using the following pattern: `https://login.hrworks.de/?companyId=<COMPANY_ID>&directssologin=true`
@@ -106,21 +106,21 @@ Follow these steps to enable Microsoft Entra SSO.
     The value isn't real. Update the value with the actual Sign-On URL. See [HRworks Single Sign-On Help center article](https://help.hrworks.de/en/single-sign-on) to get the value. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. On the **Set up HRworks Single Sign-On** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure HRworks Single Sign-On SSO
 
 1. In a different web browser window, sign in to your HRworks Single Sign-On company site as an administrator
 2. Select **Administrator** &gt; **Basics** &gt; **Security** &gt; **Single Sign-on** from the left side of menu bar and perform the following steps:
 
-    ![Configure single sign-on](media/hrworks-single-sign-on-tutorial/configure.png)
+    ![Configure single sign-on](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hrworks-single-sign-on-tutorial/configure.png)
 
     a. Check the **Use Single Sign-on** box.
 
@@ -141,13 +141,13 @@ To enable Microsoft Entra users, sign in to HRworks Single Sign-On, they must be
 1. Sign in to HRworks Single Sign-On as an Administrator.
 2. Select **Administrator** &gt; **Persons** &gt; **Persons** &gt; **New person** from the left side of menu bar.
 
-    ![Screenshot shows Screenshot shows H R works page with Persons and New person selected.](media/hrworks-single-sign-on-tutorial/persons.png)
+    ![Screenshot shows Screenshot shows H R works page with Persons and New person selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hrworks-single-sign-on-tutorial/persons.png)
 3. On the Pop-up, select **Next**.
 
-    ![Screenshot shows a list of countries for you to choose from for the person.](media/hrworks-single-sign-on-tutorial/new-person.png)
+    ![Screenshot shows a list of countries for you to choose from for the person.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hrworks-single-sign-on-tutorial/new-person.png)
 4. On the **Create new person with country for legal terms** pop-up, fill the respective details like **First name**, **Last name** and select **Create**.
 
-    ![Screenshot shows text boxes where you can enter first and last names for the person.](media/hrworks-single-sign-on-tutorial/create-person.png)
+    ![Screenshot shows text boxes where you can enter first and last names for the person.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hrworks-single-sign-on-tutorial/create-person.png)
 
 ## Test SSO
 

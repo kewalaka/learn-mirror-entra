@@ -41,7 +41,7 @@ Microsoft Entra Privileged Identity Management (PIM) for app roles is in preview
 
 PIM for app roles (preview) requires Microsoft Entra ID Governance licenses.
 
-To view **Resource audit**, you must own the target service principal or have one of the administrative roles listed in [Role assignment conditions](app-roles-assign#permissions).
+To view **Resource audit**, you must own the target service principal or have one of the administrative roles listed in [Role assignment conditions](app-roles-assign.md#permissions).
 
 ## View resource audit history
 

@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra provisioning to applications via web services connector - Microsoft Entra ID
 
-The following documentation provides information about the generic web services connector. Microsoft Entra ID Governance supports provisioning accounts into various applications such as [SAP ECC](on-premises-sap-connector-configure), Oracle E-Business Suite, and line of business applications that expose REST or SOAP APIs. Customers that have previously deployed MIM to connect to these applications can easily switch to using the lightweight Microsoft Entra provisioning agent, while reusing the same web services connector built for MIM.
+The following documentation provides information about the generic web services connector. Microsoft Entra ID Governance supports provisioning accounts into various applications such as [SAP ECC](on-premises-sap-connector-configure.md), Oracle E-Business Suite, and line of business applications that expose REST or SOAP APIs. Customers that have previously deployed MIM to connect to these applications can easily switch to using the lightweight Microsoft Entra provisioning agent, while reusing the same web services connector built for MIM.
 
 ## Capabilities supported
 
@@ -56,7 +56,7 @@ The web services connector implements the following functions:
 
 The computer that runs the provisioning agent should have:
 
-- Connectivity to application's REST or SOAP endpoints, as well as with outbound connectivity to login.microsoftonline.com, [other Microsoft Online Services](/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges), and [Azure](/en-us/azure/azure-portal/azure-portal-safelist-urls) domains. An example is a Windows Server 2016 virtual machine hosted in Azure IaaS or behind a proxy.
+- Connectivity to application's REST or SOAP endpoints, as well as with outbound connectivity to login.microsoftonline.com, [other Microsoft Online Services](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges), and [Azure](https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-safelist-urls) domains. An example is a Windows Server 2016 virtual machine hosted in Azure IaaS or behind a proxy.
 - At least 3 GB of RAM, to host a provisioning agent.
 - .NET Framework 4.7.2
 - A Windows Server 2016 or a later version.
@@ -82,21 +82,21 @@ Before configuring provisioning, ensure that you:
 5. Select **Get started**.
 6. On the **Provisioning** page, change the mode to **Automatic**.
 
-[![Screenshot of selecting Automatic.](../../includes/media/app-provisioning-sql/configure-7.png)](../../includes/media/app-provisioning-sql/configure-7.png#lightbox)
+[![Screenshot of selecting Automatic.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-7.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-7.png#lightbox)
 
 1. Under **On-premises Connectivity**, select **Download and install**, and select **Accept terms & download**.
 2. Leave the portal and run the provisioning agent installer, agree to the terms of service, and select **Install**.
 3. Wait for the Microsoft Entra provisioning agent configuration wizard and then select **Next**.
 4. In the **Select Extension** step, select **On-premises application provisioning** and then select **Next**.
 5. The provisioning agent uses the operating system's web browser to display a popup window for you to authenticate to Microsoft Entra ID, and potentially also your organization's identity provider. If you're using Internet Explorer as the browser on Windows Server, then you may need to add Microsoft web sites to your browser's trusted site list to allow JavaScript to run correctly.
-6. Provide credentials for a Microsoft Entra administrator when you're prompted to authorize. The user is required to have at least the [Hybrid Identity Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator) role.
+6. Provide credentials for a Microsoft Entra administrator when you're prompted to authorize. The user is required to have at least the [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role.
 7. Select **Confirm** to confirm the setting. Once installation is successful, you can select **Exit**, and also close the Provisioning Agent Package installer.
 
 ## Configure the On-premises ECMA app
 
 1. In the portal, on the **On-Premises Connectivity** section, select the agent that you deployed and select **Assign Agent(s)**.
 
-    ![Screenshot that shows how to select and assign an agent.](../../includes/media/app-provisioning-sql/configure-7a.png)
+    ![Screenshot that shows how to select and assign an agent.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-7a.png)
 2. Keep this browser window open, as you complete the next step of configuration using the configuration wizard.
 
 ## Configure the Microsoft Entra ECMA Connector Host certificate
@@ -104,16 +104,16 @@ Before configuring provisioning, ensure that you:
 1. On the Windows Server where the provisioning agent is installed, right select the **Microsoft ECMA2Host Configuration Wizard** from the start menu, and run as administrator. Running as a Windows administrator is necessary for the wizard to create the necessary Windows event logs.
 2. After the ECMA Connector Host Configuration starts, if it's the first time you've run the wizard, it asks you to create a certificate. Leave the default port **8585** and select **Generate certificate** to generate a certificate. The autogenerated certificate is self-signed as part of the trusted root. The certificate SAN matches the host name.
 
-    [![Screenshot that shows configuring your settings.](../../includes/media/app-provisioning-sql/configure-1.png)](../../includes/media/app-provisioning-sql/configure-1.png#lightbox)
+    [![Screenshot that shows configuring your settings.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-1.png#lightbox)
 3. Select **Save**.
 
 ## Create a web services connector template
 
 Before creating the web services connector configuration, you need to create a web services connector template and customize the template to meet the needs of your specific environment. Make sure that the ServiceName, EndpointName, and the OperationName are correct.
 
-You can find example templates and guidance on how to integrate with popular applications such as [SAP ECC 7.0](on-premises-sap-connector-configure) and Oracle E-Business Suite in the [connectors download package](https://www.microsoft.com/download/details.aspx?id=51495). You can learn how to create a new project for your data source in the Web Service Configuration Tool using the [workflow guide for SOAP](/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-ma-ws-soap).
+You can find example templates and guidance on how to integrate with popular applications such as [SAP ECC 7.0](on-premises-sap-connector-configure.md) and Oracle E-Business Suite in the [connectors download package](https://www.microsoft.com/download/details.aspx?id=51495). You can learn how to create a new project for your data source in the Web Service Configuration Tool using the [workflow guide for SOAP](https://learn.microsoft.com/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-ma-ws-soap).
 
-For more information on how to configure a template to connect to your own application's REST or SOAP API, see [the Overview of the generic Web Service connector](/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-ma-ws) in the MIM documentation library.
+For more information on how to configure a template to connect to your own application's REST or SOAP API, see [the Overview of the generic Web Service connector](https://learn.microsoft.com/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-ma-ws) in the MIM documentation library.
 
 ## Configure the generic web services connector
 
@@ -128,10 +128,10 @@ To connect the Microsoft Entra provisioning agent with your application, follow 
 3. If you haven't already done so, launch the **Microsoft ECMA2Host Configuration Wizard** from the Windows Start menu.
 4. Select **New Connector**.
 
-    [![Screenshot that shows choosing New Connector.](../../includes/media/app-provisioning-sql/sql-3.png)](../../includes/media/app-provisioning-sql/sql-3.png#lightbox)
+    [![Screenshot that shows choosing New Connector.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/sql-3.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/sql-3.png#lightbox)
 5. On the **Properties** page, fill in the boxes with the values specified in the table that follows the image and select **Next**.
 
-    [![Screenshot that shows entering properties.](../../includes/media/app-provisioning-sap/sap-properties-1.png)](../../includes/media/app-provisioning-sap/sap-properties-1.png#lightbox)
+    [![Screenshot that shows entering properties.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sap/sap-properties-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sap/sap-properties-1.png#lightbox)
 
     | Property | Value |
     | --- | --- |
@@ -141,7 +141,7 @@ To connect the Microsoft Entra provisioning agent with your application, follow 
     | Extension DLL | For the web services connector, select **Microsoft.IdentityManagement.MA.WebServices.dll**. |
 6. On the **Connectivity** page, fill in the boxes with the values specified in the table that follows the image and select **Next**.
 
-    [![Screenshot that shows the Connectivity page.](../../includes/media/app-provisioning-sap/sap-connectivity-1.png)](../../includes/media/app-provisioning-sap/sap-connectivity-1.png#lightbox)
+    [![Screenshot that shows the Connectivity page.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sap/sap-connectivity-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sap/sap-connectivity-1.png#lightbox)
 
     | Property | Description |
     | --- | --- |
@@ -181,7 +181,7 @@ If your web services connector template is opened for editing in the Web Service
 4. On the **Object Types** page, fill in the boxes and select **Next**. Use the table that follows the image for guidance on the individual boxes.
 
     - **Anchor** : The values of this attribute should be unique for each object in the target system. The Microsoft Entra provisioning service queries the ECMA connector host by using this attribute after the initial cycle. This value is defined in the web services connector template.
-    - **DN** : The Autogenerated option should be selected in most cases. If it isn't selected, ensure that the DN attribute is mapped to an attribute in Microsoft Entra ID that stores the DN in this format: CN = anchorValue, Object = objectType. For more information on anchors and the DN, see [About anchor attributes and distinguished names](/en-us/azure/active-directory/app-provisioning/on-premises-application-provisioning-architecture#about-anchor-attributes-and-distinguished-names).
+    - **DN** : The Autogenerated option should be selected in most cases. If it isn't selected, ensure that the DN attribute is mapped to an attribute in Microsoft Entra ID that stores the DN in this format: CN = anchorValue, Object = objectType. For more information on anchors and the DN, see [About anchor attributes and distinguished names](https://learn.microsoft.com/en-us/azure/active-directory/app-provisioning/on-premises-application-provisioning-architecture#about-anchor-attributes-and-distinguished-names).
 
         | Property | Value |
         | --- | --- |
@@ -191,7 +191,7 @@ If your web services connector template is opened for editing in the Web Service
         | Autogenerated | Checked |
 5. The ECMA connector host discovers the attributes supported by your application. You can then choose which of the discovered attributes you want to expose to Microsoft Entra ID. These attributes can then be configured in the Azure portal for provisioning. On the **Select Attributes** page, add all the attributes in the dropdown list one at a time. The **Attribute** dropdown list shows any attribute that was discovered in your application and *wasn't* chosen on the previous **Select Attributes** page. Once all the relevant attributes are added, select **Next**.
 
-    [![Screenshot that shows the Select Attributes page.](../../includes/media/app-provisioning-sap/sap-select-attributes-1.png)](../../includes/media/app-provisioning-sap/sap-select-attributes-1.png#lightbox)
+    [![Screenshot that shows the Select Attributes page.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sap/sap-select-attributes-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sap/sap-select-attributes-1.png#lightbox)
 6. On the **Deprovisioning** page, under **Disable flow**, select **Delete**. The attributes selected on the previous page won't be available to select on the Deprovisioning page. Select **Finish**.
 
 Note
@@ -206,7 +206,7 @@ On the **Deprovisioning** page, under Disable flow, select None if you'll contro
 2. Enter **run** and enter **services.msc** in the box.
 3. In the **Services** list, ensure that **Microsoft ECMA2Host** is present and running. If not, select **Start**.
 
-    [![Screenshot that shows the service is running.](../../includes/media/app-provisioning-sql/configure-2.png)](../../includes/media/app-provisioning-sql/configure-2.png#lightbox)
+    [![Screenshot that shows the service is running.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-2.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-2.png#lightbox)
 4. If you've recently started the service, and have many user objects in your application, then wait several minutes for the connector to establish a connection with your application and perform the initial full import.
 
 ## Configure the application connection in the Azure portal
@@ -234,7 +234,7 @@ On the **Deprovisioning** page, under Disable flow, select None if you'll contro
 4. Select **Test Connection**, and wait one minute.
 5. After the connection test is successful and indicates that the supplied credentials are authorized to enable provisioning, select **Save**.
 
-    ![Screenshot that shows testing an agent.](../../includes/media/app-provisioning-sql/configure-9.png)
+    ![Screenshot that shows testing an agent.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-9.png)
 
 ## Configure attribute mappings
 
@@ -242,16 +242,16 @@ Now you'll map attributes between the representation of the user in Microsoft En
 
 You'll use the Azure portal to configure the mapping between the Microsoft Entra user's attributes and the attributes that you previously selected in the ECMA Host configuration wizard.
 
-1. Ensure that the Microsoft Entra schema includes the attributes that are required by your application. If it requires users to have an attribute, and that attribute is not already part of your Microsoft Entra schema for a user, then you'll need to use the [directory extension feature](user-provisioning-sync-attributes-for-mapping) to add that attribute as an extension.
+1. Ensure that the Microsoft Entra schema includes the attributes that are required by your application. If it requires users to have an attribute, and that attribute is not already part of your Microsoft Entra schema for a user, then you'll need to use the [directory extension feature](user-provisioning-sync-attributes-for-mapping.md) to add that attribute as an extension.
 2. In the Microsoft Entra admin center, under **Enterprise applications**, select the **On-premises ECMA app** application, and then the **Provisioning** page.
 3. Select **Edit provisioning**, and wait 10 seconds.
 4. Expand **Mappings** and select **Provision Microsoft Entra users**. If this is the first time you've configured the attribute mappings for this application, there will be only one mapping present, for a placeholder.
 
-    ![Screenshot that shows provisioning a user.](../../includes/media/app-provisioning-sql/configure-10.png)
+    ![Screenshot that shows provisioning a user.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-10.png)
 5. To confirm that the schema of your application is available in Microsoft Entra ID, select the **Advanced Options** dropdown and select **Edit target User attributes**. Ensure that all the attributes selected in the configuration wizard are listed. If not, then wait several minutes for the schema to refresh, and then reload the page. Once you see the attributes listed, then cancel from this page to return to the mappings list.
 6. Now, select on the **userPrincipalName** PLACEHOLDER mapping. This mapping is added by default when you first configure on-premises provisioning.
 
-[![Screenshot of placeholder.](../../includes/media/app-provisioning-sql/configure-11.png)](../../includes/media/app-provisioning-sql/configure-11.png#lightbox)
+[![Screenshot of placeholder.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-11.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-11.png#lightbox)
 
 Change the value to match the following:
 
@@ -285,7 +285,7 @@ Important
 
 If you were signed in using a Hybrid Identity Administrator role, you need to sign-out and sign-in with an account that has at least the Application Administrator role for this section. The Hybrid Identity Administrator role doesn't have permissions to assign users to applications.
 
-If there are existing users in your application, then you should create application role assignments for those existing users. To learn more about how to create application role assignments in bulk, see [governing an application's existing users in Microsoft Entra ID](../../id-governance/identity-governance-applications-existing-users).
+If there are existing users in your application, then you should create application role assignments for those existing users. To learn more about how to create application role assignments in bulk, see [governing an application's existing users in Microsoft Entra ID](../../id-governance/identity-governance-applications-existing-users.md).
 
 Otherwise, if there are no current users of the application, then select a test user from Microsoft Entra who will be provisioned to the application.
 
@@ -295,16 +295,16 @@ Otherwise, if there are no current users of the application, then select a test 
 4. On the left, under **Manage**, select **Users and groups**.
 5. Select **Add user/group**.
 
-    [![Screenshot that shows adding a user.](../../includes/media/app-provisioning-sql/app-2.png)](../../includes/media/app-provisioning-sql/app-2.png#lightbox)
+    [![Screenshot that shows adding a user.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-2.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-2.png#lightbox)
 6. Under **Users**, select **None Selected**.
 
-    [![Screenshot that shows None Selected.](../../includes/media/app-provisioning-sql/app-3.png)](../../includes/media/app-provisioning-sql/app-3.png#lightbox)
+    [![Screenshot that shows None Selected.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-3.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-3.png#lightbox)
 7. Select users from the right and select the **Select** button.
 
-    ![Screenshot that shows Select users.](../../includes/media/app-provisioning-sql/app-4.png)
+    ![Screenshot that shows Select users.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-4.png)
 8. Now select **Assign**.
 
-    [![Screenshot that shows Assign users.](../../includes/media/app-provisioning-sql/app-5.png)](../../includes/media/app-provisioning-sql/app-5.png#lightbox)
+    [![Screenshot that shows Assign users.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-5.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-5.png#lightbox)
 
 ## Test provisioning
 
@@ -316,14 +316,14 @@ Now that your attributes are mapped and users are assigned, you can test on-dema
 4. Select **Provision on demand**.
 5. Search for one of your test users, and select **Provision**.
 
-    ![Screenshot that shows testing provisioning.](../../includes/media/app-provisioning-sql/configure-13.png)
+    ![Screenshot that shows testing provisioning.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-13.png)
 6. After several seconds, then the message **Successfully created user in target system** appears, with a list of the user attributes.
 
 ## Start provisioning users
 
 1. After on-demand provisioning is successful, return to the provisioning configuration page. Ensure that the scope is set to only assigned users and groups, turn provisioning **On**, and select **Save**.
 
-    [![Screenshot that shows Start provisioning.](../../includes/media/app-provisioning-sql/configure-14.png)](../../includes/media/app-provisioning-sql/configure-14.png#lightbox)
+    [![Screenshot that shows Start provisioning.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-14.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-14.png#lightbox)
 2. Wait up to 40 minutes for the provisioning service to start. After the provisioning job has been completed, as described in the next section, if you're done testing, you can change the provisioning status to **Off**, and select **Save**. This action stops the provisioning service from running in the future.
 
 ## Troubleshooting provisioning errors

@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Large organizations that emphasize security want to move to cloud services like Microsoft 365, but need to know that their users only can access approved resources. Traditionally, companies restrict domain names or IP addresses when they want to manage access. This approach fails in a world where software as a service (or SaaS) apps are hosted in a public cloud, running on shared domain names like `outlook.office.com` and `login.microsoftonline.com`. Blocking these addresses would keep users from accessing Outlook on the web entirely, instead of merely restricting them to approved identities and resources.
 
-The Microsoft Entra solution to this challenge is a feature called tenant restrictions. With tenant restrictions, organizations can control access to SaaS cloud applications, based on the Microsoft Entra tenant the applications use for [single sign-on](what-is-single-sign-on). For example, you might want to allow access to your organization's Microsoft 365 applications, while preventing access to other organizations' instances of these same applications.
+The Microsoft Entra solution to this challenge is a feature called tenant restrictions. With tenant restrictions, organizations can control access to SaaS cloud applications, based on the Microsoft Entra tenant the applications use for [single sign-on](what-is-single-sign-on.md). For example, you might want to allow access to your organization's Microsoft 365 applications, while preventing access to other organizations' instances of these same applications.
 
 With tenant restrictions, organizations can specify the list of tenants that users on their network are permitted to access. Microsoft Entra ID then only grants access to these permitted tenants - all other tenants are blocked, even ones that your users might be guests in.
 
@@ -53,11 +53,11 @@ The overall solution comprises the following components:
 1. **Microsoft Entra ID**: If the `Restrict-Access-To-Tenants: <permitted tenant list>` header is present, Microsoft Entra-only issues security tokens for the permitted tenants.
 2. **On-premises proxy server infrastructure**: This infrastructure is a proxy device capable of Transport Layer Security (TLS) inspection. You must configure the proxy to insert the header containing the list of permitted tenants into traffic destined for Microsoft Entra ID.
 3. **Client software**: To support tenant restrictions, client software must request tokens directly from Microsoft Entra ID, so that the proxy infrastructure can intercept traffic. Browser-based Microsoft 365 applications currently support tenant restrictions, as do Office clients that use modern authentication (like OAuth 2.0).
-4. **Modern Authentication**: Cloud services must use modern authentication to use tenant restrictions and block access to all nonpermitted tenants. You must configure Microsoft 365 cloud services to use modern authentication protocols by default. For the latest information on Microsoft 365 support for modern authentication, read [Updated Office 365 modern authentication](/en-us/microsoft-365/enterprise/modern-auth-for-office-2013-and-2016).
+4. **Modern Authentication**: Cloud services must use modern authentication to use tenant restrictions and block access to all nonpermitted tenants. You must configure Microsoft 365 cloud services to use modern authentication protocols by default. For the latest information on Microsoft 365 support for modern authentication, read [Updated Office 365 modern authentication](https://learn.microsoft.com/en-us/microsoft-365/enterprise/modern-auth-for-office-2013-and-2016).
 
 The following diagram illustrates the high-level traffic flow. Tenant restrictions require TLS inspection only on traffic to Microsoft Entra ID, not to the Microsoft 365 cloud services. This distinction is important, because the traffic volume for authentication to Microsoft Entra ID is typically much lower than traffic volume to SaaS applications like Exchange Online and SharePoint Online.
 
-![Diagram of tenant restrictions traffic flow.](media/tenant-restrictions/traffic-flow.png)
+![Diagram of tenant restrictions traffic flow.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/tenant-restrictions/traffic-flow.png)
 
 ## Set up tenant restrictions
 
@@ -98,7 +98,7 @@ The headers should include the following elements:
 
 To find your directory ID:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Reader](../role-based-access-control/permissions-reference#global-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Reader](../role-based-access-control/permissions-reference.md#global-reader).
 2. Browse to **Entra ID** &gt; **Overview** &gt; **Properties**.
 3. Copy the **Tenant ID** value.
 
@@ -116,13 +116,13 @@ This section describes the experience for both end users and admins.
 
 An example user is on the Contoso network, but is trying to access the Fabrikam instance of a shared SaaS application like Outlook online. If Fabrikam is a nonpermitted tenant for the Contoso instance, the user sees an access denial message. The denial message says you're trying to access a resource that belongs to an organization unapproved by your IT department.
 
-![Screenshot of tenant restrictions error message, from April 2021.](media/tenant-restrictions/error-message.png)
+![Screenshot of tenant restrictions error message, from April 2021.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/tenant-restrictions/error-message.png)
 
 ### Admin experience
 
 While configuration of tenant restrictions is done on the corporate proxy infrastructure, admins can access the tenant restrictions reports in the Microsoft Entra admin center directly. To view the reports:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Reader](../role-based-access-control/permissions-reference#global-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Reader](../role-based-access-control/permissions-reference.md#global-reader).
 2. Browse to **Entra ID** &gt; **Overview** &gt; **Tenant restrictions**.
 
 The admin for the tenant specified as the Restrict-Access-Context tenant can use this report to see sign-ins blocked because of the tenant restrictions policy, including the identity used and the target directory ID. Tenant restrictions v1 sign-in events can be reported to the tenant identified in the Restrict-Access-Context header, even when that tenant is neither the user’s home tenant nor the resource tenant.
@@ -159,7 +159,7 @@ For Outlook on Windows, customers might choose to implement restrictions prevent
 
 ### Azure RMS and Office Message Encryption incompatibility
 
-The [Azure Rights Management Service (Azure RMS)](/en-us/azure/information-protection/what-is-azure-rms) and [Office Message Encryption](/en-us/purview/ome) features aren't compatible with tenant restrictions. These features rely on signing your users into other tenants in order to get decryption keys for the encrypted documents. Because tenant restrictions blocks access to other tenants, encrypted mail and documents sent to your users from untrusted tenants aren't accessible.
+The [Azure Rights Management Service (Azure RMS)](https://learn.microsoft.com/en-us/azure/information-protection/what-is-azure-rms) and [Office Message Encryption](https://learn.microsoft.com/en-us/purview/ome) features aren't compatible with tenant restrictions. These features rely on signing your users into other tenants in order to get decryption keys for the encrypted documents. Because tenant restrictions blocks access to other tenants, encrypted mail and documents sent to your users from untrusted tenants aren't accessible.
 
 ## Testing
 
@@ -220,8 +220,8 @@ Applications from Microsoft that support both consumer accounts and organization
 Some organizations attempt to fix this problem by blocking `login.live.com` in order to block personal accounts from authenticating. This fix has several downsides:
 
 1. Blocking `login.live.com` blocks the use of personal accounts in B2B guest scenarios, which can intrude on visitors and collaboration.
-2. [Autopilot requires the use of `login.live.com`](/en-us/autopilot/networking-requirements) in order to deploy. Intune and Autopilot scenarios can fail when `login.live.com` is blocked.
-3. Organizational telemetry and Windows updates that rely on the login.live.com service for device IDs [cease to work](/en-us/troubleshoot/windows-client/deployment/windows-update-issues-troubleshooting?toc=/windows/deployment/toc.json&amp;bc=/windows/deployment/breadcrumb/toc.json#feature-updates-are-not-being-offered-while-other-updates-are).
+2. [Autopilot requires the use of `login.live.com`](https://learn.microsoft.com/en-us/autopilot/networking-requirements) in order to deploy. Intune and Autopilot scenarios can fail when `login.live.com` is blocked.
+3. Organizational telemetry and Windows updates that rely on the login.live.com service for device IDs [cease to work](https://learn.microsoft.com/en-us/troubleshoot/windows-client/deployment/windows-update-issues-troubleshooting?toc=/windows/deployment/toc.json&bc=/windows/deployment/breadcrumb/toc.json#feature-updates-are-not-being-offered-while-other-updates-are).
 
 ### Configuration for consumer apps
 
@@ -234,7 +234,7 @@ At this time, authentication to consumer applications doesn't appear in the admi
 The `restrict-msa` policy blocks the use of consumer applications, but allows through several other types of traffic and authentication:
 
 1. User-less traffic for devices. This option includes traffic for Autopilot, Windows Update, and organizational telemetry.
-2. B2B authentication of consumer accounts. Users with Microsoft accounts that are [invited to collaborate with a tenant](../../external-id/redemption-experience#invitation-redemption-flow)authenticate to login.live.com in order to access a resource tenant.
+2. B2B authentication of consumer accounts. Users with Microsoft accounts that are [invited to collaborate with a tenant](../../external-id/redemption-experience.md#invitation-redemption-flow)authenticate to login.live.com in order to access a resource tenant.
     1. This access is controlled using the `Restrict-Access-To-Tenants` header to allow or deny access to that resource tenant.
 3. "Passthrough" authentication, used by many Azure apps and Office.com, where apps use Microsoft Entra ID to sign in consumer users in a consumer context.
     1. This access is also controlled using the `Restrict-Access-To-Tenants` header to allow or deny access to the special "passthrough" tenant (`f8cdef31-a31e-4b4a-93e4-5f571e91255a`). If this tenant doesn't appear in your `Restrict-Access-To-Tenants` list of allowed domains, Microsoft Entra ID blocks consumer accounts from signing into these apps.
@@ -249,11 +249,11 @@ Following the recommendation from Google, Microsoft client apps ignore user cert
 
 For such environments that can't break and inspect traffic to add the tenant restrictions parameters onto the header, other features of Microsoft Entra ID can provide protection. The following list provides more information on such Microsoft Entra features.
 
-- [Conditional Access: Only allow use of managed/compliant devices](/en-us/mem/intune/protect/conditional-access-intune-common-ways-use#device-based-conditional-access)
-- [Conditional Access: Manage access for guest/external users](/en-us/microsoft-365/security/office-365-security/identity-access-policies-guest-access)
-- [B2B Collaboration: Restrict outbound rules by Cross-tenant access for the same tenants listed in the parameter "Restrict-Access-To-Tenants"](../../external-id/cross-tenant-access-settings-b2b-collaboration)
-- [B2B Collaboration: Restrict invitations to B2B users to the same domains listed in the "Restrict-Access-To-Tenants" parameter](../../external-id/allow-deny-list)
-- [Application management: Restrict how users consent to applications](configure-user-consent)
-- [Intune: Apply App Policy through Intune to restrict usage of managed apps to only the UPN of the account that enrolled the device](/en-us/mem/intune/apps/app-configuration-policies-use-android) - Check the section under, **Allow only configured organization accounts in apps** subheading.
+- [Conditional Access: Only allow use of managed/compliant devices](https://learn.microsoft.com/en-us/mem/intune/protect/conditional-access-intune-common-ways-use#device-based-conditional-access)
+- [Conditional Access: Manage access for guest/external users](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/identity-access-policies-guest-access)
+- [B2B Collaboration: Restrict outbound rules by Cross-tenant access for the same tenants listed in the parameter "Restrict-Access-To-Tenants"](../../external-id/cross-tenant-access-settings-b2b-collaboration.md)
+- [B2B Collaboration: Restrict invitations to B2B users to the same domains listed in the "Restrict-Access-To-Tenants" parameter](../../external-id/allow-deny-list.md)
+- [Application management: Restrict how users consent to applications](configure-user-consent.md)
+- [Intune: Apply App Policy through Intune to restrict usage of managed apps to only the UPN of the account that enrolled the device](https://learn.microsoft.com/en-us/mem/intune/apps/app-configuration-policies-use-android) - Check the section under, **Allow only configured organization accounts in apps** subheading.
 
 However, some specific scenarios can only be covered using tenant restrictions.

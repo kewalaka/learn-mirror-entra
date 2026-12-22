@@ -40,7 +40,7 @@ Use the pricing formula and example in this article to estimate your monthly cos
 
 Note
 
-The Premium plan is in preview and must be turned on in the Microsoft 365 admin center. To get started, see [Set up Microsoft 365 Backup](/en-us/microsoft-365/backup/backup-setup?view=o365-worldwide).
+The Premium plan is in preview and must be turned on in the Microsoft 365 admin center. To get started, see [Set up Microsoft 365 Backup](https://learn.microsoft.com/en-us/microsoft-365/backup/backup-setup?view=o365-worldwide).
 
 ## Pricing model
 
@@ -64,4 +64,4 @@ The following examples estimate the cost for a full month when the protected-obj
 
 ## Billing through Microsoft 365 Backup
 
-Billing for Premium is processed through Microsoft 365 Backup. For commerce billing, protected-object usage is represented as GB-based billing units. These units don't indicate the amount of backup storage consumed. For details, see the [Microsoft 365 Backup pricing model](/en-us/microsoft-365/backup/backup-pricing?view=o365-worldwide).
+Billing for Premium is processed through Microsoft 365 Backup. For commerce billing, protected-object usage is represented as GB-based billing units. These units don't indicate the amount of backup storage consumed. For details, see the [Microsoft 365 Backup pricing model](https://learn.microsoft.com/en-us/microsoft-365/backup/backup-pricing?view=o365-worldwide).

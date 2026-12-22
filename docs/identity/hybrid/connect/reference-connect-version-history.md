@@ -77,14 +77,14 @@ You can upgrade your Microsoft Entra Connect server from all supported versions 
 
 You can download the latest version from the [Microsoft Entra Admin Center](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted) under the **Manage** tab of the **Microsoft Entra Connect | Get started** page.
 
-Get notified about when to revisit this page for updates by copying and pasting this URL: `https://aka.ms/aadconnectrss` into your ![RSS feed reader icon](media/reference-connect-version-history/feed-icon-16x16.png) feed reader.
+Get notified about when to revisit this page for updates by copying and pasting this URL: `https://aka.ms/aadconnectrss` into your ![RSS feed reader icon](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/reference-connect-version-history/feed-icon-16x16.png) feed reader.
 
 The following table lists related topics:
 
 | Topic | Details |
 | --- | --- |
-| Steps to upgrade from Microsoft Entra Connect | Different methods to [upgrade from a previous version to the latest](how-to-upgrade-previous-version) Microsoft Entra Connect release. |
-| Required permissions | For permissions required to apply an update, see [Microsoft Entra Connect: Accounts and permissions](reference-connect-accounts-permissions#upgrade). |
+| Steps to upgrade from Microsoft Entra Connect | Different methods to [upgrade from a previous version to the latest](how-to-upgrade-previous-version.md) Microsoft Entra Connect release. |
+| Required permissions | For permissions required to apply an update, see [Microsoft Entra Connect: Accounts and permissions](reference-connect-accounts-permissions.md#upgrade). |
 
 ## Non-functional Microsoft Entra Connect 1.x versions
 
@@ -125,11 +125,11 @@ For new installs, always install the latest version. For upgrades, make sure you
 
 If you run a retired version of Microsoft Entra Connect, it might unexpectedly stop working. You also might not have the latest security fixes, performance improvements, troubleshooting and diagnostic tools, and service enhancements. If you require support, we might not be able to provide you with the level of service your organization needs.
 
-To learn more about versions 2.x and how this change affects you, see [Microsoft Entra Connect v2](whatis-azure-ad-connect-v2).
+To learn more about versions 2.x and how this change affects you, see [Microsoft Entra Connect v2](whatis-azure-ad-connect-v2.md).
 
-To learn more about how to upgrade Microsoft Entra Connect to the latest version, see [Microsoft Entra Connect: Upgrade from a previous version to the latest](how-to-upgrade-previous-version).
+To learn more about how to upgrade Microsoft Entra Connect to the latest version, see [Microsoft Entra Connect: Upgrade from a previous version to the latest](how-to-upgrade-previous-version.md).
 
-For version history information on retired versions, see [Microsoft Entra Connect: Version release history archive](reference-connect-version-history-archive).
+For version history information on retired versions, see [Microsoft Entra Connect: Version release history archive](reference-connect-version-history-archive.md).
 
 Note
 
@@ -141,7 +141,7 @@ Auto-upgrade is meant to push all important updates and critical fixes to you. I
 
 If you want all the latest features and updates, check this page and install what you need.
 
-To read more about autoupgrade, see [Microsoft Entra Connect: Automatic upgrade](how-to-connect-install-automatic-upgrade).
+To read more about autoupgrade, see [Microsoft Entra Connect: Automatic upgrade](how-to-connect-install-automatic-upgrade.md).
 
 ## 2.6.92.0
 
@@ -175,9 +175,9 @@ Microsoft Graph permissions have been added to Microsoft Entra Connect. If you u
 ### Updated features
 
 - Phishing-resistant authentication in the Microsoft Entra Connect setup wizard is now generally available and enabled by default. The Windows Web Account Manager prompt supports passkeys, FIDO2 security keys, and passwords, reuses the signed-in session across Microsoft Entra services, and preserves Seamless Single Sign-On Kerberos key rotation.
-- When you configure Seamless Single Sign-On by using the standalone PowerShell module, you must import `ADSync.psd1` before `AzureADSSO.psd1`. [Learn more](../cloud-sync/how-to-sso).
+- When you configure Seamless Single Sign-On by using the standalone PowerShell module, you must import `ADSync.psd1` before `AzureADSSO.psd1`. [Learn more](../cloud-sync/how-to-sso.md).
 - Cloud configuration cmdlets no longer require an explicit `-AADUserName`. When you omit the parameter, Microsoft Entra Connect derives a sign-in hint from the connector configuration and opens an interactive sign-in prompt. This behavior applies to `Set-ADSyncAADCompanyFeature`, `Set-ADSyncAADPasswordSyncState`, `Enable-ADSyncExportDeletionThreshold`, `Set-ADSyncScheduler`, and `Set-ADSyncDirSyncConfiguration`.
-- The Select Containers dialog in Synchronization Service Manager is now read-only. You can still use the dialog to view the current selections. To make changes, use Customize synchronization options in the Microsoft Entra Connect wizard. [Learn more](how-to-connect-installation-wizard#customize-synchronization-options).
+- The Select Containers dialog in Synchronization Service Manager is now read-only. You can still use the dialog to view the current selections. To make changes, use Customize synchronization options in the Microsoft Entra Connect wizard. [Learn more](how-to-connect-installation-wizard.md#customize-synchronization-options).
 - Updated the bundled SQL Server 2022 LocalDB from version 16.0.4250.1 to 16.0.4262.2.
 
 ### Bug fixes
@@ -310,7 +310,7 @@ Do not use the Synchronization Service Manager UI in this version. Doing so may 
 
 ### Added Features
 
-- Improved the setup process for Application-Based Authentication to handle TPM-backed certificates (certificates protected by a Trusted Platform Module, see [What is a TPM?](/en-us/windows/security/information-protection/tpm/trusted-platform-module-overview)). The system now tests a certificate’s signing capability upfront and automatically falls back to software-based certificates if TPM signature fails.
+- Improved the setup process for Application-Based Authentication to handle TPM-backed certificates (certificates protected by a Trusted Platform Module, see [What is a TPM?](https://learn.microsoft.com/en-us/windows/security/information-protection/tpm/trusted-platform-module-overview)). The system now tests a certificate’s signing capability upfront and automatically falls back to software-based certificates if TPM signature fails.
 - Implemented automatic removal of certificates if an Application-Based Authentication configuration fails after a certificate is created. This prevents unused certificates from lingering on the server in failure scenarios, improving security by avoiding accumulation of orphaned certificates.
 
 ### Bug fixes
@@ -334,9 +334,9 @@ Do not use the Synchronization Service Manager UI in this version. Doing so may 
 
 ### Added Features
 
-- Application based authentication to Microsoft Entra ID is now generally available and will be the default option. See [Authenticate to Microsoft Entra ID by Using Application Identity](authenticate-application-id).
-- Administrator action logging is now generally available, providing Windows audit events for all administrative changes made on Microsoft Entra Connect. See [Auditing administrator events in Microsoft Entra Connect Sync](admin-audit-logging).
-- Group Source of Authority conversion feature allowing administrators to transfer on-premises Active Directory groups to become cloud only groups managed through Microsoft Entra ID (Public Preview). See [Group Source of Authority overview](../concept-source-of-authority-overview).
+- Application based authentication to Microsoft Entra ID is now generally available and will be the default option. See [Authenticate to Microsoft Entra ID by Using Application Identity](authenticate-application-id.md).
+- Administrator action logging is now generally available, providing Windows audit events for all administrative changes made on Microsoft Entra Connect. See [Auditing administrator events in Microsoft Entra Connect Sync](admin-audit-logging.md).
+- Group Source of Authority conversion feature allowing administrators to transfer on-premises Active Directory groups to become cloud only groups managed through Microsoft Entra ID (Public Preview). See [Group Source of Authority overview](../concept-source-of-authority-overview.md).
 
 ### Bug fixes
 
@@ -357,7 +357,7 @@ Do not use the Synchronization Service Manager UI in this version. Doing so may 
 
 ### Added Features
 
-- Modern Authentication enabled allowing customers to configure application-based authentication for enhanced security (Public Preview). More details [here](authenticate-application-id)
+- Modern Authentication enabled allowing customers to configure application-based authentication for enhanced security (Public Preview). More details [here](authenticate-application-id.md)
 
 ### Updated Features
 
@@ -374,7 +374,7 @@ Do not use the Synchronization Service Manager UI in this version. Doing so may 
 
 Note
 
-Auto upgrade runs from the release date until 15 April 2025. If your environment isn't upgraded by then, it means the auto upgrade attempt failed and you need to perform a [manual upgrade](how-to-upgrade-previous-version). You can check the [Application event logs](how-to-connect-install-automatic-upgrade#troubleshooting) for reasons for the failure of the auto upgrade.
+Auto upgrade runs from the release date until 15 April 2025. If your environment isn't upgraded by then, it means the auto upgrade attempt failed and you need to perform a [manual upgrade](how-to-upgrade-previous-version.md). You can check the [Application event logs](how-to-connect-install-automatic-upgrade.md#troubleshooting) for reasons for the failure of the auto upgrade.
 
 ### Updated Features
 
@@ -388,7 +388,7 @@ Auto upgrade runs from the release date until 15 April 2025. If your environment
 
 ### Added Features
 
-- Auditing administrator events in Microsoft Entra Connect Sync enabled for logging any admin changes made on Microsoft Entra Connect Sync. This includes changes made using the UI and the PowerShell scripts. For more information see [Auditing administrator events in Microsoft Entra Connect Sync (Public Preview)](admin-audit-logging)
+- Auditing administrator events in Microsoft Entra Connect Sync enabled for logging any admin changes made on Microsoft Entra Connect Sync. This includes changes made using the UI and the PowerShell scripts. For more information see [Auditing administrator events in Microsoft Entra Connect Sync (Public Preview)](admin-audit-logging.md)
 
 ### Bug fixes
 
@@ -405,7 +405,7 @@ Auto upgrade runs from the release date until 15 April 2025. If your environment
 
 ### Updated Features
 
-- SQL related drivers shipped with Microsoft Entra Connect have been updated to OLE DB [version 18.7.4](/en-us/sql/connect/oledb/release-notes-for-oledb-driver-for-sql-server#1874)
+- SQL related drivers shipped with Microsoft Entra Connect have been updated to OLE DB [version 18.7.4](https://learn.microsoft.com/en-us/sql/connect/oledb/release-notes-for-oledb-driver-for-sql-server#1874)
 
 ### Bug fixes
 
@@ -461,7 +461,7 @@ Auto upgrade runs from the release date until 15 April 2025. If your environment
 - Fixed an issue where auto upgrade could fail when trying to get the service account.
 - Fixed an error that could occur if a join rule contains an attribute name with a hyphen.
 - Improved error messaging in the Wizard when TLS settings don't meet the prerequisites.
-- Fixed a bug with the password hash not syncing on changing the SMART CARD REQUIRED bit flag. This fix won't allow the passwords in Microsoft Entra ID and Active Directory to be in sync for scenarios where smart card is used as an authentication method. [Learn more](how-to-connect-password-hash-synchronization#password-hash-synchronization-and-smart-card-authentication)
+- Fixed a bug with the password hash not syncing on changing the SMART CARD REQUIRED bit flag. This fix won't allow the passwords in Microsoft Entra ID and Active Directory to be in sync for scenarios where smart card is used as an authentication method. [Learn more](how-to-connect-password-hash-synchronization.md#password-hash-synchronization-and-smart-card-authentication)
 - Fixed a bug where auto upgrade endpoints were configured incorrectly for some clouds.
 
 ## 2.3.20.0
@@ -470,11 +470,11 @@ Important
 
 Version 2.3.20.0 is a security update. With this update, Microsoft Entra Connect requires TLS 1.2. Ensure that you have TLS 1.2 enabled before updating to this version.
 
-All versions of [Windows Server support TLS 1.2](/en-us/windows-server/security/tls/tls-ssl-schannel-ssp-overview). If TLS 1.2 isn't enabled on your server you'll need to enable this before you can deploy Microsoft Entra Connect V2.0.
+All versions of [Windows Server support TLS 1.2](https://learn.microsoft.com/en-us/windows-server/security/tls/tls-ssl-schannel-ssp-overview). If TLS 1.2 isn't enabled on your server you'll need to enable this before you can deploy Microsoft Entra Connect V2.0.
 
-For a PowerShell script to check whether TLS 1.2 is enabled, see [PowerShell script to check TLS](reference-connect-tls-enforcement#powershell-script-to-check-tls-12)
+For a PowerShell script to check whether TLS 1.2 is enabled, see [PowerShell script to check TLS](reference-connect-tls-enforcement.md#powershell-script-to-check-tls-12)
 
-For more information about TLS 1.2, see [Microsoft Security Advisory 2960358](/en-us/security-updates/SecurityAdvisories/2015/2960358). For more information on enabling TLS 1.2, see [how to enable TLS 1.2](reference-connect-tls-enforcement)
+For more information about TLS 1.2, see [Microsoft Security Advisory 2960358](https://learn.microsoft.com/en-us/security-updates/SecurityAdvisories/2015/2960358). For more information on enabling TLS 1.2, see [how to enable TLS 1.2](reference-connect-tls-enforcement.md)
 
 ### Release status
 
@@ -482,8 +482,8 @@ For more information about TLS 1.2, see [Microsoft Security Advisory 2960358](/e
 
 ### Functional changes
 
-- TLS 1.2 or greater is required for Microsoft Entra Connect. Please see the prerequisites for guidance: [Microsoft Entra Connect: Prerequisites and hardware - Microsoft Entra ID](how-to-connect-install-prerequisites#enable-tls-12-for-microsoft-entra-connect) | Microsoft Learn
-- TLS 1.3 is supported by Microsoft Entra Connect. Support for [TLS 1.3 is being rolled out for Microsoft Entra ID services](/en-us/troubleshoot/azure/entra/entra-id/ad-dmn-services/enable-support-tls-environment?tabs=azure-monitor#tls-13-support-for-microsoft-entra-services), However, until this is complete, it isn't recommended to enforce TLS 1.3.
+- TLS 1.2 or greater is required for Microsoft Entra Connect. Please see the prerequisites for guidance: [Microsoft Entra Connect: Prerequisites and hardware - Microsoft Entra ID](how-to-connect-install-prerequisites.md#enable-tls-12-for-microsoft-entra-connect) | Microsoft Learn
+- TLS 1.3 is supported by Microsoft Entra Connect. Support for [TLS 1.3 is being rolled out for Microsoft Entra ID services](https://learn.microsoft.com/en-us/troubleshoot/azure/entra/entra-id/ad-dmn-services/enable-support-tls-environment?tabs=azure-monitor#tls-13-support-for-microsoft-entra-services), However, until this is complete, it isn't recommended to enforce TLS 1.3.
 
 ### Other Changes
 
@@ -521,7 +521,7 @@ For more information about TLS 1.2, see [Microsoft Security Advisory 2960358](/e
 ### Functional Changes
 
 - Application scaling with Windows Accessibility font size setting has been added.
-- Group Writeback V2 can no longer be enabled as the feature is being decommissioned. Please see the notice in this [article about group writeback](how-to-connect-group-writeback-enable).
+- Group Writeback V2 can no longer be enabled as the feature is being decommissioned. Please see the notice in this [article about group writeback](how-to-connect-group-writeback-enable.md).
 
 ### Other Changes
 
@@ -581,7 +581,7 @@ For more information about TLS 1.2, see [Microsoft Security Advisory 2960358](/e
 
 ### Functional changes
 
-- We added a new attribute 'employeeLeaveDateTime' for syncing to Microsoft Entra ID. To learn more about how to use this attribute to manage your users' life cycles, please refer to [this article](../../../id-governance/how-to-lifecycle-workflow-sync-attributes)
+- We added a new attribute 'employeeLeaveDateTime' for syncing to Microsoft Entra ID. To learn more about how to use this attribute to manage your users' life cycles, please refer to [this article](../../../id-governance/how-to-lifecycle-workflow-sync-attributes.md)
 
 ### Bug fixes
 
@@ -625,7 +625,7 @@ We have discovered a security vulnerability in the Microsoft Entra Connect Admin
 - We added CertificateUserIds attribute to Microsoft Entra Connector static schema.
 - The Microsoft Entra Connect wizard now aborts if write event logs permission is missing.
 - We updated the Microsoft Entra Connect Health endpoints to support the US government clouds.
-- We added new cmdlets “Get-ADSyncToolsDuplicateUsersSourceAnchor and Set-ADSyncToolsDuplicateUsersSourceAnchor“ to fix bulk "source anchor has changed" errors. When a new forest is added to Microsoft Entra Connect with duplicate user objects, the objects are running into bulk "source anchor has changed" errors. This is happening due to the mismatch between msDsConsistencyGuid & ImmutableId. More information about this module and the new cmdlets can be found in [this article](reference-connect-adsynctools).
+- We added new cmdlets “Get-ADSyncToolsDuplicateUsersSourceAnchor and Set-ADSyncToolsDuplicateUsersSourceAnchor“ to fix bulk "source anchor has changed" errors. When a new forest is added to Microsoft Entra Connect with duplicate user objects, the objects are running into bulk "source anchor has changed" errors. This is happening due to the mismatch between msDsConsistencyGuid & ImmutableId. More information about this module and the new cmdlets can be found in [this article](reference-connect-adsynctools.md).
 
 ### Bug fixes
 
@@ -656,7 +656,7 @@ We have discovered a security vulnerability in the Microsoft Entra Connect Admin
 ### Bug fixes
 
 - Fixed an issue where some sync rule functions weren't parsing surrogate pairs properly.
-- Fixed an issue where, under certain circumstances, the sync service wouldn't start due to a model db corruption. You can read more about the model db corruption issue in [this article](/en-us/troubleshoot/azure/active-directory/resolve-model-database-corruption-sqllocaldb)
+- Fixed an issue where, under certain circumstances, the sync service wouldn't start due to a model db corruption. You can read more about the model db corruption issue in [this article](https://learn.microsoft.com/en-us/troubleshoot/azure/active-directory/resolve-model-database-corruption-sqllocaldb)
 
 ## 2.0.91.0
 
@@ -769,8 +769,8 @@ When you upgrade to this V1.6 build or any newer builds, the group membership li
 
 ### Functional changes
 
-- We added the latest versions of Microsoft Identity Manager (MIM) Connectors (1.1.1610.0). For more information, see the [release history page of the MIM Connectors](/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-version-history#1116100-september-2021).
-- We added a configuration option to disable the Soft Matching feature in Microsoft Entra Connect. We recommend that you disable Soft Matching unless you need it to take over cloud-only accounts. To disable Soft Matching, see [this reference article](how-to-connect-install-existing-tenant#hard-match-vs-soft-match).
+- We added the latest versions of Microsoft Identity Manager (MIM) Connectors (1.1.1610.0). For more information, see the [release history page of the MIM Connectors](https://learn.microsoft.com/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-version-history#1116100-september-2021).
+- We added a configuration option to disable the Soft Matching feature in Microsoft Entra Connect. We recommend that you disable Soft Matching unless you need it to take over cloud-only accounts. To disable Soft Matching, see [this reference article](how-to-connect-install-existing-tenant.md#hard-match-vs-soft-match).
 
 ### Bug fixes
 
@@ -803,8 +803,8 @@ This release is a hotfix update release of Microsoft Entra Connect. This release
 
 ### Functional changes
 
-- We added the latest versions of MIM Connectors (1.1.1610.0). For more information, see the [release history page of the MIM Connectors](/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-version-history#1116100-september-2021).
-- We added a configuration option to disable the Soft Matching feature in Microsoft Entra Connect. We recommend that you disable Soft Matching unless you need it to take over cloud-only accounts. To disable Soft Matching, see [this reference article](how-to-connect-install-existing-tenant#hard-match-vs-soft-match).
+- We added the latest versions of MIM Connectors (1.1.1610.0). For more information, see the [release history page of the MIM Connectors](https://learn.microsoft.com/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-version-history#1116100-september-2021).
+- We added a configuration option to disable the Soft Matching feature in Microsoft Entra Connect. We recommend that you disable Soft Matching unless you need it to take over cloud-only accounts. To disable Soft Matching, see [this reference article](how-to-connect-install-existing-tenant.md#hard-match-vs-soft-match).
 
 ## 2.0.10.0
 
@@ -822,7 +822,7 @@ This is a hotfix update release of Microsoft Entra Connect. This release require
 
 ### Known issues
 
-Under certain circumstances, the installer for this version displays an error that states TLS 1.2 isn't enabled and stops the installation. This issue occurs because of an error in the code that verifies the registry setting for TLS 1.2. We'll correct this issue in a future release. If you see this issue, follow the instructions to enable TLS 1.2 in [TLS 1.2 enforcement for Microsoft Entra Connect](reference-connect-tls-enforcement).
+Under certain circumstances, the installer for this version displays an error that states TLS 1.2 isn't enabled and stops the installation. This issue occurs because of an error in the code that verifies the registry setting for TLS 1.2. We'll correct this issue in a future release. If you see this issue, follow the instructions to enable TLS 1.2 in [TLS 1.2 enforcement for Microsoft Entra Connect](reference-connect-tls-enforcement.md).
 
 ### Bug fixes
 
@@ -894,7 +894,7 @@ There are no functional changes in this release.
 
 Note
 
-This release is a major release of Microsoft Entra Connect. For more information, see [Introduction to Microsoft Entra Connect V2.0](whatis-azure-ad-connect-v2).
+This release is a major release of Microsoft Entra Connect. For more information, see [Introduction to Microsoft Entra Connect V2.0](whatis-azure-ad-connect-v2.md).
 
 ### Release status
 
@@ -903,20 +903,20 @@ This release is a major release of Microsoft Entra Connect. For more information
 ### Functional changes
 
 - We upgraded the LocalDB components of SQL Server to SQL 2019.
-- This release requires Windows Server 2016 or newer because of the requirements of SQL Server 2019. An in-place upgrade of Windows Server on a Microsoft Entra Connect server isn't supported. For this reason, you might need to use a [swing migration](how-to-upgrade-previous-version#swing-migration).
+- This release requires Windows Server 2016 or newer because of the requirements of SQL Server 2019. An in-place upgrade of Windows Server on a Microsoft Entra Connect server isn't supported. For this reason, you might need to use a [swing migration](how-to-upgrade-previous-version.md#swing-migration).
 - We enforce the use of TLS 1.2 in this release. If you enabled your Windows Server for TLS 1.2, Microsoft Entra Connect uses this protocol. If TLS 1.2 isn't enabled on the server, you'll see an error message when you attempt to install Microsoft Entra Connect. The installation won't continue until you've enabled TLS 1.2. You can use the new Set-ADSyncToolsTls12 cmdlets to enable TLS 1.2 on your server.
 - We made a change so that with this release, you can use the Hybrid Identity Administrator role to authenticate when you install Microsoft Entra Connect. You no longer need to use the Global Administrator role.
 - We upgraded the Visual C++ runtime library to version 14 as a prerequisite for SQL Server 2019.
 - We updated this release to use the Microsoft Authentication Library for authentication. We removed the older Azure AD Authentication Library, which was retired.
 - We no longer apply permissions on AdminSDHolders following Windows security guidance. We changed the parameter SkipAdminSdHolders to IncludeAdminSdHolders in the ADSyncConfig.psm1 module.
-- We made a change so that passwords are now reevaluated when an expired password is "unexpired," no matter if the password itself is changed. If the password is set to "Must change password at next logon" for a user, and this flag is cleared (which "unexpires" the password), the unexpired status and the password hash are synced to Microsoft Entra ID. In Microsoft Entra ID, when the user attempts to sign in, they can use the unexpired password. To sync an expired password from Active Directory to Microsoft Entra ID, use the feature in Microsoft Entra Connect to [synchronize temporary passwords](how-to-connect-password-hash-synchronization#synchronizing-temporary-passwords-and-force-password-change-on-next-logon). Enable password writeback to use this feature so that the password the user updates is written back to Active Directory.
+- We made a change so that passwords are now reevaluated when an expired password is "unexpired," no matter if the password itself is changed. If the password is set to "Must change password at next logon" for a user, and this flag is cleared (which "unexpires" the password), the unexpired status and the password hash are synced to Microsoft Entra ID. In Microsoft Entra ID, when the user attempts to sign in, they can use the unexpired password. To sync an expired password from Active Directory to Microsoft Entra ID, use the feature in Microsoft Entra Connect to [synchronize temporary passwords](how-to-connect-password-hash-synchronization.md#synchronizing-temporary-passwords-and-force-password-change-on-next-logon). Enable password writeback to use this feature so that the password the user updates is written back to Active Directory.
 - We added two new cmdlets to the ADSyncTools module to enable or retrieve TLS 1.2 settings from the Windows Server:
 - Get-ADSyncToolsTls12
 - Set-ADSyncToolsTls12
 
 You can use these cmdlets to retrieve the TLS 1.2 enablement status or set it as needed. TLS 1.2 must be enabled on the server for the installation or Microsoft Entra Connect to succeed.
 
-- We revamped ADSyncTools with several new and improved cmdlets. The [ADSyncTools article](reference-connect-adsynctools) has more details about these cmdlets. The following cmdlets have been added or updated:
+- We revamped ADSyncTools with several new and improved cmdlets. The [ADSyncTools article](reference-connect-adsynctools.md) has more details about these cmdlets. The following cmdlets have been added or updated:
 - Clear-ADSyncToolsMsDsConsistencyGuid
 - ConvertFrom-ADSyncToolsAadDistinguishedName
 - ConvertFrom-ADSyncToolsImmutableID
@@ -935,20 +935,20 @@ You can use these cmdlets to retrieve the TLS 1.2 enablement status or set it as
 - Set-ADSyncToolsMsDsConsistencyGuid
 - Trace-ADSyncToolsADImport
 - Trace-ADSyncToolsLdapQuery
-- We now use the V2 endpoint for import and export. We fixed an issue in the Get-ADSyncAADConnectorExportApiVersion cmdlet. To learn more about the V2 endpoint, see [Microsoft Entra Connect Sync V2 endpoint](how-to-connect-sync-endpoint-api-v2).
+- We now use the V2 endpoint for import and export. We fixed an issue in the Get-ADSyncAADConnectorExportApiVersion cmdlet. To learn more about the V2 endpoint, see [Microsoft Entra Connect Sync V2 endpoint](how-to-connect-sync-endpoint-api-v2.md).
 - We added the following new user properties to sync from on-premises Active Directory to Microsoft Entra ID:
 - employeeType
 - employeeHireDate
 
 Note
 
-There's no corresponding EmployeeHireDate or EmployeeLeaveDateTime attribute in Active Directory. If you're importing from on-premises AD, you'll need to identify an attribute in AD that can be used. This attribute must be a string. For more information see, [Synchronizing lifecycle workflow attributes](../../../id-governance/how-to-lifecycle-workflow-sync-attributes)
+There's no corresponding EmployeeHireDate or EmployeeLeaveDateTime attribute in Active Directory. If you're importing from on-premises AD, you'll need to identify an attribute in AD that can be used. This attribute must be a string. For more information see, [Synchronizing lifecycle workflow attributes](../../../id-governance/how-to-lifecycle-workflow-sync-attributes.md)
 
 - This release requires PowerShell version 5.0 or newer to be installed on the Windows server. This version is part of Windows Server 2016 and newer.
 - We increased the group sync membership limits to 250,000 with the new V2 endpoint.
 - We updated the Generic LDAP Connector and the Generic SQL Connector to the latest versions. To learn more about these connectors, see the reference documentation for:
-- [Generic LDAP Connector](/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-genericldap)
-- [Generic SQL Connector](/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-genericsql)
+- [Generic LDAP Connector](https://learn.microsoft.com/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-genericldap)
+- [Generic SQL Connector](https://learn.microsoft.com/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-genericsql)
 - In the Microsoft 365 admin center, we now report the Microsoft Entra Connect client version whenever there's export activity to Microsoft Entra ID. This reporting ensures that the Microsoft 365 admin center always has the most up-to-date Microsoft Entra Connect client version, and that it can detect when you're using an outdated version.
 
 ### Bug fixes
@@ -1008,7 +1008,7 @@ This release fixes a bug that occurred in version 1.6.2.4. After upgrade to that
 
 Important
 
-Update per March 30, 2021: We've discovered an issue in this build. After installation of this build, the Health services aren't registered. We recommend that you not install this build. We'll release a hotfix shortly. If you already installed this build, you can manually register the Health services by using the cmdlet, as shown in [Microsoft Entra Connect Health agent installation](how-to-connect-health-agent-install#manually-register-azure-ad-connect-health-for-sync).
+Update per March 30, 2021: We've discovered an issue in this build. After installation of this build, the Health services aren't registered. We recommend that you not install this build. We'll release a hotfix shortly. If you already installed this build, you can manually register the Health services by using the cmdlet, as shown in [Microsoft Entra Connect Health agent installation](how-to-connect-health-agent-install.md#manually-register-azure-ad-connect-health-for-sync).
 
 - This release is available for download only.
 - The upgrade to this release requires a full synchronization because of sync rule changes.
@@ -1031,11 +1031,11 @@ Update per March 30, 2021: We've discovered an issue in this build. After instal
 - The updated rule is disabled by default. A new sync rule, Out to AD - Group SOAInAAD - Exchange, which is added is enabled.
 - Depending on the Cloned Custom Sync Rule's precedence, Microsoft Entra Connect flows the Mail and Exchange attributes.
 - If the Cloned Custom Sync Rule doesn't flow some Mail and Exchange attributes, the new Exchange Sync Rule adds those attributes.
-- We added support for [Selective Password Hash Synchronization](how-to-connect-selective-password-hash-synchronization).
-- We added the new [Single Object Sync cmdlet](how-to-connect-single-object-sync). Use this cmdlet to troubleshoot your Microsoft Entra Connect Sync configuration.
+- We added support for [Selective Password Hash Synchronization](how-to-connect-selective-password-hash-synchronization.md).
+- We added the new [Single Object Sync cmdlet](how-to-connect-single-object-sync.md). Use this cmdlet to troubleshoot your Microsoft Entra Connect Sync configuration.
 - Microsoft Entra Connect now supports the Hybrid Identity Administrator role for configuring the service.
 - We updated the Microsoft Entra Connect Health agent to 3.1.83.0.
-- We introduced a new version of the [ADSyncTools PowerShell module](reference-connect-adsynctools), which has several new or improved cmdlets:
+- We introduced a new version of the [ADSyncTools PowerShell module](reference-connect-adsynctools.md), which has several new or improved cmdlets:
 - Clear-ADSyncToolsMsDsConsistencyGuid
 - ConvertFrom-ADSyncToolsAadDistinguishedName
 - ConvertFrom-ADSyncToolsImmutableID
@@ -1066,7 +1066,7 @@ Update per March 30, 2021: We've discovered an issue in this build. After instal
 - Get-ADSyncAADConnectorImportApiVersion: To get the import AWS API version
 - Get-ADSyncAADConnectorExportApiVersion: To get the export AWS API version
 - We updated change tracking so that changes made to synchronization rules are now tracked to assist troubleshooting changes in the service. The cmdlet Get-ADSyncRuleAudit retrieves tracked changes.
-- We updated the Add-ADSyncADDSConnectorAccount cmdlet in the [ADSyncConfig PowerShell module](how-to-connect-configure-ad-ds-connector-account#using-the-adsyncconfig-powershell-module) to allow a user in the ADSyncAdmin group to change the Active Directory Domain Services Connector account.
+- We updated the Add-ADSyncADDSConnectorAccount cmdlet in the [ADSyncConfig PowerShell module](how-to-connect-configure-ad-ds-connector-account.md#using-the-adsyncconfig-powershell-module) to allow a user in the ADSyncAdmin group to change the Active Directory Domain Services Connector account.
 
 ### Bug fixes
 

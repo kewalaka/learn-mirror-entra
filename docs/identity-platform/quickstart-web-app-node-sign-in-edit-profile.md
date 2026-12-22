@@ -32,17 +32,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Quickstart - Edit profile in a sample Node.js web app - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 In this Quickstart, you use a sample Node.js web app to learn how to add sign in and edit profile in a web app. The sample web app uses [Microsoft Authentication Library for Node (MSAL Node)](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node) and Microsoft Graph API to complete the sign in and edit profile operation. The edit profile operation requires a user to complete an multifactor authentication (MFA).
 
 ## Prerequisites
 
-- Complete the steps and prerequisites in [Quickstart: Sign in users in a sample web app](quickstart-web-app-sign-in?pivots=external&amp;tabs=node-external) article. This Quickstart shows you how to sign in users by using a sample Node.js web app.
-- Register a new app for your web API in the [Microsoft Entra admin center](https://entra.microsoft.com), with the name *edit-profile-service*, configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Complete the steps and prerequisites in [Quickstart: Sign in users in a sample web app](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-sign-in?pivots=external&tabs=node-external) article. This Quickstart shows you how to sign in users by using a sample Node.js web app.
+- Register a new app for your web API in the [Microsoft Entra admin center](https://entra.microsoft.com), with the name *edit-profile-service*, configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](how-to-add-credentials?tabs=client-secret).
+- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret).
 
 ## Configure API scopes and roles
 
@@ -52,7 +52,7 @@ By registering the web API, you must configure API scopes to define the permissi
 
 The EditProfileService app needs to expose permissions that a client app acquires to call the web API.
 
-An API needs to publish a minimum of one scope, also called [Delegated Permission](permissions-consent-overview), for the client apps to obtain an access token for a user successfully. To publish a scope, follow these steps:
+An API needs to publish a minimum of one scope, also called [Delegated Permission](permissions-consent-overview.md), for the client apps to obtain an access token for a user successfully. To publish a scope, follow these steps:
 
 1. From the **App registrations** page, select the API application that you created (such as *edit-profile-service*) to open its **Overview** page.
 2. Under **Manage**, select **Expose an API**.
@@ -107,7 +107,7 @@ Grant your client web app the *EditProfileService.ReadWrite* permission. This pe
 
 Your EditProfileService app that you registered earlier is the resource that you protect with MFA.
 
-To create an MFA Conditional Access (CA) policy, use the steps in [Add multifactor authentication to an app](../external-id/customers/how-to-multifactor-authentication-customers). Use the following settings when you create your policy:
+To create an MFA Conditional Access (CA) policy, use the steps in [Add multifactor authentication to an app](../external-id/customers/how-to-multifactor-authentication-customers.md). Use the following settings when you create your policy:
 
 - For the **Name**, use *MFA policy*.
 - For the Target resources, select the EditProfileService app that you registered earlier, such as *edit-profile-service*.
@@ -129,14 +129,14 @@ This code sample contains two apps, the client web app and the API app (EditProf
 1. In your code editor, open `1-Authentication\7-edit-profile-with-mfa-express\App\authConfig.js` file, then find the placeholder:
 
     - `Enter_the_Application_Id_Here` and replace it with the Application (client) ID of the client web app you registered earlier.
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](/en-us/entra/external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details).
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details).
     - `Enter_the_Client_Secret_Here` and replace it with the app secret value of the client web app you copied earlier.
     - `graph_end_point` and replace it with the Microsoft Graph API endpoint, that's `https://graph.microsoft.com/`.
     - `Add_your_protected_scope_here` and replace it with the API app (EditProfileService app) scope. The value looks similar to *api://{clientId}/EditProfileService.ReadWrite*. `{clientId}` is the Application (client) ID value of the *EditProfileService* you registered earlier.
 2. In your code editor, open `1-Authentication\7-edit-profile-with-mfa-express\Api\authConfig.js` file, then find the placeholder:
 
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details).
-    - `Enter_the_Tenant_ID_Here` and replace it with Tenant ID. If you don't have your Tenant ID, learn how to [read your tenant details](../external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details).
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details).
+    - `Enter_the_Tenant_ID_Here` and replace it with Tenant ID. If you don't have your Tenant ID, learn how to [read your tenant details](https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details).
     - `Enter_the_Edit_Profile_Service_Application_Id_Here` and replace it with is the Application (client) ID value of the *EditProfileService* application.
     - `Enter_the_Client_Secret_Here` and replace it with the client secret value created as part of the prerequisites.
     - `graph_end_point` and replace it with the Microsoft Graph API endpoint, that's `https://graph.microsoft.com/`.
@@ -169,6 +169,6 @@ To test your app, install project dependencies for both the client app and the s
 5. On the sign-in page, type your **Email address**, select **Next**, type your **Password**, then select **Sign in**. If you don't have an account, select **No account? Create one** link, which starts the sign-up flow.
 6. To update profile, select the **Profile editing** link. You see a page similar to the following screenshot:
 
-    ![Screenshot of user update profile.](media/how-to-web-app-node-edit-profile-update-profile/edit-user-profile.png)
+    ![Screenshot of user update profile.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-web-app-node-edit-profile-update-profile/edit-user-profile.png)
 7. To edit profile, select the **Edit Profile** button. If you haven't already done so, the app prompts you to complete an MFA challenge.
 8. Make changes to any of the profile details, then select **Save** button.

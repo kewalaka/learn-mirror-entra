@@ -37,8 +37,8 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra logs all sign-ins into an Azure tenant for compliance purposes. As an IT administrator, you need to know what the values in the sign-in logs mean, so that you can interpret the log values correctly.
 
-- [Learn about the sign-in logs](concept-sign-ins)
-- [Customize and filter the sign-in logs](howto-customize-filter-logs)
+- [Learn about the sign-in logs](concept-sign-ins.md)
+- [Customize and filter the sign-in logs](howto-customize-filter-logs.md)
 
 This article explains the values found in the sign-in logs. These values provide valuable information for troubleshooting sign-in errors.
 
@@ -98,13 +98,13 @@ Each sign-in attempt contains details associated with those three main component
 
 The Basic info tab contains the bulk of the details associated with a sign-in attempt. Take note of the unique identifiers, as they might be needed to troubleshoot sign-in issues. You can follow the *who*, *how*, *what* pattern using the details in the Basic info tab.
 
-You can also launch the Sign-in Diagnostic from the Basic info tab. For more information, see [How to use the Sign-in Diagnostic](howto-use-sign-in-diagnostics).
+You can also launch the Sign-in Diagnostic from the Basic info tab. For more information, see [How to use the Sign-in Diagnostic](howto-use-sign-in-diagnostics.md).
 
 #### Sign-in error codes
 
-If a sign-in failed, you can get more information about the reason in the Basic info tab of the related log item. The error code and associated failure reason appear in the details. For more information, see [How to troubleshoot sign-in errors](howto-troubleshoot-sign-in-errors).
+If a sign-in failed, you can get more information about the reason in the Basic info tab of the related log item. The error code and associated failure reason appear in the details. For more information, see [How to troubleshoot sign-in errors](howto-troubleshoot-sign-in-errors.md).
 
-![Screenshot of the sign-in error code on the basics tab.](media/concept-sign-in-log-activity-details/sign-in-error-code.png)
+![Screenshot of the sign-in error code on the basics tab.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-sign-in-log-activity-details/sign-in-error-code.png)
 
 ### Location and Device
 
@@ -125,7 +125,7 @@ This information allows you to troubleshoot each step in a user’s sign-in. Use
 - Usage of passwordless authentication methods, such as Passwordless Phone Sign-in and FIDO2.
 - How frequently authentication requirements are satisfied by token claims, such as when users aren't interactively prompted to enter a password or enter an SMS OTP.
 
-![Screenshot of the Authentication Details tab.](media/concept-sign-in-log-activity-details/sign-in-activity-details-authentication.png)
+![Screenshot of the Authentication Details tab.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-sign-in-log-activity-details/sign-in-activity-details-authentication.png)
 
 ### Conditional Access
 
@@ -142,7 +142,7 @@ If Conditional Access policies are in use in your tenant, you can see if those p
 
 Conditional Access policies can change the sign-in experience for your users and potentially disrupt their processes. We recommend configuring Conditional Access policies in **Report-only** mode for a period of time to make sure your policy is configured correctly. With **Report-only** mode, you can configure a policy and evaluate its potential effect before enabling the policy.
 
-This tab of the sign-in logs displays the results of sign-in attempts that were in scope for the policy. For more information, see the [What is Conditional Access report-only mode?](../conditional-access/concept-conditional-access-report-only) article.
+This tab of the sign-in logs displays the results of sign-in attempts that were in scope for the policy. For more information, see the [What is Conditional Access report-only mode?](../conditional-access/concept-conditional-access-report-only.md) article.
 
 ## Sign-in details and considerations
 
@@ -160,7 +160,7 @@ The following scenarios are important to consider when you're reviewing sign-in 
 
     - There are multiple sign-in requests for each authentication, which can appear on either the interactive or non-interactive tabs.
     - CAE is only displayed as true for one of the requests, and it can appear on the interactive tab or non-interactive tab.
-    - For more information, see [Monitor and troubleshoot sign-ins with continuous access evaluation in Microsoft Entra ID](../conditional-access/howto-continuous-access-evaluation-troubleshoot).
+    - For more information, see [Monitor and troubleshoot sign-ins with continuous access evaluation in Microsoft Entra ID](../conditional-access/howto-continuous-access-evaluation-troubleshoot.md).
 - **Cross-tenant access type:** Describes the type of cross-tenant access used by the actor to access the resource. Possible values are:
 
     - `none` - A sign-in event that didn't cross a Microsoft Entra tenant's boundaries.
@@ -169,7 +169,7 @@ The following scenarios are important to consider when you're reviewing sign-in 
     - `microsoftSupport`- A cross tenant sign-in performed by a Microsoft support agent in a Microsoft external tenant.
     - `serviceProvider` - A cross-tenant sign-in performed by a Cloud Service Provider (CSP) or similar admin on behalf of that CSP's customer in a tenant.
     - `passthrough` - A cross-tenant sign-in where authentication is forwarded to the user’s home identity provider without requiring re-entry of credentials.
-    - `unknownFutureValue` - A value used by MS Graph to help clients handle changes in enum lists. For more information, see [Best practices for working with Microsoft Graph](/en-us/graph/best-practices-concept).
+    - `unknownFutureValue` - A value used by MS Graph to help clients handle changes in enum lists. For more information, see [Best practices for working with Microsoft Graph](https://learn.microsoft.com/en-us/graph/best-practices-concept).
 - **Tenant:** The sign-in log tracks two tenant identifiers that are relevant in cross-tenant scenarios:
 
     - **Home tenant** – The tenant that owns the user identity. Microsoft Entra ID tracks the ID and name.
@@ -203,7 +203,7 @@ The following scenarios are important to consider when you're reviewing sign-in 
         - A **satisfied by claim in the token** message is incorrectly displayed when sign-in events are initially logged.
         - The **Primary authentication** row isn't initially logged.
     - If you're unsure of a detail in the logs, gather the **Request ID** and **Correlation ID** to use for further analyzing or troubleshooting.
-    - If Conditional Access policies for authentication or session lifetime are applied, they're listed above the sign-in attempts. If you don't see either of those options, those policies aren't currently applied. For more information, see [Conditional Access session controls](../conditional-access/concept-conditional-access-session).
+    - If Conditional Access policies for authentication or session lifetime are applied, they're listed above the sign-in attempts. If you don't see either of those options, those policies aren't currently applied. For more information, see [Conditional Access session controls](../conditional-access/concept-conditional-access-session.md).
 - **TimeGenerated and CreatedDateTime:**
 
     - If you're sending sign-in logs to a Log Analytics workspace, you might notice two different timestamps for the same sign-in event.

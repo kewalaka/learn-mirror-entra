@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article provides a comprehensive overview of passkey (FIDO2) authentication support in Microsoft Entra ID. It outlines compatibility across web browsers, native apps, and operating systems, enabling passwordless multifactor authentication. You'll also find platform-specific considerations, known issues, and guidance for third-party app and identity provider (IdP) support. Use this information to ensure seamless integration and optimal user experiences with passkeys in your environment.
 
-For more information about how to sign in with FIDO2 security keys on a Windows device, see [Enable FIDO2 security key sign-in to Windows 10 and 11 devices with Microsoft Entra ID](howto-authentication-passwordless-security-key-windows).
+For more information about how to sign in with FIDO2 security keys on a Windows device, see [Enable FIDO2 security key sign-in to Windows 10 and 11 devices with Microsoft Entra ID](howto-authentication-passwordless-security-key-windows.md).
 
 Note
 
@@ -119,8 +119,8 @@ The following table lists Microsoft app support for passkey (FIDO2) without an a
 
 | app | macOS | iOS | Android |
 | --- | --- | --- | --- |
-| [Remote Desktop](/en-us/azure/virtual-desktop/compare-remote-desktop-clients) | ✅ | ✅ | ✅ |
-| [Windows App](/en-us/windows-app/compare-platforms-features) | ✅ | ✅ | ✅ |
+| [Remote Desktop](https://learn.microsoft.com/en-us/azure/virtual-desktop/compare-remote-desktop-clients) | ✅ | ✅ | ✅ |
+| [Windows App](https://learn.microsoft.com/en-us/windows-app/compare-platforms-features) | ✅ | ✅ | ✅ |
 | Microsoft Copilot (Office) | N/A | ✅ | ✅ |
 | Word | ✅ | ✅ | ✅ |
 | PowerPoint | ✅ | ✅ | ✅ |
@@ -134,7 +134,7 @@ The following table lists Microsoft app support for passkey (FIDO2) without an a
 
 ### Third-party app support without authentication broker
 
-If the user has yet to install an authentication broker, they can still sign in with a passkey when they access MSAL-enabled apps. For more information about requirements for MSAL-enabled apps, see [Support passwordless authentication with FIDO2 keys in apps you develop](../../identity-platform/support-fido2-authentication).
+If the user has yet to install an authentication broker, they can still sign in with a passkey when they access MSAL-enabled apps. For more information about requirements for MSAL-enabled apps, see [Support passwordless authentication with FIDO2 keys in apps you develop](../../identity-platform/support-fido2-authentication.md).
 
 ### Third-party IdP support
 
@@ -157,17 +157,17 @@ For more information, see the following Apple documentation:
 
 - Sign-in with FIDO2 security key to native apps requires Windows 10 version 1903 or later.
 - Sign-in with passkey in Microsoft Authenticator to native apps requires Windows 11 version 22H2 or later.
-- [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview)supports passkey (FIDO2). Some PowerShell modules that use Internet Explorer instead of Edge aren't capable of performing FIDO2 authentication. For example, PowerShell modules for SharePoint Online or Teams, or any PowerShell scripts that require admin credentials, don't prompt for FIDO2.
+- [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview)supports passkey (FIDO2). Some PowerShell modules that use Internet Explorer instead of Edge aren't capable of performing FIDO2 authentication. For example, PowerShell modules for SharePoint Online or Teams, or any PowerShell scripts that require admin credentials, don't prompt for FIDO2.
     - As a workaround, most vendors can put certificates on the FIDO2 security keys. Certificate-based authentication (CBA) works in all browsers. If you can enable CBA for those admin accounts, you can require CBA instead of FIDO2 in the interim.
 
 #### iOS
 
-- Sign-in with passkey in native apps without [Microsoft Enterprise Single Sign On (SSO) plug-in](../../identity-platform/apple-sso-plugin) requires iOS 16.0 or later.
+- Sign-in with passkey in native apps without [Microsoft Enterprise Single Sign On (SSO) plug-in](../../identity-platform/apple-sso-plugin.md) requires iOS 16.0 or later.
 - Sign-in with passkey in native apps with the SSO plug-in requires iOS 17.1 or later.
 
 #### macOS
 
-- On macOS, the [Microsoft Enterprise Single Sign On (SSO) plug-in](../../identity-platform/apple-sso-plugin) is required to enable Company Portal as an authentication broker. Devices that run macOS must meet SSO plug-in requirements, including enrollment in mobile device management.
+- On macOS, the [Microsoft Enterprise Single Sign On (SSO) plug-in](../../identity-platform/apple-sso-plugin.md) is required to enable Company Portal as an authentication broker. Devices that run macOS must meet SSO plug-in requirements, including enrollment in mobile device management.
 - Sign-in with passkey in native apps with the SSO plug-in requires macOS 14.0 or later.
 
 #### Android

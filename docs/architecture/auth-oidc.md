@@ -45,7 +45,7 @@ In addition to authentication, the user can be asked for consent. Consent is the
 
 There is a need for user consent and for web sign in.
 
-![Architectural diagram](media/authentication-patterns/oidc-auth.png)
+![Architectural diagram](https://learn.microsoft.com/en-us/entra/architecture/media/authentication-patterns/oidc-auth.png)
 
 ## Components of system
 
@@ -56,8 +56,8 @@ There is a need for user consent and for web sign in.
 
 ## Implement OIDC with Microsoft Entra ID
 
-- [Integrating applications with Microsoft Entra ID](../identity/saas-apps/tutorial-list)
-- [Open Authorization (OAuth) 2.0 and OpenID Connect protocols on the Microsoft identity platform](../identity-platform/v2-protocols)
-- [Microsoft identity platform and OpenID Connect protocol](../identity-platform/v2-protocols-oidc)
-- [Web sign-in with OpenID Connect in Azure Active Directory B2C](/en-us/azure/active-directory-b2c/openid-connect)
-- [Secure your application by using OpenID Connect and Microsoft Entra ID](../identity-platform/v2-protocols-oidc)
+- [Integrating applications with Microsoft Entra ID](../identity/saas-apps/tutorial-list.md)
+- [Open Authorization (OAuth) 2.0 and OpenID Connect protocols on the Microsoft identity platform](../identity-platform/v2-protocols.md)
+- [Microsoft identity platform and OpenID Connect protocol](../identity-platform/v2-protocols-oidc.md)
+- [Web sign-in with OpenID Connect in Azure Active Directory B2C](https://learn.microsoft.com/en-us/azure/active-directory-b2c/openid-connect)
+- [Secure your application by using OpenID Connect and Microsoft Entra ID](../identity-platform/v2-protocols-oidc.md)

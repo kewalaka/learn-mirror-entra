@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Proxyclick single sign-on (SSO) enabled subscription.
 
@@ -58,18 +58,18 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra single sign-on in a test environment.
 
 - Proxyclick supports SP-initiated and IdP-initiated SSO.
-- Proxyclick supports [Automated user provisioning](proxyclick-provisioning-tutorial).
+- Proxyclick supports [Automated user provisioning](proxyclick-provisioning-tutorial.md).
 
 ## Add Proxyclick from the gallery
 
 To configure the integration of Proxyclick into Microsoft Entra ID, you need to add Proxyclick from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Proxyclick** in the search box.
 4. Select **Proxyclick** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Proxyclick
 
@@ -88,12 +88,12 @@ To configure and test Microsoft Entra SSO with Proxyclick, perform the following
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Proxyclick** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** dialog box, if you want to configure the application in IdP-initiated mode, perform the following steps.
 
     a. In the **Identifier** box, type a URL using the following pattern: `https://saml.proxyclick.com/init/<COMPANY_ID>`
@@ -108,27 +108,27 @@ Follow these steps to enable Microsoft Entra SSO.
     These values are placeholders. You need to use the actual Identifier,Reply URL and Sign on URL. Steps for getting these values are described later in this article.
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select the **Download** link next to **Certificate (Base64)**, per your requirements, and save the certificate on your computer:
 
-    ![Certificate download link](common/certificatebase64.png)
+    ![Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. In the **Set up Proxyclick** section, copy the appropriate URLs, based on your requirements:
 
-    ![Copy the configuration URLs](common/copy-configuration-urls.png)
+    ![Copy the configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Proxyclick SSO
 
 1. In a new web browser window, sign in to your Proxyclick company site as an admin.
 2. Select **Account & Settings**.
 
-    ![Select Account &amp; Settings.](media/proxyclick-tutorial/account.png)
+    ![Select Account &amp; Settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/proxyclick-tutorial/account.png)
 3. Scroll down to the **Integrations** section and select **SAML**.
 
-    ![Select SAML.](media/proxyclick-tutorial/settings.png)
+    ![Select SAML.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/proxyclick-tutorial/settings.png)
 4. In the **SAML** section, take the following steps.
 
-    ![SAML section](media/proxyclick-tutorial/configuration.png)
+    ![SAML section](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/proxyclick-tutorial/configuration.png)
 
     1. Copy the **SAML Consumer URL** value and paste it into the **Reply URL** box in the **Basic SAML Configuration** dialog box.
     2. Copy the **SAML SSO Redirect URL** value and paste it into the **Sign on URL** and **Identifier** boxes in the **Basic SAML Configuration** dialog box.
@@ -147,13 +147,13 @@ To create a user account, take these steps:
 1. Sign in to your Proxyclick company site as an admin.
 2. Select **Colleagues** at the top of the window.
 
-    ![Select Colleagues.](media/proxyclick-tutorial/user.png)
+    ![Select Colleagues.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/proxyclick-tutorial/user.png)
 3. Select **Add Colleague**.
 
-    ![Select Add Colleague.](media/proxyclick-tutorial/add-user.png)
+    ![Select Add Colleague.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/proxyclick-tutorial/add-user.png)
 4. In the **Add a colleague** section, take the following steps.
 
-    ![Add a colleague section.](media/proxyclick-tutorial/create-user.png)
+    ![Add a colleague section.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/proxyclick-tutorial/create-user.png)
 
     1. In the **Email** box, enter the email address of the user. In this case, **brittasimon@contoso.com**.
     2. In the **First Name** box, enter the first name of the user. In this case, **Britta**.
@@ -162,7 +162,7 @@ To create a user account, take these steps:
 
 Note
 
-Proxyclick also supports automatic user provisioning, you can find more details [here](proxyclick-provisioning-tutorial) on how to configure automatic user provisioning.
+Proxyclick also supports automatic user provisioning, you can find more details [here](proxyclick-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 

@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Migrate Embedded native authentication from V1 to V2 - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 **Authentication approach:** Embedded native authentication.
 
@@ -42,10 +42,10 @@ The Native Authentication API uses service-provided states, actions, and links t
 
 ## Prerequisites
 
-- An existing integration whose behavior you can compare with the [V1 API reference](reference-native-authentication-api-v1) and the [SDK library references](reference-native-authentication-api-v1#sdk-references) for your installed package.
-- A test application and user flow configured according to [Configure an application for native authentication](how-to-native-authentication-configure-app).
+- An existing integration whose behavior you can compare with the [V1 API reference](reference-native-authentication-api-v1.md) and the [SDK library references](reference-native-authentication-api-v1.md#sdk-references) for your installed package.
+- A test application and user flow configured according to [Configure an application for native authentication](how-to-native-authentication-configure-app.md).
 - Test users for each authentication method and policy your app uses, including password reset and additional authentication where configured.
-- The [V2 API contract](reference-native-authentication) and a way to inspect request methods, response states, and diagnostic IDs without recording credentials or tokens.
+- The [V2 API contract](reference-native-authentication.md) and a way to inspect request methods, response states, and diagnostic IDs without recording credentials or tokens.
 
 ## Identify the integration boundary
 
@@ -54,7 +54,7 @@ Separate native HTTP calls from browser-delegated authentication before changing
 1. Inventory calls to `/signup/v1.0/...`, `/resetpassword/v1.0/...`, `/oauth2/v2.0/initiate`, `/oauth2/v2.0/challenge`, `/oauth2/v2.0/introspect`, and V1 registration operations. Also inventory token requests using V1 grant types.
 2. If the app uses an SDK, identify its package version and native interfaces. Review the V2 entry points for your platform.
 3. Record the user flow, required attributes, API scopes, multifactor authentication (MFA) policies, registration requirements, browser fallback, and custom-header integrations that the app depends on.
-4. Compare those dependencies with the shared [method and journey matrix](../external-id/customers/concept-supported-features-customers#methods-and-journeys-by-approach). Choose the supported integration for each required capability before migrating it.
+4. Compare those dependencies with the shared [method and journey matrix](../external-id/customers/concept-supported-features-customers.md#methods-and-journeys-by-approach). Choose the supported integration for each required capability before migrating it.
 
 The `/oauth2/v2.0` segment identifies the OAuth endpoint used by both V1 and V2. Native V2 routes use `/api/v2.0`. Preserve returned paths, query strings, and opaque method identifiers rather than constructing the next operation.
 
@@ -70,7 +70,7 @@ If you use a custom domain, apply it consistently to OAuth authorization start, 
     - **Android:** Set `authorities[0].type` to `CIAM` and `authorities[0].authority_url` to the full service authority.
     - **iOS and macOS:** Create `MSALCIAMAuthority` with the full URL and pass it to `MSALNativeAuthPublicClientApplicationConfig(clientId:authority:challengeTypes:)`. Don't use the `tenantSubdomain` convenience initializer, which constructs the default login host.
     - **JavaScript:** Set `auth.authority` to the full service authority and `auth.knownAuthorities` to an array containing only the verified hostname.
-3. For JavaScript SDK calls from browser applications, configure a CORS proxy to handle cross-origin requests. See [Native authentication CORS concepts](concept-native-authentication-cors) for requirements and proxy configuration guidance.
+3. For JavaScript SDK calls from browser applications, configure a CORS proxy to handle cross-origin requests. See [Native authentication CORS concepts](concept-native-authentication-cors.md) for requirements and proxy configuration guidance.
 4. For direct HTTP integration, resolve relative returned links against the service authority. Before sending credentials or continuation tokens, reject an unexpected hostname or tenant path. If your browser integration uses proxy transport mapping, apply it only after validating the service destination.
 
 CORS and proxy configuration apply to cross-origin browser calls from SPAs with Embedded native authentication and BYO UX websites. Android and iOS apps using native HTTP transports call their configured service authority directly and don't need a CORS proxy. For these non-browser clients, retain the SDK's documented authority configuration if you don't use a custom domain. Validate returned links against the configured authority in either case.
@@ -85,7 +85,7 @@ Use the latest stable release of the Microsoft Authentication Library (MSAL) for
 | **iOS and macOS** | Use the latest stable release of [MSAL for iOS and macOS](https://github.com/AzureAD/microsoft-authentication-library-for-objc/releases). | `MSALNativeAuthPublicClientApplication` V2 entry points; scenario-specific parameter types, shared `MSALNativeAuthFlowDelegate`, and typed per-state delegates. |
 | **JavaScript and TypeScript** | [MSAL for JavaScript releases](https://github.com/AzureAD/microsoft-authentication-library-for-js/releases) (`@azure/msal-browser`). | `ICustomAuthPublicClientApplicationV2` with `signInV2`, `signUpV2`, and `resetPasswordV2`; use the matching V2 input, result, and state types. |
 
-Display only methods returned for the transaction. Use the shared [method and journey matrix](../external-id/customers/concept-supported-features-customers#methods-and-journeys-by-approach) for service capabilities, then check the selected SDK implementation:
+Display only methods returned for the transaction. Use the shared [method and journey matrix](../external-id/customers/concept-supported-features-customers.md#methods-and-journeys-by-approach) for service capabilities, then check the selected SDK implementation:
 
 - **Android:** Email and SMS strong-auth registration, activation-code submission, and resend are implemented. Other enrollment channels aren't implemented.
 - **Apple:** Registration, verification, and MFA resend have implementations. Use the returned states to identify the methods available for the current transaction.
@@ -95,7 +95,7 @@ Display only methods returned for the transaction. Use the shared [method and jo
 
 Keep the existing client factory, but replace V1 parameter objects with `NativeAuthSignInParametersV2`, `NativeAuthSignUpParametersV2`, and `NativeAuthResetPasswordParametersV2`. Pass them to `signInV2`, `signUpV2`, and `resetPasswordV2`. Select V2 through these entry points, not a configuration flag.
 
-For Kotlin examples, see [Use embedded native authentication V2 in an Android app](how-to-native-authentication-android). The [Android sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-android-sample) demonstrates V1 and V2 journeys.
+For Kotlin examples, see [Use embedded native authentication V2 in an Android app](how-to-native-authentication-android.md). The [Android sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-android-sample) demonstrates V1 and V2 journeys.
 
 - Dispatch `NativeAuthResultV2` after every entry point and continuation. Retain the returned `nextState`.
 - Handle `AuthMethodSelectionRequired` by showing the returned `authMethods` and passing the user's choice to `nextState.selectAuthMethod(method)`.
@@ -109,7 +109,7 @@ For Kotlin examples, see [Use embedded native authentication V2 in an Android ap
 
 Use `MSALNativeAuthSignInParametersV2`, `MSALNativeAuthSignUpParametersV2`, and `MSALNativeAuthResetPasswordParametersV2` with their respective V2 entry points.
 
-For Swift examples, see [Use embedded native authentication V2 in an iOS app](how-to-native-authentication-ios). The [iOS sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-ios-sample) demonstrates V1 and V2 journeys. Follow the sample's setup instructions for its platform requirements.
+For Swift examples, see [Use embedded native authentication V2 in an iOS app](how-to-native-authentication-ios.md). The [iOS sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-ios-sample) demonstrates V1 and V2 journeys. Follow the sample's setup instructions for its platform requirements.
 
 - Implement `MSALNativeAuthFlowDelegate` and each required per-state protocol. The callback handler needs to conform to the corresponding state protocol.
 - Handle `onFlowCompleted(result:scenario:)` and `onFlowError(error:scenario:)`. Missing state-protocol implementation produces `isNotImplemented`.
@@ -120,7 +120,7 @@ For Swift examples, see [Use embedded native authentication V2 in an iOS app](ho
 
 ### JavaScript migration
 
-The factory remains `CustomAuthPublicClientApplication.create(customAuthConfig)` and returns `ICustomAuthPublicClientApplicationV2`. The [JavaScript SDK overview](concept-native-authentication-javascript-sdk) describes the shared state and error contract. The [unified JavaScript samples](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/c599ab8c02caa0e7fa63232b9745a6db598ca781/typescript/native-auth) demonstrate the matching V2 interfaces in React Next.js and Angular.
+The factory remains `CustomAuthPublicClientApplication.create(customAuthConfig)` and returns `ICustomAuthPublicClientApplicationV2`. The [JavaScript SDK overview](concept-native-authentication-javascript-sdk.md) describes the shared state and error contract. The [unified JavaScript samples](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/c599ab8c02caa0e7fa63232b9745a6db598ca781/typescript/native-auth) demonstrate the matching V2 interfaces in React Next.js and Angular.
 
 - Replace V1 entry points with `signInV2`, `signUpV2`, and `resetPasswordV2`, passing the intended scopes and claims.
 - Check `result.isFailed()` before inspecting state. Then use `result.isState("stateName")` and retain `result.state`.
@@ -130,9 +130,9 @@ The factory remains `CustomAuthPublicClientApplication.create(customAuthConfig)`
 - Register a returned method through `AuthMethodRegistrationRequiredStateV2.selectAuthMethod(method, verificationContact)`. Activate it through `AuthMethodVerificationRequiredStateV2.submitChallenge(code)`, or request another activation code with `resendChallenge()`.
 - When sign-up or password reset returns `signInContinuation`, call `result.state.signIn()` without arguments. The SDK retains the original authorization context; don't pass replacement scopes or claims to the continuation.
 
-Follow the [React quickstart](quickstart-native-authentication#get-the-sample) to set up the sample, configure the custom-domain edge, and select V2. The sample uses the SDK's default scopes without custom claims; supply any required scopes and claims when starting your own journey.
+Follow the [React quickstart](quickstart-native-authentication.md#get-the-sample) to set up the sample, configure the custom-domain edge, and select V2. The sample uses the SDK's default scopes without custom claims; supply any required scopes and claims when starting your own journey.
 
-For browser integrations, the CORS proxy must accept tenant-prefixed service paths and preserve query strings. See [service authority and proxy transport](concept-native-authentication-cors#service-authority-and-proxy-transport).
+For browser integrations, the CORS proxy must accept tenant-prefixed service paths and preserve query strings. See [service authority and proxy transport](concept-native-authentication-cors.md#service-authority-and-proxy-transport).
 
 ### Plan the migration rollout
 
@@ -155,7 +155,7 @@ Update your transport layer and orchestration together to implement the V2 reque
 
 | Integration point | V1 | V2 |
 | --- | --- | --- |
-| **Authorization start** | Start a journey directly, for example `/signup/v1.0/start` or `/oauth2/v2.0/initiate`. | `POST /{tenant}/oauth2/v2.0/authorize-challenge` with form-encoded inputs. Use the [shared reference](reference-native-authentication) for the parameters supported by this request. |
+| **Authorization start** | Start a journey directly, for example `/signup/v1.0/start` or `/oauth2/v2.0/initiate`. | `POST /{tenant}/oauth2/v2.0/authorize-challenge` with form-encoded inputs. Use the [shared reference](reference-native-authentication.md) for the parameters supported by this request. |
 | **Interaction required** | Journey-specific continuation and challenge responses. | Initial HTTP `401` with `InsufficientAuthorization`, `continuation_token`, and enabled `sign_in`, `sign_up`, or `reset_password` links is an interaction response, not necessarily a terminal failure. |
 | **Native request encoding** | Form-encoded journey requests. | JSON for `/api/v2.0/...`; request the HAL representation with `Accept: application/hal+json`. OAuth endpoints remain form-encoded. |
 | **Continuation field** | `continuation_token`. | `continuationToken` in native JSON; `continuation_token` at the OAuth authorization-challenge boundary. |
@@ -165,7 +165,7 @@ Update your transport layer and orchestration together to implement the V2 reque
 | **Finish authentication** | V1 token grant depends on the flow, including `password`, `oob`, `mfa_oob`, or `continuation_token`. | Follow `continue` to resume authorization, obtain a code, then use `grant_type=authorization_code` at the token endpoint. |
 | **Native errors** | Flat OAuth-style `error`, `suberror`, and diagnostic fields. | Native errors have an `error` object with `code`, `message`, diagnostic fields, and optional `innerError`; OAuth endpoint errors retain their OAuth shape. |
 
-For browser applications, review edge routes and permitted HTTP methods as well as encoding. V2 password update uses `PUT`; other V2 operations include `POST`. See [Native authentication CORS concepts](concept-native-authentication-cors) for the shared requirements. The [local proxy guidance](how-to-native-authentication-cors-local) covers custom HTTP clients, not the SDK quickstart's edge route.
+For browser applications, review edge routes and permitted HTTP methods as well as encoding. V2 password update uses `PUT`; other V2 operations include `POST`. See [Native authentication CORS concepts](concept-native-authentication-cors.md) for the shared requirements. The [local proxy guidance](how-to-native-authentication-cors-local.md) covers custom HTTP clients, not the SDK quickstart's edge route.
 
 ## Migrate each journey
 
@@ -186,7 +186,7 @@ Follow the returned `sign_in` link and submit `username` with `continuationToken
 - Use the returned `codeLength` and masked `hint` for OTP UI instead of hard-coding a code length or displaying an unmasked identifier.
 - Process additional challenge/verification actions when policy requires another factor. A successful first-factor verification isn't proof that token issuance is next.
 
-See the [sign-in reference](reference-native-authentication-sign-in) for request and response details.
+See the [sign-in reference](reference-native-authentication-sign-in.md) for request and response details.
 
 ### Sign-up and attributes
 
@@ -200,7 +200,7 @@ Follow the returned `sign_up` link with `continuationToken`. The user flow selec
 | The app assumes a single attribute form followed by verification. | Handle repeated `collectAttributes` and `verify` actions. Submit only attributes requested by the current response, then use the next response to determine the next action. |
 | The app explicitly starts every email challenge. | When attribute submission returns `action: verify`, the OTP has already been sent. Use the advertised `resend` link only when another code is needed. |
 
-Supply all required attributes before completion. Apply V2's descriptor and collection rules to optional values. See [User attributes](concept-native-authentication-user-attributes) and the [sign-up reference](reference-native-authentication-sign-up).
+Supply all required attributes before completion. Apply V2's descriptor and collection rules to optional values. See [User attributes](concept-native-authentication-user-attributes.md) and the [sign-up reference](reference-native-authentication-sign-up.md).
 
 ### Password reset
 
@@ -212,7 +212,7 @@ Follow the returned `reset_password` link, then use the advertised method operat
 4. Follow `poll` with `POST` while the service requests polling. Wait for the current response's `pollInterval` before each request, as described in the password-reset reference.
 5. On `state: continue`, resume authorization. Don't interpret the first update response as a completed reset or submit a V1 `continuation_token` token grant.
 
-The V2 flow replaces V1's `/resetpassword/v1.0/submit` and `/poll_completion` plus `status` handling. Use the [password-reset reference](reference-native-authentication-password-reset) for the V2 contract.
+The V2 flow replaces V1's `/resetpassword/v1.0/submit` and `/poll_completion` plus `status` handling. Use the [password-reset reference](reference-native-authentication-password-reset.md) for the V2 contract.
 
 Recovery can also start within sign-in by following a password method's `recover` link with only the current continuation token. Don't resubmit the username or password or start another authorization transaction. Recovery supports email and SMS one-time passcodes.
 
@@ -220,7 +220,7 @@ Recovery can also start within sign-in by following a password method's `recover
 
 V1 uses `mfa_required` and `registration_required` capability declarations and token suberrors. V2 uses returned methods and actions for additional authentication.
 
-The direct API supports inline email and SMS registration. The [enrollment contract](reference-native-authentication#authentication-method-enrollment) defines `enroll` and `activate`. Phone registration uses `type: phone` with an advertised `sms` channel; an existing SMS verification method uses `type: sms`. Follow the operations advertised for the transaction. For registration and resend interfaces, see SDK compatibility.
+The direct API supports inline email and SMS registration. The [enrollment contract](reference-native-authentication.md#authentication-method-enrollment) defines `enroll` and `activate`. Phone registration uses `type: phone` with an advertised `sms` channel; an existing SMS verification method uses `type: sms`. Follow the operations advertised for the transaction. For registration and resend interfaces, see SDK compatibility.
 
 ## Replace token acquisition and failure handling
 
@@ -232,7 +232,7 @@ Complete authorization only after the service indicates that the native journey 
 4. Use the resulting access token only for its intended resource. Token fields depend on the initial scopes; a refresh token requires `offline_access` on the initial authorization request.
 5. Update error handling to distinguish initial `InsufficientAuthorization`, recoverable input errors, invalid/expired transactions, throttling, and browser-required errors. Use stable error codes rather than localized messages.
 
-Handle both native `state: redirect` and the separate OAuth `invalid_grant` / `web_redirect_required` signal. Also handle a required response the app can't interpret. Unknown optional fields alone aren't a reason to fall back. See [Web fallback](concept-native-authentication-web-fallback).
+Handle both native `state: redirect` and the separate OAuth `invalid_grant` / `web_redirect_required` signal. Also handle a required response the app can't interpret. Unknown optional fields alone aren't a reason to fall back. See [Web fallback](concept-native-authentication-web-fallback.md).
 
 Offer a separately configured browser sign-in when your application has a supported integration, or show a clear failure. A new browser sign-in restarts authentication; it doesn't continue native progress.
 
@@ -240,7 +240,7 @@ Offer a separately configured browser sign-in when your application has a suppor
 
 Verify each supported journey against your test tenant before replacing the existing implementation:
 
-1. Prepare the test configuration and implement the V2 operations from the API references, or use the [SDK quickstart](quickstart-native-authentication) for the React Next.js sample.
+1. Prepare the test configuration and implement the V2 operations from the API references, or use the [SDK quickstart](quickstart-native-authentication.md) for the React Next.js sample.
 2. Run the cases below for every method and policy the app supports.
 3. Check that no migrated journey still submits V1 grant types or calls V1-only journey endpoints.
 4. Review redacted diagnostics and the user-visible outcome. Don't record passwords, OTPs, continuation tokens, authorization codes, or security tokens in test output.

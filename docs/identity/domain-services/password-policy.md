@@ -50,12 +50,12 @@ To complete this article, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
+    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
     - The managed domain must have been created using the Resource Manager deployment model.
 - A Windows Server management VM that is joined to the managed domain.
-    - If needed, complete the tutorial to [create a management VM](tutorial-create-management-vm).
+    - If needed, complete the tutorial to [create a management VM](tutorial-create-management-vm.md).
 - A user account that's a member of the *Microsoft Entra DC administrators* group in your Microsoft Entra tenant.
 
 ## Default password policy settings
@@ -64,8 +64,8 @@ Fine-grained password policies (FGPPs) let you apply specific restrictions for p
 
 For more information about password policies and using the Active Directory Administration Center, see the following articles:
 
-- [Learn about fine-grained password policies](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc770394%28v=ws.10%29)
-- [Configure fine-grained password policies using AD Administration Center](/en-us/windows-server/identity/ad-ds/get-started/adac/introduction-to-active-directory-administrative-center-enhancements--level-100-#fine_grained_pswd_policy_mgmt)
+- [Learn about fine-grained password policies](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc770394%28v=ws.10%29)
+- [Configure fine-grained password policies using AD Administration Center](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/introduction-to-active-directory-administrative-center-enhancements--level-100-#fine_grained_pswd_policy_mgmt)
 
 Policies are distributed through group association in a managed domain, and any changes you make are applied at the next user sign-in. Changing the policy doesn't unlock a user account that's already locked out.
 
@@ -107,14 +107,14 @@ Note
 
 To create a custom password policy in a managed domain, you must be signed in to a user account that's a member of the *AAD DC Administrators* group.
 
-1. From the Start screen, select **Administrative Tools**. A list of available management tools is shown that were installed in the tutorial to [create a management VM](tutorial-create-management-vm).
+1. From the Start screen, select **Administrative Tools**. A list of available management tools is shown that were installed in the tutorial to [create a management VM](tutorial-create-management-vm.md).
 2. To create and manage OUs, select **Active Directory Administrative Center** from the list of administrative tools.
 3. In the left pane, choose your managed domain, such as *aaddscontoso.com*.
 4. Open the **System** container, then the **Password Settings Container**.
 
     A built-in password policy for the managed domain is shown. You can't modify this built-in policy. Instead, create a custom password policy to override the default policy.
 
-    ![Create a password policy in the Active Directory Administrative Center](media/password-policy/create-password-policy-adac.png)
+    ![Create a password policy in the Active Directory Administrative Center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/password-policy/create-password-policy-adac.png)
 5. In the **Tasks** panel on the right, select **New &gt; Password Settings**.
 6. In the **Create Password Settings** dialog, enter a name for the policy, such as *MyCustomFGPP*.
 7. When multiple password policies exist, the policy with the highest precedence, or priority, is applied to a user. The lower the number, the higher the priority. The default password policy has a priority of *200*.
@@ -122,15 +122,15 @@ To create a custom password policy in a managed domain, you must be signed in to
     Set the precedence for your custom password policy to override the default, such as *1*.
 8. Edit other password policy settings as desired. Account lockout settings apply to all users, but only take effect within the managed domain and not in Microsoft Entra itself.
 
-    ![Create a custom fine-grained password policy](media/password-policy/custom-fgpp.png)
+    ![Create a custom fine-grained password policy](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/password-policy/custom-fgpp.png)
 9. Uncheck **Protect from accidental deletion**. If this option is selected, you can't save the FGPP.
 10. In the **Directly Applies To** section, select the **Add** button. In the **Select Users or Groups** dialog, select the **Locations** button.
 
-    ![Select the users and groups to apply the password policy to](media/password-policy/fgpp-applies-to.png)
+    ![Select the users and groups to apply the password policy to](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/password-policy/fgpp-applies-to.png)
 11. In the **Locations** dialog, expand the domain name, such as *aaddscontoso.com*, then select an OU, such as **AADDC Users**. If you have a custom OU that contains a group of users you wish to apply, select that OU.
 
-    ![Select the OU that the group belongs to](media/password-policy/fgpp-container.png)
+    ![Select the OU that the group belongs to](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/password-policy/fgpp-container.png)
 12. Type the name of the user or group you wish to apply the policy to. Select **Check Names** to validate the account.
 
-    ![Search for and select the group to apply FGPP](media/password-policy/fgpp-apply-group.png)
+    ![Search for and select the group to apply FGPP](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/password-policy/fgpp-apply-group.png)
 13. Click **OK** to save your custom password policy.

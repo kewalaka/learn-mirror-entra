@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Contentstack single sign-on (SSO) enabled subscription.
 
@@ -64,12 +64,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Contentstack into Microsoft Entra ID, you need to add Contentstack from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Contentstack** in the search box.
 4. Select **Contentstack** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Contentstack
 
@@ -88,25 +88,25 @@ To configure and test Microsoft Entra SSO with Contentstack, perform the followi
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator) and browse to **Entra ID** &gt; **Enterprise apps**.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) and browse to **Entra ID** &gt; **Enterprise apps**.
 2. Now select **+ New Application** and search for Contentstack then select **Create**. Once created, now go to **Setup single sign on** or select the **Single sign-on** link from the left menu.
 
-    ![Screenshot shows the new application creation.](media/contentstack-tutorial/create.png)
+    ![Screenshot shows the new application creation.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/create.png)
 3. Next, on the **Select a single sign-on method** page, select **SAML**.
 
-    ![Screenshot shows how to select a single sign-on method.](media/contentstack-tutorial/single.png)
+    ![Screenshot shows how to select a single sign-on method.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/single.png)
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows how to edit Basic SAML Configuration.](media/contentstack-tutorial/edit.png)
+    ![Screenshot shows how to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/edit.png)
 5. In the **Basic SAML Configuration** section, you need to perform a few steps. To obtain the information necessary for these steps, you first need to go to the Contentstack application and create **SSO Name** and **ACS URL** in the following manner:
 
     a. Log in to your Contentstack account, go to the Organization Settings page, and select the **Single Sign-On** tab.
 
-    ![Screenshot shows the steps for Basic SAML Configuration.](media/contentstack-tutorial/page.png)
+    ![Screenshot shows the steps for Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/page.png)
 
     b. Enter an **SSO Name** of your choice, and select **Create**.
 
-    ![Screenshot shows how to enter or create name.](media/contentstack-tutorial/names.png)
+    ![Screenshot shows how to enter or create name.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/names.png)
 
     Note
 
@@ -114,25 +114,25 @@ Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin ce
 
     c. When you select **Create**, this will generate the **Assertion Consumer Service URL** or ACS URL, and other details such as **Entity ID**, **Attributes**, and **NameID Format**.
 
-    ![Screenshot shows generating the values to configure.](media/contentstack-tutorial/value.png)
+    ![Screenshot shows generating the values to configure.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/value.png)
 6. Back in the **Basic SAML Configuration** section, paste the **Entity ID** and the **ACS URL** generated in the above set of steps, against the **Identifier (Entity ID)** and **Reply URL** sections respectively, and save the entries.
 
     1. In the **Identifier** text box, paste the **Entity ID** value, which you have copied from Contentstack.
 
-        ![Screenshot shows how to paste the Identifier value.](media/contentstack-tutorial/entity.png)
+        ![Screenshot shows how to paste the Identifier value.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/entity.png)
     2. In the **Reply URL** text box, paste the **ACS URL**, which you have copied from Contentstack.
 
-        ![Screenshot shows how to paste the Reply URL.](media/contentstack-tutorial/reply.png)
+        ![Screenshot shows how to paste the Reply URL.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/reply.png)
 7. This is an optional step. If you wish to configure the application in SP-initiated mode, enter the Sign-on URL against the Sign-on URL section:
 
-    ![Screenshot shows how to paste the Sign on URL.](media/contentstack-tutorial/optional.png)
+    ![Screenshot shows how to paste the Sign on URL.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/optional.png)
 
     Note
 
-    You find the **SSO One-Select URL** (that is, the Sign on URL) when you complete configuring Contentstack SSO. ![Screenshot shows how to enable the access page.](media/contentstack-tutorial/click.png)
+    You find the **SSO One-Select URL** (that is, the Sign on URL) when you complete configuring Contentstack SSO. ![Screenshot shows how to enable the access page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/click.png)
 8. Contentstack application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![Screenshot shows the image of attributes configuration.](media/contentstack-tutorial/claims.png)
+    ![Screenshot shows the image of attributes configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/claims.png)
 9. In addition to above, Contentstack application expects a few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements. This is an optional step.
 
     | Name | Source Attribute |
@@ -141,17 +141,17 @@ Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin ce
 
     Note
 
-    Please select [here](../../identity-platform/howto-add-app-roles-in-apps#app-roles-ui) to know how to configure Role in Microsoft Entra ID.
+    Please select [here](../../identity-platform/howto-add-app-roles-in-apps.md#app-roles-ui) to know how to configure Role in Microsoft Entra ID.
 10. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/certificatebase64.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 11. On the **Set up Contentstack** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Screenshot shows to copy configuration URLs.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration URLs.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Contentstack SSO
 
@@ -161,17 +161,17 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
     1. Enter a valid **SSO Name** of your choice and select **Create**.
 
-        ![Screenshot shows settings of the configuration.](media/contentstack-tutorial/name.png)
+        ![Screenshot shows settings of the configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/name.png)
 
         Note
 
         For example, if your company name is “Acme, Inc.” enter “acme” here. This name is used as one of the login credentials by the organization users while signing in. The SSO Name can contain only alphabets (in lowercase), numbers (0-9), and/or hyphens (-).
     2. When you select **Create**, this will generate the **Assertion Consumer Service URL** or ACS URL, and other details such as **Entity ID**, **Attributes**, and **NameID Format** and select **Next**.
 
-        ![Screenshot shows the configuration values.](media/contentstack-tutorial/values.png)
+        ![Screenshot shows the configuration values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/values.png)
 4. Navigate to **Idp Configuration** tab and perform the following steps:
 
-    ![Screenshot shows the login values from Identity.](media/contentstack-tutorial/admin.png)
+    ![Screenshot shows the login values from Identity.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/admin.png)
 
     1. In the **Single Sign-On Url** textbox, paste the **Login URL**, which you have copied from the Microsoft Entra admin center.
     2. Open the downloaded **Certificate (Base64)** from Microsoft Entra admin center and upload into the **Certificate** field.
@@ -183,11 +183,11 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     You only be able to view and perform this step if IdP Role Mapping is part of your Contentstack plan.
 6. In the **User Management** section of Contentstack's SSO Setup page, you see [**Strict Mode**](https://www.contentstack.com/docs/developers/single-sign-on/set-up-sso-in-contentstack#strict-mode) (authorize access to organization users only via SSO login) and [**Session Timeout**](https://www.contentstack.com/docs/developers/single-sign-on/set-up-sso-in-contentstack#session-timeout) (define session duration for a user signed in through SSO). Below these options, you also see the [**Advanced Settings**](https://www.contentstack.com/docs/developers/single-sign-on/set-up-sso-in-contentstack#advanced-settings) option.
 
-    ![Screenshot shows User Management section.](media/contentstack-tutorial/manage.png)
+    ![Screenshot shows User Management section.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/manage.png)
 7. Select the **Advanced Settings** to expand the IdP Role Mapping section to map IdP roles to Contentstack. This is an optional step.
 8. In the **Add Role Mapping** section, select the **+ ADD ROLE MAPPING** link to add the mapping details of an IdP role which includes the following details:
 
-    ![Screenshot shows how to add the mapping details.](media/contentstack-tutorial/roles.png)
+    ![Screenshot shows how to add the mapping details.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/roles.png)
 
     1. In the **IdP Role Identifier**, enter the IdP group/role identifier (for example, "developers"), which you can use the value from your manifest.
     2. For the **Organization Roles**, select either **Admin** or **Member** role to the mapped group/role.
@@ -205,13 +205,13 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     3. Sign in to your account and if you're able to sign in to your IdP, your test is successful.
     4. On successful connection, you see a success message as follows.
 
-    ![Screenshot shows the successful test connection.](media/contentstack-tutorial/success.png)
+    ![Screenshot shows the successful test connection.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/success.png)
 10. Once you have tested your SSO settings, select **Enable SSO** to enable SSO for your Contentstack organization.
 
-    ![Screenshot shows the enable testing section.](media/contentstack-tutorial/test.png)
+    ![Screenshot shows the enable testing section.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/test.png)
 11. Once this is enabled, users can access the organization through SSO. If needed, you can also **Disable SSO** from this page as well.
 
-    ![Screenshot shows disabling the access page.](media/contentstack-tutorial/access.png)
+    ![Screenshot shows disabling the access page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/contentstack-tutorial/access.png)
 
 ### Create Contentstack test user
 

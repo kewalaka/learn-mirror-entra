@@ -43,7 +43,7 @@ This article shows you how to enable Domain Services using PowerShell.
 
 Note
 
-We recommend that you use the Azure Az PowerShell module to interact with Azure. See [Install Azure PowerShell](/en-us/powershell/azure/install-azure-powershell) to get started. To learn how to migrate to the Az PowerShell module, see [Migrate Azure PowerShell from AzureRM to Az](/en-us/powershell/azure/migrate-from-azurerm-to-az).
+We recommend that you use the Azure Az PowerShell module to interact with Azure. See [Install Azure PowerShell](https://learn.microsoft.com/en-us/powershell/azure/install-azure-powershell) to get started. To learn how to migrate to the Az PowerShell module, see [Migrate Azure PowerShell from AzureRM to Az](https://learn.microsoft.com/en-us/powershell/azure/migrate-from-azurerm-to-az).
 
 ## Prerequisites
 
@@ -51,13 +51,13 @@ To complete this article, you need the following resources:
 
 - Install and configure Azure PowerShell.
 
-    - If needed, follow the instructions to [install the Azure PowerShell module and connect to your Azure subscription](/en-us/powershell/azure/install-azure-powershell).
-    - Make sure that you sign in to your Azure subscription using the [Connect-AzAccount](/en-us/powershell/module/az.accounts/connect-azaccount) cmdlet.
+    - If needed, follow the instructions to [install the Azure PowerShell module and connect to your Azure subscription](https://learn.microsoft.com/en-us/powershell/azure/install-azure-powershell).
+    - Make sure that you sign in to your Azure subscription using the [Connect-AzAccount](https://learn.microsoft.com/en-us/powershell/module/az.accounts/connect-azaccount) cmdlet.
 - Install and configure MS Graph PowerShell.
 
-    - If needed, follow the instructions to [install the MS Graph PowerShell module and connect to Microsoft Entra ID](/en-us/powershell/microsoftgraph/installation).
-        - Make sure that you sign in to your Microsoft Entra tenant using the [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) cmdlet.
-- A [Global Administrator](../role-based-access-control/permissions-reference#global-administrator) is needed to manage this feature.
+    - If needed, follow the instructions to [install the MS Graph PowerShell module and connect to Microsoft Entra ID](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
+        - Make sure that you sign in to your Microsoft Entra tenant using the [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) cmdlet.
+- A [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) is needed to manage this feature.
 - *Contributor* privileges for the Azure subscription are required for this feature.
 
     Important
@@ -74,7 +74,7 @@ Domain Services requires a service principal to authenticate and communicate and
 
 First, create a Microsoft Entra service principal by using a specific application ID named *Domain Controller Services*. The ID value is *2565bd9d-da50-47d4-8b85-4c97f669dc36* for global Azure and *6ba9a5d4-8456-4118-b521-9c5ca10cdf84* for other Azure clouds. Don't change this application ID.
 
-Create a Microsoft Entra service principal using the [New-MgServicePrincipal](/en-us/powershell/module/microsoft.graph.applications/new-mgserviceprincipal) cmdlet:
+Create a Microsoft Entra service principal using the [New-MgServicePrincipal](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/new-mgserviceprincipal) cmdlet:
 
 ```powershell
 New-MgServicePrincipal -AppId "2565bd9d-da50-47d4-8b85-4c97f669dc36"
@@ -82,7 +82,7 @@ New-MgServicePrincipal -AppId "2565bd9d-da50-47d4-8b85-4c97f669dc36"
 
 Now create a Microsoft Entra group named *AAD DC Administrators*. Users added to this group are then granted permissions to perform administration tasks on the managed domain.
 
-First, get the *AAD DC Administrators* group object ID using the [Get-MgGroup](/en-us/powershell/module/microsoft.graph.groups/get-mggroup) cmdlet. If the group doesn't exist, create it with the *AAD DC Administrators* group using the [New-MgGroup](/en-us/powershell/module/microsoft.graph.groups/new-mggroup) cmdlet:
+First, get the *AAD DC Administrators* group object ID using the [Get-MgGroup](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/get-mggroup) cmdlet. If the group doesn't exist, create it with the *AAD DC Administrators* group using the [New-MgGroup](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/new-mggroup) cmdlet:
 
 ```powershell
 # First, retrieve the object ID of the 'AAD DC Administrators' group.
@@ -101,7 +101,7 @@ if (!$GroupObject) {
 }
 ```
 
-With the *AAD DC Administrators* group created, get the desired user's object ID using the [Get-MgUser](/en-us/powershell/module/microsoft.graph.users/get-mguser) cmdlet, then add the user to the group using the [New-MgGroupMemberByRef](/en-us/powershell/module/microsoft.graph.groups/new-mggroupmemberbyref) cmdlet.
+With the *AAD DC Administrators* group created, get the desired user's object ID using the [Get-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/get-mguser) cmdlet, then add the user to the group using the [New-MgGroupMemberByRef](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/new-mggroupmemberbyref) cmdlet.
 
 In the following example, the user object ID for the account with a UPN of `admin@contoso.onmicrosoft.com`. Replace this user account with the UPN of the user you wish to add to the *AAD DC Administrators* group:
 
@@ -117,13 +117,13 @@ New-MgGroupMember -GroupId $GroupObject.Id -DirectoryObjectId $UserObjectId.Id
 
 ## Create network resources
 
-First, register the Microsoft Entra Domain Services resource provider using the [Register-AzResourceProvider](/en-us/powershell/module/az.resources/register-azresourceprovider) cmdlet:
+First, register the Microsoft Entra Domain Services resource provider using the [Register-AzResourceProvider](https://learn.microsoft.com/en-us/powershell/module/az.resources/register-azresourceprovider) cmdlet:
 
 ```azurepowershell
 Register-AzResourceProvider -ProviderNamespace Microsoft.AAD
 ```
 
-Next, create a resource group using the [New-AzResourceGroup](/en-us/powershell/module/az.resources/new-azresourcegroup) cmdlet. In the following example, the resource group is named *myResourceGroup* and is created in the *westus* region. Use your own name and desired region:
+Next, create a resource group using the [New-AzResourceGroup](https://learn.microsoft.com/en-us/powershell/module/az.resources/new-azresourcegroup) cmdlet. In the following example, the resource group is named *myResourceGroup* and is created in the *westus* region. Use your own name and desired region:
 
 ```azurepowershell
 $ResourceGroupName = "myResourceGroup"
@@ -137,7 +137,7 @@ New-AzResourceGroup `
 
 Create the virtual network and subnets for Microsoft Entra Domain Services. Two subnets are created - one for *DomainServices*, and one for *Workloads*. Domain Services is deployed into the dedicated *DomainServices* subnet. Don't deploy other applications or workloads into this subnet. Use the separate *Workloads* or other subnets for the rest of your VMs.
 
-Create the subnets using the [New-AzVirtualNetworkSubnetConfig](/en-us/powershell/module/az.network/new-azvirtualnetworksubnetconfig) cmdlet, then create the virtual network using the [New-AzVirtualNetwork](/en-us/powershell/module/az.network/new-azvirtualnetwork) cmdlet.
+Create the subnets using the [New-AzVirtualNetworkSubnetConfig](https://learn.microsoft.com/en-us/powershell/module/az.network/new-azvirtualnetworksubnetconfig) cmdlet, then create the virtual network using the [New-AzVirtualNetwork](https://learn.microsoft.com/en-us/powershell/module/az.network/new-azvirtualnetwork) cmdlet.
 
 ```azurepowershell
 $VnetName = "myVnet"
@@ -164,9 +164,9 @@ $Vnet= New-AzVirtualNetwork `
 
 ### Create a network security group
 
-Domain Services needs a network security group to secure the ports needed for the managed domain and block all other incoming traffic. A [network security group (NSG)](/en-us/azure/virtual-network/network-security-groups-overview) contains a list of rules that allow or deny network traffic to traffic in an Azure virtual network. In Domain Services, the network security group acts as an extra layer of protection to lock down access to the managed domain. To view the ports required, see [Network security groups and required ports](network-considerations#network-security-groups-and-required-ports).
+Domain Services needs a network security group to secure the ports needed for the managed domain and block all other incoming traffic. A [network security group (NSG)](https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview) contains a list of rules that allow or deny network traffic to traffic in an Azure virtual network. In Domain Services, the network security group acts as an extra layer of protection to lock down access to the managed domain. To view the ports required, see [Network security groups and required ports](network-considerations.md#network-security-groups-and-required-ports).
 
-The following PowerShell cmdlets use [New-AzNetworkSecurityRuleConfig](/en-us/powershell/module/az.network/new-aznetworksecurityruleconfig) to create the rules, then [New-AzNetworkSecurityGroup](/en-us/powershell/module/az.network/new-aznetworksecuritygroup) to create the network security group. The network security group and rules are then associated with the virtual network subnet using the [Set-AzVirtualNetworkSubnetConfig](/en-us/powershell/module/az.network/set-azvirtualnetworksubnetconfig) cmdlet.
+The following PowerShell cmdlets use [New-AzNetworkSecurityRuleConfig](https://learn.microsoft.com/en-us/powershell/module/az.network/new-aznetworksecurityruleconfig) to create the rules, then [New-AzNetworkSecurityGroup](https://learn.microsoft.com/en-us/powershell/module/az.network/new-aznetworksecuritygroup) to create the network security group. The network security group and rules are then associated with the virtual network subnet using the [Set-AzVirtualNetworkSubnetConfig](https://learn.microsoft.com/en-us/powershell/module/az.network/set-azvirtualnetworksubnetconfig) cmdlet.
 
 ```azurepowershell
 $NSGName = "dsNSG"
@@ -214,13 +214,13 @@ $vnet | Set-AzVirtualNetwork
 
 ## Create a managed domain
 
-Now let's create a managed domain. Set your Azure subscription ID, and then provide a name for the managed domain, such as *dscontoso.com*. You can get your subscription ID using the [Get-AzSubscription](/en-us/powershell/module/az.accounts/get-azsubscription) cmdlet.
+Now let's create a managed domain. Set your Azure subscription ID, and then provide a name for the managed domain, such as *dscontoso.com*. You can get your subscription ID using the [Get-AzSubscription](https://learn.microsoft.com/en-us/powershell/module/az.accounts/get-azsubscription) cmdlet.
 
 If you choose a region that supports Availability Zones, the Domain Services resources are distributed across zones for redundancy.
 
 Availability Zones are unique physical locations within an Azure region. Each zone is made up of one or more datacenters equipped with independent power, cooling, and networking. To ensure resiliency, there's a minimum of three separate zones in all enabled regions.
 
-There's nothing for you to configure for Domain Services to be distributed across zones. The Azure platform automatically handles the zone distribution of resources. For more information and to see region availability, see [What are Availability Zones in Azure?](/en-us/azure/reliability/availability-zones-overview).
+There's nothing for you to configure for Domain Services to be distributed across zones. The Azure platform automatically handles the zone distribution of resources. For more information and to see region availability, see [What are Availability Zones in Azure?](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview).
 
 ```azurepowershell
 $AzureSubscriptionId = "YOUR_AZURE_SUBSCRIPTION_ID"
@@ -248,13 +248,13 @@ When the Microsoft Entra admin center shows that the managed domain has finished
 
 - Update DNS settings for the virtual network so virtual machines can find the managed domain for domain join or authentication.
     - To configure DNS, select your managed domain in the portal. On the **Overview** window, you are prompted to automatically configure these DNS settings.
-- [Enable password synchronization to Domain Services](tutorial-create-instance#enable-user-accounts-for-azure-ad-ds) so end users can sign in to the managed domain using their corporate credentials.
+- [Enable password synchronization to Domain Services](tutorial-create-instance.md#enable-user-accounts-for-azure-ad-ds) so end users can sign in to the managed domain using their corporate credentials.
 
 ## Complete PowerShell script
 
-The following complete PowerShell script combines all of the tasks shown in this article. Copy the script and save it to a file with a `.ps1` extension. For Azure Global, use AppId value *2565bd9d-da50-47d4-8b85-4c97f669dc36*. For other Azure clouds, use AppId value *6ba9a5d4-8456-4118-b521-9c5ca10cdf84*. Run the script in a local PowerShell console or the [Azure Cloud Shell](/en-us/azure/active-directory/develop/configure-app-multi-instancing).
+The following complete PowerShell script combines all of the tasks shown in this article. Copy the script and save it to a file with a `.ps1` extension. For Azure Global, use AppId value *2565bd9d-da50-47d4-8b85-4c97f669dc36*. For other Azure clouds, use AppId value *6ba9a5d4-8456-4118-b521-9c5ca10cdf84*. Run the script in a local PowerShell console or the [Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/active-directory/develop/configure-app-multi-instancing).
 
-A [Global Administrator](../role-based-access-control/permissions-reference#global-administrator) is needed to manage this feature.
+A [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) is needed to manage this feature.
 
 *Contributor* privileges for the Azure subscription are required for this feature.
 
@@ -389,4 +389,4 @@ When the Microsoft Entra admin center shows that the managed domain has finished
 
 - Update DNS settings for the virtual network so virtual machines can find the managed domain for domain join or authentication.
     - To configure DNS, select your managed domain in the portal. On the **Overview** window, you are prompted to automatically configure these DNS settings.
-- [Enable password synchronization to Domain Services](tutorial-create-instance#enable-user-accounts-for-azure-ad-ds) so end users can sign in to the managed domain using their corporate credentials.
+- [Enable password synchronization to Domain Services](tutorial-create-instance.md#enable-user-accounts-for-azure-ad-ds) so end users can sign in to the managed domain using their corporate credentials.

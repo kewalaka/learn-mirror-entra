@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Cross-cloud settings - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 When Microsoft Entra organizations in separate Microsoft Azure clouds need to collaborate, they can use Microsoft cloud settings to enable Microsoft Entra B2B collaboration with each other. B2B collaboration is available between the following global and sovereign Microsoft Azure clouds:
 
@@ -45,7 +45,7 @@ When Microsoft Entra organizations in separate Microsoft Azure clouds need to co
 
 Important
 
-Both organizations must enable collaboration with each other, as described in this article. Then each organization can optionally modify their inbound and outbound access settings, as described in [Configure cross-tenant access settings for B2B collaboration](cross-tenant-access-settings-b2b-collaboration).
+Both organizations must enable collaboration with each other, as described in this article. Then each organization can optionally modify their inbound and outbound access settings, as described in [Configure cross-tenant access settings for B2B collaboration](cross-tenant-access-settings-b2b-collaboration.md).
 
 To enable collaboration between two organizations in different Microsoft clouds, an admin in each organization completes the following steps:
 
@@ -67,19 +67,19 @@ B2B direct connect is not supported for collaboration with Microsoft Entra tenan
 
 Note
 
-Users from another Microsoft cloud must be invited using their user principal name (UPN). [Email as sign-in](../identity/authentication/howto-authentication-use-email-signin#b2b-guest-user-sign-in-with-an-email-address) is not currently supported when collaborating with users from another Microsoft cloud.
+Users from another Microsoft cloud must be invited using their user principal name (UPN). [Email as sign-in](../identity/authentication/howto-authentication-use-email-signin.md#b2b-guest-user-sign-in-with-an-email-address) is not currently supported when collaborating with users from another Microsoft cloud.
 
 ## Enable the cloud in your Microsoft cloud settings
 
 In your Microsoft cloud settings, enable the Microsoft Azure cloud you want to collaborate with.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **Cross-tenant access settings**, then select **Microsoft cloud settings**.
 3. Select the checkboxes next to the external Microsoft Azure clouds you want to enable.
 
-    ![Microsoft cloud settings page with external cloud options selected.](media/cross-cloud-settings/cross-cloud-settings.png)
+    ![Microsoft cloud settings page with external cloud options selected.](https://learn.microsoft.com/en-us/entra/external-id/media/cross-cloud-settings/cross-cloud-settings.png)
 
-    The **Cross-cloud synchronization settings** checkbox applies to synchronization across clouds. For more information, see [Configure cross-cloud synchronization](../identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization).
+    The **Cross-cloud synchronization settings** checkbox applies to synchronization across clouds. For more information, see [Configure cross-cloud synchronization](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization).
 
 Note
 
@@ -89,24 +89,24 @@ Selecting a cloud doesn't automatically enable B2B collaboration with organizati
 
 Follow these steps to add the tenant you want to collaborate with to your Organizational settings.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **Cross-tenant access settings**, then select **Organizational settings**.
 3. Select **Add organization**.
 4. On the **Add organization** pane, type the tenant ID for the organization (cross-cloud lookup by domain name isn't currently available).
 
-    ![Add organization pane with a cross-cloud tenant ID entered.](media/cross-cloud-settings/cross-tenant-add-organization.png)
+    ![Add organization pane with a cross-cloud tenant ID entered.](https://learn.microsoft.com/en-us/entra/external-id/media/cross-cloud-settings/cross-tenant-add-organization.png)
 5. Select the organization in the search results, and then select **Add**.
 6. The organization appears in the **Organizational settings** list. At this point, all access settings for this organization are inherited from your default settings.
 
-    ![Organizational settings list showing an added organization inheriting default access settings.](media/cross-cloud-settings/org-specific-settings-inherited.png)
+    ![Organizational settings list showing an added organization inheriting default access settings.](https://learn.microsoft.com/en-us/entra/external-id/media/cross-cloud-settings/org-specific-settings-inherited.png)
 7. If you want to change the cross-tenant access settings for this organization, select the **Inherited from default** link under the **Inbound access** or **Outbound access** column. Then follow the detailed steps in these sections:
 
-    - [Modify inbound access settings](cross-tenant-access-settings-b2b-collaboration#modify-inbound-access-settings)
-    - [Modify outbound access settings](cross-tenant-access-settings-b2b-collaboration#modify-outbound-access-settings)
+    - [Modify inbound access settings](cross-tenant-access-settings-b2b-collaboration.md#modify-inbound-access-settings)
+    - [Modify outbound access settings](cross-tenant-access-settings-b2b-collaboration.md#modify-outbound-access-settings)
 
 ## Sign-in endpoints
 
-After you enable collaboration with an organization from a different Microsoft cloud, cross-cloud Microsoft Entra guest users can now sign in to your multitenant or Microsoft first-party apps by using a [common endpoint](redemption-experience#redemption-process-and-sign-in-through-a-common-endpoint) (in other words, a general app URL that doesn't include your tenant context). During the sign-in process, the guest user chooses **Sign-in options**, and then selects **Sign in to an organization**. The user then types the name of your organization and continues signing in using their Microsoft Entra credentials.
+After you enable collaboration with an organization from a different Microsoft cloud, cross-cloud Microsoft Entra guest users can now sign in to your multitenant or Microsoft first-party apps by using a [common endpoint](redemption-experience.md#redemption-process-and-sign-in-through-a-common-endpoint) (in other words, a general app URL that doesn't include your tenant context). During the sign-in process, the guest user chooses **Sign-in options**, and then selects **Sign in to an organization**. The user then types the name of your organization and continues signing in using their Microsoft Entra credentials.
 
 Cross-cloud Microsoft Entra guest users can also use application endpoints that include your tenant information, for example:
 
@@ -121,12 +121,12 @@ You can also give cross-cloud Microsoft Entra guest users a direct link to an ap
 The following scenarios are supported when collaborating with an organization from a different Microsoft cloud:
 
 - Use B2B collaboration to invite a user in the partner tenant to access resources in your organization, including web line-of-business apps, SaaS apps, and SharePoint Online sites, documents, and files.
-- Use B2B collaboration to [share Power BI content to a user in the partner tenant](/en-us/fabric/enterprise/powerbi/service-admin-entra-b2b).
+- Use B2B collaboration to [share Power BI content to a user in the partner tenant](https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-admin-entra-b2b).
 - Apply Conditional Access policies to the B2B collaboration user and opt to trust multifactor authentication or device claims (compliant claims and Microsoft Entra hybrid joined claims) from the user’s home tenant.
 
 Note
 
-Enabling the [SharePoint and OneDrive integration with Microsoft Entra B2B](/en-us/sharepoint/sharepoint-azureb2b-integration) will provide the best experience for inviting users from another Microsoft cloud within SharePoint and OneDrive.
+Enabling the [SharePoint and OneDrive integration with Microsoft Entra B2B](https://learn.microsoft.com/en-us/sharepoint/sharepoint-azureb2b-integration) will provide the best experience for inviting users from another Microsoft cloud within SharePoint and OneDrive.
 
 ## Known behavior with cross-cloud B2B authentication
 

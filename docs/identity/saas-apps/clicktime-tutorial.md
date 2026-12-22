@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - ClickTime single sign-on (SSO) enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of ClickTime into Microsoft Entra ID, you need to add ClickTime from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **ClickTime** in the search box.
 4. Select **ClickTime** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for ClickTime
 
@@ -91,12 +91,12 @@ To configure and test Microsoft Entra SSO with ClickTime, perform the following 
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **ClickTime** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Set up Single Sign-On with SAML** page, perform the following steps:
 
     a. In the **Identifier** text box, type the URL: `https://app.clicktime.com/sp/`
@@ -109,14 +109,14 @@ Follow these steps to enable Microsoft Entra SSO.
     | `https://app.clicktime.com/App/Login/Consume.aspx` |
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up ClickTime** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure ClickTime SSO
 
@@ -124,7 +124,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. In the toolbar on the top, select **Preferences**, and then select **Security Settings**.
 3. In the **Single Sign-On Preferences** configuration section, perform the following steps:
 
-    ![Security Settings](media/clicktime-tutorial/toolbar.png)
+    ![Security Settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clicktime-tutorial/toolbar.png)
 
     a. Select **Allow** sign-in using Single Sign-On (SSO) with **Microsoft Entra ID**.
 
@@ -147,13 +147,13 @@ You can use any other ClickTime user account creation tools or APIs provided by 
 1. Log in to your **ClickTime** tenant.
 2. In the toolbar on the top, select **Company**, and then select **People**.
 
-    ![Screenshot shows the ClickTime tenant with Company and People selected.](media/clicktime-tutorial/account.png)
+    ![Screenshot shows the ClickTime tenant with Company and People selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clicktime-tutorial/account.png)
 3. Select **Add Person**.
 
-    ![Add Person](media/clicktime-tutorial/company.png)
+    ![Add Person](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clicktime-tutorial/company.png)
 4. In the New Person section, perform the following steps:
 
-    ![Screenshot shows the Add Person section where you can add the information in this step.](media/clicktime-tutorial/information.png)
+    ![Screenshot shows the Add Person section where you can add the information in this step.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clicktime-tutorial/information.png)
 
     a. In the **full name** textbox, type full name of user like **Britta Simon**.
 
@@ -170,4 +170,4 @@ You can use any other ClickTime user account creation tools or APIs provided by 
 In this section, you test your Microsoft Entra single sign-on configuration with following options.
 
 - Select **Test this application**, and you should be automatically signed in to the ClickTime for which you set up the SSO.
-- You can use Microsoft My Apps. When you select the ClickTime tile in the My Apps, you should be automatically signed in to the ClickTime for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+- You can use Microsoft My Apps. When you select the ClickTime tile in the My Apps, you should be automatically signed in to the ClickTime for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

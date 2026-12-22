@@ -41,7 +41,7 @@ In this article, you learn how to integrate Tonichi Nexta Meishi with Microsoft 
 - Enable your users to be automatically signed-in to Tonichi Nexta Meishi with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Tonichi Nexta Meishi is available in the following [national cloud deployments](/en-us/graph/deployments).
+Tonichi Nexta Meishi is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Tonichi Nexta Meishi single sign-on (SSO) enabled subscription.
 
@@ -69,12 +69,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Tonichi Nexta Meishi into Microsoft Entra ID, you need to add Tonichi Nexta Meishi from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Tonichi Nexta Meishi** in the search box.
 4. Select **Tonichi Nexta Meishi** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Tonichi Nexta Meishi
 
@@ -93,12 +93,12 @@ To configure and test Microsoft Entra SSO with Tonichi Nexta Meishi, perform the
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Tonichi Nexta Meishi** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows how to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows how to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<SUBDOMAIN>.tnexta.com/accounts/saml2/all/metadata`
@@ -113,21 +113,21 @@ Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin ce
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign on URL. Contact [Tonichi Nexta Meishi support team](mailto:nexta@tonichi-printing.co.jp) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section in the Microsoft Entra admin center.
 7. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Raw)** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/certificateraw.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificateraw.png)
 8. On the **Set up Tonichi Nexta Meishi** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Screenshot shows to copy configuration URLs.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration URLs.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Tonichi Nexta Meishi SSO
 
 1. Sign in to Tonichi Nexta Meishi company site as an administrator.
 2. Go to **Admin Settings** &gt; **SSO** and perform the following steps:
 
-    ![Screenshot shows the Configuration.](media/tonichi-nexta-meishi-tutorial/settings.png)
+    ![Screenshot shows the Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/tonichi-nexta-meishi-tutorial/settings.png)
 
     a. Copy **Endpoint URL of tnexta.com** value. Paste this value into the **Reply URL** text box in the **Basic SAML Configuration** section in Microsoft Entra admin center.
 
@@ -148,10 +148,10 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 1. In a different web browser window, sign into Tonichi Nexta Meishi website as an administrator.
 2. Go to **Admin Settings** &gt; **Manage Users** and select **+ ADD USER**
 
-    ![Screenshot shows how to add New User.](media/tonichi-nexta-meishi-tutorial/users.png)
+    ![Screenshot shows how to add New User.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/tonichi-nexta-meishi-tutorial/users.png)
 3. Perform the following steps in the following page:
 
-    ![Screenshot shows a New User section where you enter user information.](media/tonichi-nexta-meishi-tutorial/profile.png)
+    ![Screenshot shows a New User section where you enter user information.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/tonichi-nexta-meishi-tutorial/profile.png)
 
     1. In the **Name** textbox, enter a valid name of the user.
     2. In the **Email** textbox, enter a valid emailaddress of the user.

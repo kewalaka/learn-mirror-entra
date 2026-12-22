@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This guide covers the steps required to deploy and enforce Token Protection for sign-in session tokens on Apple platforms (iOS, iPadOS, and macOS).
 
-Before using this deployment guide, review [Token Protection in Microsoft Entra Conditional Access](concept-token-protection) for an overview of the feature and supported platforms.
+Before using this deployment guide, review [Token Protection in Microsoft Entra Conditional Access](concept-token-protection.md) for an overview of the feature and supported platforms.
 
 Important
 
@@ -86,7 +86,7 @@ Token Protection on Apple platforms can be used to protect the following resourc
 - *Apple's native Mail and Calendar apps don't support Token Protection.* Users will be blocked from accessing resources protected by Token Protection when the policy is enforced.
 - In report-only mode, requests that don't use hardware-backed device registration appear as noncompliant, even if the user is eligible for an upgrade to hardware-backed device registration. Use sign-in logs and status codes to assess true readiness. See the Review readiness with logs and metrics section.
 - The **Token Protection – Sign-in Session** column in sign-in logs shows all requests without hardware-backed device identity as "Unbound." These logs include requests from users who are eligible to upgrade their registration.
-- [External users](../../external-id/what-is-b2b) who meet the token protection device registration requirements in their home tenant are supported. Users who don't meet these requirements will see an error message with no clear indication of the root cause.
+- [External users](../../external-id/what-is-b2b.md) who meet the token protection device registration requirements in their home tenant are supported. Users who don't meet these requirements will see an error message with no clear indication of the root cause.
 
 ## How to enable Token Protection on Apple platforms
 
@@ -111,13 +111,13 @@ Users who registered their devices before these steps were completed will be pro
 
 # [iOS and iPadOS](#tab/ios-and-ipados)
 1. Install Microsoft Authenticator from the Apple App Store, or deploy it via your MDM solution. Authenticator serves as the authentication broker for Microsoft Entra sign-ins.
-2. Enable hardware-backed registration using the [Microsoft Enterprise SSO plug-in for Apple Devices](../../identity-platform/apple-sso-plugin).
+2. Enable hardware-backed registration using the [Microsoft Enterprise SSO plug-in for Apple Devices](../../identity-platform/apple-sso-plugin.md).
 
 # [macOS](#tab/macos)
 1. Install the Microsoft Company Portal or deploy it via your MDM solution. Company Portal serves as the authentication broker for Microsoft Entra sign-ins.
 2. Enable hardware-backed registration using one of the following options:
-    - Option A: Enable the [Microsoft Enterprise SSO plug-in for Apple Devices](../../identity-platform/apple-sso-plugin).
-    - Option B: Configure **Platform SSO for macOS**. For setup instructions, see [Configure Platform SSO for macOS devices in Microsoft Intune](/en-us/intune/intune-service/configuration/platform-sso-macos).
+    - Option A: Enable the [Microsoft Enterprise SSO plug-in for Apple Devices](../../identity-platform/apple-sso-plugin.md).
+    - Option B: Configure **Platform SSO for macOS**. For setup instructions, see [Configure Platform SSO for macOS devices in Microsoft Intune](https://learn.microsoft.com/en-us/intune/intune-service/configuration/platform-sso-macos).
 
 ---
 
@@ -125,7 +125,7 @@ Users who registered their devices before these steps were completed will be pro
 
 Before enforcing the policy, deploy it in report-only mode to assess the effect and identify noncompliant sign-in sessions.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Give your policy a name. Create a meaningful standard for the names of your policies.
 4. Under **Assignments**, select **Users, agents, or workload identities**.
@@ -164,18 +164,18 @@ Because Conditional Access policies requiring token protection are currently onl
 
 In addition, you should configure the following policies:
 
-- [Block access from unknown platforms](policy-all-users-device-unknown-unsupported)
-- [Require device compliance for all known platforms](policy-all-users-device-compliance)
+- [Block access from unknown platforms](policy-all-users-device-unknown-unsupported.md)
+- [Require device compliance for all known platforms](policy-all-users-device-compliance.md)
 
 ## Review readiness with logs and metrics
 
-After the report-only policy is in place and running, you should review the [Policy impact](concept-conditional-access-report-only#policy-impact), analyze your [sign-in logs](../monitoring-health/concept-sign-ins), and [investigate with Log Analytics](../monitoring-health/howto-analyze-activity-logs-log-analytics) to review enforcement readiness.
+After the report-only policy is in place and running, you should review the [Policy impact](concept-conditional-access-report-only.md#policy-impact), analyze your [sign-in logs](../monitoring-health/concept-sign-ins.md), and [investigate with Log Analytics](../monitoring-health/howto-analyze-activity-logs-log-analytics.md) to review enforcement readiness.
 
 ### Sign-in logs
 
 To view Token Protection related sign-in events in the admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Sign-in logs**.
     - Add the **Token Protection – Sign-in session status code** column to your view to quickly see related sign-in events.
 3. Select the sign-in event you're investigating.
@@ -354,10 +354,10 @@ There are some end user experiences to be aware of when deploying Token Protecti
 
 Users on devices that were registered to Microsoft Entra ID before Token Protection policy was enforced will be prompted to reauthenticate once policy is enforced. They'll need to sign in again to access resources.
 
-![Screenshot of the token protection error message when your device isn't registered or enrolled.](media/deployment-guide-token-protection-apple/token-protection-device-registration-apple.png)
+![Screenshot of the token protection error message when your device isn't registered or enrolled.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/deployment-guide-token-protection-apple/token-protection-device-registration-apple.png)
 
 ### Unsupported applications
 
 When the Token Protection policy is enabled, users who aren't using a supported application will see the following screen after authenticating:
 
-![Screenshot of the error message when a token protection policy blocks access.](media/deployment-guide-token-protection-apple/token-protection-required-error-message.png)
+![Screenshot of the error message when a token protection policy blocks access.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/deployment-guide-token-protection-apple/token-protection-required-error-message.png)

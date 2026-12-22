@@ -35,19 +35,19 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Application Proxy is a feature of Microsoft Entra ID that enables users to access on premises web applications from a remote client. Application Proxy includes the Application Proxy service in the cloud and the private network connectors that run on an on-premises server.
 
-Users access on premises resources through a URL published via Application Proxy. They're redirected to the Microsoft Entra sign-in page. The Application Proxy service in Microsoft Entra ID then sends a token to the private network connector in the corporate network that passes the token to the on-premises Active Directory. The authenticated user can then access the on-premises resource. In the diagram below, [connectors](../global-secure-access/concept-connectors) are shown in a [connector group](../global-secure-access/concept-connector-groups).
+Users access on premises resources through a URL published via Application Proxy. They're redirected to the Microsoft Entra sign-in page. The Application Proxy service in Microsoft Entra ID then sends a token to the private network connector in the corporate network that passes the token to the on-premises Active Directory. The authenticated user can then access the on-premises resource. In the diagram below, [connectors](../global-secure-access/concept-connectors.md) are shown in a [connector group](../global-secure-access/concept-connector-groups.md).
 
 Important
 
-When you publish your applications via Application Proxy, you must implement [capacity planning and appropriate redundancy for the private network connectors](../global-secure-access/concept-connectors#specifications-and-sizing-requirements).
+When you publish your applications via Application Proxy, you must implement [capacity planning and appropriate redundancy for the private network connectors](../global-secure-access/concept-connectors.md#specifications-and-sizing-requirements).
 
-![Architecture diagram of Application y](media/resilience-on-prem-access/admin-resilience-app-proxy.png))
+![Architecture diagram of Application y](https://learn.microsoft.com/en-us/entra/architecture/media/resilience-on-prem-access/admin-resilience-app-proxy.png))
 
 ## How do I implement Application Proxy?
 
 To implement remote access with Microsoft Entra application proxy, see the following resources.
 
-- [Planning an Application Proxy deployment](../identity/app-proxy/conceptual-deployment-plan)
-- [High availability and load balancing best practices](../identity/app-proxy/application-proxy-high-availability-load-balancing)
-- [Configure proxy servers](../identity/app-proxy/application-proxy-configure-connectors-with-proxy-servers)
-- [Design a resilient access control strategy](../identity/authentication/concept-resilient-controls)
+- [Planning an Application Proxy deployment](../identity/app-proxy/conceptual-deployment-plan.md)
+- [High availability and load balancing best practices](../identity/app-proxy/application-proxy-high-availability-load-balancing.md)
+- [Configure proxy servers](../identity/app-proxy/application-proxy-configure-connectors-with-proxy-servers.md)
+- [Design a resilient access control strategy](../identity/authentication/concept-resilient-controls.md)

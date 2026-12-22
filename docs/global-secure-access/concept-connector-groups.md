@@ -47,7 +47,7 @@ If you have a large deployment of Microsoft Entra application proxy, don't assig
 
 ## Prerequisites
 
-You need multiple connectors to use connector groups. The service automatically adds new connectors to the default connector group. To install connectors, see [Configure private network connectors for Microsoft Entra Private Access and application proxy](how-to-configure-connectors).
+You need multiple connectors to use connector groups. The service automatically adds new connectors to the default connector group. To install connectors, see [Configure private network connectors for Microsoft Entra Private Access and application proxy](how-to-configure-connectors.md).
 
 ## Assignment of applications to your connector groups
 
@@ -73,11 +73,11 @@ For apps on infrastructure as a service (IaaS), use connector groups to help sec
 
 For example, an organization has several virtual machines connected to its own IaaS-hosted virtual network. To allow employees to use these applications, these virtual machines are connected to the corporate network via site-to-site virtual private network (VPN). A site-to-site VPN gives on-premises employees a good experience. However, it isn't ideal for remote employees because it requires more on-premises infrastructure to route access, as shown in the following diagram.
 
-![Diagram that shows the Microsoft Entra IaaS network.](media/concept-connector-groups/application-proxy-iaas-network.png)
+![Diagram that shows the Microsoft Entra IaaS network.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-connector-groups/application-proxy-iaas-network.png)
 
 With Microsoft Entra private network connector groups, you can enable a common service to help secure access to all apps without adding corporate network dependencies.
 
-![Diagram that shows multiple cloud vendors for Microsoft Entra IaaS.](media/concept-connector-groups/application-proxy-multiple-cloud-vendors.png)
+![Diagram that shows multiple cloud vendors for Microsoft Entra IaaS.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-connector-groups/application-proxy-multiple-cloud-vendors.png)
 
 ### Different connector groups for each forest in a multiple-forest environment
 
@@ -102,7 +102,7 @@ One option for small companies is to use a single Microsoft Entra tenant, while 
 
 When you add multiple connectors to a connector group, the group selects which connector handles each request. Routing options include Random (default) and Session persistence.
 
-You can change the traffic routing behavior per Global Secure Access application. For more information about traffic routing options and when to use them, see [How to configure per-app access using Global Secure Access applications](how-to-configure-per-app-access#configure-traffic-routing-for-the-app). For Microsoft Graph details, see [onPremisesPublishing resource type](/en-us/graph/api/resources/onpremisespublishing?view=graph-rest-beta&amp;preserve-view=true).
+You can change the traffic routing behavior per Global Secure Access application. For more information about traffic routing options and when to use them, see [How to configure per-app access using Global Secure Access applications](how-to-configure-per-app-access.md#configure-traffic-routing-for-the-app). For Microsoft Graph details, see [onPremisesPublishing resource type](https://learn.microsoft.com/en-us/graph/api/resources/onpremisespublishing?view=graph-rest-beta&preserve-view=true).
 
 ### Random
 
@@ -128,7 +128,7 @@ Consider these sample configurations of connector groups.
 
 If you don't use connector groups, your configuration looks like the following example. The default proxy connector group handles all published applications.
 
-![Screenshot of a setup with only the default connector group and two connectors handling all published applications.](media/concept-connector-groups/application-proxy-sample-config-1.png)
+![Screenshot of a setup with only the default connector group and two connectors handling all published applications.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-connector-groups/application-proxy-sample-config-1.png)
 
 The configuration is sufficient for small deployments and tests. It also works if your organization has a flat network topology.
 
@@ -136,7 +136,7 @@ The configuration is sufficient for small deployments and tests. It also works i
 
 This configuration extends the default. A specific app runs in an isolated network, such as an IaaS virtual network. The company created a connector group for this isolated network.
 
-![Screenshot of application proxy where one app runs in an isolated IaaS virtual network with one connector group.](media/concept-connector-groups/application-proxy-sample-config-2.png)
+![Screenshot of application proxy where one app runs in an isolated IaaS virtual network with one connector group.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-connector-groups/application-proxy-sample-config-2.png)
 
 ### Recommended configuration: Specific groups and a default idle group
 
@@ -144,4 +144,4 @@ For large, complex organizations, set the default connector group to hold idle o
 
 In this example, the company has two datacenters (A and B). Two connectors serve each site. Each site runs different applications.
 
-![Screenshot of a recommended setup with two datacenters, two connectors per site, a default idle connector group, and custom groups serving all applications.](media/concept-connector-groups/application-proxy-sample-config-3.png)
+![Screenshot of a recommended setup with two datacenters, two connectors per site, a default idle connector group, and custom groups serving all applications.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-connector-groups/application-proxy-sample-config-3.png)

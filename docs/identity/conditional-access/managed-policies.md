@@ -42,13 +42,13 @@ Every day, Microsoft processes more than 100 trillion security signals from endp
 
 As part of this work, Microsoft-managed policies are available in Microsoft Entra tenants around the world. These simplified Conditional Access policies require multifactor authentication, which continues to reduce the risk of compromise by more than 99%.
 
-[![Screenshot of a Microsoft-managed Conditional Access policy in the Microsoft Entra admin center.](media/managed-policies/microsoft-managed-policy.png)](media/managed-policies/microsoft-managed-policy-expanded.png#lightbox)
+[![Screenshot of a Microsoft-managed Conditional Access policy in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/managed-policies/microsoft-managed-policy.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/managed-policies/microsoft-managed-policy-expanded.png#lightbox)
 
 ## Prerequisites
 
-- [Microsoft Entra ID P2](../../fundamentals/licensing) or [Microsoft 365 Business Premium licenses](/en-us/office365/servicedescriptions/office-365-service-descriptions-technet-library) is required to use Conditional Access features
-- The [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator) role is the least privileged role required to view Conditional Access policies.
-- For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task#security---conditional-access-least-privileged-roles).
+- [Microsoft Entra ID P2](../../fundamentals/licensing.md) or [Microsoft 365 Business Premium licenses](https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-service-descriptions-technet-library) is required to use Conditional Access features
+- The [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator) role is the least privileged role required to view Conditional Access policies.
+- For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task.md#security---conditional-access-least-privileged-roles).
 
 ## How Microsoft-managed policies work
 
@@ -58,7 +58,7 @@ Microsoft-managed policies are preconfigured Conditional Access policies that ar
 - The policy includes preconfigured conditions and recommended controls, such as requiring multifactor authentication.
 - Administrators don't need to manually create these policies. Microsoft manages the policy template, configuration, and updates to ensure it aligns with current security guidance.
 
-Microsoft enables these policies no less than 30 days after they're introduced in your tenant if they're left in the **Report-only** state. You can turn on these policies sooner, or opt out by setting the policy state to **Off**. Customers are notified through emails and [Message center](/en-us/microsoft-365/admin/manage/message-center) posts 2 weeks before the policies are enabled.
+Microsoft enables these policies no less than 30 days after they're introduced in your tenant if they're left in the **Report-only** state. You can turn on these policies sooner, or opt out by setting the policy state to **Off**. Customers are notified through emails and [Message center](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center) posts 2 weeks before the policies are enabled.
 
 Note
 
@@ -83,36 +83,36 @@ These Microsoft-managed policies allow administrators to make simple modificatio
 - Block access for high-risk users
 - Require remediation for high-risk users
 - Block high-risk service principals
-- [Require phishing resistant authentication for admins](/en-us/microsoft-365/baseline-security-mode/baseline-security-mode-settings) (Baseline security mode policy)
+- [Require phishing resistant authentication for admins](https://learn.microsoft.com/en-us/microsoft-365/baseline-security-mode/baseline-security-mode-settings) (Baseline security mode policy)
 
 ## How to access and manage Microsoft-managed policies
 
 Microsoft-managed policies appear in the same list as all of your other Conditional Access policies.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select a policy that shows **Microsoft** in the **Created by** column.
 
-[![Screenshot of the Conditional Access policies with Microsoft-managed policies highlighted.](media/managed-policies/microsoft-managed-policy-list.png)](media/managed-policies/microsoft-managed-policy-list-expanded.png#lightbox)
+[![Screenshot of the Conditional Access policies with Microsoft-managed policies highlighted.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/managed-policies/microsoft-managed-policy-list.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/managed-policies/microsoft-managed-policy-list-expanded.png#lightbox)
 
-You can edit the state of a policy and what identities the policy should exclude. Exclude your [break-glass or emergency access accounts](../role-based-access-control/security-emergency-access) from managed policies just like other Conditional Access policies. Consider duplicating these policies if you need to make more changes than what's allowed in the Microsoft-managed policies.
+You can edit the state of a policy and what identities the policy should exclude. Exclude your [break-glass or emergency access accounts](../role-based-access-control/security-emergency-access.md) from managed policies just like other Conditional Access policies. Consider duplicating these policies if you need to make more changes than what's allowed in the Microsoft-managed policies.
 
 ### Baseline security mode policies
 
-[Baseline security mode (BSM)](/en-us/microsoft-365/baseline-security-mode/baseline-security-mode-settings) in the Microsoft 365 admin center bundles recommended security settings and policies for Microsoft 365 workloads. Two of these settings show up as Conditional Access policies:
+[Baseline security mode (BSM)](https://learn.microsoft.com/en-us/microsoft-365/baseline-security-mode/baseline-security-mode-settings) in the Microsoft 365 admin center bundles recommended security settings and policies for Microsoft 365 workloads. Two of these settings show up as Conditional Access policies:
 
 - Require phishing resistant authentication for admins
 - Block legacy authentication
 
-These policies are based on the Microsoft-managed policy framework, but they show up as **Baseline security mode** in the **Created by** column. BSM policies are managed in the Microsoft 365 admin center. For steps on how to manage these policies, see [Baseline security mode policies](/en-us/microsoft-365/baseline-security-mode/baseline-security-mode-settings#how-to-access-baseline-security-mode-settings).
+These policies are based on the Microsoft-managed policy framework, but they show up as **Baseline security mode** in the **Created by** column. BSM policies are managed in the Microsoft 365 admin center. For steps on how to manage these policies, see [Baseline security mode policies](https://learn.microsoft.com/en-us/microsoft-365/baseline-security-mode/baseline-security-mode-settings#how-to-access-baseline-security-mode-settings).
 
-[![Screenshot of the Security Baseline Mode policies in the Conditional Access policies list.](media/managed-policies/baseline-security-mode-policies-list.png)](media/managed-policies/baseline-security-mode-policies-list.png#lightbox)
+[![Screenshot of the Security Baseline Mode policies in the Conditional Access policies list.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/managed-policies/baseline-security-mode-policies-list.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/managed-policies/baseline-security-mode-policies-list.png#lightbox)
 
 One important difference between BSM policies and Microsoft-managed policies is that the BSM policies are created by the administrator, not Microsoft.
 
 ### Block all high risk agents from accessing all resources (Preview)
 
-This policy blocks agent identities that are determined as 'high risk' from accessing resources in your tenant. The agent risk level is based on detections from [Microsoft Entra ID Protection](/en-us/entra/id-protection/concept-risky-agents).
+This policy blocks agent identities that are determined as 'high risk' from accessing resources in your tenant. The agent risk level is based on detections from [Microsoft Entra ID Protection](../../id-protection/concept-risky-agents.md).
 
 ### Block legacy authentication
 
@@ -126,17 +126,17 @@ This policy blocks device code flow, where a user initiates authentication on on
 
 Device code flow is rarely used by customers, but is frequently used by attackers. Enabling this Microsoft-managed policy for your organization helps remove this attack vector.
 
-If your organization uses Microsoft Teams devices that require device code flow, follow the guidance in [Restrict device code flow for Microsoft Teams devices with Conditional Access](policy-teams-devices-device-code-flow) to scope exceptions correctly while continuing to block device code flow for other accounts.
+If your organization uses Microsoft Teams devices that require device code flow, follow the guidance in [Restrict device code flow for Microsoft Teams devices with Conditional Access](policy-teams-devices-device-code-flow.md) to scope exceptions correctly while continuing to block device code flow for other accounts.
 
 ### Multifactor authentication for admins accessing Microsoft Admin portals
 
-This policy covers 14 admin roles that are highly privileged, who access the [Microsoft Admin Portals](policy-old-require-mfa-admin-portals), and requires them to perform multifactor authentication.
+This policy covers 14 admin roles that are highly privileged, who access the [Microsoft Admin Portals](policy-old-require-mfa-admin-portals.md), and requires them to perform multifactor authentication.
 
 This policy applies to Microsoft Entra ID P1 and P2 tenants where security defaults aren't enabled.
 
 Tip
 
-Microsoft-managed policies requiring multifactor authentication differ from the [announcement of mandatory multifactor authentication for Azure sign-ins made in 2024](https://azure.microsoft.com/blog/announcing-mandatory-multi-factor-authentication-for-azure-sign-in/), which started gradual rollout in October of 2024. For more information, see [Planning for mandatory multifactor authentication for Azure and other admin portals](../authentication/concept-mandatory-multifactor-authentication).
+Microsoft-managed policies requiring multifactor authentication differ from the [announcement of mandatory multifactor authentication for Azure sign-ins made in 2024](https://azure.microsoft.com/blog/announcing-mandatory-multi-factor-authentication-for-azure-sign-in/), which started gradual rollout in October of 2024. For more information, see [Planning for mandatory multifactor authentication for Azure and other admin portals](../authentication/concept-mandatory-multifactor-authentication.md).
 
 ### Multifactor authentication for all users
 
@@ -144,7 +144,7 @@ This policy covers all users in your organization and requires them to use multi
 
 ### Multifactor authentication for per-user multifactor authentication users
 
-This policy covers users [per-user MFA](../authentication/howto-mfa-userstates), a configuration that Microsoft no longer recommends. [Conditional Access](concept-conditional-access-policies) offers a better admin experience with many extra features. Consolidating all multifactor authentication policies to Conditional Access can help you be more targeted in requiring multifactor authentication, lowering end user friction while maintaining security posture.
+This policy covers users [per-user MFA](../authentication/howto-mfa-userstates.md), a configuration that Microsoft no longer recommends. [Conditional Access](concept-conditional-access-policies.md) offers a better admin experience with many extra features. Consolidating all multifactor authentication policies to Conditional Access can help you be more targeted in requiring multifactor authentication, lowering end user friction while maintaining security posture.
 
 This policy targets:
 
@@ -160,7 +160,7 @@ Using the **Edit** pencil at the top to modify the Microsoft-managed per-user mu
 
 ### Multifactor authentication and reauthentication for risky sign-ins
 
-This policy covers all users and requires multifactor authentication and reauthentication when high-risk sign-ins are detected. High-risk in this case means something about the way the user signed in is out of the ordinary. These high-risk sign-ins might include travel that is highly abnormal, password spray attacks, or token replay attacks. For more information, see [What are risk detections](/en-us/entra/id-protection/concept-identity-protection-risks#sign-in-risk-detections).
+This policy covers all users and requires multifactor authentication and reauthentication when high-risk sign-ins are detected. High-risk in this case means something about the way the user signed in is out of the ordinary. These high-risk sign-ins might include travel that is highly abnormal, password spray attacks, or token replay attacks. For more information, see [What are risk detections](../../id-protection/concept-identity-protection-risks.md#sign-in-risk-detections).
 
 This policy targets Microsoft Entra ID P2 tenants where security defaults aren't enabled. The policy covers users in two different ways, depending on if you have more P2 licenses than users or if you have more users than P2 licenses. Guest users aren't included in the policy.
 
@@ -186,11 +186,11 @@ Administrators can review policy impact in report-only mode, exclude emergency a
 
 ### Require remediation for high-risk users
 
-This policy requires users identified as high risk by Microsoft Entra ID Protection to remediate their risk before continuing to access organizational resources. A new security group named “Conditional Access: User Risk remediation” is created alongside this policy to scope the affected users. Microsoft populates this group with eligible active users registered for MFA, up to the tenant’s available Microsoft Entra ID P2 license count. Instead of blocking access entirely, this policy uses [adaptive risk remediation](/en-us/entra/id-protection/concept-identity-protection-user-experience) to guide users through the appropriate recovery flow based on their authentication method and the type of threat detected. For more information about the remediation experience, see [User self-remediation with Microsoft Entra ID Protection](/en-us/entra/id-protection/concept-identity-protection-user-experience).
+This policy requires users identified as high risk by Microsoft Entra ID Protection to remediate their risk before continuing to access organizational resources. A new security group named “Conditional Access: User Risk remediation” is created alongside this policy to scope the affected users. Microsoft populates this group with eligible active users registered for MFA, up to the tenant’s available Microsoft Entra ID P2 license count. Instead of blocking access entirely, this policy uses [adaptive risk remediation](../../id-protection/concept-identity-protection-user-experience.md) to guide users through the appropriate recovery flow based on their authentication method and the type of threat detected. For more information about the remediation experience, see [User self-remediation with Microsoft Entra ID Protection](../../id-protection/concept-identity-protection-user-experience.md).
 
 Note
 
-**Hybrid tenants:** Eligible tenants have password hash sync enabled, so affected users can self-remediate through a secure password change after completing MFA. Ensure your users are registered for MFA. For more information, see [Considerations for cloud and hybrid users](/en-us/entra/id-protection/howto-identity-protection-remediate-unblock#considerations-for-cloud-and-hybrid-users).
+**Hybrid tenants:** Eligible tenants have password hash sync enabled, so affected users can self-remediate through a secure password change after completing MFA. Ensure your users are registered for MFA. For more information, see [Considerations for cloud and hybrid users](../../id-protection/howto-identity-protection-remediate-unblock.md#considerations-for-cloud-and-hybrid-users).
 
 This policy targets:
 
@@ -208,7 +208,7 @@ Administrators can review policy impact in report-only mode, exclude emergency a
 
 ### Block high-risk service principals
 
-This policy helps protect your organization by blocking token requests from high-risk service principals. Microsoft Entra ID Protection uses [workload identity risk detections](/en-us/entra/id-protection/concept-workload-identity-risk#workload-identity-risk-detections), such as leaked credentials and suspicious sign-ins, to assess the likelihood that a service principal has been compromised.
+This policy helps protect your organization by blocking token requests from high-risk service principals. Microsoft Entra ID Protection uses [workload identity risk detections](../../id-protection/concept-workload-identity-risk.md#workload-identity-risk-detections), such as leaked credentials and suspicious sign-ins, to assess the likelihood that a service principal has been compromised.
 
 Note
 
@@ -224,9 +224,9 @@ Key considerations:
 - This policy evaluates service principal risk, not user risk or sign-in risk.
 - It doesn't apply to user accounts, managed identities, or Microsoft applications.
 - Administrators can exclude individual service principals or use filters based on custom security attributes. Only the policy state and exclusions are editable.
-- Blocking token requests can interrupt applications and automated processes. Work with application owners to [investigate risky workload identities](/en-us/entra/id-protection/concept-workload-identity-risk#investigate-risky-workload-identities) before enforcement.
+- Blocking token requests can interrupt applications and automated processes. Work with application owners to [investigate risky workload identities](../../id-protection/concept-workload-identity-risk.md#investigate-risky-workload-identities) before enforcement.
 
-In eligible tenants, the policy starts in **Report-only** mode and doesn't block access. Administrators can review the **Report-only** tab in the [service principal sign-in logs](workload-identity#sign-in-logs) to see which requests the policy would block. If the policy remains in **Report-only**, Microsoft automatically enables it according to the schedule communicated to your tenant.
+In eligible tenants, the policy starts in **Report-only** mode and doesn't block access. Administrators can review the **Report-only** tab in the [service principal sign-in logs](workload-identity.md#sign-in-logs) to see which requests the policy would block. If the policy remains in **Report-only**, Microsoft automatically enables it according to the schedule communicated to your tenant.
 
 ## Upgrade from security defaults
 
@@ -291,13 +291,13 @@ To see the effect of these policies on your organization and investigate changes
 
 Select the **Policy impact** tab of the managed policy from within Conditional Access to see a summary of how the policy affects your environment. Adjust the filter, data format, and more to explore the policy's effect, even on report-only policies.
 
-![Screenshot showing the effect of a policy on the organization.](media/managed-policies/microsoft-managed-policy-impact-on-sign-in.png)
+![Screenshot showing the effect of a policy on the organization.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/managed-policies/microsoft-managed-policy-impact-on-sign-in.png)
 
 ### Sign-in logs
 
 Analyze the **Microsoft Entra sign-in logs** to see details about how the policies affect sign-in activity.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Sign-in logs**.
 3. Use some or all of the following filters:
     - **Correlation ID** when you have a specific event to investigate.
@@ -312,7 +312,7 @@ Analyze the **Microsoft Entra sign-in logs** to see details about how the polici
 
 The **Microsoft Entra audit logs** are helpful when investigating changes made to a policy.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Audit logs**.
 3. Set the **Service** filter to **Conditional Access**.
 4. If needed, select a specific **Activity** filter.
@@ -352,20 +352,20 @@ Administrators might choose to make further changes to these policies by duplica
 
 ### What if I use a different solution for multifactor authentication?
 
-Multifactor authentication using [external authentication methods](/en-us/entra/identity/authentication/how-to-authentication-external-method-manage) satisfies the MFA requirements of Microsoft-managed policies.
+Multifactor authentication using [external authentication methods](../authentication/how-to-authentication-external-method-manage.md) satisfies the MFA requirements of Microsoft-managed policies.
 
-When multifactor authentication is completed via a federated identity provider (IdP), it might satisfy Microsoft Entra ID MFA requirements depending on your configuration. For more information, see [Satisfy Microsoft Entra ID multifactor authentication (MFA) controls with MFA claims from a federated IdP](/en-us/entra/identity/authentication/how-to-mfa-expected-inbound-assertions).
+When multifactor authentication is completed via a federated identity provider (IdP), it might satisfy Microsoft Entra ID MFA requirements depending on your configuration. For more information, see [Satisfy Microsoft Entra ID multifactor authentication (MFA) controls with MFA claims from a federated IdP](../authentication/how-to-mfa-expected-inbound-assertions.md).
 
 ### What if I use Certificate-Based Authentication?
 
-Depending on your Certificate-Based Authentication (CBA) configuration, it can function as [single or multifactor authentication](/en-us/entra/identity/authentication/concept-certificate-based-authentication-technical-deep-dive#options-to-get-mfa-capability-with-single-factor-certificates).
+Depending on your Certificate-Based Authentication (CBA) configuration, it can function as [single or multifactor authentication](../authentication/concept-certificate-based-authentication-technical-deep-dive.md#options-to-get-mfa-capability-with-single-factor-certificates).
 
-- If your organization configures CBA as single-factor, users must use a second authentication method to satisfy MFA. For more information on the allowed combinations of authentication methods to MFA with single-factor CBA, see [MFA with single factor certificate-based authentication](/en-us/entra/identity/authentication/concept-certificate-based-authentication-technical-deep-dive#mfa-with-single-factor-certificate-based-authentication).
+- If your organization configures CBA as single-factor, users must use a second authentication method to satisfy MFA. For more information on the allowed combinations of authentication methods to MFA with single-factor CBA, see [MFA with single factor certificate-based authentication](../authentication/concept-certificate-based-authentication-technical-deep-dive.md#mfa-with-single-factor-certificate-based-authentication).
 - If your organization configures CBA as multifactor, users can complete MFA with their CBA authentication method.
 
 ### What if I use custom controls?
 
-[Custom controls don't satisfy multifactor authentication claim requirements](controls#creating-custom-controls). If your organization uses custom controls you should [migrate to external authentication methods](/en-us/entra/identity/authentication/how-to-authentication-external-method-manage), the replacement of custom controls. Your external authentication provider must support external authentication methods and provide the necessary configuration guidance for integration.
+[Custom controls don't satisfy multifactor authentication claim requirements](controls.md#creating-custom-controls). If your organization uses custom controls you should [migrate to external authentication methods](../authentication/how-to-authentication-external-method-manage.md), the replacement of custom controls. Your external authentication provider must support external authentication methods and provide the necessary configuration guidance for integration.
 
 ### How do I monitor when Microsoft makes a change to these policies, adds a new one, or deletes one?
 

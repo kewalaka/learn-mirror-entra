@@ -43,7 +43,7 @@ This feature only works with browser-based scenarios. When you use browsers like
 
 When you add a work or school account to your device through a browser, you're prompted with a page, called the Microsoft Entra account registration page. The content of the page depends on whether your organization implemented a device management solution:
 
-- In the standard flow, you add your work or school account through a browser like Microsoft Edge or Google Chrome. This process involves entering your organization account's credentials and possibly completing multifactor authentication ![Screenshot of signing in on macOS device.](media/macos-get-started/macos-sign-in.png)
+- In the standard flow, you add your work or school account through a browser like Microsoft Edge or Google Chrome. This process involves entering your organization account's credentials and possibly completing multifactor authentication ![Screenshot of signing in on macOS device.](https://learn.microsoft.com/en-us/entra/identity/devices/media/macos-get-started/macos-sign-in.png)
 - If your organization uses a device management solution, the process includes additional steps to ensure that your device complies with corporate policies. This setup ensures that your device meets security requirements, such as encryption and data protection, and allows IT administrators to manage and secure your device remotely.
 
 ## Frequently Asked Questions
@@ -113,10 +113,10 @@ No, your choices on the Microsoft Entra account registration page apply to this 
 
 ## Administrator reference
 
-[Conditional Access policies](../conditional-access/overview) are used by administrators to protect resources.
+[Conditional Access policies](../conditional-access/overview.md) are used by administrators to protect resources.
 
-Applications configured to work with [Windows Web Account Manager](../../identity-platform/scenario-desktop-acquire-token-wam) authentication broker provide you with SSO and [other security features](../conditional-access/concept-token-protection).
+Applications configured to work with [Windows Web Account Manager](../../identity-platform/scenario-desktop-acquire-token-wam.md) authentication broker provide you with SSO and [other security features](../conditional-access/concept-token-protection.md).
 
 All Microsoft Entra customers are prompted to sign in using Web Account Manager if the app and operating system support it.
 
-Learn more about [device management with Microsoft Intune](/en-us/intune/intune-service/fundamentals/what-is-device-management).
+Learn more about [device management with Microsoft Intune](https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/what-is-device-management).

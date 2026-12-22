@@ -55,11 +55,11 @@ This article focuses on Teams device scenarios. If your organization uses device
 
 You need:
 
-- A role that can manage Conditional Access, such as [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator) or [Security Administrator](../role-based-access-control/permissions-reference#security-administrator).
-- A Microsoft Entra ID P1 or higher license for the users in scope. For more information, see [Conditional Access license requirements](overview#license-requirements).
+- A role that can manage Conditional Access, such as [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator) or [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator).
+- A Microsoft Entra ID P1 or higher license for the users in scope. For more information, see [Conditional Access license requirements](overview.md#license-requirements).
 - A list of Teams device resource accounts, such as room or shared-device accounts.
-- Access to [Microsoft Entra sign-in logs](../monitoring-health/concept-sign-ins).
-- Emergency access accounts that are excluded from Conditional Access policies. For more information, see [Manage emergency access accounts in Microsoft Entra ID](../role-based-access-control/security-emergency-access).
+- Access to [Microsoft Entra sign-in logs](../monitoring-health/concept-sign-ins.md).
+- Emergency access accounts that are excluded from Conditional Access policies. For more information, see [Manage emergency access accounts in Microsoft Entra ID](../role-based-access-control/security-emergency-access.md).
 
 Note
 
@@ -97,15 +97,15 @@ An exception is account-scoped. There's no way to scope the exception to just on
 Conditional Access policies are powerful tools. We recommend excluding the following accounts from your policies:
 
 - **Emergency access** or **break-glass**accounts to prevent lockout due to policy misconfiguration. In the unlikely scenario where all administrators are locked out, your emergency access administrative account can be used to sign in and recover access.
-    - More information can be found in the article, [Manage emergency access accounts in Microsoft Entra ID](../role-based-access-control/security-emergency-access).
+    - More information can be found in the article, [Manage emergency access accounts in Microsoft Entra ID](../role-based-access-control/security-emergency-access.md).
 - **Service accounts** and **Service principals**, such as the Microsoft Entra Connect Sync Account. Service accounts are noninteractive accounts that aren't tied to any specific user. They're typically used by backend services to allow programmatic access to applications, but they're also used to sign in to systems for administrative purposes. Calls made by service principals aren't blocked by Conditional Access policies scoped to users. Use Conditional Access for workload identities to define policies that target service principals.
-    - If your organization uses these accounts in scripts or code, replace them with [managed identities](../managed-identities-azure-resources/overview).
+    - If your organization uses these accounts in scripts or code, replace them with [managed identities](../managed-identities-azure-resources/overview.md).
 
 ## Create the Conditional Access policy
 
 Create one policy that blocks device code flow by default.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Give your policy a name. Create a meaningful standard for the names of your policies.
@@ -115,7 +115,7 @@ Create one policy that blocks device code flow by default.
         - Select **Users and groups** and choose your organization's emergency access or break-glass accounts and your approved device code flow exception groups. Audit this exclusion list regularly.
 6. Under **Target resources** &gt; **Resources (formerly cloud apps)**:
     1. Under **Include**, select **All resources (formerly 'All cloud apps')** unless your organization validated a narrower resource scope for the scenario.
-    2. Under **Exclude**, select **Select resources** then select **Select specific resources** and add **Device Registration Service**. This exclusion is required so device registration through device code flow isn't blocked by your policy. For more information, see [Enforcement of Authentication Flows policies on Device Registration Service resource](concept-authentication-flows#enforcement-of-authentication-flows-policies-on-device-registration-service-resource).
+    2. Under **Exclude**, select **Select resources** then select **Select specific resources** and add **Device Registration Service**. This exclusion is required so device registration through device code flow isn't blocked by your policy. For more information, see [Enforcement of Authentication Flows policies on Device Registration Service resource](concept-authentication-flows.md#enforcement-of-authentication-flows-policies-on-device-registration-service-resource).
 7. Under **Conditions** &gt; **Authentication Flows**, set **Configure** to **Yes**.
     1. Select **Device code flow**.
     2. Select **Done**.
@@ -124,7 +124,7 @@ Create one policy that blocks device code flow by default.
 9. Confirm your settings and set **Enable policy** to **Report-only**.
 10. Select **Create** to enable your policy.
 
-After confirming your settings using [policy impact or report-only mode](concept-conditional-access-report-only#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
+After confirming your settings using [policy impact or report-only mode](concept-conditional-access-report-only.md#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
 
 ## Manage Teams device resource account exceptions
 
@@ -164,7 +164,7 @@ Use **Authentication protocol = Device code flow** when you inventory active dev
 | Troubleshoot an unexpected block on a Teams device | **Original transfer method = Device code flow** | The current sign-in event might not show device code flow as the authentication protocol, but Conditional Access can still evaluate the session as device-code-derived. |
 | Audit approved non-Teams exceptions | Both fields | Shows new device code flow usage and ongoing activity from device-code-derived sessions. |
 
-A session that started with device code flow can remain protocol-tracked on later token refreshes, even when the current sign-in event doesn't show device code flow as the authentication protocol. For more information, see [Protocol tracking](concept-authentication-flows#protocol-tracking).
+A session that started with device code flow can remain protocol-tracked on later token refreshes, even when the current sign-in event doesn't show device code flow as the authentication protocol. For more information, see [Protocol tracking](concept-authentication-flows.md#protocol-tracking).
 
 ## Troubleshooting
 

@@ -32,15 +32,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Use client certificate for authentication in your Node.js web app - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
-Microsoft Entra External ID supports two types of authentication for [confidential client applications](msal-client-applications); password-based authentication (such as client secret) and certificate-based authentication. For a higher level of security, we recommend using a certificate (instead of a client secret) as a credential in your confidential client applications.
+Microsoft Entra External ID supports two types of authentication for [confidential client applications](msal-client-applications.md); password-based authentication (such as client secret) and certificate-based authentication. For a higher level of security, we recommend using a certificate (instead of a client secret) as a credential in your confidential client applications.
 
 In production, you should purchase a certificate signed by a well-known certificate authority, then use [Azure Key Vault](https://azure.microsoft.com/products/key-vault/) to manage certificate access and lifetime. However, for testing purposes, you can create a self-signed certificate and configure your apps to authenticate with it.
 
 In this article, you learn to generate a self-signed certificate by using [Azure Key Vault](https://azure.microsoft.com/products/key-vault/) on the Azure portal, OpenSSL, or PowerShell. If you have a client secret already, you'll learn how to safely delete it.
 
-When needed, you can also create a self-signed certificate programmatically by using [.NET](/en-us/azure/key-vault/certificates/quick-create-net), [Node.js](/en-us/azure/key-vault/certificates/quick-create-node), [Go](/en-us/azure/key-vault/certificates/quick-create-go), [Python](/en-us/azure/key-vault/certificates/quick-create-python) or [Java](/en-us/azure/key-vault/certificates/quick-create-java) client libraries.
+When needed, you can also create a self-signed certificate programmatically by using [.NET](https://learn.microsoft.com/en-us/azure/key-vault/certificates/quick-create-net), [Node.js](https://learn.microsoft.com/en-us/azure/key-vault/certificates/quick-create-node), [Go](https://learn.microsoft.com/en-us/azure/key-vault/certificates/quick-create-go), [Python](https://learn.microsoft.com/en-us/azure/key-vault/certificates/quick-create-python) or [Java](https://learn.microsoft.com/en-us/azure/key-vault/certificates/quick-create-java) client libraries.
 
 ## Prerequisites
 
@@ -48,18 +48,18 @@ When needed, you can also create a self-signed certificate programmatically by u
 - [Visual Studio Code](https://code.visualstudio.com/download) or another code editor.
 - An external tenant. If you don't already have one, [sign up for a free trial](https://aka.ms/ciam-free-trial?wt.mc_id=ciamcustomertenantfreetrial_linkclick_content_cnl).
 - [OpenSSL](https://wiki.openssl.org/index.php/Binaries) or you can easily install [OpenSSL](https://community.chocolatey.org/packages/openssl) in Windows via [Chocolatey](https://chocolatey.org/).
-- [Windows PowerShell](/en-us/powershell/scripting/windows-powershell/install/installing-windows-powershell) or Azure subscription.
+- [Windows PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/windows-powershell/install/installing-windows-powershell) or Azure subscription.
 
 ## Create a self-signed certificate
 
 If you have an existing self-signed certificate in your local computer, you can skip this step, then proceed to Upload certificate to your app registration.
 
 # [Azure Key Vault - via Azure portal](#tab/azure-key-vault)
-You can use [Azure Key Vault](/en-us/azure/key-vault/certificates/quick-create-portal) to generate a self-signed certificate for your app. By using Azure Key Vault, you enjoy benefits, such as, assigning a partner Certificate Authority (CA) and automating certificate rotation.
+You can use [Azure Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/certificates/quick-create-portal) to generate a self-signed certificate for your app. By using Azure Key Vault, you enjoy benefits, such as, assigning a partner Certificate Authority (CA) and automating certificate rotation.
 
 If you have an existing self-signed certificate in Azure Key Vault, and you want to use it without downloading it, skip this step, then proceed to Use a self-signed certificate directly from Azure Key Vault. Otherwise, use the following steps to generate your certificate
 
-1. Follow the steps in [Set and retrieve a certificate from Azure Key Vault using the Azure portal](/en-us/azure/key-vault/certificates/quick-create-portal) to create and download your certificate.
+1. Follow the steps in [Set and retrieve a certificate from Azure Key Vault using the Azure portal](https://learn.microsoft.com/en-us/azure/key-vault/certificates/quick-create-portal) to create and download your certificate.
 2. After you create your certificate, download both the *.cer* file and the *.pfx* file such as *ciam-client-app-cert.cer* and *ciam-client-app-cert.pfx*. The *.cer* file contains the public key and is what you upload to your Microsoft Entra admin center.
 3. In your terminal, run the following command to extract the private key from the *.pfx* file. When prompted to type a pass phrase, just press **Enter** key you if you don't want to set one. Otherwise type a pass phrase of your choice:
 
@@ -70,7 +70,7 @@ If you have an existing self-signed certificate in Azure Key Vault, and you want
     The *ciam-client-app-cert.key* file is what you use in your app.
 
 # [Windows PowerShell](#tab/windows-powershell)
-1. Use the steps in [Create a self-signed public certificate to authenticate your application](howto-create-self-signed-certificate). Make sure you export your public certificate with its private key. For the `certificateName`, use *ciam-client-app-cert*.
+1. Use the steps in [Create a self-signed public certificate to authenticate your application](howto-create-self-signed-certificate.md). Make sure you export your public certificate with its private key. For the `certificateName`, use *ciam-client-app-cert*.
 2. In your terminal, run the following command to extract the private key from the *.pfx* file. When prompted to type in your pass phrase, type a pass phrase of your choice:
 
     ```console
@@ -94,8 +94,8 @@ After the command finishes execution, you should have a *.crt* and a *.key* file
 
 To use your client app certificate, you need to associate the app you registered in the Microsoft Entra admin center with the certificate:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](../external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **App registrations**.
 4. From the app registration list, select the app that you want to associate with the certificate, such as *ciam-client-app*.
 5. Under **Manage**, select **Certificates & secrets**.
@@ -167,7 +167,7 @@ Once you associate your app registration with the certificate, you need to updat
     - `YOUR_CERT_THUMBPRINT` with the **Thumbprint** value you recorded earlier.
     - `PATH_TO_YOUR_PRIVATE_KEY_FILE` with the file path to your private key file.
     - `Enter_the_Application_Id_Here` with the Application (client) ID of the app you registered earlier.
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
 
     We encrypted the key (we recommend that you do so), so we have to decrypt it before we pass it to MSAL configuration object.
 
@@ -185,7 +185,7 @@ Once you associate your app registration with the certificate, you need to updat
     });
     //...
     ```
-2. Use the steps in [Run and test the web app](tutorial-web-app-node-sign-in-sign-out#run-and-test-the-nodeexpressjs-web-app) to test your app.
+2. Use the steps in [Run and test the web app](tutorial-web-app-node-sign-in-sign-out.md#run-and-test-the-nodeexpressjs-web-app) to test your app.
 
 ## Use a self-signed certificate directly from Azure Key Vault
 
@@ -202,7 +202,7 @@ You can use your existing certificate directly from Azure Key Vault:
         //...
     };
     ```
-2. Install [Azure CLI](/en-us/cli/azure/install-azure-cli), then on your console, type the following command to sign-in:
+2. Install [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli), then on your console, type the following command to sign-in:
 
     ```console
     az login --tenant YOUR_TENANT_ID
@@ -270,4 +270,4 @@ You can use your existing certificate directly from Azure Key Vault:
         //...
     }
     ```
-7. Use the steps in [Run and test the web app](tutorial-web-app-node-sign-in-sign-out#run-and-test-the-nodeexpressjs-web-app) to test your app.
+7. Use the steps in [Run and test the web app](tutorial-web-app-node-sign-in-sign-out.md#run-and-test-the-nodeexpressjs-web-app) to test your app.

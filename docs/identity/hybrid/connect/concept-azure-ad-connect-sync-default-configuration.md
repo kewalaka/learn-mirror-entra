@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article explains the out-of-box configuration rules. It documents the rules and how these rules impact the configuration. It also walks you through the default configuration of Microsoft Entra Connect Sync. The goal is that the reader understands how the configuration model, named declarative provisioning, is working in a real-world example. This article assumes that you've installed and configure Microsoft Entra Connect sync using the installation wizard.
 
-To understand the details of the configuration model, read [Understanding Declarative Provisioning](concept-azure-ad-connect-sync-declarative-provisioning).
+To understand the details of the configuration model, read [Understanding Declarative Provisioning](concept-azure-ad-connect-sync-declarative-provisioning.md).
 
 ## Out-of-box rules from on-premises to Microsoft Entra ID
 
@@ -134,7 +134,7 @@ A computer object must satisfy the following to be synchronized:
 
 In this example, we're using a deployment with one account forest (A), one resource forest (R), and one Microsoft Entra directory.
 
-![Picture with scenario description](media/concept-azure-ad-connect-sync-default-configuration/scenario.png)
+![Picture with scenario description](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-default-configuration/scenario.png)
 
 In this configuration, it is assumed there's an enabled account in the account forest and a disabled account in the resource forest with a linked mailbox.
 
@@ -148,11 +148,11 @@ Our goal with the default configuration is:
 
 The configuration can be viewed and changed with the tool Synchronization Rules Editor (SRE) and a shortcut to it can be found in the start menu.
 
-![Synchronization Rules Editor icon](media/concept-azure-ad-connect-sync-default-configuration/sre.png)
+![Synchronization Rules Editor icon](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-default-configuration/sre.png)
 
 The SRE is a resource kit tool and it is installed with Microsoft Entra Connect Sync. To be able to start it, you must be a member of the ADSyncAdmins group. When it starts, you see something like this:
 
-![Synchronization Rules Inbound](media/concept-azure-ad-connect-sync-default-configuration/syncrulesinbound.png)
+![Synchronization Rules Inbound](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-default-configuration/syncrulesinbound.png)
 
 In this pane, you see all Synchronization Rules created for your configuration. Each line in the table is one Synchronization Rule. To the left under Rule Types, the two different types are listed: Inbound and Outbound. Inbound and Outbound is from the view of the metaverse. You're mainly going to focus on the inbound rules in this overview. The actual list of Synchronization Rules depends on the detected schema in AD. In the picture above, the account forest (fabrikamonline.com) does not have any services, such as Exchange and Lync, and no Synchronization Rules have been created for these services. However, in the resource forest (res.fabrikamonline.com) you find Synchronization Rules for these services. The content of the rules is different depending on the version detected. For example, in a deployment with Exchange 2013 there are more attribute flows configured than in Exchange 2010/2007.
 
@@ -162,9 +162,9 @@ A Synchronization Rule is a configuration object with a set of attributes flowin
 
 As an example, look at the Synchronization Rule **In from AD – User AccountEnabled**. Mark this line in the SRE and select **Edit**.
 
-Since this rule is an out-of-box rule, you receive a warning when you open the rule. You shouldn't make any [changes to out-of-box rules](how-to-connect-sync-best-practices-changing-default-configuration), so you're asked what your intentions are. In this case, you only want to view the rule. Select **No**.
+Since this rule is an out-of-box rule, you receive a warning when you open the rule. You shouldn't make any [changes to out-of-box rules](how-to-connect-sync-best-practices-changing-default-configuration.md), so you're asked what your intentions are. In this case, you only want to view the rule. Select **No**.
 
-![Synchronization Rules warning](media/concept-azure-ad-connect-sync-default-configuration/warningeditrule.png)
+![Synchronization Rules warning](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-default-configuration/warningeditrule.png)
 
 A Synchronization Rule has four configuration sections: Description, Scoping filter, Join rules, and Transformations.
 
@@ -172,7 +172,7 @@ A Synchronization Rule has four configuration sections: Description, Scoping fil
 
 The first section provides basic information such as a name and description.
 
-![Description tab in Sync rule editor](media/concept-azure-ad-connect-sync-default-configuration/syncruledescription.png)
+![Description tab in Sync rule editor](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-default-configuration/syncruledescription.png)
 
 You also find information about which connected system this rule is related to, which object type in the connected system it applies to, and the metaverse object type. The metaverse object type is always person regardless of whether the source object type is a user, iNetOrgPerson, or contact. The metaverse object type should never change so it is created as a generic type. The Link Type can be set to Join, StickyJoin, or Provision. This setting works together with the Join Rules section and is covered later.
 
@@ -182,11 +182,11 @@ You can also see that this sync rule is used for password sync. If a user is in 
 
 The Scoping Filter section is used to configure when a Synchronization Rule should apply. Since the name of the Synchronization Rule you're looking at indicates it should only be applied for enabled users, the scope is configured so the AD attribute **userAccountControl** must not have the bit 2 set. When the sync engine finds a user in AD, it applies this sync rule when **userAccountControl** is set to the decimal value 512 (enabled normal user). It does not apply the rule when the user has **userAccountControl** set to 514 (disabled normal user).
 
-![Screenshot that shows the &quot;Scoping filter&quot; section of the &quot;Edit inbound synchronization rule&quot; window.](media/concept-azure-ad-connect-sync-default-configuration/syncrulescopingfilter.png)
+![Screenshot that shows the &quot;Scoping filter&quot; section of the &quot;Edit inbound synchronization rule&quot; window.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-default-configuration/syncrulescopingfilter.png)
 
 The scoping filter has Groups and Clauses that can be nested. All clauses inside a group must be satisfied for a Synchronization Rule to apply. When multiple groups are defined, then at least one group must be satisfied for the rule to apply. That is, a logical OR is evaluated between groups and a logical AND is evaluated inside a group. An example of this configuration can be found in the outbound Synchronization Rule **Out to Microsoft Entra ID – Group Join**. There are several synchronization filter groups, for example one for security groups (`securityEnabled EQUAL True`) and one for distribution groups (`securityEnabled EQUAL False`).
 
-![Scoping tab in Sync rule editor](media/concept-azure-ad-connect-sync-default-configuration/syncrulescopingfilterout.png)
+![Scoping tab in Sync rule editor](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-default-configuration/syncrulescopingfilterout.png)
 
 This rule is used to define which Groups should be provisioned to Microsoft Entra ID. Distribution Groups must be mail enabled to be synchronized with Microsoft Entra ID, but for security groups an email isn't required.
 
@@ -194,7 +194,7 @@ This rule is used to define which Groups should be provisioned to Microsoft Entr
 
 The third section is used to configure how objects in the connector space relate to objects in the metaverse. The rule you have looked at earlier does not have any configuration for Join Rules, so instead you're going to look at **In from AD – User Join**.
 
-![Join rules tab in Sync rule editor](media/concept-azure-ad-connect-sync-default-configuration/syncrulejoinrules.png)
+![Join rules tab in Sync rule editor](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-default-configuration/syncrulejoinrules.png)
 
 The content of the join rule depends on the matching option selected in the installation wizard. For an inbound rule, the evaluation starts with an object in the source connector space and each group in the join rules is evaluated in sequence. If a source object is evaluated to match exactly one object in the metaverse using one of the join rules, the objects are joined. If all rules have been evaluated and there's no match, then the Link Type on the description page is used. If this configuration is set to **Provision**, then a new object is created in the target, the metaverse, if at least one attribute in the join criteria is present (has a value). To provision a new object to the metaverse is also known as to **project** an object to the metaverse.
 
@@ -208,7 +208,7 @@ If you look at the picture above, you can see that the rule is trying to join **
 
 The transformation section defines all attribute flows that apply to the target object when the objects are joined and the scope filter is satisfied. Going back to the **In from AD – User AccountEnabled** Synchronization Rule, you find the following transformations:
 
-![Transformations tab in Sync rule editor](media/concept-azure-ad-connect-sync-default-configuration/syncruletransformations.png)
+![Transformations tab in Sync rule editor](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-default-configuration/syncruletransformations.png)
 
 To put this configuration in context, in an Account-Resource forest deployment, it is expected to find an enabled account in the account forest and a disabled account in the resource forest with Exchange and Lync settings. The Synchronization Rule you're looking at contains the attributes required for sign-in and these attributes should flow from the forest where there's an enabled account. All these attribute flows are put together in one Synchronization Rule.
 
@@ -232,13 +232,13 @@ NULL
 )
 ```
 
-See [Understanding Declarative Provisioning Expressions](concept-azure-ad-connect-sync-declarative-provisioning-expressions) for more information on the expression language for attribute flows.
+See [Understanding Declarative Provisioning Expressions](concept-azure-ad-connect-sync-declarative-provisioning-expressions.md) for more information on the expression language for attribute flows.
 
 ### Precedence
 
 You have now looked at some individual Synchronization Rules, but the rules work together in the configuration. In some cases, an attribute value is contributed from multiple synchronization rules to the same target attribute. In this case, attribute precedence is used to determine which attribute wins. As an example, look at the attribute sourceAnchor. This attribute is an important attribute to be able to sign in to Microsoft Entra ID. You can find an attribute flow for this attribute in two different Synchronization Rules, **In from AD – User AccountEnabled** and **In from AD – User Common**. Due to Synchronization Rule precedence, the sourceAnchor attribute is contributed from the forest with an enabled account first when there are several objects joined to the metaverse object. If there are no enabled accounts, then the sync engine uses the catch-all Synchronization Rule **In from AD – User Common**. This configuration ensures that even for accounts that are disabled, there's still a sourceAnchor.
 
-![Synchronization Rules Inbound](media/concept-azure-ad-connect-sync-default-configuration/syncrulesinbound.png)
+![Synchronization Rules Inbound](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-default-configuration/syncrulesinbound.png)
 
 The precedence for Synchronization Rules is set in groups by the installation wizard. All rules in a group have the same name, but they're connected to different connected directories. The installation wizard gives the rule **In from AD – User Join** highest precedence and it iterates over all connected AD directories. It then continues with the next groups of rules in a predefined order. Inside a group, the rules are added in the order the Connectors were added in the wizard. If another Connector is added through the wizard, the Synchronization Rules are reordered and the new Connector’s rules are inserted last in each group.
 

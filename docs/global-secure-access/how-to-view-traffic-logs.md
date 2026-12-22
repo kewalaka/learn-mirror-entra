@@ -44,7 +44,7 @@ This article describes how to use the traffic logs for Global Secure Access.
 
 - A **Global Secure Access Administrator** role in Microsoft Entra ID.
 - A **Global Secure Access Log Reader** role in Microsoft Entra ID.
-- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 
 ## How the traffic logs work
 
@@ -60,7 +60,7 @@ Within each log instance, you can see the connection ID and transaction ID in th
 
 ## How to view the traffic logs
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](/en-us/azure/active-directory/roles/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#reports-reader).
 2. **Global Secure Access** &gt; **Monitor** &gt; **Traffic logs**.
 
 The top of the page displays a summary of all transactions as well as a breakdown for each type of traffic. Select the **Microsoft 365** or **Private access** buttons to filter the logs to each traffic type.
@@ -73,7 +73,7 @@ At this time, Session ID information is not available in the log details.
 
 Select any log from the list to view the details. These details provide valuable information that can be used to filter the logs for specific details or to troubleshoot a scenario. The details can be added as a column and used to filter the logs.
 
-![Screenshot of Traffic log details page.](media/how-to-view-traffic-logs/traffic-log-details.png)
+![Screenshot of Traffic log details page.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-view-traffic-logs/traffic-log-details.png)
 
 ### Filter and column options
 
@@ -89,7 +89,7 @@ For example if you want to look at all the logs from a specific connection:
 2. Select **Add filter** and choose **Connection ID**.
 3. In the field that appears, paste the `connectionId` and select **Apply**.
 
-    ![Screenshot that shows the traffic log filter.](media/how-to-view-traffic-logs/traffic-log-filter.png)
+    ![Screenshot that shows the traffic log filter.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-view-traffic-logs/traffic-log-filter.png)
 
 ## View connection logs
 
@@ -99,7 +99,7 @@ A connection represents multiple transactions occurring in the last 24 hours and
 
 Currently available in preview is a new tab in the Traffic logs blade for you to view Connections:
 
-![Screenshot of the new Connections tab on the Traffic logs page.](media/how-to-view-traffic-logs/traffic-logs-connections-tab.png)
+![Screenshot of the new Connections tab on the Traffic logs page.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-view-traffic-logs/traffic-logs-connections-tab.png)
 
 Transactions associated with each Connection are viewed by selecting the **Transactions** tab.
 
@@ -122,7 +122,7 @@ The log details provide valuable information about your network traffic. Not all
 
 You can export the Global Secure Access traffic logs (preview) to an endpoint for further analysis and alerting. This integration is configured in Microsoft Entra diagnostic settings.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](/en-us/azure/active-directory/roles/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#security-administrator).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Diagnostic settings**.
 3. Select **Add Diagnostic setting**.
 4. Give your diagnostic setting a name.

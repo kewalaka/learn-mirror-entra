@@ -50,20 +50,20 @@ Users must have at least the Security Reader role assigned and Log Analytics wor
 
 ### Stream sign-in logs from Microsoft Entra ID to Azure Monitor logs
 
-If you haven't integrated Microsoft Entra logs with Azure Monitor logs, you must [Integrate Microsoft Entra logs with Azure Monitor logs](../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs).
+If you haven't integrated Microsoft Entra logs with Azure Monitor logs, you must [Integrate Microsoft Entra logs with Azure Monitor logs](../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md).
 
 ## How it works
 
 To access the insights and reporting workbook:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../role-based-access-control/permissions-reference#security-reader) and the [appropriate permissions to the Log Analytics workspace](/en-us/azure/azure-monitor/logs/manage-access#workspace-permissions).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../role-based-access-control/permissions-reference.md#security-reader) and the [appropriate permissions to the Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/manage-access#workspace-permissions).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Insights and reporting**.
 
 ### Get started: Select parameters
 
 The insights and reporting dashboard lets you see the impact of one or more Conditional Access policies over a specified period. Start by setting each of the parameters at the top of the workbook.
 
-[![Screenshot showing the Conditional Access insights and reporting workbook.](media/howto-conditional-access-insights-reporting/conditional-access-insights-and-reporting-dashboard.png)](media/howto-conditional-access-insights-reporting/conditional-access-insights-and-reporting-dashboard-expanded.png#lightbox)
+[![Screenshot showing the Conditional Access insights and reporting workbook.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/howto-conditional-access-insights-reporting/conditional-access-insights-and-reporting-dashboard.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/howto-conditional-access-insights-reporting/conditional-access-insights-and-reporting-dashboard-expanded.png#lightbox)
 
 **Conditional Access policy**: To view their combined impact, select one or more Conditional Access policies. Policies are separated into two groups: **Enabled** and **Report-only** policies. By default, all **Enabled** policies are selected. These policies are the policies currently enforced in your tenant.
 
@@ -79,7 +79,7 @@ The insights and reporting dashboard lets you see the impact of one or more Cond
 
 Once the parameters are set, the **Impact summary** loads. The summary shows how many users or sign-ins during the time range resulted in **Success**, **Failure**, **User action required** or **Not applied** when the selected policies were evaluated.
 
-![Screenshot showing an example impact summary in the Conditional Access workbook.](media/howto-conditional-access-insights-reporting/workbook-impact-summary.png)
+![Screenshot showing an example impact summary in the Conditional Access workbook.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/howto-conditional-access-insights-reporting/workbook-impact-summary.png)
 
 **Total**: The number of users or sign-ins during the time period where at least one of the selected policies was evaluated.
 
@@ -93,13 +93,13 @@ Once the parameters are set, the **Impact summary** loads. The summary shows how
 
 ### Understanding the impact
 
-![Screenshot showing a workbook breakdown per condition and status.](media/howto-conditional-access-insights-reporting/workbook-breakdown-condition-and-status.png)
+![Screenshot showing a workbook breakdown per condition and status.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/howto-conditional-access-insights-reporting/workbook-breakdown-condition-and-status.png)
 
 View the breakdown of users or sign-ins for each of the conditions. You can filter the sign-ins of a particular result (for example, Success or Failure) by selecting one of the summary tiles at the top of the workbook. You can see the breakdown of sign-ins for each of the Conditional Access conditions: device state, device platform, client app, location, application, and sign-in risk.
 
 ## Sign-in details
 
-![Screenshot showing workbook sign-in details.](media/howto-conditional-access-insights-reporting/workbook-sign-in-details.png)
+![Screenshot showing workbook sign-in details.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/howto-conditional-access-insights-reporting/workbook-sign-in-details.png)
 
 You can also investigate the sign-ins of a specific user by searching for sign-ins at the bottom of the dashboard. The query displays the most frequent users. Selecting a user filters the query.
 
@@ -111,7 +111,7 @@ When downloading the sign-in logs, choose JSON format to include Conditional Acc
 
 The standard Conditional Access insights and reporting workbook can capture a large amount of data with the default settings. The amount of data captured can affect the performance of the workbook so some queries might take longer to load or even time out. To improve performance, you can create a transformation in Azure Monitor.
 
-Before proceeding with this optional step, review the [Transformation in Azure Monitor](/en-us/azure/azure-monitor/essentials/data-collection-transformations) article for a general overview and cost considerations.
+Before proceeding with this optional step, review the [Transformation in Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/data-collection-transformations) article for a general overview and cost considerations.
 
 To identify the results to keep or exclude from the transformation, use the following Kusto query in Log Analytics:
 
@@ -126,7 +126,7 @@ The query looks specifically at Conditional Access policies that result in a suc
 
 To create the Data Collection Rule (DCR) for Sign-in logs:
 
-1. Sign in to the [Azure portal](https://portal.azure.com) as at least a [Monitoring Contributor](/en-us/azure/role-based-access-control/built-in-roles/monitor#monitoring-contributor).
+1. Sign in to the [Azure portal](https://portal.azure.com) as at least a [Monitoring Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/monitor#monitoring-contributor).
 2. Browse to **Log Analytics workspaces** and select your workspace.
 3. Go to **Settings** &gt; **Tables** &gt; select **SignInLogs**.
 4. Open the menu on the right and select **Create transformation**.
@@ -140,7 +140,7 @@ Keep in mind that if you exclude certain policy results from the transformation,
 
 To configure a Conditional Access policy in report-only mode:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select an existing policy or create a new policy.
 4. Under **Enable policy** set the toggle to **Report-only** mode.
@@ -156,14 +156,14 @@ Editing the **Enable policy** state of an existing policy from **On** to **Repor
 
 In order to access the workbook, you need the proper permissions in Microsoft Entra ID and Log Analytics. To test whether you have the proper workspace permissions by running a sample log analytics query:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../role-based-access-control/permissions-reference#security-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../role-based-access-control/permissions-reference.md#security-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Log Analytics**.
 3. Type `SigninLogs` into the query box and select **Run**.
 4. If the query doesn't return any results, your workspace might not be configured correctly.
 
-![Screenshot showing how to troubleshoot failing queries.](media/howto-conditional-access-insights-reporting/query-troubleshoot-sign-in-logs.png)
+![Screenshot showing how to troubleshoot failing queries.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/howto-conditional-access-insights-reporting/query-troubleshoot-sign-in-logs.png)
 
-For more information about how to stream Microsoft Entra sign-in logs to a Log Analytics workspace, see the article [Integrate Microsoft Entra logs with Azure Monitor logs](../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs).
+For more information about how to stream Microsoft Entra sign-in logs to a Log Analytics workspace, see the article [Integrate Microsoft Entra logs with Azure Monitor logs](../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md).
 
 ### Why are the queries in the workbook failing?
 

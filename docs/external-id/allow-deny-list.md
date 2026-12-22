@@ -36,13 +36,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Allow or block invitations - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 Use an allow list or block list to control which organizations can receive B2B collaboration invitations. For example, to block personal email domains, add domains like Gmail.com and Outlook.com to a block list. To allow invitations only to partner organizations, add domains such as Contoso.com, Fabrikam.com, and Litware.com to an allow list.
 
 This article explains how to configure an allow list or block list for B2B collaboration.
 
-- In the portal by configuring collaboration restrictions in your organization's [External collaboration settings](external-collaboration-settings-configure)
+- In the portal by configuring collaboration restrictions in your organization's [External collaboration settings](external-collaboration-settings-configure.md)
 
 ## Important considerations
 
@@ -67,12 +67,12 @@ This is the most common scenario, where your organization wants to work with alm
 
 To add a block list:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **External collaboration settings**.
 3. Under **Collaboration restrictions**, select **Deny invitations to the specified domains**.
 4. Under **Target domains**, enter the name of one of the domains that you want to block. For multiple domains, enter each domain on a new line. For example:
 
-    ![Screenshot showing the option to deny with added domains.](media/allow-deny-list/deny-list-settings.png)
+    ![Screenshot showing the option to deny with added domains.](https://learn.microsoft.com/en-us/entra/external-id/media/allow-deny-list/deny-list-settings.png)
 5. When you're done, select **Save**.
 
 After you save the policy, invitations to blocked domains fail and the inviter sees a blocked-domain message.
@@ -85,12 +85,12 @@ If you want to use an allow list, take time to fully evaluate your business need
 
 To add an allow list:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **External collaboration settings**.
 3. Under **Collaboration restrictions**, select **Allow invitations only to the specified domains (most restrictive)**.
 4. Under **Target domains**, enter the name of one of the domains that you want to allow. For multiple domains, enter each domain on a new line. For example:
 
-    ![Screenshot showing the allow option with added domains.](media/allow-deny-list/allow-list-settings.png)
+    ![Screenshot showing the allow option with added domains.](https://learn.microsoft.com/en-us/entra/external-id/media/allow-deny-list/allow-list-settings.png)
 5. When you're done, select **Save**.
 
 After you save the policy, invitations to domains not in the allow list fail, and the inviter sees a blocked-domain message.

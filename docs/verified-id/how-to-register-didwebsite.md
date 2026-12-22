@@ -51,10 +51,10 @@ For the web trust system, you need to register your DID to be able to issue and 
 2. On the leftmost menu, select **Setup**.
 3. On the middle menu, under **Register decentralized ID**, select **Update**.
 
-    ![Screenshot that shows the website registration page.](media/how-to-register-didwebsite/how-to-register-didwebsite-domain.png)
+    ![Screenshot that shows the website registration page.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-register-didwebsite/how-to-register-didwebsite-domain.png)
 4. Copy or download the DID document that appears in the box.
 
-    ![Screenshot that shows did.json.](media/how-to-register-didwebsite/how-to-register-didwebsite-diddoc.png)
+    ![Screenshot that shows did.json.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-register-didwebsite/how-to-register-didwebsite-diddoc.png)
 5. Upload the DID document JSON file to `/.well-known/did.json` on your web server.
 6. After the file is available on your web server, select **Refresh registration status** to verify that the system can request the file.
 

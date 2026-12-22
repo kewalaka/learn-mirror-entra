@@ -44,7 +44,7 @@ For sign-in, the authentication method needs to be:
 - Registered for the user.
 - Enabled by the policy for authentication methods.
 
-For more information, see [How Conditional Access authentication strengths work](concept-authentication-strength-how-it-works).
+For more information, see [How Conditional Access authentication strengths work](concept-authentication-strength-how-it-works.md).
 
 To verify that you can use a method:
 
@@ -53,9 +53,9 @@ To verify that you can use a method:
 3. As needed, check if the tenant is enabled for any method that the authentication strength requires. Select **Security** &gt; **Multifactor Authentication** &gt; **Additional cloud-based multifactor authentication settings**.
 4. Check which authentication methods are registered for the user in the policy for authentication methods. Select **Users and groups** &gt; *username* &gt; **Authentication methods**.
 
-If the user is registered for an enabled method that meets the authentication strength, the user might need to use another method that isn't available after primary authentication, such as Windows Hello for Business. For more information, see [Authentication methods in Microsoft Entra ID](overview-authentication). The user needs to restart the session, select **Sign-in options**, and then select a method that the authentication strength requires.
+If the user is registered for an enabled method that meets the authentication strength, the user might need to use another method that isn't available after primary authentication, such as Windows Hello for Business. For more information, see [Authentication methods in Microsoft Entra ID](overview-authentication.md). The user needs to restart the session, select **Sign-in options**, and then select a method that the authentication strength requires.
 
-![Screenshot of the dialog for choosing another sign-in method.](media/troubleshoot-authentication-strengths/choose-another-method.png)
+![Screenshot of the dialog for choosing another sign-in method.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/troubleshoot-authentication-strengths/choose-another-method.png)
 
 ## A user can't access a resource
 
@@ -67,13 +67,13 @@ Use the **Sign-ins** log to find more information about the sign-in:
 
 - On the **Authentication Details** tab, the **Requirement** column shows the name of the authentication strength policy.
 
-    ![Screenshot that shows authentication strengths in a sign-in log.](media/troubleshoot-authentication-strengths/sign-in-logs-authentication-details.png)
+    ![Screenshot that shows authentication strengths in a sign-in log.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/troubleshoot-authentication-strengths/sign-in-logs-authentication-details.png)
 - On the **Conditional Access** tab, you can see which Conditional Access policy was applied. Select the name of the policy, and look for **Grant Controls** to see the authentication strength that was enforced.
 
-    ![Screenshot that shows an authentication strength under Conditional Access policy details in a sign-in log.](media/troubleshoot-authentication-strengths/sign-in-logs-control.png)
+    ![Screenshot that shows an authentication strength under Conditional Access policy details in a sign-in log.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/troubleshoot-authentication-strengths/sign-in-logs-control.png)
 
 ## A user can't register a new method during sign-in
 
-Some methods can't be registered during sign-in, or they need more setup beyond the combined registration. For more information, see [Register passwordless authentication methods](concept-authentication-strength-how-it-works#registration-of-passwordless-authentication-methods).
+Some methods can't be registered during sign-in, or they need more setup beyond the combined registration. For more information, see [Register passwordless authentication methods](concept-authentication-strength-how-it-works.md#registration-of-passwordless-authentication-methods).
 
-![Screenshot of a sign-in error when a user can't register a method.](media/troubleshoot-authentication-strengths/register.png)
+![Screenshot of a sign-in error when a user can't register a method.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/troubleshoot-authentication-strengths/register.png)

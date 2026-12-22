@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 QR code authentication method enables frontline workers to sign in efficiently in apps on shared devices. Users can use a unique QR code provided to them and enter their PIN to sign in, eliminating the need to enter intricate usernames and passwords. Currently, QR code authentication is supported only on mobile devices that run iOS/iPadOS or Android.
 
-Before you enable QR code authentication method, review the best practices for using security controls for work or home access for frontline workers. For more information, see [Best practices to protect frontline workers](/en-us/entra/identity-platform/security-best-practices-for-frontline-workers).
+Before you enable QR code authentication method, review the best practices for using security controls for work or home access for frontline workers. For more information, see [Best practices to protect frontline workers](../../identity-platform/security-best-practices-for-frontline-workers.md).
 
 ## What is QR code authentication?
 
@@ -72,11 +72,11 @@ We recommend the following measures when you enable QR code authentication metho
 - Combine QR code authentication with Conditional Access policies as another security layer. We recommended policies such as compliant devices, access within network, allow for certain applications, and shared device mode.
 - Enforce phishing-resistant authentication or MFA when users access resources from outside of the store or workplace network.
 - Replace QR codes that are lost or stolen.
-- Enforce [sign-in risk based Conditional Access policy](/en-us/entra/id-protection/concept-identity-protection-policies#sign-in-risk-based-conditional-access-policy) to block access.
+- Enforce [sign-in risk based Conditional Access policy](../../id-protection/concept-identity-protection-policies.md#sign-in-risk-based-conditional-access-policy) to block access.
 
 ## Enforce QR code sign-in with a custom authentication strength
 
-To require QR code sign-in for a specific group of users, such as frontline workers, a specific resource, or both, create a custom Conditional Access authentication strength that includes **QR code** under **Single factor authentication**. Then use the custom authentication strength in a Conditional Access policy for the resources and users that need QR code sign-in. For steps, see [Create and manage custom Conditional Access authentication strengths](concept-authentication-strength-advanced-options#create-a-custom-authentication-strength).
+To require QR code sign-in for a specific group of users, such as frontline workers, a specific resource, or both, create a custom Conditional Access authentication strength that includes **QR code** under **Single factor authentication**. Then use the custom authentication strength in a Conditional Access policy for the resources and users that need QR code sign-in. For steps, see [Create and manage custom Conditional Access authentication strengths](concept-authentication-strength-advanced-options.md#create-a-custom-authentication-strength).
 
 ## QR code configurations in the Authentication method policy
 
@@ -91,7 +91,7 @@ In the Authentication method policy for QR code, you can configure:
 
 In this screenshot, the PIN length is set to the default of eight digits. The lifetime for the standard QR code is reduced to 200 days.
 
-![Screenshot that shows QR code settings.](media/concept-authentication-qr-code/qr-code-settings.png)
+![Screenshot that shows QR code settings.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-qr-code/qr-code-settings.png)
 
 ## Functional details of QR code authentication method
 
@@ -113,7 +113,7 @@ The following table lists examples for combinations for the states for a standar
 | Expired | Active | Temporary, or user updated |
 | Expired | Expired | Temporary, or user updated |
 
-For more information about how to manage QR codes, see [How to enable the QR code authentication method in Microsoft Entra ID](how-to-authentication-qr-code).
+For more information about how to manage QR codes, see [How to enable the QR code authentication method in Microsoft Entra ID](how-to-authentication-qr-code.md).
 
 ## User sign-in experience with QR code authentication
 
@@ -123,7 +123,7 @@ Users can sign in with a QR code by using the web sign-in experience or an optim
 
 You can use Microsoft's web browser sign-in experience (login.microsoft.com) to authenticate users. Users can click **Sign in options** &gt; **Sign in to an organization** &gt; **Sign in with a QR code**.
 
-![Screenshot that shows web sign-in experience.](media/concept-authentication-qr-code/sign-in-web.png)
+![Screenshot that shows web sign-in experience.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-qr-code/sign-in-web.png)
 
 ### Mobile app sign-in experience
 
@@ -131,10 +131,10 @@ You can optimize sign-in for your apps by using Microsoft Authentication Library
 
 For more information about how to optimize the sign-in experience or suppress camera consent prompt, see:
 
-- [Set up optimized QR code authentication experience in Android app](../../identity-platform/android-qr-code-pin-authentication)
-- [Set up optimized QR code authentication experience in iOS app](../../identity-platform/ios-qr-code-pin-authentication)
+- [Set up optimized QR code authentication experience in Android app](../../identity-platform/android-qr-code-pin-authentication.md)
+- [Set up optimized QR code authentication experience in iOS app](../../identity-platform/ios-qr-code-pin-authentication.md)
 
-![Screenshot that shows Teams sign-in experience.](media/concept-authentication-qr-code/teams.png)
+![Screenshot that shows Teams sign-in experience.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-qr-code/teams.png)
 
 ## Unsupported user scenarios in current release
 

@@ -54,7 +54,7 @@ An identity is a directory object authenticated and authorized for access to a r
 - **Workload identity**- Workload identities are applications, service principals, and managed identities.
     - The workload identity authenticates and accesses other services and resources
 
-For more information, [learn about workload identities](../workload-id/workload-identities-overview).
+For more information, [learn about workload identities](../workload-id/workload-identities-overview.md).
 
 The Microsoft Entra tenant is an identity security boundary controlled be administrators. In this security boundary, administration of subscriptions, management groups, and resource groups can be delegated to segmented administrative control of Azure resources. These groups depend on tenant-wide configurations of policies and settings.
 
@@ -71,33 +71,33 @@ Grant identities access to applications:
 - On-premises applications integrated with hybrid access capabilities such as Microsoft Entra application proxy
 - Custom developed applications
 
-Applications that use Microsoft Entra ID require directory objects configuration and management in the trusted Microsoft Entra tenant. Examples of directory objects include application registrations, service principals, groups, and [schema attribute extensions](/en-us/graph/extensibility-overview).
+Applications that use Microsoft Entra ID require directory objects configuration and management in the trusted Microsoft Entra tenant. Examples of directory objects include application registrations, service principals, groups, and [schema attribute extensions](https://learn.microsoft.com/en-us/graph/extensibility-overview).
 
 ### Access to Azure resources
 
-Grant roles to users, groups, and Service Principal objects (workload identities) in the Microsoft Entra tenant. To learn more, see [Azure role-based access control (RBAC)](/en-us/azure/role-based-access-control/overview) and [Azure attribute-based access control (ABAC)](/en-us/azure/role-based-access-control/conditions-overview).
+Grant roles to users, groups, and Service Principal objects (workload identities) in the Microsoft Entra tenant. To learn more, see [Azure role-based access control (RBAC)](https://learn.microsoft.com/en-us/azure/role-based-access-control/overview) and [Azure attribute-based access control (ABAC)](https://learn.microsoft.com/en-us/azure/role-based-access-control/conditions-overview).
 
 Use Azure RBAC to provide access, based on role as determined by security principal, role definition, and scope. Azure ABAC adds role assignment conditions, based on attributes for actions. For more fine-grained access control, add role assignment condition. Access Azure resources, resource groups, subscriptions, and management groups with assigned RBAC roles.
 
-Azure resources that [support managed identities](../identity/managed-identities-azure-resources/overview) allow resources to authenticate, obtain access to, and get assigned roles to other resources in the Microsoft Entra tenant boundary.
+Azure resources that [support managed identities](../identity/managed-identities-azure-resources/overview.md) allow resources to authenticate, obtain access to, and get assigned roles to other resources in the Microsoft Entra tenant boundary.
 
-Applications using Microsoft Entra ID for sign-in can use Azure resources, such as compute or storage. For example, a custom application that runs in Azure and trusts Microsoft Entra ID for authentication has directory objects and Azure resources. Azure resources in the Microsoft Entra tenant affect tenant-wide [Azure quotas and limits](/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits).
+Applications using Microsoft Entra ID for sign-in can use Azure resources, such as compute or storage. For example, a custom application that runs in Azure and trusts Microsoft Entra ID for authentication has directory objects and Azure resources. Azure resources in the Microsoft Entra tenant affect tenant-wide [Azure quotas and limits](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits).
 
 ### Access to directory objects
 
 Identities, resources, and their relationships are represented as directory objects in a Microsoft Entra tenant. Examples include users, groups, Service Principals, and app registrations. Have a set of directory objects in the Microsoft Entra tenant boundary for the following capabilities:
 
-- **Visibility**: Identities can discover or enumerate resources, users, groups, access usage reporting, and audit logs based on permissions. For example, a directory member can discover users in the directory with Microsoft Entra ID [default user permissions](../fundamentals/users-default-permissions).
-- **Effects on applications**: As part of their business logic, applications can manipulate directory objects through Microsoft Graph. Typical examples include reading or setting user attributes, updating user calendar, sending emails on behalf of users, and so on. Consent is needed to allow applications to affect the tenant. Administrators can consent for all users. For more information, see [permissions and consent in the Microsoft identity platform](../identity-platform/v2-admin-consent).
-- **Throttling and service limits**: Runtime behavior of a resource might trigger [throttling](/en-us/graph/throttling) to prevent overuse or service degradation. Throttling can occur at the application, tenant, or entire service level. Generally, it occurs when an application has a large number of requests in or across tenants. Similarly, there are [Microsoft Entra service limits and restrictions](../identity/users/directory-service-limits-restrictions) that might affect application runtime behavior.
+- **Visibility**: Identities can discover or enumerate resources, users, groups, access usage reporting, and audit logs based on permissions. For example, a directory member can discover users in the directory with Microsoft Entra ID [default user permissions](../fundamentals/users-default-permissions.md).
+- **Effects on applications**: As part of their business logic, applications can manipulate directory objects through Microsoft Graph. Typical examples include reading or setting user attributes, updating user calendar, sending emails on behalf of users, and so on. Consent is needed to allow applications to affect the tenant. Administrators can consent for all users. For more information, see [permissions and consent in the Microsoft identity platform](../identity-platform/v2-admin-consent.md).
+- **Throttling and service limits**: Runtime behavior of a resource might trigger [throttling](https://learn.microsoft.com/en-us/graph/throttling) to prevent overuse or service degradation. Throttling can occur at the application, tenant, or entire service level. Generally, it occurs when an application has a large number of requests in or across tenants. Similarly, there are [Microsoft Entra service limits and restrictions](../identity/users/directory-service-limits-restrictions.md) that might affect application runtime behavior.
 
     Note
 
-    Use caution with application permissions. For example, with Exchange Online, [scope application permissions to mailboxes and permissions](/en-us/graph/auth-limit-mailbox-access).
+    Use caution with application permissions. For example, with Exchange Online, [scope application permissions to mailboxes and permissions](https://learn.microsoft.com/en-us/graph/auth-limit-mailbox-access).
 
 ## Administrative units for role management
 
-Administrative units restrict permissions in a role to a portion of your organization. You can use administrative units to delegate the [Helpdesk Administrator](../identity/role-based-access-control/permissions-reference) role to regional support specialists, so they can manage users in the region they support. An administrative unit is a Microsoft Entra resource that can be a container for other Microsoft Entra resources. An administrative unit can contain:
+Administrative units restrict permissions in a role to a portion of your organization. You can use administrative units to delegate the [Helpdesk Administrator](../identity/role-based-access-control/permissions-reference.md) role to regional support specialists, so they can manage users in the region they support. An administrative unit is a Microsoft Entra resource that can be a container for other Microsoft Entra resources. An administrative unit can contain:
 
 - Users
 - Groups
@@ -105,9 +105,9 @@ Administrative units restrict permissions in a role to a portion of your organiz
 
 In the following diagram, AUs segment the Microsoft Entra tenant based on organizational structure. This approach is useful when business units or groups allocate dedicated IT support staff. Use AUs to provide privileged permissions limited to an administrative unit.
 
-![Diagram of Microsoft Entra administrative units.](media/secure-introduction/administrative-units.png)
+![Diagram of Microsoft Entra administrative units.](https://learn.microsoft.com/en-us/entra/architecture/media/secure-introduction/administrative-units.png)
 
-For more information, see [administrative units in Microsoft Entra ID](../identity/role-based-access-control/administrative-units).
+For more information, see [administrative units in Microsoft Entra ID](../identity/role-based-access-control/administrative-units.md).
 
 ### Common reasons for resource isolation
 
@@ -172,7 +172,7 @@ Administrators manage how identity objects access resources, and under what circ
     - Partners, suppliers, or vendors provisioned with Azure B2B collaboration
 - **Groups**are represented by objects:
     - Security groups
-    - [Microsoft 365 groups](/en-us/microsoft-365/community/all-about-groups)
+    - [Microsoft 365 groups](https://learn.microsoft.com/en-us/microsoft-365/community/all-about-groups)
     - Dynamic groups
     - Administrative units
 - **Devices**are represented by objects:
@@ -185,7 +185,7 @@ Administrators manage how identity objects access resources, and under what circ
     - Service Principals
     - Applications
 
-In a hybrid environment, identities are synchronized typically from the on-premises environment using [Microsoft Entra Connect](../identity/hybrid/connect/whatis-azure-ad-connect).
+In a hybrid environment, identities are synchronized typically from the on-premises environment using [Microsoft Entra Connect](../identity/hybrid/connect/whatis-azure-ad-connect.md).
 
 ### Identity services administration
 
@@ -207,10 +207,10 @@ Who should administer the environment and its resources? Sometimes, administrato
 
 Given the interdependence between a Microsoft Entra tenant and its resources, it's important to understand the security and operational risks of compromise or error. If you operate in a federated environment with synchronized accounts, an on-premises compromise can lead to a Microsoft Entra ID compromise.
 
-- **Identity compromise**: In the tenant boundary, identities are assigned any role, if the administrator providing access has sufficient privileges. While the effect of compromised nonprivileged identities is largely contained, compromised administrators can cause broad problems. For example, if a highly privileged account is compromised, Azure resources can become compromised. To mitigate risk of identity compromise, or bad actors, implement [tiered administration](/en-us/security/privileged-access-workstations/privileged-access-access-model) and follow principles of least privilege for [Microsoft Entra administrator roles](../identity/role-based-access-control/delegate-by-task). Create Conditional Access policies that exclude test accounts and test Service Principals from accessing resources outside the test applications. For more information on privileged access strategy, see [privileged access: strategy](/en-us/security/privileged-access-workstations/privileged-access-strategy).
+- **Identity compromise**: In the tenant boundary, identities are assigned any role, if the administrator providing access has sufficient privileges. While the effect of compromised nonprivileged identities is largely contained, compromised administrators can cause broad problems. For example, if a highly privileged account is compromised, Azure resources can become compromised. To mitigate risk of identity compromise, or bad actors, implement [tiered administration](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model) and follow principles of least privilege for [Microsoft Entra administrator roles](../identity/role-based-access-control/delegate-by-task.md). Create Conditional Access policies that exclude test accounts and test Service Principals from accessing resources outside the test applications. For more information on privileged access strategy, see [privileged access: strategy](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-strategy).
 - **Federated environment compromise**
-- **Trusting resource compromise**: Any compromised component of a Microsoft Entra tenant affects trusting resources, based on permissions at the tenant and resource level. A resource's privileges determine the effect of a compromised component. Resources integrated to perform write operations can affect the entire tenant. Following [Zero Trust guidance](/en-us/azure/architecture/guide/security/conditional-access-zero-trust) can help limit the effects of compromise.
-- **Application development**: There's risk in the early stages of application development lifecycle with writing privileges to Microsoft Entra ID. Bugs can write changes unintentionally to Microsoft Entra objects. To learn more, see [Microsoft identity platform best practices](../identity-platform/identity-platform-integration-checklist).
+- **Trusting resource compromise**: Any compromised component of a Microsoft Entra tenant affects trusting resources, based on permissions at the tenant and resource level. A resource's privileges determine the effect of a compromised component. Resources integrated to perform write operations can affect the entire tenant. Following [Zero Trust guidance](https://learn.microsoft.com/en-us/azure/architecture/guide/security/conditional-access-zero-trust) can help limit the effects of compromise.
+- **Application development**: There's risk in the early stages of application development lifecycle with writing privileges to Microsoft Entra ID. Bugs can write changes unintentionally to Microsoft Entra objects. To learn more, see [Microsoft identity platform best practices](../identity-platform/identity-platform-integration-checklist.md).
 - **Operational error**: Bad actors, and operational errors by tenant administrators or resource owners help cause security incidents. These risks occur in any architecture. Use separation of duties, tiered administration, principles of least privilege, and following best practices. Avoid using a separate tenant.
 
 ### Zero Trust principles

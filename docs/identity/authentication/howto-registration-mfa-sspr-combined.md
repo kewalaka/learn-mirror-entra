@@ -36,9 +36,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Before combined registration was introduced, users registered authentication methods for Microsoft Entra multifactor authentication (MFA) and self-service password reset (SSPR) separately. Users were confused that similar methods were used for Microsoft Entra MFA and SSPR, but they had to register for both features. Now, with combined registration, users can register once and get the benefits of both Microsoft Entra MFA and SSPR.
 
-To help you understand the functionality and effects of the new experience, see [Combined security information registration concepts](concept-registration-mfa-sspr-combined).
+To help you understand the functionality and effects of the new experience, see [Combined security information registration concepts](concept-registration-mfa-sspr-combined.md).
 
-![Screenshot that shows the combined security information registration enhanced experience.](media/howto-registration-mfa-sspr-combined/combined-security-info-more-required.png)
+![Screenshot that shows the combined security information registration enhanced experience.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-registration-mfa-sspr-combined/combined-security-info-more-required.png)
 
 ## Conditional Access policies for combined registration
 
@@ -48,15 +48,15 @@ Note
 
 This policy applies only when a user accesses a combined registration page. This policy doesn't enforce MFA enrollment when a user accesses other applications.
 
-To create an MFA registration policy, see [Microsoft Entra ID Protection: Configure MFA policy](../../id-protection/howto-identity-protection-configure-mfa-policy).
+To create an MFA registration policy, see [Microsoft Entra ID Protection: Configure MFA policy](../../id-protection/howto-identity-protection-configure-mfa-policy.md).
 
-For more information about how to create trusted locations in Conditional Access, see [What is the location condition in Microsoft Entra Conditional Access?](../conditional-access/concept-assignment-network#trusted-locations).
+For more information about how to create trusted locations in Conditional Access, see [What is the location condition in Microsoft Entra Conditional Access?](../conditional-access/concept-assignment-network.md#trusted-locations).
 
 ### Create a policy to require registration from a trusted location
 
 In the following procedure, you create a policy that applies to all selected users who attempt to register by using the combined registration experience. Users connected on a nontrusted network must either perform MFA or sign in by using a temporary access pass to register for MFA or reset their password by using SSPR.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access**.
 3. Select **+ New policy**.
 4. Enter a name for this policy, such as **Combined Security Info Registration on Trusted Networks**.
@@ -67,7 +67,7 @@ In the following procedure, you create a policy that applies to all selected use
     Users must be enabled for combined registration.
 6. Under **Cloud apps or actions**, select **User actions**. Select the **Register security information** checkbox, and then select **Done**.
 
-    ![Screenshot that shows creating a Conditional Access policy to control security information registration.](media/howto-registration-mfa-sspr-combined/require-registration-from-trusted-location.png)
+    ![Screenshot that shows creating a Conditional Access policy to control security information registration.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-registration-mfa-sspr-combined/require-registration-from-trusted-location.png)
 7. Under **Conditions** &gt; **Locations**, configure the following options:
 
     1. Configure **Yes**.

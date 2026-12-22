@@ -53,11 +53,11 @@ To complete this article, you need the following resources:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
-    - You need [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator) and [Groups Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#groups-administrator) Microsoft Entra roles in your tenant to modify security settings for a managed domain.
-    - You need [Domain Services Contributor](/en-us/azure/role-based-access-control/built-in-roles#domain-services-contributor) Azure role to modify security settings for a managed domain.
+    - If needed, [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
+    - You need [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) and [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator) Microsoft Entra roles in your tenant to modify security settings for a managed domain.
+    - You need [Domain Services Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#domain-services-contributor) Azure role to modify security settings for a managed domain.
 
 ## Use Security settings to harden your domain
 
@@ -75,7 +75,7 @@ To complete this article, you need the following resources:
     - **LDAP Signing**
     - **LDAP Channel Binding**
 
-    ![Screenshot of Security settings to disable weak ciphers and NTLM password hash sync](media/secure-your-domain/security-settings.png)
+    ![Screenshot of Security settings to disable weak ciphers and NTLM password hash sync](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/secure-your-domain/security-settings.png)
 
 ## Disable Kerberos RC4 encryption
 
@@ -111,7 +111,7 @@ Set-AzResource -Id $DomainServicesResource.ResourceId -Properties $securitySetti
 
 Warning
 
-Before you disable RC4, verify that no workloads, devices, or service accounts depend on RC4 encryption. You can identify RC4 dependencies by enabling [security audits](security-audit-events) and monitoring Kerberos ticket event IDs **4768** and **4769**. For workloads that temporarily require RC4, configure the affected service account **msDS-SupportedEncryptionTypes** value to include RC4 as documented in the [CVE-2026-20833 support article](https://support.microsoft.com/en-us/topic/how-to-manage-kerberos-kdc-usage-of-rc4-for-service-account-ticket-issuance-changes-related-to-cve-2026-20833-1ebcda33-720a-4da8-93c1-b0496e1910dc).
+Before you disable RC4, verify that no workloads, devices, or service accounts depend on RC4 encryption. You can identify RC4 dependencies by enabling [security audits](security-audit-events.md) and monitoring Kerberos ticket event IDs **4768** and **4769**. For workloads that temporarily require RC4, configure the affected service account **msDS-SupportedEncryptionTypes** value to include RC4 as documented in the [CVE-2026-20833 support article](https://support.microsoft.com/en-us/topic/how-to-manage-kerberos-kdc-usage-of-rc4-for-service-account-ticket-issuance-changes-related-to-cve-2026-20833-1ebcda33-720a-4da8-93c1-b0496e1910dc).
 
 ## Assign Azure Policy compliance for TLS 1.2 usage
 
@@ -120,23 +120,23 @@ In addition to **Security settings**, Microsoft Azure Policy has a **Compliance*
 - If the assignment is **Audit**, the compliance will report if the Domain Services instance is compliant.
 - If the assignment is **Deny**, the compliance will prevent a Domain Services instance from being created if TLS 1.2 is not required and prevent any update to a Domain Services instance until TLS 1.2 is required.
 
-![Screenshot of Compliance settings](media/secure-your-domain/policy-tls.png)
+![Screenshot of Compliance settings](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/secure-your-domain/policy-tls.png)
 
 ## Audit NTLM failures
 
-While disabling NTLM password synchronization will improve security, many applications and services are not designed to work without it. For example, connecting to any resource by its IP address, such as DNS Server management or RDP, will fail with Access Denied. If you disable NTLM password synchronization and your application or service isn’t working as expected, you can check for NTLM authentication failures by enabling security auditing for the **Logon/Logoff** &gt; **Audit Logon** event category, where NTLM is specified as the **Authentication Package** in the event details. For more information, see [Enable security audits for Microsoft Entra Domain Services](security-audit-events).
+While disabling NTLM password synchronization will improve security, many applications and services are not designed to work without it. For example, connecting to any resource by its IP address, such as DNS Server management or RDP, will fail with Access Denied. If you disable NTLM password synchronization and your application or service isn’t working as expected, you can check for NTLM authentication failures by enabling security auditing for the **Logon/Logoff** &gt; **Audit Logon** event category, where NTLM is specified as the **Authentication Package** in the event details. For more information, see [Enable security audits for Microsoft Entra Domain Services](security-audit-events.md).
 
 ## Use PowerShell to harden your domain
 
-If needed, [install and configure Azure PowerShell](/en-us/powershell/azure/install-azure-powershell). Make sure that you sign in to your Azure subscription using the [Connect-AzAccount](/en-us/powershell/module/Az.Accounts/Connect-AzAccount) cmdlet.
+If needed, [install and configure Azure PowerShell](https://learn.microsoft.com/en-us/powershell/azure/install-azure-powershell). Make sure that you sign in to your Azure subscription using the [Connect-AzAccount](https://learn.microsoft.com/en-us/powershell/module/Az.Accounts/Connect-AzAccount) cmdlet.
 
-Also if needed, [install the Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation). Make sure that you sign in to your Microsoft Entra tenant using the [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) cmdlet.
+Also if needed, [install the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation). Make sure that you sign in to your Microsoft Entra tenant using the [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) cmdlet.
 
-To disable weak cipher suites and NTLM credential hash synchronization, sign in to your Azure account, then get the Domain Services resource using the [Get-AzResource](/en-us/powershell/module/az.resources/get-azresource) cmdlet:
+To disable weak cipher suites and NTLM credential hash synchronization, sign in to your Azure account, then get the Domain Services resource using the [Get-AzResource](https://learn.microsoft.com/en-us/powershell/module/az.resources/get-azresource) cmdlet:
 
 Tip
 
-If you receive an error using the [Get-AzResource](/en-us/powershell/module/az.resources/get-azresource) command that the *Microsoft.AAD/DomainServices* resource doesn't exist, [elevate your access to manage all Azure subscriptions and management groups](/en-us/azure/role-based-access-control/elevate-access-global-admin).
+If you receive an error using the [Get-AzResource](https://learn.microsoft.com/en-us/powershell/module/az.resources/get-azresource) command that the *Microsoft.AAD/DomainServices* resource doesn't exist, [elevate your access to manage all Azure subscriptions and management groups](https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin).
 
 ```powershell
 Login-AzAccount
@@ -160,7 +160,7 @@ Users and service accounts can't perform LDAP simple binds if you disable NTLM p
 $securitySettings = @{"DomainSecuritySettings"=@{"NtlmV1"="Disabled";"SyncNtlmPasswords"="Disabled";"TlsV1"="Disabled";"KerberosRc4Encryption"="Disabled";"KerberosArmoring"="Enabled"}}
 ```
 
-Finally, apply the defined security settings to the managed domain using the [Set-AzResource](/en-us/powershell/module/az.resources/set-azresource) cmdlet. Specify the Domain Services resource from the first step, and the security settings from the previous step.
+Finally, apply the defined security settings to the managed domain using the [Set-AzResource](https://learn.microsoft.com/en-us/powershell/module/az.resources/set-azresource) cmdlet. Specify the Domain Services resource from the first step, and the security settings from the previous step.
 
 ```powershell
 Set-AzResource -Id $DomainServicesResource.ResourceId -Properties $securitySettings -ApiVersion "2021-03-01" -Verbose -Force

@@ -38,26 +38,26 @@ Workbooks are found in Microsoft Entra ID and in Azure Monitor. The concepts, pr
 
 When using workbooks, you can either start with an empty workbook, or use an existing template. Workbook templates enable you to quickly get started using workbooks without needing to build from scratch.
 
-- **Public templates** published to a [gallery](/en-us/azure/azure-monitor/visualize/workbooks-overview#the-gallery) are a good starting point when you're just getting started with workbooks.
+- **Public templates** published to a [gallery](https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-overview#the-gallery) are a good starting point when you're just getting started with workbooks.
 - **Private templates** are helpful when you start building your own workbooks and want to save one as a template to serve as the foundation for multiple workbooks in your tenant.
 
 ## Prerequisites
 
 To use Azure Workbooks for Microsoft Entra ID, you need:
 
-- A Microsoft Entra tenant with a [Premium P1 license](../../fundamentals/get-started-premium)
+- A Microsoft Entra tenant with a [Premium P1 license](../../fundamentals/get-started-premium.md)
 - A Log Analytics workspace *and* access to that workspace
 - The appropriate roles for Azure Monitor *and* Microsoft Entra ID
 
 ### Log Analytics workspace
 
-You must create a [Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace)*before* you can use Microsoft Entra Workbooks. several factors determine access to Log Analytics workspaces. You need the right roles for the workspace *and* the resources sending the data.
+You must create a [Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace)*before* you can use Microsoft Entra Workbooks. several factors determine access to Log Analytics workspaces. You need the right roles for the workspace *and* the resources sending the data.
 
-For more information, see [Manage access to Log Analytics workspaces](/en-us/azure/azure-monitor/logs/manage-access).
+For more information, see [Manage access to Log Analytics workspaces](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/manage-access).
 
 ### Azure Monitor roles
 
-Azure Monitor provides [two built-in roles](/en-us/azure/azure-monitor/roles-permissions-security#monitoring-reader) for viewing monitoring data and editing monitoring settings. Azure role-based access control (RBAC) also provides two Log Analytics built-in roles that grant similar access.
+Azure Monitor provides [two built-in roles](https://learn.microsoft.com/en-us/azure/azure-monitor/roles-permissions-security#monitoring-reader) for viewing monitoring data and editing monitoring settings. Azure role-based access control (RBAC) also provides two Log Analytics built-in roles that grant similar access.
 
 - **View**:
 
@@ -81,13 +81,13 @@ Read only access allows you to view Microsoft Entra ID log data inside a workboo
 
     - Security Administrator
 
-For more information on Microsoft Entra built-in roles, see [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference).
+For more information on Microsoft Entra built-in roles, see [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference.md).
 
-For more information on the Log Analytics RBAC roles, see [Azure built-in roles](/en-us/azure/role-based-access-control/built-in-roles#log-analytics-contributor).
+For more information on the Log Analytics RBAC roles, see [Azure built-in roles](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#log-analytics-contributor).
 
 ## Access Microsoft Entra workbooks
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Workbooks**.
 
     - **Workbooks**: All workbooks created in your tenant
@@ -98,7 +98,7 @@ For more information on the Log Analytics RBAC roles, see [Azure built-in roles]
     - Search for a template by name.
     - Select the **Browse across galleries** to view templates that aren't specific to Microsoft Entra ID.
 
-    ![Screenshot of the Microsoft Entra workbooks with navigation steps highlighted.](media/howto-use-workbooks/workbooks-gallery.png)
+    ![Screenshot of the Microsoft Entra workbooks with navigation steps highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-use-workbooks/workbooks-gallery.png)
 
 ## Create a new workbook
 
@@ -110,9 +110,9 @@ To create a new workbook from scratch:
 2. Select **+ New**.
 3. Select an element from the **+ Add** menu.
 
-    For more information on the available elements, see [Creating an Azure Workbook](/en-us/azure/azure-monitor/visualize/workbooks-create-workbook).
+    For more information on the available elements, see [Creating an Azure Workbook](https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-create-workbook).
 
-    ![Screenshot of the options available in the workbook editing area.](media/howto-use-workbooks/add-new-workbooks-elements.png)
+    ![Screenshot of the options available in the workbook editing area.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-use-workbooks/add-new-workbooks-elements.png)
 
 To create a new workbook from a template:
 
@@ -121,15 +121,15 @@ To create a new workbook from a template:
 3. Select **Edit** from the top of the page.
 
     - Each element of the workbook has its own **Edit** button.
-    - For more information on editing workbook elements, see [Azure Workbooks Templates](/en-us/azure/azure-monitor/visualize/workbooks-templates)
+    - For more information on editing workbook elements, see [Azure Workbooks Templates](https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-templates)
 
-    ![Screenshot of a workbook template with the edit button highlighted.](media/howto-use-workbooks/workbooks-edit-button.png)
+    ![Screenshot of a workbook template with the edit button highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-use-workbooks/workbooks-edit-button.png)
 4. Select the **Edit** button for any element. Make your changes and select **Done editing**.
 
-    ![Screenshot of a workbook in edit mode, with the edit element and done editing buttons highlighted.](media/howto-use-workbooks/workbooks-edit-elements.png)
+    ![Screenshot of a workbook in edit mode, with the edit element and done editing buttons highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-use-workbooks/workbooks-edit-elements.png)
 5. When you're done editing the workbook, select the **Save** button. The **Save as** window opens.
 6. Provide a **Title**, **Subscription**, **Resource Group**\* and **Location**
 
     - You must have the ability to save a workbook for the selected Resource Group.
-    - Optionally choose to save your workbook content to an [Azure Storage Account](/en-us/azure/azure-monitor/visualize/workbooks-bring-your-own-storage).
+    - Optionally choose to save your workbook content to an [Azure Storage Account](https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-bring-your-own-storage).
 7. Select the **Apply** button.

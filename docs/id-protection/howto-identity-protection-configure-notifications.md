@@ -43,8 +43,8 @@ Microsoft Entra ID Protection sends two types of automated notification emails t
 ## Prerequisites
 
 - The Microsoft Entra ID P2 or Microsoft Entra Suite license is required for full access to Microsoft Entra ID Protection features, including modifying the MFA registration policy.
-    - For a detailed list of capabilities for each license tier, see [What is Microsoft Entra ID Protection](overview-identity-protection).
-- The [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) role is the least privileged role required to **configure alerts**.
+    - For a detailed list of capabilities for each license tier, see [What is Microsoft Entra ID Protection](overview-identity-protection.md).
+- The [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) role is the least privileged role required to **configure alerts**.
 
 ## Who receives notification emails
 
@@ -58,7 +58,7 @@ Sending emails to users in group-assigned roles is not supported.
 
 ## Users at risk detected email
 
-In response to a detected account at risk, Microsoft Entra ID Protection generates an email alert with **Users at risk detected** as the subject. The email includes a link to the **[Users flagged for risk](overview-identity-protection)** report. As a best practice, immediately investigate to protect affected accounts.
+In response to a detected account at risk, Microsoft Entra ID Protection generates an email alert with **Users at risk detected** as the subject. The email includes a link to the **[Users flagged for risk](overview-identity-protection.md)** report. As a best practice, immediately investigate to protect affected accounts.
 
 The configuration for this alert allows you to specify at what user risk level you want the alert to be generated. The email is generated when the user's risk level reaches what you specified.
 
@@ -76,7 +76,7 @@ To prevent an overload of emails, you only receive one email within a 5-second t
 
 ### User risk and remediation
 
-If your organization enabled self-remediation as described in the article, [User experiences with Microsoft Entra ID Protection](concept-identity-protection-user-experience) there's a chance that the user might remediate their risk before you have the opportunity to investigate. You can see risky users and risky sign-ins that were already remediated by adding **Remediated** to the **Risk state** filter in either the **Risky users** or **Risky sign-ins** reports.
+If your organization enabled self-remediation as described in the article, [User experiences with Microsoft Entra ID Protection](concept-identity-protection-user-experience.md) there's a chance that the user might remediate their risk before you have the opportunity to investigate. You can see risky users and risky sign-ins that were already remediated by adding **Remediated** to the **Risk state** filter in either the **Risky users** or **Risky sign-ins** reports.
 
 If you receive notifications for risky sign-ins but don't see any results in the Microsoft Entra admin center, the sign-ins might have been automatically remediated. To view these events, go to **ID Protection** &gt; **Risky sign-ins** and set the **Risk state** filter to include **Remediated**. The notification emails include detections at the time they occur, even if the risk is later resolved automatically. As a result, remediated sign-ins may not appear in reports unless explicitly filtered.
 
@@ -100,7 +100,7 @@ The weekly digest email contains a summary of new risk detections. It includes:
 - New risky sign-ins detected (in real time)
 - Links to the related reports in ID Protection
 
-![Screenshot of a sample weekly digest email from Microsoft Entra ID Protection showing new risky users and risky sign-ins summary.](media/howto-identity-protection-configure-notifications/weekly-digest-email.png)
+![Screenshot of a sample weekly digest email from Microsoft Entra ID Protection showing new risky users and risky sign-ins summary.](https://learn.microsoft.com/en-us/entra/id-protection/media/howto-identity-protection-configure-notifications/weekly-digest-email.png)
 
 ### Configure weekly digest email
 

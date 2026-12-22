@@ -49,4 +49,4 @@ After the account is added, you can sign in to the Microsoft Application Network
 5. If you want to update an existing User Provisioning integration, select Improve my application's User Provisioning feature.
 6. If you want to remove the application from Microsoft Entra application gallery, select Remove my application listing from the gallery.
 
-If you see the Your sign-in was blocked error while logging in, see [Troubleshoot sign-in to the Microsoft Application Network portal](troubleshoot-app-publishing)
+If you see the Your sign-in was blocked error while logging in, see [Troubleshoot sign-in to the Microsoft Application Network portal](troubleshoot-app-publishing.md)

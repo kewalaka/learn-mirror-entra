@@ -36,7 +36,7 @@ Important
 
 Microsoft Entra Tenant Governance is currently in PREVIEW. This information relates to a prerelease product that might be substantially modified before release. Microsoft makes no warranties, expressed or implied, with respect to the information provided here.
 
-Discovery signals for a related tenant are summarized as aggregated, order-of-magnitude metrics. To investigate a signal in depth, you can retrieve the underlying users and applications that contribute to it. The admin center exposes this as a [drill-down experience](how-to-interpret-discovery-data#step-4-drill-into-a-signal-to-see-the-underlying-entities). The same data is available programmatically through Microsoft Graph.
+Discovery signals for a related tenant are summarized as aggregated, order-of-magnitude metrics. To investigate a signal in depth, you can retrieve the underlying users and applications that contribute to it. The admin center exposes this as a [drill-down experience](how-to-interpret-discovery-data.md#step-4-drill-into-a-signal-to-see-the-underlying-entities). The same data is available programmatically through Microsoft Graph.
 
 This article describes the workflow for investigating related tenant signals with Microsoft Graph. For the full request and response schema, see the Microsoft Graph API reference linked in Related content.
 
@@ -48,7 +48,7 @@ Investigation hints let you move from an aggregated, order-of-magnitude metric t
 - Export the underlying users or applications behind a signal for reporting or ticketing.
 - Correlate related tenant activity with other signals in your environment.
 
-As with the [drill-down experience](how-to-interpret-discovery-data#step-4-drill-into-a-signal-to-see-the-underlying-entities), investigation hints return live data that can differ from the aggregated metric, and sign-in based signals are limited by your tenant's log retention period. For more information about interpreting these results, see [Interpret tenant discovery data](how-to-interpret-discovery-data).
+As with the [drill-down experience](how-to-interpret-discovery-data.md#step-4-drill-into-a-signal-to-see-the-underlying-entities), investigation hints return live data that can differ from the aggregated metric, and sign-in based signals are limited by your tenant's log retention period. For more information about interpreting these results, see [Interpret tenant discovery data](how-to-interpret-discovery-data.md).
 
 ## Step 1: List related tenants
 
@@ -89,11 +89,11 @@ The `investigationHints` relationship returns an ordered collection of investiga
 
 ## Step 3: Run the investigation steps
 
-Each step is an [actionStep](/en-us/graph/api/resources/tenantgovernanceservices-actionstep?view=graph-rest-beta&amp;preserve-view=true):
+Each step is an [actionStep](https://learn.microsoft.com/en-us/graph/api/resources/tenantgovernanceservices-actionstep?view=graph-rest-beta&preserve-view=true):
 
 - **stepNumber**: The order to run the step in. Run steps in ascending order, because later steps can depend on the output of earlier steps.
 - **text**: Human-readable guidance that describes what the step reveals.
-- **actionUrl**: An [actionUrl](/en-us/graph/api/resources/tenantgovernanceservices-actionurl?view=graph-rest-beta&amp;preserve-view=true)that identifies the follow-on Microsoft Graph or Azure Resource Manager (ARM) API to call:
+- **actionUrl**: An [actionUrl](https://learn.microsoft.com/en-us/graph/api/resources/tenantgovernanceservices-actionurl?view=graph-rest-beta&preserve-view=true)that identifies the follow-on Microsoft Graph or Azure Resource Manager (ARM) API to call:
     - **url**: A URL template to invoke. It can contain placeholders such as `{@id}`, `{startDate}`, `{endDate}`, or `{sourceDomain}` that you resolve from the related tenant, the caller context, or the output of an earlier step. The value can be empty for steps that only transform data returned by a previous step.
     - **displayName**: A machine-readable directive in the form `metricPath§operation§input§output` that describes how to run the step and how to chain its output into later steps.
 

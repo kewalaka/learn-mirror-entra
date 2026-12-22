@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Shared device mode overview - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 Shared Device Mode (SDM) is a Microsoft Entra ID feature that enables organizations to configure an iOS, iPadOS, or Android device for shared use among multiple employees, a common practice in frontline worker environments. With SDM, employees sign in once to access their data across all supported applications, without accessing other employees’ data. When employees sign out after completing their shift or task, they're automatically signed out of the device and all supported applications, making the device ready for the next user.
 
@@ -65,16 +65,16 @@ To take advantage of the shared device mode feature, cloud device admins and app
 
 The following guides provide more details on how to set up devices in shared device mode via Intune:
 
-- [Set up Intune enrollment of Android Enterprise dedicated devices](/en-us/mem/intune/enrollment/android-kiosk-enroll)
-- [Set up enrollment for iOS and iPadOS devices in shared device mode](/en-us/mem/intune/enrollment/automated-device-enrollment-shared-device-mode).
+- [Set up Intune enrollment of Android Enterprise dedicated devices](https://learn.microsoft.com/en-us/mem/intune/enrollment/android-kiosk-enroll)
+- [Set up enrollment for iOS and iPadOS devices in shared device mode](https://learn.microsoft.com/en-us/mem/intune/enrollment/automated-device-enrollment-shared-device-mode).
 
-You can also set up devices in shared device mode using a supported third-party MDM. For a list of third-party MDMs that support shared device mode on Android, refer to [Third-party MDMs that support shared device mode](/en-us/entra/identity-platform/msal-android-shared-devices#third-party-mdms-that-support-shared-device-mode).
+You can also set up devices in shared device mode using a supported third-party MDM. For a list of third-party MDMs that support shared device mode on Android, refer to [Third-party MDMs that support shared device mode](https://learn.microsoft.com/en-us/entra/identity-platform/msal-android-shared-devices#third-party-mdms-that-support-shared-device-mode).
 
 Manual setup is a useful tool for pilot programs and small-scale deployments. It requires the Cloud Device Administrator access and needs to be done on each device.
 
-**Application developers** add shared device mode support to [single account public client application](single-multi-account#single-account-public-client-application) using the Microsoft Authentication Library (MSAL). MSAL allows the apps to modify their behavior based on the signals on the state of the device and user on the device. For example, the application checks the state of the user on the device every time the application is used and clears the previous user's data if the user has changed. On a user change, the application should ensure both the previous user's data is cleared and that any cached data being displayed in the application is removed.
+**Application developers** add shared device mode support to [single account public client application](https://learn.microsoft.com/en-us/entra/identity-platform/single-multi-account#single-account-public-client-application) using the Microsoft Authentication Library (MSAL). MSAL allows the apps to modify their behavior based on the signals on the state of the device and user on the device. For example, the application checks the state of the user on the device every time the application is used and clears the previous user's data if the user has changed. On a user change, the application should ensure both the previous user's data is cleared and that any cached data being displayed in the application is removed.
 
-Application developers can also integrate with the [Intune App SDK](/en-us/mem/intune/developer/app-sdk) to support all data loss prevention scenarios, which is highly recommended. The Intune App SDK enables developers to support [Intune App Protection Policies](/en-us/mem/intune/apps/app-protection-policy) in their applications. Microsoft recommends integrating with Intune's [selective wipe](/en-us/mem/intune/developer/app-sdk-android-phase5#selective-wipe) capabilities and [deregistering the user on iOS](/en-us/mem/intune/developer/app-sdk-ios-phase1#deregister-user-accounts) during sign out.
+Application developers can also integrate with the [Intune App SDK](https://learn.microsoft.com/en-us/mem/intune/developer/app-sdk) to support all data loss prevention scenarios, which is highly recommended. The Intune App SDK enables developers to support [Intune App Protection Policies](https://learn.microsoft.com/en-us/mem/intune/apps/app-protection-policy) in their applications. Microsoft recommends integrating with Intune's [selective wipe](https://learn.microsoft.com/en-us/mem/intune/developer/app-sdk-android-phase5#selective-wipe) capabilities and [deregistering the user on iOS](https://learn.microsoft.com/en-us/mem/intune/developer/app-sdk-ios-phase1#deregister-user-accounts) during sign out.
 
 Supporting shared device mode should be considered a feature upgrade for the application and can help increase its adoption in environments where the same device is shared among multiple users.
 

@@ -44,7 +44,7 @@ This article describes how to reprocess assignments in an existing access packag
 
 Note
 
-Reprocessing access package assignments in the Microsoft Entra admin center requires the signed-in user to be able to access the admin center. Entitlement management roles, such as Access package assignment manager, authorize assignment-management actions within entitlement management, but they don't by themselves change tenant-wide access settings for the admin center. If the **Restrict access to Microsoft Entra administration portal** user setting is enabled, verify that the delegated user can access the admin center, or use an authorized programmatic method. For more information about this setting, see [Default user permissions](../fundamentals/users-default-permissions).
+Reprocessing access package assignments in the Microsoft Entra admin center requires the signed-in user to be able to access the admin center. Entitlement management roles, such as Access package assignment manager, authorize assignment-management actions within entitlement management, but they don't by themselves change tenant-wide access settings for the admin center. If the **Restrict access to Microsoft Entra administration portal** user setting is enabled, verify that the delegated user can access the admin center, or use an authorized programmatic method. For more information about this setting, see [Default user permissions](../fundamentals/users-default-permissions.md).
 
 ## Prerequisites
 
@@ -57,7 +57,7 @@ To use entitlement management and assign users to access packages, you must have
 
 If you have users who are in the "Delivered" state but don't have access to resources that are a part of the access package, you'll likely need to reprocess the assignments to reassign those users to the access package's resources. Follow these steps to reprocess assignments for an existing access package:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -66,6 +66,6 @@ If you have users who are in the "Delivered" state but don't have access to reso
 3. On the Access packages page, open the access package with the user assignment you want to reprocess.
 4. Underneath **Manage** on the left side, select **Assignments**.
 
-    ![Entitlement management in the Microsoft Entra admin center](media/entitlement-management-reprocess-access-package-assignments/reprocess-access-package-assignment.png)
+    ![Entitlement management in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-reprocess-access-package-assignments/reprocess-access-package-assignment.png)
 5. Select all users whose assignments you wish to reprocess.
 6. Select **Reprocess**.

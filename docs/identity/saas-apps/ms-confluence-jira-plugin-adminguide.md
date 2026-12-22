@@ -82,7 +82,7 @@ The plug-in supports the following versions of Jira and Confluence:
 
 - Jira Core and Software: 6.0 to 9.10.0
 - Jira Service Desk: 3.0.0 to 4.22.1.
-- JIRA also supports 5.2. For more details, select [Microsoft Entra single sign-on for JIRA 5.2](jira52microsoft-tutorial).
+- JIRA also supports 5.2. For more details, select [Microsoft Entra single sign-on for JIRA 5.2](jira52microsoft-tutorial.md).
 - Confluence: 5.0 to 5.10.
 - Confluence: 6.0.1 to 6.15.9.
 - Confluence: 7.0.1 to 8.5.1.
@@ -106,7 +106,7 @@ Before you start using the plug-in, you must configure it. Select the plug-in, s
 
 The following image shows the configuration screen in both Jira and Confluence:
 
-![Plug-in configuration screen](media/jiramicrosoft-tutorial/jira-configure-addon.png)
+![Plug-in configuration screen](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jiramicrosoft-tutorial/jira-configure-addon.png)
 
 - **Metadata URL**: The URL to get federation metadata from Microsoft Entra ID.
 - **Identifiers**: The URL that Microsoft Entra ID uses to validate the source of the request. It maps to the **Identifier** element in Microsoft Entra ID. The plug-in automatically derives this URL as https://*&lt;domain:port&gt;*/.
@@ -125,7 +125,7 @@ The following image shows the configuration screen in both Jira and Confluence:
 - Enable **Force Azure Login** checkbox, if you wish to sign in through Microsoft Entra credentials only.
 - **Enable Use of Application Proxy** checkbox, if you have configured your on-premise atlassian application in an application proxy setup.
 
-    - For App proxy setup , follow the steps on the [Microsoft Entra application proxy Documentation](../app-proxy/overview-what-is-app-proxy).
+    - For App proxy setup , follow the steps on the [Microsoft Entra application proxy Documentation](../app-proxy/overview-what-is-app-proxy.md).
 
 ## Release Notes
 
@@ -205,7 +205,7 @@ The plug-in supports these versions:
 
 - Jira Core and Software: 6.0 to 9.10.0
 - Jira Service Desk: 3.0.0 to 4.22.1.
-- JIRA also supports 5.2. For more details, select [Microsoft Entra single sign-on for JIRA 5.2](jira52microsoft-tutorial).
+- JIRA also supports 5.2. For more details, select [Microsoft Entra single sign-on for JIRA 5.2](jira52microsoft-tutorial.md).
 - Confluence: 5.0 to 5.10.
 - Confluence: 6.0.1 to 6.15.9.
 - Confluence: 7.0.1 to 8.5.1.

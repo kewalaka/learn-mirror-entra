@@ -39,11 +39,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 In this tutorial, you'll learn to implement secure hybrid access (SHA) with single sign-on (SSO) to Kerberos applications by using the F5 BIG-IP advanced configuration. Enabling BIG-IP published services for Microsoft Entra SSO provides many benefits, including:
 
 - Improved [Zero Trust](https://www.microsoft.com/security/blog/2020/04/02/announcing-microsoft-zero-trust-assessment-tool/)governance through Microsoft Entra preauthentication, and use of the Conditional Access security policy enforcement solution.
-    - See, [What is Conditional Access?](../conditional-access/overview)
+    - See, [What is Conditional Access?](../conditional-access/overview.md)
 - Full SSO between Microsoft Entra ID and BIG-IP published services
 - Identity management and access from a single control plane, the [Microsoft Entra admin center](https://entra.microsoft.com)
 
-To learn more about benefits, see [Integrate F5 BIG-IP with Microsoft Entra ID](f5-integration).
+To learn more about benefits, see [Integrate F5 BIG-IP with Microsoft Entra ID](f5-integration.md).
 
 ## Scenario description
 
@@ -51,7 +51,7 @@ For this scenario, you'll configure a line-of-business application for Kerberos 
 
 To integrate the application with Microsoft Entra ID requires support from a federation-based protocol, such as Security Assertion Markup Language (SAML). Because modernizing the application introduces the risk of potential downtime, there are other options.
 
-While you're using Kerberos Constrained Delegation (KCD) for SSO, you can use [Microsoft Entra application proxy](/en-us/entra/identity/app-proxy) to access the application remotely. You can achieve the protocol transition to bridge the legacy application to the modern, identity control plane.
+While you're using Kerberos Constrained Delegation (KCD) for SSO, you can use [Microsoft Entra application proxy](../app-proxy/index.md) to access the application remotely. You can achieve the protocol transition to bridge the legacy application to the modern, identity control plane.
 
 Another approach is to use an F5 BIG-IP Application Delivery Controller. This approach enables overlay of the application with Microsoft Entra preauthentication and KCD SSO. It improves the overall Zero Trust posture of the application.
 
@@ -66,7 +66,7 @@ The SHA solution for this scenario has the following elements:
 
 The following image illustrates the SAML SP-initiated flow for this scenario, but IdP-initiated flow is also supported.
 
-![Diagram of the scenario architecture.](media/f5-big-ip-kerberos-easy-button/scenario-architecture.png)
+![Diagram of the scenario architecture.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-easy-button/scenario-architecture.png)
 
 ## User flow
 
@@ -83,15 +83,15 @@ The following image illustrates the SAML SP-initiated flow for this scenario, bu
 Prior BIG-IP experience isn't necessary. You need:
 
 - An [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn/), or a higher-tier subscription.
-- A BIG-IP, or [deploy BIG-IP Virtual Edition in Azure](f5-bigip-deployment-guide).
+- A BIG-IP, or [deploy BIG-IP Virtual Edition in Azure](f5-bigip-deployment-guide.md).
 - Any of the following F5 BIG-IP licenses:
     - F5 BIG-IP Best bundle
     - F5 BIG-IP APM standalone license
     - F5 BIG-IP APM add-on license on a BIG-IP Local Traffic Manager (LTM)
     - 90-day BIG-IP [Free Trial](https://www.f5.com/trial/big-ip-trial.php) license
-- User identities [synchronized](../hybrid/connect/how-to-connect-sync-whatis) from an on-premises directory to Microsoft Entra ID, or created in Microsoft Entra ID and flowed back to your on-premises directory.
+- User identities [synchronized](../hybrid/connect/how-to-connect-sync-whatis.md) from an on-premises directory to Microsoft Entra ID, or created in Microsoft Entra ID and flowed back to your on-premises directory.
 - One of the following roles in Microsoft Entra tenant: Cloud Application Administrator, or Application Administrator.
-- A web server [certificate](f5-bigip-deployment-guide) for publishing services over HTTPS, or use default BIG-IP certificates while testing.
+- A web server [certificate](f5-bigip-deployment-guide.md) for publishing services over HTTPS, or use default BIG-IP certificates while testing.
 - A Kerberos application, or go to active-directory-wp.com to learn to configure [SSO with IIS on Windows](https://active-directory-wp.com/docs/Networking/Single_Sign_On/SSO_with_IIS_on_Windows.html).
 
 ## BIG-IP configuration methods
@@ -106,7 +106,7 @@ Replace all example strings or values in this article with those for your actual
 
 Before BIG-IP can hand off preauthentication to Microsoft Entra ID, register it in your tenant. This process initiates SSO between both entities. The app you create from the F5 BIG-IP gallery template is the relying party that represents the SAML SP for the BIG-IP published application.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**, then select **New application**.
 3. The **Browse Microsoft Entra Gallery** pane appears with tiles for cloud platforms, on-premises applications, and featured applications. Applications in the **Featured applications** section have icons that indicate whether they support federated SSO and provisioning.
 4. In the Azure gallery, search for **F5**, and select **F5 BIG-IP APM Microsoft Entra ID integration**.
@@ -130,7 +130,7 @@ In this configuration, the SAML flow operates in IdP-initiated mode. Microsoft E
 1. To use SP-initiated mode, enter the application URL in **Sign on URL**.
 2. For **Logout Url**, enter the BIG-IP APM single logout (SLO) endpoint prepended by the host header of the service being published. This action ensures the user BIG-IP APM session ends after the user signs out of Microsoft Entra ID.
 
-    ![Screenshot of URL entries in Basic SAML Configuration.](media/f5-big-ip-kerberos-advanced/edit-basic-saml-configuration.png)
+    ![Screenshot of URL entries in Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/edit-basic-saml-configuration.png)
 
 Note
 
@@ -143,7 +143,7 @@ From BIG-IP traffic management operating system (TMOS) v16, the SAML SLO endpoin
 
 Note
 
-SAML signing certificates that Microsoft Entra ID creates have a lifespan of three years. For more information, see [Managed certificates for federated single sign-on](tutorial-manage-certificates-for-federated-single-sign-on).
+SAML signing certificates that Microsoft Entra ID creates have a lifespan of three years. For more information, see [Managed certificates for federated single sign-on](tutorial-manage-certificates-for-federated-single-sign-on.md).
 
 ## Grant access to users and groups
 
@@ -152,7 +152,7 @@ By default, Microsoft Entra ID issues tokens for users granted access to an appl
 1. On the **F5 BIG-IP application's overview** pane, select **Assign Users and groups**.
 2. Select **+ Add user/group**.
 
-    ![Screenshot of the Add user or group option on Users and Groups.](media/f5-big-ip-kerberos-advanced/authorize-users-groups.png)
+    ![Screenshot of the Add user or group option on Users and Groups.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/authorize-users-groups.png)
 3. Select users and groups, and then select **Assign**.
 
 ## Configure Active Directory Kerberos constrained delegation
@@ -233,7 +233,7 @@ If the web\_svc\_account service runs in the context of a computer account, use 
 
 `$big-ip= Get-ADComputer -Identity f5-big-ip -server dc.contoso.com``Set-ADComputer -Identity web_svc_account -PrincipalsAllowedToDelegateToAccount``$big-ip Get-ADComputer web_svc_account -Properties PrincipalsAllowedToDelegateToAccount`
 
-For more information, see [Kerberos Constrained Delegation across domains](/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831477%28v=ws.11%29).
+For more information, see [Kerberos Constrained Delegation across domains](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831477%28v=ws.11%29).
 
 ## BIG-IP advanced configuration
 
@@ -246,10 +246,10 @@ SAML service provider settings define the SAML SP properties that APM uses for o
 1. From a browser, sign in to the F5 BIG-IP management console.
 2. Select **Access** &gt; **Federation** &gt; **SAML Service Provider** &gt; **Local SP Services** &gt; **Create**.
 
-    ![Screenshot of the Create option under SAML Service Provider on Local SP Services.](media/f5-big-ip-kerberos-advanced/create-local-services-saml-service-provider.png)
+    ![Screenshot of the Create option under SAML Service Provider on Local SP Services.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/create-local-services-saml-service-provider.png)
 3. Provide the **Name** and **Entity ID** values you saved when you configured SSO for Microsoft Entra ID.
 
-    ![Screenshot of Name and Entity ID entries on Create New SAML SP Service.](media/f5-big-ip-kerberos-advanced/create-new-saml-sp-service.png)
+    ![Screenshot of Name and Entity ID entries on Create New SAML SP Service.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/create-new-saml-sp-service.png)
 4. If the SAML entity ID is an exact match of the URL for the published application, you can skip **SP Name Settings**. For example, if the entity ID is urn:myexpenses:contosoonline, the **Scheme** value is **https**; the **Host** value is **myexpenses.contoso.com**. If the entity ID is "https://myexpenses.contoso.com", you don't need to provide this information.
 
 ### Configure an external IdP connector
@@ -258,16 +258,16 @@ A SAML IdP connector defines the settings for the BIG-IP APM to trust Microsoft 
 
 1. Scroll down to select the new SAML SP object, and then select **Bind/Unbind IdP Connectors**.
 
-    ![Screenshot of the Bind Unbind IdP Connectors option on SAML Service Provider on Local SP Services.](media/f5-big-ip-kerberos-advanced/bind-unbind-idp-connectors.png)
+    ![Screenshot of the Bind Unbind IdP Connectors option on SAML Service Provider on Local SP Services.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/bind-unbind-idp-connectors.png)
 2. Select **Create New IdP Connector** &gt; **From Metadata**.
 
-    ![Screenshot of the From Metadata option under Create New IdP Connector on Edit SAML IdPs](media/f5-big-ip-kerberos-advanced/create-new-idp-connector-from-metadata.png)
+    ![Screenshot of the From Metadata option under Create New IdP Connector on Edit SAML IdPs](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/create-new-idp-connector-from-metadata.png)
 3. Browse to the federation metadata XML file you downloaded, and provide an **Identity Provider Name** for the APM object that represents the external SAML IdP. The following example shows **MyExpenses\_AzureAD**.
 
-    ![Screenshot of Select File and Identity Provider name entries under Select File on Create New SAML IdP Connector.](media/f5-big-ip-kerberos-advanced/browse-federation-metadata-xml.png)
+    ![Screenshot of Select File and Identity Provider name entries under Select File on Create New SAML IdP Connector.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/browse-federation-metadata-xml.png)
 4. Select **Add New Row** to choose the new **SAML IdP Connectors** value, and then select **Update**.
 
-    ![Screenshot of the Update option for the SAML IdP Connector entry.](media/f5-big-ip-kerberos-advanced/choose-new-saml-idp-connector.png)
+    ![Screenshot of the Update option for the SAML IdP Connector entry.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/choose-new-saml-idp-connector.png)
 5. Select **OK**.
 
 ### Configure Kerberos SSO
@@ -286,7 +286,7 @@ Create an APM SSO object for KCD SSO to back-end applications. Use the APM deleg
 - **SPN Pattern**: If you use HTTP/%h, APM uses the host header of the client request to build the SPN for which it's requesting a Kerberos token.
 - **Send Authorization**: Disable this option for applications that prefer negotiating authentication, instead of receiving the Kerberos token in the first request (for example, Tomcat).
 
-    ![Screenshot of Name, Username Source, and SSO Method Configuration entries on General Properties.](media/f5-big-ip-kerberos-advanced/configure-kerberos-sso.png)
+    ![Screenshot of Name, Username Source, and SSO Method Configuration entries on General Properties.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/configure-kerberos-sso.png)
 
 You can leave KDC undefined if the user realm is different from the back-end server realm. This rule applies to multiple-domain realm scenarios. If you leave KDC undefined, BIG-IP tries to discover a Kerberos realm through a DNS lookup of SRV records for the back-end server domain. It expects the domain name to be the same as the realm name. If the domain name differs, specify it in the [/etc/krb5.conf](https://support.f5.com/csp/article/K17976428) file.
 
@@ -311,23 +311,23 @@ An access profile binds APM elements that manage access to BIG-IP virtual server
     - **SSO Configuration**: Select the KCD SSO configuration object you created
     - **Accepted Languages**: Add at least one language
 
-    ![Screenshot of entries for General Properties, SSO Across Authentication Domains, and Language Settings.](media/f5-big-ip-kerberos-advanced/create-new-access-profile.png)
+    ![Screenshot of entries for General Properties, SSO Across Authentication Domains, and Language Settings.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/create-new-access-profile.png)
 2. For the per-session profile you created, select **Edit**.
 
-    ![Screenshot of Edit option under Per Session Policy.](media/f5-big-ip-kerberos-advanced/edit-per-session-profile.png)
+    ![Screenshot of Edit option under Per Session Policy.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/edit-per-session-profile.png)
 3. The visual policy editor opens. Select the **plus sign** next to the fallback.
 
-    ![Screenshot of the plush-sign button on Apply Access Policy.](media/f5-big-ip-kerberos-advanced/select-plus-fallback.png)
+    ![Screenshot of the plush-sign button on Apply Access Policy.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/select-plus-fallback.png)
 4. In the dialog, select **Authentication** &gt; **SAML Auth** &gt; **Add Item**.
 
-    ![Screenshot of the SAML Auth option on the Authentication tab.](media/f5-big-ip-kerberos-advanced/add-item-saml-auth.png)
+    ![Screenshot of the SAML Auth option on the Authentication tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/add-item-saml-auth.png)
 5. In the **SAML authentication SP** configuration, set the **AAA Server** option to use the SAML SP object you created.
 
-    ![Screenshot of the AAA Server entry on the Properties tab.](media/f5-big-ip-kerberos-advanced/configure-aaa-server.png)
+    ![Screenshot of the AAA Server entry on the Properties tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/configure-aaa-server.png)
 6. To change the **Successful** branch to **Allow**, select the link in the upper **Deny** box.
 7. Select **Save**.
 
-    ![Screenshot of the Deny option on Access Policy.](media/f5-big-ip-kerberos-advanced/select-allow-successful-branch.png)
+    ![Screenshot of the Deny option on Access Policy.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/select-allow-successful-branch.png)
 
 ### Configure attribute mappings
 
@@ -336,11 +336,11 @@ Although it's optional, you can add a **LogonID\_Mapping** configuration to enab
 1. For the **SAML Auth Successful** branch, select the **plus sign**.
 2. In the dialog, select **Assignment** &gt; **Variable Assign** &gt; **Add Item**.
 
-    ![Screenshot of the Variable Assign option on the Assignment tab.](media/f5-big-ip-kerberos-advanced/configure-variable-assign.png)
+    ![Screenshot of the Variable Assign option on the Assignment tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/configure-variable-assign.png)
 3. Enter a **Name**.
 4. On the **Variable Assign** pane, select **Add new entry** &gt; **change**. The following example shows LogonID\_Mapping in the Name box.
 
-    ![Screenshot of the Add new entry and change options.](media/f5-big-ip-kerberos-advanced/add-new-entry-variable-assign.png)
+    ![Screenshot of the Add new entry and change options.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/add-new-entry-variable-assign.png)
 5. Set both variables:
 
     - **Custom Variable**: Enter session.logon.last.username
@@ -350,7 +350,7 @@ Although it's optional, you can add a **LogonID\_Mapping** configuration to enab
 8. Select **Save**.
 9. Select **Apply Access Policy**, and close the editor.
 
-    ![Screenshot of the Apply Access Policy option.](media/f5-big-ip-kerberos-advanced/apply-access-policy.png)
+    ![Screenshot of the Apply Access Policy option.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/apply-access-policy.png)
 
 ### Configure the back-end pool
 
@@ -358,14 +358,14 @@ For BIG-IP to forward client traffic accurately, create a BIG-IP node object tha
 
 1. Select **Local Traffic** &gt; **Pools** &gt; **Pool List** &gt; **Create** and provide a name for a server pool object. For example, enter MyApps\_VMs.
 
-    ![Screenshot of the Name entry under Configuration on New Pool.](media/f5-big-ip-kerberos-advanced/create-new-backend-pool.png)
+    ![Screenshot of the Name entry under Configuration on New Pool.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/create-new-backend-pool.png)
 2. Add a pool member object with the following resource details:
 
     - **Node Name**: Display name for the server hosting the back-end web application
     - **Address**: IP address of the server hosting the application
     - **Service Port**: HTTP/S port the application is listening on
 
-    ![Screenshot of Node Name, Address, and Service Port entries and the Add option.](media/f5-big-ip-kerberos-advanced/add-pool-member-object.png)
+    ![Screenshot of Node Name, Address, and Service Port entries and the Add option.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/add-pool-member-object.png)
 
 Note
 
@@ -381,22 +381,22 @@ To configure a virtual server:
 2. Enter a **Name** and an IPv4/IPv6 address not allocated to a BIG-IP object, or device, on the connected network. The IP address is dedicated to receive client traffic for the published back-end application.
 3. Set **Service Port** to **443**.
 
-    ![Screenshot of Name, Destination Address/Mask, and Service Port entries under General Properties.](media/f5-big-ip-kerberos-advanced/configure-new-virtual-server.png)
+    ![Screenshot of Name, Destination Address/Mask, and Service Port entries under General Properties.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/configure-new-virtual-server.png)
 4. Set **HTTP Profile (Client)** to **http**.
 5. Enable a virtual server for Transport Layer Security (TLS) to allow services to be published over HTTPS.
 6. For **SSL Profile (Client)**, select the profile you created for the prerequisites. Or use the default if you're testing.
 
-    ![Screenshot of HTTP Profile and SSL Profile entries for Client.](media/f5-big-ip-kerberos-advanced/update-http-profile-client.png)
+    ![Screenshot of HTTP Profile and SSL Profile entries for Client.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/update-http-profile-client.png)
 7. Change **Source Address Translation** to **Auto Map**.
 
-    ![Screenshot of the Source Address Translation entry.](media/f5-big-ip-kerberos-advanced/change-auto-map.png)
+    ![Screenshot of the Source Address Translation entry.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/change-auto-map.png)
 8. Under **Access Policy**, set **Access Profile** based on the profile you created. This selection binds the Microsoft Entra SAML preauthentication profile and KCD SSO policy to the virtual server.
 
-    ![Screenshot of the Access Profile entry under Access Policy.](media/f5-big-ip-kerberos-advanced/set-access-profile-for-access-policy.png)
+    ![Screenshot of the Access Profile entry under Access Policy.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/set-access-profile-for-access-policy.png)
 9. Set **Default Pool** to use the back-end pool objects you created in the previous section.
 10. Select **Finished**.
 
-    ![Screenshot of the Default Pool entry for Resources.](media/f5-big-ip-kerberos-advanced/set-default-pool-use-backend-object.png)
+    ![Screenshot of the Default Pool entry for Resources.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-advanced/set-default-pool-use-backend-object.png)
 
 ### Configure session management settings
 
@@ -421,6 +421,6 @@ For more information, see the F5 articles:
 
 ## Summary
 
-Your application is published and accessible via SHA, by its URL or through Microsoft application portals. The application is visible as a target resource in [Microsoft Entra Conditional Access](../conditional-access/concept-conditional-access-policies).
+Your application is published and accessible via SHA, by its URL or through Microsoft application portals. The application is visible as a target resource in [Microsoft Entra Conditional Access](../conditional-access/concept-conditional-access-policies.md).
 
 For increased security, organizations that use this pattern can block direct access to the application, which forces a strict path through BIG-IP.

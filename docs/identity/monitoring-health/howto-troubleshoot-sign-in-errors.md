@@ -48,13 +48,13 @@ In addition, the sign-in logs can also help you troubleshoot sign-in failures fo
 You need:
 
 - A working Microsoft Entra tenant with the appropriate Microsoft Entra license associated with it.
-    - For a full list of license requirements, see [Microsoft Entra monitoring and health licensing](../../fundamentals/licensing#microsoft-entra-monitoring-and-health).
-- [Reports Reader](../role-based-access-control/permissions-reference#reports-reader) is the least privileged role required to access the activity logs.
+    - For a full list of license requirements, see [Microsoft Entra monitoring and health licensing](../../fundamentals/licensing.md#microsoft-entra-monitoring-and-health).
+- [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader) is the least privileged role required to access the activity logs.
 - In addition, any user can access their own sign-ins from https://mysignins.microsoft.com.
 
 ## Gather sign-in details
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Sign-in logs**.
 3. Use the filters to narrow down the results
 
@@ -69,7 +69,7 @@ You need:
     - Failure reason
     - Username, User ID, and Sign-in identifier
 
-    ![Screenshot of the sign-in details, with several details highlighted.](media/howto-troubleshoot-sign-in-errors/troubleshoot-sign-in-details.png)
+    ![Screenshot of the sign-in details, with several details highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-troubleshoot-sign-in-errors/troubleshoot-sign-in-details.png)
 
 ## Troubleshoot sign-in errors
 
@@ -79,7 +79,7 @@ With sign-in details gathered, you should explore the results and troubleshoot t
 
 The **Failure reason** and **Additional Details** might provide you with the details and next steps to resolve the issue. The Failure reason describes the error. The Additional Details provides more details and often tells you how to resolve the issue.
 
-![Screenshot of the activity details, with the failure reason and details highlighted.](media/howto-troubleshoot-sign-in-errors/sign-in-activity-details-failure-reason.png)
+![Screenshot of the activity details, with the failure reason and details highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-troubleshoot-sign-in-errors/sign-in-activity-details-failure-reason.png)
 
 The following failure reasons and details are common:
 
@@ -92,7 +92,7 @@ The following failure reasons and details are common:
 If you need more specifics to research, you can use the **sign-in error code** for further research.
 
 - Enter the error code into the **[Error code lookup tool](https://login.microsoftonline.com/error)** to get the error code description and remediation information.
-- Search for an error code in the **[sign-ins error codes reference](../../identity-platform/reference-error-codes)**.
+- Search for an error code in the **[sign-ins error codes reference](../../identity-platform/reference-error-codes.md)**.
 
 The following error codes are associated with sign-in events, but this list isn't exhaustive:
 
@@ -114,4 +114,4 @@ The following error codes are associated with sign-in events, but this list isn'
     - This error can occur if a session token expired or if a reauthentication check failed.
     - A reauthentication check can happen if a Conditional Access policy is enabled to require reauthentication for various sign-in risk levels.
 
-If all else fails, or the issue persists despite taking the recommended course of action, open a support request. For more information, see [how to get support for Microsoft Entra ID](../../fundamentals/how-to-get-support).
+If all else fails, or the issue persists despite taking the recommended course of action, open a support request. For more information, see [how to get support for Microsoft Entra ID](../../fundamentals/how-to-get-support.md).

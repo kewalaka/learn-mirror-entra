@@ -45,17 +45,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Warning
 
-If you're using the [configurable token lifetime](../../identity-platform/configurable-token-lifetimes) feature, we don't support creating two different policies for the same user or app combination: one with this feature and another with the configurable token lifetime feature. Microsoft retired the configurable token lifetime feature for refresh and session token lifetimes on January 30, 2021, and replaced it with the Conditional Access authentication session management feature.
+If you're using the [configurable token lifetime](../../identity-platform/configurable-token-lifetimes.md) feature, we don't support creating two different policies for the same user or app combination: one with this feature and another with the configurable token lifetime feature. Microsoft retired the configurable token lifetime feature for refresh and session token lifetimes on January 30, 2021, and replaced it with the Conditional Access authentication session management feature.
 
-Before enabling Sign-in Frequency, make sure other reauthentication settings are disabled in your tenant. If "Remember MFA on trusted devices" is enabled, disable it before using Sign-in Frequency, as using these two settings together might prompt users unexpectedly. To learn more about reauthentication prompts and session lifetime, see the article, [Optimize reauthentication prompts and understand session lifetime for Microsoft Entra multifactor authentication](../authentication/concepts-azure-multi-factor-authentication-prompts-session-lifetime).
+Before enabling Sign-in Frequency, make sure other reauthentication settings are disabled in your tenant. If "Remember MFA on trusted devices" is enabled, disable it before using Sign-in Frequency, as using these two settings together might prompt users unexpectedly. To learn more about reauthentication prompts and session lifetime, see the article, [Optimize reauthentication prompts and understand session lifetime for Microsoft Entra multifactor authentication](../authentication/concepts-azure-multi-factor-authentication-prompts-session-lifetime.md).
 
 ## Policy deployment
 
-To ensure your policy works as expected, test it before rolling it out into production. Use a test tenant to verify that your new policy works as intended. For more information, see the article [Plan a Conditional Access deployment](plan-conditional-access).
+To ensure your policy works as expected, test it before rolling it out into production. Use a test tenant to verify that your new policy works as intended. For more information, see the article [Plan a Conditional Access deployment](plan-conditional-access.md).
 
 ### Policy 1: Sign-in frequency control
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Give your policy a name. Create a meaningful standard for naming policies.
@@ -70,12 +70,12 @@ To ensure your policy works as expected, test it before rolling it out into prod
         1. Choose **Periodic reauthentication** and enter a value of hours or days or select **Every time**.
 
 > 
-> ![Screenshot showing a Conditional Access policy configured for sign-in frequency.](media/howto-conditional-access-session-lifetime/conditional-access-policy-session-sign-in-frequency.png)
+> ![Screenshot showing a Conditional Access policy configured for sign-in frequency.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/howto-conditional-access-session-lifetime/conditional-access-policy-session-sign-in-frequency.png)
 7. Save your policy.
 
 ### Policy 2: Persistent browser session
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Give your policy a name. We recommend that organizations create a meaningful standard for the names of their policies.
@@ -100,7 +100,7 @@ Session lifetime settings, including sign-in frequency and persistent browser se
 
 ### Policy 3: Sign-in frequency control every time risky user
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access**.
 3. Select **New policy**.
 4. Give your policy a name. We recommend that organizations create a meaningful standard for the names of their policies.
@@ -110,7 +110,7 @@ Session lifetime settings, including sign-in frequency and persistent browser se
     3. Select **Done**.
 6. Under **Target resources** &gt; **Include**, select **All resources (formerly 'All cloud apps')**.
 7. Under **Conditions** &gt; **User risk**, set **Configure** to **Yes**.
-    1. Under **Configure user risk levels needed for policy to be enforced**, select **High**. [This guidance is based on Microsoft recommendations and might be different for each organization](../../id-protection/howto-identity-protection-configure-risk-policies#choosing-acceptable-risk-levels)
+    1. Under **Configure user risk levels needed for policy to be enforced**, select **High**. [This guidance is based on Microsoft recommendations and might be different for each organization](../../id-protection/howto-identity-protection-configure-risk-policies.md#choosing-acceptable-risk-levels)
     2. Select **Done**.
 8. Under **Access controls** &gt; **Grant**, select **Grant access**.
     1. Select **Require authentication strength**, then select the built-in **Multifactor authentication** authentication strength from the list.
@@ -123,11 +123,11 @@ Session lifetime settings, including sign-in frequency and persistent browser se
 10. Confirm your settings and set **Enable policy** to **Report-only**.
 11. Select **Create** to enable your policy.
 
-After confirming your settings using [report-only mode](howto-conditional-access-insights-reporting), move the **Enable policy** toggle from **Report-only** to **On**.
+After confirming your settings using [report-only mode](howto-conditional-access-insights-reporting.md), move the **Enable policy** toggle from **Report-only** to **On**.
 
 ### Validation
 
-Use the [What If tool](what-if-tool) to simulate a sign-in to the target application and other conditions based on your policy configuration. The authentication session management controls show up in the result of the tool.
+Use the [What If tool](what-if-tool.md) to simulate a sign-in to the target application and other conditions based on your policy configuration. The authentication session management controls show up in the result of the tool.
 
 ## Prompt tolerance
 
@@ -136,4 +136,4 @@ The system accounts for five minutes of clock skew when **every time** is select
 ## Known issues
 
 - If you configure sign-in frequency for mobile devices: Authentication after each sign-in frequency interval might be slow and can take 30 seconds on average. This issue might also occur across various apps simultaneously.
-- On iOS devices: If an app configures certificates as the first authentication factor and has both sign-in frequency and [Intune mobile application management policies](/en-us/mem/intune/apps/app-lifecycle) applied, users are blocked from signing in to the app when the policy triggers.
+- On iOS devices: If an app configures certificates as the first authentication factor and has both sign-in frequency and [Intune mobile application management policies](https://learn.microsoft.com/en-us/mem/intune/apps/app-lifecycle) applied, users are blocked from signing in to the app when the policy triggers.

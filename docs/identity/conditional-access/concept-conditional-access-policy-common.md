@@ -44,7 +44,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Conditional Access templates provide a convenient method to deploy new policies aligned with Microsoft recommendations. These templates are designed to provide maximum protection aligned with commonly used policies across various customer types and locations.
 
-[![Screenshot that shows Conditional Access policies and templates in the Microsoft Entra admin center.](media/concept-conditional-access-policy-common/conditional-access-policies-azure-ad-listing.png)](media/concept-conditional-access-policy-common/conditional-access-policies-azure-ad-listing.png#lightbox)
+[![Screenshot that shows Conditional Access policies and templates in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-conditional-access-policy-common/conditional-access-policies-azure-ad-listing.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-conditional-access-policy-common/conditional-access-policies-azure-ad-listing.png#lightbox)
 
 ## Template categories
 
@@ -53,82 +53,82 @@ Conditional Access policy templates are organized into the following categories:
 # [Secure foundation](#tab/secure-foundation)
 Microsoft recommends these policies as the base for all organizations. Deploy these policies as a group.
 
-- [Require multifactor authentication for admins](policy-old-require-mfa-admin)
-- [Securing security info registration](policy-all-users-security-info-registration)
-- [Block legacy authentication](policy-block-legacy-authentication)
-- [Require multifactor authentication for admins accessing Microsoft admin portals](policy-old-require-mfa-admin-portals)
-- [Require multifactor authentication for all users](policy-all-users-mfa-strength)
-- [Require multifactor authentication for Azure management](policy-old-require-mfa-azure-mgmt)
-- [Require compliant or Microsoft Entra hybrid joined device or multifactor authentication for all users](policy-alt-all-users-compliant-hybrid-or-mfa)
-- [Require compliant device](policy-all-users-device-compliance)
+- [Require multifactor authentication for admins](policy-old-require-mfa-admin.md)
+- [Securing security info registration](policy-all-users-security-info-registration.md)
+- [Block legacy authentication](policy-block-legacy-authentication.md)
+- [Require multifactor authentication for admins accessing Microsoft admin portals](policy-old-require-mfa-admin-portals.md)
+- [Require multifactor authentication for all users](policy-all-users-mfa-strength.md)
+- [Require multifactor authentication for Azure management](policy-old-require-mfa-azure-mgmt.md)
+- [Require compliant or Microsoft Entra hybrid joined device or multifactor authentication for all users](policy-alt-all-users-compliant-hybrid-or-mfa.md)
+- [Require compliant device](policy-all-users-device-compliance.md)
 
 # [Zero Trust](#tab/zero-trust)
-These policies help support a [Zero Trust architecture](/en-us/security/zero-trust/deploy/identity).
+These policies help support a [Zero Trust architecture](https://learn.microsoft.com/en-us/security/zero-trust/deploy/identity).
 
-- [Require multifactor authentication for admins](policy-old-require-mfa-admin)
-- [Securing security info registration](policy-all-users-security-info-registration)
-- [Block legacy authentication](policy-block-legacy-authentication)
-- [Require multifactor authentication for all users](policy-all-users-mfa-strength)
-- [Require multifactor authentication for guest access](policy-old-require-mfa-guest)
-- [Require multifactor authentication for Azure management](policy-old-require-mfa-azure-mgmt)
-- [Require multifactor authentication for risky sign-ins](policy-risk-based-sign-in)**Requires Microsoft Entra ID P2**
-- [Require password change for high-risk users](policy-risk-based-user)**Requires Microsoft Entra ID P2**
-- [Block access for unknown or unsupported device platform](policy-all-users-device-unknown-unsupported)
-- [No persistent browser session](policy-all-users-persistent-browser)
-- [Require approved client apps or app protection policies](policy-all-users-device-compliance)
-- [Require compliant or Microsoft Entra hybrid joined device or multifactor authentication for all users](policy-alt-all-users-compliant-hybrid-or-mfa)
-- [Require multifactor authentication for admins accessing Microsoft admin portals](policy-old-require-mfa-admin-portals)
-- [Block access for users with insider risk](policy-risk-based-insider-block)**Requires Microsoft Purview**
+- [Require multifactor authentication for admins](policy-old-require-mfa-admin.md)
+- [Securing security info registration](policy-all-users-security-info-registration.md)
+- [Block legacy authentication](policy-block-legacy-authentication.md)
+- [Require multifactor authentication for all users](policy-all-users-mfa-strength.md)
+- [Require multifactor authentication for guest access](policy-old-require-mfa-guest.md)
+- [Require multifactor authentication for Azure management](policy-old-require-mfa-azure-mgmt.md)
+- [Require multifactor authentication for risky sign-ins](policy-risk-based-sign-in.md)**Requires Microsoft Entra ID P2**
+- [Require password change for high-risk users](policy-risk-based-user.md)**Requires Microsoft Entra ID P2**
+- [Block access for unknown or unsupported device platform](policy-all-users-device-unknown-unsupported.md)
+- [No persistent browser session](policy-all-users-persistent-browser.md)
+- [Require approved client apps or app protection policies](policy-all-users-device-compliance.md)
+- [Require compliant or Microsoft Entra hybrid joined device or multifactor authentication for all users](policy-alt-all-users-compliant-hybrid-or-mfa.md)
+- [Require multifactor authentication for admins accessing Microsoft admin portals](policy-old-require-mfa-admin-portals.md)
+- [Block access for users with insider risk](policy-risk-based-insider-block.md)**Requires Microsoft Purview**
 
 # [Remote work](#tab/remote-work)
 These policies help secure organizations with remote workers.
 
-- [Securing security info registration](policy-all-users-security-info-registration)
-- [Block legacy authentication](policy-block-legacy-authentication)
-- [Require multifactor authentication for all users](policy-all-users-mfa-strength)
-- [Require multifactor authentication for guest access](policy-old-require-mfa-guest)
-- [Require multifactor authentication for risky sign-ins](policy-risk-based-sign-in)**Requires Microsoft Entra ID P2**
-- [Require password change for high-risk users](policy-risk-based-user)**Requires Microsoft Entra ID P2**
-- [Require compliant or Microsoft Entra hybrid joined device for administrators](policy-alt-admin-device-compliand-hybrid)
-- [Block access for unknown or unsupported device platform](policy-all-users-device-unknown-unsupported)
-- [No persistent browser session](policy-all-users-persistent-browser)
-- [Require compliant device](policy-all-users-device-compliance)
-- [Require approved client apps or app protection policies](policy-all-users-device-compliance)
-- [Use application enforced restrictions for unmanaged devices](policy-all-users-app-enforced-restrictions)
+- [Securing security info registration](policy-all-users-security-info-registration.md)
+- [Block legacy authentication](policy-block-legacy-authentication.md)
+- [Require multifactor authentication for all users](policy-all-users-mfa-strength.md)
+- [Require multifactor authentication for guest access](policy-old-require-mfa-guest.md)
+- [Require multifactor authentication for risky sign-ins](policy-risk-based-sign-in.md)**Requires Microsoft Entra ID P2**
+- [Require password change for high-risk users](policy-risk-based-user.md)**Requires Microsoft Entra ID P2**
+- [Require compliant or Microsoft Entra hybrid joined device for administrators](policy-alt-admin-device-compliand-hybrid.md)
+- [Block access for unknown or unsupported device platform](policy-all-users-device-unknown-unsupported.md)
+- [No persistent browser session](policy-all-users-persistent-browser.md)
+- [Require compliant device](policy-all-users-device-compliance.md)
+- [Require approved client apps or app protection policies](policy-all-users-device-compliance.md)
+- [Use application enforced restrictions for unmanaged devices](policy-all-users-app-enforced-restrictions.md)
 
 # [Protect administrator](#tab/protect-administrator)
 These policies are for highly privileged administrators in your environment, where compromise might cause the most damage.
 
-- [Require multifactor authentication for admins](policy-old-require-mfa-admin)
-- [Block legacy authentication](policy-block-legacy-authentication)
-- [Require multifactor authentication for Azure management](policy-old-require-mfa-azure-mgmt)
-- [Require compliant or Microsoft Entra hybrid joined device for administrators](policy-alt-admin-device-compliand-hybrid)
-- [Require compliant device](policy-all-users-device-compliance)
-- [Require phishing-resistant multifactor authentication for administrators](policy-admin-phish-resistant-mfa)
+- [Require multifactor authentication for admins](policy-old-require-mfa-admin.md)
+- [Block legacy authentication](policy-block-legacy-authentication.md)
+- [Require multifactor authentication for Azure management](policy-old-require-mfa-azure-mgmt.md)
+- [Require compliant or Microsoft Entra hybrid joined device for administrators](policy-alt-admin-device-compliand-hybrid.md)
+- [Require compliant device](policy-all-users-device-compliance.md)
+- [Require phishing-resistant multifactor authentication for administrators](policy-admin-phish-resistant-mfa.md)
 
 # [Emerging threats](#tab/emerging-threats)
 Policies in this category provide new ways to protect against compromise.
 
-- [Require phishing-resistant multifactor authentication for administrators](policy-admin-phish-resistant-mfa)
+- [Require phishing-resistant multifactor authentication for administrators](policy-admin-phish-resistant-mfa.md)
 
 # [AI Agents](#tab/ai-agents)
 Policies in this category provide ways to control agents in your environment.
 
-- [Block high-risk agent identities](policy-agent-block-high-risk)
-- [Configure policy for autonomous agent access](policy-autonomous-agents)
-- [Configure policy for on-behalf-of agent access](policy-on-behalf-of-agents)
+- [Block high-risk agent identities](https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-agent-block-high-risk)
+- [Configure policy for autonomous agent access](policy-autonomous-agents.md)
+- [Configure policy for on-behalf-of agent access](https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-on-behalf-of-agents)
 
 ---
 
 Find these templates in the [Microsoft Entra admin center](https://entra.microsoft.com) &gt; **Entra ID** &gt; **Conditional Access** &gt; **Create new policy from templates**. Select **Show more** to view all policy templates in each category.
 
-[![Screenshot that shows how to create a Conditional Access policy from a preconfigured template in the Microsoft Entra admin center.](media/concept-conditional-access-policy-common/create-policy-from-template-identity.png)](media/concept-conditional-access-policy-common/create-policy-from-template-identity.png#lightbox)
+[![Screenshot that shows how to create a Conditional Access policy from a preconfigured template in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-conditional-access-policy-common/create-policy-from-template-identity.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-conditional-access-policy-common/create-policy-from-template-identity.png#lightbox)
 
 Important
 
-Conditional Access template policies targeting users exclude only the user creating the policy from the template. If your organization needs to [exclude other accounts](../role-based-access-control/security-emergency-access), modify the policy after it's created. You can find these policies in the [Microsoft Entra admin center](https://entra.microsoft.com) &gt; **Entra ID** &gt; **Conditional Access** &gt; **Policies**. Select a policy to open the editor and modify the excluded users and groups to select accounts you want to exclude.
+Conditional Access template policies targeting users exclude only the user creating the policy from the template. If your organization needs to [exclude other accounts](../role-based-access-control/security-emergency-access.md), modify the policy after it's created. You can find these policies in the [Microsoft Entra admin center](https://entra.microsoft.com) &gt; **Entra ID** &gt; **Conditional Access** &gt; **Policies**. Select a policy to open the editor and modify the excluded users and groups to select accounts you want to exclude.
 
-By default, each policy is created in [report-only mode](concept-conditional-access-report-only). Test and monitor usage to ensure the intended result before turning on each policy.
+By default, each policy is created in [report-only mode](concept-conditional-access-report-only.md). Test and monitor usage to ensure the intended result before turning on each policy.
 
 Organizations can select individual policy templates and:
 
@@ -139,18 +139,18 @@ Organizations can select individual policy templates and:
 
 ## Other common policies
 
-- [Require multifactor authentication for device registration](policy-all-users-device-registration)
-- [Block access by location](policy-block-by-location)
-- [Block access except specific apps](policy-block-example)
+- [Require multifactor authentication for device registration](policy-all-users-device-registration.md)
+- [Block access by location](policy-block-by-location.md)
+- [Block access except specific apps](policy-block-example.md)
 
 ## User exclusions
 
 Conditional Access policies are powerful tools. We recommend excluding the following accounts from your policies:
 
 - **Emergency access** or **break-glass**accounts to prevent lockout due to policy misconfiguration. In the unlikely scenario where all administrators are locked out, your emergency access administrative account can be used to sign in and recover access.
-    - More information can be found in the article, [Manage emergency access accounts in Microsoft Entra ID](../role-based-access-control/security-emergency-access).
+    - More information can be found in the article, [Manage emergency access accounts in Microsoft Entra ID](../role-based-access-control/security-emergency-access.md).
 - **Service accounts** and **Service principals**, such as the Microsoft Entra Connect Sync Account. Service accounts are noninteractive accounts that aren't tied to any specific user. They're typically used by backend services to allow programmatic access to applications, but they're also used to sign in to systems for administrative purposes. Calls made by service principals aren't blocked by Conditional Access policies scoped to users. Use Conditional Access for workload identities to define policies that target service principals.
-    - If your organization uses these accounts in scripts or code, replace them with [managed identities](../managed-identities-azure-resources/overview).
+    - If your organization uses these accounts in scripts or code, replace them with [managed identities](../managed-identities-azure-resources/overview.md).
 
 ## Migrate from classic policies
 
@@ -162,10 +162,10 @@ After you disable a classic policy, you can't re-enable it. Document the policy'
 
 To migrate a classic policy:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Classic policies**.
 3. Select a classic policy and document its configuration settings.
-4. Recreate the settings by using a template or custom policy described earlier in this article. Test the new policy in [report-only mode](concept-conditional-access-report-only) before you turn it on.
+4. Recreate the settings by using a template or custom policy described earlier in this article. Test the new policy in [report-only mode](concept-conditional-access-report-only.md) before you turn it on.
 5. Return to the classic policy and select **Disable**.
 
-The [What If tool](what-if-tool) indicates whether classic policies still exist in your environment.
+The [What If tool](what-if-tool.md) indicates whether classic policies still exist in your environment.

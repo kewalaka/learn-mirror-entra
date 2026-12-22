@@ -51,7 +51,7 @@ When an administrator enables the ID Protection policy requiring Microsoft Entra
 
 1. At sign-in to any Microsoft Entra integrated application, the user gets a notification about the requirement to set up the account for multifactor authentication. This policy is also triggered in the Windows Out of Box Experience for new users with a new device.
 
-    ![A screenshot showing the more information required prompt in a browser window.](media/concept-identity-protection-user-experience/identity-protection-experience-more-info-mfa.png)
+    ![A screenshot showing the more information required prompt in a browser window.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-identity-protection-user-experience/identity-protection-experience-more-info-mfa.png)
 2. Complete the guided steps to register for Microsoft Entra multifactor authentication and sign in.
 
 ## Risk self-remediation
@@ -60,11 +60,11 @@ When an administrator configures risk-based Conditional Access policies, affecte
 
 If the user completes multifactor authentication, their risk is remediated and they can sign in.
 
-[![A screenshot showing a multifactor authentication prompt at sign in.](media/concept-identity-protection-user-experience/conditional-access-mfa-prompt.png)](media/concept-identity-protection-user-experience/conditional-access-mfa-prompt.png#lightbox)
+[![A screenshot showing a multifactor authentication prompt at sign in.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-identity-protection-user-experience/conditional-access-mfa-prompt.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-identity-protection-user-experience/conditional-access-mfa-prompt.png#lightbox)
 
 If the user is at risk, not just the sign-in, administrators can configure a user risk policy in Conditional Access to require a password change in addition to multifactor authentication. In that case, the user sees the following extra screen.
 
-[![A screenshot showing the password change is required prompt when user risk is detected.](media/concept-identity-protection-user-experience/conditional-access-password-change-prompt.png)](media/concept-identity-protection-user-experience/conditional-access-password-change-prompt.png#lightbox)
+[![A screenshot showing the password change is required prompt when user risk is detected.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-identity-protection-user-experience/conditional-access-password-change-prompt.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-identity-protection-user-experience/conditional-access-password-change-prompt.png#lightbox)
 
 ### Adaptive risk remediation
 
@@ -74,11 +74,11 @@ When a user is required to remediate risk with this policy turned on, users must
 
 ### Identity verification for risk
 
-When a risk-based Conditional Access policy uses **Require Identity Verification (preview)**, users who meet the configured user-risk or sign-in-risk condition complete an identity verification challenge. An eligible [identity verification profile](../identity/authentication/concept-authentication-verified-id#create-and-manage-identity-verification-profiles), provider, and credential type are prerequisites. A recovery profile isn't automatically eligible for risk remediation.
+When a risk-based Conditional Access policy uses **Require Identity Verification (preview)**, users who meet the configured user-risk or sign-in-risk condition complete an identity verification challenge. An eligible [identity verification profile](../identity/authentication/concept-authentication-verified-id.md#create-and-manage-identity-verification-profiles), provider, and credential type are prerequisites. A recovery profile isn't automatically eligible for risk remediation.
 
 The following illustrative example shows the **Additional verification required** interrupt. Use the credential type supported by your scenario's profile.
 
-[![Illustrative identity verification interrupt for john.doe@contoso.com, prompting the user to continue in Microsoft Authenticator.](media/concept-identity-protection-user-experience/conditional-access-identity-verification-prompt.png)](media/concept-identity-protection-user-experience/conditional-access-identity-verification-prompt.png#lightbox)
+[![Illustrative identity verification interrupt for john.doe@contoso.com, prompting the user to continue in Microsoft Authenticator.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-identity-protection-user-experience/conditional-access-identity-verification-prompt.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-identity-protection-user-experience/conditional-access-identity-verification-prompt.png#lightbox)
 
 This journey is independent of the adaptive **Require risk remediation** flow. Don't assume that the verification challenge revokes sessions or requires the same reauthentication sequence as adaptive remediation.
 
@@ -89,15 +89,15 @@ To validate the journey with an approved test user:
 3. Return to, or restart, the original access attempt as directed by the journey. Test cancellation, verification failure, and missing or unavailable credentials separately.
 4. Check the access decision and verification result independently. If you can't complete verification, use your organization's support path.
 
-Successful verification remediates user risk or sign-in risk, depending on the risk condition in the triggering policy. Failed verification doesn't remediate risk. Administrators [check the targeted risk record separately](howto-identity-protection-remediate-unblock#validate-identity-verification-remediation); access or verification success doesn't establish that every risk was cleared.
+Successful verification remediates user risk or sign-in risk, depending on the risk condition in the triggering policy. Failed verification doesn't remediate risk. Administrators [check the targeted risk record separately](howto-identity-protection-remediate-unblock.md#validate-identity-verification-remediation); access or verification success doesn't establish that every risk was cleared.
 
 ### Risky sign-in administrator unblock
 
 Administrators might block users upon sign-in depending on their risk level. To get unblocked, users must contact their IT staff or try signing in from a familiar location or device. Self-remediation isn't an option in this case.
 
-[![A screenshot showing your account is blocked screen.](media/concept-identity-protection-user-experience/conditional-access-blocked.png)](media/concept-identity-protection-user-experience/conditional-access-blocked.png#lightbox)
+[![A screenshot showing your account is blocked screen.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-identity-protection-user-experience/conditional-access-blocked.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-identity-protection-user-experience/conditional-access-blocked.png#lightbox)
 
-IT staff can follow the instructions in [Unblocking users](howto-identity-protection-remediate-unblock#unblock-users) to allow users to sign back in.
+IT staff can follow the instructions in [Unblocking users](howto-identity-protection-remediate-unblock.md#unblock-users) to allow users to sign back in.
 
 ## High risk technician
 
@@ -105,5 +105,5 @@ If the home tenant didn't enable self-remediation policies, an administrator in 
 
 1. An organization has a managed service provider (MSP) or cloud solution provider (CSP) who takes care of configuring their cloud environment.
 2. One of the MSPs technicians credentials are leaked and triggers high risk. That technician is blocked from signing in to other tenants.
-3. The technician can self-remediate and sign in if the home tenant enabled the appropriate policies [requiring password change for high risk users](../identity/conditional-access/policy-risk-based-user) or [MFA for risky users](../identity/conditional-access/policy-risk-based-sign-in).
-    - If the home tenant didn't enable self-remediation policies, an administrator in the technician's home tenant has to [remediate the risk](howto-identity-protection-remediate-unblock).
+3. The technician can self-remediate and sign in if the home tenant enabled the appropriate policies [requiring password change for high risk users](../identity/conditional-access/policy-risk-based-user.md) or [MFA for risky users](../identity/conditional-access/policy-risk-based-sign-in.md).
+    - If the home tenant didn't enable self-remediation policies, an administrator in the technician's home tenant has to [remediate the risk](howto-identity-protection-remediate-unblock.md).

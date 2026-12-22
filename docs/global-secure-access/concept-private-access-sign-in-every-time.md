@@ -47,7 +47,7 @@ Sign-in every time (preview) is currently supported only with the Global Secure 
 
 ## Scope enforcement by operating system
 
-Depending on your requirements, you may want to allow access to these private applications from non-Windows devices, skipping sign in frequency requirements. You can use Conditional Access [device platform conditions](../identity/conditional-access/concept-conditional-access-conditions#device-platforms) to exclude non-Windows operating systems from policies that enforce sign-in every time.
+Depending on your requirements, you may want to allow access to these private applications from non-Windows devices, skipping sign in frequency requirements. You can use Conditional Access [device platform conditions](../identity/conditional-access/concept-conditional-access-conditions.md#device-platforms) to exclude non-Windows operating systems from policies that enforce sign-in every time.
 
 ## Reauthentication interval
 

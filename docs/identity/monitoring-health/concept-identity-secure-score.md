@@ -36,15 +36,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 The Identity Secure Score is shown as a percentage that functions as an indicator for how aligned you are with Microsoft's recommendations for security. Each improvement action in Identity Secure Score is tailored to your configuration. You can access the score and view individual recommendations related to your score in Microsoft Entra recommendations. You can also see how your score changes over time.
 
-[![Screenshot of the Recommendations page with the Secure Score details highlighted.](media/concept-identity-secure-score/secure-score-overview.png)](media/concept-identity-secure-score/secure-score-overview.png#lightbox)
+[![Screenshot of the Recommendations page with the Secure Score details highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-identity-secure-score/secure-score-overview.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-identity-secure-score/secure-score-overview.png#lightbox)
 
 ## Prerequisites
 
 - Identity Secure Score is available to free and paid customers.
-- Some recommendations require a paid license to view and act on. For more information, see [What are Microsoft Entra recommendations](overview-recommendations).
-- To *view* the improvement action but not update, you need at least the [Service Support Administrator](../role-based-access-control/permissions-reference#service-support-administrator) role.
-- To *update* the status of an improvement action, you need at least the [SharePoint Administrator](../role-based-access-control/permissions-reference#sharepoint-administrator) role.
-- For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task#monitoring-and-health---recommendations-least-privileged-roles).
+- Some recommendations require a paid license to view and act on. For more information, see [What are Microsoft Entra recommendations](overview-recommendations.md).
+- To *view* the improvement action but not update, you need at least the [Service Support Administrator](../role-based-access-control/permissions-reference.md#service-support-administrator) role.
+- To *update* the status of an improvement action, you need at least the [SharePoint Administrator](../role-based-access-control/permissions-reference.md#sharepoint-administrator) role.
+- For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task.md#monitoring-and-health---recommendations-least-privileged-roles).
 
 ## How does the Identity Secure Score benefit me?
 
@@ -84,14 +84,14 @@ Every 24 hours, we look at your security configuration and compare your settings
 
 To access the Identity Secure Score:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Reader](../role-based-access-control/permissions-reference#global-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Reader](../role-based-access-control/permissions-reference.md#global-reader).
 2. Browse to **Entra ID** &gt; **Identity Secure Score** to view the dashboard or **Entra ID** &gt; **Overview** &gt; **Recommendations**. Select the **Security** filter option to see only those recommendations that are included in the Identity Secure Score.
 
-[![Screenshot of the Entra recommendations with the Secure Score filter highlighted.](media/concept-identity-secure-score/recommendations-secure-score.png)](media/concept-identity-secure-score/recommendations-secure-score.png#lightbox)
+[![Screenshot of the Entra recommendations with the Secure Score filter highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-identity-secure-score/recommendations-secure-score.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-identity-secure-score/recommendations-secure-score.png#lightbox)
 
 Each recommendation is measured based on your configuration. If you're using non-Microsoft products to enable a best practice recommendation, you can indicate this configuration in the settings of an improvement action. You might set recommendations to be ignored if they don't apply to your environment. An ignored recommendation doesn't contribute to the calculation of your score.
 
-[![Screenshot of the improvement action panel.](media/concept-identity-secure-score/identity-secure-score-ignore-or-non-microsoft-recommendations.png)](media/concept-identity-secure-score/identity-secure-score-ignore-or-non-microsoft-recommendations.png#lightbox)
+[![Screenshot of the improvement action panel.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-identity-secure-score/identity-secure-score-ignore-or-non-microsoft-recommendations.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-identity-secure-score/identity-secure-score-ignore-or-non-microsoft-recommendations.png#lightbox)
 
 - **To address** - You recognize that the improvement action is necessary and plan to address it at some point in the future. This state also applies to actions that are detected as partially, but not fully completed.
 - **Risk accepted** - Security should always be balanced with usability, and not every recommendation works for everyone. When that is the case, you can choose to accept the risk, or the remaining risk, and not enact the improvement action. You aren't awarded any points, and the action isn't visible in the list of improvement actions. You can view this action in history or undo it at any time.
@@ -128,7 +128,7 @@ Your score improves for configuring recommended security features or performing 
 
 ### How does the Identity Secure Score relate to the Microsoft 365 secure score?
 
-The [Microsoft secure score](/en-us/microsoft-365/security/defender/microsoft-secure-score) contains five distinct control and score categories:
+The [Microsoft secure score](https://learn.microsoft.com/en-us/microsoft-365/security/defender/microsoft-secure-score) contains five distinct control and score categories:
 
 - Identity
 - Data

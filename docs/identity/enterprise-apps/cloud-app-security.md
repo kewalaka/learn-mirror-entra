@@ -52,8 +52,8 @@ Use Microsoft Cloud App Discovery (a Microsoft Entra ID P1 feature) to discover 
 
 ### Learn more
 
-- [Discover and manage shadow IT in your network](/en-us/defender-cloud-apps/tutorial-shadow-it)
-- [Discovered apps with Defender for Cloud Apps](/en-us/defender-cloud-apps/discovered-apps)
+- [Discover and manage shadow IT in your network](https://learn.microsoft.com/en-us/defender-cloud-apps/tutorial-shadow-it)
+- [Discovered apps with Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/discovered-apps)
 
 ## User session visibility and control
 
@@ -70,7 +70,7 @@ With this control you can:
 
 ### Learn more
 
-- [Protect apps with Session Control in Defender for Cloud Apps](/en-us/defender-cloud-apps/proxy-intro-aad)
+- [Protect apps with Session Control in Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/proxy-intro-aad)
 
 ## Advanced app visibility and controls
 
@@ -78,4 +78,4 @@ App connectors use the APIs of app providers to enable greater visibility and co
 
 ### Learn more
 
-- [Connect apps in Defender for Cloud Apps](/en-us/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps)
+- [Connect apps in Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/enable-instant-visibility-protection-and-governance-actions-for-your-apps)

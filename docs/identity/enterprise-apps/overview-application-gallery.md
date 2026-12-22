@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Overview of the Microsoft Entra application gallery - Microsoft Entra ID
 
-The Microsoft Entra application gallery is a collection of software as a service (SaaS) [applications](../../identity-platform/app-objects-and-service-principals) that are preintegrated with Microsoft Entra ID. The collection contains thousands of applications that make it easy to deploy and configure [single sign-on (SSO)](../../identity-platform/single-sign-on-saml-protocol) and [automated user provisioning](../app-provisioning/user-provisioning).
+The Microsoft Entra application gallery is a collection of software as a service (SaaS) [applications](../../identity-platform/app-objects-and-service-principals.md) that are preintegrated with Microsoft Entra ID. The collection contains thousands of applications that make it easy to deploy and configure [single sign-on (SSO)](../../identity-platform/single-sign-on-saml-protocol.md) and [automated user provisioning](../app-provisioning/user-provisioning.md).
 
 To find the gallery when signed into your tenant, browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications** &gt; **New application**.
 
@@ -47,7 +47,7 @@ The following are benefits of using applications available in the gallery:
 - Configuration of the application is simple and minimal.
 - A quick search finds the needed application.
 - Free, Basic, and Premium Microsoft Entra users can all use the application.
-- Users can easily find [step-by-step configuration tutorials](../saas-apps/tutorial-list) that are available for onboarding gallery applications.
+- Users can easily find [step-by-step configuration tutorials](../saas-apps/tutorial-list.md) that are available for onboarding gallery applications.
 - Organizations can assess application security through calculated risk scores that evaluate over 90 risk factors across security, compliance, legal, and general categories.
 
 ## Applications in the gallery
@@ -58,12 +58,12 @@ The gallery contains thousands of applications that are preintegrated into Micro
 
 If you don’t find the application that you're looking for in the featured applications, you can search for a specific application by name.
 
-![Screenshot showing the search options on the Microsoft Entra application gallery pane in the Microsoft Entra admin center.](media/overview-application-gallery/search-applications.png)
+![Screenshot showing the search options on the Microsoft Entra application gallery pane in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/overview-application-gallery/search-applications.png)
 
 When searching for an application, you can also specify specific filters, such as single sign-on options, automated provisioning, and categories.
 
-- **Single sign-on options** – You can search for applications that support these SSO options: SAML, OpenID Connect (OIDC), Password, or Linked. For more information about these options, see [Plan a single sign-on deployment in Microsoft Entra ID](plan-sso-deployment).
-- **User account management** – The only option available is [automated provisioning](../app-provisioning/user-provisioning).
+- **Single sign-on options** – You can search for applications that support these SSO options: SAML, OpenID Connect (OIDC), Password, or Linked. For more information about these options, see [Plan a single sign-on deployment in Microsoft Entra ID](plan-sso-deployment.md).
+- **User account management** – The only option available is [automated provisioning](../app-provisioning/user-provisioning.md).
 - **Categories** – When an application is added to the gallery it can be classified in a specific category. Many categories are available such as **Business management**, **Collaboration**, or **Education**.
 - **Risk Score** – View applications by their calculated security risk score from 1 (highest risk) to 10 (lowest risk). This score helps identify applications that meet your organization's security requirements.
 - **Security Risk Factors** – Search for applications that meet specific security measures such as multifactor authentication, admin audit trail, user audit trail, and other security standards that protect data used by the application.
@@ -71,13 +71,13 @@ When searching for an application, you can also specify specific filters, such a
 
 Note
 
-In an [external tenant](/en-us/entra/external-id/customers/overview-customers-ciam), enterprise applications are supported, but the application gallery catalog isn't available. To find and add enterprise applications in the external tenant, select **New application** &gt; **Create your own application**, then type the name of the app in the search bar and select it from the list once it appears.
+In an [external tenant](../../external-id/customers/overview-customers-ciam.md), enterprise applications are supported, but the application gallery catalog isn't available. To find and add enterprise applications in the external tenant, select **New application** &gt; **Create your own application**, then type the name of the app in the search bar and select it from the list once it appears.
 
 ### Cloud platforms
 
 Applications that are specific to major cloud platforms, such as AWS, Google, or Oracle can be found by selecting the appropriate platform.
 
-![Screenshot showing the cloud application options on the Microsoft Entra application gallery pane in the Microsoft Entra admin center.](media/overview-application-gallery/cloud-applications.png)
+![Screenshot showing the cloud application options on the Microsoft Entra application gallery pane in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/overview-application-gallery/cloud-applications.png)
 
 ### On-premises applications
 
@@ -87,26 +87,26 @@ There are five ways on-premises applications can be connected to Microsoft Entra
 - Use the documentation to learn more about how to use Application Proxy to secure remote access to on-premises applications.
 - Manage any private network connectors that you created.
 
-![Screenshot showing the on-premises application options on the Microsoft Entra application gallery pane in the Microsoft Entra admin center.](media/overview-application-gallery/on-premises-applications.png)
+![Screenshot showing the on-premises application options on the Microsoft Entra application gallery pane in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/overview-application-gallery/on-premises-applications.png)
 
-If your application uses Kerberos and also requires group memberships, you can populate Windows Server AD groups from corresponding groups in Microsoft Entra ID. For more information, see [Group writeback with Microsoft Entra Cloud Sync](../hybrid/group-writeback-cloud-sync).
+If your application uses Kerberos and also requires group memberships, you can populate Windows Server AD groups from corresponding groups in Microsoft Entra ID. For more information, see [Group writeback with Microsoft Entra Cloud Sync](../hybrid/group-writeback-cloud-sync.md).
 
-The second is using the provisioning agent to provision to an on-premises application that has its own user store and doesn't rely upon Windows Server AD. You can configure provisioning to [on-premises applications that support SCIM](../app-provisioning/on-premises-scim-provisioning), that use [SQL databases](../app-provisioning/on-premises-sql-connector-configure), that use an [LDAP directory](../app-provisioning/on-premises-ldap-connector-configure), or support a [SOAP or REST provisioning API](../app-provisioning/on-premises-web-services-connector).
+The second is using the provisioning agent to provision to an on-premises application that has its own user store and doesn't rely upon Windows Server AD. You can configure provisioning to [on-premises applications that support SCIM](../app-provisioning/on-premises-scim-provisioning.md), that use [SQL databases](../app-provisioning/on-premises-sql-connector-configure.md), that use an [LDAP directory](../app-provisioning/on-premises-ldap-connector-configure.md), or support a [SOAP or REST provisioning API](../app-provisioning/on-premises-web-services-connector.md).
 
-The third is using Microsoft Entra Private Access, by configuring a Global Secure Access app for per-app connections. For more information, see [Learn about Microsoft Entra Private Access](/en-us/entra/global-secure-access/concept-private-access).
+The third is using Microsoft Entra Private Access, by configuring a Global Secure Access app for per-app connections. For more information, see [Learn about Microsoft Entra Private Access](../../global-secure-access/concept-private-access.md).
 
-The fourth is to use the application's own connector. If you have [`SAP S/4HANA On-premise`](https://help.sap.com/docs/identity-provisioning/identity-provisioning/target-sap-s-4hana-on-premise), then provision users from Microsoft Entra ID to SAP Cloud Identity Directory. SAP Cloud Identity Services then provisions the users that are in the SAP Cloud Identity Directory into the downstream SAP applications, such as `SAP S/4HANA On-Premise`, through the SAP cloud connector. For more information, see [plan deploying Microsoft Entra for user provisioning with SAP source and target apps](../app-provisioning/plan-sap-user-source-and-target).
+The fourth is to use the application's own connector. If you have [`SAP S/4HANA On-premise`](https://help.sap.com/docs/identity-provisioning/identity-provisioning/target-sap-s-4hana-on-premise), then provision users from Microsoft Entra ID to SAP Cloud Identity Directory. SAP Cloud Identity Services then provisions the users that are in the SAP Cloud Identity Directory into the downstream SAP applications, such as `SAP S/4HANA On-Premise`, through the SAP cloud connector. For more information, see [plan deploying Microsoft Entra for user provisioning with SAP source and target apps](../app-provisioning/plan-sap-user-source-and-target.md).
 
-The fifth is to use a third party integration technology. In cases where an application doesn't support standards such as SCIM, partners have custom ECMA connectors and SCIM gateways to integrate Microsoft Entra ID with more applications, including on-premises applications. For more information, see the list of [available partner-driven integrations](../app-provisioning/partner-driven-integrations#available-partner-driven-integrations).
+The fifth is to use a third party integration technology. In cases where an application doesn't support standards such as SCIM, partners have custom ECMA connectors and SCIM gateways to integrate Microsoft Entra ID with more applications, including on-premises applications. For more information, see the list of [available partner-driven integrations](../app-provisioning/partner-driven-integrations.md#available-partner-driven-integrations).
 
 ### Featured applications
 
 A collection of featured applications is listed by default when you open the Microsoft Entra gallery. Each application is marked with a symbol to enable you to identify whether it supports federated SSO or automated provisioning.
 
-![Screenshot showing the featured applications on the Microsoft Entra application gallery pane in the Microsoft Entra admin center.](media/overview-application-gallery/featured-applications.png)
+![Screenshot showing the featured applications on the Microsoft Entra application gallery pane in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/overview-application-gallery/featured-applications.png)
 
-- **Federated SSO** - When you set up [SSO](what-is-single-sign-on) to work between multiple identity providers, it results to federation. An SSO implementation based on federation protocols improves security, reliability, user experiences, and implementation. Some applications implement federated SSO as SAML-based or as OIDC-based. For SAML applications, when you select create, the application is added to your tenant. For OIDC applications, the administrator must first sign up or sign-in to the application's website to add the application to Microsoft Entra ID.
-- **Provisioning** - Microsoft Entra ID to SaaS [application provisioning](../app-provisioning/user-provisioning) refers to automatically creating user identities and roles in the SaaS applications that users need access to.
+- **Federated SSO** - When you set up [SSO](what-is-single-sign-on.md) to work between multiple identity providers, it results to federation. An SSO implementation based on federation protocols improves security, reliability, user experiences, and implementation. Some applications implement federated SSO as SAML-based or as OIDC-based. For SAML applications, when you select create, the application is added to your tenant. For OIDC applications, the administrator must first sign up or sign-in to the application's website to add the application to Microsoft Entra ID.
+- **Provisioning** - Microsoft Entra ID to SaaS [application provisioning](../app-provisioning/user-provisioning.md) refers to automatically creating user identities and roles in the SaaS applications that users need access to.
 
 Note
 
@@ -118,7 +118,7 @@ Second, when the app already exists in your tenant, as gallery applications are 
 
 ## Understanding application risk scores
 
-Microsoft Defender for Cloud Apps assigns risk scores to SaaS applications in the gallery to help organizations evaluate security posture and make informed adoption decisions. Access to risk score information requires either [Microsoft Entra Suite](/en-us/entra/fundamentals/licensing) or [Microsoft Entra Internet Access](/en-us/entra/global-secure-access/concept-internet-access) licenses.
+Microsoft Defender for Cloud Apps assigns risk scores to SaaS applications in the gallery to help organizations evaluate security posture and make informed adoption decisions. Access to risk score information requires either [Microsoft Entra Suite](../../fundamentals/licensing.md) or [Microsoft Entra Internet Access](../../global-secure-access/concept-internet-access.md) licenses.
 
 Each application is scored from 1 to 10, where 1 indicates highest risk and 10 indicates lowest risk. Scores are calculated using a weighted average across four risk categories:
 
@@ -137,17 +137,17 @@ Note
 
 Feedback submitted through this process is sent to Microsoft Defender for Cloud Apps, which reviews and makes any necessary updates to application risk scores and data.
 
-![Screenshot showing application risk score details with feedback options for individual risk factors.](media/overview-application-gallery/app-risk-score-details.png)
+![Screenshot showing application risk score details with feedback options for individual risk factors.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/overview-application-gallery/app-risk-score-details.png)
 
-For detailed information about risk scoring methodology and how to request score updates on Microsoft Defender for Cloud Apps, see [Find your cloud app and calculate risk scores](/en-us/defender-cloud-apps/risk-score). You can also programmatically access application templates and their risk scores using the [List applicationTemplates API](/en-us/graph/api/applicationtemplate-list).
+For detailed information about risk scoring methodology and how to request score updates on Microsoft Defender for Cloud Apps, see [Find your cloud app and calculate risk scores](https://learn.microsoft.com/en-us/defender-cloud-apps/risk-score). You can also programmatically access application templates and their risk scores using the [List applicationTemplates API](https://learn.microsoft.com/en-us/graph/api/applicationtemplate-list).
 
 ## Create your own application
 
 When you select the **Create your own application** link near the top of the pane, you see a new pane that lists the following choices:
 
-- **Register an application to integrate with Microsoft Entra ID (App you're developing)** – This choice is meant for developers who want to work on the integration of their application that uses OpenID Connect with Microsoft Entra ID. This choice doesn't provide an opportunity to publish your application to the gallery. It's only for development purposes to work on integration. For more information, see [Set up OIDC-based single sign-on for an application](add-application-portal-setup-oidc-sso).
-- **Configure Application Proxy for secure remote access to an on-premises application** – This choice is meant for an administrator to enable SSO and secure remote access for web applications hosted on-premises by connecting with Application Proxy. For more information, see [What is Microsoft Entra Application Proxy?](../app-proxy/overview-what-is-app-proxy).
+- **Register an application to integrate with Microsoft Entra ID (App you're developing)** – This choice is meant for developers who want to work on the integration of their application that uses OpenID Connect with Microsoft Entra ID. This choice doesn't provide an opportunity to publish your application to the gallery. It's only for development purposes to work on integration. For more information, see [Set up OIDC-based single sign-on for an application](add-application-portal-setup-oidc-sso.md).
+- **Configure Application Proxy for secure remote access to an on-premises application** – This choice is meant for an administrator to enable SSO and secure remote access for web applications hosted on-premises by connecting with Application Proxy. For more information, see [What is Microsoft Entra Application Proxy?](../app-proxy/overview-what-is-app-proxy.md).
 
 ## Request an app to be added to the gallery
 
-After you successfully integrate an application with Microsoft Entra ID and thoroughly tested it, you file a request for it to be added to the gallery. Publishing an application to the gallery from the portal isn't supported but there's a process that you can follow to request it to be added. For more information about publishing to the gallery, select [Request new gallery application](v2-howto-app-gallery-listing).
+After you successfully integrate an application with Microsoft Entra ID and thoroughly tested it, you file a request for it to be added to the gallery. Publishing an application to the gallery from the portal isn't supported but there's a process that you can follow to request it to be added. For more information about publishing to the gallery, select [Request new gallery application](v2-howto-app-gallery-listing.md).

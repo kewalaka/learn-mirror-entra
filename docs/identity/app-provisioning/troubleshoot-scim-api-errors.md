@@ -79,7 +79,7 @@ The app registration used by the SCIM API client does not have the required API 
 ### Resolution
 
 1. Review the app registration used by the SCIM API client.
-2. Confirm that the Microsoft Graph API permissions as documented in [Microsoft Entra ID SCIM API reference](entra-id-scim-api-reference) are assigned:
+2. Confirm that the Microsoft Graph API permissions as documented in [Microsoft Entra ID SCIM API reference](entra-id-scim-api-reference.md) are assigned:
 3. Confirm that **Admin Consent** has been granted for all assigned permissions.
 4. If the issue persists:
     - Collect API request details
@@ -175,7 +175,7 @@ The SCIM Provisioning API feature is not enabled in the Microsoft Entra admin ce
 4. Link an Azure subscription, select a resource group, and select **Turn on**.
 5. After the feature is enabled, retry the SCIM API request.
 
-For detailed steps, see [Enable the SCIM Provisioning API](enable-scim-api).
+For detailed steps, see [Enable the SCIM Provisioning API](enable-scim-api.md).
 
 ## Error: 500 – Internal server error
 
@@ -221,7 +221,7 @@ The following table lists all error codes that the Microsoft Entra ID SCIM APIs 
 
 Note
 
-Not all error codes apply to every API endpoint. For example, `BadRequest` (400) interpretation could vary depending on the request payload associated with the API endpoint. Refer to the [Microsoft Entra ID SCIM API reference](entra-id-scim-api-reference) for endpoint-specific details.
+Not all error codes apply to every API endpoint. For example, `BadRequest` (400) interpretation could vary depending on the request payload associated with the API endpoint. Refer to the [Microsoft Entra ID SCIM API reference](entra-id-scim-api-reference.md) for endpoint-specific details.
 
 | Error | Condition | HTTP Status Code |
 | --- | --- | --- |

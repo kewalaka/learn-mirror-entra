@@ -96,7 +96,7 @@ System-preferred authentication uses the operating system to decide whether to o
 | Registered credential | Prompt can appear on | Credential works on |
 | --- | --- | --- |
 | Windows Hello for Business | Windows. | Only the Windows PC where the credential was created. |
-| [Microsoft Entra passkey on Windows](how-to-authentication-entra-passkeys-on-windows) | Windows. | Only the Windows PC where the passkey was created. |
+| [Microsoft Entra passkey on Windows](how-to-authentication-entra-passkeys-on-windows.md) | Windows. | Only the Windows PC where the passkey was created. |
 | macOS Platform SSO | macOS. | Only the Mac where the credential was created. |
 
 **These credentials aren't offered on incompatible platforms:**
@@ -159,7 +159,7 @@ In this example, system-preferred authentication is **Microsoft managed**, and p
 
 This is **passkey authentication**, not an Authenticator push notification.
 
-If the same user signs in directly on the iPhone, they can use that Authenticator passkey on the iPhone without scanning a QR code from another device, as shown in the table. For detailed steps, see [Sign in with passkeys in Authenticator](how-to-sign-in-passkey-authenticator).
+If the same user signs in directly on the iPhone, they can use that Authenticator passkey on the iPhone without scanning a QR code from another device, as shown in the table. For detailed steps, see [Sign in with passkeys in Authenticator](how-to-sign-in-passkey-authenticator.md).
 
 #### Choose another passkey or sign-in method
 
@@ -179,7 +179,7 @@ All choices remain subject to your organization's authentication policies and Co
 
 By default, system-preferred authentication is Microsoft managed for all users.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Microsoft Entra ID** &gt; **Authentication methods** &gt; **Settings**.
 3. For **System-preferred authentication**, choose **Microsoft-managed**, **Enabled**, or **Disabled**, and include or exclude any users. Excluded groups take precedence over include groups.
 4. After you finish making any changes, select **Save**.
@@ -190,7 +190,7 @@ To enable system-preferred authentication in advance, choose a single target gro
 
 ### Authentication method feature configuration properties
 
-By default, system-preferred authentication is [Microsoft managed](concept-authentication-default-enablement#microsoft-managed-settings).
+By default, system-preferred authentication is [Microsoft managed](concept-authentication-default-enablement.md#microsoft-managed-settings).
 
 | Property | Type | Description |
 | --- | --- | --- |
@@ -219,7 +219,7 @@ In Graph Explorer, you need to consent to the **Policy.ReadWrite.AuthenticationM
 
 ### Request
 
-The following example excludes a sample target group and includes all users. For more information, see [Update authenticationMethodsPolicy](/en-us/graph/api/authenticationmethodspolicy-update).
+The following example excludes a sample target group and includes all users. For more information, see [Update authenticationMethodsPolicy](https://learn.microsoft.com/en-us/graph/api/authenticationmethodspolicy-update).
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/policies/authenticationMethodsPolicy
@@ -254,13 +254,13 @@ When in the **Microsoft managed** state, the system evaluates available credenti
 
 | Rank | Credential | Category | Meets requirement for |
 | --- | --- | --- | --- |
-| 1 | [Temporary Access Pass (TAP)](howto-authentication-temporary-access-pass) | Recovery | 1FA + MFA |
-| 2 | [Passkey](concept-authentication-passkeys-fido2)^1^ | Phishing-resistant | 1FA + MFA |
-| 3 | [External multifactor authentication (MFA)](how-to-authentication-external-method-manage) | – | MFA |
-| 4 | [Certificate-based authentication (CBA)](concept-certificate-based-authentication) | Phishing-resistant | 1FA or 1FA + MFA |
-| 5 | [Microsoft Authenticator notifications](concept-authentication-authenticator-app) | Passwordless | 1FA + MFA |
-| 6 | [Time-based one-time password (TOTP)](concept-authentication-oath-tokens)^2^ | — | MFA |
-| 7 | [Telephony](concept-authentication-phone-options)^3^ | — | MFA |
+| 1 | [Temporary Access Pass (TAP)](howto-authentication-temporary-access-pass.md) | Recovery | 1FA + MFA |
+| 2 | [Passkey](concept-authentication-passkeys-fido2.md)^1^ | Phishing-resistant | 1FA + MFA |
+| 3 | [External multifactor authentication (MFA)](how-to-authentication-external-method-manage.md) | – | MFA |
+| 4 | [Certificate-based authentication (CBA)](concept-certificate-based-authentication.md) | Phishing-resistant | 1FA or 1FA + MFA |
+| 5 | [Microsoft Authenticator notifications](concept-authentication-authenticator-app.md) | Passwordless | 1FA + MFA |
+| 6 | [Time-based one-time password (TOTP)](concept-authentication-oath-tokens.md)^2^ | — | MFA |
+| 7 | [Telephony](concept-authentication-phone-options.md)^3^ | — | MFA |
 | 8 | QR code | Frontline worker | 1FA |
 | 9 | Password | — | 1FA |
 

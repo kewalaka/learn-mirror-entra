@@ -42,10 +42,10 @@ Learn how to use Microsoft Entra application proxy to protect your Network Devic
 
 ## Install and register the connector on the NDES server
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Select your username in the upper-right corner. Verify you're signed in to a directory that uses application proxy. If you need to change directories, select **Switch directory** and choose a directory that uses application proxy.
 3. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Application proxy**.
-4. Select **Download connector service**. ![Download connector service to see the Terms of Service.](media/app-proxy-protect-ndes/application-proxy-download-connector-service.png)
+4. Select **Download connector service**. ![Download connector service to see the Terms of Service.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/app-proxy-protect-ndes/application-proxy-download-connector-service.png)
 5. Read the Terms of Service. When you're ready, select **Accept terms & Download**.
 6. Copy the Microsoft Entra private network connector setup file to your NDES server.
 
@@ -62,15 +62,15 @@ Learn how to use Microsoft Entra application proxy to protect your Network Devic
 
     If Internet Explorer Enhanced Security Configuration is turned on for the server where you install the connector, the registration screen might be blocked. To allow access, follow the instructions in the error message, or turn off Internet Explorer Enhanced Security during the install process.
 
-    If connector registration fails, see [Troubleshoot application proxy](application-proxy-troubleshoot).
+    If connector registration fails, see [Troubleshoot application proxy](application-proxy-troubleshoot.md).
 9. At the end of the setup, a note is shown for environments with an outbound proxy. To configure the Microsoft Entra private network connector to work through the outbound proxy, run the provided script, such as `C:\Program Files\Microsoft Entra private network connector\ConfigureOutBoundProxy.ps1`.
-10. On the Application proxy page in the Microsoft Entra admin center, the new connector is listed with a status of *Active*, as shown in the example. ![The new Microsoft Entra private network connector shown as active in the Microsoft Entra admin center.](media/app-proxy-protect-ndes/connected-app-proxy.png)
+10. On the Application proxy page in the Microsoft Entra admin center, the new connector is listed with a status of *Active*, as shown in the example. ![The new Microsoft Entra private network connector shown as active in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/app-proxy-protect-ndes/connected-app-proxy.png)
 
     Note
 
     To provide high availability for applications authenticating through the Microsoft Entra application proxy, you can install connectors on multiple VMs. Repeat the same steps listed in the previous section to install the connector on other servers joined to the Microsoft Entra Domain Services managed domain.
 11. After successful installation, go back to the Microsoft Entra admin center.
-12. Select **Enterprise applications**. ![Ensure that you're engaging the right stakeholders.](media/app-proxy-protect-ndes/enterprise-applications.png)
+12. Select **Enterprise applications**. ![Ensure that you're engaging the right stakeholders.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/app-proxy-protect-ndes/enterprise-applications.png)
 13. Select **+New Application**, and then select **On-premises application**.
 14. On the **Add your own on-premises application**, configure the fields.
 

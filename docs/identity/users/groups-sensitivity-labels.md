@@ -76,7 +76,7 @@ Warning
 
 Sensitivity label policy changes in Microsoft Purview apply immediately to new policy checks, **but they don't alter existing group membership**. For example, if you change a label from allowing to blocking guest access, the new policy blocks guests in newly labeled groups and blocks new guest additions to existing labeled groups, but guests already in those groups remain until an owner or admin removes them.
 
-**Avoid changing or deleting a label's policy after the label is in use on security groups.** Owners choose a label based on the protections it provides at assignment time. Weakening, tightening, or removing those protections can create a mismatch between the label's current policy and the group's existing state. For broader Purview guidance, see [Sensitivity labels in Microsoft Purview](/en-us/purview/sensitivity-labels) and [Enable sensitivity labels for containers and synchronize labels](/en-us/purview/sensitivity-labels-teams-groups-sites).
+**Avoid changing or deleting a label's policy after the label is in use on security groups.** Owners choose a label based on the protections it provides at assignment time. Weakening, tightening, or removing those protections can create a mismatch between the label's current policy and the group's existing state. For broader Purview guidance, see [Sensitivity labels in Microsoft Purview](https://learn.microsoft.com/en-us/purview/sensitivity-labels) and [Enable sensitivity labels for containers and synchronize labels](https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites).
 
 ## Known limitations (preview)
 
@@ -101,8 +101,8 @@ Before you can assign sensitivity labels to cloud security groups, ensure the fo
 2. The `EnableMIPLabels` setting is set to `True` for cloud security groups in your tenant directory settings.
 3. Sensitivity labels are published in the Microsoft Purview portal with the **Groups & Sites** scope enabled.
 4. Labels are synchronized to Microsoft Entra ID by using the `Execute-AzureADLabelSync` cmdlet. Labels can take up to 24 hours after synchronization to become available.
-5. The [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation) is installed for the directory-settings and group-management cmdlets in this article.
-6. [Security & Compliance PowerShell](/en-us/powershell/exchange/connect-to-scc-powershell) is installed and connected. The `Execute-AzureADLabelSync` cmdlet is available only in Security & Compliance PowerShell, not in the Microsoft Graph PowerShell SDK.
+5. The [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) is installed for the directory-settings and group-management cmdlets in this article.
+6. [Security & Compliance PowerShell](https://learn.microsoft.com/en-us/powershell/exchange/connect-to-scc-powershell) is installed and connected. The `Execute-AzureADLabelSync` cmdlet is available only in Security & Compliance PowerShell, not in the Microsoft Graph PowerShell SDK.
 
 ## Enable sensitivity label support in PowerShell
 
@@ -169,7 +169,7 @@ Update-MgBetaDirectorySetting -DirectorySettingId $Setting.Id `
 
 If you receive a `Request_BadRequest` error, the settings already exist. Use `Get-MgBetaDirectorySetting | Format-List` to find the correct setting ID, then issue the `Update-MgBetaDirectorySetting` cmdlet with that ID.
 
-You also need to synchronize your sensitivity labels to Microsoft Entra ID. For instructions, see [Enable sensitivity labels for containers and synchronize labels](/en-us/purview/sensitivity-labels-teams-groups-sites#how-to-enable-sensitivity-labels-for-containers-and-synchronize-labels) in the Purview documentation.
+You also need to synchronize your sensitivity labels to Microsoft Entra ID. For instructions, see [Enable sensitivity labels for containers and synchronize labels](https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites#how-to-enable-sensitivity-labels-for-containers-and-synchronize-labels) in the Purview documentation.
 
 ## Assign a label to a new security group in the Microsoft Entra admin center
 
@@ -220,7 +220,7 @@ $param = @{
 New-MgBetaGroup @param
 ```
 
-To retrieve available label IDs, use the [List sensitivityLabels](/en-us/graph/api/security-informationprotection-list-sensitivitylabels) Microsoft Graph API.
+To retrieve available label IDs, use the [List sensitivityLabels](https://learn.microsoft.com/en-us/graph/api/security-informationprotection-list-sensitivitylabels) Microsoft Graph API.
 
 ### Apply a label to an existing security group
 

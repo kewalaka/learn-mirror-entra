@@ -32,7 +32,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Customize SAML token claims - Microsoft identity platform
 
-The Microsoft identity platform supports [single sign-on (SSO)](../identity/enterprise-apps/what-is-single-sign-on) with most preintegrated applications in the application gallery and custom applications. When a user authenticates to an application through the Microsoft identity platform using the SAML 2.0 protocol, a token is sent to the application. The application validates and uses the token to sign the user in instead of prompting for a username and password.
+The Microsoft identity platform supports [single sign-on (SSO)](../identity/enterprise-apps/what-is-single-sign-on.md) with most preintegrated applications in the application gallery and custom applications. When a user authenticates to an application through the Microsoft identity platform using the SAML 2.0 protocol, a token is sent to the application. The application validates and uses the token to sign the user in instead of prompting for a username and password.
 
 These SAML tokens contain pieces of information about the user known as *claims*. A claim is information that an identity provider states about a user inside the token they issue for that user. In a SAML token, claims data is typically contained in the SAML Attribute Statement. The user's unique ID is typically represented in the SAML subject, which is also referred to as the name identifier (`nameID`).
 
@@ -42,7 +42,7 @@ By default, the Microsoft identity platform issues a SAML token to an applicatio
 
 To view or edit the claims issued in the SAML token to the application:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Select the application, select **Single sign-on** in the left-hand menu, and then select **Edit** in the **Attributes & Claims** section.
 
@@ -74,7 +74,7 @@ From the **Choose name identifier format** dropdown, select one of the options i
 | **Unspecified** | Microsoft identity platform uses `Unspecified` as the `nameID` format. |
 | **Windows domain qualified name** | Microsoft identity platform uses the `WindowsDomainQualifiedName` format. |
 
-Transient `nameID` is also supported, but isn't available in the dropdown and can't be configured on Azure's side. To learn more about the `NameIDPolicy` attribute, see [Single sign-On SAML protocol](single-sign-on-saml-protocol).
+Transient `nameID` is also supported, but isn't available in the dropdown and can't be configured on Azure's side. To learn more about the `NameIDPolicy` attribute, see [Single sign-On SAML protocol](single-sign-on-saml-protocol.md).
 
 ### Attributes
 
@@ -87,7 +87,7 @@ Select the desired source for the `NameIdentifier` (or `nameID`) claim. You can 
 | `onpremisessamaccountname` | The SAM account name that has been synced from on-premises Microsoft Entra ID. |
 | `objectid` | The object ID of the user in Microsoft Entra ID. |
 | `employeeid` | The employee ID of the user. |
-| `Directory extensions` | The directory extensions [synced from on-premises Active Directory using Microsoft Entra Connect Sync](../identity/hybrid/connect/how-to-connect-sync-feature-directory-extensions). |
+| `Directory extensions` | The directory extensions [synced from on-premises Active Directory using Microsoft Entra Connect Sync](../identity/hybrid/connect/how-to-connect-sync-feature-directory-extensions.md). |
 | `Extension Attributes 1-15` | The on-premises extension attributes used to extend the Microsoft Entra schema. |
 | `pairwiseid` | The persistent form of user identifier. |
 
@@ -175,7 +175,7 @@ You can use regular expressions to transform claims. A maximum of 20 total regex
 
 The following image shows an example of the first level of transformation:
 
-![Screenshot of the first level of transformation.](media/saml-claims-customization/regexreplace-transform1.png)
+![Screenshot of the first level of transformation.](https://learn.microsoft.com/en-us/entra/identity-platform/media/saml-claims-customization/regexreplace-transform1.png)
 
 The actions listed in the following table provide information about the first level of transformations and correspond to the labels in the previous image. Select **Edit** to open the claims transformation blade.
 
@@ -190,7 +190,7 @@ The actions listed in the following table provide information about the first le
 
 The following image shows an example of the second level of transformation:
 
-![Screenshot of second level of claims transformation.](media/saml-claims-customization/regexreplace-transform2.png)
+![Screenshot of second level of claims transformation.](https://learn.microsoft.com/en-us/entra/identity-platform/media/saml-claims-customization/regexreplace-transform2.png)
 
 The following table provides information about the second level of transformations. The actions listed in the table correspond to the labels in the previous image.
 
@@ -206,7 +206,7 @@ The following table provides information about the second level of transformatio
 
 The following image shows an example of testing the transformations:
 
-![Screenshot of testing the transformation.](media/saml-claims-customization/regexreplace-transform3.png)
+![Screenshot of testing the transformation.](https://learn.microsoft.com/en-us/entra/identity-platform/media/saml-claims-customization/regexreplace-transform3.png)
 
 The following table provides information about testing the transformations. The actions listed in the table correspond to the labels in the previous image.
 
@@ -235,9 +235,9 @@ When the following conditions occur after **Add** or **Run test** is selected, a
 
 ## Add the UPN claim to SAML tokens
 
-The `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn` claim is part of the [SAML restricted claim set](reference-claims-customization#saml-restricted-claim-set). If you have custom signing key configured, you can add it in the **Attributes & Claims** section.
+The `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn` claim is part of the [SAML restricted claim set](reference-claims-customization.md#saml-restricted-claim-set). If you have custom signing key configured, you can add it in the **Attributes & Claims** section.
 
-In case there is no custom signing key configured, please refer to [SAML Restricted claim set](reference-claims-customization#saml-restricted-claim-set). You can add it as an [optional claim](optional-claims) through **App registrations** in the Azure portal.
+In case there is no custom signing key configured, please refer to [SAML Restricted claim set](reference-claims-customization.md#saml-restricted-claim-set). You can add it as an [optional claim](optional-claims.md) through **App registrations** in the Azure portal.
 
 Open the application in **App registrations**, select **Token configuration**, and then select **Add optional claim**. Select the **SAML** token type, choose **upn** from the list, and then click **Add** to add the claim to the token.
 
@@ -286,4 +286,4 @@ The following table lists other advanced options that can be configured for an a
 | --- | --- |
 | Append application ID to issuer | Automatically adds the application ID to the issuer claim. This option ensures a unique claim value for each instance when there are multiple instances of the same application. This setting is ignored if a custom signing key isn't configured for the application. |
 | Override audience claim | Allows for the overriding of the audience claim sent to the application. The value provided must be a valid absolute URI. This setting is ignored if a custom signing key isn't configured for the application. |
-| Include attribute name format | If selected, Microsoft Entra ID adds an attribute called `NameFormat` that describes the format of the name to restricted, core, and optional claims for the application. For more information, see, [Claims mapping policy type](reference-claims-customization#claim-sets) |
+| Include attribute name format | If selected, Microsoft Entra ID adds an attribute called `NameFormat` that describes the format of the name to restricted, core, and optional claims for the application. For more information, see, [Claims mapping policy type](reference-claims-customization.md#claim-sets) |

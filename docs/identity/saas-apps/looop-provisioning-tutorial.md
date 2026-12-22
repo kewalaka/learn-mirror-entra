@@ -39,7 +39,7 @@ The objective of this article is to demonstrate the steps to be performed in Loo
 
 Note
 
-This article describes a connector built on top of the Microsoft Entra user Provisioning Service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+This article describes a connector built on top of the Microsoft Entra user Provisioning Service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 ## Prerequisites
 
@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - [A Looop tenant](https://www.looop.co/pricing/)
 - A user account on a Looop with Administrator permissions.
@@ -60,7 +60,7 @@ Microsoft Entra ID uses a concept called assignments to determine which users sh
 
 Before configuring and enabling automatic user provisioning, you should decide which users and/or groups in Microsoft Entra ID need access to Looop. Once decided, you can assign these users and/or groups to Looop by following the instructions here:
 
-- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal)
+- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal.md)
 
 ### Important tips for assigning users to Looop
 
@@ -73,29 +73,29 @@ Before configuring Looop for automatic user provisioning with Microsoft Entra ID
 
 1. Sign in to your Looop Admin Console and select **Account**. Under **Account Settings**, select **Authentication**.
 
-    ![Looop Admin](media/looop-provisioning-tutorial/admin.png)
+    ![Looop Admin](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/looop-provisioning-tutorial/admin.png)
 2. Generate a new token by selecting **Reset Token** under **SCIM Integration**.
 
-    ![Looop Token](media/looop-provisioning-tutorial/resettoken.png)
+    ![Looop Token](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/looop-provisioning-tutorial/resettoken.png)
 3. Copy the **SCIM Endpoint** and the **Token**. These values are entered in the **Tenant URL** and **Secret Token** fields in the Provisioning tab of your Looop application.
 
-    ![Looop Create Token](media/looop-provisioning-tutorial/token.png)
+    ![Looop Create Token](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/looop-provisioning-tutorial/token.png)
 
 ## Add Looop from the gallery
 
 To configure Looop for automatic user provisioning with Microsoft Entra ID, you need to add Looop from the Microsoft Entra application gallery to your list of managed SaaS applications.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Looop**, select **Looop** in the results panel.
 
-    ![Looop in the results list](common/search-new-app.png)
+    ![Looop in the results list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 4. Select the **Sign-up for Looop** button, which will redirect you to Looop's login page.
 
-    ![Looop OIDC Add](media/looop-provisioning-tutorial/signup.png)
+    ![Looop OIDC Add](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/looop-provisioning-tutorial/signup.png)
 5. As Looop is an OpenIDConnect app, choose to log in to Looop using your Microsoft work account.
 
-    ![Looop OIDC login](media/looop-provisioning-tutorial/msftlogin.png)
+    ![Looop OIDC login](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/looop-provisioning-tutorial/msftlogin.png)
 6. After a successful authentication, accept the consent prompt for the consent page. The application will then be automatically added to your tenant and you'll be redirected to your Looop account.
 
 ## Configure automatic user provisioning to Looop
@@ -104,27 +104,27 @@ This section guides you through the steps to configure the Microsoft Entra provi
 
 ### To configure automatic user provisioning for Looop in Microsoft Entra ID:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**
 
-    ![Enterprise applications blade](common/enterprise-applications.png)
+    ![Enterprise applications blade](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select **Looop**.
 
-    ![The Looop link in the Applications list](common/all-applications.png)
+    ![The Looop link in the Applications list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Provisioning** tab.
 
-    ![Screenshot of the Manage options with the Provisioning option called out.](common/provisioning.png)
+    ![Screenshot of the Manage options with the Provisioning option called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 5. Select **+ New configuration**.
 
-    ![Screenshot of Provisioning tab automatic.](common/application-provisioning.png)
+    ![Screenshot of Provisioning tab automatic.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 6. In the **Tenant URL** field, input your Looop Tenant URL and Secret Token. Select **Test Connection** to ensure Microsoft Entra ID can connect to Looop. If the connection fails, ensure your Looop account has the required admin permissions and try again.
 
-    ![Screenshot of Provisioning test connection.](common/provisioning-test-connection.png)
+    ![Screenshot of Provisioning test connection.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-test-connection.png)
 7. Select **Create** to create your configuration.
 8. Select **Properties** on the **Overview** page.
 9. Select the **Edit** icon to edit the properties. Enable notification emails and provide an email to receive quarantine emails. Enable accidental deletions prevention. Select **Apply** to save the changes.
 
-    ![Screenshot of Provisioning properties.](common/provisioning-properties.png)
+    ![Screenshot of Provisioning properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 10. Select **Attribute Mapping** in the left panel and select **users**.
 11. Review the user attributes that are synchronized from Microsoft Entra ID to Looop in the **Attribute Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Looop for update operations. Select the **Save** button to commit any changes.
 
@@ -154,17 +154,17 @@ This section guides you through the steps to configure the Microsoft Entra provi
     | displayName | String | ✓ |
     | members | Reference |  |
     | externalId | String |  |
-14. To configure scoping filters, refer to the following instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-15. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+14. To configure scoping filters, refer to the following instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+15. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 16. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
 ## Monitor your deployment
 
 Once you configure provisioning, use the following resources to monitor your deployment:
 
-1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs) to determine which users are provisioned successfully or unsuccessfully
-2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user) to see the status of the provisioning cycle and how close it's to completion
-3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status) article.
+1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs.md) to determine which users are provisioned successfully or unsuccessfully
+2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md) to see the status of the provisioning cycle and how close it's to completion
+3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status.md) article.
 
 ## Change log
 

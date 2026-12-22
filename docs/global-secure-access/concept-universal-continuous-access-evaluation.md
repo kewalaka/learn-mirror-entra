@@ -82,7 +82,7 @@ With the Strict Enforcement mode, Universal CAE immediately stops access if the 
 
 ## Disabling Universal CAE
 
-You can use Entra ID Conditional Access to control CAE behavior in your tenant. By default, CAE is on for all applications that support it. You can disable CAE in your Entra ID tenant, which disables CAE for all services, including Global Secure Access. To disable CAE in your tenant, follow the steps in the [Conditional Access documentation](../identity/conditional-access/concept-conditional-access-session).
+You can use Entra ID Conditional Access to control CAE behavior in your tenant. By default, CAE is on for all applications that support it. You can disable CAE in your Entra ID tenant, which disables CAE for all services, including Global Secure Access. To disable CAE in your tenant, follow the steps in the [Conditional Access documentation](../identity/conditional-access/concept-conditional-access-session.md).
 
 Note
 
@@ -90,4 +90,4 @@ Universal CAE is opportunistic unless you enable the optional Strict Enforcement
 
 ## Known limitations
 
-For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations).
+For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations.md).

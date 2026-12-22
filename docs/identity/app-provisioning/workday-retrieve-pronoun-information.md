@@ -38,8 +38,8 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article describes how you can customize the following two HR-driven provisioning apps to fetch pronoun information from Workday.
 
-- [Workday to on-premises Active Directory user provisioning](../saas-apps/workday-inbound-tutorial)
-- [Workday to Microsoft Entra user provisioning](../saas-apps/workday-inbound-cloud-only-tutorial)
+- [Workday to on-premises Active Directory user provisioning](../saas-apps/workday-inbound-tutorial.md)
+- [Workday to Microsoft Entra user provisioning](../saas-apps/workday-inbound-cloud-only-tutorial.md)
 
 ## About pronoun information in Workday
 
@@ -59,13 +59,13 @@ This section describes the steps required to enable pronoun data in Workday. We 
     - [Steps: Set Up Public Profile Preferences * Human Capital Management * Reader * Administrator Guide (workday.com)](https://doc.workday.com/r/gJQvxHUyQOZv_31Vknf%7E3w/FuENV1VTRTHWo_h93KIjJA)
 2. Use Workday **Maintain Pronouns** task to define preferred pronoun data (HE/HIM, SHE/HER, and THEY/THEM) in your Workday tenant.
 3. Use Workday **Maintain Localization Settings task -&gt; Personal Information** area to activate pronoun data for different countries/regions.
-4. Select the Workday Integration System Security Group used with your Microsoft Entra integration. Update the [domain permissions for the security group](../saas-apps/workday-inbound-tutorial#configuring-domain-security-policy-permissions), so it has GET access for the Workday domain **Reports: Public Profile**.
+4. Select the Workday Integration System Security Group used with your Microsoft Entra integration. Update the [domain permissions for the security group](../saas-apps/workday-inbound-tutorial.md#configuring-domain-security-policy-permissions), so it has GET access for the Workday domain **Reports: Public Profile**.
 
-![Screenshot of permissions to setup in Workday.](media/workday-pronoun-data/workday-pronoun-permissions.png)
+![Screenshot of permissions to setup in Workday.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/workday-pronoun-data/workday-pronoun-permissions.png)
 5. Activate Pending Security Policy changes.
 6. Select a worker in your Workday tenant for testing purposes. Set pronoun information for this worker using the **Edit Personal Information** task. Ensure that the worker has enabled pronoun display to all in their public profile preference.
 
-![Screenshot of enabling pronoun display option.](media/workday-pronoun-data/enable-pronoun-display-preference.png)
+![Screenshot of enabling pronoun display option.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/workday-pronoun-data/enable-pronoun-display-preference.png)
 7. Use Workday Studio to invoke [Get_Workers API version 38.1](https://community.workday.com/sites/default/files/file-hosting/productionapi/Human_Resources/v38.1/Get_Workers.html) for the test user using the Workday Microsoft Entra integration system user. In the SOAP request header, specify the option Include\_Reference\_Descriptors\_In\_Response.
 
     ```
@@ -75,7 +75,7 @@ This section describes the steps required to enable pronoun data in Workday. We 
     ```
 8. In the Get\_Workers response, view the pronoun information.
 
-![Screenshot of Workday Get Workers API response.](media/workday-pronoun-data/get-workers-response-with-pronoun.png)
+![Screenshot of Workday Get Workers API response.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/workday-pronoun-data/get-workers-response-with-pronoun.png)
 
 Note
 
@@ -85,14 +85,14 @@ Once you confirm that pronoun data is available in the *Get\_Workers* response, 
 
 To retrieve pronouns from Workday, update your Microsoft Entra provisioning app to query Workday using v38.1 of the Workday Web Services. We recommend testing this configuration first in your test/sandbox environment before implementing the change in production.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select your Workday to Active Directory / Microsoft Entra user provisioning application and go to **Provisioning** .
 4. In the **Admin Credentials** section, update the **Tenant URL** to include the Workday Web Service version v38.1 as shown.
 
-![Screenshot of Microsoft Entra admin center provisioning app with Workday version.](media/workday-pronoun-data/update-workday-version.png)
+![Screenshot of Microsoft Entra admin center provisioning app with Workday version.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/workday-pronoun-data/update-workday-version.png)
 5. Open the **Attribute Mapping** page. Select the **Advanced Options** dropdown and then select **Edit target User attributes**.
-6. If your provisioning app is configured to use the default WWS API version v21.1, then [reference this article to review and update the XPATHs for each attribute](workday-attribute-reference#xpath-values-for-workday-web-services-wws-api-v30).
+6. If your provisioning app is configured to use the default WWS API version v21.1, then [reference this article to review and update the XPATHs for each attribute](workday-attribute-reference.md#xpath-values-for-workday-web-services-wws-api-v30).
 7. Add a new attribute called **PreferredPronoun** with XPATH
 
     `/wd:Worker/wd:Worker_Data/wd:Personal_Data/wd:Personal_Information_Data/wd:Pronoun_Reference/@wd:Descriptor`

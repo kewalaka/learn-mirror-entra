@@ -39,7 +39,7 @@ The objective of this article is to demonstrate the steps to be performed in Sto
 
 Note
 
-This article describes a connector built on top of the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+This article describes a connector built on top of the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 ## Capabilities supported
 
@@ -54,9 +54,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
     - One of the following roles:
-        - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-        - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-        - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+        - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+        - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+        - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 - [A Storegate tenant](https://www.storegate.com)
 - A user account on a Storegate with Administrator permissions.
 
@@ -64,7 +64,7 @@ The scenario outlined in this article assumes that you already have the followin
 
 Microsoft Entra ID uses a concept called assignments to determine which users should receive access to selected apps. In the context of automatic user provisioning, only the users and/or groups that have been assigned to an application in Microsoft Entra ID are synchronized.
 
-Before configuring and enabling automatic user provisioning, you should decide which users and/or groups in Microsoft Entra ID need access to Storegate. Once decided, you can assign these users and/or groups to Storegate by following the instructions [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal).
+Before configuring and enabling automatic user provisioning, you should decide which users and/or groups in Microsoft Entra ID need access to Storegate. Once decided, you can assign these users and/or groups to Storegate by following the instructions [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal.md).
 
 ### Important tips for assigning users to Storegate
 
@@ -77,37 +77,37 @@ Before configuring Storegate for automatic user provisioning with Microsoft Entr
 
 1. Sign in to your [Storegate Admin Console](https://ws1.storegate.com/identity/core/login?signin=c71fb8fe18243c571da5b333d5437367) and navigate to the settings by selecting the user icon in the upper right corner and select **Account Settings**.
 
-    ![Screenshot of the Storegate Add SCIM integration page.](media/storegate-provisioning-tutorial/admin.png)
+    ![Screenshot of the Storegate Add SCIM integration page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/storegate-provisioning-tutorial/admin.png)
 2. Within settings navigate to **Team &gt; Settings** and verify that the toggle switch is switched on in the **Single sign-on** section.
 
-    ![Screenshot of the Storegate team settings page.](media/storegate-provisioning-tutorial/team.png)
+    ![Screenshot of the Storegate team settings page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/storegate-provisioning-tutorial/team.png)
 
-    ![Screenshot of the Storegate SSO toggle button settings.](media/storegate-provisioning-tutorial/sso.png)
+    ![Screenshot of the Storegate SSO toggle button settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/storegate-provisioning-tutorial/sso.png)
 3. Copy the **Tenant URL** and **Token**. These values are entered in the **Tenant URL** and **Secret Token** fields respectively in the Provisioning tab of your Storegate application.
 
 ## Step 3: Add Storegate from the gallery
 
 To configure Storegate for automatic user provisioning with Microsoft Entra ID, you need to add Storegate from the Microsoft Entra application gallery to your list of managed SaaS applications.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Storegate**, select **Storegate** in the results panel.
 
-    ![Screenshot of Storegate in the results list.](common/search-new-app.png)
+    ![Screenshot of Storegate in the results list.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 4. Select the **Sign-up for Storegate** button which will redirect you to Storegate's login page.
 
-    ![Screenshot of the Storegate OIDC Add signup page.](media/storegate-provisioning-tutorial/signup.png)
+    ![Screenshot of the Storegate OIDC Add signup page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/storegate-provisioning-tutorial/signup.png)
 5. Sign in to your [Storegate Admin Console](https://ws1.storegate.com/identity/core/login?signin=c71fb8fe18243c571da5b333d5437367) and navigate to the settings by selecting the user icon in the upper right corner and select **Account Settings**.
 
-    ![Screenshot of the Storegate admin console login page.](media/storegate-provisioning-tutorial/admin.png)
+    ![Screenshot of the Storegate admin console login page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/storegate-provisioning-tutorial/admin.png)
 6. Within settings navigate to **Team &gt; Settings** and select toggle switch in the Single sign-on section, this will start the consent-flow. Select **Activate**.
 
-    ![Screenshot of the Storegate team settings page.](media/storegate-provisioning-tutorial/team.png)
+    ![Screenshot of the Storegate team settings page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/storegate-provisioning-tutorial/team.png)
 
-    ![Screenshot of the Storegate SSO configuration toggle.](media/storegate-provisioning-tutorial/sso.png)
+    ![Screenshot of the Storegate SSO configuration toggle.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/storegate-provisioning-tutorial/sso.png)
 7. As Storegate is an OpenIDConnect app, choose to log in to Storegate using your Microsoft work account.
 
-    ![Screenshot of the Storegate OIDC login dialog.](media/storegate-provisioning-tutorial/login.png)
+    ![Screenshot of the Storegate OIDC login dialog.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/storegate-provisioning-tutorial/login.png)
 8. After a successful authentication, accept the consent prompt for the consent page. The application is then automatically added to your tenant and you'll be redirected to your Storegate account.
 
 ## Step 4: Configure automatic user provisioning to Storegate
@@ -120,27 +120,27 @@ To learn more about Storegate's SCIM endpoint, refer [this](https://en-support.s
 
 ### Configure automatic user provisioning for Storegate in Microsoft Entra ID
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**
 
-    ![Screenshot of Storegate in the search results list.](common/search-new-app.png)
+    ![Screenshot of Storegate in the search results list.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 3. In the applications list, select **Storegate**.
 
-    ![Screenshot of Storegate link in the Applications list.](common/all-applications.png)
+    ![Screenshot of Storegate link in the Applications list.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Provisioning** tab.
 
-    ![Screenshot of Provisioning tab.](common/provisioning.png)
+    ![Screenshot of Provisioning tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 5. Select **+ New configuration**.
 
-    ![Screenshot of the New configuration option on the Provisioning page.](common/application-provisioning.png)
+    ![Screenshot of the New configuration option on the Provisioning page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 6. In the **Tenant URL** field, enter your Storegate Tenant URL and Secret Token. Select **Test Connection** to ensure Microsoft Entra ID can connect to Storegate. If the connection fails, ensure your Storegate account has the required admin permissions and try again.
 
-    ![Screenshot of Provisioning test connection.](common/provisioning-test-connection.png)
+    ![Screenshot of Provisioning test connection.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-test-connection.png)
 7. Select **Create** to create your configuration.
 8. Select **Properties** on the **Overview** page.
 9. Select the **Edit** icon to edit the properties. Enable notification emails and provide an email to receive quarantine notifications. Enable **Accidental deletions prevention**. Select **Apply** to save the changes.
 
-    ![Screenshot of the Provisioning properties page.](common/provisioning-properties.png)
+    ![Screenshot of the Provisioning properties page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 10. Select **Attribute Mapping** in the left panel and select **users**.
 11. Review the user attributes that are synchronized from Microsoft Entra ID to Storegate in the **Attribute Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Storegate for update operations. Select the **Save** button to commit any changes.
 
@@ -151,14 +151,14 @@ To learn more about Storegate's SCIM endpoint, refer [this](https://en-support.s
     | preferredLanguage | String |  |  |
     | name.givenName | String |  |  |
     | name.familyName | String |  |  |
-12. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-13. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+12. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+13. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 14. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
 ## Step 5: Monitor your deployment
 
 Once you configure provisioning, use the following resources to monitor your deployment:
 
-1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs) to determine which users are provisioned successfully or unsuccessfully
-2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user) to see the status of the provisioning cycle and how close it's to completion
-3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status) article.
+1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs.md) to determine which users are provisioned successfully or unsuccessfully
+2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md) to see the status of the provisioning cycle and how close it's to completion
+3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status.md) article.

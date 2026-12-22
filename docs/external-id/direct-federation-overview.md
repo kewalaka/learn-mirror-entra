@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # SAML/WS-Fed identity provider federation - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](tenant-configurations.md))
 
 In Microsoft Entra workforce and external tenants, you can set up federation with other organizations that use a SAML or WS-Fed identity provider (IdP). Users from the external organization can then use their own IdP-managed accounts to sign in to your apps or resources, either during invitation redemption or self-service sign-up, without having to create new Microsoft Entra credentials. The user is redirected to their IdP when signing up or signing in to your app, and then returned to Microsoft Entra once they successfully sign in.
 
@@ -59,10 +59,10 @@ A user's sign-in experience depends on whether the partner's domain is Microsoft
 
 - **Unverified domains** are domains that aren’t DNS-verified in Microsoft Entra ID. After federation, users can sign in using their credentials from the unverified domain.
 - **Unmanaged (email-verified or “viral”) tenants** are created when a user redeems an invitation or performs self-service sign-up for Microsoft Entra ID using a domain that doesn’t currently exist. After federation, users can sign in using their credentials from the unmanaged tenant.
-- **Microsoft Entra ID verified domains** are domains that are DNS-verified with Microsoft Entra, including domains where the tenant has undergone an [admin takeover](../identity/users/domains-admin-takeover). After federation:
+- **Microsoft Entra ID verified domains** are domains that are DNS-verified with Microsoft Entra, including domains where the tenant has undergone an [admin takeover](../identity/users/domains-admin-takeover.md). After federation:
 
     - For self-service sign-up, users can use their own domain credentials.
-    - For invitation redemption, Microsoft Entra ID remains the primary IdP. In a workforce tenant, you can prioritize the federated IdP for invitation redemption by [changing the redemption order](cross-tenant-access-overview#configurable-redemption).
+    - For invitation redemption, Microsoft Entra ID remains the primary IdP. In a workforce tenant, you can prioritize the federated IdP for invitation redemption by [changing the redemption order](cross-tenant-access-overview.md#configurable-redemption).
 
     Note
 
@@ -72,11 +72,11 @@ A user's sign-in experience depends on whether the partner's domain is Microsoft
 
 If an external user already redeemed an invitation or used self-service sign-up, their authentication method doesn't change when you set up federation. They continue using their original authentication method (for example, one-time passcode). Even if a user from an unverified domain uses federation, and their organization later moves to Microsoft Entra, they continue using federation.
 
-For B2B collaboration in a workforce tenant, you don't need to send new invitations to existing users because they continue using their current sign-in method. But you can [reset a user's redemption status](reset-redemption-status). The next time the user accesses your app, they will repeat the redemption steps and can switch to federation.
+For B2B collaboration in a workforce tenant, you don't need to send new invitations to existing users because they continue using their current sign-in method. But you can [reset a user's redemption status](reset-redemption-status.md). The next time the user accesses your app, they will repeat the redemption steps and can switch to federation.
 
 ### Sign-in endpoints in workforce tenants
 
-When federation is set up in your workforce tenant, users from the federated organization can sign in to your multitenant or Microsoft first-party apps by using a [common endpoint](redemption-experience#redemption-process-and-sign-in-through-a-common-endpoint) (in other words, a general app URL that doesn't include your tenant context). During the sign-in process, the user chooses **Sign-in options**, and then selects **Sign in to an organization**. They type the name of your organization and continue signing in using their own credentials.
+When federation is set up in your workforce tenant, users from the federated organization can sign in to your multitenant or Microsoft first-party apps by using a [common endpoint](redemption-experience.md#redemption-process-and-sign-in-through-a-common-endpoint) (in other words, a general app URL that doesn't include your tenant context). During the sign-in process, the user chooses **Sign-in options**, and then selects **Sign in to an organization**. They type the name of your organization and continue signing in using their own credentials.
 
 SAML/WS-Fed IdP federation users can also use application endpoints that include your tenant information, for example:
 
@@ -90,9 +90,9 @@ You can also give users a direct link to an application or resource by including
 
 ### Partner IdP requirements
 
-Setting up SAML/WS-Fed IdP federation requires configuration both in your tenant and in the external organization's IdP. Depending on the partner's IdP, the partner might need to update their DNS records to enable federation with you. See [Step 1: Determine if the partner needs to update their DNS text records](direct-federation#step-1-determine-if-the-partner-needs-to-update-their-dns-text-records).
+Setting up SAML/WS-Fed IdP federation requires configuration both in your tenant and in the external organization's IdP. Depending on the partner's IdP, the partner might need to update their DNS records to enable federation with you. See [Step 1: Determine if the partner needs to update their DNS text records](direct-federation.md#step-1-determine-if-the-partner-needs-to-update-their-dns-text-records).
 
-The partner must update their IdP with the required claims and relying party trusts. The Issuer URL in the SAML request sent by Microsoft Entra ID for external federations is now a tenanted endpoint, whereas previously it was a global endpoint. Existing federations with the global endpoint continue to work. But for new federations, set the audience of the external SAML or WS-Fed IdP to a tenanted endpoint. See the [SAML 2.0 section](direct-federation#to-configure-a-saml-20-identity-provider) and the [WS-Fed section](direct-federation#to-configure-a-ws-fed-identity-provider) for required attributes and claims.
+The partner must update their IdP with the required claims and relying party trusts. The Issuer URL in the SAML request sent by Microsoft Entra ID for external federations is now a tenanted endpoint, whereas previously it was a global endpoint. Existing federations with the global endpoint continue to work. But for new federations, set the audience of the external SAML or WS-Fed IdP to a tenanted endpoint. See the [SAML 2.0 section](direct-federation.md#to-configure-a-saml-20-identity-provider) and the [WS-Fed section](direct-federation.md#to-configure-a-ws-fed-identity-provider) for required attributes and claims.
 
 ### Signing certificate expiration
 
@@ -104,7 +104,7 @@ If the Microsoft Entra session expires or becomes invalid, and the federated IdP
 
 ### Partially synced tenancy
 
-Federation doesn't resolve sign-in issues caused by a partially synced tenancy, where a partner’s on-premises user identities aren't fully synced to Microsoft Entra in the cloud. These users can’t sign in with a B2B invitation, so they need to use the [email one-time passcode](one-time-passcode) feature instead. The SAML/WS-Fed IdP federation feature is for partners with their own IdP-managed organizational accounts but no Microsoft Entra presence.
+Federation doesn't resolve sign-in issues caused by a partially synced tenancy, where a partner’s on-premises user identities aren't fully synced to Microsoft Entra in the cloud. These users can’t sign in with a B2B invitation, so they need to use the [email one-time passcode](one-time-passcode.md) feature instead. The SAML/WS-Fed IdP federation feature is for partners with their own IdP-managed organizational accounts but no Microsoft Entra presence.
 
 ### B2B guest accounts
 

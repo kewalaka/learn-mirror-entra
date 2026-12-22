@@ -48,11 +48,11 @@ Use these important security enhancements if you're authenticating via telecom t
 
 ## Prerequisites
 
-- Your organization needs to enable Authenticator (second factor) push notifications for all users or select groups. We recommend that you enable Authenticator by using the modern [Authentication methods policy](concept-authentication-methods-manage#authentication-methods-policy). You can edit the Authentication methods policy by using the Microsoft Entra admin center or Microsoft Graph API. Authenticator Lite isn't eligible for on-premises user accounts or organizations with an active MFA server.
+- Your organization needs to enable Authenticator (second factor) push notifications for all users or select groups. We recommend that you enable Authenticator by using the modern [Authentication methods policy](concept-authentication-methods-manage.md#authentication-methods-policy). You can edit the Authentication methods policy by using the Microsoft Entra admin center or Microsoft Graph API. Authenticator Lite isn't eligible for on-premises user accounts or organizations with an active MFA server.
 
     Tip
 
-    We recommend that you also enable [system-preferred authentication](concept-system-preferred-authentication) when you enable Authenticator Lite. With system-preferred authentication enabled, users try to sign in with Authenticator Lite before they try less secure telephony methods like SMS or voice call.
+    We recommend that you also enable [system-preferred authentication](concept-system-preferred-authentication.md) when you enable Authenticator Lite. With system-preferred authentication enabled, users try to sign in with Authenticator Lite before they try less secure telephony methods like SMS or voice call.
 - If your organization is using the Active Directory Federation Services (AD FS) adapter or Network Policy Server (NPS) extensions, upgrade to the latest versions for a consistent experience.
 - Users enabled for shared device mode on Outlook mobile aren't eligible for Authenticator Lite.
 - Users must run a minimum Outlook mobile version.
@@ -64,13 +64,13 @@ Use these important security enhancements if you're authenticating via telecom t
 
 ## Enable Authenticator Lite
 
-By default, Authenticator Lite is [Microsoft managed](concept-authentication-default-enablement#microsoft-managed-settings) in the Authentication methods policy. On June 26, the Microsoft-managed value of this feature changed from `disabled` to `enabled`. Authenticator Lite is also included as part of the **Notification through mobile app** verification option in the per-user MFA policy.
+By default, Authenticator Lite is [Microsoft managed](concept-authentication-default-enablement.md#microsoft-managed-settings) in the Authentication methods policy. On June 26, the Microsoft-managed value of this feature changed from `disabled` to `enabled`. Authenticator Lite is also included as part of the **Notification through mobile app** verification option in the per-user MFA policy.
 
 ### Disable Authenticator Lite in the Microsoft Entra admin center
 
 To disable Authenticator Lite in the Microsoft Entra admin center, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt; **Microsoft Authenticator**.
 3. On the **Enable and Target** tab, select **Enable** and **All users** to enable the Authenticator policy for everyone, or add select groups. Set the Authentication mode for these users or groups to **Any** or **Push**.
 
@@ -81,7 +81,7 @@ To disable Authenticator Lite in the Microsoft Entra admin center, follow these 
 
 If your organization still manages authentication methods in the per-user MFA policy, you need to disable **Notification through mobile app** as a verification option there in addition to the preceding steps. We recommend that you do this step only after you enable Authenticator in the Authentication methods policy.
 
-You can continue to manage the remainder of your authentication methods in the per-user MFA policy while Authenticator is managed in the modern Authentication methods policy. However, we recommend that you [migrate](how-to-authentication-methods-manage) management of all authentication methods to the modern Authentication methods policy. The ability to manage authentication methods in the per-user MFA policy retires on September 30, 2025.
+You can continue to manage the remainder of your authentication methods in the per-user MFA policy while Authenticator is managed in the modern Authentication methods policy. However, we recommend that you [migrate](how-to-authentication-methods-manage.md) management of all authentication methods to the modern Authentication methods policy. The ability to manage authentication methods in the per-user MFA policy retires on September 30, 2025.
 
 ### Enable Authenticator Lite via Graph APIs
 
@@ -142,13 +142,13 @@ In Graph Explorer, you need to consent to the `Policy.ReadWrite.AuthenticationMe
 
 If users are enabled for Authenticator Lite, they're prompted to register your account directly from Outlook mobile. Authenticator Lite registration isn't available by using [My Sign-Ins](https://aka.ms/mysignins). Users can also enable or disable Authenticator Lite from within Outlook mobile. For more information about the user experience, see [Authenticator Lite support](https://aka.ms/authappliteuserdocs).
 
-![Screenshot that shows how to register Authenticator Lite.](media/how-to-mfa-authenticator-lite/registration.png)
+![Screenshot that shows how to register Authenticator Lite.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-authenticator-lite/registration.png)
 
-If users don't have any MFA methods registered, they're prompted to download Authenticator when they begin the registration flow. For the most seamless experience, provision users with a [Temporary Access Pass (TAP)](howto-authentication-temporary-access-pass) during Authenticator Lite registration.
+If users don't have any MFA methods registered, they're prompted to download Authenticator when they begin the registration flow. For the most seamless experience, provision users with a [Temporary Access Pass (TAP)](howto-authentication-temporary-access-pass.md) during Authenticator Lite registration.
 
 ## Monitor Authenticator Lite usage
 
-[Sign-in logs](/en-us/graph/api/signin-list) can show which app was used to complete user authentication. To view the latest sign-ins, use the following call on the beta API endpoint:
+[Sign-in logs](https://learn.microsoft.com/en-us/graph/api/signin-list) can show which app was used to complete user authentication. To view the latest sign-ins, use the following call on the beta API endpoint:
 
 ```http
 GET auditLogs/signIns
@@ -170,13 +170,13 @@ Push notifications sent by Authenticator Lite aren't configurable and don't depe
 
 The following screenshots show what users see when Authenticator Lite sends a push notification.
 
-![Screenshot that shows push notification in Outlook mobile.](media/how-to-mfa-authenticator-lite/notification.png)
+![Screenshot that shows push notification in Outlook mobile.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-authenticator-lite/notification.png)
 
 ## AD FS adapter and NPS extension
 
-Authenticator Lite enforces number matching in every authentication. If your tenant is using an AD FS adapter or an NPS extension, your users might not be able to complete Authenticator Lite notifications. For more information, see [AD FS adapter](how-to-mfa-number-match#ad-fs-adapter) and [NPS extension](how-to-mfa-number-match#nps-extension).
+Authenticator Lite enforces number matching in every authentication. If your tenant is using an AD FS adapter or an NPS extension, your users might not be able to complete Authenticator Lite notifications. For more information, see [AD FS adapter](how-to-mfa-number-match.md#ad-fs-adapter) and [NPS extension](how-to-mfa-number-match.md#nps-extension).
 
-To learn more about verification notifications, see [Microsoft Authenticator authentication method](concept-authentication-authenticator-app).
+To learn more about verification notifications, see [Microsoft Authenticator authentication method](concept-authentication-authenticator-app.md).
 
 ## Common questions
 

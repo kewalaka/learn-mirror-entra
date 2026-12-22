@@ -34,18 +34,18 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # How to analyze activity logs with Microsoft Graph - Microsoft Entra ID
 
-The Microsoft Entra [reporting APIs](/en-us/graph/api/resources/azure-ad-auditlog-overview) provide you with programmatic access to the data through a set of REST APIs. You can call these APIs from many programming languages and tools.
+The Microsoft Entra [reporting APIs](https://learn.microsoft.com/en-us/graph/api/resources/azure-ad-auditlog-overview) provide you with programmatic access to the data through a set of REST APIs. You can call these APIs from many programming languages and tools.
 
 This article describes how to analyze Microsoft Entra activity logs with Microsoft Graph Explorer and Microsoft Graph PowerShell.
 
 ## Prerequisites
 
 - A working Microsoft Entra tenant with a Microsoft Entra ID P1 or P2 license associated with it.
-- To consent to the required permissions, you need the [Privileged Role Administrator](../role-based-access-control/permissions-reference#privileged-role-administrator).
+- To consent to the required permissions, you need the [Privileged Role Administrator](../role-based-access-control/permissions-reference.md#privileged-role-administrator).
 
 ## Access reports using Microsoft Graph Explorer
 
-With all the prerequisites configured, you can run activity log queries in Microsoft Graph. The Microsoft Graph API isn't designed for pulling large amounts of activity data. Pulling large amounts of activity data using the API might lead to issues with pagination and performance. For more information on Microsoft Graph queries for activity logs, see [Activity reports API overview](/en-us/graph/api/resources/azure-ad-auditlog-overview).
+With all the prerequisites configured, you can run activity log queries in Microsoft Graph. The Microsoft Graph API isn't designed for pulling large amounts of activity data. Pulling large amounts of activity data using the API might lead to issues with pagination and performance. For more information on Microsoft Graph queries for activity logs, see [Activity reports API overview](https://learn.microsoft.com/en-us/graph/api/resources/azure-ad-auditlog-overview).
 
 1. Start [Microsoft Graph Explorer tool](https://aka.ms/ge).
 2. Select your profile and then select **Modify permissions**.
@@ -60,15 +60,15 @@ With all the prerequisites configured, you can run activity log queries in Micro
     - GET `https://graph.microsoft.com/v1.0/auditLogs/provisioning`
     - GET `https://graph.microsoft.com/beta/auditLogs/signUps`
 
-    ![Screenshot of an activity log GET query in Microsoft Graph.](media/howto-analyze-activity-logs-with-microsoft-graph/graph-sample-get-query.png)
+    ![Screenshot of an activity log GET query in Microsoft Graph.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-analyze-activity-logs-with-microsoft-graph/graph-sample-get-query.png)
 
 ### Fine-tune your queries
 
 To search for specific activity log entries, use the $filter and createdDateTime query parameters with one of the available properties. Some of the following queries use the `beta` endpoint. The beta endpoint is subject to change and isn't recommended for production use.
 
-- [Sign-in log properties](/en-us/graph/api/resources/signin#properties)
-- [Sign-up log properties (preview)](/en-us/graph/api/resources/selfservicesignup#properties)
-- [Audit log properties](/en-us/graph/api/resources/directoryaudit#properties)
+- [Sign-in log properties](https://learn.microsoft.com/en-us/graph/api/resources/signin#properties)
+- [Sign-up log properties (preview)](https://learn.microsoft.com/en-us/graph/api/resources/selfservicesignup#properties)
+- [Audit log properties](https://learn.microsoft.com/en-us/graph/api/resources/directoryaudit#properties)
 
 #### Sample sign-in queries
 
@@ -105,7 +105,7 @@ Try using the following queries for sign-in activity:
 
 #### Sample sign-up queries (preview)
 
-Try using the following queries for sign-up activity in your [external tenant](../../external-id/tenant-configurations):
+Try using the following queries for sign-up activity in your [external tenant](../../external-id/tenant-configurations.md):
 
 - To find sign-up attempts that failed or were interrupted during a specific step, such as user object creation:
 
@@ -116,7 +116,7 @@ Try using the following queries for sign-up activity in your [external tenant](.
 
     Note
 
-    Error code 1002013 indicates an expected (and successful) interrupt of the sign-up flow. [Learn more](howto-troubleshoot-sign-up-errors#sign-up-error-codes)
+    Error code 1002013 indicates an expected (and successful) interrupt of the sign-up flow. [Learn more](howto-troubleshoot-sign-up-errors.md#sign-up-error-codes)
 - For sign-ups during a date range:
 
     - GET `https://graph.microsoft.com/beta/auditLogs/signUps?$filter=(createdDateTime ge 2024-01-13T14:13:32Z and createdDateTime le 2024-01-14T17:43:26Z)`
@@ -143,19 +143,19 @@ Try using the following queries for sign-up activity in your [external tenant](.
 
 Once you're familiar with the standard sign-in and audit logs, try exploring these other APIs:
 
-- [Identity Protection APIs](/en-us/graph/api/resources/identityprotection-overview)
-- [Provisioning logs API](/en-us/graph/api/resources/provisioningobjectsummary)
+- [Identity Protection APIs](https://learn.microsoft.com/en-us/graph/api/resources/identityprotection-overview)
+- [Provisioning logs API](https://learn.microsoft.com/en-us/graph/api/resources/provisioningobjectsummary)
 
 ## Access reports using Microsoft Graph PowerShell
 
-You can use PowerShell to access the Microsoft Entra reporting API. For more information, see [Microsoft Graph PowerShell overview](/en-us/powershell/microsoftgraph/overview).
+You can use PowerShell to access the Microsoft Entra reporting API. For more information, see [Microsoft Graph PowerShell overview](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview).
 
 Microsoft Graph PowerShell cmdlets:
 
 - **Audit logs:**`Get-MgAuditLogDirectoryAudit`
 - **Sign-in logs:**`Get-MgAuditLogSignIn`
 - **Provisioning logs:**`Get-MgAuditLogProvisioning`
-- Explore the full list of [reporting-related Microsoft Graph PowerShell cmdlets](/en-us/powershell/module/microsoft.graph.reports/).
+- Explore the full list of [reporting-related Microsoft Graph PowerShell cmdlets](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.reports/).
 
 ## Common errors
 

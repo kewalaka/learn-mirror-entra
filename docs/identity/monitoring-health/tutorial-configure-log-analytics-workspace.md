@@ -44,8 +44,8 @@ In this tutorial, you learn how to:
 
 To analyze activity logs with Log Analytics, you need the following roles and requirements:
 
-- [Microsoft Entra monitoring and health licensing](../../fundamentals/licensing#microsoft-entra-monitoring-and-health)
-- [Access to create a Log Analytics workspace](/en-us/azure/azure-monitor/logs/manage-access)
+- [Microsoft Entra monitoring and health licensing](../../fundamentals/licensing.md#microsoft-entra-monitoring-and-health)
+- [Access to create a Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/manage-access)
 - The appropriate role for Azure Monitor:
 
     - Monitoring Reader
@@ -61,13 +61,13 @@ To analyze activity logs with Log Analytics, you need the following roles and re
 
 ## Create a Log Analytics workspace
 
-In this step, you create a Log Analytics workspace, which is where you eventually send your sign-in logs. Before you can create the workspace, you need an [Azure resource group](/en-us/azure//azure-resource-manager/management/overview#resource-groups).
+In this step, you create a Log Analytics workspace, which is where you eventually send your sign-in logs. Before you can create the workspace, you need an [Azure resource group](https://learn.microsoft.com/en-us/azure//azure-resource-manager/management/overview#resource-groups).
 
-1. Sign in to the [Azure portal](https://portal.azure.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference#security-administrator) with [Log Analytics Contributor](/en-us/azure/azure-monitor/logs/manage-access#log-analytics-contributor) permissions.
+1. Sign in to the [Azure portal](https://portal.azure.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator) with [Log Analytics Contributor](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/manage-access#log-analytics-contributor) permissions.
 2. Browse to **Log Analytics workspaces**.
 3. Select **Create**.
 
-    ![Screenshot of the Create button in the log analytics workspaces page.](media/tutorial-configure-log-analytics-workspace/create-new-workspace.png)
+    ![Screenshot of the Create button in the log analytics workspaces page.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/tutorial-configure-log-analytics-workspace/create-new-workspace.png)
 4. On the **Create Log Analytics workspace** page, perform the following steps:
 
     1. Select your subscription.
@@ -75,7 +75,7 @@ In this step, you create a Log Analytics workspace, which is where you eventuall
     3. Give your workspace a name.
     4. Select your region.
 
-    ![Screenshot of the details page of create new log analytics workspace.](media/tutorial-configure-log-analytics-workspace/create-new-workspace-details.png)
+    ![Screenshot of the details page of create new log analytics workspace.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/tutorial-configure-log-analytics-workspace/create-new-workspace-details.png)
 5. Select **Review + Create**.
 6. Select **Create** and wait for the deployment. You might need to refresh the page to see the new workspace.
 
@@ -83,11 +83,11 @@ In this step, you create a Log Analytics workspace, which is where you eventuall
 
 To send your identity log information to your new workspace, you need to configure diagnostic settings. There are different diagnostic settings options for Azure and Microsoft Entra, so for the next set of steps let's switch to the Microsoft Entra admin center to make sure everything is identity related.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Diagnostic settings**.
 3. Select **Add diagnostic setting**.
 
-    ![Screenshot of the Add diagnostic setting option.](media/tutorial-configure-log-analytics-workspace/add-diagnostic-setting.png)
+    ![Screenshot of the Add diagnostic setting option.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/tutorial-configure-log-analytics-workspace/add-diagnostic-setting.png)
 4. On the **Diagnostic setting** page, perform the following steps:
 
     1. Provide a name for the diagnostic setting.
@@ -95,7 +95,7 @@ To send your identity log information to your new workspace, you need to configu
     3. Under **Destination details**, select **Send to Log Analytics**, and then select your new log analytics workspace.
     4. Select **Save**.
 
-    ![Screenshot of the select diagnostics settings options.](media/tutorial-configure-log-analytics-workspace/select-diagnostics-settings.png)
+    ![Screenshot of the select diagnostics settings options.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/tutorial-configure-log-analytics-workspace/select-diagnostics-settings.png)
 
 Your selected logs might take up to 15 minutes for the logs to populate in your Log Analytics workspace.
 

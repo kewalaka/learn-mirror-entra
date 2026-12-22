@@ -41,7 +41,7 @@ In this article, you learn how to integrate F5 with Microsoft Entra ID. When you
 - Enable your users to be automatically signed-in to F5 with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-To learn more about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on).
+To learn more about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on.md).
 
 ## Prerequisites
 
@@ -49,9 +49,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - F5 single sign-on (SSO) enabled subscription.
 - Deploying the joint solution requires the following license:
@@ -81,13 +81,13 @@ The scenario outlined in this article assumes that you already have the followin
 1. On the F5 BIG-IP Web UI, select **Access &gt;&gt; Guide Configuration**.
 2. On the **Guided Configuration** page, select **Upgrade Guided Configuration** on the top left-hand corner.
 
-    ![Screenshot that shows the &quot;Guided Configuration&quot; page with the &quot;Upgrade Guided Configuration&quot; action selected.](media/kerbf5-tutorial/configure14.png)
+    ![Screenshot that shows the &quot;Guided Configuration&quot; page with the &quot;Upgrade Guided Configuration&quot; action selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure14.png)
 3. On the Upgrade Guide Configuration pop screen, select **Choose File** to upload the downloaded use case pack and select **Upload and Install** button.
 
-    ![Screenshot that shows the &quot;Upgrade Guided Configuration&quot; pop-up screen with &quot;Choose File&quot; and &quot;Upload and Install&quot; selected.](media/kerbf5-tutorial/configure15.png)
+    ![Screenshot that shows the &quot;Upgrade Guided Configuration&quot; pop-up screen with &quot;Choose File&quot; and &quot;Upload and Install&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure15.png)
 4. When upgrade is completed, select the **Continue** button.
 
-    ![Screenshot that shows the &quot;Guided Configuration update is complete&quot; dialog and the &quot;Continue&quot; button selected.](media/kerbf5-tutorial/configure16.png)
+    ![Screenshot that shows the &quot;Guided Configuration update is complete&quot; dialog and the &quot;Continue&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure16.png)
 
 ## Scenario description
 
@@ -97,8 +97,8 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 - F5 SSO can be configured in three different ways.
 
 - Configure F5 single sign-on for Kerberos application
-- [Configure F5 single sign-on for Header Based application](f5-big-ip-headers-easy-button)
-- [Configure F5 single sign-on for Advanced Kerberos application](advance-kerbf5-tutorial)
+- [Configure F5 single sign-on for Header Based application](f5-big-ip-headers-easy-button.md)
+- [Configure F5 single sign-on for Advanced Kerberos application](advance-kerbf5-tutorial.md)
 
 ### Key Authentication Scenarios
 
@@ -114,12 +114,12 @@ Apart from Microsoft Entra native integration support for modern authentication 
 
 To configure the integration of F5 into Microsoft Entra ID, you need to add F5 from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **F5** in the search box.
 4. Select **F5** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra single sign-on for F5
 
@@ -138,12 +138,12 @@ To configure and test Microsoft Entra SSO with F5, complete the following buildi
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **F5** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the edit/pen icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, enter the values for the following fields:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<YourCustomFQDN>.f5.com/`
@@ -158,19 +158,19 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign-on URL. Contact [F5 Client support team](https://support.f5.com/csp/knowledge-center/software/BIG-IP?module=BIG-IP%20APM45) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and **Certificate (Base64)** then select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 8. On the **Set up F5** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure F5 SSO
 
-- [Configure F5 single sign-on for Header Based application](f5-big-ip-headers-easy-button)
-- [Configure F5 single sign-on for Advanced Kerberos application](advance-kerbf5-tutorial)
+- [Configure F5 single sign-on for Header Based application](f5-big-ip-headers-easy-button.md)
+- [Configure F5 single sign-on for Advanced Kerberos application](advance-kerbf5-tutorial.md)
 
 ### Configure F5 single sign-on for Kerberos application
 
@@ -180,35 +180,35 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. You need to import the Metadata Certificate into the F5 which is used later in the setup process.
 3. Navigate to **System &gt; Certificate Management &gt; Traffic Certificate Management &gt; SSL Certificate List**. Select **Import** from the right-hand corner. Specify a **Certificate Name** (is referenced Later in the config). In the **Certificate Source**, select Upload File specify the certificate downloaded from Azure while configuring SAML Single Sign on. Select **Import**.
 
-    ![Screenshot that shows the &quot;S S L Certificate/Key Source&quot; page with the &quot;Certificate Name&quot; highlighted, &quot;Upload File&quot; and the &quot;Import&quot; button selected.](media/kerbf5-tutorial/configure01.png)
+    ![Screenshot that shows the &quot;S S L Certificate/Key Source&quot; page with the &quot;Certificate Name&quot; highlighted, &quot;Upload File&quot; and the &quot;Import&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure01.png)
 4. Additionally, you require **SSL Certificate for the Application Hostname. Navigate to System &gt; Certificate Management &gt; Traffic Certificate Management &gt; SSL Certificate List**. Select **Import** from the right-hand corner. **Import Type** is **PKCS 12(IIS)**. Specify a **Key Name** (is referenced Later in the config) and the specify the PFX file. Specify the **Password** for the PFX. Select **Import**.
 
     Note
 
     In the example our app name is `Kerbapp.superdemo.live`, we're using a Wild Card Certificate our keyname is `WildCard-SuperDemo.live`
 
-    ![Screenshot that shows the &quot;S S L Certificate/Key Source&quot; page with the values entered and the &quot;Import&quot; button selected.](media/kerbf5-tutorial/configure02.png)
+    ![Screenshot that shows the &quot;S S L Certificate/Key Source&quot; page with the values entered and the &quot;Import&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure02.png)
 5. We use the Guided Experience to set up the Microsoft Entra Federation and Application Access. Go to – F5 BIG-IP **Main** and select **Access &gt; Guided Configuration &gt; Federation &gt; SAML Service Provider**. Select **Next** then select **Next** to begin configuration.
 
-    ![Screenshot that shows the &quot;Guided Configuration&quot; page with the &quot;Federation&quot; icon highlighted and &quot;S A M L Service Provider&quot; selected.](media/kerbf5-tutorial/configure03.png)
+    ![Screenshot that shows the &quot;Guided Configuration&quot; page with the &quot;Federation&quot; icon highlighted and &quot;S A M L Service Provider&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure03.png)
 
-    ![Screenshot that shows the &quot;Guided Configuration - S A M L Service Provider&quot; page with the &quot;Next&quot; button selected.](media/kerbf5-tutorial/configure04.png)
+    ![Screenshot that shows the &quot;Guided Configuration - S A M L Service Provider&quot; page with the &quot;Next&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure04.png)
 6. Provide a **Configuration Name**. Specify the **Entity ID** (same as what you configured on the Microsoft Entra Application Configuration). Specify the **Host name**. Add a **Description** for reference. Accept the remaining default entries and select and then select **Save & Next**.
 
-    ![Screenshot that shows the &quot;Service Provider Properties&quot; with &quot;Host name&quot; and &quot;Description&quot; text boxes highlighted and the &quot;Save &amp; Next&quot; button selected.](media/kerbf5-tutorial/configure05.png)
+    ![Screenshot that shows the &quot;Service Provider Properties&quot; with &quot;Host name&quot; and &quot;Description&quot; text boxes highlighted and the &quot;Save &amp; Next&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure05.png)
 7. In this example we're creating a new Virtual Server as 192.168.30.200 with port 443. Specify the Virtual Server IP address in the **Destination Address**. Select the Client **SSL Profile**, select Create new. Specify previously uploaded application certificate, (the wild card certificate in this example) and the associated key, and then select **Save & Next**.
 
     Note
 
     in this example our Internal webserver is running on port 80 and we want to publish it with 443.
 
-    ![Screenshot that shows the &quot;Virtual Server Properties&quot; page with the &quot;Destination Address&quot; text box highlighted and the &quot;Save &amp; Next&quot; button selected.](media/kerbf5-tutorial/configure06.png)
+    ![Screenshot that shows the &quot;Virtual Server Properties&quot; page with the &quot;Destination Address&quot; text box highlighted and the &quot;Save &amp; Next&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure06.png)
 8. Under **Select method to configure your IdP connector**, specify Metadata, select **Choose File** and upload the Metadata XML file downloaded earlier from Microsoft Entra ID. Specify a unique **Name** for SAML IDP connector. Choose the **Metadata Signing Certificate** which was upload earlier. Select **Save & Next**.
 
-    ![Screenshot that shows the &quot;External Identity Provider Connector Settings&quot; page with the &quot;Name&quot; text box highlighted and the &quot;Save &amp; Next&quot; button selected.](media/kerbf5-tutorial/configure07.png)
+    ![Screenshot that shows the &quot;External Identity Provider Connector Settings&quot; page with the &quot;Name&quot; text box highlighted and the &quot;Save &amp; Next&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure07.png)
 9. Under **Select a Pool**, specify **Create New** (alternatively select a pool it already exists). Let other value be default. Under Pool Servers, type the IP Address under **IP Address/Node Name**. Specify the **Port**. Select **Save & Next**.
 
-    ![Screenshot that shows the &quot;Pool Properties&quot; page with the &quot;IP Address/Node Name&quot; and &quot;Port&quot; text boxes highlighted and the &quot;Save &amp; Next&quot; button selected.](media/kerbf5-tutorial/configure08.png)
+    ![Screenshot that shows the &quot;Pool Properties&quot; page with the &quot;IP Address/Node Name&quot; and &quot;Port&quot; text boxes highlighted and the &quot;Save &amp; Next&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure08.png)
 10. On the Single Sign-On Settings screen, select **Enable Single Sign-On**.
 11. Under **Selected Single Sign-On Type** choose **Kerberos**. Replace **session.saml.last.Identity** with **session.saml.last.attr.name.Identity** under **Username Source** (this variable it set using claims mapping in the Microsoft Entra ID
 12. Select **Show Advanced Setting**
@@ -219,13 +219,13 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 17. For purposes of this guidance, we'll skip endpoint checks. Refer to F5 documentation for details. On screen, select **Save & Next**.
 18. Accept the defaults and select **Save & Next**. Consult F5 documentation for details regarding SAML session management settings.
 
-    ![Screenshot that shows the &quot;Timeout Settings&quot; page with the &quot;Save &amp; Next&quot; button selected.](media/kerbf5-tutorial/configure11.png)
+    ![Screenshot that shows the &quot;Timeout Settings&quot; page with the &quot;Save &amp; Next&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure11.png)
 19. Review the summary screen and select **Deploy** to configure the BIG-IP.
 
-    ![Screenshot that shows the &quot;Your application is ready to be deployed page&quot; with the &quot;Summary&quot; section highlighted and the &quot;Deploy&quot; button selected.](media/kerbf5-tutorial/configure12.png)
+    ![Screenshot that shows the &quot;Your application is ready to be deployed page&quot; with the &quot;Summary&quot; section highlighted and the &quot;Deploy&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure12.png)
 20. Once the application has been configured select **Finish**.
 
-    ![Screenshot that shows the &quot;Your application is deployed&quot; page with the &quot;Finish&quot; button selected.](media/kerbf5-tutorial/configure13.png)
+    ![Screenshot that shows the &quot;Your application is deployed&quot; page with the &quot;Finish&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure13.png)
 
 ## Advanced Configuration
 
@@ -260,26 +260,26 @@ You configure an Active Directory AAA server in Access Policy Manager (APM) to s
 14. In the **Timeout** field, type a timeout interval (in seconds) for the AAA server. (This setting is optional.)
 15. Select **Finished**. The new server displays on the list. This adds the new Active Directory server to the Active Directory Servers list.
 
-    ![Screenshot that shows the &quot;General Properties&quot; and &quot;Configuration&quot; sections.](media/kerbf5-tutorial/configure-17.png)
+    ![Screenshot that shows the &quot;General Properties&quot; and &quot;Configuration&quot; sections.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure-17.png)
 
 ### SAML Configuration
 
 1. You need to import the Metadata Certificate into the F5 which is used later in the setup process. Navigate to **System &gt; Certificate Management &gt; Traffic Certificate Management &gt; SSL Certificate List**. Select **Import** from the right-hand corner.
 
-    ![Screenshot that shows the &quot;Import S S L Certificate/Key Source&quot; page with the &quot;Import&quot; button selected.](media/kerbf5-tutorial/configure18.png)
+    ![Screenshot that shows the &quot;Import S S L Certificate/Key Source&quot; page with the &quot;Import&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure18.png)
 2. For setting up the SAML IDP, **navigate to Access &gt; Federation &gt; SAML: Service Provider &gt; External Idp Connectors**, and select **Create &gt; From Metadata**.
 
-    ![Screenshot that shows the &quot;S A M L Service Provider&quot; page with &quot;From Metadata&quot; selected from the &quot;Create&quot; drop-down.](media/kerbf5-tutorial/configure19.png)
+    ![Screenshot that shows the &quot;S A M L Service Provider&quot; page with &quot;From Metadata&quot; selected from the &quot;Create&quot; drop-down.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure19.png)
 
-    ![Screenshot that shows the &quot;Create New S A M L I d P Connector&quot; dialog.](media/kerbf5-tutorial/configure20.png)
+    ![Screenshot that shows the &quot;Create New S A M L I d P Connector&quot; dialog.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure20.png)
 
-    ![Screenshot that shows the &quot;Edit S A M L I d P Connector&quot; window with &quot;General Settings&quot; selected.](media/kerbf5-tutorial/configure21.png)
+    ![Screenshot that shows the &quot;Edit S A M L I d P Connector&quot; window with &quot;General Settings&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure21.png)
 
-    ![Screenshot that shows the &quot;Edit S A M L I d P Connector&quot; window with &quot;Single Sign On Service Settings&quot; selected.](media/kerbf5-tutorial/configure22.png)
+    ![Screenshot that shows the &quot;Edit S A M L I d P Connector&quot; window with &quot;Single Sign On Service Settings&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure22.png)
 
-    ![Screenshot that shows the &quot;Edit S A M L I d P Connector&quot; window with &quot;Security Settings&quot; selected.](media/kerbf5-tutorial/configure23.png)
+    ![Screenshot that shows the &quot;Edit S A M L I d P Connector&quot; window with &quot;Security Settings&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure23.png)
 
-    ![Screenshot that shows the &quot;Edit S A M L I d P Connector&quot; window with &quot;S L O Service Settings&quot; selected.](media/kerbf5-tutorial/configure24.png)
+    ![Screenshot that shows the &quot;Edit S A M L I d P Connector&quot; window with &quot;S L O Service Settings&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure24.png)
 3. For setting up the SAML SP, navigate to **Access &gt; Federation &gt; SAML Service Provider &gt; Local SP Services** and select **Create**. Complete the following information and select **OK**.
 
     - Type Name: KerbApp200SAML
@@ -289,17 +289,17 @@ You configure an Active Directory AAA server in Access Policy Manager (APM) to s
     - Host: kerbapp200.superdemo.live
     - Description: kerbapp200.superdemo.live
 
-    ![Screenshot that shows the &quot;Edit S A M L S P Service&quot; window with &quot;General Settings&quot; selected.](media/kerbf5-tutorial/configure25.png)
+    ![Screenshot that shows the &quot;Edit S A M L S P Service&quot; window with &quot;General Settings&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure25.png)
 
     b. Select the SP Configuration, KerbApp200SAML, and Select **Bind/UnBind IdP Connectors**.
 
-    ![Screenshot that shows the &quot;S A M L Service Provider - Local S P Services&quot; page with &quot;KerbAPP200 S A M L&quot; selected.](media/kerbf5-tutorial/configure26.png)
+    ![Screenshot that shows the &quot;S A M L Service Provider - Local S P Services&quot; page with &quot;KerbAPP200 S A M L&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure26.png)
 
-    ![Screenshot that shows the &quot;Bind/Unbind I d P Connectors&quot; button selected.](media/kerbf5-tutorial/configure27.png)
+    ![Screenshot that shows the &quot;Bind/Unbind I d P Connectors&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure27.png)
 
     c. Select **Add New Row** and Select the **External IdP connector** created in previous step, select **Update**, and then select **OK**.
 
-    ![Screenshot that shows the &quot;Edit S A M L I d Ps that use this S P&quot; window with the &quot;Add New Row&quot; button selected.](media/kerbf5-tutorial/configure28.png)
+    ![Screenshot that shows the &quot;Edit S A M L I d Ps that use this S P&quot; window with the &quot;Add New Row&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure28.png)
 4. For configuring Kerberos SSO, navigate to **Access &gt; Single Sign-on &gt; Kerberos**, complete information and select **Finished**.
 
     Note
@@ -309,7 +309,7 @@ You configure an Active Directory AAA server in Access Policy Manager (APM) to s
     - **Username Source**: session.saml.last.attr.name.http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname
     - **User Realm Source**: session.logon.last.domain
 
-        ![Screenshot that shows the &quot;Single Sign-On - Properties&quot; page with the &quot;Username Source&quot; and &quot;User Realm Source&quot; text boxes highlighted.](media/kerbf5-tutorial/configure29.png)
+        ![Screenshot that shows the &quot;Single Sign-On - Properties&quot; page with the &quot;Username Source&quot; and &quot;User Realm Source&quot; text boxes highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure29.png)
 5. For configuring Access Profile, navigate to **Access &gt; Profile/Policies &gt; Access Profile (per session policies)**, select **Create**, complete the following information and select **Finished**.
 
     - Name: KerbApp200
@@ -317,33 +317,33 @@ You configure an Active Directory AAA server in Access Policy Manager (APM) to s
     - Profile Scope: Profile
     - Languages: English
 
-        ![Screenshot that shows the &quot;Profiles/Policies - Properties&quot; page with the &quot;Name&quot;, &quot;Profile Type&quot;, and &quot;Languages&quot; text boxes highlighted.](media/kerbf5-tutorial/configure30.png)
+        ![Screenshot that shows the &quot;Profiles/Policies - Properties&quot; page with the &quot;Name&quot;, &quot;Profile Type&quot;, and &quot;Languages&quot; text boxes highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure30.png)
 6. Select the name, KerbApp200, complete the following information and select **Update**.
 
     - Domain Cookie: superdemo.live
     - SSO Configuration: KerAppSSO\_sso
 
-        ![Screenshot that shows the &quot;S S D/Auth Domains&quot; page with the &quot;Domain Cookie&quot; text box and &quot;S S O Configuration&quot; drop-down highlighted, and the &quot;Update&quot; button selected.](media/kerbf5-tutorial/configure31.png)
+        ![Screenshot that shows the &quot;S S D/Auth Domains&quot; page with the &quot;Domain Cookie&quot; text box and &quot;S S O Configuration&quot; drop-down highlighted, and the &quot;Update&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure31.png)
 7. Select **Access Policy** and then select **Edit Access Policy** for Profile "KerbApp200".
 
-    ![Screenshot that shows the &quot;Access Policy&quot; page with the &quot;Edit Access Policy for Profile KerbApp200&quot; action selected.](media/kerbf5-tutorial/configure32.png)
+    ![Screenshot that shows the &quot;Access Policy&quot; page with the &quot;Edit Access Policy for Profile KerbApp200&quot; action selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure32.png)
 
-    ![Screenshot that shows the &quot;Access Policy&quot; page and the &quot;S A M L Authentication S P&quot; dialog.](media/kerbf5-tutorial/configure33.png)
+    ![Screenshot that shows the &quot;Access Policy&quot; page and the &quot;S A M L Authentication S P&quot; dialog.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure33.png)
 
-    ![Screenshot that shows the &quot;Access Policy&quot; page and the &quot;Variable Assign&quot; dialog with the &quot;Assignment&quot; text boxes highlighted.](media/kerbf5-tutorial/configure34.png)
+    ![Screenshot that shows the &quot;Access Policy&quot; page and the &quot;Variable Assign&quot; dialog with the &quot;Assignment&quot; text boxes highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure34.png)
 
     - **session.logon.last.usernameUPN expr {[mcget {session.saml.last.identity}]}**
     - **session.ad.lastactualdomain TEXT superdemo.live**
 
-        ![Screenshot that shows the &quot;Access Policy&quot; page and the &quot;Active Directory&quot; dialog with the &quot;SearchFilter&quot; text box highlighted.](media/kerbf5-tutorial/configure35.png)
+        ![Screenshot that shows the &quot;Access Policy&quot; page and the &quot;Active Directory&quot; dialog with the &quot;SearchFilter&quot; text box highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure35.png)
     - **(userPrincipalName=%{session.logon.last.usernameUPN})**
 
-        ![Screenshot that shows the &quot;Access Policy&quot; page with &quot;A D Query - Branch Rules&quot; dialog.](media/kerbf5-tutorial/configure36.png)
+        ![Screenshot that shows the &quot;Access Policy&quot; page with &quot;A D Query - Branch Rules&quot; dialog.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure36.png)
 
-        ![Screenshot that shows the &quot;Custom Variable&quot; and &quot;Custom Expression&quot; text boxes highlighted.](media/kerbf5-tutorial/configure37.png)
+        ![Screenshot that shows the &quot;Custom Variable&quot; and &quot;Custom Expression&quot; text boxes highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure37.png)
     - **session.logon.last.username expr { "[mcget {session.ad.last.attr.sAMAccountName}]" }**
 
-        ![Screenshot that shows the &quot;Username from Logon Page&quot; text box highlighted.](media/kerbf5-tutorial/configure38.png)
+        ![Screenshot that shows the &quot;Username from Logon Page&quot; text box highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure38.png)
     - **mcget {session.logon.last.username}**
     - **mcget {session.logon.last.password**
 8. For adding New Node, navigate to **Local Traffic &gt; Nodes &gt; Node List, select Create**, complete the following information, and then select **Finished**.
@@ -352,7 +352,7 @@ You configure an Active Directory AAA server in Access Policy Manager (APM) to s
     - Description: KerbApp200
     - Address: 192.168.20.200
 
-        ![Screenshot that shows the &quot;New Node&quot; page with the &quot;Name&quot;, &quot;Description&quot;, and &quot;Address&quot; text boxes highlighted, and the &quot;Finished&quot; button selected.](media/kerbf5-tutorial/configure39.png)
+        ![Screenshot that shows the &quot;New Node&quot; page with the &quot;Name&quot;, &quot;Description&quot;, and &quot;Address&quot; text boxes highlighted, and the &quot;Finished&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure39.png)
 9. For creating a new Pool, navigate to **Local Traffic &gt; Pools &gt; Pool List, select Create**, complete the following information and select **Finished**.
 
     - Name: KerbApp200-Pool
@@ -361,7 +361,7 @@ You configure an Active Directory AAA server in Access Policy Manager (APM) to s
     - Address: 192.168.20.200
     - Service Port: 81
 
-        ![Screenshot that shows the &quot;New Pool&quot; page with values entered and the &quot;Finished&quot; button selected.](media/kerbf5-tutorial/configure40.png)
+        ![Screenshot that shows the &quot;New Pool&quot; page with values entered and the &quot;Finished&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure40.png)
 10. For creating Virtual Server, navigate to **Local Traffic &gt; Virtual Servers &gt; Virtual Server List &gt; +**, complete the following information and select **Finished**.
 
     - Name: KerbApp200
@@ -370,9 +370,9 @@ You configure an Active Directory AAA server in Access Policy Manager (APM) to s
     - Access Profile: KerbApp200
     - Specify the Access Profile Created in Previous Step
 
-        ![Screenshot that shows the &quot;Virtual Server List&quot; page with the &quot;Name&quot;, &quot;Destination Address/Mask&quot;, and &quot;Service Port&quot; text boxes highlighted.](media/kerbf5-tutorial/configure41.png)
+        ![Screenshot that shows the &quot;Virtual Server List&quot; page with the &quot;Name&quot;, &quot;Destination Address/Mask&quot;, and &quot;Service Port&quot; text boxes highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure41.png)
 
-        ![Screenshot that shows the &quot;Virtual Server List&quot; page with the &quot;Access Profile&quot; drop-down highlighted.](media/kerbf5-tutorial/configure42.png)
+        ![Screenshot that shows the &quot;Virtual Server List&quot; page with the &quot;Access Profile&quot; drop-down highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure42.png)
 
 ### Setting up Kerberos Delegation
 
@@ -398,7 +398,7 @@ For reference, select [here](https://www.f5.com/pdf/deployment-guides/kerberos-c
 
     In the example below, APM Delegation account is being configured for KCD for FRP-App1.superdemo. live app.
 
-    ![F5 (Kerberos) configuration](media/kerbf5-tutorial/configure43.png)
+    ![F5 (Kerberos) configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kerbf5-tutorial/configure43.png)
 - Provide the details as mentioned in the above reference document under [this](https://techdocs.f5.com/kb/en-us/products/big-ip_apm/manuals/product/apm-authentication-single-sign-on-12-1-0/2.html).
 
 ### Create F5 test user

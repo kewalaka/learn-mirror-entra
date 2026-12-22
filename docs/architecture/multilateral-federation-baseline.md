@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft often speaks with research universities that operate in hybrid environments in which applications are either cloud-based or hosted on-premises. In both cases, applications can use various authentication protocols. In some cases, these protocols are reaching end of life or aren't providing the required level of security.
 
-[![Diagram of a typical university architecture, including cloud and on-premises areas with trust, synchronization, and credential validation paths.](media/multilateral-federation-baseline/typical-baseline-environment.png)](media/multilateral-federation-baseline/typical-baseline-environment.png#lightbox)
+[![Diagram of a typical university architecture, including cloud and on-premises areas with trust, synchronization, and credential validation paths.](https://learn.microsoft.com/en-us/entra/architecture/media/multilateral-federation-baseline/typical-baseline-environment.png)](https://learn.microsoft.com/en-us/entra/architecture/media/multilateral-federation-baseline/typical-baseline-environment.png#lightbox)
 
 Applications drive much of the need for different authentication protocols and different identity management (IdM) mechanisms.
 

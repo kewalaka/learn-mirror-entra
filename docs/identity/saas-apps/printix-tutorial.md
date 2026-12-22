@@ -47,7 +47,7 @@ To get started, you need the following items:
 
 - A Microsoft Entra subscription. If you don't have a subscription, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - Printix single sign-on (SSO) enabled subscription.
-- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference).
+- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference.md).
 
 Note
 
@@ -68,12 +68,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Printix into Microsoft Entra ID, you need to add Printix from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Printix** in the search box.
 4. Select **Printix** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configuring and testing Microsoft Entra SSO for Printix
 
@@ -96,12 +96,12 @@ To configure and test Microsoft Entra single sign-on with Printix, you need to p
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Printix** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows to edit Basic S A M L Configuration.](common/edit-urls.png)
+    ![Screenshot shows to edit Basic S A M L Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Printix Domain and URLs** section, perform the following step:
 
     In the **Sign-on URL** textbox, type a URL using the following pattern: `https://<subdomain>.printix.net`
@@ -111,23 +111,23 @@ Follow these steps to enable Microsoft Entra SSO.
     The value isn't real. Update the value with the actual Sign-On URL. Contact [Printix Client support team](mailto:support@printix.net) to get the value.
 6. On the **Set-up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/metadataxml.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. Select **Save** button.
 8. Sign on to your Printix tenant as an administrator.
 9. In the menu on the top, select the icon at the upper right corner and select "**Authentication**".
 
-    ![Screenshot shows Authentication selected from the menu.](media/printix-tutorial/menu.png)
+    ![Screenshot shows Authentication selected from the menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/printix-tutorial/menu.png)
 10. On the **Setup** tab, select **Enable Azure/Office 365 authentication**.
 11. On the **Azure** tab, input federation metadata URL to the textbox of "**Federation metadata document**".
 
     Attach the metadata xml file, which you downloaded from Microsoft Entra ID to [Printix support team](mailto:support@printix.net). Then they upload the xml file and provide a federation metadata URL.
 
-    ![Screenshot shows the Printix.net page where you can specify a Federation metadata document.](media/printix-tutorial/metadata.png)
+    ![Screenshot shows the Printix.net page where you can specify a Federation metadata document.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/printix-tutorial/metadata.png)
 12. Select the "**Test**" button and select "**OK**" button if the test was successful.
 
     Microsoft Entra ID page will show after selecting the **test** button. "The test was successful" here means after entering the credentials of your Azure test account it will pop up a message "Settings tested OK".Then select the **OK** button.
 
-    ![Screenshot shows the results of the test.](media/printix-tutorial/test.png)
+    ![Screenshot shows the results of the test.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/printix-tutorial/test.png)
 13. Select the **Save** button on "**Authentication**" page.
 
 Tip
@@ -138,7 +138,7 @@ You can now read a concise version of these instructions inside the [Azure porta
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -152,7 +152,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to Printix.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Printix**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment**dialog.
@@ -176,4 +176,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, this option redirects to Printix Sign-on URL where you can initiate the login flow.
 - Go to Printix Sign-on URL directly and initiate the login flow from there.
-- You can use Microsoft My Apps. When you select the Printix tile in the My Apps, this option redirects to Printix Sign-on URL. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+- You can use Microsoft My Apps. When you select the Printix tile in the My Apps, this option redirects to Printix Sign-on URL. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

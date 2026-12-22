@@ -45,13 +45,13 @@ This article explains how to configure and apply security policies to protect tr
 To apply security policies to remote network traffic, you must have:
 
 - A **Global Secure Access Administrator** role in Microsoft Entra ID.
-- Remote networks configured and connected to Global Secure Access. For more information, see [How to create a remote network](how-to-create-remote-networks).
+- Remote networks configured and connected to Global Secure Access. For more information, see [How to create a remote network](how-to-create-remote-networks.md).
 - At least one security policy created (such as web content filtering, threat intelligence, TLS inspection, cloud firewall).
-- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 
 ### Known limitations
 
-For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations).
+For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations.md).
 
 ## Understanding the baseline security profile
 
@@ -63,7 +63,7 @@ Key characteristics of the baseline profile:
 - **Tenant-wide coverage**: Enforces policies on all remote network traffic automatically.
 - **Lowest priority**: Operates at priority 65,000 in the policy stack, allowing user-specific profiles to override when needed.
 
-For more information on security profile concepts, see [Understand Microsoft Entra Internet Access](concept-internet-access).
+For more information on security profile concepts, see [Understand Microsoft Entra Internet Access](concept-internet-access.md).
 
 # [Microsoft Entra admin center](#tab/microsoft-entra-admin-center)
 Follow these steps to apply security policies to remote network traffic using the baseline profile.
@@ -72,7 +72,7 @@ Follow these steps to apply security policies to remote network traffic using th
 
 If you haven't already created a security policy, create one first:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Secure**and select the type of policy you want to create, such as:
     - **Web content filtering policy**
     - **Threat intelligence policies**
@@ -91,14 +91,14 @@ If you haven't already created a security policy, create one first:
 6. Select **Add**.
 7. Select **Save**.
 
-    [![Screenshot of the baseline profile page showing how to link a security policy to the baseline profile.](media/how-to-apply-security-policies-remote-network/baseline-profile-link-policy.png)](media/how-to-apply-security-policies-remote-network/baseline-profile-link-policy.png#lightbox)
+    [![Screenshot of the baseline profile page showing how to link a security policy to the baseline profile.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-apply-security-policies-remote-network/baseline-profile-link-policy.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-apply-security-policies-remote-network/baseline-profile-link-policy.png#lightbox)
 
 Note
 
 The baseline security profile automatically applies to all traffic routed through Global Secure Access, including remote network traffic. No Conditional Access policy configuration is required.
 
 # [Microsoft Graph API](#tab/microsoft-graph-api)
-You can configure the baseline profile programmatically using Microsoft Graph network access APIs. For a complete tutorial on configuring Internet Access policies with Microsoft Graph, see [Configure Microsoft Entra Internet Access using Microsoft Graph APIs](/en-us/graph/tutorial-entra-internet-access).
+You can configure the baseline profile programmatically using Microsoft Graph network access APIs. For a complete tutorial on configuring Internet Access policies with Microsoft Graph, see [Configure Microsoft Entra Internet Access using Microsoft Graph APIs](https://learn.microsoft.com/en-us/graph/tutorial-entra-internet-access).
 
 ### Prerequisites for API access
 

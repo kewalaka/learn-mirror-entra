@@ -41,19 +41,19 @@ As an IT Pro, you want the right information about authentication prompts in you
 
 To use Azure Workbooks for Microsoft Entra ID, you need:
 
-- A Microsoft Entra tenant with a [Premium P1 license](../../fundamentals/get-started-premium)
+- A Microsoft Entra tenant with a [Premium P1 license](../../fundamentals/get-started-premium.md)
 - A Log Analytics workspace *and* access to that workspace
 - The appropriate roles for Azure Monitor *and* Microsoft Entra ID
 
 ### Log Analytics workspace
 
-You must create a [Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace)*before* you can use Microsoft Entra Workbooks. several factors determine access to Log Analytics workspaces. You need the right roles for the workspace *and* the resources sending the data.
+You must create a [Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace)*before* you can use Microsoft Entra Workbooks. several factors determine access to Log Analytics workspaces. You need the right roles for the workspace *and* the resources sending the data.
 
-For more information, see [Manage access to Log Analytics workspaces](/en-us/azure/azure-monitor/logs/manage-access).
+For more information, see [Manage access to Log Analytics workspaces](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/manage-access).
 
 ### Azure Monitor roles
 
-Azure Monitor provides [two built-in roles](/en-us/azure/azure-monitor/roles-permissions-security#monitoring-reader) for viewing monitoring data and editing monitoring settings. Azure role-based access control (RBAC) also provides two Log Analytics built-in roles that grant similar access.
+Azure Monitor provides [two built-in roles](https://learn.microsoft.com/en-us/azure/azure-monitor/roles-permissions-security#monitoring-reader) for viewing monitoring data and editing monitoring settings. Azure role-based access control (RBAC) also provides two Log Analytics built-in roles that grant similar access.
 
 - **View**:
 
@@ -77,13 +77,13 @@ Read only access allows you to view Microsoft Entra ID log data inside a workboo
 
     - Security Administrator
 
-For more information on Microsoft Entra built-in roles, see [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference).
+For more information on Microsoft Entra built-in roles, see [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference.md).
 
-For more information on the Log Analytics RBAC roles, see [Azure built-in roles](/en-us/azure/role-based-access-control/built-in-roles#log-analytics-contributor).
+For more information on the Log Analytics RBAC roles, see [Azure built-in roles](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#log-analytics-contributor).
 
 ## Description
 
-![Workbook category](media/workbook-authentication-prompts-analysis/workbook-category.png)
+![Workbook category](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/workbook-authentication-prompts-analysis/workbook-category.png)
 
 Have you recently received complaints from your users about getting too many authentication prompts?
 
@@ -123,27 +123,27 @@ This workbook breaks down authentication prompts by:
 - Process detail
 - Policy
 
-![Authentication prompts by authentication method](media/workbook-authentication-prompts-analysis/authentication-prompts-by-authentication-method.png)
+![Authentication prompts by authentication method](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/workbook-authentication-prompts-analysis/authentication-prompts-by-authentication-method.png)
 
 In many environments, the most used apps are business productivity apps. Anything that isn’t expected should be investigated. The following charts show authentication prompts by application.
 
-![Authentication prompts by application](media/workbook-authentication-prompts-analysis/authentication-prompts-by-application.png)
+![Authentication prompts by application](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/workbook-authentication-prompts-analysis/authentication-prompts-by-application.png)
 
 The **prompts by application list view** shows additional information such as timestamps, and request IDs that help with investigations.
 
 Additionally, you get a summary of the average and median prompts count for your tenant.
 
-![Prompts by application](media/workbook-authentication-prompts-analysis/prompts-by-authentication-method.png)
+![Prompts by application](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/workbook-authentication-prompts-analysis/prompts-by-authentication-method.png)
 
 This workbook also helps track impactful ways to improve your users’ experience and reduce prompts and the relative percentage.
 
-![Recommendations for reducing prompts](media/workbook-authentication-prompts-analysis/recommendations-for-reducing-prompts.png)
+![Recommendations for reducing prompts](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/workbook-authentication-prompts-analysis/recommendations-for-reducing-prompts.png)
 
 ## Filters
 
 Take advantage of the filters for more granular views of the data:
 
-![Filter](media/workbook-authentication-prompts-analysis/filters.png)
+![Filter](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/workbook-authentication-prompts-analysis/filters.png)
 
 Filtering for a specific user that has many authentication requests or only showing applications with sign-in failures can also lead to interesting findings to continue to remediate.
 
@@ -151,9 +151,9 @@ Filtering for a specific user that has many authentication requests or only show
 
 - If data isn't showing up or seems to be showing up incorrectly, confirm that you set the **Log Analytics Workspace** and **Subscriptions** on the proper resources.
 
-    ![Set workspace and subscriptions](media/workbook-authentication-prompts-analysis/workspace-and-subscriptions.png)
+    ![Set workspace and subscriptions](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/workbook-authentication-prompts-analysis/workspace-and-subscriptions.png)
 - If the visuals are taking too much time to load, try reducing the Time filter to 24 hours or less.
 
-    ![Set filter](media/workbook-authentication-prompts-analysis/set-filter.png)
-- To understand more about the different policies that affect MFA prompts, see [Optimize reauthentication prompts and understand session lifetime for Microsoft Entra multifactor authentication](../authentication/concepts-azure-multi-factor-authentication-prompts-session-lifetime).
-- To learn how to move users from telecom-based methods to the Authenticator app, see [How to run a registration campaign to set up Microsoft Authenticator - Microsoft Authenticator app](../authentication/how-to-mfa-registration-campaign).
+    ![Set filter](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/workbook-authentication-prompts-analysis/set-filter.png)
+- To understand more about the different policies that affect MFA prompts, see [Optimize reauthentication prompts and understand session lifetime for Microsoft Entra multifactor authentication](../authentication/concepts-azure-multi-factor-authentication-prompts-session-lifetime.md).
+- To learn how to move users from telecom-based methods to the Authenticator app, see [How to run a registration campaign to set up Microsoft Authenticator - Microsoft Authenticator app](../authentication/how-to-mfa-registration-campaign.md).

@@ -52,11 +52,11 @@ Here are the primary goals of multitenant organization:
 
 Organizations that own multiple Microsoft Entra tenants and want to streamline intra-organization cross-tenant collaboration in Microsoft 365.
 
-The multitenant organization capability in Microsoft Teams is built on the assumption of reciprocal provisioning of [B2B collaboration member users](../../external-id/user-properties) across multitenant organization tenants.
+The multitenant organization capability in Microsoft Teams is built on the assumption of reciprocal provisioning of [B2B collaboration member users](../../external-id/user-properties.md) across multitenant organization tenants.
 
 The multitenant organization capability in Viva Engage is built on the assumption of centralized provisioning of B2B collaboration member users into a hub tenant.
 
-As such, the multitenant organization capability is best deployed with the use of a bulk provisioning engine for B2B collaboration users, for example with [cross-tenant synchronization](cross-tenant-synchronization-overview).
+As such, the multitenant organization capability is best deployed with the use of a bulk provisioning engine for B2B collaboration users, for example with [cross-tenant synchronization](cross-tenant-synchronization-overview.md).
 
 ## Benefits
 
@@ -77,7 +77,7 @@ Here are the primary benefits of a multitenant organization:
     Viva Engage for multitenant organizations allows complex and distributed organizations to communicate as a unified network. From multitenant organization communities, campaigns, and events to analytics, Viva Engage unlocks new ways for employees and leaders to connect, share, and measure participation across their multitenant organization. For more information, see:
 
     - [What's new for Viva Engage](https://techcommunity.microsoft.com/t5/viva-engage-blog/what-s-new-for-viva-engage-ignite-edition/ba-p/3981897)
-    - [Set up Viva Engage for a multitenant organization](/en-us/Viva/engage/mto-setup)
+    - [Set up Viva Engage for a multitenant organization](https://learn.microsoft.com/en-us/Viva/engage/mto-setup)
     - [Multitenant organization capabilities now available](https://techcommunity.microsoft.com/t5/microsoft-365-blog/multi-tenant-organization-capabilities-now-available-in/ba-p/4122812)
 
 ## Who are multitenant organization member users?
@@ -115,7 +115,7 @@ A multitenant organization is established as a collaboration of equals. Each ten
 
 The following diagram shows three tenants A, B, and C that form a multitenant organization.
 
-[![Diagram that shows a multitenant organization topology and cross-tenant access settings.](media/common/multi-tenant-organization-topology.png)](media/common/multi-tenant-organization-topology.png#lightbox)
+[![Diagram that shows a multitenant organization topology and cross-tenant access settings.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/common/multi-tenant-organization-topology.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/common/multi-tenant-organization-topology.png#lightbox)
 
 | Tenant | Description |
 | --- | --- |
@@ -143,10 +143,10 @@ Administrators staying in control of their resources is a guiding principle for 
 
 - Cross-tenant access partner configurations
 
-    For more information, see [Configure cross-tenant access settings for B2B collaboration](../../external-id/cross-tenant-access-settings-b2b-collaboration) and [crossTenantAccessPolicyConfigurationPartner resource type](/en-us/graph/api/resources/crosstenantaccesspolicyconfigurationpartner).
+    For more information, see [Configure cross-tenant access settings for B2B collaboration](../../external-id/cross-tenant-access-settings-b2b-collaboration.md) and [crossTenantAccessPolicyConfigurationPartner resource type](https://learn.microsoft.com/en-us/graph/api/resources/crosstenantaccesspolicyconfigurationpartner).
 - Cross-tenant access identity synchronization
 
-    For more information, see [Configure cross-tenant synchronization](cross-tenant-synchronization-configure) and [crossTenantIdentitySyncPolicyPartner resource type](/en-us/graph/api/resources/crosstenantidentitysyncpolicypartner).
+    For more information, see [Configure cross-tenant synchronization](cross-tenant-synchronization-configure.md) and [crossTenantIdentitySyncPolicyPartner resource type](https://learn.microsoft.com/en-us/graph/api/resources/crosstenantidentitysyncpolicypartner).
 
 ## Templates for cross-tenant access settings
 
@@ -175,45 +175,45 @@ Here are the basic steps to get started using multitenant organization.
 
 ### Step 1: Plan your deployment
 
-For more information, see [Plan for multitenant organizations in Microsoft 365](/en-us/microsoft-365/enterprise/plan-multi-tenant-org-overview) and [Limitations in multitenant organizations](multi-tenant-organization-known-issues).
+For more information, see [Plan for multitenant organizations in Microsoft 365](https://learn.microsoft.com/en-us/microsoft-365/enterprise/plan-multi-tenant-org-overview) and [Limitations in multitenant organizations](multi-tenant-organization-known-issues.md).
 
 ### Step 2: Create your multitenant organization
 
-Create your multitenant organization using [Microsoft 365 admin center](/en-us/microsoft-365/enterprise/set-up-multi-tenant-org), [Microsoft Graph PowerShell](multi-tenant-organization-configure-graph?tabs=ms-powershell), or [Microsoft Graph API](multi-tenant-organization-configure-graph?tabs=ms-graph):
+Create your multitenant organization using [Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/enterprise/set-up-multi-tenant-org), [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/multi-tenant-organization-configure-graph?tabs=ms-powershell), or [Microsoft Graph API](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/multi-tenant-organization-configure-graph?tabs=ms-graph):
 
 - First tenant, soon-to-be owner tenant, creates a multitenant organization.
 - Owner tenant adds one or more joiner tenants.
 
-For more information about using Microsoft 365 admin center to create a multitenant organization, see [Create or join a multitenant organization using the Microsoft 365 admin center](multi-tenant-organization-known-issues#create-or-join-a-multitenant-organization-using-the-microsoft-365-admin-center).
+For more information about using Microsoft 365 admin center to create a multitenant organization, see [Create or join a multitenant organization using the Microsoft 365 admin center](multi-tenant-organization-known-issues.md#create-or-join-a-multitenant-organization-using-the-microsoft-365-admin-center).
 
 ### Step 3: Join a multitenant organization
 
-Join a multitenant organization using [Microsoft 365 admin center](/en-us/microsoft-365/enterprise/join-leave-multi-tenant-org) or [Microsoft Graph PowerShell](multi-tenant-organization-configure-graph?tabs=ms-powershell), or [Microsoft Graph API](multi-tenant-organization-configure-graph?tabs=ms-graph):
+Join a multitenant organization using [Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/enterprise/join-leave-multi-tenant-org) or [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/multi-tenant-organization-configure-graph?tabs=ms-powershell), or [Microsoft Graph API](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/multi-tenant-organization-configure-graph?tabs=ms-graph):
 
 - Joiner tenants submit a join request to join the multitenant organization of owner tenant.
 - To allow for asynchronous processing, wait **up to 2 hours**.
 
 Your multitenant organization is now formed. As a result, any existing external member users from within the multitenant organization will now be recognized as multitenant organization members for improved seamless collaboration across the active tenants of your multitenant organization.
 
-For more information about using Microsoft 365 admin center to join the multitenant organization, see [Create or join a multitenant organization using the Microsoft 365 admin center](multi-tenant-organization-known-issues#create-or-join-a-multitenant-organization-using-the-microsoft-365-admin-center).
+For more information about using Microsoft 365 admin center to join the multitenant organization, see [Create or join a multitenant organization using the Microsoft 365 admin center](multi-tenant-organization-known-issues.md#create-or-join-a-multitenant-organization-using-the-microsoft-365-admin-center).
 
 ### Step 4: Provision external member users
 
 Multitenant organization collaboration in Microsoft 365 relies on the provisioning of B2B collaboration member users. Depending on your use case, you might want to provision users using one or more of the following methods:
 
-- [Synchronize users in multitenant organizations in Microsoft 365](/en-us/microsoft-365/enterprise/sync-users-multi-tenant-orgs)
-- [Configure cross-tenant synchronization in the Microsoft Entra admin center](cross-tenant-synchronization-configure)
+- [Synchronize users in multitenant organizations in Microsoft 365](https://learn.microsoft.com/en-us/microsoft-365/enterprise/sync-users-multi-tenant-orgs)
+- [Configure cross-tenant synchronization in the Microsoft Entra admin center](cross-tenant-synchronization-configure.md)
 - Provision external member users using your preexisting bulk provisioning engine
-- [Provision an individual external member user using Microsoft Entra admin center](../../fundamentals/how-to-create-delete-users#users-in-workforce-tenants)
+- [Provision an individual external member user using Microsoft Entra admin center](../../fundamentals/how-to-create-delete-users.md#users-in-workforce-tenants)
 
-For more information about provisioning external member users, see [Options to provision your external member users](multi-tenant-organization-known-issues#options-to-provision-your-external-member-users).
+For more information about provisioning external member users, see [Options to provision your external member users](multi-tenant-organization-known-issues.md#options-to-provision-your-external-member-users).
 
 ### Step 5: Complete Microsoft 365 application requirements
 
 The following multitenant organization collaboration applications might have additional requirements:
 
-- [Microsoft Teams requirement for multitenant organizations](/en-us/microsoft-365/enterprise/plan-multi-tenant-org-overview#the-new-microsoft-teams-desktop-client)
-- [Viva Engage setup for multitenant organizations](/en-us/Viva/engage/mto-setup)
+- [Microsoft Teams requirement for multitenant organizations](https://learn.microsoft.com/en-us/microsoft-365/enterprise/plan-multi-tenant-org-overview#the-new-microsoft-teams-desktop-client)
+- [Viva Engage setup for multitenant organizations](https://learn.microsoft.com/en-us/Viva/engage/mto-setup)
 
 After your Microsoft 365 application requirements have been completed, your employees can collaborate seamlessly across your organization of multiple tenants.
 

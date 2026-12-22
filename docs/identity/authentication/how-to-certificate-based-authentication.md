@@ -53,14 +53,14 @@ Make sure that the following prerequisites are in place:
 
 ## Considerations
 
-- Make sure that the PKI is secure and can't be easily compromised. If a breach occurs, the attacker can create and sign client certificates and compromise any user in the tenant, including users who are synchronized from on-premises. A strong key protection strategy and other physical and logical controls can provide defense-in-depth to prevent external attackers or insider threats from compromising the integrity of the PKI. For more information, see [Securing PKI](/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn786443%28v=ws.11%29).
-- For best practices for Microsoft Cryptography, including choice of algorithm, key length, and data protection, see [Microsoft recommendations](/en-us/security/sdl/cryptographic-recommendations#security-protocol-algorithm-and-key-length-recommendations). Be sure to use one of the recommended algorithms, a recommended key length, and NIST-approved curves.
+- Make sure that the PKI is secure and can't be easily compromised. If a breach occurs, the attacker can create and sign client certificates and compromise any user in the tenant, including users who are synchronized from on-premises. A strong key protection strategy and other physical and logical controls can provide defense-in-depth to prevent external attackers or insider threats from compromising the integrity of the PKI. For more information, see [Securing PKI](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn786443%28v=ws.11%29).
+- For best practices for Microsoft Cryptography, including choice of algorithm, key length, and data protection, see [Microsoft recommendations](https://learn.microsoft.com/en-us/security/sdl/cryptographic-recommendations#security-protocol-algorithm-and-key-length-recommendations). Be sure to use one of the recommended algorithms, a recommended key length, and NIST-approved curves.
 - As part of ongoing security improvements, Azure and Microsoft 365 endpoints added support for TLS 1.3. The process is expected to take a few months to cover the thousands of service endpoints across Azure and Microsoft 365. The Microsoft Entra endpoint that Microsoft Entra CBA uses are included in the update: `*.certauth.login.microsoftonline.com` and `*.certauth.login.microsoftonline.us`.
 
     TLS 1.3 is the most recent version of the internet’s most commonly deployed security protocol. TLS 1.3 encrypts data to provide a secure communication channel between two endpoints. It eliminates obsolete cryptographic algorithms, enhances security over earlier versions, and encrypts as much of the handshake as possible. We highly recommend that you start testing TLS 1.3 in your applications and services.
 - When you evaluate a PKI, it's important to review certificate issuance policies and enforcement. As described earlier, adding CAs to a Microsoft Entra configuration allows certificates issued by those CAs to authenticate any user in Microsoft Entra ID.
 
-    It's important to consider how and when CAs are allowed to issue certificates and how they implement reusable identifiers. Administrators need only ensure that a specific certificate can be used to authenticate a user, but they should exclusively use high-affinity bindings to achieve a higher level of assurance that only a specific certificate can authenticate the user. For more information, see [High-affinity bindings](concept-certificate-based-authentication-technical-deep-dive#username-binding-policy).
+    It's important to consider how and when CAs are allowed to issue certificates and how they implement reusable identifiers. Administrators need only ensure that a specific certificate can be used to authenticate a user, but they should exclusively use high-affinity bindings to achieve a higher level of assurance that only a specific certificate can authenticate the user. For more information, see [High-affinity bindings](concept-certificate-based-authentication-technical-deep-dive.md#username-binding-policy).
 
 ## Configure and test Microsoft Entra CBA
 
@@ -72,11 +72,11 @@ Important
 
 Microsoft recommends that you use roles with the fewest permissions. This practice helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios or when you can't use an existing role.
 
-Optionally, you can configure authentication bindings to map certificates to single-factor authentication or to multifactor authentication (MFA). Configure username bindings to map the certificate field to an attribute of the user object. An [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) can configure user-related settings.
+Optionally, you can configure authentication bindings to map certificates to single-factor authentication or to multifactor authentication (MFA). Configure username bindings to map the certificate field to an attribute of the user object. An [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) can configure user-related settings.
 
 When all configurations are finished, turn on Microsoft Entra CBA on the tenant.
 
-![Diagram that shows an overview of the steps required to turn on Microsoft Entra certificate-based authentication.](media/how-to-certificate-based-authentication/steps.png)
+![Diagram that shows an overview of the steps required to turn on Microsoft Entra certificate-based authentication.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/steps.png)
 
 ## Step 1: Configure the CAs with a PKI-based trust store
 
@@ -84,9 +84,9 @@ Microsoft Entra has a new PKI-based CA trust store. The trust store keeps CAs in
 
 The PKI-based trust store has higher limits than the classic trust store for the number of CAs and the size of each CA file. A PKI-based trust store supports up to 250 CAs and 8 KB for each CA object.
 
-If you use [the classic trust store to configure CAs](how-to-configure-certificate-authorities), we highly recommend that you set up a PKI-based trust store. The PKI-based trust store is scalable and supports new functionality, like issuer hints.
+If you use [the classic trust store to configure CAs](how-to-configure-certificate-authorities.md), we highly recommend that you set up a PKI-based trust store. The PKI-based trust store is scalable and supports new functionality, like issuer hints.
 
-An admin must configure the trusted CAs that issue user certificates. Only least-privileged administrators are required to make changes. A PKI-based trust store is assigned the [Privileged Authentication Administrator](../role-based-access-control/permissions-reference#privileged-authentication-administrator) role.
+An admin must configure the trusted CAs that issue user certificates. Only least-privileged administrators are required to make changes. A PKI-based trust store is assigned the [Privileged Authentication Administrator](../role-based-access-control/permissions-reference.md#privileged-authentication-administrator) role.
 
 The PKI upload feature of the PKI-based trust store is available only with a Microsoft Entra ID P1 or P2 license. However, with the Microsoft Entra free license, an admin can upload all the CAs individually instead of by uploading a PKI file. Then, they can configure the PKI-based trust store and add their uploaded CA files.
 
@@ -96,13 +96,13 @@ The PKI upload feature of the PKI-based trust store is available only with a Mic
 
 To create a PKI container object:
 
-1. Sign in to the Microsoft Entra admin center with an account that is assigned the [Privileged Authentication Administrator](../role-based-access-control/permissions-reference#privileged-authentication-administrator) role.
+1. Sign in to the Microsoft Entra admin center with an account that is assigned the [Privileged Authentication Administrator](../role-based-access-control/permissions-reference.md#privileged-authentication-administrator) role.
 2. Go to **Entra ID** &gt; **Identity Secure Score** &gt; **Public key infrastructure**.
 3. Select **Create PKI**.
 4. For **Display Name**, enter a name.
 5. Select **Create**.
 
-    [![Diagram that shows the steps required to create a PKI.](media/how-to-certificate-based-authentication/new-public-key-infrastructure.png)](media/how-to-certificate-based-authentication/new-public-key-infrastructure.png#lightbox)
+    [![Diagram that shows the steps required to create a PKI.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/new-public-key-infrastructure.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/new-public-key-infrastructure.png#lightbox)
 6. To add or delete columns, select **Edit columns**.
 7. To refresh the list of PKIs, select **Refresh**.
 
@@ -110,7 +110,7 @@ To create a PKI container object:
 
 To delete a PKI, select the PKI and select **Delete**. If the PKI contains CAs, enter the name of the PKI to acknowledge the deletion of *all* CAs in the PKI. Then select **Delete**.
 
-[![Diagram that shows the steps required to delete a PKI.](media/how-to-certificate-based-authentication/delete-public-key-infrastructure.png)](media/how-to-certificate-based-authentication/delete-public-key-infrastructure.png#lightbox)
+[![Diagram that shows the steps required to delete a PKI.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/delete-public-key-infrastructure.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/delete-public-key-infrastructure.png#lightbox)
 
 #### Upload individual CAs to a PKI container object
 
@@ -125,7 +125,7 @@ To upload a CA to a PKI container:
 7. Select **Save**.
 8. To delete a CA, select the CA and select **Delete**.
 
-    ![Diagram that shows how to delete a CA certificate.](media/how-to-certificate-based-authentication/delete-certificate-authority.png)
+    ![Diagram that shows how to delete a CA certificate.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/delete-certificate-authority.png)
 9. To add or delete columns, select **Edit columns**.
 10. To refresh the list of PKIs, select **Refresh**.
 
@@ -182,7 +182,7 @@ Get-FileHash .\CBARootPKI.p7b -Algorithm SHA256
 
 #### Configure the isIssuerHintEnabled attribute for a CA
 
-Issuer hints send back a *trusted CA* indicator as part of the Transport Layer Security (TLS) handshake. The trusted CA list is set to the subject of the CAs that the tenant uploads to the Microsoft Entra trust store. For more information, see [Understanding issuer hints](concept-certificate-based-authentication-technical-deep-dive#issuer-hints).
+Issuer hints send back a *trusted CA* indicator as part of the Transport Layer Security (TLS) handshake. The trusted CA list is set to the subject of the CAs that the tenant uploads to the Microsoft Entra trust store. For more information, see [Understanding issuer hints](concept-certificate-based-authentication-technical-deep-dive.md#issuer-hints).
 
 By default, the subject names of all CAs in the Microsoft Entra trust store are sent as hints. If you want to send back a hint only for specific CAs, set the issuer hint attribute `isIssuerHintEnabled` to `true`.
 
@@ -255,7 +255,7 @@ Content-Type: application/json
 
 ### Configure CAs by using PowerShell
 
-For these steps, use [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation).
+For these steps, use [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 
 1. Start PowerShell by using the **Run as administrator** option.
 2. Install and import the Microsoft Graph PowerShell SDK:
@@ -287,13 +287,13 @@ A Microsoft Entra sign-in log interrupted entry has two attributes under **Addit
 - **Is Legacy Store Used** has a value of **0** to indicate that a PKI-based store is used. A value of **1** indicates that a classic or legacy store is used.
 - **Legacy Store Use Information** displays the reason the classic or legacy store is used.
 
-![Screenshot that shows a sign-in log entry for using a PKI-based store or a classic CA store](media/how-to-certificate-based-authentication/ca-store-sign-in-log.png)
+![Screenshot that shows a sign-in log entry for using a PKI-based store or a classic CA store](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/ca-store-sign-in-log.png)
 
 ### Audit log
 
 Any CRUD operations that you run on a PKI or CA inside the trust store appear in the Microsoft Entra audit logs.
 
-[![Screenshot that shows the Audit Logs pane.](media/how-to-certificate-based-authentication/audit-logs.png)](media/how-to-certificate-based-authentication/audit-logs.png#lightbox)
+[![Screenshot that shows the Audit Logs pane.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/audit-logs.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/audit-logs.png#lightbox)
 
 ### Migrate from a classic CA store to a PKI-based store
 
@@ -321,11 +321,11 @@ Get-FileHash .\CBARootPKI.p7b -Algorithm SHA256
 
 Important
 
-A user is considered capable of completing MFA when the user is designated as in scope for CBA in the authentication methods policy. This policy requirement means that a user can't use identity proof as part of their authentication to register other available methods. If the user doesn't have access to certificates, they're locked out and can't register other methods for MFA. Admins who are assigned the Authentication Policy Administrator role must turn on CBA only for users who have valid certificates. Don't include **All users** for CBA. Use only groups of users who have valid certificates available. For more information, see [Microsoft Entra multifactor authentication](concept-mfa-howitworks).
+A user is considered capable of completing MFA when the user is designated as in scope for CBA in the authentication methods policy. This policy requirement means that a user can't use identity proof as part of their authentication to register other available methods. If the user doesn't have access to certificates, they're locked out and can't register other methods for MFA. Admins who are assigned the Authentication Policy Administrator role must turn on CBA only for users who have valid certificates. Don't include **All users** for CBA. Use only groups of users who have valid certificates available. For more information, see [Microsoft Entra multifactor authentication](concept-mfa-howitworks.md).
 
 To turn on CBA via the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with an account that is assigned at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) role.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with an account that is assigned at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) role.
 2. Go to **Groups** &gt; **All groups**.
 3. Select **New group** and create a group for CBA users.
 4. Go to **Entra ID** &gt; **Authentication methods** &gt; **Certificate-based authentication**.
@@ -334,7 +334,7 @@ To turn on CBA via the Microsoft Entra admin center:
 7. Choose specific groups, like the one you created, and then choose **Select**. Use specific groups instead of **All users**.
 8. Select **Save**.
 
-    ![Screenshot that shows how to turn on CBA.](media/how-to-certificate-based-authentication/enable.png)
+    ![Screenshot that shows how to turn on CBA.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/enable.png)
 
 After CBA is turned on for the tenant, all users in the tenant see the option to sign in by using a certificate. Only users who are capable of using CBA can authenticate by using an X.509 certificate.
 
@@ -356,11 +356,11 @@ Authentication binding rules map certificate attributes like **Issuer**, **Polic
 
 To modify default tenant settings and create custom rules via the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with an account that is assigned at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) role.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with an account that is assigned at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) role.
 2. Go to **Entra ID** &gt; **Authentication methods** &gt; **Policies**.
 3. Under **Manage migrations**, select **Authentication methods** &gt; **Certificate-based authentication**.
 
-    ![Screenshot that shows how to set an authentication policy.](media/how-to-certificate-based-authentication/policy.png)
+    ![Screenshot that shows how to set an authentication policy.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/policy.png)
 4. To set up authentication binding and username binding, select **Configure**.
 5. To change the default value to MFA, select **Multifactor authentication**. The protection level attribute has a default value of **Single-factor authentication**.
 
@@ -368,14 +368,14 @@ To modify default tenant settings and create custom rules via the Microsoft Entr
 
     The default protection level is in effect if no custom rules are added. If you add a custom rule, the protection level defined at the rule level is honored instead of the default protection level.
 
-    ![Screenshot that shows how to change the default authentication policy to MFA.](media/how-to-certificate-based-authentication/change-default.png)
+    ![Screenshot that shows how to change the default authentication policy to MFA.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/change-default.png)
 6. You can also set up custom authentication binding rules to help determine the protection level for client certificates that need different values for protection level or affinity binding than tenant default. You can configure the rules by using either the issuer subject or the policy OID, or both fields, in the certificate.
 
     Authentication binding rules map the certificate attributes (issuer or policy OID) to a value. The value sets the default protection level for that rule. Multiple rules can be created. In the following example, assume that the tenant default is **Multifactor authentication** and **Low** for affinity binding.
 
     To add custom rules, select **Add rule**.
 
-    ![Screenshot that shows how to add a custom rule.](media/how-to-certificate-based-authentication/add-rule.png)
+    ![Screenshot that shows how to add a custom rule.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/add-rule.png)
 
     To create a rule by certificate issuer:
 
@@ -386,7 +386,7 @@ To modify default tenant settings and create custom rules via the Microsoft Entr
     5. Select **Add**.
     6. When prompted, select the **I Acknowledge** checkbox to add the rule.
 
-        ![Screenshot that shows how to map an MFA policy to a high-affinity binding.](media/how-to-certificate-based-authentication/multifactor-issuer.png)
+        ![Screenshot that shows how to map an MFA policy to a high-affinity binding.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/multifactor-issuer.png)
 
     To create a rule by policy OID:
 
@@ -397,7 +397,7 @@ To modify default tenant settings and create custom rules via the Microsoft Entr
     5. Select **Add**.
     6. When prompted, select the **I Acknowledge** checkbox to add the rule.
 
-        ![Screenshot that shows mapping to the policy OID with a low-affinity binding.](media/how-to-certificate-based-authentication/multifactor-policy-oid.png)
+        ![Screenshot that shows mapping to the policy OID with a low-affinity binding.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/multifactor-policy-oid.png)
 
     To create a rule by issuer and policy OID:
 
@@ -407,27 +407,27 @@ To modify default tenant settings and create custom rules via the Microsoft Entr
     4. For **Affinity binding**, select **Low**.
     5. Select **Add**.
 
-        ![Screenshot that shows how to select a low-affinity binding.](media/how-to-certificate-based-authentication/issuer-and-policy-oid.png)
+        ![Screenshot that shows how to select a low-affinity binding.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/issuer-and-policy-oid.png)
 
-        ![Screenshot that shows how to add a low-affinity binding.](media/how-to-certificate-based-authentication/add-issuer-and-policy-oid.png)
+        ![Screenshot that shows how to add a low-affinity binding.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/add-issuer-and-policy-oid.png)
     6. Authenticate with a certificate that has a policy OID of `3.4.5.6` and is issued by `CN=CBATestRootProd`. Verify that authentication passes for a multifactor claim.
 
     To create a rule by issuer and serial number:
 
     1. Add an authentication binding policy. The policy requires that any certificate issued by `CN=CBATestRootProd` with a policy OID of `1.2.3.4.6` needs only high-affinity binding. The issuer and serial number are used.
 
-        ![Screenshot that shows issuer and serial number added in the Microsoft Entra admin center.](media/how-to-certificate-based-authentication/issuer-and-serial-number.png)
+        ![Screenshot that shows issuer and serial number added in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/issuer-and-serial-number.png)
     2. Select the certificate field. For this example, select **Issuer and serial number**.
 
-        ![Screenshot that shows how to select Issuer and serial number.](media/how-to-certificate-based-authentication/select-issuer-and-serial-number.png)
+        ![Screenshot that shows how to select Issuer and serial number.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/select-issuer-and-serial-number.png)
     3. The only user attribute supported is `certificateUserIds`. Select `certificateUserIds` and select **Add**.
 
-        ![Screenshot that shows how to add Issuer and serial number.](media/how-to-certificate-based-authentication/add-issuer-and-serial-number.png)
+        ![Screenshot that shows how to add Issuer and serial number.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/add-issuer-and-serial-number.png)
     4. Select **Save**.
 
         The sign-in log shows which binding was used for sign-in and the details from the certificate.
 
-        ![Screenshot that shows the sign-in log details.](media/how-to-certificate-based-authentication/sign-in-logs.png)
+        ![Screenshot that shows the sign-in log details.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/sign-in-logs.png)
 7. Select **OK** to save any custom rules.
 
 Important
@@ -438,9 +438,9 @@ Enter the policy OID by using the [object identifier format](https://www.rfc-edi
 
 The username binding policy helps validate a user's certificate. By default, to determine the user, you map **Principal Name** in the certificate to `userPrincipalName` in the user object.
 
-An Authentication Policy Administrator can override the default and create a custom mapping. For more information, see [How username binding works](concept-certificate-based-authentication-technical-deep-dive#username-binding-policy).
+An Authentication Policy Administrator can override the default and create a custom mapping. For more information, see [How username binding works](concept-certificate-based-authentication-technical-deep-dive.md#username-binding-policy).
 
-For other scenarios that use the `certificateUserIds` attribute, see [Certificate user IDs](concept-certificate-based-authentication-certificateuserids).
+For other scenarios that use the `certificateUserIds` attribute, see [Certificate user IDs](concept-certificate-based-authentication-certificateuserids.md).
 
 Important
 
@@ -448,14 +448,14 @@ If a username binding policy uses synchronized attributes like `certificateUserI
 
 1. Create the username binding by selecting one of the X.509 certificate fields to bind with one of the user attributes. The username binding order represents the priority level of the binding. The first username binding has the highest priority, and so on.
 
-    [![Screenshot that shows a username binding policy.](media/how-to-certificate-based-authentication/username-binding-policy.png)](media/how-to-certificate-based-authentication/username-binding-policy.png#lightbox)
+    [![Screenshot that shows a username binding policy.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/username-binding-policy.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/username-binding-policy.png#lightbox)
 
     If the specified X.509 certificate field is found on the certificate but Microsoft Entra ID doesn't find a user object that has a corresponding value, authentication fails. Then, Microsoft Entra ID tries the next binding in the list.
 2. Select **Save**.
 
 Your final configuration looks similar to this example:
 
-[![Screenshot that shows the final configuration.](media/how-to-certificate-based-authentication/final.png)](media/how-to-certificate-based-authentication/final.png#lightbox)
+[![Screenshot that shows the final configuration.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/final.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/final.png#lightbox)
 
 ## Step 5: Test your configuration
 
@@ -467,18 +467,18 @@ In the first configuration test, attempt to sign in to the [MyApps portal](https
 
 1. Enter your user principal name (UPN).
 
-    ![Screenshot that shows the user principal name.](media/how-to-certificate-based-authentication/name.png)
+    ![Screenshot that shows the user principal name.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/name.png)
 2. Select **Next**.
 
-    ![Screenshot that shows a sign-in by using a certificate.](media/how-to-certificate-based-authentication/certificate.png)
+    ![Screenshot that shows a sign-in by using a certificate.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/certificate.png)
 
     If you made other authentication methods available, like phone sign-in or FIDO2, your users might see a different sign-in dialog.
 
-    ![Screenshot that shows an alternative sign-in dialog.](media/how-to-certificate-based-authentication/alternative.png)
+    ![Screenshot that shows an alternative sign-in dialog.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/alternative.png)
 3. Select **Sign in with a certificate**.
 4. Select the correct user certificate in the client certificate picker UI and select **OK**.
 
-    ![Screenshot that shows the certificate picker UI.](media/how-to-certificate-based-authentication/picker.png)
+    ![Screenshot that shows the certificate picker UI.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/picker.png)
 5. Verify that you're signed in to the [MyApps portal](https://myapps.microsoft.com/).
 
 If your sign-in is successful, then you know that:
@@ -498,28 +498,28 @@ Next, complete a scenario in which you validate strong authentication. You creat
     `CN=WoodgroveCA`
 2. Create a policy OID rule that has a protection level of multifactor authentication. Set the value to one of the policy OIDs in your certificate. An example is `1.2.3.4`.
 
-    ![Screenshot that shows the policy OID rule.](media/how-to-certificate-based-authentication/policy-oid-rule.png)
-3. Create a Microsoft Entra Conditional Access policy for the user to require MFA. Complete the steps described in [Conditional Access - Require MFA](../conditional-access/policy-all-users-mfa-strength#create-a-conditional-access-policy).
+    ![Screenshot that shows the policy OID rule.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/policy-oid-rule.png)
+3. Create a Microsoft Entra Conditional Access policy for the user to require MFA. Complete the steps described in [Conditional Access - Require MFA](../conditional-access/policy-all-users-mfa-strength.md#create-a-conditional-access-policy).
 4. Go to the [MyApps portal](https://myapps.microsoft.com/). Enter your UPN and select **Next**.
 
-    ![Screenshot that shows the user principal name.](media/how-to-certificate-based-authentication/name.png)
+    ![Screenshot that shows the user principal name.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/name.png)
 5. Select **Use a certificate or smart card**.
 
-    ![Screenshot that shows sign-in by using a certificate.](media/how-to-certificate-based-authentication/certificate.png)
+    ![Screenshot that shows sign-in by using a certificate.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/certificate.png)
 
     If you made other authentication methods available, like phone sign-in or security keys, your users might see a different sign-in dialog.
 
-    ![Screenshot that shows the alternative sign-in.](media/how-to-certificate-based-authentication/alternative.png)
+    ![Screenshot that shows the alternative sign-in.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/alternative.png)
 6. Select the client certificate, and then select **Certificate Information**.
 
-    ![Screenshot that shows the client picker.](media/how-to-certificate-based-authentication/client-picker.png)
+    ![Screenshot that shows the client picker.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/client-picker.png)
 
     The certificate appears, and you can verify the issuer and policy OID values.
 
-    ![Screenshot that shows the issuer.](media/how-to-certificate-based-authentication/issuer.png)
+    ![Screenshot that shows the issuer.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/issuer.png)
 7. To see policy OID values, select **Details**.
 
-    ![Screenshot that shows the authentication details.](media/how-to-certificate-based-authentication/authentication-details.png)
+    ![Screenshot that shows the authentication details.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/authentication-details.png)
 8. Select the client certificate and select **OK**.
 
 The policy OID in the certificate matches the configured value of `1.2.3.4` and satisfies MFA. The issuer in the certificate matches the configured value of `CN=WoodgroveCA` and satisfies single-factor authentication.
@@ -540,8 +540,8 @@ By default, Microsoft Entra ID maps **Principal Name** in the certificate to `us
 
 An Authentication Policy Administrator must set up the new bindings. To prepare, they must make sure that the correct values for the corresponding username bindings are updated in the `certificateUserIds` attribute of the user object:
 
-- For cloud-only users, use the [Microsoft Entra admin center](/en-us/azure/active-directory/authentication/concept-certificate-based-authentication-certificateuserids#update-certificate-user-ids-in-the-azure-portal) or [Microsoft Graph APIs](/en-us/azure/active-directory/authentication/concept-certificate-based-authentication-certificateuserids#update-certificateuserids-using-microsoft-graph-queries) to update the value in `certificateUserIds`.
-- For on-premises synced users, use Microsoft Entra Connect to sync the values from on-premises by following [Microsoft Entra Connect Rules](/en-us/azure/active-directory/authentication/concept-certificate-based-authentication-certificateuserids#update-certificate-user-ids-using-azure-ad-connect) or by [syncing the `AltSecId` value](/en-us/azure/active-directory/authentication/concept-certificate-based-authentication-certificateuserids#synchronize-alternativesecurityid-attribute-from-ad-to-azure-ad-cba-certificateuserids).
+- For cloud-only users, use the [Microsoft Entra admin center](https://learn.microsoft.com/en-us/azure/active-directory/authentication/concept-certificate-based-authentication-certificateuserids#update-certificate-user-ids-in-the-azure-portal) or [Microsoft Graph APIs](https://learn.microsoft.com/en-us/azure/active-directory/authentication/concept-certificate-based-authentication-certificateuserids#update-certificateuserids-using-microsoft-graph-queries) to update the value in `certificateUserIds`.
+- For on-premises synced users, use Microsoft Entra Connect to sync the values from on-premises by following [Microsoft Entra Connect Rules](https://learn.microsoft.com/en-us/azure/active-directory/authentication/concept-certificate-based-authentication-certificateuserids#update-certificate-user-ids-using-azure-ad-connect) or by [syncing the `AltSecId` value](https://learn.microsoft.com/en-us/azure/active-directory/authentication/concept-certificate-based-authentication-certificateuserids#synchronize-alternativesecurityid-attribute-from-ad-to-azure-ad-cba-certificateuserids).
 
 Important
 
@@ -555,7 +555,7 @@ The **Issuer** value to add is:
 
 `C=US,O=U.SGovernment,OU=DoD,OU=PKI,OU=CONTRACTOR,CN=CRL.BALA.SelfSignedCertificate`
 
-![Screenshot that shows manual mapping for the Issuer value.](media/how-to-certificate-based-authentication/issuer-value.png)
+![Screenshot that shows manual mapping for the Issuer value.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/issuer-value.png)
 
 To get the correct value for the serial number, run the following command. Store the value shown in `certificateUserIds`.
 
@@ -597,11 +597,11 @@ The following example demonstrates issuer and subject manual mapping.
 
 The **Issuer** value is:
 
-![Screenshot that shows the Issuer value when used with multiple bindings.](media/how-to-certificate-based-authentication/issuer-multiple.png)
+![Screenshot that shows the Issuer value when used with multiple bindings.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/issuer-multiple.png)
 
 The **Subject** value is:
 
-![Screenshot that shows the Subject value.](media/how-to-certificate-based-authentication/subject-value.png)
+![Screenshot that shows the Subject value.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/subject-value.png)
 
 The `certificateUserId` value is:
 
@@ -613,7 +613,7 @@ The following example demonstrates subject manual mapping.
 
 The **Subject** value is:
 
-![Screenshot that shows another Subject value.](media/how-to-certificate-based-authentication/subject-2-value.png)
+![Screenshot that shows another Subject value.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/subject-2-value.png)
 
 The `certificateUserIds` value is:
 
@@ -621,7 +621,7 @@ The `certificateUserIds` value is:
 
 ### Test the affinity binding
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with an account that is assigned at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) role.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with an account that is assigned at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) role.
 2. Go to **Entra ID** &gt; **Authentication methods** &gt; **Policies**.
 3. Under **Manage**, select **Authentication methods** &gt; **Certificate-based authentication**.
 4. Select **Configure**.
@@ -631,27 +631,27 @@ The `certificateUserIds` value is:
 
     Be careful with the tenant-wide affinity setting. You might lock out the entire tenant if you change the **Required Affinity Binding** value for the tenant and you don't have correct values in the user object. Similarly, if you create a custom rule that applies to all users and requires high-affinity binding, users in the tenant might be locked out.
 
-    ![Screenshot that shows how to set required affinity binding.](media/how-to-certificate-based-authentication/affinity-binding.png)
+    ![Screenshot that shows how to set required affinity binding.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/affinity-binding.png)
 6. To test, for **Required Affinity Binding**, select **Low**.
 7. Add a high-affinity binding, like subject key identifier (SKI). Under **Username binding**, select **Add rule**.
 8. Select **SKI** and select **Add**.
 
-    ![Screenshot that shows how to add an affinity binding.](media/how-to-certificate-based-authentication/add-ski.png)
+    ![Screenshot that shows how to add an affinity binding.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/add-ski.png)
 
     When finished, the rule looks similar to this example:
 
-    ![Screenshot that shows a completed affinity binding.](media/how-to-certificate-based-authentication/add-ski-done.png)
+    ![Screenshot that shows a completed affinity binding.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/add-ski-done.png)
 9. For all user objects, update the `certificateUserIds` attribute with the correct SKI value from the user certificate.
 
-    For more information, see [Supported patterns for CertificateUserIDs](/en-us/azure/active-directory/authentication/concept-certificate-based-authentication-certificateuserids#supported-patterns-for-certificate-user-ids).
+    For more information, see [Supported patterns for CertificateUserIDs](https://learn.microsoft.com/en-us/azure/active-directory/authentication/concept-certificate-based-authentication-certificateuserids#supported-patterns-for-certificate-user-ids).
 10. Create a custom rule for authentication binding.
 11. Select **Add**.
 
-    ![Screenshot that shows a custom authentication binding.](media/how-to-certificate-based-authentication/custom-authentication-binding.png)
+    ![Screenshot that shows a custom authentication binding.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/custom-authentication-binding.png)
 
     Check that the completed rule looks similar to this example:
 
-    ![Screenshot that shows a custom rule.](media/how-to-certificate-based-authentication/add-custom-done.png)
+    ![Screenshot that shows a custom rule.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/add-custom-done.png)
 12. Update the user `certificateUserIds` value with the correct SKI value from the certificate and policy OID of `9.8.7.5`.
 13. Test by using a certificate with policy OID of `9.8.7.5`. Verify that the user is authenticated with the SKI binding and that they're prompted to sign in with MFA and only the certificate.
 
@@ -661,7 +661,7 @@ To set up CBA and configure username bindings by using Microsoft Graph APIs:
 
 1. Go to [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer).
 2. Select **Sign in to Graph Explorer** and sign in to your tenant.
-3. Follow the steps to [consent to the `Policy.ReadWrite.AuthenticationMethod` delegated permission](/en-us/graph/graph-explorer/graph-explorer-features#consent-to-permissions).
+3. Follow the steps to [consent to the `Policy.ReadWrite.AuthenticationMethod` delegated permission](https://learn.microsoft.com/en-us/graph/graph-explorer/graph-explorer-features#consent-to-permissions).
 4. Get all authentication methods:
 
     ```http

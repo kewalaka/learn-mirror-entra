@@ -48,7 +48,7 @@ The key idea: authentication is unified across the platform. Protocols like Secu
 
 ## How Microsoft Entra handles authentication for SAML and OIDC
 
-Microsoft Entra ID uses the same authentication stages whether an app uses [SAML](../../identity-platform/single-sign-on-saml-protocol) or [OpenID Connect](../../identity-platform/v2-protocols-oidc).
+Microsoft Entra ID uses the same authentication stages whether an app uses [SAML](../../identity-platform/single-sign-on-saml-protocol.md) or [OpenID Connect](../../identity-platform/v2-protocols-oidc.md).
 
 ### Shared authentication stages
 
@@ -56,7 +56,7 @@ Microsoft Entra ID uses the same authentication stages whether an app uses [SAML
 
 **Policy enforcement**: The platform checks Conditional Access policies, device compliance, and other security controls. These checks run after sign-in but before Microsoft Entra ID issues any tokens or assertions.
 
-**Identity determination**: Microsoft Entra ID decides which identity information to include. It bases this on the app's configuration and on the user's profile and group memberships. For more detail, see [Authenticate applications and users](../../architecture/authenticate-applications-and-users).
+**Identity determination**: Microsoft Entra ID decides which identity information to include. It bases this on the app's configuration and on the user's profile and group memberships. For more detail, see [Authenticate applications and users](../../architecture/authenticate-applications-and-users.md).
 
 ### Protocol divergence
 
@@ -64,7 +64,7 @@ After authentication and policy checks, the two protocols differ in how they pac
 
 **SAML applications** receive SAML assertions in XML format. Each assertion holds identity information and attributes, is digitally signed, and travels in SAML protocol messages.
 
-**OpenID Connect applications** receive JSON Web Tokens (JWTs) that hold identity claims. These tokens follow the [OAuth 2.0 authorization code flow](../../identity-platform/v2-oauth2-auth-code-flow) and OpenID Connect specs for structure and delivery.
+**OpenID Connect applications** receive JSON Web Tokens (JWTs) that hold identity claims. These tokens follow the [OAuth 2.0 authorization code flow](../../identity-platform/v2-oauth2-auth-code-flow.md) and OpenID Connect specs for structure and delivery.
 
 The authentication and authorization decisions are the same. Only the format and delivery differ, based on the app's protocol.
 
@@ -72,9 +72,9 @@ The authentication and authorization decisions are the same. Only the format and
 
 Microsoft Entra ID applies the same security policies and access controls to every app, whatever protocol it uses. This enforcement happens before Microsoft Entra ID issues any tokens or assertions.
 
-**[Conditional Access policies](../conditional-access/overview)** weigh factors like user location, device compliance, sign-in risk, and app sensitivity. A policy can require extra authentication, block access, or allow access under set conditions. The platform enforces these policies for SAML and OpenID Connect apps alike.
+**[Conditional Access policies](../conditional-access/overview.md)** weigh factors like user location, device compliance, sign-in risk, and app sensitivity. A policy can require extra authentication, block access, or allow access under set conditions. The platform enforces these policies for SAML and OpenID Connect apps alike.
 
-**[Multifactor authentication (MFA)](../authentication/concept-mfa-howitworks)** applies during sign-in, before any protocol-specific token is issued. Whether an app uses SAML or OIDC, users see the same MFA prompts, based on their assigned policies.
+**[Multifactor authentication (MFA)](../authentication/concept-mfa-howitworks.md)** applies during sign-in, before any protocol-specific token is issued. Whether an app uses SAML or OIDC, users see the same MFA prompts, based on their assigned policies.
 
 **Device-based policies** check device compliance, registration status, and device-based Conditional Access rules. These checks run during sign-in and apply the same way for every app protocol.
 
@@ -84,7 +84,7 @@ This shared policy layer keeps security controls and access decisions consistent
 
 Microsoft Entra ID uses a structured configuration model to manage app integrations and protocol-specific settings. A tenant is an organization's dedicated Microsoft Entra ID instance.
 
-**[Application objects](../../identity-platform/app-objects-and-service-principals)** are the global definition of an app. An application object holds the app's authentication requirements, supported protocols, and basic configuration. It defines what the app can do.
+**[Application objects](../../identity-platform/app-objects-and-service-principals.md)** are the global definition of an app. An application object holds the app's authentication requirements, supported protocols, and basic configuration. It defines what the app can do.
 
 **Service principals** represent the app within a specific tenant. When someone adds the app to a tenant, Microsoft Entra ID creates a service principal. The service principal holds tenant-specific configuration, user assignments, and protocol settings. Because the app object and service principal are separate, your app can use different configurations in different customer tenants.
 
@@ -95,22 +95,22 @@ Microsoft Entra ID uses a structured configuration model to manage app integrati
 - Redirect URIs and protocol-specific endpoints
 - Certificate and key configuration for token signing
 
-This configuration model lets ISV apps support [multiple tenants](../../identity-platform/single-and-multi-tenant-apps), each with its own protocol preferences and configuration.
+This configuration model lets ISV apps support [multiple tenants](../../identity-platform/single-and-multi-tenant-apps.md), each with its own protocol preferences and configuration.
 
 ## Supported endpoints and protocols
 
 Microsoft Entra ID provides tenant-specific endpoints. Apps use these endpoints for authentication and token requests.
 
-**[OpenID Connect endpoints](../../identity-platform/v2-protocols-oidc)** follow standard OAuth 2.0 and OpenID Connect patterns. Their tenant-specific URLs include the tenant identifier. These endpoints handle authorization and token requests. They also publish discovery metadata, so apps can configure themselves automatically.
+**[OpenID Connect endpoints](../../identity-platform/v2-protocols-oidc.md)** follow standard OAuth 2.0 and OpenID Connect patterns. Their tenant-specific URLs include the tenant identifier. These endpoints handle authorization and token requests. They also publish discovery metadata, so apps can configure themselves automatically.
 
-**[SAML configuration](../../identity-platform/single-sign-on-saml-protocol)** uses metadata-based discovery. Microsoft Entra ID publishes tenant-specific SAML metadata that lists the available endpoints, certificate information, and protocol capabilities. Apps read this metadata to configure their SAML settings automatically.
+**[SAML configuration](../../identity-platform/single-sign-on-saml-protocol.md)** uses metadata-based discovery. Microsoft Entra ID publishes tenant-specific SAML metadata that lists the available endpoints, certificate information, and protocol capabilities. Apps read this metadata to configure their SAML settings automatically.
 
 Both protocols use tenant-scoped endpoints, so each tenant has its own set of URLs for authentication. This isolation keeps each request in the right organizational context and makes sure tokens carry the correct tenant-specific information.
 
 ## Supported SSO patterns and flow initiation
 
-Microsoft Entra ID supports service provider (SP) initiated flows for both [SAML](../../identity-platform/single-sign-on-saml-protocol) and OpenID Connect apps. In an SP-initiated flow, the user starts at the app. The app then redirects them to Microsoft Entra ID to sign in.
+Microsoft Entra ID supports service provider (SP) initiated flows for both [SAML](../../identity-platform/single-sign-on-saml-protocol.md) and OpenID Connect apps. In an SP-initiated flow, the user starts at the app. The app then redirects them to Microsoft Entra ID to sign in.
 
 For SAML apps, Microsoft Entra ID also supports identity provider (IdP) initiated flows. The user starts from Microsoft Entra ID, such as the My Apps portal, and Microsoft Entra ID redirects them to the app with an assertion that's already authenticated.
 
-OpenID Connect follows [OAuth 2.0 authorization flows](../../identity-platform/v2-oauth2-auth-code-flow). Web apps typically use the authorization code flow, and mobile and single-page apps use the flow that fits them.
+OpenID Connect follows [OAuth 2.0 authorization flows](../../identity-platform/v2-oauth2-auth-code-flow.md). Web apps typically use the authorization code flow, and mobile and single-page apps use the flow that fits them.

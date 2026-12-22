@@ -54,18 +54,18 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 - Cloud Academy supports **SP** initiated SSO.
 - Cloud Academy supports **Just In Time** user provisioning.
-- Cloud Academy supports [Automated user provisioning](cloud-academy-sso-provisioning-tutorial).
+- Cloud Academy supports [Automated user provisioning](cloud-academy-sso-provisioning-tutorial.md).
 
 ## Add Cloud Academy from the gallery
 
 To configure the integration of Cloud Academy into Microsoft Entra ID, you need to add Cloud Academy from the gallery to your list of managed SaaS apps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, enter **Cloud Academy** in the search box.
 4. Select **Cloud Academy** in the results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Cloud Academy
 
@@ -84,12 +84,12 @@ To configure and test Microsoft Entra SSO with Cloud Academy, you complete these
 
 Follow these steps to enable Microsoft Entra SSO in the Azure portal:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Cloud Academy** application integration page, in the **Manage** section, select **single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil button for **Basic SAML Configuration** to edit the settings:
 
-    ![Screenshot that shows the pencil button for editing the basic SAML configuration.](common/edit-urls.png)
+    ![Screenshot that shows the pencil button for editing the basic SAML configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** section, update the **Identifier** text box, type the following URLs and proceed:
 
     | Identifier |
@@ -109,19 +109,19 @@ Follow these steps to enable Microsoft Entra SSO in the Azure portal:
     | `https://app.qa.com/login/enterprise/` |
 8. Select the pencil button for **SAML Signing Certificate** to edit the settings:
 
-    ![Screenshot that shows how to edit the certificate.](common/edit-certificate.png)
+    ![Screenshot that shows how to edit the certificate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-certificate.png)
 9. Download the **PEM certificate**:
 
-    ![Screenshot that shows how to download the P E M certificate.](common/certificate-base64-download.png)
+    ![Screenshot that shows how to download the P E M certificate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificate-base64-download.png)
 10. On the **Set up Cloud Academy** section, copy the **Login URL**:
 
-    ![Screenshot that shows the copy button for the login U R L.](common/copy_configuration_urls.png)
+    ![Screenshot that shows the copy button for the login U R L.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy_configuration_urls.png)
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -149,17 +149,17 @@ In this section, you enable B.Simon to use Azure single sign-on by granting that
 2. On the home page, select the **Azure Integration Team** icon, and then select **Settings** in the left menu.
 3. On the **INTEGRATIONS** tab, select the **SSO** card.
 
-    ![Screenshot that shows the Settings &amp; Integrations option.](media/cloud-academy-sso-tutorial/integrations.png)
+    ![Screenshot that shows the Settings &amp; Integrations option.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cloud-academy-sso-tutorial/integrations.png)
 4. Select **Start Configuring** to set up SSO.
 5. On the **General Settings** page, complete the following steps:
 
-    ![Screenshot that shows integrations in general settings.](media/cloud-academy-sso-tutorial/general-settings.png)
+    ![Screenshot that shows integrations in general settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cloud-academy-sso-tutorial/general-settings.png)
 
     1. In the **SSO URL (Location)** box, paste the login URL value that you copied, in step 9 of Configure Microsoft Entra SSO.
     2. Open the downloaded Base64 certificate in Notepad. Paste its contents into the **Certificate** box.
 6. Perform the following steps in the below page:
 
-    ![Screenshot that shows the Integrations in additional settings.](media/cloud-academy-sso-tutorial/additional-settings.png)
+    ![Screenshot that shows the Integrations in additional settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cloud-academy-sso-tutorial/additional-settings.png)
 
     1. In the **SAML Attributes Mapping** section, fill in the required fields with the source attribute values:
 
@@ -169,16 +169,16 @@ In this section, you enable B.Simon to use Azure single sign-on by granting that
 7. Select **Save and Test**.
 8. Next, a dialog shows the service provider information. Download the XML file:
 
-    ![Screenshot that shows downloading the metadata configuration file.](media/cloud-academy-sso-tutorial/set-up-provider-information.png)
+    ![Screenshot that shows downloading the metadata configuration file.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cloud-academy-sso-tutorial/set-up-provider-information.png)
 9. Now that you have the XML file of the service provider, go back to the application you created. In the **Single sign-on** section, upload the metadata file:
 
-    ![Screenshot that shows uploading the metadata in the Azure application.](media/cloud-academy-sso-tutorial/upload-metadata.png)
+    ![Screenshot that shows uploading the metadata in the Azure application.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cloud-academy-sso-tutorial/upload-metadata.png)
 10. Now that you've updated the service provider metadata, you can go back to the SSO panel of your Cloud Academy company site and proceed with the test and activation. In the service provider dialog, select **Continue**:
 
-    ![Screenshot that shows the service provider dialog.](media/cloud-academy-sso-tutorial/continue-sso-activation.png)
+    ![Screenshot that shows the service provider dialog.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cloud-academy-sso-tutorial/continue-sso-activation.png)
 11. Select **Test SSO connection** to start the test flow:
 
-    ![Screenshot that shows the Test S S O connection button.](media/cloud-academy-sso-tutorial/test-sso-connection.png)
+    ![Screenshot that shows the Test S S O connection button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cloud-academy-sso-tutorial/test-sso-connection.png)
 
     Note
 
@@ -187,7 +187,7 @@ In this section, you enable B.Simon to use Azure single sign-on by granting that
     Continue to the next step.
 12. If sign-in is successful, you can activate SSO integration for the entire organization:
 
-    ![Screenshot that shows S S O activation is successful.](media/cloud-academy-sso-tutorial/test-successful.png)
+    ![Screenshot that shows S S O activation is successful.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cloud-academy-sso-tutorial/test-successful.png)
 
 Note
 
@@ -197,7 +197,7 @@ For more information about how to configure Cloud Academy, see [Setting Up Singl
 
 In this section, a user called B.Simon is created in Cloud Academy. Cloud Academy supports just-in-time user provisioning, which is enabled by default. There's no action item for you in this section. If a user doesn't already exist in Cloud Academy, a new one is created after authentication.
 
-Cloud Academy also supports automatic user provisioning. For more information, see the [Cloud Academy SSO provisioning article](cloud-academy-sso-provisioning-tutorial).
+Cloud Academy also supports automatic user provisioning. For more information, see the [Cloud Academy SSO provisioning article](cloud-academy-sso-provisioning-tutorial.md).
 
 ## Test SSO
 

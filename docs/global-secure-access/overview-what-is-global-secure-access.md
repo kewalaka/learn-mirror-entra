@@ -40,13 +40,13 @@ The way people work changed. Instead of working in traditional offices, people n
 
 Microsoft Entra Internet Access and Microsoft Entra Private Access comprise Microsoft's Security Service Edge (SSE) solution. Global Secure Access is the unifying term used for both Microsoft Entra Internet Access and Microsoft Entra Private Access. Global Secure Access is the unified location in the Microsoft Entra admin center. Global Secure Access is built upon the core principles of Zero Trust to use least privilege, verify explicitly, and assume breach.
 
-![Diagram of the Global Secure Access solution, illustrating how identities and remote networks can connect to Microsoft, private, and public resources through the service.](media/overview-what-is-global-secure-access/global-secure-access-diagram.png)
+![Diagram of the Global Secure Access solution, illustrating how identities and remote networks can connect to Microsoft, private, and public resources through the service.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/overview-what-is-global-secure-access/global-secure-access-diagram.png)
 
 ## Microsoft's Security Service Edge (SSE) solution
 
 Microsoft Entra Internet Access and Microsoft Entra Private Access - coupled with Microsoft Defender for Cloud Apps, Microsoft's SaaS-security focused Cloud Access Security Broker (CASB) - are uniquely built as a solution that converges network, identity, and endpoint access controls so you can secure access to any app or resource, from anywhere. With the addition of these Global Secure Access products, Microsoft Entra ID simplifies access policy management and enables access orchestration for employees, business partners, and digital workloads. You can continuously monitor and adjust user access in real time if permissions or risk level changes.
 
-The Global Secure Access features streamline the roll-out and management of the access control capabilities with a unified portal. These features are delivered from Microsoft's Wide Area Network, spanning 70 regions and 190+ network edge locations. This private network, which is one of the largest in the world, enables organizations to optimally connect users and devices to public and private resources seamlessly and securely. For a list of the current points of presence, see [Global Secure Access points of presence article](reference-points-of-presence).
+The Global Secure Access features streamline the roll-out and management of the access control capabilities with a unified portal. These features are delivered from Microsoft's Wide Area Network, spanning 70 regions and 190+ network edge locations. This private network, which is one of the largest in the world, enables organizations to optimally connect users and devices to public and private resources seamlessly and securely. For a list of the current points of presence, see [Global Secure Access points of presence article](reference-points-of-presence.md).
 
 ## Microsoft Entra Internet Access
 
@@ -95,46 +95,46 @@ Microsoft Entra Internet Access, Microsoft Entra Internet Access for Microsoft s
 
 To use Microsoft Entra Private Access and Microsoft Entra Internet Access, users need a Microsoft Entra ID P1 or Microsoft Entra ID P2 license.
 
-Most Global Secure Access services operate on a per-user license model unless otherwise stated. For more information about licensing costs and the Microsoft Entra Suite, see [Microsoft Entra Plans & Pricing](https://www.microsoft.com/security/business/microsoft-entra-pricing). For more information about purchasing individual licenses, see the Microsoft Entra Suite standalone products tab of the licensing page. For information about guest user licensing, see [Global Secure Access licensing for guest users](reference-licensing-guest-users).
+Most Global Secure Access services operate on a per-user license model unless otherwise stated. For more information about licensing costs and the Microsoft Entra Suite, see [Microsoft Entra Plans & Pricing](https://www.microsoft.com/security/business/microsoft-entra-pricing). For more information about purchasing individual licenses, see the Microsoft Entra Suite standalone products tab of the licensing page. For information about guest user licensing, see [Global Secure Access licensing for guest users](reference-licensing-guest-users.md).
 
 ### Feature comparison table
 
 | Feature | Entra P1/P2 License - Microsoft traffic profile | Internet Access License¹ - Internet Access profile | Private Access License¹ - Private Access profile |
 | --- | --- | --- | --- |
-| [Windows client](how-to-install-windows-client) | ✅ | ✅ | ✅ |
-| [macOS client](how-to-install-macos-client) | ✅ | ✅ | ✅ |
-| Mobile client ([iOS](how-to-install-ios-client), [Android](how-to-install-android-client)) | ✅ | ✅ | ✅ |
-| [Traffic logs (Preview)](how-to-view-traffic-logs) | ✅ | ✅ | ✅ |
-| [Remote network (branch connectivity)](concept-remote-network-connectivity) | ✅ | ✅ |  |
-| [Direct Microsoft services connectivity](how-to-manage-microsoft-profile) | ✅ |  |  |
-| [Universal Tenant Restrictions](how-to-universal-tenant-restrictions) | ✅ |  |  |
-| [Compliant network check](how-to-compliant-network) | ✅ |  |  |
-| [Source IP restoration](how-to-source-ip-restoration) | ✅ |  |  |
-| [Microsoft 365 Enriched logs](how-to-view-enriched-logs) | ✅ |  |  |
-| [Universal Conditional Access (CA)](concept-universal-conditional-access) | ✅ | ✅ |  |
-| [Context-aware network security](concept-internet-access) |  | ✅ |  |
-| [Web category filtering](how-to-configure-web-content-filtering) |  | ✅ |  |
-| [Fully qualified domain name (FQDN) filtering](how-to-configure-web-content-filtering) |  | ✅ |  |
-| [TLS inspection](tutorial-internet-access-tls-inspection) |  | ✅ |  |
-| [Threat intelligence](how-to-configure-threat-intelligence) |  | ✅ |  |
-| [Prompt injection protection](how-to-ai-prompt-injection-protection) |  | ✅ |  |
-| [Data Loss Prevention](how-to-network-content-filtering) |  | ✅ |  |
-| [Universal Continuous Access Evaluation (CAE)](concept-universal-continuous-access-evaluation) | ✅ | ✅ | ✅ |
-| [VPN replacement with an identity-centric ZTNA](tutorial-private-access-vpn-replacement) |  |  | ✅ |
-| [Quick Access](how-to-configure-quick-access) |  |  | ✅ |
-| [Per-app access (TCP/UDP)](how-to-configure-per-app-access) |  |  | ✅ |
-| [App Discovery](how-to-application-discovery) |  |  | ✅ |
-| [Shadow AI discovery](concept-shadow-ai-discovery) |  | ✅ |  |
-| [Private Domain Name System (DNS)](concept-private-name-resolution) |  |  | ✅ |
-| [Single sign-on across all private apps](how-to-configure-kerberos-sso) |  |  | ✅ |
-| [Marketplace availability (Preview)](how-to-configure-connectors) |  |  | ✅ |
-| [Private network connector multicloud support (Preview)](how-to-configure-connectors) |  |  | ✅ |
-| [Network controls for agents²](how-to-secure-web-ai-gateway-agents) |  | ✅ |  |
+| [Windows client](how-to-install-windows-client.md) | ✅ | ✅ | ✅ |
+| [macOS client](how-to-install-macos-client.md) | ✅ | ✅ | ✅ |
+| Mobile client ([iOS](how-to-install-ios-client.md), [Android](how-to-install-android-client.md)) | ✅ | ✅ | ✅ |
+| [Traffic logs (Preview)](how-to-view-traffic-logs.md) | ✅ | ✅ | ✅ |
+| [Remote network (branch connectivity)](concept-remote-network-connectivity.md) | ✅ | ✅ |  |
+| [Direct Microsoft services connectivity](how-to-manage-microsoft-profile.md) | ✅ |  |  |
+| [Universal Tenant Restrictions](how-to-universal-tenant-restrictions.md) | ✅ |  |  |
+| [Compliant network check](how-to-compliant-network.md) | ✅ |  |  |
+| [Source IP restoration](how-to-source-ip-restoration.md) | ✅ |  |  |
+| [Microsoft 365 Enriched logs](how-to-view-enriched-logs.md) | ✅ |  |  |
+| [Universal Conditional Access (CA)](concept-universal-conditional-access.md) | ✅ | ✅ |  |
+| [Context-aware network security](concept-internet-access.md) |  | ✅ |  |
+| [Web category filtering](how-to-configure-web-content-filtering.md) |  | ✅ |  |
+| [Fully qualified domain name (FQDN) filtering](how-to-configure-web-content-filtering.md) |  | ✅ |  |
+| [TLS inspection](tutorial-internet-access-tls-inspection.md) |  | ✅ |  |
+| [Threat intelligence](how-to-configure-threat-intelligence.md) |  | ✅ |  |
+| [Prompt injection protection](how-to-ai-prompt-injection-protection.md) |  | ✅ |  |
+| [Data Loss Prevention](how-to-network-content-filtering.md) |  | ✅ |  |
+| [Universal Continuous Access Evaluation (CAE)](concept-universal-continuous-access-evaluation.md) | ✅ | ✅ | ✅ |
+| [VPN replacement with an identity-centric ZTNA](tutorial-private-access-vpn-replacement.md) |  |  | ✅ |
+| [Quick Access](how-to-configure-quick-access.md) |  |  | ✅ |
+| [Per-app access (TCP/UDP)](how-to-configure-per-app-access.md) |  |  | ✅ |
+| [App Discovery](how-to-application-discovery.md) |  |  | ✅ |
+| [Shadow AI discovery](concept-shadow-ai-discovery.md) |  | ✅ |  |
+| [Private Domain Name System (DNS)](concept-private-name-resolution.md) |  |  | ✅ |
+| [Single sign-on across all private apps](how-to-configure-kerberos-sso.md) |  |  | ✅ |
+| [Marketplace availability (Preview)](how-to-configure-connectors.md) |  |  | ✅ |
+| [Private network connector multicloud support (Preview)](how-to-configure-connectors.md) |  |  | ✅ |
+| [Network controls for agents²](how-to-secure-web-ai-gateway-agents.md) |  | ✅ |  |
 
-¹ Included in [Microsoft Entra Suite](../fundamentals/try-microsoft-entra-suite#what-is-the-microsoft-entra-suite).
+¹ Included in [Microsoft Entra Suite](../fundamentals/try-microsoft-entra-suite.md#what-is-the-microsoft-entra-suite).
 
-² Network controls for agents requires a [Microsoft Agent 365](/en-us/microsoft-agent-365/overview) license.
+² Network controls for agents requires a [Microsoft Agent 365](https://learn.microsoft.com/en-us/microsoft-agent-365/overview) license.
 
 **Remote Network licensing**
 
-The remote network (branch connectivity) feature is included in both the Microsoft Entra ID P1 license for Microsoft traffic, and the Microsoft Entra Internet Access license for Internet Traffic (coming soon). You must have a combined total of at least 50 licenses from Microsoft Entra ID P1 and Microsoft Entra Internet Access to enable remote network connectivity. For details on how much bandwidth is allocated, see [Understand remote network connectivity](concept-remote-network-connectivity#what-is-the-bandwidth-allocation-for-each-tenant). For more information about remote networks, see [How to create a remote network with Global Secure Access](how-to-create-remote-networks).
+The remote network (branch connectivity) feature is included in both the Microsoft Entra ID P1 license for Microsoft traffic, and the Microsoft Entra Internet Access license for Internet Traffic (coming soon). You must have a combined total of at least 50 licenses from Microsoft Entra ID P1 and Microsoft Entra Internet Access to enable remote network connectivity. For details on how much bandwidth is allocated, see [Understand remote network connectivity](concept-remote-network-connectivity.md#what-is-the-bandwidth-allocation-for-each-tenant). For more information about remote networks, see [How to create a remote network with Global Secure Access](how-to-create-remote-networks.md).

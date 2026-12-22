@@ -45,7 +45,7 @@ Use the integration of Microsoft Entra activity logs and Azure Monitor to perfor
 - Compare your Microsoft Entra sign-in logs against security logs published by Microsoft Defender for Cloud.
 - Troubleshoot performance bottlenecks on your application's sign-in page by correlating application performance data from Azure Application Insights.
 - Analyze the Identity Protection risky users and risk detections logs to detect threats in your environment.
-- Identify sign-ins from applications still using the Active Directory Authentication Library (ADAL) for authentication. [Learn about the ADAL end-of-support plan.](../../identity-platform/msal-migration)
+- Identify sign-ins from applications still using the Active Directory Authentication Library (ADAL) for authentication. [Learn about the ADAL end-of-support plan.](../../identity-platform/msal-migration.md)
 
 Note
 
@@ -57,17 +57,17 @@ To use this feature, you need:
 
 - An Azure subscription. If you don't have an Azure subscription, you can [sign up for a free trial](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 
-- At least the [Security Administrator](../role-based-access-control/permissions-reference#security-administrator) role in the Microsoft Entra tenant.
+- At least the [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator) role in the Microsoft Entra tenant.
 
-- A **Log Analytics workspace** in your Azure subscription. Learn how to [create a Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace).
+- A **Log Analytics workspace** in your Azure subscription. Learn how to [create a Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace).
 
-- Permission to access data in a Log Analytics workspace. See [Manage access to log data and workspaces in Azure Monitor](/en-us/azure/azure-monitor/logs/manage-access) for information on the different permission options and how to configure permissions.
+- Permission to access data in a Log Analytics workspace. See [Manage access to log data and workspaces in Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/manage-access) for information on the different permission options and how to configure permissions.
 
 ## Create a Log Analytics workspace
 
-A Log Analytics workspace allows you to collect data based on a variety or requirements, such as geographic location of the data, subscription boundaries, or access to resources. Learn how to [create a Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace).
+A Log Analytics workspace allows you to collect data based on a variety or requirements, such as geographic location of the data, subscription boundaries, or access to resources. Learn how to [create a Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace).
 
-To learn how to set up a Log Analytics workspace for Azure resources outside of Microsoft Entra ID, see [Collect and view resource logs for Azure Monitor](/en-us/azure/azure-monitor/essentials/diagnostic-settings).
+To learn how to set up a Log Analytics workspace for Azure resources outside of Microsoft Entra ID, see [Collect and view resource logs for Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings).
 
 ## Send logs to Azure Monitor
 
@@ -77,15 +77,15 @@ Tip
 
 Steps in this article might vary slightly based on the portal you start from.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Diagnostic settings**. You can also select **Export Settings** from either the **Audit Logs** or **Sign-ins** page.
 3. Select **+ Add diagnostic setting** to create a new integration or select **Edit setting** for an existing integration.
 4. Enter a **Diagnostic setting name**. If you're editing an existing integration, you can't change the name.
-5. Select the log categories that you want to stream. For a description of each log category, see [What are the identity logs you can stream to an endpoint](concept-log-monitoring-integration-options-considerations).
+5. Select the log categories that you want to stream. For a description of each log category, see [What are the identity logs you can stream to an endpoint](concept-log-monitoring-integration-options-considerations.md).
 6. Under **Destination Details** select the **Send to Log Analytics workspace** check box.
 7. Select the appropriate **Subscription** and **Log Analytics workspace** from the menus.
 8. Select the **Save** button.
 
-    ![Screenshot of the diagnostics settings with some destination details shown.](media/howto-integrate-activity-logs-with-azure-monitor-logs/diagnostic-settings-log-analytics-workspace.png)
+    ![Screenshot of the diagnostics settings with some destination details shown.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-integrate-activity-logs-with-azure-monitor-logs/diagnostic-settings-log-analytics-workspace.png)
 
-    For more information about when logs start appearing in your Log Analytics workspace, see [Diagnostic settings in Azure Monitor](/en-us/azure/azure-monitor/platform/diagnostic-settings#time-before-telemetry-gets-to-destination).
+    For more information about when logs start appearing in your Log Analytics workspace, see [Diagnostic settings in Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/platform/diagnostic-settings#time-before-telemetry-gets-to-destination).

@@ -63,8 +63,8 @@ To view the Global Secure Access dashboard, you must have:
 
 To access the dashboard:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
-2. Browse to **Global Secure Access** &gt; **Dashboard**. [![Screenshot of the Microsoft Entra admin center, with the Dashboard navigation link highlighted.](media/concept-traffic-dashboard/traffic-dashboard.png)](media/concept-traffic-dashboard/traffic-dashboard.png#lightbox)
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+2. Browse to **Global Secure Access** &gt; **Dashboard**. [![Screenshot of the Microsoft Entra admin center, with the Dashboard navigation link highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/traffic-dashboard.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/traffic-dashboard.png#lightbox)
 
 ## Global Secure Access snapshot
 
@@ -75,11 +75,11 @@ This widget summarizes the number of users and devices using the service and the
 - **Destinations**: The number of distinct destinations seen in the last 24 hours. The data uses fully qualified domain names (FQDNs) and IP addresses.
 - **Agents**: The number of distinct agents seen in the last 24 hours. The data uses the *agent ID* or *agent name*.
 
-[![Screenshot of the Global Secure Access snapshot widget.](media/concept-traffic-dashboard/snapshot-widget.png)](media/concept-traffic-dashboard/snapshot-widget.png#lightbox)
+[![Screenshot of the Global Secure Access snapshot widget.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/snapshot-widget.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/snapshot-widget.png#lightbox)
 
 The **Global Secure Access snapshot** defaults to showing all types of traffic, but you can change the filter to show Internet Access, Private Access, or Microsoft traffic.
 
-[![Screenshot of the Global Secure Access snapshot widget with the filter open.](media/concept-traffic-dashboard/snapshot-filter.png)](media/concept-traffic-dashboard/snapshot-filter.png#lightbox)
+[![Screenshot of the Global Secure Access snapshot widget with the filter open.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/snapshot-filter.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/snapshot-filter.png#lightbox)
 
 ## Alerts and notifications
 
@@ -92,7 +92,7 @@ This widget provides the following alerts:
 - **Token and device inconsistency**: The original token is used on a different device.
 - **Web content blocked**: Access to the website is blocked.
 
-[![Screenshot of the alerts and notifications widget showing two alert types.](media/concept-traffic-dashboard/dashboard-alerts-notifications.png)](media/concept-traffic-dashboard/dashboard-alerts-notifications.png#lightbox)
+[![Screenshot of the alerts and notifications widget showing two alert types.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/dashboard-alerts-notifications.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/dashboard-alerts-notifications.png#lightbox)
 
 Select the link next to the alert name to go to a related page with more information.
 
@@ -110,7 +110,7 @@ Select the **Display by** filter to view the following usage categories:
 
 The time period defaults to the previous month, but you can change the time period to the last 24 hours or last week.
 
-[![Screenshot of the usage profiling widget.](media/concept-traffic-dashboard/dashboard-usage-profiling.png)](media/concept-traffic-dashboard/dashboard-usage-profiling.png#lightbox)
+[![Screenshot of the usage profiling widget.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/dashboard-usage-profiling.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/dashboard-usage-profiling.png#lightbox)
 
 Select the **View details** button or select a particular point on the graph to view the usage profile details on the selected data set. Select a date on the usage profile details to view the traffic logs for that date.
 
@@ -124,7 +124,7 @@ The top-used destinations list includes all types of traffic and sorts by the nu
 - **Bytes sent**: The destinations (IP address) with the highest number of bytes sent, showing the total number of bytes sent in the last 24 hours.
 - **Bytes received**: The destinations (IP address) with the highest number of bytes received, showing the total number of bytes received in the last 24 hours.
 
-[![Screenshot of the top destinations widget with the number of transactions field highlighted.](media/concept-traffic-dashboard/top-destinations.png)](media/concept-traffic-dashboard/top-destinations.png#lightbox)
+[![Screenshot of the top destinations widget with the number of transactions field highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/top-destinations.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/top-destinations.png#lightbox)
 
 Change the results to show all traffic or filter by Internet Access, Private Access, or Microsoft traffic.
 
@@ -140,7 +140,7 @@ Global Secure Access provides visibility into the number of users and devices th
 - **Users**: The number of distinct user sign-ins to other tenants in the last 24 hours.
 - **Devices**: The number of distinct devices that signed in to other tenants in the last 24 hours.
 
-[![Screenshot of the cross-tenant access widget.](media/concept-traffic-dashboard/cross-tenant-access.png)](media/concept-traffic-dashboard/cross-tenant-access.png#lightbox)
+[![Screenshot of the cross-tenant access widget.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/cross-tenant-access.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/cross-tenant-access.png#lightbox)
 
 Select **Configure tenant restrictions** to go to the **Session management** area of Global Secure Access, where you can check the settings of your tenant restrictions.
 
@@ -156,7 +156,7 @@ The widget defaults to showing blocked and allowed traffic, but you can use the 
 
 Select **View all web categories** to view more details about your network traffic.
 
-[![Screenshot of the traffic categories accessed by users and devices.](media/concept-traffic-dashboard/web-content-filtering.png)](media/concept-traffic-dashboard/web-content-filtering.png#lightbox)
+[![Screenshot of the traffic categories accessed by users and devices.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/web-content-filtering.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/web-content-filtering.png#lightbox)
 
 ## Device status
 
@@ -165,19 +165,19 @@ The **Device status** widgets display the active and inactive devices that you d
 - **Active devices**: The number of distinct device IDs seen in the last 24 hours and the percentage change during that time.
 - **Inactive devices**: The number of distinct device IDs that the service saw in the last seven days, but not during the last 24 hours. The widget also shows the percentage change during the last 24 hours.
 
-[![Screenshot of the device status widgets.](media/concept-traffic-dashboard/device-status.png)](media/concept-traffic-dashboard/device-status.png#lightbox)
+[![Screenshot of the device status widgets.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/device-status.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/device-status.png#lightbox)
 
 ## Top used cloud applications
 
 The **Top used cloud applications** widget shows the most used cloud applications. By default, the widget shows **All** cloud applications, but you can filter to show only the top used **Generative AI** applications.
 
-[![Screenshot of the Top used cloud applications widget. The All tab and the Generative AI tab are both sorted by the number of transactions.](media/concept-traffic-dashboard/top-used-cloud-applications.png)](media/concept-traffic-dashboard/top-used-cloud-applications.png#lightbox)
+[![Screenshot of the Top used cloud applications widget. The All tab and the Generative AI tab are both sorted by the number of transactions.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/top-used-cloud-applications.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/top-used-cloud-applications.png#lightbox)
 
 ## Cloud applications status
 
 The **Cloud applications status** widget displays the total number of cloud applications accessed by users and devices. The widget also shows the number of generative AI applications, and the total number of high-risk applications accessed.
 
-[![Screenshot of the Cloud applications status widget showing the total cloud applications, the total Generative AI applications, and the total at-risk applications.](media/concept-traffic-dashboard/total-cloud-widget.png)](media/concept-traffic-dashboard/total-cloud-widget.png#lightbox)
+[![Screenshot of the Cloud applications status widget showing the total cloud applications, the total Generative AI applications, and the total at-risk applications.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/total-cloud-widget.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/total-cloud-widget.png#lightbox)
 
 ## Network activity by location (preview)
 
@@ -189,7 +189,7 @@ The **Map view** is an interactive map that shows user, device, connection, tran
 - Operational intelligence: Diagnose ISP-related issues and optimize routing decisions.
 - Compliance support: Meet location-based regulatory requirements, such as regional data protection or data residency policies.
 
-[![Screenshot of the Network activity by location widget. One location is expanded to show more details.](media/concept-traffic-dashboard/network-activity-location.png)](media/concept-traffic-dashboard/network-activity-location.png#lightbox)
+[![Screenshot of the Network activity by location widget. One location is expanded to show more details.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/network-activity-location.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/network-activity-location.png#lightbox)
 
 The **Simplified view** displays per-country telemetry in a detailed table. Select a **Country** from the table to open the connection logs filtered by that country.
 
@@ -197,10 +197,10 @@ The **Simplified view** displays per-country telemetry in a detailed table. Sele
 
 The **Alerts** widget shows a chart of alert counts by type and severity.
 
-[![Screenshot of the Alerts widget showing alerts from the last month.](media/concept-traffic-dashboard/alerts-widget.png)](media/concept-traffic-dashboard/alerts-widget.png#lightbox)
+[![Screenshot of the Alerts widget showing alerts from the last month.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/alerts-widget.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/alerts-widget.png#lightbox)
 
 ## No data available
 
-If your dashboard shows the **No data available** message, you need to onboard your tenant or configure the required settings to get data to appear on the dashboard. If you see this message, review the [Get started](quickstart-access-admin-center) guide to onboard your tenant.
+If your dashboard shows the **No data available** message, you need to onboard your tenant or configure the required settings to get data to appear on the dashboard. If you see this message, review the [Get started](quickstart-access-admin-center.md) guide to onboard your tenant.
 
-[![Screenshot of a widget with no data available.](media/concept-traffic-dashboard/no-data-available.png)](media/concept-traffic-dashboard/no-data-available.png#lightbox)
+[![Screenshot of a widget with no data available.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/no-data-available.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-traffic-dashboard/no-data-available.png#lightbox)

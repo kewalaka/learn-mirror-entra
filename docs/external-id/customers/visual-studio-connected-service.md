@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Get Started with the Microsoft identity platform Visual Studio's Connected Services - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 Integrating identity management solutions into your organizational and customer-facing applications is essential for securing resources and customer data. Visual Studio's Connected Services allow you to quickly integrate the Microsoft identity platform into your ASP.NET web apps and configure sign-in experiences, all within Visual Studio. This article provides details of using Visual Studio's Connected Services feature for Microsoft Entra ID.
 
@@ -41,7 +41,7 @@ Integrating identity management solutions into your organizational and customer-
 
 - [**Visual Studio 2022**](https://visualstudio.microsoft.com/downloads/) with the ASP.NET and web development workload installed.
 - A **Microsoft Entra tenant**(workforce or external). If you don’t have one, choose from the following methods:
-    - [Create a new tenant](how-to-create-external-tenant-portal) in the Microsoft Entra admin center.
+    - [Create a new tenant](how-to-create-external-tenant-portal.md) in the Microsoft Entra admin center.
     - Use an Azure account with an active subscription. If you don't have one, [create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - The account you use must have permissions to manage applications in your tenant. Any of the following Microsoft Entra roles have the required permissions:
     - Application Administrator
@@ -60,13 +60,13 @@ If you’re creating your app from an empty project template in Visual Studio or
 1. Open the solutions explorer and select **Connected Services**.
 2. When the Connected Services pane opens on Visual Studio, select **Add a service dependency** or use the + icon.
 
-    ![Screenshot showing the Connected Services pane on Visual Studio.](media/visual-studio-connected-service/add-service-dependency.png)
+    ![Screenshot showing the Connected Services pane on Visual Studio.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-connected-service/add-service-dependency.png)
 3. From the dropdown list, select **Microsoft identity platform**. You can use the search tab if needed.
 
-    ![Screenshot showing Microsoft identity platform and other service dependencies on Visual Studio.](media/visual-studio-connected-service/microsoft-identity-platform-service-dependency.png)
+    ![Screenshot showing Microsoft identity platform and other service dependencies on Visual Studio.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-connected-service/microsoft-identity-platform-service-dependency.png)
 4. Microsoft identity platform shows under service dependencies in the Connected Services pane, as shown:
 
-    ![Screenshot showing Microsoft identity platform successfully connected as a service dependency on Visual Studio.](media/visual-studio-connected-service/microsoft-identity-platform-connected.png)
+    ![Screenshot showing Microsoft identity platform successfully connected as a service dependency on Visual Studio.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-connected-service/microsoft-identity-platform-connected.png)
 
 ## Install required components
 
@@ -74,7 +74,7 @@ To use Microsoft identity platform in your project, you need to install the **do
 
 If you don't have the dotnet msidentity tool installed on your device, Visual Studio prompts you to install it, as shown:
 
-![Screenshot showing a Visual Studio prompt to install the dotnet msidentity tool](media/visual-studio-connected-service/dotnet-msidentity-tool-installation-prompt.png)
+![Screenshot showing a Visual Studio prompt to install the dotnet msidentity tool](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-connected-service/dotnet-msidentity-tool-installation-prompt.png)
 
 You can install the dotnet msidentity tool from your command line by running:
 
@@ -90,21 +90,21 @@ The Microsoft identity platform connected service allows you to configure applic
 
 1. In the top right section, sign in to your Microsoft account. If you have multiple accounts, select the account with the tenant where you’d like to register your application.
 
-    ![Screenshot showing the Visual Studio window where you configure the application to use Microsoft identity platform.](media/visual-studio-connected-service/configure-application-to-use-microsoft-identity-platform.png)
+    ![Screenshot showing the Visual Studio window where you configure the application to use Microsoft identity platform.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-connected-service/configure-application-to-use-microsoft-identity-platform.png)
 2. Once you're signed in, you see a list of applications registered in your tenant; with the application’s display name, client ID, and date created.
 3. If you're yet to create an app registration in the Microsoft Entra admin center, select **Create new**. Choose the tenant where you’d like to create the application and provide a display name, such as sample-web-app and Select **Register**. You can change the application's display name later.
 
-    ![Screenshot showing the Visual Studio window where you register a new application.](media/visual-studio-connected-service/register-new-application.png)
+    ![Screenshot showing the Visual Studio window where you register a new application.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-connected-service/register-new-application.png)
 4. The application you created now shows in the list. Select it and choose **Next.**
 
-    ![Screenshot showing a list of app registrations in your tenant.](media/visual-studio-connected-service/app-registrations-list.png)
+    ![Screenshot showing a list of app registrations in your tenant.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-connected-service/app-registrations-list.png)
 5. On the next screen, you can configure your app's permissions to access Microsoft Graph or other APIs. Select **Next** to complete the configuration later if you don't have the information yet.
 6. A screen with the summary of the changes being made to your project appears. Select **Finish** to complete the process.
 
-    ![Screenshot showing a list of the changes being made to your project.](media/visual-studio-connected-service/summary-of-changes-to-the-project.png)
+    ![Screenshot showing a list of the changes being made to your project.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-connected-service/summary-of-changes-to-the-project.png)
 7. A Dependency configuration progress screen showing the actual changes being in your project appears, as shown. Once successful, select **Close**.
 
-    ![Screenshot showing the dependency configuration progress.](media/visual-studio-connected-service/dependency-configuration-progress.png)
+    ![Screenshot showing the dependency configuration progress.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-connected-service/dependency-configuration-progress.png)
 
 ## [Optional]: Configure permissions to access a web API
 
@@ -112,7 +112,7 @@ The Microsoft identity platform connected service allows you to optionally add p
 
 If you want to modify it, such as to add support for an API such as Microsoft Graph, select the three dots on the Microsoft identity platform service dependency, and then choose **Edit dependency**. You can repeat the steps and add the APIs that you want to grant access to.
 
-![Screenshot showing the window that allows you to add permissions to access Microsoft Graph or any other web API.](media/visual-studio-connected-service/configure-additional-api-permissions.png)
+![Screenshot showing the window that allows you to add permissions to access Microsoft Graph or any other web API.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-connected-service/configure-additional-api-permissions.png)
 
 ## Run and test the app
 
@@ -120,13 +120,13 @@ To run the sample application, follow these steps:
 
 1. Navigate to Visual Studio’s top navigation bar and select **Debug &gt; Start Without Debugging** to start building your application, as shown:
 
-    ![Screenshot showing a sample application building on Visual Studio.](media/visual-studio-connected-service/build-sample-application.png)
+    ![Screenshot showing a sample application building on Visual Studio.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-connected-service/build-sample-application.png)
 2. Once your build is complete, a new browser window opens at https://localhost:7142.
 3. Depending on what your application does, Microsoft Entra ID will redirect you to perform the required action. For our sample application, the app prompts you to complete the sign-up and sign-in process as shown:
 
-    ![Screenshot showing a sample application integrated with Microsoft identity platform running on Visual Studio.](media/visual-studio-connected-service/sample-app-running.png)
+    ![Screenshot showing a sample application integrated with Microsoft identity platform running on Visual Studio.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-connected-service/sample-app-running.png)
 
 ### Related content
 
-- [Add sign-in with Microsoft to an ASP.NET web app](../../identity-platform/quickstart-v2-aspnet-webapp)
-- [Visual Studio Code extension for Microsoft Entra External ID](visual-studio-code-extension)
+- [Add sign-in with Microsoft to an ASP.NET web app](../../identity-platform/quickstart-v2-aspnet-webapp.md)
+- [Visual Studio Code extension for Microsoft Entra External ID](visual-studio-code-extension.md)

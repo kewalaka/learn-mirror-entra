@@ -35,13 +35,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 In this article, you'll learn how to create a Microsoft Entra application and service principal that can be used with role-based access control (RBAC). When you register a new application in Microsoft Entra ID, a service principal is automatically created for the app registration. The service principal is the app's identity in the Microsoft Entra tenant. Access to resources is restricted by the roles assigned to the service principal, giving you control over which resources can be accessed and at which level. For security reasons, it's always recommended to use service principals with automated tools rather than allowing them to sign in with a user identity.
 
-This example is applicable for line-of-business applications used within one organization. You can also [use Azure PowerShell](howto-authenticate-service-principal-powershell) or the [Azure CLI](/en-us/cli/azure/create-an-azure-service-principal-azure-cli) to create a service principal.
+This example is applicable for line-of-business applications used within one organization. You can also [use Azure PowerShell](howto-authenticate-service-principal-powershell.md) or the [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/create-an-azure-service-principal-azure-cli) to create a service principal.
 
 Important
 
-Instead of creating a service principal, consider using managed identities for Azure resources for your application identity. If your code runs on a service that supports managed identities and accesses resources that support Microsoft Entra authentication, managed identities are a better option for you. To learn more about managed identities for Azure resources, including which services currently support it, see [What is managed identities for Azure resources?](../identity/managed-identities-azure-resources/overview).
+Instead of creating a service principal, consider using managed identities for Azure resources for your application identity. If your code runs on a service that supports managed identities and accesses resources that support Microsoft Entra authentication, managed identities are a better option for you. To learn more about managed identities for Azure resources, including which services currently support it, see [What is managed identities for Azure resources?](../identity/managed-identities-azure-resources/overview.md).
 
-For more information on the relationship between app registration, application objects, and service principals, read [Application and service principal objects in Microsoft Entra ID](app-objects-and-service-principals).
+For more information on the relationship between app registration, application objects, and service principals, read [Application and service principal objects in Microsoft Entra ID](app-objects-and-service-principals.md).
 
 ## Prerequisites
 
@@ -52,18 +52,18 @@ To register an application in your Microsoft Entra tenant, you need:
 
 ## Register an application with Microsoft Entra ID and create a service principal
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations** then select **New registration**.
 3. Give the application a name, such as *example-app*.
 4. Under **Supported account types**, select *Accounts in this organizational directory only*.
 5. Under **Redirect URI**, select **Web** for the type of application you want to create. Enter the URI where the access token is sent to.
 6. Select **Register**.
 
-    ![Screenshot showing the application registration page.](media/howto-create-service-principal-portal/create-app.png)
+    ![Screenshot showing the application registration page.](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-create-service-principal-portal/create-app.png)
 
 ## Assign a role to the application
 
-To access resources in your subscription, you must assign a role to the application. This needs to be done through the Azure portal. Decide which role offers the right permissions for the application. To learn about the available roles, see [Azure built-in roles](/en-us/azure/role-based-access-control/built-in-roles).
+To access resources in your subscription, you must assign a role to the application. This needs to be done through the Azure portal. Decide which role offers the right permissions for the application. To learn about the available roles, see [Azure built-in roles](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles).
 
 You can set the scope at the level of the subscription, resource group, or resource. Permissions are inherited to lower levels of scope.
 
@@ -77,7 +77,7 @@ You can set the scope at the level of the subscription, resource group, or resou
 8. Select **Select members**. By default, Microsoft Entra applications aren't displayed in the available options. To find your application, search for it by name.
 9. Select the **Select** button, then select **Review + assign**.
 
-    ![Screenshot showing role assignment, and highlighting how to add members.](media/howto-create-service-principal-portal/add-role-assignment.png)
+    ![Screenshot showing role assignment, and highlighting how to add members.](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-create-service-principal-portal/add-role-assignment.png)
 
 Your service principal is set up. You can start using it to run your scripts or apps. To manage your service principal (permissions, user consented permissions, see which users have consented, review permissions, see sign in information, and more), go to **Enterprise applications**.
 
@@ -105,17 +105,17 @@ To upload the certificate file:
 3. Select **Certificates**, then select **Upload certificate** and then select the certificate file to upload.
 4. Select **Add**. Once the certificate is uploaded, the thumbprint, start date, and expiration values are displayed.
 
-After registering the certificate with your application in the application registration portal, enable the [confidential client application](authentication-flows-app-scenarios#single-page-public-client-and-confidential-client-applications) code to use the certificate.
+After registering the certificate with your application in the application registration portal, enable the [confidential client application](authentication-flows-app-scenarios.md#single-page-public-client-and-confidential-client-applications) code to use the certificate.
 
 ### Option 2: Testing only: Create and upload a self-signed certificate
 
-Optionally, you can create a self-signed certificate for *testing purposes only*. To create a self-signed certificate, open Windows PowerShell and run [New-SelfSignedCertificate](/en-us/powershell/module/pki/new-selfsignedcertificate) with the following parameters to create the certificate in the user certificate store on your computer:
+Optionally, you can create a self-signed certificate for *testing purposes only*. To create a self-signed certificate, open Windows PowerShell and run [New-SelfSignedCertificate](https://learn.microsoft.com/en-us/powershell/module/pki/new-selfsignedcertificate) with the following parameters to create the certificate in the user certificate store on your computer:
 
 ```powershell
 $cert=New-SelfSignedCertificate -Subject "CN=DaemonConsoleCert" -CertStoreLocation "Cert:\CurrentUser\My"  -KeyExportPolicy Exportable -KeySpec Signature
 ```
 
-Export this certificate to a file using the [Manage User Certificate](/en-us/dotnet/framework/wcf/feature-details/how-to-view-certificates-with-the-mmc-snap-in) MMC snap-in accessible from the Windows Control Panel.
+Export this certificate to a file using the [Manage User Certificate](https://learn.microsoft.com/en-us/dotnet/framework/wcf/feature-details/how-to-view-certificates-with-the-mmc-snap-in) MMC snap-in accessible from the Windows Control Panel.
 
 1. Select **Run** from the **Start** menu, and then enter **certmgr.msc**. The Certificate Manager tool for the current user appears.
 2. To view your certificates, under **Certificates - Current User** in the left pane, expand the **Personal** directory.
@@ -129,7 +129,7 @@ To upload the certificate:
 3. Select **Certificates**, then select **Upload certificate** and then select the certificate (an existing certificate or the self-signed certificate you exported).
 4. Select **Add**.
 
-After registering the certificate with your application in the application registration portal, enable the [confidential client application](authentication-flows-app-scenarios#single-page-public-client-and-confidential-client-applications) code to use the certificate.
+After registering the certificate with your application in the application registration portal, enable the [confidential client application](authentication-flows-app-scenarios.md#single-page-public-client-and-confidential-client-applications) code to use the certificate.
 
 ### Option 3: Create a new client secret
 
@@ -145,7 +145,7 @@ Once you've saved the client secret, the value of the client secret is displayed
 
 ## Configure access policies on resources
 
-You might need to configure extra permissions on resources that your application needs to access. For example, you must also [update a key vault's access policies](/en-us/azure/key-vault/general/security-features#privileged-access) to give your application access to keys, secrets, or certificates.
+You might need to configure extra permissions on resources that your application needs to access. For example, you must also [update a key vault's access policies](https://learn.microsoft.com/en-us/azure/key-vault/general/security-features#privileged-access) to give your application access to keys, secrets, or certificates.
 
 To configure access policies:
 
@@ -154,4 +154,4 @@ To configure access policies:
 3. Select **Add access policy**, then select the key, secret, and certificate permissions you want to grant your application. Select the service principal you created previously.
 4. Select **Add** to add the access policy, then select **Save**.
 
-    ![Add access policy](media/howto-create-service-principal-portal/add-access-policy.png)
+    ![Add access policy](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-create-service-principal-portal/add-access-policy.png)

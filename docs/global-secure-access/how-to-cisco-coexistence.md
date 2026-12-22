@@ -41,7 +41,7 @@ Learn how to deploy Global Secure Access and Cisco Umbrella, with DNS security o
 
 Note
 
-These scenarios feature DNS security only. If you want to include Cisco's Secure Web Gateway, see the coexistence configurations in the [Cisco Secure Access guide](how-to-cisco-secure-access-coexistence).
+These scenarios feature DNS security only. If you want to include Cisco's Secure Web Gateway, see the coexistence configurations in the [Cisco Secure Access guide](how-to-cisco-secure-access-coexistence.md).
 
 ## Scenarios
 
@@ -59,10 +59,10 @@ This guide covers the following coexistence scenarios:
 
 To configure Global Secure Access:
 
-1. **Enable or disable traffic forwarding profiles** for your Microsoft Entra tenant. See [Global Secure Access traffic forwarding profiles](concept-traffic-forwarding).
-2. **Install and configure the Microsoft Entra private network connector** for Private Access applications. See [How to configure connectors](how-to-configure-connectors).
-3. **Configure Quick Access** to private resources and set up Private DNS and DNS suffixes. See [How to configure Quick Access](how-to-configure-quick-access).
-4. **Install and configure the Global Secure Access client** on end-user devices. See [Global Secure Access clients](concept-clients).
+1. **Enable or disable traffic forwarding profiles** for your Microsoft Entra tenant. See [Global Secure Access traffic forwarding profiles](concept-traffic-forwarding.md).
+2. **Install and configure the Microsoft Entra private network connector** for Private Access applications. See [How to configure connectors](how-to-configure-connectors.md).
+3. **Configure Quick Access** to private resources and set up Private DNS and DNS suffixes. See [How to configure Quick Access](how-to-configure-quick-access.md).
+4. **Install and configure the Global Secure Access client** on end-user devices. See [Global Secure Access clients](concept-clients.md).
 
 Note
 
@@ -72,7 +72,7 @@ Private Network Connectors are required for Private Access applications.
 
 To configure Cisco Umbrella:
 
-1. **Provision users and groups.** Integration with Microsoft Entra ID is recommended. See Microsoft Entra ID SAML configuration guide for [Umbrella](/en-us/entra/identity/saas-apps/cisco-umbrella-tutorial) or [Cisco Secure Access](https://docs.sse.cisco.com/sse-user-guide/docs/manage-users-and-groups).
+1. **Provision users and groups.** Integration with Microsoft Entra ID is recommended. See Microsoft Entra ID SAML configuration guide for [Umbrella](../identity/saas-apps/cisco-umbrella-tutorial.md) or [Cisco Secure Access](https://docs.sse.cisco.com/sse-user-guide/docs/manage-users-and-groups).
 2. **Create a policy to block a destination or content for testing.** For detailed information, see [Umbrella policies](https://docs.umbrella.com/deployment-umbrella/docs/create-and-apply-policies) or [Cisco Secure Access Internet Access Rules documentation](https://docs.sse.cisco.com/sse-user-guide/docs/manage-internet-access-rules).
 3. **Deploy and install the Cisco Secure Client.**
 
@@ -279,4 +279,4 @@ Replace `<quickaccessapplicationid>` with the application ID of your Quick Acces
 
 Note
 
-For troubleshooting health check failures, see [Troubleshoot the Global Secure Access client: Health check](troubleshoot-global-secure-access-client-diagnostics-health-check).
+For troubleshooting health check failures, see [Troubleshoot the Global Secure Access client: Health check](troubleshoot-global-secure-access-client-diagnostics-health-check.md).

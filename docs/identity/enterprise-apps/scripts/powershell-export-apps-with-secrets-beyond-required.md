@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This PowerShell script example exports all app registrations' secrets and certificates expiring beyond a required period. It performs this task for the specified apps from your directory. The script runs non-interactively. The output is saved in a CSV file.
 
-If you don't have an [Azure subscription](/en-us/azure/guides/developer/azure-developer-guide#understanding-accounts-subscriptions-and-billing), create an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
+If you don't have an [Azure subscription](https://learn.microsoft.com/en-us/azure/guides/developer/azure-developer-guide#understanding-accounts-subscriptions-and-billing), create an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
 
 ## Sample script
 
@@ -205,10 +205,10 @@ $Logs | Export-Csv $Path -NoTypeInformation -Encoding UTF8
 
 This script is working non-interactively. The admin using it needs to change the values in the "#PARAMETERS TO CHANGE" section. They need to enter their own App ID, Application Secret, and Tenant Name. They also need to specify the period for the apps' credentials expiration. Finally, they need to set the path where the CSV is exported.
 
-This script uses the [Client_Credential Oauth Flow](../../../identity-platform/v2-oauth2-client-creds-grant-flow) The function "RefreshToken" builds the access token based on the values of the parameters modified by the admin.
+This script uses the [Client_Credential Oauth Flow](../../../identity-platform/v2-oauth2-client-creds-grant-flow.md) The function "RefreshToken" builds the access token based on the values of the parameters modified by the admin.
 
 The "Add-Member" command is responsible for creating the columns in the CSV file.
 
 | Command | Notes |
 | --- | --- |
-| [Invoke-WebRequest](/en-us/powershell/module/microsoft.powershell.utility/invoke-webrequest) | Sends HTTP and HTTPS requests to a web page or web service. It parses the response and returns collections of links, images, and other significant HTML elements. |
+| [Invoke-WebRequest](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-webrequest) | Sends HTTP and HTTPS requests to a web page or web service. It parses the response and returns collections of links, images, and other significant HTML elements. |

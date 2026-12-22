@@ -43,7 +43,7 @@ In this article, you learn how to integrate AWS IAM Identity Center (successor t
 
 **Note:** When using AWS Organizations, it's important to delegate another account as the Identity Center Administration account, enable the IAM Identity Center on it, and set up the Entra ID SSO with that account, not the root management account. This ensures a more secure and manageable setup.
 
-AWS IAM Identity Center is available in the following [national cloud deployments](/en-us/graph/deployments).
+AWS IAM Identity Center is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -55,9 +55,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - An AWS Organizations setup with another account delegated as the Identity Center Administration account.
 - AWS IAM Identity Center enabled on the delegated Identity Center Administration account.
@@ -69,18 +69,18 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 **Note:** Ensure you delegated another account as the Identity Center Administration account and enabled IAM Identity Center on it before proceeding with the following steps.
 
 - AWS IAM Identity Center supports **SP and IDP** initiated SSO.
-- AWS IAM Identity Center supports [**Automated user provisioning**](aws-single-sign-on-provisioning-tutorial).
+- AWS IAM Identity Center supports [**Automated user provisioning**](aws-single-sign-on-provisioning-tutorial.md).
 
 ## Add AWS IAM Identity Center from the gallery
 
 To configure the integration of AWS IAM Identity Center into Microsoft Entra ID, you need to add AWS IAM Identity Center from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **AWS IAM Identity Center** in the search box.
 4. Select **AWS IAM Identity Center** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for AWS IAM Identity Center
 
@@ -99,19 +99,19 @@ To configure and test Microsoft Entra SSO with AWS IAM Identity Center, perform 
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **AWS IAM Identity Center** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. If you have **Service Provider metadata file**, on the **Basic SAML Configuration** section, perform the following steps:
 
     a. Select **Upload metadata file**.
 
     b. Select **folder logo** to select the metadata file which is explained to download in **Configure AWS IAM Identity Center SSO** section and select **Add**.
 
-    ![image2](common/browse-upload-metadata.png)
+    ![image2](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/browse-upload-metadata.png)
 
     c. Once the metadata file is successfully uploaded, the **Identifier** and **Reply URL** values get auto populated in Basic SAML Configuration section.
 
@@ -136,21 +136,21 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign-on URL. Contact [AWS IAM Identity Center Client support team](mailto:aws-sso-partners@amazon.com) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 8. AWS IAM Identity Center application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/edit-attribute.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 
     Note
 
     If ABAC is enabled in AWS IAM Identity Center, the additional attributes may be passed as session tags directly into AWS accounts.
 9. On the **Set-up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/metadataxml.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 10. On the **Set up AWS IAM Identity Center** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Screenshot shows to copy configuration appropriate URL.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration appropriate URL.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure AWS IAM Identity Center SSO
 
@@ -159,13 +159,13 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 3. In the left navigation pane, choose **Settings**.
 4. On the **Settings** page, find **Identity source**, select **Actions** pull-down menu, and select Change **identity source**.
 
-    ![Screenshot for Identity source change service.](media/aws-single-sign-on-tutorial/settings.png)
+    ![Screenshot for Identity source change service.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/aws-single-sign-on-tutorial/settings.png)
 5. On the Change identity source page, choose **External identity provider**.
 
-    ![Screenshot for selecting external identity provider section.](media/aws-single-sign-on-tutorial/external-identity-provider.png)
+    ![Screenshot for selecting external identity provider section.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/aws-single-sign-on-tutorial/external-identity-provider.png)
 6. Perform the below steps in the **Configure external identity provider** section:
 
-    ![Screenshot for download and upload metadata section.](media/aws-single-sign-on-tutorial/upload-metadata.png)
+    ![Screenshot for download and upload metadata section.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/aws-single-sign-on-tutorial/upload-metadata.png)
 
     a. In the **Service provider metadata** section, find **AWS SSO SAML metadata**, select **Download metadata file** to download the metadata file and save it on your computer and use this metadata file to upload on Azure portal.
 
@@ -176,7 +176,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     d. Choose **Next: Review**.
 7. In the text box, type **ACCEPT** to change the identity source.
 
-    ![Screenshot for Confirming the configuration.](media/aws-single-sign-on-tutorial/accept.png)
+    ![Screenshot for Confirming the configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/aws-single-sign-on-tutorial/accept.png)
 8. Select **Change identity source**.
 
 ### Create AWS IAM Identity Center test user
@@ -216,7 +216,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
 Note
 
-AWS IAM Identity Center also supports automatic user provisioning, you can find more details [here](aws-single-sign-on-provisioning-tutorial) on how to configure automatic user provisioning.
+AWS IAM Identity Center also supports automatic user provisioning, you can find more details [here](aws-single-sign-on-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 

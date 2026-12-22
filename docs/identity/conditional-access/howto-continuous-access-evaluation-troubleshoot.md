@@ -37,17 +37,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Administrators can monitor and troubleshoot sign in events where [continuous access evaluation (CAE)](concept-continuous-access-evaluation) is applied in multiple ways.
+Administrators can monitor and troubleshoot sign in events where [continuous access evaluation (CAE)](concept-continuous-access-evaluation.md) is applied in multiple ways.
 
 ## Continuous access evaluation sign-in reporting
 
 Administrators can monitor user sign-ins where continuous access evaluation (CAE) is applied. This information is found in the Microsoft Entra sign-in logs:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../role-based-access-control/permissions-reference#security-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../role-based-access-control/permissions-reference.md#security-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Sign-in logs**.
 3. Apply the **Is CAE Token** filter.
 
-[![Screenshot showing how to add a filter to the sign-in log to see where CAE is being applied or not.](media/howto-continuous-access-evaluation-troubleshoot/sign-ins-log-apply-filter.png)](media/howto-continuous-access-evaluation-troubleshoot/sign-ins-log-apply-filter.png#lightbox)
+[![Screenshot showing how to add a filter to the sign-in log to see where CAE is being applied or not.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/howto-continuous-access-evaluation-troubleshoot/sign-ins-log-apply-filter.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/howto-continuous-access-evaluation-troubleshoot/sign-ins-log-apply-filter.png#lightbox)
 
 From here, admins are presented with information about their user’s sign-in events. Select any sign-in to see details about the session, like which Conditional Access policies applied and if CAE enabled.
 
@@ -63,9 +63,9 @@ The continuous access evaluation insights workbook lets admins view and monitor 
 
 ### Accessing the CAE workbook template
 
-You need to complete Log Analytics integration before workbooks are shown. To learn how to stream Microsoft Entra sign-in logs to a Log Analytics workspace, see [Integrate Microsoft Entra logs with Azure Monitor logs](../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs).
+You need to complete Log Analytics integration before workbooks are shown. To learn how to stream Microsoft Entra sign-in logs to a Log Analytics workspace, see [Integrate Microsoft Entra logs with Azure Monitor logs](../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../role-based-access-control/permissions-reference#security-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../role-based-access-control/permissions-reference.md#security-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Workbooks**.
 3. Under **Public Templates**, search for **Continuous access evaluation insights**.
 
@@ -97,11 +97,11 @@ Admins can view records filtered by time range and application, and compare the 
 
 To unblock users, admins can add specific IP addresses to a trusted named location.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Named locations**. Here you can create or update trusted IP locations.
 
 Note
 
 Before adding an IP address as a trusted named location, confirm that the IP address belongs to the intended organization.
 
-For more information about named locations, see [Using the location condition](concept-assignment-network).
+For more information about named locations, see [Using the location condition](concept-assignment-network.md).

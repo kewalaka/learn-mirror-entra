@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 DirectAccess provides remote connectivity to internal resources but relies on IPv6 transition technologies, requires domain-joined Windows Enterprise clients, and grants full network-level access once connected. However, these architectural constraints don't meet the needs of modern hybrid and cloud-first environments.
 
-Microsoft Entra Private Access is a cloud-based, Zero Trust Network Access (ZTNA) solution that replaces legacy VPN and DirectAccess infrastructure. It uses the [Global Secure Access client](/en-us/entra/global-secure-access/concept-clients) and [private network connectors](/en-us/entra/global-secure-access/how-to-configure-connectors) to deliver conditional, per-app access to private resources without exposing your network to inbound connections. Migrating to Microsoft Entra Private Access reduces infrastructure complexity, strengthens your Zero Trust posture, and extends secure access to any managed or unmanaged device.
+Microsoft Entra Private Access is a cloud-based, Zero Trust Network Access (ZTNA) solution that replaces legacy VPN and DirectAccess infrastructure. It uses the [Global Secure Access client](concept-clients.md) and [private network connectors](how-to-configure-connectors.md) to deliver conditional, per-app access to private resources without exposing your network to inbound connections. Migrating to Microsoft Entra Private Access reduces infrastructure complexity, strengthens your Zero Trust posture, and extends secure access to any managed or unmanaged device.
 
 ### Technical incompatibilities between DirectAccess and Private Access
 
@@ -53,9 +53,9 @@ To ensure a successful migration, you must **fully remove** DirectAccess from ea
 
 Before you begin the migration, ensure the following requirements are met:
 
-- Microsoft Entra Private Access is enabled in your tenant. Descope the pilot user from Private Access [user assignment](/en-us/entra/global-secure-access/how-to-manage-users-groups-assignment) for the initial setup.
-- Private Access connectivity is configured by using [Quick Access](/en-us/entra/global-secure-access/how-to-configure-quick-access) or [per-app access](/en-us/entra/global-secure-access/how-to-configure-per-app-access).
-- [Private DNS](/en-us/entra/global-secure-access/concept-private-name-resolution) and name resolution for internal resources is configured as required.
+- Microsoft Entra Private Access is enabled in your tenant. Descope the pilot user from Private Access [user assignment](how-to-manage-users-groups-assignment.md) for the initial setup.
+- Private Access connectivity is configured by using [Quick Access](how-to-configure-quick-access.md) or [per-app access](how-to-configure-per-app-access.md).
+- [Private DNS](concept-private-name-resolution.md) and name resolution for internal resources is configured as required.
 
 ## Migration strategy
 
@@ -68,10 +68,10 @@ To avoid tunnel conflicts and partial connectivity failures, break the migration
 
 ## Phase 1: Deploy the Global Secure Access client
 
-You can [deploy the Global Secure Access client](/en-us/entra/global-secure-access/how-to-install-windows-client) to your pilot device before removing DirectAccess.
+You can [deploy the Global Secure Access client](how-to-install-windows-client.md) to your pilot device before removing DirectAccess.
 
-- Deploy the Global Secure Access client by using a Mobile Device Management (MDM) solution, such as [Microsoft Intune](/en-us/intune/intune-service/apps/apps-win32-app-management).
-- Don't assign the Private Access traffic forwarding profile yet. Instead, follow the steps in [How to assign users and groups to traffic forwarding profiles](/en-us/entra/global-secure-access/how-to-manage-users-groups-assignment#change-existing-user-and-group-assignments) to change the default **Assign to all users** setting to a new group.
+- Deploy the Global Secure Access client by using a Mobile Device Management (MDM) solution, such as [Microsoft Intune](https://learn.microsoft.com/en-us/intune/intune-service/apps/apps-win32-app-management).
+- Don't assign the Private Access traffic forwarding profile yet. Instead, follow the steps in [How to assign users and groups to traffic forwarding profiles](how-to-manage-users-groups-assignment.md#change-existing-user-and-group-assignments) to change the default **Assign to all users** setting to a new group.
 
 ### Expected behavior
 
@@ -97,19 +97,19 @@ Before you begin removal, verify that DirectAccess is currently active on the de
 
 Go to **Settings** &gt; **Network & internet** &gt; **DirectAccess**. The status shows **Workplace Connection: Connected**.
 
-[![Screenshot that shows Windows Settings with the DirectAccess page displaying Workplace Connection status as Connected.](media/how-to-migrate-direct-access-to-private-access/direct-access-connection-status.png)](media/how-to-migrate-direct-access-to-private-access/direct-access-connection-status.png#lightbox)
+[![Screenshot that shows Windows Settings with the DirectAccess page displaying Workplace Connection status as Connected.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-migrate-direct-access-to-private-access/direct-access-connection-status.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-migrate-direct-access-to-private-access/direct-access-connection-status.png#lightbox)
 
 #### IP-HTTPS tunnel adapter
 
 In Command Prompt, run `ipconfig`. A **Tunnel adapter Microsoft IP-HTTPS Platform Interface** entry confirms that the DirectAccess IPv6 transition tunnel is active.
 
-[![Screenshot that shows the command prompt with activity in the IP-HTTPS tunnel adapter.](media/how-to-migrate-direct-access-to-private-access/tunnel-adapter.png)](media/how-to-migrate-direct-access-to-private-access/tunnel-adapter.png#lightbox)
+[![Screenshot that shows the command prompt with activity in the IP-HTTPS tunnel adapter.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-migrate-direct-access-to-private-access/tunnel-adapter.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-migrate-direct-access-to-private-access/tunnel-adapter.png#lightbox)
 
 #### NRPT policies
 
 Open PowerShell and run `Get-DnsClientNrptPolicy`. DirectAccess-related NRPT entries, such as `DirectAccess-NLS.*` namespaces, confirm that DirectAccess DNS policies are in place.
 
-[![Screenshot that shows the PowerShell output of Get-DnsClientNrptPolicy with DirectAccess-related entries.](media/how-to-migrate-direct-access-to-private-access/get-client-policy.png)](media/how-to-migrate-direct-access-to-private-access/get-client-policy.png#lightbox)
+[![Screenshot that shows the PowerShell output of Get-DnsClientNrptPolicy with DirectAccess-related entries.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-migrate-direct-access-to-private-access/get-client-policy.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-migrate-direct-access-to-private-access/get-client-policy.png#lightbox)
 
 ### Remove DirectAccess from pilot devices
 
@@ -121,7 +121,7 @@ Complete the following steps on pilot devices only:
     2. Locate the **DirectAccess Client Settings** Group Policy Object (GPO).
     3. Remove the pilot computer from the security filtering group (for example, `DirectAccess Computers`).
 
-    [![Screenshot that shows the Group Policy Management console with the DirectAccess Client Settings GPO and its security filtering configuration.](media/how-to-migrate-direct-access-to-private-access/client-settings.png)](media/how-to-migrate-direct-access-to-private-access/client-settings.png#lightbox)
+    [![Screenshot that shows the Group Policy Management console with the DirectAccess Client Settings GPO and its security filtering configuration.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-migrate-direct-access-to-private-access/client-settings.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-migrate-direct-access-to-private-access/client-settings.png#lightbox)
 2. Ensure group membership changes replicate to all domain controllers.
 3. On the client device, open PowerShell and run:
 
@@ -164,7 +164,7 @@ When you remove DirectAccess, enable Private Access for the pilot user.
 1. Add your pilot user to the group that you assigned to the **Private Access traffic forwarding profile**. The Global Secure Access client can take 10-15 minutes to establish the Private Access tunnel.
 2. Verify the Global Secure Access client shows **Connected** status in the system tray.
 
-    [![Screenshot that shows the Global Secure Access client icon in the Windows system tray indicating a connected status.](media/how-to-migrate-direct-access-to-private-access/taskbar-client.png)](media/how-to-migrate-direct-access-to-private-access/taskbar-client.png#lightbox)
+    [![Screenshot that shows the Global Secure Access client icon in the Windows system tray indicating a connected status.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-migrate-direct-access-to-private-access/taskbar-client.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-migrate-direct-access-to-private-access/taskbar-client.png#lightbox)
 
 ### Expected behavior
 

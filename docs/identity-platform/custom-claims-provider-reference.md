@@ -42,7 +42,7 @@ The custom claims provider token issuance event allows you to enrich or customiz
 
 To set up and, integrate a custom extension with your application requires multiple components to be connected. The following diagram shows a high level view of the configuration points, and relationships that are created to implement a custom extension.
 
-[![Screenshot that shows the components to configure in Microsoft Entra ID to set up and integrate a custom claims provider.](media/custom-extension-tokenissuancestart-configuration/token-issuance-start-config.png)](media/custom-extension-tokenissuancestart-configuration/token-issuance-start-config.png#lightbox)
+[![Screenshot that shows the components to configure in Microsoft Entra ID to set up and integrate a custom claims provider.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-tokenissuancestart-configuration/token-issuance-start-config.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-tokenissuancestart-configuration/token-issuance-start-config.png#lightbox)
 
 - You should have a **REST API endpoint** publicly available. In this diagram, it represented by Azure Function. The REST API generates and returns custom claims to the custom extension. It's associated with a Microsoft Entra application registration.
 - You require to configure a **custom extension** in Microsoft Entra ID, which is configured to connect to your API.
@@ -252,7 +252,7 @@ The `ClaimsSchema` element contains the list of claims to be mapped with the fol
     The ID attribute's value is case sensitive. Make sure you type the claim name exactly as it returned by the Azure Function.
 - **JwtClaimType** is an optional name of claim in the emitted token for OpenID Connect app. It allows you to provide a different name that returns in the JWT token. For example, if the API response has an `ID` value of `dateOfBirth`, it can be emitted as `birthdate` in the token.
 
-Once you create your claims mapping policy, the next step is to upload it to your Microsoft Entra tenant. Use the following [claimsMappingPolicy](/en-us/graph/api/claimsmappingpolicy-post-claimsmappingpolicies) Graph API in your tenant.
+Once you create your claims mapping policy, the next step is to upload it to your Microsoft Entra tenant. Use the following [claimsMappingPolicy](https://learn.microsoft.com/en-us/graph/api/claimsmappingpolicy-post-claimsmappingpolicies) Graph API in your tenant.
 
 Important
 

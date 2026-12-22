@@ -47,7 +47,7 @@ There's a need to provide a single sign-on (SSO) experience for an enterprise SA
 
 While one of most important use cases that SAML addresses is SSO, especially by extending SSO across security domains, there are other use cases (called profiles) as well.
 
-![architectural diagram for SAML](media/authentication-patterns/saml-auth.png)
+![architectural diagram for SAML](https://learn.microsoft.com/en-us/entra/architecture/media/authentication-patterns/saml-auth.png)
 
 ## Components of system
 
@@ -59,6 +59,6 @@ While one of most important use cases that SAML addresses is SSO, especially by 
 
 ## Implement SAML authentication with Microsoft Entra ID
 
-- [Tutorials for integrating software as a service (SaaS) applications using Microsoft Entra ID](../identity/saas-apps/tutorial-list)
-- [Configuring SAML-based single sign-on for non-gallery applications](../identity/enterprise-apps/add-application-portal)
-- [How Microsoft Entra ID uses the SAML protocol](../identity-platform/saml-protocol-reference)
+- [Tutorials for integrating software as a service (SaaS) applications using Microsoft Entra ID](../identity/saas-apps/tutorial-list.md)
+- [Configuring SAML-based single sign-on for non-gallery applications](../identity/enterprise-apps/add-application-portal.md)
+- [How Microsoft Entra ID uses the SAML protocol](../identity-platform/saml-protocol-reference.md)

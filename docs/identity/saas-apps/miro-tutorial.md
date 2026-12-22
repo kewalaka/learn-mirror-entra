@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Miro single sign-on (SSO) enabled subscription.
 
@@ -58,18 +58,18 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - Miro supports **SP and IDP** initiated SSO and supports **Just In Time** user provisioning.
-- Miro supports [**Automated** user provisioning and deprovisioning](miro-provisioning-tutorial) (recommended).
+- Miro supports [**Automated** user provisioning and deprovisioning](miro-provisioning-tutorial.md) (recommended).
 
 ## Add Miro from the gallery
 
 To configure the integration of Miro into Microsoft Entra ID, you need to add Miro from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Miro** in the search box.
 4. Select **Miro** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Miro
 
@@ -88,12 +88,12 @@ To configure and test Microsoft Entra SSO with Miro, perform the following steps
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Miro** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following step:
 
     a. In the **Identifier** text box, type one of the following URL/pattern:
@@ -122,23 +122,23 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier and Reply URL. Contact [Miro support team](mailto:support@miro.com) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section in the Microsoft Entra admin center.
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer. You need it to configure SSO on the Miro side.
 
-    ![Screenshot shows the Certificate download link.](common/certificatebase64.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. On the **Set up Miro** section, copy the Login URL. You need it to configure SSO on the Miro side.
 
-    ![Screenshot shows to copy Login URL.](media/miro-tutorial/login.png)
+    ![Screenshot shows to copy Login URL.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/miro-tutorial/login.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Miro SSO
 
 To configure single sign-on on Miro side, use the certificate you previously downloaded and the Login URL you previously copied. In the Miro account settings go to the **Security** section and toggle on **Enable SSO/SAML**.
 
 1. Paste the Login URL in the **SAML Sign-in URL** field.
-2. Open the certificate file with a text editor and copy the certificate sequence. Paste the sequence in the **Key x509 Certificate** field. ![Miro settings](media/miro-tutorial/security.png)
-3. In the **Domains** field type in your domain address, select **Add** and follow the verification procedure. Repeat for your other domain addresses if you have any. The Miro SSO feature is working for the end users which domains are on the list. ![Domain](media/miro-tutorial/add-domain.png)
-4. Decide if you be using Just in Time provisioning (pulling your users into your subscription during their registration in Miro) and select **Save** to complete the SSO configuration on the Miro side. ![Just in Time Provisioning](media/miro-tutorial/save-configuration.png)
+2. Open the certificate file with a text editor and copy the certificate sequence. Paste the sequence in the **Key x509 Certificate** field. ![Miro settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/miro-tutorial/security.png)
+3. In the **Domains** field type in your domain address, select **Add** and follow the verification procedure. Repeat for your other domain addresses if you have any. The Miro SSO feature is working for the end users which domains are on the list. ![Domain](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/miro-tutorial/add-domain.png)
+4. Decide if you be using Just in Time provisioning (pulling your users into your subscription during their registration in Miro) and select **Save** to complete the SSO configuration on the Miro side. ![Just in Time Provisioning](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/miro-tutorial/save-configuration.png)
 
 ### Create Miro test user
 

@@ -61,7 +61,7 @@ There are three configuration elements for secure enterprise browser connectivit
 - **Global Secure Access Traffic Forwarding Configuration** determines the resulting traffic forwarding policy for the signed-in user.
 - **Edge Management Experience (EMX) policy** enables the integration in Edge - it instructs Edge to follow the traffic forwarding policy for the signed-in user.
 
-For background on profile configuration, see [Global Secure Access traffic forwarding profiles](concept-traffic-forwarding).
+For background on profile configuration, see [Global Secure Access traffic forwarding profiles](concept-traffic-forwarding.md).
 
 ## Supported traffic profiles
 

@@ -38,11 +38,11 @@ This article covers the steps to enable support for did:web:path to your authori
 
 ## Prerequisites
 
-- Verified ID authority is [manually onboarded](verifiable-credentials-configure-tenant) using did:web. [Quick setup](verifiable-credentials-configure-tenant-quick) uses a domain name managed by Microsoft which can't be extended.
+- Verified ID authority is [manually onboarded](verifiable-credentials-configure-tenant.md) using did:web. [Quick setup](verifiable-credentials-configure-tenant-quick.md) uses a domain name managed by Microsoft which can't be extended.
 
 ## What is did:web:path?
 
-Did:web:path is described in the [did:web Method Specification](https://w3c-ccg.github.io/did-method-web/#optional-path-considerations). If you have an environment where you're required to use a high number of [authorities](admin-api#authorities), acquiring domain names for them becomes an administrative problem. Using one single domain and having the different authorities appear as paths under the domain may be a more favorable approach.
+Did:web:path is described in the [did:web Method Specification](https://w3c-ccg.github.io/did-method-web/#optional-path-considerations). If you have an environment where you're required to use a high number of [authorities](admin-api.md#authorities), acquiring domain names for them becomes an administrative problem. Using one single domain and having the different authorities appear as paths under the domain may be a more favorable approach.
 
 ## Enable domain for did:web:path support
 
@@ -70,14 +70,14 @@ https://discover.did.msidentity.com/v1.0/identifiers/did:web:my-domain.com:do-no
 
 ## How do I configure an authority using did:web:path?
 
-Once your tenant and authority is enabled for did:web:path, you can create a new authority in the same tenant that uses did:web:path. Currently this configuration option requires using the [Admin API](admin-api) as there's no support in the portal for it.
+Once your tenant and authority is enabled for did:web:path, you can create a new authority in the same tenant that uses did:web:path. Currently this configuration option requires using the [Admin API](admin-api.md) as there's no support in the portal for it.
 
 1. Get details of your existing authority.
 
     - Go to `Verified ID | Overview` and copy domain (example: `https://verifiedid.contoso.com/`)
     - Go to `Verified ID | Organization settings` and take a note of which Key vault is being configured.
     - Go to the Key vault resource and copy the `resource group`, the `subscription ID`, and the `Vault URI`
-2. Call the [creating authority](admin-api#create-authority) with the following JSON body (modify as required). The `/my-path` in the path is where you specify the path name to be used.
+2. Call the [creating authority](admin-api.md#create-authority) with the following JSON body (modify as required). The `/my-path` in the path is where you specify the path name to be used.
 
     ```JSON
     POST /v1.0/verifiableCredentials/authorities
@@ -95,13 +95,13 @@ Once your tenant and authority is enabled for did:web:path, you can create a new
       }
     }
     ```
-3. Generate the did document for the new authority by calling [generateDidDocument](admin-api#generate-did-document) where `newAuthorityIdForPath` is the `id` attribute in the response:
+3. Generate the did document for the new authority by calling [generateDidDocument](admin-api.md#generate-did-document) where `newAuthorityIdForPath` is the `id` attribute in the response:
 
     ```JSON
     POST /v1.0/verifiableCredentials/authorities/:newAuthorityIdForPath/generateDidDocument
     ```
 4. Save the DID document response to a file named `did.json` and upload it to location on your webserver that matches the `linkedDomainUrl` in the API call for creating the authority. If your path is `https://my-domain.com/my-path`, the new did.json file must reside in that location.
-5. Retrieve the linked domain did configuration via calling [generateWellknownDidConfiguration](admin-api#well-known-did-configuration) API with the following JSON body (modify as required). The domainUrl is the domain name ***without*** the path
+5. Retrieve the linked domain did configuration via calling [generateWellknownDidConfiguration](admin-api.md#well-known-did-configuration) API with the following JSON body (modify as required). The domainUrl is the domain name ***without*** the path
 
     ```JSON
     POST /v1.0/verifiableCredentials/authorities/:newAuthorityIdForPath/generateWellknownDidConfiguration
@@ -126,11 +126,11 @@ Once your tenant and authority is enabled for did:web:path, you can create a new
 
 ## Create contracts using the new did:web:path authority
 
-Contracts need to be created using the [Admin API](admin-api#contracts). There's currently no user interface support for secondary authorities.
+Contracts need to be created using the [Admin API](admin-api.md#contracts). There's currently no user interface support for secondary authorities.
 
 ## Issue credentials based on contracts in the new did:web:path authority
 
-To have apps issue credentials based on contracts in the new did:web:path authority, you only need to change the `authority` field in the request payload to [createIssuanceRequest](issuance-request-api#issuance-request-payload) API.
+To have apps issue credentials based on contracts in the new did:web:path authority, you only need to change the `authority` field in the request payload to [createIssuanceRequest](issuance-request-api.md#issuance-request-payload) API.
 
 ```JSON
 {

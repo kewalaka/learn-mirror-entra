@@ -46,11 +46,11 @@ To configure alternate sign-in IDs, go to `HKLM\SOFTWARE\Microsoft\AzureMfa` and
 
 | Name | Type | Default value | Description |
 | --- | --- | --- | --- |
-| LDAP\_ALTERNATE\_LOGINID\_ATTRIBUTE | string | Empty | Designate the name of Active Directory attribute that you want to use as the UPN. This attribute is used as the AlternateLoginId attribute. If this registry value is set to a [valid Active Directory attribute](/en-us/windows/win32/adschema/attributes-all) (for example, mail or displayName), then the attribute's value is used as the user's UPN for authentication. If this registry value is empty or not configured, then AlternateLoginId is disabled and the user's UPN is used for authentication. |
+| LDAP\_ALTERNATE\_LOGINID\_ATTRIBUTE | string | Empty | Designate the name of Active Directory attribute that you want to use as the UPN. This attribute is used as the AlternateLoginId attribute. If this registry value is set to a [valid Active Directory attribute](https://learn.microsoft.com/en-us/windows/win32/adschema/attributes-all) (for example, mail or displayName), then the attribute's value is used as the user's UPN for authentication. If this registry value is empty or not configured, then AlternateLoginId is disabled and the user's UPN is used for authentication. |
 | LDAP\_FORCE\_GLOBAL\_CATALOG | boolean | False | Use this flag to force the use of Global Catalog for LDAP searches when looking up AlternateLoginId. Configure a domain controller as a Global Catalog, add the AlternateLoginId attribute to the Global Catalog, and then enable this flag.  If LDAP\_LOOKUP\_FORESTS is configured (not empty), **this flag is enforced as true**, regardless of the value of the registry setting. In this case, the NPS extension requires the Global Catalog to be configured with the AlternateLoginId attribute for each forest. |
 | LDAP\_LOOKUP\_FORESTS | string | Empty | Provide a semi-colon separated list of forests to search. For example, *contoso.com;foobar.com*. If this registry value is configured, the NPS extension iteratively searches all the forests in the order in which they were listed, and returns the first successful AlternateLoginId value. If this registry value isn't configured, the AlternateLoginId lookup is confined to the current domain. |
 
-To troubleshoot problems with alternate sign-in IDs, use the recommended steps for [Alternate sign-in ID errors](howto-mfa-nps-extension-errors#alternate-login-id-errors).
+To troubleshoot problems with alternate sign-in IDs, use the recommended steps for [Alternate sign-in ID errors](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-nps-extension-errors#alternate-login-id-errors).
 
 ## IP exceptions
 

@@ -47,7 +47,7 @@ The service gets the data from agents that are running on the on-premises machin
 
 Select the alert row to open the alert details panel. The panel shows when the alert was raised and last detected, the affected servers, resolution guidance, and related documentation. A background process that runs every two hours generates and re-evaluates the alert.
 
-[![Screenshot of Connect Health data freshness alert details with callouts for the issue, recommended fix, and affected servers.](media/how-to-connect-health-data-freshness/connect-health-data-freshness-alert-details.png)](media/how-to-connect-health-data-freshness/connect-health-data-freshness-alert-details.png#lightbox)
+[![Screenshot of Connect Health data freshness alert details with callouts for the issue, recommended fix, and affected servers.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-data-freshness/connect-health-data-freshness-alert-details.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-data-freshness/connect-health-data-freshness-alert-details.png#lightbox)
 
 The following table maps service types to corresponding required data types:
 
@@ -67,10 +67,10 @@ The steps required to diagnose the issue is given below. The first is a set of b
 
 Important
 
-This alert follows Connect Health [data retention policy](reference-connect-health-user-privacy#data-retention-policy)
+This alert follows Connect Health [data retention policy](reference-connect-health-user-privacy.md#data-retention-policy)
 
-- Make sure the latest versions of the agents are installed. View [release history](reference-connect-health-version-history).
-- Make sure that Microsoft Entra Connect Health Agents services are **running** on the machine. For example, Connect Health for AD FS should have two services. ![Screenshot of the Microsoft Entra Connect Health agent connectivity verification results.](media/how-to-connect-health-agent-install/install5.png)
-- Make sure to go over and meet the [prerequisites](how-to-connect-health-agent-install#prerequisites).
-- Use [test connectivity tool](how-to-connect-health-agent-install#test-connectivity-to-azure-ad-connect-health-service) to discover connectivity issues.
-- If you have an HTTP Proxy, follow these [configuration steps](how-to-connect-health-agent-install#configure-azure-ad-connect-health-agents-to-use-http-proxy).
+- Make sure the latest versions of the agents are installed. View [release history](reference-connect-health-version-history.md).
+- Make sure that Microsoft Entra Connect Health Agents services are **running** on the machine. For example, Connect Health for AD FS should have two services. ![Screenshot of the Microsoft Entra Connect Health agent connectivity verification results.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-agent-install/install5.png)
+- Make sure to go over and meet the [prerequisites](how-to-connect-health-agent-install.md#prerequisites).
+- Use [test connectivity tool](how-to-connect-health-agent-install.md#test-connectivity-to-azure-ad-connect-health-service) to discover connectivity issues.
+- If you have an HTTP Proxy, follow these [configuration steps](how-to-connect-health-agent-install.md#configure-azure-ad-connect-health-agents-to-use-http-proxy).

@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Embedded native authentication web fallback overview - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 **Authentication approach:** Embedded native authentication.
 
@@ -70,7 +70,7 @@ The browser flow can have different interactions from the native flow. Don't mar
 
 ## Browser integration
 
-Use a supported browser-delegated integration to open the browser and handle its registered redirect. The [mobile quickstart](quickstart-mobile-app-sign-in?pivots=external) and [single-page app quickstart](quickstart-single-page-app-sign-in?pivots=external) describe those integration paths. Keep browser completion, cancellation, and error handling separate from native transaction processing.
+Use a supported browser-delegated integration to open the browser and handle its registered redirect. The [mobile quickstart](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-mobile-app-sign-in?pivots=external) and [single-page app quickstart](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-single-page-app-sign-in?pivots=external) describe those integration paths. Keep browser completion, cancellation, and error handling separate from native transaction processing.
 
 For an application configured with Bring Your Own UX (BYO UX), normal browser authorization uses the configured self-hosted page. A native `redirect` response isn't a URL or parameter for bypassing that configuration to Microsoft-hosted pages. Use the configured browser authorization flow rather than a constructed bypass URL.
 
@@ -78,6 +78,6 @@ If your app doesn't have a supported browser path, explain that the interaction 
 
 ## V1 fallback
 
-V1 clients need to support web fallback. The client declares its supported interactions through challenge types. For example, an email-with-password user flow requires both `oob` and `password`; omitting either can cause the service to require browser authentication. See [V1 challenge types](reference-native-authentication-api-v1#v1-challenge-types-and-capabilities).
+V1 clients need to support web fallback. The client declares its supported interactions through challenge types. For example, an email-with-password user flow requires both `oob` and `password`; omitting either can cause the service to require browser authentication. See [V1 challenge types](reference-native-authentication-api-v1.md#v1-challenge-types-and-capabilities).
 
-For existing SDK integrations, use the [SDK library references](reference-native-authentication-api-v1#sdk-references) for fallback interfaces. V1 fallback starts a separate browser sign-in, not a resumable native-to-browser continuation.
+For existing SDK integrations, use the [SDK library references](reference-native-authentication-api-v1.md#sdk-references) for fallback interfaces. V1 fallback starts a separate browser sign-in, not a resumable native-to-browser continuation.

@@ -41,7 +41,7 @@ In this article, you learn how to integrate Grovo with Microsoft Entra ID. When 
 - Enable your users to be automatically signed-in to Grovo with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-To learn more about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on).
+To learn more about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on.md).
 
 ## Prerequisites
 
@@ -49,9 +49,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Grovo single sign-on (SSO) enabled subscription.
 
@@ -66,12 +66,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Grovo into Microsoft Entra ID, you need to add Grovo from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Grovo** in the search box.
 4. Select **Grovo** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra single sign-on for Grovo
 
@@ -90,12 +90,12 @@ To configure and test Microsoft Entra SSO with Grovo, complete the following bui
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Grovo** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the edit/pen icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, enter the values for the following fields:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<subdomain>.grovo.com/sso/saml2/metadata`
@@ -114,16 +114,16 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL, Sign-on URL and Relay State. Contact Grovo Client support team to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. On the **Set up Grovo** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -137,14 +137,14 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to Grovo.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Grovo**.
 3. In the app's overview page, find the **Manage** section and select **Users and groups**.
 
-    ![The &quot;Users and groups&quot; link](common/users-groups-blade.png)
+    ![The &quot;Users and groups&quot; link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/users-groups-blade.png)
 4. Select **Add user**, then select **Users and groups** in the **Add Assignment** dialog.
 
-    ![The Add User link](common/add-assign-user.png)
+    ![The Add User link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/add-assign-user.png)
 5. In the **Users and groups** dialog, select **B.Simon** from the Users list, then select the **Select** button at the bottom of the screen.
 6. If you're expecting any role value in the SAML assertion, in the **Select Role** dialog, select the appropriate role for the user from the list and then select the **Select** button at the bottom of the screen.
 7. In the **Add Assignment** dialog, select the **Assign** button.
@@ -154,13 +154,13 @@ In this section, you enable B.Simon to use single sign-on by granting access to 
 1. In a different web browser window, sign in to Grovo as Administrator.
 2. Go to **Admin** &gt; **Integrations**.
 
-    ![Screenshot that shows the &quot;Admin&quot; menu with &quot;Integrations&quot; selected.](media/grovo-tutorial/tutorial_grovo_admin.png)
+    ![Screenshot that shows the &quot;Admin&quot; menu with &quot;Integrations&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/grovo-tutorial/tutorial_grovo_admin.png)
 3. Select **SET UP** under **SP Initiated SAML 2.0** section.
 
-    ![Screenshot that shows the &quot;S P initiated S A M L 2.0&quot; section with the &quot;Set up&quot; button selected.](media/grovo-tutorial/tutorial_grovo_setup.png)
+    ![Screenshot that shows the &quot;S P initiated S A M L 2.0&quot; section with the &quot;Set up&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/grovo-tutorial/tutorial_grovo_setup.png)
 4. In the **SP Initiated SAML 2.0** pop-up window, perform the following steps:
 
-    ![Grovo Configuration](media/grovo-tutorial/tutorial_grovo_saml.png)
+    ![Grovo Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/grovo-tutorial/tutorial_grovo_saml.png)
 
     a. In the **Entity ID** textbox, paste the value of **Microsoft Entra Identifier**.
 

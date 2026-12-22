@@ -39,7 +39,7 @@ Organizations often create a trust to improve user collaboration when they might
 
 For example, in environments where you can't synchronize password hashes, or you have users that exclusively sign in using smart cards so they don't know their password, you can create a one-way outbound trust from Microsoft Entra Domain Services to one or more on-premises AD DS environments. This trust relationship lets users, applications, and computers authenticate against an on-premises domain from the Domain Services managed domain. In this case, on-premises password hashes are never synchronized.
 
-![Diagram of forest trust from Domain Services to on-premises AD DS](media/create-forest-powershell/forest-trust-relationship.png)
+![Diagram of forest trust from Domain Services to on-premises AD DS](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/create-forest-powershell/forest-trust-relationship.png)
 
 In this article, you learn how to:
 
@@ -64,17 +64,17 @@ To complete this article, you need the following resources and privileges:
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
 
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - Install and configure Azure PowerShell.
 
-    - If needed, follow the instructions to [install the Azure PowerShell module and connect to your Azure subscription](/en-us/powershell/azure/install-azure-powershell).
-    - Make sure that you sign in to your Azure subscription using the [Connect-AzAccount](/en-us/powershell/module/az.accounts/connect-azaccount) cmdlet.
+    - If needed, follow the instructions to [install the Azure PowerShell module and connect to your Azure subscription](https://learn.microsoft.com/en-us/powershell/azure/install-azure-powershell).
+    - Make sure that you sign in to your Azure subscription using the [Connect-AzAccount](https://learn.microsoft.com/en-us/powershell/module/az.accounts/connect-azaccount) cmdlet.
 - Install and configure MS Graph PowerShell.
 
-    - If needed, follow the instructions to [install the MS Graph PowerShell module and connect to Microsoft Entra ID](/en-us/powershell/microsoftgraph/authentication-commands).
-    - Make sure that you sign in to your Microsoft Entra tenant using the [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands) cmdlet.
-- You need [Application Administrator](/en-us/azure/active-directory/roles/permissions-reference#application-administrator) and [Groups Administrator](/en-us/azure/active-directory/roles/permissions-reference#groups-administrator) Microsoft Entra roles in your tenant to enable Domain Services.
-- You need [Domain Services Contributor](/en-us/azure/role-based-access-control/built-in-roles#contributor) Azure role to create the required Domain Services resources.
+    - If needed, follow the instructions to [install the MS Graph PowerShell module and connect to Microsoft Entra ID](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands).
+    - Make sure that you sign in to your Microsoft Entra tenant using the [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands) cmdlet.
+- You need [Application Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#application-administrator) and [Groups Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#groups-administrator) Microsoft Entra roles in your tenant to enable Domain Services.
+- You need [Domain Services Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#contributor) Azure role to create the required Domain Services resources.
 
 ## Sign in to the Microsoft Entra admin center
 
@@ -90,7 +90,7 @@ It's a multi-part process to create a managed domain forest and the trust relati
 4. Create the managed domain side of the trust relationship.
 5. Create the on-premises AD DS side of the trust relationship.
 
-Before you start, make sure you understand the [network considerations, forest naming, and DNS requirements](tutorial-create-forest-trust#networking-considerations). You can't change the managed domain forest name once it's deployed.
+Before you start, make sure you understand the [network considerations, forest naming, and DNS requirements](tutorial-create-forest-trust.md#networking-considerations). You can't change the managed domain forest name once it's deployed.
 
 ## Create the Microsoft Entra service principal
 
@@ -98,7 +98,7 @@ Domain Services requires a service principal synchronize data from Microsoft Ent
 
 Create a Microsoft Entra service principal for Domain Services to communicate and authenticate itself. A specific application ID is used named *Domain Controller Services* with an ID of *6ba9a5d4-8456-4118-b521-9c5ca10cdf84*. Don't change this application ID.
 
-Create a Microsoft Entra service principal using the [New-MgServicePrincipal](/en-us/powershell/module/microsoft.graph.applications/new-mgserviceprincipal) cmdlet:
+Create a Microsoft Entra service principal using the [New-MgServicePrincipal](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/new-mgserviceprincipal) cmdlet:
 
 ```powershell
 New-MgServicePrincipal
@@ -108,14 +108,14 @@ New-MgServicePrincipal
 
 To create a managed domain, you use the `New-AaddsResourceForest` script. This script is part of a wider set of commands that support managed domains. They're available from the [PowerShell Gallery](https://www.powershellgallery.com/). They're digitally signed by the Microsoft Entra engineering team.
 
-1. First, create a resource group using the [New-AzResourceGroup](/en-us/powershell/module/az.resources/new-azresourcegroup) cmdlet. In the following example, the resource group is named *myResourceGroup* and is created in the *westus* region. Use your own name and desired region:
+1. First, create a resource group using the [New-AzResourceGroup](https://learn.microsoft.com/en-us/powershell/module/az.resources/new-azresourcegroup) cmdlet. In the following example, the resource group is named *myResourceGroup* and is created in the *westus* region. Use your own name and desired region:
 
     ```azurepowershell
     New-AzResourceGroup `
       -Name "myResourceGroup" `
       -Location "WestUS"
     ```
-2. Install the `New-AaddsResourceForest` script from the [PowerShell Gallery](https://www.powershellgallery.com/) using the [Install-Script](/en-us/powershell/module/powershellget/install-script) cmdlet:
+2. Install the `New-AaddsResourceForest` script from the [PowerShell Gallery](https://www.powershellgallery.com/) using the [Install-Script](https://learn.microsoft.com/en-us/powershell/module/powershellget/install-script) cmdlet:
 
     ```powershell
     Install-Script -Name New-AaddsResourceForest
@@ -124,7 +124,7 @@ To create a managed domain, you use the `New-AaddsResourceForest` script. This s
 
     | Name | Script parameter | Description |
     | --- | --- | --- |
-    | Subscription | *-azureSubscriptionId* | Subscription ID used for Domain Services billing. You can get the list of subscriptions using the [Get-AzureRMSubscription](/en-us/powershell/module/az.accounts/get-azsubscription) cmdlet. |
+    | Subscription | *-azureSubscriptionId* | Subscription ID used for Domain Services billing. You can get the list of subscriptions using the [Get-AzureRMSubscription](https://learn.microsoft.com/en-us/powershell/module/az.accounts/get-azsubscription) cmdlet. |
     | Resource Group | *-aaddsResourceGroupName* | Name of the resource group for the managed domain and associated resources. |
     | Location | *-aaddsLocation* | The Azure region to host your managed domain. For available regions, see [supported regions for Domain Services.](https://azure.microsoft.com/global-infrastructure/services/?products=active-directory-ds&amp;regions=all) |
     | Domain Services administrator | *-aaddsAdminUser* | The user principal name of the first managed domain administrator. This account must be an existing cloud user account in your Microsoft Entra ID. The user, and the user running the script, are added to the *AAD DC Administrators* group. |
@@ -163,28 +163,28 @@ To create a managed domain, you use the `New-AaddsResourceForest` script. This s
 
 As the managed domain continues to deploy, configure and validate the hybrid network connectivity to the on-premises datacenter. You also need a management VM to use with the managed domain for regular maintenance. Some of the hybrid connectivity may already exist in your environment, or you may need to work with others in your team to configure the connections.
 
-Before you start, make sure you understand the [network considerations and recommendations](tutorial-create-forest-trust#networking-considerations).
+Before you start, make sure you understand the [network considerations and recommendations](tutorial-create-forest-trust.md#networking-considerations).
 
 1. Create the hybrid connectivity to your on-premises network to Azure using an Azure VPN or Azure ExpressRoute connection. The hybrid network configuration is beyond the scope of this documentation, and may already exist in your environment. For details on specific scenarios, see the following articles:
 
-    - [Azure Site-to-Site VPN](/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways).
-    - [Azure ExpressRoute Overview](/en-us/azure/expressroute/expressroute-introduction).
+    - [Azure Site-to-Site VPN](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways).
+    - [Azure ExpressRoute Overview](https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction).
 
     Important
 
     If you create the connection directly to your managed domain's virtual network, use a separate gateway subnet. Don't create the gateway in the managed domain's subnet.
 2. To administer a managed domain, you create a management VM, join it to the managed domain, and install the required AD DS management tools.
 
-    While the managed domain is being deployed, [create a Windows Server VM](join-windows-vm) then [install the core AD DS management tools](tutorial-create-management-vm) to install the needed management tools. Wait to join the management VM to the managed domain until one of the following steps after the domain is successfully deployed.
+    While the managed domain is being deployed, [create a Windows Server VM](join-windows-vm.md) then [install the core AD DS management tools](tutorial-create-management-vm.md) to install the needed management tools. Wait to join the management VM to the managed domain until one of the following steps after the domain is successfully deployed.
 3. Validate network connectivity between your on-premises network and the Azure virtual network.
 
     - Confirm that your on-premises domain controller can connect to the managed VM using `ping` or remote desktop, for example.
     - Verify that your management VM can connect to your on-premises domain controllers, again using a utility such as `ping`.
 4. In the Microsoft Entra admin center, search for and select **Microsoft Entra Domain Services**. Choose your managed domain, such as *aaddscontoso.com* and wait for the status to report as **Running**.
 
-    When running, [update DNS settings for the Azure virtual network](tutorial-create-instance#update-dns-settings-for-the-azure-virtual-network) and then [enable user accounts for Domain Services](tutorial-create-instance#enable-user-accounts-for-azure-ad-ds) to finalize the configurations for your managed domain.
+    When running, [update DNS settings for the Azure virtual network](tutorial-create-instance.md#update-dns-settings-for-the-azure-virtual-network) and then [enable user accounts for Domain Services](tutorial-create-instance.md#enable-user-accounts-for-azure-ad-ds) to finalize the configurations for your managed domain.
 5. Make a note of the DNS addresses shown on the overview page. You need these addresses when you configure the on-premises Active Directory side of the trust relationship in a following section.
-6. Restart the management VM for it to receive the new DNS settings, then [join the VM to the managed domain](join-windows-vm#join-the-vm-to-the-managed-domain).
+6. Restart the management VM for it to receive the new DNS settings, then [join the VM to the managed domain](join-windows-vm.md#join-the-vm-to-the-managed-domain).
 7. After the management VM is joined to the managed domain, connect again using remote desktop.
 
     From a command prompt, use `nslookup` and the managed domain name to validate name resolution for the forest.
@@ -201,7 +201,7 @@ The forest trust has two parts - the one-way outbound forest trust in the manage
 
 ### Create the managed domain side of the trust relationship
 
-Use the `Add-AaddsResourceForestTrust` script to create the managed domain side of the trust relationship. First, install the `Add-AaddsResourceForestTrust` script from the [PowerShell Gallery](https://www.powershellgallery.com/) using the [Install-Script](/en-us/powershell/module/powershellget/install-script) cmdlet:
+Use the `Add-AaddsResourceForestTrust` script to create the managed domain side of the trust relationship. First, install the `Add-AaddsResourceForestTrust` script from the [PowerShell Gallery](https://www.powershellgallery.com/) using the [Install-Script](https://learn.microsoft.com/en-us/powershell/module/powershellget/install-script) cmdlet:
 
 ```powershell
 Install-Script -Name Add-AaddsResourceForestTrust
@@ -278,7 +278,7 @@ You should have Windows Server virtual machine joined to the managed domain reso
 
     Tip
 
-    To securely connect to your VMs joined to Microsoft Entra Domain Services, you can use the [Azure Bastion Host Service](/en-us/azure/bastion/bastion-overview) in supported Azure regions.
+    To securely connect to your VMs joined to Microsoft Entra Domain Services, you can use the [Azure Bastion Host Service](https://learn.microsoft.com/en-us/azure/bastion/bastion-overview) in supported Azure regions.
 2. Open a command prompt and use the `whoami` command to show the distinguished name of the currently authenticated user:
 
     ```console
@@ -302,7 +302,7 @@ Using the Windows Server VM joined to the managed domain, you can test the scena
 
     Tip
 
-    To securely connect to your VMs joined to Microsoft Entra Domain Services, you can use the [Azure Bastion Host Service](/en-us/azure/bastion/bastion-overview) in supported Azure regions.
+    To securely connect to your VMs joined to Microsoft Entra Domain Services, you can use the [Azure Bastion Host Service](https://learn.microsoft.com/en-us/azure/bastion/bastion-overview) in supported Azure regions.
 2. Open **Windows Settings**, then search for and select **Network and Sharing Center**.
 3. Choose the option for **Change advanced sharing** settings.
 4. Under the **Domain Profile**, select **Turn on file and printer sharing** and then **Save changes**.
@@ -354,11 +354,11 @@ If you need to update an existing one-way outbound forest from the managed domai
 
 ### Update a forest trust
 
-In normal operation, the managed domain and on-premises forest negotiate a regular password update process between themselves. This is part of the normal AD DS trust relationship security process. You don't need to manually rotate the trust password unless the trust relationship has experienced an issue and you want to manually reset to a known password. For more information, see [trusted domain object password changes](concepts-forest-trust#tdo-password-changes).
+In normal operation, the managed domain and on-premises forest negotiate a regular password update process between themselves. This is part of the normal AD DS trust relationship security process. You don't need to manually rotate the trust password unless the trust relationship has experienced an issue and you want to manually reset to a known password. For more information, see [trusted domain object password changes](concepts-forest-trust.md#tdo-password-changes).
 
 The following example steps show you how to update an existing trust relationship if you need to manually reset the outbound trust password:
 
-1. Install the `Get-AaddsResourceForestTrusts` and `Set-AaddsResourceForestTrust` scripts from the [PowerShell Gallery](https://www.powershellgallery.com/) using the [Install-Script](/en-us/powershell/module/powershellget/install-script) cmdlet:
+1. Install the `Get-AaddsResourceForestTrusts` and `Set-AaddsResourceForestTrust` scripts from the [PowerShell Gallery](https://www.powershellgallery.com/) using the [Install-Script](https://learn.microsoft.com/en-us/powershell/module/powershellget/install-script) cmdlet:
 
     ```powershell
     Install-Script -Name Get-AaddsResourceForestTrusts,Set-AaddsResourceForestTrust
@@ -383,7 +383,7 @@ The following example steps show you how to update an existing trust relationshi
 
 If you no longer need the one-way outbound forest trust from the managed domain to an on-premises AD DS forest, you can remove it. Make sure that no applications or services need to authenticate against the on-premises AD DS forest before you remove the trust. You must manually remove the one-way inbound trust in the on-premises AD DS forest, too.
 
-1. Install the `Remove-AaddsResourceForestTrust` script from the [PowerShell Gallery](https://www.powershellgallery.com/) using the [Install-Script](/en-us/powershell/module/powershellget/install-script) cmdlet:
+1. Install the `Remove-AaddsResourceForestTrust` script from the [PowerShell Gallery](https://www.powershellgallery.com/) using the [Install-Script](https://learn.microsoft.com/en-us/powershell/module/powershellget/install-script) cmdlet:
 
     ```powershell
     Install-Script -Name Remove-AaddsResourceForestTrust

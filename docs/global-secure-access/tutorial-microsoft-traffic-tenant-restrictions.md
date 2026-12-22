@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Configure universal tenant restrictions - Global Secure Access
 
-Universal tenant restrictions enhance [tenant restrictions v2](../external-id/tenant-restrictions-v2) by using Global Secure Access to tag authentication traffic. When you enable universal tenant restrictions, Global Secure Access adds tenant restrictions v2 policy information to authentication-plane traffic for Microsoft Entra ID and Microsoft Graph.
+Universal tenant restrictions enhance [tenant restrictions v2](../external-id/tenant-restrictions-v2.md) by using Global Secure Access to tag authentication traffic. When you enable universal tenant restrictions, Global Secure Access adds tenant restrictions v2 policy information to authentication-plane traffic for Microsoft Entra ID and Microsoft Graph.
 
 In this tutorial, you learn how to:
 
@@ -60,7 +60,7 @@ Universal tenant restrictions enforce the tenant restrictions v2 policy. Before 
 3. On the **Default settings** tab, configure the default tenant restrictions v2 policy. For example, block all external users and external apps.
 4. On the **Organizational settings** tab, add any partner tenants that you want to allow and configure tenant restrictions v2 for those partners.
 
-For step-by-step guidance, see [Set up tenant restrictions v2](../external-id/tenant-restrictions-v2).
+For step-by-step guidance, see [Set up tenant restrictions v2](../external-id/tenant-restrictions-v2.md).
 
 ## Step 2: Enable Universal tenant restrictions
 
@@ -68,7 +68,7 @@ For step-by-step guidance, see [Set up tenant restrictions v2](../external-id/te
 2. Go to **Global Secure Access** &gt; **Settings** &gt; **Session Management**.
 3. On the **Universal Tenant Restrictions** tab, turn on the **Enable Tenant Restrictions for Microsoft Entra ID and Microsoft Graph** toggle.
 
-    [![Screenshot that shows the Enable Tenant Restrictions for Microsoft Entra ID and Microsoft Graph toggle enabled.](media/tutorial-microsoft-traffic/universal-tenant-restrictions.png)](media/tutorial-microsoft-traffic/universal-tenant-restrictions.png#lightbox)
+    [![Screenshot that shows the Enable Tenant Restrictions for Microsoft Entra ID and Microsoft Graph toggle enabled.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/universal-tenant-restrictions.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/universal-tenant-restrictions.png#lightbox)
 
 Global Secure Access now adds tenant restrictions v2 headers to authentication-plane traffic for users who connect through the Microsoft traffic profile.
 
@@ -77,7 +77,7 @@ Global Secure Access now adds tenant restrictions v2 headers to authentication-p
 1. With the Global Secure Access client running, attempt to sign in using an identity from a different tenant that isn't on the allow list.
 2. Confirm that Microsoft Entra ID blocks authentication to the external tenant.
 
-    [![Screenshot that shows a Microsoft access blocked message stating that the user can't get there from here.](media/tutorial-microsoft-traffic/tenant-restrictions-blocked.png)](media/tutorial-microsoft-traffic/tenant-restrictions-blocked.png#lightbox)
+    [![Screenshot that shows a Microsoft access blocked message stating that the user can't get there from here.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/tenant-restrictions-blocked.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/tenant-restrictions-blocked.png#lightbox)
 
 ## What you learned
 

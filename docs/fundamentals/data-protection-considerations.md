@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 The following diagram illustrates how services store and retrieve Microsoft Entra object data through a role-based access control (RBAC) authorization layer. This layer calls the internal directory data access layer, ensuring the user's data request is permitted:
 
-![Diagram of services storing and retrieving Microsoft Entra object data.](media/data-protection-considerations/isolated-tenants.png)
+![Diagram of services storing and retrieving Microsoft Entra object data.](https://learn.microsoft.com/en-us/entra/fundamentals/media/data-protection-considerations/isolated-tenants.png)
 
 **Microsoft Entra Internal Interfaces Access**: Service-to-service communication with other Microsoft services, such as Microsoft 365 use Microsoft Entra ID interfaces, which authorize the service's callers using client certificates.
 
@@ -49,7 +49,7 @@ The security tokens are issued by the Microsoft Entra authentication Services. I
 
 **Auditing**: Access is audited. For example, authorized actions such as create user and password reset create an audit trail that can be used by a tenant administrator to manage compliance efforts or investigations. Tenant administrators can generate audit reports by using the Microsoft Entra audit API.
 
-Learn more: [Audit logs in Microsoft Entra ID](../identity/monitoring-health/concept-audit-logs)
+Learn more: [Audit logs in Microsoft Entra ID](../identity/monitoring-health/concept-audit-logs.md)
 
 **Tenant Isolation**: Enforcement of security in Microsoft Entra multitenant environment helps achieve two primary goals:
 
@@ -87,12 +87,12 @@ For more information about Secret encryption at rest, see the following table.
 | --- | --- |
 | Password hash syncCloud account passwords | Hash: Password Key Derivation Function 2 (PBKDF2), using hash-based message authentication code (HMAC)-SHA256 @ 1,000 iterations |
 | Directory in transit between datacenters | AES-256-CTS-HMAC-SHA1-96TLS\_ECDHE\_ECDSA\_WITH\_AES\_256\_GCM\_SHA384 |
-| Pass-through authentication user credential flow | RSA 2048-Public/Private key pair  Learn more: [Microsoft Entra pass-through authentication security deep dive](../identity/hybrid/connect/how-to-connect-pta-security-deep-dive) |
+| Pass-through authentication user credential flow | RSA 2048-Public/Private key pair  Learn more: [Microsoft Entra pass-through authentication security deep dive](../identity/hybrid/connect/how-to-connect-pta-security-deep-dive.md) |
 | Self-service password reset password writeback with Microsoft Entra Connect: Cloud to on-premises communication | RSA 2048 Private/Public key pairAES\_GCM (256-bits key, 96-bits IV size) |
 | Self-service password reset: Answers to security questions | SHA256 |
 | SSL certificates for Microsoft Entra applicationProxy published applications | AES-GCM 256-bit |
 | Disk-level encryption | XTS-AES 128 |
-| [Seamless single sign-on (SSO)](../identity/hybrid/connect/how-to-connect-sso-how-it-works) service account passwordsoftware as a service (SaaS) application provisioning credentials | AES-CBC 128-bit |
+| [Seamless single sign-on (SSO)](../identity/hybrid/connect/how-to-connect-sso-how-it-works.md) service account passwordsoftware as a service (SaaS) application provisioning credentials | AES-CBC 128-bit |
 | Managed identities for Azure resources | AES-GCM 256-bit |
 | Microsoft Authenticator app: Passwordless sign-in to Microsoft Entra ID | Asymmetric RSA Key 2048-bit |
 | Microsoft Authenticator app: Backup and restore of enterprise account metadata | AES-256 |
@@ -102,4 +102,4 @@ For more information about Secret encryption at rest, see the following table.
 
 - [Microsoft Service Trust Documents](https://servicetrust.microsoft.com/Documents/TrustDocuments)
 - [Microsoft Azure Trust Center](https://azure.microsoft.com/overview/trusted-cloud/)
-- [Recover from deletions in Microsoft Entra ID](../architecture/recover-from-deletions)
+- [Recover from deletions in Microsoft Entra ID](../architecture/recover-from-deletions.md)

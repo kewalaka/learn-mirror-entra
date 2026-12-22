@@ -34,15 +34,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-After an outage is resolved, you need to make a fast and accurate recovery from a [break glass](powershell-break-glass) operation.
+After an outage is resolved, you need to make a fast and accurate recovery from a [break glass](powershell-break-glass.md) operation.
 
-The following script helps you quickly regain the security value of [Global Secure Access](../overview-what-is-global-secure-access) and [Compliant Network](../how-to-compliant-network) for your users.
+The following script helps you quickly regain the security value of [Global Secure Access](../overview-what-is-global-secure-access.md) and [Compliant Network](../how-to-compliant-network.md) for your users.
 
 ## Implement break glass recovery
 
-The PowerShell script enables all forwarding profiles and Conditional Access policies using the compliant network condition that were disabled in the [break glass](powershell-break-glass) script.
+The PowerShell script enables all forwarding profiles and Conditional Access policies using the compliant network condition that were disabled in the [break glass](powershell-break-glass.md) script.
 
-The sample requires the [Microsoft Graph Beta PowerShell module](/en-us/powershell/microsoftgraph/installation) 2.10 or newer.
+The sample requires the [Microsoft Graph Beta PowerShell module](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) 2.10 or newer.
 
 ```powershell
 # recoveryscript.ps1 enables any Conditional Access policies using the Compliant Network condition that were disabled in a breakglass scenario. 

@@ -32,7 +32,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Prepare a React single-page application for authentication - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 In this tutorial you'll build a React single-page application (SPA) and prepare it for authentication using the Microsoft identity platform. This tutorial demonstrates how to create a React SPA using `npm`, create files needed for authentication and authorization and add your tenant details to the source code. The application can be used for employees in a workforce tenant or for customers using an external tenant.
 
@@ -46,23 +46,23 @@ In this tutorial, you:
 ## Prerequisites
 
 # [Workforce tenant](#tab/workforce-tenant)
-- A workforce tenant. You can use your [Default Directory](quickstart-create-new-tenant) or set up a new tenant.
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- A workforce tenant. You can use your [Default Directory](quickstart-create-new-tenant.md) or set up a new tenant.
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `http://localhost:3000/`.
 
 # [External tenant](#tab/external-tenant)
 - An external tenant. To create one, choose from the following methods:
     - (Recommended) Use the [Microsoft Entra External ID extension](https://aka.ms/ciamvscode/tutorials/marketplace) to set up an external tenant directly in Visual Studio Code.
-    - [Create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details) in the Microsoft Entra admin center.
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+    - [Create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details) in the Microsoft Entra admin center.
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Single-page application** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `http://localhost:3000/`.
-- Associate your app with a user flow in the Microsoft Entra admin center. This user flow can be used across multiple applications. For more information, see [Create self-service sign-up user flows for apps in external tenants](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers) and [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application).
+- Associate your app with a user flow in the Microsoft Entra admin center. This user flow can be used across multiple applications. For more information, see [Create self-service sign-up user flows for apps in external tenants](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers.md) and [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application.md).
 
 ---
 
@@ -191,7 +191,7 @@ The *authConfig.js* file contains the configuration settings for the authenticat
 
     - `clientId` - The identifier of the application, also referred to as the client. Replace `Enter_the_Application_Id_Here` with the **Application (client) ID** value that was recorded earlier from the overview page of the registered application.
     - `authority`- This is composed of two parts:
-        - The *Instance* is endpoint of the cloud provider. Check with the different available endpoints in [National clouds](authentication-national-cloud#azure-ad-authentication-endpoints).
+        - The *Instance* is endpoint of the cloud provider. Check with the different available endpoints in [National clouds](authentication-national-cloud.md#azure-ad-authentication-endpoints).
         - The *Tenant ID* is the identifier of the tenant where the application is registered. Replace *Enter\_the\_Tenant\_Info\_Here* with the **Directory (tenant) ID** value that was recorded earlier from the overview page of the registered application.
 3. Save the file.
 
@@ -268,21 +268,21 @@ The *authConfig.js* file contains the configuration settings for the authenticat
 2. Replace the following values with the values from the Entra admin center:
 
     - `Enter_the_Application_Id_Here` and replace it with the Application (client) ID in the Microsoft Entra admin center.
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
 3. Save the file.
 
 ### Use custom URL domain (Optional)
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 Use a custom domain to fully brand the authentication URL. From a user perspective, users remain on your domain during the authentication process, rather than being redirected to *ciamlogin.com* domain name.
 
 Use the following steps to use a custom domain:
 
-1. Use the steps in [Enable custom URL domains for apps in external tenants](../external-id/customers/how-to-custom-url-domain) to enable custom URL domain for your external tenant.
+1. Use the steps in [Enable custom URL domains for apps in external tenants](../external-id/customers/how-to-custom-url-domain.md) to enable custom URL domain for your external tenant.
 2. In your *authConfig.js* file, locate then `auth` object, then:
 
-    1. Update the value of the `authority` property to *https://Enter\_the\_Custom\_Domain\_Here/Enter\_the\_Tenant\_ID\_Here*. Replace `Enter_the_Custom_Domain_Here` with your custom URL domain and `Enter_the_Tenant_ID_Here` with your tenant ID. If you don't have your tenant ID, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    1. Update the value of the `authority` property to *https://Enter\_the\_Custom\_Domain\_Here/Enter\_the\_Tenant\_ID\_Here*. Replace `Enter_the_Custom_Domain_Here` with your custom URL domain and `Enter_the_Tenant_ID_Here` with your tenant ID. If you don't have your tenant ID, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
     2. Add `knownAuthorities` property with a value *[Enter\_the\_Custom\_Domain\_Here]*.
 
 After you make the changes to your *authConfig.js* file, if your custom URL domain is *login.contoso.com*, and your tenant ID is *aaaabbbb-0000-cccc-1111-dddd2222eeee*, then your file should look similar to the following snippet:
@@ -344,11 +344,11 @@ The `msal` packages are used to provide authentication in the application. The `
     ```
 2. Save the file.
 
-To learn more about these packages refer to the documentation in [`msal-browser`](/en-us/javascript/api/@azure/msal-browser) and [`msal-react`](/en-us/javascript/api/@azure/msal-react).
+To learn more about these packages refer to the documentation in [`msal-browser`](https://learn.microsoft.com/en-us/javascript/api/@azure/msal-browser) and [`msal-react`](https://learn.microsoft.com/en-us/javascript/api/@azure/msal-react).
 
 ## Add the main application component
 
-All parts of the app that require authentication must be wrapped in the [`MsalProvider`](/en-us/javascript/api/@azure/msal-react/#@azure-msal-react-msalprovider) component. You set a an `instance` variable that calls the `useMsal` hook to get the [`PublicClientApplication`](/en-us/javascript/api/@azure/msal-browser/publicclientapplication) instance, and then pass it to `MsalProvider`. The `MsalProvider` component makes the `PublicClientApplication` instance available throughout your app via React's Context API. All components underneath `MsalProvider` will have access to the `PublicClientApplication` instance via context as well as all hooks and components provided by `msal-react`.
+All parts of the app that require authentication must be wrapped in the [`MsalProvider`](https://learn.microsoft.com/en-us/javascript/api/@azure/msal-react/#@azure-msal-react-msalprovider) component. You set a an `instance` variable that calls the `useMsal` hook to get the [`PublicClientApplication`](https://learn.microsoft.com/en-us/javascript/api/@azure/msal-browser/publicclientapplication) instance, and then pass it to `MsalProvider`. The `MsalProvider` component makes the `PublicClientApplication` instance available throughout your app via React's Context API. All components underneath `MsalProvider` will have access to the `PublicClientApplication` instance via context as well as all hooks and components provided by `msal-react`.
 
 1. In the *src* folder, open *App.jsx* and replace the contents of the file with the following code snippet:
 

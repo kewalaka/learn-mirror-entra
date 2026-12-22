@@ -37,9 +37,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This PowerShell script example exports all secrets and certificates for the specified app registrations from your directory into a CSV file.
 
-If you don't have an [Azure subscription](/en-us/azure/guides/developer/azure-developer-guide#understanding-accounts-subscriptions-and-billing), create an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
+If you don't have an [Azure subscription](https://learn.microsoft.com/en-us/azure/guides/developer/azure-developer-guide#understanding-accounts-subscriptions-and-billing), create an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
 
-This sample requires the [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation) SDK module.
+This sample requires the [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) SDK module.
 
 ## Sample script
 
@@ -200,5 +200,5 @@ The "Add-Member" command is responsible for creating the columns in the CSV file
 
 | Command | Notes |
 | --- | --- |
-| [Get-MgApplication](/en-us/powershell/module/microsoft.graph.applications/get-mgapplication?view=graph-powershell-1.0&amp;preserve-view=true) | Retrieves an application from your directory. |
-| [Get-MgApplicationOwner](/en-us/powershell/module/microsoft.graph.applications/get-mgapplicationowner?view=graph-powershell-1.0&amp;preserve-view=true) | Retrieves the owners of an application from your directory. |
+| [Get-MgApplication](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/get-mgapplication?view=graph-powershell-1.0&preserve-view=true) | Retrieves an application from your directory. |
+| [Get-MgApplicationOwner](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/get-mgapplicationowner?view=graph-powershell-1.0&preserve-view=true) | Retrieves the owners of an application from your directory. |

@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article describes administrative units in Microsoft Entra ID. An administrative unit is a Microsoft Entra resource that can be a container for other Microsoft Entra resources. An administrative unit can contain only users, groups, or devices.
 
-Administrative units restrict permissions in a role to any portion of your organization that you define. You could, for example, use administrative units to delegate the [Helpdesk Administrator](permissions-reference#helpdesk-administrator) role to regional support specialists, so they can manage users only in the region that they support. Note that if you assign a role to a user that is not a member of an administrative unit, the scope of the role is the entire tenant.
+Administrative units restrict permissions in a role to any portion of your organization that you define. You could, for example, use administrative units to delegate the [Helpdesk Administrator](permissions-reference.md#helpdesk-administrator) role to regional support specialists, so they can manage users only in the region that they support. Note that if you assign a role to a user that is not a member of an administrative unit, the scope of the role is the entire tenant.
 
 Users can be members of multiple administrative units. For example, you might add users to administrative units by geography and division; Megan Bowen might be in the "Seattle" and "Marketing" administrative units.
 
@@ -52,20 +52,20 @@ A central administrator could:
 - Create a role with administrative permissions over only Microsoft Entra users in the School of Business administrative unit.
 - Add the business school IT team to the role, along with its scope.
 
-[![Diagram of multiple example administrative units with role assignments that are scoped to an administrative unit.](media/administrative-units/admin-unit-overview.png)](media/administrative-units/admin-unit-overview.png#lightbox)
+[![Diagram of multiple example administrative units with role assignments that are scoped to an administrative unit.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/administrative-units/admin-unit-overview.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/administrative-units/admin-unit-overview.png#lightbox)
 
 ## Constraints
 
 Here are some of the constraints for administrative units.
 
 - Administrative units can't be nested.
-- Administrative units are currently not available in [Microsoft Entra ID Governance](../../id-governance/identity-governance-overview).
+- Administrative units are currently not available in [Microsoft Entra ID Governance](../../id-governance/identity-governance-overview.md).
 
 ## Groups
 
 Adding a group to an administrative unit brings the group itself into the management scope of the administrative unit, but **not** the members of the group. In other words, an administrator scoped to the administrative unit can manage properties of the group, such as group name or membership, but they cannot manage properties of the users or devices within that group (unless those users and devices are separately added as members of the administrative unit).
 
-For example, a [User Administrator](permissions-reference#user-administrator) scoped to an administrative unit that contains a group can and can't do the following:
+For example, a [User Administrator](permissions-reference.md#user-administrator) scoped to an administrative unit that contains a group can and can't do the following:
 
 | Permissions | Can do |
 | --- | --- |
@@ -75,7 +75,7 @@ For example, a [User Administrator](permissions-reference#user-administrator) sc
 | Manage the user authentication methods of individual **members** of the group | ❌ |
 | Reset the passwords of individual **members** of the group | ❌ |
 
-In order for the [User Administrator](permissions-reference#user-administrator) to manage the user properties or user authentication methods of individual members of the group, the group members (users) must be added directly as members of the administrative unit.
+In order for the [User Administrator](permissions-reference.md#user-administrator) to manage the user properties or user authentication methods of individual members of the group, the group members (users) must be added directly as members of the administrative unit.
 
 ## License requirements
 
@@ -85,12 +85,12 @@ Using administrative units requires a Microsoft Entra ID P1 license for each adm
 
 You can manage administrative units by using the Microsoft Entra admin center, PowerShell cmdlets and scripts, or Microsoft Graph API. For more information, see:
 
-- [Create or delete administrative units](admin-units-manage)
-- [Add users, groups, or devices to an administrative unit](admin-units-members-add)
-- [Manage users or devices for an administrative unit with rules for dynamic membership groups](admin-units-members-dynamic)
-- [Assign Microsoft Entra roles with administrative unit scope](manage-roles-portal)
-- [Work with administrative units](/en-us/powershell/azure/active-directory/working-with-administrative-units): Covers how to work with administrative units by using PowerShell.
-- [Administrative unit Graph support](/en-us/graph/api/resources/administrativeunit): Provides detailed documentation on Microsoft Graph for administrative units.
+- [Create or delete administrative units](admin-units-manage.md)
+- [Add users, groups, or devices to an administrative unit](admin-units-members-add.md)
+- [Manage users or devices for an administrative unit with rules for dynamic membership groups](admin-units-members-dynamic.md)
+- [Assign Microsoft Entra roles with administrative unit scope](manage-roles-portal.md)
+- [Work with administrative units](https://learn.microsoft.com/en-us/powershell/azure/active-directory/working-with-administrative-units): Covers how to work with administrative units by using PowerShell.
+- [Administrative unit Graph support](https://learn.microsoft.com/en-us/graph/api/resources/administrativeunit): Provides detailed documentation on Microsoft Graph for administrative units.
 
 ### Plan your administrative units
 
@@ -115,7 +115,7 @@ As a Privileged Role Administrator, you can use the Microsoft Entra admin center
 
 Administrative unit-scoped admins can use the Microsoft 365 admin center for basic management of users in their administrative units. A group administrator with administrative unit scope can manage groups by using PowerShell, Microsoft Graph, and the Microsoft 365 admin centers.
 
-Administrative units apply scope only to management permissions. They don't prevent members or administrators from using their [default user permissions](../../fundamentals/users-default-permissions) to browse other users, groups, or resources outside the administrative unit. In the Microsoft 365 admin center, users outside a scoped admin's administrative units are filtered out. But you can browse other users in the Microsoft Entra admin center, PowerShell, and other Microsoft services.
+Administrative units apply scope only to management permissions. They don't prevent members or administrators from using their [default user permissions](../../fundamentals/users-default-permissions.md) to browse other users, groups, or resources outside the administrative unit. In the Microsoft 365 admin center, users outside a scoped admin's administrative units are filtered out. But you can browse other users in the Microsoft Entra admin center, PowerShell, and other Microsoft services.
 
 Note
 

@@ -44,9 +44,9 @@ With Azure Workbooks for Microsoft Entra ID, you can:
 
 Workbooks are found in Microsoft Entra ID and in Azure Monitor. The concepts, processes, and best practices are the same for both types of workbooks. Workbooks for Microsoft Entra ID, however, cover only those identity management scenarios that are associated with Microsoft Entra ID. Sign-ins, Conditional Access, multifactor authentication, and Identity Protection are scenarios included in the Workbooks for Microsoft Entra ID.
 
-![Screenshot of the Microsoft Entra workbooks gallery.](media/overview-workbooks/workbooks-gallery.png)
+![Screenshot of the Microsoft Entra workbooks gallery.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/overview-workbooks/workbooks-gallery.png)
 
-For more information on workbooks for other Azure services, see [Azure Monitor workbooks](/en-us/azure/azure-monitor/visualize/workbooks-overview).
+For more information on workbooks for other Azure services, see [Azure Monitor workbooks](https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-overview).
 
 ## How does it help me?
 
@@ -71,10 +71,10 @@ Because of the ability to customize workbooks, they can benefit many types of us
 
 Public workbook templates are built, updated, and deprecated to reflect the needs of customers and the current Microsoft Entra services. Detailed guidance is available for several Microsoft Entra public workbook templates.
 
-- [Authentication prompts analysis](workbook-authentication-prompts-analysis)
-- [Conditional Access gap analyzer](workbook-conditional-access-gap-analyzer)
-- [Cross-tenant access activity](workbook-cross-tenant-access-activity)
-- [Multifactor authentication gaps](workbook-mfa-gaps)
-- [Risk analysis](workbook-risk-analysis)
-- [Sensitive Operations Report](workbook-sensitive-operations-report)
-- [Sign-ins using legacy authentication](workbook-legacy-authentication)
+- [Authentication prompts analysis](workbook-authentication-prompts-analysis.md)
+- [Conditional Access gap analyzer](workbook-conditional-access-gap-analyzer.md)
+- [Cross-tenant access activity](workbook-cross-tenant-access-activity.md)
+- [Multifactor authentication gaps](workbook-mfa-gaps.md)
+- [Risk analysis](workbook-risk-analysis.md)
+- [Sensitive Operations Report](workbook-sensitive-operations-report.md)
+- [Sign-ins using legacy authentication](workbook-legacy-authentication.md)

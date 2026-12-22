@@ -36,8 +36,8 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra Connect Sync: Synchronization Service Manager UI - Microsoft Entra ID
 
-![Screenshot that shows the Synchronization Service Manager U I.](media/how-to-connect-sync-service-manager-ui/ssmui.png)
+![Screenshot that shows the Synchronization Service Manager U I.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-service-manager-ui/ssmui.png)
 
 The **Synchronization Service Manager** UI is used to configure more advanced aspects of the sync engine and to see the operational aspects of the service.
 
-You start the **Synchronization Service Manager** UI from the start menu. It is named **Synchronization Service** and can be found in the **Microsoft Entra Connect** group.![Sync Service Manager](media/how-to-connect-sync-service-manager-ui/startmenu.png)
+You start the **Synchronization Service Manager** UI from the start menu. It is named **Synchronization Service** and can be found in the **Microsoft Entra Connect** group.![Sync Service Manager](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-service-manager-ui/startmenu.png)

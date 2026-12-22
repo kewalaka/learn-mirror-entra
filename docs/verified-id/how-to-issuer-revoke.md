@@ -162,10 +162,10 @@ You can use indexed claims in verifiable credentials to search for issued verifi
 2. Select the verifiable credential type.
 3. On the leftmost menu, select **Revoke a credential**.
 
-    ![Screenshot that shows credential revocation.](media/how-to-issuer-revoke/settings-revoke.png)
+    ![Screenshot that shows credential revocation.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-issuer-revoke/settings-revoke.png)
 4. Search for the indexed claim of the user you want to revoke. Indexing a claim is a requirement for being able to search for a credential.
 
-    ![Screenshot that shows the credential to revoke.](media/how-to-issuer-revoke/revoke-search.png)
+    ![Screenshot that shows the credential to revoke.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-issuer-revoke/revoke-search.png)
 
     Important
 
@@ -174,9 +174,9 @@ You can use indexed claims in verifiable credentials to search for issued verifi
 
     The admin user who performs the revocation operation must have **sign** key permission for Key Vault or else the error message "Unable to access Key Vault resource with given credentials" appears.
 
-    ![Screenshot that shows a warning that tells you that after revocation the user still has the credential.](media/how-to-issuer-revoke/warning.png)
+    ![Screenshot that shows a warning that tells you that after revocation the user still has the credential.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-issuer-revoke/warning.png)
 6. After successful revocation, you see the status update and a green banner appears at the top of the page.
 
-    ![Screenshot that shows a successfully revoked verifiable credential message.](media/how-to-issuer-revoke/revoke-successful.png)
+    ![Screenshot that shows a successfully revoked verifiable credential message.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-issuer-revoke/revoke-successful.png)
 
-The Request Service API indicates a revoked credential in the `presentation_verified`[callback](presentation-request-api#callback-events) as `REVOKED`. Depending on if the presentation request specified that it [allows revoked credentials](presentation-request-api#configurationvalidation-type) to be presented, the presentation of a revoked credential either succeeds or fails.
+The Request Service API indicates a revoked credential in the `presentation_verified`[callback](presentation-request-api.md#callback-events) as `REVOKED`. Depending on if the presentation request specified that it [allows revoked credentials](presentation-request-api.md#configurationvalidation-type) to be presented, the presentation of a revoked credential either succeeds or fails.

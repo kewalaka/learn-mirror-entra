@@ -40,68 +40,68 @@ Microsoft Entra External ID is a customer identity access management (CIAM) solu
 
 ### Overview
 
-- [About Microsoft Entra External ID](overview-customers-ciam)
-- [Frequently asked questions](faq-customers)
+- [About Microsoft Entra External ID](overview-customers-ciam.md)
+- [Frequently asked questions](faq-customers.md)
 
 ### Concept
 
-- [Planning for customer identity and access management](concept-planning-your-solution)
-- [Feature support in external tenants](concept-supported-features-customers)
-- [Security and governance](concept-security-customers)
+- [Planning for customer identity and access management](concept-planning-your-solution.md)
+- [Feature support in external tenants](concept-supported-features-customers.md)
+- [Security and governance](concept-security-customers.md)
 
 ## Add sign-in to your application
 
 ### Concept
 
-- [Choose an authentication approach](concept-choose-authentication-approach)
-- [Sign-in methods](concept-authentication-methods-customers)
-- [Sign-in with native authentication](concept-native-authentication)
+- [Choose an authentication approach](concept-choose-authentication-approach.md)
+- [Sign-in methods](concept-authentication-methods-customers.md)
+- [Sign-in with native authentication](https://learn.microsoft.com/en-us/entra/external-id/customers/concept-native-authentication)
 
 ### How-To Guide
 
-- [Create an external tenant](how-to-create-external-tenant-portal)
-- [Register your app](/en-us/entra/identity-platform/quickstart-register-app)
-- [Add a sign-up and sign-in flow](how-to-user-flow-sign-up-sign-in-customers)
-- [Add your application](how-to-user-flow-add-application)
+- [Create an external tenant](how-to-create-external-tenant-portal.md)
+- [Register your app](../../identity-platform/quickstart-register-app.md)
+- [Add a sign-up and sign-in flow](how-to-user-flow-sign-up-sign-in-customers.md)
+- [Add your application](how-to-user-flow-add-application.md)
 
 ## Personalize your sign-in experience
 
 ### Concept
 
-- [Customize the sign-in look and feel](concept-branding-customers)
+- [Customize the sign-in look and feel](concept-branding-customers.md)
 
 ### How-To Guide
 
-- [Customize branding for sign-in pages](how-to-customize-branding-customers)
-- [Customize languages for sign-in pages](how-to-customize-languages-customers)
-- [Collect user information during sign-up](how-to-define-custom-attributes)
-- [Add user attributes to the token](how-to-add-attributes-to-token)
+- [Customize branding for sign-in pages](how-to-customize-branding-customers.md)
+- [Customize languages for sign-in pages](how-to-customize-languages-customers.md)
+- [Collect user information during sign-up](how-to-define-custom-attributes.md)
+- [Add user attributes to the token](how-to-add-attributes-to-token.md)
 
 ## Developer guides for samples
 
 ### sample
 
-- [JavaScript SPA sign-in](sample-single-page-app-vanillajs-sign-in)
-- [React SPA sign-in](sample-single-page-app-react-sign-in)
-- [Node.js web app sign-in](sample-web-app-node-sign-in)
-- [Node.js web app sign in and call an API](sample-web-app-node-sign-in-call-api)
-- [ASP.NET web app sign-in](sample-web-app-dotnet-sign-in)
-- [More code sample guides](samples-ciam-all)
+- [JavaScript SPA sign-in](https://learn.microsoft.com/en-us/entra/external-id/customers/sample-single-page-app-vanillajs-sign-in)
+- [React SPA sign-in](https://learn.microsoft.com/en-us/entra/external-id/customers/sample-single-page-app-react-sign-in)
+- [Node.js web app sign-in](https://learn.microsoft.com/en-us/entra/external-id/customers/sample-web-app-node-sign-in)
+- [Node.js web app sign in and call an API](https://learn.microsoft.com/en-us/entra/external-id/customers/sample-web-app-node-sign-in-call-api)
+- [ASP.NET web app sign-in](https://learn.microsoft.com/en-us/entra/external-id/customers/sample-web-app-dotnet-sign-in)
+- [More code sample guides](samples-ciam-all.md)
 
 ## Guides for building and integrating your app
 
 ### Tutorial
 
-- [Vanilla JS SPA](/en-us/entra/identity-platform/tutorial-single-page-app-javascript-prepare-app)
-- [React SPA](/en-us/entra/identity-platform/tutorial-single-page-app-react-prepare-app)
-- [Node.js web app](tutorial-web-app-node-sign-in-prepare-tenant)
-- [ASP.NET web app](tutorial-web-app-dotnet-sign-in-prepare-tenant)
-- [Secure an ASP.NET web API](tutorial-protect-web-api-dotnet-core-build-app)
-- [More build and integrate guides](samples-ciam-all)
+- [Vanilla JS SPA](../../identity-platform/tutorial-single-page-app-javascript-prepare-app.md)
+- [React SPA](../../identity-platform/tutorial-single-page-app-react-prepare-app.md)
+- [Node.js web app](https://learn.microsoft.com/en-us/entra/external-id/customers/tutorial-web-app-node-sign-in-prepare-tenant)
+- [ASP.NET web app](https://learn.microsoft.com/en-us/entra/external-id/customers/tutorial-web-app-dotnet-sign-in-prepare-tenant)
+- [Secure an ASP.NET web API](https://learn.microsoft.com/en-us/entra/external-id/customers/tutorial-protect-web-api-dotnet-core-build-app)
+- [More build and integrate guides](samples-ciam-all.md)
 
 ## Samples by app type and language/platform
 
 ### Overview
 
-- [Code sample guides by app type](samples-ciam-all?tabs=apptype)
-- [nCode sample guides by language](samples-ciam-all?tabs=language)
+- [Code sample guides by app type](https://learn.microsoft.com/en-us/entra/external-id/customers/samples-ciam-all?tabs=apptype)
+- [nCode sample guides by language](https://learn.microsoft.com/en-us/entra/external-id/customers/samples-ciam-all?tabs=language)

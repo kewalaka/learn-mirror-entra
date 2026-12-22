@@ -37,31 +37,31 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Passkeys give customers a phishing-resistant way to sign in to consumer applications built on Microsoft Entra External ID. Customers can use face, fingerprint, PIN, or a security key instead of remembering passwords or entering one-time codes.
 
-**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach). Check feature availability in the [authentication support matrix](concept-supported-features-customers#authentication-approach-supportability).
+**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach.md). Check feature availability in the [authentication support matrix](concept-supported-features-customers.md#authentication-approach-supportability).
 
 For Microsoft-hosted authentication in an external tenant, you can use passkeys in two ways:
 
 - **Passwordless sign-in.** The user enters their email or username. If a passkey is available, they're prompted to sign in with face, fingerprint, PIN, or a security key. The passkey completes first-factor authentication and also satisfies multifactor authentication (MFA) requirements.
-- **Passkey for MFA.** The user signs in with their email or username and password. If a passkey is registered, they complete MFA with the passkey — a phishing-resistant alternative to traditional verification methods. For more about MFA options, see [MFA in external tenants](concept-multifactor-authentication-customers).
+- **Passkey for MFA.** The user signs in with their email or username and password. If a passkey is registered, they complete MFA with the passkey — a phishing-resistant alternative to traditional verification methods. For more about MFA options, see [MFA in external tenants](concept-multifactor-authentication-customers.md).
 
 ## Prerequisites
 
 - A Microsoft Entra external tenant. [Create a free trial](https://aka.ms/ciam-free-trial) or use an existing external tenant.
-- An account with at least the [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator) role to configure passkey policies.
-- A [sign-up and sign-in user flow](how-to-user-flow-sign-up-sign-in-customers) associated with your application.
-- An app that's [registered](../../identity-platform/quickstart-register-app) in your external tenant and added to the sign-up and sign-in user flow.
+- An account with at least the [Authentication Policy Administrator](../../identity/role-based-access-control/permissions-reference.md#authentication-policy-administrator) role to configure passkey policies.
+- A [sign-up and sign-in user flow](how-to-user-flow-sign-up-sign-in-customers.md) associated with your application.
+- An app that's [registered](../../identity-platform/quickstart-register-app.md) in your external tenant and added to the sign-up and sign-in user flow.
 
 ### End-user requirements
 
 - Only email + password and username + password local accounts can register a passkey.
-- Users must complete MFA before they register a passkey. To set up MFA, see [Add multifactor authentication (MFA) to an app](how-to-multifactor-authentication-customers).
+- Users must complete MFA before they register a passkey. To set up MFA, see [Add multifactor authentication (MFA) to an app](how-to-multifactor-authentication-customers.md).
 - Customers need a WebAuthn-capable browser and device. For details, see What platforms and browsers are supported?.
 
 ## Step 1: Enable the passkey (FIDO2) authentication method
 
 Turn on the passkey (FIDO2) authentication method for your tenant:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../../identity/role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Security** &gt; **Authentication methods** &gt; **Policies**.
 3. In the **Method** list, select **Passkey (FIDO2)**.
 4. Under **Enable and Target**, turn the **Enable** toggle on.
@@ -70,7 +70,7 @@ Turn on the passkey (FIDO2) authentication method for your tenant:
 
 ## Step 2: Configure passkey profiles
 
-Passkey profiles let you define different policies for different user groups. For full reference, see [Enable passkeys (FIDO2) in Microsoft Entra ID](/en-us/entra/identity/authentication/how-to-enable-passkey-fido2).
+Passkey profiles let you define different policies for different user groups. For full reference, see [Enable passkeys (FIDO2) in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-enable-passkey-fido2).
 
 To configure a profile:
 
@@ -87,7 +87,7 @@ To configure a profile:
 
 ## Step 3: Build a passkey management experience for your application
 
-Your application needs a credential management experience so signed-in customers can register and manage their own passkeys. Use the [credential management API](../../identity-platform/reference-credential-management-api) to build this experience with low-privilege delegated permissions.
+Your application needs a credential management experience so signed-in customers can register and manage their own passkeys. Use the [credential management API](../../identity-platform/reference-credential-management-api.md) to build this experience with low-privilege delegated permissions.
 
 The credential management experience should enable customers to:
 
@@ -198,7 +198,7 @@ Yes — synced passkeys are automatically available on all linked devices. For a
 
 ### Can I enforce passkeys using Conditional Access authentication strengths?
 
-No. External ID tenants don't currently support authentication strengths in Conditional Access. You can't enforce phishing-resistant MFA through a Conditional Access policy. Passkeys are offered as an available sign-in method, but can't be required via policy at this time. You can, however, require MFA through a Conditional Access policy. For details, see [Add multifactor authentication (MFA) to an app](how-to-multifactor-authentication-customers).
+No. External ID tenants don't currently support authentication strengths in Conditional Access. You can't enforce phishing-resistant MFA through a Conditional Access policy. Passkeys are offered as an available sign-in method, but can't be required via policy at this time. You can, however, require MFA through a Conditional Access policy. For details, see [Add multifactor authentication (MFA) to an app](how-to-multifactor-authentication-customers.md).
 
 ### Can I use passkeys with email one-time passcode or social IdP users?
 
@@ -210,7 +210,7 @@ No. Passkeys are included in all Microsoft Entra External ID pricing tiers at no
 
 ### Are passkeys supported in Azure AD B2C?
 
-No. Passkeys for customer-facing apps are available only in Microsoft Entra External ID (external tenants). If you're on B2C, consider [planning your migration to External ID](plan-your-migration-from-b2c-to-external-id).
+No. Passkeys for customer-facing apps are available only in Microsoft Entra External ID (external tenants). If you're on B2C, consider [planning your migration to External ID](plan-your-migration-from-b2c-to-external-id.md).
 
 ### Is passkey sign-in supported in embedded webviews?
 
@@ -222,7 +222,7 @@ No. Registration requires the customer's physical presence and local biometric o
 
 ### Are there low-privilege APIs for building a credential management experience?
 
-Yes. Use the [credential management API](../../identity-platform/reference-credential-management-api) to let signed-in customers list, register, and delete their own passkeys with delegated permissions.
+Yes. Use the [credential management API](../../identity-platform/reference-credential-management-api.md) to let signed-in customers list, register, and delete their own passkeys with delegated permissions.
 
 ### Can I use the same passkey across multiple domains (related origins)?
 
@@ -234,4 +234,4 @@ No. Passkeys aren't currently supported through native authentication APIs. Supp
 
 ### Is there an out-of-box passkey registration experience?
 
-No. Microsoft doesn't currently provide a built-in passkey registration experience for external tenants. Build a credential management experience in your application by using the [credential management API](../../identity-platform/reference-credential-management-api).
+No. Microsoft doesn't currently provide a built-in passkey registration experience for external tenants. Build a credential management experience in your application by using the [credential management API](../../identity-platform/reference-credential-management-api.md).

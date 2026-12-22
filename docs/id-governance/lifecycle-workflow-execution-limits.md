@@ -45,17 +45,17 @@ Execution limits apply only to scheduled workflow runs. Limits are checked autom
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 ## Set tenant-wide execution limits
 
 Tenant-wide limits apply to all workflows that don't have their own workflow-specific limits. Set a tenant-wide limit as a percentage of your user population, a fixed number of users, or both.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **Workflow settings**.
 3. Select **Enable execution threshold**.
 
-    [![Screenshot of the Lifecycle workflows Workflow settings page with the Tenant Execution Threshold section and Enable execution threshold toggle.](media/lifecycle-workflow-execution-limits/tenant-execution-threshold.jpg)](media/lifecycle-workflow-execution-limits/tenant-execution-threshold.jpg#lightbox)
+    [![Screenshot of the Lifecycle workflows Workflow settings page with the Tenant Execution Threshold section and Enable execution threshold toggle.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-limits/tenant-execution-threshold.jpg)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-limits/tenant-execution-threshold.jpg#lightbox)
 4. Select one or both of the following limit options:
 
     - **Limit to percentage of user population**: Enter the percentage of users you want to allow.
@@ -68,12 +68,12 @@ When you set both limit options, Lifecycle Workflows evaluates them using OR log
 
 Workflow-specific limits apply to a single workflow and override any tenant-wide limits for that workflow. Only the workflow-specific limits are enforced for that workflow.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **Workflows**, and then select the workflow you want to update.
 3. On the workflow page, select **Settings**.
 4. Select **Enable execution threshold**.
 
-    [![Screenshot of a workflow Settings page with the Workflow Execution Threshold section and the limit options for percentage and number of users.](media/lifecycle-workflow-execution-limits/workflow-execution-threshold.png)](media/lifecycle-workflow-execution-limits/workflow-execution-threshold.png#lightbox)
+    [![Screenshot of a workflow Settings page with the Workflow Execution Threshold section and the limit options for percentage and number of users.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-limits/workflow-execution-threshold.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-limits/workflow-execution-threshold.png#lightbox)
 5. Select one or both of the following limit options:
 
     - **Limit to percentage of user population**: Enter the percentage of users you want to allow.
@@ -88,16 +88,16 @@ Updating workflow execution limits creates a new workflow version. The new versi
 
 When a workflow exceeds its execution limit, Lifecycle Workflows quarantines the workflow and automatically sends an email notification to Lifecycle Workflows administrators. You don't need to configure an email task to receive these notifications. Review the quarantined workflow and approve its execution when you're ready for it to run again.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator).
 2. To view quarantined workflows, do one of the following:
 
     - Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **Quarantined workflows**.
     - On the **Lifecycle workflows** **Overview** page, in the **Alerts** section, select **View quarantined workflows**.
 
-    [![Screenshot of the Lifecycle workflows Overview page Alerts section showing the In Quarantine count and the View quarantined workflows link.](media/lifecycle-workflow-execution-limits/quarantined-workflows-alert.png)](media/lifecycle-workflow-execution-limits/quarantined-workflows-alert.png#lightbox)
+    [![Screenshot of the Lifecycle workflows Overview page Alerts section showing the In Quarantine count and the View quarantined workflows link.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-limits/quarantined-workflows-alert.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-limits/quarantined-workflows-alert.png#lightbox)
 3. Select one or more workflows from the quarantined workflows list.
 
-    [![Screenshot of the Quarantined workflows page listing quarantined workflows with their exceeded threshold, reason, and quarantined date.](media/lifecycle-workflow-execution-limits/quarantined-workflows-list.png)](media/lifecycle-workflow-execution-limits/quarantined-workflows-list.png#lightbox)
+    [![Screenshot of the Quarantined workflows page listing quarantined workflows with their exceeded threshold, reason, and quarantined date.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-limits/quarantined-workflows-list.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-limits/quarantined-workflows-list.png#lightbox)
 4. Select **Approve execution**.
 
 Note

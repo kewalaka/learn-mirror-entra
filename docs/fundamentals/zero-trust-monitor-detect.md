@@ -48,9 +48,9 @@ If logs aren't regularly archived or sent to a SIEM tool for querying, it's chal
 
 **Remediation action**
 
-- [Configure Microsoft Entra diagnostic settings](/en-us/entra/identity/monitoring-health/howto-configure-diagnostic-settings)
-- [Integrate Microsoft Entra logs with Azure Monitor logs](/en-us/entra/identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs)
-- [Stream Microsoft Entra logs to an event hub](/en-us/entra/identity/monitoring-health/howto-stream-logs-to-event-hub)
+- [Configure Microsoft Entra diagnostic settings](../identity/monitoring-health/howto-configure-diagnostic-settings.md)
+- [Integrate Microsoft Entra logs with Azure Monitor logs](../identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md)
+- [Stream Microsoft Entra logs to an event hub](../identity/monitoring-health/howto-stream-logs-to-event-hub.md)
 
 ### Privileged role activations have monitoring and alerting configured
 
@@ -58,7 +58,7 @@ Organizations without proper activation alerts for highly privileged roles lack 
 
 **Remediation action**
 
-- [Configure Microsoft Entra role settings in Privileged Identity Management](/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings#require-justification-on-activation)
+- [Configure Microsoft Entra role settings in Privileged Identity Management](../id-governance/privileged-identity-management/pim-how-to-change-default-settings.md#require-justification-on-activation)
 
 ### Activation alert for Global Administrator role assignments
 
@@ -68,7 +68,7 @@ Monitoring these activation alerts can help security teams distinguish between a
 
 **Remediation action**
 
-- [Configure notifications for privileged roles](/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings#require-justification-on-active-assignment)
+- [Configure notifications for privileged roles](../id-governance/privileged-identity-management/pim-how-to-change-default-settings.md#require-justification-on-active-assignment)
 
 ### Activation alert for all privileged role assignments
 
@@ -78,7 +78,7 @@ Monitoring these activation alerts can help security teams distinguish between a
 
 **Remediation action**
 
-- [Configure notifications for privileged roles](/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings#require-justification-on-active-assignment)
+- [Configure notifications for privileged roles](../id-governance/privileged-identity-management/pim-how-to-change-default-settings.md#require-justification-on-active-assignment)
 
 ### Privileged users sign in with phishing-resistant methods
 
@@ -88,10 +88,10 @@ Once a privileged account or session is compromised due to weak authentication m
 
 **Remediation action**
 
-- [Get started with a phishing-resistant passwordless authentication deployment](/en-us/entra/identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication)
-- [Ensure that privileged accounts register and use phishing resistant methods](/en-us/entra/identity/authentication/concept-authentication-strengths#authentication-strengths)
-- [Deploy a Conditional Access policy to target privileged accounts and require phishing resistant credentials](/en-us/entra/identity/conditional-access/policy-admin-phish-resistant-mfa)
-- [Monitor authentication method activity](/en-us/entra/identity/monitoring-health/concept-usage-insights-report#authentication-methods-activity)
+- [Get started with a phishing-resistant passwordless authentication deployment](../identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication.md)
+- [Ensure that privileged accounts register and use phishing resistant methods](../identity/authentication/concept-authentication-strengths.md#authentication-strengths)
+- [Deploy a Conditional Access policy to target privileged accounts and require phishing resistant credentials](../identity/conditional-access/policy-admin-phish-resistant-mfa.md)
+- [Monitor authentication method activity](../identity/monitoring-health/concept-usage-insights-report.md#authentication-methods-activity)
 
 ### All high-risk users are triaged
 
@@ -101,8 +101,8 @@ A lack of triage of these risky users allows for expanded reconnaissance activit
 
 **Remediation action**
 
-- [Investigate high risk users](/en-us/entra/id-protection/howto-identity-protection-investigate-risk) in Microsoft Entra ID Protection
-- [Remediate high risk users and unblock](/en-us/entra/id-protection/howto-identity-protection-remediate-unblock) in Microsoft Entra ID Protection
+- [Investigate high risk users](../id-protection/howto-identity-protection-investigate-risk.md) in Microsoft Entra ID Protection
+- [Remediate high risk users and unblock](../id-protection/howto-identity-protection-remediate-unblock.md) in Microsoft Entra ID Protection
 
 ### All high-risk sign-ins are triaged
 
@@ -112,8 +112,8 @@ A lack of response lets attackers execute reconnaissance, attempt to escalate th
 
 **Remediation action**
 
-- [Investigate risky sign-ins](/en-us/entra/id-protection/howto-identity-protection-investigate-risk)
-- [Remediate risks and unblock users](/en-us/entra/id-protection/howto-identity-protection-remediate-unblock)
+- [Investigate risky sign-ins](../id-protection/howto-identity-protection-investigate-risk.md)
+- [Remediate risks and unblock users](../id-protection/howto-identity-protection-remediate-unblock.md)
 
 ### All risky workload identities are triaged
 
@@ -121,8 +121,8 @@ Compromised workload identities (service principals and applications) allow thre
 
 **Remediation action**
 
-- [Investigate and remediate risky workload identities](/en-us/entra/id-protection/concept-workload-identity-risk#investigate-risky-workload-identities)
-- [Apply Conditional Access policies for workload identities](/en-us/entra/identity/conditional-access/workload-identity)
+- [Investigate and remediate risky workload identities](../id-protection/concept-workload-identity-risk.md#investigate-risky-workload-identities)
+- [Apply Conditional Access policies for workload identities](../identity/conditional-access/workload-identity.md)
 
 ### Tenant creation events are triaged
 
@@ -130,9 +130,9 @@ Tenant creation events should be monitored and triaged to detect unauthorized te
 
 **Remediation action**
 
-- [Review and restrict permissions to create tenants](/en-us/entra/identity/role-based-access-control/permissions-reference)
-- [Stream audit logs to an event hub for SIEM integration](/en-us/entra/identity/monitoring-health/howto-stream-logs-to-event-hub)
-- [Configure monitoring and alerting for audit events](/en-us/entra/identity/monitoring-health/overview-monitoring-health)
+- [Review and restrict permissions to create tenants](../identity/role-based-access-control/permissions-reference.md)
+- [Stream audit logs to an event hub for SIEM integration](../identity/monitoring-health/howto-stream-logs-to-event-hub.md)
+- [Configure monitoring and alerting for audit events](../identity/monitoring-health/overview-monitoring-health.md)
 
 ### All user sign-in activity uses strong authentication methods
 
@@ -142,10 +142,10 @@ Attackers might use these accounts as entry points into the tenant. By using int
 
 **Remediation action**
 
-- [Deploy multifactor authentication](/en-us/entra/identity/authentication/howto-mfa-getstarted)
-- [Get started with a phishing-resistant passwordless authentication deployment](/en-us/entra/identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication)
-- [Deploy a Conditional Access policy to require phishing-resistant MFA for all users](/en-us/entra/identity/conditional-access/policy-all-users-mfa-strength)
-- [Review authentication methods activity](/en-us/entra/identity/monitoring-health/concept-usage-insights-report?tabs=microsoft-entra-admin-center#authentication-methods-activity)
+- [Deploy multifactor authentication](../identity/authentication/howto-mfa-getstarted.md)
+- [Get started with a phishing-resistant passwordless authentication deployment](../identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication.md)
+- [Deploy a Conditional Access policy to require phishing-resistant MFA for all users](../identity/conditional-access/policy-all-users-mfa-strength.md)
+- [Review authentication methods activity](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-usage-insights-report?tabs=microsoft-entra-admin-center#authentication-methods-activity)
 
 ### High priority Microsoft Entra recommendations are addressed
 
@@ -153,7 +153,7 @@ Leaving high-priority Microsoft Entra recommendations unaddressed can create a g
 
 **Remediation action**
 
-- [Address all high priority recommendations in the Microsoft Entra admin center](/en-us/entra/identity/monitoring-health/overview-recommendations#how-does-it-work)
+- [Address all high priority recommendations in the Microsoft Entra admin center](../identity/monitoring-health/overview-recommendations.md#how-does-it-work)
 
 ### ID Protection notifications are enabled
 
@@ -161,7 +161,7 @@ If you don't enable ID Protection notifications, your organization loses critica
 
 **Remediation action**
 
-- [Configure users at risk detected alerts](/en-us/entra/id-protection/howto-identity-protection-configure-notifications#configure-users-at-risk-detected-alerts)
+- [Configure users at risk detected alerts](../id-protection/howto-identity-protection-configure-notifications.md#configure-users-at-risk-detected-alerts)
 
 ### No legacy authentication sign-in activity
 
@@ -175,9 +175,9 @@ From there, attackers can use legacy protocols to access other systems that are 
 
 **Remediation action**
 
-- [Exchange protocols can be deactivated in Exchange](/en-us/exchange/clients-and-mobile-in-exchange-online/disable-basic-authentication-in-exchange-online)
-- [Legacy authentication protocols can be blocked with Conditional Access](/en-us/entra/identity/conditional-access/policy-block-legacy-authentication)
-- [Sign-ins using legacy authentication workbook to help determine whether it's safe to turn off legacy authentication](/en-us/entra/identity/monitoring-health/workbook-legacy-authentication)
+- [Exchange protocols can be deactivated in Exchange](https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/disable-basic-authentication-in-exchange-online)
+- [Legacy authentication protocols can be blocked with Conditional Access](../identity/conditional-access/policy-block-legacy-authentication.md)
+- [Sign-ins using legacy authentication workbook to help determine whether it's safe to turn off legacy authentication](../identity/monitoring-health/workbook-legacy-authentication.md)
 
 ### All Microsoft Entra recommendations are addressed
 
@@ -185,7 +185,7 @@ Microsoft Entra recommendations give organizations opportunities to implement be
 
 **Remediation action**
 
-- [Address all active or postponed recommendations in the Microsoft Entra admin center](/en-us/entra/identity/monitoring-health/overview-recommendations#how-does-it-work)
+- [Address all active or postponed recommendations in the Microsoft Entra admin center](../identity/monitoring-health/overview-recommendations.md#how-does-it-work)
 
 ### Network access activity is visible to security operations for threat detection and response
 
@@ -199,10 +199,10 @@ Without this integration:
 
 **Remediation action**
 
-- [Configure Microsoft Entra diagnostic settings](/en-us/entra/global-secure-access/how-to-sentinel-integration) to send Global Secure Access logs to a Log Analytics workspace for Microsoft Sentinel integration.
-- [Enable all required Global Secure Access identity log categories](/en-us/entra/identity/monitoring-health/concept-diagnostic-settings-logs-options), including `NetworkAccessTrafficLogs`, `EnrichedOffice365AuditLogs`, `RemoteNetworkHealthLogs`, `NetworkAccessAlerts`, `NetworkAccessConnectionEvents`, and `NetworkAccessGenerativeAIInsights` in diagnostic settings.
-- [Integrate Microsoft Entra activity logs with Azure Monitor](/en-us/entra/identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs) for centralized log collection.
-- [Configure a Microsoft Sentinel workspace](/en-us/azure/sentinel/quickstart-onboard) and install the Global Secure Access solution from the content hub.
+- [Configure Microsoft Entra diagnostic settings](../global-secure-access/how-to-sentinel-integration.md) to send Global Secure Access logs to a Log Analytics workspace for Microsoft Sentinel integration.
+- [Enable all required Global Secure Access identity log categories](../identity/monitoring-health/concept-diagnostic-settings-logs-options.md), including `NetworkAccessTrafficLogs`, `EnrichedOffice365AuditLogs`, `RemoteNetworkHealthLogs`, `NetworkAccessAlerts`, `NetworkAccessConnectionEvents`, and `NetworkAccessGenerativeAIInsights` in diagnostic settings.
+- [Integrate Microsoft Entra activity logs with Azure Monitor](../identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md) for centralized log collection.
+- [Configure a Microsoft Sentinel workspace](https://learn.microsoft.com/en-us/azure/sentinel/quickstart-onboard) and install the Global Secure Access solution from the content hub.
 
 ### Network access logs are retained for security analysis and compliance requirements
 
@@ -211,14 +211,14 @@ Without extended retention for Global Secure Access audit and traffic logs, thre
 Without adequate log retention:
 
 - Security teams can't establish baseline behavior patterns, perform retrospective threat hunting, or correlate network access events across extended timeframes.
-- Organizations subject to regulatory frameworks like [GDPR](/en-us/compliance/regulatory/gdpr), HIPAA, PCI DSS, and SOX face compliance violations when they're unable to produce audit trails for mandated retention periods.
+- Organizations subject to regulatory frameworks like [GDPR](https://learn.microsoft.com/en-us/compliance/regulatory/gdpr), HIPAA, PCI DSS, and SOX face compliance violations when they're unable to produce audit trails for mandated retention periods.
 - Root cause analysis during incident response is limited, potentially allowing threat actors to maintain persistence while organizations focus on visible symptoms.
 
 **Remediation action**
 
-- [Configure diagnostic settings with a Log Analytics workspace](/en-us/entra/identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs) for an extended retention of 90-730 days, with query capabilities.
-- [Configure Log Analytics workspace retention](/en-us/azure/azure-monitor/logs/data-retention-archive) to meet organizational security and compliance requirements (minimum 90 days recommended).
-- [Enable table-level retention](/en-us/azure/azure-monitor/logs/data-retention-archive#configure-table-level-retention) for specific Global Secure Access tables to extend beyond workspace defaults.
+- [Configure diagnostic settings with a Log Analytics workspace](../identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md) for an extended retention of 90-730 days, with query capabilities.
+- [Configure Log Analytics workspace retention](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-retention-archive) to meet organizational security and compliance requirements (minimum 90 days recommended).
+- [Enable table-level retention](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-retention-archive#configure-table-level-retention) for specific Global Secure Access tables to extend beyond workspace defaults.
 
 ### Global Secure Access deployment logs are populated and reviewed
 
@@ -232,9 +232,9 @@ If you don't monitor deployment logs:
 
 **Remediation action**
 
-- Follow the steps in [How to use the Global Secure Access deployment logs](/en-us/entra/global-secure-access/how-to-view-deployment-logs)to:
+- Follow the steps in [How to use the Global Secure Access deployment logs](../global-secure-access/how-to-view-deployment-logs.md)to:
     - Access and review deployment logs in the Microsoft Entra admin center to identify failed deployments.
     - For failed deployments, examine the error message in the `status.message` field and retry the configuration change that triggered the failure.
     - Monitor deployment notifications that appear in the admin center when making configuration changes to catch failures in real-time.
-- If deployments consistently fail for remote networks, [review the underlying remote network configuration](/en-us/entra/global-secure-access/how-to-manage-remote-networks) for errors.
-- For forwarding profile deployment failures, [verify traffic forwarding configuration](/en-us/entra/global-secure-access/concept-traffic-forwarding).
+- If deployments consistently fail for remote networks, [review the underlying remote network configuration](../global-secure-access/how-to-manage-remote-networks.md) for errors.
+- For forwarding profile deployment failures, [verify traffic forwarding configuration](../global-secure-access/concept-traffic-forwarding.md).

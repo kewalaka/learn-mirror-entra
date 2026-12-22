@@ -76,8 +76,8 @@ The object-connection permissions don't authorize the job-management API calls u
 
 | Operation | Least-privileged delegated permission | Least-privileged application permission |
 | --- | --- | --- |
-| [Read job status](/en-us/graph/api/synchronization-synchronizationjob-get?view=graph-rest-beta&amp;preserve-view=true) | `Synchronization.Read.All` | `Application.ReadWrite.OwnedBy` |
-| [Pause](/en-us/graph/api/synchronization-synchronizationjob-pause?view=graph-rest-beta&amp;preserve-view=true), [start](/en-us/graph/api/synchronization-synchronizationjob-start?view=graph-rest-beta&amp;preserve-view=true), or [provision on demand](/en-us/graph/api/synchronization-synchronizationjob-provisionondemand?view=graph-rest-beta&amp;preserve-view=true) | `Synchronization.ReadWrite.All` | `Application.ReadWrite.OwnedBy` |
+| [Read job status](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-get?view=graph-rest-beta&preserve-view=true) | `Synchronization.Read.All` | `Application.ReadWrite.OwnedBy` |
+| [Pause](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-pause?view=graph-rest-beta&preserve-view=true), [start](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-start?view=graph-rest-beta&preserve-view=true), or [provision on demand](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-provisionondemand?view=graph-rest-beta&preserve-view=true) | `Synchronization.ReadWrite.All` | `Application.ReadWrite.OwnedBy` |
 
 The application permission in this table requires the calling application to own the service principal. For other supported permissions, see each operation's API reference. You don't need these additional API permissions if you perform the job-management operations in the Microsoft Entra admin center.
 
@@ -93,9 +93,9 @@ Find the service principal, synchronization job, and object identifiers before y
 2. Select the application.
 3. Open **Provisioning**, and then select the **Overview** tab on the provisioning **Overview** page.
 4. Under **Basic information**, copy **Service principal object id** and **Job ID**. Use these values for `{servicePrincipalId}` and `{jobId}` in the requests in this article. The service principal object ID isn't the application (client) ID.
-5. Find the exact source or target identifier for the object that you want to inspect. See [Object connection identifiers by provisioning scenario](object-connection-identifiers) for the attributes and formats to use.
+5. Find the exact source or target identifier for the object that you want to inspect. See [Object connection identifiers by provisioning scenario](object-connection-identifiers.md) for the attributes and formats to use.
 
-Provisioning logs can help you identify the source and target objects involved in an operation. For more information, see [Provisioning logs in Microsoft Entra ID](../monitoring-health/concept-provisioning-logs).
+Provisioning logs can help you identify the source and target objects involved in an operation. For more information, see [Provisioning logs in Microsoft Entra ID](../monitoring-health/concept-provisioning-logs.md).
 
 ## Get an object connection
 
@@ -158,7 +158,7 @@ Deleting an object connection changes durable provisioning state. Use GET to ver
     ```
 
     Alternatively, in the Microsoft Entra admin center, browse to **Entra ID** &gt; **Enterprise apps** &gt; your application &gt; **Provisioning**. Set **Provisioning Status** to **Off**, and then select **Save**.
-2. Get the synchronization job and confirm that `schedule.state` is `Paused` or `Disabled`. A DELETE request for an active job returns `409 Conflict`. For API details, see [Pause synchronizationJob](/en-us/graph/api/synchronization-synchronizationjob-pause?view=graph-rest-beta&amp;preserve-view=true) and [Get synchronizationJob](/en-us/graph/api/synchronization-synchronizationjob-get?view=graph-rest-beta&amp;preserve-view=true).
+2. Get the synchronization job and confirm that `schedule.state` is `Paused` or `Disabled`. A DELETE request for an active job returns `409 Conflict`. For API details, see [Pause synchronizationJob](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-pause?view=graph-rest-beta&preserve-view=true) and [Get synchronizationJob](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-get?view=graph-rest-beta&preserve-view=true).
 3. Send the DELETE request:
 
     ```http
@@ -183,9 +183,9 @@ After you delete an incorrect connection, provision the object again to validate
 4. Pause or disable the synchronization job.
 5. Confirm that the job's `schedule.state` is `Paused` or `Disabled`.
 6. Use DELETE to remove the incorrect object connection.
-7. [Provision the object on demand](provision-on-demand) to validate the corrected matching behavior.
+7. [Provision the object on demand](provision-on-demand.md) to validate the corrected matching behavior.
 
-    To use Microsoft Graph instead, see [Provision on demand](/en-us/graph/api/synchronization-synchronizationjob-provisionondemand?view=graph-rest-beta&amp;preserve-view=true).
+    To use Microsoft Graph instead, see [Provision on demand](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-provisionondemand?view=graph-rest-beta&preserve-view=true).
 8. Use GET or review the provisioning logs to verify the new connection.
 9. Start the synchronization job:
 
@@ -195,7 +195,7 @@ After you delete an incorrect connection, provision the object again to validate
     Content-Length: 0
     ```
 
-    For API details, see [Start synchronizationJob](/en-us/graph/api/synchronization-synchronizationjob-start?view=graph-rest-beta&amp;preserve-view=true).
+    For API details, see [Start synchronizationJob](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-start?view=graph-rest-beta&preserve-view=true).
 
 ### Example: Repair an incorrect Workday-to-Microsoft Entra ID connection
 
@@ -227,13 +227,13 @@ The following values are illustrative:
     ```
 
     This request removes only the stored connection. It doesn't delete either user.
-7. [Provision the worker on demand](provision-on-demand) by using the worker's `WID`.
+7. [Provision the worker on demand](provision-on-demand.md) by using the worker's `WID`.
 8. Repeat the GET request. Confirm that `sourceAnchor` is still the worker's `WID`. Verify that `targetAnchor` is now the intended user's object ID, `bbbbbbbb-1111-2222-3333-cccccccccccc` in this example. Review the provisioning logs if the expected connection isn't established.
 9. Start the synchronization job only after you verify the corrected connection.
 
 ## Troubleshoot HTTP responses
 
-Use the following table to troubleshoot GET and DELETE requests. For broader provisioning issues, see [Troubleshoot provisioning to a Microsoft Entra gallery application](troubleshoot).
+Use the following table to troubleshoot GET and DELETE requests. For broader provisioning issues, see [Troubleshoot provisioning to a Microsoft Entra gallery application](troubleshoot.md).
 
 | Status code | Meaning |
 | --- | --- |

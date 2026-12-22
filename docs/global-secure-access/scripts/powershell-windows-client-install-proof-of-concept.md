@@ -38,7 +38,7 @@ To test the Global Secure Access Windows client as a proof of concept, use this 
 - Detects whether the Global Secure Access client is already installed. If not, the script installs the correct Global Secure Access client (Arm vs x86) depending on the detected Windows architecture.
 - Sets several registry keys that configure the following settings:
     - Sets `IPv4Preferred` to prefer IPv4 over IPv6 traffic.
-    - Sets `FarKdcTimeout` to 0 to avoid [Kerberos Negative Caching](../how-to-configure-kerberos-sso#how-to-avoid-kerberos-negative-caching-on-windows-machines).
+    - Sets `FarKdcTimeout` to 0 to avoid [Kerberos Negative Caching](../how-to-configure-kerberos-sso.md#how-to-avoid-kerberos-negative-caching-on-windows-machines).
     - Increases the Transmission Control Protocol (TCP) connection timeout threshold to 60 seconds to allow time to complete MFA during Remote Desktop Protocol (RDP) connection attempts.
     - Unhides several buttons in the Global Secure Access client.
     - Disables Domain Name System (DNS) over HTTPS in Microsoft Edge and Chrome browsers (if the corresponding browser is present).

@@ -44,13 +44,13 @@ This article walks through one example of each. Select the **Groups** or **Users
 | **Groups** | `WritebackEnabled` | Provision only the groups whose extension value is true. |
 | **Users** | `EmployeeCode` | Write the extension value into an Active Directory user attribute. |
 
-For background on directory extensions, see [Directory extensions for provisioning Microsoft Entra ID to Active Directory](custom-attribute-mapping-entra-to-active-directory). For the general mapping interface and expression syntax, see [Configure provisioning to Active Directory](how-to-configure-entra-to-active-directory#configure-attribute-mapping).
+For background on directory extensions, see [Directory extensions for provisioning Microsoft Entra ID to Active Directory](custom-attribute-mapping-entra-to-active-directory.md). For the general mapping interface and expression syntax, see [Configure provisioning to Active Directory](how-to-configure-entra-to-active-directory.md#configure-attribute-mapping).
 
 Note
 
-Microsoft Entra ID provides a built-in `isWritebackEnabled` property on groups that you can set through Microsoft Graph. You can filter on that property directly by using [attribute value filtering](how-to-configure-entra-to-active-directory#attribute-value-filtering), so you don't need a custom extension attribute to control which groups are written back. Use the steps in this article when you need to scope on a value that the built-in property doesn't cover.
+Microsoft Entra ID provides a built-in `isWritebackEnabled` property on groups that you can set through Microsoft Graph. You can filter on that property directly by using [attribute value filtering](how-to-configure-entra-to-active-directory.md#attribute-value-filtering), so you don't need a custom extension attribute to control which groups are written back. Use the steps in this article when you need to scope on a value that the built-in property doesn't cover.
 
-Groups support attribute mapping as well. For a group whose Source of Authority is converted to Microsoft Entra ID, the `GroupDN` extension preserves the original organizational unit and common name. To create that extension, see [Preserve a group's organizational unit and name](how-to-preserve-group-organizational-unit-entra-to-active-directory). For the expression that reads it, see [Preserve a group's original organizational unit](how-to-configure-entra-to-active-directory#preserve-a-groups-original-organizational-unit).
+Groups support attribute mapping as well. For a group whose Source of Authority is converted to Microsoft Entra ID, the `GroupDN` extension preserves the original organizational unit and common name. To create that extension, see [Preserve a group's organizational unit and name](how-to-preserve-group-organizational-unit-entra-to-active-directory.md). For the expression that reads it, see [Preserve a group's original organizational unit](how-to-configure-entra-to-active-directory.md#preserve-a-groups-original-organizational-unit).
 
 ## Before you begin
 
@@ -71,7 +71,7 @@ This example uses the following environment:
 - The Lola Jacobson and John Smith user accounts reside in the Marketing OU.
 - The Groups OU is where groups from Microsoft Entra ID are provisioned.
 
-[![Diagram of group writeback with cloud sync.](../media/common-scenarios/group-writeback-1.png)](../media/common-scenarios/group-writeback-1.png#lightbox)
+[![Diagram of group writeback with cloud sync.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/common-scenarios/group-writeback-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/common-scenarios/group-writeback-1.png#lightbox)
 
 # [Users](#tab/users)
 This example uses the following environment:
@@ -86,11 +86,11 @@ You can use the environment you create in this article for testing or for gettin
 
 Tip
 
-For a better experience executing Microsoft Graph PowerShell SDK cmdlets, use Visual Studio Code with `ms-vscode.powershell` extension in [ISE Mode](/en-us/powershell/scripting/dev-cross-plat/vscode/how-to-replicate-the-ise-experience-in-vscode).
+For a better experience executing Microsoft Graph PowerShell SDK cmdlets, use Visual Studio Code with `ms-vscode.powershell` extension in [ISE Mode](https://learn.microsoft.com/en-us/powershell/scripting/dev-cross-plat/vscode/how-to-replicate-the-ise-experience-in-vscode).
 
 ## Install and connect Microsoft Graph PowerShell SDK
 
-1. If not yet installed, follow [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation) documentation to install the main modules of Microsoft Graph PowerShell SDK: `Microsoft.Graph`.
+1. If not yet installed, follow [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) documentation to install the main modules of Microsoft Graph PowerShell SDK: `Microsoft.Graph`.
 2. Open PowerShell with Administrative privileges.
 3. To set the execution policy, run (press [A] Yes to all when prompted):
 
@@ -113,7 +113,7 @@ Both examples store their extension on the same application, so you only need to
 
 Important
 
-Directory extension for Microsoft Entra Cloud Sync is only supported for applications with the identifier URI `api://<tenantId>/CloudSyncCustomExtensionsApp` and the [Tenant Schema Extension App](../connect/how-to-connect-sync-feature-directory-extensions#configuration-changes-in-azure-ad-made-by-the-wizard) created by Microsoft Entra Connect.
+Directory extension for Microsoft Entra Cloud Sync is only supported for applications with the identifier URI `api://<tenantId>/CloudSyncCustomExtensionsApp` and the [Tenant Schema Extension App](../connect/how-to-connect-sync-feature-directory-extensions.md#configuration-changes-in-azure-ad-made-by-the-wizard) created by Microsoft Entra Connect.
 
 1. Get the Tenant ID:
 
@@ -157,7 +157,7 @@ Creating a directory extension in Microsoft Entra ID doesn't require a provision
 # [Groups](#tab/groups)
 Create two groups in Microsoft Entra ID. One group is Sales and the other is Marketing.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups**.
 3. At the top, select **New group**.
 4. Make sure the **Group type** is set to **security**.
@@ -296,11 +296,11 @@ You can set the value through [Microsoft Graph Explorer](https://developer.micro
     ```
 6. Select **Run query**.
 
-    [![Screenshot of running the graph query.](media/tutorial-directory-extension-group-provision/directory-extension-group-provision-1.png)](media/tutorial-directory-extension-group-provision/directory-extension-group-provision-1.png#lightbox)
+    [![Screenshot of running the graph query.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-directory-extension-group-provision/directory-extension-group-provision-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-directory-extension-group-provision/directory-extension-group-provision-1.png#lightbox)
 7. If done correctly, you see `[]`.
 8. At the top, change **PATCH** to **GET** and look at the properties of the Marketing group. Select **Run query**. You should see the newly created attribute.
 
-    [![Screenshot of group properties.](media/tutorial-directory-extension-group-provision/directory-extension-group-provision-2.png)](media/tutorial-directory-extension-group-provision/directory-extension-group-provision-2.png#lightbox)
+    [![Screenshot of group properties.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-directory-extension-group-provision/directory-extension-group-provision-2.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-directory-extension-group-provision/directory-extension-group-provision-2.png#lightbox)
 
 # [Users](#tab/users)
 1. Navigate to [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) and consent to `User.ReadWrite.All`.
@@ -322,15 +322,15 @@ You can set the value through [Microsoft Graph Explorer](https://developer.micro
 ## Use the extension in your cloud sync configuration
 
 # [Groups](#tab/groups)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 3. Select **New configuration**.
 4. Select **Microsoft Entra ID to AD sync**.
 
-    [![Screenshot of configuration selection.](media/how-to-configure-entra-to-active-directory/entra-to-ad-1.png)](media/how-to-configure-entra-to-active-directory/entra-to-ad-1.png#lightbox)
+    [![Screenshot of configuration selection.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-configure-entra-to-active-directory/entra-to-ad-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-configure-entra-to-active-directory/entra-to-ad-1.png#lightbox)
 5. On the configuration screen, select your domain. Select **Create**.
 
-    [![Screenshot of a new configuration.](media/how-to-configure/new-ux-configure-2.png)](media/how-to-configure/new-ux-configure-2.png#lightbox)
+    [![Screenshot of a new configuration.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-configure/new-ux-configure-2.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-configure/new-ux-configure-2.png#lightbox)
 6. The **Get started** screen opens. From here, you can continue configuring cloud sync.
 7. On the left, select **Scoping filters**, then select **Group scope** &gt; **All groups**.
 8. Select **Edit attribute mapping** and change the **Target Container** to `OU=Groups,DC=Contoso,DC=com`. Select **Save**.
@@ -342,13 +342,13 @@ You can set the value through [Microsoft Graph Explorer](https://developer.micro
 
     Some of the target attributes displayed in the dropdown list might not be usable as a scoping filter because not all properties can be managed in Microsoft Entra ID, for example `extensionAttribute[1-15]`. That's why we recommend creating a custom extension property for this purpose.
 
-    [![Screenshot of available attributes.](media/tutorial-directory-extension-group-provision/directory-extension-group-provision-4.png)](media/tutorial-directory-extension-group-provision/directory-extension-group-provision-4.png#lightbox)
+    [![Screenshot of available attributes.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-directory-extension-group-provision/directory-extension-group-provision-4.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-directory-extension-group-provision/directory-extension-group-provision-4.png#lightbox)
 12. Under **Operator**, select **IS TRUE**.
 13. Select **Save**, and then select **Save**.
 14. Leave the configuration disabled and come back to it.
 
 # [Users](#tab/users)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 3. Select **New configuration** and select **Microsoft Entra ID to AD sync**, or open an existing configuration.
 4. Select the Active Directory domain and a healthy provisioning agent.
@@ -373,10 +373,10 @@ Note
 
 When using on-demand provisioning, members aren't automatically provisioned. You need to select which members you wish to test on, and there's a five member limit.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 
-    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
+    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
 
 1. Under **Configuration**, select your configuration.
 2. On the left, select **Provision on demand**.
@@ -384,20 +384,20 @@ When using on-demand provisioning, members aren't automatically provisioned. You
 4. From the **Selected users** section, select **Lola Jacobson** and **John Smith**.
 5. Select **Provision**. It should successfully provision.
 
-    [![Screenshot of successful provision.](media/tutorial-directory-extension-group-provision/directory-extension-group-provision-5.png)](media/tutorial-directory-extension-group-provision/directory-extension-group-provision-5.png#lightbox)
+    [![Screenshot of successful provision.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-directory-extension-group-provision/directory-extension-group-provision-5.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-directory-extension-group-provision/directory-extension-group-provision-5.png#lightbox)
 6. Now try with the **Sales** group and add **Britta Simon** and **Anna Ringdahl**. This shouldn't provision, because the Sales group doesn't have the extension value set.
 
-    [![Screenshot of provisioning being blocked.](media/tutorial-directory-extension-group-provision/directory-extension-group-provision-6.png)](media/tutorial-directory-extension-group-provision/directory-extension-group-provision-6.png#lightbox)
+    [![Screenshot of provisioning being blocked.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-directory-extension-group-provision/directory-extension-group-provision-6.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-directory-extension-group-provision/directory-extension-group-provision-6.png#lightbox)
 7. In Active Directory, you should see the newly created Marketing group.
 
-    [![Screenshot of new group in active directory users and computers.](media/tutorial-directory-extension-group-provision/directory-extension-group-provision-7.png)](media/tutorial-directory-extension-group-provision/directory-extension-group-provision-7.png#lightbox)
+    [![Screenshot of new group in active directory users and computers.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-directory-extension-group-provision/directory-extension-group-provision-7.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-directory-extension-group-provision/directory-extension-group-provision-7.png#lightbox)
 8. You can now browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync** &gt; **Overview** to review and enable your configuration and start synchronizing.
 
 # [Users](#tab/users)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 
-    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
+    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
 
 1. Under **Configuration**, select your configuration.
 2. On the left, select **Provision on demand**.
@@ -425,8 +425,8 @@ To review the result in the provisioning logs, browse to **Entra ID** &gt; **Mon
 
 ## Directory extensions on users converted from Active Directory
 
-When you convert a user's Source of Authority to Microsoft Entra ID, the attributes that Active Directory previously owned must already be visible in Microsoft Entra ID, either as directory attributes or as directory schema extensions. For the full list of preconditions, see [Prepare your environment to convert user Source of Authority](../prepare-user-source-of-authority-environment).
+When you convert a user's Source of Authority to Microsoft Entra ID, the attributes that Active Directory previously owned must already be visible in Microsoft Entra ID, either as directory attributes or as directory schema extensions. For the full list of preconditions, see [Prepare your environment to convert user Source of Authority](../prepare-user-source-of-authority-environment.md).
 
 That means a converted user usually already has the extension values it needs, so you don't create new extensions for those attributes. Instead, you map from the extensions that already hold the values.
 
-Extensions created by Microsoft Entra Connect live on the [Tenant Schema Extension App](../connect/how-to-connect-sync-feature-directory-extensions#configuration-changes-in-azure-ad-made-by-the-wizard), which is supported as a mapping source alongside CloudSyncCustomExtensionsApp. Add the mapping the same way as in the **Users** tab, selecting the existing extension as the source attribute. Converting Source of Authority doesn't require you to re-register or recreate the extension.
+Extensions created by Microsoft Entra Connect live on the [Tenant Schema Extension App](../connect/how-to-connect-sync-feature-directory-extensions.md#configuration-changes-in-azure-ad-made-by-the-wizard), which is supported as a mapping source alongside CloudSyncCustomExtensionsApp. Add the mapping the same way as in the **Users** tab, selecting the existing extension as the source attribute. Converting Source of Authority doesn't require you to re-register or recreate the extension.

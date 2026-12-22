@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Sprinklr single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of Sprinklr into Microsoft Entra ID, you need to add Sprinklr from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Sprinklr** in the search box.
 4. Select **Sprinklr** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Sprinklr
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with Sprinklr, perform the following s
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Sprinklr** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     1. In the **Sign on URL** text box, type a URL using the following pattern: `https://<SUBDOMAIN>.sprinklr.com`
@@ -103,30 +103,30 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Sign on URL and Identifier. Contact [Sprinklr Client support team](https://www.sprinklr.com/contact-us/) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Sprinklr** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Sprinklr SSO
 
 1. In a different web browser window, log in to your Sprinklr company site as an administrator.
 2. Go to **Administration** &gt; **Settings**.
 
-    ![Administration](media/sprinklr-tutorial/settings.png)
+    ![Administration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sprinklr-tutorial/settings.png)
 3. Go to **Manage Partner** &gt; **Single Sign** on from the left pane.
 
-    ![Manage Partner](media/sprinklr-tutorial/users.png)
+    ![Manage Partner](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sprinklr-tutorial/users.png)
 4. Select **+Add Single Sign Ons**.
 
-    ![Screenshot shows the Add Single Sign Ons button.](media/sprinklr-tutorial/add-user.png)
+    ![Screenshot shows the Add Single Sign Ons button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sprinklr-tutorial/add-user.png)
 5. On the **Single Sign on** page, perform the following steps:
 
-    ![Screenshot shows the Single Sign on page where you can enter the values described.](media/sprinklr-tutorial/configuration.png)
+    ![Screenshot shows the Single Sign on page where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sprinklr-tutorial/configuration.png)
 
     1. In the **Name** textbox, type a name for your configuration (for example: **WAADSSOTest**).
     2. Select **Enabled**.
@@ -139,23 +139,23 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     9. As **SAML User ID Location**, select **User ID is in the Name Identifier element of the Subject statement**.
     10. Select **Save**.
 
-    ![SAML](media/sprinklr-tutorial/save-configuration.png)
+    ![SAML](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sprinklr-tutorial/save-configuration.png)
 
 ### Create Sprinklr test user
 
 1. Log in to your Sprinklr company site as an administrator.
 2. Go to **Administration** &gt; **Settings**.
 
-    ![Administration](media/sprinklr-tutorial/settings.png)
+    ![Administration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sprinklr-tutorial/settings.png)
 3. Go to **Manage Client** &gt; **Users** from the left pane.
 
-    ![Screenshot shows the Add User button in Settings/Users.](media/sprinklr-tutorial/client.png)
+    ![Screenshot shows the Add User button in Settings/Users.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sprinklr-tutorial/client.png)
 4. Select **Add User**.
 
-    ![Screenshot shows the Edit user dialog box where you can enter the values described.](media/sprinklr-tutorial/search-users.png)
+    ![Screenshot shows the Edit user dialog box where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sprinklr-tutorial/search-users.png)
 5. On the **Edit user** dialog, perform the following steps:
 
-    ![Edit user](media/sprinklr-tutorial/update-users.png)
+    ![Edit user](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sprinklr-tutorial/update-users.png)
 
     1. In the **Email**, **First Name** and **Last Name** textboxes, type the information of a Microsoft Entra user account you want to provision.
     2. Select **Password Disabled**.
@@ -168,7 +168,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     **Password Disabled** must be selected to enable a user to log in via an Identity provider.
 6. Go to **Role**, and then perform the following steps:
 
-    ![Partner Roles](media/sprinklr-tutorial/role.png)
+    ![Partner Roles](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sprinklr-tutorial/role.png)
 
     1. From the **Global** list, select **ALL\_Permissions**.
     2. Select **Update**.

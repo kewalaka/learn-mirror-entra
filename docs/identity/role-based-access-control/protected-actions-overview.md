@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # What are protected actions in Microsoft Entra ID? - Microsoft Entra ID
 
-Protected actions in Microsoft Entra ID are permissions that have been assigned [Conditional Access policies](../conditional-access/overview). When a user attempts to perform a protected action, they must first satisfy the Conditional Access policies assigned to the required permissions. For example, to allow administrators to update Conditional Access policies, you can require that they first satisfy the [Phishing-resistant MFA](../authentication/concept-authentication-strengths#built-in-authentication-strengths) policy.
+Protected actions in Microsoft Entra ID are permissions that have been assigned [Conditional Access policies](../conditional-access/overview.md). When a user attempts to perform a protected action, they must first satisfy the Conditional Access policies assigned to the required permissions. For example, to allow administrators to update Conditional Access policies, you can require that they first satisfy the [Phishing-resistant MFA](../authentication/concept-authentication-strengths.md#built-in-authentication-strengths) policy.
 
 This article provides an overview of protected action and how to get started using them.
 
@@ -46,9 +46,9 @@ You use protected actions when you want to add an additional layer of protection
 
 We recommend using multifactor authentication on all accounts, especially accounts with privileged roles. Protected actions can be used to require additional security. Here are some common stronger Conditional Access policies.
 
-- Stronger MFA authentication strengths, such as [Passwordless MFA](../authentication/concept-authentication-strengths#built-in-authentication-strengths) or [Phishing-resistant MFA](../authentication/concept-authentication-strengths#built-in-authentication-strengths),
-- Privileged access workstations, by using Conditional Access policy [device filters](../conditional-access/concept-condition-filters-for-devices).
-- Shorter session time-outs, by using Conditional Access [sign-in frequency session controls](../conditional-access/concept-session-lifetime#user-sign-in-frequency).
+- Stronger MFA authentication strengths, such as [Passwordless MFA](../authentication/concept-authentication-strengths.md#built-in-authentication-strengths) or [Phishing-resistant MFA](../authentication/concept-authentication-strengths.md#built-in-authentication-strengths),
+- Privileged access workstations, by using Conditional Access policy [device filters](../conditional-access/concept-condition-filters-for-devices.md).
+- Shorter session time-outs, by using Conditional Access [sign-in frequency session controls](../conditional-access/concept-session-lifetime.md#user-sign-in-frequency).
 
 ## What permissions can be used with protected actions?
 
@@ -97,41 +97,41 @@ To help protect against accidental or malicious hard deletions of some soft-dele
 
 ## How do protected actions compare with Privileged Identity Management role activation?
 
-[Privileged Identity Management role activation](../../id-governance/privileged-identity-management/pim-how-to-change-default-settings) can also be assigned Conditional Access policies. This capability allows for policy enforcement only when a user activates a role, providing the most comprehensive protection. Protected actions are enforced only when a user takes an action that requires permissions with Conditional Access policy assigned to it. Protected actions allow for high impact permissions to be protected, independent of a user role. Privileged Identity Management role activation and protected actions can be used together for stronger coverage.
+[Privileged Identity Management role activation](../../id-governance/privileged-identity-management/pim-how-to-change-default-settings.md) can also be assigned Conditional Access policies. This capability allows for policy enforcement only when a user activates a role, providing the most comprehensive protection. Protected actions are enforced only when a user takes an action that requires permissions with Conditional Access policy assigned to it. Protected actions allow for high impact permissions to be protected, independent of a user role. Privileged Identity Management role activation and protected actions can be used together for stronger coverage.
 
 ## Steps to use protected actions
 
 Note
 
-You should perform these steps in the following sequence to ensure that protected actions are properly configured and enforced. If you don't follow this order, you might get unexpected behavior, such as [getting repeated requests to reauthenticate](protected-actions-add#symptom---policy-is-never-satisfied).
+You should perform these steps in the following sequence to ensure that protected actions are properly configured and enforced. If you don't follow this order, you might get unexpected behavior, such as [getting repeated requests to reauthenticate](protected-actions-add.md#symptom---policy-is-never-satisfied).
 
 1. **Check permissions**
 
-    Check that you're assigned the [Conditional Access Administrator](permissions-reference#conditional-access-administrator) or [Security Administrator](permissions-reference#security-administrator) roles. If not, check with your administrator to assign the appropriate role.
+    Check that you're assigned the [Conditional Access Administrator](permissions-reference.md#conditional-access-administrator) or [Security Administrator](permissions-reference.md#security-administrator) roles. If not, check with your administrator to assign the appropriate role.
 2. **Configure Conditional Access policy**
 
-    Configure a Conditional Access authentication context and an associated Conditional Access policy. Protected actions use an authentication context, which allows policy enforcement for fine-grain resources in a service, like Microsoft Entra permissions. A good policy to start with is to require passwordless MFA and exclude an emergency account. [Learn more](protected-actions-add#step-1-configure-conditional-access-policy)
+    Configure a Conditional Access authentication context and an associated Conditional Access policy. Protected actions use an authentication context, which allows policy enforcement for fine-grain resources in a service, like Microsoft Entra permissions. A good policy to start with is to require passwordless MFA and exclude an emergency account. [Learn more](protected-actions-add.md#step-1-configure-conditional-access-policy)
 3. **Add protected actions**
 
-    Add protected actions by assigning Conditional Access authentication context values to selected permissions. [Learn more](protected-actions-add#step-2-add-protected-actions)
+    Add protected actions by assigning Conditional Access authentication context values to selected permissions. [Learn more](protected-actions-add.md#step-2-add-protected-actions)
 4. **Test protected actions**
 
-    Sign in as a user and test the user experience by performing the protected action. You should be prompted to satisfy the Conditional Access policy requirements. For example, if the policy requires multifactor authentication, you should be redirected to the sign-in page and prompted for strong authentication. [Learn more](protected-actions-add#step-3-test-protected-actions)
+    Sign in as a user and test the user experience by performing the protected action. You should be prompted to satisfy the Conditional Access policy requirements. For example, if the policy requires multifactor authentication, you should be redirected to the sign-in page and prompted for strong authentication. [Learn more](protected-actions-add.md#step-3-test-protected-actions)
 
 ## What happens with protected actions and applications?
 
 If an application or service attempts to perform a protection action, it must be able to handle the required Conditional Access policy. In some cases, a user might need to intervene and satisfy the policy. For example, they might be required to complete multifactor authentication. The following applications support step-up authentication for protected actions:
 
 - Microsoft Entra administrator experiences for the actions in the [Microsoft Entra admin center](https://entra.microsoft.com)
-- [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview?branch=main)
-- [Graph Explorer](/en-us/graph/graph-explorer/graph-explorer-overview?branch=main)
+- [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview?branch=main)
+- [Graph Explorer](https://learn.microsoft.com/en-us/graph/graph-explorer/graph-explorer-overview?branch=main)
 
 There are some known and expected limitations. The following applications will fail if they attempt to perform a protected action.
 
-- [Azure PowerShell](/en-us/powershell/azure/what-is-azure-powershell?branch=main)
-- Creating a new [terms of use](../conditional-access/terms-of-use) page or [custom control](../conditional-access/controls) in the Microsoft Entra admin center. New terms of use pages or custom controls are registered with Conditional Access so are subject to Conditional Access create, update, and delete protected actions. Temporarily removing the policy requirement from the Conditional Access create, update, and delete actions will allow the creation of a new terms of use page or custom control.
+- [Azure PowerShell](https://learn.microsoft.com/en-us/powershell/azure/what-is-azure-powershell?branch=main)
+- Creating a new [terms of use](../conditional-access/terms-of-use.md) page or [custom control](../conditional-access/controls.md) in the Microsoft Entra admin center. New terms of use pages or custom controls are registered with Conditional Access so are subject to Conditional Access create, update, and delete protected actions. Temporarily removing the policy requirement from the Conditional Access create, update, and delete actions will allow the creation of a new terms of use page or custom control.
 
-If your organization has developed an application that calls the Microsoft Graph API to perform a protected action, you should review the code sample for how to handle a claims challenge using step-up authentication. For more information, see [Developer guide to Conditional Access authentication context](../../identity-platform/developer-guide-conditional-access-authentication-context).
+If your organization has developed an application that calls the Microsoft Graph API to perform a protected action, you should review the code sample for how to handle a claims challenge using step-up authentication. For more information, see [Developer guide to Conditional Access authentication context](../../identity-platform/developer-guide-conditional-access-authentication-context.md).
 
 ## Best practices
 
@@ -145,7 +145,7 @@ Here are some best practices for using protected actions.
     Conditional Access permissions aren't used when managing Microsoft Entra ID Protection risk policies. We recommend moving user and sign-in risk policies to Conditional Access.
 - **Use named network locations**
 
-    Named network location permissions aren't used when managing multifactor authentication trusted IPs. We recommend using [named network locations](../conditional-access/concept-assignment-network).
+    Named network location permissions aren't used when managing multifactor authentication trusted IPs. We recommend using [named network locations](../conditional-access/concept-assignment-network.md).
 - **Don't use protected actions to block access based on identity or group membership**
 
     Protected actions are used to apply an access requirement to perform a protected action. They aren't intended to block use of a permission just based on user identity or group membership. Who has access to specific permissions is an authorization decision and should be controlled by role assignment.

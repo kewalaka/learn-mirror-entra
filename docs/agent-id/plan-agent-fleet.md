@@ -35,9 +35,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Plan an agent fleet on a shared runtime - Microsoft Entra Agent ID
 
-An agent fleet is a set of agents that run on a shared cloud runtime. For example, a platform that lets teams or customers deploy their own agents hosts each new agent on the same compute and code base. Each agent in the fleet gets its own [agent identity](what-are-agent-identities), so its sign-ins, permissions, and audit records stay separate from the other agents.
+An agent fleet is a set of agents that run on a shared cloud runtime. For example, a platform that lets teams or customers deploy their own agents hosts each new agent on the same compute and code base. Each agent in the fleet gets its own [agent identity](what-are-agent-identities.md), so its sign-ins, permissions, and audit records stay separate from the other agents.
 
-The runtime holds a single [agent identity blueprint](agent-blueprint) credential and uses it to acquire tokens for any agent identity created from that blueprint. The runtime chooses which agent identity to use on each token request.
+The runtime holds a single [agent identity blueprint](agent-blueprint.md) credential and uses it to acquire tokens for any agent identity created from that blueprint. The runtime chooses which agent identity to use on each token request.
 
 ## Choose between a single agent and a fleet
 
@@ -47,7 +47,7 @@ The runtime holds a single [agent identity blueprint](agent-blueprint) credentia
 | When agent identities are created | Before the agent is deployed, by a developer or administrator | When each agent is deployed, by the runtime or by Agent 365 |
 | Where the agent identity ID comes from | Configuration | A lookup on each request |
 | How access is granted | To the agent identity, before the agent is deployed | To each agent identity, when the agent is provisioned |
-| Guidance | [Build cloud agents with ASP.NET Core](call-api-custom) or [the Auth SDK sidecar](authentication-with-auth-sdk-sidecar) | This article and the fleet articles that follow it |
+| Guidance | [Build cloud agents with ASP.NET Core](call-api-custom.md) or [the Auth SDK sidecar](authentication-with-auth-sdk-sidecar.md) | This article and the fleet articles that follow it |
 
 The fleet runtime selects an agent's identity for each operation. Follow the fleet examples throughout this journey: the cloud-agent tutorials use one configured identity and omit the per-request identity selection required by a fleet.
 
@@ -75,7 +75,7 @@ The fleet runtime selects an agent's identity for each operation. Follow the fle
 | Option | How it works | Use it when |
 | --- | --- | --- |
 | The runtime provisions identities | The provisioning service authenticates as the blueprint and calls Microsoft Graph to create and delete agent identities and agent's user accounts. | The runtime controls agent deployment. |
-| Agent 365 provisions identities | Agent 365 creates the agent identity when an agent is provisioned. The runtime listens for agent provisioning events, which include the agent identity ID, and records it in the agent directory. | Agents are created through Microsoft 365 experiences. For details, see the [Agent 365 developer documentation](/en-us/microsoft-agent-365/developer/). |
+| Agent 365 provisions identities | Agent 365 creates the agent identity when an agent is provisioned. The runtime listens for agent provisioning events, which include the agent identity ID, and records it in the agent directory. | Agents are created through Microsoft 365 experiences. For details, see the [Agent 365 developer documentation](https://learn.microsoft.com/en-us/microsoft-agent-365/developer/). |
 
 Both options produce the same agent directory entry. The rest of the fleet guidance applies to either option.
 
@@ -96,15 +96,15 @@ The blueprint credential can acquire tokens for every agent identity created fro
 
 ## Plan for limits
 
-A blueprint principal can create at most 250 agent identities. For a larger fleet, create more blueprints and assign each agent to a blueprint when it's provisioned. Record the blueprint in the agent directory entry. For details, see [Agent identity blueprint principals](agent-id-creation-channels#agent-identity-blueprint-principals).
+A blueprint principal can create at most 250 agent identities. For a larger fleet, create more blueprints and assign each agent to a blueprint when it's provisioned. Record the blueprint in the agent directory entry. For details, see [Agent identity blueprint principals](agent-id-creation-channels.md#agent-identity-blueprint-principals).
 
 The implementation articles that follow use one blueprint per runtime configuration. If you extend them to multiple blueprints, also resolve the matching blueprint configuration and credential for each agent; selecting an agent ID alone doesn't select a different blueprint. The sample directory record needs to be extended for that design.
 
 ## Grant access to each agent
 
-Give each agent identity only the access that its agent needs. Grant application permissions, delegated permissions, Azure role assignments, and access to other resources directly to the agent identity, as part of provisioning or soon after. Per-agent grants keep each agent's access separate, so you can review, change, or revoke one agent's access without affecting the rest of the fleet. For the ways to grant access, see [Grant application permissions](grant-application-permissions-agent-identity) and [Grant delegated permissions](grant-agent-access-microsoft-365).
+Give each agent identity only the access that its agent needs. Grant application permissions, delegated permissions, Azure role assignments, and access to other resources directly to the agent identity, as part of provisioning or soon after. Per-agent grants keep each agent's access separate, so you can review, change, or revoke one agent's access without affecting the rest of the fleet. For the ways to grant access, see [Grant application permissions](grant-application-permissions-agent-identity.md) and [Grant delegated permissions](grant-agent-access-microsoft-365.md).
 
-For permissions that every agent in the fleet needs, you can use [inheritable permissions](concept-inheritable-permissions) as a convenience. An administrator grants those permissions once on the blueprint principal, and every agent identity created from the blueprint receives them in its tokens. Inherited permissions don't appear on the agent identity, so per-agent grants are easier to audit.
+For permissions that every agent in the fleet needs, you can use [inheritable permissions](concept-inheritable-permissions.md) as a convenience. An administrator grants those permissions once on the blueprint principal, and every agent identity created from the blueprint receives them in its tokens. Inherited permissions don't appear on the agent identity, so per-agent grants are easier to audit.
 
 ## Route user requests to agents
 

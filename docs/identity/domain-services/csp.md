@@ -36,11 +36,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Azure Cloud Solution Providers (CSP) is a program for Microsoft Partners and provides a license channel for various Microsoft cloud services. Azure CSP enables partners to manage sales, own the billing relationship, provide technical and billing support, and be the customer's single point of contact. In addition, Azure CSP provides a full set of tools, including a self-service portal and accompanying APIs. These tools enable CSP partners to easily provision and manage Azure resources, and provide billing for customers and their subscriptions.
 
-The [Partner Center portal](/en-us/partner-center/azure-plan-lp) is the entry point for all Azure CSP partners, and provides rich customer management capabilities, automated processing, and more. Azure CSP partners can use Partner Center capabilities by using a web-based UI or by using PowerShell and various API calls.
+The [Partner Center portal](https://learn.microsoft.com/en-us/partner-center/azure-plan-lp) is the entry point for all Azure CSP partners, and provides rich customer management capabilities, automated processing, and more. Azure CSP partners can use Partner Center capabilities by using a web-based UI or by using PowerShell and various API calls.
 
 The following diagram illustrates how the CSP model works at a high level. Here, Contoso has a Microsoft Entra tenant. They have a partnership with a CSP, who deploys and manages resources in their Azure CSP subscription. Contoso may also have regular (direct) Azure subscriptions, which are billed directly to Contoso.
 
-![Overview of the CSP model](media/csp/csp_model_overview.png)
+![Overview of the CSP model](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/csp/csp_model_overview.png)
 
 The CSP partner's tenant has three special agent groups - *Admin* agents, *Helpdesk* agents, and *Sales* agents.
 
@@ -48,7 +48,7 @@ The *Admin* agents group is assigned to the tenant administrator role in Contoso
 
 When the CSP partner provisions an Azure CSP subscription for Contoso, their admin agents group is assigned to the owner role for that subscription. As a result, the CSP partner's admin agents have the required privileges to provision Azure resources such as virtual machines, virtual networks, and Microsoft Entra Domain Services on behalf of Contoso.
 
-For more information, see the [Azure CSP overview](/en-us/partner-center/azure-plan-lp)
+For more information, see the [Azure CSP overview](https://learn.microsoft.com/en-us/partner-center/azure-plan-lp)
 
 ## Benefits of using Domain Services in an Azure CSP subscription
 
@@ -56,7 +56,7 @@ Microsoft Entra Domain Services provides managed domain services such as domain 
 
 Domain Services supports Azure CSP subscriptions. You can deploy your application in an Azure CSP subscription tied to your customer's Microsoft Entra tenant. As a result, your employees (support staff) can manage, administer, and service the VMs on which your application is deployed using your organization's corporate credentials.
 
-You can also deploy a Domain Services managed domain in your customer's Microsoft Entra tenant. Your application is then connected to your customer's managed domain. Capabilities within your application that rely on Kerberos / NTLM, LDAP, or the [System.DirectoryServices API](/en-us/dotnet/api/system.directoryservices) work seamlessly against your customer's domain. End customers benefit from consuming your application as a service, without needing to worry about maintaining the infrastructure the application is deployed on.
+You can also deploy a Domain Services managed domain in your customer's Microsoft Entra tenant. Your application is then connected to your customer's managed domain. Capabilities within your application that rely on Kerberos / NTLM, LDAP, or the [System.DirectoryServices API](https://learn.microsoft.com/en-us/dotnet/api/system.directoryservices) work seamlessly against your customer's domain. End customers benefit from consuming your application as a service, without needing to worry about maintaining the infrastructure the application is deployed on.
 
 All billing for Azure resources you consume in that subscription, including Domain Services, is charged back to you. You maintain full control over the relationship with the customer when it comes to sales, billing, technical support, and so on. With the flexibility of the Azure CSP platform, a small team of support agents can service many such customers who have instances of your application deployed.
 
@@ -68,11 +68,11 @@ There are two ways in which you can use Domain Services with an Azure CSP subscr
 
 In this deployment model, Domain Services is enabled within a virtual network that belongs to the Azure CSP subscription. The CSP partner's admin agents have the following privileges:
 
-A [Global Administrator](../role-based-access-control/permissions-reference#global-administrator) is needed to manage this feature.
+A [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) is needed to manage this feature.
 
 Subscription owner privileges on the Azure CSP subscription are required for this feature.
 
-![Direct deployment model](media/csp/csp_direct_deployment_model.png)
+![Direct deployment model](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/csp/csp_direct_deployment_model.png)
 
 In this deployment model, the CSP provider's admin agents can administer identities for the customer. These admin agents can perform tasks like provision new users or groups, or add applications within the customer's Microsoft Entra tenant.
 
@@ -84,7 +84,7 @@ In this deployment model, Domain Services is enabled within a virtual network be
 
 With this deployment, the workloads or applications deployed by the CSP partner in the Azure CSP subscription can connect to the customer's managed domain provisioned in the customer's direct Azure subscription.
 
-![Peered deployment model](media/csp/csp_peered_deployment_model.png)
+![Peered deployment model](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/csp/csp_peered_deployment_model.png)
 
 This deployment model provides a separation of privileges and enables the CSP partner's helpdesk agents to administer the Azure subscription and deploy and manage resources within it. However, the CSP partner's helpdesk agents don't need a highly privileged role in the customer's Microsoft Entra directory. The customer's identity administrators can continue to manage identities for their organization.
 
@@ -95,7 +95,7 @@ This deployment model may be suited to scenarios where an ISV provides a hosted 
 The following important considerations apply when administering a managed domain in an Azure CSP subscription:
 
 - **CSP admin agents can provision a managed domain using their credentials:** Domain Services supports Azure CSP subscriptions. Users belonging to a CSP partner's admin agents group can provision a new managed domain.
-- **CSPs can script creation of new managed domains for their customers using PowerShell:** See [how to enable Domain Services using PowerShell](powershell-create-instance) for details.
+- **CSPs can script creation of new managed domains for their customers using PowerShell:** See [how to enable Domain Services using PowerShell](powershell-create-instance.md) for details.
 - **CSP admin agents can't perform ongoing management tasks on the managed domain using their credentials:** CSP admin users can't perform routine management tasks within the managed domain using their credentials. These users are external to the customer's Microsoft Entra tenant and their credentials aren't available within the customer's Microsoft Entra tenant. Domain Services doesn't have access to the Kerberos and NTLM password hashes for these users, so users can't be authenticated on managed domains.
 
     Warning

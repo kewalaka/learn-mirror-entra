@@ -39,16 +39,16 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 Learn to implement secure hybrid access (SHA) with single sign-on (SSO) to header-based applications, using F5 BIG-IP advanced configuration. BIG-IP published applications and Microsoft Entra configuration benefits:
 
 - Improved Zero Trust governance through Microsoft Entra preauthentication and Conditional Access
-    - See, [What is Conditional Access?](../conditional-access/overview)
-    - See, [Zero Trust security](/en-us/azure/security/fundamentals/zero-trust)
+    - See, [What is Conditional Access?](../conditional-access/overview.md)
+    - See, [Zero Trust security](https://learn.microsoft.com/en-us/azure/security/fundamentals/zero-trust)
 - Full SSO between Microsoft Entra ID and BIG-IP published services
 - Managed identities and access from one control plane
     - See, the [Microsoft Entra admin center](https://entra.microsoft.com)
 
 Learn more:
 
-- [Integrate F5 BIG-IP with Microsoft Entra ID](f5-integration)
-- [Enable SSO for an enterprise application](add-application-portal-setup-sso)
+- [Integrate F5 BIG-IP with Microsoft Entra ID](f5-integration.md)
+- [Enable SSO for an enterprise application](add-application-portal-setup-sso.md)
 
 ## Scenario description
 
@@ -67,7 +67,7 @@ The secure hybrid access solution for this scenario is made up of:
 
 The following diagram illustrates the user flow with Microsoft Entra ID, BIG-IP, APM, and an application.
 
-![Diagram of the user flow with Microsoft Entra ID, BIG-IP, APM and an application](media/f5-big-ip-easy-button-header/sp-initiated-flow.png)
+![Diagram of the user flow with Microsoft Entra ID, BIG-IP, APM and an application](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-easy-button-header/sp-initiated-flow.png)
 
 1. User connects to application SAML SP endpoint (BIG-IP).
 2. BIG-IP APM access policy redirects user to Microsoft Entra ID (SAML IdP).
@@ -84,16 +84,16 @@ For the scenario you need:
     - If you don't have one, get an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)
 - One of the following roles: Cloud Application Administrator, or Application Administrator
 - A BIG-IP or deploy a BIG-IP Virtual Edition (VE) in Azure
-    - See, [Deploy F5 BIG-IP Virtual Edition Virtual Machine in Azure](f5-bigip-deployment-guide)
+    - See, [Deploy F5 BIG-IP Virtual Edition Virtual Machine in Azure](f5-bigip-deployment-guide.md)
 - Any of the following F5 BIG-IP licenses:
     - F5 BIG-IP® Best bundle
     - F5 BIG-IP Access Policy Manager™ (APM) standalone license
     - F5 BIG-IP Access Policy Manager™ (APM) add-on license on a BIG-IP F5 BIG-IP® Local Traffic Manager™ (LTM)
     - 90-day BIG-IP full feature trial. See, [Free Trials](https://www.f5.com/trial/big-ip-trial.php).
 - User identities synchronized from an on-premises directory to Microsoft Entra ID
-    - [Microsoft Entra Connect Sync: Understand and customize synchronization](../hybrid/connect/how-to-connect-sync-whatis)
+    - [Microsoft Entra Connect Sync: Understand and customize synchronization](../hybrid/connect/how-to-connect-sync-whatis.md)
 - An SSL certificate to publish services over HTTPS, or use default certificates while testing
-    - See, [SSL profile](f5-bigip-deployment-guide#ssl-profile)
+    - See, [SSL profile](f5-bigip-deployment-guide.md#ssl-profile)
 - A header-based application or an IIS header app for testing
 
 ## BIG-IP configuration method
@@ -108,9 +108,9 @@ Replace example strings or values with those from your environment.
 
 To implement SHA, the first step is to set up a SAML federation trust between BIG-IP APM and Microsoft Entra ID. The trust establishes the integration for BIG-IP to hand off preauthentication and Conditional Access to Microsoft Entra ID, before granting access to the published service.
 
-Learn more: [What is Conditional Access?](../conditional-access/overview)
+Learn more: [What is Conditional Access?](../conditional-access/overview.md)
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. On the top ribbon, select **+ New application**.
 4. In the gallery, search for **F5**.
@@ -135,7 +135,7 @@ Learn more: [What is Conditional Access?](../conditional-access/overview)
     In this configuration, the SAML flow operates in IdP mode: Microsoft Entra ID issues the user a SAML assertion before being redirected to the BIG-IP service endpoint for the application. The BIG-IP APM supports IdP and SP modes.
 9. For **Logout URI** enter the BIG-IP APM Single Logout (SLO) endpoint, prepended by the service host header. The SLO URI ensures user BIG-IP APM sessions end after Microsoft Entra sign-out. For example, `https://mytravel.contoso.com/saml/sp/profile/redirect/slr`
 
-    ![Screenshot of Basic SAML Configuration input for Identifier, Reply URL, Sign on URL, and so on.](media/f5-big-ip-header-advanced/basic-saml-configuration.png)
+    ![Screenshot of Basic SAML Configuration input for Identifier, Reply URL, Sign on URL, and so on.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/basic-saml-configuration.png)
 
     Note
 
@@ -148,22 +148,22 @@ Learn more: [What is Conditional Access?](../conditional-access/overview)
 15. For **Source attribute** select **user.employeeid**.
 16. Select **Save**
 
-![Screenshot of input for Name and Source attribute, in the Manage claim dialog.](media/f5-big-ip-header-advanced/manage-claims.png)
+![Screenshot of input for Name and Source attribute, in the Manage claim dialog.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/manage-claims.png)
 
 1. Select **+ Add a group claim**
 2. Select **Groups assigned to the application** &gt; **Source Attribute** &gt; **sAMAccountName**.
 
-![Screenshot of input for Source attribute, in the Group Claims dialog.](media/f5-big-ip-header-advanced/group-claims.png)
+![Screenshot of input for Source attribute, in the Group Claims dialog.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/group-claims.png)
 
 1. Select **Save** the configuration.
 2. Close the view.
 3. Observe the **User Attributes & Claims** section properties. Microsoft Entra ID issues users properties for BIG-IP APM authentication and SSO to the back-end application.
 
-![Screenshot of User Attributes and Claims information such as surname, email address, identity, and so on.](media/f5-big-ip-header-advanced/user-attributes-claims.png)
+![Screenshot of User Attributes and Claims information such as surname, email address, identity, and so on.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/user-attributes-claims.png)
 
 Note
 
-Add other claims the BIG-IP published application expects as headers. More defined claims are issued if they're in Microsoft Entra ID. Define directory memberships and user objects in Microsoft Entra ID before claims can be issued. See, [Configure group claims for applications by using Microsoft Entra ID](../hybrid/connect/how-to-connect-fed-group-claims).
+Add other claims the BIG-IP published application expects as headers. More defined claims are issued if they're in Microsoft Entra ID. Define directory memberships and user objects in Microsoft Entra ID before claims can be issued. See, [Configure group claims for applications by using Microsoft Entra ID](../hybrid/connect/how-to-connect-fed-group-claims.md).
 
 1. In the **SAML Signing Certificate** section, select **Download**.
 2. The **Federation Metadata XML** file is saved on your computer.
@@ -192,34 +192,34 @@ To federate the published application with Microsoft Entra ID, create the BIG-IP
 
 1. Select **Access** &gt; **Federation** &gt; **SAML Service Provider** &gt; **Local SP Services** &gt; **Create**.
 
-    ![Screenshot the Create option under the SAML Service Provider tab.](media/f5-big-ip-header-advanced/create-saml-sp.png)
+    ![Screenshot the Create option under the SAML Service Provider tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/create-saml-sp.png)
 2. Enter a **Name**.
 3. Enter the **Entity ID** defined in Microsoft Entra ID.
 
-    ![Screenshot of Name and Entity ID input on the Create New SAML SP Service dialog.](media/f5-big-ip-header-advanced/new-saml-sp-information.png)
+    ![Screenshot of Name and Entity ID input on the Create New SAML SP Service dialog.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/new-saml-sp-information.png)
 4. For **SP Name Settings**, make selections if the Entity ID doesn't match the hostname of the published URL, or make selections if it isn't in regular hostname-based URL format. Provide the external scheme and application hostname if entity ID is `urn:mytravel:contosoonline`.
 5. Scroll down to select the new SAML SP object.
 6. Select **Bind/UnBind IdP Connectors**.
 
-    ![Screenshot of the Bind Unbind IdP Connectors option under the SAML Services Provider tab.](media/f5-big-ip-header-advanced/idp-connectors.png)
+    ![Screenshot of the Bind Unbind IdP Connectors option under the SAML Services Provider tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/idp-connectors.png)
 7. Select **Create New IdP Connector**.
 8. From the drop-down, select **From Metadata**.
 
-    ![Screenshot of the From Metadata option in the Create New IdP Connection drop-down menu.](media/f5-big-ip-header-advanced/edit-saml-idp.png)
+    ![Screenshot of the From Metadata option in the Create New IdP Connection drop-down menu.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/edit-saml-idp.png)
 9. Browse to the federation metadata XML file you downloaded.
 10. Enter an **Identity Provider Name** for the APM object for the external SAML IdP. For example, `MyTravel_EntraID`
 
-![Screenshot of Select File and Identity Provider Name input under Create New SAML IdP Connector.](media/f5-big-ip-header-advanced/idp-name.png)
+![Screenshot of Select File and Identity Provider Name input under Create New SAML IdP Connector.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/idp-name.png)
 
 1. Select **Add New Row**.
 2. Select the new **SAML IdP Connector**.
 3. Select **Update**.
 
-![Screenshot of the Update option under SAML IdP Connectors.](media/f5-big-ip-header-advanced/update-idp-connector.png)
+![Screenshot of the Update option under SAML IdP Connectors.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/update-idp-connector.png)
 
 1. Select **OK**.
 
-![Screenshot of saved settings](media/f5-big-ip-header-advanced/save-settings.png)
+![Screenshot of saved settings](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/save-settings.png)
 
 ### Header SSO configuration
 
@@ -230,17 +230,17 @@ Create an APM SSO object.
 3. Add at least one **Accepted Language**.
 4. Select **Finished.**
 
-    ![Screenshot of Name and Accepted Language input.](media/f5-big-ip-header-advanced/header-configuration.png)
+    ![Screenshot of Name and Accepted Language input.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/header-configuration.png)
 5. For the new per-request policy, select **Edit**.
 
-    ![Screenshot of the Edit option in the Per Request Policy column.](media/f5-big-ip-header-advanced/header-configuration-edit.png)
+    ![Screenshot of the Edit option in the Per Request Policy column.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/header-configuration-edit.png)
 6. The visual policy editor starts.
 7. Under **fallback**, select the **+** symbol.
 
-    ![Screenshot of the plus option under fallback.](media/f5-big-ip-header-advanced/visual-policy-editor.png)
+    ![Screenshot of the plus option under fallback.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/visual-policy-editor.png)
 8. On the **General Purpose** tab, select **HTTP Headers** &gt; **Add Item**.
 
-    ![Screenshot of the HTTP Headers option.](media/f5-big-ip-header-advanced/add-item.png)
+    ![Screenshot of the HTTP Headers option.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/add-item.png)
 9. Select **Add new entry**.
 10. Create three HTTP and Header modify entries.
 11. For **Header Name**, enter **upn**.
@@ -254,12 +254,12 @@ Note
 
 APM session variables in curly brackets are case sensitive. We recommend you define attributes in lowercase.
 
-![Screenshot of header input, under HTTP Header Modify, on the Properties tab.](media/f5-big-ip-header-advanced/http-header-modify.png)
+![Screenshot of header input, under HTTP Header Modify, on the Properties tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/http-header-modify.png)
 
 1. Select **Save**.
 2. Close the visual policy editor.
 
-![Screenshot of the visual policy editor.](media/f5-big-ip-header-advanced/per-request-policy-done.png)
+![Screenshot of the visual policy editor.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/per-request-policy-done.png)
 
 ### Access profile configuration
 
@@ -271,21 +271,21 @@ An access profile binds many APM elements managing access to BIG-IP virtual serv
 4. For **Accepted Language**, select at least one language.
 5. select **Finished**.
 
-    ![Screenshot of entries for Name, Profile Type, and Accepted Language.](media/f5-big-ip-header-advanced/access-profile-configuration.png)
+    ![Screenshot of entries for Name, Profile Type, and Accepted Language.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/access-profile-configuration.png)
 6. For the per-session profile you created, select **Edit**.
 
-    ![Screenshot of the Edit option in the Per-Session Policy column.](media/f5-big-ip-header-advanced/edit-per-session-profile.png)
+    ![Screenshot of the Edit option in the Per-Session Policy column.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/edit-per-session-profile.png)
 7. The visual policy editor starts.
 8. Under fallback, select the **+** symbol.
 
-    ![Screenshot of the plus option.](media/f5-big-ip-header-advanced/visual-policy-editor-launch.png)
+    ![Screenshot of the plus option.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/visual-policy-editor-launch.png)
 9. Select **Authentication** &gt; **SAML Auth** &gt; **Add Item**.
 
-    ![Screenshot of the SAML Auth option on the Authentication tab.](media/f5-big-ip-header-advanced/add-saml-auth.png)
+    ![Screenshot of the SAML Auth option on the Authentication tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/add-saml-auth.png)
 10. For the **SAML authentication SP** configuration, from the **AAA Server** dropdown, select the SAML SP object you created.
 11. Select **Save**.
 
-![Screenshot of the AAA Server selection.](media/f5-big-ip-header-advanced/aaa-server.png)
+![Screenshot of the AAA Server selection.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/aaa-server.png)
 
 ### Attribute mapping
 
@@ -293,14 +293,14 @@ The following instructions are optional. With a LogonID\_Mapping configuration, 
 
 1. For the SAML Auth **Successful** branch, select the **+** symbol.
 
-    ![Screenshot of the plus symbol on the SAML Auth Successful branch.](media/f5-big-ip-header-advanced/create-saml-auth-branch.png)
+    ![Screenshot of the plus symbol on the SAML Auth Successful branch.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/create-saml-auth-branch.png)
 2. In the pop-up, select **Assignment** &gt; **Variable Assign** &gt; **Add Item**.
 
-    ![Screenshot of the Variable Assign option, on the Assignment tab.](media/f5-big-ip-header-advanced/assign-variable.png)
+    ![Screenshot of the Variable Assign option, on the Assignment tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/assign-variable.png)
 3. Enter a **Name**
 4. In the **Variable Assign** section, select **Add new entry** &gt; **change**. For example, LogonID\_Mapping.
 
-    ![Screenshot of the Add new entry and change options](media/f5-big-ip-header-advanced/assign-variable-change.png)
+    ![Screenshot of the Add new entry and change options](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/assign-variable-change.png)
 5. For **Custom Variable**, set **session.saml.last.identity**.
 6. For **Session Variable**, set **session.logon.last.username**.
 7. Select **Finished**.
@@ -318,14 +318,14 @@ To enable BIG-IP to forward client traffic correctly, create an APM node object 
 1. Select **Local Traffic &gt; Pools &gt; Pool List &gt; Create**.
 2. For a server pool object, enter a **Name**. For example, MyApps\_VMs.
 
-    ![Screenshot of the Apply Access Policy.](media/f5-big-ip-header-advanced/apply-access-policy.png)
+    ![Screenshot of the Apply Access Policy.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/apply-access-policy.png)
 3. Add a pool member object.
 4. For **Node Name**, enter a name for the server hosting the back-end web application.
 5. For **Address**, enter the IP address of the server hosting the application.
 6. For **Service Port** enter the HTTP/S port the application is listening on.
 7. Select **Add**.
 
-    ![Screenshot of input for Node Name, Address, Service Port, and the Add option.](media/f5-big-ip-header-advanced/add-object.png)
+    ![Screenshot of input for Node Name, Address, Service Port, and the Add option.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/add-object.png)
 
     Note
 
@@ -341,23 +341,23 @@ A virtual server is a BIG-IP data plane object represented by a virtual IP addre
 4. Enter an unused IP IPv4 or IPv6 to be assigned to the BIG-IP to receive client traffic.
 5. For **Service Port**, select **Port**, **443**, and **HTTPS**.
 
-    ![Screenshot of entries for Name, Destination Address Mask, and Service Port.](media/f5-big-ip-header-advanced/new-virtual-server.png)
+    ![Screenshot of entries for Name, Destination Address Mask, and Service Port.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/new-virtual-server.png)
 6. For **HTTP Profile (Client)**, select **http**.
 7. For **SSL Profile (Client)**, select the client SSL profile you created, or leave the default for testing.
 
-    ![Screenshot of entries for HTTP Profile Client and SSL Profile Client.](media/f5-big-ip-header-advanced/ssl-profile.png)
+    ![Screenshot of entries for HTTP Profile Client and SSL Profile Client.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/ssl-profile.png)
 8. For **Source Address Translation**, select **Auto Map**.
 
-    ![Screenshot of the Source Address Translation option.](media/f5-big-ip-header-advanced/change-source-address.png)
+    ![Screenshot of the Source Address Translation option.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/change-source-address.png)
 9. For **Access Policy**, select the **Access Profile** created earlier. This action binds the Microsoft Entra SAML preauthentication profile and headers SSO policy to the virtual server.
 10. For **Per-Request Policy**, select **SSO\_Headers**.
 
-![Screenshot of entries for Access Profile and Pre-Request Policy.](media/f5-big-ip-header-advanced/set-access-profile.png)
+![Screenshot of entries for Access Profile and Pre-Request Policy.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/set-access-profile.png)
 
 1. For **Default Pool**, select the back-end pool objects you created.
 2. Select **Finished**.
 
-![Screenshot of the Default Pool option under Resources.](media/f5-big-ip-header-advanced/default-pool.png)
+![Screenshot of the Default Pool option under Resources.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-header-advanced/default-pool.png)
 
 ## Session management
 
@@ -438,5 +438,5 @@ Learn more:
 ## Resources
 
 - [Passwordless authentication](https://www.microsoft.com/security/business/identity/passwordless)
-- [What is Conditional Access?](../conditional-access/overview)
+- [What is Conditional Access?](../conditional-access/overview.md)
 - [Zero Trust framework to enable remote work](https://www.microsoft.com/security/blog/2020/04/02/announcing-microsoft-zero-trust-assessment-tool/)

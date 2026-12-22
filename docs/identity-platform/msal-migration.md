@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Migrate to the Microsoft Authentication Library (MSAL) - Microsoft identity platform
 
-If any of your applications use the Azure Active Directory Authentication Library (ADAL) for authentication and authorization capabilities, it's time to migrate them to the [Microsoft Authentication Library (MSAL)](/en-us/entra/msal).
+If any of your applications use the Azure Active Directory Authentication Library (ADAL) for authentication and authorization capabilities, it's time to migrate them to the [Microsoft Authentication Library (MSAL)](https://learn.microsoft.com/en-us/entra/msal).
 
 - All Microsoft support and development for ADAL, including security fixes, ended on June 30, 2023.
 - There were no ADAL feature releases or new platform version releases planned before the deprecation date.
@@ -41,32 +41,32 @@ If any of your applications use the Azure Active Directory Authentication Librar
 
 Warning
 
-Azure Active Directory Authentication Library (ADAL) has been deprecated. While existing apps that use ADAL will continue to work, Microsoft will no longer release security fixes on ADAL. Use the [Microsoft Authentication Library (MSAL)](/en-us/entra/msal/) to avoid putting your app's security at risk.
+Azure Active Directory Authentication Library (ADAL) has been deprecated. While existing apps that use ADAL will continue to work, Microsoft will no longer release security fixes on ADAL. Use the [Microsoft Authentication Library (MSAL)](https://learn.microsoft.com/en-us/entra/msal/) to avoid putting your app's security at risk.
 
 ## Why switch to MSAL?
 
 If you've developed apps using the Azure AD (v1.0) endpoint, you're likely using ADAL. Since Microsoft identity platform (v2.0) endpoint has changed significantly, the new library (MSAL) was entirely built for the new endpoint.
 
-MSAL is designed to enable a secure solution without developers having to worry about the implementation details. It simplifies and manages acquiring, managing, caching, and refreshing tokens, and uses best practices for resilience. We recommend you use MSAL to [increase the resilience of authentication and authorization in client applications that you develop](../architecture/resilience-client-app?tabs=csharp#use-the-microsoft-authentication-library-msal).
+MSAL is designed to enable a secure solution without developers having to worry about the implementation details. It simplifies and manages acquiring, managing, caching, and refreshing tokens, and uses best practices for resilience. We recommend you use MSAL to [increase the resilience of authentication and authorization in client applications that you develop](https://learn.microsoft.com/en-us/entra/architecture/resilience-client-app?tabs=csharp#use-the-microsoft-authentication-library-msal).
 
 MSAL provides multiple benefits over ADAL, including the following features:
 
 | Features | MSAL | ADAL |
 | --- | --- | --- |
 | **Security** |  |  |
-| Security fixes beyond June 2023 | ![Security fixes beyond June 2023 - MSAL provides the feature](media/common/yes.png) | ![Security fixes beyond June 2023 - ADAL doesn't provide the feature](media/common/no.png) |
-| Proactively refresh and revoke tokens based on policy or critical events for Microsoft Graph and other APIs that support [Continuous Access Evaluation (CAE)](app-resilience-continuous-access-evaluation). | ![Proactively refresh and revoke tokens based on policy or critical events for Microsoft Graph and other APIs that support Continuous Access Evaluation (CAE) - MSAL provides the feature](media/common/yes.png) | ![Proactively refresh and revoke tokens based on policy or critical events for Microsoft Graph and other APIs that support Continuous Access Evaluation (CAE) - ADAL doesn't provide the feature](media/common/no.png) |
-| Standards compliant with OAuth v2.0 and OpenID Connect (OIDC) | ![Standards compliant with OAuth v2.0 and OpenID Connect (OIDC) - MSAL provides the feature](media/common/yes.png) | ![Standards compliant with OAuth v2.0 and OpenID Connect (OIDC) - ADAL doesn't provide the feature](media/common/no.png) |
+| Security fixes beyond June 2023 | ![Security fixes beyond June 2023 - MSAL provides the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Security fixes beyond June 2023 - ADAL doesn't provide the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png) |
+| Proactively refresh and revoke tokens based on policy or critical events for Microsoft Graph and other APIs that support [Continuous Access Evaluation (CAE)](app-resilience-continuous-access-evaluation.md). | ![Proactively refresh and revoke tokens based on policy or critical events for Microsoft Graph and other APIs that support Continuous Access Evaluation (CAE) - MSAL provides the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Proactively refresh and revoke tokens based on policy or critical events for Microsoft Graph and other APIs that support Continuous Access Evaluation (CAE) - ADAL doesn't provide the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png) |
+| Standards compliant with OAuth v2.0 and OpenID Connect (OIDC) | ![Standards compliant with OAuth v2.0 and OpenID Connect (OIDC) - MSAL provides the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Standards compliant with OAuth v2.0 and OpenID Connect (OIDC) - ADAL doesn't provide the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png) |
 | **User accounts and experiences** |  |  |
-| Microsoft Entra accounts | ![Microsoft Entra accounts - MSAL provides the feature](media/common/yes.png) | ![Microsoft Entra accounts - ADAL provides the feature](media/common/yes.png) |
-| Microsoft account (MSA) | ![Microsoft account (MSA) - MSAL provides the feature](media/common/yes.png) | ![Microsoft account (MSA) - ADAL doesn't provide the feature](media/common/no.png) |
-| Azure AD B2C accounts | ![Azure AD B2C accounts - MSAL provides the feature](media/common/yes.png) | ![Azure AD B2C accounts - ADAL doesn't provide the feature](media/common/no.png) |
-| Best single sign-on experience | ![Best single sign-on experience - MSAL provides the feature](media/common/yes.png) | ![Best single sign-on experience - ADAL doesn't provide the feature](media/common/no.png) |
+| Microsoft Entra accounts | ![Microsoft Entra accounts - MSAL provides the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Microsoft Entra accounts - ADAL provides the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) |
+| Microsoft account (MSA) | ![Microsoft account (MSA) - MSAL provides the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Microsoft account (MSA) - ADAL doesn't provide the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png) |
+| Azure AD B2C accounts | ![Azure AD B2C accounts - MSAL provides the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Azure AD B2C accounts - ADAL doesn't provide the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png) |
+| Best single sign-on experience | ![Best single sign-on experience - MSAL provides the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Best single sign-on experience - ADAL doesn't provide the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png) |
 | **Authentication experiences** |  |  |
-| Continuous access evaluation through proactive token refresh | ![Proactive token renewal - MSAL provides the feature](media/common/yes.png) | ![Proactive token renewal - ADAL doesn't provide the feature](media/common/no.png) |
-| Throttling | ![Throttling - MSAL provides the feature](media/common/yes.png) | ![Throttling - ADAL doesn't provide the feature](media/common/no.png) |
-| Auth broker support | ![Device-based Conditional Access policy - MSAL has the feature built-in](media/common/yes.png) | ![Device-based Conditional Access policy - ADAL doesn't provide the feature](media/common/no.png) |
-| Token protection | ![Token protection - MSAL provides the feature](media/common/yes.png) | ![Token protection - ADAL doesn't provide the feature](media/common/no.png) |
+| Continuous access evaluation through proactive token refresh | ![Proactive token renewal - MSAL provides the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Proactive token renewal - ADAL doesn't provide the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png) |
+| Throttling | ![Throttling - MSAL provides the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Throttling - ADAL doesn't provide the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png) |
+| Auth broker support | ![Device-based Conditional Access policy - MSAL has the feature built-in](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Device-based Conditional Access policy - ADAL doesn't provide the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png) |
+| Token protection | ![Token protection - MSAL provides the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Token protection - ADAL doesn't provide the feature](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png) |
 
 ## Additional capabilities of MSAL over ADAL
 
@@ -85,59 +85,59 @@ If you need to continue using AD FS, you should upgrade to AD FS 2019 or later b
 
 Before you start the migration, you need to identify which of your apps are using ADAL for authentication. Follow the steps in this article to get a list by using the Azure portal:
 
-- [How to: Get a complete list of apps using ADAL in your tenant](howto-get-list-of-all-auth-library-apps)
+- [How to: Get a complete list of apps using ADAL in your tenant](howto-get-list-of-all-auth-library-apps.md)
 
 After identifying applications that use ADAL, migrate them to MSAL depending on your app type:
 
 **Single-page app (SPA)**
 
-- [ADAL.js to MSAL.js](msal-compare-msal-js-and-adal-js)
+- [ADAL.js to MSAL.js](msal-compare-msal-js-and-adal-js.md)
 
 **Web app**
 
-- [ADAL Node to MSAL Node](msal-node-migration)
-- [ADAL.NET to MSAL.NET](/en-us/entra/msal/dotnet/how-to/msal-net-migration)
+- [ADAL Node to MSAL Node](msal-node-migration.md)
+- [ADAL.NET to MSAL.NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/msal-net-migration)
 
 **Web API**
 
-- [ADAL Java to MSAL Java](/en-us/entra/msal/java/advanced/migrate-adal-msal-java)
-- [ADAL Python to MSAL Python](/en-us/entra/msal/python/advanced/migrate-python-adal-msal)
-- [ADAL.NET to MSAL.NET](/en-us/entra/msal/dotnet/how-to/msal-net-migration)
+- [ADAL Java to MSAL Java](https://learn.microsoft.com/en-us/entra/msal/java/advanced/migrate-adal-msal-java)
+- [ADAL Python to MSAL Python](https://learn.microsoft.com/en-us/entra/msal/python/advanced/migrate-python-adal-msal)
+- [ADAL.NET to MSAL.NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/msal-net-migration)
 
 **Desktop app**
 
-- [ADAL Java to MSAL Java](/en-us/entra/msal/java/advanced/migrate-adal-msal-java)
-- [ADAL Python to MSAL Python](/en-us/entra/msal/python/advanced/migrate-python-adal-msal)
-- [ADAL.NET to MSAL.NET](/en-us/entra/msal/dotnet/how-to/msal-net-migration)
+- [ADAL Java to MSAL Java](https://learn.microsoft.com/en-us/entra/msal/java/advanced/migrate-adal-msal-java)
+- [ADAL Python to MSAL Python](https://learn.microsoft.com/en-us/entra/msal/python/advanced/migrate-python-adal-msal)
+- [ADAL.NET to MSAL.NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/msal-net-migration)
 
 **Mobile app**
 
-- [ADAL.Android to MSAL.Android](migrate-android-adal-msal)
-- [ADAL.iOS to MSAL.iOS](/en-us/entra/msal/objc/migrate-objc-adal-msal)
+- [ADAL.Android to MSAL.Android](https://learn.microsoft.com/en-us/entra/identity-platform/migrate-android-adal-msal)
+- [ADAL.iOS to MSAL.iOS](https://learn.microsoft.com/en-us/entra/msal/objc/migrate-objc-adal-msal)
 
 **Service / daemon app**
 
-- [ADAL Python to MSAL Python](/en-us/entra/msal/python/advanced/migrate-python-adal-msal)
-- [ADAL.NET to MSAL.NET](/en-us/entra/msal/dotnet/how-to/msal-net-migration)
-- [ADAL Node to MSAL Node](msal-node-migration)
-- [ADAL Java to MSAL Java](/en-us/entra/msal/java/advanced/migrate-adal-msal-java)
+- [ADAL Python to MSAL Python](https://learn.microsoft.com/en-us/entra/msal/python/advanced/migrate-python-adal-msal)
+- [ADAL.NET to MSAL.NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/msal-net-migration)
+- [ADAL Node to MSAL Node](msal-node-migration.md)
+- [ADAL Java to MSAL Java](https://learn.microsoft.com/en-us/entra/msal/java/advanced/migrate-adal-msal-java)
 
-MSAL Supports a wide range of application types and scenarios. Refer to [Microsoft Authentication Library support for several application types](reference-v2-libraries#single-page-application-spa).
+MSAL Supports a wide range of application types and scenarios. Refer to [Microsoft Authentication Library support for several application types](reference-v2-libraries.md#single-page-application-spa).
 
 ADAL to MSAL migration guide for different platforms are available in the following links:
 
-- [Migrate to MSAL iOS and macOS](/en-us/entra/msal/objc/migrate-objc-adal-msal)
-- [Migrate to MSAL Java](/en-us/entra/msal/java/advanced/migrate-adal-msal-java)
-- [Migrate to MSAL.js](msal-compare-msal-js-and-adal-js)
-- [Migrate to MSAL .NET](/en-us/entra/msal/dotnet/how-to/msal-net-migration)
-- [Migrate to MSAL Node](msal-node-migration)
-- [Migrate to MSAL Python](/en-us/entra/msal/python/advanced/migrate-python-adal-msal)
+- [Migrate to MSAL iOS and macOS](https://learn.microsoft.com/en-us/entra/msal/objc/migrate-objc-adal-msal)
+- [Migrate to MSAL Java](https://learn.microsoft.com/en-us/entra/msal/java/advanced/migrate-adal-msal-java)
+- [Migrate to MSAL.js](msal-compare-msal-js-and-adal-js.md)
+- [Migrate to MSAL .NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/msal-net-migration)
+- [Migrate to MSAL Node](msal-node-migration.md)
+- [Migrate to MSAL Python](https://learn.microsoft.com/en-us/entra/msal/python/advanced/migrate-python-adal-msal)
 
 ## Migration help
 
 If you have questions about migrating your app from ADAL to MSAL, here are some options:
 
-- Post your question on [Microsoft Q&A](/en-us/answers/topics/azure-ad-adal-deprecation.html) and tag it with `[azure-ad-adal-deprecation]`.
-- Open an issue in the library's GitHub repository. See the [Languages and frameworks](msal-overview#msal-languages-and-frameworks) section of the MSAL overview article for links to each library's repo.
+- Post your question on [Microsoft Q&A](https://learn.microsoft.com/en-us/answers/topics/azure-ad-adal-deprecation.html) and tag it with `[azure-ad-adal-deprecation]`.
+- Open an issue in the library's GitHub repository. See the [Languages and frameworks](msal-overview.md#msal-languages-and-frameworks) section of the MSAL overview article for links to each library's repo.
 
 If you partnered with an Independent Software Vendor (ISV) in the development of your application, we recommend that you contact them directly to understand their migration journey to MSAL.

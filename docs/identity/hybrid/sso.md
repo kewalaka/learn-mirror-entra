@@ -47,7 +47,7 @@ After installing the Microsoft Entra Connect provisioning agent, you need to con
 | Enable Seamless single sign-on for each Active Directory forest | Enable single sign-on on your forests. |
 | Enable the feature on your tenant | Enable single sign-on on your tenant. |
 
-For more information, see [configuring single sign-on with cloud sync](cloud-sync/how-to-sso).
+For more information, see [configuring single sign-on with cloud sync](cloud-sync/how-to-sso.md).
 
 ## Microsoft Entra Connect
 
@@ -60,4 +60,4 @@ Microsoft Entra seamless single sign-on (Seamless single sign-on) automatically 
 | Roll out the feature | Gradually implement single sign-on. |
 | Test single sign-on | Ensure single sign-on is working. |
 
-For more information, see [configuring single sign-on with Microsoft Entra Connect](connect/how-to-connect-sso-quick-start) and [configuring single sign-on with cloud sync](cloud-sync/how-to-sso).
+For more information, see [configuring single sign-on with Microsoft Entra Connect](connect/how-to-connect-sso-quick-start.md) and [configuring single sign-on with cloud sync](cloud-sync/how-to-sso.md).

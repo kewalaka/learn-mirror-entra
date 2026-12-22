@@ -48,11 +48,11 @@ In this step, you'll create a single-tenant application in Microsoft Entra ID an
 
 Go to the Microsoft Entra admin center, select **App Registrations**, and then select **New registration**. Create a single-tenant app as shown below.
 
-[![Screenshot of Microsoft Entra ID Register an application page.](media/darwinbox-entra-integration-tutorial/entra-darwinbox-register.png)](media/darwinbox-entra-integration-tutorial/entra-darwinbox-register.png#lightbox)
+[![Screenshot of Microsoft Entra ID Register an application page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/entra-darwinbox-register.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/entra-darwinbox-register.png#lightbox)
 
 Add the following three Microsoft Graph application permissions to let Darwinbox create the provisioning job: `Application.ReadWrite.OwnedBy`, send user data `SyncrhonizationData-User.Upload.OwnedBy`, and review the provisioning logs `ProvisioningLog.Read.All`.
 
-[![Screenshot of Microsoft Entra ID Darwinbox Sync page for API permissions.](media/darwinbox-entra-integration-tutorial/entra-darwinbox-sync.png)](media/darwinbox-entra-integration-tutorial/entra-darwinbox-sync.png#lightbox)
+[![Screenshot of Microsoft Entra ID Darwinbox Sync page for API permissions.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/entra-darwinbox-sync.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/entra-darwinbox-sync.png#lightbox)
 
 Create a client secret and provide the credentials to Darwinbox as specified in their guide.
 
@@ -61,15 +61,15 @@ Create a client secret and provide the credentials to Darwinbox as specified in 
 1. Open Darwinbox studio and navigate to **Connector Library**.
 2. Search for **Microsoft**. Install the **Microsoft** parent app connector and the **Microsoft Entra** child app connector.
 
-[![Screenshot of the Darwinbox Studio.](media/darwinbox-entra-integration-tutorial/darwinbox-studio.png)](media/darwinbox-entra-integration-tutorial/darwinbox-studio.png#lightbox)
+[![Screenshot of the Darwinbox Studio.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/darwinbox-studio.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/darwinbox-studio.png#lightbox)
 
-1. Open the **Microsoft** app and configure connection parameters obtained from step 1. Provide **Client ID**, **Client Secret** and **OAuth Token endpoint** details. The connectivity information specified here is used by Darwinbox to create a provisioning app in your Microsoft Entra ID tenant.[![Screenshot of Creating a connection for Microsoft.](media/darwinbox-entra-integration-tutorial/microsoft-app-connectivity.png)](media/darwinbox-entra-integration-tutorial/microsoft-app-connectivity.png#lightbox)
-2. Manually trigger the recipe task **Configure application and Job in Microsoft Entra SCIM**. This creates the API-driven provisioning job that Darwinbox uses to send user information.[![Screenshot of configuring the application and job in Entra.](media/darwinbox-entra-integration-tutorial/configure-app-and-job-entra.png)](media/darwinbox-entra-integration-tutorial/configure-app-and-job-entra.png#lightbox)
+1. Open the **Microsoft** app and configure connection parameters obtained from step 1. Provide **Client ID**, **Client Secret** and **OAuth Token endpoint** details. The connectivity information specified here is used by Darwinbox to create a provisioning app in your Microsoft Entra ID tenant.[![Screenshot of Creating a connection for Microsoft.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/microsoft-app-connectivity.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/microsoft-app-connectivity.png#lightbox)
+2. Manually trigger the recipe task **Configure application and Job in Microsoft Entra SCIM**. This creates the API-driven provisioning job that Darwinbox uses to send user information.[![Screenshot of configuring the application and job in Entra.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/configure-app-and-job-entra.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/configure-app-and-job-entra.png#lightbox)
 3. In Microsoft Entra admin center, browse to **Enterprise Applications**and open the provisioning app created by Darwinbox.
     1. Copy the **Service Principal Id/Object ID** from the Overview blade.
     2. Open the Provisioning blade of this app, and go to the Overview section’s **View technical information**.
     3. Copy the **Provisioning Job ID**.
-4. In Darwinbox Studio, open the **Microsoft Entra** app and configure connection details, specifically entering the **ServicePrincipalID** and **Provisioning Job ID**.[![Screenshot of editing a connection for Microsoft Entra.](media/darwinbox-entra-integration-tutorial/edit-microsoft-entra-app-connectivity.png)](media/darwinbox-entra-integration-tutorial/edit-microsoft-entra-app-connectivity.png#lightbox)
+4. In Darwinbox Studio, open the **Microsoft Entra** app and configure connection details, specifically entering the **ServicePrincipalID** and **Provisioning Job ID**.[![Screenshot of editing a connection for Microsoft Entra.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/edit-microsoft-entra-app-connectivity.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/edit-microsoft-entra-app-connectivity.png#lightbox)
 
 ## Configure attribute mapping in Darwinbox and Entra ID
 
@@ -79,26 +79,26 @@ Refer to the Darwinbox integration guide and create the following three CSV file
 
 - CSV file that maps Darwinbox attributes to Entra ID SCIM attributes. This file is used as input in the Darwinbox recipes.
 
-    [![Screenshot of example CSV file for Darwinbox to Entra keys.](media/darwinbox-entra-integration-tutorial/darwinbox-key-entra-key.png)](media/darwinbox-entra-integration-tutorial/darwinbox-key-entra-key.png#lightbox)
+    [![Screenshot of example CSV file for Darwinbox to Entra keys.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/darwinbox-key-entra-key.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/darwinbox-key-entra-key.png#lightbox)
 - CSV file that instructs which domain should be used for email ID creation based on either group company name or department.
 - CSV file that instructs how groups and licenses should be assigned (Optional).
 
 ### Add Darwinbox custom attributes to Entra provisioning job
 
-Refer to the steps documented [here](../app-provisioning/inbound-provisioning-api-custom-attributes#step-1---extend-the-provisioning-app-schema) to introduce the following custom Darwinbox SCIM attributes in the Entra provisioning job.
+Refer to the steps documented [here](../app-provisioning/inbound-provisioning-api-custom-attributes.md#step-1---extend-the-provisioning-app-schema) to introduce the following custom Darwinbox SCIM attributes in the Entra provisioning job.
 
 - urn:ietf:params:scim:schemas:extension:Darwinbox:1.0:User:UsageLocation
 - urn:ietf:params:scim:schemas:extension:Darwinbox:1.0:User:EmployeeType
 - urn:ietf:params:scim:schemas:extension:Darwinbox:1.0:User:HireDate
 - urn:ietf:params:scim:schemas:extension:Darwinbox:1.0:User:TerminationDate
 
-Review and update the Microsoft Entra ID API-driven provisioning job attribute mapping. Ensure that your mapping includes `employeeHireDate` and `employeeLeaveDateTime` attributes so you can configure Joiner-Mover-Leaver Lifecycle Workflows.[![Screenshot of the Attribute Mapping screen.](media/darwinbox-entra-integration-tutorial/entra-attribute-mapping.png)](media/darwinbox-entra-integration-tutorial/entra-attribute-mapping.png#lightbox)
+Review and update the Microsoft Entra ID API-driven provisioning job attribute mapping. Ensure that your mapping includes `employeeHireDate` and `employeeLeaveDateTime` attributes so you can configure Joiner-Mover-Leaver Lifecycle Workflows.[![Screenshot of the Attribute Mapping screen.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/entra-attribute-mapping.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/entra-attribute-mapping.png#lightbox)
 
 ### Set up Darwinbox automations for user provisioning
 
 Once you’ve configured the connector, Darwinbox has multiple recipes in place to manage the Joiner-Mover-Leaver lifecycle of your employees.
 
-[![Screenshot of Darwinbox's featured recipes for Microsoft Entra.](media/darwinbox-entra-integration-tutorial/darwinbox-connector-library-recipes.png)](media/darwinbox-entra-integration-tutorial/darwinbox-connector-library-recipes.png#lightbox)
+[![Screenshot of Darwinbox's featured recipes for Microsoft Entra.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/darwinbox-connector-library-recipes.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/darwinbox-entra-integration-tutorial/darwinbox-connector-library-recipes.png#lightbox)
 
 Configure the recipes based on your needs to enable the creation, updating, and deletion of user accounts in your Microsoft Entra ID tenant.
 
@@ -106,12 +106,12 @@ Configure the recipes based on your needs to enable the creation, updating, and 
 
 To monitor the status of your provisioning events, go to the provisioning logs or use the provisioning workbook.
 
-- [User provisioning logs in Microsoft Entra ID](../monitoring-health/concept-provisioning-logs)
-- [How to analyze the Microsoft Entra provisioning logs](../monitoring-health/howto-analyze-provisioning-logs)
+- [User provisioning logs in Microsoft Entra ID](../monitoring-health/concept-provisioning-logs.md)
+- [How to analyze the Microsoft Entra provisioning logs](../monitoring-health/howto-analyze-provisioning-logs.md)
 
 ### Manage Joiner-Mover-Leaver lifecycle workflows
 
-Extend your HR-driven provisioning process to automate business processes and security controls for new hires, employment changes, and termination. With [Microsoft Entra ID Governance Lifecycle Workflows](../../id-governance/what-are-lifecycle-workflows), configure Joiner-Mover-Leaver workflows such as the following:
+Extend your HR-driven provisioning process to automate business processes and security controls for new hires, employment changes, and termination. With [Microsoft Entra ID Governance Lifecycle Workflows](../../id-governance/what-are-lifecycle-workflows.md), configure Joiner-Mover-Leaver workflows such as the following:
 
 - “X” days before the new hire joins, send an email to the manager, add the user to groups, and generate a temporary access pass for first-time login.
 - When there's a change in the user’s department, job title, or group membership, launch a custom task.

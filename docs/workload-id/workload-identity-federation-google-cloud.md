@@ -51,7 +51,7 @@ In this tutorial, you:
 
 The following diagram shows the workload identity federation flow: a workload gets a token from an external identity provider, exchanges it with the Microsoft identity platform for an access token, and uses that access token to reach an Azure resource. In this tutorial, the external identity provider is Google Cloud and the token is a Google-issued ID token.
 
-![Diagram of the workload identity federation flow between an external workload, an identity provider, the Microsoft identity platform, and Azure.](media/workload-identity-federation/workflow.svg)
+![Diagram of the workload identity federation flow between an external workload, an identity provider, the Microsoft identity platform, and Azure.](https://learn.microsoft.com/en-us/entra/workload-id/media/workload-identity-federation/workflow.svg)
 
 ## Prerequisites
 
@@ -59,7 +59,7 @@ The following diagram shows the workload identity federation flow: a workload ge
 - A Google Cloud project and a workload that runs on a Google Cloud service that can obtain an ID token for a service account, such as App Engine or Compute Engine.
 - Access to the Google Cloud console with permission to view service accounts in **IAM & Admin**.
 - The Azure CLI (`az`) command-line tool installed and configured to reach your tenant. You can also complete the Microsoft Entra steps in the Microsoft Entra admin center.
-- Permission to add a federated identity credential to an app registration or managed identity. To add a federated credential to an app registration, your account must be an owner of the app or hold one of the [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator), [Application Developer](../identity/role-based-access-control/permissions-reference#application-developer), or [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator) roles, or have the `microsoft.directory/applications/credentials/update` permission.
+- Permission to add a federated identity credential to an app registration or managed identity. To add a federated credential to an app registration, your account must be an owner of the app or hold one of the [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator), [Application Developer](../identity/role-based-access-control/permissions-reference.md#application-developer), or [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator) roles, or have the `microsoft.directory/applications/credentials/update` permission.
 
 ## Part 1: Identify a Google Cloud service account
 
@@ -81,7 +81,7 @@ In this part, you add a federated identity credential to a Microsoft Entra appli
 - `issuer`: must match the `iss` claim. For Google Cloud, this value is `https://accounts.google.com`. The issuer must comply with the OpenID Connect discovery specification, because Microsoft Entra ID uses the issuer URL to fetch the keys that validate the token.
 - `audiences`: must match the `aud` claim. Use the Microsoft-recommended value `api://AzureADTokenExchange`.
 
-A Microsoft Entra application supports a limited number of federated identity credentials. For the current limit and other restrictions, see [Important considerations and restrictions for federated identity credentials](workload-identity-federation-considerations).
+A Microsoft Entra application supports a limited number of federated identity credentials. For the current limit and other restrictions, see [Important considerations and restrictions for federated identity credentials](workload-identity-federation-considerations.md).
 
 1. Create a file named `credential.json` with the following content. Replace `<service-account-unique-id>` with the unique ID you copied in Part 1.
 
@@ -100,9 +100,9 @@ A Microsoft Entra application supports a limited number of federated identity cr
     az ad app federated-credential create --id <your-app-id> --parameters credential.json
     ```
 
-You can also add the federated credential in the Microsoft Entra admin center. Go to **App registrations** &gt; your app &gt; **Certificates & secrets** &gt; **Federated credentials** &gt; **Add credential**, and select the **Other issuer** scenario. Supply `https://accounts.google.com` as the issuer and the service account unique ID as the subject. For the detailed steps, see [Configure an app to trust an external identity provider](workload-identity-federation-create-trust).
+You can also add the federated credential in the Microsoft Entra admin center. Go to **App registrations** &gt; your app &gt; **Certificates & secrets** &gt; **Federated credentials** &gt; **Add credential**, and select the **Other issuer** scenario. Supply `https://accounts.google.com` as the issuer and the service account unique ID as the subject. For the detailed steps, see [Configure an app to trust an external identity provider](workload-identity-federation-create-trust.md).
 
-To configure the credential on a user-assigned managed identity instead of an app registration, use the following command. You need the Owner or Contributor role on the managed identity. For the detailed steps, see [Configure a user-assigned managed identity to trust an external identity provider](workload-identity-federation-create-trust-user-assigned-managed-identity).
+To configure the credential on a user-assigned managed identity instead of an app registration, use the following command. You need the Owner or Contributor role on the managed identity. For the detailed steps, see [Configure a user-assigned managed identity to trust an external identity provider](workload-identity-federation-create-trust-user-assigned-managed-identity.md).
 
 ```azurecli
 az identity federated-credential create \

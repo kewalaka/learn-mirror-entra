@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Global Secure Access change request template - Global Secure Access
 
-Use this template for all **normal** and **major** changes to Global Secure Access configuration. For change categories and the execution process, see the [Common operations guide](how-to-operations-common#change-management).
+Use this template for all **normal** and **major** changes to Global Secure Access configuration. For change categories and the execution process, see the [Common operations guide](how-to-operations-common.md#change-management).
 
 ## Change request details
 

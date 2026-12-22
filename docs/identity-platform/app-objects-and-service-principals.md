@@ -37,7 +37,7 @@ This article describes application registration, application objects, and servic
 
 ## Application registration
 
-To delegate identity and access management functions to Microsoft Entra ID, an application must be registered with a Microsoft Entra tenant. When you register your application with Microsoft Entra ID, you're creating an identity configuration for your application that allows it to integrate with Microsoft Entra ID. When you register an app, you choose whether it's a [single tenant](single-and-multi-tenant-apps#who-can-sign-in-to-your-app), or [multitenant](single-and-multi-tenant-apps#who-can-sign-in-to-your-app), and can optionally set a [redirect URI](reply-url). For step-by-step instructions on registering an app, see the [app registration quickstart](quickstart-register-app).
+To delegate identity and access management functions to Microsoft Entra ID, an application must be registered with a Microsoft Entra tenant. When you register your application with Microsoft Entra ID, you're creating an identity configuration for your application that allows it to integrate with Microsoft Entra ID. When you register an app, you choose whether it's a [single tenant](single-and-multi-tenant-apps.md#who-can-sign-in-to-your-app), or [multitenant](single-and-multi-tenant-apps.md#who-can-sign-in-to-your-app), and can optionally set a [redirect URI](reply-url.md). For step-by-step instructions on registering an app, see the [app registration quickstart](quickstart-register-app.md).
 
 When you've completed the app registration, you have a globally unique instance of the app (the application object) that lives within your home tenant or directory. You also have a globally unique ID for your app (the app/client ID). You can add secrets or certificates and scopes to make your app work, customize the branding of your app in the sign-in dialog, and more.
 
@@ -55,9 +55,9 @@ The application object describes three aspects of an application:
 
 You can use the **App registrations** page in the [Microsoft Entra admin center](https://entra.microsoft.com) to list and manage the application objects in your home tenant.
 
-![App registrations blade](media/app-objects-and-service-principals/app-registrations-blade.png)
+![App registrations blade](https://learn.microsoft.com/en-us/entra/identity-platform/media/app-objects-and-service-principals/app-registrations-blade.png)
 
-The Microsoft Graph [Application entity](/en-us/graph/api/resources/application) defines the schema for an application object's properties.
+The Microsoft Graph [Application entity](https://learn.microsoft.com/en-us/graph/api/resources/application) defines the schema for an application object's properties.
 
 ## Service principal object
 
@@ -68,14 +68,14 @@ There are three types of service principal:
 - **Application** - This type of service principal is the local representation, or application instance, of a global application object in a single tenant or directory. In this case, a service principal is a concrete instance created from the application object and inherits certain properties from that application object. A service principal is created in each tenant where the application is used and references the globally unique app object. The service principal object defines what the app can actually do in the specific tenant, who can access the app, and what resources the app can access.
 
     When an application is given permission to access resources in a tenant (upon registration or consent), a service principal object is created. When you register an application, a service principal is created automatically. You can also create service principal objects in a tenant using Azure PowerShell, Azure CLI, Microsoft Graph, and other tools.
-- **Managed identity** - This type of service principal is used to represent a [managed identity](../identity/managed-identities-azure-resources/overview). Managed identities eliminate the need for developers to manage credentials. Managed identities provide an identity for applications to use when connecting to resources that support Microsoft Entra authentication. When a managed identity is enabled, a service principal representing that managed identity is created in your tenant. Service principals representing managed identities can be granted access and permissions, but can't be updated or modified directly. A service principal representing a managed identity doesn't have an associated app object (unlike the Application type above).
+- **Managed identity** - This type of service principal is used to represent a [managed identity](../identity/managed-identities-azure-resources/overview.md). Managed identities eliminate the need for developers to manage credentials. Managed identities provide an identity for applications to use when connecting to resources that support Microsoft Entra authentication. When a managed identity is enabled, a service principal representing that managed identity is created in your tenant. Service principals representing managed identities can be granted access and permissions, but can't be updated or modified directly. A service principal representing a managed identity doesn't have an associated app object (unlike the Application type above).
 - **Legacy** - This type of service principal represents a legacy app, which is an app created before app registrations were introduced or an app created through legacy experiences. A legacy service principal can have credentials, service principal names, reply URLs, and other properties that an authorized user can edit, but doesn't have an associated app registration. The service principal can only be used in the tenant where it was created.
 
-The Microsoft Graph [ServicePrincipal entity](/en-us/graph/api/resources/serviceprincipal) defines the schema for a service principal object's properties.
+The Microsoft Graph [ServicePrincipal entity](https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal) defines the schema for a service principal object's properties.
 
 You can use the **Enterprise applications** page in the Microsoft Entra admin center to list and manage the service principals in a tenant. You can see the service principal's permissions, user consented permissions, which users have done that consent, sign in information, and more.
 
-![Enterprise apps blade](media/app-objects-and-service-principals/enterprise-apps-blade.png)
+![Enterprise apps blade](https://learn.microsoft.com/en-us/entra/identity-platform/media/app-objects-and-service-principals/enterprise-apps-blade.png)
 
 ## Relationship between application objects and service principals
 
@@ -95,7 +95,7 @@ You can find the service principals associated with an application object.
 # [Browser](#tab/browser)
 In the Microsoft Entra admin center, navigate to the application registration overview. Select **Managed application in local directory**.
 
-![Screen shot that shows the Managed application in local directory option in the overview.](media/app-objects-and-service-principals/find-service-principal.png)
+![Screen shot that shows the Managed application in local directory option in the overview.](https://learn.microsoft.com/en-us/entra/identity-platform/media/app-objects-and-service-principals/find-service-principal.png)
 
 # [PowerShell](#tab/azure-powershell)
 Using Microsoft Graph PowerShell:
@@ -117,9 +117,9 @@ az ad sp list --filter "appId eq '{AppId}'"
 
 Any changes that you make to your application object are also reflected in its service principal object in the application's home tenant only (the tenant where it was registered). This means that deleting an application object will also delete its home tenant service principal object. However, restoring that application object through the app registrations UI won't restore its corresponding service principal.
 
-For applications that need temporary suspension rather than permanent deletion, you can [deactivate the application](../identity/enterprise-apps/deactivate-application-portal). Deactivation prevents new token issuance while preserving the application object and service principal for investigation or future reactivation.
+For applications that need temporary suspension rather than permanent deletion, you can [deactivate the application](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/deactivate-application-portal). Deactivation prevents new token issuance while preserving the application object and service principal for investigation or future reactivation.
 
-For more information on deletion and recovery of applications and their service principal objects, see [delete and recover applications and service principal objects](../identity/enterprise-apps/delete-recover-faq).
+For more information on deletion and recovery of applications and their service principal objects, see [delete and recover applications and service principal objects](../identity/enterprise-apps/delete-recover-faq.md).
 
 ## Example
 
@@ -129,7 +129,7 @@ The following diagram illustrates the relationship between an application's appl
 - **Contoso** - The tenant used by the Contoso organization, which is a consumer of the **HR app**
 - **Fabrikam** - The tenant used by the Fabrikam organization, which also consumes the **HR app**
 
-![Relationship between app object and service principal object](media/app-objects-and-service-principals/application-objects-relationship.svg)
+![Relationship between app object and service principal object](https://learn.microsoft.com/en-us/entra/identity-platform/media/app-objects-and-service-principals/application-objects-relationship.svg)
 
 In this example scenario:
 

@@ -43,13 +43,13 @@ Note
 
 One event in Privileged Identity Management can generate email notifications to multiple recipients – assignees, approvers, or administrators. The maximum number of notifications sent per one event is 1,000. If the number of recipients exceeds 1,000 – only the first 1,000 recipients receive an email notification. This limit doesn't prevent other assignees, administrators, or approvers from using their permissions in Microsoft Entra ID and Privileged Identity Management.
 
-![Screenshot of the alerts page listing alert, risk level, and count.](media/pim-resource-roles-configure-alerts/rbac-alerts-page.png)
+![Screenshot of the alerts page listing alert, risk level, and count.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-alerts/rbac-alerts-page.png)
 
 ## Review alerts
 
 Select an alert to see a report that lists the users or roles that triggered the alert, along with remediation guidance.
 
-![Screenshot of the alert report showing last scan time, description, mitigation steps, type, severity, security impact, and how to prevent next time.](media/pim-resource-roles-configure-alerts/rbac-alert-info.png)
+![Screenshot of the alert report showing last scan time, description, mitigation steps, type, severity, security impact, and how to prevent next time.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-alerts/rbac-alert-info.png)
 
 ## Alerts
 
@@ -74,13 +74,13 @@ For the **Roles are being assigned outside of Privileged Identity Management** a
 
 Follow these steps to configure security alerts for Azure roles in Privileged Identity Management:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
-2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Azure resources**. Select your subscription &gt; **Alerts** &gt; **Setting**. For information about how to add the Privileged Identity Management tile to your dashboard, see [Start using Privileged Identity Management](pim-getting-started).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
+2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Azure resources**. Select your subscription &gt; **Alerts** &gt; **Setting**. For information about how to add the Privileged Identity Management tile to your dashboard, see [Start using Privileged Identity Management](pim-getting-started.md).
 
-    ![Screenshot of the alerts page with settings highlighted.](media/pim-resource-roles-configure-alerts/rbac-navigate-settings.png)
+    ![Screenshot of the alerts page with settings highlighted.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-alerts/rbac-navigate-settings.png)
 3. Customize settings on the different alerts to work with your environment and security goals.
 
-    ![Screenshot of the alert setting.](media/pim-resource-roles-configure-alerts/rbac-alert-settings.png)
+    ![Screenshot of the alert setting.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-alerts/rbac-alert-settings.png)
 
 Note
 

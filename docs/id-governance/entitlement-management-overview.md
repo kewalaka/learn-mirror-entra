@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # What is entitlement management? - Microsoft Entra ID Governance
 
-Entitlement management is an [identity governance](identity-governance-overview) feature that enables organizations to manage identity and access lifecycle at scale, by automating access request workflows, access assignments, reviews, and expiration.
+Entitlement management is an [identity governance](identity-governance-overview.md) feature that enables organizations to manage identity and access lifecycle at scale, by automating access request workflows, access assignments, reviews, and expiration.
 
 People in organizations need access to various groups, applications, and SharePoint Online sites to perform their job. Managing this access is challenging, as requirements change. New applications are added or identities need more access rights. This scenario gets more complicated when you collaborate with outside organizations. You might not know who in the other organization needs access to your organization's resources, and they won't know what applications, groups, or sites your organization is using.
 
@@ -66,9 +66,9 @@ Here are some of capabilities of entitlement management:
 
 Note
 
-If you're ready to try Entitlement management you can get started with our [tutorial to create your first access package](entitlement-management-access-package-first).
+If you're ready to try Entitlement management you can get started with our [tutorial to create your first access package](entitlement-management-access-package-first.md).
 
-You can also read the [common scenarios](entitlement-management-scenarios), or watch videos, including
+You can also read the [common scenarios](entitlement-management-scenarios.md), or watch videos, including
 
 - [How to deploy entitlement management in your organization](https://www.youtube.com/watch?v=zaaKvaaYwI4)
 - [How to monitor and scale your use of entitlement management](https://www.youtube.com/watch?v=omtNJ7ySjS0)
@@ -86,13 +86,13 @@ Here are the types of resources you can manage identities' access to, with entit
 - Membership of SharePoint Online sites
 - API permissions, for agents with agent IDs or service principals, as part of Microsoft Entra Agent ID
 - SAP IAG business roles and other access rights
-- [Snowflake account, database, and application roles](entitlement-management-snowflake-configure), in preview
+- [Snowflake account, database, and application roles](entitlement-management-snowflake-configure.md), in preview
 
 You can also control access to other resources that rely upon Microsoft Entra security groups or Microsoft 365 Groups. For example:
 
-- You can give identities licenses for Microsoft 365 by using a Microsoft Entra security group in an access package and configuring [group-based licensing](/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&amp;preserve-view=true) for that group.
-- You can give identities access to manage Azure resources by using a Microsoft Entra security group in an access package and creating an [Azure role assignment](/en-us/azure/role-based-access-control/role-assignments-portal) for that group.
-- You can give identities access to manage Microsoft Entra roles by using groups assignable to Microsoft Entra roles in an access package and [assigning a Microsoft Entra role to that group](../identity/role-based-access-control/manage-roles-portal).
+- You can give identities licenses for Microsoft 365 by using a Microsoft Entra security group in an access package and configuring [group-based licensing](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&preserve-view=true) for that group.
+- You can give identities access to manage Azure resources by using a Microsoft Entra security group in an access package and creating an [Azure role assignment](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal) for that group.
+- You can give identities access to manage Microsoft Entra roles by using groups assignable to Microsoft Entra roles in an access package and [assigning a Microsoft Entra role to that group](../identity/role-based-access-control/manage-roles-portal.md).
 
 ## How do I control who gets access?
 
@@ -100,7 +100,7 @@ With an access package, an administrator or delegated access package manager lis
 
 Access packages also include one or more *policies*. A policy defines the rules or guardrails for assignment to the access package. Each policy can be used to ensure that only the appropriate identities are able to have access assignments, and the access is time-limited to expire if not renewed.
 
-![Diagram of access package and policies.](media/entitlement-management-overview/elm-overview-access-package.png)
+![Diagram of access package and policies.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-overview/elm-overview-access-package.png)
 
 You can have policies for identities to request access. In these kinds of policies, an administrator or access package manager defines
 
@@ -108,20 +108,20 @@ You can have policies for identities to request access. In these kinds of polici
 - The approval process and the identities that can approve or deny access
 - The duration of an identity's access assignment, once approved, before the assignment expires
 
-You can also have policies for identities to be assigned access, either [by an administrator](entitlement-management-access-package-assignments#directly-assign-an-identity), [automatically based on rules](entitlement-management-access-package-auto-assignment-policy), or through lifecycle workflows.
+You can also have policies for identities to be assigned access, either [by an administrator](entitlement-management-access-package-assignments.md#directly-assign-an-identity), [automatically based on rules](entitlement-management-access-package-auto-assignment-policy.md), or through lifecycle workflows.
 
 The following diagram shows an example of the different elements in entitlement management. It shows one catalog with two example access packages.
 
 - **Access package 1** includes a single group as a resource. Access is defined with a policy that enables a set of identities in the directory to request access.
 - **Access package 2** includes a group, an application, and a SharePoint Online site as resources. Access is defined with two different policies. The first policy enables a set of identities in the directory to request access. The second policy enables identities in an external directory to request access.
 
-![Entitlement management overview diagram](media/entitlement-management-overview/elm-overview.png)
+![Entitlement management overview diagram](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-overview/elm-overview.png)
 
 ## When should I use access packages?
 
 Access packages don't replace other mechanisms for access assignment. They're most appropriate in situations such as:
 
-- Migrating access policy definitions from a third party [enterprise role management](identity-governance-organizational-roles) to Microsoft Entra ID.
+- Migrating access policy definitions from a third party [enterprise role management](identity-governance-organizational-roles.md) to Microsoft Entra ID.
 - Identities need time-limited access for a particular task. For example, you might use group-based licensing and a dynamic group to ensure all employees have an Exchange Online mailbox, and then use access packages for situations in which employees need more access rights. For example, rights to read departmental resources from another department.
 - Access that requires the approval of a person's manager or other designated individuals.
 - Access that should be assigned automatically to people in a particular part of an organization during their time in that job role, but also available for people elsewhere in the organization, or in a business partner organization, to request.
@@ -130,7 +130,7 @@ Access packages don't replace other mechanisms for access assignment. They're mo
 
 ## How do I delegate access?
 
-Access packages are defined in containers called *catalogs*. You can have a single catalog for all your access packages, or you can designate individuals to create and own their own catalogs. An administrator can add resources to any catalog, but a nonadministrator can only add to a catalog the resources that they own. A catalog owner can add other identities as catalog co-owners, or as access package managers. These scenarios are described further in the article [delegation and roles in entitlement management](entitlement-management-delegate).
+Access packages are defined in containers called *catalogs*. You can have a single catalog for all your access packages, or you can designate individuals to create and own their own catalogs. An administrator can add resources to any catalog, but a nonadministrator can only add to a catalog the resources that they own. A catalog owner can add other identities as catalog co-owners, or as access package managers. These scenarios are described further in the article [delegation and roles in entitlement management](entitlement-management-delegate.md).
 
 ## Summary of terminology
 
@@ -151,13 +151,13 @@ To better understand entitlement management and its documentation, you can refer
 
 ## License requirements
 
-This feature requires Microsoft Entra ID Governance or Microsoft Entra Suite subscriptions, for your organization's users. Some capabilities, within this feature, may operate with a Microsoft Entra ID P2 subscription. For more information, see the articles of each capability for more details. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+This feature requires Microsoft Entra ID Governance or Microsoft Entra Suite subscriptions, for your organization's users. Some capabilities, within this feature, may operate with a Microsoft Entra ID P2 subscription. For more information, see the articles of each capability for more details. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 ### License requirements for assigning agents to access packages
 
-Using [Microsoft Entra ID Governance](licensing-fundamentals) for agent identities requires one of the following license plans:
+Using [Microsoft Entra ID Governance](licensing-fundamentals.md) for agent identities requires one of the following license plans:
 
 - **Microsoft 365 E7**, which includes Agent 365 and Microsoft Entra Suite, to provide governance of user and agent identities.
 - **Microsoft Agent 365** license paired with at least Microsoft Entra P1 or Microsoft 365 E3.
 
-For more information, see [Microsoft Agent 365 and Microsoft 365 E7 plans and pricing](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing). For a list of generally available agent-specific identity governance capabilities, refer to the [Microsoft Entra ID Governance licensing table](licensing-fundamentals).
+For more information, see [Microsoft Agent 365 and Microsoft 365 E7 plans and pricing](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing). For a list of generally available agent-specific identity governance capabilities, refer to the [Microsoft Entra ID Governance licensing table](licensing-fundamentals.md).

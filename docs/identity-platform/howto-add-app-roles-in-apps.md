@@ -42,7 +42,7 @@ Another approach is to use Microsoft Entra groups and group claims as shown in t
 
 ## Declare roles for an application
 
-You define app roles by using the [Microsoft Entra admin center](https://entra.microsoft.com) during the [app registration process](quickstart-register-app). App roles are defined on an application registration representing a service, app, or API. When a user signs in to the application, Microsoft Entra ID emits a `roles` claim for each role that the user or service principal was granted, which can be used to implement [claim-based authorization](claims-validation). App roles can be assigned [to a user or a group of users](../identity/enterprise-apps/add-application-portal-assign-users). App roles can also be assigned to the service principal for another application, or [to the service principal for a managed identity](../identity/managed-identities-azure-resources/how-to-assign-app-role-managed-identity).
+You define app roles by using the [Microsoft Entra admin center](https://entra.microsoft.com) during the [app registration process](quickstart-register-app.md). App roles are defined on an application registration representing a service, app, or API. When a user signs in to the application, Microsoft Entra ID emits a `roles` claim for each role that the user or service principal was granted, which can be used to implement [claim-based authorization](claims-validation.md). App roles can be assigned [to a user or a group of users](../identity/enterprise-apps/add-application-portal-assign-users.md). App roles can also be assigned to the service principal for another application, or [to the service principal for a managed identity](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-to-assign-app-role-managed-identity).
 
 Currently, if you add a service principal to a group, and then assign an app role to that group, Microsoft Entra ID doesn't add the `roles` claim to tokens it issues.
 
@@ -54,15 +54,15 @@ App roles are subject to a default limit of 700 permission definitions per appli
 
 To create an app role by using the Microsoft Entra admin center's user interface:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant containing the app registration from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant containing the app registration from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **App registrations** and then select the application you want to define app roles in.
 4. Under manage select **App roles**, and then select **Create app role**.
 
-    ![An app registration's app roles pane in the Azure portal](media/howto-add-app-roles-in-apps/app-roles-overview-pane.png)
+    ![An app registration's app roles pane in the Azure portal](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-app-roles-in-apps/app-roles-overview-pane.png)
 5. In the **Create app role** pane, enter the settings for the role. The table following the image describes each setting and their parameters.
 
-    ![An app registration's app roles create context pane in the Azure portal](media/howto-add-app-roles-in-apps/app-roles-create-context-pane.png)
+    ![An app registration's app roles create context pane in the Azure portal](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-app-roles-in-apps/app-roles-create-context-pane.png)
 
     | Field | Description | Example |
     | --- | --- | --- |
@@ -79,16 +79,16 @@ When the app role is set to **Disabled**, it becomes inactive and no longer assi
 
 ## App role limits
 
-Microsoft Entra ID enforces a default limit of 700 permission definitions on each [application](/en-us/graph/api/resources/application) and [service principal](/en-us/graph/api/resources/serviceprincipal). App roles (`appRoles`) and exposed delegated permission scopes (`api.oauth2PermissionScopes` on an application, or `oauth2PermissionScopes` on a service principal) share this limit because they're stored in the same underlying `Entitlement` collection.
+Microsoft Entra ID enforces a default limit of 700 permission definitions on each [application](https://learn.microsoft.com/en-us/graph/api/resources/application) and [service principal](https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal). App roles (`appRoles`) and exposed delegated permission scopes (`api.oauth2PermissionScopes` on an application, or `oauth2PermissionScopes` on a service principal) share this limit because they're stored in the same underlying `Entitlement` collection.
 
 The following counting rules apply:
 
-- The limit counts permission definitions, not the users, groups, or applications assigned to a role. App role assignments have [separate limits](../identity/users/directory-service-limits-restrictions).
+- The limit counts permission definitions, not the users, groups, or applications assigned to a role. App role assignments have [separate limits](../identity/users/directory-service-limits-restrictions.md).
 - Enabled and disabled definitions both count. Setting `isEnabled` to `false` doesn't free capacity.
 - Each distinct permission ID in the combined role and scope collection counts once. A role and a scope that share an ID and have matching shared properties are stored as one definition.
 - The count applies to each object's resulting collection, not just the entries added in a request. For a service principal, it includes definitions inherited from the application and definitions added directly to the service principal.
 
-For example, 650 app roles and 50 exposed delegated permission scopes with distinct IDs use all 700 entries. The separate [1,200-entry application manifest limit](reference-microsoft-graph-app-manifest#manifest-limits) doesn't allow you to exceed this limit.
+For example, 650 app roles and 50 exposed delegated permission scopes with distinct IDs use all 700 entries. The separate [1,200-entry application manifest limit](reference-microsoft-graph-app-manifest.md#manifest-limits) doesn't allow you to exceed this limit.
 
 ### Existing objects above the limit
 
@@ -121,13 +121,13 @@ Ensure that both the API application and the application you want to add permiss
 
 ## Assign app roles to applications
 
-After adding app roles in your application, you can assign an app role to a client app by using the Microsoft Entra admin center or programmatically by using [Microsoft Graph](/en-us/graph/api/serviceprincipal-post-approleassignments?tabs=http). Assigning an app role to an application shouldn't be confused with [assigning roles to users](../identity/role-based-access-control/manage-roles-portal).
+After adding app roles in your application, you can assign an app role to a client app by using the Microsoft Entra admin center or programmatically by using [Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-post-approleassignments?tabs=http). Assigning an app role to an application shouldn't be confused with [assigning roles to users](../identity/role-based-access-control/manage-roles-portal.md).
 
 When you assign app roles to an application, you create *application permissions*. Application permissions are typically used by daemon apps or back-end services that need to authenticate and make authorized API call as themselves, without the interaction of a user.
 
 To assign app roles to an application by using the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations** and then select **All applications**.
 3. Select **All applications** to view a list of all your applications. If your application doesn't appear in the list, use the filters at the top of the **All applications** list to restrict the list, or scroll down the list to locate your application.
 4. Select the application to which you want to assign an app role.
@@ -153,7 +153,7 @@ If you're implementing app role business logic that signs in the users in your a
 
 If you're implementing app role business logic in an app-calling-API scenario, you have two app registrations. One app registration is for the app, and a second app registration is for the API. In this case, define the app roles and assign them to the user or group in the app registration of the API. When the user authenticates with the app and requests an access token to call the API, a roles claim is included in the token. Your next step is to add code to your web API to check for those roles when the API is called.
 
-To learn how to add authorization to your web API, see [Protected web API: Verify scopes and app roles](scenario-protected-web-api-verification-scope-app-roles).
+To learn how to add authorization to your web API, see [Protected web API: Verify scopes and app roles](scenario-protected-web-api-verification-scope-app-roles.md).
 
 ## App roles vs. groups
 
@@ -171,12 +171,12 @@ Developers prefer to use app roles when they want to describe and control the pa
 
 ## Assign users and groups to Microsoft Entra roles
 
-Once you add app roles in your application, you can assign users and groups to [Microsoft Entra roles](../identity/role-based-access-control/permissions-reference). Assignment of users and groups to roles can be done through the portal's UI, or programmatically using [Microsoft Graph](/en-us/graph/api/user-post-approleassignments). When the users assigned to the various roles sign in to the application, their tokens have the assigned roles in the `roles` claim.
+Once you add app roles in your application, you can assign users and groups to [Microsoft Entra roles](../identity/role-based-access-control/permissions-reference.md). Assignment of users and groups to roles can be done through the portal's UI, or programmatically using [Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/user-post-approleassignments). When the users assigned to the various roles sign in to the application, their tokens have the assigned roles in the `roles` claim.
 
 To assign users and groups to roles by using the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant containing the app registration from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant containing the app registration from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **Enterprise apps**.
 4. Select **All applications** to view a list of all your applications. If your application doesn't appear in the list, use the filters at the top of the **All applications** list to restrict the list, or scroll down the list to locate your application.
 5. Select the application in which you want to assign users or security group to roles.

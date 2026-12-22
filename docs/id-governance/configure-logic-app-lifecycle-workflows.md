@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure a Logic App for Lifecycle Workflow use - Microsoft Entra ID Governance
 
-Before you can use an existing Azure Logic App with the custom task extension feature of Lifecycle Workflows, it must first be made compatible. This reference guide provides a list of steps that must be taken to make the Azure Logic App compatible. For a guide on creating a new compatible Logic App via the Lifecycle Workflows portal, see [Trigger Logic Apps based on custom task extensions](trigger-custom-task).
+Before you can use an existing Azure Logic App with the custom task extension feature of Lifecycle Workflows, it must first be made compatible. This reference guide provides a list of steps that must be taken to make the Azure Logic App compatible. For a guide on creating a new compatible Logic App via the Lifecycle Workflows portal, see [Trigger Logic Apps based on custom task extensions](trigger-custom-task.md).
 
 ## Determine type of token security of your custom task extension
 
@@ -45,7 +45,7 @@ Before configuring your Azure Logic App custom extension for use with Lifecycle 
 
 To determine the security token type of your custom task extension, you'd check the **Custom extensions** page:
 
-![Screenshot of custom task extension and token type.](media/configure-logic-app-lifecycle-workflows/custom-task-extension-token-type.png)
+![Screenshot of custom task extension and token type.](https://learn.microsoft.com/en-us/entra/id-governance/media/configure-logic-app-lifecycle-workflows/custom-task-extension-token-type.png)
 
 Note
 
@@ -57,7 +57,7 @@ Making an Azure Logic app compatible to run with the **Custom Task Extension** r
 
 - Configure the logic app trigger
 - Configure the callback action (Only applicable to the callback scenario.)
-- Enable system assigned managed identity (Always required for Normal security token type extensions. This is also the default for callback scenarios with custom task extensions. For more information on this, and other, custom task extension deployment scenarios, see: [Custom task extension deployment scenarios](lifecycle-workflow-extensibility#custom-task-extension-deployment-scenarios).)
+- Enable system assigned managed identity (Always required for Normal security token type extensions. This is also the default for callback scenarios with custom task extensions. For more information on this, and other, custom task extension deployment scenarios, see: [Custom task extension deployment scenarios](lifecycle-workflow-extensibility.md#custom-task-extension-deployment-scenarios).)
 - Configure AuthZ policies
 
 To configure those you follow these steps:

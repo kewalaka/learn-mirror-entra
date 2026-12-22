@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-[Azure Policy](/en-us/azure/governance/policy/overview) helps enforce organizational standards and assess compliance at scale.Through its compliance dashboard, Azure policy provides an aggregated view that helps administrators evaluate the overall state of the environment. You have the ability to drill down to the per-resource, per-policy granularity. It also helps bring your resources to compliance through bulk remediation for existing resources and automatic remediation for new resources. Common use cases for Azure Policy include implementing governance for:
+[Azure Policy](https://learn.microsoft.com/en-us/azure/governance/policy/overview) helps enforce organizational standards and assess compliance at scale.Through its compliance dashboard, Azure policy provides an aggregated view that helps administrators evaluate the overall state of the environment. You have the ability to drill down to the per-resource, per-policy granularity. It also helps bring your resources to compliance through bulk remediation for existing resources and automatic remediation for new resources. Common use cases for Azure Policy include implementing governance for:
 
 - Resource consistency
 - Regulatory compliance
@@ -46,7 +46,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Policy definitions for these common use cases are already available in your Azure environment to help you get started.
 
-Azure Monitoring Agents require a [managed identity](overview) on the monitored Azure Virtual Machines (VMs). This document describes the behavior of a built-in Azure Policy provided by Microsoft that helps ensure a managed identity, needed for these scenarios, is assigned to VMs at scale.
+Azure Monitoring Agents require a [managed identity](overview.md) on the monitored Azure Virtual Machines (VMs). This document describes the behavior of a built-in Azure Policy provided by Microsoft that helps ensure a managed identity, needed for these scenarios, is assigned to VMs at scale.
 
 While using a system-assigned managed identity is possible, when used at scale (for example, for all VMs in a subscription) it results in a substantial number of identities created (and deleted) in Microsoft Entra ID. To avoid this churn of identities, use user-assigned managed identities. They can be created once and shared across multiple VMs.
 
@@ -63,7 +63,7 @@ When executed, the policy takes the following actions:
 
 Note
 
-If the virtual machine already has exactly one user-assigned managed identity assigned, the policy skips assigning the built-in identity to that VM. This behavior makes sure that the policy assignment doesn't break applications that depend on [the default behavior of the token endpoint on Azure Instance Metadata Service (IMDS)](managed-identities-faq#what-identity-will-imds-default-to-if-i-dont-specify-the-identity-in-the-request).
+If the virtual machine already has exactly one user-assigned managed identity assigned, the policy skips assigning the built-in identity to that VM. This behavior makes sure that the policy assignment doesn't break applications that depend on [the default behavior of the token endpoint on Azure Instance Metadata Service (IMDS)](managed-identities-faq.md#what-identity-will-imds-default-to-if-i-dont-specify-the-identity-in-the-request).
 
 There are two scenarios to use the policy:
 

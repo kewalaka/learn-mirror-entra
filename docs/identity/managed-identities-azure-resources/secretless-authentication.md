@@ -65,23 +65,23 @@ Each organization has different needs when it comes to authentication. Microsoft
 - Passkeys (FIDO2)
 - Certificate-based authentication
 
-To learn more, read [Microsoft Entra passwordless sign-in](/en-us/entra/identity/authentication/concept-authentication-passwordless).
+To learn more, read [Microsoft Entra passwordless sign-in](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passwordless).
 
 ## Azure service-to-Azure service (within Azure)
 
-When authenticating between Azure resources (service-to-service authentication), the recommended approach is to use [Managed identities for Azure resources](/en-us/entra/identity/managed-identities-azure-resources/overview). When authenticating and accessing resources across tenants, however, you should set up a managed identity as a federated identity credential on an application.
+When authenticating between Azure resources (service-to-service authentication), the recommended approach is to use [Managed identities for Azure resources](overview.md). When authenticating and accessing resources across tenants, however, you should set up a managed identity as a federated identity credential on an application.
 
 ### Accesses Microsoft Entra protected resources (same tenant)
 
 For scenarios where you need service-to-service authentication between Azure resources and the resources are in the same tenant, managed identities and the `DefaultAzureCredential` class in the Azure Identity client library are the recommended option.
 
-A managed identity is an identity that can be assigned to an Azure compute resource (for example Azure Virtual Machines, Azure Functions, or Azure Kubernetes) or any [Azure service that supports managed identities](/en-us/entra/identity/managed-identities-azure-resources/managed-identities-status). Once a managed identity is assigned on the compute resource, it can be authorized to access downstream dependency resources, such as a storage account, SQL database, Cosmos DB, and so on. Managed identities replace secrets such as access keys or passwords and certificates or other forms of authentication for service-to-service dependencies.
+A managed identity is an identity that can be assigned to an Azure compute resource (for example Azure Virtual Machines, Azure Functions, or Azure Kubernetes) or any [Azure service that supports managed identities](managed-identities-status.md). Once a managed identity is assigned on the compute resource, it can be authorized to access downstream dependency resources, such as a storage account, SQL database, Cosmos DB, and so on. Managed identities replace secrets such as access keys or passwords and certificates or other forms of authentication for service-to-service dependencies.
 
-For more information, read [What are managed identities for Azure resources?](/en-us/entra/identity/managed-identities-azure-resources/overview).
+For more information, read [What are managed identities for Azure resources?](overview.md).
 
 Implement `DefaultAzureCredential` and managed identities in your application to create passwordless connections to Azure services through Microsoft Entra ID and Role Based Access control (RBAC). `DefaultAzureCredential` supports multiple authentication methods and automatically determines which should be used at runtime. This approach enables your app to use different authentication methods in different environments (local dev vs. production) without implementing environment-specific code.
 
-For more info on using `DefaultAzureCredential` and a managed identity in your application, read [Configure secretless connections between Azure apps and services](/en-us/azure/storage/common/multiple-identity-scenarios?toc=%2Fazure%2Fdeveloper%2Fintro%2Ftoc.json&amp;bc=%2Fazure%2Fdeveloper%2Fbreadcrumb%2Ftoc.json&amp;tabs=csharp).
+For more info on using `DefaultAzureCredential` and a managed identity in your application, read [Configure secretless connections between Azure apps and services](https://learn.microsoft.com/en-us/azure/storage/common/multiple-identity-scenarios?toc=%2Fazure%2Fdeveloper%2Fintro%2Ftoc.json&bc=%2Fazure%2Fdeveloper%2Fbreadcrumb%2Ftoc.json&tabs=csharp).
 
 ### Accesses Microsoft Entra protected resources (across tenants)
 
@@ -89,13 +89,13 @@ Managed identities are recommended for scenarios where you need service-to-servi
 
 Azure workloads can now use managed identities as federated identity credentials to securely access Microsoft Entra protected resources across tenants without relying on secrets or certificates.
 
-To learn more, read [Configure an application to trust a managed identity](/en-us/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity).
+To learn more, read [Configure an application to trust a managed identity](../../workload-id/workload-identity-federation-config-app-trust-managed-identity.md).
 
 ## Azure service accesses external or non-Microsoft Entra protected resources
 
 For Azure workloads that authenticate and access resources that aren't protected by Microsoft Entra or Azure services that require a password, secret, key, or certificate for access you can't directly use managed identities. In this case, use Azure Key Vault to store the credentials for the target resource. Use a managed identity from your workload to retrieve the credentials from key vault and access the target resource using the credentials.
 
-For more information, read [Authenticate to Key Vault in code](/en-us/azure/key-vault/general/developers-guide#authenticate-to-key-vault-in-code).
+For more information, read [Authenticate to Key Vault in code](https://learn.microsoft.com/en-us/azure/key-vault/general/developers-guide#authenticate-to-key-vault-in-code).
 
 ## External workload (outside Azure) accesses Microsoft Entra protected resources
 
@@ -103,4 +103,4 @@ When a software workload is running outside of Azure (for example, on-premises d
 
 You use workload identity federation to configure a user-assigned managed identity or app registration in Microsoft Entra ID to trust tokens from an external identity provider (IdP), such as GitHub or Google. Once that trust relationship is created, your external software workload exchanges trusted tokens from the external IdP for access tokens from Microsoft identity platform. Your software workload uses that access token to access the Microsoft Entra protected resources to which the workload has been granted access. You eliminate the maintenance burden of manually managing credentials and eliminates the risk of leaking secrets or having certificates expire.
 
-To learn more, read [Workload identity federation](/en-us/entra/workload-id/workload-identity-federation).
+To learn more, read [Workload identity federation](../../workload-id/workload-identity-federation.md).

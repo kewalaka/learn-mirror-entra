@@ -38,7 +38,7 @@ Microsoft Entra ID Protection prevents identity compromises by detecting identit
 
 Our dashboard helps customers better analyze their security posture, understand how well they're protected, identify vulnerabilities, and perform recommended actions.
 
-[![Screenshot showing the Microsoft Entra ID Protection overview dashboard.](media/id-protection-dashboard/full-dashboard.png)](media/id-protection-dashboard/full-dashboard-expanded.png#lightbox)
+[![Screenshot showing the Microsoft Entra ID Protection overview dashboard.](https://learn.microsoft.com/en-us/entra/id-protection/media/id-protection-dashboard/full-dashboard.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/id-protection-dashboard/full-dashboard-expanded.png#lightbox)
 
 This dashboard empowers organizations with rich insights and actionable recommendations tailored to your tenant. This information provides a better view into your organization’s security posture and lets you enable effective protections accordingly. You have access to key metrics, attack graphics, a map highlighting risky locations, top recommendations to enhance security posture, and recent activities.
 
@@ -48,20 +48,20 @@ To access this dashboard, you need:
 
 - Microsoft Entra ID Free, Microsoft Entra ID P1, or Microsoft Entra ID P2 licenses for your users.
 - Microsoft Entra ID P2 licenses to view a comprehensive list of recommendations and select the recommended action links.
-- Microsoft 365 E5 or Microsoft Enterprise Mobility + Security E5 licenses for some risk detections. For more information, see [What is Microsoft Entra ID Protection?](overview-identity-protection#microsoft-defender).
+- Microsoft 365 E5 or Microsoft Enterprise Mobility + Security E5 licenses for some risk detections. For more information, see [What is Microsoft Entra ID Protection?](overview-identity-protection.md#microsoft-defender).
 
 ## Access the dashboard
 
 You can access the dashboard by:
 
-1. Sign in to the **[Microsoft Entra admin center](https://entra.microsoft.com)** as at least a [Security Reader](../identity/role-based-access-control/permissions-reference#security-reader).
+1. Sign in to the **[Microsoft Entra admin center](https://entra.microsoft.com)** as at least a [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader).
 2. Browse to **ID Protection** &gt; **Dashboard**.
 
 ### Metric cards
 
 As you implement more security measures such as risk-based policies, your tenant protection strengthens. We provide four key metrics to help you understand the effectiveness of the security measures you have in place.
 
-[![Screenshot showing the metric graphs in the dashboard.](media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-metrics.png)](media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-metrics.png)
+[![Screenshot showing the metric graphs in the dashboard.](https://learn.microsoft.com/en-us/entra/id-protection/media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-metrics.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-metrics.png)
 
 | Metric | Metric definition | Refresh frequency | Where to view detail |
 | --- | --- | --- | --- |
@@ -82,13 +82,13 @@ The graphs provide a rolling 12 month window of data.
 
 To help you better understand your risk exposure, our attack graphic displays common identity-based attack patterns detected for your tenant. The attack patterns are represented by MITRE ATT&CK techniques and are determined by our advanced risk detections. For more information, see the section Risk detection type to MITRE attack type mapping.
 
-[![Screenshot showing the attack graphic in the dashboard.](media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-attack-graphic.png)](media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-attack-graphic.png)
+[![Screenshot showing the attack graphic in the dashboard.](https://learn.microsoft.com/en-us/entra/id-protection/media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-attack-graphic.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-attack-graphic.png)
 
 #### What is considered as an attack in Microsoft Entra ID Protection?
 
-An attack is an event where we detect a bad actor attempting to sign-in to your environment. This event triggers a real-time sign-in [risk detection](concept-risk-detection-types) mapped to a corresponding MITRE ATT&CK technique. Refer to the following table for the mapping between Microsoft Entra ID Protection’s real-time sign-in risk detections and attacks as categorized by MITRE ATT&CK techniques.
+An attack is an event where we detect a bad actor attempting to sign-in to your environment. This event triggers a real-time sign-in [risk detection](concept-risk-detection-types.md) mapped to a corresponding MITRE ATT&CK technique. Refer to the following table for the mapping between Microsoft Entra ID Protection’s real-time sign-in risk detections and attacks as categorized by MITRE ATT&CK techniques.
 
-Since the attack graph is only illustrating real-time sign-in risk activity, [risky user activity](concept-identity-protection-risks#user-risk-detections-mapped-to-riskeventtype) isn't included. To visualize risky user activity in your environment, you can go to the [risky users report](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/IdentityProtectionMenuBlade/%7E/RiskyUsers/fromNav/).
+Since the attack graph is only illustrating real-time sign-in risk activity, [risky user activity](concept-identity-protection-risks.md#user-risk-detections-mapped-to-riskeventtype) isn't included. To visualize risky user activity in your environment, you can go to the [risky users report](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/IdentityProtectionMenuBlade/%7E/RiskyUsers/fromNav/).
 
 #### How to interpret the attack graphic?
 
@@ -117,7 +117,7 @@ You can go directly to the risk detections report and filter on **Attack types**
 
 A map is provided to display the geographic location of the risky sign-ins in your tenant. The size of the bubble reflects the volume of the risk sign-ins in at that location. Hovering over the bubble shows a call-out box, providing the country name and number of risky sign-ins from that place.
 
-[![Screenshot showing the map graphic in the dashboard.](media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-map.png)](media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-map.png)
+[![Screenshot showing the map graphic in the dashboard.](https://learn.microsoft.com/en-us/entra/id-protection/media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-map.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-map.png)
 
 It contains the following elements:
 
@@ -136,7 +136,7 @@ It contains the following elements:
 
 Microsoft Entra ID Protection recommendations help customers to configure their environment to increase their security posture. These Recommendations are based on the attacks detected in your tenant over the past 30 days. The recommendations are provided to guide your security staff with recommended actions to take.
 
-[![Screenshot showing recommendations in the dashboard.](media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-recommendations.png)](media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-recommendations.png)
+[![Screenshot showing recommendations in the dashboard.](https://learn.microsoft.com/en-us/entra/id-protection/media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-recommendations.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-recommendations.png)
 
 Common attacks that are seen, like password spray, leaked credentials in your tenant, and mass access to sensitive files can inform you that there was a potential breach. In the previous screenshot, the example **Identity Protection detected at least 20 users with leaked credentials in your tenant** the recommended action in this case would be to create a Conditional Access policy requiring secure password reset on risky users.
 
@@ -157,13 +157,13 @@ Recent Activity provides a summary of recent risk-related activities in your ten
 3. Self-Remediation Activity
 4. New High-Risk Users
 
-[![Screenshot showing recent activities in the dashboard.](media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-recent-activities.png)](media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-recent-activities.png)
+[![Screenshot showing recent activities in the dashboard.](https://learn.microsoft.com/en-us/entra/id-protection/media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-recent-activities.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/id-protection-dashboard/microsoft-entra-id-protection-dashboard-recent-activities.png)
 
 ## Unified risk signals
 
 Microsoft Entra ID Protection provides unified risk signals that aggregate correlated risk signals from Microsoft Entra ID Protection, Microsoft Defender, and other Microsoft security products. Instead of evaluating alerts in isolation, this capability correlates identity-related signals across products and evaluates them together within the same time window to calculate a compounded user risk score.
 
-This requires Microsoft Defender for Identity to be configured. For full details on how unified risk works, how to enable it, and how to troubleshoot common issues, see [Unified risk signals in Microsoft Entra ID Protection](concept-identity-protection-unified-risk).
+This requires Microsoft Defender for Identity to be configured. For full details on how unified risk works, how to enable it, and how to troubleshoot common issues, see [Unified risk signals in Microsoft Entra ID Protection](concept-identity-protection-unified-risk.md).
 
 ## Known issues
 

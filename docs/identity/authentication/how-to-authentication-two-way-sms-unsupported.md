@@ -40,8 +40,8 @@ Email notifications and Service Health notifications (portal toasts) were sent t
 
 ## Required actions
 
-1. Enable the mobile app for your users, if you haven't done so already. For more information, see [Enable mobile app authentication with MFA Server](howto-mfaserver-deploy-mobileapp).
-2. Notify your end users to visit your MFA Server [User portal](howto-mfaserver-deploy-userportal) to activate the mobile app. The [Microsoft Authenticator app](https://www.microsoft.com/en-us/account/authenticator) is the recommended verification option since it's more secure than two-way SMS. For more information, see [It's Time to Hang Up on Phone Transports for Authentication](https://techcommunity.microsoft.com/t5/azure-active-directory-identity/it-s-time-to-hang-up-on-phone-transports-for-authentication/ba-p/1751752).
+1. Enable the mobile app for your users, if you haven't done so already. For more information, see [Enable mobile app authentication with MFA Server](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfaserver-deploy-mobileapp).
+2. Notify your end users to visit your MFA Server [User portal](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfaserver-deploy-userportal) to activate the mobile app. The [Microsoft Authenticator app](https://www.microsoft.com/en-us/account/authenticator) is the recommended verification option since it's more secure than two-way SMS. For more information, see [It's Time to Hang Up on Phone Transports for Authentication](https://techcommunity.microsoft.com/t5/azure-active-directory-identity/it-s-time-to-hang-up-on-phone-transports-for-authentication/ba-p/1751752).
 3. Change the user settings from two-way text message to mobile app as the default method.
 
 ## FAQ
@@ -59,7 +59,7 @@ You should change the user settings by following these steps:
 3. Open the Edit Users dialog.
 4. Change users from Text message to Mobile app.
 
-    ![Screenshot of End Users](media/how-to-authentication-two-way-sms-unsupported/end-users.png)
+    ![Screenshot of End Users](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-two-way-sms-unsupported/end-users.png)
 
 ### Do my users need to take any action? If yes, how?
 

@@ -34,17 +34,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 A centralized identity provider is especially useful for apps that have worldwide users who don't necessarily sign in from the enterprise's network. The Microsoft identity platform authenticates users and provides security tokens, such as access tokens, refresh tokens, and ID tokens. Security tokens allow a client application to access protected resources on a resource server.
 
-- **Access token** - An access token is a security token issued by an authorization server as part of an OAuth 2.0 flow. It contains information about the user and the resource for which the token is intended. The information can be used to access web APIs and other protected resources. Resources validate access tokens to grant access to a client application. For more information, see [Access tokens in the Microsoft identity platform](access-tokens).
-- **Refresh token** - Because access tokens are valid for only a short period of time, authorization servers sometimes issue a refresh token at the same time the access token is issued. The client application can then exchange this refresh token for a new access token when needed. For more information, see [Refresh tokens in the Microsoft identity platform](refresh-tokens).
-- **ID token** - ID tokens are sent to the client application as part of an OpenID Connect flow. They can be sent alongside or instead of an access token. ID tokens are used by the client to authenticate the user. To learn more about how the Microsoft identity platform issues ID tokens, see [ID tokens in the Microsoft identity platform](id-tokens).
+- **Access token** - An access token is a security token issued by an authorization server as part of an OAuth 2.0 flow. It contains information about the user and the resource for which the token is intended. The information can be used to access web APIs and other protected resources. Resources validate access tokens to grant access to a client application. For more information, see [Access tokens in the Microsoft identity platform](access-tokens.md).
+- **Refresh token** - Because access tokens are valid for only a short period of time, authorization servers sometimes issue a refresh token at the same time the access token is issued. The client application can then exchange this refresh token for a new access token when needed. For more information, see [Refresh tokens in the Microsoft identity platform](refresh-tokens.md).
+- **ID token** - ID tokens are sent to the client application as part of an OpenID Connect flow. They can be sent alongside or instead of an access token. ID tokens are used by the client to authenticate the user. To learn more about how the Microsoft identity platform issues ID tokens, see [ID tokens in the Microsoft identity platform](id-tokens.md).
 
-Many enterprise applications use SAML to authenticate users. For information on SAML assertions, see [SAML token reference](reference-saml-tokens).
+Many enterprise applications use SAML to authenticate users. For information on SAML assertions, see [SAML token reference](reference-saml-tokens.md).
 
 ## Validate tokens
 
-It's up to the application for which the token was generated, the web app that signed in the user, or the web API being called to validate the token. The authorization server signs the token with a private key. The authorization server publishes the corresponding public key. To validate a token, the app verifies the signature by using the authorization server public key to validate that the signature was created using the private key. For more information, check out the [Secure applications and APIs by validating claims](/en-us/entra/identity-platform/claims-validation) article.
+It's up to the application for which the token was generated, the web app that signed in the user, or the web API being called to validate the token. The authorization server signs the token with a private key. The authorization server publishes the corresponding public key. To validate a token, the app verifies the signature by using the authorization server public key to validate that the signature was created using the private key. For more information, check out the [Secure applications and APIs by validating claims](claims-validation.md) article.
 
-We recommend you use the supported [Microsoft Authentication Libraries (MSAL)](/en-us/entra/identity-platform/msal-overview) whenever possible. This implements the acquisition, refresh, and validation of tokens for you. It also implements standards-compliant discovery of tenant settings and keys using the tenant’s OpenID well-known discovery document. MSAL supports many different application architectures and platforms including .NET, JavaScript, Java, Python, Android, and iOS.
+We recommend you use the supported [Microsoft Authentication Libraries (MSAL)](msal-overview.md) whenever possible. This implements the acquisition, refresh, and validation of tokens for you. It also implements standards-compliant discovery of tenant settings and keys using the tenant’s OpenID well-known discovery document. MSAL supports many different application architectures and platforms including .NET, JavaScript, Java, Python, Android, and iOS.
 
 Tokens are valid for only a limited amount of time, so the authorization server frequently provides a pair of tokens. An access token is provided, which accesses the application or protected resource. A refresh token is provided, which is used to refresh the access token when the access token is close to expiring.
 
@@ -75,7 +75,7 @@ A claim consists of key-value pairs that provide the following types of informat
 
 ## Token endpoints and issuers
 
-Microsoft Entra ID supports two tenant configurations: A workforce configuration that’s intended for internal use and manages employees and business guests, and a [customer configuration](/en-us/entra/external-id/customers/concept-supported-features-customers) which is optimized for isolating consumers and partners in a restricted external-facing directory. While the underlying identity service is identical for both tenant configurations, the sign in domains and token issuing authority for external tenants is different. This allows applications to keep workforce and external ID workflows separated if needed.
+Microsoft Entra ID supports two tenant configurations: A workforce configuration that’s intended for internal use and manages employees and business guests, and a [customer configuration](../external-id/customers/concept-supported-features-customers.md) which is optimized for isolating consumers and partners in a restricted external-facing directory. While the underlying identity service is identical for both tenant configurations, the sign in domains and token issuing authority for external tenants is different. This allows applications to keep workforce and external ID workflows separated if needed.
 
 Microsoft Entra workforce tenants authenticate at login.microsoftonline.com with tokens issued by *sts.windows.net*. Workforce tenant tokens are interchangeable across tenants and multitenant applications so long as underlying trust relationships permit this interoperability. Microsoft Entra external tenants use endpoints of the form `{tenantname}.ciamlogin.com`. Applications registered to external tenants must be aware of this separation to receive and validate tokens correctly.
 
@@ -87,9 +87,9 @@ Depending on how your client is built, it can use one or several of the authenti
 
 | Flow | Requires | ID token | Access token | Refresh token | Authorization code |
 | --- | --- | --- | --- | --- | --- |
-| [Authorization code flow](v2-oauth2-auth-code-flow) |  | x | x | x | x |
-| [Implicit flow](v2-oauth2-implicit-grant-flow) |  | x | x |  |  |
-| [Hybrid OIDC flow](v2-protocols-oidc#protocol-diagram-access-token-acquisition) |  | x |  |  | x |
-| [Refresh token redemption](v2-oauth2-auth-code-flow#refresh-the-access-token) | Refresh token | x | x | x |  |
-| [On-behalf-of flow](v2-oauth2-on-behalf-of-flow) | Access token | x | x | x |  |
-| [Client credentials](v2-oauth2-client-creds-grant-flow) |  |  | x (App only) |  |  |
+| [Authorization code flow](v2-oauth2-auth-code-flow.md) |  | x | x | x | x |
+| [Implicit flow](v2-oauth2-implicit-grant-flow.md) |  | x | x |  |  |
+| [Hybrid OIDC flow](v2-protocols-oidc.md#protocol-diagram-access-token-acquisition) |  | x |  |  | x |
+| [Refresh token redemption](v2-oauth2-auth-code-flow.md#refresh-the-access-token) | Refresh token | x | x | x |  |
+| [On-behalf-of flow](v2-oauth2-on-behalf-of-flow.md) | Access token | x | x | x |  |
+| [Client credentials](v2-oauth2-client-creds-grant-flow.md) |  |  | x (App only) |  |  |

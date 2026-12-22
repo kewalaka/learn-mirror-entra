@@ -34,13 +34,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure desktop apps that call web APIs - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 This article contains instructions to help you configure the code with the application's coordinates.
 
 ## Prerequisites
 
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
 
@@ -57,7 +57,7 @@ To specify your app type to your app registration, follow these steps:
 
 Note
 
-For [Web Authentication Manager (WAM)](scenario-desktop-acquire-token-wam) apps, no redirect URI is needed in MSAL.
+For [Web Authentication Manager (WAM)](scenario-desktop-acquire-token-wam.md) apps, no redirect URI is needed in MSAL.
 
 ## Enable public client flow
 
@@ -75,11 +75,11 @@ The following Microsoft libraries support desktop apps:
 
 | Language / framework | Project onGitHub | Package | Gettingstarted | Sign in users | Access web APIs | Generally available (GA)*or*Public preview^1^ |
 | --- | --- | --- | --- | --- | --- | --- |
-| Electron | [MSAL Node.js](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node) | [msal-node](https://www.npmjs.com/package/@azure/msal-node) | — | ![Library can request ID tokens for user sign-in.](media/common/yes.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | Public preview |
-| Java | [MSAL4J](https://github.com/AzureAD/microsoft-authentication-library-for-java) | [msal4j](https://mvnrepository.com/artifact/com.microsoft.azure/msal4j) | — | ![Library can request ID tokens for user sign-in.](media/common/yes.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | GA |
-| macOS (Swift/Obj-C) | [MSAL for iOS and macOS](https://github.com/AzureAD/microsoft-authentication-library-for-objc) | [MSAL](https://cocoapods.org/pods/MSAL) | [Tutorial](tutorial-v2-ios) | ![Library can request ID tokens for user sign-in.](media/common/yes.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | GA |
-| UWP | [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet) | [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client) | [Tutorial](tutorial-v2-windows-uwp) | ![Library can request ID tokens for user sign-in.](media/common/yes.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | GA |
-| WPF | [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet) | [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client) | [Tutorial](tutorial-v2-windows-desktop) | ![Library can request ID tokens for user sign-in.](media/common/yes.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | GA |
+| Electron | [MSAL Node.js](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node) | [msal-node](https://www.npmjs.com/package/@azure/msal-node) | — | ![Library can request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | Public preview |
+| Java | [MSAL4J](https://github.com/AzureAD/microsoft-authentication-library-for-java) | [msal4j](https://mvnrepository.com/artifact/com.microsoft.azure/msal4j) | — | ![Library can request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | GA |
+| macOS (Swift/Obj-C) | [MSAL for iOS and macOS](https://github.com/AzureAD/microsoft-authentication-library-for-objc) | [MSAL](https://cocoapods.org/pods/MSAL) | [Tutorial](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-v2-ios) | ![Library can request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | GA |
+| UWP | [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet) | [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client) | [Tutorial](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-v2-windows-uwp) | ![Library can request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | GA |
+| WPF | [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet) | [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client) | [Tutorial](tutorial-v2-windows-desktop.md) | ![Library can request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | GA |
 
 ^1^[Universal License Terms for Online Services](https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all) apply to libraries in *Public preview*.
 
@@ -90,7 +90,7 @@ From a code point of view, desktop applications are public client applications. 
 # [.NET](#tab/dotnet)
 You'll need to build and manipulate MSAL.NET `IPublicClientApplication`.
 
-![IPublicClientApplication](media/scenarios/public-client-application.png)
+![IPublicClientApplication](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/public-client-application.png)
 
 ### Exclusively by code
 
@@ -156,8 +156,8 @@ app = PublicClientApplicationBuilder.Create(clientId)
 
 To learn more about how to configure an MSAL.NET desktop application:
 
-- For a list of all modifiers available on `PublicClientApplicationBuilder`, see the reference documentation [PublicClientApplicationBuilder](/en-us/dotnet/api/microsoft.identity.client.publicclientapplicationbuilder#methods).
-- For a description of all the options exposed in `PublicClientApplicationOptions`, see [PublicClientApplicationOptions](/en-us/dotnet/api/microsoft.identity.client.publicclientapplicationoptions) in the reference documentation.
+- For a list of all modifiers available on `PublicClientApplicationBuilder`, see the reference documentation [PublicClientApplicationBuilder](https://learn.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplicationbuilder#methods).
+- For a description of all the options exposed in `PublicClientApplicationOptions`, see [PublicClientApplicationOptions](https://learn.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplicationoptions) in the reference documentation.
 
 ### Complete example with configuration options
 

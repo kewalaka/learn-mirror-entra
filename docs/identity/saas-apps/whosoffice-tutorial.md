@@ -46,9 +46,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - WhosOffice single sign-on (SSO) enabled subscription.
 
@@ -66,12 +66,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of WhosOffice into Microsoft Entra ID, you need to add WhosOffice from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **WhosOffice** in the search box.
 4. Select **WhosOffice** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for WhosOffice
 
@@ -90,12 +90,12 @@ To configure and test Microsoft Entra SSO with WhosOffice, perform the following
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **WhosOffice** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the edit/pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, enter the values for the following fields:
 
     In the **Reply URL** text box, type a URL using the following pattern: `https://<SUBDOMAIN>.my.whosoffice.com/int/azure/consume.aspx`
@@ -108,41 +108,41 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Reply URL and Sign-on URL. Contact [WhosOffice Client support team](mailto:support@whosoffice.com) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 8. On the **Set up WhosOffice** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure WhosOffice SSO
 
 1. In a different web browser window, sign in to your WhosOffice company site as an administrator
 2. Select **Settings** and select **Company**.
 
-    ![Screenshot shows Company selected from Settings.](media/whosoffice-tutorial/configuration1.png)
+    ![Screenshot shows Company selected from Settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/whosoffice-tutorial/configuration1.png)
 3. Select **Apps/Integrations**.
 4. Select **Microsoft Azure** from the provider dropdown and select **Activate Login Provider**.
 
-    ![Screenshot shows Activate Login Provider selected for Microsoft Azure.](media/whosoffice-tutorial/configuration3.png)
+    ![Screenshot shows Activate Login Provider selected for Microsoft Azure.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/whosoffice-tutorial/configuration3.png)
 5. Upload the downloaded federation metadata file from Azure portal by selecting the **Upload** option.
 
-    ![Screenshot shows the Upload option for a Meta Data file.](media/whosoffice-tutorial/configuration4.png)
+    ![Screenshot shows the Upload option for a Meta Data file.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/whosoffice-tutorial/configuration4.png)
 
 ### Create WhosOffice test user
 
 1. In a different web browser window, sign into WhosOffice website as an administrator.
 2. Select **Settings** and select **Users**.
 
-    ![Screenshot shows Users selected from Settings.](media/whosoffice-tutorial/user1.png)
+    ![Screenshot shows Users selected from Settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/whosoffice-tutorial/user1.png)
 3. Select **Create new User**.
 
-    ![Screenshot shows Create new User selected.](media/whosoffice-tutorial/user2.png)
+    ![Screenshot shows Create new User selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/whosoffice-tutorial/user2.png)
 4. Provide the necessary details of the user as per your organization requirement.
 
-    ![Screenshot shows the new User dialog box where you can enter user data.](media/whosoffice-tutorial/user3.png)
+    ![Screenshot shows the new User dialog box where you can enter user data.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/whosoffice-tutorial/user3.png)
 
 ## Test SSO
 

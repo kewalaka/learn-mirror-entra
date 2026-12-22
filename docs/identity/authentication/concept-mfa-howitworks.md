@@ -38,7 +38,7 @@ Multifactor authentication is a process in which users are prompted during the s
 
 If you only use a password to authenticate a user, it leaves an insecure vector for attack. If the password is weak or has been exposed elsewhere, an attacker could be using it to gain access. When you require a second form of authentication, security is increased because this additional factor isn't something that's easy for an attacker to obtain or duplicate.
 
-![Conceptual image of the various forms of multifactor authentication.](media/concept-mfa-howitworks/methods.png)
+![Conceptual image of the various forms of multifactor authentication.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-mfa-howitworks/methods.png)
 
 Microsoft Entra multifactor authentication works by requiring two or more of the following authentication methods:
 
@@ -54,7 +54,7 @@ Note
 
 The prompt language is determined by browser locale settings. If you use custom greetings but don’t have one for the language identified in the browser locale, English is used by default. Network Policy Server (NPS) will always use English by default, regardless of custom greetings. English is also used by default if the browser locale can't be identified.
 
-![MFA sign-in screen.](media/concept-mfa-howitworks/sign-in-screen.png)
+![MFA sign-in screen.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-mfa-howitworks/sign-in-screen.png)
 
 ## Available verification methods
 
@@ -78,8 +78,8 @@ The following additional forms of verification can be used with Microsoft Entra 
 
 ## How to enable and use Microsoft Entra multifactor authentication
 
-You can use [security defaults](../../fundamentals/security-defaults) in Microsoft Entra tenants to quickly enable Microsoft Authenticator for all users. You can enable Microsoft Entra multifactor authentication to prompt users and groups for additional verification during sign-in.
+You can use [security defaults](../../fundamentals/security-defaults.md) in Microsoft Entra tenants to quickly enable Microsoft Authenticator for all users. You can enable Microsoft Entra multifactor authentication to prompt users and groups for additional verification during sign-in.
 
-For more granular controls, you can use [Conditional Access](../conditional-access/overview) policies to define events or applications that require MFA. These policies can allow regular sign-in when the user is on the corporate network or a registered device but prompt for additional verification factors when the user is remote or on a personal device.
+For more granular controls, you can use [Conditional Access](../conditional-access/overview.md) policies to define events or applications that require MFA. These policies can allow regular sign-in when the user is on the corporate network or a registered device but prompt for additional verification factors when the user is remote or on a personal device.
 
-![Diagram that shows how Conditional Access works to secure the sign-in process.](media/tutorial-enable-azure-mfa/conditional-access-overview.png)
+![Diagram that shows how Conditional Access works to secure the sign-in process.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-azure-mfa/conditional-access-overview.png)

@@ -32,7 +32,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Add add sign-in in your Node/Express.js web app by using Microsoft identity platform - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 In this tutorial, you add sign-in and sign-out logic to your Node/Express web app. This code enables you to sign in users into your customer facing app by in an external tenant or employees in a workforce tenant.
 
@@ -46,7 +46,7 @@ In this tutorial, you:
 
 ## Prerequisites
 
-- Complete the steps in [Tutorial: Set up a Node.js web app to sign in users by using Microsoft identity platform](tutorial-web-app-node-sign-in-prepare-app).
+- Complete the steps in [Tutorial: Set up a Node.js web app to sign in users by using Microsoft identity platform](tutorial-web-app-node-sign-in-prepare-app.md).
 
 ## Create MSAL configuration object
 
@@ -99,7 +99,7 @@ The `msalConfig` object contains a set of configuration options that you use to 
 In your *authConfig.js* file, replace:
 
 - `Enter_the_Application_Id_Here` with the Application (client) ID of the app you registered earlier.
-- `Enter_the_Tenant_Subdomain_Here` and replace it with the external Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details). **This value is required only for external tenant**.
+- `Enter_the_Tenant_Subdomain_Here` and replace it with the external Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details). **This value is required only for external tenant**.
 - `Enter_the_Client_Secret_Here` with the app secret value you copied earlier.
 - `Enter_the_Graph_Endpoint_Here` with the Microsoft Graph API cloud instance that your app will call. Use the value *`https://graph.microsoft.com/`* (include the trailing forward-slash)
 
@@ -154,10 +154,10 @@ Use a custom domain to fully brand the authentication URL. From a user perspecti
 
 Use the following steps to use a custom domain:
 
-1. Use the steps in [Enable custom URL domains for apps in external tenants](../external-id/customers/how-to-custom-url-domain) to enable custom URL domain for your external tenant.
+1. Use the steps in [Enable custom URL domains for apps in external tenants](../external-id/customers/how-to-custom-url-domain.md) to enable custom URL domain for your external tenant.
 2. In your *authConfig.js* file, locate then `auth` object, then:
 
-    1. Update the value of the `authority` property to *https://Enter\_the\_Custom\_Domain\_Here/Enter\_the\_Tenant\_ID\_Here*. Replace `Enter_the_Custom_Domain_Here` with your custom URL domain and `Enter_the_Tenant_ID_Here` with your tenant ID. If you don't have your tenant ID, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    1. Update the value of the `authority` property to *https://Enter\_the\_Custom\_Domain\_Here/Enter\_the\_Tenant\_ID\_Here*. Replace `Enter_the_Custom_Domain_Here` with your custom URL domain and `Enter_the_Tenant_ID_Here` with your tenant ID. If you don't have your tenant ID, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
     2. Add `knownAuthorities` property with a value *[Enter\_the\_Custom\_Domain\_Here]*.
 
 After you make the changes to your *authConfig.js* file, if your custom URL domain is *login.contoso.com*, and your tenant ID is *aaaabbbb-0000-cccc-1111-dddd2222eeee*, then your file should look similar to the following snippet:
@@ -198,7 +198,7 @@ router.get('/', function (req, res, next) {
 module.exports = router;
 ```
 
-The `/` route is the entry point to the application. It renders the *views/index.hbs* view that you created earlier in [Build app UI components](tutorial-web-app-node-sign-in-prepare-app#build-app-ui-components). `isAuthenticated` is a boolean variable that determines what you see in the view.
+The `/` route is the entry point to the application. It renders the *views/index.hbs* view that you created earlier in [Build app UI components](tutorial-web-app-node-sign-in-prepare-app.md#build-app-ui-components). `isAuthenticated` is a boolean variable that determines what you see in the view.
 
 ### Sign in and sign out
 
@@ -435,7 +435,7 @@ The `/` route is the entry point to the application. It renders the *views/index
 - The `login` method handles `/signin` route:
 
     - It initiates sign-in flow by triggering the first leg of auth code flow.
-    - It initializes a [confidential client application](msal-client-applications) instance by using MSAL configuration object, `msalConfig`, that you created earlier.
+    - It initializes a [confidential client application](msal-client-applications.md) instance by using MSAL configuration object, `msalConfig`, that you created earlier.
 
         ```javascript
             const msalInstance = this.getMsalInstance(this.config.msalConfig);
@@ -448,7 +448,7 @@ The `/` route is the entry point to the application. It renders the *views/index
                 return new msal.ConfidentialClientApplication(msalConfig);
             }
         ```
-    - The first leg of auth code flow generates an authorization code request URL, then redirects to that URL to obtain the authorization code. This first leg is implemented in the `redirectToAuthCodeUrl` method. Notice how we use MSALs [getAuthCodeUrl](/en-us/javascript/api/@azure/msal-node/confidentialclientapplication#@azure-msal-node-confidentialclientapplication-getauthcodeurl) method to generate authorization code URL:
+    - The first leg of auth code flow generates an authorization code request URL, then redirects to that URL to obtain the authorization code. This first leg is implemented in the `redirectToAuthCodeUrl` method. Notice how we use MSALs [getAuthCodeUrl](https://learn.microsoft.com/en-us/javascript/api/@azure/msal-node/confidentialclientapplication#@azure-msal-node-confidentialclientapplication-getauthcodeurl) method to generate authorization code URL:
 
         ```javascript
         //...
@@ -465,8 +465,8 @@ The `/` route is the entry point to the application. It renders the *views/index
         ```
 - The `handleRedirect` method handles `/redirect` route:
 
-    - You set this URL as Redirect URI for the web app in the Microsoft Entra admin center earlier in [Quickstart: Sign in users in a sample web app](quickstart-web-app-sign-in?pivots=external&amp;tabs=node-external).
-    - This endpoint implements the second leg of auth code flow uses. It uses the authorization code to request an ID token by using MSAL's [acquireTokenByCode](/en-us/javascript/api/@azure/msal-node/confidentialclientapplication#@azure-msal-node-confidentialclientapplication-acquiretokenbycode) method.
+    - You set this URL as Redirect URI for the web app in the Microsoft Entra admin center earlier in [Quickstart: Sign in users in a sample web app](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-sign-in?pivots=external&tabs=node-external).
+    - This endpoint implements the second leg of auth code flow uses. It uses the authorization code to request an ID token by using MSAL's [acquireTokenByCode](https://learn.microsoft.com/en-us/javascript/api/@azure/msal-node/confidentialclientapplication#@azure-msal-node-confidentialclientapplication-acquiretokenbycode) method.
 
         ```javascript
         //...
@@ -554,7 +554,7 @@ router.get('/id',
 module.exports = router;
 ```
 
-If the user is authenticated, the `/id` route displays ID token claims by using the *views/id.hbs* view. You added this view earlier in [Build app UI components](tutorial-web-app-node-sign-in-prepare-app#build-app-ui-components).
+If the user is authenticated, the `/id` route displays ID token claims by using the *views/id.hbs* view. You added this view earlier in [Build app UI components](tutorial-web-app-node-sign-in-prepare-app.md#build-app-ui-components).
 
 To extract a specific ID token claim, such as *given name*:
 
@@ -579,7 +579,7 @@ const givenName = req.session.account.idTokenClaims.given_name
 At this point, you can test your node web app.
 
 # [Workforce tenant](#tab/workforce-tenant)
-1. Use the steps in [Create a new user](/en-us/entra/fundamentals/how-to-create-delete-users#create-a-new-user) to create a test user in the workforce tenant. If you don't have access to the tenant, ask your tenant admin to create the user for you.
+1. Use the steps in [Create a new user](../fundamentals/how-to-create-delete-users.md#create-a-new-user) to create a test user in the workforce tenant. If you don't have access to the tenant, ask your tenant admin to create the user for you.
 2. To start the server, run the following commands from within the project directory:
 
     ```console
@@ -587,10 +587,10 @@ At this point, you can test your node web app.
     ```
 3. Open your browser, then go to `http://localhost:3000`. You should see the page similar to the following screenshot:
 
-    ![Screenshot of sign in into a node web app.](media/how-to-web-app-node-sample-sign-in/web-app-node-sign-in.png)
+    ![Screenshot of sign in into a node web app.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-web-app-node-sample-sign-in/web-app-node-sign-in.png)
 4. Select **Sign in** to start the sign-in process. The first time you sign in, you're prompted to provide your consent to allow the application to sign you in and access your profile as shown in the following screenshot:
 
-    ![Screenshot displaying user consent screen](media/tutorial-web-app-node-sign-in-sign-out/consent-screen.png)
+    ![Screenshot displaying user consent screen](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-web-app-node-sign-in-sign-out/consent-screen.png)
 
 After you're signed in successfully, you'll be redirected back to the application home page.
 
@@ -603,12 +603,12 @@ After you're signed in successfully, you'll be redirected back to the applicatio
     ```
 3. Open your browser, then go to `http://localhost:3000`. You should see the page similar to the following screenshot:
 
-    ![Screenshot of sign in into a node web app.](media/how-to-web-app-node-sample-sign-in/web-app-node-sign-in.png)
+    ![Screenshot of sign in into a node web app.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-web-app-node-sample-sign-in/web-app-node-sign-in.png)
 4. After the page completes loading, select **Sign in** link. You're prompted to sign in.
 5. On the sign-in page, type your **Email address**, select **Next**, type your **Password**, then select **Sign in**. If you don't have an account, select **No account? Create one** link, which starts the sign-up flow.
 6. If you choose the sign-up option, after filling in your email, one-time passcode, new password and more account details, you complete the whole sign-up flow. You see a page similar to the following screenshot. You see a similar page if you choose the sign-in option.
 
-    ![Screenshot of view ID token claims.](media/how-to-web-app-node-sample-sign-in/web-app-node-view-claims.png)
+    ![Screenshot of view ID token claims.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-web-app-node-sample-sign-in/web-app-node-view-claims.png)
 7. Select **Sign out** to sign the user out of the web app or select **View ID token claims** to view all ID token claims.
 
 ---

@@ -39,7 +39,7 @@ Microsoft Entra Cloud Sync lets you test configuration changes by applying them 
 
 Use this test to validate and verify that the changes you made to the configuration were applied properly and that objects are correctly synchronized to Active Directory.
 
-This article covers on-demand provisioning for configurations that provision from Microsoft Entra ID to Active Directory. If you're looking for information about provisioning from Active Directory to Microsoft Entra ID, see [On-demand provisioning - Active Directory to Microsoft Entra ID](how-to-on-demand-provision).
+This article covers on-demand provisioning for configurations that provision from Microsoft Entra ID to Active Directory. If you're looking for information about provisioning from Active Directory to Microsoft Entra ID, see [On-demand provisioning - Active Directory to Microsoft Entra ID](how-to-on-demand-provision.md).
 
 The following is true for on-demand group provisioning:
 
@@ -50,23 +50,23 @@ The following is true for on-demand group provisioning:
 
 ## Verify a user or group
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 
-    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
+    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
 
 1. Under **Configuration**, select your configuration.
 2. On the left, select **Provision on demand**.
 3. Select the **Users** or **Groups** tab, depending on which object type you want to test.
 
-    [![Screenshot of the Provision on demand page with the Users and Groups tabs.](media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-users-tab.png)](media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-users-tab.png#lightbox)
+    [![Screenshot of the Provision on demand page with the Users and Groups tabs.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-users-tab.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-users-tab.png#lightbox)
 
 Then follow the steps for the object type you selected.
 
 # [Users](#tab/users)
 1. In **Select a user**, search for the user by name, and then select the user.
 
-    [![Screenshot of a user selected on the Users tab of the Provision on demand page.](media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-select-user.png)](media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-select-user.png#lightbox)
+    [![Screenshot of a user selected on the Users tab of the Provision on demand page.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-select-user.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-select-user.png#lightbox)
 2. Select **Provision**.
 
 # [Groups](#tab/groups)
@@ -77,7 +77,7 @@ Then follow the steps for the object type you selected.
 
     Members aren't provisioned automatically. Select the members you want to test, up to five at a time.
 
-    [![Screenshot of a group selected on the Groups tab, with the options for choosing which members to test.](media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-select-group.png)](media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-select-group.png#lightbox)
+    [![Screenshot of a group selected on the Groups tab, with the options for choosing which members to test.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-select-group.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-select-group.png#lightbox)
 3. Select **Provision**.
 
 ---
@@ -89,9 +89,9 @@ The result lists four steps: importing the object, evaluating it against your sc
 A step reports **Success** when it completes, or **Skipped** when there was nothing to do, such as when the object in Active Directory already matches. To run the same test again, select **Retry**. To test a different object, select **Provision another object**.
 
 # [Users](#tab/users)
-[![Screenshot of the on-demand provisioning result for a user, showing the four steps and their status.](media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-user-result.png)](media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-user-result.png#lightbox)
+[![Screenshot of the on-demand provisioning result for a user, showing the four steps and their status.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-user-result.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-user-result.png#lightbox)
 
 # [Groups](#tab/groups)
-[![Screenshot of the on-demand provisioning result for a group, showing the four steps and their status.](media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-group-result.png)](media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-group-result.png#lightbox)
+[![Screenshot of the on-demand provisioning result for a group, showing the four steps and their status.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-group-result.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-on-demand-provision-entra-to-active-directory/provision-on-demand-group-result.png#lightbox)
 
 ---

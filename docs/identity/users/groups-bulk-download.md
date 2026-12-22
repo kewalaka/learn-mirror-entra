@@ -45,13 +45,13 @@ To download all groups in your organization:
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/GroupsManagementMenuBlade) and in the left-hand navigation pane, select the **Groups** tab and then **All groups**.
 
-    ![Screenshot of the Microsoft Entra admin center Groups blade showing the All groups list with column headers and actions.](media/bulk-operations/groups-management-page.png)
+    ![Screenshot of the Microsoft Entra admin center Groups blade showing the All groups list with column headers and actions.](https://learn.microsoft.com/en-us/entra/identity/users/media/bulk-operations/groups-management-page.png)
 2. Select **Download groups**.
 
-    ![Screenshot of the Groups page with the Download groups button highlighted in the toolbar.](media/bulk-operations/download-groups-button.png)
+    ![Screenshot of the Groups page with the Download groups button highlighted in the toolbar.](https://learn.microsoft.com/en-us/entra/identity/users/media/bulk-operations/download-groups-button.png)
 3. Enter a filename and select **Start bulk operation**.
 
-    ![Screenshot of the Download groups dialog prompting for a filename before starting the bulk operation.](media/bulk-operations/download-filename-dialog.png)
+    ![Screenshot of the Download groups dialog prompting for a filename before starting the bulk operation.](https://learn.microsoft.com/en-us/entra/identity/users/media/bulk-operations/download-filename-dialog.png)
 4. A **Success!** notification appears when the job is submitted. The notification says "Bulk operation download groups submission successful. Click on the title for more information."
 5. Select the **Success!** notification title to open the job details, then select the filename to download the CSV file. A **Download successful** notification confirms when the file has been downloaded.
 
@@ -94,10 +94,10 @@ If you experience errors, you can download and view the results file on the **Bu
 
 You can see the status of all of your pending bulk requests in the **Bulk operation results** page.
 
-[![Screenshot that shows the Check status option on the Bulk operation results page.](media/groups-bulk-download/bulk-center.png)](media/groups-bulk-download/bulk-center.png#lightbox)
+[![Screenshot that shows the Check status option on the Bulk operation results page.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-bulk-download/bulk-center.png)](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-bulk-download/bulk-center.png#lightbox)
 
 ## Bulk download service limits
 
 Note
 
-When performing bulk operations, such as import or create, you can encounter a problem if the bulk operation doesn't complete within the hour. To work around this issue, we recommend splitting the number of records processed per batch. For example, before starting an export you could limit the result set by filtering on a group type or user name to reduce the size of the results. By refining your filters, essentially you limit the data returned by the bulk operation. For more information, see [Bulk operations service limitations](../../fundamentals/bulk-operations-service-limitations).
+When performing bulk operations, such as import or create, you can encounter a problem if the bulk operation doesn't complete within the hour. To work around this issue, we recommend splitting the number of records processed per batch. For example, before starting an export you could limit the result set by filtering on a group type or user name to reduce the size of the results. By refining your filters, essentially you limit the data returned by the bulk operation. For more information, see [Bulk operations service limitations](../../fundamentals/bulk-operations-service-limitations.md).

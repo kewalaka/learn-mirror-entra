@@ -46,9 +46,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - An active subscription to Learning Pool LMS with Single Sign-on.
 
@@ -66,12 +66,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Learning Pool LMS into Microsoft Entra ID, you need to add Learning Pool LMS from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Learning Pool LMS** in the search box.
 4. Select **Learning Pool LMS** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Learning Pool LMS
 
@@ -88,21 +88,21 @@ To configure and test Microsoft Entra SSO with Learning Pool LMS, perform the fo
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Learning Pool LMS** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you have **Service Provider metadata file**, perform the following steps:
 
     a. Select **Upload metadata file**.
 
-    ![Upload metadata file](common/upload-metadata.png)
+    ![Upload metadata file](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/upload-metadata.png)
 
     b. Select **folder logo** to select the metadata file and select **Upload**.
 
-    ![choose metadata file](common/browse-upload-metadata.png)
+    ![choose metadata file](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/browse-upload-metadata.png)
 
     c. After the metadata file is successfully uploaded, the **Identifier** value gets auto populated in Basic SAML Configuration section.
 
@@ -113,14 +113,14 @@ Follow these steps to enable Microsoft Entra SSO.
     If the **Identifier** value doesn't get auto populated, then please fill in the value manually according to your requirement.
 6. You must send over at least one attribute which is used to match your Azure Users with the users on Learning Pool LMS. Normally, the default attributes are enough, but in some cases you may need to send over some custom attributes. The following screenshot shows the list of default attributes. Select the **Edit** icon to open the User Attributes dialog and add more attributes if required.
 
-    ![Screenshot shows User Attributes with the Edit icon selected.](common/edit-attribute.png)
+    ![Screenshot shows User Attributes with the Edit icon selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 7. In the **User Claims** section on the **User Attributes** dialog, edit the claims by using **Edit icon** or add the claims by using **Add new claim** to configure SAML token attribute as shown in the image above and perform the following steps:
 
     a. Select **Add new claim** to open the **Manage user claims** dialog.
 
-    ![Screenshot shows User claims with the option to Add new claim.](common/new-save-attribute.png)
+    ![Screenshot shows User claims with the option to Add new claim.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/new-save-attribute.png)
 
-    ![Screenshot shows the Manage user claims dialog box where you can enter the values described.](common/new-attribute-details.png)
+    ![Screenshot shows the Manage user claims dialog box where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/new-attribute-details.png)
 
     b. In the **Name** textbox, type the attribute name shown for that row.
 
@@ -135,13 +135,13 @@ Follow these steps to enable Microsoft Entra SSO.
     g. Select **Save**.
 8. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select the Copy button by the **App Federation Metadata Url** and pass that URL back to the Learning Pool Delivery team.
 
-    ![The Certificate download link](common/copy-metadataurl.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 
 ### Assign a Microsoft Entra user
 
 In this section, you enable an existing Microsoft Entra user to use Azure single sign-on by granting access to Learning Pool LMS.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Learning Pool LMS**.
 3. In the app's overview page, find the **Manage** section and select **Users and groups**.
 4. Select **Add user**, then select **Users and groups** in the **Add Assignment** dialog.

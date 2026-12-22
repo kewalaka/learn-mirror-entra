@@ -36,67 +36,67 @@ Use Microsoft Entra ID to manage user identities and control access to your apps
 
 ## Getting started
 
-![](media/index/entra-id.svg)[What is Microsoft Entra ID?](../fundamentals/what-is-entra)
+![](https://learn.microsoft.com/en-us/entra/identity/media/index/entra-id.svg)[What is Microsoft Entra ID?](../fundamentals/what-is-entra.md)
 Manage user identities and control access to your apps, data, and resources.
 
-![](media/index/authentication.svg)[Authentication](authentication/overview-authentication)
+![](https://learn.microsoft.com/en-us/entra/identity/media/index/authentication.svg)[Authentication](authentication/overview-authentication.md)
 Configure sign-in methods and security features like self-service password reset and multifactor authentication.
 
-![](media/index/enterprise-applications.svg)[Application management](enterprise-apps/what-is-application-management)
+![](https://learn.microsoft.com/en-us/entra/identity/media/index/enterprise-applications.svg)[Application management](enterprise-apps/what-is-application-management.md)
 Develop, add, or connect an app to Microsoft Entra ID and manage access.
 
-![](media/index/role-based-access-control.svg)[Role-based access control](role-based-access-control/custom-overview)
+![](https://learn.microsoft.com/en-us/entra/identity/media/index/role-based-access-control.svg)[Role-based access control](role-based-access-control/custom-overview.md)
 Manage administrator permissions and apply the principle of least privilege using Microsoft Entra role-based access control.
 
-![](media/index/users.svg)[User management](users/directory-overview-user-model)
+![](https://learn.microsoft.com/en-us/entra/identity/media/index/users.svg)[User management](users/directory-overview-user-model.md)
 Manage users and groups, assign licenses, and manage domain names.
 
-![](media/index/conditional-access.svg)[Conditional Access](conditional-access/overview)
+![](https://learn.microsoft.com/en-us/entra/identity/media/index/conditional-access.svg)[Conditional Access](conditional-access/overview.md)
 Control access to resources by enforcing policies based on user, location, device, and more.
 
-![](media/index/devices.svg)[Device identity](devices/overview)
+![](https://learn.microsoft.com/en-us/entra/identity/media/index/devices.svg)[Device identity](devices/overview.md)
 Register and join devices to Microsoft Entra ID for device management and Conditional Access.
 
-![](media/index/hybrid-identity.svg)[Hybrid identity](hybrid/whatis-hybrid-identity)
+![](https://learn.microsoft.com/en-us/entra/identity/media/index/hybrid-identity.svg)[Hybrid identity](hybrid/whatis-hybrid-identity.md)
 Create a user identity that can access both on-premises and cloud resources.
 
-![](media/index/application-provisioning.svg)[Application provisioning](app-provisioning/user-provisioning)
+![](https://learn.microsoft.com/en-us/entra/identity/media/index/application-provisioning.svg)[Application provisioning](app-provisioning/user-provisioning.md)
 Create and manage user identities in applications by provisioning from Microsoft Entra ID.
 
-![](media/index/enterprise-applications.svg)[Application proxy](app-proxy/overview-what-is-app-proxy)
+![](https://learn.microsoft.com/en-us/entra/identity/media/index/enterprise-applications.svg)[Application proxy](app-proxy/overview-what-is-app-proxy.md)
 Provide secure remote access and cloud scale security to your private applications.
 
-![](media/index/managed-identities.svg)[Managed identities for Azure resources](managed-identities-azure-resources/overview)
+![](https://learn.microsoft.com/en-us/entra/identity/media/index/managed-identities.svg)[Managed identities for Azure resources](managed-identities-azure-resources/overview.md)
 Create an application identity that can connect to resources using Microsoft Entra authentication.
 
-![](media/index/enterprise-applications.svg)[Application integration](saas-apps/tutorial-list)
+![](https://learn.microsoft.com/en-us/entra/identity/media/index/enterprise-applications.svg)[Application integration](saas-apps/tutorial-list.md)
 Integrate cloud-enabled, software as a service (SaaS) apps with Microsoft Entra ID.
 
-![](media/index/monitoring-health.svg)[Monitoring and health](monitoring-health/overview-monitoring-health)
+![](https://learn.microsoft.com/en-us/entra/identity/media/index/monitoring-health.svg)[Monitoring and health](monitoring-health/overview-monitoring-health.md)
 Use logs and reports to determine usage of your apps and services, detect risks, and troubleshoot issues.
 
-![](media/index/multitenant-organizations.svg)[Multitenant organizations](multi-tenant-organizations/overview)
+![](https://learn.microsoft.com/en-us/entra/identity/media/index/multitenant-organizations.svg)[Multitenant organizations](multi-tenant-organizations/overview.md)
 Collaborate across tenants within your organization.
 
-![](media/index/domain-services.svg)[Domain services](domain-services/overview)
+![](https://learn.microsoft.com/en-us/entra/identity/media/index/domain-services.svg)[Domain services](domain-services/overview.md)
 Move legacy apps to managed domains in the cloud while preserving user accounts, groups, and access.
 
-![](media/index/domain-services.svg)[Tenant governance](../id-governance/tenant-governance/overview)
+![](https://learn.microsoft.com/en-us/entra/identity/media/index/domain-services.svg)[Tenant governance](../id-governance/tenant-governance/overview.md)
 Discover related tenants, manage cross-tenant governance relationships, monitor tenant configuration and secure tenant creation.
 
-![](media/index/azure-ad-b2c.svg)[Azure Active Directory B2C](/en-us/azure/active-directory-b2c/)
+![](https://learn.microsoft.com/en-us/entra/identity/media/index/azure-ad-b2c.svg)[Azure Active Directory B2C](https://learn.microsoft.com/en-us/azure/active-directory-b2c/)
 Business to consumers identity and access management for your app.
 
 ## Resources
 
-[Microsoft Entra ID training](/en-us/training/browse/?resource_type=module&amp;expanded=entra&amp;products=entra-id)
+[Microsoft Entra ID training](https://learn.microsoft.com/en-us/training/browse/?resource_type=module&expanded=entra&products=entra-id)
 Learn more about Microsoft Entra ID with step-by-step guidance.
 
-[What's new in Microsoft Entra ID](../fundamentals/whats-new)
+[What's new in Microsoft Entra ID](../fundamentals/whats-new.md)
 Learn about recent developments in Microsoft Entra ID.
 
-[New name for Azure AD](../fundamentals/new-name)
+[New name for Azure AD](../fundamentals/new-name.md)
 Learn more about the new name, what the change means, and how it affects you.
 
-[Secure your organization's identities](../fundamentals/configure-security)
+[Secure your organization's identities](../fundamentals/configure-security.md)
 Security recommendation to protect your identities.

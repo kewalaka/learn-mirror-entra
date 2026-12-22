@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Troubleshoot the Global Secure Access mobile client with Health check utility - Global Secure Access
 
-This article's troubleshooting guidance is for the [Global Secure Access](/en-us/entra/global-secure-access/overview-what-is-global-secure-access) mobile client, using the health check utility in [Microsoft Defender](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-defender-service-description).
+This article's troubleshooting guidance is for the [Global Secure Access](overview-what-is-global-secure-access.md) mobile client, using the health check utility in [Microsoft Defender](https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-defender-service-description).
 
 The Global Secure Access mobile client health check utility helps you understand if a device can communicate with the Global Secure Access service and tunnel traffic. The health check has a single view for device compliance, local network configuration, and policy service readiness signals. When required conditions are met, the health check utility reports a healthy state and traffic forwarding functions as expected.
 
@@ -49,17 +49,17 @@ Review the Global Secure Access client health check on a mobile client.
 
 In the healthy state in health check, green check marks appear under **Device Checks** and network-as-as-service **(Naas) Policy**.
 
-![Screenshot of the health check utility.](media/troubleshoot-global-secure-access-mobile-client-health-check-utility/health-check.png)
+![Screenshot of the health check utility.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-mobile-client-health-check-utility/health-check.png)
 
 When the **X** symbol appears, the state is unhealthy and troubleshooting is recommended. After you complete a fix for a failed result, refresh the health check utility to view updated results. To learn about specific remediation scenarios, use the information in the following sections.
 
 Note
 
-If attempts fail to fix the results, contact [Microsoft Support](/en-us/services-hub/unified/support/contact-support).
+If attempts fail to fix the results, contact [Microsoft Support](https://learn.microsoft.com/en-us/services-hub/unified/support/contact-support).
 
 ## Device compliant
 
-Your organization might use [Microsoft Intune](/en-us/intune/intune-service/fundamentals/what-is-intune) to define device compliance policies, and [Microsoft Entra Conditional Access](/en-us/entra/identity/conditional-access/) policies to enforce the requirement to use Global Secure Access applications. Therefore, the device fails this test if it doesn't meet compliance criteria.
+Your organization might use [Microsoft Intune](https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/what-is-intune) to define device compliance policies, and [Microsoft Entra Conditional Access](../identity/conditional-access/index.md) policies to enforce the requirement to use Global Secure Access applications. Therefore, the device fails this test if it doesn't meet compliance criteria.
 
 To remediate device compliant errors:
 
@@ -74,8 +74,8 @@ To remediate device compliant errors:
 
 In the [Microsoft Intune admin center](https://intune.microsoft.com/), confirm the following criteria:
 
-1. Device enrollment: [Enroll the device in Intune](/en-us/intune/intune-service/fundamentals/deployment-guide-enrollment)
-2. Device compliance: If not, open the **Company portal** app and [resolve compliance issues](/en-us/intune/intune-service/user-help/check-device-access-windows-cpapp).
+1. Device enrollment: [Enroll the device in Intune](https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/deployment-guide-enrollment)
+2. Device compliance: If not, open the **Company portal** app and [resolve compliance issues](https://learn.microsoft.com/en-us/intune/intune-service/user-help/check-device-access-windows-cpapp).
 
     Note
 
@@ -84,7 +84,7 @@ In the [Microsoft Intune admin center](https://intune.microsoft.com/), confirm t
 4. After remediation, restart the Global Secure Access client: Toggle it **Off** and **On** in Microsoft Defender.
 5. Restart the device.
 
-    ![Screenshot of on and off options.](media/troubleshoot-global-secure-access-mobile-client-health-check-utility/on-off.png)
+    ![Screenshot of on and off options.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-mobile-client-health-check-utility/on-off.png)
 
 ### Bring-your-own-device scenarios
 
@@ -104,7 +104,7 @@ In Microsoft Defender:
 
     After remediation, restart the Global Secure Access client: Toggle it **Off** and **On** in Microsoft Defender.
 
-You can learn to [monitor results of your Intune device-compliance policies](/en-us/intune/intune-service/protect/compliance-policy-monitor).
+You can learn to [monitor results of your Intune device-compliance policies](https://learn.microsoft.com/en-us/intune/intune-service/protect/compliance-policy-monitor).
 
 ### Private DNS setting disabled
 
@@ -124,7 +124,7 @@ Manual proxy interferes with Global Secure Access traffic routing. For instance,
 3. Scroll down to HTTP Proxy, and select **Configure Proxy**.
 4. Select **Off**. Select **Automatic** if required by the environment for proxy autoconfiguration (PAC).
 
-    ![Screenshot of Configure Proxy dialog.](media/troubleshoot-global-secure-access-mobile-client-health-check-utility/configure-proxy.png)
+    ![Screenshot of Configure Proxy dialog.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-mobile-client-health-check-utility/configure-proxy.png)
 
     Note
 
@@ -158,7 +158,7 @@ Note
 
 After remediation, restart the Global Secure Access client: Toggle it **Off** and **On** in Microsoft Defender. Restart the device.
 
-![Screenshot of on and off options.](media/troubleshoot-global-secure-access-mobile-client-health-check-utility/on-off.png)
+![Screenshot of on and off options.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-mobile-client-health-check-utility/on-off.png)
 
 ## Diagnostic URLs in forwarding profile
 
@@ -170,17 +170,17 @@ Break-glass mode prevents the Global Secure Access client from tunneling network
 
 Enable the client to acquire traffic and tunnel traffic to the Global Secure Access service.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md).
 2. Browse to **Global Secure Access**
 3. Select **Connect**.
 4. Select **Traffic forwarding**.
 5. Enable at least one traffic profile.
 6. In about an hour, Global Secure Access receives the updated forwarding profile.
 
-    ![Screenshot of profile options for traffic, private access, and internet access.](media/troubleshoot-global-secure-access-mobile-client-health-check-utility/profile-options.png)
+    ![Screenshot of profile options for traffic, private access, and internet access.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-mobile-client-health-check-utility/profile-options.png)
 
     Note
 
     In addition to health check status indicators, a generic **Something went wrong** error can appear for device registration problems. To resolve, update the device to the latest OS version. Then, navigate to **Microsoft Defender**, then **Global Secure Access**. Toggle the Global Secure Access client **Off** then **On**.
 
-    ![Screenshot of on and off options.](media/troubleshoot-global-secure-access-mobile-client-health-check-utility/on-off.png)
+    ![Screenshot of on and off options.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-mobile-client-health-check-utility/on-off.png)

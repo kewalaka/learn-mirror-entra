@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Pulse Secure Virtual Traffic Manager single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Pulse Secure Virtual Traffic Manager into Microsoft Entra ID, you need to add Pulse Secure Virtual Traffic Manager from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Pulse Secure Virtual Traffic Manager** in the search box.
 4. Select **Pulse Secure Virtual Traffic Manager** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Pulse Secure Virtual Traffic Manager
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with Pulse Secure Virtual Traffic Mana
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Pulse Secure Virtual Traffic Manager** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Sign on URL** text box, type a URL using the following pattern: `https://<PUBLISHED VIRTUAL SERVER FQDN>/saml/consume`
@@ -106,14 +106,14 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Sign on URL,Reply URL and Identifier. Contact [Pulse Secure Virtual Traffic Manager Client support team](mailto:support@pulsesecure.net) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Pulse Secure Virtual Traffic Manager** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Pulse Secure Virtual Traffic Manager SSO
 
@@ -123,11 +123,11 @@ This section covers the configuration needed to enable Microsoft Entra SAML auth
 
 a. Go to the **Pulse Virtual Traffic Manager Appliance Admin UI &gt; Catalog &gt; SAML &gt; Trusted Identity Providers Catalog** page and select **Edit**.
 
-![saml catalogs page](media/pulse-secure-virtual-traffic-manager-tutorial/saml-catalogs.png)
+![saml catalogs page](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/pulse-secure-virtual-traffic-manager-tutorial/saml-catalogs.png)
 
 b. Add the details for the new SAML Trusted Identity Provider, copying the information from the Microsoft Entra Enterprise application under the Single sign-on settings page and then select **Create New Trusted Identity Provider**.
 
-![Create New Trusted Identity Provider](media/pulse-secure-virtual-traffic-manager-tutorial/identity-provider.png)
+![Create New Trusted Identity Provider](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/pulse-secure-virtual-traffic-manager-tutorial/identity-provider.png)
 
 - In the **Name** textbox, enter a name for the trusted identity provider.
 - In the **Entity\_id** textbox, enter the **Microsoft Entra Identifier** value which you copied previously.
@@ -136,30 +136,30 @@ b. Add the details for the new SAML Trusted Identity Provider, copying the infor
 
 c. Verify that the new SAML Identity Provider was successfully created.
 
-![Verify Trusted Identity Provider](media/pulse-secure-virtual-traffic-manager-tutorial/verify-identity-provider.png)
+![Verify Trusted Identity Provider](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/pulse-secure-virtual-traffic-manager-tutorial/verify-identity-provider.png)
 
 ### Configure the Virtual Server to use Microsoft Entra authentication
 
 a. Go to the **Pulse Virtual Traffic Manager Appliance Admin UI &gt; Services &gt; Virtual Servers** page and select **Edit** next to the previously created Virtual server.
 
-![Virtual Servers edit](media/pulse-secure-virtual-traffic-manager-tutorial/virtual-servers.png)
+![Virtual Servers edit](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/pulse-secure-virtual-traffic-manager-tutorial/virtual-servers.png)
 
 b. In the **Authentication** section, select **Edit**.
 
-![Authentication section](media/pulse-secure-virtual-traffic-manager-tutorial/authentication.png)
+![Authentication section](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/pulse-secure-virtual-traffic-manager-tutorial/authentication.png)
 
 c. Configure the following authentication settings for the virtual server:
 
 1. Authentication -
 
-    ![authentication settings for virtual server](media/pulse-secure-virtual-traffic-manager-tutorial/authentication-1.png)
+    ![authentication settings for virtual server](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/pulse-secure-virtual-traffic-manager-tutorial/authentication-1.png)
 
     a. In the **Auth!type**, select **SAML Service Provider**.
 
     b. In the **Auth!verbose**, set to “Yes” to troubleshoot any authentication issues, otherwise, leave default as “No”.
 2. Authentication Session Management -
 
-    ![Authentication Session Management](media/pulse-secure-virtual-traffic-manager-tutorial/authentication-session.png)
+    ![Authentication Session Management](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/pulse-secure-virtual-traffic-manager-tutorial/authentication-session.png)
 
     a. For **Auth!session!cookie\_name**, leave default as “VS\_SamlSP\_Auth”.
 
@@ -170,7 +170,7 @@ c. Configure the following authentication settings for the virtual server:
     d. In **auth!session!cookie\_attributes**, change to “HTTPOnly”.
 3. SAML Service Provider -
 
-    ![SAML Service Provider](media/pulse-secure-virtual-traffic-manager-tutorial/service-provider.png)
+    ![SAML Service Provider](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/pulse-secure-virtual-traffic-manager-tutorial/service-provider.png)
 
     a. In the **auth!saml!sp\_entity\_id** textbox, set to the same URL used as the Microsoft Entra Single sign-on configuration Identifier (Entity ID). Like `https://pulseweb.labb.info/saml/metadata`.
 

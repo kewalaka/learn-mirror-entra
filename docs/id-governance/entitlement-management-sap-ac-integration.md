@@ -50,7 +50,7 @@ The Microsoft Entra SAP AC integration is currently in PREVIEW. See the [Supplem
 
 ## How the integration works
 
-The [SAP Identity Access Governance (IAG) integration](entitlement-management-sap-integration) and SAP AC integration use different connectivity paths. The SAP IAG integration connects through SAP Cloud Identity Services, while the SAP AC integration reaches your on-premises SAP AC system through SAP BTP. The SAP AC request path is:
+The [SAP Identity Access Governance (IAG) integration](entitlement-management-sap-integration.md) and SAP AC integration use different connectivity paths. The SAP IAG integration connects through SAP Cloud Identity Services, while the SAP AC integration reaches your on-premises SAP AC system through SAP BTP. The SAP AC request path is:
 
 **Microsoft Entra ID Governance entitlement management → SAP BTP Integration Suite (iFlows) → SAP Cloud Connector → on-premises SAP AC**
 
@@ -62,9 +62,9 @@ The [SAP Identity Access Governance (IAG) integration](entitlement-management-sa
 
 ## License requirements
 
-This feature requires Microsoft Entra ID Governance or Microsoft Entra Suite subscriptions, for your organization's users. Some capabilities, within this feature, may operate with a Microsoft Entra ID P2 subscription. For more information, see the articles of each capability for more details. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+This feature requires Microsoft Entra ID Governance or Microsoft Entra Suite subscriptions, for your organization's users. Some capabilities, within this feature, may operate with a Microsoft Entra ID P2 subscription. For more information, see the articles of each capability for more details. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 ## Prerequisites
 
@@ -86,7 +86,7 @@ The SAP AC system must also be available in SAP AC as a target or managed connec
 ### Microsoft prerequisites
 
 - A Microsoft Entra ID Governance license, Microsoft Entra Suite license, or Microsoft Entra ID Governance step-up.
-- One of the following administrator roles: [Global Administrator](../identity/role-based-access-control/permissions-reference#global-administrator) or [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+- One of the following administrator roles: [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) or [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 - An **Azure subscription** that contains an **Azure Key Vault** used to store the SAP BTP client secret.
 
 ## Step 1: Prepare SAP AC
@@ -199,13 +199,13 @@ You use these values when you create the Microsoft Entra connector in Step 6.
 
 Microsoft Entra reads the SAP BTP client secret from an Azure Key Vault rather than storing it in the connector.
 
-1. [Create an Azure Key Vault](/en-us/azure/key-vault/general/quick-create-portal) (or use an existing one) in your Azure subscription.
+1. [Create an Azure Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/general/quick-create-portal) (or use an existing one) in your Azure subscription.
 2. Under **Settings** &gt; **Networking**, select **Allow public access from all networks**.
 
     Note
 
     The preview connector requires public network access on the Key Vault. Private endpoints and selected-network configurations aren't supported for the preview.
-3. [Add a secret](/en-us/azure/key-vault/secrets/quick-create-portal) whose value is the `clientsecret` from your SAP BTP service key. Record the **subscription**, **Key Vault name**, and **secret name**.
+3. [Add a secret](https://learn.microsoft.com/en-us/azure/key-vault/secrets/quick-create-portal) whose value is the `clientsecret` from your SAP BTP service key. Record the **subscription**, **Key Vault name**, and **secret name**.
 
 ### Assign Key Vault permissions
 
@@ -258,21 +258,21 @@ Catalog administrators can now add SAP AC business roles to entitlement manageme
 ## Step 7: Add SAP business roles to a catalog
 
 1. In the Microsoft Entra admin center, browse to **ID Governance** &gt; **Entitlement management** &gt; **Catalogs**.
-2. [Create a new catalog](entitlement-management-catalog-create) or open an existing one.
+2. [Create a new catalog](entitlement-management-catalog-create.md) or open an existing one.
 3. On the catalog's **Resources** tab, select **+ Add resource** &gt; **External Resources**.
 4. Select the **SAP AC** connector you configured, then select the SAP AC Access Rights to add.
 5. Save the resource selection.
 
 ## Step 8: Create an access package with SAP business roles
 
-1. In the catalog, open the **Access packages** tab and select **New access package**. Enter the [basic information](entitlement-management-access-package-create#configure-basics).
+1. In the catalog, open the **Access packages** tab and select **New access package**. Enter the [basic information](entitlement-management-access-package-create.md#configure-basics).
 2. On the **Resource roles** tab, select **SAP AC** and choose the business roles to include.
 3. On the **Requests** tab, configure who can request the package and the request policy. For end-to-end testing, configure the policy so that **Microsoft Entra approval isn't required** (SAP AC is the approval authority).
-4. Complete the remaining tabs and select **Create**. For more information, see [Create an access package in entitlement management](entitlement-management-access-package-create).
+4. Complete the remaining tabs and select **Create**. For more information, see [Create an access package in entitlement management](entitlement-management-access-package-create.md).
 
 ## Test the integration
 
-1. As an Identity Governance Administrator, [directly assign a test user](entitlement-management-access-package-assignments#directly-assign-an-identity) to the access package, or have the user [request it](entitlement-management-request-access) from the My Access portal.
+1. As an Identity Governance Administrator, [directly assign a test user](entitlement-management-access-package-assignments.md#directly-assign-an-identity) to the access package, or have the user [request it](entitlement-management-request-access.md) from the My Access portal.
 2. Confirm that the request appears in SAP AC.
 3. Approve (or deny) the request in SAP AC. The preview demonstrates a two-level approval in SAP AC.
 4. If approved, verify that the role is provisioned in SAP AC and that the assignment status in Microsoft Entra updates to **Delivered**.

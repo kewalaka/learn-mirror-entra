@@ -36,11 +36,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure the admin consent workflow - Microsoft Entra ID
 
-In this article, you learn how to configure the admin consent workflow to enable users to request access to applications that require admin consent. You enable the ability to make requests by using an admin consent workflow. For more information on consenting to applications, see [User and admin consent](user-admin-consent-overview).
+In this article, you learn how to configure the admin consent workflow to enable users to request access to applications that require admin consent. You enable the ability to make requests by using an admin consent workflow. For more information on consenting to applications, see [User and admin consent](user-admin-consent-overview.md).
 
 The admin consent workflow gives admins a secure way to grant access to applications that require admin approval. When a user tries to access an application but is unable to provide consent, they can send a request for admin approval. The request is sent via email to admins who are designated as reviewers. A reviewer takes action on the request, and the user is notified of the action.
 
-To approve requests, a reviewer must have the [permissions required](grant-admin-consent#prerequisites) to grant admin consent for the application requested. Simply designating them as a reviewer doesn't elevate their privileges.
+To approve requests, a reviewer must have the [permissions required](grant-admin-consent.md#prerequisites) to grant admin consent for the application requested. Simply designating them as a reviewer doesn't elevate their privileges.
 
 ## Prerequisites
 
@@ -57,11 +57,11 @@ Microsoft recommends that you use roles with the fewest permissions. This practi
 
 To enable the admin consent workflow and choose reviewers:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Consent and permissions** &gt; **Admin consent settings**.
 3. Under **Admin consent requests**, select **Yes** for **Users can request admin consent to apps they are unable to consent to** .
 
-    ![Screenshot of configure admin consent workflow settings.](media/configure-admin-consent-workflow/enable-admin-consent-workflow.png)
+    ![Screenshot of configure admin consent workflow settings.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/configure-admin-consent-workflow/enable-admin-consent-workflow.png)
 4. Configure the following settings:
 
     - **Who can review admin consent requests** - Select users, groups, or roles that are designated as reviewers for admin consent requests. Reviewers can view, block, or deny admin consent requests, but only Global Administrators can approve admin consent requests for apps requesting for Microsoft Graph app roles (application permissions). People designated as reviewers can view incoming requests in the **My Pending** tab after they're set as reviewers. Any new reviewers aren't able to act on existing or expired admin consent requests.
@@ -76,4 +76,4 @@ You can add or remove reviewers for this workflow by modifying the **Who can rev
 
 ## Configure the admin consent workflow using Microsoft Graph
 
-To configure the admin consent workflow programmatically, use the [Update adminConsentRequestPolicy](/en-us/graph/api/adminconsentrequestpolicy-update) API in Microsoft Graph.
+To configure the admin consent workflow programmatically, use the [Update adminConsentRequestPolicy](https://learn.microsoft.com/en-us/graph/api/adminconsentrequestpolicy-update) API in Microsoft Graph.

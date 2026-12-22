@@ -39,19 +39,19 @@ This article describes how to configure a Microsoft Entra application to trust a
 ## Prerequisites
 
 - An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- This Azure account must have permissions to [update application credentials](../identity/role-based-access-control/custom-available-permissions#microsoftdirectoryapplicationscredentialsupdate). Any of the following Microsoft Entra roles include the required permissions:
-    - [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Application Developer](../identity/role-based-access-control/permissions-reference#application-developer)
-    - [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-- An understanding of the concepts in [managed identities for Azure resources](/en-us/entra/identity/managed-identities-azure-resources/overview).
-- [A user-assigned managed identity](/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-azp#create-a-user-assigned-managed-identity) assigned to the Azure compute resource (for example, a virtual machine or Azure App Service) that hosts your workload.
-- An [app registration](../identity-platform/quickstart-register-app)in Microsoft Entra ID. This app registration must belong to the same tenant as the managed identity
-    - If you need to access resources in another tenant, your app registration must be a multitenant application and provisioned into the other tenant. Learn about [how to add a multitenant app in other tenants](/en-us/entra/identity/enterprise-apps/grant-admin-consent).
-- The app registration must have access granted to Microsoft Entra protected resources (for example, Azure, Microsoft Graph, Microsoft 365, etc.). This access can be granted through [API permissions](../identity-platform/quickstart-configure-app-access-web-apis#add-permissions-to-access-microsoft-graph) or [delegated permissions](../identity-platform/quickstart-configure-app-access-web-apis#delegated-permission-to-microsoft-graph).
+- This Azure account must have permissions to [update application credentials](../identity/role-based-access-control/custom-available-permissions.md#microsoftdirectoryapplicationscredentialsupdate). Any of the following Microsoft Entra roles include the required permissions:
+    - [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator)
+    - [Application Developer](../identity/role-based-access-control/permissions-reference.md#application-developer)
+    - [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator)
+- An understanding of the concepts in [managed identities for Azure resources](../identity/managed-identities-azure-resources/overview.md).
+- [A user-assigned managed identity](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-azp#create-a-user-assigned-managed-identity) assigned to the Azure compute resource (for example, a virtual machine or Azure App Service) that hosts your workload.
+- An [app registration](../identity-platform/quickstart-register-app.md)in Microsoft Entra ID. This app registration must belong to the same tenant as the managed identity
+    - If you need to access resources in another tenant, your app registration must be a multitenant application and provisioned into the other tenant. Learn about [how to add a multitenant app in other tenants](../identity/enterprise-apps/grant-admin-consent.md).
+- The app registration must have access granted to Microsoft Entra protected resources (for example, Azure, Microsoft Graph, Microsoft 365, etc.). This access can be granted through [API permissions](../identity-platform/quickstart-configure-app-access-web-apis.md#add-permissions-to-access-microsoft-graph) or [delegated permissions](../identity-platform/quickstart-configure-app-access-web-apis.md#delegated-permission-to-microsoft-graph).
 
 ## Important considerations and restrictions
 
-To create, update, or delete a federated identity credential, the account performing the action must have the [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator), [Application Developer](../identity/role-based-access-control/permissions-reference#application-developer), [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator), or Application Owner role. The [microsoft.directory/applications/credentials/update permission](../identity/role-based-access-control/custom-available-permissions#microsoftdirectoryapplicationscredentialsupdate) is required to update a federated identity credential.
+To create, update, or delete a federated identity credential, the account performing the action must have the [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator), [Application Developer](../identity/role-based-access-control/permissions-reference.md#application-developer), [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator), or Application Owner role. The [microsoft.directory/applications/credentials/update permission](../identity/role-based-access-control/custom-available-permissions.md#microsoftdirectoryapplicationscredentialsupdate) is required to update a federated identity credential.
 
 A maximum of 20 federated identity credentials can be added to an application or user-assigned managed identity.
 
@@ -88,7 +88,7 @@ In this section, you'll configure a federated identity credential on an existing
 3. Under **Manage**, select **Certificates & secrets**.
 4. Select the Federated credentials tab and select **Add credential**.
 
-    ![Screenshot of the certificates and secrets pane of the Microsoft Entra admin center with the federated credentials tab highlighted.](media/workload-identity-federation-config-app-trust-managed-identity/select-federated-credential.png)
+    ![Screenshot of the certificates and secrets pane of the Microsoft Entra admin center with the federated credentials tab highlighted.](https://learn.microsoft.com/en-us/entra/workload-id/media/workload-identity-federation-config-app-trust-managed-identity/select-federated-credential.png)
 5. From the **Federated credential scenario** dropdown, select **Managed Identity** and fill in the values according to the following table:
 
     | Field | Description | Example |
@@ -98,7 +98,7 @@ In this section, you'll configure a federated identity credential on an existing
     | Description (Optional) | A user-provided description of the federated identity credential. | *Trust the workloads UAMI as a credential to my App* |
     | Audience | The audience value that must appear in the external token. | Must be set to one of the following values: • **Entra ID Global Service**: *api://AzureADTokenExchange*• **Entra ID for US Government**: *api://AzureADTokenExchangeUSGov*• **Entra ID China operated by 21Vianet**: *api://AzureADTokenExchangeChina* |
 
-    ![Screenshot of the credential window in the Microsoft Entra admin center.](media/workload-identity-federation-config-app-trust-managed-identity/add-credential.png)
+    ![Screenshot of the credential window in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/workload-id/media/workload-identity-federation-config-app-trust-managed-identity/add-credential.png)
 
 # [Azure CLI](#tab/azure-cli)
 Open a terminal in your preferred IDE and run the following command to create a federated identity credential on your app.
@@ -409,7 +409,7 @@ In **Microsoft.Identity.Web**, you can set the `ClientCredentials` section in yo
 
 ### MSAL (.NET)
 
-In **MSAL**, you can use the [ManagedClientApplication](/en-us/entra/msal/dotnet/advanced/managed-identity) class to acquire a Managed Identity token. This token can then be used as a client assertion when constructing a confidential client application.
+In **MSAL**, you can use the [ManagedClientApplication](https://learn.microsoft.com/en-us/entra/msal/dotnet/advanced/managed-identity) class to acquire a Managed Identity token. This token can then be used as a client assertion when constructing a confidential client application.
 
 ```csharp
 using Microsoft.Identity.Client;

@@ -34,12 +34,12 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 There are two representations of applications in Microsoft Entra ID:
 
-- [Application objects](app-objects-and-service-principals#application-object) - Although there are exceptions, application objects can be considered the definition of an application.
-- [Service principals](app-objects-and-service-principals#service-principal-object) - Can be considered an instance of an application. Service principals generally reference an application object, and one application object can be referenced by multiple service principals across directories.
+- [Application objects](app-objects-and-service-principals.md#application-object) - Although there are exceptions, application objects can be considered the definition of an application.
+- [Service principals](app-objects-and-service-principals.md#service-principal-object) - Can be considered an instance of an application. Service principals generally reference an application object, and one application object can be referenced by multiple service principals across directories.
 
 ## What are application objects and where do they come from?
 
-You can manage [application objects](app-objects-and-service-principals#application-object) in the Microsoft Entra admin center through the [App registrations](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade) experience. Application objects describe the application to Microsoft Entra ID and can be considered the definition of the application, allowing the service to know how to issue tokens to the application based on its settings. The application object will only exist in its home directory, even if it's a multi-tenant application supporting service principals in other directories. The application object may include (but not limited to) any of the following:
+You can manage [application objects](app-objects-and-service-principals.md#application-object) in the Microsoft Entra admin center through the [App registrations](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade) experience. Application objects describe the application to Microsoft Entra ID and can be considered the definition of the application, allowing the service to know how to issue tokens to the application based on its settings. The application object will only exist in its home directory, even if it's a multi-tenant application supporting service principals in other directories. The application object may include (but not limited to) any of the following:
 
 - Name, logo, and publisher
 - Redirect URIs
@@ -61,7 +61,7 @@ Application objects can be created through multiple pathways, including:
 
 ## What are service principals and where do they come from?
 
-You can manage [service principals](app-objects-and-service-principals#service-principal-object) in the Microsoft Entra admin center through the [Enterprise Applications](https://entra.microsoft.com/#blade/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/AllApps/menuId/) experience. Service principals are what govern an application connecting to Microsoft Entra ID and can be considered the instance of the application in your directory. For any given application, it can have at most one application object (which is registered in a "home" directory), and one or more service principal objects representing instances of the application in every directory in which it acts.
+You can manage [service principals](app-objects-and-service-principals.md#service-principal-object) in the Microsoft Entra admin center through the [Enterprise Applications](https://entra.microsoft.com/#blade/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/AllApps/menuId/) experience. Service principals are what govern an application connecting to Microsoft Entra ID and can be considered the instance of the application in your directory. For any given application, it can have at most one application object (which is registered in a "home" directory), and one or more service principal objects representing instances of the application in every directory in which it acts.
 
 The service principal can include:
 
@@ -84,7 +84,7 @@ Like application objects, service principals can also be created through multipl
     - When you first use a Microsoft service, one or more service principals may be created in the directory representing the various Microsoft service identities that are used to deliver the service. This "just-in-time" provisioning may happen at any time, often as part of a background process. On rare occasions, the Microsoft service principal that gets created may also be assigned a directory role, such as "Directory Readers".
     - Some Microsoft services like SharePoint Online create service principals on an ongoing basis to allow secure communication between components including workflows.
 - When an admin adds an application from the app gallery (this will also create an underlying app object)
-- Add an application to use the [Microsoft Entra application proxy](/en-us/entra/identity/app-proxy)
+- Add an application to use the [Microsoft Entra application proxy](../identity/app-proxy/index.md)
 - Connect an application for SSO using SAML or password SSO
 - Programmatically via the Microsoft Graph API or PowerShell
 
@@ -92,7 +92,7 @@ Like application objects, service principals can also be created through multipl
 
 An application has one application object in its home directory that is referenced by one or more service principals in each of the directories where it operates (including the application's home directory).
 
-![Shows relationship between app objects and service principals](../media/entra-how-applications-are-added/howappsareaddedtoaad.jpg)
+![Shows relationship between app objects and service principals](https://learn.microsoft.com/en-us/entra/media/entra-how-applications-are-added/howappsareaddedtoaad.jpg)
 
 In the preceding diagram, Microsoft maintains two directories internally (shown on the left) that it uses to publish applications:
 
@@ -109,13 +109,13 @@ Applications that you add yourself (represented as **App (yours)** in the diagra
 
 ### Notes and exceptions
 
-- Not all service principals point back to an application object. When Microsoft Entra ID was originally built the services provided to applications were more limited, and the service principal was sufficient for establishing an application identity. The original service principal was closer in shape to the Windows Server Active Directory service account. For this reason, it's still possible to create service principals through different pathways, such as using [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview), without first creating an application object. The Microsoft Graph API requires an application object before creating a service principal.
+- Not all service principals point back to an application object. When Microsoft Entra ID was originally built the services provided to applications were more limited, and the service principal was sufficient for establishing an application identity. The original service principal was closer in shape to the Windows Server Active Directory service account. For this reason, it's still possible to create service principals through different pathways, such as using [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview), without first creating an application object. The Microsoft Graph API requires an application object before creating a service principal.
 - Not all of the information described above is currently exposed programmatically. The following are only available in the UI:
     - Claims transformation rules
     - Attribute mappings (User provisioning)
 - For more detailed information on the service principal and application objects, see the Microsoft Graph API reference documentation:
-    - [Application](/en-us/graph/api/resources/application)
-    - [Service Principal](/en-us/graph/api/resources/serviceprincipal)
+    - [Application](https://learn.microsoft.com/en-us/graph/api/resources/application)
+    - [Service Principal](https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal)
 
 ## Why do applications integrate with Microsoft Entra ID?
 
@@ -128,7 +128,7 @@ Applications are added to Microsoft Entra ID to use one or more of the services 
 - Role-based access control (RBAC) - Use the directory to define application roles to perform role-based authorization checks in an application
 - OAuth authorization services - Used by Microsoft 365 and other Microsoft applications to authorize access to APIs/resources
 - Application publishing and proxy - Publish an application from a private network to the internet
-- Directory schema extension attributes - [Extend the schema of service principal and user objects](schema-extensions) to store additional data in Microsoft Entra ID
+- Directory schema extension attributes - [Extend the schema of service principal and user objects](schema-extensions.md) to store additional data in Microsoft Entra ID
 
 ## Who has permission to add applications to my Microsoft Entra instance?
 
@@ -145,7 +145,7 @@ Allowing users to register and consent to applications might initially sound con
 
 If you still want to prevent users in your directory from registering applications and from signing in to applications without administrator approval, there are two settings that you can change to turn off those capabilities:
 
-- To change the user consent settings in your organization, see [Configure how users consent to applications](../identity/enterprise-apps/configure-user-consent).
+- To change the user consent settings in your organization, see [Configure how users consent to applications](../identity/enterprise-apps/configure-user-consent.md).
 - To prevent users from registering their own applications:
 
     1. In the Microsoft Entra admin center, browse to **Entra ID** &gt; **Users** &gt; **User settings**.

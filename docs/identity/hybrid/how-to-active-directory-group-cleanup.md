@@ -53,10 +53,10 @@ These prerequisites must be completed before you start to remove unused groups w
 - You need to be able to change the scope of Microsoft Entra Connect Sync or Cloud Sync to include or exclude groups.
 - You need to create a Group Policy Object (GPO) for all writable domain controllers to enable logging of AD DS object modifications, and set up a central repository for collected logs. For more information, see:
 
-    - [Configure audit policies for Windows event logs](/en-us/defender-for-identity/deploy/configure-windows-event-collection)
-    - [Event 5136: A directory service object was modified](/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5136)
-    - [Collect Windows events from virtual machine with Azure Monitor](/en-us/azure/azure-monitor/vm/data-collection-windows-events)
-- You need to [enable the Active Directory Recycle Bin](/en-us/windows-server/identity/ad-ds/get-started/adac/active-directory-recycle-bin).
+    - [Configure audit policies for Windows event logs](https://learn.microsoft.com/en-us/defender-for-identity/deploy/configure-windows-event-collection)
+    - [Event 5136: A directory service object was modified](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5136)
+    - [Collect Windows events from virtual machine with Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/vm/data-collection-windows-events)
+- You need to [enable the Active Directory Recycle Bin](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/active-directory-recycle-bin).
 - You need to create two organizational units (OUs) in the domain – one for temporary Kerberos app scream test groups, and another for temporary Lightweight Directory Access Protocol (LDAP) app scream test groups.
 
 ## Perform a group analysis for the domain
@@ -86,7 +86,7 @@ After performing one of those analyses on that batch, then proceed with the next
 
 1. See if an owner is set for the group in Exchange or Exchange Online. Contact the owner of the group to determine if the group is still needed.
 2. See if the group has members. If there are no members, proceed to the cloud scream test.
-3. Search the Exchange or Exchange Online logs to see if mail was sent to the group. You can use [Get-MessageTrackingLog](/en-us/powershell/module/exchangepowershell/get-messagetrackinglog) to search and analyze the logs. If mail was sent, then the group is likely still in use. Contact the senders of those mails to determine the purpose of the group.
+3. Search the Exchange or Exchange Online logs to see if mail was sent to the group. You can use [Get-MessageTrackingLog](https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-messagetrackinglog) to search and analyze the logs. If mail was sent, then the group is likely still in use. Contact the senders of those mails to determine the purpose of the group.
 4. See if the group members include any users, contacts, or groups that aren't synced to Microsoft Entra. If the group includes members that aren't synced, its group type isn't updated to a Microsoft 365 group or Exchange Online DL. Perform the scream test for Kerberos and the successor tests. After you finish:
 
     - If the group is still needed, maintain it in the domain by using Exchange on-premises, or replace it with an Exchange Online DL or Microsoft 365 group.
@@ -116,8 +116,8 @@ After performing one of those analyses on that batch, then proceed with the next
     | One or more Contacts | If the group is a MESG, then those contacts can't be used to authenticate to Microsoft Entra. Remove them from the group if you plan to convert the group to not be mail-enabled. |
     | One or more users or groups not synced to Microsoft Entra (excluded from sync scope) | The group shouldn't have its Source of Authority converted. |
     | Users and groups synced to Microsoft Entra | Plan to perform a scream test for cloud usage. |
-2. Find the change date of the group. If the group is recently modified, check the logs to determine who modified the group. The security identifier (SID) of the user who modified the group is included in the subject field of [event 5136](/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5136). Contact them to determine the purpose of the group, and whether it can be updated to a cloud security group.
-3. Otherwise, if the group isn't recently modified, use [Get-Acl](/en-us/powershell/module/microsoft.powershell.security/get-acl) to check if an access control list (ACL) on the group or its OU delegates ownership of the group. If an ACL delegates ownership, contact the owners to determine the purpose of the group.
+2. Find the change date of the group. If the group is recently modified, check the logs to determine who modified the group. The security identifier (SID) of the user who modified the group is included in the subject field of [event 5136](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5136). Contact them to determine the purpose of the group, and whether it can be updated to a cloud security group.
+3. Otherwise, if the group isn't recently modified, use [Get-Acl](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-acl) to check if an access control list (ACL) on the group or its OU delegates ownership of the group. If an ACL delegates ownership, contact the owners to determine the purpose of the group.
 4. Otherwise, check if another group has this group as a member, and that group has an identified owner. If so, contact the owners of that group.
 5. If all group members are users and groups that are synced to Microsoft Entra, and the group has no recent changes, no clear owner, it's not a dependent of another group, then continue to the next section to perform a scream test for cloud usage.
 6. Otherwise, if the group has user or group members that aren't Microsoft Entra accounts, and it's not a built-in group, then proceed with the scream test for Kerberos apps.

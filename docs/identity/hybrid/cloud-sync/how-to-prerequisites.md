@@ -42,8 +42,8 @@ You need the following to use Microsoft Entra Cloud Sync:
 
 - Domain Administrator or Enterprise Administrator credentials to create the Microsoft Entra Connect cloud sync gMSA (group managed service account) to run the agent service.
 - A Hybrid Identity Administrator account for your Microsoft Entra tenant that isn't a guest user.
-- Microsoft Entra Cloud Sync agent must be installed on a domain-joined server. We recommend using Windows Server 2025 or Windows Server 2022. You can also deploy Microsoft Entra Cloud Sync on older Windows Server versions that are in extended support; however, support for this configuration may require [a paid support program](/en-us/lifecycle/policies/fixed#extended-support).
-- This server should be a tier 0 server based on the [Active Directory administrative tier model](/en-us/security/privileged-access-workstations/privileged-access-access-model). Installing the agent on a domain controller is supported. For more information, see Harden your Microsoft Entra provisioning agent server
+- Microsoft Entra Cloud Sync agent must be installed on a domain-joined server. We recommend using Windows Server 2025 or Windows Server 2022. You can also deploy Microsoft Entra Cloud Sync on older Windows Server versions that are in extended support; however, support for this configuration may require [a paid support program](https://learn.microsoft.com/en-us/lifecycle/policies/fixed#extended-support).
+- This server should be a tier 0 server based on the [Active Directory administrative tier model](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model). Installing the agent on a domain controller is supported. For more information, see Harden your Microsoft Entra provisioning agent server
 - The Active Directory Schema is required to have the attribute msDS-ExternalDirectoryObjectId, which is available in Windows Server 2016 and later.
 - The Windows Credential Manager service (VaultSvc) cannot be disabled as that prevents the provisioning agent from installing.
 - High availability refers to the Microsoft Entra Cloud Sync's ability to operate continuously without failure for a long time. By having multiple active agents installed and running, Microsoft Entra Cloud Sync can continue to function even if one agent should fail. Microsoft recommends having 3 active agents installed for high availability.
@@ -59,25 +59,25 @@ Ensure that servers hosting provisioning agents are in correctly defined Active 
 
 We recommend that you harden your Microsoft Entra provisioning agent server to decrease the security attack surface for this critical component of your IT environment. Following these recommendations helps mitigate some security risks to your organization.
 
-- We recommend hardening the Microsoft Entra provisioning agent server as a Control Plane (formerly Tier 0) asset by following the guidance provided in [Secure Privileged Access](/en-us/security/privileged-access-workstations/overview) and [Active Directory administrative tier model](/en-us/security/privileged-access-workstations/privileged-access-access-model).
+- We recommend hardening the Microsoft Entra provisioning agent server as a Control Plane (formerly Tier 0) asset by following the guidance provided in [Secure Privileged Access](https://learn.microsoft.com/en-us/security/privileged-access-workstations/overview) and [Active Directory administrative tier model](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model).
 - Restrict administrative access to the Microsoft Entra provisioning agent server to only domain administrators or other tightly controlled security groups.
-- Create a [dedicated account for all personnel with privileged access](/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access). Administrators shouldn't be browsing the web, checking their email, and doing day-to-day productivity tasks with highly privileged accounts.
-- Follow the guidance provided in [Securing privileged access](/en-us/security/privileged-access-workstations/overview).
-- Deny use of NTLM authentication with the Microsoft Entra provisioning agent server. Here are some ways to do this: [Restricting NTLM on the Microsoft Entra provisioning agent Server](/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-outgoing-ntlm-traffic-to-remote-servers) and [Restricting NTLM on a domain](/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain)
-- Ensure every machine has a unique local administrator password. For more information, see [Local Administrator Password Solution (Windows LAPS)](/en-us/windows-server/identity/laps/laps-overview) can configure unique random passwords on each workstation and server store them in Active Directory protected by an ACL. Only eligible authorized users can read or request the reset of these local administrator account passwords. Additional guidance for operating an environment with Windows LAPS and privileged access workstations (PAWs) can be found in [Operational standards based on clean source principle](/en-us/security/privileged-access-workstations/privileged-access-access-model#operational-standards-based-on-clean-source-principle).
+- Create a [dedicated account for all personnel with privileged access](https://learn.microsoft.com/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access). Administrators shouldn't be browsing the web, checking their email, and doing day-to-day productivity tasks with highly privileged accounts.
+- Follow the guidance provided in [Securing privileged access](https://learn.microsoft.com/en-us/security/privileged-access-workstations/overview).
+- Deny use of NTLM authentication with the Microsoft Entra provisioning agent server. Here are some ways to do this: [Restricting NTLM on the Microsoft Entra provisioning agent Server](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-outgoing-ntlm-traffic-to-remote-servers) and [Restricting NTLM on a domain](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain)
+- Ensure every machine has a unique local administrator password. For more information, see [Local Administrator Password Solution (Windows LAPS)](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview) can configure unique random passwords on each workstation and server store them in Active Directory protected by an ACL. Only eligible authorized users can read or request the reset of these local administrator account passwords. Additional guidance for operating an environment with Windows LAPS and privileged access workstations (PAWs) can be found in [Operational standards based on clean source principle](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model#operational-standards-based-on-clean-source-principle).
 - Implement dedicated [privileged access workstations](https://4sysops.com/archives/understand-the-microsoft-privileged-access-workstation-paw-security-model/) for all personnel with privileged access to your organization's information systems.
-- Follow these [additional guidelines](/en-us/windows-server/identity/ad-ds/plan/security-best-practices/reducing-the-active-directory-attack-surface) to reduce the attack surface of your Active Directory environment.
-- Follow the [Monitor changes to federation configuration](../connect/how-to-connect-monitor-federation-changes) to set up alerts to monitor changes to the trust established between your IdP and Microsoft Entra ID.
+- Follow these [additional guidelines](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/reducing-the-active-directory-attack-surface) to reduce the attack surface of your Active Directory environment.
+- Follow the [Monitor changes to federation configuration](../connect/how-to-connect-monitor-federation-changes.md) to set up alerts to monitor changes to the trust established between your IdP and Microsoft Entra ID.
 - Enable multifactor authentication (MFA) for all users that have privileged access in Microsoft Entra ID or in AD. One security issue with using Microsoft Entra provisioning agent is that if an attacker can get control over the Microsoft Entra provisioning agent server they can manipulate users in Microsoft Entra ID. To prevent an attacker from using these capabilities to take over Microsoft Entra accounts, MFA offers protections. For example, even if an attacker manages to reset a user's password using the Microsoft Entra provisioning agent, they still can't bypass the second factor.
 
 ## Group Managed Service Accounts
 
-A group Managed Service Account is a managed domain account that provides automatic password management and simplified service principal name (SPN) management. It also offers the ability to delegate the management to other administrators and extends this functionality over multiple servers. Microsoft Entra Cloud Sync supports and uses a gMSA for running the agent. You'll be prompted for administrative credentials during setup, in order to create this account. The account appears as `domain\provAgentgMSA$`. For more information on a gMSA, see [group Managed Service Accounts](/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview).
+A group Managed Service Account is a managed domain account that provides automatic password management and simplified service principal name (SPN) management. It also offers the ability to delegate the management to other administrators and extends this functionality over multiple servers. Microsoft Entra Cloud Sync supports and uses a gMSA for running the agent. You'll be prompted for administrative credentials during setup, in order to create this account. The account appears as `domain\provAgentgMSA$`. For more information on a gMSA, see [group Managed Service Accounts](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview).
 
 ### Prerequisites for gMSA
 
 - The Active Directory schema in the gMSA domain's forest needs to be updated to Windows Server 2012 or later.
-- [PowerShell RSAT modules](/en-us/windows-server/remote/remote-server-administration-tools) on a domain controller.
+- [PowerShell RSAT modules](https://learn.microsoft.com/en-us/windows-server/remote/remote-server-administration-tools) on a domain controller.
 - At least one domain controller in the domain must be running Windows Server 2012 or later.
 - A domain-joined server that runs Windows Server 2025, Windows Server 2022, Windows Server 2019, or Windows Server 2016 for the agent installation.
 
@@ -96,18 +96,18 @@ If you're creating a custom gMSA account, you need to ensure that the account ha
 | Allow | gMSA Account | Read all properties | Descendant Contact objects |
 | Allow | gMSA Account | Create/delete User objects | This object and all descendant objects |
 
-For steps on how to upgrade an existing agent to use a gMSA account see [group Managed Service Accounts](how-to-install#group-managed-service-accounts).
+For steps on how to upgrade an existing agent to use a gMSA account see [group Managed Service Accounts](how-to-install.md#group-managed-service-accounts).
 
-For more information on how to prepare your Active Directory for group Managed Service Account, see [group Managed Service Accounts Overview](/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview) and [Group managed service accounts with cloud sync](gmsa-cloud-sync).
+For more information on how to prepare your Active Directory for group Managed Service Account, see [group Managed Service Accounts Overview](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview) and [Group managed service accounts with cloud sync](gmsa-cloud-sync.md).
 
 ## In the Microsoft Entra admin center
 
-1. Create a cloud-only Hybrid Identity Administrator account on your Microsoft Entra tenant. This way, you can manage the configuration of your tenant if your on-premises services fail or become unavailable. Learn about how to [add a cloud-only Hybrid Identity Administrator account](../../../fundamentals/how-to-create-delete-users). Finishing this step is critical to ensure that you don't get locked out of your tenant.
-2. Add one or more [custom domain names](../../../fundamentals/add-custom-domain) to your Microsoft Entra tenant. Your users can sign in with one of these domain names.
+1. Create a cloud-only Hybrid Identity Administrator account on your Microsoft Entra tenant. This way, you can manage the configuration of your tenant if your on-premises services fail or become unavailable. Learn about how to [add a cloud-only Hybrid Identity Administrator account](../../../fundamentals/how-to-create-delete-users.md). Finishing this step is critical to ensure that you don't get locked out of your tenant.
+2. Add one or more [custom domain names](../../../fundamentals/add-custom-domain.md) to your Microsoft Entra tenant. Your users can sign in with one of these domain names.
 
 ## In your directory in Active Directory
 
-Run the [IdFix tool](/en-us/microsoft-365/enterprise/set-up-directory-synchronization) to prepare the directory attributes for synchronization.
+Run the [IdFix tool](https://learn.microsoft.com/en-us/microsoft-365/enterprise/set-up-directory-synchronization) to prepare the directory attributes for synchronization.
 
 ## In your on-premises environment
 
@@ -129,9 +129,9 @@ Using this feature requires Microsoft Entra ID P1 licenses. To find the right li
 
 ## General requirements
 
-- Microsoft Entra account with at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator) role.
+- Microsoft Entra account with at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role.
 - On-premises AD DS schema with the *msDS-ExternalDirectoryObjectId* attribute, which is available in Windows Server 2016 and later.
-- Provisioning agent with build version [1.1.2334.0](reference-version-history#1123340) or later.
+- Provisioning agent with build version [1.1.2334.0](reference-version-history.md#1123340) or later.
 
 Note
 
@@ -145,12 +145,12 @@ Set-AADCloudSyncPermissions -PermissionType UserGroupCreateDelete -TargetDomain 
 
 If the permissions are set manually, you need to assign Read, Write, Create, and Delete all properties for all descendant Groups and User objects.
 
-These permissions aren't applied to AdminSDHolder objects by default. For more information, see [Microsoft Entra provisioning agent gMSA PowerShell cmdlets](how-to-gmsa-cmdlets#grant-permissions-to-a-specific-domain).
+These permissions aren't applied to AdminSDHolder objects by default. For more information, see [Microsoft Entra provisioning agent gMSA PowerShell cmdlets](how-to-gmsa-cmdlets.md#grant-permissions-to-a-specific-domain).
 
 - The provisioning agent must be installed on a server that runs Windows Server 2022, Windows Server 2019, or Windows Server 2016.
 - The provisioning agent must be able to communicate with one or more domain controllers on ports TCP/389 (LDAP) and TCP/3268 (Global Catalog).
     - Required for Global Catalog lookup to filter out invalid membership references
-- Microsoft Entra Connect Sync with build version [2.2.8.0](../connect/reference-connect-version-history#2280)
+- Microsoft Entra Connect Sync with build version [2.2.8.0](../connect/reference-connect-version-history.md#2280)
     - Required to support on-premises user membership synchronized using Microsoft Entra Connect Sync
     - Required to synchronize `AD DS:user:objectGUID` to `AAD DS:user:onPremisesObjectIdentifier`
 
@@ -188,7 +188,7 @@ Use **Selected security groups** scoping mode as recommended.
 
 ### Expanded group selection via API
 
-If you need to select more than 999 groups, you must use the [Grant an appRoleAssignment for a service principal](/en-us/graph/api/serviceprincipal-post-approleassignedto) API call.
+If you need to select more than 999 groups, you must use the [Grant an appRoleAssignment for a service principal](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-post-approleassignedto) API call.
 
 An example of the API calls is as follows:
 

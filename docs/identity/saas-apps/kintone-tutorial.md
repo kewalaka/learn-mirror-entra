@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Kintone single sign-on enabled subscription.
 
@@ -58,18 +58,18 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra single sign-on in a test environment.
 
 - Kintone supports **SP** initiated SSO.
-- Kintone supports [Automated user provisioning](kintone-provisioning-tutorial).
+- Kintone supports [Automated user provisioning](kintone-provisioning-tutorial.md).
 
 ## Add Kintone from the gallery
 
 To configure the integration of Kintone into Microsoft Entra ID, you need to add Kintone from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Kintone** in the search box.
 4. Select **Kintone** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Kintone
 
@@ -88,12 +88,12 @@ To configure and test Microsoft Entra SSO with Kintone, perform the following st
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Kintone** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type a URL using the following pattern: `https://<companyname>.kintone.com`
@@ -105,33 +105,33 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier and Sign on URL. Contact [Kintone Client support team](https://www.kintone.com/contact/) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Kintone** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Kintone SSO
 
 1. In a different web browser window, sign into your **Kintone** company site as an administrator.
 2. Select **Settings icon**.
 
-    ![Settings](media/kintone-tutorial/icon.png)
+    ![Settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kintone-tutorial/icon.png)
 3. Select **Users & System Administration**.
 
-    ![Users &amp; System Administration](media/kintone-tutorial/user.png)
+    ![Users &amp; System Administration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kintone-tutorial/user.png)
 4. Under **System Administration** &gt; **Security** select **Login**.
 
-    ![Login](media/kintone-tutorial/system.png)
+    ![Login](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kintone-tutorial/system.png)
 5. Select **Enable SAML authentication**.
 
-    ![Screenshot that shows &quot;Users &amp; System Administration&quot; selected.](media/kintone-tutorial/security.png)
+    ![Screenshot that shows &quot;Users &amp; System Administration&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kintone-tutorial/security.png)
 6. In the SAML Authentication section, perform the following steps:
 
-    ![SAML Authentication](media/kintone-tutorial/certificate.png)
+    ![SAML Authentication](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kintone-tutorial/certificate.png)
 
     a. In the **Login URL** textbox, paste the value of **Login URL**..
 
@@ -150,19 +150,19 @@ To enable Microsoft Entra users to sign in to Kintone, they must be provisioned 
 1. Sign in to your **Kintone** company site as an administrator.
 2. Select **Settings icon**.
 
-    ![Settings](media/kintone-tutorial/icon.png)
+    ![Settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kintone-tutorial/icon.png)
 3. Select **Users & System Administration**.
 
-    ![User &amp; System Administration](media/kintone-tutorial/user.png)
+    ![User &amp; System Administration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kintone-tutorial/user.png)
 4. Under **User Administration**, select **Departments & Users**.
 
-    ![Department &amp; Users](media/kintone-tutorial/services.png)
+    ![Department &amp; Users](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kintone-tutorial/services.png)
 5. Select **New User**.
 
-    ![Screenshot that shows the &quot;Users&quot; section with the &quot;New User&quot; action selected.](media/kintone-tutorial/status.png)
+    ![Screenshot that shows the &quot;Users&quot; section with the &quot;New User&quot; action selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kintone-tutorial/status.png)
 6. In the **New User** section, perform the following steps:
 
-    ![New Users](media/kintone-tutorial/details.png)
+    ![New Users](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kintone-tutorial/details.png)
 
     a. Type a **Display Name**, **Login Name**, **New Password**, **Confirm Password**, **E-mail Address**, and other details of a valid Microsoft Entra account you want to provision into the related textboxes.
 
@@ -178,4 +178,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, this option redirects to Kintone Sign-on URL where you can initiate the login flow.
 - Go to Kintone Sign-on URL directly and initiate the login flow from there.
-- You can use Microsoft My Apps. When you select the Kintone tile in the My Apps, this option redirects to Kintone Sign-on URL. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+- You can use Microsoft My Apps. When you select the Kintone tile in the My Apps, this option redirects to Kintone Sign-on URL. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

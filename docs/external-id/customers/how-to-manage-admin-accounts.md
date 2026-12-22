@@ -35,26 +35,26 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Add and manage admin accounts - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
-Admin accounts are users in your Microsoft Entra external tenant who have been assigned admin roles. You can add an admin account to your tenant by creating or inviting a user via the Microsoft Entra admin center or Microsoft Graph and assigning them an admin role. If you don't assign an admin role, the user has [default user permissions](reference-user-permissions).
+Admin accounts are users in your Microsoft Entra external tenant who have been assigned admin roles. You can add an admin account to your tenant by creating or inviting a user via the Microsoft Entra admin center or Microsoft Graph and assigning them an admin role. If you don't assign an admin role, the user has [default user permissions](reference-user-permissions.md).
 
-This article focuses on managing admin accounts using the Microsoft Entra admin center. You must have at least [User Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#user-administrator) permissions to add or delete users.
+This article focuses on managing admin accounts using the Microsoft Entra admin center. You must have at least [User Administrator](../../identity/role-based-access-control/permissions-reference.md#user-administrator) permissions to add or delete users.
 
-See also [Manage user accounts for consumers and business customers](how-to-manage-customer-accounts) for information about your app's end users. These users typically don't have admin roles assigned so they retain [default user permissions](reference-user-permissions).
+See also [Manage user accounts for consumers and business customers](how-to-manage-customer-accounts.md) for information about your app's end users. These users typically don't have admin roles assigned so they retain [default user permissions](reference-user-permissions.md).
 
 ## Prerequisites
 
-- If you haven't already created your own Microsoft Entra external tenant, [create one now](how-to-create-external-tenant-portal).
+- If you haven't already created your own Microsoft Entra external tenant, [create one now](how-to-create-external-tenant-portal.md).
 - Understand user accounts in Microsoft Entra External ID.
 - Understand user roles to control resource access.
 
 ## Add an admin account
 
-Use the following steps to create a new user account and to grant admin permissions to the account by adding a Microsoft Entra role. (Only required steps are described here. For a complete description of all properties, see the Microsoft Entra ID article [How to create users](../../fundamentals/how-to-create-delete-users#create-a-new-user).)
+Use the following steps to create a new user account and to grant admin permissions to the account by adding a Microsoft Entra role. (Only required steps are described here. For a complete description of all properties, see the Microsoft Entra ID article [How to create users](../../fundamentals/how-to-create-delete-users.md#create-a-new-user).)
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **Users**.
 4. Select **New user** &gt; **Create new user**.
 5. On the **Basics** tab, under **Identity**, enter information for this admin:
@@ -65,7 +65,7 @@ Use the following steps to create a new user account and to grant admin permissi
 6. Select the **Assignments** tab, and use the following steps to assign a role to the user. (Adding a group is optional).
 
     - Select **+ Add role**.
-    - From the menu that appears, choose up to 20 roles from the list. You can assign the user to one or more of the [administrator roles](/en-us/entra/identity/role-based-access-control/permissions-reference) in Microsoft Entra ID.
+    - From the menu that appears, choose up to 20 roles from the list. You can assign the user to one or more of the [administrator roles](../../identity/role-based-access-control/permissions-reference.md) in Microsoft Entra ID.
     - Select the **Select** button.
 7. Select the **Review + create** button.
 
@@ -75,8 +75,8 @@ The admin is created and added to your external tenant.
 
 You can also invite a new guest user to manage your tenant. To invite a new guest user with admin permissions, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **Users**.
 4. Select **New user** &gt; **Invite external user (Preview)**.
 5. On the **Basics** tab, enter information for the user:
@@ -91,7 +91,7 @@ You can also invite a new guest user to manage your tenant. To invite a new gues
 6. Select the **Assignments** tab, and use the following steps to assign a role to the user. (Adding a group is optional).
 
     - Select **+ Add role**.
-    - From the menu that appears, choose up to 20 roles from the list. You can assign the user to one or more of the [administrator roles](/en-us/entra/identity/role-based-access-control/permissions-reference) in Microsoft Entra ID.
+    - From the menu that appears, choose up to 20 roles from the list. You can assign the user to one or more of the [administrator roles](../../identity/role-based-access-control/permissions-reference.md) in Microsoft Entra ID.
     - Select the **Select** button.
 7. Select the **Review + invite** button.
 
@@ -99,14 +99,14 @@ An invitation email is sent to the user. The user needs to accept the invitation
 
 Note
 
-You can invite external users for administrative purposes only. You can’t use this feature to invite customers to sign in to your apps. [Invite external user (preview)](/en-us/entra/external-id/customers/concept-supported-features-customers#identity-providers-and-authentication-methods) isn’t compatible with customer identity and access management (CIAM) user flows.
+You can invite external users for administrative purposes only. You can’t use this feature to invite customers to sign in to your apps. [Invite external user (preview)](concept-supported-features-customers.md#identity-providers-and-authentication-methods) isn’t compatible with customer identity and access management (CIAM) user flows.
 
 ## Change or add a role assignment
 
 You can assign a role when you create a user or invite a guest user. You can add a role, change the role, or remove a role for a user:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **Users**.
 4. Select the user you want to change the roles for. Then select **Assigned roles**.
 5. Select **Add assignments**, select the role to assign (for example, *Application Administrator*), and then choose **Add**.
@@ -115,8 +115,8 @@ You can assign a role when you create a user or invite a guest user. You can add
 
 If you need to remove a role assignment from a user, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **Users**.
 4. Select the user you want to change the roles for. Then select **Assigned roles**.
 5. Select the role you want to remove, for example *Application Administrator*, and then select **Remove assignment**.
@@ -125,25 +125,25 @@ If you need to remove a role assignment from a user, follow these steps:
 
 As part of an auditing process, you typically review which users are assigned to specific roles in your customer directory. Use the following steps to audit which users are currently assigned privileged roles.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **Roles & admins**.
 4. Select a role, such as **User Administrator**. The **Assignments** page lists the users with that role.
 
 ## Delete an administrator account
 
-To delete an existing user, you must have at least the [User Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#user-administrator) role assignment. [Privileged Authentication Administrators](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-authentication-administrator) can delete any user, including other admins. *User Administrators* can delete any non-admin user.
+To delete an existing user, you must have at least the [User Administrator](../../identity/role-based-access-control/permissions-reference.md#user-administrator) role assignment. [Privileged Authentication Administrators](../../identity/role-based-access-control/permissions-reference.md#privileged-authentication-administrator) can delete any user, including other admins. *User Administrators* can delete any non-admin user.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Authentication Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-authentication-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Authentication Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-authentication-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **Users**.
 4. Select the user you want to delete.
 5. Select **Delete**, and then **Yes** to confirm the deletion.
 
-The user is deleted and no longer appears on the **All users** page. The user can be seen on the **Deleted users** page for the next 30 days and can be restored during that time. For more information about restoring a user, see [Restore or remove a recently deleted user using Microsoft Entra ID](../../fundamentals/users-restore).
+The user is deleted and no longer appears on the **All users** page. The user can be seen on the **Deleted users** page for the next 30 days and can be restored during that time. For more information about restoring a user, see [Restore or remove a recently deleted user using Microsoft Entra ID](../../fundamentals/users-restore.md).
 
 ## Protect administrative accounts
 
 We recommend that you protect all administrator accounts with multifactor authentication (MFA). MFA is an identity verification process during sign-in that prompts the user for a one-time passcode.
 
-Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out. These accounts should be created following the [emergency access account recommendations](/en-us/entra/identity/role-based-access-control/security-emergency-access).
+Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](../../identity/role-based-access-control/permissions-reference.md#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out. These accounts should be created following the [emergency access account recommendations](../../identity/role-based-access-control/security-emergency-access.md).

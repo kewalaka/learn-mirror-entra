@@ -151,8 +151,8 @@ If your submission includes single sign-on:
 
 For instructions, see:
 
-- [Validate an OIDC multitenant application for the Microsoft Entra App Gallery](validate-oidc-multitenant-app-gallery)
-- [Validate SAML single sign-on for the Microsoft Entra App Gallery](validate-saml-single-sign-on-app-gallery)
+- [Validate an OIDC multitenant application for the Microsoft Entra App Gallery](validate-oidc-multitenant-app-gallery.md)
+- [Validate SAML single sign-on for the Microsoft Entra App Gallery](validate-saml-single-sign-on-app-gallery.md)
 
 ### User provisioning
 
@@ -162,7 +162,7 @@ If your submission includes user provisioning:
 2. Confirm that the publishing experience displays the applicable provisioning validation results.
 3. Resolve any blocking issues displayed in the publishing experience.
 
-For validation instructions, see [Validate user provisioning for Microsoft Entra App Gallery](validate-user-provisioning-app-gallery).
+For validation instructions, see [Validate user provisioning for Microsoft Entra App Gallery](validate-user-provisioning-app-gallery.md).
 
 If the application supports single sign-on and user provisioning, provide the required validation results for both capabilities. The publishing experience retrieves and displays provisioning validation results during review.
 
@@ -283,9 +283,9 @@ To change the Gallery configuration or customer setup experience after publicati
 
 The self-service publishing experience described in this article applies to new application submissions.
 
-To change an application that is already published, see [Update an existing Microsoft Entra App Gallery application](update-or-remove-app-gallery).
+To change an application that is already published, see [Update an existing Microsoft Entra App Gallery application](update-or-remove-app-gallery.md).
 
-To request removal of an existing application, see [Remove an application from the Microsoft Entra App Gallery](update-or-remove-app-gallery).
+To request removal of an existing application, see [Remove an application from the Microsoft Entra App Gallery](update-or-remove-app-gallery.md).
 
 Important
 

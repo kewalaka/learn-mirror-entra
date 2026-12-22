@@ -38,9 +38,9 @@ To provide authentication services, Microsoft Entra Domain Services synchronizes
 
 By default, all users and groups from a Microsoft Entra directory are synchronized to a managed domain. If only some users need to use Domain Services, you can instead choose to synchronize only groups of users. You can filter synchronization for groups on-premises, cloud only, or both.
 
-This article shows you how to configure scoped synchronization and then change or disable the set of scoped users using the Microsoft Entra admin center. You can also [complete these steps using PowerShell](powershell-scoped-synchronization).
+This article shows you how to configure scoped synchronization and then change or disable the set of scoped users using the Microsoft Entra admin center. You can also [complete these steps using PowerShell](powershell-scoped-synchronization.md).
 
-![Screenshot of group filter option.](media/scoped-synchronization/filter.png)
+![Screenshot of group filter option.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/scoped-synchronization/filter.png)
 
 ## Before you begin
 
@@ -49,10 +49,10 @@ To complete this article, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
-- You need [Application Administrator](/en-us/azure/active-directory/roles/permissions-reference#application-administrator) and [Groups Administrator](/en-us/azure/active-directory/roles/permissions-reference#groups-administrator) Microsoft Entra roles in your tenant to change the Domain Services synchronization scope.
+    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
+- You need [Application Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#application-administrator) and [Groups Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#groups-administrator) Microsoft Entra roles in your tenant to change the Domain Services synchronization scope.
 
 ## Scoped synchronization overview
 
@@ -67,7 +67,7 @@ Keep in mind the following caveats if you change the synchronization scope:
 - A full synchronization occurs.
 - Objects that are no longer required in the managed domain are deleted. New objects are created in the managed domain.
 
-To learn more about the synchronization process, see [Understand synchronization in Microsoft Entra Domain Services](synchronization).
+To learn more about the synchronization process, see [Understand synchronization in Microsoft Entra Domain Services](synchronization.md).
 
 ## Enable scoped synchronization
 
@@ -78,7 +78,7 @@ To enable scoped synchronization in the Microsoft Entra admin center, complete t
 3. For *Synchronization scope*, select **All** or **Cloud Only**.
 4. To filter synchronization for selected groups, click **Show selected groups**, choose whether to synchronize cloud-only groups, on-premises groups, or both. For example, the following screenshot shows how to synchronize only three groups that were created in Microsoft Entra ID. Only users who belong to those groups will have their accounts synchronized to Domain Services.
 
-    ![Screenshot that shows filter by cloud-only groups.](media/scoped-synchronization/cloud-only-groups.png)
+    ![Screenshot that shows filter by cloud-only groups.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/scoped-synchronization/cloud-only-groups.png)
 5. To add groups, click **Add groups**, then search for and choose the groups to add.
 6. When all changes are made, select **Save synchronization scope**.
 

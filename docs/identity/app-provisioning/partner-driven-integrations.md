@@ -34,19 +34,19 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Use partner driven integrations to provision accounts into all your applications - Microsoft Entra ID
 
-The Microsoft Entra provisioning service allows you to provision users and groups into both [SaaS](user-provisioning) and [on-premises](on-premises-scim-provisioning) applications. There are four integration paths:
+The Microsoft Entra provisioning service allows you to provision users and groups into both [SaaS](user-provisioning.md) and [on-premises](on-premises-scim-provisioning.md) applications. There are four integration paths:
 
-**Option 1 - Microsoft Entra Application Gallery:** Popular third party applications, such as Dropbox and Snowflake, are made available for customers through the Microsoft Entra application gallery. New applications can easily be onboarded to the gallery using the [application network portal](../enterprise-apps/v2-howto-app-gallery-listing).
+**Option 1 - Microsoft Entra Application Gallery:** Popular third party applications, such as Dropbox and Snowflake, are made available for customers through the Microsoft Entra application gallery. New applications can easily be onboarded to the gallery using the [application network portal](../enterprise-apps/v2-howto-app-gallery-listing.md).
 
-**Option 2 - Implement a SCIM compliant API for your application:** If your line-of-business application supports the [SCIM](https://aka.ms/scimoverview) standard, it can easily be integrated with the [Microsoft Entra SCIM client](use-scim-to-provision-users-and-groups).
+**Option 2 - Implement a SCIM compliant API for your application:** If your line-of-business application supports the [SCIM](https://aka.ms/scimoverview) standard, it can easily be integrated with the [Microsoft Entra SCIM client](use-scim-to-provision-users-and-groups.md).
 
-[![Diagram showing implementation of a SCIM compliant API for your application.](media/partner-driven-integrations/scim-compliant-api-1.png)](media/partner-driven-integrations/scim-compliant-api-1.png#lightbox)
+[![Diagram showing implementation of a SCIM compliant API for your application.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/partner-driven-integrations/scim-compliant-api-1.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/partner-driven-integrations/scim-compliant-api-1.png#lightbox)
 
-**Option 3 - Use Microsoft Graph:** Many new applications use Microsoft Graph to retrieve users, groups, and other resources from Microsoft Entra ID. You can learn more about what scenarios to use [SCIM and Graph](scim-graph-scenarios) in.
+**Option 3 - Use Microsoft Graph:** Many new applications use Microsoft Graph to retrieve users, groups, and other resources from Microsoft Entra ID. You can learn more about what scenarios to use [SCIM and Graph](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/scim-graph-scenarios) in.
 
-**Option 4 - Use partner-driven connectors:** In cases where an application doesn't support SCIM, partners have built [custom ECMA connectors](on-premises-custom-connector) and SCIM gateways to integrate Microsoft Entra ID with numerous applications. **This document serves as a place for partners to attest to integrations that are compatible with Microsoft Entra ID, and for customers to discover these partner-driven integrations.** Custom ECMA connectors and SCIM gateways are built, maintained, and owned by the third-party vendor.
+**Option 4 - Use partner-driven connectors:** In cases where an application doesn't support SCIM, partners have built [custom ECMA connectors](on-premises-custom-connector.md) and SCIM gateways to integrate Microsoft Entra ID with numerous applications. **This document serves as a place for partners to attest to integrations that are compatible with Microsoft Entra ID, and for customers to discover these partner-driven integrations.** Custom ECMA connectors and SCIM gateways are built, maintained, and owned by the third-party vendor.
 
-[![Diagram showing gateways between the Microsoft Entra SCIM client and target applications.](media/partner-driven-integrations/partner-driven-connectors-1.png)](media/partner-driven-integrations/partner-driven-connectors-1.png#lightbox)
+[![Diagram showing gateways between the Microsoft Entra SCIM client and target applications.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/partner-driven-integrations/partner-driven-connectors-1.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/partner-driven-integrations/partner-driven-connectors-1.png#lightbox)
 
 ## Available partner-driven integrations
 
@@ -58,7 +58,7 @@ The following descriptions and lists of applications are provided by the partner
 
 With 1,000+ customer deployments, Aquera delivers HR process and Identity Integration for Microsoft Active Directory (AD) and Microsoft Entra ID. Aquera automates user account provisioning and deprovisioning throughout the employee lifecycle to enable joiner, mover, leaver automation. Aquera’s prebuilt, out-of-the-box [HR Sync Connectors](https://azuremarketplace.microsoft.com/marketplace/apps/aquerainc1584125423571.hr-sync-for-microsoft-entra-id-azure-ad-by-aquera?tab=Overview) enable 50+ HR/HCM systems of record to automate HR-driven user and account inbound provisioning to AD and Microsoft Entra ID. Beyond HR systems of record, Aquera SCIM Gateway for Microsoft Entra ID provisions and deprovisions users, accounts, and groups (where available) to non-gallery apps through industry-standard System for Cross-domain Identity Management (SCIM). Since 2020, [Microsoft and Aquera have extended Microsoft Entra ID connectivity to hundreds of apps not found in the Microsoft Entra App Gallery](https://techcommunity.microsoft.com/t5/microsoft-entra-blog/automate-user-provisioning-for-more-applications-with-our-new/ba-p/1751668).
 
-The Aquera SCIM Gateway delivers out-of-the-box connectivity between Microsoft Entra ID and the provisioning target applications, directories, databases, devices, files, or 3rd-party identity providers (IDPs) for B2B partners, which aren't included in the [Microsoft Entra App Gallery](https://portal.azure.com/#view/Microsoft_AAD_IAM/AppGalleryBladeV2), or where Gallery apps do not support automatic provisioning. Microsoft + Aquera extend [Microsoft Entra ID to scale identity management](https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-lifecycle-management-software) as user identities, roles, and entitlements change dynamically. The Aquera catalog of over 900 prebuilt connectors supports multiple integration methods including REST, SQL, LDAP, SOAP, and SCIM, and SCIM that isn't compatible with Microsoft Entra ID. Additionally, the connectors support web service APIs, admin console automation, SDKs, code libraries, files, and [Microsoft API-driven Inbound Provisioning](inbound-provisioning-api-concepts).
+The Aquera SCIM Gateway delivers out-of-the-box connectivity between Microsoft Entra ID and the provisioning target applications, directories, databases, devices, files, or 3rd-party identity providers (IDPs) for B2B partners, which aren't included in the [Microsoft Entra App Gallery](https://portal.azure.com/#view/Microsoft_AAD_IAM/AppGalleryBladeV2), or where Gallery apps do not support automatic provisioning. Microsoft + Aquera extend [Microsoft Entra ID to scale identity management](https://www.microsoft.com/en-us/security/business/identity-access/microsoft-entra-lifecycle-management-software) as user identities, roles, and entitlements change dynamically. The Aquera catalog of over 900 prebuilt connectors supports multiple integration methods including REST, SQL, LDAP, SOAP, and SCIM, and SCIM that isn't compatible with Microsoft Entra ID. Additionally, the connectors support web service APIs, admin console automation, SDKs, code libraries, files, and [Microsoft API-driven Inbound Provisioning](inbound-provisioning-api-concepts.md).
 
 #### Contact Information
 
@@ -186,15 +186,15 @@ UNIFY Solutions is a leading provider of Identity, Access, Security, and Governa
 
 ### Custom connectors
 
-Microsoft Entra ID includes connectivity to provision into applications that support protocols and interfaces including SCIM, SQL, LDAP, REST, SOAP, and PowerShell. For connectivity to applications that don't support one of those protocols and interfaces, customers and [partners](/en-us/archive/technet-wiki/1589.fim-2010-mim-2016-management-agents-from-partners) have custom Extensible Connectivity (ECMA) [connectors](/en-us/previous-versions/windows/desktop/forefront-2010/hh859557%28v=vs.100%29) for use with Microsoft Identity Manager (MIM) 2016. Community members have also built ECMA connectors, hosted on their blogs and in public source code repositories. These same ECMA2 connectors can be used to provision into apps with the Microsoft Entra provisioning agent and Extensible Connectivity (ECMA) Connector host, without needing to deploy MIM sync. For more information, see [provisioning with the custom connectors](on-premises-custom-connector).
+Microsoft Entra ID includes connectivity to provision into applications that support protocols and interfaces including SCIM, SQL, LDAP, REST, SOAP, and PowerShell. For connectivity to applications that don't support one of those protocols and interfaces, customers and [partners](https://learn.microsoft.com/en-us/archive/technet-wiki/1589.fim-2010-mim-2016-management-agents-from-partners) have custom Extensible Connectivity (ECMA) [connectors](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/forefront-2010/hh859557%28v=vs.100%29) for use with Microsoft Identity Manager (MIM) 2016. Community members have also built ECMA connectors, hosted on their blogs and in public source code repositories. These same ECMA2 connectors can be used to provision into apps with the Microsoft Entra provisioning agent and Extensible Connectivity (ECMA) Connector host, without needing to deploy MIM sync. For more information, see [provisioning with the custom connectors](on-premises-custom-connector.md).
 
-If you have been using a custom connector with MIM, then you can [export the MIM connector configuration](on-premises-migrate-microsoft-identity-manager) and import it into Microsoft Entra.
+If you have been using a custom connector with MIM, then you can [export the MIM connector configuration](on-premises-migrate-microsoft-identity-manager.md) and import it into Microsoft Entra.
 
 ## How-to add partner-driven integrations to this document
 
 If you've built a SCIM Gateway and would like to add it to this list, follow these steps:
 
-1. To understand the Microsoft Entra SCIM implementation, review the Microsoft Entra SCIM [documentation](use-scim-to-provision-users-and-groups).
+1. To understand the Microsoft Entra SCIM implementation, review the Microsoft Entra SCIM [documentation](use-scim-to-provision-users-and-groups.md).
 2. Test compatibility between the Microsoft Entra SCIM client and your SCIM gateway.
 3. Navigate to the following [github repository](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/includes/application-integration-partners.md).
 4. To start making changes, select the pencil at the top of the article.
@@ -206,7 +206,7 @@ If you've built a SCIM Gateway and would like to add it to this list, follow the
 - Add any new partners in alphabetical order.
 - Limit your entries to 500 words.
 - Ensure that you provide contact information for customers to learn more.
-- To avoid duplication, only include applications that don't already have out of the box provisioning connectors in the [Microsoft Entra application gallery](../saas-apps/tutorial-list).
+- To avoid duplication, only include applications that don't already have out of the box provisioning connectors in the [Microsoft Entra application gallery](../saas-apps/tutorial-list.md).
 
 ## Disclaimer
 

@@ -32,7 +32,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Create Custom Reports Using Application Data - Microsoft Entra ID Governance
 
-The tutorial [Create customized reports in Azure Data Explorer by using data from Microsoft Entra](custom-entitlement-report-with-adx-and-entra-id) shows how to create customized reports in [Azure Data Explorer](/en-us/azure/data-explorer/data-explorer-overview) by using data from Microsoft Entra ID and Microsoft Entra ID Governance services.
+The tutorial [Create customized reports in Azure Data Explorer by using data from Microsoft Entra](custom-entitlement-report-with-adx-and-entra-id.md) shows how to create customized reports in [Azure Data Explorer](https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview) by using data from Microsoft Entra ID and Microsoft Entra ID Governance services.
 
 You can also bring in data to Azure Data Explorer from sources beyond Microsoft Entra. Scenarios for this capability include:
 
@@ -43,9 +43,9 @@ These types of reports aren't built into Microsoft Entra ID. However, you can cr
 
 ## Query data in Azure Monitor
 
-If you're sending the audit, sign-in, or other Microsoft Entra logs to Azure Monitor, you can incorporate those logs from that Azure Monitor Log Analytics workspace in your queries, without needing to copy the data into Azure Data Explorer. For more information on the relationship between Azure Monitor and Azure Data Explorer, see [Query data in Azure Monitor using Azure Data Explorer](/en-us/azure/data-explorer/query-monitor-data).
+If you're sending the audit, sign-in, or other Microsoft Entra logs to Azure Monitor, you can incorporate those logs from that Azure Monitor Log Analytics workspace in your queries, without needing to copy the data into Azure Data Explorer. For more information on the relationship between Azure Monitor and Azure Data Explorer, see [Query data in Azure Monitor using Azure Data Explorer](https://learn.microsoft.com/en-us/azure/data-explorer/query-monitor-data).
 
-This example builds upon the tutorial to [populate Azure Data Explorer from Microsoft Entra ID Governance](custom-entitlement-report-with-adx-and-entra-id), and shows joining the Microsoft Entra audit log stored in Azure Monitor as `AuditLogs` with the Microsoft Entra access packages stored in Azure Data Explorer as `EntraAccessPackages`.
+This example builds upon the tutorial to [populate Azure Data Explorer from Microsoft Entra ID Governance](custom-entitlement-report-with-adx-and-entra-id.md), and shows joining the Microsoft Entra audit log stored in Azure Monitor as `AuditLogs` with the Microsoft Entra access packages stored in Azure Data Explorer as `EntraAccessPackages`.
 
 1. Sign in to the Microsoft Entra admin center.
 2. Select [Diagnostic settings](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/DiagnosticSettingsMenuBlade/%7E/General).
@@ -55,7 +55,7 @@ This example builds upon the tutorial to [populate Azure Data Explorer from Micr
 6. Go to the [Azure Data Explorer web UI](https://dataexplorer.azure.com/home).
 7. Ensure that your Azure Data Explorer cluster is listed.
 8. Select **+ Add** &gt; **Connection**.
-9. In the **Add Connection** window, enter the URL in the Log Analytics workspace. The URL is formed from the cloud-specific host name, subscription ID, resource group name, and workspace name of the Azure Monitor Log Analytics workspace, as described in [Add a Log Analytics workspace](/en-us/azure/data-explorer/query-monitor-data#add-a-log-analytics-workspaceapplication-insights-resource-to-azure-data-explorer-client-tools).
+9. In the **Add Connection** window, enter the URL in the Log Analytics workspace. The URL is formed from the cloud-specific host name, subscription ID, resource group name, and workspace name of the Azure Monitor Log Analytics workspace, as described in [Add a Log Analytics workspace](https://learn.microsoft.com/en-us/azure/data-explorer/query-monitor-data#add-a-log-analytics-workspaceapplication-insights-resource-to-azure-data-explorer-client-tools).
 10. After the connection is established, your Log Analytics workspace appears on the left pane with your native Azure Data Explorer cluster.
 
     Select **Query**, and then select your Azure Data Explorer cluster.
@@ -71,9 +71,9 @@ This example builds upon the tutorial to [populate Azure Data Explorer from Micr
 
 ## Bring in data from other sources
 
-You can [create additional tables](/en-us/azure/data-explorer/create-table-wizard) in Azure Data Explorer to ingest data from other sources. If the data is in a JSON file (similar to the preceding examples) or a CSV file, you can create the table at the time that you first [get data from the file](/en-us/azure/data-explorer/get-data-file). After the table is created, you can also [use LightIngest to ingest data into Azure Data Explorer](/en-us/azure/data-explorer/lightingest) from a JSON or CSV file.
+You can [create additional tables](https://learn.microsoft.com/en-us/azure/data-explorer/create-table-wizard) in Azure Data Explorer to ingest data from other sources. If the data is in a JSON file (similar to the preceding examples) or a CSV file, you can create the table at the time that you first [get data from the file](https://learn.microsoft.com/en-us/azure/data-explorer/get-data-file). After the table is created, you can also [use LightIngest to ingest data into Azure Data Explorer](https://learn.microsoft.com/en-us/azure/data-explorer/lightingest) from a JSON or CSV file.
 
-For more information on data ingestion, see [Azure Data Explorer data ingestion overview](/en-us/azure/data-explorer/ingest-data-overview).
+For more information on data ingestion, see [Azure Data Explorer data ingestion overview](https://learn.microsoft.com/en-us/azure/data-explorer/ingest-data-overview).
 
 ### Example: Combine app assignments from Microsoft Entra and a second source to create a report of all users who had access to an application between two dates
 

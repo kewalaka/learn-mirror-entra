@@ -35,16 +35,16 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Add Microsoft Entra ID for customer sign-in - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
-By setting up OpenID Connect (OIDC) federation with a Microsoft Entra ID tenant, you enable users from that tenant to sign in to your applications using their existing organizational accounts. This approach uses the custom OIDC identity provider feature to federate with a Microsoft Entra ID tenant. (Learn more about [authentication methods and identity providers for customers](concept-authentication-methods-customers).)
+By setting up OpenID Connect (OIDC) federation with a Microsoft Entra ID tenant, you enable users from that tenant to sign in to your applications using their existing organizational accounts. This approach uses the custom OIDC identity provider feature to federate with a Microsoft Entra ID tenant. (Learn more about [authentication methods and identity providers for customers](concept-authentication-methods-customers.md).)
 
 ## Prerequisites
 
-- An [external tenant](how-to-create-external-tenant-portal).
-- A Microsoft Entra ID tenant to use as the identity provider. If you don't have one, [create a new tenant](../../identity-platform/quickstart-create-new-tenant).
-- A [registered application](/en-us/entra/identity-platform/quickstart-register-app) in the external tenant.
-- A [sign-up and sign-in user flow](how-to-user-flow-sign-up-sign-in-customers).
+- An [external tenant](how-to-create-external-tenant-portal.md).
+- A Microsoft Entra ID tenant to use as the identity provider. If you don't have one, [create a new tenant](../../identity-platform/quickstart-create-new-tenant.md).
+- A [registered application](../../identity-platform/quickstart-register-app.md) in the external tenant.
+- A [sign-up and sign-in user flow](how-to-user-flow-sign-up-sign-in-customers.md).
 
 ## Register the external tenant in your Microsoft Entra ID tenant
 
@@ -63,18 +63,18 @@ When you register the application, use the following federation-specific setting
 
     `https://<tenant-subdomain>.ciamlogin.com/<custom-domain>/federation/oauth2`
 
-For step-by-step guidance, see [Register an application](/en-us/entra/identity-platform/quickstart-register-app).
+For step-by-step guidance, see [Register an application](../../identity-platform/quickstart-register-app.md).
 
 After the app is registered, complete the following configuration:
 
-1. Add a [client secret](/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret) and record the secret value (not the secret ID). You need this value when you configure the identity provider in your external tenant.
+1. Add a [client secret](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret) and record the secret value (not the secret ID). You need this value when you configure the identity provider in your external tenant.
 2. Under **Token configuration**, add the optional claims you want the identity provider to send.
-3. Under **API permissions**, add Microsoft Graph [delegated permissions](/en-us/entra/identity-platform/howto-update-permissions): `email`, `openid`, `profile`, and `User.Read`. Then grant admin consent for the identity provider tenant.
+3. Under **API permissions**, add Microsoft Graph [delegated permissions](../../identity-platform/howto-update-permissions.md): `email`, `openid`, `profile`, and `User.Read`. Then grant admin consent for the identity provider tenant.
 4. Under **Overview**, record the **Application (client) ID** and **Directory (tenant) ID**. You need these values to configure federation in the external tenant.
 
 ## Configure the identity provider in the external tenant
 
-After you register the external tenant in the Microsoft Entra ID tenant, add it as a custom OIDC identity provider in the external tenant. Follow the steps in [Configure a new OpenID Connect identity provider in the admin center](how-to-custom-oidc-federation-customers#configure-a-new-openid-connect-identity-provider-in-the-admin-center) and use the following Microsoft Entra ID-specific values:
+After you register the external tenant in the Microsoft Entra ID tenant, add it as a custom OIDC identity provider in the external tenant. Follow the steps in [Configure a new OpenID Connect identity provider in the admin center](how-to-custom-oidc-federation-customers.md#configure-a-new-openid-connect-identity-provider-in-the-admin-center) and use the following Microsoft Entra ID-specific values:
 
 | Setting | Value |
 | --- | --- |
@@ -105,7 +105,7 @@ After you configure the Microsoft Entra ID identity provider, there are multiple
 
 ### Add the identity provider to a user flow
 
-Add the identity provider to a [sign-up and sign-in user flow](how-to-user-flow-sign-up-sign-in-customers) to allow sign-in and sign-up with the identity provider. See [Add an identity provider to a user flow](how-to-add-identity-provider-to-user-flow-customers). An external user can then self-register in the External ID tenant. When the user selects the federated Microsoft Entra ID identity provider on the sign-in page and authenticates with their organizational account, a user account is automatically created in the external tenant.
+Add the identity provider to a [sign-up and sign-in user flow](how-to-user-flow-sign-up-sign-in-customers.md) to allow sign-in and sign-up with the identity provider. See [Add an identity provider to a user flow](how-to-add-identity-provider-to-user-flow-customers.md). An external user can then self-register in the External ID tenant. When the user selects the federated Microsoft Entra ID identity provider on the sign-in page and authenticates with their organizational account, a user account is automatically created in the external tenant.
 
 Important
 
@@ -119,7 +119,7 @@ If you change the issuer or other configuration of an existing OpenID Connect id
 
 ### Create the user with Microsoft Graph API
 
-An admin can use the [Microsoft Graph API](/en-us/graph/api/user-post-users?tabs=http#example-3-create-a-customer-account-in-external-tenants) to create a user directly in the External ID tenant. This approach is useful for automated provisioning or migration scenarios.
+An admin can use the [Microsoft Graph API](https://learn.microsoft.com/en-us/graph/api/user-post-users?tabs=http#example-3-create-a-customer-account-in-external-tenants) to create a user directly in the External ID tenant. This approach is useful for automated provisioning or migration scenarios.
 
 The following example creates a federated user with an identity linked to the source Microsoft Entra ID tenant:
 
@@ -180,7 +180,7 @@ Error `40015` means that authentication at the external identity provider succee
 
 **How is adding Microsoft Entra ID as a custom OIDC federation different from inviting Microsoft Entra ID users as B2B guests?**
 
-Invited users from another Microsoft Entra tenant use the [default invitation redemption flow](../redemption-experience#invitation-redemption-flow) unless your application explicitly routes them to the custom OIDC identity provider.
+Invited users from another Microsoft Entra tenant use the [default invitation redemption flow](../redemption-experience.md#invitation-redemption-flow) unless your application explicitly routes them to the custom OIDC identity provider.
 
 With Microsoft Entra ID federation:
 
@@ -206,7 +206,7 @@ When `domain_hint` is used, a domain confirmation dialog appears to ensure the u
 
 **Can new users be automatically redirected based on their email domain when they enter their email address on the sign-in page?**
 
-There's limited support today. Domain-based acceleration using `domain_hint` is supported in specific configurations, but fully automatic redirection based solely on email domain for new users isn't yet supported. If domain-based routing is required, consider using explicit identity provider buttons or passing a `domain_hint` parameter when initiating sign-in. The `domain_hint` value for Microsoft Entra ID should be the domain name, for example `domain_hint=contoso.onmicrosoft.com`. For more information, see [Issuer Acceleration](concept-authentication-methods-customers#issuer-acceleration).
+There's limited support today. Domain-based acceleration using `domain_hint` is supported in specific configurations, but fully automatic redirection based solely on email domain for new users isn't yet supported. If domain-based routing is required, consider using explicit identity provider buttons or passing a `domain_hint` parameter when initiating sign-in. The `domain_hint` value for Microsoft Entra ID should be the domain name, for example `domain_hint=contoso.onmicrosoft.com`. For more information, see [Issuer Acceleration](concept-authentication-methods-customers.md#issuer-acceleration).
 
 **Can I hide specific identity provider buttons?**
 

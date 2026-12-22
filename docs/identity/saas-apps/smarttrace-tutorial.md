@@ -54,7 +54,7 @@ To get started, you need the following items:
 
 To configure the integration of SmartTrace into Microsoft Entra ID, you need to add SmartTrace from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, enter **SmartTrace** in the search box.
 4. Select **SmartTrace** in the results panel and then add the app. Wait a few seconds while the app is added to your tenant.
@@ -63,36 +63,36 @@ To configure the integration of SmartTrace into Microsoft Entra ID, you need to 
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **SmartTrace** &gt; **Single sign-on**.
 3. Perform the following steps in the below section:
 
     1. Select **Go to application**.
 
-        ![Screenshot showing the identity configuration.](common/go-to-application.png)
+        ![Screenshot showing the identity configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/go-to-application.png)
     2. Copy **Application (client) ID** and **Directory (tenant) ID**, use it later in the SmartTrace side configuration.
 
-        ![Screenshot of application client values.](media/smarttrace-tutorial/app.png)
+        ![Screenshot of application client values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/smarttrace-tutorial/app.png)
 4. Navigate to **Authentication** tab on the left menu and perform the following steps:
 
     1. In the **Redirect URIs** textbox, type a URL using the following pattern: `https://api.smarttrace.ai/v1/auth/callback/azure/<InstanceName>`
-    2. In the **Front-channel logout URL** textbox, type a URL using the following pattern: `https://api.smarttrace.ai/v1/auth/callback/azure-logout/<InstanceName>`![Screenshot showing the redirect values.](common/log.png)
+    2. In the **Front-channel logout URL** textbox, type a URL using the following pattern: `https://api.smarttrace.ai/v1/auth/callback/azure-logout/<InstanceName>`![Screenshot showing the redirect values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/log.png)
     3. Select **Configure** button.
 5. Navigate to **Certificates & secrets** on the left menu and perform the following steps:
 
     1. Go to **Client secrets** tab and select **+New client secret**.
     2. Enter a valid **Description** in the textbox and select **Expires** days from the drop-down as per your requirement and select **Add**.
 
-        ![Screenshot showing the client secrets value.](common/client-secret.png)
+        ![Screenshot showing the client secrets value.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client-secret.png)
     3. Once you add a client secret, **Value** is generated. Copy the value and use it later in the SmartTrace side configuration.
 
-        ![Screenshot showing how to add a client secret.](common/client.png)
+        ![Screenshot showing how to add a client secret.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client.png)
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -106,7 +106,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to SmartTrace.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **SmartTrace**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment**dialog.
@@ -121,10 +121,10 @@ Below are the configuration steps to complete the OIDC federation setup:
 1. Sign into the SmartTrace site as an administrator.
 2. Go to **SmartTrace** header &gt; select **Integrations** and select pencil icon on the **Azure Active Directory** tile.
 
-    ![Screenshot of the SmartTrace header integrations.](media/smarttrace-tutorial/tile.png)
+    ![Screenshot of the SmartTrace header integrations.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/smarttrace-tutorial/tile.png)
 3. Perform the following steps in the **Azure Active Directory** page:
 
-    ![Screenshot of the configuration page in SmartTrace.](media/smarttrace-tutorial/header.png)
+    ![Screenshot of the configuration page in SmartTrace.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/smarttrace-tutorial/header.png)
 
     1. In the **APPLICATION ID** textbox, paste the **Application (client) ID**, which you have copied from the Microsoft Entra page.
     2. In the **TENANT ID** textbox, paste the **Directory (tenant) ID**, which you have copied from the Microsoft Entra page.

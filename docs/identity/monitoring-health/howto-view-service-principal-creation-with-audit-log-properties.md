@@ -35,15 +35,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # How to investigate why a service principal was created in your tenant - Microsoft Entra ID
 
-When a new service principal appears in your tenant, you might want to understand why it was created and who or what initiated the process. The [new audit log properties](understand-service-principal-creation-with-new-audit-log-properties)`ServicePrincipalProvisioningType`, `SubscribedSkus`, and `AppOwnerOrganizationId` help you quickly determine whether the service principal was provisioned by Microsoft, created by a user, or added by an external application. The following steps show you how to access these properties in the Microsoft Entra admin center to use them in your investigations. You can also leverage Microsoft Graph API and Log Analytics to access these new properties.
+When a new service principal appears in your tenant, you might want to understand why it was created and who or what initiated the process. The [new audit log properties](understand-service-principal-creation-with-new-audit-log-properties.md)`ServicePrincipalProvisioningType`, `SubscribedSkus`, and `AppOwnerOrganizationId` help you quickly determine whether the service principal was provisioned by Microsoft, created by a user, or added by an external application. The following steps show you how to access these properties in the Microsoft Entra admin center to use them in your investigations. You can also leverage Microsoft Graph API and Log Analytics to access these new properties.
 
 ## Prerequisites
 
 To view and use these properties in Microsoft Entra audit logs, you need:
 
 - Access to the Microsoft Entra admin center.
-- One of the following roles (or a role with equivalent permissions): [Security Administrator](../role-based-access-control/permissions-reference#security-administrator), [Security Reader](../role-based-access-control/permissions-reference#security-reader), or [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
-- Audit logging enabled for your tenant. For more information, see the [Microsoft Entra audit logs overview](concept-audit-logs).
+- One of the following roles (or a role with equivalent permissions): [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator), [Security Reader](../role-based-access-control/permissions-reference.md#security-reader), or [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
+- Audit logging enabled for your tenant. For more information, see the [Microsoft Entra audit logs overview](concept-audit-logs.md).
 
 ## View audit log properties to understand service principal details
 
@@ -74,7 +74,7 @@ These enhancements are designed to make it easier for you to interpret service p
 
 ## Use Microsoft Graph
 
-To retrieve these events programmatically, query the [List directoryAudits](/en-us/graph/api/directoryaudit-list?view=graph-rest-1.0&amp;preserve-view=true) operation and filter on the activity name. The new properties are returned in the `additionalDetails` collection of each event.
+To retrieve these events programmatically, query the [List directoryAudits](https://learn.microsoft.com/en-us/graph/api/directoryaudit-list?view=graph-rest-1.0&preserve-view=true) operation and filter on the activity name. The new properties are returned in the `additionalDetails` collection of each event.
 
 ```http
 GET https://graph.microsoft.com/v1.0/auditLogs/directoryAudits?$filter=activityDisplayName eq 'Add service principal'

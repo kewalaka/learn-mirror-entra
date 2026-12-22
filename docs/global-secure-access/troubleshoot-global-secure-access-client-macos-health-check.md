@@ -44,7 +44,7 @@ The Advanced diagnostics Health check runs tests to verify that the macOS Global
 
 To run a health check for the macOS Global Secure Access client:
 
-1. Select **Global Secure Access** in the menu bar and select **Settings**.![Screen shot of the system tray menu with the Settings option highlighted.](media/troubleshoot-global-secure-access-client-macos-health-check/system-tray-settings.png)
+1. Select **Global Secure Access** in the menu bar and select **Settings**.![Screen shot of the system tray menu with the Settings option highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-macos-health-check/system-tray-settings.png)
 2. Select the **Troubleshooting** tab.
 3. In the **Advanced Diagnostics tool** section, select **Run tool**.
 4. In the **Advanced Diagnostics** window, select the **Health Check** tab. Switching tabs runs the health check.
@@ -55,7 +55,7 @@ Most of the Health check tests depend on one another. If tests fail:
 
 1. Resolve the first failed test in the list.
 2. Select **Refresh** to view the updated test status.
-3. Repeat until you resolve all failed tests.[![Screen shot of the macOS Global Secure Access client, open to the Health check tab, with example health check results listed.](media/troubleshoot-global-secure-access-client-macos-health-check/macos-health-check-results.png)](media/troubleshoot-global-secure-access-client-macos-health-check/macos-health-check-results.png#lightbox)
+3. Repeat until you resolve all failed tests.[![Screen shot of the macOS Global Secure Access client, open to the Health check tab, with example health check results listed.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-macos-health-check/macos-health-check-results.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-macos-health-check/macos-health-check-results.png#lightbox)
 
 ## Health check tests
 
@@ -63,7 +63,7 @@ The following checks verify the health of the Global Secure Access client.
 
 ### Notifications enabled
 
-The **Notifications enabled** test checks if the macOS Global Secure Access client notifications are enabled. If the test isn't enabled, open System Settings and allow the notifications. [![Screen shot of the Global Secure Access notifications settings, with all notifications enabled.](media/troubleshoot-global-secure-access-client-macos-health-check/allow-notifications.png)](media/troubleshoot-global-secure-access-client-macos-health-check/allow-notifications.png#lightbox)
+The **Notifications enabled** test checks if the macOS Global Secure Access client notifications are enabled. If the test isn't enabled, open System Settings and allow the notifications. [![Screen shot of the Global Secure Access notifications settings, with all notifications enabled.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-macos-health-check/allow-notifications.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-macos-health-check/allow-notifications.png#lightbox)
 
 ### System extension
 
@@ -72,13 +72,13 @@ This test checks if the client's system extension is installed and active. If th
 - Check for the option to **Allow Network Extension**:
 
     1. Select **Global Secure Access** in the menu bar.
-    2. If the option is available, select **Allow Network Extension** to enable the system extension.![Screenshot of the system tray menu with the Allow Network Extension option highlighted.](media/troubleshoot-global-secure-access-client-macos-health-check/allow-network-extension.png)
+    2. If the option is available, select **Allow Network Extension** to enable the system extension.![Screenshot of the system tray menu with the Allow Network Extension option highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-macos-health-check/allow-network-extension.png)
 - Allow the system extension in **Privacy & Security** settings:
 
     1. Open **System Settings**.
     2. Select **Privacy & Security**.
     3. Scroll down to the **Security** section.
-    4. If there's a message about the Global Secure Access system extension being blocked, select **Allow** to enable the system extension.[![Screenshot of the Privacy &amp; Security settings with the Allow button highlighted.](media/troubleshoot-global-secure-access-client-macos-health-check/privacy-security.png)](media/troubleshoot-global-secure-access-client-macos-health-check/privacy-security.png#lightbox)
+    4. If there's a message about the Global Secure Access system extension being blocked, select **Allow** to enable the system extension.[![Screenshot of the Privacy &amp; Security settings with the Allow button highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-macos-health-check/privacy-security.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-macos-health-check/privacy-security.png#lightbox)
 - Use a Terminal command to check if the system extension is running and enabled:
 
     1. Open **Terminal**.
@@ -97,7 +97,7 @@ This test checks if the Transparent Proxy service is running. If the test fails,
 1. Open **System Settings**.
 2. Select **Network**.
 3. Select **Filters & Proxies**.
-4. Verify that the Global Secure Access Transparent Proxy **Status** is **Enabled**. If not, switch it to **Enabled**.[![Screen shot of the Filters &amp; Proxies settings with the Transparent Proxy status set to Enabled.](media/troubleshoot-global-secure-access-client-macos-health-check/filters-proxies.png)](media/troubleshoot-global-secure-access-client-macos-health-check/filters-proxies.png#lightbox)
+4. Verify that the Global Secure Access Transparent Proxy **Status** is **Enabled**. If not, switch it to **Enabled**.[![Screen shot of the Filters &amp; Proxies settings with the Transparent Proxy status set to Enabled.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-macos-health-check/filters-proxies.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-macos-health-check/filters-proxies.png#lightbox)
 5. If you can't enable the Transparent Proxy through **System Settings**, check the log file.
 
 ### UI - System extension bridge (IPC)
@@ -171,9 +171,9 @@ If the connection is closed, the DNS isn't encrypted. If any connection succeeds
 
 This test checks for a successful Global Secure Access authentication. A failed authentication results in an error or a prompt for an interactive sign-in. If the test fails:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator).
 2. Go to **Entra ID** &gt; **Devices** &gt; **Overview**.
-3. Verify that the device is registered and that you're signed in to the Microsoft Entra tenant. For more information, see [Manage device identities using the Microsoft Entra admin center](../identity/devices/manage-device-identities).
+3. Verify that the device is registered and that you're signed in to the Microsoft Entra tenant. For more information, see [Manage device identities using the Microsoft Entra admin center](../identity/devices/manage-device-identities.md).
 4. Select **Audit logs**.
 5. Check the log file: **com.microsoft.naas.globalsecure-df xx.xx.xx.xx.log**
 
@@ -195,7 +195,7 @@ Break-glass mode prevents the Global Secure Access client from tunneling network
 
 If you want the client to acquire traffic and send it to the Global Secure Access service:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator).
 2. Navigate to Global Secure **Access** &gt; **Connect** &gt; **Traffic forwarding**.
 3. Enable at least one of the traffic profiles that match your organization's needs.
 

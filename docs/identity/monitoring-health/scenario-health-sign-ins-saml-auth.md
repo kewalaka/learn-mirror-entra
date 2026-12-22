@@ -36,8 +36,8 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra Health monitoring provides a set of tenant-level health metrics you can monitor to help improve the health of your tenant. The Security Assertion Markup Language (SAML) authentication scenario monitors SAML 2.0 authentication attempts that the Microsoft Entra cloud service for your tenant successfully processed.
 
-- [Learn how the Microsoft Identity platform uses the SAML protocol](../../identity-platform/saml-protocol-reference)
-- [Use a SAML 2.0 IdP for single sign on](../hybrid/connect/how-to-connect-fed-saml-idp).
+- [Learn how the Microsoft Identity platform uses the SAML protocol](../../identity-platform/saml-protocol-reference.md)
+- [Use a SAML 2.0 IdP for single sign on](../hybrid/connect/how-to-connect-fed-saml-idp.md).
 - This metric currently excludes WS-FED/SAML 1.1 apps integrated with Microsoft Entra ID.
 - Alerts are not available for this scenario.
 
@@ -47,27 +47,27 @@ Microsoft Entra Health scenario monitoring and alerts are currently in PREVIEW. 
 
 ## Prerequisites
 
-There are different roles, permissions, and license requirements to view health monitoring signals and configure and receive alerts. We recommend using a role with least privilege access to align with the [Zero Trust guidance](/en-us/security/zero-trust/zero-trust-overview).
+There are different roles, permissions, and license requirements to view health monitoring signals and configure and receive alerts. We recommend using a role with least privilege access to align with the [Zero Trust guidance](https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview).
 
-- A tenant with a [Microsoft Entra P1 or P2 license](../../fundamentals/get-started-premium) is required to view the Microsoft Entra health scenario monitoring signals.
-- The [Reports Reader](../role-based-access-control/permissions-reference#reports-reader) role is the least privileged role required to view scenario monitoring signals.
+- A tenant with a [Microsoft Entra P1 or P2 license](../../fundamentals/get-started-premium.md) is required to view the Microsoft Entra health scenario monitoring signals.
+- The [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader) role is the least privileged role required to view scenario monitoring signals.
 - The `HealthMonitoringAlert.Read.All` permission is required to *view the alerts using the Microsoft Graph API*.
-- For a full list of roles, see [Least privileged role by task](../role-based-access-control/delegate-by-task#microsoft-entra-health-least-privileged-roles).
+- For a full list of roles, see [Least privileged role by task](../role-based-access-control/delegate-by-task.md#microsoft-entra-health-least-privileged-roles).
 
 ## Investigate the signals and alerts
 
-Investigating an alert starts with gathering data. With Microsoft Entra Health in the Microsoft Entra admin center, you can view the signal and alert details in one place. You can also view the signals and alerts using the Microsoft Graph API. For more information, see [How to investigate health scenario alerts](howto-investigate-health-scenario-alerts) for guidance on how to gather data using the Microsoft Graph API.
+Investigating an alert starts with gathering data. With Microsoft Entra Health in the Microsoft Entra admin center, you can view the signal and alert details in one place. You can also view the signals and alerts using the Microsoft Graph API. For more information, see [How to investigate health scenario alerts](howto-investigate-health-scenario-alerts.md) for guidance on how to gather data using the Microsoft Graph API.
 
-1. Sign into the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign into the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Health**. The page opens to the Service Level Agreement (SLA) Attainment page.
 3. Select the **Health Monitoring** tab.
 4. Select the **Sign-ins to applications using SAML authentication** scenario and then select an active alert from the page that opens.
 
-    [![Screenshot of the SAML Health monitoring scenario.](media/scenario-health-sign-ins-saml-auth/saml-alert.png)](media/scenario-health-sign-ins-saml-auth/saml-alert.png#lightbox)
+    [![Screenshot of the SAML Health monitoring scenario.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/scenario-health-sign-ins-saml-auth/saml-alert.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/scenario-health-sign-ins-saml-auth/saml-alert.png#lightbox)
 5. View the signal from the **View data graph** section to get familiar with the pattern and identify anomalies.
 6. Review the sign-in logs.
 
-    - [Review the sign-in log details](concept-sign-in-log-activity-details).
+    - [Review the sign-in log details](concept-sign-in-log-activity-details.md).
     - In the Microsoft Entra admin center, you might need to add the **Authentication protocol** column, then filter for **SAML 2.0** sign-ins to look for patterns in the sign-ins.
 
 ## Mitigate common issues

@@ -41,23 +41,23 @@ Device sync is disabled by default. Before you begin, make sure your environment
 
 Note
 
-This article explains how to configure Device Sync in Microsoft Entra Cloud Sync. It doesn't describe how the guided migration tool transfers Device Sync from Microsoft Entra Connect Sync. Review the [migration-tool prerequisites](migrate-connect-sync-cloud-sync-tool#prerequisites) before planning migration from Connect Sync. For platform capabilities and available migration paths, see the [migration decision guide](connect-to-cloud-sync-decision-guide#comparison-between-microsoft-entra-connect-and-cloud-sync) and [migration overview](migrate-azure-ad-connect-to-cloud-sync#choose-a-migration-path).
+This article explains how to configure Device Sync in Microsoft Entra Cloud Sync. It doesn't describe how the guided migration tool transfers Device Sync from Microsoft Entra Connect Sync. Review the [migration-tool prerequisites](migrate-connect-sync-cloud-sync-tool.md#prerequisites) before planning migration from Connect Sync. For platform capabilities and available migration paths, see the [migration decision guide](connect-to-cloud-sync-decision-guide.md#comparison-between-microsoft-entra-connect-and-cloud-sync) and [migration overview](migrate-azure-ad-connect-to-cloud-sync.md#choose-a-migration-path).
 
 ## Prerequisites
 
 Make sure your environment meets these requirements:
 
-- Install the [Microsoft Entra provisioning agent](how-to-install) in your on-premises environment. The agent must be version 1.1.1107 or later. Download the latest available agent version from the Microsoft Entra admin center. For agent versions, see the [Microsoft Entra provisioning agent release history](reference-version-history).
-- Create an **AD to Microsoft Entra ID** Cloud Sync configuration. For configuration steps, see [Configure provisioning from Active Directory to Microsoft Entra ID](how-to-configure).
+- Install the [Microsoft Entra provisioning agent](how-to-install.md) in your on-premises environment. The agent must be version 1.1.1107 or later. Download the latest available agent version from the Microsoft Entra admin center. For agent versions, see the [Microsoft Entra provisioning agent release history](reference-version-history.md).
+- Create an **AD to Microsoft Entra ID** Cloud Sync configuration. For configuration steps, see [Configure provisioning from Active Directory to Microsoft Entra ID](how-to-configure.md).
 - Your Microsoft Entra tenant ID and the verified domain that devices use for authentication. For federated environments, use a federated domain. Otherwise, use the primary `*.onmicrosoft.com` domain.
 - If you need to configure the SCP, temporary access to an account that's a member of the **Enterprise Admins** group in each AD forest that contains domain-joined computers. Use your organization's just-in-time privileged access process, if available.
-- To configure device sync in the Microsoft Entra admin center, use an account with at least the [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator) role.
+- To configure device sync in the Microsoft Entra admin center, use an account with at least the [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role.
 
 ## Configure a service connection point
 
 Configure an SCP in each AD forest that contains domain-joined computers. Devices use the SCP to discover the Microsoft Entra tenant where they register.
 
-An SCP might already be configured in the forest. Before you run the script, [verify the existing SCP values](../../devices/hybrid-join-manual#configure-a-service-connection-point), and record the current `azureADName` and `azureADId` values so that you can restore them if necessary. If the values already identify the intended tenant, skip to Enable device sync.
+An SCP might already be configured in the forest. Before you run the script, [verify the existing SCP values](../../devices/hybrid-join-manual.md#configure-a-service-connection-point), and record the current `azureADName` and `azureADId` values so that you can restore them if necessary. If the values already identify the intended tenant, skip to Enable device sync.
 
 Warning
 
@@ -157,19 +157,19 @@ To configure the SCP, follow these steps:
 
 Enable device sync in the existing **AD to Microsoft Entra ID** Cloud Sync configuration.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 
-    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
+    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
 
 1. Select your existing **AD to Microsoft Entra ID** configuration.
 2. Select **Properties**. Under **Basics**, confirm that **Device sync** is **Disabled**.
 
-    [![Screenshot of Cloud Sync configuration properties with device sync disabled.](media/device-sync/device-sync-disabled.png)](media/device-sync/device-sync-disabled.png#lightbox)
+    [![Screenshot of Cloud Sync configuration properties with device sync disabled.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/device-sync/device-sync-disabled.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/device-sync/device-sync-disabled.png#lightbox)
 3. Next to **Basics**, select the edit icon.
 4. Select **Enable device sync**, and then select **Apply**.
 
-    [![Screenshot of Cloud Sync basic settings with device sync enabled.](media/device-sync/enable-device-sync.png)](media/device-sync/enable-device-sync.png#lightbox)
+    [![Screenshot of Cloud Sync basic settings with device sync enabled.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/device-sync/enable-device-sync.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/device-sync/enable-device-sync.png#lightbox)
 
 ## Review synchronized device attributes
 
@@ -193,10 +193,10 @@ The `RegisteredOwnerReference` mapping is applied only the first time Cloud Sync
 
 Provision a device on demand to run device synchronization for a specific AD computer object.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 
-    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
+    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
 
 1. Select your existing **AD to Microsoft Entra ID** configuration.
 2. Select **Provision on demand**.
@@ -210,18 +210,18 @@ You can create and start the device sync job, or provision a device on demand, b
 
 ### Create and start a device sync job
 
-1. Use [Create synchronizationJob](/en-us/graph/api/synchronization-synchronization-post-jobs?tabs=http) to create a device sync job.
+1. Use [Create synchronizationJob](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronization-post-jobs?tabs=http) to create a device sync job.
 2. In the request:
 
     - Use the service principal ID of your **AD to Microsoft Entra ID** service principal.
     - Set `templateId` to `AD2AADDeviceSync`.
-3. Use [Start synchronizationJob](/en-us/graph/api/synchronization-synchronizationjob-start?tabs=http) to start the device sync job.
+3. Use [Start synchronizationJob](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-start?tabs=http) to start the device sync job.
 
 ### Provision a device on demand with Microsoft Graph
 
-1. Use [Get synchronizationSchema](/en-us/graph/api/synchronization-synchronizationschema-get?tabs=http) with your device sync job.
+1. Use [Get synchronizationSchema](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationschema-get?tabs=http) with your device sync job.
 2. In the response, get the device sync rule ID from `synchronizationRules`.
-3. Use [synchronizationJob: provisionOnDemand](/en-us/graph/api/synchronization-synchronizationjob-provisionondemand?tabs=http). In the request body, set:
+3. Use [synchronizationJob: provisionOnDemand](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-provisionondemand?tabs=http). In the request body, set:
 
     - `objectId` to the computer's distinguished name from Active Directory Users and Computers.
     - `objectTypeName` to `computer`.

@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Conditional Access policies historically applied only to users when they access apps and services like SharePoint Online. We're now extending support for Conditional Access policies to be applied to service principals owned by the organization. We call this capability Conditional Access for workload identities.
 
-A [workload identity](../../workload-id/workload-identities-overview) is an identity that allows an application or service principal access to resources, sometimes in the context of a user. These workload identities differ from traditional user accounts as they:
+A [workload identity](../../workload-id/workload-identities-overview.md) is an identity that allows an application or service principal access to resources, sometimes in the context of a user. These workload identities differ from traditional user accounts as they:
 
 - Can’t perform multifactor authentication.
 - Often have no formal lifecycle process.
@@ -52,7 +52,7 @@ Workload Identities Premium licenses are required to create or modify Conditiona
 
 Note
 
-Policy can be applied to single tenant service principals that are registered in your tenant. Microsoft and third-party SaaS applications, including multitenant apps, are not covered by these policies. Managed identities aren't covered by policy. Managed identities could be included in an [access review](../../id-governance/access-reviews-overview) instead.
+Policy can be applied to single tenant service principals that are registered in your tenant. Microsoft and third-party SaaS applications, including multitenant apps, are not covered by these policies. Managed identities aren't covered by policy. Managed identities could be included in an [access review](../../id-governance/access-reviews-overview.md) instead.
 
 Note
 
@@ -62,7 +62,7 @@ Conditional Access for workload identities enables blocking service principals:
 
 - From outside of known public IP ranges.
 - Based on risk detected by Microsoft Entra ID Protection.
-- In combination with [authentication contexts](concept-conditional-access-cloud-apps#authentication-context).
+- In combination with [authentication contexts](concept-conditional-access-cloud-apps.md#authentication-context).
 
 ## Implementation
 
@@ -70,7 +70,7 @@ Conditional Access for workload identities enables blocking service principals:
 
 Create a location based Conditional Access policy that applies to service principals.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Give your policy a name. Create a meaningful standard for the names of your policies.
@@ -87,9 +87,9 @@ Create a location based Conditional Access policy that applies to service princi
 
 Create a risk-based Conditional Access policy that applies to service principals.
 
-[![Creating a Conditional Access policy with a workload identity and risk as a condition.](media/workload-identity/conditional-access-workload-identity-risk-policy.png)](media/workload-identity/conditional-access-workload-identity-risk-policy.png#lightbox)
+[![Creating a Conditional Access policy with a workload identity and risk as a condition.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/workload-identity/conditional-access-workload-identity-risk-policy.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/workload-identity/conditional-access-workload-identity-risk-policy.png#lightbox)
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Give your policy a name. Create a meaningful standard for the names of your policies.

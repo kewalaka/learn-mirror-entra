@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 Welcome! This probably isn't the page you were expecting. While we work on a fix, this link should take you to the right article:
 
 > 
-> [Quickstart: Sign in users in single-page apps (SPA) via the authorization code flow with Proof Key for Code Exchange (PKCE) using Angular](quickstart-single-page-app-angular-sign-in)
+> [Quickstart: Sign in users in single-page apps (SPA) via the authorization code flow with Proof Key for Code Exchange (PKCE) using Angular](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-single-page-app-angular-sign-in)
 
 We apologize for the inconvenience and appreciate your patience while we work to get this resolved.
 
@@ -56,7 +56,7 @@ This quickstart uses MSAL Angular v2 with the authorization code flow.
 
 For the code sample in this quickstart to work, add a **Redirect URI** of `http://localhost:4200/`.
 
-![Already configured](media/quickstart-v2-javascript/green-check.png) Your application is configured with these attributes.
+![Already configured](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-v2-javascript/green-check.png) Your application is configured with these attributes.
 
 #### Step 2: Download the project
 
@@ -89,7 +89,7 @@ Run the project with a web server by using Node.js:
 
 ### How the sample works
 
-![Diagram showing the authorization code flow for a single-page application.](media/quickstart-v2-javascript-auth-code/diagram-01-auth-code-flow.png)
+![Diagram showing the authorization code flow for a single-page application.](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-v2-javascript-auth-code/diagram-01-auth-code-flow.png)
 
 ### msal.js
 

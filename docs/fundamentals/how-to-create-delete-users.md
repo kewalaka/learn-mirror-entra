@@ -37,11 +37,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra ID allows you to create several types of users in your tenant, which provides greater flexibility in how you manage your organization's users.
 
-This article explains how to create a new user, invite an external guest, and delete a user in your workforce tenant. It also includes information about creating users in an external tenant for [Microsoft Entra External ID](../external-id/customers/overview-customers-ciam) scenarios.
+This article explains how to create a new user, invite an external guest, and delete a user in your workforce tenant. It also includes information about creating users in an external tenant for [Microsoft Entra External ID](../external-id/customers/overview-customers-ciam.md) scenarios.
 
 Note
 
-For information about viewing or deleting personal data, please review Microsoft's guidance on the [Windows data subject requests for the GDPR](/en-us/microsoft-365/compliance/gdpr-dsr-windows) site. For general information about GDPR, see the [GDPR section of the Microsoft Trust Center](https://www.microsoft.com/trust-center/privacy/gdpr-overview) and the [GDPR section of the Service Trust portal](https://servicetrust.microsoft.com/ViewPage/GDPRGetStarted).
+For information about viewing or deleting personal data, please review Microsoft's guidance on the [Windows data subject requests for the GDPR](https://learn.microsoft.com/en-us/microsoft-365/compliance/gdpr-dsr-windows) site. For general information about GDPR, see the [GDPR section of the Microsoft Trust Center](https://www.microsoft.com/trust-center/privacy/gdpr-overview) and the [GDPR section of the Service Trust portal](https://servicetrust.microsoft.com/ViewPage/GDPRGetStarted).
 
 ## Types of users
 
@@ -53,24 +53,24 @@ A Microsoft Entra workforce tenant has the following user types:
 
 - **Internal member**: These users are most likely full-time employees in your organization.
 - **Internal guest**: These users have an account in your tenant, but have guest-level privileges. It's possible they were created within your tenant prior to the availability of B2B collaboration.
-- **External member**: These users authenticate using an external account, but have member access to your tenant. These types of users are common in [multitenant organizations](../identity/multi-tenant-organizations/overview#what-is-the-multitenant-organization-scenario).
+- **External member**: These users authenticate using an external account, but have member access to your tenant. These types of users are common in [multitenant organizations](../identity/multi-tenant-organizations/overview.md#what-is-the-multitenant-organization-scenario).
 - **External guest**: These users are true guests of your tenant who authenticate using an external method and who have guest-level privileges.
 
-For more information about the differences between internal and external guests and members, see [B2B collaboration properties](../external-id/user-properties).
+For more information about the differences between internal and external guests and members, see [B2B collaboration properties](../external-id/user-properties.md).
 
 Authentication methods vary based on the type of user you create. Internal guests and members have credentials in your Microsoft Entra tenant that can be managed by administrators. These users can also reset their own password. External members authenticate to their home Microsoft Entra tenant and your Microsoft Entra tenant authenticates the user through a federated sign-in with the external member's Microsoft Entra tenant. If external members forget their password, the administrator in their Microsoft Entra tenant can reset their password. External guests set up their own password using the link they receive in email when their account is created.
 
-Reviewing the default user permissions may also help you determine the type of user you need to create. For more information, see [Set default user permissions](users-default-permissions).
+Reviewing the default user permissions may also help you determine the type of user you need to create. For more information, see [Set default user permissions](users-default-permissions.md).
 
 ### Users in external tenants
 
-A Microsoft Entra tenant in an *external* configuration is used exclusively for [Microsoft Entra External ID](../external-id/customers/overview-customers-ciam) scenarios. An external tenant can include the following user types:
+A Microsoft Entra tenant in an *external* configuration is used exclusively for [Microsoft Entra External ID](../external-id/customers/overview-customers-ciam.md) scenarios. An external tenant can include the following user types:
 
-- **Internal user**: These users authenticate internally, and are typically admins with assigned [Microsoft Entra roles](../identity/role-based-access-control/permissions-reference) in your external tenant.
-- **External user**: These users are consumers and business customers of the apps registered in your external tenant. They have a local account with [default user privileges](../external-id/customers/reference-user-permissions) and authenticate via a local account or via external identity providers. See how to create a new external user.
-- **External guest**: These users sign in with their own external credentials and are typically admins with assigned [Microsoft Entra roles](../identity/role-based-access-control/permissions-reference) in your external tenant.
+- **Internal user**: These users authenticate internally, and are typically admins with assigned [Microsoft Entra roles](../identity/role-based-access-control/permissions-reference.md) in your external tenant.
+- **External user**: These users are consumers and business customers of the apps registered in your external tenant. They have a local account with [default user privileges](../external-id/customers/reference-user-permissions.md) and authenticate via a local account or via external identity providers. See how to create a new external user.
+- **External guest**: These users sign in with their own external credentials and are typically admins with assigned [Microsoft Entra roles](../identity/role-based-access-control/permissions-reference.md) in your external tenant.
 
-For more information, see [Default user permissions](../external-id/customers/reference-user-permissions) for external tenants.
+For more information, see [Default user permissions](../external-id/customers/reference-user-permissions.md) for external tenants.
 
 ## Prerequisites
 
@@ -84,20 +84,20 @@ The required role of least privilege varies based on the type of user you're add
 
 ## Create a new user
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 
-    ![Screenshot of the All users page in Microsoft Entra ID.](media/how-to-create-delete-users/all-users-page.png)
+    ![Screenshot of the All users page in Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-create-delete-users/all-users-page.png)
 3. Select **New user** &gt; **Create new user**.
 
-    ![Screenshot of the create new user menu in Microsoft Entra ID.](media/how-to-create-delete-users/create-new-user-menu.png)
+    ![Screenshot of the create new user menu in Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-create-delete-users/create-new-user-menu.png)
 4. Complete the remaining tabs in the **New user** page.
 
 ### Basics
 
-The **Basics** tab contains the core fields required to create a new user. Before you begin, [review the guidance on user name properties](how-to-manage-user-profile-info#guidance-on-user-name-properties).
+The **Basics** tab contains the core fields required to create a new user. Before you begin, [review the guidance on user name properties](how-to-manage-user-profile-info.md#guidance-on-user-name-properties).
 
-- **User principal name**: Enter a unique username and select a domain from the menu after the @ symbol. Select **Domain not listed** if you need to create a new domain. For more information, see [Add your custom domain name](add-custom-domain).
+- **User principal name**: Enter a unique username and select a domain from the menu after the @ symbol. Select **Domain not listed** if you need to create a new domain. For more information, see [Add your custom domain name](add-custom-domain.md).
 - **Mail nickname**: If you need to enter an email nickname that is different from the user principal name you entered, uncheck the **Derive from user principal name** option, then enter the mail nickname.
 - **Display name**: Enter the user's name, such as Chris Green or Chris A. Green
 - **Password**: Provide a password for the user to use during their initial sign-in. Uncheck the **Auto-generate password** option to enter a different password.
@@ -105,7 +105,7 @@ The **Basics** tab contains the core fields required to create a new user. Befor
 
 Either select the **Review + create** button to create the new user or **Next: Properties** to complete the next section.
 
-![Screenshot of the create new user Basics tab.](media/how-to-create-delete-users/create-new-user-basics-tab.png)
+![Screenshot of the create new user Basics tab.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-create-delete-users/create-new-user-basics-tab.png)
 
 ### Properties
 
@@ -129,7 +129,7 @@ You can assign the user to an administrative unit, group, or Microsoft Entra rol
 2. From the menu that appears, choose up to 20 groups from the list and select the **Select** button.
 3. Select the **Review + create** button.
 
-    ![Screenshot of the add group assignment process.](media/how-to-create-delete-users/add-group-assignment.png)
+    ![Screenshot of the add group assignment process.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-create-delete-users/add-group-assignment.png)
 
 **To assign a role to the new user**:
 
@@ -151,14 +151,14 @@ The final tab captures several key details from the user creation process. Revie
 
 Important
 
-These steps apply to [Microsoft Entra External ID](../external-id/customers/overview-customers-ciam) external tenants only.
+These steps apply to [Microsoft Entra External ID](../external-id/customers/overview-customers-ciam.md) external tenants only.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
-2. Make sure you're signed in to your external tenant. Use the **Settings** icon ![](media/how-to-create-delete-users/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
+2. Make sure you're signed in to your external tenant. Use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-create-delete-users/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **Users**.
 4. Select **New user** &gt; **Create new external user**.
 
-    ![Screenshot of the create new external user menu in Microsoft Entra ID.](media/how-to-create-delete-users/create-new-external-user-menu.png)
+    ![Screenshot of the create new external user menu in Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-create-delete-users/create-new-external-user-menu.png)
 5. On the **Create new user** page, complete the Basics tab as described earlier in this article, but with these variations:
 
     - Instead of a user principal name and mail nickname, specify the user's email for sign-in. Next to **Identities**, under **Sign-in method**, choose **Email**. Under **Value**, enter the user's email address.
@@ -179,11 +179,11 @@ Note
 
 This feature applies to both workforce and external tenants, but is currently in preview for external tenants.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Invite external user**.
 
-    ![Screenshot of the invite external user menu option.](media/how-to-create-delete-users/invite-external-user-menu.png)
+    ![Screenshot of the invite external user menu option.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-create-delete-users/invite-external-user-menu.png)
 4. Complete the remaining tabs in the **New user** page (as shown below).
 
 ### Basics for external users
@@ -194,7 +194,7 @@ In this section, you're inviting the guest to your tenant using *their email add
 - **Display name**: Provide the display name.
 - **Invitation message**: Select the **Send invite message** checkbox to customize a brief message to the guest. Provide a Cc recipient, if necessary.
 
-![Screenshot of the invite external user Basics tab.](media/how-to-create-delete-users/invite-external-user-basics-tab.png)
+![Screenshot of the invite external user Basics tab.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-create-delete-users/invite-external-user-basics-tab.png)
 
 ### Guest user invitations
 
@@ -206,17 +206,17 @@ When you invite an external guest user by sending an email invitation, you can c
     - If the invitation state is **PendingAcceptance**, select the **Resend invitation** link to send another email.
     - You can also select the **Properties** for the user and view the **Invitation state**.
 
-![Screenshot of the user details with the invitation status options highlighted.](media/how-to-create-delete-users/external-user-invitation-state.png)
+![Screenshot of the user details with the invitation status options highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-create-delete-users/external-user-invitation-state.png)
 
 ## Add other users
 
-There might be scenarios in which you want to manually create consumer accounts in your Azure Active Directory B2C (Azure AD B2C) directory. For more information about creating consumer accounts, see [Create and delete consumer users in Azure AD B2C](/en-us/azure/active-directory-b2c/manage-users-portal).
+There might be scenarios in which you want to manually create consumer accounts in your Azure Active Directory B2C (Azure AD B2C) directory. For more information about creating consumer accounts, see [Create and delete consumer users in Azure AD B2C](https://learn.microsoft.com/en-us/azure/active-directory-b2c/manage-users-portal).
 
 Important
 
-Effective May 1, 2025, Azure Active Directory B2C (Azure AD B2C) is no longer available for new customers to purchase. To learn more, see [Is Azure AD B2C still available to purchase?](/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ.
+Effective May 1, 2025, Azure Active Directory B2C (Azure AD B2C) is no longer available for new customers to purchase. To learn more, see [Is Azure AD B2C still available to purchase?](https://learn.microsoft.com/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ.
 
-If you have an environment with both Microsoft Entra ID (cloud) and Windows Server Active Directory (on-premises), you can add new users by syncing the existing user account data. For more information about hybrid environments and users, see [Integrate your on-premises directories with Microsoft Entra ID](../identity/hybrid/whatis-hybrid-identity).
+If you have an environment with both Microsoft Entra ID (cloud) and Windows Server Active Directory (on-premises), you can add new users by syncing the existing user account data. For more information about hybrid environments and users, see [Integrate your on-premises directories with Microsoft Entra ID](../identity/hybrid/whatis-hybrid-identity.md).
 
 ## Delete a user
 
@@ -225,18 +225,18 @@ You can delete an existing user using the [Microsoft Entra admin center](https:/
 - You must have at least the User Administrator role assignment to delete users in your organization.
 - Those with the Privileged Authentication Administrator role can delete any users including other administrators.
 - User Administrators can delete any non-admin users, Helpdesk Administrators, and other User Administrators.
-- For more information, see [Administrator role permissions in Microsoft Entra ID](../identity/role-based-access-control/permissions-reference).
+- For more information, see [Administrator role permissions in Microsoft Entra ID](../identity/role-based-access-control/permissions-reference.md).
 
 To delete a user, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Search for and select the user you want to delete.
 4. Select **Delete user**.
 
-    ![Screenshot of the All users page with a user selected and the Delete button highlighted.](media/how-to-create-delete-users/delete-existing-user.png)
+    ![Screenshot of the All users page with a user selected and the Delete button highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-create-delete-users/delete-existing-user.png)
 
-The user is deleted and no longer appears on the **All users** page. The user can be seen on the **Deleted users** page for the next 30 days and can be restored during that time. For more information about restoring a user, see [Restore or remove a recently deleted user using Microsoft Entra ID](users-restore).
+The user is deleted and no longer appears on the **All users** page. The user can be seen on the **Deleted users** page for the next 30 days and can be restored during that time. For more information about restoring a user, see [Restore or remove a recently deleted user using Microsoft Entra ID](users-restore.md).
 
 When a user is deleted, any licenses consumed by the user are made available for other users.
 

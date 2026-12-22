@@ -32,14 +32,14 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Quickstart: Call a web API that is protected by the Microsoft identity platform - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
-In this quickstart, you use a sample web app to show you how to protect an ASP.NET web API by using the Microsoft identity platform. The sample uses the [Microsoft Authentication Library (MSAL)](msal-overview) to handle authentication and authorization.
+In this quickstart, you use a sample web app to show you how to protect an ASP.NET web API by using the Microsoft identity platform. The sample uses the [Microsoft Authentication Library (MSAL)](msal-overview.md) to handle authentication and authorization.
 
 ## Prerequisites
 
 - An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com) and record its identifiers from the app **Overview** page. For more information, see [Register an application](quickstart-register-app).
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com) and record its identifiers from the app **Overview** page. For more information, see [Register an application](quickstart-register-app.md).
     - **Name**: *NewWebAPI1*
     - **Supported account types**: *Accounts in this organizational directory only (Single tenant)*
 
@@ -70,7 +70,7 @@ Once the API is registered, you can configure its permission by defining the sco
 # [ASP.NET Core](#tab/aspnet-core)
 ### Add delegated permissions (scopes)
 
-An API needs to publish a minimum of one scope, also called [Delegated Permission](permissions-consent-overview), for the client apps to obtain an access token for a user successfully. To publish a scope, follow these steps:
+An API needs to publish a minimum of one scope, also called [Delegated Permission](permissions-consent-overview.md), for the client apps to obtain an access token for a user successfully. To publish a scope, follow these steps:
 
 1. From the **App registrations** page, select the API application that you created (*ciam-ToDoList-api*) to open its **Overview** page.
 2. Under **Manage**, select **Expose an API**.
@@ -96,11 +96,11 @@ An API needs to publish a minimum of one scope, also called [Delegated Permissio
     | Admin consent description | *Allow the app to read and write the user's ToDo list using the 'ToDoListApi'* |
     | State | **Enabled** |
 
-Learn more about [the principle of least privilege when publishing permissions](/en-us/security/zero-trust/develop/protected-api-example) for a web API.
+Learn more about [the principle of least privilege when publishing permissions](https://learn.microsoft.com/en-us/security/zero-trust/develop/protected-api-example) for a web API.
 
 ### Add application permissions (app roles)
 
-An API needs to publish a minimum of one app role for applications, also called [Application permission](permissions-consent-overview), for the client apps to obtain an access token as themselves. Application permissions are the type of permissions that APIs should publish when they want to enable client applications to successfully authenticate as themselves and not need to sign-in users. To publish an application permission, follow these steps:
+An API needs to publish a minimum of one app role for applications, also called [Application permission](permissions-consent-overview.md), for the client apps to obtain an access token as themselves. Application permissions are the type of permissions that APIs should publish when they want to enable client applications to successfully authenticate as themselves and not need to sign-in users. To publish an application permission, follow these steps:
 
 1. From the **App registrations** page, select the application that you created (such as *ciam-ToDoList-api*) to open its **Overview** page.
 2. Under **Manage**, select **App roles**.
@@ -123,7 +123,7 @@ An API needs to publish a minimum of one app role for applications, also called 
     | Description | *Allow the app to read and write every user's ToDo list using the 'ToDoListApi'* |
     | Do you want to enable this app role? | Keep it checked |
 
-[![Screenshot that shows the field values when adding the scope to an API.](media/web-api-tutorial-01-register-app/add-a-scope.png)](media/web-api-tutorial-01-register-app/add-a-scope.png#lightbox)
+[![Screenshot that shows the field values when adding the scope to an API.](https://learn.microsoft.com/en-us/entra/identity-platform/media/web-api-tutorial-01-register-app/add-a-scope.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/web-api-tutorial-01-register-app/add-a-scope.png#lightbox)
 
 ---
 
@@ -178,7 +178,7 @@ Register your TodoListClient app in **App registrations** in the Microsoft Entra
 
 To register the TodoListClient app, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations** and select **New registration**.
 3. Select **New registration**.
 4. When the **Register an application page** opens, enter your application's registration information:

@@ -35,12 +35,12 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-It’s important to plan your verifiable credential solution so that in addition to issuing or validating credentials, you have a complete view of the architectural and business impacts of your solution. If you haven’t reviewed them already, review the [Introduction to Microsoft Entra Verified ID](decentralized-identifier-overview) and the [FAQs](verifiable-credentials-faq), and then complete the [Getting Started](verifiable-credentials-configure-tenant) tutorial.
+It’s important to plan your verifiable credential solution so that in addition to issuing or validating credentials, you have a complete view of the architectural and business impacts of your solution. If you haven’t reviewed them already, review the [Introduction to Microsoft Entra Verified ID](decentralized-identifier-overview.md) and the [FAQs](verifiable-credentials-faq.md), and then complete the [Getting Started](verifiable-credentials-configure-tenant.md) tutorial.
 
 This architectural overview introduces the capabilities and components of the Microsoft Entra Verified ID service. For more detailed information on issuance and validation, see
 
-- [Plan your issuance solution](plan-issuance-solution)
-- [Plan your verification solution](plan-verification-solution)
+- [Plan your issuance solution](plan-issuance-solution.md)
+- [Plan your verification solution](plan-verification-solution.md)
 
 ## Approaches to identity
 
@@ -52,7 +52,7 @@ Centralized approaches still work well in many cases, such as when applications,
 
 In centralized identity systems, the identity provider (IDP) controls the lifecycle and usage of credentials.
 
-![Architectural diagram showing centralized identity system with identity provider controlling user credentials, applications, and services within a single trust boundary.](media/introduction-to-verifiable-credentials-architecture/centralized-identity-architecture.png)
+![Architectural diagram showing centralized identity system with identity provider controlling user credentials, applications, and services within a single trust boundary.](https://learn.microsoft.com/en-us/entra/verified-id/media/introduction-to-verifiable-credentials-architecture/centralized-identity-architecture.png)
 
 However, there are scenarios where using a decentralized architecture with verifiable credentials can provide value by augmenting key scenarios such as
 
@@ -66,7 +66,7 @@ In decentralized identity systems, control of the lifecycle and usage of the cre
 
 Consider the scenario in the diagram where Proseware, an e-commerce website, wants to offer Woodgrove employees corporate discounts.
 
-![Architectural diagram showing decentralized identity system with Woodgrove as issuer, Alice as holder, and Proseware as verifier, connected through verifiable credentials and decentralized identifiers.](media/introduction-to-verifiable-credentials-architecture/decentralized-architecture.png)
+![Architectural diagram showing decentralized identity system with Woodgrove as issuer, Alice as holder, and Proseware as verifier, connected through verifiable credentials and decentralized identifiers.](https://learn.microsoft.com/en-us/entra/verified-id/media/introduction-to-verifiable-credentials-architecture/decentralized-architecture.png)
 
 Terminology for verifiable credentials (VCs) might be confusing if you're not familiar with VCs. The following definitions are from the [Verifiable Credentials Data Model 1.0](https://www.w3.org/TR/vc-data-model/) terminology section. After each definition, they're related to entities in the preceding diagram.
 
@@ -124,7 +124,7 @@ These use cases demonstrate how centralized identities and decentralized identit
 
 ## User journey: Onboarding to Woodgrove
 
-![Process flow diagram showing Alice's onboarding journey with Woodgrove, including awareness, activation through QR code, identity verification with Adatum, credential issuance, and presentation to complete application.](media/introduction-to-verifiable-credentials-architecture/onboarding-journey.png)
+![Process flow diagram showing Alice's onboarding journey with Woodgrove, including awareness, activation through QR code, identity verification with Adatum, credential issuance, and presentation to complete application.](https://learn.microsoft.com/en-us/entra/verified-id/media/introduction-to-verifiable-credentials-architecture/onboarding-journey.png)
 
 **Awareness**: Alice is interested in working for Woodgrove, Inc. and visits Woodgrove’s career website.
 
@@ -152,7 +152,7 @@ By combining centralized and decentralized identity architectures for onboarding
 
 ## User journey: Accessing resources inside the trust boundary
 
-![Architectural diagram showing Alice accessing Woodgrove resources within the centralized trust boundary, with identity provider controlling access to applications and services.](media/introduction-to-verifiable-credentials-architecture/inside-trust-boundary.png)
+![Architectural diagram showing Alice accessing Woodgrove resources within the centralized trust boundary, with identity provider controlling access to applications and services.](https://learn.microsoft.com/en-us/entra/verified-id/media/introduction-to-verifiable-credentials-architecture/inside-trust-boundary.png)
 
 As an employee, Alice is operating inside of the trust boundary of Woodgrove. Woodgrove acts as the identity provider (IDP) and maintains complete control of the identity and the configuration of the apps Alice uses to interact within the Woodgrove trust boundary. To use resources in the Microsoft Entra ID trust boundary, Alice provides potentially multiple forms of proof of identification to sign in to Woodgrove’s trust boundary and access the resources inside of Woodgrove’s technology environment. Multiple proofs is a typical scenario that is well served using a centralized identity architecture.
 
@@ -175,7 +175,7 @@ Woodgrove negotiates a product purchase discount with Proseware. All Woodgrove e
 
 With decentralized identifiers, Woodgrove can provide Alice with a verifiable credential (VC) that Alice can use to access Proseware’s website and other external resources.
 
-![Architectural diagram showing Alice using Woodgrove-issued verifiable credential to access Proseware resources outside the trust boundary, with decentralized verification process.](media/introduction-to-verifiable-credentials-architecture/external-resources.png)
+![Architectural diagram showing Alice using Woodgrove-issued verifiable credential to access Proseware resources outside the trust boundary, with decentralized verification process.](https://learn.microsoft.com/en-us/entra/verified-id/media/introduction-to-verifiable-credentials-architecture/external-resources.png)
 
 By providing Alice the VC, Woodgrove is attesting that Alice is an employee. Woodgrove is a trusted VC issuer in Proseware’s validation solution. This trust in Woodgrove’s issuance process allows Proseware to electronically accept the VC as proof that Alice is a Woodgrove employee and provide Alice the discount. As part of validation of the VC Alice presents, Proseware checks the validity of the VC by using the trust system. In this solution:
 
@@ -199,13 +199,13 @@ In decentralized identity architectures, the issuer, user, and relying party (RP
 
 For example: When VC holders need to access a resource, they must present the VC to that relying party. They do so by using a wallet application to read the RP’s request to present a VC. As a part of reading the request, the wallet application uses the RP’s DID to find the RP’s public keys using the trust system, validating that the request to present the VC hasn't been tampered with. To prove domain ownership, the wallet also checks that the DID is being referenced in a metadata document hosted in the DNS domain of the RP.
 
-![Technical diagram illustrating decentralized identity system workflow with DID resolution, trust system validation, wallet application interactions, and cryptographic verification processes.](media/introduction-to-verifiable-credentials-architecture/how-decentralized-works.png)
+![Technical diagram illustrating decentralized identity system workflow with DID resolution, trust system validation, wallet application interactions, and cryptographic verification processes.](https://learn.microsoft.com/en-us/entra/verified-id/media/introduction-to-verifiable-credentials-architecture/how-decentralized-works.png)
 
 ### Flow 1: Verifiable credential issuance
 
 In this flow, the credential holder interacts with the issuer to request a verifiable credential as illustrated in the following diagram.
 
-![Sequence diagram showing verifiable credential issuance flow from holder request through issuer web frontend, Microsoft Entra Verified ID service, QR code scanning, wallet validation, and credential storage.](media/introduction-to-verifiable-credentials-architecture/issuance.png)
+![Sequence diagram showing verifiable credential issuance flow from holder request through issuer web frontend, Microsoft Entra Verified ID service, QR code scanning, wallet validation, and credential storage.](https://learn.microsoft.com/en-us/entra/verified-id/media/introduction-to-verifiable-credentials-architecture/issuance.png)
 
 1. The holder starts the flow by using a browser or native application to access the issuer’s web frontend. There, the issuer website drives the user to collect data and executes issuer-specific logic to determine whether the credential can be issued, and its content.
 2. The issuer web frontend calls the Microsoft Entra Verified ID service to generate a VC issuance request.
@@ -223,11 +223,11 @@ In this flow, the credential holder interacts with the issuer to request a verif
     3. Depending on the VC contract requirements, the wallet might require the holder to collect additional information, for example asking for self-issued attributes, or navigating through an OIDC flow to obtain an id\_token.
 7. Submits the artifacts required by the contract to the Microsoft Entra Verified ID service. The Microsoft Entra Verified ID service returns the VC, signed with the issuer’s DID key and the wallet securely stores the VC.
 
-For detailed information on how to build an issuance solution and architectural considerations, see [Plan your Microsoft Entra Verified ID issuance solution](plan-issuance-solution).
+For detailed information on how to build an issuance solution and architectural considerations, see [Plan your Microsoft Entra Verified ID issuance solution](plan-issuance-solution.md).
 
 ### Flow 2: Verifiable credential presentation
 
-![Sequence diagram showing verifiable credential presentation flow from holder accessing relying party through Microsoft Entra Verified ID service, QR code scanning, wallet validation, credential sharing, and verification callback.](media/introduction-to-verifiable-credentials-architecture/presentation.png)
+![Sequence diagram showing verifiable credential presentation flow from holder accessing relying party through Microsoft Entra Verified ID service, QR code scanning, wallet validation, credential sharing, and verification callback.](https://learn.microsoft.com/en-us/entra/verified-id/media/introduction-to-verifiable-credentials-architecture/presentation.png)
 
 In this flow, a holder interacts with a relying party (RP) to present a VC as part of its authorization requirements.
 
@@ -251,7 +251,7 @@ In this flow, a holder interacts with a relying party (RP) to present a VC as pa
 7. The Microsoft Entra Verified ID service validates the response sent by the wallet. In some cases, the VC issuer can revoke the VC. To make sure the VC is still valid, the verifier needs to check with the VC issuer. This depends on how the verifier asked for the VC in step 2.
 8. Upon validation, the Microsoft Entra Verified ID service calls back the RP with the result.
 
-For detailed information on how to build a validation solution and architectural considerations, see [Plan your Microsoft Entra Verified ID verification solution](plan-verification-solution).
+For detailed information on how to build a validation solution and architectural considerations, see [Plan your Microsoft Entra Verified ID verification solution](plan-verification-solution.md).
 
 ## Key takeaways
 

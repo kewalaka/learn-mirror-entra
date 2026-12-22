@@ -45,7 +45,7 @@ To configure external MFA, you need the following information from your external
 - A **Client ID** is an identifier from your provider used as part of the authentication integration to identify Microsoft Entra ID requesting authentication.
 - A **Discovery URL** is the OpenID Connect (OIDC) discovery endpoint for the external authentication provider.
 
-    For more information about how to set up the app registration, see [Configure a new external authentication provider with Microsoft Entra ID](concept-authentication-external-method-provider#configure-a-new-external-authentication-provider-with-microsoft-entra-id).
+    For more information about how to set up the app registration, see [Configure a new external authentication provider with Microsoft Entra ID](concept-authentication-external-method-provider.md#configure-a-new-external-authentication-provider-with-microsoft-entra-id).
 
     Important
 
@@ -59,10 +59,10 @@ External MFAs are managed with the Microsoft Entra ID Authentication methods pol
 
 Before you configure external MFA in the admin center, make sure you have the metadata to configure external MFA.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt; **Add external MFA**.
 
-    ![Screenshot of how to add an external MFA in the Microsoft Entra admin center.](media/how-to-authentication-external-method-manage/add-external-method.png)
+    ![Screenshot of how to add an external MFA in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-external-method-manage/add-external-method.png)
 
     Add method properties based on configuration information from your provider. For example:
 
@@ -75,19 +75,19 @@ Before you configure external MFA in the admin center, make sure you have the me
 
     The user sees the display name in the method picker. You can't change the name after you create the method. The display name must be unique.
 
-    ![Screenshot of how to add external MFA properties.](media/how-to-authentication-external-method-manage/method-properties.png)
+    ![Screenshot of how to add external MFA properties.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-external-method-manage/method-properties.png)
 
-    You need at least the [Privileged Role Administrator](../role-based-access-control/permissions-reference#privileged-role-administrator) role to grant admin consent for the provider’s application. If you don't have the role required to grant consent, you can still save your authentication method, but you can't enable it until consent is granted.
+    You need at least the [Privileged Role Administrator](../role-based-access-control/permissions-reference.md#privileged-role-administrator) role to grant admin consent for the provider’s application. If you don't have the role required to grant consent, you can still save your authentication method, but you can't enable it until consent is granted.
 
     After you enter the values from your provider, press the button to request for admin consent to be granted to the application so that it can read the required info from the user to authenticate correctly. You're prompted to sign in with an account with admin permissions and grant the provider’s application with the required permissions.
 
     After you sign in, select **Accept** to grant admin consent:
 
-    ![Screenshot of how to grant admin consent.](media/how-to-authentication-external-method-manage/permissions-requested.png)
+    ![Screenshot of how to grant admin consent.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-external-method-manage/permissions-requested.png)
 
     You can see the permissions that the provider application requests before you grant consent. After you grant admin consent and the change replicates, the page refreshes to show that admin consent was granted.
 
-    ![Screenshot of Authentication methods policy after consent is granted.](media/how-to-authentication-external-method-manage/consent-granted.png)
+    ![Screenshot of Authentication methods policy after consent is granted.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-external-method-manage/consent-granted.png)
 
 If the application has permissions, then you can also enable the method before saving. Otherwise, you need to save the method in a disabled state, and enable after the application is granted consent.
 
@@ -99,7 +99,7 @@ If the application is deleted or no longer has permission, users see an error an
 
 To manage your external MFA in the Microsoft Entra admin center, open the Authentication methods policy. Select the method name to open the configuration options. You can choose which users are included and excluded from using this method.
 
-![Screenshot of how to scope usage of the external MFA for specific users.](media/how-to-authentication-external-method-manage/target.png)
+![Screenshot of how to scope usage of the external MFA for specific users.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-external-method-manage/target.png)
 
 ### Delete external MFA in the admin center
 
@@ -108,23 +108,23 @@ If you no longer want your users to be able to use the external MFA, you can eit
 - Set **Enable** to **Off** to save the method configuration
 - Select **Delete** to remove the method
 
-![Screenshot of how to delete an external MFA.](media/how-to-authentication-external-method-manage/delete.png)
+![Screenshot of how to delete an external MFA.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-external-method-manage/delete.png)
 
 ## Manage external MFA using Microsoft Graph
 
-To manage the Authentication methods policy by using Microsoft Graph, you need the `Policy.ReadWrite.AuthenticationMethod` permission. For more information, see [Update authenticationMethodsPolicy](/en-us/graph/api/authenticationmethodspolicy-update).
+To manage the Authentication methods policy by using Microsoft Graph, you need the `Policy.ReadWrite.AuthenticationMethod` permission. For more information, see [Update authenticationMethodsPolicy](https://learn.microsoft.com/en-us/graph/api/authenticationmethodspolicy-update).
 
 ## User experience
 
 Users who are enabled for external MFA can use it when they sign-in and multifactor authentication is required.
 
-If the user has other ways to sign in and [system-preferred authentication](/en-us/entra/identity/authentication/concept-system-preferred-authentication) is enabled, those other methods appear by default order. The user can choose to use a different method, and then select external MFA. For example, if the user has Authenticator enabled as another method, they get prompted for [number matching](/en-us/entra/identity/authentication/how-to-mfa-number-match).
+If the user has other ways to sign in and [system-preferred authentication](concept-system-preferred-authentication.md) is enabled, those other methods appear by default order. The user can choose to use a different method, and then select external MFA. For example, if the user has Authenticator enabled as another method, they get prompted for [number matching](how-to-mfa-number-match.md).
 
-![Screenshot of how to choose an external MFA when system-preferred authentication is enabled.](media/how-to-authentication-external-method-manage/system-preferred.png)
+![Screenshot of how to choose an external MFA when system-preferred authentication is enabled.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-external-method-manage/system-preferred.png)
 
 If the user has no other methods enabled, they can just choose external MFA. They're redirected to the external authentication provider to complete authentication.
 
-![Screenshot of how to sign in with an external MFA.](media/how-to-authentication-external-method-manage/sign-in.png)
+![Screenshot of how to sign in with an external MFA.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-external-method-manage/sign-in.png)
 
 ## Authentication method registration for external MFA
 
@@ -152,7 +152,7 @@ If the authentication fails, the user is redirected back to the registration wiz
 
 Admins can register a user for an external MFA. If they register a user for an external MFA, the user doesn't need to register their external MFA in [Security info](https://mysignins.microsoft.com/security-info) or by using the registration wizard.
 
-Admins can also delete the registration on behalf of a user. They can delete a registration to help users in recovery scenarios because their next sign triggers a new registration. They can delete the external MFA registration in the [Microsoft Entra admin center](https://entra.microsoft.com/) or with [Microsoft Graph](/en-us/graph/api/resources/externalauthenticationmethod). Admins can create a PowerShell script to update the registration state of multiple users at once.
+Admins can also delete the registration on behalf of a user. They can delete a registration to help users in recovery scenarios because their next sign triggers a new registration. They can delete the external MFA registration in the [Microsoft Entra admin center](https://entra.microsoft.com/) or with [Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/resources/externalauthenticationmethod). Admins can create a PowerShell script to update the registration state of multiple users at once.
 
 In the Microsoft Entra admin center:
 
@@ -178,7 +178,7 @@ Include a test group of users for each policy, but not both. If a user is includ
 
 ### Using external MFA with sign-in Frequency policies in Conditional Access
 
-Our research reinforced the importance of aligning MFA prompts with user intent. With external MFA, users are redirected to their MFA provider based on MFA freshness requirements configured through Conditional Access sign-in frequency policies. Excessively frequent reauthentication is discouraged, as it can negatively affect user experience, decrease productivity, and increase phishing risk by conditioning users to enter credentials without scrutiny. We recommend following our [reauthentication guidance](concepts-azure-multi-factor-authentication-prompts-session-lifetime) when configuring sign-in frequency policies.
+Our research reinforced the importance of aligning MFA prompts with user intent. With external MFA, users are redirected to their MFA provider based on MFA freshness requirements configured through Conditional Access sign-in frequency policies. Excessively frequent reauthentication is discouraged, as it can negatively affect user experience, decrease productivity, and increase phishing risk by conditioning users to enter credentials without scrutiny. We recommend following our [reauthentication guidance](concepts-azure-multi-factor-authentication-prompts-session-lifetime.md) when configuring sign-in frequency policies.
 
 ## FAQ
 

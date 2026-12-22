@@ -46,9 +46,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A Roadmunk subscription that's enabled for single sign-on (SSO).
 
@@ -62,12 +62,12 @@ Roadmunk supports SSO that's started by the *service provider* (SP) and by the *
 
 To integrate Roadmunk into Microsoft Entra ID, from the gallery, add Roadmunk to your list of managed SaaS apps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, in the search box, type **Roadmunk**.
 4. Select **Roadmunk** from the results, and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Roadmunk
 
@@ -86,53 +86,53 @@ Here's an overview of how to configure and test Microsoft Entra SSO with Roadmun
 
 Follow these steps to enable Microsoft Entra SSO in the Azure portal:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Roadmunk** application integration page, find the **Manage** section, and then select **single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pen icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot showing the Edit icon for Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot showing the Edit icon for Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** section, if you have an SP metadata file and you want to configure in IDP-initiated mode, follow these steps:
 
     a. Select **Upload metadata file**.
 
-    ![Screenshot showing the link for Upload metadata file.](common/upload-metadata.png)
+    ![Screenshot showing the link for Upload metadata file.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/upload-metadata.png)
 
     b. Select the folder icon to choose the metadata file that you downloaded in step 4 of the "Configure Roadmunk SSO" procedure. Then select **Upload**.
 
-    ![Screenshot showing how to choose the metadata file.](common/browse-upload-metadata.png)
+    ![Screenshot showing how to choose the metadata file.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/browse-upload-metadata.png)
 
     After the metadata file is uploaded, in the **Basic SAML Configuration** section, the **Identifier** and **Reply URL** values are automatically populated.
 
-    ![Screenshot showing the Basic SAML Configuration section. The Identifier field and the Reply URL field are highlighted.](common/idp-intiated.png)
+    ![Screenshot showing the Basic SAML Configuration section. The Identifier field and the Reply URL field are highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/idp-intiated.png)
 
     Note
 
     If the **Identifier** and **Reply URL** values aren't automatically populated, then fill in the values manually.
 6. If you want to configure the application in SP-initiated mode, select **Set additional URLs**. In the **Sign-on URL** field, type `https://login.roadmunk.com`
 
-    ![Screenshot showing where to set a sign-on URL for SP-initiated mode.](common/metadata-upload-additional-signon.png)
+    ![Screenshot showing where to set a sign-on URL for SP-initiated mode.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadata-upload-additional-signon.png)
 7. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML**. Then select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot showing the download link for the SAML signing certificate.](common/metadataxml.png)
+    ![Screenshot showing the download link for the SAML signing certificate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 8. In the **Set up Roadmunk** section, copy the URL or URLs that you need.
 
-    ![Screenshot showing where to copy configuration URLs.](common/copy-configuration-urls.png)
+    ![Screenshot showing where to copy configuration URLs.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Roadmunk SSO
 
 1. Sign in to the Roadmunk website as an administrator.
 2. At the bottom of the page, select the user icon, and then select **Account Settings**.
 
-    ![Screenshot showing where to select user account settings.](media/roadmunk-tutorial/account.png)
+    ![Screenshot showing where to select user account settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/roadmunk-tutorial/account.png)
 3. Go to **Company** &gt; **Authentication Settings**.
 4. On the **Authentication Settings** page, follow these steps:
 
-    ![Screenshot showing the Authentication Settings page.](media/roadmunk-tutorial/saml-sso.png)
+    ![Screenshot showing the Authentication Settings page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/roadmunk-tutorial/saml-sso.png)
 
     a. Turn on **SAML Single Sign On (SSO)**.
 
@@ -149,10 +149,10 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 1. Sign in to the Roadmunk website as an administrator.
 2. Select the user icon at the bottom of the page, and then select **Account Settings**.
 
-    ![Screenshot showing how to open Account Settings for the test user.](media/roadmunk-tutorial/account.png)
+    ![Screenshot showing how to open Account Settings for the test user.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/roadmunk-tutorial/account.png)
 3. Open the **Users** tab, and then select **Invite User**.
 
-    ![Screenshot showing the Users tab. The Invite User button is highlighted. In the open window, the Email and Role fields are highlighted.](media/roadmunk-tutorial/create-user.png)
+    ![Screenshot showing the Users tab. The Invite User button is highlighted. In the open window, the Email and Role fields are highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/roadmunk-tutorial/create-user.png)
 4. In the form that appears, fill in the required information, and then select **Invite**.
 
 ## Test SSO

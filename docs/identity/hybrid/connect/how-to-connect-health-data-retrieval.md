@@ -49,7 +49,7 @@ To retrieve the email addresses for all of your users that are configured in Mic
 3. Select **Notification settings** on the command bar.
 4. In the notification settings panel, review whether Global Administrators receive notifications and the addresses listed under the custom email recipients section.
 
-[![Screenshot of the Connect Health notification settings panel with callouts for enabling email, choosing recipients, and saving changes.](media/how-to-connect-health-data-retrieval/connect-health-notification-settings.png)](media/how-to-connect-health-data-retrieval/connect-health-notification-settings.png#lightbox)
+[![Screenshot of the Connect Health notification settings panel with callouts for enabling email, choosing recipients, and saving changes.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-data-retrieval/connect-health-notification-settings.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-data-retrieval/connect-health-notification-settings.png#lightbox)
 
 ## Retrieve all sync errors
 

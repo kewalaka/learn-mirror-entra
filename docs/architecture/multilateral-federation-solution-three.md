@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 In Solution 3, the federation provider is the primary identity provider (IdP). In this example, Shibboleth is the federation provider for the integration of multilateral federation apps, on-premises Central Authentication Service (CAS) apps, and any Lightweight Directory Access Protocol (LDAP) directories.
 
-[![Diagram that shows a design integrating Shibboleth, Active Directory Federation Services, and Microsoft Entra ID.](media/multilateral-federation-solution-three/shibboleth-adfs-azure-ad.png)](media/multilateral-federation-solution-three/shibboleth-adfs-azure-ad.png#lightbox)
+[![Diagram that shows a design integrating Shibboleth, Active Directory Federation Services, and Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/architecture/media/multilateral-federation-solution-three/shibboleth-adfs-azure-ad.png)](https://learn.microsoft.com/en-us/entra/architecture/media/multilateral-federation-solution-three/shibboleth-adfs-azure-ad.png#lightbox)
 
 In this scenario, Shibboleth is the primary IdP. Participation in multilateral federations (for example, with InCommon) is done through Shibboleth, which natively supports this integration. On-premises CAS apps and the LDAP directory are also integrated with Shibboleth.
 
@@ -65,4 +65,4 @@ The following resources can help with your migration to this solution architectu
 
 | Migration resource | Description |
 | --- | --- |
-| [Resources for migrating applications to Microsoft Entra ID](../identity/enterprise-apps/migration-resources) | List of resources to help you migrate application access and authentication to Microsoft Entra ID |
+| [Resources for migrating applications to Microsoft Entra ID](../identity/enterprise-apps/migration-resources.md) | List of resources to help you migrate application access and authentication to Microsoft Entra ID |

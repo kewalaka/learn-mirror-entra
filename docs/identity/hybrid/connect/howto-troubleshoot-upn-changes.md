@@ -72,13 +72,13 @@ Suffix change examples:
 
 In Active Directory, the default UPN suffix is the DNS where you created the user account. In most cases, register this domain name as the enterprise domain. If you create the user account in the contoso.com domain, the default UPN is: username@contoso.com. Add more UPN suffixes with Active Directory domains and trusts. For example, if you add labs.contoso.com and change the user UPNs and email to reflect that, the result is: username@labs.contoso.com.
 
-You can [add your custom domain name to your tenant](/en-us/entra/fundamentals/add-custom-domain).
+You can [add your custom domain name to your tenant](../../../fundamentals/add-custom-domain.md).
 
 Important
 
 If you change the suffix in Active Directory, add and verify a matching custom domain name in Microsoft Entra ID.
 
-![Screenshot of the Add customer domain option, under Custom domain names.](media/howto-troubleshoot-upn-changes/custom-domains.png)
+![Screenshot of the Add customer domain option, under Custom domain names.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/howto-troubleshoot-upn-changes/custom-domains.png)
 
 ### UPNs in Microsoft Entra ID
 
@@ -96,7 +96,7 @@ When you synchronize user accounts from Active Directory to Microsoft Entra ID, 
 
 To test bulk UPN changes, create a tested roll-back plan to revert UPNs. For the pilot, target small user sets with organizational roles, and sets of apps or devices. This process helps you understand the user experience. Include this information in change communications to stakeholders and users.
 
-Learn more about [Microsoft Entra deployment plans](../../../architecture/deployment-plans).
+Learn more about [Microsoft Entra deployment plans](../../../architecture/deployment-plans.md).
 
 We recommend you create a procedure to change UPNs for individual users. Include documentation about known issues and workarounds. For more information, see the following sections.
 
@@ -107,7 +107,7 @@ Software as a service (SaaS) and line of business (LoB) applications often rely 
 Learn more:
 
 - [What is SaaS?](https://azure.microsoft.com/overview/what-is-saas/)
-- [What is app provisioning in Microsoft Entra ID?](../../app-provisioning/user-provisioning)
+- [What is app provisioning in Microsoft Entra ID?](../../app-provisioning/user-provisioning.md)
 
 ### Known issues: Broken relationship, new profile
 
@@ -119,20 +119,20 @@ In supported cloud applications, to create, maintain, and remove user identities
 
 Learn more:
 
-- [What is app provisioning in Microsoft Entra ID?](../../app-provisioning/user-provisioning)
-- [Tutorial: Develop and plan provisioning for a SCIM endpoint in Microsoft Entra ID](../../app-provisioning/use-scim-to-provision-users-and-groups)
+- [What is app provisioning in Microsoft Entra ID?](../../app-provisioning/user-provisioning.md)
+- [Tutorial: Develop and plan provisioning for a SCIM endpoint in Microsoft Entra ID](../../app-provisioning/use-scim-to-provision-users-and-groups.md)
 
 ## Managed devices issues
 
 To maximize user productivity with single sign-on (SSO) across cloud and on-premises resources, bring devices into Microsoft Entra ID.
 
-Learn more on [what is a device identity?](../../devices/overview)
+Learn more on [what is a device identity?](../../devices/overview.md)
 
 ### Microsoft Entra joined devices
 
 Regardless of size or industry, organizations can deploy Microsoft Entra joined devices. Microsoft Entra join works in hybrid environments, enabling access to cloud and on-premises apps and resources. Microsoft Entra joined devices are joined to Microsoft Entra ID. Users sign in to the device using their organization identity.
 
-Learn more about [Microsoft Entra joined devices](../../devices/concept-directory-join).
+Learn more about [Microsoft Entra joined devices](../../devices/concept-directory-join.md).
 
 **Known issues: SSO**
 
@@ -143,19 +143,19 @@ Users might experience SSO issues with applications that depend on Microsoft Ent
 1. Allow time for the UPN change to sync to Microsoft Entra ID.
 2. Verify the new UPN appears in the [Microsoft Entra admin center](https://entra.microsoft.com).
 3. Tell users to select **Other user** to sign in with a new UPN.
-4. Verify with [Get-MgUser](/en-us/powershell/module/microsoft.graph.users/get-mguser) in Microsoft Graph PowerShell.
+4. Verify with [Get-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/get-mguser) in Microsoft Graph PowerShell.
 
     Note
 
     After users sign in with a new UPN, references to the previous UPN might appear on the **Access work or school** Windows setting.
 
-    ![Screenshot of User-1 and Other-user domains, on the sign-in screen.](media/howto-troubleshoot-upn-changes/other-user.png)
+    ![Screenshot of User-1 and Other-user domains, on the sign-in screen.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/howto-troubleshoot-upn-changes/other-user.png)
 
 ### Microsoft Entra hybrid joined devices issues
 
 Microsoft Entra hybrid joined devices are joined to Active Directory and Microsoft Entra ID. Implement Microsoft Entra hybrid join if your environment has an on-premises Active Directory footprint.
 
-Learn more about [Microsoft Entra hybrid joined devices](../../devices/concept-hybrid-join).
+Learn more about [Microsoft Entra hybrid joined devices](../../devices/concept-hybrid-join.md).
 
 **Known issues: Windows 10 Microsoft Entra hybrid joined devices**
 
@@ -192,7 +192,7 @@ Authenticator app has four main functions:
 
 - **Multifactor authentication** with push notification or verification code
 - **Authentication broker**on iOS and Android devices for SSO on applications using brokered authentication
-    - [Enable cross-app SSO on Android using Microsoft Authentication Library (MSAL)](../../../identity-platform/msal-android-single-sign-on)
+    - [Enable cross-app SSO on Android using Microsoft Authentication Library (MSAL)](https://learn.microsoft.com/en-us/entra/identity-platform/msal-android-single-sign-on)
 - **Device registration** or workplace join, to Microsoft Entra ID, which is a requirement for Intune App Protection and Device Enrolment/Management
 - **Phone sign in**, which requires MFA and device registration
 
@@ -203,7 +203,7 @@ Use Authenticator for out-of-band verification. Multifactor authentication pushe
 1. The user selects **Approve**, enters a PIN, or enters a biometric.
 2. The user selects **Authenticate**.
 
-Learn [how it works: Microsoft Entra multifactor authentication](../../authentication/concept-mfa-howitworks).
+Learn [how it works: Microsoft Entra multifactor authentication](../../authentication/concept-mfa-howitworks.md).
 
 **Known issues: Notification not received**
 
@@ -233,7 +233,7 @@ On Android and iOS, brokers like Authenticator enable:
 
 Learn more:
 
-- [Microsoft Entra Conditional Access documentation](../../conditional-access/)
+- [Microsoft Entra Conditional Access documentation](../../conditional-access/index.md)
 
 **Known issues: user prompts**
 
@@ -279,8 +279,8 @@ If your organization uses Mobile Device Management and the Intune App or the Com
 
 Learn more:
 
-- [Device enrollment guide for Microsoft Intune](/en-us/mem/intune/fundamentals/deployment-guide-enrollment)
-- [Use Conditional Access with Microsoft Intune compliance policies](/en-us/mem/intune/protect/conditional-access)
+- [Device enrollment guide for Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/fundamentals/deployment-guide-enrollment)
+- [Use Conditional Access with Microsoft Intune compliance policies](https://learn.microsoft.com/en-us/mem/intune/protect/conditional-access)
 
 **Workaround**
 
@@ -296,13 +296,13 @@ When multiple users are registered on the same key, account selection appears wh
 
 To remove references to previous UPNs, users reset the security key and re-register.
 
-You can [enable passwordless security key sign-in, known issue, UPN changes](../../authentication/howto-authentication-passwordless-security-key#known-issues).
+You can [enable passwordless security key sign-in, known issue, UPN changes](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-security-key#known-issues).
 
 ## OneDrive issues
 
 OneDrive users might experience issues after UPN changes.
 
-Learn [how UPN changes affect the OneDrive URL and OneDrive features](/en-us/sharepoint/upn-changes).
+Learn [how UPN changes affect the OneDrive URL and OneDrive features](https://learn.microsoft.com/en-us/sharepoint/upn-changes).
 
 ## Teams Meeting Notes issues
 

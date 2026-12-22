@@ -47,7 +47,7 @@ Use the information below to make a decision between using the AWS Single Sign-O
 
 **AWS Single Sign-On**
 
-[AWS Single Sign-On](aws-single-sign-on-tutorial) was added to the Microsoft Entra application gallery in February 2021. It makes it easy to manage access centrally to multiple AWS accounts and AWS applications, with sign-in through Microsoft Entra ID. Federate Microsoft Entra ID with AWS SSO once, and use AWS SSO to manage permissions across all of your AWS accounts from one place. AWS SSO provisions permissions automatically and keeps them current as you update policies and access assignments. End users can authenticate with their Microsoft Entra credentials to access the AWS Console, Command Line Interface, and AWS SSO integrated applications.
+[AWS Single Sign-On](aws-single-sign-on-tutorial.md) was added to the Microsoft Entra application gallery in February 2021. It makes it easy to manage access centrally to multiple AWS accounts and AWS applications, with sign-in through Microsoft Entra ID. Federate Microsoft Entra ID with AWS SSO once, and use AWS SSO to manage permissions across all of your AWS accounts from one place. AWS SSO provisions permissions automatically and keeps them current as you update policies and access assignments. End users can authenticate with their Microsoft Entra credentials to access the AWS Console, Command Line Interface, and AWS SSO integrated applications.
 
 **AWS Single-Account Access**
 
@@ -57,13 +57,13 @@ AWS Single-Account Access has been used by customers over the past several years
 | --- | --- | --- |
 | Conditional Access | Supports a single Conditional Access policy for all AWS accounts. | Supports a single Conditional Access policy for all accounts or custom policies per account |
 | CLI access | Supported | Supported |
-| Privileged Identity Management | [Supported](aws-single-sign-on-provisioning-tutorial#just-in-time-jit-application-access-with-pim-for-groups) | Not supported |
+| Privileged Identity Management | [Supported](aws-single-sign-on-provisioning-tutorial.md#just-in-time-jit-application-access-with-pim-for-groups) | Not supported |
 | Centralize account management | Centralize account management in AWS. | Centralize account management in Microsoft Entra ID (likely requires a Microsoft Entra enterprise application per account). |
 | SAML certificate | Single certificate | Separate certificates per app / account |
 
 ## AWS Single-Account Access architecture
 
-![Screenshot showing Microsoft Entra ID and AWS relationship.](media/amazon-web-service-tutorial/tutorial_amazonwebservices_image.png)
+![Screenshot showing Microsoft Entra ID and AWS relationship.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/tutorial_amazonwebservices_image.png)
 
 You can configure multiple identifiers for multiple instances. For example:
 
@@ -88,7 +88,7 @@ To get started, you need the following items:
 
 - A Microsoft Entra subscription. If you don't have a subscription, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - An AWS IAM IdP enabled subscription.
-- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference).
+- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference.md).
 
 Note
 
@@ -108,12 +108,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of AWS Single-Account Access into Microsoft Entra ID, you need to add AWS Single-Account Access from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **AWS Single-Account Access** in the search box.
 4. Select **AWS Single-Account Access** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. You can learn more about Microsoft 365 wizards [here](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. You can learn more about Microsoft 365 wizards [here](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for AWS Single-Account Access
 
@@ -133,12 +133,12 @@ To configure and test Microsoft Entra SSO with AWS Single-Account Access, perfor
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **AWS Single-Account Access** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot showing Edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot showing Edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** section, update both **Identifier (Entity ID)** and **Reply URL** with correct values. You must select **Save** to save the configuration changes.
 
 Note
@@ -147,7 +147,7 @@ If configuring multiple instances of the AWS applications, do not append suffixe
 
 1. AWS application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![Screenshot showing default attributes.](common/default-attributes.png)
+    ![Screenshot showing default attributes.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 2. In addition to above, AWS application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source attribute | Namespace |
@@ -158,35 +158,35 @@ If configuring multiple instances of the AWS applications, do not append suffixe
 
     Note
 
-    AWS expects roles for users assigned to the application. Please set up these roles in Microsoft Entra ID so that users can be assigned the appropriate roles. To understand how to configure roles in Microsoft Entra ID, see [here](../../identity-platform/howto-add-app-roles-in-apps#app-roles-ui)
+    AWS expects roles for users assigned to the application. Please set up these roles in Microsoft Entra ID so that users can be assigned the appropriate roles. To understand how to configure roles in Microsoft Entra ID, see [here](../../identity-platform/howto-add-app-roles-in-apps.md#app-roles-ui)
 3. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** (Step 3) dialog box, select **Add a certificate**.
 
-    ![Screenshot showing Create new SAML Certificate.](common/add-saml-certificate.png)
+    ![Screenshot showing Create new SAML Certificate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/add-saml-certificate.png)
 4. Generate a new SAML signing certificate, and then select **New Certificate**. Enter an email address for certificate notifications.
 
-    ![Screenshot showing New SAML Certificate.](common/new-saml-certificate.png)
+    ![Screenshot showing New SAML Certificate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/new-saml-certificate.png)
 5. (Optional) You can select **Make certificate active**.
 6. In the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 7. In the **Set up AWS Single-Account Access** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Screenshot showing Copy configuration URLs.](common/copy-configuration-urls.png)
+    ![Screenshot showing Copy configuration URLs.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure AWS Single-Account Access SSO
 
 1. In a different browser window, sign-on to your AWS company site as an administrator.
 2. In AWS home page, search for **IAM** and select it.
 
-    ![Screenshot of AWS services page, with IAM highlighted.](media/amazon-web-service-tutorial/identity-access-management.png)
+    ![Screenshot of AWS services page, with IAM highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/identity-access-management.png)
 3. Go to **Access management** &gt; **Identity Providers** and select **Add provider** button.
 
-    ![Screenshot of IAM page, with Identity Providers and Create Provider highlighted.](media/amazon-web-service-tutorial/add-provider.png)
+    ![Screenshot of IAM page, with Identity Providers and Create Provider highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/add-provider.png)
 4. In the **Add an Identity provider** page, perform the following steps:
 
-    ![Screenshot of Configure Provider.](media/amazon-web-service-tutorial/adding-provider.png)
+    ![Screenshot of Configure Provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/adding-provider.png)
 
     a. For **Provider type**, select **SAML**.
 
@@ -197,10 +197,10 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     d. Select **Add provider**.
 5. Select **Roles** &gt; **Create role**.
 
-    ![Screenshot of Roles page.](media/amazon-web-service-tutorial/create-role.png)
+    ![Screenshot of Roles page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/create-role.png)
 6. On the **Create role** page, perform the following steps:
 
-    ![Screenshot of Create role page.](media/amazon-web-service-tutorial/creating-role.png)
+    ![Screenshot of Create role page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/creating-role.png)
 
     a. Choose **Trusted entity type**, select **SAML 2.0 federation**.
 
@@ -211,10 +211,10 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     d. Select **Next**.
 7. On the **Permissions policies** dialog box, attach the appropriate policy, per your organization. Then select **Next**.
 
-    ![Screenshot of Attach permissions policy dialog box.](media/amazon-web-service-tutorial/permissions-to-role.png)
+    ![Screenshot of Attach permissions policy dialog box.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/permissions-to-role.png)
 8. On the **Review** dialog box, perform the following steps:
 
-    ![Screenshot of Review dialog box.](media/amazon-web-service-tutorial/review-role.png)
+    ![Screenshot of Review dialog box.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/review-role.png)
 
     a. In **Role name**, enter your role name.
 
@@ -226,10 +226,10 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 9. Use AWS service account credentials for fetching the roles from the AWS account in Microsoft Entra user provisioning. For this, open the AWS console home.
 10. In the IAM section, select **Policies** and select **Create policy**.
 
-    ![Screenshot of IAM section, with Policies highlighted.](media/amazon-web-service-tutorial/create-policy.png)
+    ![Screenshot of IAM section, with Policies highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/create-policy.png)
 11. Create your own policy to fetch all the roles from AWS accounts.
 
-    ![Screenshot of Create policy page, with JSON highlighted.](media/amazon-web-service-tutorial/creating-policy.png)
+    ![Screenshot of Create policy page, with JSON highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/creating-policy.png)
 
     a. In **Create policy**, select the **JSON** tab.
 
@@ -253,8 +253,8 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     c. Select **Next: Tags**.
 12. You can also add the required tags in the below page and select **Next: Review**.
 
-    ![Screenshot of Create policy tag page.](media/amazon-web-service-tutorial/tag-policy.png)
-13. Define the new policy. ![Screenshot of Create policy page, with Name and Description fields highlighted.](media/amazon-web-service-tutorial/review-policy.png)
+    ![Screenshot of Create policy tag page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/tag-policy.png)
+13. Define the new policy. ![Screenshot of Create policy page, with Name and Description fields highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/review-policy.png)
 
     a. For **Name**, enter **AzureAD\_SSOUserRole\_Policy**.
 
@@ -263,15 +263,15 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     c. Select **Create policy**.
 14. Create a new user account in the AWS IAM service. a. In the AWS IAM console, select **Users** and select **Add users**.
 
-    ![Screenshot of AWS IAM console, with Users highlighted.](media/amazon-web-service-tutorial/create-user.png)
+    ![Screenshot of AWS IAM console, with Users highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/create-user.png)
 
     b. In the **Specify user details** section, enter the user name as **AzureADRoleManager** and select **Next**.
 
-    ![Screenshot of Add user page, with User name and Access type highlighted.](media/amazon-web-service-tutorial/user-details.png)
+    ![Screenshot of Add user page, with User name and Access type highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/user-details.png)
 
     c. Create a new policy for this user.
 
-    ![Screenshot shows the Add user page where you can create a policy for the user.](media/amazon-web-service-tutorial/permissions-to-user.png)
+    ![Screenshot shows the Add user page where you can create a policy for the user.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/permissions-to-user.png)
 
     d. Select **Attach existing policies directly**.
 
@@ -283,8 +283,8 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     Note
 
     Ensure to create and download the third-party access key for this user. This key is used in the Microsoft Entra user provisioning section to fetch the roles from the AWS console.
-16. To download the user credentials of a user, enable the console access in **Security credentials** tab. ![Screenshot shows the Security credentials.](media/amazon-web-service-tutorial/enable-console-access.png)
-17. Enter these credentials into the Microsoft Entra user provisioning section to fetch the roles from the AWS console. ![Screenshot shows the download the user credentials.](media/amazon-web-service-tutorial/download-password.png)
+16. To download the user credentials of a user, enable the console access in **Security credentials** tab. ![Screenshot shows the Security credentials.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/enable-console-access.png)
+17. Enter these credentials into the Microsoft Entra user provisioning section to fetch the roles from the AWS console. ![Screenshot shows the download the user credentials.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/download-password.png)
 
 Note
 
@@ -294,13 +294,13 @@ AWS has a set of permissions/limits are required to configure AWS SSO. To know m
 
 1. In the Microsoft Entra management portal, in the AWS app, go to **Provisioning**.
 
-    ![Screenshot of AWS app, with Provisioning highlighted.](media/amazon-web-service-tutorial/provisioning.png)
+    ![Screenshot of AWS app, with Provisioning highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/provisioning.png)
 
 **Note:** The username and password returned when enabling console access aren't what is needed for the clientsecret and Secret Token values. Instead, create a third-party access key for this step.
 
 1. Enter the access key and secret in the **clientsecret** and **Secret Token** fields, respectively.
 
-    ![Screenshot of Admin Credentials dialog box.](media/amazon-web-service-tutorial/provisioning1.png)
+    ![Screenshot of Admin Credentials dialog box.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/provisioning1.png)
 
     a. Enter the AWS user access key in the **clientsecret** field.
 
@@ -311,7 +311,7 @@ AWS has a set of permissions/limits are required to configure AWS SSO. To know m
     d. Save the setting by selecting **Save**.
 2. In the **Settings** section, for **Provisioning Status**, select **On**. Then select **Save**.
 
-    ![Screenshot of Settings section, with On highlighted.](media/amazon-web-service-tutorial/provisioning2.png)
+    ![Screenshot of Settings section, with On highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-web-service-tutorial/provisioning2.png)
 
 Note
 
@@ -344,11 +344,11 @@ You can also use Microsoft My Apps to test the application in any mode. When you
 
 - AWS Single-Account Access provisioning integration can't be used in the AWS China regions.
 - In the **Provisioning** section, the **Mappings** subsection shows a "Loading..." message, and never displays the attribute mappings. The only provisioning workflow supported today is the import of roles from AWS into Microsoft Entra ID for selection during a user or group assignment. The attribute mappings for this are predetermined, and aren't configurable.
-- The **Provisioning** section only supports entering one set of credentials for one AWS tenant at a time. All imported roles are written to the `appRoles` property of the Microsoft Entra ID [`servicePrincipal` object](/en-us/graph/api/resources/serviceprincipal) for the AWS tenant.
+- The **Provisioning** section only supports entering one set of credentials for one AWS tenant at a time. All imported roles are written to the `appRoles` property of the Microsoft Entra ID [`servicePrincipal` object](https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal) for the AWS tenant.
 
     Multiple AWS tenants (represented by `servicePrincipals`) can be added to Microsoft Entra ID from the gallery for provisioning. There's a known issue, however, with not being able to automatically write all of the imported roles from the multiple AWS `servicePrincipals` used for provisioning into the single `servicePrincipal` used for SSO.
 
-    As a workaround, you can use the [Microsoft Graph API](/en-us/graph/api/resources/serviceprincipal) to extract all of the `appRoles` imported into each AWS `servicePrincipal` where provisioning is configured. You can subsequently add these role strings to the AWS `servicePrincipal` where SSO is configured.
+    As a workaround, you can use the [Microsoft Graph API](https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal) to extract all of the `appRoles` imported into each AWS `servicePrincipal` where provisioning is configured. You can subsequently add these role strings to the AWS `servicePrincipal` where SSO is configured.
 - Roles must meet the following requirements to be eligible to be imported from AWS into Microsoft Entra ID:
 
     - Roles must have exactly one saml-provider defined in AWS

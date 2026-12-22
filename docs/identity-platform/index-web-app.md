@@ -39,24 +39,24 @@ Learn how to sign in users and access web APIs in server-based web apps with our
 
 ### Quickstart
 
-- [Web app that signs in users](quickstart-web-app-sign-in)
+- [Web app that signs in users](quickstart-web-app-sign-in.md)
 
 ## Learn by building
 
 ### Tutorial
 
-- [ASP.NET Core](tutorial-web-app-dotnet-prepare-app)
-- [Node.js with Express](tutorial-v2-nodejs-webapp-msal)
-- [Python Flask](tutorial-web-app-python-register-app)
+- [ASP.NET Core](tutorial-web-app-dotnet-prepare-app.md)
+- [Node.js with Express](tutorial-v2-nodejs-webapp-msal.md)
+- [Python Flask](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-web-app-python-register-app)
 
 ## Web apps in depth
 
 ### How-To Guide
 
-- [Web app that calls a web API](scenario-web-api-call-api-app-configuration)
+- [Web app that calls a web API](scenario-web-api-call-api-app-configuration.md)
 
 ## Scenarios in depth
 
 ### Tutorial
 
-- [Secure web app accesses storage and Microsoft Graph](multi-service-web-app-overview)
+- [Secure web app accesses storage and Microsoft Graph](multi-service-web-app-overview.md)

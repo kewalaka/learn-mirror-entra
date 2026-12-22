@@ -56,11 +56,11 @@ Yes. Microsoft Entra Domain Services can be enabled in an Azure Resource Manager
 
 ### Can I enable Microsoft Entra Domain Services in an Azure CSP (Cloud Solution Provider) subscription?
 
-Yes. For more information, see [how to enable Microsoft Entra Domain Services in Azure CSP subscriptions](csp).
+Yes. For more information, see [how to enable Microsoft Entra Domain Services in Azure CSP subscriptions](csp.md).
 
 ### Can I make Microsoft Entra Domain Services available in multiple virtual networks within my subscription?
 
-The service itself doesn't directly support this scenario. Your managed domain is available in only one virtual network at a time. However, you can configure connectivity between multiple virtual networks to expose Microsoft Entra Domain Services to other virtual networks. For more information, see [how to connect virtual networks in Azure using VPN gateways](/en-us/azure/vpn-gateway/vpn-gateway-howto-vnet-vnet-portal-classic) or [virtual network peering](/en-us/azure/virtual-network/virtual-network-peering-overview).
+The service itself doesn't directly support this scenario. Your managed domain is available in only one virtual network at a time. However, you can configure connectivity between multiple virtual networks to expose Microsoft Entra Domain Services to other virtual networks. For more information, see [how to connect virtual networks in Azure using VPN gateways](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-vnet-vnet-portal-classic) or [virtual network peering](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview).
 
 ### Can I add domain controllers to a Microsoft Entra Domain Services managed domain?
 
@@ -68,7 +68,7 @@ No. The domain provided by Microsoft Entra Domain Services is a managed domain. 
 
 ### Can I expand a managed domain to different Azure regions for application recovery if an Azure region goes offline?
 
-Yes. You can create replica sets that share the same namespace and configuration with your managed domain. Replica sets can be added to any peered virtual network in any Azure region that supports Domain Services. For more information, see [Replica sets concepts and features for Microsoft Entra Domain Services](concepts-replica-sets).
+Yes. You can create replica sets that share the same namespace and configuration with your managed domain. Replica sets can be added to any peered virtual network in any Azure region that supports Domain Services. For more information, see [Replica sets concepts and features for Microsoft Entra Domain Services](concepts-replica-sets.md).
 
 ### Can I enable Microsoft Entra Domain Services in a federated Microsoft Entra directory without password hash synchronization?
 
@@ -78,19 +78,19 @@ However, if you're using Microsoft Entra Connect for password hash synchronizati
 
 ### Can I enable Microsoft Entra Domain Services using PowerShell?
 
-Yes. For more information, see [how to enable Microsoft Entra Domain Services using PowerShell](powershell-create-instance).
+Yes. For more information, see [how to enable Microsoft Entra Domain Services using PowerShell](powershell-create-instance.md).
 
 ### Can I enable Microsoft Entra Domain Services using a Resource Manager Template?
 
-Yes, you can create a Microsoft Entra Domain Services managed domain using a Resource Manager template. A service principal and a Microsoft Entra group for administration must be created using the Microsoft Entra admin center or PowerShell before the template is deployed. When you create a Microsoft Entra Domain Services managed domain in the Microsoft Entra admin center, there's also an option to export the template for use with other deployments. For more information, see [Create a Domain Services managed domain using an Azure Resource Manager template](template-create-instance).
+Yes, you can create a Microsoft Entra Domain Services managed domain using a Resource Manager template. A service principal and a Microsoft Entra group for administration must be created using the Microsoft Entra admin center or PowerShell before the template is deployed. When you create a Microsoft Entra Domain Services managed domain in the Microsoft Entra admin center, there's also an option to export the template for use with other deployments. For more information, see [Create a Domain Services managed domain using an Azure Resource Manager template](template-create-instance.md).
 
 ### Can guest users who are invited to my directory use Microsoft Entra Domain Services?
 
-No. Guest users invited to your Microsoft Entra directory using the [Microsoft Entra B2B](/en-us/azure/active-directory/external-identities/what-is-b2b) invite process are synchronized into your Microsoft Entra Domain Services managed domain. However, passwords for these users aren't stored in your Microsoft Entra directory. Therefore, Microsoft Entra Domain Services has no way to synchronize NTLM and Kerberos hashes for these users into your managed domain. Such users can't sign in or join computers to the managed domain.
+No. Guest users invited to your Microsoft Entra directory using the [Microsoft Entra B2B](https://learn.microsoft.com/en-us/azure/active-directory/external-identities/what-is-b2b) invite process are synchronized into your Microsoft Entra Domain Services managed domain. However, passwords for these users aren't stored in your Microsoft Entra directory. Therefore, Microsoft Entra Domain Services has no way to synchronize NTLM and Kerberos hashes for these users into your managed domain. Such users can't sign in or join computers to the managed domain.
 
 ### Can a two-way forest trust be created between Domain Services and an on-premises forest?
 
-Yes, you can create a two-way trust. You can also create a one-way outgoing trust or one-way incoming trust to support different scenarios for users authentication and access. For more information, see [Create a forest trust](tutorial-create-forest-trust).
+Yes, you can create a two-way trust. You can also create a one-way outgoing trust or one-way incoming trust to support different scenarios for users authentication and access. For more information, see [Create a forest trust](tutorial-create-forest-trust.md).
 
 ### Does Domain Services support external trust creation with an on-premises child domains?
 
@@ -98,21 +98,21 @@ Domain Services currently only supports forest trust, and doesn't support extern
 
 ### Can I move a managed domain?
 
-After you create a Domain Services managed domain, you can't move it to a different subscription, resource group, or region. To change the region, a possible workaround would be deploying a new replica set in the region that you want to migrate to. Once that completes, delete the replica set in the region you don't want any more. As a workaround for the rest of the settings, you can [delete the managed domain](delete-aadds) by using PowerShell or the Microsoft Entra admin center and re-create it with your desired setup. No restore operations can be provided while the managed domain is re-created.
+After you create a Domain Services managed domain, you can't move it to a different subscription, resource group, or region. To change the region, a possible workaround would be deploying a new replica set in the region that you want to migrate to. Once that completes, delete the replica set in the region you don't want any more. As a workaround for the rest of the settings, you can [delete the managed domain](https://learn.microsoft.com/en-us/entra/identity/domain-services/delete-aadds) by using PowerShell or the Microsoft Entra admin center and re-create it with your desired setup. No restore operations can be provided while the managed domain is re-created.
 
 ### Can I rename an existing Microsoft Entra Domain Services domain name?
 
-No. After you create a Microsoft Entra Domain Services managed domain, you can't change the DNS domain name. Choose the DNS domain name carefully when you create the managed domain. For considerations when you choose the DNS domain name, see the [tutorial to create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance#create-a-managed-domain).
+No. After you create a Microsoft Entra Domain Services managed domain, you can't change the DNS domain name. Choose the DNS domain name carefully when you create the managed domain. For considerations when you choose the DNS domain name, see the [tutorial to create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md#create-a-managed-domain).
 
 ### Does Microsoft Entra Domain Services include high availability options?
 
-Yes. Each Microsoft Entra Domain Services managed domain includes two domain controllers. You don't manage or connect to these domain controllers, they're part of the managed service. If you deploy Microsoft Entra Domain Services into a region that supports Availability Zones, the domain controllers are distributed across zones. In regions that don't support Availability Zones, the domain controllers are distributed across Availability Sets. You have no configuration options or management control over this distribution. For more information, see [Availability options for virtual machines in Azure](/en-us/azure/virtual-machines/availability).
+Yes. Each Microsoft Entra Domain Services managed domain includes two domain controllers. You don't manage or connect to these domain controllers, they're part of the managed service. If you deploy Microsoft Entra Domain Services into a region that supports Availability Zones, the domain controllers are distributed across zones. In regions that don't support Availability Zones, the domain controllers are distributed across Availability Sets. You have no configuration options or management control over this distribution. For more information, see [Availability options for virtual machines in Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/availability).
 
 ## Administration and operations
 
 ### Can I connect to the domain controller for my managed domain using Remote Desktop?
 
-No. You don't have permissions to connect to domain controllers for the managed domain using Remote Desktop. Members of the *Microsoft Entra DC Administrators* group can administer the managed domain using AD administration tools such as the Active Directory Administration Center (ADAC) or AD PowerShell. These tools are installed using the *Remote Server Administration Tools* feature on a Windows server joined to the managed domain. For more information, see [Create a management VM to configure and administer a Microsoft Entra Domain Services managed domain](tutorial-create-management-vm).
+No. You don't have permissions to connect to domain controllers for the managed domain using Remote Desktop. Members of the *Microsoft Entra DC Administrators* group can administer the managed domain using AD administration tools such as the Active Directory Administration Center (ADAC) or AD PowerShell. These tools are installed using the *Remote Server Administration Tools* feature on a Windows server joined to the managed domain. For more information, see [Create a management VM to configure and administer a Microsoft Entra Domain Services managed domain](tutorial-create-management-vm.md).
 
 ### I've enabled Microsoft Entra Domain Services. What user account do I use to domain join machines to this domain?
 
@@ -124,7 +124,7 @@ There's no quota in Domain Services for domain-joined machines.
 
 ### How is time synchronized for virtual machines (VMs) that are joined to a managed domain?
 
-VMs that run on Azure are synchronized with Azure hosts for highly accurate time. Non-Azure VMs that run on premises need to have Windows Time Services configured for synchronization with an external NTP time source, similarly to domain-joined VMs. For more information, see [Configure the time mechanism for Active Directory Windows Virtual Machines in Azure](/en-us/azure/virtual-machines/windows/external-ntpsource-configuration).
+VMs that run on Azure are synchronized with Azure hosts for highly accurate time. Non-Azure VMs that run on premises need to have Windows Time Services configured for synchronization with an external NTP time source, similarly to domain-joined VMs. For more information, see [Configure the time mechanism for Active Directory Windows Virtual Machines in Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/windows/external-ntpsource-configuration).
 
 ### Do I have domain administrator privileges for the managed domain provided by Microsoft Entra Domain Services?
 
@@ -148,11 +148,11 @@ No. The schema is administered by Microsoft for the managed domain. Schema exten
 
 ### Can I modify or add DNS records in my managed domain?
 
-Yes. Members of the *Microsoft Entra DC Administrators* group are granted *DNS Administrator* privileges to modify DNS records in the managed domain. Those users can use the DNS Manager console on a machine running Windows Server joined to the managed domain to manage DNS. To use the DNS Manager console, install *DNS Server Tools*, which are part of the *Remote Server Administration Tools* optional feature on the server. For more information, see [Administer DNS in a Microsoft Entra Domain Services managed domain](manage-dns).
+Yes. Members of the *Microsoft Entra DC Administrators* group are granted *DNS Administrator* privileges to modify DNS records in the managed domain. Those users can use the DNS Manager console on a machine running Windows Server joined to the managed domain to manage DNS. To use the DNS Manager console, install *DNS Server Tools*, which are part of the *Remote Server Administration Tools* optional feature on the server. For more information, see [Administer DNS in a Microsoft Entra Domain Services managed domain](manage-dns.md).
 
 ### What is the password lifetime policy on a managed domain?
 
-The default password lifetime on a Microsoft Entra Domain Services managed domain is 90 days. This password lifetime isn't synchronized with the password lifetime configured in Microsoft Entra ID. Therefore, you may have a situation where users' passwords expire in your managed domain, but are still valid in Microsoft Entra ID. In such scenarios, users need to change their password in Microsoft Entra ID and the new password will synchronize to your managed domain. If you want to change the default password lifetime in a managed domain, you can [create and configure custom password policies](password-policy).
+The default password lifetime on a Microsoft Entra Domain Services managed domain is 90 days. This password lifetime isn't synchronized with the password lifetime configured in Microsoft Entra ID. Therefore, you may have a situation where users' passwords expire in your managed domain, but are still valid in Microsoft Entra ID. In such scenarios, users need to change their password in Microsoft Entra ID and the new password will synchronize to your managed domain. If you want to change the default password lifetime in a managed domain, you can [create and configure custom password policies](password-policy.md).
 
 Additionally, the Microsoft Entra password policy for *DisablePasswordExpiration* is synchronized to a managed domain. When *DisablePasswordExpiration* is applied to a user in Microsoft Entra ID, the *UserAccountControl* value for the synchronized user in the managed domain has *DONT\_EXPIRE\_PASSWORD* applied.
 
@@ -160,7 +160,7 @@ When users reset their password in Microsoft Entra ID, the *forceChangePasswordN
 
 ### Does Microsoft Entra Domain Services provide AD account lockout protection?
 
-Yes. Five invalid password attempts within 2 minutes on the managed domain cause a user account to be locked out for 30 minutes. After 30 minutes, the user account is automatically unlocked. Invalid password attempts on the managed domain don't lock out the user account in Microsoft Entra ID. The user account is locked out only within your Microsoft Entra Domain Services managed domain. For more information, see [Password and account lockout policies on managed domains](password-policy).
+Yes. Five invalid password attempts within 2 minutes on the managed domain cause a user account to be locked out for 30 minutes. After 30 minutes, the user account is automatically unlocked. Invalid password attempts on the managed domain don't lock out the user account in Microsoft Entra ID. The user account is locked out only within your Microsoft Entra Domain Services managed domain. For more information, see [Password and account lockout policies on managed domains](password-policy.md).
 
 ### Can I configure Distributed File System and replication within Microsoft Entra Domain Services?
 
@@ -206,7 +206,7 @@ No. Once you've enabled a Microsoft Entra Domain Services managed domain, the se
 
 ### Can I fail over Microsoft Entra Domain Services to another region for a DR event?
 
-Yes, to provide geographical resiliency for a managed domain, you can create another [replica set](tutorial-create-replica-set) to a peered virtual network in any Azure region that supports Domain Services. Replica sets share the same namespace and configuration with the managed domain.
+Yes, to provide geographical resiliency for a managed domain, you can create another [replica set](tutorial-create-replica-set.md) to a peered virtual network in any Azure region that supports Domain Services. Replica sets share the same namespace and configuration with the managed domain.
 
 ### Can I get Microsoft Entra Domain Services as part of Enterprise Mobility Suite (EMS)? Do I need Microsoft Entra ID P1 or P2 to use Microsoft Entra Domain Services?
 
@@ -222,4 +222,4 @@ Refer to the [Azure Services by region](https://azure.microsoft.com/regions/#ser
 
 ## Troubleshooting
 
-Refer to the [Troubleshooting guide](troubleshoot) for solutions to common issues with configuring or administering Azure AD Domain Services.
+Refer to the [Troubleshooting guide](troubleshoot.md) for solutions to common issues with configuring or administering Azure AD Domain Services.

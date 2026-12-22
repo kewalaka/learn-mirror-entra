@@ -36,12 +36,12 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-The [Microsoft Entra user provisioning service](../../identity/app-provisioning/user-provisioning) integrates with the [Workday Human Resources API](https://community.workday.com/sites/default/files/file-hosting/productionapi/Human_Resources/v21.1/Get_Workers.html) in order to provision user accounts. The Workday user provisioning workflows supported by the Microsoft Entra user provisioning service enable automation of the following human resources and identity lifecycle management scenarios:
+The [Microsoft Entra user provisioning service](../../identity/app-provisioning/user-provisioning.md) integrates with the [Workday Human Resources API](https://community.workday.com/sites/default/files/file-hosting/productionapi/Human_Resources/v21.1/Get_Workers.html) in order to provision user accounts. The Workday user provisioning workflows supported by the Microsoft Entra user provisioning service enable automation of the following human resources and identity lifecycle management scenarios:
 
-- **Hiring new employees** - When a new employee is added to Workday, a user account is automatically created in Microsoft Entra ID and optionally Microsoft 365 and [other SaaS applications supported by Microsoft Entra ID](../../identity/app-provisioning/user-provisioning), with write-back of the email address to Workday.
-- **Employee attribute and profile updates** - When an employee record is updated in Workday (such as their name, title, or manager), their user account is automatically updated Microsoft Entra ID and optionally Microsoft 365 and [other SaaS applications supported by Microsoft Entra ID](../../identity/app-provisioning/user-provisioning).
-- **Employee terminations** - When an employee is terminated in Workday, their user account is automatically disabled in Microsoft Entra ID and optionally Microsoft 365 and [other SaaS applications supported by Microsoft Entra ID](../../identity/app-provisioning/user-provisioning).
-- **Employee rehires** - When an employee is rehired in Workday, their old account can be automatically reactivated or re-provisioned (depending on your preference) to Microsoft Entra ID and optionally Microsoft 365 and [other SaaS applications supported by Microsoft Entra ID](../../identity/app-provisioning/user-provisioning).
+- **Hiring new employees** - When a new employee is added to Workday, a user account is automatically created in Microsoft Entra ID and optionally Microsoft 365 and [other SaaS applications supported by Microsoft Entra ID](../../identity/app-provisioning/user-provisioning.md), with write-back of the email address to Workday.
+- **Employee attribute and profile updates** - When an employee record is updated in Workday (such as their name, title, or manager), their user account is automatically updated Microsoft Entra ID and optionally Microsoft 365 and [other SaaS applications supported by Microsoft Entra ID](../../identity/app-provisioning/user-provisioning.md).
+- **Employee terminations** - When an employee is terminated in Workday, their user account is automatically disabled in Microsoft Entra ID and optionally Microsoft 365 and [other SaaS applications supported by Microsoft Entra ID](../../identity/app-provisioning/user-provisioning.md).
+- **Employee rehires** - When an employee is rehired in Workday, their old account can be automatically reactivated or re-provisioned (depending on your preference) to Microsoft Entra ID and optionally Microsoft 365 and [other SaaS applications supported by Microsoft Entra ID](../../identity/app-provisioning/user-provisioning.md).
 
 ### Who is this user provisioning solution best suited for?
 
@@ -59,14 +59,14 @@ This section describes the end-to-end user provisioning solution architecture fo
 - **Authoritative HR data flow – from Workday to Microsoft Entra ID:** In this flow worker events (such as New Hires, Transfers, Terminations) first occur in Workday and then the event data flows into Microsoft Entra ID. Depending on the event, it may lead to create/update/enable/disable operations in Microsoft Entra ID.
 - **Writeback flow – from on-premises Active Directory to Workday:** Once the account creation is complete in Active Directory, it's synced with Microsoft Entra ID through Microsoft Entra Connect and information such as email, username and phone number can be written back to Workday.
 
-    ![Conceptual diagram of workday provisioning](../../includes/governance/media/workday-inbound-tutorial/workday-cloud-only-provisioning.png)
+    ![Conceptual diagram of workday provisioning](https://learn.microsoft.com/en-us/entra/includes/governance/media/workday-inbound-tutorial/workday-cloud-only-provisioning.png)
 
 ### End-to-end user data flow
 
 1. The HR team performs worker transactions (Joiners/Movers/Leavers or New Hires/Transfers/Terminations) in Workday Employee Central
 2. The Microsoft Entra provisioning service runs scheduled synchronizations of identities from Workday EC and identifies changes that need to be processed for sync with on-premises Active Directory.
 3. The Microsoft Entra provisioning service determines the change and invokes create/update/enable/disable operation for the user in Microsoft Entra ID.
-4. If the [Workday Writeback](../../identity/saas-apps/workday-writeback-tutorial) app is configured, it retrieves attributes such as email, username and phone number from Microsoft Entra ID.
+4. If the [Workday Writeback](../../identity/saas-apps/workday-writeback-tutorial.md) app is configured, it retrieves attributes such as email, username and phone number from Microsoft Entra ID.
 5. Microsoft Entra provisioning service sets email, username and phone number in Workday.
 
 ## Planning your deployment
@@ -78,11 +78,11 @@ Configuring Cloud HR driven user provisioning from Workday to Microsoft Entra ID
 - Attribute transformation
 - Scoping filters
 
-Please refer to the [cloud HR deployment plan](../../identity/app-provisioning/plan-cloud-hr-provision) for comprehensive guidelines around these topics.
+Please refer to the [cloud HR deployment plan](../../identity/app-provisioning/plan-cloud-hr-provision.md) for comprehensive guidelines around these topics.
 
 ## Configure integration system user in Workday
 
-Refer to the section [configure integration system user](../../identity/saas-apps/workday-inbound-tutorial#configure-integration-system-user-in-workday) for creating a Workday integration system user account with permissions to retrieve worker data.
+Refer to the section [configure integration system user](../../identity/saas-apps/workday-inbound-tutorial.md#configure-integration-system-user-in-workday) for creating a Workday integration system user account with permissions to retrieve worker data.
 
 ## Configure user provisioning from Workday to Microsoft Entra ID
 
@@ -96,7 +96,7 @@ The following sections describe steps for configuring user provisioning from Wor
 
 **To configure Workday to Microsoft Entra provisioning for cloud-only users:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. Search for **Workday to Microsoft Entra user provisioning**, and add that app from the gallery.
 4. After the app is added and the app details screen is shown, select **Provisioning**.
@@ -115,7 +115,7 @@ The following sections describe steps for configuring user provisioning from Wor
 
         Note
 
-        If no version information is specified in the URL, the app uses Workday Web Services (WWS) v21.1 and no changes are required to the default XPATH API expressions shipped with the app. To use a specific WWS API version, specify version number in the URL  Example: `https://wd3-impl-services1.workday.com/ccx/service/contoso4/Human_Resources/v34.0` If you're using a WWS API v30.0+, before turning on the provisioning job, please update the **XPATH API expressions** under **Attribute Mapping -&gt; Advanced Options -&gt; Edit attribute list for Workday** referring to the section [Managing your configuration](../../identity/saas-apps/workday-inbound-tutorial#managing-your-configuration) and [Workday attribute reference](../../identity/app-provisioning/workday-attribute-reference#xpath-values-for-workday-web-services-wws-api-v30).
+        If no version information is specified in the URL, the app uses Workday Web Services (WWS) v21.1 and no changes are required to the default XPATH API expressions shipped with the app. To use a specific WWS API version, specify version number in the URL  Example: `https://wd3-impl-services1.workday.com/ccx/service/contoso4/Human_Resources/v34.0` If you're using a WWS API v30.0+, before turning on the provisioning job, please update the **XPATH API expressions** under **Attribute Mapping -&gt; Advanced Options -&gt; Edit attribute list for Workday** referring to the section [Managing your configuration](../../identity/saas-apps/workday-inbound-tutorial.md#managing-your-configuration) and [Workday attribute reference](../../identity/app-provisioning/workday-attribute-reference.md#xpath-values-for-workday-web-services-wws-api-v30).
     - **Notification Email –** Enter your email address, and check the "send email if failure occurs" checkbox.
     - Click the **Test Connection** button.
     - If the connection test succeeds, click the **Save** button at the top. If it fails, double-check that the Workday URL and credentials are valid in Workday.
@@ -144,8 +144,8 @@ In this section, you'll configure how user data flows from Workday to Microsoft 
 
         - **Direct** – Writes the value of the Workday attribute to the AD attribute, with no changes
         - **Constant** - Write a static, constant string value to the AD attribute
-        - **Expression** – Allows you to write a custom value to the AD attribute, based on one or more Workday attributes. [For more info, see this article on expressions](../../identity/app-provisioning/functions-for-customizing-application-data).
-    - **Source attribute** - The user attribute from Workday. If the attribute you're looking for isn't present, see [Customizing the list of Workday user attributes](../../identity/saas-apps/workday-inbound-tutorial#customizing-the-list-of-workday-user-attributes).
+        - **Expression** – Allows you to write a custom value to the AD attribute, based on one or more Workday attributes. [For more info, see this article on expressions](../../identity/app-provisioning/functions-for-customizing-application-data.md).
+    - **Source attribute** - The user attribute from Workday. If the attribute you're looking for isn't present, see [Customizing the list of Workday user attributes](../../identity/saas-apps/workday-inbound-tutorial.md#customizing-the-list-of-workday-user-attributes).
     - **Default value** – Optional. If the source attribute has an empty value, the mapping will write this value instead. Most common configuration is to leave this blank.
     - **Target attribute** – The user attribute in Microsoft Entra ID.
     - **Match objects using this attribute** – Whether or not this attribute should be used to uniquely identify users between Workday and Microsoft Entra ID. This value is typically set on the Worker ID field for Workday, which is typically mapped to the Employee ID attribute (new) or an extension attribute in Microsoft Entra ID.
@@ -170,4 +170,4 @@ By default when you turn on the provisioning service, it will initiate provision
 4. At any time, check the **Provisioning** tab in the Microsoft Entra admin center to see what actions the provisioning service has performed. The provisioning logs lists all individual sync events performed by the provisioning service, such as which users are being read out of Workday and then subsequently added or updated to Microsoft Entra ID.
 5. Once the initial sync is completed, it will write an audit summary report in the **Provisioning** tab, as shown below.
 
-![Screenshot of provisioning progress bar](../../identity/saas-apps/media/sap-successfactors-inbound-provisioning/prov-progress-bar-stats.png)
+![Screenshot of provisioning progress bar](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/prov-progress-bar-stats.png)

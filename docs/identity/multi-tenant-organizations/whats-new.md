@@ -44,23 +44,23 @@ This article provides information about new features and documentation improveme
 
 | Date | Area | Description |
 | --- | --- | --- |
-| November 2026 | Cross-tenant synchronization | Preview support for role-enabled group synchronization lets you create role-assignable groups across tenants in the same cloud. Configure inbound settings and a creation-only attribute mapping, then verify the target groups. Role assignments aren't synchronized. See [Role-assignable group synchronization](cross-tenant-synchronization-overview#can-i-synchronize-role-assignable-groups) and [Configure role-enabled group sync](cross-tenant-synchronization-configure?pivots=same-cloud-synchronization#configure-role-enabled-group-sync). |
-| August 2026 | Cross-tenant synchronization | Revised configuration steps for updated Overview, Attribute mapping, Provisioning configuration, and Basics settings pages. See [Configure cross-tenant synchronization](cross-tenant-synchronization-configure). |
-| March 2026 | Cross-tenant synchronization | Added support for security group synchronization (same cloud) in preview. See [Group synchronization](cross-tenant-synchronization-overview#group-synchronization) and [Configure cross-tenant synchronization](cross-tenant-synchronization-configure?pivots=same-cloud-synchronization). |
+| November 2026 | Cross-tenant synchronization | Preview support for role-enabled group synchronization lets you create role-assignable groups across tenants in the same cloud. Configure inbound settings and a creation-only attribute mapping, then verify the target groups. Role assignments aren't synchronized. See [Role-assignable group synchronization](cross-tenant-synchronization-overview.md#can-i-synchronize-role-assignable-groups) and [Configure role-enabled group sync](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=same-cloud-synchronization#configure-role-enabled-group-sync). |
+| August 2026 | Cross-tenant synchronization | Revised configuration steps for updated Overview, Attribute mapping, Provisioning configuration, and Basics settings pages. See [Configure cross-tenant synchronization](cross-tenant-synchronization-configure.md). |
+| March 2026 | Cross-tenant synchronization | Added support for security group synchronization (same cloud) in preview. See [Group synchronization](cross-tenant-synchronization-overview.md#group-synchronization) and [Configure cross-tenant synchronization](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=same-cloud-synchronization). |
 
 ## 2025
 
 | Date | Area | Description |
 | --- | --- | --- |
-| June 2025 | Cross-tenant synchronization | Cross-cloud synchronization support status update. See [Configure cross-tenant synchronization](cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization). |
-| June 2025 | Cross-tenant synchronization | Cross-cloud synchronization preview. See [Configure cross-tenant synchronization](cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization). |
-| May 2025 | Multitenant organizations | Updated beta references to general availability for PowerShell and Microsoft Graph APIs. See [Configure a multitenant organization using PowerShell or Microsoft Graph API](multi-tenant-organization-configure-graph). |
+| June 2025 | Cross-tenant synchronization | Cross-cloud synchronization support status update. See [Configure cross-tenant synchronization](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization). |
+| June 2025 | Cross-tenant synchronization | Cross-cloud synchronization preview. See [Configure cross-tenant synchronization](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization). |
+| May 2025 | Multitenant organizations | Updated beta references to general availability for PowerShell and Microsoft Graph APIs. See [Configure a multitenant organization using PowerShell or Microsoft Graph API](multi-tenant-organization-configure-graph.md). |
 
 ## 2024
 
 | Date | Area | Description |
 | --- | --- | --- |
-| May 2024 | Multitenant organizations | Capabilities and overview updates. See [Multitenant organization capabilities in Microsoft Entra ID](overview) and [What is a multitenant organization in Microsoft Entra ID?](multi-tenant-organization-overview). |
-| April 2024 | Multitenant organizations | General availability of multitenant organization features. See [What is a multitenant organization in Microsoft Entra ID?](multi-tenant-organization-overview). |
-| January 2024 | Cross-tenant synchronization | Refresh steps and screenshots. See [Configure cross-tenant synchronization](cross-tenant-synchronization-configure). |
-| January 2024 | Cross-tenant synchronization | Added directory extensions. See [Map directory extensions in cross-tenant synchronization](cross-tenant-synchronization-directory-extensions). |
+| May 2024 | Multitenant organizations | Capabilities and overview updates. See [Multitenant organization capabilities in Microsoft Entra ID](overview.md) and [What is a multitenant organization in Microsoft Entra ID?](multi-tenant-organization-overview.md). |
+| April 2024 | Multitenant organizations | General availability of multitenant organization features. See [What is a multitenant organization in Microsoft Entra ID?](multi-tenant-organization-overview.md). |
+| January 2024 | Cross-tenant synchronization | Refresh steps and screenshots. See [Configure cross-tenant synchronization](cross-tenant-synchronization-configure.md). |
+| January 2024 | Cross-tenant synchronization | Added directory extensions. See [Map directory extensions in cross-tenant synchronization](cross-tenant-synchronization-directory-extensions.md). |

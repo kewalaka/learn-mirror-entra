@@ -68,7 +68,7 @@ To change an application's SAML certificate signing options and the certificate 
 
 To change an application's SAML certificate signing options and the certificate signing algorithm:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Enter the name of the existing application in the search box, and then select the application from the search results.
 

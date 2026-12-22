@@ -36,13 +36,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-With Conditional Access policies, you specify requirements to use websites and services. For example, your requirements can include requiring multifactor authentication (MFA) or [managed devices](concept-conditional-access-grant).
+With Conditional Access policies, you specify requirements to use websites and services. For example, your requirements can include requiring multifactor authentication (MFA) or [managed devices](concept-conditional-access-grant.md).
 
 When you use a site or service directly, it's usually easy to see how a related policy affects you. For example, if you set a policy that requires multifactor authentication (MFA) for SharePoint Online, MFA is required for each sign-in to the SharePoint web portal. But sometimes it's hard to know how a policy affects you because some cloud apps depend on other cloud apps. For example, Microsoft Teams lets you use resources in SharePoint Online. So, when you use Microsoft Teams in this scenario, you're also subject to the SharePoint MFA policy.
 
 Tip
 
-Use the [Office 365](concept-conditional-access-cloud-apps#office-365) app to target all Office apps and avoid issues with service dependencies in the Office stack.
+Use the [Office 365](concept-conditional-access-cloud-apps.md#office-365) app to target all Office apps and avoid issues with service dependencies in the Office stack.
 
 ## Policy enforcement
 
@@ -53,11 +53,11 @@ If you have a service dependency configured, the policy can apply using early-bo
 
 The following diagram shows Microsoft Teams service dependencies. Solid arrows indicate early-bound enforcement, and the dashed arrow for Planner indicates late-bound enforcement.
 
-![A diagram showing Microsoft Teams service dependencies.](media/service-dependencies/01.png)
+![A diagram showing Microsoft Teams service dependencies.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/service-dependencies/01.png)
 
 Set common policies across related apps and services whenever possible. A consistent security posture gives you the best user experience. For example, setting a common policy across Exchange Online, SharePoint Online, and Microsoft Teams reduces prompts that can come from different policies applied to downstream services.
 
-To set a common policy for Microsoft 365 apps, use the [Office 365 app](concept-conditional-access-cloud-apps#office-365) instead of targeting individual applications.
+To set a common policy for Microsoft 365 apps, use the [Office 365 app](concept-conditional-access-cloud-apps.md#office-365) instead of targeting individual applications.
 
 The following table lists some more service dependencies, where the client apps must satisfy. This list isn't exhaustive.
 
@@ -100,4 +100,4 @@ The following table lists some more service dependencies, where the client apps 
 
 ## Troubleshooting service dependencies
 
-The Microsoft Entra sign-in log is a valuable source of information when you troubleshoot why and how a Conditional Access policy applies in your environment. The sign-in logs include helpful information like applications, resources, and audiences. For more information about troubleshooting unexpected sign-in outcomes related to Conditional Access, see the article [Troubleshooting sign-in problems with Conditional Access](troubleshoot-conditional-access#service-dependencies).
+The Microsoft Entra sign-in log is a valuable source of information when you troubleshoot why and how a Conditional Access policy applies in your environment. The sign-in logs include helpful information like applications, resources, and audiences. For more information about troubleshooting unexpected sign-in outcomes related to Conditional Access, see the article [Troubleshooting sign-in problems with Conditional Access](troubleshoot-conditional-access.md#service-dependencies).

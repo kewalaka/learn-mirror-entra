@@ -35,13 +35,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Set up a Flexible Federated identity credential (preview) - Microsoft Entra Workload ID
 
-This article shows how to set up a [flexible federated identity credential](workload-identities-flexible-federated-identity-credentials) for an application or user-assigned managed identity. You can use the Azure portal, Microsoft Graph for an application, or Azure Resource Manager for a user-assigned managed identity. Before you begin, review the requirements in Prerequisites.
+This article shows how to set up a [flexible federated identity credential](workload-identities-flexible-federated-identity-credentials.md) for an application or user-assigned managed identity. You can use the Azure portal, Microsoft Graph for an application, or Azure Resource Manager for a user-assigned managed identity. Before you begin, review the requirements in Prerequisites.
 
 ## Prerequisites
 
 - An Azure account with an active subscription. If you don't already have one, [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- For an application, [create an app registration](../identity-platform/quickstart-register-app). Grant the application access to the Azure resources targeted by your external software workload.
-- For a managed identity, [create a user-assigned managed identity](../identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities).
+- For an application, [create an app registration](../identity-platform/quickstart-register-app.md). Grant the application access to the Azure resources targeted by your external software workload.
+- For a managed identity, [create a user-assigned managed identity](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities).
 
 ## Understand the credential properties
 

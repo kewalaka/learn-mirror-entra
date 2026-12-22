@@ -44,9 +44,9 @@ Benefits of integrating applications with Microsoft Entra ID by using DAP:
 
 - [Embrace proactive security with Zero Trust](https://www.microsoft.com/security/business/zero-trust) - a security model that adapts to modern environments and embraces hybrid workplace, while it protects people, devices, apps, and data
 - [Microsoft Entra single sign-on](https://azure.microsoft.com/solutions/active-directory-sso/#overview) - secure and seamless access for users and apps, from any location, using a device
-- [How it works: Microsoft Entra multifactor authentication](../authentication/concept-mfa-howitworks) - users are prompted during sign-in for forms of identification, such as a code on their cellphone, or a fingerprint scan
-- [What is Conditional Access?](../conditional-access/overview) - policies are if-then statements, if a user wants to access a resource, then they must complete an action
-- [Easy authentication and authorization in Microsoft Entra ID with no-code Datawiza](https://www.microsoft.com/security/blog/2022/05/17/easy-authentication-and-authorization-in-azure-active-directory-with-no-code-datawiza/) - use web applications such as: [Oracle JDE](datawiza-sso-oracle-jde), [Oracle E-Business Suite](datawiza-sso-oracle-peoplesoft), [Oracle Siebel](https://www.datawiza.com/enable-sso-mfa-for-oracle-siebel-crm-in-minutes/), and home-grown apps
+- [How it works: Microsoft Entra multifactor authentication](../authentication/concept-mfa-howitworks.md) - users are prompted during sign-in for forms of identification, such as a code on their cellphone, or a fingerprint scan
+- [What is Conditional Access?](../conditional-access/overview.md) - policies are if-then statements, if a user wants to access a resource, then they must complete an action
+- [Easy authentication and authorization in Microsoft Entra ID with no-code Datawiza](https://www.microsoft.com/security/blog/2022/05/17/easy-authentication-and-authorization-in-azure-active-directory-with-no-code-datawiza/) - use web applications such as: [Oracle JDE](datawiza-sso-oracle-jde.md), [Oracle E-Business Suite](datawiza-sso-oracle-peoplesoft.md), [Oracle Siebel](https://www.datawiza.com/enable-sso-mfa-for-oracle-siebel-crm-in-minutes/), and home-grown apps
 - Use the [Datawiza Cloud Management Console (DCMC)](https://console.datawiza.com) - manage access to applications in public clouds and on-premises
 
 ## Scenario description
@@ -64,7 +64,7 @@ The solution has the following components:
 - **Datawiza Cloud Management Console (DCMC)** - administrators manage DAP with UI and RESTful APIs to configure DAP and access control policies
 - **Oracle Hyperion EPM** - legacy application to be protected by Microsoft Entra ID and DAP
 
-Learn about the service provider-initiated flow in [Datawiza with Microsoft Entra authentication architecture.](datawiza-configure-sha#datawiza-with-microsoft-entra-authentication-architecture)
+Learn about the service provider-initiated flow in [Datawiza with Microsoft Entra authentication architecture.](datawiza-configure-sha.md#datawiza-with-microsoft-entra-authentication-architecture)
 
 ## Prerequisites
 
@@ -73,13 +73,13 @@ Ensure the following prerequisites are met:
 - An Azure subscription
     - If you don't have one, you can get an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)
 - A Microsoft Entra tenant linked to the Azure subscription
-    - See, [Quickstart: Create a new tenant in Microsoft Entra ID](../../fundamentals/create-new-tenant)
+    - See, [Quickstart: Create a new tenant in Microsoft Entra ID](../../fundamentals/create-new-tenant.md)
 - Docker and Docker Compose
     - Go to docs.docker.com to [Get Docker](https://docs.docker.com/get-docker) and [Install Docker Compose](https://docs.docker.com/compose/install)
 - User identities synchronized from an on-premises directory to Microsoft Entra ID, or created in Microsoft Entra ID and flowed back to an on-premises directory
-    - See, [Microsoft Entra Connect Sync: Understand and customize synchronization](../hybrid/connect/how-to-connect-sync-whatis)
+    - See, [Microsoft Entra Connect Sync: Understand and customize synchronization](../hybrid/connect/how-to-connect-sync-whatis.md)
 - An account with Microsoft Entra ID and the Application Administrator role
-    - See, [Microsoft Entra built-in roles, all roles](../role-based-access-control/permissions-reference)
+    - See, [Microsoft Entra built-in roles, all roles](../role-based-access-control/permissions-reference.md)
 - An Oracle Hyperion EMP environment
     - (Optional) An SSL web certificate to publish services over HTTPS. You can use default Datawiza self-signed certs for testing.
 
@@ -91,10 +91,10 @@ To integrate Oracle Hyperion EMP with Microsoft Entra ID:
 2. The Welcome page appears.
 3. Select the orange **Getting started** button.
 
-    ![Screenshot shows the Getting Started button.](media/datawiza-mfa-sso-oracle-hyperion-epm/getting-started-button.png)
+    ![Screenshot shows the Getting Started button.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-mfa-sso-oracle-hyperion-epm/getting-started-button.png)
 4. Under **Deployment Name** in the **Name** and **Description** fields, enter information.
 
-    ![Screenshot shows the Name and Description fields also the Next button.](media/datawiza-mfa-sso-oracle-hyperion-epm/deployment-name.png)
+    ![Screenshot shows the Name and Description fields also the Next button.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-mfa-sso-oracle-hyperion-epm/deployment-name.png)
 5. Select **Next**.
 6. The **Add Application** dialog appears.
 7. For **Platform**, select **Web**.
@@ -129,13 +129,13 @@ The following instructions enable Oracle Hyperion EPM application to recognize t
 5. For **Expected**, select **HYPLOGIN**.
 6. For **Type**, select **Header**.
 
-    ![Screenshot shows the Attribute Pass tab.](media/datawiza-mfa-sso-oracle-hyperion-epm/attribute-pass-tab.png)
+    ![Screenshot shows the Attribute Pass tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-mfa-sso-oracle-hyperion-epm/attribute-pass-tab.png)
 
     Note
 
     This configuration uses the Microsoft Entra user principal name for the sign in username, which is used by Oracle Hyperion. For another user identity, go to the **Mappings** tab.
 
-    ![Screenshot shows the user principal name.](media/datawiza-mfa-sso-oracle-hyperion-epm/user-principal-name.png)
+    ![Screenshot shows the user principal name.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-mfa-sso-oracle-hyperion-epm/user-principal-name.png)
 
 ## SSL configuration
 
@@ -143,17 +143,17 @@ Use the following instructions for SSL configuration.
 
 1. Select the **Advanced** tab.
 
-    ![Screenshot shows the Advanced tab.](media/datawiza-mfa-sso-oracle-hyperion-epm/advanced-tab.png)
+    ![Screenshot shows the Advanced tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-mfa-sso-oracle-hyperion-epm/advanced-tab.png)
 2. On the **SSL** tab, select **Enable SSL**.
 3. From the **Cert Type** dropdown, select the type. For testing, there's a self-signed certificate.
 
-    ![Screenshot shows the Cert Type dropdown.](media/datawiza-mfa-sso-oracle-hyperion-epm/cert-type.png)
+    ![Screenshot shows the Cert Type dropdown.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-mfa-sso-oracle-hyperion-epm/cert-type.png)
 
     Note
 
     You can upload a certificate from a file.
 
-    ![Screenshot shows the File Based entry for Select Option under Advanced Settings.](media/datawiza-mfa-sso-oracle-hyperion-epm/file-based-cert.png)
+    ![Screenshot shows the File Based entry for Select Option under Advanced Settings.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-mfa-sso-oracle-hyperion-epm/file-based-cert.png)
 4. Select **Save**.
 
 ## Login and Logout Redirect URI
@@ -163,16 +163,16 @@ Use the following instructions to indicate Login Redirect URI and Logout Redirec
 1. Select the **Advanced Options** tab.
 2. For **Login Redirect URI** and **Logout Redirect URI**, enter `/workspace/index.jsp`.
 
-    ![Screenshot shows the Login and Logout Redirect URI fields.](media/datawiza-mfa-sso-oracle-hyperion-epm/redirect-uri.png)
+    ![Screenshot shows the Login and Logout Redirect URI fields.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-mfa-sso-oracle-hyperion-epm/redirect-uri.png)
 3. Select **Save**.
 
 ## Enable Microsoft Entra multifactor authentication
 
 To provide more security for sign-ins, you can enforce Microsoft Entra multifactor authentication.
 
-Learn more in the [Tutorial: Secure user sign-in events with Microsoft Entra multifactor authentication](../authentication/tutorial-enable-azure-mfa)
+Learn more in the [Tutorial: Secure user sign-in events with Microsoft Entra multifactor authentication](../authentication/tutorial-enable-azure-mfa.md)
 
-1. Sign in to the [Azure portal](https://portal.azure.com) as an [Application Administrator role.](../role-based-access-control/permissions-reference)
+1. Sign in to the [Azure portal](https://portal.azure.com) as an [Application Administrator role.](../role-based-access-control/permissions-reference.md)
 2. Select **Microsoft Entra ID** &gt; **Manage** &gt; **Properties**.
 3. Under **Properties** select **Manage security defaults**.
 4. Under **Enable Security Defaults**, select **Yes**.
@@ -185,7 +185,7 @@ Use the following instructions to enable SSO in the Oracle Hyperion environment.
 1. Sign in to the Hyperion Shared Service Console with administrator permissions. For example, `http://{your-hyperion-fqdn}:19000/workspace/index.jsp`.
 2. Select **Navigate**, then **Shared Services Console**.
 
-    ![Screenshot shows the Shared Service Console option.](media/datawiza-mfa-sso-oracle-hyperion-epm/shared-service-console.png)
+    ![Screenshot shows the Shared Service Console option.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-mfa-sso-oracle-hyperion-epm/shared-service-console.png)
 3. Select **Administration** and then **Configure User Directories**.
 4. Select the **Security Options** tab.
 5. In **Single Sign-On Configuration**, select the **Enable SSO** checkbox.
@@ -194,18 +194,18 @@ Use the following instructions to enable SSO in the Oracle Hyperion environment.
 8. In the following field, enter **HYPLOGIN**, the header name the security agent passes to EMP.
 9. Select **OK**.
 
-    ![Screenshot shows the Configure User Directories option and the Security Options tab.](media/datawiza-mfa-sso-oracle-hyperion-epm/configure-user-directories.png)
+    ![Screenshot shows the Configure User Directories option and the Security Options tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-mfa-sso-oracle-hyperion-epm/configure-user-directories.png)
 
 ## Update Post Log off URL settings in EMP Workspace
 
 1. Select **Navigate**.
 2. In **Administer**, select **Workspace Settings** then **Server Settings**.
 
-    ![Screenshot shows the Workspace Settings and Server Settings options.](media/datawiza-mfa-sso-oracle-hyperion-epm/workspace-settings.png)
+    ![Screenshot shows the Workspace Settings and Server Settings options.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-mfa-sso-oracle-hyperion-epm/workspace-settings.png)
 3. On the **Workspace Server Settings** dialog, for **Post Logoff URL**, select the URL users see when they sign out of EPM,`/datawiza/ab-logout`.
 4. Select **OK**.
 
-    ![Screenshot shows the Post Logoff URL and the OK button.](media/datawiza-mfa-sso-oracle-hyperion-epm/post-logoff-url.png)
+    ![Screenshot shows the Post Logoff URL and the OK button.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-mfa-sso-oracle-hyperion-epm/post-logoff-url.png)
 
 ## Test an Oracle Hyperion EMP application
 

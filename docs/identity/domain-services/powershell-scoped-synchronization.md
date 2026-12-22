@@ -39,7 +39,7 @@ To provide authentication services, Microsoft Entra Domain Services synchronizes
 
 By default, all users and groups from a Microsoft Entra directory are synchronized to a Domain Services managed domain. If you have specific needs, you can instead choose to synchronize only a defined set of users.
 
-This article shows you how to create a managed domain that uses scoped synchronization and then change or disable the set of scoped users using MS Graph PowerShell. You can also [complete these steps using the Microsoft Entra admin center](scoped-synchronization).
+This article shows you how to create a managed domain that uses scoped synchronization and then change or disable the set of scoped users using MS Graph PowerShell. You can also [complete these steps using the Microsoft Entra admin center](scoped-synchronization.md).
 
 ## Before you begin
 
@@ -48,10 +48,10 @@ To complete this article, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
-- You need [Application Administrator](/en-us/azure/active-directory/roles/permissions-reference#application-administrator) and [Groups Administrator](/en-us/azure/active-directory/roles/permissions-reference#groups-administrator) Microsoft Entra roles in your tenant to change the Domain Services synchronization scope.
+    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
+- You need [Application Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#application-administrator) and [Groups Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#groups-administrator) Microsoft Entra roles in your tenant to change the Domain Services synchronization scope.
 
 ## Scoped synchronization overview
 
@@ -64,7 +64,7 @@ Keep in mind the following caveats if you change the synchronization scope:
 - A full synchronization occurs.
 - Objects that are no longer required in the managed domain are deleted. New objects are created in the managed domain.
 
-To learn more about the synchronization process, see [Understand synchronization in Microsoft Entra Domain Services](synchronization).
+To learn more about the synchronization process, see [Understand synchronization in Microsoft Entra Domain Services](synchronization.md).
 
 ## PowerShell script for scoped synchronization
 
@@ -162,9 +162,9 @@ To enable group-based scoped synchronization for a managed domain, complete the 
 
 1. First set *"filteredSync" = "Enabled"* on the Domain Services resource, then update the managed domain.
 
-    A [Global Administrator](../role-based-access-control/permissions-reference#global-administrator) is needed to manage this feature.
+    A [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) is needed to manage this feature.
 
-    Sign in to your Microsoft Entra tenant using the [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands) cmdlet:
+    Sign in to your Microsoft Entra tenant using the [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands) cmdlet:
 
     ```powershell
     # Connect to your Entra ID tenant
@@ -203,9 +203,9 @@ Warning
 
 You must include the *AAD DC Administrators* group in the list of groups for scoped synchronization. If you don't include this group, the managed domain is unusable.
 
-A [Global Administrator](../role-based-access-control/permissions-reference#global-administrator) is needed to manage this feature.
+A [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) is needed to manage this feature.
 
-Sign in to your Microsoft Entra tenant using the [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands) cmdlet.
+Sign in to your Microsoft Entra tenant using the [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands) cmdlet.
 
 ```powershell
 .\Select-GroupsToSync.ps1 -groupsToAdd @("AAD DC Administrators", "GroupName1", "GroupName3")
@@ -217,9 +217,9 @@ Changing the scope of synchronization causes the managed domain to resynchronize
 
 To disable group-based scoped synchronization for a managed domain, set *"filteredSync" = "Disabled"* on the Domain Services resource, then update the managed domain. When complete, all users and groups are set to synchronize from Microsoft Entra ID.
 
-A [Global Administrator](../role-based-access-control/permissions-reference#global-administrator) is needed to manage this feature.
+A [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) is needed to manage this feature.
 
-Sign in to your Microsoft Entra tenant using the [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands) cmdlet:
+Sign in to your Microsoft Entra tenant using the [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands) cmdlet:
 
 ```powershell
 # Connect to your Entra ID tenant

@@ -42,7 +42,7 @@ Microsoft and Qlik Sense worked together to provide remote access using Microsof
 ## Prerequisites
 
 - Set up [Qlik Sense](https://community.qlik.com/docs/DOC-19822).
-- [Install a private network connector](application-proxy-add-on-premises-application).
+- [Install a private network connector](application-proxy-add-on-premises-application.md).
 
 ## Publish your applications in Microsoft Entra
 
@@ -50,9 +50,9 @@ To publish Qlik Sense, publish two applications in Azure.
 
 ### Application 1: Qlik Sense Hub
 
-Publish your application in Microsoft Entra. For a more detailed walkthrough of steps 1-8, see [Publish applications using Microsoft Entra application proxy](application-proxy-add-on-premises-application).
+Publish your application in Microsoft Entra. For a more detailed walkthrough of steps 1-8, see [Publish applications using Microsoft Entra application proxy](application-proxy-add-on-premises-application.md).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select **New application** at the top of the page.
 4. Select **On-premises application**.

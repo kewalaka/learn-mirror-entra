@@ -47,24 +47,24 @@ Prompt Injection Protection:
 
 ## High-level architecture
 
-[![Diagram showing the architecture of network content filtering with Global Secure Access and Microsoft Purview.](media/how-to-ai-prompt-injection-protection/prompt-shield-architecture.png)](media/how-to-ai-prompt-injection-protection/prompt-shield-architecture.png#lightbox)
+[![Diagram showing the architecture of network content filtering with Global Secure Access and Microsoft Purview.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-ai-prompt-injection-protection/prompt-shield-architecture.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-ai-prompt-injection-protection/prompt-shield-architecture.png#lightbox)
 
 ## Prerequisites
 
 To complete the steps in this process, you must have the following prerequisites in place:
 
-- A valid [Microsoft Entra Internet Access license](overview-what-is-global-secure-access#licensing-overview). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- A valid [Microsoft Entra Internet Access license](overview-what-is-global-secure-access.md#licensing-overview). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 - One or more devices or virtual machines running Windows that are either Microsoft Entra joined or hybrid joined to your organization's Microsoft Entra ID.
-- To configure Global Secure Access settings, you need the [Global Secure Access Administrator role](reference-role-based-permissions#global-secure-access-administrator).
-- To configure Conditional Access policies, you need the [Conditional Access Administrator role](reference-role-based-permissions#conditional-access-administrator).
+- To configure Global Secure Access settings, you need the [Global Secure Access Administrator role](reference-role-based-permissions.md#global-secure-access-administrator).
+- To configure Conditional Access policies, you need the [Conditional Access Administrator role](reference-role-based-permissions.md#conditional-access-administrator).
 
 ## Initial configuration
 
 To configure Prompt Injection Protection for your organization, complete the following steps:
 
-1. [Enable the Internet Access traffic forwarding profile](how-to-manage-internet-access-profile#enable-the-internet-access-traffic-forwarding-profile) and configure the appropriate user assignments.
-2. Configure TLS inspection with either a [Microsoft-managed certificate](how-to-transport-layer-security-settings-managed-certificate) or [your own certificate](how-to-transport-layer-security-settings), and then configure [TLS inspection policies](how-to-transport-layer-security).
-3. Install and configure the Global Secure Access client on user devices. Follow the steps in [Install the Global Secure Access client for Microsoft Windows](how-to-install-windows-client). 
+1. [Enable the Internet Access traffic forwarding profile](how-to-manage-internet-access-profile.md#enable-the-internet-access-traffic-forwarding-profile) and configure the appropriate user assignments.
+2. Configure TLS inspection with either a [Microsoft-managed certificate](how-to-transport-layer-security-settings-managed-certificate.md) or [your own certificate](how-to-transport-layer-security-settings.md), and then configure [TLS inspection policies](how-to-transport-layer-security.md).
+3. Install and configure the Global Secure Access client on user devices. Follow the steps in [Install the Global Secure Access client for Microsoft Windows](how-to-install-windows-client.md). 
     Important
 
     Before you continue, test and ensure your client’s internet traffic is routed through the Global Secure Access service.
@@ -73,7 +73,7 @@ To configure Prompt Injection Protection for your organization, complete the fol
 
 To create new prompt policies for Prompt Injection Protection:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Secure** &gt; **Prompt policies**.
 3. Select **Create policy**.
 4. On the **Basics** tab, enter a **Name** and **Description** for the policy.
@@ -81,7 +81,7 @@ To create new prompt policies for Prompt Injection Protection:
 6. On the **Rules** tab, select **Add rule**.
 7. On the **Prompt rule**page:
     1. Enter or select a **Rule Name**, **Description**, **Priority**, and **Status**.
-    2. Set **Action** to **Block** to block malicious prompts. [![Screen shot of the Prompt Rule screen with example values in the form fields.](media/how-to-ai-prompt-injection-protection/prompt-rule.png)](media/how-to-ai-prompt-injection-protection/prompt-rule.png#lightbox)
+    2. Set **Action** to **Block** to block malicious prompts. [![Screen shot of the Prompt Rule screen with example values in the form fields.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-ai-prompt-injection-protection/prompt-rule.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-ai-prompt-injection-protection/prompt-rule.png#lightbox)
 8. Select **+ Conversation scheme** to choose the target LLMs for your enterprise generative AI.
 9. From the **Type** menu, select the language model that matches your app.
 10. If the language model isn't on the list:
@@ -107,7 +107,7 @@ After you create the Prompt Injection Protection prompt policy, link it to a new
 
 To create a Conditional Access policy:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access**.
 3. Select **Create new policy**.
 4. Enter a name for your policy.
@@ -117,7 +117,7 @@ To create a Conditional Access policy:
 8. For **Session**, select **Use Global Secure Access Security Profile** and choose the security profile you created earlier.
 9. Select **Create** to create the Conditional Access policy.
 
-For more information, see [Create a Conditional Access policy targeting Global Secure Access internet traffic](how-to-target-resource-microsoft-profile#create-a-conditional-access-policy-targeting-global-secure-access-internet-traffic).
+For more information, see [Create a Conditional Access policy targeting Global Secure Access internet traffic](how-to-target-resource-microsoft-profile.md#create-a-conditional-access-policy-targeting-global-secure-access-internet-traffic).
 
 ## Generative AI models
 

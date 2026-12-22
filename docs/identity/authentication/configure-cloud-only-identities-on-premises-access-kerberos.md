@@ -66,7 +66,7 @@ Authentication, authorization, and network connectivity are separate:
 - **Authorization**: A valid ticket doesn't automatically grant access. The target service uses the user and group SIDs in the PAC to evaluate the share and NTFS access control lists (ACLs).
 - **Network connectivity**: The client-to-server connection is independent of the ticket-issuance path. You can use any supported network connection, such as Microsoft Entra Private Access, that provides name resolution and TCP connectivity to the resource.
 
-[![Diagram showing a cloud-only identity obtaining a Kerberos service ticket from Microsoft Entra ID and using it to access an on-premises SMB server.](media/configure-cloud-only-identities-on-premises-access-kerberos/cloud-only-identity-file-server-flow.png)](media/configure-cloud-only-identities-on-premises-access-kerberos/cloud-only-identity-file-server-flow.png#lightbox)
+[![Diagram showing a cloud-only identity obtaining a Kerberos service ticket from Microsoft Entra ID and using it to access an on-premises SMB server.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/configure-cloud-only-identities-on-premises-access-kerberos/cloud-only-identity-file-server-flow.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/configure-cloud-only-identities-on-premises-access-kerberos/cloud-only-identity-file-server-flow.png#lightbox)
 
 The authentication flow works as follows:
 
@@ -116,7 +116,7 @@ Important
 
 Agent user support doesn't change the Kerberos routing behavior for other users. The Kerberos realm associated with the target resource determines the ticket flow. Resources configured to use Microsoft Entra Kerberos use the Microsoft Entra Kerberos ticket flow, while resources associated with an AD DS realm continue to use the traditional AD DS Kerberos flow.
 
-For more information, see [How the Kerberos ticket flow is selected](kerberos#how-the-kerberos-ticket-flow-is-selected).
+For more information, see [How the Kerberos ticket flow is selected](kerberos.md#how-the-kerberos-ticket-flow-is-selected).
 
 Kerberos ticket issuance and network connectivity to the target resource are separate. The client must have network connectivity and name resolution for the target resource. When you use Microsoft Entra Private Access, the Global Secure Access client can provide the network path to the on-premises resource.
 
@@ -125,7 +125,7 @@ Kerberos ticket issuance and network connectivity to the target resource are sep
 Before you begin, make sure that you have:
 
 - A Microsoft Entra tenant with access to this Microsoft Entra Kerberos preview.
-- A supported Microsoft Entra joined Windows client. Review [Supported Windows versions for cloud-only identities](kerberos#supported-windows-versions-for-cloud-only-identities) and confirm the requirements for your target workload and agent execution environment.
+- A supported Microsoft Entra joined Windows client. Review [Supported Windows versions for cloud-only identities](kerberos.md#supported-windows-versions-for-cloud-only-identities) and confirm the requirements for your target workload and agent execution environment.
 - An on-premises AD DS domain with working Domain Name System (DNS) resolution.
 - A Windows server that's joined to AD DS and hosts a Kerberos-protected resource.
 - A unique SPN registered on the AD DS account that runs the service. For an SMB file share, an example SPN is `cifs/WS1.contoso.com`.
@@ -141,7 +141,7 @@ Before you begin, make sure that you have:
     - `Application.ReadWrite.All`.
     - `Directory.ReadWrite.All`.
 
-Use administrator accounts and Microsoft Graph permissions appropriate to each task. Group verification uses `Group.Read.All`, and key verification uses `Application.Read.All`. Transferring group source of authority has additional permission requirements described in [Configure group source of authority](../hybrid/how-to-group-source-of-authority-configure#prerequisites).
+Use administrator accounts and Microsoft Graph permissions appropriate to each task. Group verification uses `Group.Read.All`, and key verification uses `Application.Read.All`. Transferring group source of authority has additional permission requirements described in [Configure group source of authority](../hybrid/how-to-group-source-of-authority-configure.md#prerequisites).
 
 Note
 
@@ -155,16 +155,16 @@ Windows 365 for Agents provides a managed Cloud PC where the agent can perform t
 
 For an agent workload, complete the following steps. If you're configuring access for a cloud-only human user on an existing supported Windows client, continue to step 2.
 
-1. Set up a Windows 365 for Agents Cloud PC pool that the agent can use. Configure billing and create a provisioning policy for the Cloud PCs. For prerequisites and setup instructions, see [Create a provisioning policy for Windows 365 for Agents](/en-us/windows-365/agents/create-provisioning-policy-agents).
+1. Set up a Windows 365 for Agents Cloud PC pool that the agent can use. Configure billing and create a provisioning policy for the Cloud PCs. For prerequisites and setup instructions, see [Create a provisioning policy for Windows 365 for Agents](https://learn.microsoft.com/en-us/windows-365/agents/create-provisioning-policy-agents).
 2. Confirm that the Cloud PC is Microsoft Entra joined and meets the Windows version requirements in Prerequisites.
 
 Configure the private network path and, if you use Microsoft Entra Private Access, install the Global Secure Access client in step 6. Before you test Kerberos access, establish the agent user's Windows session through the supported agent user authentication flow described in Agent user support.
 
 ### Troubleshoot Cloud PC setup
 
-For Cloud PC issues, see [Troubleshoot Windows 365](/en-us/windows-365/enterprise/troubleshooting). For agent pool provisioning failures or warnings, see [Troubleshoot Windows 365 for Agents provisioning errors](/en-us/troubleshoot/windows-365/windows-365-agents-pool-errors).
+For Cloud PC issues, see [Troubleshoot Windows 365](https://learn.microsoft.com/en-us/windows-365/enterprise/troubleshooting). For agent pool provisioning failures or warnings, see [Troubleshoot Windows 365 for Agents provisioning errors](https://learn.microsoft.com/en-us/troubleshoot/windows-365/windows-365-agents-pool-errors).
 
-These articles address the Cloud PC environment. Use Troubleshoot network connectivity for the Microsoft Entra Private Access network path and [Troubleshoot Microsoft Entra Kerberos](troubleshoot-microsoft-entra-kerberos) for ticket acquisition.
+These articles address the Cloud PC environment. Use Troubleshoot network connectivity for the Microsoft Entra Private Access network path and [Troubleshoot Microsoft Entra Kerberos](troubleshoot-microsoft-entra-kerberos.md) for ticket acquisition.
 
 ## Step 2: Prepare the on-premises environment
 
@@ -174,7 +174,7 @@ Prepare the existing on-premises application for Microsoft Entra Kerberos by ide
 
 Configure Microsoft Entra Kerberos trust for the AD DS domain. This configuration establishes an inbound trust relationship in which AD DS trusts Microsoft Entra ID as a Kerberos Key Distribution Center (KDC).
 
-For instructions, see [Configure Microsoft Entra Kerberos trust](configure-microsoft-entra-kerberos-trust).
+For instructions, see [Configure Microsoft Entra Kerberos trust](configure-microsoft-entra-kerberos-trust.md).
 
 ### Configure the Kerberos-protected resource
 
@@ -196,7 +196,7 @@ Important
 
 Each SPN must uniquely identify the account that runs the Kerberos-protected service. Duplicate or incorrect SPNs can cause Kerberos authentication to fail.
 
-For more information, see [Service principal names](/en-us/windows/win32/ad/service-principal-names) and [How to configure SPNs](/en-us/windows-server/identity/ad-ds/manage/how-to-configure-spn?tabs=add%2Caduc).
+For more information, see [Service principal names](https://learn.microsoft.com/en-us/windows/win32/ad/service-principal-names) and [How to configure SPNs](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/how-to-configure-spn?tabs=add%2Caduc).
 
 ## Step 3: Configure the authorization group
 
@@ -216,7 +216,7 @@ Use an AD DS security group for access to the on-premises application, and synch
 2. Configure the on-premises application or resource to authorize the security group by using its existing access control mechanism. Grant the group the permissions required for access.
 
     For example, for an SMB file share, add the group to the share and NTFS ACLs. For another Kerberos-protected application, configure the group in the application's existing group or SID-based authorization policy.
-3. Configure Microsoft Entra Cloud Sync to provision the group to Microsoft Entra ID. For more information, see [Configure Microsoft Entra Cloud Sync](../hybrid/cloud-sync/how-to-configure).
+3. Configure Microsoft Entra Cloud Sync to provision the group to Microsoft Entra ID. For more information, see [Configure Microsoft Entra Cloud Sync](../hybrid/cloud-sync/how-to-configure.md).
 4. Wait for synchronization to finish.
 5. Verify that the synchronized group has both a cloud SID and an on-premises SID:
 
@@ -235,7 +235,7 @@ Use an AD DS security group for access to the on-premises application, and synch
 
 By default, membership for a synchronized group is managed in AD DS, so you can't add cloud-only identities directly in Microsoft Entra ID. Transfer the group's source of authority to Microsoft Entra ID to manage its membership in the cloud while preserving its on-premises SID.
 
-1. Follow [Convert the source of authority for a test group](../hybrid/how-to-group-source-of-authority-configure#convert-soa-for-a-test-group), and verify that `isCloudManaged` is `true`.
+1. Follow [Convert the source of authority for a test group](../hybrid/how-to-group-source-of-authority-configure.md#convert-soa-for-a-test-group), and verify that `isCloudManaged` is `true`.
 2. Add the cloud-only users or agent users that require access to the group.
 3. Confirm that the group's `OnPremisesSecurityIdentifier` matches the value you recorded before the transfer.
 4. Confirm that the on-premises application or resource continues to reference the security group's on-premises SID for authorization. This check ensures that the existing SID-based access control configuration remains in place.
@@ -310,7 +310,7 @@ Record the **Object ID** of the corresponding enterprise application under **Ent
 
 Configure the resource application to include the required group SIDs in Microsoft Entra Kerberos service tickets.
 
-For instructions, see [Configure optional group SID claims for Microsoft Entra Kerberos tickets](configure-optional-group-claims-kerberos).
+For instructions, see [Configure optional group SID claims for Microsoft Entra Kerberos tickets](configure-optional-group-claims-kerberos.md).
 
 For a resource that authorizes access with the existing AD DS group SID:
 
@@ -435,11 +435,11 @@ For example, for an SMB file share, ensure connectivity to the file server on TC
 
 If you use Microsoft Entra Private Access:
 
-1. Enable the Private Access traffic forwarding profile. For more information, see [Manage the Private Access traffic forwarding profile](../../global-secure-access/how-to-manage-private-access-profile).
+1. Enable the Private Access traffic forwarding profile. For more information, see [Manage the Private Access traffic forwarding profile](../../global-secure-access/how-to-manage-private-access-profile.md).
 2. Create a connector group, install a Private Network connector, and confirm that the connector is active.
-3. Configure a Quick Access application with an application segment for the resource's FQDN and required ports. For an SMB file share, include the file server and TCP port 445. For more information, see [Configure Quick Access](../../global-secure-access/how-to-configure-quick-access).
+3. Configure a Quick Access application with an application segment for the resource's FQDN and required ports. For an SMB file share, include the file server and TCP port 445. For more information, see [Configure Quick Access](../../global-secure-access/how-to-configure-quick-access.md).
 4. Assign the required users or groups to the Quick Access application. This assignment controls network access and is separate from assigning the authorization group to the Kerberos resource application in step 4.
-5. Install the [Global Secure Access client for Windows](../../global-secure-access/how-to-install-windows-client), and confirm that Private Access is active. Review the licensing and client prerequisites in the linked articles.
+5. Install the [Global Secure Access client for Windows](../../global-secure-access/how-to-install-windows-client.md), and confirm that Private Access is active. Review the licensing and client prerequisites in the linked articles.
 
 Verify connectivity from the client. For the SMB example:
 
@@ -447,7 +447,7 @@ Verify connectivity from the client. For the SMB example:
 Test-NetConnection -ComputerName WS1.contoso.com -Port 445
 ```
 
-Confirm that `TcpTestSucceeded` is `True`. If name resolution fails, verify your DNS configuration. For Microsoft Entra Private Access, see [Private DNS configuration](../../global-secure-access/how-to-configure-quick-access#add-private-dns-suffixes).
+Confirm that `TcpTestSucceeded` is `True`. If name resolution fails, verify your DNS configuration. For Microsoft Entra Private Access, see [Private DNS configuration](../../global-secure-access/how-to-configure-quick-access.md#add-private-dns-suffixes).
 
 Microsoft Entra Private Access provides the network path; it doesn't replace the Kerberos trust, key synchronization, or authorization configuration.
 
@@ -455,8 +455,8 @@ Microsoft Entra Private Access provides the network path; it doesn't replace the
 
 If you experience network connectivity issues with Microsoft Entra Private Access, use the article that matches the symptom:
 
-- If you can't install or configure the Microsoft Entra private network connector, see [Troubleshoot problems installing the Microsoft Entra private network connector](../../global-secure-access/troubleshoot-connectors). The article covers installation, registration, connectivity, certificates, and connector functionality.
-- If the connector is configured but users can't access an on-premises resource, see [Troubleshoot application access](../../global-secure-access/troubleshoot-app-access). The article covers application traffic, connectivity requirements, DNS resolution, and Microsoft Entra Private Access resource-access failures.
+- If you can't install or configure the Microsoft Entra private network connector, see [Troubleshoot problems installing the Microsoft Entra private network connector](../../global-secure-access/troubleshoot-connectors.md). The article covers installation, registration, connectivity, certificates, and connector functionality.
+- If the connector is configured but users can't access an on-premises resource, see [Troubleshoot application access](../../global-secure-access/troubleshoot-app-access.md). The article covers application traffic, connectivity requirements, DNS resolution, and Microsoft Entra Private Access resource-access failures.
 
 ## Step 7: Configure the Windows client
 
@@ -466,7 +466,7 @@ For example, for an SMB file share, access the server by using its FQDN, and use
 
 ### Enable Cloud Kerberos ticket retrieval
 
-For managed devices, enable [CloudKerberosTicketRetrievalEnabled](/en-us/windows/client-management/mdm/policy-csp-kerberos#cloudkerberosticketretrievalenabled) through Microsoft Intune or the **Allow retrieving the Azure AD Kerberos Ticket Granting Ticket during logon** Group Policy setting.
+For managed devices, enable [CloudKerberosTicketRetrievalEnabled](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-kerberos#cloudkerberosticketretrievalenabled) through Microsoft Intune or the **Allow retrieving the Azure AD Kerberos Ticket Granting Ticket during logon** Group Policy setting.
 
 For a test device, run the following command from an elevated command prompt:
 
@@ -478,7 +478,7 @@ Sign out and sign back in, or restart the device.
 
 ### Configure and verify the Kerberos realm mapping
 
-Map the resource host name to the `KERBEROS.MICROSOFTONLINE.COM` realm by using **Computer Configuration** &gt; **Administrative Templates** &gt; **System** &gt; **Kerberos** &gt; **Define host name-to-Kerberos realm mappings**, or the Microsoft Intune [ADMX_Kerberos/HostToRealm policy](/en-us/windows/client-management/mdm/policy-csp-admx-kerberos#hosttorealm).
+Map the resource host name to the `KERBEROS.MICROSOFTONLINE.COM` realm by using **Computer Configuration** &gt; **Administrative Templates** &gt; **System** &gt; **Kerberos** &gt; **Define host name-to-Kerberos realm mappings**, or the Microsoft Intune [ADMX_Kerberos/HostToRealm policy](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-kerberos#hosttorealm).
 
 For the SMB example, configure `KERBEROS.MICROSOFTONLINE.COM` as the realm and `WS1.contoso.com` as the host name. Prefer a mapping for the specific resource host over a domain-wide mapping that could redirect requests for unrelated services.
 
@@ -488,9 +488,9 @@ Use the following command to inspect the configured mappings:
 reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\domain_realm" /s
 ```
 
-For more information, see [Realm mapping](kerberos#realm-mapping).
+For more information, see [Realm mapping](kerberos.md#realm-mapping).
 
-Also apply the KDC proxy configuration described in [Configure clients to retrieve Kerberos tickets](configure-microsoft-entra-kerberos-trust#configure-clients-to-retrieve-kerberos-tickets). Use your Microsoft Entra tenant ID in the proxy mapping.
+Also apply the KDC proxy configuration described in [Configure clients to retrieve Kerberos tickets](configure-microsoft-entra-kerberos-trust.md#configure-clients-to-retrieve-kerberos-tickets). Use your Microsoft Entra tenant ID in the proxy mapping.
 
 ## Test access
 
@@ -547,7 +547,7 @@ For an SMB file share, also confirm that the same SID has the required permissio
 
 ## Troubleshoot
 
-For a step-by-step diagnostic workflow, see [Troubleshoot Microsoft Entra Kerberos](troubleshoot-microsoft-entra-kerberos). For Cloud PC or network issues, use Troubleshoot Cloud PC setup or Troubleshoot network connectivity.
+For a step-by-step diagnostic workflow, see [Troubleshoot Microsoft Entra Kerberos](troubleshoot-microsoft-entra-kerberos.md). For Cloud PC or network issues, use Troubleshoot Cloud PC setup or Troubleshoot network connectivity.
 
 | Symptom | Cause or action |
 | --- | --- |

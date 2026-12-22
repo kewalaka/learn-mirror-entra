@@ -44,7 +44,7 @@ The first step to approve or deny access requests is to find and open the access
 
 1. Look for an email from Microsoft Azure that asks you to approve or deny a request. Here's an example email:
 
-    ![Approve request to access package email](media/entitlement-management-shared/approver-request-email.png)
+    ![Approve request to access package email](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-shared/approver-request-email.png)
 2. Select the **Approve or deny request** link to open the access request.
 3. Sign in to the My Access portal.
 
@@ -64,11 +64,11 @@ If you don't see an email to approve request, make sure that the access package 
 2. Go to the request you'd like to approve and select **details**. You can also select **Approve** or **Deny** if you're ready to make a decision.
 3. Select **Request details**.
 
-    ![My Access portal - Access request- Click request details](media/entitlement-management-request-approve/requestor-information-request-details.png)
-4. On the **Request details** page, basic information about the request is present such as who made the request, and whether it was for themselves or for someone else. See [Request access package on-behalf-of other identities (Preview)](entitlement-management-request-behalf) for more details on requesting access for other identities.
+    ![My Access portal - Access request- Click request details](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-request-approve/requestor-information-request-details.png)
+4. On the **Request details** page, basic information about the request is present such as who made the request, and whether it was for themselves or for someone else. See [Request access package on-behalf-of other identities (Preview)](entitlement-management-request-behalf.md) for more details on requesting access for other identities.
 5. The information provided by the requestor is at the bottom of the panel.
 
-    ![Screenshot shows the details for the request](media/entitlement-management-request-approve/requestor-information-requestor-answers.png)
+    ![Screenshot shows the details for the request](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-request-approve/requestor-information-requestor-answers.png)
 6. Based on the information the requestor provided, you can then approve or deny the request. See the steps in Approve or deny request for guidance.
 
 ## Approve or deny request
@@ -84,7 +84,7 @@ After you open an access request pending approval, you can see details that will
 3. Select **Approve** or **Deny**.
 4. If necessary, enter a reason.
 
-    ![Screenshot shows the page where you accept or deny request.](media/entitlement-management-request-approve/my-access-approve-request.png)
+    ![Screenshot shows the page where you accept or deny request.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-request-approve/my-access-approve-request.png)
 5. Select **Submit** to submit your decision.
 
     If a policy is configured with multiple approvers in a stage, only one approver needs to make a decision about the pending approval. After an approver submits their decision to the access request, the request is completed and is no longer available for the other approvers to approve or deny the request. The other approvers can see the request decision and the decision maker in their My Access portal.

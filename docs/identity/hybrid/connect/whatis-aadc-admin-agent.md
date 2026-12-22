@@ -54,7 +54,7 @@ Prerequisites:
 - Microsoft Entra Connect is installed on the server.
 - Microsoft Entra Connect Health is installed on the server.
 
-![Screenshot that shows the admin agent on the server.](media/whatis-aadc-admin-agent/adminagent0.png)
+![Screenshot that shows the admin agent on the server.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/whatis-aadc-admin-agent/adminagent0.png)
 
 The Microsoft Entra Connect Administration Agent binaries are placed on the Microsoft Entra Connect server.
 
@@ -72,7 +72,7 @@ The `ConfigureAdminAgent.ps1` script is no longer included in Microsoft Entra Co
 
 After the agent is installed, you'll see the following two new programs in **Add/Remove Programs** in Control Panel on your server:
 
-![Screenshot that shows the Add/Remove Programs list that includes the new programs you added.](media/whatis-aadc-admin-agent/adminagent1.png)
+![Screenshot that shows the Add/Remove Programs list that includes the new programs you added.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/whatis-aadc-admin-agent/adminagent1.png)
 
 ## What data in my sync service is visible to the Microsoft support engineer?
 
@@ -101,4 +101,4 @@ After the agent is installed, if you don't want the Microsoft support engineer t
 3. Save the config file.
 4. Restart the Microsoft Entra Connect Administration Agent service as shown in the following figure:
 
-    ![Screenshot that shows how to restart the Microsoft Entra Connect Administrator Agent service.](media/whatis-aadc-admin-agent/adminagent2.png)
+    ![Screenshot that shows how to restart the Microsoft Entra Connect Administrator Agent service.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/whatis-aadc-admin-agent/adminagent2.png)

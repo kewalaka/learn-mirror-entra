@@ -49,9 +49,9 @@ If you are facing user sign-in issues with Pass-through Authentication, don't di
 
 Ensure that the Pass-through Authentication feature is still **Enabled** on your tenant and the status of Authentication Agents shows **Active**, and not **Inactive**. You can check status by going to the **Microsoft Entra Connect** blade on the [Microsoft Entra admin center](https://entra.microsoft.com/).
 
-![Screenshot shows Microsoft Entra admin center - Microsoft Entra Connect blade.](media/tshoot-connect-pass-through-authentication/azure-ad-connect-blade.png)
+![Screenshot shows Microsoft Entra admin center - Microsoft Entra Connect blade.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-pass-through-authentication/azure-ad-connect-blade.png)
 
-![Screenshot shows Microsoft Entra admin center - Pass-through Authentication blade.](media/tshoot-connect-pass-through-authentication/pta-server-list.png)
+![Screenshot shows Microsoft Entra admin center - Pass-through Authentication blade.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-pass-through-authentication/pta-server-list.png)
 
 ### User-facing sign-in error messages
 
@@ -84,17 +84,17 @@ To confirm that this is the issue, first test that the Pass-through Authenticati
     ```
 4. When you are prompted to enter credentials, enter the same username and password that are used to sign in to (`https://login.microsoftonline.com`).
 
-If you get the same username/password error, this means that the Pass-through Authentication agent is working correctly and the issue may be that the on-premises UPN is non-routable. To learn more, see [Configuring Alternate Login ID](/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id).
+If you get the same username/password error, this means that the Pass-through Authentication agent is working correctly and the issue may be that the on-premises UPN is non-routable. To learn more, see [Configuring Alternate Login ID](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id).
 
 Important
 
-If the Microsoft Entra Connect server isn't domain joined, a requirement mentioned in [Microsoft Entra Connect: Prerequisites](how-to-connect-install-prerequisites#installation-prerequisites), the invalid username/password issue occurs.
+If the Microsoft Entra Connect server isn't domain joined, a requirement mentioned in [Microsoft Entra Connect: Prerequisites](how-to-connect-install-prerequisites.md#installation-prerequisites), the invalid username/password issue occurs.
 
 ### Sign-in failure reasons on the [Microsoft Entra admin center](https://entra.microsoft.com) (needs Premium license)
 
-If your tenant has a Microsoft Entra ID P1 or P2 license associated with it, you can also look at the [sign-in activity report](../../monitoring-health/concept-sign-ins) on the [Microsoft Entra admin center](https://entra.microsoft.com/).
+If your tenant has a Microsoft Entra ID P1 or P2 license associated with it, you can also look at the [sign-in activity report](../../monitoring-health/concept-sign-ins.md) on the [Microsoft Entra admin center](https://entra.microsoft.com/).
 
-[![Screenshot shows Microsoft Entra admin center - Sign-ins report,](media/tshoot-connect-pass-through-authentication/sign-in-report.png)](media/tshoot-connect-pass-through-authentication/sign-in-report.png#lightbox)
+[![Screenshot shows Microsoft Entra admin center - Sign-ins report,](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-pass-through-authentication/sign-in-report.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-pass-through-authentication/sign-in-report.png#lightbox)
 
 Navigate to **Microsoft Entra ID** &gt; **Sign-ins** on the [[Microsoft Entra admin center](https://entra.microsoft.com)](https://portal.azure.com/) and click a specific user's sign-in activity. Look for the **SIGN-IN ERROR CODE** field. Map the value of that field to a failure reason and resolution using the following table:
 
@@ -113,7 +113,7 @@ Navigate to **Microsoft Entra ID** &gt; **Sign-ins** on the [[Microsoft Entra ad
 
 Important
 
-Pass-through Authentication Agents authenticate Microsoft Entra users by validating their usernames and passwords against Active Directory by calling the [Win32 LogonUser API](/en-us/windows/win32/api/winbase/nf-winbase-logonusera). As a result, if you have set the "Logon To" setting in Active Directory to limit workstation logon access, you will have to add servers hosting Pass-through Authentication Agents to the list of "Logon To" servers as well. Failing to do this will block your users from signing into Microsoft Entra ID.
+Pass-through Authentication Agents authenticate Microsoft Entra users by validating their usernames and passwords against Active Directory by calling the [Win32 LogonUser API](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-logonusera). As a result, if you have set the "Logon To" setting in Active Directory to limit workstation logon access, you will have to add servers hosting Pass-through Authentication Agents to the list of "Logon To" servers as well. Failing to do this will block your users from signing into Microsoft Entra ID.
 
 ## Authentication Agent installation issues
 
@@ -125,7 +125,7 @@ Collect agent logs from the server and contact Microsoft Support with your issue
 
 ### Registration of the Authentication Agent failed due to blocked ports
 
-Ensure that the server on which the Authentication Agent has been installed can communicate with our service URLs and ports listed [here](how-to-connect-pta-quick-start#step-1-check-the-prerequisites).
+Ensure that the server on which the Authentication Agent has been installed can communicate with our service URLs and ports listed [here](how-to-connect-pta-quick-start.md#step-1-check-the-prerequisites).
 
 ### Registration of the Authentication Agent failed due to token or account authorization errors
 
@@ -141,7 +141,7 @@ Collect agent logs from the server and contact Microsoft Support with your issue
 
 If you have Pass-through Authentication enabled on your tenant and you try to uninstall Microsoft Entra Connect, it shows you the following warning message: "Users will not be able to sign-in to Microsoft Entra ID unless you have other Pass-through Authentication agents installed on other servers."
 
-Ensure that your setup is [highly available](how-to-connect-pta-quick-start#step-4-ensure-high-availability) before you uninstall Microsoft Entra Connect to avoid breaking user sign-in.
+Ensure that your setup is [highly available](how-to-connect-pta-quick-start.md#step-4-ensure-high-availability) before you uninstall Microsoft Entra Connect to avoid breaking user sign-in.
 
 ## Issues with enabling the feature
 
@@ -151,7 +151,7 @@ You need to have at least one active Authentication Agent to enable Pass-through
 
 ### Enabling the feature failed due to blocked ports
 
-Ensure that the server on which Microsoft Entra Connect is installed can communicate with our service URLs and ports listed [here](how-to-connect-pta-quick-start#step-1-check-the-prerequisites).
+Ensure that the server on which Microsoft Entra Connect is installed can communicate with our service URLs and ports listed [here](how-to-connect-pta-quick-start.md#step-1-check-the-prerequisites).
 
 ### Enabling the feature failed due to token or account authorization errors
 
@@ -185,7 +185,7 @@ You can get descriptive details of the error ('1328' in the preceding example) b
 
 `Net helpmsg 1328`
 
-![Pass-through Authentication](media/tshoot-connect-pass-through-authentication/pta3.png)
+![Pass-through Authentication](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-pass-through-authentication/pta3.png)
 
 ### Pass-through Authentication sign-in logs
 
@@ -203,7 +203,7 @@ If audit logging is enabled, additional information can be found in the security
 
 Another way to monitor Authentication Agents is to track specific Performance Monitor counters on each server where the Authentication Agent is installed. Use the following Global counters (**# PTA authentications**, **#PTA failed authentications** and **#PTA successful authentications**) and Error counters (**# PTA authentication errors**):
 
-![Pass-through Authentication Performance Monitor counters](media/tshoot-connect-pass-through-authentication/pta12.png)
+![Pass-through Authentication Performance Monitor counters](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-pass-through-authentication/pta12.png)
 
 Important
 

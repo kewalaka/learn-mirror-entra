@@ -35,13 +35,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Enable per-user multifactor authentication - Microsoft Entra ID
 
-To secure user sign-in events in Microsoft Entra ID, you can require Microsoft Entra multifactor authentication (MFA). The best way to protect users with Microsoft Entra MFA is to create a Conditional Access policy. Conditional Access is a Microsoft Entra ID P1 or P2 feature that lets you apply rules to require MFA as needed in certain scenarios. To get started using Conditional Access, see [Tutorial: Secure user sign-in events with Microsoft Entra multifactor authentication](tutorial-enable-azure-mfa).
+To secure user sign-in events in Microsoft Entra ID, you can require Microsoft Entra multifactor authentication (MFA). The best way to protect users with Microsoft Entra MFA is to create a Conditional Access policy. Conditional Access is a Microsoft Entra ID P1 or P2 feature that lets you apply rules to require MFA as needed in certain scenarios. To get started using Conditional Access, see [Tutorial: Secure user sign-in events with Microsoft Entra multifactor authentication](tutorial-enable-azure-mfa.md).
 
-For Microsoft Entra ID Free tenants without Conditional Access, you can [use security defaults to protect users](../../fundamentals/security-defaults). Users are prompted for MFA as needed, but you can't define your own rules to control the behavior.
+For Microsoft Entra ID Free tenants without Conditional Access, you can [use security defaults to protect users](../../fundamentals/security-defaults.md). Users are prompted for MFA as needed, but you can't define your own rules to control the behavior.
 
 If needed, you can instead enable each account for per-user Microsoft Entra MFA. When you enable users individually, they perform MFA each time they sign in. You can enable exceptions, such as when they sign in from trusted IP addresses, or when the **remember MFA on trusted devices** feature is turned on.
 
-Changing user states isn't recommended unless your Microsoft Entra ID licenses don't include Conditional Access and you don't want to use security defaults. For more information on the different ways to enable MFA, see [Features and licenses for Microsoft Entra multifactor authentication](concept-mfa-licensing).
+Changing user states isn't recommended unless your Microsoft Entra ID licenses don't include Conditional Access and you don't want to use security defaults. For more information on the different ways to enable MFA, see [Features and licenses for Microsoft Entra multifactor authentication](concept-mfa-licensing.md).
 
 Important
 
@@ -71,39 +71,39 @@ If per-user MFA is re-enabled on a user and the user doesn't re-register, their 
 
 The per-user MFA administration experience in the Microsoft Entra admin center is recently improved. To view and manage user states, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Identity** &gt; **Users** &gt; **All users**.
 3. Click **Per-user MFA**.
 4. Select a user account, and select **User MFA settings**.
 5. After you make any changes, select **Save**.
 
-    ![Screenshot that shows an example of MFA settings for a user.](media/howto-mfa-userstates/user-states.png)
+    ![Screenshot that shows an example of MFA settings for a user.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-userstates/user-states.png)
 
     If you try to sort thousands of users, the result might gracefully return **There are no users to display**. Try to enter more specific search criteria to narrow the search, or apply specific **Status** or **View** filters.
 
-    ![Screenshot that shows an example of how to filter a large user sort.](media/howto-mfa-userstates/sort.png)
+    ![Screenshot that shows an example of how to filter a large user sort.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-userstates/sort.png)
 
 ## Change the status for a user
 
 To change the per-user Microsoft Entra multifactor authentication state for a user, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Identity** &gt; **Users** &gt; **All users**.
 3. Click **Per-user MFA**.
-4. Select a user account, and select **Enable MFA**. ![Screenshot that shows how to enable a user for Microsoft Entra multifactor authentication.](media/howto-mfa-userstates/new-enable.png)
+4. Select a user account, and select **Enable MFA**. ![Screenshot that shows how to enable a user for Microsoft Entra multifactor authentication.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-userstates/new-enable.png)
 
     Tip
 
     *Enabled* users are automatically switched to *Enforced* when they register for Microsoft Entra multifactor authentication. Don't manually change the user state to *Enforced* unless the user is already registered or if it is acceptable for the user to experience interruption in connections to legacy authentication protocols.
 5. Confirm your selection in the pop-up window that opens.
 
-After you enable users, notify them by email. Tell the users that a prompt is displayed to ask them to register the next time they sign in. If your organization uses applications that don't run in a browser or support modern authentication, you can create application passwords. For more information, see [Enforce Microsoft Entra multifactor authentication with legacy applications using app passwords](howto-mfa-app-passwords).
+After you enable users, notify them by email. Tell the users that a prompt is displayed to ask them to register the next time they sign in. If your organization uses applications that don't run in a browser or support modern authentication, you can create application passwords. For more information, see [Enforce Microsoft Entra multifactor authentication with legacy applications using app passwords](howto-mfa-app-passwords.md).
 
 ## Use Microsoft Graph to manage per-user MFA
 
-You can manage per-user MFA settings by using the Microsoft Graph REST API Beta. You can use the [authentication resource type](/en-us/graph/api/resources/authentication) to expose authentication method states for users.
+You can manage per-user MFA settings by using the Microsoft Graph REST API Beta. You can use the [authentication resource type](https://learn.microsoft.com/en-us/graph/api/resources/authentication) to expose authentication method states for users.
 
-To manage per-user MFA, use the perUserMfaState property within users/id/authentication/requirements. For more information, see [strongAuthenticationRequirements resource type](/en-us/graph/api/resources/strongauthenticationrequirements).
+To manage per-user MFA, use the perUserMfaState property within users/id/authentication/requirements. For more information, see [strongAuthenticationRequirements resource type](https://learn.microsoft.com/en-us/graph/api/resources/strongauthenticationrequirements).
 
 ### View per-user MFA state
 
@@ -130,7 +130,7 @@ Content-Type: application/json
 }
 ```
 
-For more information, see [Get authentication method states](/en-us/graph/api/authentication-get).
+For more information, see [Get authentication method states](https://learn.microsoft.com/en-us/graph/api/authentication-get).
 
 ### Change MFA state for a user
 
@@ -151,4 +151,4 @@ If successful, the response is:
 HTTP/1.1 204 No Content
 ```
 
-For more information, see [Update authentication method states](/en-us/graph/api/authentication-update).
+For more information, see [Update authentication method states](https://learn.microsoft.com/en-us/graph/api/authentication-update).

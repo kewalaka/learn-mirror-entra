@@ -552,7 +552,7 @@ Both examples return "*Hello world!*"
 - value: a value in the DateTime format
 - format: a string representing the format to convert to.
 
-**Remarks:** The possible values for the format can be found here: [Custom date and time formats for the FORMAT function](/en-us/dax/format-function-dax).
+**Remarks:** The possible values for the format can be found here: [Custom date and time formats for the FORMAT function](https://learn.microsoft.com/en-us/dax/format-function-dax).
 
 **Example:**
 

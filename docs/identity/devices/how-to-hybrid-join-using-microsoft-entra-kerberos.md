@@ -52,28 +52,28 @@ Make sure you have the following permissions and configuration set up to perform
 - **Role requirements**: The user who creates and configures Entra Kerberos Trusted Domain Object needs the following roles:
 
     - A member of the Domain Admins and Enterprise Admins group in Active Directory Domain Services on-premises
-    - A [Hybrid Identity Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator) in Microsoft Entra ID
+    - A [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) in Microsoft Entra ID
 
-    For more information, see [Create and configure Microsoft Entra Kerberos Trusted Domain Object](/en-us/azure/azure-sql/managed-instance/winauth-azuread-setup-incoming-trust-based-flow#permissions).
+    For more information, see [Create and configure Microsoft Entra Kerberos Trusted Domain Object](https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/winauth-azuread-setup-incoming-trust-based-flow#permissions).
 - **Configure the Key Distribution Center (KDC) proxy server Group Policy Object (GPO)**: This prerequisite is only required if you deployed a KDC Proxy Server GPO to your client computer. The user who configures the GPO must be a Domain Admin or be delegated permissions to configure a GPO.
-- **Configure Microsoft Entra Device Registration Service Principal**: Add a Kerberos entry to the Microsoft Entra device registration service principal. The user who configures the service principal must have the [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator) role.
+- **Configure Microsoft Entra Device Registration Service Principal**: Add a Kerberos entry to the Microsoft Entra device registration service principal. The user who configures the service principal must have the [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role.
 - **Deploy a domain controller that runs Windows Server 2025**: Install at least one domain controller that runs Windows Server 2025 [build 26100.6905](https://support.microsoft.com/topic/october-23-2025-kb5070881-os-build-26100-6905-out-of-band-8e7ac742-6785-4677-87e4-b73dd8ac0122) or later in the Active Directory domain.
 - **Configure client computer for Entra Kerberos based join**: You need to deploy [Windows 11 build 26100.6584](https://support.microsoft.com/topic/september-9-2025-kb5065426-os-build-26100-6584-77a41d9b-1b7c-4198-b9a5-3c4b6706dea9) or later on the client computer that you want to register with Entra as Entra hybrid join using Entra Kerberos.
 
     Note
 
     The client computer must have unimpeded network connectivity with the domain controller that runs Windows Server 2025 during join.
-- **Configure Service Connection Point (SCP):** You can use Microsoft Entra Connect or write to Active Directory Domain Services (AD DS) by using PowerShell. For more information, see [Configure a service connection point](/en-us/entra/identity/devices/hybrid-join-manual#configure-a-service-connection-point).
+- **Configure Service Connection Point (SCP):** You can use Microsoft Entra Connect or write to Active Directory Domain Services (AD DS) by using PowerShell. For more information, see [Configure a service connection point](hybrid-join-manual.md#configure-a-service-connection-point).
 
 ## Create and configure Microsoft Entra Kerberos Trusted Domain Object
 
-Follow the steps in [How to set up Windows Authentication for Microsoft Entra ID with the incoming trust-based flow](/en-us/azure/azure-sql/managed-instance/winauth-azuread-setup-incoming-trust-based-flow#create-and-configure-the-microsoft-entra-kerberos-trusted-domain-object).
+Follow the steps in [How to set up Windows Authentication for Microsoft Entra ID with the incoming trust-based flow](https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/winauth-azuread-setup-incoming-trust-based-flow#create-and-configure-the-microsoft-entra-kerberos-trusted-domain-object).
 
 ## Configure the KDC proxy server GPO
 
 Skip this section if you didn't deploy the KDC proxy server GPO on your client computers.
 
-1. Find your [Microsoft Entra tenant ID](/en-us/azure/active-directory/fundamentals/how-to-find-tenant).
+1. Find your [Microsoft Entra tenant ID](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-to-find-tenant).
 2. Deploy the following Group Policy setting to client machines using the incoming trust-based flow:
     1. Edit the **Administrative Templates\System\Kerberos\Specify KDC proxy servers for Kerberos clients** policy setting.
 
@@ -81,22 +81,22 @@ Skip this section if you didn't deploy the KDC proxy server GPO on your client c
         - If the policy is **Disabled**, select **Enabled**.
     2. Under **Options**, select **Show...**. This opens the **Show Contents** dialog box.
 
-        [![Screenshot of dialog box to enable Specify KDC proxy servers for Kerberos clients.](media/how-to-hybrid-join-using-microsoft-entra-kerberos/show-contents.png)](media/how-to-hybrid-join-using-microsoft-entra-kerberos/show-contents.png#lightbox)
+        [![Screenshot of dialog box to enable Specify KDC proxy servers for Kerberos clients.](https://learn.microsoft.com/en-us/entra/identity/devices/media/how-to-hybrid-join-using-microsoft-entra-kerberos/show-contents.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/how-to-hybrid-join-using-microsoft-entra-kerberos/show-contents.png#lightbox)
     3. Define the KDC proxy servers setting by using the following mapping. Replace `your_Microsoft Entra_tenant_id` with your Microsoft Entra tenant ID. **A blank space appears after https and before the closing / in the value mapping**.
 
         | **Value name** | **Value** |
         | --- | --- |
         | KERBEROS.MICROSOFTONLINE.COM | `https login.microsoftonline.com:443:your_Microsoft Entra_tenant_id/kerberos /` |
 
-        [![Screenshot of the Define KDC proxy server settings dialog box.](media/how-to-hybrid-join-using-microsoft-entra-kerberos/settings.png)](media/how-to-hybrid-join-using-microsoft-entra-kerberos/settings.png#lightbox)
+        [![Screenshot of the Define KDC proxy server settings dialog box.](https://learn.microsoft.com/en-us/entra/identity/devices/media/how-to-hybrid-join-using-microsoft-entra-kerberos/settings.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/how-to-hybrid-join-using-microsoft-entra-kerberos/settings.png#lightbox)
     4. Select **OK** to close the **Show Contents** dialog box.
     5. In the **Specify KDC proxy servers for Kerberos clients** dialog box, select **Apply**.
 
 ### Configure Microsoft Entra Device Registration Service Principal
 
-1. Install [Microsoft Entra PowerShell](/en-us/powershell/entra-powershell/installation).
+1. Install [Microsoft Entra PowerShell](https://learn.microsoft.com/en-us/powershell/entra-powershell/installation).
 2. Open an elevated PowerShell session by choosing **Run as administrator**.
-3. Run the following PowerShell command and authenticate by using a Microsoft Entra account with the [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator) role.
+3. Run the following PowerShell command and authenticate by using a Microsoft Entra account with the [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role.
 
     ```powershell
     Connect-Entra -Environment ‘Global’ -Scopes "Application.ReadWrite.All"
@@ -198,7 +198,7 @@ $drsSP.Tags | ForEach-Object { Write-Host " $_" }
 
 ## Deploy a domain controller that runs Windows Server 2025
 
-Follow these [instructions](/en-us/windows-server/identity/ad-ds/deploy/upgrade-domain-controllers) to deploy a domain controller to your domain. Make sure the domain controller runs Windows Server 2025 [build 26100.6905](https://support.microsoft.com/topic/october-23-2025-kb5070881-os-build-26100-6905-out-of-band-8e7ac742-6785-4677-87e4-b73dd8ac0122) or later.
+Follow these [instructions](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/upgrade-domain-controllers) to deploy a domain controller to your domain. Make sure the domain controller runs Windows Server 2025 [build 26100.6905](https://support.microsoft.com/topic/october-23-2025-kb5070881-os-build-26100-6905-out-of-band-8e7ac742-6785-4677-87e4-b73dd8ac0122) or later.
 
 Note
 
@@ -219,8 +219,8 @@ You need to install a domain controller that runs Windows Server 2025 in every d
 
 For help with troubleshooting errors, you can follow these articles:
 
-- [Troubleshoot hybrid joined devices](/en-us/entra/identity/devices/troubleshoot-hybrid-join-windows-current)
-- [Enable Kerberos event logging](/en-us/troubleshoot/windows-server/active-directory/enable-kerberos-event-logging)
+- [Troubleshoot hybrid joined devices](troubleshoot-hybrid-join-windows-current.md)
+- [Enable Kerberos event logging](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/enable-kerberos-event-logging)
 
 To collect Kerberos logs, follow these steps:
 

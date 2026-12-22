@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Muzeek single sign-on (SSO) enabled subscription.
 
@@ -57,7 +57,7 @@ The scenario outlined in this article assumes that you already have the followin
 
 To configure the integration of Muzeek into Microsoft Entra ID, you need to add Muzeek from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, enter **Muzeek** in the search box.
 4. Select **Muzeek** in the results panel and then add the app. Wait a few seconds while the app is added to your tenant.
@@ -66,22 +66,22 @@ To configure the integration of Muzeek into Microsoft Entra ID, you need to add 
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Muzeek** &gt; **Single sign-on**.
 3. Perform the following steps in the below section:
 
     a. Select **Go to application**.
 
-    [![Screenshot showing the identity configuration.](common/go-to-application.png)](common/go-to-application.png#lightbox)
+    [![Screenshot showing the identity configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/go-to-application.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/go-to-application.png#lightbox)
 
     b. Copy **Application (client) ID** and **Directory (tenant) ID**, use it later in the Muzeek side configuration.
 
-    ![Screenshot of application client values.](media/muzeek-tutorial/application-id.png)
+    ![Screenshot of application client values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/muzeek-tutorial/application-id.png)
 4. Navigate to **Authentication** tab on the left menu and perform the following steps:
 
     a. Enable the **Access tokens** and **ID tokens**
 
-    [![Screenshot showing the Access tokens.](media/muzeek-tutorial/access-token.png)](media/muzeek-tutorial/access-token.png#lightbox)
+    [![Screenshot showing the Access tokens.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/muzeek-tutorial/access-token.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/muzeek-tutorial/access-token.png#lightbox)
 
     b. select **Save**.
 
@@ -93,14 +93,14 @@ Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin ce
     1. Go to **Client secrets** tab and select **+New client secret**.
     2. Enter a valid **Description** in the textbox and select **Expires** days from the drop-down as per your requirement and select **Add**.
 
-        [![Screenshot showing the client secrets value.](common/client-secret.png)](common/client-secret.png#lightbox)
+        [![Screenshot showing the client secrets value.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client-secret.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client-secret.png#lightbox)
     3. Once you add a client secret, **Value** is generated. Copy the value and use it later in the Muzeek side configuration.
 
-        [![Screenshot showing how to add a client secret.](common/client.png)](common/client.png#lightbox)
+        [![Screenshot showing how to add a client secret.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client.png#lightbox)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Muzeek SSO
 
@@ -109,7 +109,7 @@ Below are the configuration steps to complete the OIDC federation setup:
 1. Sign into the Muzeek site as an administrator.
 2. Select **Settings** icon at the bottom of the page and perform of the below steps.
 
-    [![Screenshot showing Muzeek configuration.](media/muzeek-tutorial/configuration.png)](media/muzeek-tutorial/configuration.png#lightbox)
+    [![Screenshot showing Muzeek configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/muzeek-tutorial/configuration.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/muzeek-tutorial/configuration.png#lightbox)
 
     a. Go to the **Integrations** tab.
 
@@ -125,13 +125,13 @@ Below are the configuration steps to complete the OIDC federation setup:
 
     e. Select **Save Changes**.
 
-    f. Once saved, Muzeek populates the **Home Page URL** which can be used later in Connect SSO via MyApps section. [![Screenshot showing the details of Home Page.](media/muzeek-tutorial/image.png)](media/muzeek-tutorial/image.png#lightbox)
+    f. Once saved, Muzeek populates the **Home Page URL** which can be used later in Connect SSO via MyApps section. [![Screenshot showing the details of Home Page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/muzeek-tutorial/image.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/muzeek-tutorial/image.png#lightbox)
 
 ## Connect SSO via MyApps
 
 To connect your MyApps account to Muzeek in the Microsoft Entra admin center, please follow the below steps:
 
-1. Navigate to **App Registrations** &gt; \*\*Muzeek **Branding & Properties**. [![Screenshot showing the app registrations of Muzeek.](media/muzeek-tutorial/home.png)](media/muzeek-tutorial/home.png#lightbox)
+1. Navigate to **App Registrations** &gt; \*\*Muzeek **Branding & Properties**. [![Screenshot showing the app registrations of Muzeek.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/muzeek-tutorial/home.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/muzeek-tutorial/home.png#lightbox)
 2. Paste the Home Page URL you copied from Muzeek portal into the **Home Page URL** field in Microsoft Entra admin center.
 3. Select **Save** and wait for 10 - 15 minutes for the change to propagate in the system.
 

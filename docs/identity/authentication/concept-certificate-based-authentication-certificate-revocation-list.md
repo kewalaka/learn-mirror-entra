@@ -50,7 +50,7 @@ A CRL works by providing a mechanism to check the validity of certificates used 
 
 - **Certificate Issuance:** When a certificate is issued by a CA, it is valid until its expiration date unless it is revoked earlier. Each certificate contains a public key and is signed by the CA.
 - **Revocation:** If a certificate needs to be revoked (for example, if the private key is compromised or the certificate is no longer needed), the CA adds it to the CRL.
-- **CRL Distribution:** The CA publishes the CRL to a location accessible by clients, such as a web server or a directory service. The CRL is typically signed by the CA to ensure its integrity. If the CRL is not signed by the CA, a cryptography error [AADSTS2205015](concept-certificate-based-authentication-certificate-revocation-list#crl-error-reference) is thrown and follow the steps in [FAQ](concept-certificate-based-authentication-certificate-revocation-list#frequently-asked-questions) to troubleshoot the issue.
+- **CRL Distribution:** The CA publishes the CRL to a location accessible by clients, such as a web server or a directory service. The CRL is typically signed by the CA to ensure its integrity. If the CRL is not signed by the CA, a cryptography error [AADSTS2205015](concept-certificate-based-authentication-certificate-revocation-list.md#crl-error-reference) is thrown and follow the steps in [FAQ](concept-certificate-based-authentication-certificate-revocation-list.md#frequently-asked-questions) to troubleshoot the issue.
 - **Client Check:** When a client presents a certificate for authentication, the system retrieves the CRL for each CA in the certificate chain from its published locations and checks for any revoked CAs. If any CRL location is unavailable, authentication fails because the system cannot verify the certificate’s revocation status.
 - **Authentication:** If the certificate is found in the CRL, the authentication attempt is rejected, and the client is denied access. If the certificate is not in the CRL, the authentication proceeds as normal.
 - **CRL Updates:** The CRL is updated periodically by the CA, and clients should ensure they have the latest version to make accurate decisions about certificate validity. The system does cache the CRL for a certain period to reduce network traffic and improve performance, but it does also check for updates regularly.
@@ -59,7 +59,7 @@ A CRL works by providing a mechanism to check the validity of certificates used 
 
 The certificate revocation process enables Authentication Policy Administrators to revoke a previously issued certificate so it can't be used for future authentication.
 
-Authentication Policy Administrators configure the CRL distribution point during the setup process for trusted issuers in the Microsoft Entra tenant. Each trusted issuer should have a CRL that you can reference by using an internet-facing URL. For more information, see [Configure Certificate Authorities](how-to-certificate-based-authentication#step-1-configure-the-cas-with-a-pki-based-trust-store).
+Authentication Policy Administrators configure the CRL distribution point during the setup process for trusted issuers in the Microsoft Entra tenant. Each trusted issuer should have a CRL that you can reference by using an internet-facing URL. For more information, see [Configure Certificate Authorities](how-to-certificate-based-authentication.md#step-1-configure-the-cas-with-a-pki-based-trust-store).
 
 Microsoft Entra ID supports only one CRL endpoint and supports only HTTP or HTTPS. We recommend using HTTP instead of HTTPS for CRL distribution. CRL checks occur during certificate-based authentication, and any delay or failure in retrieving the CRL can block authentication. Using HTTP minimizes latency and avoids potential circular dependencies caused by HTTPS (which itself requires certificate validation). To ensure reliability, host CRLs on highly available HTTP endpoints and verify that they're accessible over the internet.
 
@@ -88,12 +88,12 @@ The maximum size of a CRL for Microsoft Entra ID to successfully download on an 
 
     Important
 
-    Token revocation for a revoked certificate isn't immediate because of CRL caching. If a CRL is already cached, newly revoked certificates aren't detected until the cache refreshes with an updated CRL. Delta CRLs typically include these updates, so revocation takes effect once the delta CRL is loaded. If delta CRLs aren't used, revocation depends on the base CRL’s validity period. Administrators should manually revoke tokens only when immediate revocation is critical, such as in high-security scenarios. For more information, see [Configure revocation](certificate-based-authentication-federation-get-started#step-3-configure-revocation).
+    Token revocation for a revoked certificate isn't immediate because of CRL caching. If a CRL is already cached, newly revoked certificates aren't detected until the cache refreshes with an updated CRL. Delta CRLs typically include these updates, so revocation takes effect once the delta CRL is loaded. If delta CRLs aren't used, revocation depends on the base CRL’s validity period. Administrators should manually revoke tokens only when immediate revocation is critical, such as in high-security scenarios. For more information, see [Configure revocation](certificate-based-authentication-federation-get-started.md#step-3-configure-revocation).
 6. We don't support Online Certificate Status Protocol (OCSP) because of performance and reliability reasons. Instead of downloading the CRL at every connection by the client browser for OCSP, Microsoft Entra ID downloads it once at the first sign-in and caches it. This action improves the performance and reliability of CRL verification. We also index the cache so the search is much faster every time.
 7. If Microsoft Entra successfully downloads the CRL, it caches and reuses the CRL for any subsequent usage. It honors the **Next update date** and, if available, **Next CRL Publish date** (used by Windows Server CAs) in the CRL document.
 8. If the user's certificate is listed as revoked on the CRL, user authentication fails.
 
-    ![Screenshot of the revoked user certificate in the CRL.](media/concept-certificate-based-authentication-certificate-revocation-list/user-cert.png)
+    ![Screenshot of the revoked user certificate in the CRL.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificate-revocation-list/user-cert.png)
 
     Important
 
@@ -102,7 +102,7 @@ The maximum size of a CRL for Microsoft Entra ID to successfully download on an 
 
     Note
 
-    Microsoft Entra ID checks the CRL of the issuing CA and other CAs in the PKI trust chain up to the root CA. We have a limit of up to 10 CAs from the leaf client certificate for CRL validation in the PKI chain. The limitation is to make sure a bad actor doesn't bring down the service by uploading a PKI chain with a huge number of CAs with a bigger CRL size. If the tenant's PKI chain has more than 10 CAs, and if there's a CA compromise, Authentication Policy Administrators should remove the compromised trusted issuer from the Microsoft Entra tenant configuration. For more information, see [CRL Pre-fetching](/en-us/windows/win32/seccrypto/certificate-revocation-list-semantics#crl-pre-fetching).
+    Microsoft Entra ID checks the CRL of the issuing CA and other CAs in the PKI trust chain up to the root CA. We have a limit of up to 10 CAs from the leaf client certificate for CRL validation in the PKI chain. The limitation is to make sure a bad actor doesn't bring down the service by uploading a PKI chain with a huge number of CAs with a bigger CRL size. If the tenant's PKI chain has more than 10 CAs, and if there's a CA compromise, Authentication Policy Administrators should remove the compromised trusted issuer from the Microsoft Entra tenant configuration. For more information, see [CRL Pre-fetching](https://learn.microsoft.com/en-us/windows/win32/seccrypto/certificate-revocation-list-semantics#crl-pre-fetching).
 
 ## How to configure revocation
 
@@ -146,17 +146,17 @@ To strengthen security and avoid misconfigurations, an Authentication Policy Adm
 
 1. Select **Require CRL validation (recommended)** to enable CRL validation.
 
-    ![Screenshot of how to require CRL validation.](media/concept-certificate-based-authentication-certificate-revocation-list/require-validation.png)
+    ![Screenshot of how to require CRL validation.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificate-revocation-list/require-validation.png)
 
     When you enable this setting, CBA fails if the end user certificate comes from a CA that doesn't configure a CRL.
 2. An Authentication Policy Administrator can exempt a CA if its CRL has issues that need to be fixed. Select **Add Exemption** and choose any CAs to exempt.
 
-    ![Screenshot of how to exempt CAs from CRL validation.](media/concept-certificate-based-authentication-certificate-revocation-list/exempt-validation.png)
+    ![Screenshot of how to exempt CAs from CRL validation.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificate-revocation-list/exempt-validation.png)
 3. CAs in the exempted list don't need to configure a CRL, and the end-user certificates they issue don't fail authentication.
 
     Select CAs and select **Add**. Use the **Search** text box to filter the CA lists and select specific CAs.
 
-    ![Screenshot of CAs that are exempted from CRL validation.](media/concept-certificate-based-authentication-certificate-revocation-list/exempted.png)
+    ![Screenshot of CAs that are exempted from CRL validation.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-certificate-revocation-list/exempted.png)
 
 ## Guidance for setting up CRLs (base and delta CRL) for Microsoft Entra ID
 
@@ -192,7 +192,7 @@ To strengthen security and avoid misconfigurations, an Authentication Policy Adm
     - Keep CRL payloads as small as possible, ideally by frequent delta CRL issuance and archival of old entries, to improve fetch speed and reduce bandwidth.
 7. Enable CRL validation
 
-    - Enforce CRL validation in Microsoft Entra ID policies to ensure revoked certificates are detected. For more information, see [Enable CRL validation](concept-certificate-based-authentication-certificate-revocation-list#enable-crl-validation).
+    - Enforce CRL validation in Microsoft Entra ID policies to ensure revoked certificates are detected. For more information, see [Enable CRL validation](concept-certificate-based-authentication-certificate-revocation-list.md#enable-crl-validation).
     - Consider temporary bypass of CRL checking only as a last resort during troubleshooting, with an understanding of the security risks.
 8. Test and monitor
 
@@ -247,7 +247,7 @@ We're reviewing the impact of these limits and have plans to remove them.
 
 ### How do I instantly revoke a certificate?
 
-Follow the steps to [manually revoke a certificate](certificate-based-authentication-federation-get-started#step-3-configure-revocation).
+Follow the steps to [manually revoke a certificate](certificate-based-authentication-federation-get-started.md#step-3-configure-revocation).
 
 ### How can I turn certificate revocation checking on or off for a particular CA?
 
@@ -268,6 +268,6 @@ The following table and figure show how to map information from the CA certifica
 | Subject | = | Issuer |
 | Subject Key Identifier (SKI) | = | Authority Key Identifier (KeyID) |
 
-![Screenshot that compares CA certificate fields with CRL information.](media/how-to-certificate-based-authentication/certificate-crl-compare.png)
+![Screenshot that compares CA certificate fields with CRL information.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/certificate-crl-compare.png)
 
-- [Microsoft Entra CBA Certificate Revocation List](concept-certificate-based-authentication-certificate-revocation-list)
+- [Microsoft Entra CBA Certificate Revocation List](concept-certificate-based-authentication-certificate-revocation-list.md)

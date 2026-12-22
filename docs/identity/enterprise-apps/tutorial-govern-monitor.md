@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Govern and monitor applications - Microsoft Entra ID
 
-The IT administrator at Fabrikam has added and configured an application from the [Microsoft Entra application gallery](overview-application-gallery). They also made sure that access can be managed and that the application is secure by using the information in [Tutorial: Manage application access and security](tutorial-manage-access-security). They now need to understand the resources that are available to govern and monitor the application.
+The IT administrator at Fabrikam has added and configured an application from the [Microsoft Entra application gallery](overview-application-gallery.md). They also made sure that access can be managed and that the application is secure by using the information in [Tutorial: Manage application access and security](tutorial-manage-access-security.md). They now need to understand the resources that are available to govern and monitor the application.
 
 Using the information in this tutorial, an administrator of the application learns how to:
 
@@ -52,11 +52,11 @@ Using the information in this tutorial, an administrator of the application lear
 
 ## Create an access review
 
-The administrator wants to make sure that users or guests have appropriate access. They decide to ask users of the application to participate in an access review and recertify or attest to their need for access. When the access review is finished, they can then make changes and remove access from users who no longer need it. For more information, see [Manage user and guest user access with access reviews](../../id-governance/manage-access-review).
+The administrator wants to make sure that users or guests have appropriate access. They decide to ask users of the application to participate in an access review and recertify or attest to their need for access. When the access review is finished, they can then make changes and remove access from users who no longer need it. For more information, see [Manage user and guest user access with access reviews](../../id-governance/manage-access-review.md).
 
 To create an access review:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **ID Governance** &gt; **Access reviews**.
 3. Select **New access review** to create a new access review.
 4. In **Select what to review**, select **Applications**.
@@ -92,15 +92,15 @@ You can track the progress of access reviews as they're completed.
 2. In the list, select the access review you created.
 3. On the **Overview** page, check the progress of the access review.
 
-The **Results** page provides information on each user under review in the instance, including the ability to Stop, Reset, and Download results. To learn more, check out the [Complete an access review of groups and applications in Microsoft Entra access reviews](../../id-governance/complete-access-review) article.
+The **Results** page provides information on each user under review in the instance, including the ability to Stop, Reset, and Download results. To learn more, check out the [Complete an access review of groups and applications in Microsoft Entra access reviews](../../id-governance/complete-access-review.md) article.
 
 ## Access the audit logs
 
-The Microsoft Entra audit logs capture a wide variety of activities within your tenant. These logs provide valuable insights into the activities you need to monitor. For more information, see [Audit logs in Microsoft Entra ID](../monitoring-health/concept-audit-logs).
+The Microsoft Entra audit logs capture a wide variety of activities within your tenant. These logs provide valuable insights into the activities you need to monitor. For more information, see [Audit logs in Microsoft Entra ID](../monitoring-health/concept-audit-logs.md).
 
 To access the audit logs, go to **Entra ID** &gt; **Monitoring & health** &gt; **Audit logs**.
 
-The audit logs capture activities that fall under the following categories. This list is not exhaustive. For a full list of the audit log categories and activities, see [Audit log activities](../monitoring-health/reference-audit-activities).
+The audit logs capture activities that fall under the following categories. This list is not exhaustive. For a full list of the audit log categories and activities, see [Audit log activities](../monitoring-health/reference-audit-activities.md).
 
 - Password reset activity
 - Password reset registration activity
@@ -112,7 +112,7 @@ The audit logs capture activities that fall under the following categories. This
 
 ## Access the sign-in logs
 
-The Microsoft Entra sign-in logs capture interactive, non-interactive, managed identity, and service principal sign-ins. For more information, see [Sign-in logs in Microsoft Entra ID](../monitoring-health/concept-sign-ins).
+The Microsoft Entra sign-in logs capture interactive, non-interactive, managed identity, and service principal sign-ins. For more information, see [Sign-in logs in Microsoft Entra ID](../monitoring-health/concept-sign-ins.md).
 
 To access the sign-in logs, go to **Entra ID** &gt; **Monitoring & health** &gt; **Sign-in logs**.
 
@@ -122,9 +122,9 @@ You also can view application sign-in information from the Enterprise applicatio
 
 The Microsoft Entra activity logs only store information for seven days for Microsoft Entra ID Free and 30 days for Microsoft Entra ID P1/P2. Depending on your needs, you might require extra storage to back up the activity logs data.
 
-Using Azure Monitor logs, you can retain the data for longer and enable powerful analysis tools, such as visualization and alerts. For more information about integrating logs with Azure Monitor logs, see [Integrate Microsoft Entra logs with Azure Monitor](../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs).
+Using Azure Monitor logs, you can retain the data for longer and enable powerful analysis tools, such as visualization and alerts. For more information about integrating logs with Azure Monitor logs, see [Integrate Microsoft Entra logs with Azure Monitor](../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md).
 
-To send logs to Azure Monitor, you need a Log Analytics workspace. Once that's created, you configure diagnostic settings to integrate with Log Analytics. There are cost considerations associated with integrating logs with Azure Monitor and Log Analytics, so review this section of [Microsoft Entra activity logs in Azure Monitor](../monitoring-health/concept-log-monitoring-integration-options-considerations#cost-considerations) before proceeding.
+To send logs to Azure Monitor, you need a Log Analytics workspace. Once that's created, you configure diagnostic settings to integrate with Log Analytics. There are cost considerations associated with integrating logs with Azure Monitor and Log Analytics, so review this section of [Microsoft Entra activity logs in Azure Monitor](../monitoring-health/concept-log-monitoring-integration-options-considerations.md#cost-considerations) before proceeding.
 
 With a Log Analytics workspace configured:
 

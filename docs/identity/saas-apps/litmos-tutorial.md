@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - SAP Litmos single sign-on (SSO) enabled subscription.
 
@@ -59,18 +59,18 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 - SAP Litmos supports **SP** and **IDP** initiated SSO.
 - SAP Litmos supports **Just In Time** user provisioning.
-- SAP Litmos supports [Automated user provisioning](litmos-provisioning-tutorial).
+- SAP Litmos supports [Automated user provisioning](litmos-provisioning-tutorial.md).
 
 ## Add SAP Litmos from the gallery
 
 To configure the integration of SAP Litmos into Microsoft Entra ID, you need to add SAP Litmos from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **SAP Litmos** in the search box.
 4. Select **SAP Litmos** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for SAP Litmos
 
@@ -89,12 +89,12 @@ To configure and test Microsoft Entra SSO with SAP Litmos, perform the following
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **SAP Litmos** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** text box, type one of the following URLs:
@@ -157,33 +157,33 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL, Sign on URL and Relay State URL which are explained later in article or contact [SAP Litmos Client support team](https://www.litmos.com/contact-us) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up SAP Litmos** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure SAP Litmos SSO
 
 1. In a different browser window, sign-on to your SAP Litmos company site as administrator.
 2. In the navigation bar on the left side, select **Accounts**.
 
-    ![Accounts Section on App Side](media/litmos-tutorial/account.png)
+    ![Accounts Section on App Side](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/litmos-tutorial/account.png)
 3. Select the **Integrations** tab.
 
-    ![Integration Tab](media/litmos-tutorial/integrate.png)
+    ![Integration Tab](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/litmos-tutorial/integrate.png)
 4. On the **Integrations** tab, scroll down to **3rd Party Integrations**, and then select **SAML 2.0** tab.
 
-    ![SAML 2.0 Section](media/litmos-tutorial/third-party.png)
+    ![SAML 2.0 Section](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/litmos-tutorial/third-party.png)
 5. Copy the value under **The SAML endpoint for litmos is:** and paste it into the **Reply URL** textbox in the **Litmos Domain and URLs** section in Azure portal.
 
-    ![SAML endpoint](media/litmos-tutorial/certificate.png)
+    ![SAML endpoint](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/litmos-tutorial/certificate.png)
 6. In your **SAP Litmos** application, perform the following steps:
 
-    ![Litmos Application](media/litmos-tutorial/application.png)
+    ![Litmos Application](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/litmos-tutorial/application.png)
 
     a. Select **Enable SAML**.
 
@@ -200,16 +200,16 @@ In this section, a user called B.Simon is created in SAP Litmos. SAP Litmos supp
 1. In a different browser window, sign-on to your SAP Litmos company site as administrator.
 2. In the navigation bar on the left side, select **Accounts**.
 
-    ![Accounts Section On App Side](media/litmos-tutorial/account.png)
+    ![Accounts Section On App Side](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/litmos-tutorial/account.png)
 3. Select the **Integrations** tab.
 
-    ![Integrations Tab](media/litmos-tutorial/integrate.png)
+    ![Integrations Tab](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/litmos-tutorial/integrate.png)
 4. On the **Integrations** tab, scroll down to **3rd Party Integrations**, and then select **SAML 2.0** tab.
 
-    ![SAML 2.0](media/litmos-tutorial/third-party.png)
+    ![SAML 2.0](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/litmos-tutorial/third-party.png)
 5. Select **Autogenerate Users**
 
-    ![Autogenerate Users](media/litmos-tutorial/users.png)
+    ![Autogenerate Users](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/litmos-tutorial/users.png)
 
 ## Test SSO
 
@@ -224,4 +224,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, and you should be automatically signed in to the SAP Litmos for which you set up the SSO.
 
-You can also use Microsoft My Apps to test the application in any mode. When you select the SAP Litmos tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the SAP Litmos for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+You can also use Microsoft My Apps to test the application in any mode. When you select the SAP Litmos tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the SAP Litmos for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

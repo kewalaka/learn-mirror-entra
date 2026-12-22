@@ -68,7 +68,7 @@ Learn more:
 
 ### Next steps
 
-- [Configure CMMC Level 1 controls](configure-cmmc-level-1-controls)
-- [Configure CMMC Level 2 Access Control (AC) controls](configure-cmmc-level-2-access-control)
-- [Configure CMMC Level 2 Identification and Authentication (IA) controls](configure-cmmc-level-2-identification-and-authentication)
-- [Configure CMMC Level 2 additional controls](configure-cmmc-level-2-additional-controls)
+- [Configure CMMC Level 1 controls](configure-cmmc-level-1-controls.md)
+- [Configure CMMC Level 2 Access Control (AC) controls](configure-cmmc-level-2-access-control.md)
+- [Configure CMMC Level 2 Identification and Authentication (IA) controls](configure-cmmc-level-2-identification-and-authentication.md)
+- [Configure CMMC Level 2 additional controls](configure-cmmc-level-2-additional-controls.md)

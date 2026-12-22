@@ -45,16 +45,16 @@ Before you can add a custom domain name, create your domain name with a domain r
 
 ## Create your directory
 
-After you get your domain name, you can create your first directory. Sign in to the [Azure portal](https://portal.azure.com) for your directory, using an account with the [Owner](/en-us/azure/role-based-access-control/built-in-roles#owner) role for the subscription.
+After you get your domain name, you can create your first directory. Sign in to the [Azure portal](https://portal.azure.com) for your directory, using an account with the [Owner](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#owner) role for the subscription.
 
-1. Create your new directory by following the steps in [Create a new tenant for your organization](create-new-tenant#create-a-new-tenant-for-your-organization).
-2. By default, the user who creates a Microsoft Entra tenant is automatically assigned the [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator) role.
+1. Create your new directory by following the steps in [Create a new tenant for your organization](create-new-tenant.md#create-a-new-tenant-for-your-organization).
+2. By default, the user who creates a Microsoft Entra tenant is automatically assigned the [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) role.
 
 Tip
 
 If you plan to federate on-premises Windows Server Active Directory with Microsoft Entra ID, then you need to select **I plan to configure this domain for single sign-on with my local Active Directory** when you run the Microsoft Entra Connect tool to synchronize your directories.
 
-You also need to add and verify the same domain name you select for federating with your on-premises directory in the **Microsoft Entra Domain** step in the wizard. To see what that setup looks like, see [Verify the domain selected for federation](../identity/hybrid/connect/how-to-connect-install-custom#verify-the-azure-ad-domain-selected-for-federation). If you don't have the Microsoft Entra Connect tool, you can download the latest version from the [Microsoft Entra admin center](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted) under the **Manage** tab of the **Microsoft Entra Connect | Get started** page.
+You also need to add and verify the same domain name you select for federating with your on-premises directory in the **Microsoft Entra Domain** step in the wizard. To see what that setup looks like, see [Verify the domain selected for federation](../identity/hybrid/connect/how-to-connect-install-custom.md#verify-the-azure-ad-domain-selected-for-federation). If you don't have the Microsoft Entra Connect tool, you can download the latest version from the [Microsoft Entra admin center](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted) under the **Manage** tab of the **Microsoft Entra Connect | Get started** page.
 
 ## Add your custom domain name
 
@@ -64,13 +64,13 @@ Important
 
 When updating domain information, you might be unable to complete the process and encounter an HTTP 500 Internal Server Error message. Under some conditions, this error might be expected. This message might appear if you try to use a protected DNS suffix. Protected DNS suffixes might only be used by Microsoft. If you believe that this operation should have been completed successfully, contact your Microsoft representative for assistance.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Domain Name Administrator](../identity/role-based-access-control/permissions-reference#domain-name-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Domain Name Administrator](../identity/role-based-access-control/permissions-reference.md#domain-name-administrator).
 2. Browse to **Entra ID** &gt; **Domain names** &gt; **Add custom domain**.
 
-    ![Screenshot of Custom domain names page, with Add custom domain shown.](media/add-custom-domain/add-custom-domain.png)
+    ![Screenshot of Custom domain names page, with Add custom domain shown.](https://learn.microsoft.com/en-us/entra/fundamentals/media/add-custom-domain/add-custom-domain.png)
 3. In **Custom domain name**, enter your organization's domain, in this example, *contoso.com*. Select **Add domain**.
 
-    ![Screenshot of Custom domain names page, with Add custom domain page.](media/add-custom-domain/add-custom-domain-blade.png)
+    ![Screenshot of Custom domain names page, with Add custom domain page.](https://learn.microsoft.com/en-us/entra/fundamentals/media/add-custom-domain/add-custom-domain-blade.png)
 
 Important
 
@@ -78,7 +78,7 @@ You must include *.com*, *.net*, or any other top-level extension for this to wo
 
 1. The unverified domain appears. The **contoso.com** page appears showing the DNS information needed to validate your domain ownership. Save this information.
 
-    ![Screenshot of Contoso page with DNS entry information.](media/add-custom-domain/contoso-blade-with-dns-info.png)
+    ![Screenshot of Contoso page with DNS entry information.](https://learn.microsoft.com/en-us/entra/fundamentals/media/add-custom-domain/contoso-blade-with-dns-info.png)
 
 ## Add your DNS information to the domain registrar
 
@@ -97,14 +97,14 @@ After you add the DNS record at your domain registrar, verify your custom domain
 
 To verify your custom domain name, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Domain Name Administrator](../identity/role-based-access-control/permissions-reference#domain-name-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Domain Name Administrator](../identity/role-based-access-control/permissions-reference.md#domain-name-administrator).
 2. Browse to **Entra ID** &gt; **Domain names**.
 3. In **Custom domain names**, select the custom domain name. In this example, select **contoso.com**.
 
-    ![Screenshot of Fabrikam - Custom domain names page, with Contoso highlighted.](media/add-custom-domain/custom-blade-with-contoso-highlighted.png)
+    ![Screenshot of Fabrikam - Custom domain names page, with Contoso highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/add-custom-domain/custom-blade-with-contoso-highlighted.png)
 4. On the **contoso.com** page, select **Verify** to make sure your custom domain was added properly and is valid.
 
-    ![Screenshot of Contoso page with DNS entry information and the Verify button.](media/add-custom-domain/contoso-blade-with-dns-info-verify.png)
+    ![Screenshot of Contoso page with DNS entry information and the Verify button.](https://learn.microsoft.com/en-us/entra/fundamentals/media/add-custom-domain/contoso-blade-with-dns-info-verify.png)
 
 ## Common verification issues
 
@@ -114,5 +114,5 @@ If you can't verify a custom domain name, try the following suggestions:
 - **Make sure the DNS record is correct.** Go back to the domain name registrar site. Make sure the entry is there, and that it matches the DNS entry information provided in the Microsoft Entra admin center.
 
     - If you can't update the record on the registrar site, share the entry with someone who has permissions to add the entry and verify it's correct.
-- **Make sure the domain name isn't already in use in another directory.** A domain name can only be verified in one directory. If your domain name is currently verified in another directory, it can't also be verified in the new directory. To fix this duplication problem, you must delete the domain name from the old directory. For more information about deleting domain names, see [Manage custom domain names](../identity/users/domains-manage).
-- **Make sure you don't have any unmanaged Power BI tenants.** If your users activated Power BI through self-service sign-up, they might have created an unmanaged tenant for your organization. You must take over management as an internal or external admin, using PowerShell. For more information, see [Take over an unmanaged directory](../identity/users/domains-admin-takeover).
+- **Make sure the domain name isn't already in use in another directory.** A domain name can only be verified in one directory. If your domain name is currently verified in another directory, it can't also be verified in the new directory. To fix this duplication problem, you must delete the domain name from the old directory. For more information about deleting domain names, see [Manage custom domain names](../identity/users/domains-manage.md).
+- **Make sure you don't have any unmanaged Power BI tenants.** If your users activated Power BI through self-service sign-up, they might have created an unmanaged tenant for your organization. You must take over management as an internal or external admin, using PowerShell. For more information, see [Take over an unmanaged directory](../identity/users/domains-admin-takeover.md).

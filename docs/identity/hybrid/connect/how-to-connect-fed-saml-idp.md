@@ -39,7 +39,7 @@ This document contains information on using a SAML 2.0 compliant SP-Lite profile
 
 Note
 
-For a list of 3rd party Idps that have been tested for use with Microsoft Entra ID see the [Microsoft Entra federation compatibility list](how-to-connect-fed-compatibility)
+For a list of 3rd party Idps that have been tested for use with Microsoft Entra ID see the [Microsoft Entra federation compatibility list](how-to-connect-fed-compatibility.md)
 
 Microsoft supports this sign-on experience as the integration of a Microsoft cloud service, such as Microsoft 365, with your properly configured SAML 2.0 profile-based IdP. SAML 2.0 identity providers are third-party products and therefore Microsoft doesn't provide support for the deployment, configuration, troubleshooting best practices regarding them. Once properly configured, the integration with the SAML 2.0 identity provider can be tested for proper configuration by using the Microsoft Connectivity Analyzer Tool, which is described in more detail below. For more information about your SAML 2.0 SP-Lite profile-based identity provider, ask the organization that supplied it.
 
@@ -83,7 +83,7 @@ Within the SAML Response message, the Signature node contains information about 
 
 Note
 
-In order to improve the security SHA-1 algorithm is deprecated. Ensure to use a more secure algorithm like SHA-256. More information [can be found](/en-us/lifecycle/announcements/sha-1-signed-content-retired).
+In order to improve the security SHA-1 algorithm is deprecated. Ensure to use a more secure algorithm like SHA-256. More information [can be found](https://learn.microsoft.com/en-us/lifecycle/announcements/sha-1-signed-content-retired).
 
 ## Supported bindings
 
@@ -116,7 +116,7 @@ A request and response message pair is shown for the sign-on message exchange. T
 
 ```
 
-If isSignedAuthenticationRequestRequired is enabled as explained in [internaldomainfederation-update](/en-us/graph/api/internaldomainfederation-update), then the request would look like this example:
+If isSignedAuthenticationRequestRequired is enabled as explained in [internaldomainfederation-update](https://learn.microsoft.com/en-us/graph/api/internaldomainfederation-update), then the request would look like this example:
 
 ```xml
   <samlp:AuthnRequest ID="_1868c6f2-1fdd-40b9-818f-b4b44efb92c5" Version="2.0" IssueInstant="2024-03-11T16:51:17.120Z" Destination="https://fs.contoso.com/adfs/ls/" xmlns:samlp="urn:oasis:names:tc:SAML:2.0:protocol"><Issuer xmlns="urn:oasis:names:tc:SAML:2.0:assertion">urn:federation:MicrosoftOnline</Issuer><Signature xmlns="http://www.w3.org/2000/09/xmldsig#"><SignedInfo><CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/><SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#rsa-sha1"/><Reference URI="#_1868c6f2-1fdd-40b9-818f-b4b44efb92c5"><Transforms><Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/><Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></Transforms><DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/><DigestValue>aB1cD2eF3gH4iJ5kL6-mN7oP8qR=</DigestValue></Reference></SignedInfo><SignatureValue>cD2eF3gH4iJ5k...L6mN7-oP8qR9sT==</SignatureValue><KeyInfo><ds:X509Data xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:X509SKI>eF3gH4iJ5kL6mN7oP8-qR9sT0uV=</ds:X509SKI></ds:X509Data><ds:KeyName xmlns:ds="http://www.w3.org/2000/09/xmldsig#">MicrosoftOnline</ds:KeyName></KeyInfo></Signature><samlp:NameIDPolicy Format="urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"/></samlp:AuthnRequest>
@@ -201,9 +201,9 @@ Verify the clock on your SAML 2.0 identity provider server is synchronized to an
 
 ## Install PowerShell for sign-on with SAML 2.0 identity provider
 
-After you configure your SAML 2.0 identity provider for use with Microsoft Entra sign-on, the next step is to download and install the [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview) module. Once installed, you'll use these cmdlets to configure your Microsoft Entra domains as federated domains.
+After you configure your SAML 2.0 identity provider for use with Microsoft Entra sign-on, the next step is to download and install the [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview) module. Once installed, you'll use these cmdlets to configure your Microsoft Entra domains as federated domains.
 
-The Microsoft Graph PowerShell module is a download for managing your organizations data in Microsoft Entra ID. This module installs a set of cmdlets to PowerShell; you run those cmdlets to set up single sign-on access to Microsoft Entra ID and in turn to all of the cloud services you're subscribed to. For instructions about how to download and install the cmdlets, see [Install the Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation).
+The Microsoft Graph PowerShell module is a download for managing your organizations data in Microsoft Entra ID. This module installs a set of cmdlets to PowerShell; you run those cmdlets to set up single sign-on access to Microsoft Entra ID and in turn to all of the cloud services you're subscribed to. For instructions about how to download and install the cmdlets, see [Install the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 
 ## Set up a trust between your SAML identity provider and Microsoft Entra ID
 
@@ -259,25 +259,25 @@ Your domain may experience an outage that impacts users up to 2 hours after you 
     </IDPSSODescriptor>
     ```
 
-For more information, see [New-MgDomainFederationConfiguration](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdomainfederationconfiguration).
+For more information, see [New-MgDomainFederationConfiguration](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdomainfederationconfiguration).
 
 Note
 
 You must use `$ecpUrl = "https://WS2012R2-0.contoso.com/PAOS"` only if you set up an ECP extension for your identity provider. Exchange Online clients, excluding Outlook Web Application (OWA), rely on a POST based active end point. If your SAML 2.0 STS implements an active end point similar to Shibboleth’s ECP implementation of an active end point it may be possible for these rich clients to interact with the Exchange Online service.
 
-Once federation is configured, you can switch back to “non-federated” (or “managed”), however this change takes up to two hours to complete and it requires assigning new random passwords for cloud-based sign-in to each user. Switching back to “managed” may be required in some scenarios to reset an error in your settings. For more information on Domain conversion, see [Remove-MgDomainFederationConfiguration](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/remove-mgdomainfederationconfiguration).
+Once federation is configured, you can switch back to “non-federated” (or “managed”), however this change takes up to two hours to complete and it requires assigning new random passwords for cloud-based sign-in to each user. Switching back to “managed” may be required in some scenarios to reset an error in your settings. For more information on Domain conversion, see [Remove-MgDomainFederationConfiguration](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/remove-mgdomainfederationconfiguration).
 
 ## Provision user principals to Microsoft Entra ID / Microsoft 365
 
 Before you can authenticate your users to Microsoft 365, you must provision Microsoft Entra ID with user principals that correspond to the assertion in the SAML 2.0 claim. If these user principals aren't known to Microsoft Entra ID in advance, then they can't be used for federated sign-in. Either Microsoft Entra Connect or PowerShell can be used to provision user principals.
 
-Microsoft Entra Connect can be used to provision principals to your domains in your Microsoft Entra Directory from the on-premises Active Directory. For more detailed information, see [Integrate your on-premises directories with Microsoft Entra ID](../whatis-hybrid-identity).
+Microsoft Entra Connect can be used to provision principals to your domains in your Microsoft Entra Directory from the on-premises Active Directory. For more detailed information, see [Integrate your on-premises directories with Microsoft Entra ID](../whatis-hybrid-identity.md).
 
-PowerShell can also be used to automate adding new users to Microsoft Entra ID and to synchronize changes from the on-premises directory. To use the PowerShell cmdlets, you must download the [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview) module.
+PowerShell can also be used to automate adding new users to Microsoft Entra ID and to synchronize changes from the on-premises directory. To use the PowerShell cmdlets, you must download the [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview) module.
 
 This procedure shows how to add a single user to Microsoft Entra ID.
 
-1. Connect to your Microsoft Entra Directory as a tenant administrator by using [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph).
+1. Connect to your Microsoft Entra Directory as a tenant administrator by using [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph).
 2. Create a new user principal:
 
     ```powershell
@@ -297,7 +297,7 @@ This procedure shows how to add a single user to Microsoft Entra ID.
       -UsageLocation "US"
     ```
 
-For more information, see [New-MgUser](/en-us/powershell/module/microsoft.graph.users/new-mguser).
+For more information, see [New-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/new-mguser).
 
 Note
 
@@ -312,9 +312,9 @@ As the administrator, before you verify and manage single sign-on (also called i
 3. Install PowerShell for single sign-on (SSO) with SAML 2.0 identity provider
 4. Set up a trust between SAML 2.0 identity provider and Microsoft Entra ID
 5. Provisioned a known test user principal to Microsoft Entra ID (Microsoft 365) via either PowerShell or Microsoft Entra Connect.
-6. Configure directory synchronization using [Microsoft Entra Connect](../whatis-hybrid-identity).
+6. Configure directory synchronization using [Microsoft Entra Connect](../whatis-hybrid-identity.md).
 
-After setting up SSO with your SAML 2.0 SP-Lite based identity Provider, you should verify that it's working correctly. For more information about testing SAML-based SSO, see [Test SAML-based single sign-on](../../enterprise-apps/debug-saml-sso-issues).
+After setting up SSO with your SAML 2.0 SP-Lite based identity Provider, you should verify that it's working correctly. For more information about testing SAML-based SSO, see [Test SAML-based single sign-on](../../enterprise-apps/debug-saml-sso-issues.md).
 
 Note
 

@@ -32,15 +32,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft identity platform certificate credentials - Microsoft identity platform
 
-The Microsoft identity platform allows an application to use its own credentials for authentication anywhere a client secret could be used, for example, in the OAuth 2.0 [client credentials grant](v2-oauth2-client-creds-grant-flow) flow and the [on-behalf-of (OBO)](v2-oauth2-on-behalf-of-flow) flow.
+The Microsoft identity platform allows an application to use its own credentials for authentication anywhere a client secret could be used, for example, in the OAuth 2.0 [client credentials grant](v2-oauth2-client-creds-grant-flow.md) flow and the [on-behalf-of (OBO)](v2-oauth2-on-behalf-of-flow.md) flow.
 
-One form of credential that an application can use for authentication is a [JSON Web Token (JWT)](security-tokens#json-web-tokens-and-claims) assertion signed with a certificate that the application owns. This is described in the [OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html#ClientAuthentication) specification for the `private_key_jwt` client authentication option.
+One form of credential that an application can use for authentication is a [JSON Web Token (JWT)](security-tokens.md#json-web-tokens-and-claims) assertion signed with a certificate that the application owns. This is described in the [OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html#ClientAuthentication) specification for the `private_key_jwt` client authentication option.
 
-If you're interested in using a JWT issued by another identity provider as a credential for your application, please see [workload identity federation](../workload-id/workload-identity-federation) for how to set up a federation policy.
+If you're interested in using a JWT issued by another identity provider as a credential for your application, please see [workload identity federation](../workload-id/workload-identity-federation.md) for how to set up a federation policy.
 
 ## Assertion format
 
-To compute the assertion, you can use one of the many JWT libraries in the language of your choice - [MSAL supports this using `.WithCertificate()`](/en-us/entra/msal/dotnet/acquiring-tokens/msal-net-client-assertions). The information is carried by the token in its **Header**, **Claims**, and **Signature**.
+To compute the assertion, you can use one of the many JWT libraries in the language of your choice - [MSAL supports this using `.WithCertificate()`](https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/msal-net-client-assertions). The information is carried by the token in its **Header**, **Claims**, and **Signature**.
 
 ### Header
 
@@ -144,7 +144,7 @@ In the Azure app registration for the client application:
 
 ## Using a client assertion
 
-Client assertions can be used anywhere a client secret would be used. For example, in the [authorization code flow](v2-oauth2-auth-code-flow), you can pass in a `client_secret` to prove that the request is coming from your app. You can replace this with `client_assertion` and `client_assertion_type` parameters.
+Client assertions can be used anywhere a client secret would be used. For example, in the [authorization code flow](v2-oauth2-auth-code-flow.md), you can pass in a `client_secret` to prove that the request is coming from your app. You can replace this with `client_assertion` and `client_assertion_type` parameters.
 
 | Parameter | Value | Description |
 | --- | --- | --- |

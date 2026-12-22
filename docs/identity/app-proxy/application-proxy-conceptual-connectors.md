@@ -37,4 +37,4 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Application proxy uses the same connector as Microsoft Entra Private Access, the Microsoft Entra private network connector. For more information, see [Microsoft Entra private network connectors](../../global-secure-access/concept-connectors).
+Application proxy uses the same connector as Microsoft Entra Private Access, the Microsoft Entra private network connector. For more information, see [Microsoft Entra private network connectors](../../global-secure-access/concept-connectors.md).

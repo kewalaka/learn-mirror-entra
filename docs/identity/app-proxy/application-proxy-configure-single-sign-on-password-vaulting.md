@@ -39,15 +39,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra application proxy helps you improve productivity by publishing on-premises applications so that remote employees can securely access them. In the Microsoft Entra admin center, you can also set up single sign-on (SSO) to these apps. Your users only need to authenticate with Microsoft Entra ID, and they can access your enterprise application without having to sign in again.
 
-Application proxy supports several [single sign-on modes](../enterprise-apps/plan-sso-deployment#choosing-a-single-sign-on-method). Password-based sign-on is intended for applications that use a username and password combination for authentication. Microsoft Entra ID stores the sign-in information and automatically provides it to the application when your users access it remotely.
+Application proxy supports several [single sign-on modes](../enterprise-apps/plan-sso-deployment.md#choosing-a-single-sign-on-method). Password-based sign-on is intended for applications that use a username and password combination for authentication. Microsoft Entra ID stores the sign-in information and automatically provides it to the application when your users access it remotely.
 
 ## Prerequisites
 
-This article requires that an app is published and tested with application proxy. For more information, see [Publish applications using Microsoft Entra application proxy](application-proxy-add-on-premises-application).
+This article requires that an app is published and tested with application proxy. For more information, see [Publish applications using Microsoft Entra application proxy](application-proxy-add-on-premises-application.md).
 
 ## Set up password vaulting for your application
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. From the list, select the app that you want to set up with SSO.
 4. Select **application proxy**.
@@ -56,7 +56,7 @@ This article requires that an app is published and tested with application proxy
 7. For the SSO mode, choose **Password-based Sign-on**.
 8. For the Sign-on URL, enter the URL for the page where users enter their username and password to sign in to your app outside of the corporate network. The page could be the External URL that you created when you published the app through application proxy.
 
-    ![Screenshot that shows the password-based sign-on configuration with URL entry.](media/application-proxy-configure-single-sign-on-password-vaulting/password-sso.png)
+    ![Screenshot that shows the password-based sign-on configuration with URL entry.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-single-sign-on-password-vaulting/password-sso.png)
 9. Select **Save**.
 10. Select **application proxy**.
 11. Change the **Pre Authentication type** to **Microsoft Entra ID** and select **Save**.

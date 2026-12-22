@@ -41,7 +41,7 @@ This article explains how to migrate from running federated servers such as Acti
 
 A tenant admin could cut the federated domain fully over to Microsoft Entra CBA without pilot testing. This is done by enabling the CBA auth method in Microsoft Entra ID and converting the entire domain to managed authentication. However, if customer wants to test a small batch of users authenticate against Microsoft Entra CBA before the full domain cutover to managed, they can make use of staged rollout feature.
 
-[Staged Rollout](../hybrid/connect/how-to-connect-staged-rollout) for Certificate-based Authentication (CBA) helps customers transition from performing CBA at a federated IdP to Microsoft Entra ID by selectively moving small set of users to use CBA at Microsoft Entra ID (no longer being redirected to the federated IdP) with selected groups of users before then converting the domain configuration in Microsoft Entra ID from federated to managed. Staged rollout isn't designed for the domain to remain federated for long periods of time or for large amounts of users.
+[Staged Rollout](../hybrid/connect/how-to-connect-staged-rollout.md) for Certificate-based Authentication (CBA) helps customers transition from performing CBA at a federated IdP to Microsoft Entra ID by selectively moving small set of users to use CBA at Microsoft Entra ID (no longer being redirected to the federated IdP) with selected groups of users before then converting the domain configuration in Microsoft Entra ID from federated to managed. Staged rollout isn't designed for the domain to remain federated for long periods of time or for large amounts of users.
 
 Watch this quick video demonstrating the migration from ADFS certificate-based authentication to Microsoft Entra CBA
 
@@ -53,21 +53,21 @@ When Staged rollout is enabled for a user, the user is considered a managed user
 
 To configure Staged Rollout, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Search for and select **Microsoft Entra Connect**.
 3. On the Microsoft Entra Connect page, under the Staged Rollout of cloud authentication, select **Enable Staged Rollout for managed user sign-in**.
-4. On the **Enable Staged Rollout** feature page, select **On** for the option [Certificate-based authentication](certificate-based-authentication-federation-get-started)
+4. On the **Enable Staged Rollout** feature page, select **On** for the option [Certificate-based authentication](certificate-based-authentication-federation-get-started.md)
 5. Select **Manage groups** and add groups you want to be part of cloud authentication. To avoid a time-out, ensure that the security groups contain no more than 200 members initially.
 
 Note
 
 Microsoft recommends using separate groups to manage staged rollout for Entra certificate-based authentication and the certificate-based authentication method policy
 
-For more information, see [Staged Rollout](../hybrid/connect/how-to-connect-staged-rollout).
+For more information, see [Staged Rollout](../hybrid/connect/how-to-connect-staged-rollout.md).
 
 ## Use Microsoft Entra Connect to update certificateUserIds attribute
 
-An AD FS admin can use **Synchronization Rules Editor** to create rules to sync the values of attributes from AD FS to Microsoft Entra user objects. For more information, see [Sync rules for certificateUserIds](concept-certificate-based-authentication-certificateuserids#update-certificate-user-ids-using-azure-ad-connect).
+An AD FS admin can use **Synchronization Rules Editor** to create rules to sync the values of attributes from AD FS to Microsoft Entra user objects. For more information, see [Sync rules for certificateUserIds](concept-certificate-based-authentication-certificateuserids.md#update-certificate-user-ids-using-azure-ad-connect).
 
 Microsoft Entra Connect requires a special role named **Hybrid Identity Administrator**, which grants the necessary permissions. You need this role for permission to write to the new cloud attribute.
 
@@ -79,7 +79,7 @@ If a user is using synchronized attributes, such as the onPremisesUserPrincipalN
 
 ### Can we have privileged accounts with a federated AD FS server?
 
-Although it's possible, Microsoft recommends privileged accounts be cloud-only accounts. Using cloud-only accounts for privileged access limits exposure in Microsoft Entra ID from a compromised on-premises environment. For more information, see [Protecting Microsoft 365 from on-premises attacks](../../architecture/protect-m365-from-on-premises-attacks).
+Although it's possible, Microsoft recommends privileged accounts be cloud-only accounts. Using cloud-only accounts for privileged access limits exposure in Microsoft Entra ID from a compromised on-premises environment. For more information, see [Protecting Microsoft 365 from on-premises attacks](../../architecture/protect-m365-from-on-premises-attacks.md).
 
 ### If an organization is a hybrid running both AD FS and Azure CBA, are they still vulnerable to the AD FS compromise?
 

@@ -43,7 +43,7 @@ In this article, you learn how to integrate New Relic by Account with Microsoft 
 
 Note
 
-This document is only relevant if you're using the [Original User Model](https://docs.newrelic.com/docs/accounts/original-accounts-billing/original-users-roles/overview-user-models/) in New Relic. Please refer to [New Relic (By Organization)](new-relic-limited-release-tutorial) if you're using New Relic's newer user model.
+This document is only relevant if you're using the [Original User Model](https://docs.newrelic.com/docs/accounts/original-accounts-billing/original-users-roles/overview-user-models/) in New Relic. Please refer to [New Relic (By Organization)](new-relic-limited-release-tutorial.md) if you're using New Relic's newer user model.
 
 ## Prerequisites
 
@@ -51,9 +51,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - New Relic by Account single sign-on (SSO) enabled subscription.
 
@@ -62,18 +62,18 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - New Relic by Account supports **SP** initiated SSO
-- New Relic supports [**automated user provisioning and deprovisioning**](new-relic-by-organization-provisioning-tutorial) (recommended).
+- New Relic supports [**automated user provisioning and deprovisioning**](new-relic-by-organization-provisioning-tutorial.md) (recommended).
 
 ## Add New Relic by Account from the gallery
 
 To configure the integration of New Relic by Account into Microsoft Entra ID, you need to add New Relic by Account from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **New Relic by Account** in the search box.
 4. Select **New Relic by Account** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for New Relic by Account
 
@@ -92,12 +92,12 @@ To configure and test Microsoft Entra SSO with New Relic by Account, perform the
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New Relic by Account** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Sign on URL** text box, type the URL using the following pattern:
@@ -107,27 +107,27 @@ Follow these steps to enable Microsoft Entra SSO.
     b. In the **Identifier (Entity ID)** text box, type the URL: `rpm.newrelic.com`
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up New Relic by Account** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure New Relic by Account SSO
 
 1. In a different web browser window, sign on to your **New Relic by Account** company site as administrator.
 2. In the menu on the top, select **Account Settings**.
 
-    ![Screenshot shows the Welcome page with Account settings selected.](media/new-relic-tutorial/settings.png)
+    ![Screenshot shows the Welcome page with Account settings selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/new-relic-tutorial/settings.png)
 3. Select the **Security and authentication** tab, and then select the **Single sign on** tab.
 
-    ![Single Sign-On](media/new-relic-tutorial/single-sign-on-tab.png)
+    ![Single Sign-On](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/new-relic-tutorial/single-sign-on-tab.png)
 4. On the SAML dialog page, perform the following steps:
 
-    ![SAML](media/new-relic-tutorial/save.png)
+    ![SAML](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/new-relic-tutorial/save.png)
 
     a. Select **Choose File** to upload your downloaded Microsoft Entra certificate.
 
@@ -142,13 +142,13 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 1. Sign into your **New Relic by Account** company site as administrator.
 2. In the menu on the top, select **Account Settings**.
 
-    ![Screenshot shows Account settings selected from the Welcome page.](media/new-relic-tutorial/account.png)
+    ![Screenshot shows Account settings selected from the Welcome page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/new-relic-tutorial/account.png)
 3. In the **Account** pane on the left side, select **Summary**, and then select **Add user**.
 
-    ![Screenshot shows the Summary pane where you can select Add user.](media/new-relic-tutorial/add.png)
+    ![Screenshot shows the Summary pane where you can select Add user.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/new-relic-tutorial/add.png)
 4. On the **Active users** dialog, perform the following steps:
 
-    ![Active Users](media/new-relic-tutorial/user.png)
+    ![Active Users](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/new-relic-tutorial/user.png)
 
     a. In the **Email** textbox, type the email address of a valid Microsoft Entra user you want to provision.
 

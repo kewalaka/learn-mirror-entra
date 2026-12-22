@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 The Microsoft Entra External ID agent toolkit is a collection of skills for AI coding agents that help you work on Microsoft Entra External ID apps. Choose a task-specific skill to help onboard an app or migrate an existing native authentication implementation.
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 ## Skills catalog
 
@@ -45,5 +45,5 @@ Choose a skill based on the task you want to complete. Each linked guide provide
 
 | Skill identifier | Customer task | Guide |
 | --- | --- | --- |
-| **`eeid-onboarding`** | Select an authentication approach and onboard an app to Microsoft Entra External ID. | [Onboard an app with the toolkit](how-to-ai-agent-toolkit-onboard). |
-| **`eeid-native-auth-migrate-v2`** | Migrate an existing app from native authentication V1 to V2. | [Migrate native authentication with the toolkit](how-to-ai-agent-toolkit-migrate-native-auth-v2). |
+| **`eeid-onboarding`** | Select an authentication approach and onboard an app to Microsoft Entra External ID. | [Onboard an app with the toolkit](how-to-ai-agent-toolkit-onboard.md). |
+| **`eeid-native-auth-migrate-v2`** | Migrate an existing app from native authentication V1 to V2. | [Migrate native authentication with the toolkit](how-to-ai-agent-toolkit-migrate-native-auth-v2.md). |

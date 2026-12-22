@@ -35,9 +35,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Add users, groups, or devices to an administrative unit - Microsoft Entra ID
 
-In Microsoft Entra ID, you can add users, groups, or devices to an administrative unit to limit the scope of role permissions. Adding a group to an administrative unit brings the group itself into the management scope of the administrative unit, but **not** the members of the group. For additional details on what scoped administrators can do, see [Administrative units in Microsoft Entra ID](administrative-units).
+In Microsoft Entra ID, you can add users, groups, or devices to an administrative unit to limit the scope of role permissions. Adding a group to an administrative unit brings the group itself into the management scope of the administrative unit, but **not** the members of the group. For additional details on what scoped administrators can do, see [Administrative units in Microsoft Entra ID](administrative-units.md).
 
-This article describes how to add users, groups, or devices to administrative units manually. For information about how to add users or devices to administrative units dynamically using rules, see [Manage users or devices for an administrative unit with rules for dynamic membership groups](admin-units-members-dynamic).
+This article describes how to add users, groups, or devices to administrative units manually. For information about how to add users or devices to administrative units dynamically using rules, see [Manage users or devices for an administrative unit with rules for dynamic membership groups](admin-units-members-dynamic.md).
 
 ## Prerequisites
 
@@ -47,17 +47,17 @@ This article describes how to add users, groups, or devices to administrative un
     - Privileged Role Administrator
 - To create new groups:
     - Groups Administrator (scoped to the administrative unit or entire directory)
-- [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation) module when using PowerShell
+- [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) module when using PowerShell
 - Admin consent when using Graph Explorer for Microsoft Graph API
 
-For more information, see [Prerequisites to use PowerShell or Graph Explorer](prerequisites).
+For more information, see [Prerequisites to use PowerShell or Graph Explorer](prerequisites.md).
 
 # [Admin center](#tab/admin-center)
 You can add users, groups, or devices to administrative units using the Microsoft Entra admin center. You can also add users in a bulk operation or create a new group in an administrative unit.
 
 ### Add a single user, group, or device to administrative units
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference.md#privileged-role-administrator).
 2. Browse to **Entra ID**.
 3. Browse to one of the following:
 
@@ -69,11 +69,11 @@ You can add users, groups, or devices to administrative units using the Microsof
 6. Select **Assign to administrative unit**.
 7. In the **Select** pane, select the administrative units and then select **Select**.
 
-    [![Screenshot of the Administrative units page for adding a user to an administrative unit.](media/admin-units-members-add/assign-users-individually.png)](media/admin-units-members-add/assign-users-individually.png#lightbox)
+    [![Screenshot of the Administrative units page for adding a user to an administrative unit.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-members-add/assign-users-individually.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-members-add/assign-users-individually.png#lightbox)
 
 ### Add users, groups, or devices to a single administrative unit
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference.md#privileged-role-administrator).
 2. Browse to **Entra ID** &gt; **Roles & admins** &gt; **Admin units**.
 3. Select the administrative unit you want to add users, groups, or devices to.
 4. Select one of the following:
@@ -84,37 +84,37 @@ You can add users, groups, or devices to administrative units using the Microsof
 5. Select **Add member**, **Add**, or **Add device**.
 6. In the **Select** pane, select the users, groups, or devices you want to add to the administrative unit and then select **Select**.
 
-    [![Screenshot of adding multiple devices to an administrative unit.](media/admin-units-members-add/admin-unit-members-add.png)](media/admin-units-members-add/admin-unit-members-add.png#lightbox)
+    [![Screenshot of adding multiple devices to an administrative unit.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-members-add/admin-unit-members-add.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-members-add/admin-unit-members-add.png#lightbox)
 
 ### Add users to an administrative unit in a bulk operation
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference.md#privileged-role-administrator).
 2. Browse to **Entra ID** &gt; **Roles & admins** &gt; **Admin units**.
 3. Select the administrative unit you want to add users to.
 4. Select **Users** &gt; **Bulk operations** &gt; **Bulk add members**.
 
-    [![Screenshot of the Users page for assigning users to an administrative unit as a bulk operation.](media/admin-units-members-add/bulk-assign-to-admin-unit.png)](media/admin-units-members-add/bulk-assign-to-admin-unit.png#lightbox)
+    [![Screenshot of the Users page for assigning users to an administrative unit as a bulk operation.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-members-add/bulk-assign-to-admin-unit.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-members-add/bulk-assign-to-admin-unit.png#lightbox)
 5. In the **Bulk add members** pane, download the comma-separated values (CSV) template.
 6. Edit the downloaded CSV template with the list of users you want to add.
 
     Add one user principal name (UPN) in each row. Don't remove the first two rows of the template.
 7. Save your changes and upload the CSV file.
 
-    [![Screenshot of an edited CSV file for adding users to an administrative unit in bulk.](media/admin-units-members-add/bulk-user-entries.png)](media/admin-units-members-add/bulk-user-entries.png#lightbox)
+    [![Screenshot of an edited CSV file for adding users to an administrative unit in bulk.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-members-add/bulk-user-entries.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-members-add/bulk-user-entries.png#lightbox)
 8. Select **Submit**.
 
 ### Create a new group in an administrative unit
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Roles & admins** &gt; **Admin units**.
 3. Select the administrative unit you want to create a new group in.
 4. Select **Groups**.
 5. Select **New group** and complete the steps to create a new group.
 
-    [![Screenshot of the Administrative units page for creating a new group in an administrative unit.](media/admin-units-members-add/admin-unit-create-group.png)](media/admin-units-members-add/admin-unit-create-group.png#lightbox)
+    [![Screenshot of the Administrative units page for creating a new group in an administrative unit.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-members-add/admin-unit-create-group.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-members-add/admin-unit-create-group.png#lightbox)
 
 # [PowerShell](#tab/ms-powershell)
-Use the [New-MgDirectoryAdministrativeUnitMemberByRef](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdirectoryadministrativeunitmemberbyref) command to add user, groups, or devices to an administrative unit or create a new group in an administrative unit.
+Use the [New-MgDirectoryAdministrativeUnitMemberByRef](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdirectoryadministrativeunitmemberbyref) command to add user, groups, or devices to an administrative unit or create a new group in an administrative unit.
 
 ### Add users to an administrative unit
 
@@ -161,7 +161,7 @@ New-MgDirectoryAdministrativeUnitMember -AdministrativeUnitId $adminUnitObj.Id -
 ```
 
 # [Graph API](#tab/ms-graph)
-Use the [Add a member](/en-us/graph/api/administrativeunit-post-members) API to add users, groups, or devices to an administrative unit or create a new group in an administrative unit.
+Use the [Add a member](https://learn.microsoft.com/en-us/graph/api/administrativeunit-post-members) API to add users, groups, or devices to an administrative unit or create a new group in an administrative unit.
 
 ### Add users to an administrative unit
 

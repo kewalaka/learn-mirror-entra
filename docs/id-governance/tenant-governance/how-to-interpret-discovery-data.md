@@ -116,7 +116,7 @@ Keep these considerations in mind when you interpret drill-down results:
 
 Use drilling in to confirm a judgment before you classify a tenant. For example, drill into admin app sign-ins to see exactly which administrative applications were used and by whom.
 
-To retrieve the same underlying data programmatically, see [Investigate related tenant signals by using Microsoft Graph](how-to-investigate-related-tenants-api).
+To retrieve the same underlying data programmatically, see [Investigate related tenant signals by using Microsoft Graph](how-to-investigate-related-tenants-api.md).
 
 ## Step 5: Classify the related tenant
 
@@ -150,7 +150,7 @@ This classification helps reduce noise and focus attention elsewhere.
 
 - Investigate ownership (business unit, team, or developer).
 - Evaluate whether IT should manage the tenant.
-- Consider establishing a [governance relationship](how-to-set-up-governance-relationship).
+- Consider establishing a [governance relationship](how-to-set-up-governance-relationship.md).
 
 This approach aligns with the goal of bringing unsanctioned but legitimate tenants under governance, rather than blocking them.
 
@@ -166,6 +166,6 @@ This approach aligns with the goal of bringing unsanctioned but legitimate tenan
 **Recommended action:**
 
 - Use related tenants data as input to your risk assessment.
-- If you confirm the risk, consider quarantining the tenant. For more information, see [Quarantine unsanctioned tenants](/en-us/entra/fundamentals/quarantine-unsanctioned-tenants).
+- If you confirm the risk, consider quarantining the tenant. For more information, see [Quarantine unsanctioned tenants](../../fundamentals/quarantine-unsanctioned-tenants.md).
 
 Base the quarantine decision on related tenant signals, not on isolated analysis.

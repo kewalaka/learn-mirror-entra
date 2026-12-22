@@ -50,12 +50,12 @@ The agent continuously evaluates progress and advances users through the campaig
 
 ## Prerequisites
 
-- You must have at least the [Microsoft Entra ID P1](../identity/conditional-access/overview#license-requirements) license.
-- You must have available [security compute units (SCU)](/en-us/copilot/security/manage-usage).
+- You must have at least the [Microsoft Entra ID P1](../identity/conditional-access/overview.md#license-requirements) license.
+- You must have available [security compute units (SCU)](https://learn.microsoft.com/en-us/copilot/security/manage-usage).
     - On average, each agent run consumes less than one SCU.
-- You must have [passkeys enabled in the Authentication methods policy](../identity/authentication/how-to-authentication-passkeys-fido2).
-- [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator)is required to manage passkey campaigns.
-    - The [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) role doesn't have sufficient privileges to manage passkey campaigns.
+- You must have [passkeys enabled in the Authentication methods policy](../identity/authentication/how-to-authentication-passkeys-fido2.md).
+- [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator)is required to manage passkey campaigns.
+    - The [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) role doesn't have sufficient privileges to manage passkey campaigns.
 
 ## How the agent identifies passkey campaign candidates
 
@@ -77,7 +77,7 @@ To review the campaign:
 2. Under **Recent suggestions**, locate the **Deploy passkey adoption campaign for admins** suggestion.
 3. Select **Review campaign**.
 
-    [![Screenshot of the agent suggestions with a passkey campaign result highlighted.](media/conditional-access-agent-optimization-passkeys/passkey-campaign-suggestion.png)](media/conditional-access-agent-optimization-passkeys/passkey-campaign-suggestion-expanded.png#lightbox)
+    [![Screenshot of the agent suggestions with a passkey campaign result highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-passkeys/passkey-campaign-suggestion.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-passkeys/passkey-campaign-suggestion-expanded.png#lightbox)
 
 The initial campaign overview provides a summary of the agent's proposed plan, including:
 
@@ -93,7 +93,7 @@ The initial campaign overview provides a summary of the agent's proposed plan, i
 
 From this view, you can deploy the campaign immediately or open the detailed campaign experience. We recommend reviewing the detailed campaign plan before deploying the campaign.
 
-[![Screenshot of the passkey campaign summary.](media/conditional-access-agent-optimization-passkeys/passkey-campaign-summary.png)](media/conditional-access-agent-optimization-passkeys/passkey-campaign-summary.png#lightbox)
+[![Screenshot of the passkey campaign summary.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-passkeys/passkey-campaign-summary.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-passkeys/passkey-campaign-summary.png#lightbox)
 
 ## Review and customize the detailed campaign plan
 
@@ -111,7 +111,7 @@ The detailed campaign view allows you to review all users targeted for the campa
 - To view the users targeted for the campaign: Select the aggregate user count link for that category.
 - To edit the users targeted for the campaign: Select the **Edit users targeted** button.
 
-[![Screenshot of the passkey campaign details with the target users options highlighted.](media/conditional-access-agent-optimization-passkeys/passkey-campaign-target-users.png)](media/conditional-access-agent-optimization-passkeys/passkey-campaign-target-users-expanded.png#lightbox)
+[![Screenshot of the passkey campaign details with the target users options highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-passkeys/passkey-campaign-target-users.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-passkeys/passkey-campaign-target-users-expanded.png#lightbox)
 
 Tip
 
@@ -128,7 +128,7 @@ To view and adjust the grace periods for a stage of the campaign:
 1. Select the arrow in the upper-right corner of the stage to expand the details.
 2. Adjust the grace period by adjusting the slider or entering a number in the text box.
 
-    [![Screenshot of the passkey campaign details with the grace period options highlighted.](media/conditional-access-agent-optimization-passkeys/passkey-campaign-grace-period.png)](media/conditional-access-agent-optimization-passkeys/passkey-campaign-grace-period.png#lightbox)
+    [![Screenshot of the passkey campaign details with the grace period options highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-passkeys/passkey-campaign-grace-period.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-passkeys/passkey-campaign-grace-period.png#lightbox)
 
 If a user exceeds a grace period to complete a required action, the agent doesn't continue progressing that user through the campaign. To view these users, select the aggregate user count for the relevant campaign category. The **Exceeded grace period** column indicates when a user has exceeded their grace period.
 
@@ -145,7 +145,7 @@ To configure postponement details:
 2. Select the **Enable user postponement** checkbox.
 3. From the new options that appear, set the number of days.
 
-    [![Screenshot of the passkey campaign details with the postponement details highlighted.](media/conditional-access-agent-optimization-passkeys/passkey-campaign-enable-postponement.png)](media/conditional-access-agent-optimization-passkeys/passkey-campaign-enable-postponement.png#lightbox)
+    [![Screenshot of the passkey campaign details with the postponement details highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-passkeys/passkey-campaign-enable-postponement.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-passkeys/passkey-campaign-enable-postponement.png#lightbox)
 
 ### Filter inactive devices
 
@@ -153,7 +153,7 @@ Filter inactive devices to help prevent users with old or unused devices from re
 
 This setting applies at the campaign level and allows admins to define what qualifies as an active device. The agent excludes devices that haven't been used within the specified time window, helping ensure users are evaluated based on devices they actively sign in with. By default, the agent considers devices used within the last one year.
 
-[![Screenshot of the passkey campaign details with the inactive devices option highlighted.](media/conditional-access-agent-optimization-passkeys/passkey-campaign-inactive-devices.png)](media/conditional-access-agent-optimization-passkeys/passkey-campaign-inactive-devices.png#lightbox)
+[![Screenshot of the passkey campaign details with the inactive devices option highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-passkeys/passkey-campaign-inactive-devices.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-passkeys/passkey-campaign-inactive-devices.png#lightbox)
 
 ## Deploy and run the campaign
 
@@ -208,7 +208,7 @@ When users become eligible for enforcement, the agent creates a Conditional Acce
 
 ## Known limitations
 
-- The Conditional Access Optimization Agent doesn't currently verify whether targeted users are enabled for passkeys in the [Authentication methods policy](../identity/authentication/concept-authentication-passkeys-fido2). Ensure this prerequisite is configured before deploying a campaign.
+- The Conditional Access Optimization Agent doesn't currently verify whether targeted users are enabled for passkeys in the [Authentication methods policy](../identity/authentication/concept-authentication-passkeys-fido2.md). Ensure this prerequisite is configured before deploying a campaign.
 - Campaign settings such as targeting, grace periods, and postponement configuration can't be modified after campaign execution begins.
 - Conditional Access policies are created only after at least one user completes the enforcement notification grace period.
 - Policy management options appear only after the policy is created.

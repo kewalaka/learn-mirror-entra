@@ -47,11 +47,11 @@ To complete this article, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
+    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
 - A Windows Server management VM that is joined to the Domain Services managed domain.
-    - If needed, complete the tutorial to [create a management VM](tutorial-create-management-vm).
+    - If needed, complete the tutorial to [create a management VM](tutorial-create-management-vm.md).
 
 ## Managed service accounts overview
 
@@ -59,7 +59,7 @@ A standalone managed service account (sMSA) is a domain account whose password i
 
 A group managed service account (gMSA) provides the same management simplification, but for multiple servers in the domain. A gMSA lets all instances of a service hosted on a server farm use the same service principal for mutual authentication protocols to work. When a gMSA is used as service principal, the Windows operating system again manages the account's password instead of relying on the administrator.
 
-For more information, see [group managed service accounts (gMSA) overview](/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview).
+For more information, see [group managed service accounts (gMSA) overview](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview).
 
 ## Using service accounts in Domain Services
 
@@ -67,18 +67,18 @@ As managed domains are locked down and managed by Microsoft, there are some cons
 
 - Create service accounts in custom organizational units (OU) on the managed domain.
     - You can't create a service account in the built-in *AADDC Users* or *AADDC Computers* OUs.
-    - Instead, [create a custom OU](create-ou) in the managed domain and then create service accounts in that custom OU.
+    - Instead, [create a custom OU](create-ou.md) in the managed domain and then create service accounts in that custom OU.
 - The Key Distribution Services (KDS) root key is pre-created.
     - The KDS root key is used to generate and retrieve passwords for gMSAs. In Domain Services, the KDS root is created for you.
     - You don't have privileges to create another, or view the default, KDS root key.
 
 ## Create a gMSA
 
-First, create a custom OU using the [New-ADOrganizationalUnit](/en-us/powershell/module/activedirectory/new-adorganizationalunit) cmdlet. For more information on creating and managing custom OUs, see [Custom OUs in Domain Services](create-ou).
+First, create a custom OU using the [New-ADOrganizationalUnit](https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-adorganizationalunit) cmdlet. For more information on creating and managing custom OUs, see [Custom OUs in Domain Services](create-ou.md).
 
 Tip
 
-To complete these steps to create a gMSA, [use your management VM](tutorial-create-management-vm). This management VM should already have the required AD PowerShell cmdlets and connection to the managed domain.
+To complete these steps to create a gMSA, [use your management VM](tutorial-create-management-vm.md). This management VM should already have the required AD PowerShell cmdlets and connection to the managed domain.
 
 The following example creates a custom OU named *myNewOU* in the managed domain named *aaddscontoso.com*. Use your own OU and managed domain name:
 
@@ -86,7 +86,7 @@ The following example creates a custom OU named *myNewOU* in the managed domain 
 New-ADOrganizationalUnit -Name "myNewOU" -Path "DC=aaddscontoso,DC=COM"
 ```
 
-Now create a gMSA using the [New-ADServiceAccount](/en-us/powershell/module/activedirectory/new-adserviceaccount) cmdlet. The following example parameters are defined:
+Now create a gMSA using the [New-ADServiceAccount](https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-adserviceaccount) cmdlet. The following example parameters are defined:
 
 - **-Name** is set to *WebFarmSvc*
 - **-Path** parameter specifies the custom OU for the gMSA created in the previous step.

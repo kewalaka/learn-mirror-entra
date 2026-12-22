@@ -55,7 +55,7 @@ Having a BIG-IP in front of the application enables us to overlay the service wi
 
 Note
 
-Organizations can also gain remote access to this type of application with [Microsoft Entra application proxy](/en-us/entra/identity/app-proxy).
+Organizations can also gain remote access to this type of application with [Microsoft Entra application proxy](../app-proxy/index.md).
 
 ## Scenario architecture
 
@@ -69,7 +69,7 @@ The SHA solution for this scenario is made up of:
 
 SHA for this scenario supports both SP and IdP initiated flows. The following image illustrates the SP initiated flow.
 
-![Screenshot of Secure hybrid access - SP initiated flow.](media/f5-big-ip-headers-easy-button/sp-initiated-flow.png)
+![Screenshot of Secure hybrid access - SP initiated flow.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/f5-big-ip-headers-easy-button/sp-initiated-flow.png)
 
 | Steps | Description |
 | --- | --- |
@@ -85,17 +85,17 @@ SHA for this scenario supports both SP and IdP initiated flows. The following im
 Prior BIG-IP experience isn’t necessary, but you’ll need:
 
 - A Microsoft Entra ID Free subscription or above.
-- An existing BIG-IP or [deploy a BIG-IP Virtual Edition (VE) in Azure.](../enterprise-apps/f5-bigip-deployment-guide).
+- An existing BIG-IP or [deploy a BIG-IP Virtual Edition (VE) in Azure.](../enterprise-apps/f5-bigip-deployment-guide.md).
 - Any of the following F5 BIG-IP license SKUs.
 
     - F5 BIG-IP® Best bundle.
     - F5 BIG-IP Access Policy Manager™ (APM) standalone license.
     - F5 BIG-IP Access Policy Manager™ (APM) add-on license on an existing BIG-IP F5 BIG-IP® Local Traffic Manager™ (LTM).
     - 90-day BIG-IP full feature [trial license](https://www.f5.com/trial/big-ip-trial.php).
-- User identities [synchronized](../hybrid/connect/how-to-connect-sync-whatis) from an on-premises directory to Microsoft Entra ID.
-- An account with Microsoft Entra Application Administrator [permissions](/en-us/azure/active-directory/users-groups-roles/directory-assign-admin-roles#application-administrator).
-- An [SSL Web certificate](../enterprise-apps/f5-bigip-deployment-guide#ssl-profile) for publishing services over HTTPS, or use default BIG-IP certs while testing.
-- An existing header-based application or [setup a simple IIS header app](/en-us/previous-versions/iis/6.0-sdk/ms525396%28v=vs.90%29) for testing.
+- User identities [synchronized](../hybrid/connect/how-to-connect-sync-whatis.md) from an on-premises directory to Microsoft Entra ID.
+- An account with Microsoft Entra Application Administrator [permissions](https://learn.microsoft.com/en-us/azure/active-directory/users-groups-roles/directory-assign-admin-roles#application-administrator).
+- An [SSL Web certificate](../enterprise-apps/f5-bigip-deployment-guide.md#ssl-profile) for publishing services over HTTPS, or use default BIG-IP certs while testing.
+- An existing header-based application or [setup a simple IIS header app](https://learn.microsoft.com/en-us/previous-versions/iis/6.0-sdk/ms525396%28v=vs.90%29) for testing.
 
 ## BIG-IP configuration methods
 
@@ -107,7 +107,7 @@ All example strings or values referenced throughout this guide should be replace
 
 ## Register Easy Button
 
-Before a client or service can access Microsoft Graph, it must be trusted by the [Microsoft identity platform.](../../identity-platform/quickstart-register-app)
+Before a client or service can access Microsoft Graph, it must be trusted by the [Microsoft identity platform.](../../identity-platform/quickstart-register-app.md)
 
 This first step creates a tenant app registration that's used to authorize the **Easy Button** access to Graph. Through these permissions, the BIG-IP is allowed to push the configurations required to establish a trust between a SAML SP instance for published application, and Microsoft Entra ID as the SAML IdP.
 
@@ -152,7 +152,7 @@ Some of these are global settings so can be reused for publishing more applicati
 3. Enter the **Tenant Id**, **Client ID**, and **Client Secret** you noted when registering the Easy Button client in your tenant.
 4. Confirm the BIG-IP can successfully connect to your tenant, and then select **Next**.
 
-    ![Screenshot for Configuration General and Service Account properties.](media/f5-big-ip-headers-easy-button/configuration-properties.png)
+    ![Screenshot for Configuration General and Service Account properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/f5-big-ip-headers-easy-button/configuration-properties.png)
 
 ### Service Provider
 
@@ -161,21 +161,21 @@ The Service Provider settings define the properties for the SAML SP instance of 
 1. Enter **Host**. This is the public FQDN of the application being secured.
 2. Enter **Entity ID**. This is the identifier Microsoft Entra ID will use to identify the SAML SP requesting a token.
 
-    ![Screenshot for Service Provider settings.](media/f5-big-ip-headers-easy-button/service-provider.png)
+    ![Screenshot for Service Provider settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/f5-big-ip-headers-easy-button/service-provider.png)
 
     The optional **Security Settings** specify whether Microsoft Entra ID should encrypt issued SAML assertions. Encrypting assertions between Microsoft Entra ID and the BIG-IP APM provides additional assurance that the content tokens can’t be intercepted, and personal or corporate data be compromised.
 3. From the **Assertion Decryption Private Key** list, select **Create New**.
 
-    ![Screenshot for Configure Easy Button- Create New import.](media/f5-big-ip-headers-easy-button/configure-security-create-new.png)
+    ![Screenshot for Configure Easy Button- Create New import.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/f5-big-ip-headers-easy-button/configure-security-create-new.png)
 4. Select **OK**. This opens the **Import SSL Certificate and Keys** dialog in a new tab.
 5. Select **PKCS 12 (IIS)** to import your certificate and private key. Once provisioned close the browser tab to return to the main tab.
 
-    ![Screenshot for Configure Easy Button- Import new cert.](media/f5-big-ip-headers-easy-button/import-ssl-certificates-and-keys.png)
+    ![Screenshot for Configure Easy Button- Import new cert.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/f5-big-ip-headers-easy-button/import-ssl-certificates-and-keys.png)
 6. Check **Enable Encrypted Assertion**.
 7. If you have enabled encryption, select your certificate from the **Assertion Decryption Private Key** list. This is the private key for the certificate that BIG-IP APM will use to decrypt Microsoft Entra assertions.
 8. If you have enabled encryption, select your certificate from the **Assertion Decryption Certificate** list. This is the certificate that BIG-IP will upload to Microsoft Entra ID for encrypting the issued SAML assertions.
 
-![Screenshot for Service Provider security settings.](media/f5-big-ip-headers-easy-button/service-provider-security-settings.png)
+![Screenshot for Service Provider security settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/f5-big-ip-headers-easy-button/service-provider-security-settings.png)
 
 ### Microsoft Entra ID
 
@@ -193,10 +193,10 @@ In the **Azure Configuration** page, follow these steps:
 4. Enter the certificate’s password in **Signing Key Passphrase**.
 5. Enable **Signing Option** (optional). This ensures that BIG-IP only accepts tokens and claims that are signed by Microsoft Entra ID.
 
-    ![Screenshot for Azure configuration - Add signing certificates info.](media/f5-big-ip-headers-easy-button/azure-configuration-sign-certificates.png)
+    ![Screenshot for Azure configuration - Add signing certificates info.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/f5-big-ip-headers-easy-button/azure-configuration-sign-certificates.png)
 6. **User and User Groups** are dynamically queried from your Microsoft Entra tenant and used to authorize access to the application. Add a user or group that you can use later for testing, otherwise all access is denied.
 
-    ![Screenshot for Azure configuration - Add users and groups.](media/f5-big-ip-headers-easy-button/azure-configuration-add-user-groups.png)
+    ![Screenshot for Azure configuration - Add users and groups.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/f5-big-ip-headers-easy-button/azure-configuration-add-user-groups.png)
 
 #### User Attributes & Claims
 
@@ -207,7 +207,7 @@ For this example, you can include one more attribute:
 1. Enter **Header Name** as employeeid.
 2. Enter **Source Attribute** as user.employeeid.
 
-    ![Screenshot for user attributes and claims.](media/f5-big-ip-headers-easy-button/user-attributes-claims.png)
+    ![Screenshot for user attributes and claims.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/f5-big-ip-headers-easy-button/user-attributes-claims.png)
 
 #### Additional User Attributes
 
@@ -232,7 +232,7 @@ To select a policy to be applied to the application being published:
 
 Selected policies should either have an **Include** or **Exclude** option checked. If both options are checked, the selected policy isn't enforced.
 
-![Screenshot for Conditional Access policies.](media/f5-big-ip-headers-easy-button/conditional-access-policy.png)
+![Screenshot for Conditional Access policies.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/f5-big-ip-headers-easy-button/conditional-access-policy.png)
 
 Note
 
@@ -247,7 +247,7 @@ A virtual server is a BIG-IP data plane object represented by a virtual IP addre
 3. Check **Enable Redirect Port** and then enter **Redirect Port**. It redirects incoming HTTP client traffic to HTTPS.
 4. The Client SSL Profile enables the virtual server for HTTPS, so that client connections are encrypted over TLS. Select the **Client SSL Profile** you created as part of the prerequisites or leave the default whilst testing.
 
-    ![Screenshot for Virtual server.](media/f5-big-ip-headers-easy-button/virtual-server.png)
+    ![Screenshot for Virtual server.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/f5-big-ip-headers-easy-button/virtual-server.png)
 
 ### Pool Properties
 
@@ -257,7 +257,7 @@ The **Application Pool tab** details the services behind a BIG-IP that are repre
 2. Choose the **Load Balancing Method** as `Round Robin`.
 3. For **Pool Servers** select an existing node or specify an IP and port for the server hosting the header-based application.
 
-    ![Screenshot for Application pool.](media/f5-big-ip-headers-easy-button/application-pool.png)
+    ![Screenshot for Application pool.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/f5-big-ip-headers-easy-button/application-pool.png)
 
 Our backend application sits on HTTP port 80 but obviously switch to 443 if yours is HTTPS.
 
@@ -272,7 +272,7 @@ Enabling SSO allows users to access BIG-IP published services without having to 
 - **Header Name:**`employeeid`
 - **Header Value:**`%{session.saml.last.attr.name.employeeid}`
 
-    ![Screenshot for SSO and HTTP headers.](media/f5-big-ip-headers-easy-button/sso-http-headers.png)
+    ![Screenshot for SSO and HTTP headers.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/f5-big-ip-headers-easy-button/sso-http-headers.png)
 
 Note
 
@@ -288,7 +288,7 @@ Along with this the SAML federation metadata for the published application is al
 
 If the BIG-IP webtop portal is used to access published applications then a sign-out from there would be processed by the APM to also call the Microsoft Entra sign-out endpoint. But consider a scenario where the BIG-IP webtop portal isn’t used, then the user has no way of instructing the APM to sign out. Even if the user signs-out of the application itself, the BIG-IP is technically oblivious to this. So for this reason, SP initiated sign-out needs careful consideration to ensure sessions are securely terminated when no longer required. One way of achieving this would be to add an SLO function to your applications sign out button, so that it can redirect your client to either the Microsoft Entra SAML or BIG-IP sign-out endpoint. The URL for SAML sign-out endpoint for your tenant can be found in **App Registrations &gt; Endpoints**.
 
-If making a change to the app is a no go, then consider having the BIG-IP listen for the application's sign-out call, and upon detecting the request have it trigger SLO. Refer to our [Oracle PeopleSoft SLO guidance](../enterprise-apps/f5-big-ip-oracle-peoplesoft-easy-button#peoplesoft-single-logout) for using BIG-IP irules to achieve this. More details on using BIG-IP iRules to achieve this is available in the F5 knowledge article [Configuring automatic session termination (logout) based on a URI-referenced file name](https://support.f5.com/csp/article/K42052145) and [Overview of the Logout URI Include option](https://support.f5.com/csp/article/K12056).
+If making a change to the app is a no go, then consider having the BIG-IP listen for the application's sign-out call, and upon detecting the request have it trigger SLO. Refer to our [Oracle PeopleSoft SLO guidance](../enterprise-apps/f5-big-ip-oracle-peoplesoft-easy-button.md#peoplesoft-single-logout) for using BIG-IP irules to achieve this. More details on using BIG-IP iRules to achieve this is available in the F5 knowledge article [Configuring automatic session termination (logout) based on a URI-referenced file name](https://support.f5.com/csp/article/K42052145) and [Overview of the Logout URI Include option](https://support.f5.com/csp/article/K12056).
 
 ## Summary
 

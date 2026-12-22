@@ -59,7 +59,7 @@ Note
 
 Regranting admin consent will remove any granted permissions that are not part of the default set configured by the developer.
 
-- If you know the specific permission that was revoked, you can grant it again manually using [PowerShell](/en-us/powershell/microsoftgraph/tutorial-grant-delegated-api-permissions?view=graph-powershell-1.0&amp;preserve-view=true) or the [Microsoft Graph API](/en-us/graph/permissions-grant-via-msgraph?tabs=http&amp;pivots=grant-delegated-permissions).
+- If you know the specific permission that was revoked, you can grant it again manually using [PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/tutorial-grant-delegated-api-permissions?view=graph-powershell-1.0&preserve-view=true) or the [Microsoft Graph API](https://learn.microsoft.com/en-us/graph/permissions-grant-via-msgraph?tabs=http&pivots=grant-delegated-permissions).
 - If you don't know the revoked permissions, you can use the scripts provided in this article to detect and restore revoked permissions.
 
 First, set the servicePrincipalId value in the script to the ID value for the enterprise app whose permissions you want to restore. This ID is also called the `object ID` in the Microsoft Entra admin center **Enterprise applications** page.
@@ -68,7 +68,7 @@ Then, run each script with `$ForceGrantUpdate = $false` in order to see a list o
 
 Leave `$ForceGrantUpdate` set to `$true` if you want the script to attempt to restore any revoked permissions it detects. The scripts ask for confirmation, but don't ask for individual approval for each permission that it restores.
 
-Be cautious when granting permissions to apps. To learn more on how to evaluate permissions, see [Evaluate permissions](manage-consent-requests#evaluate-a-request-for-tenant-wide-admin-consent).
+Be cautious when granting permissions to apps. To learn more on how to evaluate permissions, see [Evaluate permissions](manage-consent-requests.md#evaluate-a-request-for-tenant-wide-admin-consent).
 
 ::: zone pivot="delegated-perms"
 

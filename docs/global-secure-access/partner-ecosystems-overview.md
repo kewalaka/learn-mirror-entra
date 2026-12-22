@@ -49,7 +49,7 @@ Microsoft works with partners to deliver these categories:
 
 Available partner integrations:
 
-- [Netskope](how-to-netskope-coexistence)
+- [Netskope](how-to-netskope-coexistence.md)
 
 ## Partner coexistence offerings
 
@@ -63,10 +63,10 @@ You can choose to direct different types of traffic based on your network needs.
 
 The following partners support coexistence:
 
-- [Cisco](how-to-cisco-coexistence)
-- [Netskope](how-to-netskope-coexistence)
-- [Palo Alto Networks](how-to-palo-alto-coexistence)
-- [Zscaler](how-to-zscaler-coexistence)
+- [Cisco](how-to-cisco-coexistence.md)
+- [Netskope](how-to-netskope-coexistence.md)
+- [Palo Alto Networks](how-to-palo-alto-coexistence.md)
+- [Zscaler](how-to-zscaler-coexistence.md)
 
 ## Partner connectivity offerings
 
@@ -103,4 +103,4 @@ For organizations seeking customization according to their unique network archit
 
 ## Partner service offerings
 
-Microsoft works with many service partners. For more information, see [Find a Microsoft services partner](how-to-find-microsoft-services-partners).
+Microsoft works with many service partners. For more information, see [Find a Microsoft services partner](how-to-find-microsoft-services-partners.md).

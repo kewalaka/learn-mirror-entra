@@ -45,11 +45,11 @@ To complete this article, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
+    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
 - Security audit events enabled for your managed domain that stream data to a Log Analytics workspace.
-    - If needed, [enable security audits for Domain Services](security-audit-events).
+    - If needed, [enable security audits for Domain Services](security-audit-events.md).
 
 ## Azure Monitor Workbooks overview
 
@@ -62,7 +62,7 @@ Domain Services includes the following two workbook templates:
 - Security overview report
 - Account activity report
 
-For more information about how to edit and manage workbooks, see [Azure Monitor Workbooks overview](/en-us/azure/azure-monitor/visualize/workbooks-overview).
+For more information about how to edit and manage workbooks, see [Azure Monitor Workbooks overview](https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-overview).
 
 ## Use the security overview report workbook
 
@@ -74,21 +74,21 @@ To access the workbook template for the security overview report, complete the f
 2. Select your managed domain, such as *aaddscontoso.com*
 3. From the menu on the left-hand side, choose **Monitoring &gt; Workbooks**
 
-    ![Screenshot that highlights where to select the Security Overview Report and the Account Activity Report.](media/use-azure-monitor-workbooks/select-workbooks-in-azure-portal.png)
+    ![Screenshot that highlights where to select the Security Overview Report and the Account Activity Report.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/use-azure-monitor-workbooks/select-workbooks-in-azure-portal.png)
 4. Choose the **Security Overview Report**.
 5. From the drop-down menus at the top of the workbook, select your Azure subscription and then an Azure Monitor workspace.
 
     Choose a **Time range**, such as *Last 7 days*, as shown in the following example screenshot:
 
-    ![Select the Workbooks menu option](media/use-azure-monitor-workbooks/select-query-filters.png)
+    ![Select the Workbooks menu option](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/use-azure-monitor-workbooks/select-query-filters.png)
 
     The **Tile view** and **Chart view** options can also be changed to analyze and visualize the data as desired.
 6. To drill down into a specific event type, select the one of the **Sign-in result** cards such as *Account Locked Out*, as shown in the following example:
 
-    ![Example Security Overview Report data visualized in Azure Monitor Workbooks](media/use-azure-monitor-workbooks/example-security-overview-report.png)
+    ![Example Security Overview Report data visualized in Azure Monitor Workbooks](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/use-azure-monitor-workbooks/example-security-overview-report.png)
 7. The lower part of the security overview report below the chart then breaks down the activity type selected. You can filter by usernames involved on the right-hand side, as shown in the following example report:
 
-    [![Details of account lockouts in Azure Monitor Workbooks.](media/use-azure-monitor-workbooks/account-lockout-details-cropped.png)](media/use-azure-monitor-workbooks/account-lockout-details.png#lightbox)
+    [![Details of account lockouts in Azure Monitor Workbooks.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/use-azure-monitor-workbooks/account-lockout-details-cropped.png)](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/use-azure-monitor-workbooks/account-lockout-details.png#lightbox)
 
 ## Use the account activity report workbook
 
@@ -106,7 +106,7 @@ To access the workbook template for the account activity report, complete the fo
 
     You can filter by **Account username**, such as *felix*, as shown in the following example report:
 
-    [![Account activity report in Azure Monitor Workbooks.](media/use-azure-monitor-workbooks/account-activity-report-cropped.png)](media/use-azure-monitor-workbooks/account-activity-report.png#lightbox)
+    [![Account activity report in Azure Monitor Workbooks.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/use-azure-monitor-workbooks/account-activity-report-cropped.png)](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/use-azure-monitor-workbooks/account-activity-report.png#lightbox)
 
     The area below the chart shows individual sign-in events along with information such as the activity result and source workstation. This information can help determine repeated sources of sign-in events that may cause account lockouts or indicate a potential attack.
 
@@ -119,4 +119,4 @@ The two template workbooks provided by Domain Services are a good place to start
 1. To save a copy of one of the workbook templates, select **Edit &gt; Save as &gt; Shared reports**, then provide a name and save it.
 2. From your own copy of the template, select **Edit** to enter the edit mode. You can choose the blue **Edit** button next to any part of the report and change it.
 
-All of the charts and tables in Azure Monitor Workbooks are generated using Kusto queries. For more information on creating your own queries, see [Azure Monitor log queries](/en-us/azure/data-explorer/kusto/query/) and [Kusto queries tutorial](/en-us/azure/data-explorer/kusto/query/tutorials/learn-common-operators?pivots=azuredataexplorer).
+All of the charts and tables in Azure Monitor Workbooks are generated using Kusto queries. For more information on creating your own queries, see [Azure Monitor log queries](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/) and [Kusto queries tutorial](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/tutorials/learn-common-operators?pivots=azuredataexplorer).

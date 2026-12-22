@@ -57,8 +57,8 @@ The ideal customer for this engagement:
 
 The content of the Microsoft Entra Suite Workshop will be updated when the Zero Trust Workshop gets updated, most recommendations are aligned with the Zero Trust Security Deployment Guidance:
 
-- [Zero Trust Guidance Center](/en-us/security/zero-trust)
-- [Zero Trust deployment for technology pillars overview](/en-us/security/zero-trust/deploy/overview)
+- [Zero Trust Guidance Center](https://learn.microsoft.com/en-us/security/zero-trust)
+- [Zero Trust deployment for technology pillars overview](https://learn.microsoft.com/en-us/security/zero-trust/deploy/overview)
 
 ## Customer stakeholders
 

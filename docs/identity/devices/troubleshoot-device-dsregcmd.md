@@ -88,7 +88,7 @@ The state is displayed only when the device is Microsoft Entra joined or Microso
 - **TpmProtected**: The state is set to *YES* if the device private key is stored in a hardware Trusted Platform Module (TPM).
 - **DeviceAuthStatus**: Performs a check to determine the device's health in Microsoft Entra ID. The health statuses are:
     - *SUCCESS* if the device is present and enabled in Microsoft Entra ID.
-    - *FAILED. Device is either disabled or deleted* if the device is either disabled or deleted. For more information about this issue, see [Microsoft Entra device management FAQ](faq#why-do-my-users-see-an-error-message-saying--your-organization-has-deleted-the-device--or--your-organization-has-disabled-the-device--on-their-windows-10-11-devices).
+    - *FAILED. Device is either disabled or deleted* if the device is either disabled or deleted. For more information about this issue, see [Microsoft Entra device management FAQ](faq.md#why-do-my-users-see-an-error-message-saying--your-organization-has-deleted-the-device--or--your-organization-has-disabled-the-device--on-their-windows-10-11-devices).
     - *FAILED. ERROR* if the test was unable to run. This test requires network connectivity to Microsoft Entra ID under the system context.
 
     Note
@@ -207,7 +207,7 @@ Note
 The command must run in a user context to retrieve that user's valid status.
 
 - **AzureAdPrt**: Set the state to *YES* if a Primary Refresh Token (PRT) is present on the device for the logged-in user.
-- **AzureAdPrtUpdateTime**: Set the state to the time, in Coordinated Universal Time (UTC), when the [PRT was last updated](concept-primary-refresh-token#how-is-a-prt-renewed).
+- **AzureAdPrtUpdateTime**: Set the state to the time, in Coordinated Universal Time (UTC), when the [PRT was last updated](concept-primary-refresh-token.md#how-is-a-prt-renewed).
 - **AzureAdPrtExpiryTime**: Set the state to the time, in UTC, when the PRT is going to expire if it isn't renewed.
 - **AzureAdPrtAuthority**: The Microsoft Entra authority URL
 - **EnterprisePrt**: Set the state to *YES* if the device has a PRT from on-premises Active Directory Federation Services (AD FS). For Microsoft Entra hybrid joined devices, the device could have a PRT from both Microsoft Entra ID and on-premises Active Directory simultaneously. On-premises joined devices have only an Enterprise PRT.
@@ -231,7 +231,7 @@ The following PRT diagnostics fields were added in the Windows 10 May 2021 updat
 - **Correlation ID**: The correlation ID sent by the server for the failed PRT attempt.
 - **Endpoint URI**: The last endpoint accessed before the failure.
 - **HTTP Method**: The HTTP method used to access the endpoint.
-- **HTTP Error**: WinHttp transport error code. Get other [network error codes](/en-us/windows/win32/winhttp/error-messages).
+- **HTTP Error**: WinHttp transport error code. Get other [network error codes](https://learn.microsoft.com/en-us/windows/win32/winhttp/error-messages).
 - **HTTP Status**: The HTTP status returned by the endpoint.
 - **Server Error Code**: The error code from the server.
 - **Server Error Description**: The error message from the server.

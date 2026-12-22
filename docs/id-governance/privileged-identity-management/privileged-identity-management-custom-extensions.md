@@ -48,11 +48,11 @@ Use custom extensions to:
 
 Custom extensions support PIM for Groups, PIM for Microsoft Entra roles, and PIM for Azure resources.
 
-[![Diagram that shows the PIM custom extension architecture flow from activation request through policy evaluation to the custom extension API and external services.](media/privileged-identity-management-custom-extensions/custom-extension-architecture-flow.png)](media/privileged-identity-management-custom-extensions/custom-extension-architecture-flow.png#lightbox)
+[![Diagram that shows the PIM custom extension architecture flow from activation request through policy evaluation to the custom extension API and external services.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/custom-extension-architecture-flow.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/custom-extension-architecture-flow.png#lightbox)
 
 ## License requirements
 
-Using custom extensions with PIM requires an active Microsoft Entra ID Governance or Microsoft Entra Suite license. Microsoft Entra ID P2 alone doesn't include PIM custom extensions. For more information, see [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals).
+Using custom extensions with PIM requires an active Microsoft Entra ID Governance or Microsoft Entra Suite license. Microsoft Entra ID P2 alone doesn't include PIM custom extensions. For more information, see [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals.md).
 
 ## Prerequisites
 
@@ -85,7 +85,7 @@ The request model PIM sends depends on the resource type: Microsoft Entra group,
 
 ### Request model for PIM for Groups
 
-In the request model for PIM for groups, PIM sends a `privilegedAccessGroupAssignmentScheduleRequest` object. For the full schema, see [Create assignmentScheduleRequest](/en-us/graph/api/privilegedaccessgroup-post-assignmentschedulerequests).
+In the request model for PIM for groups, PIM sends a `privilegedAccessGroupAssignmentScheduleRequest` object. For the full schema, see [Create assignmentScheduleRequest](https://learn.microsoft.com/en-us/graph/api/privilegedaccessgroup-post-assignmentschedulerequests).
 
 ```json
 {
@@ -108,7 +108,7 @@ In the request model for PIM for groups, PIM sends a `privilegedAccessGroupAssig
 
 ### Request model for PIM for Microsoft Entra roles
 
-In the request model for PIM for Microsoft Entra roles, PIM sends a `unifiedRoleAssignmentScheduleRequest` object. For the full schema, see [Create roleAssignmentScheduleRequests](/en-us/graph/api/rbacapplication-post-roleassignmentschedulerequests).
+In the request model for PIM for Microsoft Entra roles, PIM sends a `unifiedRoleAssignmentScheduleRequest` object. For the full schema, see [Create roleAssignmentScheduleRequests](https://learn.microsoft.com/en-us/graph/api/rbacapplication-post-roleassignmentschedulerequests).
 
 ```json
 {
@@ -131,7 +131,7 @@ In the request model for PIM for Microsoft Entra roles, PIM sends a `unifiedRole
 
 ### Request model for PIM for Azure resources
 
-In the request model for PIM for Azure resources, PIM sends a role assignment schedule request object. For the full schema, see [Role Assignment Schedule Requests - Create](/en-us/rest/api/authorization/role-assignment-schedule-requests/create).
+In the request model for PIM for Azure resources, PIM sends a role assignment schedule request object. For the full schema, see [Role Assignment Schedule Requests - Create](https://learn.microsoft.com/en-us/rest/api/authorization/role-assignment-schedule-requests/create).
 
 ```json
 {
@@ -217,7 +217,7 @@ Secure communication between PIM and your custom extension REST API by registeri
 
 Your custom extension service must be backed by a Microsoft Entra ID application. PIM uses this app registration to authenticate to your custom extension endpoint and to request an access token for the API. To register a Microsoft Entra ID application, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](../../identity/role-based-access-control/permissions-reference#application-developer).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](../../identity/role-based-access-control/permissions-reference.md#application-developer).
 2. Go to **Identity** &gt; **Applications** &gt; **App registrations**.
 3. Select **New registration**.
 4. Enter a descriptive application name, for example, `Contoso PIM Custom Extension API`.
@@ -232,7 +232,7 @@ After the app is created, configure an Application ID URI. The host name in the 
 1. Open the app registration and go to **Expose an API**.
 2. Select **Set** next to **Application ID URI**.
 3. Enter a value that represents your API. The URI must end with the Application (client) ID of the app registration. For example, if your custom extension endpoint is `https://api.contoso.com/webhooks/entra-role-assignments` and the Application (client) ID is `00001111-aaaa-2222-bbbb-3333cccc4444`, set the Application ID URI to: `api://api.contoso.com/00001111-aaaa-2222-bbbb-3333cccc4444`
-4. Select **Save**. [![Screenshot of the app registration that protects the PIM custom extension API.](media/privileged-identity-management-custom-extensions/app-registration-api.png)](media/privileged-identity-management-custom-extensions/app-registration-api.png#lightbox)
+4. Select **Save**. [![Screenshot of the app registration that protects the PIM custom extension API.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/app-registration-api.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/app-registration-api.png#lightbox)
 
 Save the Application ID URI. You provide this value as the `resourceId` when you configure the custom extension in PIM.
 
@@ -321,29 +321,29 @@ A successful response returns an HTTP `201 Created` status code with the created
 
 You can also create a custom extension by using the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Go to **Identity governance** &gt; **Privileged Identity Management** &gt; **Custom Extensions**.
 3. Select **Create a custom extension**.
 4. On the **Basics** tab, enter a name and description, and select the resource type.
 5. Select **Pre-approval** or **Post-approval** as the custom extension type. A postapproval extension runs after manual approval and immediately before PIM provisions the assignment.
 
-    [![Screenshot of the Basics tab for a new PIM custom extension, including preapproval and postapproval extension types.](media/privileged-identity-management-custom-extensions/create-extension-basics.png)](media/privileged-identity-management-custom-extensions/create-extension-basics.png#lightbox)
+    [![Screenshot of the Basics tab for a new PIM custom extension, including preapproval and postapproval extension types.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/create-extension-basics.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/create-extension-basics.png#lightbox)
 6. On the **Endpoint configuration** tab, enter the target URL, timeout, and maximum retries for your custom extension endpoint.
 
-    [![Screenshot of the endpoint configuration for a PIM custom extension.](media/privileged-identity-management-custom-extensions/create-extension-endpoint.png)](media/privileged-identity-management-custom-extensions/create-extension-endpoint.png#lightbox)
+    [![Screenshot of the endpoint configuration for a PIM custom extension.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/create-extension-endpoint.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/create-extension-endpoint.png#lightbox)
 7. On the **API authentication** tab, select the application registration that secures your custom extension endpoint.
 
-    [![Screenshot of the API authentication configuration for a PIM custom extension.](media/privileged-identity-management-custom-extensions/create-extension-authentication.png)](media/privileged-identity-management-custom-extensions/create-extension-authentication.png#lightbox)
+    [![Screenshot of the API authentication configuration for a PIM custom extension.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/create-extension-authentication.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/create-extension-authentication.png#lightbox)
 8. On the **Custom attributes** tab, add the names of any extra attributes that users must provide during activation. For more information, see Custom attributes.
 
-    [![Screenshot of the custom attributes configuration for a PIM custom extension.](media/privileged-identity-management-custom-extensions/create-extension-custom-attributes.png)](media/privileged-identity-management-custom-extensions/create-extension-custom-attributes.png#lightbox)
+    [![Screenshot of the custom attributes configuration for a PIM custom extension.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/create-extension-custom-attributes.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/create-extension-custom-attributes.png#lightbox)
 9. On the **Review + create** tab, review the configuration, and select **Create**.
 
-    [![Screenshot of the review page for a new PIM custom extension.](media/privileged-identity-management-custom-extensions/create-extension-review.png)](media/privileged-identity-management-custom-extensions/create-extension-review.png#lightbox)
+    [![Screenshot of the review page for a new PIM custom extension.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/create-extension-review.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/create-extension-review.png#lightbox)
 
 After the custom extension is created, it appears in the **Custom Extensions** list.
 
-![List of custom extensions available in Privileged Identity Management after creation.](media/privileged-identity-management-custom-extensions/custom-extensions-list.png)
+![List of custom extensions available in Privileged Identity Management after creation.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/custom-extensions-list.png)
 
 ## Step 4 - Link a custom extension to PIM role settings
 
@@ -359,19 +359,19 @@ To link a custom extension to a group role, follow these steps:
 4. Select the target group and open its role management experience.
 5. Select **Settings** to view the available roles for the group.
 
-    [![Screenshot of the group role settings.](media/privileged-identity-management-custom-extensions/group-settings-roles.png)](media/privileged-identity-management-custom-extensions/group-settings-roles.png#lightbox)
+    [![Screenshot of the group role settings.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/group-settings-roles.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/group-settings-roles.png#lightbox)
 6. Select the role you want to configure, such as **Owner** or **Member**, and open the role settings.
 7. Select **Edit**.
 8. Select **Require pre-approval custom extension to activate** or **Require post-approval custom extension to activate**.
 9. Select the custom extension you want to link to this role.
 10. To call the extension and record the result without enforcing a denial or call failure, enable **Audit mode**.
 
-    [![Screenshot of group role settings with a preapproval custom extension selected.](media/privileged-identity-management-custom-extensions/configure-role-extension.png)](media/privileged-identity-management-custom-extensions/configure-role-extension.png#lightbox)
+    [![Screenshot of group role settings with a preapproval custom extension selected.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/configure-role-extension.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/configure-role-extension.png#lightbox)
 11. Select **Save** to apply the updated role settings.
 
 After you save, the role setting details page confirms the custom extension is linked.
 
-[![Screenshot of the role setting details in custom extension.](media/privileged-identity-management-custom-extensions/role-setting-details-custom-extension.png)](media/privileged-identity-management-custom-extensions/role-setting-details-custom-extension.png#lightbox)
+[![Screenshot of the role setting details in custom extension.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/role-setting-details-custom-extension.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/role-setting-details-custom-extension.png#lightbox)
 
 You can follow a similar process to link custom extensions to Azure resource roles and Microsoft Entra directory roles.
 
@@ -383,7 +383,7 @@ After you complete the configuration, verify that the custom extension works as 
 2. Go to **Privileged Identity Management** and activate the role that has the custom extension configured.
 3. Provide the required justification, ticket information, and custom attributes.
 
-    [![Screenshot of activating a role with ticket information and custom attributes.](media/privileged-identity-management-custom-extensions/activate-role-with-ticket-info.png)](media/privileged-identity-management-custom-extensions/activate-role-with-ticket-info.png#lightbox)
+    [![Screenshot of activating a role with ticket information and custom attributes.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/activate-role-with-ticket-info.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/activate-role-with-ticket-info.png#lightbox)
 4. Submit the activation request.
 5. Verify that your API endpoint receives the POST request from PIM.
 6. Confirm that PIM enforces the decision returned by your custom extension:
@@ -394,7 +394,7 @@ After you complete the configuration, verify that the custom extension works as 
 
     The following example shows an activation denied by a custom extension that validated ticket information:
 
-    [![Screenshot of a PIM activation denied because the custom extension rejected the ticket number.](media/privileged-identity-management-custom-extensions/extension-denied-activation.png)](media/privileged-identity-management-custom-extensions/extension-denied-activation.png#lightbox)
+    [![Screenshot of a PIM activation denied because the custom extension rejected the ticket number.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/extension-denied-activation.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/privileged-identity-management-custom-extensions/extension-denied-activation.png#lightbox)
 
 ## Preapproval and postapproval extensions
 

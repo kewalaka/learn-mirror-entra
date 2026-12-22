@@ -42,19 +42,19 @@ This article provides you with an overview of the **Sensitive Operations Report*
 
 To use Azure Workbooks for Microsoft Entra ID, you need:
 
-- A Microsoft Entra tenant with a [Premium P1 license](../../fundamentals/get-started-premium)
+- A Microsoft Entra tenant with a [Premium P1 license](../../fundamentals/get-started-premium.md)
 - A Log Analytics workspace *and* access to that workspace
 - The appropriate roles for Azure Monitor *and* Microsoft Entra ID
 
 ### Log Analytics workspace
 
-You must create a [Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace)*before* you can use Microsoft Entra Workbooks. several factors determine access to Log Analytics workspaces. You need the right roles for the workspace *and* the resources sending the data.
+You must create a [Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace)*before* you can use Microsoft Entra Workbooks. several factors determine access to Log Analytics workspaces. You need the right roles for the workspace *and* the resources sending the data.
 
-For more information, see [Manage access to Log Analytics workspaces](/en-us/azure/azure-monitor/logs/manage-access).
+For more information, see [Manage access to Log Analytics workspaces](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/manage-access).
 
 ### Azure Monitor roles
 
-Azure Monitor provides [two built-in roles](/en-us/azure/azure-monitor/roles-permissions-security#monitoring-reader) for viewing monitoring data and editing monitoring settings. Azure role-based access control (RBAC) also provides two Log Analytics built-in roles that grant similar access.
+Azure Monitor provides [two built-in roles](https://learn.microsoft.com/en-us/azure/azure-monitor/roles-permissions-security#monitoring-reader) for viewing monitoring data and editing monitoring settings. Azure role-based access control (RBAC) also provides two Log Analytics built-in roles that grant similar access.
 
 - **View**:
 
@@ -78,17 +78,17 @@ Read only access allows you to view Microsoft Entra ID log data inside a workboo
 
     - Security Administrator
 
-For more information on Microsoft Entra built-in roles, see [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference).
+For more information on Microsoft Entra built-in roles, see [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference.md).
 
-For more information on the Log Analytics RBAC roles, see [Azure built-in roles](/en-us/azure/role-based-access-control/built-in-roles#log-analytics-contributor).
+For more information on the Log Analytics RBAC roles, see [Azure built-in roles](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#log-analytics-contributor).
 
 ## Description
 
-![Workbook category](media/workbook-sensitive-operations-report/workbook-category.png)
+![Workbook category](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/workbook-sensitive-operations-report/workbook-category.png)
 
 This workbook identifies recent sensitive operations performed in your tenant.
 
-If your organization is new to Azure monitor workbooks, you need to integrate your Microsoft Entra sign-in and audit logs with Azure Monitor before accessing the workbook. This integration allows you to store, query, and visualize your logs using workbooks for up to two years. Only sign-in and audit events created after Azure Monitor integration are stored, so the workbook won't contain insights before that date. For more information, see [Integrate Microsoft Entra logs with Azure Monitor](howto-integrate-activity-logs-with-azure-monitor-logs).
+If your organization is new to Azure monitor workbooks, you need to integrate your Microsoft Entra sign-in and audit logs with Azure Monitor before accessing the workbook. This integration allows you to store, query, and visualize your logs using workbooks for up to two years. Only sign-in and audit events created after Azure Monitor integration are stored, so the workbook won't contain insights before that date. For more information, see [Integrate Microsoft Entra logs with Azure Monitor](howto-integrate-activity-logs-with-azure-monitor-logs.md).
 
 ## How to access the workbook
 
@@ -100,7 +100,7 @@ If your organization is new to Azure monitor workbooks, you need to integrate yo
 
 This workbook is split into four sections:
 
-![Screenshot of the workbook sections.](media/workbook-sensitive-operations-report/workbook-sections.png)
+![Screenshot of the workbook sections.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/workbook-sensitive-operations-report/workbook-sections.png)
 
 - **Modified application and service principal credentials/authentication methods** - This report flags actors who recently changed many service principal credentials, and how many of each type of service principal credentials changed.
 - **New permissions granted to service principals** - This workbook also highlights recently granted OAuth 2.0 permissions to service principals.

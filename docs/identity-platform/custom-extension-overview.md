@@ -50,7 +50,7 @@ This video provides detailed instructions on configuring Microsoft Entra custom 
 
 The following diagram depicts the sign-in flow integrated with a custom authentication extension.
 
-[![Diagram that shows a token being augmented with claims from an external source.](media/custom-extension-overview/workflow.png)](media/custom-extension-overview/workflow.png#lightbox)
+[![Diagram that shows a token being augmented with claims from an external source.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-overview/workflow.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-overview/workflow.png#lightbox)
 
 1. A user attempts to sign into an app and is redirected to the Microsoft Entra sign-in page.
 2. Once a user completes a certain step in the authentication, an **event listener** is triggered.
@@ -110,34 +110,34 @@ This section lists the custom authentication extensions events available in Micr
 
 | Event | Workforce tenant | External tenant |
 | --- | --- | --- |
-| Token issuance start | ![](media/common/yes.png) | ![](media/common/yes.png) |
-| Attribute collection start |  | ![](media/common/yes.png) |
-| Attribute collection submit |  | ![](media/common/yes.png) |
-| One time passcode send |  | ![](media/common/yes.png) |
-| Account Recovery (additional claim validation) | ![](media/common/yes.png) |  |
+| Token issuance start | ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) |
+| Attribute collection start |  | ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) |
+| Attribute collection submit |  | ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) |
+| One time passcode send |  | ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) |
+| Account Recovery (additional claim validation) | ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) |  |
 
 ### Token issuance start
 
-The token issuance start event, **OnTokenIssuanceStart** is triggered when a token is about to be issued to an application. It is an event type set up within a [custom claims provider](custom-claims-provider-overview). The custom claims provider is a custom authentication extension that calls a REST API to fetch claims from external systems. A custom claims provider maps claims from external systems into tokens and can be assigned to one or many applications in your directory.
+The token issuance start event, **OnTokenIssuanceStart** is triggered when a token is about to be issued to an application. It is an event type set up within a [custom claims provider](custom-claims-provider-overview.md). The custom claims provider is a custom authentication extension that calls a REST API to fetch claims from external systems. A custom claims provider maps claims from external systems into tokens and can be assigned to one or many applications in your directory.
 
 ### Attribute collection start
 
-[Attribute collection start](custom-extension-attribute-collection) events can be used with custom authentication extensions to add logic before attributes are collected from a user. The **OnAttributeCollectionStart** event occurs at the beginning of the attribute collection step, before the attribute collection page renders. It lets you add actions such as prefilling values and displaying a blocking error.
+[Attribute collection start](custom-extension-attribute-collection.md) events can be used with custom authentication extensions to add logic before attributes are collected from a user. The **OnAttributeCollectionStart** event occurs at the beginning of the attribute collection step, before the attribute collection page renders. It lets you add actions such as prefilling values and displaying a blocking error.
 
 ### Attribute collection submit
 
-[Attribute collection submit](custom-extension-attribute-collection) events can be used with custom authentication extensions to add logic after attributes are collected from a user. The **OnAttributeCollectionSubmit** event triggers after the user enters and submits attributes, allowing you to add actions like validating entries or modifying attributes.
+[Attribute collection submit](custom-extension-attribute-collection.md) events can be used with custom authentication extensions to add logic after attributes are collected from a user. The **OnAttributeCollectionSubmit** event triggers after the user enters and submits attributes, allowing you to add actions like validating entries or modifying attributes.
 
 ### One time passcode send
 
-The **OnOtpSend** event is triggered when a one time passcode email is activated. It allows you to [call a REST API to use your own email provider](custom-extension-email-otp-get-started). This event can be used to send customized emails to users who sign up with email address, sign in with email one-time passcode (Email OTP), reset their password using Email OTP, or use Email OTP for multifactor authentication (MFA).
+The **OnOtpSend** event is triggered when a one time passcode email is activated. It allows you to [call a REST API to use your own email provider](custom-extension-email-otp-get-started.md). This event can be used to send customized emails to users who sign up with email address, sign in with email one-time passcode (Email OTP), reset their password using Email OTP, or use Email OTP for multifactor authentication (MFA).
 
 When the **OnOtpSend** event is activated, Microsoft Entra sends a one-time passcode to the specified REST API you own. The REST API then uses your chosen email provider, such as Azure Communication Service or SendGrid, to send the one-time passcode with your custom email template, from address, and email subject, while also supporting localization.
 
 ### Account Recovery (additional claim validation)
 
-The **OnVerifiedIdClaimValidation** event is triggered during [account recovery](../identity/authentication/concept-account-recovery-overview) when a user presents Verified ID claims to re-establish their identity. The primary reason to use a custom authentication extension for account recovery is to confirm that the person requesting recovery is an actual employee, not just a valid human. When a user presents their Verified ID, Microsoft Entra passes the claims from the credential to your custom authentication extension. Your REST API can then compare those claims against an authoritative data source, such as an HR system or employee records database, and return a pass or fail decision.
+The **OnVerifiedIdClaimValidation** event is triggered during [account recovery](../identity/authentication/concept-account-recovery-overview.md) when a user presents Verified ID claims to re-establish their identity. The primary reason to use a custom authentication extension for account recovery is to confirm that the person requesting recovery is an actual employee, not just a valid human. When a user presents their Verified ID, Microsoft Entra passes the claims from the credential to your custom authentication extension. Your REST API can then compare those claims against an authoritative data source, such as an HR system or employee records database, and return a pass or fail decision.
 
 When you move an account recovery profile from Eval mode to Production mode, we highly recommend using a custom authentication extension. The built-in first name and last name matching isn't reliable enough for larger user groups and should only be used for a very small set of users.
 
-For more information, see [Create a custom authentication extension for account recovery claim validation](tutorial-custom-authentication-extension-account-recovery). Only one custom authentication extension per tenant is allowed for this event type.
+For more information, see [Create a custom authentication extension for account recovery claim validation](tutorial-custom-authentication-extension-account-recovery.md). Only one custom authentication extension per tenant is allowed for this event type.

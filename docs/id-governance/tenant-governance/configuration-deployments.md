@@ -39,11 +39,11 @@ Use deployments to roll out approved settings, establish a known-good configurat
 
 The deployment list shows the source template, target tenant, and status for each deployment.
 
-[![Screenshot of configuration deployments with source templates, target tenants, and statuses.](../media/tenant-governance-configuration-management/configuration-deployments.png)](../media/tenant-governance-configuration-management/configuration-deployments.png#lightbox)
+[![Screenshot of configuration deployments with source templates, target tenants, and statuses.](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/configuration-deployments.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/configuration-deployments.png#lightbox)
 
 ## Supported resources
 
-For the list of supported resources for configuration deployments, see [Supported resources for remediation and applyOnce (preview)](/en-us/graph/utcm-remediation-applyonce-resources).
+For the list of supported resources for configuration deployments, see [Supported resources for remediation and applyOnce (preview)](https://learn.microsoft.com/en-us/graph/utcm-remediation-applyonce-resources).
 
 ## Baseline and target tenant
 
@@ -68,7 +68,7 @@ Don't treat a failed or partially successful deployment as proof that no setting
 
 The following details view illustrates a partially successful deployment and its baseline version.
 
-[![Screenshot of deployment details with the template version and a partial-success status.](../media/tenant-governance-configuration-management/configuration-deployment-details.png)](../media/tenant-governance-configuration-management/configuration-deployment-details.png#lightbox)
+[![Screenshot of deployment details with the template version and a partial-success status.](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/configuration-deployment-details.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/configuration-deployment-details.png#lightbox)
 
 ## Validate after deployment
 

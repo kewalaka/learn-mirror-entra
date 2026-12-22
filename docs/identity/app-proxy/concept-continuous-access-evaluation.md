@@ -99,11 +99,11 @@ Ensure that the account or app calling Microsoft Graph has permission to update 
 
 You can also disable CAE for Application Proxy in the Microsoft Entra admin center.
 
-[![Screenshot of the Disable continuous access evaluation checkbox on the Advanced tab of the Add your own on-premises application page in the Microsoft Entra admin center.](media/concept-continuous-access-evaluation/disable-continuous-access-evaluation.png)](media/concept-continuous-access-evaluation/disable-continuous-access-evaluation.png#lightbox)
+[![Screenshot of the Disable continuous access evaluation checkbox on the Advanced tab of the Add your own on-premises application page in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/concept-continuous-access-evaluation/disable-continuous-access-evaluation.png)](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/concept-continuous-access-evaluation/disable-continuous-access-evaluation.png#lightbox)
 
 ### Disable CAE for the entire tenant
 
-Microsoft Entra ID Conditional Access controls tenant-wide CAE behavior. By default, CAE is enabled for all applications that support it. To disable CAE for all services, update your Conditional Access configuration. For steps, see [Enable or disable CAE](/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation#enable-or-disable-cae).
+Microsoft Entra ID Conditional Access controls tenant-wide CAE behavior. By default, CAE is enabled for all applications that support it. To disable CAE for all services, update your Conditional Access configuration. For steps, see [Enable or disable CAE](../conditional-access/concept-continuous-access-evaluation.md#enable-or-disable-cae).
 
 Note
 
@@ -111,4 +111,4 @@ CAE is opportunistic unless you enable Strict Enforcement in Conditional Access 
 
 ## Known limitations
 
-For detailed information about known issues and limitations, see the [Application Proxy FAQ](/en-us/entra/identity/app-proxy/application-proxy-faq).
+For detailed information about known issues and limitations, see the [Application Proxy FAQ](application-proxy-faq.md).

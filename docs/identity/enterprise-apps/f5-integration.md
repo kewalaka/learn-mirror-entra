@@ -49,24 +49,24 @@ SHA enables organizations to continue using investments in F5 network and applic
 When Microsoft Entra ID preauthenticates access to BIG-IP published services, there are many benefits:
 
 - Password-less authentication with:
-    - [Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/)
+    - [Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/)
     - [Microsoft Authenticator](https://support.microsoft.com/account-billing/download-and-install-the-microsoft-authenticator-app-351498fc-850a-45da-b7b6-27e523b8702a)
-    - [Fast Identity Online (FIDO) keys](../authentication/howto-authentication-passwordless-security-key)
-    - [Certificate-based authentication](../authentication/concept-certificate-based-authentication)
+    - [Fast Identity Online (FIDO) keys](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-security-key)
+    - [Certificate-based authentication](../authentication/concept-certificate-based-authentication.md)
 
 Other benefits include:
 
 - One control plane to govern identity and access
     - The [Microsoft Entra admin center](https://entra.microsoft.com)
-- Preemptive [Conditional Access](../conditional-access/overview)
-- [Microsoft Entra multifactor authentication](../authentication/concept-mfa-howitworks)
+- Preemptive [Conditional Access](../conditional-access/overview.md)
+- [Microsoft Entra multifactor authentication](../authentication/concept-mfa-howitworks.md)
 - Adaptive protection through user and session risk profiling
-    - [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection)
-- [Self-service password reset (SSPR)](../authentication/tutorial-enable-sspr)
+    - [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection.md)
+- [Self-service password reset (SSPR)](../authentication/tutorial-enable-sspr.md)
 - Entitlement management for governed guest access
-    - [Partner collaboration](../../id-governance/entitlement-management-external-users)
+    - [Partner collaboration](../../id-governance/entitlement-management-external-users.md)
 - App discovery and control
-    - [Defender for Cloud Apps](/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps)
+    - [Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps)
 - Threat monitoring and analytics with [Microsoft Sentinel](https://azure.microsoft.com/services/azure-sentinel/)
 
 ## Scenario description
@@ -82,9 +82,9 @@ BIG-IP Local Traffic Manager (LTM) is for secure service publishing, while an Ac
 With integration, you achieve the protocol transition to secure legacy, or other integrated services, with controls such as:
 
 - [Passwordless authentication](https://www.microsoft.com/security/business/identity/passwordless)
-- [Conditional Access](../conditional-access/overview)
+- [Conditional Access](../conditional-access/overview.md)
 
-In the scenario, a BIG-IP is a reverse proxy that hands off service preauthentication and authorization to Microsoft Entra ID. The integration is based on a standard federation trust between the APM and Microsoft Entra ID. This scenario is common with SHA. Learn more: [Configure F5 BIG-IP SSL-VPN for Microsoft Entra SSO](f5-passwordless-vpn). With SHA you can secure Security Assertion Markup Language (SAML), Open Authorization (OAuth), and OpenID Connect (OIDC) resources.
+In the scenario, a BIG-IP is a reverse proxy that hands off service preauthentication and authorization to Microsoft Entra ID. The integration is based on a standard federation trust between the APM and Microsoft Entra ID. This scenario is common with SHA. Learn more: [Configure F5 BIG-IP SSL-VPN for Microsoft Entra SSO](f5-passwordless-vpn.md). With SHA you can secure Security Assertion Markup Language (SAML), Open Authorization (OAuth), and OpenID Connect (OIDC) resources.
 
 Note
 
@@ -92,13 +92,13 @@ When used for local and remote access, a BIG-IP can be a choke point for Zero Tr
 
 The following diagram illustrates the front-end preauthentication exchange between a user, a BIG-IP, and Microsoft Entra ID, in a service provider (SP) initiated flow. It then shows subsequent APM session enrichment, and SSO to individual back-end services.
 
-![Diagram of integration architecture.](media/f5-integration/integration-flow-diagram.png)
+![Diagram of integration architecture.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-integration/integration-flow-diagram.png)
 
 1. Users select an application icon in the portal, resolving URL to the SAML SP (BIG-IP)
 2. BIG-IP redirects the user to the SAML identity provider (IdP), Microsoft Entra ID, for preauthentication
-3. Microsoft Entra ID processes Conditional Access policies and [session controls](../conditional-access/concept-conditional-access-session) for authorization
+3. Microsoft Entra ID processes Conditional Access policies and [session controls](../conditional-access/concept-conditional-access-session.md) for authorization
 4. Users return to BIG-IP, and present the SAML claims issued by Microsoft Entra ID
-5. BIG-IP requests session information for [SSO](../hybrid/connect/how-to-connect-sso) and [role-based access control (RBAC)](/en-us/azure/role-based-access-control/overview) to the published service
+5. BIG-IP requests session information for [SSO](../hybrid/connect/how-to-connect-sso.md) and [role-based access control (RBAC)](https://learn.microsoft.com/en-us/azure/role-based-access-control/overview) to the published service
 6. BIG-IP forwards the client request to the back-end service
 
 ## User experience
@@ -109,18 +109,18 @@ Users can find their BIG-IP published services in the [My Apps portal](https://s
 
 Users access the My Apps portal to find BIG-IP published services and to manage their account properties. See the gallery and page in the following graphic.
 
-![Screenshot of woodgrove my apps page.](media/f5-integration/woodgrove-app-gallery.png)
+![Screenshot of woodgrove my apps page.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-integration/woodgrove-app-gallery.png)
 
 ## Insights and analytics
 
 You can monitor deployed BIG-IP instances to ensure published services are highly available, at an SHA level and operationally.
 
-There are several options to log events locally, or remotely through a Security Information and Event Management (SIEM) solution, which enables storage and telemetry processing. To monitor Microsoft Entra ID and SHA activity, you can use [Azure Monitor](/en-us/azure/azure-monitor/overview) and [Microsoft Sentinel](/en-us/azure/sentinel/overview), together:
+There are several options to log events locally, or remotely through a Security Information and Event Management (SIEM) solution, which enables storage and telemetry processing. To monitor Microsoft Entra ID and SHA activity, you can use [Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) and [Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/overview), together:
 
 - Overview of your organization, potentially across multiple clouds, and on-premises locations, including BIG-IP infrastructure
 - One control plane with view of signals, avoiding reliance on complex, and disparate tools
 
-    ![Diagram of the monitoring flow.](media/f5-integration/sentinel.png)
+    ![Diagram of the monitoring flow.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-integration/sentinel.png)
 
 ## Integration prerequisites
 
@@ -146,7 +146,7 @@ Integrating an F5 BIG-IP with Microsoft Entra ID for SHA has the following prere
 - Microsoft Entra ID licensing:
 
     - An [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) has minimum core requirements for SHA with password-less authentication
-    - A [Premium subscription](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing) has [Conditional Access](../conditional-access/overview), [multifactor authentication](../authentication/concept-mfa-howitworks), and [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection)
+    - A [Premium subscription](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing) has [Conditional Access](../conditional-access/overview.md), [multifactor authentication](../authentication/concept-mfa-howitworks.md), and [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection.md)
 
 ## Configuration scenarios
 
@@ -158,11 +158,11 @@ The advanced approach is a flexible way to implement SHA. You manually create al
 
 Advanced configuration tutorials:
 
-- [F5 BIG-IP in Azure deployment walk-through](f5-bigip-deployment-guide)
-- [F5 BIG-IP SSL-VPN with Microsoft Entra SHA](f5-passwordless-vpn)
-- [F5 BIG-IP APM and Microsoft Entra SSO to Kerberos applications](f5-big-ip-kerberos-advanced)
-- [F5 BIG-IP APM and Microsoft Entra SSO to header-based applications](f5-big-ip-header-advanced)
-- [F5 BIG-IP APM and Microsoft Entra SSO to forms-based applications](f5-big-ip-forms-advanced)
+- [F5 BIG-IP in Azure deployment walk-through](f5-bigip-deployment-guide.md)
+- [F5 BIG-IP SSL-VPN with Microsoft Entra SHA](f5-passwordless-vpn.md)
+- [F5 BIG-IP APM and Microsoft Entra SSO to Kerberos applications](f5-big-ip-kerberos-advanced.md)
+- [F5 BIG-IP APM and Microsoft Entra SSO to header-based applications](f5-big-ip-header-advanced.md)
+- [F5 BIG-IP APM and Microsoft Entra SSO to forms-based applications](f5-big-ip-forms-advanced.md)
 
 ### Guided Configuration and Easy Button templates
 
@@ -172,16 +172,16 @@ Guided Configuration version 16.x has the Easy Button feature. Administrators do
 
 Tutorials for using Easy Button templates, F5 BIG-IP Easy Button for SSO to:
 
-- [Kerberos applications](f5-big-ip-kerberos-easy-button)
-- [Header-based applications](f5-big-ip-headers-easy-button)
-- [Header-based and Lightweight Directory Access Protocol (LDAP) applications](f5-big-ip-ldap-header-easybutton)
-- [Oracle Enterprise Business Suite (EBS)](f5-big-ip-oracle-enterprise-business-suite-easy-button)
-- [Oracle JD Edwards](f5-big-ip-oracle-jde-easy-button)
-- [Oracle PeopleSoft](f5-big-ip-oracle-peoplesoft-easy-button)
-- [SAP Enterprise Resource Planning (ERP)](f5-big-ip-sap-erp-easy-button)
+- [Kerberos applications](f5-big-ip-kerberos-easy-button.md)
+- [Header-based applications](f5-big-ip-headers-easy-button.md)
+- [Header-based and Lightweight Directory Access Protocol (LDAP) applications](f5-big-ip-ldap-header-easybutton.md)
+- [Oracle Enterprise Business Suite (EBS)](f5-big-ip-oracle-enterprise-business-suite-easy-button.md)
+- [Oracle JD Edwards](f5-big-ip-oracle-jde-easy-button.md)
+- [Oracle PeopleSoft](f5-big-ip-oracle-peoplesoft-easy-button.md)
+- [SAP Enterprise Resource Planning (ERP)](f5-big-ip-sap-erp-easy-button.md)
 
 ## Microsoft Entra B2B guest access
 
 Microsoft Entra B2B guest access to SHA-protected applications is possible, but might require steps not in the tutorials. One example is Kerberos SSO, when a BIG-IP performs kerberos constrained delegation (KCD) to obtain a service ticket from domain controllers. Without a local representation of a local guest user, a domain controller doesn't honor the request because there's no user. To support this scenario, ensure external identities are flowed down from your Microsoft Entra tenant to the directory used by the application.
 
-Learn more: [Grant B2B users in Microsoft Entra ID access to your on-premises applications](../../external-id/hybrid-cloud-to-on-premises)
+Learn more: [Grant B2B users in Microsoft Entra ID access to your on-premises applications](../../external-id/hybrid-cloud-to-on-premises.md)

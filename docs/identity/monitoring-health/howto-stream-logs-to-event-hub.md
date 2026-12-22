@@ -42,13 +42,13 @@ This article shows how you can stream your logs to an event hub, to integrate wi
 ## Prerequisites
 
 - An Azure subscription. If you don't have an Azure subscription, you can [sign up for a free trial](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- An **Azure event hub** that is already set up. Learn how to [create an event hub](/en-us/azure/event-hubs/event-hubs-create).
-- [Security Administrator](../role-based-access-control/permissions-reference#security-administrator) access to create general diagnostic settings for the Microsoft Entra tenant.
-- [Attribute Log Administrator](../role-based-access-control/permissions-reference#attribute-log-administrator) access to create diagnostic settings for [custom security attribute](../../fundamentals/custom-security-attributes-overview) logs.
+- An **Azure event hub** that is already set up. Learn how to [create an event hub](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-create).
+- [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator) access to create general diagnostic settings for the Microsoft Entra tenant.
+- [Attribute Log Administrator](../role-based-access-control/permissions-reference.md#attribute-log-administrator) access to create diagnostic settings for [custom security attribute](../../fundamentals/custom-security-attributes-overview.md) logs.
 
 ## Stream logs to an event hub
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Diagnostic settings**. You can also select **Export Settings** from either the **Audit Logs** or **Sign-ins** page.
 3. Select **+ Add diagnostic setting** to create a new integration or select **Edit setting** for an existing integration.
 4. Enter a **Diagnostic setting name**. If you're editing an existing integration, you can't change the name.
@@ -70,14 +70,14 @@ To use this feature, you need the [Splunk Add-on for Microsoft Cloud Services](h
 
 1. Open your Splunk instance and select **Data Summary**.
 
-    ![The &quot;Data Summary&quot; button](media/howto-stream-logs-to-event-hub/datasummary.png)
+    ![The &quot;Data Summary&quot; button](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-stream-logs-to-event-hub/datasummary.png)
 2. Select the **Sourcetypes** tab, and then select **mscs:azure:eventhub**
 
-    ![The Data Summary Sourcetypes tab](media/howto-stream-logs-to-event-hub/source-eventhub.png)
+    ![The Data Summary Sourcetypes tab](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-stream-logs-to-event-hub/source-eventhub.png)
 
 Append **body.records.category=AuditLogs** to the search. The Microsoft Entra activity logs are shown in the following figure:
 
-![Activity logs](media/howto-stream-logs-to-event-hub/activity-logs.png)
+![Activity logs](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-stream-logs-to-event-hub/activity-logs.png)
 
 If you can't install an add-on in your Splunk instance (for example, if you're using a proxy or running on Splunk Cloud), you can forward these events to the Splunk HTTP Event Collector. To do so, use this [Azure function](https://github.com/splunk/azure-functions-splunk), which is triggered by new messages in the event hub.
 
@@ -89,7 +89,7 @@ To use this feature, you need a SumoLogic single sign-on enabled subscription.
 1. Configure your SumoLogic instance to [collect logs for Microsoft Entra ID](https://help.sumologic.com/docs/integrations/microsoft-azure/active-directory-azure#collecting-logs-for-azure-active-directory).
 2. [Install the Microsoft Entra SumoLogic app](https://help.sumologic.com/docs/integrations/microsoft-azure/active-directory-azure#viewing-azure-active-directory-dashboards) to use the preconfigured dashboards that provide real-time analysis of your environment.
 
-    ![Dashboard](media/howto-stream-logs-to-event-hub/overview-dashboard.png)
+    ![Dashboard](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-stream-logs-to-event-hub/overview-dashboard.png)
 
 # [ArcSight](#tab/ArcSight)
 To use this feature, you need a configured instance of ArcSight Syslog NG Daemon SmartConnector (SmartConnector) or ArcSight Load Balancer. If the events are sent to ArcSight Load Balancer, they're sent to the SmartConnector by the Load Balancer.
@@ -117,7 +117,7 @@ Download and open the [configuration guide for ArcSight SmartConnector for Azure
 
 ## Activity log integration options and considerations
 
-If your current SIEM isn't supported in Azure Monitor diagnostics yet, you can set up **custom tooling** by using the Event Hubs API. To learn more, see the [Getting started receiving messages from an event hub](/en-us/azure/event-hubs/event-hubs-dotnet-standard-getstarted-send).
+If your current SIEM isn't supported in Azure Monitor diagnostics yet, you can set up **custom tooling** by using the Event Hubs API. To learn more, see the [Getting started receiving messages from an event hub](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-dotnet-standard-getstarted-send).
 
 **IBM QRadar** is another option for integrating with Microsoft Entra activity logs. The DSM and Azure Event Hubs Protocol are available for download at [IBM support](https://www.ibm.com/support). For more information about integration with Azure, go to the [IBM QRadar Security Intelligence Platform 7.3.0](https://www.ibm.com/support/knowledgecenter/SS42VS_DSM/c_dsm_guide_microsoft_azure_overview.html?cp=SS42VS_7.3.0) site.
 

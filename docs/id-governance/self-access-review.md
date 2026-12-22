@@ -48,7 +48,7 @@ There could be delays in receiving email, and in some cases it could take up to 
 
 1. Look for an email from Microsoft that asks you to review access. Here's an example email message.
 
-    ![Screenshot that shows an example email from Microsoft that asks you to review access to a group.](media/self-access-review/access-review-email-preview.png)
+    ![Screenshot that shows an example email from Microsoft that asks you to review access to a group.](https://learn.microsoft.com/en-us/entra/id-governance/media/self-access-review/access-review-email-preview.png)
 2. Select **Review access** to open the access review.
 3. Continue in the section **Perform the access review**.
 
@@ -59,7 +59,7 @@ You can also view your pending access reviews by using your browser to open **My
 1. Sign in to [My Access](https://myaccess.microsoft.com/).
 2. On the menu on the left, select **Access reviews** to see a list of pending access reviews assigned to you.
 
-    ![Screenshot that shows Access reviews on the menu.](media/self-access-review/access-review-menu.png)
+    ![Screenshot that shows Access reviews on the menu.](https://learn.microsoft.com/en-us/entra/id-governance/media/self-access-review/access-review-menu.png)
 
 ## Do the access review
 
@@ -71,16 +71,16 @@ You can also view your pending access reviews by using your browser to open **My
     - **Progress**: The number of users reviewed out of the total number of users who are part of this access review.
 2. Select the name of an access review to get started.
 
-    ![Screenshot that shows a pending access reviews list for apps and groups.](media/self-access-review/access-reviews-list-preview.png)
+    ![Screenshot that shows a pending access reviews list for apps and groups.](https://learn.microsoft.com/en-us/entra/id-governance/media/self-access-review/access-reviews-list-preview.png)
 3. Review your access and decide if you still need access.
 
-    If the request is to review access for others, the page looks different. For more information, see [Review access to groups or applications](perform-access-review).
+    If the request is to review access for others, the page looks different. For more information, see [Review access to groups or applications](perform-access-review.md).
 
-    ![Screenshot that shows an open access review that asks if you still need access to a group.](media/self-access-review/review-access-preview.png)
+    ![Screenshot that shows an open access review that asks if you still need access to a group.](https://learn.microsoft.com/en-us/entra/id-governance/media/self-access-review/review-access-preview.png)
 4. Select **Yes** to keep your access, or select **No** to remove your access.
 5. If you select **Yes**, you might need to specify a justification in the **Reason** box.
 
-    ![Screenshot that shows selecting Yes to keep access to a group.](media/self-access-review/review-access-yes-preview.png)
+    ![Screenshot that shows selecting Yes to keep access to a group.](https://learn.microsoft.com/en-us/entra/id-governance/media/self-access-review/review-access-yes-preview.png)
 6. Select **Submit**.
 
     Your selection is submitted, and you're returned to the **My Access** page.

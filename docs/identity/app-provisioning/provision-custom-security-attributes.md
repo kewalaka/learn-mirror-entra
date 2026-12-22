@@ -36,22 +36,22 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Custom security attribute provisioning enables customers to set custom security attributes automatically using Microsoft Entra inbound provisioning capabilities. With this feature, you can source values for custom security attributes from authoritative sources, such as those from HR systems. Custom security attribute provisioning supports the following sources: Workday, SAP SuccessFactors, and other integrated HR systems that use API-driven provisioning. The provisioning target is your Microsoft Entra ID tenant.
 
-![Diagram of custom security attributes architecture.](media/provision-custom-security-attributes/about-custom-security-attributes.png)
+![Diagram of custom security attributes architecture.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/about-custom-security-attributes.png)
 
 ## Custom security attributes
 
-Custom security attributes in Microsoft Entra ID are business-specific attributes (key value pairs) that you can define and assign to Microsoft Entra objects. These attributes can be used to store information, categorize objects, or enforce fine-tuned access control over specific Azure resources. To learn more about custom security attributes, see [What are custom security attributes in Microsoft Entra ID?](../../fundamentals/custom-security-attributes-overview).
+Custom security attributes in Microsoft Entra ID are business-specific attributes (key value pairs) that you can define and assign to Microsoft Entra objects. These attributes can be used to store information, categorize objects, or enforce fine-tuned access control over specific Azure resources. To learn more about custom security attributes, see [What are custom security attributes in Microsoft Entra ID?](../../fundamentals/custom-security-attributes-overview.md).
 
 ## Prerequisites
 
 To provision custom security attributes, you must meet the following prerequisites:
 
 - A Microsoft Entra ID Premium P1 license to configure one of the following inbound provisioning apps:
-    - [Workday to Microsoft Entra ID user provisioning](../saas-apps/workday-inbound-cloud-only-tutorial)
-    - [SAP SuccessFactors to Microsoft Entra ID user provisioning](../saas-apps/sap-successfactors-inbound-provisioning-cloud-only-tutorial)
-    - [API-driven provisioning to Microsoft Entra ID](inbound-provisioning-api-configure-app)
-- Active custom security attributes in your tenant for discovery during the attribute mapping process. Before using this feature, you must [create custom security attribute sets](../../fundamentals/custom-security-attributes-add) in your Microsoft Entra ID tenant. The provisioning service supports setting single free-form and predefined values for custom security attributes of type `String`, `Integer`, and `Boolean`.
-- To configure custom security attributes in the attribute mapping of your inbound provisioning app, sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a user who is assigned the Microsoft Entra roles of [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) and [Attribute Provisioning Administrator](../role-based-access-control/permissions-reference#attribute-provisioning-administrator):
+    - [Workday to Microsoft Entra ID user provisioning](../saas-apps/workday-inbound-cloud-only-tutorial.md)
+    - [SAP SuccessFactors to Microsoft Entra ID user provisioning](../saas-apps/sap-successfactors-inbound-provisioning-cloud-only-tutorial.md)
+    - [API-driven provisioning to Microsoft Entra ID](inbound-provisioning-api-configure-app.md)
+- Active custom security attributes in your tenant for discovery during the attribute mapping process. Before using this feature, you must [create custom security attribute sets](../../fundamentals/custom-security-attributes-add.md) in your Microsoft Entra ID tenant. The provisioning service supports setting single free-form and predefined values for custom security attributes of type `String`, `Integer`, and `Boolean`.
+- To configure custom security attributes in the attribute mapping of your inbound provisioning app, sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a user who is assigned the Microsoft Entra roles of [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) and [Attribute Provisioning Administrator](../role-based-access-control/permissions-reference.md#attribute-provisioning-administrator):
     - **Application Administrator** is required to create and update the provisioning app.
     - **Attribute Provisioning Administrator** is required to add or remove custom security attributes in the attribute mapping section of the provisioning app.
 
@@ -59,11 +59,11 @@ To provision custom security attributes, you must meet the following prerequisit
 
 - Provisioning multi-valued custom security attributes isn't supported.
 - Provisioning deactivated custom security attributes isn't supported.
-- With the [Attribute Log Reader](../role-based-access-control/permissions-reference#attribute-log-reader) role, you can't view the custom security attribute value in the provisioning logs.
+- With the [Attribute Log Reader](../role-based-access-control/permissions-reference.md#attribute-log-reader) role, you can't view the custom security attribute value in the provisioning logs.
 
 ## Configuring your provisioning app with custom security attributes
 
-Before you begin, [follow these steps](../../fundamentals/custom-security-attributes-add) to add custom security attributes in your Microsoft Entra ID tenant and map custom security attributes in your inbound provisioning app.
+Before you begin, [follow these steps](../../fundamentals/custom-security-attributes-add.md) to add custom security attributes in your Microsoft Entra ID tenant and map custom security attributes in your inbound provisioning app.
 
 ### Define custom security attributes in your Microsoft Entra ID tenant
 
@@ -78,29 +78,29 @@ This example includes custom security attributes that you could add to your tena
 - IsRehire (Boolean)
 - EmployeeLevel (Integer)
 
-[![Screenshot of custom security active attributes.](media/provision-custom-security-attributes/active-attributes.png)](media/provision-custom-security-attributes/active-attributes-expanded.png#lightbox)
+[![Screenshot of custom security active attributes.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/active-attributes.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/active-attributes-expanded.png#lightbox)
 
 ### Map custom security attributes in your inbound provisioning app
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a user who has both [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) and [Attribute Provisioning Administrator](../role-based-access-control/permissions-reference#attribute-provisioning-administrator) role permissions.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a user who has both [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) and [Attribute Provisioning Administrator](../role-based-access-control/permissions-reference.md#attribute-provisioning-administrator) role permissions.
 2. Go to **Enterprise Applications**, then open your inbound provisioning app.
 3. Open the **Provisioning** screen.
 
-    ![Screenshot of the provisioning Overview screen.](media/provision-custom-security-attributes/provisioning-overview.png)
+    ![Screenshot of the provisioning Overview screen.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/provisioning-overview.png)
 
     Note
 
     This guidance displays screen captures of API-driven provisioning to Microsoft Entra ID. If you’re using Workday or SuccessFactors provisioning apps, then you'll see Workday and SuccessFactors related attributes and configurations.
 4. Select **Edit provisioning**.
 
-    ![Screenshot of the Edit provisioning screen.](media/provision-custom-security-attributes/edit-provisioning.png)
+    ![Screenshot of the Edit provisioning screen.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/edit-provisioning.png)
 5. Select **Attribute mapping** to open the attribute mapping screen.
 
-    ![Screenshot of the attribute mapping screen.](media/provision-custom-security-attributes/attribute-mapping.png)
+    ![Screenshot of the attribute mapping screen.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/attribute-mapping.png)
 6. Define source attributes that you want to store sensitive HR data, then select the **Advanced Options** dropdown to open the attribute list.
 7. Select **Edit attribute list for API** to identify those attributes that you want to test.
 
-    ![Screenshot of the Edit attribute list for API screen.](media/provision-custom-security-attributes/show-advanced-options.png)
+    ![Screenshot of the Edit attribute list for API screen.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/show-advanced-options.png)
 
     - Test custom security attributes provisioning with the *Inbound Provisioning* API by defining a SCIM schema namespace: `urn:ietf:params:scim:schemas:extension:microsoft:entra:csa`. Be sure to include the following attributes:
 
@@ -111,7 +111,7 @@ This example includes custom security attributes that you could add to your tena
         - `urn:ietf:params:scim:schemas:extension:microsoft:entra:csa:isRehire`
         - `urn:ietf:params:scim:schemas:extension:microsoft:entra:csa:EmployeeLevel`
 
-    ![Screenshot of the SCIM schema namespace option.](media/provision-custom-security-attributes/attributes-to-test.png)
+    ![Screenshot of the SCIM schema namespace option.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/attributes-to-test.png)
 
     Note
 
@@ -125,11 +125,11 @@ This example includes custom security attributes that you could add to your tena
         - `$.employmentNav.results[0].jobInfoNav.results[0].payGradeNav.name`
         - `$.employmentNav.results[0].jobInfoNav.results[0].payScaleType`
 
-    [![Screenshot of the API expressions available to select.](media/provision-custom-security-attributes/api-expressions.png)](media/provision-custom-security-attributes/api-expressions-expanded.png#lightbox)
+    [![Screenshot of the API expressions available to select.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/api-expressions.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/api-expressions-expanded.png#lightbox)
 8. Save the schema changes.
 9. From the **Attribute mapping** screen, select **Add new mapping**.
 
-    [![Screenshot of the Add new mapping options.](media/provision-custom-security-attributes/add-new-mapping.png)](media/provision-custom-security-attributes/add-new-mapping-expanded.png#lightbox)
+    [![Screenshot of the Add new mapping options.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/add-new-mapping.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/add-new-mapping-expanded.png#lightbox)
 
     - The custom security attributes display in the format `CustomSecurityAttributes.<AttributeSetName>_<AttributeName>`.
 10. Add the following mappings, then save the changes:
@@ -147,57 +147,57 @@ This example includes custom security attributes that you could add to your tena
 
 Once you've mapped HR source attributes to the custom security attributes, use the following method to test the flow of custom security attributes data. The method you choose depends upon your provisioning app type.
 
-- If your job uses either Workday or SuccessFactors as its source, then use the [On-demand provisioning](provision-on-demand) capability to test the custom security attributes data flow.
+- If your job uses either Workday or SuccessFactors as its source, then use the [On-demand provisioning](provision-on-demand.md) capability to test the custom security attributes data flow.
 - If your job uses API-driven provisioning, then send SCIM bulk payload to the *bulkUpload* API endpoint of your job.
 
 ### Test with SuccessFactors provisioning app
 
 In this example, SAP SuccessFactors attributes are mapped to custom security attributes as shown here:
 
-![Screenshot of SAP attribute mapping options.](media/provision-custom-security-attributes/sap-attribute-mapping.png)
+![Screenshot of SAP attribute mapping options.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/sap-attribute-mapping.png)
 
 1. Open the SuccessFactors provisioning job, then select **Provision on demand**.
 
-![Screenshot of the Microsoft Entra ID overview with Provision on demand selection.](media/provision-custom-security-attributes/provision-on-demand.png)
+![Screenshot of the Microsoft Entra ID overview with Provision on demand selection.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/provision-on-demand.png)
 
 1. In the **Select a user** box, enter the *personIdExternal* attribute of the user that you want to test.
 
     The provisioning logs display the custom security attributes that you set.
 
-    ![Screenshot of the Modified attributes screen.](media/provision-custom-security-attributes/modified-attributes.png)
+    ![Screenshot of the Modified attributes screen.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/modified-attributes.png)
 
     Note
 
     The source and target values of custom security attributes are redacted in the provisioning logs.
-2. In the **Custom security attributes** screen of the user's Microsoft Entra ID profile, you can view the actual values set for that user. You need at least the [Attribute Assignment Administrator](../role-based-access-control/permissions-reference#attribute-assignment-administrator) or [Attribute Assignment Reader](../role-based-access-control/permissions-reference#attribute-assignment-reader) role to view this data.
+2. In the **Custom security attributes** screen of the user's Microsoft Entra ID profile, you can view the actual values set for that user. You need at least the [Attribute Assignment Administrator](../role-based-access-control/permissions-reference.md#attribute-assignment-administrator) or [Attribute Assignment Reader](../role-based-access-control/permissions-reference.md#attribute-assignment-reader) role to view this data.
 
-    [![Screenshot of the assigned values column in the Custom security attributes screen.](media/provision-custom-security-attributes/assigned-values.png)](media/provision-custom-security-attributes/assigned-values-expanded.png#lightbox)
+    [![Screenshot of the assigned values column in the Custom security attributes screen.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/assigned-values.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/assigned-values-expanded.png#lightbox)
 
 ### Test with the API-driven provisioning app
 
 1. Create a SCIM bulk request payload that includes values for custom security attributes.
 
-    ![Screenshot of the SCIM bulk request payload code.](media/provision-custom-security-attributes/scim-bulk-request.png)
+    ![Screenshot of the SCIM bulk request payload code.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/scim-bulk-request.png)
 
     - To access the full SCIM payload, see Sample SCIM payload.
 2. Copy the *bulkUpload* API URL from the provisioning job overview page.
 
-    ![Screenshot of the Provisioning API endpoint of the payload.](media/provision-custom-security-attributes/provisioning-job-overview.png)
-3. Use either [Graph Explorer](inbound-provisioning-api-graph-explorer) or [cURL](inbound-provisioning-api-curl-tutorial), then post the SCIM payload to the *bulkUpload* API endpoint.
+    ![Screenshot of the Provisioning API endpoint of the payload.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/provisioning-job-overview.png)
+3. Use either [Graph Explorer](inbound-provisioning-api-graph-explorer.md) or [cURL](inbound-provisioning-api-curl-tutorial.md), then post the SCIM payload to the *bulkUpload* API endpoint.
 
-    ![Screenshot of the API request and response of the payload.](media/provision-custom-security-attributes/api-request-response.png)
+    ![Screenshot of the API request and response of the payload.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/api-request-response.png)
 
     - If there are no errors in the SCIM payload format, you receive an **Accepted** status.
     - Wait a few minutes, then check the provisioning logs of your API-driven provisioning job.
 4. The custom security attribute displays as in the following example.
 
-    ![Screenshot of the custom security attributes entry.](media/provision-custom-security-attributes/entry-export-add.png)
+    ![Screenshot of the custom security attributes entry.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/entry-export-add.png)
 
     Note
 
     The source and target values of custom security attributes get redacted in the provisioning logs. To view the actual values set for the user, go the user's Microsoft Entra ID profile. You view the data in the **Custom security attributes** screen. You need at least the Attribute Assignment Administrator or Attribute Assignment Reader role to view this data.
 
-    [![Screenshot of the Custom security attributes screen for the user.](media/provision-custom-security-attributes/user-custom-security-attributes.png)](media/provision-custom-security-attributes/user-custom-security-attributes-expanded.png#lightbox)
+    [![Screenshot of the Custom security attributes screen for the user.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/user-custom-security-attributes.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/user-custom-security-attributes-expanded.png#lightbox)
 
 #### Sample SCIM payload with custom security attributes
 
@@ -366,7 +366,7 @@ Let’s say Workday is your HR system of record for identities. To set custom se
 
 With this topology, here is how the end-to-end flow works:
 
-![Flow diagram of how custom security attribute mapping works for hybrid users.](media/provision-custom-security-attributes/custom-security-attributes-end-to-end-flow.png)
+![Flow diagram of how custom security attribute mapping works for hybrid users.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/custom-security-attributes-end-to-end-flow.png)
 
 1. The **Workday-to-AD provisioning** app imports the core user profile from Workday.
 2. The app creates/updates the user account in on-premises Active Directory using the Employee ID as the matching identifier.
@@ -374,7 +374,7 @@ With this topology, here is how the end-to-end flow works:
 4. If you’ve configured Workday Writeback, email or phone number information is written back to Workday.
 5. The **Workday-to-Microsoft Entra ID provisioning** app is configured to only process updates and set confidential attributes as custom security attributes. Use **Edit schema** under the **Advanced Options** dropdown to remove default attribute mappings like `accountEnabled` and `isSoftDeleted` that are not relevant in this scenario.
 
-![Screenshot of attribute mapping for hybrid users.](media/provision-custom-security-attributes/attribute-mapping-hybrid.png)
+![Screenshot of attribute mapping for hybrid users.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-custom-security-attributes/attribute-mapping-hybrid.png)
 
 This configuration assigns the custom security attributes to hybrid users synchronized to Microsoft Entra ID from on-premises Active Directory.
 
@@ -395,9 +395,9 @@ If an app doesn't have the `CustomSecAttributeProvisioning.ReadWrite.All` permis
 
 | Issue | Troubleshoot steps |
 | --- | --- |
-| Custom Security Attributes aren't showing up in the *Target attributes* mapping drop-down list. | - Ensure that you're adding custom security attributes to a provisioning app that supports custom security attributes.  - Ensure that the logged-in user is assigned the role [Attribute Provisioning Administrator](../role-based-access-control/permissions-reference#attribute-provisioning-administrator) (for edit access) or [Attribute Provisioning Reader](../role-based-access-control/permissions-reference#attribute-provisioning-reader) (for view access). |
-| Error returned when you reset or update the provisioning app schema. `HTTP 403 Forbidden - InsufficientAccountPermission Provisioning schema has custom security attributes. The account does not have sufficient permissions to perform this operation.` | Ensure that the logged-in user is assigned the role [Attribute Provisioning Administrator](../role-based-access-control/permissions-reference#attribute-provisioning-administrator). |
-| Unable to remove custom security attributes present in an attribute mapping. | Ensure that the logged in user is assigned the role [Attribute Provisioning Administrator](../role-based-access-control/permissions-reference#attribute-provisioning-administrator). |
-| The attribute mapping table has rows where the string `redacted` appears under source and target attributes. | This behavior is by design if the logged-in user doesn't have [Attribute Provisioning Administrator](../role-based-access-control/permissions-reference#attribute-provisioning-administrator) or [Attribute Provisioning Reader](../role-based-access-control/permissions-reference#attribute-provisioning-reader) role. Assigning one of these roles displays the custom security attribute mappings. |
+| Custom Security Attributes aren't showing up in the *Target attributes* mapping drop-down list. | - Ensure that you're adding custom security attributes to a provisioning app that supports custom security attributes.  - Ensure that the logged-in user is assigned the role [Attribute Provisioning Administrator](../role-based-access-control/permissions-reference.md#attribute-provisioning-administrator) (for edit access) or [Attribute Provisioning Reader](../role-based-access-control/permissions-reference.md#attribute-provisioning-reader) (for view access). |
+| Error returned when you reset or update the provisioning app schema. `HTTP 403 Forbidden - InsufficientAccountPermission Provisioning schema has custom security attributes. The account does not have sufficient permissions to perform this operation.` | Ensure that the logged-in user is assigned the role [Attribute Provisioning Administrator](../role-based-access-control/permissions-reference.md#attribute-provisioning-administrator). |
+| Unable to remove custom security attributes present in an attribute mapping. | Ensure that the logged in user is assigned the role [Attribute Provisioning Administrator](../role-based-access-control/permissions-reference.md#attribute-provisioning-administrator). |
+| The attribute mapping table has rows where the string `redacted` appears under source and target attributes. | This behavior is by design if the logged-in user doesn't have [Attribute Provisioning Administrator](../role-based-access-control/permissions-reference.md#attribute-provisioning-administrator) or [Attribute Provisioning Reader](../role-based-access-control/permissions-reference.md#attribute-provisioning-reader) role. Assigning one of these roles displays the custom security attribute mappings. |
 | Error returned `The provisioning service does not support setting custom security attributes of type boolean and integer. Unable to set CSA attribute`. | Remove the integer/Boolean custom security attribute from the provisioning app attribute mapping. |
 | Error returned `The provisioning service does not support setting custom security attributes that are deactivated. Unable to set CSA attribute <attribute name>`. | There was an attempt to update a deactivated custom security attribute. Remove the deactivated custom security attribute from the provisioning app attribute mapping. |

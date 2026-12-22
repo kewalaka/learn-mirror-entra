@@ -39,7 +39,7 @@ The objective of this article is to demonstrate the steps to be performed in Ora
 
 Note
 
-This article describes a connector built on top of the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+This article describes a connector built on top of the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 ## Prerequisites
 
@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
     - One of the following roles:
-        - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-        - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-        - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+        - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+        - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+        - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 - An [Oracle Fusion ERP tenant](https://www.oracle.com/applications/erp/).
 - A user account in Oracle Fusion ERP with Admin permissions.
 
@@ -59,7 +59,7 @@ Microsoft Entra ID uses a concept called assignments to determine which users sh
 
 Before configuring and enabling automatic user provisioning, you should decide which users and/or groups in Microsoft Entra ID need access to Oracle Fusion ERP. Once decided, you can assign these users and/or groups to Oracle Fusion ERP by following the instructions here:
 
-- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal)
+- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal.md)
 
 ## Important tips for assigning users to Oracle Fusion ERP
 
@@ -73,10 +73,10 @@ Before configuring Oracle Fusion ERP for automatic user provisioning with Micros
 1. Sign in to your [Oracle Fusion ERP Admin Console](https://cloud.oracle.com/sign-in)
 2. Select the Navigator on the top-left top corner. Under **Tools**, select **Security Console**.
 
-    ![Screenshot of the Navigator page in the Oracle Fusion E R P admin console. Tools and Security console are highlighted.](media/oracle-fusion-erp-provisioning-tutorial/login.png)
+    ![Screenshot of the Navigator page in the Oracle Fusion E R P admin console. Tools and Security console are highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/oracle-fusion-erp-provisioning-tutorial/login.png)
 3. Navigate to **Users**.
 
-    ![Screenshot of a panel in the Oracle Fusion E R P admin console. The Users item is highlighted.](media/oracle-fusion-erp-provisioning-tutorial/user.png)
+    ![Screenshot of a panel in the Oracle Fusion E R P admin console. The Users item is highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/oracle-fusion-erp-provisioning-tutorial/user.png)
 4. Save the username and password for the admin user account which you use to log into the Oracle Fusion ERP admin console. These values need to be entered in the **Admin Username** and **Password** fields in the Provisioning tab of your Oracle Fusion ERP application.
 
 ## Add Oracle Fusion ERP from the gallery
@@ -85,11 +85,11 @@ To configure Oracle Fusion ERP for automatic user provisioning with Microsoft En
 
 **To add Oracle Fusion ERP from the Microsoft Entra application gallery, perform the following steps:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Oracle Fusion ERP**, select **Oracle Fusion ERP** in the results panel.
 
-    ![Oracle Fusion ERP in the results list](common/search-new-app.png)
+    ![Oracle Fusion ERP in the results list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 
 ## Configure automatic user provisioning to Oracle Fusion ERP
 
@@ -97,7 +97,7 @@ This section guides you through the steps to configure the Microsoft Entra provi
 
 Tip
 
-You may also choose to enable SAML-based single sign-on for Oracle Fusion ERP by following the instructions provided in the [Oracle Fusion ERP Single sign-on article](oracle-fusion-erp-tutorial). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other.
+You may also choose to enable SAML-based single sign-on for Oracle Fusion ERP by following the instructions provided in the [Oracle Fusion ERP Single sign-on article](oracle-fusion-erp-tutorial.md). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other.
 
 Note
 
@@ -105,35 +105,35 @@ To learn more about Oracle Fusion ERP's SCIM endpoint, refer to [REST API for Co
 
 ### To configure automatic user provisioning for Fuze in Microsoft Entra ID:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**
 
-    ![Enterprise applications blade](common/enterprise-applications.png)
+    ![Enterprise applications blade](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select **Oracle Fusion ERP**.
 
-    ![The Oracle Fusion ERP link in the Applications list](common/all-applications.png)
+    ![The Oracle Fusion ERP link in the Applications list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Provisioning** tab.
 
-    ![Screenshot of the Manage options with the Provisioning option called out.](common/provisioning.png)
+    ![Screenshot of the Manage options with the Provisioning option called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 5. Select **+ New configuration**.
 
-    ![Screenshot of Provisioning tab automatic.](common/application-provisioning.png)
+    ![Screenshot of Provisioning tab automatic.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 6. In the **Tenant URL** field, enter your Oracle Fusion ERP Tenant URL and Secret Token. Select **Test Connection** to ensure Microsoft Entra ID can connect to Oracle Fusion ERP. If the connection fails, ensure your Oracle Fusion ERP account has the required admin permissions and try again.
 
     Note
 
     Enter `https://ejlv.fa.em2.oraclecloud.com/hcmRestApi/scim/` in the **Tenant URL**.
 
-    ![Screenshot of Provisioning test connection.](common/provisioning-test-connection.png)
+    ![Screenshot of Provisioning test connection.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-test-connection.png)
 
-    ![Screenshot of the Admin credentials section. A Test connection button and fields for a Tenant U R L, admin username, and admin password are visible.](media/oracle-fusion-erp-provisioning-tutorial/admin.png)
+    ![Screenshot of the Admin credentials section. A Test connection button and fields for a Tenant U R L, admin username, and admin password are visible.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/oracle-fusion-erp-provisioning-tutorial/admin.png)
 7. Select **Create** to create your configuration.
 8. Select **Properties** on the **Overview** page.
 9. In the **Notification Email** field, enter the email address of a person who should receive the provisioning error notifications and select the **Send an email notification when a failure occurs** check box.
 
-    ![Screenshot of the Provisioning properties page.](common/provisioning-properties.png)
+    ![Screenshot of the Provisioning properties page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 10. Select **Attribute Mapping** in the left panel and select **users**.
-11. Review the user attributes that are synchronized from Microsoft Entra ID to Oracle Fusion ERP in the **Attribute-Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Oracle Fusion ERP for update operations. If you choose to change the [matching target attribute](../app-provisioning/customize-application-attributes), you need to ensure that the Oracle Fusion ERP API supports filtering users based on that attribute. Select the **Save** button to commit any changes.
+11. Review the user attributes that are synchronized from Microsoft Entra ID to Oracle Fusion ERP in the **Attribute-Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Oracle Fusion ERP for update operations. If you choose to change the [matching target attribute](../app-provisioning/customize-application-attributes.md), you need to ensure that the Oracle Fusion ERP API supports filtering users based on that attribute. Select the **Save** button to commit any changes.
 
     | Attribute | Type | Supported for filtering | Required by Oracle Fusion ERP |
     | --- | --- | --- | --- |
@@ -151,8 +151,8 @@ To learn more about Oracle Fusion ERP's SCIM endpoint, refer to [REST API for Co
     | --- | --- | --- | --- |
     | displayName | String | ✓ | ✓ |
     | members | Reference |  |  |
-13. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-14. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+13. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+14. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 15. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
 ## Connector limitations

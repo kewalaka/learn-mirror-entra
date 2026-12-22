@@ -36,13 +36,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Overview of Admin Consent Workflow - Microsoft Entra ID
 
-In some situations, your users might need to consent to permissions for applications that they're creating or using with their work accounts. However, non-admin users aren't allowed to consent to permissions that require admin consent. Also, users can't consent to applications when [user consent](configure-user-consent) is turned off in the user's tenant.
+In some situations, your users might need to consent to permissions for applications that they're creating or using with their work accounts. However, non-admin users aren't allowed to consent to permissions that require admin consent. Also, users can't consent to applications when [user consent](configure-user-consent.md) is turned off in the user's tenant.
 
 When user consent is turned off, an admin can grant users the ability to make requests for gaining access to applications by turning on the admin consent workflow. In this article, you learn about the user and admin experience when the admin consent workflow is on versus when it's off.
 
 When users attempt to sign in, they might see a consent prompt like the one in the following screenshot.
 
-![Screenshot of a consent prompt when the admin consent workflow is turned off.](media/configure-admin-consent-workflow/admin-consent-workflow-off.png)
+![Screenshot of a consent prompt when the admin consent workflow is turned off.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/configure-admin-consent-workflow/admin-consent-workflow-off.png)
 
 If the user doesn't know who can grant them access, they might be unable to use the application. This situation also requires administrators to create a separate workflow to track requests for applications if they're open to receiving them.
 
@@ -52,17 +52,17 @@ As an admin, you can use the following options to determine how users consent to
 - Allow users to consent to the required permissions. The best practice is to keep user consent open if you have sensitive data in your tenant.
 - If you still want to retain admin-only consent for certain permissions but want to assist your users in onboarding their application, you can use the admin consent workflow to evaluate and respond to admin consent requests. This way, you can have a queue of all the requests for admin consent for your tenant. You can track and respond to these requests directly through the Microsoft Entra admin center.
 
-    To learn how to configure the admin consent workflow, see [Configure the admin consent workflow](configure-admin-consent-workflow).
+    To learn how to configure the admin consent workflow, see [Configure the admin consent workflow](configure-admin-consent-workflow.md).
 
 ## How the admin consent workflow works
 
 When you configure the admin consent workflow, your users can request consent directly through the prompt. The users might see a consent prompt like the one in the following screenshot.
 
-![Screenshot of consent prompt when the admin consent workflow is turned on.](media/configure-admin-consent-workflow/consent%20prompt-workflow-on.png)
+![Screenshot of consent prompt when the admin consent workflow is turned on.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/configure-admin-consent-workflow/consent%20prompt-workflow-on.png)
 
 When an administrator responds to a request, the user receives an email alert that says the request is processed.
 
-When the user submits a consent request, the request appears in the pane for admin consent requests in the Microsoft Entra admin center. Administrators and designated reviewers sign in to [view and act on the new requests](review-admin-consent-requests).
+When the user submits a consent request, the request appears in the pane for admin consent requests in the Microsoft Entra admin center. Administrators and designated reviewers sign in to [view and act on the new requests](review-admin-consent-requests.md).
 
 Reviewers can view and act on all pending admin consent requests in the tenant, including requests that were created before they were designated as reviewers. Any request that's still pending remains visible to newly assigned reviewers, so they can review and take action on existing requests based on their assigned permissions.
 

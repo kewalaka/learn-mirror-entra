@@ -39,7 +39,7 @@ The objective of this article is to demonstrate the steps to be performed in Zsc
 
 Note
 
-This article describes a connector built on top of the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+This article describes a connector built on top of the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 ## Prerequisites
 
@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A Zscaler ZSNet tenant
 - A user account in Zscaler ZSNet with Admin permissions
@@ -64,11 +64,11 @@ Before configuring Zscaler ZSNet for automatic user provisioning with Microsoft 
 
 **To add Zscaler ZSNet from the Microsoft Entra application gallery, perform the following steps:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the search box, type **Zscaler ZSNet**, select **Zscaler ZSNet** from result panel then select **Add** button to add the application.
 
-    ![Screenshot of Zscaler ZSNet in the results list.](common/search-new-app.png)
+    ![Screenshot of Zscaler ZSNet in the results list.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 
 ## Step 2: Assign users to Zscaler ZSNet
 
@@ -76,7 +76,7 @@ Microsoft Entra ID uses a concept called "assignments" to determine which users 
 
 Before configuring and enabling automatic user provisioning, you should decide which users and/or groups in Microsoft Entra ID need access to Zscaler ZSNet. Once decided, you can assign these users and/or groups to Zscaler ZSNet by following the instructions here:
 
-- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal)
+- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal.md)
 
 ### Important tips for assigning users to Zscaler ZSNet
 
@@ -93,7 +93,7 @@ Open a [support ticket](https://help.zscaler.com/) to create a domain on Zscaler
 
 Tip
 
-You may also choose to enable SAML-based single sign-on for Zscaler ZSNet, following the instructions provided in the [Zscaler ZSNet single sign-on article](zscaler-tutorial). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other.
+You may also choose to enable SAML-based single sign-on for Zscaler ZSNet, following the instructions provided in the [Zscaler ZSNet single sign-on article](https://learn.microsoft.com/en-us/entra/identity/saas-apps/zscaler-tutorial). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other.
 
 Note
 
@@ -101,30 +101,30 @@ When users and groups are provisioned or de-provisioned we recommend to periodic
 
 ### Configure automatic user provisioning for Zscaler ZSNet in Microsoft Entra ID
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Zscaler ZSNet**.
 3. Select the **Provisioning** tab.
 
-    ![Screenshot of the Zscaler ZSNet - Provisioning Enterprise Application sidebar with the Provisioning option highlighted.](media/zscaler-provisioning-tutorial/provisioning-tab.png)
+    ![Screenshot of the Zscaler ZSNet - Provisioning Enterprise Application sidebar with the Provisioning option highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-provisioning-tutorial/provisioning-tab.png)
 4. Select **+ New configuration**.
 
-    ![Screenshot of New configuration.](common/application-provisioning.png)
+    ![Screenshot of New configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 5. Under the **Admin Credentials** section, enter the **Tenant URL** and **Secret Token** of your Zscaler ZSNet Beta account as described later in this article.
 6. To obtain the **Tenant URL** and **Secret Token**, navigate to **Administration &gt; Authentication Settings** in the Zscaler ZSNet portal user interface and select **SAML** under **Authentication Type**.
 
-    ![Screenshot of the Authentication Settings page.](media/zscaler-provisioning-tutorial/secret-token-1.png)
+    ![Screenshot of the Authentication Settings page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-provisioning-tutorial/secret-token-1.png)
 7. Select **Configure SAML** to open **Configuration SAML** options.
 
-    ![Screenshot of the Configure SAML dialog box with the Base URL and Bearer Token text boxes called out.](media/zscaler-provisioning-tutorial/secret-token-2.png)
+    ![Screenshot of the Configure SAML dialog box with the Base URL and Bearer Token text boxes called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-provisioning-tutorial/secret-token-2.png)
 8. Select **Enable SCIM-Based Provisioning** to retrieve **Base URL** and **Bearer Token**, then save the settings. Copy the **Base URL** to **Tenant URL**, and **Bearer Token** to **Secret Token**.
 9. Upon populating the fields shown in Step 5, select **Test Connection** to ensure Microsoft Entra ID can connect to Zscaler ZSNet. If the connection fails, ensure your Zscaler ZSNet account has Admin permissions and try again.
 
-    ![Screenshot of Token.](common/provisioning-testconnection-tenanturltoken.png)
+    ![Screenshot of Token.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-testconnection-tenanturltoken.png)
 10. Select **Create** to create your configuration.
 11. Select **Properties** on the **Overview** page.
 12. Select the **Edit** icon to edit the properties. Enable notification emails and provide an email to receive quarantine notifications. Enable **Accidental deletions prevention**. Select **Apply** to save the changes.
 
-    ![Screenshot of Provisioning properties.](common/provisioning-properties.png)
+    ![Screenshot of Provisioning properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 13. Select **Attribute Mapping** in the left panel and select **users**.
 14. Review the user attributes that are synchronized from Microsoft Entra ID to Zscaler ZSNet in the **Attribute Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Zscaler ZSNet for update operations. Select the **Save** button to commit any changes.
 
@@ -145,14 +145,14 @@ When users and groups are provisioned or de-provisioned we recommend to periodic
     | displayName | String | ✓ | ✓ |
     | members | Reference |  |  |
     | externalId | String |  | ✓ |
-17. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-18. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+17. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+18. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 19. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
 ## Step 4: Monitor your deployment
 
 Once you configure provisioning, use the following resources to monitor your deployment:
 
-1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs) to determine which users are provisioned successfully or unsuccessfully
-2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user) to see the status of the provisioning cycle and how close it's to completion
-3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status) article.
+1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs.md) to determine which users are provisioned successfully or unsuccessfully
+2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md) to see the status of the provisioning cycle and how close it's to completion
+3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status.md) article.

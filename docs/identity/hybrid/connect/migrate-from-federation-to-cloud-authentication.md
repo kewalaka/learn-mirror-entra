@@ -34,9 +34,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Migrate from federation to cloud authentication in Microsoft Entra ID - Microsoft Entra ID
 
-In this article, you learn how to deploy cloud user authentication with either Microsoft Entra [Password hash synchronization (PHS)](whatis-phs) or [Pass-through authentication (PTA)](how-to-connect-pta). While we present the use case for moving from [Active Directory Federation Services (AD FS)](whatis-fed) to cloud authentication methods, the guidance substantially applies to other on premises systems as well.
+In this article, you learn how to deploy cloud user authentication with either Microsoft Entra [Password hash synchronization (PHS)](whatis-phs.md) or [Pass-through authentication (PTA)](how-to-connect-pta.md). While we present the use case for moving from [Active Directory Federation Services (AD FS)](whatis-fed.md) to cloud authentication methods, the guidance substantially applies to other on premises systems as well.
 
-Before you continue, we suggest that you review our guide on [choosing the right authentication method](choose-ad-authn) and compare methods most suitable for your organization.
+Before you continue, we suggest that you review our guide on [choosing the right authentication method](choose-ad-authn.md) and compare methods most suitable for your organization.
 
 We recommend using PHS for cloud authentication.
 
@@ -44,11 +44,11 @@ We recommend using PHS for cloud authentication.
 
 Staged rollout is a great way to selectively test groups of users with cloud authentication capabilities like Microsoft Entra multifactor authentication, Conditional Access, Microsoft Entra ID Protection for leaked credentials, Identity Governance, and others, before cutting over your domains.
 
-Refer to the staged rollout implementation plan to understand the [supported](how-to-connect-staged-rollout#supported-scenarios) and [unsupported scenarios](how-to-connect-staged-rollout#unsupported-scenarios). We recommend using staged rollout to test before cutting over domains.
+Refer to the staged rollout implementation plan to understand the [supported](how-to-connect-staged-rollout.md#supported-scenarios) and [unsupported scenarios](how-to-connect-staged-rollout.md#unsupported-scenarios). We recommend using staged rollout to test before cutting over domains.
 
 ## Migration process flow
 
-![Process flow for migrating to cloud auth](media/deploy-cloud-user-authentication/process-flow-migration.png)
+![Process flow for migrating to cloud auth](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/deploy-cloud-user-authentication/process-flow-migration.png)
 
 ## Prerequisites
 
@@ -60,11 +60,11 @@ For staged rollout, you need to be a Hybrid Identity Administrator on your tenan
 
 ### Step up Microsoft Entra Connect server
 
-Install [Microsoft Entra Connect](https://www.microsoft.com/download/details.aspx?id=47594) (Microsoft Entra Connect) or [upgrade to the latest version](how-to-upgrade-previous-version). When you step up Microsoft Entra Connect server, it reduces the time to migrate from AD FS to the cloud authentication methods from potentially hours to minutes.
+Install [Microsoft Entra Connect](https://www.microsoft.com/download/details.aspx?id=47594) (Microsoft Entra Connect) or [upgrade to the latest version](how-to-upgrade-previous-version.md). When you step up Microsoft Entra Connect server, it reduces the time to migrate from AD FS to the cloud authentication methods from potentially hours to minutes.
 
 ### Document current federation settings
 
-To find your current federation settings, run [Get-MgDomainFederationConfiguration](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdomainfederationconfiguration?view=graph-powershell-1.0&amp;viewFallbackFrom=graph-powershell-beta&amp;preserve-view=true).
+To find your current federation settings, run [Get-MgDomainFederationConfiguration](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdomainfederationconfiguration?view=graph-powershell-1.0&viewFallbackFrom=graph-powershell-beta&preserve-view=true).
 
 ```powershell
 Get-MgDomainFederationConfiguration -DomainID contoso.com
@@ -76,7 +76,7 @@ Verify any settings that might have been customized for your federation design a
 
 Although this deployment changes no other relying parties in your AD FS farm, you can back up your settings:
 
-- Use Microsoft [AD FS Rapid Restore Tool](/en-us/windows-server/identity/ad-fs/operations/ad-fs-rapid-restore-tool) to restore an existing farm or create a new farm.
+- Use Microsoft [AD FS Rapid Restore Tool](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/ad-fs-rapid-restore-tool) to restore an existing farm or create a new farm.
 - Export the Microsoft 365 Identity Platform relying party trust and any associated custom claim rules you added using the following PowerShell example:
 
     ```powershell
@@ -87,7 +87,7 @@ Although this deployment changes no other relying parties in your AD FS farm, yo
 
 ## Plan the project
 
-When technology projects fail, it's typically because of mismatched expectations on impact, outcomes, and responsibilities. To avoid these pitfalls, [ensure that you're engaging the right stakeholders](../../../architecture/deployment-plans) and that stakeholder roles in the project are well understood.
+When technology projects fail, it's typically because of mismatched expectations on impact, outcomes, and responsibilities. To avoid these pitfalls, [ensure that you're engaging the right stakeholders](../../../architecture/deployment-plans.md) and that stakeholder roles in the project are well understood.
 
 ### Plan communications
 
@@ -109,9 +109,9 @@ Tip
 
 Consider planning cutover of domains during off-business hours in case of rollback requirements.
 
-To plan for rollback, use the documented current federation settings and check the [federation design and deployment documentation](/en-us/windows-server/identity/ad-fs/deployment/windows-server-2012-r2-ad-fs-deployment-guide).
+To plan for rollback, use the documented current federation settings and check the [federation design and deployment documentation](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/windows-server-2012-r2-ad-fs-deployment-guide).
 
-The rollback process should include converting managed domains to federated domains by using the [New-MgDomainFederationConfiguration](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdomainfederationconfiguration?view=graph-powershell-1.0&amp;preserve-view=true) cmdlet. If necessary, configuring extra claims rules.
+The rollback process should include converting managed domains to federated domains by using the [New-MgDomainFederationConfiguration](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdomainfederationconfiguration?view=graph-powershell-1.0&preserve-view=true) cmdlet. If necessary, configuring extra claims rules.
 
 ## Migration considerations
 
@@ -127,7 +127,7 @@ You can't customize Microsoft Entra sign-in experience. No matter how your users
 
 #### Organization branding
 
-You can [customize the Microsoft Entra sign-in page](../../../fundamentals/how-to-customize-branding). Some visual changes from AD FS on sign-in pages should be expected after the conversion.
+You can [customize the Microsoft Entra sign-in page](../../../fundamentals/how-to-customize-branding.md). Some visual changes from AD FS on sign-in pages should be expected after the conversion.
 
 Note
 
@@ -137,9 +137,9 @@ Organization branding isn't available in free Microsoft Entra ID licenses unless
 
 Evaluate if you're currently using Conditional Access for authentication, or if you use access control policies in AD FS.
 
-Consider replacing AD FS access control policies with the equivalent Microsoft Entra [Conditional Access policies](../../conditional-access/overview) and [Exchange Online Client Access Rules](/en-us/exchange/clients-and-mobile-in-exchange-online/client-access-rules/client-access-rules). You can use either Microsoft Entra ID or on-premises groups for Conditional Access.
+Consider replacing AD FS access control policies with the equivalent Microsoft Entra [Conditional Access policies](../../conditional-access/overview.md) and [Exchange Online Client Access Rules](https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/client-access-rules/client-access-rules). You can use either Microsoft Entra ID or on-premises groups for Conditional Access.
 
-**Disable Legacy Authentication** - Due to the increased risk associated with legacy authentication protocols create [Conditional Access policy to block legacy authentication](../../conditional-access/policy-block-legacy-authentication).
+**Disable Legacy Authentication** - Due to the increased risk associated with legacy authentication protocols create [Conditional Access policy to block legacy authentication](../../conditional-access/policy-block-legacy-authentication.md).
 
 ### Plan support for MFA
 
@@ -153,7 +153,7 @@ The following table explains the behavior for each option. For more information,
 | enforceMfaByFederatedIdp | Microsoft Entra ID accepts MFA that federated identity provider performs. If the federated identity provider didn't perform MFA, it redirects the request to federated identity provider to perform MFA. |
 | rejectMfaByFederatedIdp | Microsoft Entra ID always performs MFA and rejects MFA that federated identity provider performs. |
 
-The **federatedIdpMfaBehavior** setting is an evolved version of the **SupportsMfa** property of the [Set-MsolDomainFederationSettings MSOnline v1 PowerShell cmdlet](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdomainfederationconfiguration?view=graph-powershell-1.0&amp;preserve-view=true).
+The **federatedIdpMfaBehavior** setting is an evolved version of the **SupportsMfa** property of the [Set-MsolDomainFederationSettings MSOnline v1 PowerShell cmdlet](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdomainfederationconfiguration?view=graph-powershell-1.0&preserve-view=true).
 
 For domains that have already set the **SupportsMfa** property, these rules determine how **federatedIdpMfaBehavior** and **SupportsMfa** work together:
 
@@ -162,7 +162,7 @@ For domains that have already set the **SupportsMfa** property, these rules dete
 - If the **federatedIdpMfaBehavior** property is never set, Microsoft Entra ID continues to honor the **SupportsMfa** setting.
 - If neither **federatedIdpMfaBehavior** nor **SupportsMfa** is set, Microsoft Entra ID defaults to `acceptIfMfaDoneByFederatedIdp` behavior.
 
-You can check the status of protection by running [Get-MgDomainFederationConfiguration](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdomainfederationconfiguration?viewFallbackFrom=graph-powershell-beta&amp;preserve-view=true&amp;view=graph-powershell-1.0):
+You can check the status of protection by running [Get-MgDomainFederationConfiguration](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdomainfederationconfiguration?viewFallbackFrom=graph-powershell-beta&preserve-view=true&view=graph-powershell-1.0):
 
 ```powershell
 Get-MgDomainFederationConfiguration -DomainId contoso.com
@@ -178,7 +178,7 @@ This section includes prework before you switch your sign-in method and convert 
 
 Create groups for staged rollout and also for Conditional Access policies if you decide to add them.
 
-We recommend you use a group mastered in Microsoft Entra ID, also known as a cloud-only group. You can use Microsoft Entra security groups or Microsoft 365 Groups for both moving users to MFA and for Conditional Access policies. For more information, see [creating a Microsoft Entra security group](/en-us/entra/fundamentals/how-to-manage-groups), and this [overview of Microsoft 365 Groups for administrators](/en-us/microsoft-365/admin/create-groups/office-365-groups).
+We recommend you use a group mastered in Microsoft Entra ID, also known as a cloud-only group. You can use Microsoft Entra security groups or Microsoft 365 Groups for both moving users to MFA and for Conditional Access policies. For more information, see [creating a Microsoft Entra security group](../../../fundamentals/how-to-manage-groups.md), and this [overview of Microsoft 365 Groups for administrators](https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/office-365-groups).
 
 The members in a group are automatically enabled for staged rollout. Nested and dynamic membership groups aren't supported for staged rollout.
 
@@ -186,13 +186,13 @@ The members in a group are automatically enabled for staged rollout. Nested and 
 
 The version of SSO that you use is dependent on your device OS and join state.
 
-- **For Windows 10, Windows Server 2016 and later versions**, we recommend using SSO via [Primary Refresh Token (PRT)](../../devices/concept-primary-refresh-token) with [Microsoft Entra joined devices](../../devices/concept-directory-join), [Microsoft Entra hybrid joined devices](../../devices/concept-hybrid-join) and [Microsoft Entra registered devices](../../devices/concept-device-registration).
-- **For macOS and iOS devices**, we recommend using SSO via the [Microsoft Enterprise SSO plug-in for Apple devices](../../../identity-platform/apple-sso-plugin). This feature requires that your Apple devices are managed by an MDM. If you use Intune as your MDM then follow the [Microsoft Enterprise SSO plug-in for Apple Intune deployment guide](/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-ios-ipados-macos). If you use another MDM then follow the [Jamf Pro / generic MDM deployment guide](/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-ios-ipados-macos).
-- **For Windows 7 and 8.1 devices**, we recommend using [seamless SSO](how-to-connect-sso) with domain-joined to register the computer in Microsoft Entra ID. You don't have to sync these accounts like you do for Windows 10 devices. However, you must complete this [prework for seamless SSO using PowerShell](how-to-connect-staged-rollout#prework-for-seamless-sso).
+- **For Windows 10, Windows Server 2016 and later versions**, we recommend using SSO via [Primary Refresh Token (PRT)](../../devices/concept-primary-refresh-token.md) with [Microsoft Entra joined devices](../../devices/concept-directory-join.md), [Microsoft Entra hybrid joined devices](../../devices/concept-hybrid-join.md) and [Microsoft Entra registered devices](../../devices/concept-device-registration.md).
+- **For macOS and iOS devices**, we recommend using SSO via the [Microsoft Enterprise SSO plug-in for Apple devices](../../../identity-platform/apple-sso-plugin.md). This feature requires that your Apple devices are managed by an MDM. If you use Intune as your MDM then follow the [Microsoft Enterprise SSO plug-in for Apple Intune deployment guide](https://learn.microsoft.com/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-ios-ipados-macos). If you use another MDM then follow the [Jamf Pro / generic MDM deployment guide](https://learn.microsoft.com/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-ios-ipados-macos).
+- **For Windows 7 and 8.1 devices**, we recommend using [seamless SSO](how-to-connect-sso.md) with domain-joined to register the computer in Microsoft Entra ID. You don't have to sync these accounts like you do for Windows 10 devices. However, you must complete this [prework for seamless SSO using PowerShell](how-to-connect-staged-rollout.md#prework-for-seamless-sso).
 
 ### Prework for PHS and PTA
 
-Depending on the choice of sign-in method, complete the [prework for PHS](how-to-connect-staged-rollout#prework-for-password-hash-sync) or [for PTA](how-to-connect-staged-rollout#prework-for-pass-through-authentication).
+Depending on the choice of sign-in method, complete the [prework for PHS](how-to-connect-staged-rollout.md#prework-for-password-hash-sync) or [for PTA](how-to-connect-staged-rollout.md#prework-for-pass-through-authentication).
 
 ## Implement your solution
 
@@ -202,7 +202,7 @@ Finally, you switch the sign-in method to PHS or PTA, as planned and convert the
 
 If you're using staged rollout, follow the steps in the links below:
 
-1. [Enable staged rollout of a specific feature on your tenant.](how-to-connect-staged-rollout#enable-staged-rollout)
+1. [Enable staged rollout of a specific feature on your tenant.](how-to-connect-staged-rollout.md#enable-staged-rollout)
 2. Once testing is complete, convert domains from federated to be managed.
 
 ### Without using staged rollout
@@ -220,25 +220,25 @@ To choose one of these options, you must know what your current settings are.
 
 #### Verify current Microsoft Entra Connect settings
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 
-    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
+    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
 
 1. Verify the **USER SIGN\_IN** settings as shown in this diagram:
 
-![Verify current Microsoft Entra Connect settings](media/deploy-cloud-user-authentication/current-user-settings-on-azure-ad-portal.png)
+![Verify current Microsoft Entra Connect settings](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/deploy-cloud-user-authentication/current-user-settings-on-azure-ad-portal.png)
 
 **To verify how federation was configured:**
 
 1. On your Microsoft Entra Connect server, open **Microsoft Entra Connect** and select **Configure**.
 2. Under **Additional Tasks &gt; Manage Federation**, select **View federation configuration**.
 
-    ![View manage federation](media/deploy-cloud-user-authentication/manage-federation.png)
+    ![View manage federation](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/deploy-cloud-user-authentication/manage-federation.png)
 
     If the AD FS configuration appears in this section, you can safely assume that AD FS was originally configured by using Microsoft Entra Connect. See the image below as an example-
 
-    ![View AD FS configuration](media/deploy-cloud-user-authentication/federation-configuration.png)
+    ![View AD FS configuration](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/deploy-cloud-user-authentication/federation-configuration.png)
 
     If AD FS isn't listed in the current settings, you must manually convert your domains from federated identity to managed identity by using PowerShell.
 
@@ -249,19 +249,19 @@ To choose one of these options, you must know what your current settings are.
 1. On your Microsoft Entra Connect server, open **Microsoft Entra Connect** and select **Configure**.
 2. Under **Additional tasks** page, select **Change user sign-in**, and then select **Next**.
 
-    ![View Additional tasks](media/deploy-cloud-user-authentication/additional-tasks.png)
+    ![View Additional tasks](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/deploy-cloud-user-authentication/additional-tasks.png)
 3. On the **Connect to Microsoft Entra ID** page, enter your Global Administrator account credentials.
 4. On the **User sign-in** page:
 
     - If you select **Pass-through authentication** option button, and if SSO is needed for Windows 7 and 8.1 devices, check **Enable single sign-on**, and then select **Next**.
     - If you select the **Password hash synchronization** option button, make sure to select the **Do not convert user accounts** check box. The option is deprecated. If SSO is needed for Windows 7 and 8.1 devices, check **Enable single sign-on**, and then select **Next**.
 
-        ![Check enable single sign-on on User sign-in page](media/deploy-cloud-user-authentication/user-sign-in.png)
+        ![Check enable single sign-on on User sign-in page](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/deploy-cloud-user-authentication/user-sign-in.png)
 
-    Learn more: [Enable seamless SSO by using PowerShell](how-to-connect-staged-rollout#prework-for-seamless-sso).
+    Learn more: [Enable seamless SSO by using PowerShell](how-to-connect-staged-rollout.md#prework-for-seamless-sso).
 5. On the **Enable single sign-on** page, enter the credentials of a Domain Administrator account, and then select **Next**.
 
-    ![Enable single sign-on page](media/deploy-cloud-user-authentication/enable-single-sign-on.png)
+    ![Enable single sign-on page](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/deploy-cloud-user-authentication/enable-single-sign-on.png)
 
     Domain Administrator account credentials are required to enable seamless SSO. The process completes the following actions, which require these elevated permissions:
 
@@ -271,10 +271,10 @@ To choose one of these options, you must know what your current settings are.
 
     The domain administrator credentials aren't stored in Microsoft Entra Connect or Microsoft Entra ID and get discarded when the process successfully finishes. They are used to turn ON this feature.
 
-    Learn more: [Seamless SSO technical deep dive.](how-to-connect-sso-how-it-works)
+    Learn more: [Seamless SSO technical deep dive.](how-to-connect-sso-how-it-works.md)
 6. On the **Ready to configure** page, make sure that the **Start the synchronization process when configuration completes** check box is selected. Then, select **Configure**.
 
-    ![Ready to configure page](media/deploy-cloud-user-authentication/ready-to-configure.png)
+    ![Ready to configure page](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/deploy-cloud-user-authentication/ready-to-configure.png)
 
     Important
 
@@ -286,7 +286,7 @@ To choose one of these options, you must know what your current settings are.
     - **Seamless single sign-on** is set to **Enabled**.
     - **Password Hash Sync** is set to **Enabled**.
 
-    ![Reverify current user settings](media/deploy-cloud-user-authentication/reverify-settings.png)
+    ![Reverify current user settings](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/deploy-cloud-user-authentication/reverify-settings.png)
 9. In case you're switching to PTA, follow the next steps.
 
 ##### Deploy more authentication agents for PTA
@@ -295,7 +295,7 @@ Note
 
 PTA requires deploying lightweight agents on the Microsoft Entra Connect server and on your on-premises computer that's running Windows server. To reduce latency, install the agents as close as possible to your Active Directory domain controllers.
 
-For most customers, two or three authentication agents are sufficient to provide high availability and the required capacity. A tenant can have a maximum of 12 agents registered. The first agent is always installed on the Microsoft Entra Connect server itself. To learn about agent limitations and agent deployment options, see [Microsoft Entra pass-through authentication: Current limitations](how-to-connect-pta-current-limitations).
+For most customers, two or three authentication agents are sufficient to provide high availability and the required capacity. A tenant can have a maximum of 12 agents registered. The first agent is always installed on the Microsoft Entra Connect server itself. To learn about agent limitations and agent deployment options, see [Microsoft Entra pass-through authentication: Current limitations](how-to-connect-pta-current-limitations.md).
 
 1. Select **Pass-through authentication**.
 2. On the **Pass-through authentication** page, select the **Download** button.
@@ -313,7 +313,7 @@ For most customers, two or three authentication agents are sufficient to provide
 
 On your Microsoft Entra Connect server, follow the steps 1- 5 in Option A. Notice that on the User sign-in page, the **Do not configure** option is preselected.
 
-![See Do not Configure option on the user sign-in page](media/deploy-cloud-user-authentication/do-not-configure-on-user-sign-in-page.png)
+![See Do not Configure option on the user sign-in page](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/deploy-cloud-user-authentication/do-not-configure-on-user-sign-in-page.png)
 
 1. In the [Microsoft Entra admin center](https://entra.microsoft.com), select **Microsoft Entra ID**, and then select **Microsoft Entra Connect**.
 2. Verify these settings:
@@ -322,16 +322,16 @@ On your Microsoft Entra Connect server, follow the steps 1- 5 in Option A. Notic
 - **Seamless single sign-on** is set to **Disabled**.
 - **Password Hash Sync** is set to **Enabled**.
 
-    ![Verify current user settings on the Microsoft Entra admin center](media/deploy-cloud-user-authentication/verify-current-user-settings-on-azure-ad-portal.png)
+    ![Verify current user settings on the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/deploy-cloud-user-authentication/verify-current-user-settings-on-azure-ad-portal.png)
 
 **In case of PTA only**, follow these steps to install more PTA agent servers.
 
 1. In the [Microsoft Entra admin center](https://entra.microsoft.com), select **Microsoft Entra ID**, and then select **Microsoft Entra Connect**.
 2. Select **Pass-through authentication**. Verify that the status is **Active**.
 
-    ![Pass-through authentication settings](media/deploy-cloud-user-authentication/pass-through-authentication-settings.png)
+    ![Pass-through authentication settings](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/deploy-cloud-user-authentication/pass-through-authentication-settings.png)
 
-    If the authentication agent isn't active, complete these [troubleshooting steps](tshoot-connect-pass-through-authentication) before you continue with the domain conversion process in the next step. You risk causing an authentication outage if you convert your domains before you validate that your PTA agents are successfully installed and that their status is **Active** in the [Microsoft Entra admin center](https://entra.microsoft.com).
+    If the authentication agent isn't active, complete these [troubleshooting steps](tshoot-connect-pass-through-authentication.md) before you continue with the domain conversion process in the next step. You risk causing an authentication outage if you convert your domains before you validate that your PTA agents are successfully installed and that their status is **Active** in the [Microsoft Entra admin center](https://entra.microsoft.com).
 3. Deploy more authentication agents.
 
 ### Convert domains from federated to managed
@@ -361,7 +361,7 @@ You don't have to convert all domains at the same time. You might choose to star
     Get-MgDomain -DomainId contoso.com
     ```
 
-To ensure that Microsoft Entra Connect recognizes pass-through authentication as enabled after converting your domain to managed authentication, update the sign-in method settings in Microsoft Entra Connect to reflect the changes. Refer to [Microsoft Entra pass-through authentication documentation](how-to-connect-pta) for additional details.
+To ensure that Microsoft Entra Connect recognizes pass-through authentication as enabled after converting your domain to managed authentication, update the sign-in method settings in Microsoft Entra Connect to reflect the changes. Refer to [Microsoft Entra pass-through authentication documentation](how-to-connect-pta.md) for additional details.
 
 ## Complete your migration
 
@@ -373,7 +373,7 @@ When your tenant used federated identity, users were redirected from the Microso
 
 **Instead, users sign in directly on the Microsoft Entra sign-in page.**
 
-Follow the steps in this link - [Validate sign-in with PHS/ PTA and seamless SSO](how-to-connect-staged-rollout#validation) (where required)
+Follow the steps in this link - [Validate sign-in with PHS/ PTA and seamless SSO](how-to-connect-staged-rollout.md#validation) (where required)
 
 ### Remove a user from staged rollout
 
@@ -388,7 +388,7 @@ Historically, updates to the **UserPrincipalName** attribute, which uses the syn
 - The user is in a managed (nonfederated) identity domain.
 - The user hasn't been assigned a license.
 
-To learn how to verify or turn on this feature, see [Sync userPrincipalName updates](how-to-connect-syncservice-features).
+To learn how to verify or turn on this feature, see [Sync userPrincipalName updates](how-to-connect-syncservice-features.md).
 
 ## Manage your implementation
 
@@ -396,7 +396,7 @@ To learn how to verify or turn on this feature, see [Sync userPrincipalName upda
 
 We recommend that you roll over the Kerberos decryption key at least every 30 days to align with the way that Active Directory domain members submit password changes. There is no associated device attached to the AZUREADSSO computer account object, so you must perform the rollover manually.
 
-See FAQ [How do I roll over the Kerberos decryption key of the AZUREADSSO computer account?](how-to-connect-sso-faq#how-can-i-roll-over-the-kerberos-decryption-key-of-the--azureadsso--computer-account-).
+See FAQ [How do I roll over the Kerberos decryption key of the AZUREADSSO computer account?](how-to-connect-sso-faq.md#how-can-i-roll-over-the-kerberos-decryption-key-of-the--azureadsso--computer-account-).
 
 ### Monitoring and logging
 
@@ -404,15 +404,15 @@ Monitor the servers that run the authentication agents to maintain the solution 
 
 Authentication agents log operations to the Windows event logs that are located under Application and Service logs. You can also turn on logging for troubleshooting.
 
-To confirm the various actions performed on staged rollout, you can [Audit events for PHS, PTA, or seamless SSO](how-to-connect-staged-rollout#auditing).
+To confirm the various actions performed on staged rollout, you can [Audit events for PHS, PTA, or seamless SSO](how-to-connect-staged-rollout.md#auditing).
 
 ### Troubleshoot
 
 Your support team should understand how to troubleshoot any authentication issues that arise either during, or after the change from federation to managed. Use the following troubleshooting documentation to help your support team familiarize themselves with the common troubleshooting steps and appropriate actions that can help to isolate and resolve the issue.
 
-- [Microsoft Entra PHS](tshoot-connect-password-hash-synchronization)
-- [Microsoft Entra PTA](tshoot-connect-pass-through-authentication)
-- [Microsoft Entra seamless SSO](tshoot-connect-sso)
+- [Microsoft Entra PHS](tshoot-connect-password-hash-synchronization.md)
+- [Microsoft Entra PTA](tshoot-connect-pass-through-authentication.md)
+- [Microsoft Entra seamless SSO](tshoot-connect-sso.md)
 
 ## Decommission AD FS infrastructure
 
@@ -420,18 +420,18 @@ Your support team should understand how to troubleshoot any authentication issue
 
 Migration requires assessing how the application is configured on-premises, and then mapping that configuration to Microsoft Entra ID.
 
-If you plan to keep using AD FS with on-premises & SaaS Applications using SAML / WS-FED or OAuth protocols, you'll use both AD FS and Microsoft Entra ID after you convert the domains for user authentication. In this case, you can protect your on-premises applications and resources with Secure Hybrid Access (SHA) through [Microsoft Entra application proxy](../../app-proxy/overview-what-is-app-proxy) or one of [Microsoft Entra ID partner integrations](../../enterprise-apps/secure-hybrid-access). Using Application Proxy or one of our partners can provide secure remote access to your on-premises applications. Users benefit by easily connecting to their applications from any device after a [single sign-on](../../enterprise-apps/add-application-portal-setup-sso). For more information, see [Enable single sign-on for an enterprise application with a relying party security token service](../../enterprise-apps/add-application-portal-setup-sso-rpsts).
+If you plan to keep using AD FS with on-premises & SaaS Applications using SAML / WS-FED or OAuth protocols, you'll use both AD FS and Microsoft Entra ID after you convert the domains for user authentication. In this case, you can protect your on-premises applications and resources with Secure Hybrid Access (SHA) through [Microsoft Entra application proxy](../../app-proxy/overview-what-is-app-proxy.md) or one of [Microsoft Entra ID partner integrations](../../enterprise-apps/secure-hybrid-access.md). Using Application Proxy or one of our partners can provide secure remote access to your on-premises applications. Users benefit by easily connecting to their applications from any device after a [single sign-on](../../enterprise-apps/add-application-portal-setup-sso.md). For more information, see [Enable single sign-on for an enterprise application with a relying party security token service](../../enterprise-apps/add-application-portal-setup-sso-rpsts.md).
 
-You can move SaaS applications that are currently federated with ADFS to Microsoft Entra ID. Reconfigure to authenticate with Microsoft Entra ID either via a built-in connector from the [Azure App gallery](https://azuremarketplace.microsoft.com/marketplace/apps/category/azure-active-directory-apps), or by [registering the application in Microsoft Entra ID](../../../identity-platform/quickstart-register-app).
+You can move SaaS applications that are currently federated with ADFS to Microsoft Entra ID. Reconfigure to authenticate with Microsoft Entra ID either via a built-in connector from the [Azure App gallery](https://azuremarketplace.microsoft.com/marketplace/apps/category/azure-active-directory-apps), or by [registering the application in Microsoft Entra ID](../../../identity-platform/quickstart-register-app.md).
 
-For more information, see [Moving application authentication from Active Directory Federation Services to Microsoft Entra ID](../../enterprise-apps/migrate-adfs-apps-stages).
+For more information, see [Moving application authentication from Active Directory Federation Services to Microsoft Entra ID](../../enterprise-apps/migrate-adfs-apps-stages.md).
 
 ### Remove relying party trust
 
-If you've Microsoft Entra Connect Health, you can [monitor usage](how-to-connect-health-adfs) from the [Microsoft Entra admin center](https://entra.microsoft.com). In case the usage shows no new auth req and you validate that all users and clients are successfully authenticating via Microsoft Entra ID, it's safe to remove the Microsoft 365 relying party trust.
+If you've Microsoft Entra Connect Health, you can [monitor usage](how-to-connect-health-adfs.md) from the [Microsoft Entra admin center](https://entra.microsoft.com). In case the usage shows no new auth req and you validate that all users and clients are successfully authenticating via Microsoft Entra ID, it's safe to remove the Microsoft 365 relying party trust.
 
 If you don't use AD FS for other purposes (that is, for other relying party trusts), you can decommission AD FS at this point.
 
 ### Remove AD FS
 
-For a full list of steps to take to completely remove AD FS from the environment follow the [Active Directory Federation Services (AD FS) decommission guide](/en-us/windows-server/identity/ad-fs/decommission/adfs-decommission-guide).
+For a full list of steps to take to completely remove AD FS from the environment follow the [Active Directory Federation Services (AD FS) decommission guide](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/decommission/adfs-decommission-guide).

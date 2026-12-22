@@ -40,31 +40,31 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article describes the key steps to configure a multitenant organization using Microsoft Graph PowerShell or Microsoft Graph API. This article uses an example owner tenant named *Cairo* and two member tenants named *Berlin* and *Athens*.
 
-If you instead want to use the Microsoft 365 admin center to configure a multitenant organization, see [Set up a multitenant org in Microsoft 365](/en-us/microsoft-365/enterprise/set-up-multi-tenant-org) and [Join or leave a multitenant organization in Microsoft 365](/en-us/microsoft-365/enterprise/join-leave-multi-tenant-org). To learn how to configure Microsoft Teams for your multitenant organization, see the [Microsoft Teams desktop client](/en-us/microsoftteams/new-teams-desktop-admin).
+If you instead want to use the Microsoft 365 admin center to configure a multitenant organization, see [Set up a multitenant org in Microsoft 365](https://learn.microsoft.com/en-us/microsoft-365/enterprise/set-up-multi-tenant-org) and [Join or leave a multitenant organization in Microsoft 365](https://learn.microsoft.com/en-us/microsoft-365/enterprise/join-leave-multi-tenant-org). To learn how to configure Microsoft Teams for your multitenant organization, see the [Microsoft Teams desktop client](https://learn.microsoft.com/en-us/microsoftteams/new-teams-desktop-admin).
 
-[![Diagram that shows a multitenant organization with one owner tenant and two member tenants.](media/multi-tenant-organization-configure-graph/configure-multitenant-organization-diagram.png)](media/multi-tenant-organization-configure-graph/configure-multitenant-organization-diagram.png#lightbox)
+[![Diagram that shows a multitenant organization with one owner tenant and two member tenants.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/multi-tenant-organization-configure-graph/configure-multitenant-organization-diagram.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/multi-tenant-organization-configure-graph/configure-multitenant-organization-diagram.png#lightbox)
 
 ## Prerequisites
 
-![Icon for the owner tenant.](../../media/common/icons/entra-id.png)**Owner tenant**
+![Icon for the owner tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)**Owner tenant**
 
-- For license information, see [License requirements](multi-tenant-organization-overview#license-requirements).
-- [Security Administrator](../role-based-access-control/permissions-reference#security-administrator) role to configure cross-tenant access settings and templates for the multitenant organization.
-- [Privileged Role Administrator](../role-based-access-control/permissions-reference#privileged-role-administrator) role to consent to required permissions.
+- For license information, see [License requirements](multi-tenant-organization-overview.md#license-requirements).
+- [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator) role to configure cross-tenant access settings and templates for the multitenant organization.
+- [Privileged Role Administrator](../role-based-access-control/permissions-reference.md#privileged-role-administrator) role to consent to required permissions.
 
-![Icon for the member tenant.](../../media/common/icons/entra-id-purple.png)**Member tenant**
+![Icon for the member tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Member tenant**
 
-- For license information, see [License requirements](multi-tenant-organization-overview#license-requirements).
-- [Security Administrator](../role-based-access-control/permissions-reference#security-administrator) role to configure cross-tenant access settings and templates for the multitenant organization.
-- [Privileged Role Administrator](../role-based-access-control/permissions-reference#privileged-role-administrator) role to consent to required permissions.
+- For license information, see [License requirements](multi-tenant-organization-overview.md#license-requirements).
+- [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator) role to configure cross-tenant access settings and templates for the multitenant organization.
+- [Privileged Role Administrator](../role-based-access-control/permissions-reference.md#privileged-role-administrator) role to consent to required permissions.
 
 ## Step 1: Sign in to the owner tenant
 
-![Icon for the owner tenant.](../../media/common/icons/entra-id.png)**Owner tenant**
+![Icon for the owner tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)**Owner tenant**
 
 # [PowerShell](#tab/ms-powershell)
 1. Start PowerShell.
-2. If necessary, install the [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation).
+2. If necessary, install the [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 3. Get the tenant ID of the owner and member tenants and initialize variables.
 
     ```powershell
@@ -72,7 +72,7 @@ If you instead want to use the Microsoft 365 admin center to configure a multite
     $MemberTenantIdB = "<MemberTenantIdB>"
     $MemberTenantIdA = "<MemberTenantIdA>"
     ```
-4. Use the [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) command to sign in to the owner tenant and consent to the following required permissions.
+4. Use the [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) command to sign in to the owner tenant and consent to the following required permissions.
 
     - `MultiTenantOrganization.ReadWrite.All`
     - `Policy.Read.All`
@@ -102,15 +102,15 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
 
 ## Step 2: Create a multitenant organization
 
-![Icon for the owner tenant.](../../media/common/icons/entra-id.png)**Owner tenant**
+![Icon for the owner tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)**Owner tenant**
 
 # [PowerShell](#tab/ms-powershell)
-1. In the owner tenant, use the [Update-MgTenantRelationshipMultiTenantOrganization](/en-us/powershell/module/microsoft.graph.identity.signins/update-mgtenantrelationshipmultitenantorganization) command to create your multitenant organization. This operation can take a few minutes.
+1. In the owner tenant, use the [Update-MgTenantRelationshipMultiTenantOrganization](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/update-mgtenantrelationshipmultitenantorganization) command to create your multitenant organization. This operation can take a few minutes.
 
     ```powershell
     Update-MgTenantRelationshipMultiTenantOrganization -DisplayName "Cairo"
     ```
-2. Use the [Get-MgTenantRelationshipMultiTenantOrganization](/en-us/powershell/module/microsoft.graph.identity.signins/get-mgtenantrelationshipmultitenantorganization) command to check that the operation has completed before proceeding.
+2. Use the [Get-MgTenantRelationshipMultiTenantOrganization](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgtenantrelationshipmultitenantorganization) command to check that the operation has completed before proceeding.
 
     ```powershell
     Get-MgTenantRelationshipMultiTenantOrganization | Format-List
@@ -128,7 +128,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
     ```
 
 # [Microsoft Graph](#tab/ms-graph)
-1. In the owner tenant, use the [Create multiTenantOrganization](/en-us/graph/api/tenantrelationship-put-multitenantorganization) API to create your multitenant organization. This operation can take a few minutes.
+1. In the owner tenant, use the [Create multiTenantOrganization](https://learn.microsoft.com/en-us/graph/api/tenantrelationship-put-multitenantorganization) API to create your multitenant organization. This operation can take a few minutes.
 
     **Request**
 
@@ -138,7 +138,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
         "displayName": "Cairo"
     }
     ```
-2. Use the [Get multiTenantOrganization](/en-us/graph/api/multitenantorganization-get) API to check that the operation has completed before proceeding.
+2. Use the [Get multiTenantOrganization](https://learn.microsoft.com/en-us/graph/api/multitenantorganization-get) API to check that the operation has completed before proceeding.
 
     **Request**
 
@@ -163,10 +163,10 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
 
 ## Step 3: Add tenants
 
-![Icon for the owner tenant.](../../media/common/icons/entra-id.png)**Owner tenant**
+![Icon for the owner tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)**Owner tenant**
 
 # [PowerShell](#tab/ms-powershell)
-1. In the owner tenant, use the [New-MgTenantRelationshipMultiTenantOrganizationTenant](/en-us/powershell/module/microsoft.graph.identity.signins/new-mgtenantrelationshipmultitenantorganizationtenant) command to add tenants to your multitenant organization.
+1. In the owner tenant, use the [New-MgTenantRelationshipMultiTenantOrganizationTenant](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/new-mgtenantrelationshipmultitenantorganizationtenant) command to add tenants to your multitenant organization.
 
     ```powershell
     New-MgTenantRelationshipMultiTenantOrganizationTenant -TenantID $MemberTenantIdB -DisplayName "Berlin" | Format-List
@@ -175,7 +175,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
     ```powershell
     New-MgTenantRelationshipMultiTenantOrganizationTenant -TenantID $MemberTenantIdA -DisplayName "Athens" | Format-List
     ```
-2. Use the [Get-MgTenantRelationshipMultiTenantOrganizationTenant](/en-us/powershell/module/microsoft.graph.identity.signins/get-mgtenantrelationshipmultitenantorganizationtenant) command to verify that the operation has completed before proceeding.
+2. Use the [Get-MgTenantRelationshipMultiTenantOrganizationTenant](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgtenantrelationshipmultitenantorganizationtenant) command to verify that the operation has completed before proceeding.
 
     ```powershell
     Get-MgTenantRelationshipMultiTenantOrganizationTenant | Format-List
@@ -220,7 +220,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
     ```
 
 # [Microsoft Graph](#tab/ms-graph)
-1. In the owner tenant, use the [Add multiTenantOrganizationMember](/en-us/graph/api/multitenantorganization-post-tenants) API to add tenants to your multitenant organization.
+1. In the owner tenant, use the [Add multiTenantOrganizationMember](https://learn.microsoft.com/en-us/graph/api/multitenantorganization-post-tenants) API to add tenants to your multitenant organization.
 
     **Request**
 
@@ -241,7 +241,7 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
         "displayName": "Athens"
     }
     ```
-2. Use the [List multiTenantOrganizationMembers](/en-us/graph/api/multitenantorganization-list-tenants) API to verify that the operation has completed before proceeding.
+2. Use the [List multiTenantOrganizationMembers](https://learn.microsoft.com/en-us/graph/api/multitenantorganization-list-tenants) API to verify that the operation has completed before proceeding.
 
     **Request**
 
@@ -303,17 +303,17 @@ These steps describe how to use Microsoft Graph Explorer, but you can also use a
 
 ## Step 4: (Optional) Change the role of a tenant
 
-![Icon for the owner tenant.](../../media/common/icons/entra-id.png)**Owner tenant**
+![Icon for the owner tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)**Owner tenant**
 
 By default, tenants added to the multitenant organization are member tenants. Optionally, you can change them to owner tenants, which allow them to add other tenants to the multitenant organization. You can also change an owner tenant to a member tenant.
 
 # [PowerShell](#tab/ms-powershell)
-1. In the owner tenant, use the [Update-MgTenantRelationshipMultiTenantOrganizationTenant](/en-us/powershell/module/microsoft.graph.identity.signins/update-mgtenantrelationshipmultitenantorganizationtenant) command to change a member tenant to an owner tenant.
+1. In the owner tenant, use the [Update-MgTenantRelationshipMultiTenantOrganizationTenant](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/update-mgtenantrelationshipmultitenantorganizationtenant) command to change a member tenant to an owner tenant.
 
     ```powershell
     Update-MgTenantRelationshipMultiTenantOrganizationTenant -MultiTenantOrganizationMemberId $MemberTenantIdB -Role "Owner" | Format-List
     ```
-2. Use the [Get-MgTenantRelationshipMultiTenantOrganizationTenant](/en-us/powershell/module/microsoft.graph.identity.signins/get-mgtenantrelationshipmultitenantorganizationtenant) command to verify the change.
+2. Use the [Get-MgTenantRelationshipMultiTenantOrganizationTenant](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgtenantrelationshipmultitenantorganizationtenant) command to verify the change.
 
     ```powershell
     Get-MgTenantRelationshipMultiTenantOrganizationTenant -MultiTenantOrganizationMemberId $MemberTenantIdB | Format-List
@@ -335,7 +335,7 @@ By default, tenants added to the multitenant organization are member tenants. Op
     ```
 
 # [Microsoft Graph](#tab/ms-graph)
-1. In the owner tenant, use the [Update multiTenantOrganizationMember](/en-us/graph/api/multitenantorganizationmember-update) API to change a member tenant to an owner tenant.
+1. In the owner tenant, use the [Update multiTenantOrganizationMember](https://learn.microsoft.com/en-us/graph/api/multitenantorganizationmember-update) API to change a member tenant to an owner tenant.
 
     **Request**
 
@@ -345,7 +345,7 @@ By default, tenants added to the multitenant organization are member tenants. Op
         "role": "owner"
     }
     ```
-2. Use the [Get multiTenantOrganizationMember](/en-us/graph/api/multitenantorganizationmember-get) API to verify the change.
+2. Use the [Get multiTenantOrganizationMember](https://learn.microsoft.com/en-us/graph/api/multitenantorganizationmember-get) API to verify the change.
 
     **Request**
 
@@ -373,7 +373,7 @@ By default, tenants added to the multitenant organization are member tenants. Op
         } 
     }
     ```
-3. Use the [Update multiTenantOrganizationMember](/en-us/graph/api/multitenantorganizationmember-update) API to change an owner tenant to a member tenant.
+3. Use the [Update multiTenantOrganizationMember](https://learn.microsoft.com/en-us/graph/api/multitenantorganizationmember-update) API to change an owner tenant to a member tenant.
 
     **Request**
 
@@ -388,17 +388,17 @@ By default, tenants added to the multitenant organization are member tenants. Op
 
 ## Step 5: (Optional) Remove a member tenant
 
-![Icon for the owner tenant.](../../media/common/icons/entra-id.png)**Owner tenant**
+![Icon for the owner tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)**Owner tenant**
 
 You can remove any member tenant, including your own. You can't remove owner tenants. Also, you can't remove the original creator tenant, even if it has been changed from owner to member.
 
 # [PowerShell](#tab/ms-powershell)
-1. In the owner tenant, use the [Remove-MgTenantRelationshipMultiTenantOrganizationTenant](/en-us/powershell/module/microsoft.graph.identity.signins/remove-mgtenantrelationshipmultitenantorganizationtenant) command to remove any member tenant. This operation takes a few minutes.
+1. In the owner tenant, use the [Remove-MgTenantRelationshipMultiTenantOrganizationTenant](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/remove-mgtenantrelationshipmultitenantorganizationtenant) command to remove any member tenant. This operation takes a few minutes.
 
     ```powershell
     Remove-MgTenantRelationshipMultiTenantOrganizationTenant -MultiTenantOrganizationMemberId <MemberTenantIdD>
     ```
-2. Use the [Get-MgTenantRelationshipMultiTenantOrganizationTenant](/en-us/powershell/module/microsoft.graph.identity.signins/get-mgtenantrelationshipmultitenantorganizationtenant) command to verify the change.
+2. Use the [Get-MgTenantRelationshipMultiTenantOrganizationTenant](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgtenantrelationshipmultitenantorganizationtenant) command to verify the change.
 
     ```powershell
     Get-MgTenantRelationshipMultiTenantOrganizationTenant -MultiTenantOrganizationMemberId <MemberTenantIdD>
@@ -417,14 +417,14 @@ You can remove any member tenant, including your own. You can't remove owner ten
     ```
 
 # [Microsoft Graph](#tab/ms-graph)
-1. In the owner tenant, use the [Remove multiTenantOrganizationMember](/en-us/graph/api/multitenantorganization-delete-tenants) API to remove any member tenant. This operation takes a few minutes.
+1. In the owner tenant, use the [Remove multiTenantOrganizationMember](https://learn.microsoft.com/en-us/graph/api/multitenantorganization-delete-tenants) API to remove any member tenant. This operation takes a few minutes.
 
     **Request**
 
     ```http
     DELETE https://graph.microsoft.com/v1.0/tenantRelationships/multiTenantOrganization/tenants/{memberTenantIdD}
     ```
-2. Use the [Get multiTenantOrganizationMember](/en-us/graph/api/multitenantorganizationmember-get) API to verify the change.
+2. Use the [Get multiTenantOrganizationMember](https://learn.microsoft.com/en-us/graph/api/multitenantorganizationmember-get) API to verify the change.
 
     **Request**
 
@@ -477,13 +477,13 @@ You can remove any member tenant, including your own. You can't remove owner ten
 
 ## Step 6: Sign in to a member tenant
 
-![Icon for the member tenant.](../../media/common/icons/entra-id-purple.png)**Member tenant**
+![Icon for the member tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Member tenant**
 
 The Cairo tenant created a multitenant organization and added the Berlin and Athens tenants. In these steps, you sign in to the Berlin tenant and join the multitenant organization created by Cairo.
 
 # [PowerShell](#tab/ms-powershell)
 1. Start PowerShell.
-2. Use the [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) command to sign in to the member tenant and consent to the following required permissions.
+2. Use the [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) command to sign in to the member tenant and consent to the following required permissions.
 
     - `MultiTenantOrganization.ReadWrite.All`
     - `Policy.Read.All`
@@ -511,15 +511,15 @@ The Cairo tenant created a multitenant organization and added the Berlin and Ath
 
 ## Step 7: Join the multitenant organization
 
-![Icon for the member tenant.](../../media/common/icons/entra-id-purple.png)**Member tenant**
+![Icon for the member tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Member tenant**
 
 # [PowerShell](#tab/ms-powershell)
-1. In the member tenant, use the [Update-MgTenantRelationshipMultiTenantOrganizationJoinRequest](/en-us/powershell/module/microsoft.graph.identity.signins/update-mgtenantrelationshipmultitenantorganizationjoinrequest) command to join the multitenant organization.
+1. In the member tenant, use the [Update-MgTenantRelationshipMultiTenantOrganizationJoinRequest](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/update-mgtenantrelationshipmultitenantorganizationjoinrequest) command to join the multitenant organization.
 
     ```powershell
     Update-MgTenantRelationshipMultiTenantOrganizationJoinRequest -AddedByTenantId $OwnerTenantId | Format-List
     ```
-2. Use the [Get-MgTenantRelationshipMultiTenantOrganizationJoinRequest](/en-us/powershell/module/microsoft.graph.identity.signins/get-mgtenantrelationshipmultitenantorganizationjoinrequest) command to verify the join.
+2. Use the [Get-MgTenantRelationshipMultiTenantOrganizationJoinRequest](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgtenantrelationshipmultitenantorganizationjoinrequest) command to verify the join.
 
     ```powershell
     Get-MgTenantRelationshipMultiTenantOrganizationJoinRequest | Format-List
@@ -533,7 +533,7 @@ The Cairo tenant created a multitenant organization and added the Berlin and Ath
     TransitionDetails    : Microsoft.Graph.PowerShell.Models.MicrosoftGraphMultiTenantOrganizationJoinRequestTransitionDetails
     AdditionalProperties : {[@odata.context, https://graph.microsoft.com/v1.0/$metadata#tenantRelationships/multiTenantOrganization/joinRequest/$entity]}
     ```
-3. Use the [Get-MgTenantRelationshipMultiTenantOrganizationTenant](/en-us/powershell/module/microsoft.graph.identity.signins/get-mgtenantrelationshipmultitenantorganizationtenant) command to check the multitenant organization itself. It should reflect the join operation.
+3. Use the [Get-MgTenantRelationshipMultiTenantOrganizationTenant](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgtenantrelationshipmultitenantorganizationtenant) command to check the multitenant organization itself. It should reflect the join operation.
 
     ```powershell
     Get-MgTenantRelationshipMultiTenantOrganizationTenant | Format-List
@@ -567,7 +567,7 @@ The Cairo tenant created a multitenant organization and added the Berlin and Ath
 4. To allow for asynchronous processing, wait **up to 2 hours** before joining a multitenant organization is completed.
 
 # [Microsoft Graph](#tab/ms-graph)
-1. In the member tenant, use the [Update multiTenantOrganizationJoinRequestRecord](/en-us/graph/api/multitenantorganizationjoinrequestrecord-update) API to join the multitenant organization.
+1. In the member tenant, use the [Update multiTenantOrganizationJoinRequestRecord](https://learn.microsoft.com/en-us/graph/api/multitenantorganizationjoinrequestrecord-update) API to join the multitenant organization.
 
     **Request**
 
@@ -577,7 +577,7 @@ The Cairo tenant created a multitenant organization and added the Berlin and Ath
         "addedByTenantId": "{ownerTenantId}"
     }
     ```
-2. Use the [Get multiTenantOrganizationJoinRequestRecord](/en-us/graph/api/multitenantorganizationjoinrequestrecord-get) API to verify the join.
+2. Use the [Get multiTenantOrganizationJoinRequestRecord](https://learn.microsoft.com/en-us/graph/api/multitenantorganizationjoinrequestrecord-get) API to verify the join.
 
     **Request**
 
@@ -618,7 +618,7 @@ The Cairo tenant created a multitenant organization and added the Berlin and Ath
         "transitionDetails": null
     }
     ```
-3. Use the [List multiTenantOrganizationMembers](/en-us/graph/api/multitenantorganization-list-tenants) API to check the multitenant organization itself. It should reflect the join operation.
+3. Use the [List multiTenantOrganizationMembers](https://learn.microsoft.com/en-us/graph/api/multitenantorganization-list-tenants) API to check the multitenant organization itself. It should reflect the join operation.
 
     **Request**
 
@@ -671,21 +671,21 @@ The Cairo tenant created a multitenant organization and added the Berlin and Ath
 
 ## Step 8: (Optional) Leave the multitenant organization
 
-![Icon for the member tenant.](../../media/common/icons/entra-id-purple.png)**Member tenant**
+![Icon for the member tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Member tenant**
 
 You can leave a multitenant organization that you have joined. The process for removing your own tenant from the multitenant organization is the same as the process for removing another tenant from the multitenant organization.
 
 If your tenant is the only multitenant organization owner, you must designate a new tenant to be the multitenant organization owner. For steps, see Step 4: (Optional) Change the role of a tenant.
 
 # [PowerShell](#tab/ms-powershell)
-- In the tenant, use the [Remove-MgTenantRelationshipMultiTenantOrganizationTenant](/en-us/powershell/module/microsoft.graph.identity.signins/remove-mgtenantrelationshipmultitenantorganizationtenant) command to remove the tenant. This operation takes a few minutes.
+- In the tenant, use the [Remove-MgTenantRelationshipMultiTenantOrganizationTenant](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/remove-mgtenantrelationshipmultitenantorganizationtenant) command to remove the tenant. This operation takes a few minutes.
 
     ```powershell
     Remove-MgTenantRelationshipMultiTenantOrganizationTenant -MultiTenantOrganizationMemberId <MemberTenantId>
     ```
 
 # [Microsoft Graph](#tab/ms-graph)
-- In the tenant, use the [Remove multiTenantOrganizationMember](/en-us/graph/api/multitenantorganization-delete-tenants) API to remove the tenant. This operation takes a few minutes.
+- In the tenant, use the [Remove multiTenantOrganizationMember](https://learn.microsoft.com/en-us/graph/api/multitenantorganization-delete-tenants) API to remove the tenant. This operation takes a few minutes.
 
     **Request**
 
@@ -697,19 +697,19 @@ If your tenant is the only multitenant organization owner, you must designate a 
 
 ## Step 9: (Optional) Delete the multitenant organization
 
-![Icon for the owner tenant.](../../media/common/icons/entra-id.png)**Owner tenant**
+![Icon for the owner tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)**Owner tenant**
 
 You delete a multitenant organization by removing all tenants. The process for removing the final owner tenant is the same as the process for removing all other member tenants.
 
 # [PowerShell](#tab/ms-powershell)
-- In the final owner tenant, use the [Remove-MgTenantRelationshipMultiTenantOrganizationTenant](/en-us/powershell/module/microsoft.graph.identity.signins/remove-mgtenantrelationshipmultitenantorganizationtenant) command to remove the tenant. This operation takes a few minutes.
+- In the final owner tenant, use the [Remove-MgTenantRelationshipMultiTenantOrganizationTenant](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/remove-mgtenantrelationshipmultitenantorganizationtenant) command to remove the tenant. This operation takes a few minutes.
 
     ```powershell
     Remove-MgTenantRelationshipMultiTenantOrganizationTenant -MultiTenantOrganizationMemberId $OwnerTenantId
     ```
 
 # [Microsoft Graph](#tab/ms-graph)
-- In the final owner tenant, use the [Remove multiTenantOrganizationMember](/en-us/graph/api/multitenantorganization-delete-tenants) API to remove the tenant. This operation takes a few minutes.
+- In the final owner tenant, use the [Remove multiTenantOrganizationMember](https://learn.microsoft.com/en-us/graph/api/multitenantorganization-delete-tenants) API to remove the tenant. This operation takes a few minutes.
 
     **Request**
 

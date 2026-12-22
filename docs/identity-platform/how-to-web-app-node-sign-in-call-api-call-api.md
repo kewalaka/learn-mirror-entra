@@ -32,15 +32,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Call an API in a Node.js web application - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
-In this article, you learn how to call a web API from your Node.js client web app using the access token you acquire in [Acquire access token](how-to-web-app-node-sign-in-call-api-sign-in-acquire-access-token#acquire-access-token). The web API is protected by Microsoft Entra External ID. This article is the fourth and last part of a four-part guide series.
+In this article, you learn how to call a web API from your Node.js client web app using the access token you acquire in [Acquire access token](how-to-web-app-node-sign-in-call-api-sign-in-acquire-access-token.md#acquire-access-token). The web API is protected by Microsoft Entra External ID. This article is the fourth and last part of a four-part guide series.
 
 ## Prerequisite
 
-- Complete the steps in the first part of this guide series, [Prepare external tenant to call an API in a Node.js web application](how-to-web-app-node-sign-in-call-api-prepare-tenant).
-- Complete the steps in the second part of this guide series, [Prepare app to call an API in a Node.js web application](how-to-web-app-node-sign-in-call-api-prepare-app).
-- Complete the steps in third the part of this guide series [Acquire an access token in your Node.js web app](how-to-web-app-node-sign-in-call-api-sign-in-acquire-access-token) article.
+- Complete the steps in the first part of this guide series, [Prepare external tenant to call an API in a Node.js web application](how-to-web-app-node-sign-in-call-api-prepare-tenant.md).
+- Complete the steps in the second part of this guide series, [Prepare app to call an API in a Node.js web application](how-to-web-app-node-sign-in-call-api-prepare-app.md).
+- Complete the steps in third the part of this guide series [Acquire an access token in your Node.js web app](how-to-web-app-node-sign-in-call-api-sign-in-acquire-access-token.md) article.
 
 ## Update code
 
@@ -75,7 +75,7 @@ In this article, you learn how to call a web API from your Node.js client web ap
     This file contains express routes for create, read and delete resource in the protected API. Each route uses three middleware functions, which execute in that sequence:
 
     - `isAuthenticated` checks whether the user is authenticated.
-    - `getToken` requests an access token. You defined this function earlier in [Acquire access token](how-to-web-app-node-sign-in-call-api-sign-in-acquire-access-token#acquire-access-token). For example, the create resource route (POST request) requests an access token with read and write permissions.
+    - `getToken` requests an access token. You defined this function earlier in [Acquire access token](how-to-web-app-node-sign-in-call-api-sign-in-acquire-access-token.md#acquire-access-token). For example, the create resource route (POST request) requests an access token with read and write permissions.
     - Finally, the `postToDo` or `deleteToDo``getToDos` methods handles the actual logic for manipulating the resource. These functions are defined in *controller/todolistController.js* file.
 2. In your code editor, open *controller/todolistController.js* file, then add the following code:
 
@@ -204,7 +204,7 @@ In this article, you learn how to call a web API from your Node.js client web ap
 
 At this point, you're ready to call the web API from the client web app:
 
-1. Use the steps in [Secure an ASP.NET web API](/en-us/entra/external-id/customers/tutorial-protect-web-api-dotnet-core-build-app) article to start your web API app. Your web API is now ready to serve client requests.
+1. Use the steps in [Secure an ASP.NET web API](https://learn.microsoft.com/en-us/entra/external-id/customers/tutorial-protect-web-api-dotnet-core-build-app) article to start your web API app. Your web API is now ready to serve client requests.
 2. In your terminal, make sure you're in the project folder that contains your client web app such as `ciam-sign-in-call-api-node-express-web-app`, then run the following command:
 
     ```console
@@ -212,4 +212,4 @@ At this point, you're ready to call the web API from the client web app:
     ```
 
     Your client web app starts.
-3. Use the steps in [Run and test sample web app and API](quickstart-web-app-node-sign-in-call-api#run-and-test-sample-web-app-and-api) to demonstrate how the client app calls the web API.
+3. Use the steps in [Run and test sample web app and API](quickstart-web-app-node-sign-in-call-api.md#run-and-test-sample-web-app-and-api) to demonstrate how the client app calls the web API.

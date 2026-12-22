@@ -73,15 +73,15 @@ The HTML report has the following:
 
 In order to use the Single Object Sync tool, you need to use the following:
 
-- 2021 March release ([1.6.4.0](reference-connect-version-history#1640)) of Microsoft Entra Connect or later.
-- [PowerShell 5.0](/en-us/powershell/scripting/windows-powershell/whats-new/what-s-new-in-windows-powershell-50)
+- 2021 March release ([1.6.4.0](reference-connect-version-history.md#1640)) of Microsoft Entra Connect or later.
+- [PowerShell 5.0](https://learn.microsoft.com/en-us/powershell/scripting/windows-powershell/whats-new/what-s-new-in-windows-powershell-50)
 
 ### Run the Single Object Sync tool
 
 To run the Single Object Sync tool, perform the following steps:
 
 1. Open a new Windows PowerShell session on your Microsoft Entra Connect server with the Run as Administrator option.
-2. Set the [execution policy](/en-us/powershell/module/microsoft.powershell.security/set-executionpolicy) to RemoteSigned or Unrestricted.
+2. Set the [execution policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/set-executionpolicy) to RemoteSigned or Unrestricted.
 3. Disable the sync scheduler after verifying that no synchronization operations are running.
 
     `Set-ADSyncScheduler -SyncCycleEnabled $false`

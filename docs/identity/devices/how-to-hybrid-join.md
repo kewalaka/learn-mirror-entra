@@ -34,17 +34,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure Microsoft Entra hybrid join - Microsoft Entra ID
 
-Bringing your devices to Microsoft Entra ID maximizes user productivity through single sign-on (SSO) across your cloud and on-premises resources. You can secure access to your resources with [Conditional Access](../conditional-access/policy-alt-all-users-compliant-hybrid-or-mfa) at the same time.
+Bringing your devices to Microsoft Entra ID maximizes user productivity through single sign-on (SSO) across your cloud and on-premises resources. You can secure access to your resources with [Conditional Access](../conditional-access/policy-alt-all-users-compliant-hybrid-or-mfa.md) at the same time.
 
 ## Prerequisites
 
 - [Microsoft Entra Connect](https://www.microsoft.com/download/details.aspx?id=47594)version 1.1.819.0 or later.
-    - Don't exclude the default device attributes from your Microsoft Entra Connect Sync configuration. To learn more about default device attributes synced to Microsoft Entra ID, see [Attributes synchronized by Microsoft Entra Connect](../hybrid/connect/reference-connect-sync-attributes-synchronized#windows-10).
-    - If the computer objects of the devices you want to be Microsoft Entra hybrid joined belong to specific organizational units (OUs), configure the correct OUs to sync in Microsoft Entra Connect. To learn more about how to sync computer objects by using Microsoft Entra Connect, see [Organizational unit–based filtering](../hybrid/connect/how-to-connect-sync-configure-filtering#organizational-unitbased-filtering).
-- [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator) credentials for your Microsoft Entra tenant.
+    - Don't exclude the default device attributes from your Microsoft Entra Connect Sync configuration. To learn more about default device attributes synced to Microsoft Entra ID, see [Attributes synchronized by Microsoft Entra Connect](../hybrid/connect/reference-connect-sync-attributes-synchronized.md#windows-10).
+    - If the computer objects of the devices you want to be Microsoft Entra hybrid joined belong to specific organizational units (OUs), configure the correct OUs to sync in Microsoft Entra Connect. To learn more about how to sync computer objects by using Microsoft Entra Connect, see [Organizational unit–based filtering](../hybrid/connect/how-to-connect-sync-configure-filtering.md#organizational-unitbased-filtering).
+- [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) credentials for your Microsoft Entra tenant.
 - Enterprise administrator credentials for each of the on-premises Active Directory Domain Services forests.
 - (**For federated domains**) At least Windows Server 2012 R2 with Active Directory Federation Services installed.
-- Users can register their devices with Microsoft Entra ID. More information about this setting can be found under the heading **Configure device settings**, in the article, [Configure device settings](manage-device-identities#configure-device-settings).
+- Users can register their devices with Microsoft Entra ID. More information about this setting can be found under the heading **Configure device settings**, in the article, [Configure device settings](manage-device-identities.md#configure-device-settings).
 
 ### Network connectivity requirements
 
@@ -60,9 +60,9 @@ Warning
 
 If your organization uses proxy servers that intercept SSL traffic for scenarios like data loss prevention or Microsoft Entra tenant restrictions, ensure that traffic to `https://device.login.microsoftonline.com` and `https://enterpriseregistration.windows.net` are excluded from TLS break-and-inspect. Failure to exclude these URLs might cause interference with client certificate authentication, cause issues with device registration, and device-based Conditional Access.
 
-If your organization requires access to the internet via an outbound proxy, you can use [Web Proxy Auto-Discovery (WPAD)](/en-us/previous-versions/tn-archive/cc995261%28v=technet.10%29) to enable Windows 10 or newer computers for device registration with Microsoft Entra ID. To address issues configuring and managing WPAD, see [Troubleshooting Automatic Detection](/en-us/previous-versions/tn-archive/cc302643%28v=technet.10%29).
+If your organization requires access to the internet via an outbound proxy, you can use [Web Proxy Auto-Discovery (WPAD)](https://learn.microsoft.com/en-us/previous-versions/tn-archive/cc995261%28v=technet.10%29) to enable Windows 10 or newer computers for device registration with Microsoft Entra ID. To address issues configuring and managing WPAD, see [Troubleshooting Automatic Detection](https://learn.microsoft.com/en-us/previous-versions/tn-archive/cc302643%28v=technet.10%29).
 
-If you don't use WPAD, you can configure WinHTTP proxy settings on your computer with a Group Policy Object (GPO) beginning with Windows 10 1709. For more information, see [WinHTTP Proxy Settings deployed by GPO](/en-us/archive/blogs/netgeeks/winhttp-proxy-settings-deployed-by-gpo).
+If you don't use WPAD, you can configure WinHTTP proxy settings on your computer with a Group Policy Object (GPO) beginning with Windows 10 1709. For more information, see [WinHTTP Proxy Settings deployed by GPO](https://learn.microsoft.com/en-us/archive/blogs/netgeeks/winhttp-proxy-settings-deployed-by-gpo).
 
 Note
 
@@ -70,18 +70,18 @@ If you configure proxy settings on your computer by using WinHTTP settings, any 
 
 If your organization requires access to the internet via an authenticated outbound proxy, make sure that your Windows 10 or newer computers can successfully authenticate to the outbound proxy. Because Windows 10 or newer computers run device registration by using machine context, configure outbound proxy authentication by using machine context. Follow up with your outbound proxy provider on the configuration requirements.
 
-Verify devices can access the required Microsoft resources under the system account by using the [Test Device Registration Connectivity](/en-us/samples/azure-samples/testdeviceregconnectivity/testdeviceregconnectivity/) script.
+Verify devices can access the required Microsoft resources under the system account by using the [Test Device Registration Connectivity](https://learn.microsoft.com/en-us/samples/azure-samples/testdeviceregconnectivity/testdeviceregconnectivity/) script.
 
 ## Managed domains
 
-We think most organizations deploy Microsoft Entra hybrid join with managed domains. Managed domains use [password hash sync (PHS)](../hybrid/connect/whatis-phs) or [pass-through authentication (PTA)](../hybrid/connect/how-to-connect-pta) with [seamless single sign-on](../hybrid/connect/how-to-connect-sso). Managed domain scenarios don't require configuring a federation server.
+We think most organizations deploy Microsoft Entra hybrid join with managed domains. Managed domains use [password hash sync (PHS)](../hybrid/connect/whatis-phs.md) or [pass-through authentication (PTA)](../hybrid/connect/how-to-connect-pta.md) with [seamless single sign-on](../hybrid/connect/how-to-connect-sso.md). Managed domain scenarios don't require configuring a federation server.
 
 Configure Microsoft Entra hybrid join by using Microsoft Entra Connect for a managed domain:
 
 1. Open Microsoft Entra Connect, and then select **Configure**.
 2. In **Additional tasks**, select **Configure device options**, and then select **Next**.
 3. In **Overview**, select **Next**.
-4. In **Connect to Microsoft Entra ID**, enter the credentials of a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator) for your Microsoft Entra tenant.
+4. In **Connect to Microsoft Entra ID**, enter the credentials of a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) for your Microsoft Entra tenant.
 5. In **Device options**, select **Configure Microsoft Entra hybrid join**, and then select **Next**.
 6. In **Device operating systems**, select the operating systems that devices in your Active Directory environment use, and then select **Next**.
 7. In **SCP configuration**, for each forest where you want Microsoft Entra Connect to configure a service connection point (SCP), complete the following steps, and then select **Next**.
@@ -90,7 +90,7 @@ Configure Microsoft Entra hybrid join by using Microsoft Entra Connect for a man
     2. Select an **Authentication Service**.
     3. Select **Add** to enter the enterprise administrator credentials.
 
-    ![A screenshot showing Microsoft Entra Connect and options to for SCP configuration in a managed domain.](media/how-to-hybrid-join/azure-ad-connect-scp-configuration-managed.png)
+    ![A screenshot showing Microsoft Entra Connect and options to for SCP configuration in a managed domain.](https://learn.microsoft.com/en-us/entra/identity/devices/media/how-to-hybrid-join/azure-ad-connect-scp-configuration-managed.png)
 8. In **Ready to configure**, select **Configure**.
 9. In **Configuration complete**, select **Exit**.
 
@@ -108,14 +108,14 @@ A federated environment should have an identity provider that supports the follo
 
 Warning
 
-Both **adfs/services/trust/2005/windowstransport** and **adfs/services/trust/13/windowstransport** should be enabled as intranet facing endpoints only and must NOT be exposed as extranet facing endpoints through the Web Application Proxy. To learn more on how to disable WS-Trust Windows endpoints, see [Disable WS-Trust Windows endpoints on the proxy](/en-us/windows-server/identity/ad-fs/deployment/best-practices-securing-ad-fs#disable-ws-trust-windows-endpoints-on-the-proxy-ie-from-extranet). You can see what endpoints are enabled through the AD FS management console under **Service** &gt; **Endpoints**.
+Both **adfs/services/trust/2005/windowstransport** and **adfs/services/trust/13/windowstransport** should be enabled as intranet facing endpoints only and must NOT be exposed as extranet facing endpoints through the Web Application Proxy. To learn more on how to disable WS-Trust Windows endpoints, see [Disable WS-Trust Windows endpoints on the proxy](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/best-practices-securing-ad-fs#disable-ws-trust-windows-endpoints-on-the-proxy-ie-from-extranet). You can see what endpoints are enabled through the AD FS management console under **Service** &gt; **Endpoints**.
 
 Configure Microsoft Entra hybrid join by using Microsoft Entra Connect for a federated environment:
 
 1. Open Microsoft Entra Connect, and then select **Configure**.
 2. On the **Additional tasks** page, select **Configure device options**, and then select **Next**.
 3. On the **Overview** page, select **Next**.
-4. On the **Connect to Microsoft Entra ID** page, enter the credentials of a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator) for your Microsoft Entra tenant, and then select **Next**.
+4. On the **Connect to Microsoft Entra ID** page, enter the credentials of a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) for your Microsoft Entra tenant, and then select **Next**.
 5. On the **Device options** page, select **Configure Microsoft Entra hybrid join**, and then select **Next**.
 6. On the **SCP** page, complete the following steps, and then select **Next**:
 
@@ -123,7 +123,7 @@ Configure Microsoft Entra hybrid join by using Microsoft Entra Connect for a fed
     2. Select the authentication service. You must select **AD FS server** unless your organization has exclusively Windows 10 or newer clients and you configure computer/device sync, or your organization uses seamless SSO.
     3. Select **Add** to enter the enterprise administrator credentials.
 
-    ![A screenshot showing Microsoft Entra Connect and options to for SCP configuration in a federated domain.](media/how-to-hybrid-join/azure-ad-connect-scp-configuration-federated.png)
+    ![A screenshot showing Microsoft Entra Connect and options to for SCP configuration in a federated domain.](https://learn.microsoft.com/en-us/entra/identity/devices/media/how-to-hybrid-join/azure-ad-connect-scp-configuration-federated.png)
 7. On the **Device operating systems** page, select the operating systems that the devices in your Active Directory environment use, and then select **Next**.
 8. On the **Federation configuration** page, enter the credentials of your AD FS administrator, and then select **Next**.
 9. On the **Ready to configure** page, select **Configure**.
@@ -135,9 +135,9 @@ With Windows 10 1803 or newer, if instantaneous Microsoft Entra hybrid join for 
 
 ## Other scenarios
 
-Organizations can test Microsoft Entra hybrid join on a subset of their environment before a full rollout. The steps to complete a targeted deployment can be found in the article [Microsoft Entra hybrid join targeted deployment](hybrid-join-control). Organizations should include a sample of users from varying roles and profiles in this pilot group. A targeted rollout helps identify any issues your plan might not address before you enable for the entire organization.
+Organizations can test Microsoft Entra hybrid join on a subset of their environment before a full rollout. The steps to complete a targeted deployment can be found in the article [Microsoft Entra hybrid join targeted deployment](hybrid-join-control.md). Organizations should include a sample of users from varying roles and profiles in this pilot group. A targeted rollout helps identify any issues your plan might not address before you enable for the entire organization.
 
-Some organizations might not be able to use Microsoft Entra Connect to configure AD FS. The steps to configure the claims manually can be found in the article [Configure Microsoft Entra hybrid join manually](hybrid-join-manual).
+Some organizations might not be able to use Microsoft Entra Connect to configure AD FS. The steps to configure the claims manually can be found in the article [Configure Microsoft Entra hybrid join manually](hybrid-join-manual.md).
 
 ### US Government cloud (inclusive of GCCHigh and DoD)
 
@@ -152,7 +152,7 @@ For organizations in [Azure Government](https://azure.microsoft.com/global-infra
 
 If you experience issues with completing Microsoft Entra hybrid join for domain-joined Windows devices, see:
 
-- [Troubleshooting devices using dsregcmd command](troubleshoot-device-dsregcmd)
-- [Troubleshoot Microsoft Entra hybrid join for Windows current devices](troubleshoot-hybrid-join-windows-current)
-- [Troubleshoot Microsoft Entra hybrid join for Windows downlevel devices](troubleshoot-hybrid-join-windows-legacy)
-- [Troubleshoot pending device state](/en-us/troubleshoot/azure/active-directory/pending-devices)
+- [Troubleshooting devices using dsregcmd command](troubleshoot-device-dsregcmd.md)
+- [Troubleshoot Microsoft Entra hybrid join for Windows current devices](troubleshoot-hybrid-join-windows-current.md)
+- [Troubleshoot Microsoft Entra hybrid join for Windows downlevel devices](troubleshoot-hybrid-join-windows-legacy.md)
+- [Troubleshoot pending device state](https://learn.microsoft.com/en-us/troubleshoot/azure/active-directory/pending-devices)

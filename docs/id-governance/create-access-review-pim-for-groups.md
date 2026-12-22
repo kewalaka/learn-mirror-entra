@@ -38,24 +38,24 @@ This article describes how to create one or more access reviews for PIM for Grou
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 ## Create a PIM for Groups access review
 
 ### Scope
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Access Reviews**.
 3. Select **New access review** to create a new access review.
 
-    ![Screenshot that shows the Access reviews pane in Identity Governance.](media/create-access-review/access-reviews.png)
-4. On the Access reviews template screen, select **Review access to a resource type**. ![Screenshot of the access review templates page.](media/catalog-access-reviews/access-review-templates.png)
+    ![Screenshot that shows the Access reviews pane in Identity Governance.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/access-reviews.png)
+4. On the Access reviews template screen, select **Review access to a resource type**. ![Screenshot of the access review templates page.](https://learn.microsoft.com/en-us/entra/id-governance/media/catalog-access-reviews/access-review-templates.png)
 5. In the **Select what to review** box, select **Teams + Groups**.
 
-    ![Screenshot that shows creating an access review.](media/create-access-review/select-what-review.png)
+    ![Screenshot that shows creating an access review.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/select-what-review.png)
 6. Select **Teams + Groups** and then select **Select Teams + groups** under **Review Scope**. A list of groups to choose from appears on the screen.
 
-    ![Screenshot that shows selecting Teams + Groups.](media/create-access-review/create-pim-review.png)
+    ![Screenshot that shows selecting Teams + Groups.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/create-pim-review.png)
 
 Note
 
@@ -73,7 +73,7 @@ Recently created users aren't affected when configuring the inactivity time. The
 
 1. Select **Next: Reviews**.
 
-After you reach this step, you can follow the instructions outlined under **Next: Reviews** in the [Create an access review of groups or applications](create-access-review#next-reviews) article to complete your access review.
+After you reach this step, you can follow the instructions outlined under **Next: Reviews** in the [Create an access review of groups or applications](create-access-review.md#next-reviews) article to complete your access review.
 
 Note
 

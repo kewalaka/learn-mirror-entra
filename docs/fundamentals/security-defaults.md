@@ -61,7 +61,7 @@ These basic controls include:
 ### Who should use Conditional Access?
 
 - If you're an organization with Microsoft Entra ID P1 or P2 licenses, security defaults are probably not right for you.
-- If your organization has complex security requirements, you should consider [Conditional Access](/en-us/entra/identity/conditional-access/concept-conditional-access-policy-common).
+- If your organization has complex security requirements, you should consider [Conditional Access](../identity/conditional-access/concept-conditional-access-policy-common.md).
 
 ## Enabling security defaults
 
@@ -77,23 +77,23 @@ To help protect organizations, we're always working to improve the security of M
 
 After this setting is enabled, all users in the organization will need to register for multifactor authentication. To avoid confusion, refer to the email you received and alternatively you can disable security defaults after it's enabled.
 
-To configure security defaults in your directory, you must be assigned at least the [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) role.
+To configure security defaults in your directory, you must be assigned at least the [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) role.
 
-By default, the user who creates a Microsoft Entra tenant is automatically assigned the [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator) role.
+By default, the user who creates a Microsoft Entra tenant is automatically assigned the [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) role.
 
 To enable security defaults:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Overview** &gt; **Properties**.
 3. Select **Manage security defaults**.
 4. Set **Security defaults** to **Enabled**.
 5. Select **Save**.
 
-[![Screenshot of the Microsoft Entra admin center with the toggle to enable security defaults](media/security-defaults/security-defaults-entra-admin-center.png)](media/security-defaults/security-defaults-entra-admin-center.png#lightbox)
+[![Screenshot of the Microsoft Entra admin center with the toggle to enable security defaults](https://learn.microsoft.com/en-us/entra/fundamentals/media/security-defaults/security-defaults-entra-admin-center.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/security-defaults/security-defaults-entra-admin-center.png#lightbox)
 
 ### Revoking active tokens
 
-As part of enabling security defaults, administrators should revoke all existing tokens to require all users to register for multifactor authentication. This revocation event forces previously authenticated users to authenticate and register for multifactor authentication. This task can be accomplished using the [Revoke-MgUserSignInSession](/en-us/powershell/module/microsoft.graph.users.actions/revoke-mgusersigninsession) cmdlet in the Microsoft Graph PowerShell SDK.
+As part of enabling security defaults, administrators should revoke all existing tokens to require all users to register for multifactor authentication. This revocation event forces previously authenticated users to authenticate and register for multifactor authentication. This task can be accomplished using the [Revoke-MgUserSignInSession](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users.actions/revoke-mgusersigninsession) cmdlet in the Microsoft Graph PowerShell SDK.
 
 ## Enforced security policies
 
@@ -105,7 +105,7 @@ Starting July 29, 2024, new tenants and existing tenants have the 14-day grace p
 
 When users sign in and are prompted to perform multifactor authentication, they see a screen providing them with a number to enter in the Microsoft Authenticator app. This measure helps prevent users from falling for MFA fatigue attacks.
 
-![Screenshot showing an example of the Approve sign in request window with a number to enter.](media/security-defaults/approve-sign-in-request.png)
+![Screenshot showing an example of the Approve sign in request window with a number to enter.](https://learn.microsoft.com/en-us/entra/fundamentals/media/security-defaults/approve-sign-in-request.png)
 
 ### Require administrators to do multifactor authentication
 
@@ -138,7 +138,7 @@ After registration is finished, the following administrator roles will be requir
 - Authentication Policy Administrator
 - Identity Governance Administrator
 
-*Also available as a [Microsoft-managed Conditional Access policy](../identity/conditional-access/managed-policies#upgrade-from-security-defaults) if you disable security defaults.*
+*Also available as a [Microsoft-managed Conditional Access policy](../identity/conditional-access/managed-policies.md#upgrade-from-security-defaults) if you disable security defaults.*
 
 ### Require users to do multifactor authentication when necessary
 
@@ -150,9 +150,9 @@ One common method to improve protection for all users is to require a stronger f
 
 Note
 
-In case of [B2B direct connect](../external-id/b2b-direct-connect-overview) users, any multifactor authentication requirement from security defaults enabled in resource tenant needs to be satisfied, including multifactor authentication registration by the direct connect user in their home tenant.
+In case of [B2B direct connect](../external-id/b2b-direct-connect-overview.md) users, any multifactor authentication requirement from security defaults enabled in resource tenant needs to be satisfied, including multifactor authentication registration by the direct connect user in their home tenant.
 
-*Also available as a [Microsoft-managed Conditional Access policy](../identity/conditional-access/managed-policies#upgrade-from-security-defaults) if you disable security defaults.*
+*Also available as a [Microsoft-managed Conditional Access policy](../identity/conditional-access/managed-policies.md#upgrade-from-security-defaults) if you disable security defaults.*
 
 ### Block legacy authentication protocols
 
@@ -167,17 +167,17 @@ After security defaults are enabled in your tenant, all authentication requests 
 
 Warning
 
-Before you enable security defaults, make sure your administrators aren't using older authentication protocols. For more information, see [How to move away from legacy authentication](../identity/conditional-access/policy-block-legacy-authentication).
+Before you enable security defaults, make sure your administrators aren't using older authentication protocols. For more information, see [How to move away from legacy authentication](../identity/conditional-access/policy-block-legacy-authentication.md).
 
-- [How to set up a multifunction device or application to send email using Microsoft 365](/en-us/exchange/mail-flow-best-practices/how-to-set-up-a-multifunction-device-or-application-to-send-email-using-microsoft-365-or-office-365)
+- [How to set up a multifunction device or application to send email using Microsoft 365](https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/how-to-set-up-a-multifunction-device-or-application-to-send-email-using-microsoft-365-or-office-365)
 
-*Also available as a [Microsoft-managed Conditional Access policy](../identity/conditional-access/managed-policies#upgrade-from-security-defaults) if you disable security defaults.*
+*Also available as a [Microsoft-managed Conditional Access policy](../identity/conditional-access/managed-policies.md#upgrade-from-security-defaults) if you disable security defaults.*
 
 ### Block device code flow
 
 Device code flow is an authentication flow that lets users sign in to devices or applications that have limited input capabilities, such as devices without a browser or keyboard. Attackers can abuse device code flow in phishing attacks by tricking users into entering a code on another device.
 
-After security defaults are enabled in your tenant, authentication requests that use device code flow are blocked. Applications or devices that depend on device code flow won't be able to complete sign-in while security defaults are enabled. If your organization needs granular control and exceptions, you should consider [Conditional Access](/en-us/entra/identity/conditional-access/concept-conditional-access-policy-common).
+After security defaults are enabled in your tenant, authentication requests that use device code flow are blocked. Applications or devices that depend on device code flow won't be able to complete sign-in while security defaults are enabled. If your organization needs granular control and exceptions, you should consider [Conditional Access](../identity/conditional-access/concept-conditional-access-policy-common.md).
 
 Note
 
@@ -207,13 +207,13 @@ This policy applies to all users who are accessing Azure Resource Manager servic
 
 Note
 
-Exchange Online tenants created before 2017 have modern authentication disabled by default. In order to avoid the possibility of a login loop while authenticating through these tenants, you must [enable modern authentication](/en-us/exchange/clients-and-mobile-in-exchange-online/enable-or-disable-modern-authentication-in-exchange-online).
+Exchange Online tenants created before 2017 have modern authentication disabled by default. In order to avoid the possibility of a login loop while authenticating through these tenants, you must [enable modern authentication](https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/enable-or-disable-modern-authentication-in-exchange-online).
 
 Note
 
 The Microsoft Entra Connect / Microsoft Entra Cloud Sync synchronization accounts (or any security principal assigned to the "Directory Synchronization Accounts" role) are excluded from security defaults and aren't prompted to register for or perform multifactor authentication. Organizations shouldn't be using this account for other purposes.
 
-*Also available as a [Microsoft-managed Conditional Access policy](../identity/conditional-access/managed-policies#upgrade-from-security-defaults) if you disable security defaults.*
+*Also available as a [Microsoft-managed Conditional Access policy](../identity/conditional-access/managed-policies.md#upgrade-from-security-defaults) if you disable security defaults.*
 
 ## Deployment considerations
 
@@ -223,15 +223,15 @@ It's critical to inform users about upcoming changes, registration requirements,
 
 ### Authentication methods
 
-Security defaults users are required to register for and use multifactor authentication using the [Microsoft Authenticator app using notifications](../identity/authentication/concept-authentication-authenticator-app). Users might use verification codes from the Microsoft Authenticator app but can only register using the notification option. Users can also use any non-Microsoft application using [OATH TOTP](../identity/authentication/concept-authentication-oath-tokens) to generate codes.
+Security defaults users are required to register for and use multifactor authentication using the [Microsoft Authenticator app using notifications](../identity/authentication/concept-authentication-authenticator-app.md). Users might use verification codes from the Microsoft Authenticator app but can only register using the notification option. Users can also use any non-Microsoft application using [OATH TOTP](../identity/authentication/concept-authentication-oath-tokens.md) to generate codes.
 
 Warning
 
-Don't disable methods for your organization if you're using security defaults. Disabling methods might lead to locking yourself out of your tenant. Leave all **Methods available to users** enabled in the [MFA service settings portal](../identity/authentication/howto-mfa-getstarted#choose-authentication-methods-for-mfa).
+Don't disable methods for your organization if you're using security defaults. Disabling methods might lead to locking yourself out of your tenant. Leave all **Methods available to users** enabled in the [MFA service settings portal](../identity/authentication/howto-mfa-getstarted.md#choose-authentication-methods-for-mfa).
 
 ### B2B users
 
-Any [B2B guest](../external-id/what-is-b2b) users or [B2B direct connect](../external-id/b2b-direct-connect-overview) users that access your directory are treated the same as your organization's users.
+Any [B2B guest](../external-id/what-is-b2b.md) users or [B2B direct connect](../external-id/b2b-direct-connect-overview.md) users that access your directory are treated the same as your organization's users.
 
 ### Disabled MFA status
 
@@ -243,7 +243,7 @@ Organizations that choose to implement Conditional Access policies that replace 
 
 Disable security defaults in your directory:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Overview** &gt; **Properties**.
 3. Select **Manage security defaults**.
 4. Set **Security defaults** to **Disabled (not recommended)**.
@@ -260,8 +260,8 @@ While security defaults are a good baseline to start your security posture from,
 | **Enabled by** | Microsoft or administrator | Microsoft or administrator |
 | **Complexity** | Simple to use | Fully customizable based on your requirements |
 
-Organizations who would like to test out the features of Conditional Access can [sign up for a free trial](get-started-premium) to get started.
+Organizations who would like to test out the features of Conditional Access can [sign up for a free trial](get-started-premium.md) to get started.
 
-After administrators disable security defaults, organizations should immediately enable Conditional Access policies to protect their organization. [Microsoft-managed Conditional Access policies](../identity/conditional-access/managed-policies#upgrade-from-security-defaults) are available to maintain the same protections, covering blocking legacy authentication, requiring MFA for Azure management, requiring MFA for admins, and requiring MFA for all users. Organizations should review these policies and consider enabling more policies from the [secure foundations category of Conditional Access templates](../identity/conditional-access/concept-conditional-access-policy-common?tabs=secure-foundation#template-categories). Organizations with Microsoft Entra ID P2 licenses that include Microsoft Entra ID Protection can expand on this list to include [user and sign in risk-based policies](../id-protection/howto-identity-protection-configure-risk-policies) to further strengthen their posture.
+After administrators disable security defaults, organizations should immediately enable Conditional Access policies to protect their organization. [Microsoft-managed Conditional Access policies](../identity/conditional-access/managed-policies.md#upgrade-from-security-defaults) are available to maintain the same protections, covering blocking legacy authentication, requiring MFA for Azure management, requiring MFA for admins, and requiring MFA for all users. Organizations should review these policies and consider enabling more policies from the [secure foundations category of Conditional Access templates](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-policy-common?tabs=secure-foundation#template-categories). Organizations with Microsoft Entra ID P2 licenses that include Microsoft Entra ID Protection can expand on this list to include [user and sign in risk-based policies](../id-protection/howto-identity-protection-configure-risk-policies.md) to further strengthen their posture.
 
-Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out. These accounts should be created following the [emergency access account recommendations](/en-us/entra/identity/role-based-access-control/security-emergency-access).
+Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out. These accounts should be created following the [emergency access account recommendations](../identity/role-based-access-control/security-emergency-access.md).

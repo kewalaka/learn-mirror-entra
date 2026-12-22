@@ -47,7 +47,7 @@ Avoid using your production tenant if:
 - Your production environment could be disrupted by configuration changes.
 - You can't create users or test data in your production tenant.
 - Your production tenant has policies requiring user interaction during authentication, like mandatory multifactor authentication. In such cases, you can't use automated sign-ins for integration testing.
-- Your [service or throttling limits](../identity/users/directory-service-limits-restrictions) could be exceeded by adding nonproduction resources.
+- Your [service or throttling limits](../identity/users/directory-service-limits-restrictions.md) could be exceeded by adding nonproduction resources.
 
 If these restrictions apply, set up a test environment in a separate tenant.
 
@@ -62,7 +62,7 @@ Setting up a test environment in a separate tenant ensures that your production 
 If you don't already have a dedicated test tenant, you can create one for free using the Microsoft 365 Developer Program or manually create one yourself.
 
 # [Microsoft 365 Developer Program](#tab/microsoft-365-developer-program)
-The recommended approach is to join the [Microsoft 365 Developer Program](/en-us/office/developer-program/microsoft-365-developer-program). This program is free and can have test user accounts and sample data packs automatically added to the tenant.
+The recommended approach is to join the [Microsoft 365 Developer Program](https://learn.microsoft.com/en-us/office/developer-program/microsoft-365-developer-program). This program is free and can have test user accounts and sample data packs automatically added to the tenant.
 
 1. Open the [Microsoft 365 Developer Program](https://developer.microsoft.com/en-us/microsoft-365/dev-program) page and select **Join now**.
 2. Sign in with a new Microsoft account or use an existing (work) account.
@@ -71,7 +71,7 @@ The recommended approach is to join the [Microsoft 365 Developer Program](/en-us
 5. Enter the security information, which is needed to protect the administrator account of your new tenant. This sets up multifactor authentication for the account.
 
 # [Create a tenant manually](#tab/create-tenant-manually)
-You can [manually create a tenant](quickstart-create-new-tenant), which is empty upon creation and needs to be configured with test data.
+You can [manually create a tenant](quickstart-create-new-tenant.md), which is empty upon creation and needs to be configured with test data.
 
 ---
 
@@ -79,7 +79,7 @@ You can [manually create a tenant](quickstart-create-new-tenant), which is empty
 
 For convenience, you can invite yourself and other members of your development team to be guest users in the tenant. This creates separate guest objects in the test tenant, but means you only have to manage one set of credentials for your corporate account and your test account.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](../identity/role-based-access-control/permissions-reference#application-developer).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](../identity/role-based-access-control/permissions-reference.md#application-developer).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Invite external user** and invite your work account email address.
 4. Repeat for other members of the development and/or testing team for your application.
@@ -97,7 +97,7 @@ If you signed up using the Microsoft 365 Developer program, your test tenant com
 
 ### Create and configure an app registration
 
-You need to create an app registration to use in your test environment. This should be a separate registration from your eventual production app registration, to maintain security isolation between your test environment and your production environment. How you configure your application depends on the type of app you're building. For more information, see [register an application](quickstart-register-app).
+You need to create an app registration to use in your test environment. This should be a separate registration from your eventual production app registration, to maintain security isolation between your test environment and your production environment. How you configure your application depends on the type of app you're building. For more information, see [register an application](quickstart-register-app.md).
 
 ### Populate your tenant with policies
 
@@ -107,14 +107,14 @@ If a single organization (often referred to as single tenant) will primarily use
 
 Replicating Conditional Access policies ensures you don't encounter unexpected blocked access when moving to production and your application can appropriately handle the errors it's likely to receive.
 
-Viewing your production tenant Conditional Access policies may need to be performed by a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+Viewing your production tenant Conditional Access policies may need to be performed by a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 
 1. Go to **Entra ID** &gt; **Enterprise apps** &gt; **Conditional Access**.
 2. View the list of policies in your tenant, and select the first policy.
 3. Navigate to **Cloud apps or actions**.
 4. If the policy only applies to a select group of apps, then move on to the next policy. If not, then it will likely apply to your app as well when you move to production. You should copy the policy over to your test tenant.
 
-In a new tab or browser session, sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) to access your test tenant.
+In a new tab or browser session, sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) to access your test tenant.
 
 1. Browse to **Entra ID** &gt; **Conditional Access**.
 2. Select **Create new policy**
@@ -130,7 +130,7 @@ Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Consent and permissions**
 
 Replicating token lifetime policies ensures tokens issued to your application don't expire unexpectedly in production.
 
-Token lifetime policies can currently only be managed through PowerShell. Read about [configurable token lifetimes](configurable-token-lifetimes) to learn about identifying any token lifetime policies that apply to your whole production organization. Copy those policies to your test tenant.
+Token lifetime policies can currently only be managed through PowerShell. Read about [configurable token lifetimes](configurable-token-lifetimes.md) to learn about identifying any token lifetime policies that apply to your whole production organization. Copy those policies to your test tenant.
 
 ## Set up a test environment in your production tenant
 
@@ -138,7 +138,7 @@ If you can safely constrain your test app in your production tenant, then you ca
 
 ### Create and configure an app registration
 
-You need to create an app registration to use in your test environment. This should be a separate registration from your eventual production app registration, to maintain security isolation between your test environment and your production environment. How you configure your application depends on the type of app you're building. For more information, refer to [Register an application in Microsoft Entra ID](quickstart-register-app).
+You need to create an app registration to use in your test environment. This should be a separate registration from your eventual production app registration, to maintain security isolation between your test environment and your production environment. How you configure your application depends on the type of app you're building. For more information, refer to [Register an application in Microsoft Entra ID](quickstart-register-app.md).
 
 ### Create some test users
 
@@ -163,6 +163,6 @@ You can restrict the users in your tenant that are allowed to use your test appl
 
 Important
 
-If your app is a [multitenant app](v2-supported-account-types), this operation doesn't restrict users in other tenants from signing into and using your app. It will only restrict users in the tenant that user assignment is configured in.
+If your app is a [multitenant app](v2-supported-account-types.md), this operation doesn't restrict users in other tenants from signing into and using your app. It will only restrict users in the tenant that user assignment is configured in.
 
-For detailed instructions on restricting an app to specific users in a tenant, go to [restricting your app to a set of users](howto-restrict-your-app-to-a-set-of-users).
+For detailed instructions on restricting an app to specific users in a tenant, go to [restricting your app to a set of users](howto-restrict-your-app-to-a-set-of-users.md).

@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 Welcome! This probably isn't the page you were expecting. While we work on a fix, this link should take you to the right article:
 
 > 
-> [Quickstart: Add sign-in with Microsoft to an ASP.NET web app](quickstart-web-app-dotnet-core-sign-in)
+> [Quickstart: Add sign-in with Microsoft to an ASP.NET web app](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-dotnet-core-sign-in)
 
 We apologize for the inconvenience and appreciate your patience while we work to get this resolved.
 
@@ -46,7 +46,7 @@ In this quickstart, you download and run a code sample that demonstrates an ASP.
 
 For the code sample in this quickstart to work, enter **https://localhost:44368/** for **Redirect URI**.
 
-![Already configured](media/quickstart-v2-aspnet-webapp/green-check.png) Your application is configured with this attribute.
+![Already configured](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-v2-aspnet-webapp/green-check.png) Your application is configured with this attribute.
 
 #### Step 2: Download the project
 
@@ -77,7 +77,7 @@ This section gives an overview of the code required to sign in users. This overv
 
 ### How the sample works
 
-![Diagram of the interaction between the web browser, the web app, and the Microsoft identity platform in the sample app.](media/quickstart-v2-aspnet-webapp/aspnetwebapp-intro.svg)
+![Diagram of the interaction between the web browser, the web app, and the Microsoft identity platform in the sample app.](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-v2-aspnet-webapp/aspnetwebapp-intro.svg)
 
 ### OWIN middleware NuGet packages
 
@@ -172,4 +172,4 @@ You can protect a controller or controller actions by using the `[Authorize]` at
 
 ## Help and support
 
-If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options).
+If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options.md).

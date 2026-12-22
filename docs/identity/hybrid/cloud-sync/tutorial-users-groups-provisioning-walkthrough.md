@@ -60,7 +60,7 @@ Provisioning **users** to Active Directory is currently in preview.
 
 ## Prerequisites
 
-Complete the [prerequisites and license requirements](how-to-prerequisites-provision-entra-to-active-directory).
+Complete the [prerequisites and license requirements](how-to-prerequisites-provision-entra-to-active-directory.md).
 
 ## The objects in this scenario
 
@@ -85,7 +85,7 @@ The following organizational units (OUs) exist in AD DS:
 
 Before you change anything, confirm the gap you're closing.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups** and select **Expense approvers**.
 3. Select **Members** and note which members synchronize from AD DS and which are cloud-managed. The **On-premises sync enabled** column distinguishes them.
 4. Sign in to your on-premises environment and open **Active Directory Users and Computers**. Confirm that Ada Whitfield and Marco Trevisan have no account, and that no **Expense approvers** group exists.
@@ -111,7 +111,7 @@ Scoping determines which objects are provisioned, and you have two ways to defin
 | **Selected users and groups** | You want the best performance and the fastest sync cycles. The service evaluates only the objects you pick, so each cycle does less work. Don't add attribute value filters in this mode — your selection already determines the scope. |
 | **All users and groups** | You need to scope at scale, or the set of objects changes over time. Attribute value filtering keeps the scope current as people join, move, and leave, without maintaining a hand-picked list. Always add at least one attribute filter in this mode. |
 
-For tenant-size thresholds and the object counts each mode supports, see [Performance and scale limits](concept-deployment-options-provision-to-active-directory#performance-and-scale-limits).
+For tenant-size thresholds and the object counts each mode supports, see [Performance and scale limits](concept-deployment-options-provision-to-active-directory.md#performance-and-scale-limits).
 
 Select **Add scoping filters**, or select **Scoping filters** on the left under **Manage**, and then select **Edit**. Then follow the tab that matches your choice.
 
@@ -138,7 +138,7 @@ Attribute value filtering scopes by attribute value, so the scope keeps up with 
 3. Under the **Groups** object type, add a filter that selects the group, for example **displayName**`EQUALS``Expense approvers`.
 4. Select **Save**.
 
-Clauses within one filter combine with `AND`, and multiple filters combine with `OR`. For the operator list and regular-expression filtering, see [Attribute value filtering](how-to-configure-entra-to-active-directory#attribute-value-filtering).
+Clauses within one filter combine with `AND`, and multiple filters combine with `OR`. For the operator list and regular-expression filtering, see [Attribute value filtering](how-to-configure-entra-to-active-directory.md#attribute-value-filtering).
 
 ---
 
@@ -148,7 +148,7 @@ Whichever scope you chose, finish the wizard:
 
     Important
 
-    This setting is off by default. Without it, the member references for Britta Simon and Lola Jacobson aren't written to the AD DS group. For more information, see [Group membership to on-premises users](how-to-configure-entra-to-active-directory#group-membership-to-on-premises-users).
+    This setting is off by default. Without it, the member references for Britta Simon and Lola Jacobson aren't written to the AD DS group. For more information, see [Group membership to on-premises users](how-to-configure-entra-to-active-directory.md#group-membership-to-on-premises-users).
 2. Set the target containers:
 
     - **Users** — a cloud-managed user has no `onPremisesDistinguishedName`, so they're created in the default container `CN=Users,DC=contoso,DC=com`. Override it with `OU=Finance,DC=contoso,DC=com` to place them with the rest of Finance.
@@ -156,7 +156,7 @@ Whichever scope you chose, finish the wizard:
 
     Note
 
-    These defaults differ by object type on purpose. A user whose Source of Authority is converted to the cloud returns to their original OU automatically, because the default mapping reads `onPremisesDistinguishedName`. Groups have no equivalent, so to keep a converted group in the OU it already occupies, see [Preserve a group's organizational unit and name](how-to-preserve-group-organizational-unit-entra-to-active-directory).
+    These defaults differ by object type on purpose. A user whose Source of Authority is converted to the cloud returns to their original OU automatically, because the default mapping reads `onPremisesDistinguishedName`. Groups have no equivalent, so to keep a converted group in the OU it already occupies, see [Preserve a group's organizational unit and name](how-to-preserve-group-organizational-unit-entra-to-active-directory.md).
 3. Select **Save**.
 
 ## Validate with on-demand provisioning
@@ -168,7 +168,7 @@ Test before you enable. On-demand provisioning applies your configuration to a s
 3. Review the step results. The import, scope determination, matching, and export steps should all succeed, and the export step should show a create action.
 4. Repeat for the **Expense approvers** group.
 
-If an object is skipped, the scope-determination step explains why. For the full procedure, see [Test and enable provisioning](how-to-test-and-enable-provisioning-entra-to-active-directory).
+If an object is skipped, the scope-determination step explains why. For the full procedure, see [Test and enable provisioning](how-to-test-and-enable-provisioning-entra-to-active-directory.md).
 
 ## Enable the configuration
 
@@ -191,15 +191,15 @@ Confirm that both halves of the scenario landed.
 
 The provisioned AD DS account exists so that Kerberos works. It isn't a second identity that users manage separately, and they don't need an AD DS password.
 
-Ada Whitfield signs in to Microsoft Entra ID with a passwordless method such as Windows Hello for Business or a FIDO2 security key. With [Cloud Kerberos Trust](/en-us/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust) configured, Microsoft Entra ID issues a Kerberos ticket for the on-premises domain, and the expense application accepts it and authorizes her through her membership in the AD DS group that provisioning maintains.
+Ada Whitfield signs in to Microsoft Entra ID with a passwordless method such as Windows Hello for Business or a FIDO2 security key. With [Cloud Kerberos Trust](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust) configured, Microsoft Entra ID issues a Kerberos ticket for the on-premises domain, and the expense application accepts it and authorizes her through her membership in the AD DS group that provisioning maintains.
 
 Provisioning and cloud Kerberos trust don't by themselves establish multifactor authentication or Conditional Access enforcement for every on-premises application request. Verify the controls supported by the application's actual access path.
 
-This passwordless flow is for applications that support Kerberos. If your application instead collects an AD DS password, such as for a Lightweight Directory Access Protocol (LDAP) bind, configure [password writeback for cloud-managed users provisioned to AD](how-to-configure-password-writeback).
+This passwordless flow is for applications that support Kerberos. If your application instead collects an AD DS password, such as for a Lightweight Directory Access Protocol (LDAP) bind, configure [password writeback for cloud-managed users provisioned to AD](how-to-configure-password-writeback.md).
 
 For a password-based application, also validate the password flow after provisioning:
 
-1. Complete the [common password writeback enablement procedure](../../authentication/tutorial-enable-cloud-sync-sspr-writeback#enable-password-writeback-in-sspr) for cloud-managed users provisioned to AD.
+1. Complete the [common password writeback enablement procedure](../../authentication/tutorial-enable-cloud-sync-sspr-writeback.md#enable-password-writeback-in-sspr) for cloud-managed users provisioned to AD.
 2. Complete a supported password reset or change for a test user whose AD account was successfully provisioned, following the UPAD password writeback validation procedure.
 3. Sign in to the application with that user's AD account and new password. Verify authentication as well as group-based authorization.
 
@@ -207,7 +207,7 @@ For a password-based application, also validate the password flow after provisio
 
 Provisioning makes Microsoft Entra ID the place you decide access, but an on-premises administrator can still edit the provisioned account or group directly in AD DS. AD object enforcement closes that gap, so a marked object accepts changes only from the provisioning service.
 
-1. Prepare your domain controllers and install the enforcement policy. This is a one-time setup per domain, and every writable domain controller must be enabled before you rely on it. See [Configure AD user and group enforcement](how-to-active-directory-object-enforcement).
+1. Prepare your domain controllers and install the enforcement policy. This is a one-time setup per domain, and every writable domain controller must be enabled before you rely on it. See [Configure AD user and group enforcement](how-to-active-directory-object-enforcement.md).
 2. Mark the provisioned users and the **Expense approvers** group for enforcement.
 3. Try renaming the group in **Active Directory Users and Computers**. The change is blocked, and the attempt is recorded in the event log.
 
@@ -221,18 +221,18 @@ With enforcement on, Microsoft Entra ID is the sole source of authority for the 
 
 This tutorial starts with users who already exist in Microsoft Entra ID. In a full deployment the lifecycle starts earlier, and provisioning to AD DS becomes the last step in a chain that begins with your HR system:
 
-1. **Joiner.** Your HR system provisions the user into Microsoft Entra ID, so the HR record is the source of truth for who exists. See [HR-driven provisioning](../../app-provisioning/what-is-hr-driven-provisioning).
-2. **Access assignment.**[Entitlement management](/en-us/entra/id-governance/entitlement-management-overview) grants the person an access package, or a dynamic group rule adds them, which puts them in **Expense approvers**.
+1. **Joiner.** Your HR system provisions the user into Microsoft Entra ID, so the HR record is the source of truth for who exists. See [HR-driven provisioning](../../app-provisioning/what-is-hr-driven-provisioning.md).
+2. **Access assignment.**[Entitlement management](../../../id-governance/entitlement-management-overview.md) grants the person an access package, or a dynamic group rule adds them, which puts them in **Expense approvers**.
 3. **Provisioning to AD DS.** The user is created in AD DS and the member reference is written, so the expense application authorizes them.
 4. **Mover.** An attribute change in HR flows to Microsoft Entra ID and on to AD DS on the next cycle. If the change removes them from the group, their application access is removed too.
-5. **Leaver.** HR marks the termination, [lifecycle workflows](/en-us/entra/id-governance/what-are-lifecycle-workflows) run the offboarding tasks, and the AD DS account is disabled. For the full delete and disable behavior, see [How deletes work](how-provisioning-to-active-directory-works#how-deletes-work).
+5. **Leaver.** HR marks the termination, [lifecycle workflows](../../../id-governance/what-are-lifecycle-workflows.md) run the offboarding tasks, and the AD DS account is disabled. For the full delete and disable behavior, see [How deletes work](how-provisioning-to-active-directory-works.md#how-deletes-work).
 
 Two governance controls are worth adding once this runs:
 
-- [Access reviews](/en-us/entra/id-governance/access-reviews-overview) re-justify membership on a schedule, and removals reach the application automatically.
+- [Access reviews](../../../id-governance/access-reviews-overview.md) re-justify membership on a schedule, and removals reach the application automatically.
 - Publishing the group in an access package lets people request expense-approver access instead of emailing an administrator.
 
-The result is that no part of this lifecycle requires an administrator to touch Active Directory. For more detail on this pattern, see [Govern on-premises Active Directory based apps (Kerberos) using Microsoft Entra ID Governance](govern-on-premises-groups).
+The result is that no part of this lifecycle requires an administrator to touch Active Directory. For more detail on this pattern, see [Govern on-premises Active Directory based apps (Kerberos) using Microsoft Entra ID Governance](govern-on-premises-groups.md).
 
 ## Return a user or group to on-premises management
 
@@ -249,5 +249,5 @@ To stop provisioning an object without a Source of Authority change, remove it f
 ## What provisioning produces
 
 - Objects are created, or matched and updated, in the target OU based on your scope and attribute mappings.
-- Changes in Microsoft Entra ID flow to AD DS on the recurring schedule. Direct AD DS edits to managed attributes might be overwritten. For SOA-converted objects, the reverse AD-to-Microsoft Entra ID flow skips changes from AD; that doesn't mean cloud-to-AD provisioning stops. For more information, see [Provisioning directions after SOA conversion](how-to-configure-entra-to-active-directory#cloud-skips-changes-made-in-ad-after-soa-conversion).
-- For the full matching, update, and delete behavior, see [How provisioning to Active Directory works](how-provisioning-to-active-directory-works).
+- Changes in Microsoft Entra ID flow to AD DS on the recurring schedule. Direct AD DS edits to managed attributes might be overwritten. For SOA-converted objects, the reverse AD-to-Microsoft Entra ID flow skips changes from AD; that doesn't mean cloud-to-AD provisioning stops. For more information, see [Provisioning directions after SOA conversion](how-to-configure-entra-to-active-directory.md#cloud-skips-changes-made-in-ad-after-soa-conversion).
+- For the full matching, update, and delete behavior, see [How provisioning to Active Directory works](how-provisioning-to-active-directory-works.md).

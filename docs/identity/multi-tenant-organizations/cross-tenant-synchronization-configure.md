@@ -43,9 +43,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article describes the steps to configure cross-tenant synchronization using the Microsoft Entra admin center. When configured, Microsoft Entra ID automatically provisions and de-provisions B2B users and security groups in your target tenant.
 
-For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
-[![Diagram that shows cross-tenant synchronization between source tenant and target tenant.](media/common/configure-diagram.png)](media/common/configure-diagram.png#lightbox)
+[![Diagram that shows cross-tenant synchronization between source tenant and target tenant.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/common/configure-diagram.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/common/configure-diagram.png#lightbox)
 
 ::: zone-end
 
@@ -53,9 +53,9 @@ For important details on what this service does, how it works, and frequently as
 
 This article describes the steps to configure cross-tenant synchronization between Microsoft clouds. When configured, Microsoft Entra ID automatically provisions and de-provisions B2B users in your target tenant. While this tutorial focuses on synchronizing identities from the commercial cloud --&gt; US Government, the same steps apply for Government --&gt; Commercial and Commercial --&gt; China.
 
-For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning). For differences between cross-tenant synchronization and cross-cloud synchronization, see [Cross-cloud synchronization in Frequently asked questions](cross-tenant-synchronization-overview#clouds).
+For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md). For differences between cross-tenant synchronization and cross-cloud synchronization, see [Cross-cloud synchronization in Frequently asked questions](cross-tenant-synchronization-overview.md#clouds).
 
-[![Diagram that shows cross-cloud synchronization between source tenant and target tenant.](media/cross-tenant-synchronization-configure/configure-cross-cloud-diagram.png)](media/cross-tenant-synchronization-configure/configure-cross-cloud-diagram.png#lightbox)
+[![Diagram that shows cross-cloud synchronization between source tenant and target tenant.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/configure-cross-cloud-diagram.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/configure-cross-cloud-diagram.png#lightbox)
 
 ::: zone-end
 
@@ -107,39 +107,39 @@ By the end of this article, you'll be able to:
 
 ## Prerequisites
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 ::: zone pivot="same-cloud-synchronization"
 
-- Microsoft Entra ID P1 or P2 license for cross-tenant user sync. Microsoft Entra ID Governance or Microsoft Entra Suite licenses for cross-tenant group sync. For more information, see [License requirements](cross-tenant-synchronization-overview#license-requirements).
+- Microsoft Entra ID P1 or P2 license for cross-tenant user sync. Microsoft Entra ID Governance or Microsoft Entra Suite licenses for cross-tenant group sync. For more information, see [License requirements](cross-tenant-synchronization-overview.md#license-requirements).
 - For role-enabled group sync (preview), a role-assignable group in the source tenant. The administrative roles listed here are sufficient to configure role-enabled group sync.
-- [Security Administrator](../role-based-access-control/permissions-reference#security-administrator) role to configure cross-tenant access settings.
-- [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator) role to configure cross-tenant synchronization.
-- [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator) or [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) role to assign users to a configuration and to delete a configuration.
+- [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator) role to configure cross-tenant access settings.
+- [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role to configure cross-tenant synchronization.
+- [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) or [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role to assign users to a configuration and to delete a configuration.
 
 ::: zone-end
 
 ::: zone pivot="cross-cloud-synchronization"
 
-- Microsoft Entra ID Governance or Microsoft Entra Suite license. For more information, see [License requirements](cross-tenant-synchronization-overview#license-requirements).
-- [Security Administrator](../role-based-access-control/permissions-reference#security-administrator) role to configure cross-tenant access settings.
-- [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator) role to configure cross-tenant synchronization.
-- [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator) or [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) role to assign users to a configuration and to delete a configuration.
+- Microsoft Entra ID Governance or Microsoft Entra Suite license. For more information, see [License requirements](cross-tenant-synchronization-overview.md#license-requirements).
+- [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator) role to configure cross-tenant access settings.
+- [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role to configure cross-tenant synchronization.
+- [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) or [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role to assign users to a configuration and to delete a configuration.
 
 ::: zone-end
 
-![Icon for the target tenant.](../../media/common/icons/entra-id.png)**Target tenant**
+![Icon for the target tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)**Target tenant**
 
-- [Security Administrator](../role-based-access-control/permissions-reference#security-administrator) role to configure cross-tenant access settings.
+- [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator) role to configure cross-tenant access settings.
 
 ::: zone pivot="same-cloud-synchronization"
 
 ## Step 1: Plan your provisioning deployment
 
-1. Define how you would like to [structure the tenants in your organization](cross-tenant-synchronization-topology).
-2. Learn about [how the provisioning service works](../app-provisioning/how-provisioning-works).
-3. Determine who will be in [scope for provisioning](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts?toc=/entra/identity/multi-tenant-organizations/toc.json&amp;pivots=cross-tenant-synchronization).
-4. Determine what data to [map between tenants](../app-provisioning/customize-application-attributes).
+1. Define how you would like to [structure the tenants in your organization](cross-tenant-synchronization-topology.md).
+2. Learn about [how the provisioning service works](../app-provisioning/how-provisioning-works.md).
+3. Determine who will be in [scope for provisioning](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts?toc=/entra/identity/multi-tenant-organizations/toc.json&pivots=cross-tenant-synchronization).
+4. Determine what data to [map between tenants](../app-provisioning/customize-application-attributes.md).
 
 ::: zone-end
 
@@ -147,24 +147,24 @@ By the end of this article, you'll be able to:
 
 ## Step 1: Enable cross-cloud settings in both tenants
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) of the source tenant.
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **Cross-tenant access settings**.
 3. On the **Microsoft cloud settings** tab, select the checkbox of the cloud you want to collaborate with, such as **Microsoft Azure Government**.
 
-    The list of clouds will vary based on the cloud you are in. For more information, see [Microsoft cloud settings](../../external-id/cross-tenant-access-overview#microsoft-cloud-settings).
+    The list of clouds will vary based on the cloud you are in. For more information, see [Microsoft cloud settings](../../external-id/cross-tenant-access-overview.md#microsoft-cloud-settings).
 
-    [![Screenshot of Microsoft cloud settings that shows checkboxes for different Microsoft clouds to collaborate with.](media/cross-tenant-synchronization-configure/access-settings-cloud-settings.png)](media/cross-tenant-synchronization-configure/access-settings-cloud-settings.png#lightbox)
+    [![Screenshot of Microsoft cloud settings that shows checkboxes for different Microsoft clouds to collaborate with.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/access-settings-cloud-settings.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/access-settings-cloud-settings.png#lightbox)
 4. Select **Save**.
 
-![Icon for the target tenant.](../../media/common/icons/entra-id.png)**Target**
+![Icon for the target tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)**Target**
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) of the target tenant.
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **Cross-tenant access settings**.
 3. On the **Microsoft cloud settings** tab, select the cross-cloud synchronization checkbox for the source tenant, such as **Microsoft Azure Commercial**.
 
-    [![Screenshot of Microsoft cloud settings that shows checkbox to enable cross-cloud synchronization.](media/cross-tenant-synchronization-configure/access-settings-cross-cloud-sync.png)](media/cross-tenant-synchronization-configure/access-settings-cross-cloud-sync.png#lightbox)
+    [![Screenshot of Microsoft cloud settings that shows checkbox to enable cross-cloud synchronization.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/access-settings-cross-cloud-sync.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/access-settings-cross-cloud-sync.png#lightbox)
 
     When you select this checkbox, it creates a service principal with the following permissions:
 
@@ -188,14 +188,14 @@ By the end of this article, you'll be able to:
 
 ::: zone-end
 
-![Icon for the target tenant.](../../media/common/icons/entra-id.png)**Target tenant**
+![Icon for the target tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)**Target tenant**
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) of the target tenant.
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **Cross-tenant access settings**.
 3. On the **Organization settings** tab, select **Add organization**.
 4. Add the source tenant by typing the tenant ID or domain name and selecting **Add**.
 
-    [![Screenshot that shows the Add organization pane to add the source tenant.](media/cross-tenant-synchronization-configure/access-settings-organization-add.png)](media/cross-tenant-synchronization-configure/access-settings-organization-add.png#lightbox)
+    [![Screenshot that shows the Add organization pane to add the source tenant.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/access-settings-organization-add.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/access-settings-organization-add.png#lightbox)
 5. Under **Inbound access** of the added organization, select **Inherited from default**.
 6. Select the **Cross-tenant sync** tab.
 
@@ -207,9 +207,9 @@ By the end of this article, you'll be able to:
 
     To synchronize role-assignable groups, also select **Allow role-enabled group synchronization into this tenant**. Keep both group synchronization checkboxes selected.
 
-    For more information, see [Group synchronization](cross-tenant-synchronization-overview#group-synchronization).
+    For more information, see [Group synchronization](cross-tenant-synchronization-overview.md#group-synchronization).
 
-    [![Screenshot of the Cross-tenant sync tab showing the inbound user, group, and role-enabled group synchronization checkboxes.](../../media/external-identities/allow-role-enabled-groups-inbound.png)](../../media/external-identities/allow-role-enabled-groups-inbound.png#lightbox)
+    [![Screenshot of the Cross-tenant sync tab showing the inbound user, group, and role-enabled group synchronization checkboxes.](https://learn.microsoft.com/en-us/entra/media/external-identities/allow-role-enabled-groups-inbound.png)](https://learn.microsoft.com/en-us/entra/media/external-identities/allow-role-enabled-groups-inbound.png#lightbox)
 
     The screenshot identifies the settings. The group and role-enabled group checkboxes aren't selected in this example.
 
@@ -226,25 +226,25 @@ By the end of this article, you'll be able to:
 
     Selecting **Yes** will automatically redeem invitations in the target tenant.
 
-    [![Screenshot that shows the Enable cross-tenant sync and auto-redemption dialog box to automatically redeem invitations in the target tenant.](media/cross-tenant-synchronization-configure/access-settings-users-sync-auto-redemption.png)](media/cross-tenant-synchronization-configure/access-settings-users-sync-auto-redemption.png#lightbox)
+    [![Screenshot that shows the Enable cross-tenant sync and auto-redemption dialog box to automatically redeem invitations in the target tenant.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/access-settings-users-sync-auto-redemption.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/access-settings-users-sync-auto-redemption.png#lightbox)
 
 ## Step 3: Automatically redeem invitations in the target tenant
 
-![Icon for the target tenant.](../../media/common/icons/entra-id.png)**Target tenant**
+![Icon for the target tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)**Target tenant**
 
-In this step, you automatically redeem invitations so users from the source tenant don't have to accept the consent prompt. This setting must be checked in both the source tenant (outbound) and target tenant (inbound). For more information, see [Automatic redemption setting](cross-tenant-synchronization-overview#automatic-redemption-setting).
+In this step, you automatically redeem invitations so users from the source tenant don't have to accept the consent prompt. This setting must be checked in both the source tenant (outbound) and target tenant (inbound). For more information, see [Automatic redemption setting](cross-tenant-synchronization-overview.md#automatic-redemption-setting).
 
 1. In the target tenant, on the same **Inbound access settings** page, select the **Trust settings** tab.
 2. Check the **Automatically redeem invitations with the tenant** &lt;tenant&gt; checkbox.
 
     This box might already be checked if you previously selected **Yes** in the **Enable cross-tenant sync and auto-redemption** dialog box.
 
-    [![Screenshot that shows the inbound Automatic redemption checkbox.](../../media/external-identities/inbound-consent-prompt-setting.png)](../../media/external-identities/inbound-consent-prompt-setting.png#lightbox)
+    [![Screenshot that shows the inbound Automatic redemption checkbox.](https://learn.microsoft.com/en-us/entra/media/external-identities/inbound-consent-prompt-setting.png)](https://learn.microsoft.com/en-us/entra/media/external-identities/inbound-consent-prompt-setting.png#lightbox)
 3. Select **Save**.
 
 ## Step 4: Automatically redeem invitations in the source tenant
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 In this step, you automatically redeem invitations in the source tenant.
 
@@ -253,25 +253,25 @@ In this step, you automatically redeem invitations in the source tenant.
 3. On the **Organization settings** tab, select **Add organization**.
 4. Add the target tenant by typing the tenant ID or domain name and selecting **Add**.
 
-    [![Screenshot that shows the Add organization pane to add the target tenant.](media/cross-tenant-synchronization-configure/access-settings-organization-add-target.png)](media/cross-tenant-synchronization-configure/access-settings-organization-add-target.png#lightbox)
+    [![Screenshot that shows the Add organization pane to add the target tenant.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/access-settings-organization-add-target.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/access-settings-organization-add-target.png#lightbox)
 5. Under **Outbound access** for the target organization, select **Inherited from default**.
 6. Select the **Trust settings** tab.
 7. Check the **Automatically redeem invitations with the tenant** &lt;tenant&gt; checkbox.
 
-    [![Screenshot that shows the outbound Automatic redemption checkbox.](../../media/external-identities/outbound-consent-prompt-setting.png)](../../media/external-identities/outbound-consent-prompt-setting.png#lightbox)
+    [![Screenshot that shows the outbound Automatic redemption checkbox.](https://learn.microsoft.com/en-us/entra/media/external-identities/outbound-consent-prompt-setting.png)](https://learn.microsoft.com/en-us/entra/media/external-identities/outbound-consent-prompt-setting.png#lightbox)
 8. Select **Save**.
 
 ## Step 5: Create a configuration in the source tenant
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 1. In the source tenant, browse to **Entra ID** &gt; **Cross-tenant synchronization**.
 
-    [![Screenshot that shows the Cross-tenant synchronization navigation in the Microsoft Entra admin center.](media/cross-tenant-synchronization-configure/navigation-cross-tenant-sync-entra.png)](media/cross-tenant-synchronization-configure/navigation-cross-tenant-sync-entra.png#lightbox)
+    [![Screenshot that shows the Cross-tenant synchronization navigation in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/navigation-cross-tenant-sync-entra.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/navigation-cross-tenant-sync-entra.png#lightbox)
 
     If you are using the Azure portal, browse to **Microsoft Entra ID** &gt; **Manage** &gt; **Cross-tenant synchronization**.
 
-    [![Screenshot that shows the Cross-tenant synchronization navigation in the Azure portal.](media/cross-tenant-synchronization-configure/navigation-cross-tenant-sync-azure.png)](media/cross-tenant-synchronization-configure/navigation-cross-tenant-sync-azure.png#lightbox)
+    [![Screenshot that shows the Cross-tenant synchronization navigation in the Azure portal.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/navigation-cross-tenant-sync-azure.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/navigation-cross-tenant-sync-azure.png#lightbox)
 2. Select **Configurations**.
 3. At the top of the page, select **New configuration**.
 
@@ -279,7 +279,7 @@ In this step, you automatically redeem invitations in the source tenant.
 
 1. Provide a name for the configuration.
 
-    [![Screenshot of a new configuration that shows the name.](media/cross-tenant-synchronization-configure/configuration-name.png)](media/cross-tenant-synchronization-configure/configuration-name.png#lightbox)
+    [![Screenshot of a new configuration that shows the name.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/configuration-name.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/configuration-name.png#lightbox)
 2. Select **Create**.
 
     It can take up to 15 seconds for the configuration that you just created to appear in the list.
@@ -291,7 +291,7 @@ In this step, you automatically redeem invitations in the source tenant.
 1. Provide a name for the configuration.
 2. Select the **Setup cross-tenant synchronization across Microsoft clouds** checkbox.
 
-    [![Screenshot of a new configuration that shows the name and cross-cloud synchronization checkbox.](media/cross-tenant-synchronization-configure/configuration-name-cross-cloud-sync.png)](media/cross-tenant-synchronization-configure/configuration-name-cross-cloud-sync.png#lightbox)
+    [![Screenshot of a new configuration that shows the name and cross-cloud synchronization checkbox.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/configuration-name-cross-cloud-sync.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/configuration-name-cross-cloud-sync.png#lightbox)
 3. Select **Create**.
 
     It can take up to 15 seconds for the configuration that you just created to appear in the list.
@@ -302,27 +302,27 @@ In this step, you automatically redeem invitations in the source tenant.
 
 ## Step 6: Test the connection to the target tenant
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 1. In the source tenant, you should see your new configuration. If not, in the configuration list, select your configuration.
 
-    [![Screenshot that shows the Cross-tenant synchronization Configurations page and a new configuration.](media/cross-tenant-synchronization-configure/configuration-select.png)](media/cross-tenant-synchronization-configure/configuration-select.png#lightbox)
+    [![Screenshot that shows the Cross-tenant synchronization Configurations page and a new configuration.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/configuration-select.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/configuration-select.png#lightbox)
 2. Select **New configuration** to create a new provisioning configuration.
 3. Under the **Admin credentials** section, in the **Tenant Id** box, enter the tenant ID of the target tenant.
 
-    [![Screenshot that shows the Provisioning page with the Cross-tenant Synchronization Policy selected.](media/cross-tenant-synchronization-configure/provisioning-policy.png)](media/cross-tenant-synchronization-configure/provisioning-policy.png#lightbox)
+    [![Screenshot that shows the Provisioning page with the Cross-tenant Synchronization Policy selected.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-policy.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-policy.png#lightbox)
 4. Select **Test connection** to test the connection.
 
     You should see a message that the supplied credentials are authorized to enable provisioning. If the test connection fails, see Troubleshoot common cross-tenant synchronization scenarios later in this article.
 
-    [![Screenshot that shows a testing connection notification.](media/cross-tenant-synchronization-configure/provisioning-test-connection-success.png)](media/cross-tenant-synchronization-configure/provisioning-test-connection-success.png#lightbox)
+    [![Screenshot that shows a testing connection notification.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-test-connection-success.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-test-connection-success.png#lightbox)
 5. Select **Create**.
 
     It can take a few seconds to create the new provisioning configuration.
 
 ## Step 7: Define who is in scope for provisioning
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 The Microsoft Entra provisioning service allows you to define who will be provisioned in one or both of the following ways:
 
@@ -341,10 +341,10 @@ Before assigning role-assignable groups to the configuration, complete Configure
 
 1. In the source tenant, on the **Overview** page, select the **Properties** tab.
 
-    [![Screenshot of the Overview page that shows the Properties tab.](media/cross-tenant-synchronization-configure/provisioning-settings.png)](media/cross-tenant-synchronization-configure/provisioning-settings.png#lightbox)
+    [![Screenshot of the Overview page that shows the Properties tab.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-settings.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-settings.png#lightbox)
 2. Next to the **Basics** heading, select the pencil icon to open the **Basics** pane.
 
-    [![Screenshot of the Provisioning page that shows the Settings section with the Scope and Provisioning Status options.](media/cross-tenant-synchronization-configure/provisioning-settings-edit.png)](media/cross-tenant-synchronization-configure/provisioning-settings-edit.png#lightbox)
+    [![Screenshot of the Provisioning page that shows the Settings section with the Scope and Provisioning Status options.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-settings-edit.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-settings-edit.png#lightbox)
 3. In the **Scope** list, select whether to synchronize all users in the source tenant or only users assigned to the configuration.
 
     It's recommended that you select **Sync only assigned users** instead of **Sync all users**. Reducing the number of users in scope improves performance.
@@ -366,29 +366,29 @@ If you want to synchronize groups, you must select **Sync only assigned users an
 9. Select **Select**.
 10. Select **Assign**.
 
-    [![Screenshot that shows the Users and groups page with a user assigned to the configuration.](media/cross-tenant-synchronization-configure/users-and-groups.png)](media/cross-tenant-synchronization-configure/users-and-groups.png#lightbox)
+    [![Screenshot that shows the Users and groups page with a user assigned to the configuration.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/users-and-groups.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/users-and-groups.png#lightbox)
 
-    For more information, see [Assign users and groups to an application](../enterprise-apps/assign-user-or-group-access-portal).
+    For more information, see [Assign users and groups to an application](../enterprise-apps/assign-user-or-group-access-portal.md).
 
 ## Step 8: (Optional) Define who is in scope for provisioning with scoping filters
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 Regardless of the value you selected for **Scope** in the previous step, you can further limit which users are synchronized by creating attribute-based scoping filters.
 
 1. In the source tenant, select **Provisioning** and expand the **Mappings** section.
 
-    [![Screenshot that shows the Provisioning page with the Mappings section expanded.](media/common/provisioning-mappings.png)](media/common/provisioning-mappings.png#lightbox)
+    [![Screenshot that shows the Provisioning page with the Mappings section expanded.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/common/provisioning-mappings.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/common/provisioning-mappings.png#lightbox)
 2. Select **Provision Microsoft Entra ID Users** to open the **Attribute Mapping** page.
 3. Under **Source Object Scope**, select **All records**.
 
-    [![Screenshot that shows the Attribute Mapping page with the Source Object Scope.](media/cross-tenant-synchronization-configure/provisioning-attribute-mapping-scope.png)](media/cross-tenant-synchronization-configure/provisioning-attribute-mapping-scope.png#lightbox)
+    [![Screenshot that shows the Attribute Mapping page with the Source Object Scope.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-attribute-mapping-scope.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-attribute-mapping-scope.png#lightbox)
 4. On the **Source Object Scope** page, select **Add scoping filter**.
 5. Add any scoping filters to define which users are in scope for provisioning.
 
-    To configure scoping filters, refer to the instructions provided in [Scoping users or groups to be provisioned with scoping filters](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts?toc=/entra/identity/multi-tenant-organizations/toc.json&amp;pivots=cross-tenant-synchronization).
+    To configure scoping filters, refer to the instructions provided in [Scoping users or groups to be provisioned with scoping filters](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts?toc=/entra/identity/multi-tenant-organizations/toc.json&pivots=cross-tenant-synchronization).
 
-    [![Screenshot that shows the Add Scoping Filter page with sample filter.](media/cross-tenant-synchronization-configure/provisioning-attribute-mapping-scoping-filter.png)](media/cross-tenant-synchronization-configure/provisioning-attribute-mapping-scoping-filter.png#lightbox)
+    [![Screenshot that shows the Add Scoping Filter page with sample filter.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-attribute-mapping-scoping-filter.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-attribute-mapping-scoping-filter.png#lightbox)
 6. Select **Ok** and **Save** to save any changes.
 
     If you added a filter, you'll see a message that saving your changes will result in all assigned users and groups being resynchronized. This may take a long time depending on the size of your directory.
@@ -406,20 +406,20 @@ Regardless of the value you selected for **Scope** in the previous step, you can
 
 ## Step 9: Review attribute mappings
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
-Attribute mappings allow you to define how data should flow between the source tenant and target tenant. For information on how to customize the default attribute mappings, see [Tutorial - Customize user provisioning attribute-mappings for SaaS applications in Microsoft Entra ID](../app-provisioning/customize-application-attributes).
+Attribute mappings allow you to define how data should flow between the source tenant and target tenant. For information on how to customize the default attribute mappings, see [Tutorial - Customize user provisioning attribute-mappings for SaaS applications in Microsoft Entra ID](../app-provisioning/customize-application-attributes.md).
 
 1. In the source tenant, select **Attribute mapping**.
 2. On the **Attribute mapping** page, scroll down to review the user attributes that are synchronized between tenants.
 
     The **AltSecIdFromNetId([netId]) (alternativeSecurityIds)** is an internal attribute used to uniquely identify the user across tenants, match users in the source tenant with existing users in the target tenant, and ensure that each user only has one account. The matching attribute can't be changed. Attempting to change the matching attribute or adding additional matching attributes will result in a `schemaInvalid` error.
 
-    [![Screenshot of the Attribute Mapping page that shows the list of Microsoft Entra attributes.](media/cross-tenant-synchronization-configure/provisioning-attribute-mapping.png)](media/cross-tenant-synchronization-configure/provisioning-attribute-mapping.png#lightbox)
+    [![Screenshot of the Attribute Mapping page that shows the list of Microsoft Entra attributes.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-attribute-mapping.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-attribute-mapping.png#lightbox)
 3. For the **Member (userType)** attribute, select the pencil icon to open the **Edit Attribute Mapping** page.
 4. Review the **Constant attribute** setting, which by default is set to **Member**.
 
-    This setting defines the type of user that will be created in the target tenant and can be one of the values in the following table. By default, users will be created as external member (B2B collaboration users). For more information, see [Properties of a Microsoft Entra B2B collaboration user](../../external-id/user-properties).
+    This setting defines the type of user that will be created in the target tenant and can be one of the values in the following table. By default, users will be created as external member (B2B collaboration users). For more information, see [Properties of a Microsoft Entra B2B collaboration user](../../external-id/user-properties.md).
 
     | Constant attribute | Description |
     | --- | --- |
@@ -434,10 +434,10 @@ Attribute mappings allow you to define how data should flow between the source t
 
     | App or service | Limitations |
     | --- | --- |
-    | Azure Virtual Desktop | For limitations, see [Prerequisites for Azure Virtual Desktop](/en-us/azure/virtual-desktop/prerequisites#users). |
-    | Microsoft Teams | For limitations, see [Collaborate with guests from other Microsoft 365 cloud environments](/en-us/microsoft-365/solutions/collaborate-guests-cross-cloud). |
+    | Azure Virtual Desktop | For limitations, see [Prerequisites for Azure Virtual Desktop](https://learn.microsoft.com/en-us/azure/virtual-desktop/prerequisites#users). |
+    | Microsoft Teams | For limitations, see [Collaborate with guests from other Microsoft 365 cloud environments](https://learn.microsoft.com/en-us/microsoft-365/solutions/collaborate-guests-cross-cloud). |
 
-    [![Screenshot of the Edit Attribute page that shows the Member attribute.](media/cross-tenant-synchronization-configure/provisioning-attribute-mapping-member.png)](media/cross-tenant-synchronization-configure/provisioning-attribute-mapping-member.png#lightbox)
+    [![Screenshot of the Edit Attribute page that shows the Member attribute.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-attribute-mapping-member.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-attribute-mapping-member.png#lightbox)
 5. If you want to define any transformations, on the **Attribute mapping** page, select the pencil icon for the attribute you want to transform, such as **displayName**.
 6. Set the **Mapping type** to **Expression**.
 7. In the **Expression** box, enter the transformation expression. For example with the display name, you can do the following:
@@ -445,9 +445,9 @@ Attribute mappings allow you to define how data should flow between the source t
     - Flip the first name and last name and add a comma in between.
     - Add the domain name in parentheses at the end of the display name.
 
-    For examples, see [Reference for writing expressions for attribute mappings in Microsoft Entra ID](../app-provisioning/functions-for-customizing-application-data?toc=/entra/identity/multi-tenant-organizations/toc.json#examples).
+    For examples, see [Reference for writing expressions for attribute mappings in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/functions-for-customizing-application-data?toc=/entra/identity/multi-tenant-organizations/toc.json#examples).
 
-    [![Screenshot of the Edit Attribute page that shows the displayName attribute with the Expression box.](media/cross-tenant-synchronization-configure/provisioning-attribute-mapping-displayname-expression.png)](media/cross-tenant-synchronization-configure/provisioning-attribute-mapping-displayname-expression.png#lightbox)
+    [![Screenshot of the Edit Attribute page that shows the displayName attribute with the Expression box.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-attribute-mapping-displayname-expression.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-attribute-mapping-displayname-expression.png#lightbox)
 
 ::: zone pivot="same-cloud-synchronization"
 
@@ -472,10 +472,10 @@ Role-enabled group sync lets you create role-assignable groups in the target ten
     | **Apply this mapping** | **Only during object creation** |
     | **Match objects using this attribute** | Leave unchecked. |
 
-    [![Screenshot of a direct isAssignableToRole mapping applied only during object creation, with a blank default value and matching unchecked.](media/cross-tenant-synchronization-configure/mapping-creation-only.png)](media/cross-tenant-synchronization-configure/mapping-creation-only.png#lightbox)
+    [![Screenshot of a direct isAssignableToRole mapping applied only during object creation, with a blank default value and matching unchecked.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/mapping-creation-only.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/mapping-creation-only.png#lightbox)
 5. Save the mapping and confirm that the group attribute mapping list includes a direct `isAssignableToRole` to `isAssignableToRole` mapping. Don't use a constant `true` or an expression.
 
-    [![Screenshot of the Groups attribute mapping list showing a direct isAssignableToRole to isAssignableToRole mapping.](media/cross-tenant-synchronization-configure/role-assignable-mapping.png)](media/cross-tenant-synchronization-configure/role-assignable-mapping.png#lightbox)
+    [![Screenshot of the Groups attribute mapping list showing a direct isAssignableToRole to isAssignableToRole mapping.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/role-assignable-mapping.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/role-assignable-mapping.png#lightbox)
 6. Return to step 7 to assign the intended source role-assignable groups. Review the group scoping filters in step 8 to ensure those groups are included.
 
 The mapping doesn't convert existing non-role-assignable target groups. If groups were synchronized before you configured this mapping, see Replace previously synchronized groups.
@@ -484,27 +484,27 @@ The mapping doesn't convert existing non-role-assignable target groups. If group
 
 Tip
 
-You can map directory extensions by updating the schema of the cross-tenant synchronization. For more information, see [Map directory extensions in cross-tenant synchronization](cross-tenant-synchronization-directory-extensions).
+You can map directory extensions by updating the schema of the cross-tenant synchronization. For more information, see [Map directory extensions in cross-tenant synchronization](cross-tenant-synchronization-directory-extensions.md).
 
 ## Step 10: Specify additional provisioning settings
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 1. In the source tenant, on the **Overview** page, select the **Properties** tab.
 2. Next to the **Basics** heading, select the pencil icon to open the **Basics** pane.
 
-    [![Screenshot of the Provisioning page that shows the Settings section with the Scope and Provisioning Status options.](media/cross-tenant-synchronization-configure/provisioning-settings-edit.png)](media/cross-tenant-synchronization-configure/provisioning-settings-edit.png#lightbox)
+    [![Screenshot of the Provisioning page that shows the Settings section with the Scope and Provisioning Status options.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-settings-edit.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-settings-edit.png#lightbox)
 3. In the **Notification email** box, enter the email address of a person or group who should receive provisioning error notifications.
 
-    Email notifications are sent within 24 hours of the job entering quarantine state. For custom alerts, see [Understand how provisioning integrates with Azure Monitor logs](../app-provisioning/application-provisioning-log-analytics).
+    Email notifications are sent within 24 hours of the job entering quarantine state. For custom alerts, see [Understand how provisioning integrates with Azure Monitor logs](../app-provisioning/application-provisioning-log-analytics.md).
 4. To prevent accidental deletion, select **Prevent accidental deletion** and specify a threshold value. By default, the threshold is set to 500.
 
-    For more information, see [Enable accidental deletions prevention in the Microsoft Entra provisioning service](../app-provisioning/accidental-deletions?toc=/entra/identity/multi-tenant-organizations/toc.json&amp;pivots=cross-tenant-synchronization).
+    For more information, see [Enable accidental deletions prevention in the Microsoft Entra provisioning service](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/accidental-deletions?toc=/entra/identity/multi-tenant-organizations/toc.json&pivots=cross-tenant-synchronization).
 5. Select **Apply** to save any changes.
 
 ## Step 11: Test provision on demand
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 Now that you have a configuration, you can test on-demand provisioning with one of your users.
 
@@ -513,30 +513,30 @@ Now that you have a configuration, you can test on-demand provisioning with one 
 3. Select **Provision on demand**.
 4. In the **Select a user or group** box, search for and select one of your test users.
 
-    [![Screenshot of the Provision on demand page that shows a test user selected.](media/cross-tenant-synchronization-configure/provision-on-demand.png)](media/cross-tenant-synchronization-configure/provision-on-demand.png#lightbox)
+    [![Screenshot of the Provision on demand page that shows a test user selected.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provision-on-demand.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provision-on-demand.png#lightbox)
 5. Select **Provision**.
 
     After a few moments, the **Perform action** page appears with information about the provisioning of the test user in the target tenant.
 
-    [![Screenshot of the Perform action page that shows the test user and list of modified attributes.](media/cross-tenant-synchronization-configure/provision-on-demand-provision.png)](media/cross-tenant-synchronization-configure/provision-on-demand-provision.png#lightbox)
+    [![Screenshot of the Perform action page that shows the test user and list of modified attributes.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provision-on-demand-provision.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provision-on-demand-provision.png#lightbox)
 
     If the user isn't in scope, you'll see a page with information about why the test user was skipped.
 
-    [![Screenshot that shows information about why the test user was skipped on the Determine if user is in scope page.](media/cross-tenant-synchronization-configure/provision-on-demand-provision-skipped.png)](media/cross-tenant-synchronization-configure/provision-on-demand-provision-skipped.png#lightbox)
+    [![Screenshot that shows information about why the test user was skipped on the Determine if user is in scope page.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provision-on-demand-provision-skipped.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provision-on-demand-provision-skipped.png#lightbox)
 
     On the **Provision on demand** page, you can view details about the provision and have the option to retry.
 
-    [![Screenshot of the Provision on demand page that shows details about the provision.](media/cross-tenant-synchronization-configure/provision-on-demand-provision-details.png)](media/cross-tenant-synchronization-configure/provision-on-demand-provision-details.png#lightbox)
+    [![Screenshot of the Provision on demand page that shows details about the provision.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provision-on-demand-provision-details.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provision-on-demand-provision-details.png#lightbox)
 6. In the target tenant, verify that the test user was provisioned.
 
-    [![Screenshot of the Users page of the target tenant that shows the test user provisioned.](media/cross-tenant-synchronization-configure/provision-on-demand-users-target.png)](media/cross-tenant-synchronization-configure/provision-on-demand-users-target.png#lightbox)
+    [![Screenshot of the Users page of the target tenant that shows the test user provisioned.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provision-on-demand-users-target.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provision-on-demand-users-target.png#lightbox)
 7. If all is working as expected, assign additional users to the configuration.
 
-    For more information, see [On-demand provisioning in Microsoft Entra ID](../app-provisioning/provision-on-demand?toc=/entra/identity/multi-tenant-organizations/toc.json&amp;pivots=cross-tenant-synchronization).
+    For more information, see [On-demand provisioning in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/provision-on-demand?toc=/entra/identity/multi-tenant-organizations/toc.json&pivots=cross-tenant-synchronization).
 
 ## Step 12: Start the provisioning job
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)**Source tenant**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)**Source tenant**
 
 The provisioning job starts the initial synchronization cycle of all users defined in **Scope** of the **Settings** section. The initial cycle takes longer to perform than subsequent cycles, which occur approximately every 40 minutes as long as the Microsoft Entra provisioning service is running.
 
@@ -544,31 +544,31 @@ The provisioning job starts the initial synchronization cycle of all users defin
 2. Select **Configurations** and then select your configuration.
 3. On the **Overview** page, review the provisioning details.
 
-    [![Screenshot of the Configurations Overview page that lists provisioning details.](media/cross-tenant-synchronization-configure/configuration-overview-provisioning.png)](media/cross-tenant-synchronization-configure/configuration-overview-provisioning.png#lightbox)
+    [![Screenshot of the Configurations Overview page that lists provisioning details.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/configuration-overview-provisioning.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/configuration-overview-provisioning.png#lightbox)
 4. Select **Start provisioning** to start the provisioning job.
 
 ## Step 13: Monitor provisioning
 
-![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)![Icon for the target tenant.](../../media/common/icons/entra-id.png)**Source and target tenants**
+![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)![Icon for the target tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)**Source and target tenants**
 
 Once you've started a provisioning job, you can monitor the status.
 
-1. In the source tenant, on the **Overview** page, check the progress bar to see the status of the provisioning cycle and how close it's to completion. For more information, see [Check the status of user provisioning](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user).
+1. In the source tenant, on the **Overview** page, check the progress bar to see the status of the provisioning cycle and how close it's to completion. For more information, see [Check the status of user provisioning](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md).
 
-    If provisioning seems to be in an unhealthy state, the configuration will go into quarantine. For more information, see [Application provisioning in quarantine status](../app-provisioning/application-provisioning-quarantine-status).
+    If provisioning seems to be in an unhealthy state, the configuration will go into quarantine. For more information, see [Application provisioning in quarantine status](../app-provisioning/application-provisioning-quarantine-status.md).
 
-    [![Screenshot of the Configurations Overview page that shows the status of the provisioning cycle.](media/cross-tenant-synchronization-configure/provisioning-job-start.png)](media/cross-tenant-synchronization-configure/provisioning-job-start.png#lightbox)
-2. Select **Provisioning logs** to determine which objects have been provisioned successfully or unsuccessfully. By default, the logs are filtered by the service principal ID of the configuration. For more information, see [Provisioning logs in Microsoft Entra ID](../monitoring-health/concept-provisioning-logs?toc=/entra/identity/multi-tenant-organizations/toc.json).
+    [![Screenshot of the Configurations Overview page that shows the status of the provisioning cycle.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-job-start.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-job-start.png#lightbox)
+2. Select **Provisioning logs** to determine which objects have been provisioned successfully or unsuccessfully. By default, the logs are filtered by the service principal ID of the configuration. For more information, see [Provisioning logs in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-provisioning-logs?toc=/entra/identity/multi-tenant-organizations/toc.json).
 
-    [![Screenshot of the Provisioning logs page that lists the log entries and their status.](media/cross-tenant-synchronization-configure/provisioning-logs.png)](media/cross-tenant-synchronization-configure/provisioning-logs.png#lightbox)
-3. Select **Audit logs** to view all logged events in Microsoft Entra ID. For more information, see [Audit logs in Microsoft Entra ID](../monitoring-health/concept-audit-logs).
+    [![Screenshot of the Provisioning logs page that lists the log entries and their status.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-logs.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/provisioning-logs.png#lightbox)
+3. Select **Audit logs** to view all logged events in Microsoft Entra ID. For more information, see [Audit logs in Microsoft Entra ID](../monitoring-health/concept-audit-logs.md).
 
-    [![Screenshot of the Audit logs page that lists the log entries and their status.](media/cross-tenant-synchronization-configure/audit-logs-source.png)](media/cross-tenant-synchronization-configure/audit-logs-source.png#lightbox)
+    [![Screenshot of the Audit logs page that lists the log entries and their status.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/audit-logs-source.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/audit-logs-source.png#lightbox)
 
     You can also view audit logs in the target tenant.
 4. In the target tenant, select **Users** &gt; **Audit logs** to view logged events for user management. Cross-tenant synchronization in the target tenant will be logged as the actor being the "Microsoft.Azure.SyncFabric" application.
 
-    [![Screenshot of the Audit logs page in the target tenant that lists the log entries for user management.](media/cross-tenant-synchronization-configure/audit-logs-users-target.png)](media/cross-tenant-synchronization-configure/audit-logs-users-target.png#lightbox)
+    [![Screenshot of the Audit logs page in the target tenant that lists the log entries for user management.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/audit-logs-users-target.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/audit-logs-users-target.png#lightbox)
 
 ::: zone pivot="same-cloud-synchronization"
 
@@ -578,7 +578,7 @@ For role-enabled group sync, verify that the target groups can receive role assi
 
 1. In the source tenant, check **Provisioning logs** for the selected groups and resolve any reported errors.
 2. In the target tenant, verify that each newly provisioned group is role-assignable.
-3. Assign the required roles to the target groups using the target tenant's role-assignment process. For more information, see [Use Microsoft Entra groups to manage role assignments](../role-based-access-control/groups-concept).
+3. Assign the required roles to the target groups using the target tenant's role-assignment process. For more information, see [Use Microsoft Entra groups to manage role assignments](../role-based-access-control/groups-concept.md).
 
 A role assigned to a source group isn't automatically assigned to its target group.
 
@@ -586,14 +586,14 @@ A role assigned to a source group isn't automatically assigned to its target gro
 
 ## Step 14: Configure leave settings
 
-![Icon for the target tenant.](../../media/common/icons/entra-id.png)**Target tenant**
+![Icon for the target tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)**Target tenant**
 
 Even though users are being provisioned in the target tenant, they still might be able to remove themselves. If users remove themselves and they are in scope, they'll be provisioned again during the next provisioning cycle. If you want to disallow the ability for users to remove themselves from your organization, you must configure the **External user leave settings**.
 
 1. In the target tenant, browse to **Entra ID** &gt; **External Identities** &gt; **External collaboration settings**.
 2. Under **External user leave settings**, choose whether to allow external users to leave your organization themselves.
 
-This setting also applies to B2B collaboration and B2B direct connect, so if you set **External user leave settings** to **No**, B2B collaboration users and B2B direct connect users can't leave your organization themselves. For more information, see [Leave an organization as an external user](../../external-id/leave-the-organization#more-information-for-administrators).
+This setting also applies to B2B collaboration and B2B direct connect, so if you set **External user leave settings** to **No**, B2B collaboration users and B2B direct connect users can't leave your organization themselves. For more information, see [Leave an organization as an external user](../../external-id/leave-the-organization.md#more-information-for-administrators).
 
 ::: zone pivot="same-cloud-synchronization"
 
@@ -702,7 +702,7 @@ In the target tenant, on the **Microsoft cloud settings** tab, select the cross-
 
 When configuring cross-tenant synchronization, the **Automatic redemption** checkbox is disabled.
 
-[![Screenshot that shows the Automatic redemption checkbox as disabled.](media/cross-tenant-synchronization-configure/consent-prompt-setting-disabled.png)](media/cross-tenant-synchronization-configure/consent-prompt-setting-disabled.png#lightbox)
+[![Screenshot that shows the Automatic redemption checkbox as disabled.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/consent-prompt-setting-disabled.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/consent-prompt-setting-disabled.png#lightbox)
 
 **Cause**
 
@@ -724,7 +724,7 @@ Incremental synchronization cycles process changes in the source tenant. A delet
 
 For same-cloud synchronization, run on-demand provisioning for the affected user from the source tenant to restore the soft-deleted user in the target tenant. Follow Step 11: Test provision on demand, selecting the affected user instead of a test user. The user must still be in scope for provisioning.
 
-You can also manually restore the soft-deleted user in the target tenant. For more information, see [Restore or remove a recently deleted user using Microsoft Entra ID](../../fundamentals/users-restore).
+You can also manually restore the soft-deleted user in the target tenant. For more information, see [Restore or remove a recently deleted user using Microsoft Entra ID](../../fundamentals/users-restore.md).
 
 ### Symptom - Users are skipped because SMS sign-in is enabled on the user
 
@@ -779,7 +779,7 @@ $smssignin = Get-MgUserAuthenticationPhoneMethod -UserId $userId
 
 Group is skipped from synchronization because EntityTypeNotSupported.
 
-[![Screenshot that shows a group being skipped due to EntityTypeNotSupported.](media/cross-tenant-synchronization-configure/group-skipped-message.png)](media/cross-tenant-synchronization-configure/group-skipped-message.png#lightbox)
+[![Screenshot that shows a group being skipped due to EntityTypeNotSupported.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/group-skipped-message.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-configure/group-skipped-message.png#lightbox)
 
 **Cause**
 
@@ -803,7 +803,7 @@ This error indicates the Guest invite settings in the target tenant are configur
 
 **Solution**
 
-Change the Guest invite settings in the target tenant to a less restrictive setting. For more information, see [Configure external collaboration settings](../../external-id/external-collaboration-settings-configure).
+Change the Guest invite settings in the target tenant to a less restrictive setting. For more information, see [Configure external collaboration settings](../../external-id/external-collaboration-settings-configure.md).
 
 ### Symptom - UserPrincipalName does not update for existing B2B users in pending acceptance state
 
@@ -830,4 +830,4 @@ $users = Get-MgUser -Filter "userType eq 'Guest' and externalUserState eq 'Pendi
 $users | Select-Object DisplayName, UserPrincipalName | Export-Csv "C:\Temp\GuestUsersPending.csv"
 ```
 
-Then you can use [provisionOnDemand with PowerShell](/en-us/graph/api/synchronization-synchronizationjob-provisionondemand?tabs=powershell#request) for each user. The rate limit for this API is 5 requests per 10 seconds. For more information, see [Known limitations for on-demand provisioning](/en-us/entra/identity/app-provisioning/provision-on-demand?pivots=cross-tenant-synchronization#known-limitations).
+Then you can use [provisionOnDemand with PowerShell](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-provisionondemand?tabs=powershell#request) for each user. The rate limit for this API is 5 requests per 10 seconds. For more information, see [Known limitations for on-demand provisioning](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/provision-on-demand?pivots=cross-tenant-synchronization#known-limitations).

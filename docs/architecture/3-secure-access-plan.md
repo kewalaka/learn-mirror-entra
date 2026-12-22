@@ -36,8 +36,8 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Before you create an external-access security plan, review the following two articles, which add context and information for the security plan.
 
-- [Determine your security posture for external access with Microsoft Entra ID](1-secure-access-posture)
-- [Discover the current state of external collaboration in your organization](2-secure-access-current-state)
+- [Determine your security posture for external access with Microsoft Entra ID](1-secure-access-posture.md)
+- [Discover the current state of external collaboration in your organization](2-secure-access-current-state.md)
 
 ## Before you begin
 
@@ -55,7 +55,7 @@ For your security plan, document the following information:
 
 To implement the security plan, you can use Microsoft identity and access management policies, or another identity provider (IdP).
 
-Learn more: [Identity and access management overview](/en-us/compliance/assurance/assurance-identity-and-access-management)
+Learn more: [Identity and access management overview](https://learn.microsoft.com/en-us/compliance/assurance/assurance-identity-and-access-management)
 
 ## Use groups for access
 
@@ -63,13 +63,13 @@ See the following links to articles about resource grouping strategies:
 
 - Microsoft Teams groups files, conversation threads, and other resources
     - Formulate an external access strategy for Teams
-    - See, [Secure external access to Microsoft Teams, SharePoint, and OneDrive for Business with Microsoft Entra ID](9-secure-access-teams-sharepoint)
+    - See, [Secure external access to Microsoft Teams, SharePoint, and OneDrive for Business with Microsoft Entra ID](9-secure-access-teams-sharepoint.md)
 - Use entitlement management access packages to create and delegate package management of applications, groups, teams, SharePoint sites, and so on.
-    - [Create a new access package in entitlement management](../id-governance/entitlement-management-access-package-create)
+    - [Create a new access package in entitlement management](../id-governance/entitlement-management-access-package-create.md)
 - Apply Conditional Access policies to up to 250 applications, with the same access requirements
-    - [What is Conditional Access?](../identity/conditional-access/overview)
+    - [What is Conditional Access?](../identity/conditional-access/overview.md)
 - Define access for external user application groups
-    - [Overview: Cross-tenant access with Microsoft Entra External ID](../external-id/cross-tenant-access-overview)
+    - [Overview: Cross-tenant access with Microsoft Entra External ID](../external-id/cross-tenant-access-overview.md)
 
 Document the grouped applications. Considerations include:
 
@@ -101,7 +101,7 @@ Use this type of governance plan for internal access.
 
 Determine the sign-in requirements for external users who request access. Base requirements on the resource risk profile, and the user's risk assessment during sign-in. Configure sign-in conditions using Conditional Access: a condition and an outcome. For example, you can require multifactor authentication.
 
-Learn more: [What is Conditional Access?](../identity/conditional-access/overview)
+Learn more: [What is Conditional Access?](../identity/conditional-access/overview.md)
 
 **Resource risk-profile sign-in conditions**
 
@@ -113,9 +113,9 @@ Consider the following risk-based policies to trigger multifactor authentication
 
 Learn more:
 
-- [Tutorial: Enforce multifactor authentication for B2B guest users](../external-id/b2b-tutorial-require-mfa)
+- [Tutorial: Enforce multifactor authentication for B2B guest users](../external-id/b2b-tutorial-require-mfa.md)
 - Trust multifactor authentication from external tenants
-    - See, [Configure cross-tenant access settings for B2B collaboration, Modify inbound access settings](../external-id/cross-tenant-access-settings-b2b-collaboration#modify-inbound-access-settings)
+    - See, [Configure cross-tenant access settings for B2B collaboration, Modify inbound access settings](../external-id/cross-tenant-access-settings-b2b-collaboration.md#modify-inbound-access-settings)
 
 ### User and device sign-in conditions
 
@@ -128,11 +128,11 @@ Use the following table to help assess policy to address risk.
 | Microsoft Entra ID Protection user risk is high | Require user to change password |
 | Network location | To access confidential projects, require sign-in from an IP address range |
 
-To use device state as policy input, register, or join the device to your tenant. To trust the device claims from the home tenant, configure cross-tenant access settings. See, [Modify inbound access settings](../external-id/cross-tenant-access-settings-b2b-collaboration#modify-inbound-access-settings).
+To use device state as policy input, register, or join the device to your tenant. To trust the device claims from the home tenant, configure cross-tenant access settings. See, [Modify inbound access settings](../external-id/cross-tenant-access-settings-b2b-collaboration.md#modify-inbound-access-settings).
 
-You can use identity-protection risk policies. However, mitigate issues in the user home tenant. See, [Common Conditional Access policy: Sign-in risk-based multifactor authentication](../identity/conditional-access/policy-risk-based-sign-in).
+You can use identity-protection risk policies. However, mitigate issues in the user home tenant. See, [Common Conditional Access policy: Sign-in risk-based multifactor authentication](../identity/conditional-access/policy-risk-based-sign-in.md).
 
-For network locations, you can restrict access to IP addresses ranges that you own. Use this method if external partners access applications while at your location. See, [Conditional Access: Block access by location](../identity/conditional-access/policy-block-by-location)
+For network locations, you can restrict access to IP addresses ranges that you own. Use this method if external partners access applications while at your location. See, [Conditional Access: Block access by location](../identity/conditional-access/policy-block-by-location.md)
 
 ## Document access review policies
 
@@ -145,11 +145,11 @@ Document policies that dictate when to review resource access, and remove accoun
 Generally, organizations customize policy, however consider the following parameters:
 
 - **Entitlement management access reviews**:
-    - [Change lifecycle settings for an access package in entitlement management](../id-governance/entitlement-management-access-package-lifecycle-policy)
-    - [Create an access review of an access package in entitlement management](../id-governance/entitlement-management-access-reviews-create)
-    - [Add a connected organization in entitlement management](../id-governance/entitlement-management-organization): Group users from a partner and schedule reviews
+    - [Change lifecycle settings for an access package in entitlement management](../id-governance/entitlement-management-access-package-lifecycle-policy.md)
+    - [Create an access review of an access package in entitlement management](../id-governance/entitlement-management-access-reviews-create.md)
+    - [Add a connected organization in entitlement management](../id-governance/entitlement-management-organization.md): Group users from a partner and schedule reviews
 - **Microsoft 365 groups**
-    - [Microsoft 365 group expiration policy](/en-us/microsoft-365/solutions/microsoft-365-groups-expiration-policy?view=o365-worldwide&amp;preserve-view=true)
+    - [Microsoft 365 group expiration policy](https://learn.microsoft.com/en-us/microsoft-365/solutions/microsoft-365-groups-expiration-policy?view=o365-worldwide&preserve-view=true)
 - **Options**:
     - If external users don't use access packages or Microsoft 365 groups, determine when accounts become inactive or deleted
     - Remove sign-in for accounts that don't sign in for 90 days
@@ -163,7 +163,7 @@ Note
 
 Licenses are for one user. Therefore users, administrators, and business owners can have delegated access control. This scenario can occur with Microsoft Entra ID P2 or Microsoft 365 E5, and you don't have to enable licenses for all users. The first 50,000 external users are free. If you don't enable P2 licenses for other internal users, they can't use entitlement management.
 
-Other combinations of Microsoft 365, Office 365, and Microsoft Entra ID have functionality to manage external users. See, [Microsoft 365 guidance for security and compliance](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-365-security-compliance-licensing-guidance).
+Other combinations of Microsoft 365, Office 365, and Microsoft Entra ID have functionality to manage external users. See, [Microsoft 365 guidance for security and compliance](https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-365-security-compliance-licensing-guidance).
 
 ## Govern access with Microsoft Entra ID P2 and Microsoft 365 or Office 365 E5
 
@@ -195,7 +195,7 @@ Entries in bold are recommended actions.
 
 Use entitlement management to provision and deprovision access to groups and teams, applications, and SharePoint sites. Define the connected organizations granted access, self-service requests, and approval workflows. To ensure access ends correctly, define expiration policies and access reviews for packages.
 
-Learn more: [Create a new access package in entitlement management](../id-governance/entitlement-management-access-package-create)
+Learn more: [Create a new access package in entitlement management](../id-governance/entitlement-management-access-package-create.md)
 
 ## Manage access with Microsoft Entra ID P1, Microsoft 365, Office 365 E3
 

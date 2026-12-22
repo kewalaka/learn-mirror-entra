@@ -57,12 +57,12 @@ To complete this tutorial, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
+    - If needed, [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
 - The *LDP.exe*tool installed on your computer.
-    - If needed, [install the Remote Server Administration Tools (RSAT)](/en-us/windows-server/remote/remote-server-administration-tools) for *Active Directory Domain Services and LDAP*.
-- You need [Application Administrator](/en-us/azure/active-directory/roles/permissions-reference#application-administrator) and [Groups Administrator](/en-us/azure/active-directory/roles/permissions-reference#groups-administrator) Microsoft Entra roles in your tenant to enable secure LDAP.
+    - If needed, [install the Remote Server Administration Tools (RSAT)](https://learn.microsoft.com/en-us/windows-server/remote/remote-server-administration-tools) for *Active Directory Domain Services and LDAP*.
+- You need [Application Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#application-administrator) and [Groups Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#groups-administrator) Microsoft Entra roles in your tenant to enable secure LDAP.
 
 ## Sign in to the Microsoft Entra admin center
 
@@ -87,9 +87,9 @@ The certificate you request or create must meet the following requirements. Your
 - **Key usage** - The certificate must be configured for *digital signatures* and *key encipherment*.
 - **Certificate purpose** - The certificate must be valid for TLS server authentication.
 
-There are several tools available to create self-signed certificate such as OpenSSL, Keytool, MakeCert, [New-SelfSignedCertificate](/en-us/powershell/module/pki/new-selfsignedcertificate) cmdlet, and so on.
+There are several tools available to create self-signed certificate such as OpenSSL, Keytool, MakeCert, [New-SelfSignedCertificate](https://learn.microsoft.com/en-us/powershell/module/pki/new-selfsignedcertificate) cmdlet, and so on.
 
-In this tutorial, let's create a self-signed certificate for secure LDAP using the [New-SelfSignedCertificate](/en-us/powershell/module/pki/new-selfsignedcertificate) cmdlet.
+In this tutorial, let's create a self-signed certificate for secure LDAP using the [New-SelfSignedCertificate](https://learn.microsoft.com/en-us/powershell/module/pki/new-selfsignedcertificate) cmdlet.
 
 Open a PowerShell window as **Administrator** and run the following commands. Replace the *$dnsName* variable with the DNS name used by your own managed domain, such as *aaddscontoso.com*:
 
@@ -149,10 +149,10 @@ Before you can use the digital certificate created in the previous step with you
 7. In the **Add or Remove Snap-ins** dialog, select **OK** to add the certificates snap-in to MMC.
 8. In the MMC window, expand **Console Root**. Select **Certificates (Local Computer)**, then expand the **Personal** node, followed by the **Certificates** node.
 
-    ![Open the personal certificates store in the Microsoft Management Console](media/tutorial-configure-ldaps/open-personal-store.png)
+    ![Open the personal certificates store in the Microsoft Management Console](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-configure-ldaps/open-personal-store.png)
 9. The self-signed certificate created in the previous step is shown, such as *aaddscontoso.com*. Right-select this certificate, then choose **All Tasks &gt; Export...**
 
-    ![Export certificate in the Microsoft Management Console](media/tutorial-configure-ldaps/export-cert.png)
+    ![Export certificate in the Microsoft Management Console](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-configure-ldaps/export-cert.png)
 10. In the **Certificate Export Wizard**, select **Next**.
 11. The private key for the certificate must be exported. If the private key is not included in the exported certificate, the action to enable secure LDAP for your managed domain fails.
 
@@ -161,14 +161,14 @@ Before you can use the digital certificate created in the previous step with you
 
     On the **Export File Format** page, select **Personal Information Exchange - PKCS #12 (.PFX)** as the file format for the exported certificate. Check the box for *Include all certificates in the certification path if possible*:
 
-    ![Choose the option to export the certificate in the PKCS 12 (.PFX) file format](media/tutorial-configure-ldaps/export-cert-to-pfx.png)
+    ![Choose the option to export the certificate in the PKCS 12 (.PFX) file format](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-configure-ldaps/export-cert-to-pfx.png)
 13. As this certificate is used to decrypt data, you should carefully control access. A password can be used to protect the use of the certificate. Without the correct password, the certificate can't be applied to a service.
 
     On the **Security** page, choose the option for **Password** to protect the *.PFX* certificate file. The encryption algorithm must be *TripleDES-SHA1*. Enter and confirm a password, then select **Next**. This password is used in the next section to enable secure LDAP for your managed domain.
 
-    If you export using the [PowerShell export-pfxcertificate cmdlet](/en-us/powershell/module/pki/export-pfxcertificate), you need to pass the *-CryptoAlgorithmOption* flag using TripleDES\_SHA1.
+    If you export using the [PowerShell export-pfxcertificate cmdlet](https://learn.microsoft.com/en-us/powershell/module/pki/export-pfxcertificate), you need to pass the *-CryptoAlgorithmOption* flag using TripleDES\_SHA1.
 
-    ![Screenshot of how to encrypt the password](media/tutorial-configure-ldaps/encrypt.png)
+    ![Screenshot of how to encrypt the password](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-configure-ldaps/encrypt.png)
 14. On the **File to Export** page, specify the file name and location where you'd like to export the certificate, such as `C:\Users\<account-name>\azure-ad-ds.pfx`. Keep a note of the password and location of the *.PFX* file as this information would be required in next steps.
 15. On the review page, select **Finish** to export the certificate to a *.PFX* certificate file. A confirmation dialog is displayed when the certificate has been successfully exported.
 16. Leave the MMC open for use in the following section.
@@ -184,7 +184,7 @@ In this tutorial you use a self-signed certificate, and generated a certificate 
 3. As you don't need the private key for clients, on the **Export Private Key** page choose **No, do not export the private key**, then select **Next**.
 4. On the **Export File Format** page, select **Base-64 encoded X.509 (.CER)** as the file format for the exported certificate:
 
-    ![Choose the option to export the certificate in the Base-64 encoded X.509 (.CER) file format](media/tutorial-configure-ldaps/export-cert-to-cer-file.png)
+    ![Choose the option to export the certificate in the Base-64 encoded X.509 (.CER) file format](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-configure-ldaps/export-cert-to-cer-file.png)
 5. On the **File to Export** page, specify the file name and location where you'd like to export the certificate, such as `C:\Users\<account-name>\azure-ad-ds-client.cer`.
 6. On the review page, select **Finish** to export the certificate to a *.CER* certificate file. A confirmation dialog is displayed when the certificate has been successfully exported.
 
@@ -194,7 +194,7 @@ The *.CER* certificate file can now be distributed to client computers that need
 2. Right-select the *.CER* certificate file, then choose **Install Certificate**.
 3. In the **Certificate Import Wizard**, choose to store the certificate in the *Local machine*, then select **Next**:
 
-    ![Choose the option to import the certificate into the local machine store](media/tutorial-configure-ldaps/import-cer-file.png)
+    ![Choose the option to import the certificate into the local machine store](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-configure-ldaps/import-cer-file.png)
 4. When prompted, choose **Yes** to allow the computer to make changes.
 5. Choose to **Automatically select the certificate store based on the type of certificate**, then select **Next**.
 6. On the review page, select **Finish** to import the *.CER* certificate. file A confirmation dialog is displayed when the certificate has been successfully imported.
@@ -220,7 +220,7 @@ With a digital certificate created and exported that includes the private key, a
 7. Enter the **Password to decrypt .PFX file** set in a previous step when the certificate was exported to a *.PFX* file.
 8. Select **Save** to enable secure LDAP.
 
-    ![Enable secure LDAP for a managed domain in the Microsoft Entra admin center](media/tutorial-configure-ldaps/enable-ldaps.png)
+    ![Enable secure LDAP for a managed domain in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-configure-ldaps/enable-ldaps.png)
 
 A notification is displayed that secure LDAP is being configured for the managed domain. You can't modify other settings for the managed domain until this operation is complete.
 
@@ -258,13 +258,13 @@ Let's create a rule to allow inbound secure LDAP access over TCP port 636 from a
     | Name | AllowLDAPS |
 5. When ready, select **Add** to save and apply the rule.
 
-    ![Create a network security group rule to secure LDAPS access over the internet](media/tutorial-configure-ldaps/create-inbound-nsg-rule-for-ldaps.png)
+    ![Create a network security group rule to secure LDAPS access over the internet](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-configure-ldaps/create-inbound-nsg-rule-for-ldaps.png)
 
 ## Configure DNS zone for external access
 
 With secure LDAP access enabled over the internet, update the DNS zone so that client computers can find this managed domain. The *Secure LDAP external IP address* is listed on the **Properties** tab for your managed domain:
 
-![View the secure LDAP external IP address for your managed domain in the Microsoft Entra admin center](media/tutorial-configure-ldaps/ldaps-external-ip-address.png)
+![View the secure LDAP external IP address for your managed domain in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-configure-ldaps/ldaps-external-ip-address.png)
 
 Configure your external DNS provider to create a host record, such as *ldaps*, to resolve to this external IP address. To test locally on your machine first, you can create an entry in the Windows hosts file. To successfully edit the hosts file on your local machine, open *Notepad* as an administrator, then open the file `C:\Windows\System32\drivers\etc\hosts`.
 
@@ -276,13 +276,13 @@ The following example DNS entry, either with your external DNS provider or in th
 
 ## Test queries to the managed domain
 
-To connect and bind to your managed domain and search over LDAP, you use the *LDP.exe* tool. This tool is included in the Remote Server Administration Tools (RSAT) package. For more information, see [install Remote Server Administration Tools](/en-us/windows-server/remote/remote-server-administration-tools).
+To connect and bind to your managed domain and search over LDAP, you use the *LDP.exe* tool. This tool is included in the Remote Server Administration Tools (RSAT) package. For more information, see [install Remote Server Administration Tools](https://learn.microsoft.com/en-us/windows-server/remote/remote-server-administration-tools).
 
 1. Open *LDP.exe* and connect to the managed domain. Select **Connection**, then choose **Connect...**.
 2. Enter the secure LDAP DNS domain name of your managed domain created in the previous step, such as *ldaps.aaddscontoso.com*. To use secure LDAP, set **Port** to *636*, then check the box for **SSL**.
 3. Select **OK** to connect to the managed domain.
 
-Next, bind to your managed domain. Users (and service accounts) can't perform LDAP simple binds if you have disabled NTLM password hash synchronization on your managed domain. For more information on disabling NTLM password hash synchronization, see [Secure your managed domain](secure-your-domain).
+Next, bind to your managed domain. Users (and service accounts) can't perform LDAP simple binds if you have disabled NTLM password hash synchronization on your managed domain. For more information on disabling NTLM password hash synchronization, see [Secure your managed domain](secure-your-domain.md).
 
 1. Select the **Connection** menu option, then choose **Bind...**.
 2. Provide the credentials of a user account that belongs to the managed domain. Enter the user account's password, then enter your domain, such as *aaddscontoso.com*.
@@ -296,9 +296,9 @@ To see of the objects stored in your managed domain:
 3. Choose a container, such as *AADDC Users*, then right-select the container and choose **Search**.
 4. Leave the pre-populated fields set, then select **Run**. The results of the query are displayed in the right-hand window, as shown in the following example output:
 
-    ![Search for objects in your managed domain using LDP.exe](media/tutorial-configure-ldaps/ldp-query.png)
+    ![Search for objects in your managed domain using LDP.exe](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-configure-ldaps/ldp-query.png)
 
-To directly query a specific container, from the **View &gt; Tree** menu, you can specify a **BaseDN** such as *OU=AADDC Users,DC=AADDSCONTOSO,DC=COM* or *OU=AADDC Computers,DC=AADDSCONTOSO,DC=COM*. For more information on how to format and create queries, see [LDAP query basics](/en-us/windows/win32/ad/creating-a-query-filter).
+To directly query a specific container, from the **View &gt; Tree** menu, you can specify a **BaseDN** such as *OU=AADDC Users,DC=AADDSCONTOSO,DC=COM* or *OU=AADDC Computers,DC=AADDSCONTOSO,DC=COM*. For more information on how to format and create queries, see [LDAP query basics](https://learn.microsoft.com/en-us/windows/win32/ad/creating-a-query-filter).
 
 Note
 
@@ -325,4 +325,4 @@ For the certificate subject name match, the DC will use the Domain Services doma
 
 The client attempts to establish the TLS connection using the name you provided. The traffic needs to get all the way through. The DC sends the public key of the server auth cert. The cert needs to have the right usage in the certificate, the name signed in the subject name must be compatible for the client to trust that the server is the DNS name which you’re connecting to (that is, a wildcard will work, with no spelling mistakes), and the client must trust the issuer. You can check for any problems in that chain in the System log in Event Viewer, and filter the events where source equals Schannel. Once those pieces are in place, they form a session key.
 
-For more information, see [TLS Handshake](/en-us/windows/win32/secauthn/tls-handshake-protocol).
+For more information, see [TLS Handshake](https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-handshake-protocol).

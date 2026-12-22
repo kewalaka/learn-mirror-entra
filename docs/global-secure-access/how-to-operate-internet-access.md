@@ -38,14 +38,14 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This guide covers day-to-day operations for Microsoft Entra Internet Access after deployment. The procedures cover alerting, health checks, web filtering policy management, Transport Layer Security (TLS) inspection, and automation. They apply only to Internet Access traffic profiles.
 
-For initial deployment and configuration, see the [Global Secure Access deployment guide](/en-us/entra/architecture/gsa-deployment-guide-intro). For shared operational topics (roles, change management, metrics framework), see the [Common operations guide](how-to-operations-common). For remote network (branch site) operations, see the [Remote Networks operations guide](how-to-operate-remote-networks).
+For initial deployment and configuration, see the [Global Secure Access deployment guide](../architecture/gsa-deployment-guide-intro.md). For shared operational topics (roles, change management, metrics framework), see the [Common operations guide](how-to-operations-common.md). For remote network (branch site) operations, see the [Remote Networks operations guide](how-to-operate-remote-networks.md).
 
 ### How to use this guide
 
 Every section helps you answer three questions:
 
 - **What needs to be checked?**—See Automated posture assessment, Alerting and monitoring, and Maintenance and health checks.
-- **Who performs the check?**—The **Role** column on every table names the owner. Role definitions live in the [Common operations guide](how-to-operations-common#roles-and-responsibilities). If your operating model uses different role names, map them to the ones here.
+- **Who performs the check?**—The **Role** column on every table names the owner. Role definitions live in the [Common operations guide](how-to-operations-common.md#roles-and-responsibilities). If your operating model uses different role names, map them to the ones here.
 - **How is failure reported automatically?**—The **Automated by** column points to the Sentinel analytics rule, Azure Monitor alert, Zero Trust Assessment check, or playbook that reports the failure. Any row marked *Manual* is a candidate to automate.
 
 Important
@@ -54,9 +54,9 @@ Operating Internet Access isn't a dashboard-watching exercise. Before you add a 
 
 ## Automated posture assessment
 
-The [Zero Trust Assessment](/en-us/security/zero-trust/assessment/overview) continuously evaluates your tenant against the [Protect networks](/en-us/entra/fundamentals/configure-security#protect-networks) pillar, which includes a dedicated set of Internet Access checks. **Running the Zero Trust Assessment replaces most of the manual configuration-review work that used to fall on Internet Access operators.** Use it as your primary *"is my configuration correct?"* control—you don't need to build these checks yourself.
+The [Zero Trust Assessment](https://learn.microsoft.com/en-us/security/zero-trust/assessment/overview) continuously evaluates your tenant against the [Protect networks](../fundamentals/configure-security.md#protect-networks) pillar, which includes a dedicated set of Internet Access checks. **Running the Zero Trust Assessment replaces most of the manual configuration-review work that used to fall on Internet Access operators.** Use it as your primary *"is my configuration correct?"* control—you don't need to build these checks yourself.
 
-For the full list of checks and the latest additions, see [Configure Microsoft Entra for increased security—Protect networks](/en-us/entra/fundamentals/configure-security#protect-networks). The **Automated by** column in the tables throughout this guide calls out which specific Zero Trust Assessment check covers each operational task.
+For the full list of checks and the latest additions, see [Configure Microsoft Entra for increased security—Protect networks](../fundamentals/configure-security.md#protect-networks). The **Automated by** column in the tables throughout this guide calls out which specific Zero Trust Assessment check covers each operational task.
 
 ### Schedule the assessment and deliver results
 
@@ -72,7 +72,7 @@ Lead your operational practice with alerts—don't rely on manually watching das
 
 ### Critical alerts to configure
 
-Configure the following alerts and document the response action for each. Use [Microsoft Sentinel](/en-us/azure/sentinel/) with the [Global Secure Access Sentinel integration](/en-us/entra/global-secure-access/how-to-sentinel-integration), or Azure Monitor alert rules.
+Configure the following alerts and document the response action for each. Use [Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/) with the [Global Secure Access Sentinel integration](how-to-sentinel-integration.md), or Azure Monitor alert rules.
 
 | Alert | Condition | Role | Automated by | What to do next |
 | --- | --- | --- | --- | --- |
@@ -86,7 +86,7 @@ Configure the following alerts and document the response action for each. Use [M
 
 Tip
 
-Use [Microsoft Security Copilot](/en-us/security-copilot/) to analyze patterns in blocked traffic and correlate with threat intelligence feeds.
+Use [Microsoft Security Copilot](https://learn.microsoft.com/en-us/security-copilot/) to analyze patterns in blocked traffic and correlate with threat intelligence feeds.
 
 The following Kusto Query Language (KQL) queries cover the most common Internet Access monitoring needs.
 
@@ -206,7 +206,7 @@ NetworkAccessTraffic
 | Policy efficacy review | IAM Admin | Playbook 9: Weekly policy-efficacy digest (email) | Review the weekly digest: top blocked categories, allow-list usage, and user override requests. | Adjust policies for recurring false positives. Investigate categories with unexpected spikes. |
 | TLS inspection health | Network Ops L2 | ZT Assessment *TLS inspection failure rate is below 1%* + Sentinel analytics rule *TLS inspection failure spike* | Review the assessment result and alert history. Run the TLS inspection KQL query only if the assessment flags a regression. | Update the TLS inspection bypass list for known-incompatible services. |
 | Configuration backup compliance | Network Ops L2 | Playbook 3 + `Test-GsaBackupCompliance.ps1` | Backup compliance script runs after Playbook 3 and alerts if files are missing or stale. | Troubleshoot the runbook or script. Manually export via Graph API as a fallback. |
-| Client agent status | Network Ops L2 | ZT Assessment *Global Secure Access client is deployed on all managed endpoints* (see [Private Access guide](how-to-operate-private-access#automated-posture-assessment)—client coverage is tenant-wide) | Review the assessment digest for client-rollout gaps. | Push client updates to devices that are outdated. Investigate devices that aren't reporting. |
+| Client agent status | Network Ops L2 | ZT Assessment *Global Secure Access client is deployed on all managed endpoints* (see [Private Access guide](how-to-operate-private-access.md#automated-posture-assessment)—client coverage is tenant-wide) | Review the assessment digest for client-rollout gaps. | Push client updates to devices that are outdated. Investigate devices that aren't reporting. |
 | Alert noise ratio | SOC | `Test-GsaAlertNoiseRatio.ps1` scheduled weekly | Script reports analytic-rule-to-incident ratio per Internet Access rule. | Tune high-noise rules. Close the loop with Sentinel tuning recommendations. |
 | Prompt injection policy validation | IAM Admin | *Manual* | Run the prompt injection validation procedure from a test device. Confirm TLS inspection, policy enforcement, and AI Insights log ingestion for each target AI site. | Reverify TLS inspection and QUIC status. Check prompt policy rule configuration and conversation scheme endpoints. See Validate prompt injection protection. |
 
@@ -234,7 +234,7 @@ Validate each prerequisite before testing prompt injection enforcement. If any p
 | # | Prerequisite | How to validate | Pass criteria | If it fails |
 | --- | --- | --- | --- | --- |
 | 1 | TLS inspection applies to target AI sites | On the test device, navigate to the target AI site. Select the lock icon in the browser address bar and inspect the certificate. | The certificate is the Global Secure Access inspection certificate (not the site's native certificate). | Verify the prompt policy rules include the correct endpoint and conversation scheme. For logged-out users, confirm the correct backend URL is configured (for example, `https://chatgpt.com/backend-anon/f/conversation` for ChatGPT). See TLS inspection certificate lifecycle. |
-| 2 | TLS inspection works for other policy types | Test a different policy type that relies on TLS inspection, such as web content filtering or a content policy (for example, blocking file downloads). | The expected block page or error appears. | Confirm the correct root certificate is installed in the **Trusted Root Certification Authorities** store on the client device. Review the [TLS inspection tutorial](tutorial-internet-access-tls-inspection) to enable TLS inspection. |
+| 2 | TLS inspection works for other policy types | Test a different policy type that relies on TLS inspection, such as web content filtering or a content policy (for example, blocking file downloads). | The expected block page or error appears. | Confirm the correct root certificate is installed in the **Trusted Root Certification Authorities** store on the client device. Review the [TLS inspection tutorial](tutorial-internet-access-tls-inspection.md) to enable TLS inspection. |
 | 3 | QUIC traffic is acquired and blocked | Make a connection to a target AI site with QUIC enabled in the browser. Verify acquisition and a matching cloud firewall **Block** decision for UDP port `443`. | QUIC is blocked and the browser uses HTTPS over TCP with the Global Secure Access inspection certificate. | Review acquisition, firewall rules, and the assigned security profile. Don't rely on client connectivity failures as evidence of blocking. See QUIC enforcement. |
 | 4 | Device health check passes | Open the **Global Secure Access client Health Check** on the test device. | All checks pass: device is Microsoft Entra joined, tunneling/engine/policy retriever services running, driver running, policy server reachable, forwarding profile registry exists. | Address each failing check individually. Focus on connectivity and service status before retesting prompt injection. |
 
@@ -294,11 +294,11 @@ Microsoft recommends certificates with a validity period of at least **6 months*
 
 ### QUIC enforcement
 
-TLS inspection doesn't inspect QUIC traffic. To prevent QUIC connections from bypassing inspection, keep QUIC enabled in browsers and use **Custom Acquire** and cloud firewall to acquire and block UDP traffic on destination port `443` for the intended destinations. Link the firewall policy to a security profile and apply it to the intended users. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
+TLS inspection doesn't inspect QUIC traffic. To prevent QUIC connections from bypassing inspection, keep QUIC enabled in browsers and use **Custom Acquire** and cloud firewall to acquire and block UDP traffic on destination port `443` for the intended destinations. Link the firewall policy to a security profile and apply it to the intended users. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients.md#control-quic-traffic-on-udp-port-443).
 
 Cloud firewall supports QUIC traffic acquisition and blocking. However, known client issues can affect QUIC connectivity on some platforms, so connections might succeed or fail depending on the client platform and application, even when a firewall rule allows UDP port `443`. Browsers and other HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP when QUIC fails. Applications without a fallback mechanism might lose connectivity.
 
-Don't rely on these connectivity failures to enforce inspection. Verify acquisition, a matching cloud firewall **Block** decision, and the Global Secure Access inspection certificate on the fallback HTTPS connection. For client health check considerations, see [Troubleshoot QUIC acquisition and blocking](troubleshoot-global-secure-access-client-diagnostics-health-check#troubleshoot-quic-acquisition-and-blocking).
+Don't rely on these connectivity failures to enforce inspection. Verify acquisition, a matching cloud firewall **Block** decision, and the Global Secure Access inspection certificate on the fallback HTTPS connection. For client health check considerations, see [Troubleshoot QUIC acquisition and blocking](troubleshoot-global-secure-access-client-diagnostics-health-check.md#troubleshoot-quic-acquisition-and-blocking).
 
 ## Integration and automation
 
@@ -327,7 +327,7 @@ Write-Host "Internet Access configuration export complete."
 
 ### Sentinel integration
 
-For the full walkthrough, see [Configure Microsoft Sentinel for Global Secure Access](/en-us/entra/global-secure-access/how-to-sentinel-integration).
+For the full walkthrough, see [Configure Microsoft Sentinel for Global Secure Access](how-to-sentinel-integration.md).
 
 1. **Enable diagnostic settings**: In the Microsoft Entra admin center, go to **Global Secure Access** &gt; **Settings** &gt; **Diagnostic settings**. Add a setting that sends `NetworkAccessTrafficLogs` and `AuditLogs` to your Log Analytics workspace.
 2. **Install the content pack**: In Microsoft Sentinel, go to **Content hub**, search for **Global Secure Access**, and install the solution. The content pack adds analytics rules, workbooks, and hunting queries.
@@ -691,12 +691,12 @@ Write-Output "$($results.Where({$_.Status -eq 'Applied'}).Count) of $($overrides
 
 **Steps:**
 
-1. In Azure Automation, create a PowerShell runbook that installs and invokes the [Zero Trust Assessment](/en-us/security/zero-trust/assessment/overview) module on a schedule. This runbook can be shared with Private Access—filter the output per capability.
+1. In Azure Automation, create a PowerShell runbook that installs and invokes the [Zero Trust Assessment](https://learn.microsoft.com/en-us/security/zero-trust/assessment/overview) module on a schedule. This runbook can be shared with Private Access—filter the output per capability.
 2. Filter the output to the **Protect networks** pillar and the checks tagged with *Microsoft Entra Internet Access* licensing (see Automated posture assessment for the full list).
 3. Post an HTML summary email to the Network Ops and IAM Admin distribution lists: pass/fail totals, diffs since last run, and links to each failing check's remediation guidance.
 4. For each *Fail* finding, open an ITSM ticket via the Logic Apps ServiceNow (or equivalent) connector with severity set by the Zero Trust Assessment severity.
 5. Store the raw JSON in Azure Blob Storage with versioning enabled for trend analysis.
-6. Add a [Grafana](/en-us/azure/managed-grafana/) or Sentinel-workbook tile showing "Zero Trust Assessment pass rate (Internet Access)"—this tile becomes the single posture number for management reporting.
+6. Add a [Grafana](https://learn.microsoft.com/en-us/azure/managed-grafana/) or Sentinel-workbook tile showing "Zero Trust Assessment pass rate (Internet Access)"—this tile becomes the single posture number for management reporting.
 
 #### Playbook 8: Internet Access configuration change alert
 
@@ -762,13 +762,13 @@ Write-Output "$($results.Where({$_.Status -eq 'Applied'}).Count) of $($overrides
 
 If your organization uses ServiceNow, Microsoft System Center Service Manager, or another ITSM tool:
 
-1. **Alert-to-ticket**: Use Playbook 2 as a starting point. Extend the same pattern with the [ServiceNow connector for Logic Apps](/en-us/connectors/service-now/) to cover more Internet Access alerts.
+1. **Alert-to-ticket**: Use Playbook 2 as a starting point. Extend the same pattern with the [ServiceNow connector for Logic Apps](https://learn.microsoft.com/en-us/connectors/service-now/) to cover more Internet Access alerts.
 2. **Change tracking**: Log all Internet Access configuration changes as change records in your ITSM. Playbook 8 already correlates changes against open tickets automatically.
 3. **CMDB entries**: Register each web filtering policy, security profile, and TLS inspection policy as configuration items in your CMDB. Associate them with the applications or user populations they protect for impact analysis.
 
 ## Operational metrics
 
-Track these metrics specific to Internet Access. For the broader metrics framework and reporting cadence, see the [Common operations guide](how-to-operations-common#metrics-and-reporting).
+Track these metrics specific to Internet Access. For the broader metrics framework and reporting cadence, see the [Common operations guide](how-to-operations-common.md#metrics-and-reporting).
 
 | Metric | Role (owner) | How to measure | Target | Review cadence |
 | --- | --- | --- | --- | --- |

@@ -34,11 +34,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Impact analysis of risk-based access policies workbook - Microsoft Entra ID Protection
 
-We recommend everyone enable [risk-based Conditional Access policies](howto-identity-protection-configure-risk-policies), we understand this deployment requires time, change management, and sometimes careful scrutiny by leadership in order to understand any unwanted impact. We give administrators the power to confidently provide answers to those scenarios to adopt risk-based policies needed to protect their environment quickly.
+We recommend everyone enable [risk-based Conditional Access policies](howto-identity-protection-configure-risk-policies.md), we understand this deployment requires time, change management, and sometimes careful scrutiny by leadership in order to understand any unwanted impact. We give administrators the power to confidently provide answers to those scenarios to adopt risk-based policies needed to protect their environment quickly.
 
-Instead of creating risk-based Conditional Access policies in report-only mode and waiting a few weeks/months to have results, you can use the **Impact analysis of risk-based access policies**[workbook](/en-us/entra/identity/monitoring-health/overview-workbooks), which lets you view the impact immediately based off sign-in logs.
+Instead of creating risk-based Conditional Access policies in report-only mode and waiting a few weeks/months to have results, you can use the **Impact analysis of risk-based access policies**[workbook](../identity/monitoring-health/overview-workbooks.md), which lets you view the impact immediately based off sign-in logs.
 
-[![A screenshot of the impact analysis of risk-based access policies workbook.](media/workbook-risk-based-policy-impact/workbook-risk-based-impact.png)](media/workbook-risk-based-policy-impact/workbook-risk-based-impact.png#lightbox)
+[![A screenshot of the impact analysis of risk-based access policies workbook.](https://learn.microsoft.com/en-us/entra/id-protection/media/workbook-risk-based-policy-impact/workbook-risk-based-impact.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/workbook-risk-based-policy-impact/workbook-risk-based-impact.png#lightbox)
 
 ## Description
 
@@ -66,16 +66,16 @@ Administrators can use this information to see which users might be impacted ove
 
 ## How to access the workbook
 
-This workbook doesn't require that you create any Conditional Access policies, even ones in report-only mode. The only prerequisite is that you have your sign-in logs sent to a Log Analytics workspace. For more information about how to enable this prerequisite, see the article [How to use Microsoft Entra Workbooks](../identity/monitoring-health/howto-use-workbooks). You can access the workbook directly in Identity Protection or go to Workbooks for an editable version:
+This workbook doesn't require that you create any Conditional Access policies, even ones in report-only mode. The only prerequisite is that you have your sign-in logs sent to a Log Analytics workspace. For more information about how to enable this prerequisite, see the article [How to use Microsoft Entra Workbooks](../identity/monitoring-health/howto-use-workbooks.md). You can access the workbook directly in Identity Protection or go to Workbooks for an editable version:
 
 In Identity Protection:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **ID Protection** &gt; **Dashboard** &gt; **Risk policy impact analysis**.
 
 In Workbooks:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Workbooks**.
 3. Select the **Impact analysis of risk-based access policies** workbook under **ID Protection**.
 
@@ -83,15 +83,15 @@ In Workbooks:
 
 Once you are in the workbook, there are a couple of parameters on the top right corner. You can set from which workspace the workbook is populated, and turn the guide on or off.
 
-[![Screenshot highlighting the parameters and guide section of the workbook.](media/workbook-risk-based-policy-impact/workbook-risk-based-impact-parameters.png)](media/workbook-risk-based-policy-impact/workbook-risk-based-impact-parameters.png#lightbox)
+[![Screenshot highlighting the parameters and guide section of the workbook.](https://learn.microsoft.com/en-us/entra/id-protection/media/workbook-risk-based-policy-impact/workbook-risk-based-impact-parameters.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/workbook-risk-based-policy-impact/workbook-risk-based-impact-parameters.png#lightbox)
 
-Just like every workbook, you can view or edit the [Kusto Query Language (KQL)](/en-us/azure/data-explorer/kusto/query/) queries that are fueling the visuals. If you make changes, you can always revert to the original template.
+Just like every workbook, you can view or edit the [Kusto Query Language (KQL)](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/) queries that are fueling the visuals. If you make changes, you can always revert to the original template.
 
 #### Summary
 
 The first section is a summary and shows the aggregate number of users or sessions impacted during the time range selected. If you scroll further down, the associated details are available.
 
-[![Screenshot showing the summary section of the workbook.](media/workbook-risk-based-policy-impact/workbook-risk-based-impact-summary.png)](media/workbook-risk-based-policy-impact/workbook-risk-based-impact-summary.png#lightbox)
+[![Screenshot showing the summary section of the workbook.](https://learn.microsoft.com/en-us/entra/id-protection/media/workbook-risk-based-policy-impact/workbook-risk-based-impact-summary.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/workbook-risk-based-policy-impact/workbook-risk-based-impact-summary.png#lightbox)
 
 The most important scenarios covered in the summary are scenarios one and two for user and sign-in risk scenarios. These show high users or sign-ins that weren't blocked, prompted for password change, or remediated by MFA; meaning high risk users might still be in your environment.
 
@@ -99,13 +99,13 @@ You can then scroll down and see the details of exactly who those users would be
 
 #### User risk scenarios
 
-[![Screenshot showing the user risk sections of the workbook.](media/workbook-risk-based-policy-impact/workbook-risk-based-impact-user.png)](media/workbook-risk-based-policy-impact/workbook-risk-based-impact-user.png#lightbox)
+[![Screenshot showing the user risk sections of the workbook.](https://learn.microsoft.com/en-us/entra/id-protection/media/workbook-risk-based-policy-impact/workbook-risk-based-impact-user.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/workbook-risk-based-policy-impact/workbook-risk-based-impact-user.png#lightbox)
 
 User risk scenarios three and four are going to help you if you already have some risk-based access policies enabled; they show users that changed their password or high-risk users that were blocked from signing in due to your risk-based access policies. If you still have high-risk users showing up in user risk scenarios one and two (not being blocked or not being prompted for password change) when you thought they would all fall in these buckets, there might be gaps in your policies.
 
 #### Sign-in risk scenarios
 
-[![Screenshot showing the sign-in risk sections of the workbook.](media/workbook-risk-based-policy-impact/workbook-risk-based-impact-sign-in.png)](media/workbook-risk-based-policy-impact/workbook-risk-based-impact-sign-in.png#lightbox)
+[![Screenshot showing the sign-in risk sections of the workbook.](https://learn.microsoft.com/en-us/entra/id-protection/media/workbook-risk-based-policy-impact/workbook-risk-based-impact-sign-in.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/workbook-risk-based-policy-impact/workbook-risk-based-impact-sign-in.png#lightbox)
 
 Next, let us look at sign-in risk scenarios three and four. If you use MFA, you likely have activity here even if you don't have any risk-based access policies enabled. Sign-in risks are automatically remediated when MFA is performed successfully. Scenario four looks at the high-risk sign-ins that weren't successful due to risk-based access policies. If you have policies enabled, but are still seeing sign-ins you expect to be blocked or remediated with MFA, you might have gaps in your policies. If that is the case, we recommend reviewing your policies and using the details section of this workbook to help investigate any gaps.
 
@@ -117,16 +117,16 @@ Sign-in scenario 5, **IP addresses not trusted**, surfaces the IP addresses from
 
 For customers using multiple identity providers, the next section will be useful to see if there are any risky sessions being redirected to those external providers for MFA or for other forms of remediation. This section can give you insight into where remediation is taking place and if it's happening as expected. For this data to populate, "federatedIdpMfaBehavior" needs to be set in your federated environment to enforce MFA coming from a federated identity provider.
 
-[![Screenshot showing the federated sign-in risk policy scenarios of the workbook.](media/workbook-risk-based-policy-impact/workbook-risk-based-impact-federated.png)](media/workbook-risk-based-policy-impact/workbook-risk-based-impact-federated.png#lightbox)
+[![Screenshot showing the federated sign-in risk policy scenarios of the workbook.](https://learn.microsoft.com/en-us/entra/id-protection/media/workbook-risk-based-policy-impact/workbook-risk-based-impact-federated.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/workbook-risk-based-policy-impact/workbook-risk-based-impact-federated.png#lightbox)
 
 #### Legacy Identity Protection policies
 
-The next section tracks how many legacy user and sign-in policies are still in your environment and must [migrate by October 2026](howto-identity-protection-configure-risk-policies#migrate-risk-policies-to-conditional-access). It's important to be aware of this timeline and start migrating policies to the Conditional Access portal as soon as possible. You want enough time to test the new policies, clean any unneeded or duplicated policies, and verify there are no gaps in coverage. You can read more about migrating legacy policies by following this link, Migrate risk policies.
+The next section tracks how many legacy user and sign-in policies are still in your environment and must [migrate by October 2026](howto-identity-protection-configure-risk-policies.md#migrate-risk-policies-to-conditional-access). It's important to be aware of this timeline and start migrating policies to the Conditional Access portal as soon as possible. You want enough time to test the new policies, clean any unneeded or duplicated policies, and verify there are no gaps in coverage. You can read more about migrating legacy policies by following this link, Migrate risk policies.
 
-[![Screenshot showing the legacy Identity Protection policy section of the workbook.](media/workbook-risk-based-policy-impact/workbook-risk-based-impact-legacy.png)](media/workbook-risk-based-policy-impact/workbook-risk-based-impact-legacy.png#lightbox)
+[![Screenshot showing the legacy Identity Protection policy section of the workbook.](https://learn.microsoft.com/en-us/entra/id-protection/media/workbook-risk-based-policy-impact/workbook-risk-based-impact-legacy.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/workbook-risk-based-policy-impact/workbook-risk-based-impact-legacy.png#lightbox)
 
 #### Trusted network details
 
 This section provides a detailed list of those IP addresses that aren't considered trusted. Where are these IPs coming from, who owns them? Should they be considered "trusted"? This exercise might be a cross-team effort with your Network admins; however, it’s beneficial to do since having an accurate trusted IP list helps to reduce false positive risk detections. If there's an IP address that looks questionable for your environment, it’s time to investigate.
 
-[![Screenshot showing the trusted network section of the workbook.](media/workbook-risk-based-policy-impact/workbook-risk-based-impact-trusted-network.png)](media/workbook-risk-based-policy-impact/workbook-risk-based-impact-trusted-network.png#lightbox)
+[![Screenshot showing the trusted network section of the workbook.](https://learn.microsoft.com/en-us/entra/id-protection/media/workbook-risk-based-policy-impact/workbook-risk-based-impact-trusted-network.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/workbook-risk-based-policy-impact/workbook-risk-based-impact-trusted-network.png#lightbox)

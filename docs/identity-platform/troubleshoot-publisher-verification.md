@@ -33,10 +33,10 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Troubleshoot publisher verification - Microsoft identity platform
 
-If you're unable to complete the process, see error messages, or experience unexpected behavior with [publisher verification](publisher-verification-overview), follow these steps to troubleshoot the issue:
+If you're unable to complete the process, see error messages, or experience unexpected behavior with [publisher verification](publisher-verification-overview.md), follow these steps to troubleshoot the issue:
 
-1. Review the [requirements](publisher-verification-overview#requirements) and ensure they've all been met.
-2. Review the instructions to [mark an app as publisher verified](mark-app-as-publisher-verified) and ensure all steps have been performed successfully.
+1. Review the [requirements](publisher-verification-overview.md#requirements) and ensure they've all been met.
+2. Review the instructions to [mark an app as publisher verified](mark-app-as-publisher-verified.md) and ensure all steps have been performed successfully.
 3. Review the list of common issues.
 4. Reproduce the request using Graph Explorer to gather more info and rule out any issues in the UI.
 
@@ -52,26 +52,26 @@ Here are some common issues that may occur during the process of publisher verif
     4. Navigate to the [partner profile page](https://partner.microsoft.com/dashboard/account/v3/overview) where the Partner One ID and primary account contact are listed.
 - **I don't know who my Microsoft Entra Global Administrator (also known as company admin or tenant admin) is, how do I find them? What about the Application Administrator or Cloud Application Administrator?**
 
-    1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+    1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
     2. Browse to **Entra ID** &gt; **Roles & admins**.
     3. Select the desired admin role.
     4. The list of users assigned that role are displayed.
 - **I don't know who the admin(s) for my CPP account are** Go to the [CPP User Management page](https://partner.microsoft.com/dashboard/account/v3/usermanagement) and filter the user list to see what users are in various admin roles.
 - **I am getting an error saying that my Partner One ID is invalid or that I do not have access to it.** Follow the remediation guidance.
 - **When I sign in to the Microsoft Entra admin center, I do not see any apps registered. Why?** Your app registrations may have been created using a different user account in this tenant, a personal/consumer account, or in a different tenant. Ensure you're signed in with the correct account in the tenant where your app registrations were created.
-- **I'm getting an error related to multi-factor authentication. What should I do?** Ensure [multifactor authentication](../identity/authentication/concept-mfa-licensing) is enabled and **required** for the user you're signing in with and for this scenario. For example, MFA could be:
+- **I'm getting an error related to multi-factor authentication. What should I do?** Ensure [multifactor authentication](../identity/authentication/concept-mfa-licensing.md) is enabled and **required** for the user you're signing in with and for this scenario. For example, MFA could be:
 
     - Always required for the user you're signing in with.
-    - [Required for Azure management](../identity/conditional-access/policy-old-require-mfa-azure-mgmt).
-    - [Required for the type of administrator](../identity/conditional-access/policy-old-require-mfa-admin) you're signing in with.
+    - [Required for Azure management](../identity/conditional-access/policy-old-require-mfa-azure-mgmt.md).
+    - [Required for the type of administrator](../identity/conditional-access/policy-old-require-mfa-admin.md) you're signing in with.
 
 ## Making Microsoft Graph API calls
 
 If you're having an issue but unable to understand why based on what you are seeing in the UI, it may be helpful to perform further troubleshooting by using Microsoft Graph calls to perform the same operations you can perform in the App Registration portal.
 
-The easiest way to make these requests is to use [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer). You may also consider other options like PowerShell to [invoke a web request](/en-us/powershell/module/microsoft.powershell.utility/invoke-webrequest).
+The easiest way to make these requests is to use [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer). You may also consider other options like PowerShell to [invoke a web request](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-webrequest).
 
-You can use Microsoft Graph to both set and unset your app’s verified publisher and check the result after performing one of these operations. The result can be seen on both the [application](/en-us/graph/api/resources/application) object corresponding to your app registration and any [service principals](/en-us/graph/api/resources/serviceprincipal) that have been instantiated from that app. For more information on the relationship between those objects, see: [Application and service principal objects in Microsoft Entra ID](app-objects-and-service-principals).
+You can use Microsoft Graph to both set and unset your app’s verified publisher and check the result after performing one of these operations. The result can be seen on both the [application](https://learn.microsoft.com/en-us/graph/api/resources/application) object corresponding to your app registration and any [service principals](https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal) that have been instantiated from that app. For more information on the relationship between those objects, see: [Application and service principal objects in Microsoft Entra ID](app-objects-and-service-principals.md).
 
 Here are examples of some useful requests:
 
@@ -161,7 +161,7 @@ The following list shows the potential error codes you may receive, either when 
 
 The Partner One ID you provided (`MPNID`) doesn't exist or you don't have access to it. Provide a valid Partner One ID and try again.
 
-Most commonly caused by the signed-in user not being a member of the proper role for the CPP account in Partner Center. See [requirements](publisher-verification-overview#requirements) for a list of eligible roles and see common issues for more info. This error may also be due to the tenant (where the app is registered in) not being added to the CPP account, or an invalid Partner One ID.
+Most commonly caused by the signed-in user not being a member of the proper role for the CPP account in Partner Center. See [requirements](publisher-verification-overview.md#requirements) for a list of eligible roles and see common issues for more info. This error may also be due to the tenant (where the app is registered in) not being added to the CPP account, or an invalid Partner One ID.
 
 **Remediation Steps**
 
@@ -169,14 +169,14 @@ Most commonly caused by the signed-in user not being a member of the proper role
 
     - The Partner One ID is correct.
     - There are no errors or "pending actions" shown, and the verification status under Legal business profile and Partner info both say "authorized" or "success".
-2. Go to the [CPP tenant management page](https://partner.microsoft.com/dashboard/account/v3/tenantmanagement) and confirm that the tenant the app is registered in and that you're signing with a user account from is on the list of associated tenants. To add another tenant, follow the [multi-tenant-account instructions](/en-us/partner-center/multi-tenant-account). All Global Administrators of any tenant you add are granted Global Administrator privileges on your Partner Center account.
-3. Go to the [CPP User Management page](https://partner.microsoft.com/pcv/users) and confirm the user you're signing in as is either a Global Administrator, MPN Admin, or Accounts Admin. To add a user to a role in Partner Center, follow the instructions for [creating user accounts and setting permissions](/en-us/partner-center/create-user-accounts-and-set-permissions).
+2. Go to the [CPP tenant management page](https://partner.microsoft.com/dashboard/account/v3/tenantmanagement) and confirm that the tenant the app is registered in and that you're signing with a user account from is on the list of associated tenants. To add another tenant, follow the [multi-tenant-account instructions](https://learn.microsoft.com/en-us/partner-center/multi-tenant-account). All Global Administrators of any tenant you add are granted Global Administrator privileges on your Partner Center account.
+3. Go to the [CPP User Management page](https://partner.microsoft.com/pcv/users) and confirm the user you're signing in as is either a Global Administrator, MPN Admin, or Accounts Admin. To add a user to a role in Partner Center, follow the instructions for [creating user accounts and setting permissions](https://learn.microsoft.com/en-us/partner-center/create-user-accounts-and-set-permissions).
 
 ### MPNGlobalAccountNotFound
 
 The Partner One ID you provided (`MPNID`) isn't valid. Provide a valid Partner One ID and try again.
 
-Most commonly caused when a Partner One ID is provided which corresponds to a Partner Location Account (PLA). Only Partner Global Accounts are supported. See [Partner Center account structure](/en-us/partner-center/account-structure) for more details.
+Most commonly caused when a Partner One ID is provided which corresponds to a Partner Location Account (PLA). Only Partner Global Accounts are supported. See [Partner Center account structure](https://learn.microsoft.com/en-us/partner-center/account-structure) for more details.
 
 **Remediation Steps**
 
@@ -198,12 +198,12 @@ Most commonly caused by the wrong Partner One ID being provided.
 
 The Partner One ID (`MPNID`) you provided hasn't completed the vetting process. Complete this process in Partner Center and try again.
 
-Most commonly caused by when the CPP account hasn't completed the [verification](/en-us/partner-center/verification-responses) process.
+Most commonly caused by when the CPP account hasn't completed the [verification](https://learn.microsoft.com/en-us/partner-center/verification-responses) process.
 
 **Remediation Steps**
 
 1. Navigate to your [partner profile](https://partner.microsoft.com/pcv/accountsettings/connectedpartnerprofile) and verify that there are no errors or **pending actions** shown, and that the verification status under Legal business profile and Partner info both say **authorized** or **success**.
-2. If not, view pending action items in Partner Center and troubleshoot with [here](/en-us/partner-center/verification-responses).
+2. If not, view pending action items in Partner Center and troubleshoot with [here](https://learn.microsoft.com/en-us/partner-center/verification-responses).
 
 ### NoPublisherIdOnAssociatedMPNAccount
 
@@ -235,8 +235,8 @@ Most commonly caused when verification is being performed via Graph API, and the
 
 **Remediation Steps**
 
-1. The Object ID of the application must be provided, not the AppId/ClientId. See **id** on the list of application properties [here](/en-us/graph/api/resources/application).
-2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. The Object ID of the application must be provided, not the AppId/ClientId. See **id** on the list of application properties [here](https://learn.microsoft.com/en-us/graph/api/resources/application).
+2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 3. Browse to **Entra ID** &gt; **App registrations**.
 4. Find your app's registration to view the Object ID.
 
@@ -248,8 +248,8 @@ Most commonly caused when the verification is being performed via Graph API, and
 
 **Remediation Steps**
 
-1. The Object ID of the application must be provided, not the AppId/ClientId. See **id** on the list of application properties [here](/en-us/graph/api/resources/application).
-2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. The Object ID of the application must be provided, not the AppId/ClientId. See **id** on the list of application properties [here](https://learn.microsoft.com/en-us/graph/api/resources/application).
+2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 3. Browse to **Entra ID** &gt; **App registrations**.
 4. Find your app's registration to view the Object ID.
 
@@ -265,23 +265,23 @@ This capability isn't supported in an email verified tenant.
 
 The target application (`AppId`) must have a Publisher Domain set. Set a Publisher Domain and try again.
 
-Occurs when a [Publisher Domain](howto-configure-publisher-domain) isn't configured on the app.
+Occurs when a [Publisher Domain](howto-configure-publisher-domain.md) isn't configured on the app.
 
-**Remediation Steps** Follow the directions [here](howto-configure-publisher-domain) to set a Publisher Domain.
+**Remediation Steps** Follow the directions [here](howto-configure-publisher-domain.md) to set a Publisher Domain.
 
 ### PublisherDomainMismatch
 
 The target application's Publisher Domain (`publisherDomain`) either doesn't match the domain used to perform email verification in Partner Center (`pcDomain`) or has not been verified. Ensure these domains match and have been verified then try again.
 
-Occurs when neither the app's [Publisher Domain](howto-configure-publisher-domain) nor one of the [custom domains](../fundamentals/add-custom-domain) added to the Microsoft Entra tenant match the domain used to perform email verification in Partner Center or has not been verified.
+Occurs when neither the app's [Publisher Domain](howto-configure-publisher-domain.md) nor one of the [custom domains](../fundamentals/add-custom-domain.md) added to the Microsoft Entra tenant match the domain used to perform email verification in Partner Center or has not been verified.
 
-See [requirements](publisher-verification-overview) for a list of allowed domain or sub-domain matches.
+See [requirements](publisher-verification-overview.md) for a list of allowed domain or sub-domain matches.
 
 **Remediation Steps**
 
 1. Navigate to your [partner profile](https://partner.microsoft.com/pcv/accountsettings/connectedpartnerprofile), and view the email listed as Primary Contact
 2. The domain used to perform email verification in Partner Center is the portion after the "@" in the Primary Contact's email
-3. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+3. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 4. Browse to **Entra ID** &gt; **App registrations** &gt; **Branding and Properties**.
 5. Select **Update Publisher Domain** and follow the instructions to **Verify a New Domain**.
 6. Add the domain used to perform email verification in Partner Center as a New Domain.
@@ -290,11 +290,11 @@ See [requirements](publisher-verification-overview) for a list of allowed domain
 
 You aren't authorized to set the verified publisher property on application (&lt;`AppId`).
 
-Most commonly caused by the signed-in user not being a member of the proper role for the CPP account in Microsoft Entra ID - see [requirements](publisher-verification-overview#requirements) for a list of eligible roles and see common issues for more information.
+Most commonly caused by the signed-in user not being a member of the proper role for the CPP account in Microsoft Entra ID - see [requirements](publisher-verification-overview.md#requirements) for a list of eligible roles and see common issues for more information.
 
 **Remediation Steps**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Roles & admins**.
 3. Select the desired admin role and select **Add Assignment** if you have sufficient permissions.
 4. If you do not have sufficient permissions, contact an admin role for assistance.
@@ -324,7 +324,7 @@ The error message displayed is: "Due to a configuration change made by your admi
 
 **Remediation Steps**
 
-1. Ensure [multifactor authentication](../identity/authentication/concept-mfa-licensing) is enabled and **required** for the user you're signing in with and for this scenario
+1. Ensure [multifactor authentication](../identity/authentication/concept-mfa-licensing.md) is enabled and **required** for the user you're signing in with and for this scenario
 2. Retry Publisher Verification
 
 ### UserUnableToAddPublisher
@@ -336,11 +336,11 @@ When a request to add a verified publisher is made, many signals are used to mak
 **Remediation Steps**
 
 > 
-> [Investigate risk](../id-protection/howto-identity-protection-investigate-risk)
+> [Investigate risk](../id-protection/howto-identity-protection-investigate-risk.md)
 > 
-> [Remediate risk/unblock users](../id-protection/howto-identity-protection-remediate-unblock)
+> [Remediate risk/unblock users](../id-protection/howto-identity-protection-remediate-unblock.md)
 > 
-> [Self-remediation guidance](../id-protection/howto-identity-protection-remediate-unblock)
+> [Self-remediation guidance](../id-protection/howto-identity-protection-remediate-unblock.md)
 > 
 > Self-serve password reset (SSPR): If the organization allows SSPR, use aka.ms/sspr to reset the password for remediation. Please choose a strong password; Choosing a weak password may not reset the risk state.
 

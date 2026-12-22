@@ -41,7 +41,7 @@ The agent first validates the inbound access token, then forwards the same autho
 
 ## Prerequisites
 
-- Completion of [Authenticate users with the Auth SDK sidecar](sidecar-authenticate-users), including consent for the upstream client to call the agent.
+- Completion of [Authenticate users with the Auth SDK sidecar](sidecar-authenticate-users.md), including consent for the upstream client to call the agent.
 - A delegated scope exposed by the downstream API.
 - Consent for the agent to call that API for the user.
 
@@ -49,7 +49,7 @@ The agent first validates the inbound access token, then forwards the same autho
 
 1. Expose a delegated scope on the custom API.
 2. Declare the scope in the blueprint's `requiredResourceAccess`.
-3. [Obtain user or administrator consent](grant-agent-access-microsoft-365) for the agent identity to use that scope.
+3. [Obtain user or administrator consent](grant-agent-access-microsoft-365.md) for the agent identity to use that scope.
 4. Configure the API and scope in the sidecar.
 
 ## Configure the sidecar
@@ -69,7 +69,7 @@ Add a delegated profile for the custom API:
 }
 ```
 
-Use the shared client ID and keep identity overrides disabled as described in [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities).
+Use the shared client ID and keep identity overrides disabled as described in [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities.md).
 
 ## Get a downstream token
 

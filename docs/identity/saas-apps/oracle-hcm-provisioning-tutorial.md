@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 The Inbound Provisioning API is a capability that allows you to create, update, and delete users in Microsoft Entra ID and on-premises Active Directory from an external source, such as Oracle Fusion Cloud Human Capital Management (HCM). This capability enables organizations to improve productivity, strengthen security and more easily meet compliance and regulatory requirements.
 
-You can use [Microsoft Entra ID Governance](../../id-governance/identity-governance-overview) to automatically ensure that the right people have the right access to the right resources. This access includes identity and access process automation, delegation to business groups, and increased visibility.
+You can use [Microsoft Entra ID Governance](../../id-governance/identity-governance-overview.md) to automatically ensure that the right people have the right access to the right resources. This access includes identity and access process automation, delegation to business groups, and increased visibility.
 
 In this article, we guide you through the steps and best practices for integrating Oracle HCM with Microsoft Entra ID via API-driven provisioning, You'll learn how to:
 
@@ -61,8 +61,8 @@ Before you start integrating Oracle HCM with Microsoft Entra ID using the Inboun
 - A Microsoft Entra ID tenant with a minimum [Microsoft Entra ID P1](https://www.microsoft.com/security/business/microsoft-entra-pricing) / [EMS E3](https://www.microsoft.com/licensing/product-licensing/enterprise-mobility-security) / [Microsoft 365 E3](https://www.microsoft.com/microsoft-365/enterprise/e3). These licenses allow you to use our new API-driven provisioning feature.
 
     - To install the provisioning agent (hybrid users only), you need access to the Microsoft Windows server connected to your AD Domain.
-    - To create a gallery app and provisioning job, you need Microsoft Entra with [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) and [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator) roles.
-    - [Microsoft Entra ID Governance license](../../id-governance/licensing-fundamentals): This add-on license is required to configure lifecycle workflows.
+    - To create a gallery app and provisioning job, you need Microsoft Entra with [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) and [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) roles.
+    - [Microsoft Entra ID Governance license](../../id-governance/licensing-fundamentals.md): This add-on license is required to configure lifecycle workflows.
     - [Azure subscription](https://azure.microsoft.com): A subscription is required if you plan to use Azure Logic Apps.
 
 ## Integration overview
@@ -73,19 +73,19 @@ There are three main sync scenarios that you can use to set up an HR integration
 - **Delta sync** is the process of synchronizing only the changes or updates that occurred since the last sync with Oracle HCM. Delta syncs are typically performed after the initial full sync to keep worker data up to date with any changes that occur in the source system. This process includes new employees, updated employee data, or deleted employees. Delta syncs are incremental updates and are faster and more efficient than performing a full sync every time any worker data changes.
 - **Writeback** is the optional process of sending user attribute changes that occur in Microsoft Entra ID (such as username, email, and phone numbers) back to Oracle HCM.
 
-![Diagram of Oracle HCM driven provisioning plus writeback.](media/oracle-hcm-provisioning/oracle-hcm-provisioning.png)
+![Diagram of Oracle HCM driven provisioning plus writeback.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/oracle-hcm-provisioning/oracle-hcm-provisioning.png)
 
 ## Integration steps
 
 | **#** | **Step** | **What to do** | **Who to engage** |
 | --- | --- | --- | --- |
 | 1. | Determine which set of attributes you want to provision from HCM | • Reference this list of HCM attributes and determine which attributes you wish to export to Microsoft Entra ID • Map Oracle HCM attributes to SCIM attributes • Define unique ID generation and transformation rules | Oracle HCM Admin & IT Admin |
-| 2. | Grant permissions to the inbound provisioning API | [Create an application to represent your API client and grant it permissions to send data to the inbound provisioning endpoint](../app-provisioning/inbound-provisioning-api-grant-access) | IT Admin - Privileged Role Administrator |
+| 2. | Grant permissions to the inbound provisioning API | [Create an application to represent your API client and grant it permissions to send data to the inbound provisioning endpoint](../app-provisioning/inbound-provisioning-api-grant-access.md) | IT Admin - Privileged Role Administrator |
 | 3. | Determine your provisioning target: Are you provisioning cloud-only identities to Microsoft Entra ID or hybrid identities to on-premises AD? | If your target is Microsoft Entra ID (cloud-only identity provisioning):  • Configure gallery app • Map SCIM to Microsoft Entra attributes If your target is on-premises AD (hybrid identity provisioning):  • Download and configure provisioning agent • Configure gallery app • Map SCIM attributes to on-premises Active Directory • Update your Microsoft Entra Connect Sync and cloud sync mappings to flow new HR attributes to Entra ID | For provisioning agent installation, involve Windows admin  For gallery app configuration, engage admin with Application Administrator privileges |
 | 4. | Perform initial sync to send full scope of data to provisioning endpoint | • Prepare for initial sync • Perform CSV export and send data to API • Validate that the right workers have been matched and are present in Microsoft Entra / AD | IT Admin |
 | 5. | Perform delta syncs to keep data in Microsoft Entra ID up to date | Use one of these methods:  • Use CSV extracts • Use Atom Feed APIs | IT Admin |
 | 6. | Writeback data to Oracle HCM | • Configure and run writeback provisioning job | IT Admin |
-| 7. | *Recommended*: Configure Microsoft Entra lifecycle workflows | • [Automate your Joiner, Mover, Leaver processes using Microsoft Entra](../../id-governance/what-are-lifecycle-workflows) • [Governance license required](../../id-governance/identity-governance-overview) | IT Admin |
+| 7. | *Recommended*: Configure Microsoft Entra lifecycle workflows | • [Automate your Joiner, Mover, Leaver processes using Microsoft Entra](../../id-governance/what-are-lifecycle-workflows.md) • [Governance license required](../../id-governance/identity-governance-overview.md) | IT Admin |
 
 ## Configure gallery application
 
@@ -95,27 +95,27 @@ Before you can configure the provisioning job in Microsoft Entra, you need to de
 
 Create and configure the gallery application **API-driven provisioning to Microsoft Entra ID** by following these steps:
 
-1. [Create the gallery application](../app-provisioning/inbound-provisioning-api-configure-app#create-your-api-driven-provisioning-app), then name the application **Oracle HCM Cloud to Entra ID provisioning**.
+1. [Create the gallery application](../app-provisioning/inbound-provisioning-api-configure-app.md#create-your-api-driven-provisioning-app), then name the application **Oracle HCM Cloud to Entra ID provisioning**.
 
-    ![Diagram of API-driven provisioning to Microsoft Entra ID.](media/oracle-hcm-provisioning/api-driven-provisioning.png)
-2. [Configure the application](../app-provisioning/inbound-provisioning-api-configure-app#configure-api-driven-inbound-provisioning-to-microsoft-entra-id).
+    ![Diagram of API-driven provisioning to Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/oracle-hcm-provisioning/api-driven-provisioning.png)
+2. [Configure the application](../app-provisioning/inbound-provisioning-api-configure-app.md#configure-api-driven-inbound-provisioning-to-microsoft-entra-id).
 
 ### For hybrid users
 
 Work with your Windows admin to install the provisioning agent on a domain-joined Windows server, then follow these steps:
 
-1. [Install the provisioning agent](../hybrid/cloud-sync/how-to-install).
-2. [Create the gallery application](../app-provisioning/inbound-provisioning-api-configure-app#create-your-api-driven-provisioning-app), then name the application **Oracle HCM Cloud to on-premises Active Directory**.
+1. [Install the provisioning agent](../hybrid/cloud-sync/how-to-install.md).
+2. [Create the gallery application](../app-provisioning/inbound-provisioning-api-configure-app.md#create-your-api-driven-provisioning-app), then name the application **Oracle HCM Cloud to on-premises Active Directory**.
 
-    ![Diagram of API-driven provisioning to on-premises Active Directory.](media/oracle-hcm-provisioning/api-driven-on-premises.png)
-3. [Configure the application](../app-provisioning/inbound-provisioning-api-configure-app#configure-api-driven-inbound-provisioning-to-on-premises-ad).
+    ![Diagram of API-driven provisioning to on-premises Active Directory.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/oracle-hcm-provisioning/api-driven-on-premises.png)
+3. [Configure the application](../app-provisioning/inbound-provisioning-api-configure-app.md#configure-api-driven-inbound-provisioning-to-on-premises-ad).
 
 ## Prepare for initial sync
 
 Before sending your initial sync payload, you need to make sure your data is prepared to properly sync with Microsoft Entra. The following steps help ensure a smooth integration.
 
-1. [Matching identifier](../app-provisioning/customize-application-attributes#matching-users-in-the-source-and-target--systems) presence and uniqueness: The provisioning service uses a matching attribute to uniquely identify and link worker records in your Oracle system with corresponding user accounts in AD / Microsoft Entra ID. The default matching attribute pair is Person Number in Oracle HCM mapped to employee ID attribute in Microsoft Entra ID / on-premises AD. Ensure that the value of employee ID is populated in Microsoft Entra ID (for cloud-only users) and on-premises AD (for hybrid users) before initiating full sync, as it uniquely identifies users.
-2. Use [scoping filters](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts#) to skip HR records that are no longer relevant: HR systems have several years of employment data probably going all the way back to the 1970s. On the other hand, your IT team may only be interested in the list currently active employees and termination records that will come through after go-live. To filter out HR records that are no longer relevant from your IT team perspective, identify scoping filters rules that you can configure in Microsoft Entra.
+1. [Matching identifier](../app-provisioning/customize-application-attributes.md#matching-users-in-the-source-and-target--systems) presence and uniqueness: The provisioning service uses a matching attribute to uniquely identify and link worker records in your Oracle system with corresponding user accounts in AD / Microsoft Entra ID. The default matching attribute pair is Person Number in Oracle HCM mapped to employee ID attribute in Microsoft Entra ID / on-premises AD. Ensure that the value of employee ID is populated in Microsoft Entra ID (for cloud-only users) and on-premises AD (for hybrid users) before initiating full sync, as it uniquely identifies users.
+2. Use [scoping filters](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md) to skip HR records that are no longer relevant: HR systems have several years of employment data probably going all the way back to the 1970s. On the other hand, your IT team may only be interested in the list currently active employees and termination records that will come through after go-live. To filter out HR records that are no longer relevant from your IT team perspective, identify scoping filters rules that you can configure in Microsoft Entra.
 
 ## CSV export for initial sync
 
@@ -143,8 +143,8 @@ After you've exported your worker data to a CSV file, you need to transform the 
 
 Here are links for performing this transformation with each method:
 
-- **PowerShell**: [API-driven inbound provisioning with PowerShell script](../app-provisioning/inbound-provisioning-api-powershell)
-- **Azure Logic Apps**: [API-driven inbound provisioning with Azure Logic Apps](../app-provisioning/inbound-provisioning-api-logic-apps)
+- **PowerShell**: [API-driven inbound provisioning with PowerShell script](../app-provisioning/inbound-provisioning-api-powershell.md)
+- **Azure Logic Apps**: [API-driven inbound provisioning with Azure Logic Apps](../app-provisioning/inbound-provisioning-api-logic-apps.md)
 
 The inbound provisioning process includes sending the provisioning payload. Before you send the payload, make sure to select **Start provisioning** in the Microsoft Entra admin center to ensure that the provisioning job is listening to new requests. Before sending the full file for processing, send 5-10 records to validate the correct matching of workers and attributes. After the payload is sent, the users will show up briefly in your Microsoft Entra tenant /on-premises AD.
 
@@ -279,9 +279,9 @@ Here is a generic example of how the Oracle HCM attributes could map to attribut
 }
 ```
 
-Once you format the [SCIM bulk request](../app-provisioning/inbound-provisioning-api-graph-explorer#bulk-request-with-scim-enterprise-user-schema), you can then send the data to the [bulkUpload](/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API endpoint via API-driven provisioning.
+Once you format the [SCIM bulk request](../app-provisioning/inbound-provisioning-api-graph-explorer.md#bulk-request-with-scim-enterprise-user-schema), you can then send the data to the [bulkUpload](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API endpoint via API-driven provisioning.
 
-Before enabling the integration, run manual tests and verifications to validate the SCIM bulk request payload structure. You may use tools, such as [cURL](https://go.microsoft.com/fwlink/?linkid=2281068) or [Graph Explorer](../app-provisioning/inbound-provisioning-api-graph-explorer) to confirm that the bulk request payloads are processed as expected.
+Before enabling the integration, run manual tests and verifications to validate the SCIM bulk request payload structure. You may use tools, such as [cURL](https://go.microsoft.com/fwlink/?linkid=2281068) or [Graph Explorer](../app-provisioning/inbound-provisioning-api-graph-explorer.md) to confirm that the bulk request payloads are processed as expected.
 
 Note
 
@@ -305,8 +305,8 @@ Similar to initial sync, you can also use multiple options to obtain the CSV ext
 - **Oracle Integration Cloud (OIC) service**: If you have a subscription to OIC, you can configure the integration with the [Oracle HCM Adapter (oracle.com)](https://docs.oracle.com/en/cloud/paas/integration-cloud/hcm-adapter/understand-oracle-hcm-cloud-adapter.html#GUID-40A15882-F8D1-452E-9E9C-1B184616E1A8) to extract the required data from Oracle HCM. Oracle provides a [guide (oracle.com)](https://docs.oracle.com/en/cloud/paas/integration-cloud/int-get-started/export-employee-data-oracle-hcm-cloud-identity-management-system.html#GUID-DE0A58BC-25F1-4013-A87C-E4A0123A94EE) that you can use to get started.
 
     Once you have your worker data in CSV format, use either of the following two methods to convert that into a SCIM payload and send the data to our provisioning service.
-- **PowerShell**: [API-driven inbound provisioning with PowerShell script](../app-provisioning/inbound-provisioning-api-powershell)
-- **Logic Apps**: [API-driven inbound provisioning with Azure Logic App](../app-provisioning/inbound-provisioning-api-logic-apps)
+- **PowerShell**: [API-driven inbound provisioning with PowerShell script](../app-provisioning/inbound-provisioning-api-powershell.md)
+- **Logic Apps**: [API-driven inbound provisioning with Azure Logic App](../app-provisioning/inbound-provisioning-api-logic-apps.md)
 
 ## Writeback from Microsoft Entra ID to Oracle HCM
 
@@ -404,9 +404,9 @@ The table in this section describes certain attributes that require unique gener
 
 | Attribute | How to set attribute value |
 | --- | --- |
-| userPrincipalName (mandatory) | [Plan cloud HR application to Microsoft Entra user provisioning](../app-provisioning/plan-cloud-hr-provision#generate-a-unique-attribute-value) |
-| SamAccountName (on-premises AD only) | [Plan cloud HR application to Microsoft Entra user provisioning](../app-provisioning/plan-cloud-hr-provision#generate-a-unique-attribute-value) |
-| parentDistinguishedName (on-premises AD only) | [Plan cloud HR application to Microsoft Entra user provisioning](../app-provisioning/plan-cloud-hr-provision#configure-active-directory-ou-container-assignment) |
+| userPrincipalName (mandatory) | [Plan cloud HR application to Microsoft Entra user provisioning](../app-provisioning/plan-cloud-hr-provision.md#generate-a-unique-attribute-value) |
+| SamAccountName (on-premises AD only) | [Plan cloud HR application to Microsoft Entra user provisioning](../app-provisioning/plan-cloud-hr-provision.md#generate-a-unique-attribute-value) |
+| parentDistinguishedName (on-premises AD only) | [Plan cloud HR application to Microsoft Entra user provisioning](../app-provisioning/plan-cloud-hr-provision.md#configure-active-directory-ou-container-assignment) |
 
 ### Worksheet 4: SCIM attributes on-premises AD attributes mapping
 
@@ -439,7 +439,7 @@ The table in this section represents the set of on-premises attributes that Acti
 
 Note
 
-If you're defining SCIM schema extension attributes that don't have a corresponding on-premises AD attribute, you can map them to *extensionAttributes* 1-15 or [extend the AD schema](/en-us/windows/win32/ad/how-to-extend-the-schema) to add a new auxiliary object class with required attributes.
+If you're defining SCIM schema extension attributes that don't have a corresponding on-premises AD attribute, you can map them to *extensionAttributes* 1-15 or [extend the AD schema](https://learn.microsoft.com/en-us/windows/win32/ad/how-to-extend-the-schema) to add a new auxiliary object class with required attributes.
 
 ### Worksheet 5: On-premises AD to Microsoft Entra ID mapping
 
@@ -476,7 +476,7 @@ The custom attribute *extensionAttribute1* is the worker's job code. In the prev
 
 ### Worksheet 6: SCIM attribute to Microsoft Entra attributes mapping
 
-The table in this section represents the set of attributes that Microsoft Entra ID supports. Map your SCIM attributes to the attributes in this table if your provisioning target is Microsoft Entra ID. To add custom SCIM attributes to your gallery application, refer to [Extend API-driven provisioning to sync custom attributes](../app-provisioning/inbound-provisioning-api-custom-attributes).
+The table in this section represents the set of attributes that Microsoft Entra ID supports. Map your SCIM attributes to the attributes in this table if your provisioning target is Microsoft Entra ID. To add custom SCIM attributes to your gallery application, refer to [Extend API-driven provisioning to sync custom attributes](../app-provisioning/inbound-provisioning-api-custom-attributes.md).
 
 | SCIM attribute | Microsoft Entra attribute |
 | --- | --- |

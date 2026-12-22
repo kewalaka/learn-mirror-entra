@@ -33,56 +33,56 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Learn more about the Microsoft Entra family of multicloud identity and network access solutions.
 
-![](/en-us/media/hubs/shared/icon-overview.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-overview.svg?branch=main)
 
 Overview
-[What is Microsoft Entra?](/en-us/entra/fundamentals/what-is-entra)
+[What is Microsoft Entra?](fundamentals/what-is-entra.md)
 
-![](/en-us/media/hubs/shared/icon-overview.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-overview.svg?branch=main)
 
 Overview
-[What is Microsoft Entra Agent ID?](/en-us/entra/agent-id/identity-professional/what-is-microsoft-entra-agent-id)
+[What is Microsoft Entra Agent ID?](https://learn.microsoft.com/en-us/entra/agent-id/identity-professional/what-is-microsoft-entra-agent-id)
 
-![](/en-us/media/hubs/shared/icon-concept.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-concept.svg?branch=main)
 
 Concept
-[Identity and access fundamentals](/en-us/entra/fundamentals/identity-fundamental-concepts)
+[Identity and access fundamentals](fundamentals/identity-fundamental-concepts.md)
 
-![](/en-us/media/hubs/shared/icon-overview.svg?branch=main)
+![](https://learn.microsoft.com/en-us/media/hubs/shared/icon-overview.svg?branch=main)
 
 Overview
-[Microsoft Security Copilot + Microsoft Entra](/en-us/entra/fundamentals/copilot-security-entra)
+[Microsoft Security Copilot + Microsoft Entra](https://learn.microsoft.com/en-us/entra/fundamentals/copilot-security-entra)
 
 ## Get started
 
-![](media/index/microsoft-entra-id-color.png)[Microsoft Entra ID](/en-us/entra/identity/)
+![](https://learn.microsoft.com/en-us/entra/media/index/microsoft-entra-id-color.png)[Microsoft Entra ID](identity/index.md)
 Manage user identities and control access to your apps, data, and resources.
 
-![](media/index/microsoft-entra-agent-id.png)[Microsoft Entra Agent ID](/en-us/entra/agent-id/)
+![](https://learn.microsoft.com/en-us/entra/media/index/microsoft-entra-agent-id.png)[Microsoft Entra Agent ID](agent-id/index.md)
 Build, discover, govern, and protect agent identities.
 
-![](media/index/id-protection-color.png)[Microsoft Entra ID Protection](/en-us/entra/id-protection/)
+![](https://learn.microsoft.com/en-us/entra/media/index/id-protection-color.png)[Microsoft Entra ID Protection](id-protection/index.md)
 Identify and address identity risks in your organization.
 
-![](media/index/id-governance-color.png)[Microsoft Entra ID Governance](/en-us/entra/id-governance/)
+![](https://learn.microsoft.com/en-us/entra/media/index/id-governance-color.png)[Microsoft Entra ID Governance](id-governance/index.md)
 Protect, monitor, and audit access to critical assets while ensuring employee productivity.
 
-![](media/index/external-id-color.png)[Microsoft Entra External ID](/en-us/entra/external-id/)
+![](https://learn.microsoft.com/en-us/entra/media/index/external-id-color.png)[Microsoft Entra External ID](external-id/index.md)
 Secure and manage any external user, including customers and partners, in your organization.
 
-![](media/index/internet-access-color.png)[Microsoft Entra Internet Access](/en-us/entra/global-secure-access/)
+![](https://learn.microsoft.com/en-us/entra/media/index/internet-access-color.png)[Microsoft Entra Internet Access](global-secure-access/index.md)
 Protect access to all internet, SaaS, and Microsoft 365 apps and resources with an identity-centric Secure Web Gateway.
 
-![](media/index/private-access-color.png)[Microsoft Entra Private Access](/en-us/entra/global-secure-access/)
+![](https://learn.microsoft.com/en-us/entra/media/index/private-access-color.png)[Microsoft Entra Private Access](global-secure-access/index.md)
 Secure access to all private apps and resources with identity-centric Zero Trust Network Access (ZTNA).
 
-![](media/index/verified-id-color.png)[Microsoft Entra Verified ID](/en-us/entra/verified-id/)
+![](https://learn.microsoft.com/en-us/entra/media/index/verified-id-color.png)[Microsoft Entra Verified ID](verified-id/index.md)
 Enable more secure interactions while respecting privacy with an industry-leading global platform.
 
-![](media/index/workload-id-color.png)[Microsoft Entra Workload ID](/en-us/entra/workload-id/)
+![](https://learn.microsoft.com/en-us/entra/media/index/workload-id-color.png)[Microsoft Entra Workload ID](workload-id/index.md)
 Secure identities for apps and services and their access to cloud resources.
 
-![](media/index/copilot-color.png)[Security Copilot + Microsoft Entra](/en-us/entra/security-copilot/security-copilot-in-entra)
+![](https://learn.microsoft.com/en-us/entra/media/index/copilot-color.png)[Security Copilot + Microsoft Entra](security-copilot/security-copilot-in-entra.md)
 Use the power of Security Copilot for identity and network security.
 
 ## Learn more
@@ -91,32 +91,32 @@ Quick access to more in-depth information about Microsoft Entra basics, architec
 
 ### Fundamentals
 
-- [New name for Azure AD](/en-us/entra/fundamentals/new-name)
-- [Create a new tenant](/en-us/entra/fundamentals/create-new-tenant)
-- [Configure security recommendations](/en-us/entra/fundamentals/configure-security)
-- [Zero Trust guidance center](/en-us/security/zero-trust)
+- [New name for Azure AD](fundamentals/new-name.md)
+- [Create a new tenant](fundamentals/create-new-tenant.md)
+- [Configure security recommendations](fundamentals/configure-security.md)
+- [Zero Trust guidance center](https://learn.microsoft.com/en-us/security/zero-trust)
 
 ### Architecture
 
-- [Microsoft Entra architecture](/en-us/entra/architecture/architecture)
-- [High assurance (preview)](verified-id/high-assurance)
-- [Deploy Microsoft Entra ID](/en-us/entra/architecture/deployment-plans)
-- [Microsoft Entra SecOps Guide](/en-us/entra/architecture/security-operations-introduction)
-- [Maintaining your environment](/en-us/entra/architecture/ops-guide-intro)
+- [Microsoft Entra architecture](architecture/architecture.md)
+- [High assurance (preview)](verified-id/high-assurance.md)
+- [Deploy Microsoft Entra ID](architecture/deployment-plans.md)
+- [Microsoft Entra SecOps Guide](architecture/security-operations-introduction.md)
+- [Maintaining your environment](architecture/ops-guide-intro.md)
 
 ### Standards
 
-- [NIST AAL overview](/en-us/entra/standards/nist-overview)
-- [Authenticator assurance levels](/en-us/entra/standards/nist-about-authenticator-assurance-levels)
-- [Configure Microsoft Entra ID for CMMC compliance](/en-us/entra/standards/configure-for-cmmc-compliance)
-- [Configure CMMC Level 2 Access Control controls](/en-us/entra/standards/configure-cmmc-level-2-access-control)
+- [NIST AAL overview](standards/nist-overview.md)
+- [Authenticator assurance levels](standards/nist-about-authenticator-assurance-levels.md)
+- [Configure Microsoft Entra ID for CMMC compliance](standards/configure-for-cmmc-compliance.md)
+- [Configure CMMC Level 2 Access Control controls](standards/configure-cmmc-level-2-access-control.md)
 
 ### Microsoft identity platform
 
-- [What is Microsoft identity platform?](/en-us/entra/identity-platform/v2-overview)
-- [Authentication and authorization basics](/en-us/entra/identity-platform/authentication-vs-authorization)
-- [App types and authentication flows](/en-us/entra/identity-platform/authentication-flows-app-scenarios)
-- [Code samples](/en-us/entra/identity-platform/sample-v2-code)
+- [What is Microsoft identity platform?](identity-platform/v2-overview.md)
+- [Authentication and authorization basics](identity-platform/authentication-vs-authorization.md)
+- [App types and authentication flows](identity-platform/authentication-flows-app-scenarios.md)
+- [Code samples](identity-platform/sample-v2-code.md)
 
 ## Announcements and resources
 
@@ -126,8 +126,8 @@ Learn more about Microsoft Entra and how the Microsoft Entra family of products 
 [Introducing Microsoft Entra Suite](https://aka.ms/EntraSuiteTechCommunity)
 Learn how the Microsoft Entra Suite simplifies your Zero Trust security model with a complete cloud-based solution for workforce access.
 
-[Microsoft Security documentation](/en-us/security/)
+[Microsoft Security documentation](https://learn.microsoft.com/en-us/security/)
 Technical guidance to help security professionals build and implement cybersecurity strategy, architecture, and prioritized roadmaps.
 
-[Security Copilot documentation](/en-us/copilot/security/)
+[Security Copilot documentation](https://learn.microsoft.com/en-us/copilot/security/)
 Learn how to use Security Copilot to enhance your security posture and streamline your workflows.

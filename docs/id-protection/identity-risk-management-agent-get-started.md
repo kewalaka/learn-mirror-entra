@@ -41,14 +41,14 @@ The Identity Risk Management Agent is currently being deployed and in preview. T
 
 ## Prerequisites
 
-- You must have at least the [Microsoft Entra ID P2](overview-identity-protection#license-requirements) license.
-- You must have available [security compute units (SCU)](/en-us/copilot/security/manage-usage).
+- You must have at least the [Microsoft Entra ID P2](overview-identity-protection.md#license-requirements) license.
+- You must have available [security compute units (SCU)](https://learn.microsoft.com/en-us/copilot/security/manage-usage).
     - On average, each agent run consumes less than one SCU.
 - You must have the appropriate Microsoft Entra role.
-    - [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) is required to *activate the agent the first time* and *view the agent and take action on the suggestions*.
-    - [Security Reader](../identity/role-based-access-control/permissions-reference#security-reader) and [Global Reader](../identity/role-based-access-control/permissions-reference#global-reader) roles can *view the agent and any suggestions, but can't take any actions*.
-    - For more information, see [Assign Security Copilot access](/en-us/copilot/security/authentication#assign-security-copilot-access).
-- Review [Privacy and data security in Microsoft Security Copilot](/en-us/copilot/security/privacy-data-security).
+    - [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) is required to *activate the agent the first time* and *view the agent and take action on the suggestions*.
+    - [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader) and [Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader) roles can *view the agent and any suggestions, but can't take any actions*.
+    - For more information, see [Assign Security Copilot access](https://learn.microsoft.com/en-us/copilot/security/authentication#assign-security-copilot-access).
+- Review [Privacy and data security in Microsoft Security Copilot](https://learn.microsoft.com/en-us/copilot/security/privacy-data-security).
 
 ### Known limitations
 
@@ -64,7 +64,7 @@ The Identity Risk Management Agent is currently being deployed and in preview. T
 If the agent identifies new risky identities that weren't previously identified, it takes the following steps. **The initial scanning steps do not consume any SCUs.**
 
 1. The agent checks for new risky users in your tenant who currently have a risk state of "At risk".
-2. The agent identifies risky users that are within your defined [scope settings](identity-risk-management-agent-settings#scope).
+2. The agent identifies risky users that are within your defined [scope settings](identity-risk-management-agent-settings.md#scope).
 
 If the agent identifies something that wasn't previously suggested, it takes the following steps. **These agent action steps consume SCUs.**
 
@@ -80,7 +80,7 @@ Agent memory currently stores recommended actions only. Remediations are not exe
 
 ## Getting started
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **ID Protection** &gt; **Risky users**.
 3. From the banner message at the top of the report, select **Start agent** to begin your first run.
 

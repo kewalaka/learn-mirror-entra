@@ -36,19 +36,19 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Quickstart: Add a guest user with PowerShell - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 There are many ways to invite external partners to your apps and services with Microsoft Entra B2B collaboration. In the previous quickstart, you saw how to add guest users directly in the Microsoft Entra admin center. You can also use PowerShell to add guest users, either one at a time or in bulk. In this quickstart, you use the `New-MgInvitation` command to add one guest user to your Microsoft Entra tenant.
 
-This article explains how to invite guest users with Microsoft Graph PowerShell. You can also manage guest users with [Microsoft Entra PowerShell](/en-us/powershell/entra-powershell/manage-guest-users).
+This article explains how to invite guest users with Microsoft Graph PowerShell. You can also manage guest users with [Microsoft Entra PowerShell](https://learn.microsoft.com/en-us/powershell/entra-powershell/manage-guest-users).
 
 ## Prerequisites
 
 To complete the scenario in this quickstart, you need:
 
 - An Azure subscription. If you don't have an Azure subscription, create a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
-- A role that allows you to create users in your tenant directory, such as at least a [Guest Inviter role](../identity/role-based-access-control/permissions-reference#guest-inviter) or a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
-- Install the [Microsoft Graph Identity Sign-ins module](/en-us/powershell/module/microsoft.graph.identity.signins/?viewFallbackFrom=graph-powershell-beta&amp;preserve-view=true&amp;view=graph-powershell-1.0) (Microsoft.Graph.Identity.SignIns) and the [Microsoft Graph Users module](/en-us/powershell/module/microsoft.graph.users/?viewFallbackFrom=graph-powershell-beta&amp;preserve-view=true&amp;view=graph-powershell-1.0) (Microsoft.Graph.Users). You can use the `#Requires` statement to prevent running a script unless the required PowerShell modules are met.
+- A role that allows you to create users in your tenant directory, such as at least a [Guest Inviter role](../identity/role-based-access-control/permissions-reference.md#guest-inviter) or a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
+- Install the [Microsoft Graph Identity Sign-ins module](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/?viewFallbackFrom=graph-powershell-beta&preserve-view=true&view=graph-powershell-1.0) (Microsoft.Graph.Identity.SignIns) and the [Microsoft Graph Users module](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/?viewFallbackFrom=graph-powershell-beta&preserve-view=true&view=graph-powershell-1.0) (Microsoft.Graph.Users). You can use the `#Requires` statement to prevent running a script unless the required PowerShell modules are met.
 
 ```powershell
 #Requires -Modules Microsoft.Graph.Identity.SignIns, Microsoft.Graph.Users

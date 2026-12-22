@@ -56,7 +56,7 @@ Domain Services includes a default password policy that defines settings for thi
 
 You can create your own custom password policies to override the default policy in a managed domain. These custom policies can then be applied to specific groups of users as needed.
 
-For more information on the differences in how password policies are applied depending on the source of user creation, see [Password and account lockout policies on managed domains](password-policy).
+For more information on the differences in how password policies are applied depending on the source of user creation, see [Password and account lockout policies on managed domains](password-policy.md).
 
 ## Password hashes
 
@@ -64,15 +64,15 @@ To authenticate users on the managed domain, Domain Services needs password hash
 
 For cloud-only user accounts, users must change their passwords before they can use the managed domain. This password change process causes the password hashes for Kerberos and NTLM authentication to be generated and stored in Microsoft Entra ID. The account isn't synchronized from Microsoft Entra ID to Domain Services until the password is changed.
 
-For users synchronized from an on-premises AD DS environment using Microsoft Entra Connect, [enable synchronization of password hashes](tutorial-configure-password-hash-sync#enable-synchronization-of-password-hashes).
+For users synchronized from an on-premises AD DS environment using Microsoft Entra Connect, [enable synchronization of password hashes](tutorial-configure-password-hash-sync.md#enable-synchronization-of-password-hashes).
 
 Important
 
 Microsoft Entra Connect only synchronizes legacy password hashes when you enable Domain Services for your Microsoft Entra tenant. Legacy password hashes aren't used if you only use Microsoft Entra Connect to synchronize an on-premises AD DS environment with Microsoft Entra ID.
 
-If your legacy applications don't use NTLM authentication or Lightweight Directory Access Protocol (LDAP) simple binds, we recommend that you disable NTLM password hash synchronization for Domain Services. For more information, see [Disable weak cipher suites and NTLM credential hash synchronization](secure-your-domain).
+If your legacy applications don't use NTLM authentication or Lightweight Directory Access Protocol (LDAP) simple binds, we recommend that you disable NTLM password hash synchronization for Domain Services. For more information, see [Disable weak cipher suites and NTLM credential hash synchronization](secure-your-domain.md).
 
-Once appropriately configured, the usable password hashes are stored in the managed domain. If you delete the managed domain, any password hashes stored at that point are also deleted. Synchronized credential information in Microsoft Entra ID can't be reused if you later create another managed domain - you must reconfigure the password hash synchronization to store the password hashes again. Previously domain-joined VMs or users can't immediately authenticate - Microsoft Entra ID needs to generate and store the password hashes in the new managed domain. For more information, see [Password hash sync process for Domain Services and Microsoft Entra Connect](/en-us/azure/active-directory/hybrid/connect/how-to-connect-password-hash-synchronization#password-hash-sync-process-for-azure-ad-domain-services).
+Once appropriately configured, the usable password hashes are stored in the managed domain. If you delete the managed domain, any password hashes stored at that point are also deleted. Synchronized credential information in Microsoft Entra ID can't be reused if you later create another managed domain - you must reconfigure the password hash synchronization to store the password hashes again. Previously domain-joined VMs or users can't immediately authenticate - Microsoft Entra ID needs to generate and store the password hashes in the new managed domain. For more information, see [Password hash sync process for Domain Services and Microsoft Entra Connect](https://learn.microsoft.com/en-us/azure/active-directory/hybrid/connect/how-to-connect-password-hash-synchronization#password-hash-sync-process-for-azure-ad-domain-services).
 
 Important
 

@@ -42,7 +42,7 @@ Understanding the relationship between these configurations and how they affect 
 
 ## Required resource access
 
-Permission inheritance applies to fleets that use a multi-instance blueprint and blueprint principal. A cloud or local single-instance agent has no blueprint principal and receives [permission grants directly](authenticate-single-instance-agent). It can still declare required resource access, but those declarations alone don't grant access.
+Permission inheritance applies to fleets that use a multi-instance blueprint and blueprint principal. A cloud or local single-instance agent has no blueprint principal and receives [permission grants directly](authenticate-single-instance-agent.md). It can still declare required resource access, but those declarations alone don't grant access.
 
 Required resource access is the agent identity blueprint's initial declaration of the APIs and permissions that the blueprint's child agent identities need to operate. It's expressed as a set of target resource applications and the specific delegated scopes and application roles the agent requests.
 

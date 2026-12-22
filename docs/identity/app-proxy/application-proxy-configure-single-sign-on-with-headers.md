@@ -41,11 +41,11 @@ Microsoft Entra application proxy natively supports single sign-on (SSO) access 
 
 - **Simplify remote access to your on-premises apps** - Application proxy simplifies your existing remote access architecture. You replace Virtual Private Network (VPN) access to these apps. You remove dependencies on on-premises identity solutions for authentication. You streamline the experience for users and they don't notice anything different when they use corporate applications. Users can work from anywhere on any device.
 - **No extra software or changes to your apps** - You use your existing private network connectors. No extra software is required.
-- **Wide list of attributes and transformations available** - All header values available are based on standard claims that are issued by Microsoft Entra ID. All attributes and transformations available for [configuring claims for Security Assertion Markup Language (SAML) or OpenID Connect (OIDC) applications](../../identity-platform/saml-claims-customization#attributes) are also available as header values.
+- **Wide list of attributes and transformations available** - All header values available are based on standard claims that are issued by Microsoft Entra ID. All attributes and transformations available for [configuring claims for Security Assertion Markup Language (SAML) or OpenID Connect (OIDC) applications](../../identity-platform/saml-claims-customization.md#attributes) are also available as header values.
 
 ## Prerequisites
 
-Enable application proxy and install a connector that has direct network access to your applications. For more information, see [Add an on-premises application for remote access through application proxy](application-proxy-add-on-premises-application).
+Enable application proxy and install a connector that has direct network access to your applications. For more information, see [Add an on-premises application for remote access through application proxy](application-proxy-add-on-premises-application.md).
 
 ## Supported capabilities
 
@@ -54,19 +54,19 @@ The table lists common capabilities required for header-based authentication app
 | Requirement | Description |
 | --- | --- |
 | Federated SSO | In preauthenticated mode, all applications are protected with Microsoft Entra authentication and users have single sign-on. |
-| Remote access | Application proxy provides remote access to the app. Users access the application from the internet on any web browser using the external Uniform Resource Locator (URL). Application proxy isn't intended for general corporate access. For general corporate access, see [Microsoft Entra Private Access](/en-us/entra/global-secure-access). |
+| Remote access | Application proxy provides remote access to the app. Users access the application from the internet on any web browser using the external Uniform Resource Locator (URL). Application proxy isn't intended for general corporate access. For general corporate access, see [Microsoft Entra Private Access](../../global-secure-access/index.md). |
 | Header-based integration | Application proxy handles SSO integration with Microsoft Entra ID and then passes identity or other application data as HTTP headers to the application. |
-| Application authorization | Common policies are specified based on the application being accessed, the user’s group membership, and other policies. In Microsoft Entra ID, policies are implemented using [Conditional Access](../conditional-access/overview). Application authorization policies only apply to the initial authentication request. |
+| Application authorization | Common policies are specified based on the application being accessed, the user’s group membership, and other policies. In Microsoft Entra ID, policies are implemented using [Conditional Access](../conditional-access/overview.md). Application authorization policies only apply to the initial authentication request. |
 | Step-up authentication | Policies are defined to force added authentication, for example, to gain access to sensitive resources. |
 | Fine grained authorization | Provides access control at the URL level. Added policies can be enforced based on the URL being accessed. The internal URL configured for the app defines the scope of the app that the policy is applied to. The policy configured for the most granular path is enforced. |
 
 Note
 
-This article describes the connection between header-based authentication applications and Microsoft Entra ID using application proxy and is the recommended pattern. As an alternative, there's an integration pattern that uses PingAccess with Microsoft Entra ID to enable header-based authentication. For more information, see [Header-based authentication for single sign-on with application proxy and PingAccess](application-proxy-ping-access-publishing-guide).
+This article describes the connection between header-based authentication applications and Microsoft Entra ID using application proxy and is the recommended pattern. As an alternative, there's an integration pattern that uses PingAccess with Microsoft Entra ID to enable header-based authentication. For more information, see [Header-based authentication for single sign-on with application proxy and PingAccess](application-proxy-ping-access-publishing-guide.md).
 
 ## How it works
 
-[![How header-based single sign-on works with application proxy.](media/application-proxy-configure-single-sign-on-with-headers/how-it-works-updated.png)](media/application-proxy-configure-single-sign-on-with-headers/how-it-works-updated.png#lightbox)
+[![How header-based single sign-on works with application proxy.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-single-sign-on-with-headers/how-it-works-updated.png)](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-single-sign-on-with-headers/how-it-works-updated.png#lightbox)
 
 1. The admin customizes the attribute mappings required by the application in the Microsoft Entra admin center.
 2. Application proxy ensures a user is authenticated using Microsoft Entra ID.
@@ -76,7 +76,7 @@ This article describes the connection between header-based authentication applic
 
 ## Publish the application with application proxy
 
-1. Publish your application according to the instructions in [Publish applications with application proxy](application-proxy-add-on-premises-application).
+1. Publish your application according to the instructions in [Publish applications with application proxy](application-proxy-add-on-premises-application.md).
 
     - The internal URL value determines the scope of the application. You configure the internal URL value at the root path of the application, and all sub paths underneath the root receive the same header and application configuration.
     - Create a new application to set a different header configuration or user assignment for a more granular path than the application you configured. In the new application, configure the internal URL with the specific path you require and then configure the specific headers needed for this URL. Application proxy always matches your configuration settings to the most granular path set for an application.
@@ -87,16 +87,16 @@ This article describes the connection between header-based authentication applic
 
 ## Configure single sign-on
 
-Before you get started with single sign-on for header-based applications, install a private network connector. The connector must be able to access the target applications. For more information, see [Tutorial: Microsoft Entra application proxy](application-proxy-add-on-premises-application).
+Before you get started with single sign-on for header-based applications, install a private network connector. The connector must be able to access the target applications. For more information, see [Tutorial: Microsoft Entra application proxy](application-proxy-add-on-premises-application.md).
 
 1. After your application appears in the list of enterprise applications, select it, and select **Single sign-on**.
 2. Set the single sign-on mode to **Header-based**.
 3. In **Basic Configuration**, **Microsoft Entra ID** is selected as the default.
 4. In **Headers**, select the edit pencil to configure the headers to send to the application.
 5. Select **Add new header**. Provide a name for the header, select either **Attribute** or **Transformation**, and then select from the drop-down which header your application needs.
-    - To learn more about the list of available attributes, see [Claims Customizations- Attributes](../../identity-platform/saml-claims-customization#attributes).
-    - To learn more about the list of available transformations, see [Claims Customizations- Claim Transformations](../../identity-platform/saml-claims-customization#claim-transformations).
-    - You can also add a **Group Header**. For more information about configuring groups, see [Configure group claims for applications](../hybrid/connect/how-to-connect-fed-group-claims#add-group-claims-to-tokens-for-saml-applications-using-sso-configuration).
+    - To learn more about the list of available attributes, see [Claims Customizations- Attributes](../../identity-platform/saml-claims-customization.md#attributes).
+    - To learn more about the list of available transformations, see [Claims Customizations- Claim Transformations](../../identity-platform/saml-claims-customization.md#claim-transformations).
+    - You can also add a **Group Header**. For more information about configuring groups, see [Configure group claims for applications](../hybrid/connect/how-to-connect-fed-group-claims.md#add-group-claims-to-tokens-for-saml-applications-using-sso-configuration).
 6. Select **Save**.
 
 ## Test your app

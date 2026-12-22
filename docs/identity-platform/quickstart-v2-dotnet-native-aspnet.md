@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 Welcome! This probably isn't the page you were expecting. While we work on a fix, this link should take you to the right article:
 
 > 
-> [Quickstart: Call a protected ASP.NET web API](quickstart-web-api-aspnet-protect-api)
+> [Quickstart: Call a protected ASP.NET web API](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-api-aspnet-protect-api)
 
 We apologize for the inconvenience and appreciate your patience while we work to get this resolved.
 
@@ -68,7 +68,7 @@ To avoid errors caused by path length limitations in Windows, we recommend extra
 
 Register your web API in **App registrations** in the Azure portal.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations**.
 3. Select **New registration**.
 4. Enter a **Name** for your application, for example `AppModelv2-NativeClient-DotNet-TodoListService`. Users of your app might see this name, and you can change it later.
@@ -196,8 +196,8 @@ You can limit sign-in access to your application to user accounts that are in a 
 
 ### Option 2: Use a custom method to validate issuers
 
-You can implement a custom method to validate issuers by using the `IssuerValidator` parameter. For more information about this parameter, see [TokenValidationParameters class](/en-us/dotnet/api/microsoft.identitymodel.tokens.tokenvalidationparameters).
+You can implement a custom method to validate issuers by using the `IssuerValidator` parameter. For more information about this parameter, see [TokenValidationParameters class](https://learn.microsoft.com/en-us/dotnet/api/microsoft.identitymodel.tokens.tokenvalidationparameters).
 
 ## Help and support
 
-If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options).
+If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options.md).

@@ -49,10 +49,10 @@ You can use this feature only after you start a Microsoft Entra ID P1 or P2 tria
 
 ## Assign access for a user or group to a SaaS application
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Go to **Applications** &gt; **Enterprise applications** to open **All applications** in the Application Gallery.
 
-    ![Screenshot that shows the Application Gallery.](media/domains-manage/enterprise-apps.png)
+    ![Screenshot that shows the Application Gallery.](https://learn.microsoft.com/en-us/entra/identity/users/media/domains-manage/enterprise-apps.png)
 3. Select an application that you added from the Application Gallery to open it.
 4. On the left pane, select **Users and groups**, and then select **Add user/group**.
 5. On **Add Assignment**, select **Users and groups** to open the **Users and groups** selection list.

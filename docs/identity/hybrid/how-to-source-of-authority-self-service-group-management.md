@@ -45,7 +45,7 @@ When you convert groups to Microsoft Entra using Source of Authority (SOA), enab
 
 After you convert the SOA for security groups to Microsoft Entra, they become fully manageable as Microsoft Entra security groups through self-service experiences:
 
-- [My Groups](https://myaccount.microsoft.com/groups) - Group owners can manage membership, view group details, and perform other self-service tasks. Tenant admins must explicitly enable security groups for self-service management in My Groups in the Microsoft Entra ID tenant settings. For more information, see [Set up self-service group management in Microsoft Entra ID](/en-us/entra/identity/users/groups-self-service-management).
+- [My Groups](https://myaccount.microsoft.com/groups) - Group owners can manage membership, view group details, and perform other self-service tasks. Tenant admins must explicitly enable security groups for self-service management in My Groups in the Microsoft Entra ID tenant settings. For more information, see [Set up self-service group management in Microsoft Entra ID](../users/groups-self-service-management.md).
 - Microsoft Entra admin center - Admins can manage group settings and ownership.
 - Microsoft Graph - Admins can use Microsoft Graph API to automate tasks and manage groups in bulk.
 
@@ -93,7 +93,7 @@ Mail-enabled security groups are currently not compatible with Microsoft Entra g
 
 ### Self-service management experience
 
-After you convert SOA of on-premises distribution lists, they can be transitioned to cloud-managed distribution groups. Where possible, convert distribution groups to Microsoft 365 Groups for full self-service and governance integration. For more information, see [Upgrade Distribution Lists to Microsoft 365 Groups](/en-us/exchange/recipients-in-exchange-online/manage-distribution-groups/upgrade-distribution-lists).
+After you convert SOA of on-premises distribution lists, they can be transitioned to cloud-managed distribution groups. Where possible, convert distribution groups to Microsoft 365 Groups for full self-service and governance integration. For more information, see [Upgrade Distribution Lists to Microsoft 365 Groups](https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-distribution-groups/upgrade-distribution-lists).
 
 ### Limitations
 
@@ -118,6 +118,6 @@ Distribution groups can't be used with Microsoft Entra Governance features, such
 - **Enable security groups for self-service**: Enable security groups for self-service in Microsoft Entra Admin Center before user rollout.
 - **Establish group ownership**: Ownership must be set on-premises before you convert SOA to ensure proper self-service experience.
 - **Support governance scenarios**: Only Microsoft Entra security groups and Microsoft 365 groups support governance features. Distribution groups and mail-enabled security groups don't.
-- **Plan for limitations**: Review current group types and consider [upgrading them to Microsoft 365 Groups](/en-us/exchange/recipients-in-exchange-online/manage-distribution-groups/upgrade-distribution-lists) for the best end-user and governance experience.
+- **Plan for limitations**: Review current group types and consider [upgrading them to Microsoft 365 Groups](https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-distribution-groups/upgrade-distribution-lists) for the best end-user and governance experience.
 
-For more information about group management, see [Learn about group types, membership types, and access management](/en-us/entra/fundamentals/concept-learn-about-groups).
+For more information about group management, see [Learn about group types, membership types, and access management](../../fundamentals/concept-learn-about-groups.md).

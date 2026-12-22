@@ -60,7 +60,7 @@ Use the following table to understand NIST terminology.
 
 TPM has hardware-based security-related functions: A TPM chip, or hardware TPM, is a secure cryptographic processor that helps with generating, storing, and limiting the use of cryptographic keys.
 
-For information on TPMs and Windows, see [Trusted Platform Module](/en-us/windows/security/hardware-security/tpm/trusted-platform-module-top-node).
+For information on TPMs and Windows, see [Trusted Platform Module](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/trusted-platform-module-top-node).
 
 Note
 
@@ -70,7 +70,7 @@ A software TPM is an emulator that mimics hardware TPM functionality.
 
 You can group authentication factors into three categories:
 
-![Graphic of authentication factors, grouped by something someone is, knows, or has](media/nist-authentication-basics/nist-authentication-basics-0.png)
+![Graphic of authentication factors, grouped by something someone is, knows, or has](https://learn.microsoft.com/en-us/entra/standards/media/nist-authentication-basics/nist-authentication-basics-0.png)
 
 Authentication factor strength is determined by how sure you are it's something only the subscriber is, knows, or has. The NIST organization provides limited guidance on authentication factor strength. Use the information in the following section to learn how Microsoft assesses strengths.
 
@@ -79,10 +79,10 @@ Authentication factor strength is determined by how sure you are it's something 
 Passwords are the most common known thing, and represent the largest attack surface. The following mitigations improve confidence in the subscriber. They're effective at preventing password attacks like brute-force, eavesdropping, and social engineering:
 
 - [Password complexity requirements](https://www.microsoft.com/research/wp-content/uploads/2016/06/Microsoft_Password_Guidance-1.pdf)
-- [Banned passwords](../identity/authentication/tutorial-configure-custom-password-protection)
-- [Leaked credentials identification](../id-protection/overview-identity-protection)
+- [Banned passwords](../identity/authentication/tutorial-configure-custom-password-protection.md)
+- [Leaked credentials identification](../id-protection/overview-identity-protection.md)
 - [Secure hashed storage](https://aka.ms/AADDataWhitepaper)
-- [Account lockout](../identity/authentication/howto-password-smart-lockout)
+- [Account lockout](../identity/authentication/howto-password-smart-lockout.md)
 
 ### Something you have
 
@@ -103,7 +103,7 @@ SOFA-B framework to quantify biometrics strength:
 
 You can implement single-factor authentication by using an authenticator that verifies something you know, or are. A something-you-are factor is accepted as authentication, but it's not accepted solely as an authenticator.
 
-![How single-factor authentication works](media/nist-authentication-basics/nist-authentication-basics-1.png)
+![How single-factor authentication works](https://learn.microsoft.com/en-us/entra/standards/media/nist-authentication-basics/nist-authentication-basics-1.png)
 
 ## Multi-factor authentication
 
@@ -118,12 +118,12 @@ MFA requires two authentication factors, which can be independent. For example:
 
 These methods enable two independent authentication transactions with Microsoft Entra ID.
 
-![MFA with two authenticators](media/nist-authentication-basics/nist-authentication-basics-2.png)
+![MFA with two authenticators](https://learn.microsoft.com/en-us/entra/standards/media/nist-authentication-basics/nist-authentication-basics-2.png)
 
 ### MFA with one multi-factor authenticator
 
 Multifactor authentication requires one factor (something you know, or are) to unlock a second factor. This user experience is easier than multiple independent authenticators.
 
-![MFA with a single multifactor authenticator](media/nist-authentication-basics/nist-authentication-basics-3a.png)
+![MFA with a single multifactor authenticator](https://learn.microsoft.com/en-us/entra/standards/media/nist-authentication-basics/nist-authentication-basics-3a.png)
 
 One example is the Microsoft Authenticator app, in passwordless mode: the user access to a secured resource (relying party), and receives notification on the Authenticator app. The user provides a biometric (something you are) or a PIN (something you know). This factor unlocks the cryptographic key on the phone (something you have), which the verifier validates.

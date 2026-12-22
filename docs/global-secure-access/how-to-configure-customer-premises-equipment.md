@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-IPSec tunnel is a bidirectional communication. One side of the communication is established when [adding a device link to a remote network](how-to-manage-remote-network-device-links) in Global Secure Access. During that process, you enter your public IP address and border gateway protocol (BGP) addresses in the Microsoft Entra admin center to tell us about your network configurations.
+IPSec tunnel is a bidirectional communication. One side of the communication is established when [adding a device link to a remote network](how-to-manage-remote-network-device-links.md) in Global Secure Access. During that process, you enter your public IP address and border gateway protocol (BGP) addresses in the Microsoft Entra admin center to tell us about your network configurations.
 
 This article provides the steps to set up the other side of the communication channel.
 
@@ -45,7 +45,7 @@ This article provides the steps to set up the other side of the communication ch
 To configure your customer premises equipment (CPE), you must have:
 
 - A **Global Secure Access Administrator** role in Microsoft Entra ID.
-- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 - To configure your CPE, you must have completed the Global Secure Access onboarding process.
 
 ## How to configure your customer premises equipment
@@ -57,15 +57,15 @@ You can set up the CPE using the Microsoft Entra admin center or using the Micro
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Remote networks**.
 3. Select **View configuration** for the remote network you need to configure.
 
-    [![Screenshot of the configuration details with the Microsoft information highlighted.](media/how-to-configure-customer-premises-equipment/remote-network-view-configuration.png)](media/how-to-configure-customer-premises-equipment/remote-network-view-configuration.png#lightbox)
+    [![Screenshot of the configuration details with the Microsoft information highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-customer-premises-equipment/remote-network-view-configuration.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-customer-premises-equipment/remote-network-view-configuration.png#lightbox)
 4. Locate and save Microsoft's public IP address `endpoint` from the panel that opens.
 
-    ![Screenshot that shows the view configuration details panel.](media/how-to-configure-customer-premises-equipment/view-configuration-details-panel.png)
+    ![Screenshot that shows the view configuration details panel.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-customer-premises-equipment/view-configuration-details-panel.png)
 5. In the preferred interface for *your CPE*, enter the IP address you saved in the previous step. This step completes the IPSec tunnel configuration.
 
 The following diagram highlights each of the major sections of the device configuration details. Text descriptions of each section follow the diagram.
 
-[![Diagram of the configuration details with each section highlighted.](media/how-to-configure-customer-premises-equipment/device-configuration-map.png)](media/how-to-configure-customer-premises-equipment/device-configuration-map-expanded.png#lightbox)
+[![Diagram of the configuration details with each section highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-customer-premises-equipment/device-configuration-map.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-customer-premises-equipment/device-configuration-map-expanded.png#lightbox)
 
 - The `branchId` and `branchName` represent the remote network details.
 - The `displayName` is the device link name.
@@ -76,7 +76,7 @@ The following diagram highlights each of the major sections of the device config
 
 Important
 
-The crypto profile you specified for the device link should match with what you specify on your CPE. If you chose the "default" IKE policy when configuring the device link, use the configurations described in the **[Remote network configurations](reference-remote-network-configurations)** article.
+The crypto profile you specified for the device link should match with what you specify on your CPE. If you chose the "default" IKE policy when configuring the device link, use the configurations described in the **[Remote network configurations](reference-remote-network-configurations.md)** article.
 
 # [Microsoft Graph API](#tab/microsoft-graph-api)
 Follow these instructions to download the connectivity information for your remote network.

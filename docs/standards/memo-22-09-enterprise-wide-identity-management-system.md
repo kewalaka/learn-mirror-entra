@@ -50,7 +50,7 @@ Use Microsoft Entra ID to implement recommendations from memorandum 22-09. Micro
 
 ## Single sign-on requirements
 
-The memo requires users sign in once and then access applications. With Microsoft single sign-on (SSO) users sign in once and then access cloud services and applications. See, [Microsoft Entra seamless single sign-on](../identity/hybrid/connect/how-to-connect-sso).
+The memo requires users sign in once and then access applications. With Microsoft single sign-on (SSO) users sign in once and then access cloud services and applications. See, [Microsoft Entra seamless single sign-on](../identity/hybrid/connect/how-to-connect-sso.md).
 
 ## Integration across agencies
 
@@ -63,9 +63,9 @@ With Microsoft Entra cross-tenant access settings, agencies manage how they coll
 
 Learn more:
 
-- [B2B collaboration overview](../external-id/what-is-b2b)
-- [Microsoft Entra B2B in government and national clouds](../external-id/b2b-government-national-clouds)
-- [Federation with SAML/WS-Fed identity providers for guest users](../external-id/direct-federation)
+- [B2B collaboration overview](../external-id/what-is-b2b.md)
+- [Microsoft Entra B2B in government and national clouds](../external-id/b2b-government-national-clouds.md)
+- [Federation with SAML/WS-Fed identity providers for guest users](../external-id/direct-federation.md)
 
 ## Connecting applications
 
@@ -94,7 +94,7 @@ For your application inventory, determine applications that use cloud-ready prot
     - LDAP
     - Basic authentication
 
-Learn more [Microsoft Entra integrations with authentication protocols](../architecture/auth-sync-overview).
+Learn more [Microsoft Entra integrations with authentication protocols](../architecture/auth-sync-overview.md).
 
 #### Application and service discovery tools
 
@@ -102,8 +102,8 @@ Microsoft offers the following tools to support application and service discover
 
 | Tool | Usage |
 | --- | --- |
-| Usage Analytics for Active Directory Federation Services (AD FS) | Analyzes federated server authentication traffic. See, [Monitor AD FS using Microsoft Entra Connect Health](../identity/hybrid/connect/how-to-connect-health-adfs) |
-| Microsoft Defender for Cloud Apps | Scans firewall logs to detect cloud apps, infrastructure as a service (IaaS) services, and platform as a service (PaaS) services. Integrate Defender for Cloud Apps with Defender for Endpoint to discovery data analyzed from Windows client devices. See, [Microsoft Defender for Cloud Apps overview](/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps) |
+| Usage Analytics for Active Directory Federation Services (AD FS) | Analyzes federated server authentication traffic. See, [Monitor AD FS using Microsoft Entra Connect Health](../identity/hybrid/connect/how-to-connect-health-adfs.md) |
+| Microsoft Defender for Cloud Apps | Scans firewall logs to detect cloud apps, infrastructure as a service (IaaS) services, and platform as a service (PaaS) services. Integrate Defender for Cloud Apps with Defender for Endpoint to discovery data analyzed from Windows client devices. See, [Microsoft Defender for Cloud Apps overview](https://learn.microsoft.com/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps) |
 | Application Discovery worksheet | Document the current states of your applications. See, [Application Discovery worksheet](https://download.microsoft.com/download/2/8/3/283F995C-5169-43A0-B81D-B0ED539FB3DD/Application%20Discovery%20worksheet.xlsx) |
 
 Your apps might be in systems other than Microsoft, and Microsoft tools might not discover those apps. Ensure a complete inventory. Providers need mechanisms to discover applications that use their services.
@@ -131,9 +131,9 @@ For apps that use legacy authentication protocols:
 
 Learn more
 
-- [Microsoft Entra integrations with authentication protocols](../architecture/auth-sync-overview)
-- [What is the Microsoft identity platform?](../identity-platform/v2-overview)
-- [Secure hybrid access: Protect legacy apps with Microsoft Entra ID](../identity/enterprise-apps/secure-hybrid-access)
+- [Microsoft Entra integrations with authentication protocols](../architecture/auth-sync-overview.md)
+- [What is the Microsoft identity platform?](../identity-platform/v2-overview.md)
+- [Secure hybrid access: Protect legacy apps with Microsoft Entra ID](../identity/enterprise-apps/secure-hybrid-access.md)
 
 ## Connecting devices
 
@@ -147,18 +147,18 @@ You can use Azure Automation accounts to identify devices through inventory coll
 
 Learn more:
 
-- [Manage inventory collection from VMs](/en-us/azure/automation/change-tracking/manage-inventory-vms)
-- [Microsoft Defender for Endpoint overview](/en-us/microsoft-365/security/defender-endpoint/machines-view-overview)
-- [Introduction to hardware inventory](/en-us/mem/configmgr/core/clients/manage/inventory/introduction-to-hardware-inventory)
+- [Manage inventory collection from VMs](https://learn.microsoft.com/en-us/azure/automation/change-tracking/manage-inventory-vms)
+- [Microsoft Defender for Endpoint overview](https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/machines-view-overview)
+- [Introduction to hardware inventory](https://learn.microsoft.com/en-us/mem/configmgr/core/clients/manage/inventory/introduction-to-hardware-inventory)
 
 ### Integrate devices with Microsoft Entra ID
 
 Devices integrated with Microsoft Entra ID are hybrid-joined devices or Microsoft Entra joined devices. Separate device onboarding by client and user devices, and by physical and virtual machines that operate as infrastructure. For more information about deployment strategy for user devices, see the following guidance.
 
-- [Plan your Microsoft Entra device deployment](../identity/devices/plan-device-deployment)
-- [Microsoft Entra hybrid joined devices](../identity/devices/concept-hybrid-join)
-- [Microsoft Entra joined devices](../identity/devices/concept-directory-join)
-- [Log in to a Windows virtual machine in Azure by using Microsoft Entra ID including passwordless](../identity/devices/howto-vm-sign-in-azure-ad-windows)
-- [Log in to a Linux virtual machine in Azure by using Microsoft Entra ID and OpenSSH](../identity/devices/howto-vm-sign-in-azure-ad-linux)
-- [Microsoft Entra join for Azure Virtual Desktop](/en-us/azure/architecture/example-scenario/wvd/azure-virtual-desktop-azure-active-directory-join)
-- [Device identity and desktop virtualization](../identity/devices/howto-device-identity-virtual-desktop-infrastructure)
+- [Plan your Microsoft Entra device deployment](../identity/devices/plan-device-deployment.md)
+- [Microsoft Entra hybrid joined devices](../identity/devices/concept-hybrid-join.md)
+- [Microsoft Entra joined devices](../identity/devices/concept-directory-join.md)
+- [Log in to a Windows virtual machine in Azure by using Microsoft Entra ID including passwordless](../identity/devices/howto-vm-sign-in-azure-ad-windows.md)
+- [Log in to a Linux virtual machine in Azure by using Microsoft Entra ID and OpenSSH](../identity/devices/howto-vm-sign-in-azure-ad-linux.md)
+- [Microsoft Entra join for Azure Virtual Desktop](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/wvd/azure-virtual-desktop-azure-active-directory-join)
+- [Device identity and desktop virtualization](../identity/devices/howto-device-identity-virtual-desktop-infrastructure.md)

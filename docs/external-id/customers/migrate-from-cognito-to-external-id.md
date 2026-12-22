@@ -139,20 +139,20 @@ This table maps core Cognito concepts to their equivalents in Microsoft Entra ID
 
 | Cognito | External ID |
 | --- | --- |
-| User pool | [External tenant](concept-planning-your-solution) |
-| App Client | [App registration](/en-us/entra/identity-platform/quickstart-register-app) |
-| Identity providers (Facebook or Google) | [Social identity providers in External ID](how-to-google-federation-customers) |
-| SAML/OIDC federation | [SAML](/en-us/entra/external-id/direct-federation-overview) or [custom OIDC identity provider](how-to-custom-oidc-federation-customers) |
-| Cognito groups | [App roles](/en-us/entra/identity-platform/howto-add-app-roles-in-apps) (for non-employee logins) |
-| Custom attributes (`custom:*`) | [Directory extension attributes](/en-us/graph/extensibility-overview) |
-| Hosted UI | [Managed sign-in with company branding](how-to-customize-branding-customers); use a custom app-hosted UI if you need full custom CSS or pixel-level parity |
-| Lambda triggers | [Custom authentication extensions](concept-custom-extensions) |
-| Authorization code grant with PKCE | [OAuth 2.0 authorization code flow with PKCE](/en-us/entra/identity-platform/v2-oauth2-auth-code-flow) |
-| Cognito access token | [External ID access token](/en-us/entra/identity-platform/access-tokens) |
-| `cognito:groups` claim | [`roles`](/en-us/entra/identity-platform/howto-add-app-roles-in-apps) for app-defined authorization, or [`groups`](/en-us/entra/identity-platform/optional-claims) when direct group-based authorization is required |
-| `sub` (Cognito user ID) | [`oid` (Microsoft Entra object ID)](/en-us/entra/identity-platform/id-token-claims-reference) |
-| Resource servers and scopes | [Expose an API and API permissions](/en-us/entra/identity-platform/quickstart-configure-app-expose-web-apis) |
-| Device tracking / remember device | [Conditional Access-compliant device policies](/en-us/entra/identity/conditional-access/concept-conditional-access-grant) or ["remember MFA" session lifetime setting](/en-us/entra/identity/authentication/concepts-azure-multi-factor-authentication-prompts-session-lifetime) (requires Microsoft Entra ID P1) |
+| User pool | [External tenant](concept-planning-your-solution.md) |
+| App Client | [App registration](../../identity-platform/quickstart-register-app.md) |
+| Identity providers (Facebook or Google) | [Social identity providers in External ID](how-to-google-federation-customers.md) |
+| SAML/OIDC federation | [SAML](../direct-federation-overview.md) or [custom OIDC identity provider](how-to-custom-oidc-federation-customers.md) |
+| Cognito groups | [App roles](../../identity-platform/howto-add-app-roles-in-apps.md) (for non-employee logins) |
+| Custom attributes (`custom:*`) | [Directory extension attributes](https://learn.microsoft.com/en-us/graph/extensibility-overview) |
+| Hosted UI | [Managed sign-in with company branding](how-to-customize-branding-customers.md); use a custom app-hosted UI if you need full custom CSS or pixel-level parity |
+| Lambda triggers | [Custom authentication extensions](concept-custom-extensions.md) |
+| Authorization code grant with PKCE | [OAuth 2.0 authorization code flow with PKCE](../../identity-platform/v2-oauth2-auth-code-flow.md) |
+| Cognito access token | [External ID access token](../../identity-platform/access-tokens.md) |
+| `cognito:groups` claim | [`roles`](../../identity-platform/howto-add-app-roles-in-apps.md) for app-defined authorization, or [`groups`](../../identity-platform/optional-claims.md) when direct group-based authorization is required |
+| `sub` (Cognito user ID) | [`oid` (Microsoft Entra object ID)](../../identity-platform/id-token-claims-reference.md) |
+| Resource servers and scopes | [Expose an API and API permissions](../../identity-platform/quickstart-configure-app-expose-web-apis.md) |
+| Device tracking / remember device | [Conditional Access-compliant device policies](../../identity/conditional-access/concept-conditional-access-grant.md) or ["remember MFA" session lifetime setting](../../identity/authentication/concepts-azure-multi-factor-authentication-prompts-session-lifetime.md) (requires Microsoft Entra ID P1) |
 
 ### Capability mismatches and alternative strategies
 
@@ -162,9 +162,9 @@ Some Cognito features have no direct equivalent in External ID. The following se
 
 Cognito identity pools don't have a direct Azure equivalent. Identity pools are used to exchange a federated token for short-lived AWS Security Token Service (STS) credentials that are bound to an IAM role. You need to make design decisions for the following mappings:
 
-- **Service-to-service access:** Use [managed identities](/en-us/entra/identity/managed-identities-azure-resources/overview) instead of temporary credentials.
+- **Service-to-service access:** Use [managed identities](../../identity/managed-identities-azure-resources/overview.md) instead of temporary credentials.
 - **User-scoped resource access:** Use Azure role-based access control (RBAC) assignments or shared access signature tokens scoped to the user's identity.
-- **Direct resource access from client apps:** For direct client-to-resource access, acquire an access token for the target resource directly from the client. Use the [On-Behalf-Of (OBO) flow](/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow) only in a middle-tier confidential API that exchanges the user's access token to call a downstream API.
+- **Direct resource access from client apps:** For direct client-to-resource access, acquire an access token for the target resource directly from the client. Use the [On-Behalf-Of (OBO) flow](../../identity-platform/v2-oauth2-on-behalf-of-flow.md) only in a middle-tier confidential API that exchanges the user's access token to call a downstream API.
 - If your application uses identity pools, plan this replacement as a separate workstream. It requires architecture changes beyond the Cognito-to-External ID user pool migration that's covered in this guide.
 
 #### Social identity providers
@@ -180,15 +180,15 @@ In Cognito, the hosted UI can include branding such as logo, colors, and CSS cus
 
 #### Groups and authorization
 
-Cognito groups look like External ID groups, but for app-level authorization, in External ID they usually map more cleanly to [app roles](/en-us/entra/identity-platform/howto-add-app-roles-in-apps). App roles keep the authorization model inside the app registration, are emitted in the `roles` claim, avoid tenant-wide group bloat, and don't hit the groups overage limit (covered in Step 3). If the app has a small and stable set of permissions (admin, editor, viewer), use app roles as the primary authorization model. You can still assign security groups to app roles in the enterprise application to simplify administration. Use direct group-based authorization only when the app must reason over group membership. By default, External ID `groups` claims contain group object IDs, not portable business labels such as `admin` or `viewer`. For more information, see [Access token claims](/en-us/entra/identity-platform/access-token-claims-reference), [Optional claims](/en-us/entra/identity-platform/optional-claims), and [Group claims configuration](/en-us/entra/identity/hybrid/connect/how-to-connect-fed-group-claims).
+Cognito groups look like External ID groups, but for app-level authorization, in External ID they usually map more cleanly to [app roles](../../identity-platform/howto-add-app-roles-in-apps.md). App roles keep the authorization model inside the app registration, are emitted in the `roles` claim, avoid tenant-wide group bloat, and don't hit the groups overage limit (covered in Step 3). If the app has a small and stable set of permissions (admin, editor, viewer), use app roles as the primary authorization model. You can still assign security groups to app roles in the enterprise application to simplify administration. Use direct group-based authorization only when the app must reason over group membership. By default, External ID `groups` claims contain group object IDs, not portable business labels such as `admin` or `viewer`. For more information, see [Access token claims](../../identity-platform/access-token-claims-reference.md), [Optional claims](../../identity-platform/optional-claims.md), and [Group claims configuration](../../identity/hybrid/connect/how-to-connect-fed-group-claims.md).
 
 #### Custom attributes
 
-Each `custom:*` attribute in Cognito maps to an External ID customer user attribute, which is stored as a directory extension attribute on the user object. In Microsoft Graph, these attributes use the storage naming pattern `extension_<appid>_<name>`. The token claim name can be different. For example, a custom authentication extension might read `extension_<appid>_tier` from the directory and emit a business-friendly token claim named `tier`. Configure the extension attribute on the app registration and include it in issued tokens by using either a user flow or a custom authentication extension. A custom authentication extension allows you to extend authentication flows with your own business logic at specific points within the authentication flow. When activated, it makes an HTTP call to a REST API endpoint where you define a workflow action. Don't assume the TokenIssuanceStart request payload contains all roles, groups, or custom attributes needed for enrichment. If claim enrichment depends on those values, design either a deterministic mapping that doesn't need external lookup, or a Microsoft Graph lookup that uses managed identity or confidential client credentials with least-privilege application permissions. For details, see [External ID user attributes](/en-us/entra/external-id/customers/concept-user-attributes), [Define custom attributes](/en-us/entra/external-id/customers/how-to-define-custom-attributes), and [Add custom user attributes to tokens](/en-us/entra/external-id/customers/how-to-add-attributes-to-token).
+Each `custom:*` attribute in Cognito maps to an External ID customer user attribute, which is stored as a directory extension attribute on the user object. In Microsoft Graph, these attributes use the storage naming pattern `extension_<appid>_<name>`. The token claim name can be different. For example, a custom authentication extension might read `extension_<appid>_tier` from the directory and emit a business-friendly token claim named `tier`. Configure the extension attribute on the app registration and include it in issued tokens by using either a user flow or a custom authentication extension. A custom authentication extension allows you to extend authentication flows with your own business logic at specific points within the authentication flow. When activated, it makes an HTTP call to a REST API endpoint where you define a workflow action. Don't assume the TokenIssuanceStart request payload contains all roles, groups, or custom attributes needed for enrichment. If claim enrichment depends on those values, design either a deterministic mapping that doesn't need external lookup, or a Microsoft Graph lookup that uses managed identity or confidential client credentials with least-privilege application permissions. For details, see [External ID user attributes](concept-user-attributes.md), [Define custom attributes](how-to-define-custom-attributes.md), and [Add custom user attributes to tokens](how-to-add-attributes-to-token.md).
 
 #### Token lifetime
 
-Cognito lets you set access token, ID token, and refresh token lifetimes per app client. External ID supports configurable lifetimes for access and ID tokens through lifetime policies. Refresh token lifetimes are [not configurable in External ID](/en-us/entra/identity-platform/configurable-token-lifetimes). If your Cognito app clients have a short refresh token lifetime as a deliberate security control, use [Conditional Access sign-in frequency](/en-us/entra/identity/conditional-access/howto-conditional-access-session-lifetime) instead. For access and ID tokens, match your Cognito per-app-client values where possible to minimize behavioral change at cutover.
+Cognito lets you set access token, ID token, and refresh token lifetimes per app client. External ID supports configurable lifetimes for access and ID tokens through lifetime policies. Refresh token lifetimes are [not configurable in External ID](../../identity-platform/configurable-token-lifetimes.md). If your Cognito app clients have a short refresh token lifetime as a deliberate security control, use [Conditional Access sign-in frequency](../../identity/conditional-access/howto-conditional-access-session-lifetime.md) instead. For access and ID tokens, match your Cognito per-app-client values where possible to minimize behavioral change at cutover.
 
 #### Event mapping: Lambda triggers to custom authentication extensions
 
@@ -196,20 +196,20 @@ Cognito Lambda triggers become External ID custom authentication extensions, whi
 
 | Cognito Lambda trigger | External ID equivalent | Notes |
 | --- | --- | --- |
-| Pre sign-up | [Attribute collection start](/en-us/entra/identity-platform/custom-extension-overview#attribute-collection-start) and [attribute collection submit](/en-us/entra/identity-platform/custom-extension-overview#attribute-collection-submit) | Validate input, block sign-ups, auto-confirm. |
+| Pre sign-up | [Attribute collection start](../../identity-platform/custom-extension-overview.md#attribute-collection-start) and [attribute collection submit](../../identity-platform/custom-extension-overview.md#attribute-collection-submit) | Validate input, block sign-ups, auto-confirm. |
 | Pre authentication | Custom authentication extension on password submit | Used for just-in-time (JIT) password migration: validates the password against Cognito's API on first sign-in and writes it to External ID if successful. Only relevant if you have local accounts (email and password) and choose JIT migration instead of forced password reset. |
 | Post confirmation | No direct event trigger | Use Microsoft Graph change notifications or a logic app that reacts to user creation. |
-| Pre token generation | [Token issuance start](/en-us/entra/identity-platform/custom-claims-provider-overview#token-issuance-start-event-listener) | Enrich tokens with extra claims. |
+| Pre token generation | [Token issuance start](../../identity-platform/custom-claims-provider-overview.md#token-issuance-start-event-listener) | Enrich tokens with extra claims. |
 | Post authentication | No direct equivalent | Use sign-in logs and Azure Monitor to trigger downstream actions. |
 | Custom message | No direct event trigger | External ID uses configurable email providers and branding. Fully custom message logic isn't supported as an event. Not relevant for social sign-in users because sign-in messages are handled by the social provider (Google, Facebook). Only applies to local accounts that use email one-time passcode (OTP) or password reset flows. |
-| User migration | [Custom authentication extension on password submit (JIT)](/en-us/entra/external-id/customers/how-to-migrate-passwords-just-in-time) | Validates the password against Cognito on first sign-in and migrates it to External ID. Only relevant for local accounts (email and password). Not applicable to social sign-in users because they don't have a password to migrate. |
-| Define / Create / Verify auth challenge | [Custom authentication extensions](concept-custom-extensions) | Used for fully custom authentication flows in Cognito (for example, SMS-based passwordless or security questions). Not a one-to-one mapping. You need to rebuild the flow by using the External ID custom authentication extension model. Not relevant for social sign-in users because they authenticate via Google or Facebook and bypass custom challenge flows. |
+| User migration | [Custom authentication extension on password submit (JIT)](how-to-migrate-passwords-just-in-time.md) | Validates the password against Cognito on first sign-in and migrates it to External ID. Only relevant for local accounts (email and password). Not applicable to social sign-in users because they don't have a password to migrate. |
+| Define / Create / Verify auth challenge | [Custom authentication extensions](concept-custom-extensions.md) | Used for fully custom authentication flows in Cognito (for example, SMS-based passwordless or security questions). Not a one-to-one mapping. You need to rebuild the flow by using the External ID custom authentication extension model. Not relevant for social sign-in users because they authenticate via Google or Facebook and bypass custom challenge flows. |
 
 Tip
 
 The post confirmation, post authentication, and custom message triggers don't have direct event-based equivalents in External ID. If your current Cognito setup relies on any of these triggers, plan an alternative. For post confirmation actions, reacting to Microsoft Graph change notifications is the typical workaround. For custom email content, the External ID branding and language customization is the closest option.
 
-For product details, see [Custom authentication extensions overview](/en-us/entra/identity-platform/custom-extension-overview), [Custom authentication extension resource types](/en-us/graph/api/resources/customauthenticationextension), [Token issuance start configuration](/en-us/entra/identity-platform/custom-extension-tokenissuancestart-configuration), [Attribute collection extensions](/en-us/entra/identity-platform/custom-extension-attribute-collection), and [Custom email provider for one-time passcode](/en-us/entra/identity-platform/custom-extension-email-otp-get-started).
+For product details, see [Custom authentication extensions overview](../../identity-platform/custom-extension-overview.md), [Custom authentication extension resource types](https://learn.microsoft.com/en-us/graph/api/resources/customauthenticationextension), [Token issuance start configuration](../../identity-platform/custom-extension-tokenissuancestart-configuration.md), [Attribute collection extensions](../../identity-platform/custom-extension-attribute-collection.md), and [Custom email provider for one-time passcode](../../identity-platform/custom-extension-email-otp-get-started.md).
 
 #### External ID authorization code flow endpoints
 
@@ -227,9 +227,9 @@ Cognito and External ID support the same flow.
 - **Authorization endpoint:** Moves from `https://<cognito-domain>/oauth2/authorize` to the External ID authorize endpoint for your tenant.
 - **Token endpoint:** Moves from `https://<cognito-domain>/oauth2/token` to the External ID token endpoint.
 - **Scopes:** Cognito scopes are formatted `<resource-server-identifier>/<scope>`, while External ID scopes are formatted `<application-id-uri>/<scope>`, where the application ID URI is typically `api://<api-client-id>`. In External ID, you define the API with **Expose an API**, declare scopes there, and grant them to the client app as **API permissions**. The client requests these scopes when it calls the API.
-- **Audience:** Validate the runtime audience value that appears in the access token. In Microsoft identity platform v2.0 access tokens, `aud` is typically the API application's client ID (GUID). In v1.0 tokens, it can be the Application ID URI. Cognito access tokens identify the app client with `client_id`. An `aud` claim appears only when the app requests a Cognito resource binding for an API. Your API's JSON Web Token (JWT) validator must update its expected `aud`, expected `iss`, and JWKS URI based on the token version and provider behavior. For more information, see [Access token claims](/en-us/entra/identity-platform/access-token-claims-reference), [Claims validation](/en-us/entra/identity-platform/claims-validation#validate-the-audience), and [Cognito access token claims](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-access-token.html).
+- **Audience:** Validate the runtime audience value that appears in the access token. In Microsoft identity platform v2.0 access tokens, `aud` is typically the API application's client ID (GUID). In v1.0 tokens, it can be the Application ID URI. Cognito access tokens identify the app client with `client_id`. An `aud` claim appears only when the app requests a Cognito resource binding for an API. Your API's JSON Web Token (JWT) validator must update its expected `aud`, expected `iss`, and JWKS URI based on the token version and provider behavior. For more information, see [Access token claims](../../identity-platform/access-token-claims-reference.md), [Claims validation](../../identity-platform/claims-validation.md#validate-the-audience), and [Cognito access token claims](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-access-token.html).
 
-The Microsoft identity platform documentation on the [authorization code flow](/en-us/entra/identity-platform/v2-oauth2-auth-code-flow) is the reference for the exact request and response format.
+The Microsoft identity platform documentation on the [authorization code flow](../../identity-platform/v2-oauth2-auth-code-flow.md) is the reference for the exact request and response format.
 
 [!\[Diagram that shows OAuth 2.0 authorization code flow with PKCE. It shows the client, External ID, and back-end API.\](media/migrate-from-cognito-to-external-id/authorization-code-flow-pkce-external-id.png)
  The diagram shows that the client app uses OAuth 2.0 authorization code flow with PKCE to sign in users through Microsoft Entra External ID. The app redirects the user to sign in, exchanges the authorization code for tokens, and receives an access token and ID token. The app calls the back-end API with the access token, and the API validates the token before returning a response.](media/migrate-from-cognito-to-external-id/authorization-code-flow-pkce-external-id.png#lightbox)
@@ -268,7 +268,7 @@ Use these planning considerations to decide whether the migration approach is vi
 
 #### Licensing
 
-External ID includes a certain number of monthly active users (MAU) at no charge. After that limit, pricing is per authentication. Conditional Access policies require at least Microsoft Entra ID P1 licensing. Microsoft Entra ID Protection (risk-based sign-in, compromised credential detection) requires Microsoft Entra ID P2 licensing. Review the [External ID pricing page](/en-us/entra/external-id/external-identities-pricing) and the [Microsoft Entra ID licensing guide](/en-us/entra/fundamentals/licensing) to estimate costs for your user base.
+External ID includes a certain number of monthly active users (MAU) at no charge. After that limit, pricing is per authentication. Conditional Access policies require at least Microsoft Entra ID P1 licensing. Microsoft Entra ID Protection (risk-based sign-in, compromised credential detection) requires Microsoft Entra ID P2 licensing. Review the [External ID pricing page](../external-identities-pricing.md) and the [Microsoft Entra ID licensing guide](../../fundamentals/licensing.md) to estimate costs for your user base.
 
 #### Success criteria
 
@@ -308,7 +308,7 @@ Your runbook should cover the following steps for each migration wave:
 
 ### Plan MFA method transition
 
-Cognito MFA settings don't carry over automatically. External ID customer tenants support email one-time passcode and SMS-based authentication (as an [add-on](/en-us/entra/external-id/customers/concept-multifactor-authentication-customers)) as second-factor methods. Passkey (FIDO2) isn't available as a second factor for external identity provider users. Authenticator app registration from Cognito isn't a supported migration target.
+Cognito MFA settings don't carry over automatically. External ID customer tenants support email one-time passcode and SMS-based authentication (as an [add-on](concept-multifactor-authentication-customers.md)) as second-factor methods. Passkey (FIDO2) isn't available as a second factor for external identity provider users. Authenticator app registration from Cognito isn't a supported migration target.
 
 For users who used Cognito authenticator app MFA, plan a transition to a supported External ID method before the migration wave. Communicate the change before cutover so users understand which second factor they'll be prompted to use.
 
@@ -351,7 +351,7 @@ Before you configure the pilot or production tenant, confirm that the operators 
 
 ### Create and configure the external tenant
 
-If you don't already have a pilot External ID tenant, create one in the Microsoft Entra admin center before you create or change the production tenant. To keep data residency consistent, select the geographic location that matches the location of your Cognito user pool. External ID stores user profile data, credentials, and authentication metadata in the geographic region that you select when you create the tenant. This selection is permanent and can't be changed after creation. For workloads that have strict data residency requirements, review [Where Microsoft Entra ID stores identity data](/en-us/entra/fundamentals/data-residency) before you proceed, and use the [Go-Local add-on](/en-us/entra/fundamentals/data-residency#go-local-add-on).
+If you don't already have a pilot External ID tenant, create one in the Microsoft Entra admin center before you create or change the production tenant. To keep data residency consistent, select the geographic location that matches the location of your Cognito user pool. External ID stores user profile data, credentials, and authentication metadata in the geographic region that you select when you create the tenant. This selection is permanent and can't be changed after creation. For workloads that have strict data residency requirements, review [Where Microsoft Entra ID stores identity data](../../fundamentals/data-residency.md) before you proceed, and use the [Go-Local add-on](../../fundamentals/data-residency.md#go-local-add-on).
 
 If you already have an External ID tenant for another app, you can reuse it. Each tenant supports multiple app registrations, user flows, and social IdP configurations.
 
@@ -378,16 +378,16 @@ Add the same upstream social identity providers that you currently use, such as 
 
 Before you change the social provider developer-console configuration, confirm the current Cognito callback and sign-out URLs from the assessment inventory. You can reuse the existing Google and Facebook OAuth client credentials that you already configured for Cognito. Go to the Google Cloud Console and the Meta for Developers portal and add the External ID redirect URIs to the authorized list beside the Cognito redirect URIs. Copy the exact redirect URI from the Microsoft Entra admin center for each provider rather than constructing it manually. (The format varies by provider, for example `/federation/oauth2` for custom OIDC, or a provider-specific path for Google and Facebook.) Don't remove the Cognito redirect URIs yet. Both sets must be active during the transition.
 
-Then, in the External ID admin center, add [Google](/en-us/entra/external-id/customers/how-to-google-federation-customers) and [Facebook](/en-us/entra/external-id/customers/how-to-facebook-federation-customers) as identity providers, paste the OAuth client ID and secret, and add them as sign-in options to managed sign-in.
+Then, in the External ID admin center, add [Google](how-to-google-federation-customers.md) and [Facebook](how-to-facebook-federation-customers.md) as identity providers, paste the OAuth client ID and secret, and add them as sign-in options to managed sign-in.
 
-Custom OIDC providers follow the [custom OIDC federation flow](/en-us/entra/external-id/customers/how-to-custom-oidc-federation-customers). You'll need the provider's well-known discovery endpoint, client ID, and client secret. Unlike non-custom providers, claims mapping (`sub`, `email`, `name`, and so on) must be configured explicitly to match what you have in Cognito.
+Custom OIDC providers follow the [custom OIDC federation flow](how-to-custom-oidc-federation-customers.md). You'll need the provider's well-known discovery endpoint, client ID, and client secret. Unlike non-custom providers, claims mapping (`sub`, `email`, `name`, and so on) must be configured explicitly to match what you have in Cognito.
 
 ### Migrate custom domains (if applicable)
 
 If your Cognito environment uses a custom domain (for example, `auth.example.com`), plan the DNS migration. You can't point the same domain to both Cognito and External ID simultaneously. Here are some options:
 
 - Use a different subdomain for External ID during dual-run. (For example, use `login.example.com` for External ID while keeping `auth.example.com` pointing to Cognito.) After cutover, you can optionally switch the original domain to External ID.
-- To use a custom domain with External ID, you need Azure Front Door as a reverse proxy in front of the External ID tenant. Follow the documented process in [Use a custom URL domain](how-to-custom-url-domain), which includes creating an Azure Front Door instance, configuring custom routing rules, and adding the custom domain with a Canonical Name (CNAME) record. Set your DNS time to live (TTL) to a low value (for example, 300 seconds) before cutover so that the switch takes effect quickly.
+- To use a custom domain with External ID, you need Azure Front Door as a reverse proxy in front of the External ID tenant. Follow the documented process in [Use a custom URL domain](how-to-custom-url-domain.md), which includes creating an Azure Front Door instance, configuring custom routing rules, and adding the custom domain with a Canonical Name (CNAME) record. Set your DNS time to live (TTL) to a low value (for example, 300 seconds) before cutover so that the switch takes effect quickly.
 
 ### Confirm pilot readiness before production configuration
 
@@ -399,7 +399,7 @@ Set up monitoring before pilot validation and before production cutover. Monitor
 
 - **Sign-in logs:** External ID sign-in logs show every authentication attempt. Filter by application and failure reason to catch configuration problems. This replaces Cognito's sign-in CloudWatch metrics.
 - **Azure Monitor:** Export sign-in and audit logs to a Log Analytics workspace. Set alerts on failure rate spikes and custom extension timeouts. Configure the same alert thresholds you had in Cognito so you catch regressions immediately.
-- **Custom extension metrics:** Custom authentication extensions have a [default timeout of 1 second](/en-us/graph/api/resources/customextensionclientconfiguration), configurable to a maximum of 2 seconds. Cold starts on Azure Functions often exceed this limit. Detailed latency data is located at the compute layer, and External ID only logs that the extension call failed. Set an alert on your extension compute for any P99 latency that approaches the timeout threshold. Compare this to your Lambda trigger CloudWatch metrics. When a custom extension times out or returns an error, External ID proceeds without the extension's claims. Decide in advance whether missing claims should block sign-in (fail-closed) or allow it with reduced functionality (fail-open), and implement that logic in your API middleware.
+- **Custom extension metrics:** Custom authentication extensions have a [default timeout of 1 second](https://learn.microsoft.com/en-us/graph/api/resources/customextensionclientconfiguration), configurable to a maximum of 2 seconds. Cold starts on Azure Functions often exceed this limit. Detailed latency data is located at the compute layer, and External ID only logs that the extension call failed. Set an alert on your extension compute for any P99 latency that approaches the timeout threshold. Compare this to your Lambda trigger CloudWatch metrics. When a custom extension times out or returns an error, External ID proceeds without the extension's claims. Decide in advance whether missing claims should block sign-in (fail-closed) or allow it with reduced functionality (fail-open), and implement that logic in your API middleware.
 - **User activity dashboards:** External ID includes built-in dashboards for sign-ups, sign-ins, and MFA usage. Use these dashboards to validate that user behavior matches your pre-migration baseline.
 
 ### Create and test migration scripts
@@ -415,7 +415,7 @@ The export phase of the script should use the `ListUsers` and `AdminGetUser` API
 - Group memberships from `AdminListGroupsForUser`
 - MFA configuration, if applicable
 
-Cognito doesn't expose password hashes. For social-only users, this design is fine because there's nothing to migrate. For local-account users, plan either forced password reset or [JIT password migration](/en-us/entra/external-id/customers/how-to-migrate-passwords-just-in-time).
+Cognito doesn't expose password hashes. For social-only users, this design is fine because there's nothing to migrate. For local-account users, plan either forced password reset or [JIT password migration](how-to-migrate-passwords-just-in-time.md).
 
 The import phase should create users through the Microsoft Graph `/users` endpoint. For social-linked users, the script should add each federated identity on the user object. When the user next signs in through a Facebook or Google account, External ID matches on `issuer` and `issuerAssignedId` and reuses the pre-created account instead of creating a new one. The populated `identities` collection must exist before first sign-in.
 
@@ -450,7 +450,7 @@ Use the migration extension property pattern to flag which users are migrated an
 
 #### Large user base
 
-If you're migrating a large number of users, Microsoft Graph throttling will cause this step to take a significant amount of time. Use [Microsoft Graph batching](/en-us/graph/json-batching) to reduce request count and implement back-off logic that respects the `Retry-After` header returned on 429/503 responses to avoid repeatedly reaching [throttling limits](/en-us/graph/throttling-limits).
+If you're migrating a large number of users, Microsoft Graph throttling will cause this step to take a significant amount of time. Use [Microsoft Graph batching](https://learn.microsoft.com/en-us/graph/json-batching) to reduce request count and implement back-off logic that respects the `Retry-After` header returned on 429/503 responses to avoid repeatedly reaching [throttling limits](https://learn.microsoft.com/en-us/graph/throttling-limits).
 
 Write `identities` and custom attributes in the initial `POST` call rather than in follow-up `PATCH` calls.
 
@@ -464,7 +464,7 @@ Rebuild and test each Lambda trigger replacement before the migration window. Fo
 
 For triggers that don't have a direct External ID event equivalent, such as post confirmation or post authentication, prepare the replacement workflow before cutover. For example, use Microsoft Graph change notifications, Logic Apps, sign-in logs, or Azure Monitor depending, on the business requirement.
 
-For an end-to-end example of implementing `OnTokenIssuanceStart`, see [Get started with custom authentication extensions](/en-us/entra/identity-platform/custom-extension-tokenissuancestart-setup).
+For an end-to-end example of implementing `OnTokenIssuanceStart`, see [Get started with custom authentication extensions](../../identity-platform/custom-extension-tokenissuancestart-setup.md).
 
 ### Prepare token validation, claim mapping, and identity keys
 
@@ -486,7 +486,7 @@ Use the following table to map Cognito claims to their External ID equivalents. 
 
 If your database or downstream systems store the Cognito `sub` as the user identifier, prepare the data migration or lookup strategy before cutover. After migration, use the External ID `oid` as the stable user object identifier. Validate that authorization checks, ownership checks, audit logs, and support tooling can resolve migrated users correctly before the first production wave.
 
-If you use group-based authorization, prepare the group overage strategy before cutover. Cognito embeds every group that the user belongs to directly in the `cognito:groups` claim (up to 100 groups per user). Microsoft Entra ID works differently. By default, `groups` contains group object IDs, not friendly group names. If the user is a member of more than 200 groups, Microsoft Entra ID doesn't emit the `groups` claim in JWT tokens. Instead, it emits an overage indicator, as described in the [access token claims reference](/en-us/entra/identity-platform/access-token-claims-reference):
+If you use group-based authorization, prepare the group overage strategy before cutover. Cognito embeds every group that the user belongs to directly in the `cognito:groups` claim (up to 100 groups per user). Microsoft Entra ID works differently. By default, `groups` contains group object IDs, not friendly group names. If the user is a member of more than 200 groups, Microsoft Entra ID doesn't emit the `groups` claim in JWT tokens. Instead, it emits an overage indicator, as described in the [access token claims reference](../../identity-platform/access-token-claims-reference.md):
 
 ```json
 "_claim_names": { "groups": "src1" },
@@ -497,7 +497,7 @@ If you use group-based authorization, prepare the group overage strategy before 
 }
 ```
 
-When your API sees `_claim_names` with a groups entry, it calls the [getMemberObjects](/en-us/graph/api/directoryobject-getmemberobjects) endpoint with a POST body of `{"securityEnabledOnly": false}` to get the actual group list. For SAML tokens, the overage limit is 150. Implicit flow tokens behave differently: External ID emits `hasgroups: true` (a Boolean) instead of the `_claim_names`/`_claim_sources` pattern, and the app must call Microsoft Graph directly with no endpoint hint from the token. The overage limit for implicit flow tokens is five.
+When your API sees `_claim_names` with a groups entry, it calls the [getMemberObjects](https://learn.microsoft.com/en-us/graph/api/directoryobject-getmemberobjects) endpoint with a POST body of `{"securityEnabledOnly": false}` to get the actual group list. For SAML tokens, the overage limit is 150. Implicit flow tokens behave differently: External ID emits `hasgroups: true` (a Boolean) instead of the `_claim_names`/`_claim_sources` pattern, and the app must call Microsoft Graph directly with no endpoint hint from the token. The overage limit for implicit flow tokens is five.
 
 If users typically belong to a small number of groups, this distinction doesn't apply. If you have any users in a large number of groups, handle it in one of the following ways:
 
@@ -517,9 +517,9 @@ If you're using a phased cutover (see Choose a cutover approach), prepare the fe
 
 For mobile apps, prepare the platform-specific MSAL libraries:
 
-**iOS:** Use [MSAL for iOS](/en-us/entra/identity-platform/quickstart-mobile-app-ios-sign-in). Tokens are cached in the iOS Keychain. Register a redirect URI in the format `msauth.<bundle-id>://auth`. If you use Microsoft Authenticator as a broker, add the broker redirect URI.
+**iOS:** Use [MSAL for iOS](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-mobile-app-ios-sign-in). Tokens are cached in the iOS Keychain. Register a redirect URI in the format `msauth.<bundle-id>://auth`. If you use Microsoft Authenticator as a broker, add the broker redirect URI.
 
-**Android:** Use [MSAL for Android](/en-us/entra/identity-platform/quickstart-mobile-app-android-sign-in). Tokens are cached in `EncryptedSharedPreferences`. Register a redirect URI with your app's signature hash. The Authenticator app acts as a broker for single sign-on (SSO) across apps.
+**Android:** Use [MSAL for Android](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-mobile-app-android-sign-in). Tokens are cached in `EncryptedSharedPreferences`. Register a redirect URI with your app's signature hash. The Authenticator app acts as a broker for single sign-on (SSO) across apps.
 
 ### Prepare dual-run token validation
 
@@ -533,8 +533,8 @@ During dual-run, update your API's Cross-Origin Resource Sharing (CORS) policy o
 
 If your application uses AWS API Gateway with a Cognito authorizer, the Azure equivalent depends on your architecture:
 
-- With Azure API Management, configure the [validate-jwt policy](/en-us/azure/api-management/validate-jwt-policy) to validate External ID tokens, setting the `openid-config` URL to your tenant's metadata endpoint.
-- Without API Management, validate tokens in your application middleware by using [Microsoft.Identity.Web](/en-us/entra/msidweb/overview) (.NET).
+- With Azure API Management, configure the [validate-jwt policy](https://learn.microsoft.com/en-us/azure/api-management/validate-jwt-policy) to validate External ID tokens, setting the `openid-config` URL to your tenant's metadata endpoint.
+- Without API Management, validate tokens in your application middleware by using [Microsoft.Identity.Web](https://learn.microsoft.com/en-us/entra/msidweb/overview) (.NET).
 
 ### Prepare session cutover behavior
 
@@ -609,7 +609,7 @@ Deploy the application changes that you prepared in Step 2. The front end should
 
 Use the deployment strategy that you validated in the pilot. A clean MSAL implementation is cheaper to maintain and easier to reason about, but a phased cutover might require a temporary configuration switch so selected cohorts use External ID while others continue through Cognito.
 
-Verify that the deployed code uses the prepared MSAL implementation for sign-in redirect, account selection, token acquisition, token cache, logout, and API token requests. For browser-based apps, use the MSAL Browser and MSAL React documentation for [login](/en-us/entra/msal/javascript/browser/login-user), [token acquisition](/en-us/entra/msal/javascript/browser/acquire-token), [accounts](/en-us/entra/msal/javascript/browser/accounts), [logout](/en-us/entra/msal/javascript/browser/logout), and [React hooks](/en-us/entra/msal/javascript/react/hooks). If your previous app used a generic OIDC client rather than Amplify Auth, verify that the External ID authority, client ID, redirect URI, scopes, and token handling code match the MSAL configuration validated in the pilot.
+Verify that the deployed code uses the prepared MSAL implementation for sign-in redirect, account selection, token acquisition, token cache, logout, and API token requests. For browser-based apps, use the MSAL Browser and MSAL React documentation for [login](https://learn.microsoft.com/en-us/entra/msal/javascript/browser/login-user), [token acquisition](https://learn.microsoft.com/en-us/entra/msal/javascript/browser/acquire-token), [accounts](https://learn.microsoft.com/en-us/entra/msal/javascript/browser/accounts), [logout](https://learn.microsoft.com/en-us/entra/msal/javascript/browser/logout), and [React hooks](https://learn.microsoft.com/en-us/entra/msal/javascript/react/hooks). If your previous app used a generic OIDC client rather than Amplify Auth, verify that the External ID authority, client ID, redirect URI, scopes, and token handling code match the MSAL configuration validated in the pilot.
 
 **Confirm the deployed configuration:**
 

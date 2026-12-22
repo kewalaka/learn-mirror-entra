@@ -35,15 +35,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra ID and Workday integration reference - Microsoft Entra ID
 
-[Microsoft Entra user provisioning service](user-provisioning) integrates with [Workday HCM](https://www.workday.com) to manage the identity life cycle of users. Microsoft Entra ID offers three prebuilt integrations:
+[Microsoft Entra user provisioning service](user-provisioning.md) integrates with [Workday HCM](https://www.workday.com) to manage the identity life cycle of users. Microsoft Entra ID offers three prebuilt integrations:
 
-- [Workday to on-premises Active Directory user provisioning](../saas-apps/workday-inbound-tutorial)
-- [Workday to Microsoft Entra user provisioning](../saas-apps/workday-inbound-cloud-only-tutorial)
-- [Workday Writeback](../saas-apps/workday-writeback-tutorial)
+- [Workday to on-premises Active Directory user provisioning](../saas-apps/workday-inbound-tutorial.md)
+- [Workday to Microsoft Entra user provisioning](../saas-apps/workday-inbound-cloud-only-tutorial.md)
+- [Workday Writeback](../saas-apps/workday-writeback-tutorial.md)
 
 This article explains how the integration works and how you can customize the provisioning behavior for different HR scenarios.
 
-For Workday inbound provisioning, you can configure optional single-valued source attributes to clear their mapped target attributes when Workday returns a null or empty value. For configuration and verification guidance, see [Clear attribute values (Preview)](clear-attribute-values).
+For Workday inbound provisioning, you can configure optional single-valued source attributes to clear their mapped target attributes when Workday returns a null or empty value. For configuration and verification guidance, see [Clear attribute values (Preview)](clear-attribute-values.md).
 
 ## Establishing connectivity
 
@@ -63,7 +63,7 @@ To further secure the connectivity between Microsoft Entra provisioning service 
 
 ### Limiting access to worker data in Workday using constrained security groups
 
-The default steps to [configure the Workday integration system user](../saas-apps/workday-inbound-tutorial#configure-integration-system-user-in-workday) grants access to retrieve all users in your Workday tenant. In certain integration scenarios, you may want to limit access. For example, only return users in certain supervisory organizations from the `Get_Workers` API call.
+The default steps to [configure the Workday integration system user](../saas-apps/workday-inbound-tutorial.md#configure-integration-system-user-in-workday) grants access to retrieve all users in your Workday tenant. In certain integration scenarios, you may want to limit access. For example, only return users in certain supervisory organizations from the `Get_Workers` API call.
 
 You can limit access by working with your Workday admin and configuring constrained integration system security groups. For more information, review the section Get\_Workers contextual security in this Workday document Concept: [Get Workers SOAP Web Service Guidelines](https://resourcecenter.workday.com/en-us/signin.html?fromURI=https://signin.resourcecenter.workday.com/app/workdayciam_aembetadoc2_1/exkd1j067lBdQMGYl4x7/sso/saml) (*Workday Community access required for this article*).
 
@@ -194,7 +194,7 @@ To retrieve the next page of the result set, the next *Get\_Workers* query speci
 
 Microsoft Entra provisioning service processes each page and iterates through the all effective workers during full sync. For each worker entry imported from Workday:
 
-- The [XPATH expression](workday-attribute-reference) is applied to retrieve attribute values from Workday.
+- The [XPATH expression](workday-attribute-reference.md) is applied to retrieve attribute values from Workday.
 - The attribute mapping and matching rules are applied and
 - The service determines what operation to perform in the target (Microsoft Entra ID / Active Directory).
 
@@ -323,7 +323,7 @@ If any of the above queries returns a future-dated hire, then the following *Get
 
 Note
 
-Future-dated hires in Workday have the Active field set to "0" and it changes to "1" on the hire date. The connector by design queries for future-hire information effective on the date of hire and that is why it always gets future hire Worker profile with Active field set to "1". This allows you to setup the Microsoft Entra profile for future hires in advance with the all the right information pre-populated. If you'd like to delay the enabling of the Microsoft Entra account for future hires, use the transformation function [DateDiff](functions-for-customizing-application-data#datediff).
+Future-dated hires in Workday have the Active field set to "0" and it changes to "1" on the hire date. The connector by design queries for future-hire information effective on the date of hire and that is why it always gets future hire Worker profile with Active field set to "1". This allows you to setup the Microsoft Entra profile for future hires in advance with the all the right information pre-populated. If you'd like to delay the enabling of the Microsoft Entra account for future hires, use the transformation function [DateDiff](functions-for-customizing-application-data.md#datediff).
 
 ```xml
 <!-- Workday incremental sync query to get new hire data effective as on hire date/first day of work -->
@@ -374,7 +374,7 @@ Future-dated hires in Workday have the Active field set to "0" and it changes to
 
 ## Retrieving worker data attributes
 
-The *Get\_Workers* API can return different data sets associated with a worker. Depending on the [XPATH API expressions](workday-attribute-reference) configured in the provisioning schema, Microsoft Entra provisioning service determines which data sets to retrieve from Workday. Accordingly, the *Response\_Group* flags are set in the *Get\_Workers* request.
+The *Get\_Workers* API can return different data sets associated with a worker. Depending on the [XPATH API expressions](workday-attribute-reference.md) configured in the provisioning schema, Microsoft Entra provisioning service determines which data sets to retrieve from Workday. Accordingly, the *Response\_Group* flags are set in the *Get\_Workers* request.
 
 The table provides guidance on mapping configuration to use to retrieve a specific data set.
 
@@ -443,7 +443,7 @@ Let's say you want to retrieve the following data sets from Workday and use them
 
 The above data sets aren't included by default. To retrieve these data sets:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select your Workday to Active Directory / Microsoft Entra user provisioning application.
 4. Select **Provisioning**.
@@ -528,7 +528,7 @@ Sometimes, a worker may already be an active contingent worker, when HR initiate
     1. Engage your Workday admin to create a provisioning group called "Future-dated conversions".
     2. Implement logic in Workday to add employee/contingent worker records with future dated conversions to this provisioning group.
     3. Update the Microsoft Entra provisioning app to read this provisioning group. Refer to instructions here on how to retrieve the provisioning group
-    4. Create a [scoping filter](define-conditional-rules-for-provisioning-user-accounts) in Microsoft Entra ID to exclude worker profiles that are part of this provisioning group.
+    4. Create a [scoping filter](define-conditional-rules-for-provisioning-user-accounts.md) in Microsoft Entra ID to exclude worker profiles that are part of this provisioning group.
     5. In Workday, implement logic so that when the date of conversion is effective, Workday removes the relevant employee/contingent worker record from the provisioning group in Workday.
     6. With this configuration, the existing employee/contingent worker record continues to be effective and the provisioning changes happen only on the day of conversion.
 
@@ -542,7 +542,7 @@ By default, the Workday connector retrieves attributes associated with the worke
 
 Use the steps to retrieve attributes associated with international job assignments:
 
-1. Set the Workday connection URL uses Workday Web Service API version 30.0 or above. Accordingly set the [correct XPATH values](workday-attribute-reference#xpath-values-for-workday-web-services-wws-api-v30) in your Workday provisioning app.
+1. Set the Workday connection URL uses Workday Web Service API version 30.0 or above. Accordingly set the [correct XPATH values](workday-attribute-reference.md#xpath-values-for-workday-web-services-wws-api-v30) in your Workday provisioning app.
 2. Use the selector `@wd:Primary_Job=0` on the `Worker_Job_Data`node to retrieve the correct attribute.
     - **Example 1:** To get `SecondaryBusinessTitle`, use the XPATH `wd:Worker/wd:Worker_Data/wd:Employment_Data/wd:Worker_Job_Data[@wd:Primary_Job=0]/wd:Position_Data/wd:Business_Title/text()`
     - **Example 2:** To get `SecondaryBusinessLocation`, use the XPATH `wd:Worker/wd:Worker_Data/wd:Employment_Data/wd:Worker_Job_Data[@wd:Primary_Job=0]/wd:Position_Data/wd:Business_Site_Summary_Data/wd:Location_Reference/@wd:Descriptor`
@@ -551,8 +551,8 @@ Use the steps to retrieve attributes associated with international job assignmen
 
 This section lists current, known limitations customers may experience in their Workday integration.
 
-1. The connector doesn't support the [retrieval of Workday calculated fields](hr-attribute-retrieval-issues#issue-fetching-workday-calculated-fields).
+1. The connector doesn't support the [retrieval of Workday calculated fields](hr-attribute-retrieval-issues.md#issue-fetching-workday-calculated-fields).
 2. The connector doesn't support synchronizing photos from Workday.
-3. The connector doesn't support [advanced retrieval of workers whose last day of work is due](hr-user-update-issues#provisioning-last-day-of-work-field-from-workday).
+3. The connector doesn't support [advanced retrieval of workers whose last day of work is due](hr-user-update-issues.md#provisioning-last-day-of-work-field-from-workday).
 4. The connector is not supported in Microsoft tenants operated by 21Vianet (China).
-5. During incremental sync, there might be a [delay in processing the termination event](hr-user-update-issues#workday-termination-processing-delay) for workers located in the Asia Pacific and Australia/New Zealand regions.
+5. During incremental sync, there might be a [delay in processing the termination event](hr-user-update-issues.md#workday-termination-processing-delay) for workers located in the Asia Pacific and Australia/New Zealand regions.

@@ -42,7 +42,7 @@ This article shows you how to call a protected ASP.NET Core web API using [Insom
 
 ::: zone pivot="api"
 
-This article shows you how to call a protected ASP.NET Core web API using [Insomnia](https://insomnia.rest/download). Insomnia is an application that lets you send HTTP requests to a web API to test its authorization and access control (authentication) policies. Following on from the [Tutorial: Implement a protected endpoint to your API](web-api-tutorial-03-protect-endpoint), where you created a protected API, you need to register a web application with the Microsoft identity platform to generate an access token. Next, you use the token to make an authorized call to the API using Insomnia.
+This article shows you how to call a protected ASP.NET Core web API using [Insomnia](https://insomnia.rest/download). Insomnia is an application that lets you send HTTP requests to a web API to test its authorization and access control (authentication) policies. Following on from the [Tutorial: Implement a protected endpoint to your API](https://learn.microsoft.com/en-us/entra/identity-platform/web-api-tutorial-03-protect-endpoint), where you created a protected API, you need to register a web application with the Microsoft identity platform to generate an access token. Next, you use the token to make an authorized call to the API using Insomnia.
 
 ::: zone-end
 
@@ -68,9 +68,9 @@ This article shows you how to call a protected ASP.NET Core web API using [Insom
     - Application Developer
     - Cloud Application Administrator
 - Completion of the tutorial series:
-    - [Tutorial: Register web API with the Microsoft identity platform](web-api-tutorial-01-register-app).
-    - [Tutorial: Create and configure an ASP.NET Core project for authentication](web-api-tutorial-02-prepare-api).
-    - [Tutorial: Implement a protected endpoint to your API](web-api-tutorial-03-protect-endpoint).
+    - [Tutorial: Register web API with the Microsoft identity platform](https://learn.microsoft.com/en-us/entra/identity-platform/web-api-tutorial-01-register-app).
+    - [Tutorial: Create and configure an ASP.NET Core project for authentication](https://learn.microsoft.com/en-us/entra/identity-platform/web-api-tutorial-02-prepare-api).
+    - [Tutorial: Implement a protected endpoint to your API](https://learn.microsoft.com/en-us/entra/identity-platform/web-api-tutorial-03-protect-endpoint).
 - [Download and install Insomnia](https://insomnia.rest/download).
 
 ::: zone-end
@@ -85,22 +85,22 @@ The Microsoft identity platform requires your application to be registered befor
 
 Follow these steps to create the web API registration:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](../identity/role-based-access-control/permissions-reference#application-developer).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant in which you want to register the application from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](../identity/role-based-access-control/permissions-reference.md#application-developer).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant in which you want to register the application from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **App registrations**.
 4. Select **New registration**.
 5. Enter a **Name** for the application, such as *NewWebAPI1*.
 6. For **Supported account types**, select **Accounts in this organizational directory only**. For information on different account types, select **Help me choose** option.
 7. Select **Register**.
 
-    ![Screenshot that shows how to enter a name and select the account type.](media/web-api-tutorial-01-register-app/register-application.png)
+    ![Screenshot that shows how to enter a name and select the account type.](https://learn.microsoft.com/en-us/entra/identity-platform/media/web-api-tutorial-01-register-app/register-application.png)
 8. You can see the application's **Overview** pane when registration is complete. Record the **Directory (tenant) ID** and the **Application (client) ID** to be used in later steps.
 
-    ![Screenshot that shows the identifier values on the overview page.](media/web-api-tutorial-01-register-app/app-identifiers.png)
+    ![Screenshot that shows the identifier values on the overview page.](https://learn.microsoft.com/en-us/entra/identity-platform/media/web-api-tutorial-01-register-app/app-identifiers.png)
 
 Note
 
-The **Supported account types** can be changed by referring to [Modify the accounts supported by an application](howto-modify-supported-accounts).
+The **Supported account types** can be changed by referring to [Modify the accounts supported by an application](howto-modify-supported-accounts.md).
 
 #### Expose the API
 
@@ -117,7 +117,7 @@ Once the API is registered, you can configure its permission by defining the sco
     7. Ensure that the **State** is set to **Enabled**.
 2. Select **Add scope**. If the scope has been entered correctly, it appears in the **Expose an API** pane.
 
-    [![Screenshot that shows the field values when adding the scope to an API.](media/web-api-tutorial-01-register-app/add-a-scope.png)](media/web-api-tutorial-01-register-app/add-a-scope.png#lightbox)
+    [![Screenshot that shows the field values when adding the scope to an API.](https://learn.microsoft.com/en-us/entra/identity-platform/media/web-api-tutorial-01-register-app/add-a-scope.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/web-api-tutorial-01-register-app/add-a-scope.png#lightbox)
 
 ::: zone-end
 
@@ -140,8 +140,8 @@ Follow these steps to create the web app registration:
 
 ::: zone pivot="api"
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](../identity/role-based-access-control/permissions-reference#application-developer).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant in which you want to register the application from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](../identity/role-based-access-control/permissions-reference.md#application-developer).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant in which you want to register the application from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **App registrations**.
 4. Select **New registration**.
 5. Enter a **Name** for the application, such as **web-app-calls-web-api**.
@@ -168,7 +168,7 @@ Follow these steps to configure a client secret:
 4. Select **Add**.
 5. Be sure to record the **Value** of the client secret. This secret value is **never displayed again** after you leave this page.
 
-For more information about how to securely store your client secret, see [Best practices for secrets management in Key Vault](/en-us/azure/key-vault/secrets/secrets-best-practices#configuration-and-storing).
+For more information about how to securely store your client secret, see [Best practices for secrets management in Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/secrets/secrets-best-practices#configuration-and-storing).
 
 #### Add permissions to access your web API
 
@@ -222,7 +222,7 @@ To ensure your API is operational and ready to handle requests, follow these ste
 
 To ensure your API is operational and ready to handle requests, follow these steps:
 
-1. Navigate to the web API that was created in [Tutorial: Create an ASP.NET Core project and configure the API](web-api-tutorial-02-prepare-api), for example *NewWebAPILocal*, and open the folder.
+1. Navigate to the web API that was created in [Tutorial: Create an ASP.NET Core project and configure the API](https://learn.microsoft.com/en-us/entra/identity-platform/web-api-tutorial-02-prepare-api), for example *NewWebAPILocal*, and open the folder.
 2. Open a new terminal window and navigate to the folder where the web API project is located.
 
 # [.NET 6.0](#tab/dotnet6)

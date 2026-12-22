@@ -41,7 +41,7 @@ To migrate to Microsoft Entra multifactor authentication with federation, the Mi
 
 The following diagram shows the migration process.
 
-![Flow chart of the migration process. Process areas and headings in this document are in the same order](media/how-to-migrate-mfa-server-to-mfa-with-federation/mfa-federation-flow.png)
+![Flow chart of the migration process. Process areas and headings in this document are in the same order](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-migrate-mfa-server-to-mfa-with-federation/mfa-federation-flow.png)
 
 ## Create migration groups
 
@@ -55,7 +55,7 @@ Don't reuse groups that are used for security. If you're using a security group 
 
 ### Upgrade AD FS server farm to 2019, FBL 4
 
-In AD FS 2019, you can specify additional authentication methods for a relying party, such as an application. You use group membership to determine authentication provider. By specifying an additional authentication method, you can transition to Microsoft Entra multifactor authentication while keeping other authentication intact during the transition. For more information, see [Upgrading to AD FS in Windows Server 2016 using a WID database](/en-us/windows-server/identity/ad-fs/deployment/upgrading-to-ad-fs-in-windows-server). The article covers both upgrading your farm to AD FS 2019 and upgrading your FBL to 4.
+In AD FS 2019, you can specify additional authentication methods for a relying party, such as an application. You use group membership to determine authentication provider. By specifying an additional authentication method, you can transition to Microsoft Entra multifactor authentication while keeping other authentication intact during the transition. For more information, see [Upgrading to AD FS in Windows Server 2016 using a WID database](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/upgrading-to-ad-fs-in-windows-server). The article covers both upgrading your farm to AD FS 2019 and upgrading your FBL to 4.
 
 ### Configure claims rules to invoke Microsoft Entra multifactor authentication
 
@@ -109,7 +109,7 @@ To find the group SID, use the following command, with your group name
 
 The following PowerShell cmdlets invoke Microsoft Entra multifactor authentication for users in the group when not on the corporate network. Replace "YourGroupSid" with the SID found by running the above cmdlet.
 
-Make sure you review the [How to Choose Additional Auth Providers in 2019](/en-us/windows-server/identity/ad-fs/overview/whats-new-active-directory-federation-services-windows-server).
+Make sure you review the [How to Choose Additional Auth Providers in 2019](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/overview/whats-new-active-directory-federation-services-windows-server).
 
 Important
 
@@ -173,11 +173,11 @@ Value=="YourGroupSid"]) => issue(Type =
 
 To configure Microsoft Entra multifactor authentication for AD FS, you must configure each AD FS server. If you have multiple AD FS servers in your farm, you can configure them remotely using Microsoft Entra PowerShell.
 
-For step-by-step directions on this process, see [Configure the AD FS servers](/en-us/windows-server/identity/ad-fs/operations/configure-ad-fs-and-azure-mfa) in the article [Configure Microsoft Entra multifactor authentication as authentication provider with AD FS](/en-us/windows-server/identity/ad-fs/operations/configure-ad-fs-and-azure-mfa).
+For step-by-step directions on this process, see [Configure the AD FS servers](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configure-ad-fs-and-azure-mfa) in the article [Configure Microsoft Entra multifactor authentication as authentication provider with AD FS](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configure-ad-fs-and-azure-mfa).
 
 Once you've configured the servers, you can add Microsoft Entra multifactor authentication as an additional authentication method.
 
-![Screen shot showing the Edit authentication methods screen with Microsoft Entra multifactor authentication and Azure Multi-Factor Authentication Server selected](media/how-to-migrate-mfa-server-to-mfa-user-authentication/edit-authentication-methods.png)
+![Screen shot showing the Edit authentication methods screen with Microsoft Entra multifactor authentication and Azure Multi-Factor Authentication Server selected](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-migrate-mfa-server-to-mfa-user-authentication/edit-authentication-methods.png)
 
 ## Prepare Microsoft Entra ID and implement migration
 
@@ -185,11 +185,11 @@ This section covers final steps before migrating user MFA settings.
 
 ### Set federatedIdpMfaBehavior to enforceMfaByFederatedIdp
 
-For federated domains, MFA may be enforced by Microsoft Entra Conditional Access or by the on-premises federation provider. Each federated domain has a Microsoft Graph PowerShell security setting named **federatedIdpMfaBehavior**. You can set **federatedIdpMfaBehavior** to `enforceMfaByFederatedIdp` so Microsoft Entra ID accepts MFA that's performed by the federated identity provider. If the federated identity provider didn't perform MFA, Microsoft Entra ID redirects the request to the federated identity provider to perform MFA. For more information, see [federatedIdpMfaBehavior](/en-us/graph/api/resources/internaldomainfederation?view=graph-rest-beta&amp;preserve-view=true#federatedidpmfabehavior-values).
+For federated domains, MFA may be enforced by Microsoft Entra Conditional Access or by the on-premises federation provider. Each federated domain has a Microsoft Graph PowerShell security setting named **federatedIdpMfaBehavior**. You can set **federatedIdpMfaBehavior** to `enforceMfaByFederatedIdp` so Microsoft Entra ID accepts MFA that's performed by the federated identity provider. If the federated identity provider didn't perform MFA, Microsoft Entra ID redirects the request to the federated identity provider to perform MFA. For more information, see [federatedIdpMfaBehavior](https://learn.microsoft.com/en-us/graph/api/resources/internaldomainfederation?view=graph-rest-beta&preserve-view=true#federatedidpmfabehavior-values).
 
 Note
 
-The **federatedIdpMfaBehavior** setting is a new version of the **SupportsMfa** property of the [New-MgDomainFederationConfiguration](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdomainfederationconfiguration) cmdlet.
+The **federatedIdpMfaBehavior** setting is a new version of the **SupportsMfa** property of the [New-MgDomainFederationConfiguration](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdomainfederationconfiguration) cmdlet.
 
 For domains that set the **SupportsMfa** property, these rules determine how **federatedIdpMfaBehavior** and **SupportsMfa** work together:
 
@@ -198,13 +198,13 @@ For domains that set the **SupportsMfa** property, these rules determine how **f
 - If the **federatedIdpMfaBehavior** property is never set, Microsoft Entra ID will continue to honor the **SupportsMfa** setting.
 - If **federatedIdpMfaBehavior** or **SupportsMfa** isn't set, Microsoft Entra ID will default to `acceptIfMfaDoneByFederatedIdp` behavior.
 
-You can check the status of **federatedIdpMfaBehavior** by using [Get-MgDomainFederationConfiguration](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdomainfederationconfiguration?view=graph-powershell-1.0&amp;preserve-view=true&amp;viewFallbackFrom=graph-powershell-beta).
+You can check the status of **federatedIdpMfaBehavior** by using [Get-MgDomainFederationConfiguration](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdomainfederationconfiguration?view=graph-powershell-1.0&preserve-view=true&viewFallbackFrom=graph-powershell-beta).
 
 ```powershell
 Get-MgDomainFederationConfiguration –DomainID contoso.com
 ```
 
-You can also check the status of your **SupportsMfa** flag with [Get-MgDomainFederationConfiguration](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdomainfederationconfiguration):
+You can also check the status of your **SupportsMfa** flag with [Get-MgDomainFederationConfiguration](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdomainfederationconfiguration):
 
 ```powershell
 Get-MgDomainFederationConfiguration –DomainName contoso.com
@@ -261,8 +261,8 @@ After creating Conditional Access policies to enforce the same controls as AD FS
 
 For more information, see the following resources:
 
-- [Plan a Conditional Access deployment](../conditional-access/plan-conditional-access)
-- [Common Conditional Access policies](../conditional-access/concept-conditional-access-policy-common)
+- [Plan a Conditional Access deployment](../conditional-access/plan-conditional-access.md)
+- [Common Conditional Access policies](../conditional-access/concept-conditional-access-policy-common.md)
 
 ## Register users for Microsoft Entra multifactor authentication
 
@@ -274,7 +274,7 @@ We recommend having your users register for combined security information, which
 
 Microsoft provides communication templates that you can provide to your users to guide them through the combined registration process. These include templates for email, posters, table tents, and various other assets. Users register their information at `https://aka.ms/mysecurityinfo`, which takes them to the combined security registration screen.
 
-We recommend that you [secure the security registration process with Conditional Access](../conditional-access/policy-all-users-security-info-registration) that requires the registration to occur from a trusted device or location. For information on tracking registration statuses, see [Authentication method activity for Microsoft Entra ID](howto-authentication-methods-activity).
+We recommend that you [secure the security registration process with Conditional Access](../conditional-access/policy-all-users-security-info-registration.md) that requires the registration to occur from a trusted device or location. For information on tracking registration statuses, see [Authentication method activity for Microsoft Entra ID](howto-authentication-methods-activity.md).
 
 Note
 
@@ -282,7 +282,7 @@ Users who must register their combined security information from a non-trusted l
 
 ### Migrate MFA settings from MFA Server
 
-You can use the [MFA Server Migration utility](how-to-mfa-server-migration-utility) to synchronize registered MFA settings for users from MFA Server to Microsoft Entra ID. You can synchronize phone numbers, hardware tokens, and device registrations such as Microsoft Authenticator settings.
+You can use the [MFA Server Migration utility](how-to-mfa-server-migration-utility.md) to synchronize registered MFA settings for users from MFA Server to Microsoft Entra ID. You can synchronize phone numbers, hardware tokens, and device registrations such as Microsoft Authenticator settings.
 
 ### Add users to the appropriate groups
 
@@ -299,7 +299,7 @@ In Usage & insights, select **Authentication methods**.
 
 Detailed Microsoft Entra multifactor authentication registration information can be found on the Registration tab. You can drill down to view a list of registered users by selecting the **Users capable of Azure multifactor authentication** hyperlink.
 
-![Image of Authentication methods activity screen showing user registrations to MFA](media/how-to-migrate-mfa-server-to-mfa-with-federation/authentication-methods.png)
+![Image of Authentication methods activity screen showing user registrations to MFA](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-migrate-mfa-server-to-mfa-with-federation/authentication-methods.png)
 
 ## Cleanup steps
 

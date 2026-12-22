@@ -33,18 +33,18 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Single-page app sign-in & sign-out code - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 Before you can get tokens to access APIs in your application, you need an authenticated user context. To authenticate a user, you can use a Pop-up window and/or a Redirect sign in method.
 
-If your application has access to an authenticated user context or ID token, you can skip the sign in step, and directly acquire tokens. For details, see [Single sign-on (SSO) with user hint](msal-js-sso#with-user-hint).
+If your application has access to an authenticated user context or ID token, you can skip the sign in step, and directly acquire tokens. For details, see [Single sign-on (SSO) with user hint](msal-js-sso.md#with-user-hint).
 
 ## Choosing between a pop-up or redirect experience
 
 The choice between a pop-up or redirect experience depends on your application flow.
 
 - Use a pop-up window if you don't want users to move away from your main application page during authentication. Because the authentication redirect happens in a pop-up window, the state of the main application is preserved.
-- Use a redirect if users have browser constraints or policies where pop-up windows are disabled. For example, there are [known issues with pop-up windows on Internet Explorer](msal-js-use-ie-browser).
+- Use a redirect if users have browser constraints or policies where pop-up windows are disabled. For example, there are [known issues with pop-up windows on Internet Explorer](msal-js-use-ie-browser.md).
 
 ## Sign in with a pop-up window
 

@@ -37,19 +37,19 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Face Check is a privacy-respecting facial matching. It allows enterprises to perform high-assurance verifications securely, simply, and at scale. Face Check adds a critical layer of trust by performing facial matching between a user’s real-time selfie and a photo. The facial matching is powered by Azure AI services. Face Check protects user privacy by sharing only the match results and not any sensitive identity data, while allowing organizations to be sure the person claiming an identity is really them.
 
-![Screenshot of Microsoft Authenticator Face Check verification flow showing verify, confirm, and review steps with facial recognition interface.](media/using-facecheck/verify-confirm-review.png)
+![Screenshot of Microsoft Authenticator Face Check verification flow showing verify, confirm, and review steps with facial recognition interface.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-facecheck/verify-confirm-review.png)
 
 ## Prerequisites
 
 Face Check is a premium feature within Verified ID. If you're a Microsoft Entra Suite customer, Face Check is included as part of the Suite. If you're not using Microsoft Entra Suite, you need to enable the Face Check Add-on in your Microsoft Entra Verified ID setup before doing Face Check verifications.
 
-- Make sure Microsoft Entra Verified ID is [set up in your tenant](verifiable-credentials-configure-tenant-quick) before using Face Check.
-- [Associate or add an Azure subscription to your Microsoft Entra tenant](/en-us/entra/fundamentals/how-subscriptions-associated-directory)
-- Make sure the user setting up Face Check has [Contributor role for the Azure subscription](/en-us/azure/role-based-access-control/built-in-roles/general#contributor)
+- Make sure Microsoft Entra Verified ID is [set up in your tenant](verifiable-credentials-configure-tenant-quick.md) before using Face Check.
+- [Associate or add an Azure subscription to your Microsoft Entra tenant](../fundamentals/how-subscriptions-associated-directory.md)
+- Make sure the user setting up Face Check has [Contributor role for the Azure subscription](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/general#contributor)
 
 ## Set up Face Check with Microsoft Entra Verified ID
 
-The Face Check Add-on can be enabled in two ways from the Microsoft Entra Admin Center or by using the [Azure Resource Manager (ARM) Rest API](/en-us/rest/api/resources) via CLI. If you're going to use Face Check in a tenant with the [Microsoft Entra Suite license](/en-us/entra/fundamentals/try-microsoft-entra-suite), Face Check is enabled at the tenant level, and the configuration applies to all authorities within that tenant. For any other licenses, you can enable Face Check individually by each authority on your tenant using the Azure Resource Manager (ARM) Rest API.
+The Face Check Add-on can be enabled in two ways from the Microsoft Entra Admin Center or by using the [Azure Resource Manager (ARM) Rest API](https://learn.microsoft.com/en-us/rest/api/resources) via CLI. If you're going to use Face Check in a tenant with the [Microsoft Entra Suite license](../fundamentals/try-microsoft-entra-suite.md), Face Check is enabled at the tenant level, and the configuration applies to all authorities within that tenant. For any other licenses, you can enable Face Check individually by each authority on your tenant using the Azure Resource Manager (ARM) Rest API.
 
 Note
 
@@ -61,13 +61,13 @@ To enable the Face Check add-on from the admin center, follow these steps:
 
 1. In the Verified ID overview page, scroll down to the new Add-ons section and **Enable** the Face Check add-on.
 
-    ![Screenshot of Microsoft Entra Verified ID overview page showing Face Check add-on in Add-ons section with Enable button.](media/using-facecheck/face-check-add-on.png)
-2. In the Link a subscription step, select a Subscription, a Resource group, and the Resource location. Then select **Validate**. If there are no subscriptions listed, see [What if I can't find a subscription?](using-facecheck#what-if-i-cant-find-a-subscription)
+    ![Screenshot of Microsoft Entra Verified ID overview page showing Face Check add-on in Add-ons section with Enable button.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-facecheck/face-check-add-on.png)
+2. In the Link a subscription step, select a Subscription, a Resource group, and the Resource location. Then select **Validate**. If there are no subscriptions listed, see [What if I can't find a subscription?](using-facecheck.md#what-if-i-cant-find-a-subscription)
 
-    ![Screenshot of Face Check subscription linking dialog showing dropdown menus for Subscription, Resource group, and Resource location with Validate button.](media/using-facecheck/face-check-subscription-linking.png)
+    ![Screenshot of Face Check subscription linking dialog showing dropdown menus for Subscription, Resource group, and Resource location with Validate button.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-facecheck/face-check-subscription-linking.png)
 3. Once validated, you can **Enable** the add-on.
 
-    ![Screenshot of Face Check add-on configuration showing successful validation with Enable button to activate the service.](media/using-facecheck/face-check-add-on-enabled.png)
+    ![Screenshot of Face Check add-on configuration showing successful validation with Enable button to activate the service.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-facecheck/face-check-add-on-enabled.png)
 
 Now you can start using Face Check in your enterprise applications.
 
@@ -77,7 +77,7 @@ Note
 
 The ARM Rest API for Microsoft Entra Verified ID is currently in preview.
 
-To set up the Face Check Add-on on a given authority, you must have the [Azure PowerShell tools](/en-us/powershell/azure/install-azps-windows) in your machine. This mechanism wraps the REST call. You can alternatively use the Azure Resource Manager (ARM) Rest API PUT accordingly.
+To set up the Face Check Add-on on a given authority, you must have the [Azure PowerShell tools](https://learn.microsoft.com/en-us/powershell/azure/install-azps-windows) in your machine. This mechanism wraps the REST call. You can alternatively use the Azure Resource Manager (ARM) Rest API PUT accordingly.
 
 1. Run the following command in PowerShell.
 
@@ -93,7 +93,7 @@ To set up the Face Check Add-on on a given authority, you must have the [Azure P
 
     - replace `<subscription-id>` with your subscription ID
     - replace `<resource-group-name>` with your resource group name
-    - replace `<authority-id>` with your authority ID. You can obtain the `authority-id` using the [GET Authorities](admin-api#get-authority) call from the Admin API.
+    - replace `<authority-id>` with your authority ID. You can obtain the `authority-id` using the [GET Authorities](admin-api.md#get-authority) call from the Admin API.
     - replace `<rp-location>`using one of the following two values:
         - For EU tenants, use `northeurope`
         - For Non-EU use `westus2`
@@ -105,7 +105,7 @@ The Face Check Add-on is now enabled in your tenant.
 You can easily get started using Face Check by using [MyAccount](https://myaccount.microsoft.com), which can issue `VerifiedEmployee` credentials, and a public test app that Microsoft provides. To get started, you need to perform the following steps:
 
 1. Create a test user in your [Microsoft Entra tenant](https://entra.microsoft.com/#view/Microsoft_AAD_UsersAndTenants/UserManagementMenuBlade/%7E/AllUsers/menuId/) and upload a photo of [yourself](https://support.microsoft.com/office/add-your-profile-photo-to-microsoft-365-2eaf93fd-b3f1-43b9-9cdc-bdcd548435b7#:%7E:text=1%20Find%20a%20photo%20you%20want%20to%20use,your%20initials%20or%20an%20icon%20...%20See%20More)
-2. Go to [MyAccount](verifiable-credentials-configure-tenant-quick#myaccount-available-now-to-simplify-issuance-of-workplace-credentials), sign in as the test user and issue a `VerifiedEmployee` credential for the user.
+2. Go to [MyAccount](verifiable-credentials-configure-tenant-quick.md#myaccount-available-now-to-simplify-issuance-of-workplace-credentials), sign in as the test user and issue a `VerifiedEmployee` credential for the user.
 3. Use the [public test app](https://aka.ms/vcempver) to present your `VerifiedEmployee` credential using Face Check.
 
 When the Microsoft Authenticator gets a presentation request including a Face Check, there's an extra item after the credential type the user is asked to share. When the user selects that item, the actual Face Check is performed and the user can then share the requested credential and the confidence score of the check with the public test app (relying party). You can review the results on the Test app.
@@ -116,13 +116,13 @@ MyAccount uses the Microsoft Entra ID user profile photo when issuing the Verifi
 
 ## Get started with Face Check using Request Service API
 
-Apps can use [Request Service API](get-started-request-api?tabs=http,issuancerequest,facecheck#presentation-request-example) to create request for users to perform a Face Check against a `VerifiedEmployee` credential, State Issued Government ID, or a custom digital credential with a trusted photo. For example, a help desk service can request a Face Check against a `VerifiedEmployee` credential to verify the identity quickly and securely to enable a wide variety of self-service scenarios including activating a Passkey or resetting a password. To reduce compliance risk, apps receive a confidence score for match against the photo from the desired credential, without gaining access to liveness data.
+Apps can use [Request Service API](https://learn.microsoft.com/en-us/entra/verified-id/get-started-request-api?tabs=http,issuancerequest,facecheck#presentation-request-example) to create request for users to perform a Face Check against a `VerifiedEmployee` credential, State Issued Government ID, or a custom digital credential with a trusted photo. For example, a help desk service can request a Face Check against a `VerifiedEmployee` credential to verify the identity quickly and securely to enable a wide variety of self-service scenarios including activating a Passkey or resetting a password. To reduce compliance risk, apps receive a confidence score for match against the photo from the desired credential, without gaining access to liveness data.
 
 ### Issuing a Verified ID credential with a photo
 
-Custom credential types using the [idTokenHint](how-to-use-quickstart) attestation flow can also issue a Verified ID credential containing a photo. The credential definition needs to have the display and rules definition for the photo claim.
+Custom credential types using the [idTokenHint](how-to-use-quickstart.md) attestation flow can also issue a Verified ID credential containing a photo. The credential definition needs to have the display and rules definition for the photo claim.
 
-The [display definition](rules-and-display-definitions-model#displayclaims-type) for the photo claim should have the type set to `image/jpg;base64url` in order to let Microsoft Authenticator understand that it should be rendered as a photo correctly.
+The [display definition](rules-and-display-definitions-model.md#displayclaims-type) for the photo claim should have the type set to `image/jpg;base64url` in order to let Microsoft Authenticator understand that it should be rendered as a photo correctly.
 
 ```json
 { 
@@ -149,7 +149,7 @@ When issuing a custom credential with a photo, it's the app's responsibility to 
 
 ### Presentation requests including Face Check
 
-The JSON payload to the [Request Service API](get-started-request-api?tabs=http,issuancerequest,facecheck#presentation-request-example) for creating a presentation request needs to specify that a Face Check should be performed. The claim containing the photo must be named and you might optionally specify your confidence threshold as an integer between 50-100. The default is 70.
+The JSON payload to the [Request Service API](https://learn.microsoft.com/en-us/entra/verified-id/get-started-request-api?tabs=http,issuancerequest,facecheck#presentation-request-example) for creating a presentation request needs to specify that a Face Check should be performed. The claim containing the photo must be named and you might optionally specify your confidence threshold as an integer between 50-100. The default is 70.
 
 ```json
 // POST https://verifiedid.did.msidentity.com/v1.0/verifiableCredentials/createPresentationRequest
@@ -192,7 +192,7 @@ The JSON payload for the `presentation_verified` has more data in the response w
 
 #### Face Check presentation\_verified callback event receipt
 
-If the presentation request was created with asking for a [receipt](presentation-request-api#presentation-request-payload), then the `presentation_verified` callback will contain an attribute named `faceCheck`.
+If the presentation request was created with asking for a [receipt](presentation-request-api.md#presentation-request-payload), then the `presentation_verified` callback will contain an attribute named `faceCheck`.
 
 ```JSON
 {
@@ -243,7 +243,7 @@ When the confidence score is lower than the threshold, the presentation request 
 
 The Authenticator displays an error message informing the user that the confidence score failed to meet the threshold.
 
-![Screenshot of Microsoft Authenticator error message showing Face Check failed due to low confidence score not meeting the required threshold.](media/using-facecheck/facecheck-low-score.png)
+![Screenshot of Microsoft Authenticator error message showing Face Check failed due to low confidence score not meeting the required threshold.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-facecheck/facecheck-low-score.png)
 
 ## Frequently asked questions for Face Check with Microsoft Entra Verified ID
 
@@ -257,7 +257,7 @@ Face ID is a vision-based biometric security option offered on Apple products fo
 
 ### Is the Face Check biometric vision check performed on the mobile device?
 
-No. The biometric check between the photo and the liveness data captured is performed in the cloud, using [Azure AI Vision Face API](/en-us/azure/ai-services/computer-vision/overview-identity). The user selfie capture during the process isn't shared with the requesting ID verifying site.
+No. The biometric check between the photo and the liveness data captured is performed in the cloud, using [Azure AI Vision Face API](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-identity). The user selfie capture during the process isn't shared with the requesting ID verifying site.
 
 ### What is Face Liveness Check?
 
@@ -267,7 +267,7 @@ Face Check with Microsoft Entra Verified ID uses Azure AI Vision Face API livene
 
 When the camera is turned on the mobile device, live footage is captured on the mobile device. This footage is then passed to Verified ID, which uses it to invoke Azure AI services.
 
-Data isn't stored by or kept by any of the services Microsoft Authenticator, Verified ID, or Azure AI. Furthermore, the footage isn't shared with the verifier application either. The verifier application only gets the confidence score in return. In an AI based system, the confidence score is the probability percentage answer for a query to the system. For this scenario, the confidence score is the likelihood the Verified ID user photo matches user capture on the mobile device. For more information, see [Data and privacy for Azure AI Services](/en-us/legal/cognitive-services/face/data-privacy-security).
+Data isn't stored by or kept by any of the services Microsoft Authenticator, Verified ID, or Azure AI. Furthermore, the footage isn't shared with the verifier application either. The verifier application only gets the confidence score in return. In an AI based system, the confidence score is the probability percentage answer for a query to the system. For this scenario, the confidence score is the likelihood the Verified ID user photo matches user capture on the mobile device. For more information, see [Data and privacy for Azure AI Services](https://learn.microsoft.com/en-us/legal/cognitive-services/face/data-privacy-security).
 
 ### What device security requirements are needed to support Verified ID Face Check?
 
@@ -283,7 +283,7 @@ Verified ID Face Check on Android requires both a supported Android version and 
 
 Devices must run Android API level 26 or higher. This aligns with the minimum requirements of the Azure Face client used by Face Check.
 
-For more information, see [Azure AI Vision Face UI – Android requirements](/en-us/azure/ai-services/computer-vision/overview-identity).
+For more information, see [Azure AI Vision Face UI – Android requirements](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-identity).
 
 **Device integrity (Google Play Integrity)**
 
@@ -345,25 +345,25 @@ If no subscriptions are available in the Link a subscription pane, here are some
 
 You don't have the appropriate permissions. Be sure to sign in with the Azure account at least has the Contributor role within the subscription or a resource group within the subscription.
 
-A subscription exists, but it isn't associated with your directory yet. You can [associate an existing subscription to your tenant](/en-us/entra/fundamentals/how-subscriptions-associated-directory) and then repeat the steps for linking it to your tenant.
+A subscription exists, but it isn't associated with your directory yet. You can [associate an existing subscription to your tenant](../fundamentals/how-subscriptions-associated-directory.md) and then repeat the steps for linking it to your tenant.
 
-No subscription exists. In the Link a subscription pane, you can create a subscription by selecting the link if you don't already have a subscription you might create one here. After you create a new subscription, you'll need to [create a resource group](/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal) in the new subscription, and then repeat the steps for linking it to your tenant.
+No subscription exists. In the Link a subscription pane, you can create a subscription by selecting the link if you don't already have a subscription you might create one here. After you create a new subscription, you'll need to [create a resource group](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal) in the new subscription, and then repeat the steps for linking it to your tenant.
 
 ## Frequently asked questions for Face Check developers
 
 ### Does Face Check require Microsoft Authenticator?
 
-Yes. Face Check is limited to Verified ID usage with Microsoft Authenticator. This limitation is in place to prevent injection attacks on Face Check. For non-Face Check scenarios, a Wallet SDK is available for other Verified ID solutions. For more information, see [Using the Wallet Library](decentralized-identifier-overview).
+Yes. Face Check is limited to Verified ID usage with Microsoft Authenticator. This limitation is in place to prevent injection attacks on Face Check. For non-Face Check scenarios, a Wallet SDK is available for other Verified ID solutions. For more information, see [Using the Wallet Library](decentralized-identifier-overview.md).
 
 ### What is the confidence percentage match and what does confidence mean?
 
 Organizations can choose their confidence score threshold for their application to accept a Face Check verification. A higher threshold means that it's less likely for an impersonator to be falsely accepted. At the minimum confidence score of 50%, the chance that the person in the live selfie isn't the rightful credential owner is one in 100,000. The required level depends on the specific scenario, how public the entry point is and the planned users. At a 90% confidence score, that false positive user chance is one in a billion. A higher threshold results in the increased potential for an authorized user being rejected due to the higher sensitivity of the application. It's important to find the right balance between setting a high confidence score threshold that secures your application while not making it so high that it often rejects authorized users due to slight changes in appearance or the visual conditions of their surroundings such as lighting.
 
-Learn more about [Azure Face API](/en-us/legal/cognitive-services/face/characteristics-and-limitations).
+Learn more about [Azure Face API](https://learn.microsoft.com/en-us/legal/cognitive-services/face/characteristics-and-limitations).
 
 ### What is Azure AI Vision Face API?
 
-Azure AI is a suite of cloud services on the Azure Platform. The Azure AI Vision Face API offers services for face detection, face recognition, face match, and liveness check. Microsoft Entra Verified ID uses face detection, face match, and face liveness check services when performing the FaceCheck. For more information, see [Azure AI Vision Face API](/en-us/azure/ai-services/computer-vision/overview-identity).
+Azure AI is a suite of cloud services on the Azure Platform. The Azure AI Vision Face API offers services for face detection, face recognition, face match, and liveness check. Microsoft Entra Verified ID uses face detection, face match, and face liveness check services when performing the FaceCheck. For more information, see [Azure AI Vision Face API](https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-identity).
 
 ### How fair is Azure AI Vision Face API?
 
@@ -381,7 +381,7 @@ Face Check compares a user’s live selfie to the photo associated with your Ver
 
 Images used during Face Check aren't stored long term. During a Face Check request, a selfie is captured from the user’s mobile device. This image is then passed to Verified ID which uses it to invoke Azure Face API AI services. Once done processing, the selfie image is discarded and not saved on any device or service. Microsoft Authenticator, Verified ID, and Azure AI services will NOT store or keep this data. Furthermore, the captured selfie image isn't shared with the verifier application either. The verifier application only receives a confidence score of the resulting match.
 
-For more information, see [Data and privacy for Azure AI services](/en-us/legal/cognitive-services/face/data-privacy-security).
+For more information, see [Data and privacy for Azure AI services](https://learn.microsoft.com/en-us/legal/cognitive-services/face/data-privacy-security).
 
 ### Does the Face Check with Microsoft Entra Verified ID verification happen in the wallet, or on the cloud?
 
@@ -391,6 +391,6 @@ The Verified ID service executes the verification process in the cloud, not on t
 
 The photo should be clear and sharp in quality and no smaller than 200 pixels x 200 pixels. The face should be centered within the image and unobstructed from view. The maximum size of the photo in the credential is 1 MB. Note that having a larger image doesn't guarantee a better result. A good smaller photo is better than a large bad one.
 
-For more information on how to improve the photo processing accuracy, see [Face API characteristics and limitations](/en-us/legal/cognitive-services/face/characteristics-and-limitations?#best-practices-for-improving-accuracy).
+For more information on how to improve the photo processing accuracy, see [Face API characteristics and limitations](https://learn.microsoft.com/en-us/legal/cognitive-services/face/characteristics-and-limitations?#best-practices-for-improving-accuracy).
 
-For more information on verifiable credentials sizing limits, see [Verified ID FAQ](verifiable-credentials-faq).
+For more information on verifiable credentials sizing limits, see [Verified ID FAQ](verifiable-credentials-faq.md).

@@ -52,7 +52,7 @@ Before you begin, make sure you have:
 - A Microsoft Entra Private Access or Microsoft Entra Suite license.
 - A configured and enabled Private Access traffic forwarding profile.
 - A supported Global Secure Access client with Private Access connected.
-- The [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator) role to manage traffic forwarding profiles.
+- The [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator) role to manage traffic forwarding profiles.
 
 ## How home network support works
 
@@ -71,7 +71,7 @@ Home network support affects Private Access traffic only. It doesn't bypass Micr
 5. Enable the **Allow local subnet bypass** setting.
 6. Save the profile.
 
-![Screenshot of the Private Access traffic forwarding profile Basics page with Allow local subnet bypass enabled.](media/how-to-configure-home-network-support/allow-local-subnet-bypass.png)
+![Screenshot of the Private Access traffic forwarding profile Basics page with Allow local subnet bypass enabled.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-home-network-support/allow-local-subnet-bypass.png)
 
 After the updated profile reaches the client, the user can manage the local network preference from the Global Secure Access client.
 
@@ -82,7 +82,7 @@ After the updated profile reaches the client, the user can manage the local netw
 3. Turn on **Prefer Local Network**.
 4. Connect to the local resource again.
 
-![Screenshot of Global Secure Access client Settings with Prefer Local Network turned on.](media/how-to-configure-home-network-support/prefer-local-network.png)
+![Screenshot of Global Secure Access client Settings with Prefer Local Network turned on.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-home-network-support/prefer-local-network.png)
 
 The preference remains in effect as the device changes networks. The client calculates the applicable local subnet for the current network connection.
 
@@ -118,7 +118,7 @@ Use **Advanced diagnostics** in the Global Secure Access client to verify the ro
 6. Filter the results by the destination IP address.
 7. Verify that the action indicates local bypass.
 
-For more information, see [Global Secure Access client advanced diagnostics](troubleshoot-global-secure-access-client-advanced-diagnostics).
+For more information, see [Global Secure Access client advanced diagnostics](troubleshoot-global-secure-access-client-advanced-diagnostics.md).
 
 ## Troubleshoot home network access
 

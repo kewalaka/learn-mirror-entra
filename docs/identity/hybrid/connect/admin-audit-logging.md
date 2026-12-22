@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Audit Administrator Events in Microsoft Entra Connect Sync - Microsoft Entra ID
 
-Starting from version [(2.4.129.0)](reference-connect-version-history#241290) of Microsoft Entra Connect Sync, a new admin audit logging feature is available and enabled by default. This feature allows organizations to monitor changes made to Microsoft Entra Connect Sync configurations by Global Administrators, Hybrid Administrators and local server administrators.
+Starting from version [(2.4.129.0)](reference-connect-version-history.md#241290) of Microsoft Entra Connect Sync, a new admin audit logging feature is available and enabled by default. This feature allows organizations to monitor changes made to Microsoft Entra Connect Sync configurations by Global Administrators, Hybrid Administrators and local server administrators.
 
 Admin actions performed through the Microsoft Entra Connect Sync Wizard, PowerShell, or the Synchronization Rules Editor—such as updates to synchronization rules, authentication settings, and federation settings are captured and logged in Windows Event Viewer Application's event log under a dedicated event source called **Entra Connect Admin Actions**. This provides improved visibility into identity infrastructure changes and supports troubleshooting, operational accountability, and regulatory compliance.
 
@@ -43,7 +43,7 @@ This article outlines the list of events logged by this feature and explains how
 
 The following table is a list of events that are logged with the new auditing feature. To view the events, use the Event Viewer and view the Application log.
 
-[![Screenshot that shows the Event Viewer.](media/admin-audit-logging/logging-2.png)](media/admin-audit-logging/logging-2.png#lightbox)
+[![Screenshot that shows the Event Viewer.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/admin-audit-logging/logging-2.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/admin-audit-logging/logging-2.png#lightbox)
 
 Note
 
@@ -89,7 +89,7 @@ To disable auditing of administrator events, follow these steps:
 5. Name the new **DWORD** as **AuditEventLogging**.
 6. Double-click the **AuditEventLogging** entry and enter **0** to disable the audit event logging. Enter **1** to reenable it.
 
-[![Screenshot that shows the new AuditEventLogging registry key.](media/admin-audit-logging/logging-1.png)](media/admin-audit-logging/logging-1.png#lightbox)
+[![Screenshot that shows the new AuditEventLogging registry key.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/admin-audit-logging/logging-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/admin-audit-logging/logging-1.png#lightbox)
 
 ### Use PowerShell
 

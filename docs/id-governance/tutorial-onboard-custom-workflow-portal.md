@@ -47,11 +47,11 @@ This tutorial provides a step-by-step guide on how to automate prehire tasks wit
 
 This prehire scenario generates a temporary access pass for the new employee and sends it via email to the user's new manager.
 
-[![Screenshot of the lifecycle workflow scenario.](media/tutorial-lifecycle-workflows/arch-2.png)](media/tutorial-lifecycle-workflows/arch-2.png#lightbox)
+[![Screenshot of the lifecycle workflow scenario.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/arch-2.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/arch-2.png#lightbox)
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 ## Before you begin
 
@@ -61,7 +61,7 @@ To complete this tutorial, you must satisfy the prerequisites listed in this sec
 - Department must be set to sales
 - Manager attribute must be set, and the manager account should have a mailbox to receive an email
 
-For more comprehensive instructions on how to complete these prerequisite steps, you can refer to the [Preparing user accounts for Lifecycle workflows tutorial](tutorial-prepare-user-accounts). The [TAP policy](../identity/authentication/howto-authentication-temporary-access-pass#enable-the-temporary-access-pass-policy) must also be enabled to run this tutorial.
+For more comprehensive instructions on how to complete these prerequisite steps, you can refer to the [Preparing user accounts for Lifecycle workflows tutorial](tutorial-prepare-user-accounts.md). The [TAP policy](../identity/authentication/howto-authentication-temporary-access-pass.md#enable-the-temporary-access-pass-policy) must also be enabled to run this tutorial.
 
 Detailed breakdown of the relevant attributes:
 
@@ -86,19 +86,19 @@ The pre-hire scenario can be broken down into the following sections:
 
 Use the following steps to create a pre-hire workflow that generates a TAP and sends it via email to the user's manager using the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator).
 2. Select **ID Governance**.
 3. Select **Lifecycle workflows**.
-4. On the **Overview** page, select **New workflow**. [![Screenshot of selecting a new workflow.](media/tutorial-lifecycle-workflows/new-workflow.png)](media/tutorial-lifecycle-workflows/new-workflow.png#lightbox)
-5. From the templates, select **select** under **Onboard pre-hire employee**. [![Screenshot of selecting workflow template.](media/tutorial-lifecycle-workflows/select-template.png)](media/tutorial-lifecycle-workflows/select-template.png#lightbox)
+4. On the **Overview** page, select **New workflow**. [![Screenshot of selecting a new workflow.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/new-workflow.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/new-workflow.png#lightbox)
+5. From the templates, select **select** under **Onboard pre-hire employee**. [![Screenshot of selecting workflow template.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/select-template.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/select-template.png#lightbox)
 6. Next, you configure the basic information about the workflow that includes when the workflow triggers, known as **Days from event**. In this case, the workflow triggers two days before the employee's hire date. On the onboard pre-hire employee screen, add the following settings and then select **Next: Configure Scope**.
 
-    [![Screenshot of selecting a configuration scope.](media/tutorial-lifecycle-workflows/configure-scope.png)](media/tutorial-lifecycle-workflows/configure-scope.png#lightbox)
-7. Next, you configure the scope. The scope determines which users this workflow runs against. In this case, it is on all users in the Sales department. On the configure scope screen, under **Rule**, add the following settings and select **Next: Review tasks**. For a full list of supported user properties, see [Supported user properties and query parameters](/en-us/graph/api/resources/identitygovernance-rulebasedsubjectset?view=graph-rest-beta&amp;preserve-view=true#supported-user-properties-and-query-parameters).
+    [![Screenshot of selecting a configuration scope.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/configure-scope.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/configure-scope.png#lightbox)
+7. Next, you configure the scope. The scope determines which users this workflow runs against. In this case, it is on all users in the Sales department. On the configure scope screen, under **Rule**, add the following settings and select **Next: Review tasks**. For a full list of supported user properties, see [Supported user properties and query parameters](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-rulebasedsubjectset?view=graph-rest-beta&preserve-view=true#supported-user-properties-and-query-parameters).
 
-    [![Screenshot of selecting review tasks.](media/tutorial-lifecycle-workflows/review-tasks.png)](media/tutorial-lifecycle-workflows/review-tasks.png#lightbox)
-8. On the following page, you can inspect the task if desired but no additional configuration is needed. Select **Next: Review + Create** when you're finished. [![Screenshot of reviewing an on-board workflow.](media/tutorial-lifecycle-workflows/onboard-review-create.png)](media/tutorial-lifecycle-workflows/onboard-review-create.png#lightbox)
-9. On the review screen, verify the information is correct and select **Create**. [![Screenshot of creating an onboard workflow.](media/tutorial-lifecycle-workflows/onboard-create.png)](media/tutorial-lifecycle-workflows/onboard-create.png#lightbox)
+    [![Screenshot of selecting review tasks.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/review-tasks.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/review-tasks.png#lightbox)
+8. On the following page, you can inspect the task if desired but no additional configuration is needed. Select **Next: Review + Create** when you're finished. [![Screenshot of reviewing an on-board workflow.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/onboard-review-create.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/onboard-review-create.png#lightbox)
+9. On the review screen, verify the information is correct and select **Create**. [![Screenshot of creating an onboard workflow.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/onboard-create.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/onboard-create.png#lightbox)
 
 ## Run the workflow
 
@@ -118,16 +118,16 @@ To run a workflow on-demand for users using the Microsoft Entra admin center, co
 
 ## Check tasks and workflow status
 
-At any time, you can monitor the status of the workflows and the tasks. As a reminder, there are three different data pivots: users, runs, and tasks that are currently available. You can learn more in the how-to guide [Check the status of a workflow](check-status-workflow). In this tutorial, you check the status using the user-focused reports.
+At any time, you can monitor the status of the workflows and the tasks. As a reminder, there are three different data pivots: users, runs, and tasks that are currently available. You can learn more in the how-to guide [Check the status of a workflow](check-status-workflow.md). In this tutorial, you check the status using the user-focused reports.
 
-1. To begin, select the **Workflow history** tab to view the user summary and associated workflow tasks and statuses.[![Screenshot of workflow History status.](media/tutorial-lifecycle-workflows/workflow-history.png)](media/tutorial-lifecycle-workflows/workflow-history.png#lightbox)
-2. Once the **Workflow history** tab is selected, you land on the workflow history page as shown: [![Screenshot of workflow history overview](media/tutorial-lifecycle-workflows/user-summary.png)](media/tutorial-lifecycle-workflows/user-summary.png#lightbox)
-3. Next, you can select **Total tasks** for the user Jane Smith to view the total number of tasks created and their statuses. In this example, there are three total tasks assigned to the user Jane Smith.[![Screenshot of workflow total task summary.](media/tutorial-lifecycle-workflows/total-tasks.png)](media/tutorial-lifecycle-workflows/total-tasks.png#lightbox)
-4. To add an extra layer of granularity, you can select **Failed tasks** for the user Jeff Smith to view the total number of failed tasks assigned to the user Jeff Smith. [![Screenshot of workflow failed tasks.](media/tutorial-lifecycle-workflows/failed-tasks.png)](media/tutorial-lifecycle-workflows/failed-tasks.png#lightbox)
-5. Similarly, you can select **Unprocessed tasks** for the user Jeff Smith to view the total number of unprocessed or canceled tasks assigned to the user Jeff Smith. [![Screenshot of workflow unprocessed tasks summary.](media/tutorial-lifecycle-workflows/canceled-tasks.png)](media/tutorial-lifecycle-workflows/canceled-tasks.png#lightbox)
+1. To begin, select the **Workflow history** tab to view the user summary and associated workflow tasks and statuses.[![Screenshot of workflow History status.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/workflow-history.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/workflow-history.png#lightbox)
+2. Once the **Workflow history** tab is selected, you land on the workflow history page as shown: [![Screenshot of workflow history overview](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/user-summary.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/user-summary.png#lightbox)
+3. Next, you can select **Total tasks** for the user Jane Smith to view the total number of tasks created and their statuses. In this example, there are three total tasks assigned to the user Jane Smith.[![Screenshot of workflow total task summary.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/total-tasks.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/total-tasks.png#lightbox)
+4. To add an extra layer of granularity, you can select **Failed tasks** for the user Jeff Smith to view the total number of failed tasks assigned to the user Jeff Smith. [![Screenshot of workflow failed tasks.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/failed-tasks.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/failed-tasks.png#lightbox)
+5. Similarly, you can select **Unprocessed tasks** for the user Jeff Smith to view the total number of unprocessed or canceled tasks assigned to the user Jeff Smith. [![Screenshot of workflow unprocessed tasks summary.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/canceled-tasks.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/canceled-tasks.png#lightbox)
 
 ## Enable the workflow schedule
 
 After running your workflow on-demand and checking that everything is working fine, you might want to enable the workflow schedule. To enable the workflow schedule, you select the **Enable Schedule** checkbox on the Properties page.
 
-[![Screenshot of enabling workflow schedule.](media/tutorial-lifecycle-workflows/enable-schedule.png)](media/tutorial-lifecycle-workflows/enable-schedule.png#lightbox)
+[![Screenshot of enabling workflow schedule.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/enable-schedule.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/enable-schedule.png#lightbox)

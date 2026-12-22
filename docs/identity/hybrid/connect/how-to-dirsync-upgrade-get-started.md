@@ -39,7 +39,7 @@ Microsoft Entra Connect is the successor of DirSync. In this article, learn how 
 
 DirSync and Azure AD Sync aren't supported and no longer work. If you're still using DirSync or Azure AD Sync, you *must* upgrade to Microsoft Entra Connect to resume your sync process.
 
-Before you start installing Microsoft Entra Connect, make sure you [download Microsoft Entra Connect](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted) and complete the prerequisite steps described in [Microsoft Entra Connect: Hardware and prerequisites](how-to-connect-install-prerequisites). Pay special attention to the following requirements for Microsoft Entra Connect because they're different from DirSync:
+Before you start installing Microsoft Entra Connect, make sure you [download Microsoft Entra Connect](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted) and complete the prerequisite steps described in [Microsoft Entra Connect: Hardware and prerequisites](how-to-connect-install-prerequisites.md). Pay special attention to the following requirements for Microsoft Entra Connect because they're different from DirSync:
 
 - **Required versions of .NET and PowerShell**: Newer versions that what are required for DirSync must be on the server for Microsoft Entra Connect.
 - **Proxy server configuration**: If you use a proxy server to reach the internet, this setting must be configured before you upgrade. DirSync always used the proxy server that was configured for the user who installed it, but Microsoft Entra Connect uses machine settings instead.
@@ -85,9 +85,9 @@ The following change can't be upgraded. If you have this configuration, the upgr
 
 - Unsupported DirSync changes, for example, removed attributes and using a custom extension DLL
 
-    ![Screenshot that shows that the upgrade is blocked because of DirSync configurations.](media/how-to-dirsync-upgrade-get-started/analysisblocked.png)
+    ![Screenshot that shows that the upgrade is blocked because of DirSync configurations.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-dirsync-upgrade-get-started/analysisblocked.png)
 
-    In unsupported upgrade scenarios, we recommend that you install a new Microsoft Entra Connect server in [staging mode](how-to-connect-sync-staging-server) and verify the old DirSync and new Microsoft Entra Connect configurations. Reapply any changes by using custom configuration as described in [Microsoft Entra Connect Sync custom configuration](how-to-connect-sync-whatis).
+    In unsupported upgrade scenarios, we recommend that you install a new Microsoft Entra Connect server in [staging mode](how-to-connect-sync-staging-server.md) and verify the old DirSync and new Microsoft Entra Connect configurations. Reapply any changes by using custom configuration as described in [Microsoft Entra Connect Sync custom configuration](how-to-connect-sync-whatis.md).
 
 The passwords that DirSync uses for the service accounts can't be retrieved and they aren't migrated. These passwords are reset during the upgrade.
 
@@ -114,38 +114,38 @@ To do an in-place upgrade:
 1. Open the Microsoft Entra Connect installer (an MSI file).
 2. Review and agree to the license terms and privacy notice.
 
-    ![Screenshot that shows the Welcome to Microsoft Entra Connect page.](media/how-to-dirsync-upgrade-get-started/welcome.png)
+    ![Screenshot that shows the Welcome to Microsoft Entra Connect page.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-dirsync-upgrade-get-started/welcome.png)
 3. Select **Next** to begin analysis of your existing DirSync installation.
 
-    ![Screenshot that shows Microsoft Entra Connect when it's analyzing an existing DirSync installation.](media/how-to-dirsync-upgrade-get-started/analyze.png)
+    ![Screenshot that shows Microsoft Entra Connect when it's analyzing an existing DirSync installation.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-dirsync-upgrade-get-started/analyze.png)
 4. When the analysis is finished, recommendations for how to proceed are shown.
 
     - If you use SQL Server Express and have fewer than 50,000 objects, this page is shown:
 
-        ![Screenshot that shows the analysis completed and you're ready to upgrade from DirSync.](media/how-to-dirsync-upgrade-get-started/analysisready.png)
+        ![Screenshot that shows the analysis completed and you're ready to upgrade from DirSync.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-dirsync-upgrade-get-started/analysisready.png)
     - If you use a full version of SQL Server for DirSync, this page is shown:
 
-        ![Screenshot that shows the existing SQL database server that's being used.](media/how-to-dirsync-upgrade-get-started/analysisreadyfullsql.png)
+        ![Screenshot that shows the existing SQL database server that's being used.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-dirsync-upgrade-get-started/analysisreadyfullsql.png)
 
         Information about the existing SQL Server database server being the one that DirSync is using is shown. Make adjustments if needed. Select **Next** to continue the installation.
     - If you have 50,000 or more objects, this page is shown:
 
-        ![Screenshot that shows the page you see when you have 50,000 or more objects to upgrade.](media/how-to-dirsync-upgrade-get-started/analysisrecommendparallel.png)
+        ![Screenshot that shows the page you see when you have 50,000 or more objects to upgrade.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-dirsync-upgrade-get-started/analysisrecommendparallel.png)
 
         To proceed with an in-place upgrade, select the **Continue upgrading DirSync on this computer** checkbox.
 
         To do a parallel deployment, export the DirSync configuration settings and move the configuration to the new server.
 5. Enter the password for the account you currently use to connect to Microsoft Entra ID. This must be the account that DirSync uses.
 
-    ![Screenshot that shows where you enter your Microsoft Entra credentials.](media/how-to-dirsync-upgrade-get-started/connecttoazuread.png)
+    ![Screenshot that shows where you enter your Microsoft Entra credentials.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-dirsync-upgrade-get-started/connecttoazuread.png)
 
-    If an error message appears or if you have problems with connectivity, see [Troubleshoot connectivity problems](tshoot-connect-connectivity).
+    If an error message appears or if you have problems with connectivity, see [Troubleshoot connectivity problems](tshoot-connect-connectivity.md).
 6. Enter an Enterprise Admins account for Active Directory Domain Services (AD DS).
 
-    ![Screenshot that shows where you enter your AD DS credentials.](media/how-to-dirsync-upgrade-get-started/connecttoadds.png)
+    ![Screenshot that shows where you enter your AD DS credentials.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-dirsync-upgrade-get-started/connecttoadds.png)
 7. You're now ready to configure. When you select **Upgrade**, DirSync is uninstalled and Microsoft Entra Connect is configured and begins syncing.
 
-    ![Screenshot that shows the Ready to configure page.](media/how-to-dirsync-upgrade-get-started/readytoconfigure.png)
+    ![Screenshot that shows the Ready to configure page.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-dirsync-upgrade-get-started/readytoconfigure.png)
 8. When installation is finished, sign out of Windows and then sign in again before you use Synchronization Service Manager or Synchronization Rule Editor, or before you try to make any other configuration changes.
 
 ## Parallel deployment
@@ -160,7 +160,7 @@ If you have 50,000 or more objects, the Microsoft Entra Connect installation wiz
 
 A page similar to the following example appears:
 
-![Screenshot that shows that the analysis is complete and the Export settings button.](media/how-to-dirsync-upgrade-get-started/analysisrecommendparallel.png)
+![Screenshot that shows that the analysis is complete and the Export settings button.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-dirsync-upgrade-get-started/analysisrecommendparallel.png)
 
 If you want to proceed with parallel deployment, complete the following steps:
 
@@ -180,7 +180,7 @@ If you have fewer than 50,000 objects, but you still want to do a parallel deplo
     `AzureADConnect.exe /ForceExport`
 5. Select **Export settings**. When you install Microsoft Entra Connect on a separate server, these settings are migrated from your current DirSync instance to your new Microsoft Entra Connect installation.
 
-    ![Screenshot that shows the Export settings option for migrating your settings to the new Microsoft Entra Connect installation.](media/how-to-dirsync-upgrade-get-started/forceexport.png)
+    ![Screenshot that shows the Export settings option for migrating your settings to the new Microsoft Entra Connect installation.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-dirsync-upgrade-get-started/forceexport.png)
 
 After your settings are successfully exported, you can exit the Microsoft Entra Connect wizard on the DirSync server. Continue with the next step to install Microsoft Entra Connect on a separate server.
 
@@ -197,7 +197,7 @@ When you install Microsoft Entra Connect on a new server, the assumption is that
 
     The Microsoft Entra Connect installation wizard starts and the following page appears:
 
-    ![Screenshot that shows where to import the settings file when you upgrade.](media/how-to-dirsync-upgrade-get-started/importsettings.png)
+    ![Screenshot that shows where to import the settings file when you upgrade.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-dirsync-upgrade-get-started/importsettings.png)
 5. Select the settings file that you exported from your DirSync installation.
 6. Configure any advanced options, including:
 
@@ -207,15 +207,15 @@ When you install Microsoft Entra Connect on a new server, the assumption is that
 
     The following figure shows other options that are on this page:
 
-    ![Screenshot that shows the advance configuration options for upgrading from DirSync.](media/how-to-dirsync-upgrade-get-started/advancedsettings.png)
+    ![Screenshot that shows the advance configuration options for upgrading from DirSync.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-dirsync-upgrade-get-started/advancedsettings.png)
 7. Select **Next**.
-8. In **Ready to configure**, leave the **Start the synchronization process as soon as the configuration completes** option selected. The server is now in [staging mode](how-to-connect-sync-staging-server), so changes aren't exported to Microsoft Entra ID.
+8. In **Ready to configure**, leave the **Start the synchronization process as soon as the configuration completes** option selected. The server is now in [staging mode](how-to-connect-sync-staging-server.md), so changes aren't exported to Microsoft Entra ID.
 9. Select **Install**.
 10. When installation is finished, sign out of Windows and then sign in again before you use Synchronization Service Manager or Synchronization Rule Editor, or before try to make any other configuration changes.
 
 Note
 
-At this point, sync between on-premises Windows Server Active Directory (Windows Server AD) and Microsoft Entra ID begins, but no changes are exported to Microsoft Entra ID. Only one sync tool at a time can actively export changes. This state is called [staging mode](how-to-connect-sync-staging-server).
+At this point, sync between on-premises Windows Server Active Directory (Windows Server AD) and Microsoft Entra ID begins, but no changes are exported to Microsoft Entra ID. Only one sync tool at a time can actively export changes. This state is called [staging mode](how-to-connect-sync-staging-server.md).
 
 ### Verify that Microsoft Entra Connect is ready to begin sync
 
@@ -228,11 +228,11 @@ In the application, go to the **Operations** tab. On this tab, confirm that the 
 - **Full Synchronization** on the Windows Server AD connector
 - **Full Synchronization** on the Microsoft Entra connector
 
-![Screenshot that shows import and sync completed in Connector Operations.](media/how-to-dirsync-upgrade-get-started/importsynccompleted.png)
+![Screenshot that shows import and sync completed in Connector Operations.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-dirsync-upgrade-get-started/importsynccompleted.png)
 
 Review the results from these operations, and ensure that there are no errors.
 
-If you want to see and inspect the changes that are about to be exported to Microsoft Entra ID, review how to [verify the configuration in staging mode](how-to-connect-sync-staging-server). Make required configuration changes until you don't see anything unexpected.
+If you want to see and inspect the changes that are about to be exported to Microsoft Entra ID, review how to [verify the configuration in staging mode](how-to-connect-sync-staging-server.md). Make required configuration changes until you don't see anything unexpected.
 
 You're ready to switch from DirSync to Microsoft Entra ID when you've completed these steps and are confident with the results.
 
@@ -256,7 +256,7 @@ After installation, reopen Microsoft Entra Connect to make more configuration ch
 1. In **Additional tasks**, select **Configure staging mode**.
 2. In **Configure staging mode**, turn off staging by clearing the **Enabled staging mode** checkbox.
 
-    ![Screenshot that shows the option to enable staging mode.](media/how-to-dirsync-upgrade-get-started/configurestaging.png)
+    ![Screenshot that shows the option to enable staging mode.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-dirsync-upgrade-get-started/configurestaging.png)
 3. Select **Next**.
 4. On the confirmation page, select **Install**.
 

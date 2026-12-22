@@ -50,7 +50,7 @@ Agent traffic forwarding applies to multiple traffic types, including:
 
 Once agent traffic is forwarded to Global Secure Access, you can apply security policies to the traffic. The service evaluates agent traffic against your configured security policies, similar to how it evaluates user traffic.
 
-![Diagram showing agent traffic flowing through Global Secure Access to protected resources.](media/concept-secure-web-ai-gateway-agents/agent-traffic-flow.png)
+![Diagram showing agent traffic flowing through Global Secure Access to protected resources.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-secure-web-ai-gateway-agents/agent-traffic-flow.png)
 
 ## Security policies for agents
 
@@ -60,6 +60,6 @@ Security policies for agents are configured using the baseline profile in Global
 
 Microsoft Entra Agent ID is a product within Microsoft Entra that provides the platform for creating and managing agent identities and agent identity blueprints. Agent ID is available for all Microsoft Entra customers.
 
-[Microsoft Agent 365](/en-us/microsoft-agent-365/overview) enables agents to operate across Microsoft 365 services and enterprise workflows, which requires a **Microsoft Agent 365** license for each user. For pricing details, see [Microsoft Agent 365 plans and pricing](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing).
+[Microsoft Agent 365](https://learn.microsoft.com/en-us/microsoft-agent-365/overview) enables agents to operate across Microsoft 365 services and enterprise workflows, which requires a **Microsoft Agent 365** license for each user. For pricing details, see [Microsoft Agent 365 plans and pricing](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing).
 
 Extending Microsoft security features to agents requires Microsoft 365 E7. Agent 365 is included with Microsoft 365 E7 and is available as an add-on to Microsoft E5/A5/Business Premium (or Microsoft Defender Suite + Microsoft Purview Suite). See our latest [Agent 365 product terms for more details](https://www.microsoft.com/licensing/terms/productoffering/Agent365/EAEAS#clause-2755-h3-1).

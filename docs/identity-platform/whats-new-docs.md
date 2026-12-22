@@ -38,14 +38,14 @@ Welcome to what's new in the Microsoft identity platform documentation. This art
 
 ### Updated articles
 
-- [Tutorial: Set up an ASP.NET Core web app that authenticates users](tutorial-web-app-dotnet-prepare-app) - The update improved content clarity.
-- [Tutorial: Sign-in users to a Python Flask web app by using Microsoft identity platform](tutorial-web-app-python-flask-sign-in-out) - The update improved content clarity.
+- [Tutorial: Set up an ASP.NET Core web app that authenticates users](tutorial-web-app-dotnet-prepare-app.md) - The update improved content clarity.
+- [Tutorial: Sign-in users to a Python Flask web app by using Microsoft identity platform](tutorial-web-app-python-flask-sign-in-out.md) - The update improved content clarity.
 
 ## November 2025
 
 ### New articles
 
-- [Content Security Policy overview for Microsoft Entra ID](content-security-policy)
+- [Content Security Policy overview for Microsoft Entra ID](content-security-policy.md)
 
 ## October 2025
 

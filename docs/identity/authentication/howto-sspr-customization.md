@@ -39,7 +39,7 @@ Self-service password reset (SSPR) gives users in Microsoft Entra ID the ability
 
 To improve the SSPR experience for users, you can customize the look and feel of the password reset page, email notifications, or sign-in pages. Customization options help to make it clear to users that they're in the right place and give them confidence that they're accessing company resources.
 
-This article shows you how to customize the SSPR e-mail link for users, company branding, and the Active Directory Federation Services (AD FS) sign-in page link. Anyone who is assigned the [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) role can customize most of these options.
+This article shows you how to customize the SSPR e-mail link for users, company branding, and the Active Directory Federation Services (AD FS) sign-in page link. Anyone who is assigned the [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) role can customize most of these options.
 
 ## Customize the Contact your administrator link
 
@@ -47,7 +47,7 @@ To help users reach out for assistance with SSPR, a **Contact your administrator
 
 - If this contact link is left in the default state, an email is sent to your administrators and asks them to help in changing the user's password. The following sample e-mail shows this default e-mail message:
 
-    ![Screenshot that shows a sample request to reset email sent to an administrator.](media/howto-sspr-customization/sspr-contact-admin.png)
+    ![Screenshot that shows a sample request to reset email sent to an administrator.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-sspr-customization/sspr-contact-admin.png)
 - If this contact link is customized, it sends the user to a webpage or sends an email to the address specified by the administrator for assistance.
 
     - If you customize this link, we recommend that you set it to something that users are already familiar with for support.
@@ -66,7 +66,7 @@ The default contact email is sent to recipients in the following order:
 
 In all cases, a maximum of 100 recipients are notified.
 
-To find out more about the different administrator roles and how to assign them, see [Assign administrator roles in Microsoft Entra ID](../role-based-access-control/permissions-reference).
+To find out more about the different administrator roles and how to assign them, see [Assign administrator roles in Microsoft Entra ID](../role-based-access-control/permissions-reference.md).
 
 ### Disable Contact your administrator emails
 
@@ -77,7 +77,7 @@ If your organization doesn't want to notify administrators about password reset 
 
 ## Customize the sign-in page and access panel
 
-You can customize the sign-in page, for example, to add a logo that appears along with the image that fits your company branding. For more information on how to configure company branding, see [Add company branding to your sign-in page in Microsoft Entra ID](../../fundamentals/how-to-customize-branding).
+You can customize the sign-in page, for example, to add a logo that appears along with the image that fits your company branding. For more information on how to configure company branding, see [Add company branding to your sign-in page in Microsoft Entra ID](../../fundamentals/how-to-customize-branding.md).
 
 The graphics that you choose appear in the following circumstances:
 
@@ -98,7 +98,7 @@ Important
 
 Microsoft recommends that you use roles with the fewest permissions. This practice helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios or when you can't use an existing role.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator).
 2. Browse to **Entra ID** &gt; **Overview** &gt; **Properties**.
 3. Update the name.
 4. Select **Save**.
@@ -110,7 +110,7 @@ This organization name option is the most visible in automated emails, as in the
 
 ## Customize the AD FS sign-in page
 
-If you use AD FS for user sign-in events, you can add a link to the sign-in page by using the guidance in the article to [Add a sign-in page description](/en-us/windows-server/identity/ad-fs/operations/add-sign-in-page-description).
+If you use AD FS for user sign-in events, you can add a link to the sign-in page by using the guidance in the article to [Add a sign-in page description](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/add-sign-in-page-description).
 
 Provide users with a link to the page for them to enter the SSPR workflow, such as `https://passwordreset.microsoftonline.com`. To add a link to the AD FS sign-in page, use the following command on your AD FS server:
 

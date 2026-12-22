@@ -38,19 +38,19 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 When administrators create Conditional Access policies, the ability to target or exclude specific devices in their environment is a common task. The condition filter for devices gives administrators the ability to target specific devices. Administrators can use supported operators and properties for device filters along side the other available assignment conditions in your Conditional Access policies.
 
-![Creating a filter for device in Conditional Access policy conditions](media/concept-condition-filters-for-devices/create-filter-for-devices-condition.png)
+![Creating a filter for device in Conditional Access policy conditions](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-condition-filters-for-devices/create-filter-for-devices-condition.png)
 
 ## Common scenarios
 
 There are multiple scenarios that organizations can now enable using filter for devices condition. The following scenarios provide examples of how to use this new condition.
 
 - **Restrict access to privileged resources**. For this example, let's say you want to allow access to Windows Azure Service Management API from a user who:
-    - Is assigned a [privileged role](../role-based-access-control/permissions-reference).
+    - Is assigned a [privileged role](../role-based-access-control/permissions-reference.md).
     - Completed multifactor authentication.
-    - Is on a device that is [privileged or secure admin workstations](/en-us/security/compass/privileged-access-devices) and attested as compliant.
+    - Is on a device that is [privileged or secure admin workstations](https://learn.microsoft.com/en-us/security/compass/privileged-access-devices) and attested as compliant.
     - For this scenario, organizations would create two Conditional Access policies:
         - Policy 1: All users with an administrator role, accessing the Windows Azure Service Management API cloud app, and for Access controls, Grant access, but require multifactor authentication and require device to be marked as compliant.
-        - Policy 2: All users with an administrator, accessing the Windows Azure Service Management API cloud app, excluding a filter for devices using rule expression device.extensionAttribute1 equals SAW and for Access controls, Block. Learn how to [update extensionAttributes on a Microsoft Entra device object](/en-us/graph/api/device-update?view=graph-rest-1.0&amp;tabs=http&amp;preserve-view=true).
+        - Policy 2: All users with an administrator, accessing the Windows Azure Service Management API cloud app, excluding a filter for devices using rule expression device.extensionAttribute1 equals SAW and for Access controls, Block. Learn how to [update extensionAttributes on a Microsoft Entra device object](https://learn.microsoft.com/en-us/graph/api/device-update?view=graph-rest-1.0&tabs=http&preserve-view=true).
 - **Block access to organization resources from devices running an unsupported Operating System**. For this example, let's say you want to block access to resources from Windows OS version older than Windows 10. For this scenario, organizations would create the following Conditional Access policy:
     - All users accessing all resources, excluding those with devices where the rule expression `device.operatingSystem == 'Windows'` and `device.operatingSystemVersion startsWith '10.0'` applies, should be blocked by Access controls.
 - **Do not require multifactor authentication for specific accounts on specific devices**. For this example, let's say you want to not require multifactor authentication when using service accounts on specific devices like Teams Phones or Surface Hub devices. For this scenario, organizations would create the following two Conditional Access policies:
@@ -69,7 +69,7 @@ The following steps help create two Conditional Access policies to support the f
 
 Policy 1: All users with an administrator role, accessing the Windows Azure Service Management API cloud app, and for Access controls, Grant access, but require multifactor authentication and require device to be marked as compliant.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Give your policy a name. We recommend that organizations create a meaningful standard for the names of their policies.
@@ -78,7 +78,7 @@ Policy 1: All users with an administrator role, accessing the Windows Azure Serv
 
         Warning
 
-        Conditional Access policies support built-in roles. Conditional Access policies are not enforced for other role types including [administrative unit-scoped](../role-based-access-control/manage-roles-portal) or [custom roles](../role-based-access-control/custom-create).
+        Conditional Access policies support built-in roles. Conditional Access policies are not enforced for other role types including [administrative unit-scoped](../role-based-access-control/manage-roles-portal.md) or [custom roles](../role-based-access-control/custom-create.md).
     2. Under **Exclude**, select **Users and groups** and choose your organization's emergency access or break-glass accounts.
     3. Select **Done**.
 6. Under **Target resources** &gt; **Resources (formerly cloud apps)** &gt; **Include** &gt; **Select resources**, choose **Windows Azure Service Management API**, and select **Select**.
@@ -95,7 +95,7 @@ Policy 2: All users with an administrator role, accessing the Windows Azure Serv
 
         Warning
 
-        Conditional Access policies support built-in roles. Conditional Access policies are not enforced for other role types including [administrative unit-scoped](../role-based-access-control/manage-roles-portal) or [custom roles](../role-based-access-control/custom-create).
+        Conditional Access policies support built-in roles. Conditional Access policies are not enforced for other role types including [administrative unit-scoped](../role-based-access-control/manage-roles-portal.md) or [custom roles](../role-based-access-control/custom-create.md).
     2. Under **Exclude**, select **Users and groups** and choose your organization's emergency access or break-glass accounts.
     3. Select **Done**.
 4. Under **Target resources** &gt; **Resources (formerly cloud apps)** &gt; **Include** &gt; **Select resources**, choose **Windows Azure Service Management API**, and select **Select**.
@@ -114,11 +114,11 @@ Policies that require compliant devices may prompt users on Mac, iOS, and Androi
 
 ### Setting attribute values
 
-Setting extension attributes is made possible through the Microsoft Graph API. For more information about setting device attributes, see the article [Update device](/en-us/graph/api/device-update?tabs=http#example-2--write-extensionattributes-on-a-device).
+Setting extension attributes is made possible through the Microsoft Graph API. For more information about setting device attributes, see the article [Update device](https://learn.microsoft.com/en-us/graph/api/device-update?tabs=http#example-2--write-extensionattributes-on-a-device).
 
 ### Filter for devices Graph API
 
-The filter for devices API is available in Microsoft Graph v1.0 endpoint and can be accessed using the endpoint `https://graph.microsoft.com/v1.0/identity/conditionalaccess/policies/`. You can configure a filter for devices when creating a new Conditional Access policy or you can update an existing policy to configure the filter for devices condition. To update an existing policy, you can do a patch call on the Microsoft Graph v1.0 endpoint by appending the policy ID of an existing policy and executing the following request body. The example here shows configuring a filter for devices condition excluding devices that aren't marked as SAW devices. The rule syntax can consist of more than one single expression. To learn more about the syntax, see [rules for dynamic membership groups for groups in Microsoft Entra ID](../users/groups-dynamic-membership).
+The filter for devices API is available in Microsoft Graph v1.0 endpoint and can be accessed using the endpoint `https://graph.microsoft.com/v1.0/identity/conditionalaccess/policies/`. You can configure a filter for devices when creating a new Conditional Access policy or you can update an existing policy to configure the filter for devices condition. To update an existing policy, you can do a patch call on the Microsoft Graph v1.0 endpoint by appending the policy ID of an existing policy and executing the following request body. The example here shows configuring a filter for devices condition excluding devices that aren't marked as SAW devices. The rule syntax can consist of more than one single expression. To learn more about the syntax, see [rules for dynamic membership groups for groups in Microsoft Entra ID](../users/groups-dynamic-membership.md).
 
 ```json
 {

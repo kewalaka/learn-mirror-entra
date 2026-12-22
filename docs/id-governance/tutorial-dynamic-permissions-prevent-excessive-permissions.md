@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra ID Governance dynamic permissions helps organizations ensure least privilege for permissions assigned to identities in their applications. During preview, it evaluates privilege levels and separation of duties conflicts to identify agents with powerful permissions and combinations of access that violate your organization's rules.
 
-In this tutorial, you connect Snowflake, enable permission remediation for a catalog, and review detections and planned remediation actions for Snowflake agent identities. For more information, see [What is dynamic permissions?](dynamic-permissions-overview).
+In this tutorial, you connect Snowflake, enable permission remediation for a catalog, and review detections and planned remediation actions for Snowflake agent identities. For more information, see [What is dynamic permissions?](dynamic-permissions-overview.md).
 
 During preview, dynamic permissions assesses excessive access for Snowflake users with `TYPE = SERVICE_AGENT`. For more information, see the user `TYPE` property in [Snowflake's CREATE USER reference](https://docs.snowflake.com/en/sql-reference/sql/create-user#optional-object-properties-objectproperties).
 
@@ -52,12 +52,12 @@ In this tutorial, you:
 
 - A Snowflake account. Microsoft recommends piloting dynamic permissions with a non-production Snowflake account during preview.
 - Access to a Snowflake user with the `ACCOUNTADMIN` role.
-- A catalog in Microsoft Entra ID Governance. If you don't have one, [create a catalog](entitlement-management-catalog-create).
+- A catalog in Microsoft Entra ID Governance. If you don't have one, [create a catalog](entitlement-management-catalog-create.md).
 - A **Snowflake**enterprise application added from the Microsoft Entra application gallery. Use the gallery application, not a custom non-gallery application.
-    - Be an owner of the existing application, or [add a new Snowflake gallery application](../identity/saas-apps/snowflake-tutorial#add-snowflake-from-the-gallery) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
-- Access to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+    - Be an owner of the existing application, or [add a new Snowflake gallery application](../identity/saas-apps/snowflake-tutorial.md#add-snowflake-from-the-gallery) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
+- Access to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
-Typically, you'll use a Snowflake application already integrated with Microsoft Entra ID for single sign-on (SSO) and System for Cross-domain Identity Management (SCIM) provisioning. However, neither integration is required for this tutorial. You can add a new Snowflake gallery application without configuring SSO or SCIM. For integration guidance, see [Configure single sign-on for Snowflake](../identity/saas-apps/snowflake-tutorial) and [Configure automatic user provisioning for Snowflake](../identity/saas-apps/snowflake-provisioning-tutorial).
+Typically, you'll use a Snowflake application already integrated with Microsoft Entra ID for single sign-on (SSO) and System for Cross-domain Identity Management (SCIM) provisioning. However, neither integration is required for this tutorial. You can add a new Snowflake gallery application without configuring SSO or SCIM. For integration guidance, see [Configure single sign-on for Snowflake](../identity/saas-apps/snowflake-tutorial.md) and [Configure automatic user provisioning for Snowflake](../identity/saas-apps/snowflake-provisioning-tutorial.md).
 
 Dynamic permissions is in preview and capabilities are subject to change. Licensing requirements for dynamic permissions have not yet been announced. During preview, dynamic permissions for agent identities requires one of the following license plans:
 
@@ -158,7 +158,7 @@ Microsoft is developing a capability to approve exceptions for individual detect
 2. Browse to **ID Governance** &gt; **Dynamic permissions (preview)**.
 3. Select **Resources**, and then select **Enable dynamic permissions**.
 
-    [![Screenshot of the Dynamic permissions Resources page with the Enable dynamic permissions button highlighted.](media/dynamic-permissions-manage-catalog-settings/enable-dynamic-permissions.png)](media/dynamic-permissions-manage-catalog-settings/enable-dynamic-permissions.png#lightbox)
+    [![Screenshot of the Dynamic permissions Resources page with the Enable dynamic permissions button highlighted.](https://learn.microsoft.com/en-us/entra/id-governance/media/dynamic-permissions-manage-catalog-settings/enable-dynamic-permissions.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/dynamic-permissions-manage-catalog-settings/enable-dynamic-permissions.png#lightbox)
 4. Select the catalog for which you want to enable permission remediation.
 5. Confirm the information, and set **Permission remediation** to **Enabled**.
 6. Select **Enable dynamic permissions**.
@@ -177,7 +177,7 @@ Continue with the catalog you selected in the previous section. If the Snowflake
 
 Configure the discovery connection and enable permission remediation for the Snowflake application in your catalog. The following steps apply when **Discovery connection** shows **Not configured**.
 
-For details about the data collected from Snowflake, see [Data collection for dynamic permissions](dynamic-permissions-data-collection).
+For details about the data collected from Snowflake, see [Data collection for dynamic permissions](dynamic-permissions-data-collection.md).
 
 Note
 
@@ -186,17 +186,17 @@ If you already provided the discovery and identity governance connectivity infor
 1. On the **Resources** page in **Dynamic permissions (preview)**, select the checkbox next to your Snowflake application. Don't select the application name.
 2. Select **Configure permission remediation** at the top of the page.
 
-    [![Screenshot of the selected Snowflake resource with the Configure permission remediation action highlighted.](media/tutorial-dynamic-permissions-prevent-excessive-permissions/configure-snowflake-permission-remediation.png)](media/tutorial-dynamic-permissions-prevent-excessive-permissions/configure-snowflake-permission-remediation.png#lightbox)
+    [![Screenshot of the selected Snowflake resource with the Configure permission remediation action highlighted.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-dynamic-permissions-prevent-excessive-permissions/configure-snowflake-permission-remediation.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-dynamic-permissions-prevent-excessive-permissions/configure-snowflake-permission-remediation.png#lightbox)
 3. Under **Discovery connection**, select **Configure**.
 
-    [![Screenshot of permission remediation prerequisites with Configure highlighted beside the unconfigured discovery connection.](media/tutorial-dynamic-permissions-prevent-excessive-permissions/configure-discovery-connection-action.png)](media/tutorial-dynamic-permissions-prevent-excessive-permissions/configure-discovery-connection-action.png#lightbox)
+    [![Screenshot of permission remediation prerequisites with Configure highlighted beside the unconfigured discovery connection.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-dynamic-permissions-prevent-excessive-permissions/configure-discovery-connection-action.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-dynamic-permissions-prevent-excessive-permissions/configure-discovery-connection-action.png#lightbox)
 4. Enter the following connection information:
 
     - Your Snowflake tenant URL in the format `https://<organization-name>-<account-name>.snowflakecomputing.com`. In Snowsight, open **View account details** and copy **Account/Server URL**. For details, see [Find your Snowflake account identifier](https://docs.snowflake.com/en/user-guide/admin-account-identifier#finding-the-organization-and-account-name-for-an-account).
     - The API token generated when you prepared your Snowflake account for discovery.
     - The same Snowflake warehouse you specified in the script in Prepare your Snowflake account for discovery.
 
-    [![Screenshot of Snowflake discovery and identity governance connectivity settings with Tenant URL, API token, and Warehouse fields.](media/tutorial-dynamic-permissions-prevent-excessive-permissions/configure-snowflake-discovery-connection.png)](media/tutorial-dynamic-permissions-prevent-excessive-permissions/configure-snowflake-discovery-connection.png#lightbox)
+    [![Screenshot of Snowflake discovery and identity governance connectivity settings with Tenant URL, API token, and Warehouse fields.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-dynamic-permissions-prevent-excessive-permissions/configure-snowflake-discovery-connection.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-dynamic-permissions-prevent-excessive-permissions/configure-snowflake-discovery-connection.png#lightbox)
 5. Select **Save**.
 6. Select **X** to close the connection configuration window and return to **Configure permission remediation**.
 7. Select **Next**.
@@ -214,7 +214,7 @@ After configuring permission remediation, return to the **Resources** page in **
 2. Select **Provisioning**.
 3. Select **Discover identities**.
 
-    [![Screenshot of the Snowflake enterprise application with Discover identities highlighted in the left navigation and toolbar.](media/tutorial-dynamic-permissions-prevent-excessive-permissions/discover-snowflake-identities.png)](media/tutorial-dynamic-permissions-prevent-excessive-permissions/discover-snowflake-identities.png#lightbox)
+    [![Screenshot of the Snowflake enterprise application with Discover identities highlighted in the left navigation and toolbar.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-dynamic-permissions-prevent-excessive-permissions/discover-snowflake-identities.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-dynamic-permissions-prevent-excessive-permissions/discover-snowflake-identities.png#lightbox)
 4. On the **Discover identities** page, select **Discover identities** to start discovery.
 
 Note
@@ -223,7 +223,7 @@ Discovery starts immediately and then runs every 24 hours to refresh the data. T
 
 ## Add separation of duties rules for Snowflake (optional)
 
-If you want to add separation of duties rules for Snowflake, follow [Import separation of duties rules](dynamic-permissions-manage-separation-duties#import-separation-of-duties-rules). Then return to this tutorial to see the resulting detections and remediations.
+If you want to add separation of duties rules for Snowflake, follow [Import separation of duties rules](dynamic-permissions-manage-separation-duties.md#import-separation-of-duties-rules). Then return to this tutorial to see the resulting detections and remediations.
 
 ## View detections and remediations
 
@@ -235,4 +235,4 @@ You can see the resulting detected non-human identities which triggered a rule f
 4. Select the catalog you used in this tutorial. If another catalog is already selected, select **Change catalog**, and then select your catalog.
 5. The detections are shown for an identity in a resource. Select an identity to view the detection details, including the planned remediation action and remediation status.
 
-    [![Screenshot of the Detections page showing an identity's risk categories, resource, and remediation status.](media/dynamic-permissions-review-detections-remediations/view-detections.png)](media/dynamic-permissions-review-detections-remediations/view-detections-expanded.png#lightbox)
+    [![Screenshot of the Detections page showing an identity's risk categories, resource, and remediation status.](https://learn.microsoft.com/en-us/entra/id-governance/media/dynamic-permissions-review-detections-remediations/view-detections.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/dynamic-permissions-review-detections-remediations/view-detections-expanded.png#lightbox)

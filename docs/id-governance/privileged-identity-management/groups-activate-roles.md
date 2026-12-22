@@ -61,7 +61,7 @@ PIM will try to deactivate user B's ownership for up to 30 days. If another acti
 
 ## Activate group membership or ownership in My Access portal
 
-Use [**Roles**](https://aka.ms/pim/roles) under **My Access** in the [My Access portal](../my-access-portal-overview) to activate your eligible group membership or ownership.
+Use [**Roles**](https://aka.ms/pim/roles) under **My Access** in the [My Access portal](../my-access-portal-overview.md) to activate your eligible group membership or ownership.
 
 Group membership and ownership activation through the My Access portal is in preview. You activate an existing eligible assignment to obtain temporary membership or ownership for your signed-in identity.
 
@@ -69,11 +69,11 @@ Group membership and ownership activation through the My Access portal is in pre
 2. Under **My Access**, select [**Roles**](https://aka.ms/pim/roles), and then select **Groups**.
 3. Find the group and select the eligible membership or ownership assignment you need for your task.
 
-    [![Screenshot of My Access Groups showing an eligible group membership assignment and its Activate action.](media/groups-activate-roles/my-access-groups.png)](media/groups-activate-roles/my-access-groups.png#lightbox)
+    [![Screenshot of My Access Groups showing an eligible group membership assignment and its Activate action.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/groups-activate-roles/my-access-groups.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/groups-activate-roles/my-access-groups.png#lightbox)
 4. Review the activation details and complete the activation requirements shown for your membership or ownership assignment.
 5. Select **Activate** to submit your activation request. If approval is required, wait for approval before using the group access.
 
-The ownership deactivation restriction also applies when you activate ownership through the [My Access portal](../my-access-portal-overview).
+The ownership deactivation restriction also applies when you activate ownership through the [My Access portal](../my-access-portal-overview.md).
 
 ## View and cancel a pending request in My Access
 
@@ -99,16 +99,16 @@ When you need to take on a group membership or ownership, you can request activa
     You might also use this [short link](https://aka.ms/pim) to open the **My roles** page directly.
 3. In the **Eligible assignments** blade, review the list of groups that you have eligible membership or ownership for.
 
-    [![Screenshot of the list of groups that you have eligible membership or ownership for.](media/pim-for-groups/pim-group-6.png)](media/pim-for-groups/pim-group-6.png#lightbox)
+    [![Screenshot of the list of groups that you have eligible membership or ownership for.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-6.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-6.png#lightbox)
 4. Select **Activate** for the eligible assignment you want to activate.
 5. Depending on the group’s setting, you might be asked to provide multifactor authentication or another form of credential.
 6. If necessary, specify a custom activation start time. The membership or ownership activates only after the selected time.
 7. Depending on the group’s setting, justification for activation might be required. If needed, provide the justification in the **Reason** box.
 
-    [![Screenshot of where to provide a justification in the Reason box.](media/pim-for-groups/pim-group-7.png)](media/pim-for-groups/pim-group-7.png#lightbox)
+    [![Screenshot of where to provide a justification in the Reason box.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-7.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-7.png#lightbox)
 8. Select **Activate**.
 
-If the [role requires approval](groups-approval-workflow) to activate, an Azure notification appears in the upper right corner of your browser informing you the request is pending approval.
+If the [role requires approval](groups-approval-workflow.md) to activate, an Azure notification appears in the upper right corner of your browser informing you the request is pending approval.
 
 ## View the status of your requests
 
@@ -118,14 +118,14 @@ You can view the status of your pending requests to activate. It's important whe
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **My requests** &gt; **Groups**.
 3. Review the list of requests.
 
-    [![Screenshot of where to review the list of requests.](media/pim-for-groups/pim-group-8.png)](media/pim-for-groups/pim-group-8.png#lightbox)
+    [![Screenshot of where to review the list of requests.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-8.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-8.png#lightbox)
 
 ## Cancel a pending request
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **My requests** &gt; **Groups**.
 
-    [![Screenshot of where to select the request you want to cancel.](media/pim-for-groups/pim-group-8.png)](media/pim-for-groups/pim-group-8.png#lightbox)
+    [![Screenshot of where to select the request you want to cancel.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-8.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-8.png#lightbox)
 3. For the request that you want to cancel, select **Cancel**.
 
 When you select **Cancel**, the request is canceled. To activate the role again, you have to submit a new request for activation.

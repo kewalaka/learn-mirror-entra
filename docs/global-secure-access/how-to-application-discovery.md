@@ -43,20 +43,20 @@ This article walks through how to use Application discovery to detect which appl
 
 ## Prerequisites
 
-- A Microsoft Entra tenant onboarded to [Microsoft Entra Private Access](concept-private-access).
-- A Microsoft Entra tenant configured with [Quick Access](how-to-configure-quick-access).
-- A device configured with the Global Secure Access client ([Windows](how-to-install-windows-client), [macOS](how-to-install-macos-client), [Android](how-to-install-android-client), [iOS](how-to-install-ios-client)).
+- A Microsoft Entra tenant onboarded to [Microsoft Entra Private Access](concept-private-access.md).
+- A Microsoft Entra tenant configured with [Quick Access](how-to-configure-quick-access.md).
+- A device configured with the Global Secure Access client ([Windows](how-to-install-windows-client.md), [macOS](how-to-install-macos-client.md), [Android](how-to-install-android-client.md), [iOS](how-to-install-ios-client.md)).
 
 Important
 
-Application discovery relies on traffic flowing through Quick Access. If Quick Access is not configured, or if no users have accessed applications through Quick Access, the **Application discovery** page displays no data. This empty state is expected behavior, not a product error. To populate the discovery table, [configure Quick Access](how-to-configure-quick-access) and ensure that users are actively accessing applications through it.
+Application discovery relies on traffic flowing through Quick Access. If Quick Access is not configured, or if no users have accessed applications through Quick Access, the **Application discovery** page displays no data. This empty state is expected behavior, not a product error. To populate the discovery table, [configure Quick Access](how-to-configure-quick-access.md) and ensure that users are actively accessing applications through it.
 
 ## Discover applications
 
-To view a list of all the application segments in Quick Access that users accessed via the Global Secure Access client in the last 30 days (if the table is empty, verify that [Quick Access is configured](how-to-configure-quick-access) and that users have generated traffic through it):
+To view a list of all the application segments in Quick Access that users accessed via the Global Secure Access client in the last 30 days (if the table is empty, verify that [Quick Access is configured](how-to-configure-quick-access.md) and that users have generated traffic through it):
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
-2. Browse to **Global Secure Access** &gt; **Applications** &gt; **Application discovery**. ![Screenshot of Application discovery screen.](media/how-to-application-discovery/application-discovery-default-view.png)
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+2. Browse to **Global Secure Access** &gt; **Applications** &gt; **Application discovery**. ![Screenshot of Application discovery screen.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-application-discovery/application-discovery-default-view.png)
 
 By default, the **Application discovery** view sorts application segments in descending order by number of users. The most used application segments appear at the top of the list, making them easier for the admin to find.
 
@@ -78,15 +78,15 @@ Each application segment includes the following columns:
 
 ## Review recommendations
 
-Microsoft Entra recommendations provide you with actionable guidance to improve your security posture. For Application discovery, recommendations help you identify which application segments to onboard as private applications. To learn more, see [What are Microsoft Entra recommendations?](../identity/monitoring-health/overview-recommendations).
+Microsoft Entra recommendations provide you with actionable guidance to improve your security posture. For Application discovery, recommendations help you identify which application segments to onboard as private applications. To learn more, see [What are Microsoft Entra recommendations?](../identity/monitoring-health/overview-recommendations.md).
 
 To access recommendations for Application discovery:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Browse to **Identity** &gt; **Overview**.
 3. Select the **Recommendations** tab.
-4. Select the recommendation for Application discovery: **Onboard new discovered application segments to enterprise applications**. ![Screenshot of the Recommendations tab, showing the recommendation to onboard new discovered application segments to enterprise applications.](media/how-to-application-discovery/recommendation-onboard-discovered.png)
-5. Review the recommendation details and follow the suggested **Action plan**. [![Screenshot of the impacted resources and the recommended action plan.](media/how-to-application-discovery/recommendation-action-plan.png)](media/how-to-application-discovery/recommendation-action-plan-expanded.png#lightbox)
+4. Select the recommendation for Application discovery: **Onboard new discovered application segments to enterprise applications**. ![Screenshot of the Recommendations tab, showing the recommendation to onboard new discovered application segments to enterprise applications.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-application-discovery/recommendation-onboard-discovered.png)
+5. Review the recommendation details and follow the suggested **Action plan**. [![Screenshot of the impacted resources and the recommended action plan.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-application-discovery/recommendation-action-plan.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-application-discovery/recommendation-action-plan-expanded.png#lightbox)
 
 Note
 
@@ -96,17 +96,17 @@ This feature is currently unavailable in Australia and Africa.
 
 Use Application discovery to create new Microsoft Entra ID applications based on the discovered application segments of the main table. To add an application segment to a new application:
 
-1. From the Application discovery list, choose one or more application segments that correspond to an application that you would like to create. ![Screenshot of the list of application segments with two segments selected.](media/how-to-application-discovery/select-application-segments.png)
+1. From the Application discovery list, choose one or more application segments that correspond to an application that you would like to create. ![Screenshot of the list of application segments with two segments selected.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-application-discovery/select-application-segments.png)
     1. Often, one application uses one application segment. For example:
         - A file server, such as: `filesrv.contoso.com`, TCP, 445.
         - A portal, such as: `internalportal.contoso.com`, TCP, 443.
     2. However, sometimes a single application uses several ports, protocols, or spans across multiple servers (FQDNs/IPs). In this case, you can choose several application segments and even add others manually. For example:
         - Publishing ADDS services in a specific AD site: `dc1.contoso.com` and `dc2.contoso.com`, TCP, 88, 135, 137, 138, 389, 445, 464, 636, 3268, 3269 and a fixed high port for Netlogon `dc1.contoso.com` and `dc2.contoso.com`, UDP, 88, 123, 389, 464.
-    3. For a list of ADDS ports, see [How to configure a firewall for Active Directory domains and trusts](/en-us/troubleshoot/windows-server/active-directory/config-firewall-for-ad-domains-and-trusts).
+    3. For a list of ADDS ports, see [How to configure a firewall for Active Directory domains and trusts](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/config-firewall-for-ad-domains-and-trusts).
 2. Select **Add to new application**. The **Create Global Secure Access application**screen opens, showing the selected application segments.
     1. Enter a **Name** for the application and select the corresponding **Connector Group**
     2. Add or delete application segments manually if needed.
-    3. Select **Save** to apply your changes. ![Screenshot of the Create Global Secure Access application screen with the Name field, Connector Group field, and Save button highlighted.](media/how-to-application-discovery/create-application.png)
+    3. Select **Save** to apply your changes. ![Screenshot of the Create Global Secure Access application screen with the Name field, Connector Group field, and Save button highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-application-discovery/create-application.png)
 3. Enable access for the appropriate users by adjusting the users and groups assigned to the new application.
     1. You should fine-tune the assignments *after* creating the application. This way, the list contains only groups of users who require access to the new application, according to the principle of least privilege.
     2. For enterprise applications:
@@ -132,15 +132,15 @@ You can use Application discovery to add application segments to an existing pri
 2. Select **Add to an existing application**.
 3. Choose the existing private application to which you would like to add the segments. The **Edit Global Secure Access application** screen opens, showing the properties of the existing application, the selected application segments (with status **Pending**), and any previously configured application segments (with status **Success**).
 4. Review the configuration and revise the **Name**, **Connector Group**, and application segments, and make any necessary revisions.
-5. To apply your changes, select **Save**. ![Screenshot of the Edit Global Secure Access application screen. The Status column and Save button are highlighted.](media/how-to-application-discovery/edit-application.png)
+5. To apply your changes, select **Save**. ![Screenshot of the Edit Global Secure Access application screen. The Status column and Save button are highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-application-discovery/edit-application.png)
 
 ## View the details of an application segment
 
 Before you decide to create a private application, you might want to review other details of the application segment.
 
 1. On the Application discovery table, select the **Destination FQDN** or **Destination IP** for the application segment you wish to explore.
-2. The **Usage** tab defaults to a graph of **Users** over time. You can set the graph to show the distribution of **Transactions**, **Devices**, **Bytes sent**, and **Bytes received** over time. You can also change the time range by adjusting the **Timespan** setting. ![Screenshot of the Usage tab with the Y-axis display options highlighted.](media/how-to-application-discovery/usage-tab.png)
-3. The **Users** tab shows the list of users who accessed the selected application segment in the last 30 days.![Screenshot of the Users tab showing the list of users.](media/how-to-application-discovery/users-tab.png)
+2. The **Usage** tab defaults to a graph of **Users** over time. You can set the graph to show the distribution of **Transactions**, **Devices**, **Bytes sent**, and **Bytes received** over time. You can also change the time range by adjusting the **Timespan** setting. ![Screenshot of the Usage tab with the Y-axis display options highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-application-discovery/usage-tab.png)
+3. The **Users** tab shows the list of users who accessed the selected application segment in the last 30 days.![Screenshot of the Users tab showing the list of users.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-application-discovery/users-tab.png)
 
 Important
 

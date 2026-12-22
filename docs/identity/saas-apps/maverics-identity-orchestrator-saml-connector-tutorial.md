@@ -72,14 +72,14 @@ When leveraging Microsoft Entra ID features such as Conditional Access it's impo
 3. On the Maverics Identity Orchestrator SAML Connector **Overview** pane, select **Set up single sign-on**, and then select **SAML**.
 4. On the Maverics Identity Orchestrator SAML Connector **SAML-based sign on** pane, edit the **Basic SAML Configuration** by selecting the **Edit** (pencil icon) button.
 
-    ![Screenshot of the &quot;Basic SAML Configuration&quot; Edit button.](common/edit-urls.png)
+    ![Screenshot of the &quot;Basic SAML Configuration&quot; Edit button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. Enter an **Entity ID** of: `https://sonar.maverics.com`. The Entity ID must be unique across the apps in the tenant, and can be an arbitrary value. We use this value when defining the `samlEntityID` field for our Azure connector in the next section.
 6. Enter a **Reply URL** of: `https://sonar.maverics.com/acs`. We use this value when defining the `samlConsumerServiceURL` field for our Azure connector in the next section.
 7. Enter a **Sign on URL** of: `https://sonar.maverics.com/`. This field won't be used by Maverics, but it's required in Microsoft Entra ID to enable users to get access to the application through the Microsoft Entra ID My Apps portal.
 8. Select **Save**.
 9. In the **SAML Signing Certificate** section, select the **Copy** button to copy the **App Federation Metadata URL**, and then save it to your computer.
 
-    ![Screenshot of the &quot;SAML Signing Certificate&quot; Copy button.](common/copy-metadataurl.png)
+    ![Screenshot of the &quot;SAML Signing Certificate&quot; Copy button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 
 ## Step 4: Authenticating via Microsoft Entra ID and authorizing access to the application
 

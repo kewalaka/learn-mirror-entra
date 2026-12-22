@@ -38,11 +38,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 In this article, you learn how to delete an enterprise application that was added to your Microsoft Entra tenant.
 
-When you delete and enterprise application, it remains in a suspended state in the recycle bin for 30 days. During the 30 days, you can [Restore the application](restore-application). Deleted items are automatically hard deleted after the 30-day period. For more information on frequently asked questions about deletion and recovery of applications, see [Deleting and recovering applications FAQs](delete-recover-faq).
+When you delete and enterprise application, it remains in a suspended state in the recycle bin for 30 days. During the 30 days, you can [Restore the application](restore-application.md). Deleted items are automatically hard deleted after the 30-day period. For more information on frequently asked questions about deletion and recovery of applications, see [Deleting and recovering applications FAQs](delete-recover-faq.md).
 
 Important
 
-Before deleting an enterprise application, consider whether [deactivating it](deactivate-application-portal) meets your needs. Deactivation prevents token issuance and user sign-in while preserving the application configuration, making it ideal for investigation, security incidents, or temporary suspension.
+Before deleting an enterprise application, consider whether [deactivating it](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/deactivate-application-portal) meets your needs. Deactivation prevents token issuance and user sign-in while preserving the application configuration, making it ideal for investigation, security incidents, or temporary suspension.
 
 ## Prerequisites
 
@@ -53,19 +53,19 @@ To delete an enterprise application, you need:
     - Cloud Application Administrator
     - Application Administrator
     - Owner of the service principal
-- An [enterprise application added to your tenant](add-application-portal).
+- An [enterprise application added to your tenant](add-application-portal.md).
 
 ::: zone pivot="portal"
 
 ## Delete an enterprise application using Microsoft Entra admin center
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps | All applications**
 3. Enter the name of the existing application in the search box, and then select the application from the search results. In this article, we use the **Microsoft Graph Command Line Tools** as an example.
 4. In the **Manage** section of the left menu, select **Properties**.
 5. At the top of the **Properties** pane, select **Delete**, and then select **Yes** to confirm you want to delete the application from your Microsoft Entra tenant.
 
-    [![screenshot of how to delete an enterprise application.](media/delete-application-portal/delete-application.png)](media/delete-application-portal/delete-application.png#lightbox)
+    [![screenshot of how to delete an enterprise application.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/delete-application-portal/delete-application.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/delete-application-portal/delete-application.png#lightbox)
 
 ::: zone-end
 
@@ -73,9 +73,9 @@ To delete an enterprise application, you need:
 
 ## Delete an enterprise application using Microsoft Entra PowerShell
 
-Make sure you're using the [Microsoft Entra PowerShell](/en-us/powershell/entra-powershell/?preserve-view=true&amp;view=entra-powershell) module.
+Make sure you're using the [Microsoft Entra PowerShell](https://learn.microsoft.com/en-us/powershell/entra-powershell/?preserve-view=true&view=entra-powershell) module.
 
-1. Connect to Microsoft Entra PowerShell and sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Connect to Microsoft Entra PowerShell and sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Get the application you want to delete by filtering by the application name, then delete the application.
 
     ```powershell
@@ -89,7 +89,7 @@ Make sure you're using the [Microsoft Entra PowerShell](/en-us/powershell/entra-
 
 ## Delete an enterprise application using Microsoft Graph PowerShell
 
-1. Connect to Microsoft Graph PowerShell and sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator):
+1. Connect to Microsoft Graph PowerShell and sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator):
 
     ```powershell
     Connect-MgGraph -Scopes 'Application.ReadWrite.All'
@@ -112,7 +112,7 @@ Make sure you're using the [Microsoft Entra PowerShell](/en-us/powershell/entra-
 
 ## Delete an enterprise application using Microsoft Graph API
 
-To delete an enterprise application using [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer), you need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+To delete an enterprise application using [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer), you need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 
 1. To get the list of service principals in your tenant, run the following query.
 

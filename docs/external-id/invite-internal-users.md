@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Invite internal users to B2B collaboration - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 Before the availability of Microsoft Entra B2B collaboration, organizations could collaborate with distributors, suppliers, vendors, and other guest users by setting up internal credentials for them. If you have internal guest users like these, you can invite them to use B2B collaboration instead. These B2B guest users are able to sign in using their own identities and credentials, eliminating the need for password maintenance or account lifecycle management.
 
@@ -45,37 +45,37 @@ Sending an invitation to an existing internal account lets you retain that user'
 ## Things to consider
 
 - **Access to on-premises resources**: After the user is invited to B2B collaboration, they can still use their internal credentials to access on-premises resources. You can prevent this by resetting or changing the password on the internal account. The exception is email one-time passcode authentication; if the user's authentication method is changed to one-time passcode, they won't be able to use their internal credentials anymore.
-- **Billing**: This feature doesn't change the UserType for the user, so it doesn't automatically switch the user's billing model to [External ID monthly active user (MAU) pricing](external-identities-pricing). To activate MAU pricing for the user, change the UserType for the user to `guest`. Also note that your Microsoft Entra tenant must be linked to an Azure subscription to activate MAU billing.
+- **Billing**: This feature doesn't change the UserType for the user, so it doesn't automatically switch the user's billing model to [External ID monthly active user (MAU) pricing](external-identities-pricing.md). To activate MAU pricing for the user, change the UserType for the user to `guest`. Also note that your Microsoft Entra tenant must be linked to an Azure subscription to activate MAU billing.
 - **Teams**: When the user accesses Teams using their external credentials, their tenant won't be available initially in the Teams tenant picker. The user can access Teams using a URL that contains the tenant context, for example: `https://teams.microsoft.com/?tenantId=<TenantId>`. After that, the tenant will become available in the Teams tenant picker.
 - **On-premises synced users**: For user accounts that are synced between on-premises and the cloud, the on-premises directory remains the source of authority after they’re invited to use B2B collaboration. Any changes you make to the on-premises account will sync to the cloud account, including disabling or deleting the account. Therefore, you can’t prevent the user from signing into their on-premises account while retaining their cloud account by deleting the on-premises account. Instead, you can set the on-premises account password to a random GUID or other unknown value.
 
 Note
 
-In Microsoft Entra Connect Sync, there’s a default rule that writes the onPremisesUserPrincipalName attribute to the user object. Because the presence of this attribute can prevent a user from signing in using external credentials, we block internal-to-external conversions for user objects with this attribute. If you’re using Microsoft Entra Connect and you want to be able to invite internal users to B2B collaboration, you'll need to [modify the default rule](../identity/hybrid/connect/how-to-connect-sync-change-the-configuration) so the onPremisesUserPrincipalName attribute isn’t written to the user object.
+In Microsoft Entra Connect Sync, there’s a default rule that writes the onPremisesUserPrincipalName attribute to the user object. Because the presence of this attribute can prevent a user from signing in using external credentials, we block internal-to-external conversions for user objects with this attribute. If you’re using Microsoft Entra Connect and you want to be able to invite internal users to B2B collaboration, you'll need to [modify the default rule](../identity/hybrid/connect/how-to-connect-sync-change-the-configuration.md) so the onPremisesUserPrincipalName attribute isn’t written to the user object.
 
 ## How to invite internal users to B2B collaboration
 
 You can use the Microsoft Entra admin center, PowerShell, or the invitation API to send a B2B invitation to the internal user. Some things to note:
 
-- Before you invite the user, make sure the `User.Mail` property of the internal user object (the user's **Email** property in the Microsoft Entra admin center) is set to the external email address they'll use for B2B collaboration. If the internal user has an existing mailbox, you can't change this property to an external email address. You must update their attributes in the [Exchange admin center](/en-us/exchange/exchange-admin-center).
-- When you invite the user, an invitation is sent to the user via email. If you're using PowerShell or the invitation API, you can suppress this email by setting `SendInvitationMessage` to `False`. Then you can notify the user in another way. [Learn more about the invitation API](customize-invitation-api).
+- Before you invite the user, make sure the `User.Mail` property of the internal user object (the user's **Email** property in the Microsoft Entra admin center) is set to the external email address they'll use for B2B collaboration. If the internal user has an existing mailbox, you can't change this property to an external email address. You must update their attributes in the [Exchange admin center](https://learn.microsoft.com/en-us/exchange/exchange-admin-center).
+- When you invite the user, an invitation is sent to the user via email. If you're using PowerShell or the invitation API, you can suppress this email by setting `SendInvitationMessage` to `False`. Then you can notify the user in another way. [Learn more about the invitation API](customize-invitation-api.md).
 - When the user redeems the invitation, the account they're using must match the domain in the `User.Mail` property. Otherwise, some services, such as Teams, won't be able to authenticate the user.
 
 ## Use the Microsoft Entra admin center to send a B2B invitation
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference#external-identity-provider-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference.md#external-identity-provider-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Find the user in the list or use the search box. Then select the user.
 4. In the **Overview** tab, under **My Feed**, select **Convert to external user**.
 
-    ![Screenshot of a user profile Overview tab in the Microsoft Entra admin center, with the Convert to external user action shown in the B2B collaboration card.](media/invite-internal-users/manage-b2b-collaboration-link.png)
+    ![Screenshot of a user profile Overview tab in the Microsoft Entra admin center, with the Convert to external user action shown in the B2B collaboration card.](https://learn.microsoft.com/en-us/entra/external-id/media/invite-internal-users/manage-b2b-collaboration-link.png)
 
     Note
 
     If the card says "Resend this B2B user's invitation or reset their redemption status." the user has already been invited to use external credentials for B2B collaboration.
 5. Add an external email address and select **Send**.
 
-    ![Screenshot of the Convert to external user pane where an external email address is entered before sending the invitation.](media/invite-internal-users/invite-internal-user-selector.png)
+    ![Screenshot of the Convert to external user pane where an external email address is entered before sending the invitation.](https://learn.microsoft.com/en-us/entra/external-id/media/invite-internal-users/invite-internal-user-selector.png)
 
     Note
 
@@ -84,7 +84,7 @@ You can use the Microsoft Entra admin center, PowerShell, or the invitation API 
 
 ## Use PowerShell to send a B2B invitation
 
-You'll need the [latest Microsoft Graph PowerShell module](/en-us/powershell/microsoftgraph/installation). Use the following command to update to the latest module and invite the internal user to B2B collaboration:
+You'll need the [latest Microsoft Graph PowerShell module](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation). Use the following command to update to the latest module and invite the internal user to B2B collaboration:
 
 ```powershell
 Update-Module Microsoft.Graph

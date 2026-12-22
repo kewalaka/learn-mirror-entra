@@ -60,7 +60,7 @@ A usable and effective knowledge base file should be detailed, specific, and str
 
 You can download a template from the agent settings to use as a starting point. The template provides a structured format with sections for each supported category, so you can fill in your organization's specific details.
 
-[![Screenshot of the knowledge base template download option.](media/conditional-access-agent-optimization-knowledge-base/knowledge-base-download-template.png)](media/conditional-access-agent-optimization-knowledge-base/knowledge-base-download-template.png#lightbox)
+[![Screenshot of the knowledge base template download option.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-knowledge-base/knowledge-base-download-template.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-knowledge-base/knowledge-base-download-template.png#lightbox)
 
 ### Persona‑based policy design
 
@@ -115,17 +115,17 @@ Write each desired policy as a complete instruction. For example:
 
 To simplify the setup process, you can download a template to use as a starting point. The template is available directly in the agent settings.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Conditional Access Optimization Agent** &gt; **Settings** &gt; **Knowledge sources**.
 3. Select **Download file template** to download the knowledge base template file.
 4. Open the template (CA\_Knowledge\_Base\_Template.docx) and replace the placeholder content with your organization's specific Conditional Access standards, naming conventions, breakglass accounts, and desired policies.
 5. Save the file as a Word (.docx) or PDF document.
 6. Return to the **Knowledge sources** section and select the **Upload** button.
 
-    [![Screenshot of the knowledge base template options.](media/conditional-access-agent-optimization-knowledge-base/knowledge-base-settings.png)](media/conditional-access-agent-optimization-knowledge-base/knowledge-base-settings.png#lightbox)
+    [![Screenshot of the knowledge base template options.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-knowledge-base/knowledge-base-settings.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-knowledge-base/knowledge-base-settings.png#lightbox)
 7. Either drag and drop the file into the panel that opens or select **Upload file** to navigate to the file on your computer.
 
-    [![Screenshot of the knowledge base upload panel.](media/conditional-access-agent-optimization-knowledge-base/knowledge-base-upload.png)](media/conditional-access-agent-optimization-knowledge-base/knowledge-base-upload.png#lightbox)
+    [![Screenshot of the knowledge base upload panel.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-knowledge-base/knowledge-base-upload.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-knowledge-base/knowledge-base-upload.png#lightbox)
 
 The agent processes the file and analyzes it to ensure it includes the necessary information.
 

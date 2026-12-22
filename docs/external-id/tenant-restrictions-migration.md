@@ -36,9 +36,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Plan a Tenant Restrictions v1 Migration to Tenant Restrictions v2 - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
-Administrators use [tenant restrictions v1](../identity/enterprise-apps/tenant-restrictions) to control user access to external tenants on their network. However, [tenant restrictions v2](tenant-restrictions-v2) with cross-tenant access settings adds tenant-level restrictions. Tenant restrictions v2 also adds more granularity, such as individual user, group, and application controls.
+Administrators use [tenant restrictions v1](../identity/enterprise-apps/tenant-restrictions.md) to control user access to external tenants on their network. However, [tenant restrictions v2](tenant-restrictions-v2.md) with cross-tenant access settings adds tenant-level restrictions. Tenant restrictions v2 also adds more granularity, such as individual user, group, and application controls.
 
 Tenant restrictions v2 moves policy management from network proxies to a cloud-based portal. Organizations no longer hit a maximum number of targeted tenants due to size limitations for proxy headers.
 
@@ -47,8 +47,8 @@ Migration from tenant restrictions v1 to tenant restrictions v2 is a one-time pr
 ## Prerequisites
 
 - Administrator access to proxies that inject the tenant restrictions v1 headers. Proxies can be on-premises or from a cloud-based service.
-- [Microsoft Entra ID P1 or P2](../fundamentals/get-started-premium) license.
-- Verification of migration feasibility. See the [unsupported scenarios for tenant restrictions v2](tenant-restrictions-v2#unsupported-scenarios).
+- [Microsoft Entra ID P1 or P2](../fundamentals/get-started-premium.md) license.
+- Verification of migration feasibility. See the [unsupported scenarios for tenant restrictions v2](tenant-restrictions-v2.md#unsupported-scenarios).
 
 ## Required roles
 
@@ -82,32 +82,32 @@ The following sections set up migration and configuration management for common 
 
 Allow internal identities, such as employees, to access specific external tenants on your managed network. Block access to tenants that aren't on the allowlist for internal identities. Block external identities, such as contractors and vendors, from accessing all external tenants.
 
-1. In **Cross-tenant access settings**, on the **Organizational settings** tab, [add each domain or tenant as an organization](cross-tenant-access-settings-b2b-collaboration#add-an-organization).
-2. To allow all users and groups and allow all applications, for each added organization, [configure outbound access for business-to-business (B2B) collaboration](cross-tenant-access-settings-b2b-collaboration#modify-outbound-access-settings).
+1. In **Cross-tenant access settings**, on the **Organizational settings** tab, [add each domain or tenant as an organization](cross-tenant-access-settings-b2b-collaboration.md#add-an-organization).
+2. To allow all users and groups and allow all applications, for each added organization, [configure outbound access for business-to-business (B2B) collaboration](cross-tenant-access-settings-b2b-collaboration.md#modify-outbound-access-settings).
 
-    [![Screenshot of the tab for organizational settings under cross-tenant access settings.](media/tenant-restrictions-migration/organizational-settings.png)](media/tenant-restrictions-migration/organizational-settings.png#lightbox)
-3. To block all users and groups and all applications for B2B collaboration, [configure the default outbound settings for cross-tenant access](cross-tenant-access-settings-b2b-collaboration#configure-default-settings). This action applies only to tenants that you didn't add in step 1.
+    [![Screenshot of the tab for organizational settings under cross-tenant access settings.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-migration/organizational-settings.png)](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-migration/organizational-settings.png#lightbox)
+3. To block all users and groups and all applications for B2B collaboration, [configure the default outbound settings for cross-tenant access](cross-tenant-access-settings-b2b-collaboration.md#configure-default-settings). This action applies only to tenants that you didn't add in step 1.
 
-    [![Screenshot of the tab for default settings under cross-tenant access settings.](media/tenant-restrictions-migration/default-settings.png)](media/tenant-restrictions-migration/default-settings.png#lightbox)
-4. In the **Tenant restrictions** defaults, create the policy ID (if you didn't already create it). Then, [configure the policy to block all users, groups, and external applications](tenant-restrictions-v2#configure-a-server-side-cloud-policy-for-tenant-restrictions-v2). This action applies only to tenants that you didn't add in step 1.
+    [![Screenshot of the tab for default settings under cross-tenant access settings.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-migration/default-settings.png)](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-migration/default-settings.png#lightbox)
+4. In the **Tenant restrictions** defaults, create the policy ID (if you didn't already create it). Then, [configure the policy to block all users, groups, and external applications](tenant-restrictions-v2.md#configure-a-server-side-cloud-policy-for-tenant-restrictions-v2). This action applies only to tenants that you didn't add in step 1.
 
-    [![Screenshot of tenant restrictions defaults.](media/tenant-restrictions-migration/tenant-restrictions-default.png)](media/tenant-restrictions-migration/tenant-restrictions-default.png#lightbox)
+    [![Screenshot of tenant restrictions defaults.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-migration/tenant-restrictions-default.png)](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-migration/tenant-restrictions-default.png#lightbox)
 
 ### Allow internal and external identities to access specific external tenants
 
 Allow internal identities such as employees, and external identities such as contractors and vendors, to access specific external tenants on your managed network. Block access to tenants that aren't on the allowlist for all identities.
 
-1. In **Cross-tenant access settings**, on the **Organizational settings** tab, [add each domain or tenant ID as an organization](cross-tenant-access-settings-b2b-collaboration#add-an-organization).
-2. For each added organization, to enable internal identities, [configure outbound access for B2B collaboration](cross-tenant-access-settings-b2b-collaboration#modify-outbound-access-settings) to allow all users, groups, and applications.
-3. For each added organization, to enable external identities, [configure the organization tenant restrictions](tenant-restrictions-v2#step-2-configure-tenant-restrictions-v2-for-specific-partners) to allow all users, groups, and applications.
+1. In **Cross-tenant access settings**, on the **Organizational settings** tab, [add each domain or tenant ID as an organization](cross-tenant-access-settings-b2b-collaboration.md#add-an-organization).
+2. For each added organization, to enable internal identities, [configure outbound access for B2B collaboration](cross-tenant-access-settings-b2b-collaboration.md#modify-outbound-access-settings) to allow all users, groups, and applications.
+3. For each added organization, to enable external identities, [configure the organization tenant restrictions](tenant-restrictions-v2.md#step-2-configure-tenant-restrictions-v2-for-specific-partners) to allow all users, groups, and applications.
 
-    [![Screenshot of outbound access and tenant restrictions details under organizational settings.](media/tenant-restrictions-migration/organizational-settings-outbound.png)](media/tenant-restrictions-migration/organizational-settings-outbound.png#lightbox)
-4. To block all users, groups, and applications for B2B collaboration, [configure the default outbound settings for cross-tenant access](cross-tenant-access-settings-b2b-collaboration#configure-default-settings). This action applies only to tenants that you didn't add in step 1.
+    [![Screenshot of outbound access and tenant restrictions details under organizational settings.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-migration/organizational-settings-outbound.png)](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-migration/organizational-settings-outbound.png#lightbox)
+4. To block all users, groups, and applications for B2B collaboration, [configure the default outbound settings for cross-tenant access](cross-tenant-access-settings-b2b-collaboration.md#configure-default-settings). This action applies only to tenants that you didn't add in step 1.
 
-    [![Screenshot of outbound access settings under default settings.](media/tenant-restrictions-migration/default-settings-outbound.png)](media/tenant-restrictions-migration/default-settings-outbound.png#lightbox)
-5. In the **Tenant restrictions** defaults, create the policy ID (if you didn't already create it). Then, [configure the policy to block all users, groups, and external applications](tenant-restrictions-v2#configure-a-server-side-cloud-policy-for-tenant-restrictions-v2). This action applies only to tenants that you didn't add in step 1.
+    [![Screenshot of outbound access settings under default settings.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-migration/default-settings-outbound.png)](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-migration/default-settings-outbound.png#lightbox)
+5. In the **Tenant restrictions** defaults, create the policy ID (if you didn't already create it). Then, [configure the policy to block all users, groups, and external applications](tenant-restrictions-v2.md#configure-a-server-side-cloud-policy-for-tenant-restrictions-v2). This action applies only to tenants that you didn't add in step 1.
 
-    [![Screenshot of tenant restrictions, with external users and groups and external applications blocked.](media/tenant-restrictions-migration/tenant-restrictions-applies.png)](media/tenant-restrictions-migration/tenant-restrictions-applies.png#lightbox)
+    [![Screenshot of tenant restrictions, with external users and groups and external applications blocked.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-migration/tenant-restrictions-applies.png)](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-migration/tenant-restrictions-applies.png#lightbox)
 
 Note
 
@@ -116,7 +116,7 @@ Note
 
 ## Enable tenant restrictions v2
 
-Create a new header by [using your tenant ID and policy ID values](tenant-restrictions-v2#option-2-set-up-tenant-restrictions-v2-on-your-corporate-proxy). Update your network proxies to inject a new header.
+Create a new header by [using your tenant ID and policy ID values](tenant-restrictions-v2.md#option-2-set-up-tenant-restrictions-v2-on-your-corporate-proxy). Update your network proxies to inject a new header.
 
 When you update a network proxy to inject the new `sec-Restrict-Tenant-Access-Policy` header, remove the two tenant restrictions v1 headers: `Restrict-Access-To-Tenants` and `Restrict-Access-Context`.
 
@@ -135,6 +135,6 @@ As you roll out the new header updates, test and validate that users experience 
 
 ## Monitor
 
-When you deploy tenant restrictions v2 and outbound settings for cross-tenant access, monitor your sign-in logs. You can also use the [cross-tenant access activity workbook](../identity/monitoring-health/workbook-cross-tenant-access-activity) to verify that users don't access unauthorized tenants. These tools help identify who accesses what external applications.
+When you deploy tenant restrictions v2 and outbound settings for cross-tenant access, monitor your sign-in logs. You can also use the [cross-tenant access activity workbook](../identity/monitoring-health/workbook-cross-tenant-access-activity.md) to verify that users don't access unauthorized tenants. These tools help identify who accesses what external applications.
 
 You can configure outbound settings for cross-tenant access and tenant restrictions to limit outbound access based on group membership and/or specific applications.

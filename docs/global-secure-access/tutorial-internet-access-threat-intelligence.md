@@ -58,7 +58,7 @@ Threat intelligence is curated data about known malicious domains, URLs, and IP 
 | Non-Microsoft feeds | Intelligence from trusted security vendors and CERTs. |
 | Community intelligence | Shared indicators from the global security community. |
 
-Here are some examples of threats that are blocked. For the full list, see [Global Secure Access threat intelligence threat types](/en-us/entra/global-secure-access/reference-threat-intelligence-threat-types).
+Here are some examples of threats that are blocked. For the full list, see [Global Secure Access threat intelligence threat types](reference-threat-intelligence-threat-types.md).
 
 - **MaliciousUrl**: URLs that serve malware.
 - **Phishing**: Indicators that relate to a phishing campaign.
@@ -137,7 +137,7 @@ After you configure a threat intelligence policy, you might need to clear your b
     The previous examples are test sites to validate whether security policies work. They're benign and safe to use.
 2. Verify that access to the site is blocked. Expand **More info** and verify that the threat type is **MaliciousUrl**.
 
-    ![Screenshot that shows the threat intelligence block page showing the threat type as MaliciousUrl.](media/tutorial-internet-access-threat-intelligence/threat-intelligence-block-page.png)
+    ![Screenshot that shows the threat intelligence block page showing the threat type as MaliciousUrl.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-threat-intelligence/threat-intelligence-block-page.png)
 3. You can also view the traffic logs and review the **Threat Type** field.
 
 If Windows Defender or SmartScreen blocks you, override and access the site to test the Global Secure Access block message. To do this step, under **More information**, select **Continue to the unsafe site (not recommended)**. Only perform this step in a lab or proof-of-concept environment, not in production.

@@ -46,7 +46,7 @@ To download all members of a specific group:
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/GroupsManagementMenuBlade) and in the left-hand navigation pane, select the **Groups** tab.
 2. Select a group from the list and navigate to the **Members** tab.
 
-    ![Screenshot of a selected group's Members tab listing users and service principals.](media/bulk-operations/group-members-tab.png)
+    ![Screenshot of a selected group's Members tab listing users and service principals.](https://learn.microsoft.com/en-us/entra/identity/users/media/bulk-operations/group-members-tab.png)
 3. On the **Members** page command bar, select **Download members**.
 
     If you see a **Bulk operations** menu instead, select **Bulk operations** &gt; **Download members**.
@@ -84,10 +84,10 @@ You can see the status of all of your pending bulk requests in the **Bulk operat
 2. Find your download operation in the list.
 3. When **Status** shows **Completed**, select the filename to download the CSV file.
 
-    [![Screenshot that shows the Check status option on the Bulk operation results page.](media/groups-bulk-download-members/bulk-center.png)](media/groups-bulk-download-members/bulk-center.png#lightbox)
+    [![Screenshot that shows the Check status option on the Bulk operation results page.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-bulk-download-members/bulk-center.png)](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-bulk-download-members/bulk-center.png#lightbox)
 
 ## Bulk download service limits
 
 Note
 
-When performing bulk operations, such as import or create, you can encounter a problem if the bulk operation doesn't complete within the hour. To work around this issue, we recommend splitting the number of records processed per batch. For example, before starting an export you could limit the result set by filtering on a group type or user name to reduce the size of the results. By refining your filters, essentially you limit the data returned by the bulk operation. For more information, see [Bulk operations service limitations](../../fundamentals/bulk-operations-service-limitations).
+When performing bulk operations, such as import or create, you can encounter a problem if the bulk operation doesn't complete within the hour. To work around this issue, we recommend splitting the number of records processed per batch. For example, before starting an export you could limit the result set by filtering on a group type or user name to reduce the size of the results. By refining your filters, essentially you limit the data returned by the bulk operation. For more information, see [Bulk operations service limitations](../../fundamentals/bulk-operations-service-limitations.md).

@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Microsoft Entra Verified ID includes the Request Service REST API. This API allows you to issue and verify a credential. This article specifies the Request Service REST API for an issuance request. Another article describes [how to call the Request Service REST API](get-started-request-api).
+Microsoft Entra Verified ID includes the Request Service REST API. This API allows you to issue and verify a credential. This article specifies the Request Service REST API for an issuance request. Another article describes [how to call the Request Service REST API](get-started-request-api.md).
 
 ## HTTP request
 
@@ -76,7 +76,7 @@ Authorization: Bearer <token>
 }
 ```
 
-The following permission is required to call the Request Service REST API. For more information, see [Grant permissions to get access tokens](verifiable-credentials-configure-tenant#grant-permissions-to-get-access-tokens).
+The following permission is required to call the Request Service REST API. For more information, see [Grant permissions to get access tokens](verifiable-credentials-configure-tenant.md#grant-permissions-to-get-access-tokens).
 
 | Permission type | Permission |
 | --- | --- |
@@ -119,13 +119,13 @@ The payload contains the following properties:
 | --- | --- | --- |
 | `includeQRCode` | Boolean | Optional. Determines whether a QR code is included in the response of this request. Present the QR code and ask the user to scan it. Scanning the QR code launches the authenticator app with this issuance request. Possible values are `true` or `false` (default). When you set the value to `false`, use the return `url` property to render a deep link. |
 | `callback` | Callback | Mandatory. Allows you to asynchronously get information on the flow during the verifiable credential issuance process. For example, you might want a call when the user scans the QR code or if the issuance request succeeds or fails. |
-| `authority` | string | The issuer's decentralized identifier (DID). For more information, see [Gather credentials and environment details to set up your sample application](verifiable-credentials-configure-issuer). |
+| `authority` | string | The issuer's decentralized identifier (DID). For more information, see [Gather credentials and environment details to set up your sample application](verifiable-credentials-configure-issuer.md). |
 | `registration` | RequestRegistration | Provides information about the issuer that can be displayed in the authenticator app. |
-| `type` | string | The verifiable credential type. Should match the type as defined in the verifiable credential manifest. For example: `VerifiedCredentialExpert`. For more information, see [Create the verified credential expert card in Azure](verifiable-credentials-configure-issuer). |
-| `manifest` | string | The URL of the verifiable credential manifest document. For more information, see [Gather credentials and environment details to set up your sample application](verifiable-credentials-configure-issuer). |
-| `claims` | string | Optional. Can only be used for the [ID token hint](rules-and-display-definitions-model#idtokenhintattestation-type) attestation flow to include a collection of assertions made about the subject in the verifiable credential. |
-| `pin` | PIN | Optional. PIN code can only be used with the [ID token hint](rules-and-display-definitions-model#idtokenhintattestation-type) attestation flow. A PIN code to provide extra security during issuance. You generate a PIN code, and present it to the user in your app. The user must provide the PIN code that you generated. |
-| `expirationDate` | string | Optional. The expirationDate can only be used with the [ID token hint](rules-and-display-definitions-model#idtokenhintattestation-type) attestation flow. If specified, the value needs to be a date expressed in the [ISO8601](https://en.wikipedia.org/wiki/ISO_8601) format. The date overrides the [validityInterval](rules-and-display-definitions-model#rulesmodel-type) in the credentials rules definition for this issuance request. Use this setting to explicitly control when a credential expires, like end-of-day, end-of-month or end-of-year, regardless of issuance time. The date is expressed in UTC format. If you specify end-of-year, with time set to `23:59:59` (that is 1 second to midnight in UTC time), any user in a different time zone gets the expiration date presented in local time zone in the Microsoft Authenticator. This means that if you're in the CET time zone, it's presented as January 1 at 1:00 AM.The credential contract needs to have the flag [allowOverrideValidityOnIssuance](admin-api#contract-type) set to true. |
+| `type` | string | The verifiable credential type. Should match the type as defined in the verifiable credential manifest. For example: `VerifiedCredentialExpert`. For more information, see [Create the verified credential expert card in Azure](verifiable-credentials-configure-issuer.md). |
+| `manifest` | string | The URL of the verifiable credential manifest document. For more information, see [Gather credentials and environment details to set up your sample application](verifiable-credentials-configure-issuer.md). |
+| `claims` | string | Optional. Can only be used for the [ID token hint](rules-and-display-definitions-model.md#idtokenhintattestation-type) attestation flow to include a collection of assertions made about the subject in the verifiable credential. |
+| `pin` | PIN | Optional. PIN code can only be used with the [ID token hint](rules-and-display-definitions-model.md#idtokenhintattestation-type) attestation flow. A PIN code to provide extra security during issuance. You generate a PIN code, and present it to the user in your app. The user must provide the PIN code that you generated. |
+| `expirationDate` | string | Optional. The expirationDate can only be used with the [ID token hint](rules-and-display-definitions-model.md#idtokenhintattestation-type) attestation flow. If specified, the value needs to be a date expressed in the [ISO8601](https://en.wikipedia.org/wiki/ISO_8601) format. The date overrides the [validityInterval](rules-and-display-definitions-model.md#rulesmodel-type) in the credentials rules definition for this issuance request. Use this setting to explicitly control when a credential expires, like end-of-day, end-of-month or end-of-year, regardless of issuance time. The date is expressed in UTC format. If you specify end-of-year, with time set to `23:59:59` (that is 1 second to midnight in UTC time), any user in a different time zone gets the expiration date presented in local time zone in the Microsoft Authenticator. This means that if you're in the CET time zone, it's presented as January 1 at 1:00 AM.The credential contract needs to have the flag [allowOverrideValidityOnIssuance](admin-api.md#contract-type) set to true. |
 
 There are currently four claims attestation types that you can send in the payload. Microsoft Entra Verified ID uses four ways to insert claims into a verifiable credential and attest to that information with the issuer's DID. The following are the four types:
 
@@ -134,7 +134,7 @@ There are currently four claims attestation types that you can send in the paylo
 - Verifiable credentials via a verifiable presentation
 - Self-attested claims
 
-You can find detailed information about the input types in [Customizing your verifiable credential](credential-design).
+You can find detailed information about the input types in [Customizing your verifiable credential](credential-design.md).
 
 ### RequestRegistration type
 
@@ -156,7 +156,7 @@ The Request Service REST API generates several events to the callback endpoint. 
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `url` | string | URI to the callback endpoint of your application. The URI must point to a reachable endpoint on the internet otherwise the service throws a callback URL unreadable error. Accepted formats IPv4, IPv6, or DNS resolvable hostname. To harden your network, see [FAQ](verifiable-credentials-faq#network-hardening-for-callback-events). |
+| `url` | string | URI to the callback endpoint of your application. The URI must point to a reachable endpoint on the internet otherwise the service throws a callback URL unreadable error. Accepted formats IPv4, IPv6, or DNS resolvable hostname. To harden your network, see [FAQ](verifiable-credentials-faq.md#network-hardening-for-callback-events). |
 | `state` | string | Correlates the callback event with the state passed in the original payload. |
 | `headers` | string | Optional. You can include a collection of HTTP headers required by the receiving end of the POST message. The current supported header values are the `api-key` or the `Authorization` headers. Any other header throws an invalid callback header error. |
 
@@ -199,7 +199,7 @@ When your app receives the response, the app needs to present the QR code to the
 
 ## Error response
 
-If there's an error with the request, an [error response](error-codes) is returned. The app should handle the response appropriately.
+If there's an error with the request, an [error response](error-codes.md) is returned. The app should handle the response appropriately.
 
 ## Callback events
 

@@ -43,11 +43,11 @@ To bulk delete users in the Microsoft Entra admin center, sign in as at least a 
 
 ## Bulk delete users
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Select **Microsoft Entra ID**.
 3. Select **Users** &gt; **All users** &gt; **Bulk operations** &gt; **Bulk delete**.
 
-    ![Screenshot of the Users page with the Bulk delete option selected.](media/users-bulk-delete/users-bulk-delete.png)
+    ![Screenshot of the Users page with the Bulk delete option selected.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-delete/users-bulk-delete.png)
 4. On the **Bulk delete user** page, select **Download** to download the latest version of the CSV template.
 5. Open the CSV file, preserve the column header exactly as downloaded, and add a line for each user you want to delete. For each user, enter either the **User principal name** or **Object ID**. Save the file.
 6. On the **Bulk delete user** page, under **Upload your csv file**, browse to the file. When you select the file and select **Submit**, validation of the CSV file starts.
@@ -66,7 +66,7 @@ The rows in the example downloaded CSV template below are as follows:
 - **Column headings**: Preserve `UserPrincipalName or Object ID [UPN or objectId] Required` exactly as downloaded.
 - **Examples row**: You can keep the examples row in the CSV file. Add the users that you want to delete on the following rows. For each user, enter a user principal name (UPN) or object ID.
 
-![Screenshot of a bulk delete CSV template with the required UserPrincipalName or Object ID column.](media/users-bulk-delete/delete-csv-file.png)
+![Screenshot of a bulk delete CSV template with the required UserPrincipalName or Object ID column.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-delete/delete-csv-file.png)
 
 ### Example CSV file
 
@@ -92,13 +92,13 @@ alain@contoso.com
 
 You can see the status of all of your pending bulk requests in the **Bulk operation results** page.
 
-[![Screenshot of checking delete status in the Bulk Operations Results page.](media/users-bulk-delete/bulk-center.png)](media/users-bulk-delete/bulk-center.png#lightbox)
+[![Screenshot of checking delete status in the Bulk Operations Results page.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-delete/bulk-center.png)](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-delete/bulk-center.png#lightbox)
 
 Next, you can check to see that the users you deleted exist in the Microsoft Entra organization either in the portal or by using PowerShell.
 
 ## Verify deleted users
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Select **Microsoft Entra ID**.
 3. Select **All users** only and verify that the users you deleted are no longer listed.
 
@@ -116,4 +116,4 @@ Verify that the users that you deleted are no longer listed.
 
 Note
 
-When performing bulk operations, such as import or create, you can encounter a problem if the bulk operation doesn't complete within the hour. To work around this issue, we recommend splitting the number of records processed per batch. For example, before starting an export you could limit the result set by filtering on a group type or user name to reduce the size of the results. By refining your filters, essentially you limit the data returned by the bulk operation. For more information, see [Bulk operations service limitations](../../fundamentals/bulk-operations-service-limitations).
+When performing bulk operations, such as import or create, you can encounter a problem if the bulk operation doesn't complete within the hour. To work around this issue, we recommend splitting the number of records processed per batch. For example, before starting an export you could limit the result set by filtering on a group type or user name to reduce the size of the results. By refining your filters, essentially you limit the data returned by the bulk operation. For more information, see [Bulk operations service limitations](../../fundamentals/bulk-operations-service-limitations.md).

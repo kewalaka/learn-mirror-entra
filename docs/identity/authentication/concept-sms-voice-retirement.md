@@ -35,9 +35,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Passkeys by default and retirement of Microsoft-provided SMS and voice authentication - Microsoft Entra ID
 
-To help enterprises adopt AI at scale, it is imperative for users to use secure authentication and move from phishable authentication methods to phishing-resistant authentication methods like [passkeys](concept-authentication-passkeys-fido2). Therefore, Microsoft Entra ID is making passkeys the default sign-in experience, so every organization gets phishing-resistant security by default. SMS and voice are no longer positioned as secure authentication methods and will no longer be provided natively in Entra ID.
+To help enterprises adopt AI at scale, it is imperative for users to use secure authentication and move from phishable authentication methods to phishing-resistant authentication methods like [passkeys](concept-authentication-passkeys-fido2.md). Therefore, Microsoft Entra ID is making passkeys the default sign-in experience, so every organization gets phishing-resistant security by default. SMS and voice are no longer positioned as secure authentication methods and will no longer be provided natively in Entra ID.
 
-Starting September 1, 2026, passkeys become the default authentication experience and will be automatically enabled for users enabled for SMS or voice. From February 1, 2027, Microsoft-provided telephony delivery for SMS and voice will be retired for all users except Global Administrators and external users. For Global Administrators and external users, Microsoft-provided SMS and voice authentication will be retired on July 1, 2027. Customers who still require these methods should configure a telephony provider through Microsoft Security Store. [Choose Your Own Telephony Provider (CYOT)](concept-telephony-providers#available-telephony-providers) is generally available, with providers including Soprano and Telesign. For provider and offer information, see [Choose a telephony provider for SMS and voice authentication](concept-telephony-providers#available-telephony-providers).
+Starting September 1, 2026, passkeys become the default authentication experience and will be automatically enabled for users enabled for SMS or voice. From February 1, 2027, Microsoft-provided telephony delivery for SMS and voice will be retired for all users except Global Administrators and external users. For Global Administrators and external users, Microsoft-provided SMS and voice authentication will be retired on July 1, 2027. Customers who still require these methods should configure a telephony provider through Microsoft Security Store. [Choose Your Own Telephony Provider (CYOT)](concept-telephony-providers.md#available-telephony-providers) is generally available, with providers including Soprano and Telesign. For provider and offer information, see [Choose a telephony provider for SMS and voice authentication](concept-telephony-providers.md#available-telephony-providers).
 
 If your organization uses SMS-based single-factor authentication (SMS 1F), where users sign in with an SMS code instead of a password, plan to migrate those users to passkeys. If passkeys aren't suitable, choose another supported authentication method that meets your organization's security and sign-in requirements.
 
@@ -47,7 +47,7 @@ Users who already sign in with passkeys, Windows Hello for Business, or another 
 
 | Date | Milestone | What you should do |
 | --- | --- | --- |
-| September 1, 2026 | Tenants with users enabled for SMS or voice, those users are auto-enabled and nudged for Passkey registration upon MFA sign-in. | Notify end users of the changes happening. Use the [passkey deployment guide](how-to-deploy-phishing-resistant-passwordless-authentication) to prepare your environment for passkey use. |
+| September 1, 2026 | Tenants with users enabled for SMS or voice, those users are auto-enabled and nudged for Passkey registration upon MFA sign-in. | Notify end users of the changes happening. Use the [passkey deployment guide](how-to-deploy-phishing-resistant-passwordless-authentication.md) to prepare your environment for passkey use. |
 | February 1, 2027 | Microsoft-provided SMS and voice authentication is retired for all users except Global Administrators and external users. Internal guest users remain in scope for the February 1 retirement. | Make sure users in scope for the February 1 retirement are on a phishing-resistant method (passkeys, Windows Hello, or FIDO2) before this date, or they might experience sign-in disruption. |
 | After February 1, 2027 | Users in scope for the February 1 retirement whose **only available MFA method is SMS or voice** are required to register a passkey during sign-in to continue accessing their account. This prompt is **blocking**. Users must **register a passkey before they can continue to sign in** to their account.**There is no opt out from this February 1 behavior for users in scope of the February 1 retirement.** | Migrate users in scope for the February 1 retirement to a phishing-resistant method or choose a telephony provider to continue using SMS or voice. |
 | July 1, 2027 | Microsoft-provided SMS and voice authentication is retired for Global Administrators and external users. Internal guest users aren't included in this July 1 group and still follow the February 1, 2027 retirement date. | Make sure Global Administrators and external users are on a phishing-resistant method before this date, or they might experience sign-in disruption. |
@@ -65,14 +65,14 @@ To find users enabled for SMS or Voice, run this [PowerShell script](https://git
 
 Passkeys are the default phishing-resistant credential for Microsoft Entra ID. They're tied to a device or a synced credential store, use cryptographic keys instead of shared secrets, and are resistant to phishing, SIM-swap, and replay attacks.
 
-Microsoft Entra ID supports two types of [passkeys](concept-authentication-passkeys-fido2):
+Microsoft Entra ID supports two types of [passkeys](concept-authentication-passkeys-fido2.md):
 
-- [Synced passkeys](concept-authentication-passkeys-fido2#types-of-passkeys) — passkeys saved to a platform credential manager (such as iCloud Keychain, or Google Password Manager) and synced across the user's devices. Best for users who already use a platform credential manager.
-- [Device bound passkey](howto-authentication-passwordless-security-key-windows) — the passkey is created and stored on a user's device, such as Passkey in Microsoft Authenticator, Entra Passkey on Windows, FIDO2 hardware security key, and so on.
+- [Synced passkeys](concept-authentication-passkeys-fido2.md#types-of-passkeys) — passkeys saved to a platform credential manager (such as iCloud Keychain, or Google Password Manager) and synced across the user's devices. Best for users who already use a platform credential manager.
+- [Device bound passkey](howto-authentication-passwordless-security-key-windows.md) — the passkey is created and stored on a user's device, such as Passkey in Microsoft Authenticator, Entra Passkey on Windows, FIDO2 hardware security key, and so on.
 
-To enable passkeys for your tenant and plan your rollout, see [Plan a passkey deployment in Microsoft Entra ID](how-to-deploy-phishing-resistant-passwordless-authentication) and [Enable passkeys (FIDO2) for your organization](how-to-authentication-passkeys-fido2).
+To enable passkeys for your tenant and plan your rollout, see [Plan a passkey deployment in Microsoft Entra ID](how-to-deploy-phishing-resistant-passwordless-authentication.md) and [Enable passkeys (FIDO2) for your organization](how-to-authentication-passkeys-fido2.md).
 
-To view the full list of passwordless authentication methods that Entra ID supports, see [Microsoft authentication overview](overview-authentication).
+To view the full list of passwordless authentication methods that Entra ID supports, see [Microsoft authentication overview](overview-authentication.md).
 
 Important
 
@@ -101,7 +101,7 @@ Choose Your Own Telephony Provider (CYOT) won't support SMS-based single-factor 
 Microsoft recommends passkeys as the primary migration path for all users where possible. If you operate in a regulated industry or have an operational need for a telephony channel — for example, specific compliance regimes that require an out-of-band SMS, or scenarios where no other method is workable — you can use a telephony provider available through Microsoft Security Store for those user segments.
 
 1. Identify the specific user segments where you have a genuine regulatory or operational need for a telephony channel. Document the requirement, such as the applicable regulation or scenario.
-2. Review the available providers, including Soprano and Telesign, and their offers in [Choose a telephony provider for SMS and voice authentication](concept-telephony-providers#available-telephony-providers).
+2. Review the available providers, including Soprano and Telesign, and their offers in [Choose a telephony provider for SMS and voice authentication](concept-telephony-providers.md#available-telephony-providers).
 3. Beginning October 30, 2026, customers who need to continue using SMS or voice can select and configure a telephony provider from Microsoft Security Store.
 4. Stand up the carrier contract through the marketplace flow and test with a pilot group before broad rollout.
 5. For every other user segment in your tenant, default to passkeys.
@@ -155,7 +155,7 @@ Content-Type: application/json
 }
 ```
 
-After this setting is applied, your tenant is excluded from automatic passkey enablement during the opt-out period, and you can edit the passkey settings. The opt-out doesn't undo the one-time registration campaign change to **Microsoft managed**. To stop campaign nudges, go to **Entra ID** &gt; **Authentication methods** &gt; **Registration campaign**, select **Edit**, set **State** to **Disabled**, and select **Save**. For more information, see [Configure the registration campaign policy](how-to-mfa-registration-campaign#enable-the-registration-campaign-policy-by-using-the-microsoft-entra-admin-center).
+After this setting is applied, your tenant is excluded from automatic passkey enablement during the opt-out period, and you can edit the passkey settings. The opt-out doesn't undo the one-time registration campaign change to **Microsoft managed**. To stop campaign nudges, go to **Entra ID** &gt; **Authentication methods** &gt; **Registration campaign**, select **Edit**, set **State** to **Disabled**, and select **Save**. For more information, see [Configure the registration campaign policy](how-to-mfa-registration-campaign.md#enable-the-registration-campaign-policy-by-using-the-microsoft-entra-admin-center).
 
 Beginning February 1, 2027, standard passkey migration and enforcement timelines apply regardless of this setting for users in scope of the February 1 retirement. Global Administrators and external users instead follow the July 1, 2027 retirement date. Internal guest users remain on the February 1, 2027 retirement date.
 
@@ -165,12 +165,12 @@ If your tenant still has users enabled for Microsoft-managed SMS or voice on the
 
 ## Frequently asked questions
 
-For answers to common questions about the SMS and voice retirement, telephony providers, opt-out options, and passkey migration, see [Frequently asked questions about SMS and voice retirement](concept-sms-voice-retirement-faq).
+For answers to common questions about the SMS and voice retirement, telephony providers, opt-out options, and passkey migration, see [Frequently asked questions about SMS and voice retirement](concept-sms-voice-retirement-faq.md).
 
 ## Related links
 
-- [User and admin experience during retirement](concept-sms-voice-retirement-experience)
-- [What are authentication methods?](overview-authentication)
-- [Plan a passkey deployment](how-to-deploy-phishing-resistant-passwordless-authentication)
-- [Authentication methods activity report](howto-authentication-methods-activity)
-- [Frequently asked questions about telephony providers](telephony-providers-faq)
+- [User and admin experience during retirement](concept-sms-voice-retirement-experience.md)
+- [What are authentication methods?](overview-authentication.md)
+- [Plan a passkey deployment](how-to-deploy-phishing-resistant-passwordless-authentication.md)
+- [Authentication methods activity report](howto-authentication-methods-activity.md)
+- [Frequently asked questions about telephony providers](telephony-providers-faq.md)

@@ -36,13 +36,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Administrative units troubleshooting and FAQ - Microsoft Entra ID
 
-For more granular administrative control in Microsoft Entra ID, you can assign users to a Microsoft Entra role with a scope that is limited to one or more administrative units. For sample PowerShell scripts for common tasks, see [Work with administrative units](/en-us/powershell/azure/active-directory/working-with-administrative-units).
+For more granular administrative control in Microsoft Entra ID, you can assign users to a Microsoft Entra role with a scope that is limited to one or more administrative units. For sample PowerShell scripts for common tasks, see [Work with administrative units](https://learn.microsoft.com/en-us/powershell/azure/active-directory/working-with-administrative-units).
 
 ## General
 
 ### Why am I unable to create an administrative unit?
 
-You must be assigned at least the [Privileged Role Administrator](permissions-reference#privileged-role-administrator) role to create an administrative unit in Microsoft Entra ID. Check to ensure that the user who's trying to create the administrative unit is assigned the *Privileged Role Administrator* role.
+You must be assigned at least the [Privileged Role Administrator](permissions-reference.md#privileged-role-administrator) role to create an administrative unit in Microsoft Entra ID. Check to ensure that the user who's trying to create the administrative unit is assigned the *Privileged Role Administrator* role.
 
 ### I added a group to an administrative unit. Why are the group members still not showing up there?
 
@@ -50,7 +50,7 @@ When you add a group to an administrative unit, that doesn't result in all the g
 
 ### I just added (or removed) a member of the administrative unit. Why is the member not showing up (or still showing up) on the user interface?
 
-Sometimes, the addition or removal of one or more members of an administrative unit might take a few minutes to be reflected on the **Administrative units** pane. Alternatively, you can go directly to the associated resource's properties and see whether the action has been completed. For more information about members in administrative units, see [List users, groups, or devices in an administrative unit](admin-units-members-list).
+Sometimes, the addition or removal of one or more members of an administrative unit might take a few minutes to be reflected on the **Administrative units** pane. Alternatively, you can go directly to the associated resource's properties and see whether the action has been completed. For more information about members in administrative units, see [List users, groups, or devices in an administrative unit](admin-units-members-list.md).
 
 ### I am a delegated Password Administrator on an administrative unit. Why am I unable to reset a specific user's password?
 
@@ -66,7 +66,7 @@ Administrative units, such as organizational units in Windows Server Active Dire
 
 ### What does it mean to add a group to an administrative unit?
 
-Adding a group to an administrative unit brings the group itself into the management scope of the administrative unit, but **not** the members of the group. For more information, see [Administrative units in Microsoft Entra ID](administrative-units#groups).
+Adding a group to an administrative unit brings the group itself into the management scope of the administrative unit, but **not** the members of the group. For more information, see [Administrative units in Microsoft Entra ID](administrative-units.md#groups).
 
 ### Can a resource (user, group, or device) be a member of more than one administrative unit?
 
@@ -82,9 +82,9 @@ No, nested administrative units aren't supported.
 
 ### Are administrative units supported in PowerShell and the Microsoft Graph API?
 
-Yes. You'll find support for administrative units in [PowerShell cmdlet documentation](/en-us/powershell/module/azuread/) and [sample scripts](/en-us/powershell/azure/active-directory/working-with-administrative-units).
+Yes. You'll find support for administrative units in [PowerShell cmdlet documentation](https://learn.microsoft.com/en-us/powershell/module/azuread/) and [sample scripts](https://learn.microsoft.com/en-us/powershell/azure/active-directory/working-with-administrative-units).
 
-Find support for the [administrativeUnit resource type](/en-us/graph/api/resources/administrativeunit) in Microsoft Graph.
+Find support for the [administrativeUnit resource type](https://learn.microsoft.com/en-us/graph/api/resources/administrativeunit) in Microsoft Graph.
 
 ## Dynamic administrative units
 
@@ -94,7 +94,7 @@ The initial update of an administrative unit can take a few minutes depending on
 
 ### After creating a rule for dynamic membership groups in the Microsoft Entra admin center using the rule builder and attempting to save, I get the error "Failed to update administrative unit properties".
 
-This usually means there's a problem with the supplied property values. Confirm that the property values you have supplied have a proper value type (Boolean, string, or string collection). For more information, see the allowed values for each operator for [users](../users/groups-dynamic-membership#supported-properties) or [devices](../users/groups-dynamic-membership#rules-for-devices).
+This usually means there's a problem with the supplied property values. Confirm that the property values you have supplied have a proper value type (Boolean, string, or string collection). For more information, see the allowed values for each operator for [users](../users/groups-dynamic-membership.md#supported-properties) or [devices](../users/groups-dynamic-membership.md#rules-for-devices).
 
 This error can also result if a person without a Microsoft Entra ID P1 license attempts to save an update to the administrative unit.
 

@@ -43,12 +43,12 @@ The **Secure Cloud User Integration** enterprise application is created in your 
 
 Before you begin, ensure that you have the following prerequisites:
 
-- [A Microsoft Entra tenant](../../identity-platform/quickstart-create-new-tenant).
+- [A Microsoft Entra tenant](../../identity-platform/quickstart-create-new-tenant.md).
 - A Microsoft Entra account with one of the following roles or ownership permissions:
-    - [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
-    - [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
-    - [Application owner](../../fundamentals/users-default-permissions#owned-enterprise-applications).
-- An account authorized to grant the required application consent in your tenant. The ability to manage an application doesn't by itself determine whether you can grant consent. For more information, see [Overview of user and admin consent](../enterprise-apps/user-admin-consent-overview).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
+    - [Application owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
+- An account authorized to grant the required application consent in your tenant. The ability to manage an application doesn't by itself determine whether you can grant consent. For more information, see [Overview of user and admin consent](../enterprise-apps/user-admin-consent-overview.md).
 - A [Secure Cloud](https://cp.appriver.com/) administrator account.
 - A Secure Cloud user account whose email address matches the Microsoft Entra account that you use for the initial setup.
 
@@ -71,19 +71,19 @@ Configure authentication in Secure Cloud before you initiate the first Microsoft
 1. Sign in to [Secure Cloud](https://cp.appriver.com/) as an administrator.
 2. Browse to **Service Administration** &gt; **Account Management** &gt; **User Integration** &gt; **Authentication**.
 
-    ![Screenshot of the User Integration page with Authentication highlighted.](media/secure-cloud-user-integration-tutorial/navigate-authentication.png)
+    ![Screenshot of the User Integration page with Authentication highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-tutorial/navigate-authentication.png)
 3. In the **Authentication Type** list, select **Microsoft Entra SSO**.
 
-    ![Screenshot of the Authentication Type list with Microsoft Entra SSO highlighted.](media/secure-cloud-user-integration-tutorial/select-authentication-type.png)
+    ![Screenshot of the Authentication Type list with Microsoft Entra SSO highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-tutorial/select-authentication-type.png)
 4. Under **Configuration**, turn on **Enable Microsoft Entra Authentication**.
 
-    ![Screenshot of the Configuration section with Enable Microsoft Entra Authentication turned on.](media/secure-cloud-user-integration-tutorial/enable-microsoft-entra-authentication.png)
+    ![Screenshot of the Configuration section with Enable Microsoft Entra Authentication turned on.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-tutorial/enable-microsoft-entra-authentication.png)
 5. Optionally, enable **Fallback User Password** during initial setup. This option provides an alternate sign-in method if Microsoft Entra authentication is unavailable.
 
     - If **Fallback User Password** is enabled, users can select **Sign in with Microsoft**, or sign in with their Secure Cloud credentials or LDAP credentials, if LDAP authentication is configured.
     - If **Fallback User Password** is disabled, users are redirected to Microsoft Entra ID after entering their username. Secure Cloud credentials and LDAP credentials aren't available as alternate sign-in methods.
 
-    ![Screenshot of the Microsoft Entra SSO Settings section with Fallback User Password enabled.](media/secure-cloud-user-integration-tutorial/fallback-user-password.png)
+    ![Screenshot of the Microsoft Entra SSO Settings section with Fallback User Password enabled.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-tutorial/fallback-user-password.png)
 6. Select **Save**.
 
 ## Step 2: Initiate Microsoft Entra sign-in
@@ -92,16 +92,16 @@ Start the sign-in flow from Secure Cloud.
 
 1. Sign out of Secure Cloud, or use a different browser, and go to the [Secure Cloud sign-in page](https://account.appriver.com/).
 
-    ![Screenshot of the Secure Cloud sign-in page.](media/secure-cloud-user-integration-tutorial/secure-cloud-sign-in.png)
+    ![Screenshot of the Secure Cloud sign-in page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-tutorial/secure-cloud-sign-in.png)
 2. Enter the username of a Secure Cloud account whose email address matches a Microsoft Entra account authorized to grant consent in your tenant, and then select **Continue**.
 
-    ![Screenshot of the Secure Cloud sign-in page with Continue highlighted.](media/secure-cloud-user-integration-tutorial/secure-cloud-sign-in-continue.png)
+    ![Screenshot of the Secure Cloud sign-in page with Continue highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-tutorial/secure-cloud-sign-in-continue.png)
 3. Continue according to your **Fallback User Password** setting:
 
     - If it's disabled, you're redirected to Microsoft Entra ID automatically.
     - If it's enabled, select **Sign in with Microsoft** under **Use your organization's digital identity**.
 
-    ![Screenshot of the Secure Cloud sign-in page with Sign in with Microsoft highlighted.](media/secure-cloud-user-integration-tutorial/secure-cloud-sign-in-with-microsoft.png)
+    ![Screenshot of the Secure Cloud sign-in page with Sign in with Microsoft highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-tutorial/secure-cloud-sign-in-with-microsoft.png)
 
 ## Step 3: Authenticate with Microsoft Entra ID
 
@@ -119,10 +119,10 @@ If consent hasn't already been granted, the **Permissions requested** page appea
 
 1. Review the requested permissions.
 
-    ![Screenshot of the Permissions requested page.](media/secure-cloud-user-integration-tutorial/secure-cloud-user-integration-permissions-requested.png)
+    ![Screenshot of the Permissions requested page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-tutorial/secure-cloud-user-integration-permissions-requested.png)
 2. Optionally, select **Consent on behalf of your organization** if you're authorized to grant tenant-wide admin consent. This grants consent for users in the tenant so that they aren't prompted to grant the same consent individually.
 
-    ![Screenshot of the Permissions requested page with Consent on behalf of your organization selected.](media/secure-cloud-user-integration-tutorial/secure-cloud-user-integration-permissions-requested-organization-consent.png)
+    ![Screenshot of the Permissions requested page with Consent on behalf of your organization selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-tutorial/secure-cloud-user-integration-permissions-requested-organization-consent.png)
 3. Select **Accept**.
 
 After consent is granted, Microsoft Entra ID creates the **Secure Cloud User Integration** enterprise application in your tenant.
@@ -131,7 +131,7 @@ Important
 
 If organizational consent isn't granted, users might be prompted to consent individually during their first sign-in, depending on your tenant's consent policies.
 
-For more information, see [Consent experience for applications in Microsoft Entra ID](../../identity-platform/application-consent-experience) and [Overview of user and admin consent](../enterprise-apps/user-admin-consent-overview).
+For more information, see [Consent experience for applications in Microsoft Entra ID](../../identity-platform/application-consent-experience.md) and [Overview of user and admin consent](../enterprise-apps/user-admin-consent-overview.md).
 
 ## Step 5: Complete sign-in
 
@@ -143,11 +143,11 @@ The enterprise application created during consent is used for subsequent SSO and
 
 Confirm that the initial sign-in and consent process created the application.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Search for **Secure Cloud User Integration** and confirm that the application appears in the list.
 
-    ![Screenshot of the Enterprise applications list with Secure Cloud User Integration highlighted.](media/secure-cloud-user-integration-tutorial/secure-cloud-user-integration-listed.png)
+    ![Screenshot of the Enterprise applications list with Secure Cloud User Integration highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-tutorial/secure-cloud-user-integration-listed.png)
 
 ## Test single sign-on
 
@@ -182,7 +182,7 @@ If users see a message that administrator approval is required:
 - Contact a Microsoft Entra administrator authorized to grant the required consent.
 - Have an authorized administrator review the requested permissions and grant consent on behalf of the organization.
 
-For more information, see [Overview of user and admin consent](../enterprise-apps/user-admin-consent-overview).
+For more information, see [Overview of user and admin consent](../enterprise-apps/user-admin-consent-overview.md).
 
 ### A user can't sign in
 

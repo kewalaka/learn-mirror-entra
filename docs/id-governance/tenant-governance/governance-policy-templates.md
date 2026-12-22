@@ -37,7 +37,7 @@ Governance policy templates are a foundational component of the Tenant Governanc
 
 Note
 
-Governance policy templates define cross-tenant access for governance relationships. They aren't [resource policy definitions](resource-policy-concepts), which use Rego to evaluate resource changes. Creating a governance policy template doesn't create a resource policy assignment.
+Governance policy templates define cross-tenant access for governance relationships. They aren't [resource policy definitions](resource-policy-concepts.md), which use Rego to evaluate resource changes. Creating a governance policy template doesn't create a resource policy assignment.
 
 ## How governance policy templates work
 
@@ -59,7 +59,7 @@ You can optionally set **Relationship lifetime** to a whole number from 1 to 730
 
 An unset lifetime creates a non-expiring relationship. Editing a template doesn't automatically change an active relationship's lifetime. To apply new terms, send a new **Initial** request using the same template ID and have the governed tenant approve it.
 
-Renewal uses the lifetime and permissions already stored in the relationship's policy snapshot, not a newer version of the template. See [Manage relationship expiration and renewal](how-to-manage-relationship-expiration).
+Renewal uses the lifetime and permissions already stored in the relationship's policy snapshot, not a newer version of the template. See [Manage relationship expiration and renewal](how-to-manage-relationship-expiration.md).
 
 ## Cross-tenant delegated administration configuration
 
@@ -68,13 +68,13 @@ By selecting Microsoft Entra built-in roles and assigning them to a group in the
 - Sign in to the governed tenant using their governing tenant credentials.
 - Manage the governed tenant without needing a local or business-to-business (B2B) account in that tenant.
 
-Each group can have multiple role assignments, and each policy template can have multiple groups defined. When you create the governance relationship, Tenant Governance creates [granular delegated admin privileges (GDAP)](cross-tenant-delegated-administration) role assignments in the governed tenant.
+Each group can have multiple role assignments, and each policy template can have multiple groups defined. When you create the governance relationship, Tenant Governance creates [granular delegated admin privileges (GDAP)](cross-tenant-delegated-administration.md) role assignments in the governed tenant.
 
 ## Tenant configuration permissions
 
 In the **Create policy template** wizard, use the optional **Tenant configuration** step to add application and delegated permissions for Tenant Configuration Management.
 
-Application permissions support app-only operations, such as capturing snapshots and running monitors. Delegated permissions support configuration deployments on behalf of the signed-in administrator. These API permissions are separate from the cross-tenant delegated administration roles assigned to administrator groups. For workload-specific requirements, see [Configure configuration management service permissions](how-to-set-up-permissions-tenant-monitoring).
+Application permissions support app-only operations, such as capturing snapshots and running monitors. Delegated permissions support configuration deployments on behalf of the signed-in administrator. These API permissions are separate from the cross-tenant delegated administration roles assigned to administrator groups. For workload-specific requirements, see [Configure configuration management service permissions](how-to-set-up-permissions-tenant-monitoring.md).
 
 ## Multitenant application configuration
 

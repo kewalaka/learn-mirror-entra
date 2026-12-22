@@ -35,11 +35,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Review access to groups & applications in access reviews - Microsoft Entra ID Governance
 
-Microsoft Entra ID simplifies how enterprises manage access to groups and applications in Microsoft Entra ID and other Microsoft web services with a feature called access reviews. This article covers how a designated reviewer performs an access review for members of a group or users with access to an application. If you want to review access to an access package, read [Review access of an access package in entitlement management](entitlement-management-access-reviews-review-access).
+Microsoft Entra ID simplifies how enterprises manage access to groups and applications in Microsoft Entra ID and other Microsoft web services with a feature called access reviews. This article covers how a designated reviewer performs an access review for members of a group or users with access to an application. If you want to review access to an access package, read [Review access of an access package in entitlement management](entitlement-management-access-reviews-review-access.md).
 
 Note
 
-If you're looking to delegate **access package approval requests** to someone else, see [Delegate approvals in My Access](delegate-approvals-my-access).
+If you're looking to delegate **access package approval requests** to someone else, see [Delegate approvals in My Access](delegate-approvals-my-access.md).
 
 ## Perform access review by using the My Access portal
 
@@ -53,7 +53,7 @@ There could be delays in receiving email. In some cases, it could take up to 24 
 
 1. Look for an email from Microsoft asking you to review access. Here's an example email message:
 
-    ![Screenshot of example email from Microsoft to review access to a group.](media/perform-access-review/access-review-email-preview.png)
+    ![Screenshot of example email from Microsoft to review access to a group.](https://learn.microsoft.com/en-us/entra/id-governance/media/perform-access-review/access-review-email-preview.png)
 2. Select the **Start review** link to open the access review.
 
 ### Go directly to My Access
@@ -74,13 +74,13 @@ After you open My Access under **Groups and Apps**, you can see:
 
 Select the name of an access review to get started.
 
-![Screenshot of pending access reviews list for apps and groups.](media/perform-access-review/access-reviews-list-preview.png)
+![Screenshot of pending access reviews list for apps and groups.](https://learn.microsoft.com/en-us/entra/id-governance/media/perform-access-review/access-reviews-list-preview.png)
 
 After it opens, you'll see the list of users in scope for the access review.
 
 Note
 
-If the request is to review your own access, the page looks different. For more information, see [Review access for yourself to groups or applications](review-your-access).
+If the request is to review your own access, the page looks different. For more information, see [Review access for yourself to groups or applications](review-your-access.md).
 
 There are two ways that you can approve or deny access:
 
@@ -95,7 +95,7 @@ There are two ways that you can approve or deny access:
 
     If you're unsure if a user should continue to have access, you can select **Don't know**. The user gets to keep their access, and your choice is recorded in the audit logs. Keep in mind that any information you provide is available to other reviewers. They can read your comments and take them into account when they review the request.
 
-    ![Screenshot of open access review listing the users who need review.](media/perform-access-review/user-list-preview.png)
+    ![Screenshot of open access review listing the users who need review.](https://learn.microsoft.com/en-us/entra/id-governance/media/perform-access-review/user-list-preview.png)
 4. The administrator of the access review might require you to supply a reason for your decision in the **Reason** box, even when a reason isn't required. You can still provide a reason for your decision. The information that you include is available to other approvers for review.
 5. Select **Submit**.
 
@@ -116,7 +116,7 @@ If you have **No sign-in within 30 days** or **Peer outlier** enabled, follow th
 
 1. Select one or more users, and then select **Accept recommendations**.
 
-    ![Screenshot of open access review listing that shows the Accept recommendations button.](media/perform-access-review/accept-recommendations-preview.png)
+    ![Screenshot of open access review listing that shows the Accept recommendations button.](https://learn.microsoft.com/en-us/entra/id-governance/media/perform-access-review/accept-recommendations-preview.png)
 
     Or to accept recommendations for all unreviewed users, make sure that no users are selected and then select the **Accept recommendations** button on the top bar.
 2. Select **Submit** to accept the recommendations.
@@ -133,7 +133,7 @@ You'll either review access manually or accept the recommendations based on sign
 
 If you're the second-stage or third-stage reviewer, you'll also see the decisions made by the reviewers in the prior stages, if the administrator enabled this setting when creating the access review. The decision made by a second-stage or third-stage reviewer overwrites the previous stage. So, the decision that the second-stage reviewer makes overwrites the first stage. And the third-stage reviewer's decision overwrites the second stage.
 
-![Screenshot showing selection of a user to show the multi-stage access review results.](media/perform-access-review/multi-stage-access-review.png)
+![Screenshot showing selection of a user to show the multi-stage access review results.](https://learn.microsoft.com/en-us/entra/id-governance/media/perform-access-review/multi-stage-access-review.png)
 
 Approve or deny access as outlined in Review access for one or more users.
 
@@ -152,7 +152,7 @@ Note
 
 Unlike internal users and B2B collaboration users, B2B direct connect users and teams *don't* have recommendations based on last sign-in activity when you perform the review.
 
-If a team you review shares channels, all B2B direct connect users and teams that access those shared channels are part of the review. This includes B2B collaboration users and internal users. When a B2B direct connect user or team is denied access in an access review, the user loses access to every shared channel in the team. To learn more about B2B direct connect users, read [B2B direct connect](../external-id/b2b-direct-connect-overview).
+If a team you review shares channels, all B2B direct connect users and teams that access those shared channels are part of the review. This includes B2B collaboration users and internal users. When a B2B direct connect user or team is denied access in an access review, the user loses access to every shared channel in the team. To learn more about B2B direct connect users, read [B2B direct connect](../external-id/b2b-direct-connect-overview.md).
 
 ## Set up what will happen if no action is taken on access review
 

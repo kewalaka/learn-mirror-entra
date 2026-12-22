@@ -37,9 +37,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Admins can create policies that target specific network locations as a signal along with other conditions in their decision making process. They can include or exclude these network locations as part of their policy configuration. These network locations might include public IPv4 or IPv6 network information, countries or regions, unknown areas that don't map to specific countries or regions, or [Global Secure Access compliant network](../../global-secure-access/how-to-compliant-network).
+Admins can create policies that target specific network locations as a signal along with other conditions in their decision making process. They can include or exclude these network locations as part of their policy configuration. These network locations might include public IPv4 or IPv6 network information, countries or regions, unknown areas that don't map to specific countries or regions, or [Global Secure Access compliant network](../../global-secure-access/how-to-compliant-network.md).
 
-[![Diagram showing Conditional Access signals and the decision to enforce organizational policy.](media/common-conditional-access-media/conditional-access-signal-decision-enforcement.png)](media/common-conditional-access-media/conditional-access-signal-decision-enforcement.png#lightbox)
+[![Diagram showing Conditional Access signals and the decision to enforce organizational policy.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/common-conditional-access-media/conditional-access-signal-decision-enforcement.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/common-conditional-access-media/conditional-access-signal-decision-enforcement.png#lightbox)
 
 Note
 
@@ -58,7 +58,7 @@ The **Location** condition moved and was renamed **Network**. Initially, this co
 
 Updates or changes appear in both locations. The functionality remains the same, and existing policies using **Location** continue to work without changes.
 
-[![Screenshot showing the network assignment condition in a Conditional Access policy.](media/concept-assignment-network/network-assignment.png)](media/concept-assignment-network/network-assignment.png#lightbox)
+[![Screenshot showing the network assignment condition in a Conditional Access policy.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-assignment-network/network-assignment.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-assignment-network/network-assignment.png#lightbox)
 
 ## When configured in policy
 
@@ -82,13 +82,13 @@ This option applies to:
 
 #### Multifactor authentication trusted IPs
 
-Using the trusted IPs section of multifactor authentication's service settings isn't recommended. This control accepts only IPv4 addresses and is designed for specific scenarios covered in the article [Configure Microsoft Entra multifactor authentication settings](../authentication/howto-mfa-mfasettings#trusted-ips).
+Using the trusted IPs section of multifactor authentication's service settings isn't recommended. This control accepts only IPv4 addresses and is designed for specific scenarios covered in the article [Configure Microsoft Entra multifactor authentication settings](../authentication/howto-mfa-mfasettings.md#trusted-ips).
 
 If you have these trusted IPs configured, they show up as **MFA Trusted IPs** in the list of locations for the location condition.
 
 ### All Compliant Network locations
 
-Organizations with access to Global Secure Access features see another location listed, consisting of users and devices that comply with your organization's security policies. For more information, see [Enable Global Secure Access signaling for Conditional Access](/en-us/entra/global-secure-access/how-to-compliant-network#enable-global-secure-access-signaling-for-conditional-access). Use it with Conditional Access policies to perform a compliant network check for access to resources.
+Organizations with access to Global Secure Access features see another location listed, consisting of users and devices that comply with your organization's security policies. For more information, see [Enable Global Secure Access signaling for Conditional Access](../../global-secure-access/how-to-compliant-network.md#enable-global-secure-access-signaling-for-conditional-access). Use it with Conditional Access policies to perform a compliant network check for access to resources.
 
 ### Selected networks and locations
 
@@ -96,9 +96,9 @@ With this option, select one or more named locations. For a policy with this set
 
 ## How are these locations defined?
 
-Locations are in the [Microsoft Entra admin center](https://entra.microsoft.com) under **Entra ID** &gt; **Conditional Access** &gt; **Named locations**. Admins with at least the [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator) role can create and update named locations.
+Locations are in the [Microsoft Entra admin center](https://entra.microsoft.com) under **Entra ID** &gt; **Conditional Access** &gt; **Named locations**. Admins with at least the [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator) role can create and update named locations.
 
-[![Screenshot of named locations in the Microsoft Entra admin center.](media/concept-assignment-network/named-locations.png)](media/concept-assignment-network/named-locations.png#lightbox)
+[![Screenshot of named locations in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-assignment-network/named-locations.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-assignment-network/named-locations.png#lightbox)
 
 Named locations might include an organization's headquarters network ranges, VPN network ranges, or ranges you want to block. Named locations contain IPv4 address ranges, IPv6 address ranges, or countries.
 
@@ -145,9 +145,9 @@ To define a named location by country or region, do the following:
 - Add one or more countries/regions.
 - Optionally choose to **Include unknown countries/regions**.
 
-[![Screenshot of creating a new location using countries.](media/concept-assignment-network/new-location-countries.png)](media/concept-assignment-network/new-location-countries.png#lightbox)
+[![Screenshot of creating a new location using countries.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-assignment-network/new-location-countries.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-assignment-network/new-location-countries.png#lightbox)
 
-When selecting **Determine location by IP address**, Microsoft Entra ID resolves the user's IPv4 or [IPv6](/en-us/troubleshoot/azure/active-directory/azure-ad-ipv6-support) address to a country or region, based on a periodically updated mapping table.
+When selecting **Determine location by IP address**, Microsoft Entra ID resolves the user's IPv4 or [IPv6](https://learn.microsoft.com/en-us/troubleshoot/azure/active-directory/azure-ad-ipv6-support) address to a country or region, based on a periodically updated mapping table.
 
 To use **Determine location by GPS coordinates**, users need the Microsoft Authenticator app installed on their mobile device. Every hour, the system contacts the user’s Microsoft Authenticator app to collect the GPS location of their mobile device.
 
@@ -162,11 +162,11 @@ Note
 
 A Conditional Access policy with GPS-based named locations in report-only mode prompts users to share their GPS location, not sharing this information may result in a block.
 
-GPS location can be used with [passwordless phone sign-in](../authentication/concept-authentication-authenticator-app) only if MFA push notifications are also enabled. Users can use Microsoft Authenticator to sign in, but they also need to approve subsequent MFA push notifications to share their GPS location.
+GPS location can be used with [passwordless phone sign-in](../authentication/concept-authentication-authenticator-app.md) only if MFA push notifications are also enabled. Users can use Microsoft Authenticator to sign in, but they also need to approve subsequent MFA push notifications to share their GPS location.
 
-GPS location doesn't work when only [passwordless authentication methods](../authentication/concept-authentication-passkeys-fido2) are set.
+GPS location doesn't work when only [passwordless authentication methods](../authentication/concept-authentication-passkeys-fido2.md) are set.
 
-Multiple Conditional Access policies might prompt users for their GPS location before all are applied. Because of the way Conditional Access policies are applied, a user might be denied access if they pass the location check but fail another policy. For more information about policy enforcement, see the article [Building a Conditional Access policy](concept-conditional-access-policies).
+Multiple Conditional Access policies might prompt users for their GPS location before all are applied. Because of the way Conditional Access policies are applied, a user might be denied access if they pass the location check but fail another policy. For more information about policy enforcement, see the article [Building a Conditional Access policy](concept-conditional-access-policies.md).
 
 Important
 
@@ -178,21 +178,21 @@ Some IP addresses can't be mapped to a specific country or region. To capture th
 
 ## Restore deleted locations
 
-If a Conditional Access policy or location is deleted, it can be restored within the 30 day soft-delete period. For more information about restoring Conditional Access policies and named locations, see the article [Recover from deletions](../../architecture/recover-from-deletions#conditional-access-policies).
+If a Conditional Access policy or location is deleted, it can be restored within the 30 day soft-delete period. For more information about restoring Conditional Access policies and named locations, see the article [Recover from deletions](../../architecture/recover-from-deletions.md#conditional-access-policies).
 
 ## Common questions
 
 ### Is there Graph API support
 
-Graph API support for named locations is available. For more information, see the [namedLocation API](/en-us/graph/api/resources/namedlocation).
+Graph API support for named locations is available. For more information, see the [namedLocation API](https://learn.microsoft.com/en-us/graph/api/resources/namedlocation).
 
 ### What if I use a cloud proxy or VPN
 
 When you use a cloud-hosted proxy or VPN solution, the IP address Microsoft Entra ID uses while evaluating a policy is the IP address of the proxy. The X-Forwarded-For (XFF) header, which contains the user’s public IP address, isn't used because there's no validation that it comes from a trusted source. This lack of validation could allow faking an IP address.
 
-When a cloud proxy is in place, a policy that requires a [Microsoft Entra hybrid joined or compliant device](policy-alt-all-users-compliant-hybrid-or-mfa#create-a-conditional-access-policy) can be easier to manage. Keeping an up-to-date list of IP addresses used by your cloud-hosted proxy or VPN solution is nearly impossible.
+When a cloud proxy is in place, a policy that requires a [Microsoft Entra hybrid joined or compliant device](policy-alt-all-users-compliant-hybrid-or-mfa.md#create-a-conditional-access-policy) can be easier to manage. Keeping an up-to-date list of IP addresses used by your cloud-hosted proxy or VPN solution is nearly impossible.
 
-We recommend organizations utilize Global Secure Access to enable [source IP restoration](/en-us/entra/global-secure-access/how-to-source-ip-restoration) to avoid this change in address and simplify management.
+We recommend organizations utilize Global Secure Access to enable [source IP restoration](../../global-secure-access/how-to-source-ip-restoration.md) to avoid this change in address and simplify management.
 
 ### When is a location evaluated
 

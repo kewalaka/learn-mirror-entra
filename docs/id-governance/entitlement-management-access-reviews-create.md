@@ -38,17 +38,17 @@ To reduce the risk of stale access, you should enable periodic reviews of users 
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 Note
 
-Catalog access reviews now support access packages (preview). For more information, see [Include access packages in catalog access reviews](catalog-access-reviews-access-packages).
+Catalog access reviews now support access packages (preview). For more information, see [Include access packages in catalog access reviews](catalog-access-reviews-access-packages.md).
 
 ## Create an access review of an access package
 
-You can enable access reviews when [creating a new access package](entitlement-management-access-package-create) or [editing an existing access package assignment policy](entitlement-management-access-package-lifecycle-policy) policy. If you have multiple policies, for different communities of users to request access, you can have independent access review schedules for each policy. Follow these steps to enable access reviews of an access package's assignments:
+You can enable access reviews when [creating a new access package](entitlement-management-access-package-create.md) or [editing an existing access package assignment policy](entitlement-management-access-package-lifecycle-policy.md) policy. If you have multiple policies, for different communities of users to request access, you can have independent access review schedules for each policy. Follow these steps to enable access reviews of an access package's assignments:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Access reviews** &gt; **Access package**.
 3. To create a new access package, select **New access package**.
 4. To edit an existing access policy, in the left menu, select **Access packages** and open the access package you want to edit. Then, in the left menu, select **Policies**, and select the policy that has the lifecycle settings you want to edit.
@@ -63,7 +63,7 @@ You can enable access reviews when [creating a new access package](entitlement-m
 
     Based on your selection, a user's assignment to the access package expires on a certain date, a specific number of days after they're approved, or never.
 
-    ![Access package - Lifecycle Expiration settings](media/entitlement-management-access-reviews/expiration.png)
+    ![Access package - Lifecycle Expiration settings](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-reviews/expiration.png)
 7. Select **Show advanced expiration settings** to show other settings.
 8. To allow users to extend their assignments, set **Allow users to extend access** to **Yes**.
 
@@ -75,27 +75,27 @@ You can enable access reviews when [creating a new access package](entitlement-m
     The same approval settings that were specified on the Requests tab will be used.
 10. Next, move the **Require access reviews** toggle to **Yes**.
 
-    ![Add the access review](media/entitlement-management-access-reviews/access-reviews-pane.png)
+    ![Add the access review](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-reviews/access-reviews-pane.png)
 11. Specify the date the reviews start next to **Starting on**.
 12. Next, set the **Review frequency** to **Annually**, **Bi-annually**, **Quarterly** or **Monthly**. This setting determines how often access reviews occur.
 13. Set the **Duration** to define how many days each review of the recurring series is open for input from reviewers. For example, you might schedule an annual review that starts on January 1 and is open for review for 30 days so that reviewers have until the end of the month to respond.
 14. Next to **Reviewers**, select **Self-review** if you want users to perform their own access review or select **Specific reviewer(s)** if you want to designate a reviewer. You can also select **Manager** if you want to designate the reviewer’s manager to be the reviewer. If you select this option, you need to add a **fallback** to forward the review to in case the manager can't be found in the system.
 15. If you selected **Specific reviewer(s)**, specify which users do the access review:
 
-    ![Select Add reviewers](media/entitlement-management-access-reviews/access-reviews-add-reviewer.png)
+    ![Select Add reviewers](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-reviews/access-reviews-add-reviewer.png)
 
     1. Select **Add reviewers**.
     2. In the **Select reviewers** pane, search for and select the user(s) you want to be a reviewer.
     3. When you've selected your reviewer(s), select the **Select** button.
 
-    ![Specify the reviewers](media/entitlement-management-access-reviews/access-reviews-select-reviewer.png)
+    ![Specify the reviewers](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-reviews/access-reviews-select-reviewer.png)
 16. If you selected **Manager**, specify the fallback reviewer:
 
     1. Select **Add fallback reviewers**.
     2. In the Select fallback reviewers pane, search for and select the user(s) you want to be fallback reviewer(s) for the reviewer's manager.
     3. When you've selected your fallback reviewer(s), select the **Select** button.
 
-    ![Add the fallback reviewers](media/entitlement-management-access-reviews/access-reviews-select-manager.png)
+    ![Add the fallback reviewers](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-reviews/access-reviews-select-manager.png)
 17. There are other advanced settings you can configure. To configure other advanced access review settings, select **Show advanced access review settings**:
 
     1. If you want to specify what happens to users' access when a reviewer doesn't respond, select **If reviewers don't respond**, and then select one of the following:
@@ -104,7 +104,7 @@ You can enable access reviews when [creating a new access package](entitlement-m
         - **Remove access** if you want the users' access removed.
         - **Take recommendations** if you want a decision to be made based on recommendations from MyAccess.
 
-        ![Add advanced access review settings](media/entitlement-management-access-reviews/advanced-access-reviews.png)
+        ![Add advanced access review settings](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-reviews/advanced-access-reviews.png)
     2. If you want to see system recommendations, select **Show reviewer decision helpers**. The system's recommendations are based on the users' activity. The reviewers see one of the following recommendations:
 
         - **approve** the review if the user has signed-in at least once during the last 30 days.
@@ -119,13 +119,13 @@ After the start date, an access review will be listed in the **Access reviews** 
 1. In **Identity Governance**, select **Access packages** then select the access package with the access review status you'd like to check.
 2. Once you are on the access package overview, select **Access reviews** on the left menu.
 
-    ![Select access reviews](media/entitlement-management-access-reviews/access-review-status-access-package-overview.png)
+    ![Select access reviews](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-reviews/access-review-status-access-package-overview.png)
 3. A list appears that contains all of the policies that have access reviews associated with them. Select the review to see its report.
 
-    ![List of access reviews](media/entitlement-management-access-reviews/access-review-status-select-access-reviews.png)
+    ![List of access reviews](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-reviews/access-review-status-select-access-reviews.png)
 4. When you view the report, it shows the number of users reviewed and the actions taken by the reviewer on them.
 
-    ![View review status](media/entitlement-management-access-reviews/access-review-status.png)
+    ![View review status](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-reviews/access-review-status.png)
 
 ## Access reviews email notifications
 

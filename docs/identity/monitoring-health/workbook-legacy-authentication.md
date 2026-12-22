@@ -43,19 +43,19 @@ This article gives you an overview of the **Sign-ins using legacy authentication
 
 To use Azure Workbooks for Microsoft Entra ID, you need:
 
-- A Microsoft Entra tenant with a [Premium P1 license](../../fundamentals/get-started-premium)
+- A Microsoft Entra tenant with a [Premium P1 license](../../fundamentals/get-started-premium.md)
 - A Log Analytics workspace *and* access to that workspace
 - The appropriate roles for Azure Monitor *and* Microsoft Entra ID
 
 ### Log Analytics workspace
 
-You must create a [Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace)*before* you can use Microsoft Entra Workbooks. several factors determine access to Log Analytics workspaces. You need the right roles for the workspace *and* the resources sending the data.
+You must create a [Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace)*before* you can use Microsoft Entra Workbooks. several factors determine access to Log Analytics workspaces. You need the right roles for the workspace *and* the resources sending the data.
 
-For more information, see [Manage access to Log Analytics workspaces](/en-us/azure/azure-monitor/logs/manage-access).
+For more information, see [Manage access to Log Analytics workspaces](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/manage-access).
 
 ### Azure Monitor roles
 
-Azure Monitor provides [two built-in roles](/en-us/azure/azure-monitor/roles-permissions-security#monitoring-reader) for viewing monitoring data and editing monitoring settings. Azure role-based access control (RBAC) also provides two Log Analytics built-in roles that grant similar access.
+Azure Monitor provides [two built-in roles](https://learn.microsoft.com/en-us/azure/azure-monitor/roles-permissions-security#monitoring-reader) for viewing monitoring data and editing monitoring settings. Azure role-based access control (RBAC) also provides two Log Analytics built-in roles that grant similar access.
 
 - **View**:
 
@@ -79,13 +79,13 @@ Read only access allows you to view Microsoft Entra ID log data inside a workboo
 
     - Security Administrator
 
-For more information on Microsoft Entra built-in roles, see [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference).
+For more information on Microsoft Entra built-in roles, see [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference.md).
 
-For more information on the Log Analytics RBAC roles, see [Azure built-in roles](/en-us/azure/role-based-access-control/built-in-roles#log-analytics-contributor).
+For more information on the Log Analytics RBAC roles, see [Azure built-in roles](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#log-analytics-contributor).
 
 ## Description
 
-![Screenshot of workbook thumbnail.](media/workbook-legacy-authentication/sign-ins-legacy-auth.png)
+![Screenshot of workbook thumbnail.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/workbook-legacy-authentication/sign-ins-legacy-auth.png)
 
 Microsoft Entra ID supports several of the most widely used authentication and authorization protocols including legacy authentication. Legacy authentication refers to basic authentication, which was once a widely used industry-standard method for passing user name and password information through a client to an identity provider.
 
@@ -130,12 +130,12 @@ This workbook supports multiple filters:
 - Application
 - Status of the sign-in (success or failure)
 
-![Filter options](media/workbook-legacy-authentication/filter-options.png)
+![Filter options](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/workbook-legacy-authentication/filter-options.png)
 
 ## Best practices
 
-- For guidance on blocking legacy authentication in your environment, see [Block legacy authentication to Microsoft Entra ID with Conditional Access](../conditional-access/policy-block-legacy-authentication).
-- Many email protocols that once relied on legacy authentication now support more secure modern authentication methods. If you see legacy email authentication protocols in this workbook, consider migrating to modern authentication for email instead. For more information, see [Deprecation of Basic authentication in Exchange Online](/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online).
+- For guidance on blocking legacy authentication in your environment, see [Block legacy authentication to Microsoft Entra ID with Conditional Access](../conditional-access/policy-block-legacy-authentication.md).
+- Many email protocols that once relied on legacy authentication now support more secure modern authentication methods. If you see legacy email authentication protocols in this workbook, consider migrating to modern authentication for email instead. For more information, see [Deprecation of Basic authentication in Exchange Online](https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/deprecation-of-basic-authentication-exchange-online).
 - Some clients can use both legacy authentication or modern authentication depending on client configuration. If you see “modern mobile/desktop client” or “browser” for a client in the Microsoft Entra logs, it's using modern authentication. If it has a specific client or protocol name, such as “Exchange ActiveSync,” it's using legacy authentication to connect to Microsoft Entra ID. The client types in Conditional Access, and the Microsoft Entra reporting page in the Microsoft Entra admin center demarcate modern authentication clients and legacy authentication clients for you, and only legacy authentication is captured in this workbook.
-- To learn more about identity protection, see [What is identity protection](../../id-protection/overview-identity-protection).
-- For more information about Microsoft Entra workbooks, see [How to use Microsoft Entra workbooks](howto-use-workbooks).
+- To learn more about identity protection, see [What is identity protection](../../id-protection/overview-identity-protection.md).
+- For more information about Microsoft Entra workbooks, see [How to use Microsoft Entra workbooks](howto-use-workbooks.md).

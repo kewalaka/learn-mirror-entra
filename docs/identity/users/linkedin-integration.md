@@ -50,7 +50,7 @@ Exceptions:
 - The setting is off by default for Microsoft Entra organizations provisioned in Germany. Note that the setting isn't available for customers using Microsoft Cloud Germany.
 - The setting is off by default for organizations provisioned in France.
 
-Once LinkedIn account connections are enabled for your organization, the account connections work after users consent to apps accessing company data on their behalf. For information about the user consent setting, see [How to remove a user's access to an application](../enterprise-apps/methods-for-removing-user-access).
+Once LinkedIn account connections are enabled for your organization, the account connections work after users consent to apps accessing company data on their behalf. For information about the user consent setting, see [How to remove a user's access to an application](../enterprise-apps/methods-for-removing-user-access.md).
 
 ## Enable LinkedIn account connections in the Azure portal
 
@@ -60,7 +60,7 @@ Important
 
 Microsoft recommends that you use roles with the fewest permissions. This practice helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios or when you can't use an existing role.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator).
 2. Select Microsoft Entra ID.
 3. Select **Users** &gt; **All users**.
 4. Select **User settings**.
@@ -70,7 +70,7 @@ Microsoft recommends that you use roles with the fewest permissions. This practi
     - Select **Selected group** to enable the service for only a group of selected users in your organization.
     - Select **No** to withdraw consent from all users in your organization.
 
-    ![Screenshot of integrating LinkedIn account connections in the organization.](media/linkedin-integration/linkedin-integration.png)
+    ![Screenshot of integrating LinkedIn account connections in the organization.](https://learn.microsoft.com/en-us/entra/identity/users/media/linkedin-integration/linkedin-integration.png)
 6. When you're done, select **Save** to save your settings.
 
 Important

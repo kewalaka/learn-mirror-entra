@@ -50,7 +50,7 @@ You'll also learn about other common AD FS tasks that you might need to perform 
 | Add an AD FS server | Learn how to expand an AD FS farm with an extra AD FS server. |
 | Add an AD FS Web Application Proxy (WAP) server | Learn how to expand an AD FS farm with an additional WAP server. |
 | Add a federated domain | Learn how to add a federated domain. |
-| [Update the TLS/SSL certificate](how-to-connect-fed-ssl-update) | Learn how to update the TLS/SSL certificate for an AD FS farm. |
+| [Update the TLS/SSL certificate](how-to-connect-fed-ssl-update.md) | Learn how to update the TLS/SSL certificate for an AD FS farm. |
 | **Customize AD FS** |  |
 | Add a custom company logo or illustration | Learn how to customize an AD FS sign-in page with a company logo and illustration. |
 | Add a sign-in description | Learn how to add a sign-in page description. |
@@ -62,7 +62,7 @@ You can perform various AD FS-related tasks in Microsoft Entra Connect with mini
 
 Important
 
-Please note that if you are configuring federation with AD FS or PingFederate you will need either an account with the global administrator role or an account that has the [hybrid identity administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator) and [domain name administrator](../../role-based-access-control/permissions-reference#domain-name-administrator) roles. The configurations related to federation require permissions that the [hybrid identity administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator) currently doesn't have but the [domain name administrator](../../role-based-access-control/permissions-reference#domain-name-administrator) role does.
+Please note that if you are configuring federation with AD FS or PingFederate you will need either an account with the global administrator role or an account that has the [hybrid identity administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) and [domain name administrator](../../role-based-access-control/permissions-reference.md#domain-name-administrator) roles. The configurations related to federation require permissions that the [hybrid identity administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) currently doesn't have but the [domain name administrator](../../role-based-access-control/permissions-reference.md#domain-name-administrator) role does.
 
 ## Repair the trust
 
@@ -70,22 +70,22 @@ You can use Microsoft Entra Connect to check the current health of the AD FS and
 
 1. Select **Repair Microsoft Entra ID and ADFS Trust** from the list of tasks.
 
-    ![Screenshot of the &quot;Additional tasks&quot; page for repairing the Microsoft Entra ID and AD FS trust.](media/how-to-connect-fed-management/repairadtrust1.png)
+    ![Screenshot of the &quot;Additional tasks&quot; page for repairing the Microsoft Entra ID and AD FS trust.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/repairadtrust1.png)
 2. On the **Connect to Microsoft Entra ID** page, provide your Hybrid Identity Administrator credentials for Microsoft Entra ID, and then select **Next**.
 
-    ![Screenshot that shows the &quot;Connect to Microsoft Entra ID&quot; page with example credentials entered.](media/how-to-connect-fed-management/repairadtrust2.png)
+    ![Screenshot that shows the &quot;Connect to Microsoft Entra ID&quot; page with example credentials entered.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/repairadtrust2.png)
 3. On the **Remote access credentials** page, enter the credentials for the domain administrator.
 
-    ![Screenshot that shows the &quot;Remote access credentials&quot; page with example domain administrator credentials entered.](media/how-to-connect-fed-management/repairadtrust3.png)
+    ![Screenshot that shows the &quot;Remote access credentials&quot; page with example domain administrator credentials entered.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/repairadtrust3.png)
 4. Select **Next**.
 
     Microsoft Entra Connect checks for certificate health and shows any issues.
 
-    ![Screenshot of the &quot;Certificates&quot; page displaying the state of the current certificates.](media/how-to-connect-fed-management/repairadtrust4.png)
+    ![Screenshot of the &quot;Certificates&quot; page displaying the state of the current certificates.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/repairadtrust4.png)
 
     The **Ready to configure** page shows the list of actions that will be performed to repair the trust.
 
-    ![Screenshot that shows the &quot;Ready to configure&quot; page with a list of actions to be performed.](media/how-to-connect-fed-management/repairadtrust5.png)
+    ![Screenshot that shows the &quot;Ready to configure&quot; page with a list of actions to be performed.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/repairadtrust5.png)
 5. Select **Install** to repair the trust.
 
 Note
@@ -100,20 +100,20 @@ The choice of UPN in Microsoft Entra Connect defaults to the userPrincipalName a
 
 An example of choosing a different attribute for the UPN is shown in the following image:
 
-![Screenshot that shows the &quot;Microsoft Entra sign-in configuration&quot; page for choosing a different attribute for the UPN.](media/how-to-connect-fed-management/attributeselection.png)
+![Screenshot that shows the &quot;Microsoft Entra sign-in configuration&quot; page for choosing a different attribute for the UPN.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/attributeselection.png)
 
 Configuring an alternative sign-in ID for AD FS consists of two main steps:
 
 1. **Configure the right set of issuance claims**: The issuance claim rules in the Microsoft Entra ID relying party trust are modified to use the selected UserPrincipalName attribute as the alternative ID of the user.
 2. **Enable an alternative sign-in ID in the AD FS configuration**: The AD FS configuration is updated so that AD FS can look up users in the appropriate forests by using the alternative ID. This configuration is supported for AD FS on Windows Server 2012 R2 (with KB2919355) or later. If the AD FS servers are 2012 R2, Microsoft Entra Connect checks for the presence of the required KB. If the KB isn't detected, a warning is displayed after the configuration is completed, as shown in the following image:
 
-    ![Screenshot of the &quot;Configuration complete&quot; page displaying a warning for a missing KB on Windows Server 2012 R2.](media/how-to-connect-fed-management/kbwarning.png)
+    ![Screenshot of the &quot;Configuration complete&quot; page displaying a warning for a missing KB on Windows Server 2012 R2.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/kbwarning.png)
 
     If there's a missing KB, you can remedy the configuration by installing the required [KB2919355](https://go.microsoft.com/fwlink/?LinkID=396590). You can then follow the instructions in repair the trust.
 
 Note
 
-For more information about alternateID and steps to manually configure it, see [Configure an alternative sign-in ID](/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id).
+For more information about alternateID and steps to manually configure it, see [Configure an alternative sign-in ID](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id).
 
 ## Add an AD FS server
 
@@ -123,28 +123,28 @@ To add an AD FS server, Microsoft Entra Connect requires a PFX certificate. Ther
 
 1. Select **Deploy an additional Federation Server**, and then select **Next**.
 
-    ![Screenshot of the &quot;Additional tasks&quot; pane for deploying an additional federation server.](media/how-to-connect-fed-management/addnewadfsserver1.png)
+    ![Screenshot of the &quot;Additional tasks&quot; pane for deploying an additional federation server.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/addnewadfsserver1.png)
 2. On the **Connect to Microsoft Entra ID** page, enter your Hybrid Identity Administrator credentials for Microsoft Entra ID, and then select **Next**.
 
-    ![Screenshot that shows the &quot;Connect to Microsoft Entra ID&quot; page with sample credentials entered.](media/how-to-connect-fed-management/addnewadfsserver2.png)
+    ![Screenshot that shows the &quot;Connect to Microsoft Entra ID&quot; page with sample credentials entered.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/addnewadfsserver2.png)
 3. Provide the domain administrator credentials.
 
-    ![Screenshot that shows the &quot;Connect to Microsoft Entra ID&quot; page, with sample credentials entered.](media/how-to-connect-fed-management/addnewadfsserver3.png)
+    ![Screenshot that shows the &quot;Connect to Microsoft Entra ID&quot; page, with sample credentials entered.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/addnewadfsserver3.png)
 4. Microsoft Entra Connect asks for the password of the PFX file that you provided when you configured your new AD FS farm with Microsoft Entra Connect. Select **Enter Password** to provide the password for the PFX file.
 
-    ![Screenshot of the &quot;Domain Administrator credentials&quot; page, with example credentials entered.](media/how-to-connect-fed-management/addnewadfsserver4.png)
+    ![Screenshot of the &quot;Domain Administrator credentials&quot; page, with example credentials entered.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/addnewadfsserver4.png)
 
-    ![Screenshot that shows the &quot;Specify SSL certificate&quot; page after a password for the PFX file is entered.](media/how-to-connect-fed-management/addnewadfsserver5.png)
+    ![Screenshot that shows the &quot;Specify SSL certificate&quot; page after a password for the PFX file is entered.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/addnewadfsserver5.png)
 5. On the **AD FS Servers** page, enter the server name or IP address to be added to the AD FS farm.
 
-    ![Screenshot that shows the &quot;AD FS Servers&quot; page.](media/how-to-connect-fed-management/addnewadfsserver6.png)
+    ![Screenshot that shows the &quot;AD FS Servers&quot; page.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/addnewadfsserver6.png)
 6. Select **Next**, and then continue completing the final **Configure** page.
 
     After Microsoft Entra Connect has finished adding the servers to the AD FS farm, you'll be given the option to verify the connectivity.
 
-    ![Screenshot that shows the &quot;Ready to configure&quot; page with a list of actions to be completed after you select &quot;Install&quot;.](media/how-to-connect-fed-management/addnewadfsserver7.png)
+    ![Screenshot that shows the &quot;Ready to configure&quot; page with a list of actions to be completed after you select &quot;Install&quot;.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/addnewadfsserver7.png)
 
-    ![Screenshot that shows the &quot;Installation complete&quot; page.](media/how-to-connect-fed-management/addnewadfsserver8.png)
+    ![Screenshot that shows the &quot;Installation complete&quot; page.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/addnewadfsserver8.png)
 
 ## Add an AD FS WAP server
 
@@ -154,25 +154,25 @@ To add a Web Application Proxy server, Microsoft Entra Connect requires the PFX 
 
 1. Select **Deploy Web Application Proxy** from the list of available tasks.
 
-    ![Deploy Web Application Proxy](media/how-to-connect-fed-management/wapserver1.png)
+    ![Deploy Web Application Proxy](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/wapserver1.png)
 2. Provide the Azure Hybrid Identity Administrator credentials.
 
-    ![Screenshot that shows the &quot;Connect to Microsoft Entra ID&quot; page with an example username and password entered.](media/how-to-connect-fed-management/wapserver2.png)
-3. On the **Specify SSL certificate** page, provide the password for the PFX file that you provided when you configured the AD FS farm with Microsoft Entra Connect. ![Certificate password](media/how-to-connect-fed-management/wapserver3.png)
+    ![Screenshot that shows the &quot;Connect to Microsoft Entra ID&quot; page with an example username and password entered.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/wapserver2.png)
+3. On the **Specify SSL certificate** page, provide the password for the PFX file that you provided when you configured the AD FS farm with Microsoft Entra Connect. ![Certificate password](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/wapserver3.png)
 
-    ![Specify TLS/SSL certificate](media/how-to-connect-fed-management/wapserver4.png)
+    ![Specify TLS/SSL certificate](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/wapserver4.png)
 4. Add the server to be added as a WAP server. Because the WAP server might not be joined to the domain, the wizard asks for administrative credentials to the server being added.
 
-    ![Administrative server credentials](media/how-to-connect-fed-management/wapserver5.png)
+    ![Administrative server credentials](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/wapserver5.png)
 5. On the **Proxy trust credentials** page, provide administrative credentials to configure the proxy trust and access the primary server in the AD FS farm.
 
-    ![Proxy trust credentials](media/how-to-connect-fed-management/wapserver6.png)
+    ![Proxy trust credentials](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/wapserver6.png)
 6. On the **Ready to configure** page, the wizard shows the list of actions that will be performed.
 
-    ![Screenshot that shows the &quot;Ready to configure&quot; page, with a list of actions to be performed.](media/how-to-connect-fed-management/wapserver7.png)
+    ![Screenshot that shows the &quot;Ready to configure&quot; page, with a list of actions to be performed.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/wapserver7.png)
 7. Select **Install** to finish the configuration. After the configuration is complete, the wizard gives you the option to verify the connectivity to the servers. Select **Verify** to check connectivity.
 
-    ![Installation complete](media/how-to-connect-fed-management/wapserver8.png)
+    ![Installation complete](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/wapserver8.png)
 
 ## Add a federated domain
 
@@ -180,23 +180,23 @@ It's easy to add a domain to be federated with Microsoft Entra ID by using Micro
 
 1. To add a federated domain, select **Add an additional Microsoft Entra domain**.
 
-    ![Screenshot of the &quot;Additional tasks&quot; pane for selecting &quot;Add an additional Microsoft Entra domain&quot;.](media/how-to-connect-fed-management/additionaldomain1.png)
+    ![Screenshot of the &quot;Additional tasks&quot; pane for selecting &quot;Add an additional Microsoft Entra domain&quot;.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/additionaldomain1.png)
 2. On the next page of the wizard, provide the Hybrid Administrator credentials for Microsoft Entra ID.
 
-    ![Screenshot that shows the &quot;Additional tasks&quot; pane for selecting &quot;Add an additional Microsoft Entra domain&quot;.](media/how-to-connect-fed-management/additionaldomain2.png)
+    ![Screenshot that shows the &quot;Additional tasks&quot; pane for selecting &quot;Add an additional Microsoft Entra domain&quot;.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/additionaldomain2.png)
 3. On the **Remote access credentials** page, provide the domain administrator credentials.
 
-    ![Screenshot showing the &quot;Additional tasks&quot; pane for selecting &quot;Add an additional Microsoft Entra domain&quot;.](media/how-to-connect-fed-management/additionaldomain3.png)
+    ![Screenshot showing the &quot;Additional tasks&quot; pane for selecting &quot;Add an additional Microsoft Entra domain&quot;.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/additionaldomain3.png)
 4. On the next page, the wizard provides a list of Microsoft Entra domains that you can federate your on-premises directory with. Choose the domain from the list.
 
-    ![Screenshot of the &quot;Additional tasks&quot; pane, showing how to add an additional Microsoft Entra domain.](media/how-to-connect-fed-management/additionaldomain4.png)
+    ![Screenshot of the &quot;Additional tasks&quot; pane, showing how to add an additional Microsoft Entra domain.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/additionaldomain4.png)
 
-    After you choose the domain, the wizard informs you about further actions that it will take and the impact of the configuration. In some cases, if you select a domain that isn't yet verified in Microsoft Entra ID, the wizard helps you verify the domain. For more information, see [Add your custom domain name to Microsoft Entra ID](../../../fundamentals/add-custom-domain).
+    After you choose the domain, the wizard informs you about further actions that it will take and the impact of the configuration. In some cases, if you select a domain that isn't yet verified in Microsoft Entra ID, the wizard helps you verify the domain. For more information, see [Add your custom domain name to Microsoft Entra ID](../../../fundamentals/add-custom-domain.md).
 5. Select **Next**.
 
     The **Ready to configure** page lists the actions that Microsoft Entra Connect will perform.
 
-    ![Screenshot of the &quot;Additional tasks&quot; pane that shows how to add an additional Microsoft Entra domain.](media/how-to-connect-fed-management/additionaldomain5.png)
+    ![Screenshot of the &quot;Additional tasks&quot; pane that shows how to add an additional Microsoft Entra domain.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-management/additionaldomain5.png)
 6. Select **Install** to finish the configuration.
 
 Note
@@ -233,7 +233,7 @@ Set-AdfsGlobalWebContent -SignInPageDescriptionText "<p>Sign-in to Contoso requi
 
 ## Modify AD FS claim rules
 
-AD FS supports a rich claim language that you can use to create custom claim rules. For more information, see [The Role of the Claim Rule Language](/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/dd807118%28v=ws.11%29).
+AD FS supports a rich claim language that you can use to create custom claim rules. For more information, see [The Role of the Claim Rule Language](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/dd807118%28v=ws.11%29).
 
 The following sections describe how you can write custom rules for some scenarios that relate to Microsoft Entra ID and AD FS federation.
 

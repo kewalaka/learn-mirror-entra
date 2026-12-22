@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 By using self-service password reset (SSPR) in Microsoft Entra ID, users can change or reset their password with no administrator or helpdesk involvement. Typically, users open a web browser on another device to access the [SSPR portal](https://aka.ms/sspr). To improve the experience on computers that run Windows 7, 8, 8.1, 10, and 11, you can enable users to reset their password on the Windows sign-in screen.
 
-![Screenshot that shows examples of Windows sign-in screens with the SSPR link.](media/howto-sspr-windows/windows-reset-password.png)
+![Screenshot that shows examples of Windows sign-in screens with the SSPR link.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-sspr-windows/windows-reset-password.png)
 
 This article shows administrators how to enable SSPR for Windows devices in an enterprise.
 
@@ -49,7 +49,7 @@ The following limitations apply to using SSPR from the Windows sign-in screen:
 
 - Password reset isn't currently supported from a Remote Desktop or from Hyper-V enhanced sessions.
 - Some non-Microsoft credential providers are known to cause problems with this feature.
-- Disabling user account control via modification of the [EnableLUA registry key](/en-us/openspecs/windows_protocols/ms-gpsb/958053ae-5397-4f96-977f-b7700ee461ec) is known to cause issues.
+- Disabling user account control via modification of the [EnableLUA registry key](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-gpsb/958053ae-5397-4f96-977f-b7700ee461ec) is known to cause issues.
 - This feature doesn't work for networks with 802.1x network authentication deployed and the option **Perform immediately before user logon**. For networks with 802.1x network authentication deployed, we recommend that you use machine authentication to enable this feature.
 - Microsoft Entra hybrid-joined machines must have network connectivity line of sight to a domain controller to use the new password and update cached credentials. The devices must either be on the organization's internal network or on a virtual private network with network access to an on-premises domain controller. If SSPR is the only requirement, the network connection line to the domain controller isn't required.
 - If you use an image, before you run `sysprep` ensure that the web cache is cleared for the built-in administrator before you perform the `CopyProfile` step. For more information, see [Performance poor when using custom default user profile](https://support.microsoft.com/help/4056823/performance-issue-with-custom-default-user-profile).
@@ -79,7 +79,7 @@ To configure a Windows 11 or Windows 10 device for SSPR on the sign-in screen, r
 
 ### Windows 11 and Windows 10 prerequisites
 
-- Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) and [enable Microsoft Entra SSPR](tutorial-enable-sspr).
+- Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) and [enable Microsoft Entra SSPR](tutorial-enable-sspr.md).
 - Users must register for SSPR before they use this feature on the [Windows sign-in screen](https://aka.ms/ssprsetup).
     - All users must provide authentication contact information before they can reset their password, which isn't unique to using SSPR from the Windows sign-in screen.
 - Network proxy requirements:
@@ -113,7 +113,7 @@ Deploying the configuration change to enable SSPR from the Windows sign-in scree
     Select **Next**.
 5. You can assign the policy to specific users, devices, or groups. Assign the profile that you want for your environment. Best practice is to assign it to a test group of devices first, and then select **Next**.
 
-    For more information, see [Assign user and device profiles in Microsoft Intune](/en-us/mem/intune/configuration/device-profile-assign).
+    For more information, see [Assign user and device profiles in Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/configuration/device-profile-assign).
 6. Configure the applicability rules that you want for your environment, such as **Assign profile if OS edition is Windows 10 Enterprise**, and then select **Next**.
 7. Review your profile, and then select **Create**.
 
@@ -134,7 +134,7 @@ To enable SSPR on the Windows sign-in screen by using a registry key, follow the
 
 If you have problems using SSPR from the Windows sign-in screen, the Microsoft Entra audit log includes information about the IP address and `ClientType`, where the password reset occurred, as shown in the following example output.
 
-![Screenshot that shows an example Windows 7 password reset in the Microsoft Entra audit log.](media/howto-sspr-windows/windows-7-sspr-azure-ad-audit-log.png)
+![Screenshot that shows an example Windows 7 password reset in the Microsoft Entra audit log.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-sspr-windows/windows-7-sspr-azure-ad-audit-log.png)
 
 When users reset their password from the sign-in screen of a Windows 11 or 10 device, a low-privilege temporary account called `defaultuser1` is created. This account is used to keep the password reset process secure.
 
@@ -163,13 +163,13 @@ To configure a Windows 7, 8, or 8.1 device for SSPR on the Windows sign-in scree
 
 ### Windows 7, 8, and 8.1 prerequisites
 
-- Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) and [enable Microsoft Entra SSPR](tutorial-enable-sspr).
+- Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) and [enable Microsoft Entra SSPR](tutorial-enable-sspr.md).
 - Users must register for SSPR on the [Windows sign-in screen](https://aka.ms/ssprsetup)before they use this feature.
     - All users must provide authentication contact information before they can reset their password, which isn't unique to using SSPR from the Windows sign-in screen.
 - Network proxy requirements:
     - Port 443 to `passwordreset.microsoftonline.com`.
 - Patched Windows 7 or Windows 8.1 operating system.
-- TLS 1.2 enabled by following the guidance in [Transport Layer Security (TLS) registry settings](/en-us/windows-server/security/tls/tls-registry-settings#tls-12).
+- TLS 1.2 enabled by following the guidance in [Transport Layer Security (TLS) registry settings](https://learn.microsoft.com/en-us/windows-server/security/tls/tls-registry-settings#tls-12).
 - If more than one non-Microsoft credential provider is enabled on your machine, users see more than one user profile on the Windows sign-in screen.
 
 Warning
@@ -188,7 +188,7 @@ For Windows 7, 8, and 8.1, a small component must be installed on the machine to
 4. After the reboot, on the Windows sign-in screen, choose a user and select **Forgot password?** to initiate the password reset workflow.
 5. Follow the steps to reset your password.
 
-    ![Screenshot that shows an example of Windows 7 with the Forgot password? SSPR flow.](media/howto-sspr-windows/windows-7-sspr.png)
+    ![Screenshot that shows an example of Windows 7 with the Forgot password? SSPR flow.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-sspr-windows/windows-7-sspr.png)
 
 #### Silent installation
 
@@ -201,7 +201,7 @@ To install or uninstall the SSPR component without prompts, use the following co
 
 If you have problems when you use SSPR from the Windows sign-in screen, events are logged on the machine and in Microsoft Entra ID. Microsoft Entra events include information about the IP address and the `ClientType` parameter where the password reset occurred.
 
-![Screenshot that shows an example Windows 7 password reset in the Microsoft Entra audit log.](media/howto-sspr-windows/windows-7-sspr-azure-ad-audit-log.png)
+![Screenshot that shows an example Windows 7 password reset in the Microsoft Entra audit log.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-sspr-windows/windows-7-sspr-azure-ad-audit-log.png)
 
 If more logging is required, change a registry key on the machine to enable verbose logging. Enable verbose logging for troubleshooting purposes only by using the following registry key value:
 
@@ -217,7 +217,7 @@ HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\Credential Provide
 
 With SSPR configured for your Windows devices, what are the changes for the user? How do they know that they can reset their password on the sign-in screen? The following example screenshots show other options for a user to reset their password by using SSPR.
 
-![Screenshot that shows Windows 7 and 10 sign-in screens with the SSPR link shown.](media/howto-sspr-windows/windows-reset-password.png)
+![Screenshot that shows Windows 7 and 10 sign-in screens with the SSPR link shown.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-sspr-windows/windows-reset-password.png)
 
 When users attempt to sign in, they see a **Reset password** or **Forgot password** link that opens the SSPR experience on the sign-in screen. Now users can reset their password without having to use another device to access a web browser.
 

@@ -91,8 +91,8 @@ When you try to manually add or maintain these objects, you run the risk of anot
 
 Review the following articles to become familiar with these concepts:
 
-- [Microsoft Entra UserPrincipalName population](../hybrid/connect/plan-connect-userprincipalname)
-- [How the proxyAddresses attribute is populated in Microsoft Entra ID](/en-us/troubleshoot/azure/active-directory/proxyaddresses-attribute-populate)
+- [Microsoft Entra UserPrincipalName population](../hybrid/connect/plan-connect-userprincipalname.md)
+- [How the proxyAddresses attribute is populated in Microsoft Entra ID](https://learn.microsoft.com/en-us/troubleshoot/azure/active-directory/proxyaddresses-attribute-populate)
 
 ## Considerations
 
@@ -122,7 +122,7 @@ In most cases, there are no changes to users as their `UserPrincipalName` and `p
 
 ## Deep dive
 
-Want to learn more about what's happening behind the scenes? Here's a deep dive into the backend operation that triggers mass object changes in Microsoft Entra ID. Before you dive in, check out the [Microsoft Entra Connect Sync service shadow attributes](../hybrid/connect/how-to-connect-syncservice-shadow-attributes) article to understand the shadow attributes.
+Want to learn more about what's happening behind the scenes? Here's a deep dive into the backend operation that triggers mass object changes in Microsoft Entra ID. Before you dive in, check out the [Microsoft Entra Connect Sync service shadow attributes](../hybrid/connect/how-to-connect-syncservice-shadow-attributes.md) article to understand the shadow attributes.
 
 ### UserPrincipalName
 

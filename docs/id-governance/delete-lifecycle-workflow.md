@@ -40,18 +40,18 @@ When a workflow is deleted, it enters a soft-delete state. During this period, y
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 ## Delete a workflow by using the Microsoft Entra admin center
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **Workflows**.
 3. On the **Workflows** page, select the workflow that you want to delete. Then select **Delete**.
 
-    ![Screenshot of a list of workflows with one selected, along with the Delete button.](media/delete-lifecycle-workflow/delete-button.png)
+    ![Screenshot of a list of workflows with one selected, along with the Delete button.](https://learn.microsoft.com/en-us/entra/id-governance/media/delete-lifecycle-workflow/delete-button.png)
 4. Confirm that you want to delete the workflow by selecting the **Delete** button.
 
-    ![Screenshot of confirming the deletion of a workflow.](media/delete-lifecycle-workflow/delete-workflow.png)
+    ![Screenshot of confirming the deletion of a workflow.](https://learn.microsoft.com/en-us/entra/id-governance/media/delete-lifecycle-workflow/delete-workflow.png)
 
 ## View deleted workflows in the Microsoft Entra admin center
 
@@ -60,26 +60,26 @@ After you delete workflows, you can view them on the **Deleted workflows** page.
 1. On the left pane, select **Deleted workflows**.
 2. On the **Deleted workflows** page, check the list of deleted workflows. Each workflow has a description, the date of deletion, and a permanent delete date. By default, the permanent delete date for a workflow is 30 days after it was originally deleted.
 
-    ![Screenshot of a list of deleted workflows.](media/delete-lifecycle-workflow/deleted-list.png)
+    ![Screenshot of a list of deleted workflows.](https://learn.microsoft.com/en-us/entra/id-governance/media/delete-lifecycle-workflow/deleted-list.png)
 3. To restore a deleted workflow, select it and then select **Restore workflow**.
 
     To permanently delete a workflow immediately, select it and then select **Delete permanently**.
 
 ## Delete a workflow by using Microsoft Graph
 
-To delete a workflow by using an API via Microsoft Graph, see [Delete a lifecycle workflow](/en-us/graph/api/identitygovernance-workflow-delete?view=graph-rest-beta&amp;preserve-view=true).
+To delete a workflow by using an API via Microsoft Graph, see [Delete a lifecycle workflow](https://learn.microsoft.com/en-us/graph/api/identitygovernance-workflow-delete?view=graph-rest-beta&preserve-view=true).
 
 ## View deleted workflows by using Microsoft Graph
 
-To view a list of deleted workflows by using an API via Microsoft Graph, see [List deleted workflows](/en-us/graph/api/identitygovernance-lifecycleworkflowscontainer-list-deleteditems).
+To view a list of deleted workflows by using an API via Microsoft Graph, see [List deleted workflows](https://learn.microsoft.com/en-us/graph/api/identitygovernance-lifecycleworkflowscontainer-list-deleteditems).
 
 ## Permanently delete a workflow by using Microsoft Graph
 
-To permanently delete a workflow by using an API via Microsoft Graph, see [Permanently delete a deleted workflow](/en-us/graph/api/identitygovernance-deleteditemcontainer-delete).
+To permanently delete a workflow by using an API via Microsoft Graph, see [Permanently delete a deleted workflow](https://learn.microsoft.com/en-us/graph/api/identitygovernance-deleteditemcontainer-delete).
 
 ## Restore a deleted workflow by using Microsoft Graph
 
-To restore a deleted workflow by using an API via Microsoft Graph, see [Restore a deleted workflow](/en-us/graph/api/identitygovernance-workflow-restore).
+To restore a deleted workflow by using an API via Microsoft Graph, see [Restore a deleted workflow](https://learn.microsoft.com/en-us/graph/api/identitygovernance-workflow-restore).
 
 Note
 

@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Spotinst single sign-on (SSO) enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Spotinst into Microsoft Entra ID, you need to add Spotinst from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Spotinst** in the search box.
 4. Select **Spotinst** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Spotinst
 
@@ -91,12 +91,12 @@ To configure and test Microsoft Entra SSO with Spotinst, perform the following s
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Spotinst** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** section, if you want to configure the application in IDP initiated mode, perform the following steps:
 
     1. Make sure **Reply URL** is set to: https://console.spotinst.com/auth/saml.
@@ -105,7 +105,7 @@ Follow these steps to enable Microsoft Entra SSO.
 6. Select **Save**.
 7. Spotinst application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 8. In addition to above, Spotinst application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -115,24 +115,24 @@ Follow these steps to enable Microsoft Entra SSO.
     | LastName | user.surname |
 9. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 10. On the **Set up Spotinst** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Spotinst SSO
 
 1. In a different web browser window, sign in to Spotinst as a Security Administrator.
 2. Select the **user icon** on the top right side of the screen and select **Settings**.
 
-    ![Screenshot shows Settings selected from the User icon.](media/spotinst-tutorial/settings.png)
+    ![Screenshot shows Settings selected from the User icon.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/spotinst-tutorial/settings.png)
 3. Select the **SECURITY** tab on the top and then select **Identity Providers** and perform the following steps:
 
-    ![Spotinst security](media/spotinst-tutorial/security.png)
+    ![Spotinst security](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/spotinst-tutorial/security.png)
 
     a. Copy the **Relay State** value for your instance and paste it in **Relay State** textbox in **Basic SAML Configuration** section.
 
@@ -150,15 +150,15 @@ The objective of this section is to create a user called Britta Simon in Spotins
 
     b. Select the **user icon** on the top right side of the screen and select **Settings**.
 
-    ![Screenshot shows Settings selected from the User icon.](media/spotinst-tutorial/settings.png)
+    ![Screenshot shows Settings selected from the User icon.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/spotinst-tutorial/settings.png)
 
     c. Select **Users** and select **ADD USER**.
 
-    ![Screenshot shows ADD USER selected from Users.](media/spotinst-tutorial/add-user.png)
+    ![Screenshot shows ADD USER selected from Users.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/spotinst-tutorial/add-user.png)
 
     d. On the add user section, perform the following steps:
 
-    ![Screenshot shows the Add user section where you can enter the values described.](media/spotinst-tutorial/new-user.png)
+    ![Screenshot shows the Add user section where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/spotinst-tutorial/new-user.png)
 
     1. In the **Full Name** textbox, enter the full name of user like `BrittaSimon`.
     2. In the **Email** textbox, enter the email address of the user like `brittasimon@contoso.com`.

@@ -83,18 +83,18 @@ In this article, you configure and test Microsoft Entra SSO for on-premises conf
 
 ## Download and Install the private network connector Service
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Application proxy**.
 3. Select **Download connector service**.
 
-    ![Screenshot for Download connector service.](media/confluence-app-proxy-tutorial/download-connector-service.png)
+    ![Screenshot for Download connector service.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/confluence-app-proxy-tutorial/download-connector-service.png)
 4. Accept terms & conditions to download connector. Once downloaded, install it to the system, which hosts the confluence application.
 
 ## Add an On-premises Application in Microsoft Entra ID
 
 To add an Application proxy, we need to create an enterprise application.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. Choose **Add an on-premises application**.
 4. Type the name of the application and select the create button at the bottom left column.
@@ -111,26 +111,26 @@ To add an Application proxy, we need to create an enterprise application.
 
 Now that you've prepared your environment and installed a connector, you're ready to add confluence applications to Microsoft Entra ID.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. Select **Confluence SAML SSO by Microsoft** widget from the Microsoft Entra Gallery.
 
 ## Configure SSO for Confluence SAML SSO Application in Microsoft Entra ID
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Open the **Confluence SAML SSO by Microsoft** &gt; **Single sign-on**.
 4. On the **Select a single sign-on method** page, select **SAML**.
 5. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot for Edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot for Edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 6. On the Basic SAML Configuration section, enter the **External Url** value for the following fields: identifier, Reply URL, SignOn URL.
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -144,7 +144,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to Confluence Microsoft Entra App.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Confluence SAML SSO by Microsoft**.
 3. In the app's overview page, find the **Manage** section and select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment** dialog.
@@ -154,4 +154,4 @@ In this section, you enable B.Simon to use single sign-on by granting access to 
 
 Note
 
-Complete the setup of the JIRA SAML SSO by Microsoft application by following [this](jiramicrosoft-tutorial) article.
+Complete the setup of the JIRA SAML SSO by Microsoft application by following [this](jiramicrosoft-tutorial.md) article.

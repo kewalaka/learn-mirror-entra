@@ -72,7 +72,7 @@ It’s best practice to only request access to the minimum permissions your app 
 
 ### Add permissions into static consent
 
-Static consent is a way of requesting permissions from users or administrators at the time of an application's registration, rather than at runtime. Static consent requires the app to declare all the permissions it needs in the **App registrations** pane in the Microsoft Entra admin center. Using The Microsoft Entra admin center, you can only update permissions for static consent. To learn more about the different types of consent, see [Types of consent](consent-types-developer). To learn how to update permissions for dynamic consent, refer to the Microsoft Graph tab of this article.
+Static consent is a way of requesting permissions from users or administrators at the time of an application's registration, rather than at runtime. Static consent requires the app to declare all the permissions it needs in the **App registrations** pane in the Microsoft Entra admin center. Using The Microsoft Entra admin center, you can only update permissions for static consent. To learn more about the different types of consent, see [Types of consent](consent-types-developer.md). To learn how to update permissions for dynamic consent, refer to the Microsoft Graph tab of this article.
 
 ::: zone pivot="portal"
 
@@ -82,14 +82,14 @@ You can add permissions to static consent in two different ways in the Microsoft
 
 ### Option 1: Add permissions in the **API permissions** pane
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator) or application owner.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator) or application owner.
 2. Browse to **Entra ID** &gt; **App registrations** &gt; **All applications**.
 3. Find the app registration that you want to add permissions to and select it. You can add permissions in two different ways:
 4. Add permissions in **API permissions**pane.
     1. Locate the **API permissions** pane and select **Add a permission**.
     2. Select the API that you want to access and the permission that you want to request from the list of available options and select **Add permissions**.
 
-        [![Screenshot of API permissions pane.](media/howto-update-permissions/add-permissions.png)](media/howto-update-permissions/add-permissions.png#lightbox)
+        [![Screenshot of API permissions pane.](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-update-permissions/add-permissions.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-update-permissions/add-permissions.png#lightbox)
 
 ### Option 2: Add permissions to the application manifest
 
@@ -105,13 +105,13 @@ You can add permissions to static consent in two different ways in the Microsoft
 To complete the following steps of adding permissions, you need the following resources and privileges:
 
 - Run the HTTP requests in a tool of your choice, for example, in your app, or through Graph Explorer.
-- Run the APIs as a user with at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator), or as an owner of the target app registration.
+- Run the APIs as a user with at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator), or as an owner of the target app registration.
 - The app used to make these changes must be granted the `Application.ReadWrite.All` permission.
 
-1. Identify the permissions your app requires, their permission IDs, and whether they're app roles (application permissions) or delegated permissions. For example, if you want to request Microsoft Graph permissions, see [Microsoft Graph permissions](/en-us/graph/permissions-reference#permission-scenarios) for a list of permissions and their IDs.
+1. Identify the permissions your app requires, their permission IDs, and whether they're app roles (application permissions) or delegated permissions. For example, if you want to request Microsoft Graph permissions, see [Microsoft Graph permissions](https://learn.microsoft.com/en-us/graph/permissions-reference#permission-scenarios) for a list of permissions and their IDs.
 2. Add the required Microsoft Graph permissions to your app.
 
-    The following example calls the [Update application](/en-us/graph/api/application-update) API to add the required Microsoft Graph permissions to an app registration identified by object ID `ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0`. This example uses `Analytics.Read` and `Application.Read.All` delegated permission and application permission. Microsoft Graph is identified as a ServicePrincipal object with `00000003-0000-0000-c000-000000000000` as its globally unique `AppId`.
+    The following example calls the [Update application](https://learn.microsoft.com/en-us/graph/api/application-update) API to add the required Microsoft Graph permissions to an app registration identified by object ID `ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0`. This example uses `Analytics.Read` and `Application.Read.All` delegated permission and application permission. Microsoft Graph is identified as a ServicePrincipal object with `00000003-0000-0000-c000-000000000000` as its globally unique `AppId`.
 
     ```http
     PATCH https://graph.microsoft.com/v1.0/applications/aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb
@@ -173,7 +173,7 @@ After permissions are added to your application, users or admins need to grant c
 
 When the added permissions require admin consent, the required actions vary based on app type:
 
-- **Single tenant app and multitenant app in home tenant**: The user must sign in as at least a [Privileged Role Administrator role](../identity/role-based-access-control/permissions-reference#privileged-role-administrator) and [grant tenant-wide consent](../identity/enterprise-apps/grant-admin-consent).
+- **Single tenant app and multitenant app in home tenant**: The user must sign in as at least a [Privileged Role Administrator role](../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator) and [grant tenant-wide consent](../identity/enterprise-apps/grant-admin-consent.md).
 - **Multi-tenant apps in customer's tenants**: User sees new consent prompts on their next sign-in attempt. If the permissions only require user consent, the user can grant consent. If the permissions require admin consent, the user must contact their administrator to grant consent.
 
 ### Stop requesting unused permissions
@@ -188,7 +188,7 @@ Removing a permission from your app registration doesn't automatically revoke th
 
 ::: zone pivot="portal"
 
-To stop requesting permissions that require static consent, you need to remove the permission from the **App registrations** pane. An admin of the tenant also needs to revoke the permission on the **Enterprise applications** pane. For more information on how to revoke permissions granted to an enterprise application, see [Revoke permissions for an enterprise application](../identity/enterprise-apps/manage-application-permissions#review-and-revoke-permissions-in-the-microsoft-entra-admin-center).
+To stop requesting permissions that require static consent, you need to remove the permission from the **App registrations** pane. An admin of the tenant also needs to revoke the permission on the **Enterprise applications** pane. For more information on how to revoke permissions granted to an enterprise application, see [Revoke permissions for an enterprise application](../identity/enterprise-apps/manage-application-permissions.md#review-and-revoke-permissions-in-the-microsoft-entra-admin-center).
 
 In this section, you learn how to stop requesting permissions for static consent.
 
@@ -196,14 +196,14 @@ You can remove permissions from static consent in two different ways in the Micr
 
 ### Option 1: From the **API permissions** pane
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator) or application owner.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator) or application owner.
 2. Browse to **Entra ID** &gt; **App registrations** &gt; **All applications**.
 3. Find the app registration that you want to remove permissions from and select it.
 4. Remove the permissions from the **API permissions**pane:
     1. Locate the **API permissions** pane and find the permissions you want to remove.
     2. Select the API that you want to remove and select **Revoke admin consent** first and **remove permission** next. It ensures that the granted permission is removed from your tenant.
 
-        [![Screenshot shows how to remove permissions via the API permissions pane.](media/howto-update-permissions/remove-permissions.png)](media/howto-update-permissions/remove-permissions.png#lightbox)
+        [![Screenshot shows how to remove permissions via the API permissions pane.](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-update-permissions/remove-permissions.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-update-permissions/remove-permissions.png#lightbox)
 
 ### Option 2: From the application manifest
 
@@ -219,12 +219,12 @@ You can remove permissions from static consent in two different ways in the Micr
 To complete the following steps of removing permissions, you need the following resources and privileges:
 
 - Run the HTTP requests in a tool of your choice, for example, in your app, or through Graph Explorer.
-- Call the APIs as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator), or as an owner of the target app registration.
+- Call the APIs as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator), or as an owner of the target app registration.
 - The app used to make these changes must be granted the `Application.ReadWrite.All` permission.
 
 1. Identify the permissions for your app.
 2. For example, to stop your app from requesting Microsoft Graph permissions, identify the Microsoft Graph permissions for your app, their permission IDs, and whether they're app roles (application permissions) or delegated permissions.
-3. Remove the unwanted Microsoft Graph permissions from your app. The following example calls the [Update application](/en-us/graph/api/application-update) API to remove the unwanted Microsoft Graph permissions from an app registration identified by a sample client ID `ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0`. In this example, the application has `Analytics.Read`, `User.Read`, and `Application.Read.All`. We need to remove `Analytics.Read` and `Application.Read.All` delegated permission and application permission. Microsoft Graph is identified as a ServicePrincipal object with `00000003-0000-0000-c000-000000000000` as its globally unique `AppId` and Microsoft Graph as its `DisplayName` and `AppDisplayName`.
+3. Remove the unwanted Microsoft Graph permissions from your app. The following example calls the [Update application](https://learn.microsoft.com/en-us/graph/api/application-update) API to remove the unwanted Microsoft Graph permissions from an app registration identified by a sample client ID `ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0`. In this example, the application has `Analytics.Read`, `User.Read`, and `Application.Read.All`. We need to remove `Analytics.Read` and `Application.Read.All` delegated permission and application permission. Microsoft Graph is identified as a ServicePrincipal object with `00000003-0000-0000-c000-000000000000` as its globally unique `AppId` and Microsoft Graph as its `DisplayName` and `AppDisplayName`.
 
     ```http
     PATCH https://graph.microsoft.com/v1.0/applications/00001111-aaaa-2222-bbbb-3333cccc4444
@@ -283,7 +283,7 @@ The request should be similar to the following example:
 
 After the permissions are removed from the app registration, an admin in the tenant also needs to revoke consent to protect your organization's data. When the removed permission requires admin consent, the required actions vary based on app type:
 
-- **Single tenant app and multitenant app in home tenant**: For a single tenant app, contact the admin of the tenant to revoke the permissions already granted to the app. For a multitenant app, contact the admins of all the tenants where instances of your application reside to [revoke permissions granted to the enterprise application](../identity/enterprise-apps/manage-application-permissions). Revoking consent to the removed permissions ensures that the application doesn't maintain access through the removed permission.
+- **Single tenant app and multitenant app in home tenant**: For a single tenant app, contact the admin of the tenant to revoke the permissions already granted to the app. For a multitenant app, contact the admins of all the tenants where instances of your application reside to [revoke permissions granted to the enterprise application](../identity/enterprise-apps/manage-application-permissions.md). Revoking consent to the removed permissions ensures that the application doesn't maintain access through the removed permission.
 - **Multi-tenant apps in customers' tenants**: Ensure that you communicate with your customers to revoke permissions through announcements, blogs and any other communication channels.
 
 For both single tenant and multitenant apps, nonadmin users in tenants where user consent is enabled can use the MyApps portal to revoke consent to permissions they previously granted. For more information on how end users can revoke permissions in the MyApps portal, see [Revoke end user consent](https://support.microsoft.com/account-billing/edit-or-revoke-application-permissions-in-the-my-apps-portal-169be2b4-ee26-4338-aea8-d19bb2f329ee).

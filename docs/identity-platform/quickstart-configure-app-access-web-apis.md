@@ -39,8 +39,8 @@ By specifying a web API's scopes in your client app's registration, the client a
 ## Prerequisites
 
 - An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- Completion of [Quickstart: Register an application](quickstart-register-app)
-- Completion of [Quickstart: Configure an application to expose a web API](quickstart-configure-app-expose-web-apis)
+- Completion of [Quickstart: Register an application](quickstart-register-app.md)
+- Completion of [Quickstart: Configure an application to expose a web API](quickstart-configure-app-expose-web-apis.md)
 
 ## Add permissions to access your web API
 
@@ -48,34 +48,34 @@ To enable client applications to access web APIs, you need to add permissions to
 
 To grant a client application to access to your own web API, you need to have two app registrations;
 
-- [A client app registration](quickstart-register-app#register-an-application)
-- [A web API registration](quickstart-configure-app-expose-web-apis) with exposed scopes
+- [A client app registration](quickstart-register-app.md#register-an-application)
+- [A web API registration](quickstart-configure-app-expose-web-apis.md) with exposed scopes
 
 The diagram shows how the two app registrations relate to one another, where the client app has different permission types and the web API has different scopes that the client application can access. In this section, you add permissions to the client app's registration.
 
-![Line diagram showing a web API with exposed scopes on the right and a client app on the left with those scopes selected as permissions](media/quickstart-configure-app-access-web-apis/diagram-01-app-permission-to-api-scopes.svg)
+![Line diagram showing a web API with exposed scopes on the right and a client app on the left with those scopes selected as permissions](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-configure-app-access-web-apis/diagram-01-app-permission-to-api-scopes.svg)
 
 Once you've registered both your client app and web API and you've exposed the API by creating scopes, you can configure the client's permissions to the API by following these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant containing the app registration from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant containing the app registration from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **App registrations**, and then select your client application (*not* your web API).
 4. Select **API permissions**, then **Add a permission** and select **My APIs** in the sidebar.
 
-    ![Screenshot with highlighted buttons of App registrations, API permissions, Add a permission and My APIs to enable the user to request API permissions.](media/quickstart-configure-app-access-web-apis/portal-path-to-my-apis-pane.png)
+    ![Screenshot with highlighted buttons of App registrations, API permissions, Add a permission and My APIs to enable the user to request API permissions.](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-configure-app-access-web-apis/portal-path-to-my-apis-pane.png)
 5. Select the web API you registered as part of the prerequisites, and select **Delegated permissions**.
 
     - **Delegated permissions** are appropriate for client apps that access a web API as the signed-in user, and whose access should be restricted to the permissions you select in the next step. Leave **Delegated permissions** selected for this example.
     - **Application permissions** are for service- or daemon-type applications that need to access a web API as themselves, without user interaction for sign-in or consent. Unless you've defined application roles for your web API, this option is disabled.
 6. Under **Select permissions**, expand the resource whose scopes you defined for your web API, and select the permissions the client app should have on behalf of the signed-in user.
 
-    - If you used the example scope names specified in the [previous quickstart](quickstart-configure-app-expose-web-apis), you should see **Employees.Read.All** and `Employees.Write.All`.
+    - If you used the example scope names specified in the [previous quickstart](quickstart-configure-app-expose-web-apis.md), you should see **Employees.Read.All** and `Employees.Write.All`.
 7. Select the permission you created while completing the prerequisites, for example, `Employees.Read.All`.
 8. Select **Add permissions** to complete the process.
 
 After adding permissions to your API, you should see the selected permissions under **Configured permissions**. The following image shows the example *Employees.Read.All* delegated permission added to the client app's registration.
 
-![Configured permissions pane in the Azure portal showing the newly added permission](media/quickstart-configure-app-access-web-apis/portal-02-configured-permissions-pane.png)
+![Configured permissions pane in the Azure portal showing the newly added permission](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-configure-app-access-web-apis/portal-02-configured-permissions-pane.png)
 
 You might also notice the *User.Read* permission for the Microsoft Graph API. This permission is added automatically when you register an app in the Azure portal.
 
@@ -109,8 +109,8 @@ Configure application permissions for an application that needs to authenticate 
 
 In the following steps, you grant permission to Microsoft Graph's *Files.Read.All* permission as an example.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant containing the app registration from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant containing the app registration from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **App registrations**, and then select your client application.
 4. Select **API permissions** &gt; **Add a permission** &gt; **Microsoft Graph** &gt; **Application permissions**.
 5. All permissions exposed by Microsoft Graph are shown under **Select permissions**.
@@ -122,7 +122,7 @@ In the following steps, you grant permission to Microsoft Graph's *Files.Read.Al
 
 Apps that use application permissions authenticate as themselves by using their own credentials, without requiring any user interaction. Before your application (or API) can access Microsoft Graph, your own web API, or another API by using application permissions, you must configure that client app's credentials.
 
-For more information about configuring an app's credentials, see the [Add credentials](how-to-add-credentials) section of [Quickstart: Register an application with the Microsoft identity platform](quickstart-register-app).
+For more information about configuring an app's credentials, see the [Add credentials](how-to-add-credentials.md) section of [Quickstart: Register an application with the Microsoft identity platform](quickstart-register-app.md).
 
 ## More on API permissions and admin consent
 
@@ -140,11 +140,11 @@ You can add or remove the permissions that appear in this table by using the ste
 
 The **Grant admin consent for {your tenant}** button allows an admin to grant admin consent to the permissions configured for the application. When you select the button, a dialog is shown requesting that you confirm the consent action.
 
-![Grant admin consent button highlighted in the Configured permissions pane in the Azure portal](media/quickstart-configure-app-access-web-apis/portal-03-grant-admin-consent-button.png)
+![Grant admin consent button highlighted in the Configured permissions pane in the Azure portal](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-configure-app-access-web-apis/portal-03-grant-admin-consent-button.png)
 
 After granting consent, the permissions that required admin consent are shown as having consent granted:
 
-![Configure permissions table in Azure portal showing admin consent granted for the Files.Read.All permission](media/quickstart-configure-app-access-web-apis/portal-04-admin-consent-granted.png)
+![Configure permissions table in Azure portal showing admin consent granted for the Files.Read.All permission](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-configure-app-access-web-apis/portal-04-admin-consent-granted.png)
 
 The **Grant admin consent** button is *disabled* if you aren't an admin or if no permissions have been configured for the application. If you have permissions that have been granted but not yet configured, the admin consent button prompts you to handle these permissions. You can add them to configured permissions or remove them.
 

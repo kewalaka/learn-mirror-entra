@@ -49,16 +49,16 @@ In the current UPAD experience, users who are provisioned to AD and can't access
 
 Before you configure password writeback:
 
-- Complete the [prerequisites for provisioning to AD](how-to-prerequisites-provision-entra-to-active-directory), including licensing and service account permissions.
-- Use provisioning agent build version [1.1.2334.0](reference-version-history#1123340) or later.
-- Complete the [common Cloud Sync password writeback prerequisites](../../authentication/tutorial-enable-cloud-sync-sspr-writeback#prerequisites) for the Microsoft Entra ID to AD flow. Enabling SSPR and registering users for SSPR aren't prerequisites for UPAD password writeback.
-- [Configure provisioning to AD](how-to-configure-entra-to-active-directory), then [test and enable provisioning](how-to-test-and-enable-provisioning-entra-to-active-directory). Confirm that the AD accounts exist before you validate password writeback.
+- Complete the [prerequisites for provisioning to AD](how-to-prerequisites-provision-entra-to-active-directory.md), including licensing and service account permissions.
+- Use provisioning agent build version [1.1.2334.0](reference-version-history.md#1123340) or later.
+- Complete the [common Cloud Sync password writeback prerequisites](../../authentication/tutorial-enable-cloud-sync-sspr-writeback.md#prerequisites) for the Microsoft Entra ID to AD flow. Enabling SSPR and registering users for SSPR aren't prerequisites for UPAD password writeback.
+- [Configure provisioning to AD](how-to-configure-entra-to-active-directory.md), then [test and enable provisioning](how-to-test-and-enable-provisioning-entra-to-active-directory.md). Confirm that the AD accounts exist before you validate password writeback.
 
 Note
 
 In UPAD, password writeback is configured at the tenant level, not per user. When enabled, it applies to users provisioned to AD; provisioning scoping filters don't provide a per-user password writeback setting.
 
-If you use staged rollout for cloud authentication, check [password writeback support during staged rollout](how-provisioning-to-active-directory-works#password-writeback).
+If you use staged rollout for cloud authentication, check [password writeback support during staged rollout](how-provisioning-to-active-directory-works.md#password-writeback).
 
 ## Enable password writeback
 
@@ -66,8 +66,8 @@ UPAD uses the common Cloud Sync password writeback enablement procedure. The sam
 
 To enable password writeback for your provisioned users:
 
-1. Verify the [Cloud Sync service account permissions for password writeback](../../authentication/tutorial-enable-cloud-sync-sspr-writeback#configure-microsoft-entra-cloud-sync-service-account-permissions). Permissions to create and update user objects don't replace password writeback permissions.
-2. Follow the common procedure to [enable password writeback in SSPR](../../authentication/tutorial-enable-cloud-sync-sspr-writeback#enable-password-writeback-in-sspr). The **Write back passwords with Microsoft Entra Connect cloud sync** checkbox is required for UPAD; it isn't optional.
+1. Verify the [Cloud Sync service account permissions for password writeback](../../authentication/tutorial-enable-cloud-sync-sspr-writeback.md#configure-microsoft-entra-cloud-sync-service-account-permissions). Permissions to create and update user objects don't replace password writeback permissions.
+2. Follow the common procedure to [enable password writeback in SSPR](../../authentication/tutorial-enable-cloud-sync-sspr-writeback.md#enable-password-writeback-in-sspr). The **Write back passwords with Microsoft Entra Connect cloud sync** checkbox is required for UPAD; it isn't optional.
 
 ## Supported password operations
 
@@ -100,10 +100,10 @@ Successful user provisioning alone doesn't verify password writeback. Validate t
 2. Complete a supported password operation, such as an administrator reset in the Microsoft Entra admin center. If the reset requires a password change at next sign-in, have the test user complete that change.
 3. Have the test user sign in to the password-based application with their AD account and new password. Verify authentication as well as group-based authorization.
 
-If validation fails, confirm that the AD account was provisioned successfully, password writeback is enabled, and the selected password operation succeeded. If you use an SSPR reset, also check the user's SSPR configuration. Then review [Cloud Sync password writeback troubleshooting](../../authentication/tutorial-enable-cloud-sync-sspr-writeback#troubleshooting).
+If validation fails, confirm that the AD account was provisioned successfully, password writeback is enabled, and the selected password operation succeeded. If you use an SSPR reset, also check the user's SSPR configuration. Then review [Cloud Sync password writeback troubleshooting](../../authentication/tutorial-enable-cloud-sync-sspr-writeback.md#troubleshooting).
 
-For Kerberos applications that support passwordless authentication, users can continue to use [cloud Kerberos trust](tutorial-users-groups-provisioning-walkthrough#how-cloud-managed-users-sign-in-to-the-application).
+For Kerberos applications that support passwordless authentication, users can continue to use [cloud Kerberos trust](tutorial-users-groups-provisioning-walkthrough.md#how-cloud-managed-users-sign-in-to-the-application).
 
 ## Disable password writeback
 
-- To disable password writeback, follow the [common password writeback cleanup procedure](../../authentication/tutorial-enable-cloud-sync-sspr-writeback#clean-up-resources).
+- To disable password writeback, follow the [common password writeback cleanup procedure](../../authentication/tutorial-enable-cloud-sync-sspr-writeback.md#clean-up-resources).

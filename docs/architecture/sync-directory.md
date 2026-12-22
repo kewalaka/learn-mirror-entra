@@ -47,7 +47,7 @@ On-premises provisioning involves provisioning from on-premises sources (such as
 
 Use directory synchronization when you need to synchronize identity data from your on premises Active Directory environments to Microsoft Entra ID as illustrated in the following diagram.
 
-![architectural diagram](media/authentication-patterns/dir-sync-auth.png)
+![architectural diagram](https://learn.microsoft.com/en-us/entra/architecture/media/authentication-patterns/dir-sync-auth.png)
 
 ## System components
 
@@ -55,12 +55,12 @@ Use directory synchronization when you need to synchronize identity data from yo
 - **Microsoft Entra Connect**: A tool for connecting on premises identity infrastructures to Microsoft Entra ID. The wizard and guided experiences help you to deploy and configure prerequisites and components required for the connection (including sync and sign on from Active Directories to Microsoft Entra ID).
 - **Active Directory**: Active Directory is a directory service that is included in most Windows Server operating systems. Servers that run Active Directory Domain Services (AD DS) are called domain controllers. They authenticate and authorize all users and computers in the domain.
 
-Microsoft designed [Microsoft Entra Connect cloud sync](../identity/hybrid/cloud-sync/what-is-cloud-sync) to meet and accomplish your hybrid identity goals for synchronization of users, groups, and contacts to Microsoft Entra ID. Microsoft Entra Connect cloud sync uses the Microsoft Entra cloud provisioning agent instead of the Microsoft Entra Connect application.
+Microsoft designed [Microsoft Entra Connect cloud sync](../identity/hybrid/cloud-sync/what-is-cloud-sync.md) to meet and accomplish your hybrid identity goals for synchronization of users, groups, and contacts to Microsoft Entra ID. Microsoft Entra Connect cloud sync uses the Microsoft Entra cloud provisioning agent instead of the Microsoft Entra Connect application.
 
 ## Implement directory synchronization with Microsoft Entra ID
 
 Explore the following resources to learn more about directory synchronization with Microsoft Entra ID.
 
-- [What is identity provisioning with Microsoft Entra ID?](../identity/hybrid/what-is-provisioning)Provisioning is the process of creating an object based on certain conditions, keeping the object up-to-date and deleting the object when conditions are no longer met. On-premises provisioning involves provisioning from on premises sources (like Active Directory) to Microsoft Entra ID.
-- [Hybrid Identity: Directory integration tools comparison](../identity/hybrid/) describes differences between Microsoft Entra Connect Sync and Microsoft Entra Connect cloud provisioning.
-- [Microsoft Entra Connect and Microsoft Entra Connect Health installation roadmap](../identity/hybrid/connect/how-to-connect-install-roadmap) provides detailed installation and configuration steps.
+- [What is identity provisioning with Microsoft Entra ID?](../identity/hybrid/what-is-provisioning.md)Provisioning is the process of creating an object based on certain conditions, keeping the object up-to-date and deleting the object when conditions are no longer met. On-premises provisioning involves provisioning from on premises sources (like Active Directory) to Microsoft Entra ID.
+- [Hybrid Identity: Directory integration tools comparison](../identity/hybrid/index.md) describes differences between Microsoft Entra Connect Sync and Microsoft Entra Connect cloud provisioning.
+- [Microsoft Entra Connect and Microsoft Entra Connect Health installation roadmap](../identity/hybrid/connect/how-to-connect-install-roadmap.md) provides detailed installation and configuration steps.

@@ -51,14 +51,14 @@ Pass-through authentication has these key security capabilities:
 
 - It's built on a secure multi-tenanted architecture that provides isolation of sign-in requests between tenants.
 - On-premises passwords are never stored in the cloud in any form.
-- On-premises authentication agents that listen for and respond to password validation requests make only outbound connections from within your network. There's no requirement to install these authentication agents in a perimeter network (also known as *DMZ*, *demilitarized zone*, and *screened subnet*). As a best practice, treat all servers that are running authentication agents as Tier 0 systems (see [reference](/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access-reference-material)).
+- On-premises authentication agents that listen for and respond to password validation requests make only outbound connections from within your network. There's no requirement to install these authentication agents in a perimeter network (also known as *DMZ*, *demilitarized zone*, and *screened subnet*). As a best practice, treat all servers that are running authentication agents as Tier 0 systems (see [reference](https://learn.microsoft.com/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access-reference-material)).
 - Only standard ports (port 80 and port 443) are used for outbound communication from the authentication agents to Microsoft Entra ID. You don't need to open inbound ports on your firewall.
 - Port 443 is used for all authenticated outbound communication.
 - Port 80 is used only for downloading certificate revocation lists (CRLs) to ensure that none of the certificates this feature uses have been revoked.
-- For the complete list of the network requirements, see the [Microsoft Entra pass-through authentication quickstart](how-to-connect-pta-quick-start#step-1-check-the-prerequisites).
+- For the complete list of the network requirements, see the [Microsoft Entra pass-through authentication quickstart](how-to-connect-pta-quick-start.md#step-1-check-the-prerequisites).
 - Passwords that users provide during sign-in are encrypted in the cloud before the on-premises authentication agents accept them for validation against Windows Server Active Directory (Windows Server AD).
 - The HTTPS channel between Microsoft Entra ID and the on-premises authentication agent is secured by using mutual authentication.
-- Pass-through authentication protects your user accounts by working seamlessly with [Microsoft Entra Conditional Access policies](../../conditional-access/overview), including multifactor authentication (MFA), [blocking legacy authentication](../../conditional-access/concept-conditional-access-conditions), and by [filtering out brute force password attacks](../../authentication/howto-password-smart-lockout).
+- Pass-through authentication protects your user accounts by working seamlessly with [Microsoft Entra Conditional Access policies](../../conditional-access/overview.md), including multifactor authentication (MFA), [blocking legacy authentication](../../conditional-access/concept-conditional-access-conditions.md), and by [filtering out brute force password attacks](../../authentication/howto-password-smart-lockout.md).
 
 ## Components involved in pass-through authentication
 
@@ -74,8 +74,8 @@ For general details about operational, service, and data security for Microsoft 
 
 Authentication agents are installed and registered with Microsoft Entra ID when you take one of the following actions:
 
-- [Enable pass-through authentication through Microsoft Entra Connect](how-to-connect-pta-quick-start#step-2-enable-the-feature)
-- [Add more authentication agents to ensure the high availability of sign-in requests](how-to-connect-pta-quick-start#step-4-ensure-high-availability)
+- [Enable pass-through authentication through Microsoft Entra Connect](how-to-connect-pta-quick-start.md#step-2-enable-the-feature)
+- [Add more authentication agents to ensure the high availability of sign-in requests](how-to-connect-pta-quick-start.md#step-4-ensure-high-availability)
 
 Getting an authentication agent operational involves three main phases:
 
@@ -91,12 +91,12 @@ Only a Hybrid Identity Administrator account can install an authentication agent
 
 Installation adds two new entries to the list in **Control Panel** &gt; **Programs** &gt; **Programs and Features**:
 
-- The authentication agent application itself. This application runs with [NetworkService](/en-us/windows/win32/services/networkservice-account) privileges.
-- The Updater application that's used to auto update the authentication agent. This application runs with [LocalSystem](/en-us/windows/win32/services/localsystem-account) privileges.
+- The authentication agent application itself. This application runs with [NetworkService](https://learn.microsoft.com/en-us/windows/win32/services/networkservice-account) privileges.
+- The Updater application that's used to auto update the authentication agent. This application runs with [LocalSystem](https://learn.microsoft.com/en-us/windows/win32/services/localsystem-account) privileges.
 
 Important
 
-From a security standpoint, administrators should treat the server running the pass-through authentication agent as if it were a domain controller. The pass-through authentication agent agent servers should be hardened as outlined in [Secure domain controllers against attack](/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack).
+From a security standpoint, administrators should treat the server running the pass-through authentication agent as if it were a domain controller. The pass-through authentication agent agent servers should be hardened as outlined in [Secure domain controllers against attack](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack).
 
 ### Authentication agent registration
 
@@ -106,7 +106,7 @@ The registration procedure also binds the authentication agent with your tenant.
 
 The authentication agents use the following steps to register themselves with Microsoft Entra ID:
 
-![Diagram that depicts authentication agent registration with Azure AD.](media/how-to-connect-pta-security-deep-dive/pta1.png)
+![Diagram that depicts authentication agent registration with Azure AD.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-pta-security-deep-dive/pta1.png)
 
 1. Microsoft Entra first requests that a Hybrid Identity Administrator sign in to Microsoft Entra ID with their credentials. During sign-in, the authentication agent acquires an access token that it can use on behalf of the user.
 2. The authentication agent then generates a key pair: a public key and a private key.
@@ -131,13 +131,13 @@ The authentication agents use the following steps to register themselves with Mi
     - No other Microsoft Entra service uses this CA.
     - The certificate’s subject (also called *Distinguished Name* or *DN*) is set to your tenant ID. This DN is a GUID that uniquely identifies your tenant. This DN scopes the certificate for use only with your tenant.
 6. Microsoft Entra ID stores the public key of the authentication agent in a database in Azure SQL Database. Only Microsoft Entra ID can access the database.
-7. The certificate that's issued is stored on the on-premises server in the Windows certificate store (specifically, in [CERT_SYSTEM_STORE_LOCAL_MACHINE](/en-us/windows/win32/seccrypto/system-store-locations#CERT_SYSTEM_STORE_LOCAL_MACHINE)). The certificate is used by both the authentication agent and the Updater application.
+7. The certificate that's issued is stored on the on-premises server in the Windows certificate store (specifically, in [CERT_SYSTEM_STORE_LOCAL_MACHINE](https://learn.microsoft.com/en-us/windows/win32/seccrypto/system-store-locations#CERT_SYSTEM_STORE_LOCAL_MACHINE)). The certificate is used by both the authentication agent and the Updater application.
 
 ### Authentication agent initialization
 
 When the authentication agent starts, either for the first time after registration or after a server restart, it needs a way to communicate securely with the Microsoft Entra service so that it can start to accept password validation requests.
 
-![Diagram that depicts authentication agent initialization.](media/how-to-connect-pta-security-deep-dive/pta2.png)
+![Diagram that depicts authentication agent initialization.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-pta-security-deep-dive/pta2.png)
 
 Here's how authentication agents are initialized:
 
@@ -153,7 +153,7 @@ If you have multiple authentication agents registered on your tenant, the initia
 
 The following diagram shows how pass-through authentication processes user sign-in requests:
 
-![Diagram that depicts how pass-through authentication processes user sign-in requests.](media/how-to-connect-pta-security-deep-dive/pta3.png)
+![Diagram that depicts how pass-through authentication processes user sign-in requests.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-pta-security-deep-dive/pta3.png)
 
 How pass-through authentication handles a user sign-in request:
 
@@ -167,7 +167,7 @@ How pass-through authentication handles a user sign-in request:
 8. Microsoft Entra STS places the password validation request, which consists of the username and the encrypted password values, in the Service Bus queue that's specific to your tenant.
 9. Because the initialized authentication agents are persistently connected to the Service Bus queue, one of the available authentication agents retrieves the password validation request.
 10. The authentication agent uses an identifier to locate the encrypted password value that's specific to its public key. It decrypts the public key by using its private key.
-11. The authentication agent attempts to validate the username and the password against Windows Server AD by using the [Win32 LogonUser API](/en-us/windows/win32/api/winbase/nf-winbase-logonusera) with the `dwLogonType` parameter set to `LOGON32_LOGON_NETWORK`.
+11. The authentication agent attempts to validate the username and the password against Windows Server AD by using the [Win32 LogonUser API](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-logonusera) with the `dwLogonType` parameter set to `LOGON32_LOGON_NETWORK`.
     - This API is the same API that's used by Active Directory Federation Services (AD FS) to sign in users in a federated sign-in scenario.
     - This API relies on the standard resolution process in Windows Server to locate the domain controller.
 12. The authentication agent receives the result from Windows Server AD, such as success, username or password is incorrect, or password is expired.
@@ -184,7 +184,7 @@ If the authentication agent fails during the sign-in process, the entire sign-in
 
 To ensure that pass-through authentication remains operationally secure, Microsoft Entra ID periodically renews authentication agent certificates. Microsoft Entra ID triggers the renewals. The renewals aren't governed by the authentication agents themselves.
 
-![Diagram that depicts how operational security works with pass-through authentication.](media/how-to-connect-pta-security-deep-dive/pta4.png)
+![Diagram that depicts how operational security works with pass-through authentication.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-pta-security-deep-dive/pta4.png)
 
 To renew an authentication agent's trust with Microsoft Entra ID:
 
@@ -202,7 +202,7 @@ To renew an authentication agent's trust with Microsoft Entra ID:
     - Use the Microsoft Entra ID root CA to sign the certificate.
     - Set the certificate’s DN to your tenant ID, a GUID that uniquely identifies your tenant. The DN scopes the certificate to your tenant only.
 7. Microsoft Entra ID stores the new public key of the authentication agent in a database in Azure SQL Database that only it has access to. It also invalidates the old public key associated with the authentication agent.
-8. The new certificate (issued in step 5) is then stored on the server in the Windows certificate store (specifically, in the [CERT_SYSTEM_STORE_CURRENT_USER](/en-us/windows/win32/seccrypto/system-store-locations#CERT_SYSTEM_STORE_CURRENT_USER) location).
+8. The new certificate (issued in step 5) is then stored on the server in the Windows certificate store (specifically, in the [CERT_SYSTEM_STORE_CURRENT_USER](https://learn.microsoft.com/en-us/windows/win32/seccrypto/system-store-locations#CERT_SYSTEM_STORE_CURRENT_USER) location).
 
 Because the trust renewal procedure happens non-interactively (without the presence of the Hybrid Identity Administrator), the authentication agent no longer has access to update the existing certificate in the CERT\_SYSTEM\_STORE\_LOCAL\_MACHINE location.
 
@@ -214,9 +214,9 @@ This procedure does not remove the certificate itself from the CERT\_SYSTEM\_STO
 
 The Updater application automatically updates the authentication agent when a new version (with bug fixes or performance enhancements) is released. The Updater application doesn't handle any password validation requests for your tenant.
 
-Microsoft Entra ID hosts the new version of the software as a signed Windows Installer package (MSI). The MSI is signed by using [Microsoft Authenticode](/en-us/previous-versions/windows/internet-explorer/ie-developer/platform-apis/ms537359%28v=vs.85%29) with SHA-256 as the digest algorithm.
+Microsoft Entra ID hosts the new version of the software as a signed Windows Installer package (MSI). The MSI is signed by using [Microsoft Authenticode](https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/platform-apis/ms537359%28v=vs.85%29) with SHA-256 as the digest algorithm.
 
-![Diagram that shows how an authentication agent is auto updated.](media/how-to-connect-pta-security-deep-dive/pta5.png)
+![Diagram that shows how an authentication agent is auto updated.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-pta-security-deep-dive/pta5.png)
 
 To auto update an authentication agent:
 
@@ -227,7 +227,7 @@ To auto update an authentication agent:
 
 Note
 
-The Updater runs with [Local System](/en-us/windows/win32/services/localsystem-account) privileges.
+The Updater runs with [Local System](https://learn.microsoft.com/en-us/windows/win32/services/localsystem-account) privileges.
 
 1. Stops the authentication agent service.
 2. Installs the new version of the authentication agent on the server.

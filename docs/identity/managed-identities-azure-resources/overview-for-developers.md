@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Developer introduction and guidelines - Managed identities for Azure resources
 
-Azure resources with managed identities support **always** provide an option to specify a managed identity to connect to Azure resources that support Microsoft Entra authentication. Managed identities support makes it unnecessary for developers to manage credentials in code. Managed identities are the recommended authentication option when working with Azure resources that support them. [Read an overview of managed identities](overview).
+Azure resources with managed identities support **always** provide an option to specify a managed identity to connect to Azure resources that support Microsoft Entra authentication. Managed identities support makes it unnecessary for developers to manage credentials in code. Managed identities are the recommended authentication option when working with Azure resources that support them. [Read an overview of managed identities](overview.md).
 
 This page demonstrates how to configure an App Service so it can connect to Azure Key Vault, Azure Storage, and Microsoft SQL Server. The same principles can be used for any Azure resource that supports managed identities and that will connect to resources that support Microsoft Entra authentication.
 
@@ -50,9 +50,9 @@ Some resources don't support Microsoft Entra authentication, or their client lib
 
 ## Creating a managed identity
 
-There are [two types of managed identities](overview#managed-identity-types): system-assigned and user-assigned. System-assigned identities are directly linked to a single Azure resource. When the Azure resource is deleted, so is the identity. A user-assigned managed identity can be associated with multiple Azure resources, and its lifecycle is independent of those resources.
+There are [two types of managed identities](overview.md#managed-identity-types): system-assigned and user-assigned. System-assigned identities are directly linked to a single Azure resource. When the Azure resource is deleted, so is the identity. A user-assigned managed identity can be associated with multiple Azure resources, and its lifecycle is independent of those resources.
 
-We recommend that you use a user-assigned managed identity, [for most scenarios](managed-identity-best-practice-recommendations). If the source resource you're using doesn't support user-assigned managed identities, then you should refer to that resource provider's documentation to learn how to configure it to have a system-assigned managed identity.
+We recommend that you use a user-assigned managed identity, [for most scenarios](managed-identity-best-practice-recommendations.md). If the source resource you're using doesn't support user-assigned managed identities, then you should refer to that resource provider's documentation to learn how to configure it to have a system-assigned managed identity.
 
 Important
 
@@ -60,21 +60,21 @@ The account used to create managed identities needs a role such as "Managed Iden
 
 Create a user-assigned managed identity using your preferred option:
 
-- [Azure portal](how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-azp)
-- [Azure CLI](how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-azcli)
-- [Azure PowerShell](how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-powershell)
-- [Resource Manager](how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-arm)
-- [REST](how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-rest)
+- [Azure portal](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-azp)
+- [Azure CLI](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-azcli)
+- [Azure PowerShell](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-powershell)
+- [Resource Manager](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-arm)
+- [REST](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-rest)
 
 After you create a user-assigned managed identity, take note of the `clientId` and the `principalId` values that are returned when the managed identity is created. You use `principalId` while adding permissions, and `clientId` in your application's code.
 
 ## Configure App Service with a user-assigned managed identity
 
-Before you can use the managed identity in your code, we have to assign it to the App Service that will use it. The process of configuring an App Service to use a user-assigned managed identity requires that you [specify the managed identity's resource identifier in your app config](/en-us/azure/app-service/overview-managed-identity?tabs=portal%2Chttp#add-a-user-assigned-identity).
+Before you can use the managed identity in your code, we have to assign it to the App Service that will use it. The process of configuring an App Service to use a user-assigned managed identity requires that you [specify the managed identity's resource identifier in your app config](https://learn.microsoft.com/en-us/azure/app-service/overview-managed-identity?tabs=portal%2Chttp#add-a-user-assigned-identity).
 
 ### Adding permissions to the identity
 
-Once you've configured your App Service to use a user-assigned managed identity, grant the necessary permissions to the identity. In this scenario, we're using this identity to interact with Azure Storage, so you need to use the [Azure Role Based Access Control (RBAC) system](/en-us/azure/role-based-access-control/overview) to grant the user-assigned managed identity permissions to the resource.
+Once you've configured your App Service to use a user-assigned managed identity, grant the necessary permissions to the identity. In this scenario, we're using this identity to interact with Azure Storage, so you need to use the [Azure Role Based Access Control (RBAC) system](https://learn.microsoft.com/en-us/azure/role-based-access-control/overview) to grant the user-assigned managed identity permissions to the resource.
 
 Important
 
@@ -86,7 +86,7 @@ Any resources you want to access requires that you grant the identity permission
 
 After you complete the steps outlined above, your App Service has a managed identity with permissions to an Azure resource. You can use the managed identity to obtain an access token that your code can use to interact with Azure resources, instead of storing credentials in your code.
 
-We recommended that you use the client libraries that we provide for your preferred programming language. These libraries acquire access tokens for you, making it easy to authenticate with Microsoft Entra ID. For more information, see [Client libraries for managed identities authentication](reference-managed-identity-libraries).
+We recommended that you use the client libraries that we provide for your preferred programming language. These libraries acquire access tokens for you, making it easy to authenticate with Microsoft Entra ID. For more information, see [Client libraries for managed identities authentication](reference-managed-identity-libraries.md).
 
 ### Using an Azure Identity library to access Azure resources
 
@@ -452,7 +452,7 @@ dr.Close();
 ```
 
 # [Java](#tab/java)
-If you use [Azure Spring Apps](/en-us/azure/spring-apps/), you can connect to Azure SQL Databases using a managed identity without making any changes to your code.
+If you use [Azure Spring Apps](https://learn.microsoft.com/en-us/azure/spring-apps/), you can connect to Azure SQL Databases using a managed identity without making any changes to your code.
 
 Open the `src/main/resources/application.properties` file, and add `Authentication=ActiveDirectoryMSI;` at the end of the following line. Be sure to use the correct value for `$AZ_DATABASE_NAME` variable.
 
@@ -460,7 +460,7 @@ Open the `src/main/resources/application.properties` file, and add `Authenticati
 spring.datasource.url=jdbc:sqlserver://$AZ_DATABASE_NAME.database.windows.net:1433;database=demo;encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.database.windows.net;loginTimeout=30;Authentication=ActiveDirectoryMSI;
 ```
 
-Read more about how to [use a managed identity to connect Azure SQL Database to an Azure Spring Apps app](/en-us/azure/spring-apps/connect-managed-identity-to-azure-sql).
+Read more about how to [use a managed identity to connect Azure SQL Database to an Azure Spring Apps app](https://learn.microsoft.com/en-us/azure/spring-apps/connect-managed-identity-to-azure-sql).
 
 # [Node.js](#tab/nodejs)
 ```javascript
@@ -823,7 +823,7 @@ func RunManagedIdentity() {
 
 Some Azure resources either don't yet support Microsoft Entra authentication, or their client libraries don't support authenticating with a token. Typically these resources are open-source technologies that expect a username and password or an access key in a connection string.
 
-To avoid storing credentials in your code or your application configuration, you can store the credentials as a secret in Azure Key Vault. Using the example displayed above, you can retrieve the secret from Azure KeyVault using a managed identity, and pass the credentials into your connection string. This approach means that no credentials need to be handled directly in your code or environment. For a detailed example, see [Use managed identities to access Azure Key Vault certificates](/en-us/azure/frontdoor/managed-identity). For more info on Azure Key Vault authentication, see [Azure Key Vault authentication](/en-us/azure/key-vault/general/authentication).
+To avoid storing credentials in your code or your application configuration, you can store the credentials as a secret in Azure Key Vault. Using the example displayed above, you can retrieve the secret from Azure KeyVault using a managed identity, and pass the credentials into your connection string. This approach means that no credentials need to be handled directly in your code or environment. For a detailed example, see [Use managed identities to access Azure Key Vault certificates](https://learn.microsoft.com/en-us/azure/frontdoor/managed-identity). For more info on Azure Key Vault authentication, see [Azure Key Vault authentication](https://learn.microsoft.com/en-us/azure/key-vault/general/authentication).
 
 ## Guidelines if you're handling tokens directly
 

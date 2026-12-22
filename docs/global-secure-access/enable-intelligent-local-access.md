@@ -40,14 +40,14 @@ Intelligent Local Access capability can help optimize the traffic flow from Micr
 
 To configure a Global Secure Access (GSA) Private Networks, you must have:
 
-- [Global Secure Access Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-secure-access-administrator) role or the [Privileged Role Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator) role.
-- Product licensing. For details, see the licensing section of [What is Global Secure Access](/en-us/entra/global-secure-access/overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator) role or the [Privileged Role Administrator](../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator) role.
+- Product licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 
 ## Private Access overview
 
 Today, Entra Private Access (PA) sends all traffic, both application and authentication, over the SSE / Private Access service, regardless of the user's location. This process, represented by the green workflow in the following diagram, results in network backhauling, which negatively impacts user experience by adding latency and slowing down the network significantly. With the Intelligent Local Access (ILA) feature, we aim to address this issue by enabling intelligent network routing. The GSA client determines how traffic is routed to private applications. This feature ensures a consistent security posture for employees, whether they work remote or on-premises. This adaptive local access significantly improves user experience by reducing latency and avoiding network hair pinning, represented by the blue workflow in the following diagram.
 
-[![A diagram showing the workflow between Microsoft Entra Private Access and Intelligent Local Access.](media/enable-intelligent-local-access/microsoft-entra-private-access-intelligent-local-access-workflow.png)](media/enable-intelligent-local-access/microsoft-entra-private-access-intelligent-local-access-workflow.png#lightbox)
+[![A diagram showing the workflow between Microsoft Entra Private Access and Intelligent Local Access.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/enable-intelligent-local-access/microsoft-entra-private-access-intelligent-local-access-workflow.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/enable-intelligent-local-access/microsoft-entra-private-access-intelligent-local-access-workflow.png#lightbox)
 
 The GSA client uses DNS probes to determine if the client is inside the corporate network. Once the client identifies corpnet locations, you can define which Private Access applications should use ILA and bypass the traffic instead of sending it through the cloud backend
 
@@ -59,7 +59,7 @@ To enable the Intelligent local access for Microsoft Entra Private Access, compl
 2. Browse to **Global Secure Access** **&gt; Connect &gt; Private networks**.
 3. Select **Add Private network**.
 
-[![A screenshot showing the UI screen where you can add a private network.](media/enable-intelligent-local-access/add-private-network.png)](media/enable-intelligent-local-access/add-private-network.png#lightbox)
+[![A screenshot showing the UI screen where you can add a private network.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/enable-intelligent-local-access/add-private-network.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/enable-intelligent-local-access/add-private-network.png#lightbox)
 
 1. In the **Add Private network** panel that opens, define following:
 
@@ -83,7 +83,7 @@ To enable the Intelligent local access for Microsoft Entra Private Access, compl
     1. Select Quick Access or PA enterprise app which is locally bypassed when this private network is detected.
 2. Select **Create**.
 
-[![A screenshot of the page where you create a private network.](media/enable-intelligent-local-access/create-private-network.png)](media/enable-intelligent-local-access/create-private-network.png#lightbox)
+[![A screenshot of the page where you create a private network.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/enable-intelligent-local-access/create-private-network.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/enable-intelligent-local-access/create-private-network.png#lightbox)
 
 ## Best practices
 
@@ -101,10 +101,10 @@ Open **Advanced diagnostics** for client.
 
 1. Select **Start Collecting** Network traffic.
 2. Filter by Destination IP/FQDN for the end resource.
-3. Ensure the default filter for **Action == Tunnel** is removed. [![A screenshot of the Global Secure Access Advanced Diagnostics page showing Network traffic details.](media/enable-intelligent-local-access/advanced-diagnostics-network-traffic.png)](media/enable-intelligent-local-access/advanced-diagnostics-network-traffic.png#lightbox)
+3. Ensure the default filter for **Action == Tunnel** is removed. [![A screenshot of the Global Secure Access Advanced Diagnostics page showing Network traffic details.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/enable-intelligent-local-access/advanced-diagnostics-network-traffic.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/enable-intelligent-local-access/advanced-diagnostics-network-traffic.png#lightbox)
 4. Access the application.
-5. Verify that the Connection Status is **Bypassed** and that Action is **Local** in the Network Traffic. [![A screenshot of the Global Secure Access Advanced Diagnostics page showing Network traffic status and settings.](media/enable-intelligent-local-access/network-traffic-connection-status-and-action-settings.png)](media/enable-intelligent-local-access/network-traffic-connection-status-and-action-settings.png#lightbox)
+5. Verify that the Connection Status is **Bypassed** and that Action is **Local** in the Network Traffic. [![A screenshot of the Global Secure Access Advanced Diagnostics page showing Network traffic status and settings.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/enable-intelligent-local-access/network-traffic-connection-status-and-action-settings.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/enable-intelligent-local-access/network-traffic-connection-status-and-action-settings.png#lightbox)
 
 ## Related links
 
-[Understand Private Access](concept-private-access)
+[Understand Private Access](concept-private-access.md)

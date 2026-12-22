@@ -41,7 +41,7 @@ In this article, you learn how to integrate Hornbill with Microsoft Entra ID. Wh
 - Enable your users to be automatically signed-in to Hornbill with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Hornbill is available in the following [national cloud deployments](/en-us/graph/deployments).
+Hornbill is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Hornbill single sign-on (SSO) enabled subscription.
 
@@ -70,12 +70,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of Hornbill into Microsoft Entra ID, you need to add Hornbill from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Hornbill** in the search box.
 4. Select **Hornbill** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Hornbill
 
@@ -94,12 +94,12 @@ To configure and test Microsoft Entra SSO with Hornbill, perform the following s
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Hornbill** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type a URL using the following pattern: `https://sso.hornbill.com/<INSTANCE_NAME>/live`
@@ -121,13 +121,13 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update the &lt;INSTANCE\_NAME&gt; and &lt;API\_SUBDOMAIN&gt; values with the actual values in the Identifier(s), Reply URL(s) and Sign on URL. These values can be retrieved from the Hornbill Solution Center in your Hornbill instance, under ***Your usage &gt; Support***. Contact [Hornbill Support](https://www.hornbill.com/support) for assistance in getting these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, In the **SAML Signing Certificate** section, select copy button to copy **App Federation Metadata Url** and save it on your computer.
 
-    ![The Certificate download link](common/copy-metadataurl.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -141,7 +141,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to Hornbill.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Hornbill**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment**dialog.
@@ -154,25 +154,25 @@ In this section, you enable B.Simon to use single sign-on by granting access to 
 1. In a different web browser window, log in to Hornbill as a Security Administrator.
 2. On the Home page, select the **Configuration** settings icon at the bottom left of the page.
 
-    ![Screenshot shows the Hornbill system.](media/hornbill-tutorial/settings.png)
+    ![Screenshot shows the Hornbill system.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hornbill-tutorial/settings.png)
 3. Navigate to **Platform Configuration**.
 
-    ![Screenshot shows the Hornbill platform configuration.](media/hornbill-tutorial/platform-configuration.png)
+    ![Screenshot shows the Hornbill platform configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hornbill-tutorial/platform-configuration.png)
 4. Select **SSO Profiles** under Security.
 
-    ![Screenshot shows the Hornbill single.](media/hornbill-tutorial/profiles.png)
+    ![Screenshot shows the Hornbill single.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hornbill-tutorial/profiles.png)
 5. On the right side of the page, select **+ Create New Profile**.
 
-    ![Screenshot shows to add the logo.](media/hornbill-tutorial/create-new-profile.png)
+    ![Screenshot shows to add the logo.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hornbill-tutorial/create-new-profile.png)
 6. On the **Profile Details** bar, select the **Import IDP Meta Data** button.
 
-    ![Screenshot shows Hornbill Meta logo.](media/hornbill-tutorial/import-metadata.png)
+    ![Screenshot shows Hornbill Meta logo.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hornbill-tutorial/import-metadata.png)
 7. On the pop-up, in the **URL** text box, paste the **App Federation Metadata Url**,. and select **Process**.
 
-    ![Screenshot shows Hornbill process.](media/hornbill-tutorial/metadata-url.png)
+    ![Screenshot shows Hornbill process.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hornbill-tutorial/metadata-url.png)
 8. After selecting process the values get auto populated automatically under **Profile Details** section.
 
-    ![Screenshot shows Hornbill profile](media/hornbill-tutorial/profile-details.png)
+    ![Screenshot shows Hornbill profile](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hornbill-tutorial/profile-details.png)
 9. Select **Save Changes**.
 
 ### Create Hornbill test user

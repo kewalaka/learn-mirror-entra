@@ -34,9 +34,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Group writeback with Microsoft Entra Cloud Sync - Microsoft Entra ID
 
-With the release of provisioning agent [1.1.1370.0](cloud-sync/reference-version-history#1113700), cloud sync now has the ability to perform group writeback. This feature means that cloud sync can provision groups directly to your on-premises Active Directory environment. You can also now use identity governance features to govern access to AD-based applications, such as by including a [group in an entitlement management access package](../../id-governance/entitlement-management-group-writeback).
+With the release of provisioning agent [1.1.1370.0](cloud-sync/reference-version-history.md#1113700), cloud sync now has the ability to perform group writeback. This feature means that cloud sync can provision groups directly to your on-premises Active Directory environment. You can also now use identity governance features to govern access to AD-based applications, such as by including a [group in an entitlement management access package](../../id-governance/entitlement-management-group-writeback.md).
 
-[![Diagram of group writeback with cloud sync.](media/common-scenarios/group-writeback-1.png)](media/common-scenarios/group-writeback-1.png#lightbox)
+[![Diagram of group writeback with cloud sync.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/common-scenarios/group-writeback-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/common-scenarios/group-writeback-1.png#lightbox)
 
 Important
 
@@ -60,9 +60,9 @@ Using this feature requires Microsoft Entra ID P1 licenses. To find the right li
 
 ## General requirements
 
-- Microsoft Entra account with at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator) role.
+- Microsoft Entra account with at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role.
 - On-premises AD DS schema with the *msDS-ExternalDirectoryObjectId* attribute, which is available in Windows Server 2016 and later.
-- Provisioning agent with build version [1.1.2334.0](cloud-sync/reference-version-history#1123340) or later.
+- Provisioning agent with build version [1.1.2334.0](cloud-sync/reference-version-history.md#1123340) or later.
 
 Note
 
@@ -76,12 +76,12 @@ Set-AADCloudSyncPermissions -PermissionType UserGroupCreateDelete -TargetDomain 
 
 If the permissions are set manually, you need to assign Read, Write, Create, and Delete all properties for all descendant Groups and User objects.
 
-These permissions aren't applied to AdminSDHolder objects by default. For more information, see [Microsoft Entra provisioning agent gMSA PowerShell cmdlets](cloud-sync/how-to-gmsa-cmdlets#grant-permissions-to-a-specific-domain).
+These permissions aren't applied to AdminSDHolder objects by default. For more information, see [Microsoft Entra provisioning agent gMSA PowerShell cmdlets](cloud-sync/how-to-gmsa-cmdlets.md#grant-permissions-to-a-specific-domain).
 
 - The provisioning agent must be installed on a server that runs Windows Server 2022, Windows Server 2019, or Windows Server 2016.
 - The provisioning agent must be able to communicate with one or more domain controllers on ports TCP/389 (LDAP) and TCP/3268 (Global Catalog).
     - Required for Global Catalog lookup to filter out invalid membership references
-- Microsoft Entra Connect Sync with build version [2.2.8.0](connect/reference-connect-version-history#2280)
+- Microsoft Entra Connect Sync with build version [2.2.8.0](connect/reference-connect-version-history.md#2280)
     - Required to support on-premises user membership synchronized using Microsoft Entra Connect Sync
     - Required to synchronize `AD DS:user:objectGUID` to `AAD DS:user:onPremisesObjectIdentifier`
 
@@ -119,7 +119,7 @@ Use **Selected security groups** scoping mode as recommended.
 
 ### Expanded group selection via API
 
-If you need to select more than 999 groups, you must use the [Grant an appRoleAssignment for a service principal](/en-us/graph/api/serviceprincipal-post-approleassignedto) API call.
+If you need to select more than 999 groups, you must use the [Grant an appRoleAssignment for a service principal](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-post-approleassignedto) API call.
 
 An example of the API calls is as follows:
 
@@ -172,10 +172,10 @@ The following sections describe the supported scenarios for group writeback with
 
 **Scenario:** Migrate group writeback using Microsoft Entra Connect Sync (formerly Azure AD Connect) to Microsoft Entra Cloud Sync. This scenario is **only** for customers who are currently using Microsoft Entra Connect group writeback v2. The process outlined in this document pertains only to cloud-created security groups that are written back with a universal scope. Mail-enabled groups and DLs written back using Microsoft Entra Connect group writeback V1 or V2 aren't supported.
 
-For more information see [Migrate Microsoft Entra Connect Sync group writeback V2 to Microsoft Entra Cloud Sync](cloud-sync/migrate-group-writeback).
+For more information see [Migrate Microsoft Entra Connect Sync group writeback V2 to Microsoft Entra Cloud Sync](cloud-sync/migrate-group-writeback.md).
 
 ### Govern on-premises Active Directory based apps (Kerberos) using Microsoft Entra ID Governance
 
 **Scenario:** Manage on-premises applications with Active Directory groups that are provisioned from and managed in the cloud. Microsoft Entra Cloud Sync allows you to fully govern application assignments in AD while taking advantage of Microsoft Entra ID Governance features to control and remediate any access related requests.
 
-For more information see [Govern on-premises Active Directory based apps (Kerberos) using Microsoft Entra ID Governance](cloud-sync/govern-on-premises-groups).
+For more information see [Govern on-premises Active Directory based apps (Kerberos) using Microsoft Entra ID Governance](cloud-sync/govern-on-premises-groups.md).

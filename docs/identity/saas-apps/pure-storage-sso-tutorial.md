@@ -49,9 +49,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Pure Storage SSO single sign-on (SSO) enabled subscription.
 - **[Optional]** If you intend to use Signing Certificate & Encrypting Assertion features, you should import your certificate & private key into Pure Storage FlashArray using **precept create--certificate --key "cert-name"**. Use preferred mode of certificate creation, for self signed cert please contact [Pure Storage SSO support team](mailto:security-solutions-support@purestorage.com) for more details.
@@ -66,12 +66,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Pure Storage SSO into Microsoft Entra ID, you need to add Pure Storage SSO from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Pure Storage SSO** in the search box.
 4. Select **Pure Storage SSO** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Pure Storage SSO
 
@@ -89,12 +89,12 @@ To configure and test Microsoft Entra SSO with Pure Storage SSO, perform the fol
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Pure Storage SSO** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows how to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows how to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<ARRAY-NAME>.purestorage.com/saml2/service-provider-metadata/<SSO_CONFIG_NAME>`
@@ -109,7 +109,7 @@ Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin ce
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign on URL. You can also refer to the patterns shown in the **Basic SAML Configuration** section in the Microsoft Entra admin center.
 7. Pure Storage SSO application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![Screenshot shows the image of attributes.](common/default-attributes.png)
+    ![Screenshot shows the image of attributes.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 8. In addition to above, Pure Storage SSO application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -118,27 +118,27 @@ Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin ce
 
     Note
 
-    Edit default roles in the Microsoft Entra app and update their values as **"storage\_admin", "ops\_admin", "readonly", "array\_admin"** respectively. Refer **"App roles UI - section for updating values"** and **"Assign users and groups to Microsoft Entra roles - section for role assignment" [here](../../identity-platform/howto-add-app-roles-in-apps#app-roles-ui)** for more details.
+    Edit default roles in the Microsoft Entra app and update their values as **"storage\_admin", "ops\_admin", "readonly", "array\_admin"** respectively. Refer **"App roles UI - section for updating values"** and **"Assign users and groups to Microsoft Entra roles - section for role assignment" [here](../../identity-platform/howto-add-app-roles-in-apps.md#app-roles-ui)** for more details.
 9. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, select copy button to copy **App Federation Metadata Url** and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/copy-metadataurl.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 10. On the **Set up Pure Storage SSO** section, copy one or more appropriate URLs based on your requirement.
 
-    ![Screenshot shows to copy configuration URLs.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration URLs.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Pure Storage SSO
 
 1. Sign in to Pure Storage SSO company site as an administrator.
 2. Go to **Settings** &gt; **Access** &gt; **SAML2 SSO** section and select **+** button on the right top corner of the page to add your SSO configuration.
 
-    ![Screenshot shows account setting for the configuration.](media/pure-storage-sso-tutorial/value.png)
+    ![Screenshot shows account setting for the configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/pure-storage-sso-tutorial/value.png)
 3. Perform the following steps in SAML2 SSO Configuration page:
 
-    ![Screenshot shows the configuration page.](media/pure-storage-sso-tutorial/request.png)
+    ![Screenshot shows the configuration page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/pure-storage-sso-tutorial/request.png)
 
     1. Enter a valid name in the **Name** textbox.
     2. Copy **Entity ID** value and paste it in the **Identifier** text box in the **Basic SAML Configuration** section in Microsoft Entra admin center.
@@ -147,12 +147,12 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     5. In the **URL** textbox, paste the **Login URL**, which you have copied from Microsoft Entra admin center.
     6. In the **Metadata URL** textbox, paste the **App Federation Metadata Url** value, which you have copied from Microsoft Entra admin center.
     7. **[Optional]** Fill in **Signing Credential** and **Decryption Credential** with **cert-name** imported into Pure Storage FlashArray. Toggle and enable **Sign Request** and **Encrypt Assertion**.
-    8. Get verification certificate from Microsoft Entra app and update in FlashArray SSO Configuration for **Verification Certificate** field. You can follow the steps shown in the [document](../enterprise-apps/tutorial-manage-certificates-for-federated-single-sign-on) to get a relevant certificate.
+    8. Get verification certificate from Microsoft Entra app and update in FlashArray SSO Configuration for **Verification Certificate** field. You can follow the steps shown in the [document](../enterprise-apps/tutorial-manage-certificates-for-federated-single-sign-on.md) to get a relevant certificate.
     9. Select **Save**.
 
         Note
 
-        Perform this on Microsoft Entra app side, only if you intend to enable Encrypt Assertions. Import certificates and enable **Token Encryption** by following this [link](../enterprise-apps/howto-saml-token-encryption).
+        Perform this on Microsoft Entra app side, only if you intend to enable Encrypt Assertions. Import certificates and enable **Token Encryption** by following this [link](../enterprise-apps/howto-saml-token-encryption.md).
 
 ## Test SSO
 

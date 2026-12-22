@@ -64,24 +64,24 @@ Agent platforms and resource applications provide different perspectives on an a
 | Agent platform | Where an agent runs and its runtime context. |
 | Applications and resources | The systems and data an agent accesses through identities, roles, permissions, and other authorization constructs. |
 
-[Connected platforms in Microsoft Agent 365](/en-us/microsoft-agent-365/admin/connected-platforms) focuses on discovering and managing agents from supported agent platforms. Dynamic permissions complements that platform perspective with a deeper understanding of the identities and access represented in important business applications and resources.
+[Connected platforms in Microsoft Agent 365](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms) focuses on discovering and managing agents from supported agent platforms. Dynamic permissions complements that platform perspective with a deeper understanding of the identities and access represented in important business applications and resources.
 
 An agent can run on one platform and access resources in another application. Understanding its roles and permissions in that resource application helps you identify excessive access, regardless of where the agent runs.
 
-![Diagram of agent access to a target resource, agent platform registration with Agent 365, and connections to Microsoft Entra.](media/agent-id-governance-overview/agent-and-target.png)
+![Diagram of agent access to a target resource, agent platform registration with Agent 365, and connections to Microsoft Entra.](https://learn.microsoft.com/en-us/entra/id-governance/media/agent-id-governance-overview/agent-and-target.png)
 
 ### Agent identity coverage in the preview
 
-The preview supports agent identities in Snowflake. For supported identity types, connection requirements, and setup instructions, see [Tutorial: Mitigate permission risk of agents in Snowflake with Microsoft Entra dynamic permissions](tutorial-dynamic-permissions-prevent-excessive-permissions).
+The preview supports agent identities in Snowflake. For supported identity types, connection requirements, and setup instructions, see [Tutorial: Mitigate permission risk of agents in Snowflake with Microsoft Entra dynamic permissions](tutorial-dynamic-permissions-prevent-excessive-permissions.md).
 
 ### Input for excessive access
 
 The preview starts with two checks: ensuring that agents do not have excessive **privilege level** and are not subject to **separation of duties conflicts**. Together, they help you identify agents with powerful permissions and combinations of access that violate your organization's rules.
 
-- **Privilege level:** Dynamic permissions introduces a canonical privilege-classification model that maps application-specific permissions and roles to **Low**, **Medium**, **High**, or **Critical**. This creates a consistent way to understand authority across different authorization models without replacing them. Classification reflects what a permission or role allows, independently of the resource's sensitivity or business criticality. During preview, dynamic permissions flags agents with permissions or roles classified as **Critical**, such as authority to take ownership, grant access, or change security controls. For details, see [Privilege levels for dynamic permissions](dynamic-permissions-privilege-levels).
-- **Separation of duties conflicts:** Organizations can define incompatible access using the authorization models and constructs of their applications and resources. For example, a rule can identify a conflict between roles that let an identity modify financial data and independently audit that data. This evaluates combinations of access that shouldn't be held together, rather than only the authority of each role individually. For details, see [Manage separation of duties for dynamic permissions](dynamic-permissions-manage-separation-duties).
+- **Privilege level:** Dynamic permissions introduces a canonical privilege-classification model that maps application-specific permissions and roles to **Low**, **Medium**, **High**, or **Critical**. This creates a consistent way to understand authority across different authorization models without replacing them. Classification reflects what a permission or role allows, independently of the resource's sensitivity or business criticality. During preview, dynamic permissions flags agents with permissions or roles classified as **Critical**, such as authority to take ownership, grant access, or change security controls. For details, see [Privilege levels for dynamic permissions](dynamic-permissions-privilege-levels.md).
+- **Separation of duties conflicts:** Organizations can define incompatible access using the authorization models and constructs of their applications and resources. For example, a rule can identify a conflict between roles that let an identity modify financial data and independently audit that data. This evaluates combinations of access that shouldn't be held together, rather than only the authority of each role individually. For details, see [Manage separation of duties for dynamic permissions](dynamic-permissions-manage-separation-duties.md).
 
-The separation of duties preview is separate from the generally available [separation of duties capabilities for access packages](entitlement-management-access-package-incompatible). Those capabilities check incompatible access package assignments and group memberships when users request access packages. Dynamic permissions adds rules expressed in the connected application's own authorization model.
+The separation of duties preview is separate from the generally available [separation of duties capabilities for access packages](entitlement-management-access-package-incompatible.md). Those capabilities check incompatible access package assignments and group memberships when users request access packages. Dynamic permissions adds rules expressed in the connected application's own authorization model.
 
 ## Task-scoped permission assignment based on intent
 

@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Frequently asked questions about account recovery in Microsoft Entra ID - Microsoft Entra ID
 
-The following are frequently asked questions about account recovery in Microsoft Entra ID. For questions not answered here, ask the community on the [Microsoft Q&A question page for Microsoft Entra ID](/en-us/answers/topics/azure-active-directory.html).
+The following are frequently asked questions about account recovery in Microsoft Entra ID. For questions not answered here, ask the community on the [Microsoft Q&A question page for Microsoft Entra ID](https://learn.microsoft.com/en-us/answers/topics/azure-active-directory.html).
 
 This FAQ covers:
 
@@ -54,11 +54,11 @@ This FAQ covers:
 
 No. In the new Account recovery policy experience, the policy is disabled by default for both new and existing tenants. Enable the tenant's policy before users can use account recovery.
 
-Tenant-level enablement is separate from actions after recovery. Temporary Access Pass (TAP) issuance being on by default doesn't mean that account recovery is enabled. See [Enable the Account recovery policy](how-to-account-recovery-enable#enable-the-account-recovery-policy).
+Tenant-level enablement is separate from actions after recovery. Temporary Access Pass (TAP) issuance being on by default doesn't mean that account recovery is enabled. See [Enable the Account recovery policy](how-to-account-recovery-enable.md#enable-the-account-recovery-policy).
 
 ### Do existing preview tenants need to enable the new Account recovery policy?
 
-Yes. If your tenant already uses account recovery from an earlier preview, enable the new policy to continue using the feature. Existing identity verification profiles alone don't enable the new policy. See [Enable the Account recovery policy](how-to-account-recovery-enable#enable-the-account-recovery-policy).
+Yes. If your tenant already uses account recovery from an earlier preview, enable the new policy to continue using the feature. Existing identity verification profiles alone don't enable the new policy. See [Enable the Account recovery policy](how-to-account-recovery-enable.md#enable-the-account-recovery-policy).
 
 ### Does account recovery support B2B users, external guest users, or federated users?
 
@@ -66,7 +66,7 @@ No. Account recovery doesn't support B2B users, external guest users, or federat
 
 ### What license is required to use account recovery?
 
-Users need a [Microsoft Entra ID P1 license](https://www.microsoft.com/security/business/microsoft-entra-pricing) to use account recovery. A [Face Check license](/en-us/entra/verified-id/using-facecheck) is also required, either through Entra Suite or standalone. The identity verification provider cost depends on the offer you subscribe to in the Microsoft Security Store.
+Users need a [Microsoft Entra ID P1 license](https://www.microsoft.com/security/business/microsoft-entra-pricing) to use account recovery. A [Face Check license](../../verified-id/using-facecheck.md) is also required, either through Entra Suite or standalone. The identity verification provider cost depends on the offer you subscribe to in the Microsoft Security Store.
 
 ### Where does user data go during the identity verification process?
 
@@ -74,7 +74,7 @@ Identity verification providers have their own privacy and data retention polici
 
 ### How is the Verified ID matched against Microsoft Entra ID account details?
 
-Account recovery first verifies proof of presence by comparing the photo on the user's government-issued ID to a real-time [Face Check](/en-us/entra/verified-id/using-facecheck).
+Account recovery first verifies proof of presence by comparing the photo on the user's government-issued ID to a real-time [Face Check](../../verified-id/using-facecheck.md).
 
 For profiles configured to use first-name and last-name directory matching, the system compares those credential claims with the corresponding Microsoft Entra ID user properties. This name-matching configuration doesn't use **Display name** or **User principal name**. Other profile configurations can use different claim mappings or extension-only validation.
 
@@ -121,7 +121,7 @@ During the recovery flow, the identity verification provider reminds the user to
 
 Yes. Conditional Access can add an extra layer of security during account recovery. Policies that block access or require unsupported controls can interrupt or block the recovery attempt, or leave intended requirements unenforced.
 
-**Terms of use**, **Require authentication strength**, and most other Microsoft Entra-specific controls aren't supported for the onboarding and recovery user action. Review the [control limitations](../conditional-access/policy-require-identity-verification#review-control-limitations) before rollout.
+**Terms of use**, **Require authentication strength**, and most other Microsoft Entra-specific controls aren't supported for the onboarding and recovery user action. Review the [control limitations](../conditional-access/policy-require-identity-verification.md#review-control-limitations) before rollout.
 
 Review and test your Conditional Access policies with a small group of users before you roll out account recovery more broadly.
 
@@ -154,7 +154,7 @@ Each profile specifies:
 - **Account validation rules** — How identity claims are matched, including match confidence and optional custom authentication extension
 - **Recovery mode** — For account recovery scenarios: Evaluation (testing) or Production (full recovery)
 
-Create profiles in the Microsoft Entra admin center under **Verified ID** &gt; **ID verification profiles** &gt; **Profiles**. For the procedure, see [Create an ID verification profile](../../verified-id/how-to-create-id-verification-profile). Select **Recovery** as the purpose for account recovery.
+Create profiles in the Microsoft Entra admin center under **Verified ID** &gt; **ID verification profiles** &gt; **Profiles**. For the procedure, see [Create an ID verification profile](../../verified-id/how-to-create-id-verification-profile.md). Select **Recovery** as the purpose for account recovery.
 
 ### Can I create multiple identity verification profiles?
 
@@ -173,7 +173,7 @@ Each identity verification profile operates in one of two modes:
 - **Evaluation** — Users can test the identity verification flow to confirm it works correctly. Accounts are **not** recovered in this mode. Use Evaluation to validate the experience before enabling full recovery.
 - **Production** — Users who complete identity verification can fully recover their accounts, receive a Temporary Access Pass by default, and re-enroll authentication methods.
 
-Profile mode is configured in Microsoft Entra Verified ID, separately from the tenant's Account recovery policy and actions after recovery. For mode selection and validation, see [Create an ID verification profile](../../verified-id/how-to-create-id-verification-profile#choose-a-profile-mode).
+Profile mode is configured in Microsoft Entra Verified ID, separately from the tenant's Account recovery policy and actions after recovery. For mode selection and validation, see [Create an ID verification profile](../../verified-id/how-to-create-id-verification-profile.md#choose-a-profile-mode).
 
 ### How do I set the priority when a user matches multiple profiles?
 
@@ -183,7 +183,7 @@ Open **Verified ID** &gt; **ID verification profiles** &gt; **Profiles** and use
 
 ### What match confidence levels are available?
 
-Configure a match rule for each claim-to-directory mapping in the ID verification profile. Review the available rules and test with known matching and nonmatching data rather than copying example selections. See [Review claim matching](../../verified-id/how-to-create-id-verification-profile#review-claim-matching).
+Configure a match rule for each claim-to-directory mapping in the ID verification profile. Review the available rules and test with known matching and nonmatching data rather than copying example selections. See [Review claim matching](../../verified-id/how-to-create-id-verification-profile.md#review-claim-matching).
 
 ### How do custom authentication extensions work with account recovery?
 
@@ -245,7 +245,7 @@ A Temporary Access Pass (TAP) is required for the established recovery experienc
 
 With TAP issuance off, successful account validation grants access to authentication method registration in the same recovery session without issuing a TAP on supported devices. When passkey attestation is required, this path is supported only on Android; iOS continues to receive a TAP. Confirm that the preview option and required registration path are available for your tenant and devices before enabling it.
 
-Android support also depends on the work-profile configuration. For users enrolled through Android Management API (AM API), keep TAP issuance on and configure recovery to issue a TAP at completion instead of requiring passkey setup. Recovery remains supported for these users, but a device-bound passkey created in the personal profile can't currently be used from the work profile. Review [Enable passkeys in Microsoft Authenticator](how-to-enable-authenticator-passkey).
+Android support also depends on the work-profile configuration. For users enrolled through Android Management API (AM API), keep TAP issuance on and configure recovery to issue a TAP at completion instead of requiring passkey setup. Recovery remains supported for these users, but a device-bound passkey created in the personal profile can't currently be used from the work profile. Review [Enable passkeys in Microsoft Authenticator](how-to-enable-authenticator-passkey.md).
 
 ### Can recovery remove stale credentials?
 
@@ -259,13 +259,13 @@ If cleanup fails, recovery remains successful. Partial-deletion behavior, retrie
 
 Create and manage shared profiles in **Verified ID** &gt; **ID verification profiles** &gt; **Profiles**. The Account recovery settings blade contains tenant-level recovery enablement and actions after recovery, including TAP issuance and stale-credential cleanup.
 
-For recovery setup, use [Configure account recovery settings](how-to-account-recovery-enable). For profile creation and provider selection, see [Create an ID verification profile](../../verified-id/how-to-create-id-verification-profile).
+For recovery setup, use [Configure account recovery settings](how-to-account-recovery-enable.md). For profile creation and provider selection, see [Create an ID verification profile](../../verified-id/how-to-create-id-verification-profile.md).
 
 ### Which devices can use the TAP-free path?
 
 When passkey attestation is required, turning off TAP issuance is supported only on Android. iOS continues to receive a TAP, even when TAP issuance is turned off, because the TAP-free registration path doesn't support attestation on iOS. This limitation doesn't establish a complete device support matrix for other configurations.
 
-Android alone doesn't establish eligibility. For users enrolled through Android Management API (AM API), configure recovery to issue a TAP at completion instead of requiring passkey setup. This Android work-profile limitation is separate from the iOS attestation limitation. See [Enable passkeys in Microsoft Authenticator](how-to-enable-authenticator-passkey) for app-version, provider, and profile requirements.
+Android alone doesn't establish eligibility. For users enrolled through Android Management API (AM API), configure recovery to issue a TAP at completion instead of requiring passkey setup. This Android work-profile limitation is separate from the iOS attestation limitation. See [Enable passkeys in Microsoft Authenticator](how-to-enable-authenticator-passkey.md) for app-version, provider, and profile requirements.
 
 Until the supported combinations are verified, don't treat successful identity verification as proof that passkey registration can complete on that device.
 
@@ -277,16 +277,16 @@ No. Recovery currently supports one custom authentication extension. You can lin
 
 No. A shared profile and a Conditional Access policy are separate configuration tasks. Configure policies targeting the **Account onboarding and recovery** user action separately from the profile.
 
-See [Protect onboarding and recovery with Conditional Access](../conditional-access/policy-require-identity-verification#configure-an-onboarding-and-recovery-policy) for configuration guidance.
+See [Protect onboarding and recovery with Conditional Access](../conditional-access/policy-require-identity-verification.md#configure-an-onboarding-and-recovery-policy) for configuration guidance.
 
-Policies targeting **All resources** can prevent users from completing account recovery. Review the [global onboarding and recovery exclusion](../conditional-access/policy-require-identity-verification#enable-the-global-onboarding-and-recovery-exclusion-preview). When enabled, it excludes onboarding and recovery events from **All resources** policies; policies directly targeting the user action still apply. Review the tenant-wide impact before enabling the exclusion.
+Policies targeting **All resources** can prevent users from completing account recovery. Review the [global onboarding and recovery exclusion](../conditional-access/policy-require-identity-verification.md#enable-the-global-onboarding-and-recovery-exclusion-preview). When enabled, it excludes onboarding and recovery events from **All resources** policies; policies directly targeting the user action still apply. Review the tenant-wide impact before enabling the exclusion.
 
-**Terms of use**, **Require authentication strength**, and most other Microsoft Entra-specific controls aren't supported for the onboarding and recovery user action. Review the [control limitations](../conditional-access/policy-require-identity-verification#review-control-limitations) and test policy enforcement before rollout.
+**Terms of use**, **Require authentication strength**, and most other Microsoft Entra-specific controls aren't supported for the onboarding and recovery user action. Review the [control limitations](../conditional-access/policy-require-identity-verification.md#review-control-limitations) and test policy enforcement before rollout.
 
 ### What licenses and audit events apply to shared profiles and inline recovery?
 
-The existing FAQ answer contains recovery and Face Check license guidance. For the expanded experience, see the [identity verification licensing requirements](../../fundamentals/licensing#identity-verification). Don't assume that implemented functionality establishes entitlement for every license tier.
+The existing FAQ answer contains recovery and Face Check license guidance. For the expanded experience, see the [identity verification licensing requirements](../../fundamentals/licensing.md#identity-verification). Don't assume that implemented functionality establishes entitlement for every license tier.
 
-Successful recovery writes verification history to the user's account. When the user registers a passkey during recovery, credential provenance is recorded on that passkey. During preview, credential provenance is recorded only for passkey credentials. See [Manage user authentication methods](concept-authentication-methods-manage) and [Passkeys (FIDO2)](concept-authentication-passkeys-fido2) for more information.
+Successful recovery writes verification history to the user's account. When the user registers a passkey during recovery, credential provenance is recorded on that passkey. During preview, credential provenance is recorded only for passkey credentials. See [Manage user authentication methods](concept-authentication-methods-manage.md) and [Passkeys (FIDO2)](concept-authentication-passkeys-fido2.md) for more information.
 
-Possible recovery audit events include `Account recovery initiated`, `Account recovery completed`, and `Account recovery failed`, logged by the `Verified ID` service. An initiation event doesn't establish successful recovery. For the event list and interpretation guidance, see [Verified ID audit activities](../monitoring-health/reference-audit-activities#verified-id).
+Possible recovery audit events include `Account recovery initiated`, `Account recovery completed`, and `Account recovery failed`, logged by the `Verified ID` service. An initiation event doesn't establish successful recovery. For the event list and interpretation guidance, see [Verified ID audit activities](../monitoring-health/reference-audit-activities.md#verified-id).

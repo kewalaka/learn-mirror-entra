@@ -64,13 +64,13 @@ Cross-tenant synchronization can manage user properties in Entra. It does not di
 
 ### SMS sign-in enabled users are skipped
 
-An external user from the source (home) tenant can't be provisioned into another tenant. Internal guest users from the source tenant can't be provisioned into another tenant. Only internal member users from the source tenant can be provisioned into the target tenant. For more information, see [Properties of a Microsoft Entra B2B collaboration user](../../external-id/user-properties).
+An external user from the source (home) tenant can't be provisioned into another tenant. Internal guest users from the source tenant can't be provisioned into another tenant. Only internal member users from the source tenant can be provisioned into the target tenant. For more information, see [Properties of a Microsoft Entra B2B collaboration user](../../external-id/user-properties.md).
 
 In addition, users that are enabled for SMS sign-in cannot be synchronized through cross-tenant synchronization.
 
 ### Updating the showInAddressList property fails
 
-For existing B2B collaboration users, the showInAddressList attribute is updated as long as the B2B collaboration user doesn't have a mailbox enabled in the target tenant. If the mailbox is enabled in the target tenant, use the [Set-MailUser](/en-us/powershell/module/exchange/set-mailuser) PowerShell cmdlet to set the HiddenFromAddressListsEnabled property to a value of $false.
+For existing B2B collaboration users, the showInAddressList attribute is updated as long as the B2B collaboration user doesn't have a mailbox enabled in the target tenant. If the mailbox is enabled in the target tenant, use the [Set-MailUser](https://learn.microsoft.com/en-us/powershell/module/exchange/set-mailuser) PowerShell cmdlet to set the HiddenFromAddressListsEnabled property to a value of $false.
 
 `Set-MailUser [GuestUserUPN] -HiddenFromAddressListsEnabled:$false`
 
@@ -78,7 +78,7 @@ Where [GuestUserUPN] is the calculated UserPrincipalName. Example:
 
 `Set-MailUser guestuser1_contoso.com#EXT#@fabrikam.onmicrosoft.com -HiddenFromAddressListsEnabled:$false`
 
-For more information, see [About the Exchange Online PowerShell module](/en-us/powershell/exchange/exchange-online-powershell-v2).
+For more information, see [About the Exchange Online PowerShell module](https://learn.microsoft.com/en-us/powershell/exchange/exchange-online-powershell-v2).
 
 ### Mail attribute is not updated
 
@@ -101,8 +101,8 @@ When two users in the source tenant have the same mail, and they both need to be
 ### Usage of Microsoft Entra B2B collaboration for cross-tenant access
 
 - B2B users are unable to manage certain Microsoft 365 services in remote tenants (such as Exchange Online), as there's no directory picker.
-- To learn about Azure Virtual Desktop support for B2B users, see [Prerequisites for Azure Virtual Desktop](/en-us/azure/virtual-desktop/prerequisites?tabs=portal).
-- For the latest status on Power BI support for external member users, see [Distribute Power BI content to external guest users with Microsoft Entra B2B](/en-us/fabric/enterprise/powerbi/service-admin-entra-b2b)
+- To learn about Azure Virtual Desktop support for B2B users, see [Prerequisites for Azure Virtual Desktop](https://learn.microsoft.com/en-us/azure/virtual-desktop/prerequisites?tabs=portal).
+- For the latest status on Power BI support for external member users, see [Distribute Power BI content to external guest users with Microsoft Entra B2B](https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-admin-entra-b2b)
 
 ::: zone-end
 
@@ -116,11 +116,11 @@ On configuring provisioning for the first time, you'll notice that the provision
 
 #### Attribute SamAccountName or userType not available as a source attribute
 
-The attributes **SamAccountName** and **userType** aren't available as source attributes. You can instead use a directory extension attribute as a workaround. To learn more, see [Missing source attribute](user-provisioning-sync-attributes-for-mapping).
+The attributes **SamAccountName** and **userType** aren't available as source attributes. You can instead use a directory extension attribute as a workaround. To learn more, see [Missing source attribute](user-provisioning-sync-attributes-for-mapping.md).
 
 #### Source attribute dropdown missing for schema extension
 
-Extensions to your schema can sometimes be missing from the source attribute dropdown in the UI. Go into the advanced settings of your attribute mappings and manually add the attributes. To learn more, see [Customize attribute mappings](customize-application-attributes).
+Extensions to your schema can sometimes be missing from the source attribute dropdown in the UI. Go into the advanced settings of your attribute mappings and manually add the attributes. To learn more, see [Customize attribute mappings](customize-application-attributes.md).
 
 #### Null attribute can't be provisioned
 
@@ -161,7 +161,7 @@ SCIM multi-valued attributes in `addresses`, `emails` and `phoneNumbers` are cur
 - Provisioning passwords isn't supported.
 - Provisioning nested groups beyond the first level is not supported.
 - Provisioning is not supported for B2C tenants, including into or out of the tenant.
-- Inbound provisioning using System for Cross‑domain Identity Management (SCIM) is not supported. Use Microsoft Graph and [Microsoft Graph batch](/en-us/graph/json-batching) instead.
+- Inbound provisioning using System for Cross‑domain Identity Management (SCIM) is not supported. Use Microsoft Graph and [Microsoft Graph batch](https://learn.microsoft.com/en-us/graph/json-batching) instead.
 - Not all provisioning apps are available in all clouds.
 
 ::: zone pivot="app-provisioning"
@@ -182,7 +182,7 @@ The non-gallery / custom application and ecma connector are available for provis
 
 #### The provisioning interval is fixed
 
-The [time](application-provisioning-when-will-provisioning-finish-specific-user#how-long-will-it-take-to-provision-users) between provisioning cycles is currently not configurable.
+The [time](application-provisioning-when-will-provisioning-finish-specific-user.md#how-long-will-it-take-to-provision-users) between provisioning cycles is currently not configurable.
 
 #### Changes not moving from target app to Microsoft Entra ID
 
@@ -225,7 +225,7 @@ The following applications and directories aren't yet supported.
 #### Active Directory Domain Services (user or group writeback from Microsoft Entra ID by using the on-premises provisioning preview)
 
 - When a user is managed by Microsoft Entra Connect, the source of authority is on-premises Active Directory Domain Services. So, user attributes can't be changed in Microsoft Entra ID. This preview doesn't change the source of authority for users managed by Microsoft Entra Connect.
-- Attempting to use Microsoft Entra Connect and the on-premises provisioning to provision groups or users into Active Directory Domain Services can lead to creation of a loop, where Microsoft Entra Connect can overwrite a change that was made by the provisioning service in the cloud. Microsoft is working on a dedicated capability for group or user writeback. Upvote the UserVoice feedback on [this website](https://feedback.azure.com/d365community/forum/22920db1-ad25-ec11-b6e6-000d3a4f0789/) to track the status of the preview. Alternatively, you can use [Microsoft Identity Manager](/en-us/microsoft-identity-manager/microsoft-identity-manager-2016) for user or group writeback from Microsoft Entra ID to Active Directory.
+- Attempting to use Microsoft Entra Connect and the on-premises provisioning to provision groups or users into Active Directory Domain Services can lead to creation of a loop, where Microsoft Entra Connect can overwrite a change that was made by the provisioning service in the cloud. Microsoft is working on a dedicated capability for group or user writeback. Upvote the UserVoice feedback on [this website](https://feedback.azure.com/d365community/forum/22920db1-ad25-ec11-b6e6-000d3a4f0789/) to track the status of the preview. Alternatively, you can use [Microsoft Identity Manager](https://learn.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016) for user or group writeback from Microsoft Entra ID to Active Directory.
 
 #### Microsoft Entra ID
 
@@ -241,7 +241,7 @@ The following attributes and objects aren't supported:
 - Complex anchors (for example, ObjectTypeName+UserName).
 - Attributes that have characters such as "." or "["
 - Binary attributes.
-- On-premises applications are sometimes not federated with Microsoft Entra ID and require local passwords. The on-premises provisioning preview doesn't support password synchronization. Provisioning initial one-time passwords is supported. Ensure that you're using the [Redact](functions-for-customizing-application-data#redact) function to redact the passwords from the logs. In the SQL and LDAP connectors, the passwords aren't exported on the initial call to the application, but rather a second call with set password.
+- On-premises applications are sometimes not federated with Microsoft Entra ID and require local passwords. The on-premises provisioning preview doesn't support password synchronization. Provisioning initial one-time passwords is supported. Ensure that you're using the [Redact](functions-for-customizing-application-data.md#redact) function to redact the passwords from the logs. In the SQL and LDAP connectors, the passwords aren't exported on the initial call to the application, but rather a second call with set password.
 
 #### SSL certificates
 

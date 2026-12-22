@@ -36,17 +36,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Add Facebook as an identity provider - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 Tip
 
-This article describes adding Facebook as an identity provider for B2B collaboration in workforce tenants. For instructions for external tenants, see [Add Facebook as an identity provider](customers/how-to-facebook-federation-customers).
+This article describes adding Facebook as an identity provider for B2B collaboration in workforce tenants. For instructions for external tenants, see [Add Facebook as an identity provider](customers/how-to-facebook-federation-customers.md).
 
-You can add Facebook to your self-service sign-up user flows so that users can sign in to your applications using their own Facebook accounts. To allow users to sign in using Facebook, you first need to [enable self-service sign-up](self-service-sign-up-user-flow) for your tenant. After you add Facebook as an identity provider, set up a user flow for the application and select Facebook as one of the sign-in options.
+You can add Facebook to your self-service sign-up user flows so that users can sign in to your applications using their own Facebook accounts. To allow users to sign in using Facebook, you first need to [enable self-service sign-up](self-service-sign-up-user-flow.md) for your tenant. After you add Facebook as an identity provider, set up a user flow for the application and select Facebook as one of the sign-in options.
 
 After you add Facebook as one of your application's sign-in options, on the **Sign in** page a user can enter the email they use for Facebook. Or they can select **Sign-in options** and choose **Sign in with Facebook**. In either case, they're redirected to the Facebook sign-in page for authentication.
 
-![Screenshot of a Microsoft Entra External ID sign-in page showing Sign-in options and the Sign in with Facebook option.](media/facebook-federation/sign-in-with-facebook-overview.png)
+![Screenshot of a Microsoft Entra External ID sign-in page showing Sign-in options and the Sign in with Facebook option.](https://learn.microsoft.com/en-us/entra/external-id/media/facebook-federation/sign-in-with-facebook-overview.png)
 
 Note
 
@@ -54,7 +54,7 @@ Users can only use their Facebook accounts to sign up through apps using self-se
 
 ## Create an app in the Facebook developers console
 
-To use a Facebook account as an [identity provider](identity-providers), you need to create an application in the Facebook developers console. If you don't already have a Facebook account, you can sign up at [https://www.facebook.com/](https://www.facebook.com).
+To use a Facebook account as an [identity provider](identity-providers.md), you need to create an application in the Facebook developers console. If you don't already have a Facebook account, you can sign up at [https://www.facebook.com/](https://www.facebook.com).
 
 Note
 
@@ -100,23 +100,23 @@ Now you set the Facebook client ID and client secret, either by entering it in t
 
 ### To configure Facebook federation in the Microsoft Entra admin center
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference#external-identity-provider-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference.md#external-identity-provider-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **All identity providers**, then on the **Facebook** line, select **Configure**.
 3. For the **Client ID**, enter the **App ID** of the Facebook application that you created earlier.
 4. For the **Client secret**, enter the **App secret** that you recorded.
 
-    ![Screenshot of the Facebook identity provider configuration pane in the Microsoft Entra admin center with Client ID and Client secret fields.](media/facebook-federation/add-social-identity-provider-page.png)
+    ![Screenshot of the Facebook identity provider configuration pane in the Microsoft Entra admin center with Client ID and Client secret fields.](https://learn.microsoft.com/en-us/entra/external-id/media/facebook-federation/add-social-identity-provider-page.png)
 5. Select **Save**.
 
 ### To configure Facebook federation by using PowerShell
 
-1. Install the latest version of the [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation).
+1. Install the latest version of the [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 2. Run the following command:
 
     ```powershell
     Connect-MgGraph -Scopes "IdentityProvider.ReadWrite.All"
     ```
-3. At the sign-in prompt, sign in as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference#external-identity-provider-administrator).
+3. At the sign-in prompt, sign in as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference.md#external-identity-provider-administrator).
 4. Run the following commands:
 
     ```powershell
@@ -131,11 +131,11 @@ Now you set the Facebook client ID and client secret, either by entering it in t
     New-MgIdentityProvider -BodyParameter $params
     ```
 
-    You might need to [enable self-service sign-up for your tenant](/en-us/entra/external-id/self-service-sign-up-user-flow#enable-self-service-sign-up-for-your-tenant).
+    You might need to [enable self-service sign-up for your tenant](self-service-sign-up-user-flow.md#enable-self-service-sign-up-for-your-tenant).
 
     Note
 
-    Use the client ID and client secret from the app you created in the Facebook developer console. For more information, see the [New-MgIdentityProvider](/en-us/powershell/microsoftgraph/authentication-commands) article.
+    Use the client ID and client secret from the app you created in the Facebook developer console. For more information, see the [New-MgIdentityProvider](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands) article.
 
 ## How do I remove Facebook federation?
 
@@ -143,20 +143,20 @@ You can delete your Facebook federation setup. If you do so, any users who have 
 
 ### To delete Facebook federation in the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference#external-identity-provider-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference.md#external-identity-provider-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **All identity providers**.
 3. Select the **Facebook** line. Select **Configured**, and then select **Delete**.
 4. Select **Yes** to confirm deletion.
 
 ### To delete Facebook federation by using PowerShell:
 
-1. Install the latest version of the [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation).
+1. Install the latest version of the [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 2. Run the following command:
 
     ```powershell
     Connect-MgGraph -Scopes "IdentityProvider.ReadWrite.All"
     ```
-3. In the sign-in prompt, sign in as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference#external-identity-provider-administrator).
+3. In the sign-in prompt, sign in as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference.md#external-identity-provider-administrator).
 4. Enter the following command:
 
     ```powershell
@@ -165,4 +165,4 @@ You can delete your Facebook federation setup. If you do so, any users who have 
 
     Note
 
-    For more information, see [Remove-MgIdentityProvider](/en-us/powershell/module/microsoft.graph.identity.signins/remove-mgidentityprovider).
+    For more information, see [Remove-MgIdentityProvider](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/remove-mgidentityprovider).

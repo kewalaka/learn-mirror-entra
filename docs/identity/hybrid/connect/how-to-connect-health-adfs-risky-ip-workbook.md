@@ -65,14 +65,14 @@ The Risky IP report workbook is powered from data in the ADFSSignInLogs stream a
 
 The risky IP workbook analyzes data from ADFSSignInLogs to help you detect password spray or password brute force attacks. The workbook has two parts. The first part "Risky IP Analysis" identifies risky IP addresses based on designated error thresholds and detection window length. The second part provides the sign-in details and error counts for selected IPs.
 
-[![Screenshot that a view of the Workbook with locations.](media/how-to-connect-health-adfs-risky-ip-workbook/workbook-template-overview-1.png)](media/how-to-connect-health-adfs-risky-ip-workbook/workbook-template-overview-1.png#lightbox)
+[![Screenshot that a view of the Workbook with locations.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adfs-risky-ip-workbook/workbook-template-overview-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adfs-risky-ip-workbook/workbook-template-overview-1.png#lightbox)
 
 - The workbook displays a map visualization and region breakdown for a quick analysis of risky IP location.
 - Risky IP details table parallels the functionality of the past Risky IP report. For details on the fields in the table, view the below section.
 - Risky IP timeline displays a quick view of any anomalies or spikes in requests in a timeline view
 - Sign in details and error counts by IP allows a detailed filtered view by IP or user, to expand on the details table.
 
-Each item in the Risky IP report table shows aggregated information about failed AD FS sign-in activities which exceed designated threshold. It provides the following information: [![Screenshot that shows a Risky IP report with column headers highlighted.](media/how-to-connect-health-adfs-risky-ip-workbook/risky-ip-table-1.png)](media/how-to-connect-health-adfs-risky-ip-workbook/risky-ip-table-1.png#lightbox)
+Each item in the Risky IP report table shows aggregated information about failed AD FS sign-in activities which exceed designated threshold. It provides the following information: [![Screenshot that shows a Risky IP report with column headers highlighted.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adfs-risky-ip-workbook/risky-ip-table-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adfs-risky-ip-workbook/risky-ip-table-1.png#lightbox)
 
 | Report Item | Description |
 | --- | --- |
@@ -89,7 +89,7 @@ Filter the report by IP address or user name to see an expanded view of sign-ins
 
 To access the workbook:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Workbooks**.
 3. Select the Risky IP report workbook.
 
@@ -101,7 +101,7 @@ Load balancer aggregate failed sign-in activities and hit the alert threshold. I
 
 Alerting threshold can be updated through Threshold Settings. To start with, system has threshold set by default. Threshold settings can be set by either hour or day detection times, and can be customized in the filters.
 
-[![Threshold Filters](media/how-to-connect-health-adfs-risky-ip-workbook/threshold-settings-1.png)](media/how-to-connect-health-adfs-risky-ip-workbook/threshold-settings-1.png#lightbox)
+[![Threshold Filters](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adfs-risky-ip-workbook/threshold-settings-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adfs-risky-ip-workbook/threshold-settings-1.png#lightbox)
 
 | Threshold Item | Description |
 | --- | --- |
@@ -112,7 +112,7 @@ Alerting threshold can be updated through Threshold Settings. To start with, sys
 
 ## Configure notification alerts using Azure Monitor Alerts through the [Microsoft Entra admin center](https://entra.microsoft.com):
 
-[![Azure Alerts Rule](media/how-to-connect-health-adfs-risky-ip-workbook/azure-alerts-rule-1.png)](media/how-to-connect-health-adfs-risky-ip-workbook/azure-alerts-rule-1.png#lightbox)
+[![Azure Alerts Rule](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adfs-risky-ip-workbook/azure-alerts-rule-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adfs-risky-ip-workbook/azure-alerts-rule-1.png#lightbox)
 
 1. In the [Microsoft Entra admin center](https://entra.microsoft.com), search for "Monitor" in the search bar to navigate to the Azure "Monitor" service. Select "Alerts" from the left menu, then "+ New alert rule".
 2. On the "Create alert rule" blade:
@@ -152,5 +152,5 @@ The alert logic means that the alert would be triggered if at least one IP from 
 
 - 'ADFSSignInLogs' Log Analytics stream isn't enabled in Diagnostic Settings.
 - Failed sign-in activities aren't exceeding the threshold settings.
-- Ensure no "Health service isn't up to date" alert active in your AD FS server list. Read more about [how to troubleshoot this alert](how-to-connect-health-data-freshness)
+- Ensure no "Health service isn't up to date" alert active in your AD FS server list. Read more about [how to troubleshoot this alert](how-to-connect-health-data-freshness.md)
 - Audits isn't enabled in AD FS farms.

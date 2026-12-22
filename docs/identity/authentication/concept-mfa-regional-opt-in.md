@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Telephony Fraud Protections and Throttles - Microsoft Entra ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../../external-id/tenant-configurations.md))
 
 To protect customers from telephony-based abuse and fraud, Microsoft Entra ID applies intelligent detection and throttling mechanisms to all telecom-based authentication requests.
 
@@ -47,7 +47,7 @@ Together, these safeguards help organizations defend against fraud while preserv
 
 Note
 
-B2C tenants should follow the guidelines in [B2C service limits](/en-us/azure/active-directory-b2c/service-limits). Microsoft Entra External ID tenants should follow the guidelines in [How to region code opt-in](/en-us/entra/external-id/customers/how-to-region-code-opt-in).
+B2C tenants should follow the guidelines in [B2C service limits](https://learn.microsoft.com/en-us/azure/active-directory-b2c/service-limits). Microsoft Entra External ID tenants should follow the guidelines in [How to region code opt-in](../../external-id/customers/how-to-region-code-opt-in.md).
 
 ## Behind-the-Scenes Protections
 
@@ -86,7 +86,7 @@ IRSF poses a significant threat to online services and can cause reputational ha
 
 ## Regions That Require Opt-In for MFA Telephony Verification
 
-For SMS and voice verification, the following region codes require opt-in. If you want to enable telephony in these regions, you must submit a support request. **This is not applicable for B2C or External tenants. For B2C tenants, follow the guidelines in [B2C service limits](/en-us/azure/active-directory-b2c/service-limits).**
+For SMS and voice verification, the following region codes require opt-in. If you want to enable telephony in these regions, you must submit a support request. **This is not applicable for B2C or External tenants. For B2C tenants, follow the guidelines in [B2C service limits](https://learn.microsoft.com/en-us/azure/active-directory-b2c/service-limits).**
 
 Note
 

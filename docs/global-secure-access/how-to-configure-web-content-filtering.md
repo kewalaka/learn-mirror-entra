@@ -49,23 +49,23 @@ Web content filtering also supports two optional rule conditions that enable tra
 
 Tip
 
-For network content filtering based on file MIME types or Microsoft Purview inspection of file and text content, see [Create content policies for network content filtering](how-to-network-content-filtering).
+For network content filtering based on file MIME types or Microsoft Purview inspection of file and text content, see [Create content policies for network content filtering](how-to-network-content-filtering.md).
 
 ## Prerequisites
 
 - Administrators who interact with **Global Secure Access** features must have one or more of the following role assignments depending on the tasks they're performing.
 
-    - The [Global Secure Access Administrator role](/en-us/azure/active-directory/roles/permissions-reference) role to manage the Global Secure Access features.
-    - The [Conditional Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#conditional-access-administrator) to create and interact with Conditional Access policies.
-- Complete the [Get started with Global Secure Access](quickstart-access-admin-center) guide.
-- [Install the Global Secure Access client](how-to-install-windows-client) on end user devices.
-- You must disable Domain Name System (DNS) over HTTPS (Secure DNS) to tunnel network traffic. Use the rules of the fully qualified domain names (FQDNs) in the traffic forwarding profile. For more information, see [Configure the DNS client to support DoH](/en-us/windows-server/networking/dns/doh-client-support#configure-the-dns-client-to-support-doh).
+    - The [Global Secure Access Administrator role](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference) role to manage the Global Secure Access features.
+    - The [Conditional Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#conditional-access-administrator) to create and interact with Conditional Access policies.
+- Complete the [Get started with Global Secure Access](quickstart-access-admin-center.md) guide.
+- [Install the Global Secure Access client](how-to-install-windows-client.md) on end user devices.
+- You must disable Domain Name System (DNS) over HTTPS (Secure DNS) to tunnel network traffic. Use the rules of the fully qualified domain names (FQDNs) in the traffic forwarding profile. For more information, see [Configure the DNS client to support DoH](https://learn.microsoft.com/en-us/windows-server/networking/dns/doh-client-support#configure-the-dns-client-to-support-doh).
 - Disable built-in DNS client on Chrome and Microsoft Edge.
-- IPv6 traffic isn't acquired by the client and is therefore transferred directly to the network. To enable all relevant traffic to be tunneled, set the network adapter properties to [IPv4 preferred](troubleshoot-global-secure-access-client-diagnostics-health-check#ipv4-preferred).
-- To prevent QUIC traffic from bypassing HTTP inspection, acquire and block it with cloud firewall. HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP; applications without fallback might lose connectivity. Known client issues can also cause QUIC failures on some platforms even when traffic is allowed, but don't rely on these failures to enforce inspection. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
+- IPv6 traffic isn't acquired by the client and is therefore transferred directly to the network. To enable all relevant traffic to be tunneled, set the network adapter properties to [IPv4 preferred](troubleshoot-global-secure-access-client-diagnostics-health-check.md#ipv4-preferred).
+- To prevent QUIC traffic from bypassing HTTP inspection, acquire and block it with cloud firewall. HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP; applications without fallback might lose connectivity. Known client issues can also cause QUIC failures on some platforms even when traffic is allowed, but don't rely on these failures to enforce inspection. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients.md#control-quic-traffic-on-udp-port-443).
 - To enforce source traffic type and HTTP method request rules for HTTPS traffic, enable TLS inspection. Without TLS inspection, only Server Name Indication (SNI)-based web content filtering rules apply.
 - Source traffic type filtering requires client-based Global Secure Access connections. Remote networks don't support source traffic type rules.
-- Review web content filtering concepts. For more information, see [web content filtering](concept-internet-access).
+- Review web content filtering concepts. For more information, see [web content filtering](concept-internet-access.md).
 
 ## High level steps
 
@@ -79,7 +79,7 @@ There are several steps to configuring web content filtering. Take note of where
 
 ## Enable internet traffic forwarding
 
-The first step is to enable the Internet Access traffic forwarding profile. For more information about the profile and how to enable it, see [How to manage the Internet Access traffic forwarding profile](how-to-manage-internet-access-profile).
+The first step is to enable the Internet Access traffic forwarding profile. For more information about the profile and how to enable it, see [How to manage the Internet Access traffic forwarding profile](how-to-manage-internet-access-profile.md).
 
 ## Create a web content filtering policy
 
@@ -87,7 +87,7 @@ The first step is to enable the Internet Access traffic forwarding profile. For 
 2. Select **Create policy**.
 3. Enter a name and description for the policy and select **Next**.
 4. Select **Add rule**.
-5. Enter a name, select a [web category](reference-web-content-filtering-categories), a valid URL, or a valid FQDN, and then select **Add**.
+5. Enter a name, select a [web category](reference-web-content-filtering-categories.md), a valid URL, or a valid FQDN, and then select **Add**.
     - Valid URLs and FQDNs in this feature can also include wildcards using the asterisk symbol, \*, and can be comma-separated lists.
     - When entering FQDNs, use the domain name only. Don't include protocols (such as `https://`), port numbers, or URL paths. For example, enter `contoso.com` instead of `https://contoso.com:443/path`.
     - To match all subdomains of a domain, use the wildcard format `*.domain.com`. Note that the wildcard `*.domain.com` matches subdomains like `www.domain.com` but doesn't match the root domain `domain.com` itself. To cover both the domain and all its subdomains, include both entries as a comma-separated list (for example, `*.contoso.com,contoso.com`).
@@ -122,7 +122,7 @@ Note
 
 When a request doesn't originate from an AI agent, traffic is classified as **User**. To match this traffic, explicitly target **User** in a rule.
 
-To target a specific local agent type instead of all agent traffic, [configure the source in a V2 web filtering rule](concept-web-filtering#add-rules-to-a-policy).
+To target a specific local agent type instead of all agent traffic, [configure the source in a V2 web filtering rule](concept-web-filtering.md#add-rules-to-a-policy).
 
 ### Example: Block AI agents from accessing social networking sites
 
@@ -197,7 +197,7 @@ In this step, you create a security profile to group filtering policies. Then yo
 
 Note
 
-For more information about Microsoft Entra Conditional Access policies, see [Building a Conditional Access policy](/en-us/azure/active-directory/conditional-access/concept-conditional-access-policies).
+For more information about Microsoft Entra Conditional Access policies, see [Building a Conditional Access policy](https://learn.microsoft.com/en-us/azure/active-directory/conditional-access/concept-conditional-access-policies).
 
 1. Browse to **Global Secure Access** &gt; **Secure** &gt; **Security profiles**.
 2. Select **Create profile**.
@@ -210,9 +210,9 @@ For more information about Microsoft Entra Conditional Access policies, see [Bui
 
 ## Create and link Conditional Access policy
 
-Create a Conditional Access policy for end users or groups and deliver your security profile through Conditional Access Session controls. Conditional Access is the delivery mechanism for user and context awareness for Internet Access policies. For more information about session controls, see [Conditional Access: Session](/en-us/azure/active-directory/conditional-access/concept-conditional-access-session).
+Create a Conditional Access policy for end users or groups and deliver your security profile through Conditional Access Session controls. Conditional Access is the delivery mechanism for user and context awareness for Internet Access policies. For more information about session controls, see [Conditional Access: Session](https://learn.microsoft.com/en-us/azure/active-directory/conditional-access/concept-conditional-access-session).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Give your policy a name. Organizations should create a meaningful standard for the names of their policies.
@@ -226,11 +226,11 @@ Create a Conditional Access policy for end users or groups and deliver your secu
 
 Note
 
-Explicit Forward Proxy (EFP) preview is not currently included in the **All internet resources with Global Secure Access** group. If your users use Explicit Forward Proxy (preview), follow [How to configure EFP Conditional Access Policies](how-to-configure-conditional-access-policy-for-explicit-forward-proxy).
+Explicit Forward Proxy (EFP) preview is not currently included in the **All internet resources with Global Secure Access** group. If your users use Explicit Forward Proxy (preview), follow [How to configure EFP Conditional Access Policies](how-to-configure-conditional-access-policy-for-explicit-forward-proxy.md).
 
 ## Enable web content filtering for remote network traffic
 
-Remote network connectivity allows you to connect branch offices and other remote locations to Global Secure Access without installing the client on individual devices. For more information about remote network connectivity, see [Global Secure Access remote network connectivity](concept-remote-network-connectivity).
+Remote network connectivity allows you to connect branch offices and other remote locations to Global Secure Access without installing the client on individual devices. For more information about remote network connectivity, see [Global Secure Access remote network connectivity](concept-remote-network-connectivity.md).
 
 You can use the baseline security profile to apply tenant-wide web content filtering policies to all remote network traffic. The baseline profile enforces policies at the lowest priority in the policy stack and applies to all Internet Access traffic routed through the service, making it ideal for securing remote network locations.
 
@@ -244,14 +244,14 @@ Source traffic type filtering isn't supported for remote network traffic. Source
 3. Select the web content filtering policy you want to apply to remote network traffic and select **Add**.
 4. The baseline profile automatically applies to all remote network traffic without requiring a Conditional Access policy.
 
-    [![Screenshot of the Security profiles page showing the Baseline profile tab with the baseline profile listed at priority 65000.](media/how-to-configure-web-content-filtering/baseline-profile-security-profiles.png)](media/how-to-configure-web-content-filtering/baseline-profile-security-profiles.png#lightbox)
+    [![Screenshot of the Security profiles page showing the Baseline profile tab with the baseline profile listed at priority 65000.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-web-content-filtering/baseline-profile-security-profiles.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-web-content-filtering/baseline-profile-security-profiles.png#lightbox)
 
 Note
 
 The baseline security profile applies to all traffic routed through Global Secure Access, including both client-based and remote network traffic. No Conditional Access policy configuration is required for remote network traffic, as the baseline profile enforces policies by default.
 
 # [Microsoft Graph API](#tab/microsoft-graph-api)
-You can also configure the baseline profile programmatically using Microsoft Graph network access APIs. For a complete tutorial, see [Configure Microsoft Entra Internet Access using Microsoft Graph APIs](/en-us/graph/tutorial-entra-internet-access).
+You can also configure the baseline profile programmatically using Microsoft Graph network access APIs. For a complete tutorial, see [Configure Microsoft Entra Internet Access using Microsoft Graph APIs](https://learn.microsoft.com/en-us/graph/tutorial-entra-internet-access).
 
 1. Open a web browser and navigate to **Graph Explorer** at https://aka.ms/ge.
 2. Select **GET** as the HTTP method from the dropdown.
@@ -307,7 +307,7 @@ You can also configure the baseline profile programmatically using Microsoft Gra
 
 ---
 
-For more information on applying security policies to remote networks, see [Apply security policies to remote network traffic](how-to-apply-security-policies-remote-network).
+For more information on applying security policies to remote networks, see [Apply security policies to remote network traffic](how-to-apply-security-policies-remote-network.md).
 
 ## Internet Access flow diagram
 
@@ -315,7 +315,7 @@ This example demonstrates the flow of Microsoft Entra Internet Access traffic wh
 
 The following flow diagram illustrates web content filtering policies blocking or allowing access to internet resources.
 
-[![Diagram shows flow for web content filtering policies blocking or allowing access to internet resources.](media/how-to-configure-web-content-filtering/internet-access-web-content-filtering-inline.png)](media/how-to-configure-web-content-filtering/internet-access-web-content-filtering-expanded.png#lightbox)
+[![Diagram shows flow for web content filtering policies blocking or allowing access to internet resources.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-web-content-filtering/internet-access-web-content-filtering-inline.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-web-content-filtering/internet-access-web-content-filtering-expanded.png#lightbox)
 
 | Step | Description |
 | --- | --- |
@@ -337,7 +337,7 @@ Applying a new security profile can take up to 60-90 minutes due to security pro
 
 ## User and group assignments
 
-You can scope the Internet Access profile to specific users and groups. For more information about user and group assignment, see [How to assign and manage users and groups with traffic forwarding profiles](how-to-manage-users-groups-assignment).
+You can scope the Internet Access profile to specific users and groups. For more information about user and group assignment, see [How to assign and manage users and groups with traffic forwarding profiles](how-to-manage-users-groups-assignment.md).
 
 ## Verify end user policy enforcement
 
@@ -351,9 +351,9 @@ Use a Windows device with the Global Secure Access client installed. Sign in as 
 
 The current blocking experience for all browsers includes a plaintext browser error for HTTP traffic and a "Connection Reset" browser error for HTTPS traffic.
 
-![Screenshot that shows a plaintext browser error for unencrypted or TLS inspected HTTP traffic.](media/how-to-configure-web-content-filtering/http-block-xbox.png)
+![Screenshot that shows a plaintext browser error for unencrypted or TLS inspected HTTP traffic.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-web-content-filtering/http-block-xbox.png)
 
-![Screenshot that shows a &quot;Connection Reset&quot; browser error for HTTPS traffic.](media/how-to-configure-web-content-filtering/https-block-xbox.png)
+![Screenshot that shows a &quot;Connection Reset&quot; browser error for HTTPS traffic.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-web-content-filtering/https-block-xbox.png)
 
 Note
 
@@ -361,4 +361,4 @@ Configuration changes in the Global Secure Access experience related to web cont
 
 Note
 
-To expedite Conditional Access configuration changes *for testing*, revoke user sessions in the Microsoft Entra admin center (select **Revoke sessions** on the user's overview page). This forces users to obtain new tokens with updated policies. Learn more about [Continuous Access Evaluation](concept-universal-continuous-access-evaluation).
+To expedite Conditional Access configuration changes *for testing*, revoke user sessions in the Microsoft Entra admin center (select **Revoke sessions** on the user's overview page). This forces users to obtain new tokens with updated policies. Learn more about [Continuous Access Evaluation](concept-universal-continuous-access-evaluation.md).

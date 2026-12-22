@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Microsoft Entra Verified ID includes the Request Service REST API. This API allows you to issue and verify a credential. This article specifies the Request Service REST API for a presentation request. The presentation request asks the user to present a verifiable credential, and then verify the credential. Another article describes [how to call the Request Service REST API](get-started-request-api).
+Microsoft Entra Verified ID includes the Request Service REST API. This API allows you to issue and verify a credential. This article specifies the Request Service REST API for a presentation request. The presentation request asks the user to present a verifiable credential, and then verify the credential. Another article describes [how to call the Request Service REST API](get-started-request-api.md).
 
 ## HTTP request
 
@@ -76,7 +76,7 @@ Authorization: Bearer  <token>
 }
 ```
 
-The following permission is required to call the Request Service REST API. For more information, see [Grant permissions to get access tokens](verifiable-credentials-configure-tenant#grant-permissions-to-get-access-tokens).
+The following permission is required to call the Request Service REST API. For more information, see [Grant permissions to get access tokens](verifiable-credentials-configure-tenant.md#grant-permissions-to-get-access-tokens).
 
 | Permission type | Permission |
 | --- | --- |
@@ -124,7 +124,7 @@ The payload contains the following properties.
 | --- | --- | --- |
 | `includeQRCode` | Boolean | Optional. Determines whether a QR code is included in the response of this request. Present the QR code and ask the user to scan it. Scanning the QR code launches the authenticator app with this presentation request. Possible values are `true` or `false` (default). When you set the value to `false`, use the return `url` property to render a deep link. |
 | `includeReceipt` | Boolean | Optional. Determines whether a receipt should be included in the response of this request. Possible values are `true` or `false` (default). The receipt contains the original payload sent from the authenticator to the Verifiable Credentials service. The receipt is useful for troubleshooting or if you have the need to get the full details of the payload. There's otherwise no need to set this value to `true` by default. In the `OpenId Connect SIOP` request, the receipt contains the ID token from the original request. |
-| `authority` | string | The decentralized identifier (DID) of your verifier Microsoft Entra tenant. For more information, see [Gather tenant details to set up your sample application](verifiable-credentials-configure-verifier#gather-tenant-details-to-set-up-your-sample-application). |
+| `authority` | string | The decentralized identifier (DID) of your verifier Microsoft Entra tenant. For more information, see [Gather tenant details to set up your sample application](verifiable-credentials-configure-verifier.md#gather-tenant-details-to-set-up-your-sample-application). |
 | `registration` | RequestRegistration | Provides information about the verifier. |
 | `callback` | Callback | Mandatory. Allows the developer to update the UI during the verifiable credential presentation process. When the user completes the process, continue the process after the results are returned to the application. |
 | `requestedCredentials` | collection | A collection of RequestCredential objects. |
@@ -142,7 +142,7 @@ The `RequestRegistration` type provides registration information for the issuer.
 
 The following screenshot shows the `clientName` property and the display name of the `authority` (the verifier) in the presentation request.
 
-![Screenshot that shows how to approve the presentation request.](media/presentation-request-api/approve-presentation-request.jpg)
+![Screenshot that shows how to approve the presentation request.](https://learn.microsoft.com/en-us/entra/verified-id/media/presentation-request-api/approve-presentation-request.jpg)
 
 ### Callback type
 
@@ -150,7 +150,7 @@ The Request Service REST API generates several events to the callback endpoint. 
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `url` | string | URI to the callback endpoint of your application. The URI must point to a reachable endpoint on the internet, otherwise the service throws a callback URL unreadable error. Accepted inputs include IPv4, IPv6, or DNS resolvable hostnames. To harden your network, see [FAQ](verifiable-credentials-faq#network-hardening-for-callback-events). |
+| `url` | string | URI to the callback endpoint of your application. The URI must point to a reachable endpoint on the internet, otherwise the service throws a callback URL unreadable error. Accepted inputs include IPv4, IPv6, or DNS resolvable hostnames. To harden your network, see [FAQ](verifiable-credentials-faq.md#network-hardening-for-callback-events). |
 | `state` | string | Correlates the callback event with the state passed in the original payload. |
 | `headers` | string | Optional. You can include a collection of HTTP headers required by the receiving end of the POST message. The current supported header values are the `api-key` or the `Authorization` headers. Any other header throws an invalid callback header error. |
 
@@ -160,9 +160,9 @@ The `RequestCredential` provides information about the requested credentials the
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `type` | string | The verifiable credential type. The `type` must match the type as defined in the `issuer` verifiable credential manifest (for example, `VerifiedCredentialExpert`). To get the issuer manifest, see [Gather credentials and environment details to set up your sample application](verifiable-credentials-configure-issuer). Copy the **Issue credential URL**, open it in a web browser, and check the **id** property. |
+| `type` | string | The verifiable credential type. The `type` must match the type as defined in the `issuer` verifiable credential manifest (for example, `VerifiedCredentialExpert`). To get the issuer manifest, see [Gather credentials and environment details to set up your sample application](verifiable-credentials-configure-issuer.md). Copy the **Issue credential URL**, open it in a web browser, and check the **id** property. |
 | `purpose` | string | Optional. Provide information about the purpose of requesting this verifiable credential. This data isn't used by the **Authenticator** app. |
-| `acceptedIssuers` | string collection | Optional. A collection of issuers' DIDs that could issue the type of verifiable credential that subjects can present. To get your issuer DID, see [Gather credentials and environment details to set up your sample application](verifiable-credentials-configure-issuer), and copy the value of the **Decentralized identifier (DID)**. If the `acceptedIssuers` collection is empty or not present, then the presentation request accepts a credential type issued by any issuer. |
+| `acceptedIssuers` | string collection | Optional. A collection of issuers' DIDs that could issue the type of verifiable credential that subjects can present. To get your issuer DID, see [Gather credentials and environment details to set up your sample application](verifiable-credentials-configure-issuer.md), and copy the value of the **Decentralized identifier (DID)**. If the `acceptedIssuers` collection is empty or not present, then the presentation request accepts a credential type issued by any issuer. |
 | `configuration.validation` | Configuration.Validation | Optional settings for presentation validation. |
 | `constraints` | Constraints | Optional. Collection of claims constraints. |
 
@@ -182,7 +182,7 @@ The `constraints` type contains a collection of claims constraints that must be 
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `claimName` | string | Mandatory. Name of the claim for the constraint. This value is the claim name in the verifiable credential. See [outputClaim](rules-and-display-definitions-model#claimmapping-type) in claimMapping type. |
+| `claimName` | string | Mandatory. Name of the claim for the constraint. This value is the claim name in the verifiable credential. See [outputClaim](rules-and-display-definitions-model.md#claimmapping-type) in claimMapping type. |
 | `values` | string collection | Set of values that should match the claim value. If you specify multiple values, like ["red", "green", "blue"] it's a match if the claim value in the credential has any of the values in the collection. |
 | `contains` | string | The constraint evaluates to true if the claim value contains the specified value. |
 | `startsWith` | string | The constraint evaluates to true if the claim value starts with the specified value. |
@@ -193,7 +193,7 @@ The faceCheck type contains information for performing liveness check during pre
 
 | Property | Type | Description |
 | --- | --- | --- |
-| `sourcePhotoClaimName` | string | Mandatory. The name of the claim in the credential that contains the photo. See [outputClaim](rules-and-display-definitions-model#claimmapping-type) in claimMapping type. |
+| `sourcePhotoClaimName` | string | Mandatory. The name of the claim in the credential that contains the photo. See [outputClaim](rules-and-display-definitions-model.md#claimmapping-type) in claimMapping type. |
 | `matchConfidenceThreshold` | integer | Optional. The confidence threshold for a successful check between the photo and the liveness data. Must be an integer between 50 and 100. The default is 70. |
 
 ## Successful response
@@ -222,7 +222,7 @@ When your app receives the response, the app needs to present the QR code to the
 
 ## Error response
 
-If there's an error with the request, an [error response](error-codes) is returned. The app needs to handle the error appropriately.
+If there's an error with the request, an [error response](error-codes.md) is returned. The app needs to handle the error appropriately.
 
 ## Callback events
 

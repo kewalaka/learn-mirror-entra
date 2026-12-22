@@ -34,64 +34,64 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Get started guide features - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
-After completing the [get started guide](/en-us/entra/external-id/customers/quickstart-get-started-guide), you can recreate, edit, and customize the initial configuration to meet your company’s needs. This helps you become familiar with the features and functions of Microsoft Entra External ID, better understand how to use them, and appreciate the value they provide. During this process, you might even discover new features that you want to use.
+After completing the [get started guide](quickstart-get-started-guide.md), you can recreate, edit, and customize the initial configuration to meet your company’s needs. This helps you become familiar with the features and functions of Microsoft Entra External ID, better understand how to use them, and appreciate the value they provide. During this process, you might even discover new features that you want to use.
 
 The get started guide set up the below features for you automatically. This article explains these features and guides you on how to configure them manually.
 
-![Flowchart that shows the steps in the guide.](media/concept-guide-explained/guide-flow.png)
+![Flowchart that shows the steps in the guide.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/concept-guide-explained/guide-flow.png)
 
 ## Trial tenant creation
 
-![Flowchart that shows the trial tenant creation step in the guide.](media/concept-guide-explained/trial-creation.png)
+![Flowchart that shows the trial tenant creation step in the guide.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/concept-guide-explained/trial-creation.png)
 
-An external tenant is the first resource you need to create to get started with Microsoft Entra External ID. If you have an Azure subscription, you can create your new tenant in the Microsoft Entra admin center by following [these steps](how-to-create-external-tenant-portal).
+An external tenant is the first resource you need to create to get started with Microsoft Entra External ID. If you have an Azure subscription, you can create your new tenant in the Microsoft Entra admin center by following [these steps](how-to-create-external-tenant-portal.md).
 
 ## App registration
 
-![Flowchart that shows the app registration step in the guide.](media/concept-guide-explained/app-registration.png)
+![Flowchart that shows the app registration step in the guide.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/concept-guide-explained/app-registration.png)
 
 To enable your application to sign in with Microsoft Entra External ID, you need to register your app with Microsoft Entra External ID. The get started guide creates this trusted relationship between the sample app and your tenant. It not only registers the app but also creates an endpoint, the redirect URI, and adds basic delegated permissions to the app for you to test the sign-in process.
 
-If you register your app manually, you can also grant API permission if your app needs to call an API. Based on your app type, you have to choose the right registration process. You can find more information on how to register your app [here](/en-us/entra/identity-platform/quickstart-register-app).
+If you register your app manually, you can also grant API permission if your app needs to call an API. Based on your app type, you have to choose the right registration process. You can find more information on how to register your app [here](../../identity-platform/quickstart-register-app.md).
 
 ## User flow
 
-![Flowchart that shows the user flow step in the guide.](media/concept-guide-explained/user-flow.png)
+![Flowchart that shows the user flow step in the guide.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/concept-guide-explained/user-flow.png)
 
 The get started guide automatically creates the user flow for you. A user flow defines the authentication methods a customer can use to sign in to your application and the information they need to provide during sign-up. You can configure the existing user flow or create a new one. If you want the same sign-in experience for all of your apps, you can add multiple apps to the same user flow. However, only one sign-in experience is needed for an application, so you can add each application to just one user flow.
 
-You can find more information on how to create a user flow [here](how-to-user-flow-sign-up-sign-in-customers) and how to add an application to the user flow [here](how-to-user-flow-add-application). After you create the user flow, you can test your sign-up and sign-in experience with the [Run user flow feature](how-to-test-user-flows).
+You can find more information on how to create a user flow [here](how-to-user-flow-sign-up-sign-in-customers.md) and how to add an application to the user flow [here](how-to-user-flow-add-application.md). After you create the user flow, you can test your sign-up and sign-in experience with the [Run user flow feature](how-to-test-user-flows.md).
 
-If your app requires more information than the built-in user attributes provide, you can add your own attributes. We refer to these attributes as custom user attributes. You can create custom user attributes manually and add them to your user flow. You can find more information on how to create custom attributes [here](how-to-define-custom-attributes#create-custom-user-attributes).
+If your app requires more information than the built-in user attributes provide, you can add your own attributes. We refer to these attributes as custom user attributes. You can create custom user attributes manually and add them to your user flow. You can find more information on how to create custom attributes [here](how-to-define-custom-attributes.md#create-custom-user-attributes).
 
 ## Branding
 
-![Flowchart that shows the branding step in the guide.](media/concept-guide-explained/branding.png)
+![Flowchart that shows the branding step in the guide.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/concept-guide-explained/branding.png)
 
 The get started guide provided you with several basic options to customize the sign-in page, including adding your company logo, changing the background color, and adjusting the layout.
 
-After the initial setup, you can manually edit these settings and add more branding options. You can refine the layout, add headers and footers, configure text, images, and hyperlinks, and add languages to your sign-in and sign-up pages. For more details about the various branding options available in your new external tenant, visit the [Branding options](how-to-customize-branding-customers) page.
+After the initial setup, you can manually edit these settings and add more branding options. You can refine the layout, add headers and footers, configure text, images, and hyperlinks, and add languages to your sign-in and sign-up pages. For more details about the various branding options available in your new external tenant, visit the [Branding options](how-to-customize-branding-customers.md) page.
 
 ## Sign-in preview with your first user
 
-![Flowchart that shows the sign-in preview step in the guide.](media/concept-guide-explained/sign-in-preview.png)
+![Flowchart that shows the sign-in preview step in the guide.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/concept-guide-explained/sign-in-preview.png)
 
 The get started guide allowed you to preview the sign-in experience with your first user. At this step in the guide, you had to create a new user only to test the sign-up steps. In the guide, your newly created user was redirected to JWT.ms instead of your app.
 
-To find the user you created during the guide setup, you can go to the [admin center](https://entra.microsoft.com/) and look for the user in the users list. You can find the user in the users list as a [customer user](how-to-manage-customer-accounts) and also manage your own account as a [tenant admin](how-to-manage-admin-accounts). If you’d like to see data on user activity and engagement for registered applications in your tenant, you can use the [Application user activity dashboards](how-to-user-insights). The Application user activity dashboards are being retired on August 31, 2026; for new deployments, use [Azure Monitor](how-to-azure-monitor). For more information, see [Migrate from User Insights](how-to-user-insights#migrate-from-user-insights).
+To find the user you created during the guide setup, you can go to the [admin center](https://entra.microsoft.com/) and look for the user in the users list. You can find the user in the users list as a [customer user](how-to-manage-customer-accounts.md) and also manage your own account as a [tenant admin](how-to-manage-admin-accounts.md). If you’d like to see data on user activity and engagement for registered applications in your tenant, you can use the [Application user activity dashboards](how-to-user-insights.md). The Application user activity dashboards are being retired on August 31, 2026; for new deployments, use [Azure Monitor](how-to-azure-monitor.md). For more information, see [Migrate from User Insights](how-to-user-insights.md#migrate-from-user-insights).
 
-The guide set up the authentication method for your customer users; you choose between email and password, or one-time passcode sign-in. You can also manually configure other options for authenticating users of your applications, including enabling sign-in with social accounts like Facebook, Google, Apple, or using a custom OpenID Connect identity provider. For more information on how to configure these options, visit the [Authentication methods and identity providers](concept-authentication-methods-customers) page. You can also [enable self-service password reset](how-to-enable-password-reset-customers) for your customers.
+The guide set up the authentication method for your customer users; you choose between email and password, or one-time passcode sign-in. You can also manually configure other options for authenticating users of your applications, including enabling sign-in with social accounts like Facebook, Google, Apple, or using a custom OpenID Connect identity provider. For more information on how to configure these options, visit the [Authentication methods and identity providers](concept-authentication-methods-customers.md) page. You can also [enable self-service password reset](how-to-enable-password-reset-customers.md) for your customers.
 
 ## App samples
 
-![Flowchart that shows the app sample step in the guide.](media/concept-guide-explained/app-sample.png)
+![Flowchart that shows the app sample step in the guide.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/concept-guide-explained/app-sample.png)
 
 The get started guide provides a downloadable sample app to test the features of your new tenant. When you register your app manually, Microsoft Entra ID generates a unique identifier known as an **Application (client) ID**. This value is used to identify your app when creating authentication requests, enabling a trusted relationship between your app and your tenant. The samples are automatically configured with your **clientId** and the **authority** is set to `<trialtenant>.ciamlogin.com`.
 
-You can find the comprehensive list of app samples and guides [here](samples-ciam-all) that explains the process in detail.
+You can find the comprehensive list of app samples and guides [here](samples-ciam-all.md) that explains the process in detail.
 
 The **Code sample guide** links point to the relevant sample articles and guide you through the process of registering your app, creating a user flow, associating your app with the user flow, and running your project to sign in. In some cases, it also guides you on how to call an API.
 
-For more information on configuring your app for authentication, see the **Build and integrate guide** links. These tutorials assist you in building and integrating your own apps with Microsoft Entra External ID. You can also add [custom authentication extensions](concept-custom-extensions) at specific points within the authentication flow.
+For more information on configuring your app for authentication, see the **Build and integrate guide** links. These tutorials assist you in building and integrating your own apps with Microsoft Entra External ID. You can also add [custom authentication extensions](concept-custom-extensions.md) at specific points within the authentication flow.

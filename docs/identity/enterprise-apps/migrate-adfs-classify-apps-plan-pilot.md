@@ -45,17 +45,17 @@ One way to think about this aspect is along the axes of business criticality, us
 
 Business criticality takes on different dimensions for each business, but the two measures that you should consider are **features and functionality** and **user profiles**. Assign apps with unique functionality a higher point value than apps with redundant or obsolete functionality.
 
-![Diagram showing the spectrums of features &amp; functionality and user profiles.](media/migrate-adfs-classify-apps-plan-pilot/functionality-user-profile.png)
+![Diagram showing the spectrums of features &amp; functionality and user profiles.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-adfs-classify-apps-plan-pilot/functionality-user-profile.png)
 
 ### Usage
 
 Applications with **high usage numbers** should receive a higher value than apps with low usage. Assign a higher value to apps with external, executive, or security team users. For each app in your migration portfolio, complete these assessments.
 
-![Diagram showing the spectrums of User Volume and User Breadth.](media/migrate-adfs-classify-apps-plan-pilot/user-volume-breadth.png)
+![Diagram showing the spectrums of User Volume and User Breadth.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-adfs-classify-apps-plan-pilot/user-volume-breadth.png)
 
 Once you determined values for business criticality and usage, you can then determine the **application lifespan**, and create a matrix of priority. The diagram shows the matrix.
 
-![Diagram of a triangle showing the relationships between Usage, Expected Lifespan, and Business Criticality.](media/migrate-adfs-classify-apps-plan-pilot/triangular-diagram-showing-relationship.png)
+![Diagram of a triangle showing the relationships between Usage, Expected Lifespan, and Business Criticality.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-adfs-classify-apps-plan-pilot/triangular-diagram-showing-relationship.png)
 
 Note
 
@@ -67,7 +67,7 @@ You can choose to begin the app migration with either the lowest priority apps o
 
 In a scenario where you might not have experience using Microsoft Entra ID and Identity services, consider moving your **lowest priority apps** to Microsoft Entra first. This option minimizes your business impact, and you can build momentum. Once you successfully move these apps and gain the stakeholder’s confidence, you can continue to migrate the other apps.
 
-If there's no clear priority, you should consider moving the apps that are in the [Microsoft Entra Gallery](https://azuremarketplace.microsoft.com/marketplace/apps/category/azure-active-directory-apps) first and support multiple identity providers because they're easier to integrate. It's likely that these apps are the **highest-priority apps** in your organization. To help integrate your SaaS applications with Microsoft Entra ID, There's a collection of [tutorials](../saas-apps/tutorial-list) that walk you through configuration.
+If there's no clear priority, you should consider moving the apps that are in the [Microsoft Entra Gallery](https://azuremarketplace.microsoft.com/marketplace/apps/category/azure-active-directory-apps) first and support multiple identity providers because they're easier to integrate. It's likely that these apps are the **highest-priority apps** in your organization. To help integrate your SaaS applications with Microsoft Entra ID, There's a collection of [tutorials](../saas-apps/tutorial-list.md) that walk you through configuration.
 
 When you have a deadline to migrate the apps, these highest priority apps bucket takes the major workload. You can eventually select the lower priority apps as they don't change the cost even if you move the deadline.
 
@@ -108,11 +108,11 @@ Once you classify your application and documented the details, then be sure to g
 There are two main categories of users of your apps and resources that Microsoft Entra ID supports:
 
 - **Internal:** Employees, contractors, and vendors that have accounts within your identity provider. This category might need further pivots with different rules for managers or leadership versus other employees.
-- **External:** Vendors, suppliers, distributors, or other business partners that interact with your organization in the regular course of business with [Microsoft Entra B2B collaboration.](../../external-id/what-is-b2b)
+- **External:** Vendors, suppliers, distributors, or other business partners that interact with your organization in the regular course of business with [Microsoft Entra B2B collaboration.](../../external-id/what-is-b2b.md)
 
-You can define groups for these users and populate these groups in diverse ways. You might choose that an administrator must manually add members into a group, or you can enable self-service dynamic membership groups. Rules can be established that automatically add members into groups based on the specified criteria using [dynamic membership groups](../users/groups-dynamic-membership).
+You can define groups for these users and populate these groups in diverse ways. You might choose that an administrator must manually add members into a group, or you can enable self-service dynamic membership groups. Rules can be established that automatically add members into groups based on the specified criteria using [dynamic membership groups](../users/groups-dynamic-membership.md).
 
-External users might also refer to customers. [Azure AD B2C](/en-us/azure/active-directory-b2c/overview), a separate product supports customer authentication. However, it is outside the scope of this paper.
+External users might also refer to customers. [Azure AD B2C](https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview), a separate product supports customer authentication. However, it is outside the scope of this paper.
 
 ## Plan a pilot
 
@@ -136,23 +136,23 @@ Before you initiate the migration process, take time to fully consider the secur
 
 ### Identities and data
 
-Most organizations have specific requirements about identities and data protection that vary by industry segment and by job functions within organizations. Refer to [identity and device access configurations](/en-us/microsoft-365/security/office-365-security/microsoft-365-policies-configurations) for our recommendations. The recommendations include a prescribed set of [Conditional Access policies](../conditional-access/overview) and related capabilities.
+Most organizations have specific requirements about identities and data protection that vary by industry segment and by job functions within organizations. Refer to [identity and device access configurations](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/microsoft-365-policies-configurations) for our recommendations. The recommendations include a prescribed set of [Conditional Access policies](../conditional-access/overview.md) and related capabilities.
 
-You can use this information to protect access to all services integrated with Microsoft Entra ID. These recommendations are aligned with Microsoft Secure Score and the [identity score in Microsoft Entra ID](../monitoring-health/concept-identity-secure-score). The score helps you to:
+You can use this information to protect access to all services integrated with Microsoft Entra ID. These recommendations are aligned with Microsoft Secure Score and the [identity score in Microsoft Entra ID](../monitoring-health/concept-identity-secure-score.md). The score helps you to:
 
 - Objectively measure your identity security posture
 - Plan identity security improvements
 - Review the success of your improvements
 
-The Microsoft Secure Score also helps you implement the [five steps to securing your identity infrastructure](/en-us/azure/security/fundamentals/steps-secure-identity). Use the guidance as a starting point for your organization and adjust the policies to meet your organization's specific requirements.
+The Microsoft Secure Score also helps you implement the [five steps to securing your identity infrastructure](https://learn.microsoft.com/en-us/azure/security/fundamentals/steps-secure-identity). Use the guidance as a starting point for your organization and adjust the policies to meet your organization's specific requirements.
 
 ### Device/location used to access data
 
 The device and location that a user uses to access an app are also important. Devices physically connected to your corporate network are more secure. Connections from outside the network over VPN might need scrutiny.
 
-![Diagram showing the relationship between User Location and Data Access.](media/migrate-adfs-classify-apps-plan-pilot/user-location-data-access.png)
+![Diagram showing the relationship between User Location and Data Access.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-adfs-classify-apps-plan-pilot/user-location-data-access.png)
 
-With these aspects of resource, user, and device in mind, you might choose to use [Microsoft Entra Conditional Access](../conditional-access/overview) capabilities. Conditional Access goes beyond user permissions. It depends on a combination of factors such as:
+With these aspects of resource, user, and device in mind, you might choose to use [Microsoft Entra Conditional Access](../conditional-access/overview.md) capabilities. Conditional Access goes beyond user permissions. It depends on a combination of factors such as:
 
 - The identity of a user or group
 - The network that the user is connected to

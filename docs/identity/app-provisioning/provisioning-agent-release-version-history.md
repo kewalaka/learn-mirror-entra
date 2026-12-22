@@ -43,9 +43,9 @@ All new Provisioning Agent releases are made available for download through the 
 
 Note
 
-Microsoft Entra provisioning agent follows the [Modern Lifecycle Policy](/en-us/lifecycle/policies/modern). Changes for products and services under the Modern Lifecycle Policy may be more frequent and require customers to be alert for forthcoming modifications to their product or service.
+Microsoft Entra provisioning agent follows the [Modern Lifecycle Policy](https://learn.microsoft.com/en-us/lifecycle/policies/modern). Changes for products and services under the Modern Lifecycle Policy may be more frequent and require customers to be alert for forthcoming modifications to their product or service.
 
-Products governed by the Modern Policy follow a [continuous support and servicing model](/en-us/lifecycle/overview/product-end-of-support-overview). Customers must take the latest update to remain supported.
+Products governed by the Modern Policy follow a [continuous support and servicing model](https://learn.microsoft.com/en-us/lifecycle/overview/product-end-of-support-overview). Customers must take the latest update to remain supported.
 
 For products and services governed by the Modern Lifecycle Policy, Microsoft's policy is to provide a minimum 30 days' notification when customers are required to take action in order to avoid significant degradation to the normal use of the product or service.
 
@@ -53,7 +53,7 @@ For products and services governed by the Modern Lifecycle Policy, Microsoft's p
 
 From the [Microsoft Entra admin center](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted), select **Cloud Sync**, and go to **Agents** to download the **Provisioning Agent**.
 
-Get notified about when to revisit this page for updates by copying and pasting this URL: `https://aka.ms/cloudsyncrss` into your ![RSS feed reader icon](../../includes/media/cloud-sync-version-history/feed-icon-16-x-16.png) feed reader.
+Get notified about when to revisit this page for updates by copying and pasting this URL: `https://aka.ms/cloudsyncrss` into your ![RSS feed reader icon](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-version-history/feed-icon-16-x-16.png) feed reader.
 
 ## 1.1.2509.0
 
@@ -105,7 +105,7 @@ May 5, 2026: released for auto upgrade
 ### New or changed functionality
 
 - [Account discovery](https://aka.ms/accountDiscoveryDocumentation) is now supported for on-premises applications using ECMA connectors.
-- The `Add-AADCloudSyncADDomain` PowerShell cmdlet no longer sets additional Active Directory permissions on custom group Managed Service Accounts (gMSAs). Administrators are now responsible for ensuring that the custom gMSA has the right permissions, documented in [gMSA PowerShell cmdlets](../hybrid/cloud-sync/how-to-gmsa-cmdlets).
+- The `Add-AADCloudSyncADDomain` PowerShell cmdlet no longer sets additional Active Directory permissions on custom group Managed Service Accounts (gMSAs). Administrators are now responsible for ensuring that the custom gMSA has the right permissions, documented in [gMSA PowerShell cmdlets](../hybrid/cloud-sync/how-to-gmsa-cmdlets.md).
 
 ### Fixed issues
 
@@ -166,7 +166,7 @@ Release date: October 16, 2023
 
 ### New or changed functionality
 
-- Added Public Preview feature: [Group provisioning to Active Directory](../hybrid/cloud-sync/govern-on-premises-groups)
+- Added Public Preview feature: [Group provisioning to Active Directory](../hybrid/cloud-sync/govern-on-premises-groups.md)
 - Rebranded the agent for Microsoft Entra
 
 ## 1.1.1365.0
@@ -198,7 +198,7 @@ December 16, 2022: released for download only
 
 ### New or changed functionality
 
-- Added support for [on-premises application provisioning](/en-us/azure/active-directory/app-provisioning/on-premises-application-provisioning-architecture) (SCIM, SQL, LDAP)
+- Added support for [on-premises application provisioning](https://learn.microsoft.com/en-us/azure/active-directory/app-provisioning/on-premises-application-provisioning-architecture) (SCIM, SQL, LDAP)
 
 ## 1.1.977.0
 
@@ -206,7 +206,7 @@ September 23, 2022: released for download only
 
 ### New or changed functionality
 
-- Added support for [cloud sync Self Service Password Reset](../authentication/tutorial-enable-cloud-sync-sspr-writeback) General Availability.
+- Added support for [cloud sync Self Service Password Reset](../authentication/tutorial-enable-cloud-sync-sspr-writeback.md) General Availability.
 - Added support for password writeback in disconnected forests.
 
 ### Fixed issues
@@ -219,7 +219,7 @@ August 8, 2022: released for download only
 
 ### New or changed functionality
 
-- Added a new cmdlet to enable and disable writeback of passwords. For more information about this cmdlet and its use, see [Enable password writeback in Microsoft Entra Connect cloud sync](../authentication/tutorial-enable-cloud-sync-sspr-writeback#enable-password-writeback-in-sspr).
+- Added a new cmdlet to enable and disable writeback of passwords. For more information about this cmdlet and its use, see [Enable password writeback in Microsoft Entra Connect cloud sync](../authentication/tutorial-enable-cloud-sync-sspr-writeback.md#enable-password-writeback-in-sspr).
 - More info is now returned from 'Get-AADCloudSyncDomains' cmdlet
 - Updated new cmdlets of CloudSync PowerShell module in the unattended agent install script.
 - Added support for the installation of the provisioning agent using the commandline.
@@ -293,8 +293,8 @@ January 20, 2021: released for download only
 ### New features and improvements
 
 - Improvement to GMSA experience including support for pre-custom created GMSA Account
-- Added support for GMSA setup with [PowerShell cmdlets](../hybrid/cloud-sync/how-to-gmsa-cmdlets)
-- Added support for [CLI](../hybrid/cloud-sync/how-to-install-pshell) agent install (silent installation)
+- Added support for GMSA setup with [PowerShell cmdlets](../hybrid/cloud-sync/how-to-gmsa-cmdlets.md)
+- Added support for [CLI](../hybrid/cloud-sync/how-to-install-pshell.md) agent install (silent installation)
 - Added more diagnostics for agent source quarantine issues
 - Reduced memory usage of OU scoping filters, running PHS only for in-scope users, handling of nested objects in OU when using OU scoping etc.
 
@@ -317,18 +317,18 @@ November 23, 2020: released for download only
 
 ### New features and improvements
 
-- Added support for [gMSA](../hybrid/cloud-sync/how-to-prerequisites#group-managed-service-accounts)
+- Added support for [gMSA](../hybrid/cloud-sync/how-to-prerequisites.md#group-managed-service-accounts)
 - Added support for groups up to size less than 1500 members during incremental or delta sync cycle. This change is applicable when using group scoping filter
 - Added support for large groups with member size up to 15 K
 - Added Initial sync improvements
 - Added advanced verbose logging
-- Added a new [AADCloudSyncTools PowerShell module](../hybrid/cloud-sync/reference-powershell)
+- Added a new [AADCloudSyncTools PowerShell module](../hybrid/cloud-sync/reference-powershell.md)
 - Fixed limitations to allow agent to be installed in non-English server
 - Added support for PHS filtering only for objects in scope (Originally, we were syncing password hashes for all objects)
 - Fixed a memory leak issue in the agent
 - Added improvements in provisioning logs
-- Added support for configuring [LDAP connection timeout](../hybrid/cloud-sync/how-to-manage-registry-options#configure-ldap-connection-timeout)
-- Added support for configuring [referral chasing](../hybrid/cloud-sync/how-to-manage-registry-options#configure-referral-chasing)
+- Added support for configuring [LDAP connection timeout](../hybrid/cloud-sync/how-to-manage-registry-options.md#configure-ldap-connection-timeout)
+- Added support for configuring [referral chasing](../hybrid/cloud-sync/how-to-manage-registry-options.md#configure-referral-chasing)
 
 ## 1.1.96.0
 
@@ -338,7 +338,7 @@ December 4, 2019: released for download only
 
 ### New features and improvements
 
-- Added support for [Azure AD Connect cloud sync](../hybrid/cloud-sync/what-is-cloud-sync) to synchronize user, contact and group data from on-premises Active Directory to Azure AD
+- Added support for [Azure AD Connect cloud sync](../hybrid/cloud-sync/what-is-cloud-sync.md) to synchronize user, contact and group data from on-premises Active Directory to Azure AD
 
 ## 1.1.67.0
 

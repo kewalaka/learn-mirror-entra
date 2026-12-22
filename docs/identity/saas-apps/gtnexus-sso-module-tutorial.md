@@ -40,7 +40,7 @@ In this article, you learn how to integrate GTNexus SSO System with Microsoft En
 - You can enable your users to be automatically signed-in to GTNexus SSO System (Single Sign-On) with their Microsoft Entra accounts.
 - You can manage your accounts in one central location.
 
-If you want to know more details about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on). If you don't have an Azure subscription, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
+If you want to know more details about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on.md). If you don't have an Azure subscription, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
 
 ## Prerequisites
 
@@ -48,9 +48,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - GTNexus SSO System single sign-on enabled subscription
 
@@ -66,11 +66,11 @@ To configure the integration of GTNexus SSO System into Microsoft Entra ID, you 
 
 **To add GTNexus SSO System from the gallery, perform the following steps:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the search box, type **GTNexus SSO System**, select **GTNexus SSO System** from result panel then select **Add** button to add the application.
 
-    ![GTNexus SSO System in the results list](common/search-new-app.png)
+    ![GTNexus SSO System in the results list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 
 ## Configure and test Microsoft Entra single sign-on
 
@@ -91,36 +91,36 @@ In this section, you enable Microsoft Entra single sign-on.
 
 To configure Microsoft Entra single sign-on with GTNexus SSO System, perform the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **GTNexus SSO System** application integration page, select **Single sign-on**.
 
-    ![Configure single sign-on link](common/select-sso.png)
+    ![Configure single sign-on link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-sso.png)
 3. On the **Select a Single sign-on method** dialog, select **SAML/WS-Fed** mode to enable single sign-on.
 
-    ![Single sign-on select mode](common/select-saml-option.png)
+    ![Single sign-on select mode](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-saml-option.png)
 4. On the **Set up Single Sign-On with SAML** page, select **Edit** icon to open **Basic SAML Configuration** dialog.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you have **Service Provider metadata file**, perform the following steps:
 
     a. Select **Upload metadata file**.
 
-    ![Screenshot that shows the &quot;Basic S A M L Configuration&quot; page with the &quot;Upload metadata file&quot; action selected.](common/upload-metadata.png)
+    ![Screenshot that shows the &quot;Basic S A M L Configuration&quot; page with the &quot;Upload metadata file&quot; action selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/upload-metadata.png)
 
     b. Select **folder logo** to select the metadata file and select **Upload**.
 
-    ![Screenshot that shows the &quot;Select a file&quot; field with the &quot;folder&quot; logo and &quot;Upload&quot; button selected.](common/browse-upload-metadata.png)
+    ![Screenshot that shows the &quot;Select a file&quot; field with the &quot;folder&quot; logo and &quot;Upload&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/browse-upload-metadata.png)
 
     c. Once the metadata file is successfully uploaded, the **Identifier** and **Reply URL** values get auto populated in GTNexus SSO System section textbox:
 
-    ![image](common/idp-intiated.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/idp-intiated.png)
 
     Note
 
     If the **Identifier** and **Reply URL** values aren't getting auto populated, then fill in the values manually according to your requirement.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 
 ### Configure GTNexus SSO System Single Sign-On
 
@@ -130,7 +130,7 @@ To configure single sign-on on **GTNexus SSO System** side, you need to send the
 
 The objective of this section is to create a test user called Britta Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -144,13 +144,13 @@ The objective of this section is to create a test user called Britta Simon.
 
 In this section, you enable Britta Simon to use Azure single sign-on by granting access to GTNexus SSO System.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **GTNexus SSO System**.
 
-    ![Enterprise applications blade](common/enterprise-applications.png)
+    ![Enterprise applications blade](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select **GTNexus SSO System**.
 
-    ![The GTNexus SSO System link in the Applications list](common/all-applications.png)
+    ![The GTNexus SSO System link in the Applications list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. In the app's overview page, select **Users and groups**.
 5. Select **Add user/group**, then select **Users and groups** in the **Add Assignment** dialog.
 

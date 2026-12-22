@@ -39,40 +39,40 @@ In this article, you learn how to configure an application for SAML-based single
 
 The concepts covered include mapping users to specific application roles based on rules, and limitations to keep in mind when mapping attributes. It also covers SAML signing certificates, SAML token encryption, SAML request signature verification, and custom claims providers.
 
-Apps that use SAML 2.0 for authentication can be configured for [SAML-based single sign-on (SSO)](what-is-single-sign-on). With SAML-based SSO, you can map users to specific application roles based on rules that you define in your SAML claims.
+Apps that use SAML 2.0 for authentication can be configured for [SAML-based single sign-on (SSO)](what-is-single-sign-on.md). With SAML-based SSO, you can map users to specific application roles based on rules that you define in your SAML claims.
 
-To configure a SaaS application for SAML-based SSO, see [Quickstart: Set up SAML-based single sign-on](add-application-portal-setup-sso).
+To configure a SaaS application for SAML-based SSO, see [Quickstart: Set up SAML-based single sign-on](add-application-portal-setup-sso.md).
 
-![Screenshot of the SAML SSO settings pane.](media/migrate-adfs-saml-based-sso/sso-saml-user-attributes-claims.png)
+![Screenshot of the SAML SSO settings pane.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-adfs-saml-based-sso/sso-saml-user-attributes-claims.png)
 
-Many SaaS applications have an [application-specific tutorial](../saas-apps/tutorial-list) that steps you through the configuration for SAML-based SSO.
+Many SaaS applications have an [application-specific tutorial](../saas-apps/tutorial-list.md) that steps you through the configuration for SAML-based SSO.
 
-Some apps can be migrated easily. Apps with more complex requirements, such as custom claims, might require extra configuration in Microsoft Entra ID and/or [Microsoft Entra Connect Health](../hybrid/connect/whatis-azure-ad-connect). For information about supported claims mappings, see [How to: Customize claims emitted in tokens for a specific app in a tenant (Preview)](../../identity-platform/saml-claims-customization).
+Some apps can be migrated easily. Apps with more complex requirements, such as custom claims, might require extra configuration in Microsoft Entra ID and/or [Microsoft Entra Connect Health](../hybrid/connect/whatis-azure-ad-connect.md). For information about supported claims mappings, see [How to: Customize claims emitted in tokens for a specific app in a tenant (Preview)](../../identity-platform/saml-claims-customization.md).
 
 Keep in mind the following limitations when mapping attributes:
 
-- Not all attributes that can be issued in AD FS show up in Microsoft Entra ID as attributes to emit to SAML tokens, even if those attributes are synced. When you edit the attribute, the **Value** dropdown list shows you the different attributes that are available in Microsoft Entra ID. Check [Microsoft Entra Connect Sync articles](../hybrid/connect/how-to-connect-sync-whatis) configuration to ensure that a required attribute—for example, **samAccountName**—is synced to Microsoft Entra ID. You can use the extension attributes to emit any claim that isn't part of the standard user schema in Microsoft Entra ID.
+- Not all attributes that can be issued in AD FS show up in Microsoft Entra ID as attributes to emit to SAML tokens, even if those attributes are synced. When you edit the attribute, the **Value** dropdown list shows you the different attributes that are available in Microsoft Entra ID. Check [Microsoft Entra Connect Sync articles](../hybrid/connect/how-to-connect-sync-whatis.md) configuration to ensure that a required attribute—for example, **samAccountName**—is synced to Microsoft Entra ID. You can use the extension attributes to emit any claim that isn't part of the standard user schema in Microsoft Entra ID.
 - In the most common scenarios, only the **NameID** claim and other common user identifier claims are required for an app. To determine if any extra claims are required, examine what claims you're issuing from AD FS.
 - Not all claims can be issued, as some claims are protected in Microsoft Entra ID.
-- The ability to use encrypted SAML tokens is now in preview. See [How to: customize claims issued in the SAML token for enterprise applications](../../identity-platform/saml-claims-customization).
+- The ability to use encrypted SAML tokens is now in preview. See [How to: customize claims issued in the SAML token for enterprise applications](../../identity-platform/saml-claims-customization.md).
 
 ## Software as a service (SaaS) apps
 
 If your users sign in to SaaS apps such as Salesforce, ServiceNow, or Workday, and are integrated with AD FS, you're using federated sign-on for SaaS apps.
 
-Most SaaS applications can be configured in Microsoft Entra ID. Microsoft has many preconfigured connections to SaaS apps in the [Microsoft Entra app gallery](https://azuremarketplace.microsoft.com/marketplace/apps/category/azure-active-directory-apps), which makes your transition easier. SAML 2.0 applications can be integrated with Microsoft Entra ID via the Microsoft Entra app gallery or as [non-gallery applications](add-application-portal).
+Most SaaS applications can be configured in Microsoft Entra ID. Microsoft has many preconfigured connections to SaaS apps in the [Microsoft Entra app gallery](https://azuremarketplace.microsoft.com/marketplace/apps/category/azure-active-directory-apps), which makes your transition easier. SAML 2.0 applications can be integrated with Microsoft Entra ID via the Microsoft Entra app gallery or as [non-gallery applications](add-application-portal.md).
 
-Apps that use OAuth 2.0 or OpenID Connect can be similarly integrated with Microsoft Entra ID as [app registrations](../../identity-platform/quickstart-register-app). Apps that use legacy protocols can use [Microsoft Entra application proxy](/en-us/entra/identity/app-proxy) to authenticate with Microsoft Entra ID.
+Apps that use OAuth 2.0 or OpenID Connect can be similarly integrated with Microsoft Entra ID as [app registrations](../../identity-platform/quickstart-register-app.md). Apps that use legacy protocols can use [Microsoft Entra application proxy](../app-proxy/index.md) to authenticate with Microsoft Entra ID.
 
 ## SAML signing certificates for SSO
 
-Signing certificates are an important part of any SSO deployment. Microsoft Entra ID creates the signing certificates to establish SAML-based federated SSO to your SaaS applications. Once you add either gallery or non-gallery applications, you configure the added application using the federated SSO option. See [Manage certificates for federated single sign-on in Microsoft Entra ID](tutorial-manage-certificates-for-federated-single-sign-on).
+Signing certificates are an important part of any SSO deployment. Microsoft Entra ID creates the signing certificates to establish SAML-based federated SSO to your SaaS applications. Once you add either gallery or non-gallery applications, you configure the added application using the federated SSO option. See [Manage certificates for federated single sign-on in Microsoft Entra ID](tutorial-manage-certificates-for-federated-single-sign-on.md).
 
 ## SAML token encryption
 
 Both AD FS and Microsoft Entra ID provide token encryption—the ability to encrypt the SAML security assertions that go to applications. The assertions are encrypted with a public key, and decrypted by the receiving application with the matching private key. When you configure token encryption, you upload X.509 certificate files to provide the public keys.
 
-For information about Microsoft Entra SAML token encryption and how to configure it, see [How to: Configure Microsoft Entra SAML token encryption](howto-saml-token-encryption).
+For information about Microsoft Entra SAML token encryption and how to configure it, see [How to: Configure Microsoft Entra SAML token encryption](howto-saml-token-encryption.md).
 
 Note
 
@@ -80,11 +80,11 @@ Token encryption is a Microsoft Entra ID P1 or P2 feature. To learn more about M
 
 ## SAML request signature verification
 
-This functionality validates the signature of signed authentication requests. An App Admin enables and disables the enforcement of signed requests and uploads the public keys that should be used to do the validation. For more information, see [How to enforce signed SAML authentication requests](howto-enforce-signed-saml-authentication).
+This functionality validates the signature of signed authentication requests. An App Admin enables and disables the enforcement of signed requests and uploads the public keys that should be used to do the validation. For more information, see [How to enforce signed SAML authentication requests](howto-enforce-signed-saml-authentication.md).
 
 ## Custom claims providers (preview)
 
-To migrate data from legacy systems such as ADFS, or data stores such as LDAP, your apps are dependent on certain data in the tokens. You can use custom claims providers to add claims into the token. For more information, see [Custom claims provider overview](../../identity-platform/custom-claims-provider-overview).
+To migrate data from legacy systems such as ADFS, or data stores such as LDAP, your apps are dependent on certain data in the tokens. You can use custom claims providers to add claims into the token. For more information, see [Custom claims provider overview](../../identity-platform/custom-claims-provider-overview.md).
 
 ## Apps and configurations that can be moved today
 
@@ -94,17 +94,17 @@ Apps that you can move easily today include SAML 2.0 apps that use the standard 
 - Email address
 - Given name
 - Surname
-- Alternate attribute as SAML **NameID**, including the Microsoft Entra ID mail attribute, mail prefix, employee ID, extension attributes 1-15, or on-premises **SamAccountName** attribute. For more information, see [Editing the NameIdentifier claim](../../identity-platform/saml-claims-customization).
+- Alternate attribute as SAML **NameID**, including the Microsoft Entra ID mail attribute, mail prefix, employee ID, extension attributes 1-15, or on-premises **SamAccountName** attribute. For more information, see [Editing the NameIdentifier claim](../../identity-platform/saml-claims-customization.md).
 - Custom claims.
 
 The following require more configuration steps to migrate to Microsoft Entra ID:
 
-- Custom authorization or multifactor authentication (MFA) rules in AD FS. You configure them using the [Microsoft Entra Conditional Access](../conditional-access/overview) feature.
+- Custom authorization or multifactor authentication (MFA) rules in AD FS. You configure them using the [Microsoft Entra Conditional Access](../conditional-access/overview.md) feature.
 - Apps with multiple Reply URL endpoints. You configure them in Microsoft Entra ID using PowerShell or the Microsoft Entra admin center interface.
 - WS-Federation apps such as SharePoint apps that require SAML version 1.1 tokens. You can configure them manually using PowerShell. You can also add a preintegrated generic template for SharePoint and SAML 1.1 applications from the gallery. We support the SAML 2.0 protocol.
 - Complex claims issuance transforms rules. For information about supported claims mappings, see:
-    - [Claims mapping in Microsoft Entra ID](../../identity-platform/saml-claims-customization).
-    - [Customizing claims issued in the SAML token for enterprise applications in Microsoft Entra ID](../../identity-platform/saml-claims-customization).
+    - [Claims mapping in Microsoft Entra ID](../../identity-platform/saml-claims-customization.md).
+    - [Customizing claims issued in the SAML token for enterprise applications in Microsoft Entra ID](../../identity-platform/saml-claims-customization.md).
 
 ## Apps and configurations not supported in Microsoft Entra today
 
@@ -168,4 +168,4 @@ SaaS apps need to know where to send authentication requests and how to validate
 | **IdP sign-out URL**<br> Sign-out URL of the IdP from the app's perspective (where the user is redirected when they choose to sign out of the app). | The sign-out URL is either the same as the sign-on URL, or the same URL with `wa=wsignout1.0` appended. For example: `https://fs.contoso.com/adfs/ls/?wa=wsignout1.0` | Replace `{tenant-id}` with your tenant ID. <br> For apps that use the SAML-P protocol: <br><br>`https://login.microsoftonline.com/{tenant-id}/saml2`<br><br> For apps that use the WS-Federation protocol: `https://login.microsoftonline.com/common/wsfederation?wa=wsignout1.0` |
 | **Token signing certificate**<br> The IdP uses the private key of the certificate to sign issued tokens. It verifies that the token came from the same IdP that the app is configured to trust. | Find the AD FS token signing certificate in AD FS Management under **Certificates**. | Find it in the Microsoft Entra admin center in the application's **Single sign-on properties** under the header **SAML Signing Certificate**. There, you can download the certificate for upload to the app. <br> If the application has more than one certificate, you can find all certificates in the federation metadata XML file. |
 | **Identifier/ "issuer"**<br> Identifier of the IdP from the app's perspective (sometimes called the "issuer ID"). <br><br> In the SAML token, the value appears as the Issuer element. | The identifier for AD FS is usually the federation service identifier in AD FS Management under **Service &gt; Edit Federation Service Properties**. For example: `http://fs.contoso.com/adfs/services/trust` | Replace `{tenant-id}` with your tenant ID. <br>`https://sts.windows.net/{tenant-id}/` |
-| **IdP federation metadata**<br> Location of the IdP's publicly available federation metadata. (Some apps use federation metadata as an alternative to the administrator configuring URLs, identifier, and token signing certificate individually.) | Find the AD FS federation metadata URL in AD FS Management under **Service &gt; Endpoints &gt; Metadata &gt; Type: Federation Metadata**. For example: `https://fs.contoso.com/FederationMetadata/2007-06/FederationMetadata.xml` | The corresponding value for Microsoft Entra ID follows the pattern `https://login.microsoftonline.com/{TenantDomainName}/FederationMetadata/2007-06/FederationMetadata.xml`. Replace {TenantDomainName} with your tenant's name in the format `contoso.onmicrosoft.com`. <br> For more information, see [Federation metadata](../../identity-platform/federation-metadata). |
+| **IdP federation metadata**<br> Location of the IdP's publicly available federation metadata. (Some apps use federation metadata as an alternative to the administrator configuring URLs, identifier, and token signing certificate individually.) | Find the AD FS federation metadata URL in AD FS Management under **Service &gt; Endpoints &gt; Metadata &gt; Type: Federation Metadata**. For example: `https://fs.contoso.com/FederationMetadata/2007-06/FederationMetadata.xml` | The corresponding value for Microsoft Entra ID follows the pattern `https://login.microsoftonline.com/{TenantDomainName}/FederationMetadata/2007-06/FederationMetadata.xml`. Replace {TenantDomainName} with your tenant's name in the format `contoso.onmicrosoft.com`. <br> For more information, see [Federation metadata](../../identity-platform/federation-metadata.md). |

@@ -113,7 +113,7 @@ To create a TLS inspection policy:
 
     By setting the default action to **Inspect**, all traffic is TLS inspected unless it matches a bypass rule that you or the system generates. When you create a TLS inspection policy, the system automatically generates two rules. The first rule is a system rule that automatically bypasses destinations that Microsoft knows are incompatible with TLS inspection. The second rule is a recommended bypass list that bypasses TLS inspection for specific categories that users might consider sensitive or private. You can edit this rule later.
 
-    [![Screenshot that shows the TLS inspection policy rules.](media/tutorial-internet-access-tls-inspection/tls-inspection-policy-rules.png)](media/tutorial-internet-access-tls-inspection/tls-inspection-policy-rules.png#lightbox)
+    [![Screenshot that shows the TLS inspection policy rules.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-tls-inspection/tls-inspection-policy-rules.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-tls-inspection/tls-inspection-policy-rules.png#lightbox)
 
     Note
 
@@ -166,14 +166,14 @@ To check the certificate on the Microsoft Edge browser:
 
 1. Select the lock icon next to the web URL.
 
-    [![Screenshot that shows the lock icon next to the URL.](media/tutorial-internet-access-tls-inspection/tls-certificate-lock-icon.png)](media/tutorial-internet-access-tls-inspection/tls-certificate-lock-icon.png#lightbox)
+    [![Screenshot that shows the lock icon next to the URL.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-tls-inspection/tls-certificate-lock-icon.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-tls-inspection/tls-certificate-lock-icon.png#lightbox)
 2. Select **Connection is secure**.
 3. Select the certificate icon.
 
-    [![Screenshot that shows Connection is secure and the certificate icon.](media/tutorial-internet-access-tls-inspection/tls-certificate-connection-secure.png)](media/tutorial-internet-access-tls-inspection/tls-certificate-connection-secure.png#lightbox)
+    [![Screenshot that shows Connection is secure and the certificate icon.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-tls-inspection/tls-certificate-connection-secure.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-tls-inspection/tls-certificate-connection-secure.png#lightbox)
 4. Verify that the common name says **Microsoft Global Secure Access Intermediate**.
 
-    [![Screenshot that shows certificate verification.](media/tutorial-internet-access-tls-inspection/tls-certificate-verification.png)](media/tutorial-internet-access-tls-inspection/tls-certificate-verification.png#lightbox)
+    [![Screenshot that shows certificate verification.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-tls-inspection/tls-certificate-verification.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-tls-inspection/tls-certificate-verification.png#lightbox)
 
 ## What you learned
 

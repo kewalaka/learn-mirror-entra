@@ -62,8 +62,8 @@ The authority you specify in your code needs to be consistent with the **Support
 The authority can be:
 
 - A Microsoft Entra cloud authority.
-- An Azure AD B2C authority. See [B2C specifics](/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/social-identities).
-- An Active Directory Federation Services (AD FS) authority. See [AD FS support](/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/adfs-support).
+- An Azure AD B2C authority. See [B2C specifics](https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/social-identities).
+- An Active Directory Federation Services (AD FS) authority. See [AD FS support](https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/adfs-support).
 
 Microsoft Entra cloud authorities have two parts:
 
@@ -72,11 +72,11 @@ Microsoft Entra cloud authorities have two parts:
 
 The instance and audience can be concatenated and provided as the authority URL. This diagram shows how the authority URL is composed:
 
-![How the authority URL is composed](media/msal-client-application-configuration/authority.png)
+![How the authority URL is composed](https://learn.microsoft.com/en-us/entra/identity-platform/media/msal-client-application-configuration/authority.png)
 
 ## Cloud instance
 
-The *instance* is used to specify if your app is signing users from the Azure public cloud or from national clouds. Using MSAL in your code, you can set the Azure cloud instance by using an enumeration or by passing the URL to the [national cloud instance](authentication-national-cloud#azure-ad-authentication-endpoints) as the `Instance` member.
+The *instance* is used to specify if your app is signing users from the Azure public cloud or from national clouds. Using MSAL in your code, you can set the Azure cloud instance by using an enumeration or by passing the URL to the [national cloud instance](authentication-national-cloud.md#azure-ad-authentication-endpoints) as the `Instance` member.
 
 MSAL.NET throws an explicit exception if both `Instance` and `AzureCloudInstance` are specified.
 
@@ -108,7 +108,7 @@ It's recommended to specify an audience, because many tenants, and applications 
 
 ### Effective audience
 
-The effective audience for your application will be the minimum (if there's an intersection) of the audience you set in your app and the audience that's specified in the app registration. In fact, the [App registrations](https://aka.ms/appregistrations) experience lets you specify the audience (the supported account types) for the app. For more information, see [Quickstart: Register an application with the Microsoft identity platform](quickstart-register-app).
+The effective audience for your application will be the minimum (if there's an intersection) of the audience you set in your app and the audience that's specified in the app registration. In fact, the [App registrations](https://aka.ms/appregistrations) experience lets you specify the audience (the supported account types) for the app. For more information, see [Quickstart: Register an application with the Microsoft identity platform](quickstart-register-app.md).
 
 Currently, the only way to get an app to sign in users with only personal Microsoft accounts is to configure both of these settings:
 
@@ -140,16 +140,16 @@ You can override the redirect URI by using the `RedirectUri` property (for examp
 - `RedirectUriOnAndroid` = `"msauth-00001111-aaaa-2222-bbbb-3333cccc4444://com.microsoft.identity.client.sample";`
 - `RedirectUriOnIos` = `$"msauth.{Bundle.ID}://auth";`
 
-For more Android details, see [Brokered auth in Android](msal-android-single-sign-on).
+For more Android details, see [Brokered auth in Android](https://learn.microsoft.com/en-us/entra/identity-platform/msal-android-single-sign-on).
 
 - When building an app using MSAL Android, you can configure the `redirect_uri` during the initial [App registration](https://aka.ms/appregistrations) step or add it afterward.
 
     - The format of the redirect URI is: `msauth://<yourpackagename>/<base64urlencodedsignature>`
     - Example: `redirect_uri` = `msauth://com.azuresamples.myapp/6/aB1cD2eF3gH4iJ5kL6-mN7oP8qR=`
-- To find more details on the MSAL Android app configuration, refer to [MSAL Android configuration](msal-configuration).
+- To find more details on the MSAL Android app configuration, refer to [MSAL Android configuration](https://learn.microsoft.com/en-us/entra/identity-platform/msal-configuration).
 - Configure the redirect URI in [App registrations](https://aka.ms/appregistrations):
 
-    ![Screenshot showing the Redirect URI pane and options on the App registrations page.](media/msal-client-application-configuration/redirect-uri.png)
+    ![Screenshot showing the Redirect URI pane and options on the App registrations page.](https://learn.microsoft.com/en-us/entra/identity-platform/media/msal-client-application-configuration/redirect-uri.png)
 
 ### Redirect URI for confidential client apps
 
@@ -163,7 +163,7 @@ For confidential client applications, managing credentials effectively is essent
 
 ### Federated identity credentials
 
-Federated identity credentials are a type of credential that allows workloads, such as GitHub Actions, workloads running on Kubernetes, or workloads running in compute platforms outside of Azure access Microsoft Entra protected resources without needing to manage secrets using [workload identity federation](../workload-id/workload-identity-federation).
+Federated identity credentials are a type of credential that allows workloads, such as GitHub Actions, workloads running on Kubernetes, or workloads running in compute platforms outside of Azure access Microsoft Entra protected resources without needing to manage secrets using [workload identity federation](../workload-id/workload-identity-federation.md).
 
 ### Certificate
 
@@ -177,10 +177,10 @@ This option specifies the client secret for the confidential client app. The cli
 
 To help in debugging and authentication failure troubleshooting scenarios, the MSAL provides built-in logging support. Logging in each library is covered in the following articles:
 
-- [Logging in MSAL.NET](/en-us/entra/msal/dotnet/advanced/exceptions/msal-logging)
-- [Logging in MSAL for Android](msal-logging-android)
-- [Logging in MSAL.js](msal-logging-js)
+- [Logging in MSAL.NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/advanced/exceptions/msal-logging)
+- [Logging in MSAL for Android](https://learn.microsoft.com/en-us/entra/identity-platform/msal-logging-android)
+- [Logging in MSAL.js](msal-logging-js.md)
 
-- [Logging in MSAL for iOS/macOS](/en-us/entra/msal/objc/logging-ios)
-- [Logging in MSAL for Java](/en-us/entra/msal/java/advanced/msal-logging-java)
-- [Logging in MSAL for Python](/en-us/entra/msal/python/advanced/msal-logging-python)
+- [Logging in MSAL for iOS/macOS](https://learn.microsoft.com/en-us/entra/msal/objc/logging-ios)
+- [Logging in MSAL for Java](https://learn.microsoft.com/en-us/entra/msal/java/advanced/msal-logging-java)
+- [Logging in MSAL for Python](https://learn.microsoft.com/en-us/entra/msal/python/advanced/msal-logging-python)

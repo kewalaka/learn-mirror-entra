@@ -43,29 +43,29 @@ Microsoft Entra ID has roles and permissions that are identified as privileged. 
 
 ## Which roles and permissions are privileged?
 
-For a list of privileged roles and permissions, see [Microsoft Entra built-in roles](permissions-reference). You can also use the Microsoft Entra admin center, Microsoft Graph PowerShell, or Microsoft Graph API to identify roles, permissions, and role assignments that are identified as privileged.
+For a list of privileged roles and permissions, see [Microsoft Entra built-in roles](permissions-reference.md). You can also use the Microsoft Entra admin center, Microsoft Graph PowerShell, or Microsoft Graph API to identify roles, permissions, and role assignments that are identified as privileged.
 
 # [Admin center](#tab/admin-center)
 In the Microsoft Entra admin center, look for the **PRIVILEGED** label.
 
-![Privileged label icon.](media/permissions-reference/privileged-label.png)
+![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)
 
 On the **Roles and administrators** page, privileged roles are identified in the **Privileged** column. The **Assignments** column lists the number of role assignments. You can also filter privileged roles.
 
-[![Screenshot of the Microsoft Entra roles and administrators page that shows the Privileged and Assignments columns.](media/privileged-roles-permissions/privileged-roles-portal.png)](media/privileged-roles-permissions/privileged-roles-portal.png#lightbox)
+[![Screenshot of the Microsoft Entra roles and administrators page that shows the Privileged and Assignments columns.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/privileged-roles-permissions/privileged-roles-portal.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/privileged-roles-permissions/privileged-roles-portal.png#lightbox)
 
 When you view the permissions for a privileged role, you can see which permissions are privileged. If you view the permissions as a default user, you won't be able to see which permissions are privileged.
 
-[![Screenshot of the Microsoft Entra roles and administrators page that shows the privileged permissions for a role.](media/privileged-roles-permissions/privileged-roles-permissions.png)](media/privileged-roles-permissions/privileged-roles-permissions.png#lightbox)
+[![Screenshot of the Microsoft Entra roles and administrators page that shows the privileged permissions for a role.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/privileged-roles-permissions/privileged-roles-permissions.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/privileged-roles-permissions/privileged-roles-permissions.png#lightbox)
 
 When you create a custom role, you can see which permissions are privileged and the custom role will be labeled as privileged.
 
-[![Screenshot of the New custom role page that shows a custom role with privileged permissions.](media/privileged-roles-permissions/custom-role-privileged-permissions.png)](media/privileged-roles-permissions/custom-role-privileged-permissions.png#lightbox)
+[![Screenshot of the New custom role page that shows a custom role with privileged permissions.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/privileged-roles-permissions/custom-role-privileged-permissions.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/privileged-roles-permissions/custom-role-privileged-permissions.png#lightbox)
 
 # [PowerShell](#tab/ms-powershell)
 In Microsoft Graph PowerShell, check whether the `IsPrivileged` property is set to `True`.
 
-To list privileged roles, use the [Get-MgBetaRoleManagementDirectoryRoleDefinition](/en-us/powershell/module/microsoft.graph.beta.identity.governance/get-mgbetarolemanagementdirectoryroledefinition) command.
+To list privileged roles, use the [Get-MgBetaRoleManagementDirectoryRoleDefinition](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.beta.identity.governance/get-mgbetarolemanagementdirectoryroledefinition) command.
 
 ```powershell
 Get-MgBetaRoleManagementDirectoryRoleDefinition -Filter "isPrivileged eq true" | Format-List
@@ -119,7 +119,7 @@ AdditionalProperties    : {[assignmentMode, allowed], [categories, identity], [r
 ...
 ```
 
-To list privileged permissions, use the [Get-MgBetaRoleManagementDirectoryResourceNamespaceResourceAction](/en-us/powershell/module/microsoft.graph.beta.identity.governance/get-mgbetarolemanagementdirectoryresourcenamespaceresourceaction) command.
+To list privileged permissions, use the [Get-MgBetaRoleManagementDirectoryResourceNamespaceResourceAction](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.beta.identity.governance/get-mgbetarolemanagementdirectoryresourcenamespaceresourceaction) command.
 
 ```powershell
 Get-MgBetaRoleManagementDirectoryResourceNamespaceResourceAction -UnifiedRbacResourceNamespaceId "microsoft.directory" -Filter "isPrivileged eq true" | Format-List
@@ -153,7 +153,7 @@ AdditionalProperties            : {}
 ...
 ```
 
-To list privileged role assignments, use the [Get-MgBetaRoleManagementDirectoryRoleAssignment](/en-us/powershell/module/microsoft.graph.beta.identity.governance/get-mgbetarolemanagementdirectoryroleassignment) command.
+To list privileged role assignments, use the [Get-MgBetaRoleManagementDirectoryRoleAssignment](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.beta.identity.governance/get-mgbetarolemanagementdirectoryroleassignment) command.
 
 ```powershell
 Get-MgBetaRoleManagementDirectoryRoleAssignment -ExpandProperty "roleDefinition" -Filter "roleDefinition/isPrivileged eq true" | Format-List
@@ -194,7 +194,7 @@ AdditionalProperties    : {}
 # [Graph API](#tab/ms-graph)
 In the Microsoft Graph API, check whether the `isPrivileged` property is set to `true`.
 
-To list privileged roles, use the [List roleDefinitions](/en-us/graph/api/rbacapplication-list-roledefinitions?view=graph-rest-beta&amp;preserve-view=true&amp;branch=pr-en-us-18827) API.
+To list privileged roles, use the [List roleDefinitions](https://learn.microsoft.com/en-us/graph/api/rbacapplication-list-roledefinitions?view=graph-rest-beta&preserve-view=true&branch=pr-en-us-18827) API.
 
 ```http
 GET https://graph.microsoft.com/beta/roleManagement/directory/roleDefinitions?$filter=isPrivileged eq true
@@ -268,7 +268,7 @@ Content-type: application/json
 }
 ```
 
-To list privileged permissions, use the [List resourceActions](/en-us/graph/api/unifiedrbacresourcenamespace-list-resourceactions?view=graph-rest-beta&amp;preserve-view=true&amp;branch=pr-en-us-18827) API.
+To list privileged permissions, use the [List resourceActions](https://learn.microsoft.com/en-us/graph/api/unifiedrbacresourcenamespace-list-resourceactions?view=graph-rest-beta&preserve-view=true&branch=pr-en-us-18827) API.
 
 ```http
 GET https://graph.microsoft.com/beta/roleManagement/directory/resourceNamespaces/microsoft.directory/resourceActions?$filter=isPrivileged eq true
@@ -303,7 +303,7 @@ Content-Type: application/json
 }
 ```
 
-To list privileged role assignments, use the [List unifiedRoleAssignments](/en-us/graph/api/rbacapplication-list-roleassignments?view=graph-rest-beta&amp;preserve-view=true&amp;branch=pr-en-us-18827) API.
+To list privileged role assignments, use the [List unifiedRoleAssignments](https://learn.microsoft.com/en-us/graph/api/rbacapplication-list-roleassignments?view=graph-rest-beta&preserve-view=true&branch=pr-en-us-18827) API.
 
 ```http
 GET https://graph.microsoft.com/beta/roleManagement/directory/roleAssignments?$expand=roleDefinition&$filter=roleDefinition/isPrivileged eq true
@@ -422,17 +422,17 @@ Here are some best practices for using privileged roles.
 - Limit the number of Global Administrators to less than 5
 - Limit the number of privileged role assignments to less than 10
 
-For more information, see [Best practices for Microsoft Entra roles](best-practices).
+For more information, see [Best practices for Microsoft Entra roles](best-practices.md).
 
 ### Isolate privileged intermediaries as control plane assets
 
 Any system that can manage or broker access to privileged roles is part of the control plane and must be protected at that level. Examples include privileged access management (PAM) solutions, jump hosts and session hosts, automation runbooks, and service principals or applications that hold highly privileged roles.
 
-In the [Enterprise access model](/en-us/security/privileged-access-workstations/privileged-access-access-model), Tier 0 expands to become the control plane, which must be isolated from the management and data/workload planes so that control of higher planes can't be obtained from lower ones. If a lower-tier system can administer a control plane asset, an attacker who compromises that system can escalate privilege. Treat these intermediaries as control plane (Tier 0) assets and administer them only from equally trusted control plane systems.
+In the [Enterprise access model](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model), Tier 0 expands to become the control plane, which must be isolated from the management and data/workload planes so that control of higher planes can't be obtained from lower ones. If a lower-tier system can administer a control plane asset, an attacker who compromises that system can escalate privilege. Treat these intermediaries as control plane (Tier 0) assets and administer them only from equally trusted control plane systems.
 
 ## Privileged permissions versus protected actions
 
-Privileged permissions and protected actions are security-related capabilities that have different purposes. Permissions that have the **PRIVILEGED** label help you identify permissions that can lead to elevation of privilege if not used in a secure and intended manner. Protected actions are role permissions that have been assigned Conditional Access policies for added security, such as requiring multi-factor authentication. Conditional Access requirements are enforced when a user performs the protected action. Protected actions are currently in Preview. For more information, see [What are protected actions in Microsoft Entra ID?](protected-actions-overview).
+Privileged permissions and protected actions are security-related capabilities that have different purposes. Permissions that have the **PRIVILEGED** label help you identify permissions that can lead to elevation of privilege if not used in a secure and intended manner. Protected actions are role permissions that have been assigned Conditional Access policies for added security, such as requiring multi-factor authentication. Conditional Access requirements are enforced when a user performs the protected action. Protected actions are currently in Preview. For more information, see [What are protected actions in Microsoft Entra ID?](protected-actions-overview.md).
 
 | Capability | Privileged permission | Protected action |
 | --- | --- | --- |
@@ -476,16 +476,16 @@ The following table compares the capabilities of authentication-related roles.
 
 | Role | Manage user's auth methods | Manage per-user MFA | Manage MFA settings | Manage auth method policy | Manage password protection policy | Update sensitive properties | Delete and restore users |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Authentication Administrator](permissions-reference#authentication-administrator) | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) | No | No | No | No | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) |
-| [Privileged Authentication Administrator](permissions-reference#privileged-authentication-administrator) | Yes for all users | No | No | No | No | Yes for all users | Yes for all users |
-| [Authentication Policy Administrator](permissions-reference#authentication-policy-administrator) | No | Yes | Yes | Yes | Yes | No | No |
-| [User Administrator](permissions-reference#user-administrator) | No | No | No | No | No | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) |
+| [Authentication Administrator](permissions-reference.md#authentication-administrator) | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) | No | No | No | No | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) |
+| [Privileged Authentication Administrator](permissions-reference.md#privileged-authentication-administrator) | Yes for all users | No | No | No | No | Yes for all users | Yes for all users |
+| [Authentication Policy Administrator](permissions-reference.md#authentication-policy-administrator) | No | Yes | Yes | Yes | Yes | No | No |
+| [User Administrator](permissions-reference.md#user-administrator) | No | No | No | No | No | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) |
 
 ## Who can reset passwords
 
 In the following table, the columns list the roles that can reset passwords and invalidate refresh tokens. The rows list the roles for which their password can be reset. For example, a Password Administrator can reset the password for Directory Readers, Guest Inviter, Password Administrator, and users with no administrator role. If a user is assigned any other role, the Password Administrator cannot reset their password.
 
-The following table is for roles assigned at the scope of a tenant. For roles assigned at the scope of an administrative unit, [further restrictions apply](manage-roles-portal#roles-that-can-be-assigned-with-administrative-unit-scope).
+The following table is for roles assigned at the scope of a tenant. For roles assigned at the scope of an administrative unit, [further restrictions apply](manage-roles-portal.md#roles-that-can-be-assigned-with-administrative-unit-scope).
 
 | Role that password can be reset | Password Admin | Helpdesk Admin | Auth Admin | User Admin | Privileged Auth Admin | Global Admin |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -501,8 +501,8 @@ The following table is for roles assigned at the scope of a tenant. For roles as
 | Privileged Role Admin |  |  |  |  | ✅ | ✅ |
 | Reports Reader |  | ✅ | ✅ | ✅ | ✅ | ✅ |
 | User(no admin role) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| User(no admin role, but member or owner of a [role-assignable group](groups-concept)) |  |  |  |  | ✅ | ✅ |
-| User with a role scoped to a [restricted management administrative unit](admin-units-restricted-management) |  |  |  |  | ✅ | ✅ |
+| User(no admin role, but member or owner of a [role-assignable group](groups-concept.md)) |  |  |  |  | ✅ | ✅ |
+| User with a role scoped to a [restricted management administrative unit](admin-units-restricted-management.md) |  |  |  |  | ✅ | ✅ |
 | User Admin |  |  |  | ✅ | ✅ | ✅ |
 | User Experience Success Manager |  | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Usage Summary Reports Reader |  | ✅ | ✅ | ✅ | ✅ | ✅ |
@@ -512,9 +512,9 @@ Security Administrator, Security Operator, and Entra SOC Identity Responder are 
 
 Important
 
-The [Partner Tier2 Support](permissions-reference#partner-tier2-support) role can reset passwords and invalidate refresh tokens for all non-administrators and administrators (including Global Administrators). The [Partner Tier1 Support](permissions-reference#partner-tier1-support) role can reset passwords and invalidate refresh tokens for only non-administrators. These roles should not be used because they are deprecated.
+The [Partner Tier2 Support](permissions-reference.md#partner-tier2-support) role can reset passwords and invalidate refresh tokens for all non-administrators and administrators (including Global Administrators). The [Partner Tier1 Support](permissions-reference.md#partner-tier1-support) role can reset passwords and invalidate refresh tokens for only non-administrators. These roles should not be used because they are deprecated.
 
-The ability to reset a password includes the ability to update the following sensitive properties required for [self-service password reset](../authentication/concept-sspr-howitworks):
+The ability to reset a password includes the ability to update the following sensitive properties required for [self-service password reset](../authentication/concept-sspr-howitworks.md):
 
 - businessPhones
 - mobilePhone
@@ -537,7 +537,7 @@ Some administrators can perform the following sensitive actions for some users. 
 
 In the following table, the columns list the roles that can perform sensitive actions. The rows list the roles for which the sensitive action can be performed upon.
 
-The following table is for roles assigned at the scope of a tenant. For roles assigned at the scope of an administrative unit, [further restrictions apply](manage-roles-portal#roles-that-can-be-assigned-with-administrative-unit-scope).
+The following table is for roles assigned at the scope of a tenant. For roles assigned at the scope of an administrative unit, [further restrictions apply](manage-roles-portal.md#roles-that-can-be-assigned-with-administrative-unit-scope).
 
 | Role that sensitive action can be performed upon | Auth Admin | User Admin | Privileged Auth Admin | Global Admin |
 | --- | --- | --- | --- | --- |
@@ -553,8 +553,8 @@ The following table is for roles assigned at the scope of a tenant. For roles as
 | Privileged Role Admin |  |  | ✅ | ✅ |
 | Reports Reader | ✅ | ✅ | ✅ | ✅ |
 | User(no admin role) | ✅ | ✅ | ✅ | ✅ |
-| User(no admin role, but member or owner of a [role-assignable group](groups-concept)) |  |  | ✅ | ✅ |
-| User with a role scoped to a [restricted management administrative unit](admin-units-restricted-management) |  |  | ✅ | ✅ |
+| User(no admin role, but member or owner of a [role-assignable group](groups-concept.md)) |  |  | ✅ | ✅ |
+| User with a role scoped to a [restricted management administrative unit](admin-units-restricted-management.md) |  |  | ✅ | ✅ |
 | User Admin |  | ✅ | ✅ | ✅ |
 | User Experience Success Manager | ✅ | ✅ | ✅ | ✅ |
 | Usage Summary Reports Reader | ✅ | ✅ | ✅ | ✅ |

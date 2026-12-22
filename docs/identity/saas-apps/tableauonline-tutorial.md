@@ -41,7 +41,7 @@ In this article, you learn how to integrate Tableau Cloud with Microsoft Entra I
 - Enable your users to be automatically signed-in to Tableau Cloud with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Tableau Cloud is available in the following [national cloud deployments](/en-us/graph/deployments).
+Tableau Cloud is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Tableau Cloud single sign-on (SSO) enabled subscription.
 
@@ -64,18 +64,18 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra single sign-on in a test environment.
 
 - Tableau Cloud supports **SP** initiated SSO.
-- Tableau Cloud supports [**automated user provisioning and deprovisioning**](tableau-online-provisioning-tutorial) (recommended).
+- Tableau Cloud supports [**automated user provisioning and deprovisioning**](tableau-online-provisioning-tutorial.md) (recommended).
 
 ## Add Tableau Cloud from the gallery
 
 To configure the integration of Tableau Cloud into Microsoft Entra ID, you need to add Tableau Cloud from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Tableau Cloud** in the search box.
 4. Select **Tableau Cloud** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Tableau Cloud
 
@@ -94,12 +94,12 @@ To configure and test Microsoft Entra SSO with Tableau Cloud, perform the follow
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Tableau Cloud** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type a URL using the following pattern: `https://sso.online.tableau.com/public/sp/metadata?alias=<entityid>`
@@ -113,34 +113,34 @@ Follow these steps to enable Microsoft Entra SSO.
     You get the `<entityid>` value from the **Set up Tableau Cloud** section in this article. The entity ID value is **Microsoft Entra identifier** value in **Set up Tableau Cloud** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. On the **Set up Tableau Cloud** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Tableau Cloud SSO
 
 1. In a different web browser window, sign in to your up Tableau Cloud company site as an administrator
 2. Go to **Settings** and then **Authentication**.
 
-    ![Screenshot shows Authentication selected from the Settings menu.](media/tableauonline-tutorial/menu.png)
+    ![Screenshot shows Authentication selected from the Settings menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/tableauonline-tutorial/menu.png)
 3. To enable SAML, Under **Authentication types** section. Check **Enable an additional authentication method** and then check **SAML** checkbox.
 
-    ![Screenshot shows the Authentication types section where you can select the values.](media/tableauonline-tutorial/authentication.png)
+    ![Screenshot shows the Authentication types section where you can select the values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/tableauonline-tutorial/authentication.png)
 4. Scroll down up to **Import metadata file into Tableau Cloud** section. Select Browse and import the metadata file, which you have downloaded from Microsoft Entra ID. Then, select **Apply**.
 
-    ![Screenshot shows the section where you can import the metadata file.](media/tableauonline-tutorial/metadata.png)
+    ![Screenshot shows the section where you can import the metadata file.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/tableauonline-tutorial/metadata.png)
 5. In the **Match assertions** section, insert the corresponding Identity Provider assertion name for **email address**, **first name**, and **last name**. To get this information from Microsoft Entra ID:
 
     a. In the Azure portal, go on the **Tableau Cloud** application integration page.
 
     b. In the **User Attributes & Claims** section, select the edit icon, perform the following steps to add SAML token attribute as shown in the below table:
 
-    ![Screenshot shows the User Attributes &amp; Claims section where you can select the edit icon.](media/tableauonline-tutorial/attribute-section.png)
+    ![Screenshot shows the User Attributes &amp; Claims section where you can select the edit icon.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/tableauonline-tutorial/attribute-section.png)
 
     | Name | Source Attribute |
     | --- | --- |
@@ -148,13 +148,13 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
     c. Copy the namespace value for these attributes: givenname, email and surname by using the following steps:
 
-    ![Screenshot shows the Givenname, Surname, and Emailaddress attributes.](media/tableauonline-tutorial/name.png)
+    ![Screenshot shows the Givenname, Surname, and Emailaddress attributes.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/tableauonline-tutorial/name.png)
 
     d. Select **user.givenname** value
 
     e. Copy the value from the **Namespace** and **Claim name** textbox.
 
-    ![Screenshot shows the Manage user claims section where you can enter the Namespace.](media/tableauonline-tutorial/attributes.png)
+    ![Screenshot shows the Manage user claims section where you can enter the Namespace.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/tableauonline-tutorial/attributes.png)
 
     f. To copy the namespace values for the email and surname repeat the above steps.
 
@@ -163,7 +163,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     - Email: **mail** or **userprincipalname**
     - Full name: **displayname**
 
-    ![Screenshot shows the Match attributes section where you can enter the values.](media/tableauonline-tutorial/claims.png)
+    ![Screenshot shows the Match attributes section where you can enter the values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/tableauonline-tutorial/claims.png)
 
 ### Create Tableau Cloud test user
 
@@ -171,10 +171,10 @@ In this section, you create a user called Britta Simon in Tableau Cloud.
 
 1. On **Tableau Cloud**, select **Settings** and then **Authentication** section. Scroll down to **Manage Users** section. Select **Add Users** and then select **Enter Email Addresses**.
 
-    ![Screenshot shows the Manage users section where you can select Add users.](media/tableauonline-tutorial/users.png)
+    ![Screenshot shows the Manage users section where you can select Add users.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/tableauonline-tutorial/users.png)
 2. Select **Add users for (SAML) authentication**. In the **Enter email addresses** textbox add britta.simon@contoso.com
 
-    ![Screenshot shows the Add Users page where you can enter an email address.](media/tableauonline-tutorial/add-users.png)
+    ![Screenshot shows the Add Users page where you can enter an email address.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/tableauonline-tutorial/add-users.png)
 3. Select **Add Users**.
 
 ## Test SSO

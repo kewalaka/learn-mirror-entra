@@ -59,8 +59,8 @@ To complete this tutorial, you need the following resources and privileges:
     - If needed, [create one for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - An account with Security Administrator privileges.
 - Microsoft Entra ID configured for self-service password reset and Microsoft Entra multifactor authentication
-    - If needed, [complete the tutorial to enable Microsoft Entra SSPR](tutorial-enable-sspr).
-    - If needed, [complete the tutorial to enable Microsoft Entra multifactor authentication](tutorial-enable-azure-mfa).
+    - If needed, [complete the tutorial to enable Microsoft Entra SSPR](tutorial-enable-sspr.md).
+    - If needed, [complete the tutorial to enable Microsoft Entra multifactor authentication](tutorial-enable-azure-mfa.md).
 
 ## Overview of Microsoft Entra ID Protection
 
@@ -86,7 +86,7 @@ This article guides you through enabling three policies to protect users and aut
 
 When you enable a risk-based policy, you can also choose the threshold for risk level - *low*, *medium*, or *high*. This flexibility lets you decide how aggressive you want to be in enforcing any controls for suspicious sign-in events. Microsoft recommends the following policy configurations.
 
-For more information about Microsoft Entra ID Protection, see [What is Microsoft Entra ID Protection?](../../id-protection/overview-identity-protection)
+For more information about Microsoft Entra ID Protection, see [What is Microsoft Entra ID Protection?](../../id-protection/overview-identity-protection.md)
 
 ## Enable multifactor authentication registration policy
 
@@ -94,13 +94,13 @@ Microsoft Entra ID Protection includes a default policy that can help get users 
 
 It's recommended to enable this registration policy for users that use multifactor authentication. To enable this policy, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **ID Protection** &gt; **Dashboard** &gt; **Multifactor authentication registration policy**.
 3. By default, the policy applies to *All users*. If desired, select **Assignments**, then choose the users or groups to apply the policy on.
 4. Under *Controls*, select **Access**. Make sure the option for *Require Microsoft Entra multifactor authentication registration* is checked, then choose **Select**.
 5. Set **Enforce Policy** to *On*, then select **Save**.
 
-[![Screenshot of how to require users to register for MFA.](media/tutorial-risk-based-sspr-mfa/enable-mfa-registration.png)](media/tutorial-risk-based-sspr-mfa/enable-mfa-registration.png#lightbox)
+[![Screenshot of how to require users to register for MFA.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-risk-based-sspr-mfa/enable-mfa-registration.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-risk-based-sspr-mfa/enable-mfa-registration.png#lightbox)
 
 ## Enable user risk policy for password change
 
@@ -108,7 +108,7 @@ Microsoft works with researchers, law enforcement, various security teams at Mic
 
 To enable this policy, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access**.
 3. Select **New policy**.
 4. Give your policy a name. We recommend that organizations create a meaningful standard for the names of their policies.
@@ -118,7 +118,7 @@ To enable this policy, complete the following steps:
     3. Select **Done**.
 6. Under **Target resources** &gt; **Include**, select **All resources (formerly 'All cloud apps')**.
 7. Under **Conditions** &gt; **User risk**, set **Configure** to **Yes**.
-    1. Under **Configure user risk levels needed for policy to be enforced**, select **High**. [This guidance is based on Microsoft recommendations and might be different for each organization](../../id-protection/howto-identity-protection-configure-risk-policies#choosing-acceptable-risk-levels)
+    1. Under **Configure user risk levels needed for policy to be enforced**, select **High**. [This guidance is based on Microsoft recommendations and might be different for each organization](../../id-protection/howto-identity-protection-configure-risk-policies.md#choosing-acceptable-risk-levels)
     2. Select **Done**.
 8. Under **Access controls** &gt; **Grant**, select **Grant access**.
     1. Select **Require risk remediation**. The **Require authentication strength** grant control is automatically selected. Choose the strength appropriate for your organization.
@@ -127,7 +127,7 @@ To enable this policy, complete the following steps:
 10. Confirm your settings and set **Enable policy** to **Report-only**.
 11. Select **Create** to create your policy.
 
-After confirming your settings using [policy impact or report-only mode](../conditional-access/concept-conditional-access-report-only#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
+After confirming your settings using [policy impact or report-only mode](../conditional-access/concept-conditional-access-report-only.md#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
 
 ## Enable sign-in risk policy for MFA
 
@@ -135,7 +135,7 @@ Most users have a normal behavior that can be tracked. When they fall outside of
 
 To enable this policy, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access**.
 3. Select **New policy**.
 4. Give your policy a name. We recommend that organizations create a meaningful standard for the names of their policies.
@@ -145,7 +145,7 @@ To enable this policy, complete the following steps:
     3. Select **Done**.
 6. Under **Cloud apps or actions** &gt; **Include**, select **All resources (formerly 'All cloud apps')**.
 7. Under **Conditions** &gt; **Sign-in risk**, set **Configure** to **Yes**.
-    1. Under **Select the sign-in risk level this policy will apply to**, select **High** and **Medium**. [This guidance is based on Microsoft recommendations and might be different for each organization](../../id-protection/howto-identity-protection-configure-risk-policies#choosing-acceptable-risk-levels)
+    1. Under **Select the sign-in risk level this policy will apply to**, select **High** and **Medium**. [This guidance is based on Microsoft recommendations and might be different for each organization](../../id-protection/howto-identity-protection-configure-risk-policies.md#choosing-acceptable-risk-levels)
     2. Select **Done**.
 8. Under **Access controls** &gt; **Grant**, select **Grant access**.
     1. Select **Require authentication strength**, then select the built-in **Multifactor authentication** authentication strength from the list.
@@ -157,11 +157,11 @@ To enable this policy, complete the following steps:
 10. Confirm your settings and set **Enable policy** to **Report-only**.
 11. Select **Create** to create to enable your policy.
 
-After confirming your settings using [policy impact or report-only mode](../conditional-access/concept-conditional-access-report-only#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
+After confirming your settings using [policy impact or report-only mode](../conditional-access/concept-conditional-access-report-only.md#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
 
 ### Passwordless scenarios
 
-For organizations that adopt [passwordless authentication methods](/en-us/entra/identity/authentication/howto-authentication-passwordless-deployment) make the following changes:
+For organizations that adopt [passwordless authentication methods](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-deployment) make the following changes:
 
 #### Update your passwordless sign-in risk policy
 
@@ -171,7 +171,7 @@ For organizations that adopt [passwordless authentication methods](/en-us/entra/
     3. Select **Done**.
 2. Under **Cloud apps or actions** &gt; **Include**, select **All resources** (formerly 'All cloud apps').
 3. Under **Conditions** &gt; **Sign-in risk**, set **Configure** to **Yes**.
-    1. Under **Select the sign-in risk level this policy will apply to**, select **High** and **Medium**. For more information on risk levels, see [Choosing acceptable risk levels](../../id-protection/howto-identity-protection-configure-risk-policies#choosing-acceptable-risk-levels).
+    1. Under **Select the sign-in risk level this policy will apply to**, select **High** and **Medium**. For more information on risk levels, see [Choosing acceptable risk levels](../../id-protection/howto-identity-protection-configure-risk-policies.md#choosing-acceptable-risk-levels).
     2. Select **Done**.
 4. Under **Access controls** &gt; **Grant**, select **Grant access**.
     1. Select **Require authentication strength**, then select the built-in **Passwordless MFA** or **Phishing-resistant MFA** based on which method the targeted users have.
@@ -185,7 +185,7 @@ For organizations that adopt [passwordless authentication methods](/en-us/entra/
 
 Most user sign-in events don't trigger the risk-based policies configured in the previous steps. A user might never see a prompt for MFA or to reset their password. If their credentials remain secure and their behavior consistent, their sign-in events would be successful.
 
-To test the Microsoft Entra ID Protection policies created in the previous steps, you need a way to simulate risky behavior or potential attacks. The steps to do these tests vary based on the Microsoft Entra ID Protection policy you want to validate. For more information on scenarios and steps, see [Simulate risk detections in Microsoft Entra ID Protection](../../id-protection/howto-identity-protection-simulate-risk).
+To test the Microsoft Entra ID Protection policies created in the previous steps, you need a way to simulate risky behavior or potential attacks. The steps to do these tests vary based on the Microsoft Entra ID Protection policy you want to validate. For more information on scenarios and steps, see [Simulate risk detections in Microsoft Entra ID Protection](../../id-protection/howto-identity-protection-simulate-risk.md).
 
 ## Clean up resources
 

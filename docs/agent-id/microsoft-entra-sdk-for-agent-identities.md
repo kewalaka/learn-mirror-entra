@@ -41,7 +41,7 @@ In this article, you configure the sidecar container, its blueprint credential, 
 
 ## Prerequisites
 
-- Completion of [Create an identity for your agent](create-single-instance-agent), including tenant enablement, administrator approvals, and the recorded client and object IDs.
+- Completion of [Create an identity for your agent](create-single-instance-agent.md), including tenant enablement, administrator approvals, and the recorded client and object IDs.
 - A credential configured on the blueprint.
 - Permissions granted to the Agent ID for each downstream API.
 - A shared network namespace for the agent and sidecar, such as containers in the same pod.
@@ -52,14 +52,14 @@ Run the agent and sidecar in the same network namespace and call the sidecar thr
 
 Use the credential configuration for where you run the container:
 
-- **Local workstation:** Follow [Run the sidecar for local development](sidecar-local-development) for the sample container startup and development credential. Apply the network boundary above and the API profiles and override settings below.
+- **Local workstation:** Follow [Run the sidecar for local development](sidecar-local-development.md) for the sample container startup and development credential. Apply the network boundary above and the API profiles and override settings below.
 - **Azure host:** Use the following configuration after assigning the managed identity to the host and configuring its federated credential on the blueprint. It doesn't provide a workstation credential.
 
 The Docker Compose fragment illustrates the shared network layout and uses a user-assigned managed identity as the credential:
 
 Set `AzureAd:ClientCredentials:0:SourceType` to `SignedAssertionFromManagedIdentity` and `AzureAd:ClientCredentials:0:ManagedIdentityClientId` to the user-assigned managed identity's client ID. This is a different value from the shared agent client ID in `AzureAd:ClientId`. Container environment variables use `__` in place of `:` in these configuration paths.
 
-Record the tenant, blueprint, Agent ID, and API identifiers for your scenario in the [scenario identifier worksheet](key-concepts#record-the-identifiers-for-your-scenario) before configuring these values.
+Record the tenant, blueprint, Agent ID, and API identifiers for your scenario in the [scenario identifier worksheet](key-concepts.md#record-the-identifiers-for-your-scenario) before configuring these values.
 
 ```yml
 services:
@@ -160,6 +160,6 @@ Use the named downstream API profile without identity query parameters. For exam
 
 The authorization-header endpoints return an `authorizationHeader` value. Treat it as a credential and don't log it.
 
-The profile name in the endpoint must match a name under `DownstreamApis`. The configuration above defines `graph-app`, so `/AuthorizationHeaderUnauthenticated/graph-app` is valid. It doesn't define a `graph` profile. To use `/AuthorizationHeader/graph` for OBO, configure a separate delegated `graph` profile as shown in [Call Microsoft Graph as a user](sidecar-call-graph-as-user). The endpoint path selects which identity supplies the token; the profile name selects the API configuration.
+The profile name in the endpoint must match a name under `DownstreamApis`. The configuration above defines `graph-app`, so `/AuthorizationHeaderUnauthenticated/graph-app` is valid. It doesn't define a `graph` profile. To use `/AuthorizationHeader/graph` for OBO, configure a separate delegated `graph` profile as shown in [Call Microsoft Graph as a user](sidecar-call-graph-as-user.md). The endpoint path selects which identity supplies the token; the profile name selects the API configuration.
 
-For complete request and response details, see the [Auth SDK sidecar endpoint reference](/en-us/entra/msidweb/agent-id-sdk/endpoints). An unconfigured profile name returns `400 Bad Request`; correct the route name or add the matching `DownstreamApis` entry.
+For complete request and response details, see the [Auth SDK sidecar endpoint reference](https://learn.microsoft.com/en-us/entra/msidweb/agent-id-sdk/endpoints). An unconfigured profile name returns `400 Bad Request`; correct the route name or add the matching `DownstreamApis` entry.

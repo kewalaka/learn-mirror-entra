@@ -50,7 +50,7 @@ In this tutorial, you learn:
 - A Microsoft Entra user account with an active Azure subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following least privileged roles: Cloud Application Administrator, Application Administrator, or owner of the service principal.
 - A [ServiceNow instance](https://www.servicenow.com/) of Rome or higher
-- SSO integration with ServiceNow. If this isn't already configured, see:[Tutorial: Microsoft Entra single sign-on (SSO) integration with ServiceNow](../identity/saas-apps/servicenow-tutorial) before continuing.
+- SSO integration with ServiceNow. If this isn't already configured, see:[Tutorial: Microsoft Entra single sign-on (SSO) integration with ServiceNow](../identity/saas-apps/servicenow-tutorial.md) before continuing.
 
 Note
 
@@ -62,13 +62,13 @@ To add a Logic App workflow to an existing catalog use the ARM template for the 
 
 .
 
-[![Screenshot of Logic App ARM template.](media/entitlement-management-servicenow-integration/logic-app-arm-template.png)](media/entitlement-management-servicenow-integration/logic-app-arm-template.png#lightbox)
+[![Screenshot of Logic App ARM template.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/logic-app-arm-template.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/logic-app-arm-template.png#lightbox)
 
-Provide the resource group details, along with the Catalog ID to associate the Logic App with and select purchase. For more information on how to create a new catalog, see: [Create and manage a catalog of resources in entitlement management](entitlement-management-catalog-create).
+Provide the resource group details, along with the Catalog ID to associate the Logic App with and select purchase. For more information on how to create a new catalog, see: [Create and manage a catalog of resources in entitlement management](entitlement-management-catalog-create.md).
 
 After a catalog is created, you'd add a Logic App workflow by doing the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -76,22 +76,22 @@ After a catalog is created, you'd add a Logic App workflow by doing the followin
 2. In the left menu, select **Catalogs**.
 3. Select the catalog for which you want to add a custom extension and then in the left menu, select **Custom Extensions**.
 4. In the header navigation bar, select **Add a Custom Extension**.
-5. In the **Basics** tab, enter the name of the custom extension and a description of the workflow. These fields show up in the **Custom Extensions** tab of the Catalog. [![Screenshot of creating a custom extension for entitlement management.](media/entitlement-management-servicenow-integration/entitlement-management-create-custom-extension.png)](media/entitlement-management-servicenow-integration/entitlement-management-create-custom-extension.png#lightbox)
-6. Select the **Extension Type** as “**Request workflow**” to correspond with the policy stage of the access package requested being created. [![Screenshot of entitlement management custom extension behavior actions tab.](media/entitlement-management-servicenow-integration/entitlement-management-custom-extension-behavior.png)](media/entitlement-management-servicenow-integration/entitlement-management-custom-extension-behavior.png#lightbox)
-7. Select **Launch and wait** in the **Extension Configuration** which will pause the associated access package action until after the Logic App linked to the extension completes its task, and a resume action is sent by the admin to continue the process. For more information on this process, see: [Configuring custom extensions that pause entitlement management processes](entitlement-management-logic-apps-integration#configuring-custom-extensions-that-pause-entitlement-management-processes).
-8. In the **Details** tab, choose No in the "*Create new logic App*" field as the Logic App was created in the previous steps. However, you need to provide the Azure subscription and resource group details, along with the Logic App name. [![Screenshot of the entitlement management custom extension details tab.](media/entitlement-management-servicenow-integration/entitlement-management-custom-extension-details.png)](media/entitlement-management-servicenow-integration/entitlement-management-custom-extension-details.png#lightbox)
+5. In the **Basics** tab, enter the name of the custom extension and a description of the workflow. These fields show up in the **Custom Extensions** tab of the Catalog. [![Screenshot of creating a custom extension for entitlement management.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-create-custom-extension.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-create-custom-extension.png#lightbox)
+6. Select the **Extension Type** as “**Request workflow**” to correspond with the policy stage of the access package requested being created. [![Screenshot of entitlement management custom extension behavior actions tab.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-custom-extension-behavior.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-custom-extension-behavior.png#lightbox)
+7. Select **Launch and wait** in the **Extension Configuration** which will pause the associated access package action until after the Logic App linked to the extension completes its task, and a resume action is sent by the admin to continue the process. For more information on this process, see: [Configuring custom extensions that pause entitlement management processes](entitlement-management-logic-apps-integration.md#configuring-custom-extensions-that-pause-entitlement-management-processes).
+8. In the **Details** tab, choose No in the "*Create new logic App*" field as the Logic App was created in the previous steps. However, you need to provide the Azure subscription and resource group details, along with the Logic App name. [![Screenshot of the entitlement management custom extension details tab.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-custom-extension-details.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-custom-extension-details.png#lightbox)
 9. In **Review and Create**, review the summary of your custom extension and make sure the details for your Logic App call-out are correct. Then select **Create**.
-10. Once created, the Logic App is able to be accessed under **Logic App** next to the custom extension on the custom extensions page. You're able to call on this in access package policies. ![Screenshot of custom extension list.](media/entitlement-management-servicenow-integration/custom-extension-list.png)
+10. Once created, the Logic App is able to be accessed under **Logic App** next to the custom extension on the custom extensions page. You're able to call on this in access package policies. ![Screenshot of custom extension list.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/custom-extension-list.png)
 
 Tip
 
-To learn more about custom extension feature that pauses entitlement management processes, see: [Configuring custom extensions that pause entitlement management processes](entitlement-management-logic-apps-integration#configuring-custom-extensions-that-pause-entitlement-management-processes).
+To learn more about custom extension feature that pauses entitlement management processes, see: [Configuring custom extensions that pause entitlement management processes](entitlement-management-logic-apps-integration.md#configuring-custom-extensions-that-pause-entitlement-management-processes).
 
 ## Adding Custom Extension to a policy in an existing Access Package
 
 After setting up custom extensibility in the catalog, administrators can create an access package with a policy to trigger the custom extension when the request has been approved. This enables them to define specific access requirements and tailor the access review process to meet their organization's needs.
 
-1. In the Microsoft Entra portal as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator), select **Access packages**.
+1. In the Microsoft Entra portal as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator), select **Access packages**.
 
     Tip
 
@@ -105,17 +105,17 @@ After setting up custom extensibility in the catalog, administrators can create 
 
     To create a ServiceNow ticket for an expired assignment that had permission granted previously, add a new stage for "*Assignment is removed*", and then select the LogicApp.
 6. In the menu below Custom Extension, select the custom extension (Logic App) you created in the above steps to add to this access package. The action you select executes when the event selected in the *when* field occurs.
-7. Select **Update** to add it to an existing access package's policy. [![Screenshot of custom extension details for an access package.](media/entitlement-management-servicenow-integration/entitlement-management-access-package-extension.png)](media/entitlement-management-servicenow-integration/entitlement-management-access-package-extension.png#lightbox)
+7. Select **Update** to add it to an existing access package's policy. [![Screenshot of custom extension details for an access package.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-access-package-extension.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-access-package-extension.png#lightbox)
 
 Note
 
-Select **New access package** if you want to create a new access package. For more information about how to create an access package, see: [Create a new access package in entitlement management](entitlement-management-access-package-create). For more information about how to edit an existing access package, see: [Change request settings for an access package in Microsoft Entra entitlement management](entitlement-management-access-package-request-policy#open-and-edit-an-existing-policys-request-settings).
+Select **New access package** if you want to create a new access package. For more information about how to create an access package, see: [Create a new access package in entitlement management](entitlement-management-access-package-create.md). For more information about how to edit an existing access package, see: [Change request settings for an access package in Microsoft Entra entitlement management](entitlement-management-access-package-request-policy.md#open-and-edit-an-existing-policys-request-settings).
 
 ## Register an application with secrets in the Microsoft Entra admin center
 
-With Azure, you're able to use [Azure Key Vault](/en-us/azure/key-vault/secrets/about-secrets) to store application secrets such as passwords. To register an application with secrets within the Microsoft Entra admin center, follow these steps:
+With Azure, you're able to use [Azure Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/secrets/about-secrets) to store application secrets such as passwords. To register an application with secrets within the Microsoft Entra admin center, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **Entra ID** &gt; **App registrations**.
 3. Under Manage, select App registrations &gt; New registration.
 4. Enter a display Name for your application.
@@ -133,9 +133,9 @@ After registering your application, you must add a client secret by following th
 
 Note
 
-To find more detailed information on registering an application, see: [Quickstart: Register an app in the Microsoft identity platform](../identity-platform/quickstart-register-app):
+To find more detailed information on registering an application, see: [Quickstart: Register an app in the Microsoft identity platform](../identity-platform/quickstart-register-app.md):
 
-To authorize the created application to call the [MS Graph resume API](/en-us/graph/api/accesspackageassignmentrequest-resume) you'd do the following steps:
+To authorize the created application to call the [MS Graph resume API](https://learn.microsoft.com/en-us/graph/api/accesspackageassignmentrequest-resume) you'd do the following steps:
 
 1. Navigate to the Microsoft Entra admin center [Identity Governance - Microsoft Entra admin center](https://entra.microsoft.com/#view/Microsoft_AAD_ERM/DashboardBlade/%7E/elmEntitlement)
 2. In the left menu, select **Catalogs**.
@@ -145,7 +145,7 @@ To authorize the created application to call the [MS Graph resume API](/en-us/gr
 
 Tip
 
-You can find more detailed information on delegation and roles on Microsoft’s official documentation located here: [Delegation and roles in entitlement management](entitlement-management-delegate).
+You can find more detailed information on delegation and roles on Microsoft’s official documentation located here: [Delegation and roles in entitlement management](entitlement-management-delegate.md).
 
 ## Configuring ServiceNow for Automation Authentication
 
@@ -156,7 +156,7 @@ At this point it's time to configure ServiceNow for resuming the entitlement man
     2. Select “*New*” and then select “**Connect to a third party OAuth Provider**”.
     3. Provide a name for the application, and select Client Credentials in the Default Grant type.
     4. Enter the Client Name, ID, Client Secret, Authorization URL, Token URL that were generated when you registered the Microsoft Entra application in the Microsoft Entra admin center.
-    5. Submit the application. [![Screenshot of the application registry within ServiceNow.](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-application-registry.png)](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-application-registry.png#lightbox)
+    5. Submit the application. [![Screenshot of the application registry within ServiceNow.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-application-registry.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-application-registry.png#lightbox)
 2. Create a System Web Service REST API message by following these steps:
     1. Go to the REST API Messages section under System Web Services.
     2. Select the "New" button to create a new REST API message.
@@ -180,10 +180,10 @@ At this point it's time to configure ServiceNow for resuming the entitlement man
                     "type": "microsoft.graph.accessPackageCustomExtensionStage.${Stage}"
                     }
         ```
-    10. Select "*Submit*" to save the changes. [![Screenshot of resume call selection within ServiceNow.](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-resume-call.png)](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-resume-call.png#lightbox)
+    10. Select "*Submit*" to save the changes. [![Screenshot of resume call selection within ServiceNow.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-resume-call.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-resume-call.png#lightbox)
 
-        [![Screenshot of the http request within ServiceNow.](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-request-call.png)](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-request-call.png#lightbox)
-3. Modify the request table schema: To modify the request table schema, make changes to the three tables shown in the following image: [![Screenshot of the request table schema within ServiceNow.](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-request-table-schema.png)](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-request-table-schema.png#lightbox)Add the four column label and type as string:
+        [![Screenshot of the http request within ServiceNow.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-request-call.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-request-call.png#lightbox)
+3. Modify the request table schema: To modify the request table schema, make changes to the three tables shown in the following image: [![Screenshot of the request table schema within ServiceNow.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-request-table-schema.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-request-table-schema.png#lightbox)Add the four column label and type as string:
     - AccessPackageAssignmentRequestId
     - AccessPackageAssignmentStage
     - StageInstanceId
@@ -191,7 +191,7 @@ At this point it's time to configure ServiceNow for resuming the entitlement man
 4. To automate workflow with Flow Designer, you'd do the following steps:
     1. Sign in to ServiceNow and go to Flow Designer.
     2. Select the “*New*” button and create a new action.
-    3. Add an action to invoke the System Web Service REST API message that was created in the previous step. [![Screenshot of flow designer script to resume entitlement management process within ServiceNow.](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-flow-designer.png)](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-flow-designer.png#lightbox) Script for the action: (Update the script with the Column labels created in previous step): 
+    3. Add an action to invoke the System Web Service REST API message that was created in the previous step. [![Screenshot of flow designer script to resume entitlement management process within ServiceNow.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-flow-designer.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-flow-designer.png#lightbox) Script for the action: (Update the script with the Column labels created in previous step): 
 
         ```
         (function execute(inputs, outputs) {
@@ -216,24 +216,24 @@ At this point it's time to configure ServiceNow for resuming the entitlement man
     6. Enter flow name, select Run as – System User and select submit.
 5. To create triggers within ServiceNow, you'd follow these steps:
     1. Select "*Add Trigger*" and then select "*updated*" trigger and run the trigger for every update.
-    2. Add a filter condition by updating the condition as shown in the following image: [![Screenshot of ServiceNow call entitlement management resume API](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-call-elm-assignment.png)](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-call-elm-assignment.png#lightbox)
+    2. Add a filter condition by updating the condition as shown in the following image: [![Screenshot of ServiceNow call entitlement management resume API](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-call-elm-assignment.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-call-elm-assignment.png#lightbox)
     3. Select done.
-    4. Select add an action [![Screenshot of flow diagram trigger.](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-flow-designer-trigger.png)](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-flow-designer-trigger.png#lightbox)
-    5. Select the Action and then select the action created in the previous step. [![Screenshot of flow designer actions selection.](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-flow-designer-actions.png)](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-flow-designer-actions.png#lightbox)
+    4. Select add an action [![Screenshot of flow diagram trigger.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-flow-designer-trigger.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-flow-designer-trigger.png#lightbox)
+    5. Select the Action and then select the action created in the previous step. [![Screenshot of flow designer actions selection.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-flow-designer-actions.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-flow-designer-actions.png#lightbox)
     6. Drag and drop the newly created columns from the request record to the appropriate action parameters.
-    7. Select “Done”, “Save” and then “Activate”. [![Screenshot of save and activate within flow designer.](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-flow-designer-save.png)](media/entitlement-management-servicenow-integration/entitlement-management-servicenow-flow-designer-save.png#lightbox)
+    7. Select “Done”, “Save” and then “Activate”. [![Screenshot of save and activate within flow designer.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-flow-designer-save.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-servicenow-flow-designer-save.png#lightbox)
 
 ## Requesting access to an access package as an end-user
 
 When an end user requests access to an access package, the request is sent to the appropriate approver. Once the approver grants approval, Entitlement Management calls the Logic App. The Logic app then calls ServiceNow to create a new request/ticket and Entitlement Management awaits a callback from ServiceNow.
 
-[![Screenshot of requesting an access package.](media/entitlement-management-servicenow-integration/entitlement-management-request-access-package.png)](media/entitlement-management-servicenow-integration/entitlement-management-request-access-package.png#lightbox)
+[![Screenshot of requesting an access package.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-request-access-package.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-request-access-package.png#lightbox)
 
 ## Receiving access to the requested access package as an end-user
 
 The IT Support team works on the previous ticket created to do necessary provisions, and close the ServiceNow ticket. When the ticket is closed, ServiceNow triggers a call to resume the Entitlement Management workflow. Once the request is completed, the requestor receives a notification from entitlement management that the request has been fulfilled. This streamlined workflow ensures that access requests are fulfilled efficiently, and users are notified promptly.
 
-[![Screenshot of My Access request history.](media/entitlement-management-servicenow-integration/entitlement-management-myaccess-request-history.png)](media/entitlement-management-servicenow-integration/entitlement-management-myaccess-request-history.png#lightbox)
+[![Screenshot of My Access request history.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-myaccess-request-history.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-servicenow-integration/entitlement-management-myaccess-request-history.png#lightbox)
 
 Note
 

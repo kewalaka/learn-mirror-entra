@@ -46,12 +46,12 @@ Tenant administrators can require applications in their tenant to declare the te
 
 Multitenant apps can be restricted in the Microsoft 365 admin center.
 
-For required roles and access instructions, see [Baseline security mode settings](/en-us/microsoft-365/baseline-security-mode/baseline-security-mode-settings#before-you-begin).
+For required roles and access instructions, see [Baseline security mode settings](https://learn.microsoft.com/en-us/microsoft-365/baseline-security-mode/baseline-security-mode-settings#before-you-begin).
 
 1. Sign in to the [Microsoft 365 admin center](https://admin.microsoft.com) and go to **Settings** &gt; **Org settings** &gt; **Security and Privacy**.
 2. Select **Baseline Security Mode**, find the **New apps require assignment of the tenants allowed to access them** setting, and switch the toggle to **On**.
 
-Apps can also be restricted using the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). For more information, see [Configure app management policies](configure-app-management-policies).
+Apps can also be restricted using the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). For more information, see [Configure app management policies](configure-app-management-policies.md).
 
 Enabling this setting blocks both new and existing apps from becoming multitenant without restrictions. You can gauge the impact of enabling this setting by identifying recent creations of multitenant apps. From the Microsoft 365 admin center:
 
@@ -67,4 +67,4 @@ Blocking creation of new unrestricted apps doesn't affect existing apps. Existin
 2. Select **Baseline Security Mode** and find the **New apps require assignment of the tenants allowed to access them** setting.
 3. Select **download report** to view existing unrestricted multitenant apps.
 
-Identify the tenants where an existing multitenant app operates before adding them to its audience restrictions. Existing application audiences can be restricted using the [Microsoft Entra admin center](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade/quickStartType%7E/null/sourceType/Microsoft_AAD_IAM), [Microsoft Graph PowerShell](/en-us/powershell/module/microsoft.graph.beta.applications/update-mgbetaapplication?view=graph-powershell-beta&amp;preserve-view=true), or the [Microsoft Graph API](/en-us/graph/api/resources/signinaudiencerestrictionsbase?view=graph-rest-beta&amp;preserve-view=true).
+Identify the tenants where an existing multitenant app operates before adding them to its audience restrictions. Existing application audiences can be restricted using the [Microsoft Entra admin center](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade/quickStartType%7E/null/sourceType/Microsoft_AAD_IAM), [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.beta.applications/update-mgbetaapplication?view=graph-powershell-beta&preserve-view=true), or the [Microsoft Graph API](https://learn.microsoft.com/en-us/graph/api/resources/signinaudiencerestrictionsbase?view=graph-rest-beta&preserve-view=true).

@@ -49,10 +49,10 @@ You can create a user in the Microsoft Entra admin center or by using Graph Powe
 
 You can create a new user using the Microsoft Entra admin center. To add a new user, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](/en-us/azure/active-directory/roles/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**, and then select **New user**.
 
-    ![Add a user through Users - All users in Microsoft Entra ID](media/tutorial-create-management-vm/add-user-in-users-all-users.png)
+    ![Add a user through Users - All users in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-create-management-vm/add-user-in-users-all-users.png)
 3. On the **User** page, enter information for this user:
 
     - **Name**. Required. The first and last name of the new user. For example, *Mary Parker*.
@@ -74,7 +74,7 @@ To delete a user, follow these steps:
 1. Search for and select the user you want to delete from your Microsoft Entra tenant. For example, *Mary Parker*.
 2. Select **Delete user**.
 
-    ![Users - All users page with Delete user highlighted](media/tutorial-create-management-vm/delete-user-all-users-blade.png)
+    ![Users - All users page with Delete user highlighted](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-create-management-vm/delete-user-all-users-blade.png)
 
 The user is deleted and no longer appears on the **Users - All users** page. The user can be seen on the **Deleted users** page for the next 30 days and can be restored during that time.
 
@@ -82,20 +82,20 @@ When a user is deleted, any licenses consumed by the user are made available for
 
 ## Use RSAT tools to connect to a Microsoft Entra Domain Services managed domain and view users
 
-Sign in to an administrative workstation with a user account that's a member of the *AAD DC Administrators* group. The following steps require installation of [Remote Server Administration Tools (RSAT)](tutorial-create-management-vm#install-active-directory-administrative-tools).
+Sign in to an administrative workstation with a user account that's a member of the *AAD DC Administrators* group. The following steps require installation of [Remote Server Administration Tools (RSAT)](tutorial-create-management-vm.md#install-active-directory-administrative-tools).
 
 1. From the **Start** menu, select **Windows Administrative Tools**. The Active Directory Administration Tools are listed.
 
-    ![List of Administrative Tools installed on the server](media/tutorial-create-management-vm/list-admin-tools.png)
+    ![List of Administrative Tools installed on the server](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-create-management-vm/list-admin-tools.png)
 2. Select **Active Directory Administrative Center**.
 3. To explore the managed domain, choose the domain name in the left pane, such as *aaddscontoso*. Two containers named *AADDC Computers* and *AADDC Users* are at the top of the list.
 
-    ![List the available containers part of the managed domain](media/tutorial-create-management-vm/entra-administrative-center.png)
+    ![List the available containers part of the managed domain](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-create-management-vm/entra-administrative-center.png)
 4. To see the users and groups that belong to the managed domain, select the **AADDC Users** container. The user accounts and groups from your Microsoft Entra tenant are listed in this container.
 
     In the following example output, a user account named *Contoso Admin* and a group for *AAD DC Administrators* are shown in this container.
 
-    ![View the list of Microsoft Entra Domain Services domain users in the Active Directory Administrative Center](media/tutorial-create-management-vm/list-azure-ad-users.png)
+    ![View the list of Microsoft Entra Domain Services domain users in the Active Directory Administrative Center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-create-management-vm/list-azure-ad-users.png)
 5. To see the computers that are joined to the managed domain, select the **AADDC Computers** container. An entry for the current virtual machine, such as *myVM*, is listed. Computer accounts for all devices that are joined to the managed domain are stored in this *AADDC Computers* container.
 
 You can also use the *Active Directory Module for Windows PowerShell*, installed as part of the administrative tools, to manage common actions in your managed domain.

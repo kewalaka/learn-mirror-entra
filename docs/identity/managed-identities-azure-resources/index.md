@@ -40,36 +40,36 @@ Learn how to use managed identities in Microsoft Entra ID.
 
 ### Overview
 
-- [What is managed identities for Azure resources?](overview)
+- [What is managed identities for Azure resources?](overview.md)
 
 ## Configure managed identities on Azure virtual machines
 
 ### How-To Guide
 
-- [Portal](qs-configure-portal-windows-vmss)
-- [CLI](qs-configure-cli-windows-vmss)
-- [PowerShell](qs-configure-powershell-windows-vmss)
-- [Azure Resource Manager Template](qs-configure-template-windows-vmss)
-- [REST](qs-configure-rest-vmss)
+- [Portal](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-portal-windows-vmss)
+- [CLI](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-cli-windows-vmss)
+- [PowerShell](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-powershell-windows-vmss)
+- [Azure Resource Manager Template](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-template-windows-vmss)
+- [REST](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-rest-vmss)
 
 ## Use managed identities on VMs
 
 ### How-To Guide
 
-- [Acquire an access token](qs-configure-rest-vmss)
-- [Sign in to PowerShell and CLI](how-to-use-vm-sign-in)
-- [Use with Azure SDK](how-to-use-vm-sdk)
+- [Acquire an access token](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-rest-vmss)
+- [Sign in to PowerShell and CLI](how-to-use-vm-sign-in.md)
+- [Use with Azure SDK](how-to-use-vm-sdk.md)
 
 ## Configuring applications
 
 ### How-To Guide
 
-- [Configure an application to trust a managed identity (preview)](/en-us/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity?toc=/entra/identity/managed-identities-azure-resources/toc.json)
+- [Configure an application to trust a managed identity (preview)](https://learn.microsoft.com/en-us/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity?toc=/entra/identity/managed-identities-azure-resources/toc.json)
 
 ## Assign a managed identity access to another Azure resource
 
 ### How-To Guide
 
-- [Portal](how-to-configure-managed-identities-scale-sets?pivots=identity-mi-methods-azp)
-- [CLI](how-to-assign-access-azure-resource?pivots=identity-mi-access-cli)
-- [PowerShell](how-to-assign-access-azure-resource?pivots=identity-mi-access-powershell)
+- [Portal](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-to-configure-managed-identities-scale-sets?pivots=identity-mi-methods-azp)
+- [CLI](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-to-assign-access-azure-resource?pivots=identity-mi-access-cli)
+- [PowerShell](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-to-assign-access-azure-resource?pivots=identity-mi-access-powershell)

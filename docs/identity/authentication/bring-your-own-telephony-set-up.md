@@ -39,7 +39,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 > 
 > **Are you a telephony provider building an integration?** Use the [Telephony provider guide: Bring Your Own Telephony (BYOT)](https://github.com/Azure-Samples/ExternalPhoneProvider-AzureFunction-Sample/blob/main/docs/Telephony%20provider%20guide-%20Bring%20Your%20Own%20Telephony%20%28BYOT%29.md) instead.
 
-Choose Your Own Telephony Provider (CYOT) is the recommended option for SMS and voice authentication. Use a supported CYOT provider whenever it meets your organization's needs. For setup instructions, see [Set up SMS and voice with a CYOT provider](choose-your-own-telephony-set-up). Use Bring Your Own Telephony (BYOT) only when regulatory, compliance, or other specific requirements call for a provider outside the supported CYOT offerings. With BYOT, you set up an account directly with your provider, deploy the provider's published integration in your Azure subscription, and configure Microsoft Entra to route SMS or voice authentication through your provider.
+Choose Your Own Telephony Provider (CYOT) is the recommended option for SMS and voice authentication. Use a supported CYOT provider whenever it meets your organization's needs. For setup instructions, see [Set up SMS and voice with a CYOT provider](choose-your-own-telephony-set-up.md). Use Bring Your Own Telephony (BYOT) only when regulatory, compliance, or other specific requirements call for a provider outside the supported CYOT offerings. With BYOT, you set up an account directly with your provider, deploy the provider's published integration in your Azure subscription, and configure Microsoft Entra to route SMS or voice authentication through your provider.
 
 Important
 
@@ -60,7 +60,7 @@ Before you begin, prepare:
 - A ready-to-deploy integration package containing an adapter for your telephony provider, along with its setup instructions. Obtain these from your provider before starting setup.
 - A Microsoft Entra workforce tenant.
 - An Azure subscription with a valid payment method to host the integration. Set up your telephony provider account in step 1.
-- [Azure Cloud Shell](/en-us/azure/cloud-shell/overview) in PowerShell mode (recommended), or PowerShell 7.0+ with Azure CLI 2.61+ for integration deployment.
+- [Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/overview) in PowerShell mode (recommended), or PowerShell 7.0+ with Azure CLI 2.61+ for integration deployment.
 - A test user with a phone number registered for SMS or voice authentication.
 
 ## Required permissions
@@ -263,11 +263,11 @@ After evaluation succeeds:
 2. Increase `migrationPercentage` in increments until you reach `100`.
 3. Keep the endpoint URL, application client ID, and existing `includeTargets` unchanged while changing the migration percentage.
 4. Validate authentication and telephony provider delivery after each change.
-5. Increase the percentage after each stage validates successfully. To investigate an issue, hold at the current percentage and see [Monitor and troubleshoot](choose-your-own-telephony-troubleshoot#monitor-and-troubleshoot-your-own-telephony-provider).
+5. Increase the percentage after each stage validates successfully. To investigate an issue, hold at the current percentage and see [Monitor and troubleshoot](choose-your-own-telephony-troubleshoot.md#monitor-and-troubleshoot-your-own-telephony-provider).
 
 Important
 
-When each stage validates successfully, continue to 100 percent without delay. Completing your rollout early helps ensure uninterrupted authentication for your users. For dates, see [Passkeys by default and retirement of Microsoft-provided SMS and voice authentication](concept-sms-voice-retirement).
+When each stage validates successfully, continue to 100 percent without delay. Completing your rollout early helps ensure uninterrupted authentication for your users. For dates, see [Passkeys by default and retirement of Microsoft-provided SMS and voice authentication](concept-sms-voice-retirement.md).
 
 ## Step 5: Test the integration
 
@@ -288,10 +288,10 @@ After evaluation succeeds, set `isEvaluationModeEnabled` to `false` and configur
 3. In the Microsoft Entra admin center, go to Audit logs and filter by Service: Azure MFA. Open the latest entry and confirm Delivery Method is `Cyot`.
 4. In your provider's portal, confirm the message was delivered.
 
-At a partial percentage, only some requests route through your provider, so make a few attempts. If something doesn't look right, see [Monitor and troubleshoot your own telephony provider](choose-your-own-telephony-troubleshoot#monitor-and-troubleshoot-your-own-telephony-provider).
+At a partial percentage, only some requests route through your provider, so make a few attempts. If something doesn't look right, see [Monitor and troubleshoot your own telephony provider](choose-your-own-telephony-troubleshoot.md#monitor-and-troubleshoot-your-own-telephony-provider).
 
 ## Troubleshooting
 
 To diagnose integration issues, use the troubleshooting guide to identify whether the issue is with the Microsoft Entra configuration, Azure Function, telephony provider, or authentication flow.
 
-See [Monitor and troubleshoot your own telephony provider](choose-your-own-telephony-troubleshoot#monitor-and-troubleshoot-your-own-telephony-provider) for diagnostic steps, logs, common issues, and remediation guidance.
+See [Monitor and troubleshoot your own telephony provider](choose-your-own-telephony-troubleshoot.md#monitor-and-troubleshoot-your-own-telephony-provider) for diagnostic steps, logs, common issues, and remediation guidance.

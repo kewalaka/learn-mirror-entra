@@ -40,63 +40,63 @@ Learn how to secure your Microsoft Entra tenant with Security Copilot, agents, a
 
 ### Overview
 
-- [Microsoft Security Copilot in Microsoft Entra](security-copilot-in-entra)
-- [Microsoft Security Copilot scenarios in Microsoft Entra](entra-security-scenarios)
+- [Microsoft Security Copilot in Microsoft Entra](security-copilot-in-entra.md)
+- [Microsoft Security Copilot scenarios in Microsoft Entra](entra-security-scenarios.md)
 
 ## Core Identity Management Scenarios
 
 ### Concept
 
-- [Manage identities with Security Copilot](entra-enterprise-user-management)
+- [Manage identities with Security Copilot](entra-enterprise-user-management.md)
 
 ### How-To Guide
 
-- [Security and access control with Security Copilot](entra-security-access-control)
-- [Understand monitoring and operations with Security Copilot](entra-monitoring-operations)
+- [Security and access control with Security Copilot](entra-security-access-control.md)
+- [Understand monitoring and operations with Security Copilot](entra-monitoring-operations.md)
 
 ## Governance and Lifecycle Management
 
 ### How-To Guide
 
-- [Governance and optimization with Security Copilot](entra-governance-optimization)
-- [Manage lifecycle workflows using Security Copilot](entra-lifecycle-workflows)
+- [Governance and optimization with Security Copilot](entra-governance-optimization.md)
+- [Manage lifecycle workflows using Security Copilot](entra-lifecycle-workflows.md)
 
 ## Incident Response and Investigation
 
 ### How-To Guide
 
-- [Respond to identity threats using risky user summarization](entra-risky-user-summarization)
-- [Investigate incidents using Security Copilot in Microsoft Entra](entra-investigate-incident)
-- [Investigate app risk using Security Copilot in Microsoft Entra](entra-investigate-risky-apps)
+- [Respond to identity threats using risky user summarization](entra-risky-user-summarization.md)
+- [Investigate incidents using Security Copilot in Microsoft Entra](entra-investigate-incident.md)
+- [Investigate app risk using Security Copilot in Microsoft Entra](entra-investigate-risky-apps.md)
 
 ## Microsoft Entra Agents
 
 ### Concept
 
-- [Access Review Assistant](/en-us/copilot/security/agents-overview?toc=/entra/security-copilot/toc.json&amp;bc=/entra/security-copilot/breadcrumb/toc.json)
-- [Application Risk Agent](/en-us/copilot/security/agents-overview?toc=/entra/security-copilot/toc.json&amp;bc=/entra/security-copilot/breadcrumb/toc.json)
-- [Application Discovery Agent](/en-us/copilot/security/agents-overview?toc=/entra/security-copilot/toc.json&amp;bc=/entra/security-copilot/breadcrumb/toc.json)
-- [Tenant Health Management Agent](/en-us/copilot/security/agents-overview?toc=/entra/security-copilot/toc.json&amp;bc=/entra/security-copilot/breadcrumb/toc.json)
-- [Risk Management Agent](/en-us/copilot/security/agents-overview?toc=/entra/security-copilot/toc.json&amp;bc=/entra/security-copilot/breadcrumb/toc.json)
-- [Tenant Compliance Agent](/en-us/copilot/security/agents-overview?toc=/entra/security-copilot/toc.json&amp;bc=/entra/security-copilot/breadcrumb/toc.json)
+- [Access Review Assistant](https://learn.microsoft.com/en-us/copilot/security/agents-overview?toc=/entra/security-copilot/toc.json&bc=/entra/security-copilot/breadcrumb/toc.json)
+- [Application Risk Agent](https://learn.microsoft.com/en-us/copilot/security/agents-overview?toc=/entra/security-copilot/toc.json&bc=/entra/security-copilot/breadcrumb/toc.json)
+- [Application Discovery Agent](https://learn.microsoft.com/en-us/copilot/security/agents-overview?toc=/entra/security-copilot/toc.json&bc=/entra/security-copilot/breadcrumb/toc.json)
+- [Tenant Health Management Agent](https://learn.microsoft.com/en-us/copilot/security/agents-overview?toc=/entra/security-copilot/toc.json&bc=/entra/security-copilot/breadcrumb/toc.json)
+- [Risk Management Agent](https://learn.microsoft.com/en-us/copilot/security/agents-overview?toc=/entra/security-copilot/toc.json&bc=/entra/security-copilot/breadcrumb/toc.json)
+- [Tenant Compliance Agent](https://learn.microsoft.com/en-us/copilot/security/agents-overview?toc=/entra/security-copilot/toc.json&bc=/entra/security-copilot/breadcrumb/toc.json)
 
 ## Using AI Responsibly
 
 ### Overview
 
-- [Responsible AI overview](/en-us/copilot/security/responsible-ai-overview-security-copilot?toc=/entra/security-copilot/toc.json&amp;bc=/entra/security-copilot/breadcrumb/toc.json)
+- [Responsible AI overview](https://learn.microsoft.com/en-us/copilot/security/responsible-ai-overview-security-copilot?toc=/entra/security-copilot/toc.json&bc=/entra/security-copilot/breadcrumb/toc.json)
 
 ### Concept
 
-- [Responsible AI FAQ](/en-us/copilot/security/rai-faqs-security-copilot?toc=/entra/security-copilot/toc.json&amp;bc=/entra/security-copilot/breadcrumb/toc.json)
+- [Responsible AI FAQ](https://learn.microsoft.com/en-us/copilot/security/rai-faqs-security-copilot?toc=/entra/security-copilot/toc.json&bc=/entra/security-copilot/breadcrumb/toc.json)
 
 ## About Microsoft Entra ID
 
 ### Overview
 
-- [What is Microsoft Entra ID?](../fundamentals/what-is-entra)
-- [What's new in Microsoft Entra ID](../fundamentals/whats-new)
+- [What is Microsoft Entra ID?](../fundamentals/what-is-entra.md)
+- [What's new in Microsoft Entra ID](../fundamentals/whats-new.md)
 
 ### Concept
 
-- [Microsoft Entra architecture](../architecture/architecture)
+- [Microsoft Entra architecture](../architecture/architecture.md)

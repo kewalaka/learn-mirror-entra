@@ -35,9 +35,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # B2B collaboration API and customization - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
-[With the Microsoft Graph REST API](/en-us/graph/api/resources/invitation), you can customize the invitation process in a way that works best for your organization.
+[With the Microsoft Graph REST API](https://learn.microsoft.com/en-us/graph/api/resources/invitation), you can customize the invitation process in a way that works best for your organization.
 
 ## Capabilities of the invitation API
 
@@ -134,4 +134,4 @@ Get-MgBetaUser -Filter "externalUserState eq 'PendingAcceptance'" | Format-List 
 
 Note
 
-Make sure you have the latest version of the [Microsoft Graph PowerShell module](/en-us/powershell/microsoftgraph/overview)
+Make sure you have the latest version of the [Microsoft Graph PowerShell module](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview)

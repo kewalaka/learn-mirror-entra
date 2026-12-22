@@ -55,10 +55,10 @@ You have three options to resolve this issue. The choices are listed in increasi
 
     Important
 
-    To make this change, a user must have permissions to modify application objects in Microsoft Entra ID. The user must be assigned the [Application Administrator](../role-based-access-control/delegate-app-roles#assign-built-in-application-administrator-roles) role.
-2. If your applications use fully qualified domain names (FQDNs), use [custom domains](how-to-configure-custom-domain) to publish your applications. When you use the custom domains feature, you can use the same URL both internally and externally.
+    To make this change, a user must have permissions to modify application objects in Microsoft Entra ID. The user must be assigned the [Application Administrator](../role-based-access-control/delegate-app-roles.md#assign-built-in-application-administrator-roles) role.
+2. If your applications use fully qualified domain names (FQDNs), use [custom domains](how-to-configure-custom-domain.md) to publish your applications. When you use the custom domains feature, you can use the same URL both internally and externally.
 
     This option ensures that the links in your application are externally accessible through application proxy because the application links to internal URLs are also recognized externally. All links still need to belong to a published application. However, with this option, the links don't need to belong to the same application and can belong to multiple applications.
 3. If neither of these options are feasible, there are multiple options to set up inline link translation. These options include using the Intune Managed Browser, the My Apps extension, or the link translation setting on your application.
 
-    For more information about each of these options and how to enable them, see [Redirect hardcoded links for apps published with Microsoft Entra application proxy](application-proxy-configure-hard-coded-link-translation).
+    For more information about each of these options and how to enable them, see [Redirect hardcoded links for apps published with Microsoft Entra application proxy](application-proxy-configure-hard-coded-link-translation.md).

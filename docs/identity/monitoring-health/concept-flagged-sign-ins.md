@@ -56,10 +56,10 @@ You can use flagged sign-ins to:
 When users see a sign-in error, they can choose to enable flagging. For the next 20 minutes, any sign-in event from that user, on the same browser and client device or computer, displays *Flagged for Review: Yes* in the sign-in logs. After 20 minutes, the flagging automatically turns off.
 
 - Any user signing into Microsoft Entra ID can flag sign-ins for review, including member and guest users.
-- Reviewing flagged sign-in events requires permissions to read the sign-in logs. For more information, see [How to access activity logs](howto-access-activity-logs#prerequisites).
+- Reviewing flagged sign-in events requires permissions to read the sign-in logs. For more information, see [How to access activity logs](howto-access-activity-logs.md#prerequisites).
 - While the names are similar, **flagged sign-ins** and **risky sign-ins**are different capabilities:
     - Flagged sign-ins are sign-in error events users are asking assistance on.
-    - A risky sign-in is a functionality of Microsoft Entra ID Protection. For more information, see [What is Microsoft Entra ID Protection](../../id-protection/overview-identity-protection).
+    - A risky sign-in is a functionality of Microsoft Entra ID Protection. For more information, see [What is Microsoft Entra ID Protection](../../id-protection/overview-identity-protection.md).
 
 # [How to flag an error](#tab/how-to-flag-an-error)
 The user must complete this first step to enable flagging for sign-in errors.
@@ -71,7 +71,7 @@ The user must complete this first step to enable flagging for sign-in errors.
     - The text changes to **Disable Flagging** and flagging is now enabled.
     - The user must use the same browser and client or the events aren't flagged.
 
-    ![Screenshot of the error messages in the Microsoft Entra ID sign-in page.](media/concept-flagged-sign-ins/flagged-sign-in-users.png)
+    ![Screenshot of the error messages in the Microsoft Entra ID sign-in page.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-flagged-sign-ins/flagged-sign-in-users.png)
 4. Open a *new* browser window (in the same browser application) and attempt the same sign-in that failed.
 
 If the sign-in error is reproduced, the flagged diagnostics are sent to the sign-in logs.
@@ -79,16 +79,16 @@ If the sign-in error is reproduced, the flagged diagnostics are sent to the sign
 # [Find flagged events in the admin center](#tab/find-flagged-events-in-the-admin-center)
 The sign-in logs might take several minutes for the flagged sign-in events to appear.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Sign-in logs**.
 3. Open the **Add filters** menu and select **Flagged for review**. All flagged events are shown.
 
-    ![Screenshot of the Microsoft Entra ID sign-in logs with the Flagged for review filter selected.](media/concept-flagged-sign-ins/flagged-sign-in-admins.png)
+    ![Screenshot of the Microsoft Entra ID sign-in logs with the Flagged for review filter selected.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-flagged-sign-ins/flagged-sign-in-admins.png)
 4. If needed, apply more filters to refine the event view.
 5. Select the event to review what happened.
 
 # [Find flagged events using Microsoft Graph](#tab/find-flagged-events-using-microsoft-graph)
-You can find flagged sign-ins using the Microsoft Graph API. For more information, see the [signIn resource type](/en-us/graph/api/resources/signin) Microsoft Graph documentation.
+You can find flagged sign-ins using the Microsoft Graph API. For more information, see the [signIn resource type](https://learn.microsoft.com/en-us/graph/api/resources/signin) Microsoft Graph documentation.
 
 Show all Flagged Sign-ins:
 

@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This tutorial walks you through creating a hybrid identity environment using Microsoft Entra Cloud Sync.
 
-![Diagram that shows the Microsoft Entra Cloud Sync flow.](../../../includes/governance/media/tutorial-single-forest/diagram-2.png)
+![Diagram that shows the Microsoft Entra Cloud Sync flow.](https://learn.microsoft.com/en-us/entra/includes/governance/media/tutorial-single-forest/diagram-2.png)
 
 You can use the environment you create in this tutorial for testing or for getting more familiar with cloud sync.
 
@@ -43,8 +43,8 @@ You can use the environment you create in this tutorial for testing or for getti
 
 ### In the Microsoft Entra admin center
 
-- Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out. These accounts should be created following the [emergency access account recommendations](/en-us/entra/identity/role-based-access-control/security-emergency-access).
-- Add one or more [custom domain names](../../../fundamentals/add-custom-domain) to your Microsoft Entra tenant. Your users can sign in with one of these domain names.
+- Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](../../role-based-access-control/permissions-reference.md#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out. These accounts should be created following the [emergency access account recommendations](../../role-based-access-control/security-emergency-access.md).
+- Add one or more [custom domain names](../../../fundamentals/add-custom-domain.md) to your Microsoft Entra tenant. Your users can sign in with one of these domain names.
 
 ### In your on-premises environment
 
@@ -66,41 +66,41 @@ You can use the environment you create in this tutorial for testing or for getti
 
 ## Install the Microsoft Entra provisioning agent
 
-If you're using the [Basic AD and Azure environment](tutorial-basic-ad-azure) tutorial, it would be DC1. To install the agent, follow these steps:
+If you're using the [Basic AD and Azure environment](tutorial-basic-ad-azure.md) tutorial, it would be DC1. To install the agent, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. On the left pane, select **Entra Connect**, and then select **Cloud Sync**.
 
-    [![Screenshot that shows the Get started screen.](../../../includes/media/entra-cloud-sync-how-to-install/new-ux-1.png)](../../../includes/media/entra-cloud-sync-how-to-install/new-ux-1.png#lightbox)
+    [![Screenshot that shows the Get started screen.](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/new-ux-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/new-ux-1.png#lightbox)
 3. On the left pane, select **Agents**.
 4. Select **Download on-premises agent**, and then select **Accept terms & download**.
 
-    [![Screenshot that shows downloading the agent.](../../../includes/media/entra-cloud-sync-how-to-install/new-ux-2.png)](../../../includes/media/entra-cloud-sync-how-to-install/new-ux-2.png#lightbox)
+    [![Screenshot that shows downloading the agent.](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/new-ux-2.png)](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/new-ux-2.png#lightbox)
 5. After you download the Microsoft Entra Connect Provisioning Agent Package, run the *AADConnectProvisioningAgentSetup.exe* installation file from your downloads folder.
 6. On the screen that opens, select the **I agree to the license terms and conditions** checkbox, and then select **Install**.
 
-    [![Screenshot that shows the Microsoft Entra Provisioning Agent Package licensing terms.](../../../includes/media/entra-cloud-sync-how-to-install/agree-license-terms.png)](../../../includes/media/entra-cloud-sync-how-to-install/agree-license-terms.png#lightbox)
+    [![Screenshot that shows the Microsoft Entra Provisioning Agent Package licensing terms.](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/agree-license-terms.png)](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/agree-license-terms.png#lightbox)
 7. After the installation finishes, the configuration wizard opens. Select **Next** to start the configuration.
 
-    [![Screenshot that shows the welcome screen.](../../../includes/media/entra-cloud-sync-how-to-install/welcome.png)](../../../includes/media/entra-cloud-sync-how-to-install/welcome.png#lightbox)
-8. Sign in with an account with at least the [Hybrid Identity administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator) role. If you have Internet Explorer enhanced security enabled, it blocks the sign-in. If so, close the installation, [disable Internet Explorer enhanced security](/en-us/troubleshoot/developer/browsers/security-privacy/enhanced-security-configuration-faq), and restart the Microsoft Entra Provisioning Agent Package installation.
+    [![Screenshot that shows the welcome screen.](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/welcome.png)](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/welcome.png#lightbox)
+8. Sign in with an account with at least the [Hybrid Identity administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role. If you have Internet Explorer enhanced security enabled, it blocks the sign-in. If so, close the installation, [disable Internet Explorer enhanced security](https://learn.microsoft.com/en-us/troubleshoot/developer/browsers/security-privacy/enhanced-security-configuration-faq), and restart the Microsoft Entra Provisioning Agent Package installation.
 
-    [![Screenshot that shows the Connect Microsoft Entra ID screen.](../../../includes/media/entra-cloud-sync-how-to-install/username.png)](../../../includes/media/entra-cloud-sync-how-to-install/username.png#lightbox)
+    [![Screenshot that shows the Connect Microsoft Entra ID screen.](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/username.png)](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/username.png#lightbox)
 9. On the **Configure Service Account** screen, select a group Managed Service Account (gMSA). This account is used to run the agent service. If a managed service account is already configured in your domain by another agent and you're installing a second agent, select **Create gMSA**. The system detects the existing account and adds the required permissions for the new agent to use the gMSA account. When you're prompted, choose one of two options:
 
     - **Create gMSA**: Let the agent create the **provAgentgMSA$** managed service account for you. The group managed service account (for example, `CONTOSO\provAgentgMSA$`) is created in the same Active Directory domain where the host server joined. To use this option, enter the Active Directory domain administrator credentials (recommended).
     - **Use custom gMSA**: Provide the name of the managed service account that you manually created for this task.
 
-    [![Screenshot that shows how to configure the group Managed Service Account.](../../../includes/media/entra-cloud-sync-how-to-install/cloud-sync-configure-service-account.png)](../../../includes/media/entra-cloud-sync-how-to-install/cloud-sync-configure-service-account.png#lightbox)
+    [![Screenshot that shows how to configure the group Managed Service Account.](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/cloud-sync-configure-service-account.png)](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/cloud-sync-configure-service-account.png#lightbox)
 10. To continue, select **Next**.
 11. On the **Connect Active Directory** screen, if your domain name appears under **Configured domains**, skip to the next step. Otherwise, enter your Active Directory domain name, and select **Add directory**.
 
-    [![Screenshot that shows configured domains.](../../../includes/media/entra-cloud-sync-how-to-install/cloud-sync-configured-domains.png)](../../../includes/media/entra-cloud-sync-how-to-install/cloud-sync-configured-domains.png#lightbox)
+    [![Screenshot that shows configured domains.](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/cloud-sync-configured-domains.png)](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/cloud-sync-configured-domains.png#lightbox)
 12. Sign in with your Active Directory domain administrator account. The domain administrator account shouldn't have an expired password. If the password is expired or changes during the agent installation, reconfigure the agent with the new credentials. This operation adds your on-premises directory. Select **OK**, and then select **Next** to continue.
 13. Select **Next** to continue.
 14. On the **Configuration complete** screen, select **Confirm**. This operation registers and restarts the agent.
 
-    [![Screenshot that shows the finish screen.](../../../includes/media/entra-cloud-sync-how-to-install/finish.png)](../../../includes/media/entra-cloud-sync-how-to-install/finish.png#lightbox)
+    [![Screenshot that shows the finish screen.](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/finish.png)](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/finish.png#lightbox)
 15. After the operation finishes, you see a notification that your agent configuration was successfully verified. Select **Exit**. If you still get the initial screen, select **Close**.
 
 ## Verify agent installation
@@ -111,10 +111,10 @@ Agent verification occurs in the Azure portal and on the local server that runs 
 
 To verify that Microsoft Entra ID registers the agent, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Select **Entra Connect**, and then select **Cloud Sync**.
 
-    [![Screenshot that shows the Get started screen.](../../../includes/media/entra-cloud-sync-how-to-install/new-ux-1.png)](../../../includes/media/entra-cloud-sync-how-to-install/new-ux-1.png#lightbox)
+    [![Screenshot that shows the Get started screen.](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/new-ux-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-install/new-ux-1.png#lightbox)
 3. On the **Cloud Sync** page, click **Agents** to see the agents that you installed. Verify that the agent appears and that the status is **active**.
 
 ### Verify the agent on the local server
@@ -125,7 +125,7 @@ To verify that the agent is running, follow these steps:
 2. Go to **Services**. You can also use *Start/Run/Services.msc* to get to it.
 3. Under **Services**, make sure that **Microsoft Azure AD Connect Agent Updater** and **Microsoft Azure AD Connect Provisioning Agent** are present and that the status is **Running**.
 
-    [![Screenshot that shows the Windows services.](../../../includes/media/entra-cloud-sync-how-to-verify-installation/windows-services.png)](../../../includes/media/entra-cloud-sync-how-to-verify-installation/windows-services.png#lightbox)
+    [![Screenshot that shows the Windows services.](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-verify-installation/windows-services.png)](https://learn.microsoft.com/en-us/entra/includes/media/entra-cloud-sync-how-to-verify-installation/windows-services.png#lightbox)
 
 ### Verify the provisioning agent version
 
@@ -139,21 +139,21 @@ To verify the version of the agent that's running, follow these steps:
 
 Use the following steps to configure and start the provisioning:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 
-    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
+    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
 
 1. Select **New configuration** &gt; **AD to Microsoft Entra ID sync**.
 2. Choose the domain that you want to sync, and select **Create**.
 
-For more information about how to configure Microsoft Entra Cloud Sync, see [Provision Active Directory to Microsoft Entra ID](/en-us/entra/identity/hybrid/cloud-sync/how-to-configure).
+For more information about how to configure Microsoft Entra Cloud Sync, see [Provision Active Directory to Microsoft Entra ID](how-to-configure.md).
 
 ## Verify users are created and synchronization is occurring
 
 You'll now verify that the users that you had in your on-premises directory that are in scope of synchronization have been synchronized and now exist in your Microsoft Entra tenant. The sync operation may take a few hours to complete. To verify users are synchronized, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Verify that you see the new users in your tenant
 
@@ -162,6 +162,6 @@ You'll now verify that the users that you had in your on-premises directory that
 1. Browse to https://myapps.microsoft.com
 2. Sign in with a user account that was created in your tenant. You'll need to sign in using the following format: (user@domain.onmicrosoft.com). Use the same password that the user uses to sign in on-premises.
 
-![Screenshot that shows the my apps portal with a signed in users.](../../../includes/governance/media/tutorial-single-forest/verify-1.png)
+![Screenshot that shows the my apps portal with a signed in users.](https://learn.microsoft.com/en-us/entra/includes/governance/media/tutorial-single-forest/verify-1.png)
 
 You've now successfully configured a hybrid identity environment using Microsoft Entra Cloud Sync.

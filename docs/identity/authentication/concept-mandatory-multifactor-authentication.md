@@ -39,7 +39,7 @@ At Microsoft, we're committed to providing our customers with the highest level 
 
 That's why, starting in 2024, we'll enforce mandatory MFA for all Azure sign-in attempts. For more background about this requirement, see our blog posts [Azure mandatory multifactor authentication: Phase 2 starting in October 2025](https://azure.microsoft.com/blog/azure-mandatory-multifactor-authentication-phase-2-starting-in-october-2025/) and [Announcing mandatory multifactor authentication for Azure sign-in](https://aka.ms/azuremfablogpost). This topic covers which applications and accounts are affected, how enforcement gets rolled out to tenants, and other common questions and answers.
 
-There's no change for users if your organization already enforces MFA for them, or if they sign in with stronger methods like passwordless or passkey (FIDO2). To verify that MFA is enabled, see [How to verify that users are set up for mandatory MFA](how-to-mandatory-multifactor-authentication).
+There's no change for users if your organization already enforces MFA for them, or if they sign in with stronger methods like passwordless or passkey (FIDO2). To verify that MFA is enabled, see [How to verify that users are set up for mandatory MFA](how-to-mandatory-multifactor-authentication.md).
 
 ## Scope of enforcement
 
@@ -61,7 +61,7 @@ Starting in October 2024, MFA is required for accounts that sign in to the Azure
 
 Starting October 1, 2025, MFA enforcement will gradually begin for accounts that sign in to Azure CLI, Azure PowerShell, Azure mobile app, IaC tools, and REST API endpoints to perform any Create, Update, or Delete operation. Read operations won't require MFA.
 
-Some customers may use a user account in Microsoft Entra ID as a service account. It's recommended to migrate these user-based service accounts to [secure cloud-based service accounts](/en-us/entra/architecture/secure-service-accounts) with [workload identities](../../workload-id/workload-identities-overview).
+Some customers may use a user account in Microsoft Entra ID as a service account. It's recommended to migrate these user-based service accounts to [secure cloud-based service accounts](../../architecture/secure-service-accounts.md) with [workload identities](../../workload-id/workload-identities-overview.md).
 
 ### Application IDs and URLs
 
@@ -69,15 +69,15 @@ The following table lists affected apps, app IDs, and URLs for Azure.
 
 | Application Name | App ID | Enforcement starts |
 | --- | --- | --- |
-| [Azure portal](/en-us/azure/azure-portal/) | c44b4083-3bb0-49c1-b47d-974e53cbdf3c | Second half of 2024 |
+| [Azure portal](https://learn.microsoft.com/en-us/azure/azure-portal/) | c44b4083-3bb0-49c1-b47d-974e53cbdf3c | Second half of 2024 |
 | [Microsoft Entra admin center](https://aka.ms/MSEntraPortal) | c44b4083-3bb0-49c1-b47d-974e53cbdf3c | Second half of 2024 |
 | [Microsoft Intune admin center](https://aka.ms/IntunePortal) | c44b4083-3bb0-49c1-b47d-974e53cbdf3c | Second half of 2024 |
-| [Azure command-line interface (Azure CLI)](/en-us/cli/azure/) | 04b07795-8ddb-461a-bbee-02f9e1bf7b46 | October 1, 2025 |
-| [Azure PowerShell](/en-us/powershell/azure/) | 1950a258-227b-4e31-a9cf-717495945fc2 | October 1, 2025 |
-| [Azure mobile app](/en-us/azure/azure-portal/mobile-app/overview) | 0c1307d4-29d6-4389-a11c-5cbe7f65d7fa | October 1, 2025 |
-| [Infrastructure as Code (IaC) tools](/en-us/devops/deliver/what-is-infrastructure-as-code) | Use Azure CLI or Azure PowerShell IDs | October 1, 2025 |
-| [REST API (Control Plane)](/en-us/azure/azure-resource-manager/management/control-plane-and-data-plane#control-plane) | N/A | October 1, 2025 |
-| [Azure SDK](/en-us/azure/developer/intro/azure-developer-create-resources#azure-sdk-and-rest-apis) | N/A | October 1, 2025 |
+| [Azure command-line interface (Azure CLI)](https://learn.microsoft.com/en-us/cli/azure/) | 04b07795-8ddb-461a-bbee-02f9e1bf7b46 | October 1, 2025 |
+| [Azure PowerShell](https://learn.microsoft.com/en-us/powershell/azure/) | 1950a258-227b-4e31-a9cf-717495945fc2 | October 1, 2025 |
+| [Azure mobile app](https://learn.microsoft.com/en-us/azure/azure-portal/mobile-app/overview) | 0c1307d4-29d6-4389-a11c-5cbe7f65d7fa | October 1, 2025 |
+| [Infrastructure as Code (IaC) tools](https://learn.microsoft.com/en-us/devops/deliver/what-is-infrastructure-as-code) | Use Azure CLI or Azure PowerShell IDs | October 1, 2025 |
+| [REST API (Control Plane)](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/control-plane-and-data-plane#control-plane) | N/A | October 1, 2025 |
+| [Azure SDK](https://learn.microsoft.com/en-us/azure/developer/intro/azure-developer-create-resources#azure-sdk-and-rest-apis) | N/A | October 1, 2025 |
 
 The following table lists affected apps and URLs for Microsoft 365.
 
@@ -91,19 +91,19 @@ The following table lists affected apps and URLs for Microsoft 365.
 
 All accounts that sign in to perform operations cited in the applications section must complete MFA when the enforcement begins. Users aren't required to use MFA if they access other applications, websites, or services hosted on Azure. Each application, website, or service owner listed earlier controls the authentication requirements for users.
 
-[Break glass or emergency access accounts](/en-us/entra/identity/role-based-access-control/security-emergency-access) are also required to sign in with MFA once enforcement begins. We recommend that you update these accounts to use [passkey (FIDO2)](how-to-authentication-passkeys-fido2) or configure [certificate-based authentication](how-to-certificate-based-authentication) for MFA. Both methods satisfy the MFA requirement.
+[Break glass or emergency access accounts](../role-based-access-control/security-emergency-access.md) are also required to sign in with MFA once enforcement begins. We recommend that you update these accounts to use [passkey (FIDO2)](how-to-authentication-passkeys-fido2.md) or configure [certificate-based authentication](how-to-certificate-based-authentication.md) for MFA. Both methods satisfy the MFA requirement.
 
-Workload identities, such as managed identities and service principals, aren't impacted by either phase of this MFA enforcement. If user identities are used to sign in as a service account to run automation (including scripts or other automated tasks), those user identities need to sign in with MFA once enforcement begins. User identities aren't recommended for automation. You should migrate those user identities to [workload identities](../../workload-id/workload-identities-overview).
+Workload identities, such as managed identities and service principals, aren't impacted by either phase of this MFA enforcement. If user identities are used to sign in as a service account to run automation (including scripts or other automated tasks), those user identities need to sign in with MFA once enforcement begins. User identities aren't recommended for automation. You should migrate those user identities to [workload identities](../../workload-id/workload-identities-overview.md).
 
 ### Client libraries
 
-The OAuth 2.0 Resource Owner Password Credentials (ROPC) token grant flow is incompatible with MFA. After MFA is enabled in your Microsoft Entra tenant, ROPC-based APIs used in your applications throw exceptions. For more information about how to migrate from ROPC-based APIs in [Microsoft Authentication Libraries (MSAL)](/en-us/entra/msal/), see [How to migrate away from ROPC](/en-us/entra/identity-platform/v2-oauth-ropc#how-to-migrate-away-from-ropc). For language-specific MSAL guidance, see the following tabs.
+The OAuth 2.0 Resource Owner Password Credentials (ROPC) token grant flow is incompatible with MFA. After MFA is enabled in your Microsoft Entra tenant, ROPC-based APIs used in your applications throw exceptions. For more information about how to migrate from ROPC-based APIs in [Microsoft Authentication Libraries (MSAL)](https://learn.microsoft.com/en-us/entra/msal/), see [How to migrate away from ROPC](../../identity-platform/v2-oauth-ropc.md#how-to-migrate-away-from-ropc). For language-specific MSAL guidance, see the following tabs.
 
 # [.NET](#tab/dotnet)
 Changes are required if you use the [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client) package and one of the following APIs in your application. The public client API is **deprecated**[as of the 4.74.0 release](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/main/CHANGELOG.md):
 
-- [IByUsernameAndPassword.AcquireTokenByUsernamePassword](/en-us/dotnet/api/microsoft.identity.client.ibyusernameandpassword.acquiretokenbyusernamepassword) (confidential client API)
-- [PublicClientApplication.AcquireTokenByUsernamePassword](/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.acquiretokenbyusernamepassword) (public client API) [deprecated]
+- [IByUsernameAndPassword.AcquireTokenByUsernamePassword](https://learn.microsoft.com/en-us/dotnet/api/microsoft.identity.client.ibyusernameandpassword.acquiretokenbyusernamepassword) (confidential client API)
+- [PublicClientApplication.AcquireTokenByUsernamePassword](https://learn.microsoft.com/en-us/dotnet/api/microsoft.identity.client.publicclientapplication.acquiretokenbyusernamepassword) (public client API) [deprecated]
 
 # [Go](#tab/go)
 Changes are required if you use the [microsoft-authentication-library-for-go](https://pkg.go.dev/github.com/AzureAD/microsoft-authentication-library-for-go) module and one of the following APIs in your application:
@@ -114,19 +114,19 @@ Changes are required if you use the [microsoft-authentication-library-for-go](ht
 # [Java](#tab/java)
 Changes are required if you use the [msal4j](https://central.sonatype.com/artifact/com.microsoft.azure/msal4j) package and the following API in your application:
 
-[PublicClientApplication.acquireToken(UserNamePasswordParameters parameters)](/en-us/java/api/com.microsoft.aad.msal4j.publicclientapplication#com-microsoft-aad-msal4j-publicclientapplication-acquiretoken%28com-microsoft-aad-msal4j-usernamepasswordparameters%29) [**deprecated** as of the `1.24.0` release]
+[PublicClientApplication.acquireToken(UserNamePasswordParameters parameters)](https://learn.microsoft.com/en-us/java/api/com.microsoft.aad.msal4j.publicclientapplication#com-microsoft-aad-msal4j-publicclientapplication-acquiretoken%28com-microsoft-aad-msal4j-usernamepasswordparameters%29) [**deprecated** as of the `1.24.0` release]
 
 # [Node.js](#tab/js)
 Changes are required if you use the [@azure/msal-node](https://www.npmjs.com/package/@azure/msal-node) package and one of the following APIs in your application. These APIs are [**deprecated** as of the `3.2.3` release](https://github.com/AzureAD/microsoft-authentication-library-for-js/blob/dev/lib/msal-node/CHANGELOG.md#323-1).
 
-- [ClientApplication.acquireTokenByUsernamePassword](/en-us/javascript/api/@azure/msal-node/confidentialclientapplication#@azure-msal-node-confidentialclientapplication-acquiretokenbyusernamepassword)
-- [IConfidentialClientApplication.acquireTokenByUsernamePassword](/en-us/javascript/api/@azure/msal-node/iconfidentialclientapplication#@azure-msal-node-iconfidentialclientapplication-acquiretokenbyusernamepassword)
-- [IPublicClientApplication.acquireTokenByUsernamePassword](/en-us/javascript/api/@azure/msal-node/ipublicclientapplication#@azure-msal-node-ipublicclientapplication-acquiretokenbyusernamepassword)
+- [ClientApplication.acquireTokenByUsernamePassword](https://learn.microsoft.com/en-us/javascript/api/@azure/msal-node/confidentialclientapplication#@azure-msal-node-confidentialclientapplication-acquiretokenbyusernamepassword)
+- [IConfidentialClientApplication.acquireTokenByUsernamePassword](https://learn.microsoft.com/en-us/javascript/api/@azure/msal-node/iconfidentialclientapplication#@azure-msal-node-iconfidentialclientapplication-acquiretokenbyusernamepassword)
+- [IPublicClientApplication.acquireTokenByUsernamePassword](https://learn.microsoft.com/en-us/javascript/api/@azure/msal-node/ipublicclientapplication#@azure-msal-node-ipublicclientapplication-acquiretokenbyusernamepassword)
 
 # [Python](#tab/python)
 Changes are required if you use the [msal](https://pypi.org/project/msal/) package and the following API in your application:
 
-[ClientApplication.acquire_token_by_username_password](/en-us/python/api/msal/msal.application.clientapplication#msal-application-clientapplication-acquire-token-by-username-password) [**deprecated** for the public client flow as of `1.35.0` release]
+[ClientApplication.acquire_token_by_username_password](https://learn.microsoft.com/en-us/python/api/msal/msal.application.clientapplication#msal-application-clientapplication-acquire-token-by-username-password) [**deprecated** for the public client flow as of `1.35.0` release]
 
 ---
 
@@ -135,7 +135,7 @@ The same general MSAL guidance applies to the Azure Identity libraries. The `Use
 # [.NET](#tab/dotnet)
 Changes are required if you use the [Azure.Identity](https://www.nuget.org/packages/Azure.Identity) package and do one of the following things in your application:
 
-- Use [DefaultAzureCredential](/en-us/dotnet/api/azure.identity.defaultazurecredential) or [EnvironmentCredential](/en-us/dotnet/api/azure.identity.environmentcredential)with the following two environment variables set:
+- Use [DefaultAzureCredential](https://learn.microsoft.com/en-us/dotnet/api/azure.identity.defaultazurecredential) or [EnvironmentCredential](https://learn.microsoft.com/en-us/dotnet/api/azure.identity.environmentcredential)with the following two environment variables set:
     - `AZURE_USERNAME`
     - `AZURE_PASSWORD`
 - Using `UsernamePasswordCredential` ([**deprecated** as of the `1.14.0-beta.2` release](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/CHANGELOG.md#1140-beta2-2025-03-11))
@@ -151,26 +151,26 @@ Changes are required if you use the [azidentity](https://pkg.go.dev/github.com/A
 # [Java](#tab/java)
 Changes are required if you use the [azure-identity](https://central.sonatype.com/artifact/com.azure/azure-identity) package and do one of the following things in your application:
 
-- Use [DefaultAzureCredential](/en-us/java/api/com.azure.identity.defaultazurecredential) or [EnvironmentCredential](/en-us/java/api/com.azure.identity.environmentcredential)with the following two environment variables set:
+- Use [DefaultAzureCredential](https://learn.microsoft.com/en-us/java/api/com.azure.identity.defaultazurecredential) or [EnvironmentCredential](https://learn.microsoft.com/en-us/java/api/com.azure.identity.environmentcredential)with the following two environment variables set:
     - `AZURE_USERNAME`
     - `AZURE_PASSWORD`
-- Using [UsernamePasswordCredential](/en-us/java/api/com.azure.identity.usernamepasswordcredential) ([**deprecated** as of the `1.16.0-beta.1` release](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/identity/azure-identity/CHANGELOG.md#1160-beta1-2025-03-13))
+- Using [UsernamePasswordCredential](https://learn.microsoft.com/en-us/java/api/com.azure.identity.usernamepasswordcredential) ([**deprecated** as of the `1.16.0-beta.1` release](https://github.com/Azure/azure-sdk-for-java/blob/main/sdk/identity/azure-identity/CHANGELOG.md#1160-beta1-2025-03-13))
 
 # [Node.js](#tab/js)
 Changes are required if you use the [@azure/identity](https://www.npmjs.com/package/@azure/identity) package and do one of the following things in your application:
 
-- Use [DefaultAzureCredential](/en-us/javascript/api/@azure/identity/defaultazurecredential) or [EnvironmentCredential](/en-us/javascript/api/@azure/identity/environmentcredential)with the following two environment variables set:
+- Use [DefaultAzureCredential](https://learn.microsoft.com/en-us/javascript/api/@azure/identity/defaultazurecredential) or [EnvironmentCredential](https://learn.microsoft.com/en-us/javascript/api/@azure/identity/environmentcredential)with the following two environment variables set:
     - `AZURE_USERNAME`
     - `AZURE_PASSWORD`
-- Using [UsernamePasswordCredential](/en-us/javascript/api/@azure/identity/usernamepasswordcredential) ([**deprecated** as of the `4.8.0` release](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/identity/identity/CHANGELOG.md#480-2025-03-11))
+- Using [UsernamePasswordCredential](https://learn.microsoft.com/en-us/javascript/api/@azure/identity/usernamepasswordcredential) ([**deprecated** as of the `4.8.0` release](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/identity/identity/CHANGELOG.md#480-2025-03-11))
 
 # [Python](#tab/python)
 Changes are required if you use the [azure-identity](https://pypi.org/project/azure-identity) package and do one of the following things in your application:
 
-- Use [DefaultAzureCredential](/en-us/python/api/azure-identity/azure.identity.defaultazurecredential) or [EnvironmentCredential](/en-us/python/api/azure-identity/azure.identity.environmentcredential)with the following two environment variables set:
+- Use [DefaultAzureCredential](https://learn.microsoft.com/en-us/python/api/azure-identity/azure.identity.defaultazurecredential) or [EnvironmentCredential](https://learn.microsoft.com/en-us/python/api/azure-identity/azure.identity.environmentcredential)with the following two environment variables set:
     - `AZURE_USERNAME`
     - `AZURE_PASSWORD`
-- Using [UsernamePasswordCredential](/en-us/python/api/azure-identity/azure.identity.usernamepasswordcredential) ([**deprecated** as of the `1.21.0` release](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/identity/azure-identity/CHANGELOG.md#1210-2025-03-11))
+- Using [UsernamePasswordCredential](https://learn.microsoft.com/en-us/python/api/azure-identity/azure.identity.usernamepasswordcredential) ([**deprecated** as of the `1.21.0` release](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/identity/azure-identity/CHANGELOG.md#1210-2025-03-11))
 
 ---
 
@@ -178,34 +178,34 @@ Changes are required if you use the [azure-identity](https://pypi.org/project/az
 
 We recommend that customers discover user accounts that are used as service accounts and begin to migrate them to workload identities. Migration often requires updating scripts and automation processes to use workload identities.
 
-Review [How to verify that users are set up for mandatory MFA](how-to-mandatory-multifactor-authentication) to identify all user accounts, including user accounts being used as service accounts, that sign in to the applications.
+Review [How to verify that users are set up for mandatory MFA](how-to-mandatory-multifactor-authentication.md) to identify all user accounts, including user accounts being used as service accounts, that sign in to the applications.
 
 For more information about how to migrate from user-based service accounts to workload identities for authentication with these applications, see:
 
-- [Sign in to Azure with a managed identity using the Azure CLI](/en-us/cli/azure/authenticate-azure-cli-managed-identity)
-- [Sign in to Azure with a service principal using the Azure CLI](/en-us/cli/azure/authenticate-azure-cli-service-principal)
-- [Sign in to Azure PowerShell non-interactively for automation scenarios](/en-us/powershell/azure/authenticate-noninteractive) includes guidance for both managed identity and service principal use cases
+- [Sign in to Azure with a managed identity using the Azure CLI](https://learn.microsoft.com/en-us/cli/azure/authenticate-azure-cli-managed-identity)
+- [Sign in to Azure with a service principal using the Azure CLI](https://learn.microsoft.com/en-us/cli/azure/authenticate-azure-cli-service-principal)
+- [Sign in to Azure PowerShell non-interactively for automation scenarios](https://learn.microsoft.com/en-us/powershell/azure/authenticate-noninteractive) includes guidance for both managed identity and service principal use cases
 
-Some customers apply Conditional Access policies to user-based service accounts. You can reclaim the user-based license, and add a [workload identities](../../workload-id/workload-identities-overview) license to apply [Conditional Access for workload identities](../conditional-access/workload-identity).
+Some customers apply Conditional Access policies to user-based service accounts. You can reclaim the user-based license, and add a [workload identities](../../workload-id/workload-identities-overview.md) license to apply [Conditional Access for workload identities](../conditional-access/workload-identity.md).
 
 ## Migrate federated Identity Provider to external MFA
 
 Support for external MFA solutions is available with [external MFA](https://aka.ms/EAMAdminDocs), and can be used to meet the MFA requirement. The legacy Conditional Access custom controls preview doesn't satisfy the MFA requirement. You should migrate to external MFA to use an external solution with Microsoft Entra ID.
 
-If you're using a federated Identity Provider (IdP), such as Active Directory Federation Services, and your MFA provider is integrated directly with this federated IdP, the federated IdP must be configured to send an MFA claim. For more information, see [Expected inbound assertions for Microsoft Entra MFA](how-to-mfa-expected-inbound-assertions).
+If you're using a federated Identity Provider (IdP), such as Active Directory Federation Services, and your MFA provider is integrated directly with this federated IdP, the federated IdP must be configured to send an MFA claim. For more information, see [Expected inbound assertions for Microsoft Entra MFA](how-to-mfa-expected-inbound-assertions.md).
 
 ## Prepare for mandatory MFA enforcement
 
-To prepare for MFA enforcement, configure a [Conditional Access policy](how-to-mandatory-multifactor-authentication#verify-mfa-is-enabled-for-microsoft-entra-id-p1-or-microsoft-entra-id-p2-license) that requires users to sign in with MFA. If you configured exceptions or exclusions in the policy, they no longer apply. If you have more restrictive Conditional Access policies that target Azure and require stronger authentication, such as phishing-resistant MFA, they remain enforced.
+To prepare for MFA enforcement, configure a [Conditional Access policy](how-to-mandatory-multifactor-authentication.md#verify-mfa-is-enabled-for-microsoft-entra-id-p1-or-microsoft-entra-id-p2-license) that requires users to sign in with MFA. If you configured exceptions or exclusions in the policy, they no longer apply. If you have more restrictive Conditional Access policies that target Azure and require stronger authentication, such as phishing-resistant MFA, they remain enforced.
 
-Conditional Access requires a Microsoft Entra ID P1 or P2 license. If you can't use Conditional Access, enable [security defaults](../../fundamentals/security-defaults).
+Conditional Access requires a Microsoft Entra ID P1 or P2 license. If you can't use Conditional Access, enable [security defaults](../../fundamentals/security-defaults.md).
 
-You can self-enforce MFA by using built-in definitions in Azure Policy. To learn more and follow a step-by-step overview to apply these policy assignments in your environment, see [Tutorial: Apply MFA self-enforcement through Azure Policy](/en-us/azure/governance/policy/tutorials/mfa-enforcement). Azure Policy supports both the `Audit` effect (which reports noncompliance in policy compliance results) and the `Deny` effect, which blocks noncompliant requests.
+You can self-enforce MFA by using built-in definitions in Azure Policy. To learn more and follow a step-by-step overview to apply these policy assignments in your environment, see [Tutorial: Apply MFA self-enforcement through Azure Policy](https://learn.microsoft.com/en-us/azure/governance/policy/tutorials/mfa-enforcement). Azure Policy supports both the `Audit` effect (which reports noncompliance in policy compliance results) and the `Deny` effect, which blocks noncompliant requests.
 
 For the best compatibility experience, ensure users in your tenant are using Azure CLI version 2.76 and Azure PowerShell version 14.3 or later. Otherwise, you can expect to see error messages as explained in these topics:
 
-- [Troubleshoot MFA errors in Azure PowerShell](/en-us/powershell/azure/troubleshooting#troubleshooting-multifactor-authentication-mfa)
-- [Troubleshoot MFA errors in Azure CLI](/en-us/cli/azure/use-azure-cli-successfully-troubleshooting#troubleshooting-multifactor-authentication-mfa)
+- [Troubleshoot MFA errors in Azure PowerShell](https://learn.microsoft.com/en-us/powershell/azure/troubleshooting#troubleshooting-multifactor-authentication-mfa)
+- [Troubleshoot MFA errors in Azure CLI](https://learn.microsoft.com/en-us/cli/azure/use-azure-cli-successfully-troubleshooting#troubleshooting-multifactor-authentication-mfa)
 
 Note
 
@@ -229,7 +229,7 @@ Note
 
 If you postponed the start of Phase 1, the start of Phase 2 is also postponed to the same date. You can choose a later start date for Phase 2.
 
-![Screenshot of how to postpone mandatory MFA for phase two.](media/concept-mandatory-multifactor-authentication/postpone-phase-two.png)
+![Screenshot of how to postpone mandatory MFA for phase two.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-mandatory-multifactor-authentication/postpone-phase-two.png)
 
 ## Confirm mandatory MFA enforcement
 
@@ -237,23 +237,23 @@ If you postponed the start of Phase 1, the start of Phase 2 is also postponed to
 
 To confirm that Phase 1 mandatory MFA is enforced for your tenant:
 
-1. Sign in to the [Azure portal](https://portal.azure.com) as a [Global Administrator](../role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Azure portal](https://portal.azure.com) as a [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator).
 2. Browse to https://aka.ms/managemfaforazure.
 3. Verify that the **Multifactor authentication (Phase 1)** page shows a banner that confirms enforcement began for your tenant.
 
-    ![Screenshot of the Multifactor authentication Phase 1 page in the Azure portal, showing that MFA is enforced for all users in the directory.](media/concept-mandatory-multifactor-authentication/phase-1-confirm.png)
+    ![Screenshot of the Multifactor authentication Phase 1 page in the Azure portal, showing that MFA is enforced for all users in the directory.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-mandatory-multifactor-authentication/phase-1-confirm.png)
 
 ### Confirm Phase 2 enforcement
 
 To confirm that Phase 2 mandatory MFA is enforced for your tenant:
 
-1. Sign in to the [Azure portal](https://portal.azure.com) as a [Global Administrator](../role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Azure portal](https://portal.azure.com) as a [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator).
 2. Browse to https://aka.ms/postponePhase2MFA.
 3. Verify that the **Multifactor authentication (Phase 2)** page shows a banner that confirms enforcement began for your tenant.
 
-    ![Screenshot of the Multifactor authentication Phase 2 page in the Azure portal, showing that MFA enforcement began on or after February 20, 2026.](media/concept-mandatory-multifactor-authentication/phase-2-confirm.png)
+    ![Screenshot of the Multifactor authentication Phase 2 page in the Azure portal, showing that MFA enforcement began on or after February 20, 2026.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-mandatory-multifactor-authentication/phase-2-confirm.png)
 
-Microsoft Entra ID [sign-in logs](../monitoring-health/concept-sign-ins) show the application that enforced MFA as the source of the MFA requirement.
+Microsoft Entra ID [sign-in logs](../monitoring-health/concept-sign-ins.md) show the application that enforced MFA as the source of the MFA requirement.
 
 ## FAQs
 
@@ -263,11 +263,11 @@ Microsoft Entra ID [sign-in logs](../monitoring-health/concept-sign-ins) show th
 
 **Question**: How can I understand the impact of MFA enforcement without Conditional Access?
 
-**Answer**: If your Microsoft Entra ID license doesn't include Conditional Access, you can use Azure Policy to understand how MFA enforcement impacts your tenant. During system enforcement, Microsoft deploys the [Azure Policy](/en-us/azure/governance/policy/tutorials/mfa-enforcement) to your tenant. You can follow those steps to deploy the same Azure policy yourself at any time. You can deploy the policy in Audit mode, and then convert to Enforcement mode. You can choose the date to apply this policy in your tenant while you are in Enforcement mode. Then when Microsoft enforces MFA, there's no further impact to your tenant.
+**Answer**: If your Microsoft Entra ID license doesn't include Conditional Access, you can use Azure Policy to understand how MFA enforcement impacts your tenant. During system enforcement, Microsoft deploys the [Azure Policy](https://learn.microsoft.com/en-us/azure/governance/policy/tutorials/mfa-enforcement) to your tenant. You can follow those steps to deploy the same Azure policy yourself at any time. You can deploy the policy in Audit mode, and then convert to Enforcement mode. You can choose the date to apply this policy in your tenant while you are in Enforcement mode. Then when Microsoft enforces MFA, there's no further impact to your tenant.
 
 **Question**: Are there any exceptions for specific accounts?
 
-**Answer**: The system enforcement applies to all user accounts, regardless if they are a student account, break-glass account, an administrator account with activated or eligible roles, or any [user exclusions](../conditional-access/policy-all-users-mfa-strength#user-exclusions) that are enabled for them. Each of these account types can perform resource management actions in Azure, posing the same security risk if they are compromised.
+**Answer**: The system enforcement applies to all user accounts, regardless if they are a student account, break-glass account, an administrator account with activated or eligible roles, or any [user exclusions](../conditional-access/policy-all-users-mfa-strength.md#user-exclusions) that are enabled for them. Each of these account types can perform resource management actions in Azure, posing the same security risk if they are compromised.
 
 **Question**: Are Microsoft Graph APIs under the scope for Phase 2 enforcement?
 
@@ -295,7 +295,7 @@ Microsoft Entra ID [sign-in logs](../monitoring-health/concept-sign-ins) show th
 
 **Question**: How can we comply if we enforce MFA by using another identity provider or MFA solution, and we don't enforce by using Microsoft Entra MFA?
 
-**Answer**: Third-party MFA can be integrated directly with Microsoft Entra ID. For more information, see [Microsoft Entra multifactor authentication external method provider reference](concept-authentication-external-method-provider). Microsoft Entra ID can be optionally configured with a federated identity provider. If so, the identity provider solution needs to be configured properly to send the `multipleauthn` claim to Microsoft Entra ID. For more information, see [Satisfy Microsoft Entra ID multifactor authentication (MFA) controls with MFA claims from a federated IdP](how-to-mfa-expected-inbound-assertions).
+**Answer**: Third-party MFA can be integrated directly with Microsoft Entra ID. For more information, see [Microsoft Entra multifactor authentication external method provider reference](concept-authentication-external-method-provider.md). Microsoft Entra ID can be optionally configured with a federated identity provider. If so, the identity provider solution needs to be configured properly to send the `multipleauthn` claim to Microsoft Entra ID. For more information, see [Satisfy Microsoft Entra ID multifactor authentication (MFA) controls with MFA claims from a federated IdP](how-to-mfa-expected-inbound-assertions.md).
 
 **Question**: Will mandatory MFA impact my ability to sync with Microsoft Entra Connect or Microsoft Entra Cloud Sync?
 
@@ -309,7 +309,7 @@ An option to postpone the enforcement start date is available for customers. Glo
 
 **Question**: Can I test MFA before Azure enforces the policy to ensure nothing breaks?
 
-**Answer**: Yes, you can [test your MFA](tutorial-enable-azure-mfa#test-microsoft-entra-multifactor-authentication) through the manual setup process for MFA. We encourage you to set this up and test. If you use Conditional Access to enforce MFA, you can use Conditional Access templates to test your policy. For more information, see [Require multifactor authentication for admins accessing Microsoft admin portals](../conditional-access/policy-old-require-mfa-admin-portals). If you run a free edition of Microsoft Entra ID, you can enable [security defaults](../../fundamentals/security-defaults).
+**Answer**: Yes, you can [test your MFA](tutorial-enable-azure-mfa.md#test-microsoft-entra-multifactor-authentication) through the manual setup process for MFA. We encourage you to set this up and test. If you use Conditional Access to enforce MFA, you can use Conditional Access templates to test your policy. For more information, see [Require multifactor authentication for admins accessing Microsoft admin portals](../conditional-access/policy-old-require-mfa-admin-portals.md). If you run a free edition of Microsoft Entra ID, you can enable [security defaults](../../fundamentals/security-defaults.md).
 
 **Question**: What if I already have MFA enabled, what happens next?
 
@@ -317,11 +317,11 @@ An option to postpone the enforcement start date is available for customers. Glo
 
 **Question**: How can I review MFA activity in Microsoft Entra ID?
 
-**Answer**: To review details about when a user is prompted to sign in with MFA, use the Microsoft Entra sign-in logs. For more information, see [Sign-in event details for Microsoft Entra multifactor authentication](howto-mfa-reporting).
+**Answer**: To review details about when a user is prompted to sign in with MFA, use the Microsoft Entra sign-in logs. For more information, see [Sign-in event details for Microsoft Entra multifactor authentication](howto-mfa-reporting.md).
 
 **Question**: What if I have a "break glass" scenario?
 
-**Answer**: We recommend updating these accounts to use [passkey (FIDO2)](how-to-authentication-passkeys-fido2) or configure [certificate-based authentication](how-to-certificate-based-authentication) for MFA. Both methods satisfy the MFA requirement.
+**Answer**: We recommend updating these accounts to use [passkey (FIDO2)](how-to-authentication-passkeys-fido2.md) or configure [certificate-based authentication](how-to-certificate-based-authentication.md) for MFA. Both methods satisfy the MFA requirement.
 
 **Question**: What if I don't receive an email about enabling MFA before it was enforced, and then I get locked-out. How should I resolve it?
 

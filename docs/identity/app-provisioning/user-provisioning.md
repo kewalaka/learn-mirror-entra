@@ -37,26 +37,26 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 In Microsoft Entra ID, the term *app provisioning* refers to automatically creating user identities and roles for applications.
 
-![Diagram that shows provisioning scenarios.](../../id-governance/media/what-is-provisioning/provisioning.png)
+![Diagram that shows provisioning scenarios.](https://learn.microsoft.com/en-us/entra/id-governance/media/what-is-provisioning/provisioning.png)
 
-Microsoft Entra application provisioning refers to automatically creating user identities and roles in the applications that users need access to. In addition to creating user identities, automatic provisioning includes the maintenance and removal of user identities as status or roles change. Common scenarios include provisioning a Microsoft Entra user into SaaS applications like [Dropbox](../saas-apps/dropboxforbusiness-provisioning-tutorial), [Salesforce](../saas-apps/salesforce-provisioning-tutorial), [ServiceNow](../saas-apps/servicenow-provisioning-tutorial), and many more.
+Microsoft Entra application provisioning refers to automatically creating user identities and roles in the applications that users need access to. In addition to creating user identities, automatic provisioning includes the maintenance and removal of user identities as status or roles change. Common scenarios include provisioning a Microsoft Entra user into SaaS applications like [Dropbox](../saas-apps/dropboxforbusiness-provisioning-tutorial.md), [Salesforce](../saas-apps/salesforce-provisioning-tutorial.md), [ServiceNow](../saas-apps/servicenow-provisioning-tutorial.md), and many more.
 
 Microsoft Entra ID also supports provisioning users into applications hosted on-premises or in a virtual machine, without having to open up any firewalls. The table below provides a mapping of protocols to connectors supported.
 
 | Protocol | Connector |
 | --- | --- |
-| SCIM | [SCIM - SaaS](use-scim-to-provision-users-and-groups)[SCIM - On-premises / Private network](on-premises-scim-provisioning) |
-| LDAP | [LDAP](on-premises-ldap-connector-configure) |
-| SQL | [SQL](tutorial-ecma-sql-connector) |
-| REST | [Web Services](on-premises-web-services-connector) |
-| SOAP | [Web Services](on-premises-web-services-connector) |
-| Flat-file | [PowerShell](on-premises-powershell-connector) |
-| Custom | [Custom ECMA connectors](on-premises-custom-connector)[Connectors and gateways built by partners](partner-driven-integrations) |
+| SCIM | [SCIM - SaaS](use-scim-to-provision-users-and-groups.md)[SCIM - On-premises / Private network](on-premises-scim-provisioning.md) |
+| LDAP | [LDAP](on-premises-ldap-connector-configure.md) |
+| SQL | [SQL](tutorial-ecma-sql-connector.md) |
+| REST | [Web Services](on-premises-web-services-connector.md) |
+| SOAP | [Web Services](on-premises-web-services-connector.md) |
+| Flat-file | [PowerShell](on-premises-powershell-connector.md) |
+| Custom | [Custom ECMA connectors](on-premises-custom-connector.md)[Connectors and gateways built by partners](partner-driven-integrations.md) |
 
 - **Automate provisioning**: Automatically create new accounts in the right systems for new people when they join your team or organization.
 - **Automate deprovisioning**: Automatically deactivate accounts in the right systems when people leave the team or organization.
 - **Synchronize data between systems**: Keep the identities in apps and systems up to date based on changes in the directory or human resources system.
-- **Discover accounts:**[Discover existing](how-to-account-discovery) existing users in your application, including local or orphan accounts.
+- **Discover accounts:**[Discover existing](how-to-account-discovery.md) existing users in your application, including local or orphan accounts.
 - **Provision groups**: Provision groups to applications that support them.
 - **Govern access**: Monitor and audit users provisioned in applications.
 - **Seamlessly deploy in brown field scenarios**: Match existing identities between systems and allow for easy integration, even when users already exist in the target system.
@@ -69,14 +69,14 @@ To help automate provisioning and deprovisioning, apps expose proprietary user a
 
 To address these challenges, the System for Cross-domain Identity Management (SCIM) specification provides a common user schema to help users move into, out of, and around apps. SCIM is becoming the de facto standard for provisioning and, when used with federation standards like Security Assertions Markup Language (SAML) or OpenID Connect (OIDC), provides administrators an end-to-end standards-based solution for access management.
 
-For detailed guidance on developing a SCIM endpoint to automate the provisioning and deprovisioning of users and groups to an application, see [Build a SCIM endpoint and configure user provisioning](use-scim-to-provision-users-and-groups). Many applications integrate directly with Microsoft Entra ID. Some examples include Slack, Azure Databricks, and Snowflake. For these apps, skip the developer documentation and use the tutorials provided in [Tutorials for integrating SaaS applications with Microsoft Entra ID](../saas-apps/tutorial-list).
+For detailed guidance on developing a SCIM endpoint to automate the provisioning and deprovisioning of users and groups to an application, see [Build a SCIM endpoint and configure user provisioning](use-scim-to-provision-users-and-groups.md). Many applications integrate directly with Microsoft Entra ID. Some examples include Slack, Azure Databricks, and Snowflake. For these apps, skip the developer documentation and use the tutorials provided in [Tutorials for integrating SaaS applications with Microsoft Entra ID](../saas-apps/tutorial-list.md).
 
 ## Manual vs. automatic provisioning
 
 Applications in the Microsoft Entra gallery support one of two provisioning modes:
 
 - **Manual** provisioning means there's no automatic Microsoft Entra provisioning connector for the app yet. You must create them manually. Examples are adding users directly into the app's administrative portal or uploading a spreadsheet with user account detail. Consult the documentation provided by the app, or contact the app developer to determine what mechanisms are available.
-- **Automatic** means that a Microsoft Entra provisioning connector is available this application. Follow the setup tutorial specific to setting up provisioning for the application. Find the app tutorials at [Tutorials for integrating SaaS applications with Microsoft Entra ID](../saas-apps/tutorial-list).
+- **Automatic** means that a Microsoft Entra provisioning connector is available this application. Follow the setup tutorial specific to setting up provisioning for the application. Find the app tutorials at [Tutorials for integrating SaaS applications with Microsoft Entra ID](../saas-apps/tutorial-list.md).
 
 The provisioning mode supported by an application is also visible on the **Provisioning** tab after you've added the application to your enterprise apps.
 
@@ -98,17 +98,17 @@ Microsoft Entra user provisioning can help address these challenges. To learn mo
 
 Microsoft Entra features preintegrated support for many popular SaaS apps and human resources systems, and generic support for apps that implement specific parts of the [SCIM 2.0 standard](https://techcommunity.microsoft.com/blog/microsoftsecurityandcompliance/provisioning-with-scim-%e2%80%93-getting-started/880010).
 
-- **Preintegrated applications (gallery SaaS apps)**: You can find all applications for which Microsoft Entra ID supports a preintegrated provisioning connector in [Tutorials for integrating SaaS applications with Microsoft Entra ID](../saas-apps/tutorial-list). The preintegrated applications listed in the gallery generally use SCIM 2.0-based user management APIs for provisioning.
+- **Preintegrated applications (gallery SaaS apps)**: You can find all applications for which Microsoft Entra ID supports a preintegrated provisioning connector in [Tutorials for integrating SaaS applications with Microsoft Entra ID](../saas-apps/tutorial-list.md). The preintegrated applications listed in the gallery generally use SCIM 2.0-based user management APIs for provisioning.
 
-    ![Image that shows logos for DropBox, Salesforce, and others.](media/user-provisioning/gallery-app-logos.png)
+    ![Image that shows logos for DropBox, Salesforce, and others.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/user-provisioning/gallery-app-logos.png)
 
-    To request a new application for provisioning, see [Submit a request to publish your application in Microsoft Entra application gallery](../enterprise-apps/v2-howto-app-gallery-listing). For a user provisioning request, we require the application to have a SCIM-compliant endpoint. Request that the application vendor follows the SCIM standard so we can onboard the app to our platform quickly.
-- **Applications that support SCIM 2.0**: For information on how to generically connect applications that implement SCIM 2.0-based user management APIs, see [Build a SCIM endpoint and configure user provisioning](use-scim-to-provision-users-and-groups).
-- **Applications that use an existing directory or database, or provide a provisioning interface**: See tutorials for how to provision to [LDAP](on-premises-ldap-connector-configure) directory, a [SQL](tutorial-ecma-sql-connector) database, have a [REST or SOAP](on-premises-web-services-connector) interface, or can be reached through [PowerShell](on-premises-powershell-connector), a [custom ECMA connector](on-premises-custom-connector) or [connectors and gateways built by partners](partner-driven-integrations).
+    To request a new application for provisioning, see [Submit a request to publish your application in Microsoft Entra application gallery](../enterprise-apps/v2-howto-app-gallery-listing.md). For a user provisioning request, we require the application to have a SCIM-compliant endpoint. Request that the application vendor follows the SCIM standard so we can onboard the app to our platform quickly.
+- **Applications that support SCIM 2.0**: For information on how to generically connect applications that implement SCIM 2.0-based user management APIs, see [Build a SCIM endpoint and configure user provisioning](use-scim-to-provision-users-and-groups.md).
+- **Applications that use an existing directory or database, or provide a provisioning interface**: See tutorials for how to provision to [LDAP](on-premises-ldap-connector-configure.md) directory, a [SQL](tutorial-ecma-sql-connector.md) database, have a [REST or SOAP](on-premises-web-services-connector.md) interface, or can be reached through [PowerShell](on-premises-powershell-connector.md), a [custom ECMA connector](on-premises-custom-connector.md) or [connectors and gateways built by partners](partner-driven-integrations.md).
 - **Applications that support Just-in-time provisioning via SAML**.
 
 ## How do I set up automatic provisioning to an application?
 
-For preintegrated applications listed in the gallery, use existing step-by-step guidance to set up automatic provisioning, see [Tutorials for integrating SaaS applications with Microsoft Entra ID](../saas-apps/tutorial-list). The following video shows you how to set up automatic user provisioning for SalesForce.
+For preintegrated applications listed in the gallery, use existing step-by-step guidance to set up automatic provisioning, see [Tutorials for integrating SaaS applications with Microsoft Entra ID](../saas-apps/tutorial-list.md). The following video shows you how to set up automatic user provisioning for SalesForce.
 
-For other applications that support SCIM 2.0, follow the steps in [Build a SCIM endpoint and configure user provisioning](use-scim-to-provision-users-and-groups).
+For other applications that support SCIM 2.0, follow the steps in [Build a SCIM endpoint and configure user provisioning](use-scim-to-provision-users-and-groups.md).

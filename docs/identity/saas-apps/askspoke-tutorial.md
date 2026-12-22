@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - askSpoke single sign-on (SSO) enabled subscription.
 
@@ -59,7 +59,7 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 - askSpoke supports **SP and IDP** initiated SSO.
 - askSpoke supports **Just In Time** user provisioning.
-- askSpoke supports [Automated user provisioning](askspoke-provisioning-tutorial).
+- askSpoke supports [Automated user provisioning](askspoke-provisioning-tutorial.md).
 
 Note
 
@@ -69,12 +69,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of askSpoke into Microsoft Entra ID, you need to add askSpoke from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **askSpoke** in the search box.
 4. Select **askSpoke** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for askSpoke
 
@@ -93,12 +93,12 @@ To configure and test Microsoft Entra SSO with askSpoke, perform the following s
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **askSpoke** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, enter the values for the following fields:
 
     In the **Reply URL** text box, type a URL using the following pattern: `https://<SUBDOMAIN>.askspoke.com/saml/callback`
@@ -111,7 +111,7 @@ Follow these steps to enable Microsoft Entra SSO.
     In the **Sign-on URL** text box, type the URL: `https://askspoke.com/login`
 7. askSpoke application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 8. In addition to above, askSpoke application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -120,27 +120,27 @@ Follow these steps to enable Microsoft Entra SSO.
     | lastName | user.surname |
 9. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 10. On the **Set up askSpoke** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure askSpoke SSO
 
 1. In a different web browser window, sign into askSpoke website as an administrator.
 2. Select **Settings** tab from the left navigation pane.
 
-    ![askSpoke settings tab](media/askspoke-tutorial/configure-1.png)
+    ![askSpoke settings tab](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/askspoke-tutorial/configure-1.png)
 3. Scroll down to **SSO** and select **Connect**.
 
-    ![askSpoke connect](media/askspoke-tutorial/configure-2.png)
+    ![askSpoke connect](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/askspoke-tutorial/configure-2.png)
 4. On the **Enable SAML & SCIM** section, perform the following steps:
 
-    ![askSpoke Enable SAML &amp; SCIM section](media/askspoke-tutorial/configure-3.png)
+    ![askSpoke Enable SAML &amp; SCIM section](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/askspoke-tutorial/configure-3.png)
 
     1. In the **Sign-on URL** textbox, paste **Login URL** value, which you copied previously.
     2. In the **Issuer** textbox, paste **Microsoft Entra Identifier** value, which you copied previously.
@@ -152,7 +152,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
 In this section, a user called B.Simon is created in askSpoke. askSpoke supports just-in-time provisioning, which is enabled by default. There's no action item for you in this section. If a user doesn't already exist in askSpoke, a new one is created when you attempt to access askSpoke.
 
-askSpoke also supports automatic user provisioning, you can find more details [here](askspoke-provisioning-tutorial) on how to configure automatic user provisioning.
+askSpoke also supports automatic user provisioning, you can find more details [here](askspoke-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 
@@ -167,4 +167,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, and you should be automatically signed in to the askspoke for which you set up the SSO.
 
-You can also use Microsoft My Apps to test the application in any mode. When you select the askspoke tile in the My Apps, if configured in SP mode you would be redirected to the application sign-on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the askspoke for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+You can also use Microsoft My Apps to test the application in any mode. When you select the askspoke tile in the My Apps, if configured in SP mode you would be redirected to the application sign-on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the askspoke for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

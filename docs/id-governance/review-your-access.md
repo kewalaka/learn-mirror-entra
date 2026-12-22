@@ -49,20 +49,20 @@ There could be delays in receiving email and in some cases it could take up to 2
 
 1. Look for an email from Microsoft that asks you to review access. Here's an example email to review your access to a group.
 
-    ![Example email from Microsoft to review your access to a group](media/review-your-access/access-review-email.png)
+    ![Example email from Microsoft to review your access to a group](https://learn.microsoft.com/en-us/entra/id-governance/media/review-your-access/access-review-email.png)
 2. Select the **Review access** link to open the access review.
 
 If you don't have the email, you can find your pending access reviews by following these steps.
 
 1. Sign in to the My Apps portal at https://myapps.microsoft.com.
 
-    ![My Apps portal listing apps you have permissions to](media/review-your-access/myapps-access-panel.png)
+    ![My Apps portal listing apps you have permissions to](https://learn.microsoft.com/en-us/entra/id-governance/media/review-your-access/myapps-access-panel.png)
 2. In the upper-right corner of the page, select the user symbol, which displays your name and default organization. If more than one organization is listed, select the organization that requested an access review.
 3. On the right side of the page, select the **Access reviews** tile to see a list of the pending access reviews.
 
     If the tile isn't visible, there are no access reviews to perform for that organization and no action is needed at this time.
 
-    ![Pending access reviews list for your apps and groups](media/review-your-access/access-reviews-list.png)
+    ![Pending access reviews list for your apps and groups](https://learn.microsoft.com/en-us/entra/id-governance/media/review-your-access/access-reviews-list.png)
 4. Select the **Begin review** link for the access review you want to perform.
 
 ### Perform the access review
@@ -71,13 +71,13 @@ Once you have opened the access review, you can see your access.
 
 1. Review your access and decide whether you still need access.
 
-    If the request is to review access for others, the page looks different. For more information, see [Review access to groups or applications](perform-access-review).
+    If the request is to review access for others, the page looks different. For more information, see [Review access to groups or applications](perform-access-review.md).
 
-    ![Screenshot that shows an open access review asking whether you still need access to a group.](media/review-your-access/perform-access-review.png)
+    ![Screenshot that shows an open access review asking whether you still need access to a group.](https://learn.microsoft.com/en-us/entra/id-governance/media/review-your-access/perform-access-review.png)
 2. Select **Yes** to keep your access or select **No** to remove your access.
 3. If you select **Yes**, you might need to specify a justification in the **Reason** box.
 
-    ![Screenshot that shows a completed access review that asks whether you still need access to a group, with &quot;Yes&quot; selected.](media/review-your-access/perform-access-review-submit.png)
+    ![Screenshot that shows a completed access review that asks whether you still need access to a group, with &quot;Yes&quot; selected.](https://learn.microsoft.com/en-us/entra/id-governance/media/review-your-access/perform-access-review-submit.png)
 4. Select **Submit**.
 
     Your selection is submitted and you're returned to the My Apps portal.
@@ -96,7 +96,7 @@ You can try the new experience with the updated user interface in My Access a co
 
 1. Sign in to the My Apps portal at https://myapps.microsoft.com.
 
-    ![My Apps portal listing apps you have permissions to](media/review-your-access/myapps-access-panel.png)
+    ![My Apps portal listing apps you have permissions to](https://learn.microsoft.com/en-us/entra/id-governance/media/review-your-access/myapps-access-panel.png)
 2. Select the **Access reviews** tile to see a list of pending access reviews.
 
     Note
@@ -104,7 +104,7 @@ You can try the new experience with the updated user interface in My Access a co
     If the **Access reviews** tile isn't visible, there are no access reviews to perform for that organization and no action is needed at this time.
 3. Select on **Try it!** in the banner at the top of the page to go to the new My Access experience.
 
-    ![Pending access reviews list for apps and groups with the new experience available banner displayed during the preview](media/review-your-access/banner-your-access.png)
+    ![Pending access reviews list for apps and groups with the new experience available banner displayed during the preview](https://learn.microsoft.com/en-us/entra/id-governance/media/review-your-access/banner-your-access.png)
 4. Continue in the section **Perform the access review**.
 
 ### Email
@@ -115,7 +115,7 @@ There could be delays in receiving email and in some cases it could take up to 2
 
 1. Look for an email from Microsoft asking you to review access. You can see an example email message below:
 
-![Example email from Microsoft to review access to a group](media/review-your-access/access-review-email-preview.png)
+![Example email from Microsoft to review access to a group](https://learn.microsoft.com/en-us/entra/id-governance/media/review-your-access/access-review-email-preview.png)
 
 1. Select the **Review access** link to open the access review.
 2. Continue in the section **Perform the access review**.
@@ -131,7 +131,7 @@ You can also view your pending access reviews by using your browser to open My A
 1. Sign in to the My Access at https://myaccess.microsoft.com/
 2. Select **Access reviews** from the menu on the left side bar to see a list of pending access reviews assigned to you.
 
-    ![access reviews in the menu](media/review-your-access/access-review-menu.png)
+    ![access reviews in the menu](https://learn.microsoft.com/en-us/entra/id-governance/media/review-your-access/access-review-menu.png)
 
 ### Perform the access review
 
@@ -143,16 +143,16 @@ You can also view your pending access reviews by using your browser to open My A
     - **Progress** The number of users reviewed over the total number of users part of this access review.
 2. Select on the name of an Access review to get started.
 
-    ![Pending access reviews list for apps and groups](media/review-your-access/access-reviews-list-preview.png)
+    ![Pending access reviews list for apps and groups](https://learn.microsoft.com/en-us/entra/id-governance/media/review-your-access/access-reviews-list-preview.png)
 3. Review your access and decide whether you still need access.
 
-    If the request is to review access for others, the page looks different. For more information, see [Review access to groups or applications](perform-access-review).
+    If the request is to review access for others, the page looks different. For more information, see [Review access to groups or applications](perform-access-review.md).
 
-    ![Open access review asking whether you still need access to a group](media/review-your-access/review-access-preview.png)
+    ![Open access review asking whether you still need access to a group](https://learn.microsoft.com/en-us/entra/id-governance/media/review-your-access/review-access-preview.png)
 4. Select **Yes** to keep your access or select **No** to remove your access.
 5. If you select **Yes**, you might need to specify a justification in the **Reason** box.
 
-    ![Completed access review asking whether you still need access to a group](media/review-your-access/review-access-yes-preview.png)
+    ![Completed access review asking whether you still need access to a group](https://learn.microsoft.com/en-us/entra/id-governance/media/review-your-access/review-access-yes-preview.png)
 6. Select **Submit**.
 
     Your selection is submitted and you're returned to the My Access page.

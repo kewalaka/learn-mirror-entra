@@ -95,7 +95,7 @@ Previously, when registering an application using the [Microsoft Entra app regis
 
 Registering an application in a directory, instead of only associating it with a personal account, has various benefits. These include:
 
-- Applications registered in a directory have more features available to them, such as the ability to add more than one owner to the app, and the ability to [publisher verify](publisher-verification-overview) the app.
+- Applications registered in a directory have more features available to them, such as the ability to add more than one owner to the app, and the ability to [publisher verify](publisher-verification-overview.md) the app.
 - The application is located in the same place as other Microsoft resources the developer uses, such as Azure resources.
 - The application receives improved resiliency benefits.
 
@@ -111,11 +111,11 @@ This won't affect any existing applications, including existing applications tha
 
 **Protocol impacted**: RemoteConnect
 
-RemoteConnect is a cross-device flow that is used for Microsoft Authentication Broker and Microsoft Intune related scenarios involving [Primary Refresh Tokens](../identity/devices/concept-primary-refresh-token). To help prevent phishing attacks, the RemoteConnect flow is receiving updated UX language to call out that the remote device (the device which initiated the flow) will be able to access any applications used by your organization upon successful completion of the flow.
+RemoteConnect is a cross-device flow that is used for Microsoft Authentication Broker and Microsoft Intune related scenarios involving [Primary Refresh Tokens](../identity/devices/concept-primary-refresh-token.md). To help prevent phishing attacks, the RemoteConnect flow is receiving updated UX language to call out that the remote device (the device which initiated the flow) will be able to access any applications used by your organization upon successful completion of the flow.
 
 The prompt that appears will look something like this:
 
-![Screenshot of updated Remote Connect prompt that reads 'You will be signed in on a remote device or service, allowing you to access any apps used by your organization'.](media/breaking-changes/remote-connect-prompt.png)
+![Screenshot of updated Remote Connect prompt that reads 'You will be signed in on a remote device or service, allowing you to access any apps used by your organization'.](https://learn.microsoft.com/en-us/entra/identity-platform/media/breaking-changes/remote-connect-prompt.png)
 
 ## June 2023
 
@@ -173,7 +173,7 @@ As a reminder, your application code and scripts shouldn't make decisions based 
 
 Today, when a user is sent to AD FS to authenticate, they'll be silently signed into any account that already has a session with AD FS. The silent sign-in occurs even if the user intended to sign into a different user account. To reduce the frequency of this incorrect sign-in occurring, starting in December Microsoft Entra ID will send the `prompt=login` parameter to AD FS if the Web Account Manager in Windows provides Microsoft Entra ID a `login_hint` during sign-in, which indicates a specific user is desired for sign-in.
 
-When the above requirements are met (WAM is used to send the user to Microsoft Entra ID to sign in, a `login_hint` is included, and the [AD FS instance for the user's domain supports `prompt=login`](/en-us/windows-server/identity/ad-fs/operations/ad-fs-prompt-login)) the user won't be silently signed in, and instead asked to provide a username to continue signing into AD FS. If they wish to sign into their existing AD FS session, they can select the "Continue as current user" option displayed below the login prompt. Otherwise, they can continue with the username that they intend to sign in with.
+When the above requirements are met (WAM is used to send the user to Microsoft Entra ID to sign in, a `login_hint` is included, and the [AD FS instance for the user's domain supports `prompt=login`](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/ad-fs-prompt-login)) the user won't be silently signed in, and instead asked to provide a username to continue signing into AD FS. If they wish to sign into their existing AD FS session, they can select the "Continue as current user" option displayed below the login prompt. Otherwise, they can continue with the username that they intend to sign in with.
 
 This change will be rolled out in December 2021 over the course of several weeks. It doesn't change sign in behavior for:
 
@@ -189,7 +189,7 @@ This change will be rolled out in December 2021 over the course of several weeks
 
 **Endpoints impacted**: v2.0 and v1.0
 
-**Protocol impacted**: All user flows for apps [requiring user assignment](../identity/enterprise-apps/what-is-access-management#requiring-user-assignment-for-an-app)
+**Protocol impacted**: All user flows for apps [requiring user assignment](../identity/enterprise-apps/what-is-access-management.md#requiring-user-assignment-for-an-app)
 
 **Change**
 
@@ -197,7 +197,7 @@ Error 50105 (the current designation) is emitted when an unassigned user attempt
 
 The error scenario has been updated, so that during non-interactive authentication (where `prompt=none` is used to hide UX), the app will be instructed to perform interactive authentication using an `interaction_required` error response. In the subsequent interactive authentication, Microsoft Entra ID will now hold the user and show an error message directly, preventing a loop from occurring.
 
-As a reminder, your application code shouldn't make decisions based on error code strings like `AADSTS50105`. Instead, [follow our error-handling guidance](reference-error-codes#handling-error-codes-in-your-application) and use the [standardized authentication responses](https://openid.net/specs/openid-connect-core-1_0.html#AuthError) like `interaction_required` and `login_required` found in the standard `error` field in the response. The other response fields are intended for consumption only by humans troubleshooting their issues.
+As a reminder, your application code shouldn't make decisions based on error code strings like `AADSTS50105`. Instead, [follow our error-handling guidance](reference-error-codes.md#handling-error-codes-in-your-application) and use the [standardized authentication responses](https://openid.net/specs/openid-connect-core-1_0.html#AuthError) like `interaction_required` and `login_required` found in the standard `error` field in the response. The other response fields are intended for consumption only by humans troubleshooting their issues.
 
 You can review the current text of the 50105 error and more on the error lookup service: `https://login.microsoftonline.com/error?code=50105`.
 
@@ -211,7 +211,7 @@ You can review the current text of the 50105 error and more on the error lookup 
 
 **Change**
 
-For single tenant applications, adding or updating the AppId URI validates that the domain in the HTTPS scheme URI is listed in the verified domain list in the customer tenant or that the value uses the default scheme (`api://{appId}`) provided by Microsoft Entra ID. This could prevent applications from adding an AppId URI if the domain isn't in the verified domain list or the value doesn't use the default scheme. To find more information on verified domains, refer to the [custom domains documentation](../fundamentals/add-custom-domain).
+For single tenant applications, adding or updating the AppId URI validates that the domain in the HTTPS scheme URI is listed in the verified domain list in the customer tenant or that the value uses the default scheme (`api://{appId}`) provided by Microsoft Entra ID. This could prevent applications from adding an AppId URI if the domain isn't in the verified domain list or the value doesn't use the default scheme. To find more information on verified domains, refer to the [custom domains documentation](../fundamentals/add-custom-domain.md).
 
 The change doesn't affect existing applications using unverified domains in their AppID URI. It validates only new applications or when an existing application updates an identifier URI or adds a new one to the identifierUri collection. The new restrictions apply only to URIs added to an app's identifierUris collection after October 15, 2021. AppId URIs already in an application's identifierUris collection when the restriction takes effect on October 15, 2021 will continue to function even if you add new URIs to that collection.
 
@@ -235,7 +235,7 @@ The following API and HTTP scheme-based application ID URI formats are supported
 - *&lt;string&gt;* - The string value for the host or the api path segment.
 - *&lt;tenantId&gt;* - A GUID generated by Azure to represent the tenant within Azure.
 - *&lt;tenantInitialDomain&gt;* - *&lt;tenantInitialDomain&gt;.onmicrosoft.com*, where *&lt;tenantInitialDomain&gt;* is the initial domain name the tenant creator specified at tenant creation.
-- *&lt;verifiedCustomDomain&gt;* - A [verified custom domain](../fundamentals/add-custom-domain) configured for your Microsoft Entra tenant.
+- *&lt;verifiedCustomDomain&gt;* - A [verified custom domain](../fundamentals/add-custom-domain.md) configured for your Microsoft Entra tenant.
 
 Note
 
@@ -261,7 +261,7 @@ While it is safe to remove the identifierUris for app registrations within the c
 
 **Endpoints impacted**: v2.0
 
-**Protocol impacted**: All flows using [dynamic consent](permissions-consent-overview#user-consent)
+**Protocol impacted**: All flows using [dynamic consent](permissions-consent-overview.md#user-consent)
 
 Applications using dynamic consent today are given all the permissions they have consent for, even if they weren't requested by name in the `scope` parameter. An app requesting only `user.read` but with consent to `files.read` can be forced to pass the Conditional Access requirement assigned for `files.read`, for example.
 
@@ -287,13 +287,13 @@ If the app then makes one last request for any of the three scopes (say, `scope=
 
 **Endpoints impacted**: v2.0 and v1.0
 
-**Protocol impacted**: The [device code flow](v2-oauth2-device-code)
+**Protocol impacted**: The [device code flow](v2-oauth2-device-code.md)
 
 To help prevent phishing attacks, the device code flow now includes a prompt that validates the user is signing into the app they expect.
 
 The prompt that appears looks like this:
 
-![New prompt, reading 'Are you trying to sign in to the Azure CLI?'](media/breaking-changes/device-code-flow-prompt.png)
+![New prompt, reading 'Are you trying to sign in to the Azure CLI?'](https://learn.microsoft.com/en-us/entra/identity-platform/media/breaking-changes/device-code-flow-prompt.png)
 
 ## May 2020
 
@@ -319,7 +319,7 @@ Microsoft Entra ID will no longer double-encode this parameter, allowing apps to
 
 On 1 June 2018, the official Microsoft Entra Authority for Azure Government changed from `https://login-us.microsoftonline.com` to `https://login.microsoftonline.us`. This change also applied to Microsoft 365 GCC High and DoD, which Azure Government Microsoft Entra ID also services. If you own an application within a US Government tenant, you must update your application to sign users in on the `.us` endpoint.
 
-On May 5, 2020, Microsoft Entra ID will begin enforcing the endpoint change, blocking government users from signing into apps hosted in US Government tenants using the public endpoint (`microsoftonline.com`). Impacted apps will begin seeing an error `AADSTS900439` - `USGClientNotSupportedOnPublicEndpoint`. This error indicates that the app is attempting to sign in a US Government user on the public cloud endpoint. If your app is in a public cloud tenant and intended to support US Government users, you'll need to [update your app to support them explicitly](authentication-national-cloud). This may require creating a new app registration in the US Government cloud.
+On May 5, 2020, Microsoft Entra ID will begin enforcing the endpoint change, blocking government users from signing into apps hosted in US Government tenants using the public endpoint (`microsoftonline.com`). Impacted apps will begin seeing an error `AADSTS900439` - `USGClientNotSupportedOnPublicEndpoint`. This error indicates that the app is attempting to sign in a US Government user on the public cloud endpoint. If your app is in a public cloud tenant and intended to support US Government users, you'll need to [update your app to support them explicitly](authentication-national-cloud.md). This may require creating a new app registration in the US Government cloud.
 
 Enforcement of this change will be done using a gradual rollout based on how frequently users from the US Government cloud sign in to the application - apps signing in US Government users infrequently will see enforcement first, and apps frequently used by US Government users will be last to have enforcement applied. We expect enforcement to be complete across all apps in June 2020.
 
@@ -353,7 +353,7 @@ The user is unable to log in because their password exceeds the permitted maximu
 
 **Endpoints impacted**: Both v1.0 and v2.0
 
-**Protocol impacted**: OAuth and OIDC flows that use `response_type=query` - this covers the [authorization code flow](v2-oauth2-auth-code-flow) in some cases, and the [implicit flow](v2-oauth2-implicit-grant-flow).
+**Protocol impacted**: OAuth and OIDC flows that use `response_type=query` - this covers the [authorization code flow](v2-oauth2-auth-code-flow.md) in some cases, and the [implicit flow](v2-oauth2-implicit-grant-flow.md).
 
 When an authentication response is sent from *login.microsoftonline.com* to an application via HTTP redirect, the service will append an empty fragment to the reply URL. This prevents a class of redirect attacks by ensuring that the browser wipes out any existing fragment in the authentication request. No apps should have a dependency on this behavior.
 
@@ -365,7 +365,7 @@ When an authentication response is sent from *login.microsoftonline.com* to an a
 
 **Endpoints impacted**: Both v1.0 and v2.0
 
-**Protocol impacted**: Anywhere POST is used ([client credentials](v2-oauth2-client-creds-grant-flow), [authorization code redemption](v2-oauth2-auth-code-flow), [ROPC](v2-oauth-ropc), [OBO](v2-oauth2-on-behalf-of-flow), and [refresh token redemption](v2-oauth2-auth-code-flow#refresh-the-access-token))
+**Protocol impacted**: Anywhere POST is used ([client credentials](v2-oauth2-client-creds-grant-flow.md), [authorization code redemption](v2-oauth2-auth-code-flow.md), [ROPC](v2-oauth-ropc.md), [OBO](v2-oauth2-on-behalf-of-flow.md), and [refresh token redemption](v2-oauth2-auth-code-flow.md#refresh-the-access-token))
 
 Beginning the week of September 2, 2019, authentication requests that use the POST method will be validated using stricter HTTP standards. Specifically, spaces and double-quotes (") will no longer be removed from request form values. These changes aren't expected to break any existing clients, and will ensure that requests sent to Microsoft Entra ID are reliably handled every time. In the future (see above) we plan to additionally reject duplicate parameters and ignore the BOM within requests.
 
@@ -379,7 +379,7 @@ Today, `?e=    "f"&g=h` is parsed identically as `?e=f&g=h` - so `e` == `f`. Wit
 
 **Effective date**: July 26, 2019
 
-**Endpoints impacted**: Both v1.0 and [v2.0](v2-oauth2-client-creds-grant-flow)
+**Endpoints impacted**: Both v1.0 and [v2.0](v2-oauth2-client-creds-grant-flow.md)
 
 **Protocol impacted**: Client Credentials (app-only tokens)
 
@@ -445,13 +445,13 @@ All apps should handle `invalid_grant` by showing an interactive prompt, rather 
 
 **Endpoints impacted**: Both v1.0 and v2.0
 
-**Protocol impacted**: [Code flow](v2-oauth2-auth-code-flow)
+**Protocol impacted**: [Code flow](v2-oauth2-auth-code-flow.md)
 
 Starting on November 15, 2018, Microsoft Entra ID will stop accepting previously used authentication codes for apps. This security change helps to bring Microsoft Entra ID in line with the OAuth specification and will be enforced on both the v1 and v2 endpoints.
 
 If your app reuses authorization codes to get tokens for multiple resources, we recommend that you use the code to get a refresh token, and then use that refresh token to acquire additional tokens for other resources. Authorization codes can only be used once, but refresh tokens can be used multiple times across multiple resources. Any new app that attempts to reuse an authentication code during the OAuth code flow will get an invalid\_grant error.
 
-For more information about refresh tokens, see [Refreshing the access tokens](v2-oauth2-auth-code-flow#refresh-the-access-token). If using MSAL, this is handled for you by the library - replace the second instance of `AcquireTokenByAuthorizationCodeAsync` with `AcquireTokenSilentAsync`.
+For more information about refresh tokens, see [Refreshing the access tokens](v2-oauth2-auth-code-flow.md#refresh-the-access-token). If using MSAL, this is handled for you by the library - replace the second instance of `AcquireTokenByAuthorizationCodeAsync` with `AcquireTokenSilentAsync`.
 
 ## May 2018
 
@@ -461,7 +461,7 @@ For more information about refresh tokens, see [Refreshing the access tokens](v2
 
 **Endpoints impacted**: Both v1.0 and v2.0
 
-**Protocols impacted**: Implicit flow and [on-behalf-of flow](v2-oauth2-on-behalf-of-flow)
+**Protocols impacted**: Implicit flow and [on-behalf-of flow](v2-oauth2-on-behalf-of-flow.md)
 
 After May 1, 2018, id\_tokens can't be used as the assertion in an OBO flow for new applications. Access tokens should be used instead to secure APIs, even between a client and middle tier of the same application. Apps registered before May 1, 2018 will continue to work and be able to exchange id\_tokens for an access token; however, this pattern isn't considered a best practice.
 

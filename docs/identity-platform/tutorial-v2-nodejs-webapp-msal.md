@@ -51,7 +51,7 @@ Follow the steps in this tutorial to:
 
 ## Register the application
 
-First, complete the steps in [Register an application with the Microsoft identity platform](quickstart-register-app) to register your app.
+First, complete the steps in [Register an application with the Microsoft identity platform](quickstart-register-app.md) to register your app.
 
 Use the following settings for your app registration:
 
@@ -138,7 +138,7 @@ Fill in these details with the values you obtain from Azure app registration por
 
 - `Enter_the_Cloud_Instance_Id_Here`: The Azure cloud instance in which your application is registered.
     - For the main (or *global*) Azure cloud, enter `https://login.microsoftonline.com/` (include the trailing forward-slash).
-    - For **national** clouds (for example, China), you can find appropriate values in [National clouds](authentication-national-cloud).
+    - For **national** clouds (for example, China), you can find appropriate values in [National clouds](authentication-national-cloud.md).
 - `Enter_the_Tenant_Info_here`should be one of the following parameters:
     - If your application supports *accounts in this organizational directory*, replace this value with the **Tenant ID** or **Tenant name**. For example, `contoso.microsoft.com`.
     - If your application supports *accounts in any organizational directory*, replace this value with `organizations`.
@@ -149,7 +149,7 @@ Fill in these details with the values you obtain from Azure app registration por
 
 Warning
 
-Any plaintext secret in source code poses an increased security risk. This article uses a plaintext client secret for simplicity only. Use [certificate credentials](certificate-credentials) instead of client secrets in your confidential client applications, especially those apps you intend to deploy to production.
+Any plaintext secret in source code poses an increased security risk. This article uses a plaintext client secret for simplicity only. Use [certificate credentials](certificate-credentials.md) instead of client secrets in your confidential client applications, especially those apps you intend to deploy to production.
 
 - `Enter_the_Graph_Endpoint_Here`: The Microsoft Graph API cloud instance that your app will call. For the main (global) Microsoft Graph API service, enter `https://graph.microsoft.com/` (include the trailing forward-slash).
 - `Enter_the_Express_Session_Secret_Here` the secret used to sign the Express session cookie. Choose a random string of characters to replace this string with, such as your client secret.
@@ -762,32 +762,32 @@ You've completed creation of the application and are now ready to test the app's
 
 1. Open a browser window and navigate to `http://localhost:3000`. You should see a welcome page:
 
-![Web app welcome page displaying](media/tutorial-v2-nodejs-webapp-msal/welcome-screen.png)
+![Web app welcome page displaying](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-v2-nodejs-webapp-msal/welcome-screen.png)
 
 1. Select **Sign in** link. You should see the Microsoft Entra sign-in screen:
 
-![Microsoft Entra sign-in screen displaying](media/tutorial-v2-nodejs-webapp-msal/sign-in-screen.png)
+![Microsoft Entra sign-in screen displaying](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-v2-nodejs-webapp-msal/sign-in-screen.png)
 
 1. Once you enter your credentials, you should see a consent screen asking you to approve the permissions for the app.
 
-![Microsoft Entra consent screen displaying](media/tutorial-v2-nodejs-webapp-msal/consent-screen.png)
+![Microsoft Entra consent screen displaying](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-v2-nodejs-webapp-msal/consent-screen.png)
 
 1. Once you consent, you should be redirected back to application home page.
 
-![Web app welcome page after sign-in displaying](media/tutorial-v2-nodejs-webapp-msal/post-sign-in-screen.png)
+![Web app welcome page after sign-in displaying](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-v2-nodejs-webapp-msal/post-sign-in-screen.png)
 
 1. Select the **View ID Token** link for displaying the contents of the signed-in user's ID token.
 
-![User ID token screen displaying](media/tutorial-v2-nodejs-webapp-msal/id-token-screen.png)
+![User ID token screen displaying](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-v2-nodejs-webapp-msal/id-token-screen.png)
 
 1. Go back to the home page, and select the **Acquire an access token and call the Microsoft Graph API** link. Once you do, you should see the response from Microsoft Graph /me endpoint for the signed-in user.
 
-![Graph call screen displaying](media/tutorial-v2-nodejs-webapp-msal/graph-call-screen.png)
+![Graph call screen displaying](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-v2-nodejs-webapp-msal/graph-call-screen.png)
 
 1. Go back to the home page, and select the **Sign out** link. You should see the Microsoft Entra sign-out screen.
 
-![Microsoft Entra sign-out screen displaying](media/tutorial-v2-nodejs-webapp-msal/sign-out-screen.png)
+![Microsoft Entra sign-out screen displaying](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-v2-nodejs-webapp-msal/sign-out-screen.png)
 
 ## How the application works
 
-In this tutorial, you instantiated an MSAL Node [ConfidentialClientApplication](https://github.com/AzureAD/microsoft-authentication-library-for-js/blob/dev/lib/msal-node/docs/initialize-confidential-client-application.md) object by passing it a configuration object (*msalConfig*) that contains parameters obtained from your Microsoft Entra app registration on Azure portal. The web app you created uses the [OpenID Connect protocol](v2-protocols-oidc) to sign-in users and the [OAuth 2.0 authorization code flow](v2-oauth2-auth-code-flow) to obtain access tokens.
+In this tutorial, you instantiated an MSAL Node [ConfidentialClientApplication](https://github.com/AzureAD/microsoft-authentication-library-for-js/blob/dev/lib/msal-node/docs/initialize-confidential-client-application.md) object by passing it a configuration object (*msalConfig*) that contains parameters obtained from your Microsoft Entra app registration on Azure portal. The web app you created uses the [OpenID Connect protocol](v2-protocols-oidc.md) to sign-in users and the [OAuth 2.0 authorization code flow](v2-oauth2-auth-code-flow.md) to obtain access tokens.

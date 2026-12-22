@@ -52,26 +52,26 @@ If you’re unable to upgrade by the deadline, you can restore the impacted func
 
 To avoid any service impact, customers should be on the following version by April 7, 2027:
 
-Version [2.6.84.0](/en-us/entra/identity/hybrid/connect/reference-connect-version-history#26840) or higher.
+Version [2.6.84.0](reference-connect-version-history.md#26840) or higher.
 
 The Microsoft Entra Connect Sync .msi installation file for this version is exclusively available on Microsoft Entra Admin Center under [Microsoft Entra Connect](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted).
 
 Important
 
-Make sure you familiarize yourself with the [minimum requirements](/en-us/entra/identity/hybrid/connect/how-to-connect-install-prerequisites) for the versions, including but not limited to:
+Make sure you familiarize yourself with the [minimum requirements](how-to-connect-install-prerequisites.md) for the versions, including but not limited to:
 
 - [.NET framework of 4.7.2](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net472#:%7E:text=Downloads%20for%20building%20and%20running%20applications%20with%20.NET%20Framework%204.7.2)
-- [TLS1.2](/en-us/entra/identity/hybrid/connect/reference-connect-tls-enforcement)
+- [TLS1.2](reference-connect-tls-enforcement.md)
 
-To assist customers with the upgrade process, we occasionally auto upgrade customers where supported. If you would like to be auto upgraded, ensure you have the [auto upgrade feature](/en-us/entra/identity/hybrid/connect/how-to-connect-install-automatic-upgrade) configured. For [auto upgrade to work](/en-us/entra/identity/hybrid/connect/security-updates-pks), you should be on version [2.3.20.0](/en-us/entra/identity/hybrid/connect/reference-connect-version-history#23200) or higher.
+To assist customers with the upgrade process, we occasionally auto upgrade customers where supported. If you would like to be auto upgraded, ensure you have the [auto upgrade feature](how-to-connect-install-automatic-upgrade.md) configured. For [auto upgrade to work](security-updates-pks.md), you should be on version [2.3.20.0](reference-connect-version-history.md#23200) or higher.
 
 ## Consider moving to Microsoft Entra Cloud Sync
 
-If you're eligible, we recommend migrating from Microsoft Entra Connect Sync to Microsoft Entra Cloud Sync. Microsoft Entra Cloud Sync is the new sync client that works from the cloud and allows customers to set up and manage their sync preferences online. We recommend that you use Cloud Sync because we're introducing new features that improve the sync experiences through Cloud Sync. You can avoid future migrations by choosing Cloud Sync if that's the right option for you. Use the [supported sync scenarios comparison](../common-scenarios) to see if Cloud Sync is the right sync client for you.
+If you're eligible, we recommend migrating from Microsoft Entra Connect Sync to Microsoft Entra Cloud Sync. Microsoft Entra Cloud Sync is the new sync client that works from the cloud and allows customers to set up and manage their sync preferences online. We recommend that you use Cloud Sync because we're introducing new features that improve the sync experiences through Cloud Sync. You can avoid future migrations by choosing Cloud Sync if that's the right option for you. Use the [supported sync scenarios comparison](../common-scenarios.md) to see if Cloud Sync is the right sync client for you.
 
 See the following video to understand how Cloud sync provides value to your business.
 
-For more information, see [What is cloud sync?](/en-us/azure/active-directory/cloud-sync/what-is-cloud-sync)
+For more information, see [What is cloud sync?](https://learn.microsoft.com/en-us/azure/active-directory/cloud-sync/what-is-cloud-sync)
 
 ## Upgrading Microsoft Entra Connect Sync
 
@@ -79,5 +79,5 @@ If you aren't yet eligible to move to Cloud Sync, use this table for more inform
 
 | Title | Description |
 | --- | --- |
-| [Upgrading from a previous version](how-to-upgrade-previous-version) | Information on moving from one version of Microsoft Entra Connect to another |
-| [Information on deprecation](deprecated-azure-ad-connect) | Information on using a deprecated or unsupported version of Microsoft Entra Connect (some information is applicable to versions that are impacted by a service change) |
+| [Upgrading from a previous version](how-to-upgrade-previous-version.md) | Information on moving from one version of Microsoft Entra Connect to another |
+| [Information on deprecation](deprecated-azure-ad-connect.md) | Information on using a deprecated or unsupported version of Microsoft Entra Connect (some information is applicable to versions that are impacted by a service change) |

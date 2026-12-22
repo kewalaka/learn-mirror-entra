@@ -66,8 +66,8 @@ Tip
 
 ### Step 1: Confirm environment and prerequisites
 
-1. Validate your server meets the [minimum requirements](how-to-configure-connectors#windows-server) such as .NET and TLS versions.
-2. Confirm the server can access the [required outbound URLs](how-to-configure-connectors#allow-access-to-urls) on ports 80 and 443.
+1. Validate your server meets the [minimum requirements](how-to-configure-connectors.md#windows-server) such as .NET and TLS versions.
+2. Confirm the server can access the [required outbound URLs](how-to-configure-connectors.md#allow-access-to-urls) on ports 80 and 443.
 3. Confirm your connector server can reach the target private resource (for example, a file share or internal web app) and can resolve DNS for the target resource.
 
 Important
@@ -86,7 +86,7 @@ You need both components before proceeding: (1) a connector server and (2) at le
 8. Run the Connector Diagnostics to verify proper connectivity and function.
     - You can launch of the Connector Diagnostics from the system tray or directly from `C:/Program Files/Microsoft Entra Private Network Connector/ConnectorDiagnosticsTool.exe`.
 
-[![Screenshot of the Connector Diagnostics Health Check tab showing that all eight checks passed.](media/tutorial-private-access-connector-setup/connector-health-check.png)](media/tutorial-private-access-connector-setup/connector-health-check.png#lightbox)
+[![Screenshot of the Connector Diagnostics Health Check tab showing that all eight checks passed.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-private-access-connector-setup/connector-health-check.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-private-access-connector-setup/connector-health-check.png#lightbox)
 
 ### Step 3: Verify connector registration in the Microsoft Entra admin center
 
@@ -118,7 +118,7 @@ Note
 
 Private Network Connectors support multi-geo configuration which allows traffic to be routed using the Microsoft Entra SSE backend that is regionally closer to the application. If you do not specify a Country/Region for the connector group it will use the tenant default which could impact network performance. Note that Quick Access does not support multi-geo and is always routed to the same regional backend as the tenant.
 
-![Diagram that illustrates how Multi-Geo support routes traffic with Microsoft Entra private network connectors.](media/tutorial-private-access-connector-setup/multi-geo-connector-routing.png)
+![Diagram that illustrates how Multi-Geo support routes traffic with Microsoft Entra private network connectors.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-private-access-connector-setup/multi-geo-connector-routing.png)
 
 ## What you learned
 

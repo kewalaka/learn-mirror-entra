@@ -41,7 +41,7 @@ In this article, you learn how to integrate DocuSign with Microsoft Entra ID. Wh
 - Enable automatic sign-in to DocuSign for your users through their Microsoft Entra accounts.
 - Manage your accounts in one central location: the Azure portal.
 
-DocuSign is available in the following [national cloud deployments](/en-us/graph/deployments).
+DocuSign is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A DocuSign subscription that's single sign-on (SSO) enabled.
 - Control over your domain DNS. This is needed to claim domain on DocuSign.
@@ -66,18 +66,18 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 - DocuSign supports service provider **SP** initiated SSO.
 - DocuSign supports **just-in-time** user provisioning.
-- DocuSign supports [automatic user provisioning](docusign-provisioning-tutorial).
+- DocuSign supports [automatic user provisioning](docusign-provisioning-tutorial.md).
 
 ## Add DocuSign from the gallery
 
 To configure the integration of DocuSign into Microsoft Entra ID, you must add DocuSign from the gallery to your list of managed SaaS apps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **DocuSign** in the search box.
 4. Select **DocuSign** from the results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for DocuSign
 
@@ -96,12 +96,12 @@ To configure and test Microsoft Entra SSO with DocuSign, perform the following s
 
 To enable Microsoft Entra SSO in the Azure portal, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **DocuSign** application integration page, find the **Manage** section, and then select **single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** textbox, type a URL using the following pattern:
@@ -127,36 +127,36 @@ To enable Microsoft Entra SSO in the Azure portal, follow these steps:
     These bracketed values are placeholders. Replace them with the values in the actual Identifier, Reply URL and Sign on URL. Reach out the Docusign support team to these values.
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)**. Select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. In the **Set up DocuSign** section, copy the appropriate URL (or URLs) based on your requirements.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure DocuSign SSO
 
 1. In a different web browser window, sign in to your up DocuSign company site as an administrator
 2. In the upper-left corner of the page, select the app launcher (9 dots), and then select **Admin**.
 
-    ![Screenshot of Go to Admin under Profile.](media/docusign-tutorial/docusign-admin.png)
+    ![Screenshot of Go to Admin under Profile.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/docusign-tutorial/docusign-admin.png)
 3. On your domain solutions page, select **Domains**.
 
-    ![Screenshot of Select_Domains.](media/docusign-tutorial/domains.png)
+    ![Screenshot of Select_Domains.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/docusign-tutorial/domains.png)
 4. In the **Domains** section, select **CLAIM DOMAIN**.
 
-    ![Screenshot of Claim_domain.](media/docusign-tutorial/claim-domain.png)
+    ![Screenshot of Claim_domain.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/docusign-tutorial/claim-domain.png)
 5. In the **Claim a Domain** dialog box, in the **Domain Name** box, type your company domain, and then select **CLAIM**. Make sure you verify the domain and that its status is active.
 
-    ![Screenshot of Claim a Domain/Domain Name dialog.](media/docusign-tutorial/claim-a-domain.png)
+    ![Screenshot of Claim a Domain/Domain Name dialog.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/docusign-tutorial/claim-a-domain.png)
 6. In the **Domains** section, select **Get Validation Token** of new domain added in the claim list.
 
-    ![Screenshot of pending_Identity_provider.](media/docusign-tutorial/pending-identity-provider.png)
+    ![Screenshot of pending_Identity_provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/docusign-tutorial/pending-identity-provider.png)
 7. Copy the **TXT Token**
 
-    ![Screenshot of TXT_token.](media/docusign-tutorial/token.png)
+    ![Screenshot of TXT_token.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/docusign-tutorial/token.png)
 8. Configure your DNS provider with the **TXT Token** by following these steps:
 
     a. Navigate to your domain's DNS record management page.
@@ -170,25 +170,25 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     e. TTL: Default or 1 hour / 3,600 seconds.
 9. In the left navigation, select **Identity Providers** in **ACCESS MANAGEMENT**.
 
-    ![Screenshot of Identity Providers option.](media/docusign-tutorial/identity-providers.png)
+    ![Screenshot of Identity Providers option.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/docusign-tutorial/identity-providers.png)
 10. In the **Identity Providers** section, select **ADD IDENTITY PROVIDER**.
 
-    ![Screenshot of Add Identity Provider option.](media/docusign-tutorial/add-identity-provider-option.png)
+    ![Screenshot of Add Identity Provider option.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/docusign-tutorial/add-identity-provider-option.png)
 11. On the **Identity Provider Settings** page, follow these steps:
 
     a. In the **Custom Name** box, type a unique name for your configuration. Don't use spaces.
 
-    ![Screenshot of name_Identity_provider.](media/docusign-tutorial/add-identity-providers.png)
+    ![Screenshot of name_Identity_provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/docusign-tutorial/add-identity-providers.png)
 
     b. In the **Identity Provider Issuer box**, paste the **Microsoft Entra Identifier** value, which you copied.
 
-    ![Screenshot of urls_Identity_provider.](media/docusign-tutorial/idp-urls.png)
+    ![Screenshot of urls_Identity_provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/docusign-tutorial/idp-urls.png)
 
     c. In the **Identity Provider Login URL** box, paste the **Login URL** value, which you copied from Azure portal.
 
     d. In the **Identity Provider Logout URL** box, paste the value of **Logout URL**, which you copied from Azure portal.
 
-    ![Screenshot of settings_Identity_provider.](media/docusign-tutorial/settings-identity-provider.png)
+    ![Screenshot of settings_Identity_provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/docusign-tutorial/settings-identity-provider.png)
 
     e. For **Send AuthN request by**, select **POST**.
 
@@ -196,11 +196,11 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
     g. In the **Custom Attribute Mapping** section, select **ADD NEW MAPPING**.
 
-    ![Screenshot of Custom Attribute Mapping UI.](media/docusign-tutorial/add-new-mapping.png)
+    ![Screenshot of Custom Attribute Mapping UI.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/docusign-tutorial/add-new-mapping.png)
 
     h. Choose the field you want to map to the Microsoft Entra claim. In this example, the **emailaddress** claim is mapped with the value of `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress`. That's the default claim name from Microsoft Entra ID for the email claim. Select **SAVE**.
 
-    ![Screenshot of Custom Attribute Mapping fields.](media/docusign-tutorial/email-address.png)
+    ![Screenshot of Custom Attribute Mapping fields.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/docusign-tutorial/email-address.png)
 
     Note
 
@@ -208,15 +208,15 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
     i. In the **Identity Provider Certificates** section, select **ADD CERTIFICATE**, upload the certificate you downloaded from Azure portal, and select **SAVE**.
 
-    ![Screenshot of Identity Provider Certificates/Add Certificate.](media/docusign-tutorial/certificates.png)
+    ![Screenshot of Identity Provider Certificates/Add Certificate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/docusign-tutorial/certificates.png)
 
     j. In the **Identity Providers** section, select **ACTIONS**, and then select **Endpoints**.
 
-    ![Screenshot of Identity Providers/Endpoints.](media/docusign-tutorial/identity-providers-endpoints.png)
+    ![Screenshot of Identity Providers/Endpoints.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/docusign-tutorial/identity-providers-endpoints.png)
 
     k. In the **View SAML 2.0 Endpoints** section of the DocuSign admin portal, follow these steps:
 
-    ![Screenshot of View SAML 2.0 Endpoints.](media/docusign-tutorial/saml-endpoints.png)
+    ![Screenshot of View SAML 2.0 Endpoints.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/docusign-tutorial/saml-endpoints.png)
 
     1. Copy the **Service Provider Issuer URL**, and then paste it into the **Identifier** box in **Basic SAML Configuration** section.
     2. Copy the **Service Provider Assertion Consumer Service URL**, and then paste it into the **Reply URL** box in **Basic SAML Configuration** section.

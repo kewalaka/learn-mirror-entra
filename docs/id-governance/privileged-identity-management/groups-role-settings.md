@@ -64,11 +64,11 @@ To open the settings for a group role:
 4. Select **Settings**.
 5. Select the role for which you need to configure role settings. The options are **Member** or **Owner**.
 
-    [![Screenshot that shows where to select the role for which you need to configure role settings.](media/pim-for-groups/pim-group-17.png)](media/pim-for-groups/pim-group-17.png#lightbox)
+    [![Screenshot that shows where to select the role for which you need to configure role settings.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-17.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-17.png#lightbox)
 6. Review current role settings.
 7. Select **Edit** to update role settings.
 
-    [![Screenshot that shows where to select Edit to update role settings.](media/pim-for-groups/pim-group-18.png)](media/pim-for-groups/pim-group-18.png#lightbox)
+    [![Screenshot that shows where to select Edit to update role settings.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-18.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-18.png#lightbox)
 8. Select **Update**.
 
 ## Role settings
@@ -83,13 +83,13 @@ Use the **Activation maximum duration** slider to set the maximum time, in hours
 
 You can require users who are eligible for a role to prove who they are by using the multifactor authentication feature in Microsoft Entra ID before they can activate. Multifactor authentication helps safeguard access to data and applications. It provides another layer of security by using a second form of authentication.
 
-Users might not be prompted for multifactor authentication if they authenticated with strong credentials or provided multifactor authentication earlier in this session. If your goal is to ensure that users have to provide authentication during activation, you can use [On activation, require Microsoft Entra Conditional Access authentication context](pim-how-to-change-default-settings#on-activation-require-azure-ad-conditional-access-authentication-context) together with [Authentication Strengths](../../identity/authentication/concept-authentication-strengths).
+Users might not be prompted for multifactor authentication if they authenticated with strong credentials or provided multifactor authentication earlier in this session. If your goal is to ensure that users have to provide authentication during activation, you can use [On activation, require Microsoft Entra Conditional Access authentication context](pim-how-to-change-default-settings.md#on-activation-require-azure-ad-conditional-access-authentication-context) together with [Authentication Strengths](../../identity/authentication/concept-authentication-strengths.md).
 
 Users are required to authenticate during activation by using methods different from the one they used to sign in to the machine. For example, if users sign in to the machine by using Windows Hello for Business, you can use **On activation, require Microsoft Entra Conditional Access authentication context** and **Authentication Strengths** to require users to do passwordless sign-in with Microsoft Authenticator when they activate the role.
 
 After the user provides passwordless sign-in with Microsoft Authenticator once in this example, they're able to do their next activation in this session without another authentication. Passwordless sign-in with Microsoft Authenticator is already part of their token.
 
-Enable the multifactor authentication feature in Microsoft Entra ID for all users. For more information, see [Plan a Microsoft Entra multifactor authentication deployment](../../identity/authentication/howto-mfa-getstarted).
+Enable the multifactor authentication feature in Microsoft Entra ID for all users. For more information, see [Plan a Microsoft Entra multifactor authentication deployment](../../identity/authentication/howto-mfa-getstarted.md).
 
 ### On activation, require Microsoft Entra Conditional Access authentication context
 
@@ -102,25 +102,25 @@ To enforce this requirement, you create Conditional Access authentication contex
     The scope of the Conditional Access policy should include all or eligible users for group membership/ownership. Don't create a Conditional Access policy scoped to authentication context and group at the same time. During activation, a user doesn't have group membership yet, so the Conditional Access policy wouldn't apply.
 2. Configure authentication context in PIM settings for the role.
 
-    [![Screenshot that shows the Edit role setting - Member page.](media/pim-for-groups/pim-group-21.png)](media/pim-for-groups/pim-group-21.png#lightbox)
+    [![Screenshot that shows the Edit role setting - Member page.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-21.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-21.png#lightbox)
 
 If PIM settings have **On activation, require Microsoft Entra Conditional Access authentication context** configured, Conditional Access policies define what conditions users must meet to satisfy the access requirements.
 
 This means that security principals with permissions to manage Conditional Access policies, such as Conditional Access Administrators or Security Administrators, can change requirements, remove them, or block eligible users from activating their group membership/ownership. Security principals that can manage Conditional Access policies should be considered highly privileged and protected accordingly.
 
-Create and enable a Conditional Access policy for the authentication context before the authentication context is configured in PIM settings. As a backup protection mechanism, if there are no Conditional Access policies in the tenant that target authentication context configured in PIM settings, during group membership/ownership activation, the multifactor authentication feature in Microsoft Entra ID is required as the [On activation, require multifactor authentication](groups-role-settings#on-activation-require-multifactor-authentication) setting would be set.
+Create and enable a Conditional Access policy for the authentication context before the authentication context is configured in PIM settings. As a backup protection mechanism, if there are no Conditional Access policies in the tenant that target authentication context configured in PIM settings, during group membership/ownership activation, the multifactor authentication feature in Microsoft Entra ID is required as the [On activation, require multifactor authentication](groups-role-settings.md#on-activation-require-multifactor-authentication) setting would be set.
 
 This backup protection mechanism is designed to solely protect from a scenario when PIM settings were updated before the Conditional Access policy was created because of a configuration mistake. This backup protection mechanism isn't triggered if the Conditional Access policy is turned off, is in report-only mode, or has eligible users excluded from the policy.
 
 To enforce reauthentication on every group membership or ownership activation, configure the Conditional Access policy targeting your authentication context with sign-in frequency set to **Every time** under **Session controls**. This ensures users must reauthenticate each time they activate group membership or ownership, even if they have an active session.
 
-[![Screenshot that shows the Edit role setting page with the Microsoft Entra Conditional Access authentication context option selected.](media/pim-for-groups/role-settings-conditional-access-authentication-context.png)](media/pim-for-groups/role-settings-conditional-access-authentication-context.png#lightbox)
+[![Screenshot that shows the Edit role setting page with the Microsoft Entra Conditional Access authentication context option selected.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/role-settings-conditional-access-authentication-context.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/role-settings-conditional-access-authentication-context.png#lightbox)
 
 When a user reauthenticates for one activation, a 10-minute window applies. If the user activates another eligible membership or ownership within this window, they aren't prompted to reauthenticate again. The 10-minute window applies across Microsoft Entra roles, Azure resource roles, and PIM for Groups.
 
 When a user activates eligible group membership or ownership configured with an authentication context, they see the message: "A Conditional Access policy is enabled and may require additional verification. Click to continue." The user is then redirected to complete reauthentication as defined by the Conditional Access policy.
 
-[![Screenshot that shows the Activate role page with a Conditional Access policy banner requiring additional verification.](media/pim-for-groups/activate-role-conditional-access-verification-banner.png)](media/pim-for-groups/activate-role-conditional-access-verification-banner.png#lightbox)
+[![Screenshot that shows the Activate role page with a Conditional Access policy banner requiring additional verification.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/activate-role-conditional-access-verification-banner.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/activate-role-conditional-access-verification-banner.png#lightbox)
 
 The **On activation, require Microsoft Entra Conditional Access authentication context** setting defines the authentication context requirements that users must satisfy when they activate group membership/ownership. After group membership/ownership is activated, users aren't prevented from using another browsing session, device, or location to use group membership/ownership.
 
@@ -128,7 +128,7 @@ For example, users might use an Intune-compliant device to activate group member
 
 To prevent this situation, you can scope Conditional Access policies to enforce certain requirements for eligible users directly. For example, you can require users who are eligible for certain group membership/ownership to always use Intune-compliant devices.
 
-To learn more about Conditional Access authentication context, see [Conditional Access: Cloud apps, actions, and authentication context](../../identity/conditional-access/concept-conditional-access-cloud-apps#authentication-context).
+To learn more about Conditional Access authentication context, see [Conditional Access: Cloud apps, actions, and authentication context](../../identity/conditional-access/concept-conditional-access-cloud-apps.md#authentication-context).
 
 ### Require justification on activation
 
@@ -142,7 +142,7 @@ You can require users to enter a support ticket when they activate the eligible 
 
 You can require approval for activation of an eligible assignment. The approver doesn't have to be a group member or owner. When you use this option, you must select at least one approver. Select at least two approvers for redundancy. There are no default approvers.
 
-To learn more about approvals, see [Approve activation requests for PIM for Groups members and owners](groups-approval-workflow).
+To learn more about approvals, see [Approve activation requests for PIM for Groups members and owners](groups-approval-workflow.md).
 
 ### Assignment duration
 
@@ -162,7 +162,7 @@ You can also choose one of these active assignment duration options.
 | Allow permanent active assignment | Resource administrators can assign permanent active assignments. |
 | Expire active assignment after | Resource administrators can require that all active assignments have a specified start and end date. |
 
-All assignments that have a specified end date can be renewed by resource administrators. Also, users can initiate self-service requests to [extend or renew role assignments](pim-resource-roles-renew-extend).
+All assignments that have a specified end date can be renewed by resource administrators. Also, users can initiate self-service requests to [extend or renew role assignments](pim-resource-roles-renew-extend.md).
 
 ### Require multifactor authentication on active assignment
 
@@ -187,7 +187,7 @@ One event in Privileged Identity Management can generate email notifications to 
 
 ## Manage role settings by using Microsoft Graph
 
-To manage role settings for groups by using PIM APIs in Microsoft Graph, use the [unifiedRoleManagementPolicy resource type and its related methods](/en-us/graph/api/resources/unifiedrolemanagementpolicy).
+To manage role settings for groups by using PIM APIs in Microsoft Graph, use the [unifiedRoleManagementPolicy resource type and its related methods](https://learn.microsoft.com/en-us/graph/api/resources/unifiedrolemanagementpolicy).
 
 In Microsoft Graph, role settings are referred to as rules. They're assigned to groups through container policies. You can retrieve all policies that are scoped to a group and for each policy. Retrieve the associated collection of rules by using an `$expand` query parameter. The syntax for the request is as follows:
 
@@ -195,4 +195,4 @@ In Microsoft Graph, role settings are referred to as rules. They're assigned to 
 GET https://graph.microsoft.com/beta/policies/roleManagementPolicies?$filter=scopeId eq '{groupId}' and scopeType eq 'Group'&$expand=rules
 ```
 
-For more information about how to manage role settings through PIM APIs in Microsoft Graph, see [Role settings and PIM](/en-us/graph/api/resources/privilegedidentitymanagement-for-groups-api-overview#policy-settings-in-pim-for-groups). For examples of how to update rules, see [Update rules in PIM by using Microsoft Graph](/en-us/graph/how-to-pim-update-rules).
+For more information about how to manage role settings through PIM APIs in Microsoft Graph, see [Role settings and PIM](https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagement-for-groups-api-overview#policy-settings-in-pim-for-groups). For examples of how to update rules, see [Update rules in PIM by using Microsoft Graph](https://learn.microsoft.com/en-us/graph/how-to-pim-update-rules).

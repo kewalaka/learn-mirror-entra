@@ -37,23 +37,23 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Use these samples and guides to integrate authentication and authorization with Microsoft Entra External ID. Choose by app type, language, or platform. Each guide explains how to build and run a sample or develop your own app, with code comments that explain the integration.
 
-**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach). Check feature availability in the [authentication support matrix](concept-supported-features-customers#authentication-approach-supportability).
+**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach.md). Check feature availability in the [authentication support matrix](concept-supported-features-customers.md#authentication-approach-supportability).
 
 **Sample inventory:** This index lists Microsoft-hosted and Embedded native authentication examples. No Bring Your Own UX (BYO UX) sample is listed here.
 
-For Embedded native authentication, start with the [quickstart](../../identity-platform/quickstart-native-authentication) and [application configuration guide](../../identity-platform/how-to-native-authentication-configure-app). For an existing integration, review [SDK compatibility and migration requirements](../../identity-platform/how-to-migrate-native-authentication-v1-v2#sdk-compatibility).
+For Embedded native authentication, start with the [quickstart](../../identity-platform/quickstart-native-authentication.md) and [application configuration guide](../../identity-platform/how-to-native-authentication-configure-app.md). For an existing integration, review [SDK compatibility and migration requirements](../../identity-platform/how-to-migrate-native-authentication-v1-v2.md#sdk-compatibility).
 
 ## Embedded native authentication
 
-Use the following onboarding guidance for the Microsoft Authentication Library (MSAL) interfaces. Check the [SDK compatibility table](../../identity-platform/how-to-migrate-native-authentication-v1-v2#sdk-compatibility) for the documented package versions and supported continuation interfaces. For direct HTTP integration, use the [Native Authentication API reference](../../identity-platform/reference-native-authentication).
+Use the following onboarding guidance for the Microsoft Authentication Library (MSAL) interfaces. Check the [SDK compatibility table](../../identity-platform/how-to-migrate-native-authentication-v1-v2.md#sdk-compatibility) for the documented package versions and supported continuation interfaces. For direct HTTP integration, use the [Native Authentication API reference](../../identity-platform/reference-native-authentication.md).
 
 | Platform | SDK | Guidance |
 | --- | --- | --- |
-| **JavaScript and TypeScript** | [MSAL for JavaScript releases](https://github.com/AzureAD/microsoft-authentication-library-for-js/releases), `@azure/msal-browser` 5.29.1 or later. | [JavaScript samples](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples), [React Next.js quickstart](../../identity-platform/quickstart-native-authentication), and [browser CORS requirements](../../identity-platform/concept-native-authentication-cors#proxy-contract). |
-| **Android** | [MSAL for Android](https://github.com/AzureAD/microsoft-authentication-library-for-android/), `com.microsoft.identity.client:msal` 8.7.0 or later. | [Android sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-android-sample) and [Android SDK compatibility and migration](../../identity-platform/how-to-migrate-native-authentication-v1-v2#android-migration). |
-| **Apple** | [MSAL for iOS and macOS releases](https://github.com/AzureAD/microsoft-authentication-library-for-objc/releases), 2.18.1 or later. | [iOS sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-ios-sample) and [Apple SDK compatibility and migration](../../identity-platform/how-to-migrate-native-authentication-v1-v2#ios-migration). |
+| **JavaScript and TypeScript** | [MSAL for JavaScript releases](https://github.com/AzureAD/microsoft-authentication-library-for-js/releases), `@azure/msal-browser` 5.29.1 or later. | [JavaScript samples](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples), [React Next.js quickstart](../../identity-platform/quickstart-native-authentication.md), and [browser CORS requirements](../../identity-platform/concept-native-authentication-cors.md#proxy-contract). |
+| **Android** | [MSAL for Android](https://github.com/AzureAD/microsoft-authentication-library-for-android/), `com.microsoft.identity.client:msal` 8.7.0 or later. | [Android sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-android-sample) and [Android SDK compatibility and migration](../../identity-platform/how-to-migrate-native-authentication-v1-v2.md#android-migration). |
+| **Apple** | [MSAL for iOS and macOS releases](https://github.com/AzureAD/microsoft-authentication-library-for-objc/releases), 2.18.1 or later. | [iOS sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-ios-sample) and [Apple SDK compatibility and migration](../../identity-platform/how-to-migrate-native-authentication-v1-v2.md#ios-migration). |
 
-Existing V1 integrations can use the [V1 API reference and SDK library links](../../identity-platform/reference-native-authentication-api-v1). The passkey samples are separate credential-management integrations, not passkey sign-in through the Native Authentication API.
+Existing V1 integrations can use the [V1 API reference and SDK library links](../../identity-platform/reference-native-authentication-api-v1.md). The passkey samples are separate credential-management integrations, not passkey sign-in through the Native Authentication API.
 
 CORS and proxy guidance applies to cross-origin browser API calls from SPAs with Embedded native authentication and BYO UX websites. Android and iOS apps using native HTTP transports don't need a CORS proxy.
 
@@ -61,7 +61,7 @@ CORS and proxy guidance applies to cross-origin browser API calls from SPAs with
 
 Use the tabs to sort samples either by app type or your preferred language or platform.
 
-These tables list examples, not overall feature support. A missing sample doesn't mean a feature is unsupported. Check the [authentication support matrix](concept-supported-features-customers#authentication-approach-supportability) for availability.
+These tables list examples, not overall feature support. A missing sample doesn't mean a feature is unsupported. Check the [authentication support matrix](concept-supported-features-customers.md#authentication-approach-supportability) for availability.
 
 # [By app type](#tab/apptype)
 ### Single-page application (SPA)
@@ -70,9 +70,9 @@ These samples and how-to guides demonstrate how to integrate a single-page appli
 
 | Language/Platform | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| JavaScript | • [Sign in users](/en-us/entra/identity-platform/quickstart-single-page-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=javascript-external) • [List, register, and delete passkeys (GitHub sample)](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample) | • [Sign in users](/en-us/entra/identity-platform/tutorial-single-page-app-javascript-prepare-app?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;tabs=external-tenant) • [Sign in with passkeys](how-to-sign-in-with-passkey) |
-| Angular | • [Sign in users](/en-us/entra/identity-platform/quickstart-single-page-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=angular-external) | • [Sign in users](/en-us/entra/identity-platform/tutorial-single-page-apps-angular-prepare-app?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;tabs=external-tenant) |
-| React | • [Sign in users](/en-us/entra/identity-platform/quickstart-single-page-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=react-external) • [List, register, and delete passkeys (GitHub sample)](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample) | • [Sign in users](/en-us/entra/identity-platform/tutorial-single-page-app-react-prepare-app?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;tabs=external-tenant) • [Sign in with passkeys](how-to-sign-in-with-passkey) |
+| JavaScript | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-single-page-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=javascript-external) • [List, register, and delete passkeys (GitHub sample)](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample) | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-single-page-app-javascript-prepare-app?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&tabs=external-tenant) • [Sign in with passkeys](how-to-sign-in-with-passkey.md) |
+| Angular | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-single-page-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=angular-external) | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-single-page-apps-angular-prepare-app?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&tabs=external-tenant) |
+| React | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-single-page-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=react-external) • [List, register, and delete passkeys (GitHub sample)](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample) | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-single-page-app-react-prepare-app?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&tabs=external-tenant) • [Sign in with passkeys](how-to-sign-in-with-passkey.md) |
 
 ### Web app
 
@@ -80,10 +80,10 @@ These samples and how-to guides demonstrate how to write a web application that 
 
 | Language/Platform | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| JavaScript, Node.js (Express) | • [Sign in users](/en-us/entra/identity-platform/quickstart-web-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=node-external) • [Sign in users and call an API](/en-us/entra/identity-platform/quickstart-web-app-node-sign-in-call-api?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json) | • [Sign in users](/en-us/entra/identity-platform/tutorial-web-app-node-sign-in-prepare-app?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json) • [Sign in users and call an API](how-to-web-app-node-sign-in-call-api-prepare-tenant) |
-| ASP.NET Core | • [Sign in users](/en-us/entra/identity-platform/quickstart-web-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=asp-dot-net-core-external) | • [Sign in users](/en-us/entra/identity-platform/tutorial-web-app-dotnet-prepare-app?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;tabs=external-tenant) |
-| Python Django | • [Sign in users](/en-us/entra/identity-platform/quickstart-web-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=python-django-external) | --- |
-| Python Flask | • [Sign in users](/en-us/entra/identity-platform/quickstart-web-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=python-flask-external) | --- |
+| JavaScript, Node.js (Express) | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=node-external) • [Sign in users and call an API](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-node-sign-in-call-api?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json) | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-web-app-node-sign-in-prepare-app?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json) • [Sign in users and call an API](https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-web-app-node-sign-in-call-api-prepare-tenant) |
+| ASP.NET Core | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=asp-dot-net-core-external) | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-web-app-dotnet-prepare-app?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&tabs=external-tenant) |
+| Python Django | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=python-django-external) | --- |
+| Python Flask | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=python-flask-external) | --- |
 
 ### Web API
 
@@ -91,7 +91,7 @@ These samples and how-to guides demonstrate how to protect a web API with the Mi
 
 | Language/Platform | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| ASP.NET Core | --- | • [Secure an ASP.NET web API](/en-us/entra/identity-platform/tutorial-web-api-dotnet-core-build-app?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json) |
+| ASP.NET Core | --- | • [Secure an ASP.NET web API](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-web-api-dotnet-core-build-app?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json) |
 
 ### Desktop
 
@@ -99,9 +99,9 @@ These samples and how-to guides demonstrate how to write a desktop application t
 
 | Language/Platform | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| JavaScript, Electron | • [Sign in users](/en-us/entra/identity-platform/quickstart-desktop-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=node-js-external) | --- |
-| ASP.NET (MAUI) | • [Sign in users](/en-us/entra/identity-platform/quickstart-desktop-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=wpfdotnet-maui-external) | • [Sign in users](/en-us/entra/identity-platform/tutorial-desktop-app-maui-sign-in-prepare-app?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json) |
-| .NET (MAUI) WPF | • [Sign in users](/en-us/entra/identity-platform/quickstart-desktop-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=wpfdotnet-wpf-external) | --- |
+| JavaScript, Electron | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-desktop-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=node-js-external) | --- |
+| ASP.NET (MAUI) | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-desktop-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=wpfdotnet-maui-external) | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-desktop-app-maui-sign-in-prepare-app?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json) |
+| .NET (MAUI) WPF | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-desktop-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=wpfdotnet-wpf-external) | --- |
 
 ### Mobile: Microsoft-hosted authentication
 
@@ -109,13 +109,13 @@ These samples and how-to guides show you how to write a public client mobile app
 
 | Language/Platform | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| ASP.NET Core MAUI | • [Sign in users](/en-us/entra/identity-platform/quickstart-mobile-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=android-netmaui-external) | • [Sign in users](tutorial-mobile-app-maui-sign-in-prepare-tenant) |
-| Android (Kotlin) | • [Sign in users](/en-us/entra/identity-platform/quickstart-mobile-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=android-external) • [Sign in users and call an API](/en-us/entra/identity-platform/quickstart-mobile-app-call-api?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=android-external) | • [Sign in users, call an API](tutorial-mobile-app-android-kotlin-prepare-tenant) |
-| iOS (Swift) | • [Sign in users](/en-us/entra/identity-platform/quickstart-mobile-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=ios-macos-external) • [Sign in users and call an API](sample-mobile-app-ios-swift-sign-in-call-api) | • [Sign in users, call an API](/en-us/entra/identity-platform/tutorial-mobile-app-ios-swift-prepare-tenant?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external) |
+| ASP.NET Core MAUI | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-mobile-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=android-netmaui-external) | • [Sign in users](https://learn.microsoft.com/en-us/entra/external-id/customers/tutorial-mobile-app-maui-sign-in-prepare-tenant) |
+| Android (Kotlin) | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-mobile-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=android-external) • [Sign in users and call an API](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-mobile-app-call-api?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=android-external) | • [Sign in users, call an API](https://learn.microsoft.com/en-us/entra/external-id/customers/tutorial-mobile-app-android-kotlin-prepare-tenant) |
+| iOS (Swift) | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-mobile-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=ios-macos-external) • [Sign in users and call an API](https://learn.microsoft.com/en-us/entra/external-id/customers/sample-mobile-app-ios-swift-sign-in-call-api) | • [Sign in users, call an API](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-mobile-app-ios-swift-prepare-tenant?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external) |
 
 ### Desktop: Embedded native authentication
 
-For macOS, use the [MSAL iOS/macOS SDK reference](https://azuread.github.io/microsoft-authentication-library-for-objc/) and [Apple SDK compatibility and migration guidance](../../identity-platform/how-to-migrate-native-authentication-v1-v2#ios-migration).
+For macOS, use the [MSAL iOS/macOS SDK reference](https://azuread.github.io/microsoft-authentication-library-for-objc/) and [Apple SDK compatibility and migration guidance](../../identity-platform/how-to-migrate-native-authentication-v1-v2.md#ios-migration).
 
 ### Mobile: Embedded native authentication
 
@@ -123,8 +123,8 @@ Use these samples with the onboarding guidance for the response-driven integrati
 
 | Language/Platform | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| Android (Kotlin) | • [Android sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-android-sample) | • [SDK compatibility and migration](../../identity-platform/how-to-migrate-native-authentication-v1-v2#android-migration) |
-| iOS (Swift) | • [iOS sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-ios-sample) | • [SDK compatibility and migration](../../identity-platform/how-to-migrate-native-authentication-v1-v2#ios-migration) |
+| Android (Kotlin) | • [Android sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-android-sample) | • [SDK compatibility and migration](../../identity-platform/how-to-migrate-native-authentication-v1-v2.md#android-migration) |
+| iOS (Swift) | • [iOS sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-ios-sample) | • [SDK compatibility and migration](../../identity-platform/how-to-migrate-native-authentication-v1-v2.md#ios-migration) |
 
 ### Daemon
 
@@ -132,91 +132,91 @@ These samples and how-to guides demonstrate how to write a daemon application th
 
 | Language/Platform | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| Node.js | • [Call an API](/en-us/entra/identity-platform/quickstart-daemon-app-call-api?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=node-external) | • [Call an API](/en-us/entra/identity-platform/tutorial-daemon-node-call-api-build-app?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=asp-dot-net-core-external) |
-| .NET | • [Call an API](/en-us/entra/identity-platform/quickstart-daemon-app-call-api?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=asp-dot-net-core-external) | • [Call an API](/en-us/entra/identity-platform/tutorial-dotnet-daemon-call-api?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json) |
+| Node.js | • [Call an API](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-daemon-app-call-api?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=node-external) | • [Call an API](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-daemon-node-call-api-build-app?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=asp-dot-net-core-external) |
+| .NET | • [Call an API](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-daemon-app-call-api?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=asp-dot-net-core-external) | • [Call an API](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-dotnet-daemon-call-api?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json) |
 
 # [By language/platform](#tab/language)
 ### .NET
 
 | App type | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| Daemon | • [Call an API](/en-us/entra/identity-platform/quickstart-daemon-app-call-api?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=asp-dot-net-core-external) | • [Call an API](/en-us/entra/identity-platform/tutorial-dotnet-daemon-call-api?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json) |
+| Daemon | • [Call an API](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-daemon-app-call-api?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=asp-dot-net-core-external) | • [Call an API](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-dotnet-daemon-call-api?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json) |
 
 ### Android (Kotlin)
 
 | App type | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| Mobile: Microsoft-hosted authentication | • [Sign in users](sample-mobile-app-android-kotlin-sign-in) • [Sign in users and call an API](sample-mobile-app-android-kotlin-sign-in-call-api) | • [Sign in users, call an API](tutorial-mobile-app-android-kotlin-prepare-tenant) |
-| Mobile: Embedded native authentication | • [Android sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-android-sample) | • [SDK compatibility and migration](../../identity-platform/how-to-migrate-native-authentication-v1-v2#android-migration) |
+| Mobile: Microsoft-hosted authentication | • [Sign in users](https://learn.microsoft.com/en-us/entra/external-id/customers/sample-mobile-app-android-kotlin-sign-in) • [Sign in users and call an API](https://learn.microsoft.com/en-us/entra/external-id/customers/sample-mobile-app-android-kotlin-sign-in-call-api) | • [Sign in users, call an API](https://learn.microsoft.com/en-us/entra/external-id/customers/tutorial-mobile-app-android-kotlin-prepare-tenant) |
+| Mobile: Embedded native authentication | • [Android sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-android-sample) | • [SDK compatibility and migration](../../identity-platform/how-to-migrate-native-authentication-v1-v2.md#android-migration) |
 
 ### ASP.NET Core
 
 | App type | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| Web API | --- | • [Secure an ASP.NET web API](/en-us/entra/identity-platform/tutorial-web-api-dotnet-core-build-app?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json) |
-| Web app | • [Sign in users](/en-us/entra/identity-platform/quickstart-web-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=asp-dot-net-core-external) | • [Sign in users](/en-us/entra/identity-platform/tutorial-web-app-dotnet-prepare-app?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;tabs=external-tenant) |
+| Web API | --- | • [Secure an ASP.NET web API](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-web-api-dotnet-core-build-app?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json) |
+| Web app | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=asp-dot-net-core-external) | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-web-app-dotnet-prepare-app?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&tabs=external-tenant) |
 
 ### .NET (MAUI)
 
 | App type | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| Desktop | • [Sign in users](/en-us/entra/identity-platform/quickstart-desktop-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=wpfdotnet-maui-external) | • [Sign in users](/en-us/entra/identity-platform/tutorial-desktop-app-maui-sign-in-prepare-app?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json) |
-| Mobile: Microsoft-hosted authentication | • [Sign in users](/en-us/entra/identity-platform/quickstart-mobile-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=android-netmaui-external) | • [Sign in users](tutorial-mobile-app-maui-sign-in-prepare-tenant) |
+| Desktop | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-desktop-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=wpfdotnet-maui-external) | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-desktop-app-maui-sign-in-prepare-app?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json) |
+| Mobile: Microsoft-hosted authentication | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-mobile-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=android-netmaui-external) | • [Sign in users](https://learn.microsoft.com/en-us/entra/external-id/customers/tutorial-mobile-app-maui-sign-in-prepare-tenant) |
 
 ### Python, Django
 
 | App type | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| Web app | • [Sign in users](/en-us/entra/identity-platform/quickstart-web-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=python-django-external) | --- |
+| Web app | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=python-django-external) | --- |
 
 ### Python, Flask
 
 | App type | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| Web app | • [Sign in users](/en-us/entra/identity-platform/quickstart-web-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=python-flask-external) | --- |
+| Web app | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=python-flask-external) | --- |
 
 ### iOS/macOS (Swift)
 
 | App type | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| Mobile: Microsoft-hosted authentication | • [Sign in users](/en-us/entra/identity-platform/quickstart-mobile-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=ios-macos-external) • [Sign in users and call an API](sample-mobile-app-ios-swift-sign-in-call-api) | • [Sign in users, call an API](/en-us/entra/identity-platform/tutorial-mobile-app-ios-swift-prepare-tenant?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external) |
-| Mobile: Embedded native authentication | • [iOS sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-ios-sample) | • [SDK compatibility and migration](../../identity-platform/how-to-migrate-native-authentication-v1-v2#ios-migration) |
-| Desktop: Embedded native authentication | --- | • [MSAL iOS/macOS SDK reference](https://azuread.github.io/microsoft-authentication-library-for-objc/) • [SDK compatibility and migration](../../identity-platform/how-to-migrate-native-authentication-v1-v2#ios-migration) |
+| Mobile: Microsoft-hosted authentication | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-mobile-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=ios-macos-external) • [Sign in users and call an API](https://learn.microsoft.com/en-us/entra/external-id/customers/sample-mobile-app-ios-swift-sign-in-call-api) | • [Sign in users, call an API](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-mobile-app-ios-swift-prepare-tenant?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external) |
+| Mobile: Embedded native authentication | • [iOS sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-ios-sample) | • [SDK compatibility and migration](../../identity-platform/how-to-migrate-native-authentication-v1-v2.md#ios-migration) |
+| Desktop: Embedded native authentication | --- | • [MSAL iOS/macOS SDK reference](https://azuread.github.io/microsoft-authentication-library-for-objc/) • [SDK compatibility and migration](../../identity-platform/how-to-migrate-native-authentication-v1-v2.md#ios-migration) |
 
 ### JavaScript
 
 | App type | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| Single-page application | • [Sign in users](/en-us/entra/identity-platform/quickstart-single-page-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=javascript-external) • [List, register, and delete passkeys (GitHub sample)](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample) | • [Sign in users](/en-us/entra/identity-platform/tutorial-single-page-app-javascript-prepare-app?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;tabs=external-tenant) • [Sign in with passkeys](how-to-sign-in-with-passkey) |
+| Single-page application | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-single-page-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=javascript-external) • [List, register, and delete passkeys (GitHub sample)](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample) | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-single-page-app-javascript-prepare-app?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&tabs=external-tenant) • [Sign in with passkeys](how-to-sign-in-with-passkey.md) |
 
 ### JavaScript, Angular
 
 | App type | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| Single-page application | • [Sign in users](/en-us/entra/identity-platform/quickstart-single-page-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=angular-external) | • [Sign in users](/en-us/entra/identity-platform/tutorial-single-page-apps-angular-prepare-app?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;tabs=external-tenant) |
+| Single-page application | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-single-page-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=angular-external) | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-single-page-apps-angular-prepare-app?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&tabs=external-tenant) |
 
 ### JavaScript, React
 
 | App type | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| Single-page application | • [Sign in users](/en-us/entra/identity-platform/quickstart-single-page-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=react-external) • [List, register, and delete passkeys (GitHub sample)](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample) | • [Sign in users](/en-us/entra/identity-platform/tutorial-single-page-app-react-prepare-app?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;tabs=external-tenant) • [Sign in with passkeys](how-to-sign-in-with-passkey) |
+| Single-page application | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-single-page-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=react-external) • [List, register, and delete passkeys (GitHub sample)](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample) | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-single-page-app-react-prepare-app?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&tabs=external-tenant) • [Sign in with passkeys](how-to-sign-in-with-passkey.md) |
 
 ### JavaScript, Node
 
 | App type | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| Daemon | • [Call an API](/en-us/entra/identity-platform/quickstart-daemon-app-call-api?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=node-external) | • [Call an API](/en-us/entra/identity-platform/tutorial-daemon-node-call-api-build-app?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=asp-dot-net-core-external) |
+| Daemon | • [Call an API](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-daemon-app-call-api?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=node-external) | • [Call an API](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-daemon-node-call-api-build-app?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=asp-dot-net-core-external) |
 
 ### JavaScript, Node.js (Express)
 
 | App type | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| Web app | • [Sign in users](/en-us/entra/identity-platform/quickstart-web-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=node-external) • [Sign in users and call an API](/en-us/entra/identity-platform/quickstart-web-app-node-sign-in-call-api?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json) | • [Sign in users](/en-us/entra/identity-platform/tutorial-web-app-node-sign-in-prepare-app?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json) • [Sign in users and call an API](how-to-web-app-node-sign-in-call-api-prepare-tenant) |
+| Web app | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=node-external) • [Sign in users and call an API](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-node-sign-in-call-api?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json) | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-web-app-node-sign-in-prepare-app?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json) • [Sign in users and call an API](https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-web-app-node-sign-in-call-api-prepare-tenant) |
 
 ### JavaScript, Electron
 
 | App type | Code sample guide | Build and integrate guide |
 | --- | --- | --- |
-| Desktop | • [Sign in users](/en-us/entra/identity-platform/quickstart-desktop-app-sign-in?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json&amp;pivots=external&amp;tabs=node-js-external) | --- |
+| Desktop | • [Sign in users](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-desktop-app-sign-in?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json&pivots=external&tabs=node-js-external) | --- |
 
 ---

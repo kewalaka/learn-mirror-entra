@@ -63,7 +63,7 @@ At the time of writing, the Fortinet FortiGate Azure VM does not ship with the f
 5. Select the software plan (bring-your-own-license if you have a license, or pay-as-you-go if not). Select **Create**.
 6. Populate the VM configuration.
 
-    ![Screenshot of Create a virtual machine.](virtual-machine.png)
+    ![Screenshot of Create a virtual machine.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/fortigate-ssl-vpn-tutorial/virtual-machine.png)
 7. Set **Authentication type** to **Password**, and provide administrative credentials for the VM.
 8. Select **Review + Create** &gt; **Create**.
 9. Wait for the VM deployment to complete.
@@ -75,7 +75,7 @@ For a consistent user experience, set the public IP address assigned to the Fort
 1. Go to the Azure portal, and open the settings for the FortiGate VM.
 2. On the **Overview** screen, select the public IP address.
 
-    ![Screenshot of Fortigate SSL VPN.](public-ip-address.png)
+    ![Screenshot of Fortigate SSL VPN.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/fortigate-ssl-vpn-tutorial/public-ip-address.png)
 3. Select **Static** &gt; **Save**.
 
 If you own a publicly routable domain name for the environment into which the FortiGate VM is being deployed, create a Host (A) record for the VM. This record maps to the preceding public IP address that is statically assigned.
@@ -87,7 +87,7 @@ If you own a publicly routable domain name for the environment into which the Fo
 3. Select **Add inbound port rule**.
 4. Create a new inbound port rule for TCP 8443.
 
-    ![Screenshot of Add inbound security rule.](port-rule.png)
+    ![Screenshot of Add inbound security rule.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/fortigate-ssl-vpn-tutorial/port-rule.png)
 5. Select **Add**.
 
 ## Create a Second Virtual NIC for the VM
@@ -101,7 +101,7 @@ For internal resources to be made available to users, a second Virtual NIC must 
 5. Select **Create and attach network interface**.
 6. Configure properties for the new network interface and then select **Create**.
 
-    ![Screenshot of Create network interface.](new-network-interface.png)
+    ![Screenshot of Create network interface.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/fortigate-ssl-vpn-tutorial/new-network-interface.png)
 7. Start the FortiGate VM.
 
 ## Configure the FortiGate VM
@@ -115,7 +115,7 @@ The following sections walk you through how to set up the FortiGate VM.
 3. Sign in by using the administrator credentials provided during the FortiGate VM deployment.
 4. If the deployment uses the bring-your-own-license model, you'll see a prompt to upload a license. Select the license file created earlier, and upload it. Select **OK** and restart the FortiGate VM.
 
-    ![Screenshot of FortiGate VM License.](license.png)
+    ![Screenshot of FortiGate VM License.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/fortigate-ssl-vpn-tutorial/license.png)
 5. After the reboot, sign in again with the administrator credentials to validate the license.
 
 ### Update Firmware
@@ -127,7 +127,7 @@ The following sections walk you through how to set up the FortiGate VM.
 5. In **Firmware Management**, select **Browse**, and select the firmware file downloaded earlier.
 6. Ignore the warning and select **Backup config and upgrade**.
 
-    ![Screenshot of Firmware Management.](backup-configure-upgrade.png)
+    ![Screenshot of Firmware Management.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/fortigate-ssl-vpn-tutorial/backup-configure-upgrade.png)
 7. Select **Continue**.
 8. When you're prompted to save the FortiGate configuration (as a .conf file), select **Save**.
 9. Wait for the firmware to upload and to be applied. Wait for the FortiGate VM to reboot.
@@ -144,7 +144,7 @@ The following sections walk you through how to set up the FortiGate VM.
 5. Under **Administration Settings**, change the HTTPS port to **8443**, and select **Apply**.
 6. After the change applies, the browser attempts to reload the administration page, but it fails. From now on, the administration page address is `https://<address>:8443`.
 
-    ![Screenshot of Upload Remote Certificate.](certificate.png)
+    ![Screenshot of Upload Remote Certificate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/fortigate-ssl-vpn-tutorial/certificate.png)
 
 ### Upload the Microsoft Entra SAML Signing Certificate
 
@@ -193,7 +193,7 @@ You might want to configure the FortiGate VM with your own SSL certificate that 
 4. Under Network, select **Interfaces**.
 5. Examine port1 (external interface) and port2 (internal interface) to ensure they are obtaining an IP address from the correct Azure subnet. a. If either port is not obtaining an IP address from the subnet (via DHCP), right-click the port and select **Edit**. b. Next to Addressing Mode, ensure that **DHCP** is selected. c. Seelct **OK**.
 
-    ![Screenshot of Network Interface Addressing.](addressing.png)
+    ![Screenshot of Network Interface Addressing.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/fortigate-ssl-vpn-tutorial/addressing.png)
 
 ### Ensure FortiGate VM has Correct Route to On-Premises Corporate Resources
 
@@ -210,8 +210,8 @@ Multi-homed Azure VMs have all network interfaces on the same virtual network (b
 9. Next to Interface select the internal network interface, `port2`.
 10. Select **OK**.
 
-    ![Screenshot of Configuring a Route.](route.png)
+    ![Screenshot of Configuring a Route.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/fortigate-ssl-vpn-tutorial/route.png)
 
 ## Configure FortiGate SSL VPN
 
-Follow the steps outlined in [Microsoft Entra single sign-on (SSO) integration with FortiGate SSL VPN](../../fortigate-ssl-vpn-tutorial)
+Follow the steps outlined in [Microsoft Entra single sign-on (SSO) integration with FortiGate SSL VPN](../../fortigate-ssl-vpn-tutorial.md)

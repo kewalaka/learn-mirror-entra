@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra ID supports modern authentication protocols that help keep applications secure. However, many business applications work in a protected corporate network, and some use legacy authentication methods. As companies build Zero Trust strategies and support hybrid and cloud environments, there are solutions that connect apps to Microsoft Entra ID and provide authentication for legacy applications.
 
-Learn more: [Zero Trust security](/en-us/azure/security/fundamentals/zero-trust)
+Learn more: [Zero Trust security](https://learn.microsoft.com/en-us/azure/security/fundamentals/zero-trust)
 
 Microsoft Entra ID natively supports modern protocols:
 
@@ -61,7 +61,7 @@ The solution that you build can include the following parts:
 - **Legacy authentication support** - Connect apps with legacy authentication methods and single sign-on (SSO)
 - **Conditional Access** - Enable customers to apply Microsoft Entra policies to apps in your solution without using the Microsoft Entra admin center
 
-Learn more: [What is Conditional Access?](../conditional-access/overview)
+Learn more: [What is Conditional Access?](../conditional-access/overview.md)
 
 See the following sections for technical considerations and recommendations.
 
@@ -69,30 +69,30 @@ See the following sections for technical considerations and recommendations.
 
 Azure Marketplace is a trusted source of applications for IT admins. Applications are compatible with Microsoft Entra ID and support SSO, automate user provisioning, and integrate into external tenants with automated app registration.
 
-You can pre-integrate your application with Microsoft Entra ID to support SSO and automated provisioning. See, [Submit a request to publish your application in Microsoft Entra application gallery](v2-howto-app-gallery-listing).
+You can pre-integrate your application with Microsoft Entra ID to support SSO and automated provisioning. See, [Submit a request to publish your application in Microsoft Entra application gallery](v2-howto-app-gallery-listing.md).
 
-We recommend you become a verified publisher, so customers know you're the trusted publisher. See, [Publisher verification](../../identity-platform/publisher-verification-overview).
+We recommend you become a verified publisher, so customers know you're the trusted publisher. See, [Publisher verification](../../identity-platform/publisher-verification-overview.md).
 
 ## Enable single sign-on for IT admins
 
-There are several ways to enable SSO for IT administrators to your solution. See, [Plan a single sign-on deployment, SSO options](plan-sso-deployment#single-sign-on-options).
+There are several ways to enable SSO for IT administrators to your solution. See, [Plan a single sign-on deployment, SSO options](plan-sso-deployment.md#single-sign-on-options).
 
-Microsoft Graph uses OIDC/OAuth. Customers use OIDC to sign in to your solution. Use the JSON Web Token (JWT) Microsoft Entra ID issues to interact with Microsoft Graph. See, [OpenID Connect on the Microsoft identity platform](../../identity-platform/v2-protocols-oidc).
+Microsoft Graph uses OIDC/OAuth. Customers use OIDC to sign in to your solution. Use the JSON Web Token (JWT) Microsoft Entra ID issues to interact with Microsoft Graph. See, [OpenID Connect on the Microsoft identity platform](../../identity-platform/v2-protocols-oidc.md).
 
-If your solution uses SAML for IT administrator SSO, the SAML token won't enable your solution to interact with Microsoft Graph. You can use SAML for IT administrator SSO, but your solution needs to support OIDC integration with Microsoft Entra ID, so it can get a JWT from Microsoft Entra ID to interact with Microsoft Graph. See, [How the Microsoft identity platform uses the SAML protocol](../../identity-platform/saml-protocol-reference).
+If your solution uses SAML for IT administrator SSO, the SAML token won't enable your solution to interact with Microsoft Graph. You can use SAML for IT administrator SSO, but your solution needs to support OIDC integration with Microsoft Entra ID, so it can get a JWT from Microsoft Entra ID to interact with Microsoft Graph. See, [How the Microsoft identity platform uses the SAML protocol](../../identity-platform/saml-protocol-reference.md).
 
 You can use one of the following SAML approaches:
 
 - **Recommended SAML approach**: Create a new registration in Azure Marketplace, which is an OIDC app. Customers add the SAML and OIDC apps to their tenant. If your application isn't in the Microsoft Entra gallery, you can start with a non-gallery multi-tenant app.
-    - [Configure an OpenID Connect OAuth application from Microsoft Entra app gallery](../saas-apps/openidoauth-tutorial)
-    - [Making your application multi-tenant](../../identity-platform/howto-convert-app-to-be-multi-tenant)
+    - [Configure an OpenID Connect OAuth application from Microsoft Entra app gallery](../saas-apps/openidoauth-tutorial.md)
+    - [Making your application multi-tenant](../../identity-platform/howto-convert-app-to-be-multi-tenant.md)
 - **Alternate SAML approach**: Customers can create an OIDC application registration in their Microsoft Entra tenant and set the URIs, endpoints, and permissions
 
-Use the client credentials grant type, which requires the solution to allow customers to enter a client ID and secret. The solution also requires you store this information. Get a JWT from Microsoft Entra ID, and then use it to interact with Microsoft Graph. See, [Get a token](../../identity-platform/v2-oauth2-client-creds-grant-flow#get-a-token). We recommend you prepare customer documentation about how to create application registration in their Microsoft Entra tenant. Include endpoints, URIs, and permissions.
+Use the client credentials grant type, which requires the solution to allow customers to enter a client ID and secret. The solution also requires you store this information. Get a JWT from Microsoft Entra ID, and then use it to interact with Microsoft Graph. See, [Get a token](../../identity-platform/v2-oauth2-client-creds-grant-flow.md#get-a-token). We recommend you prepare customer documentation about how to create application registration in their Microsoft Entra tenant. Include endpoints, URIs, and permissions.
 
 Note
 
-Before applications are used for IT administrator or user SSO, the customer IT administrator must consent to the application in their tenant. See, [Grant tenant-wide admin consent to an application](grant-admin-consent).
+Before applications are used for IT administrator or user SSO, the customer IT administrator must consent to the application in their tenant. See, [Grant tenant-wide admin consent to an application](grant-admin-consent.md).
 
 ## Authentication flows
 
@@ -108,7 +108,7 @@ Your solution can use SAML or OIDC for SSO, when the customer IT administrator s
 
 The following diagram illustrates the user authentication flow:
 
-![Diagram of an administrator redirected to Microsoft Entra ID to sign in, then redirected to the solution.](media/secure-hybrid-access-integrations/admin-flow.png)
+![Diagram of an administrator redirected to Microsoft Entra ID to sign in, then redirected to the solution.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/secure-hybrid-access-integrations/admin-flow.png)
 
 1. The IT administrator signs in to your solution with their Microsoft Entra credentials
 2. The solution redirects the IT administrator to Microsoft Entra ID with a SAML or an OIDC sign-in request
@@ -120,7 +120,7 @@ IT administrators integrate applications with Microsoft Entra ID by using your s
 
 The following diagram illustrates the user authentication flow:
 
-![Diagram of interactions between the IT administrator, Microsoft Entra ID, your solution, and Microsoft Graph.](media/secure-hybrid-access-integrations/registration-flow.png)
+![Diagram of interactions between the IT administrator, Microsoft Entra ID, your solution, and Microsoft Graph.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/secure-hybrid-access-integrations/registration-flow.png)
 
 1. The IT administrator signs in to your solution with their Microsoft Entra credentials
 2. The solution redirects the IT administrator to Microsoft Entra ID with a SAML or an OIDC sign-in request
@@ -133,7 +133,7 @@ When users sign in to applications, they use OIDC or SAML. If the applications n
 
 The following diagram shows user authentication flow:
 
-![Diagram of interactions between the user, Microsoft Entra ID, your solution, and the app.](media/secure-hybrid-access-integrations/end-user-flow.png)
+![Diagram of interactions between the user, Microsoft Entra ID, your solution, and the app.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/secure-hybrid-access-integrations/end-user-flow.png)
 
 1. The user signs in to an application
 2. The solution redirects the user to Microsoft Entra ID with a SAML or an OIDC sign-in request
@@ -153,7 +153,7 @@ We recommend use of the following APIs. Use Microsoft Entra ID to configure dele
 - **Conditional Access API**- Apply Microsoft Entra Conditional Access policies to user applications
     - Permissions required: Policy.Read.All, Policy.ReadWrite.ConditionalAccess, and Application.Read.All
 
-Learn more [Use the Microsoft Graph API](/en-us/graph/use-the-api?context=graph/api/1.0&amp;view=graph-rest-1.0&amp;preserve-view=true)
+Learn more [Use the Microsoft Graph API](https://learn.microsoft.com/en-us/graph/use-the-api?context=graph/api/1.0&view=graph-rest-1.0&preserve-view=true)
 
 ## Microsoft Graph API scenarios
 
@@ -271,13 +271,13 @@ https://graph.microsoft.com/v1.0/applications/00001111-aaaa-2222-bbbb-3333cccc44
 After the SaaS applications are registered in Microsoft Entra ID, the applications need to start using Microsoft Entra ID as the identity provider (IdP):
 
 - **Applications support one-click SSO**- Microsoft Entra ID enables the applications. In the Microsoft Entra admin center, the customer performs one-click SSO with the administrative credentials for the supported SaaS applications.
-    - Learn more: [One-click app configuration of single sign-on](one-click-sso-tutorial)
+    - Learn more: [One-click app configuration of single sign-on](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/one-click-sso-tutorial)
 - **Applications don't support one-click SSO**- The customer enables the applications to use Microsoft Entra ID.
-    - [Tutorials for integrating SaaS applications with Microsoft Entra ID](../saas-apps/tutorial-list)
+    - [Tutorials for integrating SaaS applications with Microsoft Entra ID](../saas-apps/tutorial-list.md)
 
 ### Connect apps to Microsoft Entra ID with legacy authentication
 
-Your solution can enable the customer to use SSO and Microsoft Entra features, even unsupported applications. To allow access with legacy protocols, your application calls Microsoft Entra ID to authenticate the user and apply [Microsoft Entra Conditional Access policies](../conditional-access/overview). Enable this integration from your console. Create a SAML or an OIDC application registration between your solution and Microsoft Entra ID.
+Your solution can enable the customer to use SSO and Microsoft Entra features, even unsupported applications. To allow access with legacy protocols, your application calls Microsoft Entra ID to authenticate the user and apply [Microsoft Entra Conditional Access policies](../conditional-access/overview.md). Enable this integration from your console. Create a SAML or an OIDC application registration between your solution and Microsoft Entra ID.
 
 #### Create a SAML application registration
 
@@ -374,11 +374,11 @@ https://graph.microsoft.com/v1.0/applications/{Application Object ID}
 
 Note
 
-The API permissions in the `resourceAccess` node grant the application the openid, User.Read, and offline\_access permissions, which enable sign-in. See, [Overview of Microsoft Graph permissions](/en-us/graph/permissions-overview).
+The API permissions in the `resourceAccess` node grant the application the openid, User.Read, and offline\_access permissions, which enable sign-in. See, [Overview of Microsoft Graph permissions](https://learn.microsoft.com/en-us/graph/permissions-overview).
 
 ### Apply Conditional Access policies
 
-Customers and partners can use the Microsoft Graph API to create or apply per application [Conditional Access policies](../conditional-access/overview). For partners, customers can apply these policies from your solution without using the Microsoft Entra admin center. There are two options to apply Microsoft Entra Conditional Access policies:
+Customers and partners can use the Microsoft Graph API to create or apply per application [Conditional Access policies](../conditional-access/overview.md). For partners, customers can apply these policies from your solution without using the Microsoft Entra admin center. There are two options to apply Microsoft Entra Conditional Access policies:
 
 - Assign the application to a Conditional Access policy
 - Create a new Conditional Access policy and assign the application to it
@@ -558,7 +558,7 @@ https://login.microsoftonline.com/{Tenant_ID}/federationmetadata/2007-06/federat
 
 ### Assign users and groups
 
-After you publish the application to Microsoft Entra ID, you can assign the app to users and groups to ensure it appears on the My Apps portal. This assignment is on the service principal object generated when you created the application. See, [My Apps portal overview](myapps-overview).
+After you publish the application to Microsoft Entra ID, you can assign the app to users and groups to ensure it appears on the My Apps portal. This assignment is on the service principal object generated when you created the application. See, [My Apps portal overview](myapps-overview.md).
 
 Get `AppRole` instances the application might have associated with it. It's common for SaaS applications to have various `AppRole` instances associated with them. Typically, for custom applications, there's one default `AppRole` instance. Get the `AppRole` instance ID you want to assign:
 
@@ -589,38 +589,38 @@ https://graph.microsoft.com/v1.0/servicePrincipals/aaaaaaaa-bbbb-cccc-1111-22222
 To help protect legacy applications, while using networking and delivery controllers, Microsoft has partnerships with the following application delivery controller (ADC) providers.
 
 - **Akamai Enterprise Application Access**
-    - [Tutorial: Microsoft Entra SSO integration with Akamai](../saas-apps/akamai-tutorial)
+    - [Tutorial: Microsoft Entra SSO integration with Akamai](../saas-apps/akamai-tutorial.md)
 - **Citrix ADC**
-    - [Tutorial: Microsoft Entra SSO integration with Citrix ADC SAML Connector for Microsoft Entra ID (Kerberos-based authentication)](../saas-apps/citrix-netscaler-tutorial)
+    - [Tutorial: Microsoft Entra SSO integration with Citrix ADC SAML Connector for Microsoft Entra ID (Kerberos-based authentication)](../saas-apps/citrix-netscaler-tutorial.md)
 - **F5 BIG-IP Access Policy Manager**
-    - [Tutorial: Microsoft Entra SSO integration with Citrix ADC SAML Connector for Microsoft Entra ID (Kerberos-based authentication)](f5-integration)
+    - [Tutorial: Microsoft Entra SSO integration with Citrix ADC SAML Connector for Microsoft Entra ID (Kerberos-based authentication)](f5-integration.md)
 - **Kemp LoadMaster**
-    - [Tutorial: Microsoft Entra SSO integration with Kemp LoadMaster Microsoft Entra integration](../saas-apps/kemp-tutorial)
+    - [Tutorial: Microsoft Entra SSO integration with Kemp LoadMaster Microsoft Entra integration](../saas-apps/kemp-tutorial.md)
 - **Pulse Secure Virtual Traffic Manager**
-    - [Tutorial: Microsoft Entra SSO integration with Pulse Secure Virtual Traffic Manager](../saas-apps/pulse-secure-virtual-traffic-manager-tutorial)
+    - [Tutorial: Microsoft Entra SSO integration with Pulse Secure Virtual Traffic Manager](../saas-apps/pulse-secure-virtual-traffic-manager-tutorial.md)
 
 The following VPN solution providers connect with Microsoft Entra ID to enable modern authentication and authorization methods like SSO and multifactor authentication (MFA).
 
 - **Cisco Secure Firewall - Secure Client**
-    - [Tutorial: Microsoft Entra SSO integration with Cisco Secure Firewall - Secure Client](../saas-apps/cisco-secure-firewall-secure-client)
+    - [Tutorial: Microsoft Entra SSO integration with Cisco Secure Firewall - Secure Client](../saas-apps/cisco-secure-firewall-secure-client.md)
 - **Fortinet FortiGate**
-    - [Tutorial: Microsoft Entra SSO integration with FortiGate SSL VPN](../saas-apps/fortigate-ssl-vpn-tutorial)
+    - [Tutorial: Microsoft Entra SSO integration with FortiGate SSL VPN](../saas-apps/fortigate-ssl-vpn-tutorial.md)
 - **F5 BIG-IP Access Policy Manager**
-    - [Tutorial: Configure F5 BIG-IP SSL-VPN for Microsoft Entra SSO](f5-passwordless-vpn)
+    - [Tutorial: Configure F5 BIG-IP SSL-VPN for Microsoft Entra SSO](f5-passwordless-vpn.md)
 - **Palo Alto Networks GlobalProtect**
-    - [Tutorial: Microsoft Entra SSO integration with Palo Alto Networks - Admin UI](../saas-apps/paloaltoadmin-tutorial)
+    - [Tutorial: Microsoft Entra SSO integration with Palo Alto Networks - Admin UI](../saas-apps/paloaltoadmin-tutorial.md)
 - **Pulse Connect Secure**
-    - [Tutorial: Microsoft Entra SSO integration with Pulse Secure PCS](../saas-apps/pulse-secure-pcs-tutorial)
+    - [Tutorial: Microsoft Entra SSO integration with Pulse Secure PCS](../saas-apps/pulse-secure-pcs-tutorial.md)
 
 The following software-defined perimeter (SDP) solutions providers connect with Microsoft Entra ID for authentication and authorization methods like SSO and MFA.
 
 - **Datawiza Access Broker**
-    - [Tutorial: Configure Secure Hybrid Access with Microsoft Entra ID and Datawiza](datawiza-configure-sha)
+    - [Tutorial: Configure Secure Hybrid Access with Microsoft Entra ID and Datawiza](datawiza-configure-sha.md)
 - **Perimeter 81**
-    - [Tutorial: Microsoft Entra SSO integration with Perimeter 81](../saas-apps/perimeter-81-tutorial)
+    - [Tutorial: Microsoft Entra SSO integration with Perimeter 81](../saas-apps/perimeter-81-tutorial.md)
 - **Silverfort Authentication Platform**
-    - [Tutorial: Configure Secure Hybrid Access with Microsoft Entra ID and Silverfort](silverfort-integration)
+    - [Tutorial: Configure Secure Hybrid Access with Microsoft Entra ID and Silverfort](silverfort-integration.md)
 - **Strata Maverics Identity Orchestrator**
-    - [Integrate Microsoft Entra SSO with Maverics Identity Orchestrator SAML Connector](../saas-apps/maverics-identity-orchestrator-saml-connector-tutorial)
+    - [Integrate Microsoft Entra SSO with Maverics Identity Orchestrator SAML Connector](../saas-apps/maverics-identity-orchestrator-saml-connector-tutorial.md)
 - **Zscaler Private Access**
-    - [Tutorial: Integrate Zscaler Private Access with Microsoft Entra ID](../saas-apps/zscalerprivateaccess-tutorial)
+    - [Tutorial: Integrate Zscaler Private Access with Microsoft Entra ID](../saas-apps/zscalerprivateaccess-tutorial.md)

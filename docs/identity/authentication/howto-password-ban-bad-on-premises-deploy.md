@@ -39,15 +39,15 @@ Users often create passwords that use common local words such as a school, sport
 
 To protect your on-premises Active Directory Domain Services (AD DS) environment, you can install and configure Microsoft Entra Password Protection to work with your on-prem DC. This article shows you how to install and register the Microsoft Entra Password Protection proxy service and Microsoft Entra Password Protection DC agent in your on-premises environment.
 
-For more information on how Microsoft Entra Password Protection works in an on-premises environment, see [How to enforce Microsoft Entra Password Protection for Windows Server Active Directory](concept-password-ban-bad-on-premises).
+For more information on how Microsoft Entra Password Protection works in an on-premises environment, see [How to enforce Microsoft Entra Password Protection for Windows Server Active Directory](concept-password-ban-bad-on-premises.md).
 
 ## Deployment strategy
 
 The following diagram shows how the basic components of Microsoft Entra Password Protection work together in an on-premises Active Directory environment:
 
-![How Microsoft Entra Password Protection components work together](media/concept-password-ban-bad-on-premises/azure-ad-password-protection.png)
+![How Microsoft Entra Password Protection components work together](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-password-ban-bad-on-premises/azure-ad-password-protection.png)
 
-It's a good idea to review how the software works before you deploy it. For more information, see [Conceptual overview of Microsoft Entra Password Protection](concept-password-ban-bad-on-premises).
+It's a good idea to review how the software works before you deploy it. For more information, see [Conceptual overview of Microsoft Entra Password Protection](concept-password-ban-bad-on-premises.md).
 
 We recommend that you start deployments in *audit* mode. Audit mode is the default initial setting, where passwords can continue to be set. Passwords that would be blocked are recorded in the event log. After you deploy the proxy servers and DC agents in audit mode, monitor the impact that the password policy will have on users when the policy is enforced.
 
@@ -59,9 +59,9 @@ During the audit stage, many organizations find that the following situations ap
 
 It's also possible for stronger password validation to affect your existing Active Directory domain controller deployment automation. We recommend that at least one DC promotion and one DC demotion happen during the audit period evaluation to help uncover such issues. For more information, see the following articles:
 
-- [Ntdsutil.exe is unable to set a weak Directory Services Repair Mode password](howto-password-ban-bad-on-premises-troubleshoot#ntdsutilexe-fails-to-set-a-weak-dsrm-password)
-- [Domain controller replica promotion fails because of a weak Directory Services Repair Mode password](howto-password-ban-bad-on-premises-troubleshoot#domain-controller-replica-promotion-fails-because-of-a-weak-dsrm-password)
-- [Domain controller demotion fails due to a weak local Administrator password](howto-password-ban-bad-on-premises-troubleshoot#domain-controller-demotion-fails-due-to-a-weak-local-administrator-password)
+- [Ntdsutil.exe is unable to set a weak Directory Services Repair Mode password](howto-password-ban-bad-on-premises-troubleshoot.md#ntdsutilexe-fails-to-set-a-weak-dsrm-password)
+- [Domain controller replica promotion fails because of a weak Directory Services Repair Mode password](howto-password-ban-bad-on-premises-troubleshoot.md#domain-controller-replica-promotion-fails-because-of-a-weak-dsrm-password)
+- [Domain controller demotion fails due to a weak local Administrator password](howto-password-ban-bad-on-premises-troubleshoot.md#domain-controller-demotion-fails-due-to-a-weak-local-administrator-password)
 
 After the feature has been running in audit mode for a reasonable period, you can switch the configuration from *Audit* to *Enforce* to require more secure passwords. Extra monitoring during this time is a good idea.
 
@@ -93,7 +93,7 @@ A reasonable update frequency for password policies in a large deployment is usu
 
 ## Deployment requirements
 
-For information on licensing, see [Microsoft Entra Password Protection licensing requirements](concept-password-ban-bad#license-requirements).
+For information on licensing, see [Microsoft Entra Password Protection licensing requirements](concept-password-ban-bad.md#license-requirements).
 
 The following core requirements apply:
 
@@ -115,7 +115,7 @@ The following core requirements apply:
 
 Note
 
-Some endpoints, such as the CRL endpoint, are not addressed in this article. For a list of all supported endpoints, see [Microsoft 365 URLs and IP address ranges](/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges#microsoft-365-common-and-office-online). In addition, other endpoints are required for Microsoft Entra admin center authentication. For more information, see [Microsoft Entra admin center URLs for proxy bypass](/en-us/azure/azure-portal/azure-portal-safelist-urls?tabs=public-cloud#azure-portal-urls-for-proxy-bypass).
+Some endpoints, such as the CRL endpoint, are not addressed in this article. For a list of all supported endpoints, see [Microsoft 365 URLs and IP address ranges](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges#microsoft-365-common-and-office-online). In addition, other endpoints are required for Microsoft Entra admin center authentication. For more information, see [Microsoft Entra admin center URLs for proxy bypass](https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-safelist-urls?tabs=public-cloud#azure-portal-urls-for-proxy-bypass).
 
 ### Microsoft Entra Password Protection DC agent
 
@@ -126,7 +126,7 @@ The following requirements apply to the Microsoft Entra Password Protection DC a
 - All machines where the Microsoft Entra Password Protection DC agent will be installed must have .NET 4.7.2 installed.
     - If .NET 4.7.2 is not already installed, download and run the installer found at [The .NET Framework 4.7.2 offline installer for Windows](https://support.microsoft.com/topic/microsoft-net-framework-4-7-2-offline-installer-for-windows-05a72734-2127-a15d-50cf-daf56d5faec2).
 - Any Active Directory domain that runs the Microsoft Entra Password Protection DC agent service must use Distributed File System Replication (DFSR) for sysvol replication.
-    - If your domain isn't already using DFSR, you must migrate before installing Microsoft Entra Password Protection. For more information, see [SYSVOL Replication Migration Guide: FRS to DFS Replication](/en-us/windows-server/storage/dfs-replication/migrate-sysvol-to-dfsr)
+    - If your domain isn't already using DFSR, you must migrate before installing Microsoft Entra Password Protection. For more information, see [SYSVOL Replication Migration Guide: FRS to DFS Replication](https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/migrate-sysvol-to-dfsr)
 
         Warning
 
@@ -150,15 +150,15 @@ The following requirements apply to the Microsoft Entra Password Protection prox
     - If .NET 4.7.2 is not already installed, download and run the installer found at [The .NET Framework 4.7.2 offline installer for Windows](https://support.microsoft.com/topic/microsoft-net-framework-4-7-2-offline-installer-for-windows-05a72734-2127-a15d-50cf-daf56d5faec2).
 - All machines that host the Microsoft Entra Password Protection proxy service must be configured to grant domain controllers the ability to log on to the proxy service. This ability is controlled via the "Access this computer from the network" privilege assignment.
 - All machines that host the Microsoft Entra Password Protection proxy service must be configured to allow outbound TLS 1.2 HTTP traffic.
-- A [Global Administrator](../role-based-access-control/permissions-reference#global-administrator) is required to register the Microsoft Entra Password Protection proxy service for the first time in a given tenant. Subsequent proxy and forest registrations with Microsoft Entra ID may use an account with at least the [Security Administrator](../role-based-access-control/permissions-reference#security-administrator) role.
-- Network access must be enabled for the set of ports and URLs specified in the [application proxy environment setup procedures](../../global-secure-access/how-to-configure-connectors). This is in addition to the two endpoints described above.
+- A [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) is required to register the Microsoft Entra Password Protection proxy service for the first time in a given tenant. Subsequent proxy and forest registrations with Microsoft Entra ID may use an account with at least the [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator) role.
+- Network access must be enabled for the set of ports and URLs specified in the [application proxy environment setup procedures](../../global-secure-access/how-to-configure-connectors.md). This is in addition to the two endpoints described above.
 
 ### Microsoft Entra Connect Agent Updater prerequisites
 
 The Microsoft Entra Connect Agent Updater service is installed side by side with the Microsoft Entra Password Protection Proxy service. Additional configuration is required in order for the Microsoft Entra Connect Agent Updater service to be able to function:
 
-- If your environment uses an HTTP proxy server, follow the guidelines specified in [Work with existing on-premises proxy servers](../app-proxy/application-proxy-configure-connectors-with-proxy-servers).
-- The Microsoft Entra Connect Agent Updater service also requires the TLS 1.2 steps specified in [TLS requirements](../../global-secure-access/how-to-configure-connectors).
+- If your environment uses an HTTP proxy server, follow the guidelines specified in [Work with existing on-premises proxy servers](../app-proxy/application-proxy-configure-connectors-with-proxy-servers.md).
+- The Microsoft Entra Connect Agent Updater service also requires the TLS 1.2 steps specified in [TLS requirements](../../global-secure-access/how-to-configure-connectors.md).
 
 Warning
 
@@ -272,7 +272,7 @@ To install the Microsoft Entra Password Protection proxy service, complete the f
     You don't currently have to specify the *-ForestCredential* parameter, which is reserved for future functionality.
 
     Registration of the Microsoft Entra Password Protection proxy service is necessary only once in the lifetime of the service. After that, the Microsoft Entra Password Protection proxy service will automatically perform any other necessary maintenance.
-5. To make sure that the changes have taken effect, run `Test-AzureADPasswordProtectionProxyHealth -TestAll`. For help resolving errors, see [Troubleshoot: On-premises Microsoft Entra Password Protection](howto-password-ban-bad-on-premises-troubleshoot).
+5. To make sure that the changes have taken effect, run `Test-AzureADPasswordProtectionProxyHealth -TestAll`. For help resolving errors, see [Troubleshoot: On-premises Microsoft Entra Password Protection](howto-password-ban-bad-on-premises-troubleshoot.md).
 6. Now register the on-premises Active Directory forest with the necessary credentials to communicate with Azure by using the `Register-AzureADPasswordProtectionForest` PowerShell cmdlet.
 
     Note
@@ -327,7 +327,7 @@ To install the Microsoft Entra Password Protection proxy service, complete the f
     Registration of the Active Directory forest is necessary only once in the lifetime of the forest. After that, the Microsoft Entra Password Protection DC agents in the forest automatically perform any other necessary maintenance. After `Register-AzureADPasswordProtectionForest` runs successfully for a forest, additional invocations of the cmdlet succeed, but are unnecessary.
 
     For `Register-AzureADPasswordProtectionForest` to succeed, at least one DC running Windows Server 2012 or later must be available in the Microsoft Entra Password Protection proxy server's domain. The Microsoft Entra Password Protection DC agent software doesn't have to be installed on any domain controllers prior to this step.
-7. To make sure that the changes have taken effect, run `Test-AzureADPasswordProtectionProxyHealth -TestAll`. For help resolving errors, see [Troubleshoot: On-premises Microsoft Entra Password Protection](howto-password-ban-bad-on-premises-troubleshoot).
+7. To make sure that the changes have taken effect, run `Test-AzureADPasswordProtectionProxyHealth -TestAll`. For help resolving errors, see [Troubleshoot: On-premises Microsoft Entra Password Protection](howto-password-ban-bad-on-premises-troubleshoot.md).
 
 ### Configure the proxy service to communicate through an HTTP proxy
 
@@ -423,7 +423,7 @@ The software installation, or uninstallation, requires a restart. This requireme
 
 The installation of on-prem Microsoft Entra Password Protection is complete after the DC agent software is installed on a domain controller, and that computer is rebooted. No other configuration is required or possible. Password change events against the on-prem DCs use the configured banned password lists from Microsoft Entra ID.
 
-To enable on-prem Microsoft Entra Password Protection or configure custom banned passwords, see [Enable on-premises Microsoft Entra Password Protection](howto-password-ban-bad-on-premises-operations).
+To enable on-prem Microsoft Entra Password Protection or configure custom banned passwords, see [Enable on-premises Microsoft Entra Password Protection](howto-password-ban-bad-on-premises-operations.md).
 
 Tip
 

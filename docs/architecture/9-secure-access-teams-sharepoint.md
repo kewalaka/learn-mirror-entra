@@ -43,12 +43,12 @@ This article is number 9 in a series of 10 articles. We recommend you review the
 
 Sharing in Microsoft 365 is partially governed by the **External Identities, External collaboration settings** in Microsoft Entra ID. If external sharing is disabled or restricted in Microsoft Entra ID, it overrides sharing settings configured in Microsoft 365. An exception is if Microsoft Entra B2B integration isn't enabled. You can configure SharePoint and OneDrive to support ad hoc sharing via one-time password (OTP). The following screenshot shows the External Identities, External collaboration settings dialog.
 
-![Screenshot of options and entries under External Identities, External collaboration settings.](media/secure-external-access/9-external-collaboration-settings-new.png)
+![Screenshot of options and entries under External Identities, External collaboration settings.](https://learn.microsoft.com/en-us/entra/architecture/media/secure-external-access/9-external-collaboration-settings-new.png)
 
 Learn more:
 
 - [Microsoft Entra admin center](https://entra.microsoft.com)
-- [External Identities in Microsoft Entra ID](../external-id/external-identities-overview)
+- [External Identities in Microsoft Entra ID](../external-id/external-identities-overview.md)
 
 ### Guest User access
 
@@ -96,16 +96,16 @@ Teams differentiates between external users (outside your organization) and gues
     - Use External Access setting to restrict or allow domains
 - **Guest Access** - manage guest access in Teams
 
-Learn more: [Use guest access and external access to collaborate with people outside your organization](/en-us/microsoftteams/communicate-with-users-from-other-organizations).
+Learn more: [Use guest access and external access to collaborate with people outside your organization](https://learn.microsoft.com/en-us/microsoftteams/communicate-with-users-from-other-organizations).
 
 The External Identities collaboration feature in Microsoft Entra ID controls permissions. You can increase restrictions in Teams, but restrictions can't be lower than Microsoft Entra settings.
 
 Learn more:
 
-- [Manage external meetings and chat in Microsoft Teams](/en-us/microsoftteams/trusted-organizations-external-meetings-chat)
-- [Step 1. Determine your cloud identity model](/en-us/microsoft-365/enterprise/deploy-identity-solution-identity-model)
-- [Identity models and authentication for Microsoft Teams](/en-us/microsoftteams/identify-models-authentication)
-- [Sensitivity labels for Microsoft Teams](/en-us/microsoftteams/sensitivity-labels)
+- [Manage external meetings and chat in Microsoft Teams](https://learn.microsoft.com/en-us/microsoftteams/trusted-organizations-external-meetings-chat)
+- [Step 1. Determine your cloud identity model](https://learn.microsoft.com/en-us/microsoft-365/enterprise/deploy-identity-solution-identity-model)
+- [Identity models and authentication for Microsoft Teams](https://learn.microsoft.com/en-us/microsoftteams/identify-models-authentication)
+- [Sensitivity labels for Microsoft Teams](https://learn.microsoft.com/en-us/microsoftteams/sensitivity-labels)
 
 ## Govern access in SharePoint and OneDrive
 
@@ -114,8 +114,8 @@ SharePoint administrators can find organization-wide settings in the SharePoint 
 Learn more:
 
 - [SharePoint admin center](https://microsoft-admin.sharepoint.com) - access permissions are required
-- [Get started with the SharePoint admin center](/en-us/sharepoint/manage-sites-in-new-admin-center)
-- [External sharing overview](/en-us/sharepoint/external-sharing-overview)
+- [Get started with the SharePoint admin center](https://learn.microsoft.com/en-us/sharepoint/manage-sites-in-new-admin-center)
+- [External sharing overview](https://learn.microsoft.com/en-us/sharepoint/external-sharing-overview)
 
 ### Integrating SharePoint and OneDrive with Microsoft Entra B2B
 
@@ -123,9 +123,9 @@ As a part of your strategy to govern external collaboration, it's recommended yo
 
 Learn more:
 
-- [Email one-time passcode authentication](../external-id/one-time-passcode)
-- [SharePoint and OneDrive integration with Microsoft Entra B2B](/en-us/sharepoint/sharepoint-azureb2b-integration)
-- [B2B collaboration overview](../external-id/what-is-b2b)
+- [Email one-time passcode authentication](../external-id/one-time-passcode.md)
+- [SharePoint and OneDrive integration with Microsoft Entra B2B](https://learn.microsoft.com/en-us/sharepoint/sharepoint-azureb2b-integration)
+- [B2B collaboration overview](../external-id/what-is-b2b.md)
 
 If you enable Microsoft Entra B2B integration, then SharePoint and OneDrive sharing is subject to the Microsoft Entra organizational relationships settings, such as **Members can invite** and **Guests can invite**.
 
@@ -133,9 +133,9 @@ If you enable Microsoft Entra B2B integration, then SharePoint and OneDrive shar
 
 In the Azure portal, you can use the External Sharing settings for SharePoint and OneDrive to help configure sharing policies. OneDrive restrictions can't be more permissive than SharePoint settings.
 
-Learn more: [External sharing overview](/en-us/sharepoint/external-sharing-overview)
+Learn more: [External sharing overview](https://learn.microsoft.com/en-us/sharepoint/external-sharing-overview)
 
-![Screenshot of external sharing settings for SharePoint and OneDrive.](media/secure-external-access/9-sharepoint-settings.png)
+![Screenshot of external sharing settings for SharePoint and OneDrive.](https://learn.microsoft.com/en-us/entra/architecture/media/secure-external-access/9-sharepoint-settings.png)
 
 #### External sharing settings recommendations
 
@@ -172,7 +172,7 @@ Access controls setting affect all users in your organization. Because you might
 
 In the SharePoint admin center, you can set how file and folder links are shared. You can configure the setting for each site.
 
-![Screenshot of File and folder links options.](media/secure-external-access/9-file-folder-links.png)
+![Screenshot of File and folder links options.](https://learn.microsoft.com/en-us/entra/architecture/media/secure-external-access/9-file-folder-links.png)
 
 With Microsoft Entra B2B integration enabled, sharing files and folders with users outside the organization results in the creation of a B2B user.
 
@@ -187,5 +187,5 @@ Enabling Anyone links isn't recommended. If you enable it, set an expiration, an
 
 Learn more:
 
-- [External sharing overview](/en-us/sharepoint/external-sharing-overview)
-- [SharePoint and OneDrive integration with Microsoft Entra B2B](/en-us/sharepoint/sharepoint-azureb2b-integration)
+- [External sharing overview](https://learn.microsoft.com/en-us/sharepoint/external-sharing-overview)
+- [SharePoint and OneDrive integration with Microsoft Entra B2B](https://learn.microsoft.com/en-us/sharepoint/sharepoint-azureb2b-integration)

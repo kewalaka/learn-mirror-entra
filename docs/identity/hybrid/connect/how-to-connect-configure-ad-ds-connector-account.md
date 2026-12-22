@@ -34,13 +34,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra Connect: Configure AD DS Connector Account Permissions  - Microsoft Entra ID
 
-The PowerShell module named [`ADSyncConfig.psm1`](reference-connect-adsyncconfig) was introduced with build 1.1.880.0 (released in August 2018) that includes a collection of cmdlets to help you configure the correct Active Directory permissions for your Microsoft Entra Connect deployment.
+The PowerShell module named [`ADSyncConfig.psm1`](reference-connect-adsyncconfig.md) was introduced with build 1.1.880.0 (released in August 2018) that includes a collection of cmdlets to help you configure the correct Active Directory permissions for your Microsoft Entra Connect deployment.
 
 ## Overview
 
 The following PowerShell cmdlets can be used to set up Active Directory permissions of the AD DS Connector account, for each feature that you select to enable in Microsoft Entra Connect. To prevent any issues, you should prepare Active Directory permissions in advance whenever you want to install Microsoft Entra Connect using a custom domain account to connect to your forest. This ADSyncConfig module can also be used to configure permissions after Microsoft Entra Connect is deployed.
 
-![overview of ad ds account](media/how-to-connect-configure-ad-ds-connector-account/configure1.png)
+![overview of ad ds account](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-configure-ad-ds-connector-account/configure1.png)
 
 For Microsoft Entra Connect Express installation, an automatically generated account (MSOL\_nnnnnnnnnn) is created in Active Directory with all the necessary permission. You don't need to use this ADSyncConfig module unless you have blocked permissions inheritance on organizational units or on specific Active Directory objects that you want to synchronize to Microsoft Entra ID.
 
@@ -50,23 +50,23 @@ The following table provides a summary of the permissions required on AD objects
 
 | Feature | Permissions |
 | --- | --- |
-| ms-DS-ConsistencyGuid feature | Read and Write permissions to the ms-DS-ConsistencyGuid attribute documented in [Design Concepts - Using ms-DS-ConsistencyGuid as sourceAnchor](plan-connect-design-concepts#using-ms-ds-consistencyguid-as-sourceanchor). |
+| ms-DS-ConsistencyGuid feature | Read and Write permissions to the ms-DS-ConsistencyGuid attribute documented in [Design Concepts - Using ms-DS-ConsistencyGuid as sourceAnchor](plan-connect-design-concepts.md#using-ms-ds-consistencyguid-as-sourceanchor). |
 | Password hash sync | - Replicate Directory Changes - required for basic read only<br>- Replicate Directory Changes All |
-| Exchange hybrid deployment | Read and Write permissions to the attributes documented in [Exchange hybrid writeback](reference-connect-sync-attributes-synchronized#exchange-hybrid-writeback) for users, groups, and contacts. |
-| Exchange Mail Public Folder | Read permissions to the attributes documented in [Exchange Mail Public Folder](reference-connect-sync-attributes-synchronized#exchange-mail-public-folder) for public folders. |
-| Password writeback | Read and Write permissions to the attributes documented in [Getting started with password management](../../authentication/tutorial-enable-sspr-writeback) for users. |
-| Device writeback | Read and Write permissions to device objects and containers documented in [device writeback](how-to-connect-device-writeback). |
+| Exchange hybrid deployment | Read and Write permissions to the attributes documented in [Exchange hybrid writeback](reference-connect-sync-attributes-synchronized.md#exchange-hybrid-writeback) for users, groups, and contacts. |
+| Exchange Mail Public Folder | Read permissions to the attributes documented in [Exchange Mail Public Folder](reference-connect-sync-attributes-synchronized.md#exchange-mail-public-folder) for public folders. |
+| Password writeback | Read and Write permissions to the attributes documented in [Getting started with password management](../../authentication/tutorial-enable-sspr-writeback.md) for users. |
+| Device writeback | Read and Write permissions to device objects and containers documented in [device writeback](how-to-connect-device-writeback.md). |
 | Group writeback | Read, Create, Update, and Delete group objects for synchronized **Office 365 groups**. |
 
 ## Using the ADSyncConfig PowerShell module
 
-The ADSyncConfig module requires the [Remote Server Administration Tools (RSAT) for AD DS](/en-us/windows-server/remote/remote-server-administration-tools) since it depends on the AD DS PowerShell module and tools. To install RSAT for AD DS, open a Windows PowerShell window with ‘Run As Administrator’ and execute:
+The ADSyncConfig module requires the [Remote Server Administration Tools (RSAT) for AD DS](https://learn.microsoft.com/en-us/windows-server/remote/remote-server-administration-tools) since it depends on the AD DS PowerShell module and tools. To install RSAT for AD DS, open a Windows PowerShell window with ‘Run As Administrator’ and execute:
 
 ```powershell
 Install-WindowsFeature "RSAT-AD-Tools"
 ```
 
-![Configure](media/how-to-connect-configure-ad-ds-connector-account/configure2.png)
+![Configure](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-configure-ad-ds-connector-account/configure2.png)
 
 Note
 
@@ -84,7 +84,7 @@ To check all the cmdlets included in this module you can type:
 Get-Command -Module AdSyncConfig
 ```
 
-![Check](media/how-to-connect-configure-ad-ds-connector-account/configure3.png)
+![Check](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-configure-ad-ds-connector-account/configure3.png)
 
 Each cmdlet has the same parameters to input the AD DS Connector Account and an AdminSDHolder switch. To specify your AD DS Connector Account, you can provide the account name and domain, or just the account Distinguished Name (DN),
 

@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 Welcome! This probably isn't the page you were expecting. While we work on a fix, this link should take you to the right article:
 
 > 
-> [Quickstart: Add sign-in with Microsoft to an ASP.NET Core web app](quickstart-web-app-dotnet-core-sign-in)
+> [Quickstart: Add sign-in with Microsoft to an ASP.NET Core web app](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-dotnet-core-sign-in)
 
 We apologize for the inconvenience and appreciate your patience while we work to get this resolved.
 
@@ -51,7 +51,7 @@ For the code sample in this quickstart to work:
 
 The authorization endpoint will issue request ID tokens.
 
-![Already configured](media/quickstart-v2-aspnet-webapp/green-check.png) Your application is configured with these attributes.
+![Already configured](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-v2-aspnet-webapp/green-check.png) Your application is configured with these attributes.
 
 ### Step 2: Download the ASP.NET Core project
 
@@ -75,7 +75,7 @@ This section gives an overview of the code required to sign in users. This overv
 
 ### How the sample works
 
-![Diagram of the interaction between the web browser, the web app, and the Microsoft identity platform in the sample app.](media/quickstart-v2-aspnet-core-webapp/aspnetcorewebapp-intro.svg)
+![Diagram of the interaction between the web browser, the web app, and the Microsoft identity platform in the sample app.](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-v2-aspnet-core-webapp/aspnetcorewebapp-intro.svg)
 
 ### Startup class
 
@@ -130,4 +130,4 @@ You can protect a controller or controller methods by using the `[Authorize]` at
 
 ## Help and support
 
-If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options).
+If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options.md).

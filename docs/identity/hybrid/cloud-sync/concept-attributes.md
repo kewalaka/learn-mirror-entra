@@ -46,13 +46,13 @@ Microsoft Entra ID has two types of properties:
 - **Built-in properties**: Properties that are predefined by the Microsoft Entra schema. These properties provide different uses and might or might not be accessible.
 - **Directory extensions**: Properties that are provided so that you can customize Microsoft Entra ID for your own use. For example, if you've extended your on-premises Active Directory with a certain attribute and want to flow that attribute, you can use one of the custom properties that's provided.
 
-Each cloud sync configuration includes a [synchronization schema](/en-us/graph/api/resources/synchronization-synchronizationschema). This synchronization schema defines what objects will be synchronized and how they are synchronized.
+Each cloud sync configuration includes a [synchronization schema](https://learn.microsoft.com/en-us/graph/api/resources/synchronization-synchronizationschema). This synchronization schema defines what objects will be synchronized and how they are synchronized.
 
 ## Attributes and expressions
 
 When an object such as a user is provisioned to Microsoft Entra ID, a new instance of the user object is created. This creation includes the properties of that object, which are also known as attributes. Initially, the newly created object has its attributes set to values that are determined by the synchronization rules. These attributes are then kept up to date via the cloud provisioning agent.
 
-![Object provisioning](media/concept-attributes/attribute-1.png)
+![Object provisioning](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/concept-attributes/attribute-1.png)
 
 For example, a user might be part of a Marketing department. Their Microsoft Entra department attribute is initially created when they're provisioned, and the value is set to Marketing. Six months later if they change to Sales, their on-premises Active Directory department attribute is changed to Sales. This change synchronizes to Microsoft Entra ID and is reflected in their Microsoft Entra user object.
 
@@ -67,7 +67,7 @@ For example, if you had the mail attribute "john.smith@contoso.com" and needed t
 - **INPUT** (mail): "john.smith@contoso.com"
 - **OUTPUT**: "john.smith"
 
-For more information on how to write custom expressions and the syntax, see [Writing expressions for attribute mappings in Microsoft Entra ID](../../app-provisioning/functions-for-customizing-application-data).
+For more information on how to write custom expressions and the syntax, see [Writing expressions for attribute mappings in Microsoft Entra ID](../../app-provisioning/functions-for-customizing-application-data.md).
 
 The following table lists common attributes and how they're synchronized to Microsoft Entra ID.
 
@@ -263,6 +263,6 @@ To view the cloud sync configuration synchronization schema and verify it, follo
 8. Now run the query `https://graph.microsoft.com/beta/serviceprincipals/{Service Principal Id}/synchronization/jobs/{AD2AAD Provisioning id}/schema`.
 
     Replace `{Service Principal Id}` and `{AD2ADD Provisioning Id}` with your values.
-9. This query returns the [synchronization schema](/en-us/graph/api/resources/synchronization-synchronizationschema).
+9. This query returns the [synchronization schema](https://learn.microsoft.com/en-us/graph/api/resources/synchronization-synchronizationschema).
 
-    ![Returned schema](media/concept-attributes/schema-1.png)
+    ![Returned schema](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/concept-attributes/schema-1.png)

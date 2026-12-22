@@ -57,13 +57,13 @@ Let's examine a few real-world scenarios and see how they align with each of the
 
 During mergers and acquisitions, the ability to quickly enable collaboration is crucial, allowing businesses to function cohesively while complex IT decisions are being made. For instance, when a newly acquired company's employees need immediate access to applications such as the internal help desk ticketing system or benefits application, cross-tenant synchronization proves invaluable. This synchronization process allows users from the acquired company to be provisioned into the application hub from day one, granting them access to SaaS apps, on-premises applications, and other cloud resources. Within the target tenant, admins can set up access packages to grant time limited access to additional applications such as Salesforce and Amazon Web Services that contain business critical data. The following diagram shows recently acquired tenants on the left and their users being provisioned into the parent company's tenant, which grants users access to the necessary resources.
 
-![Diagram that shows multiple source tenants synchronizing with a single target tenant.](media/cross-tenant-synchronization-topology/hub-1.png)
+![Diagram that shows multiple source tenants synchronizing with a single target tenant.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-topology/hub-1.png)
 
 ## Separate collaboration and resource tenants (user hub)
 
 As organizations scale their usage of Azure, they often create dedicated tenants for managing critical Azure resources. Meanwhile, they rely on a central hub tenant for user provisioning. This model empowers administrators in the hub tenant to establish central security and governance policies while granting development teams greater autonomy and agility to deploy required Azure resources. Cross-tenant synchronization supports this topology by enabling administrators to provision a subset of users into the spoke tenants and manage the lifecycle of those users.
 
-![Diagram that shows a source tenant synchronizing with multiple target tenants.](media/cross-tenant-synchronization-topology/hub-2.png)
+![Diagram that shows a source tenant synchronizing with multiple target tenants.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-topology/hub-2.png)
 
 ## Mesh
 
@@ -73,7 +73,7 @@ While some companies centralize their users within a single tenant, others have 
 
 In this scenario, each tenant represents a different company within the same parent organization. Administrators in each tenant choose a subset of users to provision into the target tenant. This solution provides flexibility for each tenant to operate independently, while facilitating collaboration when users need access to critical resources.
 
-![Diagram that shows a partial-mesh topology synchronizing with multiple tenants.](media/cross-tenant-synchronization-topology/mesh.png)
+![Diagram that shows a partial-mesh topology synchronizing with multiple tenants.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-topology/mesh.png)
 
 Cross-tenant synchronization is one way. An internal member user can be synchronized into multiple tenants as an external user. When the topology shows a synchronization going in both directions, it's a distinct set of users in each direction and each arrow is a separate configuration.
 
@@ -81,7 +81,7 @@ Cross-tenant synchronization is one way. An internal member user can be synchron
 
 In this scenario, the organization has designated different tenants for each business unit. The business units work closely together, in particular using Microsoft Teams. As a result, each tenant has chosen to provision all users across the four tenants in the organization. As new users join the company or leave, the provisioning service takes care of creating and deleting users. The organization has also configured a multitenant organization that includes all four tenants. Now when users need to collaborate in Teams, they're able to easily find users across the company and start chats and meetings with those users.
 
-![Diagram that shows a ful-mesh topology synchronizing with multiple tenants.](media/cross-tenant-synchronization-topology/mesh-2.png)
+![Diagram that shows a ful-mesh topology synchronizing with multiple tenants.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-topology/mesh-2.png)
 
 ## Just-in-time
 
@@ -93,11 +93,11 @@ Consider Contoso and Litware, separate organizations engaged in a multi-year joi
 
 The following diagram shows how two organizations can just-in-time collaborate by using connected organizations and entitlement management.
 
-![Diagram that shows just-in-time collaboration by using connected organizations and entitlement management.](media/cross-tenant-synchronization-topology/connected-organization.png)
+![Diagram that shows just-in-time collaboration by using connected organizations and entitlement management.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-topology/connected-organization.png)
 
 ## Supported scenarios
 
-Cross-tenant synchronization supports importing [internal users](/en-us/entra/external-id/user-properties) in the source tenant and provisioning [external users](/en-us/entra/external-id/user-properties) in the target tenant.
+Cross-tenant synchronization supports importing [internal users](../../external-id/user-properties.md) in the source tenant and provisioning [external users](../../external-id/user-properties.md) in the target tenant.
 
 | Source tenant credentials | Source tenant userType | Target tenant credentials | Target tenant userType | Scenario supported? |
 | --- | --- | --- | --- | --- |

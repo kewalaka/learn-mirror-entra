@@ -38,21 +38,21 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-A domain name is an important part of the identifier for resources in many Microsoft Entra deployments. It's part of a user name or email address for a user, part of the address for a group, and is sometimes part of the app ID URI for an application. A resource in Microsoft Entra ID can include a domain name that's owned by the Microsoft Entra organization (sometimes called a tenant) that contains the resource. The [Domain Name Administrator](../role-based-access-control/permissions-reference#domain-name-administrator) role is the least privileged role required to manage domains in Microsoft Entra ID.
+A domain name is an important part of the identifier for resources in many Microsoft Entra deployments. It's part of a user name or email address for a user, part of the address for a group, and is sometimes part of the app ID URI for an application. A resource in Microsoft Entra ID can include a domain name that's owned by the Microsoft Entra organization (sometimes called a tenant) that contains the resource. The [Domain Name Administrator](../role-based-access-control/permissions-reference.md#domain-name-administrator) role is the least privileged role required to manage domains in Microsoft Entra ID.
 
 ## Set the primary domain name for your Microsoft Entra organization
 
 When your organization is created, the initial domain name, such as "contoso.onmicrosoft.com," is also the primary domain name. The primary domain is the default domain name for a new user when you create a new user. Setting a primary domain name streamlines the process for an administrator to create new users in the portal. To change the primary domain name:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Domain Name Administrator](../role-based-access-control/permissions-reference#domain-name-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Domain Name Administrator](../role-based-access-control/permissions-reference.md#domain-name-administrator).
 2. Browse to **Entra ID** &gt; **Domain names**
 3. Select **Custom domain names**.
 
-    ![Screenshot of opening the user management page.](media/domains-manage/add-custom-domain.png)
+    ![Screenshot of opening the user management page.](https://learn.microsoft.com/en-us/entra/identity/users/media/domains-manage/add-custom-domain.png)
 4. Select the name of the domain that you want to be the primary domain.
 5. Select the **Make primary** command. Confirm your choice when prompted.
 
-    ![Screenshot of making a domain name the primary.](media/domains-manage/make-primary-domain.png)
+    ![Screenshot of making a domain name the primary.](https://learn.microsoft.com/en-us/entra/identity/users/media/domains-manage/make-primary-domain.png)
 
 You can change the primary domain name for your organization to be any verified custom domain that isn't federated. Changing the primary domain for your organization doesn't change the user name for any existing users.
 
@@ -84,13 +84,13 @@ You must change or delete any such resource in your Microsoft Entra organization
 
 Note
 
-To delete the custom domain, use an account with at least the [Domain Name Administrator](../role-based-access-control/permissions-reference#domain-name-administrator) role that is based on either the default domain (onmicrosoft.com) or a different custom domain (mydomainname.com).
+To delete the custom domain, use an account with at least the [Domain Name Administrator](../role-based-access-control/permissions-reference.md#domain-name-administrator) role that is based on either the default domain (onmicrosoft.com) or a different custom domain (mydomainname.com).
 
 ## ForceDelete option
 
-You can `ForceDelete` a domain name in the [Azure portal](https://portal.azure.com) or using [Microsoft Graph API](/en-us/graph/api/domain-forcedelete). These options use an asynchronous operation and update all references from the custom domain name like “user@contoso.com” to the initial default domain name such as "user@contoso.onmicrosoft.com."
+You can `ForceDelete` a domain name in the [Azure portal](https://portal.azure.com) or using [Microsoft Graph API](https://learn.microsoft.com/en-us/graph/api/domain-forcedelete). These options use an asynchronous operation and update all references from the custom domain name like “user@contoso.com” to the initial default domain name such as "user@contoso.onmicrosoft.com."
 
-To call **ForceDelete** in the Azure portal, you must ensure that there are fewer than 1,000 references to the domain name, and any references where Exchange is the provisioning service must be updated or removed in the [Exchange Admin Center (EAC)](/en-us/exchange/exchange-admin-center). This includes Exchange Mail-Enabled Security Groups and distributed lists. For more information, see [Removing mail-enabled security groups](/en-us/Exchange/recipients/mail-enabled-security-groups#Remove%20mail-enabled%20security%20groups). Also, the **ForceDelete** operation doesn't succeed if either of the following is true:
+To call **ForceDelete** in the Azure portal, you must ensure that there are fewer than 1,000 references to the domain name, and any references where Exchange is the provisioning service must be updated or removed in the [Exchange Admin Center (EAC)](https://learn.microsoft.com/en-us/exchange/exchange-admin-center). This includes Exchange Mail-Enabled Security Groups and distributed lists. For more information, see [Removing mail-enabled security groups](https://learn.microsoft.com/en-us/Exchange/recipients/mail-enabled-security-groups#Remove%20mail-enabled%20security%20groups). Also, the **ForceDelete** operation doesn't succeed if either of the following is true:
 
 - You purchased a domain via Microsoft 365 domain subscription services
 - You're a partner administering on behalf of another customer organization
@@ -121,9 +121,9 @@ Microsoft won't allow a domain name to be verified with more than one Microsoft 
 
 ## Frequently asked questions
 
-**Q: Why is the domain deletion failing with an error that states that I have Exchange mastered groups on this domain name?** **A:** Today, certain groups like Mail-Enabled Security groups and distributed lists are provisioned by Exchange and need to be manually cleaned up in [Exchange Admin Center](/en-us/exchange/exchange-admin-center). There might be lingering ProxyAddresses, which rely on the custom domain name and will need to be updated manually to another domain name.
+**Q: Why is the domain deletion failing with an error that states that I have Exchange mastered groups on this domain name?** **A:** Today, certain groups like Mail-Enabled Security groups and distributed lists are provisioned by Exchange and need to be manually cleaned up in [Exchange Admin Center](https://learn.microsoft.com/en-us/exchange/exchange-admin-center). There might be lingering ProxyAddresses, which rely on the custom domain name and will need to be updated manually to another domain name.
 
-**Q: I am logged in as admin@contoso.com but I cannot delete the domain name “contoso.com”?** **A:** You can't reference the custom domain name you're trying to delete in your user account name. Ensure that your account with at least the [Domain Name Administrator](../role-based-access-control/permissions-reference#domain-name-administrator) role is using the initial default domain name (.onmicrosoft.com) such as admin@contoso.onmicrosoft.com. Sign in with a different account that has at least the [Domain Name Administrator](../role-based-access-control/permissions-reference#domain-name-administrator) role, such as admin@contoso.onmicrosoft.com or another custom domain name like “fabrikam.com” where the account is admin@fabrikam.com.
+**Q: I am logged in as admin@contoso.com but I cannot delete the domain name “contoso.com”?** **A:** You can't reference the custom domain name you're trying to delete in your user account name. Ensure that your account with at least the [Domain Name Administrator](../role-based-access-control/permissions-reference.md#domain-name-administrator) role is using the initial default domain name (.onmicrosoft.com) such as admin@contoso.onmicrosoft.com. Sign in with a different account that has at least the [Domain Name Administrator](../role-based-access-control/permissions-reference.md#domain-name-administrator) role, such as admin@contoso.onmicrosoft.com or another custom domain name like “fabrikam.com” where the account is admin@fabrikam.com.
 
 **Q: I clicked the Delete domain button and see `In Progress` status for the Delete operation. How long does it take? What happens if it fails?** **A:** The delete domain operation is an asynchronous background task that renames all references to the domain name. It might take up to 24 hours to complete. If domain deletion fails, ensure that you don’t have:
 
@@ -138,5 +138,5 @@ Also note that the ForceDelete option won't work if the domain uses Federated au
 
 Most management tasks for domain names in Microsoft Entra ID can also be completed using Microsoft PowerShell, or programmatically using the Microsoft Graph API.
 
-- [Using PowerShell to manage domain names in Microsoft Entra ID](/en-us/powershell/module/azuread/?preserve-view=true#domains)
-- [`Domain` resource type](/en-us/graph/api/resources/domain)
+- [Using PowerShell to manage domain names in Microsoft Entra ID](https://learn.microsoft.com/en-us/powershell/module/azuread/?preserve-view=true#domains)
+- [`Domain` resource type](https://learn.microsoft.com/en-us/graph/api/resources/domain)

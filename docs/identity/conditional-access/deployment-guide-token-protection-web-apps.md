@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This guide covers the steps required to deploy and enforce Token Protection for sign-in session tokens used by web (browser-based) applications that access Azure Resource Manager (ARM).
 
-For an overview of Token Protection and supported platforms, see [Token Protection in Microsoft Entra Conditional Access](concept-token-protection). Review the overview documentation before using this deployment guide.
+For an overview of Token Protection and supported platforms, see [Token Protection in Microsoft Entra Conditional Access](concept-token-protection.md). Review the overview documentation before using this deployment guide.
 
 Note
 
@@ -45,7 +45,7 @@ Token Protection for web applications is currently in preview. Preview features 
 
 Note
 
-Since support for web applications is in preview, we recommend that you first deploy Token Protection for native applications, including enforcing the policy for at least a pilot group of users, before you try this preview for web applications. For guidance, see the deployment guides for [Windows](deployment-guide-token-protection-windows) and [Apple](deployment-guide-token-protection-apple) devices.
+Since support for web applications is in preview, we recommend that you first deploy Token Protection for native applications, including enforcing the policy for at least a pilot group of users, before you try this preview for web applications. For guidance, see the deployment guides for [Windows](deployment-guide-token-protection-windows.md) and [Apple](deployment-guide-token-protection-apple.md) devices.
 
 ## Prerequisites
 
@@ -84,14 +84,14 @@ Only the preceding web applications are supported. Users' **access to other web 
 | Windows 11 (build 26100.8246 / 26200.8246 or later) | Microsoft Edge, Google Chrome | Microsoft Entra joined, hybrid joined, or registered^1^ |
 | macOS | Microsoft Edge, Google Chrome | MDM-managed only |
 
-^1^ Some device registration types aren't supported. See the list of [unsupported device registration types](deployment-guide-token-protection-windows).
+^1^ Some device registration types aren't supported. See the list of [unsupported device registration types](deployment-guide-token-protection-windows.md).
 
 ## Enable Token Protection for ARM on Windows and macOS
 
 To minimize the likelihood of user disruption due to app, browser, or device incompatibility, follow these recommendations:
 
 - Start with a pilot group of users and expand over time.
-- Create a Conditional Access policy for Token Protection in [report-only mode](concept-conditional-access-report-only) before enforcing it.
+- Create a Conditional Access policy for Token Protection in [report-only mode](concept-conditional-access-report-only.md) before enforcing it.
 - Capture both interactive and non-interactive sign-in logs.
 - Analyze these logs long enough to cover normal application use. Instructions for analyzing and understanding user impact are described in the following sections.
 - Add known, reliable users to a user group and enforce the policy.
@@ -120,13 +120,13 @@ Complete the following on each device either manually or via Group Policy or Int
 
 1. Install the Microsoft Company Portal or deploy it via your MDM solution. Company Portal serves as the authentication broker for Microsoft Entra sign-ins.
 2. Enable hardware-backed registration using one of the following options:
-    - **Option A:** Enable the [Microsoft Enterprise SSO plug-in](../../identity-platform/apple-sso-plugin).
-    - **Option B:** Configure **Platform SSO for macOS**. Platform SSO uses hardware-backed storage by default and requires no extra flag configuration. For setup instructions, see [Configure Platform SSO for macOS devices in Microsoft Intune](/en-us/intune/intune-service/configuration/platform-sso-macos).
+    - **Option A:** Enable the [Microsoft Enterprise SSO plug-in](../../identity-platform/apple-sso-plugin.md).
+    - **Option B:** Configure **Platform SSO for macOS**. Platform SSO uses hardware-backed storage by default and requires no extra flag configuration. For setup instructions, see [Configure Platform SSO for macOS devices in Microsoft Intune](https://learn.microsoft.com/en-us/intune/intune-service/configuration/platform-sso-macos).
 3. Install the **Microsoft Single Sign-On** browser extension in Microsoft Edge or Google Chrome, as described in the preceding Windows section.
 
 #### What to expect after Step 1
 
-Once the device meets the prerequisites and configuration propagates, authentication requests from supported applications and browsers stop completing entirely inside the browser and are instead handled by the platform authentication broker. This behavior is what allows those applications to use device-bound sign-in session tokens, such as [Primary Refresh Tokens (PRTs)](../devices/concept-primary-refresh-token), and satisfy the Token Protection Conditional Access policy.
+Once the device meets the prerequisites and configuration propagates, authentication requests from supported applications and browsers stop completing entirely inside the browser and are instead handled by the platform authentication broker. This behavior is what allows those applications to use device-bound sign-in session tokens, such as [Primary Refresh Tokens (PRTs)](../devices/concept-primary-refresh-token.md), and satisfy the Token Protection Conditional Access policy.
 
 Plan for the following:
 
@@ -153,12 +153,12 @@ Because Conditional Access policies requiring token protection are currently onl
 
 In addition, you should configure the following policies:
 
-- [Block access from unknown platforms](policy-all-users-device-unknown-unsupported)
-- [Require device compliance for all known platforms](policy-all-users-device-compliance)
+- [Block access from unknown platforms](policy-all-users-device-unknown-unsupported.md)
+- [Require device compliance for all known platforms](policy-all-users-device-compliance.md)
 
 ### Step 3: Review readiness for enforcement with logs and metrics
 
-After the report-only policy is in place and running, you should review the [Policy impact](concept-conditional-access-report-only), analyze your [sign-in logs](../monitoring-health/concept-sign-ins), and [investigate with Log Analytics](../monitoring-health/howto-analyze-activity-logs-log-analytics) to review enforcement readiness.
+After the report-only policy is in place and running, you should review the [Policy impact](concept-conditional-access-report-only.md), analyze your [sign-in logs](../monitoring-health/concept-sign-ins.md), and [investigate with Log Analytics](../monitoring-health/howto-analyze-activity-logs-log-analytics.md) to review enforcement readiness.
 
 #### Sign-in logs
 
@@ -192,7 +192,7 @@ To understand why a request shows as *unbound* or to identify which users you ca
 | Status code | Description | Action required |
 | --- | --- | --- |
 | 1002 | Unbound – request is unbound due to the lack of Microsoft Entra ID device state. | User must register or join the device. |
-| 1003 | Unbound – device not registered with secure credentials (legacy registration). | **Windows:** This error could be due to an [unsupported device registration](deployment-guide-token-protection-windows) type, or the device wasn't registered using fresh sign-in credentials.**macOS:** User performs a one-time device registration upgrade (self-remediable). |
+| 1003 | Unbound – device not registered with secure credentials (legacy registration). | **Windows:** This error could be due to an [unsupported device registration](deployment-guide-token-protection-windows.md) type, or the device wasn't registered using fresh sign-in credentials.**macOS:** User performs a one-time device registration upgrade (self-remediable). |
 | 1004 (macOS only) | Unbound – device registration isn't hardware-backed. | User performs a one-time device registration upgrade (self-remediable). |
 | 1005 | Unbound – unspecified reason. | Varies; investigate with the correlation ID. |
 | 1006 | Unbound – OS version isn't supported. | User upgrades the OS to Windows 11 build 26100.8246 / 26200.8246 or later, or to a supported macOS version. |

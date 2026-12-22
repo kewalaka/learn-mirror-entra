@@ -43,11 +43,11 @@ Note
 
 One event in Privileged Identity Management can generate email notifications to multiple recipients – assignees, approvers, or administrators. The maximum number of notifications sent per one event is 1000. If the number of recipients exceeds 1000 – only the first 1000 recipients will receive an email notification. This doesn't prevent other assignees, administrators, or approvers from using their permissions in Microsoft Entra ID and Privileged Identity Management.
 
-![Screenshot that shows the alerts page with a list of alerts and their severity.](media/pim-how-to-configure-security-alerts/view-alerts.png)
+![Screenshot that shows the alerts page with a list of alerts and their severity.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-configure-security-alerts/view-alerts.png)
 
 ## License requirements
 
-Using Privileged Identity Management requires licenses. For more information on licensing, see [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals) .
+Using Privileged Identity Management requires licenses. For more information on licensing, see [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals.md) .
 
 ## Security alerts
 
@@ -69,7 +69,7 @@ Severity: **Low**
 | --- | --- |
 | **Why do I get this alert?** | Users that have assigned privileged roles they don't need increase the chances of an attack. It's also easier for attackers to remain unnoticed in accounts that aren't actively being used. |
 | **How to fix?** | Review the users in the list and remove them from privileged roles that they don't need. |
-| **Prevention** | Assign privileged roles only to users who have a business justification. Schedule regular [access reviews](pim-create-roles-and-resource-roles-review) to verify that users still need their access. |
+| **Prevention** | Assign privileged roles only to users who have a business justification. Schedule regular [access reviews](pim-create-roles-and-resource-roles-review.md) to verify that users still need their access. |
 | **In-portal mitigation action** | Removes the account from their privileged role. |
 | **Trigger** | Triggered if a user goes over a specified number of days without activating a role. |
 | **Number of days** | This setting specifies the maximum number of days, from 0 to 100, that a user can go without activating a role. |
@@ -81,8 +81,8 @@ Severity: **Low**
 | - | Description |
 | --- | --- |
 | **Why do I get this alert?** | Without multifactor authentication, compromised users can activate privileged roles. |
-| **How to fix?** | Review the list of roles and [require multifactor authentication](pim-how-to-change-default-settings) for every role. |
-| **Prevention** | [Require MFA](pim-how-to-change-default-settings) for every role. |
+| **How to fix?** | Review the list of roles and [require multifactor authentication](pim-how-to-change-default-settings.md) for every role. |
+| **Prevention** | [Require MFA](pim-how-to-change-default-settings.md) for every role. |
 | **In-portal mitigation action** | Makes multifactor authentication required for activation of the privileged role. |
 
 ### The organization doesn't have Microsoft Entra ID P2 or Microsoft Entra ID Governance
@@ -92,7 +92,7 @@ Severity: **Low**
 | - | Description |
 | --- | --- |
 | **Why do I get this alert?** | The current Microsoft Entra organization doesn't have Microsoft Entra ID P2 or Microsoft Entra ID Governance. |
-| **How to fix?** | Review information about [Microsoft Entra editions](../../fundamentals/licensing). Upgrade to Microsoft Entra ID P2 or Microsoft Entra ID Governance. |
+| **How to fix?** | Review information about [Microsoft Entra editions](../../fundamentals/licensing.md). Upgrade to Microsoft Entra ID P2 or Microsoft Entra ID Governance. |
 
 ### Potential stale accounts in a privileged role
 
@@ -102,9 +102,9 @@ Severity: **Medium**
 | --- | --- |
 | **Why do I get this alert?** | This alert is no longer triggered based on the last password change date of for an account. This alert is for accounts in a privileged role that haven't signed in during the past *n* days, where *n* is a configurable number of days between 1 and 365. These accounts might be service or shared accounts that aren't being maintained and are vulnerable to attackers. |
 | **How to fix?** | Review the accounts in the list. If they no longer need access, remove them from their privileged roles. |
-| **Prevention** | Ensure that accounts that are shared are rotating strong passwords when there's a change in the users that know the password. Regularly review accounts with privileged roles using [access reviews](pim-create-roles-and-resource-roles-review) and remove role assignments that are no longer needed. |
+| **Prevention** | Ensure that accounts that are shared are rotating strong passwords when there's a change in the users that know the password. Regularly review accounts with privileged roles using [access reviews](pim-create-roles-and-resource-roles-review.md) and remove role assignments that are no longer needed. |
 | **In-portal mitigation action** | Removes the account from their privileged role. |
-| **Best practices** | Shared, service, and emergency access accounts that authenticate using a password and are assigned to highly privileged administrative roles such as Global Administrator or Security Administrator should have their passwords rotated for the following cases:<br>- After a security incident involving misuse or compromise of administrative access rights<br>- After any user's privileges are changed so that they're no longer an administrator (for example, after an employee who was an administrator leaves IT or leaves the organization)<br>- At regular intervals (for example, quarterly or yearly), even if there was no known breach or change to IT staffing<br><br>Since multiple people have access to these accounts' credentials, the credentials should be rotated to ensure that people that have left their roles can no longer access the accounts. [Learn more about securing accounts](../../identity/role-based-access-control/security-planning) |
+| **Best practices** | Shared, service, and emergency access accounts that authenticate using a password and are assigned to highly privileged administrative roles such as Global Administrator or Security Administrator should have their passwords rotated for the following cases:<br>- After a security incident involving misuse or compromise of administrative access rights<br>- After any user's privileges are changed so that they're no longer an administrator (for example, after an employee who was an administrator leaves IT or leaves the organization)<br>- At regular intervals (for example, quarterly or yearly), even if there was no known breach or change to IT staffing<br><br>Since multiple people have access to these accounts' credentials, the credentials should be rotated to ensure that people that have left their roles can no longer access the accounts. [Learn more about securing accounts](../../identity/role-based-access-control/security-planning.md) |
 
 ### Roles are being assigned outside of Privileged Identity Management
 
@@ -142,8 +142,8 @@ Severity: **Low**
 | - | Description |
 | --- | --- |
 | **Why do I get this alert?** | Multiple activations to the same privileged role by the same user is a sign of an attack. |
-| **How to fix?** | Review the users in the list and ensure that the [activation duration](pim-how-to-change-default-settings) for their privileged role is set long enough for them to perform their tasks. |
-| **Prevention** | Ensure that the [activation duration](pim-how-to-change-default-settings) for privileged roles is set long enough for users to perform their tasks.[Require multifactor authentication](pim-how-to-change-default-settings) for privileged roles that have accounts shared by multiple administrators. |
+| **How to fix?** | Review the users in the list and ensure that the [activation duration](pim-how-to-change-default-settings.md) for their privileged role is set long enough for them to perform their tasks. |
+| **Prevention** | Ensure that the [activation duration](pim-how-to-change-default-settings.md) for privileged roles is set long enough for users to perform their tasks.[Require multifactor authentication](pim-how-to-change-default-settings.md) for privileged roles that have accounts shared by multiple administrators. |
 | **In-portal mitigation action** | N/A |
 | **Trigger** | Triggered if a user activates the same privileged role multiple times within a specified period. You can configure both the time period and the number of activations. |
 | **Activation renewal timeframe** | This setting specifies in days, hours, minutes, and seconds the time period you want to use to track suspicious renewals. |
@@ -153,10 +153,10 @@ Severity: **Low**
 
 Follow these steps to configure security alerts for Microsoft Entra roles in Privileged Identity Management:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
-2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Microsoft Entra roles** &gt; **Alerts** &gt; **Setting**. For information about how to add the Privileged Identity Management tile to your dashboard, see [Start using Privileged Identity Management](pim-getting-started).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
+2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Microsoft Entra roles** &gt; **Alerts** &gt; **Setting**. For information about how to add the Privileged Identity Management tile to your dashboard, see [Start using Privileged Identity Management](pim-getting-started.md).
 
-    ![Screenshot of the alerts page with the settings highlighted.](media/pim-how-to-configure-security-alerts/alert-settings.png)
+    ![Screenshot of the alerts page with the settings highlighted.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-configure-security-alerts/alert-settings.png)
 3. Customize settings on the different alerts to work with your environment and security goals.
 
-    ![Screenshot of the alert setting page.](media/pim-how-to-configure-security-alerts/security-alert-settings.png)
+    ![Screenshot of the alert setting page.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-configure-security-alerts/security-alert-settings.png)

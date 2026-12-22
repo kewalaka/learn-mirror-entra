@@ -74,14 +74,14 @@ Microsoft single sign-on for Linux is supported on the following operating syste
 - Appropriate licensing for conditional access policies (if applicable)
 - `Device settings` in the Entra portal must have `Users may join devices to Microsoft Entra` configured for the target users.
 
-![Screenshot of the device settings pane in the Entra portal focusing on the required setting for users may join devices using Microsoft Entra.](media/sso-linux/device-settings-entra-join.png)
+![Screenshot of the device settings pane in the Entra portal focusing on the required setting for users may join devices using Microsoft Entra.](https://learn.microsoft.com/en-us/entra/identity/devices/media/sso-linux/device-settings-entra-join.png)
 
 Important
 
 Microsoft Single Sign-on for Linux version 2.0.2 and later uses Microsoft Entra join for device trust. Earlier versions used Microsoft Entra registration.
 
 - As a result, organizations upgrading to version 2.0.2 or later must ensure that affected users are allowed by the `Users may join devices to Microsoft Entra` setting in Microsoft Entra admin center &gt; Devices &gt; Device settings. The `Users may register their devices with Microsoft Entra` setting is no longer sufficient for these devices.
-- For more information, see [Manage Device Identities](manage-device-identities) in Microsoft Entra ID.
+- For more information, see [Manage Device Identities](manage-device-identities.md) in Microsoft Entra ID.
 
 ## Single Sign-on (SSO) experience
 
@@ -90,12 +90,12 @@ The following animation shows the sign-in experience for brokered flows on Linux
 # [Password authentication](#tab/password-auth)
 Using Password authentication on Linux, as shown in the following animation.
 
-![Demo of the Linux sign-in experience with PRMFA.](media/sso-linux/linux-entra-login.gif)
+![Demo of the Linux sign-in experience with PRMFA.](https://learn.microsoft.com/en-us/entra/identity/devices/media/sso-linux/linux-entra-login.gif)
 
 # [Phish-resistant MFA](#tab/prmfa-auth)
 Using PRMFA auth via SmartCard on Linux provides a seamless sign-in experience, as shown in the following animation.
 
-![Demo of the Linux sign-in experience.](media/sso-linux/ubuntu-authentication-smartcard.gif)
+![Demo of the Linux sign-in experience.](https://learn.microsoft.com/en-us/entra/identity/devices/media/sso-linux/ubuntu-authentication-smartcard.gif)
 
 ---
 
@@ -105,7 +105,7 @@ Note
 
 ## Installation
 
-The Microsoft Single Sign-on for Linux app package is available at https://packages.microsoft.com/. For more information about how to use, install, and configure Linux software packages for Microsoft products, see [Linux Software Repository](/en-us/windows-server/administration/linux-package-repository-for-microsoft-software) for Microsoft Products.
+The Microsoft Single Sign-on for Linux app package is available at https://packages.microsoft.com/. For more information about how to use, install, and configure Linux software packages for Microsoft products, see [Linux Software Repository](https://learn.microsoft.com/en-us/windows-server/administration/linux-package-repository-for-microsoft-software) for Microsoft Products.
 
 A sample script to install the Microsoft Single Sign-On for Linux & Intune app and its dependencies on your device is available on [GitHub](https://go.microsoft.com/fwlink/?linkid=2358529). Review the instructions carefully before installing.
 
@@ -284,7 +284,7 @@ Run the following commands to uninstall the Microsoft Identity Broker and remove
 
 Warning
 
-Note that uninstalling the Microsoft Identity Broker doesn't automatically unjoin your device from Microsoft Entra ID, nor unenroll your device from Intune management. To remove the device registration, you can either use the [dsregcmd tool](troubleshoot-device-registration-tool-linux) or remove the device from the Microsoft Entra ID portal.
+Note that uninstalling the Microsoft Identity Broker doesn't automatically unjoin your device from Microsoft Entra ID, nor unenroll your device from Intune management. To remove the device registration, you can either use the [dsregcmd tool](troubleshoot-device-registration-tool-linux.md) or remove the device from the Microsoft Entra ID portal.
 
 ## Unjoin device using dsregc
 
@@ -387,4 +387,4 @@ Microsoft supports application integration with `Microsoft Single Sign-on for Li
 
 Applications that bypass MSAL and communicate directly with broker implementation interfaces or internal communication channels aren't supported. These interfaces are implementation details and can change between releases without notice.
 
-For more information, see [Microsoft Authentication Library (MSAL) overview](/en-us/azure/active-directory/develop/msal-overview).
+For more information, see [Microsoft Authentication Library (MSAL) overview](https://learn.microsoft.com/en-us/azure/active-directory/develop/msal-overview).

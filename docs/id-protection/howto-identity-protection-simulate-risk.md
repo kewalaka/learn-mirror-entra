@@ -45,7 +45,7 @@ This article provides you with steps for simulating the following risk detection
 
 Other risk detections can't be simulated in a secure manner.
 
-More information about each risk detection can be found in the articles What is risk for [user](concept-identity-protection-risks) and [workload identity](concept-workload-identity-risk).
+More information about each risk detection can be found in the articles What is risk for [user](concept-identity-protection-risks.md) and [workload identity](concept-workload-identity-risk.md).
 
 ## Simulate an Anonymous IP Address
 
@@ -99,7 +99,7 @@ This risk detection indicates that the application's valid credentials are leake
 
 ### Simulate Leaked Credentials in GitHub for Workload Identities
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Entra ID** &gt; **App registrations**.
 3. Select **New registration** to register a new application or reuse an existing stale application.
 4. Select **Certificates & Secrets** &gt; **New client Secret** , add a description of your client secret and set an expiration for the secret or specify a custom lifetime and select **Add**. Record the secret's value for later use for your GitHub Commit.
@@ -123,7 +123,7 @@ This risk detection indicates that the application's valid credentials are leake
 
 You can also use Microsoft Graph to manually set a user's risk state to "confirmed compromised" for testing purposes. This approach is useful when you need to trigger a user risk policy without waiting for a detection to fire.
 
-Use the [confirmCompromised](/en-us/graph/api/riskyuser-confirmcompromised) API to mark one or more users as compromised:
+Use the [confirmCompromised](https://learn.microsoft.com/en-us/graph/api/riskyuser-confirmcompromised) API to mark one or more users as compromised:
 
 ```http
 POST https://graph.microsoft.com/v1.0/identityProtection/riskyUsers/confirmCompromised
@@ -144,13 +144,13 @@ Using `confirmCompromised` permanently sets the user's risk to high until it's r
 
 ## Testing risk policies
 
-This section provides you with steps for testing the user and the sign-in risk policies created in the article, [How To: Configure and enable risk policies](howto-identity-protection-configure-risk-policies).
+This section provides you with steps for testing the user and the sign-in risk policies created in the article, [How To: Configure and enable risk policies](howto-identity-protection-configure-risk-policies.md).
 
 ### User risk policy
 
 To test a user risk security policy, perform the following steps:
 
-1. Configure a [user risk policy](howto-identity-protection-configure-risk-policies#user-risk-policy-in-conditional-access) targeting the users you plan to test with.
+1. Configure a [user risk policy](howto-identity-protection-configure-risk-policies.md#user-risk-policy-in-conditional-access) targeting the users you plan to test with.
 2. Elevate the user risk of a test account by, for example, simulating one of the risk detections a few times.
 3. Wait a few minutes, and then verify that risk has elevated for your user. If not, simulate more risk detections for the user.
 4. Return to your risk policy and set **Enforce Policy** to **On** and **Save** your policy change.
@@ -160,5 +160,5 @@ To test a user risk security policy, perform the following steps:
 
 To test a sign-in risk policy, perform the following steps:
 
-1. Configure a [sign-in risk policy](howto-identity-protection-configure-risk-policies#sign-in-risk-policy-in-conditional-access) targeting the users you plan to test with.
+1. Configure a [sign-in risk policy](howto-identity-protection-configure-risk-policies.md#sign-in-risk-policy-in-conditional-access) targeting the users you plan to test with.
 2. You can now test Sign-in Risk-based Conditional Access by signing in using a risky session (for example, by using the Tor browser).

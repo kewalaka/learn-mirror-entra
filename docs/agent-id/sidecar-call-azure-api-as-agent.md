@@ -39,7 +39,7 @@ Use this pattern when an autonomous agent needs access to an Azure service that 
 
 ## Prerequisites
 
-- Completion of [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities), including the agent's registration and client ID.
+- Completion of [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities.md), including the agent's registration and client ID.
 - A resource group and subscription where an administrator can assign the Agent ID an Azure role.
 
 ## Configure access
@@ -68,7 +68,7 @@ The following profile requests app-only tokens for Azure Resource Manager with t
 }
 ```
 
-For another Azure service, replace the base URL and scope with the values documented by that service. For the blueprint identity, credential, and container configuration, see [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities).
+For another Azure service, replace the base URL and scope with the values documented by that service. For the blueprint identity, credential, and container configuration, see [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities.md).
 
 ## Read a resource group
 
@@ -99,4 +99,4 @@ async function getResourceGroupAsAgent(subscriptionId, resourceGroupName) {
 
 Call `getResourceGroupAsAgent(subscriptionId, resourceGroupName)` from the agent. A successful request returns `200 OK` with the resource group's name, ID, and location. A `403` from Azure Resource Manager means the Agent ID lacks access at that scope; assign **Reader** to the Agent ID on this resource group and retry after the role assignment takes effect. If the sidecar returns `401`, check the credential and `azure-management` profile. Don't pass an identity override. Request a separate token for each different API audience.
 
-The [Resource Groups - Get API](/en-us/rest/api/resources/resource-groups/get?view=rest-resources-2021-04-01&amp;preserve-view=true) documents this request and its `200 OK` response. The Azure built-in [Reader role](/en-us/azure/role-based-access-control/built-in-roles/general#reader) grants read-only access at the scope where you assign it.
+The [Resource Groups - Get API](https://learn.microsoft.com/en-us/rest/api/resources/resource-groups/get?view=rest-resources-2021-04-01&preserve-view=true) documents this request and its `200 OK` response. The Azure built-in [Reader role](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/general#reader) grants read-only access at the scope where you assign it.

@@ -41,7 +41,7 @@ In this article, you learn how to integrate ADP with Microsoft Entra ID. When yo
 - Enable your users to be automatically signed-in to ADP with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-ADP is available in the following [national cloud deployments](/en-us/graph/deployments).
+ADP is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - ADP single sign-on (SSO) enabled subscription.
 
@@ -73,12 +73,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of ADP into Microsoft Entra ID, you need to add ADP from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **ADP** in the search box.
 4. Select **ADP** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for ADP
 
@@ -97,10 +97,10 @@ To configure and test Microsoft Entra SSO with ADP, perform the following steps:
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **ADP** application integration page, select **Properties tab** and perform the following steps:
 
-    ![Single sign-on properties](media/adpfederatedsso-tutorial/properties.png)
+    ![Single sign-on properties](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adpfederatedsso-tutorial/properties.png)
 
     a. Set the **Enabled for users to sign-in** field value to **Yes**.
 
@@ -109,39 +109,39 @@ Follow these steps to enable Microsoft Entra SSO.
     c. Set the **User assignment required** field value to **Yes**.
 
     d. Set the **Visible to users** field value to **No**.
-3. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+3. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 4. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **ADP** application integration page, find the **Manage** section and select **Single sign-on**.
 5. On the **Select a Single sign-on method** page, select **SAML**.
 6. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 7. On the **Basic SAML Configuration** section, perform the following steps:
 
     In the **Identifier (Entity ID)** text box, type the URL: `https://fed.adp.com`
 8. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 9. On the **Set up ADP** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure ADP SSO
 
 1. In a different web browser window, sign in to your up ADP company site as an administrator
 2. Select **Federation Setup** and go to **Identity Provider** then, select the **Microsoft Azure**.
 
-    ![Screenshot for identity provider.](media/adpfederatedsso-tutorial/microsoft-azure.png)
+    ![Screenshot for identity provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adpfederatedsso-tutorial/microsoft-azure.png)
 3. In the **Services Selection**, select all applicable service(s) for connection, and then select **Next**.
 
-    ![Screenshot for services selection.](media/adpfederatedsso-tutorial/services.png)
+    ![Screenshot for services selection.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adpfederatedsso-tutorial/services.png)
 4. In the **Configure** section, select the **Next**.
 5. In the **Upload Metadata**, select **Browse** to upload the metadata XML file which you have downloaded and select **UPLOAD**.
 
-    ![Screenshot for uploading metadata.](media/adpfederatedsso-tutorial/metadata.png)
+    ![Screenshot for uploading metadata.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adpfederatedsso-tutorial/metadata.png)
 
 ### Configure your ADP service(s) for federated access
 
@@ -149,28 +149,28 @@ Important
 
 Your employees who require federated access to your ADP services must be assigned to the ADP service app and subsequently, users must be reassigned to the specific ADP service. Upon receipt of confirmation from your ADP representative, configure your ADP service(s) and assign/manage users to control user access to the specific ADP service.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **ADP** in the search box.
 4. Select **ADP** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select the **ADP** application integration page, select **Properties tab** and perform the following steps:
 
-    ![Single sign-on linked properties tab](media/adpfederatedsso-tutorial/application.png)
+    ![Single sign-on linked properties tab](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adpfederatedsso-tutorial/application.png)
 
     1. Set the **Enabled for users to sign-in** field value to **Yes**.
     2. Set the **User assignment required** field value to **Yes**.
     3. Set the **Visible to users** field value to **Yes**.
-4. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+4. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 5. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **ADP** application integration page, find the **Manage** section and select **Single sign-on**.
 6. On the **Select a Single sign-on method** dialog, select **Mode** as **Linked** to link your application to **ADP**.
 7. Navigate to the **Configure Sign-on URL** section, perform the following steps:
 
-    ![Configure Single sign-on](media/adpfederatedsso-tutorial/users.png)
+    ![Configure Single sign-on](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adpfederatedsso-tutorial/users.png)
 
     1. Paste the **User access URL**, which you have copied from above **properties tab** (from the main ADP app).
     2. Following are the 5 apps that support different **Relay State URLs**. You have to append the appropriate **Relay State URL** value for particular application manually to the **User access URL**.
@@ -206,7 +206,7 @@ Alternatively, you can also use the [Enterprise App Configuration Wizard](https:
     Please note that this can be any random value which you feel relevant for your instance.
 2. To support multiple instances in the same tenant, please follow the below steps:
 
-    ![Screenshot shows how to configure audience claim value.](media/adpfederatedsso-tutorial/audience.png)
+    ![Screenshot shows how to configure audience claim value.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adpfederatedsso-tutorial/audience.png)
 
     1. Navigate to **Attributes & Claims** section &gt; **Advanced settings** &gt; **Advanced SAML claims options** and select **Edit**.
     2. Enable **Append application ID to issuer** checkbox.
@@ -214,10 +214,10 @@ Alternatively, you can also use the [Enterprise App Configuration Wizard](https:
     4. In the **Audience claim value** textbox, enter `https://fed.adp.com` and select **Save**.
 3. Navigate to **Properties** tab under Manage section and copy **Application ID**.
 
-    ![Screenshot shows how to copy application value from properties tab.](media/adpfederatedsso-tutorial/app.png)
+    ![Screenshot shows how to copy application value from properties tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adpfederatedsso-tutorial/app.png)
 4. Download and open the **Federation Metadata XML** file and edit the **entityID** value by adding **Application ID** manually at the end.
 
-    ![Screenshot shows how to add the application value in the federation file.](media/adpfederatedsso-tutorial/federation.png)
+    ![Screenshot shows how to add the application value in the federation file.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adpfederatedsso-tutorial/federation.png)
 5. **Save** the xml file and use in the ADP side.
 
 ### Create ADP test user

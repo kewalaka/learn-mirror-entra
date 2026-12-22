@@ -75,7 +75,7 @@ A new form of identity is needed. An identity that brings together technologies 
 
 To deliver on these promises, a technical foundation made up of seven key innovations is needed. One key innovation is user owned identifiers, a user agent to manage keys associated with such identifiers, and encrypted, user-controlled datastores.
 
-![Diagram of a Microsoft verifiable credential environment.](media/decentralized-identifier-overview/microsoft-did-system.png)
+![Diagram of a Microsoft verifiable credential environment.](https://learn.microsoft.com/en-us/entra/verified-id/media/decentralized-identifier-overview/microsoft-did-system.png)
 
 **1. W3C Decentralized Identifiers (DIDs)**. IDs users create, own, and control independently of any organization or government. DIDs are globally unique identifiers linked to Decentralized Public Key Infrastructure (DPKI) metadata composed of JSON documents that contain public key material, authentication descriptors, and service endpoints.
 
@@ -99,7 +99,7 @@ Today, Alice provides a username and password to sign in to Woodgrove’s networ
 
 Alice requests Woodgrove Inc for a proof of employment verifiable credential. Woodgrove Inc attests Alice's identity and issues a signed verifiable credential that Alice can accept and store in her digital wallet application. Alice can now present this verifiable credential as a proof of employment on the Proseware site. After a successful credential presentation, Alice qualifies for Proseware discounts. The transaction is logged in Alice's wallet application. Log entries help Alice track where and to whom she presented her proof of employment verifiable credential.
 
-![Diagram of a DID deployment example.](media/decentralized-identifier-overview/did-overview.png)
+![Diagram of a DID deployment example.](https://learn.microsoft.com/en-us/entra/verified-id/media/decentralized-identifier-overview/did-overview.png)
 
 ## Roles in a verifiable credential solution
 
@@ -111,7 +111,7 @@ There are three primary actors in the verifiable credential solution. In the fol
 
 The roles in this scenario are:
 
-![Diagram showing the roles in a verifiable credential environment.](media/decentralized-identifier-overview/issuer-user-verifier.png)
+![Diagram showing the roles in a verifiable credential environment.](https://learn.microsoft.com/en-us/entra/verified-id/media/decentralized-identifier-overview/issuer-user-verifier.png)
 
 ### Issuer
 
@@ -131,4 +131,4 @@ The verifier is a company or entity who needs to verify claims from one or more 
 
 Note
 
-The verifier can use open standards to perform the presentation and verification, or [configure their own Microsoft Entra tenant](verifiable-credentials-configure-tenant) to let the Microsoft Entra Verified ID service perform most of the work.
+The verifier can use open standards to perform the presentation and verification, or [configure their own Microsoft Entra tenant](verifiable-credentials-configure-tenant.md) to let the Microsoft Entra Verified ID service perform most of the work.

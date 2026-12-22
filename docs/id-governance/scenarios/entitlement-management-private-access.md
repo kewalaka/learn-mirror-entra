@@ -38,7 +38,7 @@ The Microsoft Entra Suite provides capabilities to deploy a robust solution to g
 
 Similar to cloud apps, on-premises apps that support provisioning or federation, or security groups, apps that are configured for connection via Microsoft Entra Private Access can be integrated into Entitlement Management, allowing organizations to maintain a consistent governance process across resources of many types.
 
-[![Conceptual drawing of private access.](media/entitlement-management-private-access/private-access-1.png)](media/entitlement-management-private-access/private-access-1.png#lightbox)
+[![Conceptual drawing of private access.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/entitlement-management-private-access/private-access-1.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/entitlement-management-private-access/private-access-1.png#lightbox)
 
 Traditionally, Entra Application Proxy has been used to provide secure remote access to on-premises web-based applications without requiring a VPN. Users working remotely may still need access to non-web-based apps which traditionally require a VPN for protocols like MSSQL, SSH, or RDP. This presents two key issues:
 
@@ -62,11 +62,11 @@ Depending on your scenario, there will be two or three objects in Entra represen
 - If the application uses on-premises provisioning agent connectors to be provisioned via LDAP, SQL, PowerShell, SOAP, or REST, then there will be an application object representing that provisioning integration.
 - If the application uses an Active Directory group created by Microsoft Entra (see Scenario 3 below), then there will be a group
 
-[![Conceptual drawing of scenario 1.](media/entitlement-management-private-access/private-access-2.png)](media/entitlement-management-private-access/private-access-2.png#lightbox)
+[![Conceptual drawing of scenario 1.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/entitlement-management-private-access/private-access-2.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/entitlement-management-private-access/private-access-2.png#lightbox)
 
 Include the related application's resources in an access package, and when a user requests the package and is approved, they'll receive app role assignments in each app. This will cause them to be provisioned to the app (if needed), have Microsoft Entra issue federation tokens for the user for the app upon request, and the user will be permitted to connect to the app with Entra Private Access. When the user’s access package assignment ends, their account is removed from the app, and their ability to connect to app is also revoked.
 
-[![Conceptual drawing of scenario 1 with VPN replacement.](media/entitlement-management-private-access/private-access-3.png)](media/entitlement-management-private-access/private-access-3.png#lightbox)
+[![Conceptual drawing of scenario 1 with VPN replacement.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/entitlement-management-private-access/private-access-3.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/entitlement-management-private-access/private-access-3.png#lightbox)
 
 ### Scenario 2: VPN Replacement for on-premises Active Directory Integrated applications
 
@@ -78,16 +78,16 @@ Through group write-back, the user’s Entra group membership is reflected in th
 
 With the user’s access provisioned, they can now securely connect to the on-premises application through Entra Private Access.
 
-[![Conceptual drawing of scenario 2.](media/entitlement-management-private-access/private-access-4.png)](media/entitlement-management-private-access/private-access-4.png#lightbox)
+[![Conceptual drawing of scenario 2.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/entitlement-management-private-access/private-access-4.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/entitlement-management-private-access/private-access-4.png#lightbox)
 
 ### Scenario 3: VPN Replacement for disconnected apps
 
 Organizations may have legacy applications that don’t support any provisioning protocols or modern authentication protocols like Kerberos or SAML. ​In these scenarios, organizations can​ manually provision users to the app and then put the app into a separate network segment (a VLAN) along with its dependencies and the Entra Private Access proxy. This prevents users, even on premises, from connecting to the app.
 
-Users can then request access to the protected app. Once approved, Entra ID Governance opens a service ticket (e.g., in ServiceNow) for the app owner to manually give the employee [an account in that system](../entitlement-management-ticketed-provisioning). Entra ID Governance then assigns the user to the representation of the app in Entra. 
+Users can then request access to the protected app. Once approved, Entra ID Governance opens a service ticket (e.g., in ServiceNow) for the app owner to manually give the employee [an account in that system](../entitlement-management-ticketed-provisioning.md). Entra ID Governance then assigns the user to the representation of the app in Entra. 
 
 Now, when the employee connects to the app from their PC, Entra Private Access automatically tunnels their connection securely from their PC to the protected app. 
 
 When the access assignment expires, Entra ID Governance will similarly open another ticket for the app owner to manually remove their account, removing the user’s ability to connect to that application.
 
-[![Conceptual drawing of scenario 3.](media/entitlement-management-private-access/private-access-5.png)](media/entitlement-management-private-access/private-access-5.png#lightbox)
+[![Conceptual drawing of scenario 3.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/entitlement-management-private-access/private-access-5.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/entitlement-management-private-access/private-access-5.png#lightbox)

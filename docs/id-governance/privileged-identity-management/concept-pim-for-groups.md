@@ -48,7 +48,7 @@ Note
 
 For groups used for elevating into Microsoft Entra roles, we recommend that you require an approval process for eligible member assignments. Assignments that can be activated without approval can leave you vulnerable to a security risk from less-privileged administrators, who might be able to reset a user's credentials and then activate the assignment on their behalf.
 
-Confirm that groups used for role elevation are created as [role-assignable](../../identity/role-based-access-control/groups-concept). You must be assigned at least the Privileged Authentication Administrator role to change the credentials of members and owners of a role-assignable group.
+Confirm that groups used for role elevation are created as [role-assignable](../../identity/role-based-access-control/groups-concept.md). You must be assigned at least the Privileged Authentication Administrator role to change the credentials of members and owners of a role-assignable group.
 
 ## PIM for Groups and ownership deactivation
 
@@ -60,16 +60,16 @@ PIM will try to deactivate user B's ownership for up to 30 days. If another acti
 
 When working with Microsoft Entra ID, you can assign a Microsoft Entra security group or Microsoft 365 group to a Microsoft Entra role. This is possible only with groups that are created as role-assignable.
 
-To learn more about Microsoft Entra role-assignable groups, see [Create a role-assignable group in Microsoft Entra ID](../../identity/role-based-access-control/groups-create-eligible).
+To learn more about Microsoft Entra role-assignable groups, see [Create a role-assignable group in Microsoft Entra ID](../../identity/role-based-access-control/groups-create-eligible.md).
 
 Role-assignable groups benefit from extra protections compared to non-role-assignable groups:
 
 - **Role-assignable groups** - only the Global Administrator, Privileged Role Administrator, or the group Owner can manage the group. Also, no other users can change the credentials of the members and owners of the group, including eligible members and owners who haven't activated yet. This feature helps prevent an admin from elevating to a higher privileged role without going through a request and approval procedure.
 - **Non-role-assignable groups** - various Microsoft Entra roles can manage these groups – that includes Exchange Administrators, Groups Administrators, User Administrators. Also, various Microsoft Entra roles can change the credentials of the users who are (active) members of the group – that includes Authentication Administrators, Helpdesk Administrators, User Administrators.
 
-To learn more about Microsoft Entra built-in roles and their permissions, see [Microsoft Entra built-in roles](../../identity/role-based-access-control/permissions-reference).
+To learn more about Microsoft Entra built-in roles and their permissions, see [Microsoft Entra built-in roles](../../identity/role-based-access-control/permissions-reference.md).
 
-The Microsoft Entra role-assignable group feature isn't part of Microsoft Entra Privileged Identity Management (Microsoft Entra PIM). For more information on licensing, see [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals).
+The Microsoft Entra role-assignable group feature isn't part of Microsoft Entra Privileged Identity Management (Microsoft Entra PIM). For more information on licensing, see [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals.md).
 
 ## Relationship between role-assignable groups and PIM for Groups
 
@@ -90,11 +90,11 @@ There are two ways to make a group of users eligible for Microsoft Entra role:
 
 To provide a group of users with just-in-time access to Microsoft Entra roles with permissions in SharePoint, Exchange, or Microsoft Purview portal (for example, Exchange Administrator role), be sure to make active assignments of users to the group, and then assign the group to a role as eligible for activation (Option #1 above). If you choose to make active assignment of a group to a role and assign users to be eligible to group membership instead, it might take significant time to have all permissions of the role activated and ready to use.
 
-In other words, to avoid activation delays, use [PIM for Microsoft Entra roles](pim-how-to-add-role-to-user) instead of PIM for Groups to provide just-in-time access to SharePoint, Exchange, or Microsoft Purview portal. For more information, see [Error when accessing SharePoint or OneDrive after role activation in PIM](/en-us/sharepoint/troubleshoot/administration/access-denied-to-pim-user-accounts).
+In other words, to avoid activation delays, use [PIM for Microsoft Entra roles](pim-how-to-add-role-to-user.md) instead of PIM for Groups to provide just-in-time access to SharePoint, Exchange, or Microsoft Purview portal. For more information, see [Error when accessing SharePoint or OneDrive after role activation in PIM](https://learn.microsoft.com/en-us/sharepoint/troubleshoot/administration/access-denied-to-pim-user-accounts).
 
 ## Privileged Identity Management and group nesting
 
-In Microsoft Entra ID, role-assignable groups can’t have other groups nested inside them. To learn more, see [Use Microsoft Entra groups to manage role assignments](../../identity/role-based-access-control/groups-concept). This is applicable to active membership: one group can't be an active member of another group that is role-assignable.
+In Microsoft Entra ID, role-assignable groups can’t have other groups nested inside them. To learn more, see [Use Microsoft Entra groups to manage role assignments](../../identity/role-based-access-control/groups-concept.md). This is applicable to active membership: one group can't be an active member of another group that is role-assignable.
 
 One group can be an eligible member of another group, even if one of those groups is role-assignable.
 
@@ -102,7 +102,7 @@ If a user is an active member of Group A, and Group A is an eligible member of G
 
 ## Privileged Identity Management and app provisioning
 
-If the group is configured for [app provisioning](../../identity/app-provisioning/), activation of group membership triggers provisioning of group membership (and user account itself if it wasn’t provisioned previously) to the application using SCIM protocol.
+If the group is configured for [app provisioning](../../identity/app-provisioning/index.md), activation of group membership triggers provisioning of group membership (and user account itself if it wasn’t provisioned previously) to the application using SCIM protocol.
 
 There's functionality that triggers provisioning right after group membership is activated in PIM. Provisioning configuration depends on the application. Generally, it's recommended to have at least two groups assigned to the application. Depending on the number of roles in your application, you might choose to define additional “privileged groups”:
 
@@ -121,4 +121,4 @@ There's functionality that triggers provisioning right after group membership is
         - For the first five users within a 10-second period activating their group membership for a specific application, group membership is provisioned in the application within 2-10 minutes.
         - For the sixth user and above within a 10-second period activating their group membership for a specific application, group membership is provisioned to the application in the next synchronization cycle. The synchronization cycle runs every 40 minutes. The throttling limits are per enterprise application.
 - If the user is unable to access the necessary group in the target application, review the PIM logs and provisioning logs to ensure that the group membership was updated successfully. Depending on how the target application has been architected, it might take additional time for the group membership to take effect in the application.
-- Using [Azure Monitor](/en-us/entra/identity/app-provisioning/application-provisioning-log-analytics), you can create alerts for failures.
+- Using [Azure Monitor](../../identity/app-provisioning/application-provisioning-log-analytics.md), you can create alerts for failures.

@@ -32,15 +32,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Edit profile in a Node.js web app - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
-This article is part 2 of a series that demonstrates how to add the profile editing logic in a Node.js web app. In [part 1 of this series](how-to-web-app-node-edit-profile-prepare-app), you set up your app for profile editing.
+This article is part 2 of a series that demonstrates how to add the profile editing logic in a Node.js web app. In [part 1 of this series](how-to-web-app-node-edit-profile-prepare-app.md), you set up your app for profile editing.
 
 In this how-to guide, you learn how to call Microsoft Graph API for profile editing.
 
 ## Prerequisites
 
-- Complete the steps in the second part of this guide series, [Set up a Node.js web application for profile editing](how-to-web-app-node-edit-profile-prepare-app).
+- Complete the steps in the second part of this guide series, [Set up a Node.js web application for profile editing](how-to-web-app-node-edit-profile-prepare-app.md).
 
 ## Complete the client web app
 
@@ -345,17 +345,17 @@ In this section, you add the identity related code for the mid-tier app (EditPro
 
     Find the placeholder:
 
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
-    - `Enter_the_Tenant_ID_Here` and replace it with Tenant ID. If you don't have your Tenant ID, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
-    - `Enter_the_Edit_Profile_Service_Application_Id_Here` and replace it with is the Application (client) ID value of the [EditProfileService you registered earlier](quickstart-web-app-node-sign-in-edit-profile).
-    - `Enter_the_Client_Secret_Here` and replace it with the [EditProfileService app secret](quickstart-web-app-node-sign-in-edit-profile) value you copied earlier.
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
+    - `Enter_the_Tenant_ID_Here` and replace it with Tenant ID. If you don't have your Tenant ID, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
+    - `Enter_the_Edit_Profile_Service_Application_Id_Here` and replace it with is the Application (client) ID value of the [EditProfileService you registered earlier](quickstart-web-app-node-sign-in-edit-profile.md).
+    - `Enter_the_Client_Secret_Here` and replace it with the [EditProfileService app secret](quickstart-web-app-node-sign-in-edit-profile.md) value you copied earlier.
     - `graph_end_point` and replace it with the Microsoft Graph API endpoint, that's `https://graph.microsoft.com/`.
 2. In your code editor, open *Api/fetch.js* file, then paste the code from *[Api/fetch.js](https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial/blob/main/1-Authentication/7-edit-profile-with-mfa-express/Api/fetch.js)* file. The `fetch` function uses an access token and the resource endpoint to make the actual API call.
 3. In your code editor, open *Api/index.js* file, then paste the code from *[Api/index.js](https://github.com/Azure-Samples/ms-identity-ciam-javascript-tutorial/blob/main/1-Authentication/7-edit-profile-with-mfa-express/Api/index.js)* file.
 
 ### Acquire an access token by using acquireTokenOnBehalfOf
 
-In the *Api/index.js* file, the mid-tier app (EditProfileService app) acquires an access token using the [acquireTokenOnBehalfOf](/en-us/javascript/api/@azure/msal-node/confidentialclientapplication#@azure-msal-node-confidentialclientapplication-acquiretokenonbehalfof) function, which it uses to update the profile on behalf of that user.
+In the *Api/index.js* file, the mid-tier app (EditProfileService app) acquires an access token using the [acquireTokenOnBehalfOf](https://learn.microsoft.com/en-us/javascript/api/@azure/msal-node/confidentialclientapplication#@azure-msal-node-confidentialclientapplication-acquiretokenonbehalfof) function, which it uses to update the profile on behalf of that user.
 
 ```javascript
 async function getAccessToken(tokenRequest) {
@@ -426,6 +426,6 @@ To test your app, use the following steps:
 5. On the sign-in page, type your **Email address**, select **Next**, type your **Password**, then select **Sign in**. If you don't have an account, select **No account? Create one** link, which starts the sign-up flow.
 6. To update profile, select the **Profile editing** link. You see a page similar to the following screenshot:
 
-    ![Screenshot of user update profile.](media/how-to-web-app-node-edit-profile-update-profile/edit-user-profile.png)
+    ![Screenshot of user update profile.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-web-app-node-edit-profile-update-profile/edit-user-profile.png)
 7. To edit profile, select the **Edit Profile** button. If you haven't already done so, the app prompts you to complete an MFA challenge.
 8. Make changes to any of the profile details, then select **Save** button.

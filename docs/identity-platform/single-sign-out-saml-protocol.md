@@ -34,11 +34,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra ID supports the SAML 2.0 web browser single sign-out profile. For single sign-out to work correctly, the **LogoutURL** for the application must be explicitly registered with Microsoft Entra ID during application registration.
 
-If the app is [added to the Azure App Gallery](../identity/enterprise-apps/v2-howto-app-gallery-listing) then this value can be set by default. Otherwise, the value must be determined and set by the person adding the app to their Microsoft Entra tenant. Microsoft Entra ID uses the **LogoutURL** to redirect users after they're signed out. Microsoft Entra ID supports redirect binding (HTTP GET), and not HTTP POST binding.
+If the app is [added to the Azure App Gallery](../identity/enterprise-apps/v2-howto-app-gallery-listing.md) then this value can be set by default. Otherwise, the value must be determined and set by the person adding the app to their Microsoft Entra tenant. Microsoft Entra ID uses the **LogoutURL** to redirect users after they're signed out. Microsoft Entra ID supports redirect binding (HTTP GET), and not HTTP POST binding.
 
 The following diagram shows the workflow of the Microsoft Entra single sign-out process.
 
-[![Screenshot of the Microsoft Entra Single Sign Out Workflow.](media/single-sign-out-saml-protocol/saml-single-sign-out-workflow.png)](media/single-sign-out-saml-protocol/saml-single-sign-out-workflow.png#lightbox)
+[![Screenshot of the Microsoft Entra Single Sign Out Workflow.](https://learn.microsoft.com/en-us/entra/identity-platform/media/single-sign-out-saml-protocol/saml-single-sign-out-workflow.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/single-sign-out-saml-protocol/saml-single-sign-out-workflow.png#lightbox)
 
 ## LogoutRequest
 
@@ -55,7 +55,7 @@ The `LogoutRequest` element sent to Microsoft Entra ID requires the following at
 
 - `ID` - This identifies the sign-out request. The value of `ID` shouldn't begin with a number. The typical practice is to append **id** to the string representation of a GUID.
 - `Version` - Set the value of this element to **2.0**. This value is required.
-- `IssueInstant` - This is a `DateTime` string with a Coordinate Universal Time (UTC) value and [round-trip format ("o")](/en-us/dotnet/standard/base-types/standard-date-and-time-format-strings). Microsoft Entra ID expects a value of this type, but doesn't enforce it.
+- `IssueInstant` - This is a `DateTime` string with a Coordinate Universal Time (UTC) value and [round-trip format ("o")](https://learn.microsoft.com/en-us/dotnet/standard/base-types/standard-date-and-time-format-strings). Microsoft Entra ID expects a value of this type, but doesn't enforce it.
 
 Per section 3.7 of the [SAML 2.0 core specification](http://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf), there can be multiple participants (other applications) in a session besides your application. If one of the other participants sends a `LogoutRequest` to the Microsoft identity platform (the session authority), it will send a `LogoutRequest` back to all the session participants except the participant who sent the initial `LogoutRequest`. If another participant simultaneously initiated sign-out, there would be a race to see which `LogoutRequest` reaches Microsoft identity platform first. Therefore, an application should always be prepared to handle a `LogoutRequest`.
 

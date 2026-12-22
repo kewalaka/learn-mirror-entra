@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Graph PowerShell SDK and Microsoft Entra ID Protection - Microsoft Entra ID Protection
 
-Microsoft Graph is the Microsoft unified API endpoint and the home of [Microsoft Entra ID Protection](overview-identity-protection) APIs. This article shows you how to use the [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/get-started) to manage risky users with PowerShell. Organizations that want to query the Microsoft Graph APIs directly can use the article, [Tutorial: Identify and remediate risks using Microsoft Graph APIs](/en-us/graph/tutorial-riskdetection-api) to begin that journey.
+Microsoft Graph is the Microsoft unified API endpoint and the home of [Microsoft Entra ID Protection](overview-identity-protection.md) APIs. This article shows you how to use the [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/get-started) to manage risky users with PowerShell. Organizations that want to query the Microsoft Graph APIs directly can use the article, [Tutorial: Identify and remediate risks using Microsoft Graph APIs](https://learn.microsoft.com/en-us/graph/tutorial-riskdetection-api) to begin that journey.
 
 ## Prerequisites
 
@@ -41,8 +41,8 @@ To use the PowerShell commands in this article, you need the following prerequis
 
 - Microsoft Graph PowerShell SDK is installed.
 
-    - For more information, see the article [Install the Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&amp;preserve-view=true).
-- [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) role.
+    - For more information, see the article [Install the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&preserve-view=true).
+- [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) role.
 - `IdentityRiskEvent.Read.All` and `IdentityRiskyUser.ReadWrite.All` delegated permissions are required.
 
     - To set the permissions to `IdentityRiskEvent.Read.All` and `IdentityRiskyUser.ReadWrite.All`, run:
@@ -50,7 +50,7 @@ To use the PowerShell commands in this article, you need the following prerequis
     ```powershell
     Connect-MgGraph -Scopes "IdentityRiskEvent.Read.All","IdentityRiskyUser.ReadWrite.All"
     ```
-- If you use app-only authentication, see [Use app-only authentication with the Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/app-only?view=graph-powershell-1.0&amp;tabs=azure-portal&amp;preserve-view=true).
+- If you use app-only authentication, see [Use app-only authentication with the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/app-only?view=graph-powershell-1.0&tabs=azure-portal&preserve-view=true).
 
     - To register an application with the required application permissions, prepare a certificate and run:
 

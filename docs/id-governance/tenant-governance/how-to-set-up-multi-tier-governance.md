@@ -44,7 +44,7 @@ Access doesn't flow through a chain. If tenant A governs tenant B and tenant B g
 ## Prerequisites
 
 - Have the **Tenant Governance Administrator** role in each tenant where you perform setup or approval.
-- Review [Tenant Governance licensing](licensing) for each governing tenant.
+- Review [Tenant Governance licensing](licensing.md) for each governing tenant.
 - Keep independent administrative access in every participating tenant.
 - Prepare role-assignable security groups in each governing tenant and governance policy templates that define only the required delegated roles and applications.
 - Use separate browser profiles for the tenants, or verify the current tenant ID each time you switch.
@@ -74,7 +74,7 @@ Use the standard governance handshake to establish A's access to B.
 7. Verify that the relationship is **Active** in both tenants. A lists B under **Governed tenants**, and B lists A under **Governing tenants**.
 8. Disable receiving invitations in A when you no longer need it.
 
-If the pair qualifies for the two-step handshake, follow [Set up a governance relationship](how-to-set-up-governance-relationship) without the invitation step. Check that eligibility separately for each pair.
+If the pair qualifies for the two-step handshake, follow [Set up a governance relationship](how-to-set-up-governance-relationship.md) without the invitation step. Check that eligibility separately for each pair.
 
 ## Establish B-to-C
 
@@ -106,9 +106,9 @@ Reciprocal relationships, such as A-to-B and B-to-A, also require separate appro
 
 ## Manage each relationship independently
 
-Updating a template doesn't silently update accepted relationships. Use the existing [request and approval process](how-to-update-governance-relationship) to apply new terms to the affected relationship.
+Updating a template doesn't silently update accepted relationships. Use the existing [request and approval process](how-to-update-governance-relationship.md) to apply new terms to the affected relationship.
 
-If you configure [expiration and renewal](how-to-manage-relationship-expiration), each direct relationship retains its own lifetime. Renewing or expiring A-to-B doesn't renew or expire B-to-C.
+If you configure [expiration and renewal](how-to-manage-relationship-expiration.md), each direct relationship retains its own lifetime. Renewing or expiring A-to-B doesn't renew or expire B-to-C.
 
 To terminate A-to-B:
 
@@ -116,7 +116,7 @@ To terminate A-to-B:
 2. In B, open **Governing tenants**, filter **Relationship status** to **Termination requested**, select A, and select **Confirm termination**.
 3. Verify that A-to-B is **Terminated** and B-to-C remains **Active**.
 
-B can instead terminate A-to-B directly as its governed tenant. That action doesn't require A's approval. For details, see [Terminate a governance relationship](how-to-terminate-governance-relationship).
+B can instead terminate A-to-B directly as its governed tenant. That action doesn't require A's approval. For details, see [Terminate a governance relationship](how-to-terminate-governance-relationship.md).
 
 Cleanup removes relationship-exclusive access and preserves resources still required by other relationships or unrelated grants. Keep local administrative access available when testing termination.
 

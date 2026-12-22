@@ -40,7 +40,7 @@ Reviewing your remote networks is an important part of managing your Global Secu
 ## Prerequisites
 
 - A **Global Secure Access Administrator** role in Microsoft Entra ID.
-- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 
 ## List all remote networks using the Microsoft Entra admin center
 

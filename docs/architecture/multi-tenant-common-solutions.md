@@ -35,11 +35,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article is the fourth in a series of articles that provide guidance for configuring and providing user lifecycle management in Microsoft Entra multitenant environments. The following articles in the series provide more information as described.
 
-- [Multitenant user management introduction](multi-tenant-user-management-introduction) is the first in the series.
-- [Multitenant user management scenarios](multi-tenant-user-management-scenarios) describes three scenarios for which you can use multitenant user management features: end user-initiated, scripted, and automated.
-- [Common considerations for multitenant user management](multi-tenant-common-considerations) provides guidance for these considerations: cross-tenant synchronization, directory object, Microsoft Entra Conditional Access, additional access control, and Office 365.
+- [Multitenant user management introduction](multi-tenant-user-management-introduction.md) is the first in the series.
+- [Multitenant user management scenarios](multi-tenant-user-management-scenarios.md) describes three scenarios for which you can use multitenant user management features: end user-initiated, scripted, and automated.
+- [Common considerations for multitenant user management](multi-tenant-common-considerations.md) provides guidance for these considerations: cross-tenant synchronization, directory object, Microsoft Entra Conditional Access, additional access control, and Office 365.
 
-The guidance helps to you achieve a consistent state of user lifecycle management. Lifecycle management includes provisioning, managing, and deprovisioning users across tenants using the available Azure tools that include [Microsoft Entra B2B collaboration](../external-id/what-is-b2b) (B2B) and [cross-tenant synchronization](../identity/multi-tenant-organizations/cross-tenant-synchronization-overview).
+The guidance helps to you achieve a consistent state of user lifecycle management. Lifecycle management includes provisioning, managing, and deprovisioning users across tenants using the available Azure tools that include [Microsoft Entra B2B collaboration](../external-id/what-is-b2b.md) (B2B) and [cross-tenant synchronization](../identity/multi-tenant-organizations/cross-tenant-synchronization-overview.md).
 
 Microsoft recommends a single tenant wherever possible. If single tenancy doesn't work for your scenario, reference the following solutions that Microsoft customers have successfully implemented for these challenges:
 
@@ -74,11 +74,11 @@ The organizations use a point-to-point architecture with a synchronization engin
 Each tenant admin performs the following steps to create the user objects.
 
 1. Ensure that their user database is up to date.
-2. [Deploy and configure MIM](/en-us/microsoft-identity-manager/microsoft-identity-manager-deploy).
+2. [Deploy and configure MIM](https://learn.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-deploy).
     1. Address existing contact objects.
     2. Create external member user objects for the other tenant's internal member users.
     3. Synchronize user object attributes.
-3. Deploy and configure [Entitlement Management](../id-governance/entitlement-management-overview)access packages.
+3. Deploy and configure [Entitlement Management](../id-governance/entitlement-management-overview.md)access packages.
     1. Resources to be shared.
     2. Expiration and access review policies.
 
@@ -110,17 +110,17 @@ Along with the current functionality, they want to offer the following.
 
 Company A provides single sign-on (SSO) to on-premises apps for its own internal users using Azure Application Proxy as illustrated in the following diagram.
 
-![Diagram illustrates example of application access.](media/multi-tenant-common-solutions/app-access-scenario.png)
+![Diagram illustrates example of application access.](https://learn.microsoft.com/en-us/entra/architecture/media/multi-tenant-common-solutions/app-access-scenario.png)
 
  Diagram title: Azure Application Proxy architecture solution. On the top left, a box labeled `https://sales.constoso.com` contains a globe icon to represent a website. Below it, a group of icons represent the User and are connected by an arrow from the User to the website. On the top right, a cloud shape labeled Microsoft Entra ID contains an icon labeled Application Proxy Service. An arrow connects the website to the cloud shape. On the bottom right, a box labeled DMZ has the subtitle On-premises. An arrow connects the cloud shape to the DMZ box, splitting in two to point to icons labeled Connector. Below the Connector icon on the left, an arrow points down and splits in two to point to icons labeled App 1 and App 2. Below the Connector icon on the right, an arrow points down to an icon labeled App 3.
 
 Admins in tenant A perform the following steps to enable their external users to access the same on-premises applications.
 
-1. [Configure access to SAML apps](../external-id/hybrid-cloud-to-on-premises#access-to-saml-apps).
-2. [Configure access to other applications](../external-id/hybrid-cloud-to-on-premises#access-to-iwa-and-kcd-apps).
-3. Create on-premises users through [MIM](../external-id/hybrid-cloud-to-on-premises#create-b2b-guest-user-objects-through-mim) or [PowerShell](https://www.microsoft.com/download/details.aspx?id=51495).
+1. [Configure access to SAML apps](../external-id/hybrid-cloud-to-on-premises.md#access-to-saml-apps).
+2. [Configure access to other applications](../external-id/hybrid-cloud-to-on-premises.md#access-to-iwa-and-kcd-apps).
+3. Create on-premises users through [MIM](../external-id/hybrid-cloud-to-on-premises.md#create-b2b-guest-user-objects-through-mim) or [PowerShell](https://www.microsoft.com/download/details.aspx?id=51495).
 
 The following articles provide additional information about B2B collaboration.
 
-- [Grant B2B users in Microsoft Entra ID access to your on-premises resources](../external-id/hybrid-cloud-to-on-premises) describes how you can provide B2B users access to on-premises apps.
-- [Microsoft Entra B2B collaboration for hybrid organizations](../external-id/hybrid-organizations) describes how you can give your external partners access to apps and resources in your organization.
+- [Grant B2B users in Microsoft Entra ID access to your on-premises resources](../external-id/hybrid-cloud-to-on-premises.md) describes how you can provide B2B users access to on-premises apps.
+- [Microsoft Entra B2B collaboration for hybrid organizations](../external-id/hybrid-organizations.md) describes how you can give your external partners access to apps and resources in your organization.

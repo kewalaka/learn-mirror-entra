@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Fraud Protection Integration - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 Microsoft Entra External ID supports integration with third-party fraud protection providers, such as [Arkose Labs](https://www.arkoselabs.com/solutions/fake-account-creation/) and [HUMAN](https://www.humansecurity.com/), to help prevent fake account sign-ups and bot attacks. These providers offer comprehensive fraud protection solutions that enable organizations to detect and block automated attacks, such as bot-driven registrations, during the user sign-up process.
 
@@ -58,9 +58,9 @@ You can complete the integration in both the Microsoft Entra admin center and th
 
 ## Prerequisites
 
-- An [external tenant](how-to-create-external-tenant-portal).
-- A [registered application](/en-us/entra/identity-platform/quickstart-register-app) in the tenant.
-- An account with at least an [Authentication Extensibility Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-extensibility-administrator) or [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator) role in the external tenant.
+- An [external tenant](how-to-create-external-tenant-portal.md).
+- A [registered application](../../identity-platform/quickstart-register-app.md) in the tenant.
+- An account with at least an [Authentication Extensibility Administrator](../../identity/role-based-access-control/permissions-reference.md#authentication-extensibility-administrator) or [Application Administrator](../../identity/role-based-access-control/permissions-reference.md#application-administrator) role in the external tenant.
 - An Arkose Labs account. If you don’t have one, go to the [Security Store](https://securitystore.microsoft.com/solutions/arkoselabs1589934191756.arkose_securitystore) to create and purchase your account.
 - The following configuration values from Arkose:
     - Public key (GUID format).
@@ -72,21 +72,21 @@ You can complete the integration in both the Microsoft Entra admin center and th
 
 To integrate Arkose Labs with Microsoft Entra External ID, you can use the Security Store wizard in Microsoft Entra admin center to create a fraud protection provider policy.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Extensibility Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-extensibility-administrator) or [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Extensibility Administrator](../../identity/role-based-access-control/permissions-reference.md#authentication-extensibility-administrator) or [Application Administrator](../../identity/role-based-access-control/permissions-reference.md#application-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant from the **Directories + subscriptions** menu.
 3. Browse to **Home** &gt; **Security Store** &gt; **Sign-up protection** to start the wizard.
 
-    [![Screenshot showing the Sign-up protection page.](media/how-to-integrate-fraud-protection/configure-sign-up-protection.png)](media/how-to-integrate-fraud-protection/configure-sign-up-protection.png#lightbox)
+    [![Screenshot showing the Sign-up protection page.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-integrate-fraud-protection/configure-sign-up-protection.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-integrate-fraud-protection/configure-sign-up-protection.png#lightbox)
 4. Enter a name for the policy, such as *ArkosePolicy*.
 5. Select the scenarios to apply the fraud protection policy to and select **Next**.
 
-    ![Screenshot showing setting up a protection policy.](media/how-to-integrate-fraud-protection/policy-set-up.png)
+    ![Screenshot showing setting up a protection policy.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-integrate-fraud-protection/policy-set-up.png)
 6. In the **Choose a fraud protection provider for sign-up** step, select **Arkose Labs** as the provider and select **Next**.
 
-    ![Screenshot showing selecting the Arkose Labs fraud protection provider.](media/how-to-integrate-fraud-protection/choose-fraud-protection-provider.png)
+    ![Screenshot showing selecting the Arkose Labs fraud protection provider.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-integrate-fraud-protection/choose-fraud-protection-provider.png)
 7. Create an Arkose Account. If you don’t have an account yet, create and purchase one in the [Security Store](https://securitystore.microsoft.com/solutions/arkoselabs1589934191756.arkose_securitystore). Then return here to complete the setup.
 
-    [![Screenshot showing configuring the Arkose Labs provider.](media/how-to-integrate-fraud-protection/provider-configuration.png)](media/how-to-integrate-fraud-protection/provider-configuration.png#lightbox)
+    [![Screenshot showing configuring the Arkose Labs provider.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-integrate-fraud-protection/provider-configuration.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-integrate-fraud-protection/provider-configuration.png#lightbox)
 8. In the **Configure Arkose Labs for sign-up protection** step, either select an existing configuration or select the **Create new** configuration, and enter the configuration values you received from Arkose Labs:
 
     - **Public key**: Enter the public key (GUID format).
@@ -96,10 +96,10 @@ To integrate Arkose Labs with Microsoft Entra External ID, you can use the Secur
 9. Select **Next** to go to the next step.
 10. Select the app you want to protect with Arkose Labs fraud protection. You can select one or more applications that you have registered in your external tenant.
 
-    ![Screenshot showing selecting an application to protect.](media/how-to-integrate-fraud-protection/select-apps-to-protect.png)
+    ![Screenshot showing selecting an application to protect.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-integrate-fraud-protection/select-apps-to-protect.png)
 11. Review the configuration and select **Create policy** to create the fraud protection policy.
 
-    ![Screenshot showing creating a policy for Arkose Labs.](media/how-to-integrate-fraud-protection/create-policy.png)
+    ![Screenshot showing creating a policy for Arkose Labs.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-integrate-fraud-protection/create-policy.png)
 12. Once you receive the confirmation that the policy was created successfully, select **Done** to finish the wizard.
 
 Once the policy is created, it's applied to the selected applications. When a user attempts to sign up, the Arkose Labs service evaluates the request and determines if it's likely to be fraudulent. If the request is flagged as suspicious, the user is presented with a challenge (like a CAPTCHA) to verify that they're human. If the user successfully completes the challenge, they can proceed with the sign-up process.
@@ -129,7 +129,7 @@ To configure Arkose Labs fraud protection, you need to sign in to your external 
 
 ### Step 2: Register Arkose Labs as a fraud protection provider
 
-To register Arkose Labs as a fraud protection provider, you [create a fraudProtectionProvider policy](/en-us/graph/api/riskpreventioncontainer-post-fraudprotectionproviders) in your external tenant. This policy contains the Arkose configuration values that you received from Arkose Labs.
+To register Arkose Labs as a fraud protection provider, you [create a fraudProtectionProvider policy](https://learn.microsoft.com/en-us/graph/api/riskpreventioncontainer-post-fraudprotectionproviders) in your external tenant. This policy contains the Arkose configuration values that you received from Arkose Labs.
 
 1. In the Microsoft Graph Explorer, select the **POST** method and enter the following URL:
 
@@ -153,7 +153,7 @@ To register Arkose Labs as a fraud protection provider, you [create a fraudProte
 
 ### Step 3: Link Arkose protection to your application
 
-In this step, you link the Arkose fraud protection provider to your application by creating a new [authenticationEventListener](/en-us/graph/api/identitycontainer-post-authenticationeventlisteners) that triggers the Arkose challenge during the sign-up flow. Make sure that you have the appId for the application where you want to enable fraud protection. Replace `<your-app-id>` with your application's ID, and replace `<id-from-previous-step>` with the Arkose provider ID from the previous step.
+In this step, you link the Arkose fraud protection provider to your application by creating a new [authenticationEventListener](https://learn.microsoft.com/en-us/graph/api/identitycontainer-post-authenticationeventlisteners) that triggers the Arkose challenge during the sign-up flow. Make sure that you have the appId for the application where you want to enable fraud protection. Replace `<your-app-id>` with your application's ID, and replace `<id-from-previous-step>` with the Arkose provider ID from the previous step.
 
 1. In the Microsoft Graph Explorer, select the **POST** method and enter the following URL:
 
@@ -206,9 +206,9 @@ When a user initiates the sign-up process, it is critical to prevent automated b
 
 ## Prerequisites
 
-- An [external tenant](how-to-create-external-tenant-portal).
-- A [registered application](/en-us/entra/identity-platform/quickstart-register-app) in the tenant.
-- An account with at least an [Authentication Extensibility Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-extensibility-administrator) or [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator) role in the external tenant.
+- An [external tenant](how-to-create-external-tenant-portal.md).
+- A [registered application](../../identity-platform/quickstart-register-app.md) in the tenant.
+- An account with at least an [Authentication Extensibility Administrator](../../identity/role-based-access-control/permissions-reference.md#authentication-extensibility-administrator) or [Application Administrator](../../identity/role-based-access-control/permissions-reference.md#application-administrator) role in the external tenant.
 - A HUMAN Security account. If you don’t have one, go to the [Security Store](https://securitystore.microsoft.com/solutions/human_security.human_sightline_fake_account_defense) to create and purchase your account.
 - The following configuration values from HUMAN Security:
     - Application ID
@@ -220,21 +220,21 @@ You can find these values in the HUMAN Security admin console in the [applicatio
 
 To integrate HUMAN Security with Microsoft Entra External ID, you can use the Security Store wizard in Microsoft Entra admin center to create a fraud protection provider policy.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Extensibility Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-extensibility-administrator) or [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Extensibility Administrator](../../identity/role-based-access-control/permissions-reference.md#authentication-extensibility-administrator) or [Application Administrator](../../identity/role-based-access-control/permissions-reference.md#application-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant from the **Directories + subscriptions** menu.
 3. Browse to **Home** &gt; **Security Store** &gt; **Sign-up protection** to start the wizard.
 
-    [![Screenshot showing the Sign-up protection page.](media/how-to-integrate-fraud-protection/configure-sign-up-protection.png)](media/how-to-integrate-fraud-protection/configure-sign-up-protection.png#lightbox)
+    [![Screenshot showing the Sign-up protection page.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-integrate-fraud-protection/configure-sign-up-protection.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-integrate-fraud-protection/configure-sign-up-protection.png#lightbox)
 4. Enter a name for the policy, such as *HUMANPolicy*.
 5. Select the scenarios to apply the fraud protection policy to and select **Next**.
 
-    ![Screenshot showing setting up a protection policy.](media/how-to-integrate-fraud-protection/policy-set-up-human.png)
+    ![Screenshot showing setting up a protection policy.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-integrate-fraud-protection/policy-set-up-human.png)
 6. In the **Choose a fraud protection provider for sign-up** step, select **HUMAN Security** as the provider and select **Next**.
 
-    ![Screenshot showing selecting the HUMAN Security fraud protection provider.](media/how-to-integrate-fraud-protection/choose-fraud-protection-provider-human.png)
+    ![Screenshot showing selecting the HUMAN Security fraud protection provider.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-integrate-fraud-protection/choose-fraud-protection-provider-human.png)
 7. Create a HUMAN Security account. If you don’t have an account yet, create and purchase one in the [Security Store](https://securitystore.microsoft.com/solutions/human_security.human_sightline_fake_account_defense). Then return here to complete the setup.
 
-    [![Screenshot showing configuring the HUMAN Security fraud protection provider.](media/how-to-integrate-fraud-protection/provider-configuration-human.png)](media/how-to-integrate-fraud-protection/provider-configuration-human.png#lightbox)
+    [![Screenshot showing configuring the HUMAN Security fraud protection provider.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-integrate-fraud-protection/provider-configuration-human.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-integrate-fraud-protection/provider-configuration-human.png#lightbox)
 8. In the **Configure HUMAN Security for sign-up protection** step, select the **Create new** configuration, and enter the configuration values you received from HUMAN Security:
 
     - **App Id**: Enter the Application ID from HUMAN Security.
@@ -242,7 +242,7 @@ To integrate HUMAN Security with Microsoft Entra External ID, you can use the Se
 9. Or select an existing configuration if you have already set one up and select **Next**.
 10. Select the app you want to protect with HUMAN Security fraud protection. You can select one or more applications that you have registered in your external tenant.
 
-    ![Screenshot showing selecting an application to protect.](media/how-to-integrate-fraud-protection/select-apps-to-protect.png)
+    ![Screenshot showing selecting an application to protect.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-integrate-fraud-protection/select-apps-to-protect.png)
 11. Review the configuration and select **Create policy** to create the fraud protection policy.
 12. Once you receive the confirmation that the policy was created successfully, select **Done** to finish the wizard.
 
@@ -273,7 +273,7 @@ To configure HUMAN Security fraud protection, you need to sign in to your extern
 
 ### Step 2: Register HUMAN Security as a fraud protection provider
 
-To register HUMAN Security as a fraud protection provider, you [create a fraudProtectionProvider policy](/en-us/graph/api/riskpreventioncontainer-post-fraudprotectionproviders) in your external tenant. This policy contains the HUMAN Security configuration values that you've received while setting up your HUMAN Security account.
+To register HUMAN Security as a fraud protection provider, you [create a fraudProtectionProvider policy](https://learn.microsoft.com/en-us/graph/api/riskpreventioncontainer-post-fraudprotectionproviders) in your external tenant. This policy contains the HUMAN Security configuration values that you've received while setting up your HUMAN Security account.
 
 1. In the Microsoft Graph Explorer, select the **POST** method and enter the following URL:
 
@@ -298,7 +298,7 @@ The `displayName` is a display name for this specific HUMAN Security configurati
 
 ### Step 3: Link HUMAN Security protection to your application
 
-In this step, you link the HUMAN Security fraud protection provider to your application by creating a new [authenticationEventListener](/en-us/graph/api/identitycontainer-post-authenticationeventlisteners) to use the HUMAN Security fraud protection during the sign-up flow. Make sure that you have the appId for the application where you want to enable fraud protection. Replace `<your-app-id>` with your application's ID, and replace `<id-from-previous-step>` with the HUMAN Security provider ID from the previous step.
+In this step, you link the HUMAN Security fraud protection provider to your application by creating a new [authenticationEventListener](https://learn.microsoft.com/en-us/graph/api/identitycontainer-post-authenticationeventlisteners) to use the HUMAN Security fraud protection during the sign-up flow. Make sure that you have the appId for the application where you want to enable fraud protection. Replace `<your-app-id>` with your application's ID, and replace `<id-from-previous-step>` with the HUMAN Security provider ID from the previous step.
 
 1. In the Microsoft Graph Explorer, select the **POST** method and enter the following URL:
 

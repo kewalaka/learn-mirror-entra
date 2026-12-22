@@ -38,7 +38,7 @@ An authentication strength is a Microsoft Entra Conditional Access control that 
 
 For example, an authentication strength can require users to use only phishing-resistant authentication methods to access a sensitive resource. To access a nonsensitive resource, administrators can create another authentication strength that allows less secure multifactor authentication (MFA) combinations, such as a password and a text message.
 
-An authentication strength is based on the [policy for authentication methods](overview-authentication). That is, administrators can scope authentication methods for specific users and groups to be used across Microsoft Entra ID federated applications. An authentication strength allows further control over the usage of these methods, based on specific scenarios such as sensitive resource access, user risk, and location.
+An authentication strength is based on the [policy for authentication methods](overview-authentication.md). That is, administrators can scope authentication methods for specific users and groups to be used across Microsoft Entra ID federated applications. An authentication strength allows further control over the usage of these methods, based on specific scenarios such as sensitive resource access, user risk, and location.
 
 ## Prerequisites
 
@@ -58,7 +58,7 @@ Authentication strengths can help customers address these scenarios:
 
 Administrators can specify an authentication strength to access a resource by creating a Conditional Access policy with the **Require authentication strength** control. They can choose from three built-in authentication strengths: **Multifactor authentication strength**, **Passwordless MFA strength**, and **Phishing-resistant MFA strength**. They can also create a custom authentication strength based on the authentication method combinations that they want to allow.
 
-![Screenshot of a Conditional Access policy with an authentication strength configured in grant controls.](media/concept-authentication-strengths/conditional-access-policy-authentication-strength-grant-control.png)
+![Screenshot of a Conditional Access policy with an authentication strength configured in grant controls.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-strengths/conditional-access-policy-authentication-strength-grant-control.png)
 
 ### Built-in authentication strengths
 
@@ -70,7 +70,7 @@ For example, the built-in **Phishing-resistant MFA strength** authentication str
 - FIDO2 security key
 - Microsoft Entra certificate-based authentication (multifactor)
 
-[![Screenshot that shows the definition of the authentication strength for phishing-resistant multifactor authentication.](media/concept-authentication-strengths/authentication-strength-definitions.png)](media/concept-authentication-strengths/authentication-strength-definitions.png#lightbox)
+[![Screenshot that shows the definition of the authentication strength for phishing-resistant multifactor authentication.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-strengths/authentication-strength-definitions.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-strengths/authentication-strength-definitions.png#lightbox)
 
 The following table lists combinations of authentication methods for each built-in authentication strength. These combinations include methods that users need to register and that admins need to enable in the policy for authentication methods or the policy for legacy MFA settings:
 
@@ -104,7 +104,7 @@ GET https://graph.microsoft.com/beta/identity/conditionalAccess/authenticationSt
 
 ### Custom authentication strengths
 
-Conditional Access administrators can also create custom authentication strengths to exactly suit their access requirements. For more information, see [Create and manage custom Conditional Access authentication strengths](concept-authentication-strength-advanced-options).
+Conditional Access administrators can also create custom authentication strengths to exactly suit their access requirements. For more information, see [Create and manage custom Conditional Access authentication strengths](concept-authentication-strength-advanced-options.md).
 
 ## Limitations
 

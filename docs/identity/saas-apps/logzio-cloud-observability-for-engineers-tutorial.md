@@ -68,39 +68,39 @@ To be able to access and use the SSO link that's created for a Logz.io-Azure int
 
 To configure SSO for the Logz.io resource in the Azure portal, you need to add the Logz.io - Microsoft Entra Integration from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Logz.io - Microsoft Entra Integration** in the search box.
 4. Select **Logz.io - Microsoft Entra Integration** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 5. Rename the integration with a relevant name and select **Create**. (In the steps that follow, we used the name **App for a logz.io resource**)
 
-    ![Rename the integration](media/logzio-cloud-observability-for-engineers-tutorial/liftr-rename-logzio-ad-integration.png)
+    ![Rename the integration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/logzio-cloud-observability-for-engineers-tutorial/liftr-rename-logzio-ad-integration.png)
 
 ##### Copy the Application ID
 
 In **App for a logz.io resource | Overview** &gt; **Properties**, copy the **Application ID** property.
 
-![Copy Application ID](media/logzio-cloud-observability-for-engineers-tutorial/liftr-copy-application-id-2.png)
+![Copy Application ID](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/logzio-cloud-observability-for-engineers-tutorial/liftr-copy-application-id-2.png)
 
 ##### Configure Microsoft Entra SSO
 
 1. In **App for a logz.io resource | Overview &gt; Getting Started**, in **2. Set up single sign on**, select **Get started** to open **Single sign-on**.
 
-    ![Set up SSO](media/logzio-cloud-observability-for-engineers-tutorial/liftr-set-up-sso.png)
+    ![Set up SSO](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/logzio-cloud-observability-for-engineers-tutorial/liftr-set-up-sso.png)
 2. In **App for a logz.io resource | Single sign-on**, select the **SAML** method.
 
-    ![Select SAML SSO method](media/logzio-cloud-observability-for-engineers-tutorial/liftr-select-saml.png)
+    ![Select SAML SSO method](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/logzio-cloud-observability-for-engineers-tutorial/liftr-select-saml.png)
 
 ##### Basic SAML configuration
 
 1. In **App for a logz.io resource | SAML-based Sign-on**, select **Edit** to open the **Basic SAML Configuration** panel.
 
-    ![Edit basic SAML](media/logzio-cloud-observability-for-engineers-tutorial/liftr-edit-basic-saml.png)
+    ![Edit basic SAML](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/logzio-cloud-observability-for-engineers-tutorial/liftr-edit-basic-saml.png)
 2. In the **Identifier (Entity ID)** text box, type a value using the pattern `urn:auth0:logzio:*`: Replace the `*` with the **Application ID** you copied in procedure 2, and select the **Default** option.
 3. In the **Reply URL (Assertion Consumer Service URL)**, text box, type a URL using the pattern `https://logzio.auth0.com/login/callback?connection=`: Replace `CONNECTION_NAME` with the **Application ID** you copied in procedure 2.
 4. Select **Save** at the top of the panel.
 
-    ![Set SML](media/logzio-cloud-observability-for-engineers-tutorial/liftr-basic-saml-config.png)
+    ![Set SML](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/logzio-cloud-observability-for-engineers-tutorial/liftr-basic-saml-config.png)
 
 ##### Configure the user assignment option
 
@@ -110,7 +110,7 @@ This option allows any user who is defined under Active Directory to use the SSO
 
 If you don't want to configure this option, your organization will have to assign specific access rights to Logz.io for each user.
 
-![User assignment not required](media/logzio-cloud-observability-for-engineers-tutorial/liftr-user-assignment-required-no.png)
+![User assignment not required](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/logzio-cloud-observability-for-engineers-tutorial/liftr-user-assignment-required-no.png)
 
 ### Enable SSO for your Logz.io resource via Microsoft Entra ID
 
@@ -124,7 +124,7 @@ If you don't configure SSO while you're creating the Logz.io resource, you can c
 
 You'll have to configure your logs in Azure to ensure they're sent to Logz.io.
 
-![One select SSO to Logz.io](media/logzio-cloud-observability-for-engineers-tutorial/liftr-logzio-sso-link.png)
+![One select SSO to Logz.io](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/logzio-cloud-observability-for-engineers-tutorial/liftr-logzio-sso-link.png)
 
 ## Microsoft Entra single sign-on for an existing Logz.io account
 
@@ -151,12 +151,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Logz.io - Microsoft Entra Integration into Microsoft Entra ID, you need to add Logz.io - Microsoft Entra Integration from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Logz.io - Microsoft Entra Integration** in the search box.
 4. Select **Logz.io - Microsoft Entra Integration** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ### Configure and test Microsoft Entra SSO for Logz.io - Microsoft Entra Integration
 
@@ -175,12 +175,12 @@ To configure and test Microsoft Entra SSO with Logz.io - Microsoft Entra Integra
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Logz.io - Microsoft Entra Integration** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Set up single sign-on with SAML** page, perform the following steps:
 
     a. In the **Identifier** text box, type a value using the following pattern: `urn:auth0:logzio:CONNECTION-NAME`
@@ -192,7 +192,7 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier and Reply URL. Contact [Logz.io - Microsoft Entra Integration Client support team](mailto:help@logz.io) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. Logz.io - Microsoft Entra Integration application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 7. In addition to above, Logz.io - Microsoft Entra Integration application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -202,16 +202,16 @@ Follow these steps to enable Microsoft Entra SSO.
     | Group | user.groups |
 8. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 9. On the **Set up Logz.io - Microsoft Entra Integration** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 #### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -225,7 +225,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to Logz.io - Microsoft Entra Integration.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Logz.io - Microsoft Entra Integration**.
 3. In the app's overview page, find the **Manage** section and select **Users and groups**.
 4. Select **Add user**, then select **Users and groups** in the **Add Assignment** dialog.
@@ -250,4 +250,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 ### Related content
 
-Once you configure Logz.io Microsoft Entra Integration you can enforce session control, which protects exfiltration and infiltration of your organization’s sensitive data in real time. Session control extends from Conditional Access. [Learn how to enforce session control with Microsoft Defender for Cloud Apps](/en-us/cloud-app-security/proxy-deployment-aad).
+Once you configure Logz.io Microsoft Entra Integration you can enforce session control, which protects exfiltration and infiltration of your organization’s sensitive data in real time. Session control extends from Conditional Access. [Learn how to enforce session control with Microsoft Defender for Cloud Apps](https://learn.microsoft.com/en-us/cloud-app-security/proxy-deployment-aad).

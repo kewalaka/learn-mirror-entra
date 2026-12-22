@@ -42,15 +42,15 @@ This article walks you through the end-to-end setup in the Microsoft Entra admin
 
 CYOT uses an Azure Function in your Azure subscription to connect Microsoft Entra with your telephony provider. The Azure Function processes SMS or voice requests from Microsoft Entra and sends them to your provider for delivery.
 
-![Diagram of the CYOT integration connecting Microsoft Entra to a telephony provider through an Azure Function in your Azure subscription.](media/concept-phone-providers/telephony-provider-integration-diagram.jpeg)
+![Diagram of the CYOT integration connecting Microsoft Entra to a telephony provider through an Azure Function in your Azure subscription.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-phone-providers/telephony-provider-integration-diagram.jpeg)
 
 ## Prerequisites
 
 Before you begin, prepare:
 
 - A Microsoft Entra workforce tenant.
-- An Azure subscription with a valid payment method to host the integration and subscribe to your provider. See [Security Store purchasing prerequisites](/en-us/security/store/customers/how-to-purchase-a-saas-solution-and-deploy-a-linked-solution#prerequisites).
-- [Azure Cloud Shell](/en-us/azure/cloud-shell/overview) in PowerShell mode (recommended), or PowerShell 7.0+ with Azure CLI 2.61+ for integration deployment.
+- An Azure subscription with a valid payment method to host the integration and subscribe to your provider. See [Security Store purchasing prerequisites](https://learn.microsoft.com/en-us/security/store/customers/how-to-purchase-a-saas-solution-and-deploy-a-linked-solution#prerequisites).
+- [Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/overview) in PowerShell mode (recommended), or PowerShell 7.0+ with Azure CLI 2.61+ for integration deployment.
 - A test user with a phone number registered for SMS or voice authentication.
 
 ## Required permissions
@@ -72,16 +72,16 @@ Before you begin, confirm that your Microsoft Entra policies allow the setup scr
 
 Note
 
-Before purchasing a telephony provider offer, check [Microsoft Marketplace geographic availability](/en-us/partner-center/marketplace-offers/marketplace-geo-availability-currencies). If Marketplace purchasing is unavailable in your billing country or region, contact your Microsoft field team to discuss Bring Your Own Telephony (BYOT).
+Before purchasing a telephony provider offer, check [Microsoft Marketplace geographic availability](https://learn.microsoft.com/en-us/partner-center/marketplace-offers/marketplace-geo-availability-currencies). If Marketplace purchasing is unavailable in your billing country or region, contact your Microsoft field team to discuss Bring Your Own Telephony (BYOT).
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an Authentication Policy Administrator.
 2. Go to **Entra ID** &gt; **Authentication methods** &gt; **Policies** and select **Add telecom profile**. The **Set up an SMS or voice provider** page guides you through subscription, integration, and profile setup.
 
-    [![Redacted screenshot of the Set up an SMS or voice provider page and its three setup tasks.](media/choose-your-own-telephony-set-up/setup-overview.png)](media/choose-your-own-telephony-set-up/setup-overview.png#lightbox)
-3. Select **Subscribe to an SMS or voice provider** and choose a supported telephony provider. Use **Get solution** to open its offer in [Microsoft Security Store](https://securitystore.microsoft.com/), or select an existing subscription with **Select details**. See [Available telephony providers](concept-telephony-providers#available-telephony-providers).
+    [![Redacted screenshot of the Set up an SMS or voice provider page and its three setup tasks.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-set-up/setup-overview.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-set-up/setup-overview.png#lightbox)
+3. Select **Subscribe to an SMS or voice provider** and choose a supported telephony provider. Use **Get solution** to open its offer in [Microsoft Security Store](https://securitystore.microsoft.com/), or select an existing subscription with **Select details**. See [Available telephony providers](concept-telephony-providers.md#available-telephony-providers).
 
-    [![Redacted screenshot of the telephony provider selection pane. Demo pricing and offer details are obscured.](media/choose-your-own-telephony-set-up/subscribe-telecom-provider.png)](media/choose-your-own-telephony-set-up/subscribe-telecom-provider.png#lightbox)
-4. Purchase your provider's offer. For detailed purchasing instructions, see [Purchase and deploy a SaaS solution from Security Store](/en-us/security/store/customers/how-to-purchase-a-saas-solution-and-deploy-a-linked-solution).
+    [![Redacted screenshot of the telephony provider selection pane. Demo pricing and offer details are obscured.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-set-up/subscribe-telecom-provider.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-set-up/subscribe-telecom-provider.png#lightbox)
+4. Purchase your provider's offer. For detailed purchasing instructions, see [Purchase and deploy a SaaS solution from Security Store](https://learn.microsoft.com/en-us/security/store/customers/how-to-purchase-a-saas-solution-and-deploy-a-linked-solution).
 5. After you **Place Order**, select **Configure Account Now** and follow your provider's registration instructions.
 6. Keep your provider's registration page open, but leave the **Application (client) ID** field blank. The setup script creates this ID in step 2.
 7. Return to the Microsoft Entra setup page and continue to step 2.
@@ -94,7 +94,7 @@ Don't enter any other ID in the provider's **Application (client) ID** field, su
 
 On **Set up an SMS or voice provider**, select **Set up the provider integration**. Select the Azure hosting subscription and review the telephony provider configuration populated in the pane.
 
-[![Redacted screenshot of the provider integration pane with subscription selection, Function App setup, registration guidance, and Verify.](media/choose-your-own-telephony-set-up/integration-setup.png)](media/choose-your-own-telephony-set-up/integration-setup.png#lightbox)
+[![Redacted screenshot of the provider integration pane with subscription selection, Function App setup, registration guidance, and Verify.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-set-up/integration-setup.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-set-up/integration-setup.png#lightbox)
 
 ### What the setup script does
 
@@ -106,7 +106,7 @@ After you approve, the script creates the Microsoft Entra application, deploys a
 
 Important
 
-The integration runs on Azure resources in your subscription, billed based on your configuration and usage. To plan your budget, see [Estimate telephony-provider and Azure hosting costs](telephony-providers-faq#how-much-does-choose-your-own-telephony-provider-cost) before you deploy.
+The integration runs on Azure resources in your subscription, billed based on your configuration and usage. To plan your budget, see [Estimate telephony-provider and Azure hosting costs](telephony-providers-faq.md#how-much-does-choose-your-own-telephony-provider-cost) before you deploy.
 
 ### Run the setup script
 
@@ -158,10 +158,10 @@ Warning
 1. On **Set up an SMS or voice provider**, select **Create an SMS or voice profile**.
 2. On **Delivery channel**, select **SMS** or **Voice call**, then select **Next**. Each profile configures one delivery channel.
 
-    [![Redacted screenshot of the Delivery channel step with SMS and Voice call options.](media/choose-your-own-telephony-set-up/delivery-channel.png)](media/choose-your-own-telephony-set-up/delivery-channel.png#lightbox)
+    [![Redacted screenshot of the Delivery channel step with SMS and Voice call options.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-set-up/delivery-channel.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-set-up/delivery-channel.png#lightbox)
 3. On **Target users**, review the targets carried over from the built-in channel configuration. Preserve the existing production **Include** and **Exclude** selections, then select **Next**.
 
-    [![Redacted screenshot of Target users with the carried-over targeting notice and included group values obscured.](media/choose-your-own-telephony-set-up/target-users.png)](media/choose-your-own-telephony-set-up/target-users.png#lightbox)
+    [![Redacted screenshot of Target users with the carried-over targeting notice and included group values obscured.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-set-up/target-users.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-set-up/target-users.png#lightbox)
 
 ### Start in evaluation mode
 
@@ -171,14 +171,14 @@ After evaluation succeeds, switch to **Production** when you're ready to test li
 
 1. On **Profile plan**, select **Evaluation**. Review the **Evaluation sampling percentage**, then select **Next**.
 
-    [![Redacted screenshot of the Evaluation plan, Microsoft-managed delivery explanation, and evaluation sampling control.](media/choose-your-own-telephony-set-up/evaluation-plan.png)](media/choose-your-own-telephony-set-up/evaluation-plan.png#lightbox)
+    [![Redacted screenshot of the Evaluation plan, Microsoft-managed delivery explanation, and evaluation sampling control.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-set-up/evaluation-plan.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-set-up/evaluation-plan.png#lightbox)
 2. On **Function App**, select the deployed Function App from the **Function App** dropdown. The wizard populates its **Function App URL** and **App ID**, along with subscription and resource details. Compare the function endpoint URL and **App ID** with the deployment summary, then select **Next**.
 
     Note
 
     Select **Custom Function App URL** only if you're using a custom-hosted endpoint outside Azure. If you deployed the Function App using the provided PowerShell script, select it from the **Function App** dropdown instead.
 
-    [![Redacted screenshot of Function App selection and automatically populated endpoint, application, subscription, and resource details.](media/choose-your-own-telephony-set-up/select-function-app.png)](media/choose-your-own-telephony-set-up/select-function-app.png#lightbox)
+    [![Redacted screenshot of Function App selection and automatically populated endpoint, application, subscription, and resource details.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-set-up/select-function-app.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-set-up/select-function-app.png#lightbox)
 3. On **Review and finalize**, confirm the delivery channel, existing targets, **Evaluation** plan, and selected Function App, then select **Create profile**.
 
     Note
@@ -195,7 +195,7 @@ After evaluation succeeds:
 1. Open the saved SMS or voice profile from **Authentication methods** &gt; **Policies** and return to its **Profile plan** settings.
 2. Select **Production** and set **Traffic routed through provider percentage** to your initial traffic percentage.
 
-    [![Redacted screenshot of the Production plan and Traffic routed through provider percentage control.](media/choose-your-own-telephony-set-up/production-plan.png)](media/choose-your-own-telephony-set-up/production-plan.png#lightbox)
+    [![Redacted screenshot of the Production plan and Traffic routed through provider percentage control.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-set-up/production-plan.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/choose-your-own-telephony-set-up/production-plan.png#lightbox)
 3. Keep the existing production targets and selected Function App unchanged.
 4. Review and save the profile changes. Confirm the saved plan, percentage, endpoint, application ID, and targets.
 5. Test telephony provider delivery before increasing traffic.
@@ -206,11 +206,11 @@ After evaluation succeeds:
 2. Increase **Traffic routed through provider percentage** in increments until you reach `100`.
 3. Keep the endpoint URL, application client ID, and existing production targets unchanged while updating the traffic percentage.
 4. Validate authentication and telephony provider delivery after every percentage change.
-5. Increase the percentage after each stage validates successfully. To investigate an issue, hold at the current percentage and see [Monitor and troubleshoot](choose-your-own-telephony-troubleshoot#monitor-and-troubleshoot-your-own-telephony-provider).
+5. Increase the percentage after each stage validates successfully. To investigate an issue, hold at the current percentage and see [Monitor and troubleshoot](choose-your-own-telephony-troubleshoot.md#monitor-and-troubleshoot-your-own-telephony-provider).
 
 Important
 
-When each stage validates successfully, continue to 100 percent without delay. Completing your rollout early helps ensure uninterrupted authentication for your users. For dates, see [Passkeys by default and retirement of Microsoft-provided SMS and voice authentication](concept-sms-voice-retirement).
+When each stage validates successfully, continue to 100 percent without delay. Completing your rollout early helps ensure uninterrupted authentication for your users. For dates, see [Passkeys by default and retirement of Microsoft-provided SMS and voice authentication](concept-sms-voice-retirement.md).
 
 ## Step 5: Test the integration
 
@@ -232,10 +232,10 @@ After evaluation succeeds, switch to **Production** and set your initial traffic
 4. In the Microsoft Entra admin center, go to **Audit logs** and filter by **Service: Azure MFA**. Open the latest entry and confirm **Delivery Method** is `Cyot`.
 5. In your provider's portal, confirm the SMS message or voice call was delivered.
 
-At a partial percentage, only some requests route through your provider, so make a few attempts. If something doesn't look right, see [Monitor and troubleshoot your own telephony provider](choose-your-own-telephony-troubleshoot#monitor-and-troubleshoot-your-own-telephony-provider).
+At a partial percentage, only some requests route through your provider, so make a few attempts. If something doesn't look right, see [Monitor and troubleshoot your own telephony provider](choose-your-own-telephony-troubleshoot.md#monitor-and-troubleshoot-your-own-telephony-provider).
 
 ## Troubleshooting
 
 To diagnose integration issues, use the troubleshooting guide to identify whether the issue is with the Microsoft Entra configuration, Azure Function, telephony provider, or authentication flow.
 
-See [Monitor and troubleshoot your own telephony provider](choose-your-own-telephony-troubleshoot#monitor-and-troubleshoot-your-own-telephony-provider) for diagnostic steps, logs, common issues, and remediation guidance.
+See [Monitor and troubleshoot your own telephony provider](choose-your-own-telephony-troubleshoot.md#monitor-and-troubleshoot-your-own-telephony-provider) for diagnostic steps, logs, common issues, and remediation guidance.

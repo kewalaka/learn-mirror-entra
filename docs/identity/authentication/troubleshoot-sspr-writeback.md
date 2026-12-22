@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Troubleshoot self-service password reset writeback - Microsoft Entra ID
 
-Microsoft Entra self-service password reset (SSPR) lets users reset their passwords in the cloud. Password writeback is a feature enabled with [Microsoft Entra Connect](../hybrid/whatis-hybrid-identity) or [cloud sync](tutorial-enable-cloud-sync-sspr-writeback) that allows password changes in the cloud to be written back to an existing on-premises directory in real time.
+Microsoft Entra self-service password reset (SSPR) lets users reset their passwords in the cloud. Password writeback is a feature enabled with [Microsoft Entra Connect](../hybrid/whatis-hybrid-identity.md) or [cloud sync](tutorial-enable-cloud-sync-sspr-writeback.md) that allows password changes in the cloud to be written back to an existing on-premises directory in real time.
 
 If you have problems with SSPR writeback, the following troubleshooting steps and common errors may help. If you can't find the answer to your problem, our support teams are always available to assist you further.
 
@@ -60,7 +60,7 @@ For Microsoft Entra Connect version *1.1.443.0* and higher, *outbound HTTPS* acc
 - *\*.passwordreset.microsoftonline.com*
 - *\*.servicebus.windows.net*
 
-[Azure for US Government endpoints](/en-us/azure/azure-government/compare-azure-government-global-azure#guidance-for-developers):
+[Azure for US Government endpoints](https://learn.microsoft.com/en-us/azure/azure-government/compare-azure-government-global-azure#guidance-for-developers):
 
 - *\*.passwordreset.microsoftonline.us*
 - *\*.servicebus.usgovcloudapi.net*
@@ -81,7 +81,7 @@ To determine if access to a URL and port is restricted in an environment such as
 1. On the Entra connect server, open the event viewer logs (Windows logs, application) and locate one of these event IDs: 31034 or 31019.
 2. From these Event IDs, identify the name of the service bus listener:
 
-    [![Screenshot of Event ID 31019 in the Application log of Event Viewer.](media/troubleshoot-sspr-writeback/heartbeat-event-viewer-log.png)](media/troubleshoot-sspr-writeback/heartbeat-event-viewer-log.png#lightbox)
+    [![Screenshot of Event ID 31019 in the Application log of Event Viewer.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/troubleshoot-sspr-writeback/heartbeat-event-viewer-log.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/troubleshoot-sspr-writeback/heartbeat-event-viewer-log.png#lightbox)
 3. Run the following cmdlet:
 
     ```powershell
@@ -100,20 +100,20 @@ To determine if access to a URL and port is restricted in an environment such as
     Test-NetConnection -ComputerName ssprdedicatedsbprodfra-1.servicebus.windows.net -Port 443
     ```
 
-For more information, see the [connectivity prerequisites for Microsoft Entra Connect](../hybrid/connect/how-to-connect-install-prerequisites).
+For more information, see the [connectivity prerequisites for Microsoft Entra Connect](../hybrid/connect/how-to-connect-install-prerequisites.md).
 
 ### Check if TLS 1.2 is enabled
 
-An additional troubleshooting step is to check that TLS 1.2 is enabled correctly on the Sync Server. Run [PowerShell Script to check TLS 1.2 on Entra Connect Server](/en-us/entra/identity/hybrid/connect/reference-connect-tls-enforcement#powershell-script-to-check-tls-12). Make sure to run the script in Admin Mode.
+An additional troubleshooting step is to check that TLS 1.2 is enabled correctly on the Sync Server. Run [PowerShell Script to check TLS 1.2 on Entra Connect Server](../hybrid/connect/reference-connect-tls-enforcement.md#powershell-script-to-check-tls-12). Make sure to run the script in Admin Mode.
 
-Output from check script that must look like the following image (the path, name and value columns) to be enabled correctly. If it doesn't, run the [PowerShell Script to enable TLS 1.2 on Entra Connect Server](/en-us/entra/identity/hybrid/connect/reference-connect-tls-enforcement#powershell-script-to-enable-tls-12)/ Then reboot the server, and run script to check TLS 1.2 again.
+Output from check script that must look like the following image (the path, name and value columns) to be enabled correctly. If it doesn't, run the [PowerShell Script to enable TLS 1.2 on Entra Connect Server](../hybrid/connect/reference-connect-tls-enforcement.md#powershell-script-to-enable-tls-12)/ Then reboot the server, and run script to check TLS 1.2 again.
 
 ### Make sure Microsoft .NET Framework 4.8 or higher is enabled (Sync Server)
 
 Make sure Microsoft .NET Framework 4.8 or higher is enabled on the Sync Server.
 
-- [How to check that .NET is already installed](/en-us/dotnet/core/install/how-to-detect-installed-versions)
-- [Query the registry using PowerShell](/en-us/dotnet/framework/migration-guide/how-to-determine-which-versions-are-installed#query-the-registry-using-powershell)
+- [How to check that .NET is already installed](https://learn.microsoft.com/en-us/dotnet/core/install/how-to-detect-installed-versions)
+- [Query the registry using PowerShell](https://learn.microsoft.com/en-us/dotnet/framework/migration-guide/how-to-determine-which-versions-are-installed#query-the-registry-using-powershell)
 - [Download .NET framework](https://dotnet.microsoft.com/download/dotnet-framework/net48)
 
 ### Restart the Microsoft Entra Connect Sync service
@@ -125,7 +125,7 @@ To resolve connectivity issues or other transient problems with the service, com
 3. Look for the *Azure AD Sync* entry.
 4. Right-click the service entry, select **Restart**, and wait for the operation to finish.
 
-    ![Restart the Azure AD Sync service using the GUI](media/troubleshoot-sspr-writeback/service-restart.png)
+    ![Restart the Azure AD Sync service using the GUI](https://learn.microsoft.com/en-us/entra/identity/authentication/media/troubleshoot-sspr-writeback/service-restart.png)
 
 These steps re-establish your connection with Microsoft Entra ID and should resolve your connectivity issues.
 
@@ -174,25 +174,25 @@ Microsoft Entra Connect requires AD DS **Reset password** permission to perform 
 1. Sign in to the Microsoft Entra Connect server and start the **Synchronization Service Manager** by selecting **Start** &gt; **Synchronization Service**.
 2. Under the **Connectors** tab, select the on-premises **Active Directory Domain Services** connector, and then select **Properties**.
 
-    ![Synchronization Service Manager showing how to edit properties](media/troubleshoot-sspr-writeback/synchronization-service-manager.png)
+    ![Synchronization Service Manager showing how to edit properties](https://learn.microsoft.com/en-us/entra/identity/authentication/media/troubleshoot-sspr-writeback/synchronization-service-manager.png)
 3. In the pop-up window, select **Connect to Active Directory Forest** and make note of the **User name** property. This property is the AD DS account used by Microsoft Entra Connect to perform directory synchronization.
 
     For Microsoft Entra Connect to perform password writeback, the AD DS account must have reset password permission. You check the permissions on this user account in the following steps.
 
-    ![Finding the synchronization service Active Directory user account](media/troubleshoot-sspr-writeback/synchronization-service-manager-properties.png)
+    ![Finding the synchronization service Active Directory user account](https://learn.microsoft.com/en-us/entra/identity/authentication/media/troubleshoot-sspr-writeback/synchronization-service-manager-properties.png)
 4. Sign in to an on-premises domain controller and start the **Active Directory Users and Computers** application.
 5. Select **View** and make sure the **Advanced Features** option is enabled.
 
-    ![Active Directory Users and Computers show Advanced Features](media/troubleshoot-sspr-writeback/view-advanced-features.png)
+    ![Active Directory Users and Computers show Advanced Features](https://learn.microsoft.com/en-us/entra/identity/authentication/media/troubleshoot-sspr-writeback/view-advanced-features.png)
 6. Look for the AD DS user account you want to verify. Right-click the account name and select **Properties**.
 7. In the pop-up window, go to the **Security** tab and select **Advanced**.
 8. In the **Advanced Security Settings for Administrator** pop-up window, go to the **Effective Access** tab.
 9. Choose **Select a user**, select the AD DS account used by Microsoft Entra Connect, and then select **View effective access**.
 
-    ![Effective Access tab showing the Synchronization Account](media/troubleshoot-sspr-writeback/view-effective-access.png)
+    ![Effective Access tab showing the Synchronization Account](https://learn.microsoft.com/en-us/entra/identity/authentication/media/troubleshoot-sspr-writeback/view-effective-access.png)
 10. Scroll down and look for **Reset password**. If the entry has a check mark, the AD DS account has permission to reset the password of the selected Active Directory user account.
 
-    ![Validating that the sync account has the Reset password permission](media/troubleshoot-sspr-writeback/check-permissions.png)
+    ![Validating that the sync account has the Reset password permission](https://learn.microsoft.com/en-us/entra/identity/authentication/media/troubleshoot-sspr-writeback/check-permissions.png)
 
 ## Common password writeback errors
 
@@ -203,13 +203,13 @@ The following more specific issues may occur with password writeback. If you hav
 | The password reset service doesn't start on-premises. Error 6800 appears in the Microsoft Entra Connect machine's Application event log.  After onboarding, federated, pass-through authentication, or password-hash-synchronized users can't reset their passwords. | When password writeback is enabled, the sync engine calls the writeback library to perform the configuration (onboarding) by communicating to the cloud onboarding service. Any errors encountered during onboarding or while starting the Windows Communication Foundation (WCF) endpoint for password writeback results in errors in the event log, on your Microsoft Entra Connect machine.  During restart of the Azure AD Sync (ADSync) service, if writeback was configured, the WCF endpoint starts up. But, if the startup of the endpoint fails, we log event 6800 and let the sync service start up. The presence of this event means that the password writeback endpoint didn't start up. Event log details for this event 6800, along with event log entries generate by the PasswordResetService component, indicate why you can't start up the endpoint. Review these event log errors and try to restart the Microsoft Entra Connect if password writeback still isn't working. If the problem persists, try to disable and then re-enable password writeback. |
 | When a user attempts to reset a password or unlock an account with password writeback enabled, the operation fails.  In addition, you see an event in the Microsoft Entra Connect event log that contains: "Synchronization Engine returned an error hr=800700CE, message=The filename or extension is too long" after the unlock operation occurs. | Find the Active Directory account for Microsoft Entra Connect and reset the password so that it contains no more than 256 characters. Next, open the **Synchronization Service** from the **Start** menu. Browse to **Connectors** and find the **Active Directory Connector**. Select it and then select **Properties**. Browse to the **Credentials** page and enter the new password. Select **OK** to close the page. |
 | At the last step of the Microsoft Entra Connect installation process, you see an error indicating that password writeback couldn't be configured.  The Microsoft Entra Connect Application event log contains error 32009 with the text "Error getting auth token." | This error occurs in the following two cases: <br>- You specified an incorrect password for the Hybrid Administrator account provided at the beginning of the Microsoft Entra Connect installation process.<br>- You attempted to use a federated user for the Hybrid Administrator account specified at the beginning of the Microsoft Entra Connect installation process.<br><br> To fix this problem, make sure that you're not using a federated account for the Hybrid Administrator you specified at the beginning of the installation process, and that the password specified is correct. |
-| The Microsoft Entra Connect machine event log contains error 32002 that is thrown by running PasswordResetService.  The error reads: "Error Connecting to ServiceBus. The token provider was unable to provide a security token." | Your on-premises environment isn't able to connect to the Azure Service Bus endpoint in the cloud. A firewall rule blocking an outbound connection to a particular port or web address normally causes this error. See [Connectivity prerequisites](../hybrid/connect/how-to-connect-install-prerequisites) for more info. After you update these rules, restart the Microsoft Entra Connect server and password writeback should start working again. |
+| The Microsoft Entra Connect machine event log contains error 32002 that is thrown by running PasswordResetService.  The error reads: "Error Connecting to ServiceBus. The token provider was unable to provide a security token." | Your on-premises environment isn't able to connect to the Azure Service Bus endpoint in the cloud. A firewall rule blocking an outbound connection to a particular port or web address normally causes this error. See [Connectivity prerequisites](../hybrid/connect/how-to-connect-install-prerequisites.md) for more info. After you update these rules, restart the Microsoft Entra Connect server and password writeback should start working again. |
 | After working for some time, federated, pass-through authentication, or password-hash-synchronized users can't reset their passwords. | In some rare cases, the password writeback service can fail to restart when Microsoft Entra Connect has restarted. In these cases, first check if password writeback is enabled on-premises. You can check by using either the Microsoft Entra Connect wizard or PowerShell. If the feature appears to be enabled, try enabling or disabling the feature again either. If this troubleshooting step doesn't work, try a complete uninstall and reinstall of Microsoft Entra Connect. |
 | Federated, pass-through authentication, or password-hash-synchronized users who attempt to reset their passwords see an error after attempting to submit their password. The error indicates that there was a service problem.  In addition to this problem, during password reset operations, you might see an error that the management agent was denied access in your on-premises event logs. | If you see these errors in your event log, check that the Active Directory Management Agent (ADMA) account specified during configuration has the necessary permissions for password writeback.  After this permission is given, it can take up to one hour for the permissions to trickle down via the `sdprop` background task on the domain controller (DC).  For password reset to work, the permission needs to be stamped on the security descriptor of the user object whose password is being reset. Until this permission shows up on the user object, password reset continues to fail with an access denied message. |
 | Federated, pass-through authentication, or password-hash-synchronized users who attempt to reset their passwords, see an error after they submit their password. The error indicates that there was a service problem.  In addition to this problem, during password reset operations, you might see an error in your event logs from the Microsoft Entra Connect service indicating an "Object could not be found" error. | This error usually indicates that the sync engine is unable to find either the user object in the Microsoft Entra connector space or the linked metaverse (MV) or Microsoft Entra connector space object.  To troubleshoot this problem, make sure that the user is indeed synchronized from on-premises to Microsoft Entra ID via the current instance of Microsoft Entra Connect and inspect the state of the objects in the connector spaces and MV. Confirm that the Active Directory Certificate Services (AD CS) object is connected to the MV object via the "Microsoft.InfromADUserAccountEnabled.xxx" rule. |
 | Federated, pass-through authentication, or password-hash-synchronized users who attempt to reset their passwords see an error after they submit their password. The error indicates that there was a service problem.  In addition to this problem, during password reset operations, you might see an error in your event logs from the Microsoft Entra Connect service that indicates that there's a "Multiple matches found" error. | This indicates that the sync engine detected that the MV object is connected to more than one AD CS object via "Microsoft.InfromADUserAccountEnabled.xxx". This means that the user has an enabled account in more than one forest. This scenario isn't supported for password writeback. |
 | Password operations fail with a configuration error. The Application event log contains Microsoft Entra Connect error 6329 with the text "0x8023061f (The operation failed because password synchronization isn't enabled on this Management Agent)". | This error occurs if the Microsoft Entra Connect configuration is changed to add a new Active Directory forest (or to remove and read an existing forest) after the password writeback feature has already been enabled. Password operations for users in these recently added forests fail. To fix the problem, disable and then re-enable the password writeback feature after the forest configuration changes are complete. |
-| SSPR\_0029: We are unable to reset your password due to an error in your on-premises configuration. Please contact your admin and ask them to investigate. | Problem: Password writeback is enabled following all of the required steps, but when attempting to change a password you receive "SSPR\_0029: Your organization hasn’t properly set up the on-premises configuration for password reset." Checking the event logs on the Microsoft Entra Connect system shows that the management agent credential was denied access. Possible Solution: Use RSOP on the Microsoft Entra Connect system and your domain controllers to see if the policy "Network access: Restrict clients allowed to make remote calls to SAM" found under Computer Configuration &gt; Windows Settings &gt; Security Settings &gt; Local Policies &gt; Security Options is enabled. Edit the policy to include the MSOL\_XXXXXXX management account as an allowed user. For more information, see [Troubleshoot error SSPR_0029: Your organization hasn't properly set up the on-premises configuration for password reset](/en-us/troubleshoot/azure/active-directory/password-writeback-error-code-sspr-0029). |
+| SSPR\_0029: We are unable to reset your password due to an error in your on-premises configuration. Please contact your admin and ask them to investigate. | Problem: Password writeback is enabled following all of the required steps, but when attempting to change a password you receive "SSPR\_0029: Your organization hasn’t properly set up the on-premises configuration for password reset." Checking the event logs on the Microsoft Entra Connect system shows that the management agent credential was denied access. Possible Solution: Use RSOP on the Microsoft Entra Connect system and your domain controllers to see if the policy "Network access: Restrict clients allowed to make remote calls to SAM" found under Computer Configuration &gt; Windows Settings &gt; Security Settings &gt; Local Policies &gt; Security Options is enabled. Edit the policy to include the MSOL\_XXXXXXX management account as an allowed user. For more information, see [Troubleshoot error SSPR_0029: Your organization hasn't properly set up the on-premises configuration for password reset](https://learn.microsoft.com/en-us/troubleshoot/azure/active-directory/password-writeback-error-code-sspr-0029). |
 
 ## Password writeback event log error codes
 
@@ -219,7 +219,7 @@ A best practice when you troubleshoot problems with password writeback is to ins
 
 | Code | Name or message | Description |
 | --- | --- | --- |
-| 6329 | BAIL: MMS(4924) 0x80230619: "A restriction prevents the password from being changed to the current one specified." | This event occurs when the password writeback service attempts to set a password on your local directory that doesn't meet the password age, history, complexity, or filtering requirements of the domain. This event can also occur if a password can't be changed for a user.  If you have a minimum password age and have recently changed the password within that window of time, you're not able to change the password again until it reaches the specified age in your domain. For testing purposes, the minimum age should be set to 0.  If you have password history requirements enabled, then you must select a password that hasn't been used in the last *N* times, where *N* is the password history setting. If you do select a password that's used in the last *N* times, then you see a failure in this case. For testing purposes, the password history should be set to 0.  If you have password complexity requirements, all of them are enforced when the user attempts to change or reset a password.  If you have password filters enabled and a user selects a password that doesn't meet the filtering criteria, then the reset or change operation fails.  If the user has the PASSWD\_CANT\_CHANGE property flag set, their password can't be synced. For testing purposes, remove the PASSWD\_CANT\_CHANGE property flag. For more information, see [Property flag descriptions](/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties#property-flag-descriptions). |
+| 6329 | BAIL: MMS(4924) 0x80230619: "A restriction prevents the password from being changed to the current one specified." | This event occurs when the password writeback service attempts to set a password on your local directory that doesn't meet the password age, history, complexity, or filtering requirements of the domain. This event can also occur if a password can't be changed for a user.  If you have a minimum password age and have recently changed the password within that window of time, you're not able to change the password again until it reaches the specified age in your domain. For testing purposes, the minimum age should be set to 0.  If you have password history requirements enabled, then you must select a password that hasn't been used in the last *N* times, where *N* is the password history setting. If you do select a password that's used in the last *N* times, then you see a failure in this case. For testing purposes, the password history should be set to 0.  If you have password complexity requirements, all of them are enforced when the user attempts to change or reset a password.  If you have password filters enabled and a user selects a password that doesn't meet the filtering criteria, then the reset or change operation fails.  If the user has the PASSWD\_CANT\_CHANGE property flag set, their password can't be synced. For testing purposes, remove the PASSWD\_CANT\_CHANGE property flag. For more information, see [Property flag descriptions](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties#property-flag-descriptions). |
 | 6329 | MMS(3040): admaexport.cpp(2837): The server doesn't contain the LDAP password policy control. | This problem occurs if LDAP\_SERVER\_POLICY\_HINTS\_OID control (1.2.840.113556.1.4.2066) isn't enabled on the DCs. To use the password writeback feature, you must enable the control. To do so, the DCs must be on Windows Server 2016 or later. |
 | HR 8023042 | Synchronization Engine returned an error hr=80230402, message=An attempt to get an object failed because there are duplicated entries with the same anchor. | This error occurs when the same user ID is enabled in multiple domains. An example is if you're syncing account and resource forests and have the same user ID present and enabled in each forest.  This error can also occur if you use a non-unique anchor attribute, like an alias or UPN, and two users share that same anchor attribute.  To resolve this problem, ensure that you don't have any duplicated users within your domains and that you use a unique anchor attribute for each user. |
 
@@ -246,7 +246,7 @@ A best practice when you troubleshoot problems with password writeback is to ins
 | 31017 | AuthTokenSuccess | This event indicates that we successfully retrieved an authorization token for the Hybrid Administrator specified during Microsoft Entra Connect setup to start the offboarding or onboarding process. |
 | 31018 | KeyPairCreationSuccess | This event indicates that we successfully created the password encryption key. This key is used to encrypt passwords from the cloud to be sent to your on-premises environment. |
 | 31019 | ServiceBusHeartBeat | This event indicates that we successfully sent a request to your tenant's Service Bus instance. |
-| 31034 | ServiceBusListenerError | This event indicates that there was an error connecting to your tenant's Service Bus listener. If the error message includes "The remote certificate is invalid", check to make sure that your Microsoft Entra Connect server has all the required Root CAs as described in [Azure TLS certificate changes](/en-us/azure/security/fundamentals/tls-certificate-changes). |
+| 31034 | ServiceBusListenerError | This event indicates that there was an error connecting to your tenant's Service Bus listener. If the error message includes "The remote certificate is invalid", check to make sure that your Microsoft Entra Connect server has all the required Root CAs as described in [Azure TLS certificate changes](https://learn.microsoft.com/en-us/azure/security/fundamentals/tls-certificate-changes). |
 | 31044 | PasswordResetService | This event indicates that password writeback isn't working. The Service Bus listens for requests on two separate relays for redundancy. Each relay connection is managed by a unique Service Host. The writeback client returns an error if either Service Host isn't running. |
 | 32000 | UnknownError | This event indicates an unknown error occurred during a password management operation. Look at the exception text in the event for more details. If you're having problems, try disabling and then re-enabling password writeback. If this doesn't help, include a copy of your event log along with the tracking ID specified when you open a support request. |
 | 32001 | ServiceError | This event indicates there was an error connecting to the cloud password reset service. This error generally occurs when the on-premises service was unable to connect to the password-reset web service. |
@@ -294,7 +294,7 @@ The following table lists reserved characters that prevent password writeback. I
 
 ## Microsoft Entra forums
 
-If you have general questions about Microsoft Entra ID and self-service password reset, you can ask the community for assistance on the [Microsoft Q&A question page for Microsoft Entra ID](/en-us/answers/tags/455/entra-id). Members of the community include engineers, product managers, MVPs, and fellow IT professionals.
+If you have general questions about Microsoft Entra ID and self-service password reset, you can ask the community for assistance on the [Microsoft Q&A question page for Microsoft Entra ID](https://learn.microsoft.com/en-us/answers/tags/455/entra-id). Members of the community include engineers, product managers, MVPs, and fellow IT professionals.
 
 ## Contact Microsoft support
 
@@ -307,7 +307,7 @@ To properly assist you, we ask that you provide as much detail as possible when 
 - **Support code**: What was the support code that was generated when the user saw the error?
     - To find this code, reproduce the error, then select the **Support code** link at the bottom of the screen and send the support engineer the GUID that results.
 
-        ![The support code is located at the bottom right of the web browser window.](media/troubleshoot-sspr-writeback/view-support-code.png)
+        ![The support code is located at the bottom right of the web browser window.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/troubleshoot-sspr-writeback/view-support-code.png)
     - If you're on a page without a support code at the bottom, select F12 and search for the SID and CID and send those two results to the support engineer.
 - **Date, time, and time zone**: Include the precise date and time *with the time zone* that the error occurred.
 - **User ID**: Who was the user who saw the error? An example is *user@contoso.com*.

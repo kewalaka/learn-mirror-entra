@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - LinkedIn Sales Navigator single sign-on (SSO) enabled subscription.
 
@@ -69,12 +69,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of LinkedIn Sales Navigator into Microsoft Entra ID, you need to add LinkedIn Sales Navigator from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **LinkedIn Sales Navigator** in the search box.
 4. Select **LinkedIn Sales Navigator** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for LinkedIn Sales Navigator
 
@@ -93,12 +93,12 @@ To configure and test Microsoft Entra SSO with LinkedIn Sales Navigator, perform
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **LinkedIn Sales Navigator** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, perform the following steps:
 
     a. In the **Identifier** text box, enter the **Entity ID** value, you copy Entity ID value from the Linkedin Portal explained later in this article.
@@ -109,7 +109,7 @@ Follow these steps to enable Microsoft Entra SSO.
     In the **Sign-on URL** text box, type a URL using the following pattern: `https://www.linkedin.com/checkpoint/enterprise/login/<account id>?application=salesNavigator`
 7. LinkedIn Sales Navigator application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 8. In addition to above, LinkedIn Sales Navigator application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -121,40 +121,40 @@ Follow these steps to enable Microsoft Entra SSO.
     | Unique User Identifier | user.mail |
 9. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 10. On the **Set up LinkedIn Sales Navigator** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure LinkedIn Sales Navigator SSO
 
 1. In a different web browser window, sign-on to your **LinkedIn Sales Navigator** website as an administrator.
 2. In **Account Center**, select **Global Settings** under **Settings**. Also, select **Sales Navigator** from the dropdown list.
 
-    ![Screenshot shows the Application Settings where you can select Sales Navigator.](media/linkedinsalesnavigator-tutorial/settings.png)
+    ![Screenshot shows the Application Settings where you can select Sales Navigator.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinsalesnavigator-tutorial/settings.png)
 3. Select **OR Select Here to load and copy individual fields from the form** and perform the following steps:
 
-    ![Screenshot shows Single Sign-On where you can enter the values described.](media/linkedinsalesnavigator-tutorial/values.png)
+    ![Screenshot shows Single Sign-On where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinsalesnavigator-tutorial/values.png)
 
     a. Copy **Entity Id** and paste it into the **Identifier** text box in the **Basic SAML Configuration**.
 
     b. Copy **Assertion Consumer Access (ACS) Url** and paste it into the **Reply URL** text box in the **Basic SAML Configuration**.
 4. Go to **LinkedIn Admin Settings** section. Upload the XML file that you have downloaded by selecting the **Upload XML file** option.
 
-    ![Screenshot shows Configure the LinkedIn service provider S S O settings where you can upload an X M L file.](media/linkedinsalesnavigator-tutorial/metadata.png)
+    ![Screenshot shows Configure the LinkedIn service provider S S O settings where you can upload an X M L file.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinsalesnavigator-tutorial/metadata.png)
 5. Select **On** to enable SSO. SSO status changes from **Not Connected** to **Connected**
 
-    ![Screenshot shows Single Sign-On where you can enable Authenticate users with S S O.](media/linkedinsalesnavigator-tutorial/authentication.png)
+    ![Screenshot shows Single Sign-On where you can enable Authenticate users with S S O.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinsalesnavigator-tutorial/authentication.png)
 
 ### Create LinkedIn Sales Navigator test user
 
 Linked Sales Navigator Application supports Just in Time (JIT) user provisioning and after authentication users are created in the application automatically. Activate **Automatically assign licenses** to assign a license to the user.
 
-![Creating a Microsoft Entra test user](media/linkedinsalesnavigator-tutorial/provisioning.png)
+![Creating a Microsoft Entra test user](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinsalesnavigator-tutorial/provisioning.png)
 
 ## Test SSO
 

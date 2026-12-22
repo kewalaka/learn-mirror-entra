@@ -41,7 +41,7 @@ Lifecycle workflows (LCW) are identity governance capabilities that enable organ
 - **Mover**: When an individual moves between boundaries within an organization. This movement might require more access or authorization. An example is a user who was in marketing and is now a member of the sales organization.
 - **Leaver**: When an individual leaves the scope of needing access. This movement might require the removal of access. Examples are an employee who's retiring or an employee who's terminated.
 
-Workflows contain specific processes that run automatically against users as they move through their lifecycle. Workflows consist of [tasks](lifecycle-workflow-tasks) and [execution conditions](understanding-lifecycle-workflows#understanding-lifecycle-workflows).
+Workflows contain specific processes that run automatically against users as they move through their lifecycle. Workflows consist of [tasks](lifecycle-workflow-tasks.md) and [execution conditions](understanding-lifecycle-workflows.md#understanding-lifecycle-workflows).
 
 Tasks are specific actions that run automatically when a workflow is triggered. An execution condition defines the scope of who's affected and the trigger of when a workflow will be performed. For example, sending a manager an email seven days before the value in the `employeeHireDate` attribute of new employees can be described as a workflow. It consists of:
 
@@ -49,11 +49,11 @@ Tasks are specific actions that run automatically when a workflow is triggered. 
 - Who (scope): New employees.
 - When (trigger): Seven days before the `employeeHireDate` attribute value.
 
-An automatic workflow schedules a [trigger](understanding-lifecycle-workflows#trigger-details) based on user attributes. Scoping of automatic workflows is possible through a wide range of user and extended attributes, such as the department that a user belongs to.
+An automatic workflow schedules a [trigger](understanding-lifecycle-workflows.md#trigger-details) based on user attributes. Scoping of automatic workflows is possible through a wide range of user and extended attributes, such as the department that a user belongs to.
 
-Lifecycle workflows can even [integrate with the ability of logic apps tasks to extend workflows](lifecycle-workflow-extensibility) for more complex scenarios through your existing logic apps.
+Lifecycle workflows can even [integrate with the ability of logic apps tasks to extend workflows](lifecycle-workflow-extensibility.md) for more complex scenarios through your existing logic apps.
 
-[![Diagram of lifecycle workflows.](media/what-are-lifecycle-workflows/intro-2.png)](media/what-are-lifecycle-workflows/intro-2.png#lightbox)
+[![Diagram of lifecycle workflows.](https://learn.microsoft.com/en-us/entra/id-governance/media/what-are-lifecycle-workflows/intro-2.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/what-are-lifecycle-workflows/intro-2.png#lightbox)
 
 ## Why to use lifecycle workflows
 
@@ -72,7 +72,7 @@ Key reasons to use lifecycle workflows include:
 - Manage user lifecycle at scale. As your organization grows, the need for other resources to manage user lifecycle decreases.
 - Reduce or remove manual tasks.
 - Apply logic apps to extend workflows for more complex scenarios with your existing logic apps.
-- Use [Microsoft Security Copilot to create and manage lifecycle workflows](../security-copilot/entra-lifecycle-workflows) using natural language.
+- Use [Microsoft Security Copilot to create and manage lifecycle workflows](../security-copilot/entra-lifecycle-workflows.md) using natural language.
 
 Those capabilities can help ensure a holistic experience by allowing you to remove other dependencies and applications to achieve the same result. You can then increase efficiency in new employee orientation and in removal of former employees from the system.
 
@@ -81,7 +81,7 @@ Those capabilities can help ensure a holistic experience by allowing you to remo
 You can use lifecycle workflows to address any of the following conditions:
 
 - **Automating and extending user orientation and HR provisioning**: Use lifecycle workflows when you want to extend your HR provisioning scenarios by automating tasks such as generating temporary passwords and emailing managers. If you currently have a manual process for orientation, use lifecycle workflows as part of an automated process.
-- **Identity verification during onboarding (preview)**: Use the identity-verification templates and tasks to initiate pre-hire verification and configure new-hire credential registration with Verified ID and FaceCheck. For registration paths, device constraints, and account eligibility considerations, see [Onboard users with identity verification (Preview)](how-to-onboard-users-with-identity-verification).
+- **Identity verification during onboarding (preview)**: Use the identity-verification templates and tasks to initiate pre-hire verification and configure new-hire credential registration with Verified ID and FaceCheck. For registration paths, device constraints, and account eligibility considerations, see [Onboard users with identity verification (Preview)](how-to-onboard-users-with-identity-verification.md).
 - **Automating dynamic group memberships**: When groups in your organization are well defined, you can automate user membership in those groups. Benefits and differences from dynamic group memberships include:
     - Lifecycle workflows manage static groups, where you don't need a dynamic group rule.
     - There's no need to have one rule per group. Lifecycle workflow rules determine the scope of users to execute workflows against, not which group.
@@ -94,7 +94,7 @@ You can use lifecycle workflows to address any of the following conditions:
 
 ## License requirements
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 With Lifecycle Workflows, you can:
 

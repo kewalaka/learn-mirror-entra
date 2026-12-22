@@ -49,7 +49,7 @@ You can choose from three possible directions when you create a forest trust, de
 | One-way outgoing | Allows users in the on-premises domain to access resources in the managed domain, but not vice versa. |
 | One-way incoming | Allows users in the managed domain to access resources in the on-premises domain. |
 
-![Diagram of forest trust between Domain Services and an on-premises domain.](media/tutorial-create-forest-trust/forest-trust-relationship.png)
+![Diagram of forest trust between Domain Services and an on-premises domain.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-create-forest-trust/forest-trust-relationship.png)
 
 In this tutorial, you learn how to:
 
@@ -66,16 +66,16 @@ To complete this tutorial, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Domain Services managed domain that is configured with a custom DNS domain name and a valid SSL certificate.
-    - If needed, [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance-advanced).
+    - If needed, [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance-advanced.md).
 - An on-premises Active Directory domain that is reachable from the managed domain over a VPN or ExpressRoute connection.
-- [Application Administrator](/en-us/azure/active-directory/roles/permissions-reference#application-administrator) and [Groups Administrator](/en-us/azure/active-directory/roles/permissions-reference#groups-administrator) Microsoft Entra roles in your tenant to modify a Domain Services instance.
+- [Application Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#application-administrator) and [Groups Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#groups-administrator) Microsoft Entra roles in your tenant to modify a Domain Services instance.
 - A Domain Admin account in the on-premises domain that has the permissions to create and verify trust relationships.
 
 Important
 
-You need to use a minimum of *Enterprise* SKU for your managed domain. If needed, [change the SKU for a managed domain](change-sku).
+You need to use a minimum of *Enterprise* SKU for your managed domain. If needed, [change the SKU for a managed domain](change-sku.md).
 
 ## Sign in to the Microsoft Entra admin center
 
@@ -87,10 +87,10 @@ The virtual network that hosts the Domain Services forest needs a VPN or Express
 
 Before you configure a forest trust in Domain Services, make sure your networking between Azure and on-premises environment meets the following requirements:
 
-- Make sure firewall ports and domain controllers allow traffic that is necessary to create and use a trust. For more information about which ports need to be open to use a trust, see [Configure firewall settings for AD DS trusts](/en-us/troubleshoot/windows-server/active-directory/config-firewall-for-ad-domains-and-trusts). All domain controllers in the domain that has a trust with Domain Services need to have these ports open.
+- Make sure firewall ports and domain controllers allow traffic that is necessary to create and use a trust. For more information about which ports need to be open to use a trust, see [Configure firewall settings for AD DS trusts](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/config-firewall-for-ad-domains-and-trusts). All domain controllers in the domain that has a trust with Domain Services need to have these ports open.
 - Use private IP addresses. Don't rely on DHCP with dynamic IP address assignment.
 - Avoid overlapping IP address spaces to allow virtual network peering and routing to successfully communicate between Azure and on-premises.
-- An Azure virtual network needs a gateway subnet to configure an [Azure site-to-site (S2S) VPN](/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways) or [ExpressRoute](/en-us/azure/expressroute/expressroute-introduction) connection.
+- An Azure virtual network needs a gateway subnet to configure an [Azure site-to-site (S2S) VPN](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways) or [ExpressRoute](https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction) connection.
 - Create subnets with enough IP addresses to support your scenario.
 - Make sure Domain Services has its own subnet, don't share this virtual network subnet with application VMs and services.
 - Peered virtual networks are NOT transitive.
@@ -107,10 +107,10 @@ To correctly resolve the managed domain from the on-premises environment, you ma
 3. Select **Conditional Forwarders**, then right-select and choose **New Conditional Forwarder...**
 4. Enter your other **DNS Domain**, such as *contoso.com*, then enter the IP addresses of the DNS servers for that namespace, as shown in the following example:
 
-    ![Screenshot of how to add and configure a conditional forwarder for the DNS server.](media/manage-dns/create-conditional-forwarder.png)
+    ![Screenshot of how to add and configure a conditional forwarder for the DNS server.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/manage-dns/create-conditional-forwarder.png)
 5. Check the box for **Store this conditional forwarder in Active Directory, and replicate it as follows**, then select the option for *All DNS servers in this domain*, as shown in the following example:
 
-    ![Screenshot of how to select All DNS servers in this domain.](media/manage-dns/store-in-domain.png)
+    ![Screenshot of how to select All DNS servers in this domain.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/manage-dns/store-in-domain.png)
 
     Important
 
@@ -153,7 +153,7 @@ To create the two-way trust for the managed domain in the Microsoft Entra admin 
 6. Provide at least two DNS servers for the on-premises AD DS domain, such as *10.1.1.4* and *10.1.1.5*.
 7. When ready, **Save** the outbound forest trust.
 
-    ![Screenshot of how to create outbound forest trust in the Microsoft Entra admin center.](media/tutorial-create-forest-trust/two-way-trust.png)
+    ![Screenshot of how to create outbound forest trust in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-create-forest-trust/two-way-trust.png)
 
 If the forest trust is no longer needed for an environment, complete the following steps to remove it from Domain Services:
 
@@ -195,7 +195,7 @@ You can also verify the trust by using the nltest command-line tool. Complete th
 
     Replace &lt;TrustedDomain&gt; with the name of the Microsoft Entra Domain Services domain. If the trust is valid, the command returns a success message.
 
-    ![Screenshot of success message for trust creation.](media/tutorial-create-forest-trust/success.png)
+    ![Screenshot of success message for trust creation.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-create-forest-trust/success.png)
 
 ## Validate resource access
 
@@ -210,9 +210,9 @@ The following common scenarios let you validate that forest trust correctly auth
 
 ### On-premises user authentication from the Domain Services forest
 
-You should have Windows Server virtual machine joined to the managed domain. Use this virtual machine to test your on-premises user can authenticate on a virtual machine. If needed, [create a Windows VM and join it to the managed domain](join-windows-vm).
+You should have Windows Server virtual machine joined to the managed domain. Use this virtual machine to test your on-premises user can authenticate on a virtual machine. If needed, [create a Windows VM and join it to the managed domain](join-windows-vm.md).
 
-1. Connect to the Windows Server VM joined to the Domain Services forest using [Azure Bastion](/en-us/azure/bastion/bastion-overview) and your Domain Services administrator credentials.
+1. Connect to the Windows Server VM joined to the Domain Services forest using [Azure Bastion](https://learn.microsoft.com/en-us/azure/bastion/bastion-overview) and your Domain Services administrator credentials.
 2. Open a command prompt and use the `whoami` command to show the distinguished name of the currently authenticated user:
 
     ```console
@@ -232,7 +232,7 @@ From the Windows Server VM joined to the Domain Services forest, you can test sc
 
 #### Enable file and printer sharing
 
-1. Connect to the Windows Server VM joined to the Domain Services forest using [Azure Bastion](/en-us/azure/bastion/bastion-overview) and your Domain Services administrator credentials.
+1. Connect to the Windows Server VM joined to the Domain Services forest using [Azure Bastion](https://learn.microsoft.com/en-us/azure/bastion/bastion-overview) and your Domain Services administrator credentials.
 2. Open **Windows Settings**.
 3. Search for and select **Network and Sharing Center**.
 4. Choose the option for **Change advanced sharing** settings.

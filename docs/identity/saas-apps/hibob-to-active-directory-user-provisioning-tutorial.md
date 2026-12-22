@@ -47,10 +47,10 @@ Before you begin, make sure that you have:
 
 - A HiBob tenant and permission to install and configure Bob Marketplace integrations.
 - A Microsoft Entra tenant connected to the target Active Directory environment.
-- A [Microsoft Entra ID P1, Microsoft Entra ID P2, or Microsoft Entra ID Governance license](../../id-governance/licensing-fundamentals#api-driven-provisioning). You need enough licenses for every identity that the integration sources through API-driven provisioning.
-- The [Microsoft Entra provisioning agent](../hybrid/cloud-sync/how-to-install) installed and configured for the target Active Directory domain.
+- A [Microsoft Entra ID P1, Microsoft Entra ID P2, or Microsoft Entra ID Governance license](../../id-governance/licensing-fundamentals.md#api-driven-provisioning). You need enough licenses for every identity that the integration sources through API-driven provisioning.
+- The [Microsoft Entra provisioning agent](../hybrid/cloud-sync/how-to-install.md) installed and configured for the target Active Directory domain.
 - The Active Directory domain name and organizational unit (OU) in which HiBob should create or update users.
-- A Microsoft Entra account with the [Privileged Role Administrator](../role-based-access-control/permissions-reference#privileged-role-administrator)or Global Administrator role to grant consent to the following API permissions:
+- A Microsoft Entra account with the [Privileged Role Administrator](../role-based-access-control/permissions-reference.md#privileged-role-administrator)or Global Administrator role to grant consent to the following API permissions:
     - Application.ReadWrite.OwnedBy
     - SynchronizationData-User.Upload.OwnedBy
     - ProvisioningLog.Read.All
@@ -64,9 +64,9 @@ The steps and interface labels in this article describe the configuration experi
 
 ## How the integration works
 
-The HiBob integration leverages [Microsoft Entra API-driven provisioning](../app-provisioning/inbound-provisioning-api-concepts) to provision users to Active Directory. HiBob applies the mappings configured in the integration to create a bulk SCIM payload and sends the payload to the API endpoint of the provisioning job. Microsoft Entra processes the payload by using the provisioning job's scope and attribute mappings, and then the Microsoft Entra provisioning agent writes the changes to Active Directory.
+The HiBob integration leverages [Microsoft Entra API-driven provisioning](../app-provisioning/inbound-provisioning-api-concepts.md) to provision users to Active Directory. HiBob applies the mappings configured in the integration to create a bulk SCIM payload and sends the payload to the API endpoint of the provisioning job. Microsoft Entra processes the payload by using the provisioning job's scope and attribute mappings, and then the Microsoft Entra provisioning agent writes the changes to Active Directory.
 
-[![Sequence diagram showing end-to-end flow from HiBob to Active Directory.](media/hibob-to-active-directory-user-provisioning-tutorial/hibob-to-active-directory-flow.png)](media/hibob-to-active-directory-user-provisioning-tutorial/hibob-to-active-directory-flow.png#lightbox)
+[![Sequence diagram showing end-to-end flow from HiBob to Active Directory.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hibob-to-active-directory-user-provisioning-tutorial/hibob-to-active-directory-flow.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hibob-to-active-directory-user-provisioning-tutorial/hibob-to-active-directory-flow.png#lightbox)
 
 1. An HR administrator creates an employee profile or updates employee data in HiBob.
 2. HiBob applies the attribute mappings configured in the integration and creates a SCIM payload that represents the employee change.
@@ -116,7 +116,7 @@ In this step, the administrator defines which employees are in scope and maps Hi
 
     Note
 
-    To use [Entra ID Governance Lifecycle Workflows](../../id-governance/what-are-lifecycle-workflows), send the `Start date` and `End date`/`Termination date` information to Active Directory and [through Entra Connect Sync or Cloud Sync](../../id-governance/how-to-lifecycle-workflow-sync-attributes) to Microsoft Entra ID.
+    To use [Entra ID Governance Lifecycle Workflows](../../id-governance/what-are-lifecycle-workflows.md), send the `Start date` and `End date`/`Termination date` information to Active Directory and [through Entra Connect Sync or Cloud Sync](../../id-governance/how-to-lifecycle-workflow-sync-attributes.md) to Microsoft Entra ID.
 5. Change or remove optional mappings that aren't required by your organization.
 6. Review the mappings that HiBob identifies as required for Active Directory synchronization. Required mappings can't be removed, but the source or target might be configurable.
 7. Select **Next**.

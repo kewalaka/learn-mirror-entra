@@ -40,45 +40,45 @@ Learn how to access and use logs, reports, monitoring integrations, workbooks, a
 
 ### Overview
 
-- [What is Identity monitoring and health?](overview-monitoring-health)
-- [What are Identity Recommendations?](overview-recommendations)
-- [What are Identity Workbooks?](overview-workbooks)
+- [What is Identity monitoring and health?](overview-monitoring-health.md)
+- [What are Identity Recommendations?](overview-recommendations.md)
+- [What are Identity Workbooks?](overview-workbooks.md)
 
 ### Concept
 
-- [Audit logs](concept-audit-logs)
-- [Sign-in logs](concept-sign-ins)
-- [Provisioning logs](concept-provisioning-logs)
+- [Audit logs](concept-audit-logs.md)
+- [Sign-in logs](concept-sign-ins.md)
+- [Provisioning logs](concept-provisioning-logs.md)
 
 ## Identity logs and reports
 
 ### Concept
 
-- [Microsoft Entra Health](concept-microsoft-entra-health)
-- [Usage and Insights report](concept-usage-insights-report)
-- [Activity log schemas](concept-activity-log-schemas)
+- [Microsoft Entra Health](concept-microsoft-entra-health.md)
+- [Usage and Insights report](concept-usage-insights-report.md)
+- [Activity log schemas](concept-activity-log-schemas.md)
 
 ### How-To Guide
 
-- [Access activity logs in the Microsoft Entra admin center](howto-access-activity-logs)
-- [Access logs with Microsoft Graph](quickstart-access-log-with-graph-api)
-- [Customize and filter logs](howto-customize-filter-logs)
-- [Download logs](howto-download-logs)
+- [Access activity logs in the Microsoft Entra admin center](howto-access-activity-logs.md)
+- [Access logs with Microsoft Graph](quickstart-access-log-with-graph-api.md)
+- [Customize and filter logs](howto-customize-filter-logs.md)
+- [Download logs](howto-download-logs.md)
 
 ## Identity logs and Azure Monitor logs
 
 ### How-To Guide
 
-- [Configure diagnostic settings](howto-configure-diagnostic-settings)
-- [Integrate activity logs with Azure Monitor logs](howto-integrate-activity-logs-with-azure-monitor-logs)
-- [Analyze activity logs in Azure Monitor logs](howto-analyze-activity-logs-log-analytics)
-- [Stream logs to an event hub](howto-stream-logs-to-event-hub)
+- [Configure diagnostic settings](howto-configure-diagnostic-settings.md)
+- [Integrate activity logs with Azure Monitor logs](howto-integrate-activity-logs-with-azure-monitor-logs.md)
+- [Analyze activity logs in Azure Monitor logs](howto-analyze-activity-logs-log-analytics.md)
+- [Stream logs to an event hub](howto-stream-logs-to-event-hub.md)
 
 ## Common troubleshooting scenarios
 
 ### How-To Guide
 
-- [Common user sign-in errors](howto-troubleshoot-sign-in-errors)
-- [Manage inactive user accounts in Microsoft Entra ID](howto-manage-inactive-user-accounts)
-- [Troubleshoot sign-in errors](howto-troubleshoot-sign-in-errors)
-- [View Conditional Access details in the sign-in logs](how-to-view-applied-conditional-access-policies)
+- [Common user sign-in errors](howto-troubleshoot-sign-in-errors.md)
+- [Manage inactive user accounts in Microsoft Entra ID](howto-manage-inactive-user-accounts.md)
+- [Troubleshoot sign-in errors](howto-troubleshoot-sign-in-errors.md)
+- [View Conditional Access details in the sign-in logs](how-to-view-applied-conditional-access-policies.md)

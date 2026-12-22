@@ -37,11 +37,11 @@ With a transformation, you can change the default behavior of how an attribute i
 
 To do this task, you need to edit the schema and then resubmit it via a web request.
 
-For more information on cloud sync attributes, see [Understanding the Microsoft Entra schema](concept-attributes).
+For more information on cloud sync attributes, see [Understanding the Microsoft Entra schema](concept-attributes.md).
 
 ## Retrieve the schema
 
-To retrieve the schema, follow the steps in [View the synchronization schema](concept-attributes#view-the-synchronization-schema).
+To retrieve the schema, follow the steps in [View the synchronization schema](concept-attributes.md#view-the-synchronization-schema).
 
 ## Custom attribute mapping
 
@@ -50,7 +50,7 @@ To add a custom attribute mapping, follow these steps.
 1. Copy the schema into a text or code editor such as [Visual Studio Code](https://code.visualstudio.com/).
 2. Locate the object that you want to update in the schema.
 
-    ![Screenshot of object in the schema.](media/how-to-transformation/transform-1.png)
+    ![Screenshot of object in the schema.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-transformation/transform-1.png)
 3. Locate the code for `ExtensionAttribute3` under the user object.
 
     ```
@@ -109,12 +109,12 @@ To add a custom attribute mapping, follow these steps.
     ```
 5. Copy the schema back into Graph Explorer, change the **Request Type** to **PUT**, and select **Run Query**.
 
-    ![Run Query](media/how-to-transformation/transform-2.png)
+    ![Run Query](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-transformation/transform-2.png)
 6. Now, in the portal, go to the cloud sync configuration and select **Restart provisioning**.
 7. After a little while, verify the attributes are being populated by running the following query in Graph Explorer: `https://graph.microsoft.com/beta/users/{Azure AD user UPN}`.
 8. You should now see the value.
 
-    ![The value appears](media/how-to-transformation/transform-4.png)
+    ![The value appears](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-transformation/transform-4.png)
 
 ## Custom attribute mapping with function
 
@@ -122,4 +122,4 @@ For more advanced mapping, you can use functions that allow you to manipulate th
 
 To do this task, follow the previous steps and then edit the function that's used to construct the final value.
 
-For information on the syntax and examples of expressions, see [Writing expressions for attribute mappings in Microsoft Entra ID](reference-expressions).
+For information on the syntax and examples of expressions, see [Writing expressions for attribute mappings in Microsoft Entra ID](reference-expressions.md).

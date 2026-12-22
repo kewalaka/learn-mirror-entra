@@ -45,7 +45,7 @@ Microsoft Entra Connect syncs your Active Directory to Microsoft Entra ID. This 
 | Configuration | How Microsoft Entra Connect processes the directories and information. |
 | Load | Frequency of object changes. The loads may vary during an hour, day, or week. Depending on the component, you may have to design for peak load or average load. |
 
-The purpose of this document is to describe the factors influencing the performance of the Microsoft Entra Connect provisioning engine. Large or complex organizations (organizations provisioning more than 100,000 objects) can use the recommendations to optimize their Microsoft Entra Connect implementation, if they experience any performance issues outlined here. The other components of Microsoft Entra Connect, such as [Microsoft Entra Connect Health](how-to-connect-health-agent-install) and agents aren't covered here.
+The purpose of this document is to describe the factors influencing the performance of the Microsoft Entra Connect provisioning engine. Large or complex organizations (organizations provisioning more than 100,000 objects) can use the recommendations to optimize their Microsoft Entra Connect implementation, if they experience any performance issues outlined here. The other components of Microsoft Entra Connect, such as [Microsoft Entra Connect Health](how-to-connect-health-agent-install.md) and agents aren't covered here.
 
 Important
 
@@ -55,9 +55,9 @@ Microsoft doesn't support modifying or operating Microsoft Entra Connect outside
 
 The following diagram shows a high-level architecture of provisioning engine connecting to a single forest, although multiple forests are supported. This architecture shows how the various components interact with each other.
 
-![Diagram shows how the Connected Directories and Microsoft Entra Connect provisioning engine interact, including Connector Space and Metaverse components in an SQL Database.](media/plan-connect-performance-factors/entra-connect-architecture.png)
+![Diagram shows how the Connected Directories and Microsoft Entra Connect provisioning engine interact, including Connector Space and Metaverse components in an SQL Database.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/plan-connect-performance-factors/entra-connect-architecture.png)
 
-The provisioning engine connects to each Active Directory forest and to Microsoft Entra ID. The process of reading information from each directory is called Import. Export refers to updating the directories from the provisioning engine. Sync evaluates the rules of how the objects flow inside the provisioning engine. For a deeper dive, can refer to [Microsoft Entra Connect Sync: Understanding the architecture](concept-azure-ad-connect-sync-architecture).
+The provisioning engine connects to each Active Directory forest and to Microsoft Entra ID. The process of reading information from each directory is called Import. Export refers to updating the directories from the provisioning engine. Sync evaluates the rules of how the objects flow inside the provisioning engine. For a deeper dive, can refer to [Microsoft Entra Connect Sync: Understanding the architecture](concept-azure-ad-connect-sync-architecture.md).
 
 Microsoft Entra Connect uses the following staging areas, rules, and processes to allow the sync from Active Directory to Microsoft Entra ID:
 
@@ -66,7 +66,7 @@ Microsoft Entra Connect uses the following staging areas, rules, and processes t
 - **Sync rules** - They decide which objects are created (projected) or connected (joined) to objects in the MV. The sync rules also decide which attribute values are copied or transformed to and from the directories.
 - **Run profiles** - Bundles the process steps of copying objects and their attribute values according to the sync rules between the staging areas and connected directories.
 
-Different run profiles exist to optimize the performance of the provisioning engine. Most organizations use the default schedules and run profiles for normal operations, but some organizations may have to [change the schedule](how-to-connect-sync-feature-scheduler) or trigger other run profiles to cater for uncommon situations. The following run profiles are available:
+Different run profiles exist to optimize the performance of the provisioning engine. Most organizations use the default schedules and run profiles for normal operations, but some organizations may have to [change the schedule](how-to-connect-sync-feature-scheduler.md) or trigger other run profiles to cater for uncommon situations. The following run profiles are available:
 
 ### Initial sync profile
 
@@ -78,7 +78,7 @@ The Initial sync profile is the process of reading the connected directories, li
 
 ### Delta sync profile
 
-To optimize the sync process this run profile only process the changes (creates, deletes and updates) of objects in your connected directories, since the last sync process. By default, the delta sync profile runs every 30 minutes. Organizations should strive to keep the time it takes to below 30 minutes, to make sure the Microsoft Entra ID is up-to-date. To monitor the health of Microsoft Entra Connect, use the [health monitoring agent](how-to-connect-health-sync) to see any issues with the process. The delta sync profile includes the following steps:
+To optimize the sync process this run profile only process the changes (creates, deletes and updates) of objects in your connected directories, since the last sync process. By default, the delta sync profile runs every 30 minutes. Organizations should strive to keep the time it takes to below 30 minutes, to make sure the Microsoft Entra ID is up-to-date. To monitor the health of Microsoft Entra Connect, use the [health monitoring agent](how-to-connect-health-sync.md) to see any issues with the process. The delta sync profile includes the following steps:
 
 1. Delta import on all connectors
 2. Delta sync on all connectors
@@ -123,17 +123,17 @@ The sync process runtime has the following performance characteristics:
 
 The size of the Active Directory topology you want to import is the number one factor influencing the performance and overall time the provisioning engine internal components take to complete.
 
-[Filtering](how-to-connect-sync-configure-filtering) should be used to reduce the objects to the synced. It prevents unnecessary objects from being processed and exported to Microsoft Entra ID. In order of preference, the following techniques of filtering are available:
+[Filtering](how-to-connect-sync-configure-filtering.md) should be used to reduce the objects to the synced. It prevents unnecessary objects from being processed and exported to Microsoft Entra ID. In order of preference, the following techniques of filtering are available:
 
 - **Domain-based filtering** – use this option to select specific domains to sync to Microsoft Entra ID. You must add and remove domains from the sync engine configuration when you make changes to your on-premises infrastructure after you install Microsoft Entra Connect Sync.
 - **Organization Unit (OU) filtering** - uses OUs to target specific objects in Active Directory domains for provisioning to Microsoft Entra ID. OU filtering is the second recommended filtering mechanism, because it uses simple LDAP scope queries to import a smaller subset of objects from Active Directory.
 - **Attribute filtering per object** - uses the attribute values on objects to decide whether specific object in Active Directory is provisioned in Microsoft Entra ID. Attribute filtering is great for fine-tuning your filters, when domain and OU filtering doesn't meet the specific filtering requirements. Attribute filtering doesn't reduce the import time but can reduce sync and export times.
 - **Group-based filtering** - uses group membership to decide whether objects should be provisioned in Microsoft Entra ID. Group-based filtering is only suited for testing situations and not recommended for production, because of the extra overhead required to check group membership during the sync cycle.
 
-Many persistent [disconnector objects](concept-azure-ad-connect-sync-architecture#relationships-between-staging-objects-and-metaverse-objects) in your Active Directory CS can cause longer sync times, because the provisioning engine must reevaluate each disconnector object for possible connection in the sync cycle. To overcome this issue, consider one of the following recommendations:
+Many persistent [disconnector objects](concept-azure-ad-connect-sync-architecture.md#relationships-between-staging-objects-and-metaverse-objects) in your Active Directory CS can cause longer sync times, because the provisioning engine must reevaluate each disconnector object for possible connection in the sync cycle. To overcome this issue, consider one of the following recommendations:
 
 - Place the disconnector objects out of scope for import using domain or OU filtering.
-- Project/join the objects to the MV and set the [cloudFiltered](how-to-connect-sync-configure-filtering#negative-filtering-do-not-sync-these) attribute equal to True, to prevent provisioning of these objects in the Microsoft Entra CS.
+- Project/join the objects to the MV and set the [cloudFiltered](how-to-connect-sync-configure-filtering.md#negative-filtering-do-not-sync-these) attribute equal to True, to prevent provisioning of these objects in the Microsoft Entra CS.
 
 Note
 
@@ -141,7 +141,7 @@ Users can get confused or application permissions issues can occur, when too man
 
 ### Attribute flows
 
-Attribute flows is the process for copying or transforming the attribute values of objects from one connected directory to another connected directory. They're defined as part of the sync rules. For example, when the telephone number of a user is changed in your Active Directory, the telephone number in Microsoft Entra ID is updated. Organizations can [modify the attribute flows](how-to-connect-sync-change-the-configuration) to suite various requirements. It's recommended you copy the existing attribute flows before changing them.
+Attribute flows is the process for copying or transforming the attribute values of objects from one connected directory to another connected directory. They're defined as part of the sync rules. For example, when the telephone number of a user is changed in your Active Directory, the telephone number in Microsoft Entra ID is updated. Organizations can [modify the attribute flows](how-to-connect-sync-change-the-configuration.md) to suite various requirements. It's recommended you copy the existing attribute flows before changing them.
 
 Simple redirects, like flowing an attribute value to a different attribute doesn't have material performance impact. An example of a redirect is flowing a mobile number in Active Directory to the office phone number in Microsoft Entra ID.
 
@@ -159,7 +159,7 @@ The performance of Microsoft Entra Connect is dependent on the performance of th
 
 ### Active Directory factors
 
-As mentioned previously, the number of objects to be imported influences the performance significantly. The [hardware and prerequisites for Microsoft Entra Connect](how-to-connect-install-prerequisites) outline specific hardware tiers based on the size of your deployment. Microsoft Entra Connect only support specific topologies as outlined in [Topologies for Microsoft Entra Connect](plan-connect-topologies). There are no performance optimizations and recommendations for unsupported topologies.
+As mentioned previously, the number of objects to be imported influences the performance significantly. The [hardware and prerequisites for Microsoft Entra Connect](how-to-connect-install-prerequisites.md) outline specific hardware tiers based on the size of your deployment. Microsoft Entra Connect only support specific topologies as outlined in [Topologies for Microsoft Entra Connect](plan-connect-topologies.md). There are no performance optimizations and recommendations for unsupported topologies.
 
 Make sure your Microsoft Entra Connect server meets the hardware requirements based on your Active Directory size you want to import. Bad or slow network connectivity between the Microsoft Entra Connect server and your Active Directory domain controllers can slow down your import.
 
@@ -180,7 +180,7 @@ Plan for deployment and maintenance tasks, to make sure your Microsoft Entra Con
 
 ### SQL database factors
 
-The size of your source Active Directory topology influences your SQL database performance. Follow the [hardware requirements](how-to-connect-install-prerequisites) for the SQL server database and consider the following recommendations:
+The size of your source Active Directory topology influences your SQL database performance. Follow the [hardware requirements](how-to-connect-install-prerequisites.md) for the SQL server database and consider the following recommendations:
 
 - Organizations with more than 100,000 users can reduce network latencies by colocating SQL database and the provisioning engine on the same server.
 - SQL Named Pipes protocol isn't supported as it introduces significant delays in the sync cycle and should be disabled in the SQL Server Configuration Manager under SQL Native Clients and SQL Server Network. Please note that changing Named Pipes configuration only takes effect after restarting database and ADSync services.
@@ -191,12 +191,12 @@ The size of your source Active Directory topology influences your SQL database p
 
 To optimize the performance of your Microsoft Entra Connect implementation, consider the following recommendations:
 
-- Use the [recommended hardware configuration](how-to-connect-install-prerequisites) based on your implementation size for the Microsoft Entra Connect server.
-- When upgrading Microsoft Entra Connect in large-scale deployments, consider using [swing migration method](how-to-upgrade-previous-version#swing-migration), to make sure you have the least downtime and best reliability.
+- Use the [recommended hardware configuration](how-to-connect-install-prerequisites.md) based on your implementation size for the Microsoft Entra Connect server.
+- When upgrading Microsoft Entra Connect in large-scale deployments, consider using [swing migration method](how-to-upgrade-previous-version.md#swing-migration), to make sure you have the least downtime and best reliability.
 - Use SSD for the SQL database for best writing performance.
 - Back-up of ADSync Database using Azure Backup isn't recommended.
 - Filter the Active Directory scope to only include objects that need to be provisioned in Microsoft Entra ID, using domain, OU, or attribute filtering.
 - If you require to change the default attribute flow rules, first copy the rule, then change the copy and disable the original rule. Remember to rerun a full sync.
 - Plan adequate time for the initial full sync run profile.
 - Strive to complete the delta sync cycle in 30 minutes. If the delta sync profile doesn’t complete in 30 minutes, modify the default sync frequency to include a complete delta sync cycle.
-- Monitor your [Microsoft Entra Connect Sync health](how-to-connect-health-agent-install) in Microsoft Entra ID.
+- Monitor your [Microsoft Entra Connect Sync health](how-to-connect-health-agent-install.md) in Microsoft Entra ID.

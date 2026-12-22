@@ -48,19 +48,19 @@ Text and voice call options cater to those who may not use a smartphone app. Thi
 - **Text:** Allows users to receive a verification code via text message, which can be useful for those with hearing impairments or those who prefer text-based communication.
 - **Voice calls:** Voice calls are a great option for users with visual impairments, as they provide audio cues rather than visual or tactile ones.
 
-For more information, see [Phone authentication methods](/en-us/entra/identity/authentication/concept-authentication-phone-options).
+For more information, see [Phone authentication methods](../concept-authentication-phone-options.md).
 
 ## FIDO2 security keys
 
 FIDO2 security keys are physical devices that offer a highly accessible and secure MFA option. These hardware keys support biometric authentication (such as fingerprint scans) or PINs, making them ideal for users who may find traditional passwords or other authentication methods challenging. FIDO2 keys are beneficial for users with physical disabilities who may have difficulty typing complex passwords.
 
-For more information, see [How to register passkey (FIDO2)](/en-us/entra/identity/authentication/how-to-register-passkey-with-security-key).
+For more information, see [How to register passkey (FIDO2)](../how-to-register-passkey-with-security-key.md).
 
 ## Windows Hello for Business
 
 Windows Hello for Business leverages biometric authentication (facial recognition or fingerprint) and PINs, offering a quick, secure, and accessible MFA option. This method eliminates the need for password input, which can be challenging for users with physical or cognitive disabilities. Biometric authentication allows for seamless access while maintaining strong security.
 
-For more information, see [Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/policy-settings?tabs=feature).
+For more information, see [Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/policy-settings?tabs=feature).
 
 ## Email verification
 
@@ -68,8 +68,8 @@ While not as secure as other MFA methods, email verification can be useful in ce
 
 References:
 
-- [Available verification methods](/en-us/entra/identity/authentication/concept-mfa-howitworks)
-- [How to enable MFA](/en-us/entra/identity/authentication/tutorial-enable-azure-mfa)
+- [Available verification methods](../concept-mfa-howitworks.md)
+- [How to enable MFA](../tutorial-enable-azure-mfa.md)
 
 ## Conclusion
 

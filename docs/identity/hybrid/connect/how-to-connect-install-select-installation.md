@@ -48,15 +48,15 @@ It assumes:
 
 You get:
 
-- [Password hash synchronization](how-to-connect-password-hash-synchronization) from on-premises to Microsoft Entra ID for single sign-on.
-- A configuration that synchronizes [users, groups, contacts, and Windows 10 computers](concept-azure-ad-connect-sync-default-configuration).
+- [Password hash synchronization](how-to-connect-password-hash-synchronization.md) from on-premises to Microsoft Entra ID for single sign-on.
+- A configuration that synchronizes [users, groups, contacts, and Windows 10 computers](concept-azure-ad-connect-sync-default-configuration.md).
 - Synchronization of all eligible objects in all domains and all OUs.
-- [Automatic upgrade](how-to-connect-install-automatic-upgrade) is enabled to make sure you always use the latest available version.
+- [Automatic upgrade](how-to-connect-install-automatic-upgrade.md) is enabled to make sure you always use the latest available version.
 
 Options where you can still use Express:
 
-- If you don't want to synchronize all OUs, you can still use Express and on the last page, unselect **Start the synchronization process...**\*. Then run the installation wizard again and change the OUs in [configuration options](how-to-connect-installation-wizard#customize-synchronization-options) and enable scheduled sync.
-- You want to enable one of the features in Microsoft Entra ID P1 or P2, such as Password writeback. First go through express to get the initial installation completed. Then run the installation wizard again and change the [configuration options](how-to-connect-installation-wizard#customize-synchronization-options).
+- If you don't want to synchronize all OUs, you can still use Express and on the last page, unselect **Start the synchronization process...**\*. Then run the installation wizard again and change the OUs in [configuration options](how-to-connect-installation-wizard.md#customize-synchronization-options) and enable scheduled sync.
+- You want to enable one of the features in Microsoft Entra ID P1 or P2, such as Password writeback. First go through express to get the initial installation completed. Then run the installation wizard again and change the [configuration options](how-to-connect-installation-wizard.md#customize-synchronization-options).
 
 ## Custom
 
@@ -73,18 +73,18 @@ Use when:
 
 ## Upgrade from DirSync
 
-If you're currently using DirSync, then follow the steps in [Upgrade from DirSync](how-to-dirsync-upgrade-get-started) to upgrade your existing configuration. There are two different upgrade options:
+If you're currently using DirSync, then follow the steps in [Upgrade from DirSync](how-to-dirsync-upgrade-get-started.md) to upgrade your existing configuration. There are two different upgrade options:
 
 - In-place upgrade to install Connect on the same server.
 - Parallel deployment to install Connect on a new server while the existing DirSync server is still operational.
 
 ## Upgrade from Azure AD Sync
 
-If you're currently using Azure AD Sync, then you can follow the [same steps](how-to-upgrade-previous-version) as when you upgrade from one Connect version to a newer. There are two different upgrade options:
+If you're currently using Azure AD Sync, then you can follow the [same steps](how-to-upgrade-previous-version.md) as when you upgrade from one Connect version to a newer. There are two different upgrade options:
 
 - In-place upgrade to install Connect on the same server.
 - Swing-migration to install Connect on a new server while the existing Azure AD Sync server is still operational.
 
 ## Migrate from MIM
 
-If you're currently using Microsoft Identity Manager 2016 with the Microsoft Entra Connector, then your only option is a migration. Follow the steps described in [swing-migration](how-to-upgrade-previous-version#swing-migration). In the steps, replace any mention of Azure AD Sync with MIM 2016.
+If you're currently using Microsoft Identity Manager 2016 with the Microsoft Entra Connector, then your only option is a migration. Follow the steps described in [swing-migration](how-to-upgrade-previous-version.md#swing-migration). In the steps, replace any mention of Azure AD Sync with MIM 2016.

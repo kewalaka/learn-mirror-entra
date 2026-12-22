@@ -47,7 +47,7 @@ To get started, you need the following items:
 
 - A Microsoft Entra subscription. If you don't have a subscription, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - Timetabling Solutions single sign-on (SSO) enabled subscription.
-- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference).
+- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference.md).
 
 ## Scenario description
 
@@ -63,7 +63,7 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Timetabling Solutions into Microsoft Entra ID, you need to add Timetabling Solutions from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Timetabling Solutions** in the search box.
 4. Select **Timetabling Solutions** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
@@ -85,12 +85,12 @@ To configure and test Microsoft Entra SSO with Timetabling Solutions, perform th
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Timetabling Solutions** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows to edit Basic S A M L Configuration.](common/edit-urls.png)
+    ![Screenshot shows to edit Basic S A M L Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type the URL: `https://auth.timetabling.education`
@@ -100,17 +100,17 @@ Follow these steps to enable Microsoft Entra SSO.
     c. In the **Sign-on URL** text box, type the URL: `https://auth.timetabling.education`
 6. In the **SAML Signing Certificate** section, select **Edit** button to open **SAML Signing Certificate** dialog.
 
-    ![Screenshot shows to edit SAML Signing Certificate.](common/edit-certificate.png)
+    ![Screenshot shows to edit SAML Signing Certificate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-certificate.png)
 7. In the **SAML Signing Certificate** section, copy the **Thumbprint Value** and save it on your computer.
 
-    ![Screenshot shows to copy thumbprint value.](common/copy-thumbprint.png)
+    ![Screenshot shows to copy thumbprint value.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-thumbprint.png)
 8. On the **Set up Timetabling Solutions** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Screenshot shows to copy configuration appropriate U R L.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration appropriate U R L.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Timetabling Solutions SSO
 
@@ -119,7 +119,7 @@ In this section, you populate the relevant SSO values in the Timetabling Solutio
 1. In the [Management Portal](https://admin.timetabling.education/), select **5 Settings**, and then select the **SAML SSO** tab.
 2. Perform the following steps in the **SAML SSO** section:
 
-    ![Screenshot for SSO settings.](media/timetabling-solutions-tutorial/timetabling-configuration.png)
+    ![Screenshot for SSO settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/timetabling-solutions-tutorial/timetabling-configuration.png)
 
     a. Enable SAML Integration.
 
@@ -152,4 +152,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, this option redirects to Timetabling Solutions Sign-On URL where you can initiate the login flow.
 - Go to Timetabling Solutions Sign-On URL directly and initiate the login flow from there.
-- You can use Microsoft My Apps. When you select the Timetabling Solutions tile in the My Apps, this option redirects to Timetabling Solutions Sign-On URL. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+- You can use Microsoft My Apps. When you select the Timetabling Solutions tile in the My Apps, this option redirects to Timetabling Solutions Sign-On URL. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

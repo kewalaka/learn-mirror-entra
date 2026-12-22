@@ -41,11 +41,11 @@ Learn to secure Kerberos-based applications with Microsoft Entra ID, through F5 
 Integrating a BIG-IP with Microsoft Entra ID provides many benefits, including:
 
 - Improved governance: See, [Zero Trust framework to enable remote work](https://www.microsoft.com/security/blog/2020/04/02/announcing-microsoft-zero-trust-assessment-tool/), and learn more about Microsoft Entra preauthentication.
-- Enforce organizational policies. See [What is Conditional Access?](../conditional-access/overview).
+- Enforce organizational policies. See [What is Conditional Access?](../conditional-access/overview.md).
 - Full SSO between Microsoft Entra ID and BIG-IP published services
 - Manage identities and access from a single control plane, the [Microsoft Entra admin center](https://entra.microsoft.com).
 
-To learn more about benefits, see the article on [F5 BIG-IP and Microsoft Entra integration](f5-integration).
+To learn more about benefits, see the article on [F5 BIG-IP and Microsoft Entra integration](f5-integration.md).
 
 ## Scenario description
 
@@ -57,7 +57,7 @@ A BIG-IP in front of the application enables overlay of the service with Microso
 
 Note
 
-Organizations gain remote access to this type of application with [Microsoft Entra application proxy](/en-us/entra/identity/app-proxy)
+Organizations gain remote access to this type of application with [Microsoft Entra application proxy](../app-proxy/index.md)
 
 ## Scenario architecture
 
@@ -70,7 +70,7 @@ The secure hybrid access (SHA) solution for this scenario has the following comp
 
 SHA for this scenario supports SP- and IdP-initiated flows. The following image illustrates the SP flow.
 
-![Diagram of the scenario service provider flow.](media/f5-big-ip-kerberos-easy-button/scenario-architecture.png)
+![Diagram of the scenario service provider flow.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-easy-button/scenario-architecture.png)
 
 1. User connects to application endpoint (BIG-IP)
 2. BIG-IP Access Policy Manager (APM) access policy redirects user to Microsoft Entra ID (SAML IdP)
@@ -85,15 +85,15 @@ SHA for this scenario supports SP- and IdP-initiated flows. The following image 
 Prior BIG-IP experience isn't necessary, but you need:
 
 - An [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn), or higher
-- A BIG-IP or [deploy a BIG-IP Virtual Edition (VE) in Azure](f5-bigip-deployment-guide)
+- A BIG-IP or [deploy a BIG-IP Virtual Edition (VE) in Azure](f5-bigip-deployment-guide.md)
 - Any of the following F5 BIG-IP licenses:
     - F5 BIG-IP® Best bundle
     - F5 BIG-IP APM standalone
     - F5 BIG-IP APM add-on license on a BIG-IP F5 BIG-IP® Local Traffic Manager™ (LTM)
     - 90-day BIG-IP [Free Trial](https://www.f5.com/trial/big-ip-trial.php) license
-- User identities [synchronized](../hybrid/connect/how-to-connect-sync-whatis) from an on-premises directory to Microsoft Entra ID, or created in Microsoft Entra ID and flowed back to your on-premises directory
+- User identities [synchronized](../hybrid/connect/how-to-connect-sync-whatis.md) from an on-premises directory to Microsoft Entra ID, or created in Microsoft Entra ID and flowed back to your on-premises directory
 - One of the following roles: Cloud Application Administrator, or Application Administrator.
-- An [SSL Web certificate](f5-bigip-deployment-guide) for publishing services over HTTPS, or use the default BIG-IP certificates while testing
+- An [SSL Web certificate](f5-bigip-deployment-guide.md) for publishing services over HTTPS, or use the default BIG-IP certificates while testing
 - A Kerberos application, or learn to configure [SSO with Internet Information Services (IIS) on Windows](https://active-directory-wp.com/docs/Networking/Single_Sign_On/SSO_with_IIS_on_Windows.html).
 
 ## BIG-IP configuration methods
@@ -106,9 +106,9 @@ Replace example strings or values in this article with those for your environmen
 
 ## Register Easy Button
 
-[Microsoft identity platform](../../identity-platform/quickstart-register-app) trusts a service or client, and then either can access Microsoft Graph. This action creates a tenant app registration to authorize Easy Button access to Graph. Through these permissions, the BIG-IP pushes the configurations to establish a trust between a SAML SP instance for published application, and Microsoft Entra ID as the SAML IdP.
+[Microsoft identity platform](../../identity-platform/quickstart-register-app.md) trusts a service or client, and then either can access Microsoft Graph. This action creates a tenant app registration to authorize Easy Button access to Graph. Through these permissions, the BIG-IP pushes the configurations to establish a trust between a SAML SP instance for published application, and Microsoft Entra ID as the SAML IdP.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations** &gt; **New registration**.
 3. Enter a display name for your application. For example, F5 BIG-IP Easy Button.
 4. Specify who can use the application &gt; **Accounts in this organizational directory only**.
@@ -137,7 +137,7 @@ Initiate the APM Guided Configuration to launch the Easy Button template.
 2. Review the configuration steps and select **Next**
 3. To publish your application, follow the next steps.
 
-    ![Screenshot of the configuration flow, on Guided Configuration.](media/f5-big-ip-easy-button-ldap/config-steps-flow.png#lightbox)
+    ![Screenshot of the configuration flow, on Guided Configuration.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-easy-button-ldap/config-steps-flow.png#lightbox)
 
 ### Configuration Properties
 
@@ -158,25 +158,25 @@ The Service Provider settings are the properties for the SAML SP instance of the
 1. For **Host**, enter the public fully qualified domain name (FQDN) of the application being secured.
 2. For **Entity ID**, enter the identifier Microsoft Entra ID uses to identify the SAML SP requesting a token.
 
-    ![Screenshot of Host and Entity ID entries on Service Provider.](media/f5-big-ip-kerberos-easy-button/service-provider.png)
+    ![Screenshot of Host and Entity ID entries on Service Provider.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-easy-button/service-provider.png)
 
 The optional **Security Settings** specify whether Microsoft Entra ID encrypts issued SAML assertions. Encrypting assertions between Microsoft Entra ID and the BIG-IP APM provides more assurance the content tokens can't be intercepted, and personal or corporate data can't be compromised.
 
 1. From the **Assertion Decryption Private Key** list, select **Create New**.
 
-![Screenshot of the Create New option on Security Settings.](media/f5-big-ip-oracle/configure-security-create-new.png)
+![Screenshot of the Create New option on Security Settings.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-oracle/configure-security-create-new.png)
 
 1. Select **OK**. The **Import SSL Certificate and Keys** dialog appears.
 2. Select **PKCS 12 (IIS)** to import your certificate and private key.
 3. After provisioning, close the browser tab to return to the main tab.
 
-![Screenshot of Import Type, Certificate and Key Name, Certificate and Key Source, and Password entries.](media/f5-big-ip-oracle/import-ssl-certificates-and-keys.png)
+![Screenshot of Import Type, Certificate and Key Name, Certificate and Key Source, and Password entries.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-oracle/import-ssl-certificates-and-keys.png)
 
 1. Check **Enable Encrypted Assertion**.
 2. If you enabled encryption, select your certificate from the **Assertion Decryption Private Key** list. This private key is for the certificate that BIG-IP APM uses to decrypt Microsoft Entra assertions.
 3. If you enabled encryption, select your certificate from the **Assertion Decryption Certificate** list. BIG-IP uploads this certificate to Microsoft Entra ID to encrypt the issued SAML assertions.
 
-![Screenshot of Assertion Decryption Private Key and Assertion Decryption Certificates entries.](media/f5-big-ip-kerberos-easy-button/service-provider-security-settings.png)
+![Screenshot of Assertion Decryption Private Key and Assertion Decryption Certificates entries.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-easy-button/service-provider-security-settings.png)
 
 ### Microsoft Entra ID
 
@@ -192,18 +192,18 @@ For this scenario, select **F5 BIG-IP APM Microsoft Entra ID Integration &gt; Ad
 4. In **Signing Key Passphrase**, enter the certificate password.
 5. Enable **Signing Option** (optional) to ensure BIG-IP accepts tokens and claims signed by Microsoft Entra ID.
 
-    ![Screenshot of Signing Key, Signing Certificate, and Signing Key Passphrase on SAML Signing Certificate.](media/f5-big-ip-easy-button-ldap/azure-configuration-sign-certificates.png)
+    ![Screenshot of Signing Key, Signing Certificate, and Signing Key Passphrase on SAML Signing Certificate.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-easy-button-ldap/azure-configuration-sign-certificates.png)
 6. **User and User Groups** are dynamically queried from your Microsoft Entra tenant and authorize access to the application. Add a user or group for testing, otherwise all access is denied.
 
-    ![Screenshot of the Add option on Users And User Groups.](media/f5-big-ip-kerberos-easy-button/azure-configuration-add-user-groups.png)
+    ![Screenshot of the Add option on Users And User Groups.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-easy-button/azure-configuration-add-user-groups.png)
 
 #### User Attributes & Claims
 
 When a user authenticates to Microsoft Entra ID, it issues a SAML token with a default set of claims and attributes identifying the user. The **User Attributes & Claims** tab shows the default claims to issue for the new application. Use it to configure more claims.
 
-The infrastructure is based on a .com domain suffix used internally and externally. More attributes aren't required to achieve a functional Kerberos Constrained Delegation single sign-on (KCD SSO) implementation. See the [advanced tutorial](f5-big-ip-kerberos-advanced) for multiple domains or user sign-in using an alternate suffix.
+The infrastructure is based on a .com domain suffix used internally and externally. More attributes aren't required to achieve a functional Kerberos Constrained Delegation single sign-on (KCD SSO) implementation. See the [advanced tutorial](f5-big-ip-kerberos-advanced.md) for multiple domains or user sign-in using an alternate suffix.
 
-![Screenshot of User Attributes and Claims.](media/f5-big-ip-kerberos-easy-button/user-attributes-claims.png)
+![Screenshot of User Attributes and Claims.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-easy-button/user-attributes-claims.png)
 
 #### Additional User Attributes
 
@@ -228,7 +228,7 @@ To select a policy to apply to the application being published:
 
 Selected policies need an **Include** or **Exclude** option checked. If both options are checked, the selected policy isn't enforced.
 
-![Screenshot of excluded Conditional Access policies, under Selected Policies, on Conditional Access Policy.](media/f5-big-ip-kerberos-easy-button/conditional-access-policy.png)
+![Screenshot of excluded Conditional Access policies, under Selected Policies, on Conditional Access Policy.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-easy-button/conditional-access-policy.png)
 
 Note
 
@@ -243,7 +243,7 @@ A virtual server is a BIG-IP data plane object represented by a virtual IP addre
 3. Check **Enable Redirect Port** and then enter **Redirect Port**, which redirects incoming HTTP client traffic to HTTPS.
 4. The Client SSL Profile enables the virtual server for HTTPS, so client connections are encrypted over Transport Layer Security (TLS). Select the **Client SSL Profile** you created for prerequisites, or leave the default if you're testing.
 
-    ![Screenshot of Destination Address, Service Port, and Common entries, on Virtual Server Properties.](media/f5-big-ip-kerberos-easy-button/virtual-server.png)
+    ![Screenshot of Destination Address, Service Port, and Common entries, on Virtual Server Properties.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-easy-button/virtual-server.png)
 
 ### Pool Properties
 
@@ -253,7 +253,7 @@ The **Application Pool** tab shows the services behind a BIG-IP, represented as 
 2. Choose a **Load Balancing Method**, such as Round Robin.
 3. For **Pool Servers** select a server node, or specify an IP and port for the back-end node hosting the header-based application.
 
-    ![Screenshot of IP Address/Node Name, and Port entries on Pool Properties.](media/f5-big-ip-oracle/application-pool.png)
+    ![Screenshot of IP Address/Node Name, and Port entries on Pool Properties.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-oracle/application-pool.png)
 
 The back-end application runs on HTTP port 80. You can switch the port to 443, if your application runs on HTTPS.
 
@@ -266,13 +266,13 @@ Enable **Kerberos** and **Show Advanced Setting** to enter the following:
 - **Username Source:** The preferred username to cache for SSO. You can provide a session variable as the source of the user ID, but *session.saml.last.identity* works better because it holds the Microsoft Entra claim containing the logged in user ID.
 - **User Realm Source:** Required if the user domain differs from the BIG-IP Kerberos realm. In that case, the APM session variable contains the logged-in user domain. For example,*session.saml.last.attr.name.domain*
 
-    ![Screenshot of the Username Source entry on Single Sign On and HTTP Headers.](media/f5-big-ip-kerberos-easy-button/sso-headers.png)
+    ![Screenshot of the Username Source entry on Single Sign On and HTTP Headers.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-easy-button/sso-headers.png)
 - **KDC:** Domain controller IP, or FQDN if DNS is configured and efficient
 - **UPN Support:** Enable this option for the APM to use the universal principal name (UPN) for Kerberos ticketing
 - **SPN Pattern:** Use HTTP/%h to inform the APM to use the host header of the client request, and build the service principal name (SPN) for which it's requesting a Kerberos token
 - **Send Authorization:** Disable for applications that negotiate authentication instead of receiving the kerberos token in the first request. For example, Tomcat.
 
-    ![Screenshot of entries for SSO Method Configuration](media/f5-big-ip-kerberos-easy-button/sso-method-config.png)
+    ![Screenshot of entries for SSO Method Configuration](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-easy-button/sso-method-config.png)
 
 ### Session Management
 
@@ -286,7 +286,7 @@ If the BIG-IP webtop portal accesses published applications, then APM processes 
 
 The URL for SAML sign-out endpoint for your tenant is found in **App Registrations &gt; Endpoints**.
 
-If you can't change the app, then consider having the BIG-IP listen for the application sign-out call, and upon detecting the request, it triggers SLO. To learn about BIG-IP iRules, refer to [Oracle PeopleSoft SLO guidance](f5-big-ip-oracle-peoplesoft-easy-button#peoplesoft-single-logout). For more information about using BIG-IP iRules, see:
+If you can't change the app, then consider having the BIG-IP listen for the application sign-out call, and upon detecting the request, it triggers SLO. To learn about BIG-IP iRules, refer to [Oracle PeopleSoft SLO guidance](f5-big-ip-oracle-peoplesoft-easy-button.md#peoplesoft-single-logout). For more information about using BIG-IP iRules, see:
 
 - [K42052145: Configuring automatic session termination (log out) based on a URI-referenced file name](https://support.f5.com/csp/article/K42052145)
 - [K12056: Overview of the Log-out URI Include option](https://support.f5.com/csp/article/K12056).
@@ -387,29 +387,29 @@ If the web\_svc\_account service runs in the context of a computer account, use 
 
 `$big-ip Get-Computer web_svc_account -Properties PrincipalsAllowedToDelegateToAccount`
 
-For more information, see [Kerberos Constrained Delegation across domains](/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831477%28v=ws.11%29).
+For more information, see [Kerberos Constrained Delegation across domains](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831477%28v=ws.11%29).
 
 ## App view
 
 From a browser, connect to the application external URL or select the **application** icon in the [Microsoft MyApps portal](https://myapps.microsoft.com/). After you authenticate to Microsoft Entra ID, redirection takes you to the BIG-IP virtual server for the application and signed in with SSO.
 
-![Screenshot of the application's external URL](media/f5-big-ip-kerberos-easy-button/app-view.png)
+![Screenshot of the application's external URL](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-easy-button/app-view.png)
 
 For increased security, organizations using this pattern can block direct access to the application, which forces a strict path through the BIG-IP.
 
 ### Microsoft Entra B2B guest access
 
-[Microsoft Entra B2B guest access](../../external-id/hybrid-cloud-to-on-premises) is supported for this scenario, with guest identities flowing down from your Microsoft Entra tenant to the directory the application uses for authorization. Without a local representation of a guest object in AD, the BIG-IP fails to receive a kerberos ticket for KCD SSO to the back-end application.
+[Microsoft Entra B2B guest access](../../external-id/hybrid-cloud-to-on-premises.md) is supported for this scenario, with guest identities flowing down from your Microsoft Entra tenant to the directory the application uses for authorization. Without a local representation of a guest object in AD, the BIG-IP fails to receive a kerberos ticket for KCD SSO to the back-end application.
 
 ## Advanced deployment
 
-The Guided Configuration templates can lack the flexibility to achieve some requirements. For those scenarios, see [Advanced Configuration for kerberos-based SSO](f5-big-ip-kerberos-advanced).
+The Guided Configuration templates can lack the flexibility to achieve some requirements. For those scenarios, see [Advanced Configuration for kerberos-based SSO](f5-big-ip-kerberos-advanced.md).
 
 Alternatively, in BIG-IP you can disable the Guided Configuration strict management mode. You can manually change your configurations, although the bulk of your configurations are automated through the wizard-based templates.
 
 You can navigate to **Access &gt; Guided Configuration** and select the small **padlock** icon on the far-right of the row for your applications configs.
 
-![Screenshot of the padlock option.](media/f5-big-ip-oracle/strict-mode-padlock.png)
+![Screenshot of the padlock option.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-oracle/strict-mode-padlock.png)
 
 At this point, changes with the wizard UI aren't possible, but all BIG-IP objects associated with the published instance of the application are unlocked for management.
 
@@ -425,7 +425,7 @@ If troubleshooting kerberos SSO issues, be aware of the following concepts.
 - Ensure the hostname for the domain controller and web application are resolvable in DNS
 - Ensure there are no duplicate SPNs in your AD environment: execute the following query at the command line on a domain PC: setspn -q HTTP/my\_target\_SPN
 
-You can refer to our [application proxy guidance](../app-proxy/application-proxy-back-end-kerberos-constrained-delegation-how-to) to validate an IIS application is configured for KCD. See also the AskF5 article, [Kerberos single sign on method](https://techdocs.f5.com/en-us/bigip-17-1-0/big-ip-access-policy-manager-single-sign-on-concepts-configuration/kerberos-single-sign-on-method.html).
+You can refer to our [application proxy guidance](../app-proxy/application-proxy-back-end-kerberos-constrained-delegation-how-to.md) to validate an IIS application is configured for KCD. See also the AskF5 article, [Kerberos single sign on method](https://techdocs.f5.com/en-us/bigip-17-1-0/big-ip-access-policy-manager-single-sign-on-concepts-configuration/kerberos-single-sign-on-method.html).
 
 ### Log analysis: increase verbosity
 

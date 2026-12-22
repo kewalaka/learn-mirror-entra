@@ -52,7 +52,7 @@ There are many security benefits of using Microsoft Entra ID-based authenticatio
 
 Important
 
-After you enable this capability, your Arc-enabled machine will be Microsoft Entra joined. This scenario is for machines that are planned to not be joined to another domain, like on-premises Active Directory or Microsoft Entra Domain Services. If you need to do so, disconnect the device from Microsoft Entra by uninstalling the extension and instead use the [Entra hybrid join](concept-hybrid-join) solution. If you deploy a supported golden image, you can enable Microsoft Entra ID authentication by installing the extension after the machine is deployed. Device configuration details as part of Conditional Access policy for Entra are not available for Windows Server operating systems.
+After you enable this capability, your Arc-enabled machine will be Microsoft Entra joined. This scenario is for machines that are planned to not be joined to another domain, like on-premises Active Directory or Microsoft Entra Domain Services. If you need to do so, disconnect the device from Microsoft Entra by uninstalling the extension and instead use the [Entra hybrid join](concept-hybrid-join.md) solution. If you deploy a supported golden image, you can enable Microsoft Entra ID authentication by installing the extension after the machine is deployed. Device configuration details as part of Conditional Access policy for Entra are not available for Windows Server operating systems.
 
 Important
 
@@ -102,15 +102,15 @@ Microsoft Azure operated by 21Vianet:
 - `https://login.chinacloudapi.cn`: Authentication flows.
 - `https://pas.chinacloudapi.cn`: Azure role-based access control flows.
 
-More network requirements are provided in the [Arc-connected server documentation](/en-us/azure/azure-arc/servers/network-requirements).
+More network requirements are provided in the [Arc-connected server documentation](https://learn.microsoft.com/en-us/azure/azure-arc/servers/network-requirements).
 
-For Azure Arc-enabled Windows Servers, more network requirements are provided in the [Arc-connected server documentation](/en-us/azure/azure-arc/servers/network-requirements).
+For Azure Arc-enabled Windows Servers, more network requirements are provided in the [Arc-connected server documentation](https://learn.microsoft.com/en-us/azure/azure-arc/servers/network-requirements).
 
 ### Authentication requirements
 
 To successfully authenticate and sign in to an Azure Arc-enabled Windows Server using Microsoft Entra ID, the following requirements must be met:
 
-- **User account type**: Only standard Microsoft Entra user accounts from the same tenant as the Azure Arc-enabled server are supported. [Guest accounts (B2B users)](../../external-id/what-is-b2b) cannot be used for authentication.
+- **User account type**: Only standard Microsoft Entra user accounts from the same tenant as the Azure Arc-enabled server are supported. [Guest accounts (B2B users)](../../external-id/what-is-b2b.md) cannot be used for authentication.
 - **Role assignments**: Users must be assigned one of the following Azure roles:
 
     - **Virtual Machine Administrator Login**: Grants administrator privileges on the server.
@@ -143,7 +143,7 @@ To use Microsoft Entra sign in for an Arc-enabled Windows Server, you must:
 
 ### Enable Microsoft Entra sign in extension
 
-For Arc-enabled windows servers how-to's and further examples, see: [Arc-enabled Windows Server](/en-us/azure/azure-arc/servers/manage-vm-extensions).
+For Arc-enabled windows servers how-to's and further examples, see: [Arc-enabled Windows Server](https://learn.microsoft.com/en-us/azure/azure-arc/servers/manage-vm-extensions).
 
 You must enable a system-assigned managed identity on your Arc-enabled Windows Server before you install the Microsoft Entra sign in virtual machine extension. Managed Identities are stored in a single Microsoft Entra tenant, and currently don't support cross directory scenarios.
 
@@ -193,9 +193,9 @@ A User account in Microsoft Entra must be added to a role assignment in Azure be
 
 The following documentation provides step-by-step details to add user accounts to role assignments in Azure:
 
-- [Assign Azure roles by using the Azure portal](/en-us/azure/role-based-access-control/role-assignments-portal)
-- [Assign Azure roles by using the Azure CLI](/en-us/azure/role-based-access-control/role-assignments-cli)
-- [Assign Azure roles by using Azure PowerShell](/en-us/azure/role-based-access-control/role-assignments-powershell)
+- [Assign Azure roles by using the Azure portal](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal)
+- [Assign Azure roles by using the Azure CLI](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-cli)
+- [Assign Azure roles by using Azure PowerShell](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-powershell)
 
 ## Sign in by using Microsoft Entra credentials to an Arc-enabled Windows Server
 
@@ -215,7 +215,7 @@ When using the **web account to sign in to the remote computer** option, there i
 To connect to the remote computer:
 
 - Launch **Remote Desktop Connection** from Windows Search, or by running `mstsc.exe`.
-- Select **Use a web account to sign in to the remote computer** option in the **Advanced** tab. This option is equivalent to the `enablerdsaadauth` RDP property. For more information, see [Supported RDP properties with Remote Desktop Services](/en-us/windows-server/remote/remote-desktop-services/clients/rdp-files).
+- Select **Use a web account to sign in to the remote computer** option in the **Advanced** tab. This option is equivalent to the `enablerdsaadauth` RDP property. For more information, see [Supported RDP properties with Remote Desktop Services](https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/rdp-files).
 - Specify the name of the remote computer and select **Connect**.
 
 Important
@@ -231,13 +231,13 @@ The Windows lock screen in the remote session doesn't support Microsoft Entra au
 
 ### Sign in using password/passwordless authentication with Microsoft Entra ID
 
-Both [Password-based authentication](../../architecture/auth-password-based-sso), and [Passwordless authentication](../authentication/concept-authentication-passkeys-fido2) are supported to sign in to Arc-enabled Windows Servers.
+Both [Password-based authentication](../../architecture/auth-password-based-sso.md), and [Passwordless authentication](../authentication/concept-authentication-passkeys-fido2.md) are supported to sign in to Arc-enabled Windows Servers.
 
 Important
 
 Remote connection to Arc-enabled servers that are joined to Microsoft Entra ID is allowed only from client devices that are either Microsoft Entra registered or Microsoft Entra joined or Microsoft Entra hybrid joined to the *same* directory as the server. Additionally, to RDP by using Microsoft Entra credentials, users must belong to one of the two Azure roles, Virtual Machine Administrator Login, or Virtual Machine User Login.
 
-If you're using a Microsoft Entra registered client device, you must enter credentials in the `AzureAD\UPN` format (for example, `AzureAD\john@contoso.com`). At this time, you can use Azure Bastion to sign in with Microsoft Entra authentication [via the Azure CLI and the native RDP client mstsc](/en-us/azure/bastion/native-client).
+If you're using a Microsoft Entra registered client device, you must enter credentials in the `AzureAD\UPN` format (for example, `AzureAD\john@contoso.com`). At this time, you can use Azure Bastion to sign in with Microsoft Entra authentication [via the Azure CLI and the native RDP client mstsc](https://learn.microsoft.com/en-us/azure/bastion/native-client).
 
 To sign in to your Arc-enabled Windows Server by using Microsoft Entra ID:
 
@@ -257,7 +257,7 @@ Use Azure Policy to:
 
 With this capability, you can use many levels of enforcement. You can flag new and existing Arc-enabled Windows Servers within your environment that don't have Microsoft Entra sign in enabled. You can also use Azure Policy to deploy the Microsoft Entra extension to the Arc-enabled Windows Server.
 
-In addition to these capabilities, you can use Azure Policy to detect and flag Windows machines that have unapproved local accounts created on their devices. To learn more, review [Azure Policy](/en-us/azure/governance/policy/overview).
+In addition to these capabilities, you can use Azure Policy to detect and flag Windows machines that have unapproved local accounts created on their devices. To learn more, review [Azure Policy](https://learn.microsoft.com/en-us/azure/governance/policy/overview).
 
 ## Troubleshoot deployment problems
 
@@ -345,21 +345,21 @@ RDP sign-in via Microsoft Entra accounts is captured in Event Viewer under the *
 
 You might get the following error message when you initiate a remote desktop connection to your device: "Your account is configured to prevent you from using this device. For more info, contact your system administrator."
 
-![Screenshot of the message that says your account is configured to prevent you from using this device.](media/howto-vm-sign-in-azure-ad-windows/rbac-role-not-assigned.png)
+![Screenshot of the message that says your account is configured to prevent you from using this device.](https://learn.microsoft.com/en-us/entra/identity/devices/media/howto-vm-sign-in-azure-ad-windows/rbac-role-not-assigned.png)
 
 Verify the Azure role-based access control policies that grant the user the Virtual Machine Administrator Login or Virtual Machine User Login role.
 
-If you're having problems with Azure role assignments, see [Troubleshoot Azure role-based access control](/en-us/azure/role-based-access-control/troubleshooting).
+If you're having problems with Azure role assignments, see [Troubleshoot Azure role-based access control](https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshooting).
 
 ### Unauthorized client or password change required
 
 You might get the following error message when you initiate a remote desktop connection to your device: "*Your credentials didn't work.*"
 
-![Screenshot of the message that says your credentials did not work.](media/howto-vm-sign-in-azure-ad-windows/your-credentials-did-not-work.png)
+![Screenshot of the message that says your credentials did not work.](https://learn.microsoft.com/en-us/entra/identity/devices/media/howto-vm-sign-in-azure-ad-windows/your-credentials-did-not-work.png)
 
 Try these solutions:
 
-- The client device that you're using to initiate the remote desktop connection must be Microsoft Entra joined, or Microsoft Entra hybrid joined to the same Microsoft Entra directory. For more information about device identity, see the article [What is a device identity?](overview).
+- The client device that you're using to initiate the remote desktop connection must be Microsoft Entra joined, or Microsoft Entra hybrid joined to the same Microsoft Entra directory. For more information about device identity, see the article [What is a device identity?](overview.md).
 
     A Microsoft Entra registered client device is also supported to initiate an RDP connection to your Arc-enabled Windows Server. When you're using a client device that's Microsoft Entra registered (not Microsoft Entra joined or Microsoft Entra hybrid joined) as the RDP client to initiate connections to your server, you must enter credentials in the format `AzureAD\UPN` (for example, `AzureAD\john@contoso.com`).
 
@@ -374,17 +374,17 @@ Try these solutions:
 
 You might see the following error message when you initiate a remote desktop connection to your device: "The sign-in method you're trying to use isn't allowed. Try a different sign-in method or contact your system administrator."
 
-![Screenshot of the message that says the sign-in method you're trying to use isn't allowed.](media/howto-vm-sign-in-azure-ad-windows/mfa-sign-in-method-required.png)
+![Screenshot of the message that says the sign-in method you're trying to use isn't allowed.](https://learn.microsoft.com/en-us/entra/identity/devices/media/howto-vm-sign-in-azure-ad-windows/mfa-sign-in-method-required.png)
 
 If you configure a Conditional Access policy that requires MFA, you need to ensure that the device initiating the connection uses strong authentication such as Windows Hello.
 
 Another MFA-related error message is the one described previously: "Your credentials didn't work."
 
-![Screenshot of the message that says your credentials didn't work.](media/howto-vm-sign-in-azure-ad-windows/your-credentials-did-not-work.png)
+![Screenshot of the message that says your credentials didn't work.](https://learn.microsoft.com/en-us/entra/identity/devices/media/howto-vm-sign-in-azure-ad-windows/your-credentials-did-not-work.png)
 
-If you configure a legacy per-user **Enabled/Enforced Microsoft Entra multifactor authentication** setting and you see the error, you can resolve the problem by removing the per-user MFA setting. For more information, see the article [Enable per-user Microsoft Entra multifactor authentication to secure sign-in events](../authentication/howto-mfa-userstates).
+If you configure a legacy per-user **Enabled/Enforced Microsoft Entra multifactor authentication** setting and you see the error, you can resolve the problem by removing the per-user MFA setting. For more information, see the article [Enable per-user Microsoft Entra multifactor authentication to secure sign-in events](../authentication/howto-mfa-userstates.md).
 
-If Windows Hello for Business isn't an option, configure a Conditional Access policy that excludes the Microsoft Azure Windows Virtual Machine Sign-in app. To learn more about Windows Hello for Business, see [Windows Hello for Business overview](/en-us/windows/security/identity-protection/hello-for-business/hello-identity-verification).
+If Windows Hello for Business isn't an option, configure a Conditional Access policy that excludes the Microsoft Azure Windows Virtual Machine Sign-in app. To learn more about Windows Hello for Business, see [Windows Hello for Business overview](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-identity-verification).
 
 Support for biometric authentication with RDP was added in Windows 10 version 1809. Using Windows Hello for Business authentication during RDP is available for deployments that use a certificate trust model or key trust model.
 

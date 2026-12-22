@@ -41,8 +41,8 @@ When you create a monitor or snapshot, the **Permissions** step shows whether th
 
 ## Prerequisites
 
-- Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator) to grant application or delegated permissions and assign Microsoft Entra roles to the service principal.
-- For operations in another tenant, an active [governance relationship](governance-relationships) and delegated administration access for the target tenant and workload. Review both relationship-level and workload-specific access in [Cross-tenant delegated administration](cross-tenant-delegated-administration).
+- Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator) to grant application or delegated permissions and assign Microsoft Entra roles to the service principal.
+- For operations in another tenant, an active [governance relationship](governance-relationships.md) and delegated administration access for the target tenant and workload. Review both relationship-level and workload-specific access in [Cross-tenant delegated administration](cross-tenant-delegated-administration.md).
 
 ## Choose application or delegated permissions
 
@@ -56,10 +56,10 @@ For governed-tenant operations, also configure delegated administration through 
 
 To open the permissions page, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **Tenant Governance** &gt; **Configuration management permissions**.
 
-[![Screenshot of the Application permissions tab with permissions and the Add permissions command.](../media/tenant-governance-configuration-management/application-permissions.png)](../media/tenant-governance-configuration-management/application-permissions.png#lightbox)
+[![Screenshot of the Application permissions tab with permissions and the Add permissions command.](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/application-permissions.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/application-permissions.png#lightbox)
 
 ## Assign application permissions and roles
 
@@ -67,15 +67,15 @@ Assign permissions based on the workloads that contain the resources you want to
 
 - **Microsoft Entra ID or Intune resources**: On the **Application permissions** tab, add the app-only permissions for the relevant Microsoft Graph resources.
 
-    - For the permissions required to snapshot or monitor Microsoft Entra resources, see [Supported Microsoft Entra resources for Tenant Configuration Management](/en-us/graph/utcm-entra-resources).
-    - For the permissions required to snapshot or monitor Intune resources, see [Supported Microsoft Intune resources for Tenant Configuration Management](/en-us/graph/utcm-intune-resources).
+    - For the permissions required to snapshot or monitor Microsoft Entra resources, see [Supported Microsoft Entra resources for Tenant Configuration Management](https://learn.microsoft.com/en-us/graph/utcm-entra-resources).
+    - For the permissions required to snapshot or monitor Intune resources, see [Supported Microsoft Intune resources for Tenant Configuration Management](https://learn.microsoft.com/en-us/graph/utcm-intune-resources).
 - **Teams resources**: On the **Entra roles** tab, assign the **Teams Reader** Microsoft Entra role.
-- **Exchange Online resources**: On the **Application permissions** tab, assign **Exchange.ManageAsApp**. Then use Exchange Online PowerShell to assign Exchange roles to the Tenant Configuration Management service principal. For the steps, see [App-only authentication in Exchange Online PowerShell and Security & Compliance PowerShell](/en-us/powershell/exchange/app-only-auth-powershell-v2#step-2-assign-api-permissions-to-the-application).
+- **Exchange Online resources**: On the **Application permissions** tab, assign **Exchange.ManageAsApp**. Then use Exchange Online PowerShell to assign Exchange roles to the Tenant Configuration Management service principal. For the steps, see [App-only authentication in Exchange Online PowerShell and Security & Compliance PowerShell](https://learn.microsoft.com/en-us/powershell/exchange/app-only-auth-powershell-v2#step-2-assign-api-permissions-to-the-application).
 
-    For the permissions required to snapshot or monitor Exchange resources, see [Supported Microsoft Exchange resources for Tenant Configuration Management](/en-us/graph/utcm-exchange-resources).
-- **Defender or Purview resources**: On the **Application permissions** tab, assign **Exchange.ManageAsApp**. Then use Security & Compliance PowerShell to assign Security and Compliance (Defender and Purview) roles to the Tenant Configuration Management service principal. For the steps, see [Connect to Security & Compliance PowerShell](/en-us/powershell/exchange/connect-to-scc-powershell).
+    For the permissions required to snapshot or monitor Exchange resources, see [Supported Microsoft Exchange resources for Tenant Configuration Management](https://learn.microsoft.com/en-us/graph/utcm-exchange-resources).
+- **Defender or Purview resources**: On the **Application permissions** tab, assign **Exchange.ManageAsApp**. Then use Security & Compliance PowerShell to assign Security and Compliance (Defender and Purview) roles to the Tenant Configuration Management service principal. For the steps, see [Connect to Security & Compliance PowerShell](https://learn.microsoft.com/en-us/powershell/exchange/connect-to-scc-powershell).
 
-    For the permissions required to snapshot or monitor Defender or Purview resources, see [Supported Microsoft Security and Compliance resources for Tenant Configuration Management](/en-us/graph/utcm-securityandcompliance-resources).
+    For the permissions required to snapshot or monitor Defender or Purview resources, see [Supported Microsoft Security and Compliance resources for Tenant Configuration Management](https://learn.microsoft.com/en-us/graph/utcm-securityandcompliance-resources).
 
 Note
 
@@ -89,10 +89,10 @@ Use the **Delegated permissions** tab to configure delegated access required by 
 2. Select the **Delegated permissions** tab.
 3. Select **Add delegated permission**.
 4. Select the delegated permissions required for the feature and target workload.
-5. Grant admin consent when prompted as a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator) or [Global Administrator](../../identity/role-based-access-control/permissions-reference#global-administrator).
+5. Grant admin consent when prompted as a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator) or [Global Administrator](../../identity/role-based-access-control/permissions-reference.md#global-administrator).
 6. Verify that the permissions appear in the list. Review their grant state on **Permissions** in the deployment wizard.
 
-[![Screenshot of the Delegated permissions tab with sample permissions and the Add permissions command.](../media/tenant-governance-configuration-management/delegated-permissions.png)](../media/tenant-governance-configuration-management/delegated-permissions.png#lightbox)
+[![Screenshot of the Delegated permissions tab with sample permissions and the Add permissions command.](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/delegated-permissions.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/delegated-permissions.png#lightbox)
 
 For other-tenant operations, also verify that the governance relationship is active and that the signed-in user has the delegated roles required in the governed tenant. Consent alone doesn't grant the user workload access.
 

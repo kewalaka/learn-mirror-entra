@@ -48,7 +48,7 @@ Known limitations for the Global Secure Access client for Windows include:
 
 #### Secure Domain Name System (DNS)
 
-The Global Secure Access client doesn't currently support secure DNS in its different versions, such as DNS over HTTPS (DoH), DNS over TLS (DoT), or DNS Security Extensions (DNSSEC). To configure the client so it can acquire network traffic, you must disable secure DNS. To disable DNS in the browser, see [Secure DNS disabled in browsers](troubleshoot-global-secure-access-client-diagnostics-health-check#secure-dns-disabled-in-browsers-microsoft-edge-chrome-firefox).
+The Global Secure Access client doesn't currently support secure DNS in its different versions, such as DNS over HTTPS (DoH), DNS over TLS (DoT), or DNS Security Extensions (DNSSEC). To configure the client so it can acquire network traffic, you must disable secure DNS. To disable DNS in the browser, see [Secure DNS disabled in browsers](troubleshoot-global-secure-access-client-diagnostics-health-check.md#secure-dns-disabled-in-browsers-microsoft-edge-chrome-firefox).
 
 #### DNS over TCP
 
@@ -139,7 +139,7 @@ if ($matchingFiles.Count -eq 0) {
 
 1. Edit each of the GPOs found in the previous section:
     1. If the NRPT section is empty, create a new fictive rule, update the policy, delete the fictive rule, and update the policy again. These steps remove the `DnsPolicyConfig` from the `registry.pol` file (which was created in a legacy version of Windows).
-    2. If the NRPT section isn't empty and contains rules, confirm that you still need these rules. If you *don't* need the rules, delete them. If you *do* need the rules and apply the GPO on a device with Global Secure Access client, the private DNS option doesn't work. [![Screenshot of the Name Resolution Policy Rules dialog with the Create and Apply buttons highlighted.](media/reference-current-known-limitations/limitations-create-rule.png)](media/reference-current-known-limitations/limitations-create-rule-expanded.png#lightbox)
+    2. If the NRPT section isn't empty and contains rules, confirm that you still need these rules. If you *don't* need the rules, delete them. If you *do* need the rules and apply the GPO on a device with Global Secure Access client, the private DNS option doesn't work. [![Screenshot of the Name Resolution Policy Rules dialog with the Create and Apply buttons highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/reference-current-known-limitations/limitations-create-rule.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/reference-current-known-limitations/limitations-create-rule-expanded.png#lightbox)
 
 #### Connection fallback
 
@@ -151,7 +151,7 @@ For network traffic that is tunneled to the cloud service, the application serve
 
 Tip
 
-For Microsoft Entra and Microsoft Graph to detect the device's true original public egress (source) IP, consider enabling [Source IP restoration](how-to-source-ip-restoration).
+For Microsoft Entra and Microsoft Graph to detect the device's true original public egress (source) IP, consider enabling [Source IP restoration](how-to-source-ip-restoration.md).
 
 #### Virtualization support
 
@@ -249,11 +249,11 @@ Tip
 
 QUIC is currently supported in Private Access and Microsoft 365 workloads.
 
-Keep QUIC enabled in browsers. To prevent QUIC connections from bypassing Internet Access inspection, use **Custom Acquire** to acquire UDP traffic on destination port `443` for the intended destinations, and use cloud firewall to block that traffic. Apply the firewall policy through the security profile for the intended users. Applications that support fallback can then use HTTPS over TCP. **Default Acquire** on TCP port `443` doesn't acquire UDP port `443`. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
+Keep QUIC enabled in browsers. To prevent QUIC connections from bypassing Internet Access inspection, use **Custom Acquire** to acquire UDP traffic on destination port `443` for the intended destinations, and use cloud firewall to block that traffic. Apply the firewall policy through the security profile for the intended users. Applications that support fallback can then use HTTPS over TCP. **Default Acquire** on TCP port `443` doesn't acquire UDP port `443`. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients.md#control-quic-traffic-on-udp-port-443).
 
 #### WSL 2 connectivity
 
-When the Global Secure Access client for Windows is enabled on the host machine, outgoing connections from the Windows Subsystem for Linux (WSL) 2 environment might be blocked. To fix this issue, create a `.wslconfig` file that sets dnsTunneling to **false**. This way, all traffic from the WSL bypasses Global Secure Access and goes directly to the network. For more information, see [Advanced settings configuration in WSL](/en-us/windows/wsl/wsl-config#wslconfig).
+When the Global Secure Access client for Windows is enabled on the host machine, outgoing connections from the Windows Subsystem for Linux (WSL) 2 environment might be blocked. To fix this issue, create a `.wslconfig` file that sets dnsTunneling to **false**. This way, all traffic from the WSL bypasses Global Secure Access and goes directly to the network. For more information, see [Advanced settings configuration in WSL](https://learn.microsoft.com/en-us/windows/wsl/wsl-config#wslconfig).
 
 # [macOS client](#tab/macos-client)
 Known limitations for the Global Secure Access client for macOS include:
@@ -272,7 +272,7 @@ For network traffic that is tunneled to the cloud service, the application serve
 
 Tip
 
-For Office 365 and Microsoft Entra to detect the device's true source IP, consider enabling [Source IP restoration](how-to-source-ip-restoration).
+For Office 365 and Microsoft Entra to detect the device's true source IP, consider enabling [Source IP restoration](how-to-source-ip-restoration.md).
 
 #### Virtualization support with UTM
 
@@ -290,7 +290,7 @@ Tip
 
 QUIC is currently supported in Private Access and Microsoft 365 workloads.
 
-Keep QUIC enabled in browsers. To prevent QUIC connections from bypassing Internet Access inspection, use **Custom Acquire** to acquire UDP traffic on destination port `443` for the intended destinations, and use cloud firewall to block that traffic. Apply the firewall policy through the security profile for the intended users. Applications that support fallback can then use HTTPS over TCP. **Default Acquire** on TCP port `443` doesn't acquire UDP port `443`. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
+Keep QUIC enabled in browsers. To prevent QUIC connections from bypassing Internet Access inspection, use **Custom Acquire** to acquire UDP traffic on destination port `443` for the intended destinations, and use cloud firewall to block that traffic. Apply the firewall policy through the security profile for the intended users. Applications that support fallback can then use HTTPS over TCP. **Default Acquire** on TCP port `443` doesn't acquire UDP port `443`. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients.md#control-quic-traffic-on-udp-port-443).
 
 # [Android client](#tab/android-client)
 Known limitations for the Global Secure Access client for Android include:
@@ -299,14 +299,14 @@ Known limitations for the Global Secure Access client for Android include:
 - Microsoft Defender for Endpoint on Android *on shared devices* isn't currently supported.
 - Private Domain Name System (DNS) must be disabled on the device. You can usually find this setting in System &gt; Network and Internet.
 - Using non-Microsoft endpoint protection products alongside Microsoft Defender for Endpoint might cause performance issues and unpredictable system errors.
-- Global Secure Access coexistence with Microsoft Tunnel isn't currently supported. For more information, see [Prerequisites for the Microsoft Tunnel in Intune](/en-us/mem/intune/protect/microsoft-tunnel-prerequisites).
+- Global Secure Access coexistence with Microsoft Tunnel isn't currently supported. For more information, see [Prerequisites for the Microsoft Tunnel in Intune](https://learn.microsoft.com/en-us/mem/intune/protect/microsoft-tunnel-prerequisites).
 - Global Secure Access client doesn't currently support secure DNS in its different versions, such as DNS over HTTPS (DoH), DNS over TLS (DoT), or DNS Security Extensions (DNSSEC). To configure the client so it can acquire network traffic, you must disable secure DNS.
 
 # [iOS client](#tab/ios-client)
 Known limitations for the Global Secure Access client for iOS include:
 
 - Tunneling Quick User Datagram Protocol (UDP) Internet Connections (QUIC) traffic (except for Exchange Online) isn't supported.
-- Global Secure Access coexistence with Microsoft Tunnel isn't currently supported. For more information, see [Prerequisites for the Microsoft Tunnel in Intune](/en-us/mem/intune/protect/microsoft-tunnel-prerequisites).
+- Global Secure Access coexistence with Microsoft Tunnel isn't currently supported. For more information, see [Prerequisites for the Microsoft Tunnel in Intune](https://learn.microsoft.com/en-us/mem/intune/protect/microsoft-tunnel-prerequisites).
 - Streaming high-quality video might cause pauses occasionally
 - Global Secure Access client doesn't currently support secure DNS in its different versions, such as DNS over HTTPS (DoH), DNS over TLS (DoT), or DNS Security Extensions (DNSSEC). To configure the client so it can acquire network traffic, you must disable secure DNS.
 
@@ -319,18 +319,18 @@ Known limitations for remote networks include:
 - The maximum number of remote networks per tenant is 200, and the maximum number of device links per remote network is 25. To increase these limits further for your tenant, contact Microsoft Support.
 - Universal Conditional Access lets you apply identity controls like requiring multifactor authentication, requiring a compliant device, or defining an acceptable sign-in risk to network traffic—not just cloud apps. These identity controls apply to devices with the Global Secure Access client installed. Remote network connectivity is a clientless approach where customers create an IPsec tunnel from their on-premises equipment to the Global Secure Access edge service. Network traffic from all devices at that remote network (or branch office) is sent to Global Secure Access through the IPsec tunnel. In other words, Conditional Access policies for Microsoft or Internet traffic are only enforced when a user has the Global Secure Access client.
 - Use the Global Secure Access client for Microsoft Entra Private Access. Remote network connectivity supports the Microsoft traffic and Internet Access traffic forwarding profiles.
-- The [Custom Bypass](how-to-manage-internet-access-profile#internet-access-traffic-forwarding-profile-policies) feature in the Internet traffic forwarding profile doesn't work with remote network connectivity. You must manually bypass specific URLs from your Customer Premises Equipment (CPE).
+- The [Custom Bypass](how-to-manage-internet-access-profile.md#internet-access-traffic-forwarding-profile-policies) feature in the Internet traffic forwarding profile doesn't work with remote network connectivity. You must manually bypass specific URLs from your Customer Premises Equipment (CPE).
 
 ## Access controls limitations
 
 Known limitations for access controls include:
 
-- Applying Conditional Access policies to Private Access traffic isn't currently supported. To model this behavior, apply a Conditional Access policy at the application level for Quick Access and Global Secure Access apps. For more information, see [Apply Conditional Access to Private Access apps](how-to-target-resource-private-access-apps).
+- Applying Conditional Access policies to Private Access traffic isn't currently supported. To model this behavior, apply a Conditional Access policy at the application level for Quick Access and Global Secure Access apps. For more information, see [Apply Conditional Access to Private Access apps](how-to-target-resource-private-access-apps.md).
 - Microsoft traffic is accessible through remote network connectivity without the Global Secure Access Client; however, the Conditional Access policy isn't enforced. In other words, Conditional Access policies for the Global Secure Access Microsoft traffic are only enforced when a user has the Global Secure Access Client.
 - Compliant network check is currently not supported for Private Access applications.
 - When source IP restoration is enabled, you can only see the original public egress (source) IP. The IP address of the Global Secure Access service isn't visible. If you want to see the Global Secure Access service IP address, disable source IP restoration.
-- Currently only [Microsoft resources](/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges) evaluate IP location-based Conditional Access policies, as the original source IP address isn't known to non-Microsoft resources protected by continuous access evaluation (CAE).
-- If you use CAE’s [strict location enforcement](../identity/conditional-access/concept-continuous-access-evaluation-strict-enforcement), users are blocked despite being in a trusted IP range. To resolve this condition, follow one of these recommendations:
+- Currently only [Microsoft resources](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges) evaluate IP location-based Conditional Access policies, as the original source IP address isn't known to non-Microsoft resources protected by continuous access evaluation (CAE).
+- If you use CAE’s [strict location enforcement](../identity/conditional-access/concept-continuous-access-evaluation-strict-enforcement.md), users are blocked despite being in a trusted IP range. To resolve this condition, follow one of these recommendations:
     - If you have IP location-based Conditional Access policies targeting non-Microsoft resources, don't enable strict location enforcement.
     - Ensure that Source IP Restoration supports the traffic. If not, don't send the relevant traffic through Global Secure Access.
 - Currently, connecting through the Global Secure Access client is required to acquire Private Access traffic.
@@ -368,7 +368,7 @@ Known limitations for Internet Access include:
 - TLS inspection supports up to 100 TLS inspection policies, 1,000 rules, and 8,000 destinations.
 - Cloud firewall supports up to 1,000 rules per tenant and a combined total of 500 sources and destinations per rule.
 - The platform assumes standard ports for HTTP/S traffic (ports 80 and 443).
-- The Global Secure Access client doesn't support IPv6. The client tunnels only IPv4 traffic and transfers IPv6 traffic directly to the network. To make sure that all traffic routes to Global Secure Access, set the network adapter properties to [IPv4 preferred](troubleshoot-global-secure-access-client-diagnostics-health-check#ipv4-preferred).
+- The Global Secure Access client doesn't support IPv6. The client tunnels only IPv4 traffic and transfers IPv6 traffic directly to the network. To make sure that all traffic routes to Global Secure Access, set the network adapter properties to [IPv4 preferred](troubleshoot-global-secure-access-client-diagnostics-health-check.md#ipv4-preferred).
 - UDP isn't supported on this platform yet.
 - Traffic available for acquisition in the Microsoft traffic profile isn't available for acquisition in the Internet Access traffic profile.
 - Source traffic type filtering (preview) is supported only for client-based Global Secure Access connections. Remote networks don't support source traffic type rules.

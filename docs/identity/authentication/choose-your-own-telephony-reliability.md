@@ -69,7 +69,7 @@ Start with your requirements: which disruptions you must withstand, how quickly 
 
 ## Deploy across multiple regions
 
-A multi-region deployment uses Azure Front Door to expose one endpoint backed by Function Apps in two or more regions. Microsoft Entra ID calls the Front Door endpoint, and Front Door routes each request to a healthy region. Set it up manually after you validate a single-region deployment, because the setup script in [Set up SMS and voice with your own telephony provider in the Microsoft Entra admin center](choose-your-own-telephony-set-up) deploys one region at a time.
+A multi-region deployment uses Azure Front Door to expose one endpoint backed by Function Apps in two or more regions. Microsoft Entra ID calls the Front Door endpoint, and Front Door routes each request to a healthy region. Set it up manually after you validate a single-region deployment, because the setup script in [Set up SMS and voice with your own telephony provider in the Microsoft Entra admin center](choose-your-own-telephony-set-up.md) deploys one region at a time.
 
 When you plan a multi-region deployment:
 
@@ -100,4 +100,4 @@ Before production use, test your design in a nonproduction environment:
 
 Evaluation mode doesn't call your provider. Repeat your tests after any change to code, routing, configuration, or your provider integration.
 
-To monitor each region and provider, see [Monitor and troubleshoot SMS and voice with your own telephony provider](choose-your-own-telephony-troubleshoot#monitor-and-troubleshoot-your-own-telephony-provider).
+To monitor each region and provider, see [Monitor and troubleshoot SMS and voice with your own telephony provider](choose-your-own-telephony-troubleshoot.md#monitor-and-troubleshoot-your-own-telephony-provider).

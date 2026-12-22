@@ -39,7 +39,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra application proxy makes your on-premises apps available to users who are remote or on their own devices. Some apps, however, were developed with local links embedded in the HTML. These links don't work correctly when the app is used remotely. When you have several on-premises applications that point to each other, your users expect the links to keep working when they're not at the office.
 
-The best way to make sure that links work the same both inside and outside of your corporate network is to configure the external URLs of your apps to be the same as their internal URLs. Use [custom domains](how-to-configure-custom-domain) to configure your external URLs to have your corporate domain name instead of the default application proxy domain.
+The best way to make sure that links work the same both inside and outside of your corporate network is to configure the external URLs of your apps to be the same as their internal URLs. Use [custom domains](how-to-configure-custom-domain.md) to configure your external URLs to have your corporate domain name instead of the default application proxy domain.
 
 If you can't use custom domains in your tenant, there are several other options for providing this functionality. All of the other options are also compatible with custom domains and each other, so you can configure custom domains and other solutions.
 
@@ -57,15 +57,15 @@ These three features keep your links working no matter where your users are. Whe
 
 Note
 
-The last option is only for tenants that, for whatever reason, can't use custom domains to have the same internal and external URLs for their apps. Before you enable this feature, see if [custom domains in Microsoft Entra application proxy](how-to-configure-custom-domain) can work for you.
+The last option is only for tenants that, for whatever reason, can't use custom domains to have the same internal and external URLs for their apps. Before you enable this feature, see if [custom domains in Microsoft Entra application proxy](how-to-configure-custom-domain.md) can work for you.
 
-Or, if the application you need to configure with link translation is SharePoint, see [Configure alternate access mappings for SharePoint 2013](/en-us/SharePoint/administration/configure-alternate-access-mappings) for another approach to mapping links.
+Or, if the application you need to configure with link translation is SharePoint, see [Configure alternate access mappings for SharePoint 2013](https://learn.microsoft.com/en-us/SharePoint/administration/configure-alternate-access-mappings) for another approach to mapping links.
 
 ### Option 1: Microsoft Edge Integration
 
 You can use Microsoft Edge to further protect your application and content. To use this solution, you need to require/recommend users access the application through Microsoft Edge. Microsoft Edge recognizes all internal URLs published with application proxy and redirects them to the corresponding external URL. The redirection ensures that hard coded internal URLs work. If a user goes to the browser and directly types the internal URL, it works even if the user is remote.
 
-To learn more, including how to configure this option, see [Manage web access by using Microsoft Edge for iOS and Android with Microsoft Intune](/en-us/mem/intune/apps/manage-microsoft-edge) documentation.
+To learn more, including how to configure this option, see [Manage web access by using Microsoft Edge for iOS and Android with Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/apps/manage-microsoft-edge) documentation.
 
 ### Option 2: MyApps Browser Extension
 
@@ -136,7 +136,7 @@ For example, suppose that you have three applications published through applicat
 
 When you enable link translation for the Benefits app, the links to Expenses and Travel are redirected to the external URLs for those apps. However, the link to Feedback isn't redirected because there's no external URL. Links from Expenses and Travel back to Benefits don't work, because link translation isn't enabled for those two apps.
 
-![Links from Benefits to other apps when link translation is enabled.](media/application-proxy-configure-hard-coded-link-translation/one_app.png)
+![Links from Benefits to other apps when link translation is enabled.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-hard-coded-link-translation/one_app.png)
 
 ### Which links aren't translated?
 
@@ -153,12 +153,12 @@ If you need to support one of these two scenarios, use the same internal and ext
 
 Getting started with link translation is as easy as clicking a button:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Select the app you want to manage.
 4. Turn **Translate URLs in application body** to **Yes**.
 
-    ![Application proxy settings page with Translate URLs in Application Body set to Yes.](media/application-proxy-configure-hard-coded-link-translation/select_yes.png)
+    ![Application proxy settings page with Translate URLs in Application Body set to Yes.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-hard-coded-link-translation/select_yes.png)
 5. Select **Save** to apply your changes.
 
 Now, when your users access this application, the proxy scans for internal URLs that are published through application proxy on your tenant.

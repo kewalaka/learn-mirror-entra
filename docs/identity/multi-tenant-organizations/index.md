@@ -41,35 +41,35 @@ A multitenant organization is an organization that has more than one instance of
 
 ### Overview
 
-- [Multitenant organization capabilities](overview)
-- [Compare multitenant capabilities](overview#compare-multitenant-capabilities)
+- [Multitenant organization capabilities](overview.md)
+- [Compare multitenant capabilities](overview.md#compare-multitenant-capabilities)
 
 ## Configure a multitenant organization
 
 ### Overview
 
-- [What is a multitenant organization?](multi-tenant-organization-overview)
+- [What is a multitenant organization?](multi-tenant-organization-overview.md)
 
 ### How-To Guide
 
-- [Microsoft 365 admin center](/en-us/microsoft-365/enterprise/set-up-multi-tenant-org)
-- [PowerShell or Microsoft Graph API](multi-tenant-organization-configure-graph)
+- [Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/enterprise/set-up-multi-tenant-org)
+- [PowerShell or Microsoft Graph API](multi-tenant-organization-configure-graph.md)
 
 ## Configure cross-tenant synchronization
 
 ### Overview
 
-- [What is cross-tenant synchronization?](cross-tenant-synchronization-overview)
+- [What is cross-tenant synchronization?](cross-tenant-synchronization-overview.md)
 
 ### How-To Guide
 
-- [Microsoft Entra admin center](cross-tenant-synchronization-configure)
-- [PowerShell or Microsoft Graph API](cross-tenant-synchronization-configure-graph)
+- [Microsoft Entra admin center](cross-tenant-synchronization-configure.md)
+- [PowerShell or Microsoft Graph API](cross-tenant-synchronization-configure-graph.md)
 
 ## Collaborate in Microsoft 365
 
 ### Concept
 
-- [Identity provisioning for Microsoft 365](multi-tenant-organization-microsoft-365)
-- [Microsoft 365 multitenant people search](/en-us/microsoft-365/enterprise/multi-tenant-people-search)
-- [Plan for multitenant organizations in Microsoft 365](/en-us/microsoft-365/enterprise/plan-multi-tenant-org-overview)
+- [Identity provisioning for Microsoft 365](multi-tenant-organization-microsoft-365.md)
+- [Microsoft 365 multitenant people search](https://learn.microsoft.com/en-us/microsoft-365/enterprise/multi-tenant-people-search)
+- [Plan for multitenant organizations in Microsoft 365](https://learn.microsoft.com/en-us/microsoft-365/enterprise/plan-multi-tenant-org-overview)

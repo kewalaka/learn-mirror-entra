@@ -38,8 +38,8 @@ Use [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explo
 
 ## Prerequisites
 
-- A tenant where resource policy preview is available. For assignment-impact queries, record the assignment's unique name. See [resource policy licensing requirements](licensing#resource-policy-preview).
-- A work or school account in the target tenant with an active [Reports Reader](../../identity/role-based-access-control/permissions-reference#reports-reader) role.
+- A tenant where resource policy preview is available. For assignment-impact queries, record the assignment's unique name. See [resource policy licensing requirements](licensing.md#resource-policy-preview).
+- A work or school account in the target tenant with an active [Reports Reader](../../identity/role-based-access-control/permissions-reference.md#reports-reader) role.
 - [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer), signed in to that tenant with the same account, with admin consent for the delegated `AuditLog.Read.All` permission.
 - Representative traffic after assignment changes propagate.
 
@@ -64,13 +64,13 @@ By default, queries return events from the past 24 hours. Filter on `evaluatedDa
 
 `policyDecision` describes the overall request: `deny` means blocked, `compliant` means no violations or errors were found, and `none` means nonblocking noncompliance or errors. A successful request doesn't prove policy compliance.
 
-If no event appears, allow for logging delay and check the time window, tenant, assignment propagation, and read permissions. For error investigation, see [Test and troubleshoot a resource policy](resource-policy-test-troubleshoot).
+If no event appears, allow for logging delay and check the time window, tenant, assignment propagation, and read permissions. For error investigation, see [Test and troubleshoot a resource policy](resource-policy-test-troubleshoot.md).
 
 ## Assess assignment impact from evaluation events
 
-Keep a new assignment in report-only mode while assessing it. For a version update, leave the old assignment enforced and follow [Roll out the new version](resource-policy-lifecycle#roll-out-the-new-version).
+Keep a new assignment in report-only mode while assessing it. For a version update, leave the old assignment enforced and follow [Roll out the new version](resource-policy-lifecycle.md#roll-out-the-new-version).
 
-1. Record the new assignment's unique name and introduction time. Choose an end time that covers representative traffic after [assignment changes take effect](resource-policy-evaluation#assignment-propagation).
+1. Record the new assignment's unique name and introduction time. Choose an end time that covers representative traffic after [assignment changes take effect](resource-policy-evaluation.md#assignment-propagation).
 2. In Graph Explorer, use **GET** and **beta** to query the assignment's events. Replace the assignment name and timestamps with your observation window:
 
     ```http
@@ -78,7 +78,7 @@ Keep a new assignment in report-only mode while assessing it. For a version upda
     ```
 3. Select **Run query**. Follow `@odata.nextLink` if returned to retrieve the remaining pages.
 4. Use `appId` to identify caller applications. In each event, review the selected assignment's version, `isApplicable`, `isCompliant`, `policyMessage`, and errors. An applicable, noncompliant result without errors indicates a violation; investigate errors separately.
-5. Work with application owners to update their applications or plan supported temporary exceptions. Repeat the query after changes, and follow [safe deployment](resource-policy-safe-deployment) before enabling enforcement.
+5. Work with application owners to update their applications or plan supported temporary exceptions. Repeat the query after changes, and follow [safe deployment](resource-policy-safe-deployment.md) before enabling enforcement.
 
 Don't filter report-only assessment to `policyDecision eq 'deny'`: that would exclude nonblocking violations. An overall deny can come from another enforced assignment. Missing events or incomplete details don't prove compliance.
 
@@ -86,7 +86,7 @@ The examples show spaces for readability. URL-encode query values when sending r
 
 ## Optional diagnostic export
 
-For custom KQL queries, archival, or integration with other monitoring systems, see [Export resource policy logs](resource-policy-export-logs). Export is optional and isn't required for Graph access.
+For custom KQL queries, archival, or integration with other monitoring systems, see [Export resource policy logs](resource-policy-export-logs.md). Export is optional and isn't required for Graph access.
 
 ## Protect evaluation data
 

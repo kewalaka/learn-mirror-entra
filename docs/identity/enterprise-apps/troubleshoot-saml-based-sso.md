@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Troubleshoot SAML-based single sign-on - Microsoft Entra ID
 
-If you encounter a problem when configuring an application, verify you followed all the steps in the tutorial for the application. In the application’s configuration, you have inline documentation on how to configure the application. Also, you can access the [List of tutorials on how to integrate SaaS apps with Microsoft Entra ID](../saas-apps/tutorial-list) for a detail step-by-step guidance.
+If you encounter a problem when configuring an application, verify you followed all the steps in the tutorial for the application. In the application’s configuration, you have inline documentation on how to configure the application. Also, you can access the [List of tutorials on how to integrate SaaS apps with Microsoft Entra ID](../saas-apps/tutorial-list.md) for a detail step-by-step guidance.
 
 ## Can’t add another instance of the application
 
@@ -52,7 +52,7 @@ If you’re not able to configure the Identifier or the Reply URL, confirm the I
 
 To know the patterns preconfigured for the application:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator). Go to step 4 if you're already in the application configuration pane in Microsoft Entra ID.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator). Go to step 4 if you're already in the application configuration pane in Microsoft Entra ID.
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Select the application you want to configure single sign-on.
 4. Once the application loads, select the **Single sign-on** from the application’s left-hand navigation menu.
@@ -69,13 +69,13 @@ If the values don’t match with the patterns preconfigured in Microsoft Entra I
 
 You won’t be able to select the EntityID (User Identifier) format that Microsoft Entra ID sends to the application in the response after user authentication.
 
-Microsoft Entra ID selects the format for the NameID attribute (User Identifier) based on the value selected or the format requested by the application in the SAML AuthRequest. For more information visit the article [Single sign-on SAML protocol](../../identity-platform/single-sign-on-saml-protocol#authnrequest) under the section NameIDPolicy,
+Microsoft Entra ID selects the format for the NameID attribute (User Identifier) based on the value selected or the format requested by the application in the SAML AuthRequest. For more information visit the article [Single sign-on SAML protocol](../../identity-platform/single-sign-on-saml-protocol.md#authnrequest) under the section NameIDPolicy,
 
 ## Can’t find the Microsoft Entra metadata to complete the configuration with the application
 
 To download the application metadata or certificate from Microsoft Entra ID, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Select the application you configure for single sign-on.
 4. Once the application loads, select **Single sign-on** from the application’s left-hand navigation menu.
@@ -85,4 +85,4 @@ Microsoft Entra doesn’t provide a URL to get the metadata. The metadata can on
 
 ## Customize SAML claims sent to an application
 
-To learn how to customize the SAML attribute claims sent to your application, see [Claims mapping in Microsoft Entra ID](../../identity-platform/saml-claims-customization) for more information.
+To learn how to customize the SAML attribute claims sent to your application, see [Claims mapping in Microsoft Entra ID](../../identity-platform/saml-claims-customization.md) for more information.

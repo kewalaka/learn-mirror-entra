@@ -63,21 +63,21 @@ Workforce and collaboration-oriented architecture enables your workforce to coll
 
 Typical scenarios include employees initiating collaboration ad-hoc by inviting business partners to share content using productivity tools such as SharePoint, Power BI, Microsoft Teams, or your line of business applications. Guest users can come from external organizations that have their own identity provider. For example, another Microsoft Entra ID tenant or a Security Assertion Markup Language (SAML) federated identity provider.
 
-![Diagram illustrates example of workforce and collaboration-oriented architecture.](media/external-identity-deployment-architectures/workforce-collaboration-architecture.png)
+![Diagram illustrates example of workforce and collaboration-oriented architecture.](https://learn.microsoft.com/en-us/entra/architecture/media/external-identity-deployment-architectures/workforce-collaboration-architecture.png)
 
-In workforce and collaboration-oriented architecture, the Microsoft Entra ID workforce configuration tenant uses [Microsoft Entra Identity Governance](../id-governance/identity-governance-overview) and [Microsoft Entra External ID](../external-id/external-identities-overview) to define policies to grant access to enterprise applications and resources. These policies include account and access lifecycle and security controls.
+In workforce and collaboration-oriented architecture, the Microsoft Entra ID workforce configuration tenant uses [Microsoft Entra Identity Governance](../id-governance/identity-governance-overview.md) and [Microsoft Entra External ID](../external-id/external-identities-overview.md) to define policies to grant access to enterprise applications and resources. These policies include account and access lifecycle and security controls.
 
 ### Workforce and collaboration-oriented architecture implementation resources
 
-- [Plan a Microsoft Entra B2B collaboration deployment](secure-external-access-resources) describes governance practices to reduce security risks, meet compliance goals, and ensure right access.
-- [Govern the employee lifecycle with Microsoft Entra ID Governance](../id-governance/scenarios/govern-the-employee-lifecycle) explains how Identity Governance can help organizations balance productivity and security.
-- [Govern access for external users in entitlement management](../id-governance/entitlement-management-external-users#enable-catalog-for-external-users) describes settings to govern external user access.
+- [Plan a Microsoft Entra B2B collaboration deployment](secure-external-access-resources.md) describes governance practices to reduce security risks, meet compliance goals, and ensure right access.
+- [Govern the employee lifecycle with Microsoft Entra ID Governance](../id-governance/scenarios/govern-the-employee-lifecycle.md) explains how Identity Governance can help organizations balance productivity and security.
+- [Govern access for external users in entitlement management](../id-governance/entitlement-management-external-users.md#enable-catalog-for-external-users) describes settings to govern external user access.
 
 ### Workforce and collaboration-oriented architecture considerations
 
 #### Account lifecycle
 
-Users can invite business partners to the tenant in ad-hoc collaboration scenarios. Define custom processes to track and offboard invited external users. [Manage guest access with access reviews](../id-governance/manage-guest-access-with-access-reviews) describes how to ensure that guest users have appropriate access.
+Users can invite business partners to the tenant in ad-hoc collaboration scenarios. Define custom processes to track and offboard invited external users. [Manage guest access with access reviews](../id-governance/manage-guest-access-with-access-reviews.md) describes how to ensure that guest users have appropriate access.
 
 Business partners can also be onboarded via Entitlement Management access packages with built-in controls such as approval workflows. User accounts onboarded with Entitlement Management have built-in tracking and offboarding lifecycle after they lose access to access packages.
 
@@ -97,7 +97,7 @@ Administrators have granular controls over identity providers.
 
 If you require business partner users to perform MFA, you can choose to trust the MFA authentication method claim from the specific business partner organization. Otherwise, enforce these user accounts to register for additional authentication methods for MFA in Microsoft Entra ID.
 
-Microsoft recommends enforcing multifactor authentication for external users. [Authentication and Conditional Access for B2B users](../external-id/authentication-conditional-access) describes how to create Conditional Access policies that target guests.
+Microsoft recommends enforcing multifactor authentication for external users. [Authentication and Conditional Access for B2B users](../external-id/authentication-conditional-access.md) describes how to create Conditional Access policies that target guests.
 
 #### Ad-hoc collaboration
 
@@ -115,30 +115,30 @@ After they're onboarded, business partners might be able to access application a
 
 There are many methods which can be used to help mitigate risk, depending on the risk analysis outcome:
 
-- To prevent malicious or accidental attempts of enumeration and similar reconnaissance techniques, [restrict guest access](../identity/users/users-restrict-guest-permissions) to properties and memberships of their own directory objects.
-- [Limit who can invite guests](/en-us/microsoft-365/solutions/limit-who-can-invite-guests) in the tenant. At a minimum, don't allow guests to invite other guests.
-- Apply application-specific controls to restrict collaboration such [as Microsoft Purview Information Barriers](/en-us/purview/information-barriers).
-- Implement an allowlist approach to scope allowed organizations for external collaboration with capabilities such as cross-tenant access settings and domain allow-listing. [Transition to governed collaboration with Microsoft Entra B2B collaboration](5-secure-access-b2b) describes how to secure external access to your resources.
+- To prevent malicious or accidental attempts of enumeration and similar reconnaissance techniques, [restrict guest access](../identity/users/users-restrict-guest-permissions.md) to properties and memberships of their own directory objects.
+- [Limit who can invite guests](https://learn.microsoft.com/en-us/microsoft-365/solutions/limit-who-can-invite-guests) in the tenant. At a minimum, don't allow guests to invite other guests.
+- Apply application-specific controls to restrict collaboration such [as Microsoft Purview Information Barriers](https://learn.microsoft.com/en-us/purview/information-barriers).
+- Implement an allowlist approach to scope allowed organizations for external collaboration with capabilities such as cross-tenant access settings and domain allow-listing. [Transition to governed collaboration with Microsoft Entra B2B collaboration](5-secure-access-b2b.md) describes how to secure external access to your resources.
 
 #### Other considerations
 
-Capabilities that external identities use could add to your monthly charges depending on their activity. The [billing model for Microsoft Entra External ID](../external-id/external-identities-pricing) based on monthly active users might affect your decision to implement external identity features.
+Capabilities that external identities use could add to your monthly charges depending on their activity. The [billing model for Microsoft Entra External ID](../external-id/external-identities-pricing.md) based on monthly active users might affect your decision to implement external identity features.
 
 ## Isolated access for business partners
 
 The workforce-oriented architecture can be extended when you require your external users to be isolated from your organizational tenant, such that there is a clear boundary for access and visibility between resources intended for internal or external users . This allows for selectively onboarding employee user accounts from your workforce tenant to co-exist with external user accounts, if employees also need to manage or access external facing applications.
 
-In this architecture, you create an additional Microsoft Entra ID workforce-configured tenant as a [boundary](secure-multiple-tenants). It hosts applications and resources, isolated from your organizational tenant, available to external users to meet security, compliance, and similar requirements. You can configure structured access assignment based on predefined business roles. You can use cross-tenant synchronization to onboard the workforce users from the corporate tenant to the additional tenant.
+In this architecture, you create an additional Microsoft Entra ID workforce-configured tenant as a [boundary](secure-multiple-tenants.md). It hosts applications and resources, isolated from your organizational tenant, available to external users to meet security, compliance, and similar requirements. You can configure structured access assignment based on predefined business roles. You can use cross-tenant synchronization to onboard the workforce users from the corporate tenant to the additional tenant.
 
 The following diagram illustrates an example of this architecture. Contoso starts a new joint venture where external users and a reduced subset of Contoso users access joint venture applications.
 
-![Diagram illustrates example of isolated access for business partners.](media/external-identity-deployment-architectures/workforce-architecture.png)
+![Diagram illustrates example of isolated access for business partners.](https://learn.microsoft.com/en-us/entra/architecture/media/external-identity-deployment-architectures/workforce-architecture.png)
 
 Supply chain management is an example of this architecture in which you grant access to external users from different vendors and a subset of selectively onboarded workforce users to supply chain application and resources.
 
 In both examples, the additional tenant for partner access provides resource isolation, security policies, and management roles.
 
-Configure [Microsoft Entra Identity Governance](../id-governance/identity-governance-overview) and [Microsoft Entra External ID](../external-id/external-identities-overview) in the additional tenant with stricter controls such as:
+Configure [Microsoft Entra Identity Governance](../id-governance/identity-governance-overview.md) and [Microsoft Entra External ID](../external-id/external-identities-overview.md) in the additional tenant with stricter controls such as:
 
 - Restrict guest user profiles
 - Allowlist organizations and apps for collaboration
@@ -149,16 +149,16 @@ You can expand this architecture with collaboration tenants to create multiple i
 
 ### Isolated access for business partners implementation resources
 
-- [Plan a Microsoft Entra B2B collaboration deployment](secure-external-access-resources) describes governance practices to reduce security risks, meet compliance goals, and ensure right access.
-- [What is a cross-tenant synchronization in Microsoft Entra ID](../identity/multi-tenant-organizations/cross-tenant-synchronization-overview) describes how to automatically create, update, and delete [Microsoft Entra B2B collaboration](../external-id/what-is-b2b) users across tenants.
-- [Govern the employee lifecycle with Microsoft Entra ID Governance](../id-governance/scenarios/govern-the-employee-lifecycle) explains how Identity Governance can help organizations balance productivity and security.
-- [Govern access for external users in entitlement management](../id-governance/entitlement-management-external-users#enable-catalog-for-external-users) describes settings to govern external user access.
+- [Plan a Microsoft Entra B2B collaboration deployment](secure-external-access-resources.md) describes governance practices to reduce security risks, meet compliance goals, and ensure right access.
+- [What is a cross-tenant synchronization in Microsoft Entra ID](../identity/multi-tenant-organizations/cross-tenant-synchronization-overview.md) describes how to automatically create, update, and delete [Microsoft Entra B2B collaboration](../external-id/what-is-b2b.md) users across tenants.
+- [Govern the employee lifecycle with Microsoft Entra ID Governance](../id-governance/scenarios/govern-the-employee-lifecycle.md) explains how Identity Governance can help organizations balance productivity and security.
+- [Govern access for external users in entitlement management](../id-governance/entitlement-management-external-users.md#enable-catalog-for-external-users) describes settings to govern external user access.
 
 ### Isolated access for business partners considerations
 
 #### Account lifecycle
 
-Scoped onboarding of workforce users that are onboarded to additional tenants via cross tenant synchronization. They can be synchronized to Synchronize them to have a [member user type](../external-id/user-properties#user-type) with [attribute mappings](../identity/multi-tenant-organizations/cross-tenant-synchronization-configure#step-9-review-attribute-mappings) consistent with their user type in the organizational tenant.
+Scoped onboarding of workforce users that are onboarded to additional tenants via cross tenant synchronization. They can be synchronized to Synchronize them to have a [member user type](../external-id/user-properties.md#user-type) with [attribute mappings](../identity/multi-tenant-organizations/cross-tenant-synchronization-configure.md#step-9-review-attribute-mappings) consistent with their user type in the organizational tenant.
 
 Business partners can be onboarded via Entitlement Management access packages with built-in controls such as approval workflows. User accounts onboarded with Entitlement Management have built-in tracking and offboarding lifecycle after they lose access to resources per access package policies.
 
@@ -182,7 +182,7 @@ Administrators can choose to trust MFA authentication methods and device states 
 
 Administrators can choose to trust business partner MFA authentication methods from specific organizations.
 
-Create Conditional Access policies that target guests to enforce multifactor authentication for external users. [Authentication and Conditional Access for B2B users](../external-id/authentication-conditional-access) describes the authentication flow for external users who access resources in your organization.
+Create Conditional Access policies that target guests to enforce multifactor authentication for external users. [Authentication and Conditional Access for B2B users](../external-id/authentication-conditional-access.md) describes the authentication flow for external users who access resources in your organization.
 
 #### Ad-hoc collaboration
 
@@ -196,9 +196,9 @@ Grant access to business partners with Entitlement Management access packages th
 
 This architecture mitigates the risk of business partners gaining unauthorized access (intentionally or maliciously) to resources in the corporate tenant because of the separate security boundary provided by additional tenants. Have a separate tenant to help contain applicable regulation scope in the corporate tenant.
 
-Implement an allowlist approach to scope allowed organizations for external collaboration with capabilities such as cross-tenant access settings and domain allow-listing. [Transition to governed collaboration with Microsoft Entra B2B collaboration](5-secure-access-b2b) describes how to secure external access to your resources.
+Implement an allowlist approach to scope allowed organizations for external collaboration with capabilities such as cross-tenant access settings and domain allow-listing. [Transition to governed collaboration with Microsoft Entra B2B collaboration](5-secure-access-b2b.md) describes how to secure external access to your resources.
 
-To prevent malicious or accidental attempts of enumeration and similar reconnaissance techniques, [restrict guest access](../identity/users/users-restrict-guest-permissions) to properties and memberships of their own directory objects.
+To prevent malicious or accidental attempts of enumeration and similar reconnaissance techniques, [restrict guest access](../identity/users/users-restrict-guest-permissions.md) to properties and memberships of their own directory objects.
 
 After they're onboarded, business partners might be able to access application and resources in the environment that have broad set of permissions. To mitigate unintended exposure, implement preventative and detective controls. Consistently apply proper permissions to all environment resources and applications.
 
@@ -206,9 +206,9 @@ After they're onboarded, business partners might be able to access application a
 
 Additional tenants in your environment increase operational overhead and overall complexity.
 
-Strive to create as few tenants as possible to meet your business needs. [Plan for multitenant organizations in Microsoft 365](/en-us/microsoft-365/enterprise/plan-multi-tenant-org-overview#license-requirements) if you have workforce users represented as guests in additional tenants which are separate from the organizational tenant.
+Strive to create as few tenants as possible to meet your business needs. [Plan for multitenant organizations in Microsoft 365](https://learn.microsoft.com/en-us/microsoft-365/enterprise/plan-multi-tenant-org-overview#license-requirements) if you have workforce users represented as guests in additional tenants which are separate from the organizational tenant.
 
-Capabilities that external identities use could add to your monthly charges depending on their activity. The [billing model for Microsoft Entra External ID](../external-id/external-identities-pricing) provides details.
+Capabilities that external identities use could add to your monthly charges depending on their activity. The [billing model for Microsoft Entra External ID](../external-id/external-identities-pricing.md) provides details.
 
 ## Consumer-oriented architecture
 
@@ -222,18 +222,18 @@ In consumer-oriented architecture, an external configured tenant provides identi
 
 The following diagram illustrates a consumer-oriented architecture example.
 
-![Diagram illustrates example of consumer-oriented architecture.](media/external-identity-deployment-architectures/consumer-architecture.png)
+![Diagram illustrates example of consumer-oriented architecture.](https://learn.microsoft.com/en-us/entra/architecture/media/external-identity-deployment-architectures/consumer-architecture.png)
 
 ### Consumer-oriented architecture implementation resources
 
-- [Secure your apps using External ID in an external tenant](../external-id/customers/overview-customers-ciam) describes how Microsoft's customer identity and access management (CIAM) solution helps to make apps available to consumers and business customers. Platform feature benefits include enhanced security, compliance, and scalability.
-- In this [Guided project -- Build a sample app to evaluate Microsoft Entra External ID for seamless and secure sign-up and sign-in for consumers](/en-us/training/entra-external-identities/), discover how Microsoft Entra External ID can provide secure, seamless sign-in experiences for your consumers and business customers. Explore tenant creation, app registration, flow customization, and account security.
+- [Secure your apps using External ID in an external tenant](../external-id/customers/overview-customers-ciam.md) describes how Microsoft's customer identity and access management (CIAM) solution helps to make apps available to consumers and business customers. Platform feature benefits include enhanced security, compliance, and scalability.
+- In this [Guided project -- Build a sample app to evaluate Microsoft Entra External ID for seamless and secure sign-up and sign-in for consumers](https://learn.microsoft.com/en-us/training/entra-external-identities/), discover how Microsoft Entra External ID can provide secure, seamless sign-in experiences for your consumers and business customers. Explore tenant creation, app registration, flow customization, and account security.
 
 ### Consumer-oriented architecture considerations
 
 #### Account lifecycle
 
-Support deep customization of consumer sign-up and sign-in experiences such as [custom URL domains](../external-id/customers/concept-custom-url-domain), [native authentication](../external-id/customers/concept-native-authentication) for mobile apps, and [custom logic for attribute collection](../identity-platform/custom-extension-attribute-collection).
+Support deep customization of consumer sign-up and sign-in experiences such as [custom URL domains](../external-id/customers/concept-custom-url-domain.md), [native authentication](https://learn.microsoft.com/en-us/entra/external-id/customers/concept-native-authentication) for mobile apps, and [custom logic for attribute collection](../identity-platform/custom-extension-attribute-collection.md).
 
 Use invitations to onboard consumer accounts.
 
@@ -261,7 +261,7 @@ Applications need customized logic to offer collaboration capabilities such as u
 
 #### Role-based resource assignment
 
-Applications can support app roles or groups. [Using role-based access control for apps](../external-id/customers/how-to-use-app-roles-customers) describes how Microsoft Entra External ID allows you to define application roles for your application and assign those roles to users and groups.
+Applications can support app roles or groups. [Using role-based access control for apps](../external-id/customers/how-to-use-app-roles-customers.md) describes how Microsoft Entra External ID allows you to define application roles for your application and assign those roles to users and groups.
 
 Use custom logic or workflows to assign users to roles or groups.
 

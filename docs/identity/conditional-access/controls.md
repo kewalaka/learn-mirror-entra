@@ -43,7 +43,7 @@ Important
 
 Custom controls are deprecated. Adding new custom controls and editing existing custom controls will not be allowed starting September 2026. Full retirement is scheduled for early 2027. Start planning your migration now. For more information, see the [External MFA GA announcement](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/external-mfa-in-microsoft-entra-id-is-now-generally-available/4488926).
 
-For more information, see [Manage external MFA in Microsoft Entra ID](../authentication/how-to-authentication-external-method-manage).
+For more information, see [Manage external MFA in Microsoft Entra ID](../authentication/how-to-authentication-external-method-manage.md).
 
 ## Creating custom controls
 
@@ -66,11 +66,11 @@ Copy the JSON data and paste it into the related textbox. Don't change the JSON 
 
 The option to create a custom control is located in the **Manage** section of the **Conditional Access** page.
 
-![Custom controls interface in Conditional Access](media/controls/custom-controls-conditional-access.png)
+![Custom controls interface in Conditional Access](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/controls/custom-controls-conditional-access.png)
 
 Selecting **New custom control** opens a page with a textbox for the JSON data of your control.
 
-![New custom control](media/controls/new-custom-controls-conditional-access.png)
+![New custom control](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/controls/new-custom-controls-conditional-access.png)
 
 ## Deleting custom controls
 

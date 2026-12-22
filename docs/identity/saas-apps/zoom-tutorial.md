@@ -41,7 +41,7 @@ In this article, you learn how to integrate Zoom with Microsoft Entra ID. When y
 - Enable your users to be automatically signed-in to Zoom with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Zoom is available in the following [national cloud deployments](/en-us/graph/deployments).
+Zoom is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Zoom single sign-on (SSO) enabled subscription.
 
@@ -64,18 +64,18 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - Zoom supports **SP** initiated SSO and
-- Zoom supports [**Automated** user provisioning](zoom-provisioning-tutorial).
+- Zoom supports [**Automated** user provisioning](zoom-provisioning-tutorial.md).
 
 ## Adding Zoom from the gallery
 
 To configure the integration of Zoom into Microsoft Entra ID, you need to add Zoom from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Zoom** in the search box.
 4. Select **Zoom** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Zoom
 
@@ -94,12 +94,12 @@ To configure and test Microsoft Entra SSO with Zoom, perform the following steps
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Zoom** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the edit/pen icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot of Edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot of Edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type a URL using the following pattern: `<companyname>.zoom.us`
@@ -113,14 +113,14 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Sign on URL and Identifier. Contact [Zoom Client support team](https://support.zoom.us/hc/) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot of The Certificate download link.](common/certificatebase64.png)
+    ![Screenshot of The Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Zoom** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Screenshot of Copy configuration URLs.](common/copy-configuration-urls.png)
+    ![Screenshot of Copy configuration URLs.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 Note
 
-To learn how to configure Role in Microsoft Entra ID, see [Configure the role claim issued in the SAML token for enterprise applications](../../identity-platform/enterprise-app-role-management).
+To learn how to configure Role in Microsoft Entra ID, see [Configure the role claim issued in the SAML token for enterprise applications](../../identity-platform/enterprise-app-role-management.md).
 
 Note
 
@@ -128,34 +128,34 @@ Zoom might expect a group claim in the SAML payload. If you have created any gro
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Zoom SSO
 
 1. To automate the configuration within Zoom, you need to install **My Apps Secure Sign-in browser extension** by selecting **Install the extension**.
 
-    ![Screenshot of My apps extension.](common/install-myappssecure-extension.png)
+    ![Screenshot of My apps extension.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/install-myappssecure-extension.png)
 2. After adding extension to the browser, select **Set up Zoom** directs you to the Zoom application. From there, provide the admin credentials to sign into Zoom. The browser extension will automatically configure the application for you and automate steps 3-6.
 
-    ![Screenshot of Setup configuration.](common/setup-sso.png)
+    ![Screenshot of Setup configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/setup-sso.png)
 3. If you want to set up Zoom manually, in a different web browser window, sign in to your Zoom company site as an administrator.
 4. Select the **Single Sign-On** tab.
 
-    ![Screenshot of Single sign-on tab.](media/zoom-tutorial/single-sign-on.png)
+    ![Screenshot of Single sign-on tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zoom-tutorial/single-sign-on.png)
 5. Select the **Security Control** tab, and then go to the **Single Sign-On** settings.
 6. In the Single Sign-On section, perform the following steps:
 
-    ![Screenshot of Single sign-on section.](media/zoom-tutorial/configuration.png)
+    ![Screenshot of Single sign-on section.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zoom-tutorial/configuration.png)
 
     a. In the **Sign-in page URL** textbox, paste the value of **Login URL**..
 
     b. For **Sign-out page URL** value, in the Microsoft Entra admin center, navigate to **Entra ID** &gt; **App registrations** &gt; **Endpoints**.
 
-    ![Screenshot of The Endpoints button.](media/zoom-tutorial/endpoint.png)
+    ![Screenshot of The Endpoints button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zoom-tutorial/endpoint.png)
 
     d. Copy the **SAML-P SIGN-OUT ENDPOINT** and paste it into **Sign-out page URL** textbox.
 
-    ![Screenshot of The Copy End point button.](media/zoom-tutorial/sign-out-endpoint.png)
+    ![Screenshot of The Copy End point button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zoom-tutorial/sign-out-endpoint.png)
 
     e. Open your base-64 encoded certificate in notepad, copy the content of it into your clipboard, and then paste it to the **Identity provider certificate** textbox.
 
@@ -171,7 +171,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
 ### Create Zoom test user
 
-The objective of this section is to create a user called B.Simon in Zoom. Zoom supports automatic user provisioning, which is by default enabled. You can find more details [here](zoom-provisioning-tutorial) on how to configure automatic user provisioning.
+The objective of this section is to create a user called B.Simon in Zoom. Zoom supports automatic user provisioning, which is by default enabled. You can find more details [here](zoom-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 Note
 

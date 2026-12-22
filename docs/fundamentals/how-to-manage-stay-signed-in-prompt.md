@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Manage the 'Stay signed in' prompt in Microsoft Entra ID - Microsoft Entra
 
-The **Stay signed in?** prompt appears after a user successfully signs in. This process is known as **Keep me signed in (KMSI)** and was previously part of the [customize branding](how-to-customize-branding) process.
+The **Stay signed in?** prompt appears after a user successfully signs in. This process is known as **Keep me signed in (KMSI)** and was previously part of the [customize branding](how-to-customize-branding.md) process.
 
 This article covers how the KMSI process works, how to enable it for customers, and how to troubleshoot KMSI issues.
 
@@ -58,7 +58,7 @@ If a user answers **Yes** to the **'Stay signed in?'** prompt, a persistent auth
 
 The following diagram shows the user sign-in flow for a managed tenant and federated tenant using the KMSI prompt. If the user is presented with the **Stay signed in?** prompt and they select 'Yes', the persistent cookie is set.
 
-![Diagram showing the user sign-in flow for a managed vs. federated tenant.](media/how-to-manage-stay-signed-in-prompt/kmsi-workflow.png)
+![Diagram showing the user sign-in flow for a managed vs. federated tenant.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-stay-signed-in-prompt/kmsi-workflow.png)
 
 ## Special considerations
 
@@ -72,11 +72,11 @@ The following diagram shows the user sign-in flow for a managed tenant and feder
 
 The KMSI setting is managed in **User settings**.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../identity/role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator).
 2. Browse to **Entra ID** &gt; **Users** &gt; **User settings**.
 3. Set the **Show keep user signed in** toggle to **Yes**.
 
-    ![Screenshot that shows the User settings page in Microsoft Entra ID with the Show keep user signed in toggle highlighted.](media/how-to-manage-stay-signed-in-prompt/user-settings-page.png)
+    ![Screenshot that shows the User settings page in Microsoft Entra ID with the Show keep user signed in toggle highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-stay-signed-in-prompt/user-settings-page.png)
 
 ## Troubleshoot 'Stay signed in?' issues
 

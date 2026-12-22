@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Debug SAML-based single sign-on to applications - Microsoft Entra ID
 
-In this article, you learn how to find and fix [single sign-on](what-is-single-sign-on) issues for applications in Microsoft Entra ID that use SAML-based single sign-on.
+In this article, you learn how to find and fix [single sign-on](what-is-single-sign-on.md) issues for applications in Microsoft Entra ID that use SAML-based single sign-on.
 
 ## Before you begin
 
@@ -50,14 +50,14 @@ To download and install the My Apps Secure Sign-in Extension, use one of the fol
 
 To test SAML-based single sign-on between Microsoft Entra ID and a target application:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. From the list of enterprise applications, select the application for which you want to test single sign-on, and then from the options on the left, select **Single sign-on**.
 4. On the **Select a single sign-on method** pane, select **SAML**.
 5. To open the SAML-based single sign-on testing experience, go to **Test single sign-on** (step 5). If the **Test** button is greyed out, you need to fill out and save the required attributes first in the **Basic SAML Configuration** section.
 6. In the **Test single sign-on** page, use your corporate credentials to sign in to the target application. You can sign in as the current user or as a different user. If you sign in as a different user, a prompt asks you to authenticate.
 
-    ![Screenshot showing the test SAML SSO page](media/debug-saml-sso-issues/test-single-sign-on.png)
+    ![Screenshot showing the test SAML SSO page](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/debug-saml-sso-issues/test-single-sign-on.png)
 
 If you're able to sign in, the test is successful. In this case, Microsoft Entra ID issued a SAML response token to the application. The application used the SAML token to successfully sign you in.
 
@@ -67,7 +67,7 @@ If you have an error on the company sign-in page or the application's page, use 
 
 When you try to sign in, you might see an error on your company sign-in page that's similar to the following example.
 
-![Example showing an error in the company sign-in page](media/debug-saml-sso-issues/error.png)
+![Example showing an error in the company sign-in page](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/debug-saml-sso-issues/error.png)
 
 To debug this error, you need the error message and the SAML request. The My Apps Secure Sign-in Extension automatically gathers this information and displays resolution guidance on Microsoft Entra ID.
 
@@ -98,7 +98,7 @@ You might sign in successfully and then see an error on the application's page. 
 
 To resolve the error, follow these steps, or watch this [short video about how to use Microsoft Entra ID to troubleshoot SAML SSO](https://www.youtube.com/watch?v=poQCJK0WPUk&amp;list=PLLasX02E8BPBm1xNMRdvP6GtA6otQUqp0&amp;index=8):
 
-1. If the application is in the Microsoft Entra Gallery, verify that you followed all the steps for integrating the application with Microsoft Entra ID. To find the integration instructions for your application, see the [list of SaaS application integration tutorials](../saas-apps/tutorial-list).
+1. If the application is in the Microsoft Entra Gallery, verify that you followed all the steps for integrating the application with Microsoft Entra ID. To find the integration instructions for your application, see the [list of SaaS application integration tutorials](../saas-apps/tutorial-list.md).
 2. Retrieve the SAML response.
 
     - If the My Apps Secure Sign-in extension is installed, from the **Test single sign-on** page, select **download the SAML response**.
@@ -109,6 +109,6 @@ To resolve the error, follow these steps, or watch this [short video about how t
     - Claims issued in the token
     - Certificate used to sign the token.
 
-        For more information on the SAML response, see [Single Sign-on SAML protocol](../../identity-platform/single-sign-on-saml-protocol).
-4. Now that you're done reviewing the SAML response, see [Error on an application's page after signing in](application-sign-in-problem-application-error) for guidance on how to resolve the problem.
+        For more information on the SAML response, see [Single Sign-on SAML protocol](../../identity-platform/single-sign-on-saml-protocol.md).
+4. Now that you're done reviewing the SAML response, see [Error on an application's page after signing in](application-sign-in-problem-application-error.md) for guidance on how to resolve the problem.
 5. If you're still not able to sign in successfully, you can ask the application vendor what is missing from the SAML response.

@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 The following are some frequently asked questions (FAQ) for all things related to self-service password reset.
 
-If you have a general question about Microsoft Entra ID and self-service password reset (SSPR) that's not answered here, you can ask the community for assistance. You can do this on the [Microsoft Q&A question page for Microsoft Entra ID](/en-us/answers/topics/azure-active-directory.html). Members of the community include engineers, product managers, MVPs, and fellow IT professionals.
+If you have a general question about Microsoft Entra ID and self-service password reset (SSPR) that's not answered here, you can ask the community for assistance. You can do this on the [Microsoft Q&A question page for Microsoft Entra ID](https://learn.microsoft.com/en-us/answers/topics/azure-active-directory.html). Members of the community include engineers, product managers, MVPs, and fellow IT professionals.
 
 This FAQ is split into the following sections:
 
@@ -54,7 +54,7 @@ This FAQ is split into the following sections:
 > 
 > Yes. As long as password reset is enabled and they're licensed, users can go to the password reset registration portal (https://aka.ms/ssprsetup) to register their authentication information. Users can also register through the Access Panel (https://myapps.microsoft.com). To register through the Access Panel, they need to select their profile picture, select **Profile**, and then select the **Register for password reset** option.
 > 
-> If you enable [combined registration](concept-registration-mfa-sspr-combined), users can register for both SSPR and Microsoft Entra multifactor authentication at the same time.
+> If you enable [combined registration](concept-registration-mfa-sspr-combined.md), users can register for both SSPR and Microsoft Entra multifactor authentication at the same time.
 
 ### If I enable password reset for a group and then decide to enable it for everyone are my users required re-register?
 
@@ -64,7 +64,7 @@ This FAQ is split into the following sections:
 ### Can I define password reset data on behalf of my users?
 
 > 
-> Yes, you can do so with Microsoft Entra Connect, PowerShell, the [Microsoft Entra admin center](https://entra.microsoft.com), or the [Microsoft 365 admin center](https://admin.microsoft.com). For more information, see [Data used by Microsoft Entra self-service password reset](howto-sspr-authenticationdata).
+> Yes, you can do so with Microsoft Entra Connect, PowerShell, the [Microsoft Entra admin center](https://entra.microsoft.com), or the [Microsoft 365 admin center](https://admin.microsoft.com). For more information, see [Data used by Microsoft Entra self-service password reset](howto-sspr-authenticationdata.md).
 
 ### Can I synchronize data for security questions from on-premises?
 
@@ -74,7 +74,7 @@ This FAQ is split into the following sections:
 ### Can my users register data in such a way that other users can't see this data?
 
 > 
-> Yes. When users register data by using the password reset registration portal, the data is saved into private authentication fields that are visible only to [Privileged Authentication Administrators](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-authentication-administrator) and the user.
+> Yes. When users register data by using the password reset registration portal, the data is saved into private authentication fields that are visible only to [Privileged Authentication Administrators](../role-based-access-control/permissions-reference.md#privileged-authentication-administrator) and the user.
 
 ### Do my users have to be registered before they can use password reset?
 
@@ -84,7 +84,7 @@ This FAQ is split into the following sections:
 ### Can I synchronize or set the authentication phone, authentication email, or alternate authentication phone fields on behalf of my users?
 
 > 
-> The fields that are able to be set by a [Privileged Authentication Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-authentication-administrator) are defined in the article [SSPR Data requirements](howto-sspr-authenticationdata).
+> The fields that are able to be set by a [Privileged Authentication Administrator](../role-based-access-control/permissions-reference.md#privileged-authentication-administrator) are defined in the article [SSPR Data requirements](howto-sspr-authenticationdata.md).
 
 ### How does the registration portal determine which options to show my users?
 
@@ -134,7 +134,7 @@ This FAQ is split into the following sections:
 ### How can I educate my users about where to go to reset their passwords?
 
 > 
-> Try some of the suggestions in our [SSPR deployment](howto-sspr-deployment) article.
+> Try some of the suggestions in our [SSPR deployment](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-sspr-deployment) article.
 
 ### Can I use this page from a mobile device?
 
@@ -189,7 +189,7 @@ This FAQ is split into the following sections:
 ### I configured my policy to require users to use security questions for reset, but the Azure administrators seem to be configured differently.\*\*
 
 > 
-> This is the expected behavior. Microsoft enforces a strong default two-gate password reset policy for any Azure administrator role. This prevents administrators from using security questions. You can find more information about this policy in the [Password policies and restrictions in Microsoft Entra ID](concept-sspr-policy) article.
+> This is the expected behavior. Microsoft enforces a strong default two-gate password reset policy for any Azure administrator role. This prevents administrators from using security questions. You can find more information about this policy in the [Password policies and restrictions in Microsoft Entra ID](concept-sspr-policy.md) article.
 
 ### If a user has registered more than the maximum number of questions required to reset, how are the security questions selected during reset?
 
@@ -204,7 +204,7 @@ This FAQ is split into the following sections:
 ### Can I block users from resetting their password?
 
 > 
-> Yes, if you use a group to enable SSPR, you can remove an individual user from the group that allows users to reset their password. If the user is a [Privileged Authentication Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-authentication-administrator), they can reset their password and this can't be disabled.
+> Yes, if you use a group to enable SSPR, you can remove an individual user from the group that allows users to reset their password. If the user is a [Privileged Authentication Administrator](../role-based-access-control/permissions-reference.md#privileged-authentication-administrator), they can reset their password and this can't be disabled.
 
 ## Password change
 
@@ -216,7 +216,7 @@ This FAQ is split into the following sections:
 ### Can my users be notified in the Office portal when their on-premises password expires?
 
 > 
-> Yes, this is possible today if you use Active Directory Federation Services (AD FS). If you use AD FS, follow the instructions in the [Sending password policy claims with AD FS](/en-us/windows-server/identity/ad-fs/operations/configure-ad-fs-to-send-password-expiry-claims?f=255&amp;MSPPError=-2147217396) article. If you use password hash synchronization, this isn't possible today. We don't sync password policies from on-premises directories, so it's not possible for us to post expiration notifications to cloud experiences. In either case, it's also possible to [notify users whose passwords are about to expire through PowerShell](https://social.technet.microsoft.com/wiki/contents/articles/23313.notify-active-directory-users-about-password-expiry-using-powershell.aspx).
+> Yes, this is possible today if you use Active Directory Federation Services (AD FS). If you use AD FS, follow the instructions in the [Sending password policy claims with AD FS](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configure-ad-fs-to-send-password-expiry-claims?f=255&MSPPError=-2147217396) article. If you use password hash synchronization, this isn't possible today. We don't sync password policies from on-premises directories, so it's not possible for us to post expiration notifications to cloud experiences. In either case, it's also possible to [notify users whose passwords are about to expire through PowerShell](https://social.technet.microsoft.com/wiki/contents/articles/23313.notify-active-directory-users-about-password-expiry-using-powershell.aspx).
 
 ### Can I block users from changing their password?
 
@@ -253,14 +253,14 @@ This FAQ is split into the following sections:
 ### Is there an API to access the password reset or registration reporting data?
 
 > 
-> Yes, you can get this info from the [Authentication Methods Activity report](howto-authentication-methods-activity) or the [API to get password reset activity](/en-us/graph/api/reportroot-list-usercredentialusagedetails). You can also use the [audit logs API](/en-us/graph/api/resources/azure-ad-auditlog-overview) and filter by SSPR events.
+> Yes, you can get this info from the [Authentication Methods Activity report](howto-authentication-methods-activity.md) or the [API to get password reset activity](https://learn.microsoft.com/en-us/graph/api/reportroot-list-usercredentialusagedetails). You can also use the [audit logs API](https://learn.microsoft.com/en-us/graph/api/resources/azure-ad-auditlog-overview) and filter by SSPR events.
 
 ## Password writeback
 
 ### How does password writeback work behind the scenes?
 
 > 
-> See the article [How password writeback works](tutorial-enable-sspr-writeback) for an explanation of what happens when you enable password writeback and how data flows through the system back into your on-premises environment.
+> See the article [How password writeback works](tutorial-enable-sspr-writeback.md) for an explanation of what happens when you enable password writeback and how data flows through the system back into your on-premises environment.
 
 ### How long does password writeback take to work? Is there a synchronization delay like there is with password hash sync?
 
@@ -290,4 +290,4 @@ This FAQ is split into the following sections:
 ### Is password writeback secure? How can I be sure I won't get hacked?
 
 > 
-> Yes, password writeback is secure. To read more about the multiple layers of security implemented by the password writeback service, check out the [Password writeback security](concept-sspr-writeback#password-writeback-security) section in the [Password writeback overview](tutorial-enable-sspr-writeback) article.
+> Yes, password writeback is secure. To read more about the multiple layers of security implemented by the password writeback service, check out the [Password writeback security](concept-sspr-writeback.md#password-writeback-security) section in the [Password writeback overview](tutorial-enable-sspr-writeback.md) article.

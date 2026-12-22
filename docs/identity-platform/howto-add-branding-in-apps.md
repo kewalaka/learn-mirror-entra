@@ -71,11 +71,11 @@ Your app may present separate paths for sign-up and sign-in and the following se
 
 ## Visual guidance for app acquisition
 
-Your “get the app” link must redirect the user to the Microsoft Entra ID grant access (authorize) page, to allow an organization’s administrator to authorize your app to have access to their organization’s data, which is hosted by Microsoft. Details on how to request access are discussed in the [Integrating Applications with Microsoft Entra ID](quickstart-register-app) article.
+Your “get the app” link must redirect the user to the Microsoft Entra ID grant access (authorize) page, to allow an organization’s administrator to authorize your app to have access to their organization’s data, which is hosted by Microsoft. Details on how to request access are discussed in the [Integrating Applications with Microsoft Entra ID](quickstart-register-app.md) article.
 
 After admins consent to your app, they can choose to add it to their users’ Microsoft 365 app launcher experience (accessible from the waffle and from https://www.office.com/). If you want to advertise this capability, you can use terms like “Add this app to your organization” and show a button like the following example:
 
-![Button showing the Microsoft logo and &quot;Add to my organization&quot; text](media/howto-add-branding-in-apps/add-to-my-org.png)
+![Button showing the Microsoft logo and &quot;Add to my organization&quot; text](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-branding-in-apps/add-to-my-org.png)
 
 However, we recommend that you write explanatory text instead of relying on buttons. For example:
 
@@ -86,7 +86,7 @@ To download the official Microsoft logo for use in your app, right-click the one
 
 | Asset | PNG format | SVG format |
 | --- | --- | --- |
-| Microsoft logo | ![Downloadable Microsoft logo in PNG format](media/howto-add-branding-in-apps/ms-symbollockup_mssymbol_19.png) | ![Downloadable Microsoft logo in SVG format](media/howto-add-branding-in-apps/ms-symbollockup_mssymbol_19.svg) |
+| Microsoft logo | ![Downloadable Microsoft logo in PNG format](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-branding-in-apps/ms-symbollockup_mssymbol_19.png) | ![Downloadable Microsoft logo in SVG format](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-branding-in-apps/ms-symbollockup_mssymbol_19.svg) |
 
 ## Visual guidance for sign-in
 
@@ -98,16 +98,16 @@ It’s the association of the Microsoft logo and the “Sign in with Microsoft�
 
 The following diagram shows the Microsoft-recommended redlines when using the assets with your app. The redlines apply to "Sign in with Microsoft" or the shorter "Sign in" version.
 
-![Shows the &quot;Sign in with Microsoft&quot; redlines](media/howto-add-branding-in-apps/sign-in-with-microsoft-redlines.png)
+![Shows the &quot;Sign in with Microsoft&quot; redlines](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-branding-in-apps/sign-in-with-microsoft-redlines.png)
 
 To download the official images for use in your app, right-click the one you want to use and then save it to your computer.
 
 | Asset | PNG format | SVG format |
 | --- | --- | --- |
-| Sign in with Microsoft (dark theme) | ![Downloadable &quot;Sign in with Microsoft&quot; button dark theme PNG](media/howto-add-branding-in-apps/ms-symbollockup_signin_dark.png) | ![Downloadable &quot;Sign in with Microsoft&quot; button dark theme SVG](media/howto-add-branding-in-apps/ms-symbollockup_signin_dark.svg) |
-| Sign in with Microsoft (light theme) | ![Downloadable &quot;Sign in with Microsoft&quot; button light theme PNG](media/howto-add-branding-in-apps/ms-symbollockup_signin_light.png) | ![Downloadable &quot;Sign in with Microsoft&quot; button light theme SVG](media/howto-add-branding-in-apps/ms-symbollockup_signin_light.svg) |
-| Sign in (dark theme) | ![Downloadable &quot;Sign in&quot; short button dark theme PNG](media/howto-add-branding-in-apps/ms-symbollockup_signin_dark_short.png) | ![Downloadable &quot;Sign in&quot; short button dark theme SVG](media/howto-add-branding-in-apps/ms-symbollockup_signin_dark_short.svg) |
-| Sign in (light theme) | ![Downloadable &quot;Sign in&quot; short button light theme PNG](media/howto-add-branding-in-apps/ms-symbollockup_signin_light_short.png) | ![Downloadable &quot;Sign in&quot; short button light theme SVG](media/howto-add-branding-in-apps/ms-symbollockup_signin_light_short.svg) |
+| Sign in with Microsoft (dark theme) | ![Downloadable &quot;Sign in with Microsoft&quot; button dark theme PNG](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-branding-in-apps/ms-symbollockup_signin_dark.png) | ![Downloadable &quot;Sign in with Microsoft&quot; button dark theme SVG](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-branding-in-apps/ms-symbollockup_signin_dark.svg) |
+| Sign in with Microsoft (light theme) | ![Downloadable &quot;Sign in with Microsoft&quot; button light theme PNG](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-branding-in-apps/ms-symbollockup_signin_light.png) | ![Downloadable &quot;Sign in with Microsoft&quot; button light theme SVG](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-branding-in-apps/ms-symbollockup_signin_light.svg) |
+| Sign in (dark theme) | ![Downloadable &quot;Sign in&quot; short button dark theme PNG](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-branding-in-apps/ms-symbollockup_signin_dark_short.png) | ![Downloadable &quot;Sign in&quot; short button dark theme SVG](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-branding-in-apps/ms-symbollockup_signin_dark_short.svg) |
+| Sign in (light theme) | ![Downloadable &quot;Sign in&quot; short button light theme PNG](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-branding-in-apps/ms-symbollockup_signin_light_short.png) | ![Downloadable &quot;Sign in&quot; short button light theme SVG](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-branding-in-apps/ms-symbollockup_signin_light_short.svg) |
 
 ## Localized terminology and UI strings
 

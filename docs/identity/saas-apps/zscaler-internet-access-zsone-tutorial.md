@@ -41,7 +41,7 @@ In this article, you learn how to integrate Zscaler Internet Access ZSOne with M
 - Enable your users to be automatically signed-in to Zscaler Internet Access ZSOne with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Zscaler Internet Access ZSOne is available in the following [national cloud deployments](/en-us/graph/deployments).
+Zscaler Internet Access ZSOne is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 - Zscaler Internet Access ZSOne supports **SP** initiated SSO.
 - Zscaler Internet Access ZSOne supports **Just In Time** user provisioning.
-- Zscaler Internet Access ZSOne supports [Automated user provisioning](zscaler-one-provisioning-tutorial).
+- Zscaler Internet Access ZSOne supports [Automated user provisioning](zscaler-one-provisioning-tutorial.md).
 
 Note
 
@@ -70,12 +70,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Zscaler Internet Access ZSOne into Microsoft Entra ID, you need to add Zscaler Internet Access ZSOne from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Zscaler Internet Access ZSOne** in the search box.
 4. Select **Zscaler Internet Access ZSOne** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Zscaler Internet Access ZSOne
 
@@ -94,12 +94,12 @@ To configure and test Microsoft Entra SSO with Zscaler Internet Access ZSOne, pe
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Zscaler Internet Access ZSOne** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following step:
 
     a. In the **Sign-on URL** textbox, type the URL used by your users to sign-on to your Zscaler Internet Access ZSOne application.
@@ -109,7 +109,7 @@ Follow these steps to enable Microsoft Entra SSO.
     You update the value with the actual Sign-On URL. Contact [Zscaler Internet Access ZSOne Client support team](https://www.zscaler.com/company/contact) to get the value. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. Your Zscaler Internet Access ZSOne application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes. Select **Edit** icon to open **User Attributes** dialog.
 
-    ![Screenshot shows User Attributes with the Edit icon selected.](common/edit-attribute.png)
+    ![Screenshot shows User Attributes with the Edit icon selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 7. In addition to above, Zscaler Internet Access ZSOne application expects few more attributes to be passed back in SAML response. In the **User Claims** section on the **User Attributes** dialog, perform the following steps to add SAML token attribute as shown in the below table:
 
     | Name | Source Attribute |
@@ -130,19 +130,19 @@ Follow these steps to enable Microsoft Entra SSO.
 
     Note
 
-    Please select [here](../../identity-platform/howto-add-app-roles-in-apps#app-roles-ui) to know how to configure Role in Microsoft Entra ID.
+    Please select [here](../../identity-platform/howto-add-app-roles-in-apps.md#app-roles-ui) to know how to configure Role in Microsoft Entra ID.
 8. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 9. On the **Set up Zscaler Internet Access ZSOne** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -156,7 +156,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to Zscaler Internet Access ZSOne.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Zscaler Internet Access ZSOne**.
 3. In the app's overview page, find the **Manage** section and select **Users and groups**.
 4. Select **Add user**, then select **Users and groups** in the **Add Assignment** dialog.
@@ -169,14 +169,14 @@ In this section, you enable B.Simon to use single sign-on by granting access to 
 1. In a different web browser window, sign in to your Zscaler Internet Access ZSOne company site as an administrator
 2. Go to **Administration &gt; Authentication &gt; Authentication Settings** and perform the following steps:
 
-    ![Screenshot shows the Zscaler One site with steps as described.](media/zscaler-one-tutorial/settings.png)
+    ![Screenshot shows the Zscaler One site with steps as described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-one-tutorial/settings.png)
 
     a. Under Authentication Type, choose **SAML**.
 
     b. Select **Configure SAML**.
 3. On the **Edit SAML** window, perform the following steps: and select Save.
 
-    ![Manage Users &amp; Authentication](media/zscaler-one-tutorial/users.png)
+    ![Manage Users &amp; Authentication](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-one-tutorial/users.png)
 
     a. In the **SAML Portal URL** textbox, Paste the **Login URL**..
 
@@ -195,7 +195,7 @@ In this section, you enable B.Simon to use single sign-on by granting access to 
     h. Select **Save**.
 4. On the **Configure User Authentication** dialog page, perform the following steps:
 
-    ![Screenshot shows the Configure User Authentication dialog box with Activate selected.](media/zscaler-one-tutorial/authentication.png)
+    ![Screenshot shows the Configure User Authentication dialog box with Activate selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-one-tutorial/authentication.png)
 
     a. However over the **Activation** menu near the bottom left.
 
@@ -208,14 +208,14 @@ In this section, you enable B.Simon to use single sign-on by granting access to 
 1. Start **Internet Explorer**.
 2. Select **Internet options** from the **Tools** menu for open the **Internet Options** dialog.
 
-    ![Internet Options](media/zscaler-one-tutorial/connection.png)
+    ![Internet Options](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-one-tutorial/connection.png)
 3. Select the **Connections** tab.
 
-    ![Connections](media/zscaler-one-tutorial/configuration.png)
+    ![Connections](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-one-tutorial/configuration.png)
 4. Select **LAN settings** to open the **LAN Settings** dialog.
 5. In the Proxy server section, perform the following steps:
 
-    ![Proxy server](media/zscaler-one-tutorial/server.png)
+    ![Proxy server](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-one-tutorial/server.png)
 
     a. Select **Use a proxy server for your LAN**.
 
@@ -238,7 +238,7 @@ If you need to create a user manually, contact [Zscaler Internet Access ZSOne su
 
 Note
 
-Zscaler Internet Access ZSOne also supports automatic user provisioning, you can find more details [here](zscaler-one-provisioning-tutorial) on how to configure automatic user provisioning.
+Zscaler Internet Access ZSOne also supports automatic user provisioning, you can find more details [here](zscaler-one-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 

@@ -52,7 +52,7 @@ PIM enables you to allow a specific set of actions at a particular scope. Key fe
 - Conduct **access reviews** to ensure users still need roles
 - Download **audit history** for internal or external audit
 
-To gain the most from this deployment plan, it’s important that you get a complete overview of [What is Privileged Identity Management](pim-configure).
+To gain the most from this deployment plan, it’s important that you get a complete overview of [What is Privileged Identity Management](pim-configure.md).
 
 ## Understand PIM
 
@@ -77,7 +77,7 @@ You can't assign service principals as eligible to Microsoft Entra roles, Azure 
 
 ### Principle of least privilege
 
-You assign users the role with the [least privileges necessary to perform their tasks](../../identity/role-based-access-control/delegate-by-task). This practice minimizes the number of Global Administrators and instead uses specific administrator roles for certain scenarios.
+You assign users the role with the [least privileges necessary to perform their tasks](../../identity/role-based-access-control/delegate-by-task.md). This practice minimizes the number of Global Administrators and instead uses specific administrator roles for certain scenarios.
 
 Note
 
@@ -96,17 +96,17 @@ You can also set a start and end time for each type of assignment. This addition
 
 In case the role expires, you can **extend** or **renew** these assignments.
 
-Keep zero permanently active assignments for roles other than your [emergency access accounts](../../identity/role-based-access-control/security-emergency-access).
+Keep zero permanently active assignments for roles other than your [emergency access accounts](../../identity/role-based-access-control/security-emergency-access.md).
 
-Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out. These accounts should be created following the [emergency access account recommendations](/en-us/entra/identity/role-based-access-control/security-emergency-access).
+Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](../../identity/role-based-access-control/permissions-reference.md#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out. These accounts should be created following the [emergency access account recommendations](../../identity/role-based-access-control/security-emergency-access.md).
 
 ## Plan the project
 
-When technology projects fail, it’s typically because of mismatched expectations on impact, outcomes, and responsibilities. To avoid these pitfalls, [ensure that you’re engaging the right stakeholders](../../architecture/deployment-plans) and that stakeholder roles in the project are well understood.
+When technology projects fail, it’s typically because of mismatched expectations on impact, outcomes, and responsibilities. To avoid these pitfalls, [ensure that you’re engaging the right stakeholders](../../architecture/deployment-plans.md) and that stakeholder roles in the project are well understood.
 
 ### Plan a pilot
 
-At each stage of your deployment ensure that you're evaluating that the results are as expected. See [best practices for a pilot](../../architecture/deployment-plans#best-practices-for-a-pilot).
+At each stage of your deployment ensure that you're evaluating that the results are as expected. See [best practices for a pilot](../../architecture/deployment-plans.md#best-practices-for-a-pilot).
 
 - Start with a small set of users (pilot group) and verify that PIM behaves as expected.
 - Verify whether all the configuration you set up for the roles or PIM for Groups are working correctly.
@@ -156,7 +156,7 @@ Follow these tasks to prepare PIM to manage Microsoft Entra roles.
 
 List who has privileged roles in your organization. Review the users assigned, identify administrators who no longer need the role, and remove them from their assignments.
 
-You can use [Microsoft Entra roles access reviews](pim-create-roles-and-resource-roles-review) to automate the discovery, review, and approval or removal of assignments.
+You can use [Microsoft Entra roles access reviews](pim-create-roles-and-resource-roles-review.md) to automate the discovery, review, and approval or removal of assignments.
 
 ### Determine roles to be managed by PIM
 
@@ -164,11 +164,11 @@ Prioritize protecting Microsoft Entra roles that have the most permissions. It�
 
 First, ensure that all Global Administrator and Security Administrator roles are managed using PIM because they’re the users who can do the most harm when compromised. Then consider more roles that should be managed that could be vulnerable to attack.
 
-You can use the Privileged label to identify roles with high privileges that you can manage with PIM. Privileged label is present on [**Roles and Administrator**](../../identity/role-based-access-control/privileged-roles-permissions?tabs=admin-center) in Microsoft Entra admin center. See the article, [Microsoft Entra built-in roles](../../identity/role-based-access-control/permissions-reference) to learn more.
+You can use the Privileged label to identify roles with high privileges that you can manage with PIM. Privileged label is present on [**Roles and Administrator**](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/privileged-roles-permissions?tabs=admin-center) in Microsoft Entra admin center. See the article, [Microsoft Entra built-in roles](../../identity/role-based-access-control/permissions-reference.md) to learn more.
 
 ### Configure PIM settings for Microsoft Entra roles
 
-[Draft and configure your PIM settings](pim-how-to-change-default-settings) for every privileged Microsoft Entra role that your organization uses.
+[Draft and configure your PIM settings](pim-how-to-change-default-settings.md) for every privileged Microsoft Entra role that your organization uses.
 
 The following table shows example settings:
 
@@ -184,30 +184,30 @@ For Microsoft Entra roles in PIM, only a user who is in the Privileged Role Admi
 
 Follow the instructions in each of the following steps:
 
-1. [Give eligible assignments](pim-how-to-add-role-to-user).
-2. [Allow eligible users to activate their Microsoft Entra role just-in-time](pim-how-to-activate-role).
+1. [Give eligible assignments](pim-how-to-add-role-to-user.md).
+2. [Allow eligible users to activate their Microsoft Entra role just-in-time](pim-how-to-activate-role.md).
 
-When role nears its expiration, use [PIM to extend or renew the roles](pim-resource-roles-renew-extend). Both user-initiated actions require an approval from a Global Administrator or Privileged Role Administrator.
+When role nears its expiration, use [PIM to extend or renew the roles](pim-resource-roles-renew-extend.md). Both user-initiated actions require an approval from a Global Administrator or Privileged Role Administrator.
 
-When these important events occur in Microsoft Entra roles, PIM [sends email notifications and weekly digest emails](pim-email-notifications) to privilege administrators depending on the role, event, and notification settings. These emails might also include links to relevant tasks, such as activating or renewing a role.
+When these important events occur in Microsoft Entra roles, PIM [sends email notifications and weekly digest emails](pim-email-notifications.md) to privilege administrators depending on the role, event, and notification settings. These emails might also include links to relevant tasks, such as activating or renewing a role.
 
 Note
 
-You can also perform these PIM tasks [using the Microsoft Graph APIs for Microsoft Entra roles](pim-apis).
+You can also perform these PIM tasks [using the Microsoft Graph APIs for Microsoft Entra roles](pim-apis.md).
 
 ### Approve or deny PIM activation requests
 
-A delegated approver receives an email notification when a request is pending for approval. Follow these steps to [approve or deny requests to activate an Azure resource role](pim-resource-roles-approval-workflow).
+A delegated approver receives an email notification when a request is pending for approval. Follow these steps to [approve or deny requests to activate an Azure resource role](pim-resource-roles-approval-workflow.md).
 
 ### View audit history for Microsoft Entra roles
 
-[View audit history for all role assignments and activations](pim-how-to-use-audit-log) within past 30 days for Microsoft Entra roles. You can access the audit logs if you're a Global Administrator or a Privileged Role Administrator.
+[View audit history for all role assignments and activations](pim-how-to-use-audit-log.md) within past 30 days for Microsoft Entra roles. You can access the audit logs if you're a Global Administrator or a Privileged Role Administrator.
 
 Have at least one administrator read through all audit events on a weekly basis and export your audit events on a monthly basis.
 
 ### Security alerts for Microsoft Entra roles
 
-[Configure security alerts for Microsoft Entra roles](pim-how-to-configure-security-alerts) to trigger an alert in the event of suspicious and unsafe activity.
+[Configure security alerts for Microsoft Entra roles](pim-how-to-configure-security-alerts.md) to trigger an alert in the event of suspicious and unsafe activity.
 
 ## Plan and implement PIM for Azure Resource roles
 
@@ -217,13 +217,13 @@ Follow these tasks to prepare PIM to manage Azure resource roles.
 
 Minimize Owner and User Access Administrator assignments attached to each subscription or resource and remove unnecessary assignments.
 
-As a Global Administrator you can [elevate access to manage all Azure subscriptions](/en-us/azure/role-based-access-control/elevate-access-global-admin). You can then find each subscription owner and work with them to remove unnecessary assignments within their subscriptions.
+As a Global Administrator you can [elevate access to manage all Azure subscriptions](https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin). You can then find each subscription owner and work with them to remove unnecessary assignments within their subscriptions.
 
-Use [access reviews for Azure resources](pim-create-roles-and-resource-roles-review) to audit and remove unnecessary role assignments.
+Use [access reviews for Azure resources](pim-create-roles-and-resource-roles-review.md) to audit and remove unnecessary role assignments.
 
 ### Determine roles to be managed by PIM
 
-When deciding which role assignments should be managed using PIM for Azure resource, you must first identify the [management groups](/en-us/azure/governance/management-groups/overview), subscriptions, resource groups, and resources that are most vital for your organization. Consider using management groups to organize all their resources within their organization.
+When deciding which role assignments should be managed using PIM for Azure resource, you must first identify the [management groups](https://learn.microsoft.com/en-us/azure/governance/management-groups/overview), subscriptions, resource groups, and resources that are most vital for your organization. Consider using management groups to organize all their resources within their organization.
 
 Manage all Subscription Owner and User Access Administrator roles using PIM.
 
@@ -235,7 +235,7 @@ For subscriptions or resources that aren’t as critical, you won’t need to se
 
 ### Configure PIM settings for Azure Resource roles
 
-[Draft and configure settings](pim-resource-roles-configure-role-settings) for the Azure Resource roles that you’ve planned to protect with PIM.
+[Draft and configure settings](pim-resource-roles-configure-role-settings.md) for the Azure Resource roles that you’ve planned to protect with PIM.
 
 The following table shows example settings:
 
@@ -250,28 +250,28 @@ For Azure resource roles in PIM, only an owner or User Access Administrator can 
 
 Follow the instructions in the links below:
 
-1. [Give eligible assignments](pim-resource-roles-assign-roles).
-2. [Allow eligible users to activate their Azure roles just-in-time](pim-resource-roles-activate-your-roles).
+1. [Give eligible assignments](pim-resource-roles-assign-roles.md).
+2. [Allow eligible users to activate their Azure roles just-in-time](pim-resource-roles-activate-your-roles.md).
 
-When privileged role assignment nears its expiration, [use PIM to extend or renew the roles](pim-resource-roles-renew-extend). Both user-initiated actions require an approval from the resource owner or User Access Administrator.
+When privileged role assignment nears its expiration, [use PIM to extend or renew the roles](pim-resource-roles-renew-extend.md). Both user-initiated actions require an approval from the resource owner or User Access Administrator.
 
-When these important events occur in Azure resource roles, PIM sends [email notifications](pim-email-notifications) to Owners and Users Access Administrators. These emails might also include links to relevant tasks, such as activating or renewing a role.
+When these important events occur in Azure resource roles, PIM sends [email notifications](pim-email-notifications.md) to Owners and Users Access Administrators. These emails might also include links to relevant tasks, such as activating or renewing a role.
 
 Note
 
-You can also perform these PIM tasks [using the Microsoft Azure Resource Manager APIs for Azure resource roles](pim-apis).
+You can also perform these PIM tasks [using the Microsoft Azure Resource Manager APIs for Azure resource roles](pim-apis.md).
 
 ### Approve or deny PIM activation requests
 
-[Approve or deny activation requests for Microsoft Entra role](pim-approval-workflow)- A delegated approver receives an email notification when a request is pending for approval.
+[Approve or deny activation requests for Microsoft Entra role](pim-approval-workflow.md)- A delegated approver receives an email notification when a request is pending for approval.
 
 ### View audit history for Azure Resource roles
 
-[View audit history for all assignments and activations](azure-pim-resource-rbac) within past 30 days for Azure resource roles.
+[View audit history for all assignments and activations](azure-pim-resource-rbac.md) within past 30 days for Azure resource roles.
 
 ### Security alerts for Azure Resource roles
 
-[Configure security alerts for the Azure resource roles](pim-resource-roles-configure-alerts) that triggers an alert when there's suspicious and unsafe activity.
+[Configure security alerts for the Azure resource roles](pim-resource-roles-configure-alerts.md) that triggers an alert when there's suspicious and unsafe activity.
 
 ## Plan and implement PIM for PIM for Groups
 
@@ -281,13 +281,13 @@ Follow these tasks to prepare PIM to manage PIM for Groups.
 
 Someone could have five or six eligible assignments to Microsoft Entra roles through PIM. They have to activate each role individually, which can reduce productivity. Worse still, they can also have tens or hundreds of Azure resources assigned to them, which aggravates the problem.
 
-In this case, you should use PIM for Groups. Create a PIM for Groups and grant it permanent active access to multiple roles. See [Privileged Identity Management (PIM) for Groups (preview)](concept-pim-for-groups).
+In this case, you should use PIM for Groups. Create a PIM for Groups and grant it permanent active access to multiple roles. See [Privileged Identity Management (PIM) for Groups (preview)](concept-pim-for-groups.md).
 
-To manage a Microsoft Entra role-assignable group as a PIM for Groups, you must [bring it under management in PIM](groups-discover-groups).
+To manage a Microsoft Entra role-assignable group as a PIM for Groups, you must [bring it under management in PIM](groups-discover-groups.md).
 
 ### Configure PIM settings for PIM for Groups
 
-[Draft and configure settings](groups-role-settings) for the PIM for Groups that you plan to protect with PIM.
+[Draft and configure settings](groups-role-settings.md) for the PIM for Groups that you plan to protect with PIM.
 
 The following table shows example settings:
 
@@ -298,22 +298,22 @@ The following table shows example settings:
 
 ### Assign eligibility for PIM for Groups
 
-You can [assign eligibility to members or owners of PIM for Groups.](groups-assign-member-owner) With just one activation, they have access to all linked resources.
+You can [assign eligibility to members or owners of PIM for Groups.](groups-assign-member-owner.md) With just one activation, they have access to all linked resources.
 
 Note
 
 You can assign the group to one or more Microsoft Entra ID and Azure resource roles in the same way as you assign roles to users. A maximum of 500 role-assignable groups can be created in a single Microsoft Entra organization (tenant).
 
-![Diagram of assign eligibility for PIM for Groups.](media/pim-deployment-plan/pim-for-groups.png)
+![Diagram of assign eligibility for PIM for Groups.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-deployment-plan/pim-for-groups.png)
 
-When group assignment nears its expiration, use [PIM to extend or renew the group assignment](groups-renew-extend). This operation requires group owner approval.
+When group assignment nears its expiration, use [PIM to extend or renew the group assignment](groups-renew-extend.md). This operation requires group owner approval.
 
 ### Approve or deny PIM activation request
 
 Configure PIM for Groups members and owners to require approval for activation and choose users or groups from your Microsoft Entra organization as delegated approvers. We recommend selecting two or more approvers for each group to reduce workload for the Privileged Role Administrator.
 
-[Approve or deny role activation requests for PIM for Groups](groups-approval-workflow). Delegated approvers receive email notifications when a request is awaiting approval.
+[Approve or deny role activation requests for PIM for Groups](groups-approval-workflow.md). Delegated approvers receive email notifications when a request is awaiting approval.
 
 ### View audit history for PIM for Groups
 
-[View audit history for all assignments and activations](groups-audit) within past 30 days for PIM for Groups.
+[View audit history for all assignments and activations](groups-audit.md) within past 30 days for PIM for Groups.

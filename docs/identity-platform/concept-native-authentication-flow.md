@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Native authentication flow concepts - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 **Authentication approach:** Embedded native authentication.
 
@@ -45,13 +45,13 @@ The native authentication flow is a response-driven transaction. Microsoft Entra
 
 The initial authorization challenge request contains the application ID, requested scopes, and optional claims. If authentication is required, its `401 InsufficientAuthorization` response contains a continuation token and journey links. This response is an invitation to interact, not a failed password check.
 
-Use the configured service authority consistently for authorization, native interactions, and token exchange. The Native Authentication API V2 requires a tenant-verified custom domain for browser-based apps, such as SPAs, but not for non-browser clients, such as iOS and Android apps using native HTTP transports. The examples use a custom domain and tenant GUID. See [Operations and authority](reference-native-authentication#operations-and-authority).
+Use the configured service authority consistently for authorization, native interactions, and token exchange. The Native Authentication API V2 requires a tenant-verified custom domain for browser-based apps, such as SPAs, but not for non-browser clients, such as iOS and Android apps using native HTTP transports. The examples use a custom domain and tenant GUID. See [Operations and authority](reference-native-authentication.md#operations-and-authority).
 
 Sign-in, sign-up, and password reset all return to authorization when the service returns `state: continue`. Your application posts the latest continuation token to the returned `continue` link. It then exchanges the resulting authorization code at the token endpoint.
 
 After password verification, account creation, or a password update, the app handles any remaining policy requirements and resumes authorization before requesting tokens.
 
-These authorization boundaries describe Embedded native authentication. BYO UX uses the shared native interaction operations between its browser handoff and returned finish link. Its self-hosted page doesn't start or resume `/authorize-challenge`; the relying application completes the original browser authorization flow. See [Choose an authentication approach](../external-id/customers/concept-choose-authentication-approach#when-to-use-bring-your-own-ux).
+These authorization boundaries describe Embedded native authentication. BYO UX uses the shared native interaction operations between its browser handoff and returned finish link. Its self-hosted page doesn't start or resume `/authorize-challenge`; the relying application completes the original browser authorization flow. See [Choose an authentication approach](../external-id/customers/concept-choose-authentication-approach.md#when-to-use-bring-your-own-ux).
 
 | Boundary | Request or response |
 | --- | --- |
@@ -107,13 +107,13 @@ A method resource describes an available authentication method. Its `type`, mask
 
 The `challenge` and `verify` links operate on available methods. Registering a method is a separate policy-driven interaction with its own action and request contract. Profile attribute collection has a separate contract too.
 
-Inline method registration uses `enroll` and `activate` actions. Phone enrollment advertises `type: phone` with `channels: ["sms"]`; email enrollment uses `type: email`. Activation submits the code in the root `otp` field to the `activate` link, not a credential's `verify` link. Registration can satisfy an MFA requirement, so another challenge isn't guaranteed. See [Authentication-method enrollment](reference-native-authentication#authentication-method-enrollment).
+Inline method registration uses `enroll` and `activate` actions. Phone enrollment advertises `type: phone` with `channels: ["sms"]`; email enrollment uses `type: email`. Activation submits the code in the root `otp` field to the `activate` link, not a credential's `verify` link. Registration can satisfy an MFA requirement, so another challenge isn't guaranteed. See [Authentication-method enrollment](reference-native-authentication.md#authentication-method-enrollment).
 
 ## Policy and attribute interactions
 
 The user flow determines the email sign-up method and requested attributes. Email-with-password sign-up collects a password attribute. Email one-time passcode sign-up creates a passwordless account and doesn't collect a password.
 
-Attribute descriptors can contain labels, input types, `validation.validationRegEx`, and initial values. Use each exact `attributeId` as a submission key. Page-grouping metadata isn't required to render the form. Server validation remains authoritative. See [Native authentication user attributes](concept-native-authentication-user-attributes).
+Attribute descriptors can contain labels, input types, `validation.validationRegEx`, and initial values. Use each exact `attributeId` as a submission key. Page-grouping metadata isn't required to render the form. Server validation remains authoritative. See [Native authentication user attributes](concept-native-authentication-user-attributes.md).
 
 MFA through system policies is supported. After sign-up or password reset, MFA and Conditional Access can require more interactions before authorization completes. Your app continues handling responses instead of maintaining a separate "already signed in" path that skips these requirements.
 
@@ -125,4 +125,4 @@ Ignore unknown optional properties and link relations. In contrast, an unknown r
 
 An OAuth error with `invalid_grant` and `web_redirect_required`, or a native response with `state: redirect`, signals that the native transaction can't continue. Neither response establishes a resumable browser handoff. Offer a separately configured browser sign-in or a clear failure. Keep the native continuation token within the native transaction.
 
-Federation, TOTP, passkeys, phone first-factor authentication, later-operation step-up, and profile or credential-management interoperability aren't supported through this native contract. See the [support matrices](../external-id/customers/concept-supported-features-customers#methods-and-journeys-by-approach).
+Federation, TOTP, passkeys, phone first-factor authentication, later-operation step-up, and profile or credential-management interoperability aren't supported through this native contract. See the [support matrices](../external-id/customers/concept-supported-features-customers.md#methods-and-journeys-by-approach).

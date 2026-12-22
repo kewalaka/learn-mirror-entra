@@ -95,7 +95,7 @@ SMS and voice delivery can be affected by factors outside Microsoft Entra ID, in
 
 ### What should I do if one of my users can't get in to their account?
 
-You can reset the user's account by making them to go through the registration process again. Learn more about [managing user and device settings with Microsoft Entra multifactor authentication in the cloud](howto-mfa-userdevicesettings).
+You can reset the user's account by making them to go through the registration process again. Learn more about [managing user and device settings with Microsoft Entra multifactor authentication in the cloud](howto-mfa-userdevicesettings.md).
 
 ### My users say that sometimes they don't receive the text message or the verification times out.
 

@@ -47,7 +47,7 @@ To configure Microsoft Entra integration with UserEcho, you need the following i
 
 - A Microsoft Entra subscription. If you don't have a Microsoft Entra environment, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - UserEcho single sign-on enabled subscription.
-- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference).
+- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference.md).
 
 ## Scenario description
 
@@ -59,12 +59,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of UserEcho into Microsoft Entra ID, you need to add UserEcho from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **UserEcho** in the search box.
 4. Select **UserEcho** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for UserEcho
 
@@ -83,12 +83,12 @@ To configure and test Microsoft Entra SSO with UserEcho, perform the following s
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **UserEcho** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows to edit Basic S A M L Configuration.](common/edit-urls.png)
+    ![Screenshot shows to edit Basic S A M L Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type a URL using the following pattern: `https://<companyname>.userecho.com/saml/metadata/`
@@ -100,30 +100,30 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier and Sign on URL. Contact [UserEcho Client support team](https://feedback.userecho.com/) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/certificatebase64.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up UserEcho** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Screenshot shows to copy configuration appropriate U R L.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration appropriate U R L.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure UserEcho SSO
 
 1. In another browser window, sign on to your UserEcho company site as an administrator.
 2. In the toolbar on the top, select your user name to expand the menu, and then select **Setup**.
 
-    ![Screenshot shows Setup selected from the UserEcho site.](media/userecho-tutorial/profile.png)
+    ![Screenshot shows Setup selected from the UserEcho site.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/userecho-tutorial/profile.png)
 3. Select **Integrations**.
 
-    ![Screenshot shows Integrations selected from the Settings menu.](media/userecho-tutorial/menu.png)
+    ![Screenshot shows Integrations selected from the Settings menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/userecho-tutorial/menu.png)
 4. Select **Website**, and then select **Single sign-on (SAML2)**.
 
-    ![Screenshot shows Single sign-on SAML2 selected from the Integrations menu.](media/userecho-tutorial/website.png)
+    ![Screenshot shows Single sign-on SAML2 selected from the Integrations menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/userecho-tutorial/website.png)
 5. On the **Single sign-on (SAML)** page, perform the following steps:
 
-    ![Screenshot shows the Single Sign-on SAML page where you can enter the values described.](media/userecho-tutorial/values.png)
+    ![Screenshot shows the Single Sign-on SAML page where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/userecho-tutorial/values.png)
 
     a. As **SAML-enabled**, select **Yes**.
 
@@ -144,19 +144,19 @@ The objective of this section is to create a user called Britta Simon in UserEch
 1. Sign-on to your UserEcho company site as an administrator.
 2. In the toolbar on the top, select your user name to expand the menu, and then select **Setup**.
 
-    ![Screenshot shows Setup selected from the UserEcho site.](media/userecho-tutorial/profile.png)
+    ![Screenshot shows Setup selected from the UserEcho site.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/userecho-tutorial/profile.png)
 3. Select **Users**, to expand the **Users** section.
 
-    ![Screenshot shows Users selected from the Settings menu.](media/userecho-tutorial/user.png)
+    ![Screenshot shows Users selected from the Settings menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/userecho-tutorial/user.png)
 4. Select **Users**.
 
-    ![Screenshot shows Users selected button.](media/userecho-tutorial/new-user.png)
+    ![Screenshot shows Users selected button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/userecho-tutorial/new-user.png)
 5. Select **Invite a new user**.
 
-    ![Screenshot shows the Invite a new user control.](media/userecho-tutorial/control.png)
+    ![Screenshot shows the Invite a new user control.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/userecho-tutorial/control.png)
 6. On the **Invite a new user** dialog, perform the following steps:
 
-    ![Screenshot shows the Invite a new user dialog box where you can enter user information.](media/userecho-tutorial/name.png)
+    ![Screenshot shows the Invite a new user dialog box where you can enter user information.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/userecho-tutorial/name.png)
 
     a. In the **Name** textbox, type name of the user like Britta Simon.
 
@@ -170,4 +170,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, this option redirects to UserEcho Sign-on URL where you can initiate the login flow.
 - Go to UserEcho Sign-on URL directly and initiate the login flow from there.
-- You can use Microsoft My Apps. When you select the UserEcho tile in the My Apps, this option redirects to UserEcho Sign-on URL. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+- You can use Microsoft My Apps. When you select the UserEcho tile in the My Apps, this option redirects to UserEcho Sign-on URL. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

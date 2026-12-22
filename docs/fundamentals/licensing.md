@@ -41,7 +41,7 @@ This article discusses licensing options for the Microsoft Entra product family.
 
 Note
 
-If you're troubleshooting licensing assignment issues, review [Manage group-based licensing errors](/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&amp;preserve-view=true#manage-group-based-licensing-errors).
+If you're troubleshooting licensing assignment issues, review [Manage group-based licensing errors](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&preserve-view=true#manage-group-based-licensing-errors).
 
 ## Microsoft Entra licensing options
 
@@ -81,7 +81,7 @@ Entra ID P2 is also included in Microsoft Defender Suite for Microsoft 365 Busin
 
 Important
 
-User and group license assignments are managed through the Microsoft 365 Admin Center. For more information on how to assign or unassign licenses to users and groups, see this article: - [Assign or unassign licenses for users in the Microsoft 365 admin center](/en-us/microsoft-365/admin/manage/assign-licenses-to-users)
+User and group license assignments are managed through the Microsoft 365 Admin Center. For more information on how to assign or unassign licenses to users and groups, see this article: - [Assign or unassign licenses for users in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/assign-licenses-to-users)
 
 ## App provisioning
 
@@ -118,11 +118,11 @@ Microsoft 365 E7 includes the Microsoft Entra Suite, which provides all Microsof
 
 Review the licensing requirements for each capability in your identity verification journey:
 
-- [Authentication](licensing#authentication) for authentication methods and account recovery.
-- [Conditional Access](licensing#microsoft-entra-conditional-access) for policies that require identity verification.
-- [Microsoft Entra ID Protection](licensing#microsoft-entra-id-protection) for risk-based policies and remediation.
-- [Microsoft Entra ID Governance](licensing#microsoft-entra-id-governance) for Lifecycle Workflows and entitlement management.
-- [Microsoft Entra Verified ID](licensing#microsoft-entra-verified-id) for credential issuance, verification, and Face Check.
+- [Authentication](licensing.md#authentication) for authentication methods and account recovery.
+- [Conditional Access](licensing.md#microsoft-entra-conditional-access) for policies that require identity verification.
+- [Microsoft Entra ID Protection](licensing.md#microsoft-entra-id-protection) for risk-based policies and remediation.
+- [Microsoft Entra ID Governance](licensing.md#microsoft-entra-id-governance) for Lifecycle Workflows and entitlement management.
+- [Microsoft Entra Verified ID](licensing.md#microsoft-entra-verified-id) for credential issuance, verification, and Face Check.
 
 ### Features by license
 
@@ -148,13 +148,13 @@ The following table shows identity verification features by license. A check mar
 
 ## Managed identities
 
-There are no licensing requirements for using Managed identities for Azure resources. Managed identities for Azure resources provide an automatically managed identity for applications to use when connecting to resources that support Microsoft Entra authentication. One of the benefits of using managed identities is that you don't need to manage credentials, and they can be used at no extra cost. For more information, see [What is managed identities for Azure resources?](../identity/managed-identities-azure-resources/overview).
+There are no licensing requirements for using Managed identities for Azure resources. Managed identities for Azure resources provide an automatically managed identity for applications to use when connecting to resources that support Microsoft Entra authentication. One of the benefits of using managed identities is that you don't need to manage credentials, and they can be used at no extra cost. For more information, see [What is managed identities for Azure resources?](../identity/managed-identities-azure-resources/overview.md).
 
 ## Microsoft Entra Agent ID
 
 Microsoft Entra Agent ID is a product within Microsoft Entra that provides the platform for creating and managing agent identities and agent identity blueprints. Agent ID is available for all Microsoft Entra customers.
 
-[Microsoft Agent 365](/en-us/microsoft-agent-365/overview) enables agents to operate across Microsoft 365 services and enterprise workflows, which requires a **Microsoft Agent 365** license for each user. For pricing details, see [Microsoft Agent 365 plans and pricing](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing).
+[Microsoft Agent 365](https://learn.microsoft.com/en-us/microsoft-agent-365/overview) enables agents to operate across Microsoft 365 services and enterprise workflows, which requires a **Microsoft Agent 365** license for each user. For pricing details, see [Microsoft Agent 365 plans and pricing](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing).
 
 Extending Microsoft security features to agents requires Microsoft 365 E7. Agent 365 is included with Microsoft 365 E7 and is available as an add-on to Microsoft E5/A5/Business Premium (or Microsoft Defender Suite + Microsoft Purview Suite). See our latest [Agent 365 product terms for more details](https://www.microsoft.com/licensing/terms/productoffering/Agent365/EAEAS#clause-2755-h3-1).
 
@@ -164,89 +164,89 @@ The following table shows the licensing requirements for Microsoft Entra ID Gove
 
 ### Features by license
 
-The following table shows what features associated with identity governance are available with each license. For more information on other features, see [Microsoft Entra plans and pricing](https://www.microsoft.com/security/business/microsoft-entra-pricing). Not all features are available in all clouds; see [Microsoft Entra feature availability](../identity/authentication/feature-availability) for Azure Government.
+The following table shows what features associated with identity governance are available with each license. For more information on other features, see [Microsoft Entra plans and pricing](https://www.microsoft.com/security/business/microsoft-entra-pricing). Not all features are available in all clouds; see [Microsoft Entra feature availability](../identity/authentication/feature-availability.md) for Azure Government.
 
 | Feature | Free | Microsoft Entra ID P1 | Microsoft Entra ID P2 | Microsoft Entra ID Governance | Microsoft Entra Suite | Microsoft Agent 365 | Microsoft 365 E7 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Provisioning** |  |  |  |  |  |  |  |
-| [API-driven provisioning](../identity/app-provisioning/inbound-provisioning-api-concepts) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
-| [HR-driven provisioning](../identity/app-provisioning/what-is-hr-driven-provisioning) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
-| [Account Discovery](../identity/app-provisioning/how-to-account-discovery) |  |  |  | ✅ | ✅ |  | ✅ |
-| [Automated user provisioning to SaaS apps](../identity/saas-apps/tutorial-list) | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ |
-| [Automated group provisioning to SaaS apps](../identity/saas-apps/tutorial-list) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
-| [Automated provisioning to on-premises apps](../identity/app-provisioning/on-premises-application-provisioning-architecture) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
-| [Cross-tenant synchronization for users (same cloud)](../identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
-| [Cross-tenant synchronization for groups (same cloud)](../identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization) |  |  |  | ✅ | ✅ |  | ✅ |
-| [Cross-cloud synchronization](../identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization) |  |  |  | ✅ | ✅ |  | ✅ |
+| [API-driven provisioning](../identity/app-provisioning/inbound-provisioning-api-concepts.md) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [HR-driven provisioning](../identity/app-provisioning/what-is-hr-driven-provisioning.md) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [Account Discovery](../identity/app-provisioning/how-to-account-discovery.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [Automated user provisioning to SaaS apps](../identity/saas-apps/tutorial-list.md) | ✅ | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [Automated group provisioning to SaaS apps](../identity/saas-apps/tutorial-list.md) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [Automated provisioning to on-premises apps](../identity/app-provisioning/on-premises-application-provisioning-architecture.md) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [Cross-tenant synchronization for users (same cloud)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [Cross-tenant synchronization for groups (same cloud)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization) |  |  |  | ✅ | ✅ |  | ✅ |
+| [Cross-cloud synchronization](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization) |  |  |  | ✅ | ✅ |  | ✅ |
 | **Lifecycle Workflows (LCW)** | **Free** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID Governance** | **Microsoft Entra Suite** | **Microsoft Agent 365** | **Microsoft 365 E7** |
-| [Lifecycle Workflows](../id-governance/what-are-lifecycle-workflows) |  |  |  | ✅ | ✅ |  | ✅ |
-| [LCW + Custom Extensions (Logic Apps)](../id-governance/lifecycle-workflow-extensibility) |  |  |  | ✅ | ✅ |  | ✅ |
-| [LCW + Agent ID sponsorship tasks](../id-governance/agent-sponsor-tasks) |  |  |  |  |  | ✅ | ✅ |
+| [Lifecycle Workflows](../id-governance/what-are-lifecycle-workflows.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [LCW + Custom Extensions (Logic Apps)](../id-governance/lifecycle-workflow-extensibility.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [LCW + Agent ID sponsorship tasks](../id-governance/agent-sponsor-tasks.md) |  |  |  |  |  | ✅ | ✅ |
 | **Access reviews (AR)** | **Free** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID Governance** | **Microsoft Entra Suite** | **Microsoft Agent 365** | **Microsoft 365 E7** |
-| [AR - Capabilities previously generally available in Microsoft Entra ID P2](../id-governance/access-reviews-overview) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [AR - PIM For Groups (Preview)](../id-governance/create-access-review-pim-for-groups) |  |  |  | ✅ | ✅ |  | ✅ |
-| [AR - Reviews scoped to inactive users without active users in the review](../id-governance/create-access-review#scope) |  |  |  | ✅ | ✅ |  | ✅ |
-| [AR - Reviews scoped to active and inactive users with review decision helpers for inactive users for the reviewer](../id-governance/review-recommendations-access-reviews#inactive-user-recommendations) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [AR - Machine learning assisted access certifications and reviews](../id-governance/review-recommendations-access-reviews#user-to-group-affiliation) |  |  |  | ✅ | ✅ |  | ✅ |
-| [AR - Catalog Access Reviews](../id-governance/catalog-access-reviews) |  |  |  | ✅ | ✅ |  | ✅ |
-| [AR - Custom data provided resource](../id-governance/custom-data-resource-access-reviews) |  |  |  | ✅ | ✅ |  | ✅ |
+| [AR - Capabilities previously generally available in Microsoft Entra ID P2](../id-governance/access-reviews-overview.md) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [AR - PIM For Groups (Preview)](../id-governance/create-access-review-pim-for-groups.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [AR - Reviews scoped to inactive users without active users in the review](../id-governance/create-access-review.md#scope) |  |  |  | ✅ | ✅ |  | ✅ |
+| [AR - Reviews scoped to active and inactive users with review decision helpers for inactive users for the reviewer](../id-governance/review-recommendations-access-reviews.md#inactive-user-recommendations) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [AR - Machine learning assisted access certifications and reviews](../id-governance/review-recommendations-access-reviews.md#user-to-group-affiliation) |  |  |  | ✅ | ✅ |  | ✅ |
+| [AR - Catalog Access Reviews](../id-governance/catalog-access-reviews.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [AR - Custom data provided resource](../id-governance/custom-data-resource-access-reviews.md) |  |  |  | ✅ | ✅ |  | ✅ |
 | **Entitlement management (EM)** | **Free** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID Governance** | **Microsoft Entra Suite** | **Microsoft Agent 365** | **Microsoft 365 E7** |
-| [EM - Capabilities previously generally available in Microsoft Entra ID P2](../id-governance/entitlement-management-overview) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - Users assigned to access packages](../id-governance/entitlement-management-access-package-create#allow-users-service-principals-and-agent-identities-in-your-directory-to-request-the-access-package) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - Agent IDs and service principals assigned to access packages](../id-governance/entitlement-management-access-package-create#allow-users-service-principals-and-agent-identities-in-your-directory-to-request-the-access-package) |  |  |  |  |  | ✅ | ✅ |
-| [EM - Users request access for themselves](../id-governance/entitlement-management-overview) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - Admins directly assign a user assignments(including guests)](../id-governance/entitlement-management-access-package-assignments#directly-assign-an-identity) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - Admins directly assign agent IDs and service principals](../id-governance/entitlement-management-access-package-assignments#directly-assign-any-identity) |  |  |  |  |  | ✅ | ✅ |
-| [EM - Admins directly assign any user - via email address for users not yet in your directory](../id-governance/entitlement-management-access-package-assignments#directly-assign-any-identity) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - Managers requesting on behalf of employees](../id-governance/entitlement-management-request-behalf) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - Owners and sponsors request access on behalf of their agent IDs or service principals](../id-governance/entitlement-management-request-behalf#scenarios-for-requesting-on-behalf-of-agent-identities) |  |  |  |  |  | ✅ | ✅ |
+| [EM - Capabilities previously generally available in Microsoft Entra ID P2](../id-governance/entitlement-management-overview.md) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - Users assigned to access packages](../id-governance/entitlement-management-access-package-create.md#allow-users-service-principals-and-agent-identities-in-your-directory-to-request-the-access-package) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - Agent IDs and service principals assigned to access packages](../id-governance/entitlement-management-access-package-create.md#allow-users-service-principals-and-agent-identities-in-your-directory-to-request-the-access-package) |  |  |  |  |  | ✅ | ✅ |
+| [EM - Users request access for themselves](../id-governance/entitlement-management-overview.md) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - Admins directly assign a user assignments(including guests)](../id-governance/entitlement-management-access-package-assignments.md#directly-assign-an-identity) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - Admins directly assign agent IDs and service principals](../id-governance/entitlement-management-access-package-assignments.md#directly-assign-any-identity) |  |  |  |  |  | ✅ | ✅ |
+| [EM - Admins directly assign any user - via email address for users not yet in your directory](../id-governance/entitlement-management-access-package-assignments.md#directly-assign-any-identity) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - Managers requesting on behalf of employees](../id-governance/entitlement-management-request-behalf.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - Owners and sponsors request access on behalf of their agent IDs or service principals](../id-governance/entitlement-management-request-behalf.md#scenarios-for-requesting-on-behalf-of-agent-identities) |  |  |  |  |  | ✅ | ✅ |
 | **EM - Supported resources** | **Free** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID Governance** | **Microsoft Entra Suite** | **Microsoft Agent 365** | **Microsoft 365 E7** |
-| [EM - Groups and teams in access packages](../id-governance/entitlement-management-access-package-resources#add-a-group-or-team-resource-role) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - Eligible group ownerships and memberships in access packages (PIM for Groups)](../id-governance/entitlement-management-access-package-eligible) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - Applications in access packages](../id-governance/entitlement-management-access-package-resources#add-an-application-resource-role) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - SharePoint sites in access packages](../id-governance/entitlement-management-access-package-resources#add-a-sharepoint-site-resource-role) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - Microsoft Entra Roles (Preview)](../id-governance/entitlement-management-roles) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - SAP Identity Access Governance (IAG) business roles (Preview)](../id-governance/entitlement-management-sap-integration) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - API permissions in access packages](../id-governance/entitlement-management-access-package-resources#add-an-api-permission) |  |  |  |  |  | ✅ | ✅ |
+| [EM - Groups and teams in access packages](../id-governance/entitlement-management-access-package-resources.md#add-a-group-or-team-resource-role) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - Eligible group ownerships and memberships in access packages (PIM for Groups)](../id-governance/entitlement-management-access-package-eligible.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - Applications in access packages](../id-governance/entitlement-management-access-package-resources.md#add-an-application-resource-role) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - SharePoint sites in access packages](../id-governance/entitlement-management-access-package-resources.md#add-a-sharepoint-site-resource-role) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - Microsoft Entra Roles (Preview)](../id-governance/entitlement-management-roles.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - SAP Identity Access Governance (IAG) business roles (Preview)](../id-governance/entitlement-management-sap-integration.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - API permissions in access packages](../id-governance/entitlement-management-access-package-resources.md#add-an-api-permission) |  |  |  |  |  | ✅ | ✅ |
 | **EM - Approval options** | **Free** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID Governance** | **Microsoft Entra Suite** | **Microsoft Agent 365** | **Microsoft 365 E7** |
-| [EM - Multi-stage approvals with alternate approvers if no action is taken](../id-governance/entitlement-management-access-package-approval-policy) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
-| [EM - Specific approvers](../id-governance/entitlement-management-access-package-approval-policy) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
-| [EM - Managers as approvers](../id-governance/entitlement-management-access-package-approval-policy) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - Internal sponsors as approvers (from assignees' connected organizations)](../id-governance/entitlement-management-access-package-approval-policy) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - External sponsors as approvers (from assignees' connected organizations)](../id-governance/entitlement-management-access-package-approval-policy) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - Sponsors as approvers (from assignees' user profile)](../id-governance/entitlement-management-access-package-approval-policy) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - Agent ID sponsors as approvers](../id-governance/entitlement-management-access-package-approval-policy) |  |  |  |  |  | ✅ | ✅ |
-| [EM - Externally determine approval requirements using custom extensions](../id-governance/entitlement-management-dynamic-approval) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - Collect additional requestor information for approval](../id-governance/entitlement-management-access-package-approval-policy#collect-additional-requestor-information-for-approval) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - Multi-stage approvals with alternate approvers if no action is taken](../id-governance/entitlement-management-access-package-approval-policy.md) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [EM - Specific approvers](../id-governance/entitlement-management-access-package-approval-policy.md) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [EM - Managers as approvers](../id-governance/entitlement-management-access-package-approval-policy.md) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - Internal sponsors as approvers (from assignees' connected organizations)](../id-governance/entitlement-management-access-package-approval-policy.md) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - External sponsors as approvers (from assignees' connected organizations)](../id-governance/entitlement-management-access-package-approval-policy.md) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - Sponsors as approvers (from assignees' user profile)](../id-governance/entitlement-management-access-package-approval-policy.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - Agent ID sponsors as approvers](../id-governance/entitlement-management-access-package-approval-policy.md) |  |  |  |  |  | ✅ | ✅ |
+| [EM - Externally determine approval requirements using custom extensions](../id-governance/entitlement-management-dynamic-approval.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - Collect additional requestor information for approval](../id-governance/entitlement-management-access-package-approval-policy.md#collect-additional-requestor-information-for-approval) |  |  | ✅ | ✅ | ✅ |  | ✅ |
 | **EM - Lifecycle** | **Free** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID Governance** | **Microsoft Entra Suite** | **Microsoft Agent 365** | **Microsoft 365 E7** |
-| [EM - Expiration of access package assignments](../id-governance/entitlement-management-access-package-lifecycle-policy) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
-| [EM - Manage the lifecycle of external users](../id-governance/entitlement-management-external-users#manage-the-lifecycle-of-external-users) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - Mark guest as governed](../id-governance/entitlement-management-access-package-manage-lifecycle) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - Expiration of access package assignments](../id-governance/entitlement-management-access-package-lifecycle-policy.md) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [EM - Manage the lifecycle of external users](../id-governance/entitlement-management-external-users.md#manage-the-lifecycle-of-external-users) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - Mark guest as governed](../id-governance/entitlement-management-access-package-manage-lifecycle.md) |  |  |  | ✅ | ✅ |  | ✅ |
 | **EM - Additional capabilities** | **Free** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID Governance** | **Microsoft Entra Suite** | **Microsoft Agent 365** | **Microsoft 365 E7** |
-| [EM - Separation of duties](../id-governance/entitlement-management-access-package-incompatible) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [EM - Custom Extensions (Logic Apps)](../id-governance/entitlement-management-logic-apps-integration) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - Auto Assignment Policies](../id-governance/entitlement-management-access-package-auto-assignment-policy) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - Verified ID integration](../id-governance/entitlement-management-verified-id-settings) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - Microsoft Entra ID Protection integration](../id-governance/entitlement-management-configure-id-protection-approvals) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - Microsoft Purview Insider Risk Management integration](../id-governance/entitlement-management-configure-insider-risk-management-approvals) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - Conditional Access Scoping](../id-governance/entitlement-management-external-users#review-your-conditional-access-policies) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - Separation of duties](../id-governance/entitlement-management-access-package-incompatible.md) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [EM - Custom Extensions (Logic Apps)](../id-governance/entitlement-management-logic-apps-integration.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - Auto Assignment Policies](../id-governance/entitlement-management-access-package-auto-assignment-policy.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - Verified ID integration](../id-governance/entitlement-management-verified-id-settings.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - Microsoft Entra ID Protection integration](../id-governance/entitlement-management-configure-id-protection-approvals.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - Microsoft Purview Insider Risk Management integration](../id-governance/entitlement-management-configure-insider-risk-management-approvals.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - Conditional Access Scoping](../id-governance/entitlement-management-external-users.md#review-your-conditional-access-policies) |  |  | ✅ | ✅ | ✅ |  | ✅ |
 | **My Access** | **Free** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID Governance** | **Microsoft Entra Suite** | **Microsoft Agent 365** | **Microsoft 365 E7** |
-| [My Access portal](../id-governance/my-access-portal-overview) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
-| [EM - My Access Search](../id-governance/my-access-portal-overview) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
-| [EM - Suggested access packages in My Access](../id-governance/entitlement-management-suggested-access-packages) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - Configure whether requestors can see approver details in My Access (Preview)](../id-governance/my-access-approver-details) |  |  |  | ✅ | ✅ |  | ✅ |
-| [EM - Delegate approvals in My Access (Preview)](../id-governance/my-access-portal-overview) |  |  |  | ✅ | ✅ |  | ✅ |
+| [My Access portal](../id-governance/my-access-portal-overview.md) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [EM - My Access Search](../id-governance/my-access-portal-overview.md) |  |  | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [EM - Suggested access packages in My Access](../id-governance/entitlement-management-suggested-access-packages.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - Configure whether requestors can see approver details in My Access (Preview)](../id-governance/my-access-approver-details.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [EM - Delegate approvals in My Access (Preview)](../id-governance/my-access-portal-overview.md) |  |  |  | ✅ | ✅ |  | ✅ |
 | **Privileged Identity Management (PIM)** | **Free** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID Governance** | **Microsoft Entra Suite** | **Microsoft Agent 365** | **Microsoft 365 E7** |
-| [Privileged Identity Management (PIM)](../id-governance/privileged-identity-management/pim-configure) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [PIM For Groups](../id-governance/privileged-identity-management/concept-pim-for-groups) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [PIM Conditional Access Controls](../id-governance/privileged-identity-management/pim-how-to-change-default-settings#on-activation-require-microsoft-entra-conditional-access-authentication-context) |  |  | ✅ | ✅ | ✅ |  | ✅ |
-| [PIM - Custom extensions for role activation (Preview)](/en-us/entra/id-governance/privileged-identity-management/privileged-identity-management-custom-extensions) |  |  |  | ✅ | ✅ |  | ✅ |
+| [Privileged Identity Management (PIM)](../id-governance/privileged-identity-management/pim-configure.md) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [PIM For Groups](../id-governance/privileged-identity-management/concept-pim-for-groups.md) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [PIM Conditional Access Controls](../id-governance/privileged-identity-management/pim-how-to-change-default-settings.md#on-activation-require-microsoft-entra-conditional-access-authentication-context) |  |  | ✅ | ✅ | ✅ |  | ✅ |
+| [PIM - Custom extensions for role activation (Preview)](../id-governance/privileged-identity-management/privileged-identity-management-custom-extensions.md) |  |  |  | ✅ | ✅ |  | ✅ |
 | **Other** | **Free** | **Microsoft Entra ID P1** | **Microsoft Entra ID P2** | **Microsoft Entra ID Governance** | **Microsoft Entra Suite** | **Microsoft Agent 365** | **Microsoft 365 E7** |
-| [Identity governance dashboard](../id-governance/governance-dashboard) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
-| [Insights and reporting - Inactive guest accounts](../identity/users/clean-up-stale-guest-accounts) |  |  |  | ✅ | ✅ |  | ✅ |
-| [Conditional Access - Terms of use attestation](../identity/conditional-access/terms-of-use) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
-| [Agent ID default inactivity policy (preview)](../id-governance/agent-default-inactivity-policy) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| [Agent ID lifecycle policies (preview)](../id-governance/agent-lifecycle-policies) |  |  |  |  |  | ✅ | ✅ |
+| [Identity governance dashboard](../id-governance/governance-dashboard.md) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [Insights and reporting - Inactive guest accounts](../identity/users/clean-up-stale-guest-accounts.md) |  |  |  | ✅ | ✅ |  | ✅ |
+| [Conditional Access - Terms of use attestation](../identity/conditional-access/terms-of-use.md) |  | ✅ | ✅ | ✅ | ✅ |  | ✅ |
+| [Agent ID default inactivity policy (preview)](../id-governance/agent-default-inactivity-policy.md) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [Agent ID lifecycle policies (preview)](../id-governance/agent-lifecycle-policies.md) |  |  |  |  |  | ✅ | ✅ |
 
 ### Entitlement Management
 
@@ -327,31 +327,31 @@ Using this feature requires Microsoft Entra ID P1 licenses. To find the right li
 
 Microsoft Entra Suite includes all Microsoft Entra Conditional Access features. Microsoft 365 E7 also includes Conditional Access features through the Entra Suite.
 
-Customers with [Microsoft 365 Business Premium licenses](/en-us/office365/servicedescriptions/office-365-service-descriptions-technet-library) also have access to Conditional Access features.
+Customers with [Microsoft 365 Business Premium licenses](https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-service-descriptions-technet-library) also have access to Conditional Access features.
 
-Risk-based policies require access to [Microsoft Entra ID Protection](../id-protection/overview-identity-protection), which is a Microsoft Entra ID P2 feature.
+Risk-based policies require access to [Microsoft Entra ID Protection](../id-protection/overview-identity-protection.md), which is a Microsoft Entra ID P2 feature.
 
-Conditional Access for agents requires a [Microsoft Agent 365 license](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing) to apply policies to agents through [Microsoft Entra Agent ID](../agent-id/what-is-microsoft-entra-agent-id#how-to-get-started). This can be with one of the following license plans: - **Microsoft 365 E7**, which includes Agent 365 and Microsoft Entra Suite, to provide governance of user and agent identities. - **Microsoft Agent 365** license paired with at least Microsoft Entra P1 or Microsoft 365 E3.
+Conditional Access for agents requires a [Microsoft Agent 365 license](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing) to apply policies to agents through [Microsoft Entra Agent ID](../agent-id/what-is-microsoft-entra-agent-id.md#how-to-get-started). This can be with one of the following license plans: - **Microsoft 365 E7**, which includes Agent 365 and Microsoft Entra Suite, to provide governance of user and agent identities. - **Microsoft Agent 365** license paired with at least Microsoft Entra P1 or Microsoft 365 E3.
 
 Other products and features that could interact with Conditional Access policies require appropriate licensing for those products and features.
 
 When licenses required for Conditional Access expire, policies aren't automatically disabled or deleted. This grants customers the ability to migrate away from Conditional Access policies without a sudden change in their security posture. Remaining policies can be viewed and deleted, but no longer updated.
 
-[Security defaults](security-defaults) help protect against identity-related attacks and are available for all customers.
+[Security defaults](security-defaults.md) help protect against identity-related attacks and are available for all customers.
 
 ## Microsoft Entra Domain Services
 
-Microsoft Entra [Domain Services](../identity/domain-services/overview) charges accrue per hour based on the [SKU](https://azure.microsoft.com/pricing/details/microsoft-entra-ds/) the tenant owner selects.
+Microsoft Entra [Domain Services](../identity/domain-services/overview.md) charges accrue per hour based on the [SKU](https://azure.microsoft.com/pricing/details/microsoft-entra-ds/) the tenant owner selects.
 
 ## Microsoft External ID
 
-Microsoft Entra [External ID](../external-id/external-identities-overview) core features are free for your first 50,000 monthly active users. More licensing information is available at the [External ID FAQ](https://aka.ms/ExternalIDPricing).
+Microsoft Entra [External ID](../external-id/external-identities-overview.md) core features are free for your first 50,000 monthly active users. More licensing information is available at the [External ID FAQ](https://aka.ms/ExternalIDPricing).
 
 ## Microsoft Entra ID Protection
 
 Using this feature requires Microsoft Entra ID P2 licenses. To find the right license for your requirements, see [Microsoft Entra plans and pricing](https://www.microsoft.com/en-us/security/business/microsoft-entra-pricing).
 
-Starting soon, ID Protection for agents will require a [Microsoft Agent 365 license](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing) to extend protection to agents through [Microsoft Entra Agent ID](../agent-id/what-is-microsoft-entra-agent-id#how-to-get-started).
+Starting soon, ID Protection for agents will require a [Microsoft Agent 365 license](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing) to extend protection to agents through [Microsoft Entra Agent ID](../agent-id/what-is-microsoft-entra-agent-id.md#how-to-get-started).
 
 | Capability | Details | Microsoft Entra ID Free / Microsoft 365 Apps | Microsoft Entra ID P1 | Microsoft Entra ID P2 / Microsoft Entra Suite / Microsoft 365 E7 |
 | --- | --- | --- | --- | --- |
@@ -366,7 +366,7 @@ Starting soon, ID Protection for agents will require a [Microsoft Agent 365 lice
 
 ## Microsoft Entra Internet Access
 
-[Microsoft Entra Internet Access](../global-secure-access/overview-what-is-global-secure-access) is available on its own or as part of the Microsoft Entra Suite. It's also included in Microsoft 365 E7.
+[Microsoft Entra Internet Access](../global-secure-access/overview-what-is-global-secure-access.md) is available on its own or as part of the Microsoft Entra Suite. It's also included in Microsoft 365 E7.
 
 ## Microsoft Entra monitoring and health
 
@@ -384,7 +384,7 @@ The required licenses vary based on the monitoring and health capability.
 
 ## Microsoft Entra Private Access
 
-[Microsoft Entra Private Access](../global-secure-access/overview-what-is-global-secure-access) is available on its own or as part of the Microsoft Entra Suite. It's also included in Microsoft 365 E7.
+[Microsoft Entra Private Access](../global-secure-access/overview-what-is-global-secure-access.md) is available on its own or as part of the Microsoft Entra Suite. It's also included in Microsoft 365 E7.
 
 ## Microsoft Entra Privileged Identity Management
 
@@ -427,13 +427,13 @@ Microsoft Entra Verified ID also provides Face Check as a premium feature availa
 
 ## Microsoft Entra Workload ID
 
-Microsoft Entra [Workload ID](../workload-id/workload-identities-overview) supports application identities and service principals in Azure, requiring licenses per workload identity per month.
+Microsoft Entra [Workload ID](../workload-id/workload-identities-overview.md) supports application identities and service principals in Azure, requiring licenses per workload identity per month.
 
 ## Multitenant organizations
 
 In the source tenant: Using this feature requires Microsoft Entra ID P1 licenses. Each user who is synchronized with cross-tenant synchronization must have a P1 license in their home/source tenant. To find the right license for your requirements, see [Microsoft Entra ID Plans & Pricing](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing).
 
-In the target tenant: Cross-tenant sync relies on the Microsoft Entra External ID billing model. To understand the external identities licensing model, see [MAU billing model for Microsoft Entra External ID](../external-id/external-identities-pricing). You also need at least one Microsoft Entra ID P1 license in the target tenant to enable autoredemption.
+In the target tenant: Cross-tenant sync relies on the Microsoft Entra External ID billing model. To understand the external identities licensing model, see [MAU billing model for Microsoft Entra External ID](../external-id/external-identities-pricing.md). You also need at least one Microsoft Entra ID P1 license in the target tenant to enable autoredemption.
 
 All multitenant organizations features are included as part of Microsoft Entra suite.
 
@@ -445,7 +445,7 @@ Using built-in roles in Microsoft Entra ID is free. Using custom roles require a
 
 ### Administrative units
 
-Using administrative units requires a Microsoft Entra ID P1 license for each administrative unit administrator who is assigned directory roles over the scope of the administrative unit, and a Microsoft Entra ID Free license for each administrative unit member. Creating administrative units is available with a Microsoft Entra ID Free license. If you are using [rules for dynamic membership groups](../identity/users/groups-dynamic-membership) for administrative units, each administrative unit member requires a Microsoft Entra ID P1 license. To find the right license for your requirements, see [Comparing generally available features of the Free and Premium editions](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing).
+Using administrative units requires a Microsoft Entra ID P1 license for each administrative unit administrator who is assigned directory roles over the scope of the administrative unit, and a Microsoft Entra ID Free license for each administrative unit member. Creating administrative units is available with a Microsoft Entra ID Free license. If you are using [rules for dynamic membership groups](../identity/users/groups-dynamic-membership.md) for administrative units, each administrative unit member requires a Microsoft Entra ID P1 license. To find the right license for your requirements, see [Comparing generally available features of the Free and Premium editions](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing).
 
 ### Restricted management administrative units
 
@@ -453,4 +453,4 @@ Restricted management administrative units require a Microsoft Entra ID P1 licen
 
 ## Features in preview
 
-Licensing information for any features currently in preview is included here when applicable. For more information about preview features, see [Microsoft Entra ID preview features](whats-new).
+Licensing information for any features currently in preview is included here when applicable. For more information about preview features, see [Microsoft Entra ID preview features](whats-new.md).

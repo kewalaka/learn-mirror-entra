@@ -47,7 +47,7 @@ When an application is published through Microsoft Entra application proxy, traf
 2. The private network connector connects to the application proxy service (outbound)
 3. The private network connector connects to the target application
 
-[![Diagram showing traffic flow from user to target application.](media/application-proxy-network-topology/application-proxy-three-hops.png)](media/application-proxy-network-topology/application-proxy-three-hops.png#lightbox)
+[![Diagram showing traffic flow from user to target application.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-network-topology/application-proxy-three-hops.png)](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-network-topology/application-proxy-three-hops.png#lightbox)
 
 ## Optimize connector groups to use closest application proxy cloud service
 
@@ -63,13 +63,13 @@ Important
 
 Connectors must be using at least version 1.5.1975.0 to use this capability.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Select your username in the upper-right corner. Verify you're signed in to a directory that uses application proxy. If you need to change directories, select **Switch directory** and choose a directory that uses application proxy.
 3. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Application proxy**.
 4. Select **New Connector Group** and provide a **Name** for the connector group.
 5. Under **Advanced Settings**, select the drop-down under Optimize for a specific region and select the region closest to the connectors and then select **Save**.
 
-    [![Configure a new connector group.](media/application-proxy-network-topology/geo-routing.png)](media/application-proxy-network-topology/geo-routing.png#lightbox)
+    [![Configure a new connector group.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-network-topology/geo-routing.png)](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-network-topology/geo-routing.png#lightbox)
 6. Select the connectors to assign to the connector group.
 
     You can only move connectors to your connector group if it is in a connector group using the default region. Start with a connector in the **default** connector group. Then move it to the appropriate connector group.
@@ -130,15 +130,15 @@ If you have a dedicated VPN or ExpressRoute set up with private peering between 
 
 Latency isn't compromised because traffic is flowing over a dedicated connection. You also get improved application proxy service-to-connector latency because the connector is installed in an Azure datacenter close to your Microsoft Entra tenant location.
 
-[![Diagram showing connector installed within an Azure datacenter](media/application-proxy-network-topology/application-proxy-expressroute-private.png)](media/application-proxy-network-topology/application-proxy-expressroute-private.png#lightbox)
+[![Diagram showing connector installed within an Azure datacenter](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-network-topology/application-proxy-expressroute-private.png)](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-network-topology/application-proxy-expressroute-private.png#lightbox)
 
 ### Other approaches
 
 Although the focus of this article is connector placement, you can also change the placement of the application to get better latency characteristics.
 
-Increasingly, organizations are moving their networks into hosted environments. The move enables them to place their apps in a hosted environment that is also part of their corporate network, and still be within the domain. In this case, Pattern 1, Pattern 2, and Pattern 3 can be applied to the new application location. If you're considering this option, see [Microsoft Entra Domain Services](/en-us/entra/identity/domain-services/overview).
+Increasingly, organizations are moving their networks into hosted environments. The move enables them to place their apps in a hosted environment that is also part of their corporate network, and still be within the domain. In this case, Pattern 1, Pattern 2, and Pattern 3 can be applied to the new application location. If you're considering this option, see [Microsoft Entra Domain Services](../domain-services/overview.md).
 
-Additionally, consider organizing your connectors using [connector groups](../../global-secure-access/concept-connector-groups) to target apps that are in different locations and networks.
+Additionally, consider organizing your connectors using [connector groups](../../global-secure-access/concept-connector-groups.md) to target apps that are in different locations and networks.
 
 ## Diagrams for common use cases
 
@@ -158,7 +158,7 @@ For these scenarios, each connection is called a "hop" and number them for easie
 
 Optimize hop 3 by placing the connector near the app. The connector typically is installed with line of sight to the app and to the datacenter to perform KCD operations.
 
-[![Diagram that shows users, proxy, connector, and app are all in the US.](media/application-proxy-network-topology/application-proxy-pattern1.png)](media/application-proxy-network-topology/application-proxy-pattern1.png#lightbox)
+[![Diagram that shows users, proxy, connector, and app are all in the US.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-network-topology/application-proxy-pattern1.png)](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-network-topology/application-proxy-pattern1.png#lightbox)
 
 ### Use case 2
 
@@ -168,7 +168,7 @@ Optimize hop 3 by placing the connector near the app. The connector typically is
 
 Again, the common pattern is to optimize hop 3, where you place the connector near the app. Hop 3 isn't typically expensive, if it's all within the same region. However, hop 1 can be more expensive depending on where the user is, because users across the world must access the application proxy instance in the US. It's worth noting that any proxy solution has similar characteristics regarding users being spread out globally.
 
-[![Users are spread globally, but everything else is in the US](media/application-proxy-network-topology/application-proxy-pattern2.png)](media/application-proxy-network-topology/application-proxy-pattern2.png#lightbox)
+[![Users are spread globally, but everything else is in the US](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-network-topology/application-proxy-pattern2.png)](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-network-topology/application-proxy-pattern2.png#lightbox)
 
 ### Use case 3
 
@@ -180,7 +180,7 @@ First, place the connector as close as possible to the app. Then, the system aut
 
 If the ExpressRoute link is using Microsoft peering, the traffic between the proxy and the connector flows over that link. Hop 2 uses optimal latency.
 
-[![Diagram showing ExpressRoute between the proxy and connector](media/application-proxy-network-topology/application-proxy-pattern3.png)](media/application-proxy-network-topology/application-proxy-pattern3.png#lightbox)
+[![Diagram showing ExpressRoute between the proxy and connector](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-network-topology/application-proxy-pattern3.png)](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-network-topology/application-proxy-pattern3.png#lightbox)
 
 ### Use case 4
 
@@ -192,13 +192,13 @@ Place the connector in the Azure datacenter that is connected to the corporate n
 
 The connector can be placed in the Azure datacenter. Because the connector still has a line of sight to the application and the datacenter through the private network, hop 3 remains optimized. In addition, hop 2 is optimized further.
 
-[![Connector in Azure datacenter, ExpressRoute between connector and app](media/application-proxy-network-topology/application-proxy-pattern4.png)](media/application-proxy-network-topology/application-proxy-pattern4.png#lightbox)
+[![Connector in Azure datacenter, ExpressRoute between connector and app](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-network-topology/application-proxy-pattern4.png)](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-network-topology/application-proxy-pattern4.png#lightbox)
 
 ### Use case 5
 
 **Scenario:** The app is in an organization's network in Europe, default tenant region is US, with most users in the Europe.
 
-**Recommendation:** Place the connector near the app. Update the connector group to use Europe application proxy service instances. For steps see, [Optimize connector groups to use closest application proxy cloud service](application-proxy-network-topology#optimize-connector-groups-to-use-closest-application-proxy-cloud-service).
+**Recommendation:** Place the connector near the app. Update the connector group to use Europe application proxy service instances. For steps see, [Optimize connector groups to use closest application proxy cloud service](application-proxy-network-topology.md#optimize-connector-groups-to-use-closest-application-proxy-cloud-service).
 
 Because Europe users are accessing an application proxy instance that happens to be in the same region, hop 1 isn't expensive. Hop 3 is optimized. Consider using ExpressRoute to optimize hop 2.
 
@@ -206,8 +206,8 @@ Because Europe users are accessing an application proxy instance that happens to
 
 **Scenario:** The app is in an organization's network in Europe, default tenant region is US, with most users in the US.
 
-**Recommendation:** Place the connector near the app. Update the connector group to use Europe application proxy service instances. For steps see, [Optimize connector groups to use closest application proxy cloud service](application-proxy-network-topology#optimize-connector-groups-to-use-closest-application-proxy-cloud-service). Hop 1 can be more expensive since all US users must access the application proxy instance in Europe.
+**Recommendation:** Place the connector near the app. Update the connector group to use Europe application proxy service instances. For steps see, [Optimize connector groups to use closest application proxy cloud service](application-proxy-network-topology.md#optimize-connector-groups-to-use-closest-application-proxy-cloud-service). Hop 1 can be more expensive since all US users must access the application proxy instance in Europe.
 
 You can also consider using one other variant in this situation. If most users in the organization are in the US, then chances are that your network extends to the US as well. Place the connector in the US, continue to use the default US region for your connector groups, and use the dedicated internal corporate network line to the application in Europe. This way hops 2 and 3 are optimized.
 
-[![Diagram shows users, proxy, and connector in the US, app in Europe.](media/application-proxy-network-topology/application-proxy-pattern5c.png)](media/application-proxy-network-topology/application-proxy-pattern5c.png#lightbox)
+[![Diagram shows users, proxy, and connector in the US, app in Europe.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-network-topology/application-proxy-pattern5c.png)](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-network-topology/application-proxy-pattern5c.png#lightbox)

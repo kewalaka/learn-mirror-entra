@@ -47,7 +47,7 @@ For a workflow to run for users based on a schedule, they must first meet its ex
 
 The trigger you choose depends on what type of workflow you want to run for users, and the scope you choose is based on the trigger selected.
 
-[![Screenshot of the trigger details section of a workflow's execution conditions.](media/lifecycle-workflow-execution-conditions/trigger-details.png)](media/lifecycle-workflow-execution-conditions/trigger-details.png#lightbox)
+[![Screenshot of the trigger details section of a workflow's execution conditions.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/trigger-details.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/trigger-details.png#lightbox)
 
 There are a number of triggers supported, some only available for certain workflow templates:
 
@@ -59,7 +59,7 @@ There are a number of triggers supported, some only available for certain workfl
 
 Note
 
-The **On-demand only** trigger is the only available trigger for workflow templates that are marked as on-demand only. For the full list of workflow templates, and their compatible triggers, see: [Lifecycle workflows templates and categories](lifecycle-workflow-templates).
+The **On-demand only** trigger is the only available trigger for workflow templates that are marked as on-demand only. For the full list of workflow templates, and their compatible triggers, see: [Lifecycle workflows templates and categories](lifecycle-workflow-templates.md).
 
 ## Time based attribute trigger
 
@@ -83,11 +83,11 @@ When you create or edit a workflow, select **Time based attribute** under **Trig
 
 Note
 
-Set the event attribute for each user in Microsoft Entra ID before the user needs to meet the trigger conditions. For more information, see [How to synchronize attributes for Lifecycle workflows](how-to-lifecycle-workflow-sync-attributes).
+Set the event attribute for each user in Microsoft Entra ID before the user needs to meet the trigger conditions. For more information, see [How to synchronize attributes for Lifecycle workflows](how-to-lifecycle-workflow-sync-attributes.md).
 
 Time-based attribute rules can be complex, especially when you use the **Between** operator. Select **View Rule Syntax** to see the Microsoft Graph filter query that the Lifecycle workflows service runs to evaluate the rule.
 
-[![Screenshot of the time based attribute trigger details with the View rule syntax button highlighted.](media/lifecycle-workflow-execution-conditions/view-rule-syntax.png)](media/lifecycle-workflow-execution-conditions/view-rule-syntax.png#lightbox)
+[![Screenshot of the time based attribute trigger details with the View rule syntax button highlighted.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/view-rule-syntax.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/view-rule-syntax.png#lightbox)
 
 ### Time-based comparison examples
 
@@ -106,7 +106,7 @@ The workflow and its schedule must both be enabled for the trigger to be evaluat
 
 The time based attribute scope allows you to define for whom the workflow runs when the time trigger is met.
 
-[![Screenshot of the scope screen for time based attribute trigger.](media/lifecycle-workflow-execution-conditions/time-based-scope.png)](media/lifecycle-workflow-execution-conditions/time-based-scope.png#lightbox)
+[![Screenshot of the scope screen for time based attribute trigger.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/time-based-scope.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/time-based-scope.png#lightbox)
 
 When setting the scope of the time based attribute trigger, the following details are defined:
 
@@ -123,13 +123,13 @@ The rule evaluation is case-sensitive.
 
 The **Attribute change** trigger allows you to set a trigger based on when an attribute changes for users.
 
-[![Screenshot of the attribute changes trigger for a workflow.](media/lifecycle-workflow-execution-conditions/attribute-changes-trigger.png)](media/lifecycle-workflow-execution-conditions/attribute-changes-trigger.png#lightbox)
+[![Screenshot of the attribute changes trigger for a workflow.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/attribute-changes-trigger.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/attribute-changes-trigger.png#lightbox)
 
 When setting a workflow where the trigger type is **Attribute change**, the following details are defined:
 
 | Trigger detail | Description |
 | --- | --- |
-| Trigger Attribute | The trigger attribute defines the attribute that's being changed to trigger the workflow to run. You are also able to set custom attribute triggers. For more information, see [Use Custom Attribute Triggers in Lifecycle Workflows (Preview)](workflow-custom-triggers). |
+| Trigger Attribute | The trigger attribute defines the attribute that's being changed to trigger the workflow to run. You are also able to set custom attribute triggers. For more information, see [Use Custom Attribute Triggers in Lifecycle Workflows (Preview)](workflow-custom-triggers.md). |
 | Action/Operator | Defines the change to the attribute that triggers the workflow to run. |
 | Value | The value of the trigger attribute. |
 
@@ -152,7 +152,7 @@ The rule evaluation is case-sensitive.
 
 For workflows that are triggered based on a group membership change, the workflow runs on a schedule when a user is added to, or removed from, a group.
 
-[![Screenshot of the group membership change trigger.](media/lifecycle-workflow-execution-conditions/group-membership-trigger.png)](media/lifecycle-workflow-execution-conditions/group-membership-trigger.png#lightbox)
+[![Screenshot of the group membership change trigger.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/group-membership-trigger.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/group-membership-trigger.png#lightbox)
 
 When setting a workflow where the trigger type is **Group membership change**, the following details are defined:
 
@@ -164,7 +164,7 @@ When setting a workflow where the trigger type is **Group membership change**, t
 
 The group membership change scope allows you to define for whom the workflow runs when the group membership change trigger is met.
 
-[![Screenshot of setting scope for group membership change.](media/lifecycle-workflow-execution-conditions/group-membership-scope.png)](media/lifecycle-workflow-execution-conditions/group-membership-scope.png#lightbox)
+[![Screenshot of setting scope for group membership change.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/group-membership-scope.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/group-membership-scope.png#lightbox)
 
 When setting the scope of the group membership change trigger, the following details are defined:
 
@@ -177,7 +177,7 @@ When setting the scope of the group membership change trigger, the following det
 
 The **Sign-in inactivity** trigger allows you to set a trigger based on when a certain number of days has passed since the user last signed in.
 
-[![Screenshot of the sign-in inactivity trigger.](media/lifecycle-workflow-execution-conditions/sign-in-inactivity-trigger.png)](media/lifecycle-workflow-execution-conditions/sign-in-inactivity-trigger.png#lightbox)
+[![Screenshot of the sign-in inactivity trigger.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/sign-in-inactivity-trigger.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/sign-in-inactivity-trigger.png#lightbox)
 
 When setting the scope of the sign-in inactivity trigger, the following details are defined:
 
@@ -198,7 +198,7 @@ The sign-in inactivity scope allows you to define for whom the workflow runs whe
 
 The **On-demand only** trigger is set to run the workflow for users you manually select. Workflows with these triggers don't run on a schedule. The users are selected within the scope details section of the workflow.
 
-[![Screenshot of selecting users for manual workflow execution.](media/lifecycle-workflow-execution-conditions/on-demand-select-users.png)](media/lifecycle-workflow-execution-conditions/on-demand-select-users.png#lightbox)
+[![Screenshot of selecting users for manual workflow execution.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/on-demand-select-users.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/on-demand-select-users.png#lightbox)
 
 When setting a workflow where the trigger type is **On-demand only**, the following details are defined:
 
@@ -207,17 +207,17 @@ When setting a workflow where the trigger type is **On-demand only**, the follow
 | Scope type | The scope type determines how the scope of the workflow is defined to run. The default for this is *User selection*. |
 | Selection type | The selection type of the workflow can be set as to either allow you to choose users during its creation for who it runs as soon as the workflow is created, or by allowing you to choose which users to run the workflow for at a later date. |
 
-For a detailed guide on running a workflow on-demand for users, see: [Run a workflow on-demand](on-demand-workflow).
+For a detailed guide on running a workflow on-demand for users, see: [Run a workflow on-demand](on-demand-workflow.md).
 
 ## Execution user scope
 
 After the execution conditions are set for an enabled workflow, you're able to see a list of users who currently meet its execution conditions. This user list is made up of users who the workflow runs for the next time it executes, and is based on the last time the workflow engine evaluated users within your tenant.
 
-[![Screenshot of a list of users in scope of the workflow's execution conditions.](media/lifecycle-workflow-execution-conditions/execution-user-scope.png)](media/lifecycle-workflow-execution-conditions/execution-user-scope.png#lightbox)
+[![Screenshot of a list of users in scope of the workflow's execution conditions.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/execution-user-scope.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-execution-conditions/execution-user-scope.png#lightbox)
 
 If the execution conditions recently changed for the workflow, then the execution user scope list might not be current. When the execution conditions are recently changed, the list refreshes with users meeting the latest execution conditions after the workflow engine evaluates the users again. Before the workflow runs for the users, it also checks to make sure the list of users still meet the current execution conditions.
 
-For a detailed guide on viewing the execution user scope of a specific workflow, see: [Check execution user scope of a workflow](check-workflow-execution-scope).
+For a detailed guide on viewing the execution user scope of a specific workflow, see: [Check execution user scope of a workflow](check-workflow-execution-scope.md).
 
 ## Lifecycle workflow catch-up window
 
@@ -237,4 +237,4 @@ Note
 
 Once the user meets the execution conditions, and is in scope of the workflow, the Lifecycle workflow engine evaluates the user once again before the workflow starts to process them. If the user no longer meets the execution conditions of the workflow, then they won't be processed.
 
-For a detailed guide on setting the execution conditions for a workflow, see: [Create a lifecycle workflow](create-lifecycle-workflow).
+For a detailed guide on setting the execution conditions for a workflow, see: [Create a lifecycle workflow](create-lifecycle-workflow.md).

@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # How to troubleshoot sign-up errors - Microsoft Entra ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../../includes/media/applies-to/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/includes/media/applies-to/applies-to-yes.png) External tenants ([learn more](../../external-id/tenant-configurations.md))
 
 Microsoft Entra sign-up logs help you troubleshoot sign-up failures for users of applications in your external tenant. This article describes how to isolate sign-up failures and understand the root causes.
 
@@ -42,7 +42,7 @@ Microsoft Entra sign-up logs help you troubleshoot sign-up failures for users of
 To research information about specific sign-up error codes, you can use the following tools:
 
 - Enter the error code into the **[Error code lookup tool](https://login.microsoftonline.com/error)** to get the error code description and remediation information.
-- Search for an error code in the **[authentication and authorization error codes reference](../../identity-platform/reference-error-codes)**.
+- Search for an error code in the **[authentication and authorization error codes reference](../../identity-platform/reference-error-codes.md)**.
 
 The following error codes are associated with sign-up events, but this list isn't exhaustive:
 
@@ -72,4 +72,4 @@ The following codes are not actual errors. They indicate expected interruptions 
 
     - This is an expected part of the sign-in flow, where a user is asked if they want to remain signed into this browser to make further sign-ins easier.
 
-If an issue persists despite taking the recommended course of action, open a support request. For more information, see [how to get support for Microsoft Entra ID](../../fundamentals/how-to-get-support).
+If an issue persists despite taking the recommended course of action, open a support request. For more information, see [how to get support for Microsoft Entra ID](../../fundamentals/how-to-get-support.md).

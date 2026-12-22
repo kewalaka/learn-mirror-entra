@@ -42,8 +42,8 @@ In this Quickstart, you'll use the information in the Microsoft Entra sign-in lo
 To complete the scenario in this quickstart, you need:
 
 - **Access to a Microsoft Entra tenant**: If you don't have access to a Microsoft Entra tenant, see [Create your Azure free account today](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- **A test account called Isabella Simonsen**: If you don't know how to create a test account, see [Add cloud-based users](../../fundamentals/how-to-create-delete-users).
-- **Access to the Microsoft Graph API**: If you don't have access yet, see [Microsoft Graph authentication and authorization basics](/en-us/graph/auth/auth-concepts).
+- **A test account called Isabella Simonsen**: If you don't know how to create a test account, see [Add cloud-based users](../../fundamentals/how-to-create-delete-users.md).
+- **Access to the Microsoft Graph API**: If you don't have access yet, see [Microsoft Graph authentication and authorization basics](https://learn.microsoft.com/en-us/graph/auth/auth-concepts).
 
 ## Perform a failed sign-in
 
@@ -63,8 +63,8 @@ This section provides the steps to locate the failed sign-in attempt using the M
 5. Enter the following query and select **Run query**: `https://graph.microsoft.com/beta/auditLogs/signIns?$top=10&$filter=userDisplayName eq 'Isabella Simonsen'`
 6. Review the query response and locate the **status** section of the response.
 
-![Screenshot of the query response with the error status section highlighted.](media/quickstart-access-log-with-graph-api/graph-sign-in-error-sample.png)
+![Screenshot of the query response with the error status section highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/quickstart-access-log-with-graph-api/graph-sign-in-error-sample.png)
 
 ## Clean up resources
 
-When no longer needed, delete the test user. If you don't know how to delete a Microsoft Entra user, see [Delete users from Microsoft Entra ID](../../fundamentals/how-to-create-delete-users).
+When no longer needed, delete the test user. If you don't know how to delete a Microsoft Entra user, see [Delete users from Microsoft Entra ID](../../fundamentals/how-to-create-delete-users.md).

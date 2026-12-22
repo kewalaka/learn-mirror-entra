@@ -40,7 +40,7 @@ Important
 
 Client ID Metadata Document support in Microsoft Entra ID is in public preview. This preview is provided without a service-level agreement and isn't recommended for production workloads. Some features might be unsupported or have constrained capabilities. For more information, see [Universal License Terms for Online Services](https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all).
 
-Before implementing CIMD, review [Client ID Metadata Documents in Microsoft Entra ID](client-id-metadata-documents) to understand the supported scenarios, security model, and limitations.
+Before implementing CIMD, review [Client ID Metadata Documents in Microsoft Entra ID](client-id-metadata-documents.md) to understand the supported scenarios, security model, and limitations.
 
 ## Prerequisites
 
@@ -50,11 +50,11 @@ To complete this procedure, you need:
 - A stable public HTTPS endpoint where you can publish a JSON document.
 - An MCP server secured with Microsoft Entra ID. See Prepare the MCP server.
 - A Microsoft Entra tenant in which CIMD support is available.
-- A tenant administrator who can [add the CIMD client and grant delegated permissions](manage-client-id-metadata-document-clients#add-via-admin-center) when user consent isn't available. Give the administrator the document URL, target resource, and requested scopes before testing sign-in.
+- A tenant administrator who can [add the CIMD client and grant delegated permissions](manage-client-id-metadata-document-clients.md#add-via-admin-center) when user consent isn't available. Give the administrator the document URL, target resource, and requested scopes before testing sign-in.
 
 ## Prepare the MCP server
 
-A CIMD client learns everything about the MCP server from the server's protected resource metadata and from Microsoft Entra ID. Set up the server by following [Secure an MCP server with Microsoft Entra ID](secure-mcp-server-with-entra-id). That article covers registering the server, exposing a delegated scope, publishing protected resource metadata, and validating access tokens.
+A CIMD client learns everything about the MCP server from the server's protected resource metadata and from Microsoft Entra ID. Set up the server by following [Secure an MCP server with Microsoft Entra ID](secure-mcp-server-with-entra-id.md). That article covers registering the server, exposing a delegated scope, publishing protected resource metadata, and validating access tokens.
 
 Host the MCP endpoint at a nonempty path with no trailing slash, such as `https://mcp.contoso.com/mcp`. Don't use the host root: some MCP clients append a slash, causing token acquisition to fail because the resource identifier no longer matches. Microsoft Entra ID doesn't accept trailing slashes on Application ID URIs.
 

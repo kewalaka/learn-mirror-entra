@@ -32,9 +32,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Authenticate users in a Node.js CLI application - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
-This tutorial is the final part of a tutorial series that demonstrates building a Node.js command line interface (CLI) app and preparing it for authentication using the Microsoft Entra admin center. In [part 1 of this series](tutorial-cli-app-node-sign-in-prepare-app), you built a Node.js CLI application and prepared it for authentication. This tutorial shows you how to authenticate users in the Node.js CLI application you built.
+This tutorial is the final part of a tutorial series that demonstrates building a Node.js command line interface (CLI) app and preparing it for authentication using the Microsoft Entra admin center. In [part 1 of this series](tutorial-cli-app-node-sign-in-prepare-app.md), you built a Node.js CLI application and prepared it for authentication. This tutorial shows you how to authenticate users in the Node.js CLI application you built.
 
 - Import the required modules and MSAL configuration
 - Create an instance of a public client application
@@ -59,7 +59,7 @@ In this code snippet, you import the `PublicClientApplication` and `InteractionR
 
 ## Create an instance of a PublicClientApplication object
 
-To use MSAL Node, you must first create an instance of a [`PublicClientApplication`](/en-us/javascript/api/@azure/msal-node/publicclientapplication) object using the `msalConfig` object. The initialized `PublicClientApplication` object is used to authenticate the user and obtain an access token.
+To use MSAL Node, you must first create an instance of a [`PublicClientApplication`](https://learn.microsoft.com/en-us/javascript/api/@azure/msal-node/publicclientapplication) object using the `msalConfig` object. The initialized `PublicClientApplication` object is used to authenticate the user and obtain an access token.
 
 In *index.js*, add the following code to initialize the public client application:
 
@@ -155,9 +155,9 @@ To run and test your Node.js CLI application, ensure you've replaced the placeho
     ```
 2. The browser opens up automatically and you should see a page similar to the following:
 
-    ![Screenshot of the sign in page in a node CLI application.](media/tutorial-node-cli-app-sign-in/node-cli-app-sign-in-page.png)
+    ![Screenshot of the sign in page in a node CLI application.](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-node-cli-app-sign-in/node-cli-app-sign-in-page.png)
 3. On the sign-in page, type your **Email address**. If you don't have an account, select **No account? Create one**, which starts the sign-up flow.
 4. If you choose the sign-up option, after filling in your email, one-time passcode, new password and more account details, you complete the whole sign-up flow. After completing the sign up flow and signing in, you see a page similar to the following screenshot:
 
-    ![Screenshot showing a signed-in user in a node CLI application.](media/tutorial-node-cli-app-sign-in/node-cli-app-signed-in-user.png)
+    ![Screenshot showing a signed-in user in a node CLI application.](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-node-cli-app-sign-in/node-cli-app-signed-in-user.png)
 5. Move back to the terminal and see your authentication information including the ID token claims returned by Microsoft Entra.

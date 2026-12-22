@@ -67,11 +67,11 @@ Note
 
 For security reasons, public user contact information fields shouldn't be used to perform MFA. Instead, users should populate their authentication method numbers to be used for MFA.
 
-![Screenshot of how to add authentication methods from the Microsoft Entra admin center.](media/howto-mfa-userdevicesettings/add-authentication-method-detail.png)
+![Screenshot of how to add authentication methods from the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-userdevicesettings/add-authentication-method-detail.png)
 
 To add or change authentication methods for a user in the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference#authentication-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference.md#authentication-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Choose the user for whom you wish to add or change an authentication method and select **Authentication methods**.
 4. At the top of the window, select **+ Add authentication method**.
@@ -108,13 +108,13 @@ Remove a specific phone method for a user
 Remove-MgUserAuthenticationPhoneMethod -UserId balas@contoso.com -PhoneAuthenticationMethodId 00aa00aa-bb11-cc22-dd33-44ee44ee44ee
 ```
 
-Authentication methods can also be managed using Microsoft Graph APIs. For more information, see [Authentication and authorization basics](/en-us/graph/auth/auth-concepts).
+Authentication methods can also be managed using Microsoft Graph APIs. For more information, see [Authentication and authorization basics](https://learn.microsoft.com/en-us/graph/auth/auth-concepts).
 
 ## Manage user authentication options
 
-[Authentication Administrators](../role-based-access-control/permissions-reference#authentication-administrator) can require other users to reset their password, re-register for MFA, or revoke the user's sessions. Users can't update their own user object. To change or reset their own security methods, users can go to [Security info](https://aka.ms/security-info), or go to [self-service password reset](https://aka.ms/sspr) to reset their password. To manage other user's settings, complete the following steps:
+[Authentication Administrators](../role-based-access-control/permissions-reference.md#authentication-administrator) can require other users to reset their password, re-register for MFA, or revoke the user's sessions. Users can't update their own user object. To change or reset their own security methods, users can go to [Security info](https://aka.ms/security-info), or go to [self-service password reset](https://aka.ms/sspr) to reset their password. To manage other user's settings, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference#authentication-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference.md#authentication-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Choose the user you wish to perform an action on and select **Authentication methods**. At the top of the window, then choose one of the following options for the user:
 
@@ -128,9 +128,9 @@ For users that have defined app passwords, administrators can also choose to del
 
 To delete a user's app passwords, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference#authentication-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference.md#authentication-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
-3. Select **Multifactor authentication**. You may need to scroll to the right to see this menu option. Select the example screenshot below to see the full window and menu location: [![Screenshot of select multifactor authentication from the Users window in Microsoft Entra ID.](media/howto-mfa-userstates/selectmfa-cropped.png)](media/howto-mfa-userstates/selectmfa.png#lightbox)
+3. Select **Multifactor authentication**. You may need to scroll to the right to see this menu option. Select the example screenshot below to see the full window and menu location: [![Screenshot of select multifactor authentication from the Users window in Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-userstates/selectmfa-cropped.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-userstates/selectmfa.png#lightbox)
 4. Check the box next to the user or users that you wish to manage. A list of quick step options appears on the right.
-5. Select **Manage user settings**, then check the box for **Delete all existing app passwords generated by the selected users**, as shown in the following example: ![Screenshot of delete all existing app passwords.](media/howto-mfa-userdevicesettings/deleteapppasswords.png)
+5. Select **Manage user settings**, then check the box for **Delete all existing app passwords generated by the selected users**, as shown in the following example: ![Screenshot of delete all existing app passwords.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-userdevicesettings/deleteapppasswords.png)
 6. Select **save**, then **close**.

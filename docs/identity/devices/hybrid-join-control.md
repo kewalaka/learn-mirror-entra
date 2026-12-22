@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Targeted deployments of Microsoft Entra hybrid join - Microsoft Entra ID
 
-You can validate your [planning and prerequisites](hybrid-join-plan) for hybrid Microsoft Entra joining devices using a targeted deployment before enabling it across the entire organization. This article explains how to accomplish a targeted deployment of Microsoft Entra hybrid join.
+You can validate your [planning and prerequisites](hybrid-join-plan.md) for hybrid Microsoft Entra joining devices using a targeted deployment before enabling it across the entire organization. This article explains how to accomplish a targeted deployment of Microsoft Entra hybrid join.
 
 Caution
 
@@ -49,7 +49,7 @@ To do a targeted deployment of Microsoft Entra hybrid join on Windows devices, y
 1. Clear the Service Connection Point (SCP) entry from Windows Server Active Directory if it exists.
 2. Configure client-side registry setting for SCP on your domain-joined computers using a Group Policy Object (GPO).
 3. If you're using Active Directory Federation Services (AD FS), you must also configure the client-side registry setting for SCP on your AD FS server using a GPO.
-4. You might need to [customize synchronization options](../hybrid/connect/how-to-connect-post-installation#additional-tasks-available-in-azure-ad-connect) in Microsoft Entra Connect to enable device synchronization.
+4. You might need to [customize synchronization options](../hybrid/connect/how-to-connect-post-installation.md#additional-tasks-available-in-azure-ad-connect) in Microsoft Entra Connect to enable device synchronization.
 
 Tip
 
@@ -101,12 +101,12 @@ If your Microsoft Entra ID is federated with AD FS, you first need to configure 
 
 Note
 
-If you failed to configure client-side SCP on your AD FS servers, the source for device identities would be considered as on-premises. AD FS will then start deleting device objects from on-premises directory after the stipulated period defined in the AD FS Device Registration's attribute "MaximumInactiveDays". AD FS Device Registration objects can be found using the [Get-AdfsDeviceRegistration cmdlet](/en-us/powershell/module/adfs/get-adfsdeviceregistration).
+If you failed to configure client-side SCP on your AD FS servers, the source for device identities would be considered as on-premises. AD FS will then start deleting device objects from on-premises directory after the stipulated period defined in the AD FS Device Registration's attribute "MaximumInactiveDays". AD FS Device Registration objects can be found using the [Get-AdfsDeviceRegistration cmdlet](https://learn.microsoft.com/en-us/powershell/module/adfs/get-adfsdeviceregistration).
 
 ## Why a device might be in a pending state
 
-When you configure a **Microsoft Entra hybrid join** task in the Microsoft Entra Connect Sync for your on-premises devices, the task syncs device objects to Microsoft Entra ID, and temporarily set the registered state of the devices to "pending" before the device completes the device registration. This pending state is because the device must be added to the Microsoft Entra directory before it can be registered. For more information about the device registration process, see [How it works: Device registration](device-registration-how-it-works#hybrid-azure-ad-joined-in-managed-environments).
+When you configure a **Microsoft Entra hybrid join** task in the Microsoft Entra Connect Sync for your on-premises devices, the task syncs device objects to Microsoft Entra ID, and temporarily set the registered state of the devices to "pending" before the device completes the device registration. This pending state is because the device must be added to the Microsoft Entra directory before it can be registered. For more information about the device registration process, see [How it works: Device registration](device-registration-how-it-works.md#hybrid-azure-ad-joined-in-managed-environments).
 
 ## Post validation
 
-After you verify that everything works as expected, you can automatically register the rest of your Windows devices with Microsoft Entra ID. Automate Microsoft Entra hybrid join by [configuring the SCP using Microsoft Entra Connect](how-to-hybrid-join).
+After you verify that everything works as expected, you can automatically register the rest of your Windows devices with Microsoft Entra ID. Automate Microsoft Entra hybrid join by [configuring the SCP using Microsoft Entra Connect](how-to-hybrid-join.md).

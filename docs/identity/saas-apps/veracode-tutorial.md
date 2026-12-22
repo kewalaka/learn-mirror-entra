@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A Veracode single sign-on (SSO)-enabled subscription.
 
@@ -61,12 +61,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Veracode into Microsoft Entra ID, add Veracode from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type "Veracode" in the search box.
 4. Select **Veracode** from the results panel, and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Veracode
 
@@ -89,14 +89,14 @@ Follow these steps to enable Microsoft Entra SSO.
 2. Again under the **Manage** tab, select **Single sign-on**, then select **SAML**.
 3. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 4. The Relay state field should be autopopulated with `https://web.analysiscenter.veracode.com/login/#/saml`. The rest of these fields will populate after setting up SAML within the Veracode Platform.
 5. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)**. Select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot of SAML Signing Certificate section, with Download link highlighted.](common/certificatebase64.png)
+    ![Screenshot of SAML Signing Certificate section, with Download link highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 6. Veracode expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![Screenshot of User Attributes &amp; Claims section.](common/default-attributes.png)
+    ![Screenshot of User Attributes &amp; Claims section.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 7. Veracode also expects a few more attributes to be passed back in the SAML response. These attributes are also pre-populated, but you can review them per your requirements.
 
     | Name | Source attribute |
@@ -106,11 +106,11 @@ Follow these steps to enable Microsoft Entra SSO.
     | email | User.mail |
 8. On the **Set up Veracode** section, copy and save the provided URLs to use later in your Veracode Platform SAML setup.
 
-    ![Screenshot of Set up Veracode section, with configuration URLs highlighted.](common/copy-configuration-urls.png)
+    ![Screenshot of Set up Veracode section, with configuration URLs highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Veracode SSO
 
@@ -122,11 +122,11 @@ Notes:
 1. In a different web browser window, sign in to your Veracode company site as an administrator.
 2. From the menu on the top, select **Settings** &gt; **Admin**.
 
-    ![Screenshot of Veracode Administration, with Settings icon and Admin highlighted.](media/veracode-tutorial/admin.png)
+    ![Screenshot of Veracode Administration, with Settings icon and Admin highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/veracode-tutorial/admin.png)
 3. Select the **SAML Certificate** tab.
 4. In the **SAML Certificate** section, perform the following steps:
 
-    ![Screenshot of Organization SAML Settings section.](media/veracode-tutorial/saml.png)
+    ![Screenshot of Organization SAML Settings section.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/veracode-tutorial/saml.png)
 
     a. For **Issuer**, paste the value of the **Microsoft Entra Identifier** that you've copied.
 
@@ -144,12 +144,12 @@ Notes:
     | Relay State URL | Relay State |
 6. Select the **JIT Provisioning** tab.
 
-    ![Screenshot of JIT Provisioning tab, with various options highlighted.](media/veracode-tutorial/just-in-time.png)
+    ![Screenshot of JIT Provisioning tab, with various options highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/veracode-tutorial/just-in-time.png)
 7. In the **Organization Settings** section, toggle the **Configure Default Settings for Just-in-Time user provisioning** setting to **On**.
 8. In the **Basic Settings** section, for **User Data Updates**, select **Prefer Veracode User Data**. This will cause conflicts between data passed in the SAML assertion from Microsoft Entra ID and user data in the Veracode platform to be resolved using the Veracode user data.
 9. In the **Access Settings** section, under **User Roles**, select from the following For more information about Veracode user roles, see the [Veracode Documentation](https://docs.veracode.com/r/c_role_permissions):
 
-    ![Screenshot of JIT Provisioning User Roles, with various options highlighted.](media/veracode-tutorial/user-roles.png)
+    ![Screenshot of JIT Provisioning User Roles, with various options highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/veracode-tutorial/user-roles.png)
 
     - **Policy Administrator**
     - **Reviewer**

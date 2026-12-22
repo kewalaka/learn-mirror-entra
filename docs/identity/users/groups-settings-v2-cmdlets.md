@@ -38,16 +38,16 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-- [Azure portal](/en-us/entra/fundamentals/how-to-manage-groups?context=azure/active-directory/users-groups-roles/context/ugr-context)
-- [PowerShell](groups-settings-v2-cmdlets)
+- [Azure portal](https://learn.microsoft.com/en-us/entra/fundamentals/how-to-manage-groups?context=azure/active-directory/users-groups-roles/context/ugr-context)
+- [PowerShell](groups-settings-v2-cmdlets.md)
 
-This article contains examples of how to use PowerShell to manage your groups in Microsoft Entra ID, part of Microsoft Entra. It also tells you how to get set up with the Microsoft Graph PowerShell module. First, you must [download the Microsoft Graph PowerShell module](/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&amp;preserve-view=true).
+This article contains examples of how to use PowerShell to manage your groups in Microsoft Entra ID, part of Microsoft Entra. It also tells you how to get set up with the Microsoft Graph PowerShell module. First, you must [download the Microsoft Graph PowerShell module](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&preserve-view=true).
 
 ## Prerequisites
 
-- [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&amp;preserve-view=true) installed.
-- Sign in with an account that has at least the [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator) role.
-- The `Group.ReadWrite.All` permission scope must be consented for the Microsoft Graph PowerShell application in your tenant. When you run `Connect-MgGraph`, you're prompted to consent if it hasn't been granted previously. An admin account is required for initial consent. For more information, see [Get started with the Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/get-started?view=graph-powershell-1.0&amp;preserve-view=true).
+- [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&preserve-view=true) installed.
+- Sign in with an account that has at least the [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator) role.
+- The `Group.ReadWrite.All` permission scope must be consented for the Microsoft Graph PowerShell application in your tenant. When you run `Connect-MgGraph`, you're prompted to consent if it hasn't been granted previously. An admin account is required for initial consent. For more information, see [Get started with the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/get-started?view=graph-powershell-1.0&preserve-view=true).
 
 ## Install the Microsoft Graph PowerShell module
 
@@ -68,7 +68,7 @@ Script     1.27.0                Microsoft.Graph.Authentication      {Add-MgEnvi
 Script     1.27.0                Microsoft.Graph.Groups              {Add-MgGroupDriveListContentTypeCopy, Add-MgGroupDriveListContentTypeCopyF…
 ```
 
-Now you can start using the cmdlets in the module. For a full description of the cmdlets in the Microsoft Graph module, refer to the online reference documentation for [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&amp;preserve-view=true).
+Now you can start using the cmdlets in the module. For a full description of the cmdlets in the Microsoft Graph module, refer to the online reference documentation for [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&preserve-view=true).
 
 ## Connect to the directory
 
@@ -158,7 +158,7 @@ You can search for a specific group using the `-Filter` parameter. This paramete
 
 Note
 
-The MgGroup PowerShell cmdlets implement the OData query standard. For more information, see **$filter** in [OData system query options using the OData endpoint](/en-us/previous-versions/dynamicscrm-2015/developers-guide/gg309461%28v=crm.7%29#BKMK_filter).
+The MgGroup PowerShell cmdlets implement the OData query standard. For more information, see **$filter** in [OData system query options using the OData endpoint](https://learn.microsoft.com/en-us/previous-versions/dynamicscrm-2015/developers-guide/gg309461%28v=crm.7%29#BKMK_filter).
 
 Here you have an example that shows how to pull all groups that don't have an expiration policy applied.
 

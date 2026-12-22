@@ -38,12 +38,12 @@ This guide is the operational foundation for running Microsoft Entra Global Secu
 
 For capability-specific operations, see the individual guides:
 
-- [Private Access operations](how-to-operate-private-access)
-- [Internet Access operations](how-to-operate-internet-access)
-- [Remote Networks operations](how-to-operate-remote-networks)
-- [Microsoft Traffic operations](how-to-operate-microsoft-traffic)
+- [Private Access operations](how-to-operate-private-access.md)
+- [Internet Access operations](how-to-operate-internet-access.md)
+- [Remote Networks operations](how-to-operate-remote-networks.md)
+- [Microsoft Traffic operations](how-to-operate-microsoft-traffic.md)
 
-For initial deployment and configuration, see the [Global Secure Access deployment guide](/en-us/entra/architecture/gsa-deployment-guide-intro). For identity-layer security investigations and incident response, see the [Microsoft Entra Security Operations Guide](https://aka.ms/AzureADSecOps).
+For initial deployment and configuration, see the [Global Secure Access deployment guide](../architecture/gsa-deployment-guide-intro.md). For identity-layer security investigations and incident response, see the [Microsoft Entra Security Operations Guide](https://aka.ms/AzureADSecOps).
 
 ## Roles and responsibilities
 
@@ -107,11 +107,11 @@ Important
 
 For **normal** and **major** changes:
 
-1. **Submit a change request**—Document the change description, rationale, affected components, risk assessment, rollback plan, and testing results. Use the [change request template](reference-change-request-template).
+1. **Submit a change request**—Document the change description, rationale, affected components, risk assessment, rollback plan, and testing results. Use the [change request template](reference-change-request-template.md).
 2. **Test in a non-production environment**—If possible, validate the change in a test tenant or with a pilot user group.
 3. **Gain approval**—Route to the Service Owner (for normal changes) or Change Advisory Board (for major changes).
 4. **Back up current configuration**—Export the affected configuration using Graph API before making changes. See the configuration export scripts in each capability guide.
-5. **Communicate**—Notify affected users and support teams. Use the [communication plan template](reference-communication-plan) for major changes.
+5. **Communicate**—Notify affected users and support teams. Use the [communication plan template](reference-communication-plan.md) for major changes.
 6. **Execute during maintenance window**—For service-affecting changes, schedule during low-usage hours.
 7. **Verify**—Confirm the change works as intended. Check traffic logs, alert status, and user connectivity.
 8. **Document**—Record the change outcome in your IT service management (ITSM) system. Close the change request.
@@ -136,14 +136,14 @@ Use two complementary mechanisms: **Graph API JSON exports** for GSA-specific re
 
 Back up GSA configurations on a weekly automated schedule and before every normal or major change. Use the Graph API PowerShell export scripts in each capability guide:
 
-- [Private Access configuration](how-to-operate-private-access#export-private-access-configuration-via-graph-api) (for example, connector groups, application segments)
-- [Internet Access configuration](how-to-operate-internet-access#export-internet-access-configuration-via-graph-api) (for example, web filtering policies)
-- [Remote Networks configuration](how-to-operate-remote-networks#export-remote-network-configuration-via-graph-api)
-- [Microsoft Traffic profile configuration](how-to-operate-microsoft-traffic#export-microsoft-traffic-profile-configuration-via-graph-api)
+- [Private Access configuration](how-to-operate-private-access.md#export-private-access-configuration-via-graph-api) (for example, connector groups, application segments)
+- [Internet Access configuration](how-to-operate-internet-access.md#export-internet-access-configuration-via-graph-api) (for example, web filtering policies)
+- [Remote Networks configuration](how-to-operate-remote-networks.md#export-remote-network-configuration-via-graph-api)
+- [Microsoft Traffic profile configuration](how-to-operate-microsoft-traffic.md#export-microsoft-traffic-profile-configuration-via-graph-api)
 
 #### GSA-related Microsoft Entra ID objects — Microsoft Entra Backup and Recovery
 
-Microsoft Entra ID provides a native [Backup and Recovery service](/en-us/graph/api/resources/entrarecoveryservices-backup-recovery-overview?view=graph-rest-beta&amp;preserve-view=true) (beta) that takes an automatic daily snapshot of supported directory objects and allows scoped restore. The snapshots cover objects that directly affect GSA:
+Microsoft Entra ID provides a native [Backup and Recovery service](https://learn.microsoft.com/en-us/graph/api/resources/entrarecoveryservices-backup-recovery-overview?view=graph-rest-beta&preserve-view=true) (beta) that takes an automatic daily snapshot of supported directory objects and allows scoped restore. The snapshots cover objects that directly affect GSA:
 
 - **Conditional Access policies**—policies that gate GSA traffic profiles and compliant-network enforcement
 - **Named location policies**—named locations referenced by CA rules (including the GSA-managed compliant network location)
@@ -177,7 +177,7 @@ Always run a **preview job** with scoped filters before executing a recovery job
 | Start-GsaEntraRecoveryPreview.ps1 | Create a scoped preview job for Conditional Access policies, named locations, and GSA service principals. Scope defaults to the GSA-relevant entity types; override with `-EntityTypes` when needed. | `POST /directory/recovery/snapshots/{id}/recoveryPreviewJobs` |
 | Invoke-GsaEntraRecovery.ps1 | After the preview is reviewed and approved, execute the recovery job with the same filter scope and log the outcome. Requires `-Force` or interactive confirmation. | `POST /directory/recovery/snapshots/{id}/recoveryJobs` |
 
-Each playbook is authored in the numbered playbook format used across the guide (see script `.NOTES` header for Trigger, Required permissions, and references). For the end-to-end concept, see [Microsoft Entra Backup and Recovery overview](/en-us/entra/backup/overview).
+Each playbook is authored in the numbered playbook format used across the guide (see script `.NOTES` header for Trigger, Required permissions, and references). For the end-to-end concept, see [Microsoft Entra Backup and Recovery overview](../backup/overview.md).
 
 Important
 
@@ -237,7 +237,7 @@ The following tools provide operational visibility across all GSA capabilities. 
 
 #### Global Secure Access dashboard
 
-The built-in [Global Secure Access dashboard](/en-us/entra/global-secure-access/concept-traffic-dashboard) in the Microsoft Entra admin center provides a single-pane overview of all traffic flowing through the service. Navigate to **Global Secure Access** &gt; **Dashboard** to view:
+The built-in [Global Secure Access dashboard](concept-traffic-dashboard.md) in the Microsoft Entra admin center provides a single-pane overview of all traffic flowing through the service. Navigate to **Global Secure Access** &gt; **Dashboard** to view:
 
 - Traffic volume and trends across all profiles (Private Access, Internet Access, Microsoft Traffic)
 - Top users and destinations
@@ -246,11 +246,11 @@ The built-in [Global Secure Access dashboard](/en-us/entra/global-secure-access/
 
 #### Traffic logs
 
-The [traffic logs](/en-us/entra/global-secure-access/how-to-view-traffic-logs) provide session-level detail for all GSA traffic. Navigate to **Global Secure Access** &gt; **Monitor** &gt; **Traffic logs** to filter by user, destination, policy action, and connection status. Traffic logs are also available in Log Analytics via the `NetworkAccessTraffic` table for Kusto Query Language (KQL) queries.
+The [traffic logs](how-to-view-traffic-logs.md) provide session-level detail for all GSA traffic. Navigate to **Global Secure Access** &gt; **Monitor** &gt; **Traffic logs** to filter by user, destination, policy action, and connection status. Traffic logs are also available in Log Analytics via the `NetworkAccessTraffic` table for Kusto Query Language (KQL) queries.
 
 #### Remote network health logs
 
-The [remote network health logs](/en-us/entra/global-secure-access/how-to-remote-network-health-logs) provide tunnel-level status and connectivity data for all branch sites. Navigate to **Global Secure Access** &gt; **Monitor** &gt; **Remote network health logs** to view:
+The [remote network health logs](how-to-remote-network-health-logs.md) provide tunnel-level status and connectivity data for all branch sites. Navigate to **Global Secure Access** &gt; **Monitor** &gt; **Remote network health logs** to view:
 
 - Tunnel connectivity status (connected, disconnected) per remote network
 - Last state change timestamps
@@ -261,11 +261,11 @@ Remote network health data is also available in Log Analytics via the `RemoteNet
 
 #### Enriched Microsoft 365 logs
 
-The [enriched Microsoft 365 logs](/en-us/entra/global-secure-access/how-to-view-enriched-logs) augment standard Microsoft 365 audit events with network context from GSA (source IP, device, user agent). Navigate to **Global Secure Access** &gt; **Monitor** &gt; **Enriched Microsoft 365 logs** to correlate Microsoft 365 activity with network-level details. These logs require the Microsoft traffic profile to be enabled.
+The [enriched Microsoft 365 logs](how-to-view-enriched-logs.md) augment standard Microsoft 365 audit events with network context from GSA (source IP, device, user agent). Navigate to **Global Secure Access** &gt; **Monitor** &gt; **Enriched Microsoft 365 logs** to correlate Microsoft 365 activity with network-level details. These logs require the Microsoft traffic profile to be enabled.
 
 #### Alerts
 
-The [Global Secure Access alerts](/en-us/entra/global-secure-access/concept-alerts) view surfaces platform-level issues, including unhealthy connectors, configuration changes to traffic forwarding, and integration alerts from third-party security services. Navigate to **Global Secure Access** &gt; **Monitor** &gt; **Alerts**. When exported via Microsoft Entra diagnostic settings (`NetworkAccessAlerts` category), alerts are available in Log Analytics via the `NetworkAccessAlerts` table for KQL queries and Sentinel analytics rules.
+The [Global Secure Access alerts](concept-alerts.md) view surfaces platform-level issues, including unhealthy connectors, configuration changes to traffic forwarding, and integration alerts from third-party security services. Navigate to **Global Secure Access** &gt; **Monitor** &gt; **Alerts**. When exported via Microsoft Entra diagnostic settings (`NetworkAccessAlerts` category), alerts are available in Log Analytics via the `NetworkAccessAlerts` table for KQL queries and Sentinel analytics rules.
 
 #### Microsoft Sentinel workbooks
 
@@ -276,13 +276,13 @@ The **Global Secure Access** workbook in Microsoft Sentinel provides advanced op
 
 Note
 
-The workbook requires the Global Secure Access solution from the [Microsoft Sentinel content hub](/en-us/azure/sentinel/sentinel-solutions-catalog). If the workbook isn't visible, go to **Content management** &gt; **Content hub**, search for **Global Secure Access**, and install the solution.
+The workbook requires the Global Secure Access solution from the [Microsoft Sentinel content hub](https://learn.microsoft.com/en-us/azure/sentinel/sentinel-solutions-catalog). If the workbook isn't visible, go to **Content management** &gt; **Content hub**, search for **Global Secure Access**, and install the solution.
 
-Pin frequently used views to a shared [Azure dashboard](/en-us/azure/azure-portal/azure-portal-dashboards) for team-wide visibility.
+Pin frequently used views to a shared [Azure dashboard](https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-dashboards) for team-wide visibility.
 
 #### Security Copilot
 
-Use [Microsoft Security Copilot](/en-us/security-copilot/) to speed cross-product investigation and correlation when an alert spans Entra, Global Secure Access, and Microsoft Sentinel data sources. Don't use it as a replacement for the dashboards, logs, and alerting workflows described earlier in this section.
+Use [Microsoft Security Copilot](https://learn.microsoft.com/en-us/security-copilot/) to speed cross-product investigation and correlation when an alert spans Entra, Global Secure Access, and Microsoft Sentinel data sources. Don't use it as a replacement for the dashboards, logs, and alerting workflows described earlier in this section.
 
 Prompt examples:
 
@@ -292,7 +292,7 @@ Prompt examples:
 
 #### Graph API and PowerShell
 
-Automate report generation with custom scripts that query Log Analytics via the [Azure Monitor Query API](/en-us/azure/azure-monitor/logs/api/overview) and output formatted reports. See the automated weekly report playbook for an example.
+Automate report generation with custom scripts that query Log Analytics via the [Azure Monitor Query API](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/api/overview) and output formatted reports. See the automated weekly report playbook for an example.
 
 ### Automated weekly report (example playbook)
 
@@ -349,21 +349,21 @@ Run a structured feature review every month and bring the outcome into the quart
 
 | Cadence | Role | Automated by | Procedure | What to do next |
 | --- | --- | --- | --- | --- |
-| Monthly | Service Owner + Network Security Engineer + Identity Engineer | Manual—documentation review | Review two sources for new features, preview announcements, deprecations, release notes, and breaking changes across all GSA capabilities: [What's new in Microsoft Entra](/en-us/entra/fundamentals/whats-new) and the [Global Secure Access documentation](/en-us/entra/global-secure-access/). Record each relevant item and map it to the affected capability guide. Assess operational impact, prerequisites, licensing impact, and rollout risk. | Create change requests for features that improve security posture or operational efficiency. Schedule testing for approved candidates, track preview items on the roadmap, and update runbooks, alert thresholds, and operating procedures when Microsoft changes service behavior or retires functionality. |
+| Monthly | Service Owner + Network Security Engineer + Identity Engineer | Manual—documentation review | Review two sources for new features, preview announcements, deprecations, release notes, and breaking changes across all GSA capabilities: [What's new in Microsoft Entra](../fundamentals/whats-new.md) and the [Global Secure Access documentation](index.md). Record each relevant item and map it to the affected capability guide. Assess operational impact, prerequisites, licensing impact, and rollout risk. | Create change requests for features that improve security posture or operational efficiency. Schedule testing for approved candidates, track preview items on the roadmap, and update runbooks, alert thresholds, and operating procedures when Microsoft changes service behavior or retires functionality. |
 
 Tip
 
-Use the capability guides to capture feature-specific actions after the shared review. For example, update [Private Access operations](how-to-operate-private-access), [Internet Access operations](how-to-operate-internet-access), [Remote Networks operations](how-to-operate-remote-networks), or [Microsoft Traffic operations](how-to-operate-microsoft-traffic) when a change affects only one capability.
+Use the capability guides to capture feature-specific actions after the shared review. For example, update [Private Access operations](how-to-operate-private-access.md), [Internet Access operations](how-to-operate-internet-access.md), [Remote Networks operations](how-to-operate-remote-networks.md), or [Microsoft Traffic operations](how-to-operate-microsoft-traffic.md) when a change affects only one capability.
 
 ### Training and knowledge sharing
 
 - Schedule quarterly knowledge-sharing sessions, especially after major GSA feature releases.
-- Monitor the [Microsoft Tech Community for Global Secure Access](https://techcommunity.microsoft.com/) and the [Global Secure Access documentation](/en-us/entra/global-secure-access/) for updates.
-- Stay informed via [Microsoft Entra what's new](/en-us/entra/fundamentals/whats-new) for feature announcements and deprecation notices.
+- Monitor the [Microsoft Tech Community for Global Secure Access](https://techcommunity.microsoft.com/) and the [Global Secure Access documentation](index.md) for updates.
+- Stay informed via [Microsoft Entra what's new](../fundamentals/whats-new.md) for feature announcements and deprecation notices.
 - Track three release notes so your team keeps current with connector and client versions, new features, and update requirements:
-    - [Microsoft Entra private network connector version release history](/en-us/entra/global-secure-access/reference-version-history)
-    - [Global Secure Access client for Windows release notes](/en-us/entra/global-secure-access/reference-windows-client-release-history)
-    - [Global Secure Access client for macOS release notes](/en-us/entra/global-secure-access/reference-macos-client-release-history)
+    - [Microsoft Entra private network connector version release history](reference-version-history.md)
+    - [Global Secure Access client for Windows release notes](reference-windows-client-release-history.md)
+    - [Global Secure Access client for macOS release notes](reference-macos-client-release-history.md)
 
 Tip
 
@@ -376,7 +376,7 @@ Review your GSA capacity and configuration when:
 | Trigger | Action |
 | --- | --- |
 | Merger, acquisition, or divestiture | Assess new users, sites, and applications. Plan capacity and policy updates. |
-| New office or branch site | Evaluate whether to use client-based access or remote network (GRE/IPsec) connectivity. See [Remote Networks operations](how-to-operate-remote-networks). |
+| New office or branch site | Evaluate whether to use client-based access or remote network (GRE/IPsec) connectivity. See [Remote Networks operations](how-to-operate-remote-networks.md). |
 | Significant remote workforce growth | Verify connector and license capacity. Review Private Access performance baselines. |
 | New cloud application adoption | Verify the application is properly classified in web filtering policies. Add application segments if needed for Private Access. |
 | Regulatory or compliance changes | Review policies for alignment. Update reporting to cover new compliance requirements. |

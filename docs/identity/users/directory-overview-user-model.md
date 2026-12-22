@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-This article introduces an administrator for Microsoft Entra ID, part of Microsoft Entra, to the relationship between top [identity management](../../fundamentals/what-is-entra?context=azure/active-directory/users-groups-roles/context/ugr-context) tasks for users in terms of their groups, licenses, deployed enterprise apps, and administrator roles. As your organization grows, you can use Microsoft Entra groups and administrator roles to:
+This article introduces an administrator for Microsoft Entra ID, part of Microsoft Entra, to the relationship between top [identity management](https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra?context=azure/active-directory/users-groups-roles/context/ugr-context) tasks for users in terms of their groups, licenses, deployed enterprise apps, and administrator roles. As your organization grows, you can use Microsoft Entra groups and administrator roles to:
 
 - Assign licenses to groups instead of assigning licenses to individual users.
 - Grant permissions to delegate Microsoft Entra management work to personnel in less-privileged roles.
@@ -48,7 +48,7 @@ This article introduces an administrator for Microsoft Entra ID, part of Microso
 
 You can use groups in Microsoft Entra ID to assign licenses, or deployed enterprise apps, to large numbers of users. You can also use groups to assign all administrator roles except for Microsoft Entra Global Administrator, or you can grant access to external resources, such as SaaS applications or SharePoint sites.
 
-You can use [dynamic membership groups](groups-create-rule) in Microsoft Entra ID to expand and contract dynamic membership groups automatically. Dynamic groups give you greater flexibility and reduce dynamic membership group management work.
+You can use [dynamic membership groups](groups-create-rule.md) in Microsoft Entra ID to expand and contract dynamic membership groups automatically. Dynamic groups give you greater flexibility and reduce dynamic membership group management work.
 
 Note
 
@@ -56,9 +56,9 @@ You need a Microsoft Entra ID P1 license for each unique user that is a member o
 
 ## Assign licenses to groups
 
-Managing user license assignments individually is time consuming and error prone. If you [assign licenses to groups](../../fundamentals/licensing?context=azure/active-directory/users-groups-roles/context/ugr-context) instead, you experience easier large-scale license management.
+Managing user license assignments individually is time consuming and error prone. If you [assign licenses to groups](https://learn.microsoft.com/en-us/entra/fundamentals/licensing?context=azure/active-directory/users-groups-roles/context/ugr-context) instead, you experience easier large-scale license management.
 
-Microsoft Entra users who join a licensed group are automatically assigned the appropriate licenses. When users leave the group, Microsoft Entra ID removes their license assignments. Without Microsoft Entra groups, you'd have to write a PowerShell script or use Graph API to bulk add or remove user licenses for users joining or leaving the organization. For more information about group bulk operations, see [Bulk add group members by uploading a CSV file](groups-bulk-import-members).
+Microsoft Entra users who join a licensed group are automatically assigned the appropriate licenses. When users leave the group, Microsoft Entra ID removes their license assignments. Without Microsoft Entra groups, you'd have to write a PowerShell script or use Graph API to bulk add or remove user licenses for users joining or leaving the organization. For more information about group bulk operations, see [Bulk add group members by uploading a CSV file](groups-bulk-import-members.md).
 
 If there aren't enough licenses available, or an issue occurs like service plans that can't be assigned at the same time, you can see the status of any licensing issue for the group in the Azure portal.
 
@@ -72,11 +72,11 @@ Many large organizations want options for their users to obtain sufficient permi
 | **Cloud Application Administrator** | Can add and manage enterprise applications and enterprise app registrations. This role has all of the permissions of the Application Administrator, except it can't manage application proxy settings. |
 | **Application Developer** | Can add and update application registrations, but can't manage enterprise applications or configure an application proxy. |
 
-New Microsoft Entra administrator roles continue to be added. Check the Azure portal or the [administrator role permission reference](../role-based-access-control/permissions-reference) for currently available roles.
+New Microsoft Entra administrator roles continue to be added. Check the Azure portal or the [administrator role permission reference](../role-based-access-control/permissions-reference.md) for currently available roles.
 
 ## Assign app access
 
-You can use Microsoft Entra ID to assign group access to [enterprise apps deployed in your Microsoft Entra organization](../enterprise-apps/assign-user-or-group-access-portal?context=azure/active-directory/users-groups-roles/context/ugr-context). If you combine dynamic membership groups with group assignment to apps, you can automate user app access assignments as your organization grows. You need a Microsoft Entra ID P1 or Premium P2 license to assign access to enterprise apps.
+You can use Microsoft Entra ID to assign group access to [enterprise apps deployed in your Microsoft Entra organization](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/assign-user-or-group-access-portal?context=azure/active-directory/users-groups-roles/context/ugr-context). If you combine dynamic membership groups with group assignment to apps, you can automate user app access assignments as your organization grows. You need a Microsoft Entra ID P1 or Premium P2 license to assign access to enterprise apps.
 
 Microsoft Entra ID also gives you specific control of the data that flows between the app and the groups to whom you assign access. In [Enterprise Applications](https://portal.azure.com/#blade/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/AllApps), open an app and select **Provisioning** to:
 

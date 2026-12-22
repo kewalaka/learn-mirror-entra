@@ -33,11 +33,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra resource policy known issues (preview) - Microsoft Entra ID Governance
 
-Use this article with [Test and troubleshoot a resource policy](resource-policy-test-troubleshoot) when policy management or request-time behavior differs from your expectations.
+Use this article with [Test and troubleshoot a resource policy](resource-policy-test-troubleshoot.md) when policy management or request-time behavior differs from your expectations.
 
 ## Assignment changes aren't immediately reflected in requests
 
-Assignment changes can take up to 10 minutes to affect incoming requests. Use `evaluateAssignedPolicies` to test saved settings without that delay, then wait for [assignment propagation](resource-policy-evaluation#assignment-propagation) before testing real requests again.
+Assignment changes can take up to 10 minutes to affect incoming requests. Use `evaluateAssignedPolicies` to test saved settings without that delay, then wait for [assignment propagation](resource-policy-evaluation.md#assignment-propagation) before testing real requests again.
 
 ## Report an unexpected result
 

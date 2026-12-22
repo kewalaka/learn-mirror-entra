@@ -46,7 +46,7 @@ This article describes how to view and analyze deployment logs, configure diagno
 ## Prerequisites
 
 - A **Global Secure Access Administrator** or **Security Administrator** role in Microsoft Entra ID.
-- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 
 ## How to access the deployment logs
 
@@ -54,19 +54,19 @@ You can view deployment logs using the Microsoft Entra admin center.
 
 To access deployment logs:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference).
 2. Navigate to **Global Secure Access** &gt; **Monitor** &gt; **Deployment logs**.
 3. Use filters to narrow results based on activity type, status, or other fields.
 
 Note
 
-Deployment logs can also be accessed when a change is made to the configuration of Global Secure Access. A notification shows up at the top right corner of the page when making a configuration change. Select the notification to see the progress of the deployment. ![Screenshot that shows the deployment progress notification.](media/how-to-view-deployment-logs/deployment-progress.png)
+Deployment logs can also be accessed when a change is made to the configuration of Global Secure Access. A notification shows up at the top right corner of the page when making a configuration change. Select the notification to see the progress of the deployment. ![Screenshot that shows the deployment progress notification.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-view-deployment-logs/deployment-progress.png)
 
 ### Filter options
 
 To filter the deployment logs to a specific detail, select **Add filter** and then enter the detail for the filter. For example, to look at all the logs for remote network activity, select the activity and then select **Remote Network** and then select **Apply**.
 
-![Screenshot that shows the deployment log activity details.](media/how-to-view-deployment-logs/traffic-activity-details.png)
+![Screenshot that shows the deployment log activity details.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-view-deployment-logs/traffic-activity-details.png)
 
 ## Supported scenarios
 

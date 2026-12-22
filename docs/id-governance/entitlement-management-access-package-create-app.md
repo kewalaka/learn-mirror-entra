@@ -38,15 +38,15 @@ In Microsoft Entra entitlement management, an access package encompasses the pol
 
 This article describes how to create an access package for a single application with a single role, using Microsoft Graph PowerShell. This scenario is primarily applicable to environments that are using entitlement management for automating ongoing access for a specific business or middleware application. You can build upon the guidance in this and other articles for more complex scenarios, such as access across multiple applications, or access across applications and other kinds of resources. An organization that has multiple resources or resources with multiple roles can also model their access policies with access packages:
 
-- If the organization already has an existing organizational role model for their business roles, they can migrate that model to Microsoft Entra ID Governance, and [govern access with an organizational role model](identity-governance-organizational-roles).
-- If the organization has applications with multiple roles, then they can [deploy organizational policies for governing access to applications integrated with Microsoft Entra ID](identity-governance-applications-deploy)
-- For more information on creating access packages for other scenarios, see [tutorial: Manage access to resources in entitlement management](entitlement-management-access-package-first) and how to [create an access package in entitlement management](entitlement-management-access-package-create).
+- If the organization already has an existing organizational role model for their business roles, they can migrate that model to Microsoft Entra ID Governance, and [govern access with an organizational role model](identity-governance-organizational-roles.md).
+- If the organization has applications with multiple roles, then they can [deploy organizational policies for governing access to applications integrated with Microsoft Entra ID](identity-governance-applications-deploy.md)
+- For more information on creating access packages for other scenarios, see [tutorial: Manage access to resources in entitlement management](entitlement-management-access-package-first.md) and how to [create an access package in entitlement management](entitlement-management-access-package-create.md).
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
-Before you begin creating the access package, you must [integrate the application with Microsoft Entra ID](identity-governance-applications-integrate). If your application isn't already present in your Microsoft Entra ID tenant, follow the instructions in that article to create an application and service principal for the object. Also ensure that your Microsoft Entra ID tenant has met the [prerequisites before configuring Microsoft Entra ID for identity governance](identity-governance-applications-prepare).
+Before you begin creating the access package, you must [integrate the application with Microsoft Entra ID](identity-governance-applications-integrate.md). If your application isn't already present in your Microsoft Entra ID tenant, follow the instructions in that article to create an application and service principal for the object. Also ensure that your Microsoft Entra ID tenant has met the [prerequisites before configuring Microsoft Entra ID for identity governance](identity-governance-applications-prepare.md).
 
 To create the access package and its associated policies and assignments, you'll need to have the following information ready:
 
@@ -68,7 +68,7 @@ To create the access package and its associated policies and assignments, you'll
 
 This section shows how to interact with Microsoft Entra ID Governance by using [Microsoft Graph PowerShell](https://www.powershellgallery.com/packages/Microsoft.Graph) cmdlets.
 
-The first time your organization uses these cmdlets for this scenario, you need to be in a Global Administrator role to allow Microsoft Graph PowerShell to be used in your tenant. Subsequent interactions can use a lower-privileged role, such as [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+The first time your organization uses these cmdlets for this scenario, you need to be in a Global Administrator role to allow Microsoft Graph PowerShell to be used in your tenant. Subsequent interactions can use a lower-privileged role, such as [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
 1. Open PowerShell.
 2. If you don't have the [Microsoft Graph PowerShell modules](https://www.powershellgallery.com/packages/Microsoft.Graph) already installed, install the `Microsoft.Graph.Identity.Governance` module and others by using this command:
@@ -99,7 +99,7 @@ By default, when an administrator first interacts with entitlement management, t
     $catalogName = "Business applications"
     ```
 2. If you already have a catalog for your application governance scenario, then continue at step 4 of this section.
-3. If you don't already have a catalog for your application governance scenario, [create a catalog](entitlement-management-catalog-create#create-a-catalog-with-powershell).
+3. If you don't already have a catalog for your application governance scenario, [create a catalog](entitlement-management-catalog-create.md#create-a-catalog-with-powershell).
 
     ```powershell
     $catalog = New-MgEntitlementManagementCatalog -DisplayName $catalogName
@@ -115,7 +115,7 @@ By default, when an administrator first interacts with entitlement management, t
 
 ## Add the application as a resource to the catalog
 
-Once the catalog is created, add the application [as a resource in that catalog](entitlement-management-catalog-create#add-a-resource-to-a-catalog-with-powershell).
+Once the catalog is created, add the application [as a resource in that catalog](entitlement-management-catalog-create.md#add-a-resource-to-a-catalog-with-powershell).
 
 1. Specify the name of the application and the name of the application role. Use the name of your application as the value of `servicePrincipalName`.
 
@@ -233,7 +233,7 @@ If the application relies upon a security group, then add that group to the cata
 
 ## Create the access package for the application
 
-Next you'll use PowerShell to [create an access package in a catalog](entitlement-management-access-package-create#create-an-access-package-by-using-microsoft-powershell) that includes the application's role.
+Next you'll use PowerShell to [create an access package in a catalog](entitlement-management-access-package-create.md#create-an-access-package-by-using-microsoft-powershell) that includes the application's role.
 
 1. Specify the name and description of the access package.
 
@@ -319,7 +319,7 @@ If the application relies upon a group, then you link the group membership of th
 
 ## Create access package assignment policies for direct assignment
 
-In this section you'll create the first access package assignment policy in the access package, an [access package assignment policy for direct assignment](entitlement-management-access-package-request-policy#none-administrator-direct-assignments-only), that can be used to track the users who already have access to the application. In the example policy created in this section, only the administrators or access package assignment managers can assign access, users retain access indefinitely, and there are no approvals or access reviews.
+In this section you'll create the first access package assignment policy in the access package, an [access package assignment policy for direct assignment](entitlement-management-access-package-request-policy.md#none-administrator-direct-assignments-only), that can be used to track the users who already have access to the application. In the example policy created in this section, only the administrators or access package assignment managers can assign access, users retain access indefinitely, and there are no approvals or access reviews.
 
 - Create a policy.
 
@@ -367,13 +367,13 @@ In this section you'll create the first access package assignment policy in the 
 
 ## Configure separation of duties constraints
 
-Microsoft Entra entitlement management can enforce [separation of duties](entitlement-management-access-package-incompatible) checks to prevent a user who already has an existing assignment to another designated access package, or membership of a designated group, from requesting an access package.
+Microsoft Entra entitlement management can enforce [separation of duties](entitlement-management-access-package-incompatible.md) checks to prevent a user who already has an existing assignment to another designated access package, or membership of a designated group, from requesting an access package.
 
 If you don't have separation of duties requirements for this application, then continue at the next section.
 
 If you have separation of duties requirements, then configure the incompatible access packages or existing groups for your access package.
 
-For each access package that is to be marked as incompatible with another, you can use a PowerShell [configure access packages as incompatible](entitlement-management-access-package-incompatible#configure-incompatible-access-packages-through-microsoft-powershell).
+For each access package that is to be marked as incompatible with another, you can use a PowerShell [configure access packages as incompatible](entitlement-management-access-package-incompatible.md#configure-incompatible-access-packages-through-microsoft-powershell).
 
 1. Specify the other access package that is incompatible with this one. Change the value of `incompatibleAccessPackageId` to the ID of another access package in Microsoft Entra entitlement management.
 
@@ -397,13 +397,13 @@ For each access package that is to be marked as incompatible with another, you c
     New-MgEntitlementManagementAccessPackageIncompatibleAccessPackageByRef -AccessPackageId $incompatibleAccessPackageId -BodyParameter $incompatible2params
     ```
 4. Repeat for any other access packages.
-5. If your scenario requires the ability to override a separation of duties check, then you can also [set up additional access packages for those override scenarios](entitlement-management-access-package-incompatible#configuring-multiple-access-packages-for-override-scenarios).
+5. If your scenario requires the ability to override a separation of duties check, then you can also [set up additional access packages for those override scenarios](entitlement-management-access-package-incompatible.md#configuring-multiple-access-packages-for-override-scenarios).
 
 ## Add assignments of existing users who already have access to the application
 
 **Option 1**
 
-When you use the Microsoft Entra provisioning service to [discover](../identity/app-provisioning/how-to-account-discovery) users in your application, you can easily assign those users to an access package. [Download](https://aka.ms/AssignCorrelatedUsersPowerShell) the Assign-CorrelatedUsersWithRules.ps1 file. See the example approaches for adding assignments.
+When you use the Microsoft Entra provisioning service to [discover](../identity/app-provisioning/how-to-account-discovery.md) users in your application, you can easily assign those users to an access package. [Download](https://aka.ms/AssignCorrelatedUsersPowerShell) the Assign-CorrelatedUsersWithRules.ps1 file. See the example approaches for adding assignments.
 
 1. Assign all discovered users to a specific access package (dry run):
 
@@ -433,7 +433,7 @@ When you use the Microsoft Entra provisioning service to [discover](../identity/
 
 **Option 2**
 
-Add assignments of existing users, who are already assigned to the Entra Enterprise application, to the access package and its direct assignment policy. You can [directly assign each user](entitlement-management-access-package-assignments#assign-a-user-to-an-access-package-with-powershell) to an access package.
+Add assignments of existing users, who are already assigned to the Entra Enterprise application, to the access package and its direct assignment policy. You can [directly assign each user](entitlement-management-access-package-assignments.md#assign-a-user-to-an-access-package-with-powershell) to an access package.
 
 1. Retrieve the existing application role assignments.
 
@@ -527,14 +527,14 @@ This script assumes you have an input CSV file containing one column, `UserPrinc
 
 ## Add a policy to the access packages for auto assignment
 
-If your organization's policy for who can be assigned access to an application includes a rule based on user's attributes to assign and remove access automatically based on those attributes, you can represent this using an [automatic assignment policy](entitlement-management-access-package-auto-assignment-policy). An access package can have at most one automatic assignment policy. If you don't have a requirement for an automatic assignment, then continue at the next section.
+If your organization's policy for who can be assigned access to an application includes a rule based on user's attributes to assign and remove access automatically based on those attributes, you can represent this using an [automatic assignment policy](entitlement-management-access-package-auto-assignment-policy.md). An access package can have at most one automatic assignment policy. If you don't have a requirement for an automatic assignment, then continue at the next section.
 
-1. Specify the automatic assignment filter expression for users to receive an assignment. Change the value of `autoAssignmentPolicyFilter` to be a filter for the users in your Microsoft Entra ID that are in scope. The syntax and allowable attributes are provided in [rules for dynamic membership groups in Microsoft Entra ID](../identity/users/groups-dynamic-membership).
+1. Specify the automatic assignment filter expression for users to receive an assignment. Change the value of `autoAssignmentPolicyFilter` to be a filter for the users in your Microsoft Entra ID that are in scope. The syntax and allowable attributes are provided in [rules for dynamic membership groups in Microsoft Entra ID](../identity/users/groups-dynamic-membership.md).
 
     ```powershell
     $autoAssignmentPolicyFilter = '(user.city -eq "Redmond")'
     ```
-2. Use PowerShell to [create an automatic assignment policy](entitlement-management-access-package-auto-assignment-policy#create-an-access-package-assignment-policy-through-powershell) in the access package.
+2. Use PowerShell to [create an automatic assignment policy](entitlement-management-access-package-auto-assignment-policy.md#create-an-access-package-assignment-policy-through-powershell) in the access package.
 
     ```powershell
     $policy2Name = "Automatic assignment policy"
@@ -561,9 +561,9 @@ If your organization's policy for who can be assigned access to an application i
 
 ## Create additional policies to allow users to request access
 
-If users who don't already have access allowed to request to be assigned to the application, then you can also configure an access package assignment policy to allow users to request an access package. You can [add additional policies to an access package](entitlement-management-access-package-request-policy#choose-between-one-or-multiple-policies), and in each policy specify which users can request and who must approve. If you wish to only have users assigned access automatically or by an administrator, then continue at the next section.
+If users who don't already have access allowed to request to be assigned to the application, then you can also configure an access package assignment policy to allow users to request an access package. You can [add additional policies to an access package](entitlement-management-access-package-request-policy.md#choose-between-one-or-multiple-policies), and in each policy specify which users can request and who must approve. If you wish to only have users assigned access automatically or by an administrator, then continue at the next section.
 
-For more examples, see [Create an assignment policy through PowerShell](entitlement-management-access-package-request-policy#create-an-access-package-assignment-policy-through-powershell), [accessPackageAssignmentPolicy](/en-us/graph/api/resources/accesspackageassignmentpolicy) and [Create an assignmentPolicy](/en-us/graph/api/entitlementmanagement-post-assignmentpolicies?tabs=http&amp;view=graph-rest-1.0&amp;preserve-view=true).
+For more examples, see [Create an assignment policy through PowerShell](entitlement-management-access-package-request-policy.md#create-an-access-package-assignment-policy-through-powershell), [accessPackageAssignmentPolicy](https://learn.microsoft.com/en-us/graph/api/resources/accesspackageassignmentpolicy) and [Create an assignmentPolicy](https://learn.microsoft.com/en-us/graph/api/entitlementmanagement-post-assignmentpolicies?tabs=http&view=graph-rest-1.0&preserve-view=true).
 
 1. Specify the name, description of the policy, and the ID of a Microsoft Entra user who will be the approver.
 
@@ -620,24 +620,24 @@ For more examples, see [Create an assignment policy through PowerShell](entitlem
 
 ## Configure lifecycle workflows tasks
 
-If you use Microsoft Entra [lifecycle workflows](what-are-lifecycle-workflows) for employee join, move leave events, then you can also add tasks to those workflows to add or remove assignments to this access package. If you don't use lifecycle workflows, then continue at the next section.
+If you use Microsoft Entra [lifecycle workflows](what-are-lifecycle-workflows.md) for employee join, move leave events, then you can also add tasks to those workflows to add or remove assignments to this access package. If you don't use lifecycle workflows, then continue at the next section.
 
 This example illustrates how to make a change to the join and leave event workflows.
 
-1. Retrieve the `joiner` category workflow and its tasks, using [Get-MgIdentityGovernanceLifecycleWorkflow](/en-us/graph/api/identitygovernance-workflow-get?&amp;tabs=powershell) command.
-2. Add a [task](/en-us/graph/api/resources/identitygovernance-task) to list of tasks in that workflow.
+1. Retrieve the `joiner` category workflow and its tasks, using [Get-MgIdentityGovernanceLifecycleWorkflow](https://learn.microsoft.com/en-us/graph/api/identitygovernance-workflow-get?&tabs=powershell) command.
+2. Add a [task](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-task) to list of tasks in that workflow.
 
     | Task display name | taskDefinitionId | arguments |
     | --- | --- | --- |
     | Request user access package assignment | `c1ec1e76-f374-4375-aaa6-0bb6bd4c60be` | **name**: `assignmentPolicyId`**value**: The assignment policy ID, such as the value from `$directAssignmentPolicyId` if no approval is required, for the access package you want to assign the user.**name**: `accessPackageId`**value**: The access package ID, `$accessPackageId`, for the access package you want to assign to the user. |
-3. Create a new version of the workflow, including the new task, using [New-MgIdentityGovernanceLifecycleWorkflowNewVersion](/en-us/graph/api/identitygovernance-workflow-createnewversion?&amp;tabs=powershell) command.
-4. Retrieve the `leaver` category workflow and its tasks, using [Get-MgIdentityGovernanceLifecycleWorkflow](/en-us/graph/api/identitygovernance-workflow-get?&amp;tabs=powershell) command.
-5. Add a [task](/en-us/graph/api/resources/identitygovernance-task) to list of tasks in that workflow.
+3. Create a new version of the workflow, including the new task, using [New-MgIdentityGovernanceLifecycleWorkflowNewVersion](https://learn.microsoft.com/en-us/graph/api/identitygovernance-workflow-createnewversion?&tabs=powershell) command.
+4. Retrieve the `leaver` category workflow and its tasks, using [Get-MgIdentityGovernanceLifecycleWorkflow](https://learn.microsoft.com/en-us/graph/api/identitygovernance-workflow-get?&tabs=powershell) command.
+5. Add a [task](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-task) to list of tasks in that workflow.
 
     | Task display name | taskDefinitionId | arguments |
     | --- | --- | --- |
     | Remove access package assignment for user | `4a0b64f2-c7ec-46ba-b117-18f262946c50` | **name**: `accessPackageId`**value**: A valid access package ID, `accessPackageId` for the access package you want to unassign from the user. |
-6. Create a new version of the workflow, including the new task, using [New-MgIdentityGovernanceLifecycleWorkflowNewVersion](/en-us/graph/api/identitygovernance-workflow-createnewversion?&amp;tabs=powershell) command.
+6. Create a new version of the workflow, including the new task, using [New-MgIdentityGovernanceLifecycleWorkflowNewVersion](https://learn.microsoft.com/en-us/graph/api/identitygovernance-workflow-createnewversion?&tabs=powershell) command.
 
 ## Manage assignments
 

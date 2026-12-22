@@ -42,12 +42,12 @@ This article shows you how to view the Domain Services health status and underst
 
 The health status for a managed domain is viewed using the Microsoft Entra admin center. Information on the last backup time and synchronization with Microsoft Entra ID can be seen, along with any alerts that indicate a problem with the managed domain's health. To view the health status for a managed domain, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator).
 2. Search for and select **Microsoft Entra Domain Services**.
 3. Select your managed domain, such as *aaddscontoso.com*.
 4. On the left-hand side of the Domain Services resource window, select **Health**. The following example screenshot shows a healthy managed domain and the status of the last backup and Microsoft Entra synchronization:
 
-    ![Health page overview showing the Microsoft Entra Domain Services status](media/check-health/health-page.png)
+    ![Health page overview showing the Microsoft Entra Domain Services status](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/check-health/health-page.png)
 
 The *Last evaluated* timestamp of the health page shows when the managed domain was last checked. The health of a managed domain is evaluated every hour. If you make any changes to a managed domain, wait until the next evaluation cycle to view the updated health status.
 
@@ -55,10 +55,10 @@ The status in the top right indicates the overall health of the managed domain. 
 
 | Status | Icon | Explanation |
 | --- | --- | --- |
-| Running | ![Green check mark for running](media/entra-domain-services-alerts/running-icon.png) | The managed domain is running correctly and doesn't have any critical or warning alerts. The domain may have informational alerts. |
-| Needs attention (warning) | ![Yellow exclamation mark for warning](media/entra-domain-services-alerts/warning-icon.png) | There are no critical alerts on the managed domain, but there are one or more warning alerts that should be addressed. |
-| Needs attention (critical) | ![Red exclamation mark for critical](media/entra-domain-services-alerts/critical-icon.png) | There are one or more critical alerts on the managed domain that must be addressed. You may also have warning and / or informational alerts. |
-| Deploying | ![Blue circular arrows for deploying](media/entra-domain-services-alerts/deploying-icon.png) | The managed domain is being deployed. |
+| Running | ![Green check mark for running](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-alerts/running-icon.png) | The managed domain is running correctly and doesn't have any critical or warning alerts. The domain may have informational alerts. |
+| Needs attention (warning) | ![Yellow exclamation mark for warning](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-alerts/warning-icon.png) | There are no critical alerts on the managed domain, but there are one or more warning alerts that should be addressed. |
+| Needs attention (critical) | ![Red exclamation mark for critical](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-alerts/critical-icon.png) | There are one or more critical alerts on the managed domain that must be addressed. You may also have warning and / or informational alerts. |
+| Deploying | ![Blue circular arrows for deploying](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-alerts/deploying-icon.png) | The managed domain is being deployed. |
 
 ## Understand monitors and alerts
 
@@ -77,17 +77,17 @@ The backup monitor checks that automated regular backups of the managed domain s
 
 | Detail value | Explanation |
 | --- | --- |
-| Never backed up | This state is normal for new managed domains. The first backup should be created 24 hours after the managed domain is deployed. If this status persists, [open an Azure support request](/en-us/azure/active-directory/fundamentals/how-to-get-support). |
+| Never backed up | This state is normal for new managed domains. The first backup should be created 24 hours after the managed domain is deployed. If this status persists, [open an Azure support request](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-to-get-support). |
 | Last backup was taken 1 to 14 days ago | This time range is the expected status for the backup monitor. Automated regular backups should occur in this period. |
-| Last backup was taken more than 14 days ago. | A timespan longer than two weeks indicates there's an issue with the automated regular backups. Active critical alerts may prevent the managed domain from being backed up. Resolve any active alerts for the managed domain. If the backup monitor doesn't then update the status to report a recent backup, [open an Azure support request](/en-us/azure/active-directory/fundamentals/how-to-get-support). |
+| Last backup was taken more than 14 days ago. | A timespan longer than two weeks indicates there's an issue with the automated regular backups. Active critical alerts may prevent the managed domain from being backed up. Resolve any active alerts for the managed domain. If the backup monitor doesn't then update the status to report a recent backup, [open an Azure support request](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-to-get-support). |
 
 #### Synchronization with Microsoft Entra ID monitor
 
-A managed domain regularly synchronizes with Microsoft Entra ID. The number of users and group objects, and the number of changes made in the Microsoft Entra directory since the last sync, affects how long it takes to synchronize. If the managed domain was last synchronized over three days ago, check for and resolve any active alerts. If the synchronization monitor doesn't update the status to show a recent sync after you address any active alerts, [open an Azure support request](/en-us/azure/active-directory/fundamentals/how-to-get-support).
+A managed domain regularly synchronizes with Microsoft Entra ID. The number of users and group objects, and the number of changes made in the Microsoft Entra directory since the last sync, affects how long it takes to synchronize. If the managed domain was last synchronized over three days ago, check for and resolve any active alerts. If the synchronization monitor doesn't update the status to show a recent sync after you address any active alerts, [open an Azure support request](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-to-get-support).
 
 ### Alerts
 
-Alerts are generated for issues in a managed domain that need to be addressed for the service to run correctly. Each alert explains the problem and gives a URL that outlines specific steps to resolve the issue. For more information on the possible alerts and their resolutions, see [Troubleshooting alerts](troubleshoot-alerts).
+Alerts are generated for issues in a managed domain that need to be addressed for the service to run correctly. Each alert explains the problem and gives a URL that outlines specific steps to resolve the issue. For more information on the possible alerts and their resolutions, see [Troubleshooting alerts](troubleshoot-alerts.md).
 
 Health status alerts are categorized into the following levels of severity:
 

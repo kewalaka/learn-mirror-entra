@@ -37,9 +37,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Microsoft Entra ID supports applying [sensitivity labels](/en-us/purview/sensitivity-labels) to Microsoft 365 groups when those labels are published in the [Microsoft Purview portal](/en-us/purview/purview-portal) and the labels are configured for groups and sites.
+Microsoft Entra ID supports applying [sensitivity labels](https://learn.microsoft.com/en-us/purview/sensitivity-labels) to Microsoft 365 groups when those labels are published in the [Microsoft Purview portal](https://learn.microsoft.com/en-us/purview/purview-portal) and the labels are configured for groups and sites.
 
-Sensitivity labels can be applied to groups across apps and services such as Outlook, Microsoft Teams, and SharePoint. For more information, see [Support for sensitivity labels](/en-us/purview/sensitivity-labels-teams-groups-sites#support-for-the-sensitivity-labels) from the Purview documentation.
+Sensitivity labels can be applied to groups across apps and services such as Outlook, Microsoft Teams, and SharePoint. For more information, see [Support for sensitivity labels](https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites#support-for-the-sensitivity-labels) from the Purview documentation.
 
 Important
 
@@ -70,11 +70,11 @@ All Microsoft operated regions should choose Microsoft. All other regions should
     $grpUnifiedSetting.Values
     ```
 
-    If no group settings were created for this Microsoft Entra organization, you get an empty screen. In this case, you must first create the settings. Follow the steps in [Microsoft Entra cmdlets for configuring group settings](groups-settings-cmdlets) to create group settings for this Microsoft Entra organization.
+    If no group settings were created for this Microsoft Entra organization, you get an empty screen. In this case, you must first create the settings. Follow the steps in [Microsoft Entra cmdlets for configuring group settings](groups-settings-cmdlets.md) to create group settings for this Microsoft Entra organization.
 
     Note
 
-    If the sensitivity label was enabled previously, you see `EnableMIPLabels = True`. In this case, you don't need to do anything. Also make sure that `EnableGroupCreation = False` if you don't want non-admin users to be able to create groups. See [Template settings](groups-settings-cmdlets#template-settings) for details.
+    If the sensitivity label was enabled previously, you see `EnableMIPLabels = True`. In this case, you don't need to do anything. Also make sure that `EnableGroupCreation = False` if you don't want non-admin users to be able to create groups. See [Template settings](groups-settings-cmdlets.md#template-settings) for details.
 4. Apply the new settings.
 
     ```powershell
@@ -101,7 +101,7 @@ If you receive a `Request_BadRequest` error, it's because the settings already e
 1. Issue a `Get-MgBetaDirectorySetting | FL` cmdlet and check the ID. If several ID values are present, use the one where you see the `EnableMIPLabels` property on the **Values** settings.
 2. Issue the `Update-MgBetaDirectorySetting` cmdlet by using the ID that you retrieved.
 
-You also need to synchronize your sensitivity labels to Microsoft Entra ID. For instructions, see [Enable sensitivity labels for containers and synchronize labels](/en-us/purview/sensitivity-labels-teams-groups-sites#how-to-enable-sensitivity-labels-for-containers-and-synchronize-labels).
+You also need to synchronize your sensitivity labels to Microsoft Entra ID. For instructions, see [Enable sensitivity labels for containers and synchronize labels](https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites#how-to-enable-sensitivity-labels-for-containers-and-synchronize-labels).
 
 # [21Vianet](#tab/21Vianet)
 If you're performing these Microsoft 365 operations from 21Vianet:
@@ -127,11 +127,11 @@ If you're performing these Microsoft 365 operations from 21Vianet:
     $grpUnifiedSetting = Get-MgBetaDirectorySetting -Search DisplayName:"Group.Unified"
     ```
 
-    If no group settings were created for this Microsoft Entra organization, you get an empty screen. In this case, you must first create the settings. Follow the steps in [Microsoft Entra cmdlets for configuring group settings](groups-settings-cmdlets) to create group settings for this Microsoft Entra organization.
+    If no group settings were created for this Microsoft Entra organization, you get an empty screen. In this case, you must first create the settings. Follow the steps in [Microsoft Entra cmdlets for configuring group settings](groups-settings-cmdlets.md) to create group settings for this Microsoft Entra organization.
 
     Note
 
-    If the sensitivity label was enabled previously, you see `EnableMIPLabels = True`. In this case, you don't need to do anything. Also make sure that `EnableGroupCreation = False` if you don't want non-admin users to be able to create groups. See [Template settings](groups-settings-cmdlets#template-settings) for details.
+    If the sensitivity label was enabled previously, you see `EnableMIPLabels = True`. In this case, you don't need to do anything. Also make sure that `EnableGroupCreation = False` if you don't want non-admin users to be able to create groups. See [Template settings](groups-settings-cmdlets.md#template-settings) for details.
 7. Apply the new settings.
 
     ```powershell
@@ -158,36 +158,36 @@ If you receive a `Request_BadRequest` error, it's because the settings already e
 1. Issue a `Get-MgBetaDirectorySetting | FL` cmdlet and check the ID. If several ID values are present, use the one where you see the `EnableMIPLabels` property on the **Values** settings.
 2. Issue the `Update-MgBetaDirectorySetting` cmdlet by using the ID that you retrieved.
 
-You also need to synchronize your sensitivity labels to Microsoft Entra ID. For instructions, see [Enable sensitivity labels for containers and synchronize labels](/en-us/purview/sensitivity-labels-teams-groups-sites#how-to-enable-sensitivity-labels-for-containers-and-synchronize-labels).
+You also need to synchronize your sensitivity labels to Microsoft Entra ID. For instructions, see [Enable sensitivity labels for containers and synchronize labels](https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites#how-to-enable-sensitivity-labels-for-containers-and-synchronize-labels).
 
 ---
 
 ## Assign a label to a new group in the Microsoft Entra admin center
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Select **Microsoft Entra ID**.
 3. Select **Groups** &gt; **All groups** &gt; **New group**.
 4. On the **New Group** page, select **Microsoft 365**. Then fill out the required information for the new group and select a sensitivity label from the list.
 
-    ![Screenshot that shows assigning a sensitivity label on the New groups page.](media/groups-assign-sensitivity-labels/new-group-page.png)
+    ![Screenshot that shows assigning a sensitivity label on the New groups page.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-assign-sensitivity-labels/new-group-page.png)
 5. Select **Create** to save your changes.
 
 Your group is created and the site and group settings associated with the selected label are then automatically enforced.
 
 ## Assign a label to an existing group in the Microsoft Entra admin center
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Select **Microsoft Entra ID**.
 3. Select **Groups**.
 4. From the **All groups** page, select the group that you want to label.
 5. On the selected group's page, select **Properties** and select a sensitivity label from the list.
 
-    ![Screenshot that shows assigning a sensitivity label on the overview page for a group.](media/groups-assign-sensitivity-labels/assign-to-existing.png)
+    ![Screenshot that shows assigning a sensitivity label on the overview page for a group.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-assign-sensitivity-labels/assign-to-existing.png)
 6. Select **Save** to save your changes.
 
 ## Remove a label from an existing group in the Microsoft Entra admin center
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Select **Microsoft Entra ID**.
 3. Select **Groups** &gt; **All groups**.
 4. On the **All groups** page, select the group that you want to remove the label from.
@@ -211,11 +211,11 @@ The sensitivity label option appears for groups only when all the following cond
 2. The feature is enabled and `EnableMIPLabels` is set to **True** in the Microsoft Graph PowerShell module.
 3. The sensitivity labels are published in the Microsoft Purview portal or the Microsoft Purview portal for this Microsoft Entra organization.
 4. Labels are synchronized to Microsoft Entra ID with the `Execute-AzureAdLabelSync` cmdlet in the Security & Compliance PowerShell module. It can take up to 24 hours after synchronization for the label to be available to Microsoft Entra ID.
-5. The [sensitivity label scope](/en-us/purview/sensitivity-labels?preserve-view=true&amp;view=o365-worldwide#label-scopes) must be configured for Groups & Sites.
+5. The [sensitivity label scope](https://learn.microsoft.com/en-us/purview/sensitivity-labels?preserve-view=true&view=o365-worldwide#label-scopes) must be configured for Groups & Sites.
 6. The group is a Microsoft 365 group.
 7. The current signed-in user:
     1. Has sufficient privileges to assign sensitivity labels. The user must be the group owner or at least a Groups Administrator.
-    2. Must be within the scope of the [sensitivity label publishing policy](/en-us/purview/sensitivity-labels?preserve-view=true&amp;view=o365-worldwide#what-label-policies-can-do).
+    2. Must be within the scope of the [sensitivity label publishing policy](https://learn.microsoft.com/en-us/purview/sensitivity-labels?preserve-view=true&view=o365-worldwide#what-label-policies-can-do).
 
 Make sure all the preceding conditions are met to assign labels to a group.
 
@@ -230,7 +230,7 @@ If the label you're looking for isn't in the list:
 
 Labels can be swapped at any time by using the same steps as assigning a label to an existing group:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Select **Microsoft Entra ID**.
 3. Select **Groups** &gt; **All groups**, and then select the group that you want to label.
 4. On the selected group's page, select **Properties** and select a new sensitivity label from the list.

@@ -103,7 +103,7 @@ For this exercise to produce useful data, open a browser on your test device (wi
     | Application usage distribution | Shows usage by type (cloud versus private), aggregated by transactions, bytes sent, or bytes received. |
     | Application usage trend | Shows usage over time, aggregated by transactions, users, devices, or bytes. |
 
-    ![Screenshot that shows the application discovery dashboard widgets.](media/tutorial-internet-access-application-discovery/application-discovery-dashboard.png)
+    ![Screenshot that shows the application discovery dashboard widgets.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-application-discovery/application-discovery-dashboard.png)
 
 ### Investigate discovered applications
 
@@ -119,7 +119,7 @@ Cloud application analytics give admins visibility into the cloud applications t
     - **Received bytes**
 2. Optionally, select the column titles to reorder the lists. You can see the apps with the lowest risk score, the apps with the highest user counts, and more.
 
-    ![Screenshot that shows the list of discovered cloud applications.](media/tutorial-internet-access-application-discovery/application-discovery-list.png)
+    ![Screenshot that shows the list of discovered cloud applications.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-application-discovery/application-discovery-list.png)
 
 ### View app details and risk factors
 
@@ -135,7 +135,7 @@ Cloud application analytics can help you identify generative AI applications tha
 1. Browse to **Global Secure Access** &gt; **Applications** &gt; **Insights & Analytics** &gt; **Cloud Applications**.
 2. Enable the **Generative AI apps and tools** toggle.
 
-    ![Screenshot that shows the generative AI apps filter toggle.](media/tutorial-internet-access-application-discovery/application-discovery-generative-ai.png)
+    ![Screenshot that shows the generative AI apps filter toggle.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-application-discovery/application-discovery-generative-ai.png)
 3. Review the filtered list that shows only generative AI applications accessed by users.
 4. Evaluate each application's risk score and usage patterns.
 

@@ -39,15 +39,15 @@ When you have an app or script that needs to access resources, you can set up an
 
 Important
 
-Instead of creating a service principal, consider using managed identities for Azure resources for your application identity. If your code runs on a service that supports managed identities and accesses resources that support Microsoft Entra authentication, managed identities are a better option for you. To learn more about managed identities for Azure resources, including which services currently support it, see [What is managed identities for Azure resources?](../identity/managed-identities-azure-resources/overview).
+Instead of creating a service principal, consider using managed identities for Azure resources for your application identity. If your code runs on a service that supports managed identities and accesses resources that support Microsoft Entra authentication, managed identities are a better option for you. To learn more about managed identities for Azure resources, including which services currently support it, see [What is managed identities for Azure resources?](../identity/managed-identities-azure-resources/overview.md).
 
-This article shows you how to create a service principal that authenticates with a certificate. To set up a service principal with password, see [Create an Azure service principal with Azure PowerShell](/en-us/powershell/azure/create-azure-service-principal-azureps).
+This article shows you how to create a service principal that authenticates with a certificate. To set up a service principal with password, see [Create an Azure service principal with Azure PowerShell](https://learn.microsoft.com/en-us/powershell/azure/create-azure-service-principal-azureps).
 
-You must have the [latest version](/en-us/powershell/azure/install-azure-powershell) of PowerShell for this article.
+You must have the [latest version](https://learn.microsoft.com/en-us/powershell/azure/install-azure-powershell) of PowerShell for this article.
 
 Note
 
-We recommend that you use the Azure Az PowerShell module to interact with Azure. See [Install Azure PowerShell](/en-us/powershell/azure/install-azure-powershell) to get started. To learn how to migrate to the Az PowerShell module, see [Migrate Azure PowerShell from AzureRM to Az](/en-us/powershell/azure/migrate-from-azurerm-to-az).
+We recommend that you use the Azure Az PowerShell module to interact with Azure. See [Install Azure PowerShell](https://learn.microsoft.com/en-us/powershell/azure/install-azure-powershell) to get started. To learn how to migrate to the Az PowerShell module, see [Migrate Azure PowerShell from AzureRM to Az](https://learn.microsoft.com/en-us/powershell/azure/migrate-from-azurerm-to-az).
 
 ## Required permissions
 
@@ -57,13 +57,13 @@ The easiest way to check whether your account has adequate permissions is throug
 
 ## Assign the application to a role
 
-To access resources in your subscription, you must assign the application to a role. Decide which role offers the right permissions for the application. To learn about the available roles, see [Azure built-in roles](/en-us/azure/role-based-access-control/built-in-roles).
+To access resources in your subscription, you must assign the application to a role. Decide which role offers the right permissions for the application. To learn about the available roles, see [Azure built-in roles](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles).
 
 You can set the scope at the level of the subscription, resource group, or resource. Permissions are inherited to lower levels of scope. For example, adding an application to the *Reader* role for a resource group means it can read the resource group and any resources it contains. To allow the application to execute actions like reboot, start and stop instances, select the *Contributor* role.
 
 ## Create service principal with self-signed certificate
 
-The following example covers a simple scenario. It uses [New-​AzAD​Service​Principal](/en-us/powershell/module/az.resources/new-azadserviceprincipal) to create a service principal with a self-signed certificate, and uses [New-AzRoleAssignment](/en-us/powershell/module/az.resources/new-azroleassignment) to assign the [Reader](/en-us/azure/role-based-access-control/built-in-roles#reader) role to the service principal. The role assignment is scoped to your currently selected Azure subscription. To select a different subscription, use [Set-AzContext](/en-us/powershell/module/az.accounts/set-azcontext).
+The following example covers a simple scenario. It uses [New-​AzAD​Service​Principal](https://learn.microsoft.com/en-us/powershell/module/az.resources/new-azadserviceprincipal) to create a service principal with a self-signed certificate, and uses [New-AzRoleAssignment](https://learn.microsoft.com/en-us/powershell/module/az.resources/new-azroleassignment) to assign the [Reader](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#reader) role to the service principal. The role assignment is scoped to your currently selected Azure subscription. To select a different subscription, use [Set-AzContext](https://learn.microsoft.com/en-us/powershell/module/az.accounts/set-azcontext).
 
 Note
 
@@ -121,7 +121,7 @@ Connect-AzAccount -ServicePrincipal `
 
 ## Create service principal with certificate from Certificate Authority
 
-The following example uses a certificate issued from a Certificate Authority to create service principal. The assignment is scoped to the specified Azure subscription. It adds the service principal to the [Reader](/en-us/azure/role-based-access-control/built-in-roles#reader) role. If an error occurs during the role assignment, it retries the assignment.
+The following example uses a certificate issued from a Certificate Authority to create service principal. The assignment is scoped to the specified Azure subscription. It adds the service principal to the [Reader](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#reader) role. If an error occurs during the role assignment, it retries the assignment.
 
 ```powershell
 Param (
@@ -211,7 +211,7 @@ If you need to retrieve the application ID, use:
 
 ## Change credentials
 
-To change the credentials for an AD app, either because of a security compromise or a credential expiration, use the [Remove-AzADAppCredential](/en-us/powershell/module/az.resources/remove-azadappcredential) and [New-AzADAppCredential](/en-us/powershell/module/az.resources/new-azadappcredential) cmdlets.
+To change the credentials for an AD app, either because of a security compromise or a credential expiration, use the [Remove-AzADAppCredential](https://learn.microsoft.com/en-us/powershell/module/az.resources/remove-azadappcredential) and [New-AzADAppCredential](https://learn.microsoft.com/en-us/powershell/module/az.resources/new-azadappcredential) cmdlets.
 
 To remove all the credentials for an application, use:
 

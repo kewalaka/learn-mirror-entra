@@ -58,20 +58,20 @@ To complete this article, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
+    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
 - Connectivity from your Domain Services virtual network to where your other DNS namespaces are hosted.
-    - This connectivity can be provided with an [Azure ExpressRoute](/en-us/azure/expressroute/expressroute-introduction) or [Azure VPN Gateway](/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways) connection.
+    - This connectivity can be provided with an [Azure ExpressRoute](https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction) or [Azure VPN Gateway](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways) connection.
 - A Windows Server management VM that is joined to the managed domain.
-    - If needed, complete the tutorial to [create a Windows Server VM and join it to a managed domain](join-windows-vm).
+    - If needed, complete the tutorial to [create a Windows Server VM and join it to a managed domain](join-windows-vm.md).
 - A user account that's a member of the *Microsoft Entra DC administrators* group in your Microsoft Entra tenant.
 
 ## Install DNS Server tools
 
-To create and modify DNS records in a managed domain, you need to install the DNS Server tools. These tools can be installed as a feature in Windows Server. For more information on how to install the administrative tools on a Windows client, see install [Remote Server Administration Tools (RSAT)](/en-us/windows-server/remote/remote-server-administration-tools#BKMK_Thresh).
+To create and modify DNS records in a managed domain, you need to install the DNS Server tools. These tools can be installed as a feature in Windows Server. For more information on how to install the administrative tools on a Windows client, see install [Remote Server Administration Tools (RSAT)](https://learn.microsoft.com/en-us/windows-server/remote/remote-server-administration-tools#BKMK_Thresh).
 
-1. Sign in to your management VM. For steps on how to connect using the Microsoft Entra admin center, see [Connect to a Windows Server VM](join-windows-vm#connect-to-the-windows-server-vm).
+1. Sign in to your management VM. For steps on how to connect using the Microsoft Entra admin center, see [Connect to a Windows Server VM](join-windows-vm.md#connect-to-the-windows-server-vm).
 2. If **Server Manager** doesn't open by default when you sign in to the VM, select the **Start** menu, then choose **Server Manager**.
 3. In the *Dashboard* pane of the **Server Manager** window, select **Add Roles and Features**.
 4. On the **Before You Begin** page of the *Add Roles and Features Wizard*, select **Next**.
@@ -80,7 +80,7 @@ To create and modify DNS records in a managed domain, you need to install the DN
 7. On the **Server Roles** page, click **Next**.
 8. On the **Features** page, expand the **Remote Server Administration Tools** node, then expand the **Role Administration Tools** node. Select **DNS Server Tools** feature from the list of role administration tools.
 
-    ![Choose to install the DNS Server Tools from the list of available role administration tools](media/manage-dns/install-dns-tools.png)
+    ![Choose to install the DNS Server Tools from the list of available role administration tools](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/manage-dns/install-dns-tools.png)
 9. On the **Confirmation** page, select **Install**. It may take a minute or two to install the DNS Server Tools.
 10. When feature installation is complete, select **Close** to exit the **Add Roles and Features** wizard.
 
@@ -95,10 +95,10 @@ To administer DNS in a managed domain, you must be signed in to a user account t
 1. From the Start screen, select **Administrative Tools**. A list of available management tools is shown, including **DNS** installed in the previous section. Select **DNS** to launch the DNS Management console.
 2. In the **Connect to DNS Server** dialog, select **The following computer**, then enter the DNS domain name of the managed domain, such as *aaddscontoso.com*:
 
-    ![Connect to the managed domain in the DNS console](media/manage-dns/connect-dns-server.png)
+    ![Connect to the managed domain in the DNS console](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/manage-dns/connect-dns-server.png)
 3. The DNS Console connects to the specified managed domain. Expand the **Forward Lookup Zones** or **Reverse Lookup Zones** to create your required DNS entries or edit existing records as needed.
 
-    ![DNS Console - administer domain](media/manage-dns/dns-manager.png)
+    ![DNS Console - administer domain](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/manage-dns/dns-manager.png)
 
 Warning
 
@@ -116,10 +116,10 @@ To create a conditional forwarder in your managed domain, complete the following
 2. Select **Conditional Forwarders**, then right-select and choose **New Conditional Forwarder...**
 3. Enter your other **DNS Domain**, such as *contoso.com*, then enter the IP addresses of the DNS servers for that namespace, as shown in the following example:
 
-    ![Add and configure a conditional forwarder for the DNS server](media/manage-dns/create-conditional-forwarder.png)
+    ![Add and configure a conditional forwarder for the DNS server](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/manage-dns/create-conditional-forwarder.png)
 4. Check the box for **Store this conditional forwarder in Active Directory, and replicate it as follows**, then select the option for *All DNS servers in this domain*, as shown in the following example:
 
-    ![DNS Console - select All DNS servers in this domain](media/manage-dns/store-in-domain.png)
+    ![DNS Console - select All DNS servers in this domain](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/manage-dns/store-in-domain.png)
 
     Important
 

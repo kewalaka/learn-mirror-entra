@@ -45,14 +45,14 @@ After validation, you'll have:
 - A validation report highlighting required and recommended fixes
 - A Test ID required to publish your app to the Microsoft Entra app gallery
 
-The [Microsoft Entra App Gallery SSO requirements](app-gallery-sso-requirements) define publication eligibility. Cloud SaaS applications must use a multitenant application. Single-tenant applications are acceptable when you deploy a separate application instance for each customer by using an infrastructure as a service (IaaS) or platform as a service (PaaS) architecture. Passing single-tenant validation doesn't automatically establish eligibility for App Gallery publication.
+The [Microsoft Entra App Gallery SSO requirements](app-gallery-sso-requirements.md) define publication eligibility. Cloud SaaS applications must use a multitenant application. Single-tenant applications are acceptable when you deploy a separate application instance for each customer by using an infrastructure as a service (IaaS) or platform as a service (PaaS) architecture. Passing single-tenant validation doesn't automatically establish eligibility for App Gallery publication.
 
 ## Prerequisites
 
 Before starting validation, ensure the following are already true:
 
-- Your app has a [single-tenant or multitenant application registration](../../identity-platform/single-and-multi-tenant-apps) in Microsoft Entra ID that matches its architecture and the [App Gallery eligibility requirements](app-gallery-sso-requirements).
-- [OIDC sign-in](../../identity-platform/v2-protocols-oidc) is implemented and working correctly.
+- Your app has a [single-tenant or multitenant application registration](../../identity-platform/single-and-multi-tenant-apps.md) in Microsoft Entra ID that matches its architecture and the [App Gallery eligibility requirements](app-gallery-sso-requirements.md).
+- [OIDC sign-in](../../identity-platform/v2-protocols-oidc.md) is implemented and working correctly.
 - Your app is deployed and accessible via a public URL.
 - Redirect URIs, scopes, and permissions are configured.
 - You can successfully sign in with a Microsoft account.
@@ -71,7 +71,7 @@ Applications that use Microsoft identity platform v1 endpoints can't be validate
 
 The v2 endpoint uses a scope-based authorization model, including standard OIDC scopes such as `openid`, `profile`, and `email`, and provides a consistent authorization and token model that can be validated through the self-service experience. It also supports capabilities such as incremental consent, allowing applications to request delegated permissions as needed.
 
-Microsoft identity platform v1.0 and v2.0 ID tokens differ in the claims and token semantics they expose. For more information, see [ID token claims reference](../../identity-platform/id-token-claims-reference).
+Microsoft identity platform v1.0 and v2.0 ID tokens differ in the claims and token semantics they expose. For more information, see [ID token claims reference](../../identity-platform/id-token-claims-reference.md).
 
 Note
 
@@ -86,10 +86,10 @@ To find your submission ID:
 1. In the Microsoft Entra admin center, start the process to publish your application to the Microsoft Entra gallery.
 2. Select **Publish your application**. If you already have a draft submission, select **Your published applications** instead.
 
-    [![Screenshot of the Microsoft Entra admin center showing the Publish your application option.](media/validate-oidc-multitenant-app-gallery/publish-your-application-gallery.png)](media/validate-oidc-multitenant-app-gallery/publish-your-application-gallery.png#lightbox)
+    [![Screenshot of the Microsoft Entra admin center showing the Publish your application option.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-oidc-multitenant-app-gallery/publish-your-application-gallery.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-oidc-multitenant-app-gallery/publish-your-application-gallery.png#lightbox)
 3. Go to the **Integration type** step.
 
-    [![Screenshot of the Integration type step showing the submission ID.](media/validate-oidc-multitenant-app-gallery/integration-type-step-gallery.png)](media/validate-oidc-multitenant-app-gallery/integration-type-step-gallery.png#lightbox)
+    [![Screenshot of the Integration type step showing the submission ID.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-oidc-multitenant-app-gallery/integration-type-step-gallery.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-oidc-multitenant-app-gallery/integration-type-step-gallery.png#lightbox)
 4. Copy the value shown under **Your Submission ID**.
 
 Your submission ID is a GUID. Keep this ID available while you run the validator.
@@ -115,7 +115,7 @@ The Microsoft Entra App Validator browser extension is required to perform valid
 4. When prompted, select **Add extension**.
 5. Verify that **Entra App Validator** appears in the Extensions list and is enabled.
 
-[![Screenshot of Microsoft Edge showing the Microsoft Entra App Validator extension installed and pinned to the toolbar.](media/validate-oidc-multitenant-app-gallery/extension-installed-toolbar.png)](media/validate-oidc-multitenant-app-gallery/extension-installed-toolbar.png#lightbox)
+[![Screenshot of Microsoft Edge showing the Microsoft Entra App Validator extension installed and pinned to the toolbar.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-oidc-multitenant-app-gallery/extension-installed-toolbar.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-oidc-multitenant-app-gallery/extension-installed-toolbar.png#lightbox)
 
 ## Start a new validation session
 
@@ -133,7 +133,7 @@ Start a validation session by signing in to the extension and confirming your ap
 
 The extension initializes the validation session and lists the checks it performs.
 
-[![Screenshot of the Microsoft Entra App Validator extension showing the Start test button and test initialization screen.](media/validate-oidc-multitenant-app-gallery/start-test-initialization.png)](media/validate-oidc-multitenant-app-gallery/start-test-initialization.png#lightbox)
+[![Screenshot of the Microsoft Entra App Validator extension showing the Start test button and test initialization screen.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-oidc-multitenant-app-gallery/start-test-initialization.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-oidc-multitenant-app-gallery/start-test-initialization.png#lightbox)
 
 ## Run the OIDC authentication flow
 
@@ -167,7 +167,7 @@ After authentication completes:
     - **Authentication data captured** – Details from the OIDC flow
     - **Recommendations** – Guidance for resolving issues
 
-[![Screenshot of the Microsoft Entra App Validator report showing tests executed, tests passed, issues identified, and recommendations sections.](media/validate-oidc-multitenant-app-gallery/oidc-report-summary.png)](media/validate-oidc-multitenant-app-gallery/oidc-report-summary.png#lightbox)
+[![Screenshot of the Microsoft Entra App Validator report showing tests executed, tests passed, issues identified, and recommendations sections.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-oidc-multitenant-app-gallery/oidc-report-summary.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-oidc-multitenant-app-gallery/oidc-report-summary.png#lightbox)
 
 If the report shows blocking issues, resolve them in your app and rerun validation until all required checks pass.
 
@@ -199,6 +199,6 @@ Important
 
 Without a valid Test ID, you can't proceed with Microsoft Entra app gallery publishing.
 
-[![Screenshot of the validation submission confirmation displaying the generated Test ID.](media/validate-oidc-multitenant-app-gallery/submission-confirmation-test-id.png)](media/validate-oidc-multitenant-app-gallery/submission-confirmation-test-id.png#lightbox)
+[![Screenshot of the validation submission confirmation displaying the generated Test ID.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-oidc-multitenant-app-gallery/submission-confirmation-test-id.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-oidc-multitenant-app-gallery/submission-confirmation-test-id.png#lightbox)
 
 With validation complete and a Test ID generated, you're ready to proceed with publishing your app to the Microsoft Entra app gallery. If validation fails, review the report, resolve blocking issues, and rerun validation before continuing.

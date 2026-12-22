@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Displayr single sign-on (SSO) enabled company.
 
@@ -63,12 +63,12 @@ In this article, you learn to configure Microsoft Entra SSO in your Displayr com
 
 To configure the integration of Displayr into Microsoft Entra ID, you need to add Displayr from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Displayr** in the search box.
 4. Select **Displayr** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure Microsoft Entra SSO for Displayr
 
@@ -83,12 +83,12 @@ To configure Microsoft Entra SSO with Displayr, perform the following steps:
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Displayr** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set-up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type a value using the following pattern: `<EntityID>`
@@ -104,10 +104,10 @@ Follow these steps to enable Microsoft Entra SSO.
     You can find the EntityID and ACS URL on your Displayr account settings page. Navigate to **Account Settings** &gt; **Settings** tab &gt; **Configure Single Sign On (SAML)**, the details are under the **Service Provider Information** heading.
 6. On the **Set-up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. Displayr application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes. Select **Edit** icon to open User Attributes dialog.
 
-    ![Screenshot that shows the &quot;User Attributes&quot; section with the &quot;Edit&quot; icon highlighted.](common/edit-attribute.png)
+    ![Screenshot that shows the &quot;User Attributes&quot; section with the &quot;Edit&quot; icon highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 8. In addition to above, Displayr application expects few more attributes to be passed back in SAML response. In the **User Attributes & Claims** section on the **Group Claims (Preview)** dialog, perform the following steps:
 
     1. Select **Add a group claim**.
@@ -116,20 +116,20 @@ Follow these steps to enable Microsoft Entra SSO.
     4. Select **Save**.
 9. On the **Set-up Displayr** section, copy one or more appropriate URLs based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ## Configure Displayr SSO
 
 1. In a different web browser window, sign in to your up Displayr company site as an administrator
 2. Select the **User** icon, then navigate to **Account settings**.
 
-    ![Screenshot that shows the &quot;Settings&quot; icon and &quot;Account&quot; selected.](media/displayr-tutorial/account.png)
+    ![Screenshot that shows the &quot;Settings&quot; icon and &quot;Account&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/displayr-tutorial/account.png)
 3. Switch to **Settings** from the top menu and scroll down the page to select **Configure Single Sign On (SAML)**.
 
-    ![Screenshot that shows the &quot;Settings&quot; tab selected and the &quot;Configure Single Sign On (S A M L)&quot; action selected.](media/displayr-tutorial/settings.png)
+    ![Screenshot that shows the &quot;Settings&quot; tab selected and the &quot;Configure Single Sign On (S A M L)&quot; action selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/displayr-tutorial/settings.png)
 4. On the **Single Sign On (SAML)** page, perform the following steps:
 
-    ![Screenshot that shows the Configuration.](media/displayr-tutorial/configure.png)
+    ![Screenshot that shows the Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/displayr-tutorial/configure.png)
 
     a. Check the **Enable Single Sign On (SAML)** box.
 
@@ -147,7 +147,7 @@ Follow these steps to enable Microsoft Entra SSO.
 
 ### Restrict access to specific users
 
-By default, all users in the tenant where you added the Displayr application can sign-in to Displayr by using SSO. If you want to restrict access to specific users or groups, see [Restrict your Microsoft Entra app to a set of users in a Microsoft Entra tenant](../../identity-platform/howto-restrict-your-app-to-a-set-of-users).
+By default, all users in the tenant where you added the Displayr application can sign-in to Displayr by using SSO. If you want to restrict access to specific users or groups, see [Restrict your Microsoft Entra app to a set of users in a Microsoft Entra tenant](../../identity-platform/howto-restrict-your-app-to-a-set-of-users.md).
 
 ## Test SSO
 

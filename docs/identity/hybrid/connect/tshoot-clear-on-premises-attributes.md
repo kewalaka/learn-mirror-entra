@@ -51,14 +51,14 @@ To prevent these issues, we recommend that customers clear the following on-prem
 
 ## How to update these attributes
 
-You can update these attributes via Microsoft Graph Beta with [Update User](/en-us/graph/api/user-update) API call. You can update these attributes in Microsoft Entra ID only for Cloud‑Only users. This includes users that were previously synchronized and later converted to Cloud‑Only when tenant synchronization was disabled.
+You can update these attributes via Microsoft Graph Beta with [Update User](https://learn.microsoft.com/en-us/graph/api/user-update) API call. You can update these attributes in Microsoft Entra ID only for Cloud‑Only users. This includes users that were previously synchronized and later converted to Cloud‑Only when tenant synchronization was disabled.
 
 ### Required roles
 
 The Entra ID roles that can update on-premises attributes are:
 
-- [User Administrator](../../role-based-access-control/permissions-reference#user-administrator)
-- [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator)
+- [User Administrator](../../role-based-access-control/permissions-reference.md#user-administrator)
+- [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator)
 
 ### Required permissions
 
@@ -70,10 +70,10 @@ You can also view and update these on-premises attributes with the PowerShell sc
 
 ### Prerequisites for managing on-premises attributes with ADSyncTools PowerShell module:
 
-- [Windows PowerShell 7](/en-us/powershell/scripting/install/installing-powershell-on-windows)
-- [Microsoft Graph SDK PowerShell module](/en-us/powershell/microsoftgraph/installation)
+- [Windows PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows)
+- [Microsoft Graph SDK PowerShell module](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation)
 
-Install the [ADSyncTools](reference-connect-adsynctools) module from PowerShell Gallery:
+Install the [ADSyncTools](reference-connect-adsynctools.md) module from PowerShell Gallery:
 
 ```powershell
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12

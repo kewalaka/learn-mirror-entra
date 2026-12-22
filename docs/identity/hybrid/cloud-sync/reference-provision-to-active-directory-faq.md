@@ -44,7 +44,7 @@ Read about frequently asked questions for provisioning to Active Directory with 
 
 This behavior is expected. The default `parentDistinguishedName` expression uses the user's `onPremisesDistinguishedName` attribute when that attribute is populated, and falls back to the constant target container only when it's empty. Because the cloud is the source of authority, the location recorded on the cloud object wins, so changing the target container doesn't move an already-provisioned user, and moving the object manually in Active Directory is reverted on the next sync cycle.
 
-To move the user, either update the target container mapping (which moves every user that matches the mapping rules) or update that user's `onPremisesDistinguishedName` attribute in Microsoft Entra ID. For the steps, see [Move a provisioned user to a different organizational unit](how-to-configure-entra-to-active-directory#move-a-provisioned-user-to-a-different-organizational-unit).
+To move the user, either update the target container mapping (which moves every user that matches the mapping rules) or update that user's `onPremisesDistinguishedName` attribute in Microsoft Entra ID. For the steps, see [Move a provisioned user to a different organizational unit](how-to-configure-entra-to-active-directory.md#move-a-provisioned-user-to-a-different-organizational-unit).
 
 ## Provisioning groups to Active Directory
 
@@ -52,7 +52,7 @@ To move the user, either update the target container mapping (which moves every 
 
 Yes, You can use Microsoft Entra Cloud Sync solely for Security Group Provisioning to AD while simultaneously using Connect Sync for syncing AD to Microsoft Entra ID. Any cloud security group that includes users synchronized from AD via Microsoft Entra Connect Sync can be provisioned to Active Directory using Microsoft Entra Cloud Sync and Group Provisioning to AD.
 
-For instance, if there are two users (User A and User B) who are Active Directory Domain Services users and have been synchronized with Microsoft Entra Connect Sync to Microsoft Entra ID, you can create a cloud security group in Microsoft Entra ID called SecurityGroup A. This group can then be provisioned back to AD DS using [Microsoft Entra Cloud Sync - Group Provisioning to Active Directory](../group-writeback-cloud-sync).
+For instance, if there are two users (User A and User B) who are Active Directory Domain Services users and have been synchronized with Microsoft Entra Connect Sync to Microsoft Entra ID, you can create a cloud security group in Microsoft Entra ID called SecurityGroup A. This group can then be provisioned back to AD DS using [Microsoft Entra Cloud Sync - Group Provisioning to Active Directory](../group-writeback-cloud-sync.md).
 
 ### I have Microsoft 365 groups that I provision to AD using Group Writeback feature in Microsoft Entra Connect Sync. Will that continue to work?
 
@@ -64,7 +64,7 @@ When you disable Group Writeback V1, the next full sync deletes all the groups t
 
 ### Can I continue to use the "Group writeback" field through MS Graph and Microsoft Entra admin center for setting groups in scope for provisioning to AD using Microsoft Entra Cloud Sync?
 
-No, this field isn't currently used for determining the scope of groups being provisioned to AD using Cloud Sync. You have to use the Microsoft Entra Cloud Sync configuration experience in the portal to set scope. For more information, see [Use directory extensions when provisioning to Active Directory](tutorial-directory-extension-group-provisioning).
+No, this field isn't currently used for determining the scope of groups being provisioned to AD using Cloud Sync. You have to use the Microsoft Entra Cloud Sync configuration experience in the portal to set scope. For more information, see [Use directory extensions when provisioning to Active Directory](tutorial-directory-extension-group-provisioning.md).
 
 ### If I am following the steps outlined in Migrate Microsoft Entra Connect Sync group writeback V2 to Microsoft Entra Cloud Sync, will this impact my synchronization from Active Directory to Microsoft Entra ID with Microsoft Entra Connect?
 
@@ -82,7 +82,7 @@ No. In addition to installing the policy, you must mark each user or group for e
 
 ### Can I define a break-glass account for emergency changes to a protected user or group?
 
-Yes. You can add the security identifier (SID) of an authorized user or group to the policy so that account can make changes to enforced objects when the provisioning service isn't available. For more information, see [Configure AD user and group enforcement](how-to-active-directory-object-enforcement#break-glass-accounts).
+Yes. You can add the security identifier (SID) of an authorized user or group to the policy so that account can make changes to enforced objects when the provisioning service isn't available. For more information, see [Configure AD user and group enforcement](how-to-active-directory-object-enforcement.md#break-glass-accounts).
 
 ### If group A is marked for enforcement, can it be added as a member of group B that isn't marked for enforcement?
 
@@ -102,4 +102,4 @@ Domain Admin is required to run the PowerShell script that installs the policy. 
 
 ### How do I see enforcement events in the event log?
 
-To see Audit-mode events, set the Security Diagnostics registry value to **1** on the PDCe. Audited changes then appear in the Directory Services event log on that domain controller. For more information, see [AD and LDS diagnostic event logging](/en-us/troubleshoot/windows-server/active-directory/configure-ad-and-lds-event-logging).
+To see Audit-mode events, set the Security Diagnostics registry value to **1** on the PDCe. Audited changes then appear in the Directory Services event log on that domain controller. For more information, see [AD and LDS diagnostic event logging](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/configure-ad-and-lds-event-logging).

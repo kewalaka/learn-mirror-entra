@@ -52,7 +52,7 @@ When you sign up using your Azure subscription with previously purchased and act
 
 ### Sign up using your existing Azure or Microsoft 365 subscription
 
-As an Azure or Microsoft 365 subscriber, you can purchase the Microsoft Entra ID P1 or P2 editions online. For detailed steps, see [Buy or remove licenses](/en-us/microsoft-365/commerce/licenses/buy-licenses?view=o365-worldwide&amp;preserve-view=true).
+As an Azure or Microsoft 365 subscriber, you can purchase the Microsoft Entra ID P1 or P2 editions online. For detailed steps, see [Buy or remove licenses](https://learn.microsoft.com/en-us/microsoft-365/commerce/licenses/buy-licenses?view=o365-worldwide&preserve-view=true).
 
 ### Sign up using your Enterprise Mobility + Security licensing plan
 
@@ -80,7 +80,7 @@ If you signed up using a new Microsoft Entra ID license plan, you must activate 
 
 1. Open the confirmation email that you received from Microsoft after you signed up.
 
-    ![Screenshot of confirmation email with sign in and sign up links.](media/get-started-premium/molsemail.png)
+    ![Screenshot of confirmation email with sign in and sign up links.](https://learn.microsoft.com/en-us/entra/fundamentals/media/get-started-premium/molsemail.png)
 2. Select **Sign in** or **Sign up**.
 
     - **Sign in.** Choose this option if you have an existing tenant, and then sign in using your existing administrator account. You must be a Global Administrator on the tenant where you're activating the licenses.

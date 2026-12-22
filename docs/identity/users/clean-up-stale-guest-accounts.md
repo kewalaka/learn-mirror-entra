@@ -39,19 +39,19 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 As users collaborate with external partners, it’s possible that many guest accounts get created in Microsoft Entra tenants over time. When collaboration ends and the users no longer access your tenant, the guest accounts might become stale. Administrators can monitor guest accounts at scale using inactive guest insights. Administrators can also use Access Reviews to automatically review inactive guest users, block them from signing in, and delete them from the directory.
 
-Learn more about [how to manage inactive user accounts in Microsoft Entra ID](../monitoring-health/howto-manage-inactive-user-accounts).
+Learn more about [how to manage inactive user accounts in Microsoft Entra ID](../monitoring-health/howto-manage-inactive-user-accounts.md).
 
 There are a few recommended patterns that are effective at monitoring and cleaning up stale guest accounts:
 
 1. Monitor guest accounts at scale with intelligent insights into inactive guests in your organization using inactive guest report. Customize the inactivity threshold depending on your organization’s needs, narrow down the scope of guest users you want to monitor and identify the guest users that might be inactive.
 2. Create a multi-stage review whereby guests self-attest whether they still need access. A second-stage reviewer assesses results and makes a final decision. Guests with denied access are disabled and later deleted.
-3. Create a review to remove inactive external guests. Admins define inactive as period of days. They disable and later delete guests that don’t sign in to the tenant within that time frame. By default, this doesn't affect recently created users. [Learn more about how to identify inactive accounts](../monitoring-health/howto-manage-inactive-user-accounts#how-to-detect-inactive-user-accounts).
+3. Create a review to remove inactive external guests. Admins define inactive as period of days. They disable and later delete guests that don’t sign in to the tenant within that time frame. By default, this doesn't affect recently created users. [Learn more about how to identify inactive accounts](../monitoring-health/howto-manage-inactive-user-accounts.md#how-to-detect-inactive-user-accounts).
 
 Use the following instructions to learn how to enhance monitoring of inactive guest accounts at scale and create Access Reviews that follow these patterns. Consider the configuration recommendations and then make the needed changes that suit your environment.
 
 ### License requirements
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](../../id-governance/licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](../../id-governance/licensing-fundamentals.md).
 
 ## Monitor guest accounts at scale with inactive guest insights
 
@@ -77,10 +77,10 @@ The report with guest insights can be downloaded by using **Download all data**.
 
 ## Create a multi-stage review for guests to self-attest continued access
 
-1. Create a [dynamic group](groups-create-rule) for the guest users you want to review. For example,
+1. Create a [dynamic group](groups-create-rule.md) for the guest users you want to review. For example,
 
     `(user.userType -eq "Guest") and (user.mail -contains "@contoso.com") and (user.accountEnabled -eq true)`
-2. To [create an Access Review](../../id-governance/create-access-review) for the dynamic group, navigate to **Microsoft Entra ID &gt; Identity Governance &gt; Access Reviews**.
+2. To [create an Access Review](../../id-governance/create-access-review.md) for the dynamic group, navigate to **Microsoft Entra ID &gt; Identity Governance &gt; Access Reviews**.
 3. Select **New access review**.
 4. Configure Review type.
 
@@ -92,7 +92,7 @@ The report with guest insights can be downloaded by using **Download all data**.
     | Scope | **Guest users only** |
     | (Optional) Review inactive guests | Check the box for **Inactive users (on tenant level) only**. Enter the number of days that constitute inactivity. |
 
-    ![Screenshot shows the review type dialog for multi-stage review for guests to self-attest continued access.](media/clean-up-stale-guest-accounts/review-type-multi-stage-review.png)
+    ![Screenshot shows the review type dialog for multi-stage review for guests to self-attest continued access.](https://learn.microsoft.com/en-us/entra/identity/users/media/clean-up-stale-guest-accounts/review-type-multi-stage-review.png)
 5. Select **Next: Reviews**.
 6. Configure Reviews:
 
@@ -112,7 +112,7 @@ The report with guest insights can be downloaded by using **Download all data**.
     | **Specify reviewees to go to the next stage** |  |
     | Reviewees going to the next stage | Select reviewees. For example, select users who self-approved or responded **Don't know**. |
 
-    ![Screenshot shows the first stage review for multi-stage review for guests to self-attest continued access.](media/clean-up-stale-guest-accounts/first-stage-review-for-multi-stage-review.png)
+    ![Screenshot shows the first stage review for multi-stage review for guests to self-attest continued access.](https://learn.microsoft.com/en-us/entra/identity/users/media/clean-up-stale-guest-accounts/first-stage-review-for-multi-stage-review.png)
 7. Select **Next: Settings**.
 8. Configure Settings:
 
@@ -127,17 +127,17 @@ The report with guest insights can be downloaded by using **Download all data**.
     | Additional content for reviewer email | Add a custom message for reviewers |
     | All other fields | Leave the default values for the remaining options. |
 
-    ![Screenshot shows the settings dialog for multi-stage review for guests to self-attest continued access.](media/clean-up-stale-guest-accounts/settings-for-multi-stage-review.png)
+    ![Screenshot shows the settings dialog for multi-stage review for guests to self-attest continued access.](https://learn.microsoft.com/en-us/entra/identity/users/media/clean-up-stale-guest-accounts/settings-for-multi-stage-review.png)
 9. Select **Next: Review + Create**.
 10. Enter an Access Review name. (Optional) Provide a description.
 11. Select **Create**.
 
 ## Create a review to remove inactive external guests
 
-1. Create a [dynamic group](groups-create-rule) for the guest users you want to review. For example,
+1. Create a [dynamic group](groups-create-rule.md) for the guest users you want to review. For example,
 
     `(user.userType -eq "Guest") and (user.mail -contains "@contoso.com") and (user.accountEnabled -eq true)`
-2. To [create an access review](../../id-governance/create-access-review) for the dynamic group, navigate to **Microsoft Entra ID &gt; Identity Governance &gt; Access Reviews**.
+2. To [create an access review](../../id-governance/create-access-review.md) for the dynamic group, navigate to **Microsoft Entra ID &gt; Identity Governance &gt; Access Reviews**.
 3. Select **New access review**.
 4. Configure Review type:
 
@@ -154,7 +154,7 @@ The report with guest insights can be downloaded by using **Download all data**.
 
     The inactivity time you configure doesn't affect recently created users. The access review checks if the user has been created in the timeframe you configure and ignores users who haven't existed for at least that amount of time. For example, if you set the inactivity time as 90 days and a guest user was created/invited less than 90 days ago, the guest user isn't in scope of the access review. This ensures that guests can sign in once before being removed.
 
-    ![Screenshot shows the review type dialog to remove inactive external guests.](media/clean-up-stale-guest-accounts/review-type-remove-inactive-guests.png)
+    ![Screenshot shows the review type dialog to remove inactive external guests.](https://learn.microsoft.com/en-us/entra/identity/users/media/clean-up-stale-guest-accounts/review-type-remove-inactive-guests.png)
 5. Select **Next: Reviews**.
 6. Configure Reviews:
 
@@ -169,7 +169,7 @@ The report with guest insights can be downloaded by using **Download all data**.
     | End | Choose an option |
 7. Select **Next: Settings**.
 
-    ![Screenshot shows the Reviews dialog to remove inactive external guests.](media/clean-up-stale-guest-accounts/reviews-remove-inactive-guests.png)
+    ![Screenshot shows the Reviews dialog to remove inactive external guests.](https://learn.microsoft.com/en-us/entra/identity/users/media/clean-up-stale-guest-accounts/reviews-remove-inactive-guests.png)
 8. Configure Settings:
 
     | Property | Value |
@@ -182,7 +182,7 @@ The report with guest insights can be downloaded by using **Download all data**.
     | No sign-in within 30 days | Check the box |
     | All other fields | Check/uncheck the boxes based on your preference. |
 
-    ![Screenshot shows the Settings dialog to remove inactive external guests.](media/clean-up-stale-guest-accounts/settings-remove-inactive-guests.png)
+    ![Screenshot shows the Settings dialog to remove inactive external guests.](https://learn.microsoft.com/en-us/entra/identity/users/media/clean-up-stale-guest-accounts/settings-remove-inactive-guests.png)
 9. Select **Next: Review + Create**.
 10. Enter an Access Review name. (Optional) Provide a description.
 11. Select **Create**.
@@ -191,4 +191,4 @@ Guest users who don't sign into the tenant for the number of days you configured
 
 Note
 
-If the access review decisions aren't yet applied, the API [accessReviewInstance: stopApplyDecisions](/en-us/graph/api/accessreviewinstance-stopapplydecisions) can be used to stop active applying decisions.
+If the access review decisions aren't yet applied, the API [accessReviewInstance: stopApplyDecisions](https://learn.microsoft.com/en-us/graph/api/accessreviewinstance-stopapplydecisions) can be used to stop active applying decisions.

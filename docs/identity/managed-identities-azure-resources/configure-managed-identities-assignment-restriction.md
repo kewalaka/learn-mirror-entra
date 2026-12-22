@@ -49,7 +49,7 @@ Before you begin, make sure you have the following:
 
 You configure assignment restrictions when you create a user-assigned managed identity. To create a user-assigned managed identity with assignment restrictions, follow these steps:
 
-1. Sign in to the [Azure portal](https://portal.azure.com) with at least the [Managed Identity Contributor](/en-us/azure/role-based-access-control/built-in-roles#managed-identity-contributor) role.
+1. Sign in to the [Azure portal](https://portal.azure.com) with at least the [Managed Identity Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#managed-identity-contributor) role.
 2. Go to **Managed Identities**. In the search box, enter *Managed Identities*. Under **Services**, select **Managed Identities**.
 3. Select **+ Create** to add a new user-assigned managed identity and configure the basic settings:
 
@@ -57,7 +57,7 @@ You configure assignment restrictions when you create a user-assigned managed id
     - **Resource group**: Choose an existing resource group or create a new one.
     - **Name**: Enter a name for the managed identity.
     - **Region**: Select the region for deployment.
-    - **Isolation Scope**: Select the isolation scope. We recommend setting this value to **Regional** for regional isolation. For more information, see [Isolation scope for user-assigned managed identities](managed-identities-isolation-scope).
+    - **Isolation Scope**: Select the isolation scope. We recommend setting this value to **Regional** for regional isolation. For more information, see [Isolation scope for user-assigned managed identities](managed-identities-isolation-scope.md).
     - **Resource**: Select **Add resource**. In the **Select Resource Types** panel that opens, search for and select the resource provider or resource type that the identity is restricted to.
 
     Note
@@ -70,7 +70,7 @@ You configure assignment restrictions when you create a user-assigned managed id
 
 You can update the isolation scope and assignment restrictions of an existing user-assigned managed identity at any time. To update assignment restrictions, follow these steps:
 
-1. Sign in to the [Azure portal](https://portal.azure.com) with at least the [Managed Identity Contributor](/en-us/azure/role-based-access-control/built-in-roles#managed-identity-contributor) role.
+1. Sign in to the [Azure portal](https://portal.azure.com) with at least the [Managed Identity Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#managed-identity-contributor) role.
 2. Go to **Managed Identities**, and then select the user-assigned managed identity that you want to update.
 3. Under **Settings**, select **Properties**.
 4. Update the assignment restrictions:

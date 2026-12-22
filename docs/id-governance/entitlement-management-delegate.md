@@ -37,8 +37,8 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 In Microsoft Entra ID, you can use role models to manage access at scale through identity governance.
 
-- You can use access packages to represent [organizational roles](identity-governance-organizational-roles) in your organization, such as "sales representative". An access package representing that organizational role would include all the access rights that a sales representative might typically need, across multiple resources.
-- Applications [can define their own roles](../identity-platform/howto-add-app-roles-in-apps). For example, if you had a sales application, and that application included the app role "salesperson" in its manifest, you could then [include that role from the app manifest in an access package](entitlement-management-access-package-resources). Applications can also use security groups in scenarios where a user could have multiple application-specific roles simultaneously.
+- You can use access packages to represent [organizational roles](identity-governance-organizational-roles.md) in your organization, such as "sales representative". An access package representing that organizational role would include all the access rights that a sales representative might typically need, across multiple resources.
+- Applications [can define their own roles](../identity-platform/howto-add-app-roles-in-apps.md). For example, if you had a sales application, and that application included the app role "salesperson" in its manifest, you could then [include that role from the app manifest in an access package](entitlement-management-access-package-resources.md). Applications can also use security groups in scenarios where a user could have multiple application-specific roles simultaneously.
 - You can use roles for delegating administrative access. If you have a catalog for all the access packages needed by sales, you could assign someone to be responsible for that catalog, by assigning them a catalog-specific role.
 
 This article discusses how to use roles to manage aspects within Microsoft Entra entitlement management, for controlling access to the entitlement management resources.
@@ -51,7 +51,7 @@ This video provides an overview of how to delegate access governance from IT adm
 
 To understand how you might delegate access governance in entitlement management, it helps to consider an example. Suppose your organization has the following administrator and managers.
 
-![Delegate from IT administrator to managers](media/entitlement-management-delegate/delegate-admin-dept-managers.png)
+![Delegate from IT administrator to managers](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-delegate/delegate-admin-dept-managers.png)
 
 As the IT administrator, Hana has contacts in each department--Mamta in Marketing, Mark in Finance, and Joe in Legal who are responsible for their department's resources and business critical content.
 
@@ -70,7 +70,7 @@ Here's one way that Hana could delegate access governance to the marketing, fina
 
 The following diagram shows catalogs with resources for the marketing, finance, and legal departments. When using these catalogs, project managers can create access packages for their teams or projects.
 
-![Entitlement management delegate example](media/entitlement-management-delegate/elm-delegate.png)
+![Entitlement management delegate example](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-delegate/elm-delegate.png)
 
 After delegation, the marketing department might have roles similar to the following table.
 
@@ -99,7 +99,7 @@ Entitlement management has the following roles that are defined for each particu
 | Access package manager | `7f480852-ebdc-47d4-87de-0d8498384a83` | Create new access packages from existing resources in catalog, and edit and manage all existing access packages within the catalog. |
 | Access package assignment manager | `e2182095-804a-4656-ae11-64734e9b7ae5` | For existing access packages in the catalog, can assign users and remove users. Cannot create or edit access packages themselves. |
 
-You can select **Catalog owner**, **Access package manager**, or **Access package assignment manager** as an approver in an access package policy (preview). Requests are routed to users assigned the selected role in that catalog. See [Change approval settings for an access package](entitlement-management-access-package-approval-policy#approval).
+You can select **Catalog owner**, **Access package manager**, or **Access package assignment manager** as an approver in an access package policy (preview). Requests are routed to users assigned the selected role in that catalog. See [Change approval settings for an access package](entitlement-management-access-package-approval-policy.md#approval).
 
 Also, the chosen approver and a requestor of an access package have rights, although they're not roles.
 
@@ -112,33 +112,33 @@ The following table lists the tasks that the entitlement management roles can do
 
 | Task | Identity Governance Administrator | Connected Organization Administrator | Catalog creator | Catalog owner | Access package manager | Access package assignment manager |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Delegate to a catalog creator](entitlement-management-delegate-catalog) | ✔️ |  |  |  |  |  |
-| [Add a connected organization](entitlement-management-organization) | ✔️ | ✔️ |  |  |  |  |
-| [Create a new catalog](entitlement-management-catalog-create) | ✔️ |  | ✔️ |  |  |  |
-| [Add a resource to a catalog](entitlement-management-catalog-create#add-resources-to-a-catalog) | ✔️ |  |  | ✔️ |  |  |
-| [Add a catalog owner](entitlement-management-catalog-create#add-more-catalog-owners) | ✔️ |  |  | ✔️ |  |  |
-| [Edit a catalog](entitlement-management-catalog-create#edit-a-catalog) | ✔️ |  |  | ✔️ |  |  |
-| [Delete a catalog](entitlement-management-catalog-create#delete-a-catalog) | ✔️ |  |  | ✔️ |  |  |
-| [Delegate to an access package manager](entitlement-management-delegate-managers) | ✔️ |  |  | ✔️ |  |  |
-| [Remove an access package manager](entitlement-management-delegate-managers#remove-an-access-package-manager) | ✔️ |  |  | ✔️ |  |  |
-| [Create a new access package in a catalog](entitlement-management-access-package-create) | ✔️ |  |  | ✔️ | ✔️ |  |
-| [Change resource roles in an access package](entitlement-management-access-package-resources) | ✔️ |  |  | ✔️ | ✔️ |  |
-| [Create and edit policies, including policies for external collaboration](entitlement-management-access-package-request-policy) | ✔️ |  |  | ✔️ | ✔️ |  |
-| [Directly assign an identity to an access package](entitlement-management-access-package-assignments#directly-assign-an-identity) | ✔️ |  |  | ✔️ | ✔️ | ✔️ |
-| [Directly remove an identity from an access package](entitlement-management-access-package-assignments#remove-an-assignment) | ✔️ |  |  | ✔️ | ✔️ | ✔️ |
-| [View who has an assignment to an access package](entitlement-management-access-package-assignments#view-who-has-an-assignment) | ✔️ |  |  | ✔️ | ✔️ | ✔️ |
-| [View an access package's requests](entitlement-management-access-package-requests#view-requests) | ✔️ |  |  | ✔️ | ✔️ | ✔️ |
-| [View a request's delivery errors](entitlement-management-troubleshoot#view-a-requests-delivery-errors) | ✔️ |  |  | ✔️ | ✔️ | ✔️ |
-| [Reprocess a request](entitlement-management-troubleshoot#reprocess-a-request) | ✔️ |  |  | ✔️ | ✔️ | ✔️ |
-| [Cancel a pending request](entitlement-management-troubleshoot#cancel-a-pending-request) | ✔️ |  |  | ✔️ | ✔️ | ✔️ |
-| [Hide an access package](entitlement-management-access-package-edit#change-the-hidden-setting) | ✔️ |  |  | ✔️ | ✔️ |  |
-| [Delete an access package](entitlement-management-access-package-edit#delete-an-access-package) | ✔️ |  |  | ✔️ | ✔️ |  |
+| [Delegate to a catalog creator](entitlement-management-delegate-catalog.md) | ✔️ |  |  |  |  |  |
+| [Add a connected organization](entitlement-management-organization.md) | ✔️ | ✔️ |  |  |  |  |
+| [Create a new catalog](entitlement-management-catalog-create.md) | ✔️ |  | ✔️ |  |  |  |
+| [Add a resource to a catalog](entitlement-management-catalog-create.md#add-resources-to-a-catalog) | ✔️ |  |  | ✔️ |  |  |
+| [Add a catalog owner](entitlement-management-catalog-create.md#add-more-catalog-owners) | ✔️ |  |  | ✔️ |  |  |
+| [Edit a catalog](entitlement-management-catalog-create.md#edit-a-catalog) | ✔️ |  |  | ✔️ |  |  |
+| [Delete a catalog](entitlement-management-catalog-create.md#delete-a-catalog) | ✔️ |  |  | ✔️ |  |  |
+| [Delegate to an access package manager](entitlement-management-delegate-managers.md) | ✔️ |  |  | ✔️ |  |  |
+| [Remove an access package manager](entitlement-management-delegate-managers.md#remove-an-access-package-manager) | ✔️ |  |  | ✔️ |  |  |
+| [Create a new access package in a catalog](entitlement-management-access-package-create.md) | ✔️ |  |  | ✔️ | ✔️ |  |
+| [Change resource roles in an access package](entitlement-management-access-package-resources.md) | ✔️ |  |  | ✔️ | ✔️ |  |
+| [Create and edit policies, including policies for external collaboration](entitlement-management-access-package-request-policy.md) | ✔️ |  |  | ✔️ | ✔️ |  |
+| [Directly assign an identity to an access package](entitlement-management-access-package-assignments.md#directly-assign-an-identity) | ✔️ |  |  | ✔️ | ✔️ | ✔️ |
+| [Directly remove an identity from an access package](entitlement-management-access-package-assignments.md#remove-an-assignment) | ✔️ |  |  | ✔️ | ✔️ | ✔️ |
+| [View who has an assignment to an access package](entitlement-management-access-package-assignments.md#view-who-has-an-assignment) | ✔️ |  |  | ✔️ | ✔️ | ✔️ |
+| [View an access package's requests](entitlement-management-access-package-requests.md#view-requests) | ✔️ |  |  | ✔️ | ✔️ | ✔️ |
+| [View a request's delivery errors](entitlement-management-troubleshoot.md#view-a-requests-delivery-errors) | ✔️ |  |  | ✔️ | ✔️ | ✔️ |
+| [Reprocess a request](entitlement-management-troubleshoot.md#reprocess-a-request) | ✔️ |  |  | ✔️ | ✔️ | ✔️ |
+| [Cancel a pending request](entitlement-management-troubleshoot.md#cancel-a-pending-request) | ✔️ |  |  | ✔️ | ✔️ | ✔️ |
+| [Hide an access package](entitlement-management-access-package-edit.md#change-the-hidden-setting) | ✔️ |  |  | ✔️ | ✔️ |  |
+| [Delete an access package](entitlement-management-access-package-edit.md#delete-an-access-package) | ✔️ |  |  | ✔️ | ✔️ |  |
 
-To determine the least privileged role for a task, you can also reference [Least privileged roles by task in Microsoft Entra ID](../identity/role-based-access-control/delegate-by-task#entitlement-management-least-privileged-roles).
+To determine the least privileged role for a task, you can also reference [Least privileged roles by task in Microsoft Entra ID](../identity/role-based-access-control/delegate-by-task.md#entitlement-management-least-privileged-roles).
 
 Note
 
-Entitlement management roles authorize actions within entitlement management, but they don't by themselves change tenant-wide access settings for the Microsoft Entra admin center. If the **Restrict access to Microsoft Entra administration portal** user setting is enabled, a delegated user might need to be allowed to access the Microsoft Entra admin center before they can complete admin center tasks such as viewing, adding, removing, or reprocessing access package assignments. For more information about this setting, see [Default user permissions](../fundamentals/users-default-permissions).
+Entitlement management roles authorize actions within entitlement management, but they don't by themselves change tenant-wide access settings for the Microsoft Entra admin center. If the **Restrict access to Microsoft Entra administration portal** user setting is enabled, a delegated user might need to be allowed to access the Microsoft Entra admin center before they can complete admin center tasks such as viewing, adding, removing, or reprocessing access package assignments. For more information about this setting, see [Default user permissions](../fundamentals/users-default-permissions.md).
 
 ## Required roles to add resources to a catalog
 
@@ -146,7 +146,7 @@ A Global Administrator can add or remove any group (cloud-created security group
 
 Note
 
-Identities that have been assigned the User Administrator role will no longer be able to create catalogs or manage access packages in a catalog they do not own. A User Administrator who is a catalog owner can add or remove any group or application in the catalog they own, except for a group configured as assignable to a directory role. For more information on role-assignable groups, reference [Create a role-assignable group in Microsoft Entra ID](../identity/role-based-access-control/groups-create-eligible). If users in your organization have been assigned the User Administrator role to configure catalogs, access packages, or policies in entitlement management, you should instead assign these identities the **Identity Governance Administrator** role.
+Identities that have been assigned the User Administrator role will no longer be able to create catalogs or manage access packages in a catalog they do not own. A User Administrator who is a catalog owner can add or remove any group or application in the catalog they own, except for a group configured as assignable to a directory role. For more information on role-assignable groups, reference [Create a role-assignable group in Microsoft Entra ID](../identity/role-based-access-control/groups-create-eligible.md). If users in your organization have been assigned the User Administrator role to configure catalogs, access packages, or policies in entitlement management, you should instead assign these identities the **Identity Governance Administrator** role.
 
 For an identity who isn't a Global Administrator, to add groups, applications, or SharePoint Online sites to a catalog, that identity must have *both* the ability to perform actions on that resource, and be a catalog owner role in entitlement management for the catalog. The most common way an identity can have the ability to perform actions for a resource is by being in a Microsoft Entra directory role that allows them to administer the resource. Or for resources that have owners, the identity can have the ability to perform actions by having been assigned as an owner of the resource.
 
@@ -160,45 +160,45 @@ The following table lists some of the role combinations that include the actions
 
 | Microsoft Entra directory role | Entitlement management role | Can add security group | Can add Microsoft 365 Group | Can add app | Can add SharePoint Online site |
 | --- | --- | --- | --- | --- | --- |
-| [Global Administrator](../identity/role-based-access-control/permissions-reference#global-administrator) | n/a | ✔️ | ✔️ | ✔️ | ✔️ |
-| [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator) | n/a |  |  | ✔️ |  |
-| [Groups Administrator](../identity/role-based-access-control/permissions-reference#groups-administrator) | Catalog owner | ✔️ | ✔️ |  |  |
-| [Intune Administrator](../identity/role-based-access-control/permissions-reference#intune-administrator) | Catalog owner | ✔️ | ✔️ |  |  |
-| [Exchange Administrator](../identity/role-based-access-control/permissions-reference#exchange-administrator) | Catalog owner |  | ✔️ |  |  |
-| [SharePoint Administrator](../identity/role-based-access-control/permissions-reference#sharepoint-administrator) | Catalog owner |  | ✔️ |  | ✔️ |
-| [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator) | Catalog owner |  |  | ✔️ |  |
-| [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator) | Catalog owner |  |  | ✔️ |  |
+| [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) | n/a | ✔️ | ✔️ | ✔️ | ✔️ |
+| [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator) | n/a |  |  | ✔️ |  |
+| [Groups Administrator](../identity/role-based-access-control/permissions-reference.md#groups-administrator) | Catalog owner | ✔️ | ✔️ |  |  |
+| [Intune Administrator](../identity/role-based-access-control/permissions-reference.md#intune-administrator) | Catalog owner | ✔️ | ✔️ |  |  |
+| [Exchange Administrator](../identity/role-based-access-control/permissions-reference.md#exchange-administrator) | Catalog owner |  | ✔️ |  |  |
+| [SharePoint Administrator](../identity/role-based-access-control/permissions-reference.md#sharepoint-administrator) | Catalog owner |  | ✔️ |  | ✔️ |
+| [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator) | Catalog owner |  |  | ✔️ |  |
+| [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator) | Catalog owner |  |  | ✔️ |  |
 | User | Catalog owner | Only if group owner | Only if group owner | Only if app owner |  |
 
 ## Delegated management of guest user lifecycle
 
-Typically, a user in a role with Guest Inviter privileges can invite individual external users to an organization, and this setting can be changed using the [external collaboration settings](../external-id/external-collaboration-settings-configure).
+Typically, a user in a role with Guest Inviter privileges can invite individual external users to an organization, and this setting can be changed using the [external collaboration settings](../external-id/external-collaboration-settings-configure.md).
 
 For managing external collaboration, where the individual external users for a collaboration project might not be known in advance, assigning users who are working with external organizations into entitlement management roles can allow them to configure catalogs, access packages and policies for their external collaboration. These configurations allow the external users they're collaborating with to request and be added to your organization's directory and access packages.
 
 - To allow users in external directories from connected organizations to be able to request access packages in a catalog, the catalog setting of **Enabled for external users** needs to be set to **Yes**. Changing this setting can be done by an administrator or a catalog owner of the catalog.
-- The access package must also have a policy set [for users not in your directory](entitlement-management-access-package-request-policy#for-users-not-in-your-directory). This policy can be created by an administrator, catalog owner or access package manager of the catalog.
+- The access package must also have a policy set [for users not in your directory](entitlement-management-access-package-request-policy.md#for-users-not-in-your-directory). This policy can be created by an administrator, catalog owner or access package manager of the catalog.
 - An access package with that policy allows users in scope to be able to request access, including users not already in your directory. If their request is approved, or doesn't require approval, then the user is automatically added to your directory.
-- If the policy setting was for **All users**, and the user wasn't part of an existing connected organization, then a new proposed connected organization is automatically created. You can [view the list of connected organizations](entitlement-management-organization#view-the-list-of-connected-organizations) and remove organizations that are no longer needed.
+- If the policy setting was for **All users**, and the user wasn't part of an existing connected organization, then a new proposed connected organization is automatically created. You can [view the list of connected organizations](entitlement-management-organization.md#view-the-list-of-connected-organizations) and remove organizations that are no longer needed.
 
-You can also configure what happens when an external user brought in by entitlement management loses their last assignment to any access packages. You can block them from signing in to this directory, or have their guest account removed, in the settings to [manage the lifecycle of external users](entitlement-management-external-users#manage-the-lifecycle-of-external-users).
+You can also configure what happens when an external user brought in by entitlement management loses their last assignment to any access packages. You can block them from signing in to this directory, or have their guest account removed, in the settings to [manage the lifecycle of external users](entitlement-management-external-users.md#manage-the-lifecycle-of-external-users).
 
 ### Restricting delegated administrators from configuring policies for users not in directory
 
-You can prevent users who aren't in administrative roles from inviting individual guests, in the [external collaboration settings](../external-id/external-collaboration-settings-configure), by changing the **Guest invite settings** setting to specific admin roles, and have **Enable guest self-service sign up** set to **No**.
+You can prevent users who aren't in administrative roles from inviting individual guests, in the [external collaboration settings](../external-id/external-collaboration-settings-configure.md), by changing the **Guest invite settings** setting to specific admin roles, and have **Enable guest self-service sign up** set to **No**.
 
 To prevent delegated users from configuring entitlement management to let external users request for external collaboration, then be sure to communicate this constraint to all Global Administrators, Identity Governance Administrators, catalog creators, and catalog owners, as they're able to change catalogs, so that they don't inadvertently permit new collaboration in new or updated catalogs. They should ensure that catalogs are set with **Enabled for external users** to **No**, and don't have any access packages with policies for allowing a user not in the directory to request.
 
 You can view the list of catalogs currently enabled for external users in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Catalogs**.
 3. Change the filter setting for **Enabled for external users** to **Yes**.
 4. If any of those catalogs have a nonzero number of access packages, those access packages might have a policy for users not in directory.
 
 ## Manage role assignments to entitlement management roles programmatically
 
-You can also view and update catalog creators and entitlement management catalog-specific role assignments using Microsoft Graph. A user in an appropriate role with an application that has the delegated `EntitlementManagement.ReadWrite.All` permission can call the Graph API to [list the role definitions](/en-us/graph/api/rbacapplication-list-roledefinitions) of entitlement management, and [list role assignments](/en-us/graph/api/rbacapplication-list-roleassignments) to those role definitions.
+You can also view and update catalog creators and entitlement management catalog-specific role assignments using Microsoft Graph. A user in an appropriate role with an application that has the delegated `EntitlementManagement.ReadWrite.All` permission can call the Graph API to [list the role definitions](https://learn.microsoft.com/en-us/graph/api/rbacapplication-list-roledefinitions) of entitlement management, and [list role assignments](https://learn.microsoft.com/en-us/graph/api/rbacapplication-list-roleassignments) to those role definitions.
 
 For example, to view the entitlement management-specific roles that a particular user or group is assigned to, use the Graph query to list role assignments, and provide the user or group's ID as the value of the `principalId` query filter, as in
 

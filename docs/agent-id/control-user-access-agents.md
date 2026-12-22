@@ -42,7 +42,7 @@ In this article, you define an inbound access role, assign it to a caller, and e
 ## Prerequisites
 
 - A blueprint and its agent API service principal.
-- An authorized Microsoft Graph management client for role configuration. For delegated single-instance management, the signed-in user must own the agent identity or have the **Agent ID Administrator** role. See [Update servicePrincipal](/en-us/graph/api/serviceprincipal-update?view=graph-rest-beta&amp;preserve-view=true) for the applicable API permissions.
+- An authorized Microsoft Graph management client for role configuration. For delegated single-instance management, the signed-in user must own the agent identity or have the **Agent ID Administrator** role. See [Update servicePrincipal](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-update?view=graph-rest-beta&preserve-view=true) for the applicable API permissions.
 - **Application Administrator** or **Cloud Application Administrator** to manage user and group app role assignments.
 - `AppRoleAssignment.ReadWrite.All` and the appropriate read permission for programmatic assignments.
 
@@ -114,11 +114,11 @@ Authorization: Bearer <management-access-token>
 
 This is role configuration on two separate objects, not permission inheritance or a downstream API grant. Don't create a blueprint principal for a single-instance agent.
 
-The service-principal definition supports `User` for users and groups. Don't add `Application` to this request: roles assignable to client applications must be defined on an application object. This single-instance procedure covers inbound user access, not application-only callers. See the [appRole resource reference](/en-us/graph/api/resources/approle).
+The service-principal definition supports `User` for users and groups. Don't add `Application` to this request: roles assignable to client applications must be defined on an application object. This single-instance procedure covers inbound user access, not application-only callers. See the [appRole resource reference](https://learn.microsoft.com/en-us/graph/api/resources/approle).
 
 ### Fleet access
 
-For a fleet, use the blueprint declaration without the single-instance service-principal update. Include `User` in `allowedMemberTypes` for users or groups and `Application` for client applications. For the application-level procedure, see [Add app roles to an application](../identity-platform/howto-add-app-roles-in-apps). Use the blueprint principal, not a child Agent ID, as the resource for inbound assignments.
+For a fleet, use the blueprint declaration without the single-instance service-principal update. Include `User` in `allowedMemberTypes` for users or groups and `Application` for client applications. For the application-level procedure, see [Add app roles to an application](../identity-platform/howto-add-app-roles-in-apps.md). Use the blueprint principal, not a child Agent ID, as the resource for inbound assignments.
 
 ## Verify the role on the resource principal
 
@@ -142,7 +142,7 @@ Authorization: Bearer <access-token>
 }
 ```
 
-For more information, see the [Microsoft Graph update API reference](/en-us/graph/api/serviceprincipal-update).
+For more information, see the [Microsoft Graph update API reference](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-update).
 
 ## Assign an app role
 
@@ -166,7 +166,7 @@ Use the GUID saved when you defined `Agent.User` as `<app-role-id>`. For a group
 
 When an assigned user or application gets an access token for the agent API, Microsoft Entra ID includes the assigned app role values in the token's `roles` claim. The agent API checks that claim before it allows the requested operation.
 
-After [configuring authentication and token validation](aspnet-core-authenticate-users), add an authorization policy that requires the app role:
+After [configuring authentication and token validation](aspnet-core-authenticate-users.md), add an authorization policy that requires the app role:
 
 In `Program.cs`, merge the policy registration into `builder.Services.AddAuthorization` before `builder.Build()`. Place the endpoint mapping after the authentication and authorization middleware and before `app.Run()`; the two parts of this fragment aren't adjacent in a complete application.
 

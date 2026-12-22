@@ -44,28 +44,28 @@ Report suspicious activity replaces the Block/unblock users, Fraud alert, and No
 | Feature | Description |
 | --- | --- |
 | Report suspicious activity | Configure settings that allow users to report fraudulent verification requests. |
-| [OATH tokens](concept-authentication-oath-tokens) | Used in cloud-based Microsoft Entra MFA environments to manage OATH tokens for users. |
+| [OATH tokens](concept-authentication-oath-tokens.md) | Used in cloud-based Microsoft Entra MFA environments to manage OATH tokens for users. |
 | Phone call settings | Configure settings related to phone calls and greetings for cloud and on-premises environments. |
 | Providers | This will show any existing authentication providers that you've associated with your account. Adding new providers is disabled as of September 1, 2018. |
 
 ## Report suspicious activity
 
-When an unknown and suspicious MFA prompt is received, users can report the activity by using Microsoft Authenticator or through their phone. **Report suspicious activity** is integrated with [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection) for risk-driven remediation, reporting, and least-privileged administration.
+When an unknown and suspicious MFA prompt is received, users can report the activity by using Microsoft Authenticator or through their phone. **Report suspicious activity** is integrated with [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection.md) for risk-driven remediation, reporting, and least-privileged administration.
 
 Users who report an MFA prompt as suspicious are set to **High User Risk**. Administrators can use risk-based policies to limit access for these users, or enable self-service password reset (SSPR) for users to remediate problems on their own.
 
 If you don't have a Microsoft Entra ID P2 license for risk-based policies, you can use risk detection events to either manually identify and disable impacted users, or set up automation by using custom workflows with Microsoft Graph. For more information about investigating and remediating user risk, see:
 
-- [How to: Investigate risk](../../id-protection/howto-identity-protection-investigate-risk)
-- [How to: Remediate risks and unblock users](../../id-protection/howto-identity-protection-remediate-unblock)
+- [How to: Investigate risk](../../id-protection/howto-identity-protection-investigate-risk.md)
+- [How to: Remediate risks and unblock users](../../id-protection/howto-identity-protection-remediate-unblock.md)
 
 To enable **Report suspicious activity** from the Authentication methods policy **Settings**:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt; **Settings**.
-3. Set **Report suspicious activity** to **Enabled**. The feature remains disabled if you choose **Microsoft managed**. For more information about Microsoft managed values, see [Protecting authentication methods in Microsoft Entra ID](concept-authentication-default-enablement). ![Screenshot of how to enable Report suspicious activity.](media/howto-mfa-mfasettings/report-suspicious-activity.png)
+3. Set **Report suspicious activity** to **Enabled**. The feature remains disabled if you choose **Microsoft managed**. For more information about Microsoft managed values, see [Protecting authentication methods in Microsoft Entra ID](concept-authentication-default-enablement.md). ![Screenshot of how to enable Report suspicious activity.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-mfasettings/report-suspicious-activity.png)
 4. Select **All users** or a specific group.
-5. If you also upload custom greetings for your tenant, select a **Reporting code**. The reporting code is the number that users enter into their phone to report suspicious activity. The reporting code is only applicable if custom greetings are also uploaded by an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator). Otherwise, the default code is 0, regardless of any value specified in the policy.
+5. If you also upload custom greetings for your tenant, select a **Reporting code**. The reporting code is the number that users enter into their phone to report suspicious activity. The reporting code is only applicable if custom greetings are also uploaded by an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator). Otherwise, the default code is 0, regardless of any value specified in the policy.
 6. Click **Save**.
 
 ### Remediating risk for tenants with Microsoft Entra ID P1 license
@@ -86,8 +86,8 @@ You can also query for risk detections and users flagged as risky by using Micro
 
 | API | Detail |
 | --- | --- |
-| [riskDetection resource type](/en-us/graph/api/resources/riskdetection) | riskEventType: `userReportedSuspiciousActivity` |
-| [List riskyUsers](/en-us/graph/api/riskyuser-list) | riskLevel = **high** |
+| [riskDetection resource type](https://learn.microsoft.com/en-us/graph/api/resources/riskdetection) | riskEventType: `userReportedSuspiciousActivity` |
+| [List riskyUsers](https://learn.microsoft.com/en-us/graph/api/riskyuser-list) | riskLevel = **high** |
 
 For manual remediation, administrators or helpdesk can ask the users to reset their password by using self-service password reset (SSPR), or do so on their behalf. For automated remediation, use the Microsoft Graph APIs, or use PowerShell to create a script that changes the user’s password, forces SSPR, revokes sign-in sessions, or temporarily disables the user account.
 
@@ -97,9 +97,9 @@ Tenants with a Microsoft Entra ID P2 license can use risk-based Conditional Acce
 
 Configure a policy that looks at user risk under **Conditions** &gt; **User risk**. Look for users where risk = high to either block them from sign in or require them to reset their password.
 
-![Screenshot of how to enable a risk-based Conditional Access policy.](media/howto-mfa-mfasettings/risk-based-conditional-access.png)
+![Screenshot of how to enable a risk-based Conditional Access policy.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-mfasettings/risk-based-conditional-access.png)
 
-For more information, see [Sign-in risk-based Conditional Access policy](../../id-protection/concept-identity-protection-policies#sign-in-risk-based-conditional-access-policy).
+For more information, see [Sign-in risk-based Conditional Access policy](../../id-protection/concept-identity-protection-policies.md#sign-in-risk-based-conditional-access-policy).
 
 ## OATH tokens
 
@@ -111,7 +111,7 @@ Programmable OATH TOTP hardware tokens that can be reseeded can also be set up w
 
 OATH hardware tokens are supported as part of a public preview. For more information about previews, see [Supplemental Terms of Use for Microsoft Azure Previews](https://aka.ms/EntraPreviewsTermsOfUse).
 
-![Screenshot that shows the OATH tokens section.](media/concept-authentication-methods/oath-tokens.png)
+![Screenshot that shows the OATH tokens section.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-methods/oath-tokens.png)
 
 After you acquire tokens, you need to upload them in a comma-separated values (CSV) file format. Include the UPN, serial number, secret key, time interval, manufacturer, and model, as shown in this example:
 
@@ -124,7 +124,7 @@ Note
 
 Be sure to include the header row in your CSV file.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator).
 2. Go to **Entra ID** &gt; **Multifactor authentication** &gt; **OATH tokens**, and upload the CSV file.
 
 Depending on the size of the CSV file, it might take a few minutes to process. Select **Refresh** to get the status. If there are any errors in the file, you can download a CSV file that lists them. The field names in the downloaded CSV file are different from those in the uploaded version.
@@ -183,7 +183,7 @@ The following table lists more numbers for different countries/regions.
 
 Note
 
-When Microsoft Entra multifactor authentication calls are placed through the public telephone network, sometimes the calls are routed through a carrier that doesn't support caller ID. Because of this, caller ID isn't guaranteed, even though Microsoft Entra multifactor authentication always sends it. This applies both to phone calls and text messages provided by Microsoft Entra multifactor authentication. If you need to validate that a text message is from Microsoft Entra multifactor authentication, see [What short codes are used for sending messages?](multi-factor-authentication-faq#what-short-codes-are-used-for-sending-text-messages-to-my-users-).
+When Microsoft Entra multifactor authentication calls are placed through the public telephone network, sometimes the calls are routed through a carrier that doesn't support caller ID. Because of this, caller ID isn't guaranteed, even though Microsoft Entra multifactor authentication always sends it. This applies both to phone calls and text messages provided by Microsoft Entra multifactor authentication. If you need to validate that a text message is from Microsoft Entra multifactor authentication, see [What short codes are used for sending messages?](multi-factor-authentication-faq.md#what-short-codes-are-used-for-sending-text-messages-to-my-users-).
 
 To configure your own caller ID number, complete the following steps:
 
@@ -193,7 +193,7 @@ To configure your own caller ID number, complete the following steps:
 
 Note
 
-When Microsoft Entra multifactor authentication calls are placed through the public telephone network, sometimes the calls are routed through a carrier that doesn't support caller ID. Because of this, caller ID isn't guaranteed, even though Microsoft Entra multifactor authentication always sends it. This applies both to phone calls and text messages provided by Microsoft Entra multifactor authentication. If you need to validate that a text message is from Microsoft Entra multifactor authentication, see [What short codes are used for sending messages?](multi-factor-authentication-faq#what-short-codes-are-used-for-sending-text-messages-to-my-users-).
+When Microsoft Entra multifactor authentication calls are placed through the public telephone network, sometimes the calls are routed through a carrier that doesn't support caller ID. Because of this, caller ID isn't guaranteed, even though Microsoft Entra multifactor authentication always sends it. This applies both to phone calls and text messages provided by Microsoft Entra multifactor authentication. If you need to validate that a text message is from Microsoft Entra multifactor authentication, see [What short codes are used for sending messages?](multi-factor-authentication-faq.md#what-short-codes-are-used-for-sending-text-messages-to-my-users-).
 
 ### Custom voice messages
 
@@ -268,7 +268,7 @@ You can access service settings from the [Microsoft Entra admin center](https://
 
 ### Trusted IPs
 
-Location conditions are the recommended way to configure MFA with Conditional Access because of IPv6 support and other improvements. For more information about location conditions, see [Using the location condition in a Conditional Access policy](/en-us/entra/identity/conditional-access/location-condition#location-condition-in-policy). For steps to define locations and create a Conditional Access policy, see [Conditional Access: Block access by location](/en-us/entra/identity/conditional-access/policy-block-by-location).
+Location conditions are the recommended way to configure MFA with Conditional Access because of IPv6 support and other improvements. For more information about location conditions, see [Using the location condition in a Conditional Access policy](https://learn.microsoft.com/en-us/entra/identity/conditional-access/location-condition#location-condition-in-policy). For steps to define locations and create a Conditional Access policy, see [Conditional Access: Block access by location](../conditional-access/policy-block-by-location.md).
 
 The trusted IPs feature of Microsoft Entra multifactor authentication also bypasses MFA prompts for users who sign in from a defined IP address range. You can set trusted IP ranges for your on-premises environments. When users are in one of these locations, there's no Microsoft Entra multifactor authentication prompt. The trusted IPs feature requires Microsoft Entra ID P1 edition.
 
@@ -276,7 +276,7 @@ Note
 
 The trusted IPs can include private IP ranges only when you use MFA Server. For cloud-based Microsoft Entra multifactor authentication, you can use only public IP address ranges.
 
-IPv6 ranges are supported in [named locations](../conditional-access/concept-assignment-network#ipv4-and-ipv6-address-ranges).
+IPv6 ranges are supported in [named locations](../conditional-access/concept-assignment-network.md#ipv4-and-ipv6-address-ranges).
 
 If your organization uses the NPS extension to provide MFA to on-premises applications, the source IP address will always appear to be the NPS server that the authentication attempt flows through.
 
@@ -305,7 +305,7 @@ Regardless of whether trusted IPs are defined, multifactor authentication is req
 
 You can use Conditional Access rules to define named locations by using the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Named locations**.
 3. Select **New location**.
 4. Enter a name for the location.
@@ -317,7 +317,7 @@ You can use Conditional Access rules to define named locations by using the foll
 
 To enable trusted IPs by using Conditional Access policies, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Named locations**.
 3. Select **Configure multifactor authentication trusted IPs**.
 4. On the **Service Settings** page, under **Trusted IPs**, choose one of these options:
@@ -340,7 +340,7 @@ To enable trusted IPs by using Conditional Access policies, complete the followi
 
 If you don't want to use Conditional Access policies to enable trusted IPs, you can configure the service settings for Microsoft Entra multifactor authentication by using the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Multifactor authentication** &gt; **Additional cloud-based MFA settings**.
 3. On the **Service settings** page, under **Trusted IPs**, choose one or both of the following options:
 
@@ -360,7 +360,7 @@ You can choose the verification methods that are available for your users in the
 
 Important
 
-In March 2023, we announced the deprecation of managing authentication methods in the legacy multifactor authentication and self-service password reset (SSPR) policies. Beginning September 30, 2025, authentication methods can't be managed in these legacy MFA and SSPR policies. We recommend customers use the manual migration control to migrate to the Authentication methods policy by the deprecation date. For help with the migration control, see [How to migrate MFA and SSPR policy settings to the Authentication methods policy for Microsoft Entra ID](/en-us/entra/identity/authentication/how-to-authentication-methods-manage).
+In March 2023, we announced the deprecation of managing authentication methods in the legacy multifactor authentication and self-service password reset (SSPR) policies. Beginning September 30, 2025, authentication methods can't be managed in these legacy MFA and SSPR policies. We recommend customers use the manual migration control to migrate to the Authentication methods policy by the deprecation date. For help with the migration control, see [How to migrate MFA and SSPR policy settings to the Authentication methods policy for Microsoft Entra ID](how-to-authentication-methods-manage.md).
 
 The following verification methods are available:
 
@@ -371,13 +371,13 @@ The following verification methods are available:
 | Notification through mobile app | Sends a push notification to the user's phone or registered device. The user views the notification and selects **Verify** to complete verification. The Microsoft Authenticator app is available for [Windows Phone](https://www.microsoft.com/p/microsoft-authenticator/9nblgggzmcj6), [Android](https://go.microsoft.com/fwlink/?Linkid=825072), and [iOS](https://go.microsoft.com/fwlink/?Linkid=825073). |
 | Verification code from mobile app or hardware token | The Microsoft Authenticator app generates a new OATH verification code every 30 seconds. The user enters the verification code into the sign-in interface. The Microsoft Authenticator app is available for [Windows Phone](https://www.microsoft.com/p/microsoft-authenticator/9nblgggzmcj6), [Android](https://go.microsoft.com/fwlink/?Linkid=825072), and [iOS](https://go.microsoft.com/fwlink/?Linkid=825073). |
 
-For more information, see [What authentication and verification methods are available in Microsoft Entra ID?](overview-authentication).
+For more information, see [What authentication and verification methods are available in Microsoft Entra ID?](overview-authentication.md).
 
 #### Enable and disable verification methods
 
 To enable or disable verification methods, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **Per-user MFA**.
 4. Under **Multifactor authentication** at the top of the page, select **Service settings**.
@@ -390,7 +390,7 @@ The **remember multifactor authentication** feature lets users bypass subsequent
 
 Important
 
-If an account or device is compromised, remembering MFA for trusted devices can affect security. If a corporate account becomes compromised or a trusted device is lost or stolen, you should [Revoke sessions](howto-mfa-userdevicesettings).
+If an account or device is compromised, remembering MFA for trusted devices can affect security. If a corporate account becomes compromised or a trusted device is lost or stolen, you should [Revoke sessions](howto-mfa-userdevicesettings.md).
 
 The revoke action revokes the trusted status from all devices, and the user is required to perform multifactor authentication again. You can also instruct your users to restore the original MFA status on their own devices as noted in [Manage your settings for multifactor authentication](https://support.microsoft.com/account-billing/change-your-two-step-verification-method-and-settings-c801d5ad-e0fc-4711-94d5-33ad5d4630f7#turn-on-two-factor-verification-prompts-on-a-trusted-device).
 
@@ -410,13 +410,13 @@ If your users select **keep me signed in** on AD FS and also mark their device a
 
 The **remember multifactor authentication** feature isn't compatible with B2B users and won't be visible for B2B users when they sign in to the invited tenants.
 
-The **remember multifactor authentication** feature isn't compatible with the Sign-in frequency Conditional Access control. For more information, see [Configure authentication session management with Conditional Access](../conditional-access/concept-session-lifetime#configuring-authentication-session-controls).
+The **remember multifactor authentication** feature isn't compatible with the Sign-in frequency Conditional Access control. For more information, see [Configure authentication session management with Conditional Access](../conditional-access/concept-session-lifetime.md#configuring-authentication-session-controls).
 
 #### Enable remember multifactor authentication
 
 To enable and configure the option to allow users to remember their MFA status and bypass prompts, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **Per-user MFA**.
 4. Under **Multifactor authentication** at the top of the page, select **service settings**.

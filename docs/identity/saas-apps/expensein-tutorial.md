@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - ExpenseIn single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of ExpenseIn into Microsoft Entra ID, you need to add ExpenseIn from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **ExpenseIn** in the search box.
 4. Select **ExpenseIn** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for ExpenseIn
 
@@ -87,36 +87,36 @@ To configure and test Microsoft Entra SSO with ExpenseIn, perform the following 
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **ExpenseIn** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, the user doesn't have to perform any steps as the app is already pre-integrated with Azure.
 6. Select **Set additional URLs** and perform the following step if you wish to configure the application in **SP** initiated mode:
 
     In the **Sign-on URL** text box, type the URL: `https://app.expensein.com/saml`
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select copy button to copy **App Federation Metadata Url** and select **Download** to download the **Certificate (Base64)** and save it on your computer.
 
-    ![The Certificate download link](media/expensein-tutorial/copy-metdataurl-certificate.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/expensein-tutorial/copy-metdataurl-certificate.png)
 8. On the **Set up ExpenseIn** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure ExpenseIn SSO
 
 1. In a different web browser window, sign in to your ExpenseIn company site as an administrator
 2. Select **Admin** on the top of the page then navigate to **Single Sign-On** and select **Add provider**.
 
-    ![Screenshot that shows the &quot;Admin&quot; tab and the &quot;Single Sign-On - Providers&quot; page and &quot;Add Provider&quot; selected.](media/expensein-tutorial/admin.png)
+    ![Screenshot that shows the &quot;Admin&quot; tab and the &quot;Single Sign-On - Providers&quot; page and &quot;Add Provider&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/expensein-tutorial/admin.png)
 3. On the **New Identity Provider** pop-up, Perform the following steps:
 
-    ![Screenshot that shows the &quot;Edit Identity Provider&quot; pop-up with values entered.](media/expensein-tutorial/certificate.png)
+    ![Screenshot that shows the &quot;Edit Identity Provider&quot; pop-up with values entered.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/expensein-tutorial/certificate.png)
 
     a. In the **Provider Name** text box, type the name; for example, Azure.
 
@@ -139,10 +139,10 @@ To enable Microsoft Entra users to sign in to ExpenseIn, they must be provisione
 1. Sign in to ExpenseIn as an Administrator.
 2. Select **Admin** on the top of the page then navigate to **Users** and select **New User**.
 
-    ![Screenshot that shows the &quot;Admin&quot; tab and the &quot;Manage Users&quot; page with &quot;New User&quot; selected.](media/expensein-tutorial/users.png)
+    ![Screenshot that shows the &quot;Admin&quot; tab and the &quot;Manage Users&quot; page with &quot;New User&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/expensein-tutorial/users.png)
 3. On the **Details** pop-up, perform the following steps:
 
-    ![ExpenseIn configuration](media/expensein-tutorial/details.png)
+    ![ExpenseIn configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/expensein-tutorial/details.png)
 
     a. In **First Name** text box, enter the first name of user like **B**.
 
@@ -165,4 +165,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, and you should be automatically signed in to the ExpenseIn for which you set up the SSO.
 
-You can also use Microsoft My Apps to test the application in any mode. When you select the ExpenseIn tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the ExpenseIn for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+You can also use Microsoft My Apps to test the application in any mode. When you select the ExpenseIn tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the ExpenseIn for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

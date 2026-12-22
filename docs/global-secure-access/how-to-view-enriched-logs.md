@@ -57,7 +57,7 @@ To use the enriched logs, you need the following roles, configurations, and subs
 
 ### Required subscriptions
 
-- The product requires licensing to enable the traffic forwarding profile for Microsoft Services. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- The product requires licensing to enable the traffic forwarding profile for Microsoft Services. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 
 You must configure the endpoint for where you want to route the logs prior to configuring Diagnostic settings. The requirements for each endpoint vary and are described in the Configure Diagnostic settings section.
 
@@ -92,22 +92,22 @@ To view the enriched Microsoft 365 logs, you must export or stream the logs to a
 
 - To integrate logs with Log Analytics, you need a Log Analytics workspace.
 
-    - [Create a Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace).
-    - [Integrate logs with Log Analytics](/en-us/azure/active-directory/reports-monitoring/howto-integrate-activity-logs-with-log-analytics)
+    - [Create a Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace).
+    - [Integrate logs with Log Analytics](https://learn.microsoft.com/en-us/azure/active-directory/reports-monitoring/howto-integrate-activity-logs-with-log-analytics)
 - To stream logs to a SIEM tool, you need to create an Azure event hub and an event hub namespace.
 
-    - [Set up an Event Hubs namespace and an event hub](/en-us/azure/event-hubs/event-hubs-create).
-    - [Stream logs to an event hub](/en-us/azure/active-directory/reports-monitoring/tutorial-azure-monitor-stream-logs-to-event-hub)
+    - [Set up an Event Hubs namespace and an event hub](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-create).
+    - [Stream logs to an event hub](https://learn.microsoft.com/en-us/azure/active-directory/reports-monitoring/tutorial-azure-monitor-stream-logs-to-event-hub)
 - To archive logs to a storage account, you need an Azure storage account that you have `ListKeys` permissions for.
 
-    - [Create an Azure storage account](/en-us/azure/storage/common/storage-account-create).
-    - [Archive logs to a storage account](/en-us/azure/active-directory/reports-monitoring/quickstart-azure-monitor-route-logs-to-storage-account)
+    - [Create an Azure storage account](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create).
+    - [Archive logs to a storage account](https://learn.microsoft.com/en-us/azure/active-directory/reports-monitoring/quickstart-azure-monitor-route-logs-to-storage-account)
 
 ### Send logs to an endpoint
 
 With your endpoint created, you can configure Diagnostic settings.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](/en-us/azure/active-directory/roles/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#security-administrator).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Diagnostic settings**.
 3. Select **Add Diagnostic setting**.
 4. Give your diagnostic setting a name.

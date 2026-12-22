@@ -41,7 +41,7 @@ In this article, you learn how to integrate InsideView with Microsoft Entra ID. 
 - You can enable your users to be automatically signed in to InsideView (single sign-on) with their Microsoft Entra accounts.
 - You can manage your accounts in one central location: the Azure portal.
 
-To learn more about SaaS app integration with Microsoft Entra ID, see [Single sign-on to applications in Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on).
+To learn more about SaaS app integration with Microsoft Entra ID, see [Single sign-on to applications in Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on.md).
 
 If you don't have an Azure subscription, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
 
@@ -62,16 +62,16 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To set up the integration of InsideView into Microsoft Entra ID, you need to add InsideView from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 
-    ![Enterprise applications blade](common/enterprise-applications.png)
+    ![Enterprise applications blade](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. To add an application, select **New application** at the top of the window:
 
-    ![Select New application](common/add-new-app.png)
+    ![Select New application](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/add-new-app.png)
 4. In the search box, enter **InsideView**. Select **InsideView** in the search results and then select **Add**.
 
-    ![Search results](common/search-new-app.png)
+    ![Search results](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 
 ## Configure and test Microsoft Entra single sign-on
 
@@ -92,20 +92,20 @@ In this section, you enable Microsoft Entra single sign-on.
 
 To configure Microsoft Entra single sign-on with InsideView, take these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **InsideView**
 3. Select **Single sign-on**:
 
-    ![Select single sign-on](common/select-sso.png)
+    ![Select single sign-on](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-sso.png)
 4. In the **Select a single sign-on method** dialog box, select **SAML/WS-Fed** mode to enable single sign-on:
 
-    ![Select a single sign-on method](common/select-saml-option.png)
+    ![Select a single sign-on method](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-saml-option.png)
 5. On the **Set up Single Sign-On with SAML** page, select the **Edit** icon to open the **Basic SAML Configuration** dialog box:
 
-    ![Edit icon](common/edit-urls.png)
+    ![Edit icon](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 6. In the **Basic SAML Configuration** dialog box, take the following steps.
 
-    ![Basic SAML Configuration dialog box](common/idp-reply.png)
+    ![Basic SAML Configuration dialog box](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/idp-reply.png)
 
     In the **Reply URL** box, enter a URL in this pattern:
 
@@ -116,10 +116,10 @@ To configure Microsoft Entra single sign-on with InsideView, take these steps:
     This value is a placeholder. You need to use the actual reply URL. Contact the [InsideView support team](mailto:support@insideview.com) to get the value. You can also refer to the patterns shown in the **Basic SAML Configuration** dialog box.
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select the **Download** link next to **Certificate (Raw)**, per your requirements, and save the certificate on your computer:
 
-    ![Certificate download link](common/certificateraw.png)
+    ![Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificateraw.png)
 8. In the **Set up InsideView** section, copy the appropriate URLs, based on your requirements:
 
-    ![Copy the configuration URLs](common/copy-configuration-urls.png)
+    ![Copy the configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
     1. **Login URL**.
     2. **Microsoft Entra Identifier**.
@@ -130,10 +130,10 @@ To configure Microsoft Entra single sign-on with InsideView, take these steps:
 1. In a new web browser window, sign in to your InsideView company site as an admin.
 2. At the top of the window, select **Admin**, **SingleSignOn Settings**, and then **Add SAML**.
 
-    ![SAML single sign-on settings](media/insideview-tutorial/ic794135.png)
+    ![SAML single sign-on settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/insideview-tutorial/ic794135.png)
 3. In the **Add a New SAML** section, take the following steps.
 
-    ![Add a New SAML section](media/insideview-tutorial/ic794136.png)
+    ![Add a New SAML section](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/insideview-tutorial/ic794136.png)
 
     1. In the **STS Name** box, enter a name for your configuration.
     2. In the **SamlP/WS-Fed Unsolicited EndPoint** box, paste the **Login URL** value that you copied.
@@ -148,7 +148,7 @@ To configure Microsoft Entra single sign-on with InsideView, take these steps:
 
 In this section, you create a test user named Britta Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -162,16 +162,16 @@ In this section, you create a test user named Britta Simon.
 
 In this section, you enable Britta Simon to use Azure single sign-on by granting her access to InsideView.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **InsideView**.
 
-    ![List of applications](common/all-applications.png)
+    ![List of applications](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 3. In the left pane, select **Users and groups**:
 
-    ![Select Users and groups](common/users-groups-blade.png)
+    ![Select Users and groups](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/users-groups-blade.png)
 4. Select **Add user**, and then select **Users and groups** in the **Add Assignment** dialog box.
 
-    ![Select Add user](common/add-assign-user.png)
+    ![Select Add user](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/add-assign-user.png)
 5. In the **Users and groups** dialog box, select **Britta Simon** in the users list, and then select the **Select** button at the bottom of the window.
 6. If you expect a role value in the SAML assertion, in the **Select Role** dialog box, select the appropriate role for the user from the list. Select the **Select** button at the bottom of the window.
 7. In the **Add Assignment** dialog box, select **Assign**.

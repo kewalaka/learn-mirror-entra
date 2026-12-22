@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Visibly single sign-on (SSO) enabled subscription.
 
@@ -58,18 +58,18 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - Visibly supports **SP** initiated SSO.
-- Visibly supports [Automated user provisioning](visibly-provisioning-tutorial).
+- Visibly supports [Automated user provisioning](visibly-provisioning-tutorial.md).
 
 ## Add Visibly from the gallery
 
 To configure the integration of Visibly into Microsoft Entra ID, you need to add Visibly from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Visibly** in the search box.
 4. Select **Visibly** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Visibly
 
@@ -88,12 +88,12 @@ To configure and test Microsoft Entra SSO with Visibly, perform the following st
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Visibly** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     a. In the **Sign-on URL** text box, type the URL: `https://app.visibly.io/`
@@ -101,7 +101,7 @@ Follow these steps to enable Microsoft Entra SSO.
     b. In the **Reply URL** text box, type the URL: `https://api.visibly.io/api/v1/verifyResponse`
 6. Visibly application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 7. In addition to above, Visibly application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -113,30 +113,30 @@ Follow these steps to enable Microsoft Entra SSO.
     | email | user.mail |
 8. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 9. On the **Set up Visibly** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Visibly SSO
 
 1. Sign in to Visibly using your credentials.
 2. Navigate to the **Settings** option from the navigation menu.
 
-    ![Screenshot shows the settings option selected.](media/visibly-tutorial/settings.png)
+    ![Screenshot shows the settings option selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/visibly-tutorial/settings.png)
 3. Select **Integrations** within Settings.
 
-    ![Screenshot shows Integrations selected from the Settings menu.](media/visibly-tutorial/integrations.png)
+    ![Screenshot shows Integrations selected from the Settings menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/visibly-tutorial/integrations.png)
 4. In the **Integrations**, select **SSO**.
 
-    ![Screenshot shows S S O selected from the Integrations.](media/visibly-tutorial/sso.png)
+    ![Screenshot shows S S O selected from the Integrations.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/visibly-tutorial/sso.png)
 5. Perform the following steps in the following page.
 
-    ![Screenshot shows S S O Integration page where you can enter the values described.](media/visibly-tutorial/configuration.png)
+    ![Screenshot shows S S O Integration page where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/visibly-tutorial/configuration.png)
 
     a. In the **Entity ID** textbox, paste the **Entity ID** value which you copied previously.
 
@@ -152,7 +152,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
 In this section, a user called B.Simon is created in Visibly. Visibly supports just-in-time user provisioning, which is enabled by default. There's no action item for you in this section. If a user doesn't already exist in Visibly, a new one is created after authentication.
 
-Visibly also supports automatic user provisioning, you can find more details [here](visibly-provisioning-tutorial) on how to configure automatic user provisioning.
+Visibly also supports automatic user provisioning, you can find more details [here](visibly-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 
@@ -160,4 +160,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application** in Azure portal. this option redirects to Visibly Sign-on URL where you can initiate the login flow.
 - Go to Visibly Sign-on URL directly and initiate the login flow from there.
-- You can use Microsoft My Apps. When you select the Visibly tile in the My Apps, this option redirects to Visibly Sign-on URL. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+- You can use Microsoft My Apps. When you select the Visibly tile in the My Apps, this option redirects to Visibly Sign-on URL. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

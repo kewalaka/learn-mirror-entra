@@ -49,9 +49,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - HPE Aruba Networking EdgeConnect Service Provider Orchestrator single sign-on (SSO) enabled subscription.
 
@@ -65,12 +65,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of HPE Aruba Networking EdgeConnect Service Provider Orchestrator into Microsoft Entra ID, you need to add HPE Aruba Networking EdgeConnect Service Provider Orchestrator from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **HPE Aruba Networking EdgeConnect Service Provider Orchestrator** in the search box.
 4. Select **HPE Aruba Networking EdgeConnect Service Provider Orchestrator** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for HPE Aruba Networking EdgeConnect Service Provider Orchestrator
 
@@ -87,17 +87,17 @@ To configure and test Microsoft Entra SSO with HPE Aruba Networking EdgeConnect 
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **HPE Aruba Networking EdgeConnect Service Provider Orchestrator** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows how to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows how to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. Enter the values in **Identifier (Entity ID)** text box, **Reply URL (Assertion Consumer Service URL)** text box, and **Logout URL (Optional)** in the **Basic SAML Configuration** section. To find these values, first log in to Service Provider Orchestrator and navigate to the **Remote Authentication** dialog box **(Administration &gt; Remote Authentication)**.
 
-    ![Screenshot shows the system settings of the Enterprise Authentication.](media/hpe-aruba-networking-edgeconnect-service-provider-orchestrator-tutorial/remote.png)
+    ![Screenshot shows the system settings of the Enterprise Authentication.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hpe-aruba-networking-edgeconnect-service-provider-orchestrator-tutorial/remote.png)
 
     b. In the **Remote Authentication** dialog, select **+Add New Server**.
 
@@ -109,21 +109,21 @@ Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin ce
 
     f. Navigate back to **Basic SAML Configuration** section on **Microsoft Set up single sign-on with SAML** page and paste the values as shown in the image below:
 
-    ![Screenshot shows the configuration of the Enterprise Authentication.](media/hpe-aruba-networking-edgeconnect-service-provider-orchestrator-tutorial/server.png)
+    ![Screenshot shows the configuration of the Enterprise Authentication.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hpe-aruba-networking-edgeconnect-service-provider-orchestrator-tutorial/server.png)
 
     g. Select **Save** to close the **Basic SAML Configuration** section.
 6. On the **Set up single sign-on with SAML** page, in the **Attributes & Claims** section, select the edit icon and copy the highlighted entry below, and paste the information into the **Username Attribute** field in Orchestrator as shown below:
 
-    ![Screenshot shows the attributes settings of the Enterprise Authentication.](media/hpe-aruba-networking-edgeconnect-service-provider-orchestrator-tutorial/global.png)
+    ![Screenshot shows the attributes settings of the Enterprise Authentication.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hpe-aruba-networking-edgeconnect-service-provider-orchestrator-tutorial/global.png)
 7. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/certificatebase64.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. Open the certificate using a text editor such as Notepad. Copy and paste the content of the certificate on the **IdP X.509 Cert** field in Orchestrator as shown below:
 
-    ![Screenshot shows the certificate editor of the Enterprise Authentication.](media/hpe-aruba-networking-edgeconnect-service-provider-orchestrator-tutorial/point.png)
+    ![Screenshot shows the certificate editor of the Enterprise Authentication.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hpe-aruba-networking-edgeconnect-service-provider-orchestrator-tutorial/point.png)
 9. On the **Set up single sign-on with SAML** page, in the **Set up HPE Aruba Networking EdgeConnect Service Provider Orchestrator** section, copy the **Microsoft Entra Identifier** and paste it into the **Issuer URL** field. Copy the **Login URL** and paste it into the **SSO Endpoint** field:
 
-    ![Screenshot shows the login settings of the Enterprise Authentication.](media/hpe-aruba-networking-edgeconnect-service-provider-orchestrator-tutorial/admin.png)
+    ![Screenshot shows the login settings of the Enterprise Authentication.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hpe-aruba-networking-edgeconnect-service-provider-orchestrator-tutorial/admin.png)
 10. On the **Remote Authentication Server** dialog, set the **Default role** field. Example: SuperAdmin. (This is the last item on the dropdown list.) The Default role is needed if you did not define Role Based Access Control (RBAC) in the roles attributes in the Attributes & Claims section.
 11. Select **Save** on the Remote Authentication Server dialog.
 12. You have successfully configured SAML SSO authentication on the Orchestrator. The next step is to create a test user and assign the Orchestrator application to that user to verify if SAML is configured successfully.
@@ -132,7 +132,7 @@ Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin ce
 
 In this section, you create a test user in the Microsoft Entra admin center called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -146,7 +146,7 @@ In this section, you create a test user in the Microsoft Entra admin center call
 
 In this section, you enable B.Simon to use Microsoft Entra single sign-on by granting access to HPE Aruba Networking EdgeConnect Service Provider Orchestrator.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **HPE Aruba Networking EdgeConnect Service Provider Orchestrator**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment** dialog.

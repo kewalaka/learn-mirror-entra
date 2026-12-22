@@ -37,18 +37,18 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 After creating an external tenant, configure **Company branding** to customize its Microsoft-hosted authentication pages. Add background images, colors, company logos, and text to create a consistent sign-in experience across your apps. You can also manage company branding programmatically with Microsoft Graph. Before you begin, ensure you have an external tenant, a registered application, and a user flow, as described in Prerequisites.
 
-**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach). Check feature availability in the [authentication support matrix](concept-supported-features-customers#authentication-approach-supportability).
+**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach.md). Check feature availability in the [authentication support matrix](concept-supported-features-customers.md#authentication-approach-supportability).
 
 ## Prerequisites
 
 - If you haven't already created your own Microsoft Entra external tenant, create one now.
-- [Register an application](/en-us/entra/identity-platform/quickstart-register-app).
-- [Create a user flow](how-to-user-flow-sign-up-sign-in-customers).
+- [Register an application](../../identity-platform/quickstart-register-app.md).
+- [Create a user flow](how-to-user-flow-sign-up-sign-in-customers.md).
 - Review the file size requirements for each image you want to add. You might need a photo editor to resize images. PNG is preferred, but JPG is accepted.
 
 ## Review preview customization options
 
-For guidance on the modern Fluent experience, Basic and Advanced styling, and custom HTML, see the [modern UX and customization overview](../customization-overview). Those preview capabilities use application branding themes, not the default-branding procedure below.
+For guidance on the modern Fluent experience, Basic and Advanced styling, and custom HTML, see the [modern UX and customization overview](../customization-overview.md). Those preview capabilities use application branding themes, not the default-branding procedure below.
 
 These capabilities are scheduled to become available in preview on December 7, 2026, for external tenants with the preview enabled. Continue using the default-branding instructions below to customize that experience.
 
@@ -56,9 +56,9 @@ These capabilities are scheduled to become available in preview on December 7, 2
 
 Your tenant starts with neutral branding that doesn't include preexisting Microsoft branding. Customize individual branding properties to suit your company. If custom company branding fails to load, the sign-in page reverts to neutral branding.
 
-You can customize this neutral branding with a custom background image or color, favicon, layout, header, and footer. You can also customize the sign-in form and add custom text to different instances or upload [custom CSS](../../fundamentals/reference-company-branding-css-template). The following image displays the neutral default branding of the tenant. You can find the numbered branding elements and their corresponding descriptions after the image.
+You can customize this neutral branding with a custom background image or color, favicon, layout, header, and footer. You can also customize the sign-in form and add custom text to different instances or upload [custom CSS](../../fundamentals/reference-company-branding-css-template.md). The following image displays the neutral default branding of the tenant. You can find the numbered branding elements and their corresponding descriptions after the image.
 
-[![Screenshot of a neutral sign-in page with numbered branding elements.](media/how-to-customize-branding-customers/ciam-neutral-branding.png)](media/how-to-customize-branding-customers/ciam-neutral-branding.png#lightbox)
+[![Screenshot of a neutral sign-in page with numbered branding elements.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/ciam-neutral-branding.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/ciam-neutral-branding.png#lightbox)
 
 1. Neutral background.
 2. Favicon.
@@ -68,14 +68,14 @@ You can customize this neutral branding with a custom background image or color,
 
 ## How to customize the default sign-in experience
 
-To customize the default sign-in, sign-up, and sign-out pages, edit the company branding settings. You can also upload [custom CSS](../../fundamentals/reference-company-branding-css-template).
+To customize the default sign-in, sign-up, and sign-out pages, edit the company branding settings. You can also upload [custom CSS](../../fundamentals/reference-company-branding-css-template.md).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Organizational Branding Administrator](../../identity/role-based-access-control/permissions-reference#organizational-branding-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant you created earlier from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Organizational Branding Administrator](../../identity/role-based-access-control/permissions-reference.md#organizational-branding-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant you created earlier from the **Directories + subscriptions** menu.
 3. Browse to **Company branding** either by using the search bar or by navigating to **Entra ID** &gt; **Custom Branding**.
 4. On the **Default sign-in** tab, select **Edit**.
 
-    ![Screenshot of the company branding edit button.](media/how-to-customize-branding-customers/company-branding-default-edit-button.png)
+    ![Screenshot of the company branding edit button.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/company-branding-default-edit-button.png)
 
 ### To customize the sign-in page background and layout
 
@@ -87,7 +87,7 @@ Configure the background and layout to control how Microsoft-hosted pages displa
     - **Background image** – The large image that displays on the sign-in page. If you upload an image, it scales and crops to fill the browser window.
     - **Page background color** – The color that replaces the background image whenever the image can’t be loaded, for example due to connection latency.
 
-    [![Screenshot of the company branding basics tab.](media/how-to-customize-branding-customers/company-branding-basics-tab.png)](media/how-to-customize-branding-customers/company-branding-basics-tab.png#lightbox)
+    [![Screenshot of the company branding basics tab.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/company-branding-basics-tab.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/company-branding-basics-tab.png#lightbox)
 2. Select **Next: Layout** to continue customizing or **Review + save** to save your changes.
 3. On the **Layout** tab, select the placement of web page elements on the sign-in page.
 
@@ -96,7 +96,7 @@ Configure the background and layout to control how Microsoft-hosted pages displa
     - **Footer** – Show or hide the footer.
     - **Custom CSS** – Upload a CSS file to customize colors, fonts, text size, element positions, and display across devices and screen sizes.
 
-    [![Screenshot of the company branding layout tab.](media/how-to-customize-branding-customers/company-branding-layout-tab.png)](media/how-to-customize-branding-customers/company-branding-layout-tab.png#lightbox)
+    [![Screenshot of the company branding layout tab.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/company-branding-layout-tab.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/company-branding-layout-tab.png#lightbox)
 4. Select **Next: Header** to continue customizing or **Review + save** to save your changes.
 
 ### To customize the logo, privacy link, and terms of use
@@ -105,14 +105,14 @@ Configure the header and footer to display your logo and policy links:
 
 1. On the **Header** tab, select the logo to display in the header of the sign-in page.
 
-    ![Screenshot of the company branding header tab.](media/how-to-customize-branding-customers/company-branding-header-tab.png)
+    ![Screenshot of the company branding header tab.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/company-branding-header-tab.png)
 2. Select **Next: Footer** to continue customizing or **Review + save** to save your changes.
 3. On the **Footer** tab, you can customize the URLs and link text for the privacy and terms of use hyperlinks that appear in the footer of the sign-in page.
 
     - **Privacy & Cookies** – Select the checkbox next to Privacy & Cookies to display this hyperlink in the footer. The Microsoft default privacy link displays unless you enter your own hyperlink Display text and URL.
     - **Terms of Use** – Select the checkbox next to Terms of Use to display this hyperlink in the footer. The Microsoft terms of use link displays unless you enter your own hyperlink Display text and URL.
 
-    [![Screenshot of the company branding footer tab.](media/how-to-customize-branding-customers/company-branding-footer-tab.png)](media/how-to-customize-branding-customers/company-branding-footer-tab.png#lightbox)
+    [![Screenshot of the company branding footer tab.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/company-branding-footer-tab.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/company-branding-footer-tab.png#lightbox)
 4. Select **Next: Sign-in form** to continue customizing or **Review + save** to save your changes.
 
 ### To customize the sign-in form
@@ -125,7 +125,7 @@ Configure logos, hint text, and page text for the sign-in form:
     - **Square logo (light theme)** – Represents user accounts in your organization.
     - **Square logo (dark theme)** – Upload an alternative to the light theme square logo for use on dark backgrounds.
 
-    [![Screenshot of the company branding sign-in form tab.](media/how-to-customize-branding-customers/company-branding-sign-in-form-tab.png)](media/how-to-customize-branding-customers/company-branding-sign-in-form-tab.png#lightbox)
+    [![Screenshot of the company branding sign-in form tab.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/company-branding-sign-in-form-tab.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/company-branding-sign-in-form-tab.png#lightbox)
 2. Scroll to the lower half of the page and configure more elements of the sign-in form:
 
     - **Username hint text** – The hint text that displays in the username input field on the sign-in page (not recommended if guest users sign in to your app).
@@ -150,7 +150,7 @@ Configure the password reset link on Microsoft-hosted sign-in pages:
     - **Account collection display text** – Enter link text to replace the Microsoft default "Can’t access your account" text.
     - **Password collection display text** – Enter link text to replace the Microsoft default "Forgot password" text.
 
-        [![Screenshot of the company branding Self-service password reset. ](media/how-to-customize-branding-customers/company-branding-self-service-password-reset.png)](media/how-to-customize-branding-customers/company-branding-self-service-password-reset.png#lightbox)
+        [![Screenshot of the company branding Self-service password reset. ](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/company-branding-self-service-password-reset.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/company-branding-self-service-password-reset.png#lightbox)
 2. Select **Next: Text** to continue customizing or **Review + save** to save your changes.
 
 ### To customize user attributes
@@ -166,7 +166,7 @@ Customize labels for attributes such as Given Name, Surname, City, and Postal Co
     - Select **Sign up** to add custom text for the sign-up page.
     - Select **Sign-in/up one time code (SISU OTC)** to add a custom title.
 
-        [![Screenshot of the company branding text tab.](media/how-to-customize-branding-customers/custom-text.png)](media/how-to-customize-branding-customers/custom-text.png#lightbox)
+        [![Screenshot of the company branding text tab.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/custom-text.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/custom-text.png#lightbox)
 3. Select **Next: Review** to review all your modifications. Then select **Save** if you'd like to save your changes or **Previous** if you want to continue customizing.
 
 Important
@@ -181,18 +181,18 @@ The sign-out experience automatically matches your sign-in branding. If you have
 
 You can customize your tenant name in the Microsoft Entra admin center to replace the Microsoft banner logo in the neutral default sign-in experience. The new tenant name also appears in the verification email sent to the user.
 
-[![Screenshot of the tenant name.](media/how-to-customize-branding-customers/tenant-name.png)](media/how-to-customize-branding-customers/tenant-name.png#lightbox)
+[![Screenshot of the tenant name.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/tenant-name.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/tenant-name.png#lightbox)
 
 To change the tenant name, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least an [Organizational Branding Administrator](../../identity/role-based-access-control/permissions-reference#organizational-branding-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant you created earlier from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least an [Organizational Branding Administrator](../../identity/role-based-access-control/permissions-reference.md#organizational-branding-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant you created earlier from the **Directories + subscriptions** menu.
 3. In the search bar, type and select **Tenant properties**.
 4. Edit the **Name** field.
 
-    ![Screenshot of editing the tenant name.](media/how-to-customize-branding-customers/tenant-name-edit.png)
+    ![Screenshot of editing the tenant name.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-customize-branding-customers/tenant-name-edit.png)
 5. Select **Save**.
 
 ## Customize your branding with the Microsoft Graph API
 
-You can use the Microsoft Graph API to customize a few items programmatically. For example, you can use the API to upload a custom background image, change the color of the sign-in page, and add a custom logo. For more information, see the [update default branding](/en-us/graph/api/organizationalbranding-update) article.
+You can use the Microsoft Graph API to customize a few items programmatically. For example, you can use the API to upload a custom background image, change the color of the sign-in page, and add a custom logo. For more information, see the [update default branding](https://learn.microsoft.com/en-us/graph/api/organizationalbranding-update) article.

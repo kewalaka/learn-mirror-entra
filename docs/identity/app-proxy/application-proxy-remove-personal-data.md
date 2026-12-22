@@ -48,11 +48,11 @@ It's possible for application proxy to write personal data to the following log 
 
 ## Remove personal data from Windows event logs
 
-For information on how to configure data retention for the Windows event logs, see the Windows event log settings documentation. For more information about Windows event logs, see [Using Windows Event Log](/en-us/windows/win32/wes/using-windows-event-log).
+For information on how to configure data retention for the Windows event logs, see the Windows event log settings documentation. For more information about Windows event logs, see [Using Windows Event Log](https://learn.microsoft.com/en-us/windows/win32/wes/using-windows-event-log).
 
 Note
 
-For information about viewing or deleting personal data, please review Microsoft's guidance on the [Windows data subject requests for the GDPR](/en-us/microsoft-365/compliance/gdpr-dsr-windows) site. For general information about GDPR, see the [GDPR section of the Microsoft Trust Center](https://www.microsoft.com/trust-center/privacy/gdpr-overview) and the [GDPR section of the Service Trust portal](https://servicetrust.microsoft.com/ViewPage/GDPRGetStarted).
+For information about viewing or deleting personal data, please review Microsoft's guidance on the [Windows data subject requests for the GDPR](https://learn.microsoft.com/en-us/microsoft-365/compliance/gdpr-dsr-windows) site. For general information about GDPR, see the [GDPR section of the Microsoft Trust Center](https://www.microsoft.com/trust-center/privacy/gdpr-overview) and the [GDPR section of the Service Trust portal](https://servicetrust.microsoft.com/ViewPage/GDPRGetStarted).
 
 ## Remove personal data from connector event logs
 
@@ -71,7 +71,7 @@ This article provides steps about how to delete personal data from the device or
 
 To view or export specific data, search for related entries in each of the connector event logs. The logs are located at `C:\ProgramData\Microsoft\Microsoft AAD private network connector\Trace`.
 
-Since the logs are text files, you can use [findstr](/en-us/windows-server/administration/windows-commands/findstr) to search for text entries related to a user.
+Since the logs are text files, you can use [findstr](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/findstr) to search for text entries related to a user.
 
 To find personal data, search log files for UserID.
 
@@ -94,4 +94,4 @@ To delete specific data:
 
 One option to ensure the connector logs don't contain personal data is to turn off the log generation. To stop generating connector logs, remove the following highlighted line from `C:\Program Files\Microsoft Entra private network connector\MicrosoftEntraPrivateNetworkConnectorService.exe.config`.
 
-![Screenshot that shows a code snippet with the highlighted code to remove.](media/application-proxy-remove-personal-data/01.png)
+![Screenshot that shows a code snippet with the highlighted code to remove.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-remove-personal-data/01.png)

@@ -43,12 +43,12 @@ You'll configure the credential, grant access, and verify a protected API respon
 ## Prerequisites
 
 - An existing ASP.NET Core web API project and the .NET SDK for its target framework. The examples were tested with .NET 10 and Microsoft.Identity.Web 4.17.0; these are tested versions, not minimum supported versions.
-- Completion of [Create an identity for your agent](create-single-instance-agent), including tenant enablement, administrator approvals, and the recorded client and object IDs.
+- Completion of [Create an identity for your agent](create-single-instance-agent.md), including tenant enablement, administrator approvals, and the recorded client and object IDs.
 - A credential registered on the blueprint: a certificate for local testing, or a managed identity federated credential for an Azure host.
 - A custom API that exposes an application permission (app role), plus its application ID URI and HTTPS endpoint. The API must validate access tokens and enforce that role.
-- An administrator to grant the downstream application permission. For standard tenant-wide consent to a custom API, **Cloud Application Administrator**, **Application Administrator**, or **AI Administrator** can grant consent. Microsoft Graph application permissions instead require **Privileged Role Administrator**. Confirm the applicable role for this preview with your Microsoft representative. See [Grant tenant-wide admin consent](../identity/enterprise-apps/grant-admin-consent).
+- An administrator to grant the downstream application permission. For standard tenant-wide consent to a custom API, **Cloud Application Administrator**, **Application Administrator**, or **AI Administrator** can grant consent. Microsoft Graph application permissions instead require **Privileged Role Administrator**. Confirm the applicable role for this preview with your Microsoft representative. See [Grant tenant-wide admin consent](../identity/enterprise-apps/grant-admin-consent.md).
 - An authorized Microsoft Graph management client with `Application.Read.All` to verify the assignment. For delegated access, the signed-in user also needs a supported role, such as **Directory Readers**. This read permission doesn't grant runtime access.
-- A caller configured through [Authenticate users to the agent API](aspnet-core-authenticate-users), with `Agent.User` configured, verified, and assigned through [Control access to agents](control-user-access-agents#define-app-roles). Complete both role-definition steps in that procedure. The sample retains `RequireRole("Agent.User")`; downstream consent doesn't authorize the caller.
+- A caller configured through [Authenticate users to the agent API](aspnet-core-authenticate-users.md), with `Agent.User` configured, verified, and assigned through [Control access to agents](control-user-access-agents.md#define-app-roles). Complete both role-definition steps in that procedure. The sample retains `RequireRole("Agent.User")`; downstream consent doesn't authorize the caller.
 
 ## Install the packages
 
@@ -69,7 +69,7 @@ Use the configuration for where you run the API. Configure one credential source
 
 In the agent project's `appsettings.json`, set `AzureAd:Instance` to `https://login.microsoftonline.com/`, `AzureAd:TenantId` to your tenant ID, and `AzureAd:ClientId` to the client ID recorded during setup.
 
-Use the [certificate registered during setup](create-single-instance-agent#add-a-certificate-for-confidential-clients). You need the corresponding PFX containing the private key, not just the public certificate uploaded to Microsoft Graph.
+Use the [certificate registered during setup](create-single-instance-agent.md#add-a-certificate-for-confidential-clients). You need the corresponding PFX containing the private key, not just the public certificate uploaded to Microsoft Graph.
 
 In `appsettings.Development.json`, use this `ClientCredentials` array. Don't append a managed identity credential or commit the PFX file.
 
@@ -113,7 +113,7 @@ Set `ClientId` to the client ID recorded during setup in `appsettings.json`:
 
 Warning
 
-Client secrets shouldn't be used as client credentials in production environments for agent identity blueprints due to security risks. Instead, use more secure authentication methods such as [federated identity credentials (FIC) with managed identities](/en-us/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) or client certificates. These methods provide enhanced security by eliminating the need to store sensitive secrets directly within your application configuration.
+Client secrets shouldn't be used as client credentials in production environments for agent identity blueprints due to security risks. Instead, use more secure authentication methods such as [federated identity credentials (FIC) with managed identities](../workload-id/workload-identity-federation-config-app-trust-managed-identity.md) or client certificates. These methods provide enhanced security by eliminating the need to store sensitive secrets directly within your application configuration.
 
 ## Grant application permissions
 
@@ -130,14 +130,14 @@ Use the custom API's configured application ID URI followed by `/.default` in bo
         &redirect_uri=<registered-web-redirect-uri>
         &state=<state>
     ```
-2. Match the returned `state` to the value you sent. Confirm that `admin_consent=True` is present and no `error` parameter is returned. Error callbacks also include `admin_consent=True`. Check the expected tenant, but don't use the callback's tenant value to authenticate or authorize a caller. For the response formats, see [Admin consent on the Microsoft identity platform](../identity-platform/v2-admin-consent).
+2. Match the returned `state` to the value you sent. Confirm that `admin_consent=True` is present and no `error` parameter is returned. Error callbacks also include `admin_consent=True`. Check the expected tenant, but don't use the callback's tenant value to authenticate or authorize a caller. For the response formats, see [Admin consent on the Microsoft identity platform](../identity-platform/v2-admin-consent.md).
 3. Open [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) and sign in to the same tenant with the authorized management account. Use **Modify permissions** to request `Application.Read.All`, and have an authorized administrator grant consent if required. Select **GET** and **v1.0**, then run the following request. Graph Explorer supplies its management access token; don't use the agent's downstream token.
 
     ```http
     GET https://graph.microsoft.com/v1.0/servicePrincipals/<agent-identity-object-id>/appRoleAssignments
     ```
 
-    Use the agent identity's `id` recorded during creation for `<agent-identity-object-id>`, not its shared OAuth client ID or the blueprint's object ID. Follow any `@odata.nextLink` values. Confirm that `principalId` is the agent identity's object ID, `resourceId` is the custom API's service principal object ID, and `appRoleId` is the intended role. For the required read permissions and delegated-user roles, see [List appRoleAssignments](/en-us/graph/api/serviceprincipal-list-approleassignments).
+    Use the agent identity's `id` recorded during creation for `<agent-identity-object-id>`, not its shared OAuth client ID or the blueprint's object ID. Follow any `@odata.nextLink` values. Confirm that `principalId` is the agent identity's object ID, `resourceId` is the custom API's service principal object ID, and `appRoleId` is the intended role. For the required read permissions and delegated-user roles, see [List appRoleAssignments](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-list-approleassignments).
 
 Allow time for a new assignment to become visible. If it remains missing, confirm the approved permission and tenant before requesting a token.
 
@@ -206,9 +206,9 @@ app.MapGet("/custom-api", async (
 
 The returned authorization header includes the `Bearer` scheme. Don't return tokens or authorization headers from a production endpoint.
 
-The sample requires an authenticated caller with the `Agent.User` role. Configure that assignment through the [agent's inbound access policy](control-user-access-agents) before allowing the caller to trigger an app-only operation.
+The sample requires an authenticated caller with the `Agent.User` role. Configure that assignment through the [agent's inbound access policy](control-user-access-agents.md) before allowing the caller to trigger an app-only operation.
 
-Request only the application permissions required by the endpoint. For guidance on defining and granting app roles, see [application roles](/en-us/entra/identity-platform/howto-add-app-roles-in-apps).
+Request only the application permissions required by the endpoint. For guidance on defining and granting app roles, see [application roles](../identity-platform/howto-add-app-roles-in-apps.md).
 
 ## Verify API access
 
@@ -221,7 +221,7 @@ A successful token response doesn't establish authorization at the API.
     ```
 
     For a workstation, complete Configure a local development credential first. Trust the ASP.NET Core development certificate if necessary with `dotnet dev-certs https --trust`; this can require interactive confirmation. Don't disable certificate validation. For an unattended local smoke test of the unauthenticated `401` response only, you can instead start with `dotnet run --urls http://localhost:5001` and call that HTTP URL without a token. Don't send access tokens over HTTP.
-2. Use the upstream client from [Authenticate users to the agent API](aspnet-core-authenticate-users) to obtain an access token **for the agent API**, with the required delegated scope and `Agent.User` role. Request a new token after changing assignments. Make it available as the `AGENT_API_ACCESS_TOKEN` environment variable in your test shell without recording it in source control or shell history. Don't substitute an ID token, Graph management token, or downstream custom API token.
+2. Use the upstream client from [Authenticate users to the agent API](aspnet-core-authenticate-users.md) to obtain an access token **for the agent API**, with the required delegated scope and `Agent.User` role. Request a new token after changing assignments. Make it available as the `AGENT_API_ACCESS_TOKEN` environment variable in your test shell without recording it in source control or shell history. Don't substitute an ID token, Graph management token, or downstream custom API token.
 3. In a separate PowerShell terminal, call the agent endpoint:
 
     ```powershell
@@ -234,7 +234,7 @@ A successful token response doesn't establish authorization at the API.
 
     For an API endpoint that returns `200 OK`, expect `200` and its response body. The agent calls the custom API as itself, not as the inbound user. A downstream non-success status causes `EnsureSuccessStatusCode` to fail; this sample doesn't translate downstream errors into matching inbound status codes.
 4. Repeat the request without an authorization header: expect `401 Unauthorized` from the agent. With an otherwise valid agent API token that lacks `Agent.User`, expect `403 Forbidden` if the tenant issues that token. When assignment is required, the tenant might reject token issuance first.
-5. At the downstream API, confirm signature, issuer, audience, lifetime, and the required app role are validated. Compare the validated token's `oid` with the agent identity object ID, not the blueprint object ID, and check its `roles` claim. See [Validate Agent ID tokens in a downstream API](how-to-validate-agent-tokens-downstream-api). A successful token response alone doesn't prove these checks.
+5. At the downstream API, confirm signature, issuer, audience, lifetime, and the required app role are validated. Compare the validated token's `oid` with the agent identity object ID, not the blueprint object ID, and check its `roles` claim. See [Validate Agent ID tokens in a downstream API](how-to-validate-agent-tokens-downstream-api.md). A successful token response alone doesn't prove these checks.
 6. Test the downstream API's rejection of a token without its required role, using a separate test identity or fixture rather than removing production grants. Expect rejection at that API; don't infer its status from the agent's exception response.
 
 Don't log access tokens, certificate assertions, or private keys. Record correlation IDs and request times when troubleshooting.

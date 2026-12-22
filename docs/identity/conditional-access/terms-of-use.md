@@ -53,8 +53,8 @@ This article provides steps about how to delete personal data from the device or
 To use and configure Microsoft Entra terms of use policies, you must have:
 
 - Microsoft Entra ID P1 licenses.
-- Administrators who need to read terms of use configuration and Conditional Access policies need at least the [Security Reader](../role-based-access-control/permissions-reference#security-reader) role assigned.
-- Administrators who need to create or modify terms of use and Conditional Access policies need at least the [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator) role assigned.
+- Administrators who need to read terms of use configuration and Conditional Access policies need at least the [Security Reader](../role-based-access-control/permissions-reference.md#security-reader) role assigned.
+- Administrators who need to create or modify terms of use and Conditional Access policies need at least the [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator) role assigned.
 - A terms of use document in PDF format. The PDF file can be any content you decide to display. To support users on mobile devices, the recommended font size in the PDF is 24 point.
 
 ### Service limits
@@ -65,11 +65,11 @@ You can add no more than 40 terms per tenant.
 
 Once you complete your terms of use policy document, use the following procedure to add it.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Terms of use**.
 3. Select **New terms**.
 
-    ![A screenshot showing the new terms of use pane to specify your terms of use settings.](media/terms-of-use/new-terms-of-use.png)
+    ![A screenshot showing the new terms of use pane to specify your terms of use settings.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/terms-of-use/new-terms-of-use.png)
 4. In the **Name** box, enter a name for the terms of use policy.
 5. For **Terms of use document**, browse to your finalized terms of use policy PDF and select it.
 6. Select the language for your terms of use policy document. The language option allows you to upload multiple terms of use documents, each with a different language. The version of the terms of use policy that an end user sees is based on their browser preferences.
@@ -114,14 +114,14 @@ Once you complete your terms of use policy document, use the following procedure
 
     Conditional Access policy controls (including terms of use policies) don't support enforcement on service accounts. Exclude all service accounts from the Conditional Access policy.
 
-    Custom Conditional Access policies enable granular terms of use policies, down to a specific cloud application or group of users. For more information, see [Quickstart: Require terms of use to be accepted before accessing cloud apps](policy-all-users-require-terms-of-use).
+    Custom Conditional Access policies enable granular terms of use policies, down to a specific cloud application or group of users. For more information, see [Quickstart: Require terms of use to be accepted before accessing cloud apps](policy-all-users-require-terms-of-use.md).
 12. Select **Create**.
 
     If you selected a custom Conditional Access template, then a new screen appears that allows you to create the custom Conditional Access policy. You should now see your new terms of use policies.
 
 ### Per-device terms of use
 
-The **Require users to consent on every device** setting enables you to require end users to accept your terms of use policy on every device they use to access resources. The end user's device must be registered in Microsoft Entra ID. When the device is registered, the device ID is used to enforce the terms of use policy on each device. Their experience is dependent on permissions to join devices and the platform or software used. For more information, see [device identity in Microsoft Entra ID](../devices/overview).
+The **Require users to consent on every device** setting enables you to require end users to accept your terms of use policy on every device they use to access resources. The end user's device must be registered in Microsoft Entra ID. When the device is registered, the device ID is used to enforce the terms of use policy on each device. Their experience is dependent on permissions to join devices and the platform or software used. For more information, see [device identity in Microsoft Entra ID](../devices/overview.md).
 
 Per-device terms of use have the following constraints:
 
@@ -144,7 +144,7 @@ Users in scope need to sign out and sign back in to satisfy a new policy if:
 
 You can edit some details of terms of use policies, but you can't modify an existing document. The following procedure describes how to edit the details.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Terms of use**.
 3. Select the terms of use policy you want to edit.
 4. Select **Edit terms**.
@@ -161,7 +161,7 @@ If there are other settings you would like to change, you must create a new term
 
 ### Update the version or PDF of an existing terms of use
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Terms of use**.
 3. Select the terms of use policy you want to edit.
 4. Select **Edit terms**.
@@ -172,7 +172,7 @@ If there are other settings you would like to change, you must create a new term
     - If you require your users to reaccept, next time they try to access the resource defined in your Conditional Access policy they'll be prompted to accept this new version.
     - If you don’t require your users to reaccept, their previous consent stays current and only new users who haven't consented before or whose consent expires see the new version. Until the session expires, **Require reaccept** doesn't require users to accept the new terms of use. If you want to ensure reaccept, delete and recreate or create a new terms of use for this case.
 
-    ![A screenshot showing the edit terms of use pane with the re-accept option highlighted.](media/terms-of-use/re-accept.png)
+    ![A screenshot showing the edit terms of use pane with the re-accept option highlighted.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/terms-of-use/re-accept.png)
 8. Once you upload your new PDF and decide on reaccept, select **Add** at the bottom of the pane.
 9. You see the most recent version under the Document column.
 
@@ -180,21 +180,21 @@ If there are other settings you would like to change, you must create a new term
 
 The following procedure describes how to add a language to your terms of use.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Terms of use**.
 3. Select the terms of use policy you want to edit.
 4. Select **Edit Terms**.
 5. Select **Add language** at the bottom of the page.
 6. In the **Add terms of use language** pane, upload your localized PDF, and select the language.
 
-    ![A screenshot showing terms of use selected and showing the languages tab in the details pane.](media/terms-of-use/select-language.png)
+    ![A screenshot showing terms of use selected and showing the languages tab in the details pane.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/terms-of-use/select-language.png)
 7. Select **Add language**.
 8. Select **Save**.
 9. Select **Add** to add the language.
 
 #### View previous versions of a terms of use
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../role-based-access-control/permissions-reference#security-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../role-based-access-control/permissions-reference.md#security-reader).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Terms of use**.
 3. Select the terms of use policy for which you want to view a version history.
 4. Select **Languages and version history**.
@@ -205,10 +205,10 @@ The following procedure describes how to add a language to your terms of use.
 
 The **Terms of use** page shows a count of the users who accepted and declined. These counts and who accepted/declined are stored for the life of the terms of use policy.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../role-based-access-control/permissions-reference#security-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../role-based-access-control/permissions-reference.md#security-reader).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Terms of use**.
 
-    ![A screenshot showing the terms of use page listing the number of user show have accepted and declined.](media/terms-of-use/view-tou.png)
+    ![A screenshot showing the terms of use page listing the number of user show have accepted and declined.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/terms-of-use/view-tou.png)
 3. For a terms of use policy, select the numbers under **Accepted** or **Declined** to view the current state for users.
 
     1. By default, the next page will show you the current state of each user's acceptance to the terms of use.
@@ -227,11 +227,11 @@ User acceptance records are deleted when:
 
 ## View Microsoft Entra audit logs
 
-Changes to Microsoft Entra terms of use policies are captured in the Microsoft Entra audit logs. Each user consent triggers an event in the audit logs. Data retention of logs is dependent on your license. For more information, see [Microsoft Entra data retention](../monitoring-health/reference-reports-data-retention).
+Changes to Microsoft Entra terms of use policies are captured in the Microsoft Entra audit logs. Each user consent triggers an event in the audit logs. Data retention of logs is dependent on your license. For more information, see [Microsoft Entra data retention](../monitoring-health/reference-reports-data-retention.md).
 
 To get started with Microsoft Entra audit logs in the admin center, use the following procedure:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Terms of use**.
 3. Select a terms of use policy.
 4. Select **View audit logs**.
@@ -239,17 +239,17 @@ To get started with Microsoft Entra audit logs in the admin center, use the foll
 
     You can also select **Download** to download the information in a .csv file for use locally.
 
-    ![A screenshot showing the Microsoft Entra audit logs screen listing date, target policy, initiated by, and activity.](media/terms-of-use/audit-logs-tou.png)
+    ![A screenshot showing the Microsoft Entra audit logs screen listing date, target policy, initiated by, and activity.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/terms-of-use/audit-logs-tou.png)
 
     If you select a log, a pane appears with more activity details.
 
-    ![A screenshot showing activity details for a log showing activity, activity status, initiated by, target policy.](media/terms-of-use/audit-log-activity-details.png)
+    ![A screenshot showing activity details for a log showing activity, activity status, initiated by, target policy.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/terms-of-use/audit-log-activity-details.png)
 
 ## What terms of use looks like for users
 
 Once a terms of use policy is created and enforced, users who are in scope see the following screen during sign-in.
 
-[![A screenshot showing an example terms of use policy that appears when a user signs in.](media/terms-of-use/user-tou.png)](media/terms-of-use/zoom-buttons.png#lightbox)
+[![A screenshot showing an example terms of use policy that appears when a user signs in.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/terms-of-use/user-tou.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/terms-of-use/zoom-buttons.png#lightbox)
 
 Users can view the terms of use policy and, if necessary, use buttons to zoom in and out. Users are only required to accept the terms of use policy once, and they won't see the terms of use policy again on later sign-ins.
 
@@ -266,7 +266,7 @@ Users can review and see the terms of use policies that they've accepted by usin
 
 You can delete old terms of use policies using the following procedure.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Terms of use**.
 3. Select the terms of use policy you want to remove.
 4. Select **Delete terms**.
@@ -308,7 +308,7 @@ If you encounter issues accepting terms of use on a specific operating system, b
 
 Using Conditional Access and terms of use policies, you can enforce a policy directly towards B2B guest users. During the invitation redemption flow, the user is presented with the terms of use policy.
 
-Terms of use policies are only displayed when the user has a guest account in Microsoft Entra ID. SharePoint Online currently has an [external sharing recipient experience](/en-us/sharepoint/what-s-new-in-sharing-in-targeted-release) to share a document or a folder that doesn't require the user to have a guest account. In this case, a terms of use policy isn't displayed.
+Terms of use policies are only displayed when the user has a guest account in Microsoft Entra ID. SharePoint Online currently has an [external sharing recipient experience](https://learn.microsoft.com/en-us/sharepoint/what-s-new-in-sharing-in-targeted-release) to share a document or a folder that doesn't require the user to have a guest account. In this case, a terms of use policy isn't displayed.
 
 ### Azure Information Protection
 
@@ -328,7 +328,7 @@ For iOS/iPadOS Automated device enrollment, adding a custom URL to the Microsoft
 
 **Q: Why do I see two sign-ins for my users? One interrupt and one success.** A: Administrators might see two sign-ins when users haven't yet accepted a terms of use policy, this scenario is by design. These entries share a correlation ID.
 
-[![Screenshot of an example of failure and success in the sign-in log when terms of use are applied.](media/terms-of-use/sign-in-failure-and-success.png)](media/terms-of-use/sign-in-failure-and-success.png#lightbox)
+[![Screenshot of an example of failure and success in the sign-in log when terms of use are applied.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/terms-of-use/sign-in-failure-and-success.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/terms-of-use/sign-in-failure-and-success.png#lightbox)
 
 One sign-in is interrupted since the user can't provide proof of acceptance of the terms of use policy in their token. The **additional details** field in the sign-in log includes the following message:
 
@@ -349,11 +349,11 @@ If the user accepts the terms of use policy, the other sign-in is successful.
 
 **Q: If hyperlinks are in the terms of use policy PDF document, will end users be able to select them?** A: Yes, end users are able to select hyperlinks to other pages but links to sections within the document aren't supported. Also, hyperlinks in terms of use policy PDFs don't work when accessed from the Microsoft Entra My Apps/MyAccount portal.
 
-**Q: Can a terms of use policy support multiple languages?** A: Yes. An administrator can upload multiple PDF documents and tag those documents with a corresponding language. When end users sign in, the terms of use feature checks their browser language preference and displays the matching document. If there's no match, the default document, which is the first document uploaded, is displayed. Windows desktop applications using [Web Account Manager](/en-us/windows/uwp/security/web-account-manager), such as Microsoft Teams, will use the operating system language for the terms, not application-specific language settings.
+**Q: Can a terms of use policy support multiple languages?** A: Yes. An administrator can upload multiple PDF documents and tag those documents with a corresponding language. When end users sign in, the terms of use feature checks their browser language preference and displays the matching document. If there's no match, the default document, which is the first document uploaded, is displayed. Windows desktop applications using [Web Account Manager](https://learn.microsoft.com/en-us/windows/uwp/security/web-account-manager), such as Microsoft Teams, will use the operating system language for the terms, not application-specific language settings.
 
 **Q: When is the terms of use policy triggered?** A: A terms of use policy triggers during the sign-in experience.
 
-**Q: What applications can I target a terms of use policy to?** A: You can create a Conditional Access policy on the enterprise applications using modern authentication. For more information, see [enterprise applications](../enterprise-apps/view-applications-portal).
+**Q: What applications can I target a terms of use policy to?** A: You can create a Conditional Access policy on the enterprise applications using modern authentication. For more information, see [enterprise applications](../enterprise-apps/view-applications-portal.md).
 
 **Q: Can I add multiple terms of use policies to a given user or app?** A: Yes, by creating multiple Conditional Access policies targeting those groups or applications. If a user falls in scope of multiple terms of use policies, they must accept one policy at a time.
 
@@ -361,7 +361,7 @@ If the user accepts the terms of use policy, the other sign-in is successful.
 
 **Q: Is it possible to unaccept a terms of use policy that was previously accepted?** A: You can review previously accepted terms of use policies, but currently there isn't a way to unaccept.
 
-**Q: What happens if I'm also using Intune terms and conditions?** A: If you configure both Microsoft Entra terms of use and [Intune terms and conditions](/en-us/mem/intune/enrollment/terms-and-conditions-create), the user is required to accept both. For more information, see the [Choosing the right Terms solution for your organization blog post](https://go.microsoft.com/fwlink/?linkid=2010506&amp;clcid=0x409).
+**Q: What happens if I'm also using Intune terms and conditions?** A: If you configure both Microsoft Entra terms of use and [Intune terms and conditions](https://learn.microsoft.com/en-us/mem/intune/enrollment/terms-and-conditions-create), the user is required to accept both. For more information, see the [Choosing the right Terms solution for your organization blog post](https://go.microsoft.com/fwlink/?linkid=2010506&amp;clcid=0x409).
 
 **Q: What endpoints does the terms of use service use for authentication?** A: Terms of use utilize the following endpoints for authentication: https://tokenprovider.termsofuse.identitygovernance.azure.com, `https://myaccount.microsoft.com`, and https://account.activedirectory.windowsazure.com. If your organization has an allow list of URLs for enrollment, you need to add these endpoints to your allow list, along with the Microsoft Entra endpoints for sign-in.
 

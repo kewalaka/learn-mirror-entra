@@ -32,14 +32,14 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # App sign-in flow with the Microsoft identity platform - Microsoft identity platform
 
-This topic discusses the basic sign-in flow for web, desktop, and mobile apps using Microsoft identity platform. See [Authentication flows and app scenarios](authentication-flows-app-scenarios) to learn about sign-in scenarios supported by Microsoft identity platform.
+This topic discusses the basic sign-in flow for web, desktop, and mobile apps using Microsoft identity platform. See [Authentication flows and app scenarios](authentication-flows-app-scenarios.md) to learn about sign-in scenarios supported by Microsoft identity platform.
 
 ## Web app sign-in flow
 
 When a user navigates in the browser to a web app, the following happens:
 
 - The web app determines whether the user is authenticated.
-- If the user isn't authenticated, the web app delegates to Microsoft Entra ID to sign in the user. That sign in will be compliant with the policy of the organization, which may mean asking the user to enter their credentials, using [multi-factor authentication](../identity/authentication/concept-mfa-howitworks) (sometimes referred to as two-factor authentication or 2FA), or not using a password at all (for example using Windows Hello).
+- If the user isn't authenticated, the web app delegates to Microsoft Entra ID to sign in the user. That sign in will be compliant with the policy of the organization, which may mean asking the user to enter their credentials, using [multi-factor authentication](../identity/authentication/concept-mfa-howitworks.md) (sometimes referred to as two-factor authentication or 2FA), or not using a password at all (for example using Windows Hello).
 - The user is asked to consent to the access that the client app needs. This is why client apps need to be registered with Microsoft Entra ID, so that the Microsoft identity platform can deliver tokens representing the access that the user has consented to.
 
 When the user has successfully authenticated:
@@ -50,7 +50,7 @@ When the user has successfully authenticated:
 
 The following sequence diagram summarizes this interaction:
 
-![web app authentication process](media/authentication-scenarios/web-app-how-it-appears-to-be.png)
+![web app authentication process](https://learn.microsoft.com/en-us/entra/identity-platform/media/authentication-scenarios/web-app-how-it-appears-to-be.png)
 
 ### How a web app determines if the user is authenticated
 
@@ -73,7 +73,7 @@ The flow described above applies, with slight differences, to desktop and mobile
 
 Desktop and mobile applications can use an embedded Web control, or a system browser, for authentication. The following diagram shows how a Desktop or mobile app uses the Microsoft Authentication Library (MSAL) to acquire access tokens and call web APIs.
 
-![Desktop app how it appears to be](media/authentication-scenarios/desktop-app-how-it-appears-to-be.png)
+![Desktop app how it appears to be](https://learn.microsoft.com/en-us/entra/identity-platform/media/authentication-scenarios/desktop-app-how-it-appears-to-be.png)
 
 MSAL uses a browser to get tokens. As with web apps, authentication is delegated to Microsoft identity platform.
 

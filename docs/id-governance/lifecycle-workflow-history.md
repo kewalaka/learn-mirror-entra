@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Lifecycle Workflow History - Microsoft Entra ID Governance
 
-Workflows created using Lifecycle Workflows allow for the automation of lifecycle tasks for users no matter where they fall in the Joiner-Mover-Leaver (JML) model of their identity lifecycle in your organization. Making sure workflows are processed correctly is an important part of an organization's lifecycle management process. Workflows that aren't processed correctly can lead to many issues in terms of security and compliance. With Lifecycle Workflow's history features, you can specify which workflow events you want to view a history of based on users, runs, or task summaries. This reporting feature allows you to quickly see what ran for whom, and whether or not it was successful. Along with the summaries in these specific areas, you're also able to view detailed information about each specific event recorded in their respective section. You're also able to [download these reports as CSV files](download-workflow-history). In this article, you learn when you would use each of these features when getting more information about how workflows were utilized for users in your organization. For aggregate workflow information across your tenant, see: [Lifecycle workflow Insights](lifecycle-workflow-insights). For detailed information about every action Lifecycle Workflows takes, see: [Auditing Lifecycle Workflows](lifecycle-workflow-audits).
+Workflows created using Lifecycle Workflows allow for the automation of lifecycle tasks for users no matter where they fall in the Joiner-Mover-Leaver (JML) model of their identity lifecycle in your organization. Making sure workflows are processed correctly is an important part of an organization's lifecycle management process. Workflows that aren't processed correctly can lead to many issues in terms of security and compliance. With Lifecycle Workflow's history features, you can specify which workflow events you want to view a history of based on users, runs, or task summaries. This reporting feature allows you to quickly see what ran for whom, and whether or not it was successful. Along with the summaries in these specific areas, you're also able to view detailed information about each specific event recorded in their respective section. You're also able to [download these reports as CSV files](download-workflow-history.md). In this article, you learn when you would use each of these features when getting more information about how workflows were utilized for users in your organization. For aggregate workflow information across your tenant, see: [Lifecycle workflow Insights](lifecycle-workflow-insights.md). For detailed information about every action Lifecycle Workflows takes, see: [Auditing Lifecycle Workflows](lifecycle-workflow-audits.md).
 
 ## Lifecycle Workflow History Summaries
 
@@ -44,13 +44,13 @@ Lifecycle Workflows introduce a history feature based on summaries and details. 
 - **Runs summary**: Shows a summary of workflow runs in terms of the workflow. Successful, failed, and total task information when workflow runs are noted.
 - **Tasks summary**: Shows a summary of tasks processed by a workflow, including how many tasks succeeded, failed, and ran in total.
 
-Summaries allow you to quickly gain details about how a workflow ran for itself, or users, without going into further details in logs. For a step-by-step guide on getting this information, see [Check the status of a workflow](check-status-workflow).
+Summaries allow you to quickly gain details about how a workflow ran for itself, or users, without going into further details in logs. For a step-by-step guide on getting this information, see [Check the status of a workflow](check-status-workflow.md).
 
 ## Users Summary information
 
 User summaries allow you to view workflow information through the lens of users processed.
 
-![Screenshot of a workflow user summary.](media/lifecycle-workflow-history/users-summary-concept.png)
+![Screenshot of a workflow user summary.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-history/users-summary-concept.png)
 
 Within the user summary, you're able to find the following information:
 
@@ -84,13 +84,13 @@ When you view the status of user processing history, the status values correspon
 | Completed with errors | This state is reported if the workflow completed, but one or more tasks that are set have **continueOnError** set as *true* have failed. |
 | Failed | This state is reported if a task with **continueOnError** set as *false* fails. |
 
-For a complete guide on getting user processed summary information, see: [User workflow history using the Microsoft Entra admin center](check-status-workflow#user-workflow-history-using-the-microsoft-entra-admin-center).
+For a complete guide on getting user processed summary information, see: [User workflow history using the Microsoft Entra admin center](check-status-workflow.md#user-workflow-history-using-the-microsoft-entra-admin-center).
 
 ## Runs Summary
 
 Runs summaries allow you to view workflow information through the lens of its run history.
 
-![Screenshot of a workflow runs summary.](media/lifecycle-workflow-history/runs-status-concept.png)
+![Screenshot of a workflow runs summary.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-history/runs-status-concept.png)
 
 Within the runs summary, you're able to find the following information:
 
@@ -123,13 +123,13 @@ When you view the status of run history, the status values correspond to the fol
 | Completed | This state is reported if the workflow ran successfully for every user. |
 | Failed | This state is reported if all tasks failed for all users the workflow runs for. Canceled users aren't counted as failures in the report. |
 
-For a complete guide on getting runs information, see: [Run workflow history using the Microsoft Entra admin center](check-status-workflow#run-workflow-history-using-the-microsoft-entra-admin-center).
+For a complete guide on getting runs information, see: [Run workflow history using the Microsoft Entra admin center](check-status-workflow.md#run-workflow-history-using-the-microsoft-entra-admin-center).
 
 ## Tasks summary
 
 Task summaries allow you to view workflow information through the lens of its tasks.
 
-![Screenshot of a workflow task summary.](media/lifecycle-workflow-history/task-summary-concept.png)
+![Screenshot of a workflow task summary.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-history/task-summary-concept.png)
 
 Within the tasks summary, you're able to find the following information:
 
@@ -162,4 +162,4 @@ When you view the status of task history, the status values correspond to the fo
 | Completed | This state is reported if all tasks ran successfully for every user. |
 | Failed | This state is reported if all tasks failed. |
 
-Separating processing of the workflow from the tasks is important because, in a workflow, processing a user certain tasks could be successful, while others could fail. Whether or not a task runs after a failed task in a workflow depends on parameters such as enabling continue On Error, and their placement within the workflow. For more information, see [Common task parameters](lifecycle-workflow-tasks#common-task-parameters).
+Separating processing of the workflow from the tasks is important because, in a workflow, processing a user certain tasks could be successful, while others could fail. Whether or not a task runs after a failed task in a workflow depends on parameters such as enabling continue On Error, and their placement within the workflow. For more information, see [Common task parameters](lifecycle-workflow-tasks.md#common-task-parameters).

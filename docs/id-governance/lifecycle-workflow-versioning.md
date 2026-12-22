@@ -54,16 +54,16 @@ While updates to workflows can trigger the creation of a new version, this isn't
 - task name
 - task description
 
-You'll find these corresponding parameters in the Microsoft Entra admin center under the **Properties** section of the workflow you're updating. [![Screenshot of updated basic properties LCW](media/lifecycle-workflow-versioning/basic-updateable-properties.png)](media/lifecycle-workflow-versioning/basic-updateable-properties.png#lightbox)
+You'll find these corresponding parameters in the Microsoft Entra admin center under the **Properties** section of the workflow you're updating. [![Screenshot of updated basic properties LCW](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-versioning/basic-updateable-properties.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-versioning/basic-updateable-properties.png#lightbox)
 
-For a step by step guide on updating these properties using both the Microsoft Entra admin center and the API via Microsoft Graph, see: [Manage workflow properties](manage-workflow-properties).
+For a step by step guide on updating these properties using both the Microsoft Entra admin center and the API via Microsoft Graph, see: [Manage workflow properties](manage-workflow-properties.md).
 
 Properties that trigger the creation of a new version are as follows:
 
 - tasks
 - executionConditions
 
-While new versions of these workflows are made as soon as you make the updates in the Microsoft Entra admin center, creating a new version of a workflow using the API with Microsoft Graph requires running the createNewVersion method. For a step by step guide for updating either tasks, or execution conditions, see: [Manage Workflow Versions](manage-workflow-tasks).
+While new versions of these workflows are made as soon as you make the updates in the Microsoft Entra admin center, creating a new version of a workflow using the API with Microsoft Graph requires running the createNewVersion method. For a step by step guide for updating either tasks, or execution conditions, see: [Manage Workflow Versions](manage-workflow-tasks.md).
 
 Note
 
@@ -75,7 +75,7 @@ Unlike with changing basic properties of a workflow, newly created workflow vers
 
 Details contained in version information as shown in the Microsoft Entra admin center:
 
-![Screenshot of workflow versioning information.](media/lifecycle-workflow-versioning/workflow-version-information.png)
+![Screenshot of workflow versioning information.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-versioning/workflow-version-information.png)
 
 Detailed **Version information** is as follows:
 
@@ -90,4 +90,4 @@ Detailed **Version information** is as follows:
 | Description | Description of the workflow at this version. |
 | Category | Category of the workflow. |
 | Execution Conditions | Defines for who and when the workflow runs in this version. |
-| Tasks | The tasks present in this workflow version. If viewing through the API, you're also able to see task arguments. For specific task definitions, see: [Lifecycle Workflow tasks and definitions](lifecycle-workflow-tasks) |
+| Tasks | The tasks present in this workflow version. If viewing through the API, you're also able to see task arguments. For specific task definitions, see: [Lifecycle Workflow tasks and definitions](lifecycle-workflow-tasks.md) |

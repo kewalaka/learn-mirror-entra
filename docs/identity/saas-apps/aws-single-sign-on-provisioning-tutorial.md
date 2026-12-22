@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure AWS IAM Identity Center (successor to AWS single sign-on) for automatic user provisioning with Microsoft Entra ID - Microsoft Entra ID
 
-This article describes the steps you need to perform in both AWS IAM Identity Center (successor to AWS single sign-on) and Microsoft Entra ID to configure automatic user provisioning. When configured, Microsoft Entra ID automatically provisions and de-provisions users and groups to [AWS IAM Identity Center](https://console.aws.amazon.com/singlesignon) using the Microsoft Entra provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+This article describes the steps you need to perform in both AWS IAM Identity Center (successor to AWS single sign-on) and Microsoft Entra ID to configure automatic user provisioning. When configured, Microsoft Entra ID automatically provisions and de-provisions users and groups to [AWS IAM Identity Center](https://console.aws.amazon.com/singlesignon) using the Microsoft Entra provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 ## Capabilities Supported
 
@@ -44,10 +44,10 @@ This article describes the steps you need to perform in both AWS IAM Identity Ce
 - Remove users in AWS IAM Identity Center when they no longer require access
 - Keep user attributes synchronized between Microsoft Entra ID and AWS IAM Identity Center
 - Provision groups and group memberships in AWS IAM Identity Center
-- [aws singlesign-on document](aws-single-sign-on-tutorial) to AWS IAM Identity Center
+- [aws singlesign-on document](aws-single-sign-on-tutorial.md) to AWS IAM Identity Center
 - Long lived bearer token authentication supported.
 
-AWS IAM Identity Center is available in the following [national cloud deployments](/en-us/graph/deployments).
+AWS IAM Identity Center is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -59,17 +59,17 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
-- A SAML connection from your Microsoft Entra account to AWS IAM Identity Center, as described in [Tutorial](aws-single-sign-on-tutorial)
+- A SAML connection from your Microsoft Entra account to AWS IAM Identity Center, as described in [Tutorial](aws-single-sign-on-tutorial.md)
 
 ## Step 1: Plan your provisioning deployment
 
-1. Learn about [how the provisioning service works](../app-provisioning/user-provisioning).
-2. Determine who is in [scope for provisioning](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-3. Determine what data to [map between Microsoft Entra ID and AWS IAM Identity Center](../app-provisioning/customize-application-attributes).
+1. Learn about [how the provisioning service works](../app-provisioning/user-provisioning.md).
+2. Determine who is in [scope for provisioning](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+3. Determine what data to [map between Microsoft Entra ID and AWS IAM Identity Center](../app-provisioning/customize-application-attributes.md).
 
 ## Step 2: Configure AWS IAM Identity Center to support provisioning with Microsoft Entra ID
 
@@ -77,19 +77,19 @@ The scenario outlined in this article assumes that you already have the followin
 2. Choose **Settings** in the left navigation pane
 3. In **Settings**, select Enable in the Automatic provisioning section.
 
-    ![Screenshot of enabling automatic provisioning.](media/aws-single-sign-on-provisioning-tutorial/automatic-provisioning.png)
-4. In the Inbound automatic provisioning dialog box, copy and save the **SCIM endpoint** and **Access Token** (visible after selecting Show Token). These values are entered in the **Tenant URL** and **Secret Token** field in the Provisioning tab of your AWS IAM Identity Center application. ![Screenshot of extracting provisioning configurations.](media/aws-single-sign-on-provisioning-tutorial/inbound-provisioning.png)
+    ![Screenshot of enabling automatic provisioning.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/aws-single-sign-on-provisioning-tutorial/automatic-provisioning.png)
+4. In the Inbound automatic provisioning dialog box, copy and save the **SCIM endpoint** and **Access Token** (visible after selecting Show Token). These values are entered in the **Tenant URL** and **Secret Token** field in the Provisioning tab of your AWS IAM Identity Center application. ![Screenshot of extracting provisioning configurations.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/aws-single-sign-on-provisioning-tutorial/inbound-provisioning.png)
 
 ## Step 3: Add AWS IAM Identity Center from the Microsoft Entra application gallery
 
-Add AWS IAM Identity Center from the Microsoft Entra application gallery to start managing provisioning to AWS IAM Identity Center. If you have previously setup AWS IAM Identity Center for SSO, you can use the same application. Learn more about adding an application from the gallery [here](../enterprise-apps/add-application-portal).
+Add AWS IAM Identity Center from the Microsoft Entra application gallery to start managing provisioning to AWS IAM Identity Center. If you have previously setup AWS IAM Identity Center for SSO, you can use the same application. Learn more about adding an application from the gallery [here](../enterprise-apps/add-application-portal.md).
 
 ## Step 4: Define who is in scope for provisioning
 
-The Microsoft Entra provisioning service allows you to scope who is provisioned based on assignment to the application, or based on attributes of the user or group. If you choose to scope who is provisioned to your app based on assignment, you can use the [steps to assign users and groups to the application](../enterprise-apps/assign-user-or-group-access-portal). If you choose to scope who is provisioned based solely on attributes of the user or group, you can [use a scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
+The Microsoft Entra provisioning service allows you to scope who is provisioned based on assignment to the application, or based on attributes of the user or group. If you choose to scope who is provisioned to your app based on assignment, you can use the [steps to assign users and groups to the application](../enterprise-apps/assign-user-or-group-access-portal.md). If you choose to scope who is provisioned based solely on attributes of the user or group, you can [use a scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
 
-- Start small. Test with a small set of users and groups before rolling out to everyone. When scope for provisioning is set to assigned users and groups, you can control this by assigning one or two users or groups to the app. When scope is set to all users and groups, you can specify an [attribute based scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-- If you need extra roles, you can [update the application manifest](../../identity-platform/howto-add-app-roles-in-apps) to add new roles.
+- Start small. Test with a small set of users and groups before rolling out to everyone. When scope for provisioning is set to assigned users and groups, you can control this by assigning one or two users or groups to the app. When scope is set to all users and groups, you can specify an [attribute based scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+- If you need extra roles, you can [update the application manifest](../../identity-platform/howto-add-app-roles-in-apps.md) to add new roles.
 
 ## Step 5: Configure automatic user provisioning to AWS IAM Identity Center (successor to AWS single sign-on)
 
@@ -97,29 +97,29 @@ This section guides you through the steps to configure the Microsoft Entra provi
 
 ### To configure automatic user provisioning for AWS IAM Identity Center (successor to AWS single sign-on) in Microsoft Entra ID:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an app owner or [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an app owner or [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**
 
-    ![Screenshot of Enterprise applications blade.](common/enterprise-applications.png)
+    ![Screenshot of Enterprise applications blade.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select **AWS IAM Identity Center (successor to AWS single sign-on)**.
 
-    ![Screenshot of the AWS IAM Identity Center (successor to AWS single sign-on) link in the Applications list.](common/all-applications.png)
+    ![Screenshot of the AWS IAM Identity Center (successor to AWS single sign-on) link in the Applications list.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Provisioning** tab.
 
-    ![Screenshot of Provisioning tab.](common/provisioning.png)
+    ![Screenshot of Provisioning tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 5. Select **+ New configuration**.
 
-    ![Screenshot of Provisioning tab automatic.](common/application-provisioning.png)
+    ![Screenshot of Provisioning tab automatic.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 6. In the **Tenant URL** field, input your AWS IAM Identity Center (successor to AWS single sign-on) Tenant URL and Secret Token. Select **Test Connection** to ensure Microsoft Entra ID can connect to AWS IAM Identity Center (successor to AWS single sign-on). If the connection fails, ensure your AWS IAM Identity Center (successor to AWS single sign-on) account has the required admin permissions and try again.
 
-    ![Screenshot of Provisioning test connection.](common/provisioning-test-connection.png)
+    ![Screenshot of Provisioning test connection.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-test-connection.png)
 7. Select **Create** to create your configuration.
 8. Select **Properties** in the **Overview** page.
 9. Select the pencil to edit the properties. Enable notification emails and provide an email to receive quarantine emails. Enable accidental deletions prevention. Select **Apply** to save the changes.
 
-    ![Screenshot of Provisioning properties.](common/provisioning-properties.png)
+    ![Screenshot of Provisioning properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 10. Select **Attribute Mapping** in the left panel and select **users**.
-11. Review the user attributes that are synchronized from Microsoft Entra ID to AWS IAM Identity Center (successor to AWS single sign-on) in the **Attribute-Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in AWS IAM Identity Center (successor to AWS single sign-on) for update operations. If you choose to change the [matching target attribute](../app-provisioning/customize-application-attributes), you need to ensure that the AWS IAM Identity Center (successor to AWS single sign-on) API supports filtering users based on that attribute. Select the **Save** button to commit any changes.
+11. Review the user attributes that are synchronized from Microsoft Entra ID to AWS IAM Identity Center (successor to AWS single sign-on) in the **Attribute-Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in AWS IAM Identity Center (successor to AWS single sign-on) for update operations. If you choose to change the [matching target attribute](../app-provisioning/customize-application-attributes.md), you need to ensure that the AWS IAM Identity Center (successor to AWS single sign-on) API supports filtering users based on that attribute. Select the **Save** button to commit any changes.
 
     | Attribute | Type | Supported for Filtering |
     | --- | --- | --- |
@@ -156,17 +156,17 @@ This section guides you through the steps to configure the Microsoft Entra provi
     | displayName | String | ✓ |
     | externalId | String |  |
     | members | Reference |  |
-14. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-15. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+14. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+15. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 16. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
 ## Step 6: Monitor your deployment
 
 Once you configure provisioning, use the following resources to monitor your deployment:
 
-1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs) to determine which users are provisioned successfully or unsuccessfully
-2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user) to see the status of the provisioning cycle and how close it's to completion
-3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status) article.
+1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs.md) to determine which users are provisioned successfully or unsuccessfully
+2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md) to see the status of the provisioning cycle and how close it's to completion
+3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status.md) article.
 
 ## Just-in-time (JIT) application access with PIM for groups
 
@@ -175,21 +175,21 @@ With PIM for Groups, you can provide just-in-time access to groups in Amazon Web
 **Configure your enterprise application for SSO and provisioning**
 
 1. Add AWS IAM Identity Center to your tenant, configure it for provisioning as described in the article above, and start provisioning.
-2. Configure [single sign-on](aws-single-sign-on-provisioning-tutorial) for AWS IAM Identity Center.
-3. Create a [group](/en-us/azure/active-directory/fundamentals/how-to-manage-groups) that provides all users access to the application.
+2. Configure [single sign-on](aws-single-sign-on-provisioning-tutorial.md) for AWS IAM Identity Center.
+3. Create a [group](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-to-manage-groups) that provides all users access to the application.
 4. Assign the group to the AWS IAM Identity Center application.
 5. Assign your test user as a direct member of the group created in the previous step, or provide them access to the group through an access package. This group can be used for persistent, non-admin access in AWS.
 
 **Enable PIM for groups**
 
 1. Create a second group in Microsoft Entra ID. This group provides access to admin permissions in AWS.
-2. Bring the group under [management in Microsoft Entra PIM](/en-us/azure/active-directory/privileged-identity-management/groups-discover-groups).
-3. Assign your test user as [eligible for the group in PIM](/en-us/azure/active-directory/privileged-identity-management/groups-assign-member-owner) with the role set to member.
+2. Bring the group under [management in Microsoft Entra PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/groups-discover-groups).
+3. Assign your test user as [eligible for the group in PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/groups-assign-member-owner) with the role set to member.
 4. Assign the second group to the AWS IAM Identity Center application.
 5. Use on-demand provisioning to create the group in AWS IAM Identity Center.
 6. Sign-in to AWS IAM Identity Center and assign the second group the necessary permissions to perform admin tasks.
 
-Now any end user that was made eligible for the group in PIM can get JIT access to the group in AWS by [activating their group membership](/en-us/azure/active-directory/privileged-identity-management/groups-activate-roles#activate-a-role).
+Now any end user that was made eligible for the group in PIM can get JIT access to the group in AWS by [activating their group membership](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/groups-activate-roles#activate-a-role).
 
 **Key considerations**
 
@@ -201,7 +201,7 @@ Now any end user that was made eligible for the group in PIM can get JIT access 
         - For the first five users within a 10-second period activating their group membership for a specific application, group membership is provisioned in the application within 2-10 minutes.
         - For the sixth user and above within a 10-second period activating their group membership for a specific application, group membership is provisioned to the application in the next synchronization cycle. The synchronization cycle runs every 40 minutes. The throttling limits are per enterprise application.
 - If the user is unable to access the necessary group in AWS, please review the troubleshooting tips below, PIM logs, and provisioning logs to ensure that the group membership was updated successfully. Depending on how the target application has been architected, it may take additional time for the group membership to take effect in the application.
-- You can create alerts for failures using [Azure Monitor](/en-us/entra/identity/app-provisioning/application-provisioning-log-analytics).
+- You can create alerts for failures using [Azure Monitor](../app-provisioning/application-provisioning-log-analytics.md).
 - If a user manually ends an active PIM group membership before its scheduled expiry, accelerated deprovisioning isn't triggered. The membership removal can be processed during the next regular provisioning synchronization cycle, which can take up to about 40 minutes. This early-termination delay doesn't apply when the activation reaches its scheduled expiry.
 
 ## Troubleshooting Tips

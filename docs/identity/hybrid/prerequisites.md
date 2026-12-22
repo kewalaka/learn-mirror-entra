@@ -45,7 +45,7 @@ The following document provides the prerequisites for integrating with Active Di
 | Active Directory | • On-premises AD that has a forest functional level 2003 or higher |
 | Microsoft Entra tenant | • A tenant in Azure that's used to synchronize from on-premises |
 
-For more information on the cloud sync prerequisites, see [Cloud sync prerequisites](cloud-sync/how-to-prerequisites).
+For more information on the cloud sync prerequisites, see [Cloud sync prerequisites](cloud-sync/how-to-prerequisites.md).
 
 ### Accounts
 
@@ -55,7 +55,7 @@ For more information on the cloud sync prerequisites, see [Cloud sync prerequisi
 | Hybrid Identity Administrator | Required to configure cloud sync. This account can't be a guest account. |
 | gMSA service account | Required to run the agent. |
 
-For more information on the cloud sync accounts, and how to set up a custom gMSA account, see [Cloud sync prerequisites](cloud-sync/how-to-prerequisites).
+For more information on the cloud sync accounts, and how to set up a custom gMSA account, see [Cloud sync prerequisites](cloud-sync/how-to-prerequisites.md).
 
 ## Microsoft Entra Connect
 
@@ -66,9 +66,9 @@ For more information on the cloud sync accounts, and how to set up a custom gMSA
 | Windows Server 2022, Windows Server 2019, and Windows Server 2016 | • 4-GB RAM or more• .NET 4.6.2 runtime or greater• domain-joined• PowerShell execution policy set to **RemoteSigned**• TLS 1.2 enabled• if federation is being used, the AD FS severs must be Windows Server 2012 R2 or higher and TLS/SSL certificates must be configured. |
 | Active Directory | • On-premises AD that has a forest functional level 2003 or higher• a writeable domain controller |
 | Microsoft Entra tenant | • A tenant in Azure used to synchronize from on-premises |
-| SQL Server | Microsoft Entra Connect requires a SQL Server database to store identity data. By default, a SQL Server 2019 Express LocalDB (a light version of SQL Server Express) is installed. For more information on using a SQL server, see [Microsoft Entra Connect SQL server requirements](connect/how-to-connect-install-prerequisites#sql-server-used-by-azure-ad-connect) |
+| SQL Server | Microsoft Entra Connect requires a SQL Server database to store identity data. By default, a SQL Server 2019 Express LocalDB (a light version of SQL Server Express) is installed. For more information on using a SQL server, see [Microsoft Entra Connect SQL server requirements](connect/how-to-connect-install-prerequisites.md#sql-server-used-by-azure-ad-connect) |
 
-For more information on the cloud sync prerequisites, see [Microsoft Entra Connect prerequisites](connect/how-to-connect-install-prerequisites).
+For more information on the cloud sync prerequisites, see [Microsoft Entra Connect prerequisites](connect/how-to-connect-install-prerequisites.md).
 
 ### Accounts
 
@@ -76,6 +76,6 @@ For more information on the cloud sync prerequisites, see [Microsoft Entra Conne
 | --- | --- |
 | Enterprise administrator | Required to install Microsoft Entra Connect. |
 | Hybrid Identity Administrator | Required to configure cloud sync. This account can't be a guest account. This account must be a school or organization account and can't be a Microsoft account. |
-| Custom settings | If you use the custom settings installation path, you have more options. You can specify the following information:• [AD DS Connector account](connect/reference-connect-accounts-permissions)• [ADSync Service account](connect/reference-connect-accounts-permissions)• [Microsoft Entra Connector account](connect/reference-connect-accounts-permissions). For more information, see [Custom installation settings](connect/reference-connect-accounts-permissions#custom-settings). |
+| Custom settings | If you use the custom settings installation path, you have more options. You can specify the following information:• [AD DS Connector account](connect/reference-connect-accounts-permissions.md)• [ADSync Service account](connect/reference-connect-accounts-permissions.md)• [Microsoft Entra Connector account](connect/reference-connect-accounts-permissions.md). For more information, see [Custom installation settings](connect/reference-connect-accounts-permissions.md#custom-settings). |
 
-For more information on the Microsoft Entra Connect accounts, see [Microsoft Entra Connect: Accounts and permissions](connect/reference-connect-accounts-permissions).
+For more information on the Microsoft Entra Connect accounts, see [Microsoft Entra Connect: Accounts and permissions](connect/reference-connect-accounts-permissions.md).

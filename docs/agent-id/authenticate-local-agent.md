@@ -54,17 +54,17 @@ You need a Microsoft Entra tenant where you can register an Agent ID, or a tenan
 | Register an Agent ID in Microsoft Entra | Client ID assigned by Microsoft Entra | Recommended when you know the agent connects to Microsoft Entra. |
 | Use a CIMD | Public HTTPS URL of the client's metadata document | Use when the same distributed client connects to independently operated authorization servers and preregistration isn't practical. |
 
-Prefer a registered Agent ID when possible. For more information about CIMD, see [Client ID Metadata Documents in Microsoft Entra ID](client-id-metadata-documents#when-to-use-cimd).
+Prefer a registered Agent ID when possible. For more information about CIMD, see [Client ID Metadata Documents in Microsoft Entra ID](client-id-metadata-documents.md#when-to-use-cimd).
 
 ## Register the Agent ID
 
-1. [Create a single-instance blueprint and provision its Agent ID](create-single-instance-agent). Choose the instance mode when you create the blueprint; you can't change it afterward.
+1. [Create a single-instance blueprint and provision its Agent ID](create-single-instance-agent.md). Choose the instance mode when you create the blueprint; you can't change it afterward.
 2. Add the redirect URI recommended by your authentication library under the blueprint's `publicClient` platform.
 3. Record the Agent ID's client ID and tenant ID.
 
 Every installation uses the same client ID. Don't create a separate Agent ID for each device, and don't add a client secret, certificate, or federated identity credential for this flow.
 
-For redirect URI options, see [Desktop app that calls web APIs: Code configuration](/en-us/entra/identity-platform/scenario-desktop-app-configuration).
+For redirect URI options, see [Desktop app that calls web APIs: Code configuration](../identity-platform/scenario-desktop-app-configuration.md).
 
 ## Sign in with MSAL.NET
 
@@ -106,4 +106,4 @@ Use the CIMD URL as the client ID in an OAuth library that supports URL-valued c
 
 CIMD doesn't support ID tokens for user sign-in. This branch uses browser authentication to obtain delegated API access, not the sign-in-only MSAL.NET result shown earlier. Request the resource's delegated scopes by following the CIMD configuration procedure.
 
-For metadata and redirect URI requirements, see [Configure a client with a Client ID Metadata Document](configure-client-id-metadata-document).
+For metadata and redirect URI requirements, see [Configure a client with a Client ID Metadata Document](configure-client-id-metadata-document.md).

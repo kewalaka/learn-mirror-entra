@@ -41,10 +41,10 @@ A role definition is a collection of permissions that can be performed, such as 
 
 ## Prerequisites
 
-- [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation) module when using PowerShell
+- [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) module when using PowerShell
 - Admin consent when using Graph explorer for Microsoft Graph API
 
-For more information, see [Prerequisites to use PowerShell or Graph Explorer](prerequisites).
+For more information, see [Prerequisites to use PowerShell or Graph Explorer](prerequisites.md).
 
 ## List Microsoft Entra role definitions
 
@@ -52,30 +52,30 @@ For more information, see [Prerequisites to use PowerShell or Graph Explorer](pr
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
 2. Browse to **Entra ID** &gt; **Roles & admins**.
 
-    [![Screenshot of Roles and administrators page in Microsoft Entra admin center.](../../media/common/entra-roles-admins.png)](../../media/common/entra-roles-admins.png#lightbox)
+    [![Screenshot of Roles and administrators page in Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/media/common/entra-roles-admins.png)](https://learn.microsoft.com/en-us/entra/media/common/entra-roles-admins.png#lightbox)
 3. Select a role name to open the role. Don't add a check mark next to the role.
 
-    ![Screenshot of Roles and administrators page with mouse over role name.](../../media/common/entra-roles-admins-mouse.png)
+    ![Screenshot of Roles and administrators page with mouse over role name.](https://learn.microsoft.com/en-us/entra/media/common/entra-roles-admins-mouse.png)
 4. Select **Description** to see the summary and list of permissions for the role.
 
     The page includes links to relevant documentation to help guide you through managing roles.
 
-    [![Screenshot of Roles and administrators page that shows role description.](media/role-definitions-list/roles-admins-description.png)](media/role-definitions-list/roles-admins-description.png#lightbox)
+    [![Screenshot of Roles and administrators page that shows role description.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/role-definitions-list/roles-admins-description.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/role-definitions-list/roles-admins-description.png#lightbox)
 
 # [PowerShell](#tab/ms-powershell)
 Follow these steps to list Microsoft Entra roles with PowerShell.
 
-1. Open a PowerShell window. If necessary, use [Install-Module](/en-us/powershell/module/powershellget/install-module) to install Microsoft Graph PowerShell. For more information, see [Prerequisites to use PowerShell or Graph Explorer](prerequisites).
+1. Open a PowerShell window. If necessary, use [Install-Module](https://learn.microsoft.com/en-us/powershell/module/powershellget/install-module) to install Microsoft Graph PowerShell. For more information, see [Prerequisites to use PowerShell or Graph Explorer](prerequisites.md).
 
     ```powershell
     Install-Module Microsoft.Graph -Scope CurrentUser
     ```
-2. In a PowerShell window, use [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) to sign in to your tenant.
+2. In a PowerShell window, use [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) to sign in to your tenant.
 
     ```powershell
     Connect-MgGraph -Scopes "RoleManagement.Read.All"
     ```
-3. Use [Get-MgRoleManagementDirectoryRoleDefinition](/en-us/powershell/module/microsoft.graph.identity.governance/get-mgrolemanagementdirectoryroledefinition) to get roles.
+3. Use [Get-MgRoleManagementDirectoryRoleDefinition](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.governance/get-mgrolemanagementdirectoryroledefinition) to get roles.
 
     ```powershell
     # Get all role definitions
@@ -105,7 +105,7 @@ Follow these instructions to list Microsoft Entra roles using the Microsoft Grap
 1. Sign in to the [Graph Explorer](https://aka.ms/ge).
 2. Select **GET** as the HTTP method from the dropdown.
 3. Select the API version to **v1.0**.
-4. Use the [List unifiedRoleDefinitions](/en-us/graph/api/rbacapplication-list-roledefinitions) API to list all role definitions.
+4. Use the [List unifiedRoleDefinitions](https://learn.microsoft.com/en-us/graph/api/rbacapplication-list-roledefinitions) API to list all role definitions.
 
     ```http
     GET https://graph.microsoft.com/v1.0/roleManagement/directory/roleDefinitions

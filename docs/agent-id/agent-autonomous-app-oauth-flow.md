@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 App-only operations enable agent identities to act autonomously without user context, using client credentials flows. The agent identity is both the actor and subject. An administrator grants the application permissions required for the operation.
 
-The protocol below describes **multi-instance** Agent IDs, where the blueprint impersonates a child identity. A single-instance Agent ID instead requests a token directly with the shared client ID and a credential configured on the blueprint. It doesn't use the intermediate T1 token or `fmi_path`. For that request, see [Request an app-only token for a single-instance Agent ID](authenticate-single-instance-agent#request-an-app-only-token).
+The protocol below describes **multi-instance** Agent IDs, where the blueprint impersonates a child identity. A single-instance Agent ID instead requests a token directly with the shared client ID and a credential configured on the blueprint. It doesn't use the intermediate T1 token or `fmi_path`. For that request, see [Request an app-only token for a single-instance Agent ID](authenticate-single-instance-agent.md#request-an-app-only-token).
 
 Agent identity blueprints can only impersonate their child agent identities. Only a single agent identity blueprint can impersonate an agent identity. An agent identity blueprint can impersonate many agent identities, but no agent identity can be owned by multiple blueprints. Agent identities are always single-tenant regardless of their parent Agent identity blueprint's tenancy model. Each agent identity operates within one tenant's security and policy boundaries.
 
@@ -47,19 +47,19 @@ Microsoft recommends using the approved SDKs like Microsoft.Identity.Web and Mic
 
 ## Managed identities integration
 
-For Azure-hosted agents, prefer a managed identity when the hosting service provides one. Its token authenticates the parent blueprint through a configured federated identity credential; configuring the managed identity alone doesn't grant API access to the agent. A local developer's Azure CLI sign-in isn't a managed identity. For hosting requirements and local credential alternatives, see [Configure blueprint credentials](create-blueprint#configure-credentials-for-the-agent-identity-blueprint).
+For Azure-hosted agents, prefer a managed identity when the hosting service provides one. Its token authenticates the parent blueprint through a configured federated identity credential; configuring the managed identity alone doesn't grant API access to the agent. A local developer's Azure CLI sign-in isn't a managed identity. For hosting requirements and local credential alternatives, see [Configure blueprint credentials](create-blueprint.md#configure-credentials-for-the-agent-identity-blueprint).
 
 ## Protocol steps
 
 The following are the protocol steps.
 
-![Diagram showing the illustration of autonomous app token acquisition flow for agents.](media/agent-autonomous-app-oauth-flow/autonomous-app-flow.png)
+![Diagram showing the illustration of autonomous app token acquisition flow for agents.](https://learn.microsoft.com/en-us/entra/agent-id/media/agent-autonomous-app-oauth-flow/autonomous-app-flow.png)
 
 1. Agent identity blueprint requests an exchange token T1. The agent identity blueprint presents its credentials that could be a secret, a certificate, or a managed identity token. Microsoft Entra ID returns the T1 to the agent identity blueprint. In this example we use a managed identity as Federated Identity Credential (FIC).
 
     Warning
 
-    Client secrets shouldn't be used as client credentials in production environments for agent identity blueprints due to security risks. Instead, use more secure authentication methods such as [federated identity credentials (FIC) with managed identities](/en-us/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) or client certificates. These methods provide enhanced security by eliminating the need to store sensitive secrets directly within your application configuration.
+    Client secrets shouldn't be used as client credentials in production environments for agent identity blueprints due to security risks. Instead, use more secure authentication methods such as [federated identity credentials (FIC) with managed identities](../workload-id/workload-identity-federation-config-app-trust-managed-identity.md) or client certificates. These methods provide enhanced security by eliminating the need to store sensitive secrets directly within your application configuration.
 
     ```
     POST /oauth2/v2.0/token
@@ -94,4 +94,4 @@ The following are the protocol steps.
 
 The following is a sequence diagram for the app-only flow:
 
-![Diagram showing the token sequence of autonomous app token acquisition flow for agents.](media/agent-autonomous-app-oauth-flow/autonomous-app-flow-token-sequence.png)
+![Diagram showing the token sequence of autonomous app token acquisition flow for agents.](https://learn.microsoft.com/en-us/entra/agent-id/media/agent-autonomous-app-oauth-flow/autonomous-app-flow-token-sequence.png)

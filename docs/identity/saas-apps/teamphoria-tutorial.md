@@ -41,7 +41,7 @@ In this article, you learn how to integrate Teamphoria with Microsoft Entra ID. 
 - Enable your users to be automatically signed-in to Teamphoria with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-To learn more about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on).
+To learn more about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on.md).
 
 ## Prerequisites
 
@@ -49,9 +49,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Teamphoria single sign-on (SSO) enabled subscription.
 
@@ -65,12 +65,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Teamphoria into Microsoft Entra ID, you need to add Teamphoria from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Teamphoria** in the search box.
 4. Select **Teamphoria** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra single sign-on for Teamphoria
 
@@ -89,12 +89,12 @@ To configure and test Microsoft Entra SSO with Teamphoria, complete the followin
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Teamphoria** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the edit/pen icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     In the **Sign-on URL** text box, type a URL using the following pattern: `https://<sub-domain>.teamphoria.com/login`
@@ -104,27 +104,27 @@ Follow these steps to enable Microsoft Entra SSO.
     The value isn't real. Update the value with the actual Sign-On URL. Contact [Teamphoria Client support team](https://www.teamphoria.com/) to get the value. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Teamphoria** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Teamphoria SSO
 
 1. In a different web browser window, sign in to your Teamphoria company site as an administrator
 2. Go to **ADMIN SETTINGS** option in the left toolbar and under the Configure Tab select **SINGLE SIGN-ON** to open the SSO configuration window.
 
-    ![Screenshot shows ADMIN SETTINGS where you can select SINGLE SIGN-ON.](media/teamphoria-tutorial/admin_sso_configure.png)
+    ![Screenshot shows ADMIN SETTINGS where you can select SINGLE SIGN-ON.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/teamphoria-tutorial/admin_sso_configure.png)
 3. Select **ADD NEW IDENTITY PROVIDER** option in the top right corner to open the form for adding the settings for SSO.
 
-    ![Screenshot shows where you can select ADD NEW IDENTITY PROVIDER.](media/teamphoria-tutorial/add_new_identity_provider.png)
+    ![Screenshot shows where you can select ADD NEW IDENTITY PROVIDER.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/teamphoria-tutorial/add_new_identity_provider.png)
 4. Enter the details in the fields as described below-
 
-    ![Screenshot shows the page where you can enter the values described.](media/teamphoria-tutorial/teamphoria_sso_save.png)
+    ![Screenshot shows the page where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/teamphoria-tutorial/teamphoria_sso_save.png)
 
     a. **DISPLAY NAME**: Enter the display name of the plugin on the admin page.
 
@@ -145,13 +145,13 @@ In order to enable Microsoft Entra users to sign in to Teamphoria, they must be 
 1. Sign in to your Teamphoria company site as an administrator.
 2. Select **ADMIN** settings on the left toolbar and under the **MANAGE** tab Select **USERS** to open the admin page for users.
 
-    ![Add Employee](media/teamphoria-tutorial/admin_manage_users.png)
+    ![Add Employee](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/teamphoria-tutorial/admin_manage_users.png)
 3. Select the **MANUAL INVITE** option.
 
-    ![Screenshot shows the MANUAL INVITE option.](media/teamphoria-tutorial/admin_manage_add_users.png)
+    ![Screenshot shows the MANUAL INVITE option.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/teamphoria-tutorial/admin_manage_add_users.png)
 4. On this page, perform following action.
 
-    ![Screenshot shows the MANUAL USER INVITE page where you can enter name and email address.](media/teamphoria-tutorial/manual_user_invite.png)
+    ![Screenshot shows the MANUAL USER INVITE page where you can enter name and email address.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/teamphoria-tutorial/manual_user_invite.png)
 
     a. In the **EMAIL ADDRESS** textbox, enter the **email address** of the user like B.Simon.
 

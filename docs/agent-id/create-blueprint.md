@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Set up the registration your fleet runtime uses to create agent identities and request tokens for them. You'll assign an owner and sponsor, configure the runtime credential, and expose an inbound scope if users or client applications call the fleet.
 
-This procedure is for a platform that hosts separately managed agents. For a cloud agent or an agent installed on an end-user device, use [Create an identity for your agent](create-single-instance-agent) instead.
+This procedure is for a platform that hosts separately managed agents. For a cloud agent or an agent installed on an end-user device, use [Create an identity for your agent](create-single-instance-agent.md) instead.
 
 Create the fleet's blueprint by using either approach:
 
@@ -48,10 +48,10 @@ Create the fleet's blueprint by using either approach:
 
 To create an agent identity blueprint, you need:
 
-- [Privileged Role Administrator](../identity/role-based-access-control/permissions-reference#privileged-role-administrator) role is the least privileged role required to grant Microsoft Graph Application permissions.
-- [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator) or [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator) is required to grant Microsoft Graph delegated permissions.
-- If the organization-wide setting **Users can create agent blueprints** is set to **Yes**, any user within the tenant can create an agent identity blueprint and its agent identity blueprint principal. Otherwise, both [Agent ID Developer](../identity/role-based-access-control/permissions-reference#agent-id-developer) and [Agent ID Administrator](../identity/role-based-access-control/permissions-reference#agent-id-administrator) roles can create agent identity blueprints and agent identity blueprint principals.
-- To configure federated identity credentials, client secrets, or certificates, you must be an owner of the agent identity blueprint or have the [Agent ID Administrator](../identity/role-based-access-control/permissions-reference#agent-id-administrator) role. Owners don't need an administrator role to manage credentials.
+- [Privileged Role Administrator](../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator) role is the least privileged role required to grant Microsoft Graph Application permissions.
+- [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator) or [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator) is required to grant Microsoft Graph delegated permissions.
+- If the organization-wide setting **Users can create agent blueprints** is set to **Yes**, any user within the tenant can create an agent identity blueprint and its agent identity blueprint principal. Otherwise, both [Agent ID Developer](../identity/role-based-access-control/permissions-reference.md#agent-id-developer) and [Agent ID Administrator](../identity/role-based-access-control/permissions-reference.md#agent-id-administrator) roles can create agent identity blueprints and agent identity blueprint principals.
+- To configure federated identity credentials, client secrets, or certificates, you must be an owner of the agent identity blueprint or have the [Agent ID Administrator](../identity/role-based-access-control/permissions-reference.md#agent-id-administrator) role. Owners don't need an administrator role to manage credentials.
 - If using PowerShell, version 7 is required.
 
 Note
@@ -68,14 +68,14 @@ Identify the operator who creates objects and the administrator who approves the
 
 In this article, you use Microsoft Graph PowerShell or another client to create your agent identity blueprint. You must authorize this client to create and configure an agent identity blueprint and create an agent identity blueprint principal. The client requires the following Microsoft Graph permissions:
 
-- [AgentIdentityBlueprint.Create](/en-us/graph/api/agentidentityblueprint-post?view=graph-rest-v1.0&amp;preserve-view=true) delegated permission
-- [AgentIdentityBlueprint.AddRemoveCreds.All](/en-us/graph/api/agentidentityblueprint-addpassword?view=graph-rest-v1.0&amp;preserve-view=true) delegated permission
-- [AgentIdentityBlueprint.UpdateAuthProperties.All](/en-us/graph/api/agentidentityblueprint-update?view=graph-rest-v1.0&amp;preserve-view=true&amp;tabs=http) delegated permission
-- [AgentIdentityBlueprintPrincipal.Create](/en-us/graph/api/agentidentityblueprintprincipal-post?view=graph-rest-v1.0&amp;preserve-view=true) delegated permission
+- [AgentIdentityBlueprint.Create](https://learn.microsoft.com/en-us/graph/api/agentidentityblueprint-post?view=graph-rest-v1.0&preserve-view=true) delegated permission
+- [AgentIdentityBlueprint.AddRemoveCreds.All](https://learn.microsoft.com/en-us/graph/api/agentidentityblueprint-addpassword?view=graph-rest-v1.0&preserve-view=true) delegated permission
+- [AgentIdentityBlueprint.UpdateAuthProperties.All](https://learn.microsoft.com/en-us/graph/api/agentidentityblueprint-update?view=graph-rest-v1.0&preserve-view=true&tabs=http) delegated permission
+- [AgentIdentityBlueprintPrincipal.Create](https://learn.microsoft.com/en-us/graph/api/agentidentityblueprintprincipal-post?view=graph-rest-v1.0&preserve-view=true) delegated permission
 
 The steps in this guide use all delegated permissions, but you can use application permissions for those scenarios that require them.
 
-Use a separate public management app registered in your tenant, not the agent's runtime client ID. Follow [Set up the management client](create-single-instance-agent#set-up-the-management-client), but request the four delegated permissions above and `User.Read` for this procedure. The linked section explains the public-client redirect URI, administrator consent, and Windows browser sign-in fallback; its single-instance preview enablement requirement doesn't apply to this fleet procedure.
+Use a separate public management app registered in your tenant, not the agent's runtime client ID. Follow [Set up the management client](create-single-instance-agent.md#set-up-the-management-client), but request the four delegated permissions above and `User.Read` for this procedure. The linked section explains the public-client redirect URI, administrator consent, and Windows browser sign-in fallback; its single-instance preview enablement requirement doesn't apply to this fleet procedure.
 
 Install `Microsoft.Graph.Authentication` and `Microsoft.Graph.Users` to use `Connect-MgGraph`, `Invoke-MgGraphRequest`, and `Get-MgUser`. Install `Microsoft.Graph.Applications` before using the application cmdlets in later sections.
 
@@ -87,11 +87,11 @@ Connect-MgGraph -ClientId "<management-app-client-id>" -Scopes "AgentIdentityBlu
 
 Check `Get-MgContext` before proceeding. Its account, tenant, client ID, and scopes must match this management setup. If context is empty or a scope is missing, stop and resolve sign-in or consent rather than retrying object creation. Retain the same `-ClientId` and tenant in later connections.
 
-Use the [identifier worksheet](key-concepts#record-the-identifiers-for-your-scenario) to keep object IDs separate from client IDs.
+Use the [identifier worksheet](key-concepts.md#record-the-identifiers-for-your-scenario) to keep object IDs separate from client IDs.
 
 ## Create an agent identity blueprint
 
-Agent identity blueprints must have a sponsor, which is the user or [supported group](agent-owners-sponsors-managers#sponsors) that's accountable for the agent. An owner is recommended, which is the user or service principal that can make changes to the agent identity blueprint. For information, see [Administrative relationships in Microsoft Entra Agent ID](agent-owners-sponsors-managers).
+Agent identity blueprints must have a sponsor, which is the user or [supported group](agent-owners-sponsors-managers.md#sponsors) that's accountable for the agent. An owner is recommended, which is the user or service principal that can make changes to the agent identity blueprint. For information, see [Administrative relationships in Microsoft Entra Agent ID](agent-owners-sponsors-managers.md).
 
 ### Use the Microsoft Entra admin center
 
@@ -106,7 +106,7 @@ The admin center wizard sets the blueprint name and assigns owners and sponsors.
 3. Select **New agent blueprint (Preview)**.
 4. On the **Basics** tab, enter a name in the **Agent blueprint name** field and select **Next**.
 
-    [![Screenshot of the create agent blueprint wizard showing the Basics tab with the agent blueprint name field.](media/create-blueprint/create-blueprint-wizard.png)](media/create-blueprint/create-blueprint-wizard.png#lightbox)
+    [![Screenshot of the create agent blueprint wizard showing the Basics tab with the agent blueprint name field.](https://learn.microsoft.com/en-us/entra/agent-id/media/create-blueprint/create-blueprint-wizard.png)](https://learn.microsoft.com/en-us/entra/agent-id/media/create-blueprint/create-blueprint-wizard.png#lightbox)
 5. On the **Owners & Sponsors** tab, optionally change or add owners and sponsors for the blueprint:
 
     - Select the pencil icon next to the **Owners** field to change or add users who can manage the blueprint.
@@ -119,13 +119,13 @@ The admin center wizard sets the blueprint name and assigns owners and sponsors.
 7. Review your settings, and then select **Create**.
 8. Select **Done** to exit the wizard or **Go to agent blueprint** to view the blueprint's detail page or configure more settings.
 
-For more information on managing agent identity blueprints, see [Manage agent identity blueprints](manage-agent-blueprint).
+For more information on managing agent identity blueprints, see [Manage agent identity blueprints](manage-agent-blueprint.md).
 
 ### Create programmatically
 
 To create an agent identity blueprint using code, use the Microsoft Graph API or PowerShell.
 
-The following Microsoft Graph v1.0 requests use the default multi-instance setting required by the fleet tutorials. Keep that default; the [instance mode](agent-blueprint#instance-modes-preview) can't be changed after creation.
+The following Microsoft Graph v1.0 requests use the default multi-instance setting required by the fleet tutorials. Keep that default; the [instance mode](agent-blueprint.md#instance-modes-preview) can't be changed after creation.
 
 # [Microsoft Graph API](#tab/microsoft-graph-api)
 This step creates the agent identity blueprint, assigns an owner and sponsor, and requires the following details:
@@ -195,11 +195,11 @@ Record both `id` and `appId` from the output. The blueprint object `id` addresse
 
 ## Configure credentials for the agent identity blueprint
 
-For a confidential-client blueprint, add a [client credential](../identity-platform/v2-oauth2-client-creds-grant-flow) to request access tokens. We recommend using a [managed identity](../identity/managed-identities-azure-resources/overview) as a federated identity credential (FIC) for production deployments. Managed identities allow you to obtain Microsoft Entra tokens without having to manage any credentials. For more information, see [Managed identities for Azure resources](../identity/managed-identities-azure-resources/overview).
+For a confidential-client blueprint, add a [client credential](../identity-platform/v2-oauth2-client-creds-grant-flow.md) to request access tokens. We recommend using a [managed identity](../identity/managed-identities-azure-resources/overview.md) as a federated identity credential (FIC) for production deployments. Managed identities allow you to obtain Microsoft Entra tokens without having to manage any credentials. For more information, see [Managed identities for Azure resources](../identity/managed-identities-azure-resources/overview.md).
 
-Don't distribute a blueprint credential with an agent installed on an end-user device. For that scenario, follow the public-client setup in [Authenticate a local agent with Microsoft Entra ID](authenticate-local-agent).
+Don't distribute a blueprint credential with an agent installed on an end-user device. For that scenario, follow the public-client setup in [Authenticate a local agent with Microsoft Entra ID](authenticate-local-agent.md).
 
-Other kinds of app credentials including `keyCredentials` and `passwordCredentials` are supported, but not recommended for production. They can be convenient for local development and testing or where managed identities won't work, but these options don't align with security best practices. For more information, see [Security best practices for application properties](../identity-platform/security-best-practices-for-app-registration#credentials-including-certificates-and-secrets).
+Other kinds of app credentials including `keyCredentials` and `passwordCredentials` are supported, but not recommended for production. They can be convenient for local development and testing or where managed identities won't work, but these options don't align with security best practices. For more information, see [Security best practices for application properties](../identity-platform/security-best-practices-for-app-registration.md#credentials-including-certificates-and-secrets).
 
 Keep in mind that to use a managed identity you must run your code on an Azure service, such as a virtual machine or Azure App Service. For local development and testing, use a client secret or certificate.
 
@@ -306,7 +306,7 @@ Note
 
 Your tenant might have credential lifecycle policies that restrict the maximum lifetime for client secrets. If you receive an error about credential lifetime, reduce the `endDateTime` value to align with your organization's policy.
 
-Be sure to securely store the `passwordCredential` values generated. It can't be viewed after initial creation. You can also use client certificates as credentials; see [Add a certificate credential](/en-us/graph/api/application-addkey?tabs=http#example-3-add-a-certificate-credential-to-an-application).
+Be sure to securely store the `passwordCredential` values generated. It can't be viewed after initial creation. You can also use client certificates as credentials; see [Add a certificate credential](https://learn.microsoft.com/en-us/graph/api/application-addkey?tabs=http#example-3-add-a-certificate-credential-to-an-application).
 
 If the agents created with the blueprint will support interactive agents, where the agent acts on behalf of a user, your blueprint must expose a scope so that the agent front end can pass an access token to the agent backend. This token can then be used by the agent backend to get an access token to act on behalf of the user.
 
@@ -384,7 +384,7 @@ Update-MgApplication -ApplicationId $blueprintObjectId `
 
 ## Create an agent blueprint principal
 
-In this step, you create a principal for the agent identity blueprint. For more information, see [Agent identities, service principals, and applications](agent-service-principals).
+In this step, you create a principal for the agent identity blueprint. For more information, see [Agent identities, service principals, and applications](agent-service-principals.md).
 
 Important
 
@@ -422,19 +422,19 @@ Invoke-MgGraphRequest -Method POST `
 
 Save the returned principal's `id` separately from the blueprint's `id` and `appId`. Check that its `appId` matches the blueprint's client ID before creating child identities. If you used the admin center wizard, it already created this principal; don't create another one.
 
-Your blueprint and principal are now provisioned. The next step is to [create agent identities](create-delete-agent-identities). Token acquisition and an authorized call to the target API are later verification steps; visibility in the admin center alone doesn't prove runtime access.
+Your blueprint and principal are now provisioned. The next step is to [create agent identities](create-delete-agent-identities.md). Token acquisition and an authorized call to the target API are later verification steps; visibility in the admin center alone doesn't prove runtime access.
 
 ## Register agents in the Agent 365 registry
 
-After you create an agent identity blueprint, register it in the [Agent 365 registry](/en-us/microsoft-365/admin/manage/agent-registry) so administrators can discover, govern, and manage the agent from the Microsoft 365 admin center. This section also provides instructions to add existing agent identity blueprints that might not currently appear in the Agent 365 registry.
+After you create an agent identity blueprint, register it in the [Agent 365 registry](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-registry) so administrators can discover, govern, and manage the agent from the Microsoft 365 admin center. This section also provides instructions to add existing agent identity blueprints that might not currently appear in the Agent 365 registry.
 
 ### Use the Microsoft 365 Agents SDK (Recommended)
 
-The [Microsoft 365 Agents SDK](/en-us/microsoft-365/agents-sdk/) is now generally available and is the recommended way to build and provision agents. The SDK handles agent identity creation and registration in the Agent 365 registry, so your agent identities appear without separate registration code. If you're starting a new agent project or can migrate existing code, use the SDK to avoid coordinating these API calls yourself.
+The [Microsoft 365 Agents SDK](https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/) is now generally available and is the recommended way to build and provision agents. The SDK handles agent identity creation and registration in the Agent 365 registry, so your agent identities appear without separate registration code. If you're starting a new agent project or can migrate existing code, use the SDK to avoid coordinating these API calls yourself.
 
 ### Use the Agent 365 CLI
 
-The [Agent 365 CLI](/en-us/microsoft-agent-365/developer/reference/cli/setup) is another option that handles setup for you, including agent registration. Follow the setup instructions using the [recommended execution order](/en-us/microsoft-agent-365/developer/reference/cli/setup#recommended-execution-order). Use the following command:
+The [Agent 365 CLI](https://learn.microsoft.com/en-us/microsoft-agent-365/developer/reference/cli/setup) is another option that handles setup for you, including agent registration. Follow the setup instructions using the [recommended execution order](https://learn.microsoft.com/en-us/microsoft-agent-365/developer/reference/cli/setup#recommended-execution-order). Use the following command:
 
 ```http
 a365 setup all
@@ -454,11 +454,11 @@ If you must create agent identity blueprints programmatically with the Microsoft
 2. Immediately follow with a call to the Agent Registry API to post the corresponding agent card, including the metadata your administrators need to govern it.
 3. Handle the two-call pattern in a retry-safe way so that a transient failure on either call leaves your environment in a recoverable state.
 
-For request and response schemas, required permissions, and code samples, see the [Agent Registry API reference](/en-us/microsoft-365/copilot/extensibility/api/admin-settings/agent-registration/overview).
+For request and response schemas, required permissions, and code samples, see the [Agent Registry API reference](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/agent-registration/overview).
 
 Tip
 
-If you have existing agent identity blueprints that don't appear in the Agent 365 registry, register them using the Agent Registry API. For agent identity blueprints in bulk, use the batch endpoint. For more information, see [Agent Registry convergence with Microsoft Agent 365](agent-registry-convergence).
+If you have existing agent identity blueprints that don't appear in the Agent 365 registry, register them using the Agent Registry API. For agent identity blueprints in bulk, use the batch endpoint. For more information, see [Agent Registry convergence with Microsoft Agent 365](agent-registry-convergence.md).
 
 ### Existing agent identity blueprints that aren't in the Agent 365 registry
 
@@ -466,4 +466,4 @@ For agent identity blueprints that were previously created using the Microsoft E
 
 ## Delete an agent identity blueprint
 
-When an agent is decommissioned, delete the associated agent identity blueprint. Deleting the blueprint triggers automatic cleanup of all child agent identities and agents' user accounts. For step-by-step deletion and restore instructions, see [Delete and restore agent identity objects](howto-delete-agent-identity).
+When an agent is decommissioned, delete the associated agent identity blueprint. Deleting the blueprint triggers automatic cleanup of all child agent identities and agents' user accounts. For step-by-step deletion and restore instructions, see [Delete and restore agent identity objects](howto-delete-agent-identity.md).

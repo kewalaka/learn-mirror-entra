@@ -47,7 +47,7 @@ When you see this error, find the status code on the error page:
 
 To find the error code, look at the text at the bottom-left corner of the error message under `Status Code`.
 
-![Screenshot that shows an example of a gateway time-out error.](media/application-proxy-sign-in-bad-gateway-timeout-error/connection-problem.png)
+![Screenshot that shows an example of a gateway time-out error.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-sign-in-bad-gateway-timeout-error/connection-problem.png)
 
 ## "Gateway time-out" errors
 
@@ -66,7 +66,7 @@ A *bad gateway* error indicates that the connector can't reach the back-end appl
 
 If you see a *forbidden* error, the user isn't assigned to the application. This error might be either in Microsoft Entra ID or on the back-end application.
 
-For more information about assigning users to the application in Azure, see the [Test the configuration](application-proxy-add-on-premises-application#test-the-application).
+For more information about assigning users to the application in Azure, see the [Test the configuration](application-proxy-add-on-premises-application.md#test-the-application).
 
 ## Check the application's internal URL
 
@@ -76,17 +76,17 @@ As a quick first step, double-check the internal URL by opening the application 
 
 Verify that the application is assigned to a working connector group.
 
-For more information, see [Tutorial: Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application).
+For more information, see [Tutorial: Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application.md).
 
 ## Check that all required ports are open
 
-Verify that all required ports are open. For required ports, see the open ports section of [Tutorial: Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application). If all the required ports are open, go to the next section.
+Verify that all required ports are open. For required ports, see the open ports section of [Tutorial: Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application.md). If all the required ports are open, go to the next section.
 
 ## Check for other connector errors
 
-Look for issues or errors with the connector itself. For more information about common errors, see [Application proxy troubleshooting](application-proxy-troubleshoot).
+Look for issues or errors with the connector itself. For more information about common errors, see [Application proxy troubleshooting](application-proxy-troubleshoot.md).
 
-Look directly at the connector logs to identify any errors. Many of the error messages share specific recommendations for fixes. To view the logs, view the [private network connectors](../../global-secure-access/concept-connectors).
+Look directly at the connector logs to identify any errors. Many of the error messages share specific recommendations for fixes. To view the logs, view the [private network connectors](../../global-secure-access/concept-connectors.md).
 
 ## Common solutions
 

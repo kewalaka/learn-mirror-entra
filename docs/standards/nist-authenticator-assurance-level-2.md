@@ -39,10 +39,10 @@ The National Institute of Standards and Technology (NIST) develops technical req
 
 Before starting authenticator assurance level 2 (AAL2), you can see the following resources:
 
-- [NIST overview](nist-overview): Understand AAL levels
-- [Authentication basics](nist-authentication-basics): Terminology and authentication types
-- [NIST authenticator types](nist-authenticator-types): Authenticator types
-- [NIST AALs](nist-about-authenticator-assurance-levels): AAL components and Microsoft Entra authentication methods
+- [NIST overview](nist-overview.md): Understand AAL levels
+- [Authentication basics](nist-authentication-basics.md): Terminology and authentication types
+- [NIST authenticator types](nist-authenticator-types.md): Authenticator types
+- [NIST AALs](nist-about-authenticator-assurance-levels.md): AAL components and Microsoft Entra authentication methods
 
 ## Permitted AAL2 authenticator types
 
@@ -60,13 +60,13 @@ The following table has authenticator types permitted for AAL2:
 | Password **OR** QR Code (PIN) **AND**- Single-factor software certificate - **OR**- Microsoft Entra joined with software TPM - **OR**- Microsoft Entra hybrid joined with software TPM - **OR**- Compliant mobile device | Yes^1^ | Memorized secret **AND** Single-factor crypto software |
 | Password **OR** QR Code (PIN) **AND**- Microsoft Entra joined with hardware TPM - **OR**- Microsoft Entra hybrid joined with hardware TPM | Yes^1^ | Memorized secret **AND**Single-factor crypto hardware |
 
-^1^[Protection from external phishing](memo-22-09-multi-factor-authentication#protection-from-external-phishing)
+^1^[Protection from external phishing](memo-22-09-multi-factor-authentication.md#protection-from-external-phishing)
 
 ### AAL2 recommendations
 
 For AAL2, use multi-factor cryptographic authenticator. This is phishing resistant, eliminates the greatest attack surface (the password), and offers users a streamlined method to authenticate.
 
-For guidance on selecting a passwordless authentication method, see [Plan a passwordless authentication deployment in Microsoft Entra ID](../identity/authentication/howto-authentication-passwordless-deployment). See also, [Windows Hello for Business deployment guide](/en-us/windows/security/identity-protection/hello-for-business/hello-deployment-guide)
+For guidance on selecting a passwordless authentication method, see [Plan a passwordless authentication deployment in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-deployment). See also, [Windows Hello for Business deployment guide](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-deployment-guide)
 
 ## FIPS 140 validation
 
@@ -78,7 +78,7 @@ Microsoft Entra ID uses the Windows FIPS 140 Level 1 overall validated cryptogra
 
 ### Authenticator requirements
 
-Government agency cryptographic authenticators are validated for FIPS 140 Level 1 overall. This requirement isn't for non-governmental agencies. The following Microsoft Entra authenticators meet the requirement when running on [Windows in a FIPS 140-approved mode](/en-us/windows/security/security-foundations/certification/fips-140-validation):
+Government agency cryptographic authenticators are validated for FIPS 140 Level 1 overall. This requirement isn't for non-governmental agencies. The following Microsoft Entra authenticators meet the requirement when running on [Windows in a FIPS 140-approved mode](https://learn.microsoft.com/en-us/windows/security/security-foundations/certification/fips-140-validation):
 
 - Password
 - Microsoft Entra joined with software or with hardware TPM
@@ -86,11 +86,11 @@ Government agency cryptographic authenticators are validated for FIPS 140 Level 
 - Windows Hello for Business with software or with hardware TPM
 - Certificate stored in software or hardware (smartcard/security key/TPM)
 
-For Microsoft Authenticator app (iOS/Android) FIPS 140 compliance information, See [FIPS 140 compliant for Microsoft Entra authentication](../identity/authentication/concept-authentication-authenticator-app#fips-140-compliant-for-microsoft-entra-authentication)
+For Microsoft Authenticator app (iOS/Android) FIPS 140 compliance information, See [FIPS 140 compliant for Microsoft Entra authentication](../identity/authentication/concept-authentication-authenticator-app.md#fips-140-compliant-for-microsoft-entra-authentication)
 
 For OATH hardware tokens and smartcards we recommend you consult with your provider for current FIPS validation status.
 
-FIDO 2 security key providers are in various stages of FIPS certification. We recommend you review the list of [supported FIDO 2 key vendors](../identity/authentication/concept-authentication-passkeys-fido2). Consult with your provider for current FIPS validation status.
+FIDO 2 security key providers are in various stages of FIPS certification. We recommend you review the list of [supported FIDO 2 key vendors](../identity/authentication/concept-authentication-passkeys-fido2.md). Consult with your provider for current FIPS validation status.
 
 Platform SSO for macOS is FIPS 140 compliant. We recommend referring to the [Apple Platform Certifications](https://support.apple.com/guide/certifications/apc3a7433eb89/web).
 
@@ -98,7 +98,7 @@ Platform SSO for macOS is FIPS 140 compliant. We recommend referring to the [App
 
 For AAL2, the NIST requirement is reauthentication every 12 hours, regardless of user activity. Reauthentication is required after a period of inactivity of 30 minutes or longer. Because the session secret is something you have, presenting something you know, or are, is required.
 
-To meet the requirement for reauthentication, regardless of user activity, Microsoft recommends configuring [user sign-in frequency](../identity/conditional-access/howto-conditional-access-session-lifetime) to 12 hours.
+To meet the requirement for reauthentication, regardless of user activity, Microsoft recommends configuring [user sign-in frequency](../identity/conditional-access/howto-conditional-access-session-lifetime.md) to 12 hours.
 
 With NIST you can use compensating controls to confirm subscriber presence:
 

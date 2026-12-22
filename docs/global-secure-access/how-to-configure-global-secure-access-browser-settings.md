@@ -40,17 +40,17 @@ Enable the traffic types for secure enterprise browser using the Entra admin cen
 
 ## Prerequisites
 
-- A tenant onboarded to Global Secure Access. See [Access Global Secure Access in the admin center](quickstart-access-admin-center).
+- A tenant onboarded to Global Secure Access. See [Access Global Secure Access in the admin center](quickstart-access-admin-center.md).
 - The **Global Secure Access Administrator** role to configure Global Secure Access.
 - The **Application Administrator** role to assign users to traffic forwarding profiles and to configure Private Access enterprise applications and connector groups.
-- Licenses for the Global Secure Access capabilities you plan to use. See [Global Secure Access licensing](overview-what-is-global-secure-access#licensing-overview).
-- The [Edge Administrator](../identity/role-based-access-control/permissions-reference#edge-administrator) role, the least-privileged role to configure and assign the Edge policy in the M365 admin center.
-- Access to the secure enterprise browser preview settings in the Microsoft 365 admin center requires either [Frontier enrollment](/en-us/microsoft-365/change-management/get-started-frontier#enroll-users-in-frontier) or the [secure enterprise browser settings preview URL](https://admin.cloud.microsoft/?flagOverrides=EnableEdgeGSA:true#/Edge/PolicyConfiguration/id/SecurityProtections), which includes the `EnableEdgeGSA:true` flag.
+- Licenses for the Global Secure Access capabilities you plan to use. See [Global Secure Access licensing](overview-what-is-global-secure-access.md#licensing-overview).
+- The [Edge Administrator](../identity/role-based-access-control/permissions-reference.md#edge-administrator) role, the least-privileged role to configure and assign the Edge policy in the M365 admin center.
+- Access to the secure enterprise browser preview settings in the Microsoft 365 admin center requires either [Frontier enrollment](https://learn.microsoft.com/en-us/microsoft-365/change-management/get-started-frontier#enroll-users-in-frontier) or the [secure enterprise browser settings preview URL](https://admin.cloud.microsoft/?flagOverrides=EnableEdgeGSA:true#/Edge/PolicyConfiguration/id/SecurityProtections), which includes the `EnableEdgeGSA:true` flag.
 - Microsoft Edge on a supported platform:
     - **Windows or macOS:** Version **157.0.4341.46** or newer.
     - **Android:** Version **159.0.4402.56** or newer.
 - Work accounts in your tenant for the employees who use the feature. Business-to-business (B2B) guest accounts aren't supported because users can't sign in to Edge with those accounts.
-- For Private Access, private web applications configured by fully qualified domain name (FQDN) and the associated private network connectors. See [Configure per-app access](how-to-configure-per-app-access).
+- For Private Access, private web applications configured by fully qualified domain name (FQDN) and the associated private network connectors. See [Configure per-app access](how-to-configure-per-app-access.md).
 
 Important
 
@@ -70,9 +70,9 @@ Global Secure Access calculates the user's traffic forwarding policy from traffi
 2. Go to **Global Secure Access** &gt; **Connect** &gt; **Traffic forwarding**.
 3. Configure the profiles for the traffic types you want to forward:
 
-    - For internet and Microsoft 365 browsing, configure the [Internet traffic profile](how-to-manage-internet-access-profile) and the [Microsoft traffic profile](how-to-manage-microsoft-profile).
-    - For private web applications, configure a [Private Access traffic forwarding profile](how-to-manage-private-access-profile) and the applications employees need.
-4. [Assign the profiles to the intended users](how-to-manage-users-groups-assignment). Confirm that the users who receive the Edge policy are included in the applicable Global Secure Access profile assignments.
+    - For internet and Microsoft 365 browsing, configure the [Internet traffic profile](how-to-manage-internet-access-profile.md) and the [Microsoft traffic profile](how-to-manage-microsoft-profile.md).
+    - For private web applications, configure a [Private Access traffic forwarding profile](how-to-manage-private-access-profile.md) and the applications employees need.
+4. [Assign the profiles to the intended users](how-to-manage-users-groups-assignment.md). Confirm that the users who receive the Edge policy are included in the applicable Global Secure Access profile assignments.
 
 The Edge policy enables the browser integration. It doesn't define a separate set of traffic forwarding rules.
 
@@ -87,7 +87,7 @@ Choose which traffic types Edge can forward to Global Secure Access. Internet Ac
     - **Internet Access with Microsoft Edge**. Select this option for both internet and Microsoft 365 traffic. There isn't a separate Microsoft 365 browser enablement option.
     - **Private Access with Microsoft Edge**. Select this option for private web applications.
 
-    [![Screenshot of Global Secure Access with Microsoft Edge enabled, with Internet Access and Private Access selected.](media/howto-secure-enterprise-browser/enable-browser-access.png)](media/howto-secure-enterprise-browser/enable-browser-access.png#lightbox)
+    [![Screenshot of Global Secure Access with Microsoft Edge enabled, with Internet Access and Private Access selected.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/howto-secure-enterprise-browser/enable-browser-access.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/howto-secure-enterprise-browser/enable-browser-access.png#lightbox)
 4. Configure the Edge policy in the M365 admin center.
 
 Enabling Internet Access for Edge also enables Microsoft 365 support in the browser configuration. Continue to manage the forwarding rules and user assignments for each traffic profile in Global Secure Access.
@@ -96,9 +96,9 @@ Enabling Internet Access for Edge also enables Microsoft 365 support in the brow
 
 Use the M365 admin center to enable the Edge integration for the users who need browser-based access. Global Secure Access portal enablement and the EMS policy are both required.
 
-Follow [Configure Global Secure Access policy in Microsoft Edge secure enterprise browser settings](how-to-configure-global-secure-access-edge-policy) to create and assign the cloud policy, set **Enable secure network access (preview)** to **Enabled**, and save your changes. For Android deployments, select **Android** as a target platform for the cloud policy. The Global Secure Access portal configuration is the same across supported platforms.
+Follow [Configure Global Secure Access policy in Microsoft Edge secure enterprise browser settings](how-to-configure-global-secure-access-edge-policy.md) to create and assign the cloud policy, set **Enable secure network access (preview)** to **Enabled**, and save your changes. For Android deployments, select **Android** as a target platform for the cloud policy. The Global Secure Access portal configuration is the same across supported platforms.
 
-Global Secure Access delivers Transport Layer Security (TLS) inspection certificate trust automatically to Edge. No separate manual certificate deployment to Edge is required for this integration. For Internet Access, configure the certificate and [TLS inspection policies](how-to-transport-layer-security) in Global Secure Access. Automatic trust delivery to Edge doesn't replace that service configuration or establish device-wide certificate trust.
+Global Secure Access delivers Transport Layer Security (TLS) inspection certificate trust automatically to Edge. No separate manual certificate deployment to Edge is required for this integration. For Internet Access, configure the certificate and [TLS inspection policies](how-to-transport-layer-security.md) in Global Secure Access. Automatic trust delivery to Edge doesn't replace that service configuration or establish device-wide certificate trust.
 
 ## Validate browser access
 
@@ -117,4 +117,4 @@ Test from an employee account included in both the Edge policy assignment and th
 
 The Microsoft Entra traffic profile isn't supported in this preview. Don't use compliant network checks or tenant restrictions v2 policies for Microsoft Entra ID to validate this integration. Private DNS is also unsupported.
 
-If access fails or traffic doesn't match your policy, use [Troubleshoot secure enterprise browser](troubleshoot-secure-enterprise-browser) to check assignments, effective Edge policies, and traffic logs.
+If access fails or traffic doesn't match your policy, use [Troubleshoot secure enterprise browser](troubleshoot-secure-enterprise-browser.md) to check assignments, effective Edge policies, and traffic logs.

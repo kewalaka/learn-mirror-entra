@@ -53,20 +53,20 @@ Before you install Microsoft Entra Connect, there are a few things that you need
 - You need a Microsoft Entra tenant. You get one with an [Azure free trial](https://azure.microsoft.com/pricing/free-trial/). You can use one of the following portals to manage Microsoft Entra Connect:
     - The [Microsoft Entra admin center](https://entra.microsoft.com).
     - The [Office portal](https://portal.office.com).
-- [Add and verify the domain](../../../fundamentals/add-custom-domain) you plan to use in Microsoft Entra ID. For example, if you plan to use contoso.com for your users, make sure this domain is verified and you're not using only the contoso.onmicrosoft.com default domain.
+- [Add and verify the domain](../../../fundamentals/add-custom-domain.md) you plan to use in Microsoft Entra ID. For example, if you plan to use contoso.com for your users, make sure this domain is verified and you're not using only the contoso.onmicrosoft.com default domain.
 - A Microsoft Entra tenant allows, by default, 50,000 objects. When you verify your domain, the limit increases to 300,000 objects. If you need even more objects in Microsoft Entra ID, open a support case to have the limit increased even further. If you need more than 500,000 objects, you need a license, such as Microsoft 365, Microsoft Entra ID P1 or P2, or Enterprise Mobility + Security.
 
 ### Prepare your on-premises data
 
 - Use [IdFix](https://github.com/Microsoft/idfix) to identify errors such as duplicates and formatting problems in your directory before you [synchronize to Microsoft Entra ID and Microsoft 365](https://support.office.com/article/Install-and-run-the-Office-365-IdFix-tool-f4bd2439-3e41-4169-99f6-3fabdfa326ac).
-- Review [optional sync features you can enable in Microsoft Entra ID](how-to-connect-syncservice-features), and evaluate which features you should enable.
+- Review [optional sync features you can enable in Microsoft Entra ID](how-to-connect-syncservice-features.md), and evaluate which features you should enable.
 
 ### On-premises Active Directory
 
-- The Active Directory schema version and forest functional level must be Windows Server 2003 or later. The domain controllers can run any version as long as the schema version and forest-level requirements are met. You might require [a paid support program](/en-us/lifecycle/policies/fixed#extended-support) if you require support for domain controllers running Windows Server 2016 or older.
+- The Active Directory schema version and forest functional level must be Windows Server 2003 or later. The domain controllers can run any version as long as the schema version and forest-level requirements are met. You might require [a paid support program](https://learn.microsoft.com/en-us/lifecycle/policies/fixed#extended-support) if you require support for domain controllers running Windows Server 2016 or older.
 - The domain controller used by Microsoft Entra ID must be writable. Using a read-only domain controller (RODC) *isn't supported*, and Microsoft Entra Connect doesn't follow any write redirects.
 - Using on-premises forests or domains by using "dotted" (name contains a period ".") NetBIOS names *isn't supported*.
-- We recommend that you [enable the Active Directory recycle bin](how-to-connect-sync-recycle-bin).
+- We recommend that you [enable the Active Directory recycle bin](how-to-connect-sync-recycle-bin.md).
 
 ### PowerShell execution policy
 
@@ -74,58 +74,58 @@ Microsoft Entra Connect runs signed PowerShell scripts as part of the installati
 
 The recommended execution policy during installation is "RemoteSigned".
 
-For more information on setting the PowerShell execution policy, see [Set-ExecutionPolicy](/en-us/powershell/module/microsoft.powershell.security/set-executionpolicy).
+For more information on setting the PowerShell execution policy, see [Set-ExecutionPolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/set-executionpolicy).
 
 ### Microsoft Entra Connect server
 
-The Microsoft Entra Connect server contains critical identity data. It's important that administrative access to this server is properly secured. Follow the guidelines in [Securing privileged access](/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access).
+The Microsoft Entra Connect server contains critical identity data. It's important that administrative access to this server is properly secured. Follow the guidelines in [Securing privileged access](https://learn.microsoft.com/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access).
 
-The Microsoft Entra Connect server must be treated as a Tier 0 component as documented in the [Active Directory administrative tier model](/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access-reference-material). We recommend hardening the Microsoft Entra Connect server as a Control Plane asset by following the guidance provided in [Secure Privileged Access](/en-us/security/compass/overview)
+The Microsoft Entra Connect server must be treated as a Tier 0 component as documented in the [Active Directory administrative tier model](https://learn.microsoft.com/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access-reference-material). We recommend hardening the Microsoft Entra Connect server as a Control Plane asset by following the guidance provided in [Secure Privileged Access](https://learn.microsoft.com/en-us/security/compass/overview)
 
-To read more about securing your Active Directory environment, see [Best practices for securing Active Directory](/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory).
+To read more about securing your Active Directory environment, see [Best practices for securing Active Directory](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/best-practices-for-securing-active-directory).
 
 #### Installation prerequisites
 
-Microsoft Entra Connect must be installed on a domain-joined server. We recommend using Windows Server 2025 or Windows Server 2022. You can also deploy Microsoft Entra Connect on older Windows Server versions that are in extended support; however, support for this configuration may require [a paid support program](/en-us/lifecycle/policies/fixed#extended-support).
+Microsoft Entra Connect must be installed on a domain-joined server. We recommend using Windows Server 2025 or Windows Server 2022. You can also deploy Microsoft Entra Connect on older Windows Server versions that are in extended support; however, support for this configuration may require [a paid support program](https://learn.microsoft.com/en-us/lifecycle/policies/fixed#extended-support).
 
 - The minimum .NET Framework version required is 4.6.2, and newer versions of .NET are also supported. The .NET version 4.8 and greater offers the best accessibility compliance.
 - Microsoft Entra Connect can't be installed on Small Business Server or Windows Server Essentials before 2019 (Windows Server Essentials 2019 is supported). The server must be using Windows Server standard or better.
 - The Microsoft Entra Connect server must have a full GUI installed. Installing Microsoft Entra Connect on Windows Server Core isn't supported.
 - The Microsoft Entra Connect server must not have PowerShell Transcription Group Policy enabled if you use the Microsoft Entra Connect wizard to manage Active Directory Federation Services (AD FS) configuration. You can enable PowerShell transcription if you use the Microsoft Entra Connect wizard to manage sync configuration.
 - If AD FS is being deployed:
-    - The servers where AD FS or Web Application Proxy are installed must be Windows Server 2012 R2 or later. Windows remote management must be enabled on these servers for remote installation. You might need [a paid support program](/en-us/lifecycle/policies/fixed#extended-support) if you require support for Windows Server 2016 and older.
-    - You must configure TLS/SSL certificates. For more information, see [Managing SSL/TLS protocols and cipher suites for AD FS](/en-us/windows-server/identity/ad-fs/operations/manage-ssl-protocols-in-ad-fs) and [Managing SSL certificates in AD FS](/en-us/windows-server/identity/ad-fs/operations/manage-ssl-certificates-ad-fs-wap).
+    - The servers where AD FS or Web Application Proxy are installed must be Windows Server 2012 R2 or later. Windows remote management must be enabled on these servers for remote installation. You might need [a paid support program](https://learn.microsoft.com/en-us/lifecycle/policies/fixed#extended-support) if you require support for Windows Server 2016 and older.
+    - You must configure TLS/SSL certificates. For more information, see [Managing SSL/TLS protocols and cipher suites for AD FS](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/manage-ssl-protocols-in-ad-fs) and [Managing SSL certificates in AD FS](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/manage-ssl-certificates-ad-fs-wap).
     - You must configure name resolution.
-    - You'll need either an account with the global administrator role or an account that has the [hybrid identity administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator) and the [domain name administrator](../../role-based-access-control/permissions-reference#domain-name-administrator) roles. The configurations related to federation require permissions that the [hybrid identity administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator) currently doesn't have but the [domain name administrator](../../role-based-access-control/permissions-reference#domain-name-administrator) role does. 
+    - You'll need either an account with the global administrator role or an account that has the [hybrid identity administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) and the [domain name administrator](../../role-based-access-control/permissions-reference.md#domain-name-administrator) roles. The configurations related to federation require permissions that the [hybrid identity administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) currently doesn't have but the [domain name administrator](../../role-based-access-control/permissions-reference.md#domain-name-administrator) role does. 
         Note
 
         For the installation and configuration of Microsoft Entra Connect, the global administrator or hybrid identity administrator role must be assigned directly to the user. These roles can't be granted through group membership
 - It isn't supported to break and analyze traffic between Microsoft Entra Connect and Microsoft Entra ID. Doing so could disrupt the service.
 - If your Hybrid Identity Administrators have MFA enabled, the URL `https://secure.aadcdn.microsoftonline-p.com`*must* be in the trusted sites list. You're prompted to add this site to the trusted sites list when you're prompted for an MFA challenge and it isn't yet added. You can use Internet Explorer to add it to your trusted sites.
-- If you plan to use Microsoft Entra Connect Health for syncing, you need to use a Global Administrator account to install Microsoft Entra Connect Sync. If you use a Hybrid Identity Administrator account, the agent is installed but in a disabled state. For more information, see [Microsoft Entra Connect Health agent installation](how-to-connect-health-agent-install).
+- If you plan to use Microsoft Entra Connect Health for syncing, you need to use a Global Administrator account to install Microsoft Entra Connect Sync. If you use a Hybrid Identity Administrator account, the agent is installed but in a disabled state. For more information, see [Microsoft Entra Connect Health agent installation](how-to-connect-health-agent-install.md).
 
 ### Harden your Microsoft Entra Connect server
 
 We recommend that you harden your Microsoft Entra Connect server to decrease the security attack surface for this critical component of your IT environment. Following these recommendations helps mitigate some security risks to your organization.
 
-- We recommend hardening the Microsoft Entra Connect server as a Control Plane (formerly Tier 0) asset by following the guidance provided in [Secure Privileged Access](/en-us/security/privileged-access-workstations/overview) and [Active Directory administrative tier model](/en-us/security/privileged-access-workstations/privileged-access-access-model).
+- We recommend hardening the Microsoft Entra Connect server as a Control Plane (formerly Tier 0) asset by following the guidance provided in [Secure Privileged Access](https://learn.microsoft.com/en-us/security/privileged-access-workstations/overview) and [Active Directory administrative tier model](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model).
 - Restrict administrative access to the Microsoft Entra Connect server to only domain administrators or other tightly controlled security groups.
-- Create a [dedicated account for all personnel with privileged access](/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access). Administrators shouldn't be browsing the web, checking their email, and doing day-to-day productivity tasks with highly privileged accounts.
-- Follow the guidance provided in [Securing privileged access](/en-us/security/privileged-access-workstations/overview).
-- Deny use of NTLM authentication with the Microsoft Entra Connect server. Here are some ways to do this: [Restricting NTLM on the Microsoft Entra Connect Server](/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-outgoing-ntlm-traffic-to-remote-servers) and [Restricting NTLM on a domain](/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain)
-- Ensure every machine has a unique local administrator password. For more information, see [Local Administrator Password Solution (Windows LAPS)](/en-us/windows-server/identity/laps/laps-overview) can configure unique random passwords on each workstation and server store them in Active Directory protected by an ACL. Only eligible authorized users can read or request the reset of these local administrator account passwords. Additional guidance for operating an environment with Windows LAPS and privileged access workstations (PAWs) can be found in [Operational standards based on clean source principle](/en-us/security/privileged-access-workstations/privileged-access-access-model#operational-standards-based-on-clean-source-principle).
+- Create a [dedicated account for all personnel with privileged access](https://learn.microsoft.com/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access). Administrators shouldn't be browsing the web, checking their email, and doing day-to-day productivity tasks with highly privileged accounts.
+- Follow the guidance provided in [Securing privileged access](https://learn.microsoft.com/en-us/security/privileged-access-workstations/overview).
+- Deny use of NTLM authentication with the Microsoft Entra Connect server. Here are some ways to do this: [Restricting NTLM on the Microsoft Entra Connect Server](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-outgoing-ntlm-traffic-to-remote-servers) and [Restricting NTLM on a domain](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain)
+- Ensure every machine has a unique local administrator password. For more information, see [Local Administrator Password Solution (Windows LAPS)](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview) can configure unique random passwords on each workstation and server store them in Active Directory protected by an ACL. Only eligible authorized users can read or request the reset of these local administrator account passwords. Additional guidance for operating an environment with Windows LAPS and privileged access workstations (PAWs) can be found in [Operational standards based on clean source principle](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model#operational-standards-based-on-clean-source-principle).
 - Implement dedicated [privileged access workstations](https://4sysops.com/archives/understand-the-microsoft-privileged-access-workstation-paw-security-model/) for all personnel with privileged access to your organization's information systems.
-- Follow these [additional guidelines](/en-us/windows-server/identity/ad-ds/plan/security-best-practices/reducing-the-active-directory-attack-surface) to reduce the attack surface of your Active Directory environment.
-- Follow the [Monitor changes to federation configuration](how-to-connect-monitor-federation-changes) to set up alerts to monitor changes to the trust established between your Idp and Microsoft Entra ID.
+- Follow these [additional guidelines](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/reducing-the-active-directory-attack-surface) to reduce the attack surface of your Active Directory environment.
+- Follow the [Monitor changes to federation configuration](how-to-connect-monitor-federation-changes.md) to set up alerts to monitor changes to the trust established between your Idp and Microsoft Entra ID.
 - Enable Multifactor Authentication (MFA) for all users that have privileged access in Microsoft Entra ID or in AD. One security issue with using Microsoft Entra Connect is that if an attacker can get control over the Microsoft Entra Connect server they can manipulate users in Microsoft Entra ID. To prevent an attacker from using these capabilities to take over Microsoft Entra accounts, MFA offers protections so that even if an attacker manages to, such as reset a user's password using Microsoft Entra Connect they still can't bypass the second factor.
-- Disable Soft Matching on your tenant. Soft Matching is a great feature to help transferring source of authority for existing cloud managed objects to Microsoft Entra Connect, but it comes with certain security risks. If you don't require it, you should [disable Soft Matching](how-to-connect-syncservice-features#blocksoftmatch).
-- Disable Hard Match Takeover. Hard match takeover allows Microsoft Entra Connect to take control of a cloud managed object and changing the source of authority for the object to Active Directory. Once the source of authority of an object is taken over by Microsoft Entra Connect, changes made to the Active Directory object linked to the Microsoft Entra object overwrites the original Microsoft Entra data, including the password hash, if Password Hash Sync is enabled. An attacker could use this capability to take over control of cloud managed objects. To mitigate this risk, [disable hard match takeover](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectoryonpremisesynchronization).
+- Disable Soft Matching on your tenant. Soft Matching is a great feature to help transferring source of authority for existing cloud managed objects to Microsoft Entra Connect, but it comes with certain security risks. If you don't require it, you should [disable Soft Matching](how-to-connect-syncservice-features.md#blocksoftmatch).
+- Disable Hard Match Takeover. Hard match takeover allows Microsoft Entra Connect to take control of a cloud managed object and changing the source of authority for the object to Active Directory. Once the source of authority of an object is taken over by Microsoft Entra Connect, changes made to the Active Directory object linked to the Microsoft Entra object overwrites the original Microsoft Entra data, including the password hash, if Password Hash Sync is enabled. An attacker could use this capability to take over control of cloud managed objects. To mitigate this risk, [disable hard match takeover](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectoryonpremisesynchronization).
 
 ### SQL Server used by Microsoft Entra Connect
 
-- Microsoft Entra Connect requires a SQL Server database to store identity data. By default, a SQL Server 2019 Express LocalDB (a light version of SQL Server Express) is installed. SQL Server Express has a 10-GB size limit that enables you to manage approximately 100,000 objects. If you need to manage a higher volume of directory objects, point the installation wizard to a different installation of SQL Server. The type of SQL Server installation can impact the [performance of Microsoft Entra Connect](plan-connect-performance-factors#sql-database-factors).
+- Microsoft Entra Connect requires a SQL Server database to store identity data. By default, a SQL Server 2019 Express LocalDB (a light version of SQL Server Express) is installed. SQL Server Express has a 10-GB size limit that enables you to manage approximately 100,000 objects. If you need to manage a higher volume of directory objects, point the installation wizard to a different installation of SQL Server. The type of SQL Server installation can impact the [performance of Microsoft Entra Connect](plan-connect-performance-factors.md#sql-database-factors).
 - If you use a different installation of SQL Server, these requirements apply:
-    - Microsoft Entra Connect supports mainstream supported SQL Server versions running on Windows up to SQL Server 2022. Refer to the [SQL Server lifecycle article](/en-us/lifecycle/products/?products=sql-server) to verify the support status of your SQL Server version. SQL Server 2012 and SQL Server 2016 are no longer supported. Azure SQL Database *isn't supported*as a database. This includes both Azure SQL Database and Azure SQL Managed Instance.
+    - Microsoft Entra Connect supports mainstream supported SQL Server versions running on Windows up to SQL Server 2022. Refer to the [SQL Server lifecycle article](https://learn.microsoft.com/en-us/lifecycle/products/?products=sql-server) to verify the support status of your SQL Server version. SQL Server 2012 and SQL Server 2016 are no longer supported. Azure SQL Database *isn't supported*as a database. This includes both Azure SQL Database and Azure SQL Managed Instance.
         - You must use a case-insensitive SQL collation. These collations are identified with a \_CI\_ in their name. Using a case-sensitive collation identified by \_CS\_ in their name *isn't supported*.
         - You can have only one sync engine per SQL instance. Sharing a SQL instance with MIM Sync, DirSync, or Azure AD Sync *isn't supported*.
         - Maintain ODBC Driver for SQL Server version 17 and OLE DB Driver for SQL Server version 18 that are bundled with Microsoft Entra Connect. Upgrading ODBC/OLE DB drivers' major or minor versions isn't supported. Microsoft Entra Connect product group team includes new ODBC/OLE DB drivers as these become available and have a requirement to be updated.
@@ -133,24 +133,24 @@ We recommend that you harden your Microsoft Entra Connect server to decrease the
 
 Note
 
-If you're installing SQL on the same server as Microsoft Entra Connect, we recommend configuring SQL to limit the maximum memory that it can use from the system. Follow [SQL best practices](/en-us/sql/database-engine/configure-windows/server-memory-server-configuration-options?view=sql-server-ver16&amp;preserve-view=true#recommendations) for memory configuration.
+If you're installing SQL on the same server as Microsoft Entra Connect, we recommend configuring SQL to limit the maximum memory that it can use from the system. Follow [SQL best practices](https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/server-memory-server-configuration-options?view=sql-server-ver16&preserve-view=true#recommendations) for memory configuration.
 
 ### Accounts
 
 - You must have a Microsoft Entra Global Administrator account or Hybrid Identity Administrator account for the Microsoft Entra tenant you want to integrate with. This account must be a *school or organization account* and can't be a *Microsoft account*.
-- If you're configuring federation with AD FS or PingFederate you'll need either an account with the global administrator role or an account that has the [hybrid identity administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator) and the [domain name administrator](../../role-based-access-control/permissions-reference#domain-name-administrator) roles. The configurations related to federation require permissions that the [hybrid identity administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator) currently doesn't have but the [domain name administrator](../../role-based-access-control/permissions-reference#domain-name-administrator) role does.
-- If you use [express settings](reference-connect-accounts-permissions#express-settings-installation) or upgrade from DirSync, you must have an Enterprise Administrator account for your on-premises Active Directory.
-- If you use the custom settings installation path, you have more options. For more information, see [Custom installation settings](reference-connect-accounts-permissions#custom-installation-settings).
+- If you're configuring federation with AD FS or PingFederate you'll need either an account with the global administrator role or an account that has the [hybrid identity administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) and the [domain name administrator](../../role-based-access-control/permissions-reference.md#domain-name-administrator) roles. The configurations related to federation require permissions that the [hybrid identity administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) currently doesn't have but the [domain name administrator](../../role-based-access-control/permissions-reference.md#domain-name-administrator) role does.
+- If you use [express settings](reference-connect-accounts-permissions.md#express-settings-installation) or upgrade from DirSync, you must have an Enterprise Administrator account for your on-premises Active Directory.
+- If you use the custom settings installation path, you have more options. For more information, see [Custom installation settings](reference-connect-accounts-permissions.md#custom-installation-settings).
 
 ### Connectivity
 
 - The Microsoft Entra Connect server needs DNS resolution for both intranet and internet. The DNS server must be able to resolve names both to your on-premises Active Directory and the Microsoft Entra endpoints.
 - Microsoft Entra Connect requires network connectivity to all configured domains
 - Microsoft Entra Connect requires network connectivity to the root domain of all configured forest
-- If you have firewalls on your intranet and you need to open ports between the Microsoft Entra Connect servers and your domain controllers, see [Microsoft Entra Connect ports](reference-connect-ports) for more information.
-- If your proxy or firewall limit which URLs can be accessed, the URLs documented in [Office 365 URLs and IP address ranges](https://support.office.com/article/Office-365-URLs-and-IP-address-ranges-8548a211-3fe7-47cb-abb1-355ea5aa88a2) must be opened. Also see [Safelist the Microsoft Entra admin center URLs on your firewall or proxy server](/en-us/azure/azure-portal/azure-portal-safelist-urls).
+- If you have firewalls on your intranet and you need to open ports between the Microsoft Entra Connect servers and your domain controllers, see [Microsoft Entra Connect ports](reference-connect-ports.md) for more information.
+- If your proxy or firewall limit which URLs can be accessed, the URLs documented in [Office 365 URLs and IP address ranges](https://support.office.com/article/Office-365-URLs-and-IP-address-ranges-8548a211-3fe7-47cb-abb1-355ea5aa88a2) must be opened. Also see [Safelist the Microsoft Entra admin center URLs on your firewall or proxy server](https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-safelist-urls).
 
-    - If you're using the Microsoft cloud in Germany or the Microsoft Azure Government cloud, see [Microsoft Entra Connect Sync service instances considerations](reference-connect-instances) for URLs.
+    - If you're using the Microsoft cloud in Germany or the Microsoft Azure Government cloud, see [Microsoft Entra Connect Sync service instances considerations](reference-connect-instances.md) for URLs.
 - Microsoft Entra Connect (version 1.1.614.0 and after) by default uses TLS 1.2 for encrypting communication between the sync engine and Microsoft Entra ID. If TLS 1.2 isn't available on the underlying operating system, Microsoft Entra Connect incrementally falls back to older protocols (TLS 1.1 and TLS 1.0). From Microsoft Entra Connect version 2.0 onwards. TLS 1.0 and 1.1 are no longer supported and installation fails if TLS 1.2 isn't enabled.
 - If you're using an outbound proxy for connecting to the internet, the following setting in the **C:\Windows\Microsoft.NET\Framework64\v4.0.30319\Config\machine.config** file must be added for the installation wizard and Microsoft Entra Connect Sync to be able to connect to the internet and Microsoft Entra ID. This text must be entered at the bottom of the file. In this code, *&lt;PROXYADDRESS&gt;* represents the actual proxy IP address or host name.
 
@@ -165,7 +165,7 @@ If you're installing SQL on the same server as Microsoft Entra Connect, we recom
             </defaultProxy>
         </system.net>
     ```
-- If your proxy server requires authentication, the [service account](reference-connect-accounts-permissions#adsync-service-account) must be located in the domain. Use the customized settings installation path to specify a [custom service account](how-to-connect-install-custom#install-required-components). You also need a different change to machine.config. With this change in machine.config, the installation wizard and sync engine respond to authentication requests from the proxy server. In all installation wizard pages, excluding the **Configure** page, the signed-in user's credentials are used. On the **Configure** page at the end of the installation wizard, the context is switched to the [service account](reference-connect-accounts-permissions#adsync-service-account) that you created. The machine.config section should look like this:
+- If your proxy server requires authentication, the [service account](reference-connect-accounts-permissions.md#adsync-service-account) must be located in the domain. Use the customized settings installation path to specify a [custom service account](how-to-connect-install-custom.md#install-required-components). You also need a different change to machine.config. With this change in machine.config, the installation wizard and sync engine respond to authentication requests from the proxy server. In all installation wizard pages, excluding the **Configure** page, the signed-in user's credentials are used. On the **Configure** page at the end of the installation wizard, the context is switched to the [service account](reference-connect-accounts-permissions.md#adsync-service-account) that you created. The machine.config section should look like this:
 
     ```
         <system.net>
@@ -181,7 +181,7 @@ If you're installing SQL on the same server as Microsoft Entra Connect, we recom
 - If the proxy configuration is being done in an existing setup, the **Microsoft Entra ID Sync service** needs to be restarted once for the Microsoft Entra Connect to read the proxy configuration and update the behavior.
 - When Microsoft Entra Connect sends a web request to Microsoft Entra ID as part of directory synchronization, Microsoft Entra ID can take up to 5 minutes to respond. It's common for proxy servers to have connection idle time-out configuration. Ensure the configuration is set to at least 6 minutes or more.
 
-For more information, see MSDN about the [default proxy element](/en-us/dotnet/framework/configure-apps/file-schema/network/defaultproxy-element-network-settings). For more information when you have problems with connectivity, see [Troubleshoot connectivity problems](tshoot-connect-connectivity).
+For more information, see MSDN about the [default proxy element](https://learn.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/network/defaultproxy-element-network-settings). For more information when you have problems with connectivity, see [Troubleshoot connectivity problems](tshoot-connect-connectivity.md).
 
 ### Other
 
@@ -195,9 +195,9 @@ Microsoft Entra Connect depends on Microsoft PowerShell 5.0 and .NET Framework 4
 
 ### Enable TLS 1.2 for Microsoft Entra Connect
 
-1. If you want to enable TLS 1.2 between the sync engine server and a remote SQL Server, make sure you have the required versions installed for [TLS 1.2 support for Microsoft SQL Server](/en-us/troubleshoot/sql/database-engine/connect/tls-1-2-support-microsoft-sql-server).
+1. If you want to enable TLS 1.2 between the sync engine server and a remote SQL Server, make sure you have the required versions installed for [TLS 1.2 support for Microsoft SQL Server](https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/tls-1-2-support-microsoft-sql-server).
 
-For more information, see [how to enable TLS 1.2](/en-us/mem/configmgr/core/plan-design/security/enable-tls-1-2-server)
+For more information, see [how to enable TLS 1.2](https://learn.microsoft.com/en-us/mem/configmgr/core/plan-design/security/enable-tls-1-2-server)
 
 ### DCOM prerequisites on the synchronization server
 
@@ -207,15 +207,15 @@ During the installation of the synchronization service, Microsoft Entra Connect 
 
 Under this registry key, Microsoft Entra Connect checks to see if the following values are present and uncorrupted:
 
-- [MachineAccessRestriction](/en-us/windows/win32/com/machineaccessrestriction)
-- [MachineLaunchRestriction](/en-us/windows/win32/com/machinelaunchrestriction)
-- [DefaultLaunchPermission](/en-us/windows/win32/com/defaultlaunchpermission)
+- [MachineAccessRestriction](https://learn.microsoft.com/en-us/windows/win32/com/machineaccessrestriction)
+- [MachineLaunchRestriction](https://learn.microsoft.com/en-us/windows/win32/com/machinelaunchrestriction)
+- [DefaultLaunchPermission](https://learn.microsoft.com/en-us/windows/win32/com/defaultlaunchpermission)
 
 ## Prerequisites for federation installation and configuration
 
 Important
 
-Please note that if you are configuring federation with AD FS or PingFederate you will need either an account with the global administrator role or an account that has the [hybrid identity administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator) and [domain name administrator](../../role-based-access-control/permissions-reference#domain-name-administrator) roles. The configurations related to federation require permissions that the [hybrid identity administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator) currently doesn't have but the [domain name administrator](../../role-based-access-control/permissions-reference#domain-name-administrator) role does.
+Please note that if you are configuring federation with AD FS or PingFederate you will need either an account with the global administrator role or an account that has the [hybrid identity administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) and [domain name administrator](../../role-based-access-control/permissions-reference.md#domain-name-administrator) roles. The configurations related to federation require permissions that the [hybrid identity administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) currently doesn't have but the [domain name administrator](../../role-based-access-control/permissions-reference.md#domain-name-administrator) role does.
 
 ### Windows Remote Management
 

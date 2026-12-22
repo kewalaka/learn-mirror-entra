@@ -43,7 +43,7 @@ For information about where Microsoft Entra ID and other Microsoft services' dat
 
 From February 26, 2020, Microsoft began storing Microsoft Entra ID's Customer Data for new tenants with an Australian or New Zealand billing address within the Australian datacenters.
 
-Additionally, certain Microsoft Entra features don't yet support storage of Customer Data in Australia. Go to the [Microsoft global datacenters map](https://datacenters.microsoft.com/globe/explore) for information specific to your region. For example, Microsoft Entra multifactor authentication stores Customer Data in the US and processes it globally. For more information, see [Data residency and customer data for Microsoft Entra multifactor authentication](../identity/authentication/concept-mfa-data-residency).
+Additionally, certain Microsoft Entra features don't yet support storage of Customer Data in Australia. Go to the [Microsoft global datacenters map](https://datacenters.microsoft.com/globe/explore) for information specific to your region. For example, Microsoft Entra multifactor authentication stores Customer Data in the US and processes it globally. For more information, see [Data residency and customer data for Microsoft Entra multifactor authentication](../identity/authentication/concept-mfa-data-residency.md).
 
 Note
 
@@ -51,4 +51,4 @@ Microsoft products, services, and third-party applications that integrate with M
 
 ## Azure role-based access control (Azure RBAC)
 
-Role definitions, role assignments, and deny assignments are stored globally to ensure that you have access to your resources regardless of the region where you created the resource. For more information, see [What is Azure role-based access control (RBAC)?](/en-us/azure/role-based-access-control/overview#where-is-azure-rbac-data-stored).
+Role definitions, role assignments, and deny assignments are stored globally to ensure that you have access to your resources regardless of the region where you created the resource. For more information, see [What is Azure role-based access control (RBAC)?](https://learn.microsoft.com/en-us/azure/role-based-access-control/overview#where-is-azure-rbac-data-stored).

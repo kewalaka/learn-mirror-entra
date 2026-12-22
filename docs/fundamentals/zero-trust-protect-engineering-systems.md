@@ -42,11 +42,11 @@ These recommendations focus on ensuring least privilege access to your organizat
 
 ### Emergency access accounts are configured appropriately
 
-Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out.
+Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out.
 
 **Remediation action**
 
-- Create accounts following the [emergency access account recommendations](/en-us/entra/identity/role-based-access-control/security-emergency-access).
+- Create accounts following the [emergency access account recommendations](../identity/role-based-access-control/security-emergency-access.md).
 
 ### Global Administrator role activation triggers an approval workflow
 
@@ -60,8 +60,8 @@ The Global Administrator role provides access to administrative features in Micr
 
 **Remediation action**
 
-- [Configure role settings to require approval for Global Administrator activation](/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings)
-- [Set up approval workflow for privileged roles](/en-us/entra/id-governance/privileged-identity-management/pim-approval-workflow)
+- [Configure role settings to require approval for Global Administrator activation](../id-governance/privileged-identity-management/pim-how-to-change-default-settings.md)
+- [Set up approval workflow for privileged roles](../id-governance/privileged-identity-management/pim-approval-workflow.md)
 
 ### Global Administrators don't have standing access to Azure subscriptions
 
@@ -69,10 +69,10 @@ Global Administrators with persistent access to Azure subscriptions expand the a
 
 **Remediation action**
 
-- [Get started with a phishing-resistant passwordless authentication deployment](/en-us/entra/identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication)
-- [Ensure that privileged accounts register and use phishing resistant methods](/en-us/entra/identity/authentication/concept-authentication-strengths#authentication-strengths.md)
-- [Deploy Conditional Access policy to target privileged accounts and require phishing resistant credentials using authentication strengths](/en-us/entra/identity/conditional-access/policy-admin-phish-resistant-mfa)
-- [Monitor authentication method activity](/en-us/entra/identity/monitoring-health/concept-usage-insights-report#authentication-methods-activity.md)
+- [Get started with a phishing-resistant passwordless authentication deployment](../identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication.md)
+- [Ensure that privileged accounts register and use phishing resistant methods](../identity/authentication/concept-authentication-strengths.md#authentication-strengths.md)
+- [Deploy Conditional Access policy to target privileged accounts and require phishing resistant credentials using authentication strengths](../identity/conditional-access/policy-admin-phish-resistant-mfa.md)
+- [Monitor authentication method activity](../identity/monitoring-health/concept-usage-insights-report.md#authentication-methods-activity.md)
 
 ### Creating new applications and service principals is restricted to privileged users
 
@@ -84,7 +84,7 @@ Attackers can use service principals to blend in with legitimate system processe
 
 **Remediation action**
 
-- [Block nonprivileged users from creating apps](/en-us/entra/identity/role-based-access-control/delegate-app-roles)
+- [Block nonprivileged users from creating apps](../identity/role-based-access-control/delegate-app-roles.md)
 
 ### Inactive applications don't have highly privileged Microsoft Graph API permissions
 
@@ -92,9 +92,9 @@ Attackers might exploit valid but inactive applications that still have elevated
 
 **Remediation action**
 
-- [Disable privileged service principals](/en-us/graph/api/serviceprincipal-update)
+- [Disable privileged service principals](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-update)
 - Investigate if the application has legitimate use cases
-- [If service principal doesn't have legitimate use cases, delete it](/en-us/graph/api/serviceprincipal-delete)
+- [If service principal doesn't have legitimate use cases, delete it](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-delete)
 
 ### Inactive applications don't have highly privileged built-in roles
 
@@ -102,9 +102,9 @@ Attackers might exploit valid but inactive applications that still have elevated
 
 **Remediation action**
 
-- [Disable inactive privileged service principals](/en-us/graph/api/serviceprincipal-update)
-- Investigate if the application has legitimate use cases. If so, [analyze if a OAuth2 permission is a better fit](/en-us/entra/identity-platform/v2-app-types)
-- [If service principal doesn't have legitimate use cases, delete it](/en-us/graph/api/serviceprincipal-delete)
+- [Disable inactive privileged service principals](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-update)
+- Investigate if the application has legitimate use cases. If so, [analyze if a OAuth2 permission is a better fit](../identity-platform/v2-app-types.md)
+- [If service principal doesn't have legitimate use cases, delete it](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-delete)
 
 ### App registrations use safe redirect URIs
 
@@ -114,7 +114,7 @@ Without strict validation of redirect URIs, attackers can bypass security contro
 
 **Remediation action**
 
-- [Check the redirect URIs for your application registrations.](/en-us/entra/identity-platform/reply-url) Make sure the redirect URIs don't have \*.azurewebsites.net, wildcards, or URL shorteners.
+- [Check the redirect URIs for your application registrations.](../identity-platform/reply-url.md) Make sure the redirect URIs don't have \*.azurewebsites.net, wildcards, or URL shorteners.
 
 ### Service principals use safe redirect URIs
 
@@ -124,7 +124,7 @@ Without strict validation of redirect URIs, attackers can bypass security contro
 
 **Remediation action**
 
-- [Check the redirect URIs for your application registrations.](/en-us/entra/identity-platform/reply-url) Make sure the redirect URIs don't have localhost, \*.azurewebsites.net, wildcards, or URL shorteners.
+- [Check the redirect URIs for your application registrations.](../identity-platform/reply-url.md) Make sure the redirect URIs don't have localhost, \*.azurewebsites.net, wildcards, or URL shorteners.
 
 ### App registrations must not have dangling or abandoned domain redirect URIs
 
@@ -132,7 +132,7 @@ Unmaintained or orphaned redirect URIs in app registrations create significant s
 
 **Remediation action**
 
-- [Redirect URI (reply URL) outline and restrictions](/en-us/entra/identity-platform/reply-url)
+- [Redirect URI (reply URL) outline and restrictions](../identity-platform/reply-url.md)
 
 ### Resource-specific consent is restricted
 
@@ -142,7 +142,7 @@ If you let group owners consent to applications in Microsoft Entra ID, you creat
 
 Set your organization's Resource-Specific Consent (RSC) configuration to `EnabledForPreApprovedAppsOnly` and create preapproval policies for each app that requires RSC permissions. Don't use the default `ManagedByMicrosoft` state.
 
-- [Enable RSC for a specific set of apps only](/en-us/microsoftteams/platform/graph-api/rsc/preapproval-instruction-docs#enable-rsc-for-a-specific-set-of-apps-only)
+- [Enable RSC for a specific set of apps only](https://learn.microsoft.com/en-us/microsoftteams/platform/graph-api/rsc/preapproval-instruction-docs#enable-rsc-for-a-specific-set-of-apps-only)
 
 ### Workload Identities are not assigned privileged roles
 
@@ -150,9 +150,9 @@ If administrators assign privileged roles to workload identities, such as servic
 
 **Remediation action**
 
-- [Review and remove privileged roles assignments](/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles#update-or-remove-an-existing-role-assignment).
-- [Follow the best practices for workload identities](/en-us/entra/workload-id/workload-identities-overview#key-scenarios).
-- [Learn about privileged roles and permissions in Microsoft Entra ID](/en-us/entra/identity/role-based-access-control/privileged-roles-permissions)
+- [Review and remove privileged roles assignments](../id-governance/privileged-identity-management/pim-resource-roles-assign-roles.md#update-or-remove-an-existing-role-assignment).
+- [Follow the best practices for workload identities](../workload-id/workload-identities-overview.md#key-scenarios).
+- [Learn about privileged roles and permissions in Microsoft Entra ID](../identity/role-based-access-control/privileged-roles-permissions.md)
 
 ### Enterprise applications must require explicit assignment or scoped provisioning
 
@@ -162,9 +162,9 @@ While an application with open assignment but proper provisioning scoping (such 
 
 **Remediation action**
 
-- Evaluate business requirements to determine appropriate access control method. [Restrict a Microsoft Entra app to a set of users](/en-us/entra/identity-platform/howto-restrict-your-app-to-a-set-of-users).
-- Configure enterprise applications to require assignment for sensitive applications. [Learn about the "Assignment required" enterprise application property](/en-us/entra/identity/enterprise-apps/application-properties#assignment-required).
-- Implement scoped provisioning based on groups, departments, or attributes. [Create scoping filters](/en-us/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts#create-scoping-filters).
+- Evaluate business requirements to determine appropriate access control method. [Restrict a Microsoft Entra app to a set of users](../identity-platform/howto-restrict-your-app-to-a-set-of-users.md).
+- Configure enterprise applications to require assignment for sensitive applications. [Learn about the "Assignment required" enterprise application property](../identity/enterprise-apps/application-properties.md#assignment-required).
+- Implement scoped provisioning based on groups, departments, or attributes. [Create scoping filters](../identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md#create-scoping-filters).
 
 ### Enterprise applications have owners
 
@@ -176,7 +176,7 @@ Assigning owners enables effective application lifecycle management and ensures 
 
 **Remediation action**
 
-- [Assign enterprise application owners](/en-us/entra/identity/enterprise-apps/assign-app-owners)
+- [Assign enterprise application owners](../identity/enterprise-apps/assign-app-owners.md)
 
 ### Limit the maximum number of devices per user to 10
 
@@ -184,7 +184,7 @@ Controlling device proliferation is important. Set a reasonable limit on the num
 
 **Remediation action**
 
-- Learn how to [limit the maximum number of devices per user](/en-us/entra/identity/devices/manage-device-identities#configure-device-settings).
+- Learn how to [limit the maximum number of devices per user](../identity/devices/manage-device-identities.md#configure-device-settings).
 
 ### Conditional Access policies for Privileged Access Workstations are configured
 
@@ -194,6 +194,6 @@ If this check passes, your tenant has a Conditional Access policy that restricts
 
 **Remediation action**
 
-- [Deploy a privileged access workstation solution](/en-us/security/privileged-access-workstations/privileged-access-deployment)
+- [Deploy a privileged access workstation solution](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-deployment)
     - Provides guidance for configuring the Conditional Access and Intune device configuration and compliance policies.
-- [Configure device filters in Conditional Access to restrict privileged access](/en-us/entra/identity/conditional-access/concept-condition-filters-for-devices)
+- [Configure device filters in Conditional Access to restrict privileged access](../identity/conditional-access/concept-condition-filters-for-devices.md)

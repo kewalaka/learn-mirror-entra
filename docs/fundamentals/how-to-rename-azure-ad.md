@@ -42,7 +42,7 @@ This article provides best practices and support for customers and organizations
 
 ## Prerequisites
 
-Before changing instances of Azure AD to Microsoft Entra ID in your documentation or content, familiarize yourself with the guidance in the [New name for Azure AD](new-name) article to:
+Before changing instances of Azure AD to Microsoft Entra ID in your documentation or content, familiarize yourself with the guidance in the [New name for Azure AD](new-name.md) article to:
 
 - Understand the product name and why we made the change
 
@@ -59,13 +59,13 @@ Audit your experiences to find references to Azure AD and its icons.
 1. **Scan your content** to identify references to Azure AD and its synonyms. Compile a detailed list of all instances.
 
     - Search for the following terms: `Azure Active Directory (Azure AD)`, `Azure Active Directory`, `Azure AD`, `AAD`
-    - Search for graphics with the Azure AD icon (![Azure AD product icon](media/new-name/azure-ad-icon-1.png)![Alternative Azure AD product icon](media/new-name/azure-ad-icon-2.png)) to replace with the Microsoft Entra ID icon (![Microsoft Entra ID product icon](media/new-name/microsoft-entra-id-icon.png))
+    - Search for graphics with the Azure AD icon (![Azure AD product icon](https://learn.microsoft.com/en-us/entra/fundamentals/media/new-name/azure-ad-icon-1.png)![Alternative Azure AD product icon](https://learn.microsoft.com/en-us/entra/fundamentals/media/new-name/azure-ad-icon-2.png)) to replace with the Microsoft Entra ID icon (![Microsoft Entra ID product icon](https://learn.microsoft.com/en-us/entra/fundamentals/media/new-name/microsoft-entra-id-icon.png))
 
-    You can download the Microsoft Entra ID icon here: [Microsoft Entra architecture icons](../architecture/architecture-icons)
+    You can download the Microsoft Entra ID icon here: [Microsoft Entra architecture icons](../architecture/architecture-icons.md)
 2. **Identify exceptions in your list.**
 
     - Don't make breaking changes.
-    - Review the [What names aren't changing?](new-name#what-names-arent-changing) section in the naming guidance and note which Azure AD terminology isn't changing.
+    - Review the [What names aren't changing?](new-name.md#what-names-arent-changing) section in the naming guidance and note which Azure AD terminology isn't changing.
     - Don't change instances of `Active Directory`. Only `Azure Active Directory` is being renamed, not `Active Directory`, which is the shortened name of a different product, Windows Server Active Directory.
 3. **Evaluate and prioritize based on future usage**. Consider which content needs to be updated based on whether it's user-facing or has broad visibility within your organization, audience, or customer base. You may decide that some code or content doesn't need to be updated if it has limited exposure to your end-users.
 
@@ -97,7 +97,7 @@ Use the following criteria to determine what change(s) you need to make to insta
 5. If `Azure Active Directory (Azure AD)`, `Azure Active Directory`, `Azure AD`, or `AAD` is followed by an adjective or noun not in the previous steps, then replace with `Microsoft Entra` because it's a feature name. For example, `Azure AD Conditional Access` becomes `Microsoft Entra Conditional Access`, while `Azure AD tenant` becomes `Microsoft Entra tenant`.
 6. Otherwise, replace `Azure Active Directory (Azure AD)`, `Azure Active Directory`, `Azure AD`, or `AAD` with `Microsoft Entra ID`.
 
-    See the section [Glossary of updated terminology](new-name#glossary-of-updated-terminology) to further refine your custom logic.
+    See the section [Glossary of updated terminology](new-name.md#glossary-of-updated-terminology) to further refine your custom logic.
 
 ## Update graphics and icons
 
@@ -117,9 +117,9 @@ To help your customers with the transition, we recommend adding a note to your u
 You can use following PowerShell script as a baseline to rename Azure AD references in your documentation or content. This code sample:
 
 - Scans `.resx` files within a specified folder and all nested folders.
-- Edits files by replacing any references to `Azure Active Directory (Azure AD)`, `Azure Active Directory`, `Azure AD`, `AAD` with the correct terminology according to [New name for Azure AD](new-name).
+- Edits files by replacing any references to `Azure Active Directory (Azure AD)`, `Azure Active Directory`, `Azure AD`, `AAD` with the correct terminology according to [New name for Azure AD](new-name.md).
 
-Edit the baseline script according to your needs and the scope of files you need to update. You may need to account for edge cases and modify the script according to how you've defined the messages in your source files. The script is not fully automated. If you use the script as-is, you must review the outputs and might need to make more adjustments to follow the guidance in [New name for Azure AD](new-name).
+Edit the baseline script according to your needs and the scope of files you need to update. You may need to account for edge cases and modify the script according to how you've defined the messages in your source files. The script is not fully automated. If you use the script as-is, you must review the outputs and might need to make more adjustments to follow the guidance in [New name for Azure AD](new-name.md).
 
 ```powershell
 # Define the old and new terminology

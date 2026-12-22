@@ -66,29 +66,29 @@ To deploy verification flows, an enterprise must follow three main steps:
 
 ### Set up Microsoft Entra Verified ID
 
-To set up the Microsoft Entra Verified ID service, follow the instructions for Quick Configuration - [Set up a tenant for Microsoft Entra Verified ID](verifiable-credentials-configure-tenant-quick). Alternatively, customers could use [Advanced set up](verifiable-credentials-configure-tenant) for setting up Verified ID where you as an admin must configure Azure Key Vault, take care of registering your decentralized ID and verifying your domain.
+To set up the Microsoft Entra Verified ID service, follow the instructions for Quick Configuration - [Set up a tenant for Microsoft Entra Verified ID](verifiable-credentials-configure-tenant-quick.md). Alternatively, customers could use [Advanced set up](verifiable-credentials-configure-tenant.md) for setting up Verified ID where you as an admin must configure Azure Key Vault, take care of registering your decentralized ID and verifying your domain.
 
 ### Get started with issuing VerifiedEmployee Verified ID
 
 1. Create a test user in your [Microsoft Entra tenant](https://entra.microsoft.com/#view/Microsoft_AAD_UsersAndTenants/UserManagementMenuBlade/%7E/AllUsers/menuId/) and upload a photo of [yourself](https://support.microsoft.com/office/add-your-profile-photo-to-microsoft-365-2eaf93fd-b3f1-43b9-9cdc-bdcd548435b7).
-2. Go to [MyAccount](verifiable-credentials-configure-tenant-quick#myaccount-available-now-to-simplify-issuance-of-workplace-credentials), sign in as the test user and issue a VerifiedEmployee credential for the user.
+2. Go to [MyAccount](verifiable-credentials-configure-tenant-quick.md#myaccount-available-now-to-simplify-issuance-of-workplace-credentials), sign in as the test user and issue a VerifiedEmployee credential for the user.
 
-    ![Screenshot of getting started with VerifiedEmployee.](media/helpdesk-with-verified-id/get-started-with-verifiedemployee.png)
+    ![Screenshot of getting started with VerifiedEmployee.](https://learn.microsoft.com/en-us/entra/verified-id/media/helpdesk-with-verified-id/get-started-with-verifiedemployee.png)
 
-You first select who can request issuance of a Verified ID by selecting all users or a specific group of users. Then sign in to https://myaccount.microsoft.com and get your [Face Check](using-facecheck) ready credential using [Microsoft Authenticator](https://www.microsoft.com/security/mobile-authenticator-app).
+You first select who can request issuance of a Verified ID by selecting all users or a specific group of users. Then sign in to https://myaccount.microsoft.com and get your [Face Check](using-facecheck.md) ready credential using [Microsoft Authenticator](https://www.microsoft.com/security/mobile-authenticator-app).
 
 ### Add verification flows to service desk solution
 
 An enterprise can set up Microsoft Entra Verified ID integration by either:
 
 - Add it as an inline process like a `Get Verified` button in the Service desk webapp, follow the steps to add a presentation request to verify Verified ID with Face Check. Steps are mentioned in the link https://aka.ms/verifiedidfacecheck.
-- Set up a dedicated web application that could accept Microsoft Entra Verified ID `VerifiedEmployee` with [Face Check](using-facecheck). Use the GitHub [sample](https://github.com/Azure-Samples/active-directory-verifiable-credentials-dotnet/tree/main/6-woodgrove-helpdesk) to deploy the custom webapp. Select `Deploy to Azure` to deploy the [ARM template](/en-us/azure/azure-resource-manager/templates/) that uses Managed Identity.
+- Set up a dedicated web application that could accept Microsoft Entra Verified ID `VerifiedEmployee` with [Face Check](using-facecheck.md). Use the GitHub [sample](https://github.com/Azure-Samples/active-directory-verifiable-credentials-dotnet/tree/main/6-woodgrove-helpdesk) to deploy the custom webapp. Select `Deploy to Azure` to deploy the [ARM template](https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/) that uses Managed Identity.
 
-    ![Screenshot of Deploy to Azure using ARM template.](media/helpdesk-with-verified-id/deploy-to-azure.png)
+    ![Screenshot of Deploy to Azure using ARM template.](https://learn.microsoft.com/en-us/entra/verified-id/media/helpdesk-with-verified-id/deploy-to-azure.png)
 
-An enterprise could add a webhook to send the response of Verified ID verification with [Face Check](using-facecheck) to the ServiceDesk tool. You can refer this example of [adding webhook](/en-us/microsoftteams/platform/webhooks-and-connectors/what-are-webhooks-and-connectors) to a Teams channel. This GitHub sample deploys a verification webapp on Azure using Azure App Service.
+An enterprise could add a webhook to send the response of Verified ID verification with [Face Check](using-facecheck.md) to the ServiceDesk tool. You can refer this example of [adding webhook](https://learn.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/what-are-webhooks-and-connectors) to a Teams channel. This GitHub sample deploys a verification webapp on Azure using Azure App Service.
 
-An enterprise can add self-service automation services like generate a [Temporary Access Pass](../identity/authentication/howto-authentication-temporary-access-pass) post successful verification of Verified ID taking claims from Verified ID. GitHub [sample](https://github.com/Azure-Samples/active-directory-verifiable-credentials-dotnet/tree/main/5-onboard-with-tap) explains this self-service automation process.
+An enterprise can add self-service automation services like generate a [Temporary Access Pass](../identity/authentication/howto-authentication-temporary-access-pass.md) post successful verification of Verified ID taking claims from Verified ID. GitHub [sample](https://github.com/Azure-Samples/active-directory-verifiable-credentials-dotnet/tree/main/5-onboard-with-tap) explains this self-service automation process.
 
 If you're a **Managed Services provider (MSP)** or **Cloud Solutions Provider (CSP)**, you could also add this pattern to your existing Service Desk process. Deploy the verification flow inline or as a custom web application. For the presentation flow, add the `acceptedIssuers` field in the payload and specify the decentralized identifiers (DIDs) for your customers to verify VerifiedEmployee with Face Check.
 
@@ -110,4 +110,4 @@ If you're a **Managed Services provider (MSP)** or **Cloud Solutions Provider (C
   ...
 ```
 
-![Sequence diagram of Face Check.](media/helpdesk-with-verified-id/sequence-diagram-of-facecheck.png)
+![Sequence diagram of Face Check.](https://learn.microsoft.com/en-us/entra/verified-id/media/helpdesk-with-verified-id/sequence-diagram-of-facecheck.png)

@@ -33,15 +33,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Create Custom Reports Using Microsoft Entra and Application Data - Microsoft Entra ID Governance
 
-In this tutorial, you learn how to create customized reports in [Azure Data Explorer](/en-us/azure/data-explorer/data-explorer-overview) by using data from Microsoft Entra ID and Microsoft Entra ID Governance services.
+In this tutorial, you learn how to create customized reports in [Azure Data Explorer](https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview) by using data from Microsoft Entra ID and Microsoft Entra ID Governance services.
 
-This tutorial complements reporting options such as [archiving and reporting with Azure Monitor and entitlement management](entitlement-management-logs-and-reporting), which focuses on exporting the audit log into Azure Monitor for retention and analysis. By comparison, exporting Microsoft Entra ID and Microsoft Entra ID Governance data to Azure Data Explorer provides flexibility for creating custom reports on Microsoft Entra objects, including historical and deleted objects.
+This tutorial complements reporting options such as [archiving and reporting with Azure Monitor and entitlement management](entitlement-management-logs-and-reporting.md), which focuses on exporting the audit log into Azure Monitor for retention and analysis. By comparison, exporting Microsoft Entra ID and Microsoft Entra ID Governance data to Azure Data Explorer provides flexibility for creating custom reports on Microsoft Entra objects, including historical and deleted objects.
 
 Here's a video that provides a quick overview of reporting on Microsoft Entra ID Governance data using Azure Data Explorer.
 
 Use of Azure Data Explorer also enables data aggregation from additional sources, with massive scalability, flexible schemas, and retention policies. Azure Data Explorer is especially helpful when you need to retain user access data for years, perform ad hoc investigations, or run custom queries on access data.
 
-[![Conceptual drawing showing data extraction and queries.](media/custom-entitlement-report-with-adx-and-entra-id/adx-1.png)](media/custom-entitlement-report-with-adx-and-entra-id/adx-1.png#lightbox)
+[![Conceptual drawing showing data extraction and queries.](https://learn.microsoft.com/en-us/entra/id-governance/media/custom-entitlement-report-with-adx-and-entra-id/adx-1.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/custom-entitlement-report-with-adx-and-entra-id/adx-1.png#lightbox)
 
 This tutorial illustrates how to show configuration, users, and access rights exported from Microsoft Entra alongside data exported from other sources, such as applications with access rights in their own SQL databases. You can then use the Kusto Query Language (KQL) in Azure Data Explorer to build custom reports based on your organization's requirements.
 
@@ -59,7 +59,7 @@ By the end of this tutorial, you'll be able to develop customized views of the a
 
 ## Prerequisites
 
-If you're new to Azure Data Explorer and you want to learn the scenarios that this tutorial shows, you can obtain a [free Azure Data Explorer cluster](/en-us/azure/data-explorer/start-for-free). For production-supported use with a service-level agreement for Azure Data Explorer, you need an Azure subscription to host a full Azure Data Explorer cluster.
+If you're new to Azure Data Explorer and you want to learn the scenarios that this tutorial shows, you can obtain a [free Azure Data Explorer cluster](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free). For production-supported use with a service-level agreement for Azure Data Explorer, you need an Azure subscription to host a full Azure Data Explorer cluster.
 
 Determine what data you want to include in your reports. The scripts in this tutorial provide samples with specific data from users, groups, and applications from Microsoft Entra. These samples illustrate the types of reports that you can generate with this approach, but your specific reporting needs might vary and require different or additional data. You can start with these objects and bring in more kinds of Microsoft Entra objects over time.
 
@@ -68,7 +68,7 @@ Determine what data you want to include in your reports. The scripts in this tut
     - User data: Global Administrator, Privileged Role Administrator, User Administrator
     - Group data: Global Administrator, Privileged Role Administrator, Group Administrator
     - Applications and app role assignments: Global Administrator, Privileged Role Administrator, Application Administrator, Cloud Application Administrator
-- Microsoft Graph PowerShell needs consent to retrieve Microsoft Entra objects via Microsoft Graph. The examples in this tutorial require the delegated `User.Read.All`, `Group.Read.All`, `Application.Read.All`, and `Directory.Read.All` permissions. If you're planning to retrieve data by using automation without a signed-in user, consent to the corresponding application permissions instead. For more information, see [Microsoft Graph permissions reference](/en-us/graph/permissions-reference).
+- Microsoft Graph PowerShell needs consent to retrieve Microsoft Entra objects via Microsoft Graph. The examples in this tutorial require the delegated `User.Read.All`, `Group.Read.All`, `Application.Read.All`, and `Directory.Read.All` permissions. If you're planning to retrieve data by using automation without a signed-in user, consent to the corresponding application permissions instead. For more information, see [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference).
 
     If you haven't already given Microsoft Graph PowerShell consent to those permissions, you need to be a Global Administrator to perform this consent operation.
 - This tutorial doesn't illustrate custom security attributes. By default, Global Administrator and other administrator roles don't include permissions to read custom security attributes from Microsoft Entra users. If you're planning to retrieve custom security attributes, you might need more roles and permissions.
@@ -77,11 +77,11 @@ Determine what data you want to include in your reports. The scripts in this tut
 
 ## Set up Azure Data Explorer
 
-If you haven't previously used Azure Data Explorer, you need to set it up first. You can create a [free cluster without an Azure subscription or credit card](/en-us/azure/data-explorer/start-for-free). Or you can create a full cluster, which requires an Azure subscription. To get started, see [Quickstart: Create an Azure Data Explorer cluster and database](/en-us/azure/data-explorer/create-cluster-and-database).
+If you haven't previously used Azure Data Explorer, you need to set it up first. You can create a [free cluster without an Azure subscription or credit card](https://learn.microsoft.com/en-us/azure/data-explorer/start-for-free). Or you can create a full cluster, which requires an Azure subscription. To get started, see [Quickstart: Create an Azure Data Explorer cluster and database](https://learn.microsoft.com/en-us/azure/data-explorer/create-cluster-and-database).
 
 ## Extract Microsoft Entra ID data by using PowerShell
 
-In this section, you [install Microsoft Graph PowerShell modules](/en-us/powershell/microsoftgraph/installation). In PowerShell, you [connect to Microsoft Graph](/en-us/powershell/module/microsoft.graph.authentication/connect-mggraph) to extract Microsoft Entra ID data.
+In this section, you [install Microsoft Graph PowerShell modules](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation). In PowerShell, you [connect to Microsoft Graph](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.authentication/connect-mggraph) to extract Microsoft Entra ID data.
 
 The first time that your organization uses these modules for this scenario, you need to have a Global Administrator role to allow Microsoft Graph PowerShell to grant consent for use in your tenant. Subsequent interactions can use a lower-privileged role.
 
@@ -102,7 +102,7 @@ The first time that your organization uses these modules for this scenario, you 
       Import-Module -Name $module 
       } 
     ```
-4. Connect to Microsoft Graph. This section of the tutorial illustrates reading users, groups, and applications, so it requires the `User.Read.All`, `Group.Read.All`, `Application.Read.All`, and `Directory.Read.All` permission scopes. For more information on permissions, see [Microsoft Graph permissions reference](/en-us/graph/permissions-reference).
+4. Connect to Microsoft Graph. This section of the tutorial illustrates reading users, groups, and applications, so it requires the `User.Read.All`, `Group.Read.All`, `Application.Read.All`, and `Directory.Read.All` permission scopes. For more information on permissions, see [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference).
 
     ```powershell
       Connect-MgGraph -Scopes "User.Read.All", "Group.Read.All", "Application.Read.All", "Directory.Read.All" -ContextScope Process -NoWelcome
@@ -123,7 +123,7 @@ You can also bring in data to Azure Data Explorer from sources beyond Microsoft 
 
 - An admin wants to view all users added to an application from Microsoft Entra ID and their access rights in the application's own repository, such as a SQL database.
 
-These types of reports aren't built into Microsoft Entra ID. However, you can create these reports yourself by extracting data from Microsoft Entra ID and combining data by using custom queries in Azure Data Explorer. This tutorial addresses this process later, in the [Bring in data from other sources](custom-entitlement-report-with-other-sources) article.
+These types of reports aren't built into Microsoft Entra ID. However, you can create these reports yourself by extracting data from Microsoft Entra ID and combining data by using custom queries in Azure Data Explorer. This tutorial addresses this process later, in the [Bring in data from other sources](custom-entitlement-report-with-other-sources.md) article.
 
 For this tutorial, you extract Microsoft Entra ID data from these areas:
 
@@ -336,7 +336,7 @@ In this section, you import the newly created JSON files for the Microsoft Entra
 
     1. Right-click the name of the database where you want to ingest the data. Then select **Get data**.
 
-        [![Screenshot of a query tab, with a shortcut menu for a database and the command for getting data highlighted.](/en-us/azure/data-explorer/media/get-data-file/get-data.png)](/en-us/azure/data-explorer/media/get-data-file/get-data.png#lightbox)
+        [![Screenshot of a query tab, with a shortcut menu for a database and the command for getting data highlighted.](https://learn.microsoft.com/en-us/azure/data-explorer/media/get-data-file/get-data.png)](https://learn.microsoft.com/en-us/azure/data-explorer/media/get-data-file/get-data.png#lightbox)
     2. Select the data source from the available list. In this tutorial, you're ingesting data from a local file, so select **Local file**.
     3. Select **+ New table** and enter a table name, based on the name of the JSON file that you're importing. For example, if you're importing **EntraUsers.json**, name the table **EntraUsers**. After the first import, the table already exists, and you can select it as the target table for a subsequent import.
     4. Select **Browse for files**, select the JSON file, and then select **Next**.
@@ -349,7 +349,7 @@ At the end of those steps, you have the tables `EntraUsers`, `EntraGroups`, `Ent
 
 In this section, you use PowerShell to extract data from Microsoft Entra ID Governance services. If you don't have Microsoft Entra ID Governance, Microsoft Entra ID P2, or Microsoft Entra Suite, continue in the section Use Azure Data Explorer to build custom reports.
 
-For the following steps, you might need to [install Microsoft Graph PowerShell modules](/en-us/powershell/microsoftgraph/installation) to extract Microsoft Entra ID Governance data. The first time that your organization uses these modules for this scenario, you need to have a Global Administrator role to allow Microsoft Graph PowerShell to grant consent for use in your tenant. Subsequent interactions can use a lower-privileged role.
+For the following steps, you might need to [install Microsoft Graph PowerShell modules](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) to extract Microsoft Entra ID Governance data. The first time that your organization uses these modules for this scenario, you need to have a Global Administrator role to allow Microsoft Graph PowerShell to grant consent for use in your tenant. Subsequent interactions can use a lower-privileged role.
 
 1. Open PowerShell.
 2. If you don't have all the [Microsoft Graph PowerShell modules](https://www.powershellgallery.com/packages/Microsoft.Graph) already installed, install the required Microsoft Graph modules. The following module is required for this section of the tutorial: `Microsoft.Graph.Identity.Governance`. If you already have the modules installed, skip to the next step.
@@ -368,7 +368,7 @@ For the following steps, you might need to [install Microsoft Graph PowerShell m
       Import-Module -Name $module
       } 
     ```
-4. Connect to Microsoft Graph. This section of the tutorial illustrates retrieving data from entitlement management and access reviews, so it requires the `AccessReview.Read.All` and `EntitlementManagement.Read.All` permission scopes. For other reporting use cases, such as for Privileged Identity Management (PIM) or lifecycle workflows, update the `Scopes` parameter with the necessary permissions. For more information on permissions, see [Microsoft Graph permissions reference](/en-us/graph/permissions-reference).
+4. Connect to Microsoft Graph. This section of the tutorial illustrates retrieving data from entitlement management and access reviews, so it requires the `AccessReview.Read.All` and `EntitlementManagement.Read.All` permission scopes. For other reporting use cases, such as for Privileged Identity Management (PIM) or lifecycle workflows, update the `Scopes` parameter with the necessary permissions. For more information on permissions, see [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference).
 
     ```powershell
       Connect-MgGraph -Scopes "AccessReview.Read.All, EntitlementManagement.Read.All" -ContextScope Process -NoWelcome
@@ -387,7 +387,7 @@ Scenarios for generating reports with this type of data include:
 
 #### Get access review schedule definition data
 
-Generate a JSON file with access review definition names and IDs that are used to create custom views in Azure Data Explorer. The sample includes all access reviews, but you can include additional filtering if necessary. For more information, see [Use the filter query parameter](/en-us/graph/api/accessreviewset-list-definitions?view=graph-rest-1.0&amp;tabs=http#use-the-filter-query-parameter&amp;preserve-view=true).
+Generate a JSON file with access review definition names and IDs that are used to create custom views in Azure Data Explorer. The sample includes all access reviews, but you can include additional filtering if necessary. For more information, see [Use the filter query parameter](https://learn.microsoft.com/en-us/graph/api/accessreviewset-list-definitions?view=graph-rest-1.0&tabs=http#use-the-filter-query-parameter&preserve-view=true).
 
 ```powershell
    $allsched = Get-MgIdentityGovernanceAccessReviewDefinition -All
@@ -477,7 +477,7 @@ In this section, you import the newly created JSON files for the Microsoft Entra
 
     1. Right-click the database name of the database where you want to ingest the data. Then select **Get data**.
 
-        [![Screenshot of a query tab, with a shortcut menu for a database and the command for getting data highlighted.](/en-us/azure/data-explorer/media/get-data-file/get-data.png)](/en-us/azure/data-explorer/media/get-data-file/get-data.png#lightbox)
+        [![Screenshot of a query tab, with a shortcut menu for a database and the command for getting data highlighted.](https://learn.microsoft.com/en-us/azure/data-explorer/media/get-data-file/get-data.png)](https://learn.microsoft.com/en-us/azure/data-explorer/media/get-data-file/get-data.png#lightbox)
     2. Select the data source from the available list. In this tutorial, you're ingesting data from a local file, so select **Local file**.
     3. Select **+ New table** and enter a table name, based on the name of the JSON file that you're importing. After the first import, the table already exists, and you can select it as the target table for a subsequent import.
     4. Select **Browse for files**, select the JSON file, and then select **Next**.
@@ -496,7 +496,7 @@ With the data now available in Azure Data Explorer, you're ready to begin creati
 
 The following queries provide examples of common reports, but you can customize these reports to suit your needs and create additional reports.
 
-You can also [view your reports in Excel](/en-us/azure/data-explorer/excel), by selecting the **Export** tab and then selecting **Open in Excel**.
+You can also [view your reports in Excel](https://learn.microsoft.com/en-us/azure/data-explorer/excel), by selecting the **Export** tab and then selecting **Open in Excel**.
 
 ### Example: Generate app role assignments for direct and group assignments for a specific snapshot date
 
@@ -856,9 +856,9 @@ After the data is uploaded, use the following Kusto queries to review it:
 
 This tutorial illustrates a one-time data extract, transform, and load (ETL) process to populate Azure Data Explorer with a single snapshot for reporting purposes. For ongoing reporting or to compare changes over time, you can automate the process of populating Azure Data Explorer from Microsoft Entra, so that your database continues to have current data.
 
-You can use [Azure Automation](/en-us/azure/automation/overview), an Azure cloud service, to host the PowerShell scripts that you need for extracting data from Microsoft Entra ID and Microsoft Entra ID Governance. For more information, see [Automate Microsoft Entra ID Governance tasks via Azure Automation and Microsoft Graph](identity-governance-automation).
+You can use [Azure Automation](https://learn.microsoft.com/en-us/azure/automation/overview), an Azure cloud service, to host the PowerShell scripts that you need for extracting data from Microsoft Entra ID and Microsoft Entra ID Governance. For more information, see [Automate Microsoft Entra ID Governance tasks via Azure Automation and Microsoft Graph](identity-governance-automation.md).
 
-You can also use Azure features or command-line tools such as `lightingest` to bring in data and populate an existing table. For more information, see [Use LightIngest to ingest data into Azure Data Explorer](/en-us/azure/data-explorer/lightingest).
+You can also use Azure features or command-line tools such as `lightingest` to bring in data and populate an existing table. For more information, see [Use LightIngest to ingest data into Azure Data Explorer](https://learn.microsoft.com/en-us/azure/data-explorer/lightingest).
 
 For example, to load the `EntraAccessPackages.json` file in the current directory into the `EntraAccessPackages` table as the currently logged-in user, use this command:
 
@@ -874,4 +874,4 @@ You can also bring in data to Azure Data Explorer from sources beyond Microsoft 
 - An admin wants to view events in the audit log with additional details about users, access packages or other objects which aren't part of the audit record itself.
 - An admin wants to view all users added to an application from Microsoft Entra ID and their access rights in the application's own repository, such as a SQL database.
 
-For more information, see [Create customized reports in Azure Data Explorer using data from other sources](custom-entitlement-report-with-other-sources).
+For more information, see [Create customized reports in Azure Data Explorer using data from other sources](custom-entitlement-report-with-other-sources.md).

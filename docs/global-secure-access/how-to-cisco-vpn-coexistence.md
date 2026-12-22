@@ -66,13 +66,13 @@ To configure Microsoft and Cisco Secure Access VPNaaS for a unified SASE solutio
 
 ### Cisco Secure Access VPNaaS - Global Secure Access setup
 
-1. Enable and disable different traffic forwarding profiles for your Microsoft Entra tenant. For more information, see [Global Secure Access traffic forwarding profiles](concept-traffic-forwarding).
-2. Install and configure the Microsoft Entra private network connector. See [How to configure connectors](how-to-configure-connectors). 
+1. Enable and disable different traffic forwarding profiles for your Microsoft Entra tenant. For more information, see [Global Secure Access traffic forwarding profiles](concept-traffic-forwarding.md).
+2. Install and configure the Microsoft Entra private network connector. See [How to configure connectors](how-to-configure-connectors.md). 
     Note
 
     Private network connectors are required for Microsoft Entra Private Access applications.
-3. Configure Quick Access to private resources and set up private Domain Name System (DNS) and DNS suffixes. See [How to configure Quick Access](how-to-configure-quick-access).
-4. Install and configure the Global Secure Access client on end-user devices. See [Global Secure Access clients](concept-clients).
+3. Configure Quick Access to private resources and set up private Domain Name System (DNS) and DNS suffixes. See [How to configure Quick Access](how-to-configure-quick-access.md).
+4. Install and configure the Global Secure Access client on end-user devices. See [Global Secure Access clients](concept-clients.md).
 5. Add an Internet Access traffic forwarding profile custom bypass to exclude Cisco Secure Access VPNaaS service FQDN.
     1. Sign in to Microsoft Entra admin center and browse to **Global Secure Access &gt; Connect &gt; Traffic forwarding &gt; Internet access profile**.
     2. Under Internet access policies, select **View**.
@@ -178,14 +178,14 @@ To configure Microsoft and Cisco ASA remote access VPN for a unified SASE soluti
 
 ### Cisco ASA Remote Access VPN - Global Secure Access setup
 
-1. Enable and disable different traffic forwarding profiles for your Microsoft Entra tenant. For more information, see [Global Secure Access traffic forwarding profiles](concept-traffic-forwarding).
-2. Install and configure the Microsoft Entra private network connector. See [How to configure connectors](how-to-configure-connectors).
+1. Enable and disable different traffic forwarding profiles for your Microsoft Entra tenant. For more information, see [Global Secure Access traffic forwarding profiles](concept-traffic-forwarding.md).
+2. Install and configure the Microsoft Entra private network connector. See [How to configure connectors](how-to-configure-connectors.md).
 
     Note
 
     Private network connectors are required for Microsoft Entra Private Access applications.
-3. Configure Quick Access to private resources and set up private Domain Name System (DNS) and DNS suffixes. See [How to configure Quick Access](how-to-configure-quick-access).
-4. Install and configure the Global Secure Access client on end-user devices. See [Global Secure Access clients](concept-clients).
+3. Configure Quick Access to private resources and set up private Domain Name System (DNS) and DNS suffixes. See [How to configure Quick Access](how-to-configure-quick-access.md).
+4. Install and configure the Global Secure Access client on end-user devices. See [Global Secure Access clients](concept-clients.md).
 5. Add an Internet Access traffic forwarding profile custom bypass to exclude Cisco ASA remote access VPN endpoint IP and FQDN.
 
     1. Sign in to Microsoft Entra admin center and browse to **Global Secure Access &gt; Connect &gt; Traffic forwarding &gt; Internet access profile**.
@@ -287,4 +287,4 @@ Currently **Split-Include** is the only supported Cisco ASA VPN configuration.
 
 Note
 
-For troubleshooting health check failures, see [Troubleshoot the Global Secure Access client: Health check](troubleshoot-global-secure-access-client-diagnostics-health-check).
+For troubleshooting health check failures, see [Troubleshoot the Global Secure Access client: Health check](troubleshoot-global-secure-access-client-diagnostics-health-check.md).

@@ -41,7 +41,7 @@ Connectors make Microsoft Entra Private Access and application proxy possible. T
 
 Private network connectors are lightweight agents that you install on Windows Server inside your network. They create outbound connections to the Private Access and application proxy services to reach back-end resources.
 
-Users connect to the cloud service, which routes traffic to apps through the connectors. For an architecture overview, see [Using Microsoft Entra application proxy to publish on-premises apps for remote users](../identity/app-proxy/overview-what-is-app-proxy).
+Users connect to the cloud service, which routes traffic to apps through the connectors. For an architecture overview, see [Using Microsoft Entra application proxy to publish on-premises apps for remote users](../identity/app-proxy/overview-what-is-app-proxy.md).
 
 To set up and register a connector with the application proxy service:
 
@@ -50,7 +50,7 @@ To set up and register a connector with the application proxy service:
 3. Start the connector so that it listens to the application proxy service.
 4. Add the on-premises application to Microsoft Entra ID, and set the user-facing URLs.
 
-For more information about setup, see [How to configure private network connectors for Microsoft Entra Private Access and application proxy](how-to-configure-connectors).
+For more information about setup, see [How to configure private network connectors for Microsoft Entra Private Access and application proxy](how-to-configure-connectors.md).
 
 Connectors and the service handle high availability. You can add or remove connectors at any time.
 
@@ -68,13 +68,13 @@ Use connector groups for:
 
 Connector groups simplify management of large deployments. They can reduce latency for tenants that have resources and applications in different regions. Create location-based connector groups to serve only local applications.
 
-Learn more in [Microsoft Entra private network connector groups](concept-connector-groups).
+Learn more in [Microsoft Entra private network connector groups](concept-connector-groups.md).
 
 ## Maintenance
 
 The service routes new requests to an available connector. If a connector is temporarily unavailable, it doesn't receive traffic.
 
-Connectors are stateless and store no configuration data on the machine. They store only the settings for connecting to the service and the authentication certificate. When they connect to the service, they pull the required configuration data and refresh it every few minutes. To learn more about maintenance on connectors, see [How to configure private network connectors for Microsoft Entra Private Access and Microsoft Entra application proxy](how-to-configure-connectors).
+Connectors are stateless and store no configuration data on the machine. They store only the settings for connecting to the service and the authentication certificate. When they connect to the service, they pull the required configuration data and refresh it every few minutes. To learn more about maintenance on connectors, see [How to configure private network connectors for Microsoft Entra Private Access and Microsoft Entra application proxy](how-to-configure-connectors.md).
 
 ### Connector status
 
@@ -116,14 +116,14 @@ Use this sequence to keep the service stable and minimize disruption when connec
 
 Microsoft Entra ID occasionally provides automatic updates for the connectors that you deploy. Connectors poll the updater service for updates. When a newer version is available for an automatic update, the connectors update themselves. As long as the updater service is running, your connectors can update to the latest major connector release automatically. If you don't see the updater service on your server, you need to reinstall your connector to get updates.
 
-Not all releases are scheduled for automatic updates. Monitor the [version history page](reference-version-history) to see whether an update is deployed automatically or requires a manual deployment in the Microsoft Entra portal. If you need to do a manual update, on the server that hosts your connector, go to the [connector download page](https://download.msappproxy.net/subscription/d3c8b69d-6bf7-42be-a529-3fe9c2e70c90/connector/download) and select **Download**. This action starts an update for the local connector.
+Not all releases are scheduled for automatic updates. Monitor the [version history page](reference-version-history.md) to see whether an update is deployed automatically or requires a manual deployment in the Microsoft Entra portal. If you need to do a manual update, on the server that hosts your connector, go to the [connector download page](https://download.msappproxy.net/subscription/d3c8b69d-6bf7-42be-a529-3fe9c2e70c90/connector/download) and select **Download**. This action starts an update for the local connector.
 
 In tenants that have multiple connectors, automatic updates target one connector at a time in each group to prevent downtime. You might experience downtime during an update if:
 
 - You have only one connector. To avoid downtime and provide higher availability, add a second connector and a connector group.
 - The update starts while a connector processes a transaction. The initial transaction is lost, but the browser automatically retries the operation, or you can refresh the page. The re-sent request is routed to a backup connector.
 
-For details about previous versions and their changes, see [Microsoft Entra private network connector: Version release history](reference-version-history).
+For details about previous versions and their changes, see [Microsoft Entra private network connector: Version release history](reference-version-history.md).
 
 ## Security and networking
 
@@ -151,7 +151,7 @@ Another factor that affects performance is the quality of the networking between
 - **Back-end applications**: In some cases, there are extra proxies between the connector and the back-end resources and applications that can slow or prevent connections. To troubleshoot this scenario, open a browser from the connector server and try to access the application or resource. If you run the connectors in cloud but the applications are on-premises, the experience might not be what your users expect.
 - **Domain controllers**: If the connectors perform single sign-on (SSO) by using [Kerberos](https://web.mit.edu/kerberos) constrained delegation (KCD), they contact the domain controllers before sending the request to the back end. The connectors have a cache of Kerberos tickets, but the responsiveness of the domain controllers can affect performance in a busy environment. This issue is more common for connectors that run in Azure but communicate with domain controllers that are on-premises.
 
-For guidance on where to install connectors and how to optimize your network, see [Optimize traffic flow with Microsoft Entra application proxy](../identity/app-proxy/application-proxy-network-topology).
+For guidance on where to install connectors and how to optimize your network, see [Optimize traffic flow with Microsoft Entra application proxy](../identity/app-proxy/application-proxy-network-topology.md).
 
 ## Configure dynamic and AutoReuse TCP port ranges
 
@@ -251,7 +251,7 @@ After a connector is enrolled, it establishes outbound TLS tunnels to the Privat
 
 You can deploy more connectors in the same connector group to increase overall throughput, if adequate network and internet connectivity is available. Maintain a minimum of two healthy connectors to ensure resiliency and consistent availability.
 
-To learn more, see [Best practices for high availability of connectors](../identity/app-proxy/application-proxy-high-availability-load-balancing#best-practices-for-high-availability-of-connectors).
+To learn more, see [Best practices for high availability of connectors](../identity/app-proxy/application-proxy-high-availability-load-balancing.md#best-practices-for-high-availability-of-connectors).
 
 ## Domain joining
 
@@ -287,9 +287,9 @@ Import-module MicrosoftEntraPrivateNetworkConnectorPSModule
 Register-MicrosoftEntraPrivateNetworkConnector -EnvironmentName "AzureCloud"
 ```
 
-For Azure Government, use `-EnvironmentName "AzureUSGovernment"`. For more information, see [Install the agent for the Azure Government cloud](../identity/hybrid/connect/reference-connect-government-cloud#install-the-agent-for-the-azure-government-cloud).
+For Azure Government, use `-EnvironmentName "AzureUSGovernment"`. For more information, see [Install the agent for the Azure Government cloud](../identity/hybrid/connect/reference-connect-government-cloud.md#install-the-agent-for-the-azure-government-cloud).
 
-To learn how to verify the certificate and troubleshoot problems, see [Troubleshoot problems installing the private network connector](troubleshoot-connectors).
+To learn how to verify the certificate and troubleshoot problems, see [Troubleshoot problems installing the private network connector](troubleshoot-connectors.md).
 
 ## Inactive connectors
 
@@ -297,4 +297,4 @@ You don't need to delete unused connectors manually. The service tags inactive c
 
 To uninstall a connector, uninstall both the connector service and the updater service. Then, restart the computer.
 
-If connectors that you expect to be active appear as inactive in a connector group, a firewall might be blocking the required ports. For more information about configuring outbound firewall rules, see [Work with existing on-premises proxy servers](../identity/app-proxy/application-proxy-configure-connectors-with-proxy-servers).
+If connectors that you expect to be active appear as inactive in a connector group, a firewall might be blocking the required ports. For more information about configuring outbound firewall rules, see [Work with existing on-premises proxy servers](../identity/app-proxy/application-proxy-configure-connectors-with-proxy-servers.md).

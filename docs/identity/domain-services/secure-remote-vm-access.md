@@ -41,11 +41,11 @@ The recommended way to securely connect to your VMs in a Domain Services managed
 
 We strongly recommend that you use Azure Bastion in all regions where it's supported. In regions without Azure Bastion availability, follow the steps detailed in this article until Azure Bastion is available. Take care with assigning public IP addresses to VMs joined to Domain Services where all incoming RDP traffic is allowed.
 
-For more information, see [What is Azure Bastion?](/en-us/azure/bastion/bastion-overview).
+For more information, see [What is Azure Bastion?](https://learn.microsoft.com/en-us/azure/bastion/bastion-overview).
 
 This article shows you how to configure RDS in Domain Services and optionally use the Microsoft Entra multifactor authentication NPS extension.
 
-![Remote Desktop Services (RDS) overview](media/enable-network-policy-server/remote-desktop-services-overview.png)
+![Remote Desktop Services (RDS) overview](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/enable-network-policy-server/remote-desktop-services-overview.png)
 
 ## Prerequisites
 
@@ -54,11 +54,11 @@ To complete this article, you need the following resources:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
+    - If needed, [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
 - A *workloads*subnet created in your Microsoft Entra Domain Services virtual network.
-    - If needed, [Configure virtual networking for a Microsoft Entra Domain Services managed domain](tutorial-configure-networking).
+    - If needed, [Configure virtual networking for a Microsoft Entra Domain Services managed domain](tutorial-configure-networking.md).
 - A user account that's a member of the *AAD DC administrators* group in your Microsoft Entra tenant.
 
 ## Deploy and configure the Remote Desktop environment
@@ -70,14 +70,14 @@ A suggested RDS deployment includes the following two VMs:
 - *RDGVM01* - Runs the RD Connection Broker server, RD Web Access server, and RD Gateway server.
 - *RDSHVM01* - Runs the RD Session Host server.
 
-Make sure that VMs are deployed into a *workloads* subnet of your Domain Services virtual network, then join the VMs to managed domain. For more information, see how to [create and join a Windows Server VM to a managed domain](join-windows-vm).
+Make sure that VMs are deployed into a *workloads* subnet of your Domain Services virtual network, then join the VMs to managed domain. For more information, see how to [create and join a Windows Server VM to a managed domain](join-windows-vm.md).
 
 The RD environment deployment contains a number of steps. The existing RD deployment guide can be used without any specific changes to use in a managed domain:
 
 1. Sign in to VMs created for the RD environment with an account that's part of the *AAD DC Administrators* group, such as *contosoadmin*.
-2. To create and configure RDS, use the existing [Remote Desktop environment deployment guide](/en-us/windows-server/remote/remote-desktop-services/rds-deploy-infrastructure). Distribute the RD server components across your Azure VMs as desired.
+2. To create and configure RDS, use the existing [Remote Desktop environment deployment guide](https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-deploy-infrastructure). Distribute the RD server components across your Azure VMs as desired.
     - Specific to Domain Services - when you configure RD licensing, set it to **Per Device** mode, not **Per User** as noted in the deployment guide.
-3. If you want to provide access using a web browser, [set up the Remote Desktop web client for your users](/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-web-client-admin).
+3. If you want to provide access using a web browser, [set up the Remote Desktop web client for your users](https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-web-client-admin).
 
 With RD deployed into the managed domain, you can manage and use the service as you would with an on-premises AD DS domain.
 
@@ -87,7 +87,7 @@ If you want to increase the security of the user sign-in experience, you can opt
 
 To provide this capability, a Network Policy Server (NPS) is installed in your environment along with the Microsoft Entra multifactor authentication NPS extension. This extension integrates with Microsoft Entra ID to request and return the status of multifactor authentication prompts.
 
-Users must be [registered to use Microsoft Entra multifactor authentication](/en-us/azure/active-directory/authentication/howto-mfa-nps-extension#register-users-for-mfa), which may require other Microsoft Entra ID licenses. For more information, see [Microsoft Entra Plans & Pricing](https://www.microsoft.com/security/business/microsoft-entra-pricing).
+Users must be [registered to use Microsoft Entra multifactor authentication](https://learn.microsoft.com/en-us/azure/active-directory/authentication/howto-mfa-nps-extension#register-users-for-mfa), which may require other Microsoft Entra ID licenses. For more information, see [Microsoft Entra Plans & Pricing](https://www.microsoft.com/security/business/microsoft-entra-pricing).
 
 To integrate Microsoft Entra multifactor authentication in to your Remote Desktop environment, create an NPS Server and install the extension:
 
@@ -95,18 +95,18 @@ To integrate Microsoft Entra multifactor authentication in to your Remote Deskto
 2. Sign in to NPS VM as account that's part of the *AAD DC Administrators* group, such as *contosoadmin*.
 3. From **Server Manager**, select **Add Roles and Features**, then install the *Network Policy and Access Services* role.
 4. Delegate Full Control permission of the RAS and IAS Servers group to the **AAD DC Administrators** group. This step is needed for NPS or Radius server setup.
-5. Use the existing how-to article to [install and configure the Microsoft Entra multifactor authentication NPS extension](/en-us/azure/active-directory/authentication/howto-mfa-nps-extension).
+5. Use the existing how-to article to [install and configure the Microsoft Entra multifactor authentication NPS extension](https://learn.microsoft.com/en-us/azure/active-directory/authentication/howto-mfa-nps-extension).
 
 With the NPS server and Microsoft Entra multifactor authentication NPS extension installed, complete the next section to configure it for use with the RD environment.
 
 ## Integrate Remote Desktop Gateway and Microsoft Entra multifactor authentication
 
-To integrate the Microsoft Entra multifactor authentication NPS extension, use the existing how-to article to [integrate your Remote Desktop Gateway infrastructure using the Network Policy Server (NPS) extension and Microsoft Entra ID](/en-us/azure/active-directory/authentication/howto-mfa-nps-extension-rdg).
+To integrate the Microsoft Entra multifactor authentication NPS extension, use the existing how-to article to [integrate your Remote Desktop Gateway infrastructure using the Network Policy Server (NPS) extension and Microsoft Entra ID](https://learn.microsoft.com/en-us/azure/active-directory/authentication/howto-mfa-nps-extension-rdg).
 
 The following configuration options are needed to integrate with a managed domain:
 
-1. Don't [register the NPS server in Active Directory](/en-us/azure/active-directory/authentication/howto-mfa-nps-extension-rdg#register-server-in-active-directory). This step fails in a managed domain.
-2. In [step 4 to configure network policy](/en-us/azure/active-directory/authentication/howto-mfa-nps-extension-rdg#configure-network-policy), also check the box to **Ignore user account dial-in properties**.
+1. Don't [register the NPS server in Active Directory](https://learn.microsoft.com/en-us/azure/active-directory/authentication/howto-mfa-nps-extension-rdg#register-server-in-active-directory). This step fails in a managed domain.
+2. In [step 4 to configure network policy](https://learn.microsoft.com/en-us/azure/active-directory/authentication/howto-mfa-nps-extension-rdg#configure-network-policy), also check the box to **Ignore user account dial-in properties**.
 3. If you use Windows Server 2019 or later for the NPS server and Microsoft Entra multifactor authentication NPS extension, run the following command to update the secure channel to allow the NPS server to communicate correctly:
 
     ```powershell

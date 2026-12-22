@@ -41,25 +41,25 @@ AI agent adoption is accelerating, resulting in a growing number of agent identi
 
 ### License requirements
 
-Using [Microsoft Entra ID Governance](licensing-fundamentals) for agent identities requires one of the following license plans:
+Using [Microsoft Entra ID Governance](licensing-fundamentals.md) for agent identities requires one of the following license plans:
 
 - **Microsoft 365 E7**, which includes Agent 365 and Microsoft Entra Suite, to provide governance of user and agent identities.
 - **Microsoft Agent 365** license paired with at least Microsoft Entra P1 or Microsoft 365 E3.
 
-For more information, see [Microsoft Agent 365 and Microsoft 365 E7 plans and pricing](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing). For a list of generally available agent-specific identity governance capabilities, refer to the [Microsoft Entra ID Governance licensing table](licensing-fundamentals).
+For more information, see [Microsoft Agent 365 and Microsoft 365 E7 plans and pricing](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing). For a list of generally available agent-specific identity governance capabilities, refer to the [Microsoft Entra ID Governance licensing table](licensing-fundamentals.md).
 
 ### Roles
 
 One of the following roles:
 
-- [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator)
-- [AI Administrator](../identity/role-based-access-control/permissions-reference#ai-administrator)
+- [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator)
+- [AI Administrator](../identity/role-based-access-control/permissions-reference.md#ai-administrator)
 
 ## Create an agent lifecycle policy
 
 Create a policy to define which agent identities should be evaluated and what happens when an agent identity doesn't meet an enabled rule.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator) or [AI Administrator](../identity/role-based-access-control/permissions-reference#ai-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator) or [AI Administrator](../identity/role-based-access-control/permissions-reference.md#ai-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle Workflows** &gt; **Lifecycle Policies** &gt; **Agent ID**.
 3. Select **New policy**.
 4. Enter a unique policy name and description.

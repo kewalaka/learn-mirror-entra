@@ -40,16 +40,16 @@ Use the adapted handler for Native Authentication V2 browser applications in hos
 
 CORS applies to browser API calls from single-page applications with Embedded native authentication and Bring Your Own UX (BYO UX) websites. Native Android and iOS HTTP clients don't need this CORS proxy.
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 **Authentication approach:** Embedded native authentication.
 
 ## Prerequisites
 
 - An Azure subscription and permission to deploy subscription-scoped templates and create the resource group. The template also creates Azure role assignments, so the deployment identity needs `Microsoft.Authorization/roleAssignments/write` at the resource scopes. **Contributor** alone doesn't grant that action; use an appropriately scoped role-assignment operator rather than granting tenant-wide administration.
-- Completion of [Configure an app for Embedded native authentication](how-to-native-authentication-configure-app).
-- A working [tenant-verified custom authentication domain](../external-id/customers/how-to-custom-url-domain), the tenant GUID, and the exact browser origin, such as `https://app.contoso.com`.
-- Node.js 22, npm, Git, and [Azure Developer CLI](/en-us/azure/developer/azure-developer-cli/install-azd).
+- Completion of [Configure an app for Embedded native authentication](how-to-native-authentication-configure-app.md).
+- A working [tenant-verified custom authentication domain](../external-id/customers/how-to-custom-url-domain.md), the tenant GUID, and the exact browser origin, such as `https://app.contoso.com`.
+- Node.js 22, npm, Git, and [Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/install-azd).
 - An Azure location supported by both Flex Consumption and the sample's `location` parameter.
 
 The template creates a function app, Flex Consumption plan, storage, managed identity, virtual network, storage private endpoints, Application Insights, and Log Analytics. Review [Azure Functions pricing](https://azure.microsoft.com/pricing/details/functions/) and the costs of those supporting resources.
@@ -238,7 +238,7 @@ Wire the new settings into the existing infrastructure before deployment.
     ```
 
     The handler owns CORS in this configuration. The empty platform allowlist avoids a second preflight policy and removes the sample's extra Azure portal origin.
-3. Add `'22'` to the `runtimeVersion` allowed values in `infra\core\host\functions-flexconsumption.bicep`. Keep its other values. Node.js 22 is a [supported Functions runtime](/en-us/azure/azure-functions/functions-versions).
+3. Add `'22'` to the `runtimeVersion` allowed values in `infra\core\host\functions-flexconsumption.bicep`. Keep its other values. Node.js 22 is a [supported Functions runtime](https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions).
 4. Replace `infra\main.parameters.json` with the following mapping. This also removes the pinned sample's trailing-space `"tenantSubdomain "` key.
 
     ```json
@@ -286,7 +286,7 @@ Supply your own nonsecret domain and origin values, then deploy the adapted proj
     azd up
     ```
 3. Select the subscription and a supported location when prompted. Record the HTTPS endpoint printed for the `proxy` service. `SERVICE_PROXY_NAME` and `AZURE_FUNCTION_NAME` identify the deployed function app.
-4. For a direct API client, configure its service authority as the custom-domain/GUID authority. Use the function's root HTTPS endpoint as its transport prefix. The [local guide's checked transport helper](how-to-native-authentication-cors-local#direct-api-clients) can use this endpoint as `proxyPrefix`.
+4. For a direct API client, configure its service authority as the custom-domain/GUID authority. Use the function's root HTTPS endpoint as its transport prefix. The [local guide's checked transport helper](how-to-native-authentication-cors-local.md#direct-api-clients) can use this endpoint as `proxyPrefix`.
 5. For JavaScript SDK applications, keep `auth.authority` set to your external tenant's custom-domain authority, such as `https://login.contoso.com/<tenant-GUID>`. Set `customAuth.authApiProxyUrl` to the function's root URL, such as `https://<function-host>`.
 
 The function endpoint is a transport prefix, not your service authority. A request to `<function-endpoint>/api/v2.0/signin/start` forwards to `https://<custom-domain>/<tenant-GUID>/api/v2.0/signin/start`. For direct API clients, validate service-returned links against the custom authority before mapping them to this transport.

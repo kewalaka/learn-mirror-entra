@@ -39,7 +39,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 In this article, you learn how to review permissions granted to applications in your Microsoft Entra tenant. You might need to review permissions when you detect a malicious application, or one that has more permissions than is necessary. You learn how to revoke permissions granted to the application using Microsoft Graph API and existing versions of PowerShell.
 
-The steps in this article apply to all applications that were added to your Microsoft Entra tenant via user or admin consent. For more information on consenting to applications, see [User and admin consent](user-admin-consent-overview).
+The steps in this article apply to all applications that were added to your Microsoft Entra tenant via user or admin consent. For more information on consenting to applications, see [User and admin consent](user-admin-consent-overview.md).
 
 ## Prerequisites
 
@@ -57,11 +57,11 @@ To review permissions granted to applications, you need:
 
 You can access the Microsoft Entra admin center to view the permissions granted to an app. You can revoke permissions granted by admins for your entire organization, and you can get contextual PowerShell scripts to perform other actions.
 
-For information on how to restore revoked or deleted permissions, see [Restore permissions granted to applications](restore-permissions).
+For information on how to restore revoked or deleted permissions, see [Restore permissions granted to applications](restore-permissions.md).
 
 To review an application's permissions granted for the entire organization or to a specific user or group:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Select the application that you want to restrict access to.
 4. Select **Permissions**.
@@ -74,7 +74,7 @@ To review an application's permissions granted for the entire organization or to
 To revoke permissions in the **Admin consent** tab:
 
 1. View the list of permissions in the **Admin consent** tab.
-2. Choose the permission you would like to revoke, then select the **...** control for that permission. ![Screenshot shows how to revoke admin consent.](media/manage-application-permissions/revoke-permissions.png)
+2. Choose the permission you would like to revoke, then select the **...** control for that permission. ![Screenshot shows how to revoke admin consent.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/manage-application-permissions/revoke-permissions.png)
 3. Select **Revoke permission**.
 
 ::: zone-end
@@ -83,7 +83,7 @@ To revoke permissions in the **Admin consent** tab:
 
 ## Review and revoke permissions using Microsoft Entra PowerShell
 
-Use the following Microsoft Entra PowerShell script to revoke all permissions granted to an application. You need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+Use the following Microsoft Entra PowerShell script to revoke all permissions granted to an application. You need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 
 ```powershell
 Connect-Entra -scopes "Application.ReadWrite.All", "DelegatedPermissionGrant.ReadWrite.All", "AppRoleAssignment.ReadWrite.All" 
@@ -139,7 +139,7 @@ $assignments | ForEach-Object {
 
 ## Review and revoke permissions using Microsoft Graph PowerShell
 
-Use the following Microsoft Graph PowerShell script to revoke all permissions granted to an application. You need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+Use the following Microsoft Graph PowerShell script to revoke all permissions granted to an application. You need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 
 ```powershell
 Connect-MgGraph -Scopes "Application.ReadWrite.All", "Directory.ReadWrite.All", "DelegatedPermissionGrant.ReadWrite.All", "AppRoleAssignment.ReadWrite.All"
@@ -193,7 +193,7 @@ $spApplicationPermissions = Get-MgServicePrincipalAppRoleAssignedTo -ServicePrin
 
 ## Review and revoke permissions using Microsoft Graph
 
-To review permissions, Sign in to [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+To review permissions, Sign in to [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 
 You need to consent to the following permissions:
 
@@ -270,8 +270,8 @@ Run the following queries to remove appRoleAssignments of users or groups to the
 
 Note
 
-Revoking the current granted permission doesn't stop users from re-consenting to the application's requested permissions. You need to [stop the application from requesting the permissions through dynamic consent](../../identity-platform/howto-update-permissions). If you want to block users from consenting altogether, read [Configure how users consent to applications](configure-user-consent).
+Revoking the current granted permission doesn't stop users from re-consenting to the application's requested permissions. You need to [stop the application from requesting the permissions through dynamic consent](../../identity-platform/howto-update-permissions.md). If you want to block users from consenting altogether, read [Configure how users consent to applications](configure-user-consent.md).
 
 ## Other authorization to consider
 
-Delegated and application permissions aren't the only ways to grant applications and users access to protected resources. Admins should be aware of other authorization systems that might grant access to sensitive information. Examples of various authorization systems at Microsoft include [Microsoft Entra built-in roles](/en-us/entra/identity/role-based-access-control/permissions-reference), [Exchange RBAC](/en-us/exchange/permissions-exo/application-rbac), and [Teams resource-specific consent](/en-us/microsoftteams/platform/graph-api/rsc/resource-specific-consent).
+Delegated and application permissions aren't the only ways to grant applications and users access to protected resources. Admins should be aware of other authorization systems that might grant access to sensitive information. Examples of various authorization systems at Microsoft include [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference.md), [Exchange RBAC](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac), and [Teams resource-specific consent](https://learn.microsoft.com/en-us/microsoftteams/platform/graph-api/rsc/resource-specific-consent).

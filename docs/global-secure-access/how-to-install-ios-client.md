@@ -45,15 +45,15 @@ Running non-Microsoft endpoint protection products alongside Defender for Endpoi
 ## Prerequisites
 
 - To use the Global Secure Access iOS client, configure the iOS endpoint device as a Microsoft Entra registered device.
-- To enable Global Secure Access for your tenant, refer to the [licensing requirements](overview-what-is-global-secure-access#licensing-overview). If necessary, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
-- Onboard the tenant to Global Secure Access, and configure one or more traffic forwarding profiles. For more information, see [Access the Global Secure Access area of the Microsoft Entra admin center](quickstart-access-admin-center).
-- To enable a Kerberos single sign-on (SSO) experience, create and deploy a profile for the iOS [SSO app extension](/en-us/intune/intune-service/configuration/ios-device-features-settings#single-sign-on-app-extension).
+- To enable Global Secure Access for your tenant, refer to the [licensing requirements](overview-what-is-global-secure-access.md#licensing-overview). If necessary, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- Onboard the tenant to Global Secure Access, and configure one or more traffic forwarding profiles. For more information, see [Access the Global Secure Access area of the Microsoft Entra admin center](quickstart-access-admin-center.md).
+- To enable a Kerberos single sign-on (SSO) experience, create and deploy a profile for the iOS [SSO app extension](https://learn.microsoft.com/en-us/intune/intune-service/configuration/ios-device-features-settings#single-sign-on-app-extension).
 
 ## Requirements
 
 ### Network requirements
 
-For Microsoft Defender for Endpoint on iOS to function when it's connected to a network, you must configure the firewall/proxy to [enable access to Microsoft Defender for Endpoint service URLs](/en-us/defender-endpoint/configure-environment#enable-access-to-microsoft-defender-for-endpoint-service-urls-in-the-proxy-server). Microsoft Defender for Endpoint on iOS is available in the [Apple App Store](https://apps.apple.com/us/app/microsoft-defender-security/id1526737990).
+For Microsoft Defender for Endpoint on iOS to function when it's connected to a network, you must configure the firewall/proxy to [enable access to Microsoft Defender for Endpoint service URLs](https://learn.microsoft.com/en-us/defender-endpoint/configure-environment#enable-access-to-microsoft-defender-for-endpoint-service-urls-in-the-proxy-server). Microsoft Defender for Endpoint on iOS is available in the [Apple App Store](https://apps.apple.com/us/app/microsoft-defender-security/id1526737990).
 
 Note
 
@@ -69,7 +69,7 @@ The iOS device (phone or tablet) must meet the following requirements:
 
 ## Known limitations
 
-For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations).
+For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations.md).
 
 ## Installation steps
 
@@ -77,13 +77,13 @@ For detailed information about known issues and limitations, see [Known limitati
 
 1. In the [Microsoft Intune admin center](https://intune.microsoft.com/#home), go to **Apps** &gt; **iOS/iPadOS** &gt; **Add** &gt; **iOS store app**. Then choose **Select**.
 
-    ![Screenshot of the Microsoft Intune admin center with the steps to add an iOS store app highlighted.](media/how-to-install-ios-client/ios-client-add-ios-store-app.png)
+    ![Screenshot of the Microsoft Intune admin center with the steps to add an iOS store app highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-ios-client/ios-client-add-ios-store-app.png)
 2. On the **Add app** page, select **Search the App Store** and enter **Microsoft Defender** on the search bar.
 3. In the search results, select **Microsoft Defender** and then choose **Select**.
 4. Select **iOS 16.0** as the minimum operating system. Review the rest of the information about the app, and then select **Next**.
 5. In the **Assignments** section, go to the **Required** section and select **Add group**.
 
-    ![Screenshot of the Add App page with the option for adding a group highlighted.](media/how-to-install-ios-client/ios-client-add-group.png)
+    ![Screenshot of the Add App page with the option for adding a group highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-ios-client/ios-client-add-group.png)
 6. Choose the user groups to target with the Defender for Endpoint on iOS app.
 
     Note
@@ -93,7 +93,7 @@ For detailed information about known issues and limitations, see [Known limitati
 8. In the **Review + Create** section, verify that all the entered information is correct and then select **Create**. After a few moments, the Defender for Endpoint app is created successfully, and a notification appears at the upper-right corner of the page.
 9. On the app information page, in the **Monitor** section, select **Device install status** to verify that the device installation finished successfully.
 
-    ![Screenshot that shows a list of installed devices on the pane for device installation status.](media/how-to-install-ios-client/ios-client-device-install-status.png)
+    ![Screenshot that shows a list of installed devices on the pane for device installation status.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-ios-client/ios-client-device-install-status.png)
 
 ### Create a VPN profile and configure Global Secure Access for Microsoft Defender for Endpoint
 
@@ -136,7 +136,7 @@ For detailed information about known issues and limitations, see [Known limitati
     - Set **I want to do the following** to **Connect VPN**.
     - Set **I want to restrict** to **All domains**.
 
-    ![Screenshot of example setup parameters in VPN configuration settings.](media/how-to-install-ios-client/ios-client-set-up-vpn.png)
+    ![Screenshot of example setup parameters in VPN configuration settings.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-ios-client/ios-client-set-up-vpn.png)
 10. To prevent users from disabling the VPN, set **Block users from disabling automatic VPN** to **Yes**. By default, this setting isn't configured, and users can disable the VPN only in the settings.
 11. Select **Next** and assign the profile to targeted users.
 12. In the **Review + Create** section, verify that all the information is correct and then select **Create**.
@@ -152,11 +152,11 @@ After the configuration is complete and synced with the device, the following ac
 
 Because the Global Secure Access client for iOS is integrated with Microsoft Defender for Endpoint, it's helpful to understand the user experience. The client appears in the Defender dashboard after you onboard to Global Secure Access.
 
-![Screenshot of the Microsoft Defender dashboard for iOS.](media/how-to-install-ios-client/ios-defender-dashboard-1.png)
+![Screenshot of the Microsoft Defender dashboard for iOS.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-ios-client/ios-defender-dashboard-1.png)
 
 You can enable or disable the Global Secure Access client for iOS by setting the `EnableGSA` key in the VPN profile. Users can enable or disable individual services or the client itself based on the configuration settings, by using the appropriate toggles.
 
-![Screenshot of the Global Secure Access client on iOS that shows both the Active and Not Connected status screens.](media/how-to-install-ios-client/ios-client-enabled-disabled-1.png)
+![Screenshot of the Global Secure Access client on iOS that shows both the Active and Not Connected status screens.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-install-ios-client/ios-client-enabled-disabled-1.png)
 
 ## Troubleshooting
 

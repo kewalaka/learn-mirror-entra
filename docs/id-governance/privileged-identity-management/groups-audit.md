@@ -42,7 +42,7 @@ When working with your organization's groups in Privileged Identity Management (
 
 Note
 
-If your organization has outsourced management functions to a service provider who uses [Azure Lighthouse](/en-us/azure/lighthouse/overview), role assignments authorized by that service provider won't be shown here.
+If your organization has outsourced management functions to a service provider who uses [Azure Lighthouse](https://learn.microsoft.com/en-us/azure/lighthouse/overview), role assignments authorized by that service provider won't be shown here.
 
 Follow these steps to view the audit history for groups in Privileged Identity Management.
 
@@ -50,12 +50,12 @@ Follow these steps to view the audit history for groups in Privileged Identity M
 
 **Resource audit** gives you a view of all activity associated with groups in PIM.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Groups**.
 3. Select the group you want to view audit history for.
 4. Select **Resource audit**.
 
-    [![Screenshot of where to select Resource audit.](media/pim-for-groups/pim-group-19.png)](media/pim-for-groups/pim-group-19.png#lightbox)
+    [![Screenshot of where to select Resource audit.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-19.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-19.png#lightbox)
 5. Filter the history using a predefined date or custom range.
 
 ## View my audit
@@ -67,7 +67,7 @@ Follow these steps to view the audit history for groups in Privileged Identity M
 3. Select the group you want to view audit history for.
 4. Select **My audit**.
 
-    [![Screenshot of where to select My audit.](media/pim-for-groups/pim-group-20.png)](media/pim-for-groups/pim-group-20.png#lightbox)
+    [![Screenshot of where to select My audit.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-20.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-20.png#lightbox)
 5. Filter the history using a predefined date or custom range.
 
 ## Correlate events related to the same activation cycle

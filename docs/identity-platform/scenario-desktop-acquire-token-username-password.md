@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Acquire a token to call a web API using username and password (desktop app) - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 In your desktop applications, you can use the username and password flow, also known as Resource Owner Password Credentials (ROPC), to acquire a token silently.
 
@@ -57,9 +57,9 @@ The username and password flow also has the following constraints:
 
 Using a username and password is useful in some cases, such as DevOps scenarios. However, if you want to use a username and password in interactive scenarios where you provide your own UI, consider moving away from the username and password flow.
 
-For desktop apps on Windows, the preferred alternative to ROPC for silent token acquisition is the [Windows authentication broker](scenario-desktop-acquire-token-wam). As an alternative to ROPC or the Windows authentication broker, developers can use the [Device code flow](/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/device-code-flow) on devices without access to a web browser.
+For desktop apps on Windows, the preferred alternative to ROPC for silent token acquisition is the [Windows authentication broker](scenario-desktop-acquire-token-wam.md). As an alternative to ROPC or the Windows authentication broker, developers can use the [Device code flow](https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/device-code-flow) on devices without access to a web browser.
 
-If you're building a desktop application that signs in users with social identities using the Resource Owner Password Credentials (ROPC) flow, see [how to sign in users with social identities by using Azure AD B2C](/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/social-identities)
+If you're building a desktop application that signs in users with social identities using the Resource Owner Password Credentials (ROPC) flow, see [how to sign in users with social identities by using Azure AD B2C](https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/social-identities)
 
 ## Use the ROPC flow
 
@@ -269,7 +269,7 @@ static async Task GetATokenForGraph()
 }
 ```
 
-For more information on all the modifiers that can be applied to `AcquireTokenByUsernamePassword`, see [AcquireTokenByUsernamePasswordParameterBuilder](/en-us/dotnet/api/microsoft.identity.client.acquiretokenbyusernamepasswordparameterbuilder#methods).
+For more information on all the modifiers that can be applied to `AcquireTokenByUsernamePassword`, see [AcquireTokenByUsernamePasswordParameterBuilder](https://learn.microsoft.com/en-us/dotnet/api/microsoft.identity.client.acquiretokenbyusernamepasswordparameterbuilder#methods).
 
 # [Java](#tab/java)
 The following extract is from the [MSAL Java code samples](https://github.com/AzureAD/microsoft-authentication-library-for-java/blob/dev/msal4j-sdk/src/samples/public-client/UsernamePasswordFlow.java).

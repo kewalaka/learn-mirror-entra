@@ -34,14 +34,14 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure UiPath for automatic user provisioning with Microsoft Entra ID - Microsoft Entra ID
 
-This article describes the steps you need to perform in both UiPath and Microsoft Entra ID to configure automatic user provisioning. When configured, Microsoft Entra ID automatically provisions and deprovisions users to [UiPath](https://www.UiPath.com/) using the Microsoft Entra provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+This article describes the steps you need to perform in both UiPath and Microsoft Entra ID to configure automatic user provisioning. When configured, Microsoft Entra ID automatically provisions and deprovisions users to [UiPath](https://www.UiPath.com/) using the Microsoft Entra provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 ## Capabilities supported
 
 - Create users in UiPath
 - Remove users in UiPath when they don't require access anymore
 - Keep user attributes synchronized between Microsoft Entra ID and UiPath
-- [Single sign-on](../enterprise-apps/add-application-portal-setup-oidc-sso) to UiPath (recommended).
+- [Single sign-on](../enterprise-apps/add-application-portal-setup-oidc-sso.md) to UiPath (recommended).
 - Client Credentials Authentication authentication supported.
 
 Note
@@ -52,15 +52,15 @@ UiPath currently supports user provisioning only. Group provisioning isn't suppo
 
 The scenario outlined in this article assumes that you already have the following prerequisites:
 
-- [A Microsoft Entra tenant](../../identity-platform/quickstart-create-new-tenant)
-- One of the following roles: [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator), [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator), or [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+- [A Microsoft Entra tenant](../../identity-platform/quickstart-create-new-tenant.md)
+- One of the following roles: [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator), [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator), or [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 - A user account in UiPath with Admin permissions.
 
 ## Step 1: Plan your provisioning deployment
 
-- Learn about [how the provisioning service works](../app-provisioning/user-provisioning).
-- Determine who's in [scope for provisioning](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-- Determine what data to [map between Microsoft Entra ID and UiPath](../app-provisioning/customize-application-attributes).
+- Learn about [how the provisioning service works](../app-provisioning/user-provisioning.md).
+- Determine who's in [scope for provisioning](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+- Determine what data to [map between Microsoft Entra ID and UiPath](../app-provisioning/customize-application-attributes.md).
 
 ## Step 2: Configure UiPath to support provisioning with Microsoft Entra ID
 
@@ -68,16 +68,16 @@ The scenario outlined in this article assumes that you already have the followin
 2. In the left-hand menu, select **Admin**, then navigate to **Security Settings** &gt; **Authentication settings**.
 3. Ensure the Microsoft Entra directory integration is configured and shows **Active** status.
 
-    ![Screenshot shows the Microsoft Entra ID integration card with Active status.](media/uipath-provisioning-tutorial/integration-active.png)
+    ![Screenshot shows the Microsoft Entra ID integration card with Active status.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/uipath-provisioning-tutorial/integration-active.png)
 4. Scroll down to the **Directory integration details** section and select **Enable SCIM**.
 
-    ![Screenshot shows the Directory integration details section with the Enable SCIM button.](media/uipath-provisioning-tutorial/enable.png)
+    ![Screenshot shows the Directory integration details section with the Enable SCIM button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/uipath-provisioning-tutorial/enable.png)
 5. In the **Configure SCIM directory integration** dialog, select one of the following SCIM authorization methods supported by Microsoft Entra ID:
 
     - **OAuth client credentials grant** (Recommended)
     - **Long-lived bearer token**
 
-    ![Screenshot shows the Configure SCIM directory integration dialog with authorization method options.](media/uipath-provisioning-tutorial/configure.png)
+    ![Screenshot shows the Configure SCIM directory integration dialog with authorization method options.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/uipath-provisioning-tutorial/configure.png)
 6. Select **Configure**. The **SCIM is enabled!** confirmation screen displays the connection details you need to configure in Microsoft Entra ID.
 
     **For Bearer token:**
@@ -85,7 +85,7 @@ The scenario outlined in this article assumes that you already have the followin
     - **SCIM URL** : The endpoint URL for the SCIM connector.
     - **Bearer token** : The secret token to authenticate requests.
 
-    ![Screenshot shows the SCIM enabled confirmation with Bearer token details and attribute mappings.](media/uipath-provisioning-tutorial/bearer-token.png)
+    ![Screenshot shows the SCIM enabled confirmation with Bearer token details and attribute mappings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/uipath-provisioning-tutorial/bearer-token.png)
 
     **For OAuth client credentials grant:**
 
@@ -93,7 +93,7 @@ The scenario outlined in this article assumes that you already have the followin
     - **OAuth application ID** : The client identifier for the OAuth application.
     - **OAuth secret** : The client secret for the OAuth application.
 
-    ![Screenshot shows the SCIM enabled confirmation with OAuth client credentials details and attribute mappings.](media/uipath-provisioning-tutorial/secret-token.png)
+    ![Screenshot shows the SCIM enabled confirmation with OAuth client credentials details and attribute mappings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/uipath-provisioning-tutorial/secret-token.png)
 
     Copy these values, you need them later in this tutorial.
 
@@ -102,18 +102,18 @@ The scenario outlined in this article assumes that you already have the followin
     Leave this browser tab open. Don't select **I have completed identity provider configuration** until you have completed the steps in Step 5.
 7. After completing the Microsoft Entra ID configuration in Step 5, return to UiPath and select **I have completed identity provider configuration**. The Directory integration details section now confirms SCIM provisioning and deprovisioning are active.
 
-    ![Screenshot shows the Directory integration details after SCIM is configured, with Manage SCIM and Remove SCIM buttons.](media/uipath-provisioning-tutorial/configured.png)
+    ![Screenshot shows the Directory integration details after SCIM is configured, with Manage SCIM and Remove SCIM buttons.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/uipath-provisioning-tutorial/configured.png)
 
 ## Step 3: Add UiPath from the Microsoft Entra application gallery
 
-Add UiPath from the Microsoft Entra application gallery to start managing provisioning to UiPath. If you have previously setup UiPath for SSO, you can use the same application. However, we recommend that you create a separate app when testing out the integration initially. Learn more about adding an application from the gallery [here](../enterprise-apps/add-application-portal).
+Add UiPath from the Microsoft Entra application gallery to start managing provisioning to UiPath. If you have previously setup UiPath for SSO, you can use the same application. However, we recommend that you create a separate app when testing out the integration initially. Learn more about adding an application from the gallery [here](../enterprise-apps/add-application-portal.md).
 
 ## Step 4: Define who is in scope for provisioning
 
-The Microsoft Entra provisioning service allows you to scope who is provisioned based on assignment to the application, or based on attributes of the user or group. If you choose to scope who is provisioned to your app based on assignment, you can use the [steps to assign users and groups to the application](../enterprise-apps/assign-user-or-group-access-portal). If you choose to scope who is provisioned based solely on attributes of the user or group, you can [use a scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
+The Microsoft Entra provisioning service allows you to scope who is provisioned based on assignment to the application, or based on attributes of the user or group. If you choose to scope who is provisioned to your app based on assignment, you can use the [steps to assign users and groups to the application](../enterprise-apps/assign-user-or-group-access-portal.md). If you choose to scope who is provisioned based solely on attributes of the user or group, you can [use a scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
 
-- Start small. Test with a small set of users and groups before rolling out to everyone. When scope for provisioning is set to assigned users and groups, you can control this by assigning one or two users or groups to the app. When scope is set to all users and groups, you can specify an [attribute based scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-- If you need extra roles, you can [update the application manifest](../../identity-platform/howto-add-app-roles-in-apps) to add new roles.
+- Start small. Test with a small set of users and groups before rolling out to everyone. When scope for provisioning is set to assigned users and groups, you can control this by assigning one or two users or groups to the app. When scope is set to all users and groups, you can specify an [attribute based scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+- If you need extra roles, you can [update the application manifest](../../identity-platform/howto-add-app-roles-in-apps.md) to add new roles.
 
 ## Step 5: Configure automatic user provisioning to UiPath
 
@@ -121,19 +121,19 @@ This section guides you through the steps to configure the Microsoft Entra provi
 
 ### Configure automatic user provisioning for UiPath in Microsoft Entra ID
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an app owner or a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an app owner or a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**
 
-    ![Screenshot shows the enterprise applications blade.](common/enterprise-applications.png)
+    ![Screenshot shows the enterprise applications blade.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select **UiPath**.
 
-    ![Screenshot shows the UiPath link in the Applications list.](common/all-applications.png)
+    ![Screenshot shows the UiPath link in the Applications list.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Provisioning** tab.
 
-    ![Screenshot shows the provisioning tab.](common/provisioning.png)
+    ![Screenshot shows the provisioning tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 5. Select **+ New configuration**.
 
-    ![Screenshot of new configuration.](common/application-provisioning.png)
+    ![Screenshot of new configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 6. In the connection details, enter the values obtained from Step 2 based on your chosen authorization method:
 
     **For OAuth2 client credentials grant (Recommended):**
@@ -150,14 +150,14 @@ This section guides you through the steps to configure the Microsoft Entra provi
 
     Select **Test Connection** to ensure Microsoft Entra ID can connect to UiPath. If the connection fails, verify the values entered match those provided in Step 2 and try again.
 
-    ![Screenshot of Provisioning test connection.](common/provisioning-test-connection.png)
+    ![Screenshot of Provisioning test connection.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-test-connection.png)
 7. Select **Create** to create your configuration.
 8. Select **Properties** on the **Overview** page.
 9. Select the **Edit** icon to edit the properties. Enable notification emails and provide an email to receive quarantine notifications. Enable **Accidental deletions prevention**. Select **Apply** to save the changes.
 
-    ![Screenshot of Provisioning properties.](common/provisioning-properties.png)
+    ![Screenshot of Provisioning properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 10. Select **Attribute Mapping** in the left panel and select **users**.
-11. Review the user attributes that are synchronized from Microsoft Entra ID to UiPath in the **Attribute-Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in UiPath for update operations. If you choose to change the [matching target attribute](../app-provisioning/customize-application-attributes), you need to ensure that the UiPath API supports filtering users based on that attribute. Select the **Save** button to commit any changes.
+11. Review the user attributes that are synchronized from Microsoft Entra ID to UiPath in the **Attribute-Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in UiPath for update operations. If you choose to change the [matching target attribute](../app-provisioning/customize-application-attributes.md), you need to ensure that the UiPath API supports filtering users based on that attribute. Select the **Save** button to commit any changes.
 
     | Attribute | Type | Supported for filtering | Required by UiPath |
     | --- | --- | --- | --- |
@@ -171,13 +171,13 @@ This section guides you through the steps to configure the Microsoft Entra provi
     | addresses[type eq "work"].locality | String |  |  |
     | urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:organization | String |  |  |
     | urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:department | String |  |  |
-12. To configure scoping filters, refer to the following instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
+12. To configure scoping filters, refer to the following instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
 13. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
 ## Step 6: Monitor your deployment
 
 Once you configure provisioning, use the following resources to monitor your deployment:
 
-1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs) to determine which users are provisioned successfully or unsuccessfully
-2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user) to see the status of the provisioning cycle and how close it's to completion
-3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status) article.
+1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs.md) to determine which users are provisioned successfully or unsuccessfully
+2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md) to see the status of the provisioning cycle and how close it's to completion
+3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status.md) article.

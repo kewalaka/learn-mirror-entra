@@ -39,16 +39,16 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 Learn to secure Oracle E-Business Suite (EBS) using Microsoft Entra ID, with F5 BIG-IP Easy Button Guided Configuration. Integrating a BIG-IP with Microsoft Entra ID has many benefits:
 
 - Improved Zero Trust governance through Microsoft Entra preauthentication and Conditional Access
-    - See, [What is Conditional Access?](../conditional-access/overview)
-    - See, [Zero Trust security](/en-us/azure/security/fundamentals/zero-trust)
+    - See, [What is Conditional Access?](../conditional-access/overview.md)
+    - See, [Zero Trust security](https://learn.microsoft.com/en-us/azure/security/fundamentals/zero-trust)
 - Full SSO between Microsoft Entra ID and BIG-IP published services
 - Managed identities and access from one control plane
     - See, the [Microsoft Entra admin center](https://entra.microsoft.com)
 
 Learn more:
 
-- [Integrate F5 BIG-IP with Microsoft Entra ID](f5-integration)
-- [Enable SSO for an enterprise application](add-application-portal-setup-sso)
+- [Integrate F5 BIG-IP with Microsoft Entra ID](f5-integration.md)
+- [Enable SSO for an enterprise application](add-application-portal-setup-sso.md)
 
 ## Scenario description
 
@@ -73,7 +73,7 @@ The secure hybrid access (SHA) solution has the following components:
 
 SHA supports SP- and IdP-initiated flows. The following diagram illustrates the SP-initiated flow.
 
-![Diagram of secure hybrid access, based on the SP-initiated flow.](media/f5-big-ip-oracle/sp-initiated-flow.png)
+![Diagram of secure hybrid access, based on the SP-initiated flow.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-oracle/sp-initiated-flow.png)
 
 1. User connects to application endpoint (BIG-IP).
 2. BIG-IP APM access policy redirects user to Microsoft Entra ID (SAML IdP).
@@ -92,16 +92,16 @@ You need the following components:
     - If you don't have one, get an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)
 - A Cloud Application Administrator, or Application Administrator role.
 - A BIG-IP or deploy a BIG-IP Virtual Edition (VE) in Azure
-    - See, [Deploy F5 BIG-IP Virtual Edition VM in Azure](f5-bigip-deployment-guide)
+    - See, [Deploy F5 BIG-IP Virtual Edition VM in Azure](f5-bigip-deployment-guide.md)
 - Any of the following F5 BIG-IP license SKUs:
     - F5 BIG-IP® Best bundle
     - F5 BIG-IP Access Policy Manager™ (APM) standalone license
     - F5 BIG-IP Access Policy Manager™ (APM) add-on license on a BIG-IP F5 BIG-IP® Local Traffic Manager™ (LTM)
     - 90-day BIG-IP full feature trial. See, [Free Trials](https://www.f5.com/trial/big-ip-trial.php).
 - User identities synchronized from an on-premises directory to Microsoft Entra ID
-    - See, [Microsoft Entra Connect Sync: Understand and customize synchronization](../hybrid/connect/how-to-connect-sync-whatis)
+    - See, [Microsoft Entra Connect Sync: Understand and customize synchronization](../hybrid/connect/how-to-connect-sync-whatis.md)
 - An SSL certificate to publish services over HTTPS, or use default certificates while testing
-    - See, [SSL profile](f5-bigip-deployment-guide#ssl-profile)
+    - See, [SSL profile](f5-bigip-deployment-guide.md#ssl-profile)
 - An Oracle EBS, Oracle AccessGate, and an LDAP-enabled Oracle Internet Database (OID)
 
 ## BIG-IP configuration method
@@ -116,11 +116,11 @@ Replace example strings or values with those in your environment.
 
 Before a client or service accesses Microsoft Graph, the Microsoft identity platform must trust it.
 
-Learn more: [Quickstart: Register an application with the Microsoft identity platform](../../identity-platform/quickstart-register-app)
+Learn more: [Quickstart: Register an application with the Microsoft identity platform](../../identity-platform/quickstart-register-app.md)
 
 Create a tenant app registration to authorize the Easy Button access to Graph. The BIG-IP pushes configurations to establish a trust between a SAML SP instance for published application, and Microsoft Entra ID as the SAML IdP.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations** &gt; **New registration**.
 3. Enter an application **Name**. For example, F5 BIG-IP Easy Button.
 4. Specify who can use the application &gt; **Accounts in this organizational directory only**.
@@ -153,7 +153,7 @@ Create a tenant app registration to authorize the Easy Button access to Graph. T
 6. Select **Next**.
 7. Use the graphic to help publish your application.
 
-    ![Screenshot of graphic indicating configuration areas.](media/f5-big-ip-easy-button-ldap/config-steps-flow.png#lightbox)
+    ![Screenshot of graphic indicating configuration areas.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-easy-button-ldap/config-steps-flow.png#lightbox)
 
 ### Configuration Properties
 
@@ -174,23 +174,23 @@ Use Service Provider settings for the properties of the SAML SP instance of the 
 1. For **Host**, enter the public FQDN of the application.
 2. For **Entity ID**, enter the identifier Microsoft Entra ID uses for the SAML SP requesting a token.
 
-    ![Screenshot for Service Provider input and options.](media/f5-big-ip-oracle/service-provider-settings.png)
+    ![Screenshot for Service Provider input and options.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-oracle/service-provider-settings.png)
 3. (Optional) In **Security Settings**, select or clear the **Enable Encrypted Assertion** option. Encrypting assertions between Microsoft Entra ID and the BIG-IP APM means the content tokens can't be intercepted, nor personal or corporate data compromised.
 4. From the **Assertion Decryption Private Key** list, select **Create New**
 
-    ![Screenshot of Create New options in the Assertion Decryption Private Key dropdown.](media/f5-big-ip-oracle/configure-security-create-new.png)
+    ![Screenshot of Create New options in the Assertion Decryption Private Key dropdown.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-oracle/configure-security-create-new.png)
 5. Select **OK**.
 6. The **Import SSL Certificate and Keys** dialog appears in a new tab.
 7. Select **PKCS 12 (IIS)**.
 8. The certificate and private key are imported.
 9. Close the browser tab to return to the main tab.
 
-    ![Screenshot of input for Import Type, Certificate and Key Name, and Password.](media/f5-big-ip-oracle/import-ssl-certificates-and-keys.png)
+    ![Screenshot of input for Import Type, Certificate and Key Name, and Password.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-oracle/import-ssl-certificates-and-keys.png)
 10. Select **Enable Encrypted Assertion**.
 11. For enabled encryption, from the **Assertion Decryption Private Key** list, select the certificate private key BIG-IP APM uses to decrypt Microsoft Entra assertions.
 12. For enabled encryption,from the **Assertion Decryption Certificate** list, select the certificate BIG-IP uploads to Microsoft Entra ID to encrypt the issued SAML assertions.
 
-    ![Screenshot of selected certificates for Assertion Decryption Private Key and Assertion Decryption Certificate.](media/f5-big-ip-easy-button-ldap/service-provider-security-settings.png)
+    ![Screenshot of selected certificates for Assertion Decryption Private Key and Assertion Decryption Certificate.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-easy-button-ldap/service-provider-security-settings.png)
 
 ### Microsoft Entra ID
 
@@ -209,16 +209,16 @@ Easy Button has application templates for Oracle PeopleSoft, Oracle E-Business S
 6. In **Signing Key Passphrase**, enter the certificate password.
 7. (Optional) Enable **Signing Option**. This option ensures BIG-IP accepts tokens and claims signed by Microsoft Entra ID.
 
-    ![Screenshot of options and entries for Signing Key, Signing Certificate, and Signing Key Passphrase.](media/f5-big-ip-easy-button-ldap/azure-configuration-sign-certificates.png)
+    ![Screenshot of options and entries for Signing Key, Signing Certificate, and Signing Key Passphrase.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-easy-button-ldap/azure-configuration-sign-certificates.png)
 8. For **User And User Groups**, add a user or group for testing, otherwise all access is denied. Users and user groups are dynamically queried from the Microsoft Entra tenant and authorize access to the application.
 
-    ![Screenshot of the Add option under User And User Groups.](media/f5-big-ip-easy-button-ldap/azure-configuration-add-user-groups.png)
+    ![Screenshot of the Add option under User And User Groups.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-easy-button-ldap/azure-configuration-add-user-groups.png)
 
 #### User Attributes & Claims
 
 When a user authenticates, Microsoft Entra ID issues a SAML token with default claims and attributes identifying the user. The **User Attributes & Claims** tab has default claims to issue for the new application. Use this area to configure more claims. If needed, add Microsoft Entra attributes, however the Oracle EBS scenario requires the default attributes.
 
-![Screenshot of options and entries for User Attributes and Claims.](media/f5-big-ip-kerberos-easy-button/user-attributes-claims.png)
+![Screenshot of options and entries for User Attributes and Claims.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-kerberos-easy-button/user-attributes-claims.png)
 
 #### Additional User Attributes
 
@@ -233,14 +233,14 @@ The **Additional User Attributes** tab supports distributed systems that require
 7. For **Admin DN**, enter the account distinguished name APM uses to authenticate LDAP queries.
 8. For **Admin Password**, enter the password.
 
-    ![Screenshot of options and entries for Additional User Attributes.](media/f5-big-ip-oracle/additional-user-attributes.png)
+    ![Screenshot of options and entries for Additional User Attributes.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-oracle/additional-user-attributes.png)
 9. Leave the default **LDAP Schema Attributes**.
 
-    ![Screenshot for LDAP schema attributes](media/f5-big-ip-oracle/ldap-schema-attributes.png)
+    ![Screenshot for LDAP schema attributes](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-oracle/ldap-schema-attributes.png)
 10. Under **LDAP Query Properties**, for **Search Dn** enter the LDAP server base node for user object search.
 11. For **Required Attributes**, enter the user object attribute name to be returned from the LDAP directory. For EBS, the default is **orclguid**.
 
-    ![Screenshot of entries and options for LDAP Query Properties](media/f5-big-ip-oracle/ldap-query-properties.png)
+    ![Screenshot of entries and options for LDAP Query Properties](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-oracle/ldap-query-properties.png)
 
 #### Conditional Access Policy
 
@@ -256,7 +256,7 @@ To select a policy for the application to be published:
 
     The **Include** or **Exclude** option is selected for some policies. If both options are checked, the policy is unenforced.
 
-    ![Screenshot of the Exclude option selected for four polices.](media/f5-big-ip-easy-button-ldap/conditional-access-policy.png)
+    ![Screenshot of the Exclude option selected for four polices.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-easy-button-ldap/conditional-access-policy.png)
 
     Note
 
@@ -272,7 +272,7 @@ A virtual server is a BIG-IP data plane object represented by a virtual IP addre
 4. For **Redirect Port**, enter **80**, and select **HTTP**. This action redirects incoming HTTP client traffic to HTTPS.
 5. Select the **Client SSL Profile** you created, or leave the default for testing. Client SSL Profile enables the virtual server for HTTPS. Client connections are encrypted over TLS.
 
-    ![Screenshot of options and selections for Virtual Server Properties.](media/f5-big-ip-easy-button-ldap/virtual-server.png)
+    ![Screenshot of options and selections for Virtual Server Properties.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-easy-button-ldap/virtual-server.png)
 
 ### Pool Properties
 
@@ -283,12 +283,12 @@ The **Application Pool** tab has services behind a BIG-IP, a pool with one or mo
 3. Under **Pool Servers**, select and enter an **IP Address/Node Name** and **Port** for the servers hosting Oracle EBS.
 4. Select **HTTPS**.
 
-    ![Screenshot of options and selections for Pool Properties](media/f5-big-ip-oracle/application-pool.png)
+    ![Screenshot of options and selections for Pool Properties](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-oracle/application-pool.png)
 5. Under **Access Gate Pool** confirm the **Access Gate Subpath**.
 6. For **Pool Servers** select and enter an **IP Address/Node Name** and **Port** for the servers hosting Oracle EBS.
 7. Select **HTTPS**.
 
-    ![Screenshot of options and entries for Access Gate Pool.](media/f5-big-ip-oracle/accessgate-pool.png)
+    ![Screenshot of options and entries for Access Gate Pool.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-oracle/accessgate-pool.png)
 
 #### Single Sign-On & HTTP Headers
 
@@ -302,7 +302,7 @@ The Easy Button wizard supports Kerberos, OAuth Bearer, and HTTP authorization h
 6. For **Header Name**, enter **USER\_ORCLGUID**.
 7. For **Header Value**, enter **%{session.ldap.last.attr.orclguid}**.
 
-    ![Screenshot of entries and selections for Header Operation, Header Name, and Header Value.](media/f5-big-ip-oracle/sso-and-http-headers.png)
+    ![Screenshot of entries and selections for Header Operation, Header Name, and Header Value.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-oracle/sso-and-http-headers.png)
 
     Note
 
@@ -326,7 +326,7 @@ If you can't change the app, have the BIG-IP listen for the application sign out
 
 Learn more:
 
-- [PeopleSoft SLO Logout](f5-big-ip-oracle-peoplesoft-easy-button#peoplesoft-single-logout)
+- [PeopleSoft SLO Logout](f5-big-ip-oracle-peoplesoft-easy-button.md#peoplesoft-single-logout)
 - Go to support.f5.com for:
     - [K42052145: Configuring automatic session termination (logout) based on a URI-referenced file name](https://support.f5.com/csp/article/K42052145)
     - [K12056: Overview of the Logout URI Include option](https://support.f5.com/csp/article/K12056)
@@ -348,7 +348,7 @@ For increased security, block direct application access, thereby enforcing a pat
 
 Sometimes, the Guided Configuration templates lack flexibility for requirements.
 
-Learn more: [Tutorial: Configure F5 BIG-IP's Access Policy Manager for header-based SSO](f5-big-ip-header-advanced).
+Learn more: [Tutorial: Configure F5 BIG-IP's Access Policy Manager for header-based SSO](f5-big-ip-header-advanced.md).
 
 ### Manually change configurations
 
@@ -357,7 +357,7 @@ Alternatively, in BIG-IP disable the Guided Configuration strict management mode
 1. Navigate to **Access &gt; Guided Configuration**.
 2. On the right end of the row for your application configuration, select the **padlock** icon.
 
-    ![Screenshot of the padlock icon](media/f5-big-ip-oracle/strict-mode-padlock.png)
+    ![Screenshot of the padlock icon](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5-big-ip-oracle/strict-mode-padlock.png)
 
 After you disable strict mode, you can't make changes with the wizard. However, BIG-IP objects associated with the published app instance are unlocked for management.
 

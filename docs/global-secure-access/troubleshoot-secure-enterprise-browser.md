@@ -44,8 +44,8 @@ Before you begin, have access to the affected employee's work profile and the ad
     - **Windows or macOS:** Version **157.0.4341.46** or newer.
     - **Android:** Version **159.0.4402.56** or newer.
 - An employee work account in the tenant configured for Global Secure Access. Business-to-business (B2B) guest accounts aren't supported.
-- Access to review your [secure enterprise browser configuration](how-to-configure-global-secure-access-browser-settings), including traffic forwarding profiles and Edge Management Experience (EMX) policy assignments.
-- Access to Global Secure Access traffic logs and, for configuration changes, the required administrative roles. See [Global Secure Access traffic logs](how-to-view-traffic-logs).
+- Access to review your [secure enterprise browser configuration](how-to-configure-global-secure-access-browser-settings.md), including traffic forwarding profiles and Edge Management Experience (EMX) policy assignments.
+- Access to Global Secure Access traffic logs and, for configuration changes, the required administrative roles. See [Global Secure Access traffic logs](how-to-view-traffic-logs.md).
 - For Private Access issues, access to the private application's configuration and its connector administrator.
 
 ## Troubleshooting checklist
@@ -70,7 +70,7 @@ Confirm that you're testing a supported browser profile:
 3. On Windows or macOS, open `edge://signin-internals` to review browser sign-in status. Record any relevant errors rather than switching to a personal profile for the test.
 4. Confirm that the same employee is included in the applicable Global Secure Access and EMX assignments.
 
-For information about the browser diagnostic pages, see [Microsoft Edge sign-in and policy diagnostics](/en-us/deployedge/microsoft-edge-troubleshoot-enterprise-sync). Use the sign-in checks for this investigation, not the sync reset procedures.
+For information about the browser diagnostic pages, see [Microsoft Edge sign-in and policy diagnostics](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-troubleshoot-enterprise-sync). Use the sign-in checks for this investigation, not the sync reset procedures.
 
 ### Check Global Secure Access client coexistence
 
@@ -83,13 +83,13 @@ Check whether the Global Secure Access client is enabled on the affected device:
 
 Review both the browser enablement settings and the profiles that calculate the employee's forwarding policy:
 
-1. In the Microsoft Entra admin center, review the secure enterprise browser configuration described in [Enable browser access](how-to-configure-global-secure-access-browser-settings#enable-browser-access-in-the-global-secure-access-portal).
+1. In the Microsoft Entra admin center, review the secure enterprise browser configuration described in [Enable browser access](how-to-configure-global-secure-access-browser-settings.md#enable-browser-access-in-the-global-secure-access-portal).
 2. Confirm that Internet Access and Microsoft 365 are enabled together if you want to forward those traffic types. Check Private Access separately.
 3. Go to **Global Secure Access** &gt; **Connect** &gt; **Traffic forwarding**.
 4. Review the enabled profiles, their user and group assignments, and the rules for the failing destination. Check whether a rule forwards or bypasses that destination.
 5. Compare the Global Secure Access assignments with the employees assigned the EMX policy.
 
-The EMX policy enables the integration; the forwarding rules come from Global Secure Access profiles, as they do for the Global Secure Access client. See [Traffic forwarding profiles](concept-traffic-forwarding) and [Assign users to traffic forwarding profiles](how-to-manage-users-groups-assignment).
+The EMX policy enables the integration; the forwarding rules come from Global Secure Access profiles, as they do for the Global Secure Access client. See [Traffic forwarding profiles](concept-traffic-forwarding.md) and [Assign users to traffic forwarding profiles](how-to-manage-users-groups-assignment.md).
 
 ### Check the EMX policy and effective Edge settings
 
@@ -102,9 +102,9 @@ Compare the intended cloud configuration with the policy Edge actually receives:
 5. In the affected Edge work profile, open `edge://policy`. Check the effective value and source of `GlobalSecureAccessForwardingProxyEnabled` and any reported errors or conflicts.
 6. If you changed the policy, restart Edge and check the effective value again.
 
-EMX is the only supported configuration method for enabling this integration in the preview. Don't substitute an Intune app policy. For general cloud-policy assignment and priority behavior, see [Microsoft Edge management service](/en-us/deployedge/microsoft-edge-management-service).
+EMX is the only supported configuration method for enabling this integration in the preview. Don't substitute an Intune app policy. For general cloud-policy assignment and priority behavior, see [Microsoft Edge management service](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-management-service).
 
-For the configuration steps, see [Configure Global Secure Access policy in Microsoft Edge secure enterprise browser settings](how-to-configure-global-secure-access-edge-policy).
+For the configuration steps, see [Configure Global Secure Access policy in Microsoft Edge secure enterprise browser settings](how-to-configure-global-secure-access-edge-policy.md).
 
 ### Review traffic logs and policy decisions
 
@@ -117,11 +117,11 @@ Correlate the failing browser request with Global Secure Access logs:
 5. Review the matching transactions. Compare the traffic type and action, such as **Allowed** or **Denied**, with the intended forwarding and security policies.
 6. Open the matching details and record the **Connection ID** and **Transaction ID**, when available, for further investigation.
 
-See [Use Global Secure Access traffic logs](how-to-view-traffic-logs) for available filters and columns. A missing matching entry isn't enough to establish that forwarding failed; recheck the time range, filters, destination, and configuration.
+See [Use Global Secure Access traffic logs](how-to-view-traffic-logs.md) for available filters and columns. A missing matching entry isn't enough to establish that forwarding failed; recheck the time range, filters, destination, and configuration.
 
-If the behavior changed after an administrator updated configuration, review **Global Secure Access** &gt; **Monitor** &gt; **Audit logs**. See [Access Global Secure Access audit logs](how-to-access-audit-logs).
+If the behavior changed after an administrator updated configuration, review **Global Secure Access** &gt; **Monitor** &gt; **Audit logs**. See [Access Global Secure Access audit logs](how-to-access-audit-logs.md).
 
-For authentication or Conditional Access failures, review the affected event under **Entra ID** &gt; **Monitoring & health** &gt; **Sign-in logs**. Use [Troubleshoot Microsoft Entra sign-in errors](../identity/monitoring-health/howto-troubleshoot-sign-in-errors) to investigate the reported failure.
+For authentication or Conditional Access failures, review the affected event under **Entra ID** &gt; **Monitoring & health** &gt; **Sign-in logs**. Use [Troubleshoot Microsoft Entra sign-in errors](../identity/monitoring-health/howto-troubleshoot-sign-in-errors.md) to investigate the reported failure.
 
 ### Check Internet Access security and TLS inspection policies
 
@@ -132,7 +132,7 @@ For an internet request that is denied or isn't inspected as expected, check the
 3. Go to **Global Secure Access** &gt; **Secure** &gt; **TLS inspection policies**. Review the rules for the destination, including bypass rules and the **Default action**.
 4. Confirm that the intended TLS inspection policy is linked to the appropriate security profile and that the certificate authority is active and enabled.
 
-For configuration details, see [Web content filtering](how-to-configure-web-content-filtering) and [TLS inspection policies](how-to-transport-layer-security). Use those articles for service-side policy configuration, not their Global Secure Access client setup or manual device certificate-deployment procedures.
+For configuration details, see [Web content filtering](how-to-configure-web-content-filtering.md) and [TLS inspection policies](how-to-transport-layer-security.md). Use those articles for service-side policy configuration, not their Global Secure Access client setup or manual device certificate-deployment procedures.
 
 Microsoft 365 traffic isn't subject to TLS inspection or web filtering policies in this preview. Use an Internet Access destination, not a Microsoft 365 destination, to test those protections.
 
@@ -146,7 +146,7 @@ For a failing private web application, check its assignment, destination, and co
 4. Go to **Global Secure Access** &gt; **Connect** &gt; **Connectors**. Check that the selected group has an active connector.
 5. Work with the connector administrator to check name resolution and connectivity from the connector server to the backend application.
 
-See [Configure per-app access](how-to-configure-per-app-access) and [Troubleshoot connectors](troubleshoot-connectors). Private DNS isn't supported in the browser preview; use FQDN-based private web application definitions.
+See [Configure per-app access](how-to-configure-per-app-access.md) and [Troubleshoot connectors](troubleshoot-connectors.md). Private DNS isn't supported in the browser preview; use FQDN-based private web application definitions.
 
 On Windows or macOS, if the main page opens but sign-in or page resources fail, use the DevTools Network tool to identify the failing destinations. Compare those destinations with your forwarding rules and private application segments.
 
@@ -199,7 +199,7 @@ Use the Network tool to identify which requests fail:
 3. Select **Preserve log** if the issue involves navigation between pages.
 4. Refresh the page or reproduce the failing action. Record failed request destinations, status or error information, and timing.
 
-See [Microsoft Edge DevTools Network reference](/en-us/microsoft-edge/devtools/network/reference) for request details. Record only the headers needed for the investigation; request headers can contain credentials.
+See [Microsoft Edge DevTools Network reference](https://learn.microsoft.com/en-us/microsoft-edge/devtools/network/reference) for request details. Record only the headers needed for the investigation; request headers can contain credentials.
 
 ### Capture an Edge network trace
 
@@ -217,7 +217,7 @@ To capture one reproduction:
 4. Return to the capture tab and select **Stop Logging** promptly.
 5. Record the reproduction time and the matching Global Secure Access connection and transaction IDs with the capture.
 
-See [Capture network traffic with NetLog](/en-us/troubleshoot/entra/entra-id/app-integration/use-netlog-capture-network-traffic) for capture guidance.
+See [Capture network traffic with NetLog](https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/app-integration/use-netlog-capture-network-traffic) for capture guidance.
 
 ### Prepare information for support
 

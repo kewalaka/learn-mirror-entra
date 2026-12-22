@@ -39,15 +39,15 @@ Use this scenario to help determine the need for Microsoft Entra ID Governance t
 
 The following products and services appear in this guide:
 
-- [Microsoft Entra ID Governance](../id-governance/identity-governance-overview)
-- [Microsoft Entra](../fundamentals/what-is-entra)
-- [Privileged Identity Management (PIM)](../id-governance/privileged-identity-management/pim-configure)
-- [PIM for Groups](../id-governance/privileged-identity-management/concept-pim-for-groups)
-- [Discovery and insights](../id-governance/privileged-identity-management/pim-security-wizard)
-- [Resource dashboards](../id-governance/privileged-identity-management/pim-resource-roles-overview-dashboards)
-- [Microsoft Entra Conditional Access](../identity/conditional-access/overview)
-- [Access reviews](../id-governance/access-reviews-overview)
-- [Microsoft Azure](/en-us/azure/?product=popular)
+- [Microsoft Entra ID Governance](../id-governance/identity-governance-overview.md)
+- [Microsoft Entra](../fundamentals/what-is-entra.md)
+- [Privileged Identity Management (PIM)](../id-governance/privileged-identity-management/pim-configure.md)
+- [PIM for Groups](../id-governance/privileged-identity-management/concept-pim-for-groups.md)
+- [Discovery and insights](../id-governance/privileged-identity-management/pim-security-wizard.md)
+- [Resource dashboards](../id-governance/privileged-identity-management/pim-resource-roles-overview-dashboards.md)
+- [Microsoft Entra Conditional Access](../identity/conditional-access/overview.md)
+- [Access reviews](../id-governance/access-reviews-overview.md)
+- [Microsoft Azure](https://learn.microsoft.com/en-us/azure/?product=popular)
 
 ## Timelines
 
@@ -82,11 +82,11 @@ To prepare for the scenario, perform a discovery of current user lifecycle proce
     - Privileged Role Administrator, or
     - Global Administrator
 
-Learn more about [privileged roles and permissions in Microsoft Entra ID](../identity/role-based-access-control/privileged-roles-permissions).
+Learn more about [privileged roles and permissions in Microsoft Entra ID](../identity/role-based-access-control/privileged-roles-permissions.md).
 
 ## Privileged Identity Management
 
-To manage, control, and monitor access to resources in your organization, use the Privileged Identity Management (PIM) service in Microsoft Entra ID: Microsoft Entra ID, Microsoft Azure, and other services such as [Microsoft 365](/en-us/microsoft-365/security/?view=o365-worldwide&amp;preserve-view=true) or [Microsoft Intune](/en-us/mem/intune/). Also, you can manage and audit administrator roles.
+To manage, control, and monitor access to resources in your organization, use the Privileged Identity Management (PIM) service in Microsoft Entra ID: Microsoft Entra ID, Microsoft Azure, and other services such as [Microsoft 365](https://learn.microsoft.com/en-us/microsoft-365/security/?view=o365-worldwide&preserve-view=true) or [Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/). Also, you can manage and audit administrator roles.
 
 - See users assigned to privileged roles
 - Enable on-demand, JIT administrative access
@@ -98,7 +98,7 @@ To manage, control, and monitor access to resources in your organization, use th
     - **Privileged access groups** - Use PIM for Groups to set up JIT access to members and owners in Microsoft Entra ID security groups, **or**
     - Use the groups for Microsoft Entra ID role and Azure role assignments, also other permissions
 
-Learn how to [start using Privileged Identity Management](../id-governance/privileged-identity-management/pim-getting-started).
+Learn how to [start using Privileged Identity Management](../id-governance/privileged-identity-management/pim-getting-started.md).
 
 ### PIM assignment types
 
@@ -107,17 +107,17 @@ The two assignment types are eligible and active.
 - **Eligible** - Require members to activate the role before use or perform certain actions before role activation. Actions include multifactor authentication (MFA), business justification, or approval from approvers.
 - **Active** - Don't require members to activate the role before use. Active members have privileges assigned ready to use. Use this assignment type for customers without PIM.
 
-Learn how to [assign roles in PIM](../id-governance/privileged-identity-management/pim-how-to-add-role-to-user).
+Learn how to [assign roles in PIM](../id-governance/privileged-identity-management/pim-how-to-add-role-to-user.md).
 
 ### Plan for PIM deployment
 
 To mitigate risks of excessive, unnecessary, or misused access, use PIM for role activation.
 
-Learn how to [plan a PIM deployment](../id-governance/privileged-identity-management/pim-deployment-plan).
+Learn how to [plan a PIM deployment](../id-governance/privileged-identity-management/pim-deployment-plan.md).
 
 ### Discovery and insights
 
-[Discovery and insights](../id-governance/privileged-identity-management/pim-security-wizard) in PIM are an analysis and action feature that shows privileged role assignments. Use it to change permanent role assignments into JIT assignments. Move users to Eligible status or you can remove them, as needed. Create access reviews for Global Administrators. Configure role settings such as:
+[Discovery and insights](../id-governance/privileged-identity-management/pim-security-wizard.md) in PIM are an analysis and action feature that shows privileged role assignments. Use it to change permanent role assignments into JIT assignments. Move users to Eligible status or you can remove them, as needed. Create access reviews for Global Administrators. Configure role settings such as:
 
 - Activation maximum duration
 - MFA on activation
@@ -125,13 +125,13 @@ Learn how to [plan a PIM deployment](../id-governance/privileged-identity-manage
 - Require justification, ticket information, approval, and more
 - Assign duration
 
-Learn how to [manage Microsoft Entra role assignments with PIM APIs](/en-us/graph/api/resources/privilegedidentitymanagementv3-overview?view=graph-rest-1.0&amp;preserve-view=true).
+Learn how to [manage Microsoft Entra role assignments with PIM APIs](https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview?view=graph-rest-1.0&preserve-view=true).
 
 ### PIM for Azure roles
 
 Azure resource role settings define role assignment properties. These properties include multifactor authentication and approval requirements for activation, assignment maximum duration, and notification settings.
 
-Learn to [configure Azure resource role settings in PIM](../id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings), then how to [activate them](../id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles).
+Learn to [configure Azure resource role settings in PIM](../id-governance/privileged-identity-management/pim-resource-roles-configure-role-settings.md), then how to [activate them](../id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles.md).
 
 ## PIM for Groups
 
@@ -153,7 +153,7 @@ You can enable PIM to manage administrative access to resources with role-assign
 - More Microsoft Entra ID roles can manage the group
 - Various roles can change active member credentials
 
-You can [assign administrative roles with PIM for Microsoft Entra roles](/en-us/graph/tutorial-assign-azureadroles?tabs=http&amp;preserve-view=true).
+You can [assign administrative roles with PIM for Microsoft Entra roles](https://learn.microsoft.com/en-us/graph/tutorial-assign-azureadroles?tabs=http&preserve-view=true).
 
 ### PIM for Groups considerations
 
@@ -174,7 +174,7 @@ Use resource dashboards for access reviews in PIM.
 - Charts with distribution of role assignments by assignment type
 - A data area with new role assignments
 
-Learn about [using a resource dashboard to perform an access review in PIM](../id-governance/privileged-identity-management/pim-resource-roles-overview-dashboards).
+Learn about [using a resource dashboard to perform an access review in PIM](../id-governance/privileged-identity-management/pim-resource-roles-overview-dashboards.md).
 
 ### Access reviews in PIM
 
@@ -204,33 +204,33 @@ Azure roles:
 
 You can require eligible users to satisfy Conditional Access policy requirements using Conditional Access authentication context. Administrators can add security requirements through Conditional Access policies:
 
-- Require elevation only from [Intune-compliant device](/en-us/mem/intune/protect/compliance-policy-monitor)
+- Require elevation only from [Intune-compliant device](https://learn.microsoft.com/en-us/mem/intune/protect/compliance-policy-monitor)
 - Enforce strong authentication methods, like phishing resistance
 
 For more information:
 
-- [Developer guide for Conditional Access authentication context](../identity-platform/developer-guide-conditional-access-authentication-context)
-- [Require Conditional Access authentication context](/en-us/azure/active-directory/privileged-identity-management/pim-how-to-change-default-settings)
-- [Monitor results of your Intune device-compliance policies](/en-us/mem/intune/protect/compliance-policy-monitor)
+- [Developer guide for Conditional Access authentication context](../identity-platform/developer-guide-conditional-access-authentication-context.md)
+- [Require Conditional Access authentication context](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-how-to-change-default-settings)
+- [Monitor results of your Intune device-compliance policies](https://learn.microsoft.com/en-us/mem/intune/protect/compliance-policy-monitor)
 
 ## Deploy PIM
 
-1. [Discover Azure resources you want to manage in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-discover-resources)
-2. [Bring groups into PIM](/en-us/azure/active-directory/privileged-identity-management/groups-discover-groups)
-3. [Learn role settings for Microsoft Entra ID roles](/en-us/azure/active-directory/privileged-identity-management/pim-how-to-change-default-settings)
-4. [Learn role settings for Azure resource roles](/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-configure-role-settings)
-5. [Enable group settings for PIM](/en-us/azure/active-directory/privileged-identity-management/groups-role-settings)
-6. [Assign Microsoft Entra ID roles in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-how-to-add-role-to-user)
-7. [Assign Azure resources in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-assign-roles)
-8. [Assign Groups in PIM](/en-us/azure/active-directory/privileged-identity-management/groups-assign-member-owner)
-9. [Activate Microsoft Entra ID roles in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-how-to-activate-role)
-10. [Activate Azure resources in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-activate-your-roles)
-11. [Activate groups in PIM](/en-us/azure/active-directory/privileged-identity-management/groups-activate-roles)
-12. [Approve Microsoft Entra ID roles in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-approval-workflow)
-13. [Approve Azure resources in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-approval-workflow)
-14. [Approve Groups in PIM](/en-us/azure/active-directory/privileged-identity-management/groups-approval-workflow)
-15. [Extend Microsoft Entra ID roles in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-how-to-renew-extend)
-16. [Extend Azure resources in PIM](/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-renew-extend)
-17. [Extend groups in PIM](/en-us/azure/active-directory/privileged-identity-management/groups-renew-extend)
-18. [Create an access review](/en-us/azure/active-directory/privileged-identity-management/pim-create-roles-and-resource-roles-review)
-19. [Perform an access review](/en-us/azure/active-directory/privileged-identity-management/pim-perform-roles-and-resource-roles-review)
+1. [Discover Azure resources you want to manage in PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-discover-resources)
+2. [Bring groups into PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/groups-discover-groups)
+3. [Learn role settings for Microsoft Entra ID roles](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-how-to-change-default-settings)
+4. [Learn role settings for Azure resource roles](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-configure-role-settings)
+5. [Enable group settings for PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/groups-role-settings)
+6. [Assign Microsoft Entra ID roles in PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-how-to-add-role-to-user)
+7. [Assign Azure resources in PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-assign-roles)
+8. [Assign Groups in PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/groups-assign-member-owner)
+9. [Activate Microsoft Entra ID roles in PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-how-to-activate-role)
+10. [Activate Azure resources in PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-activate-your-roles)
+11. [Activate groups in PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/groups-activate-roles)
+12. [Approve Microsoft Entra ID roles in PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-approval-workflow)
+13. [Approve Azure resources in PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-approval-workflow)
+14. [Approve Groups in PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/groups-approval-workflow)
+15. [Extend Microsoft Entra ID roles in PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-how-to-renew-extend)
+16. [Extend Azure resources in PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-resource-roles-renew-extend)
+17. [Extend groups in PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/groups-renew-extend)
+18. [Create an access review](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-create-roles-and-resource-roles-review)
+19. [Perform an access review](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-perform-roles-and-resource-roles-review)

@@ -40,108 +40,108 @@ Microsoft Entra ID is an Identity and Access Management (IAM) system. It provide
 
 ### Overview
 
-- [What is application management?](what-is-application-management)
+- [What is application management?](what-is-application-management.md)
 
 ### Concept
 
-- [What type of apps does Microsoft Entra support?](../../identity-platform/v2-app-types)
-- [What is single sign-on?](what-is-single-sign-on)
+- [What type of apps does Microsoft Entra support?](../../identity-platform/v2-app-types.md)
+- [What is single sign-on?](what-is-single-sign-on.md)
 
 ## Develop an app
 
 ### Concept
 
-- [Authentication and authorization concepts](../../identity-platform/authentication-vs-authorization)
+- [Authentication and authorization concepts](../../identity-platform/authentication-vs-authorization.md)
 
 ### How-To Guide
 
-- [Build an app using Microsoft identities or social accounts](../../identity-platform/v2-overview)
+- [Build an app using Microsoft identities or social accounts](../../identity-platform/v2-overview.md)
 
 ## Integrate an app with the tenant
 
 ### How-To Guide
 
-- [Get started with app integration](plan-an-application-integration)
-- [Add a preintegrated cloud application](add-application-portal)
-- [Register your app](../../identity-platform/quickstart-register-app)
-- [Migrate AD FS apps to Microsoft Entra ID](migrate-adfs-apps-stages)
+- [Get started with app integration](plan-an-application-integration.md)
+- [Add a preintegrated cloud application](add-application-portal.md)
+- [Register your app](../../identity-platform/quickstart-register-app.md)
+- [Migrate AD FS apps to Microsoft Entra ID](migrate-adfs-apps-stages.md)
 
 ## Configure an app
 
 ### How-To Guide
 
-- [Configure app properties](add-application-portal-configure)
-- [Assign users and groups](assign-user-or-group-access-portal)
-- [Provision an app](../../id-governance/what-is-provisioning)
-- [Configure My Apps](myapps-overview)
+- [Configure app properties](add-application-portal-configure.md)
+- [Assign users and groups](assign-user-or-group-access-portal.md)
+- [Provision an app](../../id-governance/what-is-provisioning.md)
+- [Configure My Apps](myapps-overview.md)
 
 ### Reference
 
-- [Manage applications using Microsoft Graph API](/en-us/graph/api/resources/applications-api-overview?view=graph-rest-1.0)
+- [Manage applications using Microsoft Graph API](https://learn.microsoft.com/en-us/graph/api/resources/applications-api-overview?view=graph-rest-1.0)
 
 ## Secure an app
 
 ### How-To Guide
 
-- [Set up Conditional Access](../conditional-access/concept-conditional-access-cloud-apps)
-- [Set up multifactor authentication](../authentication/howto-mfa-getstarted)
-- [Manage certificates](tutorial-manage-certificates-for-federated-single-sign-on)
-- [Set up tenant restrictions](tenant-restrictions)
-- [Configure token encryption](howto-saml-token-encryption)
-- [Use Defender for Cloud Apps](cloud-app-security)
-- [Act on overprivileged and suspicious app](manage-application-permissions)
+- [Set up Conditional Access](../conditional-access/concept-conditional-access-cloud-apps.md)
+- [Set up multifactor authentication](../authentication/howto-mfa-getstarted.md)
+- [Manage certificates](tutorial-manage-certificates-for-federated-single-sign-on.md)
+- [Set up tenant restrictions](tenant-restrictions.md)
+- [Configure token encryption](howto-saml-token-encryption.md)
+- [Use Defender for Cloud Apps](cloud-app-security.md)
+- [Act on overprivileged and suspicious app](manage-application-permissions.md)
 
 ## Manage app access
 
 ### Overview
 
-- [Identity governance](../../id-governance/identity-governance-overview)
-- [User and admin consent](user-admin-consent-overview)
+- [Identity governance](../../id-governance/identity-governance-overview.md)
+- [User and admin consent](user-admin-consent-overview.md)
 
 ### How-To Guide
 
-- [Assign roles](../../identity-platform/howto-add-app-roles-in-apps)
-- [Configure user consent](configure-user-consent)
-- [Configure admin consent](configure-admin-consent-workflow)
-- [Configure permissions classification](configure-permission-classifications)
-- [Manage entitlement](../../id-governance/entitlement-management-scenarios)
+- [Assign roles](../../identity-platform/howto-add-app-roles-in-apps.md)
+- [Configure user consent](configure-user-consent.md)
+- [Configure admin consent](configure-admin-consent-workflow.md)
+- [Configure permissions classification](configure-permission-classifications.md)
+- [Manage entitlement](../../id-governance/entitlement-management-scenarios.md)
 
 ## Maintain an app
 
 ### How-To Guide
 
-- [View, search, sort, filter list of apps in a tenant](view-applications-portal)
-- [Troubleshoot sign-in errors](../monitoring-health/howto-troubleshoot-sign-in-errors)
-- [Disable user sign-in for an app](disable-user-sign-in-portal)
-- [Remove user access to an app](methods-for-removing-user-access)
-- [Delete an app](delete-application-portal)
+- [View, search, sort, filter list of apps in a tenant](view-applications-portal.md)
+- [Troubleshoot sign-in errors](../monitoring-health/howto-troubleshoot-sign-in-errors.md)
+- [Disable user sign-in for an app](disable-user-sign-in-portal.md)
+- [Remove user access to an app](methods-for-removing-user-access.md)
+- [Delete an app](delete-application-portal.md)
 
 ## Monitor an app
 
 ### Concept
 
-- [Sign in logs](../monitoring-health/concept-sign-ins)
-- [Usage and insights report](../monitoring-health/concept-usage-insights-report)
-- [Audit logs](../monitoring-health/concept-audit-logs)
-- [Provisioning logs](../monitoring-health/concept-provisioning-logs)
+- [Sign in logs](../monitoring-health/concept-sign-ins.md)
+- [Usage and insights report](../monitoring-health/concept-usage-insights-report.md)
+- [Audit logs](../monitoring-health/concept-audit-logs.md)
+- [Provisioning logs](../monitoring-health/concept-provisioning-logs.md)
 
 ### How-To Guide
 
-- [Access activity logs](../monitoring-health/howto-access-activity-logs)
-- [Download logs](../monitoring-health/howto-download-logs)
-- [Set up access reviews](../../id-governance/deploy-access-reviews)
-- [Assign owners](assign-app-owners)
+- [Access activity logs](../monitoring-health/howto-access-activity-logs.md)
+- [Download logs](../monitoring-health/howto-download-logs.md)
+- [Set up access reviews](../../id-governance/deploy-access-reviews.md)
+- [Assign owners](assign-app-owners.md)
 
 ## Remote access to on-premises apps
 
 ### Concept
 
-- [Application proxy](/en-us/entra/identity/app-proxy)
+- [Application proxy](../app-proxy/index.md)
 
 ### How-To Guide
 
-- [Plan application proxy deployment](../app-proxy/conceptual-deployment-plan)
-- [Set up connectors](../../global-secure-access/concept-connectors)
-- [Configure single sign-on](../app-proxy/how-to-configure-sso)
-- [Publish native client applications](../app-proxy/application-proxy-configure-native-client-application)
-- [Publish claims-aware applications](../app-proxy/application-proxy-configure-for-claims-aware-applications)
+- [Plan application proxy deployment](../app-proxy/conceptual-deployment-plan.md)
+- [Set up connectors](../../global-secure-access/concept-connectors.md)
+- [Configure single sign-on](../app-proxy/how-to-configure-sso.md)
+- [Publish native client applications](../app-proxy/application-proxy-configure-native-client-application.md)
+- [Publish claims-aware applications](../app-proxy/application-proxy-configure-for-claims-aware-applications.md)

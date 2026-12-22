@@ -55,7 +55,7 @@ Furthermore, site-locations are configured as:
 
 If a user tries to access the common DFS path and appears to be coming from the IP address `10.0.0.3`, then the user should get directed to the path: `\\foo-loc1.contoso.com\bar`. The IPs are usually the addresses of VPN locations, and don't correspond to the clients original IP.
 
-![Diagram showing the connection between VPN and DFS.](media/troubleshoot-distributed-file-system/dfs-1.png)
+![Diagram showing the connection between VPN and DFS.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-distributed-file-system/dfs-1.png)
 
 ## Issue
 
@@ -67,7 +67,7 @@ The proposed workaround for the above-mentioned scenario is as follows.
 
 As a workaround, move this employee-to-fileshare mapping to the employee computer (as a Domain Name System (DNS) search suffix), so the traffic would be:
 
-![Diagram showing the connector.](media/troubleshoot-distributed-file-system/dfs-2.png)
+![Diagram showing the connector.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-distributed-file-system/dfs-2.png)
 
 The workaround is to make changes in the network-architecture in the environment:
 

@@ -53,7 +53,7 @@ If you're familiar with these capabilities, go directly to the [Identity Asserti
 
 Microsoft Entra Agent ID provides identity, security, and governance capabilities for AI agents. Creating an agent identity in Microsoft Entra doesn't automatically create a corresponding identity in your application.
 
-For more information, see [Microsoft Entra Agent ID documentation](./).
+For more information, see [Microsoft Entra Agent ID documentation](index.md).
 
 ## Agent SSO and authentication
 

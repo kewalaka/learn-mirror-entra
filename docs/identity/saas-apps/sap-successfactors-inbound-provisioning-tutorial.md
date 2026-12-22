@@ -39,27 +39,27 @@ The objective of this article is to show the steps you need to perform to provis
 
 Note
 
-Use this article if the users you want to provision from SuccessFactors need an on-premises AD account and optionally a Microsoft Entra account. If the users from SuccessFactors only need Microsoft Entra account (cloud-only users), then please refer to the article on [configure SAP SuccessFactors to Microsoft Entra ID](sap-successfactors-inbound-provisioning-cloud-only-tutorial) user provisioning.
+Use this article if the users you want to provision from SuccessFactors need an on-premises AD account and optionally a Microsoft Entra account. If the users from SuccessFactors only need Microsoft Entra account (cloud-only users), then please refer to the article on [configure SAP SuccessFactors to Microsoft Entra ID](sap-successfactors-inbound-provisioning-cloud-only-tutorial.md) user provisioning.
 
 The following video provides a quick overview of the steps involved when planning your provisioning integration with SAP SuccessFactors.
 
 ## Overview
 
-The [Microsoft Entra user provisioning service](../app-provisioning/user-provisioning) integrates with the [SuccessFactors Employee Central](https://www.successfactors.com/products-services/core-hr-payroll/employee-central.html) in order to manage the identity life cycle of users.
+The [Microsoft Entra user provisioning service](../app-provisioning/user-provisioning.md) integrates with the [SuccessFactors Employee Central](https://www.successfactors.com/products-services/core-hr-payroll/employee-central.html) in order to manage the identity life cycle of users.
 
 The SuccessFactors user provisioning workflows supported by the Microsoft Entra user provisioning service enable automation of the following human resources and identity lifecycle management scenarios:
 
-- **Hiring new employees** - When a new employee is added to SuccessFactors, a user account is automatically created in Active Directory, Microsoft Entra ID, and optionally Microsoft 365 and [other SaaS applications supported by Microsoft Entra ID](../app-provisioning/user-provisioning), with write-back of the email address to SuccessFactors.
-- **Employee attribute and profile updates** - When an employee record is updated in SuccessFactors (such as their name, title, or manager), their user account is automatically updated in Active Directory, Microsoft Entra ID, and optionally Microsoft 365 and [other SaaS applications supported by Microsoft Entra ID](../app-provisioning/user-provisioning).
-- **Employee terminations** - When an employee is terminated in SuccessFactors, their user account is automatically disabled in Active Directory, Microsoft Entra ID, and optionally Microsoft 365 and [other SaaS applications supported by Microsoft Entra ID](../app-provisioning/user-provisioning).
-- **Employee rehires** - When an employee is rehired in SuccessFactors, their old account can be automatically reactivated or re-provisioned (depending on your preference) to Active Directory, Microsoft Entra ID, and optionally Microsoft 365 and [other SaaS applications supported by Microsoft Entra ID](../app-provisioning/user-provisioning).
+- **Hiring new employees** - When a new employee is added to SuccessFactors, a user account is automatically created in Active Directory, Microsoft Entra ID, and optionally Microsoft 365 and [other SaaS applications supported by Microsoft Entra ID](../app-provisioning/user-provisioning.md), with write-back of the email address to SuccessFactors.
+- **Employee attribute and profile updates** - When an employee record is updated in SuccessFactors (such as their name, title, or manager), their user account is automatically updated in Active Directory, Microsoft Entra ID, and optionally Microsoft 365 and [other SaaS applications supported by Microsoft Entra ID](../app-provisioning/user-provisioning.md).
+- **Employee terminations** - When an employee is terminated in SuccessFactors, their user account is automatically disabled in Active Directory, Microsoft Entra ID, and optionally Microsoft 365 and [other SaaS applications supported by Microsoft Entra ID](../app-provisioning/user-provisioning.md).
+- **Employee rehires** - When an employee is rehired in SuccessFactors, their old account can be automatically reactivated or re-provisioned (depending on your preference) to Active Directory, Microsoft Entra ID, and optionally Microsoft 365 and [other SaaS applications supported by Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 ### Who is this user provisioning solution best suited for?
 
 This SuccessFactors to Active Directory user provisioning solution is ideally suited for:
 
 - Organizations that desire a pre-built, cloud-based solution for SuccessFactors user provisioning, including organizations that are populating SuccessFactors from SAP HCM using SAP Integration Suite
-- Organizations that's [deploying Microsoft Entra for user provisioning with SAP source and target apps](../app-provisioning/plan-sap-user-source-and-target), using Microsoft Entra to set up identities for workers so they can sign in to one or more SAP applications, such as SAP ECC or SAP S/4HANA, and optionally non-SAP applications
+- Organizations that's [deploying Microsoft Entra for user provisioning with SAP source and target apps](../app-provisioning/plan-sap-user-source-and-target.md), using Microsoft Entra to set up identities for workers so they can sign in to one or more SAP applications, such as SAP ECC or SAP S/4HANA, and optionally non-SAP applications
 - Organizations that require direct user provisioning from SuccessFactors to Active Directory so that users can access Windows Server Active Directory-integrated applications and Microsoft Entra ID integrated applications
 - Organizations that require users to be provisioned using data obtained from the [SuccessFactors Employee Central (EC)](https://www.successfactors.com/products-services/core-hr-payroll/employee-central.html)
 - Organizations that require joining, moving, and leaving users to be synced to one or more Active Directory Forests, Domains, and OUs based only on change information detected in [SuccessFactors Employee Central (EC)](https://www.successfactors.com/products-services/core-hr-payroll/employee-central.html)
@@ -72,7 +72,7 @@ This section describes the end-to-end user provisioning solution architecture fo
 - **Authoritative HR Data Flow – from SuccessFactors to on-premises Active Directory:** In this flow worker events (such as New Hires, Transfers, Terminations) first occur in the cloud SuccessFactors Employee Central and then the event data flows into on-premises Active Directory through Microsoft Entra ID and the Provisioning Agent. Depending on the event, it may lead to create/update/enable/disable operations in AD.
 - **Email Writeback Flow – from on-premises Active Directory to SuccessFactors:** Once the account creation is complete in Active Directory, it's synced with Microsoft Entra ID through Microsoft Entra Connect Sync and email attribute can be written back to SuccessFactors.
 
-    ![Overview](media/sap-successfactors-inbound-provisioning/sf2ad-overview.png)
+    ![Overview](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/sf2ad-overview.png)
 
 ### End-to-end user data flow
 
@@ -82,7 +82,7 @@ This section describes the end-to-end user provisioning solution architecture fo
 4. The Microsoft Entra Connect Provisioning Agent uses a service account to add/update AD account data.
 5. The Microsoft Entra Connect Sync engine runs delta sync to pull updates in AD.
 6. The Active Directory updates are synced with Microsoft Entra ID.
-7. If the [SuccessFactors Writeback app](sap-successfactors-writeback-tutorial) is configured, it writes back email attribute to SuccessFactors, based on the matching attribute used.
+7. If the [SuccessFactors Writeback app](sap-successfactors-writeback-tutorial.md) is configured, it writes back email attribute to SuccessFactors, based on the matching attribute used.
 
 ## Planning your deployment
 
@@ -92,7 +92,7 @@ Configuring Cloud HR driven user provisioning from SuccessFactors to AD requires
 - Number of SuccessFactors to AD user provisioning apps to deploy
 - Matching ID, Attribute mapping, transformation and scoping filters
 
-Please refer to the [cloud HR deployment plan](../app-provisioning/plan-cloud-hr-provision) for comprehensive guidelines around these topics. Please refer to the [SAP SuccessFactors integration reference](../app-provisioning/sap-successfactors-integration-reference) to learn about the supported entities, processing details and how to customize the integration for different HR scenarios.
+Please refer to the [cloud HR deployment plan](../app-provisioning/plan-cloud-hr-provision.md) for comprehensive guidelines around these topics. Please refer to the [SAP SuccessFactors integration reference](../app-provisioning/sap-successfactors-integration-reference.md) to learn about the supported entities, processing details and how to customize the integration for different HR scenarios.
 
 ## Configuring SuccessFactors for the integration
 
@@ -110,20 +110,20 @@ Work with your SuccessFactors admin team or implementation partner to create or 
 ### Create an API permissions role
 
 1. Log in to SAP SuccessFactors with a user account that has access to the Admin Center.
-2. Search for *Manage Permission Roles*, then select **Manage Permission Roles** from the search results. ![Manage Permission Roles](media/sap-successfactors-inbound-provisioning/manage-permission-roles.png)
+2. Search for *Manage Permission Roles*, then select **Manage Permission Roles** from the search results. ![Manage Permission Roles](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/manage-permission-roles.png)
 3. From the Permission Role List, select **Create New**.
 
-![Create New Permission Role](media/sap-successfactors-inbound-provisioning/create-new-permission-role-1.png)
+![Create New Permission Role](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/create-new-permission-role-1.png)
 4. Add a **Role Name** and **Description** for the new permission role. The name and description should indicate that the role is for API usage permissions.
 5. Under Permission settings, select **Permission...**, then scroll down the permission list and select **Manage Integration Tools**. Check the box for **Allow Admin to Access to OData API through Basic Authentication**.
 
-![Manage integration tools](media/sap-successfactors-inbound-provisioning/manage-integration-tools.png)
+![Manage integration tools](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/manage-integration-tools.png)
 6. Scroll down in the same box and select **Employee Central API**. Add permissions as shown below to read using ODATA API and edit using ODATA API. Select the edit option if you plan to use the same account for the Writeback to SuccessFactors scenario.
 
-![Read write permissions](media/sap-successfactors-inbound-provisioning/odata-read-write-perm.png)
+![Read write permissions](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/odata-read-write-perm.png)
 7. In the same permissions box, go to **User Permissions -&gt; Employee Data** and review the attributes that the service account can read from the SuccessFactors tenant. For example, to retrieve the *Username* attribute from SuccessFactors, ensure that "View" permission is granted for this attribute. Similarly review each attribute for view permission.
 
-![Employee data permissions](media/sap-successfactors-inbound-provisioning/review-employee-data-permissions.png)
+![Employee data permissions](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/review-employee-data-permissions.png)
 
     Note
 
@@ -133,13 +133,13 @@ Work with your SuccessFactors admin team or implementation partner to create or 
 ### Create a Permission Group for the API user
 
 1. In the SuccessFactors Admin Center, search for *Manage Permission Groups*, then select **Manage Permission Groups** from the search results. 
-![Manage permission groups](media/sap-successfactors-inbound-provisioning/manage-permission-groups.png)
+![Manage permission groups](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/manage-permission-groups.png)
 2. From the Manage Permission Groups window, select **Create New**. 
-![Add new group](media/sap-successfactors-inbound-provisioning/create-new-group.png)
+![Add new group](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/create-new-group.png)
 3. Add a Group Name for the new group. The group name should indicate that the group is for API users. 
-![Permission group name](media/sap-successfactors-inbound-provisioning/permission-group-name.png)
+![Permission group name](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/permission-group-name.png)
 4. Add members to the group. For example, you could select **Username** from the People Pool drop-down menu and then enter the username of the API account that's used for the integration. 
-![Add group members](media/sap-successfactors-inbound-provisioning/add-group-members.png)
+![Add group members](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/add-group-members.png)
 5. Select **Done** to finish creating the Permission Group.
 
 ### Grant Permission Role to the Permission Group
@@ -165,26 +165,26 @@ This section provides steps for user account provisioning from SuccessFactors to
 
 **To configure SuccessFactors to Active Directory provisioning:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. Search for **SuccessFactors to Active Directory User Provisioning**, and add that app from the gallery.
 4. After the app is added and the app details screen is shown, select **Provisioning**
 5. Change the **Provisioning** **Mode** to **Automatic**
 6. Select the information banner displayed to download the Provisioning Agent.
 
-![Screenshot of provisioning agent informational.](../../includes/governance/media/workday-inbound-tutorial/pa-download-agent.png)
+![Screenshot of provisioning agent informational.](https://learn.microsoft.com/en-us/entra/includes/governance/media/workday-inbound-tutorial/pa-download-agent.png)
 
 ### Part 2: Install and configure on-premises Provisioning Agent(s)
 
 To provision to Active Directory on-premises, the Provisioning agent must be installed on a domain-joined server that has network access to the desired Active Directory domain(s).
 
-Transfer the downloaded agent installer to the server host and follow the steps listed [in the install agent section](/en-us/azure/active-directory/cloud-sync/how-to-install) to complete the agent configuration.
+Transfer the downloaded agent installer to the server host and follow the steps listed [in the install agent section](https://learn.microsoft.com/en-us/azure/active-directory/cloud-sync/how-to-install) to complete the agent configuration.
 
 ### Part 3: In the provisioning app, configure connectivity to SuccessFactors and Active Directory
 
 In this step, we establish connectivity with SuccessFactors and Active Directory.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; SuccessFactors to Active Directory User Provisioning App created in Part 1
 3. Complete the **Admin Credentials** section as follows:
 
@@ -201,7 +201,7 @@ In this step, we establish connectivity with SuccessFactors and Active Directory
 
         Note
 
-        The Microsoft Entra provisioning service sends email notification if the provisioning job goes into a [quarantine](../app-provisioning/application-provisioning-quarantine-status) state.
+        The Microsoft Entra provisioning service sends email notification if the provisioning job goes into a [quarantine](../app-provisioning/application-provisioning-quarantine-status.md) state.
     - Select the **Test Connection** button. If the connection test succeeds, select the **Save** button at the top. If it fails, double-check that the SuccessFactors credentials and the AD credentials configured on the agent setup are valid.
     - Once the credentials are saved successfully, the **Mappings** section displays the default mapping **Synchronize SuccessFactors Users to On Premises Active Directory**
 
@@ -228,20 +228,20 @@ In this section, you configure how user data flows from SuccessFactors to Active
 
 Caution
 
-The default behavior of the provisioning engine is to disable/delete users that go out of scope. This may not be desirable in your SuccessFactors to AD integration. To override this default behavior refer to the article [Skip deletion of user accounts that go out of scope](../app-provisioning/skip-out-of-scope-deletions)
+The default behavior of the provisioning engine is to disable/delete users that go out of scope. This may not be desirable in your SuccessFactors to AD integration. To override this default behavior refer to the article [Skip deletion of user accounts that go out of scope](../app-provisioning/skip-out-of-scope-deletions.md)
 3. In the **Target Object Actions** field, you can globally filter what actions are performed on Active Directory. **Create** and **Update** are most common.
 4. In the **Attribute mappings** section, you can define how individual SuccessFactors attributes map to Active Directory attributes.
 
     Note
 
-    For the complete list of SuccessFactors attribute supported by the application, please refer to [SuccessFactors Attribute Reference](../app-provisioning/sap-successfactors-attribute-reference)
+    For the complete list of SuccessFactors attribute supported by the application, please refer to [SuccessFactors Attribute Reference](../app-provisioning/sap-successfactors-attribute-reference.md)
 5. Select an existing attribute mapping to update it, or select **Add new mapping** at the bottom of the screen to add new mappings. An individual attribute mapping supports these properties:
 
     - **Mapping Type**
 
         - **Direct** – Writes the value of the SuccessFactors attribute to the AD attribute, with no changes
         - **Constant** - Write a static, constant string value to the AD attribute
-        - **Expression** – Allows you to write a custom value to the AD attribute, based on one or more SuccessFactors attributes. [For more info, see this article on expressions](../app-provisioning/functions-for-customizing-application-data).
+        - **Expression** – Allows you to write a custom value to the AD attribute, based on one or more SuccessFactors attributes. [For more info, see this article on expressions](../app-provisioning/functions-for-customizing-application-data.md).
     - **Source attribute** - The user attribute from SuccessFactors
     - **Default value** – Optional. If the source attribute has an empty value, the mapping will write this value instead. Most common configuration is to leave this blank.
     - **Target attribute** – The user attribute in Active Directory.
@@ -253,19 +253,19 @@ The default behavior of the provisioning engine is to disable/delete users that 
         - **Only during creation** - Apply this mapping only on user creation actions
 6. To save your mappings, select **Save** at the top of the Attribute-Mapping section.
 
-Once your attribute mapping configuration is complete, you can test provisioning for a single user using [on-demand provisioning](../app-provisioning/provision-on-demand) and then enable and launch the user provisioning service.
+Once your attribute mapping configuration is complete, you can test provisioning for a single user using [on-demand provisioning](../app-provisioning/provision-on-demand.md) and then enable and launch the user provisioning service.
 
 ## Enable and launch user provisioning
 
-Once the SuccessFactors provisioning app configurations are complete and you have verified provisioning for a single user with [on-demand provisioning](../app-provisioning/provision-on-demand), you can turn on the provisioning service.
+Once the SuccessFactors provisioning app configurations are complete and you have verified provisioning for a single user with [on-demand provisioning](../app-provisioning/provision-on-demand.md), you can turn on the provisioning service.
 
 Tip
 
-By default when you turn on the provisioning service, it initiates provisioning operations for all users in scope. If there are errors in the mapping or SuccessFactors data issues, then the provisioning job might fail and go into the quarantine state. To avoid this, as a best practice, we recommend configuring **Source Object Scope** filter and testing your attribute mappings with a few test users using [on-demand provisioning](../app-provisioning/provision-on-demand) before launching the full sync for all users. Once you have verified that the mappings work and are giving you the desired results, then you can either remove the filter or gradually expand it to include more users.
+By default when you turn on the provisioning service, it initiates provisioning operations for all users in scope. If there are errors in the mapping or SuccessFactors data issues, then the provisioning job might fail and go into the quarantine state. To avoid this, as a best practice, we recommend configuring **Source Object Scope** filter and testing your attribute mappings with a few test users using [on-demand provisioning](../app-provisioning/provision-on-demand.md) before launching the full sync for all users. Once you have verified that the mappings work and are giving you the desired results, then you can either remove the filter or gradually expand it to include more users.
 
 1. Go to the **Provisioning** blade and select **Start provisioning**.
 2. This operation starts the initial sync, which can take a variable number of hours depending on how many users are in the SuccessFactors tenant. You can check the progress bar to the track the progress of the sync cycle.
 3. At any time, check the **Provisioning** tab in the Entra admin center to see what actions the provisioning service has performed. The provisioning logs lists all individual sync events performed by the provisioning service, such as which users are being read out of SuccessFactors and then subsequently added or updated to Active Directory.
 4. Once the initial sync is completed, it writes an audit summary report in the **Provisioning** tab, as shown below.
 
-![Provisioning progress bar](media/sap-successfactors-inbound-provisioning/prov-progress-bar-stats.png)
+![Provisioning progress bar](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/prov-progress-bar-stats.png)

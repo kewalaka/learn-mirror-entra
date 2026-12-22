@@ -40,10 +40,10 @@ Transport Layer Security (TLS) inspection in Microsoft Entra Internet Access let
 
 To complete the steps in this process, you must have the following prerequisites in place:
 
-- An active, enabled certificate authority. Configure either a [Microsoft-managed certificate](how-to-transport-layer-security-settings-managed-certificate) or [your own certificate](how-to-transport-layer-security-settings).
+- An active, enabled certificate authority. Configure either a [Microsoft-managed certificate](how-to-transport-layer-security-settings-managed-certificate.md) or [your own certificate](how-to-transport-layer-security-settings.md).
 - Test devices or virtual machines running Windows that are either Microsoft Entra joined or hybrid joined to your organization's Microsoft Entra ID.
 - A trial license for Microsoft Entra Internet Access.
-- [Global Secure Access prerequisites](how-to-configure-web-content-filtering)
+- [Global Secure Access prerequisites](how-to-configure-web-content-filtering.md)
 
 ## Create a context-aware TLS inspection policy
 
@@ -53,10 +53,10 @@ To create a context-aware Transport Layer Security inspection policy and assign 
 
 To create a TLS inspection policy:
 
-1. In the Microsoft Entra admin center, go to **Secure** &gt; **TLS inspection policies** &gt; **Create policy**. ![Screenshot of the Create a TLS inspection policy screen open to the Basics tab.](media/how-to-transport-layer-security/create-tls-inspection-policy.png) The **Default action** specifies what to do if no rules match. The default setting is **Inspect**.
-2. Select **Next** &gt; **Add rule**. On the **Rules** page, you can define a custom rule by specifying an **FQDN** or selecting a **Web category**. ![Screenshot of the Create a TLS inspection policy screen open to the Rules tab.](media/how-to-transport-layer-security/add-rule.png)
+1. In the Microsoft Entra admin center, go to **Secure** &gt; **TLS inspection policies** &gt; **Create policy**. ![Screenshot of the Create a TLS inspection policy screen open to the Basics tab.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security/create-tls-inspection-policy.png) The **Default action** specifies what to do if no rules match. The default setting is **Inspect**.
+2. Select **Next** &gt; **Add rule**. On the **Rules** page, you can define a custom rule by specifying an **FQDN** or selecting a **Web category**. ![Screenshot of the Create a TLS inspection policy screen open to the Rules tab.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security/add-rule.png)
 3. To complete the policy configuration, go to **Save** &gt; **Next** &gt; **Submit**. Note a system rule has been auto created to exclude destinations that do not work with TLS inspection. An editable recommended bypass rule is automatically created to exclude Education, Finance, Government, and Health & Medicine categories.
-4. To review rules, including the auto-created rules, select a policy and then go to **Edit** &gt; **Rules**. ![Screenshot of the Edit a TLS inspection policy screen open to the Rules tab.](media/how-to-transport-layer-security/edit-policy-rules.png)
+4. To review rules, including the auto-created rules, select a policy and then go to **Edit** &gt; **Rules**. ![Screenshot of the Edit a TLS inspection policy screen open to the Rules tab.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security/edit-policy-rules.png)
 
 ### Step 2: Global Secure Access admin: link the TLS inspection policy to a security profile
 
@@ -75,25 +75,25 @@ With this method, the baseline profile policy is evaluated last and applies to a
 3. Select **Edit profile**.
 4. In the **Link policies** view, select **+ Link a policy** &gt; **Existing TLS inspection policy**.
 5. In the Link a TLS inspection policy view, choose a TLS policy and assign it a priority.
-6. Select **Add**.![Screenshot of the Edit Baseline profile screen showing a list of policy names and their priorities.](media/how-to-transport-layer-security/security-profile-baseline.png)
+6. Select **Add**.![Screenshot of the Edit Baseline profile screen showing a list of policy names and their priorities.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security/security-profile-baseline.png)
 
 #### Option 2: Link the TLS policy to a security profile for specific users or groups
 
-Alternatively, add a TLS policy to a security profile and link it to a [Conditional Access policy](how-to-configure-web-content-filtering#create-and-link-conditional-access-policy) for a specific user or group. ![Screenshot of the new Conditional Access policy form with all fields completed with sample information.](media/how-to-transport-layer-security/conditional-access-group-assignment.png)
+Alternatively, add a TLS policy to a security profile and link it to a [Conditional Access policy](how-to-configure-web-content-filtering.md#create-and-link-conditional-access-policy) for a specific user or group. ![Screenshot of the new Conditional Access policy form with all fields completed with sample information.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security/conditional-access-group-assignment.png)
 
 ### Step 4: Test the configuration
 
-Ensure your devices trust the root certificate used to break and inspect TLS traffic. You can use Intune to [deploy the trusted certificate](/en-us/intune/intune-service/protect/certificates-trusted-root#to-create-a-trusted-certificate-profile) to your managed Windows devices.
+Ensure your devices trust the root certificate used to break and inspect TLS traffic. You can use Intune to [deploy the trusted certificate](https://learn.microsoft.com/en-us/intune/intune-service/protect/certificates-trusted-root#to-create-a-trusted-certificate-profile) to your managed Windows devices.
 
 To test the configuration:
 
-1. Make sure the end user device has the root certificate installed in the Trusted Root Certification Authorities folder. ![Screenshot of the Trusted Root Certification Authorities folder.](media/how-to-transport-layer-security/trusted-store.png)
+1. Make sure the end user device has the root certificate installed in the Trusted Root Certification Authorities folder. ![Screenshot of the Trusted Root Certification Authorities folder.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security/trusted-store.png)
 2. Set up the Global Secure Access client:
 
     - Disable secure DNS and built-in DNS.
-    - Acquire and block QUIC traffic with cloud firewall because TLS inspection doesn't inspect QUIC. HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP; applications without fallback might lose connectivity. Known client issues can also cause QUIC failures on some platforms even when traffic is allowed, but don't rely on these failures to enforce inspection. See [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
+    - Acquire and block QUIC traffic with cloud firewall because TLS inspection doesn't inspect QUIC. HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP; applications without fallback might lose connectivity. Known client issues can also cause QUIC failures on some platforms even when traffic is allowed, but don't rely on these failures to enforce inspection. See [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients.md#control-quic-traffic-on-udp-port-443).
     - Make sure Internet Access Traffic Forwarding is enabled.
-3. Open a browser on a client device and test various websites. Inspect the certificate information and confirm the Global Secure Access certificate. ![Screenshot of the Certificate Viewer with the Global Secure Access certificate highlighted.](media/how-to-transport-layer-security/certificate-viewer.png)
+3. Open a browser on a client device and test various websites. Inspect the certificate information and confirm the Global Secure Access certificate. ![Screenshot of the Certificate Viewer with the Global Secure Access certificate highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security/certificate-viewer.png)
 
 ## Disable TLS inspection
 

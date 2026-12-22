@@ -72,7 +72,7 @@ To use the Microsoft Graph PowerShell module, you also need the following least 
 - To view the sign-in logs: `Get-MgAuditLogSignIn`
 - To view the audit logs: `Get-MgAuditLogDirectoryAudit`
 
-For more information, see [Get-MgAuditLogSignIn](/en-us/powershell/module/microsoft.graph.reports/get-mgauditlogsignin) and [Get-MgAuditLogDirectoryAudit](/en-us/powershell/module/microsoft.graph.reports/get-mgauditlogdirectoryaudit).
+For more information, see [Get-MgAuditLogSignIn](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.reports/get-mgauditlogsignin) and [Get-MgAuditLogDirectoryAudit](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.reports/get-mgauditlogdirectoryaudit).
 
 ## Conditional Access and sign-in log scenarios
 
@@ -94,7 +94,7 @@ You can access the sign-in logs by using the Microsoft Entra admin center, the A
 # [Microsoft Entra admin center](#tab/microsoft-entra-admin-center)
 The activity details of sign-in logs contain several tabs. The **Conditional Access** tab lists the Conditional Access policies applied to that sign-in event.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Sign-in logs**.
 3. Select a sign-in item from the table to view the sign-in details pane.
 4. Select the **Conditional Access** tab.
@@ -120,23 +120,23 @@ Follow these instructions to view Conditional Access policies and log details us
 
 For more information, review the following resources:
 
-- [conditionalAccessPolicy resource type](/en-us/graph/api/resources/conditionalaccesspolicy)
-- [signIn resource type](/en-us/graph/api/resources/signin)
+- [conditionalAccessPolicy resource type](https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicy)
+- [signIn resource type](https://learn.microsoft.com/en-us/graph/api/resources/signin)
 
 # [Microsoft Graph PowerShell](#tab/microsoft-graph-powershell)
 Follow these steps to list Microsoft Entra roles using PowerShell.
 
-1. Open a PowerShell window. If necessary, use [Install-Module](/en-us/powershell/module/powershellget/install-module) to install Microsoft Graph PowerShell. For more information, see [Prerequisites to use PowerShell or Graph Explorer](../role-based-access-control/prerequisites).
+1. Open a PowerShell window. If necessary, use [Install-Module](https://learn.microsoft.com/en-us/powershell/module/powershellget/install-module) to install Microsoft Graph PowerShell. For more information, see [Prerequisites to use PowerShell or Graph Explorer](../role-based-access-control/prerequisites.md).
 
     ```powershell
     Install-Module Microsoft.Graph -Scope CurrentUser
     ```
-2. In a PowerShell window, use [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) to sign in to your tenant.
+2. In a PowerShell window, use [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) to sign in to your tenant.
 
     ```powershell
     Connect-MgGraph -Scopes "Policy.Read.All", "Policy.Read.ConditionalAccess"
     ```
-3. Use [Get-MgIdentityConditionalAccessPolicy](/en-us/powershell/module/microsoft.graph.identity.signins/get-mgidentityconditionalaccesspolicy) to get all Conditional Access policies.
+3. Use [Get-MgIdentityConditionalAccessPolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgidentityconditionalaccesspolicy) to get all Conditional Access policies.
 
     ```powershell
     Get-MgIdentityConditionalAccessPolicy
@@ -181,7 +181,7 @@ The Microsoft Entra audit logs contain information about changes to Conditional 
 
 To see when an existing Conditional Access policy was updated:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Audit logs**.
 3. Set **Service** filter to **Conditional Access**.
 4. Set the **Category** filter to **Policy**.

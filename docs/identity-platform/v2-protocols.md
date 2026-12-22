@@ -38,7 +38,7 @@ Knowing about OAuth or OpenID Connect (OIDC) at the protocol level isn't require
 
 Four parties are generally involved in an OAuth 2.0 and OpenID Connect authentication and authorization exchange. These exchanges are often called *authentication flows* or *auth flows*.
 
-![Screenshot of a diagram showing the roles in OAuth 2.0, including authorization server, client, resource owner, and resource server](media/v2-flows/protocols-roles.svg)
+![Screenshot of a diagram showing the roles in OAuth 2.0, including authorization server, client, resource owner, and resource server](https://learn.microsoft.com/en-us/entra/identity-platform/media/v2-flows/protocols-roles.svg)
 
 - **Authorization server** - The Microsoft identity platform is the authorization server. Also called an *identity provider* or *IdP*, it securely handles the end-user's information, their access, and the trust relationships between the parties in the auth flow. The authorization server issues the security tokens your apps and APIs use for granting, denying, or revoking access to resources (authorization) after the user has signed in (authenticated).
 - **Client** - The client in an OAuth exchange is the application requesting access to a protected resource. The client could be a web app running on a server, a single-page web app running in a user's web browser, or a web API that calls another web API. You'll often see the client referred to as *client application*, *application*, or *app*.
@@ -51,13 +51,13 @@ The parties in an authentication flow use **bearer tokens** to assure, verify, a
 
 Three types of bearer tokens are used by the identity platform as *security tokens*:
 
-- [Access tokens](access-tokens) - Access tokens are issued by the authorization server to the client application. The client passes access tokens to the resource server. Access tokens contain the permissions the client has been granted by the authorization server.
-- [ID tokens](id-tokens) - ID tokens are issued by the authorization server to the client application. Clients use ID tokens when signing in users and to get basic information about them.
-- [Refresh tokens](refresh-tokens) - The client uses a refresh token, or *RT*, to request new access and ID tokens from the authorization server. Your code should treat refresh tokens and their string content as sensitive data because they're intended for use only by authorization server.
+- [Access tokens](access-tokens.md) - Access tokens are issued by the authorization server to the client application. The client passes access tokens to the resource server. Access tokens contain the permissions the client has been granted by the authorization server.
+- [ID tokens](id-tokens.md) - ID tokens are issued by the authorization server to the client application. Clients use ID tokens when signing in users and to get basic information about them.
+- [Refresh tokens](refresh-tokens.md) - The client uses a refresh token, or *RT*, to request new access and ID tokens from the authorization server. Your code should treat refresh tokens and their string content as sensitive data because they're intended for use only by authorization server.
 
 ## App registration
 
-Your client app needs a way to trust the security tokens issued to it by the Microsoft identity platform. The first step in establishing trust is by [registering your app](quickstart-register-app). When you register your app, the identity platform automatically assigns it some values, while others you configure based on the application's type.
+Your client app needs a way to trust the security tokens issued to it by the Microsoft identity platform. The first step in establishing trust is by [registering your app](quickstart-register-app.md). When you register your app, the identity platform automatically assigns it some values, while others you configure based on the application's type.
 
 Two of the most commonly referenced app registration settings are:
 
@@ -72,7 +72,7 @@ The Microsoft identity platform offers authentication and authorization services
 
 The endpoint URIs for your app are generated automatically when you register or configure your app. The endpoints you use in your app's code depend on the application's type and the identities (account types) it should support.
 
-Two commonly used endpoints are the [authorization endpoint](v2-oauth2-auth-code-flow#request-an-authorization-code) and [token endpoint](v2-oauth2-auth-code-flow#redeem-a-code-for-an-access-token). Here are examples of the `authorize` and `token` endpoints:
+Two commonly used endpoints are the [authorization endpoint](v2-oauth2-auth-code-flow.md#request-an-authorization-code) and [token endpoint](v2-oauth2-auth-code-flow.md#redeem-a-code-for-an-access-token). Here are examples of the `authorize` and `token` endpoints:
 
 ```
 # Authorization endpoint - used by client to obtain authorization from the resource owner.
@@ -93,4 +93,4 @@ To find the endpoints for an application you've registered, in the [Microsoft En
 
 **Entra ID** &gt; **App registrations** &gt; &lt;YOUR-APPLICATION&gt; &gt; **Endpoints**
 
-For a consolidated reference of every OIDC endpoint (discovery, authorize, token, UserInfo, JWKS, logout), see [OpenID Connect on the Microsoft identity platform](v2-protocols-oidc).
+For a consolidated reference of every OIDC endpoint (discovery, authorize, token, UserInfo, JWKS, logout), see [OpenID Connect on the Microsoft identity platform](v2-protocols-oidc.md).

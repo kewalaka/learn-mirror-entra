@@ -39,7 +39,7 @@ A downstream API must validate every access token before it trusts the Agent ID,
 
 This article covers Microsoft identity platform v2.0 access tokens.
 
-The API registration must expose the delegated scope or application role that each endpoint requires, and the calling client or agent must have the corresponding grant. For an assembled local delegated test, follow [Call a custom API as a user](aspnet-core-call-custom-api-as-user). For app-only caller setup and consent, follow [Call a custom API as an agent](call-api-custom).
+The API registration must expose the delegated scope or application role that each endpoint requires, and the calling client or agent must have the corresponding grant. For an assembled local delegated test, follow [Call a custom API as a user](aspnet-core-call-custom-api-as-user.md). For app-only caller setup and consent, follow [Call a custom API as an agent](call-api-custom.md).
 
 ## Configure token validation
 
@@ -52,7 +52,7 @@ Configure the API with:
 
 For ASP.NET Core, use Microsoft.Identity.Web. For other frameworks, use a Microsoft-supported JWT validation library.
 
-For complete registration and framework guidance, see [Configure protected web API apps](/en-us/entra/identity-platform/scenario-protected-web-api-app-configuration).
+For complete registration and framework guidance, see [Configure protected web API apps](../identity-platform/scenario-protected-web-api-app-configuration.md).
 
 ## Configure an ASP.NET Core API
 
@@ -114,7 +114,7 @@ Replace `access_as_user` with the delegated scope exposed by the API. Replace `A
 
 `AddMicrosoftIdentityWebApiAuthentication` validates the token signature, issuer, audience, and lifetime. `VerifyUserHasAnyAcceptedScope` enforces the delegated `scp` claim. `RequireRole` enforces the application permission in the `roles` claim.
 
-For more complete authorization patterns, see [Verify scopes and app roles in a protected web API](/en-us/entra/identity-platform/scenario-protected-web-api-verification-scope-app-roles).
+For more complete authorization patterns, see [Verify scopes and app roles in a protected web API](../identity-platform/scenario-protected-web-api-verification-scope-app-roles.md).
 
 Test each endpoint with a token issued for **this downstream API**, not the agent's inbound token. With the required scope or role, the sample returns `200 OK`. Without a token or with the wrong audience, expect `401`. With an otherwise valid token for this API that lacks the required scope or role, expect rejection. Use the linked walkthroughs for token acquisition; don't return or log tokens to inspect them.
 

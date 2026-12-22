@@ -39,8 +39,8 @@ After the runtime routes a user's request to an agent, the agent can call APIs f
 
 ## Prerequisites
 
-- Complete [Authenticate users and route requests to agents in a fleet with the Auth SDK sidecar](sidecar-fleet-authenticate-users).
-- Delegated permissions for the target API, [granted to the agent identity](grant-agent-access-microsoft-365) or [inherited from the blueprint](set-up-blueprint-agent-fleet#optionally-configure-inheritable-permissions).
+- Complete [Authenticate users and route requests to agents in a fleet with the Auth SDK sidecar](sidecar-fleet-authenticate-users.md).
+- Delegated permissions for the target API, [granted to the agent identity](grant-agent-access-microsoft-365.md) or [inherited from the blueprint](set-up-blueprint-agent-fleet.md#optionally-configure-inheritable-permissions).
 
 ## Configure the sidecar
 
@@ -147,6 +147,6 @@ Use the scopes and endpoints from the linked resource articles, while keeping th
 
 | Resource | Guidance |
 | --- | --- |
-| Custom API | [Call a custom API as a user](sidecar-call-custom-api-as-user) |
-| Azure services | [Call Azure services as a user](sidecar-call-azure-api-as-user) |
-| Microsoft Graph | [Call Microsoft Graph as a user](sidecar-call-graph-as-user) |
+| Custom API | [Call a custom API as a user](sidecar-call-custom-api-as-user.md) |
+| Azure services | [Call Azure services as a user](sidecar-call-azure-api-as-user.md) |
+| Microsoft Graph | [Call Microsoft Graph as a user](sidecar-call-graph-as-user.md) |

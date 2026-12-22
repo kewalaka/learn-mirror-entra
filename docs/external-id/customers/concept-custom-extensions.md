@@ -37,15 +37,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Custom authentication extensions add business logic at specific events in Microsoft Entra External ID sign-up and sign-in flows. An extension listens for an event and calls a REST API endpoint where you define a workflow action. For example, an extension can validate submitted sign-up attributes or add claims from an external system before token issuance.
 
-**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach). Check feature availability in the [authentication support matrix](concept-supported-features-customers#authentication-approach-supportability).
+**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach.md). Check feature availability in the [authentication support matrix](concept-supported-features-customers.md#authentication-approach-supportability).
 
 ## Event coverage by authentication approach
 
 Tenant, application, and user-flow configuration define the extension and the event listener. The event also needs a supported execution point in the selected integration. Sharing tenant policies doesn't imply that every authentication approach executes every event.
 
-Check which events your authentication approach supports in the [custom authentication extension event comparison](concept-supported-features-customers#custom-authentication-extension-applicability).
+Check which events your authentication approach supports in the [custom authentication extension event comparison](concept-supported-features-customers.md#custom-authentication-extension-applicability).
 
-Use the event's documented inputs and responses. Support for the four documented events doesn't establish password-migration hooks, password-update synchronization, or arbitrary context propagation. For architectural guidance, see [Choose an authentication approach](concept-choose-authentication-approach).
+Use the event's documented inputs and responses. Support for the four documented events doesn't establish password-migration hooks, password-update synchronization, or arbitrary context propagation. For architectural guidance, see [Choose an authentication approach](concept-choose-authentication-approach.md).
 
 Configure two components: a custom authentication extension and a REST API. The extension specifies the REST API endpoint, when to call it, and the credentials for the call. You can create extensions at the following points in the authentication flow:
 
@@ -53,13 +53,13 @@ Configure two components: a custom authentication extension and a REST API. The 
 - When sending an email one-time passcode through a configured email provider.
 - Upon token issuance, before the configured claims are added to the application's token.
 
-[![Diagram of attribute collection and token issuance extension points.](media/concept-custom-extensions/authentication-flow-events-inline.png)](media/concept-custom-extensions/authentication-flow-events-expanded.png#lightbox)
+[![Diagram of attribute collection and token issuance extension points.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/concept-custom-extensions/authentication-flow-events-inline.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/concept-custom-extensions/authentication-flow-events-expanded.png#lightbox)
 
 When an applicable event runs, Microsoft Entra ID calls your REST API with the event's defined payload. The REST API returns one of the actions supported by that event. Use the event's documented payload to determine which application context is available.
 
 ## Attribute collection start and submit events
 
-Use these events with Microsoft-hosted authentication to prefill fields, validate entries, modify attributes, or block self-service sign-up. `OnAttributeCollectionStart` and `OnAttributeCollectionSubmit` aren't supported for Embedded native authentication or Bring Your Own UX. Ordinary attribute collection through the Native Authentication API doesn't enable these extension events; follow the [attribute collection contract](../../identity-platform/concept-native-authentication-user-attributes) instead.
+Use these events with Microsoft-hosted authentication to prefill fields, validate entries, modify attributes, or block self-service sign-up. `OnAttributeCollectionStart` and `OnAttributeCollectionSubmit` aren't supported for Embedded native authentication or Bring Your Own UX. Ordinary attribute collection through the Native Authentication API doesn't enable these extension events; follow the [attribute collection contract](../../identity-platform/concept-native-authentication-user-attributes.md) instead.
 
 - **OnAttributeCollectionStart** - This event runs before attribute collection. It can prefill attributes or block sign-up, for example based on the customer's email domain. The supported actions are:
 
@@ -75,15 +75,15 @@ Use these events with Microsoft-hosted authentication to prefill fields, validat
 
 To configure the attribute collection start and submit events, you create a custom authentication extension REST API. When an event fires, Microsoft Entra ID sends an HTTP request to your REST API endpoint. The REST API can be an Azure Function, Azure Logic App, or another publicly available API endpoint. Your REST API endpoint is responsible for defining the workflow actions to take.
 
-For details, see [Add attribute collection custom extensions to your user flow](../../identity-platform/custom-extension-attribute-collection?context=/entra/external-id/customers/context/customers-context).
+For details, see [Add attribute collection custom extensions to your user flow](https://learn.microsoft.com/en-us/entra/identity-platform/custom-extension-attribute-collection?context=/entra/external-id/customers/context/customers-context).
 
-For attribute collection without these extension events, see [Native authentication user attributes](../../identity-platform/concept-native-authentication-user-attributes).
+For attribute collection without these extension events, see [Native authentication user attributes](../../identity-platform/concept-native-authentication-user-attributes.md).
 
 ## Email one-time passcode send event
 
 The `OnOtpSend` event lets a configured provider send email one-time passcodes. It doesn't register an MFA method or make email eligible as both the first and second factor. The service's current transaction still determines the required verification.
 
-For setup, see [Configure a custom email provider](../../identity-platform/custom-extension-email-otp-get-started).
+For setup, see [Configure a custom email provider](../../identity-platform/custom-extension-email-otp-get-started.md).
 
 ## Token issuance start event
 
@@ -102,5 +102,5 @@ A token issuance event extension involves the following components:
 
 For details, see:
 
-- [About custom authentication extensions](../../identity-platform/custom-extension-overview?context=/entra/external-id/customers/context/customers-context).
-- [Configure a custom claims provider for a token issuance event](../../identity-platform/custom-extension-tokenissuancestart-configuration?context=/azure/active-directory/external-identities/customers/context/customers-context) using a custom claims provider.
+- [About custom authentication extensions](https://learn.microsoft.com/en-us/entra/identity-platform/custom-extension-overview?context=/entra/external-id/customers/context/customers-context).
+- [Configure a custom claims provider for a token issuance event](https://learn.microsoft.com/en-us/entra/identity-platform/custom-extension-tokenissuancestart-configuration?context=/azure/active-directory/external-identities/customers/context/customers-context) using a custom claims provider.

@@ -59,7 +59,7 @@ To get started, you need the following items:
 
 To configure the integration of Lovable into Microsoft Entra ID, you need to add Lovable from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, enter **Lovable** in the search box.
 4. Select **Lovable** in the results panel and then add the app. Wait a few seconds while the app is added to your tenant.
@@ -68,24 +68,24 @@ To configure the integration of Lovable into Microsoft Entra ID, you need to add
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Lovable** &gt; **Single sign-on**.
 3. Perform the following steps in the below section:
 
     1. Select **Go to application**.
 
-        [![Screenshot of showing the identity configuration.](common/go-to-application.png)](common/go-to-application.png#lightbox)
+        [![Screenshot of showing the identity configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/go-to-application.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/go-to-application.png#lightbox)
     2. Copy **Application (client) ID** and **Directory (tenant) ID**. You use these values later in the Lovable configuration.
 
-        [![Screenshot of application client values.](common/application-id.png)](common/application-id.png#lightbox)
+        [![Screenshot of application client values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-id.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-id.png#lightbox)
     3. Under **Endpoints**, copy the **OpenID Connect metadata document** link if you want to verify the metadata endpoint used by the application.
 
-        ![Screenshot of showing the endpoints on tab.](common/endpoints.png)
+        ![Screenshot of showing the endpoints on tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/endpoints.png)
 4. Navigate to **Authentication** on the left menu and perform the following steps:
 
     1. In the **Redirect URIs** box, enter the Lovable redirect URI: `https://auth.lovable.dev/__/auth/handler`
 
-        [![Screenshot of showing the redirect values.](common/redirect.png)](common/redirect.png#lightbox)
+        [![Screenshot of showing the redirect values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/redirect.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/redirect.png#lightbox)
     2. Select **Configure**.
 5. Navigate to **API permissions** on the left menu.
 6. Verify that the Microsoft Graph delegated permissions required by Lovable are configured:
@@ -108,7 +108,7 @@ Copy the client secret value immediately. It isn't shown again after you leave t
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**.
 4. In the **User** properties, follow these steps:
@@ -123,7 +123,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to Lovable.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. In the applications list, select **Lovable**.
 4. In the app's overview page, select **Users and groups**.
@@ -145,14 +145,14 @@ Below are the configuration steps to complete the OIDC SSO setup in Lovable:
     4. Select **Verify domain**, and after the domain is verified, select **Continue**.
 4. In the **SSO providers** section, select **Add provider**.
 
-    ![Screenshot of showing add provider.](media/lovable-oidc-tutorial/add-provider.png)
+    ![Screenshot of showing add provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lovable-oidc-tutorial/add-provider.png)
 5. On the **Choose SSO Protocol** step, select **Configure OIDC** under **OpenID Connect (OIDC)**.
 
-    ![Screenshot of showing to Choose SSO Protocol.](media/lovable-oidc-tutorial/configure-oidc.png)
+    ![Screenshot of showing to Choose SSO Protocol.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lovable-oidc-tutorial/configure-oidc.png)
 6. Lovable shows preparation steps that summarize the identity provider setup you already completed in Microsoft Entra ID (application settings, redirect URI, and OAuth scopes). Select **Next** to move through them, and then select **I've Configured My IdP**.
 7. On the **Configure OIDC Provider** step, perform the following steps:
 
-    ![Screenshot of showing to Configure OIDC Provider.](media/lovable-oidc-tutorial/test-connection.png)
+    ![Screenshot of showing to Configure OIDC Provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lovable-oidc-tutorial/test-connection.png)
 
     1. In **OIDC Issuer URL / Discovery Endpoint**, enter the following URL. Replace `{TENANT_ID}` with the **Directory (tenant) ID** value that you copied from Microsoft Entra ID.
 

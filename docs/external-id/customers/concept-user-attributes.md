@@ -37,23 +37,23 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 The user attributes you collect during sign-up are stored with the user's profile in your directory. You can choose from built-in user attributes or create custom user attributes.
 
-**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach). Check feature availability in the [authentication support matrix](concept-supported-features-customers#authentication-approach-supportability).
+**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach.md). Check feature availability in the [authentication support matrix](concept-supported-features-customers.md#authentication-approach-supportability).
 
-Page layout and input-control settings in this article apply to Microsoft-hosted authentication. For the Native Authentication API integrations, use the [attribute collection contract](../../identity-platform/concept-native-authentication-user-attributes).
+Page layout and input-control settings in this article apply to Microsoft-hosted authentication. For the Native Authentication API integrations, use the [attribute collection contract](../../identity-platform/concept-native-authentication-user-attributes.md).
 
 - Built-in user attributes, such as city, country/region, and email address, are available in Microsoft Entra External ID. Choose the attributes your app needs during sign-up.
 - For any additional information you want to collect, you can create custom user attributes. Several custom input controls can be added to the sign-up page to collect the attributes, including text boxes, radio buttons, and check boxes. The following example shows custom input controls for a loyalty number, consent to terms of use, and privacy policy consent.
 
-    [![Screenshot of a sign-up page with terms of use and privacy policy checkboxes.](media/concept-user-attributes/attribute-collection-page-types-reduced.png)](media/concept-user-attributes/attribute-collection-page-types.png#lightbox)
+    [![Screenshot of a sign-up page with terms of use and privacy policy checkboxes.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/concept-user-attributes/attribute-collection-page-types-reduced.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/concept-user-attributes/attribute-collection-page-types.png#lightbox)
 
 ## Built-in user attributes
 
-Microsoft Entra External ID has built-in user attributes you can collect during sign-up. You configure these attributes when you [create user flows in the Microsoft Entra admin center](how-to-user-flow-sign-up-sign-in-customers).
+Microsoft Entra External ID has built-in user attributes you can collect during sign-up. You configure these attributes when you [create user flows in the Microsoft Entra admin center](how-to-user-flow-sign-up-sign-in-customers.md).
 
 This table summarizes the built-in user attributes you can collect during the sign-up flow:
 
 - *Label in Microsoft Entra admin center* is the name of the user attribute as it appears in the Microsoft Entra admin center.
-- *Programmable name* is the name of the user attribute as used in the [user resource](/en-us/graph/api/resources/user/#properties) of the Microsoft Graph API. For authentication-specific fields, see the [native authentication attribute contract](../../identity-platform/concept-native-authentication-user-attributes).
+- *Programmable name* is the name of the user attribute as used in the [user resource](https://learn.microsoft.com/en-us/graph/api/resources/user/#properties) of the Microsoft Graph API. For authentication-specific fields, see the [native authentication attribute contract](../../identity-platform/concept-native-authentication-user-attributes.md).
 - *Data type* is the user attribute's data type.
 
 | Label in Microsoft Entra admin center | Programmable name | Data type | Remarks |
@@ -61,7 +61,7 @@ This table summarizes the built-in user attributes you can collect during the si
 | City | city | String | Maximum length is 128 characters. |
 | Country/Region | country | String | Maximum length is 128 characters. |
 | Display Name | displayName | String | Maximum length is 256 characters. |
-| Email Address | email | String | This property can't contain accent characters. For API field names, follow the returned `attributeId` in the [native authentication attribute contract](../../identity-platform/concept-native-authentication-user-attributes). V1 uses *username* for the email identifier. |
+| Email Address | email | String | This property can't contain accent characters. For API field names, follow the returned `attributeId` in the [native authentication attribute contract](../../identity-platform/concept-native-authentication-user-attributes.md). V1 uses *username* for the email identifier. |
 | Given Name | givenName | String | Maximum length is 64 characters. |
 | Job Title | jobTitle | String | Maximum length is 128 characters. |
 | Postal Code | postalCode | String | Maximum length is 40 characters. |
@@ -75,7 +75,7 @@ If your app requires more information than the built-in user attributes provide,
 
 To define a custom user attribute, create it at the tenant level so it can be used in any user flow in the tenant. Then assign it to your sign-up user flow. Microsoft-hosted page layout settings control how it appears on Microsoft-hosted pages; your app or self-hosted website controls its own presentation.
 
-For instructions, see [Create custom user attributes](how-to-define-custom-attributes#create-custom-user-attributes).
+For instructions, see [Create custom user attributes](how-to-define-custom-attributes.md#create-custom-user-attributes).
 
 ### Custom user attributes input types
 
@@ -105,7 +105,7 @@ Checkboxes and radio buttons can include hyperlinks to other content, such as te
 - The **Loyalty Number** is a custom attribute with a free-form entry field that accepts a numeric integer. You can configure this format using the **Int** data type and **NumericTextBox** user input type.
 - The **terms of use** and **privacy policy** custom attributes are separate, single-select checkboxes with labels containing hyperlinks. You can configure a single checkbox using the **Boolean** data type, which defaults to the **CheckboxSingleSelect** user input type. Use Markdown language to add hyperlinks to the checkbox label.
 
-To configure attribute input controls, see [Configure the user input types](how-to-define-custom-attributes#configure-the-user-input-types-and-page-layout).
+To configure attribute input controls, see [Configure the user input types](how-to-define-custom-attributes.md#configure-the-user-input-types-and-page-layout).
 
 ### Where custom user attributes are stored
 
@@ -119,16 +119,16 @@ For example, if the client ID of the *b2c-extensions-app* is `00001111-aaaa-2222
 - *loyaltyNumber*, then the custom attribute is named `extension_00001111aaaa2222bbbb3333cccc4444_loyaltyNumber`.
 - *Loyalty Number*, then the custom attribute is named `extension_00001111aaaa2222bbbb3333cccc4444_LoyaltyNumber`. You remove the space and use camel case to separate the words.
 
-Use the [Find the application ID for the extensions app](how-to-define-custom-attributes) article to learn how to find the application ID for the *b2c-extensions-app* registered in your external tenant.
+Use the [Find the application ID for the extensions app](how-to-define-custom-attributes.md) article to learn how to find the application ID for the *b2c-extensions-app* registered in your external tenant.
 
 ## Attribute collection in your interface
 
-For Embedded native authentication and BYO UX, follow the [native authentication attribute contract](../../identity-platform/concept-native-authentication-user-attributes). Use exact returned `attributeId` values, current requirements, and validation metadata rather than copying the directory property table into a request. Submissions to the Native Authentication API use string values even when the directory attribute has a Boolean or integer data type.
+For Embedded native authentication and BYO UX, follow the [native authentication attribute contract](../../identity-platform/concept-native-authentication-user-attributes.md). Use exact returned `attributeId` values, current requirements, and validation metadata rather than copying the directory property table into a request. Submissions to the Native Authentication API use string values even when the directory attribute has a Boolean or integer data type.
 
 For an existing V1 SDK integration, use the [MSAL Android library](https://github.com/AzureAD/microsoft-authentication-library-for-android) for library-specific attribute types. Those types aren't the response schema for the Native Authentication API.
 
 ## Microsoft Graph APIs
 
-User attributes are referred to as *user flow attributes* in Microsoft Graph. Use the [identityUserFlowAttribute resource type](/en-us/graph/api/resources/identityuserflowattribute) and its associated methods to manage both built-in and custom user flow attributes.
+User attributes are referred to as *user flow attributes* in Microsoft Graph. Use the [identityUserFlowAttribute resource type](https://learn.microsoft.com/en-us/graph/api/resources/identityuserflowattribute) and its associated methods to manage both built-in and custom user flow attributes.
 
 These management APIs have their own permission and resource-token requirements. Signing in through the Native Authentication API doesn't grant directory-management access.

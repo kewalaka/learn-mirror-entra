@@ -39,14 +39,14 @@ The National Institute of Standards and Technology (NIST) develops technical req
 
 Before you begin authenticator assurance level 1 (AAL1), you can review the following resources:
 
-- [NIST overview](nist-overview): Understand AAL levels
-- [Authentication basics](nist-authentication-basics): Terminology and authentication types
-- [NIST authenticator types](nist-authenticator-types): Authenticator types
-- [NIST AALs](nist-about-authenticator-assurance-levels): AAL components, Microsoft Entra authentication methods, and Trusted Platform Modules (TPMs).
+- [NIST overview](nist-overview.md): Understand AAL levels
+- [Authentication basics](nist-authentication-basics.md): Terminology and authentication types
+- [NIST authenticator types](nist-authenticator-types.md): Authenticator types
+- [NIST AALs](nist-about-authenticator-assurance-levels.md): AAL components, Microsoft Entra authentication methods, and Trusted Platform Modules (TPMs).
 
 ## Permitted authenticator types
 
-To achieve AAL1, you can use any NIST single-factor or multifactor [permitted authenticator](nist-authenticator-types).
+To achieve AAL1, you can use any NIST single-factor or multifactor [permitted authenticator](nist-authenticator-types.md).
 
 | Microsoft Entra authentication method | NIST authenticator type |
 | --- | --- |

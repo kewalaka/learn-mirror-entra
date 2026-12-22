@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra general operations guide reference - Microsoft Entra
 
-This section of the [Microsoft Entra operations reference guide](ops-guide-intro) describes the checks and actions you should take to optimize the general operations of Microsoft Entra ID.
+This section of the [Microsoft Entra operations reference guide](ops-guide-intro.md) describes the checks and actions you should take to optimize the general operations of Microsoft Entra ID.
 
 Note
 
@@ -65,7 +65,7 @@ As you review your list, you may find you need to either assign an owner for tas
 
 #### Owners recommended reading
 
-- [Assigning administrator roles in Microsoft Entra ID](../identity/role-based-access-control/permissions-reference)
+- [Assigning administrator roles in Microsoft Entra ID](../identity/role-based-access-control/permissions-reference.md)
 
 ## Hybrid management
 
@@ -84,20 +84,20 @@ Unless one has been established, you should define a process to upgrade these co
 
 #### Hybrid management recommended reading
 
-- [Microsoft Entra Connect: Automatic upgrade](../identity/hybrid/connect/how-to-connect-install-automatic-upgrade)
-- [Understand Microsoft Entra private network connectors | Automatic updates](../global-secure-access/concept-connectors#connector-updates)
+- [Microsoft Entra Connect: Automatic upgrade](../identity/hybrid/connect/how-to-connect-install-automatic-upgrade.md)
+- [Understand Microsoft Entra private network connectors | Automatic updates](../global-secure-access/concept-connectors.md#connector-updates)
 
 ### Microsoft Entra Connect Health alert baseline
 
-Organizations should deploy [Microsoft Entra Connect Health](../identity/hybrid/connect/whatis-azure-ad-connect#what-is-azure-ad-connect-health) for monitoring and reporting of Microsoft Entra Connect and AD FS. Microsoft Entra Connect and AD FS are critical components that can break lifecycle management and authentication and therefore lead to outages. Microsoft Entra Connect Health helps monitor and gain insights into your on-premises identity infrastructure thus ensuring the reliability of your environment.
+Organizations should deploy [Microsoft Entra Connect Health](../identity/hybrid/connect/whatis-azure-ad-connect.md#what-is-azure-ad-connect-health) for monitoring and reporting of Microsoft Entra Connect and AD FS. Microsoft Entra Connect and AD FS are critical components that can break lifecycle management and authentication and therefore lead to outages. Microsoft Entra Connect Health helps monitor and gain insights into your on-premises identity infrastructure thus ensuring the reliability of your environment.
 
-![Microsoft Entra Connect Heath architecture](media/ops-guide-auth/ops-img16.png)
+![Microsoft Entra Connect Heath architecture](https://learn.microsoft.com/en-us/entra/architecture/media/ops-guide-auth/ops-img16.png)
 
 As you monitor the health of your environment, you must immediately address any high severity alerts, followed by lower severity alerts.
 
 #### Microsoft Entra Connect Health recommended reading
 
-- [Microsoft Entra Connect Health Agent Installation](../identity/hybrid/connect/how-to-connect-health-agent-install)
+- [Microsoft Entra Connect Health Agent Installation](../identity/hybrid/connect/how-to-connect-health-agent-install.md)
 
 ### On-premises agents logs
 
@@ -105,11 +105,11 @@ Some identity and access management services require on-premises agents to enabl
 
 #### On-premises agents logs recommended reading
 
-- [Troubleshoot Application Proxy](../identity/app-proxy/application-proxy-troubleshoot)
-- [Self-service password reset troubleshooting](../identity/authentication/troubleshoot-sspr)
-- [Microsoft Entra private network connectors](../global-secure-access/concept-connectors)
-- [Microsoft Entra Connect: Troubleshoot Pass-through Authentication](../identity/hybrid/connect/tshoot-connect-pass-through-authentication#collecting-pass-through-authentication-agent-logs)
-- [Troubleshoot error codes for the Microsoft Entra multifactor authentication NPS extension](../identity/authentication/howto-mfa-nps-extension-errors)
+- [Troubleshoot Application Proxy](../identity/app-proxy/application-proxy-troubleshoot.md)
+- [Self-service password reset troubleshooting](../identity/authentication/troubleshoot-sspr.md)
+- [Microsoft Entra private network connectors](../global-secure-access/concept-connectors.md)
+- [Microsoft Entra Connect: Troubleshoot Pass-through Authentication](../identity/hybrid/connect/tshoot-connect-pass-through-authentication.md#collecting-pass-through-authentication-agent-logs)
+- [Troubleshoot error codes for the Microsoft Entra multifactor authentication NPS extension](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-nps-extension-errors)
 
 ### On-premises agents management
 
@@ -121,34 +121,34 @@ Adopting best practices can help the optimal operation of on-premises agents. Co
 
 #### On-premises agents management recommended reading
 
-- [Microsoft Entra private network connectors](../global-secure-access/concept-connectors)
-- [Microsoft Entra pass-through authentication - quickstart](../identity/hybrid/connect/how-to-connect-pta-quick-start#step-4-ensure-high-availability)
+- [Microsoft Entra private network connectors](../global-secure-access/concept-connectors.md)
+- [Microsoft Entra pass-through authentication - quickstart](../identity/hybrid/connect/how-to-connect-pta-quick-start.md#step-4-ensure-high-availability)
 
 ## Management at scale
 
 ### Identity secure score
 
-The [identity secure score](../identity/monitoring-health/concept-identity-secure-score) provides a quantifiable measure of the security posture of your organization. It's key to constantly review and address findings reported and strive to have the highest score possible. The score helps you to:
+The [identity secure score](../identity/monitoring-health/concept-identity-secure-score.md) provides a quantifiable measure of the security posture of your organization. It's key to constantly review and address findings reported and strive to have the highest score possible. The score helps you to:
 
 - Objectively measure your identity security posture
 - Plan identity security improvements
 - Review the success of your improvements
 
-![Secure score](media/ops-guide-auth/ops-img17.png)
+![Secure score](https://learn.microsoft.com/en-us/entra/architecture/media/ops-guide-auth/ops-img17.png)
 
 If your organization currently has no program in place to monitor changes in Identity Secure Score, it is recommended you implement a plan and assign owners to monitor and drive improvement actions. Organizations should remediate improvement actions with a score impact higher than 30 as soon as possible.
 
 ### Notifications
 
-Microsoft sends email communications to administrators to notify various changes in the service, configuration updates that are needed, and errors that require admin intervention. It's important that customers set the notification email addresses so that notifications are sent to the proper team members who can acknowledge and act upon all notifications. We recommend you add multiple recipients to the [Message Center](/en-us/microsoft-365/admin/manage/message-center) and request that notifications (including Microsoft Entra Connect Health notifications) be sent to a distribution list or shared mailbox. If you only have one Global Administrator account with an email address, be sure to configure at least two email-capable accounts.
+Microsoft sends email communications to administrators to notify various changes in the service, configuration updates that are needed, and errors that require admin intervention. It's important that customers set the notification email addresses so that notifications are sent to the proper team members who can acknowledge and act upon all notifications. We recommend you add multiple recipients to the [Message Center](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center) and request that notifications (including Microsoft Entra Connect Health notifications) be sent to a distribution list or shared mailbox. If you only have one Global Administrator account with an email address, be sure to configure at least two email-capable accounts.
 
 There are two "From" addresses used by Microsoft Entra ID: o365mc@email2.microsoft.com, which sends Message Center notifications; and azure-noreply@microsoft.com, which sends notifications related to:
 
-- [Microsoft Entra access reviews](../id-governance/access-reviews-overview)
-- [Microsoft Entra Connect Health](../identity/hybrid/connect/how-to-connect-health-operations#enable-email-notifications)
-- [Microsoft Entra ID Protection](../id-protection/howto-identity-protection-configure-notifications)
-- [Microsoft Entra Privileged Identity Management](../id-governance/privileged-identity-management/pim-email-notifications)
-- [Enterprise App Expiring Certificate Notifications](../identity/enterprise-apps/tutorial-manage-certificates-for-federated-single-sign-on#add-email-notification-addresses-for-certificate-expiration)
+- [Microsoft Entra access reviews](../id-governance/access-reviews-overview.md)
+- [Microsoft Entra Connect Health](../identity/hybrid/connect/how-to-connect-health-operations.md#enable-email-notifications)
+- [Microsoft Entra ID Protection](../id-protection/howto-identity-protection-configure-notifications.md)
+- [Microsoft Entra Privileged Identity Management](../id-governance/privileged-identity-management/pim-email-notifications.md)
+- [Enterprise App Expiring Certificate Notifications](../identity/enterprise-apps/tutorial-manage-certificates-for-federated-single-sign-on.md#add-email-notification-addresses-for-certificate-expiration)
 - Enterprise App Provisioning Service Notifications
 
 Refer to the following table to learn the type of notifications that are sent and where to check for them:
@@ -163,13 +163,13 @@ Refer to the following table to learn the type of notifications that are sent an
 
 #### Notifications recommended reading
 
-- [Change your organization's address, technical contact, and more](/en-us/microsoft-365/admin/manage/change-address-contact-and-more)
+- [Change your organization's address, technical contact, and more](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/change-address-contact-and-more)
 
 ## Operational surface area
 
 ### AD FS lockdown
 
-Organizations, which configure applications to authenticate directly to Microsoft Entra ID benefit from [Microsoft Entra smart lockout](../identity/authentication/concept-sspr-howitworks). If you use AD FS in Windows Server 2012 R2, implement AD FS [extranet lockout protection](/en-us/windows-server/identity/ad-fs/operations/configure-ad-fs-extranet-soft-lockout-protection). If you use AD FS on Windows Server 2016 or later, implement [extranet smart lockout](https://support.microsoft.com/help/4096478/extranet-smart-lockout-feature-in-windows-server-2016). At a minimum, we recommend you enable extranet lockout to contain the risk of brute force attacks against on-premises Active Directory. However, if you have AD FS in Windows 2016 or higher, you should also enable extranet smart lockout that will help to mitigate [password spray](https://www.microsoft.com/microsoft-365/blog/2018/03/05/azure-ad-and-adfs-best-practices-defending-against-password-spray-attacks/) attacks.
+Organizations, which configure applications to authenticate directly to Microsoft Entra ID benefit from [Microsoft Entra smart lockout](../identity/authentication/concept-sspr-howitworks.md). If you use AD FS in Windows Server 2012 R2, implement AD FS [extranet lockout protection](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configure-ad-fs-extranet-soft-lockout-protection). If you use AD FS on Windows Server 2016 or later, implement [extranet smart lockout](https://support.microsoft.com/help/4096478/extranet-smart-lockout-feature-in-windows-server-2016). At a minimum, we recommend you enable extranet lockout to contain the risk of brute force attacks against on-premises Active Directory. However, if you have AD FS in Windows 2016 or higher, you should also enable extranet smart lockout that will help to mitigate [password spray](https://www.microsoft.com/microsoft-365/blog/2018/03/05/azure-ad-and-adfs-best-practices-defending-against-password-spray-attacks/) attacks.
 
 If AD FS is only used for Microsoft Entra federation, there are some endpoints that can be turned off to minimize the attack surface area. For example, if AD FS is only used for Microsoft Entra ID, you should disable WS-Trust endpoints other than the endpoints enabled for **usernamemixed** and **windowstransport**.
 
@@ -179,9 +179,9 @@ Organizations should lock down access to the machines with on-premises hybrid co
 
 The Active Directory administrative tier model was designed to protect identity systems using a set of buffer zones between full control of the Environment (Tier 0) and the high-risk workstation assets that attackers frequently compromise.
 
-![Diagram showing the three layers of the Tier model](media/ops-guide-auth/ops-img18.png)
+![Diagram showing the three layers of the Tier model](https://learn.microsoft.com/en-us/entra/architecture/media/ops-guide-auth/ops-img18.png)
 
-The [tier model](/en-us/security/privileged-access-workstations/privileged-access-access-model) is composed of three levels and only includes administrative accounts, not standard user accounts.
+The [tier model](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model) is composed of three levels and only includes administrative accounts, not standard user accounts.
 
 - **Tier 0** - Direct Control of enterprise identities in the environment. Tier 0 includes accounts, groups, and other assets that have direct or indirect administrative control of the Active Directory forest, domains, or domain controllers, and all the assets in it. The security sensitivity of all Tier 0 assets is equivalent as they're all effectively in control of each other.
 - **Tier 1** - Control of enterprise servers and applications. Tier 1 assets include server operating systems, cloud services, and enterprise applications. Tier 1 administrator accounts have administrative control of a significant amount of business value that is hosted on these assets. A common example role is server administrators who maintain these operating systems with the ability to impact all enterprise services.

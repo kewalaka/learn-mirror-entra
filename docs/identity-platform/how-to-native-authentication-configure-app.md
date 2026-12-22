@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure an app for Embedded native authentication - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 **Authentication approach:** Embedded native authentication.
 
@@ -42,12 +42,12 @@ Configure your application registration and user flow before calling the Native 
 
 ## Prerequisites
 
-- An [external tenant](../external-id/customers/how-to-create-external-tenant-portal).
+- An [external tenant](../external-id/customers/how-to-create-external-tenant-portal.md).
 - An account authorized to create or manage the application registration.
 - Access to create or select the user flow and associate the application with it. Coordinate policy changes and consent with the appropriate tenant administrator.
-- For browser-based apps, such as SPAs, a [tenant-verified custom URL domain](../external-id/customers/how-to-custom-url-domain) configured for the authentication service.
+- For browser-based apps, such as SPAs, a [tenant-verified custom URL domain](../external-id/customers/how-to-custom-url-domain.md) configured for the authentication service.
 
-An application owner can manage the registration's authentication settings. For delegated access, use [application-scoped permissions](../identity/role-based-access-control/delegate-app-roles) rather than assigning a tenant-wide administrator role solely for this task.
+An application owner can manage the registration's authentication settings. For delegated access, use [application-scoped permissions](../identity/role-based-access-control/delegate-app-roles.md) rather than assigning a tenant-wide administrator role solely for this task.
 
 ## Register the application
 
@@ -60,7 +60,7 @@ Create the registration in the external tenant that owns the customer accounts.
 5. On **Overview**, record the **Application (client) ID** and **Directory (tenant) ID**.
 6. Record the tenant subdomain if your selected SDK requires it. Configure service API URLs as described in Configure the API authority.
 
-For registration details, see [Register an application](quickstart-register-app). The client ID identifies this public client; it isn't a secret. Don't create or embed a client secret for these direct API requests.
+For registration details, see [Register an application](quickstart-register-app.md). The client ID identifies this public client; it isn't a secret. Don't create or embed a client secret for these direct API requests.
 
 ## Configure the API authority
 
@@ -68,11 +68,11 @@ The Native Authentication API V2 requires a tenant-verified custom domain for br
 
 For a custom-domain integration, the authority has the form `https://{custom_domain}/{tenant}`, where `custom_domain` is the verified authentication domain, such as `login.contoso.com`, and `tenant` is the Directory (tenant) ID, a GUID. Configure it as follows:
 
-1. [Verify and configure the custom URL domain](../external-id/customers/how-to-custom-url-domain) in the external tenant.
+1. [Verify and configure the custom URL domain](../external-id/customers/how-to-custom-url-domain.md) in the external tenant.
 2. Configure the application or SDK to use that domain for authorization challenges, native interaction operations, authorization continuation, and token exchange.
 3. Validate returned links against the configured authority. Keep their paths, versions, and query parameters unchanged.
 
-For SPAs with Embedded native authentication and BYO UX websites, configure a cross-origin resource sharing (CORS) proxy or edge policy for cross-origin browser API calls. A proxy address is a transport setting, not a replacement service authority. Its upstream calls still use the tenant-verified custom domain and tenant GUID. See the [provider-neutral proxy requirements](concept-native-authentication-cors#proxy-contract).
+For SPAs with Embedded native authentication and BYO UX websites, configure a cross-origin resource sharing (CORS) proxy or edge policy for cross-origin browser API calls. A proxy address is a transport setting, not a replacement service authority. Its upstream calls still use the tenant-verified custom domain and tenant GUID. See the [provider-neutral proxy requirements](concept-native-authentication-cors.md#proxy-contract).
 
 Android and iOS apps using native HTTP transports call their configured service authority directly. A custom domain is optional for these clients, and they don't need CORS configuration or a CORS proxy. Use your selected SDK's documented authority configuration. Validate returned links against that authority and preserve their paths, versions, and query parameters.
 
@@ -89,19 +89,19 @@ These application settings enable the integration. The app then uses returned me
 
 Configure redirect URIs separately for any platform SDK or browser-delegated integration you use. Browser sign-in needs its registered callback and the platform's URL-scheme or manifest configuration. Direct native authorization-code redemption doesn't establish a browser session and isn't a reason to require a browser redirect URI on every direct HTTP client.
 
-See [Redirect URI configuration](reply-url) for browser and platform registration requirements.
+See [Redirect URI configuration](reply-url.md) for browser and platform registration requirements.
 
 ## Choose an integration
 
-Choose direct API calls or Microsoft Authentication Library (MSAL) entry points for your platform. For direct calls, native routes use `/api/v2.0` and OAuth routes use `/oauth2/v2.0`; follow the [API reference](reference-native-authentication).
+Choose direct API calls or Microsoft Authentication Library (MSAL) entry points for your platform. For direct calls, native routes use `/api/v2.0` and OAuth routes use `/oauth2/v2.0`; follow the [API reference](reference-native-authentication.md).
 
-Use the [SDK compatibility guidance](how-to-migrate-native-authentication-v1-v2#sdk-compatibility) for the documented package versions, entry points, and enrollment support. Installing a new package doesn't migrate V1 calls. Keep V1 and V2 continuation states separate.
+Use the [SDK compatibility guidance](how-to-migrate-native-authentication-v1-v2.md#sdk-compatibility) for the documented package versions, entry points, and enrollment support. Installing a new package doesn't migrate V1 calls. Keep V1 and V2 continuation states separate.
 
-For direct inline email and SMS method registration, use the [enrollment contract](reference-native-authentication#authentication-method-enrollment).
+For direct inline email and SMS method registration, use the [enrollment contract](reference-native-authentication.md#authentication-method-enrollment).
 
 ## Create and associate a user flow
 
-The associated user flow determines the email sign-up/sign-in method and requested attributes. Tenant and user-flow policies apply to Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX). Use the [shared method and journey matrix](../external-id/customers/concept-supported-features-customers#methods-and-journeys-by-approach) to check which interactions each approach supports.
+The associated user flow determines the email sign-up/sign-in method and requested attributes. Tenant and user-flow policies apply to Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX). Use the [shared method and journey matrix](../external-id/customers/concept-supported-features-customers.md#methods-and-journeys-by-approach) to check which interactions each approach supports.
 
 1. Browse to **Entra ID** &gt; **External Identities** &gt; **User flows**.
 2. Select **New user flow**, or open the existing user flow you intend to use.
@@ -113,7 +113,7 @@ The associated user flow determines the email sign-up/sign-in method and request
 
 An application has one user flow; a user flow can serve multiple applications. For an existing flow, verify the selected identity provider and attributes before changing settings used by other applications.
 
-If you select email one-time passcode, enable it at the tenant level as described in [Create a user flow](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers). The sign-up API doesn't have a parameter that overrides the user flow's method selection.
+If you select email one-time passcode, enable it at the tenant level as described in [Create a user flow](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers.md). The sign-up API doesn't have a parameter that overrides the user flow's method selection.
 
 ## Configure scopes and consent
 
@@ -124,22 +124,22 @@ Establish permissions before starting authorization.
 3. In **API permissions**, inspect the requested permissions and consent status. Don't add broad Microsoft Graph permissions just to enable native authentication.
 4. Request the selected scopes in the initial authorization challenge. Add `offline_access` only if your app needs a refresh token.
 
-The tenant's permissions and consent requirements apply to the target resource. See [Add permissions to access your web API](quickstart-configure-app-access-web-apis).
+The tenant's permissions and consent requirements apply to the target resource. See [Add permissions to access your web API](quickstart-configure-app-access-web-apis.md).
 
 ## Prepare MFA and password reset
 
 Configure multifactor authentication (MFA) through the tenant's authentication-method and Conditional Access policies. The service enforces these requirements; the client handles the returned authentication steps.
 
-1. If your application uses password accounts, [enable self-service password reset](../external-id/customers/how-to-enable-password-reset-customers) for the intended customers and recovery methods.
-2. Configure the [MFA requirements](../external-id/customers/how-to-multifactor-authentication-customers) for the application and customers.
+1. If your application uses password accounts, [enable self-service password reset](../external-id/customers/how-to-enable-password-reset-customers.md) for the intended customers and recovery methods.
+2. Configure the [MFA requirements](../external-id/customers/how-to-multifactor-authentication-customers.md) for the application and customers.
 3. Prepare a customer account with the methods needed by the policy. Verify its recovery methods before testing password reset.
 4. Test a flow with additional authentication required. Continue processing returned actions after sign-up or password reset rather than treating either operation as final authorization.
 
-Inline method registration has a separate contract from profile attribute collection. The [flow concept](concept-native-authentication-flow#method-discovery-isnt-method-registration) links to the enrollment and activation contract.
+Inline method registration has a separate contract from profile attribute collection. The [flow concept](concept-native-authentication-flow.md#method-discovery-isnt-method-registration) links to the enrollment and activation contract.
 
 ## Verify the configuration
 
-Use the [API reference](reference-native-authentication) for a direct integration. For an SDK integration, run the [React Next.js quickstart](quickstart-native-authentication) or follow the guide for [Android](how-to-native-authentication-android) or [iOS](how-to-native-authentication-ios). Validate the selected integration with your application and user flow.
+Use the [API reference](reference-native-authentication.md) for a direct integration. For an SDK integration, run the [React Next.js quickstart](quickstart-native-authentication.md) or follow the guide for [Android](how-to-native-authentication-android.md) or [iOS](how-to-native-authentication-ios.md). Validate the selected integration with your application and user flow.
 
 1. Start authorization. An unauthenticated request normally returns `401 InsufficientAuthorization` with a continuation token and enabled journey links.
 2. Confirm that the intended journey link is present. If it isn't, check the app's user-flow association and policy configuration instead of constructing a missing URL.

@@ -35,19 +35,19 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra External ID Styling - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](tenant-configurations.md))
 
 Carry your brand's visual identity throughout the authentication experience, from recognizable colors to distinctive typography and shapes. Basic and Advanced styling in Microsoft Entra External ID let you make the modern authentication experience yours, building on Microsoft's Fluent design language.
 
 Use **Basic styling** to create a branded authentication experience with minimal effort. Set your brand colors in the Microsoft Entra admin center to generate a coordinated palette for supported controls and states in light and dark modes, without configuring individual style overrides. Use **Advanced styling** for finer control over supported colors, typography, spacing, borders, and other visual properties to reflect your design system.
 
-Both options work through [branding themes](../fundamentals/how-to-customize-branding-themes-apps).
+Both options work through [branding themes](../fundamentals/how-to-customize-branding-themes-apps.md).
 
 Important
 
 Basic and Advanced styling are scheduled to become available in preview on December 7, 2026. This information relates to a prerelease product that may be substantially modified before it's released. Microsoft makes no warranties, expressed or implied, with respect to the information provided here.
 
-For an overview of the customization options, see [Customize your authentication experience](customization-overview).
+For an overview of the customization options, see [Customize your authentication experience](customization-overview.md).
 
 ## How design tokens work
 
@@ -69,13 +69,13 @@ Basic styling creates a branded authentication experience without design-token k
 
 Each mode has its own palette, designed to meet contrast requirements and support accessibility. Use the built-in contrast checker to review each brand color against white text, and validate the final experience in both modes.
 
-[![Screenshot of Basic styling with separate light-theme and dark-theme brand colors and generated ramps numbered 10 through 160.](customers/media/modern-ux-customization/ignite-basic-styling.png)](customers/media/modern-ux-customization/ignite-basic-styling.png#lightbox)
+[![Screenshot of Basic styling with separate light-theme and dark-theme brand colors and generated ramps numbered 10 through 160.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/ignite-basic-styling.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/ignite-basic-styling.png#lightbox)
 
 ### How ramp values are used
 
 The palette contains 16 related shades, numbered **10 through 160** in increments of 10. Different controls and states use different shades in each mode; the ramp isn't a gradient displayed across the page.
 
-[![Screenshot of the light-theme and dark-theme brand-color ramps in the admin center, each with 16 stops numbered 10 through 160.](customers/media/modern-ux-customization/brand-color-ramp.png)](customers/media/modern-ux-customization/brand-color-ramp.png#lightbox)
+[![Screenshot of the light-theme and dark-theme brand-color ramps in the admin center, each with 16 stops numbered 10 through 160.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/brand-color-ramp.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/brand-color-ramp.png#lightbox)
 
 The following table shows the default ramp mappings before explicit color overrides. Where three values appear, their order is **normal / hover / pressed**.
 
@@ -94,11 +94,11 @@ The palette doesn't automatically recolor every element, such as logos, page bac
 
 Use Advanced styling when a brand ramp alone doesn't meet your design requirements. You can keep the ramp and add individual token overrides or component-specific properties rather than replacing the entire theme.
 
-You can combine Advanced styling with [custom HTML](custom-html-javascript): use design tokens to style the supported authentication controls and custom HTML to define the surrounding page layout and content.
+You can combine Advanced styling with [custom HTML](custom-html-javascript.md): use design tokens to style the supported authentication controls and custom HTML to define the surrounding page layout and content.
 
 These settings change appearance, not authentication requirements, flow logic, or the controls' internal structure. They don't provide arbitrary CSS or a dependency on generated class names.
 
-[![Screenshot of a Contoso Airways sign-in page with customized purple colors, typography, and rounded controls.](customers/media/modern-ux-customization/overview-advanced-styling.png)](customers/media/modern-ux-customization/overview-advanced-styling.png#lightbox)
+[![Screenshot of a Contoso Airways sign-in page with customized purple colors, typography, and rounded controls.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/overview-advanced-styling.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/overview-advanced-styling.png#lightbox)
 
 ### JSON template
 
@@ -577,13 +577,13 @@ Check text contrast, keyboard focus, hover, pressed and disabled states, and val
 3. Add or update the properties you need under `lightTheme` and `darkTheme`. Remove an override property to use its default or ramp-derived value instead. The default JSON includes ramps generated from your Basic styling brand colors; preserve those ramps and any existing settings you still need. Use Appendix 2 for shared tokens and Appendix 3 for component-specific properties.
 4. Select **Save** to save your JSON edits, then **Apply** to apply the styling changes. Preview and validate the authentication experience in both modes.
 
-[![Screenshot of Advanced styling with a design-token editor and upload and download controls for styling configuration.](customers/media/modern-ux-customization/ignite-advanced-styling.png)](customers/media/modern-ux-customization/ignite-advanced-styling.png#lightbox)
+[![Screenshot of Advanced styling with a design-token editor and upload and download controls for styling configuration.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/ignite-advanced-styling.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/ignite-advanced-styling.png#lightbox)
 
 ## Preview availability and configuration
 
-Basic and Advanced styling are scheduled to become available in preview on December 7, 2026. Styling is part of the [modern Fluent experience](modern-authentication-experience) for application branding themes in external tenants with the preview enabled. For theme creation and application assignment, see [Customize branding themes](../fundamentals/how-to-customize-branding-themes-apps).
+Basic and Advanced styling are scheduled to become available in preview on December 7, 2026. Styling is part of the [modern Fluent experience](modern-authentication-experience.md) for application branding themes in external tenants with the preview enabled. For theme creation and application assignment, see [Customize branding themes](../fundamentals/how-to-customize-branding-themes-apps.md).
 
-Programmatic styling is configured through the theme localization's `designTokens` stream in Microsoft Graph. A configuration applies to the selected theme and language; it doesn't automatically update another theme or localization. See the [Microsoft Graph theme localization reference](/en-us/graph/api/resources/organizationalbrandingthemelocalization?view=graph-rest-beta&amp;preserve-view=true).
+Programmatic styling is configured through the theme localization's `designTokens` stream in Microsoft Graph. A configuration applies to the selected theme and language; it doesn't automatically update another theme or localization. See the [Microsoft Graph theme localization reference](https://learn.microsoft.com/en-us/graph/api/resources/organizationalbrandingthemelocalization?view=graph-rest-beta&preserve-view=true).
 
 ## Appendices
 

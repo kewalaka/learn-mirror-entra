@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A TOPdesk - Secure single sign-on (SSO)-enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of TOPdesk - Secure into Microsoft Entra ID, you need to add TOPdesk - Secure from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **TOPdesk - Secure** in the search box.
 4. Select **TOPdesk - Secure** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for TOPdesk - Secure
 
@@ -89,12 +89,12 @@ In this section, you enable Microsoft Entra single sign-on.
 
 To configure Microsoft Entra single sign-on with TOPdesk - Secure, perform the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **TOPdesk - Secure** application integration page, select **Single sign-on**.
 3. On the **Select a Single sign-on method** dialog, select **SAML/WS-Fed** mode to enable single sign-on.
 4. On the **Set up Single Sign-On with SAML** page, select pencil icon to open **Basic SAML Configuration** dialog.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier URL** box, fill in the TOPdesk metadata URL that you can retrieve from the TOPdesk configuration. It should use the following pattern: `https://<companyname>.topdesk.net/saml-metadata/<identifier>`
@@ -108,41 +108,41 @@ To configure Microsoft Entra single sign-on with TOPdesk - Secure, perform the f
     These values aren't real. Update these values with the actual Identifier,Reply URL and Sign on URL. Contact [TOPdesk - Secure Client support team](https://www.topdesk.com/en/services/support/) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. On the **Set up TOPdesk - Secure** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure TOPdesk - Secure SSO
 
 1. Sign on to your **TOPdesk - Secure** company site as an administrator.
 2. In the **TOPdesk** menu, select **Settings**.
 
-    ![Settings](media/topdesk-secure-tutorial/menu.png)
+    ![Settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/topdesk-secure-tutorial/menu.png)
 3. Select **Login Settings**.
 
-    ![Login Settings](media/topdesk-secure-tutorial/overview.png)
+    ![Login Settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/topdesk-secure-tutorial/overview.png)
 4. Expand the **Login Settings** menu, and then select **General**.
 
-    ![General](media/topdesk-secure-tutorial/navigator.png)
+    ![General](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/topdesk-secure-tutorial/navigator.png)
 5. In the **Secure** section of the **SAML login** configuration section, perform the following steps:
 
-    ![Technical Settings](media/topdesk-secure-tutorial/configuration.png)
+    ![Technical Settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/topdesk-secure-tutorial/configuration.png)
 
     a. Select **Download** to download the public metadata file, and then save it locally on your computer.
 
     b. Open the metadata file, and then locate the **AssertionConsumerService** node.
 
-    ![Assertion Consumer Service](media/topdesk-secure-tutorial/service.png)
+    ![Assertion Consumer Service](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/topdesk-secure-tutorial/service.png)
 
     c. Copy the **AssertionConsumerService** value, paste this value in the Reply URL textbox in **TOPdesk - Secure Domain and URLs** section.
 6. To create a certificate file, perform the following steps:
 
-    ![Certificate](media/topdesk-secure-tutorial/file.png)
+    ![Certificate](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/topdesk-secure-tutorial/file.png)
 
     a. Open the downloaded metadata file from Azure portal.
 
@@ -153,10 +153,10 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     d. Save the copied **X509Certificate** value locally on your computer in a file.
 7. In the **Public** section, select **Add**.
 
-    ![Add](media/topdesk-secure-tutorial/secure.png)
+    ![Add](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/topdesk-secure-tutorial/secure.png)
 8. On the **SAML configuration assistant** dialog page, perform the following steps:
 
-    ![SAML Configuration Assistant](media/topdesk-secure-tutorial/metadata.png)
+    ![SAML Configuration Assistant](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/topdesk-secure-tutorial/metadata.png)
 
     a. To upload your downloaded metadata file from Azure portal, under **Federation Metadata**, select **Browse**.
 
@@ -181,10 +181,10 @@ In order to enable Microsoft Entra users to log into TOPdesk - Secure, they must
 1. Sign on to your **TOPdesk - Secure** company site as administrator.
 2. In the menu on the top, select **TOPdesk** &gt; **New** &gt; **Support Files** &gt; **Operator**.
 
-    ![Operator](media/topdesk-secure-tutorial/support-files.png)
+    ![Operator](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/topdesk-secure-tutorial/support-files.png)
 3. On the **New Operator** dialog, perform the following steps:
 
-    ![New Operator](media/topdesk-secure-tutorial/details.png)
+    ![New Operator](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/topdesk-secure-tutorial/details.png)
 
     a. Select the **General** tab.
 

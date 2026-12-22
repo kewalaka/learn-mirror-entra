@@ -38,11 +38,11 @@ In entitlement management, you can see who is assigned to access packages, their
 
 Note
 
-These Microsoft Entra admin center steps require the signed-in user to be able to access the Microsoft Entra admin center. Entitlement management roles, such as Access package assignment manager, authorize assignment-management actions within entitlement management, but they don't by themselves change tenant-wide access settings for the admin center. If the **Restrict access to Microsoft Entra administration portal** user setting is enabled, verify that the delegated user can access the admin center, or use an authorized programmatic method. For more information about this setting, see [Default user permissions](../fundamentals/users-default-permissions).
+These Microsoft Entra admin center steps require the signed-in user to be able to access the Microsoft Entra admin center. Entitlement management roles, such as Access package assignment manager, authorize assignment-management actions within entitlement management, but they don't by themselves change tenant-wide access settings for the admin center. If the **Restrict access to Microsoft Entra administration portal** user setting is enabled, verify that the delegated user can access the admin center, or use an authorized programmatic method. For more information about this setting, see [Default user permissions](../fundamentals/users-default-permissions.md).
 
 ## View who has an assignment
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -51,7 +51,7 @@ These Microsoft Entra admin center steps require the signed-in user to be able t
 3. On the **Access packages** page, open an access package.
 4. Select **Assignments** to see a list of active assignments.
 
-    ![List of assignments to an access package](media/entitlement-management-access-package-assignments/assignments-list.png)
+    ![List of assignments to an access package](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-assignments/assignments-list.png)
 5. Select a specific assignment to see more details.
 6. To see a list of assignments that didn't have all resource roles properly provisioned, select the filter status and select **Delivering**.
 
@@ -63,9 +63,9 @@ These Microsoft Entra admin center steps require the signed-in user to be able t
 
 ### View assignments with Microsoft Graph
 
-You can also retrieve assignments in an access package using Microsoft Graph. A user in an appropriate role with an application that has the delegated `EntitlementManagement.Read.All` or `EntitlementManagement.ReadWrite.All` permission can call the API to [list accessPackageAssignments](/en-us/graph/api/entitlementmanagement-list-assignments?view=graph-rest-1.0&amp;preserve-view=true). An application that has the application permission `EntitlementManagement.Read.All` or `EntitlementManagement.ReadWrite.All` permission can also use this API to retrieve assignments across all catalogs, and an application that has a role assignment in a catalog can use this API to retrieve assignments in that catalog.
+You can also retrieve assignments in an access package using Microsoft Graph. A user in an appropriate role with an application that has the delegated `EntitlementManagement.Read.All` or `EntitlementManagement.ReadWrite.All` permission can call the API to [list accessPackageAssignments](https://learn.microsoft.com/en-us/graph/api/entitlementmanagement-list-assignments?view=graph-rest-1.0&preserve-view=true). An application that has the application permission `EntitlementManagement.Read.All` or `EntitlementManagement.ReadWrite.All` permission can also use this API to retrieve assignments across all catalogs, and an application that has a role assignment in a catalog can use this API to retrieve assignments in that catalog.
 
-Microsoft Graph will return the results in pages, and will continue to return a reference to the next page of results in the `@odata.nextLink` property with each response, until all pages of the results are read. To read all results, you must continue to call Microsoft Graph with the `@odata.nextLink` property returned in each response until the `@odata.nextLink` property is no longer returned, as described in [paging Microsoft Graph data in your app](/en-us/graph/paging).
+Microsoft Graph will return the results in pages, and will continue to return a reference to the next page of results in the `@odata.nextLink` property with each response, until all pages of the results are read. To read all results, you must continue to call Microsoft Graph with the `@odata.nextLink` property returned in each response until the `@odata.nextLink` property is no longer returned, as described in [paging Microsoft Graph data in your app](https://learn.microsoft.com/en-us/graph/paging).
 
 While an Identity Governance Administrator can retrieve access packages from multiple catalogs, if user or application service principal is assigned only to catalog-specific delegated administrative roles, the request must supply a filter to indicate a specific access package, such as: `$filter=accessPackage/id eq '00001111-aaaa-2222-bbbb-3333cccc4444'`.
 
@@ -102,7 +102,7 @@ Note
 
 When assigning identities to an access package, administrators will need to verify that the identities are eligible for that access package based on the existing policy requirements. Otherwise, the identities won't successfully be assigned to the access package.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -112,7 +112,7 @@ When assigning identities to an access package, administrators will need to veri
 4. In the left menu, select **Assignments**.
 5. Select **New assignment** to open Add user to access package.
 
-    ![Screenshot of adding identities to an access package.](media/entitlement-management-access-package-assignments/assignments-add-user.png)
+    ![Screenshot of adding identities to an access package.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-assignments/assignments-add-user.png)
 6. In the **Select policy** list, select a policy that the users' future requests and lifecycle will be governed and tracked by. If you want the selected users to have different policy settings, you can select **Create new policy** to add a new policy.
 7. Once you select a policy, you are able to add users to select the users you want to assign this access package to, under the chosen policy.
 
@@ -123,9 +123,9 @@ When assigning identities to an access package, administrators will need to veri
 9. Optionally provide a justification for your direct assignment for record keeping.
 10. If the selected policy includes additional requestor information, select **View questions** to answer them on behalf of the users, then select **Save**.
 
-    ![Assignments - click view questions](media/entitlement-management-access-package-assignments/assignments-view-questions.png)
+    ![Assignments - click view questions](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-assignments/assignments-view-questions.png)
 
-    ![Assignments - questions pane](media/entitlement-management-access-package-assignments/assignments-questions-pane.png)
+    ![Assignments - questions pane](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-assignments/assignments-questions-pane.png)
 11. Select **Add** to directly assign the selected identities to the access package.
 
     After a few moments, select **Refresh** to see the identities in the Assignments list.
@@ -134,7 +134,7 @@ When assigning identities to an access package, administrators will need to veri
 
 Entitlement management also allows you to directly assign external identities to an access package to make collaborating with partners easier. To do this, the access package must have a policy that allows identities not yet in your directory to request access.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -144,7 +144,7 @@ Entitlement management also allows you to directly assign external identities to
 4. In the left menu, select **Assignments**.
 5. Select **New assignment** to open **Assign access package to identities**.
 6. In the **Select policy** list, select a policy that allows that is set to **For users not in your directory**
-7. Select **External user**. You're able to specify which users you want to assign to this access package. ![Assignments - Add any user to access package](media/entitlement-management-access-package-assignments/assignments-add-any-user.png)
+7. Select **External user**. You're able to specify which users you want to assign to this access package. ![Assignments - Add any user to access package](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-assignments/assignments-add-any-user.png)
 8. Enter the identity **Name** (optional) and the identity **Email address** (required).
 
     Note
@@ -160,7 +160,7 @@ Entitlement management also allows you to directly assign external identities to
 
 ### Assign an identity to an access package with Microsoft Graph
 
-You can also directly assign identities to an access package using Microsoft Graph. An identity in an appropriate role with an application that has the delegated `EntitlementManagement.ReadWrite.All` permission, an application with the `EntitlementManagement.ReadWrite.All` application permission, or an application in a catalog role, can call the API to [create an accessPackageAssignmentRequest](/en-us/graph/api/entitlementmanagement-post-assignmentrequests?view=graph-rest-1.0&amp;preserve-view=true). In this request, the value of the `requestType` property should be `adminAdd`, and the `assignment` property is a structure that contains the `targetId` of the user being assigned.
+You can also directly assign identities to an access package using Microsoft Graph. An identity in an appropriate role with an application that has the delegated `EntitlementManagement.ReadWrite.All` permission, an application with the `EntitlementManagement.ReadWrite.All` application permission, or an application in a catalog role, can call the API to [create an accessPackageAssignmentRequest](https://learn.microsoft.com/en-us/graph/api/entitlementmanagement-post-assignmentrequests?view=graph-rest-1.0&preserve-view=true). In this request, the value of the `requestType` property should be `adminAdd`, and the `assignment` property is a structure that contains the `targetId` of the user being assigned.
 
 ### Assign a user to an access package with PowerShell
 
@@ -183,7 +183,7 @@ $params = @{
 New-MgEntitlementManagementAssignmentRequest -BodyParameter $params
 ```
 
-You can also populate assignments for existing collections of users in your directory, including those assigned to an application, or listed in a text file. For more information, see [Add assignments of existing users who already have access to the application](entitlement-management-access-package-create-app#add-assignments-of-existing-users-who-already-have-access-to-the-application) and [Add assignments for any additional users who should have access to the application](entitlement-management-access-package-create-app#add-assignments-for-any-additional-users-who-should-have-access-to-the-application).
+You can also populate assignments for existing collections of users in your directory, including those assigned to an application, or listed in a text file. For more information, see [Add assignments of existing users who already have access to the application](entitlement-management-access-package-create-app.md#add-assignments-of-existing-users-who-already-have-access-to-the-application) and [Add assignments for any additional users who should have access to the application](entitlement-management-access-package-create-app.md#add-assignments-for-any-additional-users-who-should-have-access-to-the-application).
 
 You can also assign multiple users that are in your directory to an access package using PowerShell with the `New-MgBetaEntitlementManagementAccessPackageAssignment` cmdlet from the [Microsoft Graph PowerShell cmdlets for Identity Governance](https://www.powershellgallery.com/packages/Microsoft.Graph.Identity.Governance/) module version 2.4.0 or later. This cmdlet takes as parameters
 
@@ -191,7 +191,7 @@ You can also assign multiple users that are in your directory to an access packa
 - the access package assignment policy ID, which is included in the policy in the `assignmentpolicies` field in the response from the `Get-MgEntitlementManagementAccessPackage` cmdlet,
 - the object IDs of the target users, either as an array of strings, or as a list of user members returned from the `Get-MgGroupMember` cmdlet.
 
-For example, if you want to ensure all the users who are currently members of a group also have assignments to an access package, you can use this cmdlet to create requests for those users who don't currently have assignments. This cmdlet will only create assignments; it doesn't remove assignments for users who are no longer members of a group. If you wish to have the assignments of an access package track the membership of a group and add and remove assignments over time, use an [automatic assignment policy](entitlement-management-access-package-auto-assignment-policy) instead.
+For example, if you want to ensure all the users who are currently members of a group also have assignments to an access package, you can use this cmdlet to create requests for those users who don't currently have assignments. This cmdlet will only create assignments; it doesn't remove assignments for users who are no longer members of a group. If you wish to have the assignments of an access package track the membership of a group and add and remove assignments over time, use an [automatic assignment policy](entitlement-management-access-package-auto-assignment-policy.md) instead.
 
 ```powershell
 Connect-MgGraph -Scopes "EntitlementManagement.ReadWrite.All,Directory.Read.All"
@@ -219,9 +219,9 @@ $req = New-MgBetaEntitlementManagementAccessPackageAssignmentRequest -AccessPack
 
 ## Configure access assignment as part of a lifecycle workflow
 
-In the Microsoft Entra Lifecycle Workflows feature, you can add a [Request user access package assignment](lifecycle-workflow-tasks#request-user-access-package-assignment) task to an onboarding workflow. The task can specify an access package which users should have. When the workflow runs for a user, then an access package assignment request is created automatically.
+In the Microsoft Entra Lifecycle Workflows feature, you can add a [Request user access package assignment](lifecycle-workflow-tasks.md#request-user-access-package-assignment) task to an onboarding workflow. The task can specify an access package which users should have. When the workflow runs for a user, then an access package assignment request is created automatically.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with at least both the [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator) and [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator) roles.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with at least both the [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator) and [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator) roles.
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **Workflows**.
 3. Select an employee onboarding or move workflow.
 4. Select **Tasks** and select **Add task**.
@@ -235,14 +235,14 @@ In the Microsoft Entra Lifecycle Workflows feature, you can add a [Request user 
 
 You can remove an assignment that a user or an administrator had previously requested.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Entitlement management** &gt; **Access package**.
 3. On the **Access packages** page, open an access package.
 4. In the left menu, select **Assignments**.
 5. Select the check box next to the user whose assignment you want to remove from the access package.
 6. Select the **Remove** button near the top of the left pane.
 
-    ![Assignments - Remove user from access package](media/entitlement-management-access-package-assignments/remove-assignment-select-remove-assignment.png)
+    ![Assignments - Remove user from access package](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-assignments/remove-assignment-select-remove-assignment.png)
 
     A notification appears informing you that the assignment has been removed.
 
@@ -250,7 +250,7 @@ You can remove an assignment that a user or an administrator had previously requ
 
 ### Remove an assignment with Microsoft Graph
 
-You can also remove an assignment of a user to an access package using Microsoft Graph. A user in an appropriate role with an application that has the delegated `EntitlementManagement.ReadWrite.All` permission, an application with the `EntitlementManagement.ReadWrite.All` application permission, or an application in a catalog role, can call the API to [create an accessPackageAssignmentRequest](/en-us/graph/api/entitlementmanagement-post-assignmentrequests?view=graph-rest-1.0&amp;preserve-view=true). In this request, the value of the `requestType` property should be `adminRemove`, and the `assignment` property is a structure that contains the `id` property identifying the `accessPackageAssignment` being removed.
+You can also remove an assignment of a user to an access package using Microsoft Graph. A user in an appropriate role with an application that has the delegated `EntitlementManagement.ReadWrite.All` permission, an application with the `EntitlementManagement.ReadWrite.All` application permission, or an application in a catalog role, can call the API to [create an accessPackageAssignmentRequest](https://learn.microsoft.com/en-us/graph/api/entitlementmanagement-post-assignmentrequests?view=graph-rest-1.0&preserve-view=true). In this request, the value of the `requestType` property should be `adminRemove`, and the `assignment` property is a structure that contains the `id` property identifying the `accessPackageAssignment` being removed.
 
 ### Remove an assignment with PowerShell
 
@@ -273,9 +273,9 @@ if ($assignment -ne $null) {
 
 ## Configure assignment removal as part of a lifecycle workflow
 
-In the Microsoft Entra Lifecycle Workflows feature, you can add a [Remove access package assignment for user](lifecycle-workflow-tasks#remove-access-package-assignment-for-user) task to an offboarding workflow. That task can specify an access package the user might be assigned to. When the workflow runs for a user, then their access package assignment is removed automatically.
+In the Microsoft Entra Lifecycle Workflows feature, you can add a [Remove access package assignment for user](lifecycle-workflow-tasks.md#remove-access-package-assignment-for-user) task to an offboarding workflow. That task can specify an access package the user might be assigned to. When the workflow runs for a user, then their access package assignment is removed automatically.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with at least both the [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator) and [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator) roles.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with at least both the [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator) and [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator) roles.
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **Workflows**.
 3. Select an employee offboarding workflow.
 4. Select **Tasks** and select **Add task**.

@@ -71,7 +71,7 @@ Identity is the control plane of users accessing apps and resources. Your identi
 
 ### Administrator lockout contingency
 
-Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out. These accounts should be created following the [emergency access account recommendations](/en-us/entra/identity/role-based-access-control/security-emergency-access).
+Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out. These accounts should be created following the [emergency access account recommendations](../role-based-access-control/security-emergency-access.md).
 
 ### Mitigating user lockout
 
@@ -83,9 +83,9 @@ Incorporate the following access controls in your existing Conditional Access po
 
 - Provision multiple authentication methods for each user that rely on different communication channels, for example, the Microsoft Authenticator app (internet-based), OATH token (generated on-device), and SMS (telephonic).
 - Deploy Windows Hello for Business on Windows 10 devices to satisfy MFA requirements directly from device sign-in.
-- Use trusted devices via [Microsoft Entra hybrid join](../devices/overview) or [Microsoft Intune](/en-us/mem/intune/fundamentals/intune-planning-guide). Trusted devices improve user experience because the trusted device itself can satisfy the strong authentication requirements of policy without an MFA challenge to the user. MFA will then be required when enrolling a new device and when accessing apps or resources from untrusted devices.
+- Use trusted devices via [Microsoft Entra hybrid join](../devices/overview.md) or [Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/fundamentals/intune-planning-guide). Trusted devices improve user experience because the trusted device itself can satisfy the strong authentication requirements of policy without an MFA challenge to the user. MFA will then be required when enrolling a new device and when accessing apps or resources from untrusted devices.
 - Use Microsoft Entra ID Protection risk-based policies that prevent access when the user or sign-in is at risk in place of fixed MFA policies.
-- If you're protecting VPN access using Microsoft Entra multifactor authentication NPS extension, consider federating your VPN solution as a [SAML app](../enterprise-apps/view-applications-portal) and determine the app category as recommended below.
+- If you're protecting VPN access using Microsoft Entra multifactor authentication NPS extension, consider federating your VPN solution as a [SAML app](../enterprise-apps/view-applications-portal.md) and determine the app category as recommended below.
 
 Note
 
@@ -108,7 +108,7 @@ The following example describes policies you must create to provide a resilient 
 
 ### Contingencies for user lockout
 
-Alternatively, your organization can also create contingency policies. To create contingency policies, you must define tradeoff criteria between business continuity, operational cost, financial cost, and security risks. For example, you may activate a contingency policy only to a subset of users, for a subset of apps, for a subset of clients, or from a subset of locations. Contingency policies give administrators and end users access to apps and resources, during a disruption when no mitigation method was implemented. Microsoft recommends enabling contingency policies in [report-only mode](../conditional-access/howto-conditional-access-insights-reporting) when not in use so that administrators can monitor the potential impact of the policies should they need to be turned on.
+Alternatively, your organization can also create contingency policies. To create contingency policies, you must define tradeoff criteria between business continuity, operational cost, financial cost, and security risks. For example, you may activate a contingency policy only to a subset of users, for a subset of apps, for a subset of clients, or from a subset of locations. Contingency policies give administrators and end users access to apps and resources, during a disruption when no mitigation method was implemented. Microsoft recommends enabling contingency policies in [report-only mode](../conditional-access/howto-conditional-access-insights-reporting.md) when not in use so that administrators can monitor the potential impact of the policies should they need to be turned on.
 
 Understanding your exposure during a disruption helps reduce your risk and is a critical part of your planning process. To create your contingency plan, first determine the following business requirements of your organization:
 
@@ -136,7 +136,7 @@ Disabling policies that enforce security on your users, even temporarily, will r
 
 - Configure a set of fallback policies if a disruption in one credential type or one access control mechanism impacts access to your apps. Configure a policy in report-only state that requires Domain Join as a control, as a backup for an active policy that requires a third-party MFA provider.
 - Reduce the risk of bad actors guessing passwords, when MFA isn't required, by following the practices in the [password guidance](https://aka.ms/passwordguidance) white paper.
-- Deploy [Microsoft Entra Self-Service Password Reset (SSPR)](tutorial-enable-sspr) and [Microsoft Entra Password Protection](howto-password-ban-bad-on-premises-deploy) to make sure users don’t use common password and terms you choose to ban.
+- Deploy [Microsoft Entra Self-Service Password Reset (SSPR)](tutorial-enable-sspr.md) and [Microsoft Entra Password Protection](howto-password-ban-bad-on-premises-deploy.md) to make sure users don’t use common password and terms you choose to ban.
 - Use policies that restrict the access within the apps if a certain authentication level isn't attained instead of simply falling back to full access. For example:
     - Configure a backup policy that sends the restricted session claim to Exchange and SharePoint.
     - If your organization uses Microsoft Defender for Cloud Apps, consider falling back to a policy that engages Defender for Cloud Apps and then allow read-only access but not uploads.
@@ -225,7 +225,7 @@ Order of activation:
 
 ### Contingencies for user lockout from on-premises resources (NPS extension)
 
-If you're protecting VPN access using Microsoft Entra multifactor authentication NPS extension, consider federating your VPN solution as a [SAML app](../enterprise-apps/view-applications-portal) and determine the app category as recommended below.
+If you're protecting VPN access using Microsoft Entra multifactor authentication NPS extension, consider federating your VPN solution as a [SAML app](../enterprise-apps/view-applications-portal.md) and determine the app category as recommended below.
 
 If you have deployed Microsoft Entra multifactor authentication NPS extension to protect on-premises resources, such as VPN and Remote Desktop Gateway, with MFA - you should consider in advance if you're ready to disable MFA in a case of emergency.
 
@@ -252,7 +252,7 @@ User lockout can also occur if the following conditions are true:
 - Your organization uses a hybrid identity solution with pass-through authentication or federation.
 - Your on-premises identity systems (such as Active Directory, AD FS, or a dependent component) are unavailable.
 
-To be more resilient, your organization should [enable password hash sync](../hybrid/connect/choose-ad-authn), because it enables you to [switch to using password hash sync](../hybrid/connect/plan-connect-user-signin) if your on-premises identity systems are down.
+To be more resilient, your organization should [enable password hash sync](../hybrid/connect/choose-ad-authn.md), because it enables you to [switch to using password hash sync](../hybrid/connect/plan-connect-user-signin.md) if your on-premises identity systems are down.
 
 #### Microsoft recommendations
 
@@ -276,7 +276,7 @@ Depending on which mitigations or contingencies are used during a disruption, yo
 1. As part of your change control strategy, document every change and the previous state to be able to roll back any contingencies you implemented as soon as the access controls are fully operational.
 2. Assume that malicious actors will attempt to harvest passwords through password spray or phishing attacks while you disabled MFA. Also, bad actors might already have passwords that previously didn't grant access to any resource that can be attempted during this window. For critical users such as executives, you can partially mitigate this risk by resetting their passwords before disabling MFA for them.
 3. Archive all sign-in activity to identify who access what during the time MFA was disabled.
-4. [Triage all risk detections reported](../monitoring-health/concept-sign-ins) during this window.
+4. [Triage all risk detections reported](../monitoring-health/concept-sign-ins.md) during this window.
 
 ## After a disruption
 
@@ -286,8 +286,8 @@ Undo the changes you made as part of the activated contingency plan once the ser
 2. Disable your contingency policies back to report-only mode.
 3. Roll back any other changes you made and documented during the disruption.
 4. If you used an emergency access account, remember to regenerate credentials and physically secure the new credentials details as part of your emergency access account procedures.
-5. Continue to [Triage all risk detections reported](../monitoring-health/concept-sign-ins) after the disruption for suspicious activity.
-6. [Revoke all refresh tokens](../users/users-revoke-access) that were issued to target a set of users. Revoking all refresh tokens is important for privileged accounts used during the disruption and doing it will force them to reauthenticate and meet the control of the restored policies.
+5. Continue to [Triage all risk detections reported](../monitoring-health/concept-sign-ins.md) after the disruption for suspicious activity.
+6. [Revoke all refresh tokens](../users/users-revoke-access.md) that were issued to target a set of users. Revoking all refresh tokens is important for privileged accounts used during the disruption and doing it will force them to reauthenticate and meet the control of the restored policies.
 
 ## Emergency options
 
@@ -302,16 +302,16 @@ If you broaden the trusted IP addresses to unblock access, risk detections assoc
 
 Note
 
-Configuring [trusted IPs](howto-mfa-mfasettings) for Microsoft Entra multifactor authentication is only available with [Microsoft Entra ID P1 or P2 licenses](concept-mfa-licensing).
+Configuring [trusted IPs](howto-mfa-mfasettings.md) for Microsoft Entra multifactor authentication is only available with [Microsoft Entra ID P1 or P2 licenses](concept-mfa-licensing.md).
 
 ## Learn more
 
-- [Microsoft Entra authentication documentation](overview-authentication)
-- [Manage emergency-access administrative accounts in Microsoft Entra ID](../role-based-access-control/security-emergency-access)
-- [Configure named locations in Microsoft Entra ID](../conditional-access/concept-assignment-network)
-- [How to configure Microsoft Entra hybrid joined devices](../devices/hybrid-join-plan)
-- [Windows Hello for Business Deployment Guide](/en-us/windows/security/identity-protection/hello-for-business/hello-deployment-guide)
+- [Microsoft Entra authentication documentation](overview-authentication.md)
+- [Manage emergency-access administrative accounts in Microsoft Entra ID](../role-based-access-control/security-emergency-access.md)
+- [Configure named locations in Microsoft Entra ID](../conditional-access/concept-assignment-network.md)
+- [How to configure Microsoft Entra hybrid joined devices](../devices/hybrid-join-plan.md)
+- [Windows Hello for Business Deployment Guide](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-deployment-guide)
     - [Password Guidance - Microsoft Research](https://research.microsoft.com/pubs/265143/microsoft_password_guidance.pdf)
-- [What are conditions in Microsoft Entra Conditional Access?](../conditional-access/concept-conditional-access-conditions)
-- [What are access controls in Microsoft Entra Conditional Access?](../conditional-access/controls)
-- [What is Conditional Access report-only mode?](../conditional-access/concept-conditional-access-report-only)
+- [What are conditions in Microsoft Entra Conditional Access?](../conditional-access/concept-conditional-access-conditions.md)
+- [What are access controls in Microsoft Entra Conditional Access?](../conditional-access/controls.md)
+- [What is Conditional Access report-only mode?](../conditional-access/concept-conditional-access-report-only.md)

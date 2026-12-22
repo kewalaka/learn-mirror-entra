@@ -53,7 +53,7 @@ sMSAs have greater security than user accounts used as service accounts. They he
     - Rename the host computer account
     - Change the host computer domain name server (DNS) name
     - Use PowerShell to add or remove other sam-accountname or dns-hostname parameters
-    - See, [Set-ADServiceAccount](/en-us/powershell/module/activedirectory/set-adserviceaccount)
+    - See, [Set-ADServiceAccount](https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adserviceaccount)
 
 ## Using sMSAs
 
@@ -65,7 +65,7 @@ You can use sMSAs for more than one service, but it's recommended that each serv
 
 If the software creator can’t tell you if the application uses an MSA, test the application. Create a test environment and ensure it accesses required resources.
 
-Learn more: [Managed Service Accounts: Understanding, Implementing, Best Practices, and Troubleshooting](/en-us/archive/blogs/askds/managed-service-accounts-understanding-implementing-best-practices-and-troubleshooting)
+Learn more: [Managed Service Accounts: Understanding, Implementing, Best Practices, and Troubleshooting](https://learn.microsoft.com/en-us/archive/blogs/askds/managed-service-accounts-understanding-implementing-best-practices-and-troubleshooting)
 
 ### Assess sMSA security posture
 
@@ -107,6 +107,6 @@ To manage your sMSAs, you can use the following AD PowerShell cmdlets:
 
 ## Move to sMSAs
 
-If an application service supports sMSAs, but not gMSAs, and you're using a user account or computer account for the security context, see[Managed Service Accounts: Understanding, Implementing, Best Practices, and Troubleshooting](/en-us/archive/blogs/askds/managed-service-accounts-understanding-implementing-best-practices-and-troubleshooting).
+If an application service supports sMSAs, but not gMSAs, and you're using a user account or computer account for the security context, see[Managed Service Accounts: Understanding, Implementing, Best Practices, and Troubleshooting](https://learn.microsoft.com/en-us/archive/blogs/askds/managed-service-accounts-understanding-implementing-best-practices-and-troubleshooting).
 
 If possible, move resources to Azure and use Azure managed identities, or service principals.

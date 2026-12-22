@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Kantega SSO for Bamboo single sign-on enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of Kantega SSO for Bamboo into Microsoft Entra ID, you need to add Kantega SSO for Bamboo from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Kantega SSO for Bamboo** in the search box.
 4. Select **Kantega SSO for Bamboo** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Kantega SSO for Bamboo
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with Kantega SSO for Bamboo, perform t
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Kantega SSO for Bamboo** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, perform the following steps:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<server-base-url>/plugins/servlet/no.kantega.saml/sp/<uniqueid>/login`
@@ -107,39 +107,39 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign-On URL. These values are received during the configuration of Bamboo plugin which is explained later in the article.
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 8. On the **Set up Kantega SSO for Bamboo** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Kantega SSO for Bamboo SSO
 
 1. In a different web browser window, sign in to your Bamboo on-premises server as an administrator.
 2. Hover on cog and select the **Add-ons**.
 
-    ![Screenshot shows Add-ons selected from the Settings menu.](media/kantegassoforbamboo-tutorial/menu.png)
+    ![Screenshot shows Add-ons selected from the Settings menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbamboo-tutorial/menu.png)
 3. Under Add-ons tab section, select **Find new add-ons**. Search **Kantega SSO for Bamboo (SAML & Kerberos)** and select **Install** button to install the new SAML plugin.
 
-    ![Screenshot shows Bamboo Administration with Kantega S S O for Bamboo selected.](media/kantegassoforbamboo-tutorial/profile.png)
+    ![Screenshot shows Bamboo Administration with Kantega S S O for Bamboo selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbamboo-tutorial/profile.png)
 4. The plugin installation will start.
 
-    ![Screenshot shows Installing progress for Kantega S S O for Bamboo.](media/kantegassoforbamboo-tutorial/settings.png)
+    ![Screenshot shows Installing progress for Kantega S S O for Bamboo.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbamboo-tutorial/settings.png)
 5. Once the installation is complete, select **Close**.
 
-    ![Screenshot shows the Close button.](media/kantegassoforbamboo-tutorial/installation.png)
+    ![Screenshot shows the Close button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbamboo-tutorial/installation.png)
 6. In the **Kantega SSO for Bamboo** page, select **Manage**.
 7. Select **Configure** to configure the new plugin.
 
-    ![Screenshot shows User-installed add-ons with Configure selected.](media/kantegassoforbamboo-tutorial/license.png)
+    ![Screenshot shows User-installed add-ons with Configure selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbamboo-tutorial/license.png)
 8. In the **SAML** section, select **Microsoft Entra ID** from the **Add identity provider** dropdown.
 9. In the **Kantega Single Sign-on** page, select **Basic**.
 10. On the **App properties** section, perform following steps:
 
-    ![Screenshot shows the App properties section where you can provide the information in this step.](media/kantegassoforbamboo-tutorial/properties.png)
+    ![Screenshot shows the App properties section where you can provide the information in this step.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbamboo-tutorial/properties.png)
 
     a. Copy the **App ID URI** value and use it as **Identifier, Reply URL, and Sign-On URL** on the **Basic SAML Configuration** section in Azure portal.
 
@@ -148,17 +148,17 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 12. Select **Browse file** to upload the metadata file that you previously downloaded, then select **Next**.
 13. On the **Name and SSO location** section, perform following steps:
 
-    ![Screenshot shows the Name and S S O location where Microsoft Entra ID is the identity provider name.](media/kantegassoforbamboo-tutorial/location.png)
+    ![Screenshot shows the Name and S S O location where Microsoft Entra ID is the identity provider name.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbamboo-tutorial/location.png)
 
     a. Add Name of the Identity Provider in **Identity provider name** textbox (such as Microsoft Entra ID).
 
     b. Select **Next**.
 14. Verify the Signing certificate and select **Next**.
 
-    ![Screenshot shows Signature verification.](media/kantegassoforbamboo-tutorial/certificate.png)
+    ![Screenshot shows Signature verification.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbamboo-tutorial/certificate.png)
 15. On the **Bamboo user accounts** section, perform following steps:
 
-    ![Screenshot shows Bamboo user accounts where you have the option to create users.](media/kantegassoforbamboo-tutorial/accounts.png)
+    ![Screenshot shows Bamboo user accounts where you have the option to create users.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbamboo-tutorial/accounts.png)
 
     a. Select **Create users in Bamboo's internal Directory if needed** and enter the appropriate name of the group for users (can be multiple no. of groups separated by comma).
 
@@ -181,10 +181,10 @@ To enable Microsoft Entra users to sign in to Bamboo, they must be provisioned i
 1. Sign in to your Bamboo on-premises server as an administrator.
 2. Hover on cog and select the **User management**.
 
-    ![Screenshot shows User Management selected from the Settings menu.](media/kantegassoforbamboo-tutorial/user-management.png)
+    ![Screenshot shows User Management selected from the Settings menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbamboo-tutorial/user-management.png)
 3. Select **Users**. Under the **Add user** section, Perform following steps:
 
-    ![Screenshot shows the Add user pane where you can perform these steps.](media/kantegassoforbamboo-tutorial/add-user.png)
+    ![Screenshot shows the Add user pane where you can perform these steps.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforbamboo-tutorial/add-user.png)
 
     a. In the **Username** textbox, type the email of user like Brittasimon@contoso.com.
 
@@ -211,4 +211,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, and you should be automatically signed in to the Kantega SSO for Bamboo for which you set up the SSO.
 
-You can also use Microsoft My Apps to test the application in any mode. When you select the Kantega SSO for Bamboo tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Kantega SSO for Bamboo for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+You can also use Microsoft My Apps to test the application in any mode. When you select the Kantega SSO for Bamboo tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Kantega SSO for Bamboo for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

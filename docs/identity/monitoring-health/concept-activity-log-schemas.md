@@ -38,9 +38,9 @@ This article describes the information contained in the Microsoft Entra activity
 
 ## Prerequisites
 
-- For license and role requirements, see [Microsoft Entra monitoring and health licensing](../../fundamentals/licensing#microsoft-entra-monitoring-and-health).
+- For license and role requirements, see [Microsoft Entra monitoring and health licensing](../../fundamentals/licensing.md#microsoft-entra-monitoring-and-health).
 - The option to download logs is available in all editions of Microsoft Entra ID.
-- Downloading logs programmatically with Microsoft Graph requires a [premium license](../../fundamentals/licensing#microsoft-entra-monitoring-and-health).
+- Downloading logs programmatically with Microsoft Graph requires a [premium license](../../fundamentals/licensing.md#microsoft-entra-monitoring-and-health).
 - **Reports Reader** is the least privileged role required to view Microsoft Entra activity logs.
 - Audit logs are available for features that you've licensed.
 - The results of a downloaded log might show `hidden` for some properties if you don't have the required license.
@@ -49,7 +49,7 @@ This article describes the information contained in the Microsoft Entra activity
 
 Microsoft Entra monitoring and health offer logs, reports, and monitoring tools that can be integrated with Azure Monitor, Microsoft Sentinel, and other services. These services need to map the properties of the logs to their service's configurations. The schema is the map of the properties, the possible values, and how they're used by the service. Understanding the log schema is helpful for effective troubleshooting and data interpretation.
 
-Microsoft Graph is the primary way to access Microsoft Entra logs programmatically. The response for a Microsoft Graph call is in JSON format and includes the properties and values of the log. The schema of the logs is defined in the [Microsoft Graph documentation](/en-us/graph/api/overview?view=graph-rest-1.0&amp;preserve-view=true).
+Microsoft Graph is the primary way to access Microsoft Entra logs programmatically. The response for a Microsoft Graph call is in JSON format and includes the properties and values of the log. The schema of the logs is defined in the [Microsoft Graph documentation](https://learn.microsoft.com/en-us/graph/api/overview?view=graph-rest-1.0&preserve-view=true).
 
 There are two endpoints for the Microsoft Graph API. The V1.0 endpoint is the most stable and is commonly used for production environments. The beta version often contains more properties, but they're subject to change. For this reason, we don't recommend using the beta version of the schema in production environments.
 
@@ -57,12 +57,12 @@ Microsoft Entra customers can configure activity log streams to be sent to a Log
 
 For full details on these schemas, see the following articles:
 
-- [Azure Monitor audit logs](/en-us/azure/azure-monitor/reference/tables/auditlogs)
-- [Azure Monitor sign-in logs](/en-us/azure/azure-monitor/reference/tables/signinlogs)
-- [Azure Monitor provisioning logs](/en-us/azure/azure-monitor/reference/tables/aadprovisioninglogs)
-- [Microsoft Graph audit logs](/en-us/graph/api/resources/directoryaudit?view=graph-rest-1.0&amp;preserve-view=true)
-- [Microsoft Graph sign-in logs](/en-us/graph/api/resources/signin?view=graph-rest-1.0&amp;preserve-view=true)
-- [Microsoft Graph provisioning logs](/en-us/graph/api/resources/provisioningobjectsummary?view=graph-rest-1.0&amp;preserve-view=true)
+- [Azure Monitor audit logs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs)
+- [Azure Monitor sign-in logs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs)
+- [Azure Monitor provisioning logs](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadprovisioninglogs)
+- [Microsoft Graph audit logs](https://learn.microsoft.com/en-us/graph/api/resources/directoryaudit?view=graph-rest-1.0&preserve-view=true)
+- [Microsoft Graph sign-in logs](https://learn.microsoft.com/en-us/graph/api/resources/signin?view=graph-rest-1.0&preserve-view=true)
+- [Microsoft Graph provisioning logs](https://learn.microsoft.com/en-us/graph/api/resources/provisioningobjectsummary?view=graph-rest-1.0&preserve-view=true)
 
 ## How to interpret the schema
 
@@ -79,8 +79,8 @@ Some values are common across all log schemas.
 
 ### Audit logs
 
-- `activityDisplayName`: Indicates the activity name or the operation name (examples: "Create User" and "Add member to group"). For more information, see [Audit log activities](reference-audit-activities).
-- `category`: Indicates which resource category that's targeted by the activity. For example: `UserManagement`, `GroupManagement`, `ApplicationManagement`, `RoleManagement`. For more information, see [Audit log activities](reference-audit-activities).
+- `activityDisplayName`: Indicates the activity name or the operation name (examples: "Create User" and "Add member to group"). For more information, see [Audit log activities](reference-audit-activities.md).
+- `category`: Indicates which resource category that's targeted by the activity. For example: `UserManagement`, `GroupManagement`, `ApplicationManagement`, `RoleManagement`. For more information, see [Audit log activities](reference-audit-activities.md).
 - `initiatedBy`: Indicates information about the user or app that initiated the activity.
 - `targetResources`: Provides information on which resource was changed. Possible values include `User`, `Device`, `Directory`, `App`, `Role`, `Group`, `Policy` or `Other`.
 - `ipAddress`: Found in the `initiatedBy` section, this is the OAuth client's IP address. The IP address is the peer (directly connected client) of the service's endpoint.
@@ -101,4 +101,4 @@ Some values are common across all log schemas.
 
 ### Applied Conditional Access policies
 
-The `appliedConditionalAccessPolicies` subsection lists the Conditional Access policies related to that sign-in event. The section is called *applied* Conditional Access policies; however, policies that were *not* applied also appear in this section. A separate entry is created for each policy. For more information, see [conditionalAccessPolicy resource type](/en-us/graph/api/resources/conditionalaccesspolicy?view=graph-rest-1.0&amp;preserve-view=true).
+The `appliedConditionalAccessPolicies` subsection lists the Conditional Access policies related to that sign-in event. The section is called *applied* Conditional Access policies; however, policies that were *not* applied also appear in this section. A separate entry is created for each policy. For more information, see [conditionalAccessPolicy resource type](https://learn.microsoft.com/en-us/graph/api/resources/conditionalaccesspolicy?view=graph-rest-1.0&preserve-view=true).

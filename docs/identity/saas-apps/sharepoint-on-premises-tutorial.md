@@ -41,7 +41,7 @@ In this article, you configure a federated authentication between Microsoft Entr
 
 ## Prerequisites
 
-To perform the configuration, you need the following resources: - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn). - One of the following roles: - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator) - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator) - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).. If you don't have one, you can create a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
+To perform the configuration, you need the following resources: - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn). - One of the following roles: - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).. If you don't have one, you can create a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 
 - A SharePoint 2013 farm or newer.
 
@@ -61,7 +61,7 @@ To configure the federation in Microsoft Entra ID, you need to create a dedicate
 
 ### Create the enterprise application
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the search box, enter **SharePoint on-premises**. Select **SharePoint on-premises** from the result pane.
 4. Specify a name for your application (in this article, it's `SharePoint corporate farm`), and select **Create** to add the application.
@@ -86,7 +86,7 @@ In this section, you configure the SAML authentication and define the claims tha
     - `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname`
 5. The settings should now look like this:
 
-    ![Basic SAML settings](media/sharepoint-on-premises-tutorial/azure-entra-app-saml-ids.png)
+    ![Basic SAML settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sharepoint-on-premises-tutorial/azure-entra-app-saml-ids.png)
 6. Copy the information that you need later in SharePoint:
 
     - In the **SAML Signing Certificate** section, **Download** the **Certificate (Base64)**. This is the public key of the signing certificate used by Microsoft Entra ID to sign the SAML token. SharePoint will need it to verify the integrity of the incoming SAML tokens.
@@ -152,7 +152,7 @@ In this step, you configure a web application in SharePoint to trust the Microso
         3. Under **System Settings**, select **Configure Alternate Access Mappings**. The **Alternate Access Mapping Collection** box opens.
         4. Filter the display with the new web application and confirm that you see something like this:
 
-            ![Alternate Access Mappings of web application](media/sharepoint-on-premises-tutorial/sp-alternate-access-mappings-new-web-app.png)
+            ![Alternate Access Mappings of web application](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sharepoint-on-premises-tutorial/sp-alternate-access-mappings-new-web-app.png)
     - If you extend an existing web application to use Microsoft Entra authentication on a new zone:
 
         1. Start the SharePoint Management Shell and run the following script:
@@ -173,7 +173,7 @@ In this step, you configure a web application in SharePoint to trust the Microso
         3. Under **System Settings**, select **Configure Alternate Access Mappings**. The **Alternate Access Mapping Collection** box opens.
         4. Filter the display with the web application that was extended and confirm that you see something like this:
 
-            ![Alternate Access Mappings of extended web application](media/sharepoint-on-premises-tutorial/sp-alternate-access-mappings-extended-zone.png)
+            ![Alternate Access Mappings of extended web application](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sharepoint-on-premises-tutorial/sp-alternate-access-mappings-extended-zone.png)
 
 Once the web application is created, you can create a root site collection and add your Windows account as the primary site collection administrator.
 
@@ -206,11 +206,11 @@ The basic configuration of the trust between SharePoint and Microsoft Entra ID i
 
 ## Sign in as a member user
 
-Microsoft Entra ID has [two type of users](../../external-id/user-properties): Guest users and Member users. Let's start with a member user, which is merely a user that's homed in your organization.
+Microsoft Entra ID has [two type of users](../../external-id/user-properties.md): Guest users and Member users. Let's start with a member user, which is merely a user that's homed in your organization.
 
 ### Create a member user in Microsoft Entra ID
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -229,13 +229,13 @@ Important
 
 Be careful to type the exact value of the user you want to invite, and choose the appropriate claim type in the list, otherwise the sharing doesn't work.
 
-![Screenshot of people picker results without EntraCP.](media/sharepoint-on-premises-tutorial/sp-people-picker-search-no-entracp.png)
+![Screenshot of people picker results without EntraCP.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sharepoint-on-premises-tutorial/sp-people-picker-search-no-entracp.png)
 
 This limitation is because SharePoint doesn't validate the input from the people picker, which can be confusing and lead to misspellings or users accidentally choosing the wrong claim type. To fix this scenario, an open-source solution called [EntraCP](https://entracp.yvand.net/) can be used to connect SharePoint 2019 / 2016 / 2013 with Microsoft Entra ID and resolve the input against your Microsoft Entra tenant. For more information, see [EntraCP](https://entracp.yvand.net/).
 
 Below is the same search with EntraCP configured: SharePoint returns actual users based on the input:
 
-![Screenshot of people picker results with EntraCP.](media/sharepoint-on-premises-tutorial/sp-people-picker-search-with-entracp.png)
+![Screenshot of people picker results with EntraCP.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sharepoint-on-premises-tutorial/sp-people-picker-search-with-entracp.png)
 
 Important
 
@@ -254,7 +254,7 @@ Microsoft Entra user `AzureUser1@demo1984.onmicrosoft.com` can now use his/her i
     2. Check **Customize the name of the group claim**, then check **Emit groups as role claims** and select **Save**.
     3. The **User Attributes & Claims** should look like this:
 
-    ![Claims for users and group](media/sharepoint-on-premises-tutorial/azure-entra-claims-with-group.png)
+    ![Claims for users and group](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sharepoint-on-premises-tutorial/azure-entra-claims-with-group.png)
 
 ### Create a security group in Microsoft Entra ID
 
@@ -264,13 +264,13 @@ Let's create a security group.
 2. Select **New group**.
 3. Fill in the **Group type** (Security), **Group name** (for example, `AzureGroup1`), and **Membership type**. Add the user you created above as a member and select select **Create**:
 
-    ![Create a Microsoft Entra security group](media/sharepoint-on-premises-tutorial/azure-entra-new-group.png)
+    ![Create a Microsoft Entra security group](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sharepoint-on-premises-tutorial/azure-entra-new-group.png)
 
 ### Grant permissions to the security group in SharePoint
 
 Microsoft Entra security groups are identified with their attribute `Id`, which is a GUID (for example, `00aa00aa-bb11-cc22-dd33-44ee44ee44ee`). Without a custom claims provider, users need to type the exact value (`Id`) of the group in the people picker, and select the corresponding claim type. This isn't user-friendly nor reliable. To avoid this, this article uses third-party claims provider [EntraCP](https://entracp.yvand.net/) to find the group in a friendly way in SharePoint:
 
-![People picker search Microsoft Entra group](media/sharepoint-on-premises-tutorial/sp-people-picker-search-azure-entra-group.png)
+![People picker search Microsoft Entra group](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sharepoint-on-premises-tutorial/sp-people-picker-search-azure-entra-group.png)
 
 ## Manage Guest users access
 
@@ -298,7 +298,7 @@ As a conclusion, to ensure that guest accounts are all identified with the same 
     2. Select `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name`, change its **Source Attribute** property to **user.localuserprincipalname**, and select **Save**.
     3. The **User Attributes & Claims** should look like this:
 
-    ![User Attributes &amp; Claims for Guests](media/sharepoint-on-premises-tutorial/azure-entra-claims-guests.png)
+    ![User Attributes &amp; Claims for Guests](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sharepoint-on-premises-tutorial/azure-entra-claims-guests.png)
 
 ### Invite guest users in SharePoint
 
@@ -331,16 +331,16 @@ $t.Update()
 
 ### Add the URLs in the enterprise application
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; Select the previously created enterprise application, and select **Single sign-on**.
 3. On the **Set up Single Sign-On with SAML** page, edit **Basic SAML Configuration**.
 4. In the section **Reply URL (Assertion Consumer Service URL)**, add the URL (for example, `https://otherwebapp.contoso.local/`) of all additional web applications that need to sign in users with Microsoft Entra ID and select **Save**.
 
-![Specify additional web applications](media/sharepoint-on-premises-tutorial/azure-entra-app-reply-urls.png)
+![Specify additional web applications](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sharepoint-on-premises-tutorial/azure-entra-app-reply-urls.png)
 
 ## Configure the lifetime of the security token
 
-By default, Microsoft Entra ID creates a SAML token that's valid for 1 hour, that can't be customized in the Azure portal or using a Conditional Access policy. However, it's possible to create a [custom token lifetime policy](../../identity-platform/configurable-token-lifetimes), and assign it to the enterprise application you created for SharePoint Server. You can run the script below to achieve this:
+By default, Microsoft Entra ID creates a SAML token that's valid for 1 hour, that can't be customized in the Azure portal or using a Conditional Access policy. However, it's possible to create a [custom token lifetime policy](../../identity-platform/configurable-token-lifetimes.md), and assign it to the enterprise application you created for SharePoint Server. You can run the script below to achieve this:
 
 ```powershell
 Install-Module Microsoft.Graph

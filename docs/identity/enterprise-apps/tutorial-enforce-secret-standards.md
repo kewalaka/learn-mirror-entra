@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 In this tutorial, you learn how to enforce secret and certificate standards using application management policies in Microsoft Entra ID.
 
-Ensuring that applications in your organization are using secure authentication is crucial for protecting sensitive data and maintaining the integrity of your systems. Microsoft Entra ID provides a way to enforce secret and certificate restrictions through application management policies. This feature can help you manage what kinds of secrets and keys can be used and ensure that they're rotated regularly. Application management policies can only be updated using Microsoft Graph PowerShell or Microsoft Graph API. To learn more about this feature, see [Microsoft Entra application management policies API overview](/en-us/graph/api/resources/applicationauthenticationmethodpolicy).
+Ensuring that applications in your organization are using secure authentication is crucial for protecting sensitive data and maintaining the integrity of your systems. Microsoft Entra ID provides a way to enforce secret and certificate restrictions through application management policies. This feature can help you manage what kinds of secrets and keys can be used and ensure that they're rotated regularly. Application management policies can only be updated using Microsoft Graph PowerShell or Microsoft Graph API. To learn more about this feature, see [Microsoft Entra application management policies API overview](https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy).
 
 Policies can be applied to all applications in your organization or to specific applications. In this tutorial, you learn:
 
@@ -52,9 +52,9 @@ Making changes to your application management policy can have a significant impa
 ## Prerequisites
 
 - A user account. If you don't already have one, you can [create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- At least the [Cloud Application Administrator](../role-based-access-control/permissions-reference#application-administrator) or [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) role.
+- At least the [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) or [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role.
 - An API client such as [Graph Explorer](https://aka.ms/ge)**OR**
-- Microsoft Graph PowerShell module installed. See [Install the Microsoft Graph PowerShell module](/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&amp;preserve-view=true).
+- Microsoft Graph PowerShell module installed. See [Install the Microsoft Graph PowerShell module](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&preserve-view=true).
 
 ## Recommended practices for secrets and certificates
 
@@ -62,7 +62,7 @@ Attacks on applications often target secrets such as passwords, keys, and certif
 
 - **Disable application passwords / client secrets**: Applications that use client secrets might store them in configuration files, hardcode them in scripts, or risk their exposure in other ways. The complexities of secret management make client secrets susceptible to leaks and attractive to attackers.
 - **Disable symmetric key usage in applications**: Symmetric keys are similar to client secrets in that they're shared between the application and the resource it accesses. This means that if an attacker gains access to the symmetric key, they can impersonate the application and access the resource. Symmetric keys are also more difficult to manage than asymmetric keys, as they require both parties to share the same key.
-- **Limit asymmetric key (certificate) lifetime to 180 days**: Certificates provide a more secure way to authenticate applications than client secrets. However, they can still be compromised if not managed properly. By limiting the lifetime of certificates, you can reduce the risk of long-lived certificates being exploited by attackers. Certificates should be rotated regularly to ensure that they aren't compromised. The recommended maximum lifetime for certificates is 180 days. This means that you should rotate your certificates at least every 180 days. Setting a shorter lifetime for highly sensitive applications can further reduce the risk of compromise. We also recommend you configure automatic rotation of certificates using Azure Key Vault. To learn more, see [Automate the rotation of a secret for resources that use one set of authentication credentials](/en-us/azure/key-vault/secrets/tutorial-rotation)
+- **Limit asymmetric key (certificate) lifetime to 180 days**: Certificates provide a more secure way to authenticate applications than client secrets. However, they can still be compromised if not managed properly. By limiting the lifetime of certificates, you can reduce the risk of long-lived certificates being exploited by attackers. Certificates should be rotated regularly to ensure that they aren't compromised. The recommended maximum lifetime for certificates is 180 days. This means that you should rotate your certificates at least every 180 days. Setting a shorter lifetime for highly sensitive applications can further reduce the risk of compromise. We also recommend you configure automatic rotation of certificates using Azure Key Vault. To learn more, see [Automate the rotation of a secret for resources that use one set of authentication credentials](https://learn.microsoft.com/en-us/azure/key-vault/secrets/tutorial-rotation)
 
 To learn more about recommended security practices for Microsoft Entra tenants, see [Configure Microsoft Entra for increased security](https://aka.ms/EntraSecurityRecommendations).
 
@@ -76,7 +76,7 @@ The following example reads the default application management policy for your t
 
 ::: zone pivot="ms-powershell"
 
-Connect to Microsoft Graph using the `Connect-MgGraph` cmdlet and the `Policy.Read.All` permission. Sign in with at least the [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator) role. Then, run the following commands to read the default application management policy for your tenant.
+Connect to Microsoft Graph using the `Connect-MgGraph` cmdlet and the `Policy.Read.All` permission. Sign in with at least the [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) role. Then, run the following commands to read the default application management policy for your tenant.
 
 ```powershell
 Connect-MgGraph -Scopes 'Policy.Read.All'
@@ -84,7 +84,7 @@ Connect-MgGraph -Scopes 'Policy.Read.All'
 Get-MgPolicyDefaultAppManagementPolicy | format-list
 ```
 
-For more info on this cmdlet, see [Get-MgPolicyDefaultAppManagementPolicy](/en-us/powershell/module/microsoft.graph.identity.signins/get-mgpolicydefaultappmanagementpolicy?view=graph-powershell-1.0&amp;preserve-view=true).
+For more info on this cmdlet, see [Get-MgPolicyDefaultAppManagementPolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgpolicydefaultappmanagementpolicy?view=graph-powershell-1.0&preserve-view=true).
 
 ### Output
 
@@ -105,13 +105,13 @@ AdditionalProperties         : {[@odata.context, https://graph.microsoft.com/v1.
 
 ::: zone pivot="ms-graph"
 
-Sign into Microsoft Graph explorer with at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator) role. Then, run the following request to read the default application management policy for your tenant. Ensure you consent to the `Policy.Read.All` permission.
+Sign into Microsoft Graph explorer with at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) role. Then, run the following request to read the default application management policy for your tenant. Ensure you consent to the `Policy.Read.All` permission.
 
 ```http
 GET https://graph.microsoft.com/v1.0/policies/defaultAppManagementPolicy
 ```
 
-For more info on this request, see [Get tenantAppManagementPolicy](/en-us/graph/api/tenantappmanagementpolicy-get?view=graph-rest-1.0&amp;tabs=http&amp;preserve-view=true).
+For more info on this request, see [Get tenantAppManagementPolicy](https://learn.microsoft.com/en-us/graph/api/tenantappmanagementpolicy-get?view=graph-rest-1.0&tabs=http&preserve-view=true).
 
 ### Response
 
@@ -208,7 +208,7 @@ applicationRestrictions = @{
 Update-MgPolicyDefaultAppManagementPolicy -BodyParameter $params
 ```
 
-For more info on this cmdlet, see [Update-MgPolicyDefaultAppManagementPolicy](/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicydefaultappmanagementpolicy?view=graph-powershell-1.0&amp;preserve-view=true).
+For more info on this cmdlet, see [Update-MgPolicyDefaultAppManagementPolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicydefaultappmanagementpolicy?view=graph-powershell-1.0&preserve-view=true).
 
 ::: zone-end
 
@@ -255,7 +255,7 @@ Content-Type: application/json
 }
 ```
 
-For more info on this request, see [Update tenantAppManagementPolicy](/en-us/graph/api/tenantappmanagementpolicy-update?view=graph-rest-1.0&amp;tabs=http&amp;preserve-view=true).
+For more info on this request, see [Update tenantAppManagementPolicy](https://learn.microsoft.com/en-us/graph/api/tenantappmanagementpolicy-update?view=graph-rest-1.0&tabs=http&preserve-view=true).
 
 ### Response
 
@@ -275,4 +275,4 @@ If it's the first time, you're applying an application management policy the `id
 
 You can also confirm that the policy is applied by creating a new application and checking if the restrictions are enforced. For example, if you try to create a new application with a client secret or symmetric key, you should receive an error indicating that the operation isn't allowed as shown in the below screenshot.
 
-![Screenshot of the Microsoft Entra admin center showing a warning that client secrets are blocked by tenant wide policy.](media/tutorial-enforce-secret-standards/client-secrets-blocked.png)
+![Screenshot of the Microsoft Entra admin center showing a warning that client secrets are blocked by tenant wide policy.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/tutorial-enforce-secret-standards/client-secrets-blocked.png)

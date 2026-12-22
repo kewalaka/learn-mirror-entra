@@ -40,15 +40,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Azure Logic Apps is a service allowing easy creation of managed workflows in a no-code environment that can integrate with various external services and systems. Workflows help automate a wide range of business processes, such as data integration, data processing, and event-driven scenarios. Logic Apps integrates with other public and cloud-based services. Or, use Logic Apps with on-premises applications and services. Private network integration doesn't expose the service to the public with port forwarding or a traditional reverse proxy.
 
-This article describes the steps necessary to use the Microsoft Entra application proxy solution to provide secure access to a Logic App, while protecting the internal application from unwanted actors. The process and end result is similar to [Access on-premises APIs with Microsoft Entra application proxy](application-proxy-secure-api-access) with special attention paid to utilizing the API from within a Logic App.
+This article describes the steps necessary to use the Microsoft Entra application proxy solution to provide secure access to a Logic App, while protecting the internal application from unwanted actors. The process and end result is similar to [Access on-premises APIs with Microsoft Entra application proxy](application-proxy-secure-api-access.md) with special attention paid to utilizing the API from within a Logic App.
 
 The following diagram shows a traditional way to publish on-premises APIs for access from Azure Logic Apps. This approach requires opening incoming Transmission Control Protocol (TCP) ports 80 and/or 443 to the API service.
 
-![Logic App to API direct connection.](media/application-proxy-integrate-with-logic-apps/azure-logic-app-to-api-connection-direct.png)
+![Logic App to API direct connection.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-logic-apps/azure-logic-app-to-api-connection-direct.png)
 
 The following diagram shows how you can use Microsoft Entra application proxy to securely publish APIs for use with Logic Apps (or other Azure Cloud services) without opening any incoming ports:
 
-![Logic App to API connection via Azure application proxy.](media/application-proxy-integrate-with-logic-apps/azure-logic-app-to-api-connection-app-proxy.png)
+![Logic App to API connection via Azure application proxy.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-logic-apps/azure-logic-app-to-api-connection-app-proxy.png)
 
 The Microsoft Entra application proxy and associated connector facilitate secure authorization and integration to your on-premises services without more configurations to your network security infrastructure.
 
@@ -58,7 +58,7 @@ To follow this tutorial, you need:
 
 - Admin access to an Azure directory, with an account that can create and register apps
 - The *Logic App Contributor* role (or higher) in an active tenant
-- Azure private network connector deployed and an application configured as detailed in [Add an on-premises app - application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application)
+- Azure private network connector deployed and an application configured as detailed in [Add an on-premises app - application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application.md)
 
 Note
 
@@ -68,7 +68,7 @@ Granting a user entitlement and testing the sign-on is recommended but not requi
 
 When a new Enterprise Application is created, a matching App Registration is also created. The App Registration allows configuration of secure programmatic access using certificates, secrets, or federated credentials. For integration with a Logic App, configure a client secret key, and configure the API permissions.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations**.
 3. From the *App Registrations* window, select the **All applications** tab option.
 4. Navigate to the application with a matching name to your deployed application proxy application. For example, if you deployed *Sample App 1* as an Enterprise Application, select the **Sample App 1** registration item.
@@ -79,7 +79,7 @@ When a new Enterprise Application is created, a matching App Registration is als
 5. From the *Sample App 1* detail page, record the *Application (client) ID* and *Directory (tenant) ID* fields.
 6. Select the **API permissions** menu item from the navigation pane.
 
-    ![The Microsoft Entra App Registration API Permissions Menu Item.](media/application-proxy-integrate-with-logic-apps/api-permissions-menu.png)
+    ![The Microsoft Entra App Registration API Permissions Menu Item.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-logic-apps/api-permissions-menu.png)
 
     1. Select the **Add a permission** button.
 
@@ -89,10 +89,10 @@ When a new Enterprise Application is created, a matching App Registration is als
         4. Select **Add permissions**.
     2. Verify the configured permission appears.
 
-        ![The Microsoft Entra App Registration API Permissions Detail.](media/application-proxy-integrate-with-logic-apps/api-permissions-detail.png)
+        ![The Microsoft Entra App Registration API Permissions Detail.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-logic-apps/api-permissions-detail.png)
 7. Select the **Certificates & secrets** menu item from the navigation pane.
 
-    ![The Microsoft Entra App Registration Certificates and Secrets Menu Item.](media/application-proxy-integrate-with-logic-apps/certificates-and-secrets-menu.png)
+    ![The Microsoft Entra App Registration Certificates and Secrets Menu Item.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-logic-apps/certificates-and-secrets-menu.png)
 
     1. Select the **Client secrets** tab item.
     2. Select the **New client secret** button.
@@ -109,7 +109,7 @@ When a new Enterprise Application is created, a matching App Registration is als
 2. Select a desired trigger (if prompted).
 3. Add a new step and select the **HTTP** operation.
 
-    ![The Azure Logic App Trigger Options Pane.](media/application-proxy-integrate-with-logic-apps/logic-app-trigger-menu.png)
+    ![The Azure Logic App Trigger Options Pane.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-logic-apps/logic-app-trigger-menu.png)
 
     1. *Method*: Select the desired HTTP method to be sent to the internal API.
     2. *URI*: Fill in with the *public* Fully Qualified Domain Name (FQDN) of your application registered in Microsoft Entra ID, along with the other URI required for API access (for example, *sampleapp1.msappproxy.net/api/1/status*).

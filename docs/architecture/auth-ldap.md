@@ -45,7 +45,7 @@ Microsoft Entra ID supports this pattern via Microsoft Entra Domain Services (AD
 
 There is a need to for an application or service to use LDAP authentication.
 
-![Diagram of architecture](media/authentication-patterns/ldap-auth.png)
+![Diagram of architecture](https://learn.microsoft.com/en-us/entra/architecture/media/authentication-patterns/ldap-auth.png)
 
 ## Components of system
 
@@ -64,7 +64,7 @@ There is a need to for an application or service to use LDAP authentication.
 
 ## Implement LDAP authentication with Microsoft Entra ID
 
-- [Create and configure a Microsoft Entra Domain Services instance](/en-us/entra/identity/domain-services/tutorial-create-instance)
-- [Configure virtual networking for a Microsoft Entra Domain Services instance](/en-us/entra/identity/domain-services/tutorial-configure-networking)
-- [Configure Secure LDAP for a Microsoft Entra Domain Services managed domain](/en-us/entra/identity/domain-services/tutorial-configure-ldaps)
-- [Create an outbound forest trust to an on-premises domain in Microsoft Entra Domain Services](/en-us/entra/identity/domain-services/tutorial-create-forest-trust)
+- [Create and configure a Microsoft Entra Domain Services instance](../identity/domain-services/tutorial-create-instance.md)
+- [Configure virtual networking for a Microsoft Entra Domain Services instance](../identity/domain-services/tutorial-configure-networking.md)
+- [Configure Secure LDAP for a Microsoft Entra Domain Services managed domain](../identity/domain-services/tutorial-configure-ldaps.md)
+- [Create an outbound forest trust to an on-premises domain in Microsoft Entra Domain Services](../identity/domain-services/tutorial-create-forest-trust.md)

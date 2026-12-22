@@ -41,7 +41,7 @@ In our solution, Application Proxy provides remote access to the application, au
 
 Remote users need to securely single sign-on (SSO) into to on-premises applications that require header-based authentication.
 
-![Architectural image header-based authentication](media/authentication-patterns/header-based-auth.png)
+![Architectural image header-based authentication](https://learn.microsoft.com/en-us/entra/architecture/media/authentication-patterns/header-based-auth.png)
 
 ## Components of system
 
@@ -54,6 +54,6 @@ Remote users need to securely single sign-on (SSO) into to on-premises applicati
 
 ## Implement header-based authentication with Microsoft Entra ID
 
-- [Add an on-premises application for remote access through Application Proxy in Microsoft Entra ID](../identity/app-proxy/application-proxy-add-on-premises-application)
-- [Header-based authentication for single sign-on with Application Proxy and PingAccess](../identity/app-proxy/application-proxy-configure-single-sign-on-with-headers)
-- [Secure legacy apps with app delivery controllers and networks](../identity/enterprise-apps/secure-hybrid-access)
+- [Add an on-premises application for remote access through Application Proxy in Microsoft Entra ID](../identity/app-proxy/application-proxy-add-on-premises-application.md)
+- [Header-based authentication for single sign-on with Application Proxy and PingAccess](../identity/app-proxy/application-proxy-configure-single-sign-on-with-headers.md)
+- [Secure legacy apps with app delivery controllers and networks](../identity/enterprise-apps/secure-hybrid-access.md)

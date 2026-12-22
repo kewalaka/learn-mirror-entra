@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Mixpanel single sign-on (SSO) enabled subscription.
 
@@ -58,7 +58,7 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra single sign-on in a test environment.
 
 - Mixpanel supports **SP** initiated SSO.
-- Mixpanel supports [Automated user provisioning](mixpanel-provisioning-tutorial).
+- Mixpanel supports [Automated user provisioning](mixpanel-provisioning-tutorial.md).
 
 Note
 
@@ -68,12 +68,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Mixpanel into Microsoft Entra ID, you need to add Mixpanel from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Mixpanel** in the search box.
 4. Select **Mixpanel** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Mixpanel
 
@@ -92,12 +92,12 @@ To configure and test Microsoft Entra SSO with Mixpanel, perform the following s
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Mixpanel** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following step:
 
     In the **Sign-on URL** text box, type the URL: `https://mixpanel.com/login/`
@@ -107,30 +107,30 @@ Follow these steps to enable Microsoft Entra SSO.
     Please register at https://mixpanel.com/register/ to set up your login credentials and contact the [Mixpanel support team](mailto:support@mixpanel.com) to enable SSO settings for your tenant. You can also get your Sign On URL value if necessary from your Mixpanel support team.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Mixpanel** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Mixpanel SSO
 
 1. In a different browser window, sign-on to your Mixpanel application as an administrator.
 2. On bottom of the page, select the little **gear** icon in the left corner.
 
-    ![Mixpanel Single Sign-On](media/mixpanel-tutorial/gear-icon.png)
+    ![Mixpanel Single Sign-On](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mixpanel-tutorial/gear-icon.png)
 3. Select the **Access security** tab, and then select **Change settings**.
 
-    ![Screenshot shows the Access security tab where you can change settings.](media/mixpanel-tutorial/settings.png)
+    ![Screenshot shows the Access security tab where you can change settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mixpanel-tutorial/settings.png)
 4. On the **Change your certificate** dialog page, select **Choose file** to upload your downloaded certificate, and then select **NEXT**.
 
-    ![Screenshot shows the Change your certificate dialog box where you can choose a certificate file.](media/mixpanel-tutorial/certificate.png)
+    ![Screenshot shows the Change your certificate dialog box where you can choose a certificate file.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mixpanel-tutorial/certificate.png)
 5. In the authentication URL textbox on the **Change your authentication URL** dialog page, paste the value of **Login URL**., and then select **NEXT**.
 
-    ![Screenshot shows the Change your authentication U R L pane where you can copy your Login U R L.](media/mixpanel-tutorial/authentication.png)
+    ![Screenshot shows the Change your authentication U R L pane where you can copy your Login U R L.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mixpanel-tutorial/authentication.png)
 6. Select **Done**.
 
 ### Create Mixpanel test user
@@ -142,7 +142,7 @@ The objective of this section is to create a user called Britta Simon in Mixpane
 3. Select the **Team** tab.
 4. In the **team member** textbox, type Britta's email address in the Azure.
 
-    ![Screenshot shows the Team tab where you add an address to Invite.](media/mixpanel-tutorial/member.png)
+    ![Screenshot shows the Team tab where you add an address to Invite.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mixpanel-tutorial/member.png)
 5. Select **Invite**.
 
 Note
@@ -151,7 +151,7 @@ The user gets an email to set up the profile.
 
 Note
 
-Mixpanel also supports automatic user provisioning, you can find more details [here](mixpanel-provisioning-tutorial) on how to configure automatic user provisioning.
+Mixpanel also supports automatic user provisioning, you can find more details [here](mixpanel-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 

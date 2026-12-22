@@ -36,9 +36,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Learn how to access Azure Storage from a web app (not a signed-in user) running on Azure App Service by using managed identities. Simplify security and avoid managing secrets.
 
-![Screenshot of a diagram showing how a web app accesses Azure Storage using managed identities.](media/multi-service-web-app-access-storage/web-app-access-storage.svg)
+![Screenshot of a diagram showing how a web app accesses Azure Storage using managed identities.](https://learn.microsoft.com/en-us/entra/identity-platform/media/multi-service-web-app-access-storage/web-app-access-storage.svg)
 
-You want to add access to the Azure data plane (Azure Storage, Azure SQL Database, Azure Key Vault, or other services) from your web app. You could use a shared key, but then you have to worry about operational security of who can create, deploy, and manage the secret. It's also possible that the key could be checked into GitHub, which hackers know how to scan for. A safer way to give your web app access to data is to use [managed identities](../identity/managed-identities-azure-resources/overview).
+You want to add access to the Azure data plane (Azure Storage, Azure SQL Database, Azure Key Vault, or other services) from your web app. You could use a shared key, but then you have to worry about operational security of who can create, deploy, and manage the secret. It's also possible that the key could be checked into GitHub, which hackers know how to scan for. A safer way to give your web app access to data is to use [managed identities](../identity/managed-identities-azure-resources/overview.md).
 
 A managed identity from Microsoft Entra ID allows App Service to access resources through role-based access control (RBAC), without requiring app credentials. After assigning a managed identity to your web app, Azure takes care of the creation and distribution of a certificate. People don't have to worry about managing secrets or app credentials.
 
@@ -48,17 +48,17 @@ In this tutorial, you:
 - Create a storage account and an Azure Blob Storage container.
 - Access storage from a web app by using managed identities.
 
-If you don't have an [Azure subscription](/en-us/azure/guides/developer/azure-developer-guide#understanding-accounts-subscriptions-and-billing), create an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
+If you don't have an [Azure subscription](https://learn.microsoft.com/en-us/azure/guides/developer/azure-developer-guide#understanding-accounts-subscriptions-and-billing), create an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
 
 ## Prerequisites
 
-- A web application running on Azure App Service that has the [App Service authentication/authorization module enabled](multi-service-web-app-authentication-app-service).
+- A web application running on Azure App Service that has the [App Service authentication/authorization module enabled](multi-service-web-app-authentication-app-service.md).
 
 ## Enable managed identity on an app
 
 If you create and publish your web app through Visual Studio, the managed identity was enabled on your app for you. In your app service, select **Identity** in the left pane, and then select **System assigned**. Verify that the **Status** is set to **On**. If not, select **Save** and then select **Yes** to enable the system-assigned managed identity. When the managed identity is enabled, the status is set to **On** and the object ID is available.
 
-![Screenshot that shows the System assigned identity option.](media/multi-service-web-app-access-storage/create-system-assigned-identity.png)
+![Screenshot that shows the System assigned identity option.](https://learn.microsoft.com/en-us/entra/identity-platform/media/multi-service-web-app-access-storage/create-system-assigned-identity.png)
 
 This step creates a new object ID, different than the app ID created in the **Authentication/Authorization** pane. Copy the object ID of the system-assigned managed identity. You'll need it later.
 
@@ -161,7 +161,7 @@ You need to grant your web app access to the storage account before you can crea
 
 Note
 
-Some operations on private blob containers are not supported by Azure RBAC, such as viewing blobs or copying blobs between accounts. A blob container with private access level requires a SAS token for any operation that is not authorized by Azure RBAC. For more information, see [When to use a shared access signature](/en-us/azure/storage/common/storage-sas-overview#when-to-use-a-shared-access-signature).
+Some operations on private blob containers are not supported by Azure RBAC, such as viewing blobs or copying blobs between accounts. A blob container with private access level requires a SAS token for any operation that is not authorized by Azure RBAC. For more information, see [When to use a shared access signature](https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview#when-to-use-a-shared-access-signature).
 
 # [Portal](#tab/azure-portal)
 In the [Azure portal](https://portal.azure.com), go into your storage account to grant your web app access. Select **Access control (IAM)** in the left pane, and then select **Role assignments**. You'll see a list of who has access to the storage account. Now you want to add a role assignment to a robot, the app service that needs access to the storage account. Select **Add** &gt; **Add role assignment** to open the **Add role assignment** page.
@@ -171,7 +171,7 @@ In the [Azure portal](https://portal.azure.com), go into your storage account to
 3. In the **Members** tab, select **Assign access to** &gt; **Managed identity** and then select **Members** &gt; **Select members**. In the **Select managed identities** window, find and select the managed identity created for your App Service in the **Managed identity** dropdown. Select the **Select** button.
 4. Select **Review and assign** and then select **Review and assign** once more.
 
-For detailed steps, see [Assign Azure roles using the Azure portal](/en-us/azure/role-based-access-control/role-assignments-portal).
+For detailed steps, see [Assign Azure roles using the Azure portal](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal).
 
 Your web app now has access to your storage account.
 
@@ -204,7 +204,7 @@ az role assignment create --assignee $spID --role 'Storage Blob Data Contributor
 ## Access Blob Storage
 
 # [C#](#tab/programming-language-csharp)
-The [DefaultAzureCredential](/en-us/dotnet/api/azure.identity.defaultazurecredential) class is used to get a token credential for your code to authorize requests to Azure Storage. Create an instance of the [DefaultAzureCredential](/en-us/dotnet/api/azure.identity.defaultazurecredential) class, which uses the managed identity to fetch tokens and attach them to the service client. The following code example gets the authenticated token credential and uses it to create a service client object, which uploads a new blob.
+The [DefaultAzureCredential](https://learn.microsoft.com/en-us/dotnet/api/azure.identity.defaultazurecredential) class is used to get a token credential for your code to authorize requests to Azure Storage. Create an instance of the [DefaultAzureCredential](https://learn.microsoft.com/en-us/dotnet/api/azure.identity.defaultazurecredential) class, which uses the managed identity to fetch tokens and attach them to the service client. The following code example gets the authenticated token credential and uses it to create a service client object, which uploads a new blob.
 
 To see this code as part of a sample application, see the [sample on GitHub](https://github.com/Azure-Samples/ms-identity-easyauth-dotnet-storage-graphapi/tree/main/1-WebApp-storage-managed-identity).
 
@@ -316,4 +316,4 @@ async function uploadBlob(accountName, containerName, blobName, blobContents) {
 
 ## Clean up resources
 
-If you're finished with this tutorial and no longer need the web app or associated resources, [clean up the resources you created](multi-service-web-app-clean-up-resources).
+If you're finished with this tutorial and no longer need the web app or associated resources, [clean up the resources you created](multi-service-web-app-clean-up-resources.md).

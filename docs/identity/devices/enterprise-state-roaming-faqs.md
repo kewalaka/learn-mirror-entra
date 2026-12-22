@@ -83,9 +83,9 @@ Enterprise State Roaming stores all synced data in the Microsoft cloud. UE-V off
 
 ## How is the data secured?
 
-Prior to Nov 2022 all user data was secured using [Azure Rights Management](/en-us/azure/information-protection/what-is-information-protection).
+Prior to Nov 2022 all user data was secured using [Azure Rights Management](https://learn.microsoft.com/en-us/azure/information-protection/what-is-information-protection).
 
-Starting in November 2022, Microsoft no longer uses Azure Rights Management for all data encryption. Microsoft is committed to safeguarding customer data. Certain sensitive data such as passwords are encrypted client side with keys derived from the Microsoft Entra tenant to ensure an extra layer of security. All user data (including nonsensitive data) is encrypted in transit and at rest in the cloud. For a list of sensitive and nonsensitive data items roamed, see [Enterprise State Roaming settings catalog](/en-us/windows/configuration/windows-backup/catalog-esr).
+Starting in November 2022, Microsoft no longer uses Azure Rights Management for all data encryption. Microsoft is committed to safeguarding customer data. Certain sensitive data such as passwords are encrypted client side with keys derived from the Microsoft Entra tenant to ensure an extra layer of security. All user data (including nonsensitive data) is encrypted in transit and at rest in the cloud. For a list of sensitive and nonsensitive data items roamed, see [Enterprise State Roaming settings catalog](https://learn.microsoft.com/en-us/windows/configuration/windows-backup/catalog-esr).
 
 ## Can I manage sync for a specific app or setting?
 

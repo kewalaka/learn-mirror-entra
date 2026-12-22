@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 The Generative AI Insights logs page in Microsoft Entra Global Secure Access is the unified surface for Generative AI activity flowing through Internet Access. From a single page, you can review GenAI prompt requests sent to supported applications, Model Context Protocol (MCP) traffic between AI agents and remote MCP servers, and the user, destination, and transaction behind each event. This article walks through accessing the page, filtering events, inspecting per-event details, and exporting results.
 
-For background on what Generative AI Insights captures and how it works, see [Generative AI Insights in Global Secure Access](concept-generative-ai-insights).
+For background on what Generative AI Insights captures and how it works, see [Generative AI Insights in Global Secure Access](concept-generative-ai-insights.md).
 
 Important
 
@@ -44,14 +44,14 @@ Generative AI Insights logging is currently in preview. For more information, se
 
 ## Prerequisites
 
-- A Microsoft Entra tenant with a Global Secure Access license. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access).
-- One of the following roles: [Global Secure Access Administrator](reference-role-based-permissions#global-secure-access-administrator) or [Global Secure Access Log Reader](reference-role-based-permissions#global-secure-access-log-reader).
+- A Microsoft Entra tenant with a Global Secure Access license. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md).
+- One of the following roles: [Global Secure Access Administrator](reference-role-based-permissions.md#global-secure-access-administrator) or [Global Secure Access Log Reader](reference-role-based-permissions.md#global-secure-access-log-reader).
 - Internet Access traffic forwarding enabled for the users or devices you want to monitor.
-- For prompt logging and for MCP logging on end-user devices, [TLS inspection](how-to-transport-layer-security) must be enabled. TLS inspection isn't required for MCP traffic from Microsoft Copilot Studio agents when the [Global Secure Access integration with Copilot Studio](concept-secure-web-ai-gateway-agents) is enabled.
+- For prompt logging and for MCP logging on end-user devices, [TLS inspection](how-to-transport-layer-security.md) must be enabled. TLS inspection isn't required for MCP traffic from Microsoft Copilot Studio agents when the [Global Secure Access integration with Copilot Studio](concept-secure-web-ai-gateway-agents.md) is enabled.
 
 ## Open the Generative AI Insights logs page
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Secure Access Log Reader](reference-role-based-permissions#global-secure-access-log-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Secure Access Log Reader](reference-role-based-permissions.md#global-secure-access-log-reader).
 2. Browse to **Global Secure Access** &gt; **Monitor** &gt; **Generative AI Insights**.
 
 The page displays a list of GenAI prompt and MCP events captured from your tenant, with the most recent events at the top.
@@ -83,7 +83,7 @@ The Generative AI Insights logs page surfaces the following columns. The same fi
 | **MCP Client Name** | The name reported by the MCP client. Might be missing if the client doesn't include it in the payload. |
 | **MCP Server Name** | The name reported by the MCP server. Might be missing if the server doesn't include it in the payload. |
 | **Session ID** | The session identifier. Multiple events can share the same session. |
-| **Transaction ID** | The related Global Secure Access traffic log transaction. Use it to correlate Generative AI Insights events with [traffic logs](how-to-view-traffic-logs). |
+| **Transaction ID** | The related Global Secure Access traffic log transaction. Use it to correlate Generative AI Insights events with [traffic logs](how-to-view-traffic-logs.md). |
 | **User Principal Name** | The user or identity whose traffic was inspected. |
 
 ## View event details
@@ -93,7 +93,7 @@ Select any row to open the details pane for that event.
 The details pane shows:
 
 - The full **Content** of the prompt or MCP payload, including the prompt body, MCP request arguments, or MCP response payload.
-- Correlation IDs — **Event ID**, **Session ID**, and **Transaction ID** — that you can use to match a request with its response and to pivot to the corresponding [traffic log](how-to-view-traffic-logs) entry.
+- Correlation IDs — **Event ID**, **Session ID**, and **Transaction ID** — that you can use to match a request with its response and to pivot to the corresponding [traffic log](how-to-view-traffic-logs.md) entry.
 - For MCP `initialize` responses, the server-reported tools and capabilities.
 
 ## Export logs
@@ -106,7 +106,7 @@ To export the current view for offline analysis or sharing:
 
 You can export up to 100,000 records per export.
 
-For long-term retention and detection, stream Generative AI Insights events to Microsoft Sentinel or Azure Monitor Log Analytics by using the `NetworkAccessGenerativeAIInsights` diagnostic settings category. For configuration steps, see [Microsoft Sentinel integration](how-to-sentinel-integration).
+For long-term retention and detection, stream Generative AI Insights events to Microsoft Sentinel or Azure Monitor Log Analytics by using the `NetworkAccessGenerativeAIInsights` diagnostic settings category. For configuration steps, see [Microsoft Sentinel integration](how-to-sentinel-integration.md).
 
 ## Discover shadow MCP servers
 
@@ -118,15 +118,15 @@ To review discovered MCP servers:
 2. Set **Activity** to **MCP**.
 3. Review unique values in the **Destination URL** column to identify MCP servers in use.
 4. Select an `initialize` response event for a server to view the tools and capabilities it advertises.
-5. To block traffic to a risky MCP server, use [URL filtering](how-to-configure-web-content-filtering) to deny access to that server's URL.
+5. To block traffic to a risky MCP server, use [URL filtering](how-to-configure-web-content-filtering.md) to deny access to that server's URL.
 
-For a deeper walkthrough of MCP-specific operations, see [View MCP traffic logs](how-to-view-model-context-protocol-logging).
+For a deeper walkthrough of MCP-specific operations, see [View MCP traffic logs](how-to-view-model-context-protocol-logging.md).
 
 ## Troubleshoot
 
 | Issue | Likely cause and fix |
 | --- | --- |
-| The page is empty. | Verify that traffic forwarding is enabled, that users have generated GenAI or MCP traffic, and that [TLS inspection](how-to-transport-layer-security) is enabled for end-user devices. |
+| The page is empty. | Verify that traffic forwarding is enabled, that users have generated GenAI or MCP traffic, and that [TLS inspection](how-to-transport-layer-security.md) is enabled for end-user devices. |
 | No prompt events appear, but users access supported GenAI apps. | Prompt logging requires TLS inspection. Confirm that the destination isn't excluded from your TLS inspection policy. |
 | MCP events show no MCP client name or server name. | The name isn't guaranteed to be present in every payload. Use **Destination URL** as the reliable MCP server identifier. |
 | Local MCP server activity is missing. | MCP logging captures traffic only to **remote** MCP servers. Local MCP servers don't have a network footprint that Global Secure Access can inspect. |

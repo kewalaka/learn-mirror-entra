@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Syncplicity single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Syncplicity into Microsoft Entra ID, you need to add Syncplicity from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Browse Microsoft Entra gallery** section, type **Syncplicity** in the search box.
 4. Select **Syncplicity** from results panel and then select **Create** to add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Syncplicity
 
@@ -88,12 +88,12 @@ To configure and test Microsoft Entra SSO with Syncplicity, perform the followin
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Syncplicity** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type a URL using the following pattern: `https://<COMPANY_NAME>.syncplicity.com/sp`
@@ -107,28 +107,28 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Reply URL,Sign on URL and Identifier. Contact [Syncplicity Client support team](https://www.syncplicity.com/contact-us) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Edit**. Then in the dialog select the ellipsis button next to your active certificate and select **PEM certificate download**.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 
     Note
 
     You need the PEM certificate, as Syncplicity doesn't accept certificates in CER format.
 7. On the **Set up Syncplicity** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Syncplicity SSO
 
 1. Sign in to your **Syncplicity** tenant.
 2. In the menu on the top, select **Admin**, select **Settings**, and then select **Custom domain and single sign-on**.
 
-    ![Syncplicity](media/syncplicity-tutorial/admin.png)
+    ![Syncplicity](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/syncplicity-tutorial/admin.png)
 3. On the **Single Sign-On (SSO)** dialog page, perform the following steps:
 
-    ![Single Sign-On (SSO)](media/syncplicity-tutorial/configuration.png)
+    ![Single Sign-On (SSO)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/syncplicity-tutorial/configuration.png)
 
     a. In the **Custom Domain** textbox, type the name of your domain.
 
@@ -153,24 +153,24 @@ For Microsoft Entra users to be able to sign in, they must be provisioned to Syn
 1. Sign in to your **Syncplicity** tenant (for example: `https://company.Syncplicity.com`).
 2. Select **Admin** and select **User Accounts**, then select **Add a User**.
 
-    ![Manage Users](media/syncplicity-tutorial/users.png)
+    ![Manage Users](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/syncplicity-tutorial/users.png)
 3. Type the **Email addresses** of a Microsoft Entra account you want to provision, select **User** as **Role**, and then select **Next**.
 
-    ![Account Information](media/syncplicity-tutorial/roles.png)
+    ![Account Information](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/syncplicity-tutorial/roles.png)
 
     Note
 
     The Microsoft Entra account holder gets an email including a link to confirm and activate the account.
 4. Select a group in your company that your new user should become a member of, and then select **Next**.
 
-    ![Group Membership](media/syncplicity-tutorial/group.png)
+    ![Group Membership](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/syncplicity-tutorial/group.png)
 
     Note
 
     If there are no groups listed, select **Next**.
 5. Select the folders you would like to place under Syncplicity’s control on the user’s computer, and then select **Next**.
 
-    ![Syncplicity Folders](media/syncplicity-tutorial/folder.png)
+    ![Syncplicity Folders](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/syncplicity-tutorial/folder.png)
 
 Note
 

@@ -71,13 +71,13 @@ To configure Microsoft and Zscaler for a unified SASE solution, start by setting
 
 To set up Microsoft Entra Global Secure Access and test all four scenarios described in this article:
 
-- Enable and disable different Microsoft Global Secure Access traffic forwarding profiles for your Microsoft Entra tenant. For more information about enabling and disabling profiles, see [Global Secure Access traffic forwarding profiles](concept-traffic-forwarding).
-- Install and configure the Microsoft Entra private network connector. For information on how to install and configure the connector, see [How to configure connectors](how-to-configure-connectors). 
+- Enable and disable different Microsoft Global Secure Access traffic forwarding profiles for your Microsoft Entra tenant. For more information about enabling and disabling profiles, see [Global Secure Access traffic forwarding profiles](concept-traffic-forwarding.md).
+- Install and configure the Microsoft Entra private network connector. For information on how to install and configure the connector, see [How to configure connectors](how-to-configure-connectors.md). 
     Note
 
     Private Network Connectors are required for Microsoft Entra Private Access applications.
-- Configure Quick Access to your private resources and set up Private Domain Name System (DNS) and DNS suffixes. For information on how to configure Quick Access, see [How to configure Quick Access](how-to-configure-quick-access).
-- Install and configure the Global Secure Access client on end-user devices. For more information about clients, see [Global Secure Access clients](concept-clients). For information on how to install the Windows client, see [Global Secure Access client for Windows](how-to-install-windows-client). For macOS, see [Global Secure Access Client for macOS](how-to-install-macos-client).
+- Configure Quick Access to your private resources and set up Private Domain Name System (DNS) and DNS suffixes. For information on how to configure Quick Access, see [How to configure Quick Access](how-to-configure-quick-access.md).
+- Install and configure the Global Secure Access client on end-user devices. For more information about clients, see [Global Secure Access clients](concept-clients.md). For information on how to install the Windows client, see [Global Secure Access client for Windows](how-to-install-windows-client.md). For macOS, see [Global Secure Access Client for macOS](how-to-install-macos-client.md).
 
 ### Prerequisites for Zscaler Private Access and Internet Access
 
@@ -107,9 +107,9 @@ In this scenario, Microsoft Entra Private Access handles private application tra
 To configure Microsoft Entra Private Access for this scenario:
 
 - [Enable Microsoft Entra Private Access forwarding profile](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/global-secure-access/how-to-manage-private-access-profile.md#enable-the-private-access-traffic-forwarding-profile).
-- Install a [Private Network Connector](how-to-configure-connectors) for Microsoft Entra Private Access.
-- Configure [Quick Access and set up Private DNS](how-to-configure-quick-access).
-- Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client) or [macOS](how-to-install-macos-client).
+- Install a [Private Network Connector](how-to-configure-connectors.md) for Microsoft Entra Private Access.
+- Configure [Quick Access and set up Private DNS](how-to-configure-quick-access.md).
+- Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client.md) or [macOS](how-to-install-macos-client.md).
 
 ### Configure Zscaler Internet Access
 
@@ -153,7 +153,7 @@ Verify configurations for clients:
 
 Note
 
-For information troubleshooting health check failures, see [Troubleshoot the Global Secure Access client diagnostics - Health check](troubleshoot-global-secure-access-client-diagnostics-health-check).
+For information troubleshooting health check failures, see [Troubleshoot the Global Secure Access client diagnostics - Health check](troubleshoot-global-secure-access-client-diagnostics-health-check.md).
 
 #### Test traffic flow
 
@@ -181,9 +181,9 @@ In this scenario, both clients handle traffic for separate private applications.
 To configure Microsoft Entra Private Access for this scenario:
 
 - [Enable Microsoft Entra Private Access forwarding profile](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/global-secure-access/how-to-manage-private-access-profile.md#enable-the-private-access-traffic-forwarding-profile).
-- Install a [Private Network Connector](how-to-configure-connectors) for Microsoft Entra Private Access.
-- Configure [Quick Access and set up Private DNS](how-to-configure-quick-access).
-- Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client) or [macOS](how-to-install-macos-client).
+- Install a [Private Network Connector](how-to-configure-connectors.md) for Microsoft Entra Private Access.
+- Configure [Quick Access and set up Private DNS](how-to-configure-quick-access.md).
+- Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client.md) or [macOS](how-to-install-macos-client.md).
 
 ### Configure Zscaler Private Access and Internet Access
 
@@ -227,7 +227,7 @@ Verify configurations for clients:
 
 Note
 
-For information troubleshooting health check failures, see [Troubleshoot the Global Secure Access client diagnostics - Health check](troubleshoot-global-secure-access-client-diagnostics-health-check).
+For information troubleshooting health check failures, see [Troubleshoot the Global Secure Access client diagnostics - Health check](troubleshoot-global-secure-access-client-diagnostics-health-check.md).
 
 #### Test traffic flow
 
@@ -257,7 +257,7 @@ In this scenario, Global Secure Access handles all Microsoft 365 traffic. Zscale
 To configure Microsoft traffic for this scenario:
 
 - [Enable Microsoft traffic forwarding profile](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/global-secure-access/how-to-manage-microsoft-profile.md#enable-the-microsoft-traffic-profile).
-- Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client) or [macOS](how-to-install-macos-client).
+- Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client.md) or [macOS](how-to-install-macos-client.md).
 
 ### Configure Zscaler Private Access and Internet Access
 
@@ -301,7 +301,7 @@ Verify configurations for clients:
 
 Note
 
-For information troubleshooting health check failures, see [Troubleshoot the Global Secure Access client diagnostics - Health check](troubleshoot-global-secure-access-client-diagnostics-health-check).
+For information troubleshooting health check failures, see [Troubleshoot the Global Secure Access client diagnostics - Health check](troubleshoot-global-secure-access-client-diagnostics-health-check.md).
 
 #### Test traffic flow
 
@@ -339,7 +339,7 @@ In this scenario, Global Secure Access handles Internet and Microsoft 365 traffi
 For this scenario, you need to configure:
 
 - [Enable Microsoft traffic forwarding profile](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/global-secure-access/how-to-manage-microsoft-profile.md#enable-the-microsoft-traffic-profile) and [Microsoft Entra Internet Access forwarding profile](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/global-secure-access/how-to-manage-internet-access-profile.md#prerequisites).
-- Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client) or [macOS](how-to-install-macos-client).
+- Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client.md) or [macOS](how-to-install-macos-client.md).
 - Add an [Microsoft Entra Internet Access traffic forwarding profile policy custom bypass](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/global-secure-access/how-to-manage-internet-access-profile.md#internet-access-traffic-forwarding-profile-policies) to exclude ZPA service.
 
 Adding a custom bypass for Zscaler in Global Secure Access:
@@ -392,7 +392,7 @@ Verify configurations for clients:
 
 Note
 
-For information troubleshooting health check failures, see [Troubleshoot the Global Secure Access client diagnostics - Health check](troubleshoot-global-secure-access-client-diagnostics-health-check).
+For information troubleshooting health check failures, see [Troubleshoot the Global Secure Access client diagnostics - Health check](troubleshoot-global-secure-access-client-diagnostics-health-check.md).
 
 #### Test traffic flow
 

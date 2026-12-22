@@ -39,7 +39,7 @@ This article explains how to troubleshoot connectivity issues between Microsoft 
 
 The following screenshot shows a typical error, if the SQL Server can't be found.
 
-![SQL error](media/tshoot-connect-tshoot-sql-connectivity/sql1.png)
+![SQL error](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-tshoot-sql-connectivity/sql1.png)
 
 ## Troubleshooting steps
 
@@ -54,7 +54,7 @@ Import-Module ADSyncTools
 
 Note
 
-Install-Module requires updating to [PowerShell 5.0 (WMF 5.0)](https://www.microsoft.com/download/details.aspx?id=50395) or later; Or install [PackageManagement PowerShell module preview - March 2016 for PowerShell 3.0/4.0](/en-us/powershell/module/packagemanagement/)
+Install-Module requires updating to [PowerShell 5.0 (WMF 5.0)](https://www.microsoft.com/download/details.aspx?id=50395) or later; Or install [PackageManagement PowerShell module preview - March 2016 for PowerShell 3.0/4.0](https://learn.microsoft.com/en-us/powershell/module/packagemanagement/)
 
 - **Show all commands**: `Get-Command *Sql* -Module ADSyncTools`
 - **Execute the PowerShell function**: `Connect-ADSyncToolsSqlDatabase`with the following parameters:

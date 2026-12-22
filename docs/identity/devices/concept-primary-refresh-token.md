@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 A Primary Refresh Token (PRT) is a key artifact of Microsoft Entra authentication in supported versions of Windows, iOS/macOS, Android, and Linux. A PRT is a secure artifact specially issued to Microsoft first party token brokers to enable single sign-on (SSO) across the applications used on those devices. This article explains how a PRT is issued, used, and protected, enhancing your security and enabling single sign-on (SSO) across applications.
 
-This article assumes that you already understand the different device states available in Microsoft Entra ID and how single sign-on works in Windows. For more information about devices in Microsoft Entra ID, see [What is device management in Microsoft Entra ID?](overview).
+This article assumes that you already understand the different device states available in Microsoft Entra ID and how single sign-on works in Windows. For more information about devices in Microsoft Entra ID, see [What is device management in Microsoft Entra ID?](overview.md).
 
 ## Key terminology and components
 
@@ -51,7 +51,7 @@ The following Windows components play a key role in requesting and using a Prima
 | **Microsoft Entra CloudAP plugin** | A Microsoft Entra specific plugin built on the CloudAP framework that verifies user credentials with Microsoft Entra ID during Windows sign in. |
 | **Microsoft Entra WAM plugin** | A Microsoft Entra specific plugin built on the WAM framework that enables SSO to applications that rely on Microsoft Entra ID for authentication. |
 | **Dsreg** | A Microsoft Entra specific component on Windows 10 or newer, that handles the device registration process for all device states. |
-| **Trusted Platform Module (TPM)** | A TPM is a hardware component built into a device that provides hardware-based security functions for user and device secrets. More details can be found in the article [Trusted Platform Module Technology Overview](/en-us/windows/security/hardware-security/tpm/trusted-platform-module-overview). |
+| **Trusted Platform Module (TPM)** | A TPM is a hardware component built into a device that provides hardware-based security functions for user and device secrets. More details can be found in the article [Trusted Platform Module Technology Overview](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/trusted-platform-module-overview). |
 
 ## What is a PRT used for?
 
@@ -74,12 +74,12 @@ A PRT is an opaque blob sent from Microsoft Entra whose contents aren't known to
 
 ## How is a PRT issued?
 
-For **Registered device PRTs**, the PRT is issued to users on registered devices. For more in-depth details on device registration, see the article [Windows Hello for Business and Device Registration](device-registration-how-it-works). During device registration, the dsreg component generates two sets of cryptographic key pairs:
+For **Registered device PRTs**, the PRT is issued to users on registered devices. For more in-depth details on device registration, see the article [Windows Hello for Business and Device Registration](device-registration-how-it-works.md). During device registration, the dsreg component generates two sets of cryptographic key pairs:
 
 - Device key (dkpub/dkpriv)
 - Transport key (tkpub/tkpriv)
 
-PRT can only be issued when a Microsoft Entra ID broker is present. Broker is a component distributed with the following apps: Intune Company Portal on macOS and Linux, Authenticator on iOS, Authenticator, Link to Windows, and Company portal on Android. On Mac, Mobile Device Management (MDM) is required to activate the broker alongside the SSO extension profile: [Apple SSO Plugin](../../identity-platform/apple-sso-plugin)
+PRT can only be issued when a Microsoft Entra ID broker is present. Broker is a component distributed with the following apps: Intune Company Portal on macOS and Linux, Authenticator on iOS, Authenticator, Link to Windows, and Company portal on Android. On Mac, Mobile Device Management (MDM) is required to activate the broker alongside the SSO extension profile: [Apple SSO Plugin](../../identity-platform/apple-sso-plugin.md)
 
 # [Windows](#tab/windows-prt-issued)
 If the device has a valid and functioning TPM/Secure Hardware Storage, the private keys are bound to the device’s Secure Storage on supported platforms. The public keys are sent to Microsoft Entra ID during the device registration process in order to validate the device state during PRT requests.
@@ -96,7 +96,7 @@ In Microsoft Entra registered device scenarios, the Microsoft Entra WAM plugin i
 # [macOS](#tab/macos-prt-issued)
 **macOS with Platform SSO**
 
-macOS [Platform Single Sign-on (PSSO)](macos-psso) is a new feature powered by Microsoft’s Enterprise SSO plug-in, Platform Credentials for macOS that enables users to sign in to Mac devices using their Microsoft Entra ID credentials.
+macOS [Platform Single Sign-on (PSSO)](macos-psso.md) is a new feature powered by Microsoft’s Enterprise SSO plug-in, Platform Credentials for macOS that enables users to sign in to Mac devices using their Microsoft Entra ID credentials.
 
 The PSSO Primary Refresh Token (PRT) is issued exclusively to Entra-joined macOS devices that successfully completed Platform SSO registration. During this registration process, macOS generates secure enclave–backed cryptographic key pairs: one for device signing and another for device encryption. The public key references are shared with the SSO extension.
 
@@ -142,7 +142,7 @@ Linux - Microsoft Edge will pull the PRT from the broker into the browser'
 
 ---
 
-The list of supported browsers is available here: [Supported Browsers](../conditional-access/concept-conditional-access-conditions#supported-browsers)
+The list of supported browsers is available here: [Supported Browsers](../conditional-access/concept-conditional-access-conditions.md#supported-browsers)
 
 Note
 
@@ -172,7 +172,7 @@ A PRT is used by two key components in Windows:
     In instances where a user has two accounts from the same Microsoft Entra tenant signed in to a browser application, the device authentication provided by the PRT of the primary account is automatically applied to the second account as well. As a result, the second account also satisfies any device-based Conditional Access policy on the tenant.
 
 # [macOS](#tab/macos-prt-used)
-A PRT is used by the [SSO extension](../../identity-platform/apple-sso-plugin) to provide SSO to apps and websites. A PRT is used to request refresh and access tokens for applications that rely on the SSO extension for token requests. It also enables SSO on browsers by injecting the PRT into browser requests.
+A PRT is used by the [SSO extension](../../identity-platform/apple-sso-plugin.md) to provide SSO to apps and websites. A PRT is used to request refresh and access tokens for applications that rely on the SSO extension for token requests. It also enables SSO on browsers by injecting the PRT into browser requests.
 
 The browsers that support Browser SSO are Safari, Firefox, Chrome, and Microsoft Edge.
 
@@ -189,7 +189,7 @@ The only native apps integrated today are Intune and Microsoft Edge Browser. For
 
 ## What is the lifetime of a PRT?
 
-Once issued, a PRT is valid for 90 days and is continuously renewed as long as the user actively uses the device. Organizations can require users re-authenticate in order to access resources using the Sign-in [frequency session control](../conditional-access/concept-conditional-access-session).
+Once issued, a PRT is valid for 90 days and is continuously renewed as long as the user actively uses the device. Organizations can require users re-authenticate in order to access resources using the Sign-in [frequency session control](../conditional-access/concept-conditional-access-session.md).
 
 ## How is a PRT renewed?
 
@@ -223,7 +223,7 @@ A PRT is valid for 90 days and is renewed every 4 hours if the user actively use
 # [Android](#tab/android-prt-renewal)
 - A PRT is valid for 90 days and is continuously renewed as long as the user actively uses the device.
 - A PRT is only issued and renewed during native app authentication. A PRT isn't renewed or issued during a browser session.
-- It's possible to obtain a PRT without the need for device registration ([Workplace Join](/en-us/windows-server/identity/ad-fs/operations/walkthrough--workplace-join-to-an-android-device)) and enable SSO.
+- It's possible to obtain a PRT without the need for device registration ([Workplace Join](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/walkthrough--workplace-join-to-an-android-device)) and enable SSO.
 - PRTs obtained without device registration can't satisfy the authorization criteria for Conditional Access that relies on the device's status or compliance.
 
 ---
@@ -251,18 +251,18 @@ The PRT is issued only after a request is signed using a secure enclave–backed
 
 For macOS where Platform SSO is used, it will use hardware binding by default.
 
-To enable hardware binding on iOS and Mac, follow guidance from [Apple SSO Plugin](../../identity-platform/apple-sso-plugin#upcoming-changes-to-device-identity-key-storage)
+To enable hardware binding on iOS and Mac, follow guidance from [Apple SSO Plugin](../../identity-platform/apple-sso-plugin.md#upcoming-changes-to-device-identity-key-storage)
 
 # [Other operating systems](#tab/other-prt-protection)
 Android, iOS, and Linux do not support hardware binding for PRTs.
 
-To enable hardware binding on iOS and Mac, follow guidance from [Apple SSO Plugin](../../identity-platform/apple-sso-plugin#upcoming-changes-to-device-identity-key-storage)
+To enable hardware binding on iOS and Mac, follow guidance from [Apple SSO Plugin](../../identity-platform/apple-sso-plugin.md#upcoming-changes-to-device-identity-key-storage)
 
 ---
 
 ## How are App Tokens protected?
 
-For an overview of how tokens are protected in general, refer to [Protecting tokens in Microsoft Entra ID](protecting-tokens-microsoft-entra-id)
+For an overview of how tokens are protected in general, refer to [Protecting tokens in Microsoft Entra ID](protecting-tokens-microsoft-entra-id.md)
 
 # [Windows](#tab/windows-apptokens)
 - When an app requests token through WAM, Microsoft Entra ID issues an access token and, in some types of the requests, a refresh token. However, WAM only returns the access token to the app and secures the refresh token:
@@ -287,7 +287,7 @@ For an overview of how tokens are protected in general, refer to [Protecting tok
 
 # [Windows](#tab/windows-browsercookies)
 - In Windows 10 or newer, Microsoft Entra ID supports browser SSO in Microsoft Edge natively, in Google Chrome via native support or [extension](https://chromewebstore.google.com/detail/microsoft-single-sign-on/ppnbnpeolgkicgegkbkbjmhlideopiji) and in Mozilla Firefox v91+ via a browser setting.
-- When a user initiates a browser interaction, the browser (or the extension) invokes a [platform API](/en-us/windows/win32/api/proofofpossessioncookieinfo/nf-proofofpossessioncookieinfo-iproofofpossessioncookieinfomanager-getcookieinfoforuri). The extension calls this API via a native messaging host. The API ensures that the page is from one of the allowed domains. The browser sends full query string, which includes a nonce. The platform API creates a PRT and device header, which are signed with the TPM-protected keys. The PRT-header is signed by the session key, the device header by device key, thus it's difficult to tamper with. These headers are included in all requests for Microsoft Entra ID to validate the device it's originating from and the user. Once Microsoft Entra ID validates those headers, it issues a session cookie to the browser. This session cookie also contains the same session or device key used to sign the request. During subsequent requests, the session key is validated effectively binding the cookie to the device and preventing replays from elsewhere.
+- When a user initiates a browser interaction, the browser (or the extension) invokes a [platform API](https://learn.microsoft.com/en-us/windows/win32/api/proofofpossessioncookieinfo/nf-proofofpossessioncookieinfo-iproofofpossessioncookieinfomanager-getcookieinfoforuri). The extension calls this API via a native messaging host. The API ensures that the page is from one of the allowed domains. The browser sends full query string, which includes a nonce. The platform API creates a PRT and device header, which are signed with the TPM-protected keys. The PRT-header is signed by the session key, the device header by device key, thus it's difficult to tamper with. These headers are included in all requests for Microsoft Entra ID to validate the device it's originating from and the user. Once Microsoft Entra ID validates those headers, it issues a session cookie to the browser. This session cookie also contains the same session or device key used to sign the request. During subsequent requests, the session key is validated effectively binding the cookie to the device and preventing replays from elsewhere.
 
 # [iOS and Mac](#tab/iOS-browsercookies)
 Safari and Microsoft Edge with the SSO extension profile will have cookies protected by the PRT session key. Microsoft Edge requires user to be logged into the Microsoft Edge profile. Cookies aren't protected without the SSO extension profile.
@@ -340,7 +340,7 @@ Below are the detailed flows specific for the Windows operating system.
 
 ### PRT issuance during first sign in (Windows)
 
-![PRT issuance during first sign in detailed flow](media/concept-primary-refresh-token/prt-initial-sign-in.png)
+![PRT issuance during first sign in detailed flow](https://learn.microsoft.com/en-us/entra/identity/devices/media/concept-primary-refresh-token/prt-initial-sign-in.png)
 
 Note
 
@@ -361,7 +361,7 @@ In a Microsoft Entra hybrid joined Windows environment, the issuance of the PRT 
 
 ### PRT renewal in subsequent logons (Windows)
 
-![PRT renewal in subsequent logons](media/concept-primary-refresh-token/prt-renewal-subsequent-logons.png)
+![PRT renewal in subsequent logons](https://learn.microsoft.com/en-us/entra/identity/devices/media/concept-primary-refresh-token/prt-renewal-subsequent-logons.png)
 
 | Step | Description |
 | --- | --- |
@@ -379,7 +379,7 @@ A PRT can be renewed externally without the need of a VPN connection when `usern
 
 ### PRT usage during app token requests (Windows)
 
-![PRT usage during app token requests](media/concept-primary-refresh-token/prt-usage-app-token-requests.png)
+![PRT usage during app token requests](https://learn.microsoft.com/en-us/entra/identity/devices/media/concept-primary-refresh-token/prt-usage-app-token-requests.png)
 
 | Step | Description |
 | --- | --- |
@@ -391,7 +391,7 @@ A PRT can be renewed externally without the need of a VPN connection when `usern
 
 ### Browser SSO using PRT (Windows)
 
-![Browser SSO using PRT](media/concept-primary-refresh-token/browser-sso-using-prt.png)
+![Browser SSO using PRT](https://learn.microsoft.com/en-us/entra/identity/devices/media/concept-primary-refresh-token/browser-sso-using-prt.png)
 
 | Step | Description |
 | --- | --- |

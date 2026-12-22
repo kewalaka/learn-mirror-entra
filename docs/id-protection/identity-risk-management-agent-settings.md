@@ -43,7 +43,7 @@ The Identity Risk Management Agent is currently being deployed and in preview. T
 
 Once the agent is enabled, you can adjust a few settings. To review and adjust the settings:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **ID Protection** &gt; **Risky users**.
 3. With the **Agent view** selected, select the ellipses in the upper-right corner and then select **Settings**.
 4. On the agent page, select the **Settings** tab. The settings are organized into **Controls**, **Communications**, and **Memory**.
@@ -67,7 +67,7 @@ The following options are available:
 
 #### Permissions and role-based access
 
-The agent requires specific permissions to read risk detections, risk history, sign-in and audit logs, and user information. These permissions are granted through the [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) role.
+The agent requires specific permissions to read risk detections, risk history, sign-in and audit logs, and user information. These permissions are granted through the [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) role.
 
 #### Scope
 

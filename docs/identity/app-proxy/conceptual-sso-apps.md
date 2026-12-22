@@ -40,15 +40,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Provide single sign-on (SSO) to on-premises applications secured with Security Assertion Markup Language (SAML) authentication. Provide remote access to SAML-based SSO applications through application proxy. With SAML single sign-on, Microsoft Entra authenticates to the application using the user's Microsoft Entra account. Microsoft Entra ID communicates the sign-on information to the application through a connection protocol. You can also map users to specific application roles based on rules you define in your SAML claims. By enabling application proxy in addition to SAML SSO, your users have external access to the application and a seamless SSO experience.
 
-The applications must be able to consume SAML tokens issued by **Microsoft Entra ID**. This configuration doesn't apply to applications using an on-premises identity provider. For these scenarios, review [Resources for migrating applications to Microsoft Entra ID](../enterprise-apps/migration-resources).
+The applications must be able to consume SAML tokens issued by **Microsoft Entra ID**. This configuration doesn't apply to applications using an on-premises identity provider. For these scenarios, review [Resources for migrating applications to Microsoft Entra ID](../enterprise-apps/migration-resources.md).
 
-SAML SSO with application proxy also works with the SAML token encryption feature. For more info, see [Configure Microsoft Entra SAML token encryption](../enterprise-apps/howto-saml-token-encryption).
+SAML SSO with application proxy also works with the SAML token encryption feature. For more info, see [Configure Microsoft Entra SAML token encryption](../enterprise-apps/howto-saml-token-encryption.md).
 
 The protocol diagrams describe the single sign-on sequence for both a service provider-initiated (SP-initiated) flow and an identity provider-initiated (IdP-initiated) flow. Application proxy works with SAML SSO by caching the SAML request and response to and from the on-premises application.
 
-![Diagram shows interactions of Application, application proxy, Client, and Microsoft Entra ID for S P-Initiated single sign-on.](media/application-proxy-configure-single-sign-on-on-premises-apps/saml-sp-initiated-flow.png)
+![Diagram shows interactions of Application, application proxy, Client, and Microsoft Entra ID for S P-Initiated single sign-on.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-single-sign-on-on-premises-apps/saml-sp-initiated-flow.png)
 
-![Diagram shows interactions of Application, application proxy, Client, and Microsoft Entra ID for I d P-Initiated single sign-on.](media/application-proxy-configure-single-sign-on-on-premises-apps/saml-idp-initiated-flow.png)
+![Diagram shows interactions of Application, application proxy, Client, and Microsoft Entra ID for I d P-Initiated single sign-on.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-single-sign-on-on-premises-apps/saml-idp-initiated-flow.png)
 
 ## Create an application and set up SAML SSO
 
@@ -56,7 +56,7 @@ The protocol diagrams describe the single sign-on sequence for both a service pr
 2. Enter the display name for your new application. Select **Integrate any other application you don't find in the gallery**, then select **Create**.
 3. On the app's **Overview** page, select **Single sign-on**.
 4. Select **SAML** as the single sign-on method.
-5. First, set up SAML SSO to work while on the corporate network. See the basic SAML configuration section of [Configure SAML-based single sign-on](../../identity-platform/single-sign-on-saml-protocol) to configure SAML-based authentication for the application.
+5. First, set up SAML SSO to work while on the corporate network. See the basic SAML configuration section of [Configure SAML-based single sign-on](../../identity-platform/single-sign-on-saml-protocol.md) to configure SAML-based authentication for the application.
 6. Add at least one user to the application and make sure the test account has access to the application. While connected to the corporate network, use the test account to verify that single sign-on works for the application.
 
     Note
@@ -65,16 +65,16 @@ The protocol diagrams describe the single sign-on sequence for both a service pr
 
 ## Publish the on-premises application with application proxy
 
-Before you provide SSO for on-premises applications, enable application proxy and install a connector. For more information, see [how to prepare your on-premises environment, install and register a connector, and test the connector](application-proxy-add-on-premises-application). After you set up the connector, follow these steps to publish your new application with application proxy.
+Before you provide SSO for on-premises applications, enable application proxy and install a connector. For more information, see [how to prepare your on-premises environment, install and register a connector, and test the connector](application-proxy-add-on-premises-application.md). After you set up the connector, follow these steps to publish your new application with application proxy.
 
 1. With the application still open in the Microsoft Entra admin center, select **application proxy**. Provide the **Internal URL** for the application. If you're using a custom domain, you also need to upload the Transport Layer Security (TLS) certificate for your application.
 
     Note
 
-    As a best practice, use custom domains whenever possible for an optimized user experience. Learn more about [Working with custom domains in Microsoft Entra application proxy](how-to-configure-custom-domain).
+    As a best practice, use custom domains whenever possible for an optimized user experience. Learn more about [Working with custom domains in Microsoft Entra application proxy](how-to-configure-custom-domain.md).
 2. Select **Microsoft Entra ID** as the **Pre Authentication** method for your application.
 3. Copy the **External URL** for the application. You need this URL to complete the SAML configuration.
-4. Using the test account, try to open the application with the **External URL** to validate that application proxy is set up correctly. If there are issues, see [Troubleshoot application proxy problems and error messages](application-proxy-troubleshoot).
+4. Using the test account, try to open the application with the **External URL** to validate that application proxy is set up correctly. If there are issues, see [Troubleshoot application proxy problems and error messages](application-proxy-troubleshoot.md).
 
 ## Update the SAML configuration
 
@@ -88,7 +88,7 @@ Before you provide SSO for on-premises applications, enable application proxy an
 
     Note
 
-    If the back-end application expects the **Reply URL** to be the Internal URL, you need to either use [custom domains](how-to-configure-custom-domain) to have matching internal and external URLs or install the My Apps secure sign-in extension on users' devices. This extension will automatically redirect to the appropriate application proxy service. To install the extension, see [My Apps secure sign-in extension](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510#download-and-install-the-my-apps-secure-sign-in-extension).
+    If the back-end application expects the **Reply URL** to be the Internal URL, you need to either use [custom domains](how-to-configure-custom-domain.md) to have matching internal and external URLs or install the My Apps secure sign-in extension on users' devices. This extension will automatically redirect to the appropriate application proxy service. To install the extension, see [My Apps secure sign-in extension](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510#download-and-install-the-my-apps-secure-sign-in-extension).
 
 ## Test your app
 

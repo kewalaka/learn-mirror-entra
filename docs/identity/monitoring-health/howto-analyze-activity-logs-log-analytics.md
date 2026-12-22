@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Analyze activity logs using Log Analytics - Microsoft Entra ID
 
-After you [integrate Microsoft Entra activity logs with Azure Monitor logs](howto-integrate-activity-logs-with-azure-monitor-logs), you can use the power of Log Analytics and Azure Monitor logs to gain insights into your environment.
+After you [integrate Microsoft Entra activity logs with Azure Monitor logs](howto-integrate-activity-logs-with-azure-monitor-logs.md), you can use the power of Log Analytics and Azure Monitor logs to gain insights into your environment.
 
 - Compare your Microsoft Entra sign-in logs against security logs published by Microsoft Defender for Cloud.
 - Troubleshoot performance bottlenecks on your application’s sign-in page by correlating application performance data from Azure Application Insights.
@@ -53,13 +53,13 @@ To analyze activity logs with Log Analytics, you need:
 
 ### Log Analytics workspace
 
-You must create a [Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace). There are several factors that determine access to Log Analytics workspaces. You need the right roles for the workspace *and* the resources sending the data.
+You must create a [Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace). There are several factors that determine access to Log Analytics workspaces. You need the right roles for the workspace *and* the resources sending the data.
 
-For more information, see [Manage access to Log Analytics workspaces](/en-us/azure/azure-monitor/logs/manage-access).
+For more information, see [Manage access to Log Analytics workspaces](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/manage-access).
 
 ### Azure Monitor roles
 
-Azure Monitor provides [two built-in roles](/en-us/azure/azure-monitor/roles-permissions-security#monitoring-reader) for viewing monitoring data and editing monitoring settings. Azure role-based access control (RBAC) also provides two Log Analytics built-in roles that grant similar access.
+Azure Monitor provides [two built-in roles](https://learn.microsoft.com/en-us/azure/azure-monitor/roles-permissions-security#monitoring-reader) for viewing monitoring data and editing monitoring settings. Azure role-based access control (RBAC) also provides two Log Analytics built-in roles that grant similar access.
 
 - **View**:
 
@@ -70,9 +70,9 @@ Azure Monitor provides [two built-in roles](/en-us/azure/azure-monitor/roles-per
     - Monitoring Contributor
     - Log Analytics Contributor
 
-For more information on the Azure Monitor built-in roles, see [Roles, permissions, and security in Azure Monitor](/en-us/azure/azure-monitor/roles-permissions-security#monitoring-reader).
+For more information on the Azure Monitor built-in roles, see [Roles, permissions, and security in Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/roles-permissions-security#monitoring-reader).
 
-For more information on the Log Analytics roles, see [Azure built-in roles](/en-us/azure/role-based-access-control/built-in-roles#log-analytics-contributor)
+For more information on the Log Analytics roles, see [Azure built-in roles](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#log-analytics-contributor)
 
 ### Microsoft Entra roles
 
@@ -87,21 +87,21 @@ Read only access allows you to view Microsoft Entra ID log data inside a workboo
 
     - Security Administrator
 
-For more information on Microsoft Entra built-in roles, see [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference).
+For more information on Microsoft Entra built-in roles, see [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference.md).
 
 ## Access Log Analytics
 
-To view the Microsoft Entra ID Log Analytics, you must already be sending your activity logs from Microsoft Entra ID to a Log Analytics workspace. This process is covered in the [How to integrate activity logs with Azure Monitor](howto-integrate-activity-logs-with-azure-monitor-logs) article.
+To view the Microsoft Entra ID Log Analytics, you must already be sending your activity logs from Microsoft Entra ID to a Log Analytics workspace. This process is covered in the [How to integrate activity logs with Azure Monitor](howto-integrate-activity-logs-with-azure-monitor-logs.md) article.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Log Analytics**. A default search query runs.
 
-    ![Default query](media/howto-analyze-activity-logs-log-analytics/default-query.png)
+    ![Default query](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-analyze-activity-logs-log-analytics/default-query.png)
 3. Expand the **LogManagement** category to view the list of log related queries.
 4. Select or hover over the name of a query to view a description and other useful details.
 5. Expand a query from the list to view the schema.
 
-    ![Screenshot of the schema of a query.](media/howto-analyze-activity-logs-log-analytics/log-analytics-query-schema.png)
+    ![Screenshot of the schema of a query.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-analyze-activity-logs-log-analytics/log-analytics-query-schema.png)
 
 ## Query activity logs
 

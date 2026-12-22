@@ -44,21 +44,21 @@ Note
 
 To be run on demand, the workflow must be enabled.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **workflows**.
 3. On the workflow screen, select the specific workflow you want to run.
 
-    ![Screenshot of a list of Lifecycle Workflows workflows to run on-demand.](media/on-demand-workflow/on-demand-list.png)
+    ![Screenshot of a list of Lifecycle Workflows workflows to run on-demand.](https://learn.microsoft.com/en-us/entra/id-governance/media/on-demand-workflow/on-demand-list.png)
 4. Select **Run on demand**.
 5. On the **select users** tab, select **add users**.
 6. On the add users screen, select the users you want to run the on-demand workflow for.
 
-    ![Screenshot of add users for on-demand workflow.](media/on-demand-workflow/on-demand-add-users.png)
+    ![Screenshot of add users for on-demand workflow.](https://learn.microsoft.com/en-us/entra/id-governance/media/on-demand-workflow/on-demand-add-users.png)
 7. Select **Add**.
 8. Confirm your choices and select **Run workflow**.
 
-    ![Screenshot of a workflow being run on-demand.](media/on-demand-workflow/on-demand-run.png)
+    ![Screenshot of a workflow being run on-demand.](https://learn.microsoft.com/en-us/entra/id-governance/media/on-demand-workflow/on-demand-run.png)
 
 ## Run a workflow on-demand using Microsoft Graph
 
-To run a workflow on-demand using API via Microsoft Graph, see: [workflow: activate (run a workflow on-demand)](/en-us/graph/api/identitygovernance-workflow-activate).
+To run a workflow on-demand using API via Microsoft Graph, see: [workflow: activate (run a workflow on-demand)](https://learn.microsoft.com/en-us/graph/api/identitygovernance-workflow-activate).

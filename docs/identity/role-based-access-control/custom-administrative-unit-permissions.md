@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 You can use custom roles in Microsoft Entra ID to delegate administrative unit creation, property management, and membership management. This article describes the available permissions and how the membership update permission applies to restricted management administrative units.
 
-For information about how to create custom roles, see [Create a custom role in Microsoft Entra ID](custom-create).
+For information about how to create custom roles, see [Create a custom role in Microsoft Entra ID](custom-create.md).
 
 ## License requirements
 
@@ -87,4 +87,4 @@ Important
 
 The membership update permission doesn't, by itself, grant permission to modify the protected properties of member objects or assign roles at the restricted management administrative unit scope. It grants permission to change which objects are members of the administrative unit.
 
-For more information, see [Who can manage restricted management administrative units?](admin-units-restricted-management#who-can-manage-restricted-management-administrative-units).
+For more information, see [Who can manage restricted management administrative units?](admin-units-restricted-management.md#who-can-manage-restricted-management-administrative-units).

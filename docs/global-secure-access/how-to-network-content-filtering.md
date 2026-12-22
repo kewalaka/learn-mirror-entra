@@ -42,7 +42,7 @@ Microsoft Entra Global Secure Access content policies provide real-time control 
 
 ### High-level architecture
 
-[![Diagram showing the architecture of network content filtering with Global Secure Access and Microsoft Purview.](media/how-to-network-content-filtering/network-content-filtering-architecture.png)](media/how-to-network-content-filtering/network-content-filtering-architecture.png#lightbox)
+[![Diagram showing the architecture of network content filtering with Global Secure Access and Microsoft Purview.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-network-content-filtering/network-content-filtering-architecture.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-network-content-filtering/network-content-filtering-architecture.png#lightbox)
 
 This article explains how to create a content policy to filter internet traffic flowing through Global Secure Access.
 
@@ -70,22 +70,22 @@ Network content filtering supports the following key scenarios and outcomes for 
 To use the content policy feature, you need the following prerequisites:
 
 - A valid Microsoft Entra tenant.
-- Licensing for the product. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- Licensing for the product. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
     - A valid Microsoft Entra Internet Access license.
     - A valid Microsoft Purview license, required for **Scan with Purview** inspection.
     - You can use basic content filtering without a Purview license.
-- A user with the [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator) role in Microsoft Entra ID to configure Global Secure Access settings.
-- A [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) role to configure Conditional Access policies.
+- A user with the [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator) role in Microsoft Entra ID to configure Global Secure Access settings.
+- A [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) role to configure Conditional Access policies.
 - The Global Secure Access client requires a device (or virtual machine) that is either Microsoft Entra ID joined or Microsoft Entra ID Hybrid joined.
-- To use **web categories** as a content policy destination, you must also configure any [web content filtering policy](how-to-configure-web-content-filtering).
-- To prevent QUIC traffic from bypassing HTTP inspection, acquire and block it with cloud firewall. HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP; applications without fallback might lose connectivity. Known client issues can also cause QUIC failures on some platforms even when traffic is allowed, but don't rely on these failures to enforce inspection. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
+- To use **web categories** as a content policy destination, you must also configure any [web content filtering policy](how-to-configure-web-content-filtering.md).
+- To prevent QUIC traffic from bypassing HTTP inspection, acquire and block it with cloud firewall. HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP; applications without fallback might lose connectivity. Known client issues can also cause QUIC failures on some platforms even when traffic is allowed, but don't rely on these failures to enforce inspection. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients.md#control-quic-traffic-on-udp-port-443).
 
 ## Initial configuration
 
 To configure content policies, complete the following initial setup steps:
 
-1. [Enable the Internet Access traffic forwarding profile](how-to-manage-internet-access-profile#enable-the-internet-access-traffic-forwarding-profile) and ensure correct user assignments.
-2. [Configure the Transport Layer Security (TLS) inspection](how-to-transport-layer-security) policy.
+1. [Enable the Internet Access traffic forwarding profile](how-to-manage-internet-access-profile.md#enable-the-internet-access-traffic-forwarding-profile) and ensure correct user assignments.
+2. [Configure the Transport Layer Security (TLS) inspection](how-to-transport-layer-security.md) policy.
 3. Install and configure the Global Secure Access client:
     1. Install the Global Secure Access client on Windows or macOS. 
         Important
@@ -94,7 +94,7 @@ To configure content policies, complete the following initial setup steps:
     2. Select the **Global Secure Access** icon and select the Troubleshooting tab.
     3. Under **Advanced Diagnostics**, select **Run tool**.
     4. In the Global Secure Access Advanced Diagnostics window, select the **Forwarding Profile** tab.
-    5. Verify that **Internet Access** rules are present in the **Rules** section. This configuration might take up to 15 minutes to apply to clients after enabling the Internet Access traffic profile in the Microsoft Entra admin center. [![Screenshot of the Global Secure Access Advanced Diagnostics window on the Forwarding Profile tab, showing Internet Access rules in the Rules section.](media/how-to-network-content-filtering/internet-access-rules.png)](media/how-to-network-content-filtering/internet-access-rules.png#lightbox)
+    5. Verify that **Internet Access** rules are present in the **Rules** section. This configuration might take up to 15 minutes to apply to clients after enabling the Internet Access traffic profile in the Microsoft Entra admin center. [![Screenshot of the Global Secure Access Advanced Diagnostics window on the Forwarding Profile tab, showing Internet Access rules in the Rules section.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-network-content-filtering/internet-access-rules.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-network-content-filtering/internet-access-rules.png#lightbox)
 4. Confirm access to web applications you plan for content policies.
 
 ## Configure a content policy
@@ -107,29 +107,29 @@ To configure a content policy in Global Secure Access, complete the following st
 
 ### Create a content policy
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator).
-2. Browse to **Global Secure Access** &gt; **Secure** &gt; **Content policies**. [![Screenshot of the Content policies page in the Microsoft Entra admin center showing the Create policy button.](media/how-to-network-content-filtering/content-policies-create.png)](media/how-to-network-content-filtering/content-policies-create.png#lightbox)
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator).
+2. Browse to **Global Secure Access** &gt; **Secure** &gt; **Content policies**. [![Screenshot of the Content policies page in the Microsoft Entra admin center showing the Create policy button.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-network-content-filtering/content-policies-create.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-network-content-filtering/content-policies-create.png#lightbox)
 3. Select **+ Create Policy**. Pick the options that fit your needs.
 4. On the **Basics**tab:
     1. Enter the policy **Name**.
     2. Enter the policy **Description**.
-    3. Select **Next**. [![Screenshot of the Basics tab for a new content policy showing the Policy name and Description fields.](media/how-to-network-content-filtering/content-policy-basics-tab.png)](media/how-to-network-content-filtering/content-policy-basics-tab.png#lightbox)
+    3. Select **Next**. [![Screenshot of the Basics tab for a new content policy showing the Policy name and Description fields.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-network-content-filtering/content-policy-basics-tab.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-network-content-filtering/content-policy-basics-tab.png#lightbox)
 5. On the **Rules**tab:
     1. Add a new rule.
     2. Enter the **Rule name**, **Description**, **Priority**, and **Status** as appropriate.
     3. Select the appropriate option for the **Action**menu:
         - To configure a basic content filtering, select **Allow** or **Block**.
-        - To use data policies configured in Microsoft Purview, select **Scan with Purview**. [![Screenshot of the content rule screen with the Action menu expanded and the Scan with Purview option selected.](media/how-to-network-content-filtering/scan-with-purview.png)](media/how-to-network-content-filtering/scan-with-purview.png#lightbox)
+        - To use data policies configured in Microsoft Purview, select **Scan with Purview**. [![Screenshot of the content rule screen with the Action menu expanded and the Scan with Purview option selected.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-network-content-filtering/scan-with-purview.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-network-content-filtering/scan-with-purview.png#lightbox)
     4. For **Matching conditions**, select the appropriate **Activities** and **Content types**.
         - For basic **content filtering**, select the file content types to allow or block.
             - (Optional) You can choose text type as well, but exercise caution as you should not end up blocking HTML or JSON text type that blocks your web traffic.
-        - For **Scan with Purview**, select the file content types and text content types that you want Microsoft Purview to inspect. File content type selection is optional for text-only scenarios. [![Screenshot of the Add Content Rule page showing the Matching conditions section with Activities set to Upload, and the Content types dropdown expanded with PDF selected.](media/how-to-network-content-filtering/content-rule-content-types.png)](media/how-to-network-content-filtering/content-rule-content-types.png#lightbox)
+        - For **Scan with Purview**, select the file content types and text content types that you want Microsoft Purview to inspect. File content type selection is optional for text-only scenarios. [![Screenshot of the Add Content Rule page showing the Matching conditions section with Activities set to Upload, and the Content types dropdown expanded with PDF selected.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-network-content-filtering/content-rule-content-types.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-network-content-filtering/content-rule-content-types.png#lightbox)
     5. (Optional) Configure the **Session type** condition to scope the rule by traffic origin. Select **Agent** to match traffic classified as AI agent traffic. Traffic that is not classified as agent traffic is treated as **User** traffic. If not configured, the rule applies to all traffic.
     6. Select **+ Add destination**and configure the destinations.
         - For application-specific control, you can add the exact URLs and related FQDNs that the app uses. Use browser developer tools or network traffic analysis to identify the endpoints used during file upload, text submission, or other protected traffic.
-        - You can also select web categories as a destination. If you select web categories, you must also configure a [web content filtering policy](how-to-configure-web-content-filtering).
+        - You can also select web categories as a destination. If you select web categories, you must also configure a [web content filtering policy](how-to-configure-web-content-filtering.md).
 6. Select **Next**.
-7. On the **Review** tab, review your settings. [![Screenshot of the Review tab showing a summary of the content policy settings including policy name, description, and number of rules before creation.](media/how-to-network-content-filtering/content-policy-review-tab.png)](media/how-to-network-content-filtering/content-policy-review-tab.png#lightbox)
+7. On the **Review** tab, review your settings. [![Screenshot of the Review tab showing a summary of the content policy settings including policy name, description, and number of rules before creation.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-network-content-filtering/content-policy-review-tab.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-network-content-filtering/content-policy-review-tab.png#lightbox)
 8. Select **Create** to create the policy.
 
 Important
@@ -162,7 +162,7 @@ To enforce the Global Secure Access security profile, create a Conditional Acces
 8. Under **Session**, select **Use Global Secure Access Security Profile** and select the security profile you created.
 9. To create the policy, select **Create**.
 
-For more information, see [Create and link a Conditional Access policy](how-to-configure-web-content-filtering#create-and-link-conditional-access-policy).
+For more information, see [Create and link a Conditional Access policy](how-to-configure-web-content-filtering.md#create-and-link-conditional-access-policy).
 
 The content policy is successfully configured.
 
@@ -172,7 +172,7 @@ If you selected the **Scan with Purview** action in your content policy, you mus
 
 Note
 
-If you don't see **Data loss prevention** in Microsoft Purview, your account might not have the required permissions or your tenant might not have the required licensing. You need a role such as **DLP Compliance Management** or **Information Protection Admin**, and a Microsoft 365 E5/A5 subscription or a Microsoft Purview DLP add-on. For more information, see [Permissions in the Microsoft Purview portal](/en-us/purview/purview-permissions).
+If you don't see **Data loss prevention** in Microsoft Purview, your account might not have the required permissions or your tenant might not have the required licensing. You need a role such as **DLP Compliance Management** or **Information Protection Admin**, and a Microsoft 365 E5/A5 subscription or a Microsoft Purview DLP add-on. For more information, see [Permissions in the Microsoft Purview portal](https://learn.microsoft.com/en-us/purview/purview-permissions).
 
 ### Create a DLP policy for network data security
 
@@ -209,7 +209,7 @@ Note
 
 The actions you select in the Purview DLP rule should match the content types and activities you selected in the Global Secure Access content policy. For text inspection scenarios, include the applicable text actions in the Purview DLP rule.
 
-For a detailed walkthrough with example configurations, see [Use Network Data Security to help prevent sharing sensitive information with unmanaged AI](/en-us/purview/dlp-create-policy-ai-network-data-security).
+For a detailed walkthrough with example configurations, see [Use Network Data Security to help prevent sharing sensitive information with unmanaged AI](https://learn.microsoft.com/en-us/purview/dlp-create-policy-ai-network-data-security).
 
 ## Test the network content filtering with Purview
 
@@ -274,13 +274,13 @@ Web applications often use multiple URLs and FQDNs under the hood. Use browser d
 If you select **Scan with Purview** as the content policy action, you must also configure a corresponding Microsoft Purview DLP policy to inspect the file content and make the audit or block decision.
 
 1. Sign in to the [Microsoft Purview portal](https://purview.microsoft.com).
-2. Follow the steps in [Use Network Data Security to help prevent sharing sensitive information with unmanaged AI](/en-us/purview/dlp-create-policy-ai-network-data-security#steps-to-create-policy)to create a new DLP policy.
+2. Follow the steps in [Use Network Data Security to help prevent sharing sensitive information with unmanaged AI](https://learn.microsoft.com/en-us/purview/dlp-create-policy-ai-network-data-security#steps-to-create-policy)to create a new DLP policy.
     1. In the **Cloud apps** step, search for and add **ChatGPT**.
     2. Configure the DLP rule to detect the sensitive information types you want to block (for example, credit card numbers or Social Security numbers).
     3. Set the rule action to **Block**.
 3. Save and apply the policy.
 
-For more information about Purview DLP policies for network traffic, see [Learn about Microsoft Purview Network Data Security](/en-us/purview/dlp-network-data-security-learn).
+For more information about Purview DLP policies for network traffic, see [Learn about Microsoft Purview Network Data Security](https://learn.microsoft.com/en-us/purview/dlp-network-data-security-learn).
 
 Note
 
@@ -293,13 +293,13 @@ Global Secure Access forwards matching upload traffic to Microsoft Purview for c
 3. In ChatGPT, attempt to upload the test PDF file.
 4. Verify that the upload is blocked. ChatGPT displays an error message because Global Secure Access prevented the file transfer.
 5. To confirm the block, check the traffic logs in the Microsoft Entra admin center under **Global Secure Access** &gt; **Monitor** &gt; **Traffic logs**.
-6. If you use **Scan with Purview**, also review the matching alert or activity details in Microsoft Purview. For more information, see [Get started with the data loss prevention Alerts dashboard](/en-us/purview/dlp-alerts-dashboard-get-started) and [Get started with activity explorer](/en-us/purview/data-classification-activity-explorer).
+6. If you use **Scan with Purview**, also review the matching alert or activity details in Microsoft Purview. For more information, see [Get started with the data loss prevention Alerts dashboard](https://learn.microsoft.com/en-us/purview/dlp-alerts-dashboard-get-started) and [Get started with activity explorer](https://learn.microsoft.com/en-us/purview/data-classification-activity-explorer).
 
 ## Known limitations
 
 ### Known internet access limitations
 
-For more information, see [Current known limitations](/en-us/reference-current-known-limitations.md#internet-access-limitations)
+For more information, see [Current known limitations](https://learn.microsoft.com/en-us/reference-current-known-limitations.md#internet-access-limitations)
 
 ### Known GSA network content filtering limitations
 
@@ -323,7 +323,7 @@ For more information, see [Current known limitations](/en-us/reference-current-k
 
 To view traffic logs:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference.md#reports-reader).
 2. Select **Global Secure Access** &gt; **Monitor** &gt; **Traffic logs**.
 
 ### Review Microsoft Purview investigation data
@@ -331,8 +331,8 @@ To view traffic logs:
 If you use **Scan with Purview**, review the corresponding investigation data in Microsoft Purview:
 
 1. Sign in to the [Microsoft Purview portal](https://purview.microsoft.com).
-2. To review DLP alerts and their associated events, go to **Data loss prevention** &gt; **Alerts**. For more information, see [Get started with the data loss prevention Alerts dashboard](/en-us/purview/dlp-alerts-dashboard-get-started).
-3. To investigate matching activities, open **Activity explorer** and filter for **Network DLP activities** or the policy, user, or app you want to review. For more information, see [Get started with activity explorer](/en-us/purview/data-classification-activity-explorer).
+2. To review DLP alerts and their associated events, go to **Data loss prevention** &gt; **Alerts**. For more information, see [Get started with the data loss prevention Alerts dashboard](https://learn.microsoft.com/en-us/purview/dlp-alerts-dashboard-get-started).
+3. To investigate matching activities, open **Activity explorer** and filter for **Network DLP activities** or the policy, user, or app you want to review. For more information, see [Get started with activity explorer](https://learn.microsoft.com/en-us/purview/data-classification-activity-explorer).
 
 Note
 

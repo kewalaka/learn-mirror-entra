@@ -42,9 +42,9 @@ Important
 
 Microsoft recommends phishing-resistant authentication methods for improved security. Consider migrating users to one of the following methods:
 
-- [Passkeys (FIDO2)](concept-authentication-passkeys-fido2)
-- [Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/hello-overview)
-- [Certificate-based authentication](concept-certificate-based-authentication)
+- [Passkeys (FIDO2)](concept-authentication-passkeys-fido2.md)
+- [Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-overview)
+- [Certificate-based authentication](concept-certificate-based-authentication.md)
 
 SMS-based authentication is available to Microsoft apps integrated with the Microsoft identity platform (Microsoft Entra ID). The table lists some of the web and mobile apps that support SMS-based authentication. If you would like to add or validate any app, [contact us](https://feedback.azure.com/d365community/forum/22920db1-ad25-ec11-b6e6-000d3a4f0789).
 
@@ -81,8 +81,8 @@ Microsoft 365 desktop (Windows or Mac) apps and Microsoft 365 web apps (except M
 
 To make Non-Microsoft apps compatible with the SMS sign-in feature:
 
-- Integrate Non-Microsoft web apps with Microsoft Entra ID and use Microsoft Entra authentication. Use Security Assertion Markup Language [SAML](../enterprise-apps/add-application-portal-setup-sso) or OpenID Connect [OIDC](../enterprise-apps/add-application-portal-setup-oidc-sso) to integrate with Microsoft Entra SSO.
-- Integrate Non-Microsoft on-premises apps with Microsoft Entra ID using [Microsoft Entra application proxy](../app-proxy/application-proxy-add-on-premises-application)
-- Integrate Non-Microsoft client apps with [Microsoft identity platform](../../identity-platform/v2-overview)for authentication
-    - [Sample app iOS](../../identity-platform/tutorial-v2-ios)
-    - [Sample app Android](../../identity-platform/tutorial-v2-android)
+- Integrate Non-Microsoft web apps with Microsoft Entra ID and use Microsoft Entra authentication. Use Security Assertion Markup Language [SAML](../enterprise-apps/add-application-portal-setup-sso.md) or OpenID Connect [OIDC](../enterprise-apps/add-application-portal-setup-oidc-sso.md) to integrate with Microsoft Entra SSO.
+- Integrate Non-Microsoft on-premises apps with Microsoft Entra ID using [Microsoft Entra application proxy](../app-proxy/application-proxy-add-on-premises-application.md)
+- Integrate Non-Microsoft client apps with [Microsoft identity platform](../../identity-platform/v2-overview.md)for authentication
+    - [Sample app iOS](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-v2-ios)
+    - [Sample app Android](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-v2-android)

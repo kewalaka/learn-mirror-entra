@@ -32,7 +32,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Secure applications and APIs by validating claims - Microsoft identity platform
 
-Interacting with tokens is a core piece of building applications to authorize users. In accordance with the [Zero Trust principle](zero-trust-for-developers) for least privileged access, it's essential that applications validate the values of certain claims present in the access token when performing authorization.
+Interacting with tokens is a core piece of building applications to authorize users. In accordance with the [Zero Trust principle](zero-trust-for-developers.md) for least privileged access, it's essential that applications validate the values of certain claims present in the access token when performing authorization.
 
 Claims based authorization allows applications to ensure that the token contains the correct values for things such as the tenant, subject, and actor present in the token. That being said, claims based authorization can seem complex given the various methods to utilize and scenarios to keep track of. This article intends to simplify the claims based authorization process so that you can ensure your applications adhere to the most secure practices.
 
@@ -47,7 +47,7 @@ Note
 
 Access tokens are only validated in the web APIs for which they were acquired by a client. The client shouldn't validate access tokens.
 
-For more information about the claims mentioned in this article, see [Microsoft identity platform access tokens](access-tokens).
+For more information about the claims mentioned in this article, see [Microsoft identity platform access tokens](access-tokens.md).
 
 ## Validate the audience
 
@@ -56,7 +56,7 @@ The `aud` claim identifies the intended audience of the token. Before validating
 - For v2.0 tokens, the audience is the client ID of the web API. It's a GUID.
 - For v1.0 tokens, the audience is one of the appID URIs declared in the web API that validates the token. For example, `api://{ApplicationID}`, or a unique name starting with a domain name (if the domain name is associated with a tenant).
 
-For more information about the appID URI of an application, see [Application ID URI](security-best-practices-for-app-registration#application-id-uri-also-known-as-identifier-uri).
+For more information about the appID URI of an application, see [Application ID URI](security-best-practices-for-app-registration.md#application-id-uri-also-known-as-identifier-uri).
 
 ## Validate the tenant
 
@@ -74,7 +74,7 @@ Or,
 
 You can check that the subject belongs to an appropriate role or group with the `roles`, `scp`, `groups`, `wids` claims. For example, use the immutable claim values `tid` and `oid` as a combined key for application data and determining whether a user should be granted access.
 
-The `roles`, `groups` or `wids` claims can also be used to determine if the subject has authorization to perform an operation, although they aren't an exhaustive list of all of the ways a subject can be granted permissions. For example, an administrator may have permission to write to an API, but not a normal user, or the user may be in a group allowed to do some action. The `wid` claim represents the tenant-wide roles assigned to the user from the roles present in the Microsoft Entra built-in roles. For more information, see [Microsoft Entra built-in roles](../identity/role-based-access-control/permissions-reference).
+The `roles`, `groups` or `wids` claims can also be used to determine if the subject has authorization to perform an operation, although they aren't an exhaustive list of all of the ways a subject can be granted permissions. For example, an administrator may have permission to write to an API, but not a normal user, or the user may be in a group allowed to do some action. The `wid` claim represents the tenant-wide roles assigned to the user from the roles present in the Microsoft Entra built-in roles. For more information, see [Microsoft Entra built-in roles](../identity/role-based-access-control/permissions-reference.md).
 
 Warning
 
@@ -82,14 +82,14 @@ Never use claims like `email`, `preferred_username` or `unique_name` to store or
 
 ## Validate the actor
 
-A client application that's acting on behalf of a user (referred to as the *actor*), must also be authorized. Use the `scp` claim (scope) to validate that the application has permission to perform an operation. The permissions in `scp` should be limited to what the user actually needs and follows the principles of [least privilege](secure-least-privileged-access).
+A client application that's acting on behalf of a user (referred to as the *actor*), must also be authorized. Use the `scp` claim (scope) to validate that the application has permission to perform an operation. The permissions in `scp` should be limited to what the user actually needs and follows the principles of [least privilege](secure-least-privileged-access.md).
 
 However, there are occurrences where `scp` isn't present in the token. You should check for the absence of the `scp` claim for the following scenarios:
 
 - Daemon apps / app only permission
 - ID tokens
 
-For more information about scopes and permissions, see [Scopes and permissions in the Microsoft identity platform](scopes-oidc).
+For more information about scopes and permissions, see [Scopes and permissions in the Microsoft identity platform](scopes-oidc.md).
 
 Note
 

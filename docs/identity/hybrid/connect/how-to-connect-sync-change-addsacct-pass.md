@@ -45,7 +45,7 @@ The AD DS connector account refers to the user account used by Microsoft Entra C
 
 To update the Synchronization Service with the new password:
 
-1. Start the Synchronization Service Manager (START → Synchronization Service). ![Sync Service Manager](media/how-to-connect-sync-change-addsacct-pass/startmenu.png)
+1. Start the Synchronization Service Manager (START → Synchronization Service). ![Sync Service Manager](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-addsacct-pass/startmenu.png)
 2. Go to the **Connectors** tab.
 3. Select the **AD Connector** that corresponds to the AD DS connector account for which its password was changed.
 4. Under **Actions**, select **Properties**.

@@ -38,7 +38,7 @@ The purpose of this article is to walk you through how to configure the attribut
 
 ## Supported Multi-Geo locations
 
-For a list of all geos supported by Microsoft Entra Connect, see [Microsoft 365 Multi-Geo availability](/en-us/microsoft-365/enterprise/microsoft-365-multi-geo#microsoft-365-multi-geo-availability)
+For a list of all geos supported by Microsoft Entra Connect, see [Microsoft 365 Multi-Geo availability](https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-multi-geo#microsoft-365-multi-geo-availability)
 
 ## Enable synchronization of preferred data location
 
@@ -52,7 +52,7 @@ As of June 1, 2023, Multi-Geo is available for CSP partners to purchase, at a mi
 
 Multi-Geo is also available to customers with an active Enterprise Agreement. Please talk to your Microsoft representative for details.
 
-For a list of all geos supported by Microsoft Entra Connect see [Microsoft 365 Multi-Geo availability](/en-us/microsoft-365/enterprise/microsoft-365-multi-geo#microsoft-365-multi-geo-availability).
+For a list of all geos supported by Microsoft Entra Connect see [Microsoft 365 Multi-Geo availability](https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-multi-geo#microsoft-365-multi-geo-availability).
 
 ### Microsoft Entra Connect support for synchronization
 
@@ -65,7 +65,7 @@ By default, **preferredDataLocation** isn't enabled for synchronization. This fe
 
 Important
 
-Microsoft Entra ID allows the **preferredDataLocation** attribute on **cloud User objects** to be directly configured by using [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview). To configure this attribute on **synchronized User objects**, you must use Microsoft Entra Connect.
+Microsoft Entra ID allows the **preferredDataLocation** attribute on **cloud User objects** to be directly configured by using [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview). To configure this attribute on **synchronized User objects**, you must use Microsoft Entra Connect.
 
 Before enabling synchronization:
 
@@ -92,7 +92,7 @@ To avoid unintended changes being exported to Microsoft Entra ID, ensure that no
 3. Start the **Synchronization Service Manager** by going to **START** &gt; **Synchronization Service**.
 4. Select the **Operations** tab, and confirm there's no operation with the status *in progress*.
 
-![Screenshot of Synchronization Service Manager](media/how-to-connect-sync-feature-preferreddatalocation/preferreddatalocation-step1.png)
+![Screenshot of Synchronization Service Manager](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-feature-preferreddatalocation/preferreddatalocation-step1.png)
 
 ## Step 2: Refresh the schema for Active Directory
 
@@ -104,7 +104,7 @@ If you updated the Active Directory schema to 2019 and Connect was installed bef
 4. On the **Refresh Directory Schema** page, make sure all forests are selected, and select **Next**.
 5. When completed, close the wizard.
 
-![Screenshot of Refresh Directory Schema in the Connect wizard](media/how-to-connect-sync-feature-preferreddatalocation/preferreddatalocation-refreshschema.png)
+![Screenshot of Refresh Directory Schema in the Connect wizard](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-feature-preferreddatalocation/preferreddatalocation-refreshschema.png)
 
 ## Step 3: Add the source attribute to the on-premises Active Directory Connector schema
 
@@ -116,7 +116,7 @@ If you updated the Active Directory schema to 2019 and Connect was installed bef
 4. Make sure the source attribute you selected to use is checked in the attribute list. If you don't see your attribute, select the **Show All** check box.
 5. To save, select **OK**.
 
-![Screenshot that shows the Synchronization Service Manager and Properties dialog box with the &quot;Attributes&quot; list highlighted.](media/how-to-connect-sync-feature-preferreddatalocation/preferreddatalocation-step2.png)
+![Screenshot that shows the Synchronization Service Manager and Properties dialog box with the &quot;Attributes&quot; list highlighted.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-feature-preferreddatalocation/preferreddatalocation-step2.png)
 
 ## Step 4: Add **preferredDataLocation** to the Microsoft Entra Connector schema
 
@@ -128,7 +128,7 @@ If you updated the Active Directory schema to 2019 and Connect was installed bef
 4. Select the **preferredDataLocation** attribute in the list.
 5. To save, select **OK**.
 
-![Screenshot of Synchronization Service Manager and Properties dialog box](media/how-to-connect-sync-feature-preferreddatalocation/preferreddatalocation-step3.png)
+![Screenshot of Synchronization Service Manager and Properties dialog box](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-feature-preferreddatalocation/preferreddatalocation-step3.png)
 
 ## Step 5: Create an inbound synchronization rule
 
@@ -156,7 +156,7 @@ The inbound synchronization rule permits the attribute value to flow from the so
     | Direct | preferredDataLocation | Pick the source attribute | Unchecked | Update |
 7. To create the inbound rule, select **Add**.
 
-![Screenshot of Create inbound synchronization rule](media/how-to-connect-sync-feature-preferreddatalocation/preferreddatalocation-step4.png)
+![Screenshot of Create inbound synchronization rule](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-feature-preferreddatalocation/preferreddatalocation-step4.png)
 
 ## Step 6: Create an outbound synchronization rule
 
@@ -191,7 +191,7 @@ The outbound synchronization rule permits the attribute value to flow from the m
     | Direct | preferredDataLocation | preferredDataLocation | Unchecked | Update |
 7. Close **Add** to create the outbound rule.
 
-![Screenshot of Create outbound synchronization rule](media/how-to-connect-sync-feature-preferreddatalocation/preferreddatalocation-step5.png)
+![Screenshot of Create outbound synchronization rule](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-feature-preferreddatalocation/preferreddatalocation-step5.png)
 
 ## Step 7: Run full synchronization cycle
 
@@ -214,7 +214,7 @@ In general, full synchronization cycle is required. This is because you added ne
     3. Wait for the operation to complete.
 3. Verify the synchronization rule changes on an existing **User** object.
 
-    The source attribute from on-premises Active Directory, and **preferredDataLocation** from Microsoft Entra ID, is imported into each respective connector space. Before proceeding with the full synchronization step, do a preview on an existing **User** object in the on-premises Active Directory Connector space. The object you picked should have the source attribute populated. A successful preview with **preferredDataLocation** populated in the metaverse is a good indicator that you configured the synchronization rules correctly. For information about how to do a preview, see [Verify the change](how-to-connect-sync-change-the-configuration#verify-the-change).
+    The source attribute from on-premises Active Directory, and **preferredDataLocation** from Microsoft Entra ID, is imported into each respective connector space. Before proceeding with the full synchronization step, do a preview on an existing **User** object in the on-premises Active Directory Connector space. The object you picked should have the source attribute populated. A successful preview with **preferredDataLocation** populated in the metaverse is a good indicator that you configured the synchronization rules correctly. For information about how to do a preview, see [Verify the change](how-to-connect-sync-change-the-configuration.md#verify-the-change).
 4. Run **Full Synchronization** on the on-premises Active Directory Connector:
 
     1. Right-select the **on-premises Active Directory Connector**, and select **Run**.
@@ -247,6 +247,6 @@ Re-enable the built-in sync scheduler:
 
 It's now time to verify the configuration and enable it for your users.
 
-1. Add the geo to the selected attribute on a user. The list of available geos can be [found in this table](/en-us/microsoft-365/enterprise/microsoft-365-multi-geo).![Screenshot of AD attribute added to a user](media/how-to-connect-sync-feature-preferreddatalocation/preferreddatalocation-adattribute.png)
+1. Add the geo to the selected attribute on a user. The list of available geos can be [found in this table](https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-multi-geo).![Screenshot of AD attribute added to a user](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-feature-preferreddatalocation/preferreddatalocation-adattribute.png)
 2. Wait for the attribute to be synchronized to Microsoft Entra ID.
-3. Using Exchange Online PowerShell, verify that the mailbox region is set correctly.![Screenshot of Exchange Online PowerShell](media/how-to-connect-sync-feature-preferreddatalocation/preferreddatalocation-mailboxregion.png) Assuming your tenant is marked to use this feature, the mailbox is moved to the correct geo. This can be verified by looking at the server name where the mailbox is located.
+3. Using Exchange Online PowerShell, verify that the mailbox region is set correctly.![Screenshot of Exchange Online PowerShell](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-feature-preferreddatalocation/preferreddatalocation-mailboxregion.png) Assuming your tenant is marked to use this feature, the mailbox is moved to the correct geo. This can be verified by looking at the server name where the mailbox is located.

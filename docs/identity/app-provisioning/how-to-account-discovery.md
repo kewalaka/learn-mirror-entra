@@ -49,16 +49,16 @@ Important
 
 Group discovery, including group memberships, is currently in preview. This information relates to a prerelease product that might be substantially modified before release. Microsoft makes no warranties, expressed or implied, with respect to the information provided here.
 
-In addition to account discovery, Microsoft Entra can also discover the agent non-human identities in an application that have excessive privileges. For more information, see [Detection and remediation of overprivileged agent identities (Preview)](/en-us/entra/id-governance/dynamic-permissions-overview).
+In addition to account discovery, Microsoft Entra can also discover the agent non-human identities in an application that have excessive privileges. For more information, see [Detection and remediation of overprivileged agent identities (Preview)](../../id-governance/dynamic-permissions-overview.md).
 
 ## Prerequisites
 
 Before you can use account discovery, the following must be in place:
 
-- The [Microsoft Entra ID Governance](https://www.microsoft.com/security/business/identity-access/microsoft-entra-id-governance) add-on license or [Microsoft Entra Suite](https://www.microsoft.com/security/business/microsoft-entra-pricing). For details on feature availability by license, see [Microsoft Entra ID Governance licensing fundamentals](/en-us/entra/id-governance/licensing-fundamentals#features-by-license).
+- The [Microsoft Entra ID Governance](https://www.microsoft.com/security/business/identity-access/microsoft-entra-id-governance) add-on license or [Microsoft Entra Suite](https://www.microsoft.com/security/business/microsoft-entra-pricing). For details on feature availability by license, see [Microsoft Entra ID Governance licensing fundamentals](../../id-governance/licensing-fundamentals.md#features-by-license).
 - An enterprise application configured for provisioning with valid credentials and a successful test connection.
 - A **direct matching attribute mapping** configured between Microsoft Entra ID and the target application. Account discovery uses the first matching attribute to correlate users and groups between the two systems.
-- One of the following roles: [Application Administrator](../role-based-access-control/permissions-reference#application-administrator), [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator), or [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+- One of the following roles: [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator), [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator), or [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 
 ## Known limitations
 
@@ -77,7 +77,7 @@ The following connectors and provisioning scenarios support user discovery, but 
 
 To discover existing users and groups in a target application:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Identity** &gt; **Applications** &gt; **Enterprise applications**.
 3. Select the application you want to discover identities for.
 4. In the left navigation, select **Provisioning**.
@@ -124,7 +124,7 @@ You can view the number of members in each discovered group and review its membe
 
 ## Assign correlated users to your enterprise application and/or access packages
 
-After [discovering](how-to-account-discovery) users in your application, you can assign those users to the enterprise application or an access package. [Download](https://aka.ms/AssignCorrelatedUsersPowerShell) the `Assign-CorrelatedUsers.ps1` file and run it in PowerShell 7.x to assign users.
+After [discovering](how-to-account-discovery.md) users in your application, you can assign those users to the enterprise application or an access package. [Download](https://aka.ms/AssignCorrelatedUsersPowerShell) the `Assign-CorrelatedUsers.ps1` file and run it in PowerShell 7.x to assign users.
 
 ### Optional parameters
 
@@ -184,13 +184,13 @@ The rules file is a standard [CSV](https://aka.ms/AssignCorrelatedUsersCSV) with
 
 ## Integrate with Identity Governance
 
-Account discovery works alongside [Microsoft Entra ID Governance](/en-us/entra/id-governance/identity-governance-overview) to help you manage the full identity lifecycle. After you discover identities in your target applications, you can:
+Account discovery works alongside [Microsoft Entra ID Governance](../../id-governance/identity-governance-overview.md) to help you manage the full identity lifecycle. After you discover identities in your target applications, you can:
 
 - Assign existing users to your access packages to govern access going forward, run reviews on the access packages to certify access, and configure lifecycle workflows to automate lifecycle management.
-- Configure [entitlement management](/en-us/entra/id-governance/entitlement-management-overview) to govern who can request access to the application.
-- Set up [lifecycle workflows](/en-us/entra/id-governance/what-are-lifecycle-workflows) to automate provisioning and deprovisioning based on user lifecycle events.
+- Configure [entitlement management](../../id-governance/entitlement-management-overview.md) to govern who can request access to the application.
+- Set up [lifecycle workflows](../../id-governance/what-are-lifecycle-workflows.md) to automate provisioning and deprovisioning based on user lifecycle events.
 
-For more information about governing application access, see [Govern access for applications in your environment](/en-us/entra/id-governance/identity-governance-applications-prepare).
+For more information about governing application access, see [Govern access for applications in your environment](../../id-governance/identity-governance-applications-prepare.md).
 
 ## Retrieve results with Microsoft Graph
 
@@ -205,9 +205,9 @@ Use the Microsoft Graph beta API to:
 
 For API details, see the following resources:
 
-- [identityCorrelation resource type](/en-us/graph/api/resources/identitycorrelation?view=graph-rest-beta)
-- [List identity correlation reports](/en-us/graph/api/reportroot-list-correlations?view=graph-rest-beta)
-- [List correlated identities](/en-us/graph/api/identitycorrelation-list-identities?view=graph-rest-beta)
+- [identityCorrelation resource type](https://learn.microsoft.com/en-us/graph/api/resources/identitycorrelation?view=graph-rest-beta)
+- [List identity correlation reports](https://learn.microsoft.com/en-us/graph/api/reportroot-list-correlations?view=graph-rest-beta)
+- [List correlated identities](https://learn.microsoft.com/en-us/graph/api/identitycorrelation-list-identities?view=graph-rest-beta)
 
 Important
 

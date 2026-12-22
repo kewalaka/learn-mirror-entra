@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Zenya single sign-on (SSO) enabled subscription.
 
@@ -58,18 +58,18 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - Zenya supports **SP** initiated SSO.
-- Zenya supports [Automated user provisioning](zenya-provisioning-tutorial).
+- Zenya supports [Automated user provisioning](zenya-provisioning-tutorial.md).
 
 ## Add Zenya from the gallery
 
 To configure the integration of Zenya into Microsoft Entra ID, you need to add Zenya from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Zenya** in the search box.
 4. Select **Zenya** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Zenya
 
@@ -92,19 +92,19 @@ In this section, you retrieve information from Zenya to configure Microsoft Entr
 
     `https://<SUBDOMAIN>.zenya.work/saml2info``https://<SUBDOMAIN>.iprova.nl/saml2info``https://<SUBDOMAIN>.iprova.be/saml2info``https://<SUBDOMAIN>.iprova.eu/saml2info`
 
-    ![Screenshot of the Zenya SAML2 information page.](media/zenya-tutorial/information.png)
+    ![Screenshot of the Zenya SAML2 information page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zenya-tutorial/information.png)
 2. Leave the browser tab open while you proceed with the next steps in another browser tab.
 
 ## Configure Microsoft Entra SSO
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Zenya** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot of the page for editing the basic SAML configuration.](common/edit-urls.png)
+    ![Screenshot of the page for editing the basic SAML configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. Fill the **Sign-on URL** box with the value that's displayed behind the label **Sign-on URL** on the **Zenya SAML2 info** page. This page is still open in your other browser tab.
@@ -116,7 +116,7 @@ Follow these steps to enable Microsoft Entra SSO.
     d. Fill the **Logout-URL** box with the value that's displayed behind the label **Logout URL** on the **Zenya SAML2 info** page. This page is still open in your other browser tab.
 6. Zenya application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![Screenshot showing the list of default attributes.](common/default-attributes.png)
+    ![Screenshot showing the list of default attributes.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 7. In addition to above, Zenya application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute | Namespace |
@@ -124,13 +124,13 @@ Follow these steps to enable Microsoft Entra SSO.
     | `samaccountname` | `user.onpremisessamaccountname` | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims` |
 8. On the **Set up single sign-on with SAML** page, In the **SAML Signing Certificate** section, select copy button to copy **App Federation Metadata Url** and save it on your computer.
 
-    ![Screenshot showing SAML Signing Certificate information including a download link.](common/copy-metadataurl.png)
+    ![Screenshot showing SAML Signing Certificate information including a download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 
 ## Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -144,7 +144,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to Zenya.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Zenya**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment**dialog.
@@ -161,13 +161,13 @@ In this section, you enable B.Simon to use single sign-on by granting access to 
 5. Select **Edit**.
 6. Scroll down to **Access control**.
 
-    ![Screenshot showing Zenya Access control settings.](media/zenya-tutorial/access-control.png)
+    ![Screenshot showing Zenya Access control settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zenya-tutorial/access-control.png)
 7. Find the setting **Users are automatically logged on with their network accounts**, and change it to **Yes, authentication via SAML**. Additional options now appear.
 8. Select **Set up**.
 9. Select **Next**.
 10. Zenya asks if you want to download federation data from a URL or upload it from a file. Select the **From URL** option.
 
-    ![Screenshot showing page for entering the URL for downloading Microsoft Entra metadata](media/zenya-tutorial/metadata.png)
+    ![Screenshot showing page for entering the URL for downloading Microsoft Entra metadata](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zenya-tutorial/metadata.png)
 11. Paste the metadata URL you saved in the last step of the "Configure Microsoft Entra single sign-on" section.
 12. Select the arrow-shaped button to download the metadata from Microsoft Entra ID.
 13. When the download is complete, the confirmation message **Valid Federation Data file downloaded** appears.
@@ -192,7 +192,7 @@ In this section, you enable B.Simon to use single sign-on by granting access to 
 
 Note
 
-Zenya also supports automatic user provisioning, you can find more details [here](zenya-provisioning-tutorial) on how to configure automatic user provisioning.
+Zenya also supports automatic user provisioning, you can find more details [here](zenya-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 

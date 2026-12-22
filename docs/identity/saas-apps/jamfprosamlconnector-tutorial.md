@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A Jamf Pro subscription that's single sign-on (SSO) enabled.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Jamf Pro into Microsoft Entra ID, you need to add Jamf Pro from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, enter *Jamf Pro* in the search box.
 4. Select **Jamf Pro** from results panel, and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test SSO in Microsoft Entra ID for Jamf Pro
 
@@ -87,12 +87,12 @@ In this section, you configure and test Microsoft Entra SSO with Jamf Pro.
 
 In this section, you enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Jamf Pro** application integration page, find the **Manage** section and select **Single Sign-On**.
 3. On the **Select a Single Sign-On Method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit the Basic SAML Configuration page.](common/edit-urls.png)
+    ![Edit the Basic SAML Configuration page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you want to configure the application in **IdP-initiated** mode, enter the values for the following fields:
 
     a. In the **Identifier** text box, enter a URL that uses the following formula: `https://<subdomain>.jamfcloud.com/saml/metadata`
@@ -105,30 +105,30 @@ In this section, you enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual identifier, reply URL, and sign-on URL. You'll get the actual identifier value from the **Single Sign-On** section in Jamf Pro portal, which is explained later in the article. You can extract the actual subdomain value from the identifier value and use that subdomain information as your sign-on URL and reply URL. You can also refer to the formulas shown in the **Basic SAML Configuration** section.
 7. On the **Set up Single Sign-On with SAML** page, go to the **SAML Signing Certificate** section, select the **copy** button to copy **App Federation Metadata URL**, and then save it to your computer.
 
-    ![The SAML Signing Certificate download link](common/copy-metadataurl.png)
+    ![The SAML Signing Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure SSO in Jamf Pro
 
 1. To automate the configuration within Jamf Pro, install the **My Apps Secure Sign-in browser extension** by selecting **Install the extension**.
 
-    ![My Apps Secure Sign-in browser extension page](common/install-myappssecure-extension.png)
+    ![My Apps Secure Sign-in browser extension page](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/install-myappssecure-extension.png)
 2. After adding the extension to the browser, select **Set up Jamf Pro**. When the Jamf Pro application opens, provide the administrator credentials to sign in. The browser extension will automatically configure the application and automate steps 3 through 7.
 
-    ![Setup configuration page in Jamf Pro](common/setup-sso.png)
+    ![Setup configuration page in Jamf Pro](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/setup-sso.png)
 3. To set up Jamf Pro manually, open a new web browser window and sign in to your Jamf Pro company site as an administrator. Then, take the following steps.
 4. Select the **Settings icon** from the upper-right corner of the page.
 
-    ![Select the settings icon in Jamf Pro](media/jamfprosamlconnector-tutorial/configure1.png)
+    ![Select the settings icon in Jamf Pro](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jamfprosamlconnector-tutorial/configure1.png)
 5. Select **Single Sign-On**.
 
-    ![Select Single Sign-On in Jamf Pro](media/jamfprosamlconnector-tutorial/configure2.png)
+    ![Select Single Sign-On in Jamf Pro](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jamfprosamlconnector-tutorial/configure2.png)
 6. On the **Single Sign-On** page, take the following steps.
 
-    ![The Single Sign-On page in Jamf Pro](media/jamfprosamlconnector-tutorial/configure3.png)
+    ![The Single Sign-On page in Jamf Pro](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jamfprosamlconnector-tutorial/configure3.png)
 
     a. Select **Edit**.
 
@@ -147,7 +147,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     f. (Optional) Edit the token expiration value or select "Disable SAML token expiration".
 7. On the same page, scroll down to the **User Mapping** section. Then, take the following steps.
 
-    ![The User Mapping section of the Single Sign-On page in Jamf Pro.](media/jamfprosamlconnector-tutorial/tutorial-jamfprosamlconnector-single.png)
+    ![The User Mapping section of the Single Sign-On page in Jamf Pro.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jamfprosamlconnector-tutorial/tutorial-jamfprosamlconnector-single.png)
 
     a. Select the **NameID** option for **Identity Provider User Mapping**. By default, this option is set to **NameID**, but you can define a custom attribute.
 
@@ -168,19 +168,19 @@ To provision a user account, take the following steps:
 1. Sign in to your Jamf Pro company site as an administrator.
 2. Select the **Settings** icon in the upper-right corner of the page.
 
-    ![The settings icon in Jamf Pro](media/jamfprosamlconnector-tutorial/configure1.png)
+    ![The settings icon in Jamf Pro](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jamfprosamlconnector-tutorial/configure1.png)
 3. Select **Jamf Pro User Accounts & Groups**.
 
-    ![The Jamf Pro User Accounts &amp; Groups icon in Jamf Pro settings](media/jamfprosamlconnector-tutorial/user1.png)
+    ![The Jamf Pro User Accounts &amp; Groups icon in Jamf Pro settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jamfprosamlconnector-tutorial/user1.png)
 4. Select **New**.
 
-    ![Jamf Pro User Accounts &amp; Groups system settings page](media/jamfprosamlconnector-tutorial/user2.png)
+    ![Jamf Pro User Accounts &amp; Groups system settings page](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jamfprosamlconnector-tutorial/user2.png)
 5. Select **Create Standard Account**.
 
-    ![The Create Standard Account option in the Jamf Pro User Accounts &amp; Groups page](media/jamfprosamlconnector-tutorial/user3.png)
+    ![The Create Standard Account option in the Jamf Pro User Accounts &amp; Groups page](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jamfprosamlconnector-tutorial/user3.png)
 6. On the **New Account** dialog box, perform the following steps:
 
-    ![New account setup options in Jamf Pro system settings](media/jamfprosamlconnector-tutorial/user4.png)
+    ![New account setup options in Jamf Pro system settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jamfprosamlconnector-tutorial/user4.png)
 
     a. In the **USERNAME** field, enter `Britta Simon`, the full name of the test user.
 

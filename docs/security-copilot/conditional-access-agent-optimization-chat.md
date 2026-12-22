@@ -41,9 +41,9 @@ The Conditional Access Optimization Agent features a conversational interface th
 
 ## Prerequisites
 
-- You must have at least the [Microsoft Entra ID P1](../identity/conditional-access/overview#license-requirements) license.
-- You must have available [security compute units (SCU)](/en-us/copilot/security/manage-usage).
-- [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator), [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator), and [Global Administrator](../identity/role-based-access-control/permissions-reference#global-administrator) roles can use the chat capability.
+- You must have at least the [Microsoft Entra ID P1](../identity/conditional-access/overview.md#license-requirements) license.
+- You must have available [security compute units (SCU)](https://learn.microsoft.com/en-us/copilot/security/manage-usage).
+- [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator), [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator), and [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) roles can use the chat capability.
 
 ### Limitations
 
@@ -54,24 +54,24 @@ The Conditional Access Optimization Agent features a conversational interface th
 
 You can access the chat from the main Conditional Access Optimization Agent page or from any policy suggestion details page.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Conditional Access Optimization Agent**.
 
     - Select **Chat with agent** from the agent page to chat with the agent about all policy suggestions.
 
-    [![Screenshot of the Conditional Access optimization agent with the Chat with agent button highlighted.](media/conditional-access-agent-optimization-chat/agent-chat-button.png)](media/conditional-access-agent-optimization-chat/agent-chat-button.png#lightbox)
+    [![Screenshot of the Conditional Access optimization agent with the Chat with agent button highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-chat/agent-chat-button.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-chat/agent-chat-button.png#lightbox)
 
     - Or select **Review suggestion** for any policy suggestion then select **Chat with agent** to chat with the agent about that specific policy suggestion.
 
-    [![Screenshot of a policy suggestion details page with the Chat with agent button highlighted.](media/conditional-access-agent-optimization-chat/agent-chat-policy-suggestions.png)](media/conditional-access-agent-optimization-chat/agent-chat-policy-suggestions.png#lightbox)
+    [![Screenshot of a policy suggestion details page with the Chat with agent button highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-chat/agent-chat-policy-suggestions.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-chat/agent-chat-policy-suggestions.png#lightbox)
 
     - From any page in the Microsoft Entra admin center, select **Copilot chat** from the navigation menu then select the **Conditional Access Optimization Agent** for focused conversations. If you navigate away from the full-screen chat view, the chat moves to the side panel for continued interaction.
 
-    [![Screenshot of the Copilot chat interface with the Conditional Access Optimization Agent highlighted.](media/conditional-access-agent-optimization-chat/copilot-chat-conditional-access-agent.png)](media/conditional-access-agent-optimization-chat/copilot-chat-conditional-access-agent.png#lightbox)
+    [![Screenshot of the Copilot chat interface with the Conditional Access Optimization Agent highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-chat/copilot-chat-conditional-access-agent.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-chat/copilot-chat-conditional-access-agent.png#lightbox)
 3. Enter a prompt in the chat window using natural language from the supported scenarios in the What you can do with chat section. Quick-start prompts are provided to help you get started.
 4. Review the response and apply the recommended changes. For more information, see the Confirm changes in chat section. Every chat response provides the option to copy the response and provide feedback on the response.
 
-    [![Screenshot of the Conditional Access optimization agent chat with the options to confirm or cancel changes.](media/conditional-access-agent-optimization-chat/agent-chat-confirm-cancel.png)](media/conditional-access-agent-optimization-chat/agent-chat-confirm-cancel.png#lightbox)
+    [![Screenshot of the Conditional Access optimization agent chat with the options to confirm or cancel changes.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-chat/agent-chat-confirm-cancel.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-chat/agent-chat-confirm-cancel.png#lightbox)
 
 ## Confirm changes in chat
 
@@ -81,7 +81,7 @@ After getting more details and any necessary clarifications on the policy sugges
 
 To illustrate what happens when you confirm a change to an existing policy, let's take a closer look at the suggestion to add 21 users to an existing policy. In the chat, the agent was asked to exclude any breakglass accounts and it identified a breakglass account that matches.
 
-[![Screenshot of the chat with the confirm changes button highlighted.](media/conditional-access-agent-optimization-chat/agent-chat-confirm-buttons.png)](media/conditional-access-agent-optimization-chat/agent-chat-confirm-buttons.png#lightbox)
+[![Screenshot of the chat with the confirm changes button highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-chat/agent-chat-confirm-buttons.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-chat/agent-chat-confirm-buttons.png#lightbox)
 
 When you select **Confirm**, the agent makes changes *directly to the policy*. The original suggestion, however, was to add 21 users to the policy. Because we excluded an account from the policy update, this suggestion will continue to appear in the recent suggestions lists. Any future agent runs will likely identify any users that you exclude. If you don't want to make any changes to the policy, select **Cancel**.
 
@@ -95,7 +95,7 @@ You're prompted a second time to turn on the policy. If you select **Confirm** a
 
 With the Conditional Access Optimization Agent chat interface, you can use natural language to get more information on a policy suggestion or have the agent present the suggestions in a different order.
 
-[![Screenshot of the Conditional Access optimization agent with the Chat with agent button highlighted.](media/conditional-access-agent-optimization-chat/agent-chat-button.png)](media/conditional-access-agent-optimization-chat/agent-chat-button.png#lightbox)
+[![Screenshot of the Conditional Access optimization agent with the Chat with agent button highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-chat/agent-chat-button.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-chat/agent-chat-button.png#lightbox)
 
 ### Explain agent capabilities
 
@@ -108,7 +108,7 @@ Sample prompts:
 
 ### Prioritize suggestions
 
-With the chat capability, you can ask the agent to help you prioritize the suggestions. The agent compares the potential impact of the policy changes and provides a ranked list of suggestions based on [Zero Trust principles](/en-us/security/zero-trust/zero-trust-overview), so you don't have to review the full list and make that decision yourself.
+With the chat capability, you can ask the agent to help you prioritize the suggestions. The agent compares the potential impact of the policy changes and provides a ranked list of suggestions based on [Zero Trust principles](https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview), so you don't have to review the full list and make that decision yourself.
 
 Sample prompts:
 

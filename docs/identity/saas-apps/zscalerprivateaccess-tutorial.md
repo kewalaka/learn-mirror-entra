@@ -41,7 +41,7 @@ In this article, you learn how to integrate Zscaler Private Access (ZPA) with Mi
 - Enable your users to be automatically signed-in to Zscaler Private Access (ZPA) with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Zscaler Private Access (ZPA) is available in the following [national cloud deployments](/en-us/graph/deployments).
+Zscaler Private Access (ZPA) is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Zscaler Private Access (ZPA) single sign-on (SSO) enabled subscription.
 
@@ -68,7 +68,7 @@ This integration is also available to use from Microsoft Entra US Government Clo
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - Zscaler Private Access (ZPA) supports **SP** initiated SSO.
-- Zscaler Private Access (ZPA) supports [**Automated** user provisioning](zscaler-private-access-provisioning-tutorial).
+- Zscaler Private Access (ZPA) supports [**Automated** user provisioning](zscaler-private-access-provisioning-tutorial.md).
 
 Note
 
@@ -78,12 +78,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Zscaler Private Access (ZPA) into Microsoft Entra ID, you need to add Zscaler Private Access (ZPA) from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Zscaler Private Access (ZPA)** in the search box.
 4. Select **Zscaler Private Access (ZPA)** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Zscaler Private Access (ZPA)
 
@@ -102,12 +102,12 @@ To configure and test Microsoft Entra SSO with Zscaler Private Access (ZPA), per
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Zscaler Private Access (ZPA)** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** page, perform the following steps:
 
     1. In the **Identifier (Entity ID)** text box, type the URL: `https://samlsp.private.zscaler.com/auth/metadata`
@@ -118,33 +118,33 @@ Follow these steps to enable Microsoft Entra SSO.
     The **Sign on URL** value isn't real. Update the value with the actual Sign on URL. Contact [Zscaler Private Access (ZPA) Client support team](https://help.zscaler.com/zpa-submit-ticket) to get the value. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. On the **Set up Zscaler Private Access (ZPA)** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Zscaler Private Access (ZPA) SSO
 
 1. In a different web browser window, sign in to your Zscaler Private Access (ZPA) company site as an administrator
 2. From the left side of menu, select **Administration** and navigate to **AUTHENTICATION** section select **IdP Configuration**.
 
-    ![Zscaler Private Access Administrator administration](media/zscalerprivateaccess-tutorial/administration.png)
+    ![Zscaler Private Access Administrator administration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscalerprivateaccess-tutorial/administration.png)
 3. In the top right corner, select **Add IdP Configuration**.
 
-    ![Zscaler Private Access Administrator idp](media/zscalerprivateaccess-tutorial/metadata.png)
+    ![Zscaler Private Access Administrator idp](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscalerprivateaccess-tutorial/metadata.png)
 4. On the **Add IdP Configuration** page perform the following steps:
 
-    ![Zscaler Private Access Administrator select](media/zscalerprivateaccess-tutorial/select.png)
+    ![Zscaler Private Access Administrator select](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscalerprivateaccess-tutorial/select.png)
 
     a. Select **Select File** to upload the downloaded Metadata file from Microsoft Entra ID in the **IdP Metadata File Upload** field.
 
     b. It reads the **IdP metadata** from Microsoft Entra ID and populates all the fields information as shown below.
 
-    ![Zscaler Private Access Administrator config](media/zscalerprivateaccess-tutorial/configure.png)
+    ![Zscaler Private Access Administrator config](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscalerprivateaccess-tutorial/configure.png)
 
     c. Select your domain from **Domains** field.
 
@@ -154,7 +154,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
 In this section, you create a user called Britta Simon in Zscaler Private Access (ZPA). Please work with [Zscaler Private Access (ZPA) support team](https://help.zscaler.com/zpa-submit-ticket) to add the users in the Zscaler Private Access (ZPA) platform.
 
-Zscaler Private Access (ZPA) also supports automatic user provisioning, you can find more details [here](zscaler-private-access-provisioning-tutorial) on how to configure automatic user provisioning.
+Zscaler Private Access (ZPA) also supports automatic user provisioning, you can find more details [here](zscaler-private-access-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 

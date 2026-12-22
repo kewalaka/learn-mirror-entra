@@ -41,9 +41,9 @@ The sidecar doesn't provide the user interface for sign-in. Use MSAL in the upst
 
 ## Prerequisites
 
-- Completion of [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities), including the agent's registration and credential.
+- Completion of [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities.md), including the agent's registration and credential.
 - An upstream client that signs in a user and requests a token for the agent's exposed scope.
-- Completion of [Configure the delegated permission](aspnet-core-authenticate-users#configure-the-delegated-permission) and [Grant the upstream client access](aspnet-core-authenticate-users#grant-the-upstream-client-access). These registration and Microsoft Graph consent steps also apply to the sidecar; don't use the ASP.NET Core code from that article.
+- Completion of [Configure the delegated permission](aspnet-core-authenticate-users.md#configure-the-delegated-permission) and [Grant the upstream client access](aspnet-core-authenticate-users.md#grant-the-upstream-client-access). These registration and Microsoft Graph consent steps also apply to the sidecar; don't use the ASP.NET Core code from that article.
 
 ## Configure the audience
 
@@ -66,7 +66,7 @@ Set `AzureAd:ClientId` to the client ID recorded during setup, not a directory o
 }
 ```
 
-Use the same `AzureAd` section to configure the blueprint credential. For the complete container and credential setup, see [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities).
+Use the same `AzureAd` section to configure the blueprint credential. For the complete container and credential setup, see [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities.md).
 
 ## Validate the token
 

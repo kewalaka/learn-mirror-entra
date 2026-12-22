@@ -37,14 +37,14 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-[Custom security attributes](../../fundamentals/custom-security-attributes-overview) in Microsoft Entra ID, part of Microsoft Entra, are business-specific attributes (key-value pairs) that you can define and assign to Microsoft Entra objects. For example, you can assign custom security attribute to filter your employees or to help determine who gets access to resources. This article describes how to assign, update, list, or remove custom security attributes for Microsoft Entra ID.
+[Custom security attributes](../../fundamentals/custom-security-attributes-overview.md) in Microsoft Entra ID, part of Microsoft Entra, are business-specific attributes (key-value pairs) that you can define and assign to Microsoft Entra objects. For example, you can assign custom security attribute to filter your employees or to help determine who gets access to resources. This article describes how to assign, update, list, or remove custom security attributes for Microsoft Entra ID.
 
 ## Prerequisites
 
 To assign or remove custom security attributes for a user in your Microsoft Entra tenant, you need:
 
-- [Attribute Assignment Administrator](../role-based-access-control/permissions-reference#attribute-assignment-administrator)
-- Microsoft.Graph module when using [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation)
+- [Attribute Assignment Administrator](../role-based-access-control/permissions-reference.md#attribute-assignment-administrator)
+- Microsoft.Graph module when using [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation)
 - Connect to Microsoft Graph with the required scope:
 
     ```PowerShell
@@ -53,12 +53,12 @@ To assign or remove custom security attributes for a user in your Microsoft Entr
 
 Important
 
-By default, [Global Administrator](../role-based-access-control/permissions-reference#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
+By default, [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
 
 ## Assign custom security attributes to a user
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Attribute Assignment Administrator](../role-based-access-control/permissions-reference#attribute-assignment-administrator).
-2. Make sure that you have defined custom security attributes. For more information, see [Add or deactivate custom security attribute definitions in Microsoft Entra ID](../../fundamentals/custom-security-attributes-add).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Attribute Assignment Administrator](../role-based-access-control/permissions-reference.md#attribute-assignment-administrator).
+2. Make sure that you have defined custom security attributes. For more information, see [Add or deactivate custom security attribute definitions in Microsoft Entra ID](../../fundamentals/custom-security-attributes-add.md).
 3. Browse to **Identity** &gt; **Users** &gt; **All users**.
 4. Find and select the user you want to assign custom security attributes to.
 5. In the Manage section, select **Custom security attributes**.
@@ -71,12 +71,12 @@ By default, [Global Administrator](../role-based-access-control/permissions-refe
     - For predefined custom security attribute values, select a value from the **Assigned values** list.
     - For multi-valued custom security attributes, select **Add values** to open the **Attribute values** pane and add your values. When finished adding values, select **Done**.
 
-    [![Screenshot showing assigning a custom security attribute to a user.](media/users-custom-security-attributes/users-attributes-assign.png)](media/users-custom-security-attributes/users-attributes-assign.png#lightbox)
+    [![Screenshot showing assigning a custom security attribute to a user.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-custom-security-attributes/users-attributes-assign.png)](https://learn.microsoft.com/en-us/entra/identity/users/media/users-custom-security-attributes/users-attributes-assign.png#lightbox)
 10. When finished, select **Save** to assign the custom security attributes to the user.
 
 ## Update custom security attribute assignment values for a user
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Attribute Assignment Administrator](../role-based-access-control/permissions-reference#attribute-assignment-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Attribute Assignment Administrator](../role-based-access-control/permissions-reference.md#attribute-assignment-administrator).
 2. Browse to **Identity** &gt; **Users** &gt; **All users**.
 3. Find and select the user that has a custom security attribute assignment value you want to update.
 4. In the Manage section, select **Custom security attributes**.
@@ -90,7 +90,7 @@ By default, [Global Administrator](../role-based-access-control/permissions-refe
 
 You can filter the list of custom security attributes assigned to users on the All users page.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Attribute Assignment Reader](../role-based-access-control/permissions-reference#attribute-assignment-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Attribute Assignment Reader](../role-based-access-control/permissions-reference.md#attribute-assignment-reader).
 2. Browse to **Identity** &gt; **Users** &gt; **All users**.
 3. Select **Add filter** to open the Add filter pane.
 4. Select **Custom security attributes**.
@@ -98,12 +98,12 @@ You can filter the list of custom security attributes assigned to users on the A
 6. For **Operator**, you can select equals (**==**), not equals (**!=**), or **starts with**.
 7. For **Value**, enter or select a value.
 
-    [![Screenshot showing a custom security attribute filter for users.](media/users-custom-security-attributes/users-attributes-filter.png)](media/users-custom-security-attributes/users-attributes-filter.png#lightbox)
+    [![Screenshot showing a custom security attribute filter for users.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-custom-security-attributes/users-attributes-filter.png)](https://learn.microsoft.com/en-us/entra/identity/users/media/users-custom-security-attributes/users-attributes-filter.png#lightbox)
 8. To apply the filter, select **Apply**.
 
 ## Remove custom security attribute assignments from a user
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Attribute Assignment Administrator](../role-based-access-control/permissions-reference#attribute-assignment-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Attribute Assignment Administrator](../role-based-access-control/permissions-reference.md#attribute-assignment-administrator).
 2. Browse to **Identity** &gt; **Users** &gt; **All users**.
 3. Find and select the user that has the custom security attribute assignments you want to remove.
 4. In the Manage section, select **Custom security attributes**.
@@ -124,7 +124,7 @@ The following example assigns a custom security attribute with a string value to
 - Attribute value: `"2024-11-15"`
 
 # [PowerShell](#tab/ms-powershell)
-[Update-MgUser](/en-us/powershell/module/microsoft.graph.users/update-mguser)
+[Update-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/update-mguser)
 
 ```powershell
 $customSecurityAttributes = @{
@@ -137,7 +137,7 @@ Update-MgUser -UserId $userId -CustomSecurityAttributes $customSecurityAttribute
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Update user](/en-us/graph/api/user-update)
+[Update user](https://learn.microsoft.com/en-us/graph/api/user-update)
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/users/{id}
@@ -165,7 +165,7 @@ The following example assigns a custom security attribute with a multi-string va
 - Attribute value: `["Baker","Cascade"]`
 
 # [PowerShell](#tab/ms-powershell)
-[Update-MgUser](/en-us/powershell/module/microsoft.graph.users/update-mguser)
+[Update-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/update-mguser)
 
 ```powershell
 $customSecurityAttributes = @{
@@ -179,7 +179,7 @@ Update-MgUser -UserId $userId -CustomSecurityAttributes $customSecurityAttribute
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Update user](/en-us/graph/api/user-update)
+[Update user](https://learn.microsoft.com/en-us/graph/api/user-update)
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/users/{id}
@@ -208,7 +208,7 @@ The following example assigns a custom security attribute with an integer value 
 - Attribute value: `4`
 
 # [PowerShell](#tab/ms-powershell)
-[Update-MgUser](/en-us/powershell/module/microsoft.graph.users/update-mguser)
+[Update-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/update-mguser)
 
 ```powershell
 $customSecurityAttributes = @{
@@ -222,7 +222,7 @@ Update-MgUser -UserId $userId -CustomSecurityAttributes $customSecurityAttribute
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Update user](/en-us/graph/api/user-update)
+[Update user](https://learn.microsoft.com/en-us/graph/api/user-update)
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/users/{id}
@@ -251,7 +251,7 @@ The following example assigns a custom security attribute with a multi-integer v
 - Attribute value: `[1001,1003]`
 
 # [PowerShell](#tab/ms-powershell)
-[Update-MgUser](/en-us/powershell/module/microsoft.graph.users/update-mguser)
+[Update-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/update-mguser)
 
 ```powershell
 $customSecurityAttributes = @{
@@ -265,7 +265,7 @@ Update-MgUser -UserId $userId -CustomSecurityAttributes $customSecurityAttribute
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Update user](/en-us/graph/api/user-update)
+[Update user](https://learn.microsoft.com/en-us/graph/api/user-update)
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/users/{id}
@@ -294,7 +294,7 @@ The following example assigns a custom security attribute with a Boolean value t
 - Attribute value: `true`
 
 # [PowerShell](#tab/ms-powershell)
-[Update-MgUser](/en-us/powershell/module/microsoft.graph.users/update-mguser)
+[Update-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/update-mguser)
 
 ```powershell
 $customSecurityAttributes = @{
@@ -307,7 +307,7 @@ Update-MgUser -UserId $userId -CustomSecurityAttributes $customSecurityAttribute
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Update user](/en-us/graph/api/user-update)
+[Update user](https://learn.microsoft.com/en-us/graph/api/user-update)
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/users/{id}
@@ -335,7 +335,7 @@ The following example updates a custom security attribute assignment with an int
 - Attribute value: `8`
 
 # [PowerShell](#tab/ms-powershell)
-[Update-MgUser](/en-us/powershell/module/microsoft.graph.users/update-mguser)
+[Update-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/update-mguser)
 
 ```powershell
 $customSecurityAttributes = @{
@@ -349,7 +349,7 @@ Update-MgUser -UserId $userId -CustomSecurityAttributes $customSecurityAttribute
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Update user](/en-us/graph/api/user-update)
+[Update user](https://learn.microsoft.com/en-us/graph/api/user-update)
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/users/{id}
@@ -378,7 +378,7 @@ The following example updates a custom security attribute assignment with a Bool
 - Attribute value: `false`
 
 # [PowerShell](#tab/ms-powershell)
-[Update-MgUser](/en-us/powershell/module/microsoft.graph.users/update-mguser)
+[Update-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/update-mguser)
 
 ```powershell
 $customSecurityAttributes = @{
@@ -391,7 +391,7 @@ Update-MgUser -UserId $userId -CustomSecurityAttributes $customSecurityAttribute
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Update user](/en-us/graph/api/user-update)
+[Update user](https://learn.microsoft.com/en-us/graph/api/user-update)
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/users/{id}
@@ -419,7 +419,7 @@ The following example updates a custom security attribute assignment with a mult
 - Attribute value: `("Alpine","Baker")`
 
 # [PowerShell](#tab/ms-powershell)
-[Update-MgUser](/en-us/powershell/module/microsoft.graph.users/update-mguser)
+[Update-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/update-mguser)
 
 ```powershell
 $customSecurityAttributes = @{
@@ -433,7 +433,7 @@ Update-MgUser -UserId $userId -CustomSecurityAttributes $customSecurityAttribute
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Update user](/en-us/graph/api/user-update)
+[Update user](https://learn.microsoft.com/en-us/graph/api/user-update)
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/users/{id}
@@ -457,7 +457,7 @@ PATCH https://graph.microsoft.com/v1.0/users/{id}
 The following example gets the custom security attribute assignments for a user.
 
 # [PowerShell](#tab/ms-powershell)
-[Get-MgUser](/en-us/powershell/module/microsoft.graph.users/get-mguser)
+[Get-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/get-mguser)
 
 ```powershell
 $userAttributes = Get-MgUser -UserId $userId -Property "customSecurityAttributes"
@@ -494,7 +494,7 @@ EmployeeId  KX45897
 If there are no custom security attributes assigned to the user or if the calling principal doesn't have access, the response will be empty.
 
 # [Microsoft Graph](#tab/ms-graph)
-[Get user](/en-us/graph/api/user-get)
+[Get user](https://learn.microsoft.com/en-us/graph/api/user-get)
 
 ```http
 GET https://graph.microsoft.com/v1.0/users/{id}?$select=customSecurityAttributes
@@ -540,10 +540,10 @@ If there are no custom security attributes assigned to the user or if the callin
 
 ### List all users and any custom security attribute assignments
 
-The following example lists all users and any custom security attribute assignments. Because this example uses only `$select` (no `$filter`, `$search`, `$count`, or `$orderby`), advanced query parameters aren't required. The List examples later in this article that use `$filter` on `customSecurityAttributes` do require `ConsistencyLevel=eventual` and `$count=true`. For more information, see [Advanced query capabilities on directory objects](/en-us/graph/aad-advanced-queries).
+The following example lists all users and any custom security attribute assignments. Because this example uses only `$select` (no `$filter`, `$search`, `$count`, or `$orderby`), advanced query parameters aren't required. The List examples later in this article that use `$filter` on `customSecurityAttributes` do require `ConsistencyLevel=eventual` and `$count=true`. For more information, see [Advanced query capabilities on directory objects](https://learn.microsoft.com/en-us/graph/aad-advanced-queries).
 
 # [PowerShell](#tab/ms-powershell)
-[Get-MgUser](/en-us/powershell/module/microsoft.graph.users/get-mguser)
+[Get-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/get-mguser)
 
 ```powershell
 $userAttributes = Get-MgUser -All -Property "id,displayName,customSecurityAttributes"
@@ -575,13 +575,13 @@ Value : {[@odata.type, #microsoft.graph.customSecurityAttributeValue], [ProjectD
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[List users](/en-us/graph/api/user-list)
+[List users](https://learn.microsoft.com/en-us/graph/api/user-list)
 
 ```http
 GET https://graph.microsoft.com/v1.0/users?$select=id,displayName,customSecurityAttributes
 ```
 
-If your tenant has more users than fit in a single page, the response includes an `@odata.nextLink` property. Follow that link to retrieve the next page of results. For more information, see [Paging Microsoft Graph data in your app](/en-us/graph/paging).
+If your tenant has more users than fit in a single page, the response includes an `@odata.nextLink` property. Follow that link to retrieve the next page of results. For more information, see [Paging Microsoft Graph data in your app](https://learn.microsoft.com/en-us/graph/paging).
 
 ```http
 {
@@ -658,7 +658,7 @@ The following example lists all users with a custom security attribute assignmen
 - Filter: AppCountry eq 'Canada'
 
 # [PowerShell](#tab/ms-powershell)
-[Get-MgUser](/en-us/powershell/module/microsoft.graph.users/get-mguser)
+[Get-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/get-mguser)
 
 ```powershell
 $userAttributes = Get-MgUser -CountVariable CountVar -Property "id,displayName,customSecurityAttributes" -Filter "customSecurityAttributes/Marketing/AppCountry eq 'Canada'" -ConsistencyLevel eventual
@@ -685,7 +685,7 @@ Value : {[@odata.type, #microsoft.graph.customSecurityAttributeValue], [AppCount
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[List users](/en-us/graph/api/user-list)
+[List users](https://learn.microsoft.com/en-us/graph/api/user-list)
 
 ```http
 GET https://graph.microsoft.com/v1.0/users?$count=true&$select=id,displayName,customSecurityAttributes&$filter=customSecurityAttributes/Marketing/AppCountry eq 'Canada'
@@ -749,7 +749,7 @@ The following example lists all users with a custom security attribute assignmen
 - Filter: EmployeeId startsWith 'GS'
 
 # [PowerShell](#tab/ms-powershell)
-[Get-MgUser](/en-us/powershell/module/microsoft.graph.users/get-mguser)
+[Get-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/get-mguser)
 
 ```powershell
 $userAttributes = Get-MgUser -CountVariable CountVar -Property "id,displayName,customSecurityAttributes" -Filter "startsWith(customSecurityAttributes/Marketing/EmployeeId,'GS')" -ConsistencyLevel eventual
@@ -780,7 +780,7 @@ Value : {[@odata.type, #microsoft.graph.customSecurityAttributeValue], [Employee
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[List users](/en-us/graph/api/user-list)
+[List users](https://learn.microsoft.com/en-us/graph/api/user-list)
 
 ```http
 GET https://graph.microsoft.com/v1.0/users?$count=true&$select=id,displayName,customSecurityAttributes&$filter=startsWith(customSecurityAttributes/Marketing/EmployeeId,'GS')
@@ -858,7 +858,7 @@ The following example lists all users with a custom security attribute assignmen
 - Filter: AppCountry ne 'Canada'
 
 # [PowerShell](#tab/ms-powershell)
-[Get-MgUser](/en-us/powershell/module/microsoft.graph.users/get-mguser)
+[Get-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/get-mguser)
 
 ```powershell
 $userAttributes = Get-MgUser -CountVariable CountVar -Property "id,displayName,customSecurityAttributes" -Filter "customSecurityAttributes/Marketing/AppCountry ne 'Canada'" -ConsistencyLevel eventual
@@ -876,7 +876,7 @@ Id                                   DisplayName              CustomSecurityAttr
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[List users](/en-us/graph/api/user-list)
+[List users](https://learn.microsoft.com/en-us/graph/api/user-list)
 
 ```http
 GET https://graph.microsoft.com/v1.0/users?$count=true&$select=id,displayName,customSecurityAttributes&$filter=customSecurityAttributes/Marketing/AppCountry ne 'Canada'
@@ -971,7 +971,7 @@ The following example removes a single-valued custom security attribute assignme
 - Attribute value: `null`
 
 # [PowerShell](#tab/ms-powershell)
-[Invoke-MgGraphRequest](/en-us/powershell/microsoftgraph/authentication-commands#using-invoke-mggraphrequest)
+[Invoke-MgGraphRequest](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-invoke-mggraphrequest)
 
 ```powershell
 $params = @{
@@ -986,7 +986,7 @@ Invoke-MgGraphRequest -Method PATCH -Uri "https://graph.microsoft.com/v1.0/users
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Update user](/en-us/graph/api/user-update)
+[Update user](https://learn.microsoft.com/en-us/graph/api/user-update)
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/users/{id}
@@ -1013,7 +1013,7 @@ The following example removes a multi-valued custom security attribute assignmen
 - Attribute value: `[]`
 
 # [PowerShell](#tab/ms-powershell)
-[Update-MgUser](/en-us/powershell/module/microsoft.graph.users/update-mguser)
+[Update-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/update-mguser)
 
 ```powershell
 $customSecurityAttributes = @{
@@ -1026,7 +1026,7 @@ Update-MgUser -UserId $userId -CustomSecurityAttributes $customSecurityAttribute
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Update user](/en-us/graph/api/user-update)
+[Update user](https://learn.microsoft.com/en-us/graph/api/user-update)
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/users/{id}

@@ -42,26 +42,26 @@ Microsoft Entra application proxy is used to publish web apps. You can also use 
 
 To support native client applications, application proxy accepts Microsoft Entra ID-issued tokens that are sent in the header. The application proxy service does the authentication for the users. This solution doesn't use application tokens for authentication.
 
-![Diagram that shows the relationship between end users, Microsoft Entra ID, and published applications.](media/application-proxy-configure-native-client-application/richclientflow.png)
+![Diagram that shows the relationship between end users, Microsoft Entra ID, and published applications.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-native-client-application/richclientflow.png)
 
-To publish native applications, use the Microsoft Authentication Library, which takes care of authentication and supports many client environments. Application proxy fits into the [Desktop app that calls a web API on behalf of a signed-in user](../../identity-platform/authentication-flows-app-scenarios#desktop-app-that-calls-a-web-api-on-behalf-of-a-signed-in-user) scenario.
+To publish native applications, use the Microsoft Authentication Library, which takes care of authentication and supports many client environments. Application proxy fits into the [Desktop app that calls a web API on behalf of a signed-in user](../../identity-platform/authentication-flows-app-scenarios.md#desktop-app-that-calls-a-web-api-on-behalf-of-a-signed-in-user) scenario.
 
 This article walks you through the four steps to publish a native application with application proxy and the Microsoft Authentication Library (MSAL).
 
 ## Step 1: Publish your proxy application
 
-Publish your proxy application as you would any other application and assign users to access your application. For more information, see [Publish applications with application proxy](application-proxy-add-on-premises-application).
+Publish your proxy application as you would any other application and assign users to access your application. For more information, see [Publish applications with application proxy](application-proxy-add-on-premises-application.md).
 
 ## Step 2: Register your native application
 
 You now need to register your application in Microsoft Entra ID.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Select your username in the upper-right corner. Verify you're signed in to a directory that uses application proxy. If you need to change directories, select **Switch directory** and choose a directory that uses application proxy.
 3. Browse to **Entra ID** &gt; **App registrations**. The list of all app registrations appears.
 4. Select **New registration**. The **Register an application** page appears.
 
-    ![Screenshot that shows the app registration creation page in the Microsoft Entra admin center.](media/application-proxy-configure-native-client-application/create.png)
+    ![Screenshot that shows the app registration creation page in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-native-client-application/create.png)
 5. In the **Name** heading, specify a user-facing display name for your application.
 6. Under the **Supported account types** heading, select an access level using these guidelines.
 
@@ -71,7 +71,7 @@ You now need to register your application in Microsoft Entra ID.
 7. Under **Redirect URI**, select **Public client (mobile & desktop)**, and then type the redirect URI `https://login.microsoftonline.com/common/oauth2/nativeclient` for your application.
 8. Select and read the **Microsoft Platform Policies**, and then select **Register**. An overview page for the new application registration is created and displayed.
 
-For more detailed information about creating a new application registration, see [Integrating applications with Microsoft Entra ID](../../identity-platform/quickstart-register-app).
+For more detailed information about creating a new application registration, see [Integrating applications with Microsoft Entra ID](../../identity-platform/quickstart-register-app.md).
 
 ## Step 3: Grant access to your proxy application
 

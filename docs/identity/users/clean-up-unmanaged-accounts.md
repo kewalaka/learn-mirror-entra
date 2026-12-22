@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Prior to August 2022, Microsoft Entra B2B supported self-service sign-up for email-verified users. With this feature, users create Microsoft Entra accounts, when they verify email ownership. These accounts were created in unmanaged (or viral) tenants: users created accounts with an organization domain, not under IT team management. Access persists after users leave the organization.
 
-To learn more, see [What is self-service sign-up for Microsoft Entra ID?](directory-self-service-signup).
+To learn more, see [What is self-service sign-up for Microsoft Entra ID?](directory-self-service-signup.md).
 
 Note
 
@@ -55,13 +55,13 @@ Use the following guidance to remove unmanaged Microsoft Entra accounts from Mic
 
 After you run a tool, users with unmanaged Microsoft Entra accounts access the tenant, and re-redeem their invitations. However, Microsoft Entra ID prevents users from redeeming with an unmanaged Microsoft Entra account. They can redeem with another account type. Google Federation and SAML/WS-Federation aren't enabled by default. Therefore, users redeem with a Microsoft account (MSA) or email one-time password (OTP). MSA is recommended.
 
-For more information, see [Invitation redemption flow](../../external-id/redemption-experience#invitation-redemption-flow).
+For more information, see [Invitation redemption flow](../../external-id/redemption-experience.md#invitation-redemption-flow).
 
 ## Overtaken tenants and domains
 
 It's possible to convert some unmanaged tenants to managed tenants.
 
-For more information, see [Take over an unmanaged directory as administrator in Microsoft Entra ID](domains-admin-takeover).
+For more information, see [Take over an unmanaged directory as administrator in Microsoft Entra ID](domains-admin-takeover.md).
 
 Some overtaken domains might not be updated. For example, a missing DNS TXT record indicates an unmanaged state. Implications are:
 

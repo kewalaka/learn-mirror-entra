@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Introduction
 
-This tutorial describes how to configure [API-driven inbound user provisioning](inbound-provisioning-api-concepts).
+This tutorial describes how to configure [API-driven inbound user provisioning](inbound-provisioning-api-concepts.md).
 
 This feature is available only when you configure the following Enterprise Gallery apps:
 
@@ -48,8 +48,8 @@ This feature is available only when you configure the following Enterprise Galle
 
 To complete the steps in this tutorial, you need access to Microsoft Entra admin center with the following roles:
 
-- [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) (if you're configuring inbound user provisioning to Microsoft Entra ID) OR
-- [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) + [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator) (if you're configuring inbound user provisioning to on-premises Active Directory)
+- [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) (if you're configuring inbound user provisioning to Microsoft Entra ID) OR
+- [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) + [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) (if you're configuring inbound user provisioning to on-premises Active Directory)
 
 If you're configuring inbound user provisioning to on-premises Active Directory, you need access to a Windows Server where you can install the provisioning agent for connecting to your Active Directory domain controller.
 
@@ -57,21 +57,21 @@ If you're configuring inbound user provisioning to on-premises Active Directory,
 
 1. Log in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](https://go.microsoft.com/fwlink/?linkid=2247823).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
-3. Click on **New application** to create a new provisioning application. [![Screenshot of Microsoft Entra admin center.](media/inbound-provisioning-api-configure-app/provisioning-entra-admin-center.png)](media/inbound-provisioning-api-configure-app/provisioning-entra-admin-center.png#lightbox)
+3. Click on **New application** to create a new provisioning application. [![Screenshot of Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-configure-app/provisioning-entra-admin-center.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-configure-app/provisioning-entra-admin-center.png#lightbox)
 4. Enter **API-driven** in the search field, then select the application for your setup:
 
     - **API-driven provisioning to on-premises Active Directory**: Select this app if you're provisioning hybrid identities (identities that need both on-premises AD and Microsoft Entra account) from your system of record. Once these accounts are provisioned in on-premises AD, they are automatically synchronized to your Microsoft Entra tenant using Microsoft Entra Connect Sync or Microsoft Entra Connect cloud sync.
     - **API-driven provisioning to Microsoft Entra ID**: Select this app if you're provisioning cloud-only identities (identities that don't require on-premises AD accounts and only need Microsoft Entra account) from your system of record.
 
-    [![Screenshot of API-driven provisioning apps.](media/inbound-provisioning-api-configure-app/api-driven-inbound-provisioning-apps.png)](media/inbound-provisioning-api-configure-app/api-driven-inbound-provisioning-apps.png#lightbox)
+    [![Screenshot of API-driven provisioning apps.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-configure-app/api-driven-inbound-provisioning-apps.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-configure-app/api-driven-inbound-provisioning-apps.png#lightbox)
 5. In the **Name** field, rename the application to meet your naming requirements, then click **Create**.
 
-    [![Screenshot of create app.](media/inbound-provisioning-api-configure-app/provisioning-create-inbound-provisioning-app.png)](media/inbound-provisioning-api-configure-app/provisioning-create-inbound-provisioning-app.png#lightbox)
+    [![Screenshot of create app.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-configure-app/provisioning-create-inbound-provisioning-app.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-configure-app/provisioning-create-inbound-provisioning-app.png#lightbox)
 
     Note
 
     If you plan to ingest data from multiple sources, each with their own sync rules, you can create multiple apps and give each app a descriptive name, such as `Provision-Employees-From-CSV-to-AD` or `Provision-Contractors-From-SQL-to-AD`.
-6. Once the application creation is successful, go to the Provisioning blade and click on **Get started**. [![Screenshot of Get started button.](media/inbound-provisioning-api-configure-app/provisioning-overview-get-started.png)](media/inbound-provisioning-api-configure-app/provisioning-overview-get-started.png#lightbox)
+6. Once the application creation is successful, go to the Provisioning blade and click on **Get started**. [![Screenshot of Get started button.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-configure-app/provisioning-overview-get-started.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-configure-app/provisioning-overview-get-started.png#lightbox)
 7. Switch the Provisioning Mode from Manual to **Automatic**.
 
 Depending on the app you selected, use one of the following sections to complete your setup:
@@ -126,4 +126,4 @@ Depending on the app you selected, use one of the following sections to complete
     - **Edit provisioning** control button – Use this option to edit the job settings, attribute mappings and to customize the provisioning schema.
     - **Provision on demand** control button – This feature is not supported for API-driven inbound provisioning.
     - **Provisioning API Endpoint** URL text – Copy the HTTPS URL value shown and save it in a Notepad or OneNote for use later with the API client.
-3. Expand the **Statistics to date** &gt; **View technical information** panel and copy the **Provisioning API Endpoint** URL. Share this URL with your API developer after [granting access permission](inbound-provisioning-api-grant-access) to invoke the API.
+3. Expand the **Statistics to date** &gt; **View technical information** panel and copy the **Provisioning API Endpoint** URL. Share this URL with your API developer after [granting access permission](inbound-provisioning-api-grant-access.md) to invoke the API.

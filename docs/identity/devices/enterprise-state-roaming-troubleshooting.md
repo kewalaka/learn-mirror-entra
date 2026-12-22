@@ -38,19 +38,19 @@ This article provides information on how to troubleshoot and diagnose issues wit
 
 Note
 
-We recommend that you use the Azure Az PowerShell module to interact with Azure. See [Install Azure PowerShell](/en-us/powershell/azure/install-azure-powershell) to get started. To learn how to migrate to the Az PowerShell module, see [Migrate Azure PowerShell from AzureRM to Az](/en-us/powershell/azure/migrate-from-azurerm-to-az).
+We recommend that you use the Azure Az PowerShell module to interact with Azure. See [Install Azure PowerShell](https://learn.microsoft.com/en-us/powershell/azure/install-azure-powershell) to get started. To learn how to migrate to the Az PowerShell module, see [Migrate Azure PowerShell from AzureRM to Az](https://learn.microsoft.com/en-us/powershell/azure/migrate-from-azurerm-to-az).
 
 Note
 
-The article does not apply to the new Microsoft Edge Chromium-based browser released on January 15, 2020. For more information on the Sync behavior for the new Microsoft Edge, see the article [Microsoft Edge Sync](/en-us/deployedge/microsoft-edge-enterprise-sync).
+The article does not apply to the new Microsoft Edge Chromium-based browser released on January 15, 2020. For more information on the Sync behavior for the new Microsoft Edge, see the article [Microsoft Edge Sync](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-enterprise-sync).
 
 ## Preliminary steps for troubleshooting
 
 Before you start troubleshooting, verify that the user and device are configured properly, and that all the requirements of Enterprise State Roaming are met.
 
 1. Windows 10 or newer, with the latest updates, and a minimum Version 22H2 (OS Build 19045 or later) is installed on the device.
-2. The device is Microsoft Entra joined or Microsoft Entra hybrid joined. For more information, see [how to get a device under the control of Microsoft Entra ID](overview).
-3. Ensure that **Enterprise State Roaming** is enabled for the tenant in Microsoft Entra ID as described in [To enable Enterprise State Roaming](enterprise-state-roaming-enable). You can enable roaming for all users or for only a selected group of users.
+2. The device is Microsoft Entra joined or Microsoft Entra hybrid joined. For more information, see [how to get a device under the control of Microsoft Entra ID](overview.md).
+3. Ensure that **Enterprise State Roaming** is enabled for the tenant in Microsoft Entra ID as described in [To enable Enterprise State Roaming](enterprise-state-roaming-enable.md). You can enable roaming for all users or for only a selected group of users.
 4. The user is assigned a Microsoft Entra ID P1 or P2 license.
 5. The device must be restarted and the user must sign in again to access Enterprise State Roaming features.
 
@@ -61,7 +61,7 @@ This section gives suggestions on how to troubleshoot and diagnose problems rela
 ## Verify sync, and the "Sync your settings" settings page
 
 1. After joining your Windows 10 or newer PC to a domain that is configured to allow Enterprise State Roaming, sign on with your work account. Go to **Settings** &gt; **Accounts** &gt; **Sync Your Settings** and confirm that sync and the individual settings are on, and that the top of the settings page indicates that you're syncing with your work account. Confirm the same account is also used as your account in **Settings** &gt; **Accounts** &gt; **Your Info**.
-2. Verify that sync works across multiple machines by making some changes on the original machine, such as changing the "Country or Region" or using other supported settings see [Enterprise State Roaming settings catalog](/en-us/windows/configuration/windows-backup/catalog-esr). Watch the change propagate to the second machine within five minutes.
+2. Verify that sync works across multiple machines by making some changes on the original machine, such as changing the "Country or Region" or using other supported settings see [Enterprise State Roaming settings catalog](https://learn.microsoft.com/en-us/windows/configuration/windows-backup/catalog-esr). Watch the change propagate to the second machine within five minutes.
 
     - Locking and unlocking the screen (Win + L) can help trigger a sync.
     - You must be signing in with the same account on both PCs for sync to work – as Enterprise State Roaming is tied to the user account and not the machine account.

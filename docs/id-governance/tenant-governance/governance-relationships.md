@@ -89,7 +89,7 @@ The governing tenant can request renewal before expiration, and the governed ten
 
 A pending renewal doesn't pause expiration. If renewal isn't approved before the deadline, Tenant Governance terminates the relationship and removes its exclusive access. An expiration warning isn't a separate relationship status.
 
-For setup, notifications, cleanup behavior, and the add-on tenant exception, see [Manage relationship expiration and renewal](how-to-manage-relationship-expiration).
+For setup, notifications, cleanup behavior, and the add-on tenant exception, see [Manage relationship expiration and renewal](how-to-manage-relationship-expiration.md).
 
 ## Governance models
 
@@ -103,10 +103,10 @@ When you set up governance relationships between a pair of tenants, note these s
 
 For example, if A governs B and B governs C, A doesn't automatically gain access to C. To administer C, A needs its own direct relationship with C, approved by C. Each relationship has an independent policy snapshot and lifecycle.
 
-For a walkthrough, see [Set up multi-tier governance relationships](how-to-set-up-multi-tier-governance).
+For a walkthrough, see [Set up multi-tier governance relationships](how-to-set-up-multi-tier-governance.md).
 
 ## Switch between governed tenants (Preview)
 
 The **Governed tenants** view under **Entra ID** &gt; **Overview** &gt; **Manage tenants** helps users find and switch to tenants available through active relationships and qualifying delegated-role group membership. Switching uses existing access; it doesn't grant new permissions or create B2B guest accounts.
 
-For prerequisites and instructions, see [Switch between governed tenants](how-to-switch-governed-tenants).
+For prerequisites and instructions, see [Switch between governed tenants](how-to-switch-governed-tenants.md).

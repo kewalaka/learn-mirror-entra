@@ -41,7 +41,7 @@ This path supports app-only access. It doesn't authenticate users or perform an 
 
 ## Prerequisites
 
-- An [agent identity blueprint](create-blueprint) and [Agent ID](create-delete-agent-identities).
+- An [agent identity blueprint](create-blueprint.md) and [Agent ID](create-delete-agent-identities.md).
 - An AWS IAM role for the hosted workload.
 - Permission to enable AWS IAM Outbound Identity Federation and update the IAM role.
 - An application permission, app role, or resource role assigned to the Agent ID.
@@ -95,7 +95,7 @@ Add a federated credential to the agent identity blueprint:
 6. Enter `api://AzureADTokenExchange` as the audience.
 7. Add the credential.
 
-The issuer, subject, and audience must exactly match the `iss`, `sub`, and `aud` claims in the AWS token. Wildcards aren't supported. For more information, see [Add a federated credential to an agent identity blueprint](manage-agent-blueprint#add-a-federated-credential) and [AWS outbound token claims](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound_token_claims.html).
+The issuer, subject, and audience must exactly match the `iss`, `sub`, and `aud` claims in the AWS token. Wildcards aren't supported. For more information, see [Add a federated credential to an agent identity blueprint](manage-agent-blueprint.md#add-a-federated-credential) and [AWS outbound token claims](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound_token_claims.html).
 
 ## Grant access to the Agent ID
 
@@ -175,7 +175,7 @@ Don't log the AWS assertion, blueprint token, or resource token. Request a new A
 
 Verify that the resource call returns the API's expected successful response. If the AWS token request fails, check the workload role, regional STS endpoint, and outbound federation permission. If the Microsoft Entra exchange fails, check the blueprint's federated credential and the selected agent ID. If only the resource call fails, check the resource scope and the permissions assigned to the Agent ID; successful federation doesn't grant API access.
 
-For the Agent ID exchanges, see [Agent autonomous app OAuth flow](agent-autonomous-app-oauth-flow). For the AWS token API, see [GetWebIdentityToken](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetWebIdentityToken.html).
+For the Agent ID exchanges, see [Agent autonomous app OAuth flow](agent-autonomous-app-oauth-flow.md). For the AWS token API, see [GetWebIdentityToken](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetWebIdentityToken.html).
 
 ## Clean up test access
 

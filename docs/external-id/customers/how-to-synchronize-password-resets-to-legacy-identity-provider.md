@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Synchronize password resets to a legacy identity provider with OnPasswordUpdate (Preview) - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 During phased migration, many organizations run Microsoft Entra External ID and a legacy identity provider in parallel. In this state, users can reset their password in External ID but still need to sign in to apps that authenticate against the legacy system.
 
@@ -104,7 +104,7 @@ A completed password reset in External ID isn't rolled back if the downstream le
 
 Use the application that starts your customer sign-in and SSPR journey.
 
-1. Register a customer application if you don't already have one. For step-by-step registration guidance, see [Register an application](/en-us/entra/identity-platform/quickstart-register-app).
+1. Register a customer application if you don't already have one. For step-by-step registration guidance, see [Register an application](../../identity-platform/quickstart-register-app.md).
 2. Configure the app to use your customer sign-in and password-reset flow.
 3. Record:
 
@@ -119,11 +119,11 @@ Create or update a sign-up/sign-in flow for the application.
 2. Create a new sign-up/sign-in user flow, or open an existing one.
 3. Add the customer application from step 1.1 to this flow.
 
-For detailed user-flow setup, see [Create a sign-up and sign-in user flow](how-to-user-flow-sign-up-sign-in-customers) and [Add an application to the user flow](how-to-user-flow-add-application).
+For detailed user-flow setup, see [Create a sign-up and sign-in user flow](how-to-user-flow-sign-up-sign-in-customers.md) and [Add an application to the user flow](how-to-user-flow-add-application.md).
 
 ### 1.3 Enable SSPR in the flow
 
-Enable self-service password reset in that flow. For full setup requirements (including **Email with password** and tenant authentication method policy), see [Enable self-service password reset](how-to-enable-password-reset-customers).
+Enable self-service password reset in that flow. For full setup requirements (including **Email with password** and tenant authentication method policy), see [Enable self-service password reset](how-to-enable-password-reset-customers.md).
 
 ### 1.4 Create validation accounts
 
@@ -201,7 +201,7 @@ Before wiring custom extension:
 
 ### 3.4 Function template and implementation pattern
 
-This article doesn't include a full code template. Reuse the production-ready OPS function template structure from [Just-in-time password migration to Microsoft Entra External ID](how-to-migrate-passwords-just-in-time), then adapt it for the OnPasswordUpdate event:
+This article doesn't include a full code template. Reuse the production-ready OPS function template structure from [Just-in-time password migration to Microsoft Entra External ID](how-to-migrate-passwords-just-in-time.md), then adapt it for the OnPasswordUpdate event:
 
 - Parse `microsoft.graph.authenticationEvent.passwordUpdate` payloads.
 - Decrypt `encryptedPasswordContext` and read `username`, `user-password`, and `nonce`.
@@ -226,11 +226,11 @@ Export the public key and configure it on the extension app registration so Exte
 - Add the key in `keyCredentials` with `"usage": "Encrypt"`.
 - Set `tokenEncryptionKeyId` to the same `keyId`.
 
-For the exact Graph PATCH example, see [Configure encryption key](how-to-migrate-passwords-just-in-time#32-configure-encryption-key).
+For the exact Graph PATCH example, see [Configure encryption key](how-to-migrate-passwords-just-in-time.md#32-configure-encryption-key).
 
 ### 4.4 Protect Function App
 
-Require token-based access and restrict callers to expected principals/configuration for your environment. Follow [Protect your REST API](/en-us/entra/identity-platform/custom-extension-overview#protect-your-rest-api), and validate issuer, audience, and calling app claims (`appid`/`azp`) for your extension app.
+Require token-based access and restrict callers to expected principals/configuration for your environment. Follow [Protect your REST API](../../identity-platform/custom-extension-overview.md#protect-your-rest-api), and validate issuer, audience, and calling app claims (`appid`/`azp`) for your extension app.
 
 ## Stage 5: Create custom extension and listener
 

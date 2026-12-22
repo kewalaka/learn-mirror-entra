@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # AD FS sign-ins in Microsoft Entra ID with Connect Health - Microsoft Entra ID
 
-AD FS sign-ins can now be integrated into the Microsoft Entra sign-ins report by using Connect Health. The [Microsoft Entra sign-ins Report](../../monitoring-health/concept-sign-ins) report includes information about when users, applications, and managed resources sign in to Microsoft Entra ID and access resources.
+AD FS sign-ins can now be integrated into the Microsoft Entra sign-ins report by using Connect Health. The [Microsoft Entra sign-ins Report](../../monitoring-health/concept-sign-ins.md) report includes information about when users, applications, and managed resources sign in to Microsoft Entra ID and access resources.
 
 The Connect Health for AD FS agent correlates multiple Event IDs from AD FS, dependent on the server version, to provide information about the request and error details if the request fails. This information is correlated to the Microsoft Entra sign-in report schema and displayed in the Microsoft Entra sign-in report UX. Alongside the report, a new Log Analytics stream is available with the AD FS data and a new Azure Monitor Workbook template. The template can be used and modified for an in-depth analysis for scenarios such as AD FS account lockouts, bad password attempts, and spikes of unexpected sign-in attempts.
 
@@ -104,7 +104,7 @@ To access the updated Azure Monitor Workbook template, navigate to "Azure Monito
 
 ***What are the errors that I can see in the report?***
 
-For a full list of AD FS related errors that are populated in the sign-in report and descriptions, visit [Microsoft Entra Connect Health Alert Catalog](how-to-connect-health-alert-catalog#alerts-for-active-directory-federation-services)
+For a full list of AD FS related errors that are populated in the sign-in report and descriptions, visit [Microsoft Entra Connect Health Alert Catalog](how-to-connect-health-alert-catalog.md#alerts-for-active-directory-federation-services)
 
 ***I am seeing “00000000-0000-0000-0000-000000000000” in the “User” section of a sign-in. What does that mean?*** If the sign-in failed and the attempted UPN doesn't match an existing UPN, the “User”, “Username”, and “User ID” fields are “00000000-0000-0000-0000-000000000000” and the “Sign-in Identifier” populated with the attempted value the user entered. In these cases, the user attempting to sign-in doesn't exist.
 

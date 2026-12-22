@@ -41,7 +41,7 @@ To do an access review, you must first open the access review. Use the following
 
 1. You might receive an email from Microsoft that asks you to review access. Locate the email to open the access review. Here's an example of an email requesting a review of access:
 
-    ![Access review self-reviewer email](media/entitlement-management-access-reviews-review-access/self-review-reviewer-email.png)
+    ![Access review self-reviewer email](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-reviews-review-access/self-review-reviewer-email.png)
 2. Select the **Review access** link.
 3. You can also go directly to https://myaccess.microsoft.com to find your pending access reviews if you don't receive an email. (For US Government, use https://myaccess.microsoft.us instead.)
 4. Select **Access reviews** on the left navigation bar to see a list of pending access reviews assigned to you.

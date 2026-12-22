@@ -33,21 +33,21 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Introduction to Microsoft Global Secure Access Deployment Guide - Microsoft Entra
 
-[Microsoft Global Secure Access](../global-secure-access/overview-what-is-global-secure-access) is a key component of a successful [Secure Access Service Edge](https://www.microsoft.com/security/business/security-101/what-is-sase) (SASE) strategy. It features [Microsoft Entra Internet Access](../global-secure-access/concept-internet-access), [Microsoft Entra Private Access](../global-secure-access/concept-private-access), and [Microsoft Traffic](../global-secure-access/concept-microsoft-traffic-profile). It uses Microsoft's vast private wide area network and your investment in Conditional Access policies to help you to secure your corporate data at the network level.
+[Microsoft Global Secure Access](../global-secure-access/overview-what-is-global-secure-access.md) is a key component of a successful [Secure Access Service Edge](https://www.microsoft.com/security/business/security-101/what-is-sase) (SASE) strategy. It features [Microsoft Entra Internet Access](../global-secure-access/concept-internet-access.md), [Microsoft Entra Private Access](../global-secure-access/concept-private-access.md), and [Microsoft Traffic](../global-secure-access/concept-microsoft-traffic-profile.md). It uses Microsoft's vast private wide area network and your investment in Conditional Access policies to help you to secure your corporate data at the network level.
 
 Here are key Global Secure Access deployment scenarios:
 
-- Replace existing VPN solutions with a [Zero Trust Network Access](/en-us/security/zero-trust/deploy/networks) (ZTNA) approach that provides secure connectivity from endpoint to application.
+- Replace existing VPN solutions with a [Zero Trust Network Access](https://learn.microsoft.com/en-us/security/zero-trust/deploy/networks) (ZTNA) approach that provides secure connectivity from endpoint to application.
 - Secure and monitor Microsoft Traffic for on-site and remote employees.
 - Secure and monitor internet traffic for on-site and remote employees.
 
-This Deployment Guide helps you to plan and deploy Microsoft Global Secure Access. See [Global Secure Access licensing overview](../global-secure-access/overview-what-is-global-secure-access#licensing-overview) for licensing information. While most of the services are generally available (GA), some parts of the service are in public preview. ​See [425 Show: Plan and Implement your Global Secure Access deployment](https://youtu.be/px6dd9ZJ7R0) for a video walk through detailing deployment planning and implementation recommendations.
+This Deployment Guide helps you to plan and deploy Microsoft Global Secure Access. See [Global Secure Access licensing overview](../global-secure-access/overview-what-is-global-secure-access.md#licensing-overview) for licensing information. While most of the services are generally available (GA), some parts of the service are in public preview. ​See [425 Show: Plan and Implement your Global Secure Access deployment](https://youtu.be/px6dd9ZJ7R0) for a video walk through detailing deployment planning and implementation recommendations.
 
 ## Perform a Proof of Concept
 
-Perform a [Proof of Concept](gsa-poc-guidance-intro) (PoC) to ensure that the solution you choose provides the features and connectivity that you require.
+Perform a [Proof of Concept](gsa-poc-guidance-intro.md) (PoC) to ensure that the solution you choose provides the features and connectivity that you require.
 
-Depending on which capabilities you plan to deploy in a PoC for Microsoft Global Secure Access, you need up to seven hours. Ensure you have met the [licensing requirements](../global-secure-access/overview-what-is-global-secure-access#licensing-overview).
+Depending on which capabilities you plan to deploy in a PoC for Microsoft Global Secure Access, you need up to seven hours. Ensure you have met the [licensing requirements](../global-secure-access/overview-what-is-global-secure-access.md#licensing-overview).
 
 - Configure prerequisites: One hour
 - Configure initial product: 20 minutes
@@ -179,8 +179,8 @@ Define acceptable performance metrics to objectively test and ensure that your d
 
 - Is the network performance within your defined parameters?
 
-    - The [Global Secure Access dashboard](../global-secure-access/concept-traffic-dashboard) provides you with visualizations of network traffic that Microsoft Entra Private and Microsoft Entra Internet Access acquire. It compiles data from network configurations including devices, users, and tenants.
-    - Use [Network Monitoring in Azure Monitor logs](/en-us/azure/networking/network-monitoring-overview) to monitor and analyze network connectivity, ExpressRoute circuit health, and cloud network traffic.
+    - The [Global Secure Access dashboard](../global-secure-access/concept-traffic-dashboard.md) provides you with visualizations of network traffic that Microsoft Entra Private and Microsoft Entra Internet Access acquire. It compiles data from network configurations including devices, users, and tenants.
+    - Use [Network Monitoring in Azure Monitor logs](https://learn.microsoft.com/en-us/azure/networking/network-monitoring-overview) to monitor and analyze network connectivity, ExpressRoute circuit health, and cloud network traffic.
 - Did you notice latency increase during the pilot? Do you have app-specific latency requirements?
 - Is Single Sign On (SSO) to your key applications working correctly?
 - Consider running user satisfaction and user acceptance surveys.
@@ -189,8 +189,8 @@ Define acceptable performance metrics to objectively test and ensure that your d
 
 - Is the network performance within your defined parameters?
 
-    - The [Global Secure Access dashboard](../global-secure-access/concept-traffic-dashboard) provides you with visualizations of network traffic that Microsoft Entra Private and Microsoft Entra Internet Access acquire. It compiles data from network configurations including devices, users, and tenants.
-    - Use the [Microsoft 365 network assessment](/en-us/microsoft-365/enterprise/office-365-network-mac-perf-score) to distill an aggregate of network performance metrics into a snapshot of your enterprise network perimeter health.
+    - The [Global Secure Access dashboard](../global-secure-access/concept-traffic-dashboard.md) provides you with visualizations of network traffic that Microsoft Entra Private and Microsoft Entra Internet Access acquire. It compiles data from network configurations including devices, users, and tenants.
+    - Use the [Microsoft 365 network assessment](https://learn.microsoft.com/en-us/microsoft-365/enterprise/office-365-network-mac-perf-score) to distill an aggregate of network performance metrics into a snapshot of your enterprise network perimeter health.
     - Use the [Microsoft 365 network connectivity test](https://connectivity.office.com/) to measure the connectivity between your device and the internet, and from there to Microsoft's network.
 - Did you notice any latency increase during the pilot?
 - Consider running a user satisfaction survey.
@@ -200,7 +200,7 @@ Define acceptable performance metrics to objectively test and ensure that your d
 
 - Is the network performance within your defined parameters?
 
-    - Use [Network Monitoring in Azure Monitor logs](/en-us/azure/networking/network-monitoring-overview) to monitor network connectivity, the health of ExpressRoute circuits, and analyze network traffic in the cloud.
+    - Use [Network Monitoring in Azure Monitor logs](https://learn.microsoft.com/en-us/azure/networking/network-monitoring-overview) to monitor network connectivity, the health of ExpressRoute circuits, and analyze network traffic in the cloud.
     - Use [Speedtest by Ookla - The Global Broadband Speed Test](https://www.speedtest.net/).
     - Use [Internet Speed Test - Measure Network Performance | Cloudflare](https://speed.cloudflare.com/).
 - Does traffic blocking and filtering work as you expect?
@@ -219,7 +219,7 @@ As you work through your production deployment and actively increase the number 
 
 ### Obtain permissions
 
-Ensure that administrators who interact with [Global Secure Access](../global-secure-access/overview-what-is-global-secure-access) have the [correct roles assigned](../global-secure-access/reference-role-based-permissions#role-based-permissions).
+Ensure that administrators who interact with [Global Secure Access](../global-secure-access/overview-what-is-global-secure-access.md) have the [correct roles assigned](../global-secure-access/reference-role-based-permissions.md#role-based-permissions).
 
 ### Prepare your IT Support team
 
@@ -227,9 +227,9 @@ Determine how users get support when they have questions or connectivity issues.
 
 ### Perform a pilot deployment
 
-Given the users, devices, and applications in scope for your production deployment, start with a small, initial test group. Fine tune the process of communications, deployment, testing, and support for your phased roll-out. Before you begin, review and confirm you have all [prerequisites](../global-secure-access/quickstart-access-admin-center#prerequisites) in place.
+Given the users, devices, and applications in scope for your production deployment, start with a small, initial test group. Fine tune the process of communications, deployment, testing, and support for your phased roll-out. Before you begin, review and confirm you have all [prerequisites](../global-secure-access/quickstart-access-admin-center.md#prerequisites) in place.
 
-Ensure device registration in your tenant. Follow the guidelines in [Plan your Microsoft Entra device deployment](../identity/devices/plan-device-deployment). If your organization uses Intune, follow the guidelines in [Manage and secure devices in Intune](/en-us/mem/intune/fundamentals/manage-devices#use-your-existing-devices-and-use-new-devices).
+Ensure device registration in your tenant. Follow the guidelines in [Plan your Microsoft Entra device deployment](../identity/devices/plan-device-deployment.md). If your organization uses Intune, follow the guidelines in [Manage and secure devices in Intune](https://learn.microsoft.com/en-us/mem/intune/fundamentals/manage-devices#use-your-existing-devices-and-use-new-devices).
 
 ### Recommendations for optional requirements
 
@@ -237,11 +237,11 @@ The resources in the following table provide detailed planning and execution tas
 
 | Optional requirement | Resource |
 | --- | --- |
-| Secure access to your Microsoft Traffic. | [Microsoft traffic deployment plan](gsa-deployment-guide-microsoft-traffic) |
-| Replace your VPN with a Zero Trust solution to protect on-premises resources with the Private Access traffic profile. | [Microsoft Entra Private Access deployment plan](gsa-deployment-guide-private-access) |
-| Secure your internet traffic with the Microsoft Entra Internet Access traffic profile. | [Microsoft Entra Internet Access deployment plan](gsa-deployment-guide-internet-access) |
+| Secure access to your Microsoft Traffic. | [Microsoft traffic deployment plan](gsa-deployment-guide-microsoft-traffic.md) |
+| Replace your VPN with a Zero Trust solution to protect on-premises resources with the Private Access traffic profile. | [Microsoft Entra Private Access deployment plan](gsa-deployment-guide-private-access.md) |
+| Secure your internet traffic with the Microsoft Entra Internet Access traffic profile. | [Microsoft Entra Internet Access deployment plan](gsa-deployment-guide-internet-access.md) |
 
-Your pilot should encompass a few users (fewer than 20) that can test required in-scope devices and applications. After you identify pilot users, assign them to the traffic profiles either individually or as a group (recommended). Follow detailed guidance in [Assign users and groups to traffic forwarding profiles](../global-secure-access/how-to-manage-users-groups-assignment).
+Your pilot should encompass a few users (fewer than 20) that can test required in-scope devices and applications. After you identify pilot users, assign them to the traffic profiles either individually or as a group (recommended). Follow detailed guidance in [Assign users and groups to traffic forwarding profiles](../global-secure-access/how-to-manage-users-groups-assignment.md).
 
 Systematically work through each identified in-scope application. Ensure that users can connect as expected on in-scope devices. Observe and document performance success criteria metrics. Test communications plans and processes. Fine tune and iterate as necessary.
 
@@ -253,23 +253,23 @@ After you complete all plans and tests, deployment should be a repeatable proces
 
 For more information, see the relevant guidance:
 
-- [Microsoft Global Secure Access deployment guide for Microsoft Traffic](gsa-deployment-guide-microsoft-traffic)
-- [Microsoft Global Secure Access deployment guide for Microsoft Entra Internet Access](gsa-deployment-guide-internet-access)
-- [Microsoft Global Secure Access deployment guide for Microsoft Entra Private Access](gsa-deployment-guide-private-access)
+- [Microsoft Global Secure Access deployment guide for Microsoft Traffic](gsa-deployment-guide-microsoft-traffic.md)
+- [Microsoft Global Secure Access deployment guide for Microsoft Entra Internet Access](gsa-deployment-guide-internet-access.md)
+- [Microsoft Global Secure Access deployment guide for Microsoft Entra Private Access](gsa-deployment-guide-private-access.md)
 
 Repeat wave deployments until you cut over all users to Microsoft Global Secure Access. If you're using Microsoft Entra Private access, it disables Quick Access and forwards all traffic through Global Secure Access applications.
 
 ### Plan for emergency access
 
-When Global Secure Access is down, users can't access resources that the Global Secure Access-compliant network check secures. The `GsaBreakglassEnforcement`[script](../global-secure-access/scripts/powershell-break-glass) allows enterprise administrators to switch enabled compliant network Conditional Access policies to report-only mode. The script temporarily allows users to access those resources without Global Secure Access.
+When Global Secure Access is down, users can't access resources that the Global Secure Access-compliant network check secures. The `GsaBreakglassEnforcement`[script](../global-secure-access/scripts/powershell-break-glass.md) allows enterprise administrators to switch enabled compliant network Conditional Access policies to report-only mode. The script temporarily allows users to access those resources without Global Secure Access.
 
-After Global Secure Access is back, use the `GsaBreakglassRecovery`[script](../global-secure-access/scripts/powershell-break-glass-recovery) to turn on all affected policies.
+After Global Secure Access is back, use the `GsaBreakglassRecovery`[script](../global-secure-access/scripts/powershell-break-glass-recovery.md) to turn on all affected policies.
 
 ### Additional considerations
 
-- Follow guidance in [Assign users and groups to traffic forwarding profiles](../global-secure-access/how-to-manage-users-groups-assignment) to unassign users from the traffic profiles.
-- Follow guidance in [How to enable and manage Microsoft traffic](../global-secure-access/how-to-manage-microsoft-profile) to disable problematic traffic profiles.
-- Follow guidance in [How to configure Per-app Access using Global Secure Access applications](../global-secure-access/how-to-configure-per-app-access#assign-users-and-groups) to unassign Users and Groups from problematic app segments and their respective Conditional Access policies.
+- Follow guidance in [Assign users and groups to traffic forwarding profiles](../global-secure-access/how-to-manage-users-groups-assignment.md) to unassign users from the traffic profiles.
+- Follow guidance in [How to enable and manage Microsoft traffic](../global-secure-access/how-to-manage-microsoft-profile.md) to disable problematic traffic profiles.
+- Follow guidance in [How to configure Per-app Access using Global Secure Access applications](../global-secure-access/how-to-configure-per-app-access.md#assign-users-and-groups) to unassign Users and Groups from problematic app segments and their respective Conditional Access policies.
 
 ## Monitor and control your Global Secure Access project
 

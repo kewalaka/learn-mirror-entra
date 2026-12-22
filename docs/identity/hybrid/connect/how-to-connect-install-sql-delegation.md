@@ -45,7 +45,7 @@ To use this feature, you need to realize that there are several moving parts and
 
 | Role | Description |
 | --- | --- |
-| Domain or Forest AD administrator | Creates the domain level service account that is used by Microsoft Entra Connect to run the sync service. For more information on service accounts, see [Accounts and permissions](reference-connect-accounts-permissions). |
+| Domain or Forest AD administrator | Creates the domain level service account that is used by Microsoft Entra Connect to run the sync service. For more information on service accounts, see [Accounts and permissions](reference-connect-accounts-permissions.md). |
 | SQL administrator | Creates the ADSync database and grants login + dbo access to the Microsoft Entra Connect administrator and the service account created by the domain/forest admin. |
 | Microsoft Entra Connect administrator | Installs Microsoft Entra Connect and specifies the service account during custom installation. |
 
@@ -59,13 +59,13 @@ Although it is not required, it is **highly recommended** that the Latin1\_Gener
 
 1. Have the SQL Administrator create the ADSync database with a case insensitive collation sequence **(Latin1\_General\_CI\_AS)**. The recovery model, compatibility level, and containment type are updated to the correct values when Microsoft Entra Connect is installed. However, the SQL Administrator must set the collation sequence correctly. Otherwise, Microsoft Entra Connect blocks the installation. To recover the SA must delete and recreate the database.
 
-    ![Collation](media/how-to-connect-install-sql-delegation/sql4.png)
+    ![Collation](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-sql-delegation/sql4.png)
 2. Grant the Microsoft Entra Connect administrator and the domain service account the following permissions:
 
     - SQL sign-in
     - **database owner(dbo)** rights.
 
-    ![Permissions](media/how-to-connect-install-sql-delegation/sql3a.png)
+    ![Permissions](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-sql-delegation/sql3a.png)
 
     Note
 
@@ -76,4 +76,4 @@ Although it is not required, it is **highly recommended** that the Latin1\_Gener
 
 Once the database is provisioned, the Microsoft Entra Connect administrator can install and configure on-premises synchronization at their convenience.
 
-In case the SQL Administrator has restored ADSync database from a previous Microsoft Entra Connect backup, you need to install the new Microsoft Entra Connect server by using an existing database. For more information on installing Microsoft Entra Connect with an existing database, see [Install Microsoft Entra Connect using an existing ADSync database](how-to-connect-install-existing-database).
+In case the SQL Administrator has restored ADSync database from a previous Microsoft Entra Connect backup, you need to install the new Microsoft Entra Connect server by using an existing database. For more information on installing Microsoft Entra Connect with an existing database, see [Install Microsoft Entra Connect using an existing ADSync database](how-to-connect-install-existing-database.md).

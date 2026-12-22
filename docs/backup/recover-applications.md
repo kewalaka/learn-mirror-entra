@@ -39,17 +39,17 @@ Backups are created automatically once per day. Restore points for applications 
 
 ## Prerequisites
 
-The tenant must meet the [Backup and Recovery prerequisites](overview#prerequisites), including **Microsoft Entra ID P1 or P2** licenses. To recover application objects and service principals, you need the **Microsoft Entra Backup Administrator** role.
+The tenant must meet the [Backup and Recovery prerequisites](overview.md#prerequisites), including **Microsoft Entra ID P1 or P2** licenses. To recover application objects and service principals, you need the **Microsoft Entra Backup Administrator** role.
 
 ## Prepare for recovery
 
-As part of your disaster recovery plan for applications, review your current processes for managing application secrets and secret rotation. Using best practices for managing application secrets eases recovery from accidental or malicious edits. This article assumes you're using Azure Key Vault or another secure solution for managing your application secrets. For more information, see [Best practices for protecting secrets](/en-us/azure/security/fundamentals/secrets-best-practices).
+As part of your disaster recovery plan for applications, review your current processes for managing application secrets and secret rotation. Using best practices for managing application secrets eases recovery from accidental or malicious edits. This article assumes you're using Azure Key Vault or another secure solution for managing your application secrets. For more information, see [Best practices for protecting secrets](https://learn.microsoft.com/en-us/azure/security/fundamentals/secrets-best-practices).
 
 Some properties on applications beyond application secrets aren't included in Backup and Recovery. Review the Appendix for properties that might need to be saved and manually reapplied to fully recover an application from accidental edits.
 
 If your application is hard-deleted, you can't recover it using Backup and Recovery, and you need to recreate it. An application is hard-deleted after being in the soft-deleted state for 30 days, or when the hard-delete API is called directly.
 
-Limit the ability to hard-delete objects to only highly privileged admins by using a [protected action](/en-us/entra/identity/role-based-access-control/protected-actions-overview#deletion-of-directory-objects), to prevent the early deletion of an application. Maintain a record of all registered applications and any customized settings in case you need to recreate the application. For more information about application deletion, see [Deletion and recovery of applications FAQ](/en-us/entra/identity/enterprise-apps/delete-recover-faq).
+Limit the ability to hard-delete objects to only highly privileged admins by using a [protected action](../identity/role-based-access-control/protected-actions-overview.md#deletion-of-directory-objects), to prevent the early deletion of an application. Maintain a record of all registered applications and any customized settings in case you need to recreate the application. For more information about application deletion, see [Deletion and recovery of applications FAQ](../identity/enterprise-apps/delete-recover-faq.md).
 
 Document and validate the recovery steps needed for your application, service principals, and application secrets. Use a nonproduction environment or test application to ensure you understand the processes needed to restore the application and its secrets after an edit or soft-deletion.
 
@@ -78,14 +78,14 @@ If your team uses Azure Key Vault, validate your secrets are functioning correct
 3. Find the Key Vault that you configured with this application.
 4. Browse to **Secrets** and select the secret to see the current version.
 
-    [![Screenshot of the Azure Key Vault Secrets page showing a secret with Enabled status.](media/recover-applications/key-vault-secrets-list.png)](media/recover-applications/key-vault-secrets-list.png#lightbox)
+    [![Screenshot of the Azure Key Vault Secrets page showing a secret with Enabled status.](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/key-vault-secrets-list.png)](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/key-vault-secrets-list.png#lightbox)
 
-    [![Screenshot of the Key Vault secret versions page with the current version enabled and an older version disabled.](media/recover-applications/key-vault-secret-versions.png)](media/recover-applications/key-vault-secret-versions.png#lightbox)
+    [![Screenshot of the Key Vault secret versions page with the current version enabled and an older version disabled.](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/key-vault-secret-versions.png)](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/key-vault-secret-versions.png#lightbox)
 5. Select **Show Secret Value** and compare the first three characters of the secret with the secret value configured in your application registration in the Microsoft Entra admin center. If they match, your secrets were unaltered and continue to function as expected.
 
-    [![Screenshot of the Key Vault secret version detail page with the secret value revealed for comparison.](media/recover-applications/key-vault-secret-value-comparison.png)](media/recover-applications/key-vault-secret-value-comparison.png#lightbox)
+    [![Screenshot of the Key Vault secret version detail page with the secret value revealed for comparison.](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/key-vault-secret-value-comparison.png)](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/key-vault-secret-value-comparison.png#lightbox)
 
-    [![Screenshot of the Certificates and secrets page showing the secret value for comparison with Key Vault.](media/recover-applications/entra-app-certificates-secrets.png)](media/recover-applications/entra-app-certificates-secrets.png#lightbox)
+    [![Screenshot of the Certificates and secrets page showing the secret value for comparison with Key Vault.](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/entra-app-certificates-secrets.png)](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/entra-app-certificates-secrets.png#lightbox)
 
 Note
 
@@ -113,10 +113,10 @@ If your team uses Azure Key Vault, you can roll the secrets using these steps.
 2. Go to your application in **Application registrations**.
 3. Go to **Certificates & secrets** to create a new secret.
 
-    [![Screenshot of the Add a client secret panel with description and expiration fields.](media/recover-applications/entra-app-add-client-secret.png)](media/recover-applications/entra-app-add-client-secret.png#lightbox)
+    [![Screenshot of the Add a client secret panel with description and expiration fields.](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/entra-app-add-client-secret.png)](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/entra-app-add-client-secret.png#lightbox)
 4. Copy the value of the secret to create a new version of the secret in Azure Key Vault.
 
-    [![Screenshot of the Certificates and secrets page showing two client secrets including the newly created secret.](media/recover-applications/entra-app-new-secret-created.png)](media/recover-applications/entra-app-new-secret-created.png#lightbox)
+    [![Screenshot of the Certificates and secrets page showing two client secrets including the newly created secret.](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/entra-app-new-secret-created.png)](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/entra-app-new-secret-created.png#lightbox)
 
 **Add a new version of the secret in Key Vault to manage your new secret:**
 
@@ -126,13 +126,13 @@ If your team uses Azure Key Vault, you can roll the secrets using these steps.
 4. Browse to **Secrets** and select the secret to see the current version.
 5. Select **New Version** and create a new secret by specifying the new secret value from your application. Make sure that it's enabled.
 
-    [![Screenshot of the Key Vault Create a secret form with the secret value field populated and Enabled toggle set to Yes.](media/recover-applications/key-vault-create-secret-version.png)](media/recover-applications/key-vault-create-secret-version.png#lightbox)
+    [![Screenshot of the Key Vault Create a secret form with the secret value field populated and Enabled toggle set to Yes.](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/key-vault-create-secret-version.png)](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/key-vault-create-secret-version.png#lightbox)
 6. Go back to the previous version of this secret and disable it.
 
-    [![Screenshot of the Key Vault secret versions page showing the Disable option for an older secret version.](media/recover-applications/key-vault-disable-old-version.png)](media/recover-applications/key-vault-disable-old-version.png#lightbox)
+    [![Screenshot of the Key Vault secret versions page showing the Disable option for an older secret version.](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/key-vault-disable-old-version.png)](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/key-vault-disable-old-version.png#lightbox)
 7. Copy the new **Secret Identifier** value and update it in code for your application as needed.
 
-    [![Screenshot of the Key Vault secret version detail page with the Secret Identifier URL highlighted for copying.](media/recover-applications/key-vault-new-secret-identifier.png)](media/recover-applications/key-vault-new-secret-identifier.png#lightbox)
+    [![Screenshot of the Key Vault secret version detail page with the Secret Identifier URL highlighted for copying.](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/key-vault-new-secret-identifier.png)](https://learn.microsoft.com/en-us/entra/backup/media/recover-applications/key-vault-new-secret-identifier.png#lightbox)
 
 If your team uses another product for backing up your secrets, roll the secrets using your own process. Because the Application Object ID is unchanged, you should be able to use your standard process for rolling secrets to update the impacted applications.
 
@@ -162,10 +162,10 @@ The appendix lists application and service principal properties that Backup and 
 
 ### Application and service principal properties not supported by Backup and Recovery
 
-Not all application and service principal properties are supported by Backup and Recovery. Review the supported [application properties](scope-supported-objects-limitations#application) and [service principal properties](scope-supported-objects-limitations#service-principal) in Supported objects and recoverable properties. Any application setting that isn't listed as supported might need to be saved and manually reapplied.
+Not all application and service principal properties are supported by Backup and Recovery. Review the supported [application properties](scope-supported-objects-limitations.md#application) and [service principal properties](scope-supported-objects-limitations.md#service-principal) in Supported objects and recoverable properties. Any application setting that isn't listed as supported might need to be saved and manually reapplied.
 
 Review key application settings such as redirect URIs, supported account types, assigned permissions or roles, and exposed API properties to ensure your application functions as expected after recovery:
 
-- The [claims policy](/en-us/entra/identity-platform/reference-claims-customization) and [home realm discovery policy](/en-us/entra/identity/enterprise-apps/configure-authentication-for-federated-users-portal?pivots=ms-powershell#create-an-hrd-policy-using-microsoft-graph-powershell) attached to the application can't be restored. You might have to configure the policies again.
+- The [claims policy](../identity-platform/reference-claims-customization.md) and [home realm discovery policy](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-authentication-for-federated-users-portal?pivots=ms-powershell#create-an-hrd-policy-using-microsoft-graph-powershell) attached to the application can't be restored. You might have to configure the policies again.
 - If managed identities are attached to the application, they aren't restored.
 - If you configured the application for Application Proxy, the application proxy configuration can't be restored. You need to use endpoints under **onPremisesPublishing** to recreate the Application Proxy settings.

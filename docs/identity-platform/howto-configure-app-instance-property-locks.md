@@ -52,16 +52,16 @@ Since June 2026, the **Enable property lock** setting is **Enabled** by default 
 
 To configure an app instance lock:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant containing the app registration from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant containing the app registration from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **App registrations**.
 4. Select the application you want to configure.
 5. Select **Authentication**, and then select **Configure** under the *App instance property lock* section.
 
-    ![Screenshot of an app registration's app instance lock.](media/howto-configure-app-instance-property-locks/app-instance-lock-configure-overview.png)
+    ![Screenshot of an app registration's app instance lock.](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-configure-app-instance-property-locks/app-instance-lock-configure-overview.png)
 6. In the **App instance property lock** pane, enter the settings for the lock. The table following the image describes each setting and their parameters.
 
-    ![Screenshot of an app registration's app instance property lock context pane.](media/howto-configure-app-instance-property-locks/app-instance-lock-configure-properties.png)
+    ![Screenshot of an app registration's app instance property lock context pane.](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-configure-app-instance-property-locks/app-instance-lock-configure-properties.png)
 
     | Field | Description |
     | --- | --- |
@@ -74,4 +74,4 @@ To configure an app instance lock:
 
 ## Configure app instance lock using Microsoft Graph
 
-You manage the app instance lock feature through the **servicePrincipalLockConfiguration** property of the [application](/en-us/graph/api/resources/application) object. For more information, see [Lock sensitive properties for service principals](/en-us/graph/tutorial-applications-basics#lock-sensitive-properties-for-service-principals).
+You manage the app instance lock feature through the **servicePrincipalLockConfiguration** property of the [application](https://learn.microsoft.com/en-us/graph/api/resources/application) object. For more information, see [Lock sensitive properties for service principals](https://learn.microsoft.com/en-us/graph/tutorial-applications-basics#lock-sensitive-properties-for-service-principals).

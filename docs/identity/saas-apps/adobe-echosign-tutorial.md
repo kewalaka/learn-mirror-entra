@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Adobe Sign single sign-on (SSO)-enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of Adobe Sign into Microsoft Entra ID, you need to add Adobe Sign from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Adobe Sign** in the search box.
 4. Select **Adobe Sign** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Adobe Sign
 
@@ -89,12 +89,12 @@ In this section, you enable Microsoft Entra single sign-on.
 
 To configure Microsoft Entra single sign-on with Adobe Sign, perform the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Adobe Sign** application integration page, select **Single sign-on**.
 3. On the **Select a Single sign-on method** dialog, select **SAML/WS-Fed** mode to enable single sign-on.
 4. On the **Set up Single Sign-On with SAML** page, select pencil icon to open **Basic SAML Configuration** dialog.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Sign on URL** text box, type a URL using the following pattern: `https://<companyname>.echosign.com/`
@@ -106,14 +106,14 @@ To configure Microsoft Entra single sign-on with Adobe Sign, perform the followi
     These values aren't real. Update these values with the actual Sign on URL and Identifier. Contact [Adobe Sign Client support team](https://helpx.adobe.com/support.html) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Adobe Sign** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Adobe Sign SSO
 
@@ -139,12 +139,12 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. In a different web browser window, sign in to your Adobe Sign company site as an administrator.
 3. In the SAML menu, select **Account Settings** &gt; **SAML Settings**.
 
-    ![Screenshot of Adobe Sign SAML Settings page.](media/adobe-echosign-tutorial/settings.png)
+    ![Screenshot of Adobe Sign SAML Settings page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adobe-echosign-tutorial/settings.png)
 4. In the **SAML Settings** section, perform the following steps:
 
-    ![Screenshot that highlights the SAML settings, including SAML Mandatory.](media/adobe-echosign-tutorial/profile.png)
+    ![Screenshot that highlights the SAML settings, including SAML Mandatory.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adobe-echosign-tutorial/profile.png)
 
-    ![Screenshot of SAML Settings.](media/adobe-echosign-tutorial/certificate.png)
+    ![Screenshot of SAML Settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adobe-echosign-tutorial/certificate.png)
 
     a. Under **SAML Mode**, select **SAML Mandatory**.
 
@@ -173,10 +173,10 @@ You can use any other Adobe Sign user account creation tools or APIs provided by
 1. Sign in to your **Adobe Sign** company site as an administrator.
 2. In the menu on the top, select **Account**. Then, in the left pane, select **Users & Groups** &gt; **Create a new user**.
 
-    ![Screenshot of Adobe Sign company site, with Account, Users &amp;Groups, and Create a new user highlighted](media/adobe-echosign-tutorial/account.png)
+    ![Screenshot of Adobe Sign company site, with Account, Users &amp;Groups, and Create a new user highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adobe-echosign-tutorial/account.png)
 3. In the **Create New User** section, perform the following steps:
 
-    ![Screenshot of Create New User section](media/adobe-echosign-tutorial/user.png)
+    ![Screenshot of Create New User section](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adobe-echosign-tutorial/user.png)
 
     a. Type the **Email Address**, **First Name**, and **Last Name** of a valid Microsoft Entra account you want to provision into the related text boxes.
 

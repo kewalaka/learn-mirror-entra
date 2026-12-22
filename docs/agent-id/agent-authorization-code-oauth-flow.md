@@ -104,7 +104,7 @@ client_id={agent-id-client-id-or-cimd-url}
 
 Don't send a client secret, certificate assertion, or federated credential in this request.
 
-A registered public-client Agent ID must use [single-instance mode](agent-blueprint#instance-modes-preview). A client that uses a [Client ID Metadata Document](client-id-metadata-documents) can use the document's HTTPS URL as its client ID. For implementation guidance, see [Sign in users from a local agent](authenticate-local-agent).
+A registered public-client Agent ID must use [single-instance mode](agent-blueprint.md#instance-modes-preview). A client that uses a [Client ID Metadata Document](client-id-metadata-documents.md) can use the document's HTTPS URL as its client ID. For implementation guidance, see [Sign in users from a local agent](authenticate-local-agent.md).
 
 ## Confidential client token request
 
@@ -126,9 +126,9 @@ client_id={confidential-client-id}
 
 The example uses a certificate-based client assertion. A client secret is also supported, but use a certificate or workload identity federation when possible.
 
-In a hosted Agent ID solution, the confidential client is normally the upstream web application, not the child Agent ID. Request an access token whose audience is the hosted agent's blueprint, send that access token to the agent API, and use the [On-Behalf-Of flow](agent-on-behalf-of-oauth-flow) to call downstream APIs.
+In a hosted Agent ID solution, the confidential client is normally the upstream web application, not the child Agent ID. Request an access token whose audience is the hosted agent's blueprint, send that access token to the agent API, and use the [On-Behalf-Of flow](agent-on-behalf-of-oauth-flow.md) to call downstream APIs.
 
-For a single-instance agent identity (preview), `<agent-blueprint-client-id>` denotes the client ID shared by the blueprint and agent identity. For a fleet, it denotes the blueprint's client ID, not an individual child agent's ID. For single-instance mode, configure the upstream client's grant through [Grant the upstream client access](aspnet-core-authenticate-users#grant-the-upstream-client-access) before sign-in; browser consent doesn't support the agent identity as a resource.
+For a single-instance agent identity (preview), `<agent-blueprint-client-id>` denotes the client ID shared by the blueprint and agent identity. For a fleet, it denotes the blueprint's client ID, not an individual child agent's ID. For single-instance mode, configure the upstream client's grant through [Grant the upstream client access](aspnet-core-authenticate-users.md#grant-the-upstream-client-access) before sign-in; browser consent doesn't support the agent identity as a resource.
 
 Don't send an authorization code or ID token to the hosted agent API. Child Agent IDs in the confidential-client pattern don't initiate an interactive `/authorize` request.
 

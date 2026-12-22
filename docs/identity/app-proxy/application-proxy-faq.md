@@ -52,7 +52,7 @@ No, the following configuration items are being used by app proxy and shouldn't 
 
 Application Proxy apps no longer rely on CWAP secrets. For apps using Microsoft Entra ID preauthentication, Federated Identity Credentials (FIC) are now used instead. FIC is more secure, don't expire, and require significantly less maintenance. Applications configured with Passthrough pre-authentication or those using Access Tokens don't require Federated Identity Credentials — even if an FIC was previously created.
 
-You can safely ignore any existing CWAP secrets in the app registration of your Application Proxy app or clean up old or expired secrets. For more information about Federated Identity Credentials, see [Overview of federated identity credentials in Microsoft Entra ID](/en-us/graph/api/resources/federatedidentitycredentials-overview).
+You can safely ignore any existing CWAP secrets in the app registration of your Application Proxy app or clean up old or expired secrets. For more information about Federated Identity Credentials, see [Overview of federated identity credentials in Microsoft Entra ID](https://learn.microsoft.com/en-us/graph/api/resources/federatedidentitycredentials-overview).
 
 ### Does Microsoft Entra application proxy support Internet Explorer or Edge IE mode?
 
@@ -84,7 +84,7 @@ Microsoft Entra application proxy recommends limiting app access to only assigne
 
 ### Does application proxy use the same connector as Microsoft Entra Private Access?
 
-Yes, Microsoft Entra private network connector is used by both application proxy and Microsoft Entra Private Access. For more information about the connector, see [Microsoft Entra private network connector](../../global-secure-access/concept-connectors). To troubleshoot connector configuration, see [troubleshoot connectors](../../global-secure-access/troubleshoot-connectors).
+Yes, Microsoft Entra private network connector is used by both application proxy and Microsoft Entra Private Access. For more information about the connector, see [Microsoft Entra private network connector](../../global-secure-access/concept-connectors.md). To troubleshoot connector configuration, see [troubleshoot connectors](../../global-secure-access/troubleshoot-connectors.md).
 
 ### ConnectorTroubleshooter cannot start
 
@@ -102,15 +102,15 @@ Microsoft Entra Private Network Connector: *Network Service* Microsoft Entra Pri
 
 ### Do I need to manage or rotate client secrets when deploying Application Proxy apps?
 
-No. Application Proxy apps no longer rely on client secrets (CWAP\_AuthSecret). For apps using Microsoft Entra ID preauthentication, Federated Identity Credentials (FIC) are now used instead. FIC is more secure, doesn't expire, and requires no manual rotation or maintenance. Applications configured with passthrough preauthentication or those using access tokens don't require Federated Identity Credentials. You can safely ignore any existing CWAP secrets in the app registration and remove old or expired secrets. For more information, see [Overview of federated identity credentials in Microsoft Entra ID](/en-us/graph/api/resources/federatedidentitycredentials-overview).
+No. Application Proxy apps no longer rely on client secrets (CWAP\_AuthSecret). For apps using Microsoft Entra ID preauthentication, Federated Identity Credentials (FIC) are now used instead. FIC is more secure, doesn't expire, and requires no manual rotation or maintenance. Applications configured with passthrough preauthentication or those using access tokens don't require Federated Identity Credentials. You can safely ignore any existing CWAP secrets in the app registration and remove old or expired secrets. For more information, see [Overview of federated identity credentials in Microsoft Entra ID](https://learn.microsoft.com/en-us/graph/api/resources/federatedidentitycredentials-overview).
 
 ### Can I use the domain suffixes `[tenant name].onmicrosoft.com` or `[tenant name].mail.onmicrosoft.com` in the external URL?
 
-Although these suffixes appear in the suffix list, you shouldn't use them. These domain suffixes aren't meant to be used with Microsoft Entra application proxy. If you use these domain suffixes, the created Microsoft Entra application proxy application won't work. You can use either the standard domain suffix `msappproxy.net` or a [custom domain](how-to-configure-custom-domain).
+Although these suffixes appear in the suffix list, you shouldn't use them. These domain suffixes aren't meant to be used with Microsoft Entra application proxy. If you use these domain suffixes, the created Microsoft Entra application proxy application won't work. You can use either the standard domain suffix `msappproxy.net` or a [custom domain](how-to-configure-custom-domain.md).
 
 ### Does application proxy support sovereign and regional clouds?
 
-Microsoft Entra ID has an application proxy service that enables users to access on-premises applications by signing in with their Microsoft Entra account. If you have installed connectors in different regions, you can optimize traffic by selecting the closest application proxy cloud service region to use with each connector group, see [Optimize traffic flow with Microsoft Entra application proxy](application-proxy-add-on-premises-application).
+Microsoft Entra ID has an application proxy service that enables users to access on-premises applications by signing in with their Microsoft Entra account. If you have installed connectors in different regions, you can optimize traffic by selecting the closest application proxy cloud service region to use with each connector group, see [Optimize traffic flow with Microsoft Entra application proxy](application-proxy-add-on-premises-application.md).
 
 ### I'm receiving an error about an invalid certificate or possible wrong password.
 
@@ -134,11 +134,11 @@ No, this is currently not supported.
 
 No, you must use the original fallback domain.
 
-Article mentioned in question: [Add and replace your onmicrosoft.com fallback domain in Microsoft 365](/en-us/microsoft-365/admin/setup/add-or-replace-your-onmicrosoftcom-domain?view=o365-worldwide)
+Article mentioned in question: [Add and replace your onmicrosoft.com fallback domain in Microsoft 365](https://learn.microsoft.com/en-us/microsoft-365/admin/setup/add-or-replace-your-onmicrosoftcom-domain?view=o365-worldwide)
 
 ### How do I change the landing page my application loads?
 
-From the Application Registrations page, you can change the homepage URL to the desired external URL of the landing page. The specified page is loaded when the application is launched from My Apps or the Office 365 Portal. For configuration steps, see [Set a custom home page for published apps by using Microsoft Entra application proxy](application-proxy-configure-custom-home-page)
+From the Application Registrations page, you can change the homepage URL to the desired external URL of the landing page. The specified page is loaded when the application is launched from My Apps or the Office 365 Portal. For configuration steps, see [Set a custom home page for published apps by using Microsoft Entra application proxy](application-proxy-configure-custom-home-page.md)
 
 ### Why do I get redirected to a truncated URL when I try to access my published application whenever the URL contains a "#" (hashtag) character?
 
@@ -168,11 +168,11 @@ Yes, some examples for internal URLs including ports: `http://app.contoso.local:
 
 ### What are the challenges, if the external and the internal URLs are different?
 
-Some responses sent by the published web applications might contain hard-coded URLs. In this case it must be ensured by using a link translation solution that the client always uses the correct URL. Link translation solutions might be complex and might not work in all the scenarios. For more information, see [Redirect hardcoded links for apps published with Microsoft Entra application proxy](application-proxy-configure-hard-coded-link-translation).
+Some responses sent by the published web applications might contain hard-coded URLs. In this case it must be ensured by using a link translation solution that the client always uses the correct URL. Link translation solutions might be complex and might not work in all the scenarios. For more information, see [Redirect hardcoded links for apps published with Microsoft Entra application proxy](application-proxy-configure-hard-coded-link-translation.md).
 
 As best practice it's advised to use identical external and internal URLs. External and internal URLs are considered to be identical, if the `protocol://hostname:port/path/` in both URLs are identical.
 
-This can be achieved by using the [Custom Domains](how-to-configure-custom-domain) feature.
+This can be achieved by using the [Custom Domains](how-to-configure-custom-domain.md) feature.
 
 Examples:
 
@@ -216,7 +216,7 @@ NTLM authentication can’t be used as a preauthentication or single sign-on met
 
 No, this won’t work, because a guest user in Microsoft Entra ID doesn't have the attribute that is required by any of the sign in identities mentioned above.
 
-In this case there's a fallback to “User principal name”. For more details on the B2B scenario, see [Grant B2B users in Microsoft Entra ID access to your on-premises applications](../../external-id/hybrid-cloud-to-on-premises).
+In this case there's a fallback to “User principal name”. For more details on the B2B scenario, see [Grant B2B users in Microsoft Entra ID access to your on-premises applications](../../external-id/hybrid-cloud-to-on-premises.md).
 
 ## Passthrough preauthentication
 
@@ -232,7 +232,7 @@ No, this scenario isn't supported because application proxy terminates TLS traff
 
 ### How can I publish Remote Desktop Gateway over Microsoft Entra application proxy?
 
-Refer to [Publish Remote Desktop with Microsoft Entra application proxy](application-proxy-integrate-with-remote-desktop-services).
+Refer to [Publish Remote Desktop with Microsoft Entra application proxy](application-proxy-integrate-with-remote-desktop-services.md).
 
 ### Can I use Kerberos Constrained Delegation (single sign-on - Windows Integrated Authentication) in the Remote Desktop Gateway publishing scenario?
 
@@ -244,7 +244,7 @@ Yes, it’s expected. The preauthentication scenario requires an ActiveX control
 
 ### Is the Remote Desktop Web Client (HTML5) supported?
 
-Yes, this scenario is currently in preview. Refer to [Publish Remote Desktop with Microsoft Entra application proxy](application-proxy-integrate-with-remote-desktop-services).
+Yes, this scenario is currently in preview. Refer to [Publish Remote Desktop with Microsoft Entra application proxy](application-proxy-integrate-with-remote-desktop-services.md).
 
 ### After I configured the preauthentication scenario, I realized that the user has to authenticate twice: first on the Microsoft Entra sign-in form, and then on the RDWeb sign-in form. Is this expected? How can I reduce this to one sign-in?
 
@@ -258,11 +258,11 @@ This option enables the user to download the rdp file and use it by another RDP 
 
 ### How can I publish SharePoint over Microsoft Entra application proxy?
 
-Refer to [Enable remote access to SharePoint with Microsoft Entra application proxy](application-proxy-integrate-with-sharepoint-server).
+Refer to [Enable remote access to SharePoint with Microsoft Entra application proxy](application-proxy-integrate-with-sharepoint-server.md).
 
 ### Can I use the SharePoint mobile app (iOS/ Android) to access a published SharePoint Server?
 
-The [SharePoint mobile app](/en-us/sharepoint/administration/supporting-the-sharepoint-mobile-apps-online-and-on-premises) doesn't support Microsoft Entra preauthentication currently.
+The [SharePoint mobile app](https://learn.microsoft.com/en-us/sharepoint/administration/supporting-the-sharepoint-mobile-apps-online-and-on-premises) doesn't support Microsoft Entra preauthentication currently.
 
 ## Active Directory Federation Services (AD FS) publishing
 
@@ -284,7 +284,7 @@ Applications that use the WebSocket protocol, for example QlikSense and Remote D
 - There's no SSO applied to the WebSocket request.
 - Features (Eventlogs, PowerShell, and Remote Desktop Services) in the Windows Admin Center (WAC) don't work through Microsoft Entra application proxy.
 
-The WebSocket application doesn't have any unique publishing requirements, and can be [published](application-proxy-add-on-premises-application) the same way as all your other application proxy applications.
+The WebSocket application doesn't have any unique publishing requirements, and can be [published](application-proxy-add-on-premises-application.md) the same way as all your other application proxy applications.
 
 ## Link translation
 
@@ -292,7 +292,7 @@ The WebSocket application doesn't have any unique publishing requirements, and c
 
 Yes. Link translation affects performance. The application proxy service scans the application for hardcoded links and replaces them with their respective, published external URLs before presenting them to the user.
 
-For best performance, we recommend using identical internal and external URLs by configuring [custom domains](how-to-configure-custom-domain). If using custom domains isn't possible, you can improve link translation performance by using the My Apps Secure Sign in Extension or Microsoft Edge Browser on mobile. See [Redirect hardcoded links for apps published with Microsoft Entra application proxy](application-proxy-configure-hard-coded-link-translation).
+For best performance, we recommend using identical internal and external URLs by configuring [custom domains](how-to-configure-custom-domain.md). If using custom domains isn't possible, you can improve link translation performance by using the My Apps Secure Sign in Extension or Microsoft Edge Browser on mobile. See [Redirect hardcoded links for apps published with Microsoft Entra application proxy](application-proxy-configure-hard-coded-link-translation.md).
 
 ## Wildcards
 
@@ -303,5 +303,5 @@ This scenario isn't supported directly. Your options for this scenario are:
 1. Publish both the HTTP and HTTPS URLs as separate applications with a wildcard, but give each of them a different custom domain. This configuration works since they have different external URLS.
 2. Publish the HTTPS URL through a wildcard application. Publish the HTTP applications separately using these application proxy PowerShell cmdlets:
 
-    - [Application proxy application management](/en-us/powershell/module/azuread/?preserve-view=true#application_proxy_application_management)
-    - [private network connector management](/en-us/powershell/module/azuread/?preserve-view=true#application_proxy_connector_management)
+    - [Application proxy application management](https://learn.microsoft.com/en-us/powershell/module/azuread/?preserve-view=true#application_proxy_application_management)
+    - [private network connector management](https://learn.microsoft.com/en-us/powershell/module/azuread/?preserve-view=true#application_proxy_connector_management)

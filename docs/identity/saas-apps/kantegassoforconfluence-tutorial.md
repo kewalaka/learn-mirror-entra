@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Kantega SSO for Confluence single sign-on enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of Kantega SSO for Confluence into Microsoft Entra ID, you need to add Kantega SSO for Confluence from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Kantega SSO for Confluence** in the search box.
 4. Select **Kantega SSO for Confluence** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Kantega SSO for Confluence
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with Kantega SSO for Confluence, perfo
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Kantega SSO for Confluence** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, perform the following steps:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<server-base-url>/plugins/servlet/no.kantega.saml/sp/<uniqueid>/login`
@@ -107,45 +107,45 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign-On URL. These values are received during the configuration of Confluence plugin, which is explained later in the article.
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 8. On the **Set up Kantega SSO for Confluence** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Kantega SSO for Confluence SSO
 
 1. In a different web browser window, sign in to your **Confluence admin portal** as an administrator.
 2. Hover on cog and select the **Add-ons**.
 
-    ![Screenshot that shows the &quot;Cog&quot; menu icon and &quot;Add-ons&quot; selected.](media/kantegassoforconfluence-tutorial/settings.png)
+    ![Screenshot that shows the &quot;Cog&quot; menu icon and &quot;Add-ons&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforconfluence-tutorial/settings.png)
 3. Under **ATLASSIAN MARKETPLACE** tab, select **Find new add-ons**.
 
-    ![Screenshot that shows the &quot;ATLASSIAN MARKETPLACE&quot; tab with &quot;Find new add-ons&quot; selected.](media/kantegassoforconfluence-tutorial/admin.png)
+    ![Screenshot that shows the &quot;ATLASSIAN MARKETPLACE&quot; tab with &quot;Find new add-ons&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforconfluence-tutorial/admin.png)
 4. Search **Kantega SSO for Confluence SAML Kerberos** and select **Install** button to install the new SAML plugin.
 
-    ![Screenshot that shows the &quot;Find new add-ons&quot; page with &quot;Kantega S S O for Confluence S A M L Kerberos&quot; in the search box and the &quot;Install&quot; button selected.](media/kantegassoforconfluence-tutorial/install-button.png)
+    ![Screenshot that shows the &quot;Find new add-ons&quot; page with &quot;Kantega S S O for Confluence S A M L Kerberos&quot; in the search box and the &quot;Install&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforconfluence-tutorial/install-button.png)
 5. The plugin installation starts.
 
-    ![Screenshot that shows the plugin &quot;Installing&quot; screen.](media/kantegassoforconfluence-tutorial/plugin.png)
+    ![Screenshot that shows the plugin &quot;Installing&quot; screen.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforconfluence-tutorial/plugin.png)
 6. Once the installation is complete. Select **Close**.
 
-    ![Screenshot that shows the &quot;Installed and ready to go&quot; screen with the &quot;Close&quot; action selected.](media/kantegassoforconfluence-tutorial/installation.png)
+    ![Screenshot that shows the &quot;Installed and ready to go&quot; screen with the &quot;Close&quot; action selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforconfluence-tutorial/installation.png)
 7. In the **Kantega SSO for Confluence SAML Kerberos** page, select **Manage**.
 8. Select **Configure** to configure the new plugin.
 
-    ![Screenshot that shows the &quot;Kantega Single Sign-on with Kerberos and S A M L&quot; page with the &quot;Configure&quot; button selected.](media/kantegassoforconfluence-tutorial/configuration.png)
+    ![Screenshot that shows the &quot;Kantega Single Sign-on with Kerberos and S A M L&quot; page with the &quot;Configure&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforconfluence-tutorial/configuration.png)
 9. This new plugin can also be found under **USERS & SECURITY** tab.
 
-    ![Screenshot that shows the &quot;USERS &amp; SECURITY&quot; tab with the &quot;Kantega Single Sign-on&quot; action selected.](media/kantegassoforconfluence-tutorial/security.png)
+    ![Screenshot that shows the &quot;USERS &amp; SECURITY&quot; tab with the &quot;Kantega Single Sign-on&quot; action selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforconfluence-tutorial/security.png)
 10. In the **SAML** section, select **Microsoft Entra ID** from the **Add identity provider** dropdown.
 11. In the **Kantega Single Sign-on** page, select **Basic**.
 12. On the **App properties** section, perform following steps:
 
-    ![Screenshot that shows the &quot;App properties&quot; section with the &quot;App I D U R L&quot; field and &quot;Copy&quot; button highlighted, and the &quot;Next&quot; button selected.](media/kantegassoforconfluence-tutorial/properties.png)
+    ![Screenshot that shows the &quot;App properties&quot; section with the &quot;App I D U R L&quot; field and &quot;Copy&quot; button highlighted, and the &quot;Next&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforconfluence-tutorial/properties.png)
 
     a. Copy the **App ID URI** value and use it as **Identifier, Reply URL, and Sign-On URL** on the **Basic SAML Configuration** section in Azure portal.
 
@@ -154,17 +154,17 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 14. Select **Browse file** to upload the metadata file that you previously downloaded, then select **Next**.
 15. On the **Name and SSO location** section, perform following steps:
 
-    ![Screenshot that shows the &quot;Name and S S O location&quot; with the &quot;Identity provider name&quot; textbox highlighted, and the &quot;Next&quot; button selected.](media/kantegassoforconfluence-tutorial/location.png)
+    ![Screenshot that shows the &quot;Name and S S O location&quot; with the &quot;Identity provider name&quot; textbox highlighted, and the &quot;Next&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforconfluence-tutorial/location.png)
 
     a. Add Name of the Identity Provider in **Identity provider name** textbox (such as Microsoft Entra ID).
 
     b. Select **Next**.
 16. Verify the Signing certificate and select **Next**.
 
-    ![Screenshot that shows the &quot;Signature verification&quot; section with the &quot;Next&quot; button selected.](media/kantegassoforconfluence-tutorial/certificate.png)
+    ![Screenshot that shows the &quot;Signature verification&quot; section with the &quot;Next&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforconfluence-tutorial/certificate.png)
 17. On the **Confluence user accounts** section, perform following steps:
 
-    ![Screenshot that shows the &quot;Confluence user accounts&quot; section with the &quot;Create users in Confluence's Internal Directory if needed&quot; option and &quot;Next&quot; button selected.](media/kantegassoforconfluence-tutorial/accounts.png)
+    ![Screenshot that shows the &quot;Confluence user accounts&quot; section with the &quot;Create users in Confluence's Internal Directory if needed&quot; option and &quot;Next&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforconfluence-tutorial/accounts.png)
 
     a. Select **Create users in Confluence's internal Directory if needed** and enter the appropriate name of the group for users (can be multiple no. of groups separated by comma).
 
@@ -187,10 +187,10 @@ To enable Microsoft Entra users to sign in to Confluence, they must be provision
 1. Sign in to your Kantega SSO for Confluence company site as an administrator.
 2. Hover on cog and select the **User management**.
 
-    ![Screenshot that shows the &quot;Cog&quot; icon and &quot;User management&quot; selected.](media/kantegassoforconfluence-tutorial/user-management.png)
+    ![Screenshot that shows the &quot;Cog&quot; icon and &quot;User management&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforconfluence-tutorial/user-management.png)
 3. Under Users section, select **Add Users** tab. On the **Add a User** dialog page, perform the following steps:
 
-    ![Add Employee](media/kantegassoforconfluence-tutorial/create-user.png)
+    ![Add Employee](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kantegassoforconfluence-tutorial/create-user.png)
 
     a. In the **Username** textbox, type the email of user like Brittasimon@contoso.com.
 
@@ -217,4 +217,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, and you should be automatically signed in to the Kantega SSO for Confluence for which you set up the SSO.
 
-You can also use Microsoft My Apps to test the application in any mode. When you select the Kantega SSO for Confluence tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Kantega SSO for Confluence for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+You can also use Microsoft My Apps to test the application in any mode. When you select the Kantega SSO for Confluence tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Kantega SSO for Confluence for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

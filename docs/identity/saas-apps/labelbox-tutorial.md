@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Labelbox single sign-on (SSO) enabled subscription.
 
@@ -57,7 +57,7 @@ The scenario outlined in this article assumes that you already have the followin
 
 To configure the integration of Labelbox into Microsoft Entra ID, you need to add Labelbox from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, enter **Labelbox** in the search box.
 4. Select **Labelbox** in the results panel and then add the app. Wait a few seconds while the app is added to your tenant.
@@ -66,26 +66,26 @@ To configure the integration of Labelbox into Microsoft Entra ID, you need to ad
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Labelbox** &gt; **Single sign-on**.
 3. Perform the following steps in the below section:
 
     a. Select **Go to application**.
 
-    ![Screenshot showing the identity configuration.](common/go-to-application.png)
+    ![Screenshot showing the identity configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/go-to-application.png)
 
     b. Copy **Application (client) ID** and use it later in the Labelbox side configuration.
 
-    ![Screenshot of application client values.](common/application-id.png)
+    ![Screenshot of application client values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-id.png)
 
     c. Under **Endpoints** tab, copy **OpenID Connect metadata document** link and use it later in the Labelbox side configuration.
 
-    ![Screenshot of showing the endpoints on tab.](common/endpoints.png)
+    ![Screenshot of showing the endpoints on tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/endpoints.png)
 4. Navigate to **Authentication** tab on the left menu and perform the following steps:
 
     a. Enable the **ID tokens (used for implicit and hybrid flows)** checkbox.
 
-    ![Screenshot showing the Access tokens.](media/labelbox-tutorial/access-token.png)
+    ![Screenshot showing the Access tokens.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/labelbox-tutorial/access-token.png)
 
     b. select **Save**.
 
@@ -97,14 +97,14 @@ Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin ce
     1. Go to **Client secrets** tab and select **+New client secret**.
     2. Enter a valid **Description** in the textbox and select **Expires** days from the drop-down as per your requirement and select **Add**.
 
-        ![Screenshot showing the client secrets value.](common/client-secret.png)
+        ![Screenshot showing the client secrets value.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client-secret.png)
     3. Once you add a client secret, **Value** is generated. Copy the value and use it later in the Labelbox side configuration.
 
-        ![Screenshot showing how to add a client secret.](common/client.png)
+        ![Screenshot showing how to add a client secret.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Labelbox SSO
 

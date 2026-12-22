@@ -35,16 +35,16 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Create custom roles to manage enterprise apps in Microsoft Entra ID - Microsoft Entra ID
 
-This article explains how to create a custom role with permissions to manage enterprise app assignments for users and groups in Microsoft Entra ID. For the elements of roles assignments and the meaning of terms such as subtype, permission, and property set, see the [custom roles overview](custom-overview).
+This article explains how to create a custom role with permissions to manage enterprise app assignments for users and groups in Microsoft Entra ID. For the elements of roles assignments and the meaning of terms such as subtype, permission, and property set, see the [custom roles overview](custom-overview.md).
 
 ## Prerequisites
 
 - Microsoft Entra ID P1 or P2 license
 - Privileged Role Administrator
-- [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation) module when using PowerShell
+- [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) module when using PowerShell
 - Admin consent when using Graph explorer for Microsoft Graph API
 
-For more information, see [Prerequisites to use PowerShell or Graph Explorer](prerequisites).
+For more information, see [Prerequisites to use PowerShell or Graph Explorer](prerequisites.md).
 
 ## Enterprise app role permissions
 
@@ -69,31 +69,31 @@ Note
 
 Custom roles are created and managed at an organization-wide level and are available only from the organization's Overview page.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference.md#privileged-role-administrator).
 2. Browse to **Entra ID** &gt; **Roles & admins**.
 3. Select **New custom role**.
 
-    [![Screenshot of Roles and administrators page in Microsoft Entra admin center.](../../media/common/entra-roles-admins.png)](../../media/common/entra-roles-admins.png#lightbox)
+    [![Screenshot of Roles and administrators page in Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/media/common/entra-roles-admins.png)](https://learn.microsoft.com/en-us/entra/media/common/entra-roles-admins.png#lightbox)
 4. On the **Basics** tab, provide "Manage user and group assignments" for the name of the role and "Grant permissions to manage user and group assignments" for the role description, then select **Next**.
 
-    [![Screenshot of Basics tab to provide a name and description for the custom role.](media/custom-enterprise-apps/role-name-and-description.png)](media/custom-enterprise-apps/role-name-and-description.png#lightbox)
+    [![Screenshot of Basics tab to provide a name and description for the custom role.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-enterprise-apps/role-name-and-description.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-enterprise-apps/role-name-and-description.png#lightbox)
 5. On the **Permissions** tab, enter "microsoft.directory/servicePrincipals/appRoleAssignedTo/update" in the search box, select the checkboxes next to the desired permissions, then select **Next**.
 
-    [![Screenshot of Permissions tab to add the permissions to the custom role.](media/custom-enterprise-apps/role-custom-permissions.png)](media/custom-enterprise-apps/role-custom-permissions.png#lightbox)
+    [![Screenshot of Permissions tab to add the permissions to the custom role.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-enterprise-apps/role-custom-permissions.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-enterprise-apps/role-custom-permissions.png#lightbox)
 6. On the **Review + create** tab, review the permissions and select **Create**.
 
-    [![Screenshot of Review + create tab to create the custom role.](media/custom-enterprise-apps/role-custom-create.png)](media/custom-enterprise-apps/role-custom-create.png#lightbox)
+    [![Screenshot of Review + create tab to create the custom role.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-enterprise-apps/role-custom-create.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-enterprise-apps/role-custom-create.png#lightbox)
 
 ### Assign the role to a user using the Microsoft Entra admin center
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference.md#privileged-role-administrator).
 2. Browse to **Entra ID** &gt; **Roles & admins**.
 3. Select the **Manage user and group assignments** role.
 
-    [![Screenshot of Roles and administrators page to search for the custom role.](media/custom-enterprise-apps/select-custom-role.png)](media/custom-enterprise-apps/select-custom-role.png#lightbox)
+    [![Screenshot of Roles and administrators page to search for the custom role.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-enterprise-apps/select-custom-role.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-enterprise-apps/select-custom-role.png#lightbox)
 4. Select **Add assignment**, select the desired user, and then click **Select** to add role assignment to the user.
 
-    [![Screenshot of Add assignment page to assign the custom role to a user.](media/custom-enterprise-apps/assign-user-to-role.png)](media/custom-enterprise-apps/assign-user-to-role.png#lightbox)
+    [![Screenshot of Add assignment page to assign the custom role to a user.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-enterprise-apps/assign-user-to-role.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-enterprise-apps/assign-user-to-role.png#lightbox)
 
 #### Assignment tips
 
@@ -101,10 +101,10 @@ Custom roles are created and managed at an organization-wide level and are avail
 - To grant permissions to assignees to manage users and group access for a specific enterprise app, go to that app in Microsoft Entra ID and open in the **Roles and Administrators** list for that app. Select the new custom role and complete the user or group assignment. The assignees can manage users and group access only for the specific app.
 - To test your custom role assignment, sign in as the assignee and open an application’s **Users and groups** page to verify that the **Add user** option is enabled.
 
-    [![Screenshot of Users and groups page to verify the user permissions.](media/custom-enterprise-apps/verify-user-permissions.png)](media/custom-enterprise-apps/verify-user-permissions.png#lightbox)
+    [![Screenshot of Users and groups page to verify the user permissions.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-enterprise-apps/verify-user-permissions.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-enterprise-apps/verify-user-permissions.png#lightbox)
 
 # [PowerShell](#tab/ms-powershell)
-For more detail, see [Create a custom role in Microsoft Entra ID](custom-create) and [Assign Microsoft Entra roles](manage-roles-portal).
+For more detail, see [Create a custom role in Microsoft Entra ID](custom-create.md) and [Assign Microsoft Entra roles](manage-roles-portal.md).
 
 ### Create a custom role
 
@@ -145,7 +145,7 @@ $roleAssignment = New-MgRoleManagementDirectoryRoleAssignment -DirectoryScopeId 
 ```
 
 # [Graph API](#tab/ms-graph)
-Use the [Create unifiedRoleDefinition](/en-us/graph/api/rbacapplication-post-roledefinitions) API to create a custom role. For more information, see [Create a custom role in Microsoft Entra ID](custom-create) and [Assign Microsoft Entra roles](manage-roles-portal).
+Use the [Create unifiedRoleDefinition](https://learn.microsoft.com/en-us/graph/api/rbacapplication-post-roledefinitions) API to create a custom role. For more information, see [Create a custom role in Microsoft Entra ID](custom-create.md) and [Assign Microsoft Entra roles](manage-roles-portal.md).
 
 ```http
 POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleDefinitions
@@ -170,7 +170,7 @@ POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleDefinitions
 
 ### Assign the custom role using the Microsoft Graph API
 
-Use the [Create unifiedRoleAssignment](/en-us/graph/api/rbacapplication-post-roleassignments) API to assign the custom role. The role assignment combines a security principal ID (which can be a user or service principal), a role definition ID, and a Microsoft Entra resource scope. For more information on the elements of a role assignment, see the [custom roles overview](custom-overview)
+Use the [Create unifiedRoleAssignment](https://learn.microsoft.com/en-us/graph/api/rbacapplication-post-roleassignments) API to assign the custom role. The role assignment combines a security principal ID (which can be a user or service principal), a role definition ID, and a Microsoft Entra resource scope. For more information on the elements of a role assignment, see the [custom roles overview](custom-overview.md)
 
 ```http
 POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments

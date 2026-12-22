@@ -34,16 +34,16 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra B2B in government and national clouds - Microsoft Entra External ID
 
-Microsoft Azure [national clouds](../identity-platform/authentication-national-cloud) are physically isolated instances of Azure. B2B collaboration isn't enabled by default across national cloud boundaries, but you can use Microsoft cloud settings to establish mutual B2B collaboration between the following Microsoft Azure clouds:
+Microsoft Azure [national clouds](../identity-platform/authentication-national-cloud.md) are physically isolated instances of Azure. B2B collaboration isn't enabled by default across national cloud boundaries, but you can use Microsoft cloud settings to establish mutual B2B collaboration between the following Microsoft Azure clouds:
 
 - Microsoft Azure global cloud and Microsoft Azure Government
 - Microsoft Azure global cloud and Microsoft Azure operated by 21Vianet
 
-Organizations with multiple tenants across Microsoft clouds can use [cross-cloud synchronization](../identity/multi-tenant-organizations/cross-tenant-synchronization-overview) to automate creating, updating, and deleting B2B users.
+Organizations with multiple tenants across Microsoft clouds can use [cross-cloud synchronization](../identity/multi-tenant-organizations/cross-tenant-synchronization-overview.md) to automate creating, updating, and deleting B2B users.
 
 ## B2B collaboration across Microsoft clouds
 
-To set up B2B collaboration between tenants in different clouds, both tenants need to configure their Microsoft cloud settings to enable collaboration with the other cloud. Then each tenant must configure inbound and outbound cross-tenant access with the tenant in the other cloud. For details, see [Microsoft cloud settings](cross-cloud-settings).
+To set up B2B collaboration between tenants in different clouds, both tenants need to configure their Microsoft cloud settings to enable collaboration with the other cloud. Then each tenant must configure inbound and outbound cross-tenant access with the tenant in the other cloud. For details, see [Microsoft cloud settings](cross-cloud-settings.md).
 
 ## B2B collaboration within the Microsoft Azure Government cloud
 
@@ -65,7 +65,7 @@ For Microsoft accounts, there are known limitations with accessing the Microsoft
 - Newly invited MSA guests are unable to redeem direct link invitations to the Microsoft Entra admin center
 - Existing MSA guests are unable to sign in to the Microsoft Entra admin center.
 
-For details about other limitations, see [Microsoft Entra ID P1 and P2 Variations](/en-us/azure/azure-government/compare-azure-government-global-azure#azure-active-directory-premium-p1-and-p2).
+For details about other limitations, see [Microsoft Entra ID P1 and P2 Variations](https://learn.microsoft.com/en-us/azure/azure-government/compare-azure-government-global-azure#azure-active-directory-premium-p1-and-p2).
 
 ### How can I tell if B2B collaboration is available in my Azure US Government tenant?
 
@@ -86,4 +86,4 @@ Microsoft Azure operated by 21Vianet supports the following identity providers f
 - Microsoft Entra ID
 - SAML/WS-Fed
 
-For more information about Microsoft Azure operated by 21Vianet, see [Service availability and roadmaps](/en-us/azure/china/concepts-service-availability).
+For more information about Microsoft Azure operated by 21Vianet, see [Service availability and roadmaps](https://learn.microsoft.com/en-us/azure/china/concepts-service-availability).

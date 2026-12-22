@@ -55,7 +55,7 @@ Note
 
 Rather than relying on RADIUS and the Microsoft Entra multifactor authentication NPS extension to apply Microsoft Entra multifactor authentication to VPN workloads, we recommend that you upgrade your VPN's to Security Assertion Markup Language (SAML) and directly federate your VPN with Microsoft Entra ID. This gives your VPN the full breadth of Microsoft Entra ID Protection, including Conditional Access, multifactor authentication, device compliance, and Microsoft Entra ID Protection.
 
-![architectural diagram](media/authentication-patterns/radius-auth.png)
+![architectural diagram](https://learn.microsoft.com/en-us/entra/architecture/media/authentication-patterns/radius-auth.png)
 
 ## Components of the system
 
@@ -67,6 +67,6 @@ Rather than relying on RADIUS and the Microsoft Entra multifactor authentication
 
 ## Implement RADIUS with Microsoft Entra ID
 
-- [Provide Microsoft Entra multifactor authentication capabilities using NPS](../identity/authentication/howto-mfa-nps-extension)
-- [Configure the Microsoft Entra multifactor authentication NPS extension](../identity/authentication/howto-mfa-nps-extension-advanced)
-- [VPN with Microsoft Entra multifactor authentication using the NPS extension](../identity/authentication/howto-mfa-nps-extension-vpn)
+- [Provide Microsoft Entra multifactor authentication capabilities using NPS](../identity/authentication/howto-mfa-nps-extension.md)
+- [Configure the Microsoft Entra multifactor authentication NPS extension](../identity/authentication/howto-mfa-nps-extension-advanced.md)
+- [VPN with Microsoft Entra multifactor authentication using the NPS extension](../identity/authentication/howto-mfa-nps-extension-vpn.md)

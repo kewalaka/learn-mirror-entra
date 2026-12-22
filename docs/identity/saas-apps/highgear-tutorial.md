@@ -41,7 +41,7 @@ In this article, you can learn how to integrate HighGear with Microsoft Entra ID
 - You can enable your users to be automatically signed-in to HighGear (Single Sign-On) with their Microsoft Entra accounts.
 - You can manage your accounts in one central location.
 
-If you want to know more details about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on). If you don't have an Azure subscription, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
+If you want to know more details about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on.md). If you don't have an Azure subscription, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
 
 ## Prerequisites
 
@@ -49,9 +49,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A HighGear system with an Enterprise or Unlimited license
 
@@ -67,7 +67,7 @@ To configure the integration of HighGear into Microsoft Entra ID, you need to ad
 
 **To add HighGear from the gallery, perform the following steps:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **HighGear** in the search box.
 4. Select **HighGear** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
@@ -91,49 +91,49 @@ In this section, you can learn how to enable Microsoft Entra single sign-on.
 
 To configure Microsoft Entra single sign-on with your HighGear system, perform the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **HighGear** application integration page, select **Single sign-on**.
 
-    ![Configure single sign-on link](common/select-sso.png)
+    ![Configure single sign-on link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-sso.png)
 3. On the **Select a Single sign-on method** dialog, select **SAML/WS-Fed** mode to enable single sign-on.
 
-    ![Single sign-on select mode](common/select-saml-option.png)
+    ![Single sign-on select mode](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-saml-option.png)
 4. On the **Set up Single Sign-On with SAML** page, select the **Edit** icon to open the **Basic SAML Configuration** dialog.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
-    ![Screenshot shows the Basic SAML Configuration, where you can enter Identifier, Reply U R L, and select Save.](common/idp-intiated.png)
+    ![Screenshot shows the Basic SAML Configuration, where you can enter Identifier, Reply U R L, and select Save.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/idp-intiated.png)
 
     1. In the **Identifier** text box, paste the value of the **Service Provider Entity ID** field that's on the Single Sign-On Settings page in your HighGear system.
 
-        ![The Service Provider Entity ID field](media/highgear-tutorial/service-provider-entity-id-field.png)
+        ![The Service Provider Entity ID field](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/highgear-tutorial/service-provider-entity-id-field.png)
 
         Note
 
         You need to log in to your HighGear system to access the Single Sign-On Settings page. Once you're logged in, move your mouse over the Administration tab in HighGear and select the Single Sign-On Settings menu item.
 
-        ![The Single Sign-On Settings menu item](media/highgear-tutorial/single-sign-on-settings-menu-item.png)
+        ![The Single Sign-On Settings menu item](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/highgear-tutorial/single-sign-on-settings-menu-item.png)
     2. In the **Reply URL** text box, paste the value of the **Assertion Consumer Service (ACS) URL** from the Single Sign-On Settings page in your HighGear system.
 
-        ![The Assertion Consumer Service (ACS) URL field](media/highgear-tutorial/assertion-consumer-service-url-field.png)
+        ![The Assertion Consumer Service (ACS) URL field](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/highgear-tutorial/assertion-consumer-service-url-field.png)
     3. Select **Set additional URLs** and perform the following step if you wish to configure the application in **SP** initiated mode:
 
-        ![Screenshot shows Set additional U R Ls where you can enter a Sign on U R L.](common/metadata-upload-additional-signon.png)
+        ![Screenshot shows Set additional U R Ls where you can enter a Sign on U R L.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadata-upload-additional-signon.png)
 
         In the **Sign-on URL** text box, paste the value of the **Service Provider Entity ID** field that's on the Single Sign-On Settings page in your HighGear system. (This Entity ID is also the base URL of the HighGear system that's to be used for SP-initiated sign-on.)
 
-        ![The Service Provider Entity ID field](media/highgear-tutorial/service-provider-entity-id-field.png)
+        ![The Service Provider Entity ID field](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/highgear-tutorial/service-provider-entity-id-field.png)
 
         Note
 
         These values aren't real. Update these values with the actual Identifier, Reply URL and Sign-on URL from the **Single Sign-On Settings** page in your HighGear system. If you need help, please contact the [HighGear Support Team](mailto:support@highgear.com).
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** and save it on your computer. You'll need it in a later step of the Single Sign-On configuration.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up HighGear** section, note the location of the following URLs.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
     1. Login URL. You need this value in Step #2 under **Configure HighGear Single Sign-On** below.
     2. Microsoft Entra Identifier. You need this value in Step #3 under **Configure HighGear Single Sign-On** below.
@@ -143,7 +143,7 @@ To configure Microsoft Entra single sign-on with your HighGear system, perform t
 
 To configure HighGear for Single Sign-On, please log in to your HighGear system. Once you're logged in, move your mouse over the Administration tab in HighGear and select the Single Sign-On Settings menu item.
 
-![The Single Sign-On Settings menu item](media/highgear-tutorial/single-sign-on-settings-menu-item.png)
+![The Single Sign-On Settings menu item](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/highgear-tutorial/single-sign-on-settings-menu-item.png)
 
 1. In the **Identity Provider Name**, type a short description that appears in HighGear's Single Sign-On button on the Login page. For example: Microsoft Entra ID
 2. In the **Single Sign-On (SSO) URL** field in HighGear, paste the value from the **Login URL** field that's in the **Set up HighGear** section in Azure.
@@ -157,7 +157,7 @@ To configure HighGear for Single Sign-On, please log in to your HighGear system.
 
 The objective of this section is to create a test user called Britta Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -171,10 +171,10 @@ The objective of this section is to create a test user called Britta Simon.
 
 In this section, you enable Britta Simon to use Azure single sign-on by granting access to HighGear.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **HighGear**.
 
-    ![The HighGear link in the Applications list](common/all-applications.png)
+    ![The HighGear link in the Applications list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment** dialog.
 
@@ -188,22 +188,22 @@ To create a HighGear test user to test your Single Sign-On configuration, please
 
 1. Select the **Create New Contact** button.
 
-    ![The Create New Contact button](media/highgear-tutorial/create-new-contact-button.png)
+    ![The Create New Contact button](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/highgear-tutorial/create-new-contact-button.png)
 
     A menu appears allowing you to choose the kind of contact you want to create.
 2. Select the **Individual** menu item to create a HighGear user.
 
-    A pane will slide out on the right so that you can type in the information for the new user.![The New Contact form](media/highgear-tutorial/new-contact-form.png)
+    A pane will slide out on the right so that you can type in the information for the new user.![The New Contact form](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/highgear-tutorial/new-contact-form.png)
 3. In the **Name** field, type a name for the contact. For example: Britta Simon
 4. Select the **More Options** menu and select the **Account Info** menu item.
 
-    ![Selecting the Account Info menu item](media/highgear-tutorial/account-info-menu-item.png)
+    ![Selecting the Account Info menu item](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/highgear-tutorial/account-info-menu-item.png)
 5. Set the **Can Log In** field to Yes.
 
     The **Enable Single Sign-On** field will automatically be set to Yes as well.
 6. In the **Single Sign-On User Id** field, type the id of the user. For example: BrittaSimon@contoso.com
 
-    The Account Info section should now look something like this:![The finished Account Info section](media/highgear-tutorial/finished-account-info-section.png)
+    The Account Info section should now look something like this:![The finished Account Info section](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/highgear-tutorial/finished-account-info-section.png)
 7. To save the contact, select the **Save** button at the bottom of the pane.
 
 ### Test single sign-on

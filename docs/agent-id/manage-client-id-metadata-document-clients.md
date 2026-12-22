@@ -40,7 +40,7 @@ Important
 
 Client ID Metadata Document support in Microsoft Entra ID is in public preview. This preview is provided without a service-level agreement and isn't recommended for production workloads. Some features might be unsupported or have constrained capabilities. For more information, see [Universal License Terms for Online Services](https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all).
 
-Before enabling CIMD scenarios, review [Client ID Metadata Documents in Microsoft Entra ID](client-id-metadata-documents), including the limitations and governance considerations.
+Before enabling CIMD scenarios, review [Client ID Metadata Documents in Microsoft Entra ID](client-id-metadata-documents.md), including the limitations and governance considerations.
 
 **In this article**
 
@@ -78,8 +78,8 @@ Under the default consent policy, users can sign in to any CIMD client and creat
 
 To prevent users from adding CIMD clients to a tenant, update your tenant's consent settings to block user consent to unverified apps. Entra treats CIMD clients as unverified apps. Use one of the following two approaches:
 
-- **Consent settings:** Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a **Global Administrator**. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Consent and permissions** &gt; **User consent settings**. Select **Do not allow user consent**, then select **Save**. This blocks user consent to all apps, including verified apps. See [Configure user consent](/en-us/entra/identity/enterprise-apps/configure-user-consent).
-- **Consent policy:** As a **Privileged Role Administrator**, configure and assign a custom user consent policy that requires `clientApplicationsFromVerifiedPublisherOnly` to be `true`. CIMD clients can't be publisher verified, so this blocks user consent to CIMD and other unverified apps while allowing verified apps that meet the policy's other conditions. See [Manage app consent policies](/en-us/entra/identity/enterprise-apps/manage-app-consent-policies).
+- **Consent settings:** Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a **Global Administrator**. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Consent and permissions** &gt; **User consent settings**. Select **Do not allow user consent**, then select **Save**. This blocks user consent to all apps, including verified apps. See [Configure user consent](../identity/enterprise-apps/configure-user-consent.md).
+- **Consent policy:** As a **Privileged Role Administrator**, configure and assign a custom user consent policy that requires `clientApplicationsFromVerifiedPublisherOnly` to be `true`. CIMD clients can't be publisher verified, so this blocks user consent to CIMD and other unverified apps while allowing verified apps that meet the policy's other conditions. See [Manage app consent policies](../identity/enterprise-apps/manage-app-consent-policies.md).
 
 Review all assigned user consent policies: a verified-publisher requirement doesn't override another policy that allows unverified apps. These settings don't revoke existing consent grants or delete existing identities. Review and revoke existing grants separately if you need to stop previously approved access.
 
@@ -87,9 +87,9 @@ Review all assigned user consent policies: a verified-publisher requirement does
 
 To enable users to add CIMD clients to your tenant and grant them specific permissions, update your tenant's consent policy:
 
-1. **Define a custom consent policy.** Limit consent to specific resource applications and reviewed delegated permissions that allow user consent. Set `clientApplicationsFromVerifiedPublisherOnly` to `false` so CIMD clients can qualify. See [Manage app consent policies](/en-us/entra/identity/enterprise-apps/manage-app-consent-policies).
-2. **Apply the policy to all users.** Assign it to the default user role using the steps in [Configure user consent](/en-us/entra/identity/enterprise-apps/configure-user-consent). Review other assigned policies and remove broader user consent permissions that would bypass your restrictions.
-3. **Turn off risk-based step-up consent.** After verifying the policy restrictions, follow [Configure risk-based step-up consent](/en-us/entra/identity/enterprise-apps/configure-risk-based-step-up-consent) to disable the check that otherwise requires administrator approval for nonbasic CIMD permissions.
+1. **Define a custom consent policy.** Limit consent to specific resource applications and reviewed delegated permissions that allow user consent. Set `clientApplicationsFromVerifiedPublisherOnly` to `false` so CIMD clients can qualify. See [Manage app consent policies](../identity/enterprise-apps/manage-app-consent-policies.md).
+2. **Apply the policy to all users.** Assign it to the default user role using the steps in [Configure user consent](../identity/enterprise-apps/configure-user-consent.md). Review other assigned policies and remove broader user consent permissions that would bypass your restrictions.
+3. **Turn off risk-based step-up consent.** After verifying the policy restrictions, follow [Configure risk-based step-up consent](../identity/enterprise-apps/configure-risk-based-step-up-consent.md) to disable the check that otherwise requires administrator approval for nonbasic CIMD permissions.
 
 Warning
 
@@ -110,7 +110,7 @@ To add a trusted client before a user connects:
 3. Select **Add agent identity**.
 4. Enter the client's CIMD URL and continue.
 5. Complete the creation process.
-6. [Grant only the delegated permissions required by the protected resource](grant-agent-access-microsoft-365).
+6. [Grant only the delegated permissions required by the protected resource](grant-agent-access-microsoft-365.md).
 
 ### Add via Microsoft Graph
 
@@ -190,11 +190,11 @@ Monitor:
 - Creation, update, disablement, deletion, and consent-grant events.
 - Unexpected changes in client behavior or redirect destinations.
 
-The app ID shown in logs is derived from the CIMD URL. The client has no home application tenant. For more information, see [Microsoft Entra Agent ID logs](sign-in-audit-logs-agents).
+The app ID shown in logs is derived from the CIMD URL. The client has no home application tenant. For more information, see [Microsoft Entra Agent ID logs](sign-in-audit-logs-agents.md).
 
 **Related content**
 
-- [Client ID Metadata Documents in Microsoft Entra ID](client-id-metadata-documents)
-- [Configure a client to use a Client ID Metadata Document](configure-client-id-metadata-document)
-- [Manage agent identities in your organization](manage-agent-identities-admin)
-- [Microsoft Entra Agent ID logs](sign-in-audit-logs-agents)
+- [Client ID Metadata Documents in Microsoft Entra ID](client-id-metadata-documents.md)
+- [Configure a client to use a Client ID Metadata Document](configure-client-id-metadata-document.md)
+- [Manage agent identities in your organization](manage-agent-identities-admin.md)
+- [Microsoft Entra Agent ID logs](sign-in-audit-logs-agents.md)

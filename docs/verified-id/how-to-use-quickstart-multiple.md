@@ -35,23 +35,23 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-A [rules definition](rules-and-display-definitions-model#rulesmodel-type) that uses multiple attestations types produces an issuance flow where claims come from more than one source. For instance, you might be required to present an existing credential and also manually enter values for claims in Microsoft Authenticator.
+A [rules definition](rules-and-display-definitions-model.md#rulesmodel-type) that uses multiple attestations types produces an issuance flow where claims come from more than one source. For instance, you might be required to present an existing credential and also manually enter values for claims in Microsoft Authenticator.
 
-In this how-to guide, we extend the [ID token hint attestation](how-to-use-quickstart-idtoken) example by adding a self attested claim that the user has to enter in the Authenticator during issuance. The issuance request to Verified ID contains an ID token hint with the claim values for `given_name` and `family_name`, and a self-issued attestation type for claim `displayName` that the user enters themselves.
+In this how-to guide, we extend the [ID token hint attestation](how-to-use-quickstart-idtoken.md) example by adding a self attested claim that the user has to enter in the Authenticator during issuance. The issuance request to Verified ID contains an ID token hint with the claim values for `given_name` and `family_name`, and a self-issued attestation type for claim `displayName` that the user enters themselves.
 
 ## Create a custom credential with multiple attestation types
 
 In the Azure portal, when you select **Add credential**, you get the option to launch two quickstarts. Select **custom credential**, and then select **Next**.
 
-![Screenshot of the Issue credentials quickstart for creating a custom credential.](media/how-to-use-quickstart/quickstart-startscreen.png)
+![Screenshot of the Issue credentials quickstart for creating a custom credential.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart/quickstart-startscreen.png)
 
 On the **Create a new credential** page, enter the JSON code for the display and the rules definitions. In the **Credential name** box, give the credential a type name. To create the credential, select **Create**.
 
-![Screenshot of the Create a new credential page, displaying JSON samples for the display and rules files.](media/how-to-use-quickstart/quickstart-create-new.png)
+![Screenshot of the Create a new credential page, displaying JSON samples for the display and rules files.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart/quickstart-create-new.png)
 
 ## Sample JSON display definitions
 
-The JSON display definition has one extra claim named **displayName** compared to the [ID token hint display definition](how-to-use-quickstart-idtoken#sample-json-display-definitions).
+The JSON display definition has one extra claim named **displayName** compared to the [ID token hint display definition](how-to-use-quickstart-idtoken.md#sample-json-display-definitions).
 
 ```json
 {
@@ -142,13 +142,13 @@ The JSON rules definition contains two different attestations that instruct the 
 
 During issuance, Authenticator prompts the user to enter values for the specified claims. User input isn't validated.
 
-![Screenshot of selfIssued claims input.](media/how-to-use-quickstart-multiple/multiple-attestations-issuance.png)
+![Screenshot of selfIssued claims input.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart-multiple/multiple-attestations-issuance.png)
 
 ## Claims in issued credential
 
 The issued credentials have three claims in total, where the `First` and `Last name` come from the **id token hint** attestation and the `Name` comes from the **self-issued** attestation.
 
-![Screenshot of claims in issued credential.](media/how-to-use-quickstart-multiple/multiple-attestations-vc.png)
+![Screenshot of claims in issued credential.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart-multiple/multiple-attestations-vc.png)
 
 ## Configure the samples to issue and verify your custom credential
 
@@ -160,4 +160,4 @@ To configure your sample code to issue and verify your custom credential, you ne
 
 The easiest way to find this information for a custom credential is to go to your credential in the Azure portal. Select **Issue credential**. Then you have access to a text box with a JSON payload for the Request Service API.Replace the placeholder values with your environment's information. The issuer’s DID is the authority value.
 
-![Screenshot of the quickstart custom credential issue.](media/how-to-use-quickstart/quickstart-config-sample-2.png)
+![Screenshot of the quickstart custom credential issue.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart/quickstart-config-sample-2.png)

@@ -36,20 +36,20 @@ You can customize the role claim in the access token that is received after an a
 
 ## Prerequisites
 
-- A Microsoft Entra subscription with a configured tenant. For more information, see [Quickstart: Set up a tenant](quickstart-create-new-tenant).
-- An enterprise application that has been added to the tenant. For more information, see [Quickstart: Add an enterprise application](../identity/enterprise-apps/add-application-portal).
-- Single sign-on (SSO) configured for the application. For more information, see [Enable single sign-on for an enterprise application](../identity/enterprise-apps/add-application-portal-setup-sso).
-- A user account that is assigned to the role. For more information, see [Quickstart: Create and assign a user account](../identity/enterprise-apps/add-application-portal-assign-users).
+- A Microsoft Entra subscription with a configured tenant. For more information, see [Quickstart: Set up a tenant](quickstart-create-new-tenant.md).
+- An enterprise application that has been added to the tenant. For more information, see [Quickstart: Add an enterprise application](../identity/enterprise-apps/add-application-portal.md).
+- Single sign-on (SSO) configured for the application. For more information, see [Enable single sign-on for an enterprise application](../identity/enterprise-apps/add-application-portal-setup-sso.md).
+- A user account that is assigned to the role. For more information, see [Quickstart: Create and assign a user account](../identity/enterprise-apps/add-application-portal-assign-users.md).
 
 Note
 
-This article explains how to create, update, or delete application roles on the service principal using APIs. To use the new user interface for App Roles, see [Add app roles to your application and receive them in the token](howto-add-app-roles-in-apps).
+This article explains how to create, update, or delete application roles on the service principal using APIs. To use the new user interface for App Roles, see [Add app roles to your application and receive them in the token](howto-add-app-roles-in-apps.md).
 
 ## Locate the enterprise application
 
 Use the following steps to locate the enterprise application:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Enter the name of the existing application in the search box, and then select the application from the search results.
 4. After the application is selected, copy the object ID from the overview pane.

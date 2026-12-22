@@ -51,7 +51,7 @@ The following document describes how to replicate a synchronization profile from
     - Review status
     - Next steps
 
-Use these [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/) commands to enable synchronization for a production tenant, a prerequisite for being able to call the Administration Web Service for that tenant.
+Use these [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/) commands to enable synchronization for a production tenant, a prerequisite for being able to call the Administration Web Service for that tenant.
 
 ## Basic setup
 
@@ -66,11 +66,11 @@ $params = @{
 Update-MgBetaOrganization -OrganizationId $organizationId -BodyParameter $params
 ```
 
-This cmdlet enables synchronization for a tenant. It uses the [Get-MgOrganization](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgorganization) to get the organization's ID.
+This cmdlet enables synchronization for a tenant. It uses the [Get-MgOrganization](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgorganization) to get the organization's ID.
 
 ## Create service principals
 
-Next, we need to create the [AD2AAD application/ service principal](/en-us/graph/api/applicationtemplate-instantiate)
+Next, we need to create the [AD2AAD application/ service principal](https://learn.microsoft.com/en-us/graph/api/applicationtemplate-instantiate)
 
 You need to use this application ID 1a4721b3-e57f-4451-ae87-ef078703ec94. The displayName is the AD domain URL, if used in the portal (for example, contoso.com), but it may be named something else.
 
@@ -86,7 +86,7 @@ Content-type: application/json
 
 The output of the preceding command returns the objectId of the service principal that was created. For this example, the objectId is aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb. Use Microsoft Graph to add a synchronizationJob to that service principal.
 
-Documentation for creating a sync job can be found [here](/en-us/graph/api/synchronization-synchronization-post-jobs?tabs=http&amp;preserve-view=true&amp;view=graph-rest-beta).
+Documentation for creating a sync job can be found [here](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronization-post-jobs?tabs=http&preserve-view=true&view=graph-rest-beta).
 
 If you didn't record the ID, you can find the service principal by running the following MS Graph call. You need Directory.Read.All permissions to make that call:
 
@@ -249,7 +249,7 @@ Add the Schema in the request body.
 
 ## Exchange hybrid writeback (Public Preview)
 
-This section covers how to enable/disable and use [Exchange hybrid writeback](exchange-hybrid) programmatically.
+This section covers how to enable/disable and use [Exchange hybrid writeback](exchange-hybrid.md) programmatically.
 
 Enabling Exchange hybrid writeback programmatically requires two steps.
 
@@ -260,7 +260,7 @@ Enabling Exchange hybrid writeback programmatically requires two steps.
 
 Before you enable and using Exchange hybrid writeback, cloud sync needs to determine if the on-premises Active Directory was extended to include the Exchange schema.
 
-You can use the [directoryDefinition:discover](/en-us/graph/api/synchronization-directorydefinition-discover?tabs=http&amp;preserve-view=true&amp;view=graph-rest-beta) to initiate schema discovery.
+You can use the [directoryDefinition:discover](https://learn.microsoft.com/en-us/graph/api/synchronization-directorydefinition-discover?tabs=http&preserve-view=true&view=graph-rest-beta) to initiate schema discovery.
 
 ```
 POST https://graph.microsoft.com/beta/servicePrincipals/[SERVICE_PRINCIPAL_ID]/synchronization/jobs/[AD2AADProvisioningJobId]/schema/directories/[ADDirectoryID]/discover
@@ -290,7 +290,7 @@ Content-type: application/json
 }
 ```
 
-Now check to see if the **mailNickName** attribute is present. If it is, then your schema is verified and contains the Exchange attributes. If not, review the [prerequisites](exchange-hybrid#prerequisites) for Exchange hybrid writeback.
+Now check to see if the **mailNickName** attribute is present. If it is, then your schema is verified and contains the Exchange attributes. If not, review the [prerequisites](exchange-hybrid.md#prerequisites) for Exchange hybrid writeback.
 
 ### Create the Exchange hybrid writeback job
 
@@ -306,7 +306,7 @@ Content-type: application/json
 
 ## Accidental deletes
 
-This section covers how to programmatically enable/disable and use [accidental deletes](how-to-accidental-deletes) programmatically.
+This section covers how to programmatically enable/disable and use [accidental deletes](how-to-accidental-deletes.md) programmatically.
 
 ### Enabling and setting the threshold
 
@@ -369,11 +369,11 @@ The jobs can be retrieved again via the following command:
 
 `GET https://graph.microsoft.com/beta/servicePrincipals/[SERVICE_PRINCIPAL_ID]/synchronization/jobs/`
 
-Documentation for retrieving jobs can be found [here](/en-us/graph/api/synchronization-synchronization-list-jobs?tabs=http&amp;preserve-view=true&amp;view=graph-rest-beta).
+Documentation for retrieving jobs can be found [here](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronization-list-jobs?tabs=http&preserve-view=true&view=graph-rest-beta).
 
 To start the jobs, issue this request, using the objectId of the service principal created in the first step, and the job identifiers returned from the request that created the job.
 
-Documentation for how to start a job can be found [here](/en-us/graph/api/synchronization-synchronizationjob-start?tabs=http&amp;view=graph-rest-beta&amp;preserve-view=true).
+Documentation for how to start a job can be found [here](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-start?tabs=http&view=graph-rest-beta&preserve-view=true).
 
 ```
 POST  https://graph.microsoft.com/beta/servicePrincipals/8895955e-2e6c-4d79-8943-4d72ca36878f/synchronization/jobs/AD2AADProvisioning.fc96887f36da47508c935c28a0c0b6da/start
@@ -381,7 +381,7 @@ POST  https://graph.microsoft.com/beta/servicePrincipals/8895955e-2e6c-4d79-8943
 
 The expected response is … HTTP 204/No content.
 
-Other commands for controlling the job are documented [here](/en-us/graph/api/resources/synchronization-synchronizationjob?view=graph-rest-beta&amp;preserve-view=true).
+Other commands for controlling the job are documented [here](https://learn.microsoft.com/en-us/graph/api/resources/synchronization-synchronizationjob?view=graph-rest-beta&preserve-view=true).
 
 To restart a job, use:
 

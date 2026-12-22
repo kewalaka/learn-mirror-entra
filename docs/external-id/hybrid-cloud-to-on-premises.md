@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Grant B2B users access to your on-premises apps - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 As an organization that uses Microsoft Entra B2B collaboration capabilities to invite guest users from partner organizations, you can now provide these B2B users access to on-premises apps. These on-premises apps can use SAML-based authentication or integrated Windows authentication (IWA) with Kerberos constrained delegation (KCD).
 
@@ -45,8 +45,8 @@ If your on-premises app uses SAML-based authentication, you can easily make thes
 
 You must do the following:
 
-- Enable Application Proxy and install a connector. For instructions, see [Publish applications using Microsoft Entra application proxy](../identity/app-proxy/application-proxy-add-on-premises-application).
-- Publish the on-premises SAML-based application through Microsoft Entra application proxy by following the instructions in [SAML single sign-on for on-premises applications with Application Proxy](../identity/app-proxy/conceptual-sso-apps).
+- Enable Application Proxy and install a connector. For instructions, see [Publish applications using Microsoft Entra application proxy](../identity/app-proxy/application-proxy-add-on-premises-application.md).
+- Publish the on-premises SAML-based application through Microsoft Entra application proxy by following the instructions in [SAML single sign-on for on-premises applications with Application Proxy](../identity/app-proxy/conceptual-sso-apps.md).
 - Assign Microsoft Entra B2B users to the SAML application.
 
 When you've completed the steps above, your app should be up and running. To test Microsoft Entra B2B access:
@@ -58,8 +58,8 @@ When you've completed the steps above, your app should be up and running. To tes
 
 To provide B2B users access to on-premises applications that are secured with integrated Windows authentication and Kerberos constrained delegation, you need the following components:
 
-- **Authentication through Microsoft Entra application proxy**. B2B users must be able to authenticate to the on-premises application. To do this, you must publish the on-premises app through the Microsoft Entra application proxy. For more information, see [Tutorial: Add an on-premises application for remote access through Application Proxy](../identity/app-proxy/application-proxy-add-on-premises-application).
-- **Authorization via a B2B user object in the on-premises directory**. The application must be able to perform user access checks, and grant access to the correct resources. IWA and KCD require a user object in the on-premises Windows Server Active Directory to complete this authorization. As described in [How single sign-on with KCD works](../identity/app-proxy/how-to-configure-sso-with-kcd#how-single-sign-on-with-kcd-works), Application Proxy needs this user object to impersonate the user and get a Kerberos token to the app.
+- **Authentication through Microsoft Entra application proxy**. B2B users must be able to authenticate to the on-premises application. To do this, you must publish the on-premises app through the Microsoft Entra application proxy. For more information, see [Tutorial: Add an on-premises application for remote access through Application Proxy](../identity/app-proxy/application-proxy-add-on-premises-application.md).
+- **Authorization via a B2B user object in the on-premises directory**. The application must be able to perform user access checks, and grant access to the correct resources. IWA and KCD require a user object in the on-premises Windows Server Active Directory to complete this authorization. As described in [How single sign-on with KCD works](../identity/app-proxy/how-to-configure-sso-with-kcd.md#how-single-sign-on-with-kcd-works), Application Proxy needs this user object to impersonate the user and get a Kerberos token to the app.
 
     Note
 
@@ -72,7 +72,7 @@ To provide B2B users access to on-premises applications that are secured with in
 
 The following diagram provides a high-level overview of how Microsoft Entra application proxy and the generation of the B2B user object in the on-premises directory work together to grant B2B users access to your on-premises IWA and KCD apps. The numbered steps are described in detail below the diagram.
 
-[![Diagram showing Microsoft Entra application proxy flow and MIM or PowerShell script creation of on-premises guest user objects for IWA and KCD app access.](media/hybrid-cloud-to-on-premises/mimscriptsolution.png)](media/hybrid-cloud-to-on-premises/mimscriptsolution.png#lightbox)
+[![Diagram showing Microsoft Entra application proxy flow and MIM or PowerShell script creation of on-premises guest user objects for IWA and KCD app access.](https://learn.microsoft.com/en-us/entra/external-id/media/hybrid-cloud-to-on-premises/mimscriptsolution.png)](https://learn.microsoft.com/en-us/entra/external-id/media/hybrid-cloud-to-on-premises/mimscriptsolution.png#lightbox)
 
 1. A user from a partner organization (the Fabrikam tenant) is invited to the Contoso tenant.
 2. A guest user object is created in the Contoso tenant (for example, a user object with a UPN of guest\_fabrikam.com#EXT#@contoso.onmicrosoft.com).
@@ -86,8 +86,8 @@ The following diagram provides a high-level overview of how Microsoft Entra appl
 
 You can manage the on-premises B2B user objects through lifecycle management policies. For example:
 
-- You can set up multifactor authentication (MFA) policies for the Guest user so that MFA is used during Application Proxy authentication. For more information, see [Conditional Access for B2B collaboration users](authentication-conditional-access).
-- Any sponsorships, access reviews, and account verifications that are performed on the cloud B2B user apply to on-premises users. For example, if the cloud user is deleted through your lifecycle management policies, the on-premises user is also deleted by MIM Sync or through the Microsoft Entra B2B script. For more information, see [Manage guest access with Microsoft Entra access reviews](../id-governance/manage-guest-access-with-access-reviews).
+- You can set up multifactor authentication (MFA) policies for the Guest user so that MFA is used during Application Proxy authentication. For more information, see [Conditional Access for B2B collaboration users](authentication-conditional-access.md).
+- Any sponsorships, access reviews, and account verifications that are performed on the cloud B2B user apply to on-premises users. For example, if the cloud user is deleted through your lifecycle management policies, the on-premises user is also deleted by MIM Sync or through the Microsoft Entra B2B script. For more information, see [Manage guest access with Microsoft Entra access reviews](../id-governance/manage-guest-access-with-access-reviews.md).
 
 ### Create B2B guest user objects through a Microsoft Entra B2B script
 
@@ -95,7 +95,7 @@ You can use a [Microsoft Entra B2B sample script](https://github.com/Azure-Sampl
 
 ### Create B2B guest user objects through MIM
 
-You can use MIM and the MIM connector for Microsoft Graph to create the guest user objects in the on-premises directory. To learn more, see [Microsoft Entra business-to-business (B2B) collaboration with Microsoft Identity Manager (MIM) 2016 SP1 with Azure Application Proxy](/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-graph-b2b-scenario).
+You can use MIM and the MIM connector for Microsoft Graph to create the guest user objects in the on-premises directory. To learn more, see [Microsoft Entra business-to-business (B2B) collaboration with Microsoft Identity Manager (MIM) 2016 SP1 with Azure Application Proxy](https://learn.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-graph-b2b-scenario).
 
 ## License considerations
 

@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Sage Intacct single sign-on (SSO) enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Sage Intacct into Microsoft Entra ID, you need to add Sage Intacct from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Sage Intacct** in the search box.
 4. Select **Sage Intacct** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Sage Intacct
 
@@ -91,12 +91,12 @@ To configure and test Microsoft Entra SSO with Sage Intacct, perform the followi
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Sage Intacct** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type a unique identifier for your Sage Intacct company, with the following format:
@@ -116,7 +116,7 @@ Follow these steps to enable Microsoft Entra SSO.
     | `https://www-p06.intacct.com/ia/acct/sso_response.phtml` |
 6. The Sage Intacct application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes. Select **Edit** icon to open User Attributes dialog.
 
-    ![image](common/edit-attribute.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 7. In the **Attributes & Claims** dialog, perform the following steps:
 
     a. Edit **Unique User Identifier (Name ID)** and set source attribute to user.mail and verify Name identifier format is set to Email address and select **Save**
@@ -150,27 +150,27 @@ Follow these steps to enable Microsoft Entra SSO.
 > Repeat steps c-i to add both custom attributes.
 8. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Edit** to open the dialog. Select **...** next to the Active certificate and select **PEM certificate download** to download the certificate and save it to your local drive.
 
-    ![The Certificate download link](common/certificate-base64-download.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificate-base64-download.png)
 9. On the **Set up Sage Intacct** section, copy the Login URL as you use it within Sage Intacct configuration.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Sage Intacct SSO
 
 1. In a different web browser window, sign in to your Sage Intacct company site as an administrator.
 2. Go to **Company**, select the **Setup** tab, and select **Company** under the Configuration section.
 
-    ![Company](media/intacct-tutorial/setup.png)
+    ![Company](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/intacct-tutorial/setup.png)
 3. Select the **Security** tab, and then select **Edit**.
 
-    ![screenshot for Security](media/intacct-tutorial/security.png)
+    ![screenshot for Security](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/intacct-tutorial/security.png)
 4. In the **Single sign on (SSO)** section, perform the following steps:
 
-    ![Single sign on](media/intacct-tutorial/intacct-configuration.png)
+    ![Single sign on](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/intacct-tutorial/intacct-configuration.png)
 
     a. Select **Enable single sign on**.
 
@@ -195,17 +195,17 @@ When SSO is enabled for your company, you can individually require users to use 
 1. Sign in to your **Sage Intacct** company.
 2. Go to **Company**, select the **Admin** tab, then select **Users**.
 
-    ![Screenshot for Users](media/intacct-tutorial/users.png)
+    ![Screenshot for Users](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/intacct-tutorial/users.png)
 3. Locate the desired user and select **Edit** next to it.
 
-    ![Screenshot to Edit the user](media/intacct-tutorial/user-edit.png)
+    ![Screenshot to Edit the user](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/intacct-tutorial/user-edit.png)
 4. Select the **Single sign-on** tab and type the **Federated SSO user ID**.
 
 Note
 
 This value is mapped with the Unique User Identifier found in Azure's Attributes & Claims dialog.
 
-![Screenshot shows the User Information section where you can enter the Federated S S O user i d.](media/intacct-tutorial/user-information.png)
+![Screenshot shows the User Information section where you can enter the Federated S S O user i d.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/intacct-tutorial/user-information.png)
 
 Note
 

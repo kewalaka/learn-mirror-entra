@@ -48,11 +48,11 @@ If you don't have an Azure subscription, [create a free account](https://azure.m
 
 ## Configure the group naming policy
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Select **Microsoft Entra ID**.
 3. Select **Groups** &gt; **All groups**, then select **Naming policy** to open the **Naming policy** page.
 
-    ![Screenshot of the Naming policy page in the admin center.](media/groups-quickstart-naming-policy/policy.png)
+    ![Screenshot of the Naming policy page in the admin center.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-quickstart-naming-policy/policy.png)
 
 ### View or edit the Prefix-suffix naming policy
 
@@ -65,7 +65,7 @@ If you don't have an Azure subscription, [create a free account](https://azure.m
 
 1. On the **Naming policy** page, select **Blocked words**.
 
-    ![Screenshot of editing and uploading blocked words list for naming policy.](media/groups-quickstart-naming-policy/blockedwords.png)
+    ![Screenshot of editing and uploading blocked words list for naming policy.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-quickstart-naming-policy/blockedwords.png)
 2. View or edit the current list of custom blocked words by selecting **Download**.
 3. Upload the new list of custom blocked words by selecting the file icon.
 4. Select **Save** for your changes to the policy to go into effect.

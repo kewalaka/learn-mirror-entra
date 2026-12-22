@@ -32,7 +32,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Deploy a web app with App Service auth in a pipeline - Microsoft identity platform
 
-This article describes how to set up a pipeline in [Azure Pipelines](/en-us/azure/devops/pipelines/) to build and deploy a web app to Azure and enable the [Azure App Service built-in authentication](/en-us/azure/app-service/overview-authentication-authorization).
+This article describes how to set up a pipeline in [Azure Pipelines](https://learn.microsoft.com/en-us/azure/devops/pipelines/) to build and deploy a web app to Azure and enable the [Azure App Service built-in authentication](https://learn.microsoft.com/en-us/azure/app-service/overview-authentication-authorization).
 
 You'll learn how to:
 
@@ -44,9 +44,9 @@ You'll learn how to:
 ## Prerequisites
 
 - An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- An Azure DevOps organization. [Create one for free](/en-us/azure/devops/pipelines/get-started/pipelines-sign-up).
-    - To use Microsoft-hosted agents, your Azure DevOps organization must have access to Microsoft-hosted parallel jobs. [Check your parallel jobs and request a free grant](/en-us/azure/devops/pipelines/troubleshooting/troubleshooting#check-for-available-parallel-jobs).
-- A Microsoft Entra [tenant](quickstart-create-new-tenant).
+- An Azure DevOps organization. [Create one for free](https://learn.microsoft.com/en-us/azure/devops/pipelines/get-started/pipelines-sign-up).
+    - To use Microsoft-hosted agents, your Azure DevOps organization must have access to Microsoft-hosted parallel jobs. [Check your parallel jobs and request a free grant](https://learn.microsoft.com/en-us/azure/devops/pipelines/troubleshooting/troubleshooting#check-for-available-parallel-jobs).
+- A Microsoft Entra [tenant](quickstart-create-new-tenant.md).
 - A [GitHub account](https://github.com) and Git [setup locally](https://docs.github.com/en/get-started/quickstart/set-up-git).
 - A minimum requirement of [.NET 6.0 SDK](https://dotnet.microsoft.com/download/dotnet).
 
@@ -73,7 +73,7 @@ cd PipelinesTest
 
 ### Create an ASP.NET Core web app
 
-1. Open a terminal window on your machine to a working directory. Create a new ASP.NET Core web app using the [dotnet new webapp](/en-us/dotnet/core/tools/dotnet-new#web-options) command, and then change directories into the newly created app.
+1. Open a terminal window on your machine to a working directory. Create a new ASP.NET Core web app using the [dotnet new webapp](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-new#web-options) command, and then change directories into the newly created app.
 
     ```dotnetcli
     dotnet new webapp -n PipelinesTest --framework net7.0
@@ -90,7 +90,7 @@ cd PipelinesTest
 
 You see the template ASP.NET Core web app displayed in the page.
 
-![Screen shot that shows web app running locally.](media/deploy-web-app-authentication-pipeline/web-app-local.png)
+![Screen shot that shows web app running locally.](https://learn.microsoft.com/en-us/entra/identity-platform/media/deploy-web-app-authentication-pipeline/web-app-local.png)
 
 Enter *CTRL-C* at the command line to stop running the web app.
 
@@ -176,14 +176,14 @@ Save your changes and run the pipeline.
 
 A stage `Build` is defined to build the web app. Under the `steps` section, you see various tasks to build the web app and publish artifacts to the pipeline.
 
-- [NuGetToolInstaller@1](/en-us/azure/devops/pipelines/tasks/reference/nuget-tool-installer-v1) acquires NuGet and adds it to the PATH.
-- [NuGetCommand@2](/en-us/azure/devops/pipelines/tasks/reference/nuget-command-v2) restores NuGet packages in the solution.
-- [VSBuild@1](/en-us/azure/devops/pipelines/tasks/reference/vsbuild-v1) builds the solution with MSBuild and packages the app's build results (including its dependencies) as a .zip file into a folder.
-- [PublishBuildArtifacts@1](/en-us/azure/devops/pipelines/tasks/reference/publish-build-artifacts-v1) publishes the .zip file to Azure Pipelines.
+- [NuGetToolInstaller@1](https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/nuget-tool-installer-v1) acquires NuGet and adds it to the PATH.
+- [NuGetCommand@2](https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/nuget-command-v2) restores NuGet packages in the solution.
+- [VSBuild@1](https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/vsbuild-v1) builds the solution with MSBuild and packages the app's build results (including its dependencies) as a .zip file into a folder.
+- [PublishBuildArtifacts@1](https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-build-artifacts-v1) publishes the .zip file to Azure Pipelines.
 
 ## Create a service connection
 
-Add a [service connection](/en-us/azure/devops/pipelines/library/service-endpoints) so your pipeline can connect and deploy resources to Azure:
+Add a [service connection](https://learn.microsoft.com/en-us/azure/devops/pipelines/library/service-endpoints) so your pipeline can connect and deploy resources to Azure:
 
 1. Select **Project settings**.
 2. In the left navigation pane, select **Service connections** and then **Create service connection**.
@@ -193,7 +193,7 @@ Add a [service connection](/en-us/azure/devops/pipelines/library/service-endpoin
 
 An application is also created in your Microsoft Entra tenant that provides an identity for the pipeline. You need the display name of the app registration in later steps. To find the display name:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](../identity/role-based-access-control/permissions-reference#application-developer).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](../identity/role-based-access-control/permissions-reference.md#application-developer).
 2. Browse to **Entra ID** &gt; **App registrations** &gt; **All applications**.
 3. Find the display name of the app registration, which is of the form `{organization}-{project}-{guid}`.
 
@@ -214,7 +214,7 @@ The `DeployAzureResources` stage that you create in the next section uses severa
 - The name of the web app.
 - The name of the service connection used to connect the pipeline to Azure. In the pipeline, this value is used for the Azure subscription.
 
-Create a [variable group](/en-us/azure/devops/pipelines/library/variable-groups) and add values to use as variables in the pipeline.
+Create a [variable group](https://learn.microsoft.com/en-us/azure/devops/pipelines/library/variable-groups) and add values to use as variables in the pipeline.
 
 Select **Library** in the left navigation pane and create a new **Variable group**. Give it the name "AzureResourcesVariableGroup".
 
@@ -256,9 +256,9 @@ Save your changes and run the pipeline.
 
 ## Deploy Azure resources
 
-Next, add a stage to the pipeline that deploys Azure resources. The pipeline uses an [inline script](/en-us/azure/devops/pipelines/scripts/powershell) to create the App Service instance. In a later step, the inline script creates a Microsoft Entra app registration for App Service authentication. An Azure CLI bash script is used because Azure Resource Manager (and Azure Pipelines tasks) can't create an app registration.
+Next, add a stage to the pipeline that deploys Azure resources. The pipeline uses an [inline script](https://learn.microsoft.com/en-us/azure/devops/pipelines/scripts/powershell) to create the App Service instance. In a later step, the inline script creates a Microsoft Entra app registration for App Service authentication. An Azure CLI bash script is used because Azure Resource Manager (and Azure Pipelines tasks) can't create an app registration.
 
-The inline script runs in the context of the pipeline, assign the [Application.Administrator](../identity/role-based-access-control/permissions-reference#application-administrator) role to the app so the script can create app registrations:
+The inline script runs in the context of the pipeline, assign the [Application.Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator) role to the app so the script can create app registrations:
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
 2. Browse to **Entra ID** &gt; **Roles & admins**.
@@ -450,20 +450,20 @@ Save your changes and run the pipeline.
 
 A `DeployWebApp` stage is defined with several tasks:
 
-- [DownloadBuildArtifacts@1](/en-us/azure/devops/pipelines/tasks/reference/download-build-artifacts-v1) downloads the build artifacts that were published to the pipeline in a previous stage.
-- [AzureRmWebAppDeployment@4](/en-us/azure/devops/pipelines/tasks/reference/azure-rm-web-app-deployment-v4) deploys the web app to App Service.
+- [DownloadBuildArtifacts@1](https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/download-build-artifacts-v1) downloads the build artifacts that were published to the pipeline in a previous stage.
+- [AzureRmWebAppDeployment@4](https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/azure-rm-web-app-deployment-v4) deploys the web app to App Service.
 
 View the deployed website on App Service. Navigate to your App Service and select the instance's **Default domain**: `https://pipelinetestwebapp.azurewebsites.net`.
 
-![Screen shot that shows the default domain URL.](media/deploy-web-app-authentication-pipeline/default-domain.png)
+![Screen shot that shows the default domain URL.](https://learn.microsoft.com/en-us/entra/identity-platform/media/deploy-web-app-authentication-pipeline/default-domain.png)
 
 The *pipelinetestwebapp* has been successfully deployed to App Service.
 
-![Screen shot that shows the web app running in Azure.](media/deploy-web-app-authentication-pipeline/web-app-azure.png)
+![Screen shot that shows the web app running in Azure.](https://learn.microsoft.com/en-us/entra/identity-platform/media/deploy-web-app-authentication-pipeline/web-app-azure.png)
 
 ## Configure App Service authentication
 
-Now that the pipeline is deploying the web app to App Service, you can configure the [App Service built-in authentication](/en-us/azure/app-service/overview-authentication-authorization). Modify the inline script in the `DeployAzureResources` to:
+Now that the pipeline is deploying the web app to App Service, you can configure the [App Service built-in authentication](https://learn.microsoft.com/en-us/azure/app-service/overview-authentication-authorization). Modify the inline script in the `DeployAzureResources` to:
 
 1. Create a Microsoft Entra app registration as an identity for your web app. To create an app registration, the service principal for running the pipeline needs Application Administrator role in the directory.
 2. Get a secret from the app.

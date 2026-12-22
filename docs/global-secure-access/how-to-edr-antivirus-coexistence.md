@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # EDR and antivirus coexistence with Global Secure Access client - Global Secure Access
 
-Running antivirus solutions such as Microsoft Defender for Endpoint side by side with the Global Secure Access client can affect system performance. If your system experiences [high CPU usage or performance issues](/en-us/defender-endpoint/troubleshoot-performance-issues), exclude Global Secure Access client processes from your antivirus solution.
+Running antivirus solutions such as Microsoft Defender for Endpoint side by side with the Global Secure Access client can affect system performance. If your system experiences [high CPU usage or performance issues](https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-performance-issues), exclude Global Secure Access client processes from your antivirus solution.
 
 ## Configuration overview
 
@@ -49,4 +49,4 @@ In your antivirus solution, configure exclusions and bypasses for all Global Sec
 - `C:\Program Files\Global Secure Access Client\AuthenticationRunner\GlobalSecureAccessAuthenticationRunner.exe`
 - `C:\Program Files\Global Secure Access Client\AdvancedDiagnostics\GlobalSecureAccessClientAdvancedDiagnostics.exe`
 
-To exclude these processes from Microsoft Defender for Endpoint, see [Configure custom exclusions for Microsoft Defender Antivirus](/en-us/defender-endpoint/configure-exclusions-microsoft-defender-antivirus).
+To exclude these processes from Microsoft Defender for Endpoint, see [Configure custom exclusions for Microsoft Defender Antivirus](https://learn.microsoft.com/en-us/defender-endpoint/configure-exclusions-microsoft-defender-antivirus).

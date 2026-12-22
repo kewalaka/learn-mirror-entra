@@ -44,7 +44,7 @@ The `federatedTokenValidationPolicy` resource and its related Microsoft Graph AP
 
 ## How federated domains work
 
-A federated domain is a verified Microsoft Entra domain whose authentication is delegated to a trusted identity provider. Federation configuration is represented by an [`internalDomainFederation`](/en-us/graph/api/resources/internaldomainfederation) object. This object is typically created as part of federation setup, including common AD FS or other identity-provider configuration experiences. Administrators might not create it directly.
+A federated domain is a verified Microsoft Entra domain whose authentication is delegated to a trusted identity provider. Federation configuration is represented by an [`internalDomainFederation`](https://learn.microsoft.com/en-us/graph/api/resources/internaldomainfederation) object. This object is typically created as part of federation setup, including common AD FS or other identity-provider configuration experiences. Administrators might not create it directly.
 
 ### Simplified federated sign-in flow
 
@@ -64,7 +64,7 @@ Depending on tenant configuration and sign-in context, Microsoft Entra ID can al
 
 ## How Federated Token Validation Policy strengthens federation security
 
-The [`federatedTokenValidationPolicy`](/en-us/graph/api/resources/federatedtokenvalidationpolicy) resource controls additional validation of federation authentication tokens. It works with the `internalDomainFederation` object, which maps on-premises federated domains to their corresponding Microsoft Entra domains.
+The [`federatedTokenValidationPolicy`](https://learn.microsoft.com/en-us/graph/api/resources/federatedtokenvalidationpolicy) resource controls additional validation of federation authentication tokens. It works with the `internalDomainFederation` object, which maps on-premises federated domains to their corresponding Microsoft Entra domains.
 
 When validation is enforced, Microsoft Entra ID compares the federated account or trusted realm root domain with the root domain of the mapped Microsoft Entra account.
 
@@ -104,7 +104,7 @@ The relevant attack scenario requires several prerequisites, including:
 
 In hybrid identity environments, users are linked to their Microsoft Entra accounts by using an immutable ID, which serves as a persistent identifier across the on-premises directory and cloud. This identifier is commonly stored in the `onPremisesImmutableId` property of the user object in Microsoft Entra ID and often originates from the `ms-DS-ConsistencyGuid` attribute.
 
-If all prerequisites are met, an attacker who controls one trusted federation realm might attempt to issue a token that maps to a user in another realm by asserting that user's [source anchor](../hybrid/connect/plan-connect-design-concepts#sourceanchor). Federated Token Validation Policy helps block this type of cross-domain access when the root domain of the trusted federation realm doesn't match the root domain of the mapped Microsoft Entra user.
+If all prerequisites are met, an attacker who controls one trusted federation realm might attempt to issue a token that maps to a user in another realm by asserting that user's [source anchor](../hybrid/connect/plan-connect-design-concepts.md#sourceanchor). Federated Token Validation Policy helps block this type of cross-domain access when the root domain of the trusted federation realm doesn't match the root domain of the mapped Microsoft Entra user.
 
 ### Example cross-realm impersonation scenario
 
@@ -117,7 +117,7 @@ Assume a Microsoft Entra tenant contains:
 - External trusted identity provider A.
 - External trusted identity provider B.
 
-![Diagram showing a Microsoft Entra tenant with federation trusts for idpA.com and idpB.com. Identity provider B contains user3 with the same source anchor as user1 from identity provider A.](media/strengthen-federated-sign-in-security/federated-domain-configuration.png)
+![Diagram showing a Microsoft Entra tenant with federation trusts for idpA.com and idpB.com. Identity provider B contains user3 with the same source anchor as user1 from identity provider A.](https://learn.microsoft.com/en-us/entra/identity/users/media/strengthen-federated-sign-in-security/federated-domain-configuration.png)
 
 The legitimate configuration includes:
 
@@ -144,7 +144,7 @@ Sign-ins from subdomains, such as `user@test.contoso.com`, aren't considered cro
 
 When a user signs in, Microsoft Entra ID extracts the root domain from the UPN and validates it against the root domain used by the federated identity provider. Sign-in is allowed when the root domains match. Otherwise, sign-in is blocked.
 
-This approach provides appropriate domain validation because subdomains typically share the same federation configuration and issuer as the root domain. If a distinct federation configuration is required, first [promote the subdomain to a root domain](domains-verify-custom-subdomain#change-subdomain-to-a-root-domain). The policy then validates it independently.
+This approach provides appropriate domain validation because subdomains typically share the same federation configuration and issuer as the root domain. If a distinct federation configuration is required, first [promote the subdomain to a root domain](domains-verify-custom-subdomain.md#change-subdomain-to-a-root-domain). The policy then validates it independently.
 
 ## How Microsoft is strengthening security
 
@@ -192,7 +192,7 @@ Organizations that allow cross-domain sign-in should evaluate compensating contr
 
 ## Policy administration
 
-Microsoft Graph preview provides [Get](/en-us/graph/api/federatedtokenvalidationpolicy-get), [List](/en-us/graph/api/policyroot-list-federatedtokenvalidationpolicy), and [Update](/en-us/graph/api/federatedtokenvalidationpolicy-update) operations for `federatedTokenValidationPolicy`.
+Microsoft Graph preview provides [Get](https://learn.microsoft.com/en-us/graph/api/federatedtokenvalidationpolicy-get), [List](https://learn.microsoft.com/en-us/graph/api/policyroot-list-federatedtokenvalidationpolicy), and [Update](https://learn.microsoft.com/en-us/graph/api/federatedtokenvalidationpolicy-update) operations for `federatedTokenValidationPolicy`.
 
 For Get and List operations, the documented least-privileged permission is `Policy.Read.All`. The higher-privileged permission is `Policy.ReadWrite.FedTokenValidation`. Supported built-in roles for delegated access include:
 
@@ -200,7 +200,7 @@ For Get and List operations, the documented least-privileged permission is `Poli
 - Hybrid Identity Administrator.
 - External Identity Provider Administrator.
 
-The [`validatingDomains`](/en-us/graph/api/resources/validatingdomains) resource uses the following terminology:
+The [`validatingDomains`](https://learn.microsoft.com/en-us/graph/api/resources/validatingdomains) resource uses the following terminology:
 
 - **Federated account or domain:** The domain associated with the incoming federated token, which is the identity-provider trust being used.
 - **Mapped Microsoft Entra account or domain:** The UPN domain of the Microsoft Entra user to which the Microsoft Entra token service resolves the user.
@@ -312,6 +312,6 @@ The expected error is `AADSTS5000820`, which indicates that Federated Token Vali
 
 ### Can an administrator allow cross-domain sign-in?
 
-Yes. An administrator can allow cross-domain sign-in by configuring the `validatingDomains` resource to use a less-restrictive setting, including [`none`](strengthen-federated-sign-in-security#none).
+Yes. An administrator can allow cross-domain sign-in by configuring the `validatingDomains` resource to use a less-restrictive setting, including [`none`](strengthen-federated-sign-in-security.md#none).
 
 This configuration can be used for intentional cross-domain scenarios but removes the additional domain-consistency validation layer. Organizations should use less-restrictive settings only when required and should apply appropriate compensating controls.

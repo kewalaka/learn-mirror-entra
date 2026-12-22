@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Igloo Software single sign-on (SSO) enabled subscription.
 
@@ -64,12 +64,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of Igloo Software into Microsoft Entra ID, you need to add Igloo Software from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Igloo Software** in the search box.
 4. Select **Igloo Software** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Igloo Software
 
@@ -88,12 +88,12 @@ To configure and test Microsoft Entra SSO with Igloo Software, perform the follo
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Igloo Software** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** box, type a URL using the following pattern: `https://<company name>.igloocommmunities.com/saml.digest`
@@ -107,30 +107,30 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign on URL. Contact [Igloo Software Client support team](https://customercare.igloosoftware.com/) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Igloo Software** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Igloo Software SSO
 
 1. In a different web browser window, log in to your Igloo Software company site as an administrator.
 2. Go to the **Control Panel**.
 
-    ![Control Panel](media/igloo-software-tutorial/settings.png)
+    ![Control Panel](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/igloo-software-tutorial/settings.png)
 3. In the **Membership** tab, select **Sign In Settings**.
 
-    ![Sign in Settings](media/igloo-software-tutorial/resource.png)
+    ![Sign in Settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/igloo-software-tutorial/resource.png)
 4. In the SAML Configuration section, select **Configure SAML Authentication**.
 
-    ![SAML Configuration](media/igloo-software-tutorial/authentication.png)
+    ![SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/igloo-software-tutorial/authentication.png)
 5. In the **General Configuration** section, perform the following steps:
 
-    ![General Configuration](media/igloo-software-tutorial/certificate.png)
+    ![General Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/igloo-software-tutorial/certificate.png)
 
     a. In the **Connection Name** textbox, type a custom name for your configuration.
 
@@ -143,7 +143,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     e. Open your **base-64** encoded certificate in notepad downloaded from Azure portal, copy the content of it into your clipboard, and then paste it to the **Public Certificate** textbox.
 6. In the **Response and Authentication Configuration**, perform the following steps:
 
-    ![Response and Authentication Configuration](media/igloo-software-tutorial/response.png)
+    ![Response and Authentication Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/igloo-software-tutorial/response.png)
 
     a. As **Identity Provider**, select **Microsoft ADFS**.
 
@@ -156,7 +156,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     e. In the **Last Name Attribute** textbox, type **surname**.
 7. Perform the following steps to complete the configuration:
 
-    ![User creation on Sign in](media/igloo-software-tutorial/users.png)
+    ![User creation on Sign in](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/igloo-software-tutorial/users.png)
 
     a. As **User creation on Sign in**, select **Create a new user in your site when they sign in**.
 
@@ -176,4 +176,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, this option redirects to Igloo Software Sign-on URL where you can initiate the login flow.
 - Go to Igloo Software Sign-on URL directly and initiate the login flow from there.
-- You can use Microsoft My Apps. When you select the Igloo Software tile in the My Apps, this option redirects to Igloo Software Sign-on URL. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+- You can use Microsoft My Apps. When you select the Igloo Software tile in the My Apps, this option redirects to Igloo Software Sign-on URL. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

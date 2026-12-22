@@ -46,9 +46,9 @@ To complete this tutorial, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, the first tutorial [creates and configures a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
+    - If needed, the first tutorial [creates and configures a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
 - A user account that's a part of the managed domain.
 - Unique Linux VM names that are a maximum of 15 characters to avoid truncated names that might cause conflicts in Active Directory.
 
@@ -58,9 +58,9 @@ If you have an existing CoreOS Linux VM in Azure, connect to it using SSH, then 
 
 If you need to create a CoreOS Linux VM, or want to create a test VM for use with this article, you can use one of the following methods:
 
-- [Microsoft Entra admin center](/en-us/azure/virtual-machines/linux/quick-create-portal)
-- [Azure CLI](/en-us/azure/virtual-machines/linux/quick-create-cli)
-- [Azure PowerShell](/en-us/azure/virtual-machines/linux/quick-create-powershell)
+- [Microsoft Entra admin center](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-portal)
+- [Azure CLI](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-cli)
+- [Azure PowerShell](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-powershell)
 
 When you create the VM, pay attention to the virtual network settings to make sure that the VM can communicate with the managed domain:
 
@@ -149,7 +149,7 @@ With the SSSD configuration file updated, now join the virtual machine to the ma
     - Make sure that the domain is reachable from the VM. Try `ping aaddscontoso.com` to see if a positive reply is returned.
     - Check that the VM is deployed to the same, or a peered, virtual network in which the managed domain is available.
     - Confirm that the DNS server settings for the virtual network have been updated to point to the domain controllers of the managed domain.
-2. Now join the VM to the managed domain using the `adcli join` command. Specify a user that's a part of the managed domain. If needed, [add a user account to a group in Microsoft Entra ID](/en-us/azure/active-directory/fundamentals/how-to-manage-groups).
+2. Now join the VM to the managed domain using the `adcli join` command. Specify a user that's a part of the managed domain. If needed, [add a user account to a group in Microsoft Entra ID](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-to-manage-groups).
 
     Again, the managed domain name must be entered in ALL UPPERCASE. In the following example, the account named `contosoadmin@aaddscontoso.com` is used to initialize Kerberos. Enter your own user account that's a part of the managed domain.
 

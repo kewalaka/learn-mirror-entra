@@ -78,10 +78,10 @@ Before you start validation, create your Microsoft Entra gallery submission and 
 1. In the Microsoft Entra admin center, start the process to publish your application to the Microsoft Entra gallery.
 2. Select **Publish your application**. If you already have a draft submission, select **Your published applications**.
 
-    [![Screenshot of the Browse Microsoft Entra App Gallery page with the Publish to the app gallery option highlighted and Your published applications shown below it.](media/validate-oidc-multitenant-app-gallery/publish-your-application-gallery.png)](media/validate-oidc-multitenant-app-gallery/publish-your-application-gallery.png#lightbox)
+    [![Screenshot of the Browse Microsoft Entra App Gallery page with the Publish to the app gallery option highlighted and Your published applications shown below it.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-oidc-multitenant-app-gallery/publish-your-application-gallery.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-oidc-multitenant-app-gallery/publish-your-application-gallery.png#lightbox)
 3. Go to the **Integration type** step.
 
-    [![Screenshot of the Publish Application to Gallery workflow on the Integration type step, with the Your Submission ID field highlighted.](media/validate-oidc-multitenant-app-gallery/integration-type-step-gallery.png)](media/validate-oidc-multitenant-app-gallery/integration-type-step-gallery.png#lightbox)
+    [![Screenshot of the Publish Application to Gallery workflow on the Integration type step, with the Your Submission ID field highlighted.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-oidc-multitenant-app-gallery/integration-type-step-gallery.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-oidc-multitenant-app-gallery/integration-type-step-gallery.png#lightbox)
 4. Copy the value shown under **Your Submission ID**.
 
 Your submission ID is a GUID, such as `11680398-5b31-4e47-a61d-191e7e638e85`. Keep it available while you run the validator.
@@ -160,7 +160,7 @@ Choose the sign-in flows that your application supports:
 - SP-initiated
 - Both
 
-[![Screenshot showing the Entra App Validator beside a Microsoft Entra enterprise application. The validator asks which SAML sign-in flows the application supports, with IdP sign-in and SP sign-in selected.](media/validate-saml-single-sign-on-app-gallery/validate-a-saml-app.png)](media/validate-saml-single-sign-on-app-gallery/validate-a-saml-app.png#lightbox)
+[![Screenshot showing the Entra App Validator beside a Microsoft Entra enterprise application. The validator asks which SAML sign-in flows the application supports, with IdP sign-in and SP sign-in selected.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-saml-single-sign-on-app-gallery/validate-a-saml-app.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-saml-single-sign-on-app-gallery/validate-a-saml-app.png#lightbox)
 
 Only the flows that you declare are offered as validation scenarios. If you later remove a flow that already has captured runs, the validator deletes those runs because they no longer match the capabilities that you declared.
 
@@ -192,7 +192,7 @@ The validation results reflect the capabilities that your application supports a
 
 IdP-initiated sign-on starts from Microsoft Entra ID. The user selects the application tile in My Apps, and Microsoft Entra ID posts an unsolicited SAML response to the application's ACS URL.
 
-[![Screenshot of the Entra App Validator Test tab for SAML 2.0. The IdP sign-in My Apps scenario is expanded and shows required Working certificate and Expired certificate scenarios, plus an optional Single Logout scenario.](media/validate-saml-single-sign-on-app-gallery/run-idp-initiated-validation.png)](media/validate-saml-single-sign-on-app-gallery/run-idp-initiated-validation.png#lightbox)
+[![Screenshot of the Entra App Validator Test tab for SAML 2.0. The IdP sign-in My Apps scenario is expanded and shows required Working certificate and Expired certificate scenarios, plus an optional Single Logout scenario.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-saml-single-sign-on-app-gallery/run-idp-initiated-validation.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-saml-single-sign-on-app-gallery/run-idp-initiated-validation.png#lightbox)
 
 1. In the validator, select an **IdP-initiated working-certificate** scenario.
 2. Select your application from the My Apps tiles displayed by the validator.
@@ -212,7 +212,7 @@ If the captured response contains an `InResponseTo` value, the sign-in was SP-in
 
 SP-initiated SSO starts from your application. Your application redirects the browser to Microsoft Entra ID with a SAML request. After the user authenticates, Microsoft Entra ID posts a SAML response to the ACS URL.
 
-[![Screenshot of the Entra App Validator Test tab for SAML 2.0. The SP sign-in your app's login page scenario is expanded and shows required Working certificate and Expired certificate scenarios, plus an optional Single Logout scenario.](media/validate-saml-single-sign-on-app-gallery/run-sp-initiated-validation.png)](media/validate-saml-single-sign-on-app-gallery/run-sp-initiated-validation.png#lightbox)
+[![Screenshot of the Entra App Validator Test tab for SAML 2.0. The SP sign-in your app's login page scenario is expanded and shows required Working certificate and Expired certificate scenarios, plus an optional Single Logout scenario.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-saml-single-sign-on-app-gallery/run-sp-initiated-validation.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-saml-single-sign-on-app-gallery/run-sp-initiated-validation.png#lightbox)
 
 1. In the validator, select an **SP-initiated working-certificate** scenario.
 2. Identify the application.
@@ -297,7 +297,7 @@ $cert | Format-List `
 
 Wait 5–10 minutes after uploading and activating the expired certificate to allow the change to propagate before running the scenario. This helps ensure the run captures the newly activated certificate rather than the previous one. If the expired certificate does not propagate after 5–10 minutes, delete the non-expired certificate before running the scenario.
 
-[![Screenshot of SAML signature details in the Entra App Validator. The Cert valid to value is marked EXPIRED.](media/validate-saml-single-sign-on-app-gallery/expired-certificate-signature.png)](media/validate-saml-single-sign-on-app-gallery/expired-certificate-signature.png#lightbox)
+[![Screenshot of SAML signature details in the Entra App Validator. The Cert valid to value is marked EXPIRED.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-saml-single-sign-on-app-gallery/expired-certificate-signature.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-saml-single-sign-on-app-gallery/expired-certificate-signature.png#lightbox)
 
 Note
 

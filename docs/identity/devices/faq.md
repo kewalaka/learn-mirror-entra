@@ -40,7 +40,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ### I registered the device recently. Why can't I see the device under my user info? Or why is the device owner marked as N/A for Microsoft Entra hybrid joined devices?
 
-Windows 10 or newer devices that are Microsoft Entra hybrid joined don't show up under **USER devices**. Use the **All devices** view. You can also use a PowerShell [Get-MgDevice](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdevice) cmdlet.
+Windows 10 or newer devices that are Microsoft Entra hybrid joined don't show up under **USER devices**. Use the **All devices** view. You can also use a PowerShell [Get-MgDevice](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdevice) cmdlet.
 
 Only the following devices are listed under **USER devices**:
 
@@ -56,8 +56,8 @@ Go to **All devices**. Search for the device by using the device ID. Check the v
 
 For troubleshooting information, see these articles:
 
-- [Troubleshooting devices using dsregcmd command](troubleshoot-device-dsregcmd)
-- [Troubleshooting Microsoft Entra hybrid joined Windows 10 and Windows Server 2016 devices](troubleshoot-hybrid-join-windows-current)
+- [Troubleshooting devices using dsregcmd command](troubleshoot-device-dsregcmd.md)
+- [Troubleshooting Microsoft Entra hybrid joined Windows 10 and Windows Server 2016 devices](troubleshoot-hybrid-join-windows-current.md)
 
 ### My org on-premises AD users are split into two or more different tenants in Microsoft Entra ID. Do I get Windows PRT for each tenant on client machine?
 
@@ -65,11 +65,11 @@ Windows clients fetch the PRT from Microsoft Entra ID if the user and the device
 
 ### I see the device record under the USER info and I see the state as registered. Am I set up correctly to use Conditional Access?
 
-The device join state, shown by **deviceID**, must match the state on Microsoft Entra ID and meet any evaluation criteria for Conditional Access. For more information, see [Require managed devices for cloud app access with Conditional Access](../conditional-access/concept-conditional-access-grant).
+The device join state, shown by **deviceID**, must match the state on Microsoft Entra ID and meet any evaluation criteria for Conditional Access. For more information, see [Require managed devices for cloud app access with Conditional Access](../conditional-access/concept-conditional-access-grant.md).
 
 ### Why do my users see an error message saying "Your organization has deleted the device" or "Your organization has disabled the device" on their Windows 10/11 devices?
 
-On Windows 10/11 devices joined or registered with Microsoft Entra ID, users are issued a [Primary refresh token (PRT)](concept-primary-refresh-token) which enables single sign-on. The validity of the PRT is based on the validity of the device itself. Users see this message if the device is either deleted or disabled in Microsoft Entra ID without initiating the action from the device itself. A device can be deleted or disabled in Microsoft Entra one of the following scenarios:
+On Windows 10/11 devices joined or registered with Microsoft Entra ID, users are issued a [Primary refresh token (PRT)](concept-primary-refresh-token.md) which enables single sign-on. The validity of the PRT is based on the validity of the device itself. Users see this message if the device is either deleted or disabled in Microsoft Entra ID without initiating the action from the device itself. A device can be deleted or disabled in Microsoft Entra one of the following scenarios:
 
 - User disables the device from the My Apps portal.
 - An administrator (or user) deletes or disables the device.
@@ -122,7 +122,7 @@ It takes up to an hour for a revoke to be applied from the time the Microsoft En
 
 Note
 
-For enrolled devices, we recommend that you wipe the device to make sure users can't access the resources. For more information, see [What is device enrollment?](/en-us/mem/intune/user-help/use-managed-devices-to-get-work-done).
+For enrolled devices, we recommend that you wipe the device to make sure users can't access the resources. For more information, see [What is device enrollment?](https://learn.microsoft.com/en-us/mem/intune/user-help/use-managed-devices-to-get-work-done).
 
 ### I can't add more than three Microsoft Entra user accounts under the same user session on a Windows 10/11 device, why?
 
@@ -160,11 +160,11 @@ No, currently, guest users can't sign in to a Microsoft Entra joined device.
 
 ### My users can't search printers from Microsoft Entra joined devices. How can I enable printing from those devices?
 
-Organizations can choose to [deploy Windows Server Hybrid Cloud Print with Pre-Authentication](/en-us/universal-print/) or [Universal Print](/en-us/universal-print/fundamentals/universal-print-whatis) for their Microsoft Entra joined devices.
+Organizations can choose to [deploy Windows Server Hybrid Cloud Print with Pre-Authentication](https://learn.microsoft.com/en-us/universal-print/) or [Universal Print](https://learn.microsoft.com/en-us/universal-print/fundamentals/universal-print-whatis) for their Microsoft Entra joined devices.
 
 ### How do I connect to a remote Microsoft Entra joined device?
 
-See [Connect to remote Microsoft Entra joined PC](/en-us/windows/client-management/client-tools/connect-to-remote-aadj-pc).
+See [Connect to remote Microsoft Entra joined PC](https://learn.microsoft.com/en-us/windows/client-management/client-tools/connect-to-remote-aadj-pc).
 
 ### Why do my users see 'You can't get there from here'?
 
@@ -185,7 +185,7 @@ Currently, Microsoft Entra joined devices don't force users to change password o
 
 ### Why do I see the 'Oops… an error occurred!' dialog when I try to Microsoft Entra join my PC?
 
-This error happens when you set up Microsoft Entra autoenrollment with Intune without proper license assigned. Make sure that the user who tries to Microsoft Entra join has the correct Intune license assigned. For more information, see [Set up enrollment for Windows devices](/en-us/mem/intune/enrollment/windows-enroll).
+This error happens when you set up Microsoft Entra autoenrollment with Intune without proper license assigned. Make sure that the user who tries to Microsoft Entra join has the correct Intune license assigned. For more information, see [Set up enrollment for Windows devices](https://learn.microsoft.com/en-us/mem/intune/enrollment/windows-enroll).
 
 ### Why did my attempt to Microsoft Entra join a PC fail, although I didn't get any error information?
 
@@ -193,7 +193,7 @@ A likely cause is that you signed in to the device by using the local built-in a
 
 ### What is the P2P Server application and why is it registered in my tenant?
 
-The P2P Server application is application registered by Microsoft Entra ID to enable Remote Desktop Protocol (RDP) connections to any Microsoft Entra joined or Microsoft Entra hybrid joined Windows devices in your tenant. This application creates a tenant wide certificate issued by Microsoft Entra's certificate authority and is used to issue RDP device and user certificates for RDP connectivity. To ensure this is the correct application, you can find the **Object ID** of the P2P Server application in the **Microsoft Entra admin center** &gt; **Applications** &gt; **Enterprise Applications**. Remove the default filter applied do you can see all applications. Compare this **Object ID** using the Microsoft Graph API to query for the details using [GET /servicePrincipals/{objectid}](/en-us/graph/api/serviceprincipal-get) and confirm that the servicePrincipalNames property is `urn:p2p_cert`.
+The P2P Server application is application registered by Microsoft Entra ID to enable Remote Desktop Protocol (RDP) connections to any Microsoft Entra joined or Microsoft Entra hybrid joined Windows devices in your tenant. This application creates a tenant wide certificate issued by Microsoft Entra's certificate authority and is used to issue RDP device and user certificates for RDP connectivity. To ensure this is the correct application, you can find the **Object ID** of the P2P Server application in the **Microsoft Entra admin center** &gt; **Applications** &gt; **Enterprise Applications**. Remove the default filter applied do you can see all applications. Compare this **Object ID** using the Microsoft Graph API to query for the details using [GET /servicePrincipals/{objectid}](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-get) and confirm that the servicePrincipalNames property is `urn:p2p_cert`.
 
 ### What are the MS-Organization-P2P-Access certificates present on our Windows 10/11 devices?
 
@@ -207,19 +207,19 @@ It isn't possible to disable or expire previous cached logons on Microsoft Entra
 
 ### How do I unjoin a Microsoft Entra hybrid joined device locally on the device?
 
-For Microsoft Entra hybrid joined devices, make sure to turn off automatic registration in AD using the [Controlled validation](hybrid-join-control) article. Then the scheduled task doesn't register the device again. Next, open a command prompt as an administrator and enter `dsregcmd.exe /debug /leave`. Or run this command as a script across several devices to unjoin in bulk.
+For Microsoft Entra hybrid joined devices, make sure to turn off automatic registration in AD using the [Controlled validation](hybrid-join-control.md) article. Then the scheduled task doesn't register the device again. Next, open a command prompt as an administrator and enter `dsregcmd.exe /debug /leave`. Or run this command as a script across several devices to unjoin in bulk.
 
 ### Where can I find troubleshooting information to diagnose Microsoft Entra hybrid join failures?
 
 For troubleshooting information, see these articles:
 
-- [Troubleshooting Microsoft Entra hybrid joined Windows 10 and Windows Server 2016 devices](troubleshoot-hybrid-join-windows-current)
+- [Troubleshooting Microsoft Entra hybrid joined Windows 10 and Windows Server 2016 devices](troubleshoot-hybrid-join-windows-current.md)
 
 ### Why do I see a duplicate Microsoft Entra registered record for my Windows 10/11 Microsoft Entra hybrid joined device in the Microsoft Entra devices list?
 
 When your users add their accounts to apps on a domain-joined device, they might be prompted with **Add account to Windows?** If they enter **Yes** on the prompt, the device registers with Microsoft Entra ID. The trust type is marked as Microsoft Entra registered. After you enable Microsoft Entra hybrid join in your organization, the device also gets Microsoft Entra hybrid joined. Then two device states show up for the same device.
 
-In most cases, Microsoft Entra hybrid join takes precedence over the Microsoft Entra registered state, resulting in your device being considered Microsoft Entra hybrid joined for any authentication and Conditional Access evaluation. However, sometimes, this dual state can result in a nondeterministic evaluation of the device and cause access issues. We strongly recommend upgrading to Windows 10 version 1803 and above where we automatically clean up the Microsoft Entra registered state. Learn how to [avoid or clean up this dual state on the Windows 10 machine](hybrid-join-plan#review-things-you-should-know).
+In most cases, Microsoft Entra hybrid join takes precedence over the Microsoft Entra registered state, resulting in your device being considered Microsoft Entra hybrid joined for any authentication and Conditional Access evaluation. However, sometimes, this dual state can result in a nondeterministic evaluation of the device and cause access issues. We strongly recommend upgrading to Windows 10 version 1803 and above where we automatically clean up the Microsoft Entra registered state. Learn how to [avoid or clean up this dual state on the Windows 10 machine](hybrid-join-plan.md#review-things-you-should-know).
 
 ### Why do my users have issues on Windows 10 Microsoft Entra hybrid joined devices after changing their UPN?
 

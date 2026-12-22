@@ -52,21 +52,21 @@ User consent by nonadministrators is possible only in organizations where user c
 
 ### User consent settings
 
-Users are in control of their data. A Privileged Administrator can configure whether nonadministrator users are allowed to grant user consent to an application. This setting can take into account aspects of the application and the application's publisher, and the permissions being requested. For step by step instructions on how to configure user consent, see [Configure user consent settings](configure-user-consent).
+Users are in control of their data. A Privileged Administrator can configure whether nonadministrator users are allowed to grant user consent to an application. This setting can take into account aspects of the application and the application's publisher, and the permissions being requested. For step by step instructions on how to configure user consent, see [Configure user consent settings](configure-user-consent.md).
 
 As an administrator, you can choose whether user consent is allowed. If you choose to allow user consent, you can also choose what conditions must be met before a user can consent to an application.
 
 By choosing which application consent policies apply for all users, you can set limits on when users are allowed to grant consent to applications. The consent policies also inform when users are required to request administrator review and approval. The Microsoft Entra admin center provides the following built-in options:
 
 - *You can disable user consent*. Users can't grant permissions to applications. Users continue to sign in to applications they already consented to or to applications that administrators grant consent to on their behalf. However, they're not allowed to consent to new permissions to applications on their own. Only users who are granted a directory role that includes the permission to grant consent can consent to new applications.
-- *Users can consent to applications from verified publishers or your organization, but only for permissions you select*. All users can consent only to applications published by a [verified publisher](../../identity-platform/publisher-verification-overview) and applications that are registered in your tenant. Users can consent only to the permissions classified as *low impact*. You must [classify permissions](configure-permission-classifications) to select which permissions users are allowed to consent to.
+- *Users can consent to applications from verified publishers or your organization, but only for permissions you select*. All users can consent only to applications published by a [verified publisher](../../identity-platform/publisher-verification-overview.md) and applications that are registered in your tenant. Users can consent only to the permissions classified as *low impact*. You must [classify permissions](configure-permission-classifications.md) to select which permissions users are allowed to consent to.
 - *Users can consent to all applications*. This option allows all users to consent to any permissions that don't require admin consent, for any application.
 
-For most organizations, one of the built-in options is appropriate. Some advanced customers might want more control over the conditions that govern when users are allowed to consent. These customers can [create custom app consent policy](manage-app-consent-policies#create-a-custom-app-consent-policy-using-powershell) and configure those policies to apply to user consent.
+For most organizations, one of the built-in options is appropriate. Some advanced customers might want more control over the conditions that govern when users are allowed to consent. These customers can [create custom app consent policy](manage-app-consent-policies.md#create-a-custom-app-consent-policy-using-powershell) and configure those policies to apply to user consent.
 
 ## Admin consent
 
-During admin consent, a Privileged Administrator might grant an application access on behalf of other users (usually, on behalf of the entire organization). Also during admin consent, applications or services provide direct access to an API, which is used by the application if there's no signed-in user. The specific role needed to grant admin consent differs based on the permissions requested, which are outlined in the [grant admin consent](grant-admin-consent#prerequisites) article.
+During admin consent, a Privileged Administrator might grant an application access on behalf of other users (usually, on behalf of the entire organization). Also during admin consent, applications or services provide direct access to an API, which is used by the application if there's no signed-in user. The specific role needed to grant admin consent differs based on the permissions requested, which are outlined in the [grant admin consent](grant-admin-consent.md#prerequisites) article.
 
 When your organization purchases a license or subscription for a new application, you might proactively want to set up the application so that all users in the organization can use it. To avoid the need for user consent, an administrator can grant consent for the application on behalf of all users in the organization.
 
@@ -76,25 +76,25 @@ Granting admin consent on behalf of an organization is a sensitive operation, po
 
 Before you grant tenant-wide admin consent, ensure that you trust the application and the application publisher, for the level of access you're granting. If you aren't confident that you understand who controls the application and why the application is requesting the permissions, don't grant consent.
 
-For guidance on evaluating admin consent requests, see [Evaluating a request for tenant-wide admin consent](manage-consent-requests#evaluate-a-request-for-tenant-wide-admin-consent).
+For guidance on evaluating admin consent requests, see [Evaluating a request for tenant-wide admin consent](manage-consent-requests.md#evaluate-a-request-for-tenant-wide-admin-consent).
 
-For step-by-step instructions for granting tenant-wide admin consent from the Microsoft Entra admin center, see [Grant tenant-wide admin consent to an application](grant-admin-consent).
+For step-by-step instructions for granting tenant-wide admin consent from the Microsoft Entra admin center, see [Grant tenant-wide admin consent to an application](grant-admin-consent.md).
 
 ### Grant consent on behalf of a specific user
 
-Instead of granting consent for an entire organization, an admin can also use the [Microsoft Graph API](/en-us/graph/use-the-api) to grant consent to delegated permissions on behalf of a single user. For a detailed example that uses Microsoft Graph PowerShell, see [Grant consent on behalf of a single user by using PowerShell](grant-consent-single-user).
+Instead of granting consent for an entire organization, an admin can also use the [Microsoft Graph API](https://learn.microsoft.com/en-us/graph/use-the-api) to grant consent to delegated permissions on behalf of a single user. For a detailed example that uses Microsoft Graph PowerShell, see [Grant consent on behalf of a single user by using PowerShell](grant-consent-single-user.md).
 
 ### Limit user access to an application
 
-User access to applications can still be limited, even when tenant-wide admin consent is already granted. Configure the application’s properties to require user assignment to limit user access to the application. For more information, see [Methods for assigning users and groups](assign-user-or-group-access-portal).
+User access to applications can still be limited, even when tenant-wide admin consent is already granted. Configure the application’s properties to require user assignment to limit user access to the application. For more information, see [Methods for assigning users and groups](assign-user-or-group-access-portal.md).
 
-For a broader overview, including how to handle other complex scenarios, see [Use Microsoft Entra ID for application access management](what-is-access-management).
+For a broader overview, including how to handle other complex scenarios, see [Use Microsoft Entra ID for application access management](what-is-access-management.md).
 
 ## Admin consent workflow
 
 The admin consent workflow gives users a way to request admin consent for applications when they aren't allowed to consent themselves. When the admin consent workflow is enabled, users are presented with an "Approval required" window for requesting admin approval for access to the application.
 
-After users submit the admin consent request, the admins who are designated as reviewers receive a notification. The users are notified after a reviewer acts on their request. For step-by-step instructions for configuring the admin consent workflow by using the Microsoft Entra admin center, see [configure the admin consent workflow](configure-admin-consent-workflow).
+After users submit the admin consent request, the admins who are designated as reviewers receive a notification. The users are notified after a reviewer acts on their request. For step-by-step instructions for configuring the admin consent workflow by using the Microsoft Entra admin center, see [configure the admin consent workflow](configure-admin-consent-workflow.md).
 
 ### How users request admin consent
 

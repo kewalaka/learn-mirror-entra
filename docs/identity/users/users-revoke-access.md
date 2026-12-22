@@ -46,10 +46,10 @@ To mitigate the risks, you must understand how tokens work. There are many kinds
 
 Sign in with an account that has the appropriate roles. Different steps require different roles:
 
-- Disable user accounts: [User Administrator](../role-based-access-control/permissions-reference#user-administrator) for non-admin users, or [Privileged Authentication Administrator](../role-based-access-control/permissions-reference#privileged-authentication-administrator) for admin accounts.
-- Disable devices: [Cloud Device Administrator](../role-based-access-control/permissions-reference#cloud-device-administrator) at minimum.
+- Disable user accounts: [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator) for non-admin users, or [Privileged Authentication Administrator](../role-based-access-control/permissions-reference.md#privileged-authentication-administrator) for admin accounts.
+- Disable devices: [Cloud Device Administrator](../role-based-access-control/permissions-reference.md#cloud-device-administrator) at minimum.
 
-The PowerShell steps in this article also require the [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&amp;preserve-view=true). Install the required modules:
+The PowerShell steps in this article also require the [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&preserve-view=true). Install the required modules:
 
 ```PowerShell
 Install-Module Microsoft.Graph.Users
@@ -72,7 +72,7 @@ Access tokens and refresh tokens are frequently used with thick client applicati
 - If the authentication protocol allows, the app can silently reauthenticate the user by passing the refresh token to Microsoft Entra ID when the access token expires. By default, access tokens issued by Microsoft Entra ID last for 1 hour.
 - Microsoft Entra ID then reevaluates its authorization policies. If the user is still authorized, Microsoft Entra ID issues a new access token and refresh token.
 
-Access tokens might pose a security risk if they need to be revoked within a period shorter than their typical one-hour lifespan. For this reason, Microsoft is actively working to bring [continuous access evaluation](../conditional-access/concept-continuous-access-evaluation) to Office 365 applications, which helps ensure invalidation of access tokens in near real time.
+Access tokens might pose a security risk if they need to be revoked within a period shorter than their typical one-hour lifespan. For this reason, Microsoft is actively working to bring [continuous access evaluation](../conditional-access/concept-continuous-access-evaluation.md) to Office 365 applications, which helps ensure invalidation of access tokens in near real time.
 
 ## Session tokens (cookies)
 
@@ -91,12 +91,12 @@ For a hybrid environment with on-premises Active Directory synchronized with Mic
 
 As an admin in the Active Directory, connect to your on-premises network, open PowerShell, and take the following actions:
 
-1. Disable the user in Active Directory. Refer to [Disable-ADAccount](/en-us/powershell/module/activedirectory/disable-adaccount).
+1. Disable the user in Active Directory. Refer to [Disable-ADAccount](https://learn.microsoft.com/en-us/powershell/module/activedirectory/disable-adaccount).
 
     ```PowerShell
     Disable-ADAccount -Identity johndoe  
     ```
-2. Reset the user's password twice in the Active Directory. Refer to [Set-ADAccountPassword](/en-us/powershell/module/activedirectory/set-adaccountpassword).
+2. Reset the user's password twice in the Active Directory. Refer to [Set-ADAccountPassword](https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountpassword).
 
     Note
 
@@ -123,18 +123,18 @@ For an individual user, you can use the Microsoft Entra admin center to block ne
 
 For repeatable response actions, bulk response, or disabling the user's registered devices, open PowerShell, connect to Microsoft Graph with the required scopes (see Prerequisites), and take the following actions:
 
-1. Disable the user in Microsoft Entra ID. Refer to [Update-MgUser](/en-us/powershell/module/microsoft.graph.users/update-mguser).
+1. Disable the user in Microsoft Entra ID. Refer to [Update-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/update-mguser).
 
     ```PowerShell
     $User = Get-MgUser -Search UserPrincipalName:'johndoe@contoso.com' -ConsistencyLevel eventual
     Update-MgUser -UserId $User.Id -AccountEnabled:$false
     ```
-2. Revoke the user's Microsoft Entra ID refresh tokens. Refer to [Revoke-MgUserSignInSession](/en-us/powershell/module/microsoft.graph.users.actions/revoke-mgusersigninsession).
+2. Revoke the user's Microsoft Entra ID refresh tokens. Refer to [Revoke-MgUserSignInSession](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users.actions/revoke-mgusersigninsession).
 
     ```PowerShell
     Revoke-MgUserSignInSession -UserId $User.Id
     ```
-3. Disable the user's devices. Refer to [Get-MgUserRegisteredDevice](/en-us/powershell/module/microsoft.graph.users/get-mguserregistereddevice).
+3. Disable the user's devices. Refer to [Get-MgUserRegisteredDevice](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/get-mguserregistereddevice).
 
     ```PowerShell
     Get-MgUserRegisteredDevice -UserId $User.Id -All | ForEach-Object {
@@ -144,13 +144,13 @@ For repeatable response actions, bulk response, or disabling the user's register
 
 Note
 
-For information on specific roles that can perform these steps review [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference)
+For information on specific roles that can perform these steps review [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference.md)
 
 Note
 
 Azure AD and MSOnline PowerShell modules are deprecated as of March 30, 2024. To learn more, read the [deprecation update](https://techcommunity.microsoft.com/t5/microsoft-entra-blog/important-azure-ad-graph-retirement-and-powershell-module/ba-p/3848270). After this date, support for these modules are limited to migration assistance to Microsoft Graph PowerShell SDK and security fixes. The deprecated modules will continue to function through March, 30 2025.
 
-We recommend migrating to [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview) to interact with Microsoft Entra ID (formerly Azure AD). For common migration questions, refer to the [Migration FAQ](/en-us/powershell/azure/active-directory/migration-faq). *Note:* Versions 1.0.x of MSOnline may experience disruption after June 30, 2024.
+We recommend migrating to [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview) to interact with Microsoft Entra ID (formerly Azure AD). For common migration questions, refer to the [Migration FAQ](https://learn.microsoft.com/en-us/powershell/azure/active-directory/migration-faq). *Note:* Versions 1.0.x of MSOnline may experience disruption after June 30, 2024.
 
 ## When access is revoked
 
@@ -163,14 +163,14 @@ After admins take the above steps, the user can't gain new tokens for any applic
 
 - Deploy an automated provisioning and deprovisioning solution. Deprovisioning users from applications is an effective way of revoking access, especially for applications that use sessions tokens or allow users to sign in directly without a Microsoft Entra or Windows Server AD token. Develop a process to also deprovision users to apps that don't support automatic provisioning and deprovisioning. Ensure applications revoke their own session tokens and stop accepting Microsoft Entra access tokens even if they're still valid.
 
-    - Use [Microsoft Entra app provisioning](../app-provisioning/user-provisioning). Microsoft Entra app provisioning typically runs automatically every 20-40 minutes. [Configure Microsoft Entra provisioning](../saas-apps/tutorial-list) to deprovision or deactivate users in SaaS and on-premises applications. If you were using [Microsoft Identity Manager](/en-us/microsoft-identity-manager/mim-how-provision-users-adds) to automate the deprovisioning of users from on-premises applications, you can use Microsoft Entra app provisioning to reach on-premises applications with a [SQL database](../app-provisioning/on-premises-sql-connector-configure), [non-AD directory server](../app-provisioning/on-premises-ldap-connector-configure) or [other connectors](../app-provisioning/on-premises-custom-connector).
-    - For on-premises applications using Windows Server AD, you can configure Microsoft Entra Lifecycle Workflows to [update users in AD (preview)](../../id-governance/lifecycle-workflow-on-premises) when employees leave.
-    - Identify and develop a process for applications that require manual deprovisioning. For example, the [automated ServiceNow ticket creation with Microsoft Entra Entitlement Management](../../id-governance/entitlement-management-ticketed-provisioning) can open a ticket when employees lose access. Ensure admins and application owners can quickly run the required manual tasks to deprovision the user from these apps when needed.
-- [Manage your devices and applications with Microsoft Intune](/en-us/mem/intune/remote-actions/device-management). Intune-managed [devices can be reset to factory settings](/en-us/mem/intune/remote-actions/devices-wipe). If the device is unmanaged, you can [wipe the corporate data from managed apps](/en-us/mem/intune/apps/apps-selective-wipe). These processes are effective for removing potentially sensitive data from end users' devices. However, for either process to be triggered, the device must be connected to the internet. If the device is offline, it still has access to any locally stored data.
+    - Use [Microsoft Entra app provisioning](../app-provisioning/user-provisioning.md). Microsoft Entra app provisioning typically runs automatically every 20-40 minutes. [Configure Microsoft Entra provisioning](../saas-apps/tutorial-list.md) to deprovision or deactivate users in SaaS and on-premises applications. If you were using [Microsoft Identity Manager](https://learn.microsoft.com/en-us/microsoft-identity-manager/mim-how-provision-users-adds) to automate the deprovisioning of users from on-premises applications, you can use Microsoft Entra app provisioning to reach on-premises applications with a [SQL database](../app-provisioning/on-premises-sql-connector-configure.md), [non-AD directory server](../app-provisioning/on-premises-ldap-connector-configure.md) or [other connectors](../app-provisioning/on-premises-custom-connector.md).
+    - For on-premises applications using Windows Server AD, you can configure Microsoft Entra Lifecycle Workflows to [update users in AD (preview)](../../id-governance/lifecycle-workflow-on-premises.md) when employees leave.
+    - Identify and develop a process for applications that require manual deprovisioning. For example, the [automated ServiceNow ticket creation with Microsoft Entra Entitlement Management](../../id-governance/entitlement-management-ticketed-provisioning.md) can open a ticket when employees lose access. Ensure admins and application owners can quickly run the required manual tasks to deprovision the user from these apps when needed.
+- [Manage your devices and applications with Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/remote-actions/device-management). Intune-managed [devices can be reset to factory settings](https://learn.microsoft.com/en-us/mem/intune/remote-actions/devices-wipe). If the device is unmanaged, you can [wipe the corporate data from managed apps](https://learn.microsoft.com/en-us/mem/intune/apps/apps-selective-wipe). These processes are effective for removing potentially sensitive data from end users' devices. However, for either process to be triggered, the device must be connected to the internet. If the device is offline, it still has access to any locally stored data.
 
 Note
 
 Data on the device can't be recovered after a wipe.
 
-- Use [Microsoft Defender for Cloud Apps to block data download](/en-us/defender-cloud-apps/use-case-proxy-block-session-aad) when appropriate. If the data can only be accessed online, organizations can monitor sessions and achieve real-time policy enforcement.
-- Use [Continuous Access Evaluation (CAE) in Microsoft Entra ID](../conditional-access/concept-continuous-access-evaluation). CAE allows admins to revoke the session tokens and access tokens for applications that are CAE capable.
+- Use [Microsoft Defender for Cloud Apps to block data download](https://learn.microsoft.com/en-us/defender-cloud-apps/use-case-proxy-block-session-aad) when appropriate. If the data can only be accessed online, organizations can monitor sessions and achieve real-time policy enforcement.
+- Use [Continuous Access Evaluation (CAE) in Microsoft Entra ID](../conditional-access/concept-continuous-access-evaluation.md). CAE allows admins to revoke the session tokens and access tokens for applications that are CAE capable.

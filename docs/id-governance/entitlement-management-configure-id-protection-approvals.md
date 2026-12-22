@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure ID Protection-based approvals for access package requests in Entitlement Management (Preview) - Microsoft Entra ID Governance
 
-Making sure risky users don’t gain access to sensitive resources is an important part of securing your environment. You can further secure the entitlement management request process by integrating [Microsoft Entra ID Protection (IDP)](../id-protection/overview-identity-protection) signals into the access package approval workflow in Microsoft Entra ID Governance entitlement management. With ID protection, entitlement management automatically adds a new first approval stage when a user flagged as risky requests access to an access package. This feature ensures that users identified as potentially compromised or at risk are reviewed by authorized security or compliance approvers before access requests are routed for standard approval routing. This article describes how to further secure your entitlement request process with ID Protection.
+Making sure risky users don’t gain access to sensitive resources is an important part of securing your environment. You can further secure the entitlement management request process by integrating [Microsoft Entra ID Protection (IDP)](../id-protection/overview-identity-protection.md) signals into the access package approval workflow in Microsoft Entra ID Governance entitlement management. With ID protection, entitlement management automatically adds a new first approval stage when a user flagged as risky requests access to an access package. This feature ensures that users identified as potentially compromised or at risk are reviewed by authorized security or compliance approvers before access requests are routed for standard approval routing. This article describes how to further secure your entitlement request process with ID Protection.
 
 ## License requirements
 
@@ -50,8 +50,8 @@ If a tenant enables this setting and later no longer has Microsoft Entra ID P2, 
 
 ## Prerequisites
 
-- [Microsoft Entra ID Protection deployed](../id-protection/how-to-deploy-identity-protection) and user risk detection active.
-- At least one user assigned the [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) role to review requests from risky users.
+- [Microsoft Entra ID Protection deployed](../id-protection/how-to-deploy-identity-protection.md) and user risk detection active.
+- At least one user assigned the [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) role to review requests from risky users.
 
 ## How risk-based approvals work
 
@@ -70,28 +70,28 @@ When a user requests access to an access package through the **My Access** porta
 
     - If approved, the request continues through the rest of the regular access package approval steps.
     - If denied, the request is closed, recorded in the audit logs, and no further approval routing takes place.
-5. **Audit logging**: All actions (approval and denial) and outcomes are captured in [Entitlement Management logs](entitlement-management-logs-and-reporting) for reporting and compliance visibility.
+5. **Audit logging**: All actions (approval and denial) and outcomes are captured in [Entitlement Management logs](entitlement-management-logs-and-reporting.md) for reporting and compliance visibility.
 
 ## Configure ID protection-based approvals for an access package using the Microsoft Entra admin center
 
 To configure ID protection-based approvals for an access package in the Microsoft Entra admin center, you'd do the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Entitlement management** &gt; **Control configurations**.
-3. On the control configurations screen, you're able to see the options[![Screenshot of the control configuration cards in Entitlement Management.](media/entitlement-management-configure-risk-approvals/control-configurations-cards.png)](media/entitlement-management-configure-risk-approvals/control-configurations-cards.png#lightbox)
+3. On the control configurations screen, you're able to see the options[![Screenshot of the control configuration cards in Entitlement Management.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-configure-risk-approvals/control-configurations-cards.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-configure-risk-approvals/control-configurations-cards.png#lightbox)
 4. On the card **Risk-based approval (Preview)**, select **View settings**.
-5. On the risk-based approval page, next to **Require approval for users with ID protection risk (Preview)**, select **Customize**. (See the separate article if you also want to configure [insider risk management-based approvals](entitlement-management-configure-insider-risk-management-approvals).) ![Screenshot of the risk-based approval overview screen.](media/entitlement-management-configure-risk-approvals/risk-based-approval-overview.png)
-6. You can set the ID protection user risk level and then select **Save**.![Screenshot of the ID protection risk settings in entitlement management.](media/entitlement-management-configure-risk-approvals/id-protection-risk-settings.png)
+5. On the risk-based approval page, next to **Require approval for users with ID protection risk (Preview)**, select **Customize**. (See the separate article if you also want to configure [insider risk management-based approvals](entitlement-management-configure-insider-risk-management-approvals.md).) ![Screenshot of the risk-based approval overview screen.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-configure-risk-approvals/risk-based-approval-overview.png)
+6. You can set the ID protection user risk level and then select **Save**.![Screenshot of the ID protection risk settings in entitlement management.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-configure-risk-approvals/id-protection-risk-settings.png)
 
 ## Reviewing a risky user's request
 
-To review the pending request from a risky user, the approver must have the [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) role.
+To review the pending request from a risky user, the approver must have the [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) role.
 
 When a risky user submits a request for an access package, administrators are able to see their pending status via the requests page within the access package:
 
-![Screenshot of a pending request for an access package by a risky user.](media/entitlement-management-configure-risk-approvals/risky-user-pending-request.png)
+![Screenshot of a pending request for an access package by a risky user.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-configure-risk-approvals/risky-user-pending-request.png)
 
-A user set as an approver, or fallback approver, for risky users can view the request and approve or deny via the my access portal: [![Screenshot of the approvals page in my access showing the risky user.](media/entitlement-management-configure-risk-approvals/risky-user-approvals.png)](media/entitlement-management-configure-risk-approvals/risky-user-approvals.png#lightbox)
+A user set as an approver, or fallback approver, for risky users can view the request and approve or deny via the my access portal: [![Screenshot of the approvals page in my access showing the risky user.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-configure-risk-approvals/risky-user-approvals.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-configure-risk-approvals/risky-user-approvals.png#lightbox)
 
 Note
 

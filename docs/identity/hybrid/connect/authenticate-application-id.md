@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Authenticate to Microsoft Entra ID by Using Application Identity - Microsoft Entra ID
 
-Microsoft Entra Connect uses the [Microsoft Entra Connector account](reference-connect-accounts-permissions#accounts-used-for-microsoft-entra-connect) to authenticate and sync identities from Active Directory to Microsoft Entra Connect. This account uses a username and password to authenticate requests.
+Microsoft Entra Connect uses the [Microsoft Entra Connector account](reference-connect-accounts-permissions.md#accounts-used-for-microsoft-entra-connect) to authenticate and sync identities from Active Directory to Microsoft Entra Connect. This account uses a username and password to authenticate requests.
 
 To enhance the security of the service, we're rolling out an application identity that uses Oauth 2.0 client credential flow with certificate credentials. In this new method, Microsoft Entra or an administrator creates a single tenant non-Microsoft application in Microsoft Entra ID and uses one of the following relevant certificate management options for the credentials.
 
@@ -45,7 +45,7 @@ Microsoft Entra Connect provides three options for application and certificate m
 
 Note
 
-The [Application Administrator](../../role-based-access-control/permissions-reference#application-administrator) role grants the ability to consent for application permissions, except for application permissions for Azure AD Graph and Microsoft Graph. This means that the application administrator can still consent to application permissions for other apps, notably the AWS first-party app, and SSPR first-party app.
+The [Application Administrator](../../role-based-access-control/permissions-reference.md#application-administrator) role grants the ability to consent for application permissions, except for application permissions for Azure AD Graph and Microsoft Graph. This means that the application administrator can still consent to application permissions for other apps, notably the AWS first-party app, and SSPR first-party app.
 
 This role also grants the ability to manage application credentials. User assigned to this role can add credentials to an application (notably the Connect Sync) and use those credentials to impersonate the application's identity. This might be an elevation of privilege over what the user can do via their role assignments.
 
@@ -55,9 +55,9 @@ Microsoft Entra Connect manages the application and certificate, which includes 
 
 When a TPM is available, key service operations are performed within a dedicated hardware environment. In contrast, if a TPM can't be used, Microsoft Entra Connect defaults to storing the certificate in the default Microsoft Software Key Storage Provider and marks the private key as nonexportable for extra protection. Without the hardware isolation provided by a TPM, only software safeguards secure the private key, which doesn't achieve the same level of protection.
 
-For more information on TPM technology, see [Trusted Platform Module technology overview](/en-us/windows/security/hardware-security/tpm/trusted-platform-module-overview).
+For more information on TPM technology, see [Trusted Platform Module technology overview](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/trusted-platform-module-overview).
 
-[![Diagram that shows authentication with application ID.](media/authenticate-application-id/auth-1.png)](media/authenticate-application-id/auth-1.png#lightbox)
+[![Diagram that shows authentication with application ID.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/auth-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/auth-1.png#lightbox)
 
 We recommend the Microsoft Entra Connect certificate management (default) option because we manage the keys and automatically rotate the certificate on expiry. By default, Microsoft Entra Connect generates certificates with a 90-day lifetime.
 
@@ -69,15 +69,15 @@ In the Bring Your Own Certificate (BYOC) setup, the administrator manages the ce
 
 The administrator is responsible for securing the private key of the certificate and ensuring that only Microsoft Entra Connect Sync can access the private key for signing.
 
-We recommend that you use a TPM or a Hardware Security Module (HSM) to provide a hardware-based security boundary, as opposed to the default. To check the status of the TPM, use the [Get-TPM](/en-us/powershell/module/trustedplatformmodule/get-tpm) PowerShell cmdlet.
+We recommend that you use a TPM or a Hardware Security Module (HSM) to provide a hardware-based security boundary, as opposed to the default. To check the status of the TPM, use the [Get-TPM](https://learn.microsoft.com/en-us/powershell/module/trustedplatformmodule/get-tpm) PowerShell cmdlet.
 
-If you use Hyper-V virtual machines (VMs), you can enable the TPM by selecting **Security** &gt; **Enable Trusted Platform Module**. You can do this step only on generation 2 VMs. Generation 1 VMs can't be converted to generation 2 VMs. For more information, see [Generation 2 VM security settings for Hyper-V](/en-us/windows-server/virtualization/hyper-v/learn-more/generation-2-virtual-machine-security-settings-for-hyper-v) and [Enable trusted launch on existing Azure Gen2 VMs](/en-us/azure/virtual-machines/trusted-launch-existing-vm).
+If you use Hyper-V virtual machines (VMs), you can enable the TPM by selecting **Security** &gt; **Enable Trusted Platform Module**. You can do this step only on generation 2 VMs. Generation 1 VMs can't be converted to generation 2 VMs. For more information, see [Generation 2 VM security settings for Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/learn-more/generation-2-virtual-machine-security-settings-for-hyper-v) and [Enable trusted launch on existing Azure Gen2 VMs](https://learn.microsoft.com/en-us/azure/virtual-machines/trusted-launch-existing-vm).
 
 ## Bring Your Own Application
 
 In the Bring Your Own Application (BYOA) setup, administrator manages the application that Microsoft Entra Connect Sync uses to authenticate to Microsoft Entra ID, the application permissions, and the certificate credential that the application uses.
 
-The administrator [registers a Microsoft Entra app and creates a service principal](/en-us/graph/tutorial-applications-basics). The application needs the required permissions to configure Microsoft Graph PowerShell commands.
+The administrator [registers a Microsoft Entra app and creates a service principal](https://learn.microsoft.com/en-us/graph/tutorial-applications-basics). The application needs the required permissions to configure Microsoft Graph PowerShell commands.
 
 Note
 
@@ -95,11 +95,11 @@ Important
 
 New Microsoft Entra Connect Sync versions are available only via the Microsoft Entra admin center.
 
-Following up on the [What's New](../../../fundamentals/whats-new-archive#general-availability---download-microsoft-entra-connect-sync-on-the-microsoft-entra-admin-center) communication, new versions of Microsoft Entra Connect Sync are only available on the [Microsoft Entra Connect pane](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted) within the Microsoft Entra admin center and will no longer be released to the [Microsoft Download Center](https://www.microsoft.com/en-us/download/details.aspx?id=47594).
+Following up on the [What's New](../../../fundamentals/whats-new-archive.md#general-availability---download-microsoft-entra-connect-sync-on-the-microsoft-entra-admin-center) communication, new versions of Microsoft Entra Connect Sync are only available on the [Microsoft Entra Connect pane](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted) within the Microsoft Entra admin center and will no longer be released to the [Microsoft Download Center](https://www.microsoft.com/en-us/download/details.aspx?id=47594).
 
-- [Microsoft Entra Connect](https://www.microsoft.com/download/details.aspx?id=47594) version [2.5.3.0](reference-connect-version-history#2530) or greater for manual onboarding.
-- Microsoft Entra Connect version [2.5.76.0](reference-connect-version-history#25760) or greater for automatic onboarding
-- Microsoft Entra account with at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator) role.
+- [Microsoft Entra Connect](https://www.microsoft.com/download/details.aspx?id=47594) version [2.5.3.0](reference-connect-version-history.md#2530) or greater for manual onboarding.
+- Microsoft Entra Connect version [2.5.76.0](reference-connect-version-history.md#25760) or greater for automatic onboarding
+- Microsoft Entra account with at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role.
 - Optional: TPM 2.0 present and ready to use (highly recommended for security).
 
 The following extra requirements are needed for BYOA and BYOC certificate management option:
@@ -124,7 +124,7 @@ To view the current authentication configuration, run the Wizard and go to **Tas
 
 If the server is configured to use application-based authentication, you should be able to see the application (client) ID as shown in the following screenshot.
 
-[![Screenshot that shows the client ID.](media/authenticate-application-id/authentication-client-id.png)](media/authenticate-application-id/authentication-client-id.png#lightbox)
+[![Screenshot that shows the client ID.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/authentication-client-id.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/authentication-client-id.png#lightbox)
 
 Scroll down to the certificate details. The following table provides information about the certificate.
 
@@ -141,11 +141,11 @@ Scroll down to the certificate details. The following table provides information
 | **Serial number** | Uniquely identifies the certificate among certificates by the same issuer |
 | **Provider name** | Specifies the key storage provider: `Microsoft Software Key Storage Provider` for software certificates, or `Microsoft Platform Crypto Provider` for TPM-based certificates |
 
-[![Screenshot that shows the certificate.](media/authenticate-application-id/auth-7.png)](media/authenticate-application-id/auth-7.png#lightbox)
+[![Screenshot that shows the certificate.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/auth-7.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/auth-7.png#lightbox)
 
 If the server is using username and password, you should be able to see the account name as shown in the following screenshot.
 
-[![Screenshot that shows the account name.](media/authenticate-application-id/authentication-account-name.png)](media/authenticate-application-id/authentication-account-name.png#lightbox)
+[![Screenshot that shows the account name.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/authentication-account-name.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/authentication-account-name.png#lightbox)
 
 ## Installation and upgrade (managed by Microsoft Entra Connect)
 
@@ -167,7 +167,7 @@ If you want to configure application-based authentication using the default opti
 1. Start the Microsoft Entra Connect wizard
 2. Go to **Additional tasks** &gt; **Configure application-based authentication to Microsoft Entra ID** and then follow the prompts.
 
-    [![Screenshot that shows configuring application-based authentication on the Additional tasks pane.](media/authenticate-application-id/auth-4.png)](media/authenticate-application-id/auth-4.png#lightbox)
+    [![Screenshot that shows configuring application-based authentication on the Additional tasks pane.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/auth-4.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/auth-4.png#lightbox)
 
 # [BYOC with default application](#tab/byoc-default-application)
 Note
@@ -187,7 +187,7 @@ This command returns the `ConnectorIdentityType` value currently in use. The val
 1. Start the Microsoft Entra Connect wizard.
 2. Go to **Additional tasks** &gt; **Configure application-based authentication to Microsoft Entra ID** and then follow the prompts.
 
-    [![Screenshot that shows configuring application-based authentication on the Additional tasks pane.](media/authenticate-application-id/auth-4.png)](media/authenticate-application-id/auth-4.png#lightbox)
+    [![Screenshot that shows configuring application-based authentication on the Additional tasks pane.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/auth-4.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/auth-4.png#lightbox)
 
 #### Change application certificate to your own certificate
 
@@ -217,7 +217,7 @@ This command returns the `ConnectorIdentityType` value currently in use. The val
     ```
 2. In the [Microsoft Entra Admin Center](https://entra.microsoft.com), navigate to **Entra ID** **App Registrations**, and select the application that was created during the installation, configuration or the upgrade of Connect Sync. To confirm which application is used by Connect Sync, you can run the `Get-ADSyncEntraConnectorCredential` command to retrieve the application (client) ID. The username format is `{AppID}@tenantName.onmicrosoft.com`. Under **Certificate & secrets** select **Upload certificate** and upload the exported .cer file and select **Add**:
 
-    [![Screenshot that shows uploading certificate to app registration.](media/authenticate-application-id/app-registration-certificate.png)](media/authenticate-application-id/app-registration-certificate.png#lightbox)
+    [![Screenshot that shows uploading certificate to app registration.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/app-registration-certificate.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/app-registration-certificate.png#lightbox)
 3. Get the certificate Hash using the following PowerShell commands
 
     ```powershell
@@ -470,7 +470,7 @@ This command returns the `ConnectorIdentityType` value currently in use. The val
     ```
 16. In the [Microsoft Entra admin center](https://entra.microsoft.com), navigate to **Entra ID** &gt; **App Registration**, and select the application that was created in step 2. Under **Certificate & secrets**, select **Upload certificate** and upload the exported .cer file and select **Add**:
 
-    [![Screenshot that shows uploading certificate to App Registration.](media/authenticate-application-id/app-registration-certificate-bring-your-application.png)](media/authenticate-application-id/app-registration-certificate-bring-your-application.png#lightbox)
+    [![Screenshot that shows uploading certificate to App Registration.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/app-registration-certificate-bring-your-application.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/app-registration-certificate-bring-your-application.png#lightbox)
 17. Get the certificate Hash using the following PowerShell commands:
 
     ```powershell
@@ -629,7 +629,7 @@ If your configuration isn't eligible for automatic certificate rotation, you can
 1. Start the **Microsoft Entra Connect wizard**
 2. Go to **Additional tasks** &gt; **Rotate application certificate** and then follow the prompts.
 
-[![Screenshot that shows the Rotate application certificate option on the Additional tasks pane.](media/authenticate-application-id/auth-6.png)](media/authenticate-application-id/auth-6.png#lightbox)
+[![Screenshot that shows the Rotate application certificate option on the Additional tasks pane.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/auth-6.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/auth-6.png#lightbox)
 
 # [BYOC with Default Application](#tab/byoc-cert-renewal)
 When you get a warning from Microsoft Entra Connect Sync, we *highly recommend that you generate a new key and certificate and rotate the certificate* that Microsoft Entra Connect Sync uses.
@@ -660,7 +660,7 @@ When you get a warning from Microsoft Entra Connect Sync, we *highly recommend t
         ```
 2. In the [Microsoft Entra admin center](https://entra.microsoft.com) navigate to **App Registration**, and select the application that was created during the installation, configuration or the upgrade of Connect Sync. To confirm which application used by Connect Sync, you can run the `Get-ADSyncEntraConnectorCredential` command to retrieve the application (client) ID. The username format is `{AppID}@tenantName.onmicrosoft.com`. Under **Certificate & secrets**, select **Upload certificate** and upload the exported .cer file and select **Add**:
 
-    [![Screenshot that shows uploading certificate to app registration.](media/authenticate-application-id/app-registration-certificate.png)](media/authenticate-application-id/app-registration-certificate.png#lightbox)
+    [![Screenshot that shows uploading certificate to app registration.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/app-registration-certificate.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/app-registration-certificate.png#lightbox)
 3. Get the certificate Hash using the following PowerShell commands
 
     ```powershell
@@ -775,7 +775,7 @@ When you get a warning from Microsoft Entra Connect Sync, we *highly recommend t
     ```
 2. In the [Microsoft Entra admin center](https://entra.microsoft.com), navigate to **App Registration**, and select the application that was created during the installation, configuration or the upgrade of Connect Sync. To confirm which application is used by Connect Sync, you can run the `Get-ADSyncEntraConnectorCredential` command to retrieve the application (client) ID. The username format is `{AppID}@tenantName.onmicrosoft.com`. Under **Certificate & secrets**, select **Upload certificate** and upload the exported .cer file and select **Add**:
 
-    [![Screenshot that shows uploading certificate to app registration.](media/authenticate-application-id/app-registration-certificate-bring-your-application.png)](media/authenticate-application-id/app-registration-certificate-bring-your-application.png#lightbox)
+    [![Screenshot that shows uploading certificate to app registration.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/app-registration-certificate-bring-your-application.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/authenticate-application-id/app-registration-certificate-bring-your-application.png#lightbox)
 3. Get the certificate Hash using following PowerShell commands
 
     ```powershell
@@ -867,4 +867,4 @@ When you get a warning from Microsoft Entra Connect Sync, we *highly recommend t
 
 For self-signed certificates, either Microsoft Entra Managed or BYOC, an administrator must perform manual revocation by removing the `keyCredential` value from Microsoft Entra ID. An on-demand rotation of the certificate is also an option.
 
-For BYOC certificates issued by a Certificate Authority registered with Microsoft Entra ID, the administrator can follow the [certificate revocation process](../../authentication/concept-certificate-based-authentication-certificate-revocation-list#enforce-crl-validation-for-cas).
+For BYOC certificates issued by a Certificate Authority registered with Microsoft Entra ID, the administrator can follow the [certificate revocation process](../../authentication/concept-certificate-based-authentication-certificate-revocation-list.md#enforce-crl-validation-for-cas).

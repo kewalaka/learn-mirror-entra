@@ -42,10 +42,10 @@ In this tutorial, learn how to integrate your on-premises Silverfort implementat
 
 Learn more:
 
-- [Microsoft Entra hybrid joined devices](../devices/concept-hybrid-join)
+- [Microsoft Entra hybrid joined devices](../devices/concept-hybrid-join.md)
 - [Silverfort bridging to Microsoft Entra ID](https://www.silverfort.com/resources/solution-brief/silverfort-bridging-to-entra-id/)
 
-Silverfort connects assets with Microsoft Entra ID. These bridged assets appear as regular applications in Microsoft Entra ID and can be protected with [Conditional Access](../conditional-access/overview), single-sign-on (SSO), multifactor authentication, auditing and more. Use Silverfort to connect assets including:
+Silverfort connects assets with Microsoft Entra ID. These bridged assets appear as regular applications in Microsoft Entra ID and can be protected with [Conditional Access](../conditional-access/overview.md), single-sign-on (SSO), multifactor authentication, auditing and more. Use Silverfort to connect assets including:
 
 - Legacy and homegrown applications
 - Remote desktop and Secure Shell (SSH)
@@ -61,7 +61,7 @@ Use this tutorial to configure and test the Silverfort Microsoft Entra ID bridge
 
 The following diagram shows the authentication architecture orchestrated by Silverfort, in a hybrid environment.
 
-![Diagram the architecture diagram](media/silverfort-integration/silverfort-architecture-diagram.png)
+![Diagram the architecture diagram](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/silverfort-integration/silverfort-architecture-diagram.png)
 
 ### User flow
 
@@ -96,36 +96,36 @@ Set up Silverfort Microsoft Entra Adapter in your Microsoft Entra tenant:
 5. On the **Permissions requested** dialog, select **Accept**.
 6. A Registration Completed message appears in a new tab. Close this tab.
 
-    ![image shows registration completed](media/silverfort-integration/registration-completed.png)
+    ![image shows registration completed](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/silverfort-integration/registration-completed.png)
 7. On the **Settings** page, select **Save Changes**.
 8. Sign in to your Microsoft Entra account. In the left pane, select **Enterprise applications**. The **Silverfort Microsoft Entra Adapter** application appears as registered.
 9. In the Silverfort admin console, navigate to the **Policies** page and select **Create Policy**. The **New Policy** dialog appears.
 10. Enter a **Policy Name**, the application name to be created in Azure. For example, if you're adding multiple servers or applications for this policy, name it to reflect the resources covered by the policy. In the example, we create a policy for the SL-APP1 server.
 
-![image shows define policy](media/silverfort-integration/define-policy.png)
+![image shows define policy](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/silverfort-integration/define-policy.png)
 
 1. Select the **Auth Type**, and **Protocol**.
 2. In the **Users and Groups** field, select the **Edit** icon to configure users affected by the policy. These users' authentication bridges to Microsoft Entra ID.
 
-![image shows user and groups](media/silverfort-integration/user-groups.png)
+![image shows user and groups](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/silverfort-integration/user-groups.png)
 
 1. Search and select users, groups, or Organization Units (OUs).
 
-![image shows search users](media/silverfort-integration/search-users.png)
+![image shows search users](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/silverfort-integration/search-users.png)
 
 1. Selected users appear in the **SELECTED** box.
 
-![image shows selected user](media/silverfort-integration/select-user.png)
+![image shows selected user](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/silverfort-integration/select-user.png)
 
 1. Select the **Source** for which the policy applies. In this example, **All Devices** is selected.
 
-    ![image shows source](media/silverfort-integration/source.png)
+    ![image shows source](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/silverfort-integration/source.png)
 2. Set the **Destination** to SL-App1. Optional: You can select the **edit** button to change or add more resources, or groups of resources.
 
-    ![image shows destination](media/silverfort-integration/destination.png)
+    ![image shows destination](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/silverfort-integration/destination.png)
 3. For Action, select **Entra ID BRIDGE**.
 4. Select **Save**. You're prompted to turn on the policy.
 5. In the Entra ID Bridge section, the policy appears on the Policies page.
 6. Return to the Microsoft Entra account, and navigate to **Enterprise applications**. The new Silverfort application appears. You can include this application in Conditional Access policies.
 
-Learn more: [Tutorial: Secure user sign-in events with Microsoft Entra multifactor authentication](../authentication/tutorial-enable-azure-mfa?bc=/azure/active-directory/conditional-access/breadcrumb/toc.json&amp;toc=/azure/active-directory/conditional-access/toc.json#create-a-conditional-access-policy).
+Learn more: [Tutorial: Secure user sign-in events with Microsoft Entra multifactor authentication](https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-azure-mfa?bc=/azure/active-directory/conditional-access/breadcrumb/toc.json&toc=/azure/active-directory/conditional-access/toc.json#create-a-conditional-access-policy).

@@ -40,45 +40,45 @@ Learn how to configure and test Microsoft Entra Conditional Access
 
 ### Overview
 
-- [What is Conditional Access?](overview)
+- [What is Conditional Access?](overview.md)
 
 ### Concept
 
-- [What are conditions?](concept-conditional-access-conditions)
-- [How can I define locations?](concept-assignment-network)
-- [Conditional Access service dependencies](service-dependencies)
+- [What are conditions?](concept-conditional-access-conditions.md)
+- [How can I define locations?](concept-assignment-network.md)
+- [Conditional Access service dependencies](service-dependencies.md)
 
 ## Deploy Conditional Access
 
 ### Concept
 
-- [Plan a Conditional Access deployment](plan-conditional-access)
+- [Plan a Conditional Access deployment](plan-conditional-access.md)
 
 ### How-To Guide
 
-- [Block legacy authentication](policy-block-legacy-authentication)
-- [Troubleshooting using the What If tool](what-if-tool)
+- [Block legacy authentication](policy-block-legacy-authentication.md)
+- [Troubleshooting using the What If tool](what-if-tool.md)
 
 ## Common Conditional Access policies
 
 ### Concept
 
-- [Common Conditional Access policies](concept-conditional-access-policy-common)
+- [Common Conditional Access policies](concept-conditional-access-policy-common.md)
 
 ### How-To Guide
 
-- [Require MFA for administrators](policy-old-require-mfa-admin)
-- [Require MFA for Azure management](policy-old-require-mfa-azure-mgmt)
-- [Block legacy authentication](policy-block-legacy-authentication)
-- [Risk-based Conditional Access (Requires Microsoft Entra ID P2)](policy-risk-based-sign-in)
-- [Require trusted location for MFA registration](policy-all-users-security-info-registration)
-- [Block access by location](policy-block-by-location)
-- [Require compliant device](policy-alt-all-users-compliant-hybrid-or-mfa)
-- [Require identity verification (preview)](policy-require-identity-verification)
+- [Require MFA for administrators](policy-old-require-mfa-admin.md)
+- [Require MFA for Azure management](policy-old-require-mfa-azure-mgmt.md)
+- [Block legacy authentication](policy-block-legacy-authentication.md)
+- [Risk-based Conditional Access (Requires Microsoft Entra ID P2)](policy-risk-based-sign-in.md)
+- [Require trusted location for MFA registration](policy-all-users-security-info-registration.md)
+- [Block access by location](policy-block-by-location.md)
+- [Require compliant device](policy-alt-all-users-compliant-hybrid-or-mfa.md)
+- [Require identity verification (preview)](policy-require-identity-verification.md)
 
 ## Conditional Access optimization agent
 
 ### How-To Guide
 
-- [Get started with optimization agent](../../security-copilot/conditional-access-agent-optimization)
-- [Review optimization agent suggestions](../../security-copilot/conditional-access-agent-optimization-review-suggestions)
+- [Get started with optimization agent](../../security-copilot/conditional-access-agent-optimization.md)
+- [Review optimization agent suggestions](../../security-copilot/conditional-access-agent-optimization-review-suggestions.md)

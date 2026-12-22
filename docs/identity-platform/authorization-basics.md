@@ -40,7 +40,7 @@ Authentication and authorization are concepts that aren't limited to only users.
 
 ## Authorization approaches
 
-There are several common approaches to handle authorization. [Role-based access control](custom-rbac-for-developers) is currently the most common approach using Microsoft identity platform.
+There are several common approaches to handle authorization. [Role-based access control](custom-rbac-for-developers.md) is currently the most common approach using Microsoft identity platform.
 
 ### Authentication as authorization
 
@@ -58,7 +58,7 @@ In advanced RBAC implementations, roles may be mapped to collections of permissi
 
 Note
 
-[Application RBAC](custom-rbac-for-developers) differs from [Azure RBAC](/en-us/azure/role-based-access-control/overview) and [Microsoft Entra RBAC](../identity/role-based-access-control/custom-overview#understand-azure-ad-role-based-access-control). Azure custom roles and built-in roles are both part of Azure RBAC, which helps manage Azure resources. Microsoft Entra RBAC allows management of Microsoft Entra resources.
+[Application RBAC](custom-rbac-for-developers.md) differs from [Azure RBAC](https://learn.microsoft.com/en-us/azure/role-based-access-control/overview) and [Microsoft Entra RBAC](../identity/role-based-access-control/custom-overview.md#understand-azure-ad-role-based-access-control). Azure custom roles and built-in roles are both part of Azure RBAC, which helps manage Azure resources. Microsoft Entra RBAC allows management of Microsoft Entra resources.
 
 ### Attribute-based access control
 
@@ -66,14 +66,14 @@ Attribute-based access control (ABAC) is a more fine-grained access control mech
 
 One advantage of ABAC is that more granular and dynamic access control can be achieved through rule and condition evaluations without the need to create large numbers of specific roles and RBAC assignments.
 
-One method for achieving ABAC with Microsoft Entra ID is using [dynamic membership groups](../identity/users/groups-create-rule). Dynamic groups allow administrators to dynamically assign users to groups based on specific user attributes with desired values. For example, an Authors group could be created where all users with the job title Author are dynamically assigned to the Authors group. Dynamic groups can be used in combination with RBAC for authorization where you map roles to groups and dynamically assign users to groups.
+One method for achieving ABAC with Microsoft Entra ID is using [dynamic membership groups](../identity/users/groups-create-rule.md). Dynamic groups allow administrators to dynamically assign users to groups based on specific user attributes with desired values. For example, an Authors group could be created where all users with the job title Author are dynamically assigned to the Authors group. Dynamic groups can be used in combination with RBAC for authorization where you map roles to groups and dynamically assign users to groups.
 
-[Azure ABAC](/en-us/azure/role-based-access-control/conditions-overview) is an example of an ABAC solution that is available today. Azure ABAC builds on Azure RBAC by adding role assignment conditions based on attributes in the context of specific actions.
+[Azure ABAC](https://learn.microsoft.com/en-us/azure/role-based-access-control/conditions-overview) is an example of an ABAC solution that is available today. Azure ABAC builds on Azure RBAC by adding role assignment conditions based on attributes in the context of specific actions.
 
 ## Implementing authorization
 
-Authorization logic is often implemented within the applications or solutions where access control is required. In many cases, application development platforms offer middleware or other API solutions that simplify the implementation of authorization. Examples include use of the [AuthorizeAttribute](/en-us/aspnet/core/security/authorization/simple?view=aspnetcore-5.0&amp;preserve-view=true) in ASP.NET or [Route Guards](scenario-spa-sign-in?tabs=angular2#sign-in-with-a-pop-up-window) in Angular.
+Authorization logic is often implemented within the applications or solutions where access control is required. In many cases, application development platforms offer middleware or other API solutions that simplify the implementation of authorization. Examples include use of the [AuthorizeAttribute](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/simple?view=aspnetcore-5.0&preserve-view=true) in ASP.NET or [Route Guards](https://learn.microsoft.com/en-us/entra/identity-platform/scenario-spa-sign-in?tabs=angular2#sign-in-with-a-pop-up-window) in Angular.
 
-For authorization approaches that rely on information about the authenticated entity, an application evaluates information exchanged during authentication. For example, by using the information that was provided within a [security token](security-tokens). If you are planning on using information from tokens for authorization, we recommend following [this guidance on properly securing apps through claims validation](claims-validation). For information not contained in a security token, an application might make extra calls to external resources.
+For authorization approaches that rely on information about the authenticated entity, an application evaluates information exchanged during authentication. For example, by using the information that was provided within a [security token](security-tokens.md). If you are planning on using information from tokens for authorization, we recommend following [this guidance on properly securing apps through claims validation](claims-validation.md). For information not contained in a security token, an application might make extra calls to external resources.
 
 It's not strictly necessary for developers to embed authorization logic entirely within their applications. Instead, dedicated authorization services can be used to centralize authorization implementation and management.

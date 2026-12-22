@@ -41,17 +41,17 @@ Cloud Sync uses the Microsoft Entra provisioning agent. The following sections d
 
 Note
 
-Cloud Sync can be used for tenants in the Microsoft Commercial, US Government, and [21Vianet (China)](/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-operated-by-21vianet) clouds. SSPR for on-premises identities isn't available with Cloud Sync in the 21Vianet (China) cloud.
+Cloud Sync can be used for tenants in the Microsoft Commercial, US Government, and [21Vianet (China)](https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-operated-by-21vianet) clouds. SSPR for on-premises identities isn't available with Cloud Sync in the 21Vianet (China) cloud.
 
 ## Migrating from Microsoft Entra Connect Sync?
 
 If you currently use Microsoft Entra Connect Sync, choose your migration path in this order:
 
-1. Review the [migration decision guide](connect-to-cloud-sync-decision-guide#comparison-between-microsoft-entra-connect-and-cloud-sync) to determine whether Cloud Sync supports your organization's requirements.
-2. If your organization and active Connect Sync installation meet the [guided migration-tool requirements](migrate-connect-sync-cloud-sync-tool#prerequisites), use the guided tool.
-3. If the guided tool doesn't support your scenario, use a documented manual migration procedure only when one is available. Otherwise, continue using Connect Sync. Review the [migration overview](migrate-azure-ad-connect-to-cloud-sync#choose-a-migration-path) and [manual migration tutorial](tutorial-pilot-aadc-aadccp#considerations) to identify the applicable guidance.
+1. Review the [migration decision guide](connect-to-cloud-sync-decision-guide.md#comparison-between-microsoft-entra-connect-and-cloud-sync) to determine whether Cloud Sync supports your organization's requirements.
+2. If your organization and active Connect Sync installation meet the [guided migration-tool requirements](migrate-connect-sync-cloud-sync-tool.md#prerequisites), use the guided tool.
+3. If the guided tool doesn't support your scenario, use a documented manual migration procedure only when one is available. Otherwise, continue using Connect Sync. Review the [migration overview](migrate-azure-ad-connect-to-cloud-sync.md#choose-a-migration-path) and [manual migration tutorial](tutorial-pilot-aadc-aadccp.md#considerations) to identify the applicable guidance.
 
-For common questions, see the [migration FAQ](cloud-sync-migration-faq). If you require device synchronization, review [Device Sync](device-sync) separately from guided-tool eligibility.
+For common questions, see the [migration FAQ](cloud-sync-migration-faq.md). If you require device synchronization, review [Device Sync](device-sync.md) separately from guided-tool eligibility.
 
 ## Core architecture and components
 
@@ -61,7 +61,7 @@ Cloud Sync is built on a cloud-first architecture with two key components:
 
 **Microsoft Entra provisioning service**: A cloud-based orchestration service that manages synchronization configuration, scheduling, and processing. This service uses the same infrastructure as other Microsoft Entra provisioning capabilities and operates on a scheduler-based model with synchronization occurring every two minutes.
 
-[![Diagram of basic cloud sync.](media/what-is-cloud-sync/architecture-2.png)](media/what-is-cloud-sync/architecture-2.png#lightbox)
+[![Diagram of basic cloud sync.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/what-is-cloud-sync/architecture-2.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/what-is-cloud-sync/architecture-2.png#lightbox)
 
 ## How Cloud Sync works
 
@@ -79,7 +79,7 @@ Cloud sync leverages the System for Cross-domain Identity Management (SCIM) stan
 | Cloud-managed configuration | All synchronization configuration is stored and managed in Microsoft Entra ID through the Microsoft Entra admin center. Administrators can modify settings, monitor status, and troubleshoot issues from any location without VPN access. |
 | High availability through multi-agent support | Cloud sync supports multiple active provisioning agents deployed across different servers, providing automatic failover without configuration changes. Synchronization continues seamlessly when individual agents become unavailable. |
 | Disconnected forest synchronization | Cloud sync natively handles multiple disconnected Active Directory forests without requiring complex configurations or multiple synchronization instances. This capability supports mergers and acquisitions, historical multi-forest environments, and scenarios where forests cannot be connected. |
-| Device synchronization | Cloud Sync can synchronize Active Directory computer objects to Microsoft Entra ID so devices can become Microsoft Entra hybrid joined. For configuration steps, see [Configure device sync with Microsoft Entra Cloud Sync](device-sync). |
+| Device synchronization | Cloud Sync can synchronize Active Directory computer objects to Microsoft Entra ID so devices can become Microsoft Entra hybrid joined. For configuration steps, see [Configure device sync with Microsoft Entra Cloud Sync](device-sync.md). |
 | Simplified installation and management | The lightweight agent model requires minimal server resources and can be deployed on domain controllers or dedicated servers. Agents automatically receive security updates and patches from Microsoft. |
 | Advanced provisioning scenarios | Cloud sync enables cloud-to-AD provisioning scenarios, including group provisioning to Active Directory for governing on-premises applications. This bidirectional capability supports modern identity architectures where Microsoft Entra ID serves as the authoritative identity source. |
 
@@ -89,7 +89,7 @@ With Microsoft Entra Cloud Sync, provisioning orchestration occurs entirely in M
 
 This architectural difference enables scenarios that are complex or impossible with traditional approaches, such as synchronizing from multiple disconnected forests to a single Microsoft Entra tenant without forest consolidation.
 
-For a detailed feature comparison table, see [Cloud Sync and Microsoft Entra Connect feature comparison](connect-to-cloud-sync-decision-guide#comparison-between-microsoft-entra-connect-and-cloud-sync).
+For a detailed feature comparison table, see [Cloud Sync and Microsoft Entra Connect feature comparison](connect-to-cloud-sync-decision-guide.md#comparison-between-microsoft-entra-connect-and-cloud-sync).
 
 ## Microsoft Entra Cloud Sync video
 
@@ -105,7 +105,7 @@ Cloud Sync is designed to modernize hybrid identity infrastructure and enable sc
 - Multi-forest organizations where forest consolidation is not feasible
 - Organizations implementing cloud-first identity strategies with cloud-to-AD provisioning needs
 
-For organizations evaluating migration from Microsoft Entra Connect or implementing new hybrid identity solutions, Cloud Sync offers significant architectural advantages. For detailed feature comparison, migration planning, and readiness assessment, see [Migrate from Microsoft Entra Connect to Cloud Sync: Decision Guide](connect-to-cloud-sync-decision-guide).
+For organizations evaluating migration from Microsoft Entra Connect or implementing new hybrid identity solutions, Cloud Sync offers significant architectural advantages. For detailed feature comparison, migration planning, and readiness assessment, see [Migrate from Microsoft Entra Connect to Cloud Sync: Decision Guide](connect-to-cloud-sync-decision-guide.md).
 
 ## Integration with Microsoft Entra ecosystem
 

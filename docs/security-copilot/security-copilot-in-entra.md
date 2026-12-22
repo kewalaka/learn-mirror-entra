@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Security Copilot in Microsoft Entra
 
-[Microsoft Security Copilot](/en-us/security-copilot/microsoft-security-copilot) is a platform that brings together the power of AI and human expertise to help administrators and security teams respond to attacks faster and more effectively. Microsoft Entra is one of the Microsoft plugins that enable the Security Copilot platform to generate accurate and relevant information. Through this plugin, Security Copilot can help you investigate and resolve identity risks, assess identities and access with AI-driven intelligence, and complete complex tasks quickly. Security Copilot gets insights from your Microsoft Entra users, groups, sign-in logs, audit logs, and more, while also providing contextualized insights and recommendations in security best practices.
+[Microsoft Security Copilot](https://learn.microsoft.com/en-us/security-copilot/microsoft-security-copilot) is a platform that brings together the power of AI and human expertise to help administrators and security teams respond to attacks faster and more effectively. Microsoft Entra is one of the Microsoft plugins that enable the Security Copilot platform to generate accurate and relevant information. Through this plugin, Security Copilot can help you investigate and resolve identity risks, assess identities and access with AI-driven intelligence, and complete complex tasks quickly. Security Copilot gets insights from your Microsoft Entra users, groups, sign-in logs, audit logs, and more, while also providing contextualized insights and recommendations in security best practices.
 
 You can explore sign-ins and risky users, get contextualized insights on how to resolve incidents, learn how to protect accounts using natural language. Built on top of real-time machine learning, Security Copilot can help you find gaps in access policies, generate identity workflows, and troubleshoot faster. Security Copilot can assist with scenarios across different products in the Microsoft Entra admin center, such as an incident investigation that includes the Microsoft Entra ID Protection risky user reports and Microsoft Entra sign-in logs.
 
@@ -47,20 +47,20 @@ Security Copilot in Microsoft Entra includes the standalone Security Copilot exp
 
 For more information, see:
 
-- [Microsoft Security Copilot experiences](/en-us/security-copilot/experiences-security-copilot)
-- [Microsoft Security Copilot agents](/en-us/security-copilot/agents-overview)
-- [Microsoft Security Copilot scenarios](entra-security-scenarios)
+- [Microsoft Security Copilot experiences](https://learn.microsoft.com/en-us/security-copilot/experiences-security-copilot)
+- [Microsoft Security Copilot agents](https://learn.microsoft.com/en-us/security-copilot/agents-overview)
+- [Microsoft Security Copilot scenarios](entra-security-scenarios.md)
 
 ## Get started
 
 In the Security Copilot platform, Microsoft Entra is a plugin that provides access to your organization's identity data and insights. To use Security Copilot in Microsoft Entra, you need to onboard to Security Copilot and turn on the Microsoft Entra plugin.
 
-1. Onboard to Security Copilot by following the [Get started with Microsoft Security Copilot](/en-us/security-copilot/get-started-security-copilot)guide.
+1. Onboard to Security Copilot by following the [Get started with Microsoft Security Copilot](https://learn.microsoft.com/en-us/security-copilot/get-started-security-copilot)guide.
     - This guide contains guidance around subscription requirements, billing, and capacity.
-    - Take a moment to [understand authentication in Microsoft Security Copilot](/en-us/security-copilot/authentication).
+    - Take a moment to [understand authentication in Microsoft Security Copilot](https://learn.microsoft.com/en-us/security-copilot/authentication).
 2. In the Security Copilot standalone experience, select the **Sources** icon from the prompt bar and turn on the Microsoft Entra plugin for Security Copilot, if it's not already on.
 
-Once you're all set up in Security Copilot, you can start using [natural language prompts](/en-us/security-copilot/prompting-security-copilot) to help remediate identity-based incidents. You can always check the **Promptbook library** in the standalone [Security Copilot](https://securitycopilot.microsoft.com/) experience for more examples.
+Once you're all set up in Security Copilot, you can start using [natural language prompts](https://learn.microsoft.com/en-us/security-copilot/prompting-security-copilot) to help remediate identity-based incidents. You can always check the **Promptbook library** in the standalone [Security Copilot](https://securitycopilot.microsoft.com/) experience for more examples.
 
 - *Give me all user details for karita@woodgrovebank.com and extract the user Object ID.*
 - *Does karita@woodgrovebank.com have any registered devices in Microsoft Entra?*
@@ -72,10 +72,10 @@ Once you're all set up in Security Copilot, you can start using [natural languag
 
 Copilot chat is available directly from the left side navigation in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../identity/role-based-access-control/permissions-reference#security-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader).
 2. Select **Copilot chat** from the side navigation menu.
 
-    [![Screenshot of the Copilot chat option in the Microsoft Entra admin center.](media/security-copilot-in-entra/copilot-chat-left-nav.png)](media/security-copilot-in-entra/copilot-chat-left-nav-expanded.png#lightbox)
+    [![Screenshot of the Copilot chat option in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/security-copilot/media/security-copilot-in-entra/copilot-chat-left-nav.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/security-copilot-in-entra/copilot-chat-left-nav-expanded.png#lightbox)
 3. Enter a question or task in the chat prompt bar, or select one of the suggestion cards to get started.
 
 The **Entra Copilot** panel opens with the following options:
@@ -86,7 +86,7 @@ The **Entra Copilot** panel opens with the following options:
 
 The Microsoft Entra Copilot chat experience is designed to meet you where you are in your workflow and stay with you when needed. You can expand or collapse the chat history pane on the left and switch between "sidecar mode" and "fullscreen mode" in the upper-right corner.
 
-[![Screenshot of the Copilot chat buttons to expand and collapse the views.](media/security-copilot-in-entra/copilot-chat-collapse-buttons.png)](media/security-copilot-in-entra/copilot-chat-collapse-buttons.png#lightbox)
+[![Screenshot of the Copilot chat buttons to expand and collapse the views.](https://learn.microsoft.com/en-us/entra/security-copilot/media/security-copilot-in-entra/copilot-chat-collapse-buttons.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/security-copilot-in-entra/copilot-chat-collapse-buttons.png#lightbox)
 
 In addition, when you navigate around the Microsoft Entra admin center from the Copilot chat experience, the sidecar remains open in the new page, allowing you to continue your conversation with Copilot without interruption.
 
@@ -96,8 +96,8 @@ Copilot in Microsoft Entra uses AI and machine learning to process data and gene
 
 All key features have an option for providing feedback, but the exact steps vary based on the feature. Look for the thumbs up and thumbs down icons to let us know if the response was helpful or not.
 
-![Screenshot of the Copilot thumbs up and thumbs down icons for providing feedback.](media/copilot-security-entra/thumbs-up-thumbs-down.png)
+![Screenshot of the Copilot thumbs up and thumbs down icons for providing feedback.](https://learn.microsoft.com/en-us/entra/security-copilot/media/copilot-security-entra/thumbs-up-thumbs-down.png)
 
 ## Privacy and data security in Security Copilot
 
-To understand how Security Copilot handles your prompts and the data that’s retrieved from the service(prompt output), see [Privacy and data security in Microsoft Security Copilot](/en-us/security-copilot/privacy-data-security).
+To understand how Security Copilot handles your prompts and the data that’s retrieved from the service(prompt output), see [Privacy and data security in Microsoft Security Copilot](https://learn.microsoft.com/en-us/security-copilot/privacy-data-security).

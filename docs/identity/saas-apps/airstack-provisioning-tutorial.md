@@ -39,7 +39,7 @@ The objective of this article is to demonstrate the steps to be performed in Air
 
 Note
 
-This article describes a connector built on top of the Microsoft Entra user Provisioning Service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+This article describes a connector built on top of the Microsoft Entra user Provisioning Service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 Note
 
@@ -51,9 +51,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - An Airstack tenant.
 - A user account in Airstack with Admin permissions.
@@ -64,7 +64,7 @@ Microsoft Entra ID uses a concept called *assignments* to determine which users 
 
 Before configuring and enabling automatic user provisioning, you should decide which users and/or groups in Microsoft Entra ID need access to Airstack. Once decided, you can assign these users and/or groups to Airstack by following the instructions here:
 
-- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal)
+- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal.md)
 
 ## Important tips for assigning users to Airstack
 
@@ -75,13 +75,13 @@ Before configuring and enabling automatic user provisioning, you should decide w
 
 1. Sign in to your Airstack Admin Console. Navigate to **Settings**.
 
-    ![Airstack Admin Console](media/airstack-provisioning-tutorial/airstackadminmenu.png)
+    ![Airstack Admin Console](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/airstack-provisioning-tutorial/airstackadminmenu.png)
 2. Navigate to **Azure Config** on the menu located to the left side of the screen.
 
-    ![Airstack Add SCIM](media/airstack-provisioning-tutorial/azureconfig.png)
+    ![Airstack Add SCIM](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/airstack-provisioning-tutorial/azureconfig.png)
 3. Select **Generate** button. Copy the **Secret Token for Azure**. This value is entered in the Secret Token field in the Provisioning tab of your Airstack application.
 
-    ![Airstack Create Token](media/airstack-provisioning-tutorial/generatetoken.png)
+    ![Airstack Create Token](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/airstack-provisioning-tutorial/generatetoken.png)
 
 ## Add Airstack from the gallery
 
@@ -89,10 +89,10 @@ Before configuring Airstack for automatic user provisioning with Microsoft Entra
 
 **To add Airstack from the Microsoft Entra application gallery, perform the following steps:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Airstack**, select **Airstack** in the search box.
-4. Select **Airstack** from results panel and then add the app. Wait a few seconds while the app is added to your tenant. ![Airstack in the results list](common/search-new-app.png)
+4. Select **Airstack** from results panel and then add the app. Wait a few seconds while the app is added to your tenant. ![Airstack in the results list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 
 ## Configuring automatic user provisioning to Airstack
 
@@ -100,43 +100,43 @@ This section guides you through the steps to configure the Microsoft Entra provi
 
 Tip
 
-You can also choose to enable SAML-based single sign-on for Airstack, following the instructions provided in the [Airstack Single sign-on article](airstack-tutorial). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other
+You can also choose to enable SAML-based single sign-on for Airstack, following the instructions provided in the [Airstack Single sign-on article](https://learn.microsoft.com/en-us/entra/identity/saas-apps/airstack-tutorial). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other
 
 ### To configure automatic user provisioning for Airstack in Microsoft Entra ID:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**
 
-    ![Enterprise applications blade](common/enterprise-applications.png)
+    ![Enterprise applications blade](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select **Airstack**.
 
-    ![The Airstack link in the Applications list](common/all-applications.png)
+    ![The Airstack link in the Applications list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Provisioning** tab.
 
-    ![Screenshot of the Manage options with the Provisioning option called out.](common/provisioning.png)
+    ![Screenshot of the Manage options with the Provisioning option called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 5. Set **+ New configuration**.
 
-    ![Screenshot of Provisioning tab automatic.](common/application-provisioning.png)
+    ![Screenshot of Provisioning tab automatic.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 6. In the **Tenant URL** field, input your Airstack Tenant URL and Secret Token. Select **Test Connection** to ensure Microsoft Entra ID can connect to Airstack. If the connection fails, ensure your Airstack account has the required admin permissions and try again.
 
-    ![Screenshot of Provisioning test connection.](common/provisioning-test-connection.png)
+    ![Screenshot of Provisioning test connection.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-test-connection.png)
 7. Select **Create** to create your configuration.
 8. Select **Properties** in the **Overview** page.
 9. Select the pencil to edit the properties. Enable notification emails and provide an email to receive quarantine emails. Enable accidental deletions prevention. Select **Apply** to save the changes.
 
-    ![Screenshot of Provisioning properties.](common/provisioning-properties.png)
+    ![Screenshot of Provisioning properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 10. Select **Attribute Mapping** in the left panel and select **users**.
 11. Review the user attributes that are synchronized from Microsoft Entra ID to Airstack in the **Attribute Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Airstack for update operations. Select the **Save** button to commit any changes.
 
-    ![Airstack User Attributes](media/airstack-provisioning-tutorial/attributes.png)
-12. To configure scoping filters, refer to the following instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-13. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+    ![Airstack User Attributes](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/airstack-provisioning-tutorial/attributes.png)
+12. To configure scoping filters, refer to the following instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+13. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 14. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
 ## Step 6: Monitor your deployment
 
 Once you configure provisioning, use the following resources to monitor your deployment:
 
-1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs) to determine which users are provisioned successfully or unsuccessfully
-2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user) to see the status of the provisioning cycle and how close it's to completion
-3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status) article.
+1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs.md) to determine which users are provisioned successfully or unsuccessfully
+2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md) to see the status of the provisioning cycle and how close it's to completion
+3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status.md) article.

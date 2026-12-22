@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # How to configure certificate authorities for Microsoft Entra certificate-based authentication - Microsoft Entra ID
 
-The best way to configure the certificate authorities (CAs) is with the PKI-based trust store. You can delegate configuration with a PKI-based trust store to least privileged roles. For more information see, [Step 1: Configure the certificate authorities with PKI-based trust store](how-to-certificate-based-authentication#step-1-configure-the-cas-with-a-pki-based-trust-store).
+The best way to configure the certificate authorities (CAs) is with the PKI-based trust store. You can delegate configuration with a PKI-based trust store to least privileged roles. For more information see, [Step 1: Configure the certificate authorities with PKI-based trust store](how-to-certificate-based-authentication.md#step-1-configure-the-cas-with-a-pki-based-trust-store).
 
 As an alternative, a Global Administrator can follow steps in this topic to configure CAs by using the Microsoft Entra admin center, or Microsoft Graph REST APIs and the supported software development kits (SDKs), such as Microsoft Graph PowerShell.
 
@@ -55,7 +55,7 @@ Important
 
 Microsoft recommends that you use roles with the fewest permissions. This practice helps improve security for your organization. Global Administrator is a highly privileged role that should be limited to emergency scenarios or when you can't use an existing role.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator).
 2. Browse to **Entra ID** &gt; **Identity Secure Score** &gt; **Certificate authorities**.
 3. To upload a CA, select **Upload**:
 
@@ -65,7 +65,7 @@ Microsoft recommends that you use roles with the fewest permissions. This practi
     4. For **Delta Certificate Revocation List URL**, set the internet-facing URL for the CRL that contains all revoked certificates since the last base CRL was published.
     5. Select **Add**.
 
-        ![Screenshot of how to upload certificate authority file.](media/how-to-certificate-based-authentication/upload-certificate-authority.png)
+        ![Screenshot of how to upload certificate authority file.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/upload-certificate-authority.png)
 4. To delete a CA certificate, select the certificate and select **Delete**.
 5. Select **Columns** to add or delete columns.
 
@@ -108,10 +108,10 @@ The schema for a certificate authority looks as follows:
     }
 ```
 
-For the configuration, you can use [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph):
+For the configuration, you can use [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph):
 
 1. Start Windows PowerShell with administrator privileges.
-2. Install [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation):
+2. Install [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation):
 
     ```powershell
         Install-Module Microsoft.Graph
@@ -121,7 +121,7 @@ As a first configuration step, you need to establish a connection with your tena
 
 ### Connect
 
-To establish a connection with your tenant, use [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph):
+To establish a connection with your tenant, use [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph):
 
 ```powershell
     Connect-MgGraph
@@ -129,7 +129,7 @@ To establish a connection with your tenant, use [Connect-MgGraph](/en-us/powersh
 
 ### Retrieve
 
-To retrieve the trusted certificate authorities that are defined in your directory, use [Get-MgOrganizationCertificateBasedAuthConfiguration](/en-us/powershell/module/microsoft.graph.identity.signins/get-mgorganizationcertificatebasedauthconfiguration).
+To retrieve the trusted certificate authorities that are defined in your directory, use [Get-MgOrganizationCertificateBasedAuthConfiguration](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgorganizationcertificatebasedauthconfiguration).
 
 ```powershell
     Get-MgOrganizationCertificateBasedAuthConfiguration
@@ -159,7 +159,7 @@ The following table and graphic show how to map information from the CA certific
 | Subject | = | Issuer |
 | Subject Key Identifier | = | Authority Key Identifier (KeyID) |
 
-![Compare CA Certificate with CRL Information.](media/how-to-certificate-based-authentication/certificate-crl-compare.png)
+![Compare CA Certificate with CRL Information.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/certificate-crl-compare.png)
 
 Tip
 
@@ -169,14 +169,14 @@ The value for crlDistributionPoint in the preceding example is the http location
 
 If the issuing CA runs Windows Server:
 
-- On the [Properties](/en-us/windows-server/networking/core-network-guide/cncg/server-certs/configure-the-cdp-and-aia-extensions-on-ca1#to-configure-the-cdp-and-aia-extensions-on-ca1) of the CA in the certificate authority Microsoft Management Console (MMC).
-- On the CA by running `certutil -cainfo cdp`. For more information, see [certutil](/en-us/windows-server/administration/windows-commands/certutil#-cainfo).
+- On the [Properties](https://learn.microsoft.com/en-us/windows-server/networking/core-network-guide/cncg/server-certs/configure-the-cdp-and-aia-extensions-on-ca1#to-configure-the-cdp-and-aia-extensions-on-ca1) of the CA in the certificate authority Microsoft Management Console (MMC).
+- On the CA by running `certutil -cainfo cdp`. For more information, see [certutil](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil#-cainfo).
 
-For more information, see [Understanding the certificate revocation process](concept-certificate-based-authentication-certificate-revocation-list#enforce-crl-validation-for-cas).
+For more information, see [Understanding the certificate revocation process](concept-certificate-based-authentication-certificate-revocation-list.md#enforce-crl-validation-for-cas).
 
 ### Configure certificate authorities using the Microsoft Graph APIs
 
-Microsoft Graph APIs can be used to configure certificate authorities. To update the Microsoft Entra Certificate Authority trust store, follow the steps at [certificatebasedauthconfiguration MSGraph commands](/en-us/graph/api/resources/certificatebasedauthconfiguration).
+Microsoft Graph APIs can be used to configure certificate authorities. To update the Microsoft Entra Certificate Authority trust store, follow the steps at [certificatebasedauthconfiguration MSGraph commands](https://learn.microsoft.com/en-us/graph/api/resources/certificatebasedauthconfiguration).
 
 ### Validate Certificate Authority configuration
 

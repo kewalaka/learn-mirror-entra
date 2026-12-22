@@ -65,7 +65,7 @@ Microsoft permits the use of these icons in architectural diagrams, training mat
 
 ## More icon sets from Microsoft
 
-- [Azure architecture icons](/en-us/azure/architecture/icons/)
-- [Microsoft 365 architecture icons and templates](/en-us/microsoft-365/solutions/architecture-icons-templates)
-- [Dynamics 365 icons](/en-us/dynamics365/get-started/icons)
-- [Microsoft Power Platform icons](/en-us/power-platform/guidance/icons)
+- [Azure architecture icons](https://learn.microsoft.com/en-us/azure/architecture/icons/)
+- [Microsoft 365 architecture icons and templates](https://learn.microsoft.com/en-us/microsoft-365/solutions/architecture-icons-templates)
+- [Dynamics 365 icons](https://learn.microsoft.com/en-us/dynamics365/get-started/icons)
+- [Microsoft Power Platform icons](https://learn.microsoft.com/en-us/power-platform/guidance/icons)

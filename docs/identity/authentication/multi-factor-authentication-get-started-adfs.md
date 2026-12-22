@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Two-step verification Microsoft Entra multifactor authentication and ADFS - Microsoft Entra ID
 
-![Microsoft Entra multifactor authentication and ADFS getting started](media/multi-factor-authentication-get-started-adfs/adfs.png)
+![Microsoft Entra multifactor authentication and ADFS getting started](https://learn.microsoft.com/en-us/entra/identity/authentication/media/multi-factor-authentication-get-started-adfs/adfs.png)
 
 If your organization has federated your on-premises Active Directory with Microsoft Entra ID using AD FS, there are two options for using Microsoft Entra multifactor authentication.
 
@@ -57,6 +57,6 @@ Caveats with app passwords for federated users:
 
 For information on setting up either Microsoft Entra multifactor authentication or the Azure Multifactor Authentication Server with AD FS, see the following articles:
 
-- [Secure cloud resources using Microsoft Entra multifactor authentication and AD FS](howto-mfa-adfs)
-- [Secure cloud and on-premises resources using Azure Multifactor Authentication Server with Windows Server](howto-mfaserver-adfs-windows-server)
-- [Secure cloud and on-premises resources using Azure Multifactor Authentication Server with AD FS 2.0](howto-mfaserver-adfs-2)
+- [Secure cloud resources using Microsoft Entra multifactor authentication and AD FS](howto-mfa-adfs.md)
+- [Secure cloud and on-premises resources using Azure Multifactor Authentication Server with Windows Server](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfaserver-adfs-windows-server)
+- [Secure cloud and on-premises resources using Azure Multifactor Authentication Server with AD FS 2.0](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfaserver-adfs-2)

@@ -55,11 +55,11 @@ Sign-in frequency specifies how long a user can access a resource before being a
 
 Note
 
-Microsoft Entra External ID supports sign-in frequency for both Microsoft-hosted and native authentication. For native authentication, the policy prevents token issuance during refresh token grants when reauthentication is required. Your app must handle the failed token refresh and prompt the user to sign in again. For external tenant feature scope, see [Supported Conditional Access features](../../external-id/customers/concept-supported-features-customers#conditional-access).
+Microsoft Entra External ID supports sign-in frequency for both Microsoft-hosted and native authentication. For native authentication, the policy prevents token issuance during refresh token grants when reauthentication is required. Your app must handle the failed token refresh and prompt the user to sign in again. For external tenant feature scope, see [Supported Conditional Access features](../../external-id/customers/concept-supported-features-customers.md#conditional-access).
 
 The Microsoft Entra ID default configuration for user sign-in frequency is a rolling window of 90 days. It might seem sensible to ask users for credentials often, but this approach can backfire. Users who habitually enter credentials without thinking might unintentionally provide them to malicious prompts.
 
-Not asking a user to sign back in might seem alarming, but any IT policy violation revokes the session. Examples include a password change, a noncompliant device, or an account being disabled. You can also explicitly [revoke users’ sessions using Microsoft Graph PowerShell](/en-us/powershell/module/microsoft.graph.users.actions/revoke-mgusersigninsession). The Microsoft Entra ID default configuration is: **don’t ask users to provide their credentials if the security posture of their sessions hasn’t changed.**
+Not asking a user to sign back in might seem alarming, but any IT policy violation revokes the session. Examples include a password change, a noncompliant device, or an account being disabled. You can also explicitly [revoke users’ sessions using Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users.actions/revoke-mgusersigninsession). The Microsoft Entra ID default configuration is: **don’t ask users to provide their credentials if the security posture of their sessions hasn’t changed.**
 
 The sign-in frequency setting works with apps that implement OAuth2 or OIDC protocols according to the standards. Most Microsoft native apps, like those for Windows, Mac, and Mobile including the following web applications comply with the setting.
 
@@ -79,11 +79,11 @@ Sign-in frequency (SIF) works with non-Microsoft SAML applications and apps that
 
 Previously, sign-in frequency applied only to first-factor authentication on Microsoft Entra joined, hybrid joined, and registered devices. You couldn't easily reinforce multifactor authentication on those devices. Based on customer feedback, sign-in frequency now applies to multifactor authentication (MFA) as well.
 
-[![A diagram showing how Sign in frequency and MFA work together.](media/howto-conditional-access-session-lifetime/conditional-access-flow-chart.png)](media/howto-conditional-access-session-lifetime/conditional-access-flow-chart.png#lightbox)
+[![A diagram showing how Sign in frequency and MFA work together.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/howto-conditional-access-session-lifetime/conditional-access-flow-chart.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/howto-conditional-access-session-lifetime/conditional-access-flow-chart.png#lightbox)
 
 ### User sign-in frequency and device identities
 
-On Microsoft Entra joined and hybrid joined devices, unlocking the device or signing in interactively refreshes the Primary Refresh Token (PRT) every four hours. The last refresh timestamp recorded for the PRT compared with the current timestamp must be within the time allotted in SIF policy for the PRT to satisfy SIF and grant access to a PRT that has an existing MFA claim. On [Microsoft Entra registered devices](../devices/concept-device-registration), unlocking or signing in doesn't satisfy the SIF policy because the user isn't accessing a Microsoft Entra registered device through a Microsoft Entra account. However, the [Microsoft Entra WAM](../../identity-platform/scenario-desktop-acquire-token-wam) plugin can refresh a PRT during native application authentication by using WAM.
+On Microsoft Entra joined and hybrid joined devices, unlocking the device or signing in interactively refreshes the Primary Refresh Token (PRT) every four hours. The last refresh timestamp recorded for the PRT compared with the current timestamp must be within the time allotted in SIF policy for the PRT to satisfy SIF and grant access to a PRT that has an existing MFA claim. On [Microsoft Entra registered devices](../devices/concept-device-registration.md), unlocking or signing in doesn't satisfy the SIF policy because the user isn't accessing a Microsoft Entra registered device through a Microsoft Entra account. However, the [Microsoft Entra WAM](../../identity-platform/scenario-desktop-acquire-token-wam.md) plugin can refresh a PRT during native application authentication by using WAM.
 
 Note
 
@@ -140,7 +140,7 @@ Warning
 Using sign-in frequency to require reauthentication every time, without multifactor authentication might result in sign-in looping for your users.
 
 - For applications in the Microsoft 365 stack, use time-based user sign-in frequency for a better user experience.
-- For the Azure portal and the Microsoft Entra admin center, use either time-based user sign-in frequency or [require reauthentication on PIM activation](../../id-governance/privileged-identity-management/pim-how-to-change-default-settings#on-activation-require-microsoft-entra-conditional-access-authentication-context) by using authentication context for a better user experience.
+- For the Azure portal and the Microsoft Entra admin center, use either time-based user sign-in frequency or [require reauthentication on PIM activation](../../id-governance/privileged-identity-management/pim-how-to-change-default-settings.md#on-activation-require-microsoft-entra-conditional-access-authentication-context) by using authentication context for a better user experience.
 
 ### Every time strict (preview)
 
@@ -162,22 +162,22 @@ Do not apply **Every time strict (preview)** settings to Office 365 applications
 
 Global Secure Access uses **Every time strict (preview)** in Conditional Access to require fresh reauthentication when users access sensitive private applications. Global Secure Access application session management uses a **five-minute reauthentication window**.
 
-For more information, see [Sign-in every time for Microsoft Entra Private Access (preview)](../../global-secure-access/concept-private-access-sign-in-every-time).
+For more information, see [Sign-in every time for Microsoft Entra Private Access (preview)](../../global-secure-access/concept-private-access-sign-in-every-time.md).
 
 ## Persistence of browsing sessions
 
 A persistent browser session lets users stay signed in after closing and reopening their browser window.
 
-Microsoft Entra ID's default for browser session persistence lets users on personal devices decide whether to persist the session by showing a **Stay signed in?** prompt after successful authentication. If you set up browser persistence in AD FS by following the guidance in [AD FS single sign-on settings](/en-us/windows-server/identity/ad-fs/operations/ad-fs-single-sign-on-settings#enable-psso-for-office-365-users-to-access-sharepoint-online), the policy is followed, and the Microsoft Entra session is persisted as well. You configure whether users in your tenant see the **Stay signed in?** prompt by changing the appropriate setting in the [company branding pane](../../fundamentals/how-to-customize-branding).
+Microsoft Entra ID's default for browser session persistence lets users on personal devices decide whether to persist the session by showing a **Stay signed in?** prompt after successful authentication. If you set up browser persistence in AD FS by following the guidance in [AD FS single sign-on settings](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/ad-fs-single-sign-on-settings#enable-psso-for-office-365-users-to-access-sharepoint-online), the policy is followed, and the Microsoft Entra session is persisted as well. You configure whether users in your tenant see the **Stay signed in?** prompt by changing the appropriate setting in the [company branding pane](../../fundamentals/how-to-customize-branding.md).
 
 In persistent browsers, cookies remain stored on the user's device even after the browser is closed. These cookies might access Microsoft Entra artifacts, which remain usable until token expiration, regardless of the Conditional Access policies applied to the resource environment. So, token caching can be in direct violation of desired security policies for authentication. Storing tokens beyond the current session might seem convenient, but it can create a security vulnerability by allowing unauthorized access to Microsoft Entra artifacts.
 
 ## Configuring authentication session controls
 
-Conditional Access is a Microsoft Entra ID P1 or P2 capability that requires a premium license. For more information about Conditional Access, see [What is Conditional Access in Microsoft Entra ID?](overview#license-requirements).
+Conditional Access is a Microsoft Entra ID P1 or P2 capability that requires a premium license. For more information about Conditional Access, see [What is Conditional Access in Microsoft Entra ID?](overview.md#license-requirements).
 
 Warning
 
-If you use the [configurable token lifetime](../../identity-platform/configurable-token-lifetimes) feature, don't create two different policies for the same user or app combination: one with this feature and another with the configurable token lifetime feature. Microsoft retired the configurable token lifetime feature for refresh and session token lifetimes on January 30, 2021, and replaced it with the Conditional Access authentication session management feature.
+If you use the [configurable token lifetime](../../identity-platform/configurable-token-lifetimes.md) feature, don't create two different policies for the same user or app combination: one with this feature and another with the configurable token lifetime feature. Microsoft retired the configurable token lifetime feature for refresh and session token lifetimes on January 30, 2021, and replaced it with the Conditional Access authentication session management feature.
 
-Before enabling sign-in frequency, ensure other reauthentication settings are disabled in your tenant. If "Remember MFA on trusted devices" is enabled, disable it before using sign-in frequency, as using these two settings together might prompt users unexpectedly. For more information about reauthentication prompts and session lifetime, see [Optimize reauthentication prompts and understand session lifetime for Microsoft Entra multifactor authentication](../authentication/concepts-azure-multi-factor-authentication-prompts-session-lifetime).
+Before enabling sign-in frequency, ensure other reauthentication settings are disabled in your tenant. If "Remember MFA on trusted devices" is enabled, disable it before using sign-in frequency, as using these two settings together might prompt users unexpectedly. For more information about reauthentication prompts and session lifetime, see [Optimize reauthentication prompts and understand session lifetime for Microsoft Entra multifactor authentication](../authentication/concepts-azure-multi-factor-authentication-prompts-session-lifetime.md).

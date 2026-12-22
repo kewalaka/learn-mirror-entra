@@ -40,55 +40,55 @@ Microsoft Entra Internet Access and Microsoft Entra Private Access are unified u
 
 ### Overview
 
-- [What is Global Secure Access?](overview-what-is-global-secure-access)
+- [What is Global Secure Access?](overview-what-is-global-secure-access.md)
 
 ## Get started
 
 ### Quickstart
 
-- [Get started with Global Secure Access](quickstart-access-admin-center)
-- [Install the Windows client](how-to-install-windows-client)
+- [Get started with Global Secure Access](quickstart-access-admin-center.md)
+- [Install the Windows client](how-to-install-windows-client.md)
 
 ## Remote networks
 
 ### Concept
 
-- [Understand remote network connectivity](concept-remote-network-connectivity)
-- [Create a remote network](how-to-create-remote-networks)
+- [Understand remote network connectivity](concept-remote-network-connectivity.md)
+- [Create a remote network](how-to-create-remote-networks.md)
 
 ## Traffic forwarding
 
 ### How-To Guide
 
-- [Learn about traffic forwarding](concept-traffic-forwarding)
-- [Configure quick access](how-to-configure-quick-access)
-- [Manage the Microsoft traffic profile](how-to-manage-microsoft-profile)
-- [Manage the private access traffic profile](how-to-manage-private-access-profile)
+- [Learn about traffic forwarding](concept-traffic-forwarding.md)
+- [Configure quick access](how-to-configure-quick-access.md)
+- [Manage the Microsoft traffic profile](how-to-manage-microsoft-profile.md)
+- [Manage the private access traffic profile](how-to-manage-private-access-profile.md)
 
 ## Quick Access and Private Access apps
 
 ### How-To Guide
 
-- [Learn about Private Access](concept-private-access)
-- [Configure Microsoft Entra private network connectors](how-to-configure-connectors)
-- [Configure a Quick Access app](how-to-configure-quick-access)
-- [Configure a Private Access app](how-to-configure-per-app-access)
+- [Learn about Private Access](concept-private-access.md)
+- [Configure Microsoft Entra private network connectors](how-to-configure-connectors.md)
+- [Configure a Quick Access app](how-to-configure-quick-access.md)
+- [Configure a Private Access app](how-to-configure-per-app-access.md)
 
 ## Access controls
 
 ### How-To Guide
 
-- [Learn about Universal Conditional Access for Global Secure Access](concept-universal-conditional-access)
-- [Conditional Access for Microsoft traffic](how-to-target-resource-microsoft-profile)
-- [Conditional Access for Private Access apps](how-to-target-resource-private-access-apps)
-- [Source IP restoration](how-to-source-ip-restoration)
-- [Compliant network check](how-to-compliant-network)
+- [Learn about Universal Conditional Access for Global Secure Access](concept-universal-conditional-access.md)
+- [Conditional Access for Microsoft traffic](how-to-target-resource-microsoft-profile.md)
+- [Conditional Access for Private Access apps](how-to-target-resource-private-access-apps.md)
+- [Source IP restoration](how-to-source-ip-restoration.md)
+- [Compliant network check](how-to-compliant-network.md)
 
 ## Monitor
 
 ### How-To Guide
 
-- [Dashboard](concept-traffic-dashboard)
-- [Audit logs](how-to-access-audit-logs)
-- [Network traffic logs](how-to-view-traffic-logs)
-- [Enriched Microsoft 365 audit logs](how-to-view-enriched-logs)
+- [Dashboard](concept-traffic-dashboard.md)
+- [Audit logs](how-to-access-audit-logs.md)
+- [Network traffic logs](how-to-view-traffic-logs.md)
+- [Enriched Microsoft 365 audit logs](how-to-view-enriched-logs.md)

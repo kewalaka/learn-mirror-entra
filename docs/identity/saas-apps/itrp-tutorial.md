@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - An ITRP subscription that has single sign-on enabled.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of ITRP into Microsoft Entra ID, you need to add ITRP from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **ITRP** in the search box.
 4. Select **ITRP** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for ITRP
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with ITRP, perform the following steps
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **ITRP** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** dialog box, perform the following steps.
 
     1. In the **Identifier (Entity ID)** textbox, type a URL using the following pattern:
@@ -107,30 +107,30 @@ Follow these steps to enable Microsoft Entra SSO.
     These values are placeholders. You need to use the actual Identifier and Sign on URL. Contact the [ITRP support team](https://www.4me.com/support/) to get the values. You can also refer to the patterns shown in the **Basic SAML Configuration** dialog box.
 6. In the **SAML Signing Certificate** section, select the **Edit** icon to open the **SAML Signing Certificate** dialog box:
 
-    ![Screenshot shows the SAML Signing Certificate page with the edit icon selected.](common/edit-certificate.png)
+    ![Screenshot shows the SAML Signing Certificate page with the edit icon selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-certificate.png)
 7. In the **SAML Signing Certificate** dialog box, copy the **Thumbprint** value and save it:
 
-    ![Copy the Thumbprint value](common/copy-thumbprint.png)
+    ![Copy the Thumbprint value](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-thumbprint.png)
 8. In the **Set up ITRP** section, copy the appropriate URLs, based on your requirements:
 
-    ![Copy the configuration URLs](common/copy-configuration-urls.png)
+    ![Copy the configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure ITRP SSO
 
 1. In a new web browser window, sign in to your ITRP company site as an admin.
 2. At the top of the window, select the **Settings** icon:
 
-    ![Settings icon](media/itrp-tutorial/profile.png)
+    ![Settings icon](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/itrp-tutorial/profile.png)
 3. In the left pane, select **Single Sign-On**:
 
-    ![Select Single Sign-On](media/itrp-tutorial/setting.png)
+    ![Select Single Sign-On](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/itrp-tutorial/setting.png)
 4. In the **Single Sign-On** configuration section, take the following steps.
 
-    ![Screenshot shows the Single Sign-On section with Enabled selected.](media/itrp-tutorial/configuration.png)
+    ![Screenshot shows the Single Sign-On section with Enabled selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/itrp-tutorial/configuration.png)
 
     1. Select **Enabled**.
     2. In the **Remote logout URL** box, paste the **Logout URL** value that you copied.
@@ -147,16 +147,16 @@ To create a user account, take these steps:
 1. Sign in to your ITRP tenant.
 2. At the top of the window, select the **Records** icon:
 
-    ![Records icon](media/itrp-tutorial/account.png)
+    ![Records icon](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/itrp-tutorial/account.png)
 3. In the menu, select **People**:
 
-    ![Select People](media/itrp-tutorial/user.png)
+    ![Select People](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/itrp-tutorial/user.png)
 4. Select the plus sign (**+**) to add a new person:
 
-    ![Select the plus sign](media/itrp-tutorial/people.png)
+    ![Select the plus sign](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/itrp-tutorial/people.png)
 5. In the **Add New Person** dialog box, take the following steps.
 
-    ![Add New Person dialog box](media/itrp-tutorial/details.png)
+    ![Add New Person dialog box](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/itrp-tutorial/details.png)
 
     1. Enter the name and email address of a valid Microsoft Entra account that you want to add.
     2. Select **Save**.
@@ -171,4 +171,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, this option redirects to ITRP Sign-on URL where you can initiate the login flow.
 - Go to ITRP Sign-on URL directly and initiate the login flow from there.
-- You can use Microsoft My Apps. When you select the ITRP tile in the My Apps, this option redirects to ITRP Sign-on URL. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+- You can use Microsoft My Apps. When you select the ITRP tile in the My Apps, this option redirects to ITRP Sign-on URL. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

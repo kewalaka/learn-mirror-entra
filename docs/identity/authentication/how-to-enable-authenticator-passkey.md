@@ -39,16 +39,16 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article covers Authenticator-specific requirements and configuration for passkeys in Microsoft Authenticator for Microsoft Entra ID.
 
-Before you follow the steps in this article, enable passkeys and create a passkey profile. For steps, see [Enable passkeys (FIDO2) in Microsoft Entra ID](how-to-authentication-passkeys-fido2).
+Before you follow the steps in this article, enable passkeys and create a passkey profile. For steps, see [Enable passkeys (FIDO2) in Microsoft Entra ID](how-to-authentication-passkeys-fido2.md).
 
 ## Prerequisites for passkeys in Authenticator
 
-- An account with at least [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator) permissions to configure authentication methods.
-- You need to [enable passkey sign-in](how-to-authentication-passkeys-fido2#enable-passkey-profiles) in the **Passkey (FIDO2)** policy in **Authentication methods** in the Microsoft Entra admin center.
+- An account with at least [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) permissions to configure authentication methods.
+- You need to [enable passkey sign-in](how-to-authentication-passkeys-fido2.md#enable-passkey-profiles) in the **Passkey (FIDO2)** policy in **Authentication methods** in the Microsoft Entra admin center.
 - Android 14 and later or iOS 17 and later.
 - For cross-device registration and authentication:
 
-    - Make sure that Bluetooth and an active internet connection are enabled on both devices. If your organization restricts Bluetooth usage, you can [permit Bluetooth pairing exclusively with passkey-enabled FIDO2 authenticators](/en-us/windows/security/identity-protection/passkeys/?tabs=windows%2Cintune#passkeys-in-bluetooth-restricted-environments) to allow cross-device passkey sign-in and registration. Your organization needs to allow connectivity to endpoints in the following table to enable cross-device registration and authentication. Devices must be allowed to reach these URLs. For more information about requirements for Apple devices, see [Use Apple products on enterprise networks](https://support.apple.com/101555).
+    - Make sure that Bluetooth and an active internet connection are enabled on both devices. If your organization restricts Bluetooth usage, you can [permit Bluetooth pairing exclusively with passkey-enabled FIDO2 authenticators](https://learn.microsoft.com/en-us/windows/security/identity-protection/passkeys/?tabs=windows%2Cintune#passkeys-in-bluetooth-restricted-environments) to allow cross-device passkey sign-in and registration. Your organization needs to allow connectivity to endpoints in the following table to enable cross-device registration and authentication. Devices must be allowed to reach these URLs. For more information about requirements for Apple devices, see [Use Apple products on enterprise networks](https://support.apple.com/101555).
 
         | Platform | URL |
         | --- | --- |
@@ -59,7 +59,7 @@ Before you follow the steps in this article, enable passkeys and create a passke
 
     Users can't use cross-device registration if you enable attestation.
 
-To learn more about FIDO2 support, see [Support for FIDO2 authentication with Microsoft Entra ID](concept-fido2-compatibility).
+To learn more about FIDO2 support, see [Support for FIDO2 authentication with Microsoft Entra ID](concept-fido2-compatibility.md).
 
 Note
 
@@ -67,32 +67,32 @@ If you grant the **Require device to be marked as compliant** control as part of
 
 ## Configure a profile for passkeys in Authenticator
 
-1. Sign in to the Microsoft Entra admin center as at least an [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the Microsoft Entra admin center as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods**.
 3. On the **Authentication methods | Policies** page, select **Passkey (FIDO2)** &gt; **Configure**.
 4. Select **+ Add profile**.
 
-    [![Screenshot that shows how to add a passkey profile.](media/how-to-authentication-passkey-profiles/add-passkey-profile.png)](media/how-to-authentication-passkey-profiles/add-passkey-profile.png#lightbox)
+    [![Screenshot that shows how to add a passkey profile.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/add-passkey-profile.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/add-passkey-profile.png#lightbox)
 5. Enter a **Name** for the profile, such as **Authenticator passkeys**.
 6. Choose whether to **Enforce attestation**. For more information, see Authenticator attestation.
 7. For **Passkey types**, select **Device-bound**.
 8. Select **Target specific AAGUIDS** and set **Behavior** to **Allow**.
 9. Select **+ Add AAGUID** &gt; **Microsoft Authenticator** and **Save**.
 
-    [![Screenshot that shows the Add passkey profile settings for Authenticator passkeys.](media/how-to-enable-authenticator-passkey/authenticator-passkey-profile.png)](media/how-to-enable-authenticator-passkey/authenticator-passkey-profile.png#lightbox)
+    [![Screenshot that shows the Add passkey profile settings for Authenticator passkeys.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-enable-authenticator-passkey/authenticator-passkey-profile.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-enable-authenticator-passkey/authenticator-passkey-profile.png#lightbox)
 
 ## Enable and target groups for a profile for passkeys in Authenticator
 
-1. Sign in to the Microsoft Entra admin center as at least an [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the Microsoft Entra admin center as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods**.
 3. On the **Authentication methods | Policies** page, select **Passkey (FIDO2)** &gt; **Enable and target**.
 4. On the **Enable and Target** tab, make sure **Enable** is **On**.
 5. Select **Add target**, and choose **All users** or **Select targets** to choose specific groups.
 
-    [![Screenshot that shows how to add a target for a passkey profile.](media/how-to-authentication-passkey-profiles/add-target.png)](media/how-to-authentication-passkey-profiles/add-target.png#lightbox)
+    [![Screenshot that shows how to add a target for a passkey profile.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/add-target.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/add-target.png#lightbox)
 6. Select the profile for passkeys in Authenticator and **Save**.
 
-    [![Screenshot that shows how to enable and target a profile for passkeys in Authenticator.](media/how-to-authentication-passkey-profiles/enable-target-authenticator.png)](media/how-to-authentication-passkey-profiles/enable-target-authenticator.png#lightbox)
+    [![Screenshot that shows how to enable and target a profile for passkeys in Authenticator.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/enable-target-authenticator.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/enable-target-authenticator.png#lightbox)
 
     Note
 
@@ -100,7 +100,7 @@ If you grant the **Require device to be marked as compliant** control as part of
 
 ## Authenticator attestation
 
-When you enable passkeys and create a passkey profile in the Microsoft Entra admin center, you can choose whether to enforce attestation. For general steps to configure passkey profiles, see [Enable passkeys (FIDO2)](how-to-authentication-passkeys-fido2).
+When you enable passkeys and create a passkey profile in the Microsoft Entra admin center, you can choose whether to enforce attestation. For general steps to configure passkey profiles, see [Enable passkeys (FIDO2)](how-to-authentication-passkeys-fido2.md).
 
 When attestation is enabled, Microsoft Entra ID verifies the legitimacy of the passkey being created. When the user is registering a passkey in the Authenticator, attestation verifies that the legitimate Authenticator app created the passkey by using Apple and Google services:
 
@@ -129,11 +129,11 @@ If you remove an AAGUID that you previously allowed, users who previously regist
 
 ## Enable passkeys in Authenticator by using Graph Explorer
 
-In addition to using the Microsoft Entra admin center, you can enable passkeys in Authenticator by using Graph Explorer. If you're assigned at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) role, you can update the Authentication methods policy to allow the AAGUIDs for Authenticator.
+In addition to using the Microsoft Entra admin center, you can enable passkeys in Authenticator by using Graph Explorer. If you're assigned at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) role, you can update the Authentication methods policy to allow the AAGUIDs for Authenticator.
 
 Note
 
-The following example uses the tenant-level FIDO2 configuration endpoint. For the profile-based approach to passkey management, see [Enable passkeys (FIDO2)](how-to-authentication-passkeys-fido2).
+The following example uses the tenant-level FIDO2 configuration endpoint. For the profile-based approach to passkey management, see [Enable passkeys (FIDO2)](how-to-authentication-passkeys-fido2.md).
 
 To configure the policy by using Graph Explorer:
 
@@ -172,7 +172,7 @@ To configure the policy by using Graph Explorer:
 
 ## Restrict Bluetooth usage to passkeys in Authenticator
 
-Some organizations restrict Bluetooth usage, which includes the use of passkeys. In such cases, organizations can allow passkeys by permitting Bluetooth pairing exclusively with passkey-enabled FIDO2 authenticators. For more information about how to configure Bluetooth usage only for passkeys, see [Passkeys in Bluetooth-restricted environments](/en-us/windows/security/identity-protection/passkeys/?tabs=windows%2Cintune#passkeys-in-bluetooth-restricted-environments).
+Some organizations restrict Bluetooth usage, which includes the use of passkeys. In such cases, organizations can allow passkeys by permitting Bluetooth pairing exclusively with passkey-enabled FIDO2 authenticators. For more information about how to configure Bluetooth usage only for passkeys, see [Passkeys in Bluetooth-restricted environments](https://learn.microsoft.com/en-us/windows/security/identity-protection/passkeys/?tabs=windows%2Cintune#passkeys-in-bluetooth-restricted-environments).
 
 ## Troubleshoot passkeys in Authenticator
 
@@ -196,13 +196,13 @@ The policy forces targeted users to use a passkey to sign in to all cloud applic
 
 Here are some workarounds:
 
-- You can [filter for applications](../conditional-access/concept-filter-for-applications) and transition the policy target from **All resources (formerly 'All cloud apps')** to specific applications. Start with a review of applications that are used in your tenant. Use filters to tag Authenticator and other applications.
+- You can [filter for applications](../conditional-access/concept-filter-for-applications.md) and transition the policy target from **All resources (formerly 'All cloud apps')** to specific applications. Start with a review of applications that are used in your tenant. Use filters to tag Authenticator and other applications.
 - To further reduce support costs, you can run an internal campaign to help users adopt passkeys before you enforce them. When you're ready to enforce passkey usage, create two Conditional Access policies:
 
     - A policy for mobile operating system (OS) versions
     - A policy for desktop OS versions
 
-    Require a different authentication strength for each policy, and configure other policy settings listed in the following table. You can enable a [Temporary Access Pass (TAP)](howto-authentication-temporary-access-pass) for users or enable other authentication methods to help users register the passkey.
+    Require a different authentication strength for each policy, and configure other policy settings listed in the following table. You can enable a [Temporary Access Pass (TAP)](howto-authentication-temporary-access-pass.md) for users or enable other authentication methods to help users register the passkey.
 
     A TAP limits the time when users can register a passkey. You can accept it only on mobile platforms where you allow passkey registration.
 
@@ -224,7 +224,7 @@ Here are some workarounds:
 
     The Microsoft Authenticator Credential Registration resource will be available in Jan 2027. It won't be available for testing until Jan 30, 2027. Before you can exclude the resource from a Conditional Access policy, you must provision the Microsoft Authenticator Credential Registration enterprise application in your tenant.
 
-    1. As a **Cloud Application Administrator** or **Application Administrator**, manually provision the **Microsoft Authenticator Credential Registration** app by using one of the [supported methods for creating an enterprise application from a multitenant app](../enterprise-apps/create-service-principal-cross-tenant?pivots=ms-graph). Use the following details:
+    1. As a **Cloud Application Administrator** or **Application Administrator**, manually provision the **Microsoft Authenticator Credential Registration** app by using one of the [supported methods for creating an enterprise application from a multitenant app](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/create-service-principal-cross-tenant?pivots=ms-graph). Use the following details:
 
         - **App ID**: `6aa00308-ea33-4caa-90d6-ae905d8cb51b`
         - **Required role**: Cloud Application Administrator or Application Administrator
@@ -263,11 +263,11 @@ Users can't register passkeys in Authenticator if they're included in the follow
 - Targeted resource: **All resources (formerly 'All cloud apps')**
 - Grant control: **Require approved client app** or **Require app protection policy**
 
-The policy forces users to sign in to all cloud applications by using an app that supports [Microsoft Intune app protection policies](/en-us/mem/intune/apps/app-protection-policy). Authenticator doesn't support this policy on either Android or iOS.
+The policy forces users to sign in to all cloud applications by using an app that supports [Microsoft Intune app protection policies](https://learn.microsoft.com/en-us/mem/intune/apps/app-protection-policy). Authenticator doesn't support this policy on either Android or iOS.
 
 Here are some workarounds:
 
-- You can [filter for applications](../conditional-access/concept-filter-for-applications) and transition the policy target from **All resources (formerly 'All cloud apps')** to specific applications. Start with a review of applications that are used in your tenant. Use filters to tag appropriate applications.
+- You can [filter for applications](../conditional-access/concept-filter-for-applications.md) and transition the policy target from **All resources (formerly 'All cloud apps')** to specific applications. Start with a review of applications that are used in your tenant. Use filters to tag appropriate applications.
 - You can use mobile device management (MDM) and the **Require device to be marked as compliant** control. Authenticator can satisfy this grant control if MDM fully manages the device and it's compliant. For example:
 
     - Condition: **All devices (Windows, Linux, macOS, Windows, Android)**
@@ -294,7 +294,7 @@ Before deploying identity-verified onboarding or recovery with passkey setup:
         1. Open device **Settings** and search for **Passkey**, or open **Passwords & accounts**.
         2. Under **Additional providers**, enable **Authenticator**.
 
-        Settings names vary by device manufacturer and Android version. For Android work profiles, also review the [enrollment-method and app-deployment requirements](../conditional-access/policy-require-identity-verification#android-work-profile-compatibility-during-preview).
+        Settings names vary by device manufacturer and Android version. For Android work profiles, also review the [enrollment-method and app-deployment requirements](../conditional-access/policy-require-identity-verification.md#android-work-profile-compatibility-during-preview).
     - **iOS:** Install Microsoft Authenticator version **6.8.58** or later. Earlier versions can't complete passkey setup.
 
         Enable Authenticator as a passkey provider:
@@ -303,21 +303,21 @@ Before deploying identity-verified onboarding or recovery with passkey setup:
         2. Turn on **AutoFill Passwords and Passkeys**.
         3. Under **AutoFill From**, select **Authenticator**.
 
-    For detailed instructions, see [Register passkeys in Authenticator](how-to-register-passkey-authenticator).
-- For Android users enrolled through Android Management API (AM API), configure onboarding and recovery to issue a [Temporary Access Pass (TAP)](howto-authentication-temporary-access-pass) at completion instead of requiring passkey setup. Those journeys remain supported, but a device-bound passkey created in the personal profile can't currently be used from the work profile.
+    For detailed instructions, see [Register passkeys in Authenticator](how-to-register-passkey-authenticator.md).
+- For Android users enrolled through Android Management API (AM API), configure onboarding and recovery to issue a [Temporary Access Pass (TAP)](howto-authentication-temporary-access-pass.md) at completion instead of requiring passkey setup. Those journeys remain supported, but a device-bound passkey created in the personal profile can't currently be used from the work profile.
 
-For Android identity verification step-up with a device-compliance requirement, review [work-profile compatibility and deployment prerequisites](../conditional-access/policy-require-identity-verification#android-work-profile-compatibility-during-preview). The Android Management API (AM API) restriction and Enterprise Mobility Management API (EMM API) app-deployment requirements apply to that policy combination, not to all Authenticator use.
+For Android identity verification step-up with a device-compliance requirement, review [work-profile compatibility and deployment prerequisites](../conditional-access/policy-require-identity-verification.md#android-work-profile-compatibility-during-preview). The Android Management API (AM API) restriction and Enterprise Mobility Management API (EMM API) app-deployment requirements apply to that policy combination, not to all Authenticator use.
 
-For step-up or recovery initiated from a mobile app, also review [Link to Windows compatibility](../conditional-access/policy-require-identity-verification#link-to-windows-compatibility).
+For step-up or recovery initiated from a mobile app, also review [Link to Windows compatibility](../conditional-access/policy-require-identity-verification.md#link-to-windows-compatibility).
 
 ## Register a passkey in Authenticator
 
 After an admin enables passkeys in Authenticator, users can register a passkey in the app on their iOS or Android device.
 
-For registration steps, see [Register a passkey in Microsoft Authenticator](how-to-register-passkey-authenticator).
+For registration steps, see [Register a passkey in Microsoft Authenticator](how-to-register-passkey-authenticator.md).
 
 ## Sign in with a passkey in Authenticator
 
 After registration, users can sign in to Microsoft Entra ID by using the passkey in Authenticator on their device.
 
-For sign-in steps, see [Sign in with passkeys in Authenticator](how-to-sign-in-passkey-authenticator).
+For sign-in steps, see [Sign in with passkeys in Authenticator](how-to-sign-in-passkey-authenticator.md).

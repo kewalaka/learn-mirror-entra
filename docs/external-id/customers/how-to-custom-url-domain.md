@@ -34,26 +34,26 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # How to enable custom URL domains for External ID - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
-This article describes how to enable [custom URL domains](concept-custom-url-domain) for Microsoft Entra External ID applications in external tenants. A custom URL domain allows you to brand your application’s sign-in endpoints with your own custom URL domain instead of Microsoft’s default domain name.
+This article describes how to enable [custom URL domains](concept-custom-url-domain.md) for Microsoft Entra External ID applications in external tenants. A custom URL domain allows you to brand your application’s sign-in endpoints with your own custom URL domain instead of Microsoft’s default domain name.
 
 ## Prerequisites
 
-- [Learn how custom URL domains work](concept-custom-url-domain) in External ID.
-- If you haven't already created an external tenant, [create one now](how-to-create-external-tenant-portal).
-- [Create a user flow](how-to-user-flow-sign-up-sign-in-customers) so users can sign up and sign in to your application.
-- [Register a web application](/en-us/entra/identity-platform/quickstart-register-app).
+- [Learn how custom URL domains work](concept-custom-url-domain.md) in External ID.
+- If you haven't already created an external tenant, [create one now](how-to-create-external-tenant-portal.md).
+- [Create a user flow](how-to-user-flow-sign-up-sign-in-customers.md) so users can sign up and sign in to your application.
+- [Register a web application](../../identity-platform/quickstart-register-app.md).
 
 ## Step 1: Add a custom domain name to your tenant
 
 When you create an external tenant, it comes with an initial domain name, &lt;domainname&gt;.onmicrosoft.com. You can't change or delete the initial domain name, but you can add your own custom domain name. For these steps, be sure to sign in to your *external* tenant configuration in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Domain Name Administrator](../../identity/role-based-access-control/permissions-reference#domain-name-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Domain Name Administrator](../../identity/role-based-access-control/permissions-reference.md#domain-name-administrator).
 2. Choose your *external* tenant: Select the **Settings** icon in the top menu, and then switch to your external tenant.
 3. Navigate to **Identity** &gt; **Settings** &gt; **Domain names** &gt; **Custom domain names**.
-4. [Add your custom domain name](../../fundamentals/add-custom-domain#add-your-custom-domain-name) to Microsoft Entra ID.
-5. [Add your DNS information to the domain registrar](../../fundamentals/add-custom-domain#add-your-dns-information-to-the-domain-registrar). After you add your custom domain name to your tenant, create a DNS `TXT` or `MX` record for your domain. Creating this DNS record for your domain verifies ownership of your domain name.
+4. [Add your custom domain name](../../fundamentals/add-custom-domain.md#add-your-custom-domain-name) to Microsoft Entra ID.
+5. [Add your DNS information to the domain registrar](../../fundamentals/add-custom-domain.md#add-your-dns-information-to-the-domain-registrar). After you add your custom domain name to your tenant, create a DNS `TXT` or `MX` record for your domain. Creating this DNS record for your domain verifies ownership of your domain name.
 
     The following are examples of TXT records for *login.contoso.com* and *account.contoso.com*:
 
@@ -66,8 +66,8 @@ When you create an external tenant, it comes with an initial domain name, &lt;do
 
     Tip
 
-    You can manage your custom domain name with any publicly available DNS service, such as GoDaddy. If you don't have a DNS server, you can use [Azure DNS zone](/en-us/azure/dns/dns-getstarted-portal), or [App Service domains](/en-us/azure/app-service/manage-custom-dns-buy-domain).
-6. [Verify your custom domain name](../../fundamentals/add-custom-domain#verify-your-custom-domain-name). Verify each subdomain or hostname you plan to use. For example, to be able to sign in with *login.contoso.com* and *account.contoso.com*, you need to verify both subdomains and not just the top-level domain *contoso.com*.
+    You can manage your custom domain name with any publicly available DNS service, such as GoDaddy. If you don't have a DNS server, you can use [Azure DNS zone](https://learn.microsoft.com/en-us/azure/dns/dns-getstarted-portal), or [App Service domains](https://learn.microsoft.com/en-us/azure/app-service/manage-custom-dns-buy-domain).
+6. [Verify your custom domain name](../../fundamentals/add-custom-domain.md#verify-your-custom-domain-name). Verify each subdomain or hostname you plan to use. For example, to be able to sign in with *login.contoso.com* and *account.contoso.com*, you need to verify both subdomains and not just the top-level domain *contoso.com*.
 
     Important
 
@@ -83,7 +83,7 @@ After you add and verify the custom domain name in your external tenant, associa
 4. Select **Add custom url domain**.
 5. In the **Add custom url domain** pane, select the custom domain name you entered in Step 1.
 
-    [![Screenshot showing the Add custom URL domain pane.](media/how-to-custom-url-domain/add-custom-url-domain.png)](media/how-to-custom-url-domain/add-custom-url-domain.png#lightbox)
+    [![Screenshot showing the Add custom URL domain pane.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-custom-url-domain/add-custom-url-domain.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-custom-url-domain/add-custom-url-domain.png#lightbox)
 6. Select **Add**.
 
 ## Step 3: Create a new Azure Front Door instance
@@ -92,14 +92,14 @@ Follow these steps to create an Azure Front Door:
 
 1. Sign in to the [Azure portal](https://portal.azure.com).
 2. Choose the tenant containing your Azure Front Door subscription: Select the **Settings** icon in the top menu, and then switch to the tenant that contains your Azure Front Door subscription.
-3. Follow the steps in [Create Front Door profile - Quick Create](/en-us/azure/frontdoor/create-front-door-portal#create-front-door-profile---quick-create) to create a Front Door for your tenant using the following settings. Leave the **Caching** and **WAF policy** settings empty.
+3. Follow the steps in [Create Front Door profile - Quick Create](https://learn.microsoft.com/en-us/azure/frontdoor/create-front-door-portal#create-front-door-profile---quick-create) to create a Front Door for your tenant using the following settings. Leave the **Caching** and **WAF policy** settings empty.
 
     | Key | Value |
     | --- | --- |
     | Subscription | Select your Azure subscription. |
     | Resource group | Select an existing resource group, or create a new one. |
     | Name | Give your profile a name such as `ciamazurefrontdoor`. |
-    | Tier | Select either Standard or Premium tier. Standard tier is content delivery optimized. Premium tier builds on Standard tier and is focused on security. See [Tier Comparison](/en-us/azure/frontdoor/standard-premium/tier-comparison). |
+    | Tier | Select either Standard or Premium tier. Standard tier is content delivery optimized. Premium tier builds on Standard tier and is focused on security. See [Tier Comparison](https://learn.microsoft.com/en-us/azure/frontdoor/standard-premium/tier-comparison). |
     | Endpoint name | Enter a globally unique name for your endpoint, such as `ciamazurefrontdoor`. The **Endpoint hostname** is generated automatically. |
     | Origin type | Select `Custom`. |
     | Origin host name | Enter `<tenant-name>.ciamlogin.com`. Replace `<tenant-name>` with the name of your tenant, for example `contoso.ciamlogin.com`. |
@@ -111,7 +111,7 @@ Follow these steps to create an Azure Front Door:
     3. On the right pane, select your **Origin host name** such as `contoso.ciamlogin.com`.
     4. On the **Update origin** pane, update the **Host name** and **Origin host header** to have the same value.
 
-    ![Screenshot showing the host name and origin host header fields.](media/how-to-custom-url-domain/front-door-update-origin-page.png)
+    ![Screenshot showing the host name and origin host header fields.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-custom-url-domain/front-door-update-origin-page.png)
 
 ## Step 4: Set up your custom URL domain on Azure Front Door
 
@@ -121,7 +121,7 @@ In this step, you add the custom URL domain you registered in Step 1 to your Azu
 
 To add the custom URL domain, create a canonical name (CNAME) record with your domain provider. A CNAME record is a type of DNS record that maps a source domain name to a destination domain name (alias). For Azure Front Door, the source domain name is your custom URL domain name, and the destination domain name is your Front Door default hostname that you configured in Step 2, for example, `ciamazurefrontdoor-ab123e.z01.azurefd.net`.
 
-After Front Door verifies the CNAME record that you created, traffic addressed to the source custom URL domain (such as `login.contoso.com`) is routed to the specified destination Front Door default frontend host, such as `contoso-frontend.azurefd.net`. For more information, see [add a custom domain to your Front Door](/en-us/azure/frontdoor/front-door-custom-domain).
+After Front Door verifies the CNAME record that you created, traffic addressed to the source custom URL domain (such as `login.contoso.com`) is routed to the specified destination Front Door default frontend host, such as `contoso-frontend.azurefd.net`. For more information, see [add a custom domain to your Front Door](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-custom-domain).
 
 To create a CNAME record for your custom domain:
 
@@ -179,7 +179,7 @@ The **default-route** routes the traffic from the client to Azure Front Door. Th
 5. For **Application**, select the web application named *webapp1* that you previously registered. The **Reply URL** should show `https://jwt.ms`.
 6. Copy the URL under **Run user flow endpoint**.
 
-    ![Screenshot showing the run user flow option.](media/how-to-custom-url-domain/run-user-flow.png)
+    ![Screenshot showing the run user flow option.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-custom-url-domain/run-user-flow.png)
 7. To simulate a sign in with your custom domain, open a web browser and use the URL you copied. Replace the domain (*&lt;tenant-name&gt;*.ciamlogin.com) with your custom domain.
 
     For example, instead of:
@@ -232,7 +232,7 @@ You can use Azure Front Door advanced configuration, such as Azure Web Applicati
 
 When using custom domains, consider the following points:
 
-- The WAF policy must be the same tier as the Azure Front Door profile. For more information about how to create a WAF policy to use with Azure Front Door, see [Configure WAF policy](/en-us/azure/frontdoor/how-to-configure-endpoints).
+- The WAF policy must be the same tier as the Azure Front Door profile. For more information about how to create a WAF policy to use with Azure Front Door, see [Configure WAF policy](https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-endpoints).
 - The WAF managed rules feature isn't officially supported as it can cause false positives and prevent legitimate requests from passing through, so only use WAF custom rules if they meet your needs.
 
 ## (Optional) Block the default domain
@@ -241,15 +241,15 @@ After you configure custom URL domains, users will still be able to access the d
 
 Caution
 
-Make sure your custom domain works properly before you request that the default domain be blocked. After the default domain is blocked, certain features will no longer work. See [Blocking the default domain](concept-custom-url-domain#blocking-the-default-domain).
+Make sure your custom domain works properly before you request that the default domain be blocked. After the default domain is blocked, certain features will no longer work. See [Blocking the default domain](concept-custom-url-domain.md#blocking-the-default-domain).
 
 ## Troubleshooting
 
 - **Page not found message.** When you try to sign in with the custom URL domain, you get an HTTP 404 error message. This issue could be related to the DNS configuration or the Azure Front Door backend configuration. Try the following steps:
 
     - Make sure the custom URL domain is registered and successfully verified in your tenant.
-    - Make sure the [custom domain](/en-us/azure/frontdoor/front-door-custom-domain) is configured properly. The `CNAME` record for your custom domain must point to your Azure Front Door default frontend host (for example, contoso-frontend.azurefd.net).
+    - Make sure the [custom domain](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-custom-domain) is configured properly. The `CNAME` record for your custom domain must point to your Azure Front Door default frontend host (for example, contoso-frontend.azurefd.net).
 - **Our services aren't available right now message.** When you try to sign in with the custom URL domain, you get the error message: *Our services aren't available right now. We're working to restore all services as soon as possible. Please check back soon.* This issue could be related to the Azure Front Door route configuration. Check the status of the **default-route**. If it's disabled, enable the route.
 - **Resource was removed, changed names, or is temporarily unavailable.** When you try to sign in with the custom URL domain, you get the error message *the resource you are looking for has been removed, had its name changed, or is temporarily unavailable*. This issue could be related to the Microsoft Entra custom domain verification. Make sure the custom domain is registered and **successfully verified** in your tenant.
-- **Error code 399265: RoutingFromInvalidHost.** This error code appears when a tenant is making a request from a domain that isn't verified. Make sure to add TXT record details in your DNS records. Then [verify your custom domain name](../../fundamentals/add-custom-domain#verify-your-custom-domain-name) again.
+- **Error code 399265: RoutingFromInvalidHost.** This error code appears when a tenant is making a request from a domain that isn't verified. Make sure to add TXT record details in your DNS records. Then [verify your custom domain name](../../fundamentals/add-custom-domain.md#verify-your-custom-domain-name) again.
 - **Error code 399280: InvalidCustomUrlDomain.** This error code appears when a tenant is making request from a verified domain that is not a custom URL domain. Make sure to associate the custom domain name with a custom URL domain.

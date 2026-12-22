@@ -38,13 +38,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Connectors are lightweight agents that run on a server in a private network and facilitate outbound connections to the Global Secure Access service. Connectors must be installed on a Windows Server that has access to the backend resources and applications. You can organize connectors into connector groups, with each group handling traffic to specific applications. To learn more about connectors, see [Microsoft Entra private network connectors](concept-connectors).
+Connectors are lightweight agents that run on a server in a private network and facilitate outbound connections to the Global Secure Access service. Connectors must be installed on a Windows Server that has access to the backend resources and applications. You can organize connectors into connector groups, with each group handling traffic to specific applications. To learn more about connectors, see [Microsoft Entra private network connectors](concept-connectors.md).
 
 ## Prerequisites
 
 To add private resources and applications to Microsoft Entra ID, you need:
 
-- The product requires a license. To learn more about licensing, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- The product requires a license. To learn more about licensing, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 - An account with the Application Administrator role.
 
 Synchronize user identities from an on-premises directory or create them directly within your Microsoft Entra tenant. Identity synchronization allows Microsoft Entra ID to pre-authenticate users before granting them access to application proxy published applications and to have the necessary user identifier information to perform single sign-on (SSO).
@@ -55,8 +55,8 @@ The Microsoft Entra private network connector requires a server running Windows 
 
 - For high availability in your environment, consider having more than one Windows server.
 - The minimum .NET version required for the connector is v4.7.2+.
-- For more information, see [private network connectors](concept-connectors#specifications-and-sizing-requirements).
-- For more information, see [Determine which .NET framework versions are installed](/en-us/dotnet/framework/migration-guide/how-to-determine-which-versions-are-installed).
+- For more information, see [private network connectors](concept-connectors.md#specifications-and-sizing-requirements).
+- For more information, see [Determine which .NET framework versions are installed](https://learn.microsoft.com/en-us/dotnet/framework/migration-guide/how-to-determine-which-versions-are-installed).
 
 Important
 
@@ -135,14 +135,14 @@ To enable TLS 1.2:
 
 Note
 
-Microsoft is updating Azure services to use TLS certificates from a different set of Root Certificate Authorities (CAs). This change is being made because the current CA certificates don't comply with one of the CA/Browser Forum Baseline requirements. For more information, see [Azure TLS certificate changes](/en-us/azure/security/fundamentals/tls-certificate-changes).
+Microsoft is updating Azure services to use TLS certificates from a different set of Root Certificate Authorities (CAs). This change is being made because the current CA certificates don't comply with one of the CA/Browser Forum Baseline requirements. For more information, see [Azure TLS certificate changes](https://learn.microsoft.com/en-us/azure/security/fundamentals/tls-certificate-changes).
 
 #### Recommendations for the connector server
 
-- Optimize performance between the connector and the application. Physically locate the connector server close to the application servers. For more information, see [Optimize traffic flow with Microsoft Entra application proxy](../identity/app-proxy/application-proxy-network-topology).
+- Optimize performance between the connector and the application. Physically locate the connector server close to the application servers. For more information, see [Optimize traffic flow with Microsoft Entra application proxy](../identity/app-proxy/application-proxy-network-topology.md).
 - Make sure the connector server and the web application servers are in the same Active Directory domain or span trusting domains. Having the servers in the same domain or trusting domains is required for single sign-on (SSO) with integrated Windows authentication (IWA) and Kerberos Constrained Delegation (KCD). If the connector server and web application servers are in different Active Directory domains, use resource-based delegation for single sign-on.
-- Consider [performance and scalability](concept-connectors#performance-and-scalability) of your connector deployment, including [configuring dynamic and AutoReuse TCP port ranges](concept-connectors#configure-dynamic-and-autoreuse-tcp-port-ranges) on your connector server. See [Understand the Microsoft Entra private network connector](concept-connectors) for more information.
-- Consider creating a [performance baseline](/en-us/troubleshoot/windows-server/performance/troubleshoot-performance-problems-in-windows) for your private network connectors.
+- Consider [performance and scalability](concept-connectors.md#performance-and-scalability) of your connector deployment, including [configuring dynamic and AutoReuse TCP port ranges](concept-connectors.md#configure-dynamic-and-autoreuse-tcp-port-ranges) on your connector server. See [Understand the Microsoft Entra private network connector](concept-connectors.md) for more information.
+- Consider creating a [performance baseline](https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-performance-problems-in-windows) for your private network connectors.
 
 ### Prepare your on-premises environment
 
@@ -150,7 +150,7 @@ To prepare your environment for Microsoft Entra application proxy, start by enab
 
 Important
 
-If you're installing the connector for Azure Government cloud, follow the [prerequisites](../identity/hybrid/connect/reference-connect-government-cloud#allow-access-to-urls) and [installation steps](/en-us/azure/active-directory/hybrid/connect/reference-connect-government-cloud). This requires enabling access to a different set of URLs and an additional parameter to run the installation.
+If you're installing the connector for Azure Government cloud, follow the [prerequisites](../identity/hybrid/connect/reference-connect-government-cloud.md#allow-access-to-urls) and [installation steps](https://learn.microsoft.com/en-us/azure/active-directory/hybrid/connect/reference-connect-government-cloud). This requires enabling access to a different set of URLs and an additional parameter to run the installation.
 
 #### Open ports
 
@@ -203,7 +203,7 @@ The Private Network Connector is now available on [Azure Marketplace](https://az
 3. Browse to **Global Secure Access** &gt; **Connect** &gt; **Connectors**.
 4. Select **Download connector service**.
 
-    ![Screenshot that shows the Download connector service button in the App proxy page.](media/how-to-configure-connectors/app-proxy-download-connector-service.png)
+    ![Screenshot that shows the Download connector service button in the App proxy page.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-connectors/app-proxy-download-connector-service.png)
 5. Read the Terms of Service. When you're ready, select **Accept terms & Download**.
 6. At the bottom of the window, select **Run** to install the connector. An install wizard opens.
 7. Follow the instructions in the wizard to install the service. When you're prompted to register the connector with the Application Proxy for your Microsoft Entra tenant, provide your Application Administrator credentials.
@@ -212,11 +212,11 @@ The Private Network Connector is now available on [Azure Marketplace](https://az
 
 ## Things to know
 
-If you've previously installed a connector, reinstall it to get the latest version. When upgrading, uninstall the existing connector and delete any related folders. To see information about previously released versions and what changes they include, see [Application Proxy: Version Release History](/en-us/azure/active-directory/app-proxy/application-proxy-release-version-history).
+If you've previously installed a connector, reinstall it to get the latest version. When upgrading, uninstall the existing connector and delete any related folders. To see information about previously released versions and what changes they include, see [Application Proxy: Version Release History](https://learn.microsoft.com/en-us/azure/active-directory/app-proxy/application-proxy-release-version-history).
 
-If you choose to have more than one Windows server for your on-premises applications, you need to install and register the connector on each server. You can organize the connectors into connector groups. For more information, see [connector groups](concept-connector-groups).
+If you choose to have more than one Windows server for your on-premises applications, you need to install and register the connector on each server. You can organize the connectors into connector groups. For more information, see [connector groups](concept-connector-groups.md).
 
-For information about connectors, capacity planning, and how they stay up-to-date, see [Microsoft Entra private network connectors](concept-connectors).
+For information about connectors, capacity planning, and how they stay up-to-date, see [Microsoft Entra private network connectors](concept-connectors.md).
 
 Note
 
@@ -226,7 +226,7 @@ Microsoft Entra Private Access support for multi-geo connectors is currently in 
 
 You can use the Global Secure Access portal or your Windows server to confirm that a new connector installed correctly.
 
-For information about troubleshooting application proxy issues, see [Debug application proxy application issues](../identity/app-proxy/application-proxy-debug-apps).
+For information about troubleshooting application proxy issues, see [Debug application proxy application issues](../identity/app-proxy/application-proxy-debug-apps.md).
 
 ### Verify the installation through the Microsoft Entra admin center
 
@@ -241,9 +241,9 @@ To confirm the connector installed and registered correctly:
     - Expand the connector to view the details if it's not already expanded.
     - An active green label indicates that your connector can connect to the service. However, even though the label is green, a network issue could still block the connector from receiving messages.
 
-    ![Screenshot that shows the connector groups and connector group details.](media/how-to-configure-connectors/app-proxy-connectors-status.png)
+    ![Screenshot that shows the connector groups and connector group details.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-connectors/app-proxy-connectors-status.png)
 
-For more help with installing a connector, see [troubleshoot connectors](troubleshoot-connectors).
+For more help with installing a connector, see [troubleshoot connectors](troubleshoot-connectors.md).
 
 ### Verify the installation through your Windows server
 
@@ -256,7 +256,7 @@ To confirm the connector installed and registered correctly:
     - *Microsoft Entra private network connector updater* is an automated update service.
     - The updater checks for new versions of the connector and updates the connector as needed.
 
-    ![Screenshot that shows the private network connector and connector updater services in Windows Services Manager.](media/how-to-configure-connectors/app-proxy-services.png)
+    ![Screenshot that shows the private network connector and connector updater services in Windows Services Manager.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-connectors/app-proxy-services.png)
 3. If the status for the services isn't **Running**, right-click to select each service and choose **Start**.
 
 ## Create connector groups
@@ -268,7 +268,7 @@ To create as many connector groups as you want:
 3. Give your new connector group a name, then use the dropdown menu to select which connectors belong in this group.
 4. Select **Save**.
 
-To learn more about connector groups, see [Understand Microsoft Entra private network connector groups](concept-connector-groups).
+To learn more about connector groups, see [Understand Microsoft Entra private network connector groups](concept-connector-groups.md).
 
 ## Minimize impact during connector server maintenance
 

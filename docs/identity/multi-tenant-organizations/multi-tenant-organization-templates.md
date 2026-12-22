@@ -44,9 +44,9 @@ To help apply homogenous cross-tenant access settings to partner tenants in the 
 
 ## Autogeneration of cross-tenant access settings
 
-Within a multitenant organization, each pair of tenants must have bidirectional [cross-tenant access settings](../../external-id/cross-tenant-access-settings-b2b-collaboration), for both, partner configuration and identity synchronization. These settings provide the underlying policy framework for enabling trust and for sharing users and applications.
+Within a multitenant organization, each pair of tenants must have bidirectional [cross-tenant access settings](../../external-id/cross-tenant-access-settings-b2b-collaboration.md), for both, partner configuration and identity synchronization. These settings provide the underlying policy framework for enabling trust and for sharing users and applications.
 
-When your tenant joins a new multitenant organization, or when a partner tenant joins your existing multitenant organization, cross-tenant access settings to other partner tenants in the enlarged multitenant organization, if they don't already exist, are automatically generated in an unconfigured state. In an unconfigured state, these cross-tenant access settings pass through the [default settings](../../external-id/cross-tenant-access-settings-b2b-collaboration#configure-default-settings).
+When your tenant joins a new multitenant organization, or when a partner tenant joins your existing multitenant organization, cross-tenant access settings to other partner tenants in the enlarged multitenant organization, if they don't already exist, are automatically generated in an unconfigured state. In an unconfigured state, these cross-tenant access settings pass through the [default settings](../../external-id/cross-tenant-access-settings-b2b-collaboration.md#configure-default-settings).
 
 Default cross-tenant access settings apply to all external tenants for which you haven't created organization-specific customized settings. Typically, these settings are configured to be nontrusting. For example, cross-tenant trusts for multifactor authentication and compliant device claims might be disabled and user and group sharing in B2B direct connect or B2B collaboration might be disallowed.
 
@@ -62,7 +62,7 @@ While autogeneration of cross-tenant access settings, per previous section, guar
 
 To reduce the workload for administrators at the time of multitenant organization formation, you can optionally use policy templates for preemptive configuration of cross-tenant access settings. These template settings are applied at the time of your tenant joins a multitenant organization to all external multitenant organization partner tenants as well as at the time of any partner tenant joins your existing multitenant organization to such new partner tenant.
 
-[Enablement or configuration of the optional policy templates](multi-tenant-organization-configure-templates), at the time of a partner tenant joins a multitenant organization, preemptively amend the corresponding [cross-tenant access settings](../../external-id/cross-tenant-access-settings-b2b-collaboration), for both partner configuration and identity synchronization.
+[Enablement or configuration of the optional policy templates](multi-tenant-organization-configure-templates.md), at the time of a partner tenant joins a multitenant organization, preemptively amend the corresponding [cross-tenant access settings](../../external-id/cross-tenant-access-settings-b2b-collaboration.md), for both partner configuration and identity synchronization.
 
 As an example, consider the actions of the administrators for an anticipated multitenant organization with three tenants, A, B, and C.
 
@@ -74,7 +74,7 @@ As an example, consider the actions of the administrators for an anticipated mul
 
 In summary, configuration of the optional policy templates enable you to homogeneously initialize cross-tenant access settings across your multitenant organization, while maintaining maximum flexibility to customize your cross-tenant access settings as needed on a per-tenant basis.
 
-To stop using the policy templates, you can reset them to their default state. For more information, see [Configure multitenant organization templates](multi-tenant-organization-configure-templates).
+To stop using the policy templates, you can reset them to their default state. For more information, see [Configure multitenant organization templates](multi-tenant-organization-configure-templates.md).
 
 ## Policy template scoping and additional properties
 
@@ -87,7 +87,7 @@ To provide administrators with further configurability, you can choose when cros
 | All partner tenants | Both new partner tenants and existing partner tenants |
 | No partner tenants | Policy templates are effectively disabled |
 
-In this context, *new* partners refer to tenants for which you haven't yet configured cross-tenant access settings, while *existing* partners refer to tenants for which you have already configured cross-tenant access settings. This scoping is specified with the `templateApplicationLevel` property on the cross-tenant access [partner configuration template](/en-us/graph/api/resources/multitenantorganizationpartnerconfigurationtemplate) and the `templateApplicationLevel` property on the cross-tenant access [identity synchronization template](/en-us/graph/api/resources/multitenantorganizationidentitysyncpolicytemplate).
+In this context, *new* partners refer to tenants for which you haven't yet configured cross-tenant access settings, while *existing* partners refer to tenants for which you have already configured cross-tenant access settings. This scoping is specified with the `templateApplicationLevel` property on the cross-tenant access [partner configuration template](https://learn.microsoft.com/en-us/graph/api/resources/multitenantorganizationpartnerconfigurationtemplate) and the `templateApplicationLevel` property on the cross-tenant access [identity synchronization template](https://learn.microsoft.com/en-us/graph/api/resources/multitenantorganizationidentitysyncpolicytemplate).
 
 Finally, in terms of interpretation of template property values, any template property value of `null` has no effect on the corresponding property value in the targeted cross-tenant access settings, while a defined template property value causes the corresponding property value in the targeted cross-tenant access settings to be amended in accordance with the template. The following table illustrates how template property values are being applied to corresponding cross-tenant access setting values.
 
@@ -109,7 +109,7 @@ This is achieved by setting the corresponding three template property values to 
 - `automaticUserConsentSettings.outboundAllowed`
 - `userSyncInbound`
 
-For more information, see [Join or leave a multitenant organization in Microsoft 365](/en-us/microsoft-365/enterprise/join-leave-multi-tenant-org).
+For more information, see [Join or leave a multitenant organization in Microsoft 365](https://learn.microsoft.com/en-us/microsoft-365/enterprise/join-leave-multi-tenant-org).
 
 ## Cross-tenant access settings at time of multitenant organization disassembly
 

@@ -36,39 +36,39 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Google identity provider - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 Tip
 
-This article describes adding Google as an identity provider for B2B collaboration in workforce tenants. For instructions for external tenants, see [Add Google as an identity provider](customers/how-to-google-federation-customers).
+This article describes adding Google as an identity provider for B2B collaboration in workforce tenants. For instructions for external tenants, see [Add Google as an identity provider](customers/how-to-google-federation-customers.md).
 
 By setting up federation with Google, you can allow invited users to sign in to your shared apps and resources with their own Gmail accounts, without having to create Microsoft accounts. After you add Google as one of your application's sign-in options, on the **Sign in** page, a user can enter the Gmail address they use to sign in to Google.
 
-![Sign in options for Google users](media/google-federation/sign-in-with-google-overview.png)
+![Sign in options for Google users](https://learn.microsoft.com/en-us/entra/external-id/media/google-federation/sign-in-with-google-overview.png)
 
 Note
 
-Google federation is designed specifically for Gmail users. To federate with Google Workspace domains, use [SAML/WS-Fed identity provider federation](direct-federation).
+Google federation is designed specifically for Gmail users. To federate with Google Workspace domains, use [SAML/WS-Fed identity provider federation](direct-federation.md).
 
 Important
 
 - Since July 12, 2021, if Microsoft Entra B2B customers set up new Google integrations for self-service sign-up or for inviting external users for custom or line-of-business applications, authentication might be blocked for Gmail users (with the error screen shown in What to expect). This issue occurs only if you create Google integration for self-service sign-up user flows or invitations after July 12, 2021 and Gmail authentications in your custom or line-of-business applications haven't been moved to system web views. Because system web views are enabled by default, most apps aren't affected. To avoid this issue, move Gmail authentications to system browsers before creating new Google integrations for self-service sign-up. For details, see Action needed for embedded web-views.
-- Since September 30, 2021, Google has [deprecated web-view sign-in support](https://developers.googleblog.com/2021/06/upcoming-security-changes-to-googles-oauth-2.0-authorization-endpoint.html). If your apps authenticate users with an embedded web view and you're using Google federation with [Azure AD B2C](/en-us/azure/active-directory-b2c/identity-provider-google) or Microsoft Entra B2B for external user invitations or [self-service sign-up](identity-providers), Google Gmail users can't authenticate. For details, see Deprecation of web-view sign-in support.
+- Since September 30, 2021, Google has [deprecated web-view sign-in support](https://developers.googleblog.com/2021/06/upcoming-security-changes-to-googles-oauth-2.0-authorization-endpoint.html). If your apps authenticate users with an embedded web view and you're using Google federation with [Azure AD B2C](https://learn.microsoft.com/en-us/azure/active-directory-b2c/identity-provider-google) or Microsoft Entra B2B for external user invitations or [self-service sign-up](identity-providers.md), Google Gmail users can't authenticate. For details, see Deprecation of web-view sign-in support.
 
 ## What is the experience for the Google user?
 
-You can invite a Google user to B2B collaboration in various ways. For example, you can [add them to your directory via the Microsoft Entra admin center](b2b-quickstart-add-guest-users-portal). When they redeem your invitation, their experience varies depending on whether they're already signed in to Google:
+You can invite a Google user to B2B collaboration in various ways. For example, you can [add them to your directory via the Microsoft Entra admin center](b2b-quickstart-add-guest-users-portal.md). When they redeem your invitation, their experience varies depending on whether they're already signed in to Google:
 
 - Guest users who aren't signed in to Google are prompted to do so.
 - Guest users who are already signed in to Google are prompted to choose the account they want to use. They must choose the account you used to invite them.
 
 Guest users who see a "header too long" error can clear their cookies or open a private or incognito window and try to sign in again.
 
-![Screenshot that shows the Google sign-in page.](media/google-federation/google-sign-in.png)
+![Screenshot that shows the Google sign-in page.](https://learn.microsoft.com/en-us/entra/external-id/media/google-federation/google-sign-in.png)
 
 ## Sign-in endpoints
 
-Google guest users can now sign in to your multitenant or Microsoft first-party apps by using a [common endpoint](redemption-experience#redemption-process-and-sign-in-through-a-common-endpoint) (in other words, a general app URL that doesn't include your tenant context). During the sign-in process, the guest user chooses **Sign-in options**, and then selects **Sign in to an organization**. The user then types the name of your organization and continues signing in using their Google credentials.
+Google guest users can now sign in to your multitenant or Microsoft first-party apps by using a [common endpoint](redemption-experience.md#redemption-process-and-sign-in-through-a-common-endpoint) (in other words, a general app URL that doesn't include your tenant context). During the sign-in process, the guest user chooses **Sign-in options**, and then selects **Sign in to an organization**. The user then types the name of your organization and continues signing in using their Google credentials.
 
 Google guest users can also use application endpoints that include your tenant information, for example:
 
@@ -80,27 +80,27 @@ You can also give Google guest users a direct link to an application or resource
 
 ## Deprecation of web-view sign-in support
 
-Starting September 30, 2021, Google is [deprecating embedded web-view sign-in support](https://developers.googleblog.com/2021/06/upcoming-security-changes-to-googles-oauth-2.0-authorization-endpoint.html). If your apps authenticate users with an embedded web-view and you're using Google federation with [Azure AD B2C](/en-us/azure/active-directory-b2c/identity-provider-google) or Microsoft Entra B2B for [external user invitations](google-federation) or [self-service sign-up](identity-providers), Google Gmail users won't be able to authenticate.
+Starting September 30, 2021, Google is [deprecating embedded web-view sign-in support](https://developers.googleblog.com/2021/06/upcoming-security-changes-to-googles-oauth-2.0-authorization-endpoint.html). If your apps authenticate users with an embedded web-view and you're using Google federation with [Azure AD B2C](https://learn.microsoft.com/en-us/azure/active-directory-b2c/identity-provider-google) or Microsoft Entra B2B for [external user invitations](google-federation.md) or [self-service sign-up](identity-providers.md), Google Gmail users won't be able to authenticate.
 
 The following are known scenarios that affect Gmail users:
 
 - Microsoft apps (for example, Teams and Power Apps) on Windows
-- Windows apps that use the [WebView](/en-us/windows/communitytoolkit/controls/wpf-winforms/webview) control, [WebView2](/en-us/microsoft-edge/webview2/), or the older WebBrowser control, for authentication. These apps should migrate to using the Web Account Manager (WAM) flow.
+- Windows apps that use the [WebView](https://learn.microsoft.com/en-us/windows/communitytoolkit/controls/wpf-winforms/webview) control, [WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/), or the older WebBrowser control, for authentication. These apps should migrate to using the Web Account Manager (WAM) flow.
 - Android applications using the WebView UI element
 - iOS applications using UIWebView/WKWebview
-- [Apps using ADAL](../identity-platform/howto-get-list-of-all-auth-library-apps)
+- [Apps using ADAL](../identity-platform/howto-get-list-of-all-auth-library-apps.md)
 
 This change doesn't affect:
 
 - Web apps
 - Microsoft 365 services that are accessed through a website (for example, SharePoint Online, Office web apps, and Teams web app)
 - Mobile apps using system web-views for authentication ([SFSafariViewController](https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller) on iOS, [Custom Tabs](https://developer.chrome.com/docs/android/custom-tabs/overview/) on Android).
-- Google Workspace identities, for example when you’re using [SAML-based federation](direct-federation) with Google Workspace
+- Google Workspace identities, for example when you’re using [SAML-based federation](direct-federation.md) with Google Workspace
 - Windows apps that use the Web Account Manager (WAM) or Web Authentication Broker (WAB).
 
 ### Action needed for embedded web-views
 
-Modify your apps to use the system browser for sign-in. For details, see [Embedded web view vs system browser](/en-us/entra/msal/dotnet/acquiring-tokens/using-web-browsers#embedded-web-view-vs-system-browser) in the MSAL.NET documentation. All MSAL SDKs use the system browser by default.
+Modify your apps to use the system browser for sign-in. For details, see [Embedded web view vs system browser](https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/using-web-browsers#embedded-web-view-vs-system-browser) in the MSAL.NET documentation. All MSAL SDKs use the system browser by default.
 
 ### What to expect
 
@@ -112,31 +112,31 @@ The device sign-in flow prompts users who sign in with a Gmail account in an emb
 
 1. On the **Sign in** screen, the user enters their Gmail address and selects **Next**.
 
-    ![Screenshot showing the sign-in screen](media/google-federation/1-sign-in.png)
+    ![Screenshot showing the sign-in screen](https://learn.microsoft.com/en-us/entra/external-id/media/google-federation/1-sign-in.png)
 2. The following screen appears, prompting the user to open a new window, navigate to https://microsoft.com/devicelogin, and enter the nine-digit alphanumeric code displayed.
 
-    ![Screenshot showing the 9-digit code](media/google-federation/2-sign-in-code.png)
+    ![Screenshot showing the 9-digit code](https://learn.microsoft.com/en-us/entra/external-id/media/google-federation/2-sign-in-code.png)
 3. The device sign-in page opens, where the user can enter the code.
 
-    ![Screenshot showing the device sign-in page](media/google-federation/3-enter-code.png)
+    ![Screenshot showing the device sign-in page](https://learn.microsoft.com/en-us/entra/external-id/media/google-federation/3-enter-code.png)
 4. If the codes match, the user is asked to reenter their email to confirm their app and sign-in location for security purposes.
 
-    ![Screenshot showing the screen for reentering email](media/google-federation/4-sign-in-reenter-email.png)
+    ![Screenshot showing the screen for reentering email](https://learn.microsoft.com/en-us/entra/external-id/media/google-federation/4-sign-in-reenter-email.png)
 5. The user signs in to Google with their email and password.
 
-    ![Screenshot showing the Google sign-in screen](media/google-federation/5-sign-in-with-google.png)
+    ![Screenshot showing the Google sign-in screen](https://learn.microsoft.com/en-us/entra/external-id/media/google-federation/5-sign-in-with-google.png)
 6. Once again, they're asked to confirm the app they're signing into.
 
-    ![Screenshot showing application confirmation screen](media/google-federation/6-confirm-sign-in.png)
+    ![Screenshot showing application confirmation screen](https://learn.microsoft.com/en-us/entra/external-id/media/google-federation/6-confirm-sign-in.png)
 7. The user selects **Continue**. A prompt confirms that they’re signed in. The user closes the tab or window and is returned to the first screen, where they're now signed in to the app.
 
-    ![Screenshot showing sign-in confirmation](media/google-federation/7-app-sign-in-confirmed.png)
+    ![Screenshot showing sign-in confirmation](https://learn.microsoft.com/en-us/entra/external-id/media/google-federation/7-app-sign-in-confirmed.png)
 
 Alternatively, you can have your existing and new Gmail users sign in with email one-time passcode. To have your Gmail users use email one-time passcode:
 
-1. [Enable email one-time passcode](one-time-passcode#enable-or-disable-email-one-time-passcodes).
-2. [Remove Google Federation](google-federation#how-do-i-remove-google-federation).
-3. [Reset redemption status](reset-redemption-status) of your Gmail users so they can use email one-time passcode going forward.
+1. [Enable email one-time passcode](one-time-passcode.md#enable-or-disable-email-one-time-passcodes).
+2. [Remove Google Federation](google-federation.md#how-do-i-remove-google-federation).
+3. [Reset redemption status](reset-redemption-status.md) of your Gmail users so they can use email one-time passcode going forward.
 
 If you want to request an extension, impacted customers with affected OAuth client IDs should have received an email from Google Developers with the following information regarding a one-time policy enforcement extension, which must be completed by January 31, 2022:
 
@@ -146,7 +146,7 @@ Applications that are migrated to an allowed web-view for authentication won't b
 
 If applications aren't migrated to an allowed web-view for authentication, then affected Gmail users see the following screen.
 
-![Google sign-in error if apps are not migrated to system browsers](media/google-federation/google-sign-in-error-ewv.png)
+![Google sign-in error if apps are not migrated to system browsers](https://learn.microsoft.com/en-us/entra/external-id/media/google-federation/google-sign-in-error-ewv.png)
 
 ### Distinguishing between CEF/Electron and embedded web-views
 
@@ -165,7 +165,7 @@ First, create a new project in the Google Developers Console to obtain a client 
 3. Create a new project: At the top of the page, select the project menu to open the **Select a project** page. Choose **New Project**.
 4. On the **New Project** page, give the project a name (for example, `MyB2BApp`), and then select **Create**:
 
-    ![Screenshot that shows a New Project page.](media/google-federation/google-new-project.png)
+    ![Screenshot that shows a New Project page.](https://learn.microsoft.com/en-us/entra/external-id/media/google-federation/google-new-project.png)
 5. Open the new project by selecting the link in the **Notifications** message box or by using the project menu at the top of the page.
 6. In the left menu, select **APIs & Services**, and then select **OAuth consent screen**.
 7. Under **User Type**, select **External**, and then select **Create**.
@@ -187,7 +187,7 @@ First, create a new project in the Google Developers Console to obtain a client 
     To find your tenant ID, sign in to the [Microsoft Entra admin center](https://entra.microsoft.com). Under **Entra ID**, select **Overview** and copy the **Tenant ID**.
 16. Select **Create**. Copy your client ID and client secret. You use them when you add the identity provider in the Microsoft Entra admin center.
 
-    ![Screenshot that shows the OAuth client ID and client secret.](media/google-federation/google-auth-client-id-secret.png)
+    ![Screenshot that shows the OAuth client ID and client secret.](https://learn.microsoft.com/en-us/entra/external-id/media/google-federation/google-auth-client-id-secret.png)
 17. You can leave your project at a publishing status of **Testing** and add test users to the OAuth consent screen. Or you can select the **Publish app** button on the OAuth consent screen to make the app available to any user with a Google Account.
 
     Note
@@ -200,17 +200,17 @@ You'll now set the Google client ID and client secret. You can use the Microsoft
 
 **To configure Google federation in the Microsoft Entra admin center**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference#external-identity-provider-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference.md#external-identity-provider-administrator).
 2. Browse to **Identity** &gt; **External Identities** &gt; **All identity providers** and then on the **Google** line, select **Configure**.
 3. Enter the client ID and client secret you obtained earlier. Select **Save**:
 
-    ![Screenshot that shows the Add Google identity provider page.](media/google-federation/google-identity-provider.png)
+    ![Screenshot that shows the Add Google identity provider page.](https://learn.microsoft.com/en-us/entra/external-id/media/google-federation/google-identity-provider.png)
 
 **To configure Google federation by using PowerShell**
 
-1. Install the latest version of the [Microsoft Graph PowerShell module](/en-us/powershell/microsoftgraph/installation).
-2. Connect to your tenant by using the [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) command.
-3. At the sign-in prompt, sign in as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference#external-identity-provider-administrator).
+1. Install the latest version of the [Microsoft Graph PowerShell module](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
+2. Connect to your tenant by using the [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) command.
+3. At the sign-in prompt, sign in as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference.md#external-identity-provider-administrator).
 4. Run the following commands:
 
     ```powershell
@@ -227,7 +227,7 @@ You'll now set the Google client ID and client secret. You can use the Microsoft
 
     Note
 
-    Use the client ID and client secret from the app you created in "Step 1: Configure a Google developer project." For more information, see [New-MgIdentityProvider](/en-us/powershell/module/microsoft.graph.identity.signins/new-mgidentityprovider).
+    Use the client ID and client secret from the app you created in "Step 1: Configure a Google developer project." For more information, see [New-MgIdentityProvider](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/new-mgidentityprovider).
 
 ## Add Google identity provider to a user flow
 
@@ -241,20 +241,20 @@ At this point, the Google identity provider is set up in your Microsoft Entra te
 
 ## How do I remove Google federation?
 
-You can delete your Google federation setup. If you do so, Google guest users who already redeemed their invitation can't sign in. But you can give them access to your resources again by [resetting their redemption status](reset-redemption-status).
+You can delete your Google federation setup. If you do so, Google guest users who already redeemed their invitation can't sign in. But you can give them access to your resources again by [resetting their redemption status](reset-redemption-status.md).
 
 **To delete Google federation in the Microsoft Entra admin center**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference#external-identity-provider-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference.md#external-identity-provider-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **All identity providers**.
 3. On the **Google** line, select (**Configured**), and then select **Delete**.
 4. Select **Yes** to confirm the deletion.
 
 **To delete Google federation by using PowerShell**
 
-1. Install the latest version of the [Microsoft Graph PowerShell module](/en-us/powershell/microsoftgraph/installation).
-2. Connect to your tenant by using the [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) command.
-3. In the sign-in prompt, sign in as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference#external-identity-provider-administrator).
+1. Install the latest version of the [Microsoft Graph PowerShell module](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
+2. Connect to your tenant by using the [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) command.
+3. In the sign-in prompt, sign in as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference.md#external-identity-provider-administrator).
 4. Enter the following command:
 
     ```powershell
@@ -263,4 +263,4 @@ You can delete your Google federation setup. If you do so, Google guest users wh
 
     Note
 
-    For more information, see [Remove-MgIdentityProvider](/en-us/powershell/module/microsoft.graph.identity.signins/remove-mgidentityprovider).
+    For more information, see [Remove-MgIdentityProvider](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/remove-mgidentityprovider).

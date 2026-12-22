@@ -38,9 +38,9 @@ The Microsoft Entra Suite provides capabilities to govern who can access restric
 
 In this scenario, you set up Global Secure Access and Conditional Access to block access to a specific unauthorized website such as an unsanctioned AI app, while using entitlement management to provide governed access to users who should be exempt from the policy. This scenario is useful for generative AI applications and other web applications that don't support provisioning or federation with Microsoft Entra.
 
-![Screenshot of a diagram showing restricting software as a service app using Conditional Access and Global Secure Access.](media/entra-suite-scenario/restrict-access-saas-app.png)
+![Screenshot of a diagram showing restricting software as a service app using Conditional Access and Global Secure Access.](https://learn.microsoft.com/en-us/entra/id-governance/media/entra-suite-scenario/restrict-access-saas-app.png)
 
-![Screenshot of a diagram showing granting governed software as a service app using Conditional Access and Global Secure Access.](media/entra-suite-scenario/grant-governed-access-saas-app.png)
+![Screenshot of a diagram showing granting governed software as a service app using Conditional Access and Global Secure Access.](https://learn.microsoft.com/en-us/entra/id-governance/media/entra-suite-scenario/grant-governed-access-saas-app.png)
 
 ## Prerequisites
 
@@ -52,14 +52,14 @@ To complete this scenario, you must have the following prerequisites in your Mic
 
 ## Step 1: Set up Global Secure Access
 
-If Global Secure Access isn't already configured, you need to set this up first. Visit [Get started with Global Secure Access](../global-secure-access/quickstart-access-admin-center) for a step-by-step guide. The four steps include:
+If Global Secure Access isn't already configured, you need to set this up first. Visit [Get started with Global Secure Access](../global-secure-access/quickstart-access-admin-center.md) for a step-by-step guide. The four steps include:
 
-1. Enable the [Internet Access profile](../global-secure-access/how-to-manage-internet-access-profile) and [Microsoft traffic forwarding profile](../global-secure-access/how-to-manage-microsoft-profile).
+1. Enable the [Internet Access profile](../global-secure-access/how-to-manage-internet-access-profile.md) and [Microsoft traffic forwarding profile](../global-secure-access/how-to-manage-microsoft-profile.md).
 2. Install and configure the Global Secure Access Client on end-user devices.
 
 ## Step 2: Create a Global Secure Access web content filtering policy
 
-In this step, you create a Global Secure Access web content filtering policy to block access to a specific website. See [How to configure Global Secure Access web content filtering](../global-secure-access/how-to-configure-web-content-filtering).
+In this step, you create a Global Secure Access web content filtering policy to block access to a specific website. See [How to configure Global Secure Access web content filtering](../global-secure-access/how-to-configure-web-content-filtering.md).
 
 1. Identify the internet domain that you want to restrict access to and define the process for how users who are blocked should get access. In the following guide, we use a security group to provide users with access.
 2. Go to Global Secure Access &gt; Secure &gt; Web content filtering policies and select **Create policy**.
@@ -81,7 +81,7 @@ In this step, you create a Global Secure Access web content filtering policy to 
 
 ## Step 5: Configure a Conditional Access Policy
 
-Once Global Secure Access is set up, you need to [create a Conditional Access policy](../identity/conditional-access/concept-conditional-access-policies) to restrict access to a specific website.
+Once Global Secure Access is set up, you need to [create a Conditional Access policy](../identity/conditional-access/concept-conditional-access-policies.md) to restrict access to a specific website.
 
 1. Browse to Protection &gt; Conditional Access &gt; Policies and select **New policy**.
 2. Choose a name for the policy.
@@ -95,7 +95,7 @@ Once Global Secure Access is set up, you need to [create a Conditional Access po
 
 The last step in the scenario is to create an access package that contains the security group that you specified in Step 4. Users assigned to this access package are assigned to this group, and are exempt from the web content filtering policies that you established.
 
-Like other access packages, you create a policy with rules specifying who can request the package, who must approve, and its lifecycle. Learn more at [Create an access package in entitlement management](entitlement-management-access-package-create).
+Like other access packages, you create a policy with rules specifying who can request the package, who must approve, and its lifecycle. Learn more at [Create an access package in entitlement management](entitlement-management-access-package-create.md).
 
 ## Step 7: Test the scenario
 

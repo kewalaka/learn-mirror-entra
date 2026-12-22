@@ -39,21 +39,21 @@ The following documentation is a tutorial demonstrating how to govern access to 
 
 Note
 
-The scenario described in this article is only applicable for existing Linux systems that already rely upon a Name Services Switch (NSS) or Pluggable Authentication Modules (PAM) LDAP module for user identification and authentication. Linux VMs in Azure or that are Azure Arc-enabled should be instead integrated with Microsoft Entra authentication. You can now use Microsoft Entra ID as a core authentication platform and a certificate authority to SSH into a Linux VM by using Microsoft Entra ID and OpenSSH certificate-based authentication, as described in [Log in to a Linux virtual machine in Azure by using Microsoft Entra ID and OpenSSH](/en-us/entra/identity/devices/howto-vm-sign-in-azure-ad-linux).
+The scenario described in this article is only applicable for existing Linux systems that already rely upon a Name Services Switch (NSS) or Pluggable Authentication Modules (PAM) LDAP module for user identification and authentication. Linux VMs in Azure or that are Azure Arc-enabled should be instead integrated with Microsoft Entra authentication. You can now use Microsoft Entra ID as a core authentication platform and a certificate authority to SSH into a Linux VM by using Microsoft Entra ID and OpenSSH certificate-based authentication, as described in [Log in to a Linux virtual machine in Azure by using Microsoft Entra ID and OpenSSH](../devices/howto-vm-sign-in-azure-ad-linux.md).
 
-For other scenarios involving provisioning users into LDAP directories, other than for Linux authentication, see [configuring Microsoft Entra ID to provision users into LDAP directories](on-premises-ldap-connector-configure).
+For other scenarios involving provisioning users into LDAP directories, other than for Linux authentication, see [configuring Microsoft Entra ID to provision users into LDAP directories](on-premises-ldap-connector-configure.md).
 
 ## Prerequisites for provisioning users into an LDAP directory for Linux authentication
 
 This article assumes that the LDAP server is already present in the on-premises environment, used by one or more Linux or other POSIX systems for user authentication.
 
-![Diagram that shows the architecture for on-premises provisioning from Microsoft Entra ID to an LDAP directory server.](media/on-premises-ldap-connector-linux/architecture-1.png)
+![Diagram that shows the architecture for on-premises provisioning from Microsoft Entra ID to an LDAP directory server.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-ldap-connector-linux/architecture-1.png)
 
 ### On-premises prerequisites
 
 - A Linux or other POSIX Server that replies upon a directory server using a PAM or NSS module.
-- An LDAP directory server that supports the POSIX schema, such as OpenLDAP, in which users can be created, updated, and deleted. For more information on supported directory servers, see the [Generic LDAP Connector reference](/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-genericldap).
-- A computer with at least 3 GB of RAM, to host a provisioning agent. The computer should have Windows Server 2016 or a later version of Windows Server. It should also have connectivity to the target directory server and outbound connectivity to login.microsoftonline.com, [other Microsoft Online Services](/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges) and [Azure](/en-us/azure/azure-portal/azure-portal-safelist-urls?tabs=public-cloud) domains. An example is a Windows Server 2016 virtual machine hosted in Azure IaaS or behind a proxy. The .NET Framework 4.7.2 needs to be installed on that server.
+- An LDAP directory server that supports the POSIX schema, such as OpenLDAP, in which users can be created, updated, and deleted. For more information on supported directory servers, see the [Generic LDAP Connector reference](https://learn.microsoft.com/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-genericldap).
+- A computer with at least 3 GB of RAM, to host a provisioning agent. The computer should have Windows Server 2016 or a later version of Windows Server. It should also have connectivity to the target directory server and outbound connectivity to login.microsoftonline.com, [other Microsoft Online Services](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges) and [Azure](https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-safelist-urls?tabs=public-cloud) domains. An example is a Windows Server 2016 virtual machine hosted in Azure IaaS or behind a proxy. The .NET Framework 4.7.2 needs to be installed on that server.
 - Optional: Although not required, it's recommended to download [Microsoft Edge for Windows Server](https://www.microsoft.com/en-us/edge?r=1) and use it in-place of Internet Explorer.
 
 ### Cloud requirements
@@ -63,7 +63,7 @@ This article assumes that the LDAP server is already present in the on-premises 
     Using this feature requires Microsoft Entra ID P1 licenses. To find the right license for your requirements, see [Compare generally available features of Microsoft Entra ID](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing).
 - The Hybrid Identity Administrator role for configuring the provisioning agent.
 - The Application Administrator or Cloud Application Administrator roles for configuring provisioning in the Azure portal or Microsoft Entra admin center.
-- The directory server schema requires specific attributes for each Microsoft Entra user to be provisioned to the LDAP directory, and these attributes must already be populated. In particular, each user is required to have a unique number as their User ID number. Before deploying the provisioning agent and assigning users to the directory, you need to either generate that number from an existing attribute on the user, or extend the Microsoft Entra schema. Then, you can populate that attribute on the users in scope. See [Graph extensibility](/en-us/graph/extensibility-overview?tabs=http#directory-azure-ad-extensions) for how to create additional directory extensions.
+- The directory server schema requires specific attributes for each Microsoft Entra user to be provisioned to the LDAP directory, and these attributes must already be populated. In particular, each user is required to have a unique number as their User ID number. Before deploying the provisioning agent and assigning users to the directory, you need to either generate that number from an existing attribute on the user, or extend the Microsoft Entra schema. Then, you can populate that attribute on the users in scope. See [Graph extensibility](https://learn.microsoft.com/en-us/graph/extensibility-overview?tabs=http#directory-azure-ad-extensions) for how to create additional directory extensions.
 
 ### More recommendations and limitations
 
@@ -145,30 +145,30 @@ If a user that is assigned to the application is deleted in Microsoft Entra ID, 
 5. Select **Get started**.
 6. On the **Provisioning** page, change the mode to **Automatic**.
 
-[![Screenshot of selecting Automatic.](../../includes/media/app-provisioning-sql/configure-7.png)](../../includes/media/app-provisioning-sql/configure-7.png#lightbox)
+[![Screenshot of selecting Automatic.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-7.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-7.png#lightbox)
 
 1. Under **On-premises Connectivity**, select **Download and install**, and select **Accept terms & download**.
 
-[![Screenshot of download location for agent.](../../includes/media/app-provisioning-sql/download-1.png)](../../includes/media/app-provisioning-sql/download-1.png#lightbox)
+[![Screenshot of download location for agent.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/download-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/download-1.png#lightbox)
 
 1. Leave the portal and run the provisioning agent installer, agree to the terms of service, and select **Install**.
 2. Wait for the Microsoft Entra provisioning agent configuration wizard and then select **Next**.
 3. In the **Select Extension** step, select **On-premises application provisioning** and then select **Next**.
 4. The provisioning agent uses the operating system's web browser to display a popup window for you to authenticate to Microsoft Entra ID, and potentially also your organization's identity provider. If you're using Internet Explorer as the browser on Windows Server, then you may need to add Microsoft web sites to your browser's trusted site list to allow JavaScript to run correctly.
-5. Provide credentials for a Microsoft Entra administrator when you're prompted to authorize. The user is required to have at least the [Hybrid Identity Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator) role.
+5. Provide credentials for a Microsoft Entra administrator when you're prompted to authorize. The user is required to have at least the [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role.
 6. Select **Confirm** to confirm the setting. Once installation is successful, you can select **Exit**, and also close the Provisioning Agent Package installer.
 
 ## Configure the On-premises ECMA app
 
 1. Back in the portal, on the **On-Premises Connectivity** section, select the agent that you deployed and select **Assign Agent(s)**.
 
-    ![Screenshot that shows how to select and assign an agent.](../../includes/media/app-provisioning-sql/configure-7a.png)
+    ![Screenshot that shows how to select and assign an agent.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-7a.png)
 2. Keep this browser window open, as you complete the next step of configuration using the configuration wizard.
 
 ## Configure the Microsoft Entra ECMA Connector Host certificate
 
 1. On the Windows Server where the provisioning agent is installed, right select the Microsoft ECMA2Host Configuration Wizard from the start menu, and run as administrator. Running as a Windows administrator is necessary for the wizard to create the necessary Windows event logs.
-2. After the ECMA Connector Host Configuration starts, if this is the first time you've run the wizard, it asks you to create a certificate. Leave the default port **8585** and select **Generate certificate** to generate a certificate. The autogenerated certificate is self-signed as part of the trusted root. The SAN matches the host name. [![Screenshot that shows configuring your settings.](../../includes/media/app-provisioning-sql/configure-1.png)](../../includes/media/app-provisioning-sql/configure-1.png#lightbox)
+2. After the ECMA Connector Host Configuration starts, if this is the first time you've run the wizard, it asks you to create a certificate. Leave the default port **8585** and select **Generate certificate** to generate a certificate. The autogenerated certificate is self-signed as part of the trusted root. The SAN matches the host name. [![Screenshot that shows configuring your settings.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-1.png#lightbox)
 3. Select **Save**.
 
 Note
@@ -185,8 +185,8 @@ Depending on the options you select, some of the wizard screens might not be ava
     -join (((48..90) + (96..122)) * 16 | Get-Random -Count 16 | % {[char]$_})
     ```
 2. If you haven't already done so, launch the Microsoft ECMA2Host Configuration Wizard from the start menu.
-3. Select **New Connector**. [![Screenshot that shows choosing New Connector.](../../includes/media/app-provisioning-sql/sql-3.png)](../../includes/media/app-provisioning-sql/sql-3.png#lightbox)
-4. On the **Properties** page, fill in the boxes with the values specified in the table that follows the image and select **Next**. [![Screenshot that shows entering properties.](../../includes/media/app-provisioning-ldap/create-1.png)](../../includes/media/app-provisioning-ldap/create-1.png#lightbox)
+3. Select **New Connector**. [![Screenshot that shows choosing New Connector.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/sql-3.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/sql-3.png#lightbox)
+4. On the **Properties** page, fill in the boxes with the values specified in the table that follows the image and select **Next**. [![Screenshot that shows entering properties.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-ldap/create-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-ldap/create-1.png#lightbox)
 
     | Property | Value |
     | --- | --- |
@@ -194,7 +194,7 @@ Depending on the options you select, some of the wizard screens might not be ava
     | Autosync timer (minutes) | 120 |
     | Secret Token | Enter your secret token here. It should be 12 characters minimum. |
     | Extension DLL | For the generic LDAP connector, select **Microsoft.IAM.Connector.GenericLdap.dll**. |
-5. On the **Connectivity** page, you'll configure how the ECMA Connector Host communicates with the directory server, and set some of the configuration options. Fill in the boxes with the values specified in the table that follows the image and select **Next**. When you select **Next**, the connector queries the directory server for its configuration. [![Screenshot that shows the Connectivity page.](../../includes/media/app-provisioning-ldap/create-2.png)](../../includes/media/app-provisioning-ldap/create-2.png#lightbox)
+5. On the **Connectivity** page, you'll configure how the ECMA Connector Host communicates with the directory server, and set some of the configuration options. Fill in the boxes with the values specified in the table that follows the image and select **Next**. When you select **Next**, the connector queries the directory server for its configuration. [![Screenshot that shows the Connectivity page.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-ldap/create-2.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-ldap/create-2.png#lightbox)
 
     | Property | Description |
     | --- | --- |
@@ -226,13 +226,13 @@ Depending on the options you select, some of the wizard screens might not be ava
     | Password Attribute | If the directory server supports a different password attribute or password hashing, you can specify the destination for password changes. |
     | Partition Names | In the additional partitions list, it's possible to add additional namespaces not automatically detected. For example, this setting can be used if several servers make up a logical cluster, which should all be imported at the same time. Just as Active Directory can have multiple domains in one forest but all domains share one schema, the same can be simulated by entering the additional namespaces in this box. Each namespace can import from different servers and is further configured on the **Configure Partitions and Hierarchies** page. |
 7. On the **Partitions** page, keep the default and select **Next**.
-8. On the **Run Profiles** page, ensure the **Export** checkbox and the **Full import** checkbox are both selected. Then select **Next**. [![Screenshot that shows the Run Profiles page.](../../includes/media/app-provisioning-ldap/create-3.png)](../../includes/media/app-provisioning-ldap/create-3.png#lightbox)
+8. On the **Run Profiles** page, ensure the **Export** checkbox and the **Full import** checkbox are both selected. Then select **Next**. [![Screenshot that shows the Run Profiles page.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-ldap/create-3.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-ldap/create-3.png#lightbox)
 
     | Property | Description |
     | --- | --- |
     | Export | Run profile that exports data to the LDAP directory server. This run profile is required. |
     | Full import | Run profile that imports all data from LDAP sources specified earlier. This run profile is required. |
-    | Delta import | Run profile that imports only changes from LDAP since the last full or delta import. Only enable this run profile if you've confirmed that the directory server meets the necessary requirements. For more information, see the [Generic LDAP Connector reference](/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-genericldap). |
+    | Delta import | Run profile that imports only changes from LDAP since the last full or delta import. Only enable this run profile if you've confirmed that the directory server meets the necessary requirements. For more information, see the [Generic LDAP Connector reference](https://learn.microsoft.com/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-genericldap). |
 9. On the **Export** page, leave the defaults unchanged and select **Next**.
 10. On the **Full Import** page, leave the defaults unchanged and select **Next**.
 11. On the **DeltaImport** page, if present, leave the defaults unchanged and select **Next**.
@@ -245,7 +245,7 @@ Depending on the options you select, some of the wizard screens might not be ava
     | Query Attribute | This attribute should be the same as the Anchor. |
     | DN | The distinguishedName of the target object. Keep `-dn-`. |
     | Autogenerated | unchecked |
-13. The ECMA host discovers the attributes supported by the target directory. You can choose which of those attributes you want to expose to Microsoft Entra ID. These attributes can then be configured in the Azure portal for provisioning. On the **Select Attributes** page, add all the attributes in the dropdown list, one at a time, that are required as mandatory attributes or that you wish to provision from Microsoft Entra ID. [![Screenshot that shows the Select Attributes page.](../../includes/media/app-provisioning-ldap/create-5.png)](../../includes/media/app-provisioning-ldap/create-5.png#lightbox) The **Attribute** dropdown list shows any attribute that was discovered in the target directory and *wasn't* chosen on the previous use of the configuration wizard **Select Attributes** page.
+13. The ECMA host discovers the attributes supported by the target directory. You can choose which of those attributes you want to expose to Microsoft Entra ID. These attributes can then be configured in the Azure portal for provisioning. On the **Select Attributes** page, add all the attributes in the dropdown list, one at a time, that are required as mandatory attributes or that you wish to provision from Microsoft Entra ID. [![Screenshot that shows the Select Attributes page.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-ldap/create-5.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-ldap/create-5.png#lightbox) The **Attribute** dropdown list shows any attribute that was discovered in the target directory and *wasn't* chosen on the previous use of the configuration wizard **Select Attributes** page.
 
     Make sure that `Treat as single value` checkbox is unchecked for the `objectClass` attribute, and if `userPassword` is being set, is either unselectable or checked for the `userPassword` attribute.
 
@@ -281,7 +281,7 @@ Follow these steps to confirm that the connector host is started and has identif
 
 1. On the server running the Microsoft Entra ECMA Connector Host, select **Start**.
 2. Select **run** if needed, then enter **services.msc** in the box.
-3. In the **Services** list, ensure that **Microsoft ECMA2Host** is present and running. If it's not running, select **Start**. [![Screenshot that shows the service is running.](../../includes/media/app-provisioning-sql/configure-2.png)](../../includes/media/app-provisioning-sql/configure-2.png#lightbox)
+3. In the **Services** list, ensure that **Microsoft ECMA2Host** is present and running. If it's not running, select **Start**. [![Screenshot that shows the service is running.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-2.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-2.png#lightbox)
 4. If you've recently started the service, and have many user objects in the directory server, then wait several minutes for the connector to establish a connection with the directory server.
 5. On the server running the Microsoft Entra ECMA Connector Host, launch PowerShell.
 6. Change to the folder where the ECMA host was installed, such as `C:\Program Files\Microsoft ECMA2Host`.
@@ -320,17 +320,17 @@ Follow these steps to confirm that the connector host is started and has identif
 
     If you just assigned the agent to the application, please wait 10 minutes for the registration to complete. The connectivity test won't work until the registration completes. Forcing the agent registration to complete by restarting the provisioning agent on your server can speed up the registration process. Go to your server, search for **services** in the Windows search bar, identify the **Microsoft Entra Connect Provisioning Agent** service, right-select the service, and restart.
 4. Select **Test Connection**, and wait one minute.
-5. After the connection test is successful and indicates that the supplied credentials are authorized to enable provisioning, select **Save**.[![Screenshot that shows testing an agent.](../../includes/media/app-provisioning-sql/configure-9.png)](../../includes/media/app-provisioning-sql/configure-9.png#lightbox)
+5. After the connection test is successful and indicates that the supplied credentials are authorized to enable provisioning, select **Save**.[![Screenshot that shows testing an agent.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-9.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-9.png#lightbox)
 
 ## Extend the Microsoft Entra schema
 
 If your directory server requires additional attributes that aren't part of the default Microsoft Entra schema for users, then when provisioning you can configure to supply values of those attributes from a constant, from an expression transformed from other Microsoft Entra attributes, or by extending the Microsoft Entra schema.
 
-If the directory server requires users to have an attribute, such as `uidNumber` for the OpenLDAP POSIX schema, and that attribute isn't already part of your Microsoft Entra schema for a user, and must be unique for each user, then you need to either generate that attribute from other attributes of the user via an [expression](functions-for-customizing-application-data), or use the [directory extension feature](user-provisioning-sync-attributes-for-mapping) to add that attribute as an extension.
+If the directory server requires users to have an attribute, such as `uidNumber` for the OpenLDAP POSIX schema, and that attribute isn't already part of your Microsoft Entra schema for a user, and must be unique for each user, then you need to either generate that attribute from other attributes of the user via an [expression](functions-for-customizing-application-data.md), or use the [directory extension feature](user-provisioning-sync-attributes-for-mapping.md) to add that attribute as an extension.
 
 If your users originate in Active Directory Domain Services and have the attribute in that directory, you can use Microsoft Entra Connect or Microsoft Entra Connect cloud sync. This will configure the attribute to be synched from Active Directory Domain Services to Microsoft Entra ID, making it available for provisioning to other systems.
 
-If your users originate in Microsoft Entra ID, you need to [define a directory extension](/en-us/graph/extensibility-overview?tabs=http#define-the-directory-extension) for each new attribute to store on a user. Then, [update the Microsoft Entra users](/en-us/graph/extensibility-overview?tabs=http#update-or-delete-directory-extensions) that are planned to be provisioned, to give each user a value of those attributes.
+If your users originate in Microsoft Entra ID, you need to [define a directory extension](https://learn.microsoft.com/en-us/graph/extensibility-overview?tabs=http#define-the-directory-extension) for each new attribute to store on a user. Then, [update the Microsoft Entra users](https://learn.microsoft.com/en-us/graph/extensibility-overview?tabs=http#update-or-delete-directory-extensions) that are planned to be provisioned, to give each user a value of those attributes.
 
 ## Configure attribute mapping
 
@@ -352,7 +352,7 @@ In this section, you'll configure the mapping between the Microsoft Entra user's
     - Expression, if provisioning the POSIX schema: `Split("inetOrgPerson,posixAccount,shadowAccount",",")`
     - Target attribute: `urn:ietf:params:scim:schemas:extension:ECMA2Host:2.0:User:objectClass`
     - Apply this mapping: only during object creation
-7. For each of the mappings in the following table for your directory server, Select **Add New Mapping**, and specify the source and target attributes. If you're provisioning into an existing directory with existing users, you need to edit the mapping for the attribute that is in common to set the **Match objects using this attribute** for that attribute. Learn more about attribute mapping [here](customize-application-attributes#understanding-attribute-mapping-properties).
+7. For each of the mappings in the following table for your directory server, Select **Add New Mapping**, and specify the source and target attributes. If you're provisioning into an existing directory with existing users, you need to edit the mapping for the attribute that is in common to set the **Match objects using this attribute** for that attribute. Learn more about attribute mapping [here](customize-application-attributes.md#understanding-attribute-mapping-properties).
 
     For OpenLDAP with the POSIX schema, you'll also need to supply the `gidNumber`, `homeDirectory`, `uid` and `uidNumber` attributes. Each user requires a unique `uid` and a unique `uidNumber`. Typically the `homeDirectory` is set by an expression derived from the user's userID. For example, if the `uid` of a user is generated by an expression derived from their user principal name, then the value for that user's home directory could be generated by a similar expression also derived from their user principal name. And depending on your use case you may wish to have all the users be in the same group, so would assign the `gidNumber` from a constant.
 
@@ -376,7 +376,7 @@ If you're planning on creating new users in the LDAP directory, then you need to
 
 If your users originate in Active Directory Domain Services, and has the attribute in that directory, then you can use Microsoft Entra Connect or Microsoft Entra Connect cloud sync to configure that the attribute should be synched from Active Directory Domain Services to Microsoft Entra ID, so that it's available for provisioning to other systems.
 
-If your users originate in Microsoft Entra ID, then for each new attribute you need to store on a user, you'll [define a directory extension](/en-us/graph/extensibility-overview?tabs=http#define-the-directory-extension). Then, [update the Microsoft Entra users](/en-us/graph/extensibility-overview?tabs=http#update-or-delete-directory-extensions) that are planned to be provisioned, to give each user a value of those attributes.
+If your users originate in Microsoft Entra ID, then for each new attribute you need to store on a user, you'll [define a directory extension](https://learn.microsoft.com/en-us/graph/extensibility-overview?tabs=http#define-the-directory-extension). Then, [update the Microsoft Entra users](https://learn.microsoft.com/en-us/graph/extensibility-overview?tabs=http#update-or-delete-directory-extensions) that are planned to be provisioned, to give each user a value of those attributes.
 
 ### Confirming users via PowerShell
 
@@ -389,7 +389,7 @@ This section shows how to interact with Microsoft Entra ID by using [Microsoft G
 The first time your organization uses these cmdlets for this scenario, you need to be in a Global Administrator role to allow Microsoft Graph PowerShell to be used in your tenant. Subsequent interactions can use a lower-privileged role, such as:
 
 - User Administrator, if you anticipate creating new users.
-- Application Administrator or [Identity Governance Administrator](../role-based-access-control/permissions-reference#identity-governance-administrator), if you're just managing application role assignments.
+- Application Administrator or [Identity Governance Administrator](../role-based-access-control/permissions-reference.md#identity-governance-administrator), if you're just managing application role assignments.
 
 1. Open PowerShell.
 2. If you don't have the [Microsoft Graph PowerShell modules](https://www.powershellgallery.com/packages/Microsoft.Graph) already installed, install the `Microsoft.Graph.Users` module and others by using this command:
@@ -438,7 +438,7 @@ The first time your organization uses these cmdlets for this scenario, you need 
 1. Identify which of the users in that directory are in scope for being users with Linux authentication. This choice will depend on your Linux system's configuration. For some configurations, any user who exists in an LDAP directory is a valid user. Other configurations might require the user to have a particular attribute or be a member of a group in that directory.
 2. Run a command that retrieves that subset of users from your LDAP directory into a CSV file. Ensure that the output includes the attributes of users that are used for matching with Microsoft Entra ID. Examples of these attributes are employee ID, account name or `uid`, and email address.
 3. If needed, transfer the CSV file that contains the list of users to a system with the [Microsoft Graph PowerShell cmdlets](https://www.powershellgallery.com/packages/Microsoft.Graph) installed.
-4. Now that you've a list of all the users obtained from the directory, you'll match those users from the directory with users in Microsoft Entra ID. Before you proceed, review the information about [matching users in the source and target systems](customize-application-attributes#matching-users-in-the-source-and-target--systems).
+4. Now that you've a list of all the users obtained from the directory, you'll match those users from the directory with users in Microsoft Entra ID. Before you proceed, review the information about [matching users in the source and target systems](customize-application-attributes.md#matching-users-in-the-source-and-target--systems).
 
 ### Retrieve the IDs of the users in Microsoft Entra ID
 
@@ -447,7 +447,7 @@ This section shows how to interact with Microsoft Entra ID by using [Microsoft G
 The first time your organization uses these cmdlets for this scenario, you need to be in a Global Administrator role to allow Microsoft Graph PowerShell to be used in your tenant. Subsequent interactions can use a lower-privileged role, such as:
 
 - User Administrator, if you anticipate creating new users.
-- Application Administrator or [Identity Governance Administrator](../role-based-access-control/permissions-reference#identity-governance-administrator), if you're just managing application role assignments.
+- Application Administrator or [Identity Governance Administrator](../role-based-access-control/permissions-reference.md#identity-governance-administrator), if you're just managing application role assignments.
 
 1. Open PowerShell.
 2. If you don't have the [Microsoft Graph PowerShell modules](https://www.powershellgallery.com/packages/Microsoft.Graph) already installed, install the `Microsoft.Graph.Users` module and others by using this command:
@@ -567,12 +567,12 @@ The first time your organization uses these cmdlets for this scenario, you need 
 9. When the script finishes, it will indicate an error if any records from the data source weren't located in Microsoft Entra ID. If not all the records for users from the application's data store could be located as users in Microsoft Entra ID, you'll need to investigate which records didn't match and why.
 
     For example, someone's email address and userPrincipalName might have been changed in Microsoft Entra ID without their corresponding `mail` property being updated in the application's data source. Or, the user might have already left the organization but is still in the application's data source. Or there might be a vendor or super-admin account in the application's data source that does not correspond to any specific person in Microsoft Entra ID.
-10. If there were users who couldn't be located in Microsoft Entra ID, or weren't active and able to sign in, but you want to have their access reviewed or their attributes updated in SAP Cloud Identity Services, the database, or directory, you'll need to update the application, the matching rule, or update or create Microsoft Entra users for them. For more information on which change to make, see [manage mappings and user accounts in applications that did not match to users in Microsoft Entra ID](application-provisioning-application-unmatched-users).
+10. If there were users who couldn't be located in Microsoft Entra ID, or weren't active and able to sign in, but you want to have their access reviewed or their attributes updated in SAP Cloud Identity Services, the database, or directory, you'll need to update the application, the matching rule, or update or create Microsoft Entra users for them. For more information on which change to make, see [manage mappings and user accounts in applications that did not match to users in Microsoft Entra ID](application-provisioning-application-unmatched-users.md).
 
     If you choose the option of creating users in Microsoft Entra ID, you can create users in bulk by using either:
 
-    - A CSV file, as described in [Bulk create users in the Microsoft Entra admin center](../users/users-bulk-add)
-    - The [New-MgUser](/en-us/powershell/module/microsoft.graph.users/new-mguser?view=graph-powershell-1.0#examples&amp;preserve-view=true) cmdlet
+    - A CSV file, as described in [Bulk create users in the Microsoft Entra admin center](../users/users-bulk-add.md)
+    - The [New-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/new-mguser?view=graph-powershell-1.0#examples&preserve-view=true) cmdlet
 
     Ensure that these new users are populated with the attributes required for Microsoft Entra ID to later match them to the existing users in the application, and the attributes required by Microsoft Entra ID, including `userPrincipalName`, `mailNickname` and `displayName`. The `userPrincipalName` must be unique among all the users in the directory.
 
@@ -678,7 +678,7 @@ Important
 
 If you were signed in using a Hybrid Identity Administrator role, you need to sign-out and sign-in with an account that has at least the Application Administrator role for this section. The Hybrid Identity Administrator role doesn't have permissions to assign users to applications.
 
-If there are existing users in the LDAP directory, then you should create application role assignments for those existing users. To learn more about how to create application role assignments in bulk using `New-MgServicePrincipalAppRoleAssignedTo`, see [governing an application's existing users in Microsoft Entra ID](../../id-governance/identity-governance-applications-existing-users).
+If there are existing users in the LDAP directory, then you should create application role assignments for those existing users. To learn more about how to create application role assignments in bulk using `New-MgServicePrincipalAppRoleAssignedTo`, see [governing an application's existing users in Microsoft Entra ID](../../id-governance/identity-governance-applications-existing-users.md).
 
 If you don't wish to update existing users in the LDAP directory yet, then select a test user from Microsoft Entra ID who has the required attributes and will be provisioned to the directory server.
 
@@ -686,10 +686,10 @@ If you don't wish to update existing users in the LDAP directory yet, then selec
 2. In the Azure portal, select **Enterprise applications**.
 3. Select the **On-premises ECMA app** application.
 4. On the left, under **Manage**, select **Users and groups**.
-5. Select **Add user/group**. [![Screenshot that shows adding a user.](../../includes/media/app-provisioning-sql/app-2.png)](../../includes/media/app-provisioning-sql/app-2.png#lightbox)
-6. Under **Users**, select **None Selected**. [![Screenshot that shows None Selected.](../../includes/media/app-provisioning-sql/app-3.png)](../../includes/media/app-provisioning-sql/app-3.png#lightbox)
-7. Select a user from the right and select the **Select** button.[![Screenshot that shows Select users.](../../includes/media/app-provisioning-sql/app-4.png)](../../includes/media/app-provisioning-sql/app-4.png#lightbox)
-8. Now select **Assign**. [![Screenshot that shows Assign users.](../../includes/media/app-provisioning-sql/app-5.png)](../../includes/media/app-provisioning-sql/app-5.png#lightbox)
+5. Select **Add user/group**. [![Screenshot that shows adding a user.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-2.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-2.png#lightbox)
+6. Under **Users**, select **None Selected**. [![Screenshot that shows None Selected.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-3.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-3.png#lightbox)
+7. Select a user from the right and select the **Select** button.[![Screenshot that shows Select users.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-4.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-4.png#lightbox)
+8. Now select **Assign**. [![Screenshot that shows Assign users.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-5.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-5.png#lightbox)
 
 ## Test provisioning
 
@@ -702,12 +702,12 @@ Now that your attributes are mapped and an initial user is assigned, you can tes
 5. Select the **On-premises ECMA app** application.
 6. On the left, select **Provisioning**.
 7. Select **Provision on demand**.
-8. Search for one of your test users, and select **Provision**. [![Screenshot that shows testing on-demand provisioning.](../../includes/media/app-provisioning-ldap/test-2.png)](../../includes/media/app-provisioning-ldap/test-2.png#lightbox)
+8. Search for one of your test users, and select **Provision**. [![Screenshot that shows testing on-demand provisioning.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-ldap/test-2.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-ldap/test-2.png#lightbox)
 9. After several seconds, then the message **Successfully created user in target system** will appear, with a list of the user attributes. If an error appears instead, see troubleshooting provisioning errors.
 
 ## Start provisioning users
 
-After the test of on-demand provisioning is successful, add the remaining users. To learn more about how to create application role assignments in bulk using `New-MgServicePrincipalAppRoleAssignedTo`, see [governing an application's existing users in Microsoft Entra ID](../../id-governance/identity-governance-applications-existing-users).
+After the test of on-demand provisioning is successful, add the remaining users. To learn more about how to create application role assignments in bulk using `New-MgServicePrincipalAppRoleAssignedTo`, see [governing an application's existing users in Microsoft Entra ID](../../id-governance/identity-governance-applications-existing-users.md).
 
 1. In the Azure portal, select the application.
 2. On the left, under **Manage**, select **Users and groups**.
@@ -726,7 +726,7 @@ For more information, change to the **Troubleshooting & Recommendations** tab.
 
 If the troubleshooting error message includes that an objectClass value is `invalid per syntax`, then ensure that the provisioning attribute mapping to the `objectClass` attribute includes only names of object classes recognized by the directory server.
 
-For other errors, see [troubleshooting on-premises application provisioning](on-premises-ecma-troubleshoot).
+For other errors, see [troubleshooting on-premises application provisioning](on-premises-ecma-troubleshoot.md).
 
 If you wish to pause provisioning to this application, on the provisioning configuration page, you can change the provisioning status to **Off**, and select **Save**. This action stops the provisioning service from running in the future.
 

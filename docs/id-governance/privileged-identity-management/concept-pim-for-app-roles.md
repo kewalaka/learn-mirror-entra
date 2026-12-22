@@ -55,7 +55,7 @@ With PIM for app roles, you can use policies similar to the ones you use in the 
 
 PIM manages access to existing app roles. The application continues to define what each role allows an assignee to do.
 
-For information about defining roles, see [Add app roles to your application and receive them in the token](../../identity-platform/howto-add-app-roles-in-apps).
+For information about defining roles, see [Add app roles to your application and receive them in the token](../../identity-platform/howto-add-app-roles-in-apps.md).
 
 ## Eligible and active app role assignments
 
@@ -90,9 +90,9 @@ Deactivation or expiration doesn't automatically invalidate already-issued token
 
 Use the app-role task guides to manage each part of the lifecycle:
 
-- [Assign app roles in PIM (preview)](app-roles-assign).
-- [Activate and deactivate app roles in PIM (preview)](app-roles-activate).
-- [Approve or deny app role requests in PIM (preview)](app-roles-approval-workflow).
-- [Extend or renew app role assignments in PIM (preview)](app-roles-renew-extend).
-- [Configure app role settings in PIM (preview)](app-roles-settings).
-- [View app role audit history in PIM (preview)](app-roles-audit).
+- [Assign app roles in PIM (preview)](app-roles-assign.md).
+- [Activate and deactivate app roles in PIM (preview)](app-roles-activate.md).
+- [Approve or deny app role requests in PIM (preview)](app-roles-approval-workflow.md).
+- [Extend or renew app role assignments in PIM (preview)](app-roles-renew-extend.md).
+- [Configure app role settings in PIM (preview)](app-roles-settings.md).
+- [View app role audit history in PIM (preview)](app-roles-audit.md).

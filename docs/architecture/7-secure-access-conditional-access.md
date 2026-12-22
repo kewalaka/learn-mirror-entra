@@ -37,13 +37,13 @@ Conditional Access interprets signals, enforces policies, and determines if a us
 
 Learn more:
 
-- [What is Conditional Access?](../identity/conditional-access/overview)
-- [Plan a Conditional Access deployment](../identity/conditional-access/plan-conditional-access)
-- [What is entitlement management?](../id-governance/entitlement-management-overview)
+- [What is Conditional Access?](../identity/conditional-access/overview.md)
+- [Plan a Conditional Access deployment](../identity/conditional-access/plan-conditional-access.md)
+- [What is entitlement management?](../id-governance/entitlement-management-overview.md)
 
 The following diagram illustrates signals to Conditional Access that trigger access processes.
 
-![Diagram of Conditional Access signal input and resulting access processes.](media/secure-external-access/7-conditional-access-signals.png)
+![Diagram of Conditional Access signal input and resulting access processes.](https://learn.microsoft.com/en-us/entra/architecture/media/secure-external-access/7-conditional-access-signals.png)
 
 ## Before you begin
 
@@ -60,7 +60,7 @@ Important
 
 Create internal and external user test accounts to test policies before applying them.
 
-See article three, [Create a security plan for external access to resources](3-secure-access-plan)
+See article three, [Create a security plan for external access to resources](3-secure-access-plan.md)
 
 ## Conditional Access policies for external access
 
@@ -72,9 +72,9 @@ If you can't use connected organizations in entitlement management, create a Mic
 
 Learn more:
 
-- [What is entitlement management?](../id-governance/entitlement-management-overview)
-- [Manage Microsoft Entra groups and group membership](/en-us/entra/fundamentals/how-to-manage-groups)
-- [Overview of Microsoft 365 Groups for administrators](/en-us/microsoft-365/admin/create-groups/office-365-groups?view=o365-worldwide&amp;preserve-view=true)
+- [What is entitlement management?](../id-governance/entitlement-management-overview.md)
+- [Manage Microsoft Entra groups and group membership](../fundamentals/how-to-manage-groups.md)
+- [Overview of Microsoft 365 Groups for administrators](https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/office-365-groups?view=o365-worldwide&preserve-view=true)
 
 ### Conditional Access policy creation
 
@@ -93,9 +93,9 @@ Use a naming convention that clarifies policy purpose. External access examples 
 
 There are scenarios when it's necessary to allow access for a small, specific group.
 
-Before you begin, we recommend you create a security group, which contains external users who access resources. See, [Manage Microsoft Entra groups and group membership](/en-us/entra/fundamentals/how-to-manage-groups).
+Before you begin, we recommend you create a security group, which contains external users who access resources. See, [Manage Microsoft Entra groups and group membership](../fundamentals/how-to-manage-groups.md).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access**.
 3. Select **Create new policy**.
 4. Give your policy a name. We recommend that organizations create a meaningful standard for the names of their policies.
@@ -110,18 +110,18 @@ Before you begin, we recommend you create a security group, which contains exter
 
 Note
 
-After administrators confirm the settings using [report-only mode](../identity/conditional-access/howto-conditional-access-insights-reporting), they can move the **Enable policy** toggle from **Report-only** to **On**.
+After administrators confirm the settings using [report-only mode](../identity/conditional-access/howto-conditional-access-insights-reporting.md), they can move the **Enable policy** toggle from **Report-only** to **On**.
 
-Learn more: [Manage emergency access accounts in Microsoft Entra ID](../identity/role-based-access-control/security-emergency-access)
+Learn more: [Manage emergency access accounts in Microsoft Entra ID](../identity/role-based-access-control/security-emergency-access.md)
 
 ## Service provider access
 
 Conditional Access policies for external users might interfere with service provider access, for example granular delegated administrate privileges.
 
-Learn more: [Introduction to granular delegated admin privileges (GDAP)](/en-us/partner-center/gdap-introduction)
+Learn more: [Introduction to granular delegated admin privileges (GDAP)](https://learn.microsoft.com/en-us/partner-center/gdap-introduction)
 
 ## Conditional Access templates
 
 Conditional Access templates are a convenient method to deploy new policies aligned with Microsoft recommendations. These templates provide protection aligned with commonly used policies across various customer types and locations.
 
-Learn more: [Conditional Access templates (Preview)](../identity/conditional-access/concept-conditional-access-policy-common)
+Learn more: [Conditional Access templates (Preview)](../identity/conditional-access/concept-conditional-access-policy-common.md)

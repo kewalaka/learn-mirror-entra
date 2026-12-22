@@ -42,7 +42,7 @@ This article explains why managed domains are suspended, and how to recover a su
 
 Through the lifecycle of a managed domain, there are different states that indicate its health. If the managed domain reports an issue, quickly resolve the underlying cause to stop the state from continuing to degrade.
 
-![The progression of states that a managed domain takes towards suspension](media/entra-domain-services-suspension/suspension-timeline.png)
+![The progression of states that a managed domain takes towards suspension](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/entra-domain-services-suspension/suspension-timeline.png)
 
 A managed domain can be in one of the following states:
 
@@ -66,11 +66,11 @@ A managed domain that's configured correctly and without problems is in the *Run
 
 A managed domain with one or more issues that need to be fixed is in the *Needs attention* state. The health page for the managed domain lists the alerts, and indicate where there's a problem.
 
-Some alerts are transient and are automatically resolved by the Azure platform. For other alerts, you can fix the issue by following the resolution steps provided. If there's a critical alert, [open an Azure support request](/en-us/azure/active-directory/fundamentals/how-to-get-support) for additional troubleshooting assistance.
+Some alerts are transient and are automatically resolved by the Azure platform. For other alerts, you can fix the issue by following the resolution steps provided. If there's a critical alert, [open an Azure support request](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-to-get-support) for additional troubleshooting assistance.
 
 One example of an alert is when there's a restrictive network security group. In this configuration, the Azure platform may not be able to update and monitor the managed domain. An alert is generated, and the state changes to *Needs attention*.
 
-For more information, see [How to troubleshoot alerts for a managed domain](troubleshoot-alerts).
+For more information, see [How to troubleshoot alerts for a managed domain](troubleshoot-alerts.md).
 
 ### What to expect
 
@@ -87,7 +87,7 @@ When a managed domain is in the *Needs Attention* state, the Azure platform may 
 
 A managed domain enters the **Suspended** state for one of the following reasons:
 
-- A critical alert isn't resolved within 15 days. A critical alert can be caused by a misconfiguration that blocks access to resources that are needed by Domain Services, such as the alert [AADDS104: Network Error](alert-nsg).
+- A critical alert isn't resolved within 15 days. A critical alert can be caused by a misconfiguration that blocks access to resources that are needed by Domain Services, such as the alert [AADDS104: Network Error](alert-nsg.md).
 - There's a billing issue with the Azure subscription or the Azure subscription expired.
 
 Managed domains are suspended when the Azure platform can't manage, monitor, patch, or back up the domain. A managed domain stays in a *Suspended* state for 15 days. To maintain access to the managed domain, resolve critical alerts immediately.
@@ -104,7 +104,7 @@ The following behavior is experienced when a managed domain is in the *Suspended
 
 ### How do you know if your managed domain is suspended?
 
-You see an [alert](troubleshoot-alerts) on the Domain Services Health page in the Microsoft Entra admin center that notes the domain is suspended. The state of the domain also shows *Suspended*.
+You see an [alert](troubleshoot-alerts.md) on the Domain Services Health page in the Microsoft Entra admin center that notes the domain is suspended. The state of the domain also shows *Suspended*.
 
 ### Restore a suspended domain
 
@@ -117,7 +117,7 @@ To restore the health of a managed domain that's in the *Suspended* state, compl
 
 You can restore a managed domain from any backup. Any changes that occurred after the backup aren't restored. The date of your last backup is displayed on the **Health** page of the managed domain. Backups for a managed domain are stored for up to 30 days. Backups that are older than 30 days are deleted.
 
-After you resolve alerts when the managed domain is in the *Suspended* state, [open an Azure support request](/en-us/azure/active-directory/fundamentals/how-to-get-support) to return to a healthy state. If there's a backup less than 30 days old, Azure support can restore the managed domain.
+After you resolve alerts when the managed domain is in the *Suspended* state, [open an Azure support request](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-to-get-support) to return to a healthy state. If there's a backup less than 30 days old, Azure support can restore the managed domain.
 
 ## Deleted state
 

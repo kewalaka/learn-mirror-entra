@@ -37,23 +37,23 @@ Use Configuration deployments to apply baseline-defined configuration to the hom
 
 ## Prerequisites
 
-- Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference#global-administrator).
-- The tenant has licenses for **Tenant Governance Basic** or **Tenant Governance Premium**. See [Microsoft Entra Tenant Governance licensing](licensing).
-- A reviewed baseline containing only [resources supported for configuration deployments](configuration-deployments#supported-resources) and the settings you want to apply. Currently, only the listed 15 Microsoft Entra and 8 Exchange resource types are supported.
+- Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference.md#global-administrator).
+- The tenant has licenses for **Tenant Governance Basic** or **Tenant Governance Premium**. See [Microsoft Entra Tenant Governance licensing](licensing.md).
+- A reviewed baseline containing only [resources supported for configuration deployments](configuration-deployments.md#supported-resources) and the settings you want to apply. Currently, only the listed 15 Microsoft Entra and 8 Exchange resource types are supported.
 - Delegated write permissions granted to the Tenant Configuration Management service and administrator roles for the selected workload resources. Deployments run on behalf of the signed-in administrator. Application permissions, service principal role assignments, or monitoring read permissions alone aren't sufficient.
-- For another tenant, an active [governance relationship](governance-relationships), required delegated permissions, and workload access in the target tenant.
+- For another tenant, an active [governance relationship](governance-relationships.md), required delegated permissions, and workload access in the target tenant.
 
-Review [Tenant Governance licensing](licensing) and [Configure configuration management service permissions](how-to-set-up-permissions-tenant-monitoring) before starting.
+Review [Tenant Governance licensing](licensing.md) and [Configure configuration management service permissions](how-to-set-up-permissions-tenant-monitoring.md) before starting.
 
 ## Start a deployment
 
 To start creating a deployment, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference.md#global-administrator).
 2. Browse to **Tenant Governance**. Under **Tenant management**, select **Configuration deployments** for the home tenant. Under **Other tenants**, select **Configuration deployments** for a governed tenant.
 3. Select **Deploy configuration**.
 
-[![Screenshot of the deployment list with the Deploy configuration command and target tenants.](../media/tenant-governance-configuration-management/configuration-deployments.png)](../media/tenant-governance-configuration-management/configuration-deployments.png#lightbox)
+[![Screenshot of the deployment list with the Deploy configuration command and target tenants.](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/configuration-deployments.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/configuration-deployments.png#lightbox)
 
 ## Complete the deployment wizard
 
@@ -88,7 +88,7 @@ A failed or partially successful deployment doesn't prove that no changes were a
 
 The details view shows the baseline version, target tenant, and deployment outcome.
 
-[![Screenshot of deployment details showing the target tenant, baseline version, and execution status.](../media/tenant-governance-configuration-management/configuration-deployment-details.png)](../media/tenant-governance-configuration-management/configuration-deployment-details.png#lightbox)
+[![Screenshot of deployment details showing the target tenant, baseline version, and execution status.](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/configuration-deployment-details.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/configuration-deployment-details.png#lightbox)
 
 ## Handle failed or partially successful deployments
 
@@ -105,6 +105,6 @@ An accepted configuration update isn't proof that another deployment execution c
 
 ## Verify the deployed configuration
 
-Create or update a [configuration monitor](how-to-create-monitor) for the deployment baseline and target tenant. Review a completed monitor run and any remaining drift.
+Create or update a [configuration monitor](how-to-create-monitor.md) for the deployment baseline and target tenant. Review a completed monitor run and any remaining drift.
 
 If you selected **Yes** on **Ongoing monitoring**, verify that the separate monitor was created. A warning that ongoing monitoring couldn't be created doesn't undo the deployment. Resolve the monitor error and create a monitor separately if needed.

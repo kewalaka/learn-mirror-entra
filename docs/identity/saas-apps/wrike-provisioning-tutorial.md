@@ -39,7 +39,7 @@ The objective of this article is to demonstrate the steps you perform in Wrike a
 
 Note
 
-This article describes a connector built on top of the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to software-as-a-service (SaaS) applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+This article describes a connector built on top of the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to software-as-a-service (SaaS) applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 ## Prerequisites
 
@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
     - One of the following roles:
-        - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-        - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-        - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+        - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+        - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+        - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 - [A Wrike tenant](https://www.wrike.com/price/)
 - A user account in Wrike with admin permissions
 
@@ -57,7 +57,7 @@ The scenario outlined in this article assumes that you already have the followin
 
 Microsoft Entra ID uses a concept called *assignments* to determine which users should receive access to selected apps. In the context of automatic user provisioning, only the users or groups that were assigned to an application in Microsoft Entra ID are synchronized.
 
-Before you configure and enable automatic user provisioning, decide which users or groups in Microsoft Entra ID need access to Wrike. Then assign these users or groups to Wrike by following the instructions here: [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal).
+Before you configure and enable automatic user provisioning, decide which users or groups in Microsoft Entra ID need access to Wrike. Then assign these users or groups to Wrike by following the instructions here: [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal.md).
 
 ### Important tips for assigning users to Wrike
 
@@ -70,20 +70,20 @@ Before you configure Wrike for automatic user provisioning with Microsoft Entra 
 
 1. Sign in to your [Wrike admin console](https://www.Wrike.com/login/). Go to your Tenant ID. Select **Apps & Integrations**.
 
-    ![Screenshot of Apps &amp; Integrations.](media/wrike-provisioning-tutorial/admin.png)
+    ![Screenshot of Apps &amp; Integrations.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/wrike-provisioning-tutorial/admin.png)
 2. Go to **Microsoft Entra ID** and select it.
 3. Select SCIM. Copy the **Base URL**.
 
-    ![Screenshot of Base URL.](media/wrike-provisioning-tutorial/wrike-tenanturl.png)
+    ![Screenshot of Base URL.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/wrike-provisioning-tutorial/wrike-tenanturl.png)
 4. Select **API** &gt; **Azure SCIM**.
 
-    ![Screenshot of Azure SCIM.](media/wrike-provisioning-tutorial/wrike-add-scim.png)
+    ![Screenshot of Azure SCIM.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/wrike-provisioning-tutorial/wrike-add-scim.png)
 5. A pop-up opens. Enter the same password that you created earlier to create an account.
 
-    ![Screenshot of Wrike Create token.](media/wrike-provisioning-tutorial/password.png)
+    ![Screenshot of Wrike Create token.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/wrike-provisioning-tutorial/password.png)
 6. Copy the **Secret Token**, and paste it in Microsoft Entra ID. Select **Save** to finish the provisioning setup on Wrike.
 
-    ![Screenshot of Permanent access token.](media/wrike-provisioning-tutorial/wrike-create-token.png)
+    ![Screenshot of Permanent access token.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/wrike-provisioning-tutorial/wrike-create-token.png)
 
 ## Step 3: Add Wrike from the gallery
 
@@ -91,10 +91,10 @@ Before you configure Wrike for automatic user provisioning with Microsoft Entra 
 
 To add Wrike from the Microsoft Entra application gallery, follow these steps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.Wrike\*\*, select **Wrike** in the results panel, and then select **Add** to add the application.
 
-    ![Screenshot of Wrike in the results list.](common/search-new-app.png)
+    ![Screenshot of Wrike in the results list.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 
 ## Step 4: Configure automatic user provisioning to Wrike
 
@@ -102,40 +102,40 @@ This section guides you through the steps to configure the Microsoft Entra provi
 
 Tip
 
-To enable SAML-based single sign-on for Wrike, follow the instructions in the [Wrike single sign-on article](wrike-tutorial). Single sign-on can be configured independently of automatic user provisioning, although these two features complement each other.
+To enable SAML-based single sign-on for Wrike, follow the instructions in the [Wrike single sign-on article](wrike-tutorial.md). Single sign-on can be configured independently of automatic user provisioning, although these two features complement each other.
 
 ### Configure automatic user provisioning for Wrike in Microsoft Entra ID
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Wrike**.
 
-    ![Screenshot of the Wrike link in the Applications list.](common/all-applications.png)
+    ![Screenshot of the Wrike link in the Applications list.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 3. Select the **Provisioning** tab.
 
-    ![Screenshot of Provisioning tab.](common/provisioning.png)
+    ![Screenshot of Provisioning tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 4. Select **+ New configuration**.
 
-    ![Screenshot of new configuration.](common/application-provisioning.png)
+    ![Screenshot of new configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 5. Under the Admin Credentials section, enter the **Base URL** and **Permanent access token** values retrieved earlier in **Tenant URL** and **Secret Token**, respectively. Select **Test Connection** to ensure that Microsoft Entra ID can connect to Wrike. If the connection fails, make sure that your Wrike account has admin permissions and try again.
 
-    ![Screenshot of Tenant URL + token.](common/provisioning-testconnection-tenanturltoken.png)
+    ![Screenshot of Tenant URL + token.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-testconnection-tenanturltoken.png)
 6. Select **Create** to create your configuration.
 7. Select **Properties** on the **Overview** page.
 8. Select the **Edit** icon to edit the properties. Enable notification emails and provide an email to receive quarantine notifications. Enable **Accidental deletions prevention**. Select **Apply** to save the changes.
 
-    ![Screenshot of Provisioning properties.](common/provisioning-properties.png)
+    ![Screenshot of Provisioning properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 9. Select **Attribute Mapping** in the left panel and select **users**.
 10. Review the user attributes that are synchronized from Microsoft Entra ID to Wrike in the **Attribute Mappings** section. The attributes selected as **Matching** properties are used to match the user accounts in Wrike for update operations. Select **Save** to commit any changes.
 
-    ![Screenshot of Wrike user attributes.](media/wrike-provisioning-tutorial/wrike-user-attributes.png)
-11. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-12. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+    ![Screenshot of Wrike user attributes.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/wrike-provisioning-tutorial/wrike-user-attributes.png)
+11. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+12. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 13. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
 ## Step 5: Monitor your deployment
 
 Once you configure provisioning, use the following resources to monitor your deployment:
 
-1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs) to determine which users are provisioned successfully or unsuccessfully
-2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user) to see the status of the provisioning cycle and how close it's to completion
-3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status) article.
+1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs.md) to determine which users are provisioned successfully or unsuccessfully
+2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md) to see the status of the provisioning cycle and how close it's to completion
+3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status.md) article.

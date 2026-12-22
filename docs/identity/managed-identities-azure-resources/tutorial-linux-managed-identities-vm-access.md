@@ -39,11 +39,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Prerequisites
 
-- An understanding of managed identities. If you're not familiar with the managed identities for Azure resources feature, see this [overview](overview).
+- An understanding of managed identities. If you're not familiar with the managed identities for Azure resources feature, see this [overview](overview.md).
 - An Azure account, [sign up for a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- *Owner* permissions at the appropriate scope (your subscription or resource group) to perform required resource creation and role management steps. If you need assistance with role assignment, see [Assign Azure roles to manage access to your Azure subscription resources](/en-us/azure/role-based-access-control/role-assignments-portal).
+- *Owner* permissions at the appropriate scope (your subscription or resource group) to perform required resource creation and role management steps. If you need assistance with role assignment, see [Assign Azure roles to manage access to your Azure subscription resources](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal).
 - A Linux virtual machine (VM) that has system assigned managed identities enabled.
-    - If you need to create a VM for this tutorial, see [Create a virtual machine with system-assigned identity enabled](how-to-configure-managed-identities).
+    - If you need to create a VM for this tutorial, see [Create a virtual machine with system-assigned identity enabled](how-to-configure-managed-identities.md).
 
 ::: zone pivot="identity-linux-mi-vm-access-data-lake"
 
@@ -58,7 +58,7 @@ You'll learn how to:
 
 ## Grant access
 
-This section shows how to grant your VM access to files and folders in Azure Data Lake Store. For this step, you can use an existing Data Lake Store instance or create a new one. To create a Data Lake Store instance by using the Azure portal, follow the [Azure Data Lake Store quickstart](/en-us/azure/data-lake-store/data-lake-store-get-started-portal). There are also quickstarts that use Azure CLI and Azure PowerShell in the [Azure Data Lake Store documentation](/en-us/azure/data-lake-store/data-lake-store-overview).
+This section shows how to grant your VM access to files and folders in Azure Data Lake Store. For this step, you can use an existing Data Lake Store instance or create a new one. To create a Data Lake Store instance by using the Azure portal, follow the [Azure Data Lake Store quickstart](https://learn.microsoft.com/en-us/azure/data-lake-store/data-lake-store-get-started-portal). There are also quickstarts that use Azure CLI and Azure PowerShell in the [Azure Data Lake Store documentation](https://learn.microsoft.com/en-us/azure/data-lake-store/data-lake-store-overview).
 
 In Data Lake Store, create a new folder and grant the Linux VM system-assigned managed identity permission to read, write, and execute files in that folder:
 
@@ -76,13 +76,13 @@ In Data Lake Store, create a new folder and grant the Linux VM system-assigned m
 12. Select **Select Permissions**, then select **Read**, then **Write** and **Execute**.
 13. Select to add to **This folder**, then add as **An access permission entry and a default permission entry**, then select **Ok**. The permission should be added successfully.
 
-Managed identities for Azure resources can now perform all operations on files in the folder that you created. For more information on managing access to Data Lake Store, see [Access Control in Data Lake Store](/en-us/azure/data-lake-store/data-lake-store-access-control).
+Managed identities for Azure resources can now perform all operations on files in the folder that you created. For more information on managing access to Data Lake Store, see [Access Control in Data Lake Store](https://learn.microsoft.com/en-us/azure/data-lake-store/data-lake-store-access-control).
 
 ## Get an access token
 
 This section shows how to obtain an access token and call the Data Lake Store file system. Azure Data Lake Store natively supports Microsoft Entra authentication, so it can directly accept access tokens obtained via using managed identities for Azure resources.
 
-To authenticate to the Data Lake Store file system, you send an access token issued by Microsoft Entra ID to your Data Lake Store file system endpoint. The access token is in an authorization header in the format `Bearer \<ACCESS_TOKEN_VALUE\>`. To learn more about Data Lake Store support for Microsoft Entra authentication, see [Authentication with Data Lake Store using Microsoft Entra ID](/en-us/azure/data-lake-store/data-lakes-store-authentication-using-azure-active-directory).
+To authenticate to the Data Lake Store file system, you send an access token issued by Microsoft Entra ID to your Data Lake Store file system endpoint. The access token is in an authorization header in the format `Bearer \<ACCESS_TOKEN_VALUE\>`. To learn more about Data Lake Store support for Microsoft Entra authentication, see [Authentication with Data Lake Store using Microsoft Entra ID](https://learn.microsoft.com/en-us/azure/data-lake-store/data-lakes-store-authentication-using-azure-active-directory).
 
 Next, you authenticate to the REST API for the Data Lake Store file system by using cURL to make REST requests.
 
@@ -90,7 +90,7 @@ Note
 
 The client SDKs for the Data Lake Store file system do not yet support managed identities for Azure resources.
 
-To complete these steps, you need an SSH client. If you are using Windows, you can use the SSH client in the [Windows Subsystem for Linux](/en-us/windows/wsl/about). If you need assistance configuring your SSH client's keys, see [How to use SSH keys with Windows on Azure](/en-us/azure/virtual-machines/linux/ssh-from-windows) or [How to create and use an SSH public and private key pair for Linux VMs in Azure](/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
+To complete these steps, you need an SSH client. If you are using Windows, you can use the SSH client in the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/about). If you need assistance configuring your SSH client's keys, see [How to use SSH keys with Windows on Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/ssh-from-windows) or [How to create and use an SSH public and private key pair for Linux VMs in Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
 
 1. In the portal, browse to your Linux VM, then in the **Overview** section, select **Connect**.
 2. Connect to the VM by using the SSH client of your choice.
@@ -189,8 +189,8 @@ You'll learn how to:
 
 To run the CLI scripts in this example, you have two options:
 
-- Use [Azure Cloud Shell](/en-us/azure/cloud-shell/overview) either from the Azure portal, or via the **Try It** button, located in the top-right corner of each code block.
-- [Install the latest version of CLI 2.0](/en-us/cli/azure/install-azure-cli) (2.0.23 or later) if you prefer to use a local CLI console.
+- Use [Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/overview) either from the Azure portal, or via the **Try It** button, located in the top-right corner of each code block.
+- [Install the latest version of CLI 2.0](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) (2.0.23 or later) if you prefer to use a local CLI console.
 
 First, create a storage account.
 
@@ -201,7 +201,7 @@ First, create a storage account.
 5. Ensure the **Subscription** and **Resource Group** match the ones you specified when you created your VM in the previous step.
 6. Select **Create**.
 
-    ![Screenshot showing the new storage account creation screen.](media/msi-tutorial-linux-vm-access-storage/msi-storage-create.png)
+    ![Screenshot showing the new storage account creation screen.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-linux-vm-access-storage/msi-storage-create.png)
 
 ## Create a blob container and upload a file to the storage account
 
@@ -213,23 +213,23 @@ Files require blob storage so you need to create a blob container in which to st
 4. Select **New container**, then enter a name for the container.
 5. Make sure that **Public access level** is the default value.
 
-    ![Screenshot showing the storage container creation screen.](media/msi-tutorial-linux-vm-access-storage/create-blob-container.png)
+    ![Screenshot showing the storage container creation screen.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-linux-vm-access-storage/create-blob-container.png)
 6. Using an editor of your choice, create a file titled *hello world.txt* on your local machine. Open the file and add the text *Hello world!*, and then save it.
 7. Select the container name, then **Upload**. This uploads the file to the newly created container.
 8. In the **Upload blob** pane, in the **Files** section, select the folder icon and browse to the file **hello\_world.txt** on your local machine.
 9. Select the file, then select **Upload**.
 
-    ![Screenshot showing the upload text file section.](media/msi-tutorial-linux-vm-access-storage/upload-text-file.png)
+    ![Screenshot showing the upload text file section.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-linux-vm-access-storage/upload-text-file.png)
 
 ## Grant your VM access to an Azure Storage container
 
-You can use the VM's managed identity to retrieve the data in the Azure storage blob. Managed identities for Azure resources, can be used to authenticate to resources that support Microsoft Entra authentication. Grant access by assigning the [storage-blob-data-reader](/en-us/azure/role-based-access-control/built-in-roles#storage-blob-data-reader) role to the managed-identity at the scope of the resource group that contains your storage account.
+You can use the VM's managed identity to retrieve the data in the Azure storage blob. Managed identities for Azure resources, can be used to authenticate to resources that support Microsoft Entra authentication. Grant access by assigning the [storage-blob-data-reader](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#storage-blob-data-reader) role to the managed-identity at the scope of the resource group that contains your storage account.
 
-For detailed steps, see [Assign Azure roles using the Azure portal](/en-us/azure/role-based-access-control/role-assignments-portal).
+For detailed steps, see [Assign Azure roles using the Azure portal](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal).
 
 Note
 
-For more information on the various roles that you can use to grant permissions to storage review [Authorize access to blobs and queues using Microsoft Entra ID](/en-us/azure/storage/blobs/authorize-access-azure-active-directory#assign-azure-roles-for-access-rights)
+For more information on the various roles that you can use to grant permissions to storage review [Authorize access to blobs and queues using Microsoft Entra ID](https://learn.microsoft.com/en-us/azure/storage/blobs/authorize-access-azure-active-directory#assign-azure-roles-for-access-rights)
 
 ## Get an access token and use it to call Azure Storage
 
@@ -237,7 +237,7 @@ Azure Storage natively supports Microsoft Entra authentication, so it can direct
 
 To complete the following steps, you need to work from the VM created earlier and you need an SSH client to connect to it.
 
-If you are using Windows, you can use the SSH client in the [Windows Subsystem for Linux](/en-us/windows/wsl/about). If you need assistance configuring your SSH client's keys, see [How to Use SSH keys with Windows on Azure](/en-us/azure/virtual-machines/linux/ssh-from-windows), or [How to create and use an SSH public and private key pair for Linux VMs in Azure](/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
+If you are using Windows, you can use the SSH client in the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/about). If you need assistance configuring your SSH client's keys, see [How to Use SSH keys with Windows on Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/ssh-from-windows), or [How to create and use an SSH public and private key pair for Linux VMs in Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
 
 1. In the Azure portal, navigate to **Virtual Machines**, go to your Linux virtual machine, then from the **Overview** page select **Connect**. Copy the string to connect to your VM.
 2. **Connect** to the VM with the SSH client of your choice.
@@ -277,7 +277,7 @@ curl "https://<STORAGE ACCOUNT>.blob.core.windows.net/<CONTAINER NAME>/<FILE NAM
 
 ## Use a Linux VM system-assigned managed identity to access Azure Storage via a SAS credential
 
-This tutorial shows you how to use a system-assigned managed identity for a Linux virtual machine (VM) to obtain a storage Shared Access Signature (SAS) credential; specifically, a [Service SAS credential](/en-us/azure/storage/common/storage-sas-overview?toc=/azure/storage/blobs/toc.json#types-of-shared-access-signatures).
+This tutorial shows you how to use a system-assigned managed identity for a Linux virtual machine (VM) to obtain a storage Shared Access Signature (SAS) credential; specifically, a [Service SAS credential](https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview?toc=/azure/storage/blobs/toc.json#types-of-shared-access-signatures).
 
 Note
 
@@ -303,7 +303,7 @@ If you don't already have one, you'll need to create a storage account. You can 
 5. Ensure the **Subscription** and **Resource Group** match the ones you specified when you created your VM.
 6. Select **Create** to finish creating a storage account.
 
-    ![Screenshot showing the new storage account creation screen.](media/msi-tutorial-linux-vm-access-storage/msi-storage-create.png)
+    ![Screenshot showing the new storage account creation screen.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-linux-vm-access-storage/msi-storage-create.png)
 
 ## Create a blob container in the storage account
 
@@ -314,28 +314,28 @@ Later in the tutorial, you'll upload and download a file to the new storage acco
 3. Select **+ Container** at the top of the page, then a **New container** panel appears.
 4. Give the container a name, select an access level, then select **OK**. You'll need the name you specified later in the tutorial.
 
-    ![Screenshot showing storage container creation screen.](media/msi-tutorial-linux-vm-access-storage/create-blob-container.png)
+    ![Screenshot showing storage container creation screen.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-linux-vm-access-storage/create-blob-container.png)
 
 ## Grant your VM's system-assigned managed identity access to use a storage SAS
 
 Azure Storage natively supports Microsoft Entra authentication, so you can use your VM's system-assigned managed identity to retrieve a storage SAS from Resource Manager. Then you can use the SAS to access storage.
 
-In this section, you grant your VM's system-assigned managed identity access to your storage account SAS. Assign the [Storage Account Contributor](/en-us/azure/role-based-access-control/built-in-roles#storage-account-contributor) role to the managed-identity at the scope of the resource group that contains your storage account.
+In this section, you grant your VM's system-assigned managed identity access to your storage account SAS. Assign the [Storage Account Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#storage-account-contributor) role to the managed-identity at the scope of the resource group that contains your storage account.
 
-For detailed steps, see [Assign Azure roles using the Azure portal](/en-us/azure/role-based-access-control/role-assignments-portal).
+For detailed steps, see [Assign Azure roles using the Azure portal](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal).
 
 Note
 
-For more information on the various roles that you can use to grant permissions to storage review [Authorize access to blobs and queues using Microsoft Entra ID.](/en-us/azure/storage/blobs/authorize-access-azure-active-directory#assign-azure-roles-for-access-rights)
+For more information on the various roles that you can use to grant permissions to storage review [Authorize access to blobs and queues using Microsoft Entra ID.](https://learn.microsoft.com/en-us/azure/storage/blobs/authorize-access-azure-active-directory#assign-azure-roles-for-access-rights)
 
 ## Get an access token using the VM's identity and use it to call Azure Resource Manager
 
 For the remainder of this tutorial, you work from the VM that you created earlier.
 
-You need an SSH client to complete these steps. If you're using Windows, you can use the SSH client in the [Windows Subsystem for Linux](/en-us/windows/wsl/install-win10). If you need assistance configuring your SSH client's keys, see:
+You need an SSH client to complete these steps. If you're using Windows, you can use the SSH client in the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install-win10). If you need assistance configuring your SSH client's keys, see:
 
-- [How to Use SSH keys with Windows on Azure](/en-us/azure/virtual-machines/linux/ssh-from-windows)
-- [How to create and use an SSH public and private key pair for Linux VMs in Azure](/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
+- [How to Use SSH keys with Windows on Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/ssh-from-windows)
+- [How to create and use an SSH public and private key pair for Linux VMs in Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
 
 Once you have your SSH client, follow these steps:
 
@@ -386,7 +386,7 @@ For this request, use the following HTTP request parameters to create the SAS cr
 }
 ```
 
-Include these parameters in the body of the POST request for the SAS credential. For more information on the parameters for creating a SAS credential, see the [List Service SAS REST reference](/en-us/rest/api/storagerp/storage-accounts/list-service-sas).
+Include these parameters in the body of the POST request for the SAS credential. For more information on the parameters for creating a SAS credential, see the [List Service SAS REST reference](https://learn.microsoft.com/en-us/rest/api/storagerp/storage-accounts/list-service-sas).
 
 Use the following CURL request to get the SAS credential. Be sure to replace the `<SUBSCRIPTION ID>`, `<RESOURCE GROUP>`, `<STORAGE ACCOUNT NAME>`, `<CONTAINER NAME>`, and `<EXPIRATION TIME>` parameter values with your own values. Replace the `<ACCESS TOKEN>` value with the access token you retrieved earlier:
 
@@ -410,7 +410,7 @@ On a Linux VM, create a sample blob file to upload to your blob storage containe
 echo "This is a test file." > test.txt
 ```
 
-Next, authenticate with the CLI `az storage` command using the SAS credential, and then upload the file to the blob container. For this step, you'll need to [install the latest Azure CLI](/en-us/cli/azure/install-azure-cli) on your VM, if you haven't already.
+Next, authenticate with the CLI `az storage` command using the SAS credential, and then upload the file to the blob container. For this step, you'll need to [install the latest Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) on your VM, if you haven't already.
 
 ```azurecli
  az storage blob upload --container-name 
@@ -508,7 +508,7 @@ If you don't have an existing storage account before starting this tutorial, you
 5. Ensure the **Subscription** and **Resource Group** match the ones you specified when you created your VM.
 6. Select **Create** to finish creating a storage account.
 
-    ![Screenshot showing new storage account creation.](media/msi-tutorial-linux-vm-access-storage/msi-storage-create.png)
+    ![Screenshot showing new storage account creation.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-linux-vm-access-storage/msi-storage-create.png)
 
 ## Create a blob container in the storage account
 
@@ -519,23 +519,23 @@ Later in the tutorial, you'll upload and download a file to the new storage acco
 3. Select **+ Container** at the top of the page, then a **New container** panel appears.
 4. Give the container a name, select an access level, then select **OK**. You'll need the name you specified later in the tutorial.
 
-    ![Screenshot showing the creation of a storage container.](media/msi-tutorial-linux-vm-access-storage/create-blob-container.png)
+    ![Screenshot showing the creation of a storage container.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-linux-vm-access-storage/create-blob-container.png)
 
 ## Grant your VM's system-assigned managed identity access to use storage account access keys
 
-Azure Storage doesn't natively support Microsoft Entra authentication. However, you can use your VM's system-assigned managed identity to retrieve a storage SAS from Resource Manager, then use the SAS to access storage. In this step, you grant your VM's system-assigned managed identity access to your storage account SAS. Grant access by assigning the [Storage Account Contributor](/en-us/azure/role-based-access-control/built-in-roles#storage-account-contributor) role to the managed-identity at the scope of the resource group that contains your storage account.
+Azure Storage doesn't natively support Microsoft Entra authentication. However, you can use your VM's system-assigned managed identity to retrieve a storage SAS from Resource Manager, then use the SAS to access storage. In this step, you grant your VM's system-assigned managed identity access to your storage account SAS. Grant access by assigning the [Storage Account Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#storage-account-contributor) role to the managed-identity at the scope of the resource group that contains your storage account.
 
-For detailed steps, see [Assign Azure roles using the Azure portal](/en-us/azure/role-based-access-control/role-assignments-portal).
+For detailed steps, see [Assign Azure roles using the Azure portal](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal).
 
 Note
 
-For more information on the various roles that you can use to grant permissions to storage review [Authorize access to blobs and queues using Microsoft Entra ID.](/en-us/azure/storage/blobs/authorize-access-azure-active-directory#assign-azure-roles-for-access-rights)
+For more information on the various roles that you can use to grant permissions to storage review [Authorize access to blobs and queues using Microsoft Entra ID.](https://learn.microsoft.com/en-us/azure/storage/blobs/authorize-access-azure-active-directory#assign-azure-roles-for-access-rights)
 
 ## Get an access token using the VM's identity and use it to call Azure Resource Manager
 
 For the remainder of the tutorial, we work from the VM we created earlier.
 
-To complete these steps, you need an SSH client. If you are using Windows, you can use the SSH client in the [Windows Subsystem for Linux](/en-us/windows/wsl/install). If you need assistance configuring your SSH client's keys, see [How to Use SSH keys with Windows on Azure](/en-us/azure/virtual-machines/linux/ssh-from-windows), or [How to create and use an SSH public and private key pair for Linux VMs in Azure](/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
+To complete these steps, you need an SSH client. If you are using Windows, you can use the SSH client in the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install). If you need assistance configuring your SSH client's keys, see [How to Use SSH keys with Windows on Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/ssh-from-windows), or [How to create and use an SSH public and private key pair for Linux VMs in Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
 
 1. In the Azure portal, navigate to **Virtual Machines**, select your Linux virtual machine, then from the **Overview** page select **Connect** at the top. Copy the string to connect to your VM.
 2. Connect to your VM using your SSH client.
@@ -588,7 +588,7 @@ Create a sample blob file to upload to your blob storage container. On a Linux V
 echo "This is a test file." > test.txt
 ```
 
-Next, authenticate with the CLI `az storage` command using the storage access key, and upload the file to the blob container. For this step, you need to [install the latest Azure CLI](/en-us/cli/azure/install-azure-cli) on your VM, if you haven't already.
+Next, authenticate with the CLI `az storage` command using the storage access key, and upload the file to the blob container. For this step, you need to [install the latest Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) on your VM, if you haven't already.
 
 ```azurecli
 az storage blob upload -c <CONTAINER NAME> -n test.txt -f test.txt --account-name <STORAGE ACCOUNT NAME> --account-key <STORAGE ACCOUNT KEY>
@@ -660,7 +660,7 @@ Response:
 
 ## Use a Linux VM system-assigned managed identity to access Azure Key Vault
 
-This tutorial shows you how a Linux virtual machine (VM) can use a system-assigned managed identity to access [Azure Key Vault](/en-us/azure/key-vault/general/overview). Key Vault makes it possible for your client application to then use a secret to access resources not secured by Microsoft Entra ID. Managed Service Identities are automatically managed by Azure and enable you to authenticate to services that support Microsoft Entra authentication, without including authentication information in your code.
+This tutorial shows you how a Linux virtual machine (VM) can use a system-assigned managed identity to access [Azure Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/general/overview). Key Vault makes it possible for your client application to then use a secret to access resources not secured by Microsoft Entra ID. Managed Service Identities are automatically managed by Azure and enable you to authenticate to services that support Microsoft Entra authentication, without including authentication information in your code.
 
 You'll learn how to:
 
@@ -671,7 +671,7 @@ You'll learn how to:
 
 You also need a Linux Virtual machine that has system assigned managed identities enabled.
 
-- If you need to create a virtual machine for this tutorial, you can follow the article titled [Create a Linux virtual machine with the Azure portal](/en-us/azure/virtual-machines/linux/quick-create-portal#create-virtual-machine)
+- If you need to create a virtual machine for this tutorial, you can follow the article titled [Create a Linux virtual machine with the Azure portal](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-portal#create-virtual-machine)
 
 This section shows how to grant your VM access to a secret stored in a Key Vault. Using managed identities for Azure resources, your code can get access tokens to authenticate to resources that support Microsoft Entra authentication.
 
@@ -686,7 +686,7 @@ First, you need to create a Key Vault and grant your VM's system-assigned manage
 5. Select **Create**.
 6. Provide a **Name** for the new key vault.
 
-    ![Screenshot showing the Azure Key vault creation screen.](media/tutorial-linux-vm-access-nonaad/create-key-vault.png)
+    ![Screenshot showing the Azure Key vault creation screen.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/tutorial-linux-vm-access-nonaad/create-key-vault.png)
 7. Fill out all required information making sure that you choose the subscription and resource group where you created the virtual machine that you are using for this tutorial.
 8. Select **Review+ create**, then select **Create**.
 
@@ -702,7 +702,7 @@ Next, you need to add a secret to the Key Vault, so you can retrieve it later us
 6. Leave the activation date and expiration date clear, and make sure that **Enabled** is set to **Yes**.
 7. Select **Create** to create the secret.
 
-    ![Screenshot showing secret creation.](media/tutorial-linux-vm-access-nonaad/create-secret.png)
+    ![Screenshot showing secret creation.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/tutorial-linux-vm-access-nonaad/create-secret.png)
 
 ## Grant access
 
@@ -712,7 +712,7 @@ The managed identity used by the virtual machine needs access to read the secret
 2. Select **Access Policy** from the left navigation.
 3. Select **Add Access Policy**.
 
-    ![Screenshot of the key vault create access policy screen.](media/tutorial-linux-vm-access-nonaad/key-vault-access-policy.png)
+    ![Screenshot of the key vault create access policy screen.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/tutorial-linux-vm-access-nonaad/key-vault-access-policy.png)
 4. In the **Add access policy** section under **Configure from template (optional)**, choose **Secret Management** from the drop-down menu.
 5. Choose **Select Principal**, then in the search field enter the name of the VM you created earlier. Select the VM in the result list, then **Select**.
 6. Select **Add**.
@@ -720,16 +720,16 @@ The managed identity used by the virtual machine needs access to read the secret
 
 ## Access data
 
-To complete these steps, you need an SSH client. If you are using Windows, you can use the SSH client in the [Windows Subsystem for Linux](/en-us/windows/wsl/about). If you need assistance configuring your SSH client's keys, see [How to Use SSH keys with Windows on Azure](/en-us/azure/virtual-machines/linux/ssh-from-windows), or [How to create and use an SSH public and private key pair for Linux VMs in Azure](/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
+To complete these steps, you need an SSH client. If you are using Windows, you can use the SSH client in the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/about). If you need assistance configuring your SSH client's keys, see [How to Use SSH keys with Windows on Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/ssh-from-windows), or [How to create and use an SSH public and private key pair for Linux VMs in Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
 
 Important
 
 All Azure SDKs support the Azure.Identity library that makes it easy to acquire Microsoft Entra tokens to access target services. Learn more about [Azure SDKs](https://azure.microsoft.com/downloads/) and accessing the Azure.Identity library.
 
-- [.NET](/en-us/dotnet/api/overview/azure/identity-readme)
-- [Java](/en-us/java/api/overview/azure/identity-readme)
-- [JavaScript](/en-us/javascript/api/overview/azure/identity-readme)
-- [Python](/en-us/python/api/overview/azure/identity-readme)
+- [.NET](https://learn.microsoft.com/en-us/dotnet/api/overview/azure/identity-readme)
+- [Java](https://learn.microsoft.com/en-us/java/api/overview/azure/identity-readme)
+- [JavaScript](https://learn.microsoft.com/en-us/javascript/api/overview/azure/identity-readme)
+- [Python](https://learn.microsoft.com/en-us/python/api/overview/azure/identity-readme)
 
 1. In the portal, navigate to your Linux VM and in the **Overview**, select **Connect**.
 2. **Connect** to the VM with the SSH client of your choice.
@@ -768,7 +768,7 @@ Once you retrieved the secret from the Key Vault, you can use it to authenticate
 
 ## Clean up resources
 
-When you're ready to clean up the resources, sign in to the [Azure portal](https://portal.azure.com), select **Resource groups**, then locate and select the resource group that was created in the process of this tutorial, such as `mi-test`. You can use the **Delete resource group** command or via [PowerShell or CLI.](/en-us/azure/azure-resource-manager/management/delete-resource-group)
+When you're ready to clean up the resources, sign in to the [Azure portal](https://portal.azure.com), select **Resource groups**, then locate and select the resource group that was created in the process of this tutorial, such as `mi-test`. You can use the **Delete resource group** command or via [PowerShell or CLI.](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/delete-resource-group)
 
 ::: zone-end
 
@@ -776,7 +776,7 @@ When you're ready to clean up the resources, sign in to the [Azure portal](https
 
 ## Use a Linux VM system-assigned managed identity to access a resource group in resource manager
 
-This tutorial explains how to create a system-assigned identity, assign it to a Linux Virtual Machine (VM), and then use that identity to access the [Azure Resource Manager](/en-us/azure/azure-resource-manager/management/overview) API. Managed Service Identities are automatically managed by Azure. They enable authentication to services that support Microsoft Entra authentication, without needing to embed credentials into your code.
+This tutorial explains how to create a system-assigned identity, assign it to a Linux Virtual Machine (VM), and then use that identity to access the [Azure Resource Manager](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview) API. Managed Service Identities are automatically managed by Azure. They enable authentication to services that support Microsoft Entra authentication, without needing to embed credentials into your code.
 
 You learn how to:
 
@@ -794,13 +794,13 @@ You learn how to:
 9. In the **Manage identity** dropdown, select **Virtual Machine**.
 10. In the **Select** option, choose your VM in the dropdown, then select **Save**.
 
-    ![Screenshot that shows adding the reader role to the managed identity.](media/msi-tutorial-linux-vm-access-arm/msi-permission-linux.png)
+    ![Screenshot that shows adding the reader role to the managed identity.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-linux-vm-access-arm/msi-permission-linux.png)
 
 ## Get an access token
 
 Use the VM's system-assigned managed identity and call the resource manager to get an access token.
 
-To complete these steps, you need an SSH client. If you're using Windows, you can use the SSH client in the [Windows Subsystem for Linux](/en-us/windows/wsl/about). If you need assistance configuring your SSH client's keys, see [How to Use SSH keys with Windows on Azure](/en-us/azure/virtual-machines/linux/ssh-from-windows), or [How to create and use an SSH public and private key pair for Linux VMs in Azure](/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
+To complete these steps, you need an SSH client. If you're using Windows, you can use the SSH client in the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/about). If you need assistance configuring your SSH client's keys, see [How to Use SSH keys with Windows on Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/ssh-from-windows), or [How to create and use an SSH public and private key pair for Linux VMs in Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
 
 1. In the Azure portal, navigate to your Linux VM.
 2. In the **Overview**, select **Connect**.
@@ -861,18 +861,18 @@ The response back with the specific resource group information:
 
 ## Use a Linux VM user-assigned managed identity to access a resource group in Resource Manager
 
-This tutorial explains how to create a user-assigned identity, assign it to a Linux Virtual Machine (VM), and then use that identity to access the [Azure Resource Manager](/en-us/azure/azure-resource-manager/management/overview) API. Managed Service Identities are automatically managed by Azure. They enable authentication to services that support Microsoft Entra authentication, without needing to embed credentials into your code.
+This tutorial explains how to create a user-assigned identity, assign it to a Linux Virtual Machine (VM), and then use that identity to access the [Azure Resource Manager](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview) API. Managed Service Identities are automatically managed by Azure. They enable authentication to services that support Microsoft Entra authentication, without needing to embed credentials into your code.
 
 You'll learn how to:
 
 - Grant your VM access to Azure Resource Manager.
 - Get an access token by using the VM's system-assigned managed identity to access Resource Manager.
 
-Create a user-assigned managed identity using [az identity create](/en-us/cli/azure/identity#az-identity-create). The `-g` parameter specifies the resource group where the user-assigned managed identity is created, and the `-n` parameter specifies its name. Be sure to replace the `<RESOURCE GROUP>` and `<UAMI NAME>` parameter values with your own values:
+Create a user-assigned managed identity using [az identity create](https://learn.microsoft.com/en-us/cli/azure/identity#az-identity-create). The `-g` parameter specifies the resource group where the user-assigned managed identity is created, and the `-n` parameter specifies its name. Be sure to replace the `<RESOURCE GROUP>` and `<UAMI NAME>` parameter values with your own values:
 
 Important
 
-When you create user-assigned managed identities, the name must start with a letter or number, and may include a combination of alphanumeric characters, hyphens (-) and underscores (\_). For the assignment to a virtual machine or virtual machine scale set to work properly, the name is limited to 24 characters. For more information, see [FAQs and known issues](known-issues).
+When you create user-assigned managed identities, the name must start with a letter or number, and may include a combination of alphanumeric characters, hyphens (-) and underscores (\_). For the assignment to a virtual machine or virtual machine scale set to work properly, the name is limited to 24 characters. For more information, see [FAQs and known issues](known-issues.md).
 
 ```azurecli
 az identity create -g <RESOURCE GROUP> -n <UAMI NAME>
@@ -899,7 +899,7 @@ The response contains details for the user-assigned managed identity created, si
 
 A user-assigned managed identity can be used by clients on multiple Azure resources. Use the following commands to assign the user-assigned managed identity to a single VM. Use the `Id` property returned in the previous step for the `-IdentityID` parameter.
 
-Assign the user-assigned managed identity to your Linux VM using [az vm identity assign](/en-us/cli/azure/vm). Be sure to replace the `<RESOURCE GROUP>` and `<VM NAME>` parameter values with your own values. Use the `id` property returned in the previous step for the `--identities` parameter value.
+Assign the user-assigned managed identity to your Linux VM using [az vm identity assign](https://learn.microsoft.com/en-us/cli/azure/vm). Be sure to replace the `<RESOURCE GROUP>` and `<VM NAME>` parameter values with your own values. Use the `id` property returned in the previous step for the `--identities` parameter value.
 
 ```azurecli
 az vm identity assign -g <RESOURCE GROUP> -n <VM NAME> --identities "/subscriptions/<SUBSCRIPTION ID>/resourcegroups/<RESOURCE GROUP>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/<UAMI NAME>"
@@ -909,7 +909,7 @@ az vm identity assign -g <RESOURCE GROUP> -n <VM NAME> --identities "/subscripti
 
 Managed identities are identities that your code can use to request access tokens to authenticate to resource APIs that support Microsoft Entra authentication. In this tutorial, your code will access the Azure Resource Manager API.
 
-Before your code can access the API, you need to grant the identity access to a resource in Azure Resource Manager. In this case, the resource group in which the VM is contained. Update the value for `<SUBSCRIPTION ID>` and `<RESOURCE GROUP>` as appropriate for your environment. Additionally, replace `<UAMI PRINCIPALID>` with the `principalId` property returned by the `az identity create` command in [Create a user-assigned managed identity](/en-us/cli/azure/identity#az-identity-create):
+Before your code can access the API, you need to grant the identity access to a resource in Azure Resource Manager. In this case, the resource group in which the VM is contained. Update the value for `<SUBSCRIPTION ID>` and `<RESOURCE GROUP>` as appropriate for your environment. Additionally, replace `<UAMI PRINCIPALID>` with the `principalId` property returned by the `az identity create` command in [Create a user-assigned managed identity](https://learn.microsoft.com/en-us/cli/azure/identity#az-identity-create):
 
 ```azurecli
 az role assignment create --assignee <UAMI PRINCIPALID> --role 'Reader' --scope "/subscriptions/<SUBSCRIPTION ID>/resourcegroups/<RESOURCE GROUP> "
@@ -936,14 +936,14 @@ The response contains details for the role assignment created, similar to the fo
 
 For the remainder of the tutorial, you work from the VM you created earlier.
 
-To complete these steps, you need an SSH client. If you are using Windows, you can use the SSH client in the [Windows Subsystem for Linux](/en-us/windows/wsl/about).
+To complete these steps, you need an SSH client. If you are using Windows, you can use the SSH client in the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/about).
 
 1. Sign in to the [Azure portal](https://portal.azure.com).
 2. In the portal, navigate to **Virtual Machines** and go to the Linux virtual machine and in the **Overview**, click **Connect**. Copy the string to connect to your VM.
-3. Connect to the VM with the SSH client of your choice. If you are using Windows, you can use the SSH client in the [Windows Subsystem for Linux](/en-us/windows/wsl/about). If you need assistance configuring your SSH client's keys, see [How to Use SSH keys with Windows on Azure](/en-us/azure/virtual-machines/linux/ssh-from-windows), or [How to create and use an SSH public and private key pair for Linux VMs in Azure](/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
+3. Connect to the VM with the SSH client of your choice. If you are using Windows, you can use the SSH client in the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/about). If you need assistance configuring your SSH client's keys, see [How to Use SSH keys with Windows on Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/ssh-from-windows), or [How to create and use an SSH public and private key pair for Linux VMs in Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
 4. In the terminal window, use CURL to make a request to the Azure Instance Metadata Service (IMDS) identity endpoint to get an access token for Azure Resource Manager.
 
-    The CURL request to acquire an access token is shown in the following example. Be sure to replace `<CLIENT ID>` with the `clientId` property returned by the `az identity create` command in [Create a user-assigned managed identity](/en-us/cli/azure/identity#az-identity-create):
+    The CURL request to acquire an access token is shown in the following example. Be sure to replace `<CLIENT ID>` with the `clientId` property returned by the `az identity create` command in [Create a user-assigned managed identity](https://learn.microsoft.com/en-us/cli/azure/identity#az-identity-create):
 
     ```bash
     curl -H Metadata:true "http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https%3A%2F%2Fmanagement.azure.com/&client_id=<UAMI CLIENT ID>"
@@ -993,6 +993,6 @@ To complete these steps, you need an SSH client. If you are using Windows, you c
 
 ## Learn more
 
-- [What are managed identities for Azure resources?](overview)
-- [Quickstart: Use a user-assigned managed identity on a VM to access Azure Resource Manager](tutorial-linux-managed-identities-vm-access)
-- [Create, list, or delete a user-assigned managed identity using Azure PowerShell](how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-powershell)
+- [What are managed identities for Azure resources?](overview.md)
+- [Quickstart: Use a user-assigned managed identity on a VM to access Azure Resource Manager](tutorial-linux-managed-identities-vm-access.md)
+- [Create, list, or delete a user-assigned managed identity using Azure PowerShell](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-powershell)

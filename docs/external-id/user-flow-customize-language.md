@@ -35,23 +35,23 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Language customization in Microsoft Entra user flows - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 Tip
 
-This article applies to B2B collaboration user flows in workforce tenants. For information about external tenants, see [Customize the language of the authentication experience](customers/how-to-customize-languages-customers).
+This article applies to B2B collaboration user flows in workforce tenants. For information about external tenants, see [Customize the language of the authentication experience](customers/how-to-customize-languages-customers.md).
 
-Language customization in Microsoft Entra External ID allows your user flow to accommodate different languages to suit your users' needs. Microsoft provides translations for 36 languages. In this article, you learn how to customize attribute names on the [attribute collection page](self-service-sign-up-user-flow#select-the-layout-of-the-attribute-collection-form), even if your experience is provided in only a single language.
+Language customization in Microsoft Entra External ID allows your user flow to accommodate different languages to suit your users' needs. Microsoft provides translations for 36 languages. In this article, you learn how to customize attribute names on the [attribute collection page](self-service-sign-up-user-flow.md#select-the-layout-of-the-attribute-collection-form), even if your experience is provided in only a single language.
 
 ## How language customization works
 
-By default, language customization is enabled for users signing up to ensure a consistent sign-up experience. You can use languages to modify the strings displayed to users as part of the attribute collection process during sign-up. If you're using [custom user attributes](user-flow-add-custom-attributes), you need to provide your own translations.
+By default, language customization is enabled for users signing up to ensure a consistent sign-up experience. You can use languages to modify the strings displayed to users as part of the attribute collection process during sign-up. If you're using [custom user attributes](user-flow-add-custom-attributes.md), you need to provide your own translations.
 
 ## Customize your strings
 
 Language customization enables you to customize any string in your user flow.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External ID User Flow Administrator](../identity/role-based-access-control/permissions-reference#external-id-user-flow-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External ID User Flow Administrator](../identity/role-based-access-control/permissions-reference.md#external-id-user-flow-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **User flows**.
 3. Select the user flow that you want to enable for translations.
 4. Select **Languages**.
@@ -61,7 +61,7 @@ Language customization enables you to customize any string in your user flow.
 
 These steps give you a JSON file that you can use to start editing your strings.
 
-[![Screenshot of a user flow language page showing the Download defaults option for the Attribute collection page.](media/user-flow-customize-language/language-customization-download-defaults.png)](media/user-flow-customize-language/language-customization-download-defaults.png#lightbox)
+[![Screenshot of a user flow language page showing the Download defaults option for the Attribute collection page.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/language-customization-download-defaults.png)](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/language-customization-download-defaults.png#lightbox)
 
 ### Change any string on the page
 
@@ -71,7 +71,7 @@ These steps give you a JSON file that you can use to start editing your strings.
 4. For every string that you want to change, change `Override` to `true`. If the `Override` value isn't changed to `true`, the entry is ignored.
 5. Save the file and upload your changes.
 
-![Screenshot of the language customization workflow showing where to upload an override JSON file.](media/user-flow-customize-language/language-customization-upload-override.png)
+![Screenshot of the language customization workflow showing where to upload an override JSON file.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/language-customization-upload-override.png)
 
 ### Change extension attributes
 
@@ -136,7 +136,7 @@ If you want to provide a set list of values for responses, you need to create a 
 7. The changes are saved to your user flow automatically. You can find the override under the **Configured** tab.
 8. To remove or download your customized override file, select the language and expand the **Attribute collection page**.
 
-![Screenshot of configured language overrides with options to download or remove the override JSON file.](media/user-flow-customize-language/language-customization-remove-download-overrides.png)
+![Screenshot of configured language overrides with options to download or remove the override JSON file.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/language-customization-remove-download-overrides.png)
 
 ## Additional information
 
@@ -162,60 +162,60 @@ Chrome and Firefox both request their set language. If the language is supported
 
 ## Supported languages
 
-Microsoft Entra External ID includes support for the following languages. User flow languages are provided by Microsoft Entra External ID. The multifactor authentication notification languages are provided by [Microsoft Entra multifactor authentication](../identity/authentication/concept-mfa-howitworks).
+Microsoft Entra External ID includes support for the following languages. User flow languages are provided by Microsoft Entra External ID. The multifactor authentication notification languages are provided by [Microsoft Entra multifactor authentication](../identity/authentication/concept-mfa-howitworks.md).
 
 | Language | Language code | User flows | MFA notifications |
 | --- | --- | --- | --- |
-| Arabic | ar | ![X indicating no.](media/user-flow-customize-language/no.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Bulgarian | bg | ![X indicating no.](media/user-flow-customize-language/no.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Bangla | bn | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![X indicating no.](media/user-flow-customize-language/no.png) |
-| Catalan | ca | ![X indicating no.](media/user-flow-customize-language/no.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Czech | cs | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Danish | da | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| German | de | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Greek | el | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| English | en | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Spanish | es | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Estonian | et | ![X indicating no.](media/user-flow-customize-language/no.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Basque | eu | ![X indicating no.](media/user-flow-customize-language/no.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Finnish | fi | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| French | fr | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Galician | gl | ![X indicating no.](media/user-flow-customize-language/no.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Gujarati | gu | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![X indicating no.](media/user-flow-customize-language/no.png) |
-| Hebrew | he | ![X indicating no.](media/user-flow-customize-language/no.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Hindi | hi | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Croatian | hr | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Hungarian | hu | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Indonesian | id | ![X indicating no.](media/user-flow-customize-language/no.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Italian | it | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Japanese | ja | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Kazakh | kk | ![X indicating no.](media/user-flow-customize-language/no.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Kannada | kn | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![X indicating no.](media/user-flow-customize-language/no.png) |
-| Korean | ko | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Lithuanian | lt | ![X indicating no.](media/user-flow-customize-language/no.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Latvian | lv | ![X indicating no.](media/user-flow-customize-language/no.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Malayalam | ml | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![X indicating no.](media/user-flow-customize-language/no.png) |
-| Marathi | mr | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![X indicating no.](media/user-flow-customize-language/no.png) |
-| Malay | ms | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Norwegian Bokmal | nb | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![X indicating no.](media/user-flow-customize-language/no.png) |
-| Dutch | nl | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Norwegian | no | ![X indicating no.](media/user-flow-customize-language/no.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Punjabi | pa | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![X indicating no.](media/user-flow-customize-language/no.png) |
-| Polish | pl | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Portuguese - Brazil | pt-br | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Portuguese - Portugal | pt-pt | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Romanian | ro | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Russian | ru | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Slovak | sk | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Slovenian | sl | ![X indicating no.](media/user-flow-customize-language/no.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Serbian - Cyrillic | sr-cryl-cs | ![X indicating no.](media/user-flow-customize-language/no.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Serbian - Latin | sr-latn-cs | ![X indicating no.](media/user-flow-customize-language/no.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Swedish | sv | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Tamil | ta | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![X indicating no.](media/user-flow-customize-language/no.png) |
-| Telugu | te | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![X indicating no.](media/user-flow-customize-language/no.png) |
-| Thai | th | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Turkish | tr | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Ukrainian | uk | ![X indicating no.](media/user-flow-customize-language/no.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Vietnamese | vi | ![X indicating no.](media/user-flow-customize-language/no.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Chinese - Simplified | zh-hans | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
-| Chinese - Traditional | zh-hant | ![Green check mark.](media/user-flow-customize-language/yes.png) | ![Green check mark.](media/user-flow-customize-language/yes.png) |
+| Arabic | ar | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Bulgarian | bg | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Bangla | bn | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) |
+| Catalan | ca | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Czech | cs | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Danish | da | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| German | de | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Greek | el | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| English | en | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Spanish | es | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Estonian | et | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Basque | eu | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Finnish | fi | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| French | fr | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Galician | gl | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Gujarati | gu | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) |
+| Hebrew | he | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Hindi | hi | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Croatian | hr | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Hungarian | hu | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Indonesian | id | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Italian | it | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Japanese | ja | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Kazakh | kk | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Kannada | kn | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) |
+| Korean | ko | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Lithuanian | lt | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Latvian | lv | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Malayalam | ml | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) |
+| Marathi | mr | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) |
+| Malay | ms | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Norwegian Bokmal | nb | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) |
+| Dutch | nl | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Norwegian | no | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Punjabi | pa | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) |
+| Polish | pl | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Portuguese - Brazil | pt-br | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Portuguese - Portugal | pt-pt | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Romanian | ro | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Russian | ru | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Slovak | sk | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Slovenian | sl | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Serbian - Cyrillic | sr-cryl-cs | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Serbian - Latin | sr-latn-cs | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Swedish | sv | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Tamil | ta | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) |
+| Telugu | te | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) |
+| Thai | th | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Turkish | tr | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Ukrainian | uk | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Vietnamese | vi | ![X indicating no.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/no.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Chinese - Simplified | zh-hans | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |
+| Chinese - Traditional | zh-hant | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) | ![Green check mark.](https://learn.microsoft.com/en-us/entra/external-id/media/user-flow-customize-language/yes.png) |

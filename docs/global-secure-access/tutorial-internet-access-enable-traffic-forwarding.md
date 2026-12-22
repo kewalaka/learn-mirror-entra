@@ -63,11 +63,11 @@ When you enable the Internet Access profile, the GSA client intercepts outbound 
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Traffic forwarding**.
 3. If the banner **Traffic Forwarding Profiles v2 is here** is visible, select **Switch to v2** then click **Okay** to confirm.
 
-    [![Screenshot of the Traffic Forwarding Profiles v2 banner with Switch to v2 highlighted.](media/tutorial-internet-access-enable-traffic-forwarding/traffic-forwarding-profile-v2.png)](media/tutorial-internet-access-enable-traffic-forwarding/traffic-forwarding-profile-v2.png#lightbox)
+    [![Screenshot of the Traffic Forwarding Profiles v2 banner with Switch to v2 highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-enable-traffic-forwarding/traffic-forwarding-profile-v2.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-enable-traffic-forwarding/traffic-forwarding-profile-v2.png#lightbox)
 4. Select **Internet access traffic forwarding profile**.
 5. Set **Status** to **Enable** and click **Save**.
 
-    [![Screenshot of the Traffic forwarding page with the enabled Internet access traffic forwarding profile highlighted.](media/tutorial-internet-access-enable-traffic-forwarding/internet-access-forwarding-profile-v2.png)](media/tutorial-internet-access-enable-traffic-forwarding/internet-access-forwarding-profile-v2.png#lightbox)
+    [![Screenshot of the Traffic forwarding page with the enabled Internet access traffic forwarding profile highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-enable-traffic-forwarding/internet-access-forwarding-profile-v2.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-enable-traffic-forwarding/internet-access-forwarding-profile-v2.png#lightbox)
 
 Note
 
@@ -90,14 +90,14 @@ With the Internet Access traffic profile enabled and assigned to users, the GSA 
 
 ## Step 3: Install the GSA client
 
-1. Download the GSA client for Windows 11 from one of the following links. You can also use the [sample PowerShell script](scripts/powershell-windows-client-install-proof-of-concept).
+1. Download the GSA client for Windows 11 from one of the following links. You can also use the [sample PowerShell script](scripts/powershell-windows-client-install-proof-of-concept.md).
 
     - For standard Windows 11 machines, use `https://aka.ms/GlobalSecureAccess-Windows`.
     - For Arm-based Windows 11 machines, use `https://aka.ms/GlobalSecureAccess-WindowsOnArm`.
 2. Select the downloaded file and complete the wizard to install the GSA client.
 3. After installation is complete, verify that the GSA client icon appears in the Windows system tray.
 
-    ![Screenshot that shows the GSA client icon in the Windows system tray.](media/tutorial-internet-access-enable-traffic-forwarding/global-secure-access-tray-icon.png)
+    ![Screenshot that shows the GSA client icon in the Windows system tray.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-enable-traffic-forwarding/global-secure-access-tray-icon.png)
 
 ## Step 4: Verify results
 
@@ -105,7 +105,7 @@ With the Internet Access traffic profile enabled and assigned to users, the GSA 
 2. Select **Forwarding profile**.
 3. Verify that the internet access rules are present.
 
-    ![Screenshot that shows the traffic profile verification in the GSA client.](media/tutorial-internet-access-enable-traffic-forwarding/internet-access-client-verify.png)
+    ![Screenshot that shows the traffic profile verification in the GSA client.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-enable-traffic-forwarding/internet-access-client-verify.png)
 4. Optionally, review the **Health check** tab results.
 
 The GSA client automatically checks for updates to traffic-forwarding profile changes every five minutes. You can see the date and time of the last check next to the **Forwarding profile last checked** field on the **Forwarding profile** tab. If you don't see the results that you want, wait five minutes and then select **Refresh**.

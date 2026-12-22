@@ -34,10 +34,10 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 QR code authentication method enables frontline workers to sign in quickly and easily in apps on shared device. Users are able to use unique QR code provided by their admins and enter their PIN to sign in, eliminating the need to enter usernames and passwords.
 
-You can use QR code web sign-in experience available at *login.microsoft.com*. This user entry point doesn't require any developer changes. Users select **Sign in options** &gt; **Sign in to an organization** &gt; **Sign in with a QR code**. You can optimize QR code sign-in experience by providing the entry point at your sign in page, eliminating two user clicks. To take advantage of QR code authentication method, app developers and [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference) work together:
+You can use QR code web sign-in experience available at *login.microsoft.com*. This user entry point doesn't require any developer changes. Users select **Sign in options** &gt; **Sign in to an organization** &gt; **Sign in with a QR code**. You can optimize QR code sign-in experience by providing the entry point at your sign in page, eliminating two user clicks. To take advantage of QR code authentication method, app developers and [Authentication Policy Administrator](../identity/role-based-access-control/permissions-reference.md) work together:
 
 - App developers integrate QR code authentication's optimized entry point in their app using the Microsoft Authentication Library for Android (MSAL).
-- Authentication Policy Administrator configures the [authentication method](/en-us/entra/identity/authentication/how-to-authentication-qr-code) in Microsoft Entra ID.
+- Authentication Policy Administrator configures the [authentication method](../identity/authentication/how-to-authentication-qr-code.md) in Microsoft Entra ID.
 
 ## Configure your app to use QR code authentication
 
@@ -72,9 +72,9 @@ This initiates the token acquisition process using the specified parameters, inc
 
 ## Get preferred authentication method
 
-The QR code authentication method is configured by the Authentication Policy Administrator through an [app configuration policy for managed Android Enterprise devices](/en-us/mem/intune/apps/app-configuration-policies-use-android) on the Microsoft Authenticator App, setting `preferred_auth_method` equal to `qrpin`.
+The QR code authentication method is configured by the Authentication Policy Administrator through an [app configuration policy for managed Android Enterprise devices](https://learn.microsoft.com/en-us/mem/intune/apps/app-configuration-policies-use-android) on the Microsoft Authenticator App, setting `preferred_auth_method` equal to `qrpin`.
 
-![Screenshot showing how to configure QR code authentication.](media/common/configure-qr-code-auth.png)
+![Screenshot showing how to configure QR code authentication.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/configure-qr-code-auth.png)
 
 You can get the preferred authentication method for the current account by calling the `getPreferredAuthMethod` method on the `mpca` object. The following code snippet shows how to get the preferred authentication method for the current account:
 
@@ -88,9 +88,9 @@ The `getPreferredAuthConfiguration` method requires the Microsoft Authenticator 
 
 By default, QR code and PIN authentication prompts users for camera permission every time they need to use the camera to scan a QR code. However, administrators can suppress this behavior and skip requesting camera permission.
 
-![Screenshot showing Android QR code and PIN authentication prompt.](media/common/android-qr-pin-prompt.png)
+![Screenshot showing Android QR code and PIN authentication prompt.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/android-qr-pin-prompt.png)
 
-This is configured by the Authentication Policy Administrator through an [app configuration policy for managed Android Enterprise devices](/en-us/mem/intune/apps/app-configuration-policies-use-android) on the Microsoft Authenticator App, setting `sdm_suppress_camera_consent` equal to `true`, similar to how the `preferred_auth_method` is configured.
+This is configured by the Authentication Policy Administrator through an [app configuration policy for managed Android Enterprise devices](https://learn.microsoft.com/en-us/mem/intune/apps/app-configuration-policies-use-android) on the Microsoft Authenticator App, setting `sdm_suppress_camera_consent` equal to `true`, similar to how the `preferred_auth_method` is configured.
 
 When this setting is enabled:
 

@@ -38,36 +38,36 @@ A claim is information that an identity provider states about a user inside the 
 - Create claim types that don't already exist.
 - Choose or change the source of data emitted in specific claims.
 
-In this how-to guide, we cover a few common scenarios that can help you understand how to use the [Custom Claims policy](/en-us/graph/api/resources/customclaimspolicy).
+In this how-to guide, we cover a few common scenarios that can help you understand how to use the [Custom Claims policy](https://learn.microsoft.com/en-us/graph/api/resources/customclaimspolicy).
 
 ## Prerequisites
 
-- A [Microsoft Entra tenant](../external-id/customers/quickstart-tenant-setup).
-- An [Enterprise Application](/en-us/entra/identity/enterprise-apps/add-application-portal) configured in the Microsoft Entra admin center.
-- For PowerShell users, download the latest [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation). This step is optional.
+- A [Microsoft Entra tenant](../external-id/customers/quickstart-tenant-setup.md).
+- An [Enterprise Application](../identity/enterprise-apps/add-application-portal.md) configured in the Microsoft Entra admin center.
+- For PowerShell users, download the latest [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation). This step is optional.
 
 ## Claims customization in Microsoft Entra ID
 
 Microsoft Entra ID supports two ways to customize claims using Microsoft Graph/PowerShell for your applications:
 
-- Using [Custom Claims Policy (Preview)](/en-us/graph/api/resources/customclaimspolicy)
-- Using [Claims Mapping Policy](/en-us/graph/api/resources/claimsmappingpolicy)
+- Using [Custom Claims Policy (Preview)](https://learn.microsoft.com/en-us/graph/api/resources/customclaimspolicy)
+- Using [Claims Mapping Policy](https://learn.microsoft.com/en-us/graph/api/resources/claimsmappingpolicy)
 
-In the following examples, you create, update, and replace policies for service principals. Custom claims policies are always linked to [service principal](/en-us/graph/api/resources/serviceprincipal) objects. Be sure that you've configured your Enterprise Application as part of the prerequisites before creating a Custom Claims policy for the application/service principal.
+In the following examples, you create, update, and replace policies for service principals. Custom claims policies are always linked to [service principal](https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal) objects. Be sure that you've configured your Enterprise Application as part of the prerequisites before creating a Custom Claims policy for the application/service principal.
 
-Open Microsoft Graph Explorer in your browser sign in to Microsoft Graph Explorer as at least an [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator), choose one of the following scenarios.
+Open Microsoft Graph Explorer in your browser sign in to Microsoft Graph Explorer as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator), choose one of the following scenarios.
 
 - Omit the basic claims from tokens
 - Include the EmployeeID and TenantCountry as claims in tokens
 - Use a claims transformation in tokens
 
-After creating a Custom Claims policy, you should configure your application to acknowledge that the tokens contain the customized claims. For more information, refer to [Security considerations](jwt-claims-customization#security-considerations).
+After creating a Custom Claims policy, you should configure your application to acknowledge that the tokens contain the customized claims. For more information, refer to [Security considerations](jwt-claims-customization.md#security-considerations).
 
 ### Omit the basic claims from tokens
 
-In this example, you create a custom claims policy that removes the [basic claim set](reference-claims-customization#claim-sets) from tokens issued to the linked service principal.
+In this example, you create a custom claims policy that removes the [basic claim set](reference-claims-customization.md#claim-sets) from tokens issued to the linked service principal.
 
-1. In Microsoft Graph Explorer, identify the application you want to configure the custom claims policy for using the [service principal API](/en-us/graph/api/resources/serviceprincipal).
+1. In Microsoft Graph Explorer, identify the application you want to configure the custom claims policy for using the [service principal API](https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal).
 2. Create the Custom Claims policy by running the following API. This policy, linked to a service principal, omits the basic claims from the tokens.
 
     ```http
@@ -108,7 +108,7 @@ In this example, you create a custom claims policy that removes the [basic claim
 
 In this example, you create a customization to the claims that adds the `EmployeeID` and `TenantCountry` to tokens. In this example, we also include the basic claims set in the tokens.
 
-1. In Microsoft Graph Explorer, identify the application you want to configure the custom claims policy for using the [service principal API](/en-us/graph/api/resources/serviceprincipal).
+1. In Microsoft Graph Explorer, identify the application you want to configure the custom claims policy for using the [service principal API](https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal).
 2. Create the Custom Claims policy by running the following API. This policy, linked to a service principal, adds the EmployeeID and TenantCountry claims to tokens.
 
     ```http
@@ -190,7 +190,7 @@ In this example, you create a customization to the claims that adds the `Employe
 
 In this example, you update a policy to emit a custom claim "JoinedData" to JWTs issued to linked service principals. This claim contains a value created by joining the data stored in the extensionattribute1 attribute on the user object with "-ext".
 
-1. In Microsoft Graph Explorer, identify the application you want to configure the custom claims policy for using the [service principal API](/en-us/graph/api/resources/serviceprincipal).
+1. In Microsoft Graph Explorer, identify the application you want to configure the custom claims policy for using the [service principal API](https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal).
 2. Create the custom claims policy by running the following API. This policy emits a custom claim `JoinedData` to tokens.
 
     ```http

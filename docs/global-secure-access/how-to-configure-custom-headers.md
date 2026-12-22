@@ -39,7 +39,7 @@ Custom headers in Global Secure Access (GSA) lets you add custom HTTP headers to
 
 Note
 
-Custom headers are available only with Web Filtering (v2) policies. For more information, see [Web filtering in Global Secure Access (V2)](concept-web-filtering).
+Custom headers are available only with Web Filtering (v2) policies. For more information, see [Web filtering in Global Secure Access (V2)](concept-web-filtering.md).
 
 The most common use case is tenant restrictions for software as a service (SaaS) applications. Some popular SaaS services understand specific HTTP headers that identifies your organization's approved tenant or workspace in that service. When you add the HTTP header understood by the SaaS provider, the SaaS application allows access to your approved tenant and blocks access to consumer tenants or tenants from other organizations. You can also use header modification to add any custom header that a destination service expects, such as an identifier or policy tag.
 
@@ -51,9 +51,9 @@ Because Global Secure Access adds the headers at the service layer, users can't 
 
 ## Prerequisites
 
-- The account that you use to configure web filtering policies has an active [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference) role assignment.
-- Your organization has [Microsoft Entra Internet Access](concept-internet-access) onboarded, with internet traffic forwarding enabled.
-- The [Global Secure Access client](how-to-install-windows-client) is installed on end user devices, or traffic is routed through a remote network or GSA explicit forward proxy.
+- The account that you use to configure web filtering policies has an active [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference) role assignment.
+- Your organization has [Microsoft Entra Internet Access](concept-internet-access.md) onboarded, with internet traffic forwarding enabled.
+- The [Global Secure Access client](how-to-install-windows-client.md) is installed on end user devices, or traffic is routed through a remote network or GSA explicit forward proxy.
 - TLS inspection is configured and devices that you use for testing this feature trust the TLS root certificate
 - You have the tenant or workspace identifier values that each destination service requires for its header. For more information, see Common services and headers.
 
@@ -68,7 +68,7 @@ TLS inspection is required for all destinations that need custom headers and tha
 3. Review the TLSi policies and rules. If you have already defined TLSi policies that apply to your users and cover TLS inspection for destinations to which you plan to add custom headers, no further action is necessary and you can proceed to the next section (create a web filtering policy).
 4. To create a rule for custom headers inside an existing TLSi policy, click on **+ Add rule** button on the TLSi policy rules screen and add fully qualified domain names (FQDNs) of destination services that need custom headers. Ensure that the **Rules action** is set to **Inspect**.
 
-    ![Screenshot that shows the TLS inspection rules for specific destinations.](media/how-to-configure-custom-headers/custom-headers-configure-interception.png)
+    ![Screenshot that shows the TLS inspection rules for specific destinations.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-custom-headers/custom-headers-configure-interception.png)
 
 ## Create a web filtering policy
 
@@ -90,7 +90,7 @@ After you create the policy, add rules that add HTTP headers to specific destina
 6. In the **Custom headers** pane, select **Add custom headers**. Enter the **Header name** and **Header value** that the destination service requires, such as a header name of `ChatGPT-Allowed-Workspace-Id` and your workspace ID as the value. To add more headers, select **Add header**. Select **Save**.
 7. Select **Create rule**.
 
-    ![Screenshot that shows the custom header rule.](media/how-to-configure-custom-headers/add-custom-headers-rule.png)
+    ![Screenshot that shows the custom header rule.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-custom-headers/add-custom-headers-rule.png)
 8. For each distinct service that requires different headers to be added, create a separate web content filtering policy rule.
 
 ## Link the policy to a security profile
@@ -127,7 +127,7 @@ Custom headers works with any service that supports header-based tenant restrict
 
 Important
 
-To restrict access to Microsoft Entra tenants, use [universal tenant restrictions](how-to-universal-tenant-restrictions) instead of custom headers.
+To restrict access to Microsoft Entra tenants, use [universal tenant restrictions](how-to-universal-tenant-restrictions.md) instead of custom headers.
 
 ## Custom headers in traffic logs
 

@@ -33,23 +33,23 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Risk detection types and levels - Microsoft Entra ID Protection
 
-Microsoft Entra ID Protection provides organizations with information about suspicious activity in their tenant and allows you to respond quickly to prevent further risk occurring. Risk detections are a powerful resource that can include any suspicious or anomalous activity related to user accounts and service principals in the directory. ID Protection risk detections can be linked to an individual user or sign-in event and contribute to the overall user risk score found in the [Risky users report](concept-risk-reports).
+Microsoft Entra ID Protection provides organizations with information about suspicious activity in their tenant and allows you to respond quickly to prevent further risk occurring. Risk detections are a powerful resource that can include any suspicious or anomalous activity related to user accounts and service principals in the directory. ID Protection risk detections can be linked to an individual user or sign-in event and contribute to the overall user risk score found in the [Risky users report](concept-risk-reports.md).
 
 User risk detections might flag a legitimate user account as at risk, when a potential threat actor gains access to an account by compromising their credentials or when anomalous user activity is detected. Sign-in risk detections represent the probability that a given authentication request isn't the authorized owner of the account. Having the ability to identify risk at the user and sign-in level is critical for customers to be empowered to secure their tenant.
 
 Note
 
-For the full list of risk detections, how they're calculated, and their license requirements, see [**Risk detection and event types**](concept-identity-protection-risks).
+For the full list of risk detections, how they're calculated, and their license requirements, see [**Risk detection and event types**](concept-identity-protection-risks.md).
 
 ## Risk levels
 
 ID Protection categorizes risk into three tiers: low, medium, and high. Risk levels are calculated by our machine learning algorithms and represent how confident Microsoft is that one or more of the user's credentials are known by an unauthorized entity.
 
-Detections can fire at more than one risk level, depending on the confidence level. For example, [Unfamiliar sign-in properties](concept-identity-protection-risks#unfamiliar-sign-in-properties) might fire at high, medium, or low based on the level of familiarity with the sign-in properties. Other detections, like [Leaked Credentials](concept-identity-protection-risks#leaked-credentials) and [Verified Threat Actor IP](concept-identity-protection-risks#verified-threat-actor-ip) are always delivered as high risk because we found proof of the leaked credential or the threat actor.
+Detections can fire at more than one risk level, depending on the confidence level. For example, [Unfamiliar sign-in properties](concept-identity-protection-risks.md#unfamiliar-sign-in-properties) might fire at high, medium, or low based on the level of familiarity with the sign-in properties. Other detections, like [Leaked Credentials](concept-identity-protection-risks.md#leaked-credentials) and [Verified Threat Actor IP](concept-identity-protection-risks.md#verified-threat-actor-ip) are always delivered as high risk because we found proof of the leaked credential or the threat actor.
 
-Risk level is important when deciding which detections to [prioritize, investigate, and remediate](howto-identity-protection-investigate-risk#investigation-and-risk-remediation-framework). The risk level helps you prioritize your investigation and remediation efforts.
+Risk level is important when deciding which detections to [prioritize, investigate, and remediate](howto-identity-protection-investigate-risk.md#investigation-and-risk-remediation-framework). The risk level helps you prioritize your investigation and remediation efforts.
 
-Risk levels also play a key role in [configuring risk-based Conditional Access policies](howto-identity-protection-configure-risk-policies#choosing-acceptable-risk-levels), as each policy can be set to trigger for low, medium, high, or no risk detected. Based on the risk tolerance of your organization, you can create Conditional Access policies that require MFA or password reset when ID Protection detects a certain risk level for one of your users. These policies can guide the user to self-remediate to resolve the risk.
+Risk levels also play a key role in [configuring risk-based Conditional Access policies](howto-identity-protection-configure-risk-policies.md#choosing-acceptable-risk-levels), as each policy can be set to trigger for low, medium, high, or no risk detected. Based on the risk tolerance of your organization, you can create Conditional Access policies that require MFA or password reset when ID Protection detects a certain risk level for one of your users. These policies can guide the user to self-remediate to resolve the risk.
 
 Important
 
@@ -79,7 +79,7 @@ Note
 Our system might determine that the risk event that contributed to the user risk score was either:
 
 - A false positive, or
-- The user risk was [remediated by policy](howto-identity-protection-remediate-unblock) (by either completing multifactor authentication or a secure password change).
+- The user risk was [remediated by policy](howto-identity-protection-remediate-unblock.md) (by either completing multifactor authentication or a secure password change).
 
 Our system dismisses the risk state and sets the risk detail to **AI confirmed sign-in safe**, so the risk state no longer contributes to the user's overall risk.
 
@@ -91,16 +91,16 @@ These fields are essential for real-time monitoring, threat response, and mainta
 
 ### Locations
 
-Location in risk detections is determined using IP address lookup. Sign-ins from trusted [named locations](../identity/conditional-access/concept-assignment-network#trusted-locations) improve the accuracy of Microsoft Entra ID Protection's risk calculation, lowering a user's sign-in risk when they authenticate from a location marked as trusted.
+Location in risk detections is determined using IP address lookup. Sign-ins from trusted [named locations](../identity/conditional-access/concept-assignment-network.md#trusted-locations) improve the accuracy of Microsoft Entra ID Protection's risk calculation, lowering a user's sign-in risk when they authenticate from a location marked as trusted.
 
 Note
 
-Looking for the **Risk detections mapped to riskEventType** table? It moved to the new [**Risk detection and event types**](concept-identity-protection-risks) article.
+Looking for the **Risk detections mapped to riskEventType** table? It moved to the new [**Risk detection and event types**](concept-identity-protection-risks.md) article.
 
 ## Agent detections
 
-The **Risk detections** report includes a dedicated tab for **Agent detections** that displays risk detections specifically for autonomous AI agents using [Microsoft Entra Agent ID](../agent-id/identity-professional/what-is-microsoft-entra-agent-id). These detections help identify suspicious activities associated with agents, allowing administrators to monitor and respond to potential threats effectively. For a list of the risk detections associated with agents, see [ID Protection for agents](concept-risky-agents#activities-contributing-to-risk).
+The **Risk detections** report includes a dedicated tab for **Agent detections** that displays risk detections specifically for autonomous AI agents using [Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/identity-professional/what-is-microsoft-entra-agent-id). These detections help identify suspicious activities associated with agents, allowing administrators to monitor and respond to potential threats effectively. For a list of the risk detections associated with agents, see [ID Protection for agents](concept-risky-agents.md#activities-contributing-to-risk).
 
-[![Screenshot showing the Agent detections column on the risk detections report.](media/concept-risk-detection-types/risk-detections-report.png)](media/concept-risk-detection-types/risk-detections-report.png#lightbox)
+[![Screenshot showing the Agent detections column on the risk detections report.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-risk-detection-types/risk-detections-report.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-risk-detection-types/risk-detections-report.png#lightbox)
 
 In agent on-behalf-of flows, where an agent acts using a user's delegated permissions, risky activity is attributed to the **user** rather than the agent. This approach targets remediation at the compromised user session without disrupting the agent for other users. Risk detections in this table apply specifically to autonomous agent activity.

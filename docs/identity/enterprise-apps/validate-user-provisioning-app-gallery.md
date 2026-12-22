@@ -44,16 +44,16 @@ After you finish, you have a Logic App run ID that represents a passing validati
 
 ## Prerequisites
 
-- A SCIM endpoint that meets the [user provisioning requirements for Microsoft Entra App Gallery](app-gallery-user-provisioning-requirements). If you're still building your endpoint, see [Develop and plan provisioning for a SCIM endpoint](../app-provisioning/use-scim-to-provision-users-and-groups).
-- A Microsoft Entra tenant. To create one, see [Create a new tenant](../../identity-platform/quickstart-create-new-tenant).
+- A SCIM endpoint that meets the [user provisioning requirements for Microsoft Entra App Gallery](app-gallery-user-provisioning-requirements.md). If you're still building your endpoint, see [Develop and plan provisioning for a SCIM endpoint](../app-provisioning/use-scim-to-provision-users-and-groups.md).
+- A Microsoft Entra tenant. To create one, see [Create a new tenant](../../identity-platform/quickstart-create-new-tenant.md).
 - At least the **Application Administrator** role in that tenant.
-- A [Microsoft Entra ID P1 license](../../fundamentals/licensing) if your application supports group provisioning only. A trial license works, and Microsoft Entra ID P1 is included with Microsoft 365 E3 and E5.
-- An Azure subscription in the same tenant, with at least the [Logic App Contributor](/en-us/azure/logic-apps/logic-apps-securing-a-logic-app?tabs=azure-portal) role. The template uses the [Standard hosting model](/en-us/azure/logic-apps/single-tenant-overview-compare), so expect a small cost, typically less than 10 USD per month on a pay-as-you-go subscription.
+- A [Microsoft Entra ID P1 license](../../fundamentals/licensing.md) if your application supports group provisioning only. A trial license works, and Microsoft Entra ID P1 is included with Microsoft 365 E3 and E5.
+- An Azure subscription in the same tenant, with at least the [Logic App Contributor](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-securing-a-logic-app?tabs=azure-portal) role. The template uses the [Standard hosting model](https://learn.microsoft.com/en-us/azure/logic-apps/single-tenant-overview-compare), so expect a small cost, typically less than 10 USD per month on a pay-as-you-go subscription.
 - A bearer token for your SCIM endpoint that stays valid for at least 24 hours. A validation run takes 60–90 minutes, so short-lived tokens cause tests to fail partway through.
 
 Note
 
-A long-lived bearer token is acceptable for validation only. To publish a provisioning integration to the gallery, your application must support the OAuth 2.0 client credentials grant or workload identity federation. For details, see [SCIM authentication requirements](app-gallery-user-provisioning-requirements#scim-authentication-requirements).
+A long-lived bearer token is acceptable for validation only. To publish a provisioning integration to the gallery, your application must support the OAuth 2.0 client credentials grant or workload identity federation. For details, see [SCIM authentication requirements](app-gallery-user-provisioning-requirements.md#scim-authentication-requirements).
 
 ## Choose a validation method
 
@@ -66,7 +66,7 @@ Both methods produce the same result: a Logic App run that you submit to Microso
 | **Skills needed** | Familiarity with an AI chat tool | Azure portal, Microsoft Entra admin center, PowerShell or Azure CLI |
 | **Best for** | Faster setup, and automatic retries after fixable failures | Full control over every step |
 
-To set up the Logic App yourself, see [Set up the validation Logic App in the Azure portal](validate-user-provisioning-logic-app).
+To set up the Logic App yourself, see [Set up the validation Logic App in the Azure portal](validate-user-provisioning-logic-app.md).
 
 ## Validate by using the SCIM onboarding agent
 
@@ -172,7 +172,7 @@ All applicable tests must pass before you submit. These exceptions don't block o
 
 Because of these exceptions, `overallResult` can read `Failed` even when your integration is ready to submit. Check the individual test results rather than relying on the overall value.
 
-If a test fails for a reason not listed here, see [Troubleshoot user provisioning validation](troubleshoot-user-provisioning-validation).
+If a test fails for a reason not listed here, see [Troubleshoot user provisioning validation](troubleshoot-user-provisioning-validation.md).
 
 ## Find your Logic App run ID
 
@@ -182,13 +182,13 @@ You submit the run ID of a run in which all applicable tests passed.
 2. Search for **Logic apps**, and then select the Logic App used for validation.
 3. Select **Workflows** &gt; **Orchestrator\_Workflow**.
 
-    [![Screenshot of the Logic App Workflows pane with Orchestrator_Workflow selected.](media/validate-user-provisioning-app-gallery/orchestrator-workflow.png)](media/validate-user-provisioning-app-gallery/orchestrator-workflow.png#lightbox)
+    [![Screenshot of the Logic App Workflows pane with Orchestrator_Workflow selected.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-user-provisioning-app-gallery/orchestrator-workflow.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-user-provisioning-app-gallery/orchestrator-workflow.png#lightbox)
 4. Select **Run history**, find your most recent run with a status of **Succeeded**, and then select the copy icon in the **Identifier** column.
 
-    [![Screenshot of Orchestrator_Workflow run history with the copy icon highlighted next to a succeeded run identifier.](media/validate-user-provisioning-app-gallery/run-history-identifier.png)](media/validate-user-provisioning-app-gallery/run-history-identifier.png#lightbox)
+    [![Screenshot of Orchestrator_Workflow run history with the copy icon highlighted next to a succeeded run identifier.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-user-provisioning-app-gallery/run-history-identifier.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-user-provisioning-app-gallery/run-history-identifier.png#lightbox)
 5. To confirm the run passed, select the identifier link and scroll to the `Final_TestResults` stage in the designer view. A stage that completed without errors means the run passed all validation tests.
 
-    [![Screenshot of the Orchestrator_Workflow designer view showing the Final TestResults stage completed successfully.](media/validate-user-provisioning-app-gallery/final-test-results-stage.png)](media/validate-user-provisioning-app-gallery/final-test-results-stage.png#lightbox)
+    [![Screenshot of the Orchestrator_Workflow designer view showing the Final TestResults stage completed successfully.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-user-provisioning-app-gallery/final-test-results-stage.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-user-provisioning-app-gallery/final-test-results-stage.png#lightbox)
 
 ## Submit your validation results
 
@@ -198,14 +198,14 @@ Submitting makes your results available to Microsoft and links them to your gall
 2. Browse to **Enterprise applications** &gt; **All applications**, and then select the application you validated. The agent creates this application for you, or you created it in the Microsoft Entra admin center.
 3. Select **Provisioning** &gt; **Submit validation results**, and then select **Submit validation results**.
 
-    [![Screenshot of the Submit validation results pane with the Submit validation results command highlighted.](media/validate-user-provisioning-app-gallery/submit-validation-results-blade.png)](media/validate-user-provisioning-app-gallery/submit-validation-results-blade.png#lightbox)
-4. On the **Validation results** tab, enter your Submission ID. This ID maps your validation results to your gallery submission. To find it, see [Publish your app to Microsoft Entra App Gallery](publish-app-gallery).
+    [![Screenshot of the Submit validation results pane with the Submit validation results command highlighted.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-user-provisioning-app-gallery/submit-validation-results-blade.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-user-provisioning-app-gallery/submit-validation-results-blade.png#lightbox)
+4. On the **Validation results** tab, enter your Submission ID. This ID maps your validation results to your gallery submission. To find it, see [Publish your app to Microsoft Entra App Gallery](publish-app-gallery.md).
 
-    [![Screenshot of the Validation results tab showing the Submission ID field and the Run a Logic App section.](media/validate-user-provisioning-app-gallery/validation-results-tab.png)](media/validate-user-provisioning-app-gallery/validation-results-tab.png#lightbox)
+    [![Screenshot of the Validation results tab showing the Submission ID field and the Run a Logic App section.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-user-provisioning-app-gallery/validation-results-tab.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-user-provisioning-app-gallery/validation-results-tab.png#lightbox)
 5. Under **Run a Logic App**, select **Yes**, and then enter the subscription, resource group, and name of the Logic App you used.
 6. Enter the run ID you copied, and then select **Validate**.
 
-    [![Screenshot of the Submit Logic App details form showing subscription, resource group, Logic App, and Run ID fields.](media/validate-user-provisioning-app-gallery/submit-logic-app-details.png)](media/validate-user-provisioning-app-gallery/submit-logic-app-details.png#lightbox)
+    [![Screenshot of the Submit Logic App details form showing subscription, resource group, Logic App, and Run ID fields.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-user-provisioning-app-gallery/submit-logic-app-details.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/validate-user-provisioning-app-gallery/submit-logic-app-details.png#lightbox)
 7. On the **Preview** tab, review the application details extracted from your results, including attribute mappings and job settings. You can't edit the form after you submit it.
 8. On the **Attestations** tab, answer **Yes** to every requirement. These attestations cover security requirements that the Logic App can't check programmatically, so you can't continue until you confirm all of them.
 9. On the **Review + submit** tab, select **Submit**.

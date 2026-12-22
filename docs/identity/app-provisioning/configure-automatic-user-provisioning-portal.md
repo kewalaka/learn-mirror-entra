@@ -36,23 +36,23 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # User provisioning management for enterprise apps in Microsoft Entra ID - Microsoft Entra ID
 
-This article describes the general steps for managing automatic user account provisioning and deprovisioning for applications that support it. *User account provisioning* is the act of creating, updating, and/or disabling user account records in an application’s local user profile store. Most cloud and SaaS applications, as well many on-premises applications store the role and permissions in the application's own local user profile store. The presence of such a user record in the application's local store is *required* for single sign-on and access to work. To learn more about automatic user account provisioning, see [Automate User Provisioning and Deprovisioning to SaaS Applications with Microsoft Entra ID](user-provisioning).
+This article describes the general steps for managing automatic user account provisioning and deprovisioning for applications that support it. *User account provisioning* is the act of creating, updating, and/or disabling user account records in an application’s local user profile store. Most cloud and SaaS applications, as well many on-premises applications store the role and permissions in the application's own local user profile store. The presence of such a user record in the application's local store is *required* for single sign-on and access to work. To learn more about automatic user account provisioning, see [Automate User Provisioning and Deprovisioning to SaaS Applications with Microsoft Entra ID](user-provisioning.md).
 
 Important
 
-Microsoft Entra ID has a gallery that contains thousands of pre-integrated applications that are enabled for automatic provisioning with Microsoft Entra ID. You should start by finding the provisioning setup tutorial specific to your application in the [List of tutorials on how to integrate SaaS apps with Microsoft Entra ID](../saas-apps/tutorial-list). You'll likely find step-by-step guidance for configuring both the app and Microsoft Entra ID to create the provisioning connection.
+Microsoft Entra ID has a gallery that contains thousands of pre-integrated applications that are enabled for automatic provisioning with Microsoft Entra ID. You should start by finding the provisioning setup tutorial specific to your application in the [List of tutorials on how to integrate SaaS apps with Microsoft Entra ID](../saas-apps/tutorial-list.md). You'll likely find step-by-step guidance for configuring both the app and Microsoft Entra ID to create the provisioning connection.
 
 ## Finding your apps in the portal
 
 Use the Microsoft Entra admin center to view and manage all applications that are configured for single sign-on in a directory. Enterprise apps are apps that are deployed and used within your organization. Follow these steps to view and manage your enterprise applications:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. A list of all configured apps is shown, including apps that were added from the gallery.
 4. Select any app to load its resource pane, where you can view reports and manage app settings.
 5. Select **Provisioning** to manage user account provisioning settings for the selected app.
 
-    ![Provisioning screen to manage user account provisioning settings](media/configure-automatic-user-provisioning-portal/enterprise-apps-provisioning.png)
+    ![Provisioning screen to manage user account provisioning settings](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/configure-automatic-user-provisioning-portal/enterprise-apps-provisioning.png)
 
 ## Provisioning modes
 
@@ -71,7 +71,7 @@ Select the **Automatic** option to specify settings for admin credentials, mappi
 
 ### Admin Credentials
 
-Expand **Admin Credentials** to enter the credentials required for Microsoft Entra ID to connect to the application's user management API. The input required varies depending on the application. To learn about the credential types and requirements for specific applications, see the [configuration tutorial for that specific application](user-provisioning).
+Expand **Admin Credentials** to enter the credentials required for Microsoft Entra ID to connect to the application's user management API. The input required varies depending on the application. To learn about the credential types and requirements for specific applications, see the [configuration tutorial for that specific application](user-provisioning.md).
 
 Select **Test Connection** to test the credentials by having Microsoft Entra ID attempt to connect to the app's provisioning app using the supplied credentials.
 
@@ -84,7 +84,7 @@ There's a preconfigured set of mappings between Microsoft Entra user objects and
 Supported customizations include:
 
 - Enabling and disabling mappings for specific objects, such as the Microsoft Entra user object to the SaaS app's user object.
-- Editing the attributes that flow from the Microsoft Entra user object to the app's user object. For more information on attribute mapping, see [Understanding attribute mapping types](customize-application-attributes#understanding-attribute-mapping-types).
+- Editing the attributes that flow from the Microsoft Entra user object to the app's user object. For more information on attribute mapping, see [Understanding attribute mapping types](customize-application-attributes.md#understanding-attribute-mapping-types).
 - Filtering the provisioning actions that Microsoft Entra ID runs on the targeted application. Instead of having Microsoft Entra ID fully synchronize objects, you can limit the actions run.
 
     For example, only select **Update** and Microsoft Entra-only updates existing user accounts in an application but doesn't create new ones. Only select **Create** and Azure only creates new user accounts but doesn't update existing ones. This feature lets admins create different mappings for account creation and update workflows.
@@ -102,4 +102,4 @@ Change the **Provisioning Status** to **Off** to pause the provisioning service.
 
 Tip
 
-For applications that already have existing users, use [Account Discovery](how-to-account-discovery) to identify and categorize existing accounts before you enable provisioning. This helps you verify your matching attribute configuration and avoid creating duplicate accounts.
+For applications that already have existing users, use [Account Discovery](how-to-account-discovery.md) to identify and categorize existing accounts before you enable provisioning. This helps you verify your matching attribute configuration and avoid creating duplicate accounts.

@@ -64,12 +64,12 @@ For a cloud agent, the sidecar supports two token acquisition patterns:
 - **App-only Agent ID:** The agent requests a token without an inbound user token.
 - **Agent acting for a signed-in user:** The agent forwards the inbound user token and the sidecar performs OBO.
 
-If you're building a platform that hosts separate agents for teams or customers, or your scenario needs an agent's dedicated user account, follow the [agent fleet tutorial](sidecar-fleet-provision-agent-identities).
+If you're building a platform that hosts separate agents for teams or customers, or your scenario needs an agent's dedicated user account, follow the [agent fleet tutorial](sidecar-fleet-provision-agent-identities.md).
 
 The following diagram shows an agent and sidecar running in the same private environment. The agent requests an authorization header from the sidecar, which gets an access token from Microsoft Entra.
 
-[![Diagram that shows an agent requesting an authorization header from a sidecar, which obtains an access token from Microsoft Entra ID.](media/configure-third-party-agents/sidecar-pattern-architecture.png)](media/configure-third-party-agents/sidecar-pattern-architecture.png#lightbox)
+[![Diagram that shows an agent requesting an authorization header from a sidecar, which obtains an access token from Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/agent-id/media/configure-third-party-agents/sidecar-pattern-architecture.png)](https://learn.microsoft.com/en-us/entra/agent-id/media/configure-third-party-agents/sidecar-pattern-architecture.png#lightbox)
 
 ## Security boundary
 
-Run the sidecar in the same network namespace as the agent, such as the same pod or container app. Production builds restrict callers to loopback; separate containers on a private bridge aren't sufficient. For Docker Compose, follow the [shared-network configuration](microsoft-entra-sdk-for-agent-identities#add-the-sidecar-container). Only trusted agent code should be able to call it. Use a managed identity and federated identity credential for hosted deployments. Use client secrets only for local development.
+Run the sidecar in the same network namespace as the agent, such as the same pod or container app. Production builds restrict callers to loopback; separate containers on a private bridge aren't sufficient. For Docker Compose, follow the [shared-network configuration](microsoft-entra-sdk-for-agent-identities.md#add-the-sidecar-container). Only trusted agent code should be able to call it. Use a managed identity and federated identity credential for hosted deployments. Use client secrets only for local development.

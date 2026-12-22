@@ -44,27 +44,27 @@ Identity verification profiles control which users can participate in these flow
 
 During preview, identity verification profiles and their integrated journeys are available only in the Microsoft public cloud, not in national or sovereign clouds.
 
-The integrated onboarding, recovery, and access-verification journeys don't support invited or external guest users, including B2B collaboration guests, or users who authenticate through federation. Review [high assurance user eligibility](../../verified-id/high-assurance#user-eligibility) before choosing users for a profile. Group assignment doesn't override these restrictions.
+The integrated onboarding, recovery, and access-verification journeys don't support invited or external guest users, including B2B collaboration guests, or users who authenticate through federation. Review [high assurance user eligibility](../../verified-id/high-assurance.md#user-eligibility) before choosing users for a profile. Group assignment doesn't override these restrictions.
 
 To view users' identity verification status and history, enable tenant-wide **Collect identity verification history** in the authentication methods policy under **Authentication methods** &gt; **Verified ID** &gt; **Configure** &gt; **Data collection**.
 
-[![Screenshot of the Verified ID Configure tab with Collect identity verification history enabled under Data collection.](media/concept-authentication-verified-id/collect-identity-verification-history.png)](media/concept-authentication-verified-id/collect-identity-verification-history.png#lightbox)
+[![Screenshot of the Verified ID Configure tab with Collect identity verification history enabled under Data collection.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-verified-id/collect-identity-verification-history.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-verified-id/collect-identity-verification-history.png#lightbox)
 
 Note
 
 Creating an identity verification profile automatically enables **Collect identity verification history** across your tenant. You don't need to enable collection separately when you create a profile.
 
-Identity verification history collection becomes available when the setting is enabled. For the user-level views, see [Identity verification status and history](concept-authentication-methods-manage#identity-verification-status-and-history).
+Identity verification history collection becomes available when the setting is enabled. For the user-level views, see [Identity verification status and history](concept-authentication-methods-manage.md#identity-verification-status-and-history).
 
-To view a user's identity verification status and history, use at least the [Security Reader](../role-based-access-control/permissions-reference#security-reader) role.
+To view a user's identity verification status and history, use at least the [Security Reader](../role-based-access-control/permissions-reference.md#security-reader) role.
 
 Before creating a profile:
 
 - Identify whether you need recovery, onboarding, or verification for access.
-- For recovery, complete the Verified ID, Face Check, provider subscription, and account-matching preparation in [Enable and test account recovery](how-to-account-recovery-enable).
+- For recovery, complete the Verified ID, Face Check, provider subscription, and account-matching preparation in [Enable and test account recovery](how-to-account-recovery-enable.md).
 - Identify the users to include in your evaluation.
-- Confirm that your tenant has access to shared profiles and that you have at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) role to manage them.
-- Microsoft Entra ID P1 or an eligible higher license for identity verification profiles. Review the [identity verification licensing requirements](../../fundamentals/licensing#identity-verification) for your scenario.
+- Confirm that your tenant has access to shared profiles and that you have at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) role to manage them.
+- Microsoft Entra ID P1 or an eligible higher license for identity verification profiles. Review the [identity verification licensing requirements](../../fundamentals/licensing.md#identity-verification) for your scenario.
 
 ## Identity verification profiles
 
@@ -120,7 +120,7 @@ Important
 
 Exclusions apply globally across all identity verification profiles, not just the profile you're creating or editing. Groups excluded here are also reflected in the Verified ID authentication methods policy's **Exclude** settings. Don't use **Exclude** to remove a group from only one profile; use that profile's **Include** assignments to define its scope.
 
-These profile exclusions are separate from the [Conditional Access onboarding and recovery exclusion](../conditional-access/policy-require-identity-verification#enable-the-global-onboarding-and-recovery-exclusion-preview).
+These profile exclusions are separate from the [Conditional Access onboarding and recovery exclusion](../conditional-access/policy-require-identity-verification.md#enable-the-global-onboarding-and-recovery-exclusion-preview).
 
 Use multiple profiles for different user populations, verification providers, or pilot groups. When a user belongs to groups that match multiple profiles, the system evaluates profiles in priority order and applies the first matching profile.
 
@@ -134,7 +134,7 @@ Review whether to enable self-service issuance, the approved user scope, and the
 
 Profile creation is separate from enabling the tenant's Account recovery policy and choosing actions after recovery. Configure those settings under **Account recovery**, not in the shared profiles blade. Temporary Access Pass (TAP) issuance is on by default. TAP-free registration and stale-credential cleanup are preview choices.
 
-For account recovery setup, see [Enable and configure account recovery](how-to-account-recovery-enable). Creating a profile alone doesn't establish that the TAP-free path is supported for your users.
+For account recovery setup, see [Enable and configure account recovery](how-to-account-recovery-enable.md). Creating a profile alone doesn't establish that the TAP-free path is supported for your users.
 
 ### Test and manage the profile
 
@@ -147,7 +147,7 @@ Validate the profile before expanding your deployment:
 - Confirm that the intended profile appears with the expected purpose and verification method.
 - Test with a user in the intended scope and confirm that the expected provider handles verification.
 - For recovery, test account matching and confirm that evaluation doesn't restore account access.
-- Check that an out-of-scope user doesn't receive the intended recovery offer, using the eligibility guidance in [the recovery user article](how-to-account-recovery-for-users).
+- Check that an out-of-scope user doesn't receive the intended recovery offer, using the eligibility guidance in [the recovery user article](how-to-account-recovery-for-users.md).
 - Review the Conditional Access scope for your scenario with the policy owner.
 - Before enabling the profile for production users, set **Profile mode** to **Production** and test the complete journey for the selected **Profile purpose**.
 
@@ -163,7 +163,7 @@ The message doesn't necessarily mean that the tenant has no profiles. Check whet
 - Review the user's group assignments and applicable exclusions in the profile and Verified ID authentication method policy.
 - Confirm that Verified ID is enabled for the intended users and review the saved profile configuration.
 
-After correcting the configuration, test the affected journey again with the user. The [global Conditional Access exclusion](../conditional-access/policy-require-identity-verification#enable-the-global-onboarding-and-recovery-exclusion-preview) doesn't supply a missing profile and isn't a workaround for this error.
+After correcting the configuration, test the affected journey again with the user. The [global Conditional Access exclusion](../conditional-access/policy-require-identity-verification.md#enable-the-global-onboarding-and-recovery-exclusion-preview) doesn't supply a missing profile and isn't a workaround for this error.
 
 If you're an end user, contact your organization's support team with the error code, request ID, correlation ID, and timestamp from **Troubleshooting details**. Don't send identity documents, biometric images, or Temporary Access Pass values. Administrators can use those diagnostic details when escalating an unresolved error.
 
@@ -173,7 +173,7 @@ A profile supplies identity verification. Each scenario also needs its own confi
 
 ### Account recovery
 
-Account recovery helps users who lose all registered authentication methods regain access through identity verification. For scenario setup, see [Enable and configure account recovery in Microsoft Entra ID](how-to-account-recovery-enable).
+Account recovery helps users who lose all registered authentication methods regain access through identity verification. For scenario setup, see [Enable and configure account recovery in Microsoft Entra ID](how-to-account-recovery-enable.md).
 
 Note
 
@@ -183,24 +183,24 @@ Identity verification providers are external services available through the Micr
 
 | Scenario | Purpose | Where to start |
 | --- | --- | --- |
-| Integrated onboarding | Complete required identity verification before access and passkey bootstrap, with Lifecycle Workflows orchestration. | [Onboard users with identity verification](../../id-governance/how-to-onboard-users-with-identity-verification). |
-| Verification for access | Require identity verification after initial authentication for a protected resource or action. | [High assurance overview](../../verified-id/high-assurance). |
+| Integrated onboarding | Complete required identity verification before access and passkey bootstrap, with Lifecycle Workflows orchestration. | [Onboard users with identity verification](../../id-governance/how-to-onboard-users-with-identity-verification.md). |
+| Verification for access | Require identity verification after initial authentication for a protected resource or action. | [High assurance overview](../../verified-id/high-assurance.md). |
 
 Important
 
-When you use this profile for identity verification during resource access, configure the associated Conditional Access policy's **Conditions** &gt; **Client apps** to select **Browser** and **Mobile apps and desktop clients**. The default configuration includes legacy client types that aren't supported for identity verification step-up and can cause the verification flow to fail. See [Configure a resource-access policy](../conditional-access/policy-require-identity-verification#configure-a-resource-access-policy).
+When you use this profile for identity verification during resource access, configure the associated Conditional Access policy's **Conditions** &gt; **Client apps** to select **Browser** and **Mobile apps and desktop clients**. The default configuration includes legacy client types that aren't supported for identity verification step-up and can cause the verification flow to fail. See [Configure a resource-access policy](../conditional-access/policy-require-identity-verification.md#configure-a-resource-access-policy).
 
-During preview, credential provenance is recorded only for passkey credentials. For more information, see [Passkey credential provenance](concept-authentication-passkeys-fido2#credential-provenance).
+During preview, credential provenance is recorded only for passkey credentials. For more information, see [Passkey credential provenance](concept-authentication-passkeys-fido2.md#credential-provenance).
 
 ## Profile properties
 
-For Microsoft Graph API properties and values, see [verifiedIdProfile resource type (beta)](/en-us/graph/api/resources/verifiedidprofile?view=graph-rest-beta&amp;preserve-view=true). API property names, including `state`, aren't the profile creation controls described in this article.
+For Microsoft Graph API properties and values, see [verifiedIdProfile resource type (beta)](https://learn.microsoft.com/en-us/graph/api/resources/verifiedidprofile?view=graph-rest-beta&preserve-view=true). API property names, including `state`, aren't the profile creation controls described in this article.
 
 ## Face Check
 
 Verified ID profiles include Face Check configuration to verify proof of presence during identity verification. Face Check compares the photo on the user's government-issued ID to a real-time biometric check, confirming the person presenting the credential is physically present.
 
-Face Check requires a [Face Check license](/en-us/entra/verified-id/using-facecheck), available through Entra Suite or as a standalone license.
+Face Check requires a [Face Check license](../../verified-id/using-facecheck.md), available through Entra Suite or as a standalone license.
 
 ## Common questions
 
@@ -214,4 +214,4 @@ Deleting a profile doesn't mean deleting a credential from a user's wallet or re
 
 ### Can administrators overwrite identity verification events and credential provenance?
 
-Administrators can overwrite identity verification events and credential provenance. These operations are separate from the user completing identity verification and from deleting a shared profile. See [Manage identity verification for a user](concept-authentication-methods-manage#manage-identity-verification-for-a-user) and the [identity verification licensing requirements](../../fundamentals/licensing#identity-verification).
+Administrators can overwrite identity verification events and credential provenance. These operations are separate from the user completing identity verification and from deleting a shared profile. See [Manage identity verification for a user](concept-authentication-methods-manage.md#manage-identity-verification-for-a-user) and the [identity verification licensing requirements](../../fundamentals/licensing.md#identity-verification).

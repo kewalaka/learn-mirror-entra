@@ -35,11 +35,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Passwordless sign-in with Authenticator - Microsoft Entra ID
 
-Authenticator is used to sign in to any Microsoft Entra account without using a password. Authenticator uses key-based authentication to enable a user credential that's tied to a device, where the device uses a PIN or biometric. [Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/hello-identity-verification) uses a similar technology.
+Authenticator is used to sign in to any Microsoft Entra account without using a password. Authenticator uses key-based authentication to enable a user credential that's tied to a device, where the device uses a PIN or biometric. [Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-identity-verification) uses a similar technology.
 
 Authentication technology can be used on any device platform, including mobile. Authenticator can run on either iOS or Android.
 
-![Screenshot that shows an example of a browser sign-in asking the user to approve the sign-in.](media/howto-authentication-passwordless-phone/phone-sign-in-microsoft-authenticator-app-next.png)
+![Screenshot that shows an example of a browser sign-in asking the user to approve the sign-in.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-authentication-passwordless-phone/phone-sign-in-microsoft-authenticator-app-next.png)
 
 Phone sign-in from Authenticator shows a message that asks the user to tap a number in the app. It doesn't ask for a username or password. To complete the sign-in process in the app, follow these steps:
 
@@ -67,13 +67,13 @@ To use passwordless authentication in Microsoft Entra ID, first enable the combi
 
 ## Enable passwordless phone sign-in authentication methods
 
-Microsoft Entra ID lets [Authentication Policy Administrators](../role-based-access-control/permissions-reference#authentication-policy-administrator) choose which authentication methods can be used to sign in. You can enable **Microsoft Authenticator** in the Authentication methods policy to manage both the traditional push MFA method and the passwordless authentication method.
+Microsoft Entra ID lets [Authentication Policy Administrators](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) choose which authentication methods can be used to sign in. You can enable **Microsoft Authenticator** in the Authentication methods policy to manage both the traditional push MFA method and the passwordless authentication method.
 
 After **Microsoft Authenticator** is enabled as an authentication method, users can go to [Security info](https://aka.ms/mysecurityinfo) to register Authenticator as a way to sign in. **Microsoft Authenticator** is listed as a method on **Security info**. For example, **Microsoft Authenticator-Passwordless** or **Microsoft Authenticator-MFA Push** appears, depending on what's enabled and registered.
 
 To enable the authentication method for passwordless phone sign-in, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt; **Policies**.
 
 Each group is enabled by default to use **Any** mode. **Any** mode allows group members to sign in with either a push notification or passwordless phone sign-in.
@@ -84,13 +84,13 @@ If you see an error when you try to save, it might be because of the number of u
 
 ## User registration
 
-Users register for the passwordless authentication method of Microsoft Entra ID. Users who already registered the Authenticator app for [MFA](concept-mfa-howitworks) can skip to the next section and enable phone sign-in.
+Users register for the passwordless authentication method of Microsoft Entra ID. Users who already registered the Authenticator app for [MFA](concept-mfa-howitworks.md) can skip to the next section and enable phone sign-in.
 
 ### Direct phone sign-in registration
 
 Users can register for passwordless phone sign-in directly within the Authenticator app without the need to first register Authenticator with their account, all while never accruing a password. Here's how:
 
-1. Acquire a [Temporary Access Pass](howto-authentication-temporary-access-pass) from your admin or organization.
+1. Acquire a [Temporary Access Pass](howto-authentication-temporary-access-pass.md) from your admin or organization.
 2. Download and install the Authenticator app on your mobile device.
 3. Open Authenticator and select **Add account**, and then select **Work or school account**.
 4. Select **Sign in**.
@@ -142,7 +142,7 @@ A number then appears. The app prompts the user to authenticate by entering the 
 
 After the user uses passwordless phone sign-in, the app continues to guide the user through this method. The user also sees the option to choose another method.
 
-![Screenshot that shows an example of a browser sign-in by using the Authenticator app.](media/howto-authentication-passwordless-phone/number.png)
+![Screenshot that shows an example of a browser sign-in by using the Authenticator app.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-authentication-passwordless-phone/number.png)
 
 #### Temporary Access Pass
 
@@ -154,7 +154,7 @@ If the tenant administrator enabled self-service password reset for users to set
 
 ## Management
 
-We recommend the Authentication methods policy as the best way to manage Authenticator. [Authentication Policy Administrators](../role-based-access-control/permissions-reference#authentication-policy-administrator) can edit this policy to enable or disable Authenticator. Admins can include or exclude specific users and groups from using it.
+We recommend the Authentication methods policy as the best way to manage Authenticator. [Authentication Policy Administrators](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) can edit this policy to enable or disable Authenticator. Admins can include or exclude specific users and groups from using it.
 
 Admins can also configure parameters to better control how Authenticator is used. For example, they can add a location or the app name to the sign-in request so that users have greater context before they approve.
 
@@ -175,7 +175,7 @@ Then continue to use passwordless phone sign-in.
 
 ### AuthenticatorAppSignInPolicy not supported
 
-The legacy policy `AuthenticatorAppSignInPolicy` isn't supported with Authenticator. To enable users for push notifications or passwordless phone sign-in with the Authenticator app, use the [Authentication Methods policy](concept-authentication-methods-manage).
+The legacy policy `AuthenticatorAppSignInPolicy` isn't supported with Authenticator. To enable users for push notifications or passwordless phone sign-in with the Authenticator app, use the [Authentication Methods policy](concept-authentication-methods-manage.md).
 
 ### Federated accounts
 

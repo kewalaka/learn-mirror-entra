@@ -39,9 +39,9 @@ Microsoft Entra Connect automatic upgrade is a feature that regularly checks for
 
 Note
 
-Microsoft Entra Connect follows the [Modern Lifecycle Policy](/en-us/lifecycle/policies/modern). Changes for products and services under the Modern Lifecycle Policy may be more frequent and require customers to be alert for forthcoming modifications to their product or service.
+Microsoft Entra Connect follows the [Modern Lifecycle Policy](https://learn.microsoft.com/en-us/lifecycle/policies/modern). Changes for products and services under the Modern Lifecycle Policy may be more frequent and require customers to be alert for forthcoming modifications to their product or service.
 
-Product governed by the Modern Policy follow a [continuous support and servicing model](/en-us/lifecycle/overview/product-end-of-support-overview). Customers must take the latest update to remain supported.
+Product governed by the Modern Policy follow a [continuous support and servicing model](https://learn.microsoft.com/en-us/lifecycle/overview/product-end-of-support-overview). Customers must take the latest update to remain supported.
 
 For products and services governed by the Modern Lifecycle Policy, Microsoft's policy is to provide a minimum 30 days' notification when customers are required to take action in order to avoid significant degradation to the normal use of the product or service.
 
@@ -70,7 +70,7 @@ If the **Synchronization Service Manager** UI is running on the server, then the
 
 Note
 
-Not all releases of Microsoft Entra Connect are made available for auto upgrade. The release status indicates if a release is available for auto upgrade or for download only. If auto upgrade was enabled on your Microsoft Entra Connect server then that server will automatically upgrade to the latest version of Microsoft Entra Connect released for auto upgrade if **your configuration is eligible** for auto upgrade. For more information, see the article [Microsoft Entra Connect: Version release history](reference-connect-version-history).
+Not all releases of Microsoft Entra Connect are made available for auto upgrade. The release status indicates if a release is available for auto upgrade or for download only. If auto upgrade was enabled on your Microsoft Entra Connect server then that server will automatically upgrade to the latest version of Microsoft Entra Connect released for auto upgrade if **your configuration is eligible** for auto upgrade. For more information, see the article [Microsoft Entra Connect: Version release history](reference-connect-version-history.md).
 
 ## Auto upgrade eligibility
 
@@ -78,7 +78,7 @@ Automatic upgrade will not be eligible to proceed if any of the following condit
 
 | Result Message | Description |
 | --- | --- |
-| UpgradeNotSupportedTLSVersionIncorrect | Your TLS version is lower than 1.2. Follow [our guide](reference-connect-tls-enforcement) to update your TLS. |
+| UpgradeNotSupportedTLSVersionIncorrect | Your TLS version is lower than 1.2. Follow [our guide](reference-connect-tls-enforcement.md) to update your TLS. |
 | UpgradeNotSupportedCustomizedSyncRules | There are custom synchronization rules configured in Microsoft Entra Connect. **Note:** After version 2.2.1.0, this condition no longer prevents auto upgrade. |
 | UpgradeNotSupportedInvalidPersistedState | The installation isn't an Express settings or a DirSync upgrade. |
 | UpgradeNotSupportedNonLocalDbInstall | You aren't using a SQL Server Express LocalDB database. |
@@ -97,11 +97,11 @@ If the state is suspended, you can use the `Get-ADSyncAutoUpgrade -Detail` to vi
 
 It's also possible to get a result that isn't an UpgradeResult, that is, *AADHealthEndpointNotDefined* or *DirSyncInPlaceUpgradeNonLocalDb*.
 
-Then, make sure you allow the required URLs in your proxy or firewall. Automatic update is using Microsoft Entra Connect Health as described in the overview. If you use a proxy, make sure Health is configured to use a [proxy server](how-to-connect-health-agent-install#configure-azure-ad-connect-health-agents-to-use-http-proxy). Also test the [Health connectivity](how-to-connect-health-agent-install#test-connectivity-to-azure-ad-connect-health-service) to Microsoft Entra ID.
+Then, make sure you allow the required URLs in your proxy or firewall. Automatic update is using Microsoft Entra Connect Health as described in the overview. If you use a proxy, make sure Health is configured to use a [proxy server](how-to-connect-health-agent-install.md#configure-azure-ad-connect-health-agents-to-use-http-proxy). Also test the [Health connectivity](how-to-connect-health-agent-install.md#test-connectivity-to-azure-ad-connect-health-service) to Microsoft Entra ID.
 
-With the connectivity to Microsoft Entra ID verified, it's time to look into the eventlogs. Start the event viewer and look in the **Application** eventlog. Add an eventlog filter for the source **Microsoft Entra Connect Upgrade** and the event ID range **300-399**. ![Screenshot that shows the &quot;Filter Current Log&quot; window with &quot;Event sources&quot; and the &quot;Include/Exclude&quot; Event IDs box highlighted.](media/how-to-connect-install-automatic-upgrade/eventlogfilter.png)
+With the connectivity to Microsoft Entra ID verified, it's time to look into the eventlogs. Start the event viewer and look in the **Application** eventlog. Add an eventlog filter for the source **Microsoft Entra Connect Upgrade** and the event ID range **300-399**. ![Screenshot that shows the &quot;Filter Current Log&quot; window with &quot;Event sources&quot; and the &quot;Include/Exclude&quot; Event IDs box highlighted.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-automatic-upgrade/eventlogfilter.png)
 
-You can now see the eventlogs associated with the status for automatic upgrade. ![Eventlog filter for automatic upgrade](media/how-to-connect-install-automatic-upgrade/eventlogresult.png)
+You can now see the eventlogs associated with the status for automatic upgrade. ![Eventlog filter for automatic upgrade](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-automatic-upgrade/eventlogresult.png)
 
 The result code has a prefix with an overview of the state.
 
@@ -123,8 +123,8 @@ Here's a list of the most common messages you find. It doesn't list all, but the
 | UpgradeAbortedServiceCanNotBeStarted | The NT Service **Microsoft Entra ID Sync** failed to start. |
 | UpgradeAbortedServiceCanNotBeStopped | The NT Service **Microsoft Entra ID Sync** failed to stop. |
 | UpgradeAbortedServiceIsNotRunning | The NT Service **Microsoft Entra ID Sync** isn't running. |
-| UpgradeAbortedSyncCycleDisabled | The SyncCycle option in the [scheduler](how-to-connect-sync-feature-scheduler) is currently disabled. |
-| UpgradeAbortedSyncExeInUse | The [synchronization service manager UI](how-to-connect-sync-service-manager-ui) is open on the server. |
+| UpgradeAbortedSyncCycleDisabled | The SyncCycle option in the [scheduler](how-to-connect-sync-feature-scheduler.md) is currently disabled. |
+| UpgradeAbortedSyncExeInUse | The [synchronization service manager UI](how-to-connect-sync-service-manager-ui.md) is open on the server. |
 | UpgradeAbortedSyncOrConfigurationInProgress | The installation wizard is running or a sync was scheduled outside the scheduler. |
 | **UpgradeNotSupported** |  |
 | UpgradeNotSupportedCustomizedSyncRules | There are custom synchronization rules configured in Microsoft Entra Connect. |

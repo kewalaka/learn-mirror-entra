@@ -37,22 +37,22 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Access to groups and applications for employees and guests changes over time. To reduce the risk associated with stale access assignments, administrators can use Microsoft Entra ID to create access reviews for group members or application access.
 
-Microsoft 365 and Security group owners can also use Microsoft Entra ID to create access reviews for group members as long as a user with at least the Identity Governance Administrator role enables the setting via the **Access Reviews Settings** pane. For more information about these scenarios, see [Manage access reviews](manage-access-review).
+Microsoft 365 and Security group owners can also use Microsoft Entra ID to create access reviews for group members as long as a user with at least the Identity Governance Administrator role enables the setting via the **Access Reviews Settings** pane. For more information about these scenarios, see [Manage access reviews](manage-access-review.md).
 
 Watch a short video that talks about enabling access reviews.
 
 This article describes how to create one or more access reviews for group members or application access.
 
-- To review access package assignments, see [configure an access review in entitlement management](entitlement-management-access-reviews-create).
-- To review Azure resource or Microsoft Entra roles, see [Create an access review of Azure resource and Microsoft Entra roles in Privileged Identity Management](privileged-identity-management/pim-create-roles-and-resource-roles-review).
-- For reviews of PIM for Groups, see [create an access review of PIM for Groups](create-access-review-pim-for-groups).
-- For reviews across multiple groups, applications and custom data providers, see [catalog access reviews (preview)](catalog-access-reviews).
+- To review access package assignments, see [configure an access review in entitlement management](entitlement-management-access-reviews-create.md).
+- To review Azure resource or Microsoft Entra roles, see [Create an access review of Azure resource and Microsoft Entra roles in Privileged Identity Management](privileged-identity-management/pim-create-roles-and-resource-roles-review.md).
+- For reviews of PIM for Groups, see [create an access review of PIM for Groups](create-access-review-pim-for-groups.md).
+- For reviews across multiple groups, applications and custom data providers, see [catalog access reviews (preview)](catalog-access-reviews.md).
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
-If you're reviewing access to an application, then before you create the review, see the article on how to [prepare for an access review of users' access to an application](access-reviews-application-preparation) to ensure the application is integrated with Microsoft Entra ID in your tenant.
+If you're reviewing access to an application, then before you create the review, see the article on how to [prepare for an access review of users' access to an application](access-reviews-application-preparation.md) to ensure the application is integrated with Microsoft Entra ID in your tenant.
 
 Note
 
@@ -66,24 +66,24 @@ In a group review, nested groups are automatically flattened, so users from nest
 
 ### Scope
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Access Reviews**.
 3. Select **New access review** to create a new access review.
 
-    ![Screenshot that shows the Access reviews pane in Identity Governance.](media/create-access-review/access-reviews.png)
-4. On the Access reviews template screen, select **Review access to a resource type**. ![Screenshot of the access review templates page.](media/catalog-access-reviews/access-review-templates.png)
+    ![Screenshot that shows the Access reviews pane in Identity Governance.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/access-reviews.png)
+4. On the Access reviews template screen, select **Review access to a resource type**. ![Screenshot of the access review templates page.](https://learn.microsoft.com/en-us/entra/id-governance/media/catalog-access-reviews/access-review-templates.png)
 5. In the **Select what to review** box, select which resource you want to review.
 
-    ![Screenshot that shows creating an access review.](media/create-access-review/select-what-review.png)
+    ![Screenshot that shows creating an access review.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/select-what-review.png)
 6. If you selected **Teams + Groups**, you have two options:
 
     - **All Microsoft 365 groups with guest users**: Select this option if you want to create recurring reviews on all your guest users across all your Microsoft Teams and Microsoft 365 groups in your organization. Dynamic groups and role-assignable groups aren't included. You can also choose to exclude individual groups by selecting **Select group(s) to exclude**.
     - **Select Teams + groups**: Select this option if you want to specify a finite set of teams or groups to review. A list of groups to choose from appears on the right.
 
-        ![Screenshot that shows selecting Teams + Groups.](media/create-access-review/teams-groups.png)
+        ![Screenshot that shows selecting Teams + Groups.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/teams-groups.png)
 7. If you selected **Applications**, select one or more applications.
 
-    ![Screenshot that shows the interface that appears if you selected applications instead of groups.](media/create-access-review/select-application-detailed.png)
+    ![Screenshot that shows the interface that appears if you selected applications instead of groups.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/select-application-detailed.png)
 
 Note
 
@@ -124,14 +124,14 @@ Selecting multiple groups or applications results in the creation of multiple ac
 
     For access reviews of PIM for Groups (preview), when selecting the group owner as the reviewer, it's mandatory to assign at least one fallback reviewer. The review will only assign active owner(s) as the reviewer(s). Eligible owners aren't included. If there are no active owners when the review begins, the fallback reviewer(s) will be assigned to the review.
 
-    ![Screenshot that shows New access review.](media/create-access-review/new-access-review.png)
+    ![Screenshot that shows New access review.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/new-access-review.png)
 3. In the **Specify recurrence of review** section, specify the following selections:
 
     - **Duration (in days)**: How long a review is open for input from reviewers.
     - **Start date**: When the series of reviews begins.
     - **End date**: When the series of reviews ends. You can specify that it **Never** ends. Or, you can select **End on a specific date** or **End after number of occurrences**.
 
-        ![Screenshot that shows choosing how often the review should happen.](media/create-access-review/frequency.png)
+        ![Screenshot that shows choosing how often the review should happen.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/frequency.png)
 4. Select **Next: Settings**.
 
 Note
@@ -142,9 +142,9 @@ When creating an access review, you're able to specify the start date, but the s
 
 1. In the **Upon completion settings** section, you can specify what happens after the review finishes.
 
-    ![Screenshot that shows Upon completion settings.](media/create-access-review/upon-completion-settings-new.png)
+    ![Screenshot that shows Upon completion settings.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/upon-completion-settings-new.png)
 
-    - **Auto apply results to resource**: Select this checkbox if you want access of denied users to be removed automatically after the review duration ends. If the option is disabled, you have to manually apply the results when the review finishes. To learn more about applying the results of the review, see [Manage access reviews](manage-access-review).
+    - **Auto apply results to resource**: Select this checkbox if you want access of denied users to be removed automatically after the review duration ends. If the option is disabled, you have to manually apply the results when the review finishes. To learn more about applying the results of the review, see [Manage access reviews](manage-access-review.md).
     - **If reviewers don't respond**: Use this option to specify what happens for users not reviewed by any reviewer within the review period. This setting doesn't affect users who were reviewed by a reviewer. The dropdown list shows the following options:
 
         - **No change**: Leaves a user's access unchanged.
@@ -160,7 +160,7 @@ When creating an access review, you're able to specify the start date, but the s
         - **Remove user's membership from the resource**: This option removes a denied guest user's access to the group or application being reviewed. They can still sign in to the tenant and won't lose any other access.
         - **Block user from signing-in for 30 days, then remove user from the tenant**: This option blocks a denied guest user from signing in to the tenant, no matter if they have access to other resources. If this action was taken in error, admins can reenable the guest user's access within 30 days after the guest user was disabled. If no action is taken on the disabled guest user after 30 days, they're deleted from the tenant.
 
-    To learn more about best practices for removing guest users who no longer have access to resources in your organization, see [Use Microsoft Entra ID Governance to review and remove external users who no longer have resource access](access-reviews-external-users).
+    To learn more about best practices for removing guest users who no longer have access to resources in your organization, see [Use Microsoft Entra ID Governance to review and remove external users who no longer have resource access](access-reviews-external-users.md).
 
     Note
 
@@ -175,16 +175,16 @@ When creating an access review, you're able to specify the start date, but the s
 
     If you create an access review based on applications, your recommendations are based on the 30-day interval period depending on when the user last signed in to the application rather than the tenant.
 
-    ![Screenshot that shows the Enable reviewer decision helpers options.](media/create-access-review/helpers.png)
+    ![Screenshot that shows the Enable reviewer decision helpers options.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/helpers.png)
 4. In the **Advanced settings** section, you can choose the following:
 
     - **Justification required**: Select this checkbox to require the reviewer to supply a reason for approval or denial.
     - **Email notifications**: Select this checkbox to have Microsoft Entra ID send email notifications to reviewers when an access review starts and to administrators when a review finishes.
     - **Reminders**: Select this checkbox to have Microsoft Entra ID send reminders of access reviews in progress to all reviewers. Reviewers receive the reminders halfway through the review, no matter if they've finished their review or not.
-    - **Additional content for reviewer email**: The content of the email sent to reviewers is autogenerated based on the review details, such as review name, resource name, and due date. If you need to communicate more information, you can specify details such as instructions or contact information in the box. The information that you enter is included in the invitation, and reminder emails are sent to assigned reviewers. The section highlighted in the following image shows where this information appears. ![Screenshot that shows additional content for reviewers.](media/create-access-review/additional-content-reviewer.png)
+    - **Additional content for reviewer email**: The content of the email sent to reviewers is autogenerated based on the review details, such as review name, resource name, and due date. If you need to communicate more information, you can specify details such as instructions or contact information in the box. The information that you enter is included in the invitation, and reminder emails are sent to assigned reviewers. The section highlighted in the following image shows where this information appears. ![Screenshot that shows additional content for reviewers.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/additional-content-reviewer.png)
 5. Select **Next: Review + Create**.
 
-    ![Screenshot that shows the Review + Create tab.](media/create-access-review/create-review.png)
+    ![Screenshot that shows the Review + Create tab.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/create-review.png)
 
 ### Next: Review + Create
 
@@ -200,7 +200,7 @@ A multi-stage review allows the administrator to define two or three sets of rev
 3. Under **First stage review**, select the reviewers from the dropdown menu next to **Select reviewers**.
 4. If you select **Group owner(s)** or **Managers of Users**, you have the option to add a fallback reviewer. To add a fallback, select **Select fallback reviewers** and add the users you want to be fallback reviewers.
 
-    ![Screenshot that shows multi-stage review enabled and multi-stage review settings.](media/create-access-review/create-multi-stage-review.png)
+    ![Screenshot that shows multi-stage review enabled and multi-stage review settings.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/create-multi-stage-review.png)
 5. Add the duration for the first stage. To add the duration, enter a number in the field next to **Stage duration (in days)**. This is the number of days you wish for the first stage to be open to the first stage reviewers to make decisions.
 6. Under **Second stage review**, select the reviewers from the dropdown menu next to **Select reviewers**. These reviewers will be asked to review after the duration of the first stage review ends.
 7. Add any fallback reviewers if necessary.
@@ -208,10 +208,10 @@ A multi-stage review allows the administrator to define two or three sets of rev
 9. By default, you see two stages when you create a multi-stage review. However, you can add up to three stages. If you want to add a third stage, select **+ Add a stage** and complete the required fields.
 10. You can decide to allow 2nd and 3rd stage reviewers to see decisions made in the previous stage(s). If you want to allow them to see the prior decisions, select the box next to **Show previous stage(s) decisions to later stage reviewers** under **Reveal review results**. Leave the box unchecked to disable this setting if you’d like your reviewers to review independently.
 
-    ![Screenshot that shows duration and show previous stages setting enabled for multi-stage review.](media/create-access-review/reveal-multi-stage-results-and-duration.png)
+    ![Screenshot that shows duration and show previous stages setting enabled for multi-stage review.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/reveal-multi-stage-results-and-duration.png)
 11. The duration of each recurrence is set to the sum of the duration day(s) you specified in each stage.
 12. Specify the **Review recurrence**, the **Start date**, and **End date** for the review. The recurrence type must be at least as long as the total duration of the recurrence (that is, the max duration for a weekly review recurrence is 7 days).
-13. To specify which reviewees will continue from stage to stage, select one or multiple of the following options next to **Specify reviewees to go to next stage** : ![Screenshot that shows specify reviewees setting and options for multi-stage review.](media/create-access-review/next-stage-reviewees-setting.png)
+13. To specify which reviewees will continue from stage to stage, select one or multiple of the following options next to **Specify reviewees to go to next stage** : ![Screenshot that shows specify reviewees setting and options for multi-stage review.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/next-stage-reviewees-setting.png)
 
     1. **Approved reviewees** - Only reviewees that were approved move on to the next stage(s).
     2. **Denied reviewees** - Only reviewees that were denied move on to the next stage(s).
@@ -222,7 +222,7 @@ A multi-stage review allows the administrator to define two or three sets of rev
 
 ## Include B2B direct connect users and teams accessing Teams Shared Channels in access reviews
 
-You can create access reviews for B2B direct connect users via shared channels in Microsoft Teams. As you collaborate externally, you can use Microsoft Entra access reviews to make sure external access to shared channels stays current. External users in the shared channels are called B2B direct connect users. To learn more about Teams Shared Channels and B2B direct connect users, read the [B2B direct connect](../external-id/b2b-direct-connect-overview) article.
+You can create access reviews for B2B direct connect users via shared channels in Microsoft Teams. As you collaborate externally, you can use Microsoft Entra access reviews to make sure external access to shared channels stays current. External users in the shared channels are called B2B direct connect users. To learn more about Teams Shared Channels and B2B direct connect users, read the [B2B direct connect](../external-id/b2b-direct-connect-overview.md) article.
 
 When you create an access review on a Team with shared channels, your reviewers can review continued need for access of those external users and Teams in the shared channels. You can review access of B2B connect users and other supported B2B collaboration users and non-B2B internal users in the same review.
 
@@ -234,14 +234,14 @@ B2B direct connect users and teams are included in access reviews of the Teams-e
 
 Use the following instructions to create an access review on a team with shared channels:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Access Reviews**.
 3. Select **+ New access review**.
 4. Select **Teams + Groups** and then select **Select teams + groups** to set the **Review scope**. B2B direct connect users and teams aren't included in reviews of **All Microsoft 365 groups with guest users**.
 5. Select a Team that has shared channels shared with 1 or more B2B direct connect users or Teams.
 6. Set the **Scope**.
 
-    ![Screenshot that shows setting the review scope to for shared channels review.](media/create-access-review/create-shared-channels-review.png)
+    ![Screenshot that shows setting the review scope to for shared channels review.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/create-shared-channels-review.png)
 
     - Choose **All users**to include:
         - All internal users
@@ -259,11 +259,11 @@ Use the following instructions to create an access review on a team with shared 
 
 ## Allow group owners to create and manage access reviews of their groups
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Access Reviews** &gt; **Settings**.
 3. On the **Delegate who can create and manage access reviews** page, set **Group owners can create and manage access reviews for groups they own** to **Yes**.
 
-    ![Screenshot that shows enabling group owners to review.](media/create-access-review/group-owners-review-access.png)
+    ![Screenshot that shows enabling group owners to review.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/group-owners-review-access.png)
 
     Note
 
@@ -273,17 +273,17 @@ Use the following instructions to create an access review on a team with shared 
 
 You can also create an access review using Microsoft Graph or PowerShell.
 
-To create an access review using Graph, call the Graph API to [create an access review schedule definition](/en-us/graph/api/accessreviewset-post-definitions). The caller must either be a user in an appropriate role with an application that has the delegated `AccessReview.ReadWrite.All` permission, or an application with the `AccessReview.ReadWrite.All` application permission. For more information, see the [Overview of access reviews APIs](/en-us/graph/api/resources/accessreviewsv2-overview) and the tutorials for how to [review members of a security group](/en-us/graph/tutorial-accessreviews-securitygroup) or [review guests in Microsoft 365 groups](/en-us/graph/tutorial-accessreviews-m365group).
+To create an access review using Graph, call the Graph API to [create an access review schedule definition](https://learn.microsoft.com/en-us/graph/api/accessreviewset-post-definitions). The caller must either be a user in an appropriate role with an application that has the delegated `AccessReview.ReadWrite.All` permission, or an application with the `AccessReview.ReadWrite.All` application permission. For more information, see the [Overview of access reviews APIs](https://learn.microsoft.com/en-us/graph/api/resources/accessreviewsv2-overview) and the tutorials for how to [review members of a security group](https://learn.microsoft.com/en-us/graph/tutorial-accessreviews-securitygroup) or [review guests in Microsoft 365 groups](https://learn.microsoft.com/en-us/graph/tutorial-accessreviews-m365group).
 
-You can also create an access review in PowerShell with the `New-MgIdentityGovernanceAccessReviewDefinition` cmdlet from the [Microsoft Graph PowerShell cmdlets for Identity Governance](https://www.powershellgallery.com/packages/Microsoft.Graph.Identity.Governance/) module. For more information, see the [examples](/en-us/graph/api/accessreviewset-post-definitions?view=graph-rest-1.0&amp;tabs=powershell#examples&amp;preserve-view=true).
+You can also create an access review in PowerShell with the `New-MgIdentityGovernanceAccessReviewDefinition` cmdlet from the [Microsoft Graph PowerShell cmdlets for Identity Governance](https://www.powershellgallery.com/packages/Microsoft.Graph.Identity.Governance/) module. For more information, see the [examples](https://learn.microsoft.com/en-us/graph/api/accessreviewset-post-definitions?view=graph-rest-1.0&tabs=powershell#examples&preserve-view=true).
 
 ## When an access review starts
 
 After you've specified the settings for an access review, and created it, the access review appears in your list with an indicator of its status.
 
-![Screenshot that shows a list of access reviews and their status.](media/create-access-review/access-reviews-list.png)
+![Screenshot that shows a list of access reviews and their status.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/access-reviews-list.png)
 
-By default, Microsoft Entra ID sends an email to reviewers shortly after a one-time review, or a recurrence of a recurring review, starts. If you choose not to have Microsoft Entra ID send the email, be sure to inform the reviewers that an access review is waiting for them to complete. You can show them the instructions for how to [review access to groups or applications](perform-access-review). If your review is for guests to review their own access, show them the instructions for how to [review access for yourself to groups or applications](review-your-access).
+By default, Microsoft Entra ID sends an email to reviewers shortly after a one-time review, or a recurrence of a recurring review, starts. If you choose not to have Microsoft Entra ID send the email, be sure to inform the reviewers that an access review is waiting for them to complete. You can show them the instructions for how to [review access to groups or applications](perform-access-review.md). If your review is for guests to review their own access, show them the instructions for how to [review access for yourself to groups or applications](review-your-access.md).
 
 If you've assigned guests as reviewers and they haven't accepted their invitation to the tenant, they won't receive an email from access reviews. They must first accept the invitation before they can begin reviewing.
 
@@ -293,7 +293,7 @@ After one or more access reviews have started, you might want to modify or updat
 
 - **Update settings or reviewers:** If an access review is recurring, there are separate settings under **Current** and under **Series**. Updating the settings or reviewers under **Current** only applies changes to the current access review. Updating the settings under **Series** updates the settings for all future recurrences.
 
-    ![Screenshot that shows updating access review settings.](media/create-access-review/current-v-series-setting.png)
+    ![Screenshot that shows updating access review settings.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/current-v-series-setting.png)
 - **Add and remove reviewers:** When you update access reviews, you might choose to add a fallback reviewer in addition to the primary reviewer. Primary reviewers might be removed when you update an access review. Fallback reviewers aren't removable by design.
 
     Note
@@ -301,12 +301,12 @@ After one or more access reviews have started, you might want to modify or updat
     Fallback reviewers can only be added when the reviewer type is a manager or a group owner. Primary reviewers can be added when the reviewer type is the selected user.
 - **Remind the reviewers:** When you update access reviews, you might choose to enable the **Reminders** option under **Advanced settings**. Users then receive an email notification at the midpoint of the review period, whether they've finished the review or not.
 
-    ![Screenshot that shows reminding reviewers.](media/create-access-review/reminder-setting.png)
+    ![Screenshot that shows reminding reviewers.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-access-review/reminder-setting.png)
 
 Note
 
-Once the access review is initiated, you can use the [contactedReviewers](/en-us/graph/api/accessreviewinstance-list-contactedreviewers) API call to see the list of all reviewers notified, or who would be if notifications are turned off, via email for an access review. Time stamps for when these users were notified are also provided.
+Once the access review is initiated, you can use the [contactedReviewers](https://learn.microsoft.com/en-us/graph/api/accessreviewinstance-list-contactedreviewers) API call to see the list of all reviewers notified, or who would be if notifications are turned off, via email for an access review. Time stamps for when these users were notified are also provided.
 
 Note
 
-Groups and users in a restricted management administrative unit can't be managed with Microsoft Entra ID Governance features such as [Access reviews](access-reviews-overview).
+Groups and users in a restricted management administrative unit can't be managed with Microsoft Entra ID Governance features such as [Access reviews](access-reviews-overview.md).

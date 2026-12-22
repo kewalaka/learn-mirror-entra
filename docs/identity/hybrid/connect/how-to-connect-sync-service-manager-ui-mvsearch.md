@@ -35,8 +35,8 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # The Microsoft Entra Connect Sync Service Manager Metaverse Search - Microsoft Entra ID
 
-![Sync Service Manager](media/how-to-connect-sync-service-manager-ui-mvsearch/mvsearch.png)
+![Sync Service Manager](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-service-manager-ui-mvsearch/mvsearch.png)
 
 The metaverse search tab is useful for troubleshooting data-related problems. In the top half, you can create a query based on a combination of attributes. When you are satisfied with your query, click **Search**. The result is visible in the bottom grid. You can select which columns should be visible with **Column Settings**.
 
-In the search results, select an object and **Properties** to see the [metaverse object properties](tshoot-connect-object-not-syncing#metaverse-object-properties).
+In the search results, select an object and **Properties** to see the [metaverse object properties](tshoot-connect-object-not-syncing.md#metaverse-object-properties).

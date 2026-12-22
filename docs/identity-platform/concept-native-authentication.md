@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Embedded native authentication overview - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 **Authentication approach:** Embedded native authentication.
 
@@ -45,7 +45,7 @@ Embedded native authentication is an authentication approach that lets your appl
 
 The primary references describe the response-driven Native Authentication API, with native routes such as `/api/v2.0`. Follow service-returned links without rewriting their versions or paths. The `/oauth2/v2.0` OAuth endpoint path is also used by V1 integrations.
 
-Existing V1 integrations can continue to use the [V1 API reference](reference-native-authentication-api-v1) and its [SDK library references](reference-native-authentication-api-v1#sdk-references). The legacy V1 guides and tutorials have been removed from this documentation. This documentation change doesn't announce retirement of V1 or its SDKs. See [SDK compatibility and migration](how-to-migrate-native-authentication-v1-v2#sdk-compatibility) for platform and package requirements.
+Existing V1 integrations can continue to use the [V1 API reference](reference-native-authentication-api-v1.md) and its [SDK library references](reference-native-authentication-api-v1.md#sdk-references). The legacy V1 guides and tutorials have been removed from this documentation. This documentation change doesn't announce retirement of V1 or its SDKs. See [SDK compatibility and migration](how-to-migrate-native-authentication-v1-v2.md#sdk-compatibility) for platform and package requirements.
 
 ## Application-owned experience, service-controlled authentication
 
@@ -53,7 +53,7 @@ With Embedded native authentication, a mobile, desktop, or single-page applicati
 
 Tenant and Conditional Access policies and the application's user flow apply to Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX). Presentation and integration responsibilities differ. With Embedded native authentication, your app handles the required interactions, such as a second-factor challenge after password verification or more attribute collection after email verification.
 
-Microsoft-hosted authentication presents pages on behalf of your app. Choose Embedded native authentication when your team needs control of the interface and can implement response handling and security responsibilities. See [Choose an authentication approach](../external-id/customers/concept-choose-authentication-approach) for the broader comparison.
+Microsoft-hosted authentication presents pages on behalf of your app. Choose Embedded native authentication when your team needs control of the interface and can implement response handling and security responsibilities. See [Choose an authentication approach](../external-id/customers/concept-choose-authentication-approach.md) for the broader comparison.
 
 ## Customer journeys
 
@@ -69,15 +69,15 @@ The same authorization transaction surrounds each journey. Your app starts autho
 
 Select journeys and methods from those available in the current transaction. Your application can present a choice or apply its flow logic within those options.
 
-The Native Authentication API doesn't support federation, phone numbers as a first factor, time-based one-time passwords (TOTP), passkeys, push authentication, or external MFA methods. Later-operation step-up and using native-issued tokens with profile or credential-management APIs aren't supported. See the [method and integration matrices](../external-id/customers/concept-supported-features-customers#methods-and-journeys-by-approach) for the comparison with Microsoft-hosted authentication and BYO UX.
+The Native Authentication API doesn't support federation, phone numbers as a first factor, time-based one-time passwords (TOTP), passkeys, push authentication, or external MFA methods. Later-operation step-up and using native-issued tokens with profile or credential-management APIs aren't supported. See the [method and integration matrices](../external-id/customers/concept-supported-features-customers.md#methods-and-journeys-by-approach) for the comparison with Microsoft-hosted authentication and BYO UX.
 
-For supported custom authentication extension events, see the [approach comparison](../external-id/customers/concept-supported-features-customers#custom-authentication-extension-applicability). For configuration, see [Custom authentication extensions](../external-id/customers/concept-custom-extensions).
+For supported custom authentication extension events, see the [approach comparison](../external-id/customers/concept-supported-features-customers.md#custom-authentication-extension-applicability). For configuration, see [Custom authentication extensions](../external-id/customers/concept-custom-extensions.md).
 
 ## Integration responsibilities
 
-Use the configuration guide and API references for a direct integration, or use a documented JavaScript, Android, or Apple SDK. Follow the [SDK quickstart](quickstart-native-authentication) for a React Next.js sample, the [Android guide](how-to-native-authentication-android) for Kotlin examples, or the [iOS guide](how-to-native-authentication-ios) for Swift examples.
+Use the configuration guide and API references for a direct integration, or use a documented JavaScript, Android, or Apple SDK. Follow the [SDK quickstart](quickstart-native-authentication.md) for a React Next.js sample, the [Android guide](how-to-native-authentication-android.md) for Kotlin examples, or the [iOS guide](how-to-native-authentication-ios.md) for Swift examples.
 
-For JavaScript and TypeScript, use the V2 SDK APIs in MSAL Browser. The [JavaScript SDK overview](concept-native-authentication-javascript-sdk) describes the shared entry points, result states, and error handling. Installing the SDK doesn't enable authentication methods in your tenant.
+For JavaScript and TypeScript, use the V2 SDK APIs in MSAL Browser. The [JavaScript SDK overview](concept-native-authentication-javascript-sdk.md) describes the shared entry points, result states, and error handling. Installing the SDK doesn't enable authentication methods in your tenant.
 
 | Responsibility | What your application implements |
 | --- | --- |
@@ -88,9 +88,9 @@ For JavaScript and TypeScript, use the V2 SDK APIs in MSAL Browser. The [JavaScr
 | **Authorization** | Request the needed scopes initially and exchange the final authorization code for tokens. |
 | **Recovery** | Handle validation failures, throttling, expiration, unsupported interactions, and cancellation without replaying credentials automatically. A separately configured browser sign-in starts a new authentication attempt; it doesn't resume native progress. |
 
-SPAs with Embedded native authentication and BYO UX websites need a proxy or edge cross-origin resource sharing (CORS) policy for cross-origin browser API calls. Android and iOS apps using native HTTP transports don't need CORS or a CORS proxy. See [Native authentication CORS concepts](concept-native-authentication-cors).
+SPAs with Embedded native authentication and BYO UX websites need a proxy or edge cross-origin resource sharing (CORS) policy for cross-origin browser API calls. Android and iOS apps using native HTTP transports don't need CORS or a CORS proxy. See [Native authentication CORS concepts](concept-native-authentication-cors.md).
 
-The Native Authentication API V2 requires a tenant-verified custom domain for browser-based apps, such as SPAs, to help protect against cross-site request forgery (CSRF). Non-browser clients, such as Android and iOS apps using native HTTP transports, don't require a custom domain. An embedded browser or webview isn't a native HTTP transport. BYO UX websites still require a tenant-verified custom domain. Configure the service authority before starting a journey; see [Configure the API authority](how-to-native-authentication-configure-app#configure-the-api-authority).
+The Native Authentication API V2 requires a tenant-verified custom domain for browser-based apps, such as SPAs, to help protect against cross-site request forgery (CSRF). Non-browser clients, such as Android and iOS apps using native HTTP transports, don't require a custom domain. An embedded browser or webview isn't a native HTTP transport. BYO UX websites still require a tenant-verified custom domain. Configure the service authority before starting a journey; see [Configure the API authority](how-to-native-authentication-configure-app.md#configure-the-api-authority).
 
 ## Security boundaries
 
@@ -100,16 +100,16 @@ Use client-side validation to help customers correct their input. The service va
 
 ## Session boundaries
 
-Embedded native authentication supports single sign-on (SSO) for embedded webviews. A signed-in native app requests an access token for the web resource and includes it in the webview request's `Authorization` header. The resource validates the token and establishes a session, allowing access without another sign-in prompt. See [Authenticate an embedded webview from a native app](how-to-native-authentication-webview-sso).
+Embedded native authentication supports single sign-on (SSO) for embedded webviews. A signed-in native app requests an access token for the web resource and includes it in the webview request's `Authorization` header. The resource validates the token and establishes a session, allowing access without another sign-in prompt. See [Authenticate an embedded webview from a native app](how-to-native-authentication-webview-sso.md).
 
 Signing out of your native app doesn't terminate other application or browser sessions. Clear each application's session separately when your sign-out experience requires it.
 
 ## Existing V1 application configuration
 
-For existing V1 applications, [enable public client and native authentication flows](reference-native-authentication-api-v1#enable-public-client-and-native-authentication-flows), then update your platform configuration. The [V1 API reference](reference-native-authentication-api-v1#v1-challenge-types-and-capabilities) describes challenge types and capabilities. For a response-driven integration, follow [Configure an application](how-to-native-authentication-configure-app) to select and configure the V2 entry points.
+For existing V1 applications, [enable public client and native authentication flows](reference-native-authentication-api-v1.md#enable-public-client-and-native-authentication-flows), then update your platform configuration. The [V1 API reference](reference-native-authentication-api-v1.md#v1-challenge-types-and-capabilities) describes challenge types and capabilities. For a response-driven integration, follow [Configure an application](how-to-native-authentication-configure-app.md) to select and configure the V2 entry points.
 
 ## Conditional Access and sign-in frequency
 
-Microsoft Entra External ID supports the Conditional Access [sign-in frequency (SIF)](../identity/conditional-access/concept-session-lifetime#user-sign-in-frequency) session control for both Microsoft-hosted and native authentication.
+Microsoft Entra External ID supports the Conditional Access [sign-in frequency (SIF)](../identity/conditional-access/concept-session-lifetime.md#user-sign-in-frequency) session control for both Microsoft-hosted and native authentication.
 
 For native authentication, when reauthentication is required by the policy, Microsoft Entra External ID prevents token issuance during refresh token grants (`grant_type=refresh_token`). Your app must handle the failed token refresh and prompt the user to sign in again before it can acquire new tokens. The policy doesn't display the sign-in UI for your app.

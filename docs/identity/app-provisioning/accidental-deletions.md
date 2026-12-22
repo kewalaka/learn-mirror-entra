@@ -56,7 +56,7 @@ To enable accidental deletion prevention:
 
 ::: zone pivot="app-provisioning"
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select your application.
 4. Select **Provisioning** and then on the provisioning page select **Edit provisioning**.
@@ -65,7 +65,7 @@ To enable accidental deletion prevention:
 
 ::: zone pivot="cross-tenant-synchronization"
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **Cross-tenant synchronization** &gt; **Configurations** and then select your configuration.
 3. Select **Provisioning**.
 
@@ -75,7 +75,7 @@ To enable accidental deletion prevention:
 2. Ensure the **Notification Email** address is completed. If the deletion threshold is met, an email is sent.
 3. Select **Save** to save the changes.
 
-When the deletion threshold is met, the job goes into quarantine, and a notification email is sent. The quarantined job can then be allowed or rejected. To learn more about quarantine behavior, see [Application provisioning in quarantine status](application-provisioning-quarantine-status).
+When the deletion threshold is met, the job goes into quarantine, and a notification email is sent. The quarantined job can then be allowed or rejected. To learn more about quarantine behavior, see [Application provisioning in quarantine status](application-provisioning-quarantine-status.md).
 
 ## Recovering from an accidental deletion
 
@@ -112,7 +112,7 @@ Let the provisioning job run (20 – 40 mins) and navigate back to the provision
 - Unassign a user or group from the application (or configuration).
 - Remove a user from a group that's provides them access to the application (or configuration).
 
-To learn more about deprovisioning scenarios, see [How Application Provisioning Works](how-provisioning-works#deprovisioning).
+To learn more about deprovisioning scenarios, see [How Application Provisioning Works](how-provisioning-works.md#deprovisioning).
 
 ## Frequently Asked Questions
 

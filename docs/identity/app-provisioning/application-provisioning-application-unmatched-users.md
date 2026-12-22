@@ -51,7 +51,7 @@ Before enabling provisioning or SSO to an application with existing users, you s
 
 Tip
 
-For supported applications, you can use [Account Discovery](how-to-account-discovery) to automatically scan the target application and categorize existing users as local accounts, unassigned users, or assigned users. This provides visibility into the application's user landscape before you configure provisioning.
+For supported applications, you can use [Account Discovery](how-to-account-discovery.md) to automatically scan the target application and categorize existing users as local accounts, unassigned users, or assigned users. This provides visibility into the application's user landscape before you configure provisioning.
 
 ## Determine if there are users in the application that did not match
 
@@ -59,10 +59,10 @@ If you already determined the list of users in the application that do not match
 
 The procedure to determine which users in the application do not match users in Microsoft Entra ID depends upon how the application is or will be integrated with Microsoft Entra ID.
 
-- If you are using SAP Cloud Identity Services, then follow the [SAP Cloud Identity Services provisioning tutorial](../saas-apps/sap-cloud-platform-identity-authentication-provisioning-tutorial) through the step to ensure existing SAP Cloud Identity Services users have the necessary matching attributes. In that tutorial, you export a list of users from SAP Cloud Identity Services to a CSV file, and then use PowerShell to match those users to users in Microsoft Entra ID.
-- If your application is using an LDAP directory, then follow the [LDAP directory provisioning tutorial](on-premises-ldap-connector-configure) through the step to collect existing users from the LDAP directory. In that tutorial, use PowerShell to match those users with users in Microsoft Entra ID.
-- For other applications, including those applications with a SQL database or that have provisioning support in the application gallery, follow the tutorial to [govern an application's existing users](../../id-governance/identity-governance-applications-existing-users) through the step to confirm Microsoft Entra ID has users that match users from the application.
-- For other applications that do not have a provisioning interface, follow the tutorial to [govern the users of an application that does not support provisioning](../../id-governance/identity-governance-applications-not-provisioned-users) through the step to confirm Microsoft Entra ID has users that match users from the application.
+- If you are using SAP Cloud Identity Services, then follow the [SAP Cloud Identity Services provisioning tutorial](../saas-apps/sap-cloud-platform-identity-authentication-provisioning-tutorial.md) through the step to ensure existing SAP Cloud Identity Services users have the necessary matching attributes. In that tutorial, you export a list of users from SAP Cloud Identity Services to a CSV file, and then use PowerShell to match those users to users in Microsoft Entra ID.
+- If your application is using an LDAP directory, then follow the [LDAP directory provisioning tutorial](on-premises-ldap-connector-configure.md) through the step to collect existing users from the LDAP directory. In that tutorial, use PowerShell to match those users with users in Microsoft Entra ID.
+- For other applications, including those applications with a SQL database or that have provisioning support in the application gallery, follow the tutorial to [govern an application's existing users](../../id-governance/identity-governance-applications-existing-users.md) through the step to confirm Microsoft Entra ID has users that match users from the application.
+- For other applications that do not have a provisioning interface, follow the tutorial to [govern the users of an application that does not support provisioning](../../id-governance/identity-governance-applications-not-provisioned-users.md) through the step to confirm Microsoft Entra ID has users that match users from the application.
 
 When the PowerShell script provided in those tutorials complete, it displays an error if any records from the application weren't located in Microsoft Entra ID. If not all the records for users from the application's data store could be located as users in Microsoft Entra ID, you'll need to investigate which records didn't match and why, and then resolve the match problem using one of the options in the next section.
 
@@ -114,14 +114,14 @@ In order to resolve this matching issue, perform the following steps.
 
 1. Select an existing unused property of users in the application, or add a new property to the user schema in the application.
 2. Populate that property on all the users in the application with data from an authoritative source, such as an employee ID number or email address, that is already present on users in Microsoft Entra ID.
-3. Update the [Microsoft Entra application provisioning attribute-mappings configuration](customize-application-attributes) for the application so that this property is included in the matching rule.
+3. Update the [Microsoft Entra application provisioning attribute-mappings configuration](customize-application-attributes.md) for the application so that this property is included in the matching rule.
 
 ### Change matching rules or properties when email address does not match user principal name
 
 By default, some of the Microsoft Entra provisioning service mappings for applications send the `userPrincipalName` attribute to match with an application email address property. Some organizations have primary email addresses for their users that are distinct from their user principal name. If the application is storing the email address as a property of the user, and not the `userPrincipalName`, then you need to either change the users in the application, or the matching rule.
 
 - If you plan to use single-sign on from Microsoft Entra ID to the application, then you may wish to change the application to add a property on the user to hold the userPrincipalName. Then, populate that property on each user in the application with the user's userPrincipalName from Microsoft Entra ID, and update the Microsoft Entra application provisioning configuration so that this property is included in the matching rule.
-- If you do not plan to use single-sign on from Microsoft Entra ID, then an alternative is to update the [Microsoft Entra application provisioning attribute-mappings configuration](customize-application-attributes), to match an email address attribute of the Microsoft Entra user in the matching rule.
+- If you do not plan to use single-sign on from Microsoft Entra ID, then an alternative is to update the [Microsoft Entra application provisioning attribute-mappings configuration](customize-application-attributes.md), to match an email address attribute of the Microsoft Entra user in the matching rule.
 
 ### Update the matching attribute of users in Microsoft Entra ID
 
@@ -133,7 +133,7 @@ If the user was created and maintained solely in Microsoft Entra ID, then you sh
 
 In some situations, a previous identity management system has populated Windows Server AD users with an appropriate attribute that can function as a matching attribute with another application. For example, if the previous identity management system was connected to an HR source, then the AD user have an `employeeId` attribute populated by that previous identity management system with the user's employee ID. For another example, the previous identity management system has written the application unique user ID as an extension attribute in the Windows Server AD schema. However, if neither of those attributes were selected for synchronization into Microsoft Entra ID, or the users were out of scope of synchronization into Microsoft Entra ID, then the Microsoft Entra ID representation of the user community may be incomplete.
 
-To resolve this issue, you need to change your Microsoft Entra Connect sync or Microsoft Entra cloud sync configuration to ensure all appropriate users in Windows Server AD that are also in the application are in scope for being provisioned to Microsoft Entra ID, and that the synchronized attributes of those users include the attributes that will be used for matching purposes. If you are using Microsoft Entra Connect sync, see [Microsoft Entra Connect Sync: Configure filtering](../hybrid/connect/how-to-connect-sync-configure-filtering) and [Microsoft Entra Connect Sync: Directory extensions](../hybrid/connect/how-to-connect-sync-feature-directory-extensions). If you are using Microsoft Entra cloud sync, see [Attribute mapping in Microsoft Entra Cloud Sync](../hybrid/cloud-sync/how-to-attribute-mapping) and [Cloud sync directory extensions and custom attribute mapping](../hybrid/cloud-sync/custom-attribute-mapping).
+To resolve this issue, you need to change your Microsoft Entra Connect sync or Microsoft Entra cloud sync configuration to ensure all appropriate users in Windows Server AD that are also in the application are in scope for being provisioned to Microsoft Entra ID, and that the synchronized attributes of those users include the attributes that will be used for matching purposes. If you are using Microsoft Entra Connect sync, see [Microsoft Entra Connect Sync: Configure filtering](../hybrid/connect/how-to-connect-sync-configure-filtering.md) and [Microsoft Entra Connect Sync: Directory extensions](../hybrid/connect/how-to-connect-sync-feature-directory-extensions.md). If you are using Microsoft Entra cloud sync, see [Attribute mapping in Microsoft Entra Cloud Sync](../hybrid/cloud-sync/how-to-attribute-mapping.md) and [Cloud sync directory extensions and custom attribute mapping](../hybrid/cloud-sync/custom-attribute-mapping.md).
 
 ### Update users in Microsoft Entra ID with a new attribute
 
@@ -143,11 +143,11 @@ To use a new attribute for matching, perform the following steps.
 
 1. Select an existing unused extension attribute in Microsoft Entra ID, or extend the Microsoft Entra user schema with a new attribute.
 2. Populate that attribute on all the users in Microsoft Entra ID with data from an authoritative source, such as the application or an HR system. If the users are synchronized from Windows Server AD or provisioned from an HR system, you may need to make that change in that upstream source.
-3. Update the [Microsoft Entra application provisioning attribute-mappings configuration](customize-application-attributes) and include this attribute in the matching rule.
+3. Update the [Microsoft Entra application provisioning attribute-mappings configuration](customize-application-attributes.md) and include this attribute in the matching rule.
 
 ### Change matching rules to a different attribute already populated in Microsoft Entra ID
 
-The default matching rules for applications in the application gallery rely upon attributes that are commonly present on all Microsoft Entra ID users in all Microsoft customers, such as `userPrincipalName`. These rules are suitable for general-purpose testing or for provisioning into a new application that currently has no users. However many organizations may have already populated Microsoft Entra ID users with other attributes relevant to their organization, such as an employee ID. If there is another attribute suitable for matching, then update the [Microsoft Entra application provisioning attribute-mappings configuration](customize-application-attributes) and include this attribute in the matching rule.
+The default matching rules for applications in the application gallery rely upon attributes that are commonly present on all Microsoft Entra ID users in all Microsoft customers, such as `userPrincipalName`. These rules are suitable for general-purpose testing or for provisioning into a new application that currently has no users. However many organizations may have already populated Microsoft Entra ID users with other attributes relevant to their organization, such as an employee ID. If there is another attribute suitable for matching, then update the [Microsoft Entra application provisioning attribute-mappings configuration](customize-application-attributes.md) and include this attribute in the matching rule.
 
 ### Configure inbound provisioning from an HR source to Microsoft Entra ID
 
@@ -159,7 +159,7 @@ To use an attribute with values obtained from an authoritative source for matchi
 2. Ensure that property is also present in an HR source for all people who have users in Microsoft Entra ID and the application.
 3. Configure inbound provisioning from that HR source to Microsoft Entra ID.
 4. Wait for the users in Microsoft Entra ID to be updated with new attributes.
-5. Update the [Microsoft Entra application provisioning attribute-mappings configuration](customize-application-attributes) and include this attribute in the matching rule.
+5. Update the [Microsoft Entra application provisioning attribute-mappings configuration](customize-application-attributes.md) and include this attribute in the matching rule.
 
 ### Create users in Windows Server AD for users in the application who need continued application access
 
@@ -171,8 +171,8 @@ If the users will not require access to Windows Server AD-based applications, th
 
 If there are users from the application that do not correspond to a person in an authoritative HR source, but will need continued access and be governed from Microsoft Entra, you can create Microsoft Entra users for them. You can create users in bulk by using either:
 
-- A CSV file, as described in [Bulk create users in the Microsoft Entra admin center](../users/users-bulk-add)
-- The [New-MgUser](/en-us/powershell/module/microsoft.graph.users/new-mguser?view=graph-powershell-1.0#examples&amp;preserve-view=true) cmdlet
+- A CSV file, as described in [Bulk create users in the Microsoft Entra admin center](../users/users-bulk-add.md)
+- The [New-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/new-mguser?view=graph-powershell-1.0#examples&preserve-view=true) cmdlet
 
 Ensure that these new users are populated with the attributes required for Microsoft Entra ID to later match them to the existing users in the application, and the attributes required by Microsoft Entra ID, including `userPrincipalName`, `mailNickname`, and `displayName`. The `userPrincipalName` must be unique among all the users in the directory.
 
@@ -249,12 +249,12 @@ There might be a super-admin user in the application's data source that does not
 
 After making updates to Microsoft Entra users, users in the application, or the Microsoft Entra application matching rules, you should re-export and perform the matching procedure for your application again, to ensure all users are correlated.
 
-- If you are using SAP Cloud Identity Services, then follow the [SAP Cloud Identity Services provisioning tutorial](../saas-apps/sap-cloud-platform-identity-authentication-provisioning-tutorial#ensure-existing-sap-cloud-identity-services-users-have-the-necessary-matching-attributes) starting at the step to ensure existing SAP Cloud Identity Services users have the necessary matching attributes. In that tutorial, you export a list of users from SAP Cloud Identity Services to a CSV file, and then use PowerShell to match those users to users in Microsoft Entra ID.
-- If your application is using an LDAP directory, then follow the [LDAP directory provisioning tutorial](on-premises-ldap-connector-configure).
-- For other applications, including those applications with a SQL database or that have provisioning support in the application gallery, follow the tutorial to [govern an application's existing users](../../id-governance/identity-governance-applications-existing-users).
+- If you are using SAP Cloud Identity Services, then follow the [SAP Cloud Identity Services provisioning tutorial](../saas-apps/sap-cloud-platform-identity-authentication-provisioning-tutorial.md#ensure-existing-sap-cloud-identity-services-users-have-the-necessary-matching-attributes) starting at the step to ensure existing SAP Cloud Identity Services users have the necessary matching attributes. In that tutorial, you export a list of users from SAP Cloud Identity Services to a CSV file, and then use PowerShell to match those users to users in Microsoft Entra ID.
+- If your application is using an LDAP directory, then follow the [LDAP directory provisioning tutorial](on-premises-ldap-connector-configure.md).
+- For other applications, including those applications with a SQL database or that have provisioning support in the application gallery, follow the tutorial to [govern an application's existing users](../../id-governance/identity-governance-applications-existing-users.md).
 
 ## Assign users to application roles and enable provisioning
 
 Once you have completed the necessary updates and confirm all users from the application match users in Microsoft Entra ID, then you should assign the users in Microsoft Entra ID who need access to the application to the Microsoft Entra application app role, and then enable provisioning to the application.
 
-- If you are using SAP Cloud Identity Services, then continue the [SAP Cloud Identity Services provisioning tutorial](../saas-apps/sap-cloud-platform-identity-authentication-provisioning-tutorial#ensure-existing-microsoft-entra-users-have-the-necessary-attributes) starting at the step to ensure existing Microsoft Entra users have the necessary attributes.
+- If you are using SAP Cloud Identity Services, then continue the [SAP Cloud Identity Services provisioning tutorial](../saas-apps/sap-cloud-platform-identity-authentication-provisioning-tutorial.md#ensure-existing-microsoft-entra-users-have-the-necessary-attributes) starting at the step to ensure existing Microsoft Entra users have the necessary attributes.

@@ -36,8 +36,8 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra Health monitoring provides a set of tenant-level health metrics you can monitor and alerts for when a potential issue or failure condition is detected. There are multiple health scenarios that can be monitored, including Conditional Access block policies. To learn more about how Microsoft Entra Health works, see:
 
-- [What is Microsoft Entra Health?](concept-microsoft-entra-health)
-- [How to use Microsoft Entra health monitoring signals and alerts](howto-use-health-scenario-alerts)
+- [What is Microsoft Entra Health?](concept-microsoft-entra-health.md)
+- [How to use Microsoft Entra health monitoring signals and alerts](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-use-health-scenario-alerts)
 
 This article describes the health metrics related to Conditional Access block policies, such as it unexpectedly blocking users from accessing resources or the policy not working as intended.
 
@@ -47,37 +47,37 @@ Microsoft Entra Health scenario monitoring and alerts are currently in PREVIEW. 
 
 ## Prerequisites
 
-There are different roles, permissions, and license requirements to view health monitoring signals and configure and receive alerts. We recommend using a role with least privilege access to align with the [Zero Trust guidance](/en-us/security/zero-trust/zero-trust-overview).
+There are different roles, permissions, and license requirements to view health monitoring signals and configure and receive alerts. We recommend using a role with least privilege access to align with the [Zero Trust guidance](https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview).
 
-- A tenant with a [Microsoft Entra P1 or P2 license](../../fundamentals/get-started-premium) is required to *view* the Microsoft Entra health scenario monitoring signals.
-- A tenant with both a [Microsoft Entra P1 or P2 license](../../fundamentals/get-started-premium)*and* at least 100 monthly active users is required to *view alerts* and *receive alert notifications*.
-- The [Reports Reader](../role-based-access-control/permissions-reference#reports-reader) role is the least privileged role required to *view scenario monitoring signals, alerts, and alert configurations*.
-- The [Helpdesk Administrator](../role-based-access-control/permissions-reference#helpdesk-administrator) is the least privileged role required to *update alerts* and *update alert notification configurations*.
-- The [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator) role is required to *view and modify Conditional Access policies*.
+- A tenant with a [Microsoft Entra P1 or P2 license](../../fundamentals/get-started-premium.md) is required to *view* the Microsoft Entra health scenario monitoring signals.
+- A tenant with both a [Microsoft Entra P1 or P2 license](../../fundamentals/get-started-premium.md)*and* at least 100 monthly active users is required to *view alerts* and *receive alert notifications*.
+- The [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader) role is the least privileged role required to *view scenario monitoring signals, alerts, and alert configurations*.
+- The [Helpdesk Administrator](../role-based-access-control/permissions-reference.md#helpdesk-administrator) is the least privileged role required to *update alerts* and *update alert notification configurations*.
+- The [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator) role is required to *view and modify Conditional Access policies*.
 - The `HealthMonitoringAlert.Read.All` permission is required to *view the alerts using the Microsoft Graph API*.
 - The `HealthMonitoringAlert.ReadWrite.All` permission is required to *view and modify the alerts using the Microsoft Graph API*.
-- For a full list of roles, see [Least privileged role by task](../role-based-access-control/delegate-by-task#microsoft-entra-health-least-privileged-roles).
+- For a full list of roles, see [Least privileged role by task](../role-based-access-control/delegate-by-task.md#microsoft-entra-health-least-privileged-roles).
 
 ## Investigate the alert and signal
 
-Investigating an alert starts with gathering data. With Microsoft Entra Health in the Microsoft Entra admin center, you can view the signal and alert details in one place. You can also view the signals and alerts using the Microsoft Graph API. For more information, see [How to investigate health scenario alerts](howto-investigate-health-scenario-alerts) for guidance on how to gather data using the Microsoft Graph API.
+Investigating an alert starts with gathering data. With Microsoft Entra Health in the Microsoft Entra admin center, you can view the signal and alert details in one place. You can also view the signals and alerts using the Microsoft Graph API. For more information, see [How to investigate health scenario alerts](howto-investigate-health-scenario-alerts.md) for guidance on how to gather data using the Microsoft Graph API.
 
-1. Sign into the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign into the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Health**. The page opens to the Service Level Agreement (SLA) Attainment page.
 3. Select the **Health Monitoring** tab.
 4. Select the **Conditional Access block policy** scenario and then select an active alert.
 5. View the signal from the **View data graph** section to get familiar with the pattern and identify anomalies.
 6. Investigate common Conditional Access issues.
 
-    - [Troubleshoot Conditional Access sign-in problems](../conditional-access/troubleshoot-conditional-access).
-    - [Block access example policy](../conditional-access/policy-block-example).
+    - [Troubleshoot Conditional Access sign-in problems](../conditional-access/troubleshoot-conditional-access.md).
+    - [Block access example policy](../conditional-access/policy-block-example.md).
 7. Review the sign-in logs.
 
-    - [Review the sign-in log details](concept-sign-in-log-activity-details).
+    - [Review the sign-in log details](concept-sign-in-log-activity-details.md).
     - Look for sign-ins where the Conditional Access status is "failure."
 8. Check the audit logs for recent policy changes.
 
-    - [Use the audit logs to troubleshoot Conditional Access policy changes](../conditional-access/troubleshoot-policy-changes-audit-log).
+    - [Use the audit logs to troubleshoot Conditional Access policy changes](../conditional-access/troubleshoot-policy-changes-audit-log.md).
 
 ## Understand the signal
 
@@ -118,7 +118,7 @@ To remediate issues affecting a large number of users:
         - **Delete Conditional Access policy**
         - **Update Conditional Access policy**
 
-    ![Screenshot of the audit logs with the Conditional Access policies highlighted.](media/scenario-health-conditional-access-block-policy/conditional-access-audit-logs-filter.png)
+    ![Screenshot of the audit logs with the Conditional Access policies highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/scenario-health-conditional-access-block-policy/conditional-access-audit-logs-filter.png)
 
     - You can also use the following Microsoft Graph API queries:
         - GET `https://graph.microsoft.com/beta/auditLogs/directoryAudits?$filter=loggedByService eq 'Conditional Access'`
@@ -126,7 +126,7 @@ To remediate issues affecting a large number of users:
         - GET `https://graph.microsoft.com/beta/auditLogs/directoryAudits?$filter=loggedByService eq 'Conditional Access' and operationType eq ‘Add’`
         - GET `https://graph.microsoft.com/beta/auditLogs/directoryAudits?$filter=loggedByService eq 'Conditional Access' and operationType eq 'Delete'`
         - GET `https://graph.microsoft.com/beta/auditLogs/directoryAudits?$filter=loggedByService eq 'Conditional Access' and activityDateTime ge 2024-12-04T22:03:57.2013763Z`
-2. Review your mobile device management policies to ensure they're configured correctly. Sign in to the [Microsoft Intune admin center](https://intune.microsoft.com/) as an [Intune Administrator](../role-based-access-control/permissions-reference#intune-administrator) and browse to **Devices** &gt; **Configuration** to review your policies.
+2. Review your mobile device management policies to ensure they're configured correctly. Sign in to the [Microsoft Intune admin center](https://intune.microsoft.com/) as an [Intune Administrator](../role-based-access-control/permissions-reference.md#intune-administrator) and browse to **Devices** &gt; **Configuration** to review your policies.
 
 To remediate issues affecting specific users:
 

@@ -45,29 +45,29 @@ To access this report, you need:
 
 - Microsoft Entra ID Free, Microsoft Entra ID P1 for limited data on users.
 - Microsoft Entra ID P2 licenses for full access to the risky user data.
-- [Security Reader](../identity/role-based-access-control/permissions-reference#security-reader) and [Security Operator](../identity/role-based-access-control/permissions-reference#security-operator) are the least privileged roles required to use the *standard view* of the report.
-- [Security Administrator](../identity/role-based-access-control/permissions-reference#search-administrator) is required to use the *agent view* of the report and access the Identity Risk Management Agent features.
-- [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator) is required to reset passwords.
+- [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader) and [Security Operator](../identity/role-based-access-control/permissions-reference.md#security-operator) are the least privileged roles required to use the *standard view* of the report.
+- [Security Administrator](../identity/role-based-access-control/permissions-reference.md#search-administrator) is required to use the *agent view* of the report and access the Identity Risk Management Agent features.
+- [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator) is required to reset passwords.
 
 ## Risky user report
 
-The standard view of the Risky user report contains three main sections: The summary chart of risky users at each level, new risky users per day, and the full list of risky users. If you have the [Identity Risk Management Agent](identity-risk-management-agent-risky-user-report) turned on, you can use the **Agent view** to see agent suggestions and insights.
+The standard view of the Risky user report contains three main sections: The summary chart of risky users at each level, new risky users per day, and the full list of risky users. If you have the [Identity Risk Management Agent](identity-risk-management-agent-risky-user-report.md) turned on, you can use the **Agent view** to see agent suggestions and insights.
 
 The **Percentage of risky users at each risk level** chart shows a visual representation of your user and their risk levels. This visual summary allows you to quickly see the state of things in your organization. Hover over each segment of the chart to see the percentage of users at each risk level.
 
-[![Screenshot of the Percentage of risky users at each risk level chart.](media/concept-risky-user-report/risky-users-pie-chart.png)](media/concept-risky-user-report/risky-users-pie-chart.png#lightbox)
+[![Screenshot of the Percentage of risky users at each risk level chart.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-risky-user-report/risky-users-pie-chart.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-risky-user-report/risky-users-pie-chart.png#lightbox)
 
 The **New risky users per day** chart shows a timeline of when risky users were detected in your organization. The chart also indicates if risk was remediated by the user or an administrator. Hover over any point in the chart to see the breakdown of the risky users and remediation activity.
 
-[![Screenshot of the New risky users per day chart.](media/concept-risky-user-report/risky-users-bar-graph.png)](media/concept-risky-user-report/risky-users-bar-graph.png#lightbox)
+[![Screenshot of the New risky users per day chart.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-risky-user-report/risky-users-bar-graph.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-risky-user-report/risky-users-bar-graph.png#lightbox)
 
 The lower half of the report contains the full list of risky users.
 
 - Select the name of a risky user to see their risk details.
 - Select the checkbox next to one or more users to take action, such as confirm compromise or dismiss the risk.
-- If action options are greyed out, you need a higher privileged role. For more information, see [What is Microsoft Entra ID Protection](overview-identity-protection#required-roles).
+- If action options are greyed out, you need a higher privileged role. For more information, see [What is Microsoft Entra ID Protection](overview-identity-protection.md#required-roles).
 
-[![Screenshot of the risky users list.](media/concept-risky-user-report/risky-users-list.png)](media/concept-risky-user-report/risky-users-list-expanded.png#lightbox)
+[![Screenshot of the risky users list.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-risky-user-report/risky-users-list.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-risky-user-report/risky-users-list-expanded.png#lightbox)
 
 ## Risky user details
 
@@ -87,7 +87,7 @@ You can view unified risk signals in both the standard view and agent view of th
 
 The Identity Risk Score appears within the context of a selected user from the risky user report. The score, risk summary, and links to investigate further are provided to help you understand the risk and take appropriate action. Select the **View full report in Microsoft Defender** link to see the correlated signals in Microsoft Defender for Identity and investigate the risky user further.
 
-For full details on how unified risk works, prerequisites, how to enable the feature, and troubleshooting, see [Unified risk signals in Microsoft Entra ID Protection](concept-identity-protection-unified-risk).
+For full details on how unified risk works, prerequisites, how to enable the feature, and troubleshooting, see [Unified risk signals in Microsoft Entra ID Protection](concept-identity-protection-unified-risk.md).
 
 ## Take action on a risky user
 

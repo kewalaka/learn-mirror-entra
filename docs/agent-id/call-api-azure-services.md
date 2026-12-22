@@ -41,7 +41,7 @@ In this article, you adapt an ASP.NET Core agent's token acquisition to Azure SD
 
 ## Prerequisites
 
-- The [blueprint credential and ASP.NET Core services](call-api-custom#configure-the-blueprint-credential), including token acquisition. Reuse the local certificate configuration when running on a workstation. This example doesn't require the custom API's app role or consent grant.
+- The [blueprint credential and ASP.NET Core services](call-api-custom.md#configure-the-blueprint-credential), including token acquisition. Reuse the local certificate configuration when running on a workstation. This example doesn't require the custom API's app role or consent grant.
 - An existing storage account and an `agent-data` blob container. Replace `<storage-account>` in the example with the account name.
 - An Azure data-plane role assignment for the **agent identity's object ID** on that container or account, not for the blueprint or its managed identity credential.
 
@@ -68,7 +68,7 @@ The credential uses the Microsoft.Identity.Web configuration established in the 
 
 Warning
 
-Client secrets shouldn't be used as client credentials in production environments for agent identity blueprints due to security risks. Instead, use more secure authentication methods such as [federated identity credentials (FIC) with managed identities](/en-us/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) or client certificates. These methods provide enhanced security by eliminating the need to store sensitive secrets directly within your application configuration.
+Client secrets shouldn't be used as client credentials in production environments for agent identity blueprints due to security risks. Instead, use more secure authentication methods such as [federated identity credentials (FIC) with managed identities](../workload-id/workload-identity-federation-config-app-trust-managed-identity.md) or client certificates. These methods provide enhanced security by eliminating the need to store sensitive secrets directly within your application configuration.
 
 ## Call Azure Blob Storage as the agent
 
@@ -109,7 +109,7 @@ public sealed class AgentStorageService
 }
 ```
 
-`RequestAppToken = true` selects autonomous, app-only access. For a user-delegated Azure call, use [Call an Azure service as a user](aspnet-core-call-azure-api-as-user).
+`RequestAppToken = true` selects autonomous, app-only access. For a user-delegated Azure call, use [Call an Azure service as a user](aspnet-core-call-azure-api-as-user.md).
 
 The Agent ID needs an appropriate data-plane role, such as **Storage Blob Data Reader**. A management-plane role such as **Reader** doesn't grant access to blob data.
 

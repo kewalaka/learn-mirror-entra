@@ -39,15 +39,15 @@ Users call a fleet agent with an access token for the blueprint's `access_agent`
 
 ## Prerequisites
 
-- Complete [Call APIs as an agent in a fleet with ASP.NET Core](aspnet-core-fleet-call-apis-as-agent).
-- The `access_agent` scope [exposed on the blueprint](set-up-blueprint-agent-fleet#expose-the-inbound-scope).
+- Complete [Call APIs as an agent in a fleet with ASP.NET Core](aspnet-core-fleet-call-apis-as-agent.md).
+- The `access_agent` scope [exposed on the blueprint](set-up-blueprint-agent-fleet.md#expose-the-inbound-scope).
 - An upstream client that signs in users and requests the scope `api://<agent-identity-blueprint-client-id>/access_agent`.
 
 ## Configure token validation
 
-Token validation is the same as for a single agent. Use the blueprint client ID as the expected audience. For upstream client setup and validation details, see [Authenticate users to an ASP.NET Core agent API](aspnet-core-authenticate-users).
+Token validation is the same as for a single agent. Use the blueprint client ID as the expected audience. For upstream client setup and validation details, see [Authenticate users to an ASP.NET Core agent API](aspnet-core-authenticate-users.md).
 
-To limit which users can call the fleet at all, [require an app role assignment](control-user-access-agents) on the blueprint principal. Those app roles apply to every agent in the fleet.
+To limit which users can call the fleet at all, [require an app role assignment](control-user-access-agents.md) on the blueprint principal. Those app roles apply to every agent in the fleet.
 
 ## Enforce per-agent access
 

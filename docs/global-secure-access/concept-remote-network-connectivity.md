@@ -56,13 +56,13 @@ Typically, you connect remote networks, such as a branch location, to the corpor
 
 Tip
 
-For guidance on enhancing the resilience of remote networks, see [Best practices for Global Secure Access remote network resilience](remote-network-resilience).
+For guidance on enhancing the resilience of remote networks, see [Best practices for Global Secure Access remote network resilience](remote-network-resilience.md).
 
 ## How does Global Secure Access remote network connectivity work?
 
 To connect a remote network to Global Secure Access, set up an Internet Protocol Security (IPsec) tunnel between your on-premises equipment and the Global Secure Access endpoint. Route the traffic you specify through the IPsec tunnel to the nearest Global Secure Access endpoint. You can apply security policies in the Microsoft Entra admin center.
 
-Global Secure Access remote network connectivity provides a secure solution between a remote network and the Global Secure Access service. It doesn't provide a secure connection between one remote network and another. For more information about secure remote network-to-remote network connectivity, see the [Azure Virtual WAN documentation](/en-us/azure/virtual-wan/).
+Global Secure Access remote network connectivity provides a secure solution between a remote network and the Global Secure Access service. It doesn't provide a secure connection between one remote network and another. For more information about secure remote network-to-remote network connectivity, see the [Azure Virtual WAN documentation](https://learn.microsoft.com/en-us/azure/virtual-wan/).
 
 ## Supported traffic forwarding profiles
 
@@ -76,9 +76,9 @@ Remote networks support different traffic forwarding profiles for acquiring traf
 
 Important
 
-You can assign the **Microsoft traffic** and **Internet Access** traffic forwarding profiles to remote networks. The **Private Access** traffic forwarding profile requires the Global Secure Access client installed on end-user devices. For more information, see [Assign a traffic profile to a remote network](how-to-assign-traffic-profile-to-remote-network) and [Understand traffic forwarding profiles](concept-traffic-forwarding).
+You can assign the **Microsoft traffic** and **Internet Access** traffic forwarding profiles to remote networks. The **Private Access** traffic forwarding profile requires the Global Secure Access client installed on end-user devices. For more information, see [Assign a traffic profile to a remote network](how-to-assign-traffic-profile-to-remote-network.md) and [Understand traffic forwarding profiles](concept-traffic-forwarding.md).
 
-After you acquire traffic through a forwarding profile, apply security policies to it by using security profiles. The [baseline security profile](how-to-apply-security-policies-remote-network) enforces policies at the tenant level for all traffic routed through Global Secure Access, including remote network traffic. User-aware security profiles linked to Conditional Access policies require the Global Secure Access client.
+After you acquire traffic through a forwarding profile, apply security policies to it by using security profiles. The [baseline security profile](how-to-apply-security-policies-remote-network.md) enforces policies at the tenant level for all traffic routed through Global Secure Access, including remote network traffic. User-aware security profiles linked to Conditional Access policies require the Global Secure Access client.
 
 ### Traffic profile enforcement on remote network device links
 
@@ -93,7 +93,7 @@ Important
 
 To avoid unintended traffic loss, associate **both** the **Microsoft traffic profile** and the **Internet Access traffic profile** with your remote network if your license permits. This configuration ensures that the appropriate profile handles all traffic forwarded over the IPsec tunnel rather than silently dropping it at the gateway.
 
-For details on available traffic forwarding profiles and their configuration, see [Global Secure Access traffic forwarding profiles](/en-us/entra/global-secure-access/concept-traffic-forwarding).
+For details on available traffic forwarding profiles and their configuration, see [Global Secure Access traffic forwarding profiles](concept-traffic-forwarding.md).
 
 ## Why is remote network connectivity important for you?
 

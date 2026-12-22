@@ -41,7 +41,7 @@ This section provides a list of attributes that you can fetch from Workday using
 
 The table below captures the list of Workday attributes and corresponding XPATH expressions that are shipped out of the box with the Workday inbound provisioning app connector. These XPATH values are used *if no version information is specified in the connection URL or if the version is set to v21.1*.
 
-![Screenshot of Workday no version info](../../includes/governance/media/workday-inbound-tutorial/workday-url-no-version-info.png)
+![Screenshot of Workday no version info](https://learn.microsoft.com/en-us/entra/includes/governance/media/workday-inbound-tutorial/workday-url-no-version-info.png)
 
 | # | Workday Attribute Name | Workday XPATH API expression |
 | --- | --- | --- |
@@ -130,11 +130,11 @@ The table below captures the list of Workday attributes and corresponding XPATH 
 
 If you are using WWS API v30.0 or above in the connection URL as shown below:
 
-![Screenshot of Workday version info](../../includes/governance/media/workday-inbound-tutorial/workday-url-version-info.png)
+![Screenshot of Workday version info](https://learn.microsoft.com/en-us/entra/includes/governance/media/workday-inbound-tutorial/workday-url-version-info.png)
 
 ...then before turning on the provisioning job, please update the **XPATH API expressions** under **Attribute Mapping -&gt; Advanced Options -&gt; Edit attribute list for Workday** to use the values listed in the table.
 
-To configure additional XPATHs, refer to the section [Tutorial: Managing your configuration](../saas-apps/workday-inbound-tutorial#managing-your-configuration).
+To configure additional XPATHs, refer to the section [Tutorial: Managing your configuration](../saas-apps/workday-inbound-tutorial.md#managing-your-configuration).
 
 | # | Workday Attribute Name | Workday XPATH API expression |
 | --- | --- | --- |
@@ -221,9 +221,9 @@ To configure additional XPATHs, refer to the section [Tutorial: Managing your co
 
 ## Custom XPATH values
 
-The table below provides a list of other commonly used custom XPATH API expressions when provisioning workers from Workday to Active Directory or Microsoft Entra ID. Please test the XPATH API expressions provided here with your version of Workday referring to the instructions captured in the section [Tutorial: Managing your configuration](../saas-apps/workday-inbound-tutorial#managing-your-configuration).
+The table below provides a list of other commonly used custom XPATH API expressions when provisioning workers from Workday to Active Directory or Microsoft Entra ID. Please test the XPATH API expressions provided here with your version of Workday referring to the instructions captured in the section [Tutorial: Managing your configuration](../saas-apps/workday-inbound-tutorial.md#managing-your-configuration).
 
-To add more attributes to the XPATH table for the benefit of customers implementing this integration, please leave a comment below or directly [contribute](/en-us/contribute/) to the article.
+To add more attributes to the XPATH table for the benefit of customers implementing this integration, please leave a comment below or directly [contribute](https://learn.microsoft.com/en-us/contribute/) to the article.
 
 | # | Workday Attribute Name | Workday API version | Workday XPATH API expression |
 | --- | --- | --- | --- |
@@ -235,7 +235,7 @@ To add more attributes to the XPATH table for the benefit of customers implement
 
 ## Supported XPATH functions
 
-Given below is the list of XPATH functions supported by [Microsoft .NET XPATH library](/en-us/previous-versions/dotnet/netframework-4.0/ms256138%28v=vs.100%29) that you can use while creating your XPATH API expression.
+Given below is the list of XPATH functions supported by [Microsoft .NET XPATH library](https://learn.microsoft.com/en-us/previous-versions/dotnet/netframework-4.0/ms256138%28v=vs.100%29) that you can use while creating your XPATH API expression.
 
 - name
 - last

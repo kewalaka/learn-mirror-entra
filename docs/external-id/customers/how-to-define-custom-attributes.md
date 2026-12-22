@@ -37,13 +37,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Define custom user attributes in your external tenant, then add them to a sign-up user flow to collect the information your app needs.
 
-**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach). Check feature availability in the [authentication support matrix](concept-supported-features-customers#authentication-approach-supportability).
+**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach.md). Check feature availability in the [authentication support matrix](concept-supported-features-customers.md#authentication-approach-supportability).
 
 Tip
 
-This article applies to user flows in external tenants. For information about workforce tenants, see [Collect custom user attributes during B2B collaboration sign-up](../user-flow-add-custom-attributes).
+This article applies to user flows in external tenants. For information about workforce tenants, see [Collect custom user attributes during B2B collaboration sign-up](../user-flow-add-custom-attributes.md).
 
-For the Native Authentication API integrations, follow the [attribute collection contract](../../identity-platform/concept-native-authentication-user-attributes). For SDK setup, see the [platform-specific integration guidance](../../identity-platform/concept-native-authentication#how-to-use-native-authentication).
+For the Native Authentication API integrations, follow the [attribute collection contract](../../identity-platform/concept-native-authentication-user-attributes.md). For SDK setup, see the [platform-specific integration guidance](../../identity-platform/concept-native-authentication.md#how-to-use-native-authentication).
 
 For an existing V1 SDK integration, see the [MSAL Android library](https://github.com/AzureAD/microsoft-authentication-library-for-android) for library-specific attribute types. Those types don't replace the response-driven attribute contract.
 
@@ -51,40 +51,40 @@ If your app requires more information than the built-in user attributes provide,
 
 Create a custom user attribute at the tenant level so it's available to any user flow in the tenant. Then add it to your sign-up user flow. For Microsoft-hosted pages, you can also configure how it appears on the sign-up page.
 
-Learn more about custom user attributes in the [User profile attributes](concept-user-attributes) article.
+Learn more about custom user attributes in the [User profile attributes](concept-user-attributes.md) article.
 
 ## Prerequisites
 
-- An [external tenant](how-to-create-external-tenant-portal).
+- An [external tenant](how-to-create-external-tenant-portal.md).
 - Permission to manage custom user attributes and the user flow in that tenant.
-- An existing [sign-up and sign-in user flow](how-to-user-flow-sign-up-sign-in-customers) to which you can add attributes.
+- An existing [sign-up and sign-in user flow](how-to-user-flow-sign-up-sign-in-customers.md) to which you can add attributes.
 
 ## Create custom user attributes
 
 To make a custom attribute available to user flows in your tenant, follow these steps:
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **External Identities** &gt; **Overview**.
 4. Select **Custom user attributes**. The list contains all user attributes available in the tenant, including any custom user attributes that have been created. The **Attribute type** column indicates whether an attribute is built-in or custom.
 5. Select **Add**. In the **Add an attribute** pane, enter a **Name** for the custom attribute (for example, "Terms of use").
-6. In **Data Type**, choose **String**, **Boolean**, or **Int** depending on the [type of data and user input control](concept-user-attributes#custom-user-attributes-input-types) you want to create. **String** attributes default to **TextBox**. For Microsoft-hosted pages, you can change the input type to radio buttons or multiselect checkboxes under **Page layouts**.
+6. In **Data Type**, choose **String**, **Boolean**, or **Int** depending on the [type of data and user input control](concept-user-attributes.md#custom-user-attributes-input-types) you want to create. **String** attributes default to **TextBox**. For Microsoft-hosted pages, you can change the input type to radio buttons or multiselect checkboxes under **Page layouts**.
 7. (Optional) In **Description**, enter a description of the custom attribute for internal use. This description isn't visible to the user.
 
-    [![Screenshot of the pane for adding an attribute.](media/how-to-define-custom-attributes/add-attribute.png)](media/how-to-define-custom-attributes/add-attribute.png#lightbox)
+    [![Screenshot of the pane for adding an attribute.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-define-custom-attributes/add-attribute.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-define-custom-attributes/add-attribute.png#lightbox)
 8. Select **Create**. The custom attribute is now available in the list of user attributes and can be added to your user flows.
 
 ## Include the custom user attribute in a sign-up flow
 
-Follow these steps to add custom user attributes to a user flow you've already created. (If you need to create a new user flow, see [Create a sign-up and sign-in user flow for customers](how-to-user-flow-sign-up-sign-in-customers).)
+Follow these steps to add custom user attributes to a user flow you've already created. (If you need to create a new user flow, see [Create a sign-up and sign-in user flow for customers](how-to-user-flow-sign-up-sign-in-customers.md).)
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **External Identities** &gt; **User flows**.
 4. Select the user flow from the list.
 5. Select **User attributes**. The list includes any custom user attributes you created in the tenant, such as **Terms of use**. Choose all the attributes you want to collect from the user during sign-up.
 
-    [![Screenshot of the user attribute options on the Create a user flow page.](media/how-to-define-custom-attributes/user-attributes.png)](media/how-to-define-custom-attributes/user-attributes.png#lightbox)
+    [![Screenshot of the user attribute options on the Create a user flow page.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-define-custom-attributes/user-attributes.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-define-custom-attributes/user-attributes.png#lightbox)
 6. Select **Save**.
 
 ### Configure the user input types and page layout
@@ -124,7 +124,7 @@ To configure a single-select checkbox, follow these steps:
         `I have read and agree to the [terms of use](https://woodgrove.com/terms-of-use) and the [privacy policy](https://woodgrove.com/privacy)`.
 3. Select **Ok**.
 
-    [![Screenshot of updating the checkbox label in the page layout options.](media/how-to-define-custom-attributes/page-layout-single-checkbox.png)](media/how-to-define-custom-attributes/page-layout-single-checkbox.png#lightbox)
+    [![Screenshot of updating the checkbox label in the page layout options.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-define-custom-attributes/page-layout-single-checkbox.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-define-custom-attributes/page-layout-single-checkbox.png#lightbox)
 4. On the **Page layouts** page, select **Save**.
 
 ### Configure multiselect checkboxes (CheckboxMultiSelect)
@@ -143,7 +143,7 @@ To configure multiselect checkboxes, follow these steps:
     - Under **Values**, enter a value to be written on the user object and returned as the claim if the user selects the checkbox.
 6. Select **Ok**.
 
-    [![Screenshot of adding a multiselect checkbox to a string attribute in the page layout options.](media/how-to-define-custom-attributes/page-layout-multicheckbox.png)](media/how-to-define-custom-attributes/page-layout-multicheckbox.png#lightbox)
+    [![Screenshot of adding a multiselect checkbox to a string attribute in the page layout options.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-define-custom-attributes/page-layout-multicheckbox.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-define-custom-attributes/page-layout-multicheckbox.png#lightbox)
 7. On the **Page layouts** page, select **Save**.
 
 ### Configure radio buttons (RadioSingleSelect)
@@ -162,7 +162,7 @@ To configure radio buttons, follow these steps:
     - Under **Values**, enter a value to be written on the user object and returned as the claim if the user selects the radio button.
 6. Select **Ok**.
 
-    [![Screenshot of adding a radio button to a string attribute in the page layout options.](media/how-to-define-custom-attributes/page-layout-radio-button.png)](media/how-to-define-custom-attributes/page-layout-radio-button.png#lightbox)
+    [![Screenshot of adding a radio button to a string attribute in the page layout options.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-define-custom-attributes/page-layout-radio-button.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-define-custom-attributes/page-layout-radio-button.png#lightbox)
 7. On the **Page layouts** page, select **Save**.
 
 ## Configure attribute visibility and editability with Microsoft Graph
@@ -177,15 +177,15 @@ Each attribute supports the following flags:
 Examples:
 
 - To show the attribute on the page but prevent users from editing it, set `hidden` to `false` and `editable` to `false`.
-- To hide the attribute from the page while still allowing it to be set programmatically, set `hidden` to `true` and `editable` to `true`. For example, you can assign a value to the attribute by [creating a custom authentication extension for an attribute collection submit event](../../identity-platform/custom-extension-attribute-collection?toc=/entra/external-id/toc.json&amp;bc=/entra/external-id/breadcrumb/toc.json).
+- To hide the attribute from the page while still allowing it to be set programmatically, set `hidden` to `true` and `editable` to `true`. For example, you can assign a value to the attribute by [creating a custom authentication extension for an attribute collection submit event](https://learn.microsoft.com/en-us/entra/identity-platform/custom-extension-attribute-collection?toc=/entra/external-id/toc.json&bc=/entra/external-id/breadcrumb/toc.json).
 
-To set the hidden and editable flags using Microsoft Graph, use the [authenticationAttributeCollectionInputConfiguration](/en-us/graph/api/resources/authenticationattributecollectioninputconfiguration) resource type. For reference, see the example on [updating the page layout of a self-service sign up user flow](/en-us/graph/api/authenticationeventsflow-update#example-2-update-the-page-layout-of-a-self-service-sign-up-user-flow).
+To set the hidden and editable flags using Microsoft Graph, use the [authenticationAttributeCollectionInputConfiguration](https://learn.microsoft.com/en-us/graph/api/resources/authenticationattributecollectioninputconfiguration) resource type. For reference, see the example on [updating the page layout of a self-service sign up user flow](https://learn.microsoft.com/en-us/graph/api/authenticationeventsflow-update#example-2-update-the-page-layout-of-a-self-service-sign-up-user-flow).
 
-The Native Authentication API has its own attribute descriptors and submission fields. Use its [attribute collection contract](../../identity-platform/concept-native-authentication-user-attributes), not the Graph configuration property names, when collecting values in your interface.
+The Native Authentication API has its own attribute descriptors and submission fields. Use its [attribute collection contract](../../identity-platform/concept-native-authentication-user-attributes.md), not the Graph configuration property names, when collecting values in your interface.
 
 ## Find the application ID for the extensions app
 
-[Custom user attributes](concept-user-attributes#custom-user-attributes) are [stored in an app named *b2c-extensions-app*](concept-user-attributes#where-custom-user-attributes-are-stored). After a user enters a value for the custom attribute during sign-up, it's added to the user object and can be called via the Microsoft Graph API using the naming convention `extension_{appId-without-hyphens}_{custom-attribute-name}` where:
+[Custom user attributes](concept-user-attributes.md#custom-user-attributes) are [stored in an app named *b2c-extensions-app*](concept-user-attributes.md#where-custom-user-attributes-are-stored). After a user enters a value for the custom attribute during sign-up, it's added to the user object and can be called via the Microsoft Graph API using the naming convention `extension_{appId-without-hyphens}_{custom-attribute-name}` where:
 
 - `{appId-without-hyphens}` is the stripped version of the client ID for the *b2c-extensions-app*.
 - `{custom-attribute-name}` is the name you assigned to the custom attribute.
@@ -201,4 +201,4 @@ For example, if you create a custom attribute named **loyaltyNumber**, refer to 
 
 ## Add custom user attributes to the ID token
 
-When users sign in to your app, it receives an ID token containing user details called claims. You can include custom user attributes as claims. For instructions, see [Add attributes to the ID token returned to your application](how-to-add-attributes-to-token).
+When users sign in to your app, it receives an ID token containing user details called claims. You can include custom user attributes as claims. For instructions, see [Add attributes to the ID token returned to your application](how-to-add-attributes-to-token.md).

@@ -57,7 +57,7 @@ The following table outlines the most common and supported sync scenarios.
 | Synchronize from cloud to on-premises LDAP | N/A | N/A | ● | ● |
 | Synchronize from cloud to on-premises SQL | N/A | N/A | ● | ● |
 
-For steps to configure device synchronization in Cloud Sync, see [Configure device sync with Microsoft Entra Cloud Sync](cloud-sync/device-sync).
+For steps to configure device synchronization in Cloud Sync, see [Configure device sync with Microsoft Entra Cloud Sync](cloud-sync/device-sync.md).
 
 ## Supported provisioning scenarios
 
@@ -67,7 +67,7 @@ The following table outlines the common and supported provisioning scenarios.
 | --- | --- | --- | --- | --- |
 | Group provisioning to Active Directory | ● | N/A | ● | N/A |
 
-For more information, see [Supported topologies for Cloud Sync](cloud-sync/plan-cloud-sync-topologies) and [Supported topologies for Connect Sync](connect/plan-connect-topologies).
+For more information, see [Supported topologies for Cloud Sync](cloud-sync/plan-cloud-sync-topologies.md) and [Supported topologies for Connect Sync](connect/plan-connect-topologies.md).
 
 ## Additional information
 
@@ -79,19 +79,19 @@ For more information, see [Supported topologies for Cloud Sync](cloud-sync/plan-
 
 ## Cloud Sync and Connect Sync in parallel
 
-You can run Cloud Sync and Microsoft Entra Connect in the same forest. For example, you might use Cloud Sync for most scenarios and Microsoft Entra Connect for scenarios that require its features. The tutorial [Migrate to Microsoft Entra Cloud Sync for an existing synced AD forest](cloud-sync/tutorial-pilot-aadc-aadccp) shows how to run both tools.
+You can run Cloud Sync and Microsoft Entra Connect in the same forest. For example, you might use Cloud Sync for most scenarios and Microsoft Entra Connect for scenarios that require its features. The tutorial [Migrate to Microsoft Entra Cloud Sync for an existing synced AD forest](cloud-sync/tutorial-pilot-aadc-aadccp.md) shows how to run both tools.
 
 ## Common authentication methods and scenarios
 
 Hybrid identity scenarios use one of three authentication methods. The three methods are:
 
-- **[Password hash synchronization (PHS)](connect/whatis-phs)**
-- **[Pass-through authentication (PTA)](connect/how-to-connect-pta)**
-- **[Federation (AD FS)](connect/whatis-fed)**
+- **[Password hash synchronization (PHS)](connect/whatis-phs.md)**
+- **[Pass-through authentication (PTA)](connect/how-to-connect-pta.md)**
+- **[Federation (AD FS)](connect/whatis-fed.md)**
 
-These authentication methods also provide [single-sign on](connect/how-to-connect-sso) capabilities. Single-sign on automatically signs your users in when they are on their corporate devices, connected to your corporate network.
+These authentication methods also provide [single-sign on](connect/how-to-connect-sso.md) capabilities. Single-sign on automatically signs your users in when they are on their corporate devices, connected to your corporate network.
 
-For additional information, see [Choose the right authentication method for your Microsoft Entra hybrid identity solution](connect/choose-ad-authn).
+For additional information, see [Choose the right authentication method for your Microsoft Entra hybrid identity solution](connect/choose-ad-authn.md).
 
 | I need to: | PHS and SSO | PTA and SSO | Federation |
 | --- | --- | --- | --- |

@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # FAQ for Microsoft-provided SMS and voice retirement - Microsoft Entra ID
 
-This article answers frequently asked questions about the retirement of Microsoft-provided SMS and voice authentication in Microsoft Entra ID. For the full timeline and migration guidance, see [Passkeys by default and retirement of Microsoft-provided SMS and voice authentication](concept-sms-voice-retirement).
+This article answers frequently asked questions about the retirement of Microsoft-provided SMS and voice authentication in Microsoft Entra ID. For the full timeline and migration guidance, see [Passkeys by default and retirement of Microsoft-provided SMS and voice authentication](concept-sms-voice-retirement.md).
 
 ## Why is Microsoft provided telecom delivery for SMS and Voice ending?
 
@@ -60,7 +60,7 @@ The July 1, 2027 retirement date for Global Administrators applies only while yo
 
 ## Will there be costs associated with using a telephony provider through Microsoft Security Store?
 
-Yes. Pricing varies by telephony provider and region. Costs depend on your usage, geographic distribution, selected provider, and offer. Review the Soprano and Telesign offers in the [telephony provider FAQ](telephony-providers-faq#costs-and-billing) for specific pricing and commercial details.
+Yes. Pricing varies by telephony provider and region. Costs depend on your usage, geographic distribution, selected provider, and offer. Review the Soprano and Telesign offers in the [telephony provider FAQ](telephony-providers-faq.md#costs-and-billing) for specific pricing and commercial details.
 
 However, migrating Microsoft provided SMS and voice users to Passkeys incur no additional cost.
 
@@ -68,19 +68,19 @@ However, migrating Microsoft provided SMS and voice users to Passkeys incur no a
 
 Starting September 1, 2026, users enabled for SMS or voice in the Microsoft Entra Authentication Methods Policy (AMP), or in legacy MFA settings, are automatically enabled for passkeys in AMP. These users are scoped to a passkey profile that allows all types of passkeys. As a one-time change, your registration campaign settings are updated to **Microsoft managed** to target passkeys and bring these users into scope.
 
-When these users next sign in and complete MFA, the registration campaign nudges them to register a passkey. By default, users have unlimited snoozes of the nudge prompt. To stop automatic passkey enablement, use the [temporary opt-out](concept-sms-voice-retirement#temporarily-opt-out-of-the-automatic-passkey-enablement). If the registration campaign already changed to **Microsoft managed**, disable it separately to stop campaign nudges.
+When these users next sign in and complete MFA, the registration campaign nudges them to register a passkey. By default, users have unlimited snoozes of the nudge prompt. To stop automatic passkey enablement, use the [temporary opt-out](concept-sms-voice-retirement.md#temporarily-opt-out-of-the-automatic-passkey-enablement). If the registration campaign already changed to **Microsoft managed**, disable it separately to stop campaign nudges.
 
 ## Why can't I turn off passkeys, and why do I see an SMS/voice target in my passkey profiles?
 
 The **SMS/voice** target scoped to the **SMS/voice user Passkeys** profile is part of automatic passkey enablement for SMS and voice users. This dynamic enablement automatically enables users for passkeys in the Microsoft Entra Authentication Methods Policy (AMP) if they're enabled for SMS or voice in AMP or in legacy MFA settings. These users are scoped to a passkey profile that allows all types of passkeys.
 
-While automatic enablement applies, you can't turn off passkeys for these users through the passkey settings. If you don't want this configuration, use the [temporary opt-out](concept-sms-voice-retirement#temporarily-opt-out-of-the-automatic-passkey-enablement). After you opt out, automatic passkey enablement no longer applies, and you can edit the passkey settings.
+While automatic enablement applies, you can't turn off passkeys for these users through the passkey settings. If you don't want this configuration, use the [temporary opt-out](concept-sms-voice-retirement.md#temporarily-opt-out-of-the-automatic-passkey-enablement). After you opt out, automatic passkey enablement no longer applies, and you can edit the passkey settings.
 
 ## I opted out. Why are some users still nudged to register a passkey?
 
 Changing the registration campaign to **Microsoft managed** was a one-time change. Opting out of automatic passkey enablement doesn't undo a registration campaign change that already occurred, so users can still receive passkey registration nudges.
 
-To stop registration campaign nudges, go to **Entra ID** &gt; **Authentication methods** &gt; **Registration campaign** in the Microsoft Entra admin center, select **Edit**, set **State** to **Disabled**, and select **Save**. For more information, see [Configure the registration campaign policy](how-to-mfa-registration-campaign#enable-the-registration-campaign-policy-by-using-the-microsoft-entra-admin-center).
+To stop registration campaign nudges, go to **Entra ID** &gt; **Authentication methods** &gt; **Registration campaign** in the Microsoft Entra admin center, select **Edit**, set **State** to **Disabled**, and select **Save**. For more information, see [Configure the registration campaign policy](how-to-mfa-registration-campaign.md#enable-the-registration-campaign-policy-by-using-the-microsoft-entra-admin-center).
 
 Disabling the registration campaign doesn't opt users out of the blocking passkey registration requirement on their applicable SMS and voice retirement date.
 
@@ -98,7 +98,7 @@ Microsoft is also planning to introduce support to change password for users who
 
 Instead of Microsoft-provided SMS or voice, you can contract directly with a supported telephony provider through Microsoft Security Store. You get regional control and can select a provider that meets your local security and compliance requirements. This option is for customers who have a regulated or operational requirement for a telephony channel.
 
-Soprano and Telesign are the initial telephony providers available during the private preview. More providers will become available by general availability. The configuration experience becomes available beginning October 30, 2026. For provider and offer information, see [Choose a telephony provider for SMS and voice authentication](concept-telephony-providers).
+Soprano and Telesign are the initial telephony providers available during the private preview. More providers will become available by general availability. The configuration experience becomes available beginning October 30, 2026. For provider and offer information, see [Choose a telephony provider for SMS and voice authentication](concept-telephony-providers.md).
 
 ## Where can I see if my tenant is in scope?
 
@@ -113,10 +113,10 @@ This timeline applies to public cloud environments, including GCC. Other cloud e
 Passkeys remain the recommended option where supported. However, availability can vary by device, browser, and app, including on Android devices in China. If users can't use mobile passkeys, your organization can consider these options:
 
 - **FIDO2 security keys:** Use a supported hardware security key as a phishing-resistant alternative to mobile passkeys.
-- **Authenticator verification codes:** Use time-based one-time password (TOTP) codes generated by Microsoft Authenticator or another OATH TOTP-compatible app. TOTP doesn't depend on SMS delivery or push notifications, but isn't phishing-resistant and doesn't satisfy a Conditional Access policy that requires phishing-resistant authentication. For more information, see [OATH tokens](concept-authentication-oath-tokens).
-- **A telephony provider:** If users still need SMS or voice for business, regulatory, or technical reasons, configure a supported provider through Microsoft Security Store and migrate those users before their applicable retirement date. See [Choose a telephony provider for SMS and voice authentication](concept-telephony-providers).
+- **Authenticator verification codes:** Use time-based one-time password (TOTP) codes generated by Microsoft Authenticator or another OATH TOTP-compatible app. TOTP doesn't depend on SMS delivery or push notifications, but isn't phishing-resistant and doesn't satisfy a Conditional Access policy that requires phishing-resistant authentication. For more information, see [OATH tokens](concept-authentication-oath-tokens.md).
+- **A telephony provider:** If users still need SMS or voice for business, regulatory, or technical reasons, configure a supported provider through Microsoft Security Store and migrate those users before their applicable retirement date. See [Choose a telephony provider for SMS and voice authentication](concept-telephony-providers.md).
 
-After you enable software OATH tokens for users, they can use Microsoft Authenticator or another OATH TOTP-compatible app to generate verification codes. Third-party software OATH tokens are enabled for sign-in by default unless disabled by an administrator, providing an alternative where Microsoft Authenticator is unavailable. For more information, see [Manage third-party software OATH tokens](how-to-mfa-manage-oath-tokens#manage-third-party-software-oath-tokens).
+After you enable software OATH tokens for users, they can use Microsoft Authenticator or another OATH TOTP-compatible app to generate verification codes. Third-party software OATH tokens are enabled for sign-in by default unless disabled by an administrator, providing an alternative where Microsoft Authenticator is unavailable. For more information, see [Manage third-party software OATH tokens](how-to-mfa-manage-oath-tokens.md#manage-third-party-software-oath-tokens).
 
 TOTP remains supported for existing and new registrations after February 1, 2027, subject to your organization's policies. Users who have registered and use TOTP for MFA won't receive the blocking passkey registration prompt. The blocking nudge applies to users whose only available MFA method is Microsoft-provided SMS or voice and who haven't been migrated to a telephony provider.
 

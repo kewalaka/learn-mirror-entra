@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Warning
 
-**Microsoft-provided SMS and voice authentication is retiring February 1, 2027.** This retirement includes SMS first-factor sign-in. Move users to passkeys or configure a customer-managed telecom provider to avoid sign-in disruption. For details, see [SMS and voice authentication retirement](concept-sms-voice-retirement).
+**Microsoft-provided SMS and voice authentication is retiring February 1, 2027.** This retirement includes SMS first-factor sign-in. Move users to passkeys or configure a customer-managed telecom provider to avoid sign-in disruption. For details, see [SMS and voice authentication retirement](concept-sms-voice-retirement.md).
 
 The SMS authentication method in Microsoft Entra ID supports two separate features. Users can receive an SMS code for multifactor authentication (MFA) or self-service password reset (SSPR). You can also separately enable **SMS first-factor sign-in**. Only SMS first-factor sign-in lets users enter a registered phone number and one-time passcode (OTP) instead of a username and password.
 
@@ -55,13 +55,13 @@ Important
 
 SMS isn't a recommended authentication method because it's susceptible to known attacks. Microsoft recommends phishing-resistant authentication methods for improved security. Migrate users to one of the following methods:
 
-- [Passkeys (FIDO2)](concept-authentication-passkeys-fido2)
-- [Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/hello-overview)
-- [Certificate-based authentication](concept-certificate-based-authentication)
+- [Passkeys (FIDO2)](concept-authentication-passkeys-fido2.md)
+- [Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-overview)
+- [Certificate-based authentication](concept-certificate-based-authentication.md)
 
-SMS first-factor sign-in was designed to simplify the sign-in experience for frontline workers. It isn't recommended for information workers. For frontline shared-device scenarios, consider [QR code authentication](concept-authentication-qr-code).
+SMS first-factor sign-in was designed to simplify the sign-in experience for frontline workers. It isn't recommended for information workers. For frontline shared-device scenarios, consider [QR code authentication](concept-authentication-qr-code.md).
 
-This article explains how to configure the SMS authentication method policy and the additional steps required for SMS first-factor sign-in. For a list of apps that support SMS first-factor sign-in, see [App support for SMS-based authentication](how-to-authentication-sms-supported-apps).
+This article explains how to configure the SMS authentication method policy and the additional steps required for SMS first-factor sign-in. For a list of apps that support SMS first-factor sign-in, see [App support for SMS-based authentication](how-to-authentication-sms-supported-apps.md).
 
 ## Before you begin
 
@@ -69,8 +69,8 @@ Here are some important points before you start:
 
 - Don't enable SMS authentication for new deployments. Migrate existing users to a more secure authentication method before February 1, 2027.
 - If you must maintain SMS first-factor sign-in during the retirement transition, enable it only for frontline workers.
-- If you enable SMS authentication, make sure you follow best practices for using security controls for work or home access for frontline workers. For more information, see [Best practices to protect frontline workers](/en-us/entra/identity-platform/security-best-practices-for-frontline-workers).
-- For frontline workers, migrate to QR code authentication. For more information, see [Authentication methods in Microsoft Entra ID - QR code authentication method](/en-us/entra/identity/authentication/concept-authentication-qr-code).
+- If you enable SMS authentication, make sure you follow best practices for using security controls for work or home access for frontline workers. For more information, see [Best practices to protect frontline workers](../../identity-platform/security-best-practices-for-frontline-workers.md).
+- For frontline workers, migrate to QR code authentication. For more information, see [Authentication methods in Microsoft Entra ID - QR code authentication method](concept-authentication-qr-code.md).
 
 ## Prerequisites
 
@@ -79,8 +79,8 @@ To complete this article, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription.
-    - If needed, [create a Microsoft Entra tenant](../../fundamentals/sign-up-organization) or [associate an Azure subscription with your account](../../fundamentals/how-subscriptions-associated-directory).
-- You need at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) role in your Microsoft Entra tenant to enable SMS-based authentication.
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/entra/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](../../fundamentals/how-subscriptions-associated-directory.md).
+- You need at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) role in your Microsoft Entra tenant to enable SMS-based authentication.
 - Each user that's enabled in the SMS authentication method policy must be licensed, even if they don't use it. Each enabled user must have one of the following licenses for Microsoft Entra ID, EMS, or Microsoft 365:
     - [Microsoft 365 F1 or F3](https://www.microsoft.com/licensing/news/m365-firstline-workers)
     - [Microsoft Entra ID P1 or P2](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing)
@@ -96,7 +96,7 @@ Here are some known issues:
 - SMS first-factor sign-in isn't supported for B2B accounts.
 - Federated users can't use SMS first-factor sign-in in the home tenant. They can use it only for cloud authentication.
 - For MFA, Microsoft Entra ID automatically uses the user's default authentication method. If the default is SMS or voice call, some apps prompt the user to select **Text** or **Call** before sending the verification.
-- [Cross-tenant synchronization](/en-us/entra/identity/app-provisioning/known-issues?pivots=cross-tenant-synchronization) doesn't support users with SMS first-factor sign-in enabled.
+- [Cross-tenant synchronization](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/known-issues?pivots=cross-tenant-synchronization) doesn't support users with SMS first-factor sign-in enabled.
 
 ## Configure the SMS authentication method policy
 
@@ -106,15 +106,15 @@ Note
 
 To reduce phishing and fraud risks, Microsoft will disable SMS first-factor sign-in for tenants with no SMS first-factor sign-in traffic in the last 30 days. Tenant administrators can re-enable SMS first-factor sign-in at any time by selecting the **Enable first factor sign-in** checkbox.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt; **Policies**.
 3. From the list of available authentication methods, select **SMS**.
 
-    ![Screenshot that shows how to select the SMS authentication method.](media/howto-authentication-sms-signin/authentication-methods-policy.png)
+    ![Screenshot that shows how to select the SMS authentication method.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-authentication-sms-signin/authentication-methods-policy.png)
 4. Select **Enable**.
 5. Under **Target**, select **All users** or **Select users**. If you choose **Select users**, add the groups that should be able to use SMS.
 
-    ![Screenshot of SMS settings with the Enable first factor sign-in checkbox selected.](media/howto-authentication-sms-signin/enable-sms-authentication-method.png)
+    ![Screenshot of SMS settings with the Enable first factor sign-in checkbox selected.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-authentication-sms-signin/enable-sms-authentication-method.png)
 6. Select **Save**.
 
 If users need SMS only for MFA and SSPR, don't select **Enable first factor sign-in**. Users still need to register a phone number before they can use SMS.
@@ -134,7 +134,7 @@ Every user who uses SMS for MFA, SSPR, or first-factor sign-in needs a phone num
 
 A phone number registered for MFA or SSPR isn't automatically enabled for SMS first-factor sign-in. If the user already has a phone number, they can [set up SMS first-factor sign-in](https://support.microsoft.com/account-billing/set-up-sms-sign-in-as-a-phone-verification-method-0aa5b3b3-a716-4ff2-b0d6-31d2bcfbac42) in My Account.
 
-To add a phone number for a user as an administrator, you need at least the [Authentication Administrator](../role-based-access-control/permissions-reference#authentication-administrator) role:
+To add a phone number for a user as an administrator, you need at least the [Authentication Administrator](../role-based-access-control/permissions-reference.md#authentication-administrator) role:
 
 1. In the Microsoft Entra admin center, browse to **Entra ID** &gt; **Users**.
 2. Select a user targeted by the SMS authentication method policy, and then select **Authentication methods**.
@@ -142,7 +142,7 @@ To add a phone number for a user as an administrator, you need at least the [Aut
 4. Enter the user's phone number, including the country code, such as *+1 4251234567*. The Microsoft Entra admin center validates the phone number format.
 5. From the **Phone type** list, select **Mobile**, **Alternate mobile**, or **Other**, as appropriate.
 
-    ![Screenshot showing how to set a phone number for a user in the Microsoft Entra admin center to use with SMS authentication.](media/howto-authentication-sms-signin/set-user-phone-number.png)
+    ![Screenshot showing how to set a phone number for a user in the Microsoft Entra admin center to use with SMS authentication.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-authentication-sms-signin/set-user-phone-number.png)
 
     The phone number must be unique in your tenant. If you try to use the same phone number for multiple users, an error message is shown.
 6. Select **Add**.
@@ -157,16 +157,16 @@ These steps test only SMS first-factor sign-in. They don't test SMS as an MFA or
 2. Select **Sign in**.
 3. Enter the phone number configured for the user, and then select **Next**.
 
-    ![Screenshot where to enter a phone number at the sign-in prompt for the test user.](media/howto-authentication-sms-signin/sign-in-with-phone-number.png)
+    ![Screenshot where to enter a phone number at the sign-in prompt for the test user.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-authentication-sms-signin/sign-in-with-phone-number.png)
 4. Enter the six-digit code sent to the user's phone number.
 
-    ![Screenshot showing where to enter the SMS confirmation code sent to the user's phone number.](media/howto-authentication-sms-signin/sign-in-with-phone-number-confirmation-code.png)
+    ![Screenshot showing where to enter the SMS confirmation code sent to the user's phone number.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-authentication-sms-signin/sign-in-with-phone-number-confirmation-code.png)
 
 The user is signed in without entering a username or password.
 
 ## Troubleshoot SMS first-factor sign-in
 
-Use the following guidance if you have problems enabling or using SMS first-factor sign-in. For a list of supported apps, see [App support for SMS-based authentication](how-to-authentication-sms-supported-apps).
+Use the following guidance if you have problems enabling or using SMS first-factor sign-in. For a list of supported apps, see [App support for SMS-based authentication](how-to-authentication-sms-supported-apps.md).
 
 ### Phone number already set for a user account
 

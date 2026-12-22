@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Create a custom authentication extension for OnAttributeCollectionStart and OnAttributeCollectionSubmit events (preview) - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 This article describes how to extend the user sign-up experience in Microsoft Entra External ID for customers. In customer sign-up user flows, event listeners can be used to extend the attribute collection process before attribute collection and at the time of attribute submission:
 
@@ -45,7 +45,7 @@ In addition to creating a custom authentication extension for the attribute coll
 ## Prerequisites
 
 - To use Azure services, including Azure Functions, you need an Azure subscription. If you don't have an existing Azure account, you can sign up for a [free trial](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) or use your [Visual Studio Subscription](https://visualstudio.microsoft.com/subscriptions/) benefits when you [create an account](https://account.windowsazure.com/Home/Index).
-- A [sign-up and sign-in user flow](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers).
+- A [sign-up and sign-in user flow](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers.md).
 
 ## Step 1: Create a custom authentication extensions REST API (Azure Function app)
 
@@ -593,7 +593,7 @@ public class ContinueWithDefaultBehavior {
 
 In this step, you register a custom authentication extension that is used by Microsoft Entra ID to call your Azure function. The custom authentication extension contains information about your REST API endpoint, the attribute collection start and submit actions that it parses from your REST API, and how to authenticate to your REST API.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference#application-developer) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference#authentication-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-developer) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **Custom authentication extensions**.
 3. Select **Create a custom extension**.
 4. In **Basics**, select the **AttributeCollectionStart** event or the **AttributeCollectionSubmit** event, and then select **Next**. Be sure that this matches the configuration in the previous step.
@@ -622,12 +622,12 @@ Now you can associate the custom authentication extension with one or more of yo
 
 Note
 
-If you need to create a user flow, follow the steps in [Create a sign-up and sign-in user flow for customers](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers).
+If you need to create a user flow, follow the steps in [Create a sign-up and sign-in user flow for customers](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers.md).
 
 ### 3.1 Add the custom authentication extension to an existing user flow
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference#application-developer) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference#authentication-administrator)
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/custom-extension-attribute-collection/settings-icon.png) in the top menu to switch to your external tenant.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-developer) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-administrator)
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-attribute-collection/settings-icon.png) in the top menu to switch to your external tenant.
 3. Browse to **Entra ID** &gt; **External Identities** &gt; **User flows**.
 4. Select the user flow from the list.
 5. Select **Custom authentication extensions**.
@@ -646,7 +646,7 @@ Follow these steps to register the **jwt.ms** web application:
 
 ### 4.1 Register the jwt.ms web application
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference#application-developer).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-developer).
 2. Browse to **Entra ID** &gt; **App registrations**.
 3. Select **New registration**.
 4. Enter a **Name** for the application. For example, **My Test application**.
@@ -664,7 +664,7 @@ The **jwt.ms** test application uses the implicit flow. Enable implicit flow in 
 
 Important
 
-Microsoft recommends using the most secure authentication flow available. The authentication flow used for testing in this procedure requires a very high degree of trust in the application, and carries risks that are not present in other flows. This approach shouldn't be used for authenticating users to your production apps ([learn more](v2-oauth2-implicit-grant-flow)).
+Microsoft recommends using the most secure authentication flow available. The authentication flow used for testing in this procedure requires a very high degree of trust in the application, and carries risks that are not present in other flows. This approach shouldn't be used for authenticating users to your production apps ([learn more](v2-oauth2-implicit-grant-flow.md)).
 
 1. Under **Manage**, select **Authentication**.
 2. Under **Implicit grant and hybrid flows**, select the **ID tokens (used for implicit and hybrid flows)** checkbox.
@@ -697,7 +697,7 @@ If the Azure function app is hosted in a different Azure tenant than the tenant 
 10. Unselect the **Token store** option.
 11. Select **Add** to add authentication to your Azure Function.
 
-    [![Screenshot that shows how to add authentication to your function app while in a external tenant.](media/custom-extension-attribute-collection/add-identity-provider-auth-function-app-customer.png)](media/custom-extension-attribute-collection/add-identity-provider-auth-function-app-customer.png#lightbox)
+    [![Screenshot that shows how to add authentication to your function app while in a external tenant.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-attribute-collection/add-identity-provider-auth-function-app-customer.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-attribute-collection/add-identity-provider-auth-function-app-customer.png#lightbox)
 
 ### 5.2 Using OpenID Connect identity provider
 

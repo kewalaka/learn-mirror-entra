@@ -45,8 +45,8 @@ This view gives you a clearer understanding of your license count, the value you
 
 - The tenant must have a paid Microsoft Entra license (for example, Microsoft Entra ID P1, P2, or Microsoft Entra Suite).
 - This feature is only available in public clouds.
-- The least privileged role is [Reports Reader](../identity/role-based-access-control/permissions-reference#reports-reader).
-    - The following roles can also access this page: [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator), [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator), [Global Reader](../identity/role-based-access-control/permissions-reference#global-reader), [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator), [Security Reader](../identity/role-based-access-control/permissions-reference#security-reader), and [Security Operator](../identity/role-based-access-control/permissions-reference#security-operator).
+- The least privileged role is [Reports Reader](../identity/role-based-access-control/permissions-reference.md#reports-reader).
+    - The following roles can also access this page: [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator), [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator), [Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader), [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator), [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader), and [Security Operator](../identity/role-based-access-control/permissions-reference.md#security-operator).
 
 ## Access the license usage insights page
 
@@ -55,7 +55,7 @@ This view gives you a clearer understanding of your license count, the value you
 
 You can also navigate directly to the [License usage](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/LicensesMenuBlade/%7E/LicenseUtilization) page.
 
-[![Screenshot of the License usage page in the Microsoft Entra admin center showing license entitlements and product usage insights.](media/concept-license-usage-insights/license-usage-overview.png)](media/concept-license-usage-insights/license-usage-overview.png#lightbox)
+[![Screenshot of the License usage page in the Microsoft Entra admin center showing license entitlements and product usage insights.](https://learn.microsoft.com/en-us/entra/fundamentals/media/concept-license-usage-insights/license-usage-overview.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/concept-license-usage-insights/license-usage-overview.png#lightbox)
 
 ## License entitlements
 

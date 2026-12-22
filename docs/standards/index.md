@@ -42,87 +42,87 @@ Azure and Microsoft Entra ID offer compliance certifications. Learn to configure
 
 ### Overview
 
-- [NIST AAL overview](nist-overview)
-- [FedRAMP High impact overview](configure-for-fedramp-high-impact)
-- [Configure Microsoft Entra ID for Memorandum 22-09 requirements](memo-22-09-meet-identity-requirements)
-- [Configure Microsoft Entra ID for CMMC compliance](configure-for-cmmc-compliance)
-- [Configure Microsoft Entra ID for HIPAA compliance](hipaa-configure-for-compliance)
-- [Configure Microsoft Entra ID for HITRUST compliance](hipaa-hitrust-controls)
-- [Configure Microsoft Entra ID for PCI-DSS compliance](pci-dss-guidance)
+- [NIST AAL overview](nist-overview.md)
+- [FedRAMP High impact overview](configure-for-fedramp-high-impact.md)
+- [Configure Microsoft Entra ID for Memorandum 22-09 requirements](memo-22-09-meet-identity-requirements.md)
+- [Configure Microsoft Entra ID for CMMC compliance](configure-for-cmmc-compliance.md)
+- [Configure Microsoft Entra ID for HIPAA compliance](hipaa-configure-for-compliance.md)
+- [Configure Microsoft Entra ID for HITRUST compliance](hipaa-hitrust-controls.md)
+- [Configure Microsoft Entra ID for PCI-DSS compliance](pci-dss-guidance.md)
 
 ## Understand NIST AALs
 
 ### Overview
 
-- [Authenticator assurance levels](nist-about-authenticator-assurance-levels)
-- [Authenticator basics](nist-authentication-basics)
-- [Types and methods](nist-authenticator-types)
+- [Authenticator assurance levels](nist-about-authenticator-assurance-levels.md)
+- [Authenticator basics](nist-authentication-basics.md)
+- [Types and methods](nist-authenticator-types.md)
 
 ## Configure NIST AALs
 
 ### How-To Guide
 
-- [Configure NIST AAL 1](nist-authenticator-assurance-level-1)
-- [Configure NIST AAL 2](nist-authenticator-assurance-level-2)
-- [Configure NIST AAL 3](nist-authenticator-assurance-level-3)
+- [Configure NIST AAL 1](nist-authenticator-assurance-level-1.md)
+- [Configure NIST AAL 2](nist-authenticator-assurance-level-2.md)
+- [Configure NIST AAL 3](nist-authenticator-assurance-level-3.md)
 
 ## Configure FedRAMP controls
 
 ### How-To Guide
 
-- [Configure access controls](fedramp-access-controls)
-- [Configure identification and authentication controls](fedramp-identification-and-authentication-controls)
-- [Configure additional controls](fedramp-other-controls)
+- [Configure access controls](fedramp-access-controls.md)
+- [Configure identification and authentication controls](fedramp-identification-and-authentication-controls.md)
+- [Configure additional controls](fedramp-other-controls.md)
 
 ## Meet identity requirements of memorandum 22-09
 
 ### How-To Guide
 
-- [Enterprise-wide identity management system](memo-22-09-enterprise-wide-identity-management-system)
-- [Meet multifactor authentication requirements](memo-22-09-multi-factor-authentication)
-- [Meet authorization requirements](memo-22-09-authorization)
-- [Other areas of Zero Trust](memo-22-09-other-areas-zero-trust)
+- [Enterprise-wide identity management system](memo-22-09-enterprise-wide-identity-management-system.md)
+- [Meet multifactor authentication requirements](memo-22-09-multi-factor-authentication.md)
+- [Meet authorization requirements](memo-22-09-authorization.md)
+- [Other areas of Zero Trust](memo-22-09-other-areas-zero-trust.md)
 
 ## Microsoft Entra ID and CMMC compliance
 
 ### How-To Guide
 
-- [Configure Microsoft Entra ID for CMMC compliance](configure-for-cmmc-compliance)
-- [Configure CMMC Level 1 controls](configure-cmmc-level-1-controls)
-- [Configure CMMC Level 2 Access Control controls](configure-cmmc-level-2-access-control)
-- [Configure CMMC Level 2 Identification and Authentication controls](configure-cmmc-level-2-identification-and-authentication)
-- [Configure Microsoft Entra ID to meet CMMC Level 2](configure-cmmc-level-2-additional-controls)
+- [Configure Microsoft Entra ID for CMMC compliance](configure-for-cmmc-compliance.md)
+- [Configure CMMC Level 1 controls](configure-cmmc-level-1-controls.md)
+- [Configure CMMC Level 2 Access Control controls](configure-cmmc-level-2-access-control.md)
+- [Configure CMMC Level 2 Identification and Authentication controls](configure-cmmc-level-2-identification-and-authentication.md)
+- [Configure Microsoft Entra ID to meet CMMC Level 2](configure-cmmc-level-2-additional-controls.md)
 
 ## Microsoft Entra ID and HIPAA compliance
 
 ### How-To Guide
 
-- [Configure access control safeguards](hipaa-access-controls)
-- [Configure audit control safeguards](hipaa-audit-controls)
-- [Configure other safeguards](hipaa-other-controls)
+- [Configure access control safeguards](hipaa-access-controls.md)
+- [Configure audit control safeguards](hipaa-audit-controls.md)
+- [Configure other safeguards](hipaa-other-controls.md)
 
 ## Microsoft Entra ID and HITRUST compliance
 
 ### How-To Guide
 
-- [Configure HITRUST controls](hipaa-hitrust-controls)
+- [Configure HITRUST controls](hipaa-hitrust-controls.md)
 
 ## Microsoft Entra and DORA act
 
 ### How-To Guide
 
-- [Configure Microsoft Entra for DORA requirements](/en-us/../compliance/dora/dora-entra)
+- [Configure Microsoft Entra for DORA requirements](https://learn.microsoft.com/compliance/dora/dora-entra)
 
 ## Microsoft Entra ID and PCI-DSS compliance
 
 ### How-To Guide
 
-- [Meet PCI-DSS Requirement 1](pci-requirement-1)
-- [Meet PCI-DSS Requirement 2](pci-requirement-2)
-- [Meet PCI-DSS Requirement 5](pci-requirement-5)
-- [Meet PCI-DSS Requirement 6](pci-requirement-6)
-- [Meet PCI-DSS Requirement 7](pci-requirement-7)
-- [Meet PCI-DSS Requirement 8](pci-requirement-8)
-- [Meet PCI-DSS Requirement 10](pci-requirement-10)
-- [Meet PCI-DSS Requirement 11](pci-requirement-11)
-- [Meet Microsoft Entra PCI-DSS MFA supplemental requirements](pci-dss-mfa)
+- [Meet PCI-DSS Requirement 1](pci-requirement-1.md)
+- [Meet PCI-DSS Requirement 2](pci-requirement-2.md)
+- [Meet PCI-DSS Requirement 5](pci-requirement-5.md)
+- [Meet PCI-DSS Requirement 6](pci-requirement-6.md)
+- [Meet PCI-DSS Requirement 7](pci-requirement-7.md)
+- [Meet PCI-DSS Requirement 8](pci-requirement-8.md)
+- [Meet PCI-DSS Requirement 10](pci-requirement-10.md)
+- [Meet PCI-DSS Requirement 11](pci-requirement-11.md)
+- [Meet Microsoft Entra PCI-DSS MFA supplemental requirements](pci-dss-mfa.md)

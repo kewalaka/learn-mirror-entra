@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 Welcome! This probably isn't the page you were expecting. While we work on a fix, this link should take you to the right article:
 
 > 
-> [Quickstart:Protect an ASP.NET Core web API](quickstart-web-api-aspnet-core-protect-api)
+> [Quickstart:Protect an ASP.NET Core web API](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-api-aspnet-core-protect-api)
 
 We apologize for the inconvenience and appreciate your patience while we work to get this resolved.
 
@@ -45,7 +45,7 @@ In this quickstart, you download an ASP.NET Core web API code sample and review 
 ## Prerequisites
 
 - Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- [Microsoft Entra tenant](quickstart-create-new-tenant)
+- [Microsoft Entra tenant](quickstart-create-new-tenant.md)
 - A minimum requirement of [.NET 6.0 SDK](https://dotnet.microsoft.com/)
 - [Visual Studio 2019](https://visualstudio.microsoft.com/vs/) or [Visual Studio Code](https://code.visualstudio.com/)
 
@@ -53,7 +53,7 @@ In this quickstart, you download an ASP.NET Core web API code sample and review 
 
 First, register the web API in your Microsoft Entra tenant and add a scope by following these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations**.
 3. Select **New registration**.
 4. For **Name**, enter a name for your application. For example, enter **AspNetCoreWebApi-Quickstart**. Users of your app will see this name, and you can change it later.
@@ -177,4 +177,4 @@ namespace webapi.Controllers
 
 ## Help and support
 
-If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options).
+If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options.md).

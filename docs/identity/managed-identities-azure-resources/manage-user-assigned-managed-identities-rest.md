@@ -42,11 +42,11 @@ In this article, you learn how to create, list, and delete a user-assigned manag
 
 ## Prerequisites
 
-- If you're unfamiliar with managed identities for Azure resources, check out the [overview section](overview). *Be sure to review the [difference between a system-assigned and user-assigned managed identity](overview#managed-identity-types)*.
+- If you're unfamiliar with managed identities for Azure resources, check out the [overview section](overview.md). *Be sure to review the [difference between a system-assigned and user-assigned managed identity](overview.md#managed-identity-types)*.
 - If you don't already have an Azure account, [sign up for a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you continue.
 - You can run all the commands in this article either in the cloud or locally:
-    - To run in the cloud, use [Azure Cloud Shell](/en-us/azure/cloud-shell/overview).
-    - To run locally, install [curl](https://curl.se/download.html) and the [Azure CLI](/en-us/cli/azure/install-azure-cli).
+    - To run in the cloud, use [Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/overview).
+    - To run locally, install [curl](https://curl.se/download.html) and the [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli).
 
 ## Obtain a bearer access token
 
@@ -55,7 +55,7 @@ In this article, you learn how to create, list, and delete a user-assigned manag
     ```azurecli
     az login
     ```
-2. Obtain an access token by using [az account get-access-token](/en-us/cli/azure/account#az-account-get-access-token).
+2. Obtain an access token by using [az account get-access-token](https://learn.microsoft.com/en-us/cli/azure/account#az-account-get-access-token).
 
     ```azurecli
     az account get-access-token
@@ -63,11 +63,11 @@ In this article, you learn how to create, list, and delete a user-assigned manag
 
 ## Create a user-assigned managed identity
 
-To create a user-assigned managed identity, your account needs the [Managed Identity Contributor](/en-us/azure/role-based-access-control/built-in-roles#managed-identity-contributor) role assignment.
+To create a user-assigned managed identity, your account needs the [Managed Identity Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#managed-identity-contributor) role assignment.
 
 Important
 
-When you create user-assigned managed identities, the name must start with a letter or number, and may include a combination of alphanumeric characters, hyphens (-) and underscores (\_). For the assignment to a virtual machine or virtual machine scale set to work properly, the name is limited to 24 characters. For more information, see [FAQs and known issues](known-issues).
+When you create user-assigned managed identities, the name must start with a letter or number, and may include a combination of alphanumeric characters, hyphens (-) and underscores (\_). For the assignment to a virtual machine or virtual machine scale set to work properly, the name is limited to 24 characters. For more information, see [FAQs and known issues](known-issues.md).
 
 ```bash
 curl 'https://management.azure.com/subscriptions/<SUBSCRIPTION ID>/resourceGroup
@@ -94,7 +94,7 @@ s/<RESOURCE GROUP>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/<U
 
 ## List user-assigned managed identities
 
-To list or read a user-assigned managed identity, your account needs the [Managed Identity Operator](/en-us/azure/role-based-access-control/built-in-roles#managed-identity-operator) or [Managed Identity Contributor](/en-us/azure/role-based-access-control/built-in-roles#managed-identity-contributor) role assignment.
+To list or read a user-assigned managed identity, your account needs the [Managed Identity Operator](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#managed-identity-operator) or [Managed Identity Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#managed-identity-contributor) role assignment.
 
 ```bash
 curl 'https://management.azure.com/subscriptions/<SUBSCRIPTION ID>/resourceGroups/<RESOURCE GROUP>/providers/Microsoft.ManagedIdentity/userAssignedIdentities?api-version=2015-08-31-preview' -H "Authorization: Bearer <ACCESS TOKEN>"
@@ -111,7 +111,7 @@ GET https://management.azure.com/subscriptions/<SUBSCRIPTION ID>/resourceGroups/
 
 ## Delete a user-assigned managed identity
 
-To delete a user-assigned managed identity, your account needs the [Managed Identity Contributor](/en-us/azure/role-based-access-control/built-in-roles#managed-identity-contributor) role assignment.
+To delete a user-assigned managed identity, your account needs the [Managed Identity Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#managed-identity-contributor) role assignment.
 
 Deleting a user-assigned managed identity won't remove the reference from any resource it was assigned to.
 

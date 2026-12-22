@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Privileged Role Administrators can review privileged access once an [access review starts](pim-create-roles-and-resource-roles-review). Privileged Identity Management (PIM) in Microsoft Entra ID automatically sends an email that prompts users to review their access. If a user doesn't receive an email, you can send them the instructions for [how to perform an access review](pim-perform-roles-and-resource-roles-review).
+Privileged Role Administrators can review privileged access once an [access review starts](pim-create-roles-and-resource-roles-review.md). Privileged Identity Management (PIM) in Microsoft Entra ID automatically sends an email that prompts users to review their access. If a user doesn't receive an email, you can send them the instructions for [how to perform an access review](pim-perform-roles-and-resource-roles-review.md).
 
 Once the review has been created, follow the steps in this article to complete the review and see the results.
 
@@ -48,11 +48,11 @@ Once the review has been created, follow the steps in this article to complete t
 3. For **Microsoft Entra roles**, select **Microsoft Entra roles**. For **Azure resources**, select **Azure resources**.
 4. Select the access review that you want to manage. Below is a sample screenshot of the **Review Access** overview for both **Azure resources** and **Microsoft Entra roles**.
 
-    [![Access reviews list showing role, owner, start date, end date, and status screenshot.](media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-azure-ad-roles-home-list.png)](media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-azure-ad-roles-home-list.png#lightbox)
+    [![Access reviews list showing role, owner, start date, end date, and status screenshot.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-azure-ad-roles-home-list.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-azure-ad-roles-home-list.png#lightbox)
 
 On the detail page, the following options are available for managing the review of **Azure resources** and **Microsoft Entra roles**:
 
-![Options for managing a review in Azure resources - Stop, Reset, Apply, Delete screenshot.](media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-access-review-menu.png)
+![Options for managing a review in Azure resources - Stop, Reset, Apply, Delete screenshot.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-access-review-menu.png)
 
 ### Stop an access review
 
@@ -78,13 +78,13 @@ You aren't required to confirm this destructive change, so verify that you want 
 
 On the **Results** page, you can view and download a list of your review results.
 
-[![Results page listing users, outcome, reason, reviewed by, applied by, and apply result for Microsoft Entra roles screenshot.](media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-ad-results.png)](media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-ad-results.png#lightbox)
+[![Results page listing users, outcome, reason, reviewed by, applied by, and apply result for Microsoft Entra roles screenshot.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-ad-results.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-ad-results.png#lightbox)
 
 Note
 
 **Microsoft Entra roles** have a concept of role-assignable groups, where a group can be assigned to the role. When this happens, the group will show up in the review instead of expanding the members of the group, and a reviewer will either approve or deny the entire group.
 
-[![Results page listing users, outcome, reason, reviewed by, applied by, and apply result for Azure resource roles screenshot.](media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-resource-results.png)](media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-resource-results.png#lightbox)
+[![Results page listing users, outcome, reason, reviewed by, applied by, and apply result for Azure resource roles screenshot.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-resource-results.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-resource-results.png#lightbox)
 
 Note
 
@@ -98,4 +98,4 @@ Note
 
 If the reviewer type selected is user or group, you can add more users or groups as the primary reviewers at any point. You can also remove primary reviewers at any point. If the reviewer type is manager, you can add users or groups as the fallback reviewers to complete reviews on users who don't have managers. Fallback reviewers cannot be removed.
 
-[![Reviewers page listing name and user principal name for Azure resource roles screenshot.](media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-resource-reviewers.png)](media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-resource-reviewers.png#lightbox)
+[![Reviewers page listing name and user principal name for Azure resource roles screenshot.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-resource-reviewers.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-complete-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-resource-reviewers.png#lightbox)

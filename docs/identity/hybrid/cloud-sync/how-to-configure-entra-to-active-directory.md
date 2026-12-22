@@ -38,13 +38,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article guides you through configuring Microsoft Entra Cloud Sync to provision **users and groups** from Microsoft Entra ID to on-premises Active Directory Domain Services (AD DS). You create a configuration, choose which objects it provisions, set scoping filters and attribute value filtering, choose target containers, and customize attribute mappings.
 
-Because the scoping choice determines whether attribute value filtering is available, scoping and attribute mapping are covered together here. When your configuration is complete, [test and enable it](how-to-test-and-enable-provisioning-entra-to-active-directory), which is the same for all deployment options. The final section covers tasks you perform after provisioning runs, such as verifying results and moving a provisioned user.
+Because the scoping choice determines whether attribute value filtering is available, scoping and attribute mapping are covered together here. When your configuration is complete, [test and enable it](how-to-test-and-enable-provisioning-entra-to-active-directory.md), which is the same for all deployment options. The final section covers tasks you perform after provisioning runs, such as verifying results and moving a provisioned user.
 
-If you're looking for provisioning from AD to Microsoft Entra ID, see [Configure provisioning from Active Directory to Microsoft Entra ID](how-to-configure).
+If you're looking for provisioning from AD to Microsoft Entra ID, see [Configure provisioning from Active Directory to Microsoft Entra ID](how-to-configure.md).
 
 ## Prerequisites
 
-Complete the steps in [Prerequisites for provisioning from Microsoft Entra ID to Active Directory](how-to-prerequisites-provision-entra-to-active-directory) before you continue.
+Complete the steps in [Prerequisites for provisioning from Microsoft Entra ID to Active Directory](how-to-prerequisites-provision-entra-to-active-directory.md) before you continue.
 
 ## Choose a deployment option
 
@@ -56,13 +56,13 @@ All deployment options use the same configuration type, **Microsoft Entra ID to 
 | Users only | Users | Preview |
 | Users and groups | Both, in one configuration | Preview |
 
-For guidance on choosing an option and scale considerations, see [Deployment options](concept-deployment-options-provision-to-active-directory).
+For guidance on choosing an option and scale considerations, see [Deployment options](concept-deployment-options-provision-to-active-directory.md).
 
 ## Create a configuration
 
 To create a Microsoft Entra ID to AD provisioning configuration:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 3. Select **New configuration**.
 4. Select **Microsoft Entra ID to AD sync**.
@@ -79,7 +79,7 @@ The configuration is split into the following five sections:
 | 4. View default properties | Review default settings and change them where appropriate. |
 | 5. Enable your configuration | Enable the configuration and objects begin synchronizing. |
 
-Sections 1 and 2 are covered in this article. For sections 3–5, see [Test and enable provisioning to Active Directory](how-to-test-and-enable-provisioning-entra-to-active-directory).
+Sections 1 and 2 are covered in this article. For sections 3–5, see [Test and enable provisioning to Active Directory](how-to-test-and-enable-provisioning-entra-to-active-directory.md).
 
 ## Configure scoping filters
 
@@ -87,7 +87,7 @@ Scoping filters determine which objects are provisioned. The **Scoping filters**
 
 1. On the **Get started** screen, select **Add scoping filters**, or select **Scoping filters** on the left under **Manage**.
 
-    [![Screenshot of the Scoping filters page showing the current scope settings, assignment, group membership, and target containers.](media/how-to-attribute-mapping-entra-to-active-directory/scoping-filters-overview.png)](media/how-to-attribute-mapping-entra-to-active-directory/scoping-filters-overview.png#lightbox)
+    [![Screenshot of the Scoping filters page showing the current scope settings, assignment, group membership, and target containers.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/scoping-filters-overview.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/scoping-filters-overview.png#lightbox)
 
 ### Scope by assignment
 
@@ -95,10 +95,10 @@ In **Edit** mode, use **Scope by assignment** to choose whether to sync all obje
 
 - **All users and groups** — the next step is **Scope by attribute**. Add attribute value filters for every enabled object type (users, groups, or both), so that provisioning evaluates only the objects you need.
 
-    [![Screenshot of the Scope by assignment step with All users and groups selected.](media/how-to-attribute-mapping-entra-to-active-directory/scope-all-users-groups.png)](media/how-to-attribute-mapping-entra-to-active-directory/scope-all-users-groups.png#lightbox)
-- **Selected users and groups** — the next step is **Select users and groups**, where you pick specific objects. Attribute value filtering is available in this mode but isn't recommended, because your selection already determines the scope. For more information, see [Recommended configuration](concept-deployment-options-provision-to-active-directory#recommended-configuration).
+    [![Screenshot of the Scope by assignment step with All users and groups selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/scope-all-users-groups.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/scope-all-users-groups.png#lightbox)
+- **Selected users and groups** — the next step is **Select users and groups**, where you pick specific objects. Attribute value filtering is available in this mode but isn't recommended, because your selection already determines the scope. For more information, see [Recommended configuration](concept-deployment-options-provision-to-active-directory.md#recommended-configuration).
 
-    [![Screenshot of the Scope by assignment step with Selected users and groups selected.](media/how-to-attribute-mapping-entra-to-active-directory/scope-selected-users-groups.png)](media/how-to-attribute-mapping-entra-to-active-directory/scope-selected-users-groups.png#lightbox)
+    [![Screenshot of the Scope by assignment step with Selected users and groups selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/scope-selected-users-groups.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/scope-selected-users-groups.png#lightbox)
 
 Note
 
@@ -110,13 +110,13 @@ Attribute-based scope filtering narrows which objects are provisioned by evaluat
 
 Use it with **All users and groups**, where the filter is the only thing narrowing the scope: without one, every user and group in the tenant is evaluated on every cycle.
 
-[![Screenshot of the Scope by attribute step with All users and groups selected, warning that no attribute value filter is configured.](media/how-to-attribute-mapping-entra-to-active-directory/scope-by-attribute-all-users-groups.png)](media/how-to-attribute-mapping-entra-to-active-directory/scope-by-attribute-all-users-groups.png#lightbox)
+[![Screenshot of the Scope by attribute step with All users and groups selected, warning that no attribute value filter is configured.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/scope-by-attribute-all-users-groups.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/scope-by-attribute-all-users-groups.png#lightbox)
 
 Don't use it with **Selected users and groups**, where your selection already narrows the scope, so a filter adds processing time without changing which objects are provisioned.
 
-[![Screenshot of the Scope by attribute step with Selected users and groups selected, warning that attribute value filtering is unnecessary.](media/how-to-attribute-mapping-entra-to-active-directory/scope-by-attribute-selected-users-groups.png)](media/how-to-attribute-mapping-entra-to-active-directory/scope-by-attribute-selected-users-groups.png#lightbox)
+[![Screenshot of the Scope by attribute step with Selected users and groups selected, warning that attribute value filtering is unnecessary.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/scope-by-attribute-selected-users-groups.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/scope-by-attribute-selected-users-groups.png#lightbox)
 
-The provisioning configuration displays a warning in both cases, but doesn't block you. For more information, see [Recommended configuration](concept-deployment-options-provision-to-active-directory#recommended-configuration).
+The provisioning configuration displays a warning in both cases, but doesn't block you. For more information, see [Recommended configuration](concept-deployment-options-provision-to-active-directory.md#recommended-configuration).
 
 #### Default security clauses
 
@@ -130,11 +130,11 @@ The default security clause is evaluated before the clauses that you configure.
 
 A single clause defines one condition for one attribute value. Clauses within a single scoping filter are evaluated with `AND` — all must be `TRUE`.
 
-[![Screenshot of an attribute scoping filter with two clauses that use AND logic.](media/how-to-attribute-mapping-entra-to-active-directory/attribute-scope-filter-and-logic.png)](media/how-to-attribute-mapping-entra-to-active-directory/attribute-scope-filter-and-logic.png#lightbox)
+[![Screenshot of an attribute scoping filter with two clauses that use AND logic.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/attribute-scope-filter-and-logic.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/attribute-scope-filter-and-logic.png#lightbox)
 
 Multiple scoping filters are evaluated with `OR` — if any filter is `TRUE`, the object is provisioned.
 
-[![Screenshot of two attribute scoping filters that use OR logic.](media/how-to-attribute-mapping-entra-to-active-directory/attribute-scope-filter-or-logic.png)](media/how-to-attribute-mapping-entra-to-active-directory/attribute-scope-filter-or-logic.png#lightbox)
+[![Screenshot of two attribute scoping filters that use OR logic.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/attribute-scope-filter-or-logic.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/attribute-scope-filter-or-logic.png#lightbox)
 
 #### Create an attribute-based filter
 
@@ -181,34 +181,34 @@ REGEX MATCH description (?:^|\W)Sales|Marketing|Operations(?:$|\W)
 
 The expression searches the group descriptions for the supplied words and provisions only matching groups.
 
-For more information about writing expressions, see [Reference for writing expressions for attribute mappings in Microsoft Entra ID](../../app-provisioning/functions-for-customizing-application-data).
+For more information about writing expressions, see [Reference for writing expressions for attribute mappings in Microsoft Entra ID](../../app-provisioning/functions-for-customizing-application-data.md).
 
 ### Group membership to on-premises users
 
 When group synchronization is enabled, you can optionally provision membership from cloud groups to on-premises users in the **Configure group membership** step. This setting is off by default.
 
-[![Screenshot of the Configure group membership step with the option to provision membership to on-premises users.](media/how-to-attribute-mapping-entra-to-active-directory/provision-membership-on-premises-users.png)](media/how-to-attribute-mapping-entra-to-active-directory/provision-membership-on-premises-users.png#lightbox)
+[![Screenshot of the Configure group membership step with the option to provision membership to on-premises users.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/provision-membership-on-premises-users.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/provision-membership-on-premises-users.png#lightbox)
 
 ### Scope using directory extensions
 
-For more advanced scoping and filtering, you can use directory extensions. For an overview, see [Directory extensions for provisioning Microsoft Entra ID to Active Directory](custom-attribute-mapping-entra-to-active-directory). For a step-by-step tutorial, see [Using directory extensions when provisioning to Active Directory](tutorial-directory-extension-group-provisioning).
+For more advanced scoping and filtering, you can use directory extensions. For an overview, see [Directory extensions for provisioning Microsoft Entra ID to Active Directory](custom-attribute-mapping-entra-to-active-directory.md). For a step-by-step tutorial, see [Using directory extensions when provisioning to Active Directory](tutorial-directory-extension-group-provisioning.md).
 
 ## Configure the target container
 
 Use the **Target container** to control the organizational unit (OU) where user and group objects are created in Active Directory. You can use a **constant**, **direct**, or **expression** mapping on the `parentDistinguishedName` attribute.
 
-[![Screenshot of the Configure target container step showing the user and group target containers.](media/how-to-attribute-mapping-entra-to-active-directory/configure-target-container.png)](media/how-to-attribute-mapping-entra-to-active-directory/configure-target-container.png#lightbox)
+[![Screenshot of the Configure target container step showing the user and group target containers.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/configure-target-container.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/configure-target-container.png#lightbox)
 
 - **Users** — the default user target container automatically preserves the original OU of a user whose Source of Authority (SOA) is converted to the cloud (the default `parentDistinguishedName` expression uses `onPremisesDistinguishedName`). A cloud-native user is created in `CN=Users,DC=<selected AD domain>`, which you can override.
 
-    [![Screenshot of the expression used to map the user target container.](media/how-to-attribute-mapping-entra-to-active-directory/edit-user-target-container-mapping.png)](media/how-to-attribute-mapping-entra-to-active-directory/edit-user-target-container-mapping.png#lightbox)
+    [![Screenshot of the expression used to map the user target container.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/edit-user-target-container-mapping.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/edit-user-target-container-mapping.png#lightbox)
 - **Groups** — the default group target container is `CN=Users,DC=<selected AD domain>`. To place groups in different OUs by attribute, use an expression with the `Switch()` function. The following example routes groups by display name:
 
     ```text
     Switch([displayName],"OU=Default,OU=container,DC=contoso,DC=com","Marketing","OU=Marketing,OU=container,DC=contoso,DC=com","Sales","OU=Sales,OU=container,DC=contoso,DC=com")
     ```
 
-    [![Screenshot of an expression that configures multiple group target containers.](media/how-to-attribute-mapping-entra-to-active-directory/multiple-target-containers.png)](media/how-to-attribute-mapping-entra-to-active-directory/multiple-target-containers.png#lightbox)
+    [![Screenshot of an expression that configures multiple group target containers.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/multiple-target-containers.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/multiple-target-containers.png#lightbox)
 
     Display name is a weak routing key because it can change and isn't guaranteed to follow a consistent pattern. To route groups by a stable value, or to keep a group in the organizational unit it already occupies, use a directory extension instead. For more information, see Preserve the OU path.
 
@@ -219,7 +219,7 @@ How the original OU is preserved depends on the object type:
 - **Users** — preservation is built in. The default `parentDistinguishedName` mapping re-creates a SOA-converted user in their original OU, so no extra configuration is required.
 - **Groups** — the original OU isn't detected automatically. Use the `GroupDN` directory extension to capture the group's distinguished name (DN) before you convert its SOA, then reference that extension in the OU and common name (CN) mapping expressions.
 
-To set up the extension, see [Preserve a group's organizational unit and name](how-to-preserve-group-organizational-unit-entra-to-active-directory). Complete that setup before you convert the group to cloud-managed, then use the expressions that follow.
+To set up the extension, see [Preserve a group's organizational unit and name](how-to-preserve-group-organizational-unit-entra-to-active-directory.md). Complete that setup before you convert the group to cloud-managed, then use the expressions that follow.
 
 ### Preserve a group's original organizational unit
 
@@ -315,7 +315,7 @@ To add a mapping:
 6. Fill in the remaining options for the mapping type you chose, select when to apply the mapping, and then select **Apply**.
 7. Select **Save schema**. Saving the schema triggers a synchronization.
 
-For more information about writing expressions, see [Reference for writing expressions for attribute mappings in Microsoft Entra ID](../../app-provisioning/functions-for-customizing-application-data).
+For more information about writing expressions, see [Reference for writing expressions for attribute mappings in Microsoft Entra ID](../../app-provisioning/functions-for-customizing-application-data.md).
 
 #### User attribute mappings
 
@@ -360,19 +360,19 @@ Service-managed group mappings (`adminDescription`, `msDS-ExternalDirectoryObjec
 
 ### Directory extensions and custom attribute mapping
 
-Microsoft Entra Cloud Sync lets you add directory extensions and map them to custom attributes. For more information, see [Directory extensions for provisioning Microsoft Entra ID to Active Directory](custom-attribute-mapping-entra-to-active-directory).
+Microsoft Entra Cloud Sync lets you add directory extensions and map them to custom attributes. For more information, see [Directory extensions for provisioning Microsoft Entra ID to Active Directory](custom-attribute-mapping-entra-to-active-directory.md).
 
 When your attribute mappings are complete, select **Save schema**. A message tells you what to configure next; select the link to continue.
 
 ## Enable password writeback for password-based applications
 
-If your users access applications that authenticate against AD with a password, such as Lightweight Directory Access Protocol (LDAP) bind applications, configure password writeback in addition to user provisioning. Review the [password writeback prerequisites](how-to-prerequisites-provision-entra-to-active-directory#password-writeback-prerequisites) before you enable writeback.
+If your users access applications that authenticate against AD with a password, such as Lightweight Directory Access Protocol (LDAP) bind applications, configure password writeback in addition to user provisioning. Review the [password writeback prerequisites](how-to-prerequisites-provision-entra-to-active-directory.md#password-writeback-prerequisites) before you enable writeback.
 
-For UPAD-specific behavior and validation, see [Password writeback for cloud-managed users provisioned to AD](how-to-configure-password-writeback). To enable it, follow the [common Cloud Sync password writeback procedure](../../authentication/tutorial-enable-cloud-sync-sspr-writeback#enable-password-writeback-in-sspr). Continue to use passwordless authentication for Kerberos applications that support it; password writeback is needed for applications that require an AD password.
+For UPAD-specific behavior and validation, see [Password writeback for cloud-managed users provisioned to AD](how-to-configure-password-writeback.md). To enable it, follow the [common Cloud Sync password writeback procedure](../../authentication/tutorial-enable-cloud-sync-sspr-writeback.md#enable-password-writeback-in-sspr). Continue to use passwordless authentication for Kerberos applications that support it; password writeback is needed for applications that require an AD password.
 
 ## Verify and manage provisioned objects
 
-The following tasks apply after provisioning runs. Before you work through them, [test and enable your configuration](how-to-test-and-enable-provisioning-entra-to-active-directory).
+The following tasks apply after provisioning runs. Before you work through them, [test and enable your configuration](how-to-test-and-enable-provisioning-entra-to-active-directory.md).
 
 ### Verify provisioning
 
@@ -384,41 +384,41 @@ Identifiers in the following example screenshots are redacted. Use your own obje
 
 - Confirm that the SOA-converted group is available in the provisioning configuration's group scope.
 
-    [![Screenshot of a SOA-converted group selected in the provisioning configuration's group scope.](media/tutorial-group-provision/group-scope.png)](media/tutorial-group-provision/group-scope.png#lightbox)
+    [![Screenshot of a SOA-converted group selected in the provisioning configuration's group scope.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/group-scope.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/group-scope.png#lightbox)
 - When the job runs, the SOA-converted group is provisioned successfully. In **Provisioning logs**, search for the group and verify it was provisioned.
 
-    [![Screenshot of a successful group update in the provisioning logs.](media/tutorial-group-provision/provisioning-logs.png)](media/tutorial-group-provision/provisioning-logs.png#lightbox)
+    [![Screenshot of a successful group update in the provisioning logs.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/provisioning-logs.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/provisioning-logs.png#lightbox)
 - Open the provisioning log details and confirm that the group was **matched** with an existing target group.
 
-    [![Screenshot of provisioning log details showing a group matched and updated in Active Directory.](media/tutorial-group-provision/matched.png)](media/tutorial-group-provision/matched.png#lightbox)
+    [![Screenshot of provisioning log details showing a group matched and updated in Active Directory.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/matched.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/matched.png#lightbox)
 - On the **Modified Properties** tab, confirm that the target group's `adminDescription` and `cn` attributes are updated.
 
-    [![Screenshot of provisioning log modified properties showing updated cn and adminDescription attributes.](media/tutorial-group-provision/confirm-updates.png)](media/tutorial-group-provision/confirm-updates.png#lightbox)
+    [![Screenshot of provisioning log modified properties showing updated cn and adminDescription attributes.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/confirm-updates.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/confirm-updates.png#lightbox)
 
 #### Verify in AD DS
 
 In **Active Directory Users and Computers**, confirm that the original group is updated in its expected OU rather than a duplicate group being created.
 
-[![Screenshot of a provisioned security group in its Active Directory organizational unit.](media/tutorial-group-provision/verify.png)](media/tutorial-group-provision/verify.png#lightbox)
+[![Screenshot of a provisioned security group in its Active Directory organizational unit.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/verify.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/verify.png#lightbox)
 
 Open the group properties and verify that the expected group name, scope, and attributes are present.
 
-[![Screenshot of the updated SOA-converted group's general properties in Active Directory.](media/tutorial-group-provision/updated-group.png)](media/tutorial-group-provision/updated-group.png#lightbox)
+[![Screenshot of the updated SOA-converted group's general properties in Active Directory.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/updated-group.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/updated-group.png#lightbox)
 
-[![Screenshot of the updated SOA-converted group's Attribute Editor showing its distinguished name, cn, and adminDescription values.](media/tutorial-group-provision/group-properties.png)](media/tutorial-group-provision/group-properties.png#lightbox)
+[![Screenshot of the updated SOA-converted group's Attribute Editor showing its distinguished name, cn, and adminDescription values.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/group-properties.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/group-properties.png#lightbox)
 
 ### Distinguish provisioning directions after SOA conversion
 
 After you convert an object's SOA to the cloud, manage its attributes in Microsoft Entra ID. The two provisioning directions handle that object differently:
 
 - **AD to Microsoft Entra ID:** The synchronization flow skips changes from AD for the cloud-managed object. The screenshots in this section show this direction for a SOA-converted group.
-- **Microsoft Entra ID to AD:** Cloud Sync provisions cloud-managed updates to the in-scope AD object. Direct AD edits to managed attributes might be overwritten; the skipped export shown here doesn't describe this direction. For details, see [Attribute updates](how-provisioning-to-active-directory-works#attribute-updates).
+- **Microsoft Entra ID to AD:** Cloud Sync provisions cloud-managed updates to the in-scope AD object. Direct AD edits to managed attributes might be overwritten; the skipped export shown here doesn't describe this direction. For details, see [Attribute updates](how-provisioning-to-active-directory-works.md#attribute-updates).
 
-[![Screenshot of an SOA-converted group's name being changed directly in Active Directory.](media/tutorial-group-provision/update-group-name.png)](media/tutorial-group-provision/update-group-name.png#lightbox)
+[![Screenshot of an SOA-converted group's name being changed directly in Active Directory.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/update-group-name.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/update-group-name.png#lightbox)
 
-[![Screenshot of AD-to-Microsoft Entra ID provisioning logs showing a SOA-converted group with a Skipped status.](media/tutorial-group-provision/skipped.png)](media/tutorial-group-provision/skipped.png#lightbox)
+[![Screenshot of AD-to-Microsoft Entra ID provisioning logs showing a SOA-converted group with a Skipped status.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/skipped.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/skipped.png#lightbox)
 
-[![Screenshot of an AD-to-Microsoft Entra ID export skipped because the group's source of authority is the cloud.](media/tutorial-group-provision/sync-blocked.png)](media/tutorial-group-provision/sync-blocked.png#lightbox)
+[![Screenshot of an AD-to-Microsoft Entra ID export skipped because the group's source of authority is the cloud.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/sync-blocked.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-group-provision/sync-blocked.png#lightbox)
 
 ### Move a provisioned user to a different organizational unit
 
@@ -430,9 +430,9 @@ IIF(IsNullOrEmpty([onPremisesDistinguishedName]), "OU=Cloud_Users,DC=contoso,DC=
 
 When `onPremisesDistinguishedName` is empty, the user is created in the constant target container you specified. When it's populated, the expression derives the OU from that attribute instead and ignores the constant. That precedence preserves the original OU of a user whose SOA is converted to the cloud. It's also why an already-provisioned user keeps returning to the OU recorded on their cloud object.
 
-A cloud-native user has no `onPremisesDistinguishedName` until the first provisioning cycle, which writes the value back to the cloud object. For the full list of attributes written back, see [On-premises attributes written back to Microsoft Entra ID](how-provisioning-to-active-directory-works#on-premises-attributes-written-back-to-microsoft-entra-id).
+A cloud-native user has no `onPremisesDistinguishedName` until the first provisioning cycle, which writes the value back to the cloud object. For the full list of attributes written back, see [On-premises attributes written back to Microsoft Entra ID](how-provisioning-to-active-directory-works.md#on-premises-attributes-written-back-to-microsoft-entra-id).
 
-[![Screenshot of a user's on-premises properties in Microsoft Entra ID showing the on-premises distinguished name.](media/how-to-attribute-mapping-entra-to-active-directory/on-premises-distinguished-name-original-organizational-unit.png)](media/how-to-attribute-mapping-entra-to-active-directory/on-premises-distinguished-name-original-organizational-unit.png#lightbox)
+[![Screenshot of a user's on-premises properties in Microsoft Entra ID showing the on-premises distinguished name.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/on-premises-distinguished-name-original-organizational-unit.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/on-premises-distinguished-name-original-organizational-unit.png#lightbox)
 
 To move a user, use the option that matches the scope of the change:
 
@@ -440,7 +440,7 @@ To move a user, use the option that matches the scope of the change:
 - **A single user** — update that user's `onPremisesDistinguishedName` attribute in Microsoft Entra ID.
 - **A user that's moving to a different domain** — remove the user from the current configuration's scope, then add the user to the scope of the configuration that targets the other domain.
 
-The `onPremisesDistinguishedName` attribute is read-only unless you're assigned at least the [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator) role. The Microsoft Entra admin center doesn't expose on-premises attributes for editing, so use Microsoft Graph to update a single user:
+The `onPremisesDistinguishedName` attribute is read-only unless you're assigned at least the [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role. The Microsoft Entra admin center doesn't expose on-premises attributes for editing, so use Microsoft Graph to update a single user:
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/users/{user-id}
@@ -453,11 +453,11 @@ Content-Type: application/json
 
 A `204 No Content` response confirms the update. The user moves to the new OU on the next sync cycle.
 
-[![Screenshot of a Microsoft Graph PATCH request that updates the on-premises distinguished name and returns 204 No Content.](media/how-to-attribute-mapping-entra-to-active-directory/graph-update-on-premises-distinguished-name.png)](media/how-to-attribute-mapping-entra-to-active-directory/graph-update-on-premises-distinguished-name.png#lightbox)
+[![Screenshot of a Microsoft Graph PATCH request that updates the on-premises distinguished name and returns 204 No Content.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/graph-update-on-premises-distinguished-name.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/graph-update-on-premises-distinguished-name.png#lightbox)
 
 To confirm the move, open the user's entry in **Provisioning logs** and select **Modified Properties**. The `parentDistinguishedName` row shows the old and new values.
 
-[![Screenshot of provisioning log details showing the old and new parentDistinguishedName values.](media/how-to-attribute-mapping-entra-to-active-directory/provisioning-log-parent-distinguished-name-updated.png)](media/how-to-attribute-mapping-entra-to-active-directory/provisioning-log-parent-distinguished-name-updated.png#lightbox)
+[![Screenshot of provisioning log details showing the old and new parentDistinguishedName values.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/provisioning-log-parent-distinguished-name-updated.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-attribute-mapping-entra-to-active-directory/provisioning-log-parent-distinguished-name-updated.png#lightbox)
 
 ### Roll back a SOA-converted user or group
 

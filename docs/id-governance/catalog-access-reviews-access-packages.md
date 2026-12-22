@@ -41,8 +41,8 @@ This article explains how to enable access packages in a catalog access review, 
 
 ## Prerequisites
 
-- A Microsoft Entra ID Governance or Microsoft Entra Suite subscription. For more information, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
-- At least the [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator) role to create the catalog access review.
+- A Microsoft Entra ID Governance or Microsoft Entra Suite subscription. For more information, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
+- At least the [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator) role to create the catalog access review.
 - A catalog that contains the access packages you want to review.
 
 ## Include access packages in a review
@@ -56,13 +56,13 @@ Enable the access package preview option when you create the catalog access revi
 5. On the **Resources** tab, use **Select Catalog** to select the catalog that contains the access packages you want to review.
 6. Select **Include access packages (Preview)**.
 
-    ![Screenshot of the Resources tab with the Include access packages (Preview) checkbox selected beneath Select Catalog.](media/catalog-access-reviews/include-access-packages.png)
+    ![Screenshot of the Resources tab with the Include access packages (Preview) checkbox selected beneath Select Catalog.](https://learn.microsoft.com/en-us/entra/id-governance/media/catalog-access-reviews/include-access-packages.png)
 7. Select **Next**. On the **Reviewers and schedule** tab, choose the reviewers and configure the schedule.
 
     If you choose resource owners as reviewers, the access package assignment manager for each specific access package reviews that package.
 8. Configure the reviewer experience and completion settings, and then select **Create**.
 
-For more information about the review settings, see [Create a catalog access review](catalog-access-reviews#create-a-catalog-access-review).
+For more information about the review settings, see [Create a catalog access review](catalog-access-reviews.md#create-a-catalog-access-review).
 
 ## Review access package assignments
 

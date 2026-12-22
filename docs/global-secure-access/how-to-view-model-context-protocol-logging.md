@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # How to view Model Context Protocol (MCP) traffic logs in Global Secure Access (Preview) - Global Secure Access
 
-Global Secure Access [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) logging provides advanced monitoring and analysis capabilities for MCP traffic between client MCP on devices and remote MCP servers. This feature provides thorough visibility into which MCP servers are being used, what tools and resources they expose, and how those tools are invoked. MCP Logging helps you discover shadow MCP servers in your organization and enforce stronger security and governance controls on AI agent communications and helps in understanding what tool is exposed and what tools are used. MCP logging also monitors a client MCP that is used by the Copilot Studio agent and a remote MCP server in case you have enabled [GSA MCP integration for Copilot Studio agents](/en-us/power-platform/admin/security/secure-web-ai-gateway-agents#enable-network-controls-for-copilot-studio-agents).
+Global Secure Access [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) logging provides advanced monitoring and analysis capabilities for MCP traffic between client MCP on devices and remote MCP servers. This feature provides thorough visibility into which MCP servers are being used, what tools and resources they expose, and how those tools are invoked. MCP Logging helps you discover shadow MCP servers in your organization and enforce stronger security and governance controls on AI agent communications and helps in understanding what tool is exposed and what tools are used. MCP logging also monitors a client MCP that is used by the Copilot Studio agent and a remote MCP server in case you have enabled [GSA MCP integration for Copilot Studio agents](https://learn.microsoft.com/en-us/power-platform/admin/security/secure-web-ai-gateway-agents#enable-network-controls-for-copilot-studio-agents).
 
 MCP Logging uses deep packet inspection to identify MCP traffic based on the protocol itself, rather than a predefined cloud app catalog. This approach enables discovery of previously unknown or private MCP servers that employees might be using.
 
@@ -41,8 +41,8 @@ This article describes how to access and interpret MCP traffic logs in the Globa
 
 ## Prerequisites
 
-- A Microsoft Entra tenant with a **Global Secure Access** license. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
-- One of the following roles: [Global Secure Access Administrator](reference-role-based-permissions#global-secure-access-administrator) or [Global Secure Access Log Reader](reference-role-based-permissions#global-secure-access-log-reader).
+- A Microsoft Entra tenant with a **Global Secure Access** license. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- One of the following roles: [Global Secure Access Administrator](reference-role-based-permissions.md#global-secure-access-administrator) or [Global Secure Access Log Reader](reference-role-based-permissions.md#global-secure-access-log-reader).
 - MCP traffic logging requires one of the following configurations:
     - **End-user devices**: The Global Secure Access client installed on the device with Internet Access traffic forwarding enabled and TLS inspection enabled. TLS inspection is required because MCP data is in the encrypted payload of the traffic.
     - **Copilot Studio agents**: Global Secure Access integration with Microsoft Copilot Studio enabled. When this integration is active, agent traffic routes through Global Secure Access and MCP traffic is logged without requiring TLS inspection.
@@ -80,7 +80,7 @@ Not all rows will have an MCP Client or Server name. It is dependent on whether 
 
 ## View MCP traffic logs
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#security-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader).
 2. Browse to **Global Secure Access** &gt; **Monitor** &gt; **Generative AI Insights**.
 3. The page displays AI traffic events. To view only MCP traffic, use the **Activity** filter and select **MCP**.
 
@@ -125,4 +125,4 @@ To review discovered MCP servers:
 2. Review the **Destination URL** column to identify unique MCP servers.
 3. Select an `initialize` response event to view the server's reported tools and capabilities.
 
-Use this information to assess risk and determine whether to allow or block traffic to specific MCP servers. To block traffic to a risky MCP server, use [URL filtering](how-to-configure-web-content-filtering) to deny access to that server's URL.
+Use this information to assess risk and determine whether to allow or block traffic to specific MCP servers. To block traffic to a risky MCP server, use [URL filtering](how-to-configure-web-content-filtering.md) to deny access to that server's URL.

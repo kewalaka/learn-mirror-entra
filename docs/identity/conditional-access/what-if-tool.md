@@ -37,13 +37,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-The **Conditional Access What If policy tool** helps you understand the result of [Conditional Access](overview) policies in your environment. It can be useful when simulating uncommon scenarios, enabling you to design more comprehensive security policies. Instead of manually testing your policies with multiple sign-ins, this tool helps you simulate a sign-in for a user, agent identity, or single tenant service principal. The simulation estimates how your policies affect this sign-in and generates a report.
+The **Conditional Access What If policy tool** helps you understand the result of [Conditional Access](overview.md) policies in your environment. It can be useful when simulating uncommon scenarios, enabling you to design more comprehensive security policies. Instead of manually testing your policies with multiple sign-ins, this tool helps you simulate a sign-in for a user, agent identity, or single tenant service principal. The simulation estimates how your policies affect this sign-in and generates a report.
 
-The **What If** tool and [APIs](/en-us/graph/api/conditionalaccessroot-evaluate) let you quickly determine the policies that apply to a specific user, agent identity, or single tenant service principal. Use this information to troubleshoot issues, understand which policies apply to specific sign-in conditions, and test complex sign-in scenarios.
+The **What If** tool and [APIs](https://learn.microsoft.com/en-us/graph/api/conditionalaccessroot-evaluate) let you quickly determine the policies that apply to a specific user, agent identity, or single tenant service principal. Use this information to troubleshoot issues, understand which policies apply to specific sign-in conditions, and test complex sign-in scenarios.
 
 ## How it works
 
-The Conditional Access What If tool is powered by the [What If Evaluation API](/en-us/graph/api/conditionalaccessroot-evaluate). To use the tool, start by configuring the conditions of the sign-in scenario you want to simulate. The configuration should include:
+The Conditional Access What If tool is powered by the [What If Evaluation API](https://learn.microsoft.com/en-us/graph/api/conditionalaccessroot-evaluate). To use the tool, start by configuring the conditions of the sign-in scenario you want to simulate. The configuration should include:
 
 - The user, agent identity (Preview), or single tenant service principal you want to test.
 - The cloud apps, user action they would attempt to perform, or sensitive data protected by authentication context they would attempt to access.
@@ -51,25 +51,25 @@ The Conditional Access What If tool is powered by the [What If Evaluation API](/
 
 Important
 
-The What If tool doesn't test for [Conditional Access service dependencies](service-dependencies). For example, if you're using **What If** to test a Conditional Access policy for Microsoft Teams, the result doesn't consider any policy that applies to Office 365 Exchange Online, a Conditional Access service dependency for Microsoft Teams.
+The What If tool doesn't test for [Conditional Access service dependencies](service-dependencies.md). For example, if you're using **What If** to test a Conditional Access policy for Microsoft Teams, the result doesn't consider any policy that applies to Office 365 Exchange Online, a Conditional Access service dependency for Microsoft Teams.
 
 Next, initiate a simulation run that evaluates your settings. Only policies that are enabled or in report-only mode are included in an evaluation run.
 
-When the evaluation finishes, the tool generates a report of the affected policies. To gather more information about a Conditional Access policy, use [Conditional Access per-policy reporting](concept-conditional-access-report-only#policy-impact-preview) or the [Conditional Access insights and reporting workbook](howto-conditional-access-insights-reporting) for details about policies in report-only mode or currently enabled.
+When the evaluation finishes, the tool generates a report of the affected policies. To gather more information about a Conditional Access policy, use [Conditional Access per-policy reporting](concept-conditional-access-report-only.md#policy-impact-preview) or the [Conditional Access insights and reporting workbook](howto-conditional-access-insights-reporting.md) for details about policies in report-only mode or currently enabled.
 
 ## Run the What If tool
 
 You can find the **What If** tool in the **Microsoft Entra admin center** &gt; **Entra ID** &gt; **Conditional Access** &gt; **Policies** &gt; **What If**.
 
-[![Screenshot of the Conditional Access Policies page with the What If tool highlighted in the toolbar.](media/what-if-tool/portal-showing-location-of-what-if-tool.png)](media/what-if-tool/portal-showing-location-of-what-if-tool.png#lightbox)
+[![Screenshot of the Conditional Access Policies page with the What If tool highlighted in the toolbar.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/what-if-tool/portal-showing-location-of-what-if-tool.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/what-if-tool/portal-showing-location-of-what-if-tool.png#lightbox)
 
 To run the What If evaluation, provide the conditions you want to evaluate.
 
 ## Conditions
 
-The following conditions are required: identity, target resource, device platform, and client app. All other conditions are optional and are assumed to be set to **none** by default if no value is provided. For definitions of these conditions, see the article [Building a Conditional Access policy](concept-conditional-access-policies).
+The following conditions are required: identity, target resource, device platform, and client app. All other conditions are optional and are assumed to be set to **none** by default if no value is provided. For definitions of these conditions, see the article [Building a Conditional Access policy](concept-conditional-access-policies.md).
 
-[![Screenshot of the What If page showing fields for entering conditions.](media/what-if-tool/supply-conditions-to-evaluate-in-the-what-if-tool.png)](media/what-if-tool/supply-conditions-to-evaluate-in-the-what-if-tool.png#lightbox)
+[![Screenshot of the What If page showing fields for entering conditions.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/what-if-tool/supply-conditions-to-evaluate-in-the-what-if-tool.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/what-if-tool/supply-conditions-to-evaluate-in-the-what-if-tool.png#lightbox)
 
 ## Evaluation
 
@@ -79,9 +79,9 @@ Start an evaluation by selecting **What If**. The evaluation result provides you
 - Policies that apply to your user, agent, or workload identity.
 - Policies that don't apply to your user or workload identity.
 
-[![Screenshot of an example of the policy evaluation in the What If tool showing policies that would apply.](media/what-if-tool/conditional-access-what-if-evaluation-result-example.png)](media/what-if-tool/conditional-access-what-if-evaluation-result-example.png#lightbox)
+[![Screenshot of an example of the policy evaluation in the What If tool showing policies that would apply.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/what-if-tool/conditional-access-what-if-evaluation-result-example.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/what-if-tool/conditional-access-what-if-evaluation-result-example.png#lightbox)
 
-The list of policies that apply also includes [grant controls](concept-conditional-access-grant) and [session controls](concept-conditional-access-session) that must be satisfied.
+The list of policies that apply also includes [grant controls](concept-conditional-access-grant.md) and [session controls](concept-conditional-access-session.md) that must be satisfied.
 
 The list of policies that don't apply includes the reasons why these policies don't apply. For each listed policy, the reason represents the first condition that wasn't satisfied.
 
@@ -89,7 +89,7 @@ The list of policies that don't apply includes the reasons why these policies do
 
 ## Key differences between the What If evaluation API and the legacy experience
 
-The [What If Evaluation API](/en-us/graph/api/conditionalaccessroot-evaluate) is a Microsoft Graph API that is called by the Conditional Access experience. The API is different from the legacy What If evaluation in a few ways:
+The [What If Evaluation API](https://learn.microsoft.com/en-us/graph/api/conditionalaccessroot-evaluate) is a Microsoft Graph API that is called by the Conditional Access experience. The API is different from the legacy What If evaluation in a few ways:
 
 1. The What If API is a public and fully supported API. You can use it through the Conditional Access experience and the Microsoft Graph API.
 2. The logic aligns with the authentication logic used during sign-in to provide more accurate policy evaluation.

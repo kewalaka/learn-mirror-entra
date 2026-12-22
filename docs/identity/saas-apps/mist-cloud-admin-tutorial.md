@@ -47,7 +47,7 @@ To get started, you need the following items:
 
 - A Microsoft Entra subscription. If you don't have a subscription, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - Mist Cloud account, you can create an account [here](https://manage.mist.com/).
-- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference).
+- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference.md).
 
 ## Scenario description
 
@@ -59,12 +59,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Mist Cloud Admin SSO into Microsoft Entra ID, you need to add Mist Cloud Admin SSO from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Mist Cloud Admin SSO** in the search box.
 4. Select **Mist Cloud Admin SSO** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Mist Cloud Admin SSO
 
@@ -89,21 +89,21 @@ To configure and test Microsoft Entra SSO with Mist Cloud Admin SSO, perform the
 3. Under **Single Sign-On** section select **Add IDP**.
 4. In the **Name** field type `Azure AD` and select **Add**.
 
-    ![Screenshot shows to add identity provider.](media/mist-cloud-admin-tutorial/identity-provider.png)
+    ![Screenshot shows to add identity provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mist-cloud-admin-tutorial/identity-provider.png)
 5. Copy **Reply URL** value, paste this value into the **Reply URL** text box in the **Basic SAML Configuration** section.
 
-    ![Screenshot shows to Reply URL value.](media/mist-cloud-admin-tutorial/reply-url.png)
+    ![Screenshot shows to Reply URL value.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mist-cloud-admin-tutorial/reply-url.png)
 
 ## Configure Microsoft Entra SSO
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Mist Cloud Admin SSO** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** textbox, type a value using the following pattern: `https://api.<MISTCLOUDREGION>.mist.com/api/v1/saml/<SSOUNIQUEID>/login`
@@ -118,7 +118,7 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier and Reply URL. Contact [Mist Cloud Admin SSO support team](mailto:support@mist.com) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. Mist Cloud Admin SSO application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![Screenshot shows the image of attribute mappings.](common/default-attributes.png)
+    ![Screenshot shows the image of attribute mappings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 8. In addition to above, Mist Cloud Admin SSO application expects few more attributes to be passed back in SAML response, which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -129,13 +129,13 @@ Follow these steps to enable Microsoft Entra SSO.
 
     Note
 
-    Please select [here](../../identity-platform/howto-add-app-roles-in-apps#app-roles-ui) to know how to configure Role in Microsoft Entra ID. Mist Cloud requires Role attribute to assign correct admin privileges to the user.
+    Please select [here](../../identity-platform/howto-add-app-roles-in-apps.md#app-roles-ui) to know how to configure Role in Microsoft Entra ID. Mist Cloud requires Role attribute to assign correct admin privileges to the user.
 9. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/certificatebase64.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 10. 1. On the **Set up Mist Cloud Admin SSO** section, copy the appropriate **Login URL** and **Microsoft Entra Identifier**.
 
-    ![Screenshot shows to copy configuration appropriate URL.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration appropriate URL.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create Role for the SSO Application
 
@@ -149,13 +149,13 @@ In this section, you create a Superuser Role to later assign it to test user B.S
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Complete configuration of the Mist Cloud
 
 1. In the **Create Identity Provider** section, perform the following steps:
 
-    ![Screenshot that shows the Organization Algorithm.](media/mist-cloud-admin-tutorial/configure-mist.png)
+    ![Screenshot that shows the Organization Algorithm.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mist-cloud-admin-tutorial/configure-mist.png)
 
     1. In the **Issuer** textbox, paste the **Microsoft Entra Identifier** value which you copied previously.
     2. Open the downloaded **Certificate (Base64)** into Notepad and paste the content into the **Certificate** textbox.
@@ -166,10 +166,10 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
 1. In the Mist dashboard navigate to **Organization &gt; Settings**. Under **Single Sign-On** section, select **Create Role**.
 
-    ![Screenshot that shows the Create Role section.](media/mist-cloud-admin-tutorial/create-role.png)
+    ![Screenshot that shows the Create Role section.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mist-cloud-admin-tutorial/create-role.png)
 2. Role name must match Role claim value sent by Microsoft Entra ID, for example type `Superuser` in the **Name** field, specify desired admin privileges for the role and select **Create**.
 
-    ![Screenshot that shows the Create Role button.](media/mist-cloud-admin-tutorial/create-button.png)
+    ![Screenshot that shows the Create Role button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mist-cloud-admin-tutorial/create-button.png)
 
 ## Test SSO
 
@@ -188,4 +188,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, and you should be automatically signed in to the Mist Cloud Admin SSO for which you set up the SSO.
 
-You can also use Microsoft My Apps to test the application in any mode. When you select the Mist Cloud Admin SSO tile in the My Apps, if configured in SP mode you would be redirected to the application sign-on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Mist Cloud Admin SSO for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+You can also use Microsoft My Apps to test the application in any mode. When you select the Mist Cloud Admin SSO tile in the My Apps, if configured in SP mode you would be redirected to the application sign-on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Mist Cloud Admin SSO for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

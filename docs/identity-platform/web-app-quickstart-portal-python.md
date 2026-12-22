@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 Welcome! This probably isn't the page you were expecting. While we work on a fix, this link should take you to the right article:
 
 > 
-> [Quickstart: Add sign-in with Microsoft to a Python web app](quickstart-web-app-python-flask)
+> [Quickstart: Add sign-in with Microsoft to a Python web app](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-python-flask)
 
 We apologize for the inconvenience and appreciate your patience while we work to get this resolved.
 
@@ -57,7 +57,7 @@ For the code sample in this quickstart to work:
 2. Create a Client Secret.
 3. Add Microsoft Graph API's User.ReadBasic.All delegated permission.
 
-![Already configured](media/quickstart-v2-aspnet-webapp/green-check.png) Your application is configured with this attribute
+![Already configured](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-v2-aspnet-webapp/green-check.png) Your application is configured with this attribute
 
 #### Step 2: Download your project
 
@@ -82,7 +82,7 @@ Note
 
     Important
 
-    This quickstart application uses a client secret to identify itself as confidential client. Because the client secret is added as a plain-text to your project files, for security reasons, it is recommended that you use a certificate instead of a client secret before considering the application as production application. For more information on how to use a certificate, see [these instructions](certificate-credentials).
+    This quickstart application uses a client secret to identify itself as confidential client. Because the client secret is added as a plain-text to your project files, for security reasons, it is recommended that you use a certificate instead of a client secret before considering the application as production application. For more information on how to use a certificate, see [these instructions](certificate-credentials.md).
 
 ## More information
 
@@ -104,4 +104,4 @@ import msal
 
 ## Help and support
 
-If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options).
+If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options.md).

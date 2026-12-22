@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - AgileWorksクラウド版 single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of AgileWorksクラウド版 into Microsoft Entra ID, you need to add AgileWorksクラウド版 from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **AgileWorksクラウド版** in the search box.
 4. Select **AgileWorksクラウド版** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for AgileWorksクラウド版
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with AgileWorksクラウド版, perfor
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **AgileWorksクラウド版** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows how to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows how to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type the value: `atled.jp`.
@@ -122,17 +122,17 @@ Follow these steps to enable Microsoft Entra SSO.
     This setting is optional in production and can be left blank after testing. It's required only for the **Test this application** button in the Microsoft Entra admin center to work correctly. If omitted, the **Test this application** button may fail because the test adds extra data to the link, which can make the URL too long and cause the request to fail.
 6. AgileWorksクラウド版 application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes, whereas **Unique User Identifier (Name ID)** is mapped with **user.userprincipalname**. AgileWorksクラウド版 application expects **Unique User Identifier (Name ID)** to be mapped with **ExtractMailPrefix(user.mail)**, so you need to edit the attribute mapping by selecting **Edit** icon and change the attribute mapping.
 
-    ![Screenshot of the Attributes &amp; Claims page showing the default Name ID attribute mapping.](media/agileworks-tutorial/attributes.png)
+    ![Screenshot of the Attributes &amp; Claims page showing the default Name ID attribute mapping.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/agileworks-tutorial/attributes.png)
 7. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot of the SAML Signing Certificate section with the Certificate (Base64) Download link highlighted.](common/certificatebase64.png)
+    ![Screenshot of the SAML Signing Certificate section with the Certificate (Base64) Download link highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. On the **Set up AgileWorksクラウド版** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Screenshot of the Set up AgileWorksクラウド版 section with configuration URLs to copy.](common/copy-configuration-urls.png)
+    ![Screenshot of the Set up AgileWorksクラウド版 section with configuration URLs to copy.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ## Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 Note
 
@@ -142,13 +142,13 @@ Set the test user's Email (user.mail) when you create the Microsoft Entra test u
 
 1. Sign in to the AgileWorksクラウド版 administration site (for example, `https://<SUBDOMAIN>.atledcloud.jp/AgileWorks/Broker/EMMA`).
 
-    ![Screenshot of AgileWorks administration site.](media/agileworks-tutorial/login.png)
+    ![Screenshot of AgileWorks administration site.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/agileworks-tutorial/login.png)
 2. Navigate to **Site Administration** &gt; **Site Common Settings** &gt; **Authentication & Security** &gt; **Login Authentication**, select the row named **SAML Authentication**, and then select **Edit**.
 
-    ![Screenshot of Login Authentication settings list.](media/agileworks-tutorial/authentication.png)
+    ![Screenshot of Login Authentication settings list.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/agileworks-tutorial/authentication.png)
 3. Set the status to **Available** and select **Save**.
 
-    ![Screenshot of the SAML Authentication status set to Available.](media/agileworks-tutorial/available.png)
+    ![Screenshot of the SAML Authentication status set to Available.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/agileworks-tutorial/available.png)
 4. On the **SAML** tab, configure the following settings and select **Save**.
 
     | AgileWorksクラウド版 field | Value |
@@ -156,7 +156,7 @@ Set the test user's Email (user.mail) when you create the Microsoft Entra test u
     | **Redirect Authentication URL** | **Login URL** copied from Microsoft Entra |
     | **Public Key Certificate File** | **Certificate (Base64)** downloaded from Microsoft Entra |
 
-    ![Screenshot of SAML tab certificate.](media/agileworks-tutorial/certificate.png)
+    ![Screenshot of SAML tab certificate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/agileworks-tutorial/certificate.png)
 
 ### Create AgileWorksクラウド版 test user
 
@@ -167,7 +167,7 @@ In this section, you create a user in AgileWorksクラウド版 that corresponds
 
 **Example:** | Microsoft Entra user email | AgileWorksクラウド版 Login ID | | :--- | :--- | | `bsimon@example.com` | `bsimon` |
 
-![Screenshot of the AgileWorksクラウド版 user profile with the Login ID field highlighted.](media/agileworks-tutorial/user.png)
+![Screenshot of the AgileWorksクラウド版 user profile with the Login ID field highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/agileworks-tutorial/user.png)
 
 Before you can use single sign-on, ensure the user is created and activated in AgileWorksクラウド版.
 

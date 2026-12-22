@@ -45,7 +45,7 @@ To bulk create users in the Microsoft Entra admin center, sign in as at least a 
 
 Download and fill in the bulk upload CSV template to help you successfully create Microsoft Entra users in bulk. The CSV template you download might look like this example:
 
-![Screenshot of a bulk create CSV template with the required Name, User name, and Initial password columns.](media/users-bulk-add/create-template-example.png)
+![Screenshot of a bulk create CSV template with the required Name, User name, and Initial password columns.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-add/create-template-example.png)
 
 Warning
 
@@ -66,7 +66,7 @@ The rows in a downloaded CSV template are as follows:
 - We recommend that you download the latest version of the CSV template as often as possible.
 
 - Make sure to check there is no unintended whitespace before/after any field. For **User principal name**, having such whitespace would cause import failure.
-- Ensure that values in **Initial password** comply with the currently active [password policy](../authentication/concept-sspr-policy#username-policies).
+- Ensure that values in **Initial password** comply with the currently active [password policy](../authentication/concept-sspr-policy.md#username-policies).
 - Enter one user per row.
 
 ### Example CSV file
@@ -87,11 +87,11 @@ Only **Name**, **User name**, and **Initial password** are required. All other c
 
 ## Create users in bulk
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users** &gt; **Bulk create**.
 3. On the **Bulk create user** page, select **Download** to receive a valid comma-separated values (CSV) file of user properties, and then add users you want to create.
 
-    ![Screenshot showing how to select a local CSV file in which you list the users you want to add.](media/users-bulk-add/upload-button.png)
+    ![Screenshot showing how to select a local CSV file in which you list the users you want to add.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-add/upload-button.png)
 4. Open the CSV file, preserve the column headers exactly as downloaded, and add a line for each user you want to create. The only required values are **Name**, **User name**, and **Initial password**. Then save the file.
 5. On the **Bulk create user** page, under Upload your CSV file, browse to the file. When you select the file and select **Submit**, validation of the CSV file starts.
 6. After the file contents are validated, you’ll see **File uploaded successfully**. If there are errors, you must fix them before you can submit the job.
@@ -100,7 +100,7 @@ Only **Name**, **User name**, and **Initial password** are required. All other c
 
 Note
 
-The bulk create operation creates internal member accounts with the passwords specified in the CSV file. No invitation emails are sent to the new users. You must communicate the sign-in credentials to the users through your own process. To bulk invite external guest users and send invitation emails, see [Bulk invite B2B users](../../external-id/tutorial-bulk-invite).
+The bulk create operation creates internal member accounts with the passwords specified in the CSV file. No invitation emails are sent to the new users. You must communicate the sign-in credentials to the users through your own process. To bulk invite external guest users and send invitation emails, see [Bulk invite B2B users](../../external-id/tutorial-bulk-invite.md).
 
 If you experience errors, you can download and view the results file on the **Bulk operation results** page. The file contains the reason for each error. The file submission must match the provided template and include the exact column names.
 
@@ -110,13 +110,13 @@ For more information about bulk operations limitations, see Bulk import service 
 
 You can see the status of all of your pending bulk requests in the **Bulk operation results** page.
 
-![Screenshot showing how to check the status of the operation in the bulk operations results page.](media/users-bulk-add/bulk-center.png)
+![Screenshot showing how to check the status of the operation in the bulk operations results page.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-add/bulk-center.png)
 
 Next, you can check to see that the users you created exist in the Microsoft Entra organization either in the Microsoft Entra admin center or by using PowerShell.
 
 ## Verify users
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Select Microsoft Entra ID.
 3. Select **Users** &gt; **All users**.
 4. Under **Show**, select **All users** and verify that the users you created are listed.
@@ -135,4 +135,4 @@ You should see that the users that you created are listed.
 
 Note
 
-When performing bulk operations, such as import or create, you can encounter a problem if the bulk operation doesn't complete within the hour. To work around this issue, we recommend splitting the number of records processed per batch. For example, before starting an export you could limit the result set by filtering on a group type or user name to reduce the size of the results. By refining your filters, essentially you limit the data returned by the bulk operation. For more information, see [Bulk operations service limitations](../../fundamentals/bulk-operations-service-limitations).
+When performing bulk operations, such as import or create, you can encounter a problem if the bulk operation doesn't complete within the hour. To work around this issue, we recommend splitting the number of records processed per batch. For example, before starting an export you could limit the result set by filtering on a group type or user name to reduce the size of the results. By refining your filters, essentially you limit the data returned by the bulk operation. For more information, see [Bulk operations service limitations](../../fundamentals/bulk-operations-service-limitations.md).

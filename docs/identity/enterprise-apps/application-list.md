@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Viewing apps using your tenant for identity management - Microsoft Entra ID
 
-The [Quickstart Series on Application Management](view-applications-portal) walks you the basics. In it, you learn how to view all of the apps using your Microsoft Entra tenant for identity management. This article dives a bit deeper into the types of apps you'll find.
+The [Quickstart Series on Application Management](view-applications-portal.md) walks you the basics. In it, you learn how to view all of the apps using your Microsoft Entra tenant for identity management. This article dives a bit deeper into the types of apps you'll find.
 
 ## Why does a specific application appear in my all applications list?
 
@@ -48,13 +48,13 @@ When filtered to **All Applications**, the **All Applications** **List** shows e
     - **Application Proxy Applications** – An application running in your on-premises environment that you want to provide secure single-sign on to externally
 - When signing up for, or signing in to, a third-party application integrated with Microsoft Entra ID. One example is [Smartsheet](https://app.smartsheet.com/b/home) or [DocuSign](https://www.docusign.net/member/MemberLogin.aspx).
 - Microsoft apps such as Microsoft 365.
-- When you use managed identities for Azure resources. For more information, see [Managed identity types](../managed-identities-azure-resources/overview#managed-identity-types).
-- When you add a new application registration by creating a custom-developed application using the [Application Registry](../../identity-platform/quickstart-register-app)
-- When you add a new application registration by creating a custom-developed application using the [V2.0 Application Registration portal](../../identity-platform/quickstart-register-app)
-- When you add an application, you’re developing using Visual Studio’s [ASP.NET authentication methods](/en-us/aspnet/core/security/authentication/identity?tabs=visual-studio) or [Connected Services](https://devblogs.microsoft.com/visualstudio/connecting-to-cloud-services/)
-- When you create a service principal object using the [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation) module.
-- When you [consent to an application](../../identity-platform/howto-convert-app-to-be-multi-tenant) as an administrator to use data in your tenant
-- When a [user consents to an application](../../identity-platform/howto-convert-app-to-be-multi-tenant) to use data in your tenant
+- When you use managed identities for Azure resources. For more information, see [Managed identity types](../managed-identities-azure-resources/overview.md#managed-identity-types).
+- When you add a new application registration by creating a custom-developed application using the [Application Registry](../../identity-platform/quickstart-register-app.md)
+- When you add a new application registration by creating a custom-developed application using the [V2.0 Application Registration portal](../../identity-platform/quickstart-register-app.md)
+- When you add an application, you’re developing using Visual Studio’s [ASP.NET authentication methods](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity?tabs=visual-studio) or [Connected Services](https://devblogs.microsoft.com/visualstudio/connecting-to-cloud-services/)
+- When you create a service principal object using the [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) module.
+- When you [consent to an application](../../identity-platform/howto-convert-app-to-be-multi-tenant.md) as an administrator to use data in your tenant
+- When a [user consents to an application](../../identity-platform/howto-convert-app-to-be-multi-tenant.md) to use data in your tenant
 - When you enable certain services that store data in your tenant. One example is Password Reset, which is modeled as a service principal to store your password reset policy securely.
 
-Learn more about how, and why, apps are added to your directory, see [How applications are added to Microsoft Entra ID](../../identity-platform/how-applications-are-added).
+Learn more about how, and why, apps are added to your directory, see [How applications are added to Microsoft Entra ID](../../identity-platform/how-applications-are-added.md).

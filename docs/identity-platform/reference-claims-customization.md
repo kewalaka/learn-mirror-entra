@@ -36,18 +36,18 @@ A policy object represents a set of rules enforced on individual applications or
 
 Microsoft Entra ID supports two ways to customize claims using Microsoft Graph/PowerShell for your applications:
 
-- Using [Custom Claims Policy (Preview)](claims-customization-custom-claims-policy)
-- Using [Claims Mapping Policy](claims-customization-powershell)
+- Using [Custom Claims Policy (Preview)](claims-customization-custom-claims-policy.md)
+- Using [Claims Mapping Policy](claims-customization-powershell.md)
 
 Custom claims policy and claims mapping policy are two different types of policy objects that modify the claims included in tokens.
 
-[Custom Claims Policy(Preview)](/en-us/graph/api/resources/customclaimspolicy) allows admins to customize additional claims for their applications. It can be used interchangeably with the [claims customization](saml-claims-customization) offered through the Microsoft Entra admin center allowing admins to manage claims either through the Microsoft Entra admin center or MS Graph/PowerShell. Both Custom Claims Policy and [claims customization](saml-claims-customization) offered through Microsoft Entra admin center use the same underlying policy to configure additional claims for the service principals. However, admins can only configure one [Custom Claims Policy(Preview)](/en-us/graph/api/resources/customclaimspolicy) per service principal. The `PUT` method allows admins to create or replace an existing a policy object with the values passed in the request body while `PATCH` method allows admins to update the policy object with the values which are passed in the request body. Learn [how to configure and manage](claims-customization-custom-claims-policy) additional claims using Custom Claims Policy here.
+[Custom Claims Policy(Preview)](https://learn.microsoft.com/en-us/graph/api/resources/customclaimspolicy) allows admins to customize additional claims for their applications. It can be used interchangeably with the [claims customization](saml-claims-customization.md) offered through the Microsoft Entra admin center allowing admins to manage claims either through the Microsoft Entra admin center or MS Graph/PowerShell. Both Custom Claims Policy and [claims customization](saml-claims-customization.md) offered through Microsoft Entra admin center use the same underlying policy to configure additional claims for the service principals. However, admins can only configure one [Custom Claims Policy(Preview)](https://learn.microsoft.com/en-us/graph/api/resources/customclaimspolicy) per service principal. The `PUT` method allows admins to create or replace an existing a policy object with the values passed in the request body while `PATCH` method allows admins to update the policy object with the values which are passed in the request body. Learn [how to configure and manage](claims-customization-custom-claims-policy.md) additional claims using Custom Claims Policy here.
 
-[Claims Mapping Policy](/en-us/graph/api/resources/claimsmappingpolicy) also allows admins to customize additional claims for their applications. Admins can configure one Claims Mapping Policy and assign it to multiple applications in their tenant. If an admin chooses to use Claims Mapping Policy to manage additional claims for their applications, they won't be able to edit or update the claims in the [claims customization](saml-claims-customization) blade in Microsoft Entra admin center for those applications. Learn [how to configure and manage](claims-customization-powershell) additional claims using Claims Mapping Policy here.
+[Claims Mapping Policy](https://learn.microsoft.com/en-us/graph/api/resources/claimsmappingpolicy) also allows admins to customize additional claims for their applications. Admins can configure one Claims Mapping Policy and assign it to multiple applications in their tenant. If an admin chooses to use Claims Mapping Policy to manage additional claims for their applications, they won't be able to edit or update the claims in the [claims customization](saml-claims-customization.md) blade in Microsoft Entra admin center for those applications. Learn [how to configure and manage](claims-customization-powershell.md) additional claims using Claims Mapping Policy here.
 
 Note
 
-Claims Mapping Policy supersedes both Custom Claims policy and the [claims customization](saml-claims-customization) offered through the Microsoft Entra admin center. Customizing claims for an application using the Claims Mapping Policy means that tokens issued for that application will ignore the configuration in Custom Claims Policy or the configuration in [claims customization](saml-claims-customization) blade on Microsoft Entra admin center. For more information on claims customization, see [Customize claims issued in the token for enterprise applications](saml-claims-customization).
+Claims Mapping Policy supersedes both Custom Claims policy and the [claims customization](saml-claims-customization.md) offered through the Microsoft Entra admin center. Customizing claims for an application using the Claims Mapping Policy means that tokens issued for that application will ignore the configuration in Custom Claims Policy or the configuration in [claims customization](saml-claims-customization.md) blade on Microsoft Entra admin center. For more information on claims customization, see [Customize claims issued in the token for enterprise applications](saml-claims-customization.md).
 
 ## Claim sets
 
@@ -304,7 +304,7 @@ Restricted Claim type (URI):
 - `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn`
 - `http://schemas.xmlsoap.org/ws/2009/09/identity/claims/actor`
 
-These claims are restricted by default, but aren't restricted if you have a [custom signing key](jwt-claims-customization#configure-a-custom-signing-key). Avoid setting `acceptMappedClaims` in the app manifest.
+These claims are restricted by default, but aren't restricted if you have a [custom signing key](jwt-claims-customization.md#configure-a-custom-signing-key). Avoid setting `acceptMappedClaims` in the app manifest.
 
 - `http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsaccountname`
 - `http://schemas.microsoft.com/ws/2008/06/identity/claims/primarysid`
@@ -312,7 +312,7 @@ These claims are restricted by default, but aren't restricted if you have a [cus
 - `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/sid`
 - `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/x500distinguishedname`
 
-These claims are restricted by default, but aren't restricted if you have a [custom signing key](jwt-claims-customization#configure-a-custom-signing-key):
+These claims are restricted by default, but aren't restricted if you have a [custom signing key](jwt-claims-customization.md#configure-a-custom-signing-key):
 
 - `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn`
 - `http://schemas.microsoft.com/ws/2008/06/identity/claims/role`
@@ -323,7 +323,7 @@ To control the claims that are included and where the data comes from, use the p
 
 - The core claim set.
 - The basic claim set.
-- Any [optional claims](optional-claims) that the application has chosen to receive.
+- Any [optional claims](optional-claims.md) that the application has chosen to receive.
 
 Note
 
@@ -342,7 +342,7 @@ Claims in the core claim set are present in every token, regardless of what this
     - `urn:oasis:names:tc:SAML:2.0:attrname-format:uri`
     - `urn:oasis:names:tc:SAML:2.0:attrname-format:basic`
 - **Source/ID pair** - Defines where the data in the claim is sourced from.
-- **Source/ExtensionID pair** - Defines the directory extension attribute where the data in the claim is sourced from. For more information, see [Using directory extension attributes in claims](schema-extensions).
+- **Source/ExtensionID pair** - Defines the directory extension attribute where the data in the claim is sourced from. For more information, see [Using directory extension attributes in claims](schema-extensions.md).
 - **Claim Type** - The **JwtClaimType** and **SamlClaimType**elements define which claim this claim schema entry refers to.
     - The **JwtClaimType** must contain the name of the claim to be emitted in JWTs.
     - The **SamlClaimType** must contain the URI of the claim to be emitted in SAML tokens.

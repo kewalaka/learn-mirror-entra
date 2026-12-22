@@ -38,21 +38,21 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 In Microsoft Entra ID, if another administrator or nonadministrator needs to manage Microsoft Entra resources, you assign them a Microsoft Entra role that provides the permissions they need. For example, you can assign roles to allow adding or changing users, resetting user passwords, managing user licenses, or managing domain names.
 
-This article lists the Microsoft Entra built-in roles you can assign to allow management of Microsoft Entra resources. For information about how to assign roles, see [Assign Microsoft Entra roles](manage-roles-portal). If you are looking for roles to manage Azure resources, see [Azure built-in roles](/en-us/azure/role-based-access-control/built-in-roles).
+This article lists the Microsoft Entra built-in roles you can assign to allow management of Microsoft Entra resources. For information about how to assign roles, see [Assign Microsoft Entra roles](manage-roles-portal.md). If you are looking for roles to manage Azure resources, see [Azure built-in roles](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles).
 
-This article lists the permissions used by **built-in** roles. Only a subset of these permissions is currently available for use in **custom** roles. For more information about creating a custom role, see [Create a custom role in Microsoft Entra ID](custom-create).
+This article lists the permissions used by **built-in** roles. Only a subset of these permissions is currently available for use in **custom** roles. For more information about creating a custom role, see [Create a custom role in Microsoft Entra ID](custom-create.md).
 
 ## All roles
 
 | Role | Description | Template ID |
 | --- | --- | --- |
-| Agent ID Administrator | Manage all aspects of agents in a tenant including identity lifecycle operations for agent blueprints, agent identity blueprint principals, agent identities, and agentic users.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | db506228-d27e-4b7d-95e5-295956d6615f |
+| Agent ID Administrator | Manage all aspects of agents in a tenant including identity lifecycle operations for agent blueprints, agent identity blueprint principals, agent identities, and agentic users.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | db506228-d27e-4b7d-95e5-295956d6615f |
 | Agent ID Developer | Create an agent identity blueprint and its agent identity blueprint principal in a tenant. User will be added as an owner of the created agent identity blueprint and its agent identity blueprint principal. | adb2368d-a9be-41b5-8667-d96778e081b0 |
 | Agent Registry Administrator | Manage all aspects of the Agent Registry service in Microsoft Entra ID | 6b942400-691f-4bf0-9d12-d8a254a2baf5 |
-| AI Administrator | Manage all aspects of Microsoft Copilot and AI-related enterprise services in Microsoft 365.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | d2562ede-74db-457e-a7b6-544e236ebb61 |
-| AI Reader | Read all aspects of Microsoft Copilot and AI-related enterprise services in Microsoft 365.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 1fe13547-53f6-408d-ac04-7f8eed167b38 |
-| Application Administrator | Can create and manage all aspects of app registrations and enterprise apps.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 9b895d92-2cd3-44c7-9d02-a6ac2d5ea5c3 |
-| Application Developer | Can create application registrations independent of the 'Users can register applications' setting and update applications they own.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | cf1c38e5-3621-4004-a7cb-879624dced7c |
+| AI Administrator | Manage all aspects of Microsoft Copilot and AI-related enterprise services in Microsoft 365.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | d2562ede-74db-457e-a7b6-544e236ebb61 |
+| AI Reader | Read all aspects of Microsoft Copilot and AI-related enterprise services in Microsoft 365.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 1fe13547-53f6-408d-ac04-7f8eed167b38 |
+| Application Administrator | Can create and manage all aspects of app registrations and enterprise apps.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 9b895d92-2cd3-44c7-9d02-a6ac2d5ea5c3 |
+| Application Developer | Can create application registrations independent of the 'Users can register applications' setting and update applications they own.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | cf1c38e5-3621-4004-a7cb-879624dced7c |
 | Attack Payload Author | Can create attack payloads that an administrator can initiate later. | 9c6df0f2-1e7c-4dc3-b195-66dfbd24aa8f |
 | Attack Simulation Administrator | Can create and manage all aspects of attack simulation campaigns. | c430b396-e693-46cc-96f3-db01bf8bb62a |
 | Attribute Assignment Administrator | Assign custom security attribute keys and values to supported Microsoft Entra objects. | 58a13ea3-c632-46ae-9ee0-9c0d43cd7f3d |
@@ -61,64 +61,64 @@ This article lists the permissions used by **built-in** roles. Only a subset of 
 | Attribute Definition Reader | Read the definition of custom security attributes. | 1d336d2c-4ae8-42ef-9711-b3604ce3fc2c |
 | Attribute Log Administrator | Read audit logs and configure diagnostic settings for events related to custom security attributes. | 5b784334-f94b-471a-a387-e7219fc49ca2 |
 | Attribute Log Reader | Read audit logs related to custom security attributes. | 9c99539d-8186-4804-835f-fd51ef9e2dcd |
-| Attribute Provisioning Administrator | Read and edit the provisioning configuration of all active custom security attributes for an application.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | ecb2c6bf-0ab6-418e-bd87-7986f8d63bbe |
-| Attribute Provisioning Reader | Read the provisioning configuration of all active custom security attributes for an application.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 422218e4-db15-4ef9-bbe0-8afb41546d79 |
-| Authentication Administrator | Can access to view, set and reset authentication method information for any non-admin user.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | c4e39bd9-1100-46d3-8c65-fb160da0071f |
-| Authentication Extensibility Administrator | Customize sign in and sign up experiences for users by creating and managing custom authentication extensions.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 25a516ed-2fa0-40ea-a2d0-12923a21473a |
-| Authentication Extensibility Password Administrator | Trigger a password submit event for custom authentication.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 0b00bede-4072-4d22-b441-e7df02a1ef63 |
+| Attribute Provisioning Administrator | Read and edit the provisioning configuration of all active custom security attributes for an application.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | ecb2c6bf-0ab6-418e-bd87-7986f8d63bbe |
+| Attribute Provisioning Reader | Read the provisioning configuration of all active custom security attributes for an application.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 422218e4-db15-4ef9-bbe0-8afb41546d79 |
+| Authentication Administrator | Can access to view, set and reset authentication method information for any non-admin user.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | c4e39bd9-1100-46d3-8c65-fb160da0071f |
+| Authentication Extensibility Administrator | Customize sign in and sign up experiences for users by creating and managing custom authentication extensions.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 25a516ed-2fa0-40ea-a2d0-12923a21473a |
+| Authentication Extensibility Password Administrator | Trigger a password submit event for custom authentication.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 0b00bede-4072-4d22-b441-e7df02a1ef63 |
 | Authentication Policy Administrator | Can create and manage the authentication methods policy, tenant-wide MFA settings, password protection policy, and verifiable credentials. | 0526716b-113d-4c15-b2c8-68e3c22b9f80 |
 | Azure DevOps Administrator | Manage Azure DevOps policies and settings. | e3973bdf-4987-49ae-837a-ba8e231c7286 |
 | Azure Information Protection Administrator | Can manage all aspects of the Azure Information Protection product. | 7495fdc4-34c4-4d15-a289-98788ce399fd |
-| B2C IEF Keyset Administrator | Can manage secrets for federation and encryption in the Identity Experience Framework (IEF).[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | aaf43236-0c0d-4d5f-883a-6955382ac081 |
+| B2C IEF Keyset Administrator | Can manage secrets for federation and encryption in the Identity Experience Framework (IEF).[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | aaf43236-0c0d-4d5f-883a-6955382ac081 |
 | B2C IEF Policy Administrator | Can create and manage trust framework policies in the Identity Experience Framework (IEF). | 3edaf663-341e-4475-9f94-5c398ef6c070 |
 | Billing Administrator | Can perform common billing related tasks like updating payment information. | b0f54661-2d74-4c50-afa3-1ec803f12efe |
 | Cloud App Security Administrator | Manage all aspects of the Defender for Cloud Apps product. | 892c5842-a9a6-463a-8041-72aa08ca3cf6 |
-| Cloud Application Administrator | Can create and manage all aspects of app registrations and enterprise apps except App Proxy.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 158c047a-c907-4556-b7ef-446551a6b5f7 |
-| Cloud Device Administrator | Limited access to manage devices in Microsoft Entra ID.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 7698a772-787b-4ac8-901f-60d6b08affd2 |
+| Cloud Application Administrator | Can create and manage all aspects of app registrations and enterprise apps except App Proxy.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 158c047a-c907-4556-b7ef-446551a6b5f7 |
+| Cloud Device Administrator | Limited access to manage devices in Microsoft Entra ID.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 7698a772-787b-4ac8-901f-60d6b08affd2 |
 | Compliance Administrator | Can read and manage compliance configuration and reports in Microsoft Entra ID and Microsoft 365. | 17315797-102d-40b4-93e0-432062caca18 |
 | Compliance Data Administrator | Creates and manages compliance content. | e6d1a23a-da11-4be4-9570-befc86d067a7 |
-| Conditional Access Administrator | Can manage Conditional Access capabilities.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | b1be1c3e-b65d-4f19-8427-f6fa0d97feb9 |
+| Conditional Access Administrator | Can manage Conditional Access capabilities.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | b1be1c3e-b65d-4f19-8427-f6fa0d97feb9 |
 | Customer Delegated Admin Relationship Administrator | Manage all aspects of granular delegated admin privileges (GDAP) relationships in a customer tenant. | fc8ad4e2-40e4-4724-8317-bcda7503ecbf |
 | Customer Lockbox Access Approver | Can approve Microsoft support requests to access customer organizational data. | 5c4f9dcd-47dc-4cf7-8c9a-9e4207cbfc91 |
 | Desktop Analytics Administrator | Can access and manage Desktop management tools and services. | 38a96431-2bdf-4b4c-8b6e-5d3d8abac1a4 |
 | Directory Readers | Can read basic directory information. Commonly used to grant directory read access to applications and guests. | 88d8e3e3-8f55-4a1e-953a-9b9898b8876b |
 | Directory Synchronization Accounts | Only used by Microsoft Entra Connect service. | d29b2b05-8046-44ba-8758-1e26182fcf32 |
-| Directory Writers | Can read and write basic directory information. For granting access to applications, not intended for users.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 9360feb5-f418-4baa-8175-e2a00bac4301 |
-| Domain Name Administrator | Can manage domain names in cloud and on-premises.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 8329153b-31d0-4727-b945-745eb3bc5f31 |
+| Directory Writers | Can read and write basic directory information. For granting access to applications, not intended for users.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 9360feb5-f418-4baa-8175-e2a00bac4301 |
+| Domain Name Administrator | Can manage domain names in cloud and on-premises.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 8329153b-31d0-4727-b945-745eb3bc5f31 |
 | Dragon Administrator | Manage all aspects of the Microsoft Dragon admin center. | e93e3737-fa85-474a-aee4-7d3fb86510f3 |
 | Dynamics 365 Administrator | Can manage all aspects of the Dynamics 365 product. | 44367163-eba1-44c3-98af-f5787879f96a |
 | Dynamics 365 Business Central Administrator | Access and perform all administrative tasks on Dynamics 365 Business Central environments. | 963797fb-eb3b-4cde-8ce3-5878b3f32a3f |
 | Edge Administrator | Manage all aspects of Microsoft Edge. | 3f1acade-1e04-4fbc-9b69-f0302cd84aef |
 | Entra Backup Administrator | Manage all aspects of Microsoft Entra Backup, such as create recovery jobs and manage backup snapshots. | b6a27b2b-f905-4b2e-81b5-0d90e0ef1fdb |
 | Entra Backup Reader | Read all aspects of Microsoft Entra Backup, such as list all preview jobs, recovery jobs, backup snapshots, and create preview jobs. | f42252d9-5400-4d7b-b9ef-cc582dbb8577 |
-| Entra SOC Identity Responder | Perform identity containment actions for SOC incident response, including disabling users, revoking active sign-in sessions, and resetting passwords.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 58f930cc-fcf4-4152-852c-1d7dbf502139 |
+| Entra SOC Identity Responder | Perform identity containment actions for SOC incident response, including disabling users, revoking active sign-in sessions, and resetting passwords.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 58f930cc-fcf4-4152-852c-1d7dbf502139 |
 | Exchange Administrator | Can manage all aspects of the Exchange product. | 29232cdf-9323-42fd-ade2-1d097af3e4de |
 | Exchange Backup Administrator | Back up and restore content (including granular restore) for Exchange in Microsoft 365 Backup | 49eb8f75-97e9-4e37-9b2b-6c3ebfcffa31 |
 | Exchange Recipient Administrator | Can create or update Exchange Online recipients within the Exchange Online organization. | 31392ffb-586c-42d1-9346-e59415a2cc4e |
 | Extended Directory User Administrator | Manage all aspects of external user profiles in the extended directory for Teams. | dd13091a-6207-4fc0-82ba-3641e056ab95 |
 | External ID User Flow Administrator | Can create and manage all aspects of user flows. | 6e591065-9bad-43ed-90f3-e9424366d2f0 |
 | External ID User Flow Attribute Administrator | Can create and manage the attribute schema available to all user flows. | 0f971eea-41eb-4569-a71e-57bb8a3eff1e |
-| External Identity Provider Administrator | Can configure identity providers for use in direct federation.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | be2f45a1-457d-42af-a067-6ec1fa63bc45 |
+| External Identity Provider Administrator | Can configure identity providers for use in direct federation.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | be2f45a1-457d-42af-a067-6ec1fa63bc45 |
 | Fabric Administrator | Manage all aspects of the Fabric and Power BI products. | a9ea8996-122f-4c74-9520-8edcd192826c |
-| Global Administrator | Can manage all aspects of Microsoft Entra ID and Microsoft services that use Microsoft Entra identities.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 62e90394-69f5-4237-9190-012177145e10 |
-| Global Reader | Can read everything that a Global Administrator can, but not update anything.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | f2ef992c-3afb-46b9-b7cf-a126ee74c451 |
+| Global Administrator | Can manage all aspects of Microsoft Entra ID and Microsoft services that use Microsoft Entra identities.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 62e90394-69f5-4237-9190-012177145e10 |
+| Global Reader | Can read everything that a Global Administrator can, but not update anything.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | f2ef992c-3afb-46b9-b7cf-a126ee74c451 |
 | Global Secure Access Administrator | Create and manage all aspects of Global Secure Internet Access and Microsoft Global Secure Private Access, including managing access to public and private endpoints. | ac434307-12b9-4fa1-a708-88bf58caabc1 |
 | Global Secure Access Log Reader | Provides designated security personnel with read-only access to network traffic logs in Microsoft Entra Internet Access and Microsoft Entra Private Access for detailed analysis. | 843318fb-79a6-4168-9e6f-aa9a07481cc4 |
 | Groups Administrator | Members of this role can create/manage groups, create/manage groups settings like naming and expiration policies, and view groups activity and audit reports. | fdd7a751-b60b-444a-984c-02652fe8fa1c |
 | Guest Inviter | Can invite guest users independent of the 'members can invite guests' setting. | 95e79109-95c0-4d8e-aee3-d01accf2d47b |
-| Helpdesk Administrator | Can reset passwords for non-administrators and Helpdesk Administrators.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 729827e3-9c14-49f7-bb1b-9608f156bbb8 |
-| Hybrid Identity Administrator | Manage Active Directory to Microsoft Entra cloud provisioning, Microsoft Entra Connect, pass-through authentication (PTA), password hash synchronization (PHS), seamless single sign-on (seamless SSO), and federation settings. Does not have access to manage Microsoft Entra Connect Health.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 8ac3fc64-6eca-42ea-9e69-59f4c7b60eb2 |
-| Identity Governance Administrator | Manage access using Microsoft Entra ID for identity governance scenarios.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 45d8d3c5-c802-45c6-b32a-1d70b5e1e86e |
+| Helpdesk Administrator | Can reset passwords for non-administrators and Helpdesk Administrators.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 729827e3-9c14-49f7-bb1b-9608f156bbb8 |
+| Hybrid Identity Administrator | Manage Active Directory to Microsoft Entra cloud provisioning, Microsoft Entra Connect, pass-through authentication (PTA), password hash synchronization (PHS), seamless single sign-on (seamless SSO), and federation settings. Does not have access to manage Microsoft Entra Connect Health.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 8ac3fc64-6eca-42ea-9e69-59f4c7b60eb2 |
+| Identity Governance Administrator | Manage access using Microsoft Entra ID for identity governance scenarios.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 45d8d3c5-c802-45c6-b32a-1d70b5e1e86e |
 | Insights Administrator | Has administrative access in the Microsoft 365 Insights app. | eb1f4a8d-243a-41f0-9fbd-c7cdf6c5ef7c |
 | Insights Analyst | Access the analytical capabilities in Microsoft Viva Insights and run custom queries. | 25df335f-86eb-4119-b717-0ff02de207e9 |
 | Insights Business Leader | View and share dashboards and insights via the Microsoft Viva Insights app. | 31e939ad-9672-4796-9c2e-873181342d2d |
-| Intune Administrator | Can manage all aspects of the Intune product.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 3a2c62db-5318-420d-8d74-23affee5d9d5 |
+| Intune Administrator | Can manage all aspects of the Intune product.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 3a2c62db-5318-420d-8d74-23affee5d9d5 |
 | IoT Device Administrator | Provision new IoT devices, manage their lifecycle, configure certificates, and manage device templates. | 2ea5ce4c-b2d8-4668-bd81-3680bd2d227a |
 | Kaizala Administrator | Can manage settings for Microsoft Kaizala. | 74ef975b-6605-40af-a5d2-b9539d836353 |
 | Knowledge Administrator | Can configure knowledge, learning, and other intelligent features. | b5a8dcf3-09d5-43a9-a639-8e29ef291470 |
 | Knowledge Manager | Organize, create, manage, and promote topics and knowledge. | 744ec460-397e-42ad-a462-8b3f9747a02c |
 | License Administrator | Can manage product licenses on users and groups. | 4d6ac14f-3453-41d0-bef9-a3e0c569773a |
-| Lifecycle Workflows Administrator | Create and manage all aspects of workflows and tasks associated with Lifecycle Workflows in Microsoft Entra ID.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 59d46f88-662b-457b-bceb-5c3809e5908f |
+| Lifecycle Workflows Administrator | Create and manage all aspects of workflows and tasks associated with Lifecycle Workflows in Microsoft Entra ID.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 59d46f88-662b-457b-bceb-5c3809e5908f |
 | Message Center Privacy Reader | Can read security messages and updates in Office 365 Message Center only. | ac16e43d-7b2d-40e0-ac05-243ff356ab5b |
 | Message Center Reader | Can read messages and updates for their organization in Office 365 Message Center only. | 790c1fb9-7f7d-4f88-86a1-ef1f95c05c1b |
 | Microsoft 365 Backup Administrator | Back up and restore content across supported services (SharePoint, OneDrive, and Exchange Online) in Microsoft 365 Backup | 1707125e-0aa2-4d4d-8655-a7c786c76a25 |
@@ -133,17 +133,17 @@ This article lists the permissions used by **built-in** roles. Only a subset of 
 | Organizational Data Source Administrator | Set up and manage the ingestion of organizational data into Microsoft 365. | 9d70768a-0cbc-4b4c-aea3-2e124b2477f4 |
 | Organizational Messages Approver | Review, approve, or reject new organizational messages for delivery in the Microsoft 365 admin center before they are sent to users. | e48398e2-f4bb-4074-8f31-4586725e205b |
 | Organizational Messages Writer | Write, publish, manage, and review the organizational messages for end-users through Microsoft product surfaces. | 507f53e4-4e52-4077-abd3-d2e1558b6ea2 |
-| Partner Tier1 Support | Do not use - not intended for general use.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 4ba39ca4-527c-499a-b93d-d9b492c50246 |
-| Partner Tier2 Support | Do not use - not intended for general use.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | e00e864a-17c5-4a4b-9c06-f5b95a8d5bd8 |
-| Password Administrator | Can reset passwords for non-administrators and Password Administrators.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 966707d0-3269-4727-9be2-8c3a10f19b9d |
+| Partner Tier1 Support | Do not use - not intended for general use.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 4ba39ca4-527c-499a-b93d-d9b492c50246 |
+| Partner Tier2 Support | Do not use - not intended for general use.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | e00e864a-17c5-4a4b-9c06-f5b95a8d5bd8 |
+| Password Administrator | Can reset passwords for non-administrators and Password Administrators.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 966707d0-3269-4727-9be2-8c3a10f19b9d |
 | People Administrator | Manage profile photos of users and people settings for all users in the organization. | 024906de-61e5-49c8-8572-40335f1e0e10 |
 | Permissions Management Administrator | Manage all aspects of Microsoft Entra Permissions Management. | af78dc32-cf4d-46f9-ba4e-4428526346b5 |
 | Places Administrator | Manage all aspects of the Microsoft Places service. | 78b0ccd1-afc2-4f92-9116-b41aedd09592 |
 | Power Platform Administrator | Manage all aspects of Microsoft Dynamics 365, Power Apps and Power Automate. | 11648597-926c-4cf3-9c36-bcebb0ba8dcc |
 | Printer Administrator | Can manage all aspects of printers and printer connectors. | 644ef478-e28f-4e28-b9dc-3fdde9aa0b1f |
 | Printer Technician | Can register and unregister printers and update printer status. | e8cef6f1-e4bd-4ea8-bc07-4b8d950f4477 |
-| Privileged Authentication Administrator | Can access to view, set and reset authentication method information for any user (admin or non-admin).[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 7be44c8a-adaf-4e2a-84d6-ab2649e08a13 |
-| Privileged Role Administrator | Can manage role assignments in Microsoft Entra ID, and all aspects of Privileged Identity Management.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | e8611ab8-c189-46e8-94e1-60213ab1f814 |
+| Privileged Authentication Administrator | Can access to view, set and reset authentication method information for any user (admin or non-admin).[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 7be44c8a-adaf-4e2a-84d6-ab2649e08a13 |
+| Privileged Role Administrator | Can manage role assignments in Microsoft Entra ID, and all aspects of Privileged Identity Management.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | e8611ab8-c189-46e8-94e1-60213ab1f814 |
 | Purview Workload Content Administrator | Manage or purge data from Microsoft 365 when accessing from the Microsoft Purview portal. | 3f04f91a-4ad7-4bd3-bcfa-49882ea1a88a |
 | Purview Workload Content Reader | Read data from Microsoft 365 when accessing from the Microsoft Purview portal. | e07494ad-1654-4dd2-922e-6f81a71bf00f |
 | Purview Workload Content Writer | Read and edit data from Microsoft 365 when accessing from the Microsoft Purview portal. | 02d5655b-c1cf-4e5f-98da-5fb919085bf6 |
@@ -153,9 +153,9 @@ This article lists the permissions used by **built-in** roles. Only a subset of 
 | Resource Policy Reader | Can read resource policy definitions, assignments, and tenant-wide configuration, and evaluate policies without making changes. | 311877b7-9a2e-4337-81c2-068a250eaa22 |
 | Search Administrator | Can create and manage all aspects of Microsoft Search settings. | 0964bb5e-9bdb-4d7b-ac29-58e794862a40 |
 | Search Editor | Can create and manage the editorial content such as bookmarks, Q and As, locations, floorplan. | 8835291a-918c-4fd7-a9ce-faa49f0cf7d9 |
-| Security Administrator | Can read security information and reports, and manage configuration in Microsoft Entra ID and Office 365.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 194ae4cb-b126-40b2-bd5b-6091b380977d |
-| Security Operator | Creates and manages security events and performs identity containment actions during security incidents.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 5f2222b1-57c3-48ba-8ad5-d4759f1fde6f |
-| Security Reader | Can read security information and reports in Microsoft Entra ID and Office 365.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 5d6b6bb7-de71-4623-b4af-96380a352509 |
+| Security Administrator | Can read security information and reports, and manage configuration in Microsoft Entra ID and Office 365.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 194ae4cb-b126-40b2-bd5b-6091b380977d |
+| Security Operator | Creates and manages security events and performs identity containment actions during security incidents.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 5f2222b1-57c3-48ba-8ad5-d4759f1fde6f |
+| Security Reader | Can read security information and reports in Microsoft Entra ID and Office 365.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 5d6b6bb7-de71-4623-b4af-96380a352509 |
 | Service Support Administrator | Can read service health information and manage support tickets. | f023fd81-a637-4b56-95fd-791ac0226033 |
 | SharePoint Administrator | Can manage all aspects of the SharePoint service. | f28a1f50-f6e7-4571-818b-6a12f2af6b6c |
 | SharePoint Advanced Management Administrator | Manage all aspects of SharePoint Advanced Management. | 99009c4a-3b3f-4957-82a9-9d35e12db77e |
@@ -171,12 +171,12 @@ This article lists the permissions used by **built-in** roles. Only a subset of 
 | Teams Reader | Read everything in the Teams admin center, but not update anything. | 1076ac91-f3d9-41a7-a339-dcdf5f480acc |
 | Teams Telephony Administrator | Manage voice and telephony features and troubleshoot communication issues within the Microsoft Teams service. | aa38014f-0993-46e9-9b45-30501a20909d |
 | Tenant Creator | Create new Microsoft Entra or Azure AD B2C tenants. | 112ca1a2-15ad-4102-995e-45b0bc479a6a |
-| Tenant Governance Administrator | Manage all capabilities in the Microsoft Entra Tenant Governance service.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | 1981f584-96e9-4a6f-95b0-f522373f8fae |
+| Tenant Governance Administrator | Manage all capabilities in the Microsoft Entra Tenant Governance service.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | 1981f584-96e9-4a6f-95b0-f522373f8fae |
 | Tenant Governance Reader | Can read all tenant governance data. | e0a4caa6-fe82-443f-b92f-d87341d17b2e |
 | Tenant Governance Relationship Administrator | Can initiate governance relationships and terminate them. | b8e31d83-1534-480f-9b10-0338ded51b7e |
 | Tenant Governance Relationship Reader | Can read tenant governance relationships and relevant objects. | 124577f8-48ed-456a-839f-13b419002e33 |
 | Usage Summary Reports Reader | Read Usage reports and Adoption Score, but can't access user details. | 75934031-6c7e-415a-99d7-48dbd49e875e |
-| User Administrator | Can manage all aspects of users and groups, including resetting passwords for limited admins.[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) | fe930be7-5e62-47db-91af-98c3a49a38b1 |
+| User Administrator | Can manage all aspects of users and groups, including resetting passwords for limited admins.[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) | fe930be7-5e62-47db-91af-98c3a49a38b1 |
 | User Experience Success Manager | View product feedback, survey results, and reports to find training and communication opportunities. | 27460883-1df1-4691-b032-3b79643e5e63 |
 | Virtual Visits Administrator | Manage and share Virtual Visits information and metrics from admin centers or the Virtual Visits app. | e300d9e7-4a2b-4295-9eff-f1c78b36cc98 |
 | Viva Glint Tenant Administrator | Manage and configure Microsoft Viva Glint settings in the Microsoft 365 admin center. | 0ec3f692-38d6-4d14-9e69-0377ca7797ad |
@@ -188,7 +188,7 @@ This article lists the permissions used by **built-in** roles. Only a subset of 
 
 ## Agent ID Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
 Assign the Agent ID Administrator role to users who need to do the following:
 
@@ -224,26 +224,26 @@ Assign the Agent ID Administrator role to users who need to do the following:
 | microsoft.directory/agentIdentityBlueprintPrincipals/owners/update | Update owners on agent identity blueprint principals |
 | microsoft.directory/agentIdentityBlueprintPrincipals/tag/update | Update tags of agent identity blueprint principals |
 | microsoft.directory/agentIdentityBlueprints/allProperties/read | Read all properties of agent identity blueprints |
-| microsoft.directory/agentIdentityBlueprints/allProperties/update | Update all properties of agent identity blueprints[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/agentIdentityBlueprints/allProperties/update | Update all properties of agent identity blueprints[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/agentIdentityBlueprints/appRoles/update | Update appRoles on agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/audience/update | Update audience on agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/authentication/update | Update authentication on agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/basic/update | Update basic properties on agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/create | Create agent identity blueprints |
-| microsoft.directory/agentIdentityBlueprints/credentials/update | Update credentials on agent identity blueprints[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/agentIdentityBlueprints/credentials/update | Update credentials on agent identity blueprints[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/agentIdentityBlueprints/delete | Delete agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/owners/update | Update owners on agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/permissions/update | Update exposed permissions and required permissions on agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/tag/update | Update tags of agent identity blueprints |
 | microsoft.directory/agentUsers/assignLicense | Assign product licenses for agent users |
 | microsoft.directory/agentUsers/basic/update | Update basic properties on agent users, such display name, user type, and mail nickname |
-| microsoft.directory/agentUsers/create | Create agent users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/agentUsers/delete | Delete agent users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/agentUsers/disable | Disable agent users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/agentUsers/enable | Enable agent users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/agentUsers/invalidateAllRefreshTokens | Force sign-out by invalidating agent user refresh tokens[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/agentUsers/lifeCycleInfo/read | Read lifecycle information of agent users, such as employeeLeaveDateTime[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/agentUsers/lifeCycleInfo/update | Update lifecycle information of agent users, such as employeeLeaveDateTime[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/agentUsers/create | Create agent users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/agentUsers/delete | Delete agent users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/agentUsers/disable | Disable agent users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/agentUsers/enable | Enable agent users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/agentUsers/invalidateAllRefreshTokens | Force sign-out by invalidating agent user refresh tokens[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/agentUsers/lifeCycleInfo/read | Read lifecycle information of agent users, such as employeeLeaveDateTime[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/agentUsers/lifeCycleInfo/update | Update lifecycle information of agent users, such as employeeLeaveDateTime[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/agentUsers/manager/update | Update manager for agent users |
 | microsoft.directory/agentUsers/photo/update | Update photo of agent users |
 | microsoft.directory/agentUsers/reprocessLicenseAssignment | Reprocess license assignments for agent users |
@@ -251,7 +251,7 @@ Assign the Agent ID Administrator role to users who need to do the following:
 | microsoft.directory/agentUsers/revokeSignInSessions | Revoke sign-in sessions for agent users |
 | microsoft.directory/agentUsers/sponsors/update | Update sponsors of agent users |
 | microsoft.directory/agentUsers/usageLocation/update | Update usage location of agent users |
-| microsoft.directory/agentUsers/userPrincipalName/update | Update the user principal name of agent users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/agentUsers/userPrincipalName/update | Update the user principal name of agent users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/auditLogs/allProperties/read | Read all properties on audit logs, excluding custom security attributes audit logs |
 | microsoft.directory/deletedItems.agentIdentities/delete | Permanently delete agent identities, which can no longer be restored |
 | microsoft.directory/deletedItems.agentIdentities/restore | Restore soft-deleted agent identities to original state |
@@ -293,9 +293,9 @@ Assign the Agent Registry Administrator role to users who need to do the followi
 
 ## AI Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Assign the AI Administrator role to users who need to do the following tasks:
+This is a [privileged role](privileged-roles-permissions.md). Assign the AI Administrator role to users who need to do the following tasks:
 
 - Manage all aspects of Microsoft Copilot
 - Manage AI-related enterprise services, extensibility, and copilot agents from the Integrated apps page in the Microsoft 365 admin center
@@ -333,13 +333,13 @@ This is a [privileged role](privileged-roles-permissions). Assign the AI Adminis
 | microsoft.directory/agentIdentityBlueprintPrincipals/owners/update | Update owners on agent identity blueprint principals |
 | microsoft.directory/agentIdentityBlueprintPrincipals/tag/update | Update tags of agent identity blueprint principals |
 | microsoft.directory/agentIdentityBlueprints/allProperties/read | Read all properties of agent identity blueprints |
-| microsoft.directory/agentIdentityBlueprints/allProperties/update | Update all properties of agent identity blueprints[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/agentIdentityBlueprints/allProperties/update | Update all properties of agent identity blueprints[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/agentIdentityBlueprints/appRoles/update | Update appRoles on agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/audience/update | Update audience on agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/authentication/update | Update authentication on agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/basic/update | Update basic properties on agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/create | Create agent identity blueprints |
-| microsoft.directory/agentIdentityBlueprints/credentials/update | Update credentials on agent identity blueprints[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/agentIdentityBlueprints/credentials/update | Update credentials on agent identity blueprints[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/agentIdentityBlueprints/delete | Delete agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/owners/update | Update owners on agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/permissions/update | Update exposed permissions and required permissions on agent identity blueprints |
@@ -347,13 +347,13 @@ This is a [privileged role](privileged-roles-permissions). Assign the AI Adminis
 | microsoft.directory/agentIdentityBlueprints/verification/update | Update verification on agent identity blueprints |
 | microsoft.directory/agentUsers/assignLicense | Assign product licenses for agent users |
 | microsoft.directory/agentUsers/basic/update | Update basic properties on agent users, such display name, user type, and mail nickname |
-| microsoft.directory/agentUsers/create | Create agent users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/agentUsers/delete | Delete agent users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/agentUsers/disable | Disable agent users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/agentUsers/enable | Enable agent users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/agentUsers/invalidateAllRefreshTokens | Force sign-out by invalidating agent user refresh tokens[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/agentUsers/lifeCycleInfo/read | Read lifecycle information of agent users, such as employeeLeaveDateTime[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/agentUsers/lifeCycleInfo/update | Update lifecycle information of agent users, such as employeeLeaveDateTime[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/agentUsers/create | Create agent users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/agentUsers/delete | Delete agent users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/agentUsers/disable | Disable agent users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/agentUsers/enable | Enable agent users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/agentUsers/invalidateAllRefreshTokens | Force sign-out by invalidating agent user refresh tokens[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/agentUsers/lifeCycleInfo/read | Read lifecycle information of agent users, such as employeeLeaveDateTime[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/agentUsers/lifeCycleInfo/update | Update lifecycle information of agent users, such as employeeLeaveDateTime[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/agentUsers/manager/update | Update manager for agent users |
 | microsoft.directory/agentUsers/photo/update | Update photo of agent users |
 | microsoft.directory/agentUsers/reprocessLicenseAssignment | Reprocess license assignments for agent users |
@@ -361,7 +361,7 @@ This is a [privileged role](privileged-roles-permissions). Assign the AI Adminis
 | microsoft.directory/agentUsers/revokeSignInSessions | Revoke sign-in sessions for agent users |
 | microsoft.directory/agentUsers/sponsors/update | Update sponsors of agent users |
 | microsoft.directory/agentUsers/usageLocation/update | Update usage location of agent users |
-| microsoft.directory/agentUsers/userPrincipalName/update | Update the user principal name of agent users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/agentUsers/userPrincipalName/update | Update the user principal name of agent users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/deletedItems.agentIdentities/delete | Permanently delete agent identities, which can no longer be restored |
 | microsoft.directory/deletedItems.agentIdentities/restore | Restore soft-deleted agent identities to original state |
 | microsoft.directory/deletedItems.agentIdentityBlueprintPrincipals/delete | Permanently delete agent identity blueprint principals, which can no longer be restored |
@@ -370,7 +370,7 @@ This is a [privileged role](privileged-roles-permissions). Assign the AI Adminis
 | microsoft.directory/deletedItems.agentIdentityBlueprints/restore | Restore soft-deleted agent identity blueprints to original state |
 | microsoft.directory/entitlementManagement/allProperties/read | Read all properties in Microsoft Entra entitlement management |
 | microsoft.directory/subscribedSkus/standard/read | Read basic properties on subscriptions |
-| microsoft.directory/users/allProperties/read | Read all properties of users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/allProperties/read | Read all properties of users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.office365.copilot/allEntities/allProperties/allTasks | Create and manage all settings for Microsoft Copilot |
 | microsoft.office365.messageCenter/messages/read | Read messages in Message Center in the Microsoft 365 admin center, excluding security messages |
 | microsoft.office365.network/performance/allProperties/read | Read all network performance properties in the Microsoft 365 admin center |
@@ -382,9 +382,9 @@ This is a [privileged role](privileged-roles-permissions). Assign the AI Adminis
 
 ## AI Reader
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Assign the AI Reader role to users who need to do the following tasks:
+This is a [privileged role](privileged-roles-permissions.md). Assign the AI Reader role to users who need to do the following tasks:
 
 - Read all aspects of Microsoft Copilot
 - Read AI-related enterprise services, extensibility, and copilot agents
@@ -400,7 +400,7 @@ This is a [privileged role](privileged-roles-permissions). Assign the AI Reader 
 | microsoft.directory/agentIdentities/allProperties/read | Read all properties of agent identities |
 | microsoft.directory/agentIdentityBlueprintPrincipals/allProperties/read | Read all properties of agent identity blueprint principals |
 | microsoft.directory/agentIdentityBlueprints/allProperties/read | Read all properties of agent identity blueprints |
-| microsoft.directory/agentUsers/lifeCycleInfo/read | Read lifecycle information of agent users, such as employeeLeaveDateTime[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/agentUsers/lifeCycleInfo/read | Read lifecycle information of agent users, such as employeeLeaveDateTime[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/applicationPolicies/standard/read | Read standard properties of application policies |
 | microsoft.directory/applications/owners/read | Read owners of applications |
 | microsoft.directory/applications/policies/read | Read policies of applications |
@@ -432,7 +432,7 @@ This is a [privileged role](privileged-roles-permissions). Assign the AI Reader 
 | microsoft.directory/servicePrincipals/policies/read | Read policies of service principals |
 | microsoft.directory/servicePrincipals/standard/read | Read basic properties of service principals |
 | microsoft.directory/subscribedSkus/standard/read | Read basic properties on subscriptions |
-| microsoft.directory/users/allProperties/read | Read all properties of users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/allProperties/read | Read all properties of users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.office365.copilot/allEntities/allProperties/read | Read all settings for Microsoft Copilot |
 | microsoft.office365.messageCenter/messages/read | Read messages in Message Center in the Microsoft 365 admin center, excluding security messages |
 | microsoft.office365.network/performance/allProperties/read | Read all network performance properties in the Microsoft 365 admin center |
@@ -441,9 +441,9 @@ This is a [privileged role](privileged-roles-permissions). Assign the AI Reader 
 
 ## Application Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users in this role can create and manage all aspects of enterprise applications, application registrations, and application proxy settings. Note that users assigned to this role are not added as owners when creating new application registrations or enterprise applications.
+This is a [privileged role](privileged-roles-permissions.md). Users in this role can create and manage all aspects of enterprise applications, application registrations, and application proxy settings. Note that users assigned to this role are not added as owners when creating new application registrations or enterprise applications.
 
 This role also grants the ability to consent for delegated permissions and application permissions, with the exception of application permissions for Azure AD Graph and Microsoft Graph.
 
@@ -476,7 +476,7 @@ This role grants the ability to manage application credentials. Users assigned t
 | microsoft.directory/applications/authentication/update | Update authentication on all types of applications |
 | microsoft.directory/applications/basic/update | Update basic properties for applications |
 | microsoft.directory/applications/create | Create all types of applications |
-| microsoft.directory/applications/credentials/update | Update application credentials[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/applications/credentials/update | Update application credentials[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/applications/delete | Delete all types of applications |
 | microsoft.directory/applications/disablement/update | Update whether an application is enabled for users to sign in |
 | microsoft.directory/applications/extensionProperties/update | Update extension properties on applications |
@@ -495,17 +495,17 @@ This role grants the ability to manage application credentials. Users assigned t
 | microsoft.directory/connectorGroups/delete | Delete application proxy connector groups |
 | microsoft.directory/connectors/allProperties/read | Read all properties of application proxy connectors |
 | microsoft.directory/connectors/create | Create application proxy connectors |
-| microsoft.directory/customAuthenticationExtensions/allProperties/allTasks | Create and manage custom authentication extensions[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/customAuthenticationExtensions/allProperties/allTasks | Create and manage custom authentication extensions[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/deletedItems.applications/delete | Permanently delete applications, which can no longer be restored |
 | microsoft.directory/deletedItems.applications/restore | Restore soft deleted applications to original state |
-| microsoft.directory/oAuth2PermissionGrants/allProperties/allTasks | Create and delete OAuth 2.0 permission grants, and read and update all properties[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/oAuth2PermissionGrants/allProperties/allTasks | Create and delete OAuth 2.0 permission grants, and read and update all properties[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/provisioningLogs/allProperties/read | Read all properties of provisioning logs |
 | microsoft.directory/servicePrincipals/appRoleAssignedTo/update | Update service principal role assignments |
 | microsoft.directory/servicePrincipals/audience/update | Update audience properties on service principals |
 | microsoft.directory/servicePrincipals/authentication/update | Update authentication properties on service principals |
 | microsoft.directory/servicePrincipals/basic/update | Update basic properties on service principals |
 | microsoft.directory/servicePrincipals/create | Create service principals |
-| microsoft.directory/servicePrincipals/credentials/update | Update credentials of service principals[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/servicePrincipals/credentials/update | Update credentials of service principals[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/servicePrincipals/delete | Delete service principals |
 | microsoft.directory/servicePrincipals/disable | Disable service principals |
 | microsoft.directory/servicePrincipals/enable | Enable service principals |
@@ -531,14 +531,14 @@ This role grants the ability to manage application credentials. Users assigned t
 
 ## Application Developer
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users in this role can create application registrations when the "Users can register applications" setting is set to No. Users assigned to this role are added as owners when creating new application registrations, and they can update applications that they own. This role also grants permission to consent on one's own behalf when the "Users can consent to apps accessing company data on their behalf" setting is set to No.
+This is a [privileged role](privileged-roles-permissions.md). Users in this role can create application registrations when the "Users can register applications" setting is set to No. Users assigned to this role are added as owners when creating new application registrations, and they can update applications that they own. This role also grants permission to consent on one's own behalf when the "Users can consent to apps accessing company data on their behalf" setting is set to No.
 
 | Actions | Description |
 | --- | --- |
 | microsoft.directory/applications/createAsOwner | Create all types of applications, and creator is added as the first owner |
-| microsoft.directory/oAuth2PermissionGrants/createAsOwner | Create OAuth 2.0 permission grants, with creator as the first owner[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/oAuth2PermissionGrants/createAsOwner | Create OAuth 2.0 permission grants, with creator as the first owner[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/servicePrincipals/createAsOwner | Create service principals, with creator as the first owner |
 
 ### Owned application registrations
@@ -551,7 +551,7 @@ Users with the application developer role can perform the following actions on a
 | microsoft.directory/applications/audience/update | Update the audience property for applications |
 | microsoft.directory/applications/authentication/update | Update authentication on all types of applications |
 | microsoft.directory/applications/basic/update | Update basic properties for applications |
-| microsoft.directory/applications/credentials/update | Update application credentials[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/applications/credentials/update | Update application credentials[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/applications/delete | Delete all types of applications |
 | microsoft.directory/applications/disablement/update | Update whether an application is enabled for users to sign in |
 | microsoft.directory/applications/extensionProperties/update | Update extension properties on applications |
@@ -569,9 +569,9 @@ Users in this role can create attack payloads but not actually launch or schedul
 
 For more information, see these articles:
 
-- [Get started using Attack simulation training](/en-us/defender-office-365/attack-simulation-training-get-started)
-- [Microsoft Defender for Office 365 permissions in the Microsoft Defender portal](/en-us/microsoft-365/security/office-365-security/mdo-portal-permissions)
-- [Permissions in the Microsoft Purview portal](/en-us/purview/purview-permissions)
+- [Get started using Attack simulation training](https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-get-started)
+- [Microsoft Defender for Office 365 permissions in the Microsoft Defender portal](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/mdo-portal-permissions)
+- [Permissions in the Microsoft Purview portal](https://learn.microsoft.com/en-us/purview/purview-permissions)
 
 | Actions | Description |
 | --- | --- |
@@ -584,8 +584,8 @@ Users in this role can create and manage all aspects of attack simulation creati
 
 For more information, see these articles:
 
-- [Microsoft Defender for Office 365 permissions in the Microsoft Defender portal](/en-us/microsoft-365/security/office-365-security/mdo-portal-permissions)
-- [Permissions in the Microsoft Purview portal](/en-us/purview/purview-permissions)
+- [Microsoft Defender for Office 365 permissions in the Microsoft Defender portal](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/mdo-portal-permissions)
+- [Permissions in the Microsoft Purview portal](https://learn.microsoft.com/en-us/purview/purview-permissions)
 
 | Actions | Description |
 | --- | --- |
@@ -599,9 +599,9 @@ Users with this role can assign and remove custom security attribute keys and va
 
 Important
 
-By default, [Global Administrator](permissions-reference#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
+By default, [Global Administrator](permissions-reference.md#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
 
-For more information, see [Manage access to custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-manage).
+For more information, see [Manage access to custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-manage.md).
 
 | Actions | Description |
 | --- | --- |
@@ -622,9 +622,9 @@ Users with this role can read custom security attribute keys and values for supp
 
 Important
 
-By default, [Global Administrator](permissions-reference#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
+By default, [Global Administrator](permissions-reference.md#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
 
-For more information, see [Manage access to custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-manage).
+For more information, see [Manage access to custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-manage.md).
 
 | Actions | Description |
 | --- | --- |
@@ -641,9 +641,9 @@ Users with this role can define a valid set of custom security attributes that c
 
 Important
 
-By default, [Global Administrator](permissions-reference#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
+By default, [Global Administrator](permissions-reference.md#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
 
-For more information, see [Manage access to custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-manage).
+For more information, see [Manage access to custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-manage.md).
 
 | Actions | Description |
 | --- | --- |
@@ -656,9 +656,9 @@ Users with this role can read the definition of custom security attributes.
 
 Important
 
-By default, [Global Administrator](permissions-reference#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
+By default, [Global Administrator](permissions-reference.md#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
 
-For more information, see [Manage access to custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-manage).
+For more information, see [Manage access to custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-manage.md).
 
 | Actions | Description |
 | --- | --- |
@@ -677,9 +677,9 @@ Users with this role **cannot** read audit logs for other events.
 
 Important
 
-By default, [Global Administrator](permissions-reference#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
+By default, [Global Administrator](permissions-reference.md#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
 
-For more information, see [Manage access to custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-manage).
+For more information, see [Manage access to custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-manage.md).
 
 | Actions | Description |
 | --- | --- |
@@ -700,9 +700,9 @@ Users with this role **cannot** do the following tasks:
 
 Important
 
-By default, [Global Administrator](permissions-reference#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
+By default, [Global Administrator](permissions-reference.md#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
 
-For more information, see [Manage access to custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-manage).
+For more information, see [Manage access to custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-manage.md).
 
 | Actions | Description |
 | --- | --- |
@@ -710,9 +710,9 @@ For more information, see [Manage access to custom security attributes in Micros
 
 ## Attribute Provisioning Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Assign the Attribute Provisioning Administrator role to users who need to do the following tasks:
+This is a [privileged role](privileged-roles-permissions.md). Assign the Attribute Provisioning Administrator role to users who need to do the following tasks:
 
 - Read and write attribute mappings for custom security attributes when provisioning in an application.
 - Read and write provisioning and auditing logs for custom security attributes when provisioning in an application.
@@ -723,55 +723,55 @@ Important
 
 This role does not have the ability to create custom security attribute sets or to directly assign or update custom security attribute values for the user object. This role can only configure the flow of the custom security attributes in the provisioning app.
 
-[Learn more](../app-provisioning/provision-custom-security-attributes)
+[Learn more](../app-provisioning/provision-custom-security-attributes.md)
 
 | Actions | Description |
 | --- | --- |
-| microsoft.directory/servicePrincipals/synchronization.customSecurityAttributes/schema/read | Read all custom security attributes in the synchronization schema[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/servicePrincipals/synchronization.customSecurityAttributes/schema/update | Update custom security attribute mappings in the synchronization schema[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/servicePrincipals/synchronization.customSecurityAttributes/schema/read | Read all custom security attributes in the synchronization schema[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/servicePrincipals/synchronization.customSecurityAttributes/schema/update | Update custom security attribute mappings in the synchronization schema[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 
 ## Attribute Provisioning Reader
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Assign the Attribute Provisioning Reader role to users who need to do the following tasks:
+This is a [privileged role](privileged-roles-permissions.md). Assign the Attribute Provisioning Reader role to users who need to do the following tasks:
 
 - Read the attribute mappings for custom security attributes when provisioning in an application.
 - Read the provisioning and auditing logs for custom security attributes when provisioning in an application.
 
 Users with this role can't read audit logs for other events. This role must be used with the Cloud Application Administrator or Application Administrator roles (from least to most privileged) to read provisioning configurations.
 
-[Learn more](../app-provisioning/provision-custom-security-attributes)
+[Learn more](../app-provisioning/provision-custom-security-attributes.md)
 
 | Actions | Description |
 | --- | --- |
-| microsoft.directory/servicePrincipals/synchronization.customSecurityAttributes/schema/read | Read all custom security attributes in the synchronization schema[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/servicePrincipals/synchronization.customSecurityAttributes/schema/read | Read all custom security attributes in the synchronization schema[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 
 ## Authentication Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Assign the Authentication Administrator role to users who need to do the following:
+This is a [privileged role](privileged-roles-permissions.md). Assign the Authentication Administrator role to users who need to do the following:
 
-- Set or reset any authentication method (including passwords) for nonadministrators and some roles. For a list of the roles that an Authentication Administrator can read or update authentication methods, see [Who can reset passwords](privileged-roles-permissions#who-can-reset-passwords).
+- Set or reset any authentication method (including passwords) for nonadministrators and some roles. For a list of the roles that an Authentication Administrator can read or update authentication methods, see [Who can reset passwords](privileged-roles-permissions.md#who-can-reset-passwords).
 - Require users who are nonadministrators or assigned to some roles to re-register against existing nonpassword credentials (for example, MFA or FIDO), and can also revoke **remember MFA on the device**, which prompts for MFA on the next sign-in.
 - Manage MFA settings in the legacy MFA management portal.
-- Perform sensitive actions for some users. For more information, see [Who can perform sensitive actions](privileged-roles-permissions#who-can-perform-sensitive-actions).
+- Perform sensitive actions for some users. For more information, see [Who can perform sensitive actions](privileged-roles-permissions.md#who-can-perform-sensitive-actions).
 - Create and manage support tickets in Azure and the Microsoft 365 admin center.
 
 Users with this role **cannot** do the following:
 
-- Cannot change the credentials or reset MFA for members and owners of a [role-assignable group](groups-concept).
+- Cannot change the credentials or reset MFA for members and owners of a [role-assignable group](groups-concept.md).
 - Cannot manage Hardware OATH tokens.
 
 The following table compares the capabilities of authentication-related roles.
 
 | Role | Manage user's auth methods | Manage per-user MFA | Manage MFA settings | Manage auth method policy | Manage password protection policy | Update sensitive properties | Delete and restore users |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Authentication Administrator](permissions-reference#authentication-administrator) | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) | No | No | No | No | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) |
-| [Privileged Authentication Administrator](permissions-reference#privileged-authentication-administrator) | Yes for all users | No | No | No | No | Yes for all users | Yes for all users |
-| [Authentication Policy Administrator](permissions-reference#authentication-policy-administrator) | No | Yes | Yes | Yes | Yes | No | No |
-| [User Administrator](permissions-reference#user-administrator) | No | No | No | No | No | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) |
+| [Authentication Administrator](permissions-reference.md#authentication-administrator) | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) | No | No | No | No | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) |
+| [Privileged Authentication Administrator](permissions-reference.md#privileged-authentication-administrator) | Yes for all users | No | No | No | No | Yes for all users | Yes for all users |
+| [Authentication Policy Administrator](permissions-reference.md#authentication-policy-administrator) | No | Yes | Yes | Yes | Yes | No | No |
+| [User Administrator](permissions-reference.md#user-administrator) | No | No | No | No | No | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) |
 
 Important
 
@@ -788,28 +788,28 @@ Users with this role can change credentials for people who may have access to se
 | microsoft.azure.serviceHealth/allEntities/allTasks | Read and configure Azure Service Health |
 | microsoft.azure.supportTickets/allEntities/allTasks | Create and manage Azure support tickets |
 | microsoft.directory/deletedItems.users/restore | Restore soft deleted users to original state |
-| microsoft.directory/users/authenticationMethods/basic/update | Update basic properties of authentication methods for users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/authenticationMethods/create | Update authentication methods for users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/authenticationMethods/delete | Delete authentication methods for users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/authenticationMethods/basic/update | Update basic properties of authentication methods for users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/authenticationMethods/create | Update authentication methods for users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/authenticationMethods/delete | Delete authentication methods for users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/users/authenticationMethods/standard/restrictedRead | Read standard properties of authentication methods that do not include personally identifiable information for users |
 | microsoft.directory/users/basic/update | Update basic properties on users |
-| microsoft.directory/users/delete | Delete users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/disable | Disable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/enable | Enable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/delete | Delete users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/disable | Disable users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/enable | Enable users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/users/manager/update | Update manager for users |
-| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/users/restore | Restore deleted users |
-| microsoft.directory/users/userPrincipalName/update | Update User Principal Name of users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/userPrincipalName/update | Update User Principal Name of users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.office365.serviceHealth/allEntities/allTasks | Read and configure Service Health in the Microsoft 365 admin center |
 | microsoft.office365.supportTickets/allEntities/allTasks | Create and manage Microsoft 365 service requests |
 | microsoft.office365.webPortal/allEntities/standard/read | Read basic properties on all resources in the Microsoft 365 admin center |
 
 ## Authentication Extensibility Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Assign the Authentication Extensibility Administrator role to users who need to do the following tasks:
+This is a [privileged role](privileged-roles-permissions.md). Assign the Authentication Extensibility Administrator role to users who need to do the following tasks:
 
 - Create and manage all aspects of custom authentication extensions.
 
@@ -819,11 +819,11 @@ Users with this role **can't** do the following:
 
 A custom authentication extension is an API endpoint created by a developer for authentication events and is registered in Microsoft Entra ID. Application administrators and application owners can use custom authentication extensions to customize their application's authentication experiences, such as sign in and sign up, or password reset.
 
-[Learn more](../../identity-platform/custom-extension-tokenissuancestart-configuration)
+[Learn more](../../identity-platform/custom-extension-tokenissuancestart-configuration.md)
 
 | Actions | Description |
 | --- | --- |
-| microsoft.directory/customAuthenticationExtensions/allProperties/allTasks | Create and manage custom authentication extensions[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/customAuthenticationExtensions/allProperties/allTasks | Create and manage custom authentication extensions[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 
 ## Authentication Extensibility Password Administrator
 
@@ -833,7 +833,7 @@ Assign the Authentication Extensibility Password Administrator role to users who
 
 | Actions | Description |
 | --- | --- |
-| microsoft.directory/onPasswordSubmitCustomAuthenticationExtension/allProperties/allTasks | Create and manage custom authentication extensions for onPasswordSubmit events[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/onPasswordSubmitCustomAuthenticationExtension/allProperties/allTasks | Create and manage custom authentication extensions for onPasswordSubmit events[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 
 ## Authentication Policy Administrator
 
@@ -847,18 +847,18 @@ Assign the Authentication Policy Administrator role to users who need to do the 
 
 Users with this role **cannot** do the following:
 
-- Cannot update sensitive properties. For more information, see [Who can perform sensitive actions](privileged-roles-permissions#who-can-perform-sensitive-actions).
-- Cannot delete or restore users. For more information, see [Who can perform sensitive actions](privileged-roles-permissions#who-can-perform-sensitive-actions).
+- Cannot update sensitive properties. For more information, see [Who can perform sensitive actions](privileged-roles-permissions.md#who-can-perform-sensitive-actions).
+- Cannot delete or restore users. For more information, see [Who can perform sensitive actions](privileged-roles-permissions.md#who-can-perform-sensitive-actions).
 - Cannot manage Hardware OATH tokens.
 
 The following table compares the capabilities of authentication-related roles.
 
 | Role | Manage user's auth methods | Manage per-user MFA | Manage MFA settings | Manage auth method policy | Manage password protection policy | Update sensitive properties | Delete and restore users |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Authentication Administrator](permissions-reference#authentication-administrator) | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) | No | No | No | No | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) |
-| [Privileged Authentication Administrator](permissions-reference#privileged-authentication-administrator) | Yes for all users | No | No | No | No | Yes for all users | Yes for all users |
-| [Authentication Policy Administrator](permissions-reference#authentication-policy-administrator) | No | Yes | Yes | Yes | Yes | No | No |
-| [User Administrator](permissions-reference#user-administrator) | No | No | No | No | No | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) |
+| [Authentication Administrator](permissions-reference.md#authentication-administrator) | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) | No | No | No | No | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) |
+| [Privileged Authentication Administrator](permissions-reference.md#privileged-authentication-administrator) | Yes for all users | No | No | No | No | Yes for all users | Yes for all users |
+| [Authentication Policy Administrator](permissions-reference.md#authentication-policy-administrator) | No | Yes | Yes | Yes | Yes | No | No |
+| [User Administrator](permissions-reference.md#user-administrator) | No | No | No | No | No | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) |
 
 | Actions | Description |
 | --- | --- |
@@ -906,9 +906,9 @@ Users with this role have all permissions in the Azure Information Protection se
 
 ## B2C IEF Keyset Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users assigned to this role can create and manage policy keys and secrets used for token encryption, token signing, and claim encryption/decryption. They can add new keys to existing key containers, enabling secret rollover without affecting existing applications. Additionally, users in this role can view the complete details of these secrets, including their expiration dates, even after creation.
+This is a [privileged role](privileged-roles-permissions.md). Users assigned to this role can create and manage policy keys and secrets used for token encryption, token signing, and claim encryption/decryption. They can add new keys to existing key containers, enabling secret rollover without affecting existing applications. Additionally, users in this role can view the complete details of these secrets, including their expiration dates, even after creation.
 
 Important
 
@@ -916,7 +916,7 @@ This is a sensitive role. The keyset administrator role should be carefully audi
 
 | Actions | Description |
 | --- | --- |
-| microsoft.directory/b2cTrustFrameworkKeySet/allProperties/allTasks | Read and configure key sets in Azure Active Directory B2C[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/b2cTrustFrameworkKeySet/allProperties/allTasks | Read and configure key sets in Azure Active Directory B2C[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 
 ## B2C IEF Policy Administrator
 
@@ -955,9 +955,9 @@ Users with this role have full permissions in Defender for Cloud Apps. They can 
 
 ## Cloud Application Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users in this role have the same permissions as the Application Administrator role, excluding the ability to manage application proxy. This role grants the ability to create and manage all aspects of enterprise applications and application registrations. Users assigned to this role are not added as owners when creating new application registrations or enterprise applications.
+This is a [privileged role](privileged-roles-permissions.md). Users in this role have the same permissions as the Application Administrator role, excluding the ability to manage application proxy. This role grants the ability to create and manage all aspects of enterprise applications and application registrations. Users assigned to this role are not added as owners when creating new application registrations or enterprise applications.
 
 This role also grants the ability to consent for delegated permissions and application permissions, with the exception of application permissions for Azure AD Graph and Microsoft Graph.
 
@@ -985,7 +985,7 @@ This role grants the ability to manage application credentials. Users assigned t
 | microsoft.directory/applications/authentication/update | Update authentication on all types of applications |
 | microsoft.directory/applications/basic/update | Update basic properties for applications |
 | microsoft.directory/applications/create | Create all types of applications |
-| microsoft.directory/applications/credentials/update | Update application credentials[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/applications/credentials/update | Update application credentials[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/applications/delete | Delete all types of applications |
 | microsoft.directory/applications/disablement/update | Update whether an application is enabled for users to sign in |
 | microsoft.directory/applications/extensionProperties/update | Update extension properties on applications |
@@ -1000,14 +1000,14 @@ This role grants the ability to manage application credentials. Users assigned t
 | microsoft.directory/auditLogs/allProperties/read | Read all properties on audit logs, excluding custom security attributes audit logs |
 | microsoft.directory/deletedItems.applications/delete | Permanently delete applications, which can no longer be restored |
 | microsoft.directory/deletedItems.applications/restore | Restore soft deleted applications to original state |
-| microsoft.directory/oAuth2PermissionGrants/allProperties/allTasks | Create and delete OAuth 2.0 permission grants, and read and update all properties[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/oAuth2PermissionGrants/allProperties/allTasks | Create and delete OAuth 2.0 permission grants, and read and update all properties[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/provisioningLogs/allProperties/read | Read all properties of provisioning logs |
 | microsoft.directory/servicePrincipals/appRoleAssignedTo/update | Update service principal role assignments |
 | microsoft.directory/servicePrincipals/audience/update | Update audience properties on service principals |
 | microsoft.directory/servicePrincipals/authentication/update | Update authentication properties on service principals |
 | microsoft.directory/servicePrincipals/basic/update | Update basic properties on service principals |
 | microsoft.directory/servicePrincipals/create | Create service principals |
-| microsoft.directory/servicePrincipals/credentials/update | Update credentials of service principals[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/servicePrincipals/credentials/update | Update credentials of service principals[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/servicePrincipals/delete | Delete service principals |
 | microsoft.directory/servicePrincipals/disable | Disable service principals |
 | microsoft.directory/servicePrincipals/enable | Enable service principals |
@@ -1033,22 +1033,22 @@ This role grants the ability to manage application credentials. Users assigned t
 
 ## Cloud Device Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users in this role can enable, disable, and delete devices in Microsoft Entra ID and read Windows 10 BitLocker keys (if present) in the Azure portal. The role does not grant permissions to manage any other properties on the device.
+This is a [privileged role](privileged-roles-permissions.md). Users in this role can enable, disable, and delete devices in Microsoft Entra ID and read Windows 10 BitLocker keys (if present) in the Azure portal. The role does not grant permissions to manage any other properties on the device.
 
 | Actions | Description |
 | --- | --- |
 | microsoft.azure.serviceHealth/allEntities/allTasks | Read and configure Azure Service Health |
 | microsoft.directory/auditLogs/allProperties/read | Read all properties on audit logs, excluding custom security attributes audit logs |
 | microsoft.directory/authorizationPolicy/standard/read | Read standard properties of authorization policy |
-| microsoft.directory/bitlockerKeys/key/read | Read bitlocker metadata and key on devices[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/bitlockerKeys/key/read | Read bitlocker metadata and key on devices[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/deletedItems.devices/delete | Permanently delete devices, which can no longer be restored |
 | microsoft.directory/deletedItems.devices/restore | Restore soft deleted devices to original state |
 | microsoft.directory/deviceLocalCredentials/password/read | Read all properties of the backed up local administrator account credentials for Microsoft Entra joined devices, including the password |
-| microsoft.directory/deviceManagementPolicies/basic/update | Update basic properties on mobile device management and mobile app management policies[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/deviceManagementPolicies/basic/update | Update basic properties on mobile device management and mobile app management policies[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/deviceManagementPolicies/standard/read | Read standard properties on mobile device management and mobile app management policies |
-| microsoft.directory/deviceRegistrationPolicy/basic/update | Update basic properties on device registration policies[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/deviceRegistrationPolicy/basic/update | Update basic properties on device registration policies[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/deviceRegistrationPolicy/standard/read | Read standard properties on device registration policies |
 | microsoft.directory/devices/delete | Delete devices from Microsoft Entra ID |
 | microsoft.directory/devices/disable | Disable devices in Microsoft Entra ID |
@@ -1061,15 +1061,15 @@ This is a [privileged role](privileged-roles-permissions). Users in this role ca
 
 ## Compliance Administrator
 
-Users with this role have permissions to manage compliance-related features in the Microsoft Purview portal, Microsoft 365 admin center, Azure, and Microsoft Defender portal. Assignees can also manage all features within the Exchange admin center and create support tickets for Azure and Microsoft 365. For more information, see [Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview](/en-us/microsoft-365/security/office-365-security/scc-permissions).
+Users with this role have permissions to manage compliance-related features in the Microsoft Purview portal, Microsoft 365 admin center, Azure, and Microsoft Defender portal. Assignees can also manage all features within the Exchange admin center and create support tickets for Azure and Microsoft 365. For more information, see [Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/scc-permissions).
 
 | In | Can do |
 | --- | --- |
-| [Microsoft Purview portal](/en-us/purview/purview-portal) | Protect and manage your organization's data across Microsoft 365 servicesManage compliance alerts |
-| [Microsoft Purview Compliance Manager](/en-us/purview/compliance-manager) | Track, assign, and verify your organization's regulatory compliance activities |
-| [Microsoft Defender portal](/en-us/microsoft-365/security/defender/microsoft-365-defender-portal) | Manage data governancePerform legal and data investigationManage Data Subject RequestThis role has the same permissions as the [Compliance Administrator role group](/en-us/microsoft-365/security/office-365-security/scc-permissions) in Microsoft Defender portal role-based access control. |
-| [Intune](/en-us/mem/intune/fundamentals/role-based-access-control) | View all Intune audit data |
-| [Microsoft Defender for Cloud Apps](/en-us/defender-cloud-apps/manage-admins) | Has read-only permissions and can manage alertsCan create and modify file policies and allow file governance actionsCan view all the built-in reports under Data Management |
+| [Microsoft Purview portal](https://learn.microsoft.com/en-us/purview/purview-portal) | Protect and manage your organization's data across Microsoft 365 servicesManage compliance alerts |
+| [Microsoft Purview Compliance Manager](https://learn.microsoft.com/en-us/purview/compliance-manager) | Track, assign, and verify your organization's regulatory compliance activities |
+| [Microsoft Defender portal](https://learn.microsoft.com/en-us/microsoft-365/security/defender/microsoft-365-defender-portal) | Manage data governancePerform legal and data investigationManage Data Subject RequestThis role has the same permissions as the [Compliance Administrator role group](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/scc-permissions) in Microsoft Defender portal role-based access control. |
+| [Intune](https://learn.microsoft.com/en-us/mem/intune/fundamentals/role-based-access-control) | View all Intune audit data |
+| [Microsoft Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/manage-admins) | Has read-only permissions and can manage alertsCan create and modify file policies and allow file governance actionsCan view all the built-in reports under Data Management |
 
 | Actions | Description |
 | --- | --- |
@@ -1083,15 +1083,15 @@ Users with this role have permissions to manage compliance-related features in t
 
 ## Compliance Data Administrator
 
-Users with this role have permissions to track data in the Microsoft Purview portal, Microsoft 365 admin center, and Azure. Users can also track compliance data within the Exchange admin center, Compliance Manager, and Teams & Skype for Business admin center and create support tickets for Azure and Microsoft 365. For more information about the differences between Compliance Administrator and Compliance Data Administrator, see [Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview compliance](/en-us/microsoft-365/security/office-365-security/scc-permissions).
+Users with this role have permissions to track data in the Microsoft Purview portal, Microsoft 365 admin center, and Azure. Users can also track compliance data within the Exchange admin center, Compliance Manager, and Teams & Skype for Business admin center and create support tickets for Azure and Microsoft 365. For more information about the differences between Compliance Administrator and Compliance Data Administrator, see [Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview compliance](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/scc-permissions).
 
 | In | Can do |
 | --- | --- |
-| [Microsoft Purview portal](/en-us/purview/purview-portal) | Monitor compliance-related policies across Microsoft 365 servicesManage compliance alerts |
-| [Microsoft Purview Compliance Manager](/en-us/purview/compliance-manager) | Track, assign, and verify your organization's regulatory compliance activities |
-| [Microsoft 365 Defender portal](/en-us/microsoft-365/security/defender/microsoft-365-defender-portal) | Manage data governancePerform legal and data investigationManage Data Subject RequestThis role has the same permissions as the [Compliance Data Administrator role group](/en-us/microsoft-365/security/office-365-security/scc-permissions) in Microsoft 365 Defender portal role-based access control. |
-| [Intune](/en-us/mem/intune/fundamentals/role-based-access-control) | View all Intune audit data |
-| [Microsoft Defender for Cloud Apps](/en-us/defender-cloud-apps/manage-admins) | Has read-only permissions and can manage alertsCan create and modify file policies and allow file governance actionsCan view all the built-in reports under Data Management |
+| [Microsoft Purview portal](https://learn.microsoft.com/en-us/purview/purview-portal) | Monitor compliance-related policies across Microsoft 365 servicesManage compliance alerts |
+| [Microsoft Purview Compliance Manager](https://learn.microsoft.com/en-us/purview/compliance-manager) | Track, assign, and verify your organization's regulatory compliance activities |
+| [Microsoft 365 Defender portal](https://learn.microsoft.com/en-us/microsoft-365/security/defender/microsoft-365-defender-portal) | Manage data governancePerform legal and data investigationManage Data Subject RequestThis role has the same permissions as the [Compliance Data Administrator role group](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/scc-permissions) in Microsoft 365 Defender portal role-based access control. |
+| [Intune](https://learn.microsoft.com/en-us/mem/intune/fundamentals/role-based-access-control) | View all Intune audit data |
+| [Microsoft Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/manage-admins) | Has read-only permissions and can manage alertsCan create and modify file policies and allow file governance actionsCan view all the built-in reports under Data Management |
 
 | Actions | Description |
 | --- | --- |
@@ -1107,9 +1107,9 @@ Users with this role have permissions to track data in the Microsoft Purview por
 
 ## Conditional Access Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users with this role have the ability to manage Microsoft Entra Conditional Access settings.
+This is a [privileged role](privileged-roles-permissions.md). Users with this role have the ability to manage Microsoft Entra Conditional Access settings.
 
 | Actions | Description |
 | --- | --- |
@@ -1125,7 +1125,7 @@ This is a [privileged role](privileged-roles-permissions). Users with this role 
 | microsoft.directory/namedLocations/create | Create custom rules that define network locations |
 | microsoft.directory/namedLocations/delete | Delete custom rules that define network locations |
 | microsoft.directory/namedLocations/standard/read | Read basic properties of custom rules that define network locations |
-| microsoft.directory/resourceNamespaces/resourceActions/authenticationContext/update | Update Conditional Access authentication context of Microsoft 365 role-based access control (RBAC) resource actions[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/resourceNamespaces/resourceActions/authenticationContext/update | Update Conditional Access authentication context of Microsoft 365 role-based access control (RBAC) resource actions[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 
 ## Customer Delegated Admin Relationship Administrator
 
@@ -1142,7 +1142,7 @@ Assign the Customer Delegated Admin Relationship Administrator role to users who
 
 ## Customer Lockbox Access Approver
 
-Manages [Microsoft Purview Customer Lockbox requests](/en-us/purview/customer-lockbox-requests) in your organization. They receive email notifications for Customer Lockbox requests and can approve and deny requests from the Microsoft 365 admin center. They can also turn the Customer Lockbox feature on or off. Only Global Administrators can reset the passwords of people assigned to this role.
+Manages [Microsoft Purview Customer Lockbox requests](https://learn.microsoft.com/en-us/purview/customer-lockbox-requests) in your organization. They receive email notifications for Customer Lockbox requests and can approve and deny requests from the Microsoft 365 admin center. They can also turn the Customer Lockbox feature on or off. Only Global Administrators can reset the passwords of people assigned to this role.
 
 | Actions | Description |
 | --- | --- |
@@ -1236,9 +1236,9 @@ Do not use. This role is automatically assigned to the Microsoft Entra Connect s
 
 ## Directory Writers
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users in this role can read and update basic information of users, groups, and service principals.
+This is a [privileged role](privileged-roles-permissions.md). Users in this role can read and update basic information of users, groups, and service principals.
 
 | Actions | Description |
 | --- | --- |
@@ -1260,8 +1260,8 @@ This is a [privileged role](privileged-roles-permissions). Users in this role ca
 | microsoft.directory/groupSettings/basic/update | Update basic properties on group settings |
 | microsoft.directory/groupSettings/create | Create group settings |
 | microsoft.directory/groupSettings/delete | Delete group settings |
-| microsoft.directory/oAuth2PermissionGrants/basic/update | Update OAuth 2.0 permission grants[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/oAuth2PermissionGrants/create | Create OAuth 2.0 permission grants[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/oAuth2PermissionGrants/basic/update | Update OAuth 2.0 permission grants[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/oAuth2PermissionGrants/create | Create OAuth 2.0 permission grants[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/servicePrincipals/appRoleAssignedTo/update | Update service principal role assignments |
 | microsoft.directory/servicePrincipals/synchronization.cloudTenantToCloudTenant/credentials/manage | Manage cloud tenant to cloud tenant application provisioning secrets and credentials. |
 | microsoft.directory/servicePrincipals/synchronization.cloudTenantToCloudTenant/jobs/manage | Start, restart, and pause cloud tenant to cloud tenant application provisioning synchronization jobs. |
@@ -1274,26 +1274,26 @@ This is a [privileged role](privileged-roles-permissions). Users in this role ca
 | microsoft.directory/servicePrincipals/synchronizationSchema/manage | Create and manage application provisioning synchronization jobs and schema |
 | microsoft.directory/users/assignLicense | Manage user licenses |
 | microsoft.directory/users/basic/update | Update basic properties on users |
-| microsoft.directory/users/create | Add users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/disable | Disable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/enable | Enable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/create | Add users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/disable | Disable users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/enable | Enable users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/users/inviteGuest | Invite guest users |
 | microsoft.directory/users/manager/update | Update manager for users |
 | microsoft.directory/users/photo/update | Update photo of users |
 | microsoft.directory/users/reprocessLicenseAssignment | Reprocess license assignments for users |
 | microsoft.directory/users/sponsors/update | Update sponsors of users |
-| microsoft.directory/users/userPrincipalName/update | Update User Principal Name of users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/userPrincipalName/update | Update User Principal Name of users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 
 ## Domain Name Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users with this role can manage (read, add, verify, update, and delete) domain names. They can also read directory information about users, groups, and applications, as these objects possess domain dependencies. For on-premises environments, users with this role can configure domain names for federation so that associated users are always authenticated on-premises. These users can then sign into Microsoft Entra based services with their on-premises passwords via single sign-on. Federation settings need to be synced via Microsoft Entra Connect, so users also have permissions to manage Microsoft Entra Connect.
+This is a [privileged role](privileged-roles-permissions.md). Users with this role can manage (read, add, verify, update, and delete) domain names. They can also read directory information about users, groups, and applications, as these objects possess domain dependencies. For on-premises environments, users with this role can configure domain names for federation so that associated users are always authenticated on-premises. These users can then sign into Microsoft Entra based services with their on-premises passwords via single sign-on. Federation settings need to be synced via Microsoft Entra Connect, so users also have permissions to manage Microsoft Entra Connect.
 
 | Actions | Description |
 | --- | --- |
-| microsoft.directory/domains/allProperties/allTasks | Create and delete domains, and read and update all properties[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/domains/allProperties/allTasks | Create and delete domains, and read and update all properties[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.office365.supportTickets/allEntities/allTasks | Create and manage Microsoft 365 service requests |
 | microsoft.office365.webPortal/allEntities/standard/read | Read basic properties on all resources in the Microsoft 365 admin center |
 
@@ -1310,7 +1310,7 @@ Assign the Dragon Administrator role to users who need to do the following tasks
 - Create, manage, and view support tickets for their organization in the Dragon admin center
 - Create, view, manage, and monitor billing plans for licenses purchased by their organization (additional roles may be required)
 
-[Learn more](/en-us/industry/healthcare/dragon-admin-center/get-started/)
+[Learn more](https://learn.microsoft.com/en-us/industry/healthcare/dragon-admin-center/get-started/)
 
 | Actions | Description |
 | --- | --- |
@@ -1414,9 +1414,9 @@ Assign the Entra Backup Reader role to users who need to do the following tasks:
 
 ## Entra SOC Identity Responder
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Assign the Entra SOC Identity Responder role to users who need to do the following tasks from the Microsoft Defender portal:
+This is a [privileged role](privileged-roles-permissions.md). Assign the Entra SOC Identity Responder role to users who need to do the following tasks from the Microsoft Defender portal:
 
 - Disable and enable user accounts during active security incidents
 - Revoke active sign-in sessions for compromised users by invalidating their refresh tokens
@@ -1426,16 +1426,16 @@ This is a [privileged role](privileged-roles-permissions). Assign the Entra SOC 
 | --- | --- |
 | microsoft.directory/users/disable | Disable users |
 | microsoft.directory/users/enable | Enable users |
-| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 
 ## Exchange Administrator
 
-Users with this role have global permissions within Microsoft Exchange Online, when the service is present. Also has the ability to create and manage all Microsoft 365 groups, manage support tickets, and monitor service health. For more information, see [About admin roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin/add-users/about-admin-roles).
+Users with this role have global permissions within Microsoft Exchange Online, when the service is present. Also has the ability to create and manage all Microsoft 365 groups, manage support tickets, and monitor service health. For more information, see [About admin roles in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/about-admin-roles).
 
 Note
 
-In the Microsoft Graph API and Microsoft Graph PowerShell, this role is named Exchange Service Administrator. In the [Azure portal](/en-us/azure/azure-portal/azure-portal-overview), it is named Exchange Administrator. In the [Exchange admin center](/en-us/exchange/exchange-admin-center), it is named Exchange Online administrator.
+In the Microsoft Graph API and Microsoft Graph PowerShell, this role is named Exchange Service Administrator. In the [Azure portal](https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-overview), it is named Exchange Administrator. In the [Exchange admin center](https://learn.microsoft.com/en-us/exchange/exchange-admin-center), it is named Exchange Online administrator.
 
 | Actions | Description |
 | --- | --- |
@@ -1491,7 +1491,7 @@ Assign the Exchange Backup Administrator role to users who need to do the follow
 
 ## Exchange Recipient Administrator
 
-Users with this role have read access to recipients and write access to the attributes of those recipients in Exchange Online. For more information, see [Recipients in Exchange Server](/en-us/exchange/recipients/recipients).
+Users with this role have read access to recipients and write access to the attributes of those recipients in Exchange Online. For more information, see [Recipients in Exchange Server](https://learn.microsoft.com/en-us/exchange/recipients/recipients).
 
 | Actions | Description |
 | --- | --- |
@@ -1528,21 +1528,21 @@ Users with this role add or delete custom attributes available to all user flows
 
 ## External Identity Provider Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). This administrator manages federation between Microsoft Entra organizations and external identity providers. With this role, users can add new identity providers and configure all available settings (e.g. authentication path, service ID, assigned key containers). This user can enable the Microsoft Entra organization to trust authentications from external identity providers. The resulting impact on end-user experiences depends on the type of organization:
+This is a [privileged role](privileged-roles-permissions.md). This administrator manages federation between Microsoft Entra organizations and external identity providers. With this role, users can add new identity providers and configure all available settings (e.g. authentication path, service ID, assigned key containers). This user can enable the Microsoft Entra organization to trust authentications from external identity providers. The resulting impact on end-user experiences depends on the type of organization:
 
-- Microsoft Entra organizations for employees and partners: The addition of a federation (e.g. with Gmail) will immediately impact all guest invitations not yet redeemed. See [Adding Google as an identity provider for B2B guest users](../../external-id/google-federation).
-- Azure Active Directory B2C organizations: The addition of a federation (for example, with Facebook, or with another Microsoft Entra organization) does not immediately impact end-user flows until the identity provider is added as an option in a user flow (also called a built-in policy). See [Configuring a Microsoft account as an identity provider](/en-us/azure/active-directory-b2c/identity-provider-microsoft-account) for an example. To change user flows, the limited role of "B2C User Flow Administrator" is required.
+- Microsoft Entra organizations for employees and partners: The addition of a federation (e.g. with Gmail) will immediately impact all guest invitations not yet redeemed. See [Adding Google as an identity provider for B2B guest users](../../external-id/google-federation.md).
+- Azure Active Directory B2C organizations: The addition of a federation (for example, with Facebook, or with another Microsoft Entra organization) does not immediately impact end-user flows until the identity provider is added as an option in a user flow (also called a built-in policy). See [Configuring a Microsoft account as an identity provider](https://learn.microsoft.com/en-us/azure/active-directory-b2c/identity-provider-microsoft-account) for an example. To change user flows, the limited role of "B2C User Flow Administrator" is required.
 
 | Actions | Description |
 | --- | --- |
-| microsoft.directory/domains/federation/update | Update federation property of domains[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/identityProviders/allProperties/allTasks | Read and configure identity providers in Azure Active Directory B2C[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/domains/federation/update | Update federation property of domains[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/identityProviders/allProperties/allTasks | Read and configure identity providers in Azure Active Directory B2C[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 
 ## Fabric Administrator
 
-Users with this role have global permissions within Microsoft Fabric and Power BI, when the service is present, as well as the ability to manage support tickets and monitor service health. For more information, see [Understanding Fabric admin roles](/en-us/fabric/admin/roles).
+Users with this role have global permissions within Microsoft Fabric and Power BI, when the service is present, as well as the ability to manage support tickets and monitor service health. For more information, see [Understanding Fabric admin roles](https://learn.microsoft.com/en-us/fabric/admin/roles).
 
 | Actions | Description |
 | --- | --- |
@@ -1555,13 +1555,13 @@ Users with this role have global permissions within Microsoft Fabric and Power B
 
 ## Global Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users with this role have access to all administrative features in Microsoft Entra ID, as well as services that use Microsoft Entra identities like the Microsoft Defender portal, the Microsoft Purview portal, Exchange Online, SharePoint Online, and Skype for Business Online. Global Administrators can view Directory Activity logs. Furthermore, Global Administrators can [elevate their access](/en-us/azure/role-based-access-control/elevate-access-global-admin) to manage all Azure subscriptions and management groups. This allows Global Administrators to get full access to all Azure resources using the respective Microsoft Entra tenant. The person who signs up for the Microsoft Entra organization becomes a Global Administrator. There can be more than one Global Administrator at your company. Global Administrators can reset the password for any user and all other administrators. A Global Administrator cannot remove their own Global Administrator assignment. This is to prevent a situation where an organization has zero Global Administrators.
+This is a [privileged role](privileged-roles-permissions.md). Users with this role have access to all administrative features in Microsoft Entra ID, as well as services that use Microsoft Entra identities like the Microsoft Defender portal, the Microsoft Purview portal, Exchange Online, SharePoint Online, and Skype for Business Online. Global Administrators can view Directory Activity logs. Furthermore, Global Administrators can [elevate their access](https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin) to manage all Azure subscriptions and management groups. This allows Global Administrators to get full access to all Azure resources using the respective Microsoft Entra tenant. The person who signs up for the Microsoft Entra organization becomes a Global Administrator. There can be more than one Global Administrator at your company. Global Administrators can reset the password for any user and all other administrators. A Global Administrator cannot remove their own Global Administrator assignment. This is to prevent a situation where an organization has zero Global Administrators.
 
 Note
 
-As a best practice, Microsoft recommends that you assign the Global Administrator role to fewer than five people in your organization. For more information, see [Best practices for Microsoft Entra roles](best-practices).
+As a best practice, Microsoft recommends that you assign the Global Administrator role to fewer than five people in your organization. For more information, see [Best practices for Microsoft Entra roles](best-practices.md).
 
 | Actions | Description |
 | --- | --- |
@@ -1597,30 +1597,30 @@ As a best practice, Microsoft recommends that you assign the Global Administrato
 | microsoft.directory/agentIdentityBlueprintPrincipals/enable | Enable agent identity blueprint principals |
 | microsoft.directory/agentIdentityBlueprintPrincipals/owners/update | Update owners on agent identity blueprint principals |
 | microsoft.directory/agentIdentityBlueprintPrincipals/tag/update | Update tags of agent identity blueprint principals |
-| microsoft.directory/agentIdentityBlueprints/allProperties/update | Update all properties of agent identity blueprints[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/agentIdentityBlueprints/allProperties/update | Update all properties of agent identity blueprints[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/agentIdentityBlueprints/appRoles/update | Update appRoles on agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/audience/update | Update audience on agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/authentication/update | Update authentication on agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/basic/update | Update basic properties on agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/create | Create agent identity blueprints |
-| microsoft.directory/agentIdentityBlueprints/credentials/update | Update credentials on agent identity blueprints[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/agentIdentityBlueprints/credentials/update | Update credentials on agent identity blueprints[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/agentIdentityBlueprints/delete | Delete agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/owners/update | Update owners on agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/permissions/update | Update exposed permissions and required permissions on agent identity blueprints |
 | microsoft.directory/agentIdentityBlueprints/tag/update | Update tags of agent identity blueprints |
 | microsoft.directory/appConsent/appConsentRequests/allProperties/read | Read all properties of consent requests for applications registered with Microsoft Entra ID |
-| microsoft.directory/applications/allProperties/allTasks | Create and delete applications, and read and update all properties[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/applications/allProperties/allTasks | Create and delete applications, and read and update all properties[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/applications/disablement/update | Update whether an application is enabled for users to sign in |
 | microsoft.directory/applications/synchronization/standard/read | Read provisioning settings associated with the application object |
 | microsoft.directory/applicationTemplates/instantiate | Instantiate gallery applications from application templates |
 | microsoft.directory/auditLogs/allProperties/read | Read all properties on audit logs, excluding custom security attributes audit logs |
-| microsoft.directory/authorizationPolicy/allProperties/allTasks | Manage all aspects of authorization policy[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/authorizationPolicy/allProperties/allTasks | Manage all aspects of authorization policy[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/backup/preview/cancel | Cancel a Microsoft Entra backup operation to compare a backup snapshot with the current state. |
 | microsoft.directory/backup/preview/create | Create a Microsoft Entra backup operation that allows a user to compare a backup snapshot with the current state. |
 | microsoft.directory/backup/recovery/cancel | Cancel a Microsoft Entra recovery operation to recover the contents of a backup snapshot |
 | microsoft.directory/backup/recovery/create | Create a Microsoft Entra recovery operation that allows a user to recover the contents of a backup snapshot. |
 | microsoft.directory/backup/standard/read | List Microsoft Entra backups (for example, backup IDs and timestamps), view difference reports, and list recovery jobs and their associated properties. |
-| microsoft.directory/bitlockerKeys/key/read | Read bitlocker metadata and key on devices[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/bitlockerKeys/key/read | Read bitlocker metadata and key on devices[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/bulkJobs/basic/update | Update all the bulk jobs in a directory |
 | microsoft.directory/bulkJobs/create | Create all bulk jobs in a directory |
 | microsoft.directory/cloudAppSecurity/allProperties/allTasks | Create and delete all resources, and read and update standard properties in Microsoft Defender for Cloud Apps |
@@ -1657,30 +1657,30 @@ As a best practice, Microsoft recommends that you assign the Global Administrato
 | microsoft.directory/crossTenantAccessPolicy/partners/templates/multiTenantOrganizationPartnerConfiguration/standard/read | Read basic properties of cross tenant access policy templates for multi-tenant organization |
 | microsoft.directory/crossTenantAccessPolicy/partners/tenantRestrictions/update | Update tenant restrictions of cross-tenant access policy for partners |
 | microsoft.directory/crossTenantAccessPolicy/standard/read | Read basic properties of cross-tenant access policy |
-| microsoft.directory/customAuthenticationExtensions/allProperties/allTasks | Create and manage custom authentication extensions[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/customAuthenticationExtensions/allProperties/allTasks | Create and manage custom authentication extensions[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/deletedItems/delete | Permanently delete objects, which can no longer be restored |
 | microsoft.directory/deletedItems/restore | Restore soft deleted objects to original state |
 | microsoft.directory/deviceLocalCredentials/password/read | Read all properties of the backed up local administrator account credentials for Microsoft Entra joined devices, including the password |
-| microsoft.directory/deviceManagementPolicies/basic/update | Update basic properties on mobile device management and mobile app management policies[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/deviceManagementPolicies/basic/update | Update basic properties on mobile device management and mobile app management policies[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/deviceManagementPolicies/standard/read | Read standard properties on mobile device management and mobile app management policies |
-| microsoft.directory/deviceRegistrationPolicy/basic/update | Update basic properties on device registration policies[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/deviceRegistrationPolicy/basic/update | Update basic properties on device registration policies[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/deviceRegistrationPolicy/standard/read | Read standard properties on device registration policies |
-| microsoft.directory/devices/allProperties/allTasks | Create and delete devices, and read and update all properties[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/devices/allProperties/allTasks | Create and delete devices, and read and update all properties[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/devices/permissions/update | Update the alternative name property on an IoT device |
 | microsoft.directory/deviceTemplates/owners/read | Read owners on Internet of Things (IoT) device templates |
 | microsoft.directory/deviceTemplates/owners/update | Update owners on Internet of Things (IoT) device templates |
 | microsoft.directory/directoryRoles/allProperties/allTasks | Create and delete directory roles, and read and update all properties |
 | microsoft.directory/directoryRoleTemplates/allProperties/allTasks | Create and delete Microsoft Entra role templates, and read and update all properties |
-| microsoft.directory/domains/allProperties/allTasks | Create and delete domains, and read and update all properties[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/domains/allProperties/allTasks | Create and delete domains, and read and update all properties[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/domains/federationConfiguration/basic/update | Update basic federation configuration for domains |
 | microsoft.directory/domains/federationConfiguration/create | Create federation configuration for domains |
 | microsoft.directory/domains/federationConfiguration/delete | Delete federation configuration for domains |
 | microsoft.directory/domains/federationConfiguration/standard/read | Read standard properties of federation configuration for domains |
-| microsoft.directory/entitlementManagement/allProperties/allTasks | Create and delete resources, and read and update all properties in Microsoft Entra entitlement management[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/entitlementManagement/allProperties/allTasks | Create and delete resources, and read and update all properties in Microsoft Entra entitlement management[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/externalUserProfiles/basic/update | Update basic properties of external user profiles in the extended directory for Teams |
 | microsoft.directory/externalUserProfiles/delete | Delete external user profiles in the extended directory for Teams |
 | microsoft.directory/externalUserProfiles/standard/read | Read standard properties of external user profiles in the extended directory for Teams |
-| microsoft.directory/groups/allProperties/allTasks | Create and delete groups, and read and update all properties[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/groups/allProperties/allTasks | Create and delete groups, and read and update all properties[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/groupsAssignableToRoles/allProperties/update | Update role-assignable groups |
 | microsoft.directory/groupsAssignableToRoles/assignLicense | Assign a license to role-assignable groups |
 | microsoft.directory/groupsAssignableToRoles/create | Create role-assignable groups |
@@ -1689,8 +1689,8 @@ As a best practice, Microsoft recommends that you assign the Global Administrato
 | microsoft.directory/groupsAssignableToRoles/restore | Restore role-assignable groups |
 | microsoft.directory/groupSettings/allProperties/allTasks | Create and delete group settings, and read and update all properties |
 | microsoft.directory/groupSettingTemplates/allProperties/allTasks | Create and delete group setting templates, and read and update all properties |
-| microsoft.directory/hybridAuthenticationPolicy/allProperties/allTasks | Manage hybrid authentication policy in Microsoft Entra ID[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/identityProtection/allProperties/allTasks | Create and delete all resources, and read and update standard properties in Microsoft Entra ID Protection[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/hybridAuthenticationPolicy/allProperties/allTasks | Manage hybrid authentication policy in Microsoft Entra ID[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/identityProtection/allProperties/allTasks | Create and delete all resources, and read and update standard properties in Microsoft Entra ID Protection[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/lifecycleWorkflows/workflows/allProperties/allTasks | Manage all aspects of lifecycle workflows and tasks in Microsoft Entra ID |
 | microsoft.directory/loginOrganizationBranding/allProperties/allTasks | Create and delete loginTenantBranding, and read and update all properties |
 | microsoft.directory/multiTenantOrganization/basic/update | Update basic properties of a multi-tenant organization |
@@ -1707,7 +1707,7 @@ As a best practice, Microsoft recommends that you assign the Global Administrato
 | microsoft.directory/namedLocations/create | Create custom rules that define network locations |
 | microsoft.directory/namedLocations/delete | Delete custom rules that define network locations |
 | microsoft.directory/namedLocations/standard/read | Read basic properties of custom rules that define network locations |
-| microsoft.directory/oAuth2PermissionGrants/allProperties/allTasks | Create and delete OAuth 2.0 permission grants, and read and update all properties[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/oAuth2PermissionGrants/allProperties/allTasks | Create and delete OAuth 2.0 permission grants, and read and update all properties[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/onPremisesSynchronization/basic/update | Update basic on-premises directory synchronization information |
 | microsoft.directory/onPremisesSynchronization/standard/read | Read standard on-premises directory synchronization information |
 | microsoft.directory/organization/allProperties/allTasks | Read and update all properties for an organization |
@@ -1720,10 +1720,10 @@ As a best practice, Microsoft recommends that you assign the Global Administrato
 | microsoft.directory/permissionGrantPolicies/create | Create permission grant policies |
 | microsoft.directory/permissionGrantPolicies/delete | Delete permission grant policies |
 | microsoft.directory/permissionGrantPolicies/standard/read | Read standard properties of permission grant policies |
-| microsoft.directory/policies/allProperties/allTasks | Create and delete policies, and read and update all properties[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/policies/allProperties/allTasks | Create and delete policies, and read and update all properties[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/privilegedIdentityManagement/allProperties/read | Read all resources in Privileged Identity Management |
 | microsoft.directory/provisioningLogs/allProperties/read | Read all properties of provisioning logs |
-| microsoft.directory/resourceNamespaces/resourceActions/authenticationContext/update | Update Conditional Access authentication context of Microsoft 365 role-based access control (RBAC) resource actions[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/resourceNamespaces/resourceActions/authenticationContext/update | Update Conditional Access authentication context of Microsoft 365 role-based access control (RBAC) resource actions[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/roleAssignments/allProperties/allTasks | Create and delete role assignments, and read and update all role assignment properties |
 | microsoft.directory/roleDefinitions/allProperties/allTasks | Create and delete role definitions, and read and update all properties |
 | microsoft.directory/scopedRoleMemberships/allProperties/allTasks | Create and delete scopedRoleMemberships, and read and update all properties |
@@ -1735,7 +1735,7 @@ As a best practice, Microsoft recommends that you assign the Global Administrato
 | microsoft.directory/servicePrincipalCreationPolicies/create | Create service principal creation policies |
 | microsoft.directory/servicePrincipalCreationPolicies/delete | Delete service principal creation policies |
 | microsoft.directory/servicePrincipalCreationPolicies/standard/read | Read standard properties of service principal creation policies |
-| microsoft.directory/servicePrincipals/allProperties/allTasks | Create and delete service principals, and read and update all properties[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/servicePrincipals/allProperties/allTasks | Create and delete service principals, and read and update all properties[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/servicePrincipals/managePermissionGrantsForAll.microsoft-company-admin | Grant consent for any permission to any application |
 | microsoft.directory/servicePrincipals/synchronization.cloudTenantToCloudTenant/credentials/manage | Manage cloud tenant to cloud tenant application provisioning secrets and credentials. |
 | microsoft.directory/servicePrincipals/synchronization.cloudTenantToCloudTenant/jobs/manage | Start, restart, and pause cloud tenant to cloud tenant application provisioning synchronization jobs. |
@@ -1747,11 +1747,11 @@ As a best practice, Microsoft recommends that you assign the Global Administrato
 | microsoft.directory/signInReports/allProperties/read | Read all properties on sign-in reports, including privileged properties |
 | microsoft.directory/subscribedSkus/allProperties/allTasks | Buy and manage subscriptions and delete subscriptions |
 | microsoft.directory/tenantManagement/tenants/create | Create new tenants in Microsoft Entra ID |
-| microsoft.directory/users/allProperties/allTasks | Create and delete users, and read and update all properties[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/authenticationMethods/basic/update | Update basic properties of authentication methods for users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/authenticationMethods/create | Update authentication methods for users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/authenticationMethods/delete | Delete authentication methods for users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/authenticationMethods/standard/read | Read standard properties of authentication methods for users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/allProperties/allTasks | Create and delete users, and read and update all properties[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/authenticationMethods/basic/update | Update basic properties of authentication methods for users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/authenticationMethods/create | Update authentication methods for users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/authenticationMethods/delete | Delete authentication methods for users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/authenticationMethods/standard/read | Read standard properties of authentication methods for users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/users/convertExternalToInternalMemberUser | Convert external user to internal user |
 | microsoft.directory/verifiableCredentials/configuration/allProperties/read | Read configuration required to create and manage verifiable credentials |
 | microsoft.directory/verifiableCredentials/configuration/allProperties/update | Update configuration required to create and manage verifiable credentials |
@@ -1820,9 +1820,9 @@ As a best practice, Microsoft recommends that you assign the Global Administrato
 
 ## Global Reader
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users in this role can read settings and administrative information across Microsoft 365 services but can't take management actions. Global Reader is the read-only counterpart to Global Administrator. Assign Global Reader instead of Global Administrator for planning, audits, or investigations. Use Global Reader in combination with other limited admin roles like Exchange Administrator to make it easier to get work done without the assigning the Global Administrator role. Global Reader works with Microsoft 365 admin center, Exchange admin center, SharePoint admin center, Teams admin center, Microsoft Defender portal, Microsoft Purview portal, Azure portal, and Device Management admin center.
+This is a [privileged role](privileged-roles-permissions.md). Users in this role can read settings and administrative information across Microsoft 365 services but can't take management actions. Global Reader is the read-only counterpart to Global Administrator. Assign Global Reader instead of Global Administrator for planning, audits, or investigations. Use Global Reader in combination with other limited admin roles like Exchange Administrator to make it easier to get work done without the assigning the Global Administrator role. Global Reader works with Microsoft 365 admin center, Exchange admin center, SharePoint admin center, Teams admin center, Microsoft Defender portal, Microsoft Purview portal, Azure portal, and Device Management admin center.
 
 Users with this role **cannot** do the following:
 
@@ -1833,12 +1833,12 @@ Note
 Global Reader role has the following limitations:
 
 - OneDrive admin center - OneDrive admin center does not support the Global Reader role
-- [Microsoft Defender portal](/en-us/microsoft-365/security/defender/microsoft-365-defender-portal) - Global Reader can't do content search or see Secure Score.
-- [Teams admin center](/en-us/microsoftteams/manage-teams-in-modern-portal) - Global Reader cannot read **Teams lifecycle**, **Analytics & reports**, **IP phone device management**, and **App catalog**. For more information, see [Use Microsoft Teams administrator roles to manage Teams](/en-us/microsoftteams/using-admin-roles).
-- [Privileged Access Management](/en-us/purview/privileged-access-management) doesn't support the Global Reader role.
-- [Azure Information Protection](/en-us/azure/information-protection/what-is-information-protection) - Global Reader is supported [for central reporting](/en-us/azure/information-protection/reports-aip) only, and when your Microsoft Entra organization isn't on the [unified labeling platform](/en-us/azure/information-protection/faqs#how-can-i-determine-if-my-tenant-is-on-the-unified-labeling-platform).
-- [SharePoint](/en-us/sharepoint/get-started-new-admin-center) - Global Reader has read access to SharePoint Online PowerShell cmdlets and Read APIs.
-- [Power Platform admin center](/en-us/power-platform/admin/admin-documentation) - Global Reader is not yet supported in the Power Platform admin center.
+- [Microsoft Defender portal](https://learn.microsoft.com/en-us/microsoft-365/security/defender/microsoft-365-defender-portal) - Global Reader can't do content search or see Secure Score.
+- [Teams admin center](https://learn.microsoft.com/en-us/microsoftteams/manage-teams-in-modern-portal) - Global Reader cannot read **Teams lifecycle**, **Analytics & reports**, **IP phone device management**, and **App catalog**. For more information, see [Use Microsoft Teams administrator roles to manage Teams](https://learn.microsoft.com/en-us/microsoftteams/using-admin-roles).
+- [Privileged Access Management](https://learn.microsoft.com/en-us/purview/privileged-access-management) doesn't support the Global Reader role.
+- [Azure Information Protection](https://learn.microsoft.com/en-us/azure/information-protection/what-is-information-protection) - Global Reader is supported [for central reporting](https://learn.microsoft.com/en-us/azure/information-protection/reports-aip) only, and when your Microsoft Entra organization isn't on the [unified labeling platform](https://learn.microsoft.com/en-us/azure/information-protection/faqs#how-can-i-determine-if-my-tenant-is-on-the-unified-labeling-platform).
+- [SharePoint](https://learn.microsoft.com/en-us/sharepoint/get-started-new-admin-center) - Global Reader has read access to SharePoint Online PowerShell cmdlets and Read APIs.
+- [Power Platform admin center](https://learn.microsoft.com/en-us/power-platform/admin/admin-documentation) - Global Reader is not yet supported in the Power Platform admin center.
 - Microsoft Purview doesn't support the Global Reader role.
 
 | Actions | Description |
@@ -1858,7 +1858,7 @@ Global Reader role has the following limitations:
 | microsoft.directory/applications/synchronization/standard/read | Read provisioning settings associated with the application object |
 | microsoft.directory/auditLogs/allProperties/read | Read all properties on audit logs, excluding custom security attributes audit logs |
 | microsoft.directory/authorizationPolicy/standard/read | Read standard properties of authorization policy |
-| microsoft.directory/bitlockerKeys/key/read | Read bitlocker metadata and key on devices[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/bitlockerKeys/key/read | Read bitlocker metadata and key on devices[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/cloudAppSecurity/allProperties/read | Read all properties for Cloud app security |
 | microsoft.directory/conditionalAccessPolicies/allProperties/read | Read all properties of Conditional Access policies |
 | microsoft.directory/connectorGroups/allProperties/read | Read all properties of application proxy connector groups |
@@ -1909,7 +1909,7 @@ Global Reader role has the following limitations:
 | microsoft.directory/servicePrincipals/synchronization/standard/read | Read provisioning settings associated with your service principal |
 | microsoft.directory/signInReports/allProperties/read | Read all properties on sign-in reports, including privileged properties |
 | microsoft.directory/subscribedSkus/allProperties/read | Read all properties of product subscriptions |
-| microsoft.directory/users/allProperties/read | Read all properties of users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/allProperties/read | Read all properties of users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/users/authenticationMethods/standard/restrictedRead | Read standard properties of authentication methods that do not include personally identifiable information for users |
 | microsoft.directory/verifiableCredentials/configuration/allProperties/read | Read configuration required to create and manage verifiable credentials |
 | microsoft.directory/verifiableCredentials/configuration/contracts/allProperties/read | Read a verifiable credential contract |
@@ -1954,7 +1954,7 @@ Users with this role **cannot** do the following:
 
 - Cannot manage enterprise applications, application registrations, Conditional Access, or application proxy settings
 
-[Learn more](../../global-secure-access/reference-role-based-permissions)
+[Learn more](../../global-secure-access/reference-role-based-permissions.md)
 
 | Actions | Description |
 | --- | --- |
@@ -1987,7 +1987,7 @@ Assign the Global Secure Access Log Reader role to users who need to do the foll
 - View log details such as session, connection, and transaction
 - Filter logs based on criteria such as IP address and domain
 
-[Learn more](../../global-secure-access/reference-role-based-permissions)
+[Learn more](../../global-secure-access/reference-role-based-permissions.md)
 
 | Actions | Description |
 | --- | --- |
@@ -2028,7 +2028,7 @@ Users in this role can create/manage groups and its settings like naming and exp
 
 ## Guest Inviter
 
-Users in this role can manage Microsoft Entra B2B guest user invitations when the **Members can invite** user setting is set to No. More information about B2B collaboration at [About Microsoft Entra B2B collaboration](../../external-id/what-is-b2b). It does not include any other permissions.
+Users in this role can manage Microsoft Entra B2B guest user invitations when the **Members can invite** user setting is set to No. More information about B2B collaboration at [About Microsoft Entra B2B collaboration](../../external-id/what-is-b2b.md). It does not include any other permissions.
 
 | Actions | Description |
 | --- | --- |
@@ -2052,13 +2052,13 @@ Users in this role can manage Microsoft Entra B2B guest user invitations when th
 
 ## Helpdesk Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users with this role can change passwords, invalidate refresh tokens, create and manage support requests with Microsoft for Azure and Microsoft 365 services, and monitor service health. Invalidating a refresh token forces the user to sign in again. Whether a Helpdesk Administrator can reset a user's password and invalidate refresh tokens depends on the role the user is assigned. For a list of the roles that a Helpdesk Administrator can reset passwords for and invalidate refresh tokens, see [Who can reset passwords](privileged-roles-permissions#who-can-reset-passwords).
+This is a [privileged role](privileged-roles-permissions.md). Users with this role can change passwords, invalidate refresh tokens, create and manage support requests with Microsoft for Azure and Microsoft 365 services, and monitor service health. Invalidating a refresh token forces the user to sign in again. Whether a Helpdesk Administrator can reset a user's password and invalidate refresh tokens depends on the role the user is assigned. For a list of the roles that a Helpdesk Administrator can reset passwords for and invalidate refresh tokens, see [Who can reset passwords](privileged-roles-permissions.md#who-can-reset-passwords).
 
 Users with this role **cannot** do the following:
 
-- Cannot change the credentials or reset MFA for members and owners of a [role-assignable group](groups-concept).
+- Cannot change the credentials or reset MFA for members and owners of a [role-assignable group](groups-concept.md).
 
 Important
 
@@ -2070,27 +2070,27 @@ Users with this role can change passwords for people who may have access to sens
 - Administrators in other services outside of Microsoft Entra ID like Exchange Online, Microsoft Defender portal, Microsoft Purview portal, and human resources systems.
 - Non-administrators like executives, legal counsel, and human resources employees who may have access to sensitive or private information.
 
-Delegating administrative permissions over subsets of users and applying policies to a subset of users is possible with [Administrative Units](administrative-units).
+Delegating administrative permissions over subsets of users and applying policies to a subset of users is possible with [Administrative Units](administrative-units.md).
 
-This role was previously named Password Administrator in the [Azure portal](/en-us/azure/azure-portal/azure-portal-overview). It was renamed to Helpdesk Administrator to align with the existing name in the Microsoft Graph API and Microsoft Graph PowerShell.
+This role was previously named Password Administrator in the [Azure portal](https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-overview). It was renamed to Helpdesk Administrator to align with the existing name in the Microsoft Graph API and Microsoft Graph PowerShell.
 
 | Actions | Description |
 | --- | --- |
 | microsoft.azure.serviceHealth/allEntities/allTasks | Read and configure Azure Service Health |
 | microsoft.azure.supportTickets/allEntities/allTasks | Create and manage Azure support tickets |
-| microsoft.directory/bitlockerKeys/key/read | Read bitlocker metadata and key on devices[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/bitlockerKeys/key/read | Read bitlocker metadata and key on devices[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/deviceLocalCredentials/standard/read | Read all properties of the backed up local administrator account credentials for Microsoft Entra joined devices, except the password |
-| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.office365.serviceHealth/allEntities/allTasks | Read and configure Service Health in the Microsoft 365 admin center |
 | microsoft.office365.supportTickets/allEntities/allTasks | Create and manage Microsoft 365 service requests |
 | microsoft.office365.webPortal/allEntities/standard/read | Read basic properties on all resources in the Microsoft 365 admin center |
 
 ## Hybrid Identity Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users in this role can create, manage and deploy provisioning configuration setup from Active Directory to Microsoft Entra ID using Cloud Provisioning as well as manage Microsoft Entra Connect, pass-through authentication (PTA), password hash synchronization (PHS), seamless single sign-on (seamless SSO), and federation settings. Does not have access to manage Microsoft Entra Connect Health. Users can also troubleshoot and monitor logs using this role.
+This is a [privileged role](privileged-roles-permissions.md). Users in this role can create, manage and deploy provisioning configuration setup from Active Directory to Microsoft Entra ID using Cloud Provisioning as well as manage Microsoft Entra Connect, pass-through authentication (PTA), password hash synchronization (PHS), seamless single sign-on (seamless SSO), and federation settings. Does not have access to manage Microsoft Entra Connect Health. Users can also troubleshoot and monitor logs using this role.
 
 | Actions | Description |
 | --- | --- |
@@ -2115,12 +2115,12 @@ This is a [privileged role](privileged-roles-permissions). Users in this role ca
 | microsoft.directory/deletedItems.applications/delete | Permanently delete applications, which can no longer be restored |
 | microsoft.directory/deletedItems.applications/restore | Restore soft deleted applications to original state |
 | microsoft.directory/domains/allProperties/read | Read all properties of domains |
-| microsoft.directory/domains/federation/update | Update federation property of domains[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/domains/federation/update | Update federation property of domains[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/domains/federationConfiguration/basic/update | Update basic federation configuration for domains |
 | microsoft.directory/domains/federationConfiguration/create | Create federation configuration for domains |
 | microsoft.directory/domains/federationConfiguration/delete | Delete federation configuration for domains |
 | microsoft.directory/domains/federationConfiguration/standard/read | Read standard properties of federation configuration for domains |
-| microsoft.directory/hybridAuthenticationPolicy/allProperties/allTasks | Manage hybrid authentication policy in Microsoft Entra ID[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/hybridAuthenticationPolicy/allProperties/allTasks | Manage hybrid authentication policy in Microsoft Entra ID[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/onPremisesSynchronization/basic/update | Update basic on-premises directory synchronization information |
 | microsoft.directory/onPremisesSynchronization/standard/read | Read standard on-premises directory synchronization information |
 | microsoft.directory/organization/dirSync/update | Update the organization directory sync property |
@@ -2158,7 +2158,7 @@ This is a [privileged role](privileged-roles-permissions). Users in this role ca
 
 ## Identity Governance Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
 Users with this role can manage Microsoft Entra ID Governance configuration, including access packages, access reviews, catalogs and policies, ensuring access is approved and reviewed and guest users who no longer need access are removed.
 
@@ -2171,7 +2171,7 @@ Users with this role can manage Microsoft Entra ID Governance configuration, inc
 | microsoft.directory/accessReviews/definitions.groups/allProperties/update | Update all properties of access reviews for membership in Security and Microsoft 365 groups, excluding role-assignable groups. |
 | microsoft.directory/accessReviews/definitions.groups/create | Create access reviews for membership in Security and Microsoft 365 groups. |
 | microsoft.directory/accessReviews/definitions.groups/delete | Delete access reviews for membership in Security and Microsoft 365 groups. |
-| microsoft.directory/entitlementManagement/allProperties/allTasks | Create and delete resources, and read and update all properties in Microsoft Entra entitlement management[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/entitlementManagement/allProperties/allTasks | Create and delete resources, and read and update all properties in Microsoft Entra entitlement management[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/groups/members/update | Update members of Security groups and Microsoft 365 groups, excluding role-assignable groups |
 | microsoft.directory/servicePrincipals/appRoleAssignedTo/update | Update service principal role assignments |
 
@@ -2220,21 +2220,21 @@ Users in this role can access a set of dashboards and insights via the Microsoft
 
 ## Intune Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users with this role have global permissions within Microsoft Intune Online, when the service is present. Additionally, this role contains the ability to manage users and devices in order to associate policy, as well as create and manage groups. For more information, see [Role-based administration control (RBAC) with Microsoft Intune](/en-us/mem/intune/fundamentals/role-based-access-control).
+This is a [privileged role](privileged-roles-permissions.md). Users with this role have global permissions within Microsoft Intune Online, when the service is present. Additionally, this role contains the ability to manage users and devices in order to associate policy, as well as create and manage groups. For more information, see [Role-based administration control (RBAC) with Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/fundamentals/role-based-access-control).
 
 This role can create and manage all security groups. However, Intune Administrator does not have admin rights over Microsoft 365 groups. That means the admin cannot update owners or memberships of all Microsoft 365 groups in the organization. However, he/she can manage the Microsoft 365 group that he creates which comes as a part of his/her end-user privileges. So, any Microsoft 365 group (not security group) that he/she creates should be counted against his/her quota of 250.
 
 Note
 
-In the Microsoft Graph API and Microsoft Graph PowerShell, this role is named Intune Service Administrator. In the [Azure portal](/en-us/azure/azure-portal/azure-portal-overview), it is named Intune Administrator.
+In the Microsoft Graph API and Microsoft Graph PowerShell, this role is named Intune Service Administrator. In the [Azure portal](https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-overview), it is named Intune Administrator.
 
 | Actions | Description |
 | --- | --- |
 | microsoft.azure.supportTickets/allEntities/allTasks | Create and manage Azure support tickets |
 | microsoft.cloudPC/allEntities/allProperties/allTasks | Manage all aspects of Windows 365 |
-| microsoft.directory/bitlockerKeys/key/read | Read bitlocker metadata and key on devices[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/bitlockerKeys/key/read | Read bitlocker metadata and key on devices[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/contacts/basic/update | Update basic properties on contacts |
 | microsoft.directory/contacts/create | Create contacts |
 | microsoft.directory/contacts/delete | Delete contacts |
@@ -2280,7 +2280,7 @@ Assign the IoT Device Administrator role to users who need to do the following t
 - Configure certificates used for IoT device authentication
 - Manage the lifecycle of IoT device templates
 
-[Learn more](/en-us/graph/api/resources/devicetemplate)
+[Learn more](https://learn.microsoft.com/en-us/graph/api/resources/devicetemplate)
 
 | Actions | Description |
 | --- | --- |
@@ -2362,9 +2362,9 @@ Users in this role can read, add, remove, and update license assignments on user
 
 ## Lifecycle Workflows Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Assign the Lifecycle Workflows Administrator role to users who need to do the following tasks:
+This is a [privileged role](privileged-roles-permissions.md). Assign the Lifecycle Workflows Administrator role to users who need to do the following tasks:
 
 - Create and manage all aspects of workflows and tasks associated with Lifecycle Workflows in Microsoft Entra ID
 - Check the execution of scheduled workflows
@@ -2375,7 +2375,7 @@ This is a [privileged role](privileged-roles-permissions). Assign the Lifecycle 
 | --- | --- |
 | microsoft.directory/lifecycleWorkflows/workflows/allProperties/allTasks | Manage all aspects of lifecycle workflows and tasks in Microsoft Entra ID |
 | microsoft.directory/organization/strongAuthentication/read | Read strong authentication properties of an organization |
-| microsoft.directory/users/lifeCycleInfo/read | Read lifecycle information of users, such as employeeLeaveDateTime[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/lifeCycleInfo/read | Read lifecycle information of users, such as employeeLeaveDateTime[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 
 ## Message Center Privacy Reader
 
@@ -2389,7 +2389,7 @@ Users in this role can monitor all notifications in the Message Center, includin
 
 ## Message Center Reader
 
-Users in this role can monitor notifications and advisory health updates in [Message center](/en-us/microsoft-365/admin/manage/message-center) for their organization on configured services such as Exchange, Intune, and Microsoft Teams. Message Center Readers receive weekly email digests of posts, updates, and can share message center posts in Microsoft 365. In Microsoft Entra ID, users assigned to this role will only have read-only access on Microsoft Entra services such as users and groups. This role has no access to view, create, or manage support tickets.
+Users in this role can monitor notifications and advisory health updates in [Message center](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center) for their organization on configured services such as Exchange, Intune, and Microsoft Teams. Message Center Readers receive weekly email digests of posts, updates, and can share message center posts in Microsoft 365. In Microsoft Entra ID, users assigned to this role will only have read-only access on Microsoft Entra services such as users and groups. This role has no access to view, create, or manage support tickets.
 
 | Actions | Description |
 | --- | --- |
@@ -2429,7 +2429,7 @@ Note
 
 This role doesn't allow you to migrate from file share sources using the SharePoint admin center. You can use the SharePoint Administrator role to migrate from file share sources.
 
-[Learn more](/en-us/sharepointmigration/mm-migration-admin-role)
+[Learn more](https://learn.microsoft.com/en-us/sharepointmigration/mm-migration-admin-role)
 
 | Actions | Description |
 | --- | --- |
@@ -2439,7 +2439,7 @@ This role doesn't allow you to migrate from file share sources using the SharePo
 
 ## Microsoft Entra Joined Device Local Administrator
 
-This role is available for assignment only as an additional local administrator in [Device settings](../devices/assign-local-admin). Users with this role become local machine administrators on all Windows 10 or newer devices that are joined to Microsoft Entra ID. They do not have the ability to manage device objects in Microsoft Entra ID.
+This role is available for assignment only as an additional local administrator in [Device settings](../devices/assign-local-admin.md). Users with this role become local machine administrators on all Windows 10 or newer devices that are joined to Microsoft Entra ID. They do not have the ability to manage device objects in Microsoft Entra ID.
 
 | Actions | Description |
 | --- | --- |
@@ -2458,7 +2458,7 @@ Assign the Microsoft Graph Data Connect Administrator role to users who need to 
 - View, approve, or deny application authorization requests for Microsoft Graph Data Connect
 - View, create, update, or delete application registrations for Microsoft Graph Data Connect
 
-[Learn more](/en-us/graph/data-connect-concept-overview)
+[Learn more](https://learn.microsoft.com/en-us/graph/data-connect-concept-overview)
 
 | Actions | Description |
 | --- | --- |
@@ -2482,7 +2482,7 @@ Assign the Microsoft Hardware Warranty Administrator role to users who need to d
 - Create and manage service requests in the Microsoft 365 admin center
 - Read Message center announcements in the Microsoft 365 admin center
 
-A warranty claim is a request to have the hardware repaired or replaced in accordance with the terms of the warranty. For more information, see [Self-serve your Surface warranty & service requests](/en-us/surface/self-serve-warranty-service).
+A warranty claim is a request to have the hardware repaired or replaced in accordance with the terms of the warranty. For more information, see [Self-serve your Surface warranty & service requests](https://learn.microsoft.com/en-us/surface/self-serve-warranty-service).
 
 | Actions | Description |
 | --- | --- |
@@ -2503,7 +2503,7 @@ Assign the Microsoft Hardware Warranty Specialist role to users who need to do t
 - Read shipping status for open warranty claims they created
 - Create and manage service requests in the Microsoft 365 admin center
 
-A warranty claim is a request to have the hardware repaired or replaced in accordance with the terms of the warranty. For more information, see [Self-serve your Surface warranty & service requests](/en-us/surface/self-serve-warranty-service).
+A warranty claim is a request to have the hardware repaired or replaced in accordance with the terms of the warranty. For more information, see [Self-serve your Surface warranty & service requests](https://learn.microsoft.com/en-us/surface/self-serve-warranty-service).
 
 | Actions | Description |
 | --- | --- |
@@ -2558,7 +2558,7 @@ Assign the Organizational Data Source Administrator role to users who need to do
 - Upload, update, and delete the ingested organizational data in Microsoft 365 and Microsoft Viva applications
 - Export organizational data from the authorized applications
 
-[Learn more](/en-us/viva/import-orgdata)
+[Learn more](https://learn.microsoft.com/en-us/viva/import-orgdata)
 
 | Actions | Description |
 | --- | --- |
@@ -2601,9 +2601,9 @@ Assign the Organizational Messages Writer role to users who need to do the follo
 
 ## Partner Tier1 Support
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Do not use. This role has been deprecated and will be removed from Microsoft Entra ID in the future. This role is intended for use by a small number of Microsoft resale partners, and is not intended for general use.
+This is a [privileged role](privileged-roles-permissions.md). Do not use. This role has been deprecated and will be removed from Microsoft Entra ID in the future. This role is intended for use by a small number of Microsoft resale partners, and is not intended for general use.
 
 Important
 
@@ -2617,7 +2617,7 @@ This role can reset passwords and invalidate refresh tokens for only non-adminis
 | microsoft.directory/applications/audience/update | Update the audience property for applications |
 | microsoft.directory/applications/authentication/update | Update authentication on all types of applications |
 | microsoft.directory/applications/basic/update | Update basic properties for applications |
-| microsoft.directory/applications/credentials/update | Update application credentials[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/applications/credentials/update | Update application credentials[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/applications/notes/update | Update notes of applications |
 | microsoft.directory/applications/owners/update | Update owners of applications |
 | microsoft.directory/applications/permissions/update | Update exposed permissions and required permissions on all types of applications |
@@ -2634,29 +2634,29 @@ This role can reset passwords and invalidate refresh tokens for only non-adminis
 | microsoft.directory/groups/members/update | Update members of Security groups and Microsoft 365 groups, excluding role-assignable groups |
 | microsoft.directory/groups/owners/update | Update owners of Security groups and Microsoft 365 groups, excluding role-assignable groups |
 | microsoft.directory/groups/restore | Restore groups from soft-deleted container |
-| microsoft.directory/oAuth2PermissionGrants/allProperties/allTasks | Create and delete OAuth 2.0 permission grants, and read and update all properties[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/oAuth2PermissionGrants/allProperties/allTasks | Create and delete OAuth 2.0 permission grants, and read and update all properties[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/servicePrincipals/appRoleAssignedTo/update | Update service principal role assignments |
 | microsoft.directory/users/assignLicense | Manage user licenses |
 | microsoft.directory/users/basic/update | Update basic properties on users |
-| microsoft.directory/users/create | Add users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/delete | Delete users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/disable | Disable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/enable | Enable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/create | Add users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/delete | Delete users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/disable | Disable users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/enable | Enable users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/users/manager/update | Update manager for users |
-| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/users/photo/update | Update photo of users |
 | microsoft.directory/users/restore | Restore deleted users |
-| microsoft.directory/users/userPrincipalName/update | Update User Principal Name of users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/userPrincipalName/update | Update User Principal Name of users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.office365.serviceHealth/allEntities/allTasks | Read and configure Service Health in the Microsoft 365 admin center |
 | microsoft.office365.supportTickets/allEntities/allTasks | Create and manage Microsoft 365 service requests |
 | microsoft.office365.webPortal/allEntities/standard/read | Read basic properties on all resources in the Microsoft 365 admin center |
 
 ## Partner Tier2 Support
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Do not use. This role has been deprecated and will be removed from Microsoft Entra ID in the future. This role is intended for use by a small number of Microsoft resale partners, and is not intended for general use.
+This is a [privileged role](privileged-roles-permissions.md). Do not use. This role has been deprecated and will be removed from Microsoft Entra ID in the future. This role is intended for use by a small number of Microsoft resale partners, and is not intended for general use.
 
 Important
 
@@ -2670,7 +2670,7 @@ This role can reset passwords and invalidate refresh tokens for all non-administ
 | microsoft.directory/applications/audience/update | Update the audience property for applications |
 | microsoft.directory/applications/authentication/update | Update authentication on all types of applications |
 | microsoft.directory/applications/basic/update | Update basic properties for applications |
-| microsoft.directory/applications/credentials/update | Update application credentials[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/applications/credentials/update | Update application credentials[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/applications/notes/update | Update notes of applications |
 | microsoft.directory/applications/owners/update | Update owners of applications |
 | microsoft.directory/applications/permissions/update | Update exposed permissions and required permissions on all types of applications |
@@ -2681,14 +2681,14 @@ This role can reset passwords and invalidate refresh tokens for all non-administ
 | microsoft.directory/contacts/delete | Delete contacts |
 | microsoft.directory/deletedItems.groups/restore | Restore soft deleted groups to original state |
 | microsoft.directory/deletedItems.users/restore | Restore soft deleted users to original state |
-| microsoft.directory/domains/allProperties/allTasks | Create and delete domains, and read and update all properties[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/domains/allProperties/allTasks | Create and delete domains, and read and update all properties[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/groups.unified/assignedLabels/update | Update the assigned labels property on Microsoft 365 groups of assigned membership type, excluding role-assignable groups |
 | microsoft.directory/groups/create | Create Security groups and Microsoft 365 groups, excluding role-assignable groups |
 | microsoft.directory/groups/delete | Delete Security groups and Microsoft 365 groups, excluding role-assignable groups |
 | microsoft.directory/groups/members/update | Update members of Security groups and Microsoft 365 groups, excluding role-assignable groups |
 | microsoft.directory/groups/owners/update | Update owners of Security groups and Microsoft 365 groups, excluding role-assignable groups |
 | microsoft.directory/groups/restore | Restore groups from soft-deleted container |
-| microsoft.directory/oAuth2PermissionGrants/allProperties/allTasks | Create and delete OAuth 2.0 permission grants, and read and update all properties[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/oAuth2PermissionGrants/allProperties/allTasks | Create and delete OAuth 2.0 permission grants, and read and update all properties[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/organization/basic/update | Update basic properties on organization |
 | microsoft.directory/roleAssignments/allProperties/allTasks | Create and delete role assignments, and read and update all role assignment properties |
 | microsoft.directory/roleDefinitions/allProperties/allTasks | Create and delete role definitions, and read and update all properties |
@@ -2697,33 +2697,33 @@ This role can reset passwords and invalidate refresh tokens for all non-administ
 | microsoft.directory/subscribedSkus/standard/read | Read basic properties on subscriptions |
 | microsoft.directory/users/assignLicense | Manage user licenses |
 | microsoft.directory/users/basic/update | Update basic properties on users |
-| microsoft.directory/users/create | Add users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/delete | Delete users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/disable | Disable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/enable | Enable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/create | Add users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/delete | Delete users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/disable | Disable users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/enable | Enable users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/users/manager/update | Update manager for users |
-| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/users/photo/update | Update photo of users |
 | microsoft.directory/users/restore | Restore deleted users |
-| microsoft.directory/users/userPrincipalName/update | Update User Principal Name of users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/userPrincipalName/update | Update User Principal Name of users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.office365.serviceHealth/allEntities/allTasks | Read and configure Service Health in the Microsoft 365 admin center |
 | microsoft.office365.supportTickets/allEntities/allTasks | Create and manage Microsoft 365 service requests |
 | microsoft.office365.webPortal/allEntities/standard/read | Read basic properties on all resources in the Microsoft 365 admin center |
 
 ## Password Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users with this role have limited ability to manage passwords. This role does not grant the ability to manage service requests or monitor service health. Whether a Password Administrator can reset a user's password depends on the role the user is assigned. For a list of the roles that a Password Administrator can reset passwords for, see [Who can reset passwords](privileged-roles-permissions#who-can-reset-passwords).
+This is a [privileged role](privileged-roles-permissions.md). Users with this role have limited ability to manage passwords. This role does not grant the ability to manage service requests or monitor service health. Whether a Password Administrator can reset a user's password depends on the role the user is assigned. For a list of the roles that a Password Administrator can reset passwords for, see [Who can reset passwords](privileged-roles-permissions.md#who-can-reset-passwords).
 
 Users with this role **cannot** do the following:
 
-- Cannot change the credentials or reset MFA for members and owners of a [role-assignable group](groups-concept).
+- Cannot change the credentials or reset MFA for members and owners of a [role-assignable group](groups-concept.md).
 
 | Actions | Description |
 | --- | --- |
-| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.office365.webPortal/allEntities/standard/read | Read basic properties on all resources in the Microsoft 365 admin center |
 
 ## People Administrator
@@ -2747,7 +2747,7 @@ Assign the Permissions Management Administrator role to users who need to do the
 
 - Manage all aspects of Microsoft Entra Permissions Management, when the service is present
 
-Learn more about Permissions Management roles and polices at [View information about roles/policies](../../permissions-management/how-to-view-role-policy).
+Learn more about Permissions Management roles and polices at [View information about roles/policies](https://learn.microsoft.com/en-us/entra/permissions-management/how-to-view-role-policy).
 
 | Actions | Description |
 | --- | --- |
@@ -2761,7 +2761,7 @@ Assign the Places Administrator role to users who need to do the following tasks
 - Configure and manage buildings, floors, rooms, and desks
 - Oversee and manage associated booking policies
 
-[Learn more](/en-us/microsoft-365/places/configure-admin-roles)
+[Learn more](https://learn.microsoft.com/en-us/microsoft-365/places/configure-admin-roles)
 
 | Actions | Description |
 | --- | --- |
@@ -2804,14 +2804,14 @@ Users with this role can register printers and manage printer status in the Micr
 
 ## Privileged Authentication Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Assign the Privileged Authentication Administrator role to users who need to do the following:
+This is a [privileged role](privileged-roles-permissions.md). Assign the Privileged Authentication Administrator role to users who need to do the following:
 
 - Set or reset any authentication method (including passwords) for any user, including Global Administrators.
-- Delete or restore any users, including Global Administrators. For more information, see [Who can perform sensitive actions](privileged-roles-permissions#who-can-perform-sensitive-actions).
+- Delete or restore any users, including Global Administrators. For more information, see [Who can perform sensitive actions](privileged-roles-permissions.md#who-can-perform-sensitive-actions).
 - Force users to re-register against existing non-password credential (such as MFA or FIDO2) and revoke **remember MFA on the device**, prompting for MFA on the next sign-in of all users.
-- Update sensitive properties for all users. For more information, see [Who can perform sensitive actions](privileged-roles-permissions#who-can-perform-sensitive-actions).
+- Update sensitive properties for all users. For more information, see [Who can perform sensitive actions](privileged-roles-permissions.md#who-can-perform-sensitive-actions).
 - Create and manage support tickets in Azure and the Microsoft 365 admin center.
 - Configure certificate authorities with a PKI-based trust store (preview)
 
@@ -2823,10 +2823,10 @@ The following table compares the capabilities of authentication-related roles.
 
 | Role | Manage user's auth methods | Manage per-user MFA | Manage MFA settings | Manage auth method policy | Manage password protection policy | Update sensitive properties | Delete and restore users |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Authentication Administrator](permissions-reference#authentication-administrator) | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) | No | No | No | No | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) |
-| [Privileged Authentication Administrator](permissions-reference#privileged-authentication-administrator) | Yes for all users | No | No | No | No | Yes for all users | Yes for all users |
-| [Authentication Policy Administrator](permissions-reference#authentication-policy-administrator) | No | Yes | Yes | Yes | Yes | No | No |
-| [User Administrator](permissions-reference#user-administrator) | No | No | No | No | No | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) | Yes for [some users](privileged-roles-permissions#who-can-perform-sensitive-actions) |
+| [Authentication Administrator](permissions-reference.md#authentication-administrator) | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) | No | No | No | No | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) |
+| [Privileged Authentication Administrator](permissions-reference.md#privileged-authentication-administrator) | Yes for all users | No | No | No | No | Yes for all users | Yes for all users |
+| [Authentication Policy Administrator](permissions-reference.md#authentication-policy-administrator) | No | Yes | Yes | Yes | Yes | No | No |
+| [User Administrator](permissions-reference.md#user-administrator) | No | No | No | No | No | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) | Yes for [some users](privileged-roles-permissions.md#who-can-perform-sensitive-actions) |
 
 Important
 
@@ -2843,29 +2843,29 @@ Users with this role can change credentials for people who may have access to se
 | microsoft.azure.serviceHealth/allEntities/allTasks | Read and configure Azure Service Health |
 | microsoft.azure.supportTickets/allEntities/allTasks | Create and manage Azure support tickets |
 | microsoft.directory/deletedItems.users/restore | Restore soft deleted users to original state |
-| microsoft.directory/users/authenticationMethods/basic/update | Update basic properties of authentication methods for users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/authenticationMethods/create | Update authentication methods for users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/authenticationMethods/delete | Delete authentication methods for users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/authenticationMethods/standard/read | Read standard properties of authentication methods for users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/authenticationMethods/basic/update | Update basic properties of authentication methods for users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/authenticationMethods/create | Update authentication methods for users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/authenticationMethods/delete | Delete authentication methods for users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/authenticationMethods/standard/read | Read standard properties of authentication methods for users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/users/authorizationInfo/update | Update the multivalued Certificate user IDs property of users |
 | microsoft.directory/users/basic/update | Update basic properties on users |
-| microsoft.directory/users/delete | Delete users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/disable | Disable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/enable | Enable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/delete | Delete users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/disable | Disable users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/enable | Enable users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/users/manager/update | Update manager for users |
-| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/users/restore | Restore deleted users |
-| microsoft.directory/users/userPrincipalName/update | Update User Principal Name of users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/userPrincipalName/update | Update User Principal Name of users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.office365.serviceHealth/allEntities/allTasks | Read and configure Service Health in the Microsoft 365 admin center |
 | microsoft.office365.supportTickets/allEntities/allTasks | Create and manage Microsoft 365 service requests |
 | microsoft.office365.webPortal/allEntities/standard/read | Read basic properties on all resources in the Microsoft 365 admin center |
 
 ## Privileged Role Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users with this role can manage role assignments in Microsoft Entra ID, as well as within Microsoft Entra Privileged Identity Management. They can create and manage groups that can be assigned to Microsoft Entra roles. In addition, this role allows management of all aspects of Privileged Identity Management and administrative units.
+This is a [privileged role](privileged-roles-permissions.md). Users with this role can manage role assignments in Microsoft Entra ID, as well as within Microsoft Entra Privileged Identity Management. They can create and manage groups that can be assigned to Microsoft Entra roles. In addition, this role allows management of all aspects of Privileged Identity Management and administrative units.
 
 Important
 
@@ -2880,7 +2880,7 @@ This role grants the ability to manage assignments for all Microsoft Entra roles
 | microsoft.directory/accessReviews/definitions.groupsAssignableToRoles/create | Create access reviews for membership in groups that are assignable to Microsoft Entra roles |
 | microsoft.directory/accessReviews/definitions.groupsAssignableToRoles/delete | Delete access reviews for membership in groups that are assignable to Microsoft Entra roles |
 | microsoft.directory/administrativeUnits/allProperties/allTasks | Create and manage administrative units (including members) |
-| microsoft.directory/authorizationPolicy/allProperties/allTasks | Manage all aspects of authorization policy[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/authorizationPolicy/allProperties/allTasks | Manage all aspects of authorization policy[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/directoryRoles/allProperties/allTasks | Create and delete directory roles, and read and update all properties |
 | microsoft.directory/groupsAssignableToRoles/allProperties/update | Update role-assignable groups |
 | microsoft.directory/groupsAssignableToRoles/assignLicense | Assign a license to role-assignable groups |
@@ -2888,7 +2888,7 @@ This role grants the ability to manage assignments for all Microsoft Entra roles
 | microsoft.directory/groupsAssignableToRoles/delete | Delete role-assignable groups |
 | microsoft.directory/groupsAssignableToRoles/reprocessLicenseAssignment | Reprocess license assignments to role-assignable groups |
 | microsoft.directory/groupsAssignableToRoles/restore | Restore role-assignable groups |
-| microsoft.directory/oAuth2PermissionGrants/allProperties/allTasks | Create and delete OAuth 2.0 permission grants, and read and update all properties[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/oAuth2PermissionGrants/allProperties/allTasks | Create and delete OAuth 2.0 permission grants, and read and update all properties[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/permissionGrantPolicies/allProperties/read | Read all properties of permission grant policies |
 | microsoft.directory/permissionGrantPolicies/allProperties/update | Update all properties of permission grant policies |
 | microsoft.directory/permissionGrantPolicies/create | Create permission grant policies |
@@ -2912,7 +2912,7 @@ Important
 
 Assign this role through the Microsoft Purview portal. If you try to assign this role using the Microsoft Entra admin center, it might be overwritten.
 
-Microsoft Purview uses role groups to limit tasks that users can perform in the Microsoft Purview portal. To learn more about how the Purview Workload Content Administrator role maps to the roles on the Microsoft Purview portal, see [Purview Role Assignment Migrator](/en-us/purview/purview-role-assignment-migrator).
+Microsoft Purview uses role groups to limit tasks that users can perform in the Microsoft Purview portal. To learn more about how the Purview Workload Content Administrator role maps to the roles on the Microsoft Purview portal, see [Purview Role Assignment Migrator](https://learn.microsoft.com/en-us/purview/purview-role-assignment-migrator).
 
 ## Purview Workload Content Reader
 
@@ -2924,7 +2924,7 @@ Important
 
 Assign this role through the Microsoft Purview portal. If you try to assign this role using the Microsoft Entra admin center, it might be overwritten.
 
-Microsoft Purview uses role groups to limit tasks that users can perform in the Microsoft Purview portal. To learn more about how the Purview Workload Content Reader role maps to the roles on the Microsoft Purview portal, see [Purview Role Assignment Migrator](/en-us/purview/purview-role-assignment-migrator).
+Microsoft Purview uses role groups to limit tasks that users can perform in the Microsoft Purview portal. To learn more about how the Purview Workload Content Reader role maps to the roles on the Microsoft Purview portal, see [Purview Role Assignment Migrator](https://learn.microsoft.com/en-us/purview/purview-role-assignment-migrator).
 
 ## Purview Workload Content Writer
 
@@ -2936,7 +2936,7 @@ Important
 
 Assign this role through the Microsoft Purview portal. If you try to assign this role using the Microsoft Entra admin center, it might be overwritten.
 
-Microsoft Purview uses role groups to limit tasks that users can perform in the Microsoft Purview portal. To learn more about how the Purview Workload Content Writer role maps to the roles on the Microsoft Purview portal, see [Purview Role Assignment Migrator](/en-us/purview/purview-role-assignment-migrator).
+Microsoft Purview uses role groups to limit tasks that users can perform in the Microsoft Purview portal. To learn more about how the Purview Workload Content Writer role maps to the roles on the Microsoft Purview portal, see [Purview Role Assignment Migrator](https://learn.microsoft.com/en-us/purview/purview-role-assignment-migrator).
 
 ## Reports Reader
 
@@ -3015,24 +3015,24 @@ Users in this role can create, manage, and delete content for Microsoft Search i
 
 ## Security Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users with this role have permissions to manage security-related features in the Microsoft Defender portal, Microsoft Entra ID Protection, Microsoft Entra Authentication, Azure Information Protection, and Microsoft Purview portal. For more information about Office 365 permissions, see [Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview compliance](/en-us/microsoft-365/security/office-365-security/scc-permissions).
+This is a [privileged role](privileged-roles-permissions.md). Users with this role have permissions to manage security-related features in the Microsoft Defender portal, Microsoft Entra ID Protection, Microsoft Entra Authentication, Azure Information Protection, and Microsoft Purview portal. For more information about Office 365 permissions, see [Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview compliance](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/scc-permissions).
 
 | In | Can do |
 | --- | --- |
-| [Microsoft Defender portal](/en-us/microsoft-365/security/defender/microsoft-365-defender-portal) | Monitor security-related policies across Microsoft 365 servicesManage security threats and alertsView reports |
-| [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection) | All permissions of the Security Reader rolePerform all ID Protection operations except for resetting passwords |
-| [Privileged Identity Management](../../id-governance/privileged-identity-management/pim-configure) | All permissions of the Security Reader role**Cannot** manage Microsoft Entra role assignments or settings |
-| [Microsoft Purview portal](/en-us/purview/purview-portal) | Manage security policiesView, investigate, and respond to security threatsView reports |
+| [Microsoft Defender portal](https://learn.microsoft.com/en-us/microsoft-365/security/defender/microsoft-365-defender-portal) | Monitor security-related policies across Microsoft 365 servicesManage security threats and alertsView reports |
+| [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection.md) | All permissions of the Security Reader rolePerform all ID Protection operations except for resetting passwords |
+| [Privileged Identity Management](../../id-governance/privileged-identity-management/pim-configure.md) | All permissions of the Security Reader role**Cannot** manage Microsoft Entra role assignments or settings |
+| [Microsoft Purview portal](https://learn.microsoft.com/en-us/purview/purview-portal) | Manage security policiesView, investigate, and respond to security threatsView reports |
 | Azure Advanced Threat Protection | Monitor and respond to suspicious security activity |
-| [Microsoft Defender for Endpoint](/en-us/microsoft-365/security/defender-endpoint/prepare-deployment) | Assign rolesManage machine groupsConfigure endpoint threat detection and automated remediationView, investigate, and respond to alertsView machines/device inventory |
-| [Intune](/en-us/mem/intune/fundamentals/role-based-access-control) | Maps to the [Intune Endpoint Security Manager role](/en-us/mem/intune/fundamentals/role-based-access-control-reference) |
-| [Microsoft Defender for Cloud Apps](/en-us/defender-cloud-apps/manage-admins) | Add admins, add policies and settings, upload logs and perform governance actions |
-| [Microsoft 365 service health](/en-us/microsoft-365/enterprise/view-service-health) | View the health of Microsoft 365 services |
-| [Smart lockout](../authentication/howto-password-smart-lockout) | Define the threshold and duration for lockouts when failed sign-in events happen. |
-| [Password Protection](../authentication/concept-password-ban-bad) | Configure custom banned password list or on-premises password protection. |
-| [Cross-tenant synchronization](../multi-tenant-organizations/cross-tenant-synchronization-overview) | Configure cross-tenant access settings for users in another tenant. Security Administrators can't directly create and delete users, but can indirectly create and delete synchronized users from another tenant when both tenants are configured for cross-tenant synchronization, which is a privileged permission. |
+| [Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/prepare-deployment) | Assign rolesManage machine groupsConfigure endpoint threat detection and automated remediationView, investigate, and respond to alertsView machines/device inventory |
+| [Intune](https://learn.microsoft.com/en-us/mem/intune/fundamentals/role-based-access-control) | Maps to the [Intune Endpoint Security Manager role](https://learn.microsoft.com/en-us/mem/intune/fundamentals/role-based-access-control-reference) |
+| [Microsoft Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/manage-admins) | Add admins, add policies and settings, upload logs and perform governance actions |
+| [Microsoft 365 service health](https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health) | View the health of Microsoft 365 services |
+| [Smart lockout](../authentication/howto-password-smart-lockout.md) | Define the threshold and duration for lockouts when failed sign-in events happen. |
+| [Password Protection](../authentication/concept-password-ban-bad.md) | Configure custom banned password list or on-premises password protection. |
+| [Cross-tenant synchronization](../multi-tenant-organizations/cross-tenant-synchronization-overview.md) | Configure cross-tenant access settings for users in another tenant. Security Administrators can't directly create and delete users, but can indirectly create and delete synchronized users from another tenant when both tenants are configured for cross-tenant synchronization, which is a privileged permission. |
 
 | Actions | Description |
 | --- | --- |
@@ -3042,7 +3042,7 @@ This is a [privileged role](privileged-roles-permissions). Users with this role 
 | microsoft.directory/applications/policies/update | Update policies of applications |
 | microsoft.directory/auditLogs/allProperties/read | Read all properties on audit logs, excluding custom security attributes audit logs |
 | microsoft.directory/authorizationPolicy/standard/read | Read standard properties of authorization policy |
-| microsoft.directory/bitlockerKeys/key/read | Read bitlocker metadata and key on devices[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/bitlockerKeys/key/read | Read bitlocker metadata and key on devices[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/conditionalAccessPolicies/basic/update | Update basic properties for Conditional Access policies |
 | microsoft.directory/conditionalAccessPolicies/create | Create Conditional Access policies |
 | microsoft.directory/conditionalAccessPolicies/delete | Delete Conditional Access policies |
@@ -3076,14 +3076,14 @@ This is a [privileged role](privileged-roles-permissions). Users with this role 
 | microsoft.directory/crossTenantAccessPolicy/partners/tenantRestrictions/update | Update tenant restrictions of cross-tenant access policy for partners |
 | microsoft.directory/crossTenantAccessPolicy/standard/read | Read basic properties of cross-tenant access policy |
 | microsoft.directory/deviceLocalCredentials/standard/read | Read all properties of the backed up local administrator account credentials for Microsoft Entra joined devices, except the password |
-| microsoft.directory/domains/federation/update | Update federation property of domains[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/domains/federation/update | Update federation property of domains[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/domains/federationConfiguration/basic/update | Update basic federation configuration for domains |
 | microsoft.directory/domains/federationConfiguration/create | Create federation configuration for domains |
 | microsoft.directory/domains/federationConfiguration/delete | Delete federation configuration for domains |
 | microsoft.directory/domains/federationConfiguration/standard/read | Read standard properties of federation configuration for domains |
 | microsoft.directory/entitlementManagement/allProperties/read | Read all properties in Microsoft Entra entitlement management |
 | microsoft.directory/identityProtection/allProperties/read | Read all resources in Microsoft Entra ID Protection |
-| microsoft.directory/identityProtection/allProperties/update | Update all resources in Microsoft Entra ID Protection[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/identityProtection/allProperties/update | Update all resources in Microsoft Entra ID Protection[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/multiTenantOrganization/basic/update | Update basic properties of a multi-tenant organization |
 | microsoft.directory/multiTenantOrganization/create | Create a multi-tenant organization |
 | microsoft.directory/multiTenantOrganization/joinRequest/organizationDetails/update | Join a multi-tenant organization |
@@ -3098,20 +3098,20 @@ This is a [privileged role](privileged-roles-permissions). Users with this role 
 | microsoft.directory/namedLocations/create | Create custom rules that define network locations |
 | microsoft.directory/namedLocations/delete | Delete custom rules that define network locations |
 | microsoft.directory/namedLocations/standard/read | Read basic properties of custom rules that define network locations |
-| microsoft.directory/policies/basic/update | Update basic properties on policies[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/policies/basic/update | Update basic properties on policies[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/policies/create | Create policies in Microsoft Entra ID |
 | microsoft.directory/policies/delete | Delete policies in Microsoft Entra ID |
 | microsoft.directory/policies/owners/update | Update owners of policies |
 | microsoft.directory/policies/tenantDefault/update | Update default organization policies |
 | microsoft.directory/privilegedIdentityManagement/allProperties/read | Read all resources in Privileged Identity Management |
 | microsoft.directory/provisioningLogs/allProperties/read | Read all properties of provisioning logs |
-| microsoft.directory/resourceNamespaces/resourceActions/authenticationContext/update | Update Conditional Access authentication context of Microsoft 365 role-based access control (RBAC) resource actions[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/resourceNamespaces/resourceActions/authenticationContext/update | Update Conditional Access authentication context of Microsoft 365 role-based access control (RBAC) resource actions[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/servicePrincipals/policies/update | Update policies of service principals |
 | microsoft.directory/signInReports/allProperties/read | Read all properties on sign-in reports, including privileged properties |
-| microsoft.directory/users/disable | Disable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/enable | Enable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/disable | Disable users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/enable | Enable users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.networkAccess/allEntities/allProperties/allTasks | Manage all aspects of Microsoft Entra Network Access |
 | microsoft.office365.protectionCenter/allEntities/basic/update | Update basic properties of all resources in the Security and Compliance centers |
 | microsoft.office365.protectionCenter/allEntities/standard/read | Read standard properties of all resources in the Security and Compliance centers |
@@ -3124,20 +3124,20 @@ This is a [privileged role](privileged-roles-permissions). Users with this role 
 
 ## Security Operator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users with this role can manage alerts, perform identity containment actions during security incidents and have global read-only access on security-related features, including all information in Microsoft Defender portal, Microsoft Entra ID Protection, Privileged Identity Management, and Microsoft Purview portal. For more information about Office 365 permissions, see [Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview compliance](/en-us/microsoft-365/security/office-365-security/scc-permissions).
+This is a [privileged role](privileged-roles-permissions.md). Users with this role can manage alerts, perform identity containment actions during security incidents and have global read-only access on security-related features, including all information in Microsoft Defender portal, Microsoft Entra ID Protection, Privileged Identity Management, and Microsoft Purview portal. For more information about Office 365 permissions, see [Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview compliance](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/scc-permissions).
 
 | In | Can do |
 | --- | --- |
-| [Microsoft Defender portal](/en-us/microsoft-365/security/defender/microsoft-365-defender-portal) | All permissions of the Security Reader roleView, investigate, and respond to security threats alertsPerform identity containment actions for security incidents  Manage security settings in Microsoft Defender portal |
-| [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection) | All permissions of the Security Reader rolePerform all ID Protection operations except for configuring or changing risk-based policies, resetting passwords, and configuring alert e-mails. |
-| [Privileged Identity Management](../../id-governance/privileged-identity-management/pim-configure) | All permissions of the Security Reader role |
-| [Microsoft Purview portal](/en-us/purview/purview-portal) | All permissions of the Security Reader roleView, investigate, and respond to security alerts |
-| [Microsoft Defender for Endpoint](/en-us/microsoft-365/security/defender-endpoint/prepare-deployment) | All permissions of the Security Reader roleView, investigate, and respond to security alertsWhen you turn on role-based access control in Microsoft Defender for Endpoint, users with read-only permissions such as the Security Reader role lose access until they're assigned a Microsoft Defender for Endpoint role. |
-| [Intune](/en-us/mem/intune/fundamentals/role-based-access-control) | All permissions of the Security Reader role |
-| [Microsoft Defender for Cloud Apps](/en-us/defender-cloud-apps/manage-admins) | All permissions of the Security Reader roleView, investigate, and respond to security alerts |
-| [Microsoft 365 service health](/en-us/microsoft-365/enterprise/view-service-health) | View the health of Microsoft 365 services |
+| [Microsoft Defender portal](https://learn.microsoft.com/en-us/microsoft-365/security/defender/microsoft-365-defender-portal) | All permissions of the Security Reader roleView, investigate, and respond to security threats alertsPerform identity containment actions for security incidents  Manage security settings in Microsoft Defender portal |
+| [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection.md) | All permissions of the Security Reader rolePerform all ID Protection operations except for configuring or changing risk-based policies, resetting passwords, and configuring alert e-mails. |
+| [Privileged Identity Management](../../id-governance/privileged-identity-management/pim-configure.md) | All permissions of the Security Reader role |
+| [Microsoft Purview portal](https://learn.microsoft.com/en-us/purview/purview-portal) | All permissions of the Security Reader roleView, investigate, and respond to security alerts |
+| [Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/prepare-deployment) | All permissions of the Security Reader roleView, investigate, and respond to security alertsWhen you turn on role-based access control in Microsoft Defender for Endpoint, users with read-only permissions such as the Security Reader role lose access until they're assigned a Microsoft Defender for Endpoint role. |
+| [Intune](https://learn.microsoft.com/en-us/mem/intune/fundamentals/role-based-access-control) | All permissions of the Security Reader role |
+| [Microsoft Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/manage-admins) | All permissions of the Security Reader roleView, investigate, and respond to security alerts |
+| [Microsoft 365 service health](https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health) | View the health of Microsoft 365 services |
 
 | Actions | Description |
 | --- | --- |
@@ -3146,14 +3146,14 @@ This is a [privileged role](privileged-roles-permissions). Users with this role 
 | microsoft.directory/auditLogs/allProperties/read | Read all properties on audit logs, excluding custom security attributes audit logs |
 | microsoft.directory/authorizationPolicy/standard/read | Read standard properties of authorization policy |
 | microsoft.directory/cloudAppSecurity/allProperties/allTasks | Create and delete all resources, and read and update standard properties in Microsoft Defender for Cloud Apps |
-| microsoft.directory/identityProtection/allProperties/allTasks | Create and delete all resources, and read and update standard properties in Microsoft Entra ID Protection[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/identityProtection/allProperties/allTasks | Create and delete all resources, and read and update standard properties in Microsoft Entra ID Protection[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/privilegedIdentityManagement/allProperties/read | Read all resources in Privileged Identity Management |
 | microsoft.directory/provisioningLogs/allProperties/read | Read all properties of provisioning logs |
 | microsoft.directory/signInReports/allProperties/read | Read all properties on sign-in reports, including privileged properties |
-| microsoft.directory/users/disable | Disable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/enable | Enable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/disable | Disable users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/enable | Enable users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.intune/allEntities/read | Read all resources in Microsoft Intune |
 | microsoft.office365.securityComplianceCenter/allEntities/allTasks | Create and delete all resources, and read and update standard properties in the Microsoft 365 Security and Compliance Center |
 | microsoft.office365.supportTickets/allEntities/allTasks | Create and manage Microsoft 365 service requests |
@@ -3161,20 +3161,20 @@ This is a [privileged role](privileged-roles-permissions). Users with this role 
 
 ## Security Reader
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Users with this role have global read-only access on security-related feature, including all information in Microsoft Defender portal, Microsoft Entra ID Protection, Privileged Identity Management, and the ability to read Microsoft Entra sign-in reports and audit logs, and in Microsoft Purview portal. For more information about Office 365 permissions, see [Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview compliance](/en-us/microsoft-365/security/office-365-security/scc-permissions).
+This is a [privileged role](privileged-roles-permissions.md). Users with this role have global read-only access on security-related feature, including all information in Microsoft Defender portal, Microsoft Entra ID Protection, Privileged Identity Management, and the ability to read Microsoft Entra sign-in reports and audit logs, and in Microsoft Purview portal. For more information about Office 365 permissions, see [Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview compliance](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/scc-permissions).
 
 | In | Can do |
 | --- | --- |
-| [Microsoft Defender portal](/en-us/microsoft-365/security/defender/microsoft-365-defender-portal) | View security-related policies across Microsoft 365 servicesView security threats and alertsView reports |
-| [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection) | View all ID Protection reports and Overview |
-| [Privileged Identity Management](../../id-governance/privileged-identity-management/pim-configure) | Has read-only access to all information surfaced in Microsoft Entra Privileged Identity Management: Policies and reports for Microsoft Entra role assignments and security reviews.**Cannot** sign up for Microsoft Entra Privileged Identity Management or make any changes to it. In the Privileged Identity Management portal or via PowerShell, someone in this role can activate additional roles (for example, Privileged Role Administrator), if the user is eligible for them. |
-| [Microsoft Purview portal](/en-us/purview/purview-portal) | View security policiesView and investigate security threatsView reports |
-| [Microsoft Defender for Endpoint](/en-us/microsoft-365/security/defender-endpoint/prepare-deployment) | View and investigate alertsWhen you turn on role-based access control in Microsoft Defender for Endpoint, users with read-only permissions such as the Security Reader role lose access until they're assigned a Microsoft Defender for Endpoint role. |
-| [Intune](/en-us/mem/intune/fundamentals/role-based-access-control) | Views user, device, enrollment, configuration, and application information. Cannot make changes to Intune. |
-| [Microsoft Defender for Cloud Apps](/en-us/defender-cloud-apps/manage-admins) | Has read permissions. |
-| [Microsoft 365 service health](/en-us/microsoft-365/enterprise/view-service-health) | View the health of Microsoft 365 services |
+| [Microsoft Defender portal](https://learn.microsoft.com/en-us/microsoft-365/security/defender/microsoft-365-defender-portal) | View security-related policies across Microsoft 365 servicesView security threats and alertsView reports |
+| [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection.md) | View all ID Protection reports and Overview |
+| [Privileged Identity Management](../../id-governance/privileged-identity-management/pim-configure.md) | Has read-only access to all information surfaced in Microsoft Entra Privileged Identity Management: Policies and reports for Microsoft Entra role assignments and security reviews.**Cannot** sign up for Microsoft Entra Privileged Identity Management or make any changes to it. In the Privileged Identity Management portal or via PowerShell, someone in this role can activate additional roles (for example, Privileged Role Administrator), if the user is eligible for them. |
+| [Microsoft Purview portal](https://learn.microsoft.com/en-us/purview/purview-portal) | View security policiesView and investigate security threatsView reports |
+| [Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/microsoft-365/security/defender-endpoint/prepare-deployment) | View and investigate alertsWhen you turn on role-based access control in Microsoft Defender for Endpoint, users with read-only permissions such as the Security Reader role lose access until they're assigned a Microsoft Defender for Endpoint role. |
+| [Intune](https://learn.microsoft.com/en-us/mem/intune/fundamentals/role-based-access-control) | Views user, device, enrollment, configuration, and application information. Cannot make changes to Intune. |
+| [Microsoft Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/manage-admins) | Has read permissions. |
+| [Microsoft 365 service health](https://learn.microsoft.com/en-us/microsoft-365/enterprise/view-service-health) | View the health of Microsoft 365 services |
 
 | Actions | Description |
 | --- | --- |
@@ -3183,7 +3183,7 @@ This is a [privileged role](privileged-roles-permissions). Users with this role 
 | microsoft.directory/accessReviews/definitions/allProperties/read | Read all properties of access reviews of all reviewable resources in Microsoft Entra ID |
 | microsoft.directory/auditLogs/allProperties/read | Read all properties on audit logs, excluding custom security attributes audit logs |
 | microsoft.directory/authorizationPolicy/standard/read | Read standard properties of authorization policy |
-| microsoft.directory/bitlockerKeys/key/read | Read bitlocker metadata and key on devices[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/bitlockerKeys/key/read | Read bitlocker metadata and key on devices[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/conditionalAccessPolicies/owners/read | Read the owners of Conditional Access policies |
 | microsoft.directory/conditionalAccessPolicies/policyAppliedTo/read | Read the "applied to" property for Conditional Access policies |
 | microsoft.directory/conditionalAccessPolicies/standard/read | Read Conditional Access for policies |
@@ -3214,11 +3214,11 @@ This is a [privileged role](privileged-roles-permissions). Users with this role 
 
 ## Service Support Administrator
 
-Users with this role can create and manage support requests with Microsoft for Azure and Microsoft 365 services, and view the service dashboard and message center in the [Azure portal](/en-us/azure/azure-portal/azure-portal-overview) and [Microsoft 365 admin center](/en-us/microsoft-365/admin/admin-overview/admin-center-overview). For more information, see [About admin roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin/add-users/about-admin-roles).
+Users with this role can create and manage support requests with Microsoft for Azure and Microsoft 365 services, and view the service dashboard and message center in the [Azure portal](https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-overview) and [Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/admin/admin-overview/admin-center-overview). For more information, see [About admin roles in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/about-admin-roles).
 
 Note
 
-This role was previously named Service Administrator in the [Azure portal](/en-us/azure/azure-portal/azure-portal-overview) and [Microsoft 365 admin center](/en-us/microsoft-365/admin/admin-overview/admin-center-overview). It was renamed to Service Support Administrator to align with the existing name in the Microsoft Graph API and Microsoft Graph PowerShell.
+This role was previously named Service Administrator in the [Azure portal](https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-overview) and [Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/admin/admin-overview/admin-center-overview). It was renamed to Service Support Administrator to align with the existing name in the Microsoft Graph API and Microsoft Graph PowerShell.
 
 | Actions | Description |
 | --- | --- |
@@ -3231,11 +3231,11 @@ This role was previously named Service Administrator in the [Azure portal](/en-u
 
 ## SharePoint Administrator
 
-Users with this role have global permissions within Microsoft SharePoint Online, when the service is present, as well as the ability to create and manage all Microsoft 365 groups, manage support tickets, and monitor service health. For more information, see [About admin roles in the Microsoft 365 admin center](/en-us/microsoft-365/admin/add-users/about-admin-roles).
+Users with this role have global permissions within Microsoft SharePoint Online, when the service is present, as well as the ability to create and manage all Microsoft 365 groups, manage support tickets, and monitor service health. For more information, see [About admin roles in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/about-admin-roles).
 
 Note
 
-In the Microsoft Graph API and Microsoft Graph PowerShell, this role is named SharePoint Service Administrator. In the [Azure portal](/en-us/azure/azure-portal/azure-portal-overview), it is named SharePoint Administrator.
+In the Microsoft Graph API and Microsoft Graph PowerShell, this role is named SharePoint Service Administrator. In the [Azure portal](https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-overview), it is named SharePoint Administrator.
 
 Note
 
@@ -3351,7 +3351,7 @@ Assign the SharePoint Embedded Administrator role to users who need to do the fo
 - Assign security and compliance policies on SharePoint Embedded containers
 - Apply security and compliance policies on SharePoint Embedded containers in a tenant
 
-[Learn more](/en-us/sharepoint/dev/embedded/concepts/admin-exp/cta)
+[Learn more](https://learn.microsoft.com/en-us/sharepoint/dev/embedded/concepts/admin-exp/cta)
 
 | Actions | Description |
 | --- | --- |
@@ -3364,11 +3364,11 @@ Assign the SharePoint Embedded Administrator role to users who need to do the fo
 
 ## Skype for Business Administrator
 
-Users with this role have global permissions within Microsoft Skype for Business, when the service is present, as well as manage Skype-specific user attributes in Microsoft Entra ID. Additionally, this role grants the ability to manage support tickets and monitor service health, and to access the Teams and Skype for Business admin center. The account must also be licensed for Teams or it can't run Teams PowerShell cmdlets. For more information, see [Skype for Business Online Admin](/en-us/skypeforbusiness/skype-for-business-online) and Teams licensing information at [Skype for Business add-on licensing](/en-us/skypeforbusiness/skype-for-business-and-microsoft-teams-add-on-licensing/skype-for-business-and-microsoft-teams-add-on-licensing).
+Users with this role have global permissions within Microsoft Skype for Business, when the service is present, as well as manage Skype-specific user attributes in Microsoft Entra ID. Additionally, this role grants the ability to manage support tickets and monitor service health, and to access the Teams and Skype for Business admin center. The account must also be licensed for Teams or it can't run Teams PowerShell cmdlets. For more information, see [Skype for Business Online Admin](https://learn.microsoft.com/en-us/skypeforbusiness/skype-for-business-online) and Teams licensing information at [Skype for Business add-on licensing](https://learn.microsoft.com/en-us/skypeforbusiness/skype-for-business-and-microsoft-teams-add-on-licensing/skype-for-business-and-microsoft-teams-add-on-licensing).
 
 Note
 
-In the Microsoft Graph API and Microsoft Graph PowerShell, this role is named Lync Service Administrator. In the [Azure portal](/en-us/azure/azure-portal/azure-portal-overview), it is named Skype for Business Administrator.
+In the Microsoft Graph API and Microsoft Graph PowerShell, this role is named Lync Service Administrator. In the [Azure portal](https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-overview), it is named Skype for Business Administrator.
 
 | Actions | Description |
 | --- | --- |
@@ -3504,7 +3504,7 @@ Users with this role **cannot** do the following tasks:
 - Cannot access Frontline worker deployment management
 - Cannot access the advanced collaboration insights dashboard
 
-[Learn more](/en-us/microsoftteams/using-admin-roles)
+[Learn more](https://learn.microsoft.com/en-us/microsoftteams/using-admin-roles)
 
 | Actions | Description |
 | --- | --- |
@@ -3520,7 +3520,7 @@ Assign the Teams Telephony Administrator role to users who need to do the follow
 - View user profile page
 - Create and manage support tickets in Azure and the Microsoft 365 admin center
 
-[Learn more](/en-us/microsoftteams/using-admin-roles)
+[Learn more](https://learn.microsoft.com/en-us/microsoftteams/using-admin-roles)
 
 | Actions | Description |
 | --- | --- |
@@ -3551,7 +3551,7 @@ The tenant creators will be assigned the Global Administrator role on the new te
 
 ## Tenant Governance Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
 Assign the Tenant Governance Administrator role to users who manage capabilities in the Microsoft Entra Tenant Governance service.
 
@@ -3670,22 +3670,22 @@ This role only allows users to view organizational-level data with the following
 
 ## User Administrator
 
-[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions)
+[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md)
 
-This is a [privileged role](privileged-roles-permissions). Assign the User Administrator role to users who need to do the following:
+This is a [privileged role](privileged-roles-permissions.md). Assign the User Administrator role to users who need to do the following:
 
 | Permission | More information |
 | --- | --- |
 | Create users |  |
-| Update most user properties for all users, including all administrators | [Who can perform sensitive actions](privileged-roles-permissions#who-can-perform-sensitive-actions) |
-| Update sensitive properties (including user principal name) for some users | [Who can perform sensitive actions](privileged-roles-permissions#who-can-perform-sensitive-actions) |
-| Disable or enable some users | [Who can perform sensitive actions](privileged-roles-permissions#who-can-perform-sensitive-actions) |
-| Delete or restore some users | [Who can perform sensitive actions](privileged-roles-permissions#who-can-perform-sensitive-actions) |
+| Update most user properties for all users, including all administrators | [Who can perform sensitive actions](privileged-roles-permissions.md#who-can-perform-sensitive-actions) |
+| Update sensitive properties (including user principal name) for some users | [Who can perform sensitive actions](privileged-roles-permissions.md#who-can-perform-sensitive-actions) |
+| Disable or enable some users | [Who can perform sensitive actions](privileged-roles-permissions.md#who-can-perform-sensitive-actions) |
+| Delete or restore some users | [Who can perform sensitive actions](privileged-roles-permissions.md#who-can-perform-sensitive-actions) |
 | Create and manage user views |  |
 | Create and manage all groups |  |
 | Assign and read licenses for all users, including all administrators |  |
-| Reset passwords | [Who can reset passwords](privileged-roles-permissions#who-can-reset-passwords) |
-| Invalidate refresh tokens | [Who can reset passwords](privileged-roles-permissions#who-can-reset-passwords) |
+| Reset passwords | [Who can reset passwords](privileged-roles-permissions.md#who-can-reset-passwords) |
+| Invalidate refresh tokens | [Who can reset passwords](privileged-roles-permissions.md#who-can-reset-passwords) |
 | Update (FIDO) device keys |  |
 | Update password expiration policies |  |
 | Create and manage support tickets in Azure and the Microsoft 365 admin center |  |
@@ -3694,7 +3694,7 @@ This is a [privileged role](privileged-roles-permissions). Assign the User Admin
 Users with this role **cannot** do the following:
 
 - Cannot manage MFA.
-- Cannot change the credentials or reset MFA for members and owners of a [role-assignable group](groups-concept).
+- Cannot change the credentials or reset MFA for members and owners of a [role-assignable group](groups-concept.md).
 - Cannot manage shared mailboxes.
 - Cannot modify security questions for password reset operation.
 
@@ -3741,28 +3741,28 @@ Users with this role can change passwords for people who may have access to sens
 | microsoft.directory/groups/restore | Restore groups from soft-deleted container |
 | microsoft.directory/groups/settings/update | Update settings of groups |
 | microsoft.directory/groups/visibility/update | Update the visibility property of Security groups and Microsoft 365 groups, excluding role-assignable groups |
-| microsoft.directory/oAuth2PermissionGrants/allProperties/allTasks | Create and delete OAuth 2.0 permission grants, and read and update all properties[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/oAuth2PermissionGrants/allProperties/allTasks | Create and delete OAuth 2.0 permission grants, and read and update all properties[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/onPremisesSynchronization/standard/read | Read standard on-premises directory synchronization information |
 | microsoft.directory/policies/standard/read | Read basic properties on policies |
 | microsoft.directory/servicePrincipals/appRoleAssignedTo/update | Update service principal role assignments |
 | microsoft.directory/users/assignLicense | Manage user licenses |
 | microsoft.directory/users/basic/update | Update basic properties on users |
 | microsoft.directory/users/convertExternalToInternalMemberUser | Convert external user to internal user |
-| microsoft.directory/users/create | Add users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/delete | Delete users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/disable | Disable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/enable | Enable users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
-| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/create | Add users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/delete | Delete users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/disable | Disable users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/enable | Enable users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
+| microsoft.directory/users/invalidateAllRefreshTokens | Force sign-out by invalidating user refresh tokens[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/users/inviteGuest | Invite guest users |
-| microsoft.directory/users/lifeCycleInfo/read | Read lifecycle information of users, such as employeeLeaveDateTime[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/lifeCycleInfo/read | Read lifecycle information of users, such as employeeLeaveDateTime[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/users/manager/update | Update manager for users |
-| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/password/update | Reset passwords for all users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.directory/users/photo/update | Update photo of users |
 | microsoft.directory/users/reprocessLicenseAssignment | Reprocess license assignments for users |
 | microsoft.directory/users/restore | Restore deleted users |
 | microsoft.directory/users/sponsors/update | Update sponsors of users |
 | microsoft.directory/users/usageLocation/update | Update usage location of users |
-| microsoft.directory/users/userPrincipalName/update | Update User Principal Name of users[![Privileged label icon.](media/permissions-reference/privileged-label.png)](privileged-roles-permissions) |
+| microsoft.directory/users/userPrincipalName/update | Update User Principal Name of users[![Privileged label icon.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/permissions-reference/privileged-label.png)](privileged-roles-permissions.md) |
 | microsoft.office365.serviceHealth/allEntities/allTasks | Read and configure Service Health in the Microsoft 365 admin center |
 | microsoft.office365.supportTickets/allEntities/allTasks | Create and manage Microsoft 365 service requests |
 | microsoft.office365.webPortal/allEntities/standard/read | Read basic properties on all resources in the Microsoft 365 admin center |
@@ -3775,7 +3775,7 @@ Assign the User Experience Success Manager role to users who need to do the foll
 - View your organization's product feedback, Net Promoter Score (NPS) survey results, and help article views to identify communication and training opportunities
 - Read message center posts and service health data
 
-[Learn more](/en-us/microsoft-365/admin/add-users/about-admin-roles)
+[Learn more](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/about-admin-roles)
 
 | Actions | Description |
 | --- | --- |
@@ -3817,7 +3817,7 @@ Assign the Viva Glint Tenant Administrator role to users who need to do the foll
 - View and manage Viva Glint experiences (if applicable)
 - Create and manage Azure support tickets
 
-For more information, see [Key roles for Viva Glint](/en-us/viva/glint/start/role-definitions) and [Assign Viva Glint Tenant and Service Administrators](/en-us/viva/glint/setup/post-provisioning-next-steps).
+For more information, see [Key roles for Viva Glint](https://learn.microsoft.com/en-us/viva/glint/start/role-definitions) and [Assign Viva Glint Tenant and Service Administrators](https://learn.microsoft.com/en-us/viva/glint/setup/post-provisioning-next-steps).
 
 | Actions | Description |
 | --- | --- |
@@ -3839,7 +3839,7 @@ Assign the Viva Goals Administrator role to users who need to do the following t
 - Monitor Microsoft 365 service health
 - Create and manage Microsoft 365 service requests
 
-For more information, see [Roles and permissions in Viva Goals](/en-us/viva/goals/roles-permissions-in-viva-goals) and [Introduction to Microsoft Viva Goals](/en-us/viva/goals/intro-to-ms-viva-goals).
+For more information, see [Roles and permissions in Viva Goals](https://learn.microsoft.com/en-us/viva/goals/roles-permissions-in-viva-goals) and [Introduction to Microsoft Viva Goals](https://learn.microsoft.com/en-us/viva/goals/intro-to-ms-viva-goals).
 
 | Actions | Description |
 | --- | --- |
@@ -3858,7 +3858,7 @@ Assign the Viva Pulse Administrator role to users who need to do the following t
 - Read messages in Message Center in the Microsoft 365 admin center, excluding security messages
 - Read usage reports in the Microsoft 365 admin center
 
-For more information, see [Assign a Viva Pulse admin in the Microsoft 365 admin center](/en-us/viva/pulse/setup-admin-access/assign-a-viva-pulse-admin-in-m365-admin-center).
+For more information, see [Assign a Viva Pulse admin in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/viva/pulse/setup-admin-access/assign-a-viva-pulse-admin-in-m365-admin-center).
 
 | Actions | Description |
 | --- | --- |
@@ -3935,7 +3935,7 @@ Assign the Yammer Administrator role to users who need to do the following tasks
 - View announcements in the Message center, but not security announcements
 - View service health
 
-[Learn more](/en-us/viva/engage/eac-key-admin-roles-permissions)
+[Learn more](https://learn.microsoft.com/en-us/viva/engage/eac-key-admin-roles-permissions)
 
 | Actions | Description |
 | --- | --- |
@@ -4035,14 +4035,14 @@ Template ID: d24aef57-1500-4070-84db-2666f29cf966
 
 Don't use. This role isn't returned by PowerShell or the Microsoft Graph API. It's automatically assigned from Commerce, and isn't intended or supported for any other use.
 
-The Modern Commerce Administrator role gives certain users permission to access Microsoft 365 admin center and see the left navigation entries for **Home**, **Billing**, and **Support**. The content available in these areas is controlled by [commerce-specific roles](/en-us/azure/cost-management-billing/manage/understand-mca-roles) assigned to users to manage products that they bought for themselves or your organization. This might include tasks like paying bills, or for access to billing accounts and billing profiles.
+The Modern Commerce Administrator role gives certain users permission to access Microsoft 365 admin center and see the left navigation entries for **Home**, **Billing**, and **Support**. The content available in these areas is controlled by [commerce-specific roles](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/understand-mca-roles) assigned to users to manage products that they bought for themselves or your organization. This might include tasks like paying bills, or for access to billing accounts and billing profiles.
 
 Users with the Modern Commerce Administrator role typically have administrative permissions in other Microsoft purchasing systems, but don't have Global Administrator or Billing Administrator roles used to access the admin center.
 
 **When is the Modern Commerce Administrator role assigned?**
 
-- **Self-service purchase in Microsoft 365 admin center** – Self-service purchase gives users a chance to try out new products by buying or signing up for them on their own. These products are managed in the admin center. Users who make a self-service purchase are assigned a role in the commerce system, and the Modern Commerce Administrator role so they can manage their purchases in admin center. Admins can block self-service purchases (for Fabric, Power BI, Power Apps, Power Automate) through [PowerShell](/en-us/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell). For more information, see [Self-service purchase FAQ](/en-us/microsoft-365/commerce/subscriptions/self-service-purchase-faq).
-- **Purchases from Microsoft commercial marketplace** – Similar to self-service purchase, when a user buys a product or service from Microsoft AppSource or Azure Marketplace, the Modern Commerce Administrator role is assigned if they don't have the Global Administrator or Billing Administrator role. In some cases, users might be blocked from making these purchases. For more information, see [Microsoft commercial marketplace](/en-us/azure/marketplace/marketplace-faq-publisher-guide#what-could-block-a-customer-from-completing-a-purchase-).
+- **Self-service purchase in Microsoft 365 admin center** – Self-service purchase gives users a chance to try out new products by buying or signing up for them on their own. These products are managed in the admin center. Users who make a self-service purchase are assigned a role in the commerce system, and the Modern Commerce Administrator role so they can manage their purchases in admin center. Admins can block self-service purchases (for Fabric, Power BI, Power Apps, Power Automate) through [PowerShell](https://learn.microsoft.com/en-us/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell). For more information, see [Self-service purchase FAQ](https://learn.microsoft.com/en-us/microsoft-365/commerce/subscriptions/self-service-purchase-faq).
+- **Purchases from Microsoft commercial marketplace** – Similar to self-service purchase, when a user buys a product or service from Microsoft AppSource or Azure Marketplace, the Modern Commerce Administrator role is assigned if they don't have the Global Administrator or Billing Administrator role. In some cases, users might be blocked from making these purchases. For more information, see [Microsoft commercial marketplace](https://learn.microsoft.com/en-us/azure/marketplace/marketplace-faq-publisher-guide#what-could-block-a-customer-from-completing-a-purchase-).
 - **Proposals from Microsoft** – A proposal is a formal offer from Microsoft for your organization to buy Microsoft products and services. When the person who is accepting the proposal doesn't have a Global Administrator or Billing Administrator role in Microsoft Entra ID, they're assigned both a commerce-specific role to complete the proposal and the Modern Commerce Administrator role to access admin center. When they access the admin center, they can only use features that are authorized by their commerce-specific role.
 - **Commerce-specific roles** – Some users are assigned commerce-specific roles. If a user isn't a Global Administrator or Billing Administrator, they get the Modern Commerce Administrator role so they can access the admin center.
 

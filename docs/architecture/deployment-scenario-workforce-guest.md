@@ -37,23 +37,23 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 The Microsoft Entra Suite deployment scenarios provide you with detailed guidance on how to combine and test these Microsoft Entra Suite products:
 
-- [Microsoft Entra ID Protection](../id-protection/overview-identity-protection)
-- [Microsoft Entra ID Governance](../id-governance/identity-governance-overview)
-- [Microsoft Entra Verified ID (premium capabilities)](../verified-id/decentralized-identifier-overview)
-- [Microsoft Entra Internet Access](../global-secure-access/concept-internet-access)
-- [Microsoft Entra Private Access](../global-secure-access/concept-private-access)
+- [Microsoft Entra ID Protection](../id-protection/overview-identity-protection.md)
+- [Microsoft Entra ID Governance](../id-governance/identity-governance-overview.md)
+- [Microsoft Entra Verified ID (premium capabilities)](../verified-id/decentralized-identifier-overview.md)
+- [Microsoft Entra Internet Access](../global-secure-access/concept-internet-access.md)
+- [Microsoft Entra Private Access](../global-secure-access/concept-private-access.md)
 
 In these guides, we describe scenarios that show the value of the Microsoft Entra Suite and how its capabilities work together.
 
-- [Microsoft Entra deployment scenarios introduction](deployment-scenario-intro)
-- [Microsoft Entra deployment scenario - Modernize remote access to on-premises apps with MFA per app](deployment-scenario-remote-access)
-- [Microsoft Entra deployment scenario - Secure internet access based on business needs](deployment-scenario-internet-access)
+- [Microsoft Entra deployment scenarios introduction](deployment-scenario-intro.md)
+- [Microsoft Entra deployment scenario - Modernize remote access to on-premises apps with MFA per app](deployment-scenario-remote-access.md)
+- [Microsoft Entra deployment scenario - Secure internet access based on business needs](deployment-scenario-internet-access.md)
 
 ## Scenario overview
 
 In this guide, we describe how to configure Microsoft Entra Suite products for a scenario in which the fictional organization, Contoso, wants to hire new remote employees and provide them with secure and seamless access to necessary apps and resources. They want to invite and collaborate with external users (such as partners, vendors, or customers) and provide them with access to relevant apps and resources.
 
-Contoso uses [Microsoft Entra Verified ID](../verified-id/decentralized-identifier-overview) to issue and verify digital proofs of identity and status for new remote employees (based on human resources data) and external users (based on email invitations). Digital wallets store identity proof and status to allow access to apps and resources. As an extra security measure, Contoso might verify identity with Face Check facial recognition based on the picture that the credential stores.
+Contoso uses [Microsoft Entra Verified ID](../verified-id/decentralized-identifier-overview.md) to issue and verify digital proofs of identity and status for new remote employees (based on human resources data) and external users (based on email invitations). Digital wallets store identity proof and status to allow access to apps and resources. As an extra security measure, Contoso might verify identity with Face Check facial recognition based on the picture that the credential stores.
 
 They use Microsoft Entra ID Governance to create and grant access packages for employees and external users based on verifiable credentials.
 
@@ -72,8 +72,8 @@ To successfully deploy and test the solution, configure the prerequisites that w
 
 For this scenario, complete these prerequisite steps to configure Microsoft Entra Verified ID with Quick setup (Preview):
 
-1. Register a custom domain (required for Quick setup) by following the steps in the [Add your custom domain](../fundamentals/add-custom-domain) article.
-2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator).
+1. Register a custom domain (required for Quick setup) by following the steps in the [Add your custom domain](../fundamentals/add-custom-domain.md) article.
+2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator).
 
     - Select **Verified ID**.
     - Select **Setup**.
@@ -81,37 +81,37 @@ For this scenario, complete these prerequisite steps to configure Microsoft Entr
 3. If you have multiple domains registered for your Microsoft Entra tenant, select the one that you would like to use for Verified ID.
 4. After the setup process is complete, you see a default workplace credential available to edit and offer to employees of your tenant on their **My Account** page.
 
-    [![Screenshot of Verified ID, Overview.](media/deployment-scenario-workforce-guest/verifiable-credentials-setup-complete-inline.png)](media/deployment-scenario-workforce-guest/verifiable-credentials-setup-complete-expanded.png#lightbox)
+    [![Screenshot of Verified ID, Overview.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-scenario-workforce-guest/verifiable-credentials-setup-complete-inline.png)](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-scenario-workforce-guest/verifiable-credentials-setup-complete-expanded.png#lightbox)
 5. Sign in to the test user's **My Account** with their Microsoft Entra credentials. Select **Get my Verified ID** to issue a verified workplace credential.
 
-    [![Screenshot of My Account, Overview with a red ellipse highlighting the Get my Verified ID control.](media/deployment-scenario-workforce-guest/verifiable-credentials-my-account-issue-inline.png)](media/deployment-scenario-workforce-guest/verifiable-credentials-my-account-issue-expanded.png#lightbox)
+    [![Screenshot of My Account, Overview with a red ellipse highlighting the Get my Verified ID control.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-scenario-workforce-guest/verifiable-credentials-my-account-issue-inline.png)](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-scenario-workforce-guest/verifiable-credentials-my-account-issue-expanded.png#lightbox)
 
 ### Add trusted external organization (B2B)
 
 Follow these prerequisite steps to add a trusted external organization (B2B) for the scenario.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **Cross-tenant access settings**. Select **Organizational settings**.
 3. Select **Add organization**.
 4. Enter the organization's full domain name (or tenant ID).
 5. Select the organization in the search results. Select **Add**.
 6. Confirm the new organization (that inherits its access settings from default settings) in **Organizational settings**.
 
-    [![Screenshot of Organizational settings with red boxes highlighting Inherited from default in the Inbound access and Outbound access columns.](media/deployment-scenario-workforce-guest/org-specific-settings-inherited-inline.png)](media/deployment-scenario-workforce-guest/org-specific-settings-inherited-expanded.png#lightbox)
+    [![Screenshot of Organizational settings with red boxes highlighting Inherited from default in the Inbound access and Outbound access columns.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-scenario-workforce-guest/org-specific-settings-inherited-inline.png)](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-scenario-workforce-guest/org-specific-settings-inherited-expanded.png#lightbox)
 
 ### Create catalog
 
 Follow these steps to create an Entitlement management catalog for the scenario.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Catalogs**.
 3. Select **+New catalog**.
 
-    [![Screenshot of New access review, Enterprise applications, All applications, Identity Governance, New catalog.](media/deployment-scenario-workforce-guest/identity-governance-catalogs-inline.png)](media/deployment-scenario-workforce-guest/identity-governance-catalogs-expanded.png#lightbox)
+    [![Screenshot of New access review, Enterprise applications, All applications, Identity Governance, New catalog.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-scenario-workforce-guest/identity-governance-catalogs-inline.png)](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-scenario-workforce-guest/identity-governance-catalogs-expanded.png#lightbox)
 4. Enter a unique name and description for the catalog . Requestors see this information in an access package's details.
 5. To create access packages in this catalog only for internal users, select **Enabled for external users** &gt; **No**.
 
-    ![Screenshot of New catalog with No selected for the Enabled for external users control.](media/deployment-scenario-workforce-guest/identity-governance-new-catalog.png)
+    ![Screenshot of New catalog with No selected for the Enabled for external users control.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-scenario-workforce-guest/identity-governance-new-catalog.png)
 6. On **Catalog**, open the catalog to which you want to add resources. Select **Resources** &gt; **+Add resources**.
 7. Select **Type**, then **Groups and Teams**, **Applications**, or **SharePoint sites**.
 8. Select one or more resources of the type that you want to add to the catalog. Select **Add**.
@@ -124,14 +124,14 @@ To successfully deploy and test the solution, configure the access packages that
 
 Follow these steps to create an access package in entitlement management with Verified ID for remote (internal) users.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Entitlement management** &gt; **Access package**.
 3. Select **New access package**.
 4. For **Basics**, give the access package a name (such as *Finance Apps for Remote Users*). Specify the catalog that you previously created.
 5. For **Resource roles**, select a resource type (for example: Groups and Teams, Applications, SharePoint sites). Select one or more resources.
 6. In **Role**, select the role to which you want users assigned for each resource.
 
-    [![Screenshot of Resources roles with a red box highlighting the Role column.](media/deployment-scenario-workforce-guest/resource-roles-inline.png)](media/deployment-scenario-workforce-guest/resource-roles.png#lightbox)
+    [![Screenshot of Resources roles with a red box highlighting the Role column.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-scenario-workforce-guest/resource-roles-inline.png)](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-scenario-workforce-guest/resource-roles.png#lightbox)
 7. For **Requests**, select **For users in your directory**.
 8. In **Select users and groups**, select **For Users in your directory**. Select **+ Add users and groups**. Select an existing group entitled to request the access package.
 9. Scroll to **Required Verified Ids**.
@@ -146,14 +146,14 @@ Follow these steps to create an access package in entitlement management with Ve
 
 Follow these steps to create an access package in entitlement management with Verified ID for guests (B2B).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Entitlement management** &gt; **Access package**.
 3. Select **New access package**.
 4. For **Basics**, give the access package a name (such as *Finance Apps for Remote Users*). Specify the catalog that you previously created.
 5. For **Resource roles**, select a resource type (for example: Groups and Teams, Applications, SharePoint sites). Select one or more resources.
 6. In **Role**, select the role to which you want users assigned for each resource.
 
-    [![Screenshot of Resources roles with a red box highlighting the Role column.](media/deployment-scenario-workforce-guest/resource-roles-inline.png)](media/deployment-scenario-workforce-guest/resource-roles.png#lightbox)
+    [![Screenshot of Resources roles with a red box highlighting the Role column.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-scenario-workforce-guest/resource-roles-inline.png)](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-scenario-workforce-guest/resource-roles.png#lightbox)
 7. For **Requests**, select **For users not in your directory**.
 8. Select **Specific connected organizations**. To select from a list of connected organizations that you previously added, select **Add directory**.
 9. Enter the name or domain name to search for a previously connected organization.
@@ -166,11 +166,11 @@ Follow these steps to create an access package in entitlement management with Ve
 16. In **Starting on**, select the current date. Set **Review Frequency** to **Quarterly**. Set **Duration (in Days)** to 21.
 17. Select **Specific reviewers**. Select **Self Review**.
 
-    ![Screenshot of New access package.](media/deployment-scenario-workforce-guest/new-access-package.png)
+    ![Screenshot of New access package.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-scenario-workforce-guest/new-access-package.png)
 
 ## Create a sign-in risk-based Conditional Access policy
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Conditional Access Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Enter a policy name such as *Protect applications for remote high-risk sign-in users*.
@@ -189,7 +189,7 @@ Follow these steps to create an access package in entitlement management with Ve
 9. For **Session**, select **Sign-in frequency**. Select **Every time**.
 10. Confirm settings. Select **Enable policy**.
 
-    [![Screenshot of Conditional Access Policies, New, Sign-in risk. A red box emphasizes User risk and Sign-in risk.](media/deployment-scenario-workforce-guest/conditional-access-policies-new-inline.png)](media/deployment-scenario-workforce-guest/conditional-access-policies-new-expanded.png#lightbox)
+    [![Screenshot of Conditional Access Policies, New, Sign-in risk. A red box emphasizes User risk and Sign-in risk.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-scenario-workforce-guest/conditional-access-policies-new-inline.png)](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-scenario-workforce-guest/conditional-access-policies-new-expanded.png#lightbox)
 
 ## Request access package
 
@@ -199,8 +199,8 @@ After you configure an access package with a Verified ID requirement, end-users 
 2. Search for the access package that you previously created (such as *Finance Apps for Remote Users*). You can browse the listed packages or use the search bar. Select **Request**.
 3. The system displays an information banner with a message such as, *To request access to this access package you need to present your Verifiable Credentials*. Select **Request Access**. To launch Microsoft Authenticator, scan the QR Code with your phone. Share your credentials.
 
-    ![Screenshot of My Access, Available, Access packages, Present Verified ID, QR Code.](media/deployment-scenario-workforce-guest/present-verified-id.png)
+    ![Screenshot of My Access, Available, Access packages, Present Verified ID, QR Code.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-scenario-workforce-guest/present-verified-id.png)
 4. After you share your credentials, continue with the approval workflow.
-5. **Optional:** Follow the [Simulating risk detections in Microsoft Entra ID Protection](../id-protection/howto-identity-protection-simulate-risk) instructions. You might need to try multiple times to raise the user risk to medium or high.
+5. **Optional:** Follow the [Simulating risk detections in Microsoft Entra ID Protection](../id-protection/howto-identity-protection-simulate-risk.md) instructions. You might need to try multiple times to raise the user risk to medium or high.
 6. Try accessing the application that you previously created for the scenario to confirm blocked access. You might need to wait up to one hour for block enforcement.
 7. Use sign in logs to validate blocked access by the Conditional Access policy that you created earlier. Open non-interactive sign in logs from the *ZTNA Network Access Client -- Private* application. View logs from the Private Access application name that you previously created as the **Resource name**.

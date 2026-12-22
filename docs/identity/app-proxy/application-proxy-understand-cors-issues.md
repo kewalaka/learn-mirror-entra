@@ -65,17 +65,17 @@ You can identify CORS issues by using browser debug tools:
 
 In the following screenshot, selecting the **Try It** button caused a CORS error message that `https://corswebclient-contoso.msappproxy.net` wasn't found in the `Access-Control-Allow-Origin` header.
 
-![Screenshot that shows an example of a CORS issue.](media/application-proxy-understand-cors-issues/image3.png)
+![Screenshot that shows an example of a CORS issue.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-understand-cors-issues/image3.png)
 
 ## CORS challenges with application proxy
 
 The following example shows a typical Microsoft Entra application proxy CORS scenario. The internal server hosts a *CORSWebService* web API controller, and a *CORSWebClient* that calls *CORSWebService*. An Asynchronous JavaScript and XML (AJAX) request is made from *CORSWebClient* to *CORSWebService*.
 
-![Screenshot that shows an on-premises same-origin request.](media/application-proxy-understand-cors-issues/image1.png)
+![Screenshot that shows an on-premises same-origin request.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-understand-cors-issues/image1.png)
 
 The *CORSWebClient* app works on-premises but fails or shows an error when published through Microsoft Entra application proxy. If *CORSWebClient* and *CORSWebService* are published as separate apps, they're hosted on different domains. The different domains make AJAX requests from *CORSWebClient* to *CORSWebService* cross-origin, causing them to fail.
 
-![Screenshot that shows an application proxy CORS request.](media/application-proxy-understand-cors-issues/image2.png)
+![Screenshot that shows an application proxy CORS request.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-understand-cors-issues/image2.png)
 
 ## Solutions for application proxy CORS issues
 
@@ -83,7 +83,7 @@ You can resolve the preceding CORS issue in several ways.
 
 ### Option 1: Set up a custom domain
 
-Use a Microsoft Entra application proxy [custom domain](how-to-configure-custom-domain) to publish from the same origin, without making any changes to app origins, code, or headers.
+Use a Microsoft Entra application proxy [custom domain](how-to-configure-custom-domain.md) to publish from the same origin, without making any changes to app origins, code, or headers.
 
 ### Option 2: Publish the parent directory
 
@@ -91,11 +91,11 @@ Publish the parent directory of both apps. This solution works especially well i
 
 The following examples show the Microsoft Entra application proxy pages for the *CORSWebClient* app. When the internal URL is set to `contoso.com/CORSWebClient`, the app can't make successful requests to the `contoso.com/CORSWebService` directory, because they're cross-origin.
 
-![Screenshot that shows publishing an app individually.](media/application-proxy-understand-cors-issues/image4.png)
+![Screenshot that shows publishing an app individually.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-understand-cors-issues/image4.png)
 
 Instead, set the value for **Internal URL** to publish the parent directory, which includes both the `CORSWebClient` and `CORSWebService` directories:
 
-![Screenshot that shows publishing a parent directory.](media/application-proxy-understand-cors-issues/image5.png)
+![Screenshot that shows publishing a parent directory.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-understand-cors-issues/image5.png)
 
 The resulting app URLs effectively resolve the CORS issue:
 
@@ -106,7 +106,7 @@ The resulting app URLs effectively resolve the CORS issue:
 
 To match the origin request, add a custom HTTP response header on the web service. Websites running in Internet Information Services (IIS) use IIS Manager to modify the header.
 
-![Screenshot that shows adding a custom response header in IIS Manager.](media/application-proxy-understand-cors-issues/image6.png)
+![Screenshot that shows adding a custom response header in IIS Manager.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-understand-cors-issues/image6.png)
 
 The modification doesn't require any code changes. You can verify it in a Fiddler trace.
 
@@ -131,8 +131,8 @@ You can change your application to support CORS by adding the `Access-Control-Al
 
 ### Option 5: Extend the lifetime of the access token
 
-Some CORS issues can't be resolved. For example, your application redirects to `login.microsoftonline.com` to authenticate, and the access token expires. The CORS call then fails. A workaround for this scenario is to extend the lifetime of the access token, to prevent it from expiring during a user’s session. For more information, see [Configurable token lifetimes in Microsoft Entra ID](../../identity-platform/configurable-token-lifetimes).
+Some CORS issues can't be resolved. For example, your application redirects to `login.microsoftonline.com` to authenticate, and the access token expires. The CORS call then fails. A workaround for this scenario is to extend the lifetime of the access token, to prevent it from expiring during a user’s session. For more information, see [Configurable token lifetimes in Microsoft Entra ID](../../identity-platform/configurable-token-lifetimes.md).
 
 ### Option 6: Complex application
 
-For applications that contain multiple individual web applications where preflight (`OPTIONS`) requests are used, you can publish the apps by using the complex application feature. For more information, see [Understand complex applications in Microsoft Entra application proxy](application-proxy-configure-complex-application).
+For applications that contain multiple individual web applications where preflight (`OPTIONS`) requests are used, you can publish the apps by using the complex application feature. For more information, see [Understand complex applications in Microsoft Entra application proxy](application-proxy-configure-complex-application.md).

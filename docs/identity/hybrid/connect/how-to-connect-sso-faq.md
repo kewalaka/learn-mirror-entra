@@ -42,7 +42,7 @@ In this article, we address frequently asked questions about Microsoft Entra sea
 
 ## What sign-in methods do Seamless SSO work with
 
-Seamless SSO can be combined with either the [Password Hash Synchronization](how-to-connect-password-hash-synchronization) or [Pass-through Authentication](how-to-connect-pta) sign-in methods. However this feature can't be used with Active Directory Federation Services (ADFS).
+Seamless SSO can be combined with either the [Password Hash Synchronization](how-to-connect-password-hash-synchronization.md) or [Pass-through Authentication](how-to-connect-pta.md) sign-in methods. However this feature can't be used with Active Directory Federation Services (ADFS).
 
 ## Is Seamless SSO a free feature?
 
@@ -50,7 +50,7 @@ Seamless SSO is a free feature and you don't need any paid editions of Microsoft
 
 ## Is Seamless SSO available in the Microsoft Azure Germany cloud and the Microsoft Azure Government cloud?
 
-Seamless SSO is available for the [Azure Government cloud](https://www.microsoft.com/de-de/microsoft-cloud). For details, view [Hybrid Identity Considerations for Azure Government](reference-connect-government-cloud).
+Seamless SSO is available for the [Azure Government cloud](https://www.microsoft.com/de-de/microsoft-cloud). For details, view [Hybrid Identity Considerations for Azure Government](reference-connect-government-cloud.md).
 
 ## What applications take advantage of `domain_hint` or `login_hint` parameter capability of Seamless SSO?
 
@@ -75,11 +75,11 @@ If you want other applications using our silent sign-on experience, let us know 
 
 ## Does Seamless SSO support `Alternate ID` as the username, instead of `userPrincipalName`?
 
-Yes. Seamless SSO supports `Alternate ID` as the username when configured in Microsoft Entra Connect as shown [here](how-to-connect-install-custom). Not all Microsoft 365 applications support `Alternate ID`. Refer to the specific application's documentation for the support statement.
+Yes. Seamless SSO supports `Alternate ID` as the username when configured in Microsoft Entra Connect as shown [here](how-to-connect-install-custom.md). Not all Microsoft 365 applications support `Alternate ID`. Refer to the specific application's documentation for the support statement.
 
 ## What is the difference between the single sign-on experience provided by Microsoft Entra join and Seamless SSO?
 
-[Microsoft Entra join](../../devices/overview) provides SSO to users if their devices are registered with Microsoft Entra ID. These devices don't necessarily have to be domain-joined. SSO is provided using *primary refresh tokens* or *PRTs*, and not Kerberos. The user experience is most optimal on Windows 10 devices. SSO happens automatically on the Microsoft Edge browser. It also works on Chrome with the use of a browser extension.
+[Microsoft Entra join](../../devices/overview.md) provides SSO to users if their devices are registered with Microsoft Entra ID. These devices don't necessarily have to be domain-joined. SSO is provided using *primary refresh tokens* or *PRTs*, and not Kerberos. The user experience is most optimal on Windows 10 devices. SSO happens automatically on the Microsoft Edge browser. It also works on Chrome with the use of a browser extension.
 
 You can use Microsoft Entra join and Seamless SSO on your tenant. These two features are complementary. If both features are turned on, then SSO from Microsoft Entra join takes precedence over Seamless SSO.
 
@@ -143,7 +143,7 @@ This doesn't need to be done on servers running Microsoft Entra Connect in stagi
 
 After completing the wizard, Seamless SSO is disabled on your tenant. However, you'll see a message on screen that reads as follows:
 
-"Single sign-on is now disabled, but there are other manual steps to perform in order to complete clean-up. [Learn more](tshoot-connect-sso#step-3-disable-seamless-sso-for-each-active-directory-forest-where-youve-set-up-the-feature)"
+"Single sign-on is now disabled, but there are other manual steps to perform in order to complete clean-up. [Learn more](tshoot-connect-sso.md#step-3-disable-seamless-sso-for-each-active-directory-forest-where-youve-set-up-the-feature)"
 
 To complete the clean-up process, follow steps 2 and 3 on the on-premises server where you're running Microsoft Entra Connect.
 

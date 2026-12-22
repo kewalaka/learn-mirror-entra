@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Mimecast single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Mimecast into Microsoft Entra ID, you need to add Mimecast from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Mimecast** in the search box.
 4. Select **Mimecast** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Mimecast
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with Mimecast, perform the following s
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Mimecast** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in IDP initiated mode, perform the following steps:
 
     a. In the **Identifier** textbox, type a URL using one of the following patterns:
@@ -132,30 +132,30 @@ Follow these steps to enable Microsoft Entra SSO.
 7. Select **Save**.
 8. On the **Set up single sign-on with SAML** page, In the **SAML Signing Certificate** section, select copy button to copy **App Federation Metadata Url** and save it on your computer.
 
-    ![The Certificate download link](common/copy-metadataurl.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Mimecast SSO
 
 1. In a different web browser window, sign into Mimecast Administration Console.
 2. Navigate to **Administration** &gt; **Services** &gt; **Applications**.
 
-    ![Screenshot shows Mimecast window with Applications selected.](media/mimecast-personal-portal-tutorial/services.png)
+    ![Screenshot shows Mimecast window with Applications selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mimecast-personal-portal-tutorial/services.png)
 3. Select **Authentication Profiles** tab.
 
-    ![Screenshot shows the Application tab with Authentication Profiles selected.](media/mimecast-personal-portal-tutorial/authentication-profiles.png)
+    ![Screenshot shows the Application tab with Authentication Profiles selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mimecast-personal-portal-tutorial/authentication-profiles.png)
 4. Select **New Authentication Profile** tab.
 
-    ![Screenshot shows new Authentication Profile selected.](media/mimecast-personal-portal-tutorial/new-authenticatio-profile.png)
+    ![Screenshot shows new Authentication Profile selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mimecast-personal-portal-tutorial/new-authenticatio-profile.png)
 5. Provide a valid description in the **Description** textbox and select **Enforce SAML Authentication for Mimecast** checkbox.
 
-    ![Screenshot shows New Authentication Profile selected.](media/mimecast-personal-portal-tutorial/selecting-personal-portal.png)
+    ![Screenshot shows New Authentication Profile selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mimecast-personal-portal-tutorial/selecting-personal-portal.png)
 6. On the **SAML Configuration for Mimecast** page, perform the following steps:
 
-    ![Screenshot shows where to select Enforce SAML Authentication for Administration Console.](media/mimecast-personal-portal-tutorial/sso-settings.png)
+    ![Screenshot shows where to select Enforce SAML Authentication for Administration Console.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mimecast-personal-portal-tutorial/sso-settings.png)
 
     a. For **Provider**, select **Microsoft Entra ID** from the Dropdown.
 
@@ -172,16 +172,16 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 1. In a different web browser window, sign into Mimecast Administration Console.
 2. Navigate to **Administration** &gt; **Directories** &gt; **Internal Directories**.
 
-    ![Screenshot shows the SAML Configuration for Mimecast where you can enter the values described.](media/mimecast-personal-portal-tutorial/internal-directories.png)
+    ![Screenshot shows the SAML Configuration for Mimecast where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mimecast-personal-portal-tutorial/internal-directories.png)
 3. Select your domain, if the domain is mentioned below, otherwise please create a new domain by selecting the **New Domain**.
 
-    ![Screenshot shows Mimecast window with Internal Directories selected.](media/mimecast-personal-portal-tutorial/domain-name.png)
+    ![Screenshot shows Mimecast window with Internal Directories selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mimecast-personal-portal-tutorial/domain-name.png)
 4. Select **New Address** tab.
 
-    ![Screenshot shows the domain selected.](media/mimecast-personal-portal-tutorial/new-address.png)
+    ![Screenshot shows the domain selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mimecast-personal-portal-tutorial/new-address.png)
 5. Provide the required user information on the following page:
 
-    ![Screenshot shows the page where you can enter the values described.](media/mimecast-personal-portal-tutorial/user-information.png)
+    ![Screenshot shows the page where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mimecast-personal-portal-tutorial/user-information.png)
 
     a. In the **Email Address** textbox, enter the email address of the user like `B.Simon@yourdomainname.com`.
 
@@ -195,7 +195,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
     f. To assign roles to the user, select **Role Edit** and assign the required role to user as per your organization requirement.
 
-    ![Screenshot shows Address Settings where you can select Role Edit.](media/mimecast-personal-portal-tutorial/assign-role.png)
+    ![Screenshot shows Address Settings where you can select Role Edit.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/mimecast-personal-portal-tutorial/assign-role.png)
 
 ## Test SSO
 

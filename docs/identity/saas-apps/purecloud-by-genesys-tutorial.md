@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A Genesys Cloud for Azure single sign-on (SSO)–enabled subscription.
 
@@ -58,7 +58,7 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - Genesys Cloud for Azure supports **SP and IDP** initiated SSO.
-- Genesys Cloud for Azure supports [Automated user provisioning](purecloud-by-genesys-provisioning-tutorial).
+- Genesys Cloud for Azure supports [Automated user provisioning](purecloud-by-genesys-provisioning-tutorial.md).
 
 Note
 
@@ -68,12 +68,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure integration of Genesys Cloud for Azure into Microsoft Entra ID, you must add Genesys Cloud for Azure from the gallery to your list of managed SaaS apps. To do this, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Genesys Cloud for Azure** in the search box.
 4. Select **Genesys Cloud for Azure** from the results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Genesys Cloud for Azure
 
@@ -92,12 +92,12 @@ To configure and test Microsoft Entra SSO with Genesys Cloud for Azure, perform 
 
 To enable Microsoft Entra SSO in the Azure portal, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Genesys Cloud for Azure** application integration page, find the **Manage** section and select **single sign-on**.
 3. On the **Select a Single Sign-On method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** section, if you want to configure the application in **IDP**-initiated mode, perform the following steps:
 
     a. In the **Identifier** box, enter the URLs that corresponds to your region:
@@ -135,7 +135,7 @@ To enable Microsoft Entra SSO in the Azure portal, follow these steps:
     |  |
 7. Genesys Cloud for Azure application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes:
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 8. Additionally, Genesys Cloud for Azure application expects a few more attributes to be passed back in the SAML response, as shown in the following table. These attributes are also pre-populated, but you can review them as needed.
 
     | Name | Source attribute |
@@ -144,24 +144,24 @@ To enable Microsoft Entra SSO in the Azure portal, follow these steps:
     | OrganizationName | `Your organization name` |
 9. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 10. In the **Set up Genesys Cloud for Azure** section, copy the appropriate URL (or URLs), based on your requirements.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Genesys Cloud for Azure SSO
 
 1. In a different web browser window, sign in to Genesys Cloud for Azure as an administrator.
 2. Select **Admin** at the top and then go to **Single Sign-on** under **Integrations**.
 
-    ![Screenshot shows the PureCloud Admin window where you can select Single Sign-on.](media/purecloud-by-genesys-tutorial/configure-1.png)
+    ![Screenshot shows the PureCloud Admin window where you can select Single Sign-on.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/purecloud-by-genesys-tutorial/configure-1.png)
 3. Switch to the **ADFS/Azure AD(Premium)** tab, and then follow these steps:
 
-    ![Screenshot shows the Integrations page where you can enter the values described.](media/purecloud-by-genesys-tutorial/configure-2.png)
+    ![Screenshot shows the Integrations page where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/purecloud-by-genesys-tutorial/configure-2.png)
 
     a. Select **Browse** to upload the base-64 encoded certificate that you downloaded into the **ADFS Certificate**.
 
@@ -171,7 +171,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
     d. For the **Relying Party Identifier** value, go to the Azure portal, and then on the **Genesys Cloud for Azure** application integration page, select the **Properties** tab and copy the **Application ID** value. Paste it into the **Relying Party Identifier** box.
 
-    ![Screenshot shows the Properties pane where you can find the Application ID value.](media/purecloud-by-genesys-tutorial/configuration.png)
+    ![Screenshot shows the Properties pane where you can find the Application ID value.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/purecloud-by-genesys-tutorial/configuration.png)
 
     e. Select **Save**.
 
@@ -184,13 +184,13 @@ To enable Microsoft Entra users to sign in to Genesys Cloud for Azure, they must
 1. Log in to Genesys Cloud for Azure as an administrator.
 2. Select **Admin** at the top and go to **People** under **People & Permissions**.
 
-    ![Screenshot shows the PureCloud Admin window where you can select People.](media/purecloud-by-genesys-tutorial/configure-3.png)
+    ![Screenshot shows the PureCloud Admin window where you can select People.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/purecloud-by-genesys-tutorial/configure-3.png)
 3. On the **People** page, select **Add Person**.
 
-    ![Screenshot shows the People page where you can add a person.](media/purecloud-by-genesys-tutorial/configure-4.png)
+    ![Screenshot shows the People page where you can add a person.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/purecloud-by-genesys-tutorial/configure-4.png)
 4. In the **Add People to the Organization** dialog box, follow these steps:
 
-    ![Screenshot shows the page where you can enter the values described.](media/purecloud-by-genesys-tutorial/configure-5.png)
+    ![Screenshot shows the page where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/purecloud-by-genesys-tutorial/configure-5.png)
 
     a. In the **Full Name** box, enter the name of a user. For example: **B.simon**.
 
@@ -200,7 +200,7 @@ To enable Microsoft Entra users to sign in to Genesys Cloud for Azure, they must
 
 Note
 
-Genesys Cloud for Azure also supports automatic user provisioning, you can find more details [here](purecloud-by-genesys-provisioning-tutorial) on how to configure automatic user provisioning.
+Genesys Cloud for Azure also supports automatic user provisioning, you can find more details [here](purecloud-by-genesys-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 

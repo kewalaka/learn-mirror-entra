@@ -52,23 +52,23 @@ Assistive-agent protections in Microsoft Entra Conditional Access are in preview
     - Microsoft Agent 365, paired with:
         - Microsoft Entra ID P1 or Microsoft 365 E3 for Conditional Access.
         - Microsoft Entra ID P2 or Microsoft 365 E5 when using agent risk-based Conditional Access.
-- At least the [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator) role.
+- At least the [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator) role.
 
 For local assistive agents on Windows, also review:
 
-- **Agent identification:** Review how agent discovery relates to identity assignment in [Agent Registry convergence with Microsoft Agent 365](../../agent-id/agent-registry-convergence).
-- **Endpoint setup:** Meet the discovery and endpoint prerequisites in [Discover local AI agents with Microsoft Defender for Endpoint](/en-us/defender-endpoint/discover-local-ai-agents#prerequisites). That guidance covers supported operating systems and Defender versions.
-- **Dynamic Agent Risk:** To use [Dynamic agent risk](../../id-protection/concept-risky-agents)in risk-based policies for agents,
+- **Agent identification:** Review how agent discovery relates to identity assignment in [Agent Registry convergence with Microsoft Agent 365](../../agent-id/agent-registry-convergence.md).
+- **Endpoint setup:** Meet the discovery and endpoint prerequisites in [Discover local AI agents with Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/discover-local-ai-agents#prerequisites). That guidance covers supported operating systems and Defender versions.
+- **Dynamic Agent Risk:** To use [Dynamic agent risk](../../id-protection/concept-risky-agents.md)in risk-based policies for agents,
     - Microsoft 365 E7 is required
-    - Enable [AI agent runtime protection with Microsoft Defender for Endpoint (preview)](/en-us/defender-endpoint/ai-agent-runtime-protection-overview). It detects malicious prompts and risky actions, which contributes to [Dynamic agent risk](../../id-protection/concept-risky-agents) for local agents on Windows.
+    - Enable [AI agent runtime protection with Microsoft Defender for Endpoint (preview)](https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-runtime-protection-overview). It detects malicious prompts and risky actions, which contributes to [Dynamic agent risk](../../id-protection/concept-risky-agents.md) for local agents on Windows.
 
 ## Supported scenarios and limitations
 
-To understand when policies target a human user, an agent identity, or an agent user account, see [Agent access patterns](agent-id#agent-access-patterns).
+To understand when policies target a human user, an agent identity, or an agent user account, see [Agent access patterns](agent-id.md#agent-access-patterns).
 
 ### Local assistive-agent authentication with WAM
 
-Web Account Manager (WAM) is a Windows component that acts as an authentication broker. For the supported local assistive-agent scenario, WAM passes the agent identity to Microsoft Entra during authentication. For background, see [Web Account Manager](../../identity-platform/scenario-desktop-acquire-token-wam).
+Web Account Manager (WAM) is a Windows component that acts as an authentication broker. For the supported local assistive-agent scenario, WAM passes the agent identity to Microsoft Entra during authentication. For background, see [Web Account Manager](../../identity-platform/scenario-desktop-acquire-token-wam.md).
 
 Using WAM alone doesn't establish coverage. For an assistive-agent policy to block a local agent's request:
 
@@ -77,7 +77,7 @@ Using WAM alone doesn't establish coverage. For an assistive-agent policy to blo
 - The authentication request must use WAM and carry the agent identity to Microsoft Entra.
 - An enforcing policy or rule must apply to the human user, target resource, and relevant assistive-agent conditions.
 
-For an example of the WAM sign-in experience on Windows, see [Sign in with WAM using Azure CLI](/en-us/cli/azure/authenticate-azure-cli-interactively#sign-in-with-web-account-manager-wam-on-windows).
+For an example of the WAM sign-in experience on Windows, see [Sign in with WAM using Azure CLI](https://learn.microsoft.com/en-us/cli/azure/authenticate-azure-cli-interactively#sign-in-with-web-account-manager-wam-on-windows).
 
 ### Unsupported local authentication paths
 
@@ -89,13 +89,13 @@ If agent identity isn't available and assistive-agent conditions don't apply, ap
 
 Keep existing user-based Conditional Access policies in place, and use assistive-agent policies to apply additional controls to supported agent-mediated access.
 
-Audit existing device code flow usage and block it where it isn't required. For policy configuration, secured exceptions, and rollout guidance, see [Device code flow policies](policy-block-authentication-flows#device-code-flow-policies). Blocking device code flow is a separate control. It doesn't make those requests eligible for assistive-agent conditions or address the browser SSO limitation.
+Audit existing device code flow usage and block it where it isn't required. For policy configuration, secured exceptions, and rollout guidance, see [Device code flow policies](policy-block-authentication-flows.md#device-code-flow-policies). Blocking device code flow is a separate control. It doesn't make those requests eligible for assistive-agent conditions or address the browser SSO limitation.
 
 ## Block high-risk assistive-agent access
 
 Use dynamic agent risk to restrict the agent-mediated interaction without automatically blocking the user's direct access. Agent risk is distinct from user risk and sign-in risk: an agent can have high risk even when the user's risk hasn't changed.
 
-For background on risk assessment, supported agent types, and risk detections, see [Dynamic agent risk](../../id-protection/concept-risky-agents).
+For background on risk assessment, supported agent types, and risk detections, see [Dynamic agent risk](../../id-protection/concept-risky-agents.md).
 
 The following examples express the same policy intent through a traditional Conditional Access policy and through Policy Plans. Keep the policy scoped to human users, the intended resource, and recognized assistive-agent access.
 
@@ -116,11 +116,11 @@ A report-only policy doesn't enforce its Block control. Review its effect on the
 
 ### Configure the assistive-agent rule in Policy Plans
 
-For background on shared conditions and rules, see [What are Conditional Access policy plans?](concept-conditional-access-policy-plans).
+For background on shared conditions and rules, see [What are Conditional Access policy plans?](concept-conditional-access-policy-plans.md).
 
 Use the assistive-agent rule in the AI Agents template to express the same user-scoped restriction. Review shared conditions and individual rule state; the presence of a template doesn't establish that a rule is enforcing.
 
-For the general setup procedure, including exclusions and rule states, see [Create a policy plan from a template](how-to-create-conditional-access-policy-plan#create-a-policy-plan-from-a-template).
+For the general setup procedure, including exclusions and rule states, see [Create a policy plan from a template](how-to-create-conditional-access-policy-plan.md#create-a-policy-plan-from-a-template).
 
 1. Open **Policy Plans** &gt; **Create From Template** &gt; **AI Agents**.
 2. Locate the **Block high risk assistive agents** rule.

@@ -40,7 +40,7 @@ In this article, you learn how to integrate FilesAnywhere with Microsoft Entra I
 - You can enable your users to be automatically signed-in to FilesAnywhere (Single Sign-On) with their Microsoft Entra accounts.
 - You can manage your accounts in one central location.
 
-If you want to know more details about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on). If you don't have an Azure subscription, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
+If you want to know more details about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on.md). If you don't have an Azure subscription, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
 
 ## Prerequisites
 
@@ -48,9 +48,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - FilesAnywhere single sign-on enabled subscription
 
@@ -67,11 +67,11 @@ To configure the integration of FilesAnywhere into Microsoft Entra ID, you need 
 
 **To add FilesAnywhere from the gallery, perform the following steps:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the search box, type **FilesAnywhere**, select **FilesAnywhere** from result panel then select **Add** button to add the application.
 
-    ![FilesAnywhere in the results list](common/search-new-app.png)
+    ![FilesAnywhere in the results list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 
 ## Configure and test Microsoft Entra single sign-on
 
@@ -92,24 +92,24 @@ In this section, you enable Microsoft Entra single sign-on.
 
 To configure Microsoft Entra single sign-on with FilesAnywhere, perform the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **FilesAnywhere** application integration page, select **Single sign-on**.
 
-    ![Configure single sign-on link](common/select-sso.png)
+    ![Configure single sign-on link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-sso.png)
 3. On the **Select a Single sign-on method** dialog, select **SAML/WS-Fed** mode to enable single sign-on.
 
-    ![Single sign-on select mode](common/select-saml-option.png)
+    ![Single sign-on select mode](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-saml-option.png)
 4. On the **Set up Single Sign-On with SAML** page, select **Edit** icon to open **Basic SAML Configuration** dialog.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, If you wish to configure the application in **IDP** initiated mode, perform the following step:
 
-    ![Screenshot that shows the &quot;Basic S A M L Configuration&quot; section with the &quot;Reply U R L&quot; field highlighted and the &quot;Save&quot; button selected.](common/both-replyurl.png)
+    ![Screenshot that shows the &quot;Basic S A M L Configuration&quot; section with the &quot;Reply U R L&quot; field highlighted and the &quot;Save&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/both-replyurl.png)
 
     In the **Reply URL** text box, type a URL using the following pattern: `https://<company name>.filesanywhere.com/saml20.aspx?c=<Client Id>`
 6. Select **Set additional URLs** and perform the following step if you wish to configure the application in **SP** initiated mode:
 
-    ![FilesAnywhere Domain and URLs single sign-on information](common/both-signonurl.png)
+    ![FilesAnywhere Domain and URLs single sign-on information](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/both-signonurl.png)
 
     In the **Sign-on URL** text box, type a URL using the following pattern: `https://<sub domain>.filesanywhere.com/`
 
@@ -118,7 +118,7 @@ To configure Microsoft Entra single sign-on with FilesAnywhere, perform the foll
     These values aren't real. Update these values with the actual Reply URL and Sign-On URL. Contact [FilesAnywhere Client support team](mailto:support@FilesAnywhere.com) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. FilesAnywhere application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes. Select Edit icon to add the attributes.
 
-    ![Screenshot that shows the &quot;User Attributes&quot; section with the &quot;Edit&quot; button selected.](common/edit-attribute.png)
+    ![Screenshot that shows the &quot;User Attributes&quot; section with the &quot;Edit&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 
     When the users signs up with FilesAnywhere they get the value of **clientid** attribute from [FilesAnywhere team](mailto:support@FilesAnywhere.com). You have to add the "Client ID" attribute with the unique value provided by FilesAnywhere.
 8. In addition to above, FilesAnywhere application expects few more attributes to be passed back in SAML response. In the **User Claims** section on the **User Attributes** dialog, perform the following steps to add SAML token attribute as shown in the below table:
@@ -129,9 +129,9 @@ To configure Microsoft Entra single sign-on with FilesAnywhere, perform the foll
 
     a. Select **Add new claim** to open the **Manage user claims** dialog.
 
-    ![Screenshot that shows the &quot;User claims&quot; dialog with &quot;Add new claim&quot; and &quot;Save&quot; selected.](common/new-save-attribute.png)
+    ![Screenshot that shows the &quot;User claims&quot; dialog with &quot;Add new claim&quot; and &quot;Save&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/new-save-attribute.png)
 
-    ![image](common/new-attribute-details.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/new-attribute-details.png)
 
     b. In the **Name** textbox, type the attribute name shown for that row.
 
@@ -146,10 +146,10 @@ To configure Microsoft Entra single sign-on with FilesAnywhere, perform the foll
     g. Select **Save**.
 9. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 10. On the **Set up FilesAnywhere** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
     a. Login URL
 
@@ -163,7 +163,7 @@ To configure single sign-on on **FilesAnywhere** side, you need to send the down
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ### Create FilesAnywhere test user
 

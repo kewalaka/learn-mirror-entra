@@ -34,13 +34,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Review recommendations for Access reviews - Microsoft Entra ID Governance
 
-Decision makers who review users' access and perform access reviews can use system based recommendations to help them decide whether to continue their access or deny their access to resources. For more information about how to use review recommendations, see [Enable decision helpers](create-access-review#next-settings).
+Decision makers who review users' access and perform access reviews can use system based recommendations to help them decide whether to continue their access or deny their access to resources. For more information about how to use review recommendations, see [Enable decision helpers](create-access-review.md#next-settings).
 
 ## Prerequisites
 
 Creating a review with user-to-group affiliation recommendation requires a Microsoft Entra ID Governance license.
 
-For more information, see [License requirements](access-reviews-overview#license-requirements).
+For more information, see [License requirements](access-reviews-overview.md#license-requirements).
 
 ## Inactive user recommendations
 
@@ -64,7 +64,7 @@ Groups with more than 600 users aren't supported.
 
 The following image has an example of an organization's reporting structure in a cosmetics company:
 
-[![Screenshot of an org example chart for access reviews.](media/review-recommendations-group-access-reviews/org-chart-example.png)](media/review-recommendations-group-access-reviews/org-chart-example.png#lightbox)
+[![Screenshot of an org example chart for access reviews.](https://learn.microsoft.com/en-us/entra/id-governance/media/review-recommendations-group-access-reviews/org-chart-example.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/review-recommendations-group-access-reviews/org-chart-example.png#lightbox)
 
 Based on the reporting structure in the example image, users who are a statistically significant distance away from other users within the group, would get a "*Deny*" recommendation by the system if the User-to-Group Affiliation recommendation was selected by the reviewer for group access reviews.
 

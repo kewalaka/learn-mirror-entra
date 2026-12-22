@@ -52,9 +52,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Let's say the attribute `telephoneNumber` mapped to SAP SuccessFactors attribute `businessPhoneNumber` may be null or empty in Microsoft Entra ID.
 
-- Option 1: Define an expression to check for empty or null values using functions like [IIF,](functions-for-customizing-application-data#iif)[IsNullOrEmpty,](functions-for-customizing-application-data#isnullorempty)[Coalesce,](functions-for-customizing-application-data#coalesce) or [IsPresent](functions-for-customizing-application-data#ispresent) and pass a nonblank literal value (example: 000-000-0000 in this case).
+- Option 1: Define an expression to check for empty or null values using functions like [IIF,](functions-for-customizing-application-data.md#iif)[IsNullOrEmpty,](functions-for-customizing-application-data.md#isnullorempty)[Coalesce,](functions-for-customizing-application-data.md#coalesce) or [IsPresent](functions-for-customizing-application-data.md#ispresent) and pass a nonblank literal value (example: 000-000-0000 in this case).
 
     `IIF(IsNullOrEmpty([telephoneNumber]),"000-000-0000",[telephoneNumber])`
-- Option 2: Use the function [IgnoreFlowIfNullOrEmpty](functions-for-customizing-application-data#ignoreflowifnullorempty) to drop empty or null attributes in the payload sent to SuccessFactors.
+- Option 2: Use the function [IgnoreFlowIfNullOrEmpty](functions-for-customizing-application-data.md#ignoreflowifnullorempty) to drop empty or null attributes in the payload sent to SuccessFactors.
 
     `IgnoreFlowIfNullOrEmpty([telephoneNumber])`

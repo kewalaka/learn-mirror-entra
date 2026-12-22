@@ -42,14 +42,14 @@ In addition to creating a custom authentication extension, you need to create a 
 ## Prerequisites
 
 - An Azure subscription. If you don't have an existing Azure account, sign up for a [free trial](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- A Microsoft Entra ID tenant with [account recovery enabled](../identity/authentication/how-to-account-recovery-enable).
-- At least the [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference#authentication-administrator) roles.
+- A Microsoft Entra ID tenant with [account recovery enabled](../identity/authentication/how-to-account-recovery-enable.md).
+- At least the [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-administrator) roles.
 
 ## How it works
 
 During account recovery, a user who has lost all authentication methods must re-establish their identity. The custom authentication extension adds a claim validation step into this flow:
 
-[![Architecture diagram showing the account recovery flow: user starts recovery, Microsoft Entra ID triggers event listener, custom authentication extension calls REST API endpoint (Logic Apps or Azure Functions), which validates against external system, then response is processed and TAP code is presented.](media/custom-extension-account-recovery/account-recovery-flow.png)](media/custom-extension-account-recovery/account-recovery-flow.png#lightbox)
+[![Architecture diagram showing the account recovery flow: user starts recovery, Microsoft Entra ID triggers event listener, custom authentication extension calls REST API endpoint (Logic Apps or Azure Functions), which validates against external system, then response is processed and TAP code is presented.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-account-recovery/account-recovery-flow.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-account-recovery/account-recovery-flow.png#lightbox)
 
 The `OnVerifiedIdClaimValidation` event is the pre-proofing hook in the recovery pipeline. It lets you plug in custom validation logic — HR lookups, external database checks, or partner trust verification — before Microsoft Entra ID proceeds with recovery.
 
@@ -123,7 +123,7 @@ Note
 You can have a maximum of 100 custom extension policies. However, only **one** custom authentication extension per tenant is allowed for the **OnVerifiedIdClaimValidation** event type.
 
 # [Azure portal](#tab/azure-portal)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference#authentication-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Custom authentication extensions**.
 3. Select **Create a custom extension**.
 4. In **Basics**, select the **OnVerifiedIdClaimValidation** event, and then select **Next**.
@@ -255,13 +255,13 @@ After your custom authentication extension is created, grant application consent
 Now you associate the custom authentication extension with the identity verification profile's account validation settings so it's invoked during the recovery flow.
 
 # [Azure portal](#tab/azure-portal)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference#authentication-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-administrator).
 2. Browse to **Entra ID** &gt; **Account Recovery** &gt; **Identity verification profiles**.
 3. Select the identity verification profile you want to update (or create a new one).
 4. On the **Account validation** step, under **Additional claim validations**, toggle **Enable** to **On**.
 5. In the **Selected extension** dropdown, select the custom authentication extension you created in Step 2 (`Account Recovery Claims Validation`).
 
-    [![Screenshot showing the identity verification profile with the custom authentication extension selected.](media/custom-extension-account-recovery/account-recovery-identity-verification-profile.png)](media/custom-extension-account-recovery/account-recovery-identity-verification-profile.png#lightbox)
+    [![Screenshot showing the identity verification profile with the custom authentication extension selected.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-account-recovery/account-recovery-identity-verification-profile.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-account-recovery/account-recovery-identity-verification-profile.png#lightbox)
 6. Select **Review and finalize**, then **Save**.
 
 # [Microsoft Graph](#tab/microsoft-graph)
@@ -492,4 +492,4 @@ For production, switch from the Excel provider to the HR API provider, which cal
 | Excel data not loading | Share URL invalid or expired. | Re-share the Excel file and update `Excel__ShareUrl` in Environment variables. |
 | Admin consent not granted | Permission error on extension call. | Go to the custom authentication extension &gt; **Overview** &gt; **Grant permission** &gt; **Accept**. |
 
-For more troubleshooting guidance, see [Troubleshoot your custom authentication extensions API](custom-extension-troubleshoot).
+For more troubleshooting guidance, see [Troubleshoot your custom authentication extensions API](custom-extension-troubleshoot.md).

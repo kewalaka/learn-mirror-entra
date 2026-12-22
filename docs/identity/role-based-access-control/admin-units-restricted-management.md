@@ -57,7 +57,7 @@ Here are some reasons why you might use restricted management administrative uni
 
 The following diagram shows an example executive restricted management administrative unit (shown in the purple box) with objects that can only be modified by executive support. Tenant-level administrators and local administrators cannot modify the objects in the Executive administrative unit.
 
-[![Diagram of an example executive restricted management administrative unit with objects that can only be modified by executive support.](media/admin-units-restricted-management/admin-unit-restricted.png)](media/admin-units-restricted-management/admin-unit-restricted.png#lightbox)
+[![Diagram of an example executive restricted management administrative unit with objects that can only be modified by executive support.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-restricted-management/admin-unit-restricted.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-restricted-management/admin-unit-restricted.png#lightbox)
 
 Note
 
@@ -104,9 +104,9 @@ Only administrators with an explicit assignment at the scope of a restricted man
 | Groups Administrator, User Administrator, or other roles | Resource | ❌ |  |
 | Owners of groups or devices added to restricted management administrative units |  | ❌ |  |
 | Built-in or custom role | Tenant | ❌ |  |
-| [Roles that can be assigned with administrative unit scope](manage-roles-portal#roles-that-can-be-assigned-with-administrative-unit-scope) | Restricted management administrative unit |  | ✅ |
-| [Roles that can be assigned with administrative unit scope](manage-roles-portal#roles-that-can-be-assigned-with-administrative-unit-scope) | Another restricted management administrative unit of which the object is a member |  | ✅ |
-| [Roles that can be assigned with administrative unit scope](manage-roles-portal#roles-that-can-be-assigned-with-administrative-unit-scope) | Another regular administrative unit of which the object is a member | ❌ |  |
+| [Roles that can be assigned with administrative unit scope](manage-roles-portal.md#roles-that-can-be-assigned-with-administrative-unit-scope) | Restricted management administrative unit |  | ✅ |
+| [Roles that can be assigned with administrative unit scope](manage-roles-portal.md#roles-that-can-be-assigned-with-administrative-unit-scope) | Another restricted management administrative unit of which the object is a member |  | ✅ |
+| [Roles that can be assigned with administrative unit scope](manage-roles-portal.md#roles-that-can-be-assigned-with-administrative-unit-scope) | Another regular administrative unit of which the object is a member | ❌ |  |
 
 If an administrator with tenant scope attempts to modify an object in a restricted management administrative unit, they will see messages similar to the following:
 
@@ -116,7 +116,7 @@ If an administrator with tenant scope attempts to modify an object in a restrict
 
 For users and devices, this message appears on the **Overview** page. For groups, this message appears on the **Members** page.
 
-[![Screenshot of a message that indicates that user is a member of a restricted management administrative unit and management rights are limited.](media/admin-units-restricted-management/user-restricted-message.png)](media/admin-units-restricted-management/user-restricted-message.png#lightbox)
+[![Screenshot of a message that indicates that user is a member of a restricted management administrative unit and management rights are limited.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-restricted-management/user-restricted-message.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/admin-units-restricted-management/user-restricted-message.png#lightbox)
 
 ## Who can manage restricted management administrative units?
 
@@ -142,7 +142,7 @@ You can also delegate membership management through a custom role containing `mi
 
 This permission applies to the membership of the administrative unit itself. It doesn't, by itself, grant permission to modify the protected properties of member objects or assign roles at the restricted management administrative unit scope.
 
-For more information, see [Administrative unit permissions for Microsoft Entra custom roles](custom-administrative-unit-permissions).
+For more information, see [Administrative unit permissions for Microsoft Entra custom roles](custom-administrative-unit-permissions.md).
 
 ## Audit logs
 
@@ -161,8 +161,8 @@ To help you track when changes are made to restricted management administrative 
 Here are some of the limits and constraints for restricted management administrative units.
 
 - The restricted management setting must be applied during administrative unit creation and can't be changed once the administrative unit is created.
-- Groups and users in a restricted management administrative unit can't be managed with Microsoft Entra ID Governance features such as [Privileged Identity Management](../../id-governance/privileged-identity-management/groups-discover-groups), [Entitlement management](../../id-governance/entitlement-management-overview), [Lifecycle workflows](../../id-governance/what-are-lifecycle-workflows) and [Access reviews](../../id-governance/access-reviews-overview).
-- When a group is configured to have public membership (by setting the [visibility](/en-us/graph/api/resources/group#properties) property to `Public`), users can join the group by using [self-service group membership](../users/groups-self-service-management). This configuration is not the default setting, and it is not recommended to configure groups in restricted management administrative units to allow for public membership. This is a temporary limitation and will be removed.
+- Groups and users in a restricted management administrative unit can't be managed with Microsoft Entra ID Governance features such as [Privileged Identity Management](../../id-governance/privileged-identity-management/groups-discover-groups.md), [Entitlement management](../../id-governance/entitlement-management-overview.md), [Lifecycle workflows](../../id-governance/what-are-lifecycle-workflows.md) and [Access reviews](../../id-governance/access-reviews-overview.md).
+- When a group is configured to have public membership (by setting the [visibility](https://learn.microsoft.com/en-us/graph/api/resources/group#properties) property to `Public`), users can join the group by using [self-service group membership](../users/groups-self-service-management.md). This configuration is not the default setting, and it is not recommended to configure groups in restricted management administrative units to allow for public membership. This is a temporary limitation and will be removed.
 - Role-assignable groups, when added to a restricted management administrative unit, can't have their membership modified. Group owners aren't allowed to manage groups in restricted management administrative units and only Global Administrators and Privileged Role Administrators (neither of which can be assigned at administrative unit scope) can modify membership.
 - Certain actions might not be possible when an object is in a restricted management administrative unit, if the required role isn't one of the roles that can be assigned at administrative unit scope. For example, a Global Administrator in a restricted management administrative unit can't have their password reset by any other administrator in the system, because there's no administrator role that can be assigned at the administrative unit scope that can reset the password of a Global Administrator. In such scenarios, the Global Administrator would need to be removed from the restricted management administrative unit first, and then have their password reset by another Global Administrator or Privileged Role Administrator.
 - When deleting a restricted management administrative unit, it can take up to 30 minutes to remove all protections from the former members.
@@ -170,7 +170,7 @@ Here are some of the limits and constraints for restricted management administra
 
 ## Programmability
 
-Applications can't modify objects in restricted management administrative units by default. To grant an application access to manage objects in a restricted management administrative unit, you must assign a Microsoft Entra role to the application at the scope of the restricted management administrative unit. If you assign [Microsoft Graph application permissions](/en-us/graph/permissions-reference) to the application, those permissions won't apply because it's restricted.
+Applications can't modify objects in restricted management administrative units by default. To grant an application access to manage objects in a restricted management administrative unit, you must assign a Microsoft Entra role to the application at the scope of the restricted management administrative unit. If you assign [Microsoft Graph application permissions](https://learn.microsoft.com/en-us/graph/permissions-reference) to the application, those permissions won't apply because it's restricted.
 
 ## License requirements
 

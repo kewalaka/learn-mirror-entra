@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Access Reviews FAQs - Microsoft Entra ID Governance
 
-In this article, you find answers to commonly asked questions about [access reviews](access-reviews-overview). Check back to this page frequently as changes happen often, and answers are continually being added.
+In this article, you find answers to commonly asked questions about [access reviews](access-reviews-overview.md). Check back to this page frequently as changes happen often, and answers are continually being added.
 
 ## Frequently asked questions
 
@@ -76,4 +76,4 @@ When a group or team access review starts, only the group owners at the time the
 
 ### How can I see which reviewers were notified for an access review?
 
-Once an access review starts, you can use the [contactedReviewers](/en-us/graph/api/resources/accessreviewreviewer) API to retrieve the list of all users who were, or would have been, notified via email to perform reviews. Even in scenarios where notifications were turned off, the API still provides the list of reviewers along with timestamps indicating when notification would happen.
+Once an access review starts, you can use the [contactedReviewers](https://learn.microsoft.com/en-us/graph/api/resources/accessreviewreviewer) API to retrieve the list of all users who were, or would have been, notified via email to perform reviews. Even in scenarios where notifications were turned off, the API still provides the list of reviewers along with timestamps indicating when notification would happen.

@@ -36,19 +36,19 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure Tenant Restrictions - Microsoft Entra ID - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 Note
 
 Certain features described in this article are preview features. For more information about previews, see [Supplemental Terms of Use for Microsoft Azure Previews](https://azure.microsoft.com/support/legal/preview-supplemental-terms/).
 
-To enhance security, you can limit what your users can access when they use an external account to sign in from your networks or devices. The *tenant restrictions* settings, included with [cross-tenant access settings](cross-tenant-access-overview), let you create a policy to control access to external apps.
+To enhance security, you can limit what your users can access when they use an external account to sign in from your networks or devices. The *tenant restrictions* settings, included with [cross-tenant access settings](cross-tenant-access-overview.md), let you create a policy to control access to external apps.
 
 For example, suppose a user in your organization created a separate account in an unknown tenant, or an external organization gave your user an account that lets them sign in to their organization. You can use tenant restrictions to prevent the user from using some or all external apps while they're signed in with the external account on your network or devices.
 
 The following diagram shows the steps that an example organization takes to prevent user access by using tenant restrictions v2.
 
-![Diagram that illustrates tenant restrictions v2.](media/tenant-restrictions-v2/authentication-flow.png)
+![Diagram that illustrates tenant restrictions v2.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/authentication-flow.png)
 
 | Step | Description |
 | --- | --- |
@@ -63,19 +63,19 @@ Tenant restrictions v2 provides options for both of these protection types:
 - *Authentication plane protection* refers to using a tenant restrictions v2 policy to block sign-ins that use external identities. For example, you can prevent a malicious insider from leaking data over external email by preventing the attacker from signing in to their malicious tenant. Authentication plane protection in tenant restrictions v2 is generally available.
 - *Data plane protection* refers to preventing attacks that bypass authentication. For example, an attacker might try to allow access to a malicious tenant's apps by anonymously joining a Teams meeting or anonymously accessing SharePoint files. Or the attacker might copy an access token from a device in a malicious tenant and import it to your organizational device. Data plane protection in tenant restrictions v2 forces the user to authenticate for attempts to access a resource. Data plane protection blocks access if authentication fails.
 
-[Tenant restrictions v1](../identity/enterprise-apps/tenant-restrictions) provides authentication plane protection through a tenant allowlist configured on your corporate proxy. Tenant restrictions v2 gives you options for granular authentication and data plane protection, with or without a corporate proxy. If you're using a corporate proxy for header injection, options include only authentication plane protection.
+[Tenant restrictions v1](../identity/enterprise-apps/tenant-restrictions.md) provides authentication plane protection through a tenant allowlist configured on your corporate proxy. Tenant restrictions v2 gives you options for granular authentication and data plane protection, with or without a corporate proxy. If you're using a corporate proxy for header injection, options include only authentication plane protection.
 
 ## Tenant restrictions v2 overview
 
-In your organization's [cross-tenant access settings](cross-tenant-access-overview), you can configure a tenant restrictions v2 policy. After you create the policy, there are three ways to apply the policy in your organization:
+In your organization's [cross-tenant access settings](cross-tenant-access-overview.md), you can configure a tenant restrictions v2 policy. After you create the policy, there are three ways to apply the policy in your organization:
 
-- **Universal tenant restrictions**. This option provides authentication plane protection without a corporate proxy. [Universal tenant restrictions](/en-us/entra/global-secure-access/how-to-universal-tenant-restrictions) use Global Secure Access to tag all traffic no matter the operating system, browser, or device form factor. This option allows support for both client and remote network connectivity.
+- **Universal tenant restrictions**. This option provides authentication plane protection without a corporate proxy. [Universal tenant restrictions](../global-secure-access/how-to-universal-tenant-restrictions.md) use Global Secure Access to tag all traffic no matter the operating system, browser, or device form factor. This option allows support for both client and remote network connectivity.
 - **Authentication plane**. You can deploy a corporate proxy in your organization and configure the proxy to set tenant restrictions v2 signals on all traffic to Microsoft Entra ID and Microsoft accounts.
 - **Windows**. For your corporate-owned Windows devices, you can enforce both authentication plane and data plane protection by enforcing tenant restrictions directly on devices. Tenant restrictions are enforced upon resource access to provide data path coverage and protection against token infiltration. A corporate proxy isn't required for policy enforcement. Devices can be Microsoft Entra ID managed, or they can be domain joined and managed via Group Policy.
 
 Note
 
-This article describes how to configure tenant restrictions v2 by using the Microsoft Entra admin center. You can also use the [Microsoft Graph API for cross-tenant access settings](/en-us/graph/api/resources/crosstenantaccesspolicy-overview?view=graph-rest-beta&amp;preserve-view=true) to create these same tenant restrictions policies.
+This article describes how to configure tenant restrictions v2 by using the Microsoft Entra admin center. You can also use the [Microsoft Graph API for cross-tenant access settings](https://learn.microsoft.com/en-us/graph/api/resources/crosstenantaccesspolicy-overview?view=graph-rest-beta&preserve-view=true) to create these same tenant restrictions policies.
 
 ### Supported scenarios
 
@@ -126,7 +126,7 @@ When you enable tenant restrictions v2 on a proxy, you can enforce tenant restri
 
 ### Step 1: Configure an allowed list of partner tenants
 
-Tenant restrictions v1 lets you create an allowlist of tenant IDs and/or Microsoft sign-in endpoints to ensure that users access external tenants that your organization authorizes. Tenant restrictions v1 achieved the allowlist by adding the `Restrict-Access-To-Tenants: <allowed-tenant-list>` header on the proxy. For example: `Restrict-Access-To-Tenants: "contoso.com, fabrikam.com, northwindtraders.com"`. [Learn more about tenant restrictions v1](../identity/enterprise-apps/tenant-restrictions).
+Tenant restrictions v1 lets you create an allowlist of tenant IDs and/or Microsoft sign-in endpoints to ensure that users access external tenants that your organization authorizes. Tenant restrictions v1 achieved the allowlist by adding the `Restrict-Access-To-Tenants: <allowed-tenant-list>` header on the proxy. For example: `Restrict-Access-To-Tenants: "contoso.com, fabrikam.com, northwindtraders.com"`. [Learn more about tenant restrictions v1](../identity/enterprise-apps/tenant-restrictions.md).
 
 With tenant restrictions v2, the configuration is moved to the server-side cloud policy. There's no need for the tenant restrictions v1 header, so remove this header from your corporate proxy. For each tenant in the `allowed-tenant-list` header, create a partner tenant policy. Follow these guidelines:
 
@@ -190,27 +190,27 @@ Settings for tenant restrictions v2 are located in the Microsoft Entra admin cen
 
 To configure default tenant restrictions:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **Cross-tenant access settings**.
 3. Select the **Default settings** tab.
 
-    ![Screenshot that shows the tenant restrictions section on the tab for default settings.](media/tenant-restrictions-v2/tenant-restrictions-default-section.png)
+    ![Screenshot that shows the tenant restrictions section on the tab for default settings.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/tenant-restrictions-default-section.png)
 4. Scroll to the **Tenant restrictions** section.
 5. Select the **Edit tenant restrictions defaults** link.
 
-    ![Screenshot that shows the link for editing default settings for tenant restrictions.](media/tenant-restrictions-v2/tenant-restrictions-default-section-edit.png)
+    ![Screenshot that shows the link for editing default settings for tenant restrictions.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/tenant-restrictions-default-section-edit.png)
 6. If a default policy doesn't exist yet in the tenant, a **Create policy** link appears next to **Policy ID**. Select this link.
 
-    ![Screenshot that shows the link for creating a policy.](media/tenant-restrictions-v2/create-tenant-restrictions-policy.png)
+    ![Screenshot that shows the link for creating a policy.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/create-tenant-restrictions-policy.png)
 7. The **Tenant restrictions** pane displays both your **Tenant ID** value and your **Policy ID** value for tenant restrictions. Use the copy icons to copy both of these values. You'll use them later when you configure Windows clients to enable tenant restrictions.
 
-    ![Screenshot that shows the tenant ID and policy ID for tenant restrictions.](media/tenant-restrictions-v2/tenant-policy-id.png)
+    ![Screenshot that shows the tenant ID and policy ID for tenant restrictions.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/tenant-policy-id.png)
 8. Select the **External users and groups** tab. Under **Access status**, choose one of the following options:
 
     - **Allow access**: Allows all users who are signed in with external accounts to access external apps (specified on the **External applications** tab).
     - **Block access**: Blocks all users who are signed in with external accounts from accessing external apps (specified on the **External applications** tab).
 
-    ![Screenshot that shows settings for access status on the tab for external users and groups.](media/tenant-restrictions-v2/tenant-restrictions-default-external-users-block.png)
+    ![Screenshot that shows settings for access status on the tab for external users and groups.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/tenant-restrictions-default-external-users-block.png)
 
     Note
 
@@ -220,22 +220,22 @@ To configure default tenant restrictions:
     - **Allow access**: Allows all users who are signed in with external accounts to access the apps specified in the **Applies to** section.
     - **Block access**: Blocks all users who are signed in with external accounts from accessing the apps specified in the **Applies to** section.
 
-    ![Screenshot that shows options for access status on the tab for external applications.](media/tenant-restrictions-v2/tenant-restrictions-default-applications.png)
+    ![Screenshot that shows options for access status on the tab for external applications.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/tenant-restrictions-default-applications.png)
 10. Under **Applies to**, select one of the following options:
 
     - **All external applications**: Applies the action that you chose under **Access status** to all external applications. If you block access to all external applications, you also need to block access for all of your users and groups (on the **External users and groups** tab).
     - **Select external applications**: Lets you choose the external applications that you want the action under **Access status** to apply to.
 
-        To select applications, choose **Add Microsoft applications** or **Add other applications**. Then search by the application name or the application ID (either the *client app ID* or the *resource app ID*), and select the app. ([See a list of IDs for commonly used Microsoft applications.](/en-us/troubleshoot/azure/active-directory/verify-first-party-apps-sign-in)) If you want to add more apps, use the **Add** button. When you finish, select **Submit**.
+        To select applications, choose **Add Microsoft applications** or **Add other applications**. Then search by the application name or the application ID (either the *client app ID* or the *resource app ID*), and select the app. ([See a list of IDs for commonly used Microsoft applications.](https://learn.microsoft.com/en-us/troubleshoot/azure/active-directory/verify-first-party-apps-sign-in)) If you want to add more apps, use the **Add** button. When you finish, select **Submit**.
 
-    ![Screenshot that shows the tab for external applications.](media/tenant-restrictions-v2/tenant-restrictions-default-applications-applies-to.png)
+    ![Screenshot that shows the tab for external applications.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/tenant-restrictions-default-applications-applies-to.png)
 11. Select **Save**.
 
 ### Step 2: Configure tenant restrictions v2 for specific partners
 
 Suppose you use tenant restrictions to block access by default, but you want to allow users to access certain applications by using their own external accounts. For example, you want users to be able to access Microsoft Learn with their own Microsoft accounts. The instructions in this section describe how to add organization-specific settings that take precedence over the default settings.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) or a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) or a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **Cross-tenant access settings**.
 3. Select **Organizational settings**.
 
@@ -251,14 +251,14 @@ Suppose you use tenant restrictions to block access by default, but you want to 
     9188040d-6c67-4c5b-b112-36a304b66dad
     ```
 
-    ![Screenshot that shows adding an organization.](media/tenant-restrictions-v2/add-organization-microsoft-accounts.png)
+    ![Screenshot that shows adding an organization.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/add-organization-microsoft-accounts.png)
 6. Select the organization in the search results, and then select **Add**.
 7. Modify the settings. Find the organization in the **Organizational settings** list, and then scroll horizontally to see the **Tenant restrictions** column. At this point, all tenant restrictions settings for this organization are inherited from your default settings. To change the settings for this organization, select the **Inherited from default** link.
 
-    ![Screenshot that shows an organization added with default settings.](media/tenant-restrictions-v2/tenant-restrictions-edit-link.png)
+    ![Screenshot that shows an organization added with default settings.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/tenant-restrictions-edit-link.png)
 8. The **Tenant restrictions** pane for the organization appears. Copy the values for **Tenant ID** and **Policy ID**. You'll use them later when you configure Windows clients to enable tenant restrictions.
 
-    ![Screenshot that shows a tenant ID and policy ID.](media/tenant-restrictions-v2/org-tenant-policy-id.png)
+    ![Screenshot that shows a tenant ID and policy ID.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/org-tenant-policy-id.png)
 9. Select **Customize settings**, and then select the **External users and groups** tab. Under **Access status**, choose an option:
 
     - **Allow access**: Allows users and groups specified under **Applies to** who are signed in with external accounts to access external apps (specified on the **External applications** tab).
@@ -266,10 +266,10 @@ Suppose you use tenant restrictions to block access by default, but you want to 
 
     For the Microsoft accounts example in this article, we select **Allow access**.
 
-    ![Screenshot that shows selecting the option to allow access for external users.](media/tenant-restrictions-v2/tenant-restrictions-external-users-organizational.png)
+    ![Screenshot that shows selecting the option to allow access for external users.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/tenant-restrictions-external-users-organizational.png)
 10. Under **Applies to**, select **All &lt;organization&gt; users and groups**.
 
-    ![Screenshot that shows selecting external users and groups.](media/tenant-restrictions-v2/tenant-restrictions-external-users-organizational-applies-to.png)
+    ![Screenshot that shows selecting external users and groups.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/tenant-restrictions-external-users-organizational-applies-to.png)
 
     Note
 
@@ -286,7 +286,7 @@ Suppose you use tenant restrictions to block access by default, but you want to 
 
     For the Microsoft accounts example in this article, we select **Allow access**.
 
-    ![Screenshot that shows selections for access status.](media/tenant-restrictions-v2/tenant-restrictions-edit-applications-access-status.png)
+    ![Screenshot that shows selections for access status.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/tenant-restrictions-edit-applications-access-status.png)
 12. Under **Applies to**, select one of the following options:
 
     - **All external applications**: Applies the action that you chose under **Access status** to all external applications.
@@ -298,19 +298,19 @@ Suppose you use tenant restrictions to block access by default, but you want to 
 
     If you block access to all external applications, you also need to block access for all of your users and groups (on the **External users and groups** tab).
 
-    ![Screenshot that shows selecting options for applying restrictions to external applications.](media/tenant-restrictions-v2/tenant-restrictions-edit-applications-applies-to.png)
+    ![Screenshot that shows selecting options for applying restrictions to external applications.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/tenant-restrictions-edit-applications-applies-to.png)
 13. If you chose **Select external applications**, take the following steps:
 
     1. Select **Add Microsoft applications** or **Add other applications**. For the Microsoft Learn example in this article, we choose **Add other applications**.
-    2. In the search box, enter the application name or the application ID (either the *client app ID* or the *resource app ID*). ([See a list of IDs for commonly used Microsoft applications.](/en-us/troubleshoot/azure/active-directory/verify-first-party-apps-sign-in)) For the Microsoft Learn example in this article, we enter the application ID `18fbca16-2224-45f6-85b0-f7bf2b39b3f3`.
+    2. In the search box, enter the application name or the application ID (either the *client app ID* or the *resource app ID*). ([See a list of IDs for commonly used Microsoft applications.](https://learn.microsoft.com/en-us/troubleshoot/azure/active-directory/verify-first-party-apps-sign-in)) For the Microsoft Learn example in this article, we enter the application ID `18fbca16-2224-45f6-85b0-f7bf2b39b3f3`.
     3. Select the application in the search results, and then select **Add**.
     4. Repeat the preceding steps for each application that you want to add.
     5. When you finish selecting applications, select **Submit**.
 
-    ![Screenshot that shows selecting applications.](media/tenant-restrictions-v2/add-learning-app.png)
+    ![Screenshot that shows selecting applications.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/add-learning-app.png)
 14. The applications that you selected are listed on the **External applications** tab. Select **Save**.
 
-    ![Screenshot that shows a selected application and the Save button.](media/tenant-restrictions-v2/add-app-save.png)
+    ![Screenshot that shows a selected application and the Save button.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/add-app-save.png)
 
 Note
 
@@ -345,7 +345,7 @@ Use this configuration only if you want to allow personal Microsoft account acce
     | Desktop | `0ec893e0-5785-4de6-99da-4ed124e5296c` |
     | Mobile | `d3590ed6-52b3-4102-aeff-aad2292ab01c` |
 
-    ![Screenshot of the Add other external applications pane with the three Microsoft Copilot application IDs entered.](media/tenant-restrictions-v2/copilot-block-personal-accounts.png)
+    ![Screenshot of the Add other external applications pane with the three Microsoft Copilot application IDs entered.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/copilot-block-personal-accounts.png)
 
     Note
 
@@ -372,7 +372,7 @@ There are three options for enforcing tenant restrictions v2 for clients:
 
 ### Option 1: Use universal tenant restrictions v2 as part of Microsoft Entra Global Secure Access
 
-Universal tenant restrictions v2 as part of [Microsoft Entra Global Secure Access](/en-us/entra/global-secure-access/overview-what-is-global-secure-access) provides authentication plane protection for all devices and platforms.
+Universal tenant restrictions v2 as part of [Microsoft Entra Global Secure Access](../global-secure-access/overview-what-is-global-secure-access.md) provides authentication plane protection for all devices and platforms.
 
 ### Option 2: Set up tenant restrictions v2 on your corporate proxy
 
@@ -412,7 +412,7 @@ If you previously set up tenant restrictions, you need to stop sending `restrict
 
 Important
 
-Tenant restrictions v1 and v2 on the proxy require decryption of requests to sign-in URLs such as login.microsoftonline.com. Microsoft supports the decryption of traffic for those sign-in domains for the purpose of header insertion for tenant restrictions. This decryption is a valid exception to the policies at [Use third-party network devices or solutions with Microsoft 365](/en-us/microsoft-365/troubleshoot/miscellaneous/office-365-third-party-network-devices).
+Tenant restrictions v1 and v2 on the proxy require decryption of requests to sign-in URLs such as login.microsoftonline.com. Microsoft supports the decryption of traffic for those sign-in domains for the purpose of header insertion for tenant restrictions. This decryption is a valid exception to the policies at [Use third-party network devices or solutions with Microsoft 365](https://learn.microsoft.com/en-us/microsoft-365/troubleshoot/miscellaneous/office-365-third-party-network-devices).
 
 TLS inspection and header injection can interfere with authentication flows that use client certificates. Test your proxy configuration to verify that tenant restrictions v2 is enforced and that authentication flows like device authentication and certificate-based authentication still work.
 
@@ -420,12 +420,12 @@ TLS inspection and header injection can interfere with authentication flows that
 
 For non-Windows platforms, you can break and inspect traffic to add the tenant restrictions v2 parameters into the header via proxy. However, some platforms don't support break and inspect, so tenant restrictions v2 doesn't work. For these platforms, the following features of Microsoft Entra ID can provide protection:
 
-- [Conditional Access: Allow use of only managed or compliant devices](/en-us/mem/intune/protect/conditional-access-intune-common-ways-use#device-based-conditional-access)
-- [Conditional Access: Manage access for guest or external users](/en-us/microsoft-365/security/office-365-security/identity-access-policies-guest-access)
-- [B2B collaboration: Restrict outbound rules by cross-tenant access for the same tenants listed in the parameter Restrict-Access-To-Tenants](cross-tenant-access-settings-b2b-collaboration)
-- [B2B collaboration: Restrict invitations to B2B users to the same domains listed in the Restrict-Access-To-Tenants parameter](allow-deny-list)
-- [Application management: Restrict how users consent to applications](../identity/enterprise-apps/configure-user-consent)
-- [Intune: Apply an app policy through Intune to restrict usage of managed apps to only the UPN of the account that enrolled the device](/en-us/mem/intune/apps/app-configuration-policies-use-android) (under **Allow only configured organization accounts in apps**)
+- [Conditional Access: Allow use of only managed or compliant devices](https://learn.microsoft.com/en-us/mem/intune/protect/conditional-access-intune-common-ways-use#device-based-conditional-access)
+- [Conditional Access: Manage access for guest or external users](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/identity-access-policies-guest-access)
+- [B2B collaboration: Restrict outbound rules by cross-tenant access for the same tenants listed in the parameter Restrict-Access-To-Tenants](cross-tenant-access-settings-b2b-collaboration.md)
+- [B2B collaboration: Restrict invitations to B2B users to the same domains listed in the Restrict-Access-To-Tenants parameter](allow-deny-list.md)
+- [Application management: Restrict how users consent to applications](../identity/enterprise-apps/configure-user-consent.md)
+- [Intune: Apply an app policy through Intune to restrict usage of managed apps to only the UPN of the account that enrolled the device](https://learn.microsoft.com/en-us/mem/intune/apps/app-configuration-policies-use-android) (under **Allow only configured organization accounts in apps**)
 
 Although these alternatives provide protection, you can cover certain scenarios only through tenant restrictions. Examples include the use of a browser to access Microsoft 365 services through the web instead of the dedicated app.
 
@@ -437,7 +437,7 @@ When you enable tenant restrictions on a Windows device, corporate proxies aren'
 
 Important
 
-Tenant restrictions v2 on Windows is a partial solution that helps protect the authentication and data planes for some scenarios. It works on managed Windows devices and doesn't protect the .NET stack, Chrome, or Firefox. This is the method for enforcing data plane protection for Microsoft 365 resources, such as SharePoint Online and Exchange Online. Universal tenant restrictions in [Microsoft Entra Global Secure Access](/en-us/entra/global-secure-access/overview-what-is-global-secure-access) provide authentication plane protection on all platforms and data plane protection for Microsoft Graph only.
+Tenant restrictions v2 on Windows is a partial solution that helps protect the authentication and data planes for some scenarios. It works on managed Windows devices and doesn't protect the .NET stack, Chrome, or Firefox. This is the method for enforcing data plane protection for Microsoft 365 resources, such as SharePoint Online and Exchange Online. Universal tenant restrictions in [Microsoft Entra Global Secure Access](../global-secure-access/overview-what-is-global-secure-access.md) provide authentication plane protection on all platforms and data plane protection for Microsoft Graph only.
 
 #### Use Group Policy to deploy tenant restrictions
 
@@ -462,7 +462,7 @@ The device must be running Windows 10 or Windows 11 with the latest updates.
     - **Microsoft Entra Directory ID**: Enter the **Tenant ID** value that you recorded earlier by signing in to the [Microsoft Entra admin center](https://entra.microsoft.com) and browsing to **Entra ID** &gt; **Overview** &gt; **Properties**.
     - **Policy GUID**: The ID for your cross-tenant access policy. It's the **Policy ID** value that you recorded earlier.
 
-        ![Screenshot of Cloud Policy Details for Windows.](media/tenant-restrictions-v2/windows-cloud-policy-details.png)
+        ![Screenshot of Cloud Policy Details for Windows.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/windows-cloud-policy-details.png)
 5. Select **OK**.
 
 #### View tenant restrictions v2 events
@@ -489,7 +489,7 @@ You can use App Control for Business in two ways to help protect against unenlig
 
 For both options, you must first create an App Control for Business policy. Then, optionally, convert it to an app ID tagging policy. Finally, apply it to your devices after testing it on a test machine.
 
-For more information, see [Creating your App Control AppId tagging policies](/en-us/windows/security/application-security/application-control/app-control-for-business/appidtagging/design-create-appid-tagging-policies).
+For more information, see [Creating your App Control AppId tagging policies](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appidtagging/design-create-appid-tagging-policies).
 
 Note
 
@@ -497,9 +497,9 @@ The following steps require an up-to-date Windows device for access to the lates
 
 #### Step 1: Use the App Control Policy Wizard to create a policy
 
-1. Install the [App Control Policy Wizard](/en-us/windows/security/application-security/application-control/app-control-for-business/design/appcontrol-wizard).
+1. Install the [App Control Policy Wizard](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/appcontrol-wizard).
 2. Select **Create a policy** and choose your policy format. The default is **Multiple policy, base policy**.
-3. Choose your base template (recommended: **Default Windows** or **Allow Microsoft**). For detailed steps, see [Template base policies](/en-us/windows/security/application-security/application-control/app-control-for-business/design/appcontrol-wizard-create-base-policy#template-base-policies).
+3. Choose your base template (recommended: **Default Windows** or **Allow Microsoft**). For detailed steps, see [Template base policies](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/appcontrol-wizard-create-base-policy#template-base-policies).
 4. When you convert the policy into an app ID tagging policy, the wizard assumes that policy rules are set. You can set them here, but it's not required. These policy rules include **Advanced Boot Options Menu**, **Disable Script Enforcement**, **Enforce Store Applications**, **Audit Mode**, and **User Mode Code Integrity**.
 5. Choose the save location of your policy XML and create your policy.
 
@@ -538,7 +538,7 @@ For example, if you add PowerShell to your Customer Identification Program (CIP)
 3. Right-click **Cloud Policy Details** on the right pane, and then select **Edit**.
 4. Select the **Enable firewall protection of Microsoft endpoints** checkbox, and then select **OK**.
 
-    ![Screenshot that shows the option to enable a firewall policy.](media/tenant-restrictions-v2/cloud-policy-block.png)
+    ![Screenshot that shows the option to enable a firewall policy.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/cloud-policy-block.png)
 5. Refresh Group Policy on your device by running `gpudate`:
 
     ```powershell
@@ -550,7 +550,7 @@ For example, if you add PowerShell to your Customer Identification Program (CIP)
 
 After you enable the firewall and the App Control for Business setting, try signing in by using a Chrome browser and access office.com. Sign-in should fail with the following message.
 
-![Screenshot of a message that says internet access is blocked.](media/tenant-restrictions-v2/end-user-access-blocked.png)
+![Screenshot of a message that says internet access is blocked.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/end-user-access-blocked.png)
 
 ## Tenant restrictions and data plane support (preview)
 
@@ -567,7 +567,7 @@ When tenant restrictions v2 is enforced, it automatically blocks all anonymous o
 
 ## Tenant restrictions and Microsoft Teams (preview)
 
-Teams, by default, has open federation. It doesn't block anyone from joining a meeting that an external tenant hosts. For greater control over access to Teams meetings, you can use [federation controls](/en-us/microsoftteams/trusted-organizations-external-meetings-chat) in Teams to allow or block specific tenants. You can also use these federation controls along with tenant restrictions v2 to block anonymous access to Teams meetings.
+Teams, by default, has open federation. It doesn't block anyone from joining a meeting that an external tenant hosts. For greater control over access to Teams meetings, you can use [federation controls](https://learn.microsoft.com/en-us/microsoftteams/trusted-organizations-external-meetings-chat) in Teams to allow or block specific tenants. You can also use these federation controls along with tenant restrictions v2 to block anonymous access to Teams meetings.
 
 To enforce tenant restrictions for Teams, you need to configure tenant restrictions v2 in your Microsoft Entra cross-tenant access settings. You also need to set up federation controls in the Teams admin portal and restart Teams. Tenant restrictions v2 implemented on the corporate proxy doesn't block anonymous access to Teams meetings, SharePoint files, and other resources that don't require authentication.
 
@@ -645,19 +645,19 @@ Tenant restrictions v2 blocks access from a service principal. You can enable cl
 
 The Microsoft Enterprise SSO plug-in for Apple devices provides single sign-on (SSO) for Microsoft Entra accounts on macOS, iOS, and iPadOS across all applications that support Apple's Enterprise SSO feature. To use the Microsoft Enterprise SSO plug-in for Apple devices, you need to exclude certain URLs from network proxies, interception, and other enterprise systems.
 
-If your organization uses Apple OS versions released after 2022, there's no need to exclude Microsoft sign-in URLs from TLS inspection. If you're using the tenant restrictions feature, you can do TLS inspection on Microsoft sign-in URLs and add the necessary headers on the request. For more information, see [Microsoft Enterprise SSO plug-in for Apple devices](/en-us/entra/identity-platform/apple-sso-plugin#requirements).
+If your organization uses Apple OS versions released after 2022, there's no need to exclude Microsoft sign-in URLs from TLS inspection. If you're using the tenant restrictions feature, you can do TLS inspection on Microsoft sign-in URLs and add the necessary headers on the request. For more information, see [Microsoft Enterprise SSO plug-in for Apple devices](../identity-platform/apple-sso-plugin.md#requirements).
 
-You can [validate the networking configuration on a macOS device](/en-us/entra/identity/devices/troubleshoot-mac-sso-extension-plugin?tabs=flowchart-ios#validate-networking-configuration-on-macos-device) to make sure that SSO configuration isn't broken due to TLS inspection.
+You can [validate the networking configuration on a macOS device](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-mac-sso-extension-plugin?tabs=flowchart-ios#validate-networking-configuration-on-macos-device) to make sure that SSO configuration isn't broken due to TLS inspection.
 
 ## Sign-in logs
 
 Microsoft Entra sign-in logs let you view details about sign-ins with a tenant restrictions v2 policy in place. When a B2B user signs in to a resource tenant to collaborate, a sign-in log is generated in both the home tenant and the resource tenant. These logs include information such as the application being used, email addresses, tenant name, and tenant ID for both the home tenant and the resource tenant. The following example shows a successful sign-in.
 
-[![Screenshot that shows activity details for a successful sign-in.](media/tenant-restrictions-v2/sign-in-details-success.png)](media/tenant-restrictions-v2/sign-in-details-success-large.png#lightbox)
+[![Screenshot that shows activity details for a successful sign-in.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/sign-in-details-success.png)](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/sign-in-details-success-large.png#lightbox)
 
 If sign-in fails, the activity details give information about the reason for the failure.
 
-[![Screenshot that shows activity details for a failed sign-in.](media/tenant-restrictions-v2/sign-in-details-failure.png)](media/tenant-restrictions-v2/sign-in-details-failure-large.png#lightbox)
+[![Screenshot that shows activity details for a failed sign-in.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/sign-in-details-failure.png)](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/sign-in-details-failure-large.png#lightbox)
 
 If a service principal sign-in is blocked by tenant restrictions v2, the sign-in log will only appear in the tenant that received the sign-in request. No sign-in log will be generated in the tenant where the tenant restrictions v2 policy is configured.
 
@@ -665,11 +665,11 @@ If a service principal sign-in is blocked by tenant restrictions v2, the sign-in
 
 Audit logs provide records of system and user activities, including activities that guest users initiated. You can view audit logs for the tenant under **Monitoring**, or you can view audit logs for a specific user by going to the user's profile.
 
-![Screenshot that shows the page for audit logs.](media/tenant-restrictions-v2/audit-logs.png)
+![Screenshot that shows the page for audit logs.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/audit-logs.png)
 
 To get more details about the event, select the event in the log.
 
-![Screenshot that shows audit log details.](media/tenant-restrictions-v2/audit-log-details.png)
+![Screenshot that shows audit log details.](https://learn.microsoft.com/en-us/entra/external-id/media/tenant-restrictions-v2/audit-log-details.png)
 
 You can also export these logs from Microsoft Entra ID and use the reporting tool of your choice to get customized reports.
 
@@ -734,6 +734,6 @@ Use Microsoft Graph to get policy information.
 
 - Tenant restrictions v2 is supported on all clouds.
 - TRv2 does not enforce restrictions on cross-cloud requests at the authentication plane, so access is permitted during authentication. However, TRv2 does block cross-cloud requests at the data plane. As a result, when using Windows Group Policy (GPO), users will be unable to access TRv2-enlightened resources across cloud boundaries.
-- Application-specific blocking of personal Microsoft account sign-ins, such as to Microsoft Copilot, is supported only for tenants in Entra public cloud (Worldwide and Office 365 GCC). Tenants in other clouds can't use tenant restrictions v2 policies to block these cross-cloud sign-ins to Microsoft accounts. Instead, use [tenant restrictions v1](../identity/enterprise-apps/tenant-restrictions#blocking-consumer-applications) to block personal Microsoft account sign-ins to public cloud applications.
-- Tenant restrictions v2 doesn't work with the [macOS Platform SSO](../identity/devices/troubleshoot-macos-platform-single-sign-on-extension) feature with client signaling via corporate proxy if the corporate proxy uses a certificate trust chain outside Apple system root certificates. This is an Apple limitation in which Platform SSO is not compatible with tenant restrictions when an intermediary network solution injects headers using untrusted certificates. Apple does not support customers adding their own PKI certificates to the Apple system trusted root certificates store. Customers who use tenant restrictions v2 and Platform SSO should use universal tenant restrictions v2 with Global Secure Access client signaling which uses a certificate trusted by Apple systems.
+- Application-specific blocking of personal Microsoft account sign-ins, such as to Microsoft Copilot, is supported only for tenants in Entra public cloud (Worldwide and Office 365 GCC). Tenants in other clouds can't use tenant restrictions v2 policies to block these cross-cloud sign-ins to Microsoft accounts. Instead, use [tenant restrictions v1](../identity/enterprise-apps/tenant-restrictions.md#blocking-consumer-applications) to block personal Microsoft account sign-ins to public cloud applications.
+- Tenant restrictions v2 doesn't work with the [macOS Platform SSO](../identity/devices/troubleshoot-macos-platform-single-sign-on-extension.md) feature with client signaling via corporate proxy if the corporate proxy uses a certificate trust chain outside Apple system root certificates. This is an Apple limitation in which Platform SSO is not compatible with tenant restrictions when an intermediary network solution injects headers using untrusted certificates. Apple does not support customers adding their own PKI certificates to the Apple system trusted root certificates store. Customers who use tenant restrictions v2 and Platform SSO should use universal tenant restrictions v2 with Global Secure Access client signaling which uses a certificate trusted by Apple systems.
 - When TRv2 is enabled, accessing the Microsoft Entra admin center might result in an "Access denied" error. To resolve this issue, append the following feature flags to the Microsoft Entra admin center URL: `?feature.msaljs=true&exp.msaljsexp=true`. If you're accessing the admin center for a partner tenant (e.g., Fabrikam) and encounter the error at `https://entra.microsoft.com/`, update the URL as follows: `https://entra.microsoft.com/?feature.msaljs=true&exp.msaljsexp=true#home`. This will enable the necessary flags and restore access.

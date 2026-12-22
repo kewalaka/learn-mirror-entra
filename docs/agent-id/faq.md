@@ -45,9 +45,9 @@ Microsoft Graph APIs that support relationships involving agent identities such 
 
 ### What happens to an agent's user account when an agent identity or blueprint is deleted?
 
-Deleting a blueprint or its blueprint principal starts asynchronous cascade cleanup of child agent identities and their dedicated user accounts. These are soft deletions with a 30-day recovery window. See [Agent identity deletion](concept-agent-identity-deletion) and [Delete and restore agent identity objects](howto-delete-agent-identity).
+Deleting a blueprint or its blueprint principal starts asynchronous cascade cleanup of child agent identities and their dedicated user accounts. These are soft deletions with a 30-day recovery window. See [Agent identity deletion](concept-agent-identity-deletion.md) and [Delete and restore agent identity objects](howto-delete-agent-identity.md).
 
-Don't assume that deleting one child agent identity has the same cascade behavior as deleting its parent blueprint. Check its paired user account separately. If an account remains and is no longer needed, follow the [agent-user deletion procedure](create-delete-agent-user-account).
+Don't assume that deleting one child agent identity has the same cascade behavior as deleting its parent blueprint. Check its paired user account separately. If an account remains and is no longer needed, follow the [agent-user deletion procedure](create-delete-agent-user-account.md).
 
 ### Why do sequential Microsoft Graph API requests sometimes fail when creating agent identity objects?
 
@@ -65,7 +65,7 @@ The following limits apply to agent identity blueprints:
 
 - Non-Microsoft management platforms using app-only permissions are limited to 250 agent identities per blueprint. Delegated calls and Microsoft-owned platforms (Foundry, Copilot Studio) aren't subject to this cap.
 - Non-admin users are subject to the preexisting 250-owned-objects limit in Microsoft Entra ID, which applies across all Microsoft Entra resource types.
-- By default, blueprints can take up no more than 80% of the tenant's overall resource quota. For more information, see the **Resources** row in [Microsoft Entra service limits and restrictions](../identity/users/directory-service-limits-restrictions).
+- By default, blueprints can take up no more than 80% of the tenant's overall resource quota. For more information, see the **Resources** row in [Microsoft Entra service limits and restrictions](../identity/users/directory-service-limits-restrictions.md).
 
 ### How do I know when an admin approves my agent identity blueprint in their tenant?
 
@@ -111,7 +111,7 @@ Agent identities can't sign in to Microsoft Entra ID sign-in pages, which means 
 
 ### Does the admin consent workflow work for Microsoft Entra Agent ID permission requests?
 
-The Microsoft Entra ID [admin consent workflow](/en-us/entra/identity/enterprise-apps/configure-admin-consent-workflow) doesn't work correctly for permissions requested by agent identities. Users should contact their Microsoft Entra tenant admin to request that permissions be granted directly to the agent identity.
+The Microsoft Entra ID [admin consent workflow](../identity/enterprise-apps/configure-admin-consent-workflow.md) doesn't work correctly for permissions requested by agent identities. Users should contact their Microsoft Entra tenant admin to request that permissions be granted directly to the agent identity.
 
 ### What should I do if a user consent is blocked by risk-based step-up?
 
@@ -149,12 +149,12 @@ Join with Microsoft Entra sign-in logs to determine the entity type.
 
 The SDK you use depends on your scenario:
 
-Start with [Choose an integration path](choose-agent-integration-path) for your platform, language, and hosting model. You don't need a fleet or a dedicated agent-user account just to call an API.
+Start with [Choose an integration path](choose-agent-integration-path.md) for your platform, language, and hosting model. You don't need a fleet or a dedicated agent-user account just to call an API.
 
-For a cloud ASP.NET Core agent, use the standard Microsoft.Identity.Web APIs in the [cloud tutorials](call-api-custom). For a hosting platform with a fleet, use Microsoft.Identity.Web.AgentIdentities and explicit child-identity selection in the [fleet tutorials](plan-agent-fleet). For a local public client, use [MSAL](authenticate-local-agent) without a client credential.
+For a cloud ASP.NET Core agent, use the standard Microsoft.Identity.Web APIs in the [cloud tutorials](call-api-custom.md). For a hosting platform with a fleet, use Microsoft.Identity.Web.AgentIdentities and explicit child-identity selection in the [fleet tutorials](plan-agent-fleet.md). For a local public client, use [MSAL](authenticate-local-agent.md) without a client credential.
 
-The Microsoft Entra ID Auth SDK (sidecar) provides Microsoft Entra authentication and token-management capabilities as a containerized web service that runs alongside your application. Use it when your agent runs in a containerized environment (such as Kubernetes, Docker, or Azure container services), or when the agent isn't built in .NET and you want a language-agnostic HTTP interface. For .NET applications, Microsoft.Identity.Web provides the equivalent in-process integration. For more information, see [Microsoft Entra ID Auth SDK (sidecar)](/en-us/entra/msidweb/agent-id-sdk/overview).
+The Microsoft Entra ID Auth SDK (sidecar) provides Microsoft Entra authentication and token-management capabilities as a containerized web service that runs alongside your application. Use it when your agent runs in a containerized environment (such as Kubernetes, Docker, or Azure container services), or when the agent isn't built in .NET and you want a language-agnostic HTTP interface. For .NET applications, Microsoft.Identity.Web provides the equivalent in-process integration. For more information, see [Microsoft Entra ID Auth SDK (sidecar)](https://learn.microsoft.com/en-us/entra/msidweb/agent-id-sdk/overview).
 
-Microsoft Graph APIs provide agent identity management when the other options don't fit your scenario. For more information, see [Microsoft Graph API for agent identity blueprints](/en-us/graph/api/resources/agentidentityblueprint).
+Microsoft Graph APIs provide agent identity management when the other options don't fit your scenario. For more information, see [Microsoft Graph API for agent identity blueprints](https://learn.microsoft.com/en-us/graph/api/resources/agentidentityblueprint).
 
-For agents that need Microsoft 365 channels and services, see the [Microsoft Agent 365 developer documentation](/en-us/microsoft-agent-365/developer/). Its provisioning and runtime integration are separate from the Auth SDK sidecar.
+For agents that need Microsoft 365 channels and services, see the [Microsoft Agent 365 developer documentation](https://learn.microsoft.com/en-us/microsoft-agent-365/developer/). Its provisioning and runtime integration are separate from the Auth SDK sidecar.

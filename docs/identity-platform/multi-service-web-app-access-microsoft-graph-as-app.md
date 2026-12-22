@@ -36,9 +36,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Learn how to access Microsoft Graph from a web app running on Azure App Service.
 
-![Diagram that shows accessing Microsoft Graph.](media/multi-service-web-app-access-microsoft-graph/web-app-access-graph.svg)
+![Diagram that shows accessing Microsoft Graph.](https://learn.microsoft.com/en-us/entra/identity-platform/media/multi-service-web-app-access-microsoft-graph/web-app-access-graph.svg)
 
-You want to call Microsoft Graph for the web app. A safe way to give your web app access to data is to use a [system-assigned managed identity](../identity/managed-identities-azure-resources/overview). A managed identity from Microsoft Entra ID allows App Service to access resources through role-based access control (RBAC), without requiring app credentials. After assigning a managed identity to your web app, Azure takes care of the creation and distribution of a certificate. You don't have to worry about managing secrets or app credentials.
+You want to call Microsoft Graph for the web app. A safe way to give your web app access to data is to use a [system-assigned managed identity](../identity/managed-identities-azure-resources/overview.md). A managed identity from Microsoft Entra ID allows App Service to access resources through role-based access control (RBAC), without requiring app credentials. After assigning a managed identity to your web app, Azure takes care of the creation and distribution of a certificate. You don't have to worry about managing secrets or app credentials.
 
 In this tutorial, you:
 
@@ -46,11 +46,11 @@ In this tutorial, you:
 - Add Microsoft Graph API permissions to a managed identity.
 - Call Microsoft Graph from a web app by using managed identities.
 
-If you don't have an [Azure subscription](/en-us/azure/guides/developer/azure-developer-guide#understanding-accounts-subscriptions-and-billing), create an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
+If you don't have an [Azure subscription](https://learn.microsoft.com/en-us/azure/guides/developer/azure-developer-guide#understanding-accounts-subscriptions-and-billing), create an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
 
 ## Prerequisites
 
-- A web application running on Azure App Service that has the [App Service authentication/authorization module enabled](multi-service-web-app-authentication-app-service).
+- A web application running on Azure App Service that has the [App Service authentication/authorization module enabled](multi-service-web-app-authentication-app-service.md).
 
 ## Enable managed identity on app
 
@@ -58,7 +58,7 @@ If you create and publish your web app through Visual Studio, the managed identi
 
 Take note of the **Object ID** value, which you'll need in the next step.
 
-![Screenshot that shows the system-assigned identity.](media/multi-service-web-app-access-microsoft-graph/create-system-assigned-identity.png)
+![Screenshot that shows the system-assigned identity.](https://learn.microsoft.com/en-us/entra/identity-platform/media/multi-service-web-app-access-microsoft-graph/create-system-assigned-identity.png)
 
 ## Grant access to Microsoft Graph
 
@@ -129,16 +129,16 @@ If you're following this tutorial, there are two service principals with the sam
 
 Select the service principal for the managed identity.
 
-![Screenshot that shows the All applications option.](media/multi-service-web-app-access-microsoft-graph/enterprise-apps-all-applications.png)
+![Screenshot that shows the All applications option.](https://learn.microsoft.com/en-us/entra/identity-platform/media/multi-service-web-app-access-microsoft-graph/enterprise-apps-all-applications.png)
 
 In **Overview**, select **Permissions**, and you'll see the added permissions for Microsoft Graph.
 
-![Screenshot that shows the Permissions pane.](media/multi-service-web-app-access-microsoft-graph/enterprise-apps-permissions.png)
+![Screenshot that shows the Permissions pane.](https://learn.microsoft.com/en-us/entra/identity-platform/media/multi-service-web-app-access-microsoft-graph/enterprise-apps-permissions.png)
 
 ## Call Microsoft Graph
 
 # [C#](#tab/programming-language-csharp)
-The [ChainedTokenCredential](/en-us/dotnet/api/azure.identity.chainedtokencredential), [ManagedIdentityCredential](/en-us/dotnet/api/azure.identity.managedidentitycredential), and [EnvironmentCredential](/en-us/dotnet/api/azure.identity.environmentcredential) classes are used to get a token credential for your code to authorize requests to Microsoft Graph. Create an instance of the [ChainedTokenCredential](/en-us/dotnet/api/azure.identity.chainedtokencredential) class, which uses the managed identity in the App Service environment or the development environment variables to fetch tokens and attach them to the service client. The following code example gets the authenticated token credential and uses it to create a service client object, which gets the users in the group.
+The [ChainedTokenCredential](https://learn.microsoft.com/en-us/dotnet/api/azure.identity.chainedtokencredential), [ManagedIdentityCredential](https://learn.microsoft.com/en-us/dotnet/api/azure.identity.managedidentitycredential), and [EnvironmentCredential](https://learn.microsoft.com/en-us/dotnet/api/azure.identity.environmentcredential) classes are used to get a token credential for your code to authorize requests to Microsoft Graph. Create an instance of the [ChainedTokenCredential](https://learn.microsoft.com/en-us/dotnet/api/azure.identity.chainedtokencredential) class, which uses the managed identity in the App Service environment or the development environment variables to fetch tokens and attach them to the service client. The following code example gets the authenticated token credential and uses it to create a service client object, which gets the users in the group.
 
 To see this code as part of a sample application, see the [sample on GitHub](https://github.com/Azure-Samples/ms-identity-easyauth-dotnet-storage-graphapi/tree/main/3-WebApp-graphapi-managed-identity).
 
@@ -271,4 +271,4 @@ getAuthenticatedClient = (accessToken) => {
 
 ## Clean up resources
 
-If you're finished with this tutorial and no longer need the web app or associated resources, [clean up the resources you created](multi-service-web-app-clean-up-resources).
+If you're finished with this tutorial and no longer need the web app or associated resources, [clean up the resources you created](multi-service-web-app-clean-up-resources.md).

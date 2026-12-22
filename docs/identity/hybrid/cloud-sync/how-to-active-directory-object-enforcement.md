@@ -45,21 +45,21 @@ Make sure the following prerequisites are already in place before you start the 
 
 | Prerequisite | Details |
 | --- | --- |
-| Microsoft Entra license | A Microsoft Entra tenant with the licenses required for provisioning users and groups to AD. See [License requirements](overview-provision-entra-id-to-active-directory#license-requirements). |
+| Microsoft Entra license | A Microsoft Entra tenant with the licenses required for provisioning users and groups to AD. See [License requirements](overview-provision-entra-id-to-active-directory.md#license-requirements). |
 | AD role | Domain Admin, to run the PowerShell commands that create and maintain the policy object. Use this privilege only while installing or changing the policy. Remove or deactivate the privileged access when you're finished, following your organization's just-in-time privileged-access process. |
 | Supported domain controller OS and update level on every writable DC | All writable domain controllers must be updated before you enable enforcement: **Windows Server 2022** requires October 13, 2026 — **KB5126655** (**OS Build 20348.5761**) or later; **Windows Server 2025** requires October 13, 2026 — **KB5126646** (**OS Build 26100.33650**) or later. |
-| Provisioning agent host | A domain-joined server that meets the [Cloud Sync agent requirements](how-to-prerequisites#cloud-provisioning-agent-requirements). We recommend Windows Server 2025 or Windows Server 2022. The agent doesn't have to run on a domain controller. |
+| Provisioning agent host | A domain-joined server that meets the [Cloud Sync agent requirements](how-to-prerequisites.md#cloud-provisioning-agent-requirements). We recommend Windows Server 2025 or Windows Server 2022. The agent doesn't have to run on a domain controller. |
 | ADSyncTools PowerShell module | Install and import **ADSyncTools** version **2.6.0** or later on the machine where you run the policy cmdlets. |
 | No domain functional level requirement | Enforcement doesn't require raising the domain or forest functional level. It's an operational requirement to enable every writable domain controller, not a functional-level setting. |
 | Schema | Uses the existing `msDS-ObjectSoa` attribute, present since the Windows Server 2016 schema. No schema extension is required. |
-| Domain controller inventory | Maintain an inventory of all writable domain controllers in the domain. For guidance, see [View the list of domain controllers](/en-us/powershell/module/activedirectory/get-addomaincontroller). |
-| Provisioning to AD configured | A Microsoft Entra ID to AD configuration that provisions the users or groups you want to enforce. See [Tutorial: Govern access to an on-premises app from Microsoft Entra ID](tutorial-users-groups-provisioning-walkthrough). |
+| Domain controller inventory | Maintain an inventory of all writable domain controllers in the domain. For guidance, see [View the list of domain controllers](https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-addomaincontroller). |
+| Provisioning to AD configured | A Microsoft Entra ID to AD configuration that provisions the users or groups you want to enforce. See [Tutorial: Govern access to an on-premises app from Microsoft Entra ID](tutorial-users-groups-provisioning-walkthrough.md). |
 
 Warning
 
 If any writable domain controller can't be brought to a supported OS and update level, it can't participate, and enforcement can't be configured for the domain.
 
-For the full list of provisioning agent prerequisites, see [Prerequisites for provisioning from Microsoft Entra ID to Active Directory](how-to-prerequisites-provision-entra-to-active-directory).
+For the full list of provisioning agent prerequisites, see [Prerequisites for provisioning from Microsoft Entra ID to Active Directory](how-to-prerequisites-provision-entra-to-active-directory.md).
 
 ## How AD object enforcement works
 
@@ -68,7 +68,7 @@ Enforcement is evaluated by Active Directory **at the point of a Lightweight Dir
 Two pieces work together:
 
 - A domain-wide **source of authority (SOA) policy** that lists the security identifiers (SIDs) authorized to change enforced objects, and the current mode (Enforced or Audit). The policy is stored in a `SOA-Policies` container created under `CN=System,DC=<your domain>`.
-- A per-object marker, the [`msDS-ObjectSoa`](/en-us/openspecs/windows_protocols/ms-ada2/426118f6-06ea-4ea0-adbe-03556bb58c9c) attribute, that you set through Cloud Sync. The policy applies only to objects that have this attribute set.
+- A per-object marker, the [`msDS-ObjectSoa`](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-ada2/426118f6-06ea-4ea0-adbe-03556bb58c9c) attribute, that you set through Cloud Sync. The policy applies only to objects that have this attribute set.
 
 | Mode | Behavior |
 | --- | --- |
@@ -195,7 +195,7 @@ Confirm policy state via PowerShell or ADSI Edit:
 Get-ADSyncToolsCloudSyncSOAPolicy
 ```
 
-[![Screenshot of ADSI Edit showing the CN=Cloud policy object under the CN=SOA-Policies container.](media/how-to-ad-group-enforcement/soa-policies-container.png)](media/how-to-ad-group-enforcement/soa-policies-container.png#lightbox)
+[![Screenshot of ADSI Edit showing the CN=Cloud policy object under the CN=SOA-Policies container.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-ad-group-enforcement/soa-policies-container.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-ad-group-enforcement/soa-policies-container.png#lightbox)
 
 ## Mark users and groups for enforcement
 
@@ -212,7 +212,7 @@ Mark groups for enforcement by setting the `msDS-ObjectSoa` attribute to `Cloud`
 3. Assign the groups you want to protect to the provisioning scope.
 4. Provision the group on demand or by starting the sync cycle.
 
-For details on configuring group provisioning to AD, see [Configure Microsoft Entra ID to Active Directory provisioning](how-to-configure-entra-to-active-directory).
+For details on configuring group provisioning to AD, see [Configure Microsoft Entra ID to Active Directory provisioning](how-to-configure-entra-to-active-directory.md).
 
 ### Mark users for enforcement
 
@@ -223,9 +223,9 @@ To confirm or configure the mapping:
 1. In your Microsoft Entra ID to AD configuration, edit the **user** attribute mappings.
 2. Confirm `msDS-ObjectSoa` is present as a target attribute with the value `Cloud`. If you need to limit which users are marked, use an **Expression** mapping instead of a **Constant** mapping.
 3. Assign the users you want to protect to the provisioning scope.
-4. Provision the users on demand or by starting the sync cycle. See [Configure provisioning to Active Directory](how-to-configure-entra-to-active-directory).
+4. Provision the users on demand or by starting the sync cycle. See [Configure provisioning to Active Directory](how-to-configure-entra-to-active-directory.md).
 
-For details on user attribute mappings, see [Configure provisioning to Active Directory](how-to-configure-entra-to-active-directory#user-attribute-mappings).
+For details on user attribute mappings, see [Configure provisioning to Active Directory](how-to-configure-entra-to-active-directory.md#user-attribute-mappings).
 
 ## Verify or set the `msDS-ObjectSoa` attribute
 
@@ -265,7 +265,7 @@ Set-ADUser  -Identity "CN=Adele Vance,OU=Users,DC=contoso,DC=com" -Clear msDS-Ob
 
 The following screenshot shows the attribute set on a group:
 
-[![Screenshot of an Active Directory group's Attribute Editor tab in ADSI Edit, showing the msDS-ObjectSoa attribute set.](media/how-to-ad-group-enforcement/verify-msds-objectsoa-attribute.png)](media/how-to-ad-group-enforcement/verify-msds-objectsoa-attribute.png#lightbox)
+[![Screenshot of an Active Directory group's Attribute Editor tab in ADSI Edit, showing the msDS-ObjectSoa attribute set.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-ad-group-enforcement/verify-msds-objectsoa-attribute.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-ad-group-enforcement/verify-msds-objectsoa-attribute.png#lightbox)
 
 ## What administrators see when a change is blocked
 
@@ -309,7 +309,7 @@ Keep the following limits and behaviors in mind:
 
 To see audit events for unauthorized changes:
 
-1. Set the Security Diagnostics value to `1` in the registry. For more information, see [AD and LDS diagnostic event logging](/en-us/troubleshoot/windows-server/active-directory/configure-ad-and-lds-event-logging).
+1. Set the Security Diagnostics value to `1` in the registry. For more information, see [AD and LDS diagnostic event logging](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/configure-ad-and-lds-event-logging).
 2. Open Event Viewer and view the **Directory Service** event log.
 
 With Security Diagnostics at the default value of `0`, only policy-load events are logged; individual block and audit events aren't recorded.

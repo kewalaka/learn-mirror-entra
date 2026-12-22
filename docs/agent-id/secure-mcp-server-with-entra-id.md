@@ -85,7 +85,7 @@ The following example shows a minimal document for a Microsoft Entra-backed MCP 
 - **`scopes_supported`** — The fully qualified delegated scopes exposed by the MCP server: the registered Application ID URI plus the exact scope name. For example, `https://mcp.contoso.com/mcp` and `mcp.access` produce `https://mcp.contoso.com/mcp/mcp.access`. List only the scopes clients need to call the server.
 - **`bearer_methods_supported`** — Set to `["header"]` to indicate that clients must send the token in the `Authorization` request header.
 
-MCP clients find the sign-in endpoints from this identifier. Microsoft Entra ID returns the same metadata at every URL that MCP clients check. To compare protocol versions, see [OAuth and OpenID Connect protocol versions](../identity-platform/oauth-oidc-protocol-versions).
+MCP clients find the sign-in endpoints from this identifier. Microsoft Entra ID returns the same metadata at every URL that MCP clients check. To compare protocol versions, see [OAuth and OpenID Connect protocol versions](../identity-platform/oauth-oidc-protocol-versions.md).
 
 For the full metadata format and discovery flow, see the [MCP authorization specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization).
 
@@ -108,9 +108,9 @@ For v2 tokens issued to your MCP server, the following claims are issued:
 | `aud` | Your resource application's client-ID GUID |
 | `scp` | The short, case-sensitive scope value, such as `mcp.access` |
 
-The OAuth 2.1 profile doesn't change access tokens. The token version still matches the version configured on the [app manifest](/en-us/graph/api/resources/apiapplication) (`requestedAccessTokenVersion`), so `iss` for v2.0 tokens still ends in `/v2.0`.
+The OAuth 2.1 profile doesn't change access tokens. The token version still matches the version configured on the [app manifest](https://learn.microsoft.com/en-us/graph/api/resources/apiapplication) (`requestedAccessTokenVersion`), so `iss` for v2.0 tokens still ends in `/v2.0`.
 
-For the complete validation checklist, see [Validate Agent ID tokens in a downstream API](how-to-validate-agent-tokens-downstream-api).
+For the complete validation checklist, see [Validate Agent ID tokens in a downstream API](how-to-validate-agent-tokens-downstream-api.md).
 
 ## Configure token validation in ASP.NET Core
 
@@ -173,7 +173,7 @@ The `Results.Ok()` handler is an authorization placeholder, not an MCP implement
 
 The authentication middleware returns `401 Unauthorized` for a missing or invalid token. The authorization policy returns `403 Forbidden` when a valid token lacks both the required delegated scope and application role.
 
-For complete framework and authorization guidance, see [Configure protected web API apps](/en-us/entra/identity-platform/scenario-protected-web-api-app-configuration) and [Verify scopes and app roles in a protected web API](/en-us/entra/identity-platform/scenario-protected-web-api-verification-scope-app-roles).
+For complete framework and authorization guidance, see [Configure protected web API apps](../identity-platform/scenario-protected-web-api-app-configuration.md) and [Verify scopes and app roles in a protected web API](../identity-platform/scenario-protected-web-api-verification-scope-app-roles.md).
 
 ## Connect a client
 
@@ -182,4 +182,4 @@ The client discovers the protected-resource metadata, signs in or authenticates 
 Use one of these client identity models:
 
 - A registered Agent ID.
-- A [Client ID Metadata Document](client-id-metadata-documents) URL when pre-registration isn't practical.
+- A [Client ID Metadata Document](client-id-metadata-documents.md) URL when pre-registration isn't practical.

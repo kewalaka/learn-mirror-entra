@@ -42,7 +42,7 @@ For an identity provider to know that a user has access to a particular app, bot
 - Decide if you want to allow users to sign in only if they belong to your organization. This architecture is known as a single-tenant application. Or, you can allow users to sign in by using any work or school account, which is known as a multitenant application. You can also allow personal Microsoft accounts or a social account from LinkedIn, Google, and so on.
 - Request scope permissions. For example, you can request the "user.read" scope, which grants permission to read the profile of the signed-in user.
 - Define scopes that define access to your web API. Typically, when an app wants to access your API, it will need to request permissions to the scopes you define.
-- Share a secret with the Microsoft identity platform that proves the app's identity. Using a secret is relevant in the case where the app is a confidential client application. A confidential [client application](developer-glossary#client-application) is an application that can hold credentials securely, like a [web client](developer-glossary#web-client). A trusted back-end server is required to store the credentials.
+- Share a secret with the Microsoft identity platform that proves the app's identity. Using a secret is relevant in the case where the app is a confidential client application. A confidential [client application](developer-glossary.md#client-application) is an application that can hold credentials securely, like a [web client](developer-glossary.md#web-client). A trusted back-end server is required to store the credentials.
 
 After the app is registered, it's given a unique identifier that it shares with the Microsoft identity platform when it requests tokens. If the app is a confidential client application, it will also share the secret or the public key depending on whether certificates or secrets were used.
 
@@ -58,7 +58,7 @@ The Microsoft identity platform:
 - Provides infrastructure for implementing app provisioning within the app developer's tenant, and to any other Microsoft Entra tenant.
 - Handles user consent during token request time and facilitates the dynamic provisioning of apps across tenants.
 
-[*Consent*](developer-glossary#consent) is the process of a resource owner granting authorization for a client application to access protected resources, under specific permissions, on behalf of the resource owner. The Microsoft identity platform enables:
+[*Consent*](developer-glossary.md#consent) is the process of a resource owner granting authorization for a client application to access protected resources, under specific permissions, on behalf of the resource owner. The Microsoft identity platform enables:
 
 - Users and administrators to dynamically grant or deny consent for the app to access resources on their behalf.
 - Administrators to ultimately decide what apps are allowed to do and which users can use specific apps, and how the directory resources are accessed.
@@ -69,14 +69,14 @@ Important
 
 Multitenant applications (MTAs) don't function across cloud boundaries due to the segregation of service principal authorities within each cloud. For instance, if the application object is hosted in the commercial cloud, the associated service principal is created locally during customer onboarding. This process fails when crossing cloud boundaries because the authority URLs differ (e.g., `.com` vs. `.us`), causing an incompatibility.
 
-In the Microsoft identity platform, an [application object](developer-glossary#application-object) describes an application. At deployment time, the Microsoft identity platform uses the application object as a blueprint to create a [service principal](developer-glossary#service-principal-object), which represents a concrete instance of an application within a directory or tenant. The service principal defines what the app can actually do in a specific target directory, who can use it, what resources it has access to, and so on. The Microsoft identity platform creates a service principal from an application object through consent.
+In the Microsoft identity platform, an [application object](developer-glossary.md#application-object) describes an application. At deployment time, the Microsoft identity platform uses the application object as a blueprint to create a [service principal](developer-glossary.md#service-principal-object), which represents a concrete instance of an application within a directory or tenant. The service principal defines what the app can actually do in a specific target directory, who can use it, what resources it has access to, and so on. The Microsoft identity platform creates a service principal from an application object through consent.
 
 The following diagram shows a simplified Microsoft identity platform provisioning flow driven by consent. It shows two tenants: *A* and *B*.
 
 - *Tenant A* owns the application.
 - *Tenant B* is instantiating the application via a service principal.
 
-![Diagram that shows a simplified provisioning flow driven by consent.](media/authentication-scenarios/simplified-provisioning-flow-consent-driven.svg)
+![Diagram that shows a simplified provisioning flow driven by consent.](https://learn.microsoft.com/en-us/entra/identity-platform/media/authentication-scenarios/simplified-provisioning-flow-consent-driven.svg)
 
 In this provisioning flow:
 
@@ -86,4 +86,4 @@ In this provisioning flow:
 4. The Microsoft identity platform uses the application object in tenant A as a blueprint for creating a service principal in tenant B.
 5. The user receives the requested token.
 
-You can repeat this process for more tenants. Tenant A retains the blueprint for the app (application object). Users and admins of all the other tenants where the app is given consent keep control over what the application is allowed to do via the corresponding service principal object in each tenant. For more information, see [Application and service principal objects in the Microsoft identity platform](app-objects-and-service-principals).
+You can repeat this process for more tenants. Tenant A retains the blueprint for the app (application object). Users and admins of all the other tenants where the app is given consent keep control over what the application is allowed to do via the corresponding service principal object in each tenant. For more information, see [Application and service principal objects in the Microsoft identity platform](app-objects-and-service-principals.md).

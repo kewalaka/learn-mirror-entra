@@ -40,14 +40,14 @@ When you create workflows by using lifecycle workflows, you can fully customize 
 
 Workflows that you create within lifecycle workflows follow the same schedule that you define on the **Workflow settings** pane. To adjust the schedule, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle workflows**.
 3. On the **Lifecycle workflows** overview page, select **Workflow settings**.
 4. On the **Workflow settings** pane, set the schedule of workflows as an interval of 1 to 24.
 
-    ![Screenshot of the settings for a workflow schedule.](media/customize-workflow-schedule/workflow-schedule-settings.png)
+    ![Screenshot of the settings for a workflow schedule.](https://learn.microsoft.com/en-us/entra/id-governance/media/customize-workflow-schedule/workflow-schedule-settings.png)
 5. Select **Save**.
 
 ## Customize the schedule of workflows by using Microsoft Graph
 
-To schedule workflow settings by using the Microsoft Graph API, see [`lifecycleManagementSettings` resource type](/en-us/graph/api/resources/identitygovernance-lifecyclemanagementsettings).
+To schedule workflow settings by using the Microsoft Graph API, see [`lifecycleManagementSettings` resource type](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-lifecyclemanagementsettings).

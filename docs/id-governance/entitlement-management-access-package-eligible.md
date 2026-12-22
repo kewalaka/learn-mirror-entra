@@ -33,36 +33,36 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Assign eligible group membership and ownership in access packages via Privileged Identity Management for Groups - Microsoft Entra ID Governance
 
-As an access package manager, you can assign which role you want to provide a user for a group within an access package. By [managing groups with Privileged Identity Management(PIM)](privileged-identity-management/groups-discover-groups), you're able to enhance security by designating that group access happens just-in-time. This article describes how to enable PIM for a group, adding the group to an access package, and verifying eligible assignments are available.
+As an access package manager, you can assign which role you want to provide a user for a group within an access package. By [managing groups with Privileged Identity Management(PIM)](privileged-identity-management/groups-discover-groups.md), you're able to enhance security by designating that group access happens just-in-time. This article describes how to enable PIM for a group, adding the group to an access package, and verifying eligible assignments are available.
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 ## Create a group
 
-This section walks you through creating the group that you enable to be managed by PIM. If you've already created the group you want to be managed by PIM, skip to [Enable management of group with PIM](entitlement-management-access-package-eligible#enable-management-of-group-with-pim).
+This section walks you through creating the group that you enable to be managed by PIM. If you've already created the group you want to be managed by PIM, skip to [Enable management of group with PIM](entitlement-management-access-package-eligible.md#enable-management-of-group-with-pim).
 
 To create a group, you'd do the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups**.
 3. Select **New group**.
 4. Give the group a name and description and then complete the other required options:
 
     - **Group Type:** Security
-    - **Membership type:** Select *Assigned*. [![Picture of creating the group for the access package.](media/entitlement-management-access-package-eligible/create-group-eligible.png)](media/entitlement-management-access-package-eligible/create-group-eligible.png#lightbox)
+    - **Membership type:** Select *Assigned*. [![Picture of creating the group for the access package.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-eligible/create-group-eligible.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-eligible/create-group-eligible.png#lightbox)
 5. Select **Create**.
 
 ## Enable management of group with PIM
 
 To enable PIM management for the group, you'd do the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Groups**.
 3. Select **Discover groups** and select a group that you want to bring under management with PIM.
 4. Select **Manage groups** and **OK**.
-5. Select **Groups** to return to the list of groups enabled in PIM for Groups, and notice the group you added is now on the list. [![Screenshot of groups managed by PIM list.](media/entitlement-management-access-package-eligible/groups-managed-pim-list.png)](media/entitlement-management-access-package-eligible/groups-managed-pim-list.png#lightbox)
+5. Select **Groups** to return to the list of groups enabled in PIM for Groups, and notice the group you added is now on the list. [![Screenshot of groups managed by PIM list.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-eligible/groups-managed-pim-list.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-eligible/groups-managed-pim-list.png#lightbox)
 
 Important
 
@@ -72,7 +72,7 @@ Once a group is managed, it can't be taken out of management. This prevents anot
 
 Once the resource is managed by PIM, eligible roles can be added as its role assignment in an access package. To verify this, do the following:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -82,10 +82,10 @@ Once the resource is managed by PIM, eligible roles can be added as its role ass
 4. In the left menu, select **Resource roles**.
 5. Select **Add resource roles** to open the Add resource roles to access package page.
 6. On the resource roles page, select **Groups and Teams**.
-7. Select the group you want to add, and under roles verify that you can assign both active and eligible roles. After choosing the role, select **Next**. [![Screenshot of eligible roles list for a group.](media/entitlement-management-access-package-eligible/eligible-roles-list.png)](media/entitlement-management-access-package-eligible/eligible-roles-list.png#lightbox)
+7. Select the group you want to add, and under roles verify that you can assign both active and eligible roles. After choosing the role, select **Next**. [![Screenshot of eligible roles list for a group.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-eligible/eligible-roles-list.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-eligible/eligible-roles-list.png#lightbox)
 8. When you're finished filling in required **Requests** information, go to **Lifecycle**.
 9. Verify the Access Package expiration period doesn't exceed the **Expire eligible assignments after** setting in the PIM managed group.
 
 Note
 
-If an Access Package expiration period exceeds the "*Expire eligible assignments after*" policy setting in the PIM managed group, it can cause discrepancies between Entitlement Management and Privileged Identity Management, leading to identities losing access while EM shows they're still assigned. For more information, see: [Using groups managed by Privileged Identity Management with access packages reference](entitlement-management-access-package-pim-reference).
+If an Access Package expiration period exceeds the "*Expire eligible assignments after*" policy setting in the PIM managed group, it can cause discrepancies between Entitlement Management and Privileged Identity Management, leading to identities losing access while EM shows they're still assigned. For more information, see: [Using groups managed by Privileged Identity Management with access packages reference](entitlement-management-access-package-pim-reference.md).

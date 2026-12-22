@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 As you consider the governance of external access, assess your organization's security and collaboration needs, by scenario. You can start with the level of control the IT team has over the day-to-day collaboration of end users. Organizations in highly regulated industries might require more IT team control. For example, defense contractors can have a requirement to positively identify and document external users, their access, and access removal: all access, scenario-based, or workloads. Consulting agencies can use certain features to allow end users to determine the external users they collaborate with.
 
-![Bar graph of the span from full IT team control, to end-user self service.](media/secure-external-access/1-overall-control.png)
+![Bar graph of the span from full IT team control, to end-user self service.](https://learn.microsoft.com/en-us/entra/architecture/media/secure-external-access/1-overall-control.png)
 
 Note
 
@@ -51,7 +51,7 @@ IT teams can delegate partner access to empower employees to collaborate with pa
 
 Compile and assess your organizations scenarios to help assess employee versus business partner access to resources. Financial institutions might have compliance standards that restrict employee access to resources such as account information. Conversely, the same institutions can enable delegated partner access for projects such as marketing campaigns.
 
-![Diagram of a balance of IT team governed access to partner self-service.](media/secure-external-access/1-scenarios.png)
+![Diagram of a balance of IT team governed access to partner self-service.](https://learn.microsoft.com/en-us/entra/architecture/media/secure-external-access/1-scenarios.png)
 
 ### Scenario considerations
 
@@ -65,7 +65,7 @@ Organizations can start with highly managed controls to meet compliance targets,
 
 Note
 
-Partner-managed credentials are a method to signal the termination of access to resources, when an external user loses access to resources in their own company. Learn more: [B2B collaboration overview](../external-id/what-is-b2b)
+Partner-managed credentials are a method to signal the termination of access to resources, when an external user loses access to resources in their own company. Learn more: [B2B collaboration overview](../external-id/what-is-b2b.md)
 
 ## External-access security goals
 
@@ -90,8 +90,8 @@ Levels of control can be accomplished through various methods, depending on your
 
 #### Reduce attack surface
 
-- [What is Microsoft Entra Privileged Identity Management?](../id-governance/privileged-identity-management/pim-configure) - manage, control, and monitor access to resources in Microsoft Entra ID, Azure, and other Microsoft Online Services such as Microsoft 365 or Microsoft Intune
-- [Data loss prevention in Exchange Server](/en-us/exchange/policy-and-compliance/data-loss-prevention/data-loss-prevention?view=exchserver-2019&amp;preserve-view=true)
+- [What is Microsoft Entra Privileged Identity Management?](../id-governance/privileged-identity-management/pim-configure.md) - manage, control, and monitor access to resources in Microsoft Entra ID, Azure, and other Microsoft Online Services such as Microsoft 365 or Microsoft Intune
+- [Data loss prevention in Exchange Server](https://learn.microsoft.com/en-us/exchange/policy-and-compliance/data-loss-prevention/data-loss-prevention?view=exchserver-2019&preserve-view=true)
 
 #### Confirm compliance with activity and audit log reviews
 

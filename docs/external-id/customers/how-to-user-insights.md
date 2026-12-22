@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Analyze user activity in Microsoft Entra External ID - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 Important
 
@@ -56,19 +56,19 @@ You can use the user insights feature for the following scenarios:
 
 To access and view data from application user activity, you must have:
 
-- A Microsoft Entra External ID [external tenant](quickstart-tenant-setup).
-- [Registered application(s)](/en-us/entra/identity-platform/quickstart-register-app) with some sign-in and sign-up data.
+- A Microsoft Entra External ID [external tenant](quickstart-tenant-setup.md).
+- [Registered application(s)](../../identity-platform/quickstart-register-app.md) with some sign-in and sign-up data.
 
 ## How to access the Application user activity dashboards
 
 The Application user activity dashboards provide insights into how users interact with your apps. You can access them from the **Application user activity** menu.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#reports-reader).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant you created earlier from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../../identity/role-based-access-control/permissions-reference.md#reports-reader).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant you created earlier from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Usage & insights**
 4. Select **Application user activity** to view the dashboards.
 
-    [![Screenshot of the Application user activity dashboards under the Usage &amp; insights menu.](media/how-to-user-insights/app-user-activity-dashboard.png)](media/how-to-user-insights/app-user-activity-dashboard.png#lightbox)
+    [![Screenshot of the Application user activity dashboards under the Usage &amp; insights menu.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-user-insights/app-user-activity-dashboard.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-user-insights/app-user-activity-dashboard.png#lightbox)
 
 ## Browse the available dashboards
 
@@ -84,7 +84,7 @@ The **Users** dashboard provides a summary of daily and monthly active users, an
 - New users added over a period of 12 months.
 - New users breakdown by operating system.
 
-    ![Screenshot of the Users dashboard.](media/how-to-user-insights/users-dashboard.png)
+    ![Screenshot of the Users dashboard.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-user-insights/users-dashboard.png)
 
 ### Authentications dashboard
 
@@ -94,7 +94,7 @@ The **Authentications** dashboard provides a summary of daily and monthly authen
 - Daily authentications breakdown by operating system.
 - Monthly authentications over a period of 12 months summarized by location.
 
-    ![Screenshot of the Authentications dashboard.](media/how-to-user-insights/authentications-dashboard.png)
+    ![Screenshot of the Authentications dashboard.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-user-insights/authentications-dashboard.png)
 
 ### MFA Usage dashboard
 
@@ -104,7 +104,7 @@ The **MFA Usage** dashboard gives you a summary of monthly MFA authentication pe
 - Types of MFA usage with a summary of success vs failure count over a period of 12 months
 - CAPTCHA triggers and activity in the last 30 days
 
-    ![Screenshot of the MFA Usage dashboard.](media/how-to-user-insights/mfa-dashboard.png)
+    ![Screenshot of the MFA Usage dashboard.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-user-insights/mfa-dashboard.png)
 
 ### Telecom metrics (preview)
 
@@ -135,11 +135,11 @@ To build your own user insights dashboard, you need to configure API permissions
 
 ### Configure API permissions
 
-To build your own user insights dashboard, you need to [configure API permissions for Microsoft Graph](/en-us/graph/auth-v2-service) and add the `Insights-UserMetric.Read.All` permission to your registered app.
+To build your own user insights dashboard, you need to [configure API permissions for Microsoft Graph](https://learn.microsoft.com/en-us/graph/auth-v2-service) and add the `Insights-UserMetric.Read.All` permission to your registered app.
 
-![Screenshot of requesting API permissions.](media/how-to-user-insights/insights-permission.png)
+![Screenshot of requesting API permissions.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-user-insights/insights-permission.png)
 
-You also have to [generate a client secret](/en-us/entra/identity-platform/howto-create-service-principal-portal#option-3-create-a-new-client-secret) and get an [access token](/en-us/graph/auth-v2-service?tabs=http#4-request-an-access-token) to interact with Microsoft Graph.
+You also have to [generate a client secret](../../identity-platform/howto-create-service-principal-portal.md#option-3-create-a-new-client-secret) and get an [access token](https://learn.microsoft.com/en-us/graph/auth-v2-service?tabs=http#4-request-an-access-token) to interact with Microsoft Graph.
 
 Once you have successfully created your access token, you can use the Microsoft Graph API to access the data and build custom reports.
 
@@ -148,14 +148,14 @@ Once you have successfully created your access token, you can use the Microsoft 
 To fetch the user insights data, you can create a Power BI report using custom connectors. Here's how you can do it:
 
 1. Create a new blank Power BI report.
-2. Create a [custom connector](/en-us/power-bi/connect-data/desktop-connect-to-data) and enter the URL for the Microsoft Graph API endpoint you want to query. For example: `https://graph.microsoft.com/beta/reports/userinsights/monthly/activeUsers` for monthly active users data.
+2. Create a [custom connector](https://learn.microsoft.com/en-us/power-bi/connect-data/desktop-connect-to-data) and enter the URL for the Microsoft Graph API endpoint you want to query. For example: `https://graph.microsoft.com/beta/reports/userinsights/monthly/activeUsers` for monthly active users data.
 3. Add your access token by selecting **Advanced**.
 4. In the **HTTP request header parameters (optional)** section, select Authorization in the drop-down list and enter your access token.
 5. Select **OK** to connect Power BI to the Microsoft Graph API and load the data.
 
-![Screenshot of adding a token.](media/how-to-user-insights/add-token.png)
+![Screenshot of adding a token.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-user-insights/add-token.png)
 
-Power BI comes with Power Query Editor that can help you clean and shape your data. You can remove unnecessary columns, handle missing values, and apply transformations such as merging, grouping, filtering, and many more. For more information, see the [Query Editor overview](/en-us/power-bi/transform-model/desktop-query-overview).
+Power BI comes with Power Query Editor that can help you clean and shape your data. You can remove unnecessary columns, handle missing values, and apply transformations such as merging, grouping, filtering, and many more. For more information, see the [Query Editor overview](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-query-overview).
 
 ## Migrate from User Insights
 
@@ -163,8 +163,8 @@ User Insights is being retired on **August 31, 2026**. After that date, the Appl
 
 ### Recommended alternatives
 
-- **Azure Monitor with Log Analytics (recommended).** Route Microsoft Entra sign-in and audit logs to a Log Analytics workspace, then use [Microsoft Entra workbooks](/en-us/entra/identity/monitoring-health/howto-use-workbooks) or KQL queries against the `SigninLogs` and `AuditLogs` tables to reproduce the User Insights views. For setup, see [Set up Azure Monitor in an external tenant](how-to-azure-monitor) and [Integrate Microsoft Entra logs with Azure Monitor logs](/en-us/entra/identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs).
-- **Microsoft Graph sign-in and audit log APIs.** For custom reports and pipelines, replace calls to `reports/userInsights/*` with [List signIns](/en-us/graph/api/signin-list), [List directoryAudits](/en-us/graph/api/directoryaudit-list), and the [reports API](/en-us/graph/api/resources/report).
+- **Azure Monitor with Log Analytics (recommended).** Route Microsoft Entra sign-in and audit logs to a Log Analytics workspace, then use [Microsoft Entra workbooks](../../identity/monitoring-health/howto-use-workbooks.md) or KQL queries against the `SigninLogs` and `AuditLogs` tables to reproduce the User Insights views. For setup, see [Set up Azure Monitor in an external tenant](how-to-azure-monitor.md) and [Integrate Microsoft Entra logs with Azure Monitor logs](../../identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md).
+- **Microsoft Graph sign-in and audit log APIs.** For custom reports and pipelines, replace calls to `reports/userInsights/*` with [List signIns](https://learn.microsoft.com/en-us/graph/api/signin-list), [List directoryAudits](https://learn.microsoft.com/en-us/graph/api/directoryaudit-list), and the [reports API](https://learn.microsoft.com/en-us/graph/api/resources/report).
 
 ### Next steps
 

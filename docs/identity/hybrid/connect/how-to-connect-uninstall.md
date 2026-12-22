@@ -40,10 +40,10 @@ This document describes how to correctly uninstall Microsoft Entra Connect.
 The first thing you need to do is remove Microsoft Entra Connect from the server that it's running on. Use the following steps:
 
 1. On the server running Microsoft Entra Connect, navigate to **Control Panel**.
-2. Select **Uninstall a program**![Uninstall a program](media/how-to-connect-uninstall/uninstall-1.png)
-3. Select **Microsoft Entra Connect**. ![Select Microsoft Entra Connect](media/how-to-connect-uninstall/uninstall-2.png)
+2. Select **Uninstall a program**![Uninstall a program](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-uninstall/uninstall-1.png)
+3. Select **Microsoft Entra Connect**. ![Select Microsoft Entra Connect](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-uninstall/uninstall-2.png)
 4. When prompted, select **Yes** to confirm.
-5. This confirmation brings up the Microsoft Entra Connect screen. Select **Remove**. ![Remove](media/how-to-connect-uninstall/uninstall-3.png)
+5. This confirmation brings up the Microsoft Entra Connect screen. Select **Remove**. ![Remove](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-uninstall/uninstall-3.png)
 6. Once this action completes, select **Exit**.
-7. ![Exit](media/how-to-connect-uninstall/uninstall-4.png)
+7. ![Exit](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-uninstall/uninstall-4.png)
 8. Back in **Control Panel** select **Refresh** and all of the components should be removed.

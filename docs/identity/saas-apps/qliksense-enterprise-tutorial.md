@@ -48,7 +48,7 @@ To get started, you need the following items:
 
 - A Microsoft Entra subscription. If you don't have a subscription, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - Qlik Sense Enterprise single sign-on (SSO) enabled subscription.
-- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference).
+- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference.md).
 
 ## Scenario description
 
@@ -61,12 +61,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Qlik Sense Enterprise into Microsoft Entra ID, you need to add Qlik Sense Enterprise from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Qlik Sense Enterprise** in the search box.
 4. Select **Qlik Sense Enterprise** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Qlik Sense Enterprise
 
@@ -85,12 +85,12 @@ To configure and test Microsoft Entra SSO with Qlik Sense Enterprise, perform th
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Qlik Sense Enterprise** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows to edit Basic S A M L Configuration.](common/edit-urls.png)
+    ![Screenshot shows to edit Basic S A M L Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** textbox, type a URL using one of the following patterns:
@@ -111,27 +111,27 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign on URL which are explained later in this article or contact [Qlik Sense Enterprise Client support team](https://www.qlik.com/us/services/support) to get these values. The default port for the URLs is 443 but you can customize it per your Organization need.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/metadataxml.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Qlik Sense Enterprise SSO
 
 1. Navigate to the Qlik Sense Qlik Management Console (QMC) as a user who can create virtual proxy configurations.
 2. In the QMC, select the **Virtual Proxies** menu item.
 
-    ![Screenshot shows Virtual proxies selected from CONFIGURE SYSTEM.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_06.png)
+    ![Screenshot shows Virtual proxies selected from CONFIGURE SYSTEM.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_06.png)
 3. At the bottom of the screen, select the **Create new** button.
 
-    ![Screenshot shows the Create new option.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_07.png)
+    ![Screenshot shows the Create new option.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_07.png)
 4. The Virtual proxy edit screen appears. On the right side of the screen is a menu for making configuration options visible.
 
-    ![Screenshot shows Identification selected from Properties.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_09.png)
+    ![Screenshot shows Identification selected from Properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_09.png)
 5. With the Identification menu option checked, enter the identifying information for the Azure virtual proxy configuration.
 
-    ![Screenshot shows Edit virtual proxy Identification section where you can enter the values described.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_08.png)
+    ![Screenshot shows Edit virtual proxy Identification section where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_08.png)
 
     a. The **Description** field is a friendly name for the virtual proxy configuration. Enter a value for a description.
 
@@ -142,7 +142,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     d. The **Session cookie header name** is the cookie name storing the session identifier for the Qlik Sense session a user receives after successful authentication. This name must be unique.
 6. Select the Authentication menu option to make it visible. The Authentication screen appears.
 
-    ![Screenshot shows Edit virtual proxy Authentication section where you can enter the values described.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_10.png)
+    ![Screenshot shows Edit virtual proxy Authentication section where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_10.png)
 
     a. The **Anonymous access mode** dropdown list determines if anonymous users may access Qlik Sense through the virtual proxy. The default option is **No anonymous user**.
 
@@ -163,44 +163,44 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     i. The SAML attribute mapping section allows for other attributes like groups to be sent to Qlik Sense for use in security rules.
 7. Select the **LOAD BALANCING** menu option to make it visible. The Load Balancing screen appears.
 
-    ![Screenshot shows the Virtual proxy edit screen for LOAD BALANCING where you can select Add new server node.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_11.png)
+    ![Screenshot shows the Virtual proxy edit screen for LOAD BALANCING where you can select Add new server node.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_11.png)
 8. Select the **Add new server node** button, select engine node or nodes Qlik Sense send sessions to for load balancing purposes, and select the **Add** button.
 
-    ![Screenshot shows the Add server nodes to load balance on dialog button where you can Add servers.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_12.png)
+    ![Screenshot shows the Add server nodes to load balance on dialog button where you can Add servers.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_12.png)
 9. Select the Advanced menu option to make it visible. The Advanced screen appears.
 
-    ![Screenshot shows the Edit virtual proxy Advanced screen.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_13.png)
+    ![Screenshot shows the Edit virtual proxy Advanced screen.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_13.png)
 
     The Host allowlist identifies host names that are accepted when connecting to the Qlik Sense server. **Enter the host name that users will specify when connecting to Qlik Sense server.** The host name is the same value as the SAML host URI without the `https://`.
 10. Select the **Apply** button.
 
-    ![Screenshot shows the Apply button.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_14.png)
+    ![Screenshot shows the Apply button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_14.png)
 11. Select OK to accept the warning message that states proxy linked to the virtual proxy is restarted.
 
-    ![Screenshot shows the Apply changes to virtual proxy confirmation message.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_15.png)
+    ![Screenshot shows the Apply changes to virtual proxy confirmation message.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_15.png)
 12. On the right side of the screen, the Associated items menu appears. Select the **Proxies** menu option.
 
-    ![Screenshot shows Proxies selected from Associated items.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_16.png)
+    ![Screenshot shows Proxies selected from Associated items.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_16.png)
 13. The proxy screen appears. Select the **Link** button at the bottom to link a proxy to the virtual proxy.
 
-    ![Screenshot shows the Link button.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_17.png)
+    ![Screenshot shows the Link button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_17.png)
 14. Select the proxy node that supports this virtual proxy connection and select the **Link** button. After linking, the proxy is listed under associated proxies.
 
-    ![Screenshot shows Select proxy services.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_18.png)
+    ![Screenshot shows Select proxy services.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_18.png)
 
-    ![Screenshot shows Associated proxies in the Virtual proxy associated items dialog box.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_19.png)
+    ![Screenshot shows Associated proxies in the Virtual proxy associated items dialog box.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_19.png)
 15. After about five to 10 seconds, the Refreshed QMC message appears. Select the **Refresh QMC** button.
 
-    ![Screenshot shows the message Your session has ended.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_20.png)
+    ![Screenshot shows the message Your session has ended.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_20.png)
 16. When the QMC refreshes, select the **Virtual proxies** menu item. The new SAML virtual proxy entry is listed in the table on the screen. Single select the virtual proxy entry.
 
-    ![Screenshot shows Virtual proxies with a single entry.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_51.png)
+    ![Screenshot shows Virtual proxies with a single entry.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_51.png)
 17. At the bottom of the screen, the Download SP metadata button activates. Select the **Download SP metadata** button to save the metadata to a file.
 
-    ![Screenshot shows the Download S P metadata button.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_52.png)
+    ![Screenshot shows the Download S P metadata button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_52.png)
 18. Open the sp metadata file. Observe the **entityID** entry and the **AssertionConsumerService** entry. These values are equivalent to the **Identifier**, **Sign on URL** and the **Reply URL** in the Microsoft Entra application configuration. Paste these values in the **Qlik Sense Enterprise Domain and URLs** section in the Microsoft Entra application configuration if they aren't matching, then you should replace them in the Microsoft Entra App configuration wizard.
 
-    ![Screenshot shows a plain text editor with an EntityDescriptor with entityID and AssertionConsumerService called out.](media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_53.png)
+    ![Screenshot shows a plain text editor with an EntityDescriptor with entityID and AssertionConsumerService called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/qliksense-enterprise-tutorial/tutorial_qliksenseenterprise_53.png)
 
 ### Create Qlik Sense Enterprise test user
 

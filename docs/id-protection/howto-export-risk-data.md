@@ -50,30 +50,30 @@ This article describes the available methods for exporting risk data from Micros
 To export risk data for storage and analysis, you need:
 
 - An Azure subscription to create a Log Analytics workspace, Azure event hub, or Azure storage account. If you don't have an Azure subscription, you can [sign up for a free trial](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- The [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) role is the least privileged role required to **configure diagnostic settings for the Microsoft Entra tenant**.
+- The [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) role is the least privileged role required to **configure diagnostic settings for the Microsoft Entra tenant**.
 
 ## Diagnostic settings
 
 Organizations can choose to store or export **RiskyUsers**, **UserRiskEvents**, **RiskyServicePrincipals**, **ServicePrincipalRiskEvents**, **RiskyAgents**, and **AgentRiskEvents** data by configuring diagnostic settings in Microsoft Entra ID to export the data. You can integrate the data with a Log Analytics workspace, archive data to a storage account, stream data to an event hub, or send data to a partner solution.
 
-The endpoint you select for exporting the logs must be set up before you can configure diagnostic settings. For a quick summary of the methods available for log storage and analysis, see [How to access activity logs in Microsoft Entra ID](../identity/monitoring-health/howto-access-activity-logs).
+The endpoint you select for exporting the logs must be set up before you can configure diagnostic settings. For a quick summary of the methods available for log storage and analysis, see [How to access activity logs in Microsoft Entra ID](../identity/monitoring-health/howto-access-activity-logs.md).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Diagnostic settings**.
 3. Select **+ Add diagnostic setting**.
 4. Enter a **Diagnostic setting name**, select the log categories that you want to stream, select a previously configured destination, and select **Save**.
 
-[![Screenshot of the diagnostic settings screen in Microsoft Entra ID.](media/howto-export-risk-data/change-diagnostic-setting-in-portal.png)](media/howto-export-risk-data/change-diagnostic-setting-in-portal.png#lightbox)
+[![Screenshot of the diagnostic settings screen in Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/id-protection/media/howto-export-risk-data/change-diagnostic-setting-in-portal.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/howto-export-risk-data/change-diagnostic-setting-in-portal.png#lightbox)
 
-You might need to wait around 15 minutes for the data to start appearing in the destination you selected. For more information, see [How to configure Microsoft Entra diagnostic settings](../identity/monitoring-health/howto-configure-diagnostic-settings).
+You might need to wait around 15 minutes for the data to start appearing in the destination you selected. For more information, see [How to configure Microsoft Entra diagnostic settings](../identity/monitoring-health/howto-configure-diagnostic-settings.md).
 
 ## Log Analytics
 
 Integrating risk data with Log Analytics provides robust data analysis and visualization capabilities. The high-level process for using Log Analytics to analyze risk data is as follows:
 
-1. [Create a Log Analytics workspace](../identity/monitoring-health/tutorial-configure-log-analytics-workspace).
-2. [Configure Microsoft Entra diagnostic settings to export the data](../identity/monitoring-health/howto-configure-diagnostic-settings).
-3. [Query the data in Log Analytics](/en-us/azure/azure-monitor/logs/get-started-queries).
+1. [Create a Log Analytics workspace](../identity/monitoring-health/tutorial-configure-log-analytics-workspace.md).
+2. [Configure Microsoft Entra diagnostic settings to export the data](../identity/monitoring-health/howto-configure-diagnostic-settings.md).
+3. [Query the data in Log Analytics](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries).
 
 You need to configure a Log Analytics workspace before you can export and then query the data. Once you configured a Log Analytics workspace and exported the data with diagnostic settings, go to [Microsoft Entra admin center](https://entra.microsoft.com) &gt; **Entra ID** &gt; **Monitoring & health** &gt; **Log Analytics**. Then, with Log Analytics, you can query data using built-in or custom Kusto queries.
 
@@ -90,12 +90,12 @@ Use this mapping when you enable export and when you write queries:
 
 | Report / signal | Diagnostic setting category (enable export) | Log Analytics table name (use in queries) | Table reference |
 | --- | --- | --- | --- |
-| Risky users | `RiskyUsers` | `AADRiskyUsers` | [AADRiskyUsers](/en-us/azure/azure-monitor/reference/tables/aadriskyusers) |
-| Risk detections (users) | `UserRiskEvents` | `AADUserRiskEvents` | [AADUserRiskEvents](/en-us/azure/azure-monitor/reference/tables/aaduserriskevents) |
-| Risky workload identities | `RiskyServicePrincipals` | `AADRiskyServicePrincipals` | [AADRiskyServicePrincipals](/en-us/azure/azure-monitor/reference/tables/aadriskyserviceprincipals) |
-| Workload identity detections | `ServicePrincipalRiskEvents` | `AADServicePrincipalRiskEvents` | [AADServicePrincipalRiskEvents](/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalriskevents) |
-| Risky agents | `RiskyAgents` | `AADRiskyAgents` | [AADRiskyAgents](/en-us/azure/azure-monitor/reference/tables/aadriskyagents) |
-| Agent identity detections | `AgentRiskEvents` | `AADAgentRiskEvents` | [AADAgentRiskEvents](/en-us/azure/azure-monitor/reference/tables/aadagentriskevents) |
+| Risky users | `RiskyUsers` | `AADRiskyUsers` | [AADRiskyUsers](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadriskyusers) |
+| Risk detections (users) | `UserRiskEvents` | `AADUserRiskEvents` | [AADUserRiskEvents](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aaduserriskevents) |
+| Risky workload identities | `RiskyServicePrincipals` | `AADRiskyServicePrincipals` | [AADRiskyServicePrincipals](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadriskyserviceprincipals) |
+| Workload identity detections | `ServicePrincipalRiskEvents` | `AADServicePrincipalRiskEvents` | [AADServicePrincipalRiskEvents](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadserviceprincipalriskevents) |
+| Risky agents | `RiskyAgents` | `AADRiskyAgents` | [AADRiskyAgents](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadriskyagents) |
+| Agent identity detections | `AgentRiskEvents` | `AADAgentRiskEvents` | [AADAgentRiskEvents](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/aadagentriskevents) |
 
 Note
 
@@ -103,7 +103,7 @@ Log Analytics only has visibility into data as it is streamed. Events prior to e
 
 ### Sample queries
 
-[![Screenshot of Log Analytics view showing an AADUserRiskEvents query for the top 5 events.](media/howto-export-risk-data/log-analytics-view-query-user-risk-events.png)](media/howto-export-risk-data/log-analytics-view-query-user-risk-events.png#lightbox)
+[![Screenshot of Log Analytics view showing an AADUserRiskEvents query for the top 5 events.](https://learn.microsoft.com/en-us/entra/id-protection/media/howto-export-risk-data/log-analytics-view-query-user-risk-events.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/howto-export-risk-data/log-analytics-view-query-user-risk-events.png#lightbox)
 
 In the previous image, the following query was run to show the most recent five risk detections triggered.
 
@@ -139,7 +139,7 @@ AADUserRiskEvents
 | project TimeGenerated, UserDisplayName, Activity, RiskLevel, RiskState, RiskEventType, UserAgent,RequestId
 ```
 
-Access more queries and visual insights based on AADUserRiskEvents and AADRisky Users logs in the [Impact analysis of risk-based access policies workbook](workbook-risk-based-policy-impact).
+Access more queries and visual insights based on AADUserRiskEvents and AADRisky Users logs in the [Impact analysis of risk-based access policies workbook](workbook-risk-based-policy-impact.md).
 
 ### Risk analysis
 
@@ -149,20 +149,20 @@ Organizations can reduce security operations center (SOC) workloads and support 
 
 By routing logs to an Azure storage account, you can keep data for longer than the default retention period.
 
-1. [Create an Azure storage account](/en-us/azure/storage/common/storage-account-create).
-2. [Archive Microsoft Entra logs to a storage account](../identity/monitoring-health/howto-archive-logs-to-storage-account).
+1. [Create an Azure storage account](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create).
+2. [Archive Microsoft Entra logs to a storage account](../identity/monitoring-health/howto-archive-logs-to-storage-account.md).
 
 ## Azure Event Hubs
 
 Azure Event Hubs can look at incoming data from sources like Microsoft Entra ID Protection and provide real-time analysis and correlation.
 
-1. [Create an Azure event hub](/en-us/azure/event-hubs/event-hubs-create).
-2. [Stream Microsoft Entra logs to an event hub](../identity/monitoring-health/howto-stream-logs-to-event-hub).
+1. [Create an Azure event hub](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-create).
+2. [Stream Microsoft Entra logs to an event hub](../identity/monitoring-health/howto-stream-logs-to-event-hub.md).
 
 ## Microsoft Sentinel
 
-Organizations can choose to [connect Microsoft Entra data to Microsoft Sentinel](/en-us/azure/sentinel/data-connectors/azure-active-directory-identity-protection) for security information and event management (SIEM) and security orchestration, automation, and response (SOAR).
+Organizations can choose to [connect Microsoft Entra data to Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/data-connectors/azure-active-directory-identity-protection) for security information and event management (SIEM) and security orchestration, automation, and response (SOAR).
 
-1. [Create a Log Analytics workspace](../identity/monitoring-health/tutorial-configure-log-analytics-workspace).
-2. [Configure Microsoft Entra diagnostic settings to export the data](../identity/monitoring-health/howto-configure-diagnostic-settings).
-3. [Connect data sources to Microsoft Sentinel](/en-us/azure/sentinel/configure-data-connector).
+1. [Create a Log Analytics workspace](../identity/monitoring-health/tutorial-configure-log-analytics-workspace.md).
+2. [Configure Microsoft Entra diagnostic settings to export the data](../identity/monitoring-health/howto-configure-diagnostic-settings.md).
+3. [Connect data sources to Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/configure-data-connector).

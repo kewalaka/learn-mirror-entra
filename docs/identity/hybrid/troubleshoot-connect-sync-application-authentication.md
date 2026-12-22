@@ -197,4 +197,4 @@ After completing these steps, each Microsoft Entra Connect server is linked to i
 
 By addressing the issues discussed in this guide, restoring missing connectivity parameters after an upgrade, and separating application identities for multiple servers, you can maintain a healthy and more secure Microsoft Entra Connect environment using application-based authentication.
 
-Always use the Microsoft Entra Connect wizard or documented PowerShell commands for configuration changes. For more information on setting up and managing ABA, see [Authenticate to Microsoft Entra ID by Using Application Identity](connect/authenticate-application-id).
+Always use the Microsoft Entra Connect wizard or documented PowerShell commands for configuration changes. For more information on setting up and managing ABA, see [Authenticate to Microsoft Entra ID by Using Application Identity](connect/authenticate-application-id.md).

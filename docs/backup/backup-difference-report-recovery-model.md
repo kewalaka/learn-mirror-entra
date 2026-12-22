@@ -46,7 +46,7 @@ Microsoft Entra Backup and Recovery automatically backs up supported tenant obje
 - Authorization policy
 - Organization
 
-For a full list of supported attributes, see [Supported objects and attributes](scope-supported-objects-limitations).
+For a full list of supported attributes, see [Supported objects and attributes](scope-supported-objects-limitations.md).
 
 Backups are created automatically once per day. Select from retained backups when you create a difference report or start recovery.
 
@@ -121,9 +121,9 @@ Backup and Recovery doesn't create new objects or hard-delete objects from your 
 
 Warning
 
-Hard-deleted objects can't be recovered. [Configure Hard Deletion Protection](configure-hard-deletion-protection) to block permanent deletion of supported objects during the first seven days after they're soft deleted. You can also configure [protected actions](/en-us/entra/identity/role-based-access-control/protected-actions-overview) to protect hard-deletion permissions.
+Hard-deleted objects can't be recovered. [Configure Hard Deletion Protection](configure-hard-deletion-protection.md) to block permanent deletion of supported objects during the first seven days after they're soft deleted. You can also configure [protected actions](../identity/role-based-access-control/protected-actions-overview.md) to protect hard-deletion permissions.
 
-For soft-deleted users, Microsoft 365 Groups, cloud security groups, application registrations, and service principals, you can also use [soft deletion](soft-deletion) within the 30-day retention window.
+For soft-deleted users, Microsoft 365 Groups, cloud security groups, application registrations, and service principals, you can also use [soft deletion](soft-deletion.md) within the 30-day retention window.
 
 On-premises synchronized objects can't be recovered through Backup and Recovery, because the source of authority is on-premises Active Directory. Recover these objects in on-premises Active Directory instead. Changes to synced objects still appear in difference reports.
 

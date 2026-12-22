@@ -40,45 +40,45 @@ Microsoft Entra External ID is a solution for managing your external identities 
 
 ### Overview
 
-- [Compare External ID solutions](external-identities-overview)
-- [What is Microsoft Entra B2B collaboration?](what-is-b2b)
-- [What is Microsoft Entra B2B direct connect?](b2b-direct-connect-overview)
+- [Compare External ID solutions](external-identities-overview.md)
+- [What is Microsoft Entra B2B collaboration?](what-is-b2b.md)
+- [What is Microsoft Entra B2B direct connect?](b2b-direct-connect-overview.md)
 
 ## Collaborate with users outside your org (B2B)
 
 ### Concept
 
-- [Overview of cross-tenant access settings](cross-tenant-access-overview)
-- [B2B collaboration user properties](user-properties)
-- [How a B2B collaboration user redeems an invitation](redemption-experience)
+- [Overview of cross-tenant access settings](cross-tenant-access-overview.md)
+- [B2B collaboration user properties](user-properties.md)
+- [How a B2B collaboration user redeems an invitation](redemption-experience.md)
 
 ### How-To Guide
 
-- [Configure your external collaboration settings](external-collaboration-settings-configure)
-- [Configure cross-tenant access for B2B collaboration](cross-tenant-access-settings-b2b-collaboration)
-- [Set up SAML/WS-Fed IdP federation](direct-federation)
-- [Set up One-time passcodes](one-time-passcode)
-- [Add and invite guest users](add-users-administrator)
+- [Configure your external collaboration settings](external-collaboration-settings-configure.md)
+- [Configure cross-tenant access for B2B collaboration](cross-tenant-access-settings-b2b-collaboration.md)
+- [Set up SAML/WS-Fed IdP federation](direct-federation.md)
+- [Set up One-time passcodes](one-time-passcode.md)
+- [Add and invite guest users](add-users-administrator.md)
 
 ## Self-service sign-up flows for B2B guest users
 
 ### Overview
 
-- [What is self-service sign-up?](self-service-sign-up-overview)
+- [What is self-service sign-up?](self-service-sign-up-overview.md)
 
 ### sample
 
-- [API connector code samples for user flows](code-samples-self-service-sign-up)
+- [API connector code samples for user flows](code-samples-self-service-sign-up.md)
 
 ### How-To Guide
 
-- [Add a self-service sign-up user flow](self-service-sign-up-user-flow)
-- [Define custom attributes for user flows](user-flow-add-custom-attributes)
+- [Add a self-service sign-up user flow](self-service-sign-up-user-flow.md)
+- [Define custom attributes for user flows](user-flow-add-custom-attributes.md)
 
 ## Multitenant organizations
 
 ### Overview
 
-- [Multitenant organization capabilities](/en-us/entra/identity/multi-tenant-organizations/overview)
-- [What is a multitenant organization?](/en-us/entra/identity/multi-tenant-organizations/multi-tenant-organization-overview)
-- [What is cross-tenant synchronization?](/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview)
+- [Multitenant organization capabilities](../identity/multi-tenant-organizations/overview.md)
+- [What is a multitenant organization?](../identity/multi-tenant-organizations/multi-tenant-organization-overview.md)
+- [What is cross-tenant synchronization?](../identity/multi-tenant-organizations/cross-tenant-synchronization-overview.md)

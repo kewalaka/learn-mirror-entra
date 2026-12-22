@@ -63,10 +63,10 @@ Azure control plane operations are managed by Azure Resource Manager and use Azu
 
 Learn more:
 
-- [What is Azure Resource Manager?](/en-us/azure/azure-resource-manager/management/overview)
-- [What is Azure role-based Azure RBAC?](/en-us/azure/role-based-access-control/overview)
-- [Azure control plane and data plane](/en-us/azure/azure-resource-manager/management/control-plane-and-data-plane)
-- [Azure services that can use managed identities to access other services](../identity/managed-identities-azure-resources/managed-identities-status)
+- [What is Azure Resource Manager?](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview)
+- [What is Azure role-based Azure RBAC?](https://learn.microsoft.com/en-us/azure/role-based-access-control/overview)
+- [Azure control plane and data plane](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/control-plane-and-data-plane)
+- [Azure services that can use managed identities to access other services](../identity/managed-identities-azure-resources/managed-identities-status.md)
 
 ## System-assigned and user-assigned managed identities
 
@@ -99,7 +99,7 @@ To find managed identities, you can use:
 2. In the left navigation, select **Enterprise applications**.
 3. In the **Application type** column, under **Value**, select the down-arrow to select **Managed Identities**.
 
-    ![Screenshot of the Managed Identities option under Values, in the Application type column.](media/govern-service-accounts/service-accounts-managed-identities.png)
+    ![Screenshot of the Managed Identities option under Values, in the Application type column.](https://learn.microsoft.com/en-us/entra/architecture/media/govern-service-accounts/service-accounts-managed-identities.png)
 
 ### Microsoft Graph
 
@@ -107,7 +107,7 @@ Use the following GET request to Microsoft Graph to get a list of managed identi
 
 `https://graph.microsoft.com/v1.0/servicePrincipals?$filter=(servicePrincipalType eq 'ManagedIdentity')`
 
-You can filter these requests. For more information, see [GET servicePrincipal](/en-us/graph/api/serviceprincipal-get?view=graph-rest-1.0&amp;tabs=http&amp;preserve-view=true).
+You can filter these requests. For more information, see [GET servicePrincipal](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-get?view=graph-rest-1.0&tabs=http&preserve-view=true).
 
 ## Assess managed identity security
 

@@ -39,10 +39,10 @@ Use the information in this article for National Institute of Standards and Tech
 
 Before obtaining AAL2, you can review the following resources:
 
-- [NIST overview](nist-overview): Understand AAL levels
-- [Authentication basics](nist-authentication-basics): Terminology and authentication types
-- [NIST authenticator types](nist-authenticator-types): Authenticator types
-- [NIST AALs](nist-about-authenticator-assurance-levels): AAL components and Microsoft Entra authentication methods
+- [NIST overview](nist-overview.md): Understand AAL levels
+- [Authentication basics](nist-authentication-basics.md): Terminology and authentication types
+- [NIST authenticator types](nist-authenticator-types.md): Authenticator types
+- [NIST AALs](nist-about-authenticator-assurance-levels.md): AAL components and Microsoft Entra authentication methods
 
 ## Permitted authenticator types
 
@@ -55,13 +55,13 @@ Use Microsoft authentication methods to meet required NIST authenticator types.
 | **Additional methods** |  |
 | Password **OR** QR Code (PIN) **AND**Single-factor hardware protected certificate | Memorized secret **AND**Single-factor cryptographic hardware |
 
-^1^ Passkey in Microsoft Authenticator is overall considered partial AAL3 and can qualify as AAL3 on platforms with FIPS 140 Level 2 Overall (or higher) and FIPS 140 level 3 physical security (or higher). For additional information on FIPS 140 compliance for Microsoft Authenticator (iOS/Android) See [FIPS 140 compliant for Microsoft Entra authentication](../identity/authentication/concept-authentication-authenticator-app#fips-140-compliant-for-microsoft-entra-authentication)
+^1^ Passkey in Microsoft Authenticator is overall considered partial AAL3 and can qualify as AAL3 on platforms with FIPS 140 Level 2 Overall (or higher) and FIPS 140 level 3 physical security (or higher). For additional information on FIPS 140 compliance for Microsoft Authenticator (iOS/Android) See [FIPS 140 compliant for Microsoft Entra authentication](../identity/authentication/concept-authentication-authenticator-app.md#fips-140-compliant-for-microsoft-entra-authentication)
 
 ### Recommendations
 
 For AAL3, we recommend using a multi-factor cryptographic hardware authenticator that provides passwordless authentication eliminating the greatest attack surface, the password.
 
-For guidance, see [Plan a passwordless authentication deployment in Microsoft Entra ID](../identity/authentication/howto-authentication-passwordless-deployment). See also [Windows Hello for Business deployment guide](/en-us/windows/security/identity-protection/hello-for-business/hello-deployment-guide).
+For guidance, see [Plan a passwordless authentication deployment in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-deployment). See also [Windows Hello for Business deployment guide](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-deployment-guide).
 
 ## FIPS 140 validation
 
@@ -82,7 +82,7 @@ Authenticators are required to be:
 
 Single-factor hardware protected certificate used with Windows device meet this requirement when:
 
-- You run [Windows in a FIPS-140 approved mode](/en-us/windows/security/security-foundations/certification/fips-140-validation)
+- You run [Windows in a FIPS-140 approved mode](https://learn.microsoft.com/en-us/windows/security/security-foundations/certification/fips-140-validation)
 - On a machine with a TPM that's FIPS 140 Level 1 Overall, or higher, with FIPS 140 Level 3 Physical Security
 
     - Find compliant TPMs: search for Trusted Platform Module and TPM on [Cryptographic Module Validation Program](https://csrc.nist.gov/Projects/cryptographic-module-validation-program/validated-modules/Search).
@@ -98,7 +98,7 @@ Authenticators are required to be:
 
 FIDO 2 security keys, smart cards, and Windows Hello for Business can help you meet these requirements.
 
-- Multiple FIDO2 security key providers meet FIPS requirements. We recommend you review the list of [supported FIDO2 key vendors](../identity/authentication/concept-fido2-hardware-vendor). Consult with your provider for current FIPS validation status.
+- Multiple FIDO2 security key providers meet FIPS requirements. We recommend you review the list of [supported FIDO2 key vendors](../identity/authentication/concept-fido2-hardware-vendor.md). Consult with your provider for current FIPS validation status.
 - Smart cards are a proven technology. Multiple vendor products meet FIPS requirements.
 
     - Learn more on [Cryptographic Module Validation Program](https://csrc.nist.gov/Projects/cryptographic-module-validation-program/validated-modules/Search)
@@ -119,13 +119,13 @@ Apple macOS 13 (and above) are FIPS 140 Level 2 Overall, with most devices also 
 
 #### Passkey in Microsoft Authenticator
 
-For additional information on FIPS 140 compliance for Microsoft Authenticator (iOS/Android) See [FIPS 140 compliant for Microsoft Entra authentication](../identity/authentication/concept-authentication-authenticator-app#fips-140-compliant-for-microsoft-entra-authentication)
+For additional information on FIPS 140 compliance for Microsoft Authenticator (iOS/Android) See [FIPS 140 compliant for Microsoft Entra authentication](../identity/authentication/concept-authentication-authenticator-app.md#fips-140-compliant-for-microsoft-entra-authentication)
 
 ## Reauthentication
 
 For AAL3, NIST requirements are reauthentication every 12 hours, regardless of user activity. Reauthentication is recommended after a period of inactivity 15 minutes or longer. Presenting both factors is required.
 
-To meet the requirement for reauthentication, regardless of user activity, Microsoft recommends configuring [user sign-in frequency](../identity/conditional-access/howto-conditional-access-session-lifetime) to 12 hours.
+To meet the requirement for reauthentication, regardless of user activity, Microsoft recommends configuring [user sign-in frequency](../identity/conditional-access/howto-conditional-access-session-lifetime.md) to 12 hours.
 
 NIST allows for compensating controls to confirm subscriber presence:
 

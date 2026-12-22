@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Zonka Feedback single sign-on (SSO) enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Zonka Feedback into Microsoft Entra ID, you need to add Zonka Feedback from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Zonka Feedback** in the search box.
 4. Select **Zonka Feedback** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Zonka Feedback
 
@@ -91,12 +91,12 @@ To configure and test Microsoft Entra SSO with Zonka Feedback, perform the follo
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Zonka Feedback** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows how to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows how to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type the value: `zonkafeedback`
@@ -116,14 +116,14 @@ Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin ce
     | `https://e.zonkafeedback.com/api/v1/sso/saml` |
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/certificatebase64.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Zonka Feedback** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Screenshot shows to copy configuration URLs.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration URLs.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Zonka Feedback SSO
 
@@ -131,7 +131,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. Go to **Settings (gear icon)** &gt; **Account** &gt; and select **SSO**.
 3. In the **Single Sign On** page, perform the following steps.
 
-    ![Screenshot shows settings of the configuration.](media/zonka-feedback-tutorial/settings.png)
+    ![Screenshot shows settings of the configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zonka-feedback-tutorial/settings.png)
 
     1. In the **SSO Provider** section, select **Microsoft Entra ID** radio button.
     2. In the **SAML SSO URL** textbox, paste the **Login URL**, which you have copied from the Microsoft Entra admin center.
@@ -144,10 +144,10 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 1. In a different web browser window, sign into Zonka Feedback website as an administrator.
 2. Navigate to **Settings** &gt; **Users** &gt; **All Users** and select **Add User**.
 
-    ![Screenshot shows how to create users in application.](media/zonka-feedback-tutorial/create.png)
+    ![Screenshot shows how to create users in application.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zonka-feedback-tutorial/create.png)
 3. In the **Invite New Users** section, perform the following steps:
 
-    ![Screenshot shows how to create new users in the page.](media/zonka-feedback-tutorial/details.png)
+    ![Screenshot shows how to create new users in the page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zonka-feedback-tutorial/details.png)
 
     1. Enter a valid email address in the textbox.
     2. Select **Invite**.

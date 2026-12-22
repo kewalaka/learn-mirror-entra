@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Humanity single sign-on (SSO) enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Humanity into Microsoft Entra ID, you need to add Humanity from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Humanity** in the search box.
 4. Select **Humanity** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Humanity
 
@@ -91,12 +91,12 @@ To configure and test Microsoft Entra SSO with Humanity, perform the following s
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Humanity** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type the URL: `https://company.humanity.com/app/`
@@ -108,27 +108,27 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier and Sign on URL. Contact the Humanity client support team to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Humanity** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Humanity SSO
 
 1. In a different web browser window, log in to your **Humanity** company site as an administrator.
 2. In the menu on the top, select **Admin**.
 
-    ![Admin](media/shiftplanning-tutorial/menu.png)
+    ![Admin](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/shiftplanning-tutorial/menu.png)
 3. Under **Integration**, select **Single Sign-On**.
 
-    ![Screenshot shows Single Sign-On selected from the Integration menu.](media/shiftplanning-tutorial/integration.png)
+    ![Screenshot shows Single Sign-On selected from the Integration menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/shiftplanning-tutorial/integration.png)
 4. In the **Single Sign-On** section, perform the following steps:
 
-    ![Screenshot shows the Single Sign-On section where you can enter the values described.](media/shiftplanning-tutorial/settings.png)
+    ![Screenshot shows the Single Sign-On section where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/shiftplanning-tutorial/settings.png)
 
     a. Select **SAML Enabled**.
 
@@ -151,16 +151,16 @@ In order to enable Microsoft Entra users to log in to Humanity, they must be pro
 1. Log in to your **Humanity** company site as an administrator.
 2. Select **Admin**.
 
-    ![Admin](media/shiftplanning-tutorial/menu.png)
+    ![Admin](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/shiftplanning-tutorial/menu.png)
 3. Select **Staff**.
 
-    ![Staff](media/shiftplanning-tutorial/profile.png)
+    ![Staff](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/shiftplanning-tutorial/profile.png)
 4. Under **Actions**, select **Add Employees**.
 
-    ![Add Employees](media/shiftplanning-tutorial/actions.png)
+    ![Add Employees](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/shiftplanning-tutorial/actions.png)
 5. In the **Add Employees** section, perform the following steps:
 
-    ![Save Employees](media/shiftplanning-tutorial/accounts.png)
+    ![Save Employees](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/shiftplanning-tutorial/accounts.png)
 
     a. Type the **First Name**, **Last Name**, and **Email** of a valid Microsoft Entra account you want to provision into the related textboxes.
 
@@ -176,4 +176,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, this option redirects to Humanity Sign-on URL where you can initiate the login flow.
 - Go to Humanity Sign-on URL directly and initiate the login flow from there.
-- You can use Microsoft My Apps. When you select the Humanity tile in the My Apps, this option redirects to Humanity Sign-on URL. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+- You can use Microsoft My Apps. When you select the Humanity tile in the My Apps, this option redirects to Humanity Sign-on URL. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

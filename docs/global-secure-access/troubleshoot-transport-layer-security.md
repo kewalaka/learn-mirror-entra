@@ -146,7 +146,7 @@ Mobile applications might fail when TLS inspection is enabled due to certificate
 
 ### Troubleshooting steps
 
-Create a TLS bypass rule to exclude the application's destination FQDNs from TLS inspection. For detailed steps, see [Configure Transport Layer Security inspection policies](how-to-transport-layer-security).
+Create a TLS bypass rule to exclude the application's destination FQDNs from TLS inspection. For detailed steps, see [Configure Transport Layer Security inspection policies](how-to-transport-layer-security.md).
 
 ## An internal certificate already exists
 
@@ -156,7 +156,7 @@ For preview customers with a legacy TLS configuration, when creating a Certifica
 
 To resolve this issue:
 
-1. Sign in to the Microsoft Entra admin center with [custom TLS inspection settings](https://aka.ms/tlspreview-portal) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the Microsoft Entra admin center with [custom TLS inspection settings](https://aka.ms/tlspreview-portal) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Settings** &gt; **Session management**.
 3. Select the **TLS Inspection** tab.
 4. Select and delete the Certificate URL.

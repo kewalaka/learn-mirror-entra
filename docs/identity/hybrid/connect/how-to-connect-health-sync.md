@@ -36,11 +36,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Using Microsoft Entra Connect Health with sync - Microsoft Entra ID
 
-The following documentation is specific to monitoring Microsoft Entra Connect (Sync) with Microsoft Entra Connect Health. For information on monitoring AD FS with Microsoft Entra Connect Health see [Using Microsoft Entra Connect Health with AD FS](how-to-connect-health-adfs). Additionally, for information on monitoring Active Directory Domain Services with Microsoft Entra Connect Health see [Using Microsoft Entra Connect Health with AD DS](how-to-connect-health-adds).
+The following documentation is specific to monitoring Microsoft Entra Connect (Sync) with Microsoft Entra Connect Health. For information on monitoring AD FS with Microsoft Entra Connect Health see [Using Microsoft Entra Connect Health with AD FS](how-to-connect-health-adfs.md). Additionally, for information on monitoring Active Directory Domain Services with Microsoft Entra Connect Health see [Using Microsoft Entra Connect Health with AD DS](how-to-connect-health-adds.md).
 
 ## Prerequisites
 
-Before you use Microsoft Entra Connect Health for sync, install the Microsoft Entra Connect Health agent on each Microsoft Entra Connect Sync server. The agent is supported on Windows Server 2016, 2019, 2022, and 2025. For installation steps, requirements, and the full list of supported Windows Server versions, see [Install the Microsoft Entra Connect Health agents](how-to-connect-health-agent-install).
+Before you use Microsoft Entra Connect Health for sync, install the Microsoft Entra Connect Health agent on each Microsoft Entra Connect Sync server. The agent is supported on Windows Server 2016, 2019, 2022, and 2025. For installation steps, requirements, and the full list of supported Windows Server versions, see [Install the Microsoft Entra Connect Health agents](how-to-connect-health-agent-install.md).
 
 Important
 
@@ -48,7 +48,7 @@ Microsoft Entra Connect Health for Sync requires Microsoft Entra Connect Sync V2
 
 Open [Microsoft Entra Connect Health](https://aka.ms/aadconnecthealth), select **Sync services**, and then select a service. The overview brings together server health, active and recently resolved alerts, synchronization errors, and data freshness status. Select a server, alert summary, or sync error card to open the corresponding details.
 
-[![Screenshot of the Connect Health Sync service overview with callouts for monitored servers, alert summary, and synchronization error status.](media/how-to-connect-health-sync/connect-health-sync-service-overview.png)](media/how-to-connect-health-sync/connect-health-sync-service-overview.png#lightbox)
+[![Screenshot of the Connect Health Sync service overview with callouts for monitored servers, alert summary, and synchronization error status.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-sync/connect-health-sync-service-overview.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-sync/connect-health-sync-service-overview.png#lightbox)
 
 ## Alerts for Microsoft Entra Connect Health for sync
 
@@ -85,7 +85,7 @@ Select **View detailed monitoring** on the **Export statistics** chart to open a
 
 This feature provides a report about synchronization errors that can occur when identity data is synchronized between Windows Server AD and Microsoft Entra ID using Microsoft Entra Connect.
 
-- The report covers errors recorded by the sync client (Microsoft Entra Connect version [2.5.79.0 or higher](reference-connect-version-history))
+- The report covers errors recorded by the sync client (Microsoft Entra Connect version [2.5.79.0 or higher](reference-connect-version-history.md))
 - It includes the errors that occurred in the last synchronization operation on the sync engine. ("Export" on the Microsoft Entra Connector.)
 - Microsoft Entra Connect Health agent for sync must have outbound connectivity to the required end points for the report to include the latest data.
 - The report is **updated after every 30 minutes** using the data uploaded by Microsoft Entra Connect Health agent for sync. It provides the following key capabilities
@@ -96,7 +96,7 @@ This feature provides a report about synchronization errors that can occur when 
     - Side by side comparison of Objects with error due to a conflict
     - Download the error report as a CSV file
 
-[![Screenshot of the Connect Health Sync errors page with callouts for command bar actions, error categories, and the error list.](media/how-to-connect-health-sync/connect-health-sync-errors.png)](media/how-to-connect-health-sync/connect-health-sync-errors.png#lightbox)
+[![Screenshot of the Connect Health Sync errors page with callouts for command bar actions, error categories, and the error list.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-sync/connect-health-sync-errors.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-sync/connect-health-sync-errors.png#lightbox)
 
 ### Categorization of Errors
 
@@ -130,4 +130,4 @@ Select **Export** on the command bar to download a CSV file that contains the re
 
 ### Diagnose and remediate sync errors
 
-For supported duplicate-attribute sync error scenarios that involve a user source anchor update, select **Fix this error** for an item to start the guided **Fix Synchronization Error** experience. For more information, see [Diagnose and remediate duplicated attribute sync errors](how-to-connect-health-diagnose-sync-errors).
+For supported duplicate-attribute sync error scenarios that involve a user source anchor update, select **Fix this error** for an item to start the guided **Fix Synchronization Error** experience. For more information, see [Diagnose and remediate duplicated attribute sync errors](how-to-connect-health-diagnose-sync-errors.md).

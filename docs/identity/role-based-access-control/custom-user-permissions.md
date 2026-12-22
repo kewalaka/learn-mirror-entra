@@ -49,7 +49,7 @@ User management permissions can be used in custom role definitions in Microsoft 
 - Update password policies of users
 - Read assignments and memberships of users
 
-This article lists the permissions you can use in your custom roles for different user management scenarios. For information about how to create custom roles, see [Create a custom role in Microsoft Entra ID](custom-create).
+This article lists the permissions you can use in your custom roles for different user management scenarios. For information about how to create custom roles, see [Create a custom role in Microsoft Entra ID](custom-create.md).
 
 ## License requirements
 

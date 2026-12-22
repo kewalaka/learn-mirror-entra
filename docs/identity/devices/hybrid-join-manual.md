@@ -35,18 +35,18 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Manual configuration for Microsoft Entra hybrid join - Microsoft Entra ID
 
-If using Microsoft Entra Connect is an option for you, see the guidance in [Configure Microsoft Entra hybrid join](how-to-hybrid-join). Using the automation in Microsoft Entra Connect, significantly simplifies the configuration of Microsoft Entra hybrid join.
+If using Microsoft Entra Connect is an option for you, see the guidance in [Configure Microsoft Entra hybrid join](how-to-hybrid-join.md). Using the automation in Microsoft Entra Connect, significantly simplifies the configuration of Microsoft Entra hybrid join.
 
 This article covers the manual configuration of requirements for Microsoft Entra hybrid join including steps for managed and federated domains.
 
 ## Prerequisites
 
 - [Microsoft Entra Connect](https://www.microsoft.com/download/details.aspx?id=47594)
-    - To get device registration sync join to succeed, as part of the device registration configuration, don't exclude the default device attributes from your Microsoft Entra Connect Sync configuration. To learn more about default device attributes synced to Microsoft Entra ID, see [Attributes synchronized by Microsoft Entra Connect](../hybrid/connect/reference-connect-sync-attributes-synchronized#windows-10).
-    - If the computer objects of the devices you want to be Microsoft Entra hybrid joined belong to specific organizational units (OUs), configure the correct OUs to sync in Microsoft Entra Connect. To learn more about how to sync computer objects by using Microsoft Entra Connect, see [Organizational unit–based filtering](../hybrid/connect/how-to-connect-sync-configure-filtering#organizational-unitbased-filtering).
+    - To get device registration sync join to succeed, as part of the device registration configuration, don't exclude the default device attributes from your Microsoft Entra Connect Sync configuration. To learn more about default device attributes synced to Microsoft Entra ID, see [Attributes synchronized by Microsoft Entra Connect](../hybrid/connect/reference-connect-sync-attributes-synchronized.md#windows-10).
+    - If the computer objects of the devices you want to be Microsoft Entra hybrid joined belong to specific organizational units (OUs), configure the correct OUs to sync in Microsoft Entra Connect. To learn more about how to sync computer objects by using Microsoft Entra Connect, see [Organizational unit–based filtering](../hybrid/connect/how-to-connect-sync-configure-filtering.md#organizational-unitbased-filtering).
 - Enterprise administrator credentials for each of the on-premises Active Directory Domain Services forests.
 - (**For federated domains**) Windows Server with Active Directory Federation Services installed.
-- Users can register their devices with Microsoft Entra ID. More information about this setting can be found under the heading **Configure device settings**, in the article, [Configure device settings](manage-device-identities#configure-device-settings).
+- Users can register their devices with Microsoft Entra ID. More information about this setting can be found under the heading **Configure device settings**, in the article, [Configure device settings](manage-device-identities.md#configure-device-settings).
 
 Microsoft Entra hybrid join requires devices to have access to the following Microsoft resources from inside your organization's network:
 
@@ -60,9 +60,9 @@ Warning
 
 If your organization uses proxy servers that intercept SSL traffic for scenarios like data loss prevention or Microsoft Entra tenant restrictions, ensure that traffic to these URLs are excluded from TLS break-and-inspect. Failure to exclude these URLs might cause interference with client certificate authentication, cause issues with device registration, and device-based Conditional Access.
 
-If your organization requires access to the internet via an outbound proxy, you can use [Web Proxy Auto-Discovery (WPAD)](/en-us/previous-versions/tn-archive/cc995261%28v=technet.10%29) to enable Windows 10 or newer computers for device registration with Microsoft Entra ID. To address issues configuring and managing WPAD, see [Troubleshooting Automatic Detection](/en-us/previous-versions/tn-archive/cc302643%28v=technet.10%29).
+If your organization requires access to the internet via an outbound proxy, you can use [Web Proxy Auto-Discovery (WPAD)](https://learn.microsoft.com/en-us/previous-versions/tn-archive/cc995261%28v=technet.10%29) to enable Windows 10 or newer computers for device registration with Microsoft Entra ID. To address issues configuring and managing WPAD, see [Troubleshooting Automatic Detection](https://learn.microsoft.com/en-us/previous-versions/tn-archive/cc302643%28v=technet.10%29).
 
-If you don't use WPAD, you can configure WinHTTP proxy settings on your computer beginning with Windows 10 1709. For more information, see [WinHTTP Proxy Settings deployed by Group Policy Object (GPO)](/en-us/archive/blogs/netgeeks/winhttp-proxy-settings-deployed-by-gpo).
+If you don't use WPAD, you can configure WinHTTP proxy settings on your computer beginning with Windows 10 1709. For more information, see [WinHTTP Proxy Settings deployed by Group Policy Object (GPO)](https://learn.microsoft.com/en-us/archive/blogs/netgeeks/winhttp-proxy-settings-deployed-by-gpo).
 
 Note
 
@@ -70,7 +70,7 @@ If you configure proxy settings on your computer by using WinHTTP settings, any 
 
 If your organization requires access to the internet via an authenticated outbound proxy, make sure that your Windows 10 or newer computers can successfully authenticate to the outbound proxy. Because Windows 10 or newer computers run device registration by using machine context, configure outbound proxy authentication by using machine context. Follow up with your outbound proxy provider on the configuration requirements.
 
-Verify devices can access the required Microsoft resources under the system account by using the [Test Device Registration Connectivity](/en-us/samples/azure-samples/testdeviceregconnectivity/testdeviceregconnectivity/) script.
+Verify devices can access the required Microsoft resources under the system account by using the [Test Device Registration Connectivity](https://learn.microsoft.com/en-us/samples/azure-samples/testdeviceregconnectivity/testdeviceregconnectivity/) script.
 
 ## Configuration
 
@@ -79,15 +79,15 @@ You can configure Microsoft Entra hybrid joined devices for various types of Win
 - For managed and federated domains, you must configure a service connection point (SCP).
 - For federated domains, you must ensure that your federation service is configured to issue the appropriate claims.
 
-After these configurations are complete, follow the guidance to [verify registration](how-to-hybrid-join-verify).
+After these configurations are complete, follow the guidance to [verify registration](how-to-hybrid-join-verify.md).
 
 ### Configure a service connection point
 
 Your devices use a service connection point (SCP) object during the registration to discover Microsoft Entra tenant information. In your on-premises Active Directory instance, the SCP object for the Microsoft Entra hybrid joined devices must exist in the configuration naming context partition of the computer's forest. There's only one configuration naming context per forest. In a multi-forest Active Directory configuration, the service connection point must exist in all forests that contain domain-joined computers.
 
-The SCP object contains two keywords values – `azureADid:<TenantID>` and `azureADName:<verified domain>`. The `<verified domain>` value in the `azureADName` keyword dictates the type of the device registration flow (federated or managed) the device will follow after reading the SCP value from your on-premises Active Directory instance. More about the managed and federated flows can be found in the article [How Microsoft Entra device registration works](device-registration-how-it-works).
+The SCP object contains two keywords values – `azureADid:<TenantID>` and `azureADName:<verified domain>`. The `<verified domain>` value in the `azureADName` keyword dictates the type of the device registration flow (federated or managed) the device will follow after reading the SCP value from your on-premises Active Directory instance. More about the managed and federated flows can be found in the article [How Microsoft Entra device registration works](device-registration-how-it-works.md).
 
-You can use the [**Get-ADRootDSE**](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/ee617246%28v=technet.10%29) cmdlet to retrieve the configuration naming context of your forest.
+You can use the [**Get-ADRootDSE**](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/ee617246%28v=technet.10%29) cmdlet to retrieve the configuration naming context of your forest.
 
 For a forest with the Active Directory domain name *fabrikam.com*, the configuration naming context is:
 
@@ -131,7 +131,7 @@ When you're using AD FS, you need to enable the following WS-Trust endpoints:
 
 Warning
 
-Both **adfs/services/trust/2005/windowstransport** and **adfs/services/trust/13/windowstransport** should be enabled as intranet facing endpoints only and must NOT be exposed as extranet facing endpoints through the Web Application Proxy. To learn more on how to disable WS-Trust Windows endpoints, see [Disable WS-Trust Windows endpoints on the proxy](/en-us/windows-server/identity/ad-fs/deployment/best-practices-securing-ad-fs#disable-ws-trust-windows-endpoints-on-the-proxy-ie-from-extranet). You can see what endpoints are enabled through the AD FS management console under **Service** &gt; **Endpoints**.
+Both **adfs/services/trust/2005/windowstransport** and **adfs/services/trust/13/windowstransport** should be enabled as intranet facing endpoints only and must NOT be exposed as extranet facing endpoints through the Web Application Proxy. To learn more on how to disable WS-Trust Windows endpoints, see [Disable WS-Trust Windows endpoints on the proxy](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/best-practices-securing-ad-fs#disable-ws-trust-windows-endpoints-on-the-proxy-ie-from-extranet). You can see what endpoints are enabled through the AD FS management console under **Service** &gt; **Endpoints**.
 
 Note
 
@@ -271,11 +271,11 @@ c:[
 
 In the preceding claim, `<verified-domain-name>` is a placeholder. Replace it with one of your verified domain names in Microsoft Entra ID. For example, use `Value = "http://contoso.com/adfs/services/trust/"`.
 
-For more information about verified domain names, see [Add a custom domain name to Microsoft Entra ID](../../fundamentals/add-custom-domain).
+For more information about verified domain names, see [Add a custom domain name to Microsoft Entra ID](../../fundamentals/add-custom-domain.md).
 
-To get a list of your verified company domains, you can use the [Get-MgDomain](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdomain) cmdlet.
+To get a list of your verified company domains, you can use the [Get-MgDomain](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdomain) cmdlet.
 
-![List of company domains](media/hybrid-join-manual/01.png)
+![List of company domains](https://learn.microsoft.com/en-us/entra/identity/devices/media/hybrid-join-manual/01.png)
 
 #### Issue ImmutableID for the computer when one for users exists (for example, using mS-DS-ConsistencyGuid as the source for ImmutableID)
 
@@ -442,5 +442,5 @@ If you issue an **ImmutableID** claim for user accounts, set the value of **$imm
 
 If you experience issues completing Microsoft Entra hybrid join for domain-joined Windows devices, see:
 
-- [Troubleshooting devices using dsregcmd command](troubleshoot-device-dsregcmd)
-- [Troubleshooting Microsoft Entra hybrid joined devices](troubleshoot-hybrid-join-windows-current)
+- [Troubleshooting devices using dsregcmd command](troubleshoot-device-dsregcmd.md)
+- [Troubleshooting Microsoft Entra hybrid joined devices](troubleshoot-hybrid-join-windows-current.md)

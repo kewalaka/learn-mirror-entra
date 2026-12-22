@@ -40,11 +40,11 @@ In this tutorial, you work for WoodGrove Bank as an IT administrator. You’ve b
 - Microsoft Entra ID P2 or Microsoft Entra ID Governance
 - Enterprise Mobility + Security (EMS) E5 license
 
-For more information, see [License requirements](entitlement-management-overview#license-requirements).
+For more information, see [License requirements](entitlement-management-overview.md#license-requirements).
 
 ## Step 1: Configure basics
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -72,7 +72,7 @@ For more information, see [License requirements](entitlement-management-overview
 4. The following settings allow you to configure how your approvals work for your external users:
 5. For **Require requestor justification**, leave this as **Yes**.
 6. For **How many stages** leave this as **1**.
-7. For Approver scenario, select **Internal sponsor**. This option comes from a configured [Connected Org](entitlement-management-organization) where you can sponsors for specific organizations you're working with. This allows you to set someone specified in the Connected Org from within your organization to be the approver.
+7. For Approver scenario, select **Internal sponsor**. This option comes from a configured [Connected Org](entitlement-management-organization.md) where you can sponsors for specific organizations you're working with. This allows you to set someone specified in the Connected Org from within your organization to be the approver.
 8. For **Decision must be made in how many days?** leave this as **14**.
 9. For **Require approver justification** leave this as **Yes**.
 10. Set **Enable new requests and assignments** to **Yes** to enable this access package to be requested as soon as it's created.
@@ -87,7 +87,7 @@ For more information, see [License requirements](entitlement-management-overview
 1. Select **Next** to open the **Lifecycle** tab
 2. In the **Expiration** section, set **Access package assignment expire** to **Number of days**.
 3. Set **Assignment expire after** to **60** days. This field determines when your guest users have to renew their access.
-4. You can also configure **Access Reviews** which allows periodic checks of whether the guest still needs access to the access package. A review can be a self-review or you can set specific reviews for this task. For more information, see [Access Reviews](entitlement-management-access-reviews-create).
+4. You can also configure **Access Reviews** which allows periodic checks of whether the guest still needs access to the access package. A review can be a self-review or you can set specific reviews for this task. For more information, see [Access Reviews](entitlement-management-access-reviews-create.md).
 
 ## Step 6: Review and create your access package
 
@@ -100,7 +100,7 @@ For more information, see [License requirements](entitlement-management-overview
 
 In this step, you can delete the **External user package** access package.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 

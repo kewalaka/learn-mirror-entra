@@ -56,39 +56,39 @@ The following topologies are supported for provisioning from Active Directory to
 
 ### Single forest, single Microsoft Entra tenant
 
-![Diagram that shows the topology for a single forest and a single tenant.](../../../includes/governance/media/tutorial-single-forest/diagram-2.png)
+![Diagram that shows the topology for a single forest and a single tenant.](https://learn.microsoft.com/en-us/entra/includes/governance/media/tutorial-single-forest/diagram-2.png)
 
-The simplest topology is a single on-premises forest, with one or multiple domains, and a single Microsoft Entra tenant. For an example of this scenario see [Tutorial: A single forest with a single Microsoft Entra tenant](tutorial-single-forest)
+The simplest topology is a single on-premises forest, with one or multiple domains, and a single Microsoft Entra tenant. For an example of this scenario see [Tutorial: A single forest with a single Microsoft Entra tenant](tutorial-single-forest.md)
 
 ### Multi-forest, single Microsoft Entra tenant
 
-![Diagram that shows a multi-forest topology with a single Microsoft Entra tenant.](media/plan-cloud-provisioning-topologies/multi-forest-2.png)
+![Diagram that shows a multi-forest topology with a single Microsoft Entra tenant.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/plan-cloud-provisioning-topologies/multi-forest-2.png)
 
 Multiple AD forests are a common topology, with one or multiple domains, and a single Microsoft Entra tenant.
 
 ### Existing forest with Microsoft Entra Connect, new forest with cloud Provisioning
 
-![Diagram that shows the topology for an existing forest and a new forest.](media/tutorial-existing-forest/existing-forest-new-forest-2.png)
+![Diagram that shows the topology for an existing forest and a new forest.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-existing-forest/existing-forest-new-forest-2.png)
 
-This scenario topology is similar to the multi-forest scenario. However, this one involves an existing Microsoft Entra Connect environment and then bringing on a new forest using Microsoft Entra Cloud Sync. For an example of this scenario see [Tutorial: An existing forest with a single Microsoft Entra tenant](tutorial-existing-forest)
+This scenario topology is similar to the multi-forest scenario. However, this one involves an existing Microsoft Entra Connect environment and then bringing on a new forest using Microsoft Entra Cloud Sync. For an example of this scenario see [Tutorial: An existing forest with a single Microsoft Entra tenant](tutorial-existing-forest.md)
 
 ### Piloting Microsoft Entra Cloud Sync in an existing hybrid AD forest
 
-![Diagram that shows a single-forest topology with a single Microsoft Entra tenant.](media/tutorial-migrate-aadc-aadccp/diagram-2.png)
+![Diagram that shows a single-forest topology with a single Microsoft Entra tenant.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/tutorial-migrate-aadc-aadccp/diagram-2.png)
 
 The piloting scenario involves Microsoft Entra Connect Sync and Cloud Sync in the same forest. Connect Sync and Cloud Sync must not simultaneously export normal changes for the same object and attribute set. During the documented manual phased-migration process, objects can remain in Connect Sync scope while `cloudNoFlow` and `JoinNoFlow` rules prevent normal Connect Sync exports and preserve required references.
 
-For the documented process, see [Create a custom user inbound rule](tutorial-pilot-aadc-aadccp#create-a-custom-user-inbound-rule) in the manual migration tutorial.
+For the documented process, see [Create a custom user inbound rule](tutorial-pilot-aadc-aadccp.md#create-a-custom-user-inbound-rule) in the manual migration tutorial.
 
 Important
 
-Don't remove objects from Connect Sync scope before migration and reference validation are complete. Early scope removal can result in unintended reference removals. Follow [Plan scope removal from Microsoft Entra Connect Sync](tutorial-pilot-aadc-aadccp#plan-scope-removal-from-microsoft-entra-connect-sync).
+Don't remove objects from Connect Sync scope before migration and reference validation are complete. Early scope removal can result in unintended reference removals. Follow [Plan scope removal from Microsoft Entra Connect Sync](tutorial-pilot-aadc-aadccp.md#plan-scope-removal-from-microsoft-entra-connect-sync).
 
 ### Merging objects from disconnected sources
 
 #### (Public Preview)
 
-![Diagram that shows attributes of a single user being merged from two disconnected Active Directory forests.](media/plan-cloud-provisioning-topologies/attributes-multiple-sources.png)
+![Diagram that shows attributes of a single user being merged from two disconnected Active Directory forests.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/plan-cloud-provisioning-topologies/attributes-multiple-sources.png)
 
 In this scenario, the attributes of a user are contributed to by two disconnected Active Directory forests.
 
@@ -115,13 +115,13 @@ The following topologies are supported for provisioning from Microsoft Entra ID 
 
 ### Single forest group provisioning to Active Directory
 
-[![Conceptual diagram of single forest writeback.](media/plan-cloud-provisioning-topologies/single-forest-group-writeback.png)](media/plan-cloud-provisioning-topologies/single-forest-group-writeback.png#lightbox)
+[![Conceptual diagram of single forest writeback.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/plan-cloud-provisioning-topologies/single-forest-group-writeback.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/plan-cloud-provisioning-topologies/single-forest-group-writeback.png#lightbox)
 
-The simplest group provisioning topology is a single on-premises forest, with one or multiple domains, and a single Microsoft Entra tenant. For an example of this scenario, see [Provision users and groups from Microsoft Entra ID to Active Directory](how-to-configure-entra-to-active-directory).
+The simplest group provisioning topology is a single on-premises forest, with one or multiple domains, and a single Microsoft Entra tenant. For an example of this scenario, see [Provision users and groups from Microsoft Entra ID to Active Directory](how-to-configure-entra-to-active-directory.md).
 
 ### Multi-forest group provisioning to Active Directory
 
-[![Conceptual diagram of multi-forest writeback.](media/plan-cloud-provisioning-topologies/multi-forest-group-writeback.png)](media/plan-cloud-provisioning-topologies/multi-forest-group-writeback.png#lightbox)
+[![Conceptual diagram of multi-forest writeback.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/plan-cloud-provisioning-topologies/multi-forest-group-writeback.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/plan-cloud-provisioning-topologies/multi-forest-group-writeback.png#lightbox)
 
 A more advanced group provisioning topology consists of multiple on-premises AD forests sharing a single Microsoft Entra ID tenant.
 
@@ -130,6 +130,6 @@ This configuration is advanced and there are a few things to remember with this 
 - Group membership provisioned to AD includes only members that have an AD account. Those members can be on-premises synchronized users, cloud-managed users that Cloud Sync provisions to AD because they're in scope of user provisioning, or other cloud created security groups.
 - On-premises synchronized users must have the onPremisesObjectIdentifier attribute set on their account.
 - The onPremisesObjectIdentifier must match a corresponding objectGUID in the target AD environment.
-- An on-premises users objectGUID attribute to a cloud users onPremisesObjectIdentifier attribute can be synchronized using either Microsoft Entra Cloud Sync ([1.1.1370.0](reference-version-history#1113700)) or Microsoft Entra Connect Sync ([2.2.8.0](../connect/reference-connect-version-history#2280))
+- An on-premises users objectGUID attribute to a cloud users onPremisesObjectIdentifier attribute can be synchronized using either Microsoft Entra Cloud Sync ([1.1.1370.0](reference-version-history.md#1113700)) or Microsoft Entra Connect Sync ([2.2.8.0](../connect/reference-connect-version-history.md#2280))
 - Inside your tenant you may share a common group that contains users from both forests.
 - However, users that don't exist in the other forest, aren't provisioned as members of the group when it's provisioned on-premises. So if you have a group in Microsoft Entra ID that contains users from contoso.com and fabrikam.com, only users that exist in the contoso.com forest are members of the group when provisioned to contoso.com. The same is true with fabrikam.

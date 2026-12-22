@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Rules and Display definitions are used to define a credential. You can read more about it in [How to customize your credentials](credential-design).
+Rules and Display definitions are used to define a credential. You can read more about it in [How to customize your credentials](credential-design.md).
 
 ## rulesModel type
 
@@ -44,7 +44,7 @@ Rules and Display definitions are used to define a credential. You can read more
 | `validityInterval` | number | represents the lifespan of the credential in seconds |
 | `vc` | vcType | verifiable credential types for this contract |
 
-The attestation type example in JSON. Notice that `selfIssued` is a single instance while the others are collections. For examples of how to use the attestation type, see [Sample JSON rules definitions](how-to-use-quickstart-multiple#sample-json-rules-definitions) in the How-to guides.
+The attestation type example in JSON. Notice that `selfIssued` is a single instance while the others are collections. For examples of how to use the attestation type, see [Sample JSON rules definitions](how-to-use-quickstart-multiple.md#sample-json-rules-definitions) in the How-to guides.
 
 ```json
 "attestations": {
@@ -76,7 +76,7 @@ This flow uses the ID Token Hint, which is provided as payload through the Reque
 | Property | Type | Description |
 | --- | --- | --- |
 | `mapping` | claimMapping (optional) | rules to map input claims into output claims in the verifiable credential |
-| `required` | boolean (default false) | indicating whether this attestation is required or not. [Request Service API](presentation-request-api#http-request) fails the call if required claims aren't set in the createPresentationRequest payload. |
+| `required` | boolean (default false) | indicating whether this attestation is required or not. [Request Service API](presentation-request-api.md#http-request) fails the call if required claims aren't set in the createPresentationRequest payload. |
 | `trustedIssuers` | optional string (array) | a list of DIDs allowed to issue the verifiable credential for this contract. This property is only used for specific scenarios where the `id_token_hint` can come from another issuer |
 
 ### verifiablePresentationAttestation type

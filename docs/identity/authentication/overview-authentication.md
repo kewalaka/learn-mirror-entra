@@ -44,33 +44,33 @@ The following table outlines when an authentication method can be used for prima
 
 Important
 
-Retirement of Microsoft-provided SMS and voice authentication starts rolling out on **February 1, 2027**. Migrate existing users away from Microsoft-provided SMS and voice authentication before the retirement rollout begins, and don't enable these methods for new users. For details about the timeline and the user and administrator experiences, see [What happens when Microsoft-provided SMS and voice retire](concept-sms-voice-retirement-experience).
+Retirement of Microsoft-provided SMS and voice authentication starts rolling out on **February 1, 2027**. Migrate existing users away from Microsoft-provided SMS and voice authentication before the retirement rollout begins, and don't enable these methods for new users. For details about the timeline and the user and administrator experiences, see [What happens when Microsoft-provided SMS and voice retire](concept-sms-voice-retirement-experience.md).
 
 | Method | Primary authentication | Secondary authentication | SSPR / Account recovery |
 | --- | --- | --- | --- |
-| [Authenticator Lite](how-to-mfa-authenticator-lite) | No | MFA | No |
-| [Certificate-based authentication](concept-certificate-based-authentication) | Yes | MFA | No |
-| [Email OTP](concept-sspr-howitworks#authentication-methods) | No | SSPR and sign-in^2^ | SSPR |
-| [External MFA](how-to-authentication-external-method-manage) | No | MFA | No |
-| [Hardware OATH tokens (preview)](concept-authentication-oath-tokens#hardware-oath-tokens-preview) | No | MFA | SSPR |
-| [Microsoft Authenticator passwordless](concept-authentication-authenticator-app#passwordless-sign-in-via-notifications) | Yes | No | No |
-| [Microsoft Authenticator push notifications](concept-authentication-authenticator-app#mfa-via-notifications-through-mobile-app) | No | MFA | SSPR |
-| [Passkey (FIDO2)](concept-authentication-passkeys-fido2) | Yes | MFA | No |
-| [Passkey in Microsoft Authenticator](concept-authentication-authenticator-app) | Yes | MFA | No |
+| [Authenticator Lite](how-to-mfa-authenticator-lite.md) | No | MFA | No |
+| [Certificate-based authentication](concept-certificate-based-authentication.md) | Yes | MFA | No |
+| [Email OTP](concept-sspr-howitworks.md#authentication-methods) | No | SSPR and sign-in^2^ | SSPR |
+| [External MFA](how-to-authentication-external-method-manage.md) | No | MFA | No |
+| [Hardware OATH tokens (preview)](concept-authentication-oath-tokens.md#hardware-oath-tokens-preview) | No | MFA | SSPR |
+| [Microsoft Authenticator passwordless](concept-authentication-authenticator-app.md#passwordless-sign-in-via-notifications) | Yes | No | No |
+| [Microsoft Authenticator push notifications](concept-authentication-authenticator-app.md#mfa-via-notifications-through-mobile-app) | No | MFA | SSPR |
+| [Passkey (FIDO2)](concept-authentication-passkeys-fido2.md) | Yes | MFA | No |
+| [Passkey in Microsoft Authenticator](concept-authentication-authenticator-app.md) | Yes | MFA | No |
 | Password | Yes | No | No |
-| [Platform Credential for macOS](concept-authentication-platform-credential-for-macos) | Yes | MFA | No |
-| [QR code](concept-authentication-qr-code) | Yes | No | No |
-| [SMS sign-in](howto-authentication-sms-signin) | Yes | MFA | SSPR |
-| [Software OATH tokens](concept-authentication-oath-tokens#software-oath-tokens) | No | MFA | SSPR |
-| [Synced passkey](concept-authentication-passkeys-fido2) | Yes | MFA | No |
-| [Temporary Access Pass (TAP)](howto-authentication-temporary-access-pass) | Yes | MFA | No |
-| [Verified ID](concept-authentication-verified-id)^3^ | No | No | Account recovery |
-| [Voice call](concept-authentication-phone-options) | No | MFA | SSPR |
-| [Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/hello-overview) | Yes | MFA^1^ | No |
+| [Platform Credential for macOS](concept-authentication-platform-credential-for-macos.md) | Yes | MFA | No |
+| [QR code](concept-authentication-qr-code.md) | Yes | No | No |
+| [SMS sign-in](howto-authentication-sms-signin.md) | Yes | MFA | SSPR |
+| [Software OATH tokens](concept-authentication-oath-tokens.md#software-oath-tokens) | No | MFA | SSPR |
+| [Synced passkey](concept-authentication-passkeys-fido2.md) | Yes | MFA | No |
+| [Temporary Access Pass (TAP)](howto-authentication-temporary-access-pass.md) | Yes | MFA | No |
+| [Verified ID](concept-authentication-verified-id.md)^3^ | No | No | Account recovery |
+| [Voice call](concept-authentication-phone-options.md) | No | MFA | SSPR |
+| [Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-overview) | Yes | MFA^1^ | No |
 
 ^1^Windows Hello for Business can serve as a step-up MFA credential if a user is enabled for passkey (FIDO2) and has a passkey registered.
 
-^2^Email OTP is available for tenant members for [self-service password reset (SSPR)](concept-sspr-howitworks#authentication-methods). You can also configure it for [sign-in by guest users](/en-us/entra/external-id/one-time-passcode).
+^2^Email OTP is available for tenant members for [self-service password reset (SSPR)](concept-sspr-howitworks.md#authentication-methods). You can also configure it for [sign-in by guest users](../../external-id/one-time-passcode.md).
 
 ^3^Verified ID is an identity verification capability, not a traditional authentication method. It provides proof of identity for account recovery but can't be used for sign-in, MFA, or SSPR.
 
@@ -95,7 +95,7 @@ Verified ID is an identity verification capability in Microsoft Entra ID — not
 
 Identity verification profiles control which users can participate in Verified ID flows, which provider performs verification, and how identity claims are validated. Profiles support recovery, onboarding, and verification for access. Manage shared profiles under **Verified ID** &gt; **ID verification profiles** in the Microsoft Entra admin center. The Account Recovery setup wizard remains the entry point for recovery-specific configuration, and the Verified ID policy page provides visibility into profile assignments and global exclusions.
 
-For profile setup and credential support, see [Verified ID identity verification overview](concept-authentication-verified-id). For user-level records, see [Manage user authentication methods](concept-authentication-methods-manage) and [Passkeys (FIDO2)](concept-authentication-passkeys-fido2).
+For profile setup and credential support, see [Verified ID identity verification overview](concept-authentication-verified-id.md). For user-level records, see [Manage user authentication methods](concept-authentication-methods-manage.md) and [Passkeys (FIDO2)](concept-authentication-passkeys-fido2.md).
 
 ## High-assurance account recovery
 

@@ -42,7 +42,7 @@ Before you begin, configure an app registration and user flow in an external ten
 
 ## Prerequisites
 
-- [Configure an app for embedded native authentication](how-to-native-authentication-configure-app) in an external tenant. Enable public client and native authentication flows, and associate the app with a sign-up and sign-in user flow.
+- [Configure an app for embedded native authentication](how-to-native-authentication-configure-app.md) in an external tenant. Enable public client and native authentication flows, and associate the app with a sign-up and sign-in user flow.
 - Have the application (client) ID, directory (tenant) ID, and tenant subdomain ready. Don't put a client secret in the Android app.
 - Use an Android app with Kotlin coroutine support. For a working project, see the [Android sample](https://github.com/Azure-Samples/ms-identity-ciam-native-auth-android-sample).
 - If you plan to use browser fallback, register the Android redirect URI for your package name and signing certificate. Set `redirect_uri` in the MSAL configuration used for browser sign-in to that same URI, and configure the matching intent filter in your app manifest. The native-only JSON example below doesn't need `redirect_uri`.
@@ -184,7 +184,7 @@ Your tenant's user flow can request more than a first-factor code. Use the resul
 Distinguish errors the customer can correct on the current screen from errors that require a new journey.
 
 1. Handle `NativeAuthErrorV2` after both entry points and continuations. For example, use `isInvalidPassword()` for a rejected password, `isInvalidCode()` for a first-factor code, and `isInvalidChallenge()` for an MFA or registration code. If `isInvalidAttributes()` follows an attribute submission, correct the values and retry on the retained attribute state; the error doesn't supply a replacement state.
-2. If the transaction is no longer usable, discard it and let the customer restart. If `isBrowserRequired()` is true, offer [browser fallback](concept-native-authentication-web-fallback) if you've configured it. Show actionable messages, not raw service errors. Don't log passwords, codes, tokens, or profile values.
+2. If the transaction is no longer usable, discard it and let the customer restart. If `isBrowserRequired()` is true, offer [browser fallback](concept-native-authentication-web-fallback.md) if you've configured it. Show actionable messages, not raw service errors. Don't log passwords, codes, tokens, or profile values.
 3. Test sign-in with a test account, including an incorrect code and a resend when available. Relaunch the app and confirm that it restores the cached account without starting another sign-in.
 4. Before testing sign-up or password reset, sign out any signed-in account with `accountState.signOut()` and confirm sign-out succeeded. All three V2 entry points reject a new journey while an account is signed in. If you finish sign-up without taking the optional sign-in step, there's no new session to sign out of before testing reset.
 5. Create a test account and reset its password. Verify that neither operation alone opens signed-in content. If your tenant requires method selection, MFA, or registration, test those screens with the tenant policy enabled.

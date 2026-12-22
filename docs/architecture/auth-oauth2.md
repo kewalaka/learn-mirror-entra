@@ -41,7 +41,7 @@ OAuth 2.0 is directly related to OpenID Connect (OIDC). Since OIDC is an authent
 
 Rich client and modern app scenarios and RESTful web API access.
 
-![Diagram of architecture](media/authentication-patterns/oauth.png)
+![Diagram of architecture](https://learn.microsoft.com/en-us/entra/architecture/media/authentication-patterns/oauth.png)
 
 ## Components of system
 
@@ -52,6 +52,6 @@ Rich client and modern app scenarios and RESTful web API access.
 
 ## Implement OAuth 2.0 with Microsoft Entra ID
 
-- [Integrating applications with Microsoft Entra ID](../identity/saas-apps/tutorial-list)
-- [OAuth 2.0 and OpenID Connect protocols on the Microsoft identity platform](../identity-platform/v2-protocols)
-- [Application types and OAuth2](../identity-platform/v2-app-types)
+- [Integrating applications with Microsoft Entra ID](../identity/saas-apps/tutorial-list.md)
+- [OAuth 2.0 and OpenID Connect protocols on the Microsoft identity platform](../identity-platform/v2-protocols.md)
+- [Application types and OAuth2](../identity-platform/v2-app-types.md)

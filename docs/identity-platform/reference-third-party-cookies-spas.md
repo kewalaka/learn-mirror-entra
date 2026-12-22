@@ -39,13 +39,13 @@ Many browsers block *third-party cookies*, cookies on requests to domains other 
 
 Apple Safari has an on-by-default privacy protection feature called [Intelligent Tracking Protection](https://webkit.org/tracking-prevention-policy/), or *ITP*. Chrome has a browser privacy initiative named the [Privacy Sandbox](https://developers.google.com/privacy-sandbox/overview). These initiatives encompass many different browser privacy efforts by the browsers and have different timelines. Both efforts block "third-party" cookies on requests that cross domains, with Safari and Brave block third-party cookies by default. Chrome recently announced that they'll start [blocking third-party cookies by default](https://privacysandbox.com/open-web/#the-privacy-sandbox-timeline). Privacy Sandbox includes changes to [partitioned storage](https://developers.google.com/privacy-sandbox/3pcd/storage-partitioning) as well as third-party cookie blocking.
 
-A common form of user tracking is done by loading an iframe to third-party site in the background and using cookies to correlate the user across the Internet. Unfortunately, this pattern is also the standard way of implementing the [implicit flow](v2-oauth2-implicit-grant-flow) in single-page apps (SPAs). A browser that blocks third-party cookies to protect user privacy can also block the functionality of a SPA. Use of the implicit flow in SPAs is no longer recommended due to the blocking of third-party cookies and the security risks associated with it.
+A common form of user tracking is done by loading an iframe to third-party site in the background and using cookies to correlate the user across the Internet. Unfortunately, this pattern is also the standard way of implementing the [implicit flow](v2-oauth2-implicit-grant-flow.md) in single-page apps (SPAs). A browser that blocks third-party cookies to protect user privacy can also block the functionality of a SPA. Use of the implicit flow in SPAs is no longer recommended due to the blocking of third-party cookies and the security risks associated with it.
 
 The solution outlined in this article works in all of these browsers, or anywhere third-party cookies are blocked.
 
 ## Overview of the solution
 
-To continue authenticating users in SPAs, app developers must use the [authorization code flow](v2-oauth2-auth-code-flow). In the auth code flow, the identity provider issues a code, and the SPA redeems the code for an access token and a refresh token. When the app requires new tokens, it can use the [refresh token flow](v2-oauth2-auth-code-flow#refresh-the-access-token) to get new tokens. Microsoft Authentication Library (MSAL) for JavaScript v2.0 and higher, implements the authorization code flow for SPAs and, with minor updates, is a drop-in replacement for MSAL.js 1.x. See the [migration guide](migrate-spa-implicit-to-auth-code) for moving a SPA from implicit to auth code flow.
+To continue authenticating users in SPAs, app developers must use the [authorization code flow](v2-oauth2-auth-code-flow.md). In the auth code flow, the identity provider issues a code, and the SPA redeems the code for an access token and a refresh token. When the app requires new tokens, it can use the [refresh token flow](v2-oauth2-auth-code-flow.md#refresh-the-access-token) to get new tokens. Microsoft Authentication Library (MSAL) for JavaScript v2.0 and higher, implements the authorization code flow for SPAs and, with minor updates, is a drop-in replacement for MSAL.js 1.x. See the [migration guide](migrate-spa-implicit-to-auth-code.md) for moving a SPA from implicit to auth code flow.
 
 For the Microsoft identity platform, SPAs and native clients follow similar protocol guidance:
 
@@ -55,10 +55,10 @@ For the Microsoft identity platform, SPAs and native clients follow similar prot
 
 SPAs have two more restrictions:
 
-- [The redirect URI must be marked as type `spa`](v2-oauth2-auth-code-flow#redirect-uris-for-single-page-apps-spas) to enable CORS on login endpoints.
+- [The redirect URI must be marked as type `spa`](v2-oauth2-auth-code-flow.md#redirect-uris-for-single-page-apps-spas) to enable CORS on login endpoints.
 - Refresh tokens issued through the authorization code flow to `spa` redirect URIs have a 24-hour lifetime rather than a 90-day lifetime.
 
-![Diagram showing the OAuth 2 authorization code flow between a single-page app and the security token service endpoint.](media/v2-oauth-auth-code-spa/oauth-code-spa.svg)
+![Diagram showing the OAuth 2 authorization code flow between a single-page app and the security token service endpoint.](https://learn.microsoft.com/en-us/entra/identity-platform/media/v2-oauth-auth-code-spa/oauth-code-spa.svg)
 
 ## Performance and UX implications
 
@@ -79,7 +79,7 @@ Apple [describes a popup method](https://webkit.org/blog/8311/intelligent-tracki
 
 Here, the popup is being used as a first party navigation to the login page so that a session is found and an auth code can be provided. This should continue working into the future.
 
-Developers can continue to use `prompt=none` with the expectation that they see a higher rate of *interacion\_required* errors when third-party cookies are blocked. The recommendation is to always have an [interactive method fallback](msal-js-prompt-behavior), if failures during silent token acquisition occur.
+Developers can continue to use `prompt=none` with the expectation that they see a higher rate of *interacion\_required* errors when third-party cookies are blocked. The recommendation is to always have an [interactive method fallback](msal-js-prompt-behavior.md), if failures during silent token acquisition occur.
 
 ### Using iframes
 
@@ -99,12 +99,12 @@ This limited-lifetime refresh token pattern was chosen as a balance between secu
 
 Not all users and applications are uniformly affected by third-party cookies. There are some scenarios where due to architecture or device management, silent calls to renew tokens can be done without third-party cookies.
 
-For *managed enterprise device* scenarios, certain browser and platform combinations have support for [device Conditional Access](/en-us/azure/active-directory/conditional-access/concept-conditional-access-conditions#supported-browsers). Applying device identity minimizes the need for third-party cookies as the authentication state can come from the device instead of the browser.
+For *managed enterprise device* scenarios, certain browser and platform combinations have support for [device Conditional Access](https://learn.microsoft.com/en-us/azure/active-directory/conditional-access/concept-conditional-access-conditions#supported-browsers). Applying device identity minimizes the need for third-party cookies as the authentication state can come from the device instead of the browser.
 
-For *Azure AD B2C application* scenarios, customers can set up a [custom login domain](/en-us/azure/active-directory-b2c/custom-domain?pivots=b2c-user-flow) to match the application's domain. Browsers wouldn't block third-party cookies in this scenario as the cookies remain in the same domain (such as `login.contoso.com` to `app.contoso.com`).
+For *Azure AD B2C application* scenarios, customers can set up a [custom login domain](https://learn.microsoft.com/en-us/azure/active-directory-b2c/custom-domain?pivots=b2c-user-flow) to match the application's domain. Browsers wouldn't block third-party cookies in this scenario as the cookies remain in the same domain (such as `login.contoso.com` to `app.contoso.com`).
 
 ## Limitations on Front-Channel Logout without third-party cookies
 
-When signing a user out from a SPA, MSAL.js recommends using the [popup or redirect logout method](scenario-spa-sign-in?tabs=javascript2#sign-out-with-a-pop-up-window). While this clears the authentication session on the server and in browser storage, there's a risk that without access to third-party cookies, not all federated applications will see a sign-out at the same time. This is a known limitation of the [OpenID Front-Channel Logout 1.0 specification](https://openid.net/specs/openid-connect-frontchannel-1_0.html#ThirdPartyContent). What this means for users is that existing access tokens for other applications for the same user will continue to be valid till their expiration time. A user could log out of application A in tab A, but application B in tab B will still appear as logged in for the access token's remaining valid time. When application B's token expires and a call is made to the server to get a new token, application B receives a response from the server that the session is expired and prompt for the user to authenticate.
+When signing a user out from a SPA, MSAL.js recommends using the [popup or redirect logout method](https://learn.microsoft.com/en-us/entra/identity-platform/scenario-spa-sign-in?tabs=javascript2#sign-out-with-a-pop-up-window). While this clears the authentication session on the server and in browser storage, there's a risk that without access to third-party cookies, not all federated applications will see a sign-out at the same time. This is a known limitation of the [OpenID Front-Channel Logout 1.0 specification](https://openid.net/specs/openid-connect-frontchannel-1_0.html#ThirdPartyContent). What this means for users is that existing access tokens for other applications for the same user will continue to be valid till their expiration time. A user could log out of application A in tab A, but application B in tab B will still appear as logged in for the access token's remaining valid time. When application B's token expires and a call is made to the server to get a new token, application B receives a response from the server that the session is expired and prompt for the user to authenticate.
 
 Microsoft's sign-out page and [internet privacy best practices](https://support.microsoft.com/en-us/windows/protect-your-privacy-on-the-internet-ffe36513-e208-7532-6f95-a3b1c8760dfa) recommend that users close all browser windows after logging out of an application.

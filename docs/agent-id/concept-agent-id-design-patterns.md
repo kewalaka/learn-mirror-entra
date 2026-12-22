@@ -38,20 +38,20 @@ Microsoft Entra Agent ID introduces new identity constructs as well as new ways 
 
 This article describes common AI agent deployment patterns and how they map to Microsoft Entra Agent ID. The article starts with a review of key identity concepts, describes permissions and trust boundaries, and then walks through common deployment patterns.
 
-For step-by-step decision guidance on how many blueprints and agent identities to create, see [Plan your agent identity architecture](how-to-plan-agent-identity-architecture).
+For step-by-step decision guidance on how many blueprints and agent identities to create, see [Plan your agent identity architecture](how-to-plan-agent-identity-architecture.md).
 
 ## Key concepts
 
-The following components are the foundation of Microsoft Entra Agent ID. If you're new to them, start with [Microsoft Entra Agent ID key concepts](key-concepts) before continuing with this article.
+The following components are the foundation of Microsoft Entra Agent ID. If you're new to them, start with [Microsoft Entra Agent ID key concepts](key-concepts.md) before continuing with this article.
 
 ### Identity constructs
 
 The following identity constructs are used throughout the patterns described in this article:
 
-- **[Agent identity blueprint](agent-blueprint)**: The template and authentication foundation for one or more agent identities. It holds credentials and policies that apply to all agent identities created from it.
-- **[Agent identity blueprint principal](agent-blueprint#agent-identity-blueprint-principals)**: The Microsoft Entra object created when a multi-instance blueprint is added to a tenant. It acquires tokens, creates agent identities, and appears in audit logs on behalf of the blueprint. Single-instance blueprints don't have this principal.
-- **[Agent identity](agent-identities)**: The runtime identity for a specific AI agent, with its own permissions on downstream resources.
-- **[Agent's user account](agent-users)**: An optional 1:1 account paired with an agent identity, needed only when the agent must access systems that require a user object.
+- **[Agent identity blueprint](agent-blueprint.md)**: The template and authentication foundation for one or more agent identities. It holds credentials and policies that apply to all agent identities created from it.
+- **[Agent identity blueprint principal](agent-blueprint.md#agent-identity-blueprint-principals)**: The Microsoft Entra object created when a multi-instance blueprint is added to a tenant. It acquires tokens, creates agent identities, and appears in audit logs on behalf of the blueprint. Single-instance blueprints don't have this principal.
+- **[Agent identity](agent-identities.md)**: The runtime identity for a specific AI agent, with its own permissions on downstream resources.
+- **[Agent's user account](agent-users.md)**: An optional 1:1 account paired with an agent identity, needed only when the agent must access systems that require a user object.
 
 ### Permissions models
 
@@ -60,7 +60,7 @@ Blueprint-level permissions and agent identity-level permissions serve different
 - **Fleet blueprint permissions** can provide a common baseline through explicitly configured inheritance and consent. Single-instance agents don't have a blueprint principal and receive permissions directly.
 - **Agent identity permissions** represent differentiated permissions for a specific agent. Use these permissions when different agents in the same system need different access to downstream resources.
 
-For more information, see [Configure inheritable permissions for blueprints](configure-inheritable-permissions-blueprints) and [Authorization in Microsoft Entra Agent ID](authorization-agent-id).
+For more information, see [Configure inheritable permissions for blueprints](configure-inheritable-permissions-blueprints.md) and [Authorization in Microsoft Entra Agent ID](authorization-agent-id.md).
 
 ### Trust boundary
 
@@ -78,7 +78,7 @@ A single agent that assists with a specific task, commonly built on a low-code o
 
 **Structure:** One blueprint → one agent identity
 
-This deployment pattern doesn't by itself select the blueprint's [instance mode](agent-blueprint#instance-modes-preview). A single-instance blueprint and a multi-instance blueprint with one child identity both have one Agent ID, but their client IDs, token acquisition, and permission inheritance differ.
+This deployment pattern doesn't by itself select the blueprint's [instance mode](agent-blueprint.md#instance-modes-preview). A single-instance blueprint and a multi-instance blueprint with one child identity both have one Agent ID, but their client IDs, token acquisition, and permission inheritance differ.
 
 Although a blueprint with a single agent identity might seem redundant, the blueprint gives the agent consistent Conditional Access policies, monitoring, governance, and audit entries — the same infrastructure you need for multi-agent systems, with minimal setup.
 
@@ -88,7 +88,7 @@ Although a blueprint with a single agent identity might seem redundant, the blue
 
 ### Domain worker (sequential multi-agent)
 
-Multiple agents work together in a tightly coupled, sequential workflow to serve a common domain goal. The agents typically share a codebase, run in the same runtime environment (for example, the same Kubernetes namespace or container), and have the same security posture. Each agent has distinct responsibilities and different access to downstream resources. This pattern maps to [sequential orchestration](/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns#sequential-orchestration-example) in multi-agent design.
+Multiple agents work together in a tightly coupled, sequential workflow to serve a common domain goal. The agents typically share a codebase, run in the same runtime environment (for example, the same Kubernetes namespace or container), and have the same security posture. Each agent has distinct responsibilities and different access to downstream resources. This pattern maps to [sequential orchestration](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns#sequential-orchestration-example) in multi-agent design.
 
 **Structure:** One blueprint → multiple agent identities (one per agent role)
 
@@ -102,7 +102,7 @@ Using a single blueprint is appropriate here because all agents share the same t
 
 ### Concurrent orchestrator with domain workers
 
-An orchestrator agent dynamically activates different domain workers based on the incoming task. The domain workers might run on different platforms, be operated by different teams, and cross trust boundaries. This pattern maps to [concurrent orchestration](/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns#concurrent-orchestration) in multi-agent design.
+An orchestrator agent dynamically activates different domain workers based on the incoming task. The domain workers might run on different platforms, be operated by different teams, and cross trust boundaries. This pattern maps to [concurrent orchestration](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns#concurrent-orchestration) in multi-agent design.
 
 **Structure:**
 
@@ -144,7 +144,7 @@ Each digital worker requires its own agent's user account. The 1:1 relationship 
 
 *Example: An AI sales representative with a real mailbox, listed in the Global Address List, that responds to email and is assigned a human manager in the org chart.*
 
-**Permissions:** Grant the agent's user account the specific Exchange, Teams, and OneDrive permissions it needs. For delegated access, see [Request consent for delegated permissions](grant-agent-access-microsoft-365). For application access, see [Permissions and consent in the Microsoft identity platform](/en-us/entra/identity-platform/permissions-consent-overview).
+**Permissions:** Grant the agent's user account the specific Exchange, Teams, and OneDrive permissions it needs. For delegated access, see [Request consent for delegated permissions](grant-agent-access-microsoft-365.md). For application access, see [Permissions and consent in the Microsoft identity platform](../identity-platform/permissions-consent-overview.md).
 
 **Agent's user account:** Required. Create one agent's user account per digital worker agent identity.
 

@@ -38,7 +38,7 @@ This document provides answers to frequently asked questions about password poli
 
 ## Password policy quick reference by user type
 
-[![Screenshot of a password policy quick reference.](media/tutorial-password-policy-overview-frequently-asked-questions/password-policy-quick-reference.png)](media/tutorial-password-policy-overview-frequently-asked-questions/password-policy-quick-reference.png#lightbox)
+[![Screenshot of a password policy quick reference.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-password-policy-overview-frequently-asked-questions/password-policy-quick-reference.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-password-policy-overview-frequently-asked-questions/password-policy-quick-reference.png#lightbox)
 
 ## Policies evaluated during password change or reset (password length and complexity)
 
@@ -46,13 +46,13 @@ This document provides answers to frequently asked questions about password poli
 
 The on-premises Active Directory Domain Services (AD DS) password policy that applies to synced users is modified under **Account Policies** &gt; **Password Policy**. For example, by changing the minimum password length, you can reduce the requirement to six characters or fewer, or enforce a stricter policy such as ten or more characters.
 
-[![Screenshot of a password policy.](media/tutorial-password-policy-overview-frequently-asked-questions/password-length.png)](media/tutorial-password-policy-overview-frequently-asked-questions/password-length.png#lightbox)
+[![Screenshot of a password policy.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-password-policy-overview-frequently-asked-questions/password-length.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-password-policy-overview-frequently-asked-questions/password-length.png#lightbox)
 
 If the password writeback option in Microsoft Entra Connect is enabled, synced users can change or reset their passwords directly from Microsoft Entra ID. In this case, Microsoft Entra ID evaluates the password before the on-premises AD DS password policy applies. This process prevents users from setting easily guessable passwords. Depending on the environment, synced users might also be subject to Microsoft Entra ID restrictions such as the global banned password list. For more information, see the FAQ section.
 
 ### Cloud-only users
 
-For cloud users, the Microsoft Entra ID password policy can't be customized, except for password expiration. For detailed information about the Entra ID password policy, see [Microsoft Entra password policies](/en-us/entra/identity/authentication/concept-sspr-policy?tabs=ms-powershell#microsoft-entra-password-policies). Although Microsoft Entra ID doesn't provide the same granular password complexity settings as on-premises AD DS, it does include a global banned password list and a custom banned password list. The global banned password list is enabled for all tenants and can't be disabled. It blocks weak passwords such as admin or baseball. The custom banned password list allows organizations to register words such as the company name or abbreviations and prevent them from being used in passwords. For details, see [Global banned password list](/en-us/entra/identity/authentication/concept-password-ban-bad#global-banned-password-list).
+For cloud users, the Microsoft Entra ID password policy can't be customized, except for password expiration. For detailed information about the Entra ID password policy, see [Microsoft Entra password policies](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-policy?tabs=ms-powershell#microsoft-entra-password-policies). Although Microsoft Entra ID doesn't provide the same granular password complexity settings as on-premises AD DS, it does include a global banned password list and a custom banned password list. The global banned password list is enabled for all tenants and can't be disabled. It blocks weak passwords such as admin or baseball. The custom banned password list allows organizations to register words such as the company name or abbreviations and prevent them from being used in passwords. For details, see [Global banned password list](concept-password-ban-bad.md#global-banned-password-list).
 
 ### Guest users
 
@@ -79,7 +79,7 @@ To check password expiration settings, review the on-premises AD DS password pol
 
 Account policies can be defined in only one Group Policy Object (GPO) linked to the domain. For this reason, configure these settings by editing the **Default Domain Policy**.
 
-[![Screenshot of password policy.](media/tutorial-password-policy-overview-frequently-asked-questions/password-age.png)](media/tutorial-password-policy-overview-frequently-asked-questions/password-age.png#lightbox)
+[![Screenshot of password policy.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-password-policy-overview-frequently-asked-questions/password-age.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-password-policy-overview-frequently-asked-questions/password-age.png#lightbox)
 
 ### Cloud-only users created directly in Microsoft Entra ID
 
@@ -88,15 +88,15 @@ For cloud users created directly in Microsoft Entra ID, the password expiration 
 1. Go to [Password expiration policy setting](https://admin.cloud.microsoft/?#/Settings/SecurityPrivacy/:/Settings/L1/PasswordPolicy).
 2. In the following image, the password expiration is set to **Never expire**.
 
-    [![Screenshot of password set to never expire.](media/tutorial-password-policy-overview-frequently-asked-questions/password-expiration-never.png)](media/tutorial-password-policy-overview-frequently-asked-questions/password-expiration-never.png#lightbox)
+    [![Screenshot of password set to never expire.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-password-policy-overview-frequently-asked-questions/password-expiration-never.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-password-policy-overview-frequently-asked-questions/password-expiration-never.png#lightbox)
 
     If you want to configure a password expiration, clear the checkbox.
 
-    [![Screenshot of password set to expire.](media/tutorial-password-policy-overview-frequently-asked-questions/password-expiration-uncheck.png)](media/tutorial-password-policy-overview-frequently-asked-questions/password-expiration-uncheck.png#lightbox)
+    [![Screenshot of password set to expire.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-password-policy-overview-frequently-asked-questions/password-expiration-uncheck.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-password-policy-overview-frequently-asked-questions/password-expiration-uncheck.png#lightbox)
 
 Tip
 
-Even in environments where the password expiration is set to 90 days using the above setting, there may be scenarios where you want to set the password to never expire for only specific users, such as system accounts. In this case, you can individually configure the account to never expire by setting `DisablePasswordExpiration` using the `Update-MgUser` command for that specific account. For more details, see [Set an individual user's password to never expire](/en-us/microsoft-365/admin/misc/password-policy-recommendations).
+Even in environments where the password expiration is set to 90 days using the above setting, there may be scenarios where you want to set the password to never expire for only specific users, such as system accounts. In this case, you can individually configure the account to never expire by setting `DisablePasswordExpiration` using the `Update-MgUser` command for that specific account. For more details, see [Set an individual user's password to never expire](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/password-policy-recommendations).
 
 ### Guest users
 
@@ -129,7 +129,7 @@ Update-MgDirectoryOnPremiseSynchronization
  -Features $OnPremSync.Features
 ```
 
-By default, this feature is disabled. Without enabling it, users must change their password on-premises first, otherwise sign-in fails. After enabling this option, users are prompted to change their password in Entra ID. For details, see [Enforce cloud password policy for synced users](/en-us/entra/identity/hybrid/connect/how-to-connect-password-hash-synchronization#enforcecloudpasswordpolicyforpasswordsyncedusers).
+By default, this feature is disabled. Without enabling it, users must change their password on-premises first, otherwise sign-in fails. After enabling this option, users are prompted to change their password in Entra ID. For details, see [Enforce cloud password policy for synced users](../hybrid/connect/how-to-connect-password-hash-synchronization.md#enforcecloudpasswordpolicyforpasswordsyncedusers).
 
 ### What is the default password expiration period shown in the Microsoft 365 admin center?
 
@@ -188,13 +188,13 @@ There's no simple way to check this in the Azure portal. You must calculate it u
 
 No. These terms represent different actions.
 
-[![Screenshot of password change and password reset.](media/tutorial-password-policy-overview-frequently-asked-questions/password-change-reset.png)](media/tutorial-password-policy-overview-frequently-asked-questions/password-change-reset.png#lightbox)
+[![Screenshot of password change and password reset.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-password-policy-overview-frequently-asked-questions/password-change-reset.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-password-policy-overview-frequently-asked-questions/password-change-reset.png#lightbox)
 
 Password change refers to a scenario where the user changes their password to a new one when they already know their current password. When performing a password change, the user is required to enter their current (old) password. For example, the prompt shown below is also considered a password change. In addition, even if the password has not yet expired, the user can explicitly change their password from the **My Account** page.
 
 On the other hand, a password reset doesn't necessarily require the user to know their current password. Users can reset a password even if they know the current password. However, password reset is most common when the password is unknown or forgotten. (There are also scenarios where a password reset is required as a response to detected risks or security events.) When a user performs a password reset by themselves, the following **Recover your account** screen is displayed.
 
-[![Screenshot of self-service password reset.](media/tutorial-password-policy-overview-frequently-asked-questions/self-service-password-reset-screen.png)](media/tutorial-password-policy-overview-frequently-asked-questions/self-service-password-reset-screen.png#lightbox)
+[![Screenshot of self-service password reset.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-password-policy-overview-frequently-asked-questions/self-service-password-reset-screen.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-password-policy-overview-frequently-asked-questions/self-service-password-reset-screen.png#lightbox)
 
 ### Is there a way to prevent users from changing their password?
 
@@ -206,7 +206,7 @@ Yes. You can add words such as your company name to the custom banned password l
 
 ### When are global and custom banned passwords evaluated?
 
-They are evaluated during password change and password reset operations. Depending on the password evaluation results described in [How are passwords evaluated](/en-us/entra/identity/authentication/concept-password-ban-bad#how-are-passwords-evaluated), a password containing a custom banned word might still be accepted in some cases.
+They are evaluated during password change and password reset operations. Depending on the password evaluation results described in [How are passwords evaluated](concept-password-ban-bad.md#how-are-passwords-evaluated), a password containing a custom banned word might still be accepted in some cases.
 
 ### When synced users change their password from Microsoft Entra ID, the screen always shows "Please wait a few minutes." Why?
 
@@ -223,7 +223,7 @@ The reason and behavior are the same as during password change, although the dis
 
 ### Does Microsoft provide recommended password policy guidance?
 
-[Microsoft's recommended password policy](/en-us/microsoft-365/admin/misc/password-policy-recommendations) includes the following principles:
+[Microsoft's recommended password policy](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/password-policy-recommendations) includes the following principles:
 
 - Set a minimum password length of 8 characters
 - Don't require specific character composition (such as mandatory symbols)

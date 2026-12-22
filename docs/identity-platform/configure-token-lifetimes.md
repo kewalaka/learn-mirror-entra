@@ -34,11 +34,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Set token lifetimes - Microsoft identity platform
 
-This article explains how to configure token lifetime policies for access, SAML, and ID tokens issued by the Microsoft identity platform. Learn how to set token lifetimes for all apps in your organization, specific apps, or multi-tenant applications to improve security and authentication management. You might want to increase the token lifetime so that a script will run for more than an hour. Many Microsoft libraries and applications, such as Microsoft Graph PowerShell SDK, proactively refresh access tokens as needed and you don't need to make changes to the access token policy. For more information, see [configurable token lifetimes](configurable-token-lifetimes). To control how frequently users are required to sign in, use [Conditional Access sign-in frequency](../identity/conditional-access/howto-conditional-access-session-lifetime) instead.
+This article explains how to configure token lifetime policies for access, SAML, and ID tokens issued by the Microsoft identity platform. Learn how to set token lifetimes for all apps in your organization, specific apps, or multi-tenant applications to improve security and authentication management. You might want to increase the token lifetime so that a script will run for more than an hour. Many Microsoft libraries and applications, such as Microsoft Graph PowerShell SDK, proactively refresh access tokens as needed and you don't need to make changes to the access token policy. For more information, see [configurable token lifetimes](configurable-token-lifetimes.md). To control how frequently users are required to sign in, use [Conditional Access sign-in frequency](../identity/conditional-access/howto-conditional-access-session-lifetime.md) instead.
 
 ## Prerequisites
 
-To get started, download the latest [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation).
+To get started, download the latest [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 
 ## Create a policy and assign it to an app
 
@@ -118,14 +118,14 @@ In the following steps, you'll create a policy that sets the lifetime of the acc
 
 ## View existing policies in a tenant
 
-To see all policies that have been created in your organization, run the [Get-MgPolicyTokenLifetimePolicy](/en-us/powershell/module/microsoft.graph.identity.signins/get-mgpolicytokenlifetimepolicy) cmdlet. Any results that define refresh or session token properties (such as `MaxInactiveTime`, `MaxAgeSingleFactor`, `MaxAgeMultiFactor`) contain legacy settings that are no longer honored. These properties were retired on January 30, 2021. Consider updating or removing these policies to avoid confusion.
+To see all policies that have been created in your organization, run the [Get-MgPolicyTokenLifetimePolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgpolicytokenlifetimepolicy) cmdlet. Any results that define refresh or session token properties (such as `MaxInactiveTime`, `MaxAgeSingleFactor`, `MaxAgeMultiFactor`) contain legacy settings that are no longer honored. These properties were retired on January 30, 2021. Consider updating or removing these policies to avoid confusion.
 
 1. Run the `Get-MgPolicyTokenLifetimePolicy` to see all policies that have been created in your organization.
 
     ```powershell
     Get-MgPolicyTokenLifetimePolicy
     ```
-2. Run [List appliesTo](/en-us/graph/api/tokenlifetimepolicy-list-appliesto) with any of your policy IDs to see which apps are linked to a specific policy that you identified.
+2. Run [List appliesTo](https://learn.microsoft.com/en-us/graph/api/tokenlifetimepolicy-list-appliesto) with any of your policy IDs to see which apps are linked to a specific policy that you identified.
 
     ```powershell
     GET https://graph.microsoft.com/v1.0/policies/tokenLifetimePolicies/4d2f137b-e8a9-46da-a5c3-cc85b2b840a4/appliesTo

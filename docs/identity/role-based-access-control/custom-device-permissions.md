@@ -43,7 +43,7 @@ Device management permissions can be used in custom role definitions in Microsof
 - Read device registration policies
 - Update device registration policies
 
-This article lists the permissions you can use in your custom roles for different device management scenarios. For information about how to create custom roles, see [Create a custom role in Microsoft Entra ID](custom-create).
+This article lists the permissions you can use in your custom roles for different device management scenarios. For information about how to create custom roles, see [Create a custom role in Microsoft Entra ID](custom-create.md).
 
 ## Enable or disable devices
 
@@ -58,13 +58,13 @@ The following permission is available to read BitLocker metadata and recovery ke
 
 - microsoft.directory/bitlockerKeys/key/read
 
-You can view the BitLocker recovery key by selecting a device from the **All Devices** page, and then selecting **Show Recovery Key**. For more information about reading BitLocker recovery keys, see [View or copy BitLocker keys](../devices/manage-device-identities#view-or-copy-bitlocker-keys).
+You can view the BitLocker recovery key by selecting a device from the **All Devices** page, and then selecting **Show Recovery Key**. For more information about reading BitLocker recovery keys, see [View or copy BitLocker keys](../devices/manage-device-identities.md#view-or-copy-bitlocker-keys).
 
-![Screenshot showing Bitlocker keys in Azure portal.](media/custom-device-permissions/bitlocker-keys.png)
+![Screenshot showing Bitlocker keys in Azure portal.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-device-permissions/bitlocker-keys.png)
 
 Note
 
-When devices that utilize [Windows Autopilot](/en-us/mem/autopilot/windows-autopilot) are reused to join to Entra, **and there is a new device owner**, that new device owner must contact an administrator to acquire the BitLocker recovery key for that device. Custom role or administrative unit scoped administrators will lose access to BitLocker recovery keys for those devices that have undergone device ownership changes. These scoped administrators will need to contact a non-scoped administrator for the recovery keys. For more information, see the article [Find the primary user of an Intune device](/en-us/mem/intune/remote-actions/find-primary-user#change-a-devices-primary-user).
+When devices that utilize [Windows Autopilot](https://learn.microsoft.com/en-us/mem/autopilot/windows-autopilot) are reused to join to Entra, **and there is a new device owner**, that new device owner must contact an administrator to acquire the BitLocker recovery key for that device. Custom role or administrative unit scoped administrators will lose access to BitLocker recovery keys for those devices that have undergone device ownership changes. These scoped administrators will need to contact a non-scoped administrator for the recovery keys. For more information, see the article [Find the primary user of an Intune device](https://learn.microsoft.com/en-us/mem/intune/remote-actions/find-primary-user#change-a-devices-primary-user).
 
 ## Read BitLocker metadata
 
@@ -74,7 +74,7 @@ The following permission is available to read the BitLocker metadata for all dev
 
 You can read the BitLocker metadata for all devices, but you can't read the BitLocker recovery key.
 
-![Screenshot showing Bitlocker metadata in Azure portal.](media/custom-device-permissions/bitlocker-metadata.png)
+![Screenshot showing Bitlocker metadata in Azure portal.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-device-permissions/bitlocker-metadata.png)
 
 ## Read device registration policies
 
@@ -84,7 +84,7 @@ The following permission is available to read tenant-wide device registration se
 
 You can read device settings in the Microsoft Entra admin center.
 
-![Screenshot showing Device settings page in Azure portal.](media/custom-device-permissions/device-settings.png)
+![Screenshot showing Device settings page in Azure portal.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/custom-device-permissions/device-settings.png)
 
 ## Update device registration policies
 

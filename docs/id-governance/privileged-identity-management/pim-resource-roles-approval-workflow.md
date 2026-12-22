@@ -48,7 +48,7 @@ As a delegated approver, you receive an email notification when an Azure resourc
 
 ::: zone pivot="portal"
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Approve requests**.
 
     In the **Requests for role activations** section, you see a list of requests pending your approval.
@@ -71,7 +71,7 @@ Approval for **extend and renew** requests is currently not supported by the Mic
 
 ### Get IDs for the steps that require approval
 
-To get the details of any stage of a role assignment approval, you can use [Role Assignment Approval Step - Get By ID](/en-us/rest/api/authorization/role-assignment-approval-step/get-by-id?tabs=HTTP) REST API.
+To get the details of any stage of a role assignment approval, you can use [Role Assignment Approval Step - Get By ID](https://learn.microsoft.com/en-us/rest/api/authorization/role-assignment-approval-step/get-by-id?tabs=HTTP) REST API.
 
 #### HTTP request
 
@@ -97,7 +97,7 @@ PATCH https://management.azure.com/providers/Microsoft.Authorization/roleAssignm
 
 Successful PATCH calls generate an empty response.
 
-For more information, see [Use Role Assignment Approvals to approve PIM role activation requests with REST API](/en-us/rest/api/authorization/privileged-approval-sample).
+For more information, see [Use Role Assignment Approvals to approve PIM role activation requests with REST API](https://learn.microsoft.com/en-us/rest/api/authorization/privileged-approval-sample).
 
 ::: zone-end
 

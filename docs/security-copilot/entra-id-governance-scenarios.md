@@ -46,11 +46,11 @@ Security Copilot is integrated into the Microsoft Entra admin center and works s
 
 | Scenario | Role | License | Tenant |
 | --- | --- | --- | --- |
-| Access reviews | [Identity Governance Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator) | [Microsoft Entra ID P2 license](/en-us/entra/id-protection/overview-identity-protection#license-requirements) | Any with access reviews configured |
-| Entitlement management | [Identity Governance Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator) | [Microsoft Entra ID P2 license](/en-us/entra/id-protection/overview-identity-protection#license-requirements) | Any with entitlement management configured |
-| Privileged Identity Management (PIM) | [Security Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#security-administrator)[Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader)[Security Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#security-reader) | [Microsoft Entra ID P2 license](/en-us/entra/id-protection/overview-identity-protection#license-requirements) | Any with PIM configured |
-| Privileged Identity Management (PIM) write actions | None | [Microsoft Entra ID P2 license](/en-us/entra/id-protection/overview-identity-protection#license-requirements), Microsoft Entra ID Governance SKUs, Entra Suite | Any with PIM configured |
-| Lifecycle workflows | [Lifecycle Workflows Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator) | Microsoft Entra ID Governance license | Any with lifecycle workflows configured |
+| Access reviews | [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator) | [Microsoft Entra ID P2 license](../id-protection/overview-identity-protection.md#license-requirements) | Any with access reviews configured |
+| Entitlement management | [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator) | [Microsoft Entra ID P2 license](../id-protection/overview-identity-protection.md#license-requirements) | Any with entitlement management configured |
+| Privileged Identity Management (PIM) | [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator)[Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader)[Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader) | [Microsoft Entra ID P2 license](../id-protection/overview-identity-protection.md#license-requirements) | Any with PIM configured |
+| Privileged Identity Management (PIM) write actions | None | [Microsoft Entra ID P2 license](../id-protection/overview-identity-protection.md#license-requirements), Microsoft Entra ID Governance SKUs, Entra Suite | Any with PIM configured |
+| Lifecycle workflows | [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator) | Microsoft Entra ID Governance license | Any with lifecycle workflows configured |
 
 ### Access reviews
 
@@ -62,36 +62,36 @@ This feature helps administrators;
 - Identify reviewers who took no decisions
 - Investigate overrides of AI recommendations
 
-Refer to the prompts and examples in [Governance and optimization with Microsoft Security Copilot](entra-governance-optimization) to learn how to use Microsoft Security Copilot with access reviews for the following use-cases;
+Refer to the prompts and examples in [Governance and optimization with Microsoft Security Copilot](entra-governance-optimization.md) to learn how to use Microsoft Security Copilot with access reviews for the following use-cases;
 
-- [Access review exploration and management](entra-governance-optimization#access-review-exploration-and-management)
-- [Access review decision analysis](entra-governance-optimization#access-review-decision-analysis)
+- [Access review exploration and management](entra-governance-optimization.md#access-review-exploration-and-management)
+- [Access review decision analysis](entra-governance-optimization.md#access-review-decision-analysis)
 
 For more information about access reviews, see;
 
-- [What are access reviews?](/en-us/entra/id-governance/access-reviews-overview)
-- [Prepare for an access review of users' access to an application](/en-us/entra/id-governance/access-reviews-application-preparation)
+- [What are access reviews?](../id-governance/access-reviews-overview.md)
+- [Prepare for an access review of users' access to an application](../id-governance/access-reviews-application-preparation.md)
 
 ## Entitlement management
 
 Entitlement management in Microsoft Entra ID enables organizations to manage identity and access lifecycle at scale, by automating workflows, access assignments, reviews, and expirations. Administrators can now interact with entitlement management data using natural language queries to get quick access to information. This includes access packages, policies, connected organizations, catalog resources, and customize curated data only previously available through custom scripting.
 
-Refer to the prompts and examples in [Governance and optimization with Microsoft Security Copilot](entra-governance-optimization) to learn how to use Microsoft Security Copilot with entitlement management for the following use-cases;
+Refer to the prompts and examples in [Governance and optimization with Microsoft Security Copilot](entra-governance-optimization.md) to learn how to use Microsoft Security Copilot with entitlement management for the following use-cases;
 
-- [Catalog and access package management](entra-governance-optimization#catalog-and-access-package-management)
-- [User assignments and connected organizations](entra-governance-optimization#user-assignments-and-connected-organizations)
+- [Catalog and access package management](entra-governance-optimization.md#catalog-and-access-package-management)
+- [User assignments and connected organizations](entra-governance-optimization.md#user-assignments-and-connected-organizations)
 
-For more information about entitlement management, see [What is entitlement management?](/en-us/entra/id-governance/entitlement-management-overview)
+For more information about entitlement management, see [What is entitlement management?](../id-governance/entitlement-management-overview.md)
 
 ## Privileged Identity Management (PIM)
 
 Using Security Copilot, privileged access can be managed and monitored more efficiently using natural language queries integrated with Microsoft Entra Privileged Identity Management (PIM). This approach provides instant insights into just-in-time role assignments, group memberships, and access to critical resources. AI-powered analysis enables quick identification of eligible or active PIM assignments, tracking of changes, and rapid response to potential risks—streamlining privileged access management and strengthening your security posture.
 
-Refer to the prompts and examples in [Governance and optimization with Microsoft Security Copilot](entra-governance-optimization) to learn how to use Microsoft Security Copilot with PIM for the following use-case;
+Refer to the prompts and examples in [Governance and optimization with Microsoft Security Copilot](entra-governance-optimization.md) to learn how to use Microsoft Security Copilot with PIM for the following use-case;
 
-- [PIM role assignment queries](entra-governance-optimization#pim-role-assignment-queries)
+- [PIM role assignment queries](entra-governance-optimization.md#pim-role-assignment-queries)
 
-For more information about Privileged Identity Management, see [What is Microsoft Entra Privileged Identity Management?](/en-us/entra/id-governance/privileged-identity-management/pim-configure)
+For more information about Privileged Identity Management, see [What is Microsoft Entra Privileged Identity Management?](../id-governance/privileged-identity-management/pim-configure.md)
 
 ## Privileged Identity Management (PIM) write actions
 
@@ -107,22 +107,22 @@ Use the following prompts to get started with PIM write actions;
 
 You can use these prompts in any of the following articles to get started with your investigations and then deactivate your access when you are done.
 
-- [Enterprise user management with Microsoft Security Copilot](entra-enterprise-user-management)
-- [Identity Governance and optimization with Microsoft Security Copilot](entra-governance-optimization)
-- [Investigate security incidents using Microsoft Security Copilot](entra-investigate-incident)
-- [Assess application risks using Microsoft Security Copilot in Microsoft Entra](entra-investigate-risky-apps)
-- [Manage employee lifecycle using Microsoft Security Copilot](entra-lifecycle-workflows)
+- [Enterprise user management with Microsoft Security Copilot](entra-enterprise-user-management.md)
+- [Identity Governance and optimization with Microsoft Security Copilot](entra-governance-optimization.md)
+- [Investigate security incidents using Microsoft Security Copilot](entra-investigate-incident.md)
+- [Assess application risks using Microsoft Security Copilot in Microsoft Entra](entra-investigate-risky-apps.md)
+- [Manage employee lifecycle using Microsoft Security Copilot](entra-lifecycle-workflows.md)
 
 ## Lifecycle workflows
 
 Microsoft Entra ID Governance applies the capabilities of Security Copilot to save identity administrators time and effort when configuring custom workflows to manage the lifecycle of users across JML scenarios. It also helps you to customize workflows more efficiently using natural language to configure workflow information including custom tasks, execute workflows, and get workflow insights.
 
-Refer to the prompts and examples in [Manage employee lifecycle using Microsoft Security Copilot](entra-lifecycle-workflows) to learn how to use Microsoft Security Copilot with lifecycle workflows for the following use-cases;
+Refer to the prompts and examples in [Manage employee lifecycle using Microsoft Security Copilot](entra-lifecycle-workflows.md) to learn how to use Microsoft Security Copilot with lifecycle workflows for the following use-cases;
 
-- [Create step-by-step guidance for a new lifecycle workflow](entra-lifecycle-workflows#create-step-by-step-guidance-for-a-new-lifecycle-workflow)
-- [Explore available workflow configurations](entra-lifecycle-workflows#explore-available-workflow-configurations)
-- [Analyze active workflow lists](entra-lifecycle-workflows#analyze-active-workflow-list)
-- [Troubleshoot a Lifecycle Workflow run](entra-lifecycle-workflows#troubleshoot-a-lifecycle-workflow-run)
-- [Compare versions of a lifecycle workflow](entra-lifecycle-workflows#compare-versions-of-a-lifecycle-workflow)
+- [Create step-by-step guidance for a new lifecycle workflow](entra-lifecycle-workflows.md#create-step-by-step-guidance-for-a-new-lifecycle-workflow)
+- [Explore available workflow configurations](entra-lifecycle-workflows.md#explore-available-workflow-configurations)
+- [Analyze active workflow lists](entra-lifecycle-workflows.md#analyze-active-workflow-list)
+- [Troubleshoot a Lifecycle Workflow run](entra-lifecycle-workflows.md#troubleshoot-a-lifecycle-workflow-run)
+- [Compare versions of a lifecycle workflow](entra-lifecycle-workflows.md#compare-versions-of-a-lifecycle-workflow)
 
-For more information about lifecycle workflows, see [What are lifecycle workflows?](/en-us/entra/id-governance/what-are-lifecycle-workflows)
+For more information about lifecycle workflows, see [What are lifecycle workflows?](../id-governance/what-are-lifecycle-workflows.md)

@@ -49,16 +49,16 @@ This sample demonstrates the use of the `n8n-nodes-entraagentid` community node 
 Before you begin, make sure you have:
 
 - An Azure subscription with quota for Azure OpenAI (GPT-4o or a similar model), Azure Database for PostgreSQL flexible server, and Azure Container Apps.
-- **Global Administrator** role in your Microsoft Entra tenant for the object creation and admin consent steps. Use [Privileged Identity Management (PIM)](/en-us/entra/id-governance/privileged-identity-management/pim-configure) to activate this role only when needed.
+- **Global Administrator** role in your Microsoft Entra tenant for the object creation and admin consent steps. Use [Privileged Identity Management (PIM)](../id-governance/privileged-identity-management/pim-configure.md) to activate this role only when needed.
 
 **Azure Cloud Shell** (recommended) comes with everything preinstalled: Azure CLI, Azure Developer CLI (`azd`), PowerShell 7, and Git.
 
 If you're running locally instead of Cloud Shell, install these tools before proceeding:
 
-- [Azure Developer CLI (`azd`)](/en-us/azure/developer/azure-developer-cli/install-azd) v1.9 or later.
-- [Azure CLI (`az`)](/en-us/cli/azure/install-azure-cli) v2.60 or later.
-- [PowerShell 7.4+](/en-us/powershell/scripting/install/installing-powershell).
-- [Microsoft.Entra PowerShell module](/en-us/powershell/entra-powershell/) v1.2 or later.
+- [Azure Developer CLI (`azd`)](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/install-azd) v1.9 or later.
+- [Azure CLI (`az`)](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) v2.60 or later.
+- [PowerShell 7.4+](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell).
+- [Microsoft.Entra PowerShell module](https://learn.microsoft.com/en-us/powershell/entra-powershell/) v1.2 or later.
 - Git.
 
 Authenticate both the Azure CLI and Azure Developer CLI so that the deployment commands can create and manage resources in your subscription:

@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - SD Elements single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of SD Elements into Microsoft Entra ID, you need to add SD Elements from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **SD Elements** in the search box.
 4. Select **SD Elements** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for SD Elements
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with SD Elements, perform the followin
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **SD Elements** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Set up single sign-on with SAML** page, perform the following steps:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<TENANT_NAME>.sdelements.com/sso/saml2/metadata`
@@ -104,7 +104,7 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier and Reply URL. Contact [SD Elements Client support team](mailto:support@sdelements.com) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. SD Elements application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 7. In addition to above, SD Elements application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -114,14 +114,14 @@ Follow these steps to enable Microsoft Entra SSO.
     | lastname | user.surname |
 8. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 9. On the **Set up SD Elements** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure SD Elements SSO
 
@@ -129,10 +129,10 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. In a different browser window, sign-on to your SD Elements tenant as an administrator.
 3. In the menu on the top, select **System**, and then **Single Sign-on**.
 
-    ![Screenshot that shows &quot;System&quot; selected and &quot;Single Sign-on&quot; selected from the drop-down.](media/sd-elements-tutorial/system.png)
+    ![Screenshot that shows &quot;System&quot; selected and &quot;Single Sign-on&quot; selected from the drop-down.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sd-elements-tutorial/system.png)
 4. On the **Single Sign-On Settings** dialog, perform the following steps:
 
-    ![Configure Single Sign-On](media/sd-elements-tutorial/settings.png)
+    ![Configure Single Sign-On](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sd-elements-tutorial/settings.png)
 
     a. As **SSO Type**, select **SAML**.
 
@@ -151,13 +151,13 @@ The objective of this section is to create a user called B.Simon in SD Elements.
 1. In a web browser window, sign-on to your SD Elements company site as an administrator.
 2. In the menu on the top, select **User Management**, and then **Users**.
 
-    ![Screenshot that shows &quot;Users&quot; selected from the &quot;User Management&quot; drop-down.](media/sd-elements-tutorial/users.png)
+    ![Screenshot that shows &quot;Users&quot; selected from the &quot;User Management&quot; drop-down.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sd-elements-tutorial/users.png)
 3. Select **Add New User**.
 
-    ![Screenshot that shows the &quot;Add New User&quot; button selected.](media/sd-elements-tutorial/add-user.png)
+    ![Screenshot that shows the &quot;Add New User&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sd-elements-tutorial/add-user.png)
 4. On the **Add New User** dialog, perform the following steps:
 
-    ![Creating a SD Elements test user](media/sd-elements-tutorial/new-user.png)
+    ![Creating a SD Elements test user](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sd-elements-tutorial/new-user.png)
 
     a. In the **E-mail** textbox, enter the email of user like **b.simon@contoso.com**.
 

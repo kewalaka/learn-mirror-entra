@@ -38,7 +38,7 @@ This article explains how to view the Azure resources that are associated with a
 
 ## Prerequisites
 
-- If you're unfamiliar with managed identities for Azure resources, check out the [overview section](overview).
+- If you're unfamiliar with managed identities for Azure resources, check out the [overview section](overview.md).
 - If you don't already have an Azure account, [sign up for a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 
 ## View resources for a user-assigned managed identity
@@ -52,7 +52,7 @@ Being able to quickly see which Azure resources are associated with a user-assig
 - In the left-hand menu, select the **Associated resources** link
 - A list of the Azure resources associated with the managed identity is displayed
 
-![Screenshot showing a list of associated resources for a user-assigned managed identity.](media/viewing-associated-resources/associated-resources-list-cropped.png)
+![Screenshot showing a list of associated resources for a user-assigned managed identity.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/viewing-associated-resources/associated-resources-list-cropped.png)
 
 Select the resource name to be brought to its summary page.
 
@@ -190,7 +190,7 @@ All resources associated with an identity are returned, regardless of the user's
 
 When you select the delete button for a user-assigned managed identity, you see a list of up to 10 associated resources for that identity. The full count is displayed at the top of the pane. This list allows you to see which resources are affected by deleting the identity. You're asked to confirm your decision.
 
-![Screenshot showing the delete confirmation screen for a user-assigned managed identity.](media/viewing-associated-resources/associated-resources-delete.png)
+![Screenshot showing the delete confirmation screen for a user-assigned managed identity.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/viewing-associated-resources/associated-resources-delete.png)
 
 This confirmation process is only available in the portal. To view an identity's resources before deleting it using the REST API, retrieve the list of resources manually in advance.
 

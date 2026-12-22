@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - SAP NetWeaver single sign-on (SSO) enabled subscription.
 - SAP NetWeaver V7.20 or later
@@ -70,12 +70,12 @@ Configure the application either in SAML or in OAuth as per your organizational 
 
 To configure the integration of SAP NetWeaver into Microsoft Entra ID, you need to add SAP NetWeaver from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **SAP NetWeaver** in the search box.
 4. Select **SAP NetWeaver** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for SAP NetWeaver
 
@@ -122,7 +122,7 @@ To configure Microsoft Entra single sign-on with SAP NetWeaver, perform the foll
     2. If necessary adjust parameters, in the instance/default profile of SAP system and restart SAP system.
     3. Double-select relevant client to enable HTTP security session.
 
-        ![The HTTP Security session](media/sapnetweaver-tutorial/tutorial_sapnetweaver_profileparameter.png)
+        ![The HTTP Security session](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_profileparameter.png)
     4. Activate below SICF services:
 
         ```
@@ -133,20 +133,20 @@ To configure Microsoft Entra single sign-on with SAP NetWeaver, perform the foll
         ```
 4. Go to Transaction code **SAML2** in business client of SAP system [T01/122]. It will open a user interface in a browser. In this example, we assumed 122 as SAP business client.
 
-    ![Transaction code](media/sapnetweaver-tutorial/tutorial_sapnetweaver_sapbusinessclient.png)
+    ![Transaction code](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_sapbusinessclient.png)
 5. Provide your username and password to enter in user interface and select **Edit**.
 
-    ![username and password](media/sapnetweaver-tutorial/tutorial_sapnetweaver_userpwd.png)
+    ![username and password](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_userpwd.png)
 6. Replace **Provider Name** from T01122 to `http://T01122` and select **Save**.
 
     Note
 
     By default provider name come as `<sid><client>` format but Microsoft Entra ID expects name in the format of `<protocol>://<name>`, recommending to maintain provider name as `https://<sid><client>` to allow multiple SAP NetWeaver ABAP engines to configure in Microsoft Entra ID.
 
-    ![The multiple SAP NetWeaver ABAP engines](media/sapnetweaver-tutorial/tutorial_sapnetweaver_providername.png)
+    ![The multiple SAP NetWeaver ABAP engines](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_providername.png)
 7. **Generating Service Provider Metadata**:- Once we're done with configuring the **Local Provider** and **Trusted Providers** settings on SAML 2.0 User Interface, the next step would be to generate the service provider’s metadata file (which would contain all the settings, authentication contexts, and other configurations in SAP). Once this file is generated, upload this file to Microsoft Entra ID.
 
-    ![Generating Service Provider Metadata](media/sapnetweaver-tutorial/tutorial_sapnetweaver_generatesp.png)
+    ![Generating Service Provider Metadata](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_generatesp.png)
 
     1. Go to **Local Provider tab**.
     2. Select **Metadata**.
@@ -154,12 +154,12 @@ To configure Microsoft Entra single sign-on with SAP NetWeaver, perform the foll
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **SAP NetWeaver** application integration page, find the **Manage** section, and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, perform the following step:
 
     1. Select **Upload metadata file** to upload the **Service Provider metadata file** that you generated in the "Generating Service Provider Metadata" step.
@@ -169,7 +169,7 @@ Follow these steps to enable Microsoft Entra SSO.
 
     Note
 
-    Some customers have encountered an error of an incorrect Reply URL configured for their instance. If you receive any such error, use these PowerShell commands. First update the Reply URLs in the application object with the Reply URL, then update the service principal. Use the [Get-MgServicePrincipal](/en-us/powershell/module/microsoft.graph.applications/get-mgserviceprincipal) to get the Service Principal ID value.
+    Some customers have encountered an error of an incorrect Reply URL configured for their instance. If you receive any such error, use these PowerShell commands. First update the Reply URLs in the application object with the Reply URL, then update the service principal. Use the [Get-MgServicePrincipal](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/get-mgserviceprincipal) to get the Service Principal ID value.
 
     ```powershell
     $params = @{
@@ -182,27 +182,27 @@ Follow these steps to enable Microsoft Entra SSO.
     ```
 6. SAP NetWeaver application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes. Select **Edit** icon to open User Attributes dialog.
 
-    ![edit attribute](common/edit-attribute.png)
+    ![edit attribute](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 7. In the **User Claims** section on the **User Attributes** dialog, configure SAML token attribute as shown in the image above and perform the following steps:
 
     1. Select **Edit icon** to open the **Manage user claims** dialog.
 
-        ![edit icon](media/sapnetweaver-tutorial/nameidattribute.png)
+        ![edit icon](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/nameidattribute.png)
 
-        ![image](media/sapnetweaver-tutorial/nameidattribute1.png)
+        ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/nameidattribute1.png)
     2. From the **Transformation** list, select **ExtractMailPrefix()**.
     3. From the **Parameter 1** list, select **user.userprincipalname**.
     4. Select **Save**.
 8. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 9. On the **Set up SAP NetWeaver** section, copy the appropriate URLs, based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure SAP NetWeaver using SAML
 
@@ -211,68 +211,68 @@ To configure SAP NetWeaver to use SAML for single sign-on, perform the following
 1. Sign in to SAP system and go to transaction code SAML2. It opens new browser window with SAML configuration screen.
 2. For configuring End points for trusted Identity provider (Microsoft Entra ID) go to **Trusted Providers** tab.
 
-    ![Configure Single Sign-On Trusted Providers](media/sapnetweaver-tutorial/tutorial_sapnetweaver_samlconfig.png)
+    ![Configure Single Sign-On Trusted Providers](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_samlconfig.png)
 3. Press **Add** and select **Upload Metadata File** from the context menu.
 
-    ![Configure Single Sign-On 2](media/sapnetweaver-tutorial/tutorial_sapnetweaver_uploadmetadata.png)
+    ![Configure Single Sign-On 2](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_uploadmetadata.png)
 4. Upload the Microsoft Entra federation metadata XML file that you downloaded from the **SAML Signing Certificate** section.
 
-    ![Configure Single Sign-On 3](media/sapnetweaver-tutorial/tutorial_sapnetweaver_metadatafile.png)
+    ![Configure Single Sign-On 3](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_metadatafile.png)
 5. In the next screen, type the Alias name. For example, type `aadsts`, and press **Next** to continue.
 
-    ![Configure Single Sign-On 4](media/sapnetweaver-tutorial/tutorial_sapnetweaver_aliasname.png)
+    ![Configure Single Sign-On 4](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_aliasname.png)
 6. Make sure that your **Digest Algorithm** should be **SHA-256** and don’t require any changes and press **Next**.
 
-    ![Configure Single Sign-On 5](media/sapnetweaver-tutorial/tutorial_sapnetweaver_identityprovider.png)
+    ![Configure Single Sign-On 5](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_identityprovider.png)
 7. On **Single Sign-On Endpoints**, use **HTTP POST** and select **Next** to continue.
 
-    ![Configure Single Sign-On 6](media/sapnetweaver-tutorial/tutorial_sapnetweaver_httpredirect.png)
+    ![Configure Single Sign-On 6](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_httpredirect.png)
 8. On **Single Logout Endpoints** select **HTTPRedirect** and select **Next** to continue.
 
-    ![Configure Single Sign-On 7](media/sapnetweaver-tutorial/tutorial_sapnetweaver_httpredirect1.png)
+    ![Configure Single Sign-On 7](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_httpredirect1.png)
 9. On **Artifact Endpoints**, press **Next** to continue.
 
-    ![Configure Single Sign-On 8](media/sapnetweaver-tutorial/tutorial_sapnetweaver_artifactendpoint.png)
+    ![Configure Single Sign-On 8](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_artifactendpoint.png)
 10. On **Authentication Requirements**, select **Finish**.
 
-    ![Configure Single Sign-On 9](media/sapnetweaver-tutorial/tutorial_sapnetweaver_authentication.png)
+    ![Configure Single Sign-On 9](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_authentication.png)
 11. Go to tab **Trusted Provider** &gt; **Identity Federation** (from bottom of the screen). Select **Edit**.
 
-    ![Configure Single Sign-On 10](media/sapnetweaver-tutorial/tutorial_sapnetweaver_trustedprovider.png)
+    ![Configure Single Sign-On 10](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_trustedprovider.png)
 12. Select **Add** under the **Identity Federation** tab (bottom window).
 
-    ![Configure Single Sign-On 11](media/sapnetweaver-tutorial/tutorial_sapnetweaver_addidentityprovider.png)
+    ![Configure Single Sign-On 11](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_addidentityprovider.png)
 13. From the pop-up window, select **Unspecified** from the **Supported NameID formats** and select OK.
 
-    ![Configure Single Sign-On 12](media/sapnetweaver-tutorial/tutorial_sapnetweaver_nameid.png)
+    ![Configure Single Sign-On 12](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_nameid.png)
 14. Give the **User ID Source** value as **Assertion Attribute**, **User ID mapping mode** value as **Email** and **Assertion Attribute Name** as `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name`.
 
-    ![Configure Single Sign-On](media/sapnetweaver-tutorial/nameid-format.png)
+    ![Configure Single Sign-On](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/nameid-format.png)
 15. Note that **User ID Source** and **User ID mapping mode** values determine the link between SAP user and Microsoft Entra claim.
 
 **Scenario: SAP User to Microsoft Entra user mapping.**
 
 1. NameID details screenshot from SAP.
 
-    ![Configure Single Sign-On 13](media/sapnetweaver-tutorial/nameiddetails.png)
+    ![Configure Single Sign-On 13](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/nameiddetails.png)
 2. Screenshot mentioning Required claims from Microsoft Entra ID.
 
-    ![Configure Single Sign-On 14](media/sapnetweaver-tutorial/claimsaad1.png)
+    ![Configure Single Sign-On 14](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/claimsaad1.png)
 
     **Scenario: Select SAP user ID based on configured email address in SU01. In this case email ID should be configured in su01 for each user who requires SSO.**
 
     1. NameID details screenshot from SAP.
 
-        ![Configure Single Sign-On 15](media/sapnetweaver-tutorial/tutorial_sapnetweaver_nameiddetails1.png)
+        ![Configure Single Sign-On 15](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/tutorial_sapnetweaver_nameiddetails1.png)
     2. screenshot mentioning Required claims from Microsoft Entra ID.
 
-    ![Configure Single Sign-On 16](media/sapnetweaver-tutorial/claimsaad2.png)
+    ![Configure Single Sign-On 16](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/claimsaad2.png)
 3. Select **Save** and then select **Enable** to enable identity provider.
 
-    ![Configure Single Sign-On 17](media/sapnetweaver-tutorial/configuration1.png)
+    ![Configure Single Sign-On 17](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/configuration1.png)
 4. Select **OK** once prompted.
 
-    ![Configure Single Sign-On 18](media/sapnetweaver-tutorial/configuration2.png)
+    ![Configure Single Sign-On 18](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/configuration2.png)
 
 ### Create SAP NetWeaver test user
 
@@ -295,7 +295,7 @@ Use the following steps to verify that single sign-on is working correctly:
     Replace sapurl with actual SAP hostname.
 2. The above URL should take you to below mentioned screen. If you're able to reach up to the below page, Microsoft Entra SSO setup is successfully done.
 
-    ![test Single Sign-On](media/sapnetweaver-tutorial/testingsso.png)
+    ![test Single Sign-On](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/testingsso.png)
 3. If a username and password prompt occurs, you can diagnose the issue by enabling a trace, using the URL:
 
     `https://<sapurl>/sap/bc/webdynpro/sap/sec_diag_tool?sap-client=122&sap-language=EN#`
@@ -307,15 +307,15 @@ To configure SAP NetWeaver for OAuth, complete the following steps:
 1. SAP Documented process is available at the location: [NetWeaver Gateway Service Enabling and OAuth 2.0 Scope Creation](https://wiki.scn.sap.com/wiki/display/Security/NetWeaver+Gateway+Service+Enabling+and+OAuth+2.0+Scope+Creation)
 2. Go to SPRO and find **Activate and Maintain services**.
 
-    ![Activate and Maintain services](media/sapnetweaver-tutorial/oauth01.png)
+    ![Activate and Maintain services](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/oauth01.png)
 3. In this example we want to connect the OData service: `DAAG_MNGGRP` with OAuth using Microsoft Entra ID as the identity provider. Use the technical service name search for the service `DAAG_MNGGRP` and activate if not yet active, already (look for `green` status under ICF nodes tab). Ensure if system alias (the connected backend system, where the service actually running) is correct.
 
-    ![OData service](media/sapnetweaver-tutorial/oauth02.png)
+    ![OData service](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/oauth02.png)
 
     - Then select pushbutton **OAuth** on the top button bar and assign `scope` (keep default name as offered).
 4. For our example, the scope is `DAAG_MNGGRP_001`. It's generated from the service name by automatically adding a number. Report `/IWFND/R_OAUTH_SCOPES` can be used to change name of scope or create manually.
 
-    ![Configure OAuth](media/sapnetweaver-tutorial/oauth03.png)
+    ![Configure OAuth](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/oauth03.png)
 
     Note
 
@@ -338,21 +338,21 @@ Use the following steps to register the new OAuth 2.0 client ID in SAP:
 1. To register a new **OAuth 2.0 client** start transaction **SOAUTH2**. The transaction will display an overview about the OAuth 2.0 clients that were already registered. Choose **Create** to start the wizard for the new OAuth client named as CLIENT1 in this example.
 2. Go to T-Code: **SOAUTH2** and Provide the description then select **next**.
 
-    ![SOAUTH2](media/sapnetweaver-tutorial/oauth04.png)
+    ![SOAUTH2](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/oauth04.png)
 
-    ![OAuth 2.0 Client ID](media/sapnetweaver-tutorial/oauth05.png)
+    ![OAuth 2.0 Client ID](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/oauth05.png)
 3. Select the already added **SAML2 IdP – Microsoft Entra ID** from the dropdown list and save.
 
-    ![SAML2 IdP – Microsoft Entra ID 1](media/sapnetweaver-tutorial/oauth06.png)
+    ![SAML2 IdP – Microsoft Entra ID 1](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/oauth06.png)
 
-    ![SAML2 IdP – Microsoft Entra ID 2](media/sapnetweaver-tutorial/oauth07.png)
+    ![SAML2 IdP – Microsoft Entra ID 2](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/oauth07.png)
 
-    ![SAML2 IdP – Microsoft Entra ID 3](media/sapnetweaver-tutorial/oauth08.png)
+    ![SAML2 IdP – Microsoft Entra ID 3](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/oauth08.png)
 4. Select **Add** under scope assignment to add the previously created scope: `DAAG_MNGGRP_001`
 
-    ![Scope](media/sapnetweaver-tutorial/oauth09.png)
+    ![Scope](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/oauth09.png)
 
-    ![scope assignment](media/sapnetweaver-tutorial/oauth10.png)
+    ![scope assignment](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/oauth10.png)
 5. Select **finish**.
 
 ## Request Access Token from Microsoft Entra ID
@@ -444,4 +444,4 @@ For parallel use of SAML2 for SSO and OAuth2 for API access, you can configure t
 
 A typical setup defaults to SAML2 for SSO and OAuth2 for API access.
 
-![Azure portal Screenshot highlighting configuration for parallel use of SAML2 and OAuth2.](media/sapnetweaver-tutorial/saml-and-oauth-simultaneously.png)
+![Azure portal Screenshot highlighting configuration for parallel use of SAML2 and OAuth2.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapnetweaver-tutorial/saml-and-oauth-simultaneously.png)

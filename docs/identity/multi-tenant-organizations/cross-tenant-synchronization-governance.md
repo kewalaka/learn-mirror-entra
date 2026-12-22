@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Cross-tenant synchronization is a flexible and ready-to-use solution to provision accounts and facilitate seamless collaboration across tenants in an organization. Cross-tenant synchronization automatically manages user identity lifecycle across tenants. It provisions, synchronizes, and deprovisions users in the scope of synchronization from source tenants.
 
-This article describes how [Microsoft Entra ID Governance](../../id-governance/identity-governance-overview) customers can use cross-tenant synchronization to manage identity and access lifecycles across multitenant organizations.
+This article describes how [Microsoft Entra ID Governance](../../id-governance/identity-governance-overview.md) customers can use cross-tenant synchronization to manage identity and access lifecycles across multitenant organizations.
 
 ## Deployment example
 
@@ -51,19 +51,19 @@ In this example, Contoso is a multitenant organization with three production Mic
 
 From a cross-tenant synchronization perspective, Contoso Europe, Middle East, and Africa (Contoso EMEA) and Contoso United States (Contoso US) are source tenants and Contoso is a target tenant. The following diagram illustrates the topology.
 
-![Diagram of a cross-tenant synchronization topology.](media/cross-tenant-synchronization-governance/cross-tenant-topology.png)
+![Diagram of a cross-tenant synchronization topology.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-governance/cross-tenant-topology.png)
 
-This supported [topology for cross-tenant synchronization](cross-tenant-synchronization-topology) is one of many in Microsoft Entra ID. Tenants can be a source tenant, a target tenant, or both. In the following sections, learn how cross-tenant synchronization and Microsoft Entra ID Governance features address several scenarios.
+This supported [topology for cross-tenant synchronization](cross-tenant-synchronization-topology.md) is one of many in Microsoft Entra ID. Tenants can be a source tenant, a target tenant, or both. In the following sections, learn how cross-tenant synchronization and Microsoft Entra ID Governance features address several scenarios.
 
 ## Manage employee lifecycles across tenants
 
-[Cross-tenant synchronization in Microsoft Entra ID](cross-tenant-synchronization-overview) automates creating, updating, and deleting B2B collaboration users.
+[Cross-tenant synchronization in Microsoft Entra ID](cross-tenant-synchronization-overview.md) automates creating, updating, and deleting B2B collaboration users.
 
-When organizations create, or provision, a B2B collaboration user in a tenant, user access depends partly on how the organization provisioned them: Guest or Member user type. When you select user type, consider the various [properties of a Microsoft Entra B2B collaboration user](../../external-id/user-properties). The Member user type is suitable if users are part of the larger multitenant organization and need member-level access to resources in the organizational tenants. Microsoft Teams requires the Member user type in [Multitenant organizations](/en-us/microsoft-365/enterprise/plan-multi-tenant-org-overview?view=o365-worldwide&amp;preserve-view=true).
+When organizations create, or provision, a B2B collaboration user in a tenant, user access depends partly on how the organization provisioned them: Guest or Member user type. When you select user type, consider the various [properties of a Microsoft Entra B2B collaboration user](../../external-id/user-properties.md). The Member user type is suitable if users are part of the larger multitenant organization and need member-level access to resources in the organizational tenants. Microsoft Teams requires the Member user type in [Multitenant organizations](https://learn.microsoft.com/en-us/microsoft-365/enterprise/plan-multi-tenant-org-overview?view=o365-worldwide&preserve-view=true).
 
 By default, cross-tenant synchronization includes commonly used attributes on the user object in Microsoft Entra ID. The following diagram illustrates this scenario.
 
-![Diagram of synchronization with commonly used attributes.](media/cross-tenant-synchronization-governance/common-attributes.png)
+![Diagram of synchronization with commonly used attributes.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-governance/common-attributes.png)
 
 Organizations use the attributes to help create dynamic membership groups and access packages in the source and target tenant. Some Microsoft Entra ID features have user attributes to target, such as lifecycle workflow user scoping.
 
@@ -77,11 +77,11 @@ With cross-tenant synchronization, multitenant organizations can configure lifec
 
 ## Govern synchronized user access with access packages
 
-Multitenant organizations can ensure B2B collaboration users have access to shared resources in a target tenant. Users can request access, where needed. In the following scenarios, see how the identity governance feature, [entitlement management](../../id-governance/entitlement-management-overview) access packages govern resource access.
+Multitenant organizations can ensure B2B collaboration users have access to shared resources in a target tenant. Users can request access, where needed. In the following scenarios, see how the identity governance feature, [entitlement management](../../id-governance/entitlement-management-overview.md) access packages govern resource access.
 
 ### Automatically assign access in target tenants to employees from source tenants
 
-The term birthright assignment refers to automatically granting resource access based on one or more user properties. To configure birthright assignment, create [automatic assignment policies for access packages](../../id-governance/entitlement-management-access-package-auto-assignment-policy) in entitlement management and configure resource roles to grant shared resource access.
+The term birthright assignment refers to automatically granting resource access based on one or more user properties. To configure birthright assignment, create [automatic assignment policies for access packages](../../id-governance/entitlement-management-access-package-auto-assignment-policy.md) in entitlement management and configure resource roles to grant shared resource access.
 
 Organizations manage cross-tenant synchronization configuration in the source tenant. Therefore, organizations can delegate resource access management to other source tenant administrators for synchronized B2B collaboration users:
 
@@ -92,11 +92,11 @@ To drive automatic assignment policies in the target tenant, synchronize default
 
 ### Enable source-tenant employees to request access to target-tenant shared resources
 
-With identity governance [access package](../../id-governance/entitlement-management-access-package-create) policies, multitenant organizations can allow B2B collaboration users, created by cross-tenant synchronization, to request access to shared resources in a target tenant. This process is useful if employees need just-in-time (JIT) access to a resource that another tenant owns.
+With identity governance [access package](../../id-governance/entitlement-management-access-package-create.md) policies, multitenant organizations can allow B2B collaboration users, created by cross-tenant synchronization, to request access to shared resources in a target tenant. This process is useful if employees need just-in-time (JIT) access to a resource that another tenant owns.
 
 ## Review synchronized-user access
 
-[Access reviews in Microsoft Entra ID](../../id-governance/access-reviews-overview) enable organizations to manage group memberships, access to enterprise applications, and role assignments. Regularly review user access to ensure the right people have access.
+[Access reviews in Microsoft Entra ID](../../id-governance/access-reviews-overview.md) enable organizations to manage group memberships, access to enterprise applications, and role assignments. Regularly review user access to ensure the right people have access.
 
 When resource access configuration doesn't automatically assign access, such as with dynamic membership groups or access packages, configure access reviews to apply the results to resources upon completion. The following sections describe how multitenant organizations can configure access reviews for users across tenants in source and target tenants.
 

@@ -40,7 +40,7 @@ This article provides steps about how to delete personal data from the device or
 
 Note
 
-This article deals with Microsoft Entra Connect and user privacy. For information on Microsoft Entra Connect Health and user privacy see the article [here](reference-connect-health-user-privacy).
+This article deals with Microsoft Entra Connect and user privacy. For information on Microsoft Entra Connect Health and user privacy see the article [here](reference-connect-health-user-privacy.md).
 
 Improve user privacy for Microsoft Entra Connect installations in two ways:
 
@@ -58,7 +58,7 @@ A Microsoft Entra Connect Sync server stores the following user privacy data:
 Microsoft Entra Connect customers should use the following guidelines when removing user data:
 
 1. Delete the contents of the folder that contains the Microsoft Entra Connect installation log files on a regular basis – at least every 48 hours
-2. This product may also create Event Logs. To learn more about Event Logs logs, please see the [documentation here](/en-us/windows/win32/wes/windows-event-log).
+2. This product may also create Event Logs. To learn more about Event Logs logs, please see the [documentation here](https://learn.microsoft.com/en-us/windows/win32/wes/windows-event-log).
 
 Data about a person is automatically removed from the Microsoft Entra Connect database when that person’s data is removed from the source system where it originated from. No specific action from administrators is required to be GDPR compliant. However, it does require that the Microsoft Entra Connect data is synced with your data source at least every two days.
 
@@ -84,8 +84,8 @@ If ($File.ToUpper() -ne "$env:programdata\aadconnect\PERSISTEDSTATE.XML".toupper
 
 Use the following steps to schedule the script to run every 48 hours.
 
-1. Save the script in a file with the extension **.PS1**, then open the Control Panel and click on **Systems and Security**. ![System](media/reference-connect-user-privacy/gdpr2.png)
-2. Under the Administrative Tools heading, click on **Schedule Tasks**. ![Task](media/reference-connect-user-privacy/gdpr3.png)
+1. Save the script in a file with the extension **.PS1**, then open the Control Panel and click on **Systems and Security**. ![System](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/reference-connect-user-privacy/gdpr2.png)
+2. Under the Administrative Tools heading, click on **Schedule Tasks**. ![Task](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/reference-connect-user-privacy/gdpr3.png)
 3. In Task Scheduler, right click on **Task Schedule Library** and click on **Create Basic task…**
 4. Enter the name for the new task and click **Next**.
 5. Select **Daily** for the task trigger and click on **Next**.

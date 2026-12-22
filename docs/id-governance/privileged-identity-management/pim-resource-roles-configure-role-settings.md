@@ -51,11 +51,11 @@ To open the settings for an Azure resource role:
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Azure resources**. You can select the **resource type** you want to manage. Start at either the Management group dropdown or the Subscriptions dropdown, and then select **Resource groups** or **Resources** as needed.
 
-    [![Screenshot that shows the list of Azure resources discovered in Privileged Identity Management.](media/pim-resource-roles-configure-role-settings/resources-list.png)](media/pim-resource-roles-configure-role-settings/resources-list.png#lightbox)
+    [![Screenshot that shows the list of Azure resources discovered in Privileged Identity Management.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/resources-list.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/resources-list.png#lightbox)
 3. Select the resource for which you need to configure PIM role settings.
 4. Select **Settings**. View a list of PIM policies for a selected resource.
 
-    [![Screenshot that shows the list of PIM policies for a selected resource.](media/pim-resource-roles-configure-role-settings/resources-role-settings.png)](media/pim-resource-roles-configure-role-settings/resources-role-settings.png#lightbox)
+    [![Screenshot that shows the list of PIM policies for a selected resource.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/resources-role-settings.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/resources-role-settings.png#lightbox)
 5. Select the role or policy that you want to configure.
 6. Select **Edit** to update role settings.
 7. Select **Update**.
@@ -80,9 +80,9 @@ For example, a user eligible for **Contributor** on a resource group can select 
 2. On the **Activation** tab, select **Allow least-privilege role activation**.
 3. Review the remaining activation controls, and select **Update** to save the policy.
 
-[![Screenshot of the Activation tab for an Azure resource role with Allow least-privilege role activation enabled.](media/pim-resource-roles-configure-role-settings/allow-least-privilege-role-activation.png)](media/pim-resource-roles-configure-role-settings/allow-least-privilege-role-activation.png#lightbox)
+[![Screenshot of the Activation tab for an Azure resource role with Allow least-privilege role activation enabled.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/allow-least-privilege-role-activation.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/allow-least-privilege-role-activation.png#lightbox)
 
-In the [My Access portal](../my-access-portal-overview), users can then [select a lower-privileged role](pim-resource-roles-activate-your-roles?pivots=my-access#activate-an-azure-resource-role-in-my-access). Manual selection doesn't require Microsoft Security Copilot. If Security Copilot is available to the user, they can optionally request a role recommendation before submitting the activation request.
+In the [My Access portal](../my-access-portal-overview.md), users can then [select a lower-privileged role](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles?pivots=my-access#activate-an-azure-resource-role-in-my-access). Manual selection doesn't require Microsoft Security Copilot. If Security Copilot is available to the user, they can optionally request a role recommendation before submitting the activation request.
 
 ### On activation, require multifactor authentication
 
@@ -90,13 +90,13 @@ You can require users who are eligible for a role to prove who they are by using
 
 Users might not be prompted for multifactor authentication if they authenticated with strong credentials or provided multifactor authentication earlier in this session.
 
-If your goal is to ensure that users must provide authentication during activation, you can use [On activation, require Microsoft Entra Conditional Access authentication context](pim-how-to-change-default-settings#on-activation-require-azure-ad-conditional-access-authentication-context) together with [Authentication Strengths](../../identity/authentication/concept-authentication-strengths). These options require users to authenticate during activation by using methods different from the one they used to sign in to the machine.
+If your goal is to ensure that users must provide authentication during activation, you can use [On activation, require Microsoft Entra Conditional Access authentication context](pim-how-to-change-default-settings.md#on-activation-require-azure-ad-conditional-access-authentication-context) together with [Authentication Strengths](../../identity/authentication/concept-authentication-strengths.md). These options require users to authenticate during activation by using methods different from the one they used to sign in to the machine.
 
 For example, if users sign in to the machine by using Windows Hello for Business, you can use **On activation, require Microsoft Entra Conditional Access authentication context** and **Authentication Strengths** to require users to do passwordless sign-in with Microsoft Authenticator when they activate the role.
 
 After the user provides passwordless sign-in with Microsoft Authenticator once in this example, they can do their next activation in this session without another authentication. Passwordless sign-in with Microsoft Authenticator is already part of their token.
 
-Enable the multifactor authentication feature of Microsoft Entra ID for all users. For more information, see [Plan a Microsoft Entra multifactor authentication deployment](../../identity/authentication/howto-mfa-getstarted).
+Enable the multifactor authentication feature of Microsoft Entra ID for all users. For more information, see [Plan a Microsoft Entra multifactor authentication deployment](../../identity/authentication/howto-mfa-getstarted.md).
 
 ### On activation, require Microsoft Entra Conditional Access authentication context
 
@@ -107,25 +107,25 @@ To enforce this requirement, you create Conditional Access authentication contex
 1. Configure a Conditional Access policy that would enforce requirements for this authentication context.
 2. Configure an authentication context in PIM settings for the role.
 
-    [![Screenshot that shows the Edit role settings Attestation Reader page.](media/pim-resource-roles-configure-role-settings/resources-role-setting-details.png)](media/pim-resource-roles-configure-role-settings/resources-role-setting-details.png#lightbox)
+    [![Screenshot that shows the Edit role settings Attestation Reader page.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/resources-role-setting-details.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/resources-role-setting-details.png#lightbox)
 
 If PIM settings have **On activation, require Microsoft Entra Conditional Access authentication context** configured, the Conditional Access policies define conditions a user must meet to satisfy the access requirements.
 
 This means that security principals with permissions to manage Conditional Access policies, such as Conditional Access Administrators or Security Administrators, can change requirements, remove them, or block eligible users from activating the role. Security principals that can manage the Conditional Access policies should be considered highly privileged and protected accordingly.
 
-We recommend that you create and enable a Conditional Access policy for the authentication context before the authentication context is configured in PIM settings. As a backup protection mechanism, if there are no Conditional Access policies in the tenant that target authentication context configured in PIM settings, during PIM role activation, the multifactor authentication feature in Microsoft Entra ID is required as the [On activation, require multifactor authentication](pim-resource-roles-configure-role-settings#on-activation-require-multifactor-authentication) setting would be set.
+We recommend that you create and enable a Conditional Access policy for the authentication context before the authentication context is configured in PIM settings. As a backup protection mechanism, if there are no Conditional Access policies in the tenant that target authentication context configured in PIM settings, during PIM role activation, the multifactor authentication feature in Microsoft Entra ID is required as the [On activation, require multifactor authentication](pim-resource-roles-configure-role-settings.md#on-activation-require-multifactor-authentication) setting would be set.
 
 This backup protection mechanism is designed to solely protect from a scenario when PIM settings were updated before the Conditional Access policy was created because of a configuration mistake. This backup protection mechanism isn't triggered if the Conditional Access policy is turned off, is in report-only mode, or has an eligible user excluded from the policy.
 
 To enforce reauthentication on every role activation, configure the Conditional Access policy targeting your authentication context with sign-in frequency set to **Every time** under **Session controls**. This ensures users must reauthenticate each time they activate a privileged role, even if they have an active session.
 
-[![Screenshot that shows the Edit role setting page with the Microsoft Entra Conditional Access authentication context option selected.](media/pim-resource-roles-configure-role-settings/role-settings-conditional-access-authentication-context.png)](media/pim-resource-roles-configure-role-settings/role-settings-conditional-access-authentication-context.png#lightbox)
+[![Screenshot that shows the Edit role setting page with the Microsoft Entra Conditional Access authentication context option selected.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/role-settings-conditional-access-authentication-context.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/role-settings-conditional-access-authentication-context.png#lightbox)
 
 When a user reauthenticates for one role activation, a 10-minute window applies. If the user activates another eligible role within this window, they aren't prompted to reauthenticate again. The 10-minute window applies across Microsoft Entra roles, Azure resource roles, and PIM for Groups.
 
 When a user activates an eligible role configured with an authentication context, they see the message: "A Conditional Access policy is enabled and may require additional verification. Click to continue." The user is then redirected to complete reauthentication as defined by the Conditional Access policy.
 
-[![Screenshot that shows the Activate role page with a Conditional Access policy banner requiring additional verification.](media/pim-resource-roles-configure-role-settings/activate-role-conditional-access-verification-banner.png)](media/pim-resource-roles-configure-role-settings/activate-role-conditional-access-verification-banner.png#lightbox)
+[![Screenshot that shows the Activate role page with a Conditional Access policy banner requiring additional verification.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/activate-role-conditional-access-verification-banner.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-configure-role-settings/activate-role-conditional-access-verification-banner.png#lightbox)
 
 The **On activation, require Microsoft Entra Conditional Access authentication context** setting defines the authentication context requirements that users must satisfy when they activate the role. After the role is activated, users aren't prevented from using another browsing session, device, or location to use permissions.
 
@@ -133,7 +133,7 @@ For example, users might use an Intune-compliant device to activate the role. Th
 
 To prevent this situation, you can scope Conditional Access policies to enforce certain requirements for eligible users directly. For example, you can require users who are eligible for certain roles to always use Intune-compliant devices.
 
-To learn more about Conditional Access authentication context, see [Conditional Access: Cloud apps, actions, and authentication context](../../identity/conditional-access/concept-conditional-access-cloud-apps#authentication-context).
+To learn more about Conditional Access authentication context, see [Conditional Access: Cloud apps, actions, and authentication context](../../identity/conditional-access/concept-conditional-access-cloud-apps.md#authentication-context).
 
 ### Require justification on activation
 
@@ -147,7 +147,7 @@ You can require users to enter a support ticket number when they activate the el
 
 You can require approval for activation of an eligible assignment. The approver doesn't have to have any roles. When you use this option, you must select at least one approver. We recommend that you select at least two approvers. There are no default approvers.
 
-To learn more about approvals, see [Approve or deny requests for Microsoft Entra roles in Privileged Identity Management](pim-approval-workflow).
+To learn more about approvals, see [Approve or deny requests for Microsoft Entra roles in Privileged Identity Management](pim-approval-workflow.md).
 
 ### Assignment duration
 
@@ -167,7 +167,7 @@ You can also choose one of these active assignment duration options.
 | Allow permanent active assignment | Resource administrators can assign permanent active assignments. |
 | Expire active assignment after | Resource administrators can require that all active assignments have a specified start and end date. |
 
-Global Administrators and Privileged Role Administrators can renew all assignments that have a specified end date. Also, users can initiate self-service requests to [extend or renew role assignments](pim-resource-roles-renew-extend).
+Global Administrators and Privileged Role Administrators can renew all assignments that have a specified end date. Also, users can initiate self-service requests to [extend or renew role assignments](pim-resource-roles-renew-extend.md).
 
 ### Require multifactor authentication on active assignment
 

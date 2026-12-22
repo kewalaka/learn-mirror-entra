@@ -38,13 +38,13 @@ Channel binding helps protect Kerberos-based sign-in to Microsoft Entra ID again
 
 The policy controls channel-binding enforcement. It doesn't create CBTs or enable CBT evaluation.
 
-This article describes channel binding for Kerberos authentication to Microsoft Entra ID for [Microsoft Entra seamless single sign-on (Seamless SSO)](../hybrid/connect/how-to-connect-sso), also called Desktop SSO. It doesn't describe how to configure channel binding on your own application servers or domain controllers, or how to configure Microsoft Entra Kerberos access to resources such as file shares.
+This article describes channel binding for Kerberos authentication to Microsoft Entra ID for [Microsoft Entra seamless single sign-on (Seamless SSO)](../hybrid/connect/how-to-connect-sso.md), also called Desktop SSO. It doesn't describe how to configure channel binding on your own application servers or domain controllers, or how to configure Microsoft Entra Kerberos access to resources such as file shares.
 
 ## What is a channel binding token?
 
 For Kerberos authentication over HTTPS, the client includes channel-binding information derived from the TLS server certificate in its Kerberos authentication message. The service compares this information with the channel-binding information derived from the certificate used by the HTTPS endpoint that received the request. If the values don't match, authentication fails because the request isn't bound to the expected TLS server endpoint.
 
-Kerberos authenticates the user, TLS protects the connection, and channel binding ensures that the Kerberos authentication is associated with the expected TLS server endpoint. For background, see [Extended Protection for Authentication overview](/en-us/dotnet/framework/wcf/feature-details/extended-protection-for-authentication-overview).
+Kerberos authenticates the user, TLS protects the connection, and channel binding ensures that the Kerberos authentication is associated with the expected TLS server endpoint. For background, see [Extended Protection for Authentication overview](https://learn.microsoft.com/en-us/dotnet/framework/wcf/feature-details/extended-protection-for-authentication-overview).
 
 ## Why enable channel binding with Kerberos?
 
@@ -60,13 +60,13 @@ Seamless SSO is supported in the global Azure cloud, Azure Government, and Micro
 
 | Cloud | Guidance |
 | --- | --- |
-| Global Azure cloud | [Get started with Seamless SSO](../hybrid/connect/how-to-connect-sso-quick-start). |
-| Azure Government cloud | [Hybrid identity considerations for Azure Government](../hybrid/connect/reference-connect-government-cloud#single-sign-on). |
+| Global Azure cloud | [Get started with Seamless SSO](../hybrid/connect/how-to-connect-sso-quick-start.md). |
+| Azure Government cloud | [Hybrid identity considerations for Azure Government](../hybrid/connect/reference-connect-government-cloud.md#single-sign-on). |
 | Azure China | [Get started with Seamless SSO in Azure China](https://docs.azure.cn/en-us/entra/identity/hybrid/connect/how-to-connect-sso-quick-start). |
 
 Before you change the policy:
 
-- Identify the clients and applications that use Kerberos-based sign-in to Microsoft Entra ID. For Seamless SSO requirements, see [Get started with Seamless SSO](../hybrid/connect/how-to-connect-sso-quick-start).
+- Identify the clients and applications that use Kerberos-based sign-in to Microsoft Entra ID. For Seamless SSO requirements, see [Get started with Seamless SSO](../hybrid/connect/how-to-connect-sso-quick-start.md).
 - Verify that the client operating system, browser, or application supports sending a valid CBT, or that fallback to cloud authentication is acceptable for your scenario. Kerberos support alone doesn't guarantee CBT support. If the client doesn't support CBT, users can still authenticate, but they might be prompted to sign in instead of receiving Seamless SSO.
 - Preserve end-to-end TLS between the client and the Microsoft Entra authentication service. Review any proxy, security appliance, or endpoint software that decrypts HTTPS traffic and substitutes a certificate.
 - Obtain an access token for Microsoft Graph with the required permissions.
@@ -179,7 +179,7 @@ Before enforcing channel binding, check compatibility across representative clie
 1. Read the policy and record the current `kerberosChannelBinding` value.
 2. Identify and remediate TLS interception on the affected authentication paths.
 3. Verify that representative clients send a valid CBT. Include each operating system, browser, application, and network path used in your environment. If the client doesn't support CBT, users can still authenticate, but they might be prompted to sign in instead of receiving Seamless SSO.
-4. For each client and network combination, initiate a Seamless SSO attempt and record the user, application, test time, browser/OS versions, and network path to establish a baseline. Collect the corresponding sign-in records by following [How to customize and filter identity activity logs](../monitoring-health/howto-customize-filter-logs). Access to these logs requires at least the Reports Reader role; the policy permission alone doesn't grant log access.
+4. For each client and network combination, initiate a Seamless SSO attempt and record the user, application, test time, browser/OS versions, and network path to establish a baseline. Collect the corresponding sign-in records by following [How to customize and filter identity activity logs](../monitoring-health/howto-customize-filter-logs.md). Access to these logs requires at least the Reports Reader role; the policy permission alone doesn't grant log access.
 
 A successful sign-in before enforcement, a fallback to another authentication method, or an absence of recorded failures isn't proof that enforcement will succeed. After you enable enforcement, repeat the tests and verify that the requests used Seamless SSO. If the records don't expose a CBT-specific result, work with Microsoft support to obtain diagnostic evidence rather than treating the test as passed.
 
@@ -224,7 +224,7 @@ If Kerberos-based sign-in stops working after you enable enforcement:
 
 1. Compare an affected client's behavior on the usual network path with a controlled path that preserves end-to-end TLS to the authentication service. Check whether TLS inspection substitutes the service certificate.
 2. Verify that the affected browser or application sends a CBT and that client settings don't suppress EPA.
-3. Check whether the Kerberos attempt fails even if the user can complete sign-in through another method. For general Seamless SSO checks, see [Troubleshoot Seamless SSO](../hybrid/connect/tshoot-connect-sso).
+3. Check whether the Kerberos attempt fails even if the user can complete sign-in through another method. For general Seamless SSO checks, see [Troubleshoot Seamless SSO](../hybrid/connect/tshoot-connect-sso.md).
 4. Correct the client or network configuration, and repeat the authentication test.
 
 If you need to restore the previous policy state while you investigate, send a `PATCH` with the state you recorded before the change. For example, if the previous state was `notConfigured`, use:
@@ -267,7 +267,7 @@ To investigate a specific sign-in:
 4. Review the authentication methods and step-level results for the Seamless SSO attempt and its Kerberos channel-binding evaluation. **Satisfied by token** or **Previously satisfied** alone doesn't establish that this request performed Kerberos authentication.
 5. On **Basic info**, check **Incoming token type**. **Primary refresh token** identifies a PRT-based request; don't count it as a successful Seamless SSO test.
 
-For an explicit protocol identifier in a Microsoft Graph [sign-in record](/en-us/graph/api/resources/signin?view=graph-rest-beta&amp;preserve-view=true), inspect `authenticationProtocol`. The value `seamlessSso` identifies Seamless SSO; `prtGrant`, `prtBrokerBased`, and `prtNonBrokerBased` identify PRT flows. Include the `Prefer: include-unknown-enum-members` header when retrieving records through Microsoft Graph to receive these protocol values. If the record doesn't identify the flow or expose the CBT result, don't treat the test as verified.
+For an explicit protocol identifier in a Microsoft Graph [sign-in record](https://learn.microsoft.com/en-us/graph/api/resources/signin?view=graph-rest-beta&preserve-view=true), inspect `authenticationProtocol`. The value `seamlessSso` identifies Seamless SSO; `prtGrant`, `prtBrokerBased`, and `prtNonBrokerBased` identify PRT flows. Include the `Prefer: include-unknown-enum-members` header when retrieving records through Microsoft Graph to receive these protocol values. If the record doesn't identify the flow or expose the CBT result, don't treat the test as verified.
 
 On a Windows device, you can also run:
 
@@ -297,7 +297,7 @@ Review proxies, VPNs, security appliances, and TLS inspection configurations bef
 
 No additional `AZUREADSSOACC` configuration or Kerberos key rotation is required specifically for channel-binding enforcement.
 
-Continue to follow the existing Microsoft Entra Seamless SSO guidance for managing the `AZUREADSSOACC` computer account and [rotating its Kerberos decryption key](../hybrid/connect/how-to-connect-sso-quick-start#roll-over-keys).
+Continue to follow the existing Microsoft Entra Seamless SSO guidance for managing the `AZUREADSSOACC` computer account and [rotating its Kerberos decryption key](../hybrid/connect/how-to-connect-sso-quick-start.md#roll-over-keys).
 
 ### What should I do if I discover compatibility issues?
 

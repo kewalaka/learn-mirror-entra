@@ -61,12 +61,12 @@ You can also follow along in a related video: [How to enable and configure SSPR 
 
 To finish this tutorial, you need the following resources and privileges:
 
-- A working Microsoft Entra tenant with at least a Microsoft Entra ID P1 license is required for password reset. For more information about license requirements for password change and password reset in Microsoft Entra ID, see [Licensing requirements for Microsoft Entra self-service password reset](concept-sspr-licensing).
+- A working Microsoft Entra tenant with at least a Microsoft Entra ID P1 license is required for password reset. For more information about license requirements for password change and password reset in Microsoft Entra ID, see [Licensing requirements for Microsoft Entra self-service password reset](concept-sspr-licensing.md).
 - An account with at least the Authentication Policy Administrator role.
 - A non-administrator user with a password you know, like *testuser*. You'll test the end-user SSPR experience using this account in this tutorial.
-    - If you need to create a user, see [Quickstart: Add new users to Microsoft Entra ID](../../fundamentals/how-to-create-delete-users).
+    - If you need to create a user, see [Quickstart: Add new users to Microsoft Entra ID](../../fundamentals/how-to-create-delete-users.md).
 - A group that the non-administrator user is a member of, likes *SSPR-Test-Group*. You'll enable SSPR for this group in this tutorial.
-    - If you need to create a group, see [Create a basic group and add members using Microsoft Entra ID](/en-us/entra/fundamentals/how-to-manage-groups).
+    - If you need to create a group, see [Create a basic group and add members using Microsoft Entra ID](../../fundamentals/how-to-manage-groups.md).
 
 ## Enable self-service password reset
 
@@ -78,12 +78,12 @@ Currently, you can only enable one Microsoft Entra group for SSPR using the Micr
 
 In this tutorial, set up SSPR for a set of users in a test group. Use the *SSPR-Test-Group* and provide your own Microsoft Entra group as needed:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Password reset**.
 3. From the **Properties** page, under the option *Self service password reset enabled*, choose **Selected**.
 4. If your group isn't visible, choose **No groups selected**, browse for and select your Microsoft Entra group, like *SSPR-Test-Group*, and then choose *Select*.
 
-    [![Select a group to enable for self-service password reset](media/tutorial-enable-sspr/enable-sspr-for-group-cropped.png)](media/tutorial-enable-sspr/enable-sspr-for-group.png#lightbox)
+    [![Select a group to enable for self-service password reset](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-sspr/enable-sspr-for-group-cropped.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-sspr/enable-sspr-for-group.png#lightbox)
 5. To enable SSPR for the select users, select **Save**.
 
 ## Select authentication methods and registration options
@@ -137,7 +137,7 @@ With SSPR enabled and set up, test the SSPR process with a user that's part of t
 
 Note
 
-When you test self-service password reset, use a non-administrator account. By default, Microsoft Entra ID enables self-service password reset for admins. They're required to use two authentication methods to reset their password. For more information, see [Administrator reset policy differences](concept-sspr-policy#administrator-reset-policy-differences).
+When you test self-service password reset, use a non-administrator account. By default, Microsoft Entra ID enables self-service password reset for admins. They're required to use two authentication methods to reset their password. For more information, see [Administrator reset policy differences](concept-sspr-policy.md#administrator-reset-policy-differences).
 
 1. To see the manual registration process, open a new browser window in InPrivate or incognito mode, and browse to *https://aka.ms/ssprsetup*. Microsoft Entra ID directs users to this registration portal when they sign in next time.
 2. Sign in with a non-administrator test user, like *testuser*, and register your authentication methods contact information.
@@ -145,7 +145,7 @@ When you test self-service password reset, use a non-administrator account. By d
 4. Open a new browser window in InPrivate or incognito mode, and browse to *https://aka.ms/sspr*.
 5. Enter your non-administrator test users' account information, like *testuser*, the characters from the CAPTCHA, and then select **Next**.
 
-    ![Enter user account information to reset the password](media/tutorial-enable-sspr/password-reset-page.png)
+    ![Enter user account information to reset the password](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-sspr/password-reset-page.png)
 6. Follow the verification steps to reset your password. When finished, you receive an email notification that your password was reset.
 
 ## Clean up resources
@@ -154,7 +154,7 @@ In a later tutorial in this series, you set up password writeback. This feature 
 
 If you no longer want to use the SSPR functionality you set up as part of this tutorial, set the SSPR status to **None** using the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Password reset**.
 3. From the **Properties** page, under the option *Self service password reset enabled*, select **None**.
 4. To apply the SSPR change, select **Save**.

@@ -52,7 +52,7 @@ Starting January 7 2025, you won't be able to view, save, upload, or download th
 
 If you don't view, edit, or save app manifests, this migration doesn't impact your workflow.
 
-If you view or edit app manifests, you notice the attribute differences between Azure AD Graph format and Microsoft Graph format. We recommend that you start viewing and editing app manifests following the [Microsoft Graph format reference](reference-microsoft-graph-app-manifest).
+If you view or edit app manifests, you notice the attribute differences between Azure AD Graph format and Microsoft Graph format. We recommend that you start viewing and editing app manifests following the [Microsoft Graph format reference](reference-microsoft-graph-app-manifest.md).
 
 If your workflow requires you to save the manifests in your source repository for use later, you need to convert an app manifest in Azure AD Graph format to Microsoft Graph format.
 
@@ -92,7 +92,7 @@ If you have stored an app manifest in Azure AD Graph format and want to convert 
 
 Between June 13 2024 and January 7 2025, you can follow the steps below and use the portal to convert an app manifest in Azure AD Graph format to Microsoft format:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least an [Application Developer](/en-us/entra/identity/role-based-access-control/permissions-reference#application-developer).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least an [Application Developer](../identity/role-based-access-control/permissions-reference.md#application-developer).
 2. Browse to **Entra ID** &gt; **App registrations**.
 3. Select **New registration** and create a new app registration.
 4. In the **Manifest** page for that application, select **Azure AD Graph app manifest** tab.

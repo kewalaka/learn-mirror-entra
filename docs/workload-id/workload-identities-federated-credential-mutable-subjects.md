@@ -83,7 +83,7 @@ The strongest way to resist subject recycling is to trust an immutable subject. 
 You can match an immutable subject in two ways:
 
 - A standard federated identity credential matches the `sub` value exactly.
-- A [flexible federated identity credential](workload-identities-flexible-federated-identity-credentials) matches the `sub` claim by using a claims matching expression, which supports wildcards for cases such as multiple branches or tags.
+- A [flexible federated identity credential](workload-identities-flexible-federated-identity-credentials.md) matches the `sub` claim by using a claims matching expression, which supports wildcards for cases such as multiple branches or tags.
 
 ## GitLab: use an immutable subject
 
@@ -184,4 +184,4 @@ To configure the GitLab subject and the Microsoft Entra credential, see the foll
 - [GitLab: Connect to cloud services](https://docs.gitlab.com/ci/cloud_services/)
 - [GitLab: Use the project ID as the subject](https://docs.gitlab.com/ci/cloud_services/#use-the-project-id-as-the-subject)
 - [GitLab: Update a project](https://docs.gitlab.com/api/projects/#update-a-project)
-- [Set up a flexible federated identity credential](workload-identities-set-up-flexible-federated-identity-credential)
+- [Set up a flexible federated identity credential](workload-identities-set-up-flexible-federated-identity-credential.md)

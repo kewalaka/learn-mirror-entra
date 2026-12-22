@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Quickstart: Add an enterprise application - Microsoft Entra ID
 
-In this quickstart, you use the Microsoft Entra admin center to add an enterprise application to your Microsoft Entra tenant. Microsoft Entra ID has a gallery that contains thousands of enterprise applications that are already preintegrated. Many of the applications your organization uses are probably already in the gallery. This quickstart uses the application named **Microsoft Entra SAML Toolkit** as an example, but the concepts apply for most [enterprise applications in the gallery](../saas-apps/tutorial-list).
+In this quickstart, you use the Microsoft Entra admin center to add an enterprise application to your Microsoft Entra tenant. Microsoft Entra ID has a gallery that contains thousands of enterprise applications that are already preintegrated. Many of the applications your organization uses are probably already in the gallery. This quickstart uses the application named **Microsoft Entra SAML Toolkit** as an example, but the concepts apply for most [enterprise applications in the gallery](../saas-apps/tutorial-list.md).
 
 We recommend that you use a nonproduction environment to test the steps in this quickstart.
 
@@ -50,22 +50,22 @@ To add an enterprise application to your Microsoft Entra tenant, you need:
 
 To add an enterprise application to your tenant:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Select **New application**.
 4. The **Browse Microsoft Entra Gallery** pane opens and displays tiles for cloud platforms, on-premises applications, and featured applications. Applications listed in the **Featured applications** section have icons indicating whether they support federated single sign-on (SSO) and provisioning. Search for and select the application. In this quickstart, **Microsoft Entra SAML Toolkit** is being used.
 
-    [![Browse in the enterprise application gallery for the application that you want to add.](media/add-application-portal/browse-gallery.png)](media/add-application-portal/browse-gallery.png#lightbox)
+    [![Browse in the enterprise application gallery for the application that you want to add.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/add-application-portal/browse-gallery.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/add-application-portal/browse-gallery.png#lightbox)
 5. Enter a name that you want to use to recognize the instance of the application. For example, `Microsoft Entra SAML Toolkit 1`.
 6. Select **Create**, you're taken to the application that you registered.
-7. You should [assign owners to the application](/en-us/entra/identity/enterprise-apps/assign-app-owners#assign-an-owner) as a best practice at this point.
+7. You should [assign owners to the application](assign-app-owners.md#assign-an-owner) as a best practice at this point.
 
-If you choose to install an application that uses OpenID Connect based SSO, instead of seeing a **Create** button, you see a button that redirects you to the application sign-in or sign-up page depending on whether you already have an account there. For more information, see [Add an OpenID Connect based single sign-on application](add-application-portal-setup-oidc-sso). After sign-in, the application is added to your tenant.
+If you choose to install an application that uses OpenID Connect based SSO, instead of seeing a **Create** button, you see a button that redirects you to the application sign-in or sign-up page depending on whether you already have an account there. For more information, see [Add an OpenID Connect based single sign-on application](add-application-portal-setup-oidc-sso.md). After sign-in, the application is added to your tenant.
 
 ## Clean up resources
 
-If you're planning to complete the next quickstart, keep the enterprise application that you created. Otherwise, you can consider deleting it to clean up your tenant. For more information, see [Delete an application](delete-application-portal).
+If you're planning to complete the next quickstart, keep the enterprise application that you created. Otherwise, you can consider deleting it to clean up your tenant. For more information, see [Delete an application](delete-application-portal.md).
 
 ## Microsoft Graph API
 
-To add an application from the Microsoft Entra gallery programmatically, use the [applicationTemplate: instantiate](/en-us/graph/api/applicationtemplate-instantiate) API in Microsoft Graph.
+To add an application from the Microsoft Entra gallery programmatically, use the [applicationTemplate: instantiate](https://learn.microsoft.com/en-us/graph/api/applicationtemplate-instantiate) API in Microsoft Graph.

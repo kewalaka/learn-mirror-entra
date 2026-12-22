@@ -35,21 +35,21 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Native authentication password reset API reference - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 **Authentication approach:** Embedded native authentication.
 
 Password reset verifies a customer's recovery method, accepts a replacement password, and polls an asynchronous update. Email and SMS one-time passcode (OTP) methods support recovery. Multifactor authentication (MFA) and Conditional Access requirements can apply after the reset and before authorization completes.
 
-For existing V1 integrations, use the [V1 API reference](reference-native-authentication-api-v1).
+For existing V1 integrations, use the [V1 API reference](reference-native-authentication-api-v1.md).
 
 ## Prerequisites
 
-- An [application configured for native authentication](how-to-native-authentication-configure-app).
-- Password reset enabled for the tenant and customer, with a usable recovery method. See [Enable self-service password reset](../external-id/customers/how-to-enable-password-reset-customers).
+- An [application configured for native authentication](how-to-native-authentication-configure-app.md).
+- Password reset enabled for the tenant and customer, with a usable recovery method. See [Enable self-service password reset](../external-id/customers/how-to-enable-password-reset-customers.md).
 - The delegated permissions and consent required for a target API, if you request an API scope.
 
-The examples use a [tenant-verified custom-domain authority](reference-native-authentication#operations-and-authority). `custom_domain` is the authentication domain and `tenant` is the tenant GUID.
+The examples use a [tenant-verified custom-domain authority](reference-native-authentication.md#operations-and-authority). `custom_domain` is the authentication domain and `tenant` is the tenant GUID.
 
 Passwordless email-OTP accounts don't have a password to reset.
 
@@ -60,7 +60,7 @@ The diagram shows a standalone recovery sequence using email one-time passcode v
 [!\[Sequence diagram of password recovery, passcode verification, password update, optional polling, and authorization-code exchange.\](media/native-authentication-v2/native-password-reset-sequence.svg)
  The application polls only while the current action is `poll` and completes any remaining authentication requirements. It then resumes authorization when allowed and exchanges the authorization code for tokens.](media/native-authentication-v2/native-password-reset-sequence.svg#lightbox)
 
-[Start authorization](reference-native-authentication#start-authorization) and follow the returned reset-password link (`resetPassword` or `reset_password`). Don't call sign-in discovery first:
+[Start authorization](reference-native-authentication.md#start-authorization) and follow the returned reset-password link (`resetPassword` or `reset_password`). Don't call sign-in discovery first:
 
 ```http
 POST https://{custom_domain}/{tenant}/api/v2.0/resetpassword/start
@@ -137,7 +137,7 @@ Post to the selected method's `challenge` link:
 }
 ```
 
-Use JSON and `Accept: application/hal+json`. The [shared challenge operation](reference-native-authentication#challenge-or-resend) returns the current method type, masked `hint`, `codeLength`, and `verify` and optional `resend` links.
+Use JSON and `Accept: application/hal+json`. The [shared challenge operation](reference-native-authentication.md#challenge-or-resend) returns the current method type, masked `hint`, `codeLength`, and `verify` and optional `resend` links.
 
 Post the entered passcode to the returned `verify` link:
 
@@ -249,11 +249,11 @@ A continuation response is:
 
 Password reset doesn't bypass MFA or Conditional Access. If another challenge is returned, complete it using the shared method operations. Token exchange follows completion of the remaining policy steps and authorization continuation.
 
-After `state: continue`, [resume authorization](reference-native-authentication#resume-authorization) using the latest token and [exchange the code](reference-native-authentication#exchange-the-authorization-code). The requested scopes and claims remain those established at the beginning of the transaction.
+After `state: continue`, [resume authorization](reference-native-authentication.md#resume-authorization) using the latest token and [exchange the code](reference-native-authentication.md#exchange-the-authorization-code). The requested scopes and claims remain those established at the beginning of the transaction.
 
 ## Outcomes and errors
 
-Use the [shared error handling](reference-native-authentication#errors). The recovery contract describes these outcomes:
+Use the [shared error handling](reference-native-authentication.md#errors). The recovery contract describes these outcomes:
 
 | Condition | Outcome and client handling |
 | --- | --- |

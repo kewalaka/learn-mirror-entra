@@ -61,7 +61,7 @@ A password change is when a user chooses a new password after proving they have 
 
 A password set (sometimes called a password reset) is when an administrator replaces the password on an account with a new password, for example by using the Active Directory Users and Computers management tool. This operation requires a high level of privilege (usually Domain Admin), and the person performing the operation usually doesn't have knowledge of the old password. Help-desk scenarios often perform password sets, for instance when assisting a user who forgot their password. You'll also see password set events when a brand new user account is created for the first time with a password.
 
-The password validation policy behaves the same regardless of whether a password change or set is being done. The Microsoft Entra Password Protection DC Agent service does log different events to inform you whether a password change or set operation was done. See [Microsoft Entra Password Protection monitoring and logging](howto-password-ban-bad-on-premises-monitor).
+The password validation policy behaves the same regardless of whether a password change or set is being done. The Microsoft Entra Password Protection DC Agent service does log different events to inform you whether a password change or set operation was done. See [Microsoft Entra Password Protection monitoring and logging](howto-password-ban-bad-on-premises-monitor.md).
 
 ### Does Microsoft Entra Password Protection validate existing passwords after being installed?
 
@@ -77,13 +77,13 @@ The Active Directory Users and Computers management snap-in first attempts to se
 
 ### Why are Microsoft Entra Password Protection password validation events being logged with an empty user name?
 
-Active Directory supports the ability to test a password to see if it passes the domain's current password complexity requirements, for example using the [NetValidatePasswordPolicy](/en-us/windows/win32/api/lmaccess/nf-lmaccess-netvalidatepasswordpolicy) api. When a password is validated in this way, the testing also includes validation by password-filter-dll based products such as Microsoft Entra Password Protection, but the user names passed to a given password filter dll are empty. In this scenario, Microsoft Entra Password Protection still validates the password using the currently in-effect password policy and issues an event log message to capture the outcome. However, the event log message will have empty user name fields.
+Active Directory supports the ability to test a password to see if it passes the domain's current password complexity requirements, for example using the [NetValidatePasswordPolicy](https://learn.microsoft.com/en-us/windows/win32/api/lmaccess/nf-lmaccess-netvalidatepasswordpolicy) api. When a password is validated in this way, the testing also includes validation by password-filter-dll based products such as Microsoft Entra Password Protection, but the user names passed to a given password filter dll are empty. In this scenario, Microsoft Entra Password Protection still validates the password using the currently in-effect password policy and issues an event log message to capture the outcome. However, the event log message will have empty user name fields.
 
 ### I have hybrid users who attempt to change their password in Microsoft Entra ID and receive the response "We've seen that password too many times before. Choose something harder to guess." In this case, why don't I see a validation attempt on-premises?
 
 When a hybrid user changes their password in Microsoft Entra ID, whether through Microsoft Entra SSPR, MyAccount, or another Microsoft Entra password change mechanism, their password is evaluated against the global and custom banned password lists in the cloud. When the password reaches Active Directory through password-writeback, it's already validated in Microsoft Entra ID.
 
-Password resets and changes initiated in Microsoft Entra ID that fail validation for hybrid users can be found in the Microsoft Entra audit logs. See [Troubleshoot self-service password reset in Microsoft Entra ID](troubleshoot-sspr).
+Password resets and changes initiated in Microsoft Entra ID that fail validation for hybrid users can be found in the Microsoft Entra audit logs. See [Troubleshoot self-service password reset in Microsoft Entra ID](troubleshoot-sspr.md).
 
 ### Is it supported to install Microsoft Entra Password Protection side by side with other password-filter-based products?
 
@@ -103,13 +103,13 @@ FRS (the predecessor technology to DFSR) has many known problems and is entirely
 
 For more information, please see the following articles:
 
-[The Case for Migrating sysvol replication to DFSR](/en-us/archive/blogs/askds/the-case-for-migrating-sysvol-to-dfsr)
+[The Case for Migrating sysvol replication to DFSR](https://learn.microsoft.com/en-us/archive/blogs/askds/the-case-for-migrating-sysvol-to-dfsr)
 
 [The End is Nigh for FRS](https://blogs.technet.microsoft.com/filecab/2014/06/25/the-end-is-nigh-for-frs)
 
 If your domain isn't already using DFSR, you MUST migrate it to use DFSR before installing Microsoft Entra Password Protection. For more information, see the following link:
 
-[SYSVOL Replication Migration Guide: FRS to DFS Replication](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd640019%28v=ws.10%29)
+[SYSVOL Replication Migration Guide: FRS to DFS Replication](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd640019%28v=ws.10%29)
 
 Warning
 
@@ -131,7 +131,7 @@ No. Since the proxy server is stateless, it's not important which specific proxy
 
 Yes. The Microsoft Entra Password Protection Proxy service and Microsoft Entra Connect should never conflict directly with each other.
 
-Unfortunately, the Microsoft Entra Password Protection Proxy software installs a version of the Microsoft Entra Connect Agent Updater service that is incompatible with the version installed by the [Microsoft Entra application proxy](/en-us/entra/identity/app-proxy) software. This incompatibility may result in the Agent Updater service being unable to contact Azure for software updates. It isn't recommended to install Microsoft Entra Password Protection Proxy and Microsoft Entra application proxy on the same machine.
+Unfortunately, the Microsoft Entra Password Protection Proxy software installs a version of the Microsoft Entra Connect Agent Updater service that is incompatible with the version installed by the [Microsoft Entra application proxy](../app-proxy/index.md) software. This incompatibility may result in the Agent Updater service being unable to contact Azure for software updates. It isn't recommended to install Microsoft Entra Password Protection Proxy and Microsoft Entra application proxy on the same machine.
 
 ### In what order should the DC agents and proxies be installed and registered?
 
@@ -175,7 +175,7 @@ No. The error message seen by users when a password is rejected by a domain cont
 
 ## Password testing procedures
 
-You may want to do some basic testing of various passwords in order to validate proper operation of the software and to gain a better understanding of the [password evaluation algorithm](concept-password-ban-bad#how-are-passwords-evaluated). This section outlines a method for such testing that is designed to produce repeatable results.
+You may want to do some basic testing of various passwords in order to validate proper operation of the software and to gain a better understanding of the [password evaluation algorithm](concept-password-ban-bad.md#how-are-passwords-evaluated). This section outlines a method for such testing that is designed to produce repeatable results.
 
 Why is it necessary to follow such steps? There are several factors that make it difficult to perform controlled, repeatable testing of passwords in the on-premises Active Directory environment:
 
@@ -193,7 +193,7 @@ Use these procedures only in a test environment. While the DC agent service is s
 The following steps assume you've installed the DC agent on at least one domain controller, have installed at least one proxy, and have registered both the proxy and the forest.
 
 1. Log on to a domain controller using Domain Admin credentials or other credentials that have sufficient privileges to create test user accounts and reset passwords. Ensure that the domain controller has the DC agent software installed and has been rebooted.
-2. Open up Event Viewer and navigate to the [DC Agent Admin event log](howto-password-ban-bad-on-premises-monitor#dc-agent-admin-event-log).
+2. Open up Event Viewer and navigate to the [DC Agent Admin event log](howto-password-ban-bad-on-premises-monitor.md#dc-agent-admin-event-log).
 3. Open an elevated command prompt window.
 4. Create a test account for doing password testing
 
@@ -208,7 +208,7 @@ The following steps assume you've installed the DC agent on at least one domain 
     ```text
     net.exe user ContosoUser /add <password>
     ```
-5. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference#authentication-administrator).
+5. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference.md#authentication-administrator).
 6. Browse to Protection &gt; Authentication methods &gt; Password protection.
 7. Modify the Microsoft Entra Password Protection policy as needed for the testing you want to perform. For example, you may decide to configure either Enforced or Audit Mode, or you may decide to modify the list of banned terms in your custom banned passwords list.
 8. Synchronize the new policy by stopping and restarting the DC agent service.
@@ -245,9 +245,9 @@ The following steps assume you've installed the DC agent on at least one domain 
     net.exe user ContosoUser <password>
     ```
 
-    After running the command, you can get more information about the outcome of the command by looking in the event viewer. Password validation outcome events are documented in the [DC Agent Admin event log](howto-password-ban-bad-on-premises-monitor#dc-agent-admin-event-log) topic; you'll use such events to validate the outcome of your test in addition to the interactive output from the net.exe commands.
+    After running the command, you can get more information about the outcome of the command by looking in the event viewer. Password validation outcome events are documented in the [DC Agent Admin event log](howto-password-ban-bad-on-premises-monitor.md#dc-agent-admin-event-log) topic; you'll use such events to validate the outcome of your test in addition to the interactive output from the net.exe commands.
 
-    Let's try an example: attempting to set a password that is banned by the Microsoft global list (note that list is [not documented](concept-password-ban-bad#global-banned-password-list) but we can test here against a known banned term). This example assumes that you have configured the policy to be in Enforced mode, and have added zero terms to the custom banned password list.
+    Let's try an example: attempting to set a password that is banned by the Microsoft global list (note that list is [not documented](concept-password-ban-bad.md#global-banned-password-list) but we can test here against a known banned term). This example assumes that you have configured the policy to be in Enforced mode, and have added zero terms to the custom banned password list.
 
     ```text
     net.exe user ContosoUser PassWord
@@ -306,7 +306,7 @@ The following steps assume you've installed the DC agent on at least one domain 
     ```
 11. Continue testing various passwords of your choice and checking the results in the event viewer using the procedures outlined in the previous steps. If you need to change the policy in the Microsoft Entra admin center, don't forget to synchronize the new policy down to the DC agent as described earlier.
 
-We've covered procedures that enable you to do controlled testing of Microsoft Entra Password Protection's password validation behavior. Resetting user passwords from the command line directly on a domain controller may seem an odd means of doing such testing, but as described previously it's designed to produce repeatable results. As you're testing various passwords, keep the [password evaluation algorithm](concept-password-ban-bad#how-are-passwords-evaluated) in mind as it may help to explain results that you didn't expect.
+We've covered procedures that enable you to do controlled testing of Microsoft Entra Password Protection's password validation behavior. Resetting user passwords from the command line directly on a domain controller may seem an odd means of doing such testing, but as described previously it's designed to produce repeatable results. As you're testing various passwords, keep the [password evaluation algorithm](concept-password-ban-bad.md#how-are-passwords-evaluated) in mind as it may help to explain results that you didn't expect.
 
 Warning
 

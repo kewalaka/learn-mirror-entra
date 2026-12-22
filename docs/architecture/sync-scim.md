@@ -41,7 +41,7 @@ SCIM is a standardized definition of two endpoints: a /Users’ endpoint and a /
 
 You want to automatically provision user information from an HCM system to Microsoft Entra ID and Windows Server Active Directory, and then to target systems if necessary.
 
-![architectural diagram](media/authentication-patterns/scim-auth.png)
+![architectural diagram](https://learn.microsoft.com/en-us/entra/architecture/media/authentication-patterns/scim-auth.png)
 
 ## Components of system
 
@@ -52,7 +52,7 @@ You want to automatically provision user information from an HCM system to Micro
 
 ## Implement SCIM with Microsoft Entra ID
 
-- [How provisioning works in Microsoft Entra ID](../identity/app-provisioning/how-provisioning-works)
-- [Managing user account provisioning for enterprise apps in the Azure portal](../identity/app-provisioning/configure-automatic-user-provisioning-portal)
-- [Build a SCIM endpoint and configure user provisioning with Microsoft Entra ID](../identity/app-provisioning/use-scim-to-provision-users-and-groups)
-- [SCIM 2.0 protocol compliance of the Microsoft Entra provisioning service](../identity/app-provisioning/application-provisioning-config-problem-scim-compatibility)
+- [How provisioning works in Microsoft Entra ID](../identity/app-provisioning/how-provisioning-works.md)
+- [Managing user account provisioning for enterprise apps in the Azure portal](../identity/app-provisioning/configure-automatic-user-provisioning-portal.md)
+- [Build a SCIM endpoint and configure user provisioning with Microsoft Entra ID](../identity/app-provisioning/use-scim-to-provision-users-and-groups.md)
+- [SCIM 2.0 protocol compliance of the Microsoft Entra provisioning service](../identity/app-provisioning/application-provisioning-config-problem-scim-compatibility.md)

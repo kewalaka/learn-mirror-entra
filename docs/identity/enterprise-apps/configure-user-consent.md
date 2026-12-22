@@ -40,7 +40,7 @@ In this article, you learn how to configure user consent settings in Microsoft E
 
 Before an application can access your organization's data, a user must grant the application permissions to do so. Different permissions allow different levels of access. By default, all users are allowed to consent to applications for permissions that don't require administrator consent. For example, by default, a user can consent to allow an app to access their mailbox but can't consent to allow an app unfettered access to read and write to all files in your organization.
 
-To reduce the risk of malicious applications attempting to trick users into granting them access to your organization's data, we recommend that you allow user consent only for applications that have been published by a [verified publisher](../../identity-platform/publisher-verification-overview).
+To reduce the risk of malicious applications attempting to trick users into granting them access to your organization's data, we recommend that you allow user consent only for applications that have been published by a [verified publisher](../../identity-platform/publisher-verification-overview.md).
 
 Note
 
@@ -51,8 +51,8 @@ Applications that require users to be assigned to the application must have thei
 To configure user consent, you need:
 
 - A user account. If you don't already have one, you can [create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- A [Privileged Role Administrator](../role-based-access-control/permissions-reference#privileged-role-administrator) role.
-- A [Global Administrator](../role-based-access-control/permissions-reference#global-administrator) role is only required when using the Microsoft Entra admin center.
+- A [Privileged Role Administrator](../role-based-access-control/permissions-reference.md#privileged-role-administrator) role.
+- A [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) role is only required when using the Microsoft Entra admin center.
 
 ## Configure user consent settings
 
@@ -64,12 +64,12 @@ You can configure user consent settings in Microsoft Entra ID using either the M
 
 To configure user consent settings through the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator).
 2. Browse to **Identity** &gt; **Applications** &gt; **Enterprise apps** &gt; **Consent and permissions** &gt; **User consent settings**.
 3. Under **User consent for applications**, select which consent setting you want to configure for all users.
 4. Select **Save** to save your settings.
 
-    ![Screenshot of the User consent settings pane.](media/configure-user-consent/setting-for-all-users.png)
+    ![Screenshot of the User consent settings pane.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/configure-user-consent/setting-for-all-users.png)
 
 ::: zone-end
 
@@ -77,17 +77,17 @@ To configure user consent settings through the Microsoft Entra admin center:
 
 ### Understand authorization and permission grant policies in Microsoft Graph PowerShell
 
-To configure user consent settings programmatically using Microsoft Graph PowerShell, it's important to understand the distinction between the tenant-wide **authorization policy** and individual **permission grant policies**. The `authorizationPolicy`, retrieved using [Update-MgPolicyAuthorizationPolicy](/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicyauthorizationpolicy) governs global settings such as whether users can consent to apps and which permission grant policies are assigned to the default user role. For example, you can disable user consent while still allowing developers to manage permissions for the apps they own by assigning only `ManagePermissionGrantsForOwnedResource.DeveloperConsent` in the `permissionGrantPoliciesAssigned` collection.
+To configure user consent settings programmatically using Microsoft Graph PowerShell, it's important to understand the distinction between the tenant-wide **authorization policy** and individual **permission grant policies**. The `authorizationPolicy`, retrieved using [Update-MgPolicyAuthorizationPolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicyauthorizationpolicy) governs global settings such as whether users can consent to apps and which permission grant policies are assigned to the default user role. For example, you can disable user consent while still allowing developers to manage permissions for the apps they own by assigning only `ManagePermissionGrantsForOwnedResource.DeveloperConsent` in the `permissionGrantPoliciesAssigned` collection.
 
-On the other hand, the [permissionGrantPolicies](/en-us/powershell/module/microsoft.graph.identity.signins/get-mgpolicypermissiongrantpolicy) endpoint lists your current permission grant policies. These policies determine what permissions can be granted to applications and under what circumstances. Each policy 'includes' certain conditions, but 'excludes' others. When a user tries to consent to an application, the system checks the permission grant policies to see if any of them apply to the user's request. For example, the low-risk policy would allow users to consent to those permissions configured as 'low risk'. It includes these low-risk policies (as a GUID). In another scenario, if a user tries to consent in a context that matches the 'AdminOnly' policy, they're unable to consent.
+On the other hand, the [permissionGrantPolicies](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgpolicypermissiongrantpolicy) endpoint lists your current permission grant policies. These policies determine what permissions can be granted to applications and under what circumstances. Each policy 'includes' certain conditions, but 'excludes' others. When a user tries to consent to an application, the system checks the permission grant policies to see if any of them apply to the user's request. For example, the low-risk policy would allow users to consent to those permissions configured as 'low risk'. It includes these low-risk policies (as a GUID). In another scenario, if a user tries to consent in a context that matches the 'AdminOnly' policy, they're unable to consent.
 
 Note
 
 Before updating consent settings with a `Update-MgPolicyPermissionGrantPolicy` command, always retrieve the current `authorizationPolicy` to identify which permission grant policies are already assigned. This ensures you preserve necessary permissions—such as those enabling developers to manage consent for apps they own—and avoid unintentionally removing existing functionality.
 
-To choose which app consent policy governs user consent for applications, use the [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/get-started?view=graph-powershell-1.0&amp;preserve-view=true) module. The cmdlets used here are included in the [Microsoft.Graph.Identity.SignIns](https://www.powershellgallery.com/packages/Microsoft.Graph.Identity.SignIns) module.
+To choose which app consent policy governs user consent for applications, use the [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/get-started?view=graph-powershell-1.0&preserve-view=true) module. The cmdlets used here are included in the [Microsoft.Graph.Identity.SignIns](https://www.powershellgallery.com/packages/Microsoft.Graph.Identity.SignIns) module.
 
-Connect to Microsoft Graph PowerShell using the least-privilege permission needed. For reading the current user consent settings, use *Policy.Read.All*. For reading and changing the user consent settings, use *Policy.ReadWrite.Authorization*. You need to sign in as a [Privileged Role Administrator](../role-based-access-control/permissions-reference#privileged-role-administrator).
+Connect to Microsoft Graph PowerShell using the least-privilege permission needed. For reading the current user consent settings, use *Policy.Read.All*. For reading and changing the user consent settings, use *Policy.ReadWrite.Authorization*. You need to sign in as a [Privileged Role Administrator](../role-based-access-control/permissions-reference.md#privileged-role-administrator).
 
 ```powershell
 Connect-MgGraph -Scopes "Policy.ReadWrite.Authorization"
@@ -122,11 +122,11 @@ $body = @{
 Update-MgPolicyAuthorizationPolicy -BodyParameter $body
 ```
 
-Replace `{consent-policy-id}` with the ID of the policy you want to apply. You can choose a [custom app consent policy](manage-app-consent-policies#create-a-custom-app-consent-policy-using-powershell) that you've created, or you can choose from the following built-in policies:
+Replace `{consent-policy-id}` with the ID of the policy you want to apply. You can choose a [custom app consent policy](manage-app-consent-policies.md#create-a-custom-app-consent-policy-using-powershell) that you've created, or you can choose from the following built-in policies:
 
 | ID | Description |
 | --- | --- |
-| microsoft-user-default-low | **Allow user consent for apps from verified publishers, for selected permissions** Allow limited user consent only for apps from verified publishers and apps that are registered in your tenant, and only for permissions that you classify as *low impact*. (Remember to [classify permissions](configure-permission-classifications) to select which permissions users are allowed to consent to.) |
+| microsoft-user-default-low | **Allow user consent for apps from verified publishers, for selected permissions** Allow limited user consent only for apps from verified publishers and apps that are registered in your tenant, and only for permissions that you classify as *low impact*. (Remember to [classify permissions](configure-permission-classifications.md) to select which permissions users are allowed to consent to.) |
 | microsoft-user-default-legacy | **Allow user consent for apps** This option allows all users to consent to any permission that doesn't require admin consent, for any application |
 
 For example, to enable user consent subject to the built-in policy `microsoft-user-default-low`, run the following commands:
@@ -154,7 +154,7 @@ Note
 
 Before updating consent settings with a `PATCH` request, always retrieve the current `authorizationPolicy` to identify which permission grant policies are already assigned. This ensures you preserve necessary permissions—such as those enabling developers to manage consent for apps they own—and avoid unintentionally removing existing functionality.
 
-Use the [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) to choose which app consent policy governs user consent for applications. You need to sign in as a [Privileged Role Administrator](../role-based-access-control/permissions-reference#privileged-role-administrator).
+Use the [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) to choose which app consent policy governs user consent for applications. You need to sign in as a [Privileged Role Administrator](../role-based-access-control/permissions-reference.md#privileged-role-administrator).
 
 ### Disable user consent using Microsoft Graph
 
@@ -186,11 +186,11 @@ PATCH https://graph.microsoft.com/v1.0/policies/authorizationPolicy
 }
 ```
 
-Replace `{consent-policy-id}` with the ID of the policy you want to apply. You can choose a [custom app consent policy](manage-app-consent-policies#create-a-custom-app-consent-policy-using-microsoft-graph) that you've created, or you can choose from the following built-in policies:
+Replace `{consent-policy-id}` with the ID of the policy you want to apply. You can choose a [custom app consent policy](manage-app-consent-policies.md#create-a-custom-app-consent-policy-using-microsoft-graph) that you've created, or you can choose from the following built-in policies:
 
 | ID | Description |
 | --- | --- |
-| microsoft-user-default-low | **Allow user consent for apps from verified publishers, for selected permissions** Allow limited user consent only for apps from verified publishers and apps that are registered in your tenant, and only for permissions that you classify as *low impact*. (Remember to [classify permissions](configure-permission-classifications) to select which permissions users are allowed to consent to.) |
+| microsoft-user-default-low | **Allow user consent for apps from verified publishers, for selected permissions** Allow limited user consent only for apps from verified publishers and apps that are registered in your tenant, and only for permissions that you classify as *low impact*. (Remember to [classify permissions](configure-permission-classifications.md) to select which permissions users are allowed to consent to.) |
 | microsoft-user-default-legacy | **Allow user consent for apps** This option allows all users to consent to any permission that doesn't require admin consent, for any application |
 
 For example, to enable user consent subject to the built-in policy `microsoft-user-default-low`, use the following PATCH command:
@@ -210,8 +210,8 @@ PATCH https://graph.microsoft.com/v1.0/policies/authorizationPolicy
 
 ::: zone-end
 
-Any updates to user consent settings only affect future consent operations for applications. Existing consent grants remain unchanged, and users continue to have access based on the permissions previously granted. To learn how to revoke existing consent grants, see [Review permissions granted to enterprise applications](manage-application-permissions).
+Any updates to user consent settings only affect future consent operations for applications. Existing consent grants remain unchanged, and users continue to have access based on the permissions previously granted. To learn how to revoke existing consent grants, see [Review permissions granted to enterprise applications](manage-application-permissions.md).
 
 Tip
 
-To allow users to request an administrator's review and approval of an application that the user isn't allowed to consent to, [enable the admin consent workflow](configure-admin-consent-workflow). For example, you might do this when user consent has been disabled or when an application is requesting permissions that the user isn't allowed to grant.
+To allow users to request an administrator's review and approval of an application that the user isn't allowed to consent to, [enable the admin consent workflow](configure-admin-consent-workflow.md). For example, you might do this when user consent has been disabled or when an application is requesting permissions that the user isn't allowed to grant.

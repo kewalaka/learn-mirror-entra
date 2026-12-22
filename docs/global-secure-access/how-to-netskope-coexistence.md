@@ -72,13 +72,13 @@ To configure Microsoft and Netskope for a unified SASE solution, start by settin
 
 To set up Global Secure Access and test all scenarios in this documentation:
 
-1. Enable and disable different Microsoft Global Secure Access traffic forwarding profiles for your Microsoft Entra tenant. For more information about enabling and disabling profiles, see [Global Secure Access traffic forwarding profiles](/en-us/entra/global-secure-access/concept-traffic-forwarding).
-2. Install and configure the Microsoft Entra private network connector. For information on how to install and configure the connector, see [How to configure connectors](/en-us/entra/global-secure-access/how-to-configure-connectors). 
+1. Enable and disable different Microsoft Global Secure Access traffic forwarding profiles for your Microsoft Entra tenant. For more information about enabling and disabling profiles, see [Global Secure Access traffic forwarding profiles](concept-traffic-forwarding.md).
+2. Install and configure the Microsoft Entra private network connector. For information on how to install and configure the connector, see [How to configure connectors](how-to-configure-connectors.md). 
     Note
 
     Private Network Connectors are required for Microsoft Entra Private Access applications.
-3. Configure Quick Access to your private resources and set up Private Domain Name System (DNS) and DNS suffixes. For information on how to configure Quick Access, see [How to configure Quick Access](/en-us/entra/global-secure-access/how-to-configure-quick-access).
-4. Install and configure the Global Secure Access client on end-user devices. For more information about clients, see [Global Secure Access clients](/en-us/entra/global-secure-access/concept-clients). For information on how to install the Windows client, see [Global Secure Access client for Windows](/en-us/entra/global-secure-access/how-to-install-windows-client). For macOS, see [Global Secure Access Client for macOS](/en-us/entra/global-secure-access/how-to-install-macos-client).
+3. Configure Quick Access to your private resources and set up Private Domain Name System (DNS) and DNS suffixes. For information on how to configure Quick Access, see [How to configure Quick Access](how-to-configure-quick-access.md).
+4. Install and configure the Global Secure Access client on end-user devices. For more information about clients, see [Global Secure Access clients](concept-clients.md). For information on how to install the Windows client, see [Global Secure Access client for Windows](how-to-install-windows-client.md). For macOS, see [Global Secure Access Client for macOS](how-to-install-macos-client.md).
 
 ## Netskope Private Access and Internet Access
 
@@ -115,9 +115,9 @@ In this scenario, Global Secure Access handles private application traffic. Nets
 For this scenario:
 
 1. [Enable Microsoft Entra Private Access forwarding profile](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/global-secure-access/how-to-manage-private-access-profile.md#enable-the-private-access-traffic-forwarding-profile).
-2. Install a [Private Network Connector](/en-us/entra/global-secure-access/how-to-configure-connectors) for Microsoft Entra Private Access.
-3. Configure [Quick Access and set up Private DNS](/en-us/entra/global-secure-access/how-to-configure-quick-access).
-4. Install and configure the [Global Secure Access client for Windows](/en-us/entra/global-secure-access/how-to-install-windows-client) or [macOS](/en-us/entra/global-secure-access/how-to-install-macos-client).
+2. Install a [Private Network Connector](how-to-configure-connectors.md) for Microsoft Entra Private Access.
+3. Configure [Quick Access and set up Private DNS](how-to-configure-quick-access.md).
+4. Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client.md) or [macOS](how-to-install-macos-client.md).
 
 ### Netskope Internet Access configuration
 
@@ -150,7 +150,7 @@ Netskope portal configuration
 3. Right-click on **Netskope Client** &gt; **Configuration**. Verify **Steering Configuration** matches the name of the configuration. If not, select the **Update** link. 
     Note
 
-    To troubleshoot health check failures, see [Troubleshoot the Global Secure Access client](/en-us/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check).
+    To troubleshoot health check failures, see [Troubleshoot the Global Secure Access client](troubleshoot-global-secure-access-client-diagnostics-health-check.md).
 
 #### Test traffic flow
 
@@ -175,9 +175,9 @@ In this scenario, both clients handle traffic for separate private applications.
 For this scenario:
 
 1. [Enable Microsoft Entra Private Access forwarding profile](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/global-secure-access/how-to-manage-private-access-profile.md#enable-the-private-access-traffic-forwarding-profile).
-2. Install a [Private Network Connector](/en-us/entra/global-secure-access/how-to-configure-connectors) for Microsoft Entra Private Access.
-3. Configure [Quick Access and set up Private DNS](/en-us/entra/global-secure-access/how-to-configure-quick-access).
-4. Install and configure the [Global Secure Access client for Windows](/en-us/entra/global-secure-access/how-to-install-windows-client) or [macOS](/en-us/entra/global-secure-access/how-to-install-macos-client).
+2. Install a [Private Network Connector](how-to-configure-connectors.md) for Microsoft Entra Private Access.
+3. Configure [Quick Access and set up Private DNS](how-to-configure-quick-access.md).
+4. Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client.md) or [macOS](how-to-install-macos-client.md).
 
 ### Netskope Private Access and Netskope Internet Access configuration
 
@@ -226,7 +226,7 @@ In the Netskope portal:
 3. Right-click on **Netskope Client** &gt; **Configuration**. Verify **Steering Configuration** matches the name of the configuration created. If not, select the **Update** link. 
     Note
 
-    To troubleshoot health check failures, see [Troubleshoot the Global Secure Access client](/en-us/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check).
+    To troubleshoot health check failures, see [Troubleshoot the Global Secure Access client](troubleshoot-global-secure-access-client-diagnostics-health-check.md).
 
 #### Test traffic flow
 
@@ -252,8 +252,8 @@ In this scenario, Global Secure Access handles all Microsoft 365 traffic. Netsko
 
 For this scenario:
 
-1. [Enable Microsoft Entra Microsoft Access forwarding profile](how-to-manage-microsoft-profile#enable-the-microsoft-traffic-profile).
-2. Install and configure the [Global Secure Access client for Windows](/en-us/entra/global-secure-access/how-to-install-windows-client) or [macOS](/en-us/entra/global-secure-access/how-to-install-macos-client).
+1. [Enable Microsoft Entra Microsoft Access forwarding profile](how-to-manage-microsoft-profile.md#enable-the-microsoft-traffic-profile).
+2. Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client.md) or [macOS](how-to-install-macos-client.md).
 
 ### Netskope Private Access and Netskope Internet Access configuration
 
@@ -300,7 +300,7 @@ In the Netskope portal:
 3. Right-click on **Netskope Client** &gt; **Configuration**. Verify **Steering Configuration** matches the name of the configuration created. If not, select the **Update** link. 
     Note
 
-    To troubleshoot health check failures, see [Troubleshoot the Global Secure Access client](/en-us/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check).
+    To troubleshoot health check failures, see [Troubleshoot the Global Secure Access client](troubleshoot-global-secure-access-client-diagnostics-health-check.md).
 
 #### Test traffic flow
 
@@ -330,7 +330,7 @@ In this scenario Netskope only captures private application traffic. Global Secu
 For this scenario:
 
 1. [Enable Microsoft Entra Microsoft Access](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/global-secure-access/how-to-manage-microsoft-profile.md#enable-the-microsoft-traffic-profile) and [Microsoft Entra Internet Access forwarding profiles](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/global-secure-access/how-to-manage-internet-access-profile.md#prerequisites).
-2. Install and configure the [Global Secure Access client for Windows](/en-us/entra/global-secure-access/how-to-install-windows-client) or [macOS](/en-us/entra/global-secure-access/how-to-install-macos-client).
+2. Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client.md) or [macOS](how-to-install-macos-client.md).
 3. Add a Microsoft Entra Internet Access traffic forwarding profile custom bypass to exclude Netskope service FQDN and IPs.
 
 #### Add a custom bypass for Netskope in Global Secure Access
@@ -382,7 +382,7 @@ In the Netskope portal:
 3. Right-click on **Netskope Client** &gt; **Configuration**. Verify **Steering Configuration** matches the name of the configuration created. If not, select the **Update** link. 
     Note
 
-    To troubleshoot health check failures, see [Troubleshoot the Global Secure Access client](/en-us/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check).
+    To troubleshoot health check failures, see [Troubleshoot the Global Secure Access client](troubleshoot-global-secure-access-client-diagnostics-health-check.md).
 
 #### Test traffic flow
 
@@ -402,8 +402,8 @@ In this scenario, Global Secure Access handles private application and Microsoft
 
 For this scenario:
 
-1. Enable the [Microsoft Entra Private Access forwarding profile](how-to-manage-private-access-profile) and the [Microsoft Entra Microsoft Access forwarding profile](how-to-manage-microsoft-profile#enable-the-microsoft-traffic-profile).
-2. Install and configure the Global Secure Access client for [Windows](how-to-install-windows-client) or [macOS](how-to-install-macos-client).
+1. Enable the [Microsoft Entra Private Access forwarding profile](how-to-manage-private-access-profile.md) and the [Microsoft Entra Microsoft Access forwarding profile](how-to-manage-microsoft-profile.md#enable-the-microsoft-traffic-profile).
+2. Install and configure the Global Secure Access client for [Windows](how-to-install-windows-client.md) or [macOS](how-to-install-macos-client.md).
 
 ### Netskope Internet Access configuration
 
@@ -437,7 +437,7 @@ In the Netskope portal:
 3. Right-click **Netskope Client** &gt; **Configuration**. Verify that **Steering Configuration** matches the name of the configuration you created. If not, select the **Update** link. 
     Note
 
-    To troubleshoot health check failures, see [Troubleshoot the Global Secure Access client](troubleshoot-global-secure-access-client-diagnostics-health-check).
+    To troubleshoot health check failures, see [Troubleshoot the Global Secure Access client](troubleshoot-global-secure-access-client-diagnostics-health-check.md).
 
 #### Test traffic flow
 

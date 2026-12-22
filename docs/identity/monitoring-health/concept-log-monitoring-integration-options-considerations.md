@@ -42,11 +42,11 @@ With these integrations, you can enable rich visualizations, monitoring, and ale
 
 The following logs can be integrated with one of many endpoints:
 
-- The [**audit logs**](concept-audit-logs) gives you access to the history of every task performed in your tenant.
-- With the [**sign-in logs**](concept-sign-ins), you can see when users attempt to sign in to your applications or troubleshoot sign-in errors.
-- With the [**provisioning logs**](../app-provisioning/application-provisioning-log-analytics), you can monitor which users were, updated, and deleted in all your non-Microsoft applications.
-- The [**risky users report**](../../id-protection/concept-risk-reports#risky-users) helps you monitor changes in user risk level and remediation activity.
-- With the [**risk detections report**](../../id-protection/concept-risk-reports#risk-detections), you can monitor user's risk detections and analyze trends in risk activity detected in your organization.
+- The [**audit logs**](concept-audit-logs.md) gives you access to the history of every task performed in your tenant.
+- With the [**sign-in logs**](concept-sign-ins.md), you can see when users attempt to sign in to your applications or troubleshoot sign-in errors.
+- With the [**provisioning logs**](../app-provisioning/application-provisioning-log-analytics.md), you can monitor which users were, updated, and deleted in all your non-Microsoft applications.
+- The [**risky users report**](../../id-protection/concept-risk-reports.md#risky-users) helps you monitor changes in user risk level and remediation activity.
+- With the [**risk detections report**](../../id-protection/concept-risk-reports.md#risk-detections), you can monitor user's risk detections and analyze trends in risk activity detected in your organization.
 
 ## Integration options
 
@@ -74,9 +74,9 @@ If your scenario requires that you retain data for more than 30 days *and* you p
 
 If you use a non-Microsoft SIEM tool, we recommend setting up an Event Hubs namespace and event hub where you can stream your data. With an event hub, you can stream logs to one of the supported SIEM tools.
 
-If you don't plan on using a third-party SIEM tool, we recommend sending your Microsoft Entra activity logs to [Azure Monitor logs](/en-us/azure/azure-monitor/logs/data-platform-logs). With this integration, you can query your activity logs in a [Log Analytics workspace](/en-us/azure/azure-monitor/logs/log-analytics-workspace-overview). Once your logs are integrated with Azure Monitor logs, you can query with Log Analytics and set up Workbooks for further analysis and alerting. We recommend setting up a workspace for storage of logs and a different workspace to integrate with Log Analytics and Workbooks.
+If you don't plan on using a third-party SIEM tool, we recommend sending your Microsoft Entra activity logs to [Azure Monitor logs](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-platform-logs). With this integration, you can query your activity logs in a [Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-workspace-overview). Once your logs are integrated with Azure Monitor logs, you can query with Log Analytics and set up Workbooks for further analysis and alerting. We recommend setting up a workspace for storage of logs and a different workspace to integrate with Log Analytics and Workbooks.
 
-In Addition to Azure Monitor logs, [Microsoft Sentinel](/en-us/azure/sentinel/overview?tabs=azure-portal) provides near real-time security detection and threat hunting. If you decide to integrate with SIEM tools later, you can stream your Microsoft Entra activity logs along with your other Azure data through an event hub.
+In Addition to Azure Monitor logs, [Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/overview?tabs=azure-portal) provides near real-time security detection and threat hunting. If you decide to integrate with SIEM tools later, you can stream your Microsoft Entra activity logs along with your other Azure data through an event hub.
 
 ## Cost considerations
 
@@ -86,11 +86,11 @@ Because the size and cost for sending logs to an endpoint is difficult to predic
 
 Other considerations for sending Microsoft Entra logs to Azure Monitor logs are covered in the following Azure Monitor cost details articles:
 
-- [Azure Monitor logs cost calculations and options](/en-us/azure/azure-monitor/logs/cost-logs)
-- [Azure Monitor cost and usage](/en-us/azure/azure-monitor/usage-estimated-costs)
-- [Optimize costs in Azure Monitor](/en-us/azure/azure-monitor/best-practices-cost)
+- [Azure Monitor logs cost calculations and options](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/cost-logs)
+- [Azure Monitor cost and usage](https://learn.microsoft.com/en-us/azure/azure-monitor/usage-estimated-costs)
+- [Optimize costs in Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/best-practices-cost)
 
-Azure Monitor provides the option to exclude whole events, fields, or parts of fields when ingesting logs from Microsoft Entra ID. Learn more about this cost saving feature in [Data collection transformation in Azure Monitor](/en-us/azure/azure-monitor/essentials/data-collection-transformations).
+Azure Monitor provides the option to exclude whole events, fields, or parts of fields when ingesting logs from Microsoft Entra ID. Learn more about this cost saving feature in [Data collection transformation in Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/data-collection-transformations).
 
 ### Estimate your costs
 
@@ -107,7 +107,7 @@ The following factors could affect costs for your organization:
 
 To estimate the daily log size, gather a sample of your logs, adjust the sample to reflect your tenant size and settings, then apply that sample to the [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/).
 
-If you haven't downloaded logs from the Microsoft Entra admin center before, review the [How to download logs in Microsoft Entra ID](howto-download-logs) article. Depending on the size of your organization, you might need to choose a different sample size to start your estimation. The following sample sizes are a good place to start:
+If you haven't downloaded logs from the Microsoft Entra admin center before, review the [How to download logs in Microsoft Entra ID](howto-download-logs.md) article. Depending on the size of your organization, you might need to choose a different sample size to start your estimation. The following sample sizes are a good place to start:
 
 - 1,000 records
 - For large tenants, 15 minutes of sign-ins
@@ -121,11 +121,11 @@ With the data sample captured, multiply accordingly to find out how large the fi
 
 To get an idea of how much a log integration could cost for your organization, you can enable an integration for a day or two. Use this option if your budget allows for the temporary increase.
 
-To enable a log integration, follow the steps in the [Integrate activity logs with Azure Monitor logs](howto-integrate-activity-logs-with-azure-monitor-logs) article. If possible, create a new resource group for the logs and endpoint you want to try out. Having a devoted resource group makes it easy to view the cost analysis and then delete it when you're done.
+To enable a log integration, follow the steps in the [Integrate activity logs with Azure Monitor logs](howto-integrate-activity-logs-with-azure-monitor-logs.md) article. If possible, create a new resource group for the logs and endpoint you want to try out. Having a devoted resource group makes it easy to view the cost analysis and then delete it when you're done.
 
-With the integration enabled, navigate to **Azure portal** &gt; **Cost Management** &gt; **Cost analysis**. There are several ways to analyze costs. This [Cost Management quickstart](/en-us/azure/cost-management-billing/costs/quick-acm-cost-analysis) should help you get started. The figures in the following screenshot are used for example purposes and aren't intended to reflect actual amounts.
+With the integration enabled, navigate to **Azure portal** &gt; **Cost Management** &gt; **Cost analysis**. There are several ways to analyze costs. This [Cost Management quickstart](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/quick-acm-cost-analysis) should help you get started. The figures in the following screenshot are used for example purposes and aren't intended to reflect actual amounts.
 
-![Screenshot of a cost analysis breakdown as a pie chart.](media/concept-activity-logs-azure-monitor/cost-analysis-breakdown.png)
+![Screenshot of a cost analysis breakdown as a pie chart.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-activity-logs-azure-monitor/cost-analysis-breakdown.png)
 
 Make sure you're using your new resource group as the scope. Explore the daily costs and forecasts to get an idea of how much your log integration could cost.
 
@@ -140,4 +140,4 @@ From the [Azure pricing calculator](https://azure.microsoft.com/pricing/calculat
 
 Once you have an estimate for the GB/day that will be sent to an endpoint, enter that value in the [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/). The figures in the following screenshot are used for example purposes and aren't intended to reflect actual prices.
 
-![Screenshot of the Azure pricing calculator, with 8 GB/Day used as an example.](media/concept-activity-logs-azure-monitor/azure-pricing-calculator-values.png)
+![Screenshot of the Azure pricing calculator, with 8 GB/Day used as an example.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-activity-logs-azure-monitor/azure-pricing-calculator-values.png)

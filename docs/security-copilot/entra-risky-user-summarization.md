@@ -36,35 +36,35 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Investigate risky users with Copilot
 
-Microsoft Entra ID Protection applies the capabilities of [Copilot in Microsoft Entra](/en-us/security-copilot/microsoft-security-copilot) to summarize a user's risk level, provide insights relevant to the incident at hand, and provide recommendations for rapid mitigation. Identity risk investigation is a crucial step to defend an organization. Copilot in Microsoft Entra helps reduce the time to resolution by providing IT admins and security operations center (SOC) analysts the right context to investigate and remediate identity risk and identity-based incidents. Risky user summarization provides admins and responders quick access to the most critical information in context to aid their investigation.
+Microsoft Entra ID Protection applies the capabilities of [Copilot in Microsoft Entra](https://learn.microsoft.com/en-us/security-copilot/microsoft-security-copilot) to summarize a user's risk level, provide insights relevant to the incident at hand, and provide recommendations for rapid mitigation. Identity risk investigation is a crucial step to defend an organization. Copilot in Microsoft Entra helps reduce the time to resolution by providing IT admins and security operations center (SOC) analysts the right context to investigate and remediate identity risk and identity-based incidents. Risky user summarization provides admins and responders quick access to the most critical information in context to aid their investigation.
 
 Respond to identity threats quickly:
 
 - Risk summary: summarize in natural language why the user risk level was elevated.
 - Recommendations: get guidance on how to mitigate and respond to these types of attacks, with quick links to help and documentation.
 
-This article describes how to access the risky user summary capability of Microsoft Entra ID Protection and Copilot in Microsoft Entra. Using this feature requires [Microsoft Entra ID P2 licenses](/en-us/entra/id-protection/overview-identity-protection#license-requirements).
+This article describes how to access the risky user summary capability of Microsoft Entra ID Protection and Copilot in Microsoft Entra. Using this feature requires [Microsoft Entra ID P2 licenses](../id-protection/overview-identity-protection.md#license-requirements).
 
 Note
 
-If the [Identity Risk Management Agent](/en-us/entra/id-protection/identity-risk-management-agent-get-started) is enabled in your tenant, you will see a separate risky user summary in this view.
+If the [Identity Risk Management Agent](../id-protection/identity-risk-management-agent-get-started.md) is enabled in your tenant, you will see a separate risky user summary in this view.
 
 ## Prerequisites
 
-- A tenant with Security Copilot enabled. Refer to [Get started with Microsoft Security Copilot](/en-us/copilot/security/get-started-security-copilot#option-2-provision-capacity-in-azure) for more information.
+- A tenant with Security Copilot enabled. Refer to [Get started with Microsoft Security Copilot](https://learn.microsoft.com/en-us/copilot/security/get-started-security-copilot#option-2-provision-capacity-in-azure) for more information.
 
 ## Investigate risky users
 
 To view and investigate a risky user:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least a [Security Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#security-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least a [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader).
 2. Navigate to **ID Protection** &gt; [Risky users](https://aka.ms/entracopilotriskyuser).
 3. Select a user from the risky users report.
 
-    ![Screenshot that shows the ID Protection risky users report.](media/copilot-entra-risky-user-summarization/risky-users-report.png)
+    ![Screenshot that shows the ID Protection risky users report.](https://learn.microsoft.com/en-us/entra/security-copilot/media/copilot-entra-risky-user-summarization/risky-users-report.png)
 4. In the **Risky User Details** window, information appears in **Summarize**.
 
-    ![Screenshot that shows the ID Protection risky user summarization details.](media/copilot-entra-risky-user-summarization/risky-user-details.png)
+    ![Screenshot that shows the ID Protection risky user summarization details.](https://learn.microsoft.com/en-us/entra/security-copilot/media/copilot-entra-risky-user-summarization/risky-user-details.png)
 
 The risky user summary contains three sections:
 
@@ -74,13 +74,13 @@ The risky user summary contains three sections:
 
 In this example, suggested remediations are to:
 
-- Create sign-in risk and user risk based [Conditional Access policies](/en-us/entra/id-protection/howto-identity-protection-configure-risk-policies).
+- Create sign-in risk and user risk based [Conditional Access policies](../id-protection/howto-identity-protection-configure-risk-policies.md).
 
 Suggested help and documentation are:
 
-- [What is risk in ID Protection?](/en-us/entra/id-protection/concept-identity-protection-risks)
-- [Incident Response Playbooks](/en-us/security/operations/incident-response-playbooks)
-- [Risk-based Access Policies](/en-us/entra/id-protection/concept-identity-protection-policies)
+- [What is risk in ID Protection?](../id-protection/concept-identity-protection-risks.md)
+- [Incident Response Playbooks](https://learn.microsoft.com/en-us/security/operations/incident-response-playbooks)
+- [Risk-based Access Policies](../id-protection/concept-identity-protection-policies.md)
 
 ## Investigate risky users using Copilot
 

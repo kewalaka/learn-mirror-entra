@@ -47,7 +47,7 @@ Before deleting a custom profile, review its application, user, group, device, a
 
 To delete a custom Private Access traffic forwarding profile, you must have:
 
-- A [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator) role in Microsoft Entra ID.
+- A [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator) role in Microsoft Entra ID.
 - A custom Private Access traffic forwarding profile.
 
 ## Delete a custom profile
@@ -57,7 +57,7 @@ To delete a custom Private Access traffic forwarding profile, you must have:
 3. Select the custom Private Access traffic forwarding profile that you want to delete.
 4. Select **Delete** from the command bar.
 
-    ![Screenshot of a custom Private Access traffic forwarding profile with Delete highlighted.](media/how-to-delete-traffic-forwarding-profile/delete-private-access-profile.png)
+    ![Screenshot of a custom Private Access traffic forwarding profile with Delete highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-delete-traffic-forwarding-profile/delete-private-access-profile.png)
 5. Review the confirmation, and then confirm the deletion.
 
 The deleted profile no longer applies to its assigned users or devices.

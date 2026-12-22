@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Before combined registration, users registered authentication methods for Microsoft Entra multifactor authentication and self-service password reset (SSPR) separately. People were confused that similar methods were used for multifactor authentication and SSPR but they had to register for both features. Now, with combined registration, users can register once and get the benefits of both multifactor authentication and SSPR. We recommend this video on [How to enable and configure SSPR in Microsoft Entra ID](https://www.youtube.com/watch?v=rA8TvhNcCvQ).
 
-![My Account showing registered Security info for a user](media/concept-registration-mfa-sspr-combined/combined-security-info-defaults-registered.png)
+![My Account showing registered Security info for a user](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-registration-mfa-sspr-combined/combined-security-info-defaults-registered.png)
 
 Before enabling the new experience, review this administrator-focused documentation and the user-focused documentation to ensure you understand the functionality and effect of this feature. Base your training on the [user documentation](https://support.microsoft.com/account-billing/set-up-your-security-info-from-a-sign-in-prompt-28180870-c256-4ebf-8bd7-5335571bf9a8) to prepare your users for the new experience and help to ensure a successful rollout.
 
@@ -48,7 +48,7 @@ Combined registration is rolled out to all customers in Azure and Azure for US G
 
 If you want to force a specific language, you can add `?lng=<language>` to the end of the URL, where `<language>` is the code of the language you want to render.
 
-![Set up SSPR or other security verification methods](media/howto-registration-mfa-sspr-combined/combined-security-info-my-profile.png)
+![Set up SSPR or other security verification methods](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-registration-mfa-sspr-combined/combined-security-info-my-profile.png)
 
 ## Methods available in combined registration
 
@@ -125,11 +125,11 @@ Consider the following example scenario:
 
 When they set up Microsoft Authenticator, the user can select **I want to setup a different method** to register other authentication methods. The list of available methods is determined by the Authentication methods policy for the tenant. 
 
-![Screenshot of how to choose another method when you set up Microsoft Authenticator.](media/concept-registration-mfa-sspr-combined/choose.png)
+![Screenshot of how to choose another method when you set up Microsoft Authenticator.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-registration-mfa-sspr-combined/choose.png)
 
 The following flowchart describes which methods are shown to a user when interrupted to register during sign-in:
 
-![Combined security info flowchart](media/concept-registration-mfa-sspr-combined/combined-security-info-flow-chart.png)
+![Combined security info flowchart](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-registration-mfa-sspr-combined/combined-security-info-flow-chart.png)
 
 If you have both multifactor authentication and SSPR enabled, we recommend that you enforce multifactor authentication registration.
 
@@ -149,7 +149,7 @@ By default, Combined registration enforces all MFA-capable users to strongly aut
 You can make changes at either the tenant level or the user level:
 
 - At the tenant level, enforce **Sign-in frequency: Every time** for the **Register security info** user action, or enable passkeys for Windows Hello for Business users.
-- At the user level, ensure that users authenticate with a session that's no more than 10 minutes old, or ensure that they authenticate with a combination of methods included in the enforced authentication strength. Organizations can modify the authentication requirements by defining [Conditional Access policies for securing security info registration](../conditional-access/policy-all-users-security-info-registration).
+- At the user level, ensure that users authenticate with a session that's no more than 10 minutes old, or ensure that they authenticate with a combination of methods included in the enforced authentication strength. Organizations can modify the authentication requirements by defining [Conditional Access policies for securing security info registration](../conditional-access/policy-all-users-security-info-registration.md).
 
 ## Key usage scenarios
 
@@ -167,7 +167,7 @@ If you have any links that point to the legacy change password experience, updat
 
 ### Protect Security info registration with Conditional Access
 
-To secure when and how users register for Microsoft Entra multifactor authentication and self-service password reset, you can use user actions in Conditional Access policy. This functionality may be enabled in organizations that want users to register for Microsoft Entra multifactor authentication and SSPR from a central location, such as a trusted network location during HR onboarding. Learn more on how to configure [common Conditional Access policies for securing security info registration.](../conditional-access/policy-all-users-security-info-registration)
+To secure when and how users register for Microsoft Entra multifactor authentication and self-service password reset, you can use user actions in Conditional Access policy. This functionality may be enabled in organizations that want users to register for Microsoft Entra multifactor authentication and SSPR from a central location, such as a trusted network location during HR onboarding. Learn more on how to configure [common Conditional Access policies for securing security info registration.](../conditional-access/policy-all-users-security-info-registration.md)
 
 ### Set up security info during sign-in
 
@@ -185,7 +185,7 @@ A user who hasn't yet set up all required security info goes to https://myaccoun
 
 If a user partially satisfied MFA or SSPR registration due to existing authentication method registrations performed by the user or admin, users are only be asked to register additional information allowed by the Authentication methods policy settings when registration is required. If more than one other authentication method is available for the user to choose and register, an option on the registration experience titled **I want to set up another method** is shown and allows the user to set up their desired authentication method.
 
-![Screenshot of how to set up another method.](media/concept-registration-mfa-sspr-combined/other-method.png)
+![Screenshot of how to set up another method.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-registration-mfa-sspr-combined/other-method.png)
 
 ### Delete security info from My Account
 
@@ -203,7 +203,7 @@ For example, a user sets Microsoft Authenticator app push notification as the pr
 
 To switch the directory in the Microsoft Entra admin center, select the user account name in the upper right corner and select **Switch directory**.
 
-![External users can switch directory.](media/concept-registration-mfa-sspr-combined/switch-directory.png)
+![External users can switch directory.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-registration-mfa-sspr-combined/switch-directory.png)
 
 Or, you can specify a tenant by URL to access security information.
 

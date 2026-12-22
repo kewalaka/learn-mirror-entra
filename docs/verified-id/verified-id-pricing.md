@@ -67,9 +67,9 @@ Verified ID generates individual billing events for each unique verification per
 
 ## Link your Verified ID authority to a subscription
 
-1. Go to the **Verified ID** overview page. Scroll down to the new **Add-ons** section and **Enable** the Face Check add-on. ![Screenshot of the Face Check add-on.](media/using-facecheck/face-check-add-on.png)
-2. In the **Link a subscription** section, select a **Subscription**, a **Resource group**, and the **Resource location**. Then select **Validate**. If there are no subscriptions listed, see [What if I can't find a subscription?](using-facecheck#what-if-i-cant-find-a-subscription)![Screenshot subscription linking for Face Check.](media/using-facecheck/face-check-subscription-linking.png)
-3. **Enable** the add-on once the information is validated. ![Screenshot of using Face Check.](media/using-facecheck/face-check-add-on-enabled.png)
+1. Go to the **Verified ID** overview page. Scroll down to the new **Add-ons** section and **Enable** the Face Check add-on. ![Screenshot of the Face Check add-on.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-facecheck/face-check-add-on.png)
+2. In the **Link a subscription** section, select a **Subscription**, a **Resource group**, and the **Resource location**. Then select **Validate**. If there are no subscriptions listed, see [What if I can't find a subscription?](using-facecheck.md#what-if-i-cant-find-a-subscription)![Screenshot subscription linking for Face Check.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-facecheck/face-check-subscription-linking.png)
+3. **Enable** the add-on once the information is validated. ![Screenshot of using Face Check.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-facecheck/face-check-add-on-enabled.png)
 
 ## What if I can't find a subscription?
 
@@ -77,6 +77,6 @@ If no subscriptions are available in the Link a subscription pane, here are some
 
 You don't have the appropriate permissions. Be sure to sign in with an Azure account that is assigned at least the Contributor role within the subscription or a resource group within the subscription.
 
-A subscription exists, but it isn't associated with your directory yet. You can [associate an existing subscription to your tenant](/en-us/entra/fundamentals/how-subscriptions-associated-directory) and then repeat the steps for linking it to your tenant.
+A subscription exists, but it isn't associated with your directory yet. You can [associate an existing subscription to your tenant](../fundamentals/how-subscriptions-associated-directory.md) and then repeat the steps for linking it to your tenant.
 
-No subscription exists. In the Link a subscription pane, you can create a subscription by selecting the link. If you don't already have a subscription, you might create one here. After you create a new subscription, you'll need to [create a resource group](/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal) in the new subscription, and then repeat the steps for linking it to your tenant.
+No subscription exists. In the Link a subscription pane, you can create a subscription by selecting the link. If you don't already have a subscription, you might create one here. After you create a new subscription, you'll need to [create a resource group](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal) in the new subscription, and then repeat the steps for linking it to your tenant.

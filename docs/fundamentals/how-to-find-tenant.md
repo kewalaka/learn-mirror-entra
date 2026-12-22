@@ -44,10 +44,10 @@ Azure subscriptions have a trust relationship with Microsoft Entra ID. Microsoft
 
 Follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Reader](../identity/role-based-access-control/permissions-reference#global-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader).
 2. Browse to **Entra ID** &gt; **Overview** &gt; **Properties**.
 
-    ![Screenshot of Microsoft Entra ID - Identity Properties overview.](media/how-to-find-tenant/identity-overview-properties.png)
+    ![Screenshot of Microsoft Entra ID - Identity Properties overview.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-find-tenant/identity-overview-properties.png)
 3. Scroll down to the **Tenant ID** section and you can find your tenant ID in the box.
 
 ## Find tenant ID through the Azure portal
@@ -58,7 +58,7 @@ Follow these steps:
 2. Browse to **Microsoft Entra ID** &gt; **Properties**.
 3. Scroll down to the **Tenant ID** section and you can find your tenant ID in the box.
 
-    ![Screenshot of Microsoft Entra ID - Properties - Tenant ID - Tenant ID field.](media/how-to-find-tenant/portal-tenant-id.png)
+    ![Screenshot of Microsoft Entra ID - Properties - Tenant ID - Tenant ID field.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-find-tenant/portal-tenant-id.png)
 
 ## Find tenant ID with PowerShell
 
@@ -69,11 +69,11 @@ Connect-AzAccount
 Get-AzTenant
 ```
 
-For more information, see the [Get-AzTenant](/en-us/powershell/module/az.accounts/get-aztenant) cmdlet reference.
+For more information, see the [Get-AzTenant](https://learn.microsoft.com/en-us/powershell/module/az.accounts/get-aztenant) cmdlet reference.
 
 ## Find tenant ID with CLI
 
-Use the [Azure CLI](/en-us/cli/azure/install-azure-cli) or [Microsoft 365 CLI](https://github.com/pnp/cli-microsoft365) to find the tenant ID.
+Use the [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) or [Microsoft 365 CLI](https://github.com/pnp/cli-microsoft365) to find the tenant ID.
 
 For Azure CLI, use one of the commands `az login`, `az account list`, or `az account tenant list`. All commands included below return the `tenantId` property for each of your subscriptions.
 
@@ -83,7 +83,7 @@ az account list
 az account tenant list
 ```
 
-For more information, see [az login](/en-us/cli/azure/reference-index#az-login) command reference, [az account](/en-us/cli/azure/account) command reference, or [az account tenant](/en-us/cli/azure/account/tenant) command reference.
+For more information, see [az login](https://learn.microsoft.com/en-us/cli/azure/reference-index#az-login) command reference, [az account](https://learn.microsoft.com/en-us/cli/azure/account) command reference, or [az account tenant](https://learn.microsoft.com/en-us/cli/azure/account/tenant) command reference.
 
 For Microsoft 365 CLI, use the cmdlet `tenant id` as shown in the following example:
 

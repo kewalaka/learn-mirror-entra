@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Bring Your Own UX (BYO UX) connects an OAuth 2.0 or OpenID Connect authorization-code request to a self-hosted authentication page. This reference describes the browser handoff and finish contract, and the boundaries around the page's Native Authentication API calls.
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 Important
 
@@ -51,7 +51,7 @@ BYO UX starts with the relying application's browser authorization request and c
 | --- | --- | --- |
 | **Authorization** | Top-level browser navigation to `/{tenant}/oauth2/v2.0/authorize`. | The relying application's OAuth authorization-code request. |
 | **Page initialization** | Browser form POST to the configured self-hosted page. | Required `context` and `initialResponse` fields. |
-| **Authentication operations** | JSON requests to links returned by the service. | The [shared Native Authentication API contract](../../identity-platform/reference-native-authentication). |
+| **Authentication operations** | JSON requests to links returned by the service. | The [shared Native Authentication API contract](../../identity-platform/reference-native-authentication.md). |
 | **Completion** | Top-level browser form POST to the returned `_links.continue.href`. | BYO UX finish form containing `continuation_token`. |
 | **Authorization response** | The original OAuth response mode at the registered reply URL. | Authorization code and original application state, or an OAuth error. |
 
@@ -73,7 +73,7 @@ The browser-facing proxy URL is a transport route, not the service authority. Re
 
 The OAuth request carries the relying application's `client_id`, registered `redirect_uri`, requested scopes, `response_type=code`, and application state. The `redirect_uri` is the relying application's web-type reply URL, not the self-hosted page URL. Both public and confidential relying applications use a web-type reply URL for BYO UX.
 
-The relying application uses the same OAuth or Microsoft Authentication Library (MSAL) integration as a Microsoft-hosted flow. It validates the OAuth response, including its original state, and redeems the code. Use the maintained [authorization-code protocol reference](../../identity-platform/v2-oauth2-auth-code-flow) and [MSAL guidance](../../identity-platform/msal-overview). Keep confidential-client credentials on the server, outside the browser page.
+The relying application uses the same OAuth or Microsoft Authentication Library (MSAL) integration as a Microsoft-hosted flow. It validates the OAuth response, including its original state, and redeems the code. Use the maintained [authorization-code protocol reference](../../identity-platform/v2-oauth2-auth-code-flow.md) and [MSAL guidance](../../identity-platform/msal-overview.md). Keep confidential-client credentials on the server, outside the browser page.
 
 MSAL isn't supported on the custom authentication page. That page calls the Native Authentication API directly.
 
@@ -105,7 +105,7 @@ These identifiers initialize the page. The envelope doesn't contain credentials,
 
 ### Initial authentication response
 
-The decoded `initialResponse` is a native authentication HAL response with the current `continuationToken`, `state`, and the links and metadata for the current action. Use the same [response handling](../../identity-platform/concept-native-authentication-flow) for initialization and every later response.
+The decoded `initialResponse` is a native authentication HAL response with the current `continuationToken`, `state`, and the links and metadata for the current action. Use the same [response handling](../../identity-platform/concept-native-authentication-flow.md) for initialization and every later response.
 
 The handoff can already request attributes, verification, enrollment, or completion; it isn't restricted to journey discovery. When it offers journeys, the page can present them or select an available journey through application logic.
 
@@ -113,15 +113,15 @@ The handoff can already request attributes, verification, enrollment, or complet
 
 Account selection on the self-hosted page isn't currently supported. The reserved future response-handling case is `state: interactionRequired` with `action: disambiguate`, not a separate transaction state.
 
-Prepare a distinct handling case without implementing an account-selection payload or endpoint yet. Until support is documented, stop this unsupported required interaction explicitly rather than continuing authentication or treating it as ordinary credential verification. See the [reserved account-selection action](../../identity-platform/reference-native-authentication#account-selection-action-reserved).
+Prepare a distinct handling case without implementing an account-selection payload or endpoint yet. Until support is documented, stop this unsupported required interaction explicitly rather than continuing authentication or treating it as ordinary credential verification. See the [reserved account-selection action](../../identity-platform/reference-native-authentication.md#account-selection-action-reserved).
 
 ## Native authentication operations
 
-Use the [shared API reference](../../identity-platform/reference-native-authentication) for JSON request bodies, response metadata, and errors. The page calls the Native Authentication API through its configured browser/proxy integration. The relying application's OAuth library doesn't implement the page's handoff-to-finish sequence.
+Use the [shared API reference](../../identity-platform/reference-native-authentication.md) for JSON request bodies, response metadata, and errors. The page calls the Native Authentication API through its configured browser/proxy integration. The relying application's OAuth library doesn't implement the page's handoff-to-finish sequence.
 
 Resolve relative links against the tenant-verified custom-domain authority origin that handled `/authorize`, not the self-hosted page. Validate the destination against that expected HTTPS authority and reject unexpected cross-origin destinations before sending authentication data. Preserve returned paths, including the tenant GUID, versions, and query parameters rather than rebuilding the URLs.
 
-For actions, method selection, enrollment, and activation, follow the shared [flow concepts](../../identity-platform/concept-native-authentication-flow). For requested fields and validation metadata, see [Native authentication user attributes](../../identity-platform/concept-native-authentication-user-attributes).
+For actions, method selection, enrollment, and activation, follow the shared [flow concepts](../../identity-platform/concept-native-authentication-flow.md). For requested fields and validation metadata, see [Native authentication user attributes](../../identity-platform/concept-native-authentication-user-attributes.md).
 
 ### Shared journey references
 
@@ -129,11 +129,11 @@ Within BYO UX, the browser handoff replaces the shared references' authorization
 
 | Journey | Shared operations |
 | --- | --- |
-| **[Sign-in](../../identity-platform/reference-native-authentication-sign-in)** | Identifier discovery, credential verification, and additional factors. |
-| **[Sign-up](../../identity-platform/reference-native-authentication-sign-up)** | Attribute collection and credential verification. |
-| **[Password recovery](../../identity-platform/reference-native-authentication-password-reset)** | Recovery from an available handoff link or inline during sign-in, password update, and polling. |
+| **[Sign-in](../../identity-platform/reference-native-authentication-sign-in.md)** | Identifier discovery, credential verification, and additional factors. |
+| **[Sign-up](../../identity-platform/reference-native-authentication-sign-up.md)** | Attribute collection and credential verification. |
+| **[Password recovery](../../identity-platform/reference-native-authentication-password-reset.md)** | Recovery from an available handoff link or inline during sign-in, password update, and polling. |
 
-Use the [BYO UX journey scope](concept-bring-your-own-ux#common-policy-boundaries-and-supported-journeys) and current links to identify the capabilities available for this transaction. Continue handling returned actions after sign-up, password updates, or method activation.
+Use the [BYO UX journey scope](concept-bring-your-own-ux.md#common-policy-boundaries-and-supported-journeys) and current links to identify the capabilities available for this transaction. Continue handling returned actions after sign-up, password updates, or method activation.
 
 ## Continuation-token handling
 
@@ -147,7 +147,7 @@ Use the latest continuation token together with the links from the same response
 
 Treat continuation tokens as opaque. Parse neither their contents nor a token-derived destination. Keep them only for the active transaction, and exclude them from URLs, logs, telemetry, analytics, exceptions, and support attachments. A token from an earlier response or another transaction isn't a substitute for the latest token.
 
-Finish with the current, unexpired token. If that token expires or the service requires a restart, stop the transaction and start a new authorization request from the relying application. For response and continuation-token handling, see [Native authentication flow concepts](../../identity-platform/concept-native-authentication-flow).
+Finish with the current, unexpired token. If that token expires or the service requires a restart, stop the transaction and start a new authorization request from the relying application. For response and continuation-token handling, see [Native authentication flow concepts](../../identity-platform/concept-native-authentication-flow.md).
 
 ## Complete the BYO UX flow
 
@@ -176,11 +176,11 @@ The finish operation resumes the original OAuth request and creates the Microsof
 
 For authorization-code flow, the browser delivers the authorization code and original application state to the registered `redirect_uri`. The original `response_mode` determines whether that response uses a redirect or form POST. Code redemption remains the relying application's responsibility.
 
-Session persistence is controlled separately through tenant policy. For existing-session bypass, account pickers, consent, and sign-out, see [Sessions, navigation, and fallback](concept-bring-your-own-ux#sessions-navigation-and-fallback).
+Session persistence is controlled separately through tenant policy. For existing-session bypass, account pickers, consent, and sign-out, see [Sessions, navigation, and fallback](concept-bring-your-own-ux.md#sessions-navigation-and-fallback).
 
 ## Errors and diagnostics
 
-API operations use the [shared native authentication error contract](../../identity-platform/reference-native-authentication#errors). The browser handoff and finish operation have different failure surfaces:
+API operations use the [shared native authentication error contract](../../identity-platform/reference-native-authentication.md#errors). The browser handoff and finish operation have different failure surfaces:
 
 | Condition | Handling |
 | --- | --- |

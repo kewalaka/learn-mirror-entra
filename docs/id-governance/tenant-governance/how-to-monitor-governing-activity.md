@@ -41,11 +41,11 @@ This article describes how to identify, review, and monitor the activities that 
 - An active governance relationship between the governing tenant and your governed tenant.
 - One of these roles assigned in the governed tenant:
 
-    - [Reports Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#reports-reader)
-    - [Security Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#security-reader)
-    - [Security Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#security-administrator)
-    - [Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader)
-    - [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator)
+    - [Reports Reader](../../identity/role-based-access-control/permissions-reference.md#reports-reader)
+    - [Security Reader](../../identity/role-based-access-control/permissions-reference.md#security-reader)
+    - [Security Administrator](../../identity/role-based-access-control/permissions-reference.md#security-administrator)
+    - [Global Reader](../../identity/role-based-access-control/permissions-reference.md#global-reader)
+    - [Global Administrator](../../identity/role-based-access-control/permissions-reference.md#global-administrator)
 - Access to the [Microsoft Entra admin center](https://entra.microsoft.com).
 
 ## Identify governing tenant administrators in logs
@@ -61,7 +61,7 @@ When a governing tenant admin signs in to your governed tenant:
 
 Use sign-in logs to monitor when and how governing tenant administrators sign in to your governed tenant.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../../identity/role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../../identity/role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Identity** &gt; **Monitoring & health** &gt; **Sign-in logs**.
 3. To filter for governing tenant admin sign-ins, select **Add filters**.
 4. Select the **User** filter, and enter **Technician** as the search term to find entries matching the "{Governing tenant name} Technician" display name format.
@@ -77,7 +77,7 @@ Use sign-in logs to monitor when and how governing tenant administrators sign in
 
 Use audit logs to track the specific actions and changes that governing tenant administrators make in your governed tenant.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../../identity/role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../../identity/role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Identity** &gt; **Monitoring & health** &gt; **Audit logs**.
 3. To filter for actions performed by governing tenant admins, select **Add filters**.
 4. Select the **Initiated by (actor)** filter. This filter uses a `startsWith` match. Enter the governing tenant's name (for example, **Contoso IT**) to find entries where the actor starts with the governing tenant name and matches the "{Governing tenant name} Technician" display name format.

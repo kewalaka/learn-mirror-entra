@@ -38,11 +38,11 @@ Use the [Microsoft Entra admin center](https://entra.microsoft.com/) to find bui
 ## Prerequisites
 
 - A tenant where resource policy preview is available.
-- A Microsoft Entra ID Governance service plan for operations that require a license. See [licensing requirements and exceptions](licensing#resource-policy-preview).
-- A work or school account with an active [Resource Policy Administrator](resource-policy-concepts#roles-and-api-permissions) role in the intended tenant. Use this account in the [Microsoft Entra admin center](https://entra.microsoft.com/) for policy, assignment, and configuration management. If the role is eligible through Privileged Identity Management, activate it before performing management tasks.
-- To set or replace the privileged-read application, an application prepared by following [Configure the application](resource-policy-privileged-read-app#configure-the-application), including its federated identity credential and consented Microsoft Graph application permissions.
+- A Microsoft Entra ID Governance service plan for operations that require a license. See [licensing requirements and exceptions](licensing.md#resource-policy-preview).
+- A work or school account with an active [Resource Policy Administrator](resource-policy-concepts.md#roles-and-api-permissions) role in the intended tenant. Use this account in the [Microsoft Entra admin center](https://entra.microsoft.com/) for policy, assignment, and configuration management. If the role is eligible through Privileged Identity Management, activate it before performing management tasks.
+- To set or replace the privileged-read application, an application prepared by following [Configure the application](resource-policy-privileged-read-app.md#configure-the-application), including its federated identity credential and consented Microsoft Graph application permissions.
 
-For read-only access, use the [Resource Policy Reader](resource-policy-concepts#roles-and-api-permissions) role. A read-only role doesn't grant policy management access. These portal procedures don't require you to grant permissions to Graph Explorer.
+For read-only access, use the [Resource Policy Reader](resource-policy-concepts.md#roles-and-api-permissions) role. A read-only role doesn't grant policy management access. These portal procedures don't require you to grant permissions to Graph Explorer.
 
 If management actions are unavailable because your role couldn't be verified, confirm it's active and select **Retry role check**. Operations that don't require a license still require management authorization.
 
@@ -78,13 +78,13 @@ The example policy requires application names to start with an allowed departmen
 
 Built-in definition properties and Rego content are read-only. Use the definition's **Assignments** tab to review its assignments and **Versions** tab to review version information.
 
-For the first-run workflow, see [Quickstart: Assign a built-in resource policy](resource-policy-quickstart-portal).
+For the first-run workflow, see [Quickstart: Assign a built-in resource policy](resource-policy-quickstart-portal.md).
 
 ## Create a custom definition
 
 Prepare and test the Rego before creating a custom definition. Creating a definition alone doesn't enable enforcement.
 
-1. Prepare a nonempty `.rego` file that follows the [required policy structure](resource-policy-rego#required-policy-structure). Include the policy name and version in the package declaration, and descriptive information, applicability, and any parameter schema in `__metadata__`.
+1. Prepare a nonempty `.rego` file that follows the [required policy structure](resource-policy-rego.md#required-policy-structure). Include the policy name and version in the package declaration, and descriptive information, applicability, and any parameter schema in `__metadata__`.
 2. In **Tenant governance**, select **Definitions** and the **Custom** tab.
 3. Select **New definition**.
 4. In **Create resource policy definition**, select **Choose file** under **Rego policy file**, and select your `.rego` file.
@@ -94,11 +94,11 @@ Prepare and test the Rego before creating a custom definition. Creating a defini
 
 Upload a complete `.rego` file; there's no inline editor. The policy source supplies the definition's name, description, and version.
 
-For policies that use `fetchAsPolicy()`, configure the privileged-read application before uploading. See [Author resource policies with Rego](resource-policy-rego) and [Test and troubleshoot a resource policy](resource-policy-test-troubleshoot).
+For policies that use `fetchAsPolicy()`, configure the privileged-read application before uploading. See [Author resource policies with Rego](resource-policy-rego.md) and [Test and troubleshoot a resource policy](resource-policy-test-troubleshoot.md).
 
 ## Create or update an assignment
 
-Before changing an assignment, review its settings and follow [safe assignment deployment](resource-policy-safe-deployment).
+Before changing an assignment, review its settings and follow [safe assignment deployment](resource-policy-safe-deployment.md).
 
 | Setting | Review |
 | --- | --- |
@@ -117,7 +117,7 @@ An existing assignment's identifier, policy definition, and version are read-onl
 You can start from the tenant-wide **Assignments** page or from a policy definition.
 
 1. In **Tenant governance**, select **Assignments** &gt; **Create assignment**. Alternatively, open a definition and select **Add assignment** to use that definition.
-2. On **Settings**, enter an **Assignment identifier**, such as `contoso_application_naming`. Use a unique identifier that follows the [assignment naming rules](resource-policy-rego#required-policy-structure).
+2. On **Settings**, enter an **Assignment identifier**, such as `contoso_application_naming`. Use a unique identifier that follows the [assignment naming rules](resource-policy-rego.md#required-policy-structure).
 3. If you started from the tenant-wide page, select **Select definition**, choose the intended policy in **Select policy definition**, and select **Select**.
 4. Confirm the **Version**. If multiple versions are available, choose the one you tested. A single available version can appear as read-only text.
 5. Set **Status** to **On** and **Enforcement** to **Report-only** for an initial deployment.
@@ -133,7 +133,7 @@ Each definition version can have only one live assignment, including an **Off** 
 
 If **Add assignment** can't check version availability, select **Retry checking available policy versions**. After the check succeeds, select **Add assignment** again.
 
-For an example configuration, see [Quickstart: Assign a built-in resource policy](resource-policy-quickstart-portal#1-select-a-built-in-policy-and-assign-it-in-your-tenant).
+For an example configuration, see [Quickstart: Assign a built-in resource policy](resource-policy-quickstart-portal.md#1-select-a-built-in-policy-and-assign-it-in-your-tenant).
 
 ### Edit an existing assignment
 
@@ -152,7 +152,7 @@ Open an assignment from its policy definition to review or change its settings.
 
 If another administrator changes the assignment before you save, select **Refresh latest saved values**. Compare them with your draft on **Review**, select **I reviewed the latest saved values**, and save only if the settings are correct. Resolve any verification errors before resubmitting.
 
-Saved changes aren't necessarily effective on resource requests immediately. Allow for [assignment propagation](resource-policy-evaluation#assignment-propagation) and verify request behavior separately.
+Saved changes aren't necessarily effective on resource requests immediately. Allow for [assignment propagation](resource-policy-evaluation.md#assignment-propagation) and verify request behavior separately.
 
 ### Edit a list parameter
 
@@ -165,7 +165,7 @@ Some policies use lists of values. For example, **Require a department prefix fo
 
 For this example, optional `banned_word_list` and `client_appid_exclusion_list` lists can remain empty. Review each parameter's description before changing its values.
 
-**Apply** doesn't save the assignment to the service. Required lists can't be empty, and each value must match the type declared by the policy. For parameter semantics and defaults, see [Resource policy parameters](resource-policy-parameters).
+**Apply** doesn't save the assignment to the service. Required lists can't be empty, and each value must match the type declared by the policy. For parameter semantics and defaults, see [Resource policy parameters](resource-policy-parameters.md).
 
 ### Turn off an assignment
 
@@ -179,7 +179,7 @@ You can also select **Edit**, set **Status** to **Off** on **Settings**, and com
 
 If the portal reports that turning off succeeded but the saved status couldn't be verified, select **Check assignment status again**. This checks the saved state without repeating the change.
 
-An **Off** assignment still counts as that version's live assignment. To enable it again, use **Edit**, set **Status** to **On**, confirm the enforcement mode and parameters, and save. Allow for [assignment propagation](resource-policy-evaluation#assignment-propagation).
+An **Off** assignment still counts as that version's live assignment. To enable it again, use **Edit**, set **Status** to **On**, confirm the enforcement mode and parameters, and save. Allow for [assignment propagation](resource-policy-evaluation.md#assignment-propagation).
 
 ## Delete an assignment
 
@@ -191,7 +191,7 @@ Delete an assignment when you no longer want it to apply the policy. Removing an
 4. In **Remove assignment?**, confirm **Selected items: 1.**, then select **Delete**.
 5. Confirm the status message: **Delete assignments: 1 succeeded; 0 failed.**
 
-The assignment moves to **Deleted items** and can be restored for 30 days. Allow for [assignment propagation](resource-policy-evaluation#assignment-propagation) before expecting resource requests to reflect the deletion.
+The assignment moves to **Deleted items** and can be restored for 30 days. Allow for [assignment propagation](resource-policy-evaluation.md#assignment-propagation) before expecting resource requests to reflect the deletion.
 
 ## Manage policy versions
 
@@ -214,7 +214,7 @@ If a download fails, retry **Download Rego** for the intended version.
 You can't publish changes to Microsoft-managed built-in definitions.
 
 1. Save a copy of the current Rego and assignment settings.
-2. Revise and test the `.rego` file. Keep the definition's unique name and increase the package version as described in [Publish a new custom policy version](resource-policy-lifecycle#publish-a-new-custom-policy-version).
+2. Revise and test the `.rego` file. Keep the definition's unique name and increase the package version as described in [Publish a new custom policy version](resource-policy-lifecycle.md#publish-a-new-custom-policy-version).
 3. In **Definitions** &gt; **Custom**, open the definition.
 4. On **Properties**, select **Upload new version**.
 5. In **Upload policy version**, select **Choose file** and choose the revised `.rego` file.
@@ -223,7 +223,7 @@ You can't publish changes to Microsoft-managed built-in definitions.
 
 Uploading identical content doesn't publish another version. If publication succeeds but you can't view the saved definition, refresh and check its version and source before uploading again.
 
-Create a separate assignment to test the new version in report-only mode. Keep existing protection in place during rollout. For rollout and rollback steps, see [Update and retire resource policies](resource-policy-lifecycle).
+Create a separate assignment to test the new version in report-only mode. Keep existing protection in place during rollout. For rollout and rollback steps, see [Update and retire resource policies](resource-policy-lifecycle.md).
 
 ## Delete a custom definition
 
@@ -249,7 +249,7 @@ Review the deleted item's settings before restoring it. Restoring an assignment 
 6. Select the deleted assignment's checkbox and select **Restore**.
 7. Return to **Assignments**, open the restored assignment, and confirm its saved settings.
 
-Restore a deleted definition before its assignments. Allow the restored settings to take effect, then verify request behavior and [evaluation audit events](resource-policy-logs). For reserved names and recovery requirements, see [Update and retire resource policies](resource-policy-lifecycle#restore-a-deleted-policy-or-assignment).
+Restore a deleted definition before its assignments. Allow the restored settings to take effect, then verify request behavior and [evaluation audit events](resource-policy-logs.md). For reserved names and recovery requirements, see [Update and retire resource policies](resource-policy-lifecycle.md#restore-a-deleted-policy-or-assignment).
 
 ## Permanently delete deleted items
 
@@ -273,13 +273,13 @@ The **Resource policies** tab in **Tenant governance settings** manages the tena
 
 Prepare the application before saving its ID. This settings page doesn't register an application, create its federated identity credential, or grant Microsoft Graph permissions.
 
-1. Follow [Configure the application](resource-policy-privileged-read-app#configure-the-application) to prepare a customer-owned application, its federated identity credential, and consent for the required read permissions. Record its application (client) ID, not its application object ID or service principal object ID.
+1. Follow [Configure the application](resource-policy-privileged-read-app.md#configure-the-application) to prepare a customer-owned application, its federated identity credential, and consent for the required read permissions. Record its application (client) ID, not its application object ID or service principal object ID.
 2. In **Tenant governance**, under **Settings**, open **Tenant governance settings**.
 3. Select **Resource policies** and find **Privileged reads**.
 4. In **Privileged-read application (client) ID**, enter the application's client ID as a GUID. For a replacement, replace the existing value with the prepared application's client ID.
 5. Select **Save** and wait for **Privileged-read application settings were saved.**
 6. Reopen the **Resource policies** tab and confirm the intended client ID is saved. Resolve any saved-state verification warning before making another change.
-7. [Validate a live privileged read](resource-policy-privileged-read-app#validate-a-live-privileged-read) before relying on policies that use this application.
+7. [Validate a live privileged read](resource-policy-privileged-read-app.md#validate-a-live-privileged-read) before relying on policies that use this application.
 
 For first-time setup, have one administrator configure this tenant-wide setting at a time.
 
@@ -309,6 +309,6 @@ Follow the message for the failed operation rather than repeatedly selecting **S
 
 ## Review evaluation results
 
-Use Graph Explorer for [simulated evaluations in the quickstart](resource-policy-quickstart-portal#2-validate-without-performing-a-write); these actions aren't available in the admin center. For real requests and enforcement tests, follow the [observe-and-enforce tutorial](resource-policy-tutorial-portal).
+Use Graph Explorer for [simulated evaluations in the quickstart](resource-policy-quickstart-portal.md#2-validate-without-performing-a-write); these actions aren't available in the admin center. For real requests and enforcement tests, follow the [observe-and-enforce tutorial](resource-policy-tutorial-portal.md).
 
-To inspect real request outcomes and assess assignment impact, see [Analyze resource policy evaluation audit logs](resource-policy-logs).
+To inspect real request outcomes and assess assignment impact, see [Analyze resource policy evaluation audit logs](resource-policy-logs.md).

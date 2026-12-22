@@ -37,11 +37,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Grant tenant-wide admin consent to an application - Microsoft Entra ID
 
-In this article, you learn how to grant tenant-wide admin consent to an application in Microsoft Entra ID. To understand how to configure individual user consent settings, see [Configure how end-users consent to applications](configure-user-consent).
+In this article, you learn how to grant tenant-wide admin consent to an application in Microsoft Entra ID. To understand how to configure individual user consent settings, see [Configure how end-users consent to applications](configure-user-consent.md).
 
 When you grant tenant-wide admin consent to an application, you give the application access to the permissions requested on behalf of the whole organization. Granting admin consent on behalf of an organization is a sensitive operation, potentially allowing the application's publisher access to significant portions of your organization's data, or the permission to do highly privileged operations. Examples of such operations might be role management, full access to all mailboxes or all sites, and full user impersonation. Therefore you need to carefully review the permissions that the application is requesting before you grant consent.
 
-By default, granting tenant-wide admin consent to an application allows all users to access the application unless otherwise restricted. To restrict which users can sign-in to an application, configure the app to [require user assignment](application-properties#assignment-required) and then [assign users or groups to the application](assign-user-or-group-access-portal).
+By default, granting tenant-wide admin consent to an application allows all users to access the application unless otherwise restricted. To restrict which users can sign-in to an application, configure the app to [require user assignment](application-properties.md#assignment-required) and then [assign users or groups to the application](assign-user-or-group-access-portal.md).
 
 Important
 
@@ -57,20 +57,20 @@ To grant tenant-wide admin consent, you need:
 
     - Privileged Role Administrator, for granting consent for apps requesting any permission, for any API.
     - Cloud Application Administrator, AI Administrator, or Application Administrator, for granting consent for apps requesting any permission for any API, *except* Microsoft Graph app roles (application permissions).
-    - A custom directory role that includes the [permission to grant permissions to applications](../role-based-access-control/custom-consent-permissions), for the permissions required by the application.
+    - A custom directory role that includes the [permission to grant permissions to applications](../role-based-access-control/custom-consent-permissions.md), for the permissions required by the application.
 
 ::: zone pivot="portal"
 
 ## Grant tenant-wide admin consent in Enterprise apps pane
 
-You can grant tenant-wide admin consent through the **Enterprise applications** pane if the application is already provisioned in your tenant. For example, an app could be provisioned in your tenant if at least one user consents to the application. For more information, see [How and why applications are added to Microsoft Entra ID](../../identity-platform/how-applications-are-added).
+You can grant tenant-wide admin consent through the **Enterprise applications** pane if the application is already provisioned in your tenant. For example, an app could be provisioned in your tenant if at least one user consents to the application. For more information, see [How and why applications are added to Microsoft Entra ID](../../identity-platform/how-applications-are-added.md).
 
 To grant tenant-wide admin consent to an app listed in **Enterprise applications** pane:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Enter the name of the existing application in the search box, and then select the application from the search results.
-4. Select **Permissions** under **Security**. ![Screenshot shows how to grant tenant-wide admin consent.](media/grant-tenant-wide-admin-consent/grant-tenant-wide-admin-consent.png)
+4. Select **Permissions** under **Security**. ![Screenshot shows how to grant tenant-wide admin consent.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/grant-tenant-wide-admin-consent/grant-tenant-wide-admin-consent.png)
 5. Carefully review the permissions that the application requires. If you agree with the permissions the application requires, select **Grant admin consent**.
 
 ## Grant admin consent in App registrations pane
@@ -101,7 +101,7 @@ Where:
 
 As always, carefully review the permissions an application requests before granting consent.
 
-For more information on constructing the tenant-wide admin consent URL, see [Admin consent on the Microsoft identity platform](../../identity-platform/v2-admin-consent).
+For more information on constructing the tenant-wide admin consent URL, see [Admin consent on the Microsoft identity platform](../../identity-platform/v2-admin-consent.md).
 
 ::: zone-end
 
@@ -117,7 +117,7 @@ Caution
 
 Be careful! Permissions granted programmatically aren't subject to review or confirmation. They take effect immediately.
 
-1. Connect to Microsoft Graph PowerShell and sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Connect to Microsoft Graph PowerShell and sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 
     ```powershell
     Connect-MgGraph -Scopes "Application.ReadWrite.All", "DelegatedPermissionGrant.ReadWrite.All"
@@ -153,7 +153,7 @@ In this section, you grant application permissions to your enterprise applicatio
 
 In the following example, you grant the Microsoft Graph application (the principal of ID `aaaaaaaa-bbbb-cccc-1111-222222222222`) an app role (application permission) of ID `df021288-bdef-4463-88db-98f22de89214` that's exposed by a resource API of ID `aaaabbbb-0000-cccc-1111-dddd2222eeee`.
 
-1. Connect to Microsoft Graph PowerShell and sign in as at least a [Privileged Role Administrator](../role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Connect to Microsoft Graph PowerShell and sign in as at least a [Privileged Role Administrator](../role-based-access-control/permissions-reference.md#privileged-role-administrator).
 
     ```powershell
     Connect-MgGraph -Scopes "Application.ReadWrite.All", "AppRoleAssignment.ReadWrite.All"
@@ -186,7 +186,7 @@ Use [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) to gr
 
 In this section, you grant delegated permissions to your application. Delegated permissions are permissions your application needs to access an API on behalf of a signed-in user. The permissions are defined by a resource API and granted to your enterprise application, which is the client application. This consent is granted on behalf of all users.
 
-You need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+You need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 
 In the following example, the resource API is Microsoft Graph of object ID `ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0`. The Microsoft Graph API defines the delegated permissions, `User.Read.All` and `Group.Read.All`. The consentType is `AllPrincipals`, indicating that you're consenting on behalf of all users in the tenant. The object ID of the client enterprise application is `ffffffff-eeee-dddd-cccc-bbbbbbbbbbb0`.
 
@@ -224,7 +224,7 @@ In this section, you grant application permissions to your enterprise applicatio
 
 In the following example, you grant the application, Microsoft Graph (the principal of ID `00001111-aaaa-2222-bbbb-3333cccc4444`) an app role (application permission) of ID `df021288-bdef-4463-88db-98f22de89214` that's exposed by a resource enterprise application of ID `11112222-bbbb-3333-cccc-4444dddd5555`.
 
-You need to sign as at least a [Privileged Role Administrator](../role-based-access-control/permissions-reference#privileged-role-administrator).
+You need to sign as at least a [Privileged Role Administrator](../role-based-access-control/permissions-reference.md#privileged-role-administrator).
 
 1. Retrieve the app roles defined by Microsoft graph in your tenant. Identify the app role that you need to grant the client enterprise application. In this example, the app role ID is `df021288-bdef-4463-88db-98f22de89214`
 

@@ -39,16 +39,16 @@ Designing your Microsoft Entra **tenant estate** — the set of tenants your org
 
 This article series describes the following common tenant architecture patterns that Microsoft has observed across real-world deployments.
 
-- [Microsoft Entra tenant estate guidance introduction](tenant-estate-guide)
-- [Primary production tenant](tenant-estate-primary)
-- [Collaborating production tenants](tenant-estate-collaborating)
-- [Nonproduction environments](tenant-estate-nonproduction)
-- [Isolated tenants for business partner access](tenant-estate-business-partner)
-- [Hybrid identity and isolation](tenant-estate-hybrid-identity)
+- [Microsoft Entra tenant estate guidance introduction](tenant-estate-guide.md)
+- [Primary production tenant](tenant-estate-primary.md)
+- [Collaborating production tenants](tenant-estate-collaborating.md)
+- [Nonproduction environments](tenant-estate-nonproduction.md)
+- [Isolated tenants for business partner access](tenant-estate-business-partner.md)
+- [Hybrid identity and isolation](tenant-estate-hybrid-identity.md)
 
 Separate tenants for critical production systems isolate an organization's most sensitive, high-value, or mission-critical applications and resources in a dedicated tenant, apart from the main workforce tenant. This pattern commonly arises when the residual risk of a security incident or operational error in the main tenant is unacceptable for those workloads — even with strong security controls in place — and it contains blast radius, enforces stricter compliance boundaries, and reduces lateral movement.
 
-This pattern builds on the [Primary production tenant](tenant-estate-primary) baseline, which covers the seven architecture evaluation areas in detail. This article describes only the incremental considerations for isolating critical production systems, in the context of those same evaluation areas. For the full series, see [Microsoft Entra tenant estate guidance introduction](tenant-estate-guide).
+This pattern builds on the [Primary production tenant](tenant-estate-primary.md) baseline, which covers the seven architecture evaluation areas in detail. This article describes only the incremental considerations for isolating critical production systems, in the context of those same evaluation areas. For the full series, see [Microsoft Entra tenant estate guidance introduction](tenant-estate-guide.md).
 
 ## Example scenario
 
@@ -60,7 +60,7 @@ Dedicated tenants enforce stricter security controls and governance. This soluti
 
 The following diagram shows an isolated `FabrikamSaas.onmicrosoft.com` tenant for the critical SaaS products that Contoso offers to their customers.
 
-![Example scenario diagram shows an isolated tenant for critical software-as-a-service products to customers.](media/multi-tenant-architecture-guide/separate-tenant-critical-production-architecture.png)
+![Example scenario diagram shows an isolated tenant for critical software-as-a-service products to customers.](https://learn.microsoft.com/en-us/entra/architecture/media/multi-tenant-architecture-guide/separate-tenant-critical-production-architecture.png)
 
 ## Administration
 
@@ -68,7 +68,7 @@ Separate tenant architecture for critical production systems creates a new bound
 
 Tenants that host mission-critical applications and resources implement more restrictive security controls than the main workforce tenant. These restrictions result in higher friction user experiences and more administrative involvement in approval workflows. For example, lock down self-service capabilities, collaboration-optimized defaults replaced with their most restrictive values, and restrictions on IP address ranges and locations from which users can sign in.
 
-Evaluate [multitenant administration patterns](tenant-estate-guide#multitenant-administration-patterns) to determine how administrators access the dedicated tenant. When maximum isolation is the priority, local accounts with separate credentials align with the security posture described in this pattern.
+Evaluate [multitenant administration patterns](tenant-estate-guide.md#multitenant-administration-patterns) to determine how administrators access the dedicated tenant. When maximum isolation is the priority, local accounts with separate credentials align with the security posture described in this pattern.
 
 ## Change control
 
@@ -88,7 +88,7 @@ Separate tenant architecture for critical production systems explicitly restrict
 
 ## Role-based resource assignment
 
-Separate tenant architecture for critical production systems tightly scopes role assignments. You can assign application access through [entitlement management](../id-governance/entitlement-management-overview). Resource owners justify access requests. All assignments can undergo periodic review. The tenant can use [administrative units](../identity/role-based-access-control/administrative-units) and [restricted management administrative units](../identity/role-based-access-control/admin-units-restricted-management) to segment access within the critical workload environment.
+Separate tenant architecture for critical production systems tightly scopes role assignments. You can assign application access through [entitlement management](../id-governance/entitlement-management-overview.md). Resource owners justify access requests. All assignments can undergo periodic review. The tenant can use [administrative units](../identity/role-based-access-control/administrative-units.md) and [restricted management administrative units](../identity/role-based-access-control/admin-units-restricted-management.md) to segment access within the critical workload environment.
 
 ## Risk management
 
@@ -96,7 +96,7 @@ Separate tenant architecture for critical production systems tightly scopes role
 
 Separate tenant architecture for critical production systems provides isolation for extra mitigation when residual risk of a security incident or operational error in the main workforce tenant is unacceptable. When you host critical applications in a separate tenant, you can contain breaches, enforce stricter compliance boundaries, and reduce lateral movement risks. You can configure audit logs, Conditional Access, and device management policies independently from the main workforce tenant.
 
-To realize the benefits of separate tenant architecture for critical production systems, avoid environment dependencies that break isolation. For example, if the main workforce tenant and the dedicated tenant synchronize from the same set of Active Directory forests, incidents in those forests affect both tenants. Read about potential incidents in [Hybrid identity and isolation](tenant-estate-hybrid-identity).
+To realize the benefits of separate tenant architecture for critical production systems, avoid environment dependencies that break isolation. For example, if the main workforce tenant and the dedicated tenant synchronize from the same set of Active Directory forests, incidents in those forests affect both tenants. Read about potential incidents in [Hybrid identity and isolation](tenant-estate-hybrid-identity.md).
 
 ### Regulatory requirements
 
@@ -104,6 +104,6 @@ A separate tenant provides a separate boundary that allows you to create dedicat
 
 ## Other considerations
 
-When you operate critical workload tenants, you have more overhead such as separate security baselines and monitoring. Over time, implement and audit organization-wide policy changes on security or operations across multiple tenants and monitor them for drift with capabilities such as [configuration management](../id-governance/tenant-governance/configuration-management), which is especially valuable for the stricter baselines and audit evidence these tenants require.
+When you operate critical workload tenants, you have more overhead such as separate security baselines and monitoring. Over time, implement and audit organization-wide policy changes on security or operations across multiple tenants and monitor them for drift with capabilities such as [configuration management](../id-governance/tenant-governance/configuration-management.md), which is especially valuable for the stricter baselines and audit evidence these tenants require.
 
 Duplicate licenses across tenants results in higher operational overhead. Workloads that support core business functions, regulated data, or national security interests justify the tradeoff. Document the rationale for isolation and ensure that lifecycle, access, and audit processes align with enterprise risk management.

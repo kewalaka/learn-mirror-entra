@@ -46,9 +46,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - uniFLOW Online tenant.
 
@@ -57,18 +57,18 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - uniFLOW Online supports **SP** initiated SSO.
-- uniFLOW Online supports [Automated user provisioning](uniflow-online-provisioning-tutorial).
+- uniFLOW Online supports [Automated user provisioning](uniflow-online-provisioning-tutorial.md).
 
 ## Add uniFLOW Online from the gallery
 
 To configure the integration of uniFLOW Online into Microsoft Entra ID, you need to add uniFLOW Online from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **uniFLOW Online** in the search box.
 4. Select **uniFLOW Online** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for uniFLOW Online
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with uniFLOW Online, perform the follo
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **uniFLOW Online** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type a URL using one of the following patterns:
@@ -124,7 +124,7 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier and Sign on URL. Contact [uniFLOW Online Client support team](mailto:support@nt-ware.com) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section in the Azure portal or refer to the reply URL displayed in your uniFLOW Online tenant.
 6. uniFLOW Online application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes, whereas **nameidentifier** is mapped with **user.userprincipalname**. uniFLOW Online application expects **nameidentifier** to be mapped with **user.objectid**, so you need to edit the attribute mapping by selecting **Edit** icon and change the attribute mapping.
 
-    ![Screenshot shows the User Attributes pane with the edit icon highlighted.](common/edit-attribute.png)
+    ![Screenshot shows the User Attributes pane with the edit icon highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 7. In addition to above, uniFLOW Online application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -137,30 +137,30 @@ Follow these steps to enable Microsoft Entra SSO.
     The `user.onpremisessamaccountname` attribute contains a value only if your Microsoft Entra users are synced from a local Windows Active Directory.
 8. On the **Set up single sign-on with SAML** page, In the **SAML Signing Certificate** section, select copy button to copy **App Federation Metadata Url** and save it on your computer.
 
-    ![The Certificate download link](common/copy-metadataurl.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure uniFLOW Online SSO
 
 1. In a different web browser window, sign in to uniFLOW Online website as an administrator.
 2. From the left navigation panel, select **Extensions** tab.
 
-    ![Screenshot shows Extension selected from the uniFLOW Online site.](media/uniflow-online-tutorial/extensions.png)
+    ![Screenshot shows Extension selected from the uniFLOW Online site.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/uniflow-online-tutorial/extensions.png)
 3. Select **Identity Providers**.
 
-    ![Screenshot shows Identity Providers selected.](media/uniflow-online-tutorial/identity-providers.png)
+    ![Screenshot shows Identity Providers selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/uniflow-online-tutorial/identity-providers.png)
 4. Select **Configure identity providers**
 
-    ![Screenshot shows box to configure identity providers](media/uniflow-online-tutorial/configure-identity-providers.png)
+    ![Screenshot shows box to configure identity providers](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/uniflow-online-tutorial/configure-identity-providers.png)
 5. Select **Add identity provider**.
 
-    ![Screenshot shows Add identity provider selected.](media/uniflow-online-tutorial/add-identity-providers.png)
+    ![Screenshot shows Add identity provider selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/uniflow-online-tutorial/add-identity-providers.png)
 6. On the **ADD IDENTITY PROVIDER** section, perform the following steps:
 
-    ![Screenshot shows the ADD IDENTITY PROVIDER section where you can enter the values described.](media/uniflow-online-tutorial/display-name.png)
+    ![Screenshot shows the ADD IDENTITY PROVIDER section where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/uniflow-online-tutorial/display-name.png)
 
     a. Enter the Display name Ex: **Microsoft Entra SSO**.
 
@@ -171,7 +171,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     d. Select **Save**.
 7. On the **General** tab, perform the following steps:
 
-    ![Screenshot shows the General tab where you can enter the values described.](media/uniflow-online-tutorial/configuration.png)
+    ![Screenshot shows the General tab where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/uniflow-online-tutorial/configuration.png)
 
     a. Enter the Display name Ex: **Microsoft Entra SSO**.
 

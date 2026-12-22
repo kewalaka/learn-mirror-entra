@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Investigate app risk using Microsoft Security Copilot
 
-[Microsoft Security Copilot](/en-us/security-copilot/microsoft-security-copilot) gets insights from your Microsoft Entra data through many different skills, such as Investigate identity risks with Microsoft Entra ID Protection and Explore Microsoft Entra audit log details. App risk skills allow identity admins and security analysts who manage applications or workload identities in Microsoft Entra to identify and understand risks through natural language prompts. By using prompts like, "*List risky app details for my tenant*", the analyst gets a better picture of the risk from application identities and can discover other application details in Microsoft Entra. Details can include permissions granted (especially high privileged permissions), unused apps in their tenant, and apps from outside their tenant.
+[Microsoft Security Copilot](https://learn.microsoft.com/en-us/security-copilot/microsoft-security-copilot) gets insights from your Microsoft Entra data through many different skills, such as Investigate identity risks with Microsoft Entra ID Protection and Explore Microsoft Entra audit log details. App risk skills allow identity admins and security analysts who manage applications or workload identities in Microsoft Entra to identify and understand risks through natural language prompts. By using prompts like, "*List risky app details for my tenant*", the analyst gets a better picture of the risk from application identities and can discover other application details in Microsoft Entra. Details can include permissions granted (especially high privileged permissions), unused apps in their tenant, and apps from outside their tenant.
 
 Security Copilot then uses prompt context to respond, such as with a list of apps or permissions, then surface links to the Microsoft Entra admin center so that admins can see a full list and take the appropriate remediation actions for their risky apps. IT admins and security operations center (SOC) analysts can use these skills and others to gain the right context to help investigate and remediate identity-based incidents using natural language prompts.
 
@@ -48,21 +48,21 @@ These app risk skills provide data on single tenant, third party SaaS, and multi
 
 ## Prerequisites
 
-- A tenant with Security Copilot enabled. Refer to [Get started with Microsoft Security Copilot](/en-us/copilot/security/get-started-security-copilot#option-2-provision-capacity-in-azure) for more information.
+- A tenant with Security Copilot enabled. Refer to [Get started with Microsoft Security Copilot](https://learn.microsoft.com/en-us/copilot/security/get-started-security-copilot#option-2-provision-capacity-in-azure) for more information.
 
 ## Scenario and investigation
 
-Jason, an IT admin at Woodgrove Bank, is proactively trying to identify and understand any risky apps in their tenant. He starts his assessment and signs in to [Microsoft Security Copilot](https://securitycopilot.microsoft.com/) or the [Microsoft Entra admin center](https://entra.microsoft.com). To view application and service principal details, he signs in as at least a [Security Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#security-reader) and a Microsoft Entra role assignment of [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator), [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator), or similar Microsoft Entra administrator role that has permissions to manage application/workload identities in Microsoft Entra. He can use Microsoft Security Copilot to activate this role if he is blocked due to a lack of permissions to perform certain actions:
+Jason, an IT admin at Woodgrove Bank, is proactively trying to identify and understand any risky apps in their tenant. He starts his assessment and signs in to [Microsoft Security Copilot](https://securitycopilot.microsoft.com/) or the [Microsoft Entra admin center](https://entra.microsoft.com). To view application and service principal details, he signs in as at least a [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader) and a Microsoft Entra role assignment of [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator), [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator), or similar Microsoft Entra administrator role that has permissions to manage application/workload identities in Microsoft Entra. He can use Microsoft Security Copilot to activate this role if he is blocked due to a lack of permissions to perform certain actions:
 
 - *Activate the {required role} so that I can perform {desired task}.*
 
-Identity admins using [Security Copilot as a part of the Microsoft Entra admin center](entra-security-scenarios#microsoft-security-copilot-scenarios-in-microsoft-entra-overview) can choose from a set of app risk starter prompts that appear at the top of the Security Copilot window. Select from suggested prompts that may appear after a response. App risk starter prompts will appear in application-related admin center blades: **Enterprise apps**, **App Registrations**, and **Identity Protection Risky workload identities**.
+Identity admins using [Security Copilot as a part of the Microsoft Entra admin center](entra-security-scenarios.md#microsoft-security-copilot-scenarios-in-microsoft-entra-overview) can choose from a set of app risk starter prompts that appear at the top of the Security Copilot window. Select from suggested prompts that may appear after a response. App risk starter prompts will appear in application-related admin center blades: **Enterprise apps**, **App Registrations**, and **Identity Protection Risky workload identities**.
 
-![Screenshot that shows starter prompts in Security Copilot.](media/copilot-security-entra-investigate-risky-apps/starter-prompts.png)
+![Screenshot that shows starter prompts in Security Copilot.](https://learn.microsoft.com/en-us/entra/security-copilot/media/copilot-security-entra-investigate-risky-apps/starter-prompts.png)
 
 ### Explore Microsoft Entra risky service principals
 
-Jason starts his investigations by asking natural language questions to get a better picture of the risk "hot spots". This uses [ID Protection risky workload identity](../id-protection/concept-workload-identity-risk) data as an initial filter on the scale of apps in their tenant based on our Microsoft detections. These service principals carry an elevated risk of compromise.
+Jason starts his investigations by asking natural language questions to get a better picture of the risk "hot spots". This uses [ID Protection risky workload identity](../id-protection/concept-workload-identity-risk.md) data as an initial filter on the scale of apps in their tenant based on our Microsoft detections. These service principals carry an elevated risk of compromise.
 
 He uses any of the following prompts to get the information he needs:
 
@@ -103,7 +103,7 @@ Jason can also identify high privilege permissions granted on a service principa
 
 Important
 
-This skill currently only looks at [API permissions](../identity-platform/permissions-consent-overview) and [Microsoft Entra administrator roles](../identity/role-based-access-control/permissions-reference). It doesn't currently look at non-directory permissions granted in places like Azure RBAC or other authorization systems. High privileged permissions are limited to a static list of maintained by Microsoft that might evolve over time and it isn't currently viewable or customizable by customers.
+This skill currently only looks at [API permissions](../identity-platform/permissions-consent-overview.md) and [Microsoft Entra administrator roles](../identity/role-based-access-control/permissions-reference.md). It doesn't currently look at non-directory permissions granted in places like Azure RBAC or other authorization systems. High privileged permissions are limited to a static list of maintained by Microsoft that might evolve over time and it isn't currently viewable or customizable by customers.
 
 He uses the following prompts to get the permissions information he needs:
 
@@ -118,7 +118,7 @@ Jason realizes he has another "low hanging fruit" opportunity: to reduce risk by
 1. Removing an unused app addresses many other risks with a single remediation action.
 2. You can often address unused apps aggressively through central action while keeping the risk of outage or business disruption low, since users aren't actually using the apps.
 
-Using the Copilot prompts integrated with the existing [Microsoft Entra recommendation for unused apps](../identity/monitoring-health/recommendation-remove-unused-apps), Jason pulls the relevant data to investigate further or work with his team to improve their tenant security posture. The response includes links to specific apps for easier remediation. The analyst can also ask about a specific app's details directly in Security Copilot.
+Using the Copilot prompts integrated with the existing [Microsoft Entra recommendation for unused apps](../identity/monitoring-health/recommendation-remove-unused-apps.md), Jason pulls the relevant data to investigate further or work with his team to improve their tenant security posture. The response includes links to specific apps for easier remediation. The analyst can also ask about a specific app's details directly in Security Copilot.
 
 Note
 
@@ -133,7 +133,7 @@ He uses the following prompts to get the information he needs:
 
 Jason sees another opportunity to renew an application credentials prior to their expiry date to maintain uninterrupted operations and minimizing the risk of any downtime resulting from outdated credentials. Application and service principal credentials can include certificates and other types of secrets that need to be registered with that application or service principal. These credentials are used to prove the identity of the application or service principal.
 
-Using the Copilot prompts integrated with the existing [Microsoft Entra recommendation for renew expiring app credential](../identity/monitoring-health/recommendation-renew-expiring-application-credential) and [Microsoft Entra recommendation for renew expiring service principal credential](../identity/monitoring-health/recommendation-renew-expiring-service-principal-credential), Jason pulls the relevant data to reduce the outage risk from expiring credentials and update or rotate them as needed. The response includes links to specific apps for easier remediation. The analyst can also ask about a specific app's details directly in Security Copilot.
+Using the Copilot prompts integrated with the existing [Microsoft Entra recommendation for renew expiring app credential](../identity/monitoring-health/recommendation-renew-expiring-application-credential.md) and [Microsoft Entra recommendation for renew expiring service principal credential](../identity/monitoring-health/recommendation-renew-expiring-service-principal-credential.md), Jason pulls the relevant data to reduce the outage risk from expiring credentials and update or rotate them as needed. The response includes links to specific apps for easier remediation. The analyst can also ask about a specific app's details directly in Security Copilot.
 
 Note
 
@@ -161,4 +161,4 @@ He uses the following prompts to get the information he needs:
 
 By using Security Copilot, Jason is able to gather comprehensive risk and basic information about the applications and service principals in their Microsoft Entra tenant. After Jason completes his assessment, he takes action to remediate the risky applications. Security Copilot surfaces links to the Microsoft Entra admin center in responses for administrators to take the appropriate remediation actions.
 
-He reads about [managing access and security for applications](../identity/enterprise-apps/tutorial-manage-access-security), [security workload identities](../id-protection/concept-workload-identity-risk), [protecting against consent phishing](../identity/enterprise-apps/protect-against-consent-phishing), and [response playbooks](/en-us/security/operations/incident-response-playbook-compromised-malicious-app) to determine possible actions to take next.
+He reads about [managing access and security for applications](../identity/enterprise-apps/tutorial-manage-access-security.md), [security workload identities](../id-protection/concept-workload-identity-risk.md), [protecting against consent phishing](../identity/enterprise-apps/protect-against-consent-phishing.md), and [response playbooks](https://learn.microsoft.com/en-us/security/operations/incident-response-playbook-compromised-malicious-app) to determine possible actions to take next.

@@ -35,17 +35,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-A [rules definition](rules-and-display-definitions-model#rulesmodel-type) that uses the [selfIssued attestation](rules-and-display-definitions-model#selfissuedattestation-type) type produces an issuance flow where you're required to manually enter values for the claims in Microsoft Authenticator.
+A [rules definition](rules-and-display-definitions-model.md#rulesmodel-type) that uses the [selfIssued attestation](rules-and-display-definitions-model.md#selfissuedattestation-type) type produces an issuance flow where you're required to manually enter values for the claims in Microsoft Authenticator.
 
 ## Create a custom credential with the selfIssued attestation type
 
 In the **Azure portal**, when you select **Add credential**, you get the option to launch two quickstarts. Select **custom credential**, and then select **Next**.
 
-![Screenshot of the Issue credentials quickstart for creating a custom credential.](media/how-to-use-quickstart/quickstart-startscreen.png)
+![Screenshot of the Issue credentials quickstart for creating a custom credential.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart/quickstart-startscreen.png)
 
 On the **Create a new credential** page, enter the JSON code for the display and the rules definitions. In the **Credential name** box, give the credential a type name. To create the credential, select **Create**.
 
-![Screenshot of the Create a new credential page displaying JSON samples for the display and rules files.](media/how-to-use-quickstart/quickstart-create-new.png)
+![Screenshot of the Create a new credential page displaying JSON samples for the display and rules files.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart/quickstart-create-new.png)
 
 ## Sample JSON display definitions
 
@@ -122,7 +122,7 @@ The JSON attestation definition should contain the **selfIssued** name and the c
 
 During issuance, Authenticator prompts you to enter values for the specified claims. User input isn't validated.
 
-![Screenshot of selfIssued claims input.](media/how-to-use-quickstart-selfissued/selfissued-claims-input.png)
+![Screenshot of selfIssued claims input.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart-selfissued/selfissued-claims-input.png)
 
 ## Configure the samples to issue and verify your custom credential
 
@@ -134,4 +134,4 @@ To configure your sample code to issue and verify your custom credential, you ne
 
 The easiest way to find this information for a custom credential is to go to your credential in the Azure portal. Select **Issue credential**. Then you have access to a text box with a JSON payload for the Request Service API.Replace the placeholder values with your environment's information. The issuer’s DID is the authority value.
 
-![Screenshot of the quickstart custom credential issue.](media/how-to-use-quickstart/quickstart-config-sample-2.png)
+![Screenshot of the quickstart custom credential issue.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart/quickstart-config-sample-2.png)

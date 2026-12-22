@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Google Cloud / G Suite Connector by Microsoft single sign-on (SSO) enabled subscription.
 - A Google Apps subscription or Google Cloud Platform subscription.
@@ -82,12 +82,12 @@ Recent updates from Google now allow the addition of user groups to Third-Party 
 
     A: Yes, the SSO profiles can be selected per User, Organizational Unit, or Group in the Google Workspace.
 
-    ![Screenshot for SSO profile assignment.](media/google-apps-tutorial/profile-assignment.png)
+    ![Screenshot for SSO profile assignment.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/google-apps-tutorial/profile-assignment.png)
 
     Select the SSO profile as "none" for the Google Workspace group. This prevents members of this (Google Workspace group) from being redirected to Microsoft Entra ID for sign-in.
 5. **Q: If a user is signed in through Windows, are they automatically authenticate to Google Cloud / G Suite Connector by Microsoft without getting prompted for a password?**
 
-    A: There are two options for enabling this scenario. First, users could sign into Windows 10 devices via [Microsoft Entra join](../devices/overview). Alternatively, users could sign into Windows devices that are domain-joined to an on-premises Active Directory that has been enabled for single sign-on to Microsoft Entra ID via an [Active Directory Federation Services (AD FS)](../hybrid/connect/plan-connect-user-signin) deployment. Both options require you to perform the steps in the following article to enable single sign-on between Microsoft Entra ID and Google Cloud / G Suite Connector by Microsoft.
+    A: There are two options for enabling this scenario. First, users could sign into Windows 10 devices via [Microsoft Entra join](../devices/overview.md). Alternatively, users could sign into Windows devices that are domain-joined to an on-premises Active Directory that has been enabled for single sign-on to Microsoft Entra ID via an [Active Directory Federation Services (AD FS)](../hybrid/connect/plan-connect-user-signin.md) deployment. Both options require you to perform the steps in the following article to enable single sign-on between Microsoft Entra ID and Google Cloud / G Suite Connector by Microsoft.
 6. **Q: What should I do when I get an "invalid email" error message?**
 
     A: For this setup, the email attribute is required for the users to be able to sign-in. This attribute can't be set manually.
@@ -103,18 +103,18 @@ Recent updates from Google now allow the addition of user groups to Third-Party 
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - Google Cloud / G Suite Connector by Microsoft supports **SP** initiated SSO.
-- Google Cloud / G Suite Connector by Microsoft supports [**Automated** user provisioning](g-suite-provisioning-tutorial).
+- Google Cloud / G Suite Connector by Microsoft supports [**Automated** user provisioning](g-suite-provisioning-tutorial.md).
 
 ## Adding Google Cloud / G Suite Connector by Microsoft from the gallery
 
 To configure the integration of Google Cloud / G Suite Connector by Microsoft into Microsoft Entra ID, you need to add Google Cloud / G Suite Connector by Microsoft from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Google Cloud / G Suite Connector by Microsoft** in the search box.
 4. Select **Google Cloud / G Suite Connector by Microsoft** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra single sign-on for Google Cloud / G Suite Connector by Microsoft
 
@@ -133,12 +133,12 @@ To configure and test Microsoft Entra SSO with Google Cloud / G Suite Connector 
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Google Cloud / G Suite Connector by Microsoft** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you want to configure for the **Gmail** perform the following steps:
 
     a. In the **Identifier** textbox, type a URL using one of the following patterns:
@@ -183,17 +183,17 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier,Reply URL and Sign on URL. Google Cloud / G Suite Connector by Microsoft doesn't provide Entity ID/Identifier value on Single Sign On configuration so when you uncheck the **domain specific issuer** option the Identifier value is `google.com`. If you check the **domain specific issuer** option it's `google.com/a/<yourdomainname.com>`. To check/uncheck the **domain specific issuer** option you need to go to the **Configure Google Cloud / G Suite Connector by Microsoft SSO** section which is explained later in the article. For more information contact [Google Cloud / G Suite Connector by Microsoft Client support team](https://www.google.com/contact/).
 7. Your Google Cloud / G Suite Connector by Microsoft application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows an example for this. The default value of **Unique User Identifier** is **user.userprincipalname** but Google Cloud / G Suite Connector by Microsoft expects this to be mapped with the user's email address. For that you can use **user.mail** attribute from the list or use the appropriate attribute value based on your organization configuration.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 
     Note
 
     Ensure that the SAML Response doesn't include any non-standard ASCII characters in the Surname attribute.
 8. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/certificatebase64.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 9. On the **Set up Google Cloud / G Suite Connector by Microsoft** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Screenshot shows to copy configuration URLs.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration URLs.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
     Note
 
@@ -201,17 +201,17 @@ Follow these steps to enable Microsoft Entra SSO.
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Google Cloud/G Suite Connector by Microsoft SSO
 
 1. Open a new tab in your browser, and sign into the [Google Cloud / G Suite Connector by Microsoft Admin Console](https://admin.google.com/) using your administrator account.
 2. Go to the **Menu -&gt; Security -&gt; Authentication -&gt; SSO with third party IDP**.
 
-    ![G suite security page.](media/google-apps-tutorial/security.png)
+    ![G suite security page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/google-apps-tutorial/security.png)
 3. Perform the following configuration changes in the **Third-party SSO profile for your organization** tab:
 
-    ![Configure SSO.](media/google-apps-tutorial/sso-configuration.png)
+    ![Configure SSO.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/google-apps-tutorial/sso-configuration.png)
 
     a. Turn ON the **SSO profile for your organization**.
 
@@ -231,7 +231,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
 The objective of this section is to [create a user in Google Cloud / G Suite Connector by Microsoft](https://support.google.com/a/answer/33310?hl=en) called B.Simon. After the user has manually been created in Google Cloud / G Suite Connector by Microsoft, the user will now be able to sign in using their Microsoft 365 login credentials.
 
-Google Cloud / G Suite Connector by Microsoft also supports automatic user provisioning. To configure automatic user provisioning, you must first [configure Google Cloud / G Suite Connector by Microsoft for automatic user provisioning](g-suite-provisioning-tutorial).
+Google Cloud / G Suite Connector by Microsoft also supports automatic user provisioning. To configure automatic user provisioning, you must first [configure Google Cloud / G Suite Connector by Microsoft for automatic user provisioning](g-suite-provisioning-tutorial.md).
 
 Note
 

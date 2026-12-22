@@ -46,9 +46,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - SAP Analytics Cloud single sign-on (SSO) enabled subscription.
 
@@ -57,18 +57,18 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - SAP Analytics Cloud supports **SP** initiated SSO.
-- SAP Analytics Cloud supports [Automated user provisioning](sap-analytics-cloud-provisioning-tutorial).
+- SAP Analytics Cloud supports [Automated user provisioning](sap-analytics-cloud-provisioning-tutorial.md).
 
 ## Add SAP Analytics Cloud from the gallery
 
 To configure the integration of SAP Analytics Cloud into Microsoft Entra ID, you need to add SAP Analytics Cloud from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **SAP Analytics Cloud** in the search box.
 4. Select **SAP Analytics Cloud** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for SAP Analytics Cloud
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with SAP Analytics Cloud, perform the 
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **SAP Analytics Cloud** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     a. In the **Identifier (Entity ID)** text box, type a value using one of the following patterns:
@@ -114,42 +114,42 @@ Follow these steps to enable Microsoft Entra SSO.
     The values in these URLs are for demonstration only. Update the values with the actual Identifier and Sign on URL. To get the sign-on URL, contact the [SAP Analytics Cloud Client support team](https://help.sap.com/viewer/product/SAP_BusinessObjects_Cloud/release/). You can get the identifier URL by downloading the SAP Analytics Cloud metadata from the admin console. This is explained later in the article.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. On the **Set up SAP Analytics Cloud** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure SAP Analytics Cloud SSO
 
 1. In a different web browser window, sign in to your SAP Analytics Cloud company site as an administrator.
 2. Select **Menu** &gt; **System** &gt; **Administration**.
 
-    ![Select Menu, then System, and then Administration](media/sapboc-tutorial/configure-1.png)
+    ![Select Menu, then System, and then Administration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapboc-tutorial/configure-1.png)
 3. On the **Security** tab, select the **Edit** (pen) icon.
 
-    ![On the Security tab, select the Edit icon](media/sapboc-tutorial/configure-2.png)
+    ![On the Security tab, select the Edit icon](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapboc-tutorial/configure-2.png)
 4. For **Authentication Method**, select **SAML Single Sign-On (SSO)**.
 
-    ![Select SAML Single Sign-On for the authentication method](media/sapboc-tutorial/configure-3.png)
+    ![Select SAML Single Sign-On for the authentication method](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapboc-tutorial/configure-3.png)
 5. To download the service provider metadata (Step 1), select **Download**. In the metadata file, find and copy the **entityID** value. In the Azure portal, on the **Basic SAML Configuration** dialog, paste the value in the **Identifier** box.
 
-    ![Copy and paste the entityID value](media/sapboc-tutorial/configure-4.png)
+    ![Copy and paste the entityID value](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapboc-tutorial/configure-4.png)
 6. To upload the service provider metadata (Step 2) in the file that you downloaded, under **Upload Identity Provider metadata**, select **Upload**.
 
-    ![Under Upload Identity Provider metadata, select Upload](media/sapboc-tutorial/configure-5.png)
+    ![Under Upload Identity Provider metadata, select Upload](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapboc-tutorial/configure-5.png)
 7. In the **User Attribute** list, select the user attribute (Step 3) that you want to use for your implementation. This user attribute maps to the identity provider. To enter a custom attribute on the user's page, use the **Custom SAML Mapping** option. Or, you can select either **Email** or **USER ID** as the user attribute. In our example, we selected **Email** because we mapped the user identifier claim with the **userprincipalname** attribute in the **User Attributes & Claims** section. This provides a unique user email, which is sent to the SAP Analytics Cloud application in every successful SAML response.
 
-    ![Select User Attribute](media/sapboc-tutorial/configure-6.png)
+    ![Select User Attribute](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapboc-tutorial/configure-6.png)
 8. To verify the account with the identity provider (Step 4), in the **Login Credential (Email)** box, enter the user's email address. Then, select **Verify Account**. The system adds sign-in credentials to the user account.
 
-    ![Enter email, and select Verify Account](media/sapboc-tutorial/configure-7.png)
+    ![Enter email, and select Verify Account](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapboc-tutorial/configure-7.png)
 9. Select the **Save** icon.
 
-    ![Save icon](media/sapboc-tutorial/save.png)
+    ![Save icon](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapboc-tutorial/save.png)
 
 ### Create SAP Analytics Cloud test user
 
@@ -160,10 +160,10 @@ To provision a user account:
 1. Sign in to your SAP Analytics Cloud company site as an administrator.
 2. Select **Menu** &gt; **Security** &gt; **Users**.
 
-    ![Add Employee](media/sapboc-tutorial/user-1.png)
+    ![Add Employee](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapboc-tutorial/user-1.png)
 3. On the **Users** page, to add new user details, select **+**.
 
-    ![Add Users page](media/sapboc-tutorial/user-4.png)
+    ![Add Users page](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapboc-tutorial/user-4.png)
 
     Then, complete the following steps:
 
@@ -174,12 +174,12 @@ To provision a user account:
     5. In the **E-MAIL** box, enter the email address of the user, like `b.simon@contoso.com`.
     6. On the **Select Roles** page, select the appropriate role for the user, and then select **OK**.
 
-        ![Select role](media/sapboc-tutorial/user-3.png)
+        ![Select role](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sapboc-tutorial/user-3.png)
     7. Select the **Save** icon.
 
 Note
 
-SAP Analytics Cloud also supports automatic user provisioning, you can find more details [here](sap-analytics-cloud-provisioning-tutorial) on how to configure automatic user provisioning.
+SAP Analytics Cloud also supports automatic user provisioning, you can find more details [here](sap-analytics-cloud-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 

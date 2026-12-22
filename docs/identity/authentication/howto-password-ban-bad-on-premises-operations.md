@@ -39,15 +39,15 @@ Users often create passwords that use common local words such as a school, sport
 
 To protect your on-premises Active Directory Domain Services (AD DS) environment, you can install and configure Microsoft Entra Password Protection to work with your on-premises DC. This article shows you how to enable Microsoft Entra Password Protection for your on-premises environment.
 
-For more information on how Microsoft Entra Password Protection works in an on-premises environment, see [How to enforce Microsoft Entra Password Protection for Windows Server Active Directory](concept-password-ban-bad-on-premises).
+For more information on how Microsoft Entra Password Protection works in an on-premises environment, see [How to enforce Microsoft Entra Password Protection for Windows Server Active Directory](concept-password-ban-bad-on-premises.md).
 
 ## Before you begin
 
-This article shows you how to enable Microsoft Entra Password Protection for your on-premises environment. Before you complete this article, [install and register the Microsoft Entra Password Protection proxy service and DC agents](howto-password-ban-bad-on-premises-deploy) in your on-premises AD DS environment.
+This article shows you how to enable Microsoft Entra Password Protection for your on-premises environment. Before you complete this article, [install and register the Microsoft Entra Password Protection proxy service and DC agents](howto-password-ban-bad-on-premises-deploy.md) in your on-premises AD DS environment.
 
 ## Enable on-premises password protection
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference#authentication-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference.md#authentication-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt; **Password protection**.
 3. Set the option for **Enable password protection on Windows Server Active Directory** to *Yes*.
 
@@ -55,7 +55,7 @@ This article shows you how to enable Microsoft Entra Password Protection for you
 4. It's recommended to initially set the **Mode** to *Audit*. After you're comfortable with the feature and the impact on users in your organization, you can switch the **Mode** to *Enforced*. For more information, see the following section on modes of operation.
 5. When ready, select **Save**.
 
-    [![Enable on-premises password protection under Authentication Methods in the Microsoft Entra admin center](media/howto-password-ban-bad-on-premises-operations/enable-configure-custom-banned-passwords-cropped.png)](media/howto-password-ban-bad-on-premises-operations/enable-configure-custom-banned-passwords.png#lightbox)
+    [![Enable on-premises password protection under Authentication Methods in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-password-ban-bad-on-premises-operations/enable-configure-custom-banned-passwords-cropped.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-password-ban-bad-on-premises-operations/enable-configure-custom-banned-passwords.png#lightbox)
 
 ## Modes of operation
 

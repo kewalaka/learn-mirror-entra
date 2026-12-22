@@ -42,16 +42,16 @@ This article explains Microsoft Graph errors for agent identity objects. OAuth s
 
 | Failure | Start here |
 | --- | --- |
-| Local browser, WAM, or missing Microsoft Graph sign-in context. | [Management-client sign-in](create-single-instance-agent#set-up-the-management-client). An empty `Get-MgContext` isn't successful authentication. |
-| OAuth response containing `AADSTS` or token acquisition failure. | [Microsoft identity platform error codes](../identity-platform/reference-error-codes). Confirm tenant, client ID, audience, and the scenario's required consent. |
-| Microsoft Graph HTTP error while provisioning or updating objects. | The tables in this article and [Microsoft Graph error responses](/en-us/graph/errors). |
+| Local browser, WAM, or missing Microsoft Graph sign-in context. | [Management-client sign-in](create-single-instance-agent.md#set-up-the-management-client). An empty `Get-MgContext` isn't successful authentication. |
+| OAuth response containing `AADSTS` or token acquisition failure. | [Microsoft identity platform error codes](../identity-platform/reference-error-codes.md). Confirm tenant, client ID, audience, and the scenario's required consent. |
+| Microsoft Graph HTTP error while provisioning or updating objects. | The tables in this article and [Microsoft Graph error responses](https://learn.microsoft.com/en-us/graph/errors). |
 | API returns `401` or `403` after a token is acquired. | Your API's token validation and authorization requirements. A token request succeeding doesn't prove that its audience, scopes, roles, or resource access match the API operation. |
 
-For a failed Graph request, retain the HTTP status, `error.code`, `error.message`, request timestamp, and `request-id` response header. Record which operation and tenant failed, but don't include tokens, secrets, or private keys in support requests. Distinguish the [object and client IDs](key-concepts#record-the-identifiers-for-your-scenario) before retrying. Don't treat every `403` as a propagation delay or grant broader permissions without diagnosing the denial.
+For a failed Graph request, retain the HTTP status, `error.code`, `error.message`, request timestamp, and `request-id` response header. Record which operation and tenant failed, but don't include tokens, secrets, or private keys in support requests. Distinguish the [object and client IDs](key-concepts.md#record-the-identifiers-for-your-scenario) before retrying. Don't treat every `403` as a propagation delay or grant broader permissions without diagnosing the denial.
 
 ## Handling error codes in your application
 
-The [OAuth2.0 spec](https://tools.ietf.org/html/rfc6749#section-5.2) provides guidance on how to handle errors during authentication using the `error` portion of the error response. For more information on handling error code and the possible `error` field values, see the [Microsoft identity platform and OAuth 2.0 error codes documentation](/en-us/entra/identity-platform/reference-error-codes#handling-error-codes-in-your-application).
+The [OAuth2.0 spec](https://tools.ietf.org/html/rfc6749#section-5.2) provides guidance on how to handle errors during authentication using the `error` portion of the error response. For more information on handling error code and the possible `error` field values, see the [Microsoft identity platform and OAuth 2.0 error codes documentation](../identity-platform/reference-error-codes.md#handling-error-codes-in-your-application).
 
 ## Quota and limit errors
 
@@ -90,7 +90,7 @@ These errors occur when a request references a missing blueprint principal, an i
 
 | Error code | Description |
 | --- | --- |
-| `AgentIdentity_AgentBlueprintPrincipalDoesNotExist` | For a fleet, [create the blueprint principal](create-blueprint#create-an-agent-blueprint-principal) and check that its `appId` matches the blueprint. For a single-instance agent, don't create a principal; use the [single-instance provisioning request](create-single-instance-agent#provision-the-agent-identity), which references the blueprint object ID. |
+| `AgentIdentity_AgentBlueprintPrincipalDoesNotExist` | For a fleet, [create the blueprint principal](create-blueprint.md#create-an-agent-blueprint-principal) and check that its `appId` matches the blueprint. For a single-instance agent, don't create a principal; use the [single-instance provisioning request](create-single-instance-agent.md#provision-the-agent-identity), which references the blueprint object ID. |
 | `AgentIdentity_CredentialsNotSupported` | Credentials are not supported for agent identities. All credentials must be added to the agent identity blueprint. |
 | `AgentIdentity_IncompatibleParentType` | The specified Application (AppId) isn't an Agent Blueprint. The *AgentIdentityBlueprintId* must be set to the *AppId* of a valid agent identity blueprint. |
 | `AgentIdentity_NotSupportedOnApiVersion` | Agent identities aren't supported on the API version used in this request. |
@@ -107,4 +107,4 @@ These errors occur when the calling principal isn't allowed to create the reques
 
 ## Get help
 
-If you have a question or can't find what you're looking for, see [Support and help options for developers](/en-us/entra/identity-platform/developer-support-help-options) to learn about other ways you can get help.
+If you have a question or can't find what you're looking for, see [Support and help options for developers](../identity-platform/developer-support-help-options.md) to learn about other ways you can get help.

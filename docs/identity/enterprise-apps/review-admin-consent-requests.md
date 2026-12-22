@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Review and take action on admin consent requests - Microsoft Entra ID
 
-In this article, you learn how to review and take action on admin consent requests. To review and act on consent requests, you must be designated as a reviewer. For more information, check out the [Configure the admin consent workflow](configure-admin-consent-workflow) article. As a reviewer, you can view all admin consent requests but you can only act on those requests that were created after you were designated as a reviewer.
+In this article, you learn how to review and take action on admin consent requests. To review and act on consent requests, you must be designated as a reviewer. For more information, check out the [Configure the admin consent workflow](configure-admin-consent-workflow.md) article. As a reviewer, you can view all admin consent requests but you can only act on those requests that were created after you were designated as a reviewer.
 
 When reviewing admin consent requests, you have several options to choose from:
 
@@ -55,13 +55,13 @@ The "My Pending" tab is where actions can be taken on admin consent requests. Th
 To review and take action on admin consent requests, you need:
 
 - An Azure account. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- An administrator role or a designated reviewer with the appropriate role to [review admin consent requests](grant-admin-consent#prerequisites).
+- An administrator role or a designated reviewer with the appropriate role to [review admin consent requests](grant-admin-consent.md#prerequisites).
 
 ## Review and take action on admin consent requests
 
 To review the admin consent requests and take action:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator) who is a designated reviewer.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) who is a designated reviewer.
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Under **Activity**, select **Admin consent requests**.
 4. Select **My Pending** tab to view and act on the pending requests.
@@ -77,4 +77,4 @@ To review the admin consent requests and take action:
 
 ## Review admin consent requests using Microsoft Graph
 
-To review the admin consent requests programmatically, use the [`appConsentRequest` resource type](/en-us/graph/api/resources/appconsentrequest) and [`userConsentRequest` resource type](/en-us/graph/api/resources/userconsentrequest) and their associated methods in Microsoft Graph. You can't approve or deny consent requests using Microsoft Graph.
+To review the admin consent requests programmatically, use the [`appConsentRequest` resource type](https://learn.microsoft.com/en-us/graph/api/resources/appconsentrequest) and [`userConsentRequest` resource type](https://learn.microsoft.com/en-us/graph/api/resources/userconsentrequest) and their associated methods in Microsoft Graph. You can't approve or deny consent requests using Microsoft Graph.

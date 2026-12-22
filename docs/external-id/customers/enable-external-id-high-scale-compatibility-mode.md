@@ -34,11 +34,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Enable External ID High Scale Compatibility (HSC) mode - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
-Enable High Scale Compatibility (HSC) mode to transition applications from Azure AD B2C to Microsoft Entra External ID with minimal disruption while keeping existing B2C user credentials in place. New customers evaluating Microsoft Entra External ID at scale should refer to [Planning your solution](concept-planning-your-solution).
+Enable High Scale Compatibility (HSC) mode to transition applications from Azure AD B2C to Microsoft Entra External ID with minimal disruption while keeping existing B2C user credentials in place. New customers evaluating Microsoft Entra External ID at scale should refer to [Planning your solution](concept-planning-your-solution.md).
 
-If you're an Azure AD B2C customer and haven't yet reviewed the available options for migration, refer to [Plan your migration from Azure AD B2C to External ID](plan-your-migration-from-b2c-to-external-id).
+If you're an Azure AD B2C customer and haven't yet reviewed the available options for migration, refer to [Plan your migration from Azure AD B2C to External ID](plan-your-migration-from-b2c-to-external-id.md).
 
 In this article, you’ll learn how to:
 
@@ -49,19 +49,19 @@ In this article, you’ll learn how to:
 
 ## Prerequisites
 
-This article assumes you've already chosen the **High Scale Compatibility (HSC) mode migration approach**. If you still need to decide between approaches (standard vs. HSC mode), start with [Plan your migration from Azure AD B2C to External ID](plan-your-migration-from-b2c-to-external-id).
+This article assumes you've already chosen the **High Scale Compatibility (HSC) mode migration approach**. If you still need to decide between approaches (standard vs. HSC mode), start with [Plan your migration from Azure AD B2C to External ID](plan-your-migration-from-b2c-to-external-id.md).
 
 Important
 
-Enabling HSC mode is a significant tenant-level change and can only be reversed by contacting Microsoft support. Before you call the enable API, confirm you've reviewed the [HSC mode limitations](plan-your-migration-from-b2c-to-external-id#hsc-mode-limitations) — including gaps for social identity providers, passkeys, age gating, admin portal experience, and Conditional Access — and validated that your scenarios are supported.
+Enabling HSC mode is a significant tenant-level change and can only be reversed by contacting Microsoft support. Before you call the enable API, confirm you've reviewed the [HSC mode limitations](plan-your-migration-from-b2c-to-external-id.md#hsc-mode-limitations) — including gaps for social identity providers, passkeys, age gating, admin portal experience, and Conditional Access — and validated that your scenarios are supported.
 
 Before you begin, contact your Microsoft account team or raise a support ticket to request allowlisting for HSC mode. This process can take a few days to complete. You can't proceed to Stage 1 until your tenant is allowlisted.
 
-If your Azure AD B2C tenant uses custom attributes, verify that every custom attribute has a nonempty `description` value before enabling HSC mode. The enable API syncs custom attributes to the External ID context and fails if any attribute has a null or empty description. To check and fix attribute descriptions, see [Custom attribute sync fails](troubleshoot-high-scale-compatibility-mode#custom-attribute-sync-fails).
+If your Azure AD B2C tenant uses custom attributes, verify that every custom attribute has a nonempty `description` value before enabling HSC mode. The enable API syncs custom attributes to the External ID context and fails if any attribute has a null or empty description. To check and fix attribute descriptions, see [Custom attribute sync fails](troubleshoot-high-scale-compatibility-mode.md#custom-attribute-sync-fails).
 
 ## Stage 1: Enable HSC mode
 
-Once your tenant is allowlisted for HSC mode, you can turn on HSC mode by calling the following Microsoft Graph API. The calling account needs the [`Policy.ReadWrite.AuthenticationFlows`](/en-us/graph/permissions-reference#policyreadwriteauthenticationflows) permission:
+Once your tenant is allowlisted for HSC mode, you can turn on HSC mode by calling the following Microsoft Graph API. The calling account needs the [`Policy.ReadWrite.AuthenticationFlows`](https://learn.microsoft.com/en-us/graph/permissions-reference#policyreadwriteauthenticationflows) permission:
 
 **POST**: `https://graph.microsoft.com/beta/policies/authenticationFlowsPolicy/externalIdHybridModeConfiguration`**Body**: `{}`
 
@@ -85,7 +85,7 @@ Important
 
 In External ID, the `sub` claim isn't set to the same value as `oid`. If your applications depend on the `sub` claim matching the user's `oid`, request the `profile` scope to retrieve the `oid` claim and use it as the stable user identifier instead.
 
-Before migrating applications, validate how attributes map to token claims used by your applications. You can configure optional claims using [JWT claims customization](/en-us/entra/identity-platform/jwt-claims-customization), or use [custom extensions](/en-us/entra/identity-platform/custom-extension-overview) to add external user data to tokens before they're issued.
+Before migrating applications, validate how attributes map to token claims used by your applications. You can configure optional claims using [JWT claims customization](../../identity-platform/jwt-claims-customization.md), or use [custom extensions](../../identity-platform/custom-extension-overview.md) to add external user data to tokens before they're issued.
 
 If your applications don't depend on specific token claims, continue to Stage 3.
 
@@ -95,7 +95,7 @@ Use the following steps to create and configure an application that uses Externa
 
 ### Register your application
 
-Follow the instructions in [Register an application](/en-us/entra/identity-platform/quickstart-register-app) to register your application.
+Follow the instructions in [Register an application](../../identity-platform/quickstart-register-app.md) to register your application.
 
 When registering an application in your External ID tenant, choose *Accounts in this organizational directory only*. When registering an application in your B2C tenant, choose *Accounts in any organizational directory*.
 
@@ -105,25 +105,25 @@ Existing Azure AD B2C app registrations can't be reused for External ID endpoint
 
 ### (Optional) Native authentication
 
-If you're using native authentication, enable it by following the guidance in [Native authentication](/en-us/entra/identity-platform/concept-native-authentication).
+If you're using native authentication, enable it by following the guidance in [Native authentication](../../identity-platform/concept-native-authentication.md).
 
 ### Configure user flows
 
-Next, create an External ID user flow and associate it with your application. You can use the Microsoft Graph API to do this. For more information, see [Create authentication event flows](/en-us/graph/api/identitycontainer-post-authenticationeventsflows?view=graph-rest-beta&amp;tabs=http&amp;preserve-view=true).
+Next, create an External ID user flow and associate it with your application. You can use the Microsoft Graph API to do this. For more information, see [Create authentication event flows](https://learn.microsoft.com/en-us/graph/api/identitycontainer-post-authenticationeventsflows?view=graph-rest-beta&tabs=http&preserve-view=true).
 
 ### (Optional) Configure a custom URL domain and Azure Front Door
 
-External ID supports custom authentication domains (for example, `login.contoso.com`) to maintain branding and consistency. [Custom URL domains](/en-us/entra/external-id/customers/concept-custom-url-domain) are implemented using a reverse proxy such as Azure Front Door, which routes traffic from the custom domain to the underlying External ID endpoints.
+External ID supports custom authentication domains (for example, `login.contoso.com`) to maintain branding and consistency. [Custom URL domains](concept-custom-url-domain.md) are implemented using a reverse proxy such as Azure Front Door, which routes traffic from the custom domain to the underlying External ID endpoints.
 
 Important
 
 When using Azure Front Door, routing rules must be clearly defined to ensure authentication traffic is sent to the correct identity platform. Azure Front Door routes requests based on hostnames and paths, and each custom domain is associated with a specific backend origin.
 
-If an application needs to support authentication traffic for both Azure AD B2C and Microsoft Entra External ID at the same time, sharing the same custom authentication domain isn't recommended. Because [Azure Front Door routing methods](/en-us/azure/frontdoor/routing-methods) can route a custom domain to only one origin at a time, this scenario typically requires a separate custom domain for External ID endpoints (for example, `login.contoso.com` for B2C and `login-ext.contoso.com` for External ID) to avoid routing conflicts and unintended traffic mixing.
+If an application needs to support authentication traffic for both Azure AD B2C and Microsoft Entra External ID at the same time, sharing the same custom authentication domain isn't recommended. Because [Azure Front Door routing methods](https://learn.microsoft.com/en-us/azure/frontdoor/routing-methods) can route a custom domain to only one origin at a time, this scenario typically requires a separate custom domain for External ID endpoints (for example, `login.contoso.com` for B2C and `login-ext.contoso.com` for External ID) to avoid routing conflicts and unintended traffic mixing.
 
 ### (Optional) Add custom authentication extensions
 
-Some applications require lightweight logic during authentication, such as attribute validation or token enrichment. Custom authentication extensions let you invoke an external REST API at specific points in the authentication flow without building full custom policies. For more information, see [Custom authentication extensions](/en-us/entra/external-id/customers/concept-custom-extensions) and [Custom extensions overview](/en-us/entra/identity-platform/custom-extension-overview).
+Some applications require lightweight logic during authentication, such as attribute validation or token enrichment. Custom authentication extensions let you invoke an external REST API at specific points in the authentication flow without building full custom policies. For more information, see [Custom authentication extensions](concept-custom-extensions.md) and [Custom extensions overview](../../identity-platform/custom-extension-overview.md).
 
 ## Stage 4: Validate end-to-end scenarios
 

@@ -52,9 +52,9 @@ Microsoft Entra Connect Health now provides the *Risky IP report*, which detects
 
 Note
 
-To use this report, you must ensure that AD FS auditing is enabled. For more information, see [Enable auditing for AD FS](how-to-connect-health-adfs#enable-auditing-for-ad-fs).
+To use this report, you must ensure that AD FS auditing is enabled. For more information, see [Enable auditing for AD FS](how-to-connect-health-adfs.md#enable-auditing-for-ad-fs).
 
-To access this preview release, you need [Security Reader](../../role-based-access-control/permissions-reference#security-reader) permissions. 
+To access this preview release, you need [Security Reader](../../role-based-access-control/permissions-reference.md#security-reader) permissions. 
 
 ## What's in the report?
 
@@ -81,9 +81,9 @@ Open [Microsoft Entra Connect Health](https://aka.ms/aadconnecthealth), select *
 
 Important
 
-The Risky IP report is being deprecated. The page provides a link to the newer [Risky IP report workbook](how-to-connect-health-adfs-risky-ip-workbook), which supports customizable queries and expanded visualizations.
+The Risky IP report is being deprecated. The page provides a link to the newer [Risky IP report workbook](how-to-connect-health-adfs-risky-ip-workbook.md), which supports customizable queries and expanded visualizations.
 
-[![Screenshot of the Connect Health bad IP addresses report with callouts for the workbook migration notice, report actions, and results table.](media/how-to-connect-health-adfs-risky-ip/connect-health-bad-internet-protocol-addresses.png)](media/how-to-connect-health-adfs-risky-ip/connect-health-bad-internet-protocol-addresses.png#lightbox)
+[![Screenshot of the Connect Health bad IP addresses report with callouts for the workbook migration notice, report actions, and results table.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adfs-risky-ip/connect-health-bad-internet-protocol-addresses.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-adfs-risky-ip/connect-health-bad-internet-protocol-addresses.png#lightbox)
 
 ## Load balancer IP addresses in the list
 
@@ -142,9 +142,9 @@ You should add the identified malicious IP address to the firewall or block it i
 **Why can't I see any items in this report?**
 
 - Failed sign-in activities aren't exceeding the threshold settings.
-- Ensure that no “Health service isn't up to date” alert is active in your AD FS server list. Read more about [how to troubleshoot this alert](how-to-connect-health-data-freshness).
+- Ensure that no “Health service isn't up to date” alert is active in your AD FS server list. Read more about [how to troubleshoot this alert](how-to-connect-health-data-freshness.md).
 - Audits aren't enabled in AD FS farms.
 
 **Why can't I access the report?**
 
-You need to have [Security Reader](../../role-based-access-control/permissions-reference#security-reader) permissions.
+You need to have [Security Reader](../../role-based-access-control/permissions-reference.md#security-reader) permissions.

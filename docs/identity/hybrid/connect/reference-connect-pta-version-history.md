@@ -38,8 +38,8 @@ The agents installed on-premises that enable Pass-through Authentication are upd
 
 Here are related topics:
 
-- [User sign-in with Microsoft Entra pass-through authentication](how-to-connect-pta)
-- [Microsoft Entra pass-through authentication agent installation](how-to-connect-pta-quick-start)
+- [User sign-in with Microsoft Entra pass-through authentication](how-to-connect-pta.md)
+- [Microsoft Entra pass-through authentication agent installation](how-to-connect-pta-quick-start.md)
 
 ## 1.5.2482.0
 

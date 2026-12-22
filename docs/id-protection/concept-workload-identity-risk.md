@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra ID Protection can detect, investigate, and remediate workload identities to protect applications and service principals in addition to user identities.
 
-A [workload identity](../workload-id/workload-identities-overview) is an identity that allows an application access to resources, sometimes in the context of a user. These workload identities differ from traditional user accounts as they:
+A [workload identity](../workload-id/workload-identities-overview.md) is an identity that allows an application access to resources, sometimes in the context of a user. These workload identities differ from traditional user accounts as they:
 
 - Can’t perform multifactor authentication.
 - Often have no formal lifecycle process.
@@ -58,15 +58,15 @@ To make use of workload identity risk reports, including **Risky workload identi
 
 - One of the following administrator roles assigned
 
-    - [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator)
-    - [Security Operator](../identity/role-based-access-control/permissions-reference#security-operator)
-    - [Security Reader](../identity/role-based-access-control/permissions-reference#security-reader)
-- Users assigned the [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) role can create policies that use risk as a condition.
+    - [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator)
+    - [Security Operator](../identity/role-based-access-control/permissions-reference.md#security-operator)
+    - [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader)
+- Users assigned the [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) role can create policies that use risk as a condition.
 - To take action on risky workload identities we recommend setting up risk-based Conditional Access policies, which requires [Workload Identities Premium](https://www.microsoft.com/security/business/identity-access/microsoft-entra-workload-identities#office-StandaloneSKU-k3hubfz) licensing: You can view, start a trial, and acquire licenses on the [Workload Identities](https://portal.azure.com/#view/Microsoft_Azure_ManagedServiceIdentity/WorkloadIdentitiesBlade).
 
 Note
 
-With [Microsoft Security Copilot](/en-us/copilot/security/microsoft-security-copilot), you can use natural language prompts to get insights on risky workload identities. Learn more about how to [Assess application risks using Microsoft Security Copilot in Microsoft Entra](/en-us/entra/fundamentals/copilot-security-entra-investigate-risky-apps).
+With [Microsoft Security Copilot](https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot), you can use natural language prompts to get insights on risky workload identities. Learn more about how to [Assess application risks using Microsoft Security Copilot in Microsoft Entra](https://learn.microsoft.com/en-us/entra/fundamentals/copilot-security-entra-investigate-risky-apps).
 
 ## Workload identity risk detections
 
@@ -78,7 +78,7 @@ We detect risk on workload identities across sign-in behavior and offline indica
 | Suspicious Sign-ins | Offline | This risk detection indicates sign-in properties or patterns that are unusual for this service principal. The detection learns the baselines sign-in behavior for workload identities in your tenant. This detection takes between 2 and 60 days, and fires if one or more of the following unfamiliar properties appear during a later sign-in: IP address / ASN, target resource, user agent, hosting/non-hosting IP change, IP country, credential type. Because of the programmatic nature of workload identity sign-ins, we provide a timestamp for the suspicious activity instead of flagging a specific sign-in event. Sign-ins that are initiated after an authorized configuration change might trigger this detection. | suspiciousSignins |
 | Admin confirmed service principal compromised | Offline | This detection indicates an admin selected 'Confirm compromised' in the Risky Workload Identities UI or using riskyServicePrincipals API. To see which admin confirmed this account compromised, check the account’s risk history (via UI or API). | adminConfirmedServicePrincipalCompromised |
 | Leaked Credentials | Offline | This risk detection indicates that the account's valid credentials leaked. This leak can occur when someone checks in the credentials in public code artifact on GitHub, or when the credentials are leaked through a data breach. When the Microsoft leaked credentials service acquires credentials from GitHub, the dark web, paste sites, or other sources, they're checked against current valid credentials in Microsoft Entra ID to find valid matches. | leakedCredentials |
-| Malicious application | Offline | This detection combines alerts from ID Protection and Microsoft Defender for Cloud Apps to indicate when Microsoft disables an application for violating our terms of service. We recommend [conducting an investigation](https://go.microsoft.com/fwlink/?linkid=2208429) of the application. Note: These applications show `DisabledDueToViolationOfServicesAgreement` on the `disabledByMicrosoftStatus` property on the related [application](/en-us/graph/api/resources/application) and [service principal](/en-us/graph/api/resources/serviceprincipal) resource types in Microsoft Graph. To prevent them from being instantiated in your organization again in the future, you can't delete these objects. | maliciousApplication |
+| Malicious application | Offline | This detection combines alerts from ID Protection and Microsoft Defender for Cloud Apps to indicate when Microsoft disables an application for violating our terms of service. We recommend [conducting an investigation](https://go.microsoft.com/fwlink/?linkid=2208429) of the application. Note: These applications show `DisabledDueToViolationOfServicesAgreement` on the `disabledByMicrosoftStatus` property on the related [application](https://learn.microsoft.com/en-us/graph/api/resources/application) and [service principal](https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal) resource types in Microsoft Graph. To prevent them from being instantiated in your organization again in the future, you can't delete these objects. | maliciousApplication |
 | Suspicious application | Offline | This detection indicates that ID Protection or Microsoft Defender for Cloud Apps identified an application that might be violating our terms of service but hasn't disabled it. We recommend [conducting an investigation](https://go.microsoft.com/fwlink/?linkid=2208429) of the application. | suspiciousApplication |
 | Anomalous service principal activity | Offline | This risk detection baselines normal administrative service principal behavior in Microsoft Entra ID, and spots anomalous patterns of behavior like suspicious changes to the directory. The detection is triggered against the administrative service principal making the change or the object that was changed. | anomalousServicePrincipalActivity |
 | Suspicious API Traffic | Offline | This risk detection is reported when abnormal GraphAPI traffic or directory enumeration of a service principal is observed. The Suspicious API Traffic detection might indicate abnormal reconnaissance or data exfiltration by a service principal. | suspiciousAPITraffic |
@@ -87,27 +87,27 @@ We detect risk on workload identities across sign-in behavior and offline indica
 
 Organizations can find workload identities flagged for risk in one of two locations:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../identity/role-based-access-control/permissions-reference#security-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader).
 2. Browse to **ID Protection** &gt; **Risky workload identities**.
 
-[![Screenshot showing risks detected against workload identities in the report.](media/concept-workload-identity-risk/workload-identity-detections-in-risk-detections-report.png)](media/concept-workload-identity-risk/workload-identity-detections-in-risk-detections-report.png#lightbox)
+[![Screenshot showing risks detected against workload identities in the report.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-workload-identity-risk/workload-identity-detections-in-risk-detections-report.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-workload-identity-risk/workload-identity-detections-in-risk-detections-report.png#lightbox)
 
 ### Microsoft Graph APIs
 
-You can also query risky workload identities [using the Microsoft Graph API](/en-us/graph/use-the-api). There are two new collections in the [ID Protection APIs](/en-us/graph/api/resources/identityprotection-overview).
+You can also query risky workload identities [using the Microsoft Graph API](https://learn.microsoft.com/en-us/graph/use-the-api). There are two new collections in the [ID Protection APIs](https://learn.microsoft.com/en-us/graph/api/resources/identityprotection-overview).
 
 - `riskyServicePrincipals`
 - `servicePrincipalRiskDetections`
 
 ### Export risk data
 
-Organizations can export data by configuring [diagnostic settings in Microsoft Entra ID](howto-export-risk-data) to send risk data to a Log Analytics workspace, archive it to a storage account, stream it to an event hub, or send it to a SIEM solution.
+Organizations can export data by configuring [diagnostic settings in Microsoft Entra ID](howto-export-risk-data.md) to send risk data to a Log Analytics workspace, archive it to a storage account, stream it to an event hub, or send it to a SIEM solution.
 
 ## Enforce access controls with risk-based Conditional Access
 
-Using [Conditional Access for workload identities](../identity/conditional-access/workload-identity), you can block access for specific accounts you choose when ID Protection marks them "at risk." Policy can be applied to single-tenant service principals registered in your tenant. Non-Microsoft SaaS, multi-tenanted apps, and managed identities are out of scope.
+Using [Conditional Access for workload identities](../identity/conditional-access/workload-identity.md), you can block access for specific accounts you choose when ID Protection marks them "at risk." Policy can be applied to single-tenant service principals registered in your tenant. Non-Microsoft SaaS, multi-tenanted apps, and managed identities are out of scope.
 
-For improved security and resilience of your workload identities, Continuous Access Evaluation (CAE) for workload identities is a powerful tool that offers instant enforcement of your Conditional Access policies and any detected risk signals. CAE-enabled non-Microsoft workload identities accessing CAE-capable first party resources are equipped with 24 hour Long Lived Tokens (LLTs) that are subject to continuous security checks. For more information on configuring workload identity clients for CAE and current feature scope, see [CAE for workload identities documentation](../identity/conditional-access/concept-continuous-access-evaluation-workload).
+For improved security and resilience of your workload identities, Continuous Access Evaluation (CAE) for workload identities is a powerful tool that offers instant enforcement of your Conditional Access policies and any detected risk signals. CAE-enabled non-Microsoft workload identities accessing CAE-capable first party resources are equipped with 24 hour Long Lived Tokens (LLTs) that are subject to continuous security checks. For more information on configuring workload identity clients for CAE and current feature scope, see [CAE for workload identities documentation](../identity/conditional-access/concept-continuous-access-evaluation-workload.md).
 
 ## Investigate risky workload identities
 
@@ -120,11 +120,11 @@ Some of the key questions to answer during your investigation include:
 - Were there suspicious configuration changes to accounts?
 - Did the account acquire unauthorized application roles?
 
-The [Microsoft Entra security operations guide for Applications](../architecture/security-operations-applications) provides detailed guidance on investigation areas.
+The [Microsoft Entra security operations guide for Applications](../architecture/security-operations-applications.md) provides detailed guidance on investigation areas.
 
 Once you determine if the workload identity was compromised, you should dismiss the account’s risk or confirm the account as compromised in the Risky workload identities report. You can also select "Disable service principal" if you want to block the account from further sign-ins.
 
-[![Confirm workload identity compromise or dismiss the risk.](media/concept-workload-identity-risk/confirm-compromise-or-dismiss-risk.png)](media/concept-workload-identity-risk/confirm-compromise-or-dismiss-risk.png#lightbox)
+[![Confirm workload identity compromise or dismiss the risk.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-workload-identity-risk/confirm-compromise-or-dismiss-risk.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-workload-identity-risk/confirm-compromise-or-dismiss-risk.png#lightbox)
 
 ## Remediate risky workload identities
 

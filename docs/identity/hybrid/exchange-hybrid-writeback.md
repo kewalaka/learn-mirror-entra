@@ -38,12 +38,12 @@ A hybrid deployment offers organizations the ability to extend the feature-rich 
 
 To accomplish this scenario and allow your on-premises users to take full advantage of Exchange online, attributes from the cloud, must be written back to your on-premises users. Both cloud sync or connect sync can write back the attributes.
 
-[![Conceptual image of exchange hybrid scenario.](cloud-sync/media/exchange-hybrid/exchange-hybrid.png)](cloud-sync/media/exchange-hybrid/exchange-hybrid.png#lightbox)
+[![Conceptual image of exchange hybrid scenario.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/exchange-hybrid/exchange-hybrid.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/exchange-hybrid/exchange-hybrid.png#lightbox)
 
 ## Cloud sync
 
-You can enable this scenario using cloud sync by ensuring you're using the latest provisioning agent and following the documentation. For more information, see [Exchange hybrid writeback with cloud sync](cloud-sync/exchange-hybrid)
+You can enable this scenario using cloud sync by ensuring you're using the latest provisioning agent and following the documentation. For more information, see [Exchange hybrid writeback with cloud sync](cloud-sync/exchange-hybrid.md)
 
 ## Connect sync
 
-You can enable the connect sync scenario through the installer. By selecting custom install, you can choose Exchange hybrid writeback. For more information, see [custom install for connect sync](connect/how-to-connect-install-custom)
+You can enable the connect sync scenario through the installer. By selecting custom install, you can choose Exchange hybrid writeback. For more information, see [custom install for connect sync](connect/how-to-connect-install-custom.md)

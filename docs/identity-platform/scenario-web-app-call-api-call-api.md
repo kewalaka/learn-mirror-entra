@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Call a web API from a web app - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 Now that you have a token, you can call a protected web API. You usually call a downstream API from the controller or pages of your web app.
 
@@ -50,7 +50,7 @@ When you use *Microsoft.Identity.Web*, you have three usage options for calling 
 
 #### Option 1: Call Microsoft Graph with the SDK
 
-In this scenario, you call Microsoft Graph by adding the **Microsoft.Identity.Web.GraphServiceClient** NuGet package and including `.AddMicrosoftGraph()` in *Startup.cs* as specified in [Code configuration](scenario-web-app-call-api-app-configuration#option-1-call-microsoft-graph). You can then directly inject the `GraphServiceClient` into your controller or page constructor to use it in the actions. The following example Razor page displays the photo of the signed-in user.
+In this scenario, you call Microsoft Graph by adding the **Microsoft.Identity.Web.GraphServiceClient** NuGet package and including `.AddMicrosoftGraph()` in *Startup.cs* as specified in [Code configuration](scenario-web-app-call-api-app-configuration.md#option-1-call-microsoft-graph). You can then directly inject the `GraphServiceClient` into your controller or page constructor to use it in the actions. The following example Razor page displays the photo of the signed-in user.
 
 ```csharp
 [Authorize]
@@ -88,7 +88,7 @@ For a full sample, see [ASP.NET Core web app that calls Microsoft Graph](https:/
 
 #### Option 2: Call a downstream web API with the helper class
 
-You want to call a web API other than Microsoft Graph. In that case, you add `AddDownstreamApi` in *Startup.cs* as specified in [Code configuration](scenario-web-app-call-api-app-configuration#option-2-call-a-downstream-web-api-other-than-microsoft-graph), and you can directly inject an `IDownstreamApi` service in your controller or page constructor and use it in the actions:
+You want to call a web API other than Microsoft Graph. In that case, you add `AddDownstreamApi` in *Startup.cs* as specified in [Code configuration](scenario-web-app-call-api-app-configuration.md#option-2-call-a-downstream-web-api-other-than-microsoft-graph), and you can directly inject an `IDownstreamApi` service in your controller or page constructor and use it in the actions:
 
 ```csharp
 [Authorize]
@@ -138,7 +138,7 @@ For a full sample, see [ASP.NET Core web app that calls an API](https://github.c
 
 #### Option 3: Call a downstream web API without the helper class
 
-You've decided to acquire a token manually using the `IAuthorizationHeaderProvider` service, and you now need to use the token. In that case, the following code continues the example code shown in [A web app that calls web APIs: Acquire a token for the app](scenario-web-app-call-api-acquire-token). The code is called in the actions of the web app controllers.
+You've decided to acquire a token manually using the `IAuthorizationHeaderProvider` service, and you now need to use the token. In that case, the following code continues the example code shown in [A web app that calls web APIs: Acquire a token for the app](scenario-web-app-call-api-acquire-token.md). The code is called in the actions of the web app controllers.
 
 After you've acquired the token, use it as a bearer token to call the downstream API, in this case Microsoft Graph.
 
@@ -182,7 +182,7 @@ When you use *Microsoft.Identity.Web*, you have three usage options for calling 
 
 #### Option 1: Call Microsoft Graph with the SDK from OWIN app
 
-You want to call Microsoft Graph. In this scenario, you've added `AddMicrosoftGraph` in *Startup.cs* as specified in [Code configuration](scenario-web-app-call-api-app-configuration#option-1-call-microsoft-graph), and you can get the `GraphServiceClient` in your controller or page constructor for use in the actions by using the `GetGraphServiceClient()` extension method on the controller. The following example displays the photo of the signed-in user.
+You want to call Microsoft Graph. In this scenario, you've added `AddMicrosoftGraph` in *Startup.cs* as specified in [Code configuration](scenario-web-app-call-api-app-configuration.md#option-1-call-microsoft-graph), and you can get the `GraphServiceClient` in your controller or page constructor for use in the actions by using the `GetGraphServiceClient()` extension method on the controller. The following example displays the photo of the signed-in user.
 
 ```csharp
 [Authorize]
@@ -215,7 +215,7 @@ For a full sample, see [ASP.NET OWIN Web app that calls Microsoft Graph](https:/
 
 #### Option 2: Call a downstream web API with the helper class from OWIN app
 
-You want to call a web API other than Microsoft Graph. In that case, you've added `AddDownstreamApi` in *Startup.cs* as specified in [Code configuration](scenario-web-app-call-api-app-configuration#option-2-call-a-downstream-web-api-other-than-microsoft-graph), and you can get `IDownstreamApi` service in your controller by calling the `GetDownstreamApi` extension method on the controller:
+You want to call a web API other than Microsoft Graph. In that case, you've added `AddDownstreamApi` in *Startup.cs* as specified in [Code configuration](scenario-web-app-call-api-app-configuration.md#option-2-call-a-downstream-web-api-other-than-microsoft-graph), and you can get `IDownstreamApi` service in your controller by calling the `GetDownstreamApi` extension method on the controller:
 
 ```csharp
 [Authorize]
@@ -256,7 +256,7 @@ The `CallApiForUserAsync` also has strongly typed generic overrides that enable 
 
 #### Option 3: Call a downstream web API without the helper class from OWIN app
 
-You've decided to acquire an authorization header using the `IAuthorizationHeaderProvider` service, and you now need to use it in your HttpClient or HttpRequest. In that case, the following code continues the example code shown in [A web app that calls web APIs: Acquire a token for the app](scenario-web-app-call-api-acquire-token). The code is called in the actions of the web app controllers.
+You've decided to acquire an authorization header using the `IAuthorizationHeaderProvider` service, and you now need to use it in your HttpClient or HttpRequest. In that case, the following code continues the example code shown in [A web app that calls web APIs: Acquire a token for the app](scenario-web-app-call-api-acquire-token.md). The code is called in the actions of the web app controllers.
 
 ```csharp
 public async Task<IActionResult> Profile()

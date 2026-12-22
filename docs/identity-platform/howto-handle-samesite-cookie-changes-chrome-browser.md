@@ -66,7 +66,7 @@ The following table presents the pull requests that worked around the SameSite c
 
 For details on how to handle SameSite cookies in ASP.NET and ASP.NET Core, see also:
 
-- [Work with SameSite cookies in ASP.NET Core](/en-us/aspnet/core/security/samesite) .
+- [Work with SameSite cookies in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/security/samesite) .
 - [ASP.NET Blog on SameSite issue](https://devblogs.microsoft.com/aspnet/upcoming-samesite-cookie-changes-in-asp-net-and-asp-net-core/)
 
 # [Python](#tab/python)

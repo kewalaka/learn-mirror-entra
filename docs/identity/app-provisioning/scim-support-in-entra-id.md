@@ -44,7 +44,7 @@ This article provides an overview of SCIM support in Microsoft Entra ID and help
 
 ## SCIM in Microsoft Entra ID at a glance
 
-[![Diagram showing SCIM support scenarios in Microsoft Entra ID](media/scim-support-in-entra-id/scim-support-in-entra.png)](media/scim-support-in-entra-id/scim-support-in-entra.png#lightbox)
+[![Diagram showing SCIM support scenarios in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/scim-support-in-entra-id/scim-support-in-entra.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/scim-support-in-entra-id/scim-support-in-entra.png#lightbox)
 
 | Scenario | Role played by Microsoft Entra | Typical use case |
 | --- | --- | --- |
@@ -69,9 +69,9 @@ This capability is commonly used by IT administrators to automate access lifecyc
 
 ### Where to learn more
 
-- [Develop a SCIM endpoint for user provisioning](use-scim-to-provision-users-and-groups)
-- [App specific provisioning tutorials](/en-us/entra/identity/saas-apps/tutorial-list)
-- [Known SCIM 2.0 compliance issues](application-provisioning-config-problem-scim-compatibility)
+- [Develop a SCIM endpoint for user provisioning](use-scim-to-provision-users-and-groups.md)
+- [App specific provisioning tutorials](../saas-apps/tutorial-list.md)
+- [Known SCIM 2.0 compliance issues](application-provisioning-config-problem-scim-compatibility.md)
 
 ## Microsoft Entra as a SCIM service provider (SCIM APIs)
 
@@ -98,9 +98,9 @@ This capability is designed for **standards‑based identity lifecycle automatio
 
 ### Where to learn more
 
-- [Configure Microsoft Entra SCIM 2.0 APIs](enable-scim-api)
-- [Microsoft Entra ID SCIM API endpoints](entra-id-scim-api-reference)
-- [Microsoft Entra ID SCIM API schema](entra-id-scim-api-schema-documentation)
+- [Configure Microsoft Entra SCIM 2.0 APIs](enable-scim-api.md)
+- [Microsoft Entra ID SCIM API endpoints](entra-id-scim-api-reference.md)
+- [Microsoft Entra ID SCIM API schema](entra-id-scim-api-schema-documentation.md)
 
 ## Microsoft Graph vs. SCIM: when to use which
 

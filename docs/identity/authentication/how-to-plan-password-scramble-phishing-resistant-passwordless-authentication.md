@@ -43,11 +43,11 @@ This article provides guidance about how to scramble passwords for both hybrid u
 
 ## Prerequisites
 
-- Microsoft Entra Connect sync [version 2.4.18.0 or later](../hybrid/connect/how-to-connect-password-hash-synchronization#password-hash-synchronization-and-smart-card-authentication)
+- Microsoft Entra Connect sync [version 2.4.18.0 or later](../hybrid/connect/how-to-connect-password-hash-synchronization.md#password-hash-synchronization-and-smart-card-authentication)
 
 ## Scramble passwords for hybrid user accounts synced from on-premises AD DS
 
-Organizations with users synced from on-premises AD DS to Microsoft Entra ID should scramble user passwords in the on-premises environment, as on-premises is the source of authority for synced user accounts and their passwords. If your organization uses [cloud authentication](../hybrid/connect/choose-ad-authn) and syncs password hashes to Microsoft Entra ID, then these scrambled passwords are also synced to the cloud. The sync process ensures that users aren't aware of their passwords in either on-premises or the cloud, preventing their use and driving users towards using more secure phishing-resistant passwordless credentials.
+Organizations with users synced from on-premises AD DS to Microsoft Entra ID should scramble user passwords in the on-premises environment, as on-premises is the source of authority for synced user accounts and their passwords. If your organization uses [cloud authentication](../hybrid/connect/choose-ad-authn.md) and syncs password hashes to Microsoft Entra ID, then these scrambled passwords are also synced to the cloud. The sync process ensures that users aren't aware of their passwords in either on-premises or the cloud, preventing their use and driving users towards using more secure phishing-resistant passwordless credentials.
 
 ## Scramble on-premises user passwords with a scripted random value
 
@@ -139,6 +139,6 @@ Execute the script only from a secure and trusted environment, and ensure that t
 
 If your organization no longer needs passwords whatsoever, because all applications and scenarios are compatible with passwordless credentials, then you may no longer need to provide users with self-service password recovery options. Consider disabling tools that let users override the scrambled passwords and gain access to their password again.
 
-- Disable self-service password reset (SSPR) tools, including [Microsoft Entra self-service password reset](tutorial-enable-sspr-writeback#clean-up-resources).
-- Disable password writeback from [Microsoft Entra to on-premises Active Directory](tutorial-enable-sspr-writeback#clean-up-resources).
-- Set your Microsoft Entra password policy to have [no expiry](concept-sspr-policy).
+- Disable self-service password reset (SSPR) tools, including [Microsoft Entra self-service password reset](tutorial-enable-sspr-writeback.md#clean-up-resources).
+- Disable password writeback from [Microsoft Entra to on-premises Active Directory](tutorial-enable-sspr-writeback.md#clean-up-resources).
+- Set your Microsoft Entra password policy to have [no expiry](concept-sspr-policy.md).

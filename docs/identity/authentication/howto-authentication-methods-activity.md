@@ -40,7 +40,7 @@ The new authentication methods activity dashboard enables admins to monitor auth
 
 Note
 
-For information about viewing or deleting personal data, see [Azure Data Subject Requests for the GDPR](/en-us/microsoft-365/compliance/gdpr-dsr-azure). For more information about GDPR, see the [GDPR section of the Microsoft Trust Center](https://www.microsoft.com/trust-center/privacy/gdpr-overview) and the [GDPR section of the Service Trust portal](https://servicetrust.microsoft.com/ViewPage/GDPRGetStarted).
+For information about viewing or deleting personal data, see [Azure Data Subject Requests for the GDPR](https://learn.microsoft.com/en-us/microsoft-365/compliance/gdpr-dsr-azure). For more information about GDPR, see the [GDPR section of the Microsoft Trust Center](https://www.microsoft.com/trust-center/privacy/gdpr-overview) and the [GDPR section of the Service Trust portal](https://servicetrust.microsoft.com/ViewPage/GDPRGetStarted).
 
 ## Permissions and licenses
 
@@ -66,11 +66,11 @@ A Microsoft Entra ID P1 or P2 license is required to access Usage and insights. 
 
 To access authentication method Usage and insights:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt; **Activity**.
 3. There are two tabs in the report: **Registration** and **Usage**.
 
-    ![Authentication Methods Activity overview](media/how-to-authentication-methods-usage-insights/registration-usage-tabs.png)
+    ![Authentication Methods Activity overview](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-usage-insights/registration-usage-tabs.png)
 
 ## Registration details
 
@@ -90,37 +90,37 @@ Click any of the following options to pre-filter a list of user registration det
     - Registered for enough methods to satisfy their organization's policy for self-service password reset
     - Enabled to reset their password
 
-    ![Screenshot of users who can register](media/how-to-authentication-methods-usage-insights/users-capable.png)
+    ![Screenshot of users who can register](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-usage-insights/users-capable.png)
 
 **Users registered by authentication method** shows how many users are registered for each authentication method. Click an authentication method to see who is registered for that method.
 
-![Screenshot of Users Registered](media/how-to-authentication-methods-usage-insights/users-registered.png)
+![Screenshot of Users Registered](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-usage-insights/users-registered.png)
 
 **Recent registration by authentication method** shows how many registrations succeeded and failed, sorted by authentication method. Click an authentication method to see recent registration events for that method.
 
-![Screenshot of Recently Registered](media/how-to-authentication-methods-usage-insights/recently-registered.png)
+![Screenshot of Recently Registered](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-usage-insights/recently-registered.png)
 
 ## Usage details
 
 The **Usage** report shows which authentication methods are used to sign-in and reset passwords.
 
-![Screenshot of Usage page](media/how-to-authentication-methods-usage-insights/usage-page.png)
+![Screenshot of Usage page](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-usage-insights/usage-page.png)
 
 **Sign-ins by authentication requirement** shows the number of successful user interactive sign-ins that were required for single-factor versus multifactor authentication in Microsoft Entra ID. Sign-ins where MFA was enforced by a third-party MFA provider are not included.
 
-![Screenshot of sign ins by authentication requirement](media/how-to-authentication-methods-usage-insights/sign-ins-protected.png)
+![Screenshot of sign ins by authentication requirement](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-usage-insights/sign-ins-protected.png)
 
 **Sign-ins by authentication method** shows the number of user interactive sign-ins (success and failure) by authentication method used. It doesn't include sign-ins where the authentication requirement was satisfied by a claim in the token.
 
-![Screenshot of sign ins by method](media/how-to-authentication-methods-usage-insights/sign-ins-by-method.png)
+![Screenshot of sign ins by method](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-usage-insights/sign-ins-by-method.png)
 
 **Number of password resets and account unlocks** shows the number of successful password changes and password resets (self-service and by admin) over time.
 
-![Screenshot of resets and unlocks](media/how-to-authentication-methods-usage-insights/password-changes.png)
+![Screenshot of resets and unlocks](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-usage-insights/password-changes.png)
 
 **Password resets by authentication method** shows the number of successful and failed authentications during the password reset flow by authentication method.
 
-![Screenshot of Resets by method](media/how-to-authentication-methods-usage-insights/resets-by-method.png)
+![Screenshot of Resets by method](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-usage-insights/resets-by-method.png)
 
 ## User registration details
 
@@ -128,7 +128,7 @@ Using the controls at the top of the list, you can search for a user and filter 
 
 Note
 
-User accounts that were recently deleted, also known as [soft-deleted users](../../fundamentals/users-restore), are not listed in user registration details. Same for disabled users.
+User accounts that were recently deleted, also known as [soft-deleted users](../../fundamentals/users-restore.md), are not listed in user registration details. Same for disabled users.
 
 The registration details report shows the following information for each user:
 
@@ -142,7 +142,7 @@ The registration details report shows the following information for each user:
 - Methods registered (Alternate Mobile Phone, Certificate-based authentication, Email, FIDO2 security key, Hardware OATH token, Microsoft Authenticator app, Microsoft Passwordless phone sign-in, Mobile phone, Office phone, Security questions, Software OATH token, Temporary Access Pass, Windows Hello for Business)
 - Last Updated Time (The date and time when the report most recently updated. This value is not related the user's authentication method registration.)
 
-    ![Screenshot of user registration details](media/how-to-authentication-methods-usage-insights/registration-details.png)
+    ![Screenshot of user registration details](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-usage-insights/registration-details.png)
 
 ## Registration and reset events
 
@@ -156,24 +156,24 @@ The registration details report shows the following information for each user:
 - Status (Success, Failure)
 - Reason for failure (explanation)
 
-    ![Screenshot of registration and reset events](media/how-to-authentication-methods-usage-insights/registration-and-reset-logs.png)
+    ![Screenshot of registration and reset events](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-methods-usage-insights/registration-and-reset-logs.png)
 
 ## Identity verification reporting
 
-To view a user's identity verification status and history, use at least the [Security Reader](../role-based-access-control/permissions-reference#security-reader) role.
+To view a user's identity verification status and history, use at least the [Security Reader](../role-based-access-control/permissions-reference.md#security-reader) role.
 
 Identity verification reporting provides account-level status and history and passkey-level provenance. These records answer different questions from the registration and usage totals in this dashboard.
 
-- Review [identity verification status and history](concept-authentication-methods-manage#identity-verification-status-and-history) on the user's separate **Identity verification** page for account-level context.
-- Review **Credential assurance** and [passkey credential provenance](concept-authentication-passkeys-fido2#credential-provenance) by selecting a passkey on the user's **Authentication methods** page and opening its details. See [Credential assurance classification](concept-authentication-passkeys-fido2#credential-assurance-classification-preview) for **Low**, **Medium**, and **High**. During preview, classification and provenance are available only for passkeys.
-- Use [audit logs](../monitoring-health/concept-audit-logs) to investigate changes to verification or provenance. Use sign-in records to review the policy evaluation and result of an access attempt separately.
+- Review [identity verification status and history](concept-authentication-methods-manage.md#identity-verification-status-and-history) on the user's separate **Identity verification** page for account-level context.
+- Review **Credential assurance** and [passkey credential provenance](concept-authentication-passkeys-fido2.md#credential-provenance) by selecting a passkey on the user's **Authentication methods** page and opening its details. See [Credential assurance classification](concept-authentication-passkeys-fido2.md#credential-assurance-classification-preview) for **Low**, **Medium**, and **High**. During preview, classification and provenance are available only for passkeys.
+- Use [audit logs](../monitoring-health/concept-audit-logs.md) to investigate changes to verification or provenance. Use sign-in records to review the policy evaluation and result of an access attempt separately.
 
-Enable tenant-wide collection before viewing status and history. See [Identity verification collection prerequisites](concept-authentication-verified-id#prerequisites). For the reporting entitlement, see [Identity verification licensing](../../fundamentals/licensing#identity-verification); the dashboard licensing above doesn't establish eligibility for identity verification reporting.
+Enable tenant-wide collection before viewing status and history. See [Identity verification collection prerequisites](concept-authentication-verified-id.md#prerequisites). For the reporting entitlement, see [Identity verification licensing](../../fundamentals/licensing.md#identity-verification); the dashboard licensing above doesn't establish eligibility for identity verification reporting.
 
-For possible events and scenario markers, see [Verified ID audit activities](../monitoring-health/reference-audit-activities#verified-id). Identity verification audit events are separate from the dashboard's registration and usage totals. Don't apply the dashboard's reporting latency to audit logs.
+For possible events and scenario markers, see [Verified ID audit activities](../monitoring-health/reference-audit-activities.md#verified-id). Identity verification audit events are separate from the dashboard's registration and usage totals. Don't apply the dashboard's reporting latency to audit logs.
 
 ## Limitations
 
 - The data in the report is not updated in real-time and may reflect a latency of up to 36 hours. It's possible for the reporting of a few users to fall out of that time range in rare cases. In that case, recheck the report after 24 hours.
 - The **PhoneAppNotification** or **PhoneAppOTP** methods that a user might have configured are not displayed in the dashboard on **Microsoft Entra authentication methods - Policies**.
-- Bulk operations in the Microsoft Entra admin portal could time out and fail on very large tenants. This limitation is a known issue due to scaling limitations. For more information, see [Bulk operations](/en-us/entra/fundamentals/bulk-operations-service-limitations?WT.mc_id=Portal-Microsoft_AAD_IAM).
+- Bulk operations in the Microsoft Entra admin portal could time out and fail on very large tenants. This limitation is a known issue due to scaling limitations. For more information, see [Bulk operations](https://learn.microsoft.com/en-us/entra/fundamentals/bulk-operations-service-limitations?WT.mc_id=Portal-Microsoft_AAD_IAM).

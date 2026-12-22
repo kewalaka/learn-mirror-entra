@@ -49,10 +49,10 @@ To complete this tutorial, you need the following resources and privileges:
 
 - A working Microsoft Entra tenant with at least a Microsoft Entra ID P1 or trial license enabled.
     - If needed, [create one for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- An account with at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) role.
+- An account with at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) role.
 - A non-administrator user with a password you know, such as *testuser*. You test a password change event using this account in this tutorial.
-    - If you need to create a user, see [Quickstart: Add new users to Microsoft Entra ID](../../fundamentals/how-to-create-delete-users).
-    - To test the password change operation using a banned password, the Microsoft Entra tenant must be [configured for self-service password reset](tutorial-enable-sspr).
+    - If you need to create a user, see [Quickstart: Add new users to Microsoft Entra ID](../../fundamentals/how-to-create-delete-users.md).
+    - To test the password change operation using a banned password, the Microsoft Entra tenant must be [configured for self-service password reset](tutorial-enable-sspr.md).
 
 ## What are banned password lists?
 
@@ -72,7 +72,7 @@ When a user attempts to reset a password to something that's on the global or cu
 - *Unfortunately, your password contains a word, phrase, or pattern that makes your password easily guessable. Please try again with a different password.*
 - *Unfortunately, you can't use that password because it contains words or characters that have been blocked by your administrator. Please try again with a different password.*
 
-The custom banned password list is limited to a maximum of 1000 terms. It's not designed for blocking large lists of passwords. To maximize the benefits of the custom banned password list, review the [custom banned password list concepts](concept-password-ban-bad#custom-banned-password-list) and [password evaluation algorithm overview](concept-password-ban-bad#how-are-passwords-evaluated).
+The custom banned password list is limited to a maximum of 1000 terms. It's not designed for blocking large lists of passwords. To maximize the benefits of the custom banned password list, review the [custom banned password list concepts](concept-password-ban-bad.md#custom-banned-password-list) and [password evaluation algorithm overview](concept-password-ban-bad.md#how-are-passwords-evaluated).
 
 ## Configure custom banned passwords
 
@@ -80,7 +80,7 @@ Let's enable the custom banned password list and add some entries. You can add a
 
 To enable the custom banned password list and add entries to it, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods**, then **Password protection**.
 3. Set the option for **Enforce custom list** to *Yes*.
 4. Add strings to the **Custom banned password list**, one string per line. The following considerations and limitations apply to the custom banned password list:
@@ -92,13 +92,13 @@ To enable the custom banned password list and add entries to it, complete the fo
 
     Specify your own custom passwords to ban, as shown in the following example
 
-    [![Modify the custom banned password list under Authentication methods](media/tutorial-configure-custom-password-protection/enable-configure-custom-banned-passwords-cropped.png)](media/tutorial-configure-custom-password-protection/enable-configure-custom-banned-passwords.png#lightbox)
+    [![Modify the custom banned password list under Authentication methods](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-configure-custom-password-protection/enable-configure-custom-banned-passwords-cropped.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-configure-custom-password-protection/enable-configure-custom-banned-passwords.png#lightbox)
 5. Leave the option for **Enable password protection on Windows Server Active Directory** to *No*.
 6. To enable the custom banned passwords and your entries, select **Save**.
 
 It may take several hours for updates to the custom banned password list to be applied.
 
-For a hybrid environment, you can also [deploy Microsoft Entra password protection to an on-premises environment](howto-password-ban-bad-on-premises-deploy). The same global and custom banned password lists are used for both cloud and on-premises password change requests.
+For a hybrid environment, you can also [deploy Microsoft Entra password protection to an on-premises environment](howto-password-ban-bad-on-premises-deploy.md). The same global and custom banned password lists are used for both cloud and on-premises password change requests.
 
 ## Test custom banned password list
 
@@ -106,23 +106,23 @@ To see the custom banned password list in action, try to change the password to 
 
 Note
 
-Before a user can reset their password in the web-based portal, the Microsoft Entra tenant must be [configured for self-service password reset](tutorial-enable-sspr). If needed, the user can then [register for SSPR at https://aka.ms/ssprsetup](https://aka.ms/ssprsetup).
+Before a user can reset their password in the web-based portal, the Microsoft Entra tenant must be [configured for self-service password reset](tutorial-enable-sspr.md). If needed, the user can then [register for SSPR at https://aka.ms/ssprsetup](https://aka.ms/ssprsetup).
 
 1. Go to the **My Apps** page at https://myapps.microsoft.com.
 2. In the top-right corner, select your name, then choose **Profile** from the drop-down menu.
 
-    ![Select profile](media/tutorial-configure-custom-password-protection/myapps-profile.png)
+    ![Select profile](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-configure-custom-password-protection/myapps-profile.png)
 3. On the **Profile** page, select **Change password**.
 4. On the **Change password** page, enter the existing (old) password. Enter and confirm a new password that's on the custom banned password list you defined in the previous section, then select **Submit**.
 5. An error message is returned that tells you the password has been blocked by the administrator, as shown in the following example:
 
-    ![Error message displayed when you try to use a password that's part of the custom banned password list](media/tutorial-configure-custom-password-protection/password-change-error.png)
+    ![Error message displayed when you try to use a password that's part of the custom banned password list](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-configure-custom-password-protection/password-change-error.png)
 
 ## Clean up resources
 
 If you no longer want to use the custom banned password list you have configured as part of this tutorial, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods**, then **Password protection**.
 3. Set the option for **Enforce custom list** to *No*.
 4. To update the custom banned password configuration, select **Save**.

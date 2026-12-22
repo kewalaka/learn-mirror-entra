@@ -44,7 +44,7 @@ You can configure alerts based on the App sign-in health workbook. This workbook
 
 Note
 
-See all available workbooks and the prerequisites for using them in [How to use Azure Monitor workbooks for reports](../identity/monitoring-health/howto-use-workbooks).
+See all available workbooks and the prerequisites for using them in [How to use Azure Monitor workbooks for reports](../identity/monitoring-health/howto-use-workbooks.md).
 
 During an affecting event, two things might happen:
 
@@ -54,9 +54,9 @@ During an affecting event, two things might happen:
 ## Prerequisites
 
 - A Microsoft Entra tenant.
-- A user assigned at least the [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) role.
-- A Log Analytics workspace in your Azure subscription to send logs to Azure Monitor logs. Learn how to [create a Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace).
-- Microsoft Entra logs integrated with Azure Monitor logs. Learn how to [Integrate Microsoft Entra sign-in logs with Azure Monitor Stream](../identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs).
+- A user assigned at least the [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) role.
+- A Log Analytics workspace in your Azure subscription to send logs to Azure Monitor logs. Learn how to [create a Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace).
+- Microsoft Entra logs integrated with Azure Monitor logs. Learn how to [Integrate Microsoft Entra sign-in logs with Azure Monitor Stream](../identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md).
 
 ## Configure the App sign-in health workbook
 
@@ -66,7 +66,7 @@ Workbooks appear under **Usage**, **Conditional Access**, and **Troubleshoot**. 
 
 You can use the App sign-in health workbook to visualize what is happening with your sign-ins. As shown in the following screenshot, the workbook presents two graphs.
 
-![Screenshot showing sign in health graphs.](media/monitor-sign-in-health-for-resilience/sign-in-health-graphs.png)
+![Screenshot showing sign in health graphs.](https://learn.microsoft.com/en-us/entra/architecture/media/monitor-sign-in-health-for-resilience/sign-in-health-graphs.png)
 
 In the preceding screenshot, there are two graphs:
 
@@ -82,47 +82,47 @@ Use the following instructions to create email alerts based on the queries refle
 - The successful usage drops by 90% from the same hour two days ago, as shown in the preceding hourly usage graph example.
 - The failure rate increases by 90% from the same hour two days ago, as shown in the preceding hourly failure rate graph example.
 
-To configure the underlying query and set alerts, complete the following steps using the sample query as the basis for your configuration. The query structure description appears at the end of this section. Learn how to create, view, and manage log alerts using Azure Monitor in [Manage log alerts](/en-us/azure/azure-monitor/alerts/alerts-create-new-alert-rule).
+To configure the underlying query and set alerts, complete the following steps using the sample query as the basis for your configuration. The query structure description appears at the end of this section. Learn how to create, view, and manage log alerts using Azure Monitor in [Manage log alerts](https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-create-new-alert-rule).
 
 1. In the workbook, select **Edit** as shown in the following screenshot. Select the **query icon** in the upper right corner of the graph.
 
-    ![Screenshot showing edit workbook.](media/monitor-sign-in-health-for-resilience/edit-workbook.png)
+    ![Screenshot showing edit workbook.](https://learn.microsoft.com/en-us/entra/architecture/media/monitor-sign-in-health-for-resilience/edit-workbook.png)
 2. View the query log as shown in the following screenshot.
 
-    ![Screenshot showing the query log.](media/monitor-sign-in-health-for-resilience/query-log.png)
+    ![Screenshot showing the query log.](https://learn.microsoft.com/en-us/entra/architecture/media/monitor-sign-in-health-for-resilience/query-log.png)
 3. Copy one of the following sample scripts for a new Kusto query.
 
     - Kusto query for increase in failure rate
     - Kusto query for drop in usage
 4. Paste the query in the window. Select **Run**. Look for the **Completed** message and the query results as shown in the following screenshot.
 
-    ![Screenshot showing the run query results.](media/monitor-sign-in-health-for-resilience/run-query.png)
+    ![Screenshot showing the run query results.](https://learn.microsoft.com/en-us/entra/architecture/media/monitor-sign-in-health-for-resilience/run-query.png)
 5. Highlight the query. Select **+ New alert rule**.
 
-    ![Screenshot showing the new alert rule screen.](media/monitor-sign-in-health-for-resilience/new-alert-rule.png)
+    ![Screenshot showing the new alert rule screen.](https://learn.microsoft.com/en-us/entra/architecture/media/monitor-sign-in-health-for-resilience/new-alert-rule.png)
 6. Configure alert conditions. As shown in the following example screenshot, in the **Condition** section, under **Measurement**, select **Table rows** for **Measure**. Select **Count** for **Aggregation type**. Select **2 days** for **Aggregation granularity**.
 
-    ![Screenshot showing configure alerts screen.](media/monitor-sign-in-health-for-resilience/configure-alerts.png)
+    ![Screenshot showing configure alerts screen.](https://learn.microsoft.com/en-us/entra/architecture/media/monitor-sign-in-health-for-resilience/configure-alerts.png)
 
     - **Table rows.** You can use the number of rows returned to work with events such as Windows event logs, Syslog, and application exceptions.
     - **Aggregation type.** Data points applied with Count.
     - **Aggregation granularity.** This value defines the period that works with **Frequency of evaluation**.
 7. In **Alert Logic**, configure the parameters as shown in the example screenshot.
 
-    ![Screenshot showing alert logic screen.](media/monitor-sign-in-health-for-resilience/alert-logic.png)
+    ![Screenshot showing alert logic screen.](https://learn.microsoft.com/en-us/entra/architecture/media/monitor-sign-in-health-for-resilience/alert-logic.png)
 
     - **Threshold value:** 0. This value alerts on any results.
     - **Frequency of evaluation:** 1 hour. This value sets the evaluation period to once per hour for the previous hour.
 8. In the **Actions** section, configure settings as shown in the example screenshot.
 
-    ![Screenshot showing the Create an alert rule screen.](media/monitor-sign-in-health-for-resilience/create-alert-rule.png)
+    ![Screenshot showing the Create an alert rule screen.](https://learn.microsoft.com/en-us/entra/architecture/media/monitor-sign-in-health-for-resilience/create-alert-rule.png)
 
     - Select **Select action group** and add the group for which you want alert notifications.
     - Under **Customize actions**, select **Email alerts**.
     - Add a **subject line**.
 9. In the **Details** section, configure settings as shown in the example screenshot.
 
-    ![Screenshot showing the Details section.](media/monitor-sign-in-health-for-resilience/details-section.png)
+    ![Screenshot showing the Details section.](https://learn.microsoft.com/en-us/entra/architecture/media/monitor-sign-in-health-for-resilience/details-section.png)
 
     - Add a **Subscription** name and a description.
     - Select the **Resource group** to which you want to add the alert.
@@ -130,10 +130,10 @@ To configure the underlying query and set alerts, complete the following steps u
     - Select **Enable upon creation** if you want it to immediately go live. Otherwise, select **Mute actions**.
 10. In the **Review + create** section, configure settings as shown in the example screenshot.
 
-    ![Screenshot showing the Review + create section.](media/monitor-sign-in-health-for-resilience/review-create.png)
+    ![Screenshot showing the Review + create section.](https://learn.microsoft.com/en-us/entra/architecture/media/monitor-sign-in-health-for-resilience/review-create.png)
 11. Select **Save**. Enter a name for the query. For **Save as**, select **Query**. For **Category**, select **Alert**. Again, select **Save**.
 
-    ![Screenshot showing the save query button.](media/monitor-sign-in-health-for-resilience/save-query.png)
+    ![Screenshot showing the save query button.](https://learn.microsoft.com/en-us/entra/architecture/media/monitor-sign-in-health-for-resilience/save-query.png)
 
 ### Refine your queries and alerts
 

@@ -47,16 +47,16 @@ The registration campaign can target one authentication method at a time.
 
 Important
 
-If passkeys are automatically enabled and your registration campaign changes to **Microsoft managed**, these changes are part of the retirement of Microsoft-provided SMS and voice authentication. Users enabled for SMS or voice are automatically enabled for passkeys and targeted for passkey registration. You can temporarily opt out of this automatic passkey enablement and registration campaign rollout. For instructions and the limits of the opt-out, see [Temporarily opt out of automatic passkey enablement](concept-sms-voice-retirement#temporarily-opt-out-of-the-automatic-passkey-enablement). The temporary opt-out doesn't exempt users from enforcement on their applicable retirement date.
+If passkeys are automatically enabled and your registration campaign changes to **Microsoft managed**, these changes are part of the retirement of Microsoft-provided SMS and voice authentication. Users enabled for SMS or voice are automatically enabled for passkeys and targeted for passkey registration. You can temporarily opt out of this automatic passkey enablement and registration campaign rollout. For instructions and the limits of the opt-out, see [Temporarily opt out of automatic passkey enablement](concept-sms-voice-retirement.md#temporarily-opt-out-of-the-automatic-passkey-enablement). The temporary opt-out doesn't exempt users from enforcement on their applicable retirement date.
 
 ## Prerequisites
 
 You can choose from two registration campaigns:
 
-- **Authenticator campaign**: Target users who don't already have Authenticator push notifications set up on their account. Enable users for Authenticator in the authentication methods policy. **Authentication mode** must be set to **Any** or **Push**. If the mode is set to **Passwordless**, users aren't eligible for the nudge. For more information, see [Enable passwordless sign-in with Authenticator](howto-authentication-passwordless-phone). Users targeted by the registration campaign must also be in scope for this authentication method.
-- **Passkey campaign**: Enable the passkey (FIDO2) authentication method in the authentication methods policy. Also enable **Allow self-service setup** in the passkey (FIDO2) method configuration. For more information, see [Enable passkeys](how-to-authentication-passkeys-fido2). Users targeted by the registration campaign must also be in scope for this authentication method.
+- **Authenticator campaign**: Target users who don't already have Authenticator push notifications set up on their account. Enable users for Authenticator in the authentication methods policy. **Authentication mode** must be set to **Any** or **Push**. If the mode is set to **Passwordless**, users aren't eligible for the nudge. For more information, see [Enable passwordless sign-in with Authenticator](howto-authentication-passwordless-phone.md). Users targeted by the registration campaign must also be in scope for this authentication method.
+- **Passkey campaign**: Enable the passkey (FIDO2) authentication method in the authentication methods policy. Also enable **Allow self-service setup** in the passkey (FIDO2) method configuration. For more information, see [Enable passkeys](how-to-authentication-passkeys-fido2.md). Users targeted by the registration campaign must also be in scope for this authentication method.
 
-Optionally, determine the number of users who registered each authentication method before you configure the registration campaign. See [Authentication methods activity report](howto-authentication-methods-activity#registration-details).
+Optionally, determine the number of users who registered each authentication method before you configure the registration campaign. See [Authentication methods activity report](howto-authentication-methods-activity.md#registration-details).
 
 ## How a registration campaign works
 
@@ -172,11 +172,11 @@ When you're targeted for an Authenticator registration campaign, you experience 
 
     Other security features, such as passwordless sign-in, self-service password reset, or security defaults, might also prompt you to set up an authentication method.
 
-    ![Screenshot that shows the registration campaign prompt asking the user to set up Authenticator.](media/how-to-mfa-registration-campaign/user-prompt.png)
+    ![Screenshot that shows the registration campaign prompt asking the user to set up Authenticator.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-registration-campaign/user-prompt.png)
 3. Select **Next** and step through Authenticator setup.
 4. If you don't want to set up Authenticator, select **Skip for now** to snooze the prompt for the number of days configured by your administrator. Users with free and trial subscriptions can snooze the prompt up to three times.
 
-    ![Screenshot that shows the Skip for now option to snooze the registration campaign prompt.](media/how-to-mfa-registration-campaign/snooze.png)
+    ![Screenshot that shows the Skip for now option to snooze the registration campaign prompt.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-registration-campaign/snooze.png)
 
 ### Passkey campaign
 
@@ -189,21 +189,21 @@ When you're targeted for a passkey registration campaign, you experience the fol
 1. You need to complete MFA.
 2. If passkey registration is enabled for your account, you're prompted to register a passkey until every passkey profile you're scoped into is satisfied. Platform-specific evaluation applies when required by the profile.
 
-    [![Screenshot that shows a passkey registration campaign prompt with Next and Other options.](media/how-to-mfa-registration-campaign/passkey-campaign-prompt.png)](media/how-to-mfa-registration-campaign/passkey-campaign-prompt.png#lightbox)
+    [![Screenshot that shows a passkey registration campaign prompt with Next and Other options.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-registration-campaign/passkey-campaign-prompt.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-registration-campaign/passkey-campaign-prompt.png#lightbox)
 
     Note
 
     A registered passkey doesn't stop nudges if a passkey profile you're scoped into remains unsatisfied. Some profiles also evaluate your current OS and browser combination. For details, see How passkey registration nudges are evaluated.
 3. Select **Next**. Your device or browser displays the passkey creation prompt and shows where the passkey will be saved. Depending on your platform, you might be able to select a different passkey provider or save location.
 
-    [![Screenshot that shows the Setting up your passkey screen while the device opens a security window.](media/how-to-mfa-registration-campaign/passkey-campaign-create.png)](media/how-to-mfa-registration-campaign/passkey-campaign-create.png#lightbox)
+    [![Screenshot that shows the Setting up your passkey screen while the device opens a security window.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-registration-campaign/passkey-campaign-create.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-registration-campaign/passkey-campaign-create.png#lightbox)
 4. Follow the device prompts to verify your identity by using your face, fingerprint, or PIN. After verification, the passkey is saved.
 5. On the **Let's name your passkey** screen, enter a name that helps you identify the passkey, and then select **Next**.
 
-    [![Screenshot that shows the Let's name your passkey screen with a passkey name field and Next button.](media/how-to-mfa-registration-campaign/passkey-campaign-name.png)](media/how-to-mfa-registration-campaign/passkey-campaign-name.png#lightbox)
+    [![Screenshot that shows the Let's name your passkey screen with a passkey name field and Next button.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-registration-campaign/passkey-campaign-name.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-registration-campaign/passkey-campaign-name.png#lightbox)
 6. On the **Passkey created** screen, select **Done** to finish signing in.
 
-    [![Screenshot that shows the Passkey created screen confirming that registration succeeded.](media/how-to-mfa-registration-campaign/passkey-campaign-success.png)](media/how-to-mfa-registration-campaign/passkey-campaign-success.png#lightbox)
+    [![Screenshot that shows the Passkey created screen confirming that registration succeeded.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-registration-campaign/passkey-campaign-success.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-registration-campaign/passkey-campaign-success.png#lightbox)
 7. If you don't want to set up a passkey, select **Skip for now** to snooze the prompt.
 8. If you encounter an error during passkey registration, you see an error screen with a **Skip** option. Skips from the error screen don't count toward your limited snooze count, so registration errors don't block your sign-in.
 
@@ -224,19 +224,19 @@ In contrast, if the user is scoped into **one profile that allows both AAGUIDs**
 
 To enable a registration campaign in the Microsoft Entra admin center, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt; **Registration campaign**, and select **Edit**.
 3. For **State**:
 
     - Select **Enabled** to enable and configure the registration campaign. When the state is set to **Enabled**, you can configure the target authentication method, snooze duration, limited number of snoozes, and included or excluded targets.
-    - Select **Microsoft managed** to enable the registration campaign with Microsoft-recommended defaults. When **Microsoft managed** is selected, the target authentication method, snooze duration, and limited number of snoozes are set automatically and can't be configured. You can still configure included or excluded targets. For more information, see [Protecting authentication methods in Microsoft Entra ID](concept-authentication-default-enablement).
+    - Select **Microsoft managed** to enable the registration campaign with Microsoft-recommended defaults. When **Microsoft managed** is selected, the target authentication method, snooze duration, and limited number of snoozes are set automatically and can't be configured. You can still configure included or excluded targets. For more information, see [Protecting authentication methods in Microsoft Entra ID](concept-authentication-default-enablement.md).
 4. For **Authentication method**, select the method to target:
 
     - **Microsoft Authenticator**: Nudges users to set up Authenticator.
     - **Passkey**: Nudges users to register passkeys until every passkey profile they're scoped into is satisfied.
 5. Select the users or groups to include in or exclude from the registration campaign, and then select **Save**.
 
-    [![Screenshot that shows the Registration campaign page in the Microsoft Entra admin center showing an enabled passkey campaign with authentication method, snooze settings, and include/exclude targets.](media/how-to-mfa-registration-campaign/enabled-passkey-campaign.png)](media/how-to-mfa-registration-campaign/enabled-passkey-campaign.png#lightbox)
+    [![Screenshot that shows the Registration campaign page in the Microsoft Entra admin center showing an enabled passkey campaign with authentication method, snooze settings, and include/exclude targets.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-registration-campaign/enabled-passkey-campaign.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-registration-campaign/enabled-passkey-campaign.png#lightbox)
 
 ## How passkey registration nudges are evaluated
 
@@ -299,13 +299,13 @@ The following examples assume that all other campaign requirements are met and t
 
 ## Enable the registration campaign policy by using Graph Explorer
 
-In addition to using the Microsoft Entra admin center, you can enable the registration campaign policy by using Graph Explorer. You must use the authentication methods policy Graph APIs. Users who are assigned at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) role can update the policy.
+In addition to using the Microsoft Entra admin center, you can enable the registration campaign policy by using Graph Explorer. You must use the authentication methods policy Graph APIs. Users who are assigned at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) role can update the policy.
 
 To configure the policy by using Graph Explorer:
 
 1. Sign in to [Graph Explorer](https://aka.ms/ge) and consent to the **Policy.Read.All** and **Policy.ReadWrite.AuthenticationMethod** permissions.
 
-    ![Screenshot that shows Graph Explorer showing the permissions pane with Policy.Read.All and Policy.ReadWrite.AuthenticationMethod consented.](media/how-to-nudge-authenticator-app/permissions.png)
+    ![Screenshot that shows Graph Explorer showing the permissions pane with Policy.Read.All and Policy.ReadWrite.AuthenticationMethod consented.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-nudge-authenticator-app/permissions.png)
 2. Retrieve the authentication methods policy:
 
     ```http
@@ -313,7 +313,7 @@ To configure the policy by using Graph Explorer:
     ```
 3. Update the `registrationEnforcement` and `authenticationMethodsRegistrationCampaign` section of the policy to enable the nudge on a user or group.
 
-    ![Screenshot that shows the Graph Explorer API response showing the registrationEnforcement section of the authentication methods policy.](media/how-to-mfa-registration-campaign/response.png)
+    ![Screenshot that shows the Graph Explorer API response showing the registrationEnforcement section of the authentication methods policy.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-registration-campaign/response.png)
 
     To update the policy, perform a `PATCH` on the authentication methods policy with only the updated `registrationEnforcement` section:
 
@@ -464,21 +464,21 @@ You can use the following sample JSON bodies to get started:
 
 ### Identify user GUIDs for the JSON request body
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. In the **Manage** pane, select **Users**.
 3. On the **Users** page, identify the specific user that you want to target.
 4. When you select the specific user, you see their object ID, which is the user's GUID.
 
-    ![Screenshot that shows the user properties page showing the Object ID field.](media/how-to-nudge-authenticator-app/object-id.png)
+    ![Screenshot that shows the user properties page showing the Object ID field.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-nudge-authenticator-app/object-id.png)
 
 ### Identify group GUIDs for the JSON request body
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. In the **Manage** pane, select **Groups**.
 3. On the **Groups** page, identify the specific group that you want to target.
 4. Select the group to get the object ID.
 
-    ![Screenshot that shows the group properties page showing the Object ID field.](media/how-to-nudge-authenticator-app/group.png)
+    ![Screenshot that shows the group properties page showing the Object ID field.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-nudge-authenticator-app/group.png)
 
 ## Frequently asked questions
 
@@ -584,8 +584,8 @@ A nudge doesn't appear if a user is in scope for a Conditional Access policy tha
 
 ### Do users see a nudge when a terms-of-use screen appears during sign-in?
 
-A nudge doesn't appear if a [terms of use](../conditional-access/terms-of-use) screen appears during sign-in.
+A nudge doesn't appear if a [terms of use](../conditional-access/terms-of-use.md) screen appears during sign-in.
 
 ### Do users see a nudge when Conditional Access custom controls apply to the sign-in?
 
-A nudge doesn't appear if a user is redirected during sign-in because of [Conditional Access custom controls](../conditional-access/controls) settings.
+A nudge doesn't appear if a user is redirected during sign-in because of [Conditional Access custom controls](../conditional-access/controls.md) settings.

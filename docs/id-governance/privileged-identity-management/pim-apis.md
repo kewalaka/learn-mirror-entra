@@ -47,11 +47,11 @@ You can manage assignments in PIM for Microsoft Entra roles and PIM for Groups u
 
 Find more details about APIs that allow you to manage assignments in the documentation:
 
-- [PIM for Microsoft Entra roles API reference](/en-us/graph/api/resources/privilegedidentitymanagementv3-overview)
-- [PIM for Azure resource roles API reference](/en-us/rest/api/authorization/privileged-role-eligibility-rest-sample)
-- [PIM for Groups API reference](/en-us/graph/api/resources/privilegedidentitymanagement-for-groups-api-overview)
-- [PIM Alerts for Microsoft Entra roles API reference](/en-us/graph/api/resources/privilegedidentitymanagementv3-overview?view=graph-rest-beta&amp;preserve-view=true#building-blocks-of-the-pim-alerts-apis)
-- [PIM Alerts for Azure Resources API reference](/en-us/rest/api/authorization/role-management-alert-rest-sample)
+- [PIM for Microsoft Entra roles API reference](https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview)
+- [PIM for Azure resource roles API reference](https://learn.microsoft.com/en-us/rest/api/authorization/privileged-role-eligibility-rest-sample)
+- [PIM for Groups API reference](https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagement-for-groups-api-overview)
+- [PIM Alerts for Microsoft Entra roles API reference](https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview?view=graph-rest-beta&preserve-view=true#building-blocks-of-the-pim-alerts-apis)
+- [PIM Alerts for Azure Resources API reference](https://learn.microsoft.com/en-us/rest/api/authorization/role-management-alert-rest-sample)
 
 ## PIM API history
 
@@ -96,9 +96,9 @@ PIM APIs across providers (both Microsoft Graph APIs and Azure Resource Manager 
 
 To create assignment (active or eligible), renew, extend, or update assignment (active or eligible), activate eligible assignment, deactivate eligible assignment, use resources **\*AssignmentScheduleRequest** and **\*EligibilityScheduleRequest**:
 
-- For Microsoft Entra roles: [unifiedRoleAssignmentScheduleRequest](/en-us/graph/api/resources/unifiedroleassignmentschedulerequest), [unifiedRoleEligibilityScheduleRequest](/en-us/graph/api/resources/unifiedroleeligibilityschedulerequest);
-- For Azure resources: [Role Assignment Schedule Request](/en-us/rest/api/authorization/role-assignment-schedule-requests), [Role Eligibility Schedule Request](/en-us/rest/api/authorization/role-eligibility-schedule-requests);
-- For Groups: [privilegedAccessGroupAssignmentScheduleRequest](/en-us/graph/api/resources/privilegedaccessgroupassignmentschedulerequest), [privilegedAccessGroupEligibilityScheduleRequest](/en-us/graph/api/resources/privilegedaccessgroupeligibilityschedulerequest).
+- For Microsoft Entra roles: [unifiedRoleAssignmentScheduleRequest](https://learn.microsoft.com/en-us/graph/api/resources/unifiedroleassignmentschedulerequest), [unifiedRoleEligibilityScheduleRequest](https://learn.microsoft.com/en-us/graph/api/resources/unifiedroleeligibilityschedulerequest);
+- For Azure resources: [Role Assignment Schedule Request](https://learn.microsoft.com/en-us/rest/api/authorization/role-assignment-schedule-requests), [Role Eligibility Schedule Request](https://learn.microsoft.com/en-us/rest/api/authorization/role-eligibility-schedule-requests);
+- For Groups: [privilegedAccessGroupAssignmentScheduleRequest](https://learn.microsoft.com/en-us/graph/api/resources/privilegedaccessgroupassignmentschedulerequest), [privilegedAccessGroupEligibilityScheduleRequest](https://learn.microsoft.com/en-us/graph/api/resources/privilegedaccessgroupeligibilityschedulerequest).
 
 Creation of **\*AssignmentScheduleRequest** or **\*EligibilityScheduleRequest** objects may lead to creation of read-only **\*AssignmentSchedule**, **\*EligibilitySchedule**, **\*AssignmentScheduleInstance**, and **\*EligibilityScheduleInstance** objects.
 
@@ -107,20 +107,20 @@ Creation of **\*AssignmentScheduleRequest** or **\*EligibilityScheduleRequest** 
 
 When an eligible assignment is activated (**Create** **\*AssignmentScheduleRequest** was called), the **\*EligibilityScheduleInstance** continues to exist, new **\*AssignmentSchedule** and a **\*AssignmentScheduleInstance** objects are created for that activated duration.
 
-For more information about assignment and activation APIs, see [PIM API for managing role assignments and eligibilities](/en-us/graph/api/resources/privilegedidentitymanagementv3-overview#pim-api-for-managing-role-assignment).
+For more information about assignment and activation APIs, see [PIM API for managing role assignments and eligibilities](https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview#pim-api-for-managing-role-assignment).
 
 #### PIM policies (role settings)
 
 To manage the PIM policies, use **\*roleManagementPolicy** and **\*roleManagementPolicyAssignment** entities:
 
-- For PIM for Microsoft Entra roles, PIM for Groups: [unifiedroleManagementPolicy](/en-us/graph/api/resources/unifiedrolemanagementpolicy), [unifiedroleManagementPolicyAssignment](/en-us/graph/api/resources/unifiedrolemanagementpolicyassignment)
-- For PIM for Azure resources: [Role Management Policies](/en-us/rest/api/authorization/role-management-policies), [Role Management Policy Assignments](/en-us/rest/api/authorization/role-management-policy-assignments)
+- For PIM for Microsoft Entra roles, PIM for Groups: [unifiedroleManagementPolicy](https://learn.microsoft.com/en-us/graph/api/resources/unifiedrolemanagementpolicy), [unifiedroleManagementPolicyAssignment](https://learn.microsoft.com/en-us/graph/api/resources/unifiedrolemanagementpolicyassignment)
+- For PIM for Azure resources: [Role Management Policies](https://learn.microsoft.com/en-us/rest/api/authorization/role-management-policies), [Role Management Policy Assignments](https://learn.microsoft.com/en-us/rest/api/authorization/role-management-policy-assignments)
 
 The **\*roleManagementPolicy** resource includes rules that constitute PIM policy: approval requirements, maximum activation duration, notification settings.
 
 The **\*roleManagementPolicyAssignment** object attaches the policy to a specific role.
 
-For more information about the policy settings APIs, see [role settings and PIM](/en-us/graph/api/resources/privilegedidentitymanagementv3-overview#role-settings-and-pim).
+For more information about the policy settings APIs, see [role settings and PIM](https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview#role-settings-and-pim).
 
 ## Permissions
 

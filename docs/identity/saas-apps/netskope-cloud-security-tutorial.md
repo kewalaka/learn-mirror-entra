@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Netskope Administrator Console single sign-on (SSO) enabled subscription.
 
@@ -68,12 +68,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Netskope Administrator Console into Microsoft Entra ID, you need to add Netskope Administrator Console from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Netskope Administrator Console** in the search box.
 4. Select **Netskope Administrator Console** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Netskope Administrator Console
 
@@ -92,12 +92,12 @@ To configure and test Microsoft Entra SSO with Netskope Administrator Console, p
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Netskope Administrator Console** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, perform the following step:
 
     In the **Reply URL** text box, type a URL using the following pattern: `https://<tenant_host_name>/saml/acs`
@@ -114,7 +114,7 @@ Follow these steps to enable Microsoft Entra SSO.
     The Sign-on URL values isn't real. Update Sign-on URL value with the actual Sign-on URL. Contact [Netskope Administrator Console Client support team](mailto:support@netskope.com) to get Sign-on URL value. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. Netskope Administrator Console application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 8. In addition to above, Netskope Administrator Console application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -123,43 +123,43 @@ Follow these steps to enable Microsoft Entra SSO.
 
     Note
 
-    Select [here](../../identity-platform/howto-add-app-roles-in-apps#app-roles-ui) to know how to create roles in Microsoft Entra ID.
+    Select [here](../../identity-platform/howto-add-app-roles-in-apps.md#app-roles-ui) to know how to create roles in Microsoft Entra ID.
 9. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 10. On the **Set up Netskope Administrator Console** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Netskope Administrator Console SSO
 
 1. Open a new tab in your browser, and sign in to your Netskope Administrator Console company site as an administrator.
 2. Select the **Settings** tab from the left navigation pane.
 
-    ![Screenshot shows Setting selected in the navigation pane.](media/netskope-cloud-security-tutorial/configure-settings.png)
+    ![Screenshot shows Setting selected in the navigation pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netskope-cloud-security-tutorial/configure-settings.png)
 3. Select **Administration** tab.
 
-    ![Screenshot shows Administration selected from Settings.](media/netskope-cloud-security-tutorial/administration.png)
+    ![Screenshot shows Administration selected from Settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netskope-cloud-security-tutorial/administration.png)
 4. Select **SSO** tab.
 
-    ![Screenshot shows S S O selected in Administration.](media/netskope-cloud-security-tutorial/tab.png)
+    ![Screenshot shows S S O selected in Administration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netskope-cloud-security-tutorial/tab.png)
 5. On the **Network Settings** section, perform the following steps:
 
-    ![Screenshot shows Network Settings where you can enter the values described.](media/netskope-cloud-security-tutorial/network.png)
+    ![Screenshot shows Network Settings where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netskope-cloud-security-tutorial/network.png)
 
     a. Copy **Assertion Consumer Service URL** value and paste it into the **Reply URL** textbox in the **Basic SAML Configuration** section.
 
     b. Copy **Service Provider Entity ID** value and paste it into the **Identifier** textbox in the **Basic SAML Configuration** section.
 6. Select the **EDIT SETTINGS** under the **SSO/SLO Settings** section.
 
-    ![Screenshot shows S S O / S L O Settings where you can select EDIT SETTINGS.](media/netskope-cloud-security-tutorial/settings.png)
+    ![Screenshot shows S S O / S L O Settings where you can select EDIT SETTINGS.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netskope-cloud-security-tutorial/settings.png)
 7. On the **Settings** pop-up window, perform the following steps;
 
-    ![Screenshot shows the Settings dialog box where you can enter the values described.](media/netskope-cloud-security-tutorial/configuration.png)
+    ![Screenshot shows the Settings dialog box where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/netskope-cloud-security-tutorial/configuration.png)
 
     a. Select **Enable SSO**.
 
@@ -192,4 +192,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, and you should be automatically signed in to the Netskope Administrator Console for which you set up the SSO.
 
-You can also use Microsoft My Apps to test the application in any mode. When you select the Netskope Administrator Console tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Netskope Administrator Console for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+You can also use Microsoft My Apps to test the application in any mode. When you select the Netskope Administrator Console tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Netskope Administrator Console for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

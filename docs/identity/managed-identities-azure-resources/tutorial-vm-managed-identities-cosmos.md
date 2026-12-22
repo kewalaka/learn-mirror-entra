@@ -37,30 +37,30 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Use managed identities from a virtual machine to access Azure Cosmos DB - Managed identities for Azure resources
 
-In this article, we set up a virtual machine to use managed identities to connect to Azure Cosmos DB. [Azure Cosmos DB](/en-us/azure/cosmos-db/introduction) is a fully managed NoSQL database for modern app development. [Managed identities for Azure resources](overview) allow your applications to authenticate when accessing services that support Microsoft Entra authentication using an identity managed by Azure.
+In this article, we set up a virtual machine to use managed identities to connect to Azure Cosmos DB. [Azure Cosmos DB](https://learn.microsoft.com/en-us/azure/cosmos-db/introduction) is a fully managed NoSQL database for modern app development. [Managed identities for Azure resources](overview.md) allow your applications to authenticate when accessing services that support Microsoft Entra authentication using an identity managed by Azure.
 
 ## Prerequisites
 
-- A basic understanding of Managed identities. If you would like to learn more about managed identities for Azure resources before you continue, review the managed identities [overview](overview).
+- A basic understanding of Managed identities. If you would like to learn more about managed identities for Azure resources before you continue, review the managed identities [overview](overview.md).
 - You must have an Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- You may need either [PowerShell](/en-us/powershell/azure/new-azureps-module-az) or the [CLI](/en-us/cli/azure/install-azure-cli).
+- You may need either [PowerShell](https://learn.microsoft.com/en-us/powershell/azure/new-azureps-module-az) or the [CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli).
 - [Visual Studio Community Edition](https://visualstudio.microsoft.com/vs/community/) or some other development environment of your choosing.
 
 ## Create a resource group
 
 Create a resource group called **mi-test**. We use this resource group for all resources used in this tutorial.
 
-- [Create a resource group using the Azure portal](/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal#create-resource-groups)
-- [Create a resource group using the CLI](/en-us/azure/azure-resource-manager/management/manage-resource-groups-cli#create-resource-groups)
-- [Create a resource group using PowerShell](/en-us/azure/azure-resource-manager/management/manage-resource-groups-powershell#create-resource-groups)
+- [Create a resource group using the Azure portal](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal#create-resource-groups)
+- [Create a resource group using the CLI](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-cli#create-resource-groups)
+- [Create a resource group using PowerShell](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-powershell#create-resource-groups)
 
 ## Create an Azure VM with a managed identity
 
-For this tutorial, you need an Azure virtual machine(VM). Create a virtual machine with a system-assigned managed identity enabled called **mi-vm-01**. You may also [create a user-assigned managed identity](how-manage-user-assigned-managed-identities) called **mi-ua-01** in the resource group we created earlier (**mi-test**). If you use a user-assigned managed identity, you can assign it to a VM during creation.
+For this tutorial, you need an Azure virtual machine(VM). Create a virtual machine with a system-assigned managed identity enabled called **mi-vm-01**. You may also [create a user-assigned managed identity](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities) called **mi-ua-01** in the resource group we created earlier (**mi-test**). If you use a user-assigned managed identity, you can assign it to a VM during creation.
 
 ### Create a VM with a system-assigned managed identity
 
-To create an Azure VM with the system-assigned managed identity enabled, your account needs the [Virtual Machine Contributor](/en-us/azure/role-based-access-control/built-in-roles#virtual-machine-contributor) role assignment. No other Microsoft Entra role assignments are required.
+To create an Azure VM with the system-assigned managed identity enabled, your account needs the [Virtual Machine Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#virtual-machine-contributor) role assignment. No other Microsoft Entra role assignments are required.
 
 # [Portal](#tab/azure-portal)
 - From the **Azure portal** search for **virtual machines**.
@@ -69,15 +69,15 @@ To create an Azure VM with the system-assigned managed identity enabled, your ac
 - Choose **Next: Disks &gt;**
 - Continue filling out information as needed and in the **Management** tab find the **Identity** section and check the box next to **System assigned managed identity**
 
-![Image showing how to enable system assigned managed identities while creating a VM.](media/how-to-manage-identities-vm-cosmos/create-vm-system-assigned-managed-identities.png)
+![Image showing how to enable system assigned managed identities while creating a VM.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/how-to-manage-identities-vm-cosmos/create-vm-system-assigned-managed-identities.png)
 
 For more information, review the Azure virtual machines documentation:
 
-- [Linux](/en-us/azure/virtual-machines/linux/quick-create-portal)
-- [Windows](/en-us/azure/virtual-machines/windows/quick-create-portal)
+- [Linux](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-portal)
+- [Windows](https://learn.microsoft.com/en-us/azure/virtual-machines/windows/quick-create-portal)
 
 # [PowerShell](#tab/azure-powershell)
-[New-AZVM](/en-us/powershell/module/az.compute/new-azvm) creates resources you reference if they don't exist. To create a VM with a system assigned managed identity enabled pass the parameter **-SystemAssignedIdentity** as shown below.
+[New-AZVM](https://learn.microsoft.com/en-us/powershell/module/az.compute/new-azvm) creates resources you reference if they don't exist. To create a VM with a system assigned managed identity enabled pass the parameter **-SystemAssignedIdentity** as shown below.
 
 ```powershell
 
@@ -92,18 +92,18 @@ New-AzVm `
     -OpenPorts 80,3389
 ```
 
-- [Quickstart: Create a Windows virtual machine in Azure with PowerShell](/en-us/azure/virtual-machines/windows/quick-create-powershell)
-- [Quickstart: Create a Linux virtual machine in Azure with PowerShell](/en-us/azure/virtual-machines/linux/quick-create-powershell)
+- [Quickstart: Create a Windows virtual machine in Azure with PowerShell](https://learn.microsoft.com/en-us/azure/virtual-machines/windows/quick-create-powershell)
+- [Quickstart: Create a Linux virtual machine in Azure with PowerShell](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-powershell)
 
 # [Azure CLI](#tab/azure-cli)
-Create a VM using [Azure CLI vm create command](/en-us/cli/azure/vm/#az-vm-create). The following example creates a VM named *myVM* with a system-assigned managed identity, as requested by the `--assign-identity` parameter. The `--admin-username` and `--admin-password` parameters specify the administrative user name and password account for virtual machine sign-in. Update these values as appropriate for your environment:
+Create a VM using [Azure CLI vm create command](https://learn.microsoft.com/en-us/cli/azure/vm/#az-vm-create). The following example creates a VM named *myVM* with a system-assigned managed identity, as requested by the `--assign-identity` parameter. The `--admin-username` and `--admin-password` parameters specify the administrative user name and password account for virtual machine sign-in. Update these values as appropriate for your environment:
 
 ```azurecli
 az vm create --resource-group myResourceGroup --name myVM --image win2016datacenter --generate-ssh-keys --assign-identity --admin-username azureuser --admin-password myPassword12
 ```
 
-- [Create a Linux virtual machine with a system assigned managed identity](/en-us/azure/virtual-machines/linux/quick-create-cli)
-- [Create a Windows virtual machine with a system assigned managed identity](/en-us/azure/virtual-machines/windows/quick-create-cli)
+- [Create a Linux virtual machine with a system assigned managed identity](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-cli)
+- [Create a Windows virtual machine with a system assigned managed identity](https://learn.microsoft.com/en-us/azure/virtual-machines/windows/quick-create-cli)
 
 # [Resource Manager Template](#tab/azure-resource-manager)
 To enable system-assigned managed identity, load the template into an editor, locate the `Microsoft.Compute/virtualMachines` resource of interest within the `resources` section and add the `"identity"` property at the same level as the `"type": "Microsoft.Compute/virtualMachines"` property. Use the following syntax:
@@ -140,7 +140,7 @@ The steps below show you how to create a virtual machine with a user-assigned ma
 # [Portal](#tab/azure-portal)
 Today, the Azure portal doesn't support assigning a user-assigned managed identity during the creation of a VM. You should create a virtual machine and then assign a user assigned managed identity to it.
 
-[Configure managed identities for Azure resources on a VM using the Azure portal](qs-configure-portal-windows-vm#user-assigned-managed-identity)
+[Configure managed identities for Azure resources on a VM using the Azure portal](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-portal-windows-vm#user-assigned-managed-identity)
 
 # [PowerShell](#tab/azure-powershell)
 Create a Windows virtual machine with a user assigned managed identity specified.
@@ -175,17 +175,17 @@ New-AzVm `
 
 ```
 
-The user assigned managed identity should be specified using its [resourceID](how-manage-user-assigned-managed-identities).
+The user assigned managed identity should be specified using its [resourceID](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities).
 
 # [Azure CLI](#tab/azure-cli)
 ```azurecli
 az vm create --resource-group <MyResourceGroup> --name <myVM> --image <SKU Linux Image> --admin-username <USER NAME> --admin-password <PASSWORD> --assign-identity <USER ASSIGNED IDENTITY NAME>
 ```
 
-[Configure managed identities for Azure resources on a VM using the Azure CLI](qs-configure-cli-windows-vm#user-assigned-managed-identity)
+[Configure managed identities for Azure resources on a VM using the Azure CLI](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-cli-windows-vm#user-assigned-managed-identity)
 
 # [Resource Manager Template](#tab/azure-resource-manager)
-Depending on your API version, you have to take [different steps](qs-configure-template-windows-vm#user-assigned-managed-identity). If your apiVersion is 2018-06-01, your user-assigned managed identities are stored in the userAssignedIdentities dictionary format. The `<identityName>` value is the name of a variable that you define in the variables section of your template. In the variable, you point to the user assigned managed identity that you want to assign.
+Depending on your API version, you have to take [different steps](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-template-windows-vm#user-assigned-managed-identity). If your apiVersion is 2018-06-01, your user-assigned managed identities are stored in the userAssignedIdentities dictionary format. The `<identityName>` value is the name of a variable that you define in the variables section of your template. In the variable, you point to the user assigned managed identity that you want to assign.
 
 ```json
     "variables": {
@@ -219,7 +219,7 @@ Under the resources element, add the following entry to assign a user-assigned m
 
 ## Create an Azure Cosmos DB account
 
-Now that we have a VM with either a user-assigned managed identity or a system-assigned managed identity we need an Azure Cosmos DB account available where you have administrative rights. If you need to create an Azure Cosmos DB account for this tutorial, the [Azure Cosmos DB quickstart](/en-us/azure/cosmos-db/sql/create-cosmosdb-resources-portal) provides detailed steps on how to do that.
+Now that we have a VM with either a user-assigned managed identity or a system-assigned managed identity we need an Azure Cosmos DB account available where you have administrative rights. If you need to create an Azure Cosmos DB account for this tutorial, the [Azure Cosmos DB quickstart](https://learn.microsoft.com/en-us/azure/cosmos-db/sql/create-cosmosdb-resources-portal) provides detailed steps on how to do that.
 
 Note
 
@@ -230,7 +230,7 @@ Managed identities may be used to access any Azure resource that supports Micros
 | Subscription | Subscription name | Select the Azure subscription that you want to use for this Azure Cosmos DB account. |
 | Resource Group | Resource group name | Select **mi-test**, or select **Create new**, then enter a unique name for the new resource group. |
 | Account Name | A unique name | Enter a name to identify your Azure Cosmos DB account. Because *documents.azure.com* is appended to the name that you provide to create your URI, use a unique name.The name can only contain lowercase letters, numbers, and the hyphen (-) character. It must be between 3-44 characters in length. |
-| API | The type of account to create | Select **Azure Cosmos DB for NoSQL** to create a document database and query by using SQL syntax. [Learn more about the SQL API](/en-us/azure/cosmos-db/introduction). |
+| API | The type of account to create | Select **Azure Cosmos DB for NoSQL** to create a document database and query by using SQL syntax. [Learn more about the SQL API](https://learn.microsoft.com/en-us/azure/cosmos-db/introduction). |
 | Location | The region closest to your users | Select a geographic location to host your Azure Cosmos DB account. Use the location that is closest to your users to give them the fastest access to the data. |
 
 Note
@@ -241,8 +241,8 @@ If you are testing you may want to apply Azure Cosmos DB free tier discount. Wit
 
 At this point, we should have both a virtual machine configured with a managed identity and an Azure Cosmos DB account. Before we continue, we need to grant the managed identity a couple of different roles.
 
-- First grant access to the Azure Cosmos DB management plane using [Azure RBAC](/en-us/azure/cosmos-db/role-based-access-control). The managed identity needs to have the DocumentDB Account Contributor role assigned to create Databases and containers.
-- You also need to grant the managed identity a contributor role using [Azure Cosmos DB RBAC](/en-us/azure/cosmos-db/how-to-setup-rbac). You can see specific steps below.
+- First grant access to the Azure Cosmos DB management plane using [Azure RBAC](https://learn.microsoft.com/en-us/azure/cosmos-db/role-based-access-control). The managed identity needs to have the DocumentDB Account Contributor role assigned to create Databases and containers.
+- You also need to grant the managed identity a contributor role using [Azure Cosmos DB RBAC](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-setup-rbac). You can see specific steps below.
 
 Note
 
@@ -266,7 +266,7 @@ New-AzCosmosDBSqlRoleAssignment -AccountName $accountName `
 
 When the role assignment step completes, you should see results similar to the ones shown below.
 
-![screenshot shows the results of the role assignment.](media/how-to-manage-identities-vm-cosmos/results-role-assignment.png)
+![screenshot shows the results of the role assignment.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/how-to-manage-identities-vm-cosmos/results-role-assignment.png)
 
 # [Azure CLI](#tab/azure-cli)
 ```azurecli
@@ -298,9 +298,9 @@ az cosmosdb sql role assignment create --account-name $accountName --resource-gr
 
 ## Access data
 
-Getting access to Azure Cosmos DB using managed identities may be achieved using the Azure.identity library to enable authentication in your application. You can call [ManagedIdentityCredential](/en-us/dotnet/api/azure.identity.managedidentitycredential) directly or use [DefaultAzureCredential](/en-us/dotnet/api/azure.identity.defaultazurecredential).
+Getting access to Azure Cosmos DB using managed identities may be achieved using the Azure.identity library to enable authentication in your application. You can call [ManagedIdentityCredential](https://learn.microsoft.com/en-us/dotnet/api/azure.identity.managedidentitycredential) directly or use [DefaultAzureCredential](https://learn.microsoft.com/en-us/dotnet/api/azure.identity.defaultazurecredential).
 
-The ManagedIdentityCredential class attempts to authentication using a managed identity assigned to the deployment environment. The [DefaultAzureCredential](/en-us/dotnet/api/overview/azure/identity-readme) class goes through different authentication options in order. The second authentication option that DefaultAzureCredential attempts is Managed identities.
+The ManagedIdentityCredential class attempts to authentication using a managed identity assigned to the deployment environment. The [DefaultAzureCredential](https://learn.microsoft.com/en-us/dotnet/api/overview/azure/identity-readme) class goes through different authentication options in order. The second authentication option that DefaultAzureCredential attempts is Managed identities.
 
 In the example shown below, you create a database, a container, an item in the container, and read back the newly created item using the virtual machine's system assigned managed identity. If you want to use a user-assigned managed identity, you need to specify the user-assigned managed identity by specifying the managed identity's client ID.
 
@@ -397,7 +397,7 @@ Initialize your Azure Cosmos DB client:
 CosmosClient client = new CosmosClient("<account-endpoint>", new ManagedIdentityCredential());
 ```
 
-Then [read and write data](/en-us/azure/cosmos-db/sql/sql-api-dotnet-v3sdk-samples).
+Then [read and write data](https://learn.microsoft.com/en-us/azure/cosmos-db/sql/sql-api-dotnet-v3sdk-samples).
 
 ### Java
 
@@ -407,7 +407,7 @@ Initialize your Azure Cosmos DB client:
 CosmosAsyncClient Client = new CosmosClientBuilder().endpoint("<account-endpoint>") .credential(new ManagedIdentityCredential()) .build();
 ```
 
-Then read and write data as described in [these samples](/en-us/azure/cosmos-db/sql/sql-api-java-sdk-samples)
+Then read and write data as described in [these samples](https://learn.microsoft.com/en-us/azure/cosmos-db/sql/sql-api-java-sdk-samples)
 
 ### JavaScript
 
@@ -417,7 +417,7 @@ Initialize your Azure Cosmos DB client:
 const client = new CosmosClient({ "<account-endpoint>", aadCredentials: new ManagedIdentityCredential() });
 ```
 
-Then read and write data as described in [these samples](/en-us/azure/cosmos-db/sql/sql-api-nodejs-samples)
+Then read and write data as described in [these samples](https://learn.microsoft.com/en-us/azure/cosmos-db/sql/sql-api-nodejs-samples)
 
 ## Clean up steps
 

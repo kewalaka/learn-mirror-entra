@@ -40,7 +40,7 @@ Workflows created using Lifecycle Workflows allow for the automation of lifecycl
 
 Every time a workflow is processed, an event is logged. These events are stored in the **Audit Logs** section, and can be used to gain information about workflows for historical, and auditing, purposes. Audit log services, categories, and activities might change frequently.
 
-![Screenshot of a workflow audit log.](media/lifecycle-workflow-audits/audit-logs-concept.png)
+![Screenshot of a workflow audit log.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-audits/audit-logs-concept.png)
 
 On the **Audit Log** page, you're presented with a sequential list, by date, of every action Lifecycle Workflows has taken. From this information, you can filter based on the following parameters:
 

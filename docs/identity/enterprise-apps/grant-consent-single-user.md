@@ -42,7 +42,7 @@ When a user grants consent for themselves, the following events occur more often
 
 1. A service principal for the client application is created, if it doesn't already exist. A service principal is the instance of an application or a service in your Microsoft Entra tenant. Access granted to the app or service is associated with this service principal object.
 2. For each API to which the application requires access, a delegated permission grant to that API is created for the permissions that the application needs. The access is granted on behalf of the user. A delegated permission grant authorizes an application to access an API on behalf of a user, when that user signs in.
-3. The user is assigned the client application. Assigning the application to the user ensures that the application is listed in the [My Apps](myapps-overview) portal for that user. The user can review and revoke the access granted on their behalf from the My Apps portal.
+3. The user is assigned the client application. Assigning the application to the user ensures that the application is listed in the [My Apps](myapps-overview.md) portal for that user. The user can review and revoke the access granted on their behalf from the My Apps portal.
 
 ## Prerequisites
 
@@ -57,9 +57,9 @@ When a user grants consent for themselves, the following events occur more often
 
 ::: zone pivot="msgraph-powershell"
 
-The example in this article uses [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/get-started) to grant consent on behalf of a single user. The client application is [Microsoft Graph Explorer](https://aka.ms/ge), and we grant access to the Microsoft Graph API.
+The example in this article uses [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/get-started) to grant consent on behalf of a single user. The client application is [Microsoft Graph Explorer](https://aka.ms/ge), and we grant access to the Microsoft Graph API.
 
-To grant consent to an application on behalf of one user by using Microsoft Graph PowerShell, you need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+To grant consent to an application on behalf of one user by using Microsoft Graph PowerShell, you need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 
 ```powershell
 # The app for which consent is being granted.
@@ -130,7 +130,7 @@ if ($clientSp.AppRoles | ? { $_.AllowedMemberTypes -contains "User" }) {
 
 ::: zone pivot="ms-graph"
 
-To grant consent to an application on behalf of one user who's using the Microsoft Graph API, sign in to [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+To grant consent to an application on behalf of one user who's using the Microsoft Graph API, sign in to [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 
 You need to consent to the following permissions: `Application.ReadWrite.All`, `Directory.ReadWrite.All`, `DelegatedPermissionGrant.ReadWrite.All`.
 

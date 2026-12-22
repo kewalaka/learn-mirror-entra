@@ -48,7 +48,7 @@ With cloud firewall, you can:
 
 ## Prerequisites
 
-- Configure [remote networks for internet access](how-to-create-remote-networks).
+- Configure [remote networks for internet access](how-to-create-remote-networks.md).
 
 ## Supported scenarios
 
@@ -74,14 +74,14 @@ Cloud firewall supports these scenarios:
 4. Under **Policy settings**, make sure the Default Action is set to **Allow**, then click **Next &gt;**.
 5. Under **Review and create**, review the information you've provided, then click **Create**.
 
-[![Screenshot showing the Create firewall policy page in the Entra admin center.](media/how-to-configure-cloud-firewall/create-cloud-firewall-policy.png)](media/how-to-configure-cloud-firewall/create-cloud-firewall-policy.png#lightbox)
+[![Screenshot showing the Create firewall policy page in the Entra admin center.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall/create-cloud-firewall-policy.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall/create-cloud-firewall-policy.png#lightbox)
 
 ### Add or update a cloud firewall rule, assign priority and enable or disable
 
 1. Click on the created firewall policy in the previous step.
 2. Under **Rules**, select **+ Add rule**.
 
-[![Screenshot showing the Add rule option in the cloud firewall policy.](media/how-to-configure-cloud-firewall/edit-rules.png)](media/how-to-configure-cloud-firewall/edit-rules.png#lightbox)
+[![Screenshot showing the Add rule option in the cloud firewall policy.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall/edit-rules.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall/edit-rules.png#lightbox)
 
 1. Configure the 5-tuple rule:
 
@@ -94,7 +94,7 @@ Cloud firewall supports these scenarios:
         - Destination Fully Qualified Domain Names (FQDNs) aren't supported currently so we recommend keeping it at the **Not set** value (default).
     5. Set the **Action** to **Allow** or **Block**.
 
-[![Screenshot showing the cloud firewall rule configuration page.](media/how-to-configure-cloud-firewall/select-action.png)](media/how-to-configure-cloud-firewall/select-action.png#lightbox)
+[![Screenshot showing the cloud firewall rule configuration page.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall/select-action.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall/select-action.png#lightbox)
 
 Note
 
@@ -116,7 +116,7 @@ This firewall rule matches traffic that simultaneously meets the conditions for 
 
 1. Use the trash bin icon under the **Actions** column to permanently delete any rule.
 
-[![Screenshot showing the delete option for cloud firewall rules.](media/how-to-configure-cloud-firewall/edit-rules-2.png)](media/how-to-configure-cloud-firewall/edit-rules-2.png#lightbox)
+[![Screenshot showing the delete option for cloud firewall rules.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall/edit-rules-2.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall/edit-rules-2.png#lightbox)
 
 Tip
 
@@ -130,11 +130,11 @@ As a best practice, we recommend creating rules in the policy first before linki
 
 1. In your [Entra admin center](https://entra.microsoft.com/?Microsoft_Azure_Network_Access_isCloudFirewallPolicyEnabled=true&amp;exp.isCloudFirewallPolicyEnabled=true#view/Microsoft_Azure_Network_Access/CloudFirewallPolicy.ReactView), browse to **Global Secure Access &gt; Secure &gt; Security Profiles &gt; Baseline Profile**.
 
-[![Screenshot showing the navigation to Security Profiles.](media/how-to-configure-cloud-firewall/security-baseline-profile.png)](media/how-to-configure-cloud-firewall/security-baseline-profile.png#lightbox)
+[![Screenshot showing the navigation to Security Profiles.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall/security-baseline-profile.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall/security-baseline-profile.png#lightbox)
 
 1. Click on **Edit profile**, then select **Link policies &gt; + Link a policy** to link an existing cloud firewall policy.
 
-[![Screenshot showing the Link policy option.](media/how-to-configure-cloud-firewall/edit-baseline-policy-link-policies.png)](media/how-to-configure-cloud-firewall/edit-baseline-policy-link-policies.png#lightbox)
+[![Screenshot showing the Link policy option.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall/edit-baseline-policy-link-policies.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall/edit-baseline-policy-link-policies.png#lightbox)
 
 Only one cloud firewall policy can be linked to a baseline profile. Linking a cloud firewall policy to a security profile other than the baseline profile won’t have any effect.
 
@@ -142,7 +142,7 @@ Only one cloud firewall policy can be linked to a baseline profile. Linking a cl
 
 1. Use the pencil icon to change the State of a linked firewall policy from **enabled** to **disabled** or vice versa.
 
-[![Screenshot showing the enable/disable option for linked firewall policy.](media/how-to-configure-cloud-firewall/edit-baseline-policy.png)](media/how-to-configure-cloud-firewall/edit-baseline-policy.png#lightbox)
+[![Screenshot showing the enable/disable option for linked firewall policy.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall/edit-baseline-policy.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall/edit-baseline-policy.png#lightbox)
 
 ### Delete the linked firewall policy and link to another one
 
@@ -153,4 +153,4 @@ Only one cloud firewall policy can be linked to a baseline profile. Linking a cl
 
 - The destination FQDN isn't supported in the cloud firewall rule.
 - It may take 15-20 minutes for any firewall policy updates to take effect.
-- For client traffic, see [Configure cloud firewall for Global Secure Access clients](how-to-configure-cloud-firewall-clients). Cloud firewall is generally available on Windows, iOS, and Android, and remains in preview on macOS.
+- For client traffic, see [Configure cloud firewall for Global Secure Access clients](how-to-configure-cloud-firewall-clients.md). Cloud firewall is generally available on Windows, iOS, and Android, and remains in preview on macOS.

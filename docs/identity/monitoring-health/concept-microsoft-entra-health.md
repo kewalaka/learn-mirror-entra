@@ -46,10 +46,10 @@ Microsoft Entra Health scenario monitoring and alerts are currently in PREVIEW. 
 
 Scenario monitoring and SLA Attainment are available in the Microsoft Entra Health area of the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Health**.
     - The **Health Monitoring** tab contains a summary of the signals and alerts on the available health scenarios.
-    - The **SLA Attainment** tab displays the user authentication availability for Microsoft Entra ID per month. For more information, see [SLA performance for Microsoft Entra ID](reference-sla-performance).
+    - The **SLA Attainment** tab displays the user authentication availability for Microsoft Entra ID per month. For more information, see [SLA performance for Microsoft Entra ID](reference-sla-performance.md).
 
 ## How Microsoft Entra Health monitoring (preview) works
 
@@ -74,7 +74,7 @@ The following key scenarios can be monitored in Microsoft Entra Health:
 
 The data associated with each of these scenarios is aggregated into a view that's specific to that scenario. If you're only interested in sign-ins from compliant devices, you can dive into that scenario without noise from other sign-in activities.
 
-[![Screenshot of the MFA scenario monitoring data.](media/concept-microsoft-entra-health/scenario-monitoring-signal-mfa.png)](media/concept-microsoft-entra-health/scenario-monitoring-signal-mfa-expanded.png#lightbox)
+[![Screenshot of the MFA scenario monitoring data.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-microsoft-entra-health/scenario-monitoring-signal-mfa.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-microsoft-entra-health/scenario-monitoring-signal-mfa-expanded.png#lightbox)
 
 Each scenario detail page provides trends and totals for that scenario for the last 30 days. This data is aggregated every 15 minutes, for low latency insights into your tenant's health.
 
@@ -86,7 +86,7 @@ Alerts are specific to your tenant and to the scenario being monitored. Machine 
 
 The service provides alerts for the following scenarios:
 
-- [Sign-ins requiring a Conditional Access compliant device](scenario-health-sign-ins-compliant-managed-device)
-- [Sign-ins requiring a Conditional Access managed device](scenario-health-sign-ins-compliant-managed-device)
-- [Sign-ins requiring multifactor authentication (MFA)](scenario-health-sign-ins-mfa)
-- [Conditional Access block policy](scenario-health-conditional-access-block-policy)
+- [Sign-ins requiring a Conditional Access compliant device](scenario-health-sign-ins-compliant-managed-device.md)
+- [Sign-ins requiring a Conditional Access managed device](scenario-health-sign-ins-compliant-managed-device.md)
+- [Sign-ins requiring multifactor authentication (MFA)](scenario-health-sign-ins-mfa.md)
+- [Conditional Access block policy](scenario-health-conditional-access-block-policy.md)

@@ -58,7 +58,7 @@ To configure guest lifecycle policies, your tenant must have:
 
 Important
 
-Guest lifecycle policies use the Microsoft Entra ID Governance monthly active users (MAU) billing model for guest users. For information about billable actions and licensing requirements, see [Microsoft Entra ID Governance licensing for guest users](microsoft-entra-id-governance-licensing-for-guest-users).
+Guest lifecycle policies use the Microsoft Entra ID Governance monthly active users (MAU) billing model for guest users. For information about billable actions and licensing requirements, see [Microsoft Entra ID Governance licensing for guest users](microsoft-entra-id-governance-licensing-for-guest-users.md).
 
 ### Roles and permissions
 
@@ -124,7 +124,7 @@ A policy can contain multiple rules. A rule determines whether a guest remains c
 | --- | --- | --- | --- |
 | **Sponsor attestation** | 90 days | 30–365 days | Requires a sponsor to periodically confirm that the guest still needs access. Sponsors complete the attestation in My Access under **Sponsored guests**. |
 | **Activity requirement** | 90 days | 30–730 days | Requires guests to be active within the configured period. Activity that the service recognizes, including signing in to the tenant, satisfies this requirement. |
-| **Access package assignment expiration** | N/A | Enable or disable | Begins guest disablement or deletion after a guest loses their last access package assignment. This rule applies to all guest users, not only users marked as governed in entitlement management. For more information, see [Configure the lifecycle of external users in entitlement management](entitlement-management-access-package-manage-lifecycle). |
+| **Access package assignment expiration** | N/A | Enable or disable | Begins guest disablement or deletion after a guest loses their last access package assignment. This rule applies to all guest users, not only users marked as governed in entitlement management. For more information, see [Configure the lifecycle of external users in entitlement management](entitlement-management-access-package-manage-lifecycle.md). |
 | **Minimum sponsor count** | 1 | 1–5 sponsors | Requires the guest to have at least the configured number of sponsors. A group-valued sponsor counts as one sponsor. |
 | **Guest redemption** | 30 days | 1–30 days | Begins deletion for invited guests whose `externalUserState` property is set to `PendingAcceptance`. |
 

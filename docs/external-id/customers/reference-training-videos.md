@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Training, demos, and videos - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 ## Training module
 
@@ -119,7 +119,7 @@ This video examines the benefits of using Microsoft Graph API and Microsoft Grap
 
 ### VS Code extension for Microsoft Entra External ID
 
-Microsoft Entra External ID [extension for Visual Studio Code](visual-studio-code-extension) lets you quickly create external tenants, configure sign-in experiences for external users, and set up an External ID sample, all directly within Visual Studio Code. Watch this video to learn how to install and use the extension.
+Microsoft Entra External ID [extension for Visual Studio Code](visual-studio-code-extension.md) lets you quickly create external tenants, configure sign-in experiences for external users, and set up an External ID sample, all directly within Visual Studio Code. Watch this video to learn how to install and use the extension.
 
 ### How-to videos
 

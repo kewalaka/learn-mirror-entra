@@ -46,16 +46,16 @@ Configuring this feature eliminates the need to enter a username and password co
 
 | Apps | Support |
 | --- | --- |
-| Azure Information Protection app | ![Check mark signifying support for this application](media/entra-certificate-based-authentication-android/ic195031.png) |
-| Intune Company Portal | ![Check mark signifying support for this application](media/entra-certificate-based-authentication-android/ic195031.png) |
-| Microsoft Teams | ![Check mark signifying support for this application](media/entra-certificate-based-authentication-android/ic195031.png) |
-| OneNote | ![Check mark signifying support for this application](media/entra-certificate-based-authentication-android/ic195031.png) |
-| OneDrive | ![Check mark signifying support for this application](media/entra-certificate-based-authentication-android/ic195031.png) |
-| Outlook | ![Check mark signifying support for this application](media/entra-certificate-based-authentication-android/ic195031.png) |
-| Power BI | ![Check mark signifying support for this application](media/entra-certificate-based-authentication-android/ic195031.png) |
-| Skype for Business | ![Check mark signifying support for this application](media/entra-certificate-based-authentication-android/ic195031.png) |
-| Word / Excel / PowerPoint | ![Check mark signifying support for this application](media/entra-certificate-based-authentication-android/ic195031.png) |
-| Yammer | ![Check mark signifying support for this application](media/entra-certificate-based-authentication-android/ic195031.png) |
+| Azure Information Protection app | ![Check mark signifying support for this application](https://learn.microsoft.com/en-us/entra/identity/authentication/media/entra-certificate-based-authentication-android/ic195031.png) |
+| Intune Company Portal | ![Check mark signifying support for this application](https://learn.microsoft.com/en-us/entra/identity/authentication/media/entra-certificate-based-authentication-android/ic195031.png) |
+| Microsoft Teams | ![Check mark signifying support for this application](https://learn.microsoft.com/en-us/entra/identity/authentication/media/entra-certificate-based-authentication-android/ic195031.png) |
+| OneNote | ![Check mark signifying support for this application](https://learn.microsoft.com/en-us/entra/identity/authentication/media/entra-certificate-based-authentication-android/ic195031.png) |
+| OneDrive | ![Check mark signifying support for this application](https://learn.microsoft.com/en-us/entra/identity/authentication/media/entra-certificate-based-authentication-android/ic195031.png) |
+| Outlook | ![Check mark signifying support for this application](https://learn.microsoft.com/en-us/entra/identity/authentication/media/entra-certificate-based-authentication-android/ic195031.png) |
+| Power BI | ![Check mark signifying support for this application](https://learn.microsoft.com/en-us/entra/identity/authentication/media/entra-certificate-based-authentication-android/ic195031.png) |
+| Skype for Business | ![Check mark signifying support for this application](https://learn.microsoft.com/en-us/entra/identity/authentication/media/entra-certificate-based-authentication-android/ic195031.png) |
+| Word / Excel / PowerPoint | ![Check mark signifying support for this application](https://learn.microsoft.com/en-us/entra/identity/authentication/media/entra-certificate-based-authentication-android/ic195031.png) |
+| Yammer | ![Check mark signifying support for this application](https://learn.microsoft.com/en-us/entra/identity/authentication/media/entra-certificate-based-authentication-android/ic195031.png) |
 
 ### Implementation requirements
 
@@ -75,9 +75,9 @@ As a best practice, you should update your organization's AD FS error pages with
 - The requirement for installing the Microsoft Authenticator on Android.
 - Instructions on how to get a user certificate.
 
-For more information, see [Customizing the AD FS Sign-in Pages](/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/dn280950%28v=ws.11%29).
+For more information, see [Customizing the AD FS Sign-in Pages](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/dn280950%28v=ws.11%29).
 
-Office apps with modern authentication enabled send '*prompt=login*' to Microsoft Entra ID in their request. By default, Microsoft Entra ID translates '*prompt=login*' in the request to AD FS as '*wauth=usernamepassworduri*' (asks AD FS to do U/P Auth) and '*wfresh=0*' (asks AD FS to ignore SSO state and do a fresh authentication). If you want to enable certificate-based authentication for these apps, you need to modify the default Microsoft Entra behavior. Set the '*PromptLoginBehavior*' in your federated domain settings to '*Disabled*'. You can use [New-MgDomainFederationConfiguration](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdomainfederationconfiguration) to perform this task:
+Office apps with modern authentication enabled send '*prompt=login*' to Microsoft Entra ID in their request. By default, Microsoft Entra ID translates '*prompt=login*' in the request to AD FS as '*wauth=usernamepassworduri*' (asks AD FS to do U/P Auth) and '*wfresh=0*' (asks AD FS to ignore SSO state and do a fresh authentication). If you want to enable certificate-based authentication for these apps, you need to modify the default Microsoft Entra behavior. Set the '*PromptLoginBehavior*' in your federated domain settings to '*Disabled*'. You can use [New-MgDomainFederationConfiguration](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdomainfederationconfiguration) to perform this task:
 
 ```powershell
 New-MgDomainFederationConfiguration -DomainId <domain> -PromptLoginBehavior "disabled"

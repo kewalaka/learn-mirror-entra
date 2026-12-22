@@ -89,17 +89,17 @@ Who receives these emails for Microsoft Entra roles depends on your role, the ev
 | Security Administrator(Activated) | No | Yes\* | Yes |
 | Global Administrator(Activated) | No | Yes\* | Yes |
 
-\* If the [**Notifications** setting](pim-how-to-change-default-settings) is set to **Enable**.
+\* If the [**Notifications** setting](pim-how-to-change-default-settings.md) is set to **Enable**.
 
 The following shows an example email that is sent when a user activates a Microsoft Entra role for the fictional Contoso organization.
 
-![Screenshot showing the new Privileged Identity Management email for Microsoft Entra roles.](media/pim-email-notifications/email-directory-new.png)
+![Screenshot showing the new Privileged Identity Management email for Microsoft Entra roles.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-email-notifications/email-directory-new.png)
 
 ### Weekly Privileged Identity Management digest email for Microsoft Entra roles
 
 A weekly Privileged Identity Management summary email for Microsoft Entra roles is sent to Privileged Role Administrators, Security Administrators, and Global Administrators that have enabled Privileged Identity Management. This weekly email provides a snapshot of Privileged Identity Management activities for the week and privileged role assignments. It's only available for Microsoft Entra organizations on the public cloud. Here's an example email:
 
-![Screenshot showing the weekly Privileged Identity Management digest email for Microsoft Entra roles.](media/pim-email-notifications/email-directory-weekly.png)
+![Screenshot showing the weekly Privileged Identity Management digest email for Microsoft Entra roles.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-email-notifications/email-directory-weekly.png)
 
 The email includes:
 
@@ -110,13 +110,13 @@ The email includes:
 | **Role assignments in Privileged Identity Management** | Number of times users are assigned an eligible role inside Privileged Identity Management. |
 | **Role assignments outside of PIM** | Number of times users are assigned a permanent role outside of Privileged Identity Management (inside Microsoft Entra ID). This alert and the accompanying email can be enabled or disabled by opening the alert settings. |
 
-The **Overview of your top roles** section lists the top five roles in your organization based on total number of permanent and eligible administrators for each role. The **Take action** link opens [Discovery & Insights](pim-security-wizard) where you can convert permanent administrators to eligible administrators in batches.
+The **Overview of your top roles** section lists the top five roles in your organization based on total number of permanent and eligible administrators for each role. The **Take action** link opens [Discovery & Insights](pim-security-wizard.md) where you can convert permanent administrators to eligible administrators in batches.
 
 ## Notifications for Azure resource roles
 
 Note
 
-In PIM, an *eligible* Owner is someone who has just-in-time (JIT) privileged access to perform certain tasks for managing groups, which can be activated when needed. This is different from a *permanent* Owner, who has ongoing access to manage groups. For more information about JIT ownership of a group, see [Assign eligibility for a group in Privileged Identity Management](groups-assign-member-owner).
+In PIM, an *eligible* Owner is someone who has just-in-time (JIT) privileged access to perform certain tasks for managing groups, which can be activated when needed. This is different from a *permanent* Owner, who has ongoing access to manage groups. For more information about JIT ownership of a group, see [Assign eligibility for a group in Privileged Identity Management](groups-assign-member-owner.md).
 
 Group owners can manage the group, including adding or removing members, renewing groups that are about to expire, and approving requests to join the group. PIM sends emails to *permanent* Owners, *eligible* Owners, and User Access Administrators when the following events occur for Azure resource roles:
 
@@ -136,7 +136,7 @@ Privileged Identity Management sends emails to end users when the following even
 
 The following shows an example email that is sent when a user is assigned an Azure resource role for the fictional Contoso organization.
 
-![Screenshot showing the new Privileged Identity Management email for Azure resource roles.](media/pim-email-notifications/email-resources-new.png)
+![Screenshot showing the new Privileged Identity Management email for Azure resource roles.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-email-notifications/email-resources-new.png)
 
 ## Notifications for PIM for Groups
 

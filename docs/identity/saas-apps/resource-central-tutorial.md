@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Resource Central – SAML SSO for Meeting Room Booking System single sign-on (SSO) enabled subscription.
 
@@ -64,12 +64,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Resource Central – SAML SSO for Meeting Room Booking System into Microsoft Entra ID, you need to add Resource Central – SAML SSO for Meeting Room Booking System from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, in the search box, enter **Resource Central – SAML SSO for Meeting Room Booking System**.
 4. Select **Resource Central – SAML SSO for Meeting Room Booking System** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Resource Central – SAML SSO for Meeting Room Booking System
 
@@ -88,12 +88,12 @@ To configure and test Microsoft Entra SSO with Resource Central – SAML SSO for
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Resource Central – SAML SSO for Meeting Room Booking System** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the edit/pen icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In **Basic SAML Configuration**, enter the values for the following fields:
 
     1. In the **Sign on URL** text box, type a URL using the following pattern: `https://<DOMAIN_NAME>/ResourceCentral`
@@ -105,14 +105,14 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't literal values. Update these values with the actual Sign-on URL, Identifier, and Reply URL values. Contact [Resource Central – SAML SSO for Meeting Room Booking System Client support team](mailto:st@aod.vn) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up single sign-on with SAML** page, in **SAML Signing Certificate**, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. In **Set up Resource Central – SAML SSO for Meeting Room Booking System**, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ### Create Resource Central SAML SSO for Meeting Room Booking System test user
 
@@ -120,10 +120,10 @@ In this section, a user called **B.Simon** is created in **Resource Central – 
 
 1. In Resource Central – SAML SSO for Meeting Room Booking System, select **Security** &gt; **Persons** &gt; **New**.
 
-    ![Screenshot that shows the Persons pane in Resource Central, with the New button highlighted.](media/resource-central/new-person.png)
+    ![Screenshot that shows the Persons pane in Resource Central, with the New button highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/resource-central/new-person.png)
 2. In **Person Details**, for **Display name**, enter the user **B.Simon**. For **SMTP Address**, enter the user's Microsoft Entra user name. For example, `B.Simon@contoso.com`.
 
-    ![Screenshot that shows the Person Details pane in Resource Central.](media/resource-central/person.png)
+    ![Screenshot that shows the Person Details pane in Resource Central.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/resource-central/person.png)
 
 ## Configure Resource Central SAML SSO for Meeting Room Booking System SSO
 
@@ -132,23 +132,23 @@ In this section, you configure single sign-on in **Resource Central System Admin
 1. In Resource Central – SAML SSO for Meeting Room Booking System System Administrator, select **External Authentication**.
 2. For **Enable Configuration**, select **Yes**.
 
-    ![Screenshot that shows the Enable Configuration option selected in the External Authentication pane in Resource Central – SAML SSO for Meeting Room Booking System.](media/resource-central/enable.png)
+    ![Screenshot that shows the Enable Configuration option selected in the External Authentication pane in Resource Central – SAML SSO for Meeting Room Booking System.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/resource-central/enable.png)
 3. In **Authentication Protocol**, select **SAML2**.
 
-    ![Screenshot that shows SAML2 selected for Authentication Protocol in Resource Central.](media/resource-central/protocol.png)
+    ![Screenshot that shows SAML2 selected for Authentication Protocol in Resource Central.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/resource-central/protocol.png)
 4. Under **SAML2 Configuration**, enter the values for the following fields:
 
     1. For **Identifier (Entity ID)**, **Login URL**, **Logout URL**, and **Microsoft Entra Identifier**, enter the relevant URLs:
 
-        ![Screenshot of the SAML2 Configuration pane in Resource Central.](media/resource-central/auth.png)
+        ![Screenshot of the SAML2 Configuration pane in Resource Central.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/resource-central/auth.png)
 
         Copy the URLs from the **Set up Resource Central – SAML SSO for Meeting Room Booking System** pane:
 
-        ![Screenshot of the Set up Resource Central pane in Resource Central.](media/resource-central/setup.png)
+        ![Screenshot of the Set up Resource Central pane in Resource Central.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/resource-central/setup.png)
     2. For **Return URL**, enter `https://<DOMAIN_NAME>/ResourceCentral/ExAuth/Saml2Authentication/CallbackHandler`.
 5. For **Certificate**, upload your certificate and enter your password.
 
-    ![Screenshot of the certificate section in Resource Central – SAML SSO for Meeting Room Booking System.](media/resource-central/cert.png)
+    ![Screenshot of the certificate section in Resource Central – SAML SSO for Meeting Room Booking System.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/resource-central/cert.png)
 6. Select **Save**.
 7. Return to the **Azure portal**. In **SAML Signing Certificate**, upload your certificate and enter your password.
 8. Select **Add**.
@@ -160,5 +160,5 @@ In this section, you test your Microsoft Entra single sign-on configuration. To 
 - In the Azure portal, select **Test this application**. The link redirects to the Resource Central – SAML SSO for Meeting Room Booking System sign-on URL, where you can initiate login.
 - Go to the Resource Central – SAML SSO for Meeting Room Booking System sign-on URL directly and initiate login.
 
-    ![Screenshot of the Resource Central single sign-on test webpage.](media/resource-central/test.png)
+    ![Screenshot of the Resource Central single sign-on test webpage.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/resource-central/test.png)
 - Use the My Apps portal from Microsoft. In the My Apps portal, select the **Resource Central – SAML SSO for Meeting Room Booking System** tile to redirect to the Resource Central – SAML SSO for Meeting Room Booking System sign-on URL. For more information, see [Sign in and start apps from the My Apps portal](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510).

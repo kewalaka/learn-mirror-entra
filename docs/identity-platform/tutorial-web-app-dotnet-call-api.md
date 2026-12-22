@@ -40,9 +40,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Test an ASP.NET Core web app that signs in users - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
-In this tutorial, you test the sign in and sign out experience of your ASP.NET Core web app and view the claims in the ID token. In the [previous tutorial](tutorial-web-app-dotnet-sign-in-users), you added the authentication elements, the sign-in, and sign-out experiences to the application to enable your app call a web API. For the purposes of this tutorial, the Microsoft Graph API is called to display the profile information of the logged-in user.
+In this tutorial, you test the sign in and sign out experience of your ASP.NET Core web app and view the claims in the ID token. In the [previous tutorial](tutorial-web-app-dotnet-sign-in-users.md), you added the authentication elements, the sign-in, and sign-out experiences to the application to enable your app call a web API. For the purposes of this tutorial, the Microsoft Graph API is called to display the profile information of the logged-in user.
 
 In this tutorial, you:
 
@@ -52,7 +52,7 @@ In this tutorial, you:
 
 ## Prerequisites
 
-- Completion of the prerequisites and steps in [Tutorial: Add sign in to an application](tutorial-web-app-dotnet-sign-in-users).
+- Completion of the prerequisites and steps in [Tutorial: Add sign in to an application](tutorial-web-app-dotnet-sign-in-users.md).
 
 ## Test the application
 
@@ -70,7 +70,7 @@ This section demonstrates how to test the application by signing in and calling 
 5. The application requests permission to maintain access to data you have given it access to, and to sign you in and read your profile. Select **Accept**.
 6. The following screenshot appears, indicating that you've signed in to the application. The ID token claims are displayed automatically.
 
-    [![Screenshot depicting the results of the API call.](media/tutorial-web-app-dotnet-sign-in-sign-in-out/display-aspnet-welcome.png)](media/tutorial-web-app-dotnet-sign-in-sign-in-out/display-aspnet-welcome.png#lightbox)
+    [![Screenshot depicting the results of the API call.](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-web-app-dotnet-sign-in-sign-in-out/display-aspnet-welcome.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-web-app-dotnet-sign-in-sign-in-out/display-aspnet-welcome.png#lightbox)
 
 # [External tenant](#tab/external-tenant)
 1. Start the application by typing the following in the terminal, which launches the `https` profile in the *launchSettings.json* file.
@@ -85,7 +85,7 @@ This section demonstrates how to test the application by signing in and calling 
 6. The application requests permission to maintain access to data it you have given it access to, and to sign you in and read your profile. Select **Accept**.
 7. The following screenshot appears, indicating that you've signed in to the application. The ID token claims are displayed automatically.
 
-    [![Screenshot depicting the results of the API call.](media/tutorial-web-app-dotnet-sign-in-sign-in-out/display-aspnet-welcome.png)](media/tutorial-web-app-dotnet-sign-in-sign-in-out/display-aspnet-welcome.png#lightbox)
+    [![Screenshot depicting the results of the API call.](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-web-app-dotnet-sign-in-sign-in-out/display-aspnet-welcome.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-web-app-dotnet-sign-in-sign-in-out/display-aspnet-welcome.png#lightbox)
 
 ---
 

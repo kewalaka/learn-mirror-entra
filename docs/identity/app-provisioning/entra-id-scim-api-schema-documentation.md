@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra ID SCIM API schema documentation - Microsoft Entra ID
 
-Microsoft Entra ID SCIM API supports standard SCIM schema elements and Microsoft Entra ID specific extensions. The SCIM schema is published at the endpoint https://graph.microsoft.com/rp/scim/schemas This article describes how SCIM schema attributes map to Microsoft Entra ID [user properties](/en-us/graph/api/resources/user#properties) and [group properties](/en-us/graph/api/resources/group#properties).
+Microsoft Entra ID SCIM API supports standard SCIM schema elements and Microsoft Entra ID specific extensions. The SCIM schema is published at the endpoint https://graph.microsoft.com/rp/scim/schemas This article describes how SCIM schema attributes map to Microsoft Entra ID [user properties](https://learn.microsoft.com/en-us/graph/api/resources/user#properties) and [group properties](https://learn.microsoft.com/en-us/graph/api/resources/group#properties).
 
 Note
 

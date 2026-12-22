@@ -34,9 +34,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Architecture overview - Microsoft Entra
 
-Microsoft Entra enables you to securely manage user access to services and resources. Included with Microsoft Entra is a family of identity management and network access capabilities. For information about Microsoft Entra features, see [What is Microsoft Entra?](../fundamentals/what-is-entra)
+Microsoft Entra enables you to securely manage user access to services and resources. Included with Microsoft Entra is a family of identity management and network access capabilities. For information about Microsoft Entra features, see [What is Microsoft Entra?](../fundamentals/what-is-entra.md)
 
-With Microsoft Entra, you can create and manage users and groups, and enable permissions to allow and deny access to enterprise resources. For information about identity management, see the [fundamentals of identity management](../fundamentals/identity-fundamental-concepts).
+With Microsoft Entra, you can create and manage users and groups, and enable permissions to allow and deny access to enterprise resources. For information about identity management, see the [fundamentals of identity management](../fundamentals/identity-fundamental-concepts.md).
 
 ## Microsoft Entra architecture
 
@@ -55,7 +55,7 @@ The most common way to build an accessible and usable, data-rich system is to us
 
 The data tier has several front-end services that provide read-write capability. The following diagram shows how the components of a single-directory partition are delivered throughout geographically distributed datacenters.
 
-![Diagram showing the components of a single-directory partition in Microsoft Entra architecture](media/architecture/entra-architecture.png)
+![Diagram showing the components of a single-directory partition in Microsoft Entra architecture](https://learn.microsoft.com/en-us/entra/architecture/media/architecture/entra-architecture.png)
 
 The components of Microsoft Entra architecture include a primary replica and secondary replicas.
 
@@ -118,13 +118,13 @@ Note
 
 Writes are immediately replicated to the secondary replica to which the logical session's reads were issued.
 
-For [application-only requests](../identity-platform/app-only-access-primer), Microsoft Entra ID does not provide session consistency. Session consistency is only supported for [delegated requests](../identity-platform/delegated-access-primer) (application+user token flow). For guidance on building applications that account for replication delays, see [Designing for eventual consistency for Microsoft Entra](https://devblogs.microsoft.com/identity/designing-for-eventual-consistency-for-microsoft-entra/).
+For [application-only requests](../identity-platform/app-only-access-primer.md), Microsoft Entra ID does not provide session consistency. Session consistency is only supported for [delegated requests](../identity-platform/delegated-access-primer.md) (application+user token flow). For guidance on building applications that account for replication delays, see [Designing for eventual consistency for Microsoft Entra](https://devblogs.microsoft.com/identity/designing-for-eventual-consistency-for-microsoft-entra/).
 
 #### Service-level backup
 
 Microsoft Entra ID implements daily backup of directory data and can use these backups to restore data if there's any service-wide issue.
 
-The directory also implements soft deletes instead of hard deletes for selected object types. The tenant administrator can undo any accidental deletions of these objects within 30 days. For more information, see the [API to restore deleted objects](/en-us/graph/api/directory-deleteditems-restore).
+The directory also implements soft deletes instead of hard deletes for selected object types. The tenant administrator can undo any accidental deletions of these objects within 30 days. For more information, see the [API to restore deleted objects](https://learn.microsoft.com/en-us/graph/api/directory-deleteditems-restore).
 
 #### Metrics and monitors
 

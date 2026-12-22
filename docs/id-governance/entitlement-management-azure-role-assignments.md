@@ -33,9 +33,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Assign Azure Role-based access control (RBAC) Roles - Entitlement management - Microsoft Entra ID Governance
 
-Entitlement Management supports access lifecycle for various resource types such as Applications, SharePoint sites, Groups, Teams, and [Microsoft Entra Roles](entitlement-management-roles). To manage access to Azure resources, You can assign access to Azure RBAC roles directly to Access packages and Catalogs.
+Entitlement Management supports access lifecycle for various resource types such as Applications, SharePoint sites, Groups, Teams, and [Microsoft Entra Roles](entitlement-management-roles.md). To manage access to Azure resources, You can assign access to Azure RBAC roles directly to Access packages and Catalogs.
 
-By assigning Azure RBAC roles to employees, and guests, using Entitlement Management, you can look at an identity's entitlements to quickly determine which Azure roles are assigned to that identity. Following the security principle of [least privilege access](../identity-platform/secure-least-privileged-access), you're able to assign both **Active** and **Eligible** role types allowing privilege to be activated just in time when access to Azure resources are needed.
+By assigning Azure RBAC roles to employees, and guests, using Entitlement Management, you can look at an identity's entitlements to quickly determine which Azure roles are assigned to that identity. Following the security principle of [least privilege access](../identity-platform/secure-least-privileged-access.md), you're able to assign both **Active** and **Eligible** role types allowing privilege to be activated just in time when access to Azure resources are needed.
 
 By assigning Azure resources, administrators can:
 
@@ -53,7 +53,7 @@ By assigning Azure resources, administrators can:
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 ### Azure RBAC requirements for catalog onboarding
 
@@ -87,30 +87,30 @@ at the specific scope selected for role assignment (Management Group, Subscripti
 
 To assign an Azure RBAC role to a catalog within entitlement management, you'd do the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator) or [Privileged Role Administrator](../identity/role-based-access-control/permissions-reference#privileged-role-administrator) with Catalog Owner permissions.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator) or [Privileged Role Administrator](../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator) with Catalog Owner permissions.
 2. Browse to **ID Governance** &gt; **Catalogs**.
 3. On the Catalogs page, open the catalog you want to add the Azure resource role to and select **Add Resources**.
-4. On the add resources page, select **Azure Resources**. ![Screenshot of Azure resources within the available resources on the catalog add resources page.](media/entitlement-management-azure-role-assignments/azure-resources-catalog.png)
-5. On the **Select Azure Resources** pane, select either **Subscription** or **Management Group**. ![Screenshot of selecting the Azure resource type.](media/entitlement-management-azure-role-assignments/select-azure-resource-type.png)
-6. From the list, select which Azure subscription or management group that you want to add to the catalog. ![Screenshot of list of available Azure subscriptions.](media/entitlement-management-azure-role-assignments/azure-subscription-list.png)
-7. With the resource selected, select **Add**. ![screenshot of Azure resource added to catalog.](media/entitlement-management-azure-role-assignments/azure-catalog-selection.png)
+4. On the add resources page, select **Azure Resources**. ![Screenshot of Azure resources within the available resources on the catalog add resources page.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-azure-role-assignments/azure-resources-catalog.png)
+5. On the **Select Azure Resources** pane, select either **Subscription** or **Management Group**. ![Screenshot of selecting the Azure resource type.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-azure-role-assignments/select-azure-resource-type.png)
+6. From the list, select which Azure subscription or management group that you want to add to the catalog. ![Screenshot of list of available Azure subscriptions.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-azure-role-assignments/azure-subscription-list.png)
+7. With the resource selected, select **Add**. ![screenshot of Azure resource added to catalog.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-azure-role-assignments/azure-catalog-selection.png)
 
 ## Add an Azure RBAC role to an access package
 
 After you add an Azure resource to a catalog, you're now able to add it as a resource to access packages within that catalog. Azure resources can be added to both new, and existing, access packages. This section walks you through how to add an Azure RBAC role to an existing access package. To add an Azure RBAC role to an existing access package, you'd do the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
     Other least privilege roles that can complete this task include the Catalog owner or Access Package manager.
 2. Browse to **ID Governance** &gt; **Entitlement management** &gt; **Access package**.
 3. Select an existing access package you want to add the Azure RBAC roles to.
-4. On the access package overview page, select **Resources**. ![Screenshot of resource role option on an existing access package.](media/entitlement-management-azure-role-assignments/access-package-resource-roles.png)
+4. On the access package overview page, select **Resources**. ![Screenshot of resource role option on an existing access package.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-azure-role-assignments/access-package-resource-roles.png)
 5. On the add resources page, select **Azure Resources**.
-6. On the **Select Azure Resources** pane, select either **Subscription** or **Management Group**. ![Screenshot of selecting the Azure resource type.](media/entitlement-management-azure-role-assignments/select-azure-resource-type.png)
-7. From the list, select which Azure subscription or management group that you want to add to the access package. ![Screenshot of list of available Azure subscriptions.](media/entitlement-management-azure-role-assignments/azure-subscription-list.png)
-8. If choosing subscription, under Scope, choose where the role assignment applies. ![Screenshot of Azure scope.](media/entitlement-management-azure-role-assignments/azure-scope.png)
-9. For **Role Type**, you can select the following types: **Active**: For roles that should be permanently assigned. **Eligible**: For roles that require elevation via [Privileged Identity Management (PIM)](privileged-identity-management/pim-configure) when needed. ![Screenshot of selecting the role type for the Azure role.](media/entitlement-management-azure-role-assignments/azure-role-type.png)
-10. Select the Azure RBAC Role to assign. Both built-in roles and Azure Custom roles are available. ![Screenshot of selecting the Azure role.](media/entitlement-management-azure-role-assignments/azure-role-list.png)
+6. On the **Select Azure Resources** pane, select either **Subscription** or **Management Group**. ![Screenshot of selecting the Azure resource type.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-azure-role-assignments/select-azure-resource-type.png)
+7. From the list, select which Azure subscription or management group that you want to add to the access package. ![Screenshot of list of available Azure subscriptions.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-azure-role-assignments/azure-subscription-list.png)
+8. If choosing subscription, under Scope, choose where the role assignment applies. ![Screenshot of Azure scope.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-azure-role-assignments/azure-scope.png)
+9. For **Role Type**, you can select the following types: **Active**: For roles that should be permanently assigned. **Eligible**: For roles that require elevation via [Privileged Identity Management (PIM)](privileged-identity-management/pim-configure.md) when needed. ![Screenshot of selecting the role type for the Azure role.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-azure-role-assignments/azure-role-type.png)
+10. Select the Azure RBAC Role to assign. Both built-in roles and Azure Custom roles are available. ![Screenshot of selecting the Azure role.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-azure-role-assignments/azure-role-list.png)
 11. With the resource selected, select **Add** to add it to the access package.

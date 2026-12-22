@@ -36,9 +36,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This guide covers day-to-day operations for the Microsoft traffic profile in Global Secure Access. The Microsoft traffic profile routes Microsoft 365 and other Microsoft service traffic through the Global Secure Access infrastructure, enabling security controls and optimized routing for Microsoft cloud services.
 
-For initial deployment and configuration, see the [Global Secure Access deployment guide](/en-us/entra/architecture/gsa-deployment-guide-intro). For shared operational topics (roles, change management, metrics framework), see the [Common operations guide](how-to-operations-common). This article uses *GSA* as the abbreviation for Global Secure Access.
+For initial deployment and configuration, see the [Global Secure Access deployment guide](../architecture/gsa-deployment-guide-intro.md). For shared operational topics (roles, change management, metrics framework), see the [Common operations guide](how-to-operations-common.md). This article uses *GSA* as the abbreviation for Global Secure Access.
 
-Use the role assignments in this guide to identify the primary owner for each task. Role definitions live in the [Common operations guide](how-to-operations-common#roles-and-responsibilities). If your operating model uses different role names, map them to the ones used here.
+Use the role assignments in this guide to identify the primary owner for each task. Role definitions live in the [Common operations guide](how-to-operations-common.md#roles-and-responsibilities). If your operating model uses different role names, map them to the ones used here.
 
 ## Alerting and monitoring
 
@@ -455,7 +455,7 @@ foreach ($entry in $exportStatus.GetEnumerator()) {
 
 ### Sentinel integration
 
-Follow the same Sentinel integration steps as the [Private Access guide](how-to-operate-private-access#sentinel-integration--step-by-step). For the Microsoft traffic profile, focus on:
+Follow the same Sentinel integration steps as the [Private Access guide](how-to-operate-private-access.md#sentinel-integration--step-by-step). For the Microsoft traffic profile, focus on:
 
 1. Enable analytics rules for unusual Microsoft 365 access patterns.
 2. Configure alerts for denied Microsoft traffic (which typically indicates a misconfiguration).

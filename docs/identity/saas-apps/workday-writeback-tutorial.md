@@ -45,7 +45,7 @@ The objective of this article is to show the steps you need to perform to writeb
 
 ## Overview
 
-After you set up inbound provisioning integration using either [Workday to on-premises AD](workday-inbound-tutorial) provisioning app or [Workday to Microsoft Entra ID](workday-inbound-cloud-only-tutorial) provisioning app, you can optionally configure the Workday Writeback app to write contact information such as work email and phone number to Workday.
+After you set up inbound provisioning integration using either [Workday to on-premises AD](workday-inbound-tutorial.md) provisioning app or [Workday to Microsoft Entra ID](workday-inbound-cloud-only-tutorial.md) provisioning app, you can optionally configure the Workday Writeback app to write contact information such as work email and phone number to Workday.
 
 ### Who is this user provisioning solution best suited for?
 
@@ -55,7 +55,7 @@ This Workday Writeback user provisioning solution is ideally suited for:
 
 ## Configure integration system user in Workday
 
-Refer to the section [configure integration system user](workday-inbound-tutorial#configure-integration-system-user-in-workday) for creating a Workday integration system user account with permissions to retrieve worker data.
+Refer to the section [configure integration system user](workday-inbound-tutorial.md#configure-integration-system-user-in-workday) for creating a Workday integration system user account with permissions to retrieve worker data.
 
 ## Configuring Microsoft Entra attribute writeback to Workday
 
@@ -69,7 +69,7 @@ Follow these instructions to configure writeback of user email addresses and use
 
 **To configure Workday Writeback connector:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. Search for **Workday Writeback**, and add that app from the gallery.
 4. After the app is added and the app details screen is shown, select **Provisioning**.
@@ -91,7 +91,7 @@ In this section, you configure how writeback attributes flow from Microsoft Entr
 3. In the **Attribute mappings** section, update the matching ID to indicate the attribute in Microsoft Entra ID where the Workday worker ID or employee ID is stored. A popular matching method is to synchronize the Workday worker ID or employee ID to extensionAttribute1-15 in Microsoft Entra ID, and then use this attribute in Microsoft Entra ID to match users back in Workday.
 4. Typically you map the Microsoft Entra ID *userPrincipalName* attribute to Workday *UserID* attribute and map the Microsoft Entra ID *mail* attribute to the Workday *EmailAddress* attribute.
 
-![Screenshot of the Microsoft Entra admin center.](../../includes/governance/media/workday-inbound-tutorial/workday-writeback-mapping.png)
+![Screenshot of the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/includes/governance/media/workday-inbound-tutorial/workday-writeback-mapping.png)
 5. Use the following guidance to map phone number attribute values from Microsoft Entra ID to Workday. See Writeback expression mapping examples to configure the right expression mapping for each attribute.
 
     | Workday phone attribute | Expected value | Mapping guidance |
@@ -129,15 +129,15 @@ This section provides examples for configuring the Workday Writeback application
 
 ### Timing the writeback for pre-hires
 
-In a typical Workday integration with Microsoft Entra ID, inbound user provisioning app - [Workday to on-premises Active Directory](workday-inbound-tutorial) or [Workday to Microsoft Entra ID](workday-inbound-cloud-only-tutorial) - creates a new Microsoft Entra account for pre-hires generating unique email and userPrincipalName for the user.
+In a typical Workday integration with Microsoft Entra ID, inbound user provisioning app - [Workday to on-premises Active Directory](workday-inbound-tutorial.md) or [Workday to Microsoft Entra ID](workday-inbound-cloud-only-tutorial.md) - creates a new Microsoft Entra account for pre-hires generating unique email and userPrincipalName for the user.
 
 By default, the Workday Writeback app tries to set the work email and userID values on the Workday account immediately after the user is created in Microsoft Entra ID.
 
 To delay the UserID or Email writeback so that it happens on or after the hire date, follow these steps:
 
 1. There's an attribute in Microsoft Entra ID called *employeeHireDate* in which you can capture the user's employment start date.
-2. If you're using [Workday to on-premises Active Directory](workday-inbound-tutorial) provisioning job, configure it to flow the Workday *StatusHireDate* field to an attribute in on-premises Active Directory (for example, *extensionAttribute8*). Configure Microsoft Entra Connect to sync the on-premises value to *employeeHireDate* in Microsoft Entra ID.
-3. If you're using [Workday to Microsoft Entra ID](workday-inbound-cloud-only-tutorial) provisioning job, configure it to flow the Workday *StatusHireDate* field directly to *employeeHireDate* attribute in Microsoft Entra ID.
+2. If you're using [Workday to on-premises Active Directory](workday-inbound-tutorial.md) provisioning job, configure it to flow the Workday *StatusHireDate* field to an attribute in on-premises Active Directory (for example, *extensionAttribute8*). Configure Microsoft Entra Connect to sync the on-premises value to *employeeHireDate* in Microsoft Entra ID.
+3. If you're using [Workday to Microsoft Entra ID](workday-inbound-cloud-only-tutorial.md) provisioning job, configure it to flow the Workday *StatusHireDate* field directly to *employeeHireDate* attribute in Microsoft Entra ID.
 
     Note
 
@@ -148,7 +148,7 @@ To delay the UserID or Email writeback so that it happens on or after the hire d
     IgnoreFlowIfNullOrEmpty(IIF(DateDiff("d", Now(), CDate([employeeHireDate])) >= 0, "", [userPrincipalName]))
     ```
 
-    The previous expression uses the [DateDiff](../app-provisioning/functions-for-customizing-application-data#datediff) function to evaluate the difference between *employeeHireDate* and today's date in UTC obtained using [Now](../app-provisioning/functions-for-customizing-application-data#now) function. If *employeeHireDate* is greater than or equal to today's date, then it updates the UserID. Else it returns an empty value and the [IgnoreFlowIfNullOrEmpty](../app-provisioning/functions-for-customizing-application-data#ignoreflowifnullorempty) function excludes this attribute from Writeback.
+    The previous expression uses the [DateDiff](../app-provisioning/functions-for-customizing-application-data.md#datediff) function to evaluate the difference between *employeeHireDate* and today's date in UTC obtained using [Now](../app-provisioning/functions-for-customizing-application-data.md#now) function. If *employeeHireDate* is greater than or equal to today's date, then it updates the UserID. Else it returns an empty value and the [IgnoreFlowIfNullOrEmpty](../app-provisioning/functions-for-customizing-application-data.md#ignoreflowifnullorempty) function excludes this attribute from Writeback.
 
 Important
 
@@ -160,7 +160,7 @@ For the phone number writeback operation to be successful, it's important to sen
 
 This example assumes that the phone number value in Microsoft Entra ID for *telephoneNumber* or *mobile* has the format `+<isdCode><space><phoneNumber>`.  Example: If the phone number value is set to `+1 1112223333` or `+1 (111) 222-3333`, then `1` is the ISD Code and the country code name corresponding to it's `USA`.
 
-Use these regular expression mappings to send the right country code name and country code number to Workday. You can use either *telephoneNumber* or *mobile* as the source attribute. The following examples use *telephoneNumber*. All expressions here use the [Replace](../app-provisioning/functions-for-customizing-application-data#replace) function.
+Use these regular expression mappings to send the right country code name and country code number to Workday. You can use either *telephoneNumber* or *mobile* as the source attribute. The following examples use *telephoneNumber*. All expressions here use the [Replace](../app-provisioning/functions-for-customizing-application-data.md#replace) function.
 
 **Example mapping for *WorkphoneLandlineNumber* or *WorkphoneMobileNumber***
 
@@ -176,7 +176,7 @@ Replace([telephoneNumber], , "\\+(?<isdCode>\\d*) (?<phoneNumber>.*)", , "${isdC
 
 **Example mapping for *WorkphoneLandlineCountryCodeName* or *WorkphoneMobileCountryCodeName***
 
-The next expression extracts the isdCode and uses [Switch](../app-provisioning/functions-for-customizing-application-data#switch) function to look up the right country code name to send to Workday.
+The next expression extracts the isdCode and uses [Switch](../app-provisioning/functions-for-customizing-application-data.md#switch) function to look up the right country code name to send to Workday.
 
 ```C
 Switch(Replace([telephoneNumber], , "\\+(?<isdCode>\\d*) (?<phoneNumber>.*)", , "${isdCode}", , ), "USA",
@@ -301,12 +301,12 @@ Once the Workday provisioning app configurations are complete, you can turn on t
 
 Tip
 
-By default when you turn on the provisioning service, it initiates provisioning operations for all users in scope. If there are errors in the mapping or Workday data issues, then the provisioning job might fail and go into the quarantine state. To avoid this, as a best practice, we recommend configuring the **Source Object Scope** filter and testing your attribute mappings with a few test users using the [provision on demand](../app-provisioning/provision-on-demand) feature before launching the full sync for all users. Once you have verified that the mappings work and are giving you the desired results, then you can either remove the filter or gradually expand it to include more users.
+By default when you turn on the provisioning service, it initiates provisioning operations for all users in scope. If there are errors in the mapping or Workday data issues, then the provisioning job might fail and go into the quarantine state. To avoid this, as a best practice, we recommend configuring the **Source Object Scope** filter and testing your attribute mappings with a few test users using the [provision on demand](../app-provisioning/provision-on-demand.md) feature before launching the full sync for all users. Once you have verified that the mappings work and are giving you the desired results, then you can either remove the filter or gradually expand it to include more users.
 
 1. In the **Provisioning** tab, set the **Provisioning Status** to **On**.
 2. In the **Scope** dropdown, select **Sync all users and groups**. With this option, the Writeback app writes back mapped attributes of all users from Microsoft Entra ID to Workday, subject to the scoping rules defined under **Mappings** &gt; **Source Object Scope**.
 
-![Select Writeback scope](media/sap-successfactors-inbound-provisioning/select-writeback-scope.png)
+![Select Writeback scope](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/select-writeback-scope.png)
 
     Note
 
@@ -316,7 +316,7 @@ By default when you turn on the provisioning service, it initiates provisioning 
 5. At any time, check the **Provisioning logs** tab in the Entra admin center to see what actions the provisioning service performs. The audit logs lists all individual sync events performed by the provisioning service, such as which users are imported from the source and exported to the target application.
 6. Once the initial sync is completed, it writes a summary report in the **Provisioning** tab.
 
-![Provisioning progress bar](media/sap-successfactors-inbound-provisioning/prov-progress-bar-stats.png)
+![Provisioning progress bar](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/prov-progress-bar-stats.png)
 
 ## Known issues and limitations
 

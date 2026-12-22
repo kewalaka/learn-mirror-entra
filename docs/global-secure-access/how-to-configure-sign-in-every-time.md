@@ -40,10 +40,10 @@ Before you begin, review the prerequisites, including the Global Secure Access c
 
 ## Prerequisites
 
-- A configured Global Secure Access Private Access setup, using [Quick Access](how-to-configure-quick-access) or [per-app access](how-to-configure-per-app-access).
-- A [Microsoft Entra Private Access license](overview-what-is-global-secure-access#licensing-overview).
-- The [Global Secure Access client for Windows](how-to-install-windows-client), version **2.34.222 or later**, on supported pilot devices.
-- At least the [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) role to create and manage the policy.
+- A configured Global Secure Access Private Access setup, using [Quick Access](how-to-configure-quick-access.md) or [per-app access](how-to-configure-per-app-access.md).
+- A [Microsoft Entra Private Access license](overview-what-is-global-secure-access.md#licensing-overview).
+- The [Global Secure Access client for Windows](how-to-install-windows-client.md), version **2.34.222 or later**, on supported pilot devices.
+- At least the [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) role to create and manage the policy.
 
 ## Select applications and pilot users
 
@@ -51,7 +51,7 @@ Start with specific higher-risk applications rather than all private application
 
 Sign-in every time works with both Quick Access and per-app access. We recommend per-app targeting to avoid unexpected prompts for other resources included in a broad Quick Access configuration. For example, Windows devices joined to an on-premises domain periodically check in with a domain controller, which may trigger a sign in frequency related authentication prompt without an explicit user action. Setting up sign-in every time for specific per-app resources that require it helps avoid unexpected sign in prompts.
 
-As a deployment best practice, we also recommend following [Manage emergency access accounts in Microsoft Entra ID](../identity/role-based-access-control/security-emergency-access). Your emergency access accounts should be excluded from blocking policies, including the 'sign-in every time' policies.
+As a deployment best practice, we also recommend following [Manage emergency access accounts in Microsoft Entra ID](../identity/role-based-access-control/security-emergency-access.md). Your emergency access accounts should be excluded from blocking policies, including the 'sign-in every time' policies.
 
 1. Work with application owners to identify the applications that need sign-in every time. For example:
 
@@ -60,8 +60,8 @@ As a deployment best practice, we also recommend following [Manage emergency acc
     | Administrator jump box | System administrators connect through SSH or RDP to manage sensitive infrastructure |
     | Financial system | Staff submit or approve payments or other financial transactions |
     | Healthcare system | Authorized staff access patient records or other sensitive clinical data |
-2. Understand that this feature is triggered when a new network connection is established to the protected private application. It doesn't guarantee a fresh prompt for every command, transaction, or patient record. For the timing example, see [Reauthentication interval](concept-private-access-sign-in-every-time#reauthentication-interval).
-3. Identify the corresponding Private Access enterprise applications. If the resources are part of a broad Quick Access configuration, consider [per-app access segmentation](tutorial-private-access-app-segmentation) to target them individually.
+2. Understand that this feature is triggered when a new network connection is established to the protected private application. It doesn't guarantee a fresh prompt for every command, transaction, or patient record. For the timing example, see [Reauthentication interval](concept-private-access-sign-in-every-time.md#reauthentication-interval).
+3. Identify the corresponding Private Access enterprise applications. If the resources are part of a broad Quick Access configuration, consider [per-app access segmentation](tutorial-private-access-app-segmentation.md) to target them individually.
 4. Select a small pilot group that represents the applications and client platforms you plan to support. Confirm that the sign-in frequency policies work as expected for these applications.
 5. Optionally, you could use **Report Only** mode in Conditional Access to validate which users the policy would apply to, and then use the Global Secure Access Traffic Logs to validate the versions of GSA client that these users are using.
 
@@ -78,7 +78,7 @@ Decide how to handle unsupported platforms before enforcement. The choice determ
     | Enforce only on Windows | Use the **Device platforms** condition to include Windows and leave non-Windows platforms out of scope | Supported Windows clients use sign-in every time. Other platforms aren't subject to this policy and can connect if their other access requirements are satisfied. |
     | Require enforcement across targeted platforms Don't exclude platforms from the policy | Supported Windows clients use sign-in every time. Global Secure Access blocks access from unsupported platforms or older Windows clients where enforcement applies. |  |
 
-For more information, see [Supported clients and platforms](concept-private-access-sign-in-every-time#supported-clients-and-platforms) and [Conditional Access device platform conditions](../identity/conditional-access/concept-conditional-access-conditions#device-platforms).
+For more information, see [Supported clients and platforms](concept-private-access-sign-in-every-time.md#supported-clients-and-platforms) and [Conditional Access device platform conditions](../identity/conditional-access/concept-conditional-access-conditions.md#device-platforms).
 
 ## Create the Conditional Access policy
 
@@ -92,7 +92,7 @@ Don't apply **Every time strict (preview)** to Office 365 applications or broadl
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies** and select **New policy**.
 3. Enter a descriptive name, such as **Private Access - Sign-in every time**.
 4. Under **Assignments** &gt; **Users**, include your selected pilot users or group.
-5. Under **Users** &gt; **Exclude**, configure your intended user or group exclusions. If you use emergency access accounts, we recommend excluding them or their dedicated group, following the [current emergency access guidance](../identity/role-based-access-control/security-emergency-access#conditional-access-considerations).
+5. Under **Users** &gt; **Exclude**, configure your intended user or group exclusions. If you use emergency access accounts, we recommend excluding them or their dedicated group, following the [current emergency access guidance](../identity/role-based-access-control/security-emergency-access.md#conditional-access-considerations).
 6. Under **Target resources** &gt; **Resources (formerly cloud apps)** &gt; **Include**, choose **Select resources** and select the Private Access enterprise applications identified earlier.
 7. Under **Conditions** &gt; **Device platforms**, apply your platform decision:
 
@@ -126,7 +126,7 @@ Enable the policy only for the selected pilot users and applications. Test actua
     | A user is excluded, or an application isn't targeted. | This policy doesn't enforce sign-in every time for that access. Other policies and access requirements still apply. |
 8. In the Microsoft Entra admin center, browse to **Entra ID** &gt; **Monitoring & health** &gt; **Sign-in logs**. Find the pilot sign-ins and review their **Conditional Access** details. Confirm the expected policy applies or is out of scope, and compare the results with access and prompts observed on the client.
 
-For help investigating policy results, see [Troubleshoot Conditional Access](../identity/conditional-access/troubleshoot-conditional-access). If an expected test fails, resolve it before expanding deployment.
+For help investigating policy results, see [Troubleshoot Conditional Access](../identity/conditional-access/troubleshoot-conditional-access.md). If an expected test fails, resolve it before expanding deployment.
 
 ## Expand deployment and monitor
 

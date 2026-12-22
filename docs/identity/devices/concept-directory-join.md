@@ -41,24 +41,24 @@ Any organization can deploy Microsoft Entra joined devices no matter the size or
 | **Definition** | - Joined only to Microsoft Entra ID requiring organizational account to sign in to the device |
 | **Primary audience** | - Suitable for both cloud-only and hybrid organizations.<br>- Applicable to all users in an organization |
 | **Device ownership** | - Organization |
-| **Operating Systems** | - All Windows 11 and Windows 10 devices except Home editions<br>- [Windows Enterprise multi-session Virtual Machines running in Azure](/en-us/azure/virtual-desktop/windows-multisession-faq#can-windows-enterprise-multi-session-be-microsoft-entra-joined)<br>- [Windows Server 2019 and newer Virtual Machines running in Azure](howto-vm-sign-in-azure-ad-windows) (Server core isn't supported)<br>- Apple devices running macOS 13 or newer<br>- Linux editions:<br>    - Ubuntu 22.04/24.04/26.04 LTS<br>    - Red Hat Enterprise Linux 9/10 LTS |
+| **Operating Systems** | - All Windows 11 and Windows 10 devices except Home editions<br>- [Windows Enterprise multi-session Virtual Machines running in Azure](https://learn.microsoft.com/en-us/azure/virtual-desktop/windows-multisession-faq#can-windows-enterprise-multi-session-be-microsoft-entra-joined)<br>- [Windows Server 2019 and newer Virtual Machines running in Azure](howto-vm-sign-in-azure-ad-windows.md) (Server core isn't supported)<br>- Apple devices running macOS 13 or newer<br>- Linux editions:<br>    - Ubuntu 22.04/24.04/26.04 LTS<br>    - Red Hat Enterprise Linux 9/10 LTS |
 | **Provisioning** | - Self-service: Windows Out of Box Experience (OOBE) or Settings<br>- Bulk enrollment<br>- Windows Autopilot<br>- (Public preview) Apple Automated Device Enrollment (applies to Apple devices only) |
-| **Device management** | - Mobile Device Management (example: Microsoft Intune)<br>- [Configuration Manager standalone or co-management with Microsoft Intune](/en-us/mem/configmgr/comanage/overview) |
-| **Key capabilities** | - single sign-on (SSO) to both cloud and on-premises resources<br>- Conditional Access<br>- [Self-service Password Reset and Windows Hello PIN reset on lock screen](../authentication/howto-sspr-windows) |
+| **Device management** | - Mobile Device Management (example: Microsoft Intune)<br>- [Configuration Manager standalone or co-management with Microsoft Intune](https://learn.microsoft.com/en-us/mem/configmgr/comanage/overview) |
+| **Key capabilities** | - single sign-on (SSO) to both cloud and on-premises resources<br>- Conditional Access<br>- [Self-service Password Reset and Windows Hello PIN reset on lock screen](../authentication/howto-sspr-windows.md) |
 |  |  |
 
 ## **Device sign in options**
 
 The following are the supported sign-in options for Microsoft Entra joined devices. The availability of these options depends on the device's operating system and configuration. For example, Windows Hello for Business requires additional setup and may not be available on all devices.
 
-| Platform | Password | SmartCard | Microsoft Authenticatorphone sign-in | [Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/hello-planning-guide)/[Platform Credentials](macos-psso) | Web Sign-In | FIDO2 |
+| Platform | Password | SmartCard | Microsoft Authenticatorphone sign-in | [Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-planning-guide)/[Platform Credentials](macos-psso.md) | Web Sign-In | FIDO2 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Windows 10/11 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | macOS 13+ | ✅ | ✅ |  | ✅ |  |  |
 | Ubuntu 22.04/24.04/26.04 LTS | ✅ | ✅ | ✅ |  |  |  |
 | RHEL 9/10 | ✅ | ⚠️ Preview | ✅ |  |  |  |
 
-You sign in to Microsoft Entra joined devices using a Microsoft Entra account. Access to resources can be controlled based on your account and [Conditional Access policies](../conditional-access/policy-alt-all-users-compliant-hybrid-or-mfa) applied to the device.
+You sign in to Microsoft Entra joined devices using a Microsoft Entra account. Access to resources can be controlled based on your account and [Conditional Access policies](../conditional-access/policy-alt-all-users-compliant-hybrid-or-mfa.md) applied to the device.
 
 Administrators can secure and further control Microsoft Entra joined devices using Mobile Device Management (MDM) tools like Microsoft Intune or in co-management scenarios using Microsoft Configuration Manager. These tools provide a means to enforce organization-required configurations like:
 
@@ -67,9 +67,9 @@ Administrators can secure and further control Microsoft Entra joined devices usi
 - Software installation
 - Software updates
 
-Administrators can make organization applications available to Microsoft Entra joined devices using Configuration Manager to [Manage apps from the Microsoft Store for Business and Education](/en-us/mem/configmgr/apps/deploy-use/manage-apps-from-the-windows-store-for-business).
+Administrators can make organization applications available to Microsoft Entra joined devices using Configuration Manager to [Manage apps from the Microsoft Store for Business and Education](https://learn.microsoft.com/en-us/mem/configmgr/apps/deploy-use/manage-apps-from-the-windows-store-for-business).
 
-Microsoft Entra join can be accomplished using self-service options like the Out of Box Experience (OOBE), bulk enrollment, [Apple Automated Device Enrollment (public preview)](/en-us/mem/intune/enrollment/device-enrollment-program-enroll-macos), or [Windows Autopilot](/en-us/autopilot/enrollment-autopilot).
+Microsoft Entra join can be accomplished using self-service options like the Out of Box Experience (OOBE), bulk enrollment, [Apple Automated Device Enrollment (public preview)](https://learn.microsoft.com/en-us/mem/intune/enrollment/device-enrollment-program-enroll-macos), or [Windows Autopilot](https://learn.microsoft.com/en-us/autopilot/enrollment-autopilot).
 
 Microsoft Entra joined devices can still maintain single sign-on access to on-premises resources when they are on the organization's network. Devices that are Microsoft Entra joined can still authenticate to on-premises servers like file, print, and other applications.
 
@@ -92,11 +92,11 @@ The goal of Microsoft Entra joined devices is to simplify:
 - Cloud-based management of work-owned devices
 - Users to sign in to their devices with their Microsoft Entra ID or synced Active Directory work or school accounts.
 
-![A diagram showing Microsoft Entra joined devices interacting with an on-premises domain.](media/concept-directory-join/azure-ad-joined-device.png)
+![A diagram showing Microsoft Entra joined devices interacting with an on-premises domain.](https://learn.microsoft.com/en-us/entra/identity/devices/media/concept-directory-join/azure-ad-joined-device.png)
 
 Microsoft Entra join can be deployed by using any of the following methods:
 
-- [Windows Autopilot](/en-us/autopilot/windows-autopilot)
-- [Bulk deployment](/en-us/mem/intune/enrollment/windows-bulk-enroll)
-- [Self-service experience](device-join-out-of-box)
-- [Apple Automated Device Enrollment (public preview)](/en-us/mem/intune/enrollment/device-enrollment-program-enroll-macos)
+- [Windows Autopilot](https://learn.microsoft.com/en-us/autopilot/windows-autopilot)
+- [Bulk deployment](https://learn.microsoft.com/en-us/mem/intune/enrollment/windows-bulk-enroll)
+- [Self-service experience](device-join-out-of-box.md)
+- [Apple Automated Device Enrollment (public preview)](https://learn.microsoft.com/en-us/mem/intune/enrollment/device-enrollment-program-enroll-macos)

@@ -47,7 +47,7 @@ When a user lands on the "*Available*" tab, searches for requestable packages, o
 
 The following flow diagram, which can be selected to enlarge, illustrates the current logic used to determine if an access package appears in the browse/search view for a specific user:
 
-[![Diagram of access package visibility before October changes.](media/entitlement-management-access-package-visibility/visibility-diagram-small.png)](media/entitlement-management-access-package-visibility/visibility-diagram.png#lightbox)
+[![Diagram of access package visibility before October changes.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-visibility/visibility-diagram-small.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-visibility/visibility-diagram.png#lightbox)
 
 **Explaining the current visibility flow**
 

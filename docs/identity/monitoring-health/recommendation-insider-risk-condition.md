@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Protect your tenant with Insider Risk in Conditional Access - Microsoft Entra ID
 
-[Microsoft Entra recommendations](overview-recommendations) is a feature that provides you with personalized insights and actionable guidance to align your tenant with recommended best practices.
+[Microsoft Entra recommendations](overview-recommendations.md) is a feature that provides you with personalized insights and actionable guidance to align your tenant with recommended best practices.
 
 This article covers the recommendation to protect your tenant by enabling the Insider Risk condition in Conditional Access paired with Microsoft Purview Adaptive Protection. This recommendation is called `insiderRiskPolicy` in the recommendations API in Microsoft Graph.
 
@@ -53,11 +53,11 @@ Implementing a Conditional Access policy that blocks access to resources for hig
 1. Enable [Adaptive Protection](https://compliance.microsoft.com/insiderriskmgmt?viewid=dynamicriskprevention&amp;innerviewid=summary) in Microsoft Purview.
 
     - You must be a member of the Insider Risk Management or Insider Risk Management Admins role group in Microsoft Purview to configure Adaptive Protection.
-    - For information, see [Roles and role groups for Microsoft Purview](/en-us/microsoft-365/security/office-365-security/scc-permissions)
+    - For information, see [Roles and role groups for Microsoft Purview](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/scc-permissions)
 2. Create a [Conditional Access policy](https://entra.microsoft.com/#view/Microsoft_AAD_ConditionalAccess/CaTemplates.ReactView/templateIds%7E/%5B%2216aaa400-bfdf-4756-a420-ad2245d4cde8%22%5D) that includes the Insider Risk condition.
 
-    - You must be signed in as a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator) to view this template.
-    - For more information, see [Conditional Access conditions: Insider Risk](../conditional-access/concept-conditional-access-conditions#insider-risk).
+    - You must be signed in as a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator) to view this template.
+    - For more information, see [Conditional Access conditions: Insider Risk](../conditional-access/concept-conditional-access-conditions.md#insider-risk).
 
 ## License requirements
 

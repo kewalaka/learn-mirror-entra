@@ -45,7 +45,7 @@ Use on-demand provisioning to provision a user or group in seconds. Among other 
 
 ## How to use on-demand provisioning
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as the [Application Owner](/en-us/entra/identity/enterprise-apps/overview-assign-app-owners) or an [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as the [Application Owner](../enterprise-apps/overview-assign-app-owners.md) or an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 
 ::: zone pivot="app-provisioning"
 
@@ -60,7 +60,7 @@ Use on-demand provisioning to provision a user or group in seconds. Among other 
 
 Note
 
-Cross-tenant synchronization is currently not supported in [external tenants](/en-us/entra/external-id/customers/overview-customers-ciam).
+Cross-tenant synchronization is currently not supported in [external tenants](../../external-id/customers/overview-customers-ciam.md).
 
 1. Select your configuration, and then go to the **Provisioning** configuration page.
 
@@ -75,7 +75,7 @@ Cross-tenant synchronization is currently not supported in [external tenants](/e
     For Cloud HR provisioning app (Workday / SuccessFactors to Active Directory / Microsoft Entra ID), the input value is different. For Workday scenario, please provide "WorkerID" or "WID" of the user in Workday. For SuccessFactors scenario, please provide "personIdExternal" of the user in SuccessFactors.
 4. Select **Provision** at the bottom of the page.
 
-    [![Screenshot that shows the Microsoft Entra admin center UI for provisioning a user on demand.](media/provision-on-demand/on-demand-provision-user.png)](media/provision-on-demand/on-demand-provision-user.png#lightbox)
+    [![Screenshot that shows the Microsoft Entra admin center UI for provisioning a user on demand.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-on-demand/on-demand-provision-user.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-on-demand/on-demand-provision-user.png#lightbox)
 
 ## Understand the provisioning steps
 
@@ -87,9 +87,9 @@ The provisioning service attempts to authorize access to the target system by ma
 
 #### Troubleshooting tips
 
-- Ensure that you've provided valid credentials, such as the secret token and tenant URL, to the target system. The required credentials vary by application. For detailed configuration tutorials, see the [tutorial list](../saas-apps/tutorial-list).
+- Ensure that you've provided valid credentials, such as the secret token and tenant URL, to the target system. The required credentials vary by application. For detailed configuration tutorials, see the [tutorial list](../saas-apps/tutorial-list.md).
 - Make sure that the target system supports filtering on the matching attributes defined in the **Attribute mappings** pane. You might need to check the API documentation provided by the application developer to understand the supported filters.
-- For System for Cross-domain Identity Management (SCIM) applications, use a REST API tool like cURL. Such tools help you ensure that the application responds to authorization requests in the way that the Microsoft Entra provisioning service expects. Have a look at an [example request](use-scim-to-provision-users-and-groups#request-3).
+- For System for Cross-domain Identity Management (SCIM) applications, use a REST API tool like cURL. Such tools help you ensure that the application responds to authorization requests in the way that the Microsoft Entra provisioning service expects. Have a look at an [example request](use-scim-to-provision-users-and-groups.md#request-3).
 
 ### Step 2: Import user
 
@@ -114,7 +114,7 @@ The **View details** section shows the properties of the user that were imported
 
 ### Step 3: Determine if user is in scope
 
-Next, the provisioning service determines whether the user is in [scope](how-provisioning-works#scoping) for provisioning. The service considers aspects such as:
+Next, the provisioning service determines whether the user is in [scope](how-provisioning-works.md#scoping) for provisioning. The service considers aspects such as:
 
 - Whether the user is assigned to the application.
 - Whether scope is set to **Sync assigned** or **Sync all**.
@@ -132,8 +132,8 @@ The **View details** section shows the scoping conditions that were evaluated. Y
 
 #### Troubleshooting tips
 
-- Make sure that you've defined a valid scoping role. For example, avoid using the [Greater_Than operator](define-conditional-rules-for-provisioning-user-accounts#create-a-scoping-filter) with a noninteger value.
-- If the user doesn't have the necessary role, review the [tips for provisioning users assigned to the default access role](application-provisioning-config-problem-no-users-provisioned#provisioning-users-assigned-to-the-default-access-role).
+- Make sure that you've defined a valid scoping role. For example, avoid using the [Greater_Than operator](define-conditional-rules-for-provisioning-user-accounts.md#create-a-scoping-filter) with a noninteger value.
+- If the user doesn't have the necessary role, review the [tips for provisioning users assigned to the default access role](application-provisioning-config-problem-no-users-provisioned.md#provisioning-users-assigned-to-the-default-access-role).
 
 ### Step 4: Match user between source and target
 
@@ -159,7 +159,7 @@ Finally, the provisioning service takes an action, such as creating, updating, d
 
 Here's an example of what you might see after the successful on-demand provisioning of a user:
 
-[![Screenshot that shows the successful on-demand provisioning of a user.](media/provision-on-demand/success-on-demand-provision.png)](media/provision-on-demand/success-on-demand-provision.png#lightbox)
+[![Screenshot that shows the successful on-demand provisioning of a user.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-on-demand/success-on-demand-provision.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/provision-on-demand/success-on-demand-provision.png#lightbox)
 
 #### View details
 
@@ -167,7 +167,7 @@ The **View details** section displays the attributes that were modified in the t
 
 #### Troubleshooting tips
 
-- Failures for exporting changes can vary greatly. Check the [documentation for provisioning logs](../monitoring-health/howto-analyze-provisioning-logs#error-codes) for common failures.
+- Failures for exporting changes can vary greatly. Check the [documentation for provisioning logs](../monitoring-health/howto-analyze-provisioning-logs.md#error-codes) for common failures.
 - On-demand provisioning says the group or user can't be provisioned because they're not assigned to the application. There's a replication delay of up to a few minutes between when an object is assigned to an application and when that assignment is honored in on-demand provisioning. You may need to wait a few minutes and try again.
 
 ## Frequently asked questions

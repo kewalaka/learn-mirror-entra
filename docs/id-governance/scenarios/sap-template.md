@@ -62,15 +62,15 @@ Before you can design import and export workflows, you need to create a template
 1. From the "C:\Program Files\Microsoft ECMA2Host\Web Service Configuration Tool" folder, start the Web Service Configuration tool **wsconfigTool.exe**
 2. From the File-New menu, choose Create new SOAP Project
 
-[![Screenshot of create SOAP project.](media/sap-template/sap-template-1.png)](media/sap-template/sap-template-1.png#lightbox)
+[![Screenshot of create SOAP project.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-1.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-1.png#lightbox)
 
 1. Select on SOAP Project and choose Add new Web Service.
 
-[![Screenshot of add new web service.](media/sap-template/sap-template-12.png)](media/sap-template/sap-template-12.png#lightbox)
+[![Screenshot of add new web service.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-12.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-12.png#lightbox)
 
 1. Name your web service SAPECC, provide a URL to download WSDL published, enter SAPECC as namespace. Web Service name helps you to distinguish this web service in your template from others. Namespace defines a name of the Microsoft .NET namespace used to generate classes. Choose Basic authentication mode unless instructed otherwise by SAP administrator. Select Next.
 
-[![Screenshot of naming web service.](media/sap-template/sap-template-23.png)](media/sap-template/sap-template-23.png#lightbox)
+[![Screenshot of naming web service.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-23.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-23.png#lightbox)
 
 1. Provide credentials to connect to SAP ECC endpoint. Select Next.
 2. On the endpoints and operations page, ensure that the BAPIs are displayed and select Finish
@@ -79,17 +79,17 @@ Note
 
 if you see more than one endpoint, then you have both SOAP 1.2 and SOAP 1.1 bindings enabled. This causes the connector to fail. Modify your binding definition in SOAMANAGER and keep only one. Then re-add a web service.
 
-[![Screenshot of BAPIs.](media/sap-template/sap-template-45.png)](media/sap-template/sap-template-45.png#lightbox)
+[![Screenshot of BAPIs.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-45.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-45.png#lightbox)
 
 1. Save the project into C:\Program Files\Microsoft ECMA2Host\Service\ECMA folder.
 2. Select on Object Types tab and choose to add User object type. Select Ok.
 3. Expand Object Types tab and select on User type definition.
 
-[![Screenshot of object types.](media/sap-template/sap-template-46.png)](media/sap-template/sap-template-46.png#lightbox)
+[![Screenshot of object types.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-46.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-46.png#lightbox)
 
 1. Add the following attributes into schema and choose userName as the anchor.
 
-[![Screenshot of adding attributes.](media/sap-template/sap-template-47.png)](media/sap-template/sap-template-47.png#lightbox)
+[![Screenshot of adding attributes.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-47.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-47.png#lightbox)
 
 1. Save your project.
 
@@ -136,7 +136,7 @@ Only these two BAPIs are used to retrieve existing users from SAP ECC in this te
 | returnedSize | Int32 | Sequence |  |
 | usersTable | SAPECC.TABLE\_OF\_BAPIUSNAME | Sequence | new TABLE\_OF\_BAPIUSNAME() |
 
-[![Screenshot of full import operation workflow.](media/sap-template/sap-template-48.png)](media/sap-template/sap-template-48.png#lightbox)
+[![Screenshot of full import operation workflow.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-48.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-48.png#lightbox)
 
 1. From the Toolbox, drag and drop four Assign activities inside your Sequence activity and set these values:
 
@@ -147,28 +147,28 @@ selRangeTable.item(0).SIGN = "I" selRangeTable.item(0).OPTION = "GT" selRangeTab
 
 These parameters used to call the BAPI\_USER\_GETLIST function and to implement pagination.
 
-[![Screenshot of full import workflow.](media/sap-template/sap-template-49.png)](media/sap-template/sap-template-49.png#lightbox)
+[![Screenshot of full import workflow.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-49.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-49.png#lightbox)
 
 1. To implement pagination, from the Toolbox drag and drop the DoWhile activity inside your Sequence activity after the last Assign operation.
 2. On the right pane switch to the Properties tab and enter this condition for the DoWhile
 
 - cycle: `returnedSize = pageSize`
 
-[![Screenshot of returnedsize screen.](media/sap-template/sap-template-2.png)](media/sap-template/sap-template-2.png#lightbox)
+[![Screenshot of returnedsize screen.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-2.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-2.png#lightbox)
 
 1. Select on the Variables and add currentPageNumber property of int32 type within DoWhile cycle with default value of 0.
 
-[![Screenshot of dowhile screen.](media/sap-template/sap-template-3.png)](media/sap-template/sap-template-3.png#lightbox)
+[![Screenshot of dowhile screen.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-3.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-3.png#lightbox)
 
 1. Optional step: if you plan to implement Delta Import workflow, then from the Toolbox drag and drop Assign activity inside your Sequence activity after DoWhile cycle. Set this value:
 
 - `customData(schemaType.Name + "_lastImportTime") = DateTimeOffset.UtcNow.Ticks.ToString()` This saves the date and time of the last full import run and this timestamp can later be used in Delta Import workflow.
 
-[![Screenshot of the customdata screen.](media/sap-template/sap-template-4.png)](media/sap-template/sap-template-4.png#lightbox)
+[![Screenshot of the customdata screen.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-4.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-4.png#lightbox)
 
 1. From the Toolbox, drag and drop Sequence activity inside your DoWhile activity. Drag and drop WebServiceCall activity inside that Sequence activity and select SAPECC service name, ZSAPCONNECTORWS endpoint and BAPI\_USER\_GETLIST operation.
 
-[![Screenshot of dowhile sequence.](media/sap-template/sap-template-5.png)](media/sap-template/sap-template-5.png#lightbox)
+[![Screenshot of dowhile sequence.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-5.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-5.png#lightbox)
 
 1. Select on ... Arguments button to define parameters for web service call as follows:
 
@@ -187,11 +187,11 @@ These parameters used to call the BAPI\_USER\_GETLIST function and to implement 
 2. From the Toolbox, drag and drop IF activity inside your DoWhile activity after WebServiceCall activity. Specify this condition to check for non-empty response and absence of errors: `IsNothing(getListRetTable.item) OrElse getListRetTable.item.Count(Function(errItem) errItem.TYPE.Equals("E") = True) = 0`
 3. From the Toolbox, drag and drop Throw activity into Else branch of your IF activity to throw an error on unsuccessful import. Switch to the Properties tab and enter this expression for Exception property of the Throw activity: `New Exception(getListRetTable.item.First(Function(retItem) retItem.TYPE.Equals("E")).MESSAGE)`
 
-[![Screenshot of exception property.](media/sap-template/sap-template-6.png)](media/sap-template/sap-template-6.png#lightbox)
+[![Screenshot of exception property.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-6.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-6.png#lightbox)
 
 1. To process a list of imported users, drag and drop ForEachWithBodyFactory activity from the Toolbox into Then branch of your IF activity. Switch to Properties tab and select SAPECC.BAPIUSNAME as TypeArgument. Select on ... button and type this expression for values property: `if(usersTable.item,Enumerable.Empty(of BAPIUSNAME)())`
 
-[![Screenshot of IF activity.](media/sap-template/sap-template-7.png)](media/sap-template/sap-template-7.png#lightbox)
+[![Screenshot of IF activity.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-7.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-7.png#lightbox)
 
 1. From the Toolbox, drag and drop Sequence activity inside your ForEach activity. Having this Sequence activity window active, select on the Variables button and define these variables:
 
@@ -205,11 +205,11 @@ These parameters used to call the BAPI\_USER\_GETLIST function and to implement 
 
 Your IF activity looks like this:
 
-[![Screenshot of IF activity with foreach.](media/sap-template/sap-template-8.png)](media/sap-template/sap-template-8.png#lightbox)
+[![Screenshot of IF activity with foreach.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-8.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-8.png#lightbox)
 
 1. Drag and drop CreateCSEntryChangeScope activity inside your Sequence activity. In the DN property, enter schemaType.Name & item.USERNAME. In the CreateAnchorAttribute AnchorValue field enter item.username.
 
-[![Screenshot of CreateCSEntryChangeScope.](media/sap-template/sap-template-9.png)](media/sap-template/sap-template-9.png#lightbox)
+[![Screenshot of CreateCSEntryChangeScope.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-9.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-9.png#lightbox)
 
 1. To retrieve details of each user, from the Toolbox drag and drop WebServiceCall activity inside Sequence activity right before CreateAnchorAttribute activity. Select SAPECC service name, ZSAPCONNECTORWS endpoint and BAPI\_USER\_GET\_DETAIL operation. Select on ... Arguments button to define parameters for web service call as follows:
 
@@ -226,7 +226,7 @@ Your IF activity looks like this:
 
 1. Select OK. The warning sign disappears. The details of a user are stored in the above listed variables. Your IF activity looks like this:
 
-[![Screenshot of parameters.](media/sap-template/sap-template-10.png)](media/sap-template/sap-template-10.png#lightbox)
+[![Screenshot of parameters.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-10.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-10.png#lightbox)
 
 1. To check the results of the BAPI\_USER\_GET\_DETAIL operation, from the Toolbox, drag and drop IF activity and place it inside the Sequence activity in between WebServiceCall and CreateAnchorAttribute activities. Enter this condition: `IsNothing(getDetailRetTable.item) OrElse getDetailRetTable.item.Count(Function(errItem) errItem.TYPE.Equals("E") = True) = 0`
 
@@ -234,11 +234,11 @@ As missing user details shouldn't be treated as a catastrophic event, we want to
 
 1. Drag and drop Sequence activity into Then branch of IF activity. Drag and drop existing CreateAnchorAttribute activity to Sequence activity inside Then branch of IF activity. Your ForEach activity now looks like this:
 
-[![Screenshot of ForEach.](media/sap-template/sap-template-11.png)](media/sap-template/sap-template-11.png#lightbox)
+[![Screenshot of ForEach.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-11.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-11.png#lightbox)
 
 1. For each property of a user like city, company, department, email add IF activity after CreateAnchorAttribute activity and check for non-empty values by entering conditions like `Not string.IsNullOrEmpty(address.city)` and adding CreateAttributeChange activities into Then branch of that IF activity.
 
-[![Screenshot of CreateAttributeChange.](media/sap-template/sap-template-13.png)](media/sap-template/sap-template-13.png#lightbox)
+[![Screenshot of CreateAttributeChange.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-13.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-13.png#lightbox)
 
 For example: Add CreateAttributeChange activities for all user properties using this mapping table:
 
@@ -257,15 +257,15 @@ For example: Add CreateAttributeChange activities for all user properties using 
 
 1. Finally, add SetImportStatusCode activity after the last CreateAttributeChange activity. Set ErrorCode to Success in the Then branch. Add one more SetImportStatus code activity into Else branch and set ErrorCode to ImportErrorCustomContinueRun.
 
-[![Screenshot of SetImportStatusCode.](media/sap-template/sap-template-14.png)](media/sap-template/sap-template-14.png#lightbox)
+[![Screenshot of SetImportStatusCode.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-14.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-14.png#lightbox)
 
 1. Collapse Sequence activity inside ForEach activity so your DoWhile cycle looks like this:
 
-[![Screenshot of DoWhile cycle.](media/sap-template/sap-template-15.png)](media/sap-template/sap-template-15.png#lightbox)
+[![Screenshot of DoWhile cycle.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-15.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-15.png#lightbox)
 
 1. To retrieve the next page of users, update `selRangeTable.item(0).LOW` property. Drag and drop IF activity into Sequence activity within DoWhile. Place it after existing IF activity. Enter returnedSize&gt;0 as Condition. Add Assign activity into Then branch of IF activity and set `selRangeTable.item(0).LOW` to `usersTable.item(returnedSize-1).username`.
 
-[![Screenshot of DoWhile final.](media/sap-template/sap-template-16.png)](media/sap-template/sap-template-16.png#lightbox)
+[![Screenshot of DoWhile final.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-16.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-16.png#lightbox)
 
 You completed the definition of Full Import workflow.
 
@@ -291,21 +291,21 @@ There's no need to implement pagination in export workflows. There's only one ob
 | logOnData | SAPECC.BAPILOGOND | Sequence | new BAPILOGOND() |
 | bapiret2Table | SAPECC.TABLE\_OF\_BAPIRET2 | Sequence | new TABLE\_OF\_BAPIRET2() |
 
-[![Screenshot of export add workflow.](media/sap-template/sap-template-17.png)](media/sap-template/sap-template-17.png#lightbox)
+[![Screenshot of export add workflow.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-17.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-17.png#lightbox)
 
 1. As we defined userName property as an immutable ID, an anchor, we need to extract userName value from a collection of anchors of our export object. Drag and drop ForEachWithBodyFactory activity from the Toolbox into your Sequence activity. Replace **item** variable name with **anchor**, switch to properties and choose TypeArgument of `Microsoft.MetadirectoryServices.AnchorAttribute`. In the Value field, type `objectToExport.AnchorAttributes`.
 
-[![Screenshot of export add sequence.](media/sap-template/sap-template-18.png)](media/sap-template/sap-template-18.png#lightbox)
+[![Screenshot of export add sequence.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-18.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-18.png#lightbox)
 
 1. To extract a string value of a userName anchor, drag and drop Switch activity inside the ForEach activity. In the popup window, select `Microsoft.IdentityManagement.MA.WebServices.Activities.Extensions.AnchorAttributeNameWrapper` type of a switch. Enter Expression value of: New AnchorAttributeNameWrapper(anchor.Name).
 2. Select on Add new case area of Switch activity. Type userName as Case Value. Drag and drop Assign activity into userName case body and assign anchor.Value.ToString() to userName variable.
 
-[![Screenshot of new case.](media/sap-template/sap-template-19.png)](media/sap-template/sap-template-19.png#lightbox)
+[![Screenshot of new case.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-19.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-19.png#lightbox)
 
 1. Now that we extracted userName value from exported object anchor property, we need to populate other structures like company, defaults, address, logon data that contain other SAP user details. We do this by cycling through collection of attribute changes.
 2. Collapse your ForEach activity and drag and drop another ForEachWithBothFactory activity inside your Sequence activity after the existing ForEach activity. Replace **item** variable name with **attributeChange**, switch to properties and choose TypeArgument of `Microsoft.MetadirectoryServices.AttributeChange`. In the Value field, type `objectToExport.AttributeChanges`.
 
-[![Screenshot of new sequence.](media/sap-template/sap-template-20.png)](media/sap-template/sap-template-20.png#lightbox)
+[![Screenshot of new sequence.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-20.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-20.png#lightbox)
 
 1. Drag and drop the Switch activity into the body of your ForEach activity.
 2. In the popup menu, select `Microsoft.IdentityManagement.MA.WebServices.Activities.Extensions.AttributeNameWrapper` and select Ok.
@@ -313,7 +313,7 @@ There's no need to implement pagination in export workflows. There's only one ob
 4. Select on Add new case area of Switch activity and type a case value of **city**.
 5. Drag and drop Assign activity into the body of this case. Assign `attributeChange.ValueChanges(0).Value.ToString()` to address.city.
 
-[![Screenshot of new export add workflow.](media/sap-template/sap-template-21.png)](media/sap-template/sap-template-21.png#lightbox)
+[![Screenshot of new export add workflow.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-21.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-21.png#lightbox)
 
 1. Add other missing cases and assignments. Use this mapping table as a guide:
 
@@ -333,12 +333,12 @@ There's no need to implement pagination in export workflows. There's only one ob
 
 Here, export\_password is a special virtual attribute that is always defined in the schema and can be used to pass an initial password of user being created.
 
-[![Screenshot of cases.](media/sap-template/sap-template-22.png)](media/sap-template/sap-template-22.png#lightbox)
+[![Screenshot of cases.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-22.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-22.png#lightbox)
 
 1. Collapse your ForEach activity and drag and drop the IF activity into the Sequence activity, after the second ForEach activity, to validate the user properties, before submitting the create user request. We need at least 3 non-empty values: username, last name, initial password. Enter this condition: `(String.IsNullOrEmpty(address.lastname) = False ) AND (String.IsNullOrEmpty(userName) = False) AND (String.IsNullOrEmpty(password.BAPIPWD1) = False)`
 2. In the Else branch of IF activity, add one more IF activity as we want to throw different errors depending on what is missing. Enter condition value: String.IsNullOrEmpty(userName). Drag and Drop `CreateCSEntryChangeResult` activities into both branches of the second IF activity and set up ErrorCode of `ExportErrorMissingAnchorComponent` and `ExportErrorMissingProvisioningAttribute`.
 
-[![Screenshot of second IF activity.](media/sap-template/sap-template-24.png)](media/sap-template/sap-template-24.png#lightbox)
+[![Screenshot of second IF activity.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-24.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-24.png#lightbox)
 
 1. Drag and drop Sequence activity in the empty Then branch of the first IF activity. Drag and drop WebSeviceCall activity inside the Sequence activity. Select SAPECC service name, ZSAPCONNECTORWS endpoint and BAPI\_USER\_CREATE1 operation. Select on ... Arguments button to define parameters for web service call as follows:
 
@@ -355,24 +355,24 @@ Here, export\_password is a special virtual attribute that is always defined in 
 
 1. Select OK. The warning sign disappears.
 
-[![Screenshot of workflow after parameters.](media/sap-template/sap-template-25.png)](media/sap-template/sap-template-25.png#lightbox)
+[![Screenshot of workflow after parameters.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-25.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-25.png#lightbox)
 
 1. To process create user request results, drag and drop IF activity inside the Sequence activity after the WebServiceCall activity. Enter the following condition: `IsNothing (bapiret2Table.item) OrElse bapiret2Table.item.Count(Function(errItem) errItem.TYPE.Equals("E") = True) <> 0`
 2. If we get no errors, we assume that export operation completed successfully, and we want to indicate successful export of this object by creating CSEntryChangeResult with Success status. Drag and drop CreateCSEntryChangeResult activity into Else branch of your IF activity and select Success error code.
 3. Optional: If the web service call returns a generated account name of a user, we need to update an anchor value of exported object. To do that, drag and drop `CreateAttrubuteChange`activity inside the `CreateCSEntryChangeResult` activity and select to Add a userName. Then drag and drop `CreateValueChange` activity inside the `CreateAttributeChange` activity and enter the variable name populated by a web service call activity. In this guide, you use the userName variable that isn't updated on export.
 
-[![Screenshot of updated sequence flow.](media/sap-template/sap-template-26.png)](media/sap-template/sap-template-26.png#lightbox)
+[![Screenshot of updated sequence flow.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-26.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-26.png#lightbox)
 
 1. The last step in the Export Add workflow is to handle and log export errors. Drag and drop Sequence activity into the empty Then branch of your IF activity.
 2. Drag and drop Log activity into Sequence activity. Switch to Properties tab and enter LogText value of: `bapiret2Table.item.First(Function(retItem) retItem.TYPE.Equals("E"))`.MESSAGE. Keep High logging level and Trace tag. This logs an error message into ConnectorsLog or the ECMA2Host event log when verbose tracing is enabled.
 3. Drag and drop Switch activity inside the Sequence activity after Log activity. In the popup window, select String type of the switch value. Enter the following expression: `bapiret2Table.item.First(Function(retItem) retItem.TYPE.Equals("E")).NUMBER`
 4. Select on Default case and drag and drop CreateCSEntryChangeResult activity into the body of this case. Choose ExportErrorInvalidProvisioningAttributeValue error code.
 
-[![Screenshot of new update to workflow.](media/sap-template/sap-template-27.png)](media/sap-template/sap-template-27.png#lightbox)
+[![Screenshot of new update to workflow.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-27.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-27.png#lightbox)
 
 1. Select on the Add new case area and type a case value of 224. Drag and drop `CreateCSEntryChangeResult` activity into the body of this case. Choose `ExportErrorCustomContinueRun` error code.
 
-[![Screenshot of final update to workflow.](media/sap-template/sap-template-28.png)](media/sap-template/sap-template-28.png#lightbox)
+[![Screenshot of final update to workflow.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-28.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-28.png#lightbox)
 
 You completed the definition of Export Add workflow.
 
@@ -395,7 +395,7 @@ There's no need to implement pagination in export workflows. There's only one ob
 
 1. As we defined userName property as an immutable ID, an anchor, we need to extract userName value from a collection of anchors of our export object. Drag and drop ForEachWithBodyFactory activity from the Toolbox into your Sequence activity. Replace **item** variable name with **anchor**, switch to properties and choose TypeArgument of `Microsoft.MetadirectoryServices.AnchorAttribute`. In the Value field, type `objectToExport.AnchorAttributes`.
 
-[![Screenshot of export delete operation workflow.](media/sap-template/sap-template-29.png)](media/sap-template/sap-template-29.png#lightbox)
+[![Screenshot of export delete operation workflow.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-29.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-29.png#lightbox)
 
 1. To extract a string value of a userName anchor, drag and drop Switch activity inside the ForEach activity. In the popup window, select `Microsoft.IdentityManagement.MA.WebServices.Activities.Extensions.AnchorAttributeNameWrapper` type of a switch. Enter Expression value of: New `AnchorAttributeNameWrapper(anchor.Name)`. Select on Add new case area of Switch activity. Type userName as Case Value. Drag and drop Assign activity into userName case body and assign `anchor.Value.ToString()` to userName variable.
 2. Drag and drop WebSeviceCall activity inside the Sequence activity after ForEach activity. Select SAPECC service name, ZSAPCONNECTORWS endpoint and BAPI\_USER\_DELETE operation. Select on ... Arguments button to define parameters for web service call as follows:
@@ -407,23 +407,23 @@ There's no need to implement pagination in export workflows. There's only one ob
 
 1. Select OK. The warning sign disappears.
 
-[![Screenshot of updated delete operation workflow.](media/sap-template/sap-template-30.png)](media/sap-template/sap-template-30.png#lightbox)
+[![Screenshot of updated delete operation workflow.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-30.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-30.png#lightbox)
 
 1. To process delete user request results drag and drop IF activity inside the Sequence activity after the WebServiceCall activity. Enter the following condition: `If(bapiRet2Table.item, Enumerable.Empty(Of BAPIRET2)()).Count(Function(errItem) errItem.TYPE.Equals("E") = True) <> 0`
 2. If we get no errors, we assume that delete operation completed successfully and we want to indicate successful export of this object by creating `CSEntryChangeResult` with Success status. Drag and drop `CreateCSEntryChangeResult` activity into Else branch of your IF activity and select Success error code.
 
-[![Screenshot of export delete workflow.](media/sap-template/sap-template-31.png)](media/sap-template/sap-template-31.png#lightbox)
+[![Screenshot of export delete workflow.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-31.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-31.png#lightbox)
 
 1. The last step in the Export Delete workflow is to handle and log export errors. Drag and drop Sequence activity into the empty Then branch of your IF activity.
 2. Drag and drop Log activity into Sequence activity. Switch to Properties tab and enter LogText value of: `bapiRetTable.item.First(Function(retItem) retItem.TYPE.Equals("E")= True).MESSAGE`. Keep High logging level and Trace tag. This logs an error message into the ConnectorsLog or ECMA2Host event log when verbose tracing is enabled.
 3. Drag and drop Switch activity inside the Sequence activity after Log activity. In the popup window, select String type of the switch value. Enter the following expression: `bapiret2Table.item.First(Function(retItem) retItem.TYPE.Equals("E")).NUMBER`
 4. Select on Default case and drag and drop CreateCSEntryChangeResult activity into the body of this case. Choose ExportErrorSyntaxViolation error code.
 
-[![Screenshot of update to export delete operation workflow.](media/sap-template/sap-template-32.png)](media/sap-template/sap-template-32.png#lightbox)
+[![Screenshot of update to export delete operation workflow.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-32.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-32.png#lightbox)
 
 1. Select on the Add new case area and type a case value of 124. Drag and drop `CreateCSEntryChangeResult` activity into the body of this case. Choose `ExportErrorCustomContinueRun` error code.
 
-[![Screenshot of final export delete operation workflow.](media/sap-template/sap-template-33.png)](media/sap-template/sap-template-33.png#lightbox)
+[![Screenshot of final export delete operation workflow.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-33.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-33.png#lightbox)
 
 You completed the definition of Export Delete workflow.
 
@@ -452,28 +452,28 @@ Export Replace workflow is almost identical to the Export Add workflow. The only
 
 Your Export Replace workflow looks like this:
 
-[![Screenshot of start of replace operation workflow.](media/sap-template/sap-template-35.png)](media/sap-template/sap-template-35.png#lightbox)
+[![Screenshot of start of replace operation workflow.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-35.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-35.png#lightbox)
 
 1. As we defined userName property as an immutable ID, an anchor, we need to extract userName value from a collection of anchors of our export object. Drag and drop ForEachWithBodyFactory activity from the Toolbox into your Sequence activity. Replace **item** variable name with **anchor**, switch to properties and choose TypeArgument of `Microsoft.MetadirectoryServices.AnchorAttribute`. In the Value field, type `objectToExport.AnchorAttributes`.
 
-[![Screenshot of update to replace operation workflow.](media/sap-template/sap-template-36.png)](media/sap-template/sap-template-36.png#lightbox)
+[![Screenshot of update to replace operation workflow.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-36.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-36.png#lightbox)
 
 1. To extract a string value of a userName anchor, drag and drop Switch activity inside the ForEach activity. In the popup window, select `Microsoft.IdentityManagement.MA.WebServices.Activities.Extensions.AnchorAttributeNameWrapper` type of a switch. Enter Expression value of: New `AnchorAttributeNameWrapper(anchor.Name)`. Select on Add new case area of Switch activity. Type userName as Case Value. Drag and drop Assign activity into userName case body and assign `anchor.Value.ToString()` to userName variable. Your Export Replace workflow looks like this:
 
-[![Screenshot of another update to replace operation workflow.](media/sap-template/sap-template-37.png)](media/sap-template/sap-template-37.png#lightbox)
+[![Screenshot of another update to replace operation workflow.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-37.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-37.png#lightbox)
 
 1. Now that we extracted userName value from exported object anchor property, we need to populate other structures like company, defaults, address, logon data that contain other SAP user details. We do this by cycling through collection of all attributes defined in the schema.
 2. Collapse your ForEach activity and drag and drop another ForEachWithBothFactory activity inside your Sequence activity after the existing ForEach activity. Replace **item** variable name with **schemaAttr**, switch to properties and choose TypeArgument of `Microsoft.MetadirectoryServices.SchemaAttribute`. In the Value field, type `schemaType.Attributes`.
 
-[![Screenshot of replace operation sequence activity.](media/sap-template/sap-template-38.png)](media/sap-template/sap-template-38.png#lightbox)
+[![Screenshot of replace operation sequence activity.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-38.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-38.png#lightbox)
 
 1. Drag and drop the Sequence activity into the body of your ForEach activity. On the bottom left, find the Variables button and select it to expand a list of variables defined within this Sequence. Add the following variable: xValue of String type. Drag and drop Assign activity into your Sequence activity. Assign xValue the expression of: `If(objectToExport.AttributeChanges.Contains(schemaAttr.Name), objectToExport.AttributeChanges(schemaAttr.Name).ValueChanges(0).Value.ToString(), String.Empty)` It either extracts the changes staged for export for this attribute, or initializes it with an empty string. Your Export Replace workflow looks like this:
 
-[![Screenshot of update to the replace sequence.](media/sap-template/sap-template-39.png)](media/sap-template/sap-template-39.png#lightbox)
+[![Screenshot of update to the replace sequence.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-39.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-39.png#lightbox)
 
 1. Drag and drop the Switch activity after Assign activity. In the popup menu, select `Microsoft.IdentityManagement.MA.WebServices.Activities.Extensions.AttributeNameWrapper` and select Ok. Enter the following expression: New `AttributeNameWrapper(schemaAttr.Name)`. You'll see a warning icon in the top right corner of your Switch activity about unhandled attributes defined in the schema and not assigned to any property. Select on Add new case area of Switch activity and type a case value of **city**. Drag and drop Sequence activity into the body of this case. Drag and drop the Assign activity into the body of this case. Assign "X" value to addressX.city. Drag and drop another Assign activity into the body of this case. Assign xValue to address.city. Your Export Replace workflow looks like this:
 
-[![Screenshot of drag and drop switch activity.](media/sap-template/sap-template-40.png)](media/sap-template/sap-template-40.png#lightbox)
+[![Screenshot of drag and drop switch activity.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-40.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-40.png#lightbox)
 
 10.Add other missing cases and assignments. Use this mapping table as a guide:
 
@@ -492,10 +492,10 @@ Your Export Replace workflow looks like this:
 
 Your Export Replace workflow looks like this:
 
-[![Screenshot of second drag and drop switch activity.](media/sap-template/sap-template-41.png)](media/sap-template/sap-template-41.png#lightbox)
+[![Screenshot of second drag and drop switch activity.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-41.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-41.png#lightbox)
 
 1. Before calling BAPI\_USER\_CHANGE program, we need to check for non-empty username. Collapse both ForEach activities and drag and drop IF activity after the second ForEach activity. Enter the following condition: `String.IsNullOrEmpty(userName ) = False`
-2. When username is empty, we want to indicate that operation was unsuccessful. Drag and drop `CreateCSEntryChangeResult` activity into the Else branch of your IF activity and select `ExportErrorCustomContinueRun` error code. Your Export Replace workflow looks like this: [![Screenshot of CreateCSEntryChangeResult activity.](media/sap-template/sap-template-42.png)](media/sap-template/sap-template-42.png#lightbox)
+2. When username is empty, we want to indicate that operation was unsuccessful. Drag and drop `CreateCSEntryChangeResult` activity into the Else branch of your IF activity and select `ExportErrorCustomContinueRun` error code. Your Export Replace workflow looks like this: [![Screenshot of CreateCSEntryChangeResult activity.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-42.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-42.png#lightbox)
 3. Drag and drop the Sequence activity in the empty Then branch of the first IF activity. Drag and drop WebSeviceCall activity inside the Sequence activity. Select SAPECC service name, ZSAPCONNECTORWS endpoint and BAPI\_USER\_CHANGE operation. Select on ... Arguments button to define parameters for web service call as follows:
 
 | Name | Direction | Type | Value |
@@ -513,14 +513,14 @@ Your Export Replace workflow looks like this:
 
 1. Select OK. The warning sign disappears. Your Export Replace workflow looks like this:
 
-[![Screenshot of BAPI_USER_CHANGE operation.](media/sap-template/sap-template-43.png)](media/sap-template/sap-template-43.png#lightbox)
+[![Screenshot of BAPI_USER_CHANGE operation.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-43.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-43.png#lightbox)
 
 1. To process change user request results, drag and drop the IF activity inside the Sequence activity after the WebServiceCall activity. Enter the following condition: `Not IsNothing(bapiret2Table.item) AndAlso bapiret2Table.item.Count(Function(errItem) errItem.TYPE.Equals("E") = True) <> 0`
 2. If we get no errors, we assume that export operation completed successfully, and we want to indicate successful export of this object by creating `CSEntryChangeResult` with Success status. Drag and drop `CreateCSEntryChangeResult` activity into Else branch of your IF activity and select Success error code.
 3. Drag and drop Sequence activity into Then branch of your IF activity. Add Log activity with LogText value of `string.Join("\n",bapiret2Table.item.Where(Function(retItem) retItem.TYPE.Equals("E")).Select(Function(r) r.MESSAGE))` and Error tag. Add `CreateCSEntryChangeResult` activity after Log activity with error code of `ExportErrorCustomContinueRun`. Your Export Replace workflow looks like this:
 
-[![Screenshot of final export replace workflow.](media/sap-template/sap-template-44.png)](media/sap-template/sap-template-44.png#lightbox)
+[![Screenshot of final export replace workflow.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-44.png)](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/sap-template/sap-template-44.png#lightbox)
 
 You completed the definition of Export Replace workflow.
 
-The next step is to configure [ECMA2Host Webservice connector](../../identity/app-provisioning/on-premises-sap-connector-configure) using this template.
+The next step is to configure [ECMA2Host Webservice connector](../../identity/app-provisioning/on-premises-sap-connector-configure.md) using this template.

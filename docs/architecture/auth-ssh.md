@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Secure Shell (SSH) is a network protocol that provides encryption for operating network services securely over an unsecured network. It's commonly used in systems like Unix and Linux. SSH replaces the Telnet protocol, which doesn't provide encryption in an unsecured network.
 
-Microsoft Entra ID provides a virtual machine (VM) extension for Linux-based systems that run on Azure. It also provides a client extension that integrates with the [Azure CLI](/en-us/cli/azure/) and the OpenSSH client.
+Microsoft Entra ID provides a virtual machine (VM) extension for Linux-based systems that run on Azure. It also provides a client extension that integrates with the [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/) and the OpenSSH client.
 
 You can use SSH authentication with Active Directory when you're:
 
@@ -48,7 +48,7 @@ You can use SSH authentication with Active Directory when you're:
 
 The following diagram shows the process of SSH authentication with Microsoft Entra ID:
 
-![Diagram of Microsoft Entra ID with the SSH protocol.](media/authentication-patterns/ssh-auth.png)
+![Diagram of Microsoft Entra ID with the SSH protocol.](https://learn.microsoft.com/en-us/entra/architecture/media/authentication-patterns/ssh-auth.png)
 
 The system includes the following components:
 

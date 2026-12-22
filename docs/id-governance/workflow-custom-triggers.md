@@ -35,20 +35,20 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Lifecycle Workflows allows you to trigger workflows to run automatically for users that meet the execution conditions of the workflow. There are many default attributes that you can use to trigger workflows, but sometimes you might require triggering a workflow based on a specific attribute not offered by default. Using custom attribute triggers, you can trigger a workflow to run for users based on when they move within your organization based on:
 
-- [Custom security attributes (CSA)](manage-workflow-custom-security-attribute)
+- [Custom security attributes (CSA)](manage-workflow-custom-security-attribute.md)
 - Directory extension attributes
 - On-premises extension attributes (1-15)
 - EmployeeOrgData attributes
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 ## Use custom attribute triggers in a new workflow using the Microsoft Entra admin center
 
 To use custom attribute triggers in a new workflow, do the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator) and [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference#attribute-assignment-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator) and [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-assignment-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **Create a workflow**.
 3. On the Workflows page, select a workflow template that you want to use a custom security attribute as part of the scope for.
 4. Enter the basic information such as display name, description, and administration scope.
@@ -62,7 +62,7 @@ To use custom attribute triggers in a new workflow, do the following steps:
 
 ## Add a custom attribute to an existing workflow trigger using the Microsoft Entra admin center
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator) and [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference#attribute-assignment-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator) and [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-assignment-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **workflows**.
 3. Select the workflow that you want to add a custom attribute to the trigger of.
 4. On the workflow overview page, select **Execution conditions**.
@@ -80,7 +80,7 @@ Currently the workflow and the workflow schedule must be enabled for attributes 
 
 The following image shows the potential differences in processing times for using regular attributes and custom attributes in the workflow trigger.
 
-![Screenshot of a comparison between regular and custom attribute processing timing in a workflow run.](media/workflow-custom-triggers/custom-attribute-timing.png)
+![Screenshot of a comparison between regular and custom attribute processing timing in a workflow run.](https://learn.microsoft.com/en-us/entra/id-governance/media/workflow-custom-triggers/custom-attribute-timing.png)
 
 In example A, the workflow is scheduled to run when the department attribute changes, it's 12:00 pm and the next target runs are at 1pm and 2pm:
 
@@ -95,4 +95,4 @@ In example B, the workflow is scheduled to run when the TestCustomSecurityAttrib
 - At 4:00 pm the user is detected to be in scope of the workflow (too late for the 4pm run)
 - In the 5pm run, the user gets processed by the workflow
 
-For frequently asked question about using custom attribute triggers within lifecycle workflows, see: [Lifecycle workflows FAQs](workflows-faqs).
+For frequently asked question about using custom attribute triggers within lifecycle workflows, see: [Lifecycle workflows FAQs](workflows-faqs.md).

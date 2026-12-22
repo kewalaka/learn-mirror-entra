@@ -38,14 +38,14 @@ There are three types of service accounts in Microsoft Entra ID: managed identit
 
 Learn more:
 
-- [Securing managed identities](service-accounts-managed-identities)
-- [Securing service principals](service-accounts-principal)
+- [Securing managed identities](service-accounts-managed-identities.md)
+- [Securing service principals](service-accounts-principal.md)
 
 Note
 
 We do not recommend user accounts as service accounts because they are less secure. This includes on-premises service accounts synced to Microsoft Entra ID, because they aren't converted to service principals. Instead, we recommend managed identities, or service principals, and the use of Conditional Access.
 
-Learn more: [What is Conditional Access?](../identity/conditional-access/overview)
+Learn more: [What is Conditional Access?](../identity/conditional-access/overview.md)
 
 ## Plan your service account
 
@@ -71,20 +71,20 @@ We recommend the following practices for service account privileges.
 ### Permissions
 
 - Don't assign built-in roles to service accounts
-    - See, [`oAuth2PermissionGrant` resource type](/en-us/graph/api/resources/oauth2permissiongrant)
+    - See, [`oAuth2PermissionGrant` resource type](https://learn.microsoft.com/en-us/graph/api/resources/oauth2permissiongrant)
 - The service principal is assigned a privileged role
-    - [Create a custom role in Microsoft Entra ID](../identity/role-based-access-control/custom-create)
+    - [Create a custom role in Microsoft Entra ID](../identity/role-based-access-control/custom-create.md)
 - Don't include service accounts as members of any groups with elevated permissions
-    - See, [Get-MgDirectoryRoleMember](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryrolemember):
+    - See, [Get-MgDirectoryRoleMember](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryrolemember):
 
 > 
 > `Get-MgDirectoryRoleMember`, and filter for objectType "Service Principal", or use`Get-MgServicePrincipal | % { Get-MgServicePrincipalAppRoleAssignment -ObjectId $_ }`
 
-- See, [Introduction to permissions and consent](../identity-platform/permissions-consent-overview) to limit the functionality a service account can access on a resource
+- See, [Introduction to permissions and consent](../identity-platform/permissions-consent-overview.md) to limit the functionality a service account can access on a resource
 - Service principals and managed identities can use Open Authorization (OAuth) 2.0 scopes in a delegated context impersonating a signed-on user, or as service account in the application context. In the application context, no one is signed in.
 - Confirm the scopes service accounts request for resources
     - If an account requests Files.ReadWrite.All, evaluate whether it needs File.Read.All
-    - [Microsoft Graph permissions reference](/en-us/graph/permissions-reference)
+    - [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference)
 - Ensure you trust the application developer, or API, with the requested access
 
 ### Duration
@@ -95,8 +95,8 @@ We recommend the following practices for service account privileges.
 
 After you understand the purpose, scope, and permissions, create your service account, use the instructions in the following articles.
 
-- [How to use managed identities for App Service and Azure Functions](/en-us/azure/app-service/overview-managed-identity?tabs=dotnet)
-- [Create a Microsoft Entra application and service principal that can access resources](../identity-platform/howto-create-service-principal-portal)
+- [How to use managed identities for App Service and Azure Functions](https://learn.microsoft.com/en-us/azure/app-service/overview-managed-identity?tabs=dotnet)
+- [Create a Microsoft Entra application and service principal that can access resources](../identity-platform/howto-create-service-principal-portal.md)
 
 Use a managed identity when possible. If you can't use a managed identity, use a service principal. If you can't use a service principal, then use a Microsoft Entra user account.
 
@@ -114,13 +114,13 @@ Use one of the following monitoring methods:
 
 - Microsoft Entra sign-in logs in the Azure portal
 - Export the Microsoft Entra sign-in logs to
-    - [Azure Storage documentation](/en-us/azure/storage/)
-    - [Azure Event Hubs documentation](/en-us/azure/event-hubs/), or
-    - [Azure Monitor Logs overview](/en-us/azure/azure-monitor/logs/data-platform-logs)
+    - [Azure Storage documentation](https://learn.microsoft.com/en-us/azure/storage/)
+    - [Azure Event Hubs documentation](https://learn.microsoft.com/en-us/azure/event-hubs/), or
+    - [Azure Monitor Logs overview](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-platform-logs)
 
 Use the following screenshot to see service principal sign-ins.
 
-![Screenshot of service principal sign-ins.](media/govern-service-accounts/service-accounts-govern-1.png)
+![Screenshot of service principal sign-ins.](https://learn.microsoft.com/en-us/entra/architecture/media/govern-service-accounts/service-accounts-govern-1.png)
 
 #### Sign-in log details
 
@@ -135,11 +135,11 @@ We recommend you export Microsoft Entra sign-in logs, and then import them into 
 
 Regularly review service account permissions and accessed scopes to see whether they can be reduced or eliminated.
 
-- See, [Get-MgServicePrincipalOauth2PermissionGrant](/en-us/powershell/module/microsoft.graph.applications/get-mgserviceprincipaloauth2permissiongrant)
+- See, [Get-MgServicePrincipalOauth2PermissionGrant](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/get-mgserviceprincipaloauth2permissiongrant)
 - See, [`AzureADAssessment`](https://github.com/AzureAD/AzureADAssessment) and confirm validity
 - Don't set service principal credentials to **Never expire**
 - Use certificates or credentials stored in Azure Key Vault, when possible
-    - [What is Azure Key Vault?](/en-us/azure/key-vault/general/basic-concepts)
+    - [What is Azure Key Vault?](https://learn.microsoft.com/en-us/azure/key-vault/general/basic-concepts)
 
 ### Recertify service account use
 
@@ -176,7 +176,7 @@ Deprovisioning includes the following tasks:
 
 After the associated application or script is deprovisioned:
 
-- [Sign-in logs in Microsoft Entra ID](../identity/monitoring-health/concept-sign-ins)and resource access by the service account
+- [Sign-in logs in Microsoft Entra ID](../identity/monitoring-health/concept-sign-ins.md)and resource access by the service account
     - If the account is active, determine how it's being used before continuing
 - For a managed service identity, disable service account sign-in, but don't remove it from the directory
 - Revoke service account role assignments and OAuth2 consent grants

@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Use Microsoft Accounts - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 Your B2B guest users can use their own personal Microsoft accounts for B2B collaboration without further configuration. Guest users can redeem your B2B collaboration invitations or complete your sign-up user flows using their personal Microsoft account.
 
@@ -48,21 +48,21 @@ Microsoft account is available by default in the list of **External Identities**
 
 ### Microsoft account in the invitation flow
 
-When you [invite a guest user](add-users-administrator) to B2B collaboration, you can specify their Microsoft account as the email address they'll use to sign in.
+When you [invite a guest user](add-users-administrator.md) to B2B collaboration, you can specify their Microsoft account as the email address they'll use to sign in.
 
-![Screenshot of invite using a Microsoft account.](media/microsoft-account/microsoft-account-invite.png)
+![Screenshot of invite using a Microsoft account.](https://learn.microsoft.com/en-us/entra/external-id/media/microsoft-account/microsoft-account-invite.png)
 
 ### Microsoft account in self-service sign-up user flows
 
-Microsoft account is an identity provider option for your self-service sign-up user flows. Users can sign up for your applications using their own Microsoft accounts. First, you'll need to [enable self-service sign-up](self-service-sign-up-user-flow) for your tenant. Then you can set up a user flow for the application, and select Microsoft account as one of the sign-in options.
+Microsoft account is an identity provider option for your self-service sign-up user flows. Users can sign up for your applications using their own Microsoft accounts. First, you'll need to [enable self-service sign-up](self-service-sign-up-user-flow.md) for your tenant. Then you can set up a user flow for the application, and select Microsoft account as one of the sign-in options.
 
-![Screenshot of the Microsoft account in a self-service sign-up user flow.](media/microsoft-account/microsoft-account-user-flow.png)
+![Screenshot of the Microsoft account in a self-service sign-up user flow.](https://learn.microsoft.com/en-us/entra/external-id/media/microsoft-account/microsoft-account-user-flow.png)
 
 ## Verifying the application's publisher domain
 
-As of November 2020, new application registrations show up as unverified in the user consent prompt, unless [the application's publisher domain is verified](../identity-platform/howto-configure-publisher-domain), ***and*** the company’s identity has been verified with the Microsoft Partner Network and associated with the application. For Microsoft Entra External ID user flows, the publisher’s domain appears only when using a Microsoft account or another Microsoft Entra tenant as the identity provider. To meet these new requirements, follow the steps below:
+As of November 2020, new application registrations show up as unverified in the user consent prompt, unless [the application's publisher domain is verified](../identity-platform/howto-configure-publisher-domain.md), ***and*** the company’s identity has been verified with the Microsoft Partner Network and associated with the application. For Microsoft Entra External ID user flows, the publisher’s domain appears only when using a Microsoft account or another Microsoft Entra tenant as the identity provider. To meet these new requirements, follow the steps below:
 
-1. [Verify your company identity using your Microsoft Partner Network (MPN) account](/en-us/partner-center/verification-responses). This process verifies information about your company and your company’s primary contact.
+1. [Verify your company identity using your Microsoft Partner Network (MPN) account](https://learn.microsoft.com/en-us/partner-center/verification-responses). This process verifies information about your company and your company’s primary contact.
 2. Complete the publisher verification process to associate your MPN account with your app registration using one of the following options:
-    - If the app registration for the Microsoft account identity provider is in a Microsoft Entra tenant, [verify your app in the App Registration portal](../identity-platform/mark-app-as-publisher-verified).
-    - If your app registration for the Microsoft account identity provider is in an Azure AD B2C tenant, [mark your app as publisher verified using Microsoft Graph APIs](../identity-platform/troubleshoot-publisher-verification#making-microsoft-graph-api-calls) (for example, using Graph Explorer).
+    - If the app registration for the Microsoft account identity provider is in a Microsoft Entra tenant, [verify your app in the App Registration portal](../identity-platform/mark-app-as-publisher-verified.md).
+    - If your app registration for the Microsoft account identity provider is in an Azure AD B2C tenant, [mark your app as publisher verified using Microsoft Graph APIs](../identity-platform/troubleshoot-publisher-verification.md#making-microsoft-graph-api-calls) (for example, using Graph Explorer).

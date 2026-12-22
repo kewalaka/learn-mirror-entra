@@ -60,7 +60,7 @@ The following sections contain examples of API requests and responses currently 
 
 ## Invoking the SCIM APIs
 
-Before you can call the SCIM API endpoints described in this article, you must enable the SCIM Provisioning API feature, configure billing, set up credentials, and obtain an access token. For step-by-step instructions, see [Enable the SCIM Provisioning API in Microsoft Entra ID](enable-scim-api).
+Before you can call the SCIM API endpoints described in this article, you must enable the SCIM Provisioning API feature, configure billing, set up credentials, and obtain an access token. For step-by-step instructions, see [Enable the SCIM Provisioning API in Microsoft Entra ID](enable-scim-api.md).
 
 If you're using the Microsoft Graph endpoint in the US Government cloud, use `https://graph.microsoft.us/rp/scim` as the base URL for SCIM API requests. The examples in this article use `https://graph.microsoft.com` to illustrate the global cloud endpoint.
 
@@ -70,15 +70,15 @@ SCIM APIs operate exclusively in application context (app-only token) and do not
 
 ## Mapping to Graph User and Group properties
 
-To learn how Microsoft Graph user and group properties map to SCIM user and group attributes, refer to [Microsoft Entra ID SCIM API schema reference](entra-id-scim-api-schema-documentation).
+To learn how Microsoft Graph user and group properties map to SCIM user and group attributes, refer to [Microsoft Entra ID SCIM API schema reference](entra-id-scim-api-schema-documentation.md).
 
 ## Throttling
 
-The same throttling guidance and service-specific throttling limits that apply to Microsoft Graph APIs also apply to Microsoft Entra ID SCIM APIs. For the throttling policies that apply to Microsoft Graph user and group APIs, see [Microsoft Graph throttling guidance](/en-us/graph/throttling) and [Microsoft Graph service-specific throttling limits for identity and access APIs](/en-us/graph/throttling-limits#identity-and-access-service-limits).
+The same throttling guidance and service-specific throttling limits that apply to Microsoft Graph APIs also apply to Microsoft Entra ID SCIM APIs. For the throttling policies that apply to Microsoft Graph user and group APIs, see [Microsoft Graph throttling guidance](https://learn.microsoft.com/en-us/graph/throttling) and [Microsoft Graph service-specific throttling limits for identity and access APIs](https://learn.microsoft.com/en-us/graph/throttling-limits#identity-and-access-service-limits).
 
 ## Errors
 
-For a list of common error codes returned by SCIM API endpoints, see [SCIM API error code reference](troubleshoot-scim-api-errors#scim-api-error-code-reference).
+For a list of common error codes returned by SCIM API endpoints, see [SCIM API error code reference](troubleshoot-scim-api-errors.md#scim-api-error-code-reference).
 
 ## Get Service Provider Config
 
@@ -401,7 +401,7 @@ Note
 
 To read Custom Security Attributes on users, the app also requires `CustomSecAttributeAssignment.Read.All` or `CustomSecAttributeAssignment.ReadWrite.All`.
 
-[`User.ReadBasic.All`](/en-us/graph/permissions-reference#userreadbasicall) limits responses to basic profile properties and supports filtering only on properties in the basic profile. Of the filters supported by this endpoint, `id` and `userName` meet this requirement. To use filters on `active`, `externalId`, `groups.value`, `mailNickname`, or `ownedGroups.value`, grant `User.Read.All` or `User.ReadWrite.All`.
+[`User.ReadBasic.All`](https://learn.microsoft.com/en-us/graph/permissions-reference#userreadbasicall) limits responses to basic profile properties and supports filtering only on properties in the basic profile. Of the filters supported by this endpoint, `id` and `userName` meet this requirement. To use filters on `active`, `externalId`, `groups.value`, `mailNickname`, or `ownedGroups.value`, grant `User.Read.All` or `User.ReadWrite.All`.
 
 ### Query parameters for List users
 
@@ -722,7 +722,7 @@ Upon success, the API returns HTTP Status 200.
 
 Note
 
-[`User.ReadBasic.All`](/en-us/graph/permissions-reference#userreadbasicall) limits responses to basic profile properties. To retrieve other user properties, grant `User.Read.All` or `User.ReadWrite.All`.
+[`User.ReadBasic.All`](https://learn.microsoft.com/en-us/graph/permissions-reference#userreadbasicall) limits responses to basic profile properties. To retrieve other user properties, grant `User.Read.All` or `User.ReadWrite.All`.
 
 ### Query parameters for Get user by ID
 
@@ -840,7 +840,7 @@ Upon success, the API returns HTTP Status 204.
 
 Note
 
-If your app only needs to update specific user attributes, use the least-privileged permission for those attributes. For details, see the [SCIM API application permissions](enable-scim-api#option-1-register-an-application-client-credentials-flow).
+If your app only needs to update specific user attributes, use the least-privileged permission for those attributes. For details, see the [SCIM API application permissions](enable-scim-api.md#option-1-register-an-application-client-credentials-flow).
 
 ### Constraints for Update a user
 

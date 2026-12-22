@@ -43,7 +43,7 @@ When you create or update rules for dynamic membership groups, you want to know 
 
 ## Prerequisites
 
-To evaluate the rule for dynamic membership groups, the administrator must be at least a [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+To evaluate the rule for dynamic membership groups, the administrator must be at least a [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 
 Warning
 
@@ -55,14 +55,14 @@ Assigning one of the required roles via indirect role assignment isn't supported
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups**.
 3. Select an existing dynamic group or create a new dynamic group, and then select **Dynamic membership rules**.
 
-    ![Screenshot of selections for viewing details of dynamic membership rules.](media/groups-dynamic-rule-validation/validate-tab.png)
+    ![Screenshot of selections for viewing details of dynamic membership rules.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-dynamic-rule-validation/validate-tab.png)
 4. On the **Validate Rules** tab, select users to validate their memberships. You can select 20 users or devices at one time.
 
-    ![Screenshot of the button for adding users in the process of validating a rule.](media/groups-dynamic-rule-validation/validate-tab-add-users.png)
+    ![Screenshot of the button for adding users in the process of validating a rule.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-dynamic-rule-validation/validate-tab-add-users.png)
 5. After you finish selecting users or devices, choose **Select**. Validation automatically starts. The validation results show whether a user is a member of the group or not.
 
-    ![Screenshot that shows the results of rule validation.](media/groups-dynamic-rule-validation/validate-tab-results.png)
+    ![Screenshot that shows the results of rule validation.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-dynamic-rule-validation/validate-tab-results.png)
 6. If the rule isn't valid or if there's a network problem, the results show **Unknown**. If the value is **Unknown**, select **View details**. The detailed error message describes the problem and the necessary actions.
 
-    ![Screenshot that shows detailed results of rule validation.](media/groups-dynamic-rule-validation/validate-tab-view-details.png)
+    ![Screenshot that shows detailed results of rule validation.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-dynamic-rule-validation/validate-tab-view-details.png)
 7. You can modify the rule to trigger a new validation of memberships. To see why a user isn't a member of the group, select **View details**. Verification details show the result of each expression that composes the rule. Select **OK** to close the details.

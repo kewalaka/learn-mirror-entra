@@ -52,7 +52,7 @@ To get started, you need the following items:
 
 To configure the integration of HashiCorp Boundary into Microsoft Entra ID, you need to add HashiCorp Boundary from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, enter **HashiCorp Boundary** in the search box.
 4. Select **HashiCorp Boundary** in the results panel and then add the app. Wait a few seconds while the app is added to your tenant.
@@ -61,40 +61,40 @@ To configure the integration of HashiCorp Boundary into Microsoft Entra ID, you 
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **HashiCorp Boundary** &gt; **Single sign-on**.
 3. Perform the following steps in the below section:
 
     1. Select **Go to application**.
 
-        ![Screenshot of showing the identity configuration.](common/go-to-application.png)
+        ![Screenshot of showing the identity configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/go-to-application.png)
     2. Copy **Application (client) ID** and use it later in the HashiCorp Boundary side configuration.
 
-        ![Screenshot of application client values.](common/application-id.png)
+        ![Screenshot of application client values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-id.png)
     3. Under **Endpoints** tab, copy **OpenID Connect metadata document** link and use it later in the HashiCorp Boundary side configuration.
 
-        ![Screenshot of showing the endpoints on tab.](common/endpoints.png)
+        ![Screenshot of showing the endpoints on tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/endpoints.png)
 4. Navigate to **Authentication** tab on the left menu and perform the following steps:
 
     1. In the **Redirect URIs** textbox, paste the **callback URL** value, which you have copied from HashiCorp Boundary side.
     2. In the **Front-channel logout URL** give the value as `<Hashicorp-Cluster-URL>:3000`and select **Configure**.
 
-        ![Screenshot of showing the redirect values.](common/authentication.png)
+        ![Screenshot of showing the redirect values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/authentication.png)
 5. Navigate to **Certificates & secrets** on the left menu and perform the following steps:
 
     1. Go to **Client secrets** tab and select **+New client secret**.
     2. Enter a valid **Description** in the textbox and select **Expires** days from the drop-down as per your requirement and select **Add**.
 
-        ![Screenshot of showing the client secrets value.](common/client-secret.png)
+        ![Screenshot of showing the client secrets value.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client-secret.png)
     3. Once you add a client secret, **Value** is generated. Copy the value and use it later in the HashiCorp Boundary side configuration.
 
-        ![Screenshot of showing how to add a client secret.](common/client.png)
+        ![Screenshot of showing how to add a client secret.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client.png)
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -108,7 +108,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to HashiCorp Boundary.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **HashiCorp Boundary**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment**dialog.
@@ -123,10 +123,10 @@ Below are the configuration steps to complete the OAuth/OIDC federation setup:
 1. Sign into the HashiCorp Boundary Cluster.
 2. Go to **Auth methods** and select **New**, select **OIDC**.
 
-    ![Screenshot of showing federation setup.](media/hashicorp-tutorial/new-auth-methods.png)
+    ![Screenshot of showing federation setup.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hashicorp-tutorial/new-auth-methods.png)
 3. Perform the following steps in the **New Auth Method** tab.
 
-    ![Screenshot of showing oidc setup at new auth method.](media/hashicorp-tutorial/new-auth.png)
+    ![Screenshot of showing oidc setup at new auth method.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hashicorp-tutorial/new-auth.png)
 
     a. In the **Name** field, enter the name for identification.
 
@@ -135,7 +135,7 @@ Below are the configuration steps to complete the OAuth/OIDC federation setup:
     c. Paste the **Open ID Connect metadata document** value in the **Issuer** field, which you have copied from Entra page and exclude `.well-known/openid-configuration` from the copied value.
 4. Perform the following steps for the fields shown in the below screenshot.
 
-    ![Screenshot of showing client id oidc setup.](media/hashicorp-tutorial/client-id.png)
+    ![Screenshot of showing client id oidc setup.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hashicorp-tutorial/client-id.png)
 
     a. In the **Client ID** field, paste the **Application ID** value, which you have copied from Entra page.
 
@@ -144,7 +144,7 @@ Below are the configuration steps to complete the OAuth/OIDC federation setup:
     c. In the **Signing Algorithms** field, select add to **rs256**.
 5. Perform the following steps for the fields shown in the below screenshot.
 
-    ![Screenshot of showing URL prefix oidc setup.](media/hashicorp-tutorial/save-button.png)
+    ![Screenshot of showing URL prefix oidc setup.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hashicorp-tutorial/save-button.png)
 
     a. In the **API URL Prefix**, enter the value of `<Hashicorp-Cluster-URL>`.
 

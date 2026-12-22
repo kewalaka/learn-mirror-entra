@@ -43,8 +43,8 @@ This article explains assignments for traffic forwarding profiles, including cus
 
 To manage assignments, you must have:
 
-- A [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator) role in Microsoft Entra ID to view and manage the traffic forwarding profile.
-- The required Global Secure Access product licenses. For details, see [What is Global Secure Access](overview-what-is-global-secure-access).
+- A [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator) role in Microsoft Entra ID to view and manage the traffic forwarding profile.
+- The required Global Secure Access product licenses. For details, see [What is Global Secure Access](overview-what-is-global-secure-access.md).
 - The latest supported Global Secure Access client on applicable devices. The minimum client version for user and group assignment is 1.7.376.0.
 
 ## How assignments are evaluated
@@ -71,7 +71,7 @@ If multiple enabled profiles for the same traffic type apply to a user and devic
     - **All users and devices**: All devices with the Global Secure Access client are in scope, subject to the device-platform assignment.
     - **Selected users and devices**: Select specific users, groups, or devices.
 
-    ![Screenshot of the Edit user and device assignments pane with All users and devices selected.](media/how-to-manage-users-groups-assignment/edit-user-device-assignments.png)
+    ![Screenshot of the Edit user and device assignments pane with All users and devices selected.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-manage-users-groups-assignment/edit-user-device-assignments.png)
 7. If you selected **Selected users and devices**, select the assignment link, choose the users, groups, and devices, and then select **Select**.
 8. Select **Save**.
 
@@ -107,7 +107,7 @@ To assign a profile to all devices on a specific platform:
 
 ## Automatic assignment through user attributes
 
-You can assign a dynamic group whose members satisfy specific user criteria. For more information, see [Create or update a dynamic group in Microsoft Entra ID](../identity/users/groups-create-rule).
+You can assign a dynamic group whose members satisfy specific user criteria. For more information, see [Create or update a dynamic group in Microsoft Entra ID](../identity/users/groups-create-rule.md).
 
 ## Validate the effective profile
 

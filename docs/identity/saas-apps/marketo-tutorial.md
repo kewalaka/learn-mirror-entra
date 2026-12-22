@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Marketo single sign-on enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Marketo into Microsoft Entra ID, you need to add Marketo from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Marketo** in the search box.
 4. Select **Marketo** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Marketo
 
@@ -91,12 +91,12 @@ To configure and test Microsoft Entra single sign-on with Marketo, perform the f
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Marketo** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** text box, type the URL: `https://saml.marketo.com/sp`
@@ -110,17 +110,17 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Reply URL and Relay State. Contact [Marketo Client support team](https://investors.marketo.com/contactus.cfm) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. Your Marketo application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows an example for this. The default value of **Unique User Identifier** is **user.userprincipalname** but Marketo expects this to be mapped with the user's email address. For that you can use **user.mail** attribute from the list or use the appropriate attribute value based on your organization configuration.
 
-    ![Screenshot shows the image of token attributes configuration.](common/default-attributes.png)
+    ![Screenshot shows the image of token attributes configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. On the **Set up Marketo** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Marketo SSO
 
@@ -133,30 +133,30 @@ Follow these steps to configure SSO settings in Marketo and collect the values n
 
     b. Select the **Admin** button on the top navigation pane.
 
-    ![Configure Single Sign-On1](media/marketo-tutorial/tutorial_marketo_06.png)
+    ![Configure Single Sign-On1](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/marketo-tutorial/tutorial_marketo_06.png)
 
     c. Navigate to the Integration menu and select the **Munchkin link**.
 
-    ![Configure Single Sign-On2](media/marketo-tutorial/tutorial_marketo_11.png)
+    ![Configure Single Sign-On2](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/marketo-tutorial/tutorial_marketo_11.png)
 
     d. Copy the Munchkin ID shown on the screen and complete your Reply URL in the Microsoft Entra configuration wizard.
 
-    ![Configure Single Sign-On3](media/marketo-tutorial/tutorial_marketo_12.png)
+    ![Configure Single Sign-On3](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/marketo-tutorial/tutorial_marketo_12.png)
 3. To configure the SSO in the application, follow these steps:
 
     a. Log in to Marketo app using admin credentials.
 
     b. Select the **Admin** button on the top navigation pane.
 
-    ![Configure Single Sign-On4](media/marketo-tutorial/tutorial_marketo_06.png)
+    ![Configure Single Sign-On4](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/marketo-tutorial/tutorial_marketo_06.png)
 
     c. Navigate to the Integration menu and select **Single Sign On**.
 
-    ![Configure Single Sign-On5](media/marketo-tutorial/tutorial_marketo_07.png)
+    ![Configure Single Sign-On5](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/marketo-tutorial/tutorial_marketo_07.png)
 
     d. To enable the SAML Settings, select **Edit** button.
 
-    ![Configure Single Sign-On6](media/marketo-tutorial/tutorial_marketo_08.png)
+    ![Configure Single Sign-On6](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/marketo-tutorial/tutorial_marketo_08.png)
 
     e. **Enabled** Single Sign-On settings.
 
@@ -166,7 +166,7 @@ Follow these steps to configure SSO settings in Marketo and collect the values n
 
     h. Select the User ID Location as **Name Identifier element**.
 
-    ![Configure Single Sign-On7](media/marketo-tutorial/tutorial_marketo_09.png)
+    ![Configure Single Sign-On7](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/marketo-tutorial/tutorial_marketo_09.png)
 
     Note
 
@@ -182,22 +182,22 @@ Follow these steps to configure SSO settings in Marketo and collect the values n
 
     m. In the **Error URL**, copy your **Marketo instance URL** and select **Save** button to save settings.
 
-    ![Configure Single Sign-On8](media/marketo-tutorial/tutorial_marketo_10.png)
+    ![Configure Single Sign-On8](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/marketo-tutorial/tutorial_marketo_10.png)
 4. To enable the SSO for users, complete the following actions:
 
     a. Log in to Marketo app using admin credentials.
 
     b. Select the **Admin** button on the top navigation pane.
 
-    ![Configure Single Sign-On9](media/marketo-tutorial/tutorial_marketo_06.png)
+    ![Configure Single Sign-On9](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/marketo-tutorial/tutorial_marketo_06.png)
 
     c. Navigate to the **Security** menu and select **Login Settings**.
 
-    ![Configure Single Sign-On10](media/marketo-tutorial/tutorial_marketo_13.png)
+    ![Configure Single Sign-On10](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/marketo-tutorial/tutorial_marketo_13.png)
 
     d. Check the **Require SSO** option and **Save** the settings.
 
-    ![Configure Single Sign-On11](media/marketo-tutorial/tutorial_marketo_14.png)
+    ![Configure Single Sign-On11](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/marketo-tutorial/tutorial_marketo_14.png)
 
 ### Create Marketo test user
 
@@ -206,18 +206,18 @@ In this section, you create a user called Britta Simon in Marketo. follow these 
 1. Log in to Marketo app using admin credentials.
 2. Select the **Admin** button on the top navigation pane.
 
-    ![test user1](media/marketo-tutorial/tutorial_marketo_06.png)
+    ![test user1](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/marketo-tutorial/tutorial_marketo_06.png)
 3. Navigate to the **Security** menu and select **Users & Roles**.
 
-    ![test user2](media/marketo-tutorial/tutorial_marketo_19.png)
+    ![test user2](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/marketo-tutorial/tutorial_marketo_19.png)
 4. Select the **Invite New User** link on the Users tab.
 
-    ![test user3](media/marketo-tutorial/tutorial_marketo_15.png)
+    ![test user3](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/marketo-tutorial/tutorial_marketo_15.png)
 5. In the Invite New User wizard, fill the following information.
 
     a. Enter the user **Email** address in the textbox
 
-    ![test user4](media/marketo-tutorial/tutorial_marketo_16.png)
+    ![test user4](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/marketo-tutorial/tutorial_marketo_16.png)
 
     b. Enter the **First Name** in the textbox.
 
@@ -226,10 +226,10 @@ In this section, you create a user called Britta Simon in Marketo. follow these 
     d. Select **Next**.
 6. In the **Permissions** tab, select the **userRoles** and select **Next**.
 
-    ![test user5](media/marketo-tutorial/tutorial_marketo_17.png)
+    ![test user5](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/marketo-tutorial/tutorial_marketo_17.png)
 7. Select the **Send** button to send the user invitation
 
-    ![test user6](media/marketo-tutorial/tutorial_marketo_18.png)
+    ![test user6](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/marketo-tutorial/tutorial_marketo_18.png)
 8. User receives the email notification and has to select the link and change the password to activate the account.
 
 ## Test SSO

@@ -40,13 +40,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra monitoring and health FAQ - Microsoft Entra ID
 
-This article includes answers to frequently asked questions about Microsoft Entra monitoring and health. For more information, see [Microsoft Entra monitoring and health overview](overview-monitoring-health).
+This article includes answers to frequently asked questions about Microsoft Entra monitoring and health. For more information, see [Microsoft Entra monitoring and health overview](overview-monitoring-health.md).
 
 ## Licensing
 
 ### How do I get a premium license?
 
-See [Microsoft Entra ID licensing](../../fundamentals/licensing) to upgrade your Microsoft Entra edition.
+See [Microsoft Entra ID licensing](../../fundamentals/licensing.md) to upgrade your Microsoft Entra edition.
 
 ### How soon should I see activity log data after getting a premium license?
 
@@ -60,25 +60,25 @@ If you recently switched to a Premium version (including a trial version), you c
 
 ### What role do I need to see the activity logs in the Microsoft Entra admin center?
 
-The [least privileged role](../role-based-access-control/delegate-by-task) to view audit and sign-in logs is **Reports Reader**. Other roles include **Security Reader** and **Security Administrator**.
+The [least privileged role](../role-based-access-control/delegate-by-task.md) to view audit and sign-in logs is **Reports Reader**. Other roles include **Security Reader** and **Security Administrator**.
 
 ### What logs can I integrate with Azure Monitor?
 
-Sign-in, audit, provisioning, ID Protection, network access, and many other logs can be integrated with Azure Monitor and other monitoring and alerting tools. B2C-related audit events are currently not included. For a complete list of the Microsoft Entra logs that can be integrated with other endpoints, see [Log options for streaming to endpoints](concept-diagnostic-settings-logs-options).
+Sign-in, audit, provisioning, ID Protection, network access, and many other logs can be integrated with Azure Monitor and other monitoring and alerting tools. B2C-related audit events are currently not included. For a complete list of the Microsoft Entra logs that can be integrated with other endpoints, see [Log options for streaming to endpoints](concept-diagnostic-settings-logs-options.md).
 
 ### Can I get Microsoft 365 activity log information through the Microsoft Entra admin center or the Azure portal?
 
-Microsoft 365 and Microsoft Entra activity logs share many directory resources. If you want a full view of the Microsoft 365 activity logs, you should go to the [Microsoft 365 admin center](https://admin.microsoft.com) to get Office 365 Activity log information. The APIs for Microsoft 365 are described in the [Microsoft 365 Management APIs](/en-us/office/office-365-management-api/office-365-management-apis-overview) article.
+Microsoft 365 and Microsoft Entra activity logs share many directory resources. If you want a full view of the Microsoft 365 activity logs, you should go to the [Microsoft 365 admin center](https://admin.microsoft.com) to get Office 365 Activity log information. The APIs for Microsoft 365 are described in the [Microsoft 365 Management APIs](https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-apis-overview) article.
 
 ### How many records I can download from the Microsoft Entra admin center?
 
-Several factors determine the number of logs you can download from the Microsoft Entra admin center, such as browser memory size, network speeds, and Microsoft Entra reporting APIs loads. Generally, data sets smaller than 250,000 for audit logs and 100,000 for sign-in and provisioning logs work well with the browser download feature. Depending on the number of fields you included, this number could vary. If you face issues completing large downloads in the browser, use the [**reporting API**](/en-us/graph/api/resources/azure-ad-auditlog-overview) to download the data or [**send the logs to an endpoint through diagnostic settings**](howto-configure-diagnostic-settings).
+Several factors determine the number of logs you can download from the Microsoft Entra admin center, such as browser memory size, network speeds, and Microsoft Entra reporting APIs loads. Generally, data sets smaller than 250,000 for audit logs and 100,000 for sign-in and provisioning logs work well with the browser download feature. Depending on the number of fields you included, this number could vary. If you face issues completing large downloads in the browser, use the [**reporting API**](https://learn.microsoft.com/en-us/graph/api/resources/azure-ad-auditlog-overview) to download the data or [**send the logs to an endpoint through diagnostic settings**](howto-configure-diagnostic-settings.md).
 
 The active filters in the Microsoft Entra admin center when you begin the download determine the specific set of logs you can download. For example, filtering to a specific user in the Microsoft Entra admin center mean your download pulls logs for that specific user. The columns in the downloaded logs do *not* change. The output contains all details of the audit or sign-in log, *regardless of the columns you customized in the Microsoft Entra admin center*.
 
 ### How long does Microsoft Entra ID store activity logs? What is the data retention?
 
-Depending on your license, Microsoft Entra ID stores activity logs for between 7 and 30 days. For more information, see [Microsoft Entra report retention policies](reference-reports-data-retention).
+Depending on your license, Microsoft Entra ID stores activity logs for between 7 and 30 days. For more information, see [Microsoft Entra report retention policies](reference-reports-data-retention.md).
 
 ### Why do I see "Not found" when I select an app from the \*\*Usage and Insights\*\* report?
 
@@ -98,7 +98,7 @@ The IP address shown in the audit logs represents the OAuth client's IP address.
 
 ### I used the signInActivity resource to look up a user's last sign-in time, but it hasn't updated after a few hours. When will it be updated with the latest sign in time?
 
-The signInActivity resource is used to find inactive [users who haven't signed in for some time](howto-manage-inactive-user-accounts). It doesn't update in near real time. If you need to find the user's last sign-in activity more quickly, you can use the Microsoft Entra sign-in logs to see near real time sign-in activity for all your users.
+The signInActivity resource is used to find inactive [users who haven't signed in for some time](howto-manage-inactive-user-accounts.md). It doesn't update in near real time. If you need to find the user's last sign-in activity more quickly, you can use the Microsoft Entra sign-in logs to see near real time sign-in activity for all your users.
 
 ### What data is included in the CSV file I can download from the Microsoft Entra sign-in logs?
 
@@ -181,7 +181,7 @@ You can also find these sign-in logs in Microsoft Entra admin center.
 
 ### How can I restrict sign-in (authentication) for various apps that I see in the Service Principal sign-in logs?
 
-If you wish to control how authentication works in your tenant for specific client or resource apps, follow instructions in the [Restrict Microsoft Entra app to a set of users](../../identity-platform/howto-restrict-your-app-to-a-set-of-users) article.
+If you wish to control how authentication works in your tenant for specific client or resource apps, follow instructions in the [Restrict Microsoft Entra app to a set of users](../../identity-platform/howto-restrict-your-app-to-a-set-of-users.md) article.
 
 ### Why do sign-ins that are technically non-interactive show up on my interactive sign-in logs?
 
@@ -189,7 +189,7 @@ Some non-interactive sign-ins were made available before the non-interactive sig
 
 ### What reporting API should I use for Identity Protection risk detections, such as leaked credentials or sign-ins from anonymous IP addresses?
 
-You can use the [Identity Protection risk detections API](../../id-protection/howto-identity-protection-graph-api) to access security detections through Microsoft Graph. This API includes advanced filtering and field selection and standardizes risk detections into one type for easier integration into SIEMs and other data collection tools.
+You can use the [Identity Protection risk detections API](../../id-protection/howto-identity-protection-graph-api.md) to access security detections through Microsoft Graph. This API includes advanced filtering and field selection and standardizes risk detections into one type for easier integration into SIEMs and other data collection tools.
 
 ## Conditional Access
 
@@ -237,11 +237,11 @@ Conditional Access policies don't apply to Windows Sign-in or Windows Hello for 
 
 ### I currently use the `https://graph.windows.net/&lt;tenant-name&gt;/reports/` endpoint APIs to pull Microsoft Entra audit and integrated application usage reports into our reporting systems programmatically. What should I switch to?
 
-Look up the [API reference](https://developer.microsoft.com/graph/) to see how you can [use the APIs to access activity logs](howto-configure-prerequisites-for-reporting-api). This endpoint has two reports (**Audit** and **Sign-ins**) which provide all the data you got in the old API endpoint. This new endpoint also has a sign-ins report with the Microsoft Entra ID P1 or P2 license that you can use to get app usage, device usage, and user sign-in information.
+Look up the [API reference](https://developer.microsoft.com/graph/) to see how you can [use the APIs to access activity logs](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-configure-prerequisites-for-reporting-api). This endpoint has two reports (**Audit** and **Sign-ins**) which provide all the data you got in the old API endpoint. This new endpoint also has a sign-ins report with the Microsoft Entra ID P1 or P2 license that you can use to get app usage, device usage, and user sign-in information.
 
 ### I currently use the `https://graph.windows.net/&lt;tenant-name&gt;/reports/` endpoint APIs to pull Microsoft Entra security reports (specific types of detections, such as leaked credentials or sign-ins from anonymous IP addresses) into our reporting systems programmatically. What should I switch to?
 
-You can use the [Identity Protection risk detections API](../../id-protection/howto-identity-protection-graph-api) to access security detections through Microsoft Graph. This new format gives greater flexibility in how you can query data. The format provides advanced filtering, field selection, and standardizes risk detections into one type for easier integration into SIEMs and other data collection tools. Because the data is in a different format, you can't substitute a new query for your old queries. However, [the new API uses Microsoft Graph](/en-us/graph/api/resources/identityprotection-overview), which is the Microsoft standard for such APIs as Microsoft 365 or Microsoft Entra ID. So the work required can either extend your current Microsoft Graph investments or help you begin your transition to this new standard platform.
+You can use the [Identity Protection risk detections API](../../id-protection/howto-identity-protection-graph-api.md) to access security detections through Microsoft Graph. This new format gives greater flexibility in how you can query data. The format provides advanced filtering, field selection, and standardizes risk detections into one type for easier integration into SIEMs and other data collection tools. Because the data is in a different format, you can't substitute a new query for your old queries. However, [the new API uses Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/resources/identityprotection-overview), which is the Microsoft standard for such APIs as Microsoft 365 or Microsoft Entra ID. So the work required can either extend your current Microsoft Graph investments or help you begin your transition to this new standard platform.
 
 ### I keep getting permissions errors when running queries. I thought I had the appropriate role.
 

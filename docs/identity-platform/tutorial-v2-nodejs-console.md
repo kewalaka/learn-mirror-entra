@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Call Microsoft Graph in a Node.js console daemon app - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 In this tutorial, you build a console daemon app that calls Microsoft Graph API using its own identity. The daemon app you build uses the [Microsoft Authentication Library (MSAL) for Node.js](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node).
 
@@ -54,7 +54,7 @@ Follow the steps in this tutorial to:
 
 ## Register the application
 
-First, complete the steps in [Register an application with the Microsoft identity platform](quickstart-register-app) to register your app.
+First, complete the steps in [Register an application with the Microsoft identity platform](quickstart-register-app.md) to register your app.
 
 Use the following settings for your app registration:
 
@@ -222,10 +222,10 @@ Fill in these details with the values you obtain from Azure app registration por
 - `Enter_the_Application_Id_Here`: The **Application (client) ID** of the application you registered.
 - `Enter_the_Cloud_Instance_Id_Here`: The Azure cloud instance in which your application is registered.
     - For the main (or *global*) Azure cloud, enter `https://login.microsoftonline.com`.
-    - For **national** clouds (for example, China), you can find appropriate values in [National clouds](authentication-national-cloud).
+    - For **national** clouds (for example, China), you can find appropriate values in [National clouds](authentication-national-cloud.md).
 - `Enter_the_Graph_Endpoint_Here`is the instance of the Microsoft Graph API the application should communicate with.
     - For the **global** Microsoft Graph API endpoint, replace both instances of this string with `https://graph.microsoft.com`.
-    - For endpoints in **national** cloud deployments, see [National cloud deployments](/en-us/graph/deployments) in the Microsoft Graph documentation.
+    - For endpoints in **national** cloud deployments, see [National cloud deployments](https://learn.microsoft.com/en-us/graph/deployments) in the Microsoft Graph documentation.
 
 ## Add a method to call a web API
 
@@ -263,7 +263,7 @@ module.exports = {
 };
 ```
 
-Here, the `callApi` method is used to make an HTTP `GET` request against a protected resource that requires an access token. The request then returns the content to the caller. This method adds the acquired token in the *HTTP Authorization header*. The protected resource here is the Microsoft Graph API [users endpoint](/en-us/graph/api/user-list) which displays the users in the tenant where this app is registered.
+Here, the `callApi` method is used to make an HTTP `GET` request against a protected resource that requires an access token. The request then returns the content to the caller. This method adds the acquired token in the *HTTP Authorization header*. The protected resource here is the Microsoft Graph API [users endpoint](https://learn.microsoft.com/en-us/graph/api/user-list) which displays the users in the tenant where this app is registered.
 
 ## Test the app
 
@@ -299,10 +299,10 @@ request made to web API at: Fri Jan 22 2021 09:31:52 GMT-0800 (Pacific Standard 
 }
 ```
 
-![Command-line interface displaying Graph response](media/tutorial-v2-nodejs-console/screenshot.png)
+![Command-line interface displaying Graph response](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-v2-nodejs-console/screenshot.png)
 
 ## How the application works
 
-This application uses [OAuth 2.0 client credentials grant](v2-oauth2-client-creds-grant-flow). This type of grant is commonly used for server-to-server interactions that must run in the background, without immediate interaction with a user. The credentials grant flow permits a web service (confidential client) to use its own credentials, instead of impersonating a user, to authenticate when calling another web service. The type of applications supported with this authentication model are usually **daemons** or **service accounts**.
+This application uses [OAuth 2.0 client credentials grant](v2-oauth2-client-creds-grant-flow.md). This type of grant is commonly used for server-to-server interactions that must run in the background, without immediate interaction with a user. The credentials grant flow permits a web service (confidential client) to use its own credentials, instead of impersonating a user, to authenticate when calling another web service. The type of applications supported with this authentication model are usually **daemons** or **service accounts**.
 
 The scope to request for a client credential flow is the name of the resource followed by `/.default`. This notation tells Microsoft Entra ID to use the application-level permissions declared statically during application registration. Also, these API permissions must be granted by a **tenant administrator**.

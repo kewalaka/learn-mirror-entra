@@ -57,7 +57,7 @@ To configure the integration of Stormshield Network Security (OIDC) into Microso
 
 The first step is to collect the necessary information from Microsoft Entra ID and generate the application secret to configure the Stormshield Network Security firewall.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, enter **Stormshield Network Security (OIDC)** in the search box.
 4. Select **Stormshield Network Security (OIDC)** in the results panel and then add the app. Wait a few seconds while the app is added to your tenant.
@@ -66,19 +66,19 @@ The first step is to collect the necessary information from Microsoft Entra ID a
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Stormshield Network Security (OIDC)** &gt; **Single sign-on**.
 3. Perform the following steps:
 
     1. Select **Go to application**.
 
-        [![Screenshot shows the identity configuration.](common/go-to-application.png)](common/go-to-application.png#lightbox)
+        [![Screenshot shows the identity configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/go-to-application.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/go-to-application.png#lightbox)
     2. Copy **Application (client) ID** and use it later in the Stormshield Network Security (OIDC) side configuration.
 
-        [![Screenshot of application client values.](common/application-id.png)](common/application-id.png#lightbox)
+        [![Screenshot of application client values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-id.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-id.png#lightbox)
     3. Under **Endpoints** tab, copy **OpenID Connect metadata document** link and use it later in the Stormshield Network Security (OIDC) side configuration.
 
-        ![Screenshot shows the endpoints on tab.](common/endpoints.png)
+        ![Screenshot shows the endpoints on tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/endpoints.png)
 
 ## Configure the redirect URI(s)
 
@@ -90,23 +90,23 @@ This step ensures that Microsoft Entra ID sends the user back to the correct fir
 
     1. In the **Redirect URIs** textbox, paste the **Relying Party Redirect URI** value that you copied from the Stormshield Network Security (OIDC) side. These URIs must use HTTPS.
 
-        [![Screenshot shows the redirect values.](common/redirect.png)](common/redirect.png#lightbox)
+        [![Screenshot shows the redirect values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/redirect.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/redirect.png#lightbox)
     2. Select **Configure** button.
 2. Navigate to **Certificates & secrets** on the left menu and perform the following steps:
 
     1. Go to the **Client secrets** tab and select **+New client secret**.
     2. Enter a valid **Description** in the textbox, select an expiration period from the **Expires** drop-down as per your requirement, and select **Add**.
 
-        [![Screenshot shows the client secrets value.](common/client-secret.png)](common/client-secret.png#lightbox)
+        [![Screenshot shows the client secrets value.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client-secret.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client-secret.png#lightbox)
     3. Once you add a client secret, **Value** is generated. Copy the value and use it later in the Stormshield Network Security (OIDC) side configuration.
 
-        [![Screenshot shows how to add a client secret.](common/client.png)](common/client.png#lightbox)
+        [![Screenshot shows how to add a client secret.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client.png#lightbox)
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -120,7 +120,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you configure which users in Microsoft Entra ID are authorized to use the application and manage their access rights. You enable B.Simon to use single sign-on by granting access to Stormshield Network Security (OIDC).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Stormshield Network Security (OIDC)**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment**dialog.
@@ -212,7 +212,7 @@ In **Users** &gt; **Authentication &gt; Available methods** tab:
 
 In this example, the configuration of the OIDC/**Microsoft Entra ID** method on the firewall will therefore resemble the following:
 
-![Screenshot shows the SNS OIDC-Entra Configuration.](media/stormshield-network-security-tutorial/entra-configuration.png)
+![Screenshot shows the SNS OIDC-Entra Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/stormshield-network-security-tutorial/entra-configuration.png)
 
 ### Create the authentication rule
 
@@ -231,7 +231,7 @@ Go to **Configuration** &gt; **Users** &gt; **Authentication** &gt; **Authentica
 
 The authentication rule will look like this:
 
-![Screenshot shows the Authentication Policy.](media/stormshield-network-security-tutorial/authentication-policy.png)
+![Screenshot shows the Authentication Policy.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/stormshield-network-security-tutorial/authentication-policy.png)
 
 Note
 
@@ -239,7 +239,7 @@ During an authentication, rules are scanned in order of their appearance in the 
 
 The firewall's captive portal will now offer **Microsoft Entra ID** authentication:
 
-![Screenshot shows the Captif Portal login page](media/stormshield-network-security-tutorial/connection-portal-captive.png)
+![Screenshot shows the Captif Portal login page](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/stormshield-network-security-tutorial/connection-portal-captive.png)
 
 ### Configure the captive portal
 
@@ -250,7 +250,7 @@ In **Configuration** &gt; **Users** &gt; **Authentication** &gt; **Captive porta
 
 The captive portal configuration will look like this:
 
-![Screenshot shows the Captive Portal Configuration page.](media/stormshield-network-security-tutorial/captive-portal-configuration.png)
+![Screenshot shows the Captive Portal Configuration page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/stormshield-network-security-tutorial/captive-portal-configuration.png)
 
 ### Import Microsoft Entra security groups
 
@@ -296,7 +296,7 @@ In **Configuration** &gt; **Users** &gt; **Access privileges** &gt; **Detailed a
 5. Select in the **Status** column of this rule to enable it.
 6. Select **Apply**, then **Save** to confirm changes to the configuration.
 
-![Screenshot shows the SSL VPN Rule.](media/stormshield-network-security-tutorial/users-access-privileges.png)
+![Screenshot shows the SSL VPN Rule.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/stormshield-network-security-tutorial/users-access-privileges.png)
 
 ### Allow administrators to access the web administration interface
 
@@ -308,4 +308,4 @@ In **System** &gt; **Administrators**:
 4. Confirm your selection by selecting on **Apply**.
 5. Select **Apply** to confirm changes to the configuration.
 
-![Screenshot shows the admin access.](media/stormshield-network-security-tutorial/admin-access.png)
+![Screenshot shows the admin access.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/stormshield-network-security-tutorial/admin-access.png)

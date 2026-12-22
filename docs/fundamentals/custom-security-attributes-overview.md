@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # What are custom security attributes in Microsoft Entra ID? - Microsoft Entra
 
-Custom security attributes in Microsoft Entra ID are business-specific attributes (key-value pairs) that you can define and assign to Microsoft Entra objects. These attributes can be used to store information, categorize objects, or enforce fine-grained access control over specific Azure resources. Custom security attributes can be used with [Azure attribute-based access control (ABAC)](/en-us/azure/role-based-access-control/conditions-overview).
+Custom security attributes in Microsoft Entra ID are business-specific attributes (key-value pairs) that you can define and assign to Microsoft Entra objects. These attributes can be used to store information, categorize objects, or enforce fine-grained access control over specific Azure resources. Custom security attributes can be used with [Azure attribute-based access control (ABAC)](https://learn.microsoft.com/en-us/azure/role-based-access-control/conditions-overview).
 
 ## Why use custom security attributes?
 
@@ -56,9 +56,9 @@ Custom security attributes include these capabilities:
 
 Custom security attributes **aren't** supported in the following areas:
 
-- [Microsoft Entra Domain Services](/en-us/entra/identity/domain-services/overview)
-- [Security Assertion Markup Language (SAML) token claims](../identity-platform/saml-claims-customization)
-- [JSON Web Token claims](/en-us/entra/identity-platform/security-tokens)
+- [Microsoft Entra Domain Services](../identity/domain-services/overview.md)
+- [Security Assertion Markup Language (SAML) token claims](../identity-platform/saml-claims-customization.md)
+- [JSON Web Token claims](../identity-platform/security-tokens.md)
 
 ## Features of custom security attributes
 
@@ -73,7 +73,7 @@ Custom security attributes include these features:
 
 The following example shows several custom security attributes assigned to a user. The custom security attributes are different data types and have values that are single, multiple, free-form, or predefined.
 
-[![Screenshot of custom security attribute examples assigned to a user.](media/custom-security-attributes-overview/attribute-values-examples.png)](media/custom-security-attributes-overview/attribute-values-examples.png#lightbox)
+[![Screenshot of custom security attribute examples assigned to a user.](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-overview/attribute-values-examples.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-overview/attribute-values-examples.png#lightbox)
 
 ## Objects that support custom security attributes
 
@@ -84,7 +84,7 @@ You can add custom security attributes for the following Microsoft Entra objects
 
 ## How do custom security attributes compare with extensions?
 
-While both extensions and custom security attributes can be used to extend objects in Microsoft Entra ID and Microsoft 365, they are suitable for fundamentally different custom data scenarios. Here are some ways that custom security attributes compare with [extensions](/en-us/graph/extensibility-overview):
+While both extensions and custom security attributes can be used to extend objects in Microsoft Entra ID and Microsoft 365, they are suitable for fundamentally different custom data scenarios. Here are some ways that custom security attributes compare with [extensions](https://learn.microsoft.com/en-us/graph/extensibility-overview):
 
 | Capability | Extensions | Custom security attributes |
 | --- | --- | --- |
@@ -94,40 +94,40 @@ While both extensions and custom security attributes can be used to extend objec
 | When to use | Store data to be used by an application  Store non-sensitive data | Store sensitive data  Use for authorization scenarios |
 | License requirements | Available in all editions of Microsoft Entra ID | Available in all editions of Microsoft Entra ID |
 
-For more information about working with extensions, see [Add custom data to resources using extensions](/en-us/graph/extensibility-overview).
+For more information about working with extensions, see [Add custom data to resources using extensions](https://learn.microsoft.com/en-us/graph/extensibility-overview).
 
 ## Steps to use custom security attributes
 
 1. **Check permissions**
 
-    Check that you are assigned the [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference#attribute-definition-administrator) or [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference#attribute-assignment-administrator) roles. If necessary, someone with at least the [Privileged Role Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator) role can assign these roles.
+    Check that you are assigned the [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-definition-administrator) or [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-assignment-administrator) roles. If necessary, someone with at least the [Privileged Role Administrator](../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator) role can assign these roles.
 
-    ![Diagram showing checking permissions to add custom security attributes in Microsoft Entra ID.](media/custom-security-attributes-overview/attributes-permissions.png)
+    ![Diagram showing checking permissions to add custom security attributes in Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-overview/attributes-permissions.png)
 2. **Add attribute sets**
 
-    Add attribute sets to group and manage related custom security attributes. [Learn more](custom-security-attributes-add)
+    Add attribute sets to group and manage related custom security attributes. [Learn more](custom-security-attributes-add.md)
 
-    ![Diagram showing adding multiple attribute sets.](media/custom-security-attributes-overview/attribute-sets.png)
+    ![Diagram showing adding multiple attribute sets.](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-overview/attribute-sets.png)
 3. **Manage attribute sets**
 
-    Specify who can read, define, or assign custom security attributes in an attribute set. [Learn more](custom-security-attributes-manage)
+    Specify who can read, define, or assign custom security attributes in an attribute set. [Learn more](custom-security-attributes-manage.md)
 
-    ![Diagram showing assigning attribute definition administrators and attribute assignment administrators to attribute sets.](media/custom-security-attributes-overview/delegate-attribute-sets-manage.png)
+    ![Diagram showing assigning attribute definition administrators and attribute assignment administrators to attribute sets.](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-overview/delegate-attribute-sets-manage.png)
 4. **Define attributes**
 
-    Add your custom security attributes to your directory. You can specify the date type (Boolean, integer, or string) and whether values are predefined, free-form, single, or multiple. [Learn more](custom-security-attributes-add)
+    Add your custom security attributes to your directory. You can specify the date type (Boolean, integer, or string) and whether values are predefined, free-form, single, or multiple. [Learn more](custom-security-attributes-add.md)
 
-    ![Diagram showing delegated administrators defining custom security attributes.](media/custom-security-attributes-overview/delegate-attributes-define.png)
+    ![Diagram showing delegated administrators defining custom security attributes.](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-overview/delegate-attributes-define.png)
 5. **Assign attributes**
 
-    Assign custom security attributes to Microsoft Entra objects for your business scenarios. [Learn more](../identity/users/users-custom-security-attributes)
+    Assign custom security attributes to Microsoft Entra objects for your business scenarios. [Learn more](../identity/users/users-custom-security-attributes.md)
 
-    ![Diagram showing delegated administrators assigning custom security attributes to Microsoft Entra objects.](media/custom-security-attributes-overview/delegate-attributes-assign.png)
+    ![Diagram showing delegated administrators assigning custom security attributes to Microsoft Entra objects.](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-overview/delegate-attributes-assign.png)
 6. **Use attributes**
 
-    Filter users and applications that use custom security attributes. [Learn more](../identity/users/users-custom-security-attributes)
+    Filter users and applications that use custom security attributes. [Learn more](../identity/users/users-custom-security-attributes.md)
 
-    Add conditions that use custom security attributes to Azure role assignments for fine-grained access control. [Learn more](/en-us/azure/role-based-access-control/conditions-custom-security-attributes)
+    Add conditions that use custom security attributes to Azure role assignments for fine-grained access control. [Learn more](https://learn.microsoft.com/en-us/azure/role-based-access-control/conditions-custom-security-attributes)
 
 ## Terminology
 
@@ -186,24 +186,24 @@ Microsoft Entra ID provides built-in roles to work with custom security attribut
 
 | Role | Permissions |
 | --- | --- |
-| [Attribute Definition Reader](../identity/role-based-access-control/permissions-reference#attribute-definition-reader) | Read attribute setsRead custom security attribute definitions |
-| [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference#attribute-definition-administrator) | Manage all aspects of attribute setsManage all aspects of custom security attribute definitions |
-| [Attribute Assignment Reader](../identity/role-based-access-control/permissions-reference#attribute-assignment-reader) | Read attribute setsRead custom security attribute definitionsRead custom security attribute keys and values for users and service principals |
-| [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference#attribute-assignment-administrator) | Read attribute setsRead custom security attribute definitionsRead and update custom security attribute keys and values for users and service principals |
-| [Attribute Log Reader](../identity/role-based-access-control/permissions-reference#attribute-log-reader) | Read audit logs for custom security attributes |
-| [Attribute Log Administrator](../identity/role-based-access-control/permissions-reference#attribute-log-administrator) | Read audit logs for custom security attributesConfigure diagnostic settings for custom security attributes |
+| [Attribute Definition Reader](../identity/role-based-access-control/permissions-reference.md#attribute-definition-reader) | Read attribute setsRead custom security attribute definitions |
+| [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-definition-administrator) | Manage all aspects of attribute setsManage all aspects of custom security attribute definitions |
+| [Attribute Assignment Reader](../identity/role-based-access-control/permissions-reference.md#attribute-assignment-reader) | Read attribute setsRead custom security attribute definitionsRead custom security attribute keys and values for users and service principals |
+| [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-assignment-administrator) | Read attribute setsRead custom security attribute definitionsRead and update custom security attribute keys and values for users and service principals |
+| [Attribute Log Reader](../identity/role-based-access-control/permissions-reference.md#attribute-log-reader) | Read audit logs for custom security attributes |
+| [Attribute Log Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-log-administrator) | Read audit logs for custom security attributesConfigure diagnostic settings for custom security attributes |
 
 Important
 
-By default, [Global Administrator](../identity/role-based-access-control/permissions-reference#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
+By default, [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
 
 ## Microsoft Graph API
 
-You can manage custom security attributes programmatically using Microsoft Graph API. For more information, see [Overview of custom security attributes using the Microsoft Graph API](/en-us/graph/api/resources/custom-security-attributes-overview).
+You can manage custom security attributes programmatically using Microsoft Graph API. For more information, see [Overview of custom security attributes using the Microsoft Graph API](https://learn.microsoft.com/en-us/graph/api/resources/custom-security-attributes-overview).
 
-You can use an API client such as [Graph Explorer](/en-us/graph/graph-explorer/graph-explorer-overview) to more easily try the Microsoft Graph API for custom security attributes.
+You can use an API client such as [Graph Explorer](https://learn.microsoft.com/en-us/graph/graph-explorer/graph-explorer-overview) to more easily try the Microsoft Graph API for custom security attributes.
 
-![Screenshot that shows a Microsoft Graph API call for custom security attributes.](media/custom-security-attributes-overview/graph-explorer-success.png)
+![Screenshot that shows a Microsoft Graph API call for custom security attributes.](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-overview/graph-explorer-success.png)
 
 ## License requirements
 

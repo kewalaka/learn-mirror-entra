@@ -64,7 +64,7 @@ The following default inbound and outbound security rules are applied to the net
 
 Note
 
-You may also have a rule that allows inbound traffic if you [configure secure LDAP](tutorial-configure-ldaps). This rule is required for the correct LDAPS communication.
+You may also have a rule that allows inbound traffic if you [configure secure LDAP](tutorial-configure-ldaps.md). This rule is required for the correct LDAPS communication.
 
 ### Outbound security rules
 

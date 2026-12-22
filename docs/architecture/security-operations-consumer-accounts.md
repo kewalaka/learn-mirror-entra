@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Important
 
-Effective May 1, 2025, Azure Active Directory B2C (Azure AD B2C) is no longer available for new customers to purchase. To learn more, see [Is Azure AD B2C still available to purchase?](/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ.
+Effective May 1, 2025, Azure Active Directory B2C (Azure AD B2C) is no longer available for new customers to purchase. To learn more, see [Is Azure AD B2C still available to purchase?](https://learn.microsoft.com/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ.
 
 Consumer identity activities are an important area for your organization to protect and monitor. This article is for Azure Active Directory B2C (Azure AD B2C) tenants and has guidance for monitoring consumer account activities. The activities are:
 
@@ -47,7 +47,7 @@ Consumer identity activities are an important area for your organization to prot
 
 ## Before you begin
 
-Before using the guidance in this article, we recommend you read, [Microsoft Entra security operations guide](security-operations-introduction).
+Before using the guidance in this article, we recommend you read, [Microsoft Entra security operations guide](security-operations-introduction.md).
 
 ## Define a baseline
 
@@ -75,27 +75,27 @@ Evaluate the following list:
 
 Use log files to investigate and monitor. See the following articles for more:
 
-- [Audit logs in Microsoft Entra ID](../identity/monitoring-health/concept-audit-logs)
-- [Sign-in logs in Microsoft Entra ID (preview)](../identity/monitoring-health/concept-sign-ins)
-- [How To: Investigate risk](../id-protection/howto-identity-protection-investigate-risk)
+- [Audit logs in Microsoft Entra ID](../identity/monitoring-health/concept-audit-logs.md)
+- [Sign-in logs in Microsoft Entra ID (preview)](../identity/monitoring-health/concept-sign-ins.md)
+- [How To: Investigate risk](../id-protection/howto-identity-protection-investigate-risk.md)
 
 ### Audit logs and automation tools
 
 From the Azure portal, you can view Microsoft Entra audit logs and download as comma separated value (CSV) or JavaScript Object Notation (JSON) files. Use the Azure portal to integrate Microsoft Entra logs with other tools to automate monitoring and alerting:
 
 - **Microsoft Sentinel**– security analytics with security information and event management (SIEM) capabilities
-    - [What is Microsoft Sentinel?](/en-us/azure/sentinel/overview)
+    - [What is Microsoft Sentinel?](https://learn.microsoft.com/en-us/azure/sentinel/overview)
 - **Sigma rules**- an open standard for writing rules and templates that automated management tools can use to parse log files. If there are Sigma templates for our recommended search criteria, we added a link to the Sigma repo. Microsoft doesn't write, test, or manage Sigma templates. The repo and templates are created, and collected, by the IT security community.
     - [SigmaHR/sigma](https://github.com/SigmaHQ/sigma/tree/master/rules/cloud/azure)
 - **Azure Monitor**– automated monitoring and alerting of various conditions. Create or use workbooks to combine data from different sources.
-    - [Azure Monitor overview](/en-us/azure/azure-monitor/overview)
+    - [Azure Monitor overview](https://learn.microsoft.com/en-us/azure/azure-monitor/overview)
 - **Azure Event Hubs integrated with a SIEM**- integrate Microsoft Entra logs with SIEMs such as Splunk, ArcSight, QRadar and Sumo Logic with Azure Event Hubs
-    - [Azure Event Hubs-A big data streaming platform and event ingestion service](/en-us/azure/event-hubs/event-hubs-about)
-    - [Tutorial: Stream Microsoft Entra logs to an Azure event hub](../identity/monitoring-health/howto-stream-logs-to-event-hub)
+    - [Azure Event Hubs-A big data streaming platform and event ingestion service](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about)
+    - [Tutorial: Stream Microsoft Entra logs to an Azure event hub](../identity/monitoring-health/howto-stream-logs-to-event-hub.md)
 - **Microsoft Defender for Cloud Apps**– discover and manage apps, govern across apps and resources, and conform cloud app compliance
-    - [Microsoft Defender for Cloud Apps overview](/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps)
+    - [Microsoft Defender for Cloud Apps overview](https://learn.microsoft.com/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps)
 - **Microsoft Entra ID Protection**- detect risk on workload identities across sign-in behavior and offline indicators of compromise
-    - [Securing workload identities with ID Protection](../id-protection/concept-workload-identity-risk)
+    - [Securing workload identities with ID Protection](../id-protection/concept-workload-identity-risk.md)
 
 Use the remainder of the article for recommendations on what to monitor and alert. Refer to the tables, organized by threat type. See links to pre-built solutions or samples following the table. Build alerts using the previously mentioned tools.
 

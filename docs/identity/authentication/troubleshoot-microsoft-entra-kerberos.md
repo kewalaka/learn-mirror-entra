@@ -45,9 +45,9 @@ Identify the ticket flow that your resource uses:
 - Resources configured to use Microsoft Entra Kerberos use the Cloud TGT to request a service ticket from Microsoft Entra ID. This includes supported cloud services and on-premises resources configured for the cloud-only identity preview.
 - Resources that use traditional AD DS Kerberos require an AD DS TGT. For supported hybrid identities, Windows exchanges the partial TGT with an on-premises domain controller before requesting the service ticket. This flow requires connectivity to AD DS and isn't available to a cloud-only identity that has no AD DS account.
 
-For more information, see [How the Kerberos ticket flow is selected](kerberos#how-the-kerberos-ticket-flow-is-selected). Check the supported device, Windows version, and sign-in requirements for your workload before you test.
+For more information, see [How the Kerberos ticket flow is selected](kerberos.md#how-the-kerberos-ticket-flow-is-selected). Check the supported device, Windows version, and sign-in requirements for your workload before you test.
 
-Run the client commands in the affected user's Windows session. Don't use a different administrator account to inspect the user's sign-in state or ticket cache. For an agent user, first establish a session through the supported agent user authentication flow. For prerequisites, see [Agent user support](configure-cloud-only-identities-on-premises-access-kerberos#agent-user-support).
+Run the client commands in the affected user's Windows session. Don't use a different administrator account to inspect the user's sign-in state or ticket cache. For an agent user, first establish a session through the supported agent user authentication flow. For prerequisites, see [Agent user support](configure-cloud-only-identities-on-premises-access-kerberos.md#agent-user-support).
 
 ## Step 1: Verify the device and sign-in state
 
@@ -78,7 +78,7 @@ Don't require `OnPremTgt` for a cloud-only identity that uses the Cloud TGT flow
 
 If `AzureAdPrt` is `NO`, troubleshoot device registration and the Primary Refresh Token (PRT) before continuing. If the expected `CloudTgt` is `NO`, continue to step 2 and verify the client configuration and supported sign-in method.
 
-For field definitions and PRT diagnostics, see [Troubleshoot devices by using the dsregcmd command](../devices/troubleshoot-device-dsregcmd#sso-state).
+For field definitions and PRT diagnostics, see [Troubleshoot devices by using the dsregcmd command](../devices/troubleshoot-device-dsregcmd.md#sso-state).
 
 ## Step 2: Verify the Cloud TGT
 
@@ -88,7 +88,7 @@ In the same Windows session, run:
 klist cloud_debug
 ```
 
-Review whether Cloud Kerberos is enabled and whether the client has the expected Cloud TGT. For background, see [Cloud TGT issuance](kerberos#cloud-tgt-issuance).
+Review whether Cloud Kerberos is enabled and whether the client has the expected Cloud TGT. For background, see [Cloud TGT issuance](kerberos.md#cloud-tgt-issuance).
 
 If the output includes the following value, check whether the ticket retrieval policy was applied:
 
@@ -96,11 +96,11 @@ If the output includes the following value, check whether the ticket retrieval p
 Cloud Kerberos enabled by policy: 0
 ```
 
-Enable the [CloudKerberosTicketRetrievalEnabled policy](/en-us/windows/client-management/mdm/policy-csp-kerberos#cloudkerberosticketretrievalenabled) with a value of `1` through Microsoft Intune, or enable **Allow retrieving the Azure AD Kerberos Ticket Granting Ticket during logon** under **Computer Configuration** &gt; **Administrative Templates** &gt; **System** &gt; **Kerberos** in Group Policy.
+Enable the [CloudKerberosTicketRetrievalEnabled policy](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-kerberos#cloudkerberosticketretrievalenabled) with a value of `1` through Microsoft Intune, or enable **Allow retrieving the Azure AD Kerberos Ticket Granting Ticket during logon** under **Computer Configuration** &gt; **Administrative Templates** &gt; **System** &gt; **Kerberos** in Group Policy.
 
-Apply the policy and restart the device as described in the [client configuration guidance](configure-cloud-only-identities-on-premises-access-kerberos#enable-cloud-kerberos-ticket-retrieval). Establish a new session by using the supported sign-in flow, and check the ticket state again. Enabling ticket retrieval doesn't replace the workload's identity and authentication prerequisites.
+Apply the policy and restart the device as described in the [client configuration guidance](configure-cloud-only-identities-on-premises-access-kerberos.md#enable-cloud-kerberos-ticket-retrieval). Establish a new session by using the supported sign-in flow, and check the ticket state again. Enabling ticket retrieval doesn't replace the workload's identity and authentication prerequisites.
 
-If a partial TGT is missing in a hybrid AD DS scenario, verify the Microsoft Entra Kerberos server object and configuration in AD DS. For instructions, see [View and verify the Microsoft Entra Kerberos server](howto-authentication-passwordless-security-key-on-premises#view-and-verify-the-microsoft-entra-kerberos-server). Don't create or change a Trusted Domain Object (TDO) unless the scenario requires one.
+If a partial TGT is missing in a hybrid AD DS scenario, verify the Microsoft Entra Kerberos server object and configuration in AD DS. For instructions, see [View and verify the Microsoft Entra Kerberos server](howto-authentication-passwordless-security-key-on-premises.md#view-and-verify-the-microsoft-entra-kerberos-server). Don't create or change a Trusted Domain Object (TDO) unless the scenario requires one.
 
 ## Step 3: Request a service ticket
 
@@ -120,7 +120,7 @@ klist
 
 Verify that a ticket for the expected resource SPN appears. Test with the same host name that the application uses, including any alias. A ticket requested for a different host name doesn't validate the application's Kerberos configuration.
 
-For command syntax, see [klist](/en-us/windows-server/administration/windows-commands/klist).
+For command syntax, see [klist](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/klist).
 
 ## Step 4: Check the configuration if no service ticket is issued
 
@@ -131,7 +131,7 @@ If the required TGT is available but the service-ticket request fails, check the
 Windows uses host-to-realm mappings to determine which Kerberos realm handles a resource. You can configure mappings through:
 
 - Group Policy: **Computer Configuration** &gt; **Administrative Templates** &gt; **System** &gt; **Kerberos** &gt; **Define host name-to-Kerberos realm mappings**.
-- Microsoft Intune: The [ADMX_Kerberos/HostToRealm policy CSP](/en-us/windows/client-management/mdm/policy-csp-admx-kerberos#hosttorealm).
+- Microsoft Intune: The [ADMX_Kerberos/HostToRealm policy CSP](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-kerberos#hosttorealm).
 
 For a resource configured to use Microsoft Entra Kerberos, the expected realm is:
 
@@ -141,19 +141,19 @@ KERBEROS.MICROSOFTONLINE.COM
 
 Verify that the resource host name is mapped to this realm. Don't redirect resources that require traditional AD DS Kerberos to the Microsoft Entra Kerberos realm. Prefer a specific host mapping over a domain-wide mapping that could affect unrelated services.
 
-For more information, see [Realm mapping](kerberos#realm-mapping).
+For more information, see [Realm mapping](kerberos.md#realm-mapping).
 
 ### Verify the resource name and SPN
 
 Confirm that the host name used by the client matches the name in the Kerberos configuration. For SMB, the requested SPN is `cifs/<server-fqdn>`.
 
-Verify that the SPN is registered on the account that runs the target service and isn't duplicated on another account. For instructions, see [How to configure SPNs](/en-us/windows-server/identity/ad-ds/manage/how-to-configure-spn).
+Verify that the SPN is registered on the account that runs the target service and isn't duplicated on another account. For instructions, see [How to configure SPNs](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/how-to-configure-spn).
 
 ### Verify the configuration for the selected flow
 
-For an on-premises resource configured for the cloud-only identity preview, confirm that the resource application, SPN association, tenant-specific KDC proxy mapping, and synchronized service key are configured. Use [Configure on-premises resource access for cloud-only identities](configure-cloud-only-identities-on-premises-access-kerberos).
+For an on-premises resource configured for the cloud-only identity preview, confirm that the resource application, SPN association, tenant-specific KDC proxy mapping, and synchronized service key are configured. Use [Configure on-premises resource access for cloud-only identities](configure-cloud-only-identities-on-premises-access-kerberos.md).
 
-For a hybrid identity accessing a resource in an AD DS realm, verify connectivity to an on-premises domain controller and the partial-TGT exchange prerequisites. Use [Enable passwordless security key sign-in to on-premises resources](howto-authentication-passwordless-security-key-on-premises).
+For a hybrid identity accessing a resource in an AD DS realm, verify connectivity to an on-premises domain controller and the partial-TGT exchange prerequisites. Use [Enable passwordless security key sign-in to on-premises resources](howto-authentication-passwordless-security-key-on-premises.md).
 
 For cloud services, follow the target workload's Microsoft Entra Kerberos requirements and troubleshooting guidance.
 
@@ -167,8 +167,8 @@ Use the results to choose where to investigate next.
 | The expected Cloud TGT isn't available. | Verify the client policy, supported sign-in flow, and workload prerequisites. |
 | A TGT is available, but the service ticket can't be obtained. | Verify realm mapping, the resource name, SPN, and configuration for the selected Kerberos flow. |
 | A service ticket is issued, but the server can't validate it. | Check the target service's Kerberos logs, service account, encryption requirements, and current service key. For synchronized keys, check provisioning logs. For SMB error 1396, see Service ticket is issued, but SMB access fails with error 1396. Ticket issuance doesn't prove that server-side authentication succeeded. |
-| A service ticket is issued, but the client can't connect to the resource. | Troubleshoot DNS, required ports, and the network path. If you use Microsoft Entra Private Access, see [Troubleshoot application access](../../global-secure-access/troubleshoot-app-access). |
-| Required on-premises group SIDs are missing for the cloud-only identity preview. | Verify the application configuration in [Configure optional group SID claims for Microsoft Entra Kerberos tickets](configure-optional-group-claims-kerberos). Check the SID category, group assignment, membership, and membership scope. |
+| A service ticket is issued, but the client can't connect to the resource. | Troubleshoot DNS, required ports, and the network path. If you use Microsoft Entra Private Access, see [Troubleshoot application access](../../global-secure-access/troubleshoot-app-access.md). |
+| Required on-premises group SIDs are missing for the cloud-only identity preview. | Verify the application configuration in [Configure optional group SID claims for Microsoft Entra Kerberos tickets](configure-optional-group-claims-kerberos.md). Check the SID category, group assignment, membership, and membership scope. |
 | The server accepts the ticket, but SMB access is denied. | Verify the authorization group's SID in the server's logon session and check both share and NTFS permissions. A valid ticket doesn't grant permissions that the resource hasn't assigned. |
 
 Ticket acquisition, server-side authentication, and resource authorization are separate operations. In the traditional hybrid AD DS flow, the domain controller issues the full AD DS TGT with the authorization data used to request resource tickets. In the cloud-only identity preview, the resource uses the SIDs in the Microsoft Entra Kerberos service ticket instead.
@@ -241,7 +241,7 @@ If ticket decryption fails, resolve that failure before troubleshooting group cl
 
 Confirm that the requested SPN resolves to the AD DS account whose key the target service uses. Check for incorrect or duplicate SPN registrations and verify any host name aliases.
 
-For configuration guidance, see [How to configure SPNs](/en-us/windows-server/identity/ad-ds/manage/how-to-configure-spn).
+For configuration guidance, see [How to configure SPNs](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/how-to-configure-spn).
 
 #### 4. Check the resource's synchronization mapping
 
@@ -270,7 +270,7 @@ Review the synchronization job status and provisioning logs for the affected res
 
 A running provisioning agent or a started job doesn't confirm that this resource's key was updated. An old credential timestamp or an increased AD DS key version is a diagnostic clue, not definitive proof of a mismatch.
 
-See [Verify key synchronization](configure-cloud-only-identities-on-premises-access-kerberos#verify-key-synchronization).
+See [Verify key synchronization](configure-cloud-only-identities-on-premises-access-kerberos.md#verify-key-synchronization).
 
 ### Resolve and verify
 
@@ -370,7 +370,7 @@ KerberosSync:cifs/fileserver.contoso.com
 
 Also verify that the SPN in the tag exactly matches the SPN associated with the on-premises Kerberos principal being synchronized. The key-sync design joins the on-premises resource to its Microsoft Entra service principal by using both the resource SPN and the corresponding `KerberosSync:<SPN>` mapping.
 
-Check the effective `tags` collection on the resource service principal, including tags from the associated application registration. For setup instructions, see [Create the resource application](configure-cloud-only-identities-on-premises-access-kerberos#create-the-resource-application).
+Check the effective `tags` collection on the resource service principal, including tags from the associated application registration. For setup instructions, see [Create the resource application](configure-cloud-only-identities-on-premises-access-kerberos.md#create-the-resource-application).
 
 ### Verify key synchronization
 
@@ -387,9 +387,9 @@ Connect-MgGraph -Scopes "Application.Read.All"
     Select-Object DisplayName,Type,Usage,StartDateTime,EndDateTime
 ```
 
-A missing Kerberos key credential can indicate that the resource isn't in synchronization scope or that the SPN-to-resource-application mapping didn't succeed. Other credentials can appear in this collection, so a nonempty collection alone doesn't confirm that the Kerberos key was updated. Review the provisioning logs and the last successful key export. For instructions, see [Verify key synchronization](configure-cloud-only-identities-on-premises-access-kerberos#verify-key-synchronization).
+A missing Kerberos key credential can indicate that the resource isn't in synchronization scope or that the SPN-to-resource-application mapping didn't succeed. Other credentials can appear in this collection, so a nonempty collection alone doesn't confirm that the Kerberos key was updated. Review the provisioning logs and the last successful key export. For instructions, see [Verify key synchronization](configure-cloud-only-identities-on-premises-access-kerberos.md#verify-key-synchronization).
 
-Also verify that the Microsoft Entra provisioning agent is healthy under **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync** in the Microsoft Entra admin center. For agent health checks, see [Microsoft Entra Cloud Sync troubleshooting](../hybrid/cloud-sync/how-to-troubleshoot#agent-problems). A healthy agent doesn't by itself confirm that this resource's key was synchronized.
+Also verify that the Microsoft Entra provisioning agent is healthy under **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync** in the Microsoft Entra admin center. For agent health checks, see [Microsoft Entra Cloud Sync troubleshooting](../hybrid/cloud-sync/how-to-troubleshoot.md#agent-problems). A healthy agent doesn't by itself confirm that this resource's key was synchronized.
 
 ### Why the issue can appear after password rotation
 
@@ -435,7 +435,7 @@ On the resource server:
 5. Review **Group Membership** for the required group SIDs. If membership data spans multiple events, review all events for that logon.
 6. Compare the authorization group SIDs with the resource's permissions. For SMB, check both share permissions and NTFS ACLs.
 
-For field definitions, see [Event 4627: Group membership information](/en-us/windows/security/threat-protection/auditing/event-4627).
+For field definitions, see [Event 4627: Group membership information](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4627).
 
 ### Enable auditing if event 4627 isn't generated
 
@@ -443,4 +443,4 @@ Enable **Success** auditing for both **Audit Group Membership** and **Audit Logo
 
 In Local Security Policy, browse to **Advanced Audit Policy Configuration** &gt; **System Audit Policies** &gt; **Logon/Logoff**. For a Group Policy-managed server, configure the same subcategories under **Computer Configuration** &gt; **Policies** &gt; **Windows Settings** &gt; **Security Settings** &gt; **Advanced Audit Policy Configuration** &gt; **Audit Policies** &gt; **Logon/Logoff**.
 
-Follow your organization's audit policy and log-retention requirements. For more information, see [Audit Group Membership](/en-us/windows/security/threat-protection/auditing/audit-group-membership) and [Advanced Audit Policy Configuration](/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration).
+Follow your organization's audit policy and log-retention requirements. For more information, see [Audit Group Membership](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-group-membership) and [Advanced Audit Policy Configuration](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration).

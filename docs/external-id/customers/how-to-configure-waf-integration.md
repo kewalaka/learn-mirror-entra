@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure Cloudflare WAF with Microsoft Entra External ID - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 You can integrate third-party Web Application Firewall (WAF) solutions with Microsoft Entra External ID to improve overall security. A WAF helps protect your organization from attacks such as distributed denial of service (DDoS), malicious bots, and Open Worldwide Application Security Project [(OWASP) Top-10](https://owasp.org/www-project-top-ten/) security risks.
 
@@ -54,12 +54,12 @@ The solution uses three main components:
 
 To get started, you need:
 
-- An [external tenant](how-to-create-external-tenant-portal).
-- A Microsoft [Azure Front Door (AFD)](/en-us/azure/frontdoor/front-door-overview) configuration. Traffic from the Cloudflare WAF routes to Azure Front Door, which then routes to the external tenant.
+- An [external tenant](how-to-create-external-tenant-portal.md).
+- A Microsoft [Azure Front Door (AFD)](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview) configuration. Traffic from the Cloudflare WAF routes to Azure Front Door, which then routes to the external tenant.
 - A [Cloudflare WAF](https://www.cloudflare.com/application-services/products/waf/) that manages traffic sent to the authorization server.
-- A [custom domain](/en-us/entra/external-id/customers/how-to-custom-url-domain) in your external tenant that’s enabled with Azure Front Door (AFD).
+- A [custom domain](how-to-custom-url-domain.md) in your external tenant that’s enabled with Azure Front Door (AFD).
 
-Learn about tenants and securing apps for consumers and customers with [Microsoft Entra External ID](../external-identities-overview).
+Learn about tenants and securing apps for consumers and customers with [Microsoft Entra External ID](../external-identities-overview.md).
 
 ## Cloudflare setup steps
 
@@ -67,7 +67,7 @@ First, set up Cloudflare WAF to protect your custom URL domains for Microsoft En
 
 ### Enable custom URL domains
 
-The first step is to enable custom domains with AFD. Use the instructions in [Enable custom URL domains for apps in external tenants](how-to-custom-url-domain).
+The first step is to enable custom domains with AFD. Use the instructions in [Enable custom URL domains for apps in external tenants](how-to-custom-url-domain.md).
 
 ### Create a Cloudflare account
 
@@ -80,15 +80,15 @@ Enable WAF for a domain.
 
 1. In the DNS console, for CNAME, enable the proxy setting.
 
-    [![Screenshot of CNAME options.](media/how-to-configure-cloudflare-integration/proxy-settings.png)](media/how-to-configure-cloudflare-integration/proxy-settings-expanded.png#lightbox)
+    [![Screenshot of CNAME options.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-cloudflare-integration/proxy-settings.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-cloudflare-integration/proxy-settings-expanded.png#lightbox)
 2. Under DNS, for **Proxy status**, select **Proxied**.
 3. The status turns orange.
 
-    [![Screenshot of proxied status.](media/how-to-configure-cloudflare-integration/proxied-status.png)](media/how-to-configure-cloudflare-integration/proxied-status-expanded.png#lightbox)
+    [![Screenshot of proxied status.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-cloudflare-integration/proxied-status.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-cloudflare-integration/proxied-status-expanded.png#lightbox)
 
 Note
 
-Azure Front Door-managed certificates aren't automatically renewed if your custom domain’s CNAME record points to a DNS record other than the Azure Front Door endpoint’s domain (for example, when using a third-party DNS service like Cloudflare). To renew the certificate in such cases, follow the instructions in the [Renew Azure Front Door-managed certificates](/en-us/azure/frontdoor/domain#renew-azure-front-door-managed-certificates) article.
+Azure Front Door-managed certificates aren't automatically renewed if your custom domain’s CNAME record points to a DNS record other than the Azure Front Door endpoint’s domain (for example, when using a third-party DNS service like Cloudflare). To renew the certificate in such cases, follow the instructions in the [Renew Azure Front Door-managed certificates](https://learn.microsoft.com/en-us/azure/frontdoor/domain#renew-azure-front-door-managed-certificates) article.
 
 ### Cloudflare security controls
 
@@ -101,7 +101,7 @@ For optimal protection, enable Cloudflare security controls.
 3. Select **DDoS**.
 4. A message appears.
 
-![Screenshot of bot protection options.](media/how-to-configure-cloudflare-integration/bot-protection.png)
+![Screenshot of bot protection options.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-cloudflare-integration/bot-protection.png)
 
 ### Bot protection
 
@@ -111,7 +111,7 @@ For optimal protection, enable Cloudflare security controls.
 4. For **Likely automated**, select **Managed Challenge**.
 5. For **Verified bots**, select **Allow**.
 
-![Screenshot of bot protection options.](media/how-to-configure-cloudflare-integration/bot-protection.png)
+![Screenshot of bot protection options.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-cloudflare-integration/bot-protection.png)
 
 ### Firewall rules: Traffic from the Tor network
 
@@ -135,7 +135,7 @@ If you can't block Tor traffic, select **Interactive Challenge**, not **Block**.
 10. For **Place at**, select **First**.
 11. Select **Deploy**.
 
-![Screenshot of the create rule dialog.](media/how-to-configure-cloudflare-integration/create-rule.png)
+![Screenshot of the create rule dialog.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-cloudflare-integration/create-rule.png)
 
 Note
 
@@ -165,7 +165,7 @@ For the following instructions, you can add custom HTML pages for visitors.
 10. For **Place at**, select **Last**.
 11. Select **Deploy**.
 
-![Screenshot of the name field on the create rule dialog.](media/how-to-configure-cloudflare-integration/create-rule-name.png)
+![Screenshot of the name field on the create rule dialog.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-cloudflare-integration/create-rule-name.png)
 
 ### OWASP and managed rulesets
 
@@ -173,7 +173,7 @@ For the following instructions, you can add custom HTML pages for visitors.
 2. For **Cloudflare Managed Ruleset**, select **Enabled**.
 3. For **Cloudflare OWASP Core Ruleset**, select **Enabled**.
 
-[![Screenshot of rule sets.](media/how-to-configure-cloudflare-integration/rulesets.png)](media/how-to-configure-cloudflare-integration/ruleset-expanded.png#lightbox)
+[![Screenshot of rule sets.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-cloudflare-integration/rulesets.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-cloudflare-integration/ruleset-expanded.png#lightbox)
 
 ## Verify Cloudflare WAF in External ID
 
@@ -182,20 +182,20 @@ After you set up your Cloudflare account, connect it to Microsoft Entra External
 # [Microsoft Entra admin center](#tab/admin-center)
 ## WAF provider configuration
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#security-reader).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant you created earlier from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../../identity/role-based-access-control/permissions-reference.md#security-reader).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant you created earlier from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **Security Store**.
 4. Select the **Protect apps from DDoS with WAF** tile by selecting **Get started**.
 5. Under **Choose a WAF Provider** select **Cloudflare** and then select **Next**.
 
-    ![Screenshot of the choose WAF provider page.](media/how-to-configure-cloudflare-integration/choose-waf.png)
+    ![Screenshot of the choose WAF provider page.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-cloudflare-integration/choose-waf.png)
 6. Under **Configure Cloudflare WAF**, you can select an existing configuration or create a new one. If you're creating a new configuration, add the following information:
 
     - **Configuration name**: A name for the WAF configuration.
     - **API token**: The API token from your Cloudflare dashboard.
     - **Zone ID**: The Zone ID for your domain, from your Cloudflare dashboard.
 
-    ![Screenshot of the configure WAF provider page.](media/how-to-configure-cloudflare-integration/configure-waf-provider.png)
+    ![Screenshot of the configure WAF provider page.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-cloudflare-integration/configure-waf-provider.png)
 7. Select **Next** to save your changes.
 
 ## Domain verification
@@ -205,17 +205,17 @@ Select the custom URL domains that Azure Front Door (AFD) enables to verify and 
 1. Select **Verify domain** to start the verification process.
 2. Select the custom URL domains you want to protect with Cloudflare WAF and then select **Verify**.
 
-    ![Screenshot of the verify domain page.](media/how-to-configure-cloudflare-integration/verify-domain.png)
+    ![Screenshot of the verify domain page.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-cloudflare-integration/verify-domain.png)
 3. After verification, select **Done**.
 
 # [Microsoft Graph API](#tab/graph-api)
 You can use the Microsoft Graph API through [Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer) to configure the Cloudflare WAF integration.
 
-Make sure the caller has the [Security Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#security-reader) role and has consented to the [RiskPreventionProviders.Read.All](/en-us/graph/permissions-reference#riskpreventionprovidersreadall) permission.
+Make sure the caller has the [Security Reader](../../identity/role-based-access-control/permissions-reference.md#security-reader) role and has consented to the [RiskPreventionProviders.Read.All](https://learn.microsoft.com/en-us/graph/permissions-reference#riskpreventionprovidersreadall) permission.
 
-![Screenshot showing consent to permissions.](media/how-to-configure-cloudflare-integration/consent-to-permissions.png)
+![Screenshot showing consent to permissions.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-cloudflare-integration/consent-to-permissions.png)
 
-![Screenshot showing the consent button.](media/how-to-configure-cloudflare-integration/consent-button.png)
+![Screenshot showing the consent button.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-cloudflare-integration/consent-button.png)
 
 This permission allows you to call `POST .../riskPrevention/webApplicationFirewallProviders` to create provider and then call `POST .../riskPrevention/webApplicationFirewallProviders/{webApplicationFirewallProviderId}/verify` to verify.
 
@@ -331,7 +331,7 @@ CRUD (Create, Read, Update, Delete) operations on providers’ verification deta
 
 After you connect Cloudflare WAF with Microsoft Entra External ID, test the configuration to make sure everything works as expected.
 
-![Screenshot showing configuration test results.](media/how-to-configure-cloudflare-integration/configuration-test.png)
+![Screenshot showing configuration test results.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-cloudflare-integration/configuration-test.png)
 
 ## Troubleshooting
 

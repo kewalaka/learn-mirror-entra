@@ -39,15 +39,15 @@ To use password-based single sign-on (SSO) in My Apps, the browser extension mus
 
 ## My Apps browser extension not installed
 
-Make sure the browser extension is installed. To learn more, see [Plan a Microsoft Entra My Apps deployment](myapps-overview).
+Make sure the browser extension is installed. To learn more, see [Plan a Microsoft Entra My Apps deployment](myapps-overview.md).
 
 ## Single sign-on not configured
 
-Make sure password-based single sign-on is configured. To learn more, see [Configure password-based single sign-on](configure-password-single-sign-on-non-gallery-applications).
+Make sure password-based single sign-on is configured. To learn more, see [Configure password-based single sign-on](configure-password-single-sign-on-non-gallery-applications.md).
 
 ## Users not assigned
 
-Make sure the user is assigned to the app. To learn more, see [Assign a user or group to an app](assign-user-or-group-access-portal).
+Make sure the user is assigned to the app. To learn more, see [Assign a user or group to an app](assign-user-or-group-access-portal.md).
 
 ## Credentials are filled in, but the extension doesn't submit them
 
@@ -55,7 +55,7 @@ This problem typically happens if the application vendor has changed their sign-
 
 While Microsoft has technologies to automatically detect when integrations break, it might not be possible to find the issues right away, or the issues take some time to fix. In the case when one of these integrations doesn't work correctly, open a support case so it can be fixed as quickly as possible.
 
-**If you are in contact with this application’s vendor,** send them our way so Microsoft can work with them to natively integrate their application with Microsoft Entra ID. You can send the vendor to the [Listing your application in the Microsoft Entra application gallery](v2-howto-app-gallery-listing) to get them started.
+**If you are in contact with this application’s vendor,** send them our way so Microsoft can work with them to natively integrate their application with Microsoft Entra ID. You can send the vendor to the [Listing your application in the Microsoft Entra application gallery](v2-howto-app-gallery-listing.md) to get them started.
 
 ## Credentials are filled in and submitted, but the page indicates the credentials are incorrect
 
@@ -76,7 +76,7 @@ In case the previous suggestions don't work, it could be the case that a change 
 
 While Microsoft has technologies to automatically detect when application integrations break, it might not be possible to find the issues right away, or the issues might take some time to fix. When an integration doesn't work correctly, you can open a support case to get it fixed as quickly as possible.
 
-In addition to this, **if you are in contact with this application’s vendor,** **send them our way** so we can work with them to natively integrate their application with Microsoft Entra ID. You can send the vendor to the [Listing your application in the Microsoft Entra application gallery](v2-howto-app-gallery-listing) to get them started.
+In addition to this, **if you are in contact with this application’s vendor,** **send them our way** so we can work with them to natively integrate their application with Microsoft Entra ID. You can send the vendor to the [Listing your application in the Microsoft Entra application gallery](v2-howto-app-gallery-listing.md) to get them started.
 
 ## Check if the application’s sign-in page has changed recently or requires an extra field
 
@@ -84,7 +84,7 @@ If the application’s sign-in page has changed drastically, sometimes this caus
 
 While Microsoft has technologies to automatically detect when application integrations break, it might not be possible to find the issues right away, or the issues might take some time to fix. When an integration doesn't work correctly, you can open a support case to get it fixed as quickly as possible.
 
-In addition to this, **if you are in contact with this application’s vendor,** **send them our way** so we can work with them to natively integrate their application with Microsoft Entra ID. You can send the vendor to the [Listing your application in the Microsoft Entra application gallery](v2-howto-app-gallery-listing) to get them started.
+In addition to this, **if you are in contact with this application’s vendor,** **send them our way** so we can work with them to natively integrate their application with Microsoft Entra ID. You can send the vendor to the [Listing your application in the Microsoft Entra application gallery](v2-howto-app-gallery-listing.md) to get them started.
 
 ## Capture sign-in fields for an app
 
@@ -96,7 +96,7 @@ To capture sign-in fields, you must have the My Apps browser extension installed
 
 To configure password-based SSO for an app, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Select the app that you want to configure for SSO.
 4. After the app loads, select **Single sign-on** in the navigation pane on the left side.

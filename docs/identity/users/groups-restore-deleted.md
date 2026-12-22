@@ -60,11 +60,11 @@ Soft delete for security groups isn't supported in the following scenarios:
 
 ## View and manage the deleted Microsoft 365 groups and cloud security groups that are available to restore
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Select **Microsoft Entra ID**.
 3. Select **Groups** &gt; **All groups** and then select **Deleted groups** to view the deleted groups that are available to restore.
 
-    ![Screenshot that shows viewing groups that are available to restore.](media/groups-restore-deleted/deleted-groups3.png)
+    ![Screenshot that shows viewing groups that are available to restore.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-restore-deleted/deleted-groups3.png)
 4. On the **Deleted groups** pane, you can:
 
     - Restore the deleted group and its contents by selecting **Restore group**.
@@ -72,9 +72,9 @@ Soft delete for security groups isn't supported in the following scenarios:
 
 ## View the deleted Microsoft 365 groups and cloud security groups that are available to restore by using PowerShell
 
-Use the following cmdlets to view the deleted groups. You need to verify that the groups you're interested in weren't permanently purged. These cmdlets are part of the [Microsoft Graph PowerShell module](/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&amp;preserve-view=true). For more information about this module, see [Microsoft Graph PowerShell overview](/en-us/powershell/microsoftgraph/overview?view=graph-powershell-1.0&amp;preserve-view=true).
+Use the following cmdlets to view the deleted groups. You need to verify that the groups you're interested in weren't permanently purged. These cmdlets are part of the [Microsoft Graph PowerShell module](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&preserve-view=true). For more information about this module, see [Microsoft Graph PowerShell overview](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview?view=graph-powershell-1.0&preserve-view=true).
 
-Run the following cmdlet to display all deleted Microsoft 365 groups and cloud security groups in your Microsoft Entra organization that are still available to restore. Install the [Graph](/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&amp;preserve-view=true) beta version if it isn't already installed on the machine.
+Run the following cmdlet to display all deleted Microsoft 365 groups and cloud security groups in your Microsoft Entra organization that are still available to restore. Install the [Graph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&preserve-view=true) beta version if it isn't already installed on the machine.
 
 ```powershell
 Install-Module Microsoft.Graph.Beta

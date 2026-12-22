@@ -51,7 +51,7 @@ Global Secure Access uses a two-tier certificate architecture. The customer-sign
 
 Global Secure Access uses leaf certificates during TLS handshakes between client devices and the service. To ensure successful handshakes, install your root certificate authority and the intermediate certificate authority (if used to sign the CSR) in the trusted certificate store on all client devices.
 
-[![Diagram that shows the Transport Layer Security (TLS) inspection process.](media/concept-transport-layer-security/inspection-process-diagram.png)](media/concept-transport-layer-security/inspection-process-diagram-expanded.png#lightbox)
+[![Diagram that shows the Transport Layer Security (TLS) inspection process.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-transport-layer-security/inspection-process-diagram.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-transport-layer-security/inspection-process-diagram-expanded.png#lightbox)
 
 Traffic logs include four TLS-related metadata fields that help you understand how TLS policies are applied:
 
@@ -60,11 +60,11 @@ Traffic logs include four TLS-related metadata fields that help you understand h
 - *TlsPolicyName*: The readable name of the TLS policy for easier reference
 - *TlsStatus*: Success or Failure
 
-To get started with TLS inspection, see [Configure Transport Layer Security Policies](how-to-transport-layer-security).
+To get started with TLS inspection, see [Configure Transport Layer Security Policies](how-to-transport-layer-security.md).
 
 Note
 
-TLS inspection is a prerequisite for capturing Generative AI prompt content and Model Context Protocol (MCP) payloads on end-user devices. For more information, see [Generative AI Insights in Global Secure Access](concept-generative-ai-insights).
+TLS inspection is a prerequisite for capturing Generative AI prompt content and Model Context Protocol (MCP) payloads on end-user devices. For more information, see [Generative AI Insights in Global Secure Access](concept-generative-ai-insights.md).
 
 ## Supported ciphers
 

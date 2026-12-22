@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Workflows created using Lifecycle Workflows allow for the automation of lifecycle tasks for users no matter where they fall in the Joiner-Mover-Leaver (JML) model of their identity lifecycle in your organization. Making sure workflows are processed correctly is an important part of an organization's lifecycle management process. With the Lifecycle Workflows Workflow Insights feature, you're able to see aggregate information about all workflows across your tenant.
 
-![Screenshot of the Workflow Insights page.](media/lifecycle-workflow-insights/workflow-insights-view.png)
+![Screenshot of the Workflow Insights page.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-insights/workflow-insights-view.png)
 
 With Workflow Insights, you're also able to view aggregate workflow information across your tenant. Workflow Insights allows you to quickly view the following information:
 
@@ -45,13 +45,13 @@ With Workflow Insights, you're also able to view aggregate workflow information 
 - Top Tasks
 - Workflow by Category
 
-More details about insights found in these sections are discussed in the following sections of this article. For a step by step guide on checking the insights for workflows in your tenant, see: [Check Workflow Insights](manage-workflow-insights).
+More details about insights found in these sections are discussed in the following sections of this article. For a step by step guide on checking the insights for workflows in your tenant, see: [Check Workflow Insights](manage-workflow-insights.md).
 
 ## Workflow Insights summary
 
 The Workflow Insights summary provides a numerical view of successful workflows, users, and tasks processed within a tenant.
 
-![Screenshot of a workflow insights summary.](media/lifecycle-workflow-insights/workflow-insights-summary.png)
+![Screenshot of a workflow insights summary.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-insights/workflow-insights-summary.png)
 
 This summary can be filtered to show information from the past 7, 14, or 30 days.
 
@@ -59,7 +59,7 @@ This summary can be filtered to show information from the past 7, 14, or 30 days
 
 The Top Workflows Insights summary lists the top workflows ran in the tenant for a time-span that can be 7, 14, or 30 days. The top workflows can also filter in order by total processed, successful runs, or failed runs.
 
-![Screenshot of top workflows processed insight summary.](media/lifecycle-workflow-insights/workflow-insights-workflows.png)
+![Screenshot of top workflows processed insight summary.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-insights/workflow-insights-workflows.png)
 
 When you view the top workflow insights summary, the following information is shown:
 
@@ -82,7 +82,7 @@ Users, who the workflow ran successfully for with errors, might affect the count
 
 The Top Tasks Insights summary lists the top tasks ran in the tenant for a time-span that can be 7, 14, or 30 days. The top tasks can also filter in order by total processed, successful runs, or failed runs.
 
-![Screenshot of workflow insights top tasks summary.](media/lifecycle-workflow-insights/workflow-insights-tasks.png)
+![Screenshot of workflow insights top tasks summary.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-insights/workflow-insights-tasks.png)
 
 When you view the top tasks insights summary, the following information is shown:
 
@@ -100,7 +100,7 @@ When you view the top tasks insights summary, the following information is shown
 
 The Workflow Category Insights summary lists the top workflows run by category using a percentage for a time-span that can be 7, 14, or 30 days. The category can also filter by total processed, successful workflows, or failed workflows.
 
-![Screenshot of workflow insights by category summary.](media/lifecycle-workflow-insights/workflow-insights-category.png)
+![Screenshot of workflow insights by category summary.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-insights/workflow-insights-category.png)
 
 When you view the workflows run by category insights summary, the following information is shown:
 

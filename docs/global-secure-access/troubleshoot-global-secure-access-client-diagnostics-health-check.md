@@ -55,7 +55,7 @@ Most of the Health check tests depend on one another. If tests fail:
 
 1. Resolve the first failed test in the list.
 2. Select **Refresh** to view the updated test status.
-3. Repeat until you resolve all failed tests. ![Screenshot of the Global Secure Access Health check tab with the Refresh button highlighted.](media/troubleshoot-global-secure-access-client-diagnostics-health-check/troubleshoot-health-check-refresh.png)
+3. Repeat until you resolve all failed tests. ![Screenshot of the Global Secure Access Health check tab with the Refresh button highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-diagnostics-health-check/troubleshoot-health-check-refresh.png)
 
 ### Check the Event Viewer
 
@@ -73,7 +73,7 @@ The following checks verify the health of the Global Secure Access client.
 
 ### Device is Microsoft Entra joined
 
-The Windows client authenticates the user and the device to Global Secure Access services. The device authentication, based on a device token, requires that the device is either Microsoft Entra joined or Microsoft Entra hybrid joined. Microsoft Entra registered devices aren't currently supported. To check the status of your device, enter the following command in the Command Prompt: `dsregcmd.exe /status`. ![Screenshot of the Command Prompt with the Device State, AzureAdJoined : Yes, highlighted.](media/troubleshoot-global-secure-access-client-diagnostics-health-check/troubleshoot-health-entra-joined.png)
+The Windows client authenticates the user and the device to Global Secure Access services. The device authentication, based on a device token, requires that the device is either Microsoft Entra joined or Microsoft Entra hybrid joined. Microsoft Entra registered devices aren't currently supported. To check the status of your device, enter the following command in the Command Prompt: `dsregcmd.exe /status`. ![Screenshot of the Command Prompt with the Device State, AzureAdJoined : Yes, highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-diagnostics-health-check/troubleshoot-health-entra-joined.png)
 
 ### Entra user signed in to Windows
 
@@ -87,7 +87,7 @@ If this test fails:
 
 ### Can connect to the internet
 
-This check indicates whether the device is connected to the internet. The Global Secure Access client requires an internet connection. This test is based on the [Network Connectivity Status Indicator (NCSI)](/en-us/windows-server/networking/ncsi/ncsi-overview) feature.
+This check indicates whether the device is connected to the internet. The Global Secure Access client requires an internet connection. This test is based on the [Network Connectivity Status Indicator (NCSI)](https://learn.microsoft.com/en-us/windows-server/networking/ncsi/ncsi-overview) feature.
 
 ### Tunneling service running
 
@@ -160,7 +160,7 @@ Break-glass mode prevents the Global Secure Access client from tunneling network
 
 To set the client to acquire traffic and tunnel that traffic to the Global Secure Access service:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator).
 2. Navigate to Global Secure **Access** &gt; **Connect** &gt; **Traffic forwarding**.
 3. Enable at least one of the traffic profiles that match your organization's needs.
 
@@ -184,7 +184,7 @@ If this test fails, enroll in a new certificate by completing the following step
 
 1. Launch the Microsoft Management console by entering the following command in the Command Prompt: `certlm.msc`.
 2. In the **certlm** window, navigate to **Personal** &gt; **Certificates**.
-3. Delete the certificate that ends with **gsa.client**, if it exists. ![Screenshot of the list of certificates with the gsa.client certificate highlighted.](media/troubleshoot-global-secure-access-client-diagnostics-health-check/troubleshoot-health-check-certificates-registry-key.png)
+3. Delete the certificate that ends with **gsa.client**, if it exists. ![Screenshot of the list of certificates with the gsa.client certificate highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-diagnostics-health-check/troubleshoot-health-check-certificates-registry-key.png)
 4. Delete the following registry key:`Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Global Secure Access Client\CertCommonName`
 5. Restart the Global Secure Access Engine Service in the services MMC.
 6. Refresh the certificates MMC to verify that a new certificate was created.*Provisioning a new certificate might take a few minutes.*
@@ -203,7 +203,7 @@ If this test fails, enroll in a new certificate by completing the following step
 
 1. Launch the Microsoft Management console by entering the following command in the Command Prompt: `certlm.msc`.
 2. In the **certlm** window, navigate to **Personal** &gt; **Certificates**.
-3. Delete the certificate that ends with **gsa.client**. ![Screenshot of the list of certificates with the gsa.client certificate highlighted.](media/troubleshoot-global-secure-access-client-diagnostics-health-check/troubleshoot-health-check-certificates-registry-key.png)
+3. Delete the certificate that ends with **gsa.client**. ![Screenshot of the list of certificates with the gsa.client certificate highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-diagnostics-health-check/troubleshoot-health-check-certificates-registry-key.png)
 4. Delete the following registry key:`Computer\HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Global Secure Access Client\CertCommonName`
 5. Restart the Global Secure Access Engine Service in the services MMC.
 6. Refresh the certificates MMC to verify that a new certificate was created.*Provisioning a new certificate might take a few minutes.*
@@ -216,7 +216,7 @@ For the Global Secure Access client to acquire network traffic by a fully qualif
 
 #### Secure DNS disabled in OS
 
-To disable DNS over HTTPS in Windows, see [Secure DNS Client over HTTPS (DoH)](/en-us/windows-server/networking/dns/doh-client-support#configure-the-dns-client-to-support-doh.md).
+To disable DNS over HTTPS in Windows, see [Secure DNS Client over HTTPS (DoH)](https://learn.microsoft.com/en-us/windows-server/networking/dns/doh-client-support#configure-the-dns-client-to-support-doh.md).
 
 Important
 
@@ -302,7 +302,7 @@ To configure the client to prefer IPv4 over IPv6, set the following registry key
 
 Important
 
-Changes to this registry value require a computer restart. For more information, see [Guidance for configuring IPv6 in Windows for advanced users](/en-us/troubleshoot/windows-server/networking/configure-ipv6-in-windows).
+Changes to this registry value require a computer restart. For more information, see [Guidance for configuring IPv6 in Windows for advanced users](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/configure-ipv6-in-windows).
 
 ### Edge hostname resolved by DNS
 
@@ -393,7 +393,7 @@ To investigate the process dump file when a process crashes:
     - Add a `REG_SZ DumpFolder` registry value and set its data to the **existing** DumpFolder where you want to save the dump file.
 2. Reproduce the issue to create a new dump file in the selected DumpFolder.
 3. Open a ticket for Microsoft Support and attach the dump file and the steps to reproduce the issue.
-4. Review the Event Viewer logs and filter for crash events (Filter current logs: Event ID = 1000). ![Screenshot of the Event Viewer showing a filtered log list.](media/troubleshoot-global-secure-access-client-diagnostics-health-check/troubleshoot-health-check-filtered-logs.png)
+4. Review the Event Viewer logs and filter for crash events (Filter current logs: Event ID = 1000). ![Screenshot of the Event Viewer showing a filtered log list.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-diagnostics-health-check/troubleshoot-health-check-filtered-logs.png)
 5. Save the filtered log as a file and attach the log file to the support ticket.
 
 ## Troubleshoot QUIC acquisition and blocking
@@ -413,7 +413,7 @@ QUIC is currently supported in Private Access and Microsoft 365 workloads.
 3. Link the firewall policy to a security profile, enable the policy link, and apply the profile to the intended users through an enabled Conditional Access policy. Review matching rule and security profile priorities.
 4. Keep **Default Acquire** enabled for TCP ports `80` and `443` so that applications that support fallback can connect over HTTPS using TCP.
 
-For prerequisites and detailed steps, see [Configure cloud firewall for Global Secure Access clients](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443).
+For prerequisites and detailed steps, see [Configure cloud firewall for Global Secure Access clients](how-to-configure-cloud-firewall-clients.md#control-quic-traffic-on-udp-port-443).
 
 ### Verify effective QUIC blocking
 

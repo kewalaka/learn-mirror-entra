@@ -43,11 +43,11 @@ This article explains how to manage your existing remote networks for Global Sec
 ## Prerequisites
 
 - A **Global Secure Access Administrator** role in Microsoft Entra ID.
-- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 
 ### Known limitations
 
-For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations).
+For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations.md).
 
 ## Update remote networks
 
@@ -56,7 +56,7 @@ You can update remote networks in the Microsoft Entra admin center or using the 
 # [Microsoft Entra admin center](#tab/microsoft-entra-admin-center)
 To update the details of your remote networks:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Remote networks**.
 3. Select the remote network you need to update.
 
@@ -66,21 +66,21 @@ There are three sections with details you can edit. **Basics**, **Links**, and *
 
 The basics page provides a way to delete a selected remote network. You change the name of a remote network after you create it. Select the pencil icon to edit the name of the remote network.
 
-![Screenshot that shows the basics tab with the pencil icon highlighted.](media/how-to-manage-remote-networks/remote-network-basics.png)
+![Screenshot that shows the basics tab with the pencil icon highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-manage-remote-networks/remote-network-basics.png)
 
 #### Update device links
 
 Add a new device link or delete an existing device link from this page. You can't edit the details of a device link after it was created. Select the trash can icon to delete a remote network device link.
 
-![Screenshot that shows the delete option in the device links page.](media/how-to-manage-remote-networks/delete-device-link.png)
+![Screenshot that shows the delete option in the device links page.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-manage-remote-networks/delete-device-link.png)
 
 #### Update traffic profiles
 
-From this page, you can enable or disable the available traffic forwarding profiles. The Microsoft traffic and Internet Access profiles can be assigned to remote networks. The Private Access profile requires the Global Secure Access client. For more information, see [Assign a traffic profile to a remote network](how-to-assign-traffic-profile-to-remote-network).
+From this page, you can enable or disable the available traffic forwarding profiles. The Microsoft traffic and Internet Access profiles can be assigned to remote networks. The Private Access profile requires the Global Secure Access client. For more information, see [Assign a traffic profile to a remote network](how-to-assign-traffic-profile-to-remote-network.md).
 
-![Screenshot of the Create a remote network page, open to the Traffic profiles tab, with Microsoft traffic profile selected.](media/how-to-manage-remote-networks/microsoft-traffic-profile-selected.png)
+![Screenshot of the Create a remote network page, open to the Traffic profiles tab, with Microsoft traffic profile selected.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-manage-remote-networks/microsoft-traffic-profile-selected.png)
 
-You can also assign a remote network to the Microsoft traffic forwarding profile from **Traffic forwarding** area of Global Secure Access. Browse to **Connect** &gt; **Traffic forwarding** and select **Add/edit assignments** for the traffic profile. For more information, see [Global Secure Access traffic forwarding](concept-traffic-forwarding).
+You can also assign a remote network to the Microsoft traffic forwarding profile from **Traffic forwarding** area of Global Secure Access. Browse to **Connect** &gt; **Traffic forwarding** and select **Add/edit assignments** for the traffic profile. For more information, see [Global Secure Access traffic forwarding](concept-traffic-forwarding.md).
 
 # [Microsoft Graph API](#tab/microsoft-graph-api)
 To edit the details of a remote network:
@@ -113,7 +113,7 @@ You can delete remote networks in the Microsoft Entra admin center or using the 
 4. Select **Delete**.
 5. Select **Delete** from the confirmation message.
 
-![Screenshot that shows delete remote network.](media/how-to-manage-remote-networks/delete-remote-network.png)
+![Screenshot that shows delete remote network.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-manage-remote-networks/delete-remote-network.png)
 
 # [Microsoft Graph API](#tab/microsoft-graph-api)
 1. Sign in to [Graph Explorer](https://aka.ms/ge).

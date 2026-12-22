@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 When a test in the Azure Logic Apps validation template fails, the results tell you which phase and action broke, and the underlying HTTP response tells you why. This article shows you how to trace a failure to its root cause and fix the System for Cross-Domain Identity Management (SCIM) endpoint issues that come up most often.
 
-Before you troubleshoot, confirm the failure actually blocks you. Some results are expected, and some failures are warnings that don't prevent onboarding. For the full list, see [Understand what passing means](validate-user-provisioning-app-gallery#understand-what-passing-means).
+Before you troubleshoot, confirm the failure actually blocks you. Some results are expected, and some failures are warnings that don't prevent onboarding. For the full list, see [Understand what passing means](validate-user-provisioning-app-gallery.md#understand-what-passing-means).
 
 ## Trace a failed test
 
@@ -115,7 +115,7 @@ Rerun the test to see whether the error is transient. If it repeats, check that 
 
 The SCIM specification allows a `404 Not Found` response for a user that doesn't exist, but the Microsoft Entra provisioning service doesn't support that behavior.
 
-Return `200 OK` with zero results for filter-based queries that match no users, such as `totalResults: 0` with an empty `Resources` array. This behavior is a requirement for onboarding. For the full list, see [SCIM API requirements](app-gallery-user-provisioning-requirements#scim-api-requirements).
+Return `200 OK` with zero results for filter-based queries that match no users, such as `totalResults: 0` with an empty `Resources` array. This behavior is a requirement for onboarding. For the full list, see [SCIM API requirements](app-gallery-user-provisioning-requirements.md#scim-api-requirements).
 
 ### The schema discoverability test fails
 

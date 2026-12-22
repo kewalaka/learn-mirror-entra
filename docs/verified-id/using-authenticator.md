@@ -52,10 +52,10 @@ If you already have Microsoft Authenticator installed, you can skip this section
 
 - On iPhone, open the [App Store](https://support.apple.com/HT204266) app and search for **Microsoft Authenticator** and install the app.
 
-    ![Screenshot of Apple App Store search results showing Microsoft Authenticator app with install button.](media/using-authenticator/apple-appstore.png)
+    ![Screenshot of Apple App Store search results showing Microsoft Authenticator app with install button.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-authenticator/apple-appstore.png)
 - On Android, open the [Google Play](https://play.google.com/about/howplayworks/) app and search for **Microsoft Authenticator** and install the app.
 
-    ![Screenshot of Google Play Store search results showing Microsoft Authenticator app with install button.](media/using-authenticator/google-play.png)
+    ![Screenshot of Google Play Store search results showing Microsoft Authenticator app with install button.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-authenticator/google-play.png)
 
 ## Use the Microsoft Authenticator for the first time
 
@@ -63,13 +63,13 @@ Using the Authenticator for the first time presents a set of screens that you ha
 
 1. Open the Authenticator app and press **Accept** on the first screen.
 
-    ![Screenshot of Microsoft Authenticator app welcome screen with Accept button to agree to terms and conditions.](media/using-authenticator/accept-screen.png)
+    ![Screenshot of Microsoft Authenticator app welcome screen with Accept button to agree to terms and conditions.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-authenticator/accept-screen.png)
 2. Select your choice of sharing app usage data and press **Continue**.
 
-    ![Screenshot of Microsoft Authenticator app usage data sharing options screen with Continue button.](media/using-authenticator/app-usage-sharing-screen.png)
+    ![Screenshot of Microsoft Authenticator app usage data sharing options screen with Continue button.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-authenticator/app-usage-sharing-screen.png)
 3. Press **Skip** in the upper right corner of the screen asking you to **Sign in with Microsoft**.
 
-    ![Screenshot of Microsoft Authenticator sign-in screen with Skip button in the upper right corner.](media/using-authenticator/skip-signin-with-microsoft-screen.png)
+    ![Screenshot of Microsoft Authenticator sign-in screen with Skip button in the upper right corner.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-authenticator/skip-signin-with-microsoft-screen.png)
 
 ## Issue a verifiable credential
 
@@ -85,16 +85,16 @@ When the Microsoft Authenticator app is installed and ready, you use the public 
 3. Select **Verified IDs** in the lower right corner on the start screen
 4. Select **Scan QR code** button. This screen only shows if you have no verifiable credential cards in the app.
 
-    ![Screenshot of Microsoft Authenticator Verified IDs screen with Scan QR code button displayed when no credentials are present.](media/using-authenticator/scan-qr-code-screen.png)
+    ![Screenshot of Microsoft Authenticator Verified IDs screen with Scan QR code button displayed when no credentials are present.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-authenticator/scan-qr-code-screen.png)
 5. The first time you scan a QR code, the mobile device notifies you that the Authenticator is trying to access the camera. Select **OK** to continue scanning the QR code.
 
-    ![Screenshot of device camera permission dialog asking for Microsoft Authenticator camera access with OK button.](media/using-authenticator/access-camera-screen.png)
+    ![Screenshot of device camera permission dialog asking for Microsoft Authenticator camera access with OK button.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-authenticator/access-camera-screen.png)
 6. Scan the QR code and enter the pin code in the Authenticator and select **Next**. The pin code is shown in the browser page.
 
-    ![Screenshot of Microsoft Authenticator pin code entry screen with numeric keypad and Next button.](media/using-authenticator/enter-pin-code-screen.png)
+    ![Screenshot of Microsoft Authenticator pin code entry screen with numeric keypad and Next button.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-authenticator/enter-pin-code-screen.png)
 7. Select **Add** to add the verifiable credential card to the Authenticator wallet.
 
-    ![Screenshot of Microsoft Authenticator credential preview screen showing True Identity credential details with Add button.](media/using-authenticator/add-card-screen.png)
+    ![Screenshot of Microsoft Authenticator credential preview screen showing True Identity credential details with Add button.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-authenticator/add-card-screen.png)
 8. Select **Return to Woodgrove** in the browser.
 
 - After you scan the QR code, the Authenticator displays who the issuing party is for the verifiable credential. In the above screenshots, you can see that it's **True Identity** and that the issuance request comes from a verified domain **did.woodgrovedemo.com**. As a user, it is your choice if you trust this issuing party.
@@ -112,7 +112,7 @@ In learning how to present a verifiable credential, you continue where you left 
 4. Press the **QR code symbol** in the top right corner to turn on the camera and scan the QR code.
 5. Select **Share** in the Authenticator to present the verifiable credential to the end to end demo webapp.
 
-    ![Screenshot of Microsoft Authenticator credential sharing screen showing True Identity credential details with Share button to present credential to verifier.](media/using-authenticator/share-card-screen.png)
+    ![Screenshot of Microsoft Authenticator credential sharing screen showing True Identity credential details with Share button to present credential to verifier.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-authenticator/share-card-screen.png)
 6. In the browser, select the **Continue onboarding** button.
 
 - After you scan the QR code, Authenticator displays who the verifying party is for the verifiable credential. In the above screenshots, you can see that it's **True Identity** and that the presentation request comes from a verified domain **did.woodgrovedemo.com**. As a user, it is your choice if you trust this party and want to share your credential with them.
@@ -143,13 +143,13 @@ The end to end demo continues with onboarding you as a new employee to the Woodg
 
 The Microsoft Authenticator keeps records of the activity for your verifiable credentials. If you select a credential card and then switch to view **Activity**, you see the activity list for your credential sorted in most recently used order. For your **True Identity card**, you see two entries, where the first is when it was issued and the second that the credential was shared with Woodgrove.
 
-![Screenshot of Microsoft Authenticator activity screen showing usage history for True Identity credential with timestamped entries for issuance and presentation events.](media/using-authenticator/card-activity-screen.png)
+![Screenshot of Microsoft Authenticator activity screen showing usage history for True Identity credential with timestamped entries for issuance and presentation events.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-authenticator/card-activity-screen.png)
 
 ## Delete a verifiable credential from your Authenticator
 
 You can delete a verifiable credential from the Microsoft Authenticator. Select the credential card you want to delete to view its details. Then select the trash can in the upper right corner and confirm the deletion prompt.
 
-![Screenshot of Microsoft Authenticator credential details screen with delete trash can icon in upper right corner to remove credential from wallet.](media/using-authenticator/delete-card-screen.png)
+![Screenshot of Microsoft Authenticator credential details screen with delete trash can icon in upper right corner to remove credential from wallet.](https://learn.microsoft.com/en-us/entra/verified-id/media/using-authenticator/delete-card-screen.png)
 
 Deleting a verifiable credential from the Authenticator is an irrevocable process and there is no recycle bin to bring it back from. If you have deleted a credential, you must go through the issuance process again.
 

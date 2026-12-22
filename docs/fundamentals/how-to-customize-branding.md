@@ -60,17 +60,17 @@ The **Organizational Branding Administrator** role is the minimum role required 
 
 **External URLs aren't supported in the sign-in experience.** For example, if you add an external URL for your internal help desk to the footer, that URL is displayed explicitly but isn't clickable. Users must copy the URL and navigate to it directly.
 
-**The Azure Active Directory B2C (Azure AD B2C) company branding options are different.** Azure AD B2C branding is currently limited to background image, banner logo, and background color customization. For more information, see [Customize the UI](/en-us/azure/active-directory-b2c/customize-ui?pivots=b2c-user-flow#configure-company-branding) in the Azure AD B2C documentation.
+**The Azure Active Directory B2C (Azure AD B2C) company branding options are different.** Azure AD B2C branding is currently limited to background image, banner logo, and background color customization. For more information, see [Customize the UI](https://learn.microsoft.com/en-us/azure/active-directory-b2c/customize-ui?pivots=b2c-user-flow#configure-company-branding) in the Azure AD B2C documentation.
 
 Important
 
-Effective May 1, 2025, Azure Active Directory B2C (Azure AD B2C) is no longer available for new customers to purchase. To learn more, see [Is Azure AD B2C still available to purchase?](/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ.
+Effective May 1, 2025, Azure Active Directory B2C (Azure AD B2C) is no longer available for new customers to purchase. To learn more, see [Is Azure AD B2C still available to purchase?](https://learn.microsoft.com/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ.
 
-**Use Microsoft Graph with Microsoft Entra company branding.** Company branding can be viewed and managed using Microsoft Graph on the `/beta` endpoint and the `organizationalBranding` resource type. For more information, see the [organizational branding API documentation](/en-us/graph/api/resources/organizationalbranding?view=graph-rest-beta&amp;preserve-view=true).
+**Use Microsoft Graph with Microsoft Entra company branding.** Company branding can be viewed and managed using Microsoft Graph on the `/beta` endpoint and the `organizationalBranding` resource type. For more information, see the [organizational branding API documentation](https://learn.microsoft.com/en-us/graph/api/resources/organizationalbranding?view=graph-rest-beta&preserve-view=true).
 
 The branding elements are called out in the following example. Text descriptions are provided following the image.
 
-[![Screenshot of the sign-in page, with each of the company branding elements highlighted.](media/how-to-customize-branding/sign-in-page-map.png)](media/how-to-customize-branding/sign-in-page-map-expanded.png#lightbox)
+[![Screenshot of the sign-in page, with each of the company branding elements highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding/sign-in-page-map.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding/sign-in-page-map-expanded.png#lightbox)
 
 1. **Favicon**: Small icon that appears on the left side of the browser tab.
 2. **Header**: Space across the top of the sign-in page, behind the header logo.
@@ -90,16 +90,16 @@ The branding elements are called out in the following example. Text descriptions
 
 ## How to navigate the company branding process
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Organizational Branding Administrator](../identity/role-based-access-control/permissions-reference#organizational-branding-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Organizational Branding Administrator](../identity/role-based-access-control/permissions-reference.md#organizational-branding-administrator).
 2. Browse to **Entra ID** &gt; **Custom Branding**.
 
     - If you currently have a customized sign-in experience, the **Edit** button is available.
 
-    [![Screenshot of Custom branding landing page with Company branding highlighted in the side menu and Configure button.](media/how-to-customize-branding/customize-branding-getting-started.png)](media/how-to-customize-branding/customize-branding-getting-started.png#lightbox)
+    [![Screenshot of Custom branding landing page with Company branding highlighted in the side menu and Configure button.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding/customize-branding-getting-started.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding/customize-branding-getting-started.png#lightbox)
 
 The sign-in experience process is grouped into sections. At the end of each section, select the **Review + create** button to review what you selected and submit your changes or the **Next** button to move to the next section.
 
-![Screenshot of Review + create and Next: Layout buttons from the bottom of the configure custom branding page.](media/how-to-customize-branding/customize-branding-buttons.png)
+![Screenshot of Review + create and Next: Layout buttons from the bottom of the configure custom branding page.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding/customize-branding-buttons.png)
 
 ### Basics
 
@@ -108,7 +108,7 @@ The sign-in experience process is grouped into sections. At the end of each sect
     - Image size: 32x32 px
     - Max file size: 5 KB
 
-    ![Screenshot of sample favicons in a web browser.](media/how-to-customize-branding/favicon-example.png)
+    ![Screenshot of sample favicons in a web browser.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding/favicon-example.png)
 - **Background image**: Select a PNG or JPG to display as the main image on your sign-in page. This image scales and crops according to the window size, but the sign-in prompt might partially block it.
 
     - Image size: 1920x1080 px
@@ -122,17 +122,17 @@ The sign-in experience process is grouped into sections. At the end of each sect
     - Choose one of two **Templates**: Full-screen or partial-screen background. The full-screen background could obscure your background image, so choose the partial-screen background if your background image is important.
     - The details of the **Header** and **Footer** options are set on the next two sections of the process.
 
-    ![Screenshot of the Layout tab for customizing branding.](media/how-to-customize-branding/layout-visual-templates.png)
+    ![Screenshot of the Layout tab for customizing branding.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding/layout-visual-templates.png)
 - **Custom CSS**: Upload a custom CSS file to replace the Microsoft default style of the page.
 
     - [Download the CSS template](https://download.microsoft.com/download/7/2/7/727f287a-125d-4368-a673-a785907ac5ab/custom-styles-template-013023.css).
-    - View the [CSS template reference guide](reference-company-branding-css-template).
+    - View the [CSS template reference guide](reference-company-branding-css-template.md).
 
     Important
 
     Tenants created after January 5, 2026, don't have custom CSS available for company branding in Microsoft Entra ID. After July 21, 2026, tenants created before January 6, 2026, that don't already use custom CSS can't configure custom CSS.
 
-    To align with the [Microsoft Secure Future Initiative](https://www.microsoft.com/trust-center/security/secure-future-initiative) and its focus on identity security and phishing resistance, Microsoft Entra ID is retiring support for custom CSS *layout and positioning properties* (such as `position`, `margin`, `transform`, and `overflow`). Later, the properties will be deprecated globally and stop functioning. Eventually, custom CSS will be retired entirely. If your custom CSS uses these properties, remove them from your configuration. For the full list of deprecated properties and steps to update your CSS, see [CSS template reference guide](reference-company-branding-css-template#deprecation-of-custom-css-positioning-properties). For more information, see the blog post [Microsoft Entra ID enhances security of branded sign-ins](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/microsoft-entra-id-enhances-security-of-branded-sign-ins/4537471).
+    To align with the [Microsoft Secure Future Initiative](https://www.microsoft.com/trust-center/security/secure-future-initiative) and its focus on identity security and phishing resistance, Microsoft Entra ID is retiring support for custom CSS *layout and positioning properties* (such as `position`, `margin`, `transform`, and `overflow`). Later, the properties will be deprecated globally and stop functioning. Eventually, custom CSS will be retired entirely. If your custom CSS uses these properties, remove them from your configuration. For the full list of deprecated properties and steps to update your CSS, see [CSS template reference guide](reference-company-branding-css-template.md#deprecation-of-custom-css-positioning-properties). For more information, see the blog post [Microsoft Entra ID enhances security of branded sign-ins](https://techcommunity.microsoft.com/blog/microsoft-entra-blog/microsoft-entra-id-enhances-security-of-branded-sign-ins/4537471).
 
 ### Header
 
@@ -141,7 +141,7 @@ If you haven't enabled the header, go to the **Layout** section and select **Sho
 - Image size: 245x36 px
 - Max file size: 10 KB
 
-![Screenshot of the message indicating that the header needs to be enabled.](media/how-to-customize-branding/disabled-header-message.png)
+![Screenshot of the message indicating that the header needs to be enabled.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding/disabled-header-message.png)
 
 ### Footer
 
@@ -161,7 +161,7 @@ If you haven't enabled the footer, go to the **Layout** section and select **Sho
 
         The default Microsoft 'Terms of Use' link isn't the same as the Conditional Access Terms of Use. Seeing the terms here doesn't mean you accepted those terms and conditions.
 
-    ![Screenshot of customizing branding on the Footer section.](media/how-to-customize-branding/customize-branding-footer.png)
+    ![Screenshot of customizing branding on the Footer section.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding/customize-branding-footer.png)
 
 ### Sign-in form
 
@@ -209,7 +209,7 @@ The time it takes for changes to appear in the sign-in experience vary based on 
 
 You can create a personalized sign-in experience for users who sign in using a specific browser language by customizing the branding elements for that browser language. This customization overrides any configurations made to the default branding. If you don't make any changes to the elements, the default elements are displayed.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Organizational Branding Administrator](../identity/role-based-access-control/permissions-reference#organizational-branding-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Organizational Branding Administrator](../identity/role-based-access-control/permissions-reference.md#organizational-branding-administrator).
 2. Browse to **Entra ID** &gt; **Custom Branding**.
 3. Select **Add browser language**.
 
@@ -217,7 +217,7 @@ The process for customizing the experience is the same as the default sign-in ex
 
 Microsoft Entra ID supports right-to-left functionality for languages such as Arabic and Hebrew that are read right-to-left. The layout adjusts automatically, based on the user's browser settings.
 
-![Screenshot of the sign-in experience in Hebrew, demonstrating the right-to-left layout.](media/how-to-customize-branding/right-to-left-language-example.png)
+![Screenshot of the sign-in experience in Hebrew, demonstrating the right-to-left layout.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding/right-to-left-language-example.png)
 
 ## User experience
 
@@ -225,9 +225,9 @@ There are some scenarios for you to consider when you customize the sign-in page
 
 ### Default background image
 
-The default background image behind the sign-in box is changing later this year. The change is only to the image, requires no action, and doesn't affect any functionality. We know that the default background image is often used for training and documentation to demonstrate the sign-in experience. Providing the updated image allows you to update your documentation so you can demonstrate the exact sign-in experience that your users will see. For details on the upcoming change, see [Microsoft Entra releases and announcements](whats-new).
+The default background image behind the sign-in box is changing later this year. The change is only to the image, requires no action, and doesn't affect any functionality. We know that the default background image is often used for training and documentation to demonstrate the sign-in experience. Providing the updated image allows you to update your documentation so you can demonstrate the exact sign-in experience that your users will see. For details on the upcoming change, see [Microsoft Entra releases and announcements](whats-new.md).
 
-[![Screenshot of the current background on the left and the new image on the right.](media/how-to-customize-branding/background-image-update.png)](media/how-to-customize-branding/background-image-update-expanded.png#lightbox)
+[![Screenshot of the current background on the left and the new image on the right.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding/background-image-update.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding/background-image-update-expanded.png#lightbox)
 
 The current background image is on the left and the new background image is on the right.
 
@@ -237,7 +237,7 @@ For Microsoft, Software as a Service (SaaS), and multitenant applications such a
 
 ### Home Realm Discovery
 
-Some Microsoft applications support [Home Realm Discovery](../identity/enterprise-apps/home-realm-discovery-policy) for authentication. In these scenarios, when a customer signs in to a Microsoft Entra common sign-in page, Microsoft Entra ID can use the customer's user name to determine where they should sign in.
+Some Microsoft applications support [Home Realm Discovery](../identity/enterprise-apps/home-realm-discovery-policy.md) for authentication. In these scenarios, when a customer signs in to a Microsoft Entra common sign-in page, Microsoft Entra ID can use the customer's user name to determine where they should sign in.
 
 For customers who access applications from a custom URL, the `whr` query string parameter, or a domain variable, can be used to apply company branding at the initial sign-in screen, not just after adding the email or phone number. For example, `whr=contoso.com` would appear in the custom URL for the app. With the Home Realm Discover and domain parameter included, the company branding appears immediately in the first sign-in step. Other domain hints can be included.
 
@@ -254,4 +254,4 @@ For B2B collaboration end-users who perform cross-tenant sign-ins, their home te
 
 In the following example, the company branding for Woodgrove Groceries appears on the left, with the Woodgrove logo, fonts, and custom text. The example on the right displays the default branding for the user's home tenant. The default branding displays the Microsoft logo, fonts, and text.
 
-![Screenshot of comparison of the branded sign-in experience and the default sign-in experience.](media/how-to-customize-branding/b2b-comparison.png)
+![Screenshot of comparison of the branded sign-in experience and the default sign-in experience.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-customize-branding/b2b-comparison.png)

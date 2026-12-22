@@ -45,30 +45,30 @@ In a production web application, for example, the redirect URI is often a public
 
 For security reasons, the authentication server won't redirect users or send tokens to a URI that isn't added to the app registration. Microsoft Entra login servers only redirect users and send tokens to redirect URIs that have been added to an app registration. If the redirect URI specified in the login request doesn’t match any of the redirect URIs you have added in your application, you receive an error message such as `AADSTS50011: The reply URL specified in the request does not match the reply URLs configured for the application`.
 
-For more information on error codes, see [Microsoft Entra authentication and authorization error codes](reference-error-codes).
+For more information on error codes, see [Microsoft Entra authentication and authorization error codes](reference-error-codes.md).
 
 ## Should I add a redirect URI to an app registration?
 
 Whether you should add a redirect URI to your app registration depends on the authorization protocol your application uses. You must add appropriate redirect URIs to your app registration if your application is using the following authorization protocols:
 
-- [OAuth 2.0 authorization code flow](v2-oauth2-auth-code-flow)
-- [OAuth 2.0 client credentials flow](v2-oauth2-client-creds-grant-flow)
-- [OAuth 2.0 implicit grant flow](v2-oauth2-implicit-grant-flow)
-- [OpenID Connect](v2-protocols-oidc)
-- [Single sign-on SAML protocol](single-sign-on-saml-protocol)
+- [OAuth 2.0 authorization code flow](v2-oauth2-auth-code-flow.md)
+- [OAuth 2.0 client credentials flow](v2-oauth2-client-creds-grant-flow.md)
+- [OAuth 2.0 implicit grant flow](v2-oauth2-implicit-grant-flow.md)
+- [OpenID Connect](v2-protocols-oidc.md)
+- [Single sign-on SAML protocol](single-sign-on-saml-protocol.md)
 
 You don’t need to add redirect URIs to your app registration if your application is using the following authorization protocols or features.
 
-- [Native Authentication](../external-id/customers/concept-native-authentication)
-- [OAuth 2.0 device code flow](v2-oauth2-device-code)
-- [OAuth 2.0 On-Behalf-Of flow](v2-oauth2-on-behalf-of-flow)
-- [OAuth 2.0 Resource owner password credential flow](v2-oauth-ropc)
-- [Windows Integrated Auth Flow](/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/integrated-windows-authentication)
-- [SAML 2.0 Identity Provider (IdP) for Single Sign On](../identity/hybrid/connect/how-to-connect-fed-saml-idp)
+- [Native Authentication](https://learn.microsoft.com/en-us/entra/external-id/customers/concept-native-authentication)
+- [OAuth 2.0 device code flow](v2-oauth2-device-code.md)
+- [OAuth 2.0 On-Behalf-Of flow](v2-oauth2-on-behalf-of-flow.md)
+- [OAuth 2.0 Resource owner password credential flow](v2-oauth-ropc.md)
+- [Windows Integrated Auth Flow](https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/integrated-windows-authentication)
+- [SAML 2.0 Identity Provider (IdP) for Single Sign On](../identity/hybrid/connect/how-to-connect-fed-saml-idp.md)
 
 ### What platform should I add my redirect URI(s) to?
 
-If the application you're building contains one or multiple redirect URIs in your app registration, you need to enable a [public client flow configuration](msal-client-applications). The following tables provide guidance on the type of redirect URI you should or shouldn't add based on the platform you're building your application on.
+If the application you're building contains one or multiple redirect URIs in your app registration, you need to enable a [public client flow configuration](msal-client-applications.md). The following tables provide guidance on the type of redirect URI you should or shouldn't add based on the platform you're building your application on.
 
 #### Web application redirect URI configuration
 
@@ -96,13 +96,13 @@ If you're building an iOS app using one of the following methods, use the **Mobi
 
 | Type of application | Examples/notes | Associated OAuth flow |
 | --- | --- | --- |
-| Applications running on devices that have no keyboard | Applications running on smart TV, IoT device or a printer | Device code flow [learn more](v2-oauth2-device-code) |
-| Applications that handle passwords users enter directly, instead of redirecting users to Entra hosted login website and letting Entra handle user password in a secure manner. | You should only use this flow when other more secure flows such as Authorization code flow aren't viable because it isn't as secure. | Resource owner password credential flow [learn more](v2-oauth2-client-creds-grant-flow) |
-| Desktop or mobile applications running on Windows or on a machine connected to a Windows domain (AD or Azure AD joined) using Windows Integrated Auth Flow instead of Web account manager | A desktop or mobile application that should be automatically signed in after the user has signed into the windows PC system with an Entra credential | Windows Integrated Auth Flow [learn more](v2-oauth2-auth-code-flow) |
+| Applications running on devices that have no keyboard | Applications running on smart TV, IoT device or a printer | Device code flow [learn more](v2-oauth2-device-code.md) |
+| Applications that handle passwords users enter directly, instead of redirecting users to Entra hosted login website and letting Entra handle user password in a secure manner. | You should only use this flow when other more secure flows such as Authorization code flow aren't viable because it isn't as secure. | Resource owner password credential flow [learn more](v2-oauth2-client-creds-grant-flow.md) |
+| Desktop or mobile applications running on Windows or on a machine connected to a Windows domain (AD or Azure AD joined) using Windows Integrated Auth Flow instead of Web account manager | A desktop or mobile application that should be automatically signed in after the user has signed into the windows PC system with an Entra credential | Windows Integrated Auth Flow [learn more](v2-oauth2-auth-code-flow.md) |
 
 ## What are the restrictions of redirect URIs for Microsoft Entra applications?
 
-Your tenant administrator can apply additional [redirect URI restrictions through app management policies](../identity/enterprise-apps/configure-app-management-redirect-uri-restrictions), including scheme, domain, and wildcard restrictions. These policies control app configuration changes and don't replace the platform requirements below.
+Your tenant administrator can apply additional [redirect URI restrictions through app management policies](../identity/enterprise-apps/configure-app-management-redirect-uri-restrictions.md), including scheme, domain, and wildcard restrictions. These policies control app configuration changes and don't replace the platform requirements below.
 
 The Microsoft Entra application model specifies the following restrictions to redirect URIs:
 
@@ -151,10 +151,10 @@ Query parameters *are not allowed* in redirect URIs for any app registration con
 
 | App registration sign-in audience | Supports query parameters in redirect URI |
 | --- | --- |
-| Accounts in this organizational directory only (Contoso only - Single tenant) | ![](media/common/yes.png) |
-| Accounts in any organizational directory (Any Microsoft Entra directory - Multitenant) | ![](media/common/yes.png) |
-| Accounts in any organizational directory (Any Microsoft Entra directory - Multitenant) and personal Microsoft accounts (such as Skype and Xbox) | ![](media/common/no.png) |
-| Personal Microsoft accounts only | ![](media/common/no.png) |
+| Accounts in this organizational directory only (Contoso only - Single tenant) | ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) |
+| Accounts in any organizational directory (Any Microsoft Entra directory - Multitenant) | ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) |
+| Accounts in any organizational directory (Any Microsoft Entra directory - Multitenant) and personal Microsoft accounts (such as Skype and Xbox) | ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png) |
+| Personal Microsoft accounts only | ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png) |
 
 ## Supported schemes
 
@@ -202,9 +202,9 @@ To prevent your app from breaking due to misconfigured firewalls or renamed netw
 
 You can't, however, use the **Redirect URIs** text box in the Azure portal to add a loopback-based redirect URI that uses the `http` scheme:
 
-![Error dialog in Azure portal showing disallowed http-based loopback redirect URI](media/reply-url/portal-01-no-http-loopback-redirect-uri.png)
+![Error dialog in Azure portal showing disallowed http-based loopback redirect URI](https://learn.microsoft.com/en-us/entra/identity-platform/media/reply-url/portal-01-no-http-loopback-redirect-uri.png)
 
-To add a redirect URI that uses the `http` scheme with the `127.0.0.1` loopback address, you must currently modify the [replyUrlsWithType attribute in the application manifest](reference-app-manifest#replyurlswithtype-attribute).
+To add a redirect URI that uses the `http` scheme with the `127.0.0.1` loopback address, you must currently modify the [replyUrlsWithType attribute in the application manifest](reference-app-manifest.md#replyurlswithtype-attribute).
 
 ## Restrictions on wildcards in redirect URIs
 

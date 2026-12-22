@@ -33,17 +33,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure a custom claims provider for the OnTokenIssuanceStart event - Microsoft identity platform
 
-This article describes how to configure a custom claims provider for a [token issuance start event](custom-claims-provider-overview#token-issuance-start-event-listener). Using an existing Azure Functions REST API, you'll register a custom authentication extension and add attributes that you expect it to parse from your REST API. To test the custom authentication extension, you'll register a sample OpenID Connect application to get a token and view the claims.
+This article describes how to configure a custom claims provider for a [token issuance start event](custom-claims-provider-overview.md#token-issuance-start-event-listener). Using an existing Azure Functions REST API, you'll register a custom authentication extension and add attributes that you expect it to parse from your REST API. To test the custom authentication extension, you'll register a sample OpenID Connect application to get a token and view the claims.
 
 This video outlines the procedure of mapping claims from external systems into security tokens using Microsoft Entra custom claims provider.
 
 ## Prerequisites
 
 - An Azure subscription with the ability to create Azure Functions. If you don't have an existing Azure account, sign up for a [free trial](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) or use your [Visual Studio Subscription](https://visualstudio.microsoft.com/subscriptions/) benefits when you [create an account](https://account.windowsazure.com/Home/Index).
-- An HTTP trigger function configured for a token issuance event deployed to Azure Functions. If you don't have one, follow the steps in [create a REST API for a token issuance start event in Azure Functions](custom-extension-tokenissuancestart-setup).
-- A basic understanding of the concepts covered in [Custom authentication extensions overview](custom-extension-overview).
+- An HTTP trigger function configured for a token issuance event deployed to Azure Functions. If you don't have one, follow the steps in [create a REST API for a token issuance start event in Azure Functions](custom-extension-tokenissuancestart-setup.md).
+- A basic understanding of the concepts covered in [Custom authentication extensions overview](custom-extension-overview.md).
 - A Microsoft Entra ID tenant. You can use either a customer or workforce tenant for this how-to guide.
-    - For external tenants, use a [sign-up and sign-in user flow](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers).
+    - For external tenants, use a [sign-up and sign-in user flow](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers.md).
 
 ## Step 1: Register a custom authentication extension
 
@@ -56,7 +56,7 @@ You can have a maximum of 100 custom extension policies.
 # [Azure portal](#tab/azure-portal)
 ### Register a custom authentication extension
 
-1. Sign in to the [Azure portal](https://portal.azure.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference#application-developer) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference#authentication-administrator).
+1. Sign in to the [Azure portal](https://portal.azure.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-developer) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-administrator).
 2. Search for and select **Microsoft Entra ID** and select **Enterprise applications**.
 3. Select **Custom authentication extensions**, and then select **Create a custom extension**.
 4. In **Basics**, select the **TokenIssuanceStart** event type and select **Next**.
@@ -74,7 +74,7 @@ You can have a maximum of 100 custom extension policies.
     - ApiVersion
     - CorrelationId
 11. Select **Next**, then **Create**, which registers the custom authentication extension and the associated application registration.
-12. Note the **App ID** under **API Authentication**, which is needed to [configure authentication for your Azure Function](custom-extension-tokenissuancestart-setup#configure-authentication-for-your-azure-function) in your Azure Function app.
+12. Note the **App ID** under **API Authentication**, which is needed to [configure authentication for your Azure Function](custom-extension-tokenissuancestart-setup.md#configure-authentication-for-your-azure-function) in your Azure Function app.
 
 # [Microsoft Graph](#tab/microsoft-graph)
 ### Register an application
@@ -190,7 +190,7 @@ Once the custom authentication extension is created, you need to grant permissio
 2. Under **API Authentication**, select **Grant permission**.
 3. A new window opens, and once signed in, it requests permissions to receive custom authentication extension HTTP requests. This allows the custom authentication extension to authenticate to your API. Select **Accept**.
 
-    [![Screenshot that shows how grant admin consent.](media/custom-extension-tokenissuancestart-configuration/custom-extensions-overview.png)](media/custom-extension-tokenissuancestart-configuration/custom-extensions-overview.png#lightbox)
+    [![Screenshot that shows how grant admin consent.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-tokenissuancestart-configuration/custom-extensions-overview.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-tokenissuancestart-configuration/custom-extensions-overview.png#lightbox)
 
 ## Step 2: Configure an OpenID Connect app to receive enriched tokens
 
@@ -207,10 +207,10 @@ Follow these steps to register the **jwt.ms** web application:
 5. In the **Select a platform** dropdown in **Redirect URI**, select **Web** and then enter `https://jwt.ms` in the URL text box.
 6. Select **Register** to complete the app registration.
 
-    ![Screenshot that shows how to select the supported account type and redirect URI.](media/custom-extension-tokenissuancestart-configuration/register-test-web-application.png)
+    ![Screenshot that shows how to select the supported account type and redirect URI.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-tokenissuancestart-configuration/register-test-web-application.png)
 7. In the **Overview** page of your app registration, copy the **Application (client) ID**. The app ID is referred to as the `{App_to_enrich_ID}` in later steps. In Microsoft Graph, it's referenced by the **appId** property.
 
-    ![Screenshot that shows how to copy the application ID.](media/custom-extension-tokenissuancestart-configuration/get-the-test-application-id.png)
+    ![Screenshot that shows how to copy the application ID.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-tokenissuancestart-configuration/get-the-test-application-id.png)
 
 ### 2.2 Enable implicit flow
 
@@ -218,7 +218,7 @@ The **jwt.ms** test application uses the implicit flow. Enable implicit flow in 
 
 Important
 
-Microsoft recommends using the most secure authentication flow available. The authentication flow used for testing in this procedure requires a very high degree of trust in the application, and carries risks that are not present in other flows. This approach shouldn't be used for authenticating users to your production apps ([learn more](v2-oauth2-implicit-grant-flow)).
+Microsoft recommends using the most secure authentication flow available. The authentication flow used for testing in this procedure requires a very high degree of trust in the application, and carries risks that are not present in other flows. This approach shouldn't be used for authenticating users to your production apps ([learn more](v2-oauth2-implicit-grant-flow.md)).
 
 1. Under **Manage**, select **Authentication**.
 2. Under **Implicit grant and hybrid flows**, select the **ID tokens (used for implicit and hybrid flows)** checkbox.
@@ -246,7 +246,7 @@ The following JSON snippet demonstrates how to configure these properties.
 
 Warning
 
-Do not set `acceptMappedClaims` property to `true` for multitenant apps, which can allow malicious actors to create claims-mapping policies for your app. Instead [configure a custom signing key](/en-us/graph/application-saml-sso-configure-api#option-2-create-a-custom-signing-certificate).
+Do not set `acceptMappedClaims` property to `true` for multitenant apps, which can allow malicious actors to create claims-mapping policies for your app. Instead [configure a custom signing key](https://learn.microsoft.com/en-us/graph/application-saml-sso-configure-api#option-2-create-a-custom-signing-certificate).
 
 # [Workforce tenant](#tab/workforce-tenant)
 Continue to the next step, Assign a custom claims provider to your app.
@@ -254,7 +254,7 @@ Continue to the next step, Assign a custom claims provider to your app.
 # [External tenant](#tab/external-tenant)
 ### 3.4 Associate your app with a user flow
 
-For external tenants, you need to associate your app with a user flow. A user flow defines the authentication methods a customer can use to sign in to your application and the information they need to provide during sign-up. Ensure that you complete the steps in [Add an application to a user flow](../external-id/customers/how-to-user-flow-add-application) before continuing to add *My Test application* to the user flow.
+For external tenants, you need to associate your app with a user flow. A user flow defines the authentication methods a customer can use to sign in to your application and the information they need to provide during sign-up. Ensure that you complete the steps in [Add an application to a user flow](../external-id/customers/how-to-user-flow-add-application.md) before continuing to add *My Test application* to the user flow.
 
 ---
 
@@ -264,7 +264,7 @@ For tokens to be issued with claims incoming from the custom authentication exte
 
 Note
 
-You can only create 250 unique assignments between applications and custom extensions. If you wish to apply the same custom extension call to multiple apps, we recommend using [authenticationEventListeners](/en-us/graph/api/identitycontainer-post-authenticationeventlisteners) Microsoft Graph API to create listeners for multiple applications. This is not supported in the Azure portal.
+You can only create 250 unique assignments between applications and custom extensions. If you wish to apply the same custom extension call to multiple apps, we recommend using [authenticationEventListeners](https://learn.microsoft.com/en-us/graph/api/identitycontainer-post-authenticationeventlisteners) Microsoft Graph API to create listeners for multiple applications. This is not supported in the Azure portal.
 
 Follow these steps to connect the *My Test application* with your custom authentication extension:
 
@@ -276,7 +276,7 @@ To assign the custom authentication extension as a custom claims provider source
 3. From the **Overview** page of *My Test application*, navigate to **Manage**, and select **Single sign-on**.
 4. Under **Attributes & Claims**, select **Edit**.
 
-    [![Screenshot that shows how to configure app claims.](media/custom-extension-tokenissuancestart-configuration/open-id-connect-based-sign-on.png)](media/custom-extension-tokenissuancestart-configuration/open-id-connect-based-sign-on.png#lightbox)
+    [![Screenshot that shows how to configure app claims.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-tokenissuancestart-configuration/open-id-connect-based-sign-on.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-tokenissuancestart-configuration/open-id-connect-based-sign-on.png#lightbox)
 5. Expand the **Advanced settings** menu.
 6. Next to **Custom claims provider**, select **Configure**.
 7. Expand the **Custom claims provider** drop-down box, and select the *Token issuance event* you created earlier.
@@ -287,7 +287,7 @@ Next, assign the attributes from the custom claims provider, which should be iss
 1. Select **Add new claim** to add a new claim. Provide a name to the claim you want to be issued, for example *DateOfBirth*.
 2. Under **Source**, select **Attribute**, and choose *customClaimsProvider.DateOfBirth* from the **Source attribute** drop-down box.
 
-    [![Screenshot that shows how to add a claim mapping to your app.](media/custom-extension-tokenissuancestart-configuration/manage-claim.png)](media/custom-extension-tokenissuancestart-configuration/manage-claim.png#lightbox)
+    [![Screenshot that shows how to add a claim mapping to your app.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-tokenissuancestart-configuration/manage-claim.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-tokenissuancestart-configuration/manage-claim.png#lightbox)
 3. Select **Save**.
 4. Repeat this process to add the *customClaimsProvider.customRoles*, *customClaimsProvider.apiVersion* and *customClaimsProvider.correlationId* attributes, and the corresponding name. It's a good idea to match the name of the claim to the name of the attribute.
 
@@ -396,7 +396,7 @@ Use the following steps to add Microsoft Entra as an identity provider to your A
 11. Unselect the **Token store** option.
 12. Select **Add** to add authentication to your Azure Function.
 
-    [![Screenshot that shows how to add authentication to your function app while in a workforce tenant.](media/custom-extension-tokenissuancestart-configuration/add-identity-provider-auth-function-app-workforce.png)](media/custom-extension-tokenissuancestart-configuration/add-identity-provider-auth-function-app-workforce.png#lightbox)
+    [![Screenshot that shows how to add authentication to your function app while in a workforce tenant.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-tokenissuancestart-configuration/add-identity-provider-auth-function-app-workforce.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-tokenissuancestart-configuration/add-identity-provider-auth-function-app-workforce.png#lightbox)
 
 # [External tenant](#tab/external-tenant)
 1. In the [Azure portal](https://portal.azure.com), find and select the function app you previously published.
@@ -415,7 +415,7 @@ Use the following steps to add Microsoft Entra as an identity provider to your A
 11. Unselect the **Token store** option.
 12. Select **Add** to add authentication to your Azure Function.
 
-    [![Screenshot that shows how to add authentication to your function app while in an external tenant.](media/custom-extension-tokenissuancestart-configuration/add-identity-provider-auth-function-app-customer.png)](media/custom-extension-tokenissuancestart-configuration/add-identity-provider-auth-function-app-customer.png#lightbox)
+    [![Screenshot that shows how to add authentication to your function app while in an external tenant.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-tokenissuancestart-configuration/add-identity-provider-auth-function-app-customer.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-tokenissuancestart-configuration/add-identity-provider-auth-function-app-customer.png#lightbox)
 
 ---
 

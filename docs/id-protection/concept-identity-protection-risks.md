@@ -39,12 +39,12 @@ Microsoft Entra ID Protection can provide a broad range of risk detections that 
 
 - Full details on most risk detections require Microsoft Entra ID P2.
     - Customers without Microsoft Entra ID P2 licenses receive detections titled **Additional risk detected** without risk detection details.
-    - For more information, see the [license requirements](overview-identity-protection#license-requirements).
-- For information on workload identity risk detections, see [Securing workload identities](/en-us/entra/id-protection/concept-workload-identity-risk).
+    - For more information, see the [license requirements](overview-identity-protection.md#license-requirements).
+- For information on workload identity risk detections, see [Securing workload identities](concept-workload-identity-risk.md).
 
 Note
 
-For details on real-time vs offline detections and risk levels, see [**Risk detection types and levels**](concept-risk-detection-types).
+For details on real-time vs offline detections and risk levels, see [**Risk detection types and levels**](concept-risk-detection-types.md).
 
 ## Sign-in risk detections mapped to riskEventType
 
@@ -100,7 +100,7 @@ Select a risk detection from the list to view the description of the risk detect
 
 ### Activity from anonymous IP address
 
-This detection is discovered using information provided by [Microsoft Defender for Cloud Apps](/en-us/defender-cloud-apps/anomaly-detection-policy#activity-from-anonymous-ip-addresses). This detection identifies that users were active from an IP address identified as an anonymous proxy IP address.
+This detection is discovered using information provided by [Microsoft Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/anomaly-detection-policy#activity-from-anonymous-ip-addresses). This detection identifies that users were active from an IP address identified as an anonymous proxy IP address.
 
 - Calculated offline
 - License requirement:
@@ -136,7 +136,7 @@ Anomalous token was historically tuned to incur more noise than other detections
 
 - Calculated in real-time or offline
 - License requirement: Microsoft Entra ID P2
-- [Tips for investigating anomalous token detections.](howto-identity-protection-investigate-risk#anomalous-token-and-token-issuer-anomaly-detections)
+- [Tips for investigating anomalous token detections.](howto-identity-protection-investigate-risk.md#anomalous-token-and-token-issuer-anomaly-detections)
 
 ### Anonymous IP address
 
@@ -153,11 +153,11 @@ The system uses adaptive learning to learn a new user's sign-in behavior.
 
 - Calculated in real-time
 - License requirement: Microsoft Entra ID P2
-- [Tips for investigating atypical travel detections.](howto-identity-protection-investigate-risk#atypical-travel-detections)
+- [Tips for investigating atypical travel detections.](howto-identity-protection-investigate-risk.md#atypical-travel-detections)
 
 ### Impossible travel
 
-This detection is discovered using information provided by [Microsoft Defender for Cloud Apps](/en-us/defender-cloud-apps/anomaly-detection-policy#impossible-travel). This detection identifies user activities (in a single or multiple sessions) originating from geographically distant locations within a time period shorter than the time it takes to travel from the first location to the second. This risk might indicate that a different user is using the same credentials.
+This detection is discovered using information provided by [Microsoft Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/anomaly-detection-policy#impossible-travel). This detection identifies user activities (in a single or multiple sessions) originating from geographically distant locations within a time period shorter than the time it takes to travel from the first location to the second. This risk might indicate that a different user is using the same credentials.
 
 - Calculated offline
 - License requirement:
@@ -170,11 +170,11 @@ This detection indicates sign-in from a malicious IP address. An IP address is c
 
 - Calculated offline
 - License requirement: Microsoft Entra ID P2
-- [Tips for investigating malicious IP address detections.](howto-identity-protection-investigate-risk#malicious-ip-address-detections)
+- [Tips for investigating malicious IP address detections.](howto-identity-protection-investigate-risk.md#malicious-ip-address-detections)
 
 ### Mass access to sensitive files
 
-This detection is discovered using information provided by [Microsoft Defender for Cloud Apps](/en-us/defender-cloud-apps/investigate-anomaly-alerts#unusual-file-access-by-user). This detection looks at your environment and triggers alerts when users access multiple files from Microsoft SharePoint Online or Microsoft OneDrive. An alert is triggered only if the number of accessed files is uncommon for the user and the files might contain sensitive information.
+This detection is discovered using information provided by [Microsoft Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/investigate-anomaly-alerts#unusual-file-access-by-user). This detection looks at your environment and triggers alerts when users access multiple files from Microsoft SharePoint Online or Microsoft OneDrive. An alert is triggered only if the number of accessed files is uncommon for the user and the files might contain sensitive information.
 
 - Calculated offline
 - License requirement:
@@ -187,11 +187,11 @@ Microsoft Entra threat intelligence indicates user activity that is unusual for 
 
 - Calculated in real-time or offline
 - License requirement: Microsoft Entra ID Free or Microsoft Entra ID P1
-- [Tips for investigating Microsoft Entra threat intelligence detections.](howto-identity-protection-investigate-risk#microsoft-entra-threat-intelligence)
+- [Tips for investigating Microsoft Entra threat intelligence detections.](howto-identity-protection-investigate-risk.md#microsoft-entra-threat-intelligence)
 
 ### New country
 
-This detection is discovered using information provided by [Microsoft Defender for Cloud Apps](/en-us/defender-cloud-apps/anomaly-detection-policy#activity-from-infrequent-country). This detection considers past activity locations to determine new and infrequent locations. The anomaly detection engine stores information about previous locations used by users in the organization.
+This detection is discovered using information provided by [Microsoft Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/anomaly-detection-policy#activity-from-infrequent-country). This detection considers past activity locations to determine new and infrequent locations. The anomaly detection engine stores information about previous locations used by users in the organization.
 
 - Calculated offline
 - License requirement:
@@ -204,7 +204,7 @@ A password spray attack is where multiple identities are attacked using common p
 
 - Calculated in real-time or offline
 - License requirement: Microsoft Entra ID P2
-- [Tips for investigating password spray detections.](howto-identity-protection-investigate-risk#password-spray-detections)
+- [Tips for investigating password spray detections.](howto-identity-protection-investigate-risk.md#password-spray-detections)
 
 ### Suspicious browser
 
@@ -212,11 +212,11 @@ Suspicious browser detection indicates anomalous behavior based on suspicious si
 
 - Calculated offline
 - License requirement: Microsoft Entra ID P2
-- [Tips for investigating suspicious browser detections.](howto-identity-protection-investigate-risk#suspicious-browser-detections)
+- [Tips for investigating suspicious browser detections.](howto-identity-protection-investigate-risk.md#suspicious-browser-detections)
 
 ### Suspicious inbox forwarding
 
-This detection is discovered using information provided by [Microsoft Defender for Cloud Apps](/en-us/defender-cloud-apps/anomaly-detection-policy#suspicious-inbox-forwarding). This detection looks for suspicious email forwarding rules, for example, if a user created an inbox rule that forwards a copy of all emails to an external address.
+This detection is discovered using information provided by [Microsoft Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/anomaly-detection-policy#suspicious-inbox-forwarding). This detection looks for suspicious email forwarding rules, for example, if a user created an inbox rule that forwards a copy of all emails to an external address.
 
 - Calculated offline
 - License requirement:
@@ -225,7 +225,7 @@ This detection is discovered using information provided by [Microsoft Defender f
 
 ### Suspicious inbox manipulation rules
 
-This detection is discovered using information provided by [Microsoft Defender for Cloud Apps](/en-us/defender-cloud-apps/anomaly-detection-policy#suspicious-inbox-manipulation-rules). This detection looks at your environment and triggers alerts when suspicious rules that delete or move messages or folders are set on a user's inbox. This detection might indicate: a user's account is compromised, messages are being intentionally hidden, and the mailbox is being used to distribute spam or malware in your organization.
+This detection is discovered using information provided by [Microsoft Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/anomaly-detection-policy#suspicious-inbox-manipulation-rules). This detection looks at your environment and triggers alerts when suspicious rules that delete or move messages or folders are set on a user's inbox. This detection might indicate: a user's account is compromised, messages are being intentionally hidden, and the mailbox is being used to distribute spam or malware in your organization.
 
 - Calculated offline
 - License requirement:
@@ -238,7 +238,7 @@ This risk detection indicates the SAML token issuer for the associated SAML toke
 
 - Calculated offline
 - License requirement: Microsoft Entra ID P2
-- [Tips for investigating token issuer anomaly detections.](howto-identity-protection-investigate-risk#anomalous-token-and-token-issuer-anomaly-detections)
+- [Tips for investigating token issuer anomaly detections.](howto-identity-protection-investigate-risk.md#anomalous-token-and-token-issuer-anomaly-detections)
 
 ### Unfamiliar sign-in properties
 
@@ -277,7 +277,7 @@ Anomalous token was historically tuned to incur more noise than other detections
 
 - Calculated in real-time or offline
 - License requirement: Microsoft Entra ID P2
-- [Tips for investigating anomalous token detections.](howto-identity-protection-investigate-risk#anomalous-token-and-token-issuer-anomaly-detections)
+- [Tips for investigating anomalous token detections.](howto-identity-protection-investigate-risk.md#anomalous-token-and-token-issuer-anomaly-detections)
 
 ### Anomalous user activity
 
@@ -296,12 +296,12 @@ Also referred to as Adversary in the Middle, this high precision detection is tr
 
 ### Leaked credentials
 
-This risk detection indicates that a user's valid credentials appeared in a known credential breach. Microsoft operates a large-scale credential scanning pipeline that continuously monitors dark web forums, breach dump repositories, paste sites, law enforcement seizure data, and other sources through partnerships with the Microsoft Threat Intelligence Center (MSTIC), Microsoft Digital Crimes Unit (DCU), and industry partners. When discovered credentials are found, the service validates the actual credential material against your tenant's current valid password hashes. A detection is only emitted when a confirmed match is found. This detection is always as **high** risk because it represents verified credential exposure, not a heuristic signal. A cloud-based password reset through Microsoft Entra remediates the user risk for this detection for cloud and on-premises passwords, as long as password hash synchronization (PHS) is enabled for on-premises passwords. For more information about on-premises password protection, see [Microsoft Defender for Identity accounts security posture assessments](/en-us/defender-for-identity/security-posture-assessments/accounts#change-password-for-on-premises-account-with-potentially-leaked-credentials-preview).
+This risk detection indicates that a user's valid credentials appeared in a known credential breach. Microsoft operates a large-scale credential scanning pipeline that continuously monitors dark web forums, breach dump repositories, paste sites, law enforcement seizure data, and other sources through partnerships with the Microsoft Threat Intelligence Center (MSTIC), Microsoft Digital Crimes Unit (DCU), and industry partners. When discovered credentials are found, the service validates the actual credential material against your tenant's current valid password hashes. A detection is only emitted when a confirmed match is found. This detection is always as **high** risk because it represents verified credential exposure, not a heuristic signal. A cloud-based password reset through Microsoft Entra remediates the user risk for this detection for cloud and on-premises passwords, as long as password hash synchronization (PHS) is enabled for on-premises passwords. For more information about on-premises password protection, see [Microsoft Defender for Identity accounts security posture assessments](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/accounts#change-password-for-on-premises-account-with-potentially-leaked-credentials-preview).
 
 - Calculated offline
 - License requirement: Microsoft Entra ID Free or Microsoft Entra ID P1
-- Requires [password hash synchronization (PHS)](../identity/hybrid/connect/how-to-connect-password-hash-synchronization) for on-premises passwords
-- [Tips for investigating leaked credentials detections.](howto-identity-protection-investigate-risk#leaked-credentials-detections)
+- Requires [password hash synchronization (PHS)](../identity/hybrid/connect/how-to-connect-password-hash-synchronization.md) for on-premises passwords
+- [Tips for investigating leaked credentials detections.](howto-identity-protection-investigate-risk.md#leaked-credentials-detections)
 
 ### Microsoft Entra threat intelligence (user)
 
@@ -309,7 +309,7 @@ This risk detection type indicates user activity that is unusual for the user or
 
 - Calculated offline
 - License requirement: Microsoft Entra ID Free or Microsoft Entra ID P1
-- [Tips for investigating Microsoft Entra threat intelligence detections.](howto-identity-protection-investigate-risk#microsoft-entra-threat-intelligence)
+- [Tips for investigating Microsoft Entra threat intelligence detections.](howto-identity-protection-investigate-risk.md#microsoft-entra-threat-intelligence)
 
 ### Possible attempt to access Primary Refresh Token (PRT)
 
@@ -343,7 +343,7 @@ This detection identifies when a new authentication method is added to an accoun
 
 ### Suspicious sending patterns
 
-This risk detection type is discovered using information provided by [Microsoft Defender for Office 365 (MDO)](/en-us/defender-office-365/air-about). This alert is generated when someone in your organization sent suspicious email and is either at risk of being or is restricted from sending email. This detection moves users to medium risk and only fires in organizations that deploy MDO. This detection is low-volume and is seen infrequently in most organizations.
+This risk detection type is discovered using information provided by [Microsoft Defender for Office 365 (MDO)](https://learn.microsoft.com/en-us/defender-office-365/air-about). This alert is generated when someone in your organization sent suspicious email and is either at risk of being or is restricted from sending email. This detection moves users to medium risk and only fires in organizations that deploy MDO. This detection is low-volume and is seen infrequently in most organizations.
 
 - Calculated offline
 - License requirement:
@@ -352,7 +352,7 @@ This risk detection type is discovered using information provided by [Microsoft 
 
 ### User reported suspicious activity
 
-This risk detection is reported when a user denies a multifactor authentication (MFA) prompt and reports it as suspicious activity. An MFA prompt not initiated by a user might mean their credentials are compromised. For this detection to work, you must have the **Report suspicious activity** feature turned on. For more information, see [Configure Microsoft Entra MFA settings](../identity/authentication/howto-mfa-mfasettings#report-suspicious-activity).
+This risk detection is reported when a user denies a multifactor authentication (MFA) prompt and reports it as suspicious activity. An MFA prompt not initiated by a user might mean their credentials are compromised. For this detection to work, you must have the **Report suspicious activity** feature turned on. For more information, see [Configure Microsoft Entra MFA settings](../identity/authentication/howto-mfa-mfasettings.md#report-suspicious-activity).
 
 - Calculated offline
 - License requirement: Microsoft Entra ID P2

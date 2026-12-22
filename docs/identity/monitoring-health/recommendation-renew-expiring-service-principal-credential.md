@@ -35,13 +35,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Renew expiring service principal credentials recommendation - Microsoft Entra ID
 
-[Microsoft Entra recommendations](overview-recommendations) is a feature that provides you with personalized insights and actionable guidance to align your tenant with recommended best practices.
+[Microsoft Entra recommendations](overview-recommendations.md) is a feature that provides you with personalized insights and actionable guidance to align your tenant with recommended best practices.
 
 This article covers the recommendation to renew expiring service principal credentials. This recommendation is called `servicePrincipalKeyExpiry` in the recommendations API in Microsoft Graph.
 
 ## Prerequisites
 
-There are different role requirements for viewing or updating a recommendation. Use the least-privileged role for the type of access needed. For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task#monitoring-and-health---recommendations-least-privileged-roles).
+There are different role requirements for viewing or updating a recommendation. Use the least-privileged role for the type of access needed. For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task.md#monitoring-and-health---recommendations-least-privileged-roles).
 
 | Microsoft Entra role | Access type |
 | --- | --- |
@@ -54,7 +54,7 @@ There are different role requirements for viewing or updating a recommendation. 
 | `DirectoryRecommendations.Read.All` | Read-only in Microsoft Graph |
 | `DirectoryRecommendations.ReadWrite.All` | Update and read in Microsoft Graph |
 
-Some recommendations might require a P2 or other license. For more information, see the [Recommendations overview table](overview-recommendations#recommendations-overview-table).
+Some recommendations might require a P2 or other license. For more information, see the [Recommendations overview table](overview-recommendations.md#recommendations-overview-table).
 
 ## Description
 
@@ -78,7 +78,7 @@ Renewing a service principal's credentials prior to their expiry date is crucial
 This recommendation is available in the Microsoft Entra admin center and using the Microsoft Graph API.
 
 # [Microsoft Entra admin center](#tab/microsoft-entra-admin-center)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference#search-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference.md#search-administrator).
 2. Browse to **Entra ID** &gt; **Overview**.
 3. Select the **Recommendations** tab and select the **Renew expiring service principal credentials** recommendation.
 4. Select **More Details** from the **Actions** column.
@@ -86,23 +86,23 @@ This recommendation is available in the Microsoft Entra admin center and using t
 
     1. Alternatively, browse to **Entra ID** &gt; **App registrations** and locate the application for which the credential needs to be rotated.
 
-    [![Screenshot of the Microsoft Entra app registration page.](media/recommendation-renew-expiring-service-principal-credential/app-registrations-list.png)](media/recommendation-renew-expiring-service-principal-credential/app-registrations-list-expanded.png#lightbox)
+    [![Screenshot of the Microsoft Entra app registration page.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/recommendation-renew-expiring-service-principal-credential/app-registrations-list.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/recommendation-renew-expiring-service-principal-credential/app-registrations-list-expanded.png#lightbox)
 
     1. Navigate to the **Single sign-on** section of the app registration.
 6. Edit the **SAML signing certificate** section and follow the prompts to add a new certificate.
 
-    [![Screenshot of the edit single-sign-on process.](media/recommendation-renew-expiring-service-principal-credential/recommendation-edit-single-sign-on.png)](media/recommendation-renew-expiring-service-principal-credential/recommendation-edit-single-sign-on-expanded.png#lightbox)
+    [![Screenshot of the edit single-sign-on process.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/recommendation-renew-expiring-service-principal-credential/recommendation-edit-single-sign-on.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/recommendation-renew-expiring-service-principal-credential/recommendation-edit-single-sign-on-expanded.png#lightbox)
 7. Once the certificate or secret is successfully added, update the SAML signing certificate configuration to make the new cert active.
 8. Verify that the application works as expected then remove the inactive SAML certificate from the SAML certificates collection.
 
 Note
 
-If you don't have any SAML credentials configured but you received this recommendation, use the Microsoft Graph [**ServicePrincipalAPI**](/en-us/graph/api/resources/serviceprincipal?view=graph-rest-1.0&amp;preserve-view=true) endpoint to check the `keyCredentials` and `passwordCredentials` properties of the service principal object. Locate and rotate the credential.
+If you don't have any SAML credentials configured but you received this recommendation, use the Microsoft Graph [**ServicePrincipalAPI**](https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal?view=graph-rest-1.0&preserve-view=true) endpoint to check the `keyCredentials` and `passwordCredentials` properties of the service principal object. Locate and rotate the credential.
 
 We highly recommend changing your service so that it works with the credential defined on the backing application object instead of the service principal.
 
 # [Microsoft Graph API](#tab/microsoft-graph-api)
-The following requests can be used to retrieve the recommendation and the impacted resources using the Microsoft Graph API. To use the Microsoft Graph API, you need the `DirectoryRecommendations.Read.All` and `DirectoryRecommendations.ReadWrite.All` permissions. For more information, see [How to use Identity Recommendations](howto-use-recommendations).
+The following requests can be used to retrieve the recommendation and the impacted resources using the Microsoft Graph API. To use the Microsoft Graph API, you need the `DirectoryRecommendations.Read.All` and `DirectoryRecommendations.ReadWrite.All` permissions. For more information, see [How to use Identity Recommendations](howto-use-recommendations.md).
 
 When renewing service principal credentials using Microsoft Graph, you need to run a query to get the password credentials on a service principal, add a new password credential, then remove the old credentials.
 
@@ -131,11 +131,11 @@ https://graph.microsoft.com/beta/directory/recommendations/{tenantId}_ servicePr
 
 - Take note of the `AppId`, `CredentialId`, and the origin of the credential you want to remove.
 - Use these Microsoft Graph APIs to add a new password or key credential:
-    - [addPassword](/en-us/graph/api/serviceprincipal-addpassword?view=graph-rest-1.0&amp;preserve-view=true)
-    - [addKey](/en-us/graph/api/serviceprincipal-addkey?view=graph-rest-1.0&amp;preserve-view=true)
+    - [addPassword](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-addpassword?view=graph-rest-1.0&preserve-view=true)
+    - [addKey](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-addkey?view=graph-rest-1.0&preserve-view=true)
 - Use these Microsoft Graph APIs to remove the old credential:
-    - [removePassword](/en-us/graph/api/serviceprincipal-removepassword?view=graph-rest-1.0&amp;preserve-view=true)
-    - [removeKey](/en-us/graph/api/serviceprincipal-removekey?view=graph-rest-1.0&amp;preserve-view=true)
+    - [removePassword](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-removepassword?view=graph-rest-1.0&preserve-view=true)
+    - [removeKey](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-removekey?view=graph-rest-1.0&preserve-view=true)
 
 #### Sample response
 

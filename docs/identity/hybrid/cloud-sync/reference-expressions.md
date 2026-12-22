@@ -37,7 +37,7 @@ When you configure cloud sync, one of the types of attribute mappings that you c
 
 The expression mapping allows you to customize attributes using a script-like expression. This allows you to transform the on-premises data into a new or different value. For example, you may want to combine two attributes into a single attribute because this single attribute is used by one of your cloud applications.
 
-The following document will cover the script-like expressions that are used to transform the data. This is only part of the process. Next you will need to use this expression and place it in a web request to your tenant. For more information on that see [Transformations](how-to-transformation)
+The following document will cover the script-like expressions that are used to transform the data. This is only part of the process. Next you will need to use this expression and place it in a web request to your tenant. For more information on that see [Transformations](how-to-transformation.md)
 
 ## Syntax overview
 
@@ -223,7 +223,7 @@ Both examples return "*Hello world!*"
 | Name | Required/ Repeating | Type | Notes |
 | --- | --- | --- | --- |
 | **source** | Required | String | Usually name of the attribute from the source object. |
-| **inputFormat** | Required | String | Expected format of the source value. For supported formats, see [/dotnet/standard/base-types/custom-date-and-time-format-strings](/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings). |
+| **inputFormat** | Required | String | Expected format of the source value. For supported formats, see [/dotnet/standard/base-types/custom-date-and-time-format-strings](https://learn.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings). |
 | **outputFormat** | Required | String | Format of the output date. |
 
 ### Guid

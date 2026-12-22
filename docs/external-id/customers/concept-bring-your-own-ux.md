@@ -39,7 +39,7 @@ Bring Your Own UX (BYO UX) is an authentication approach in Microsoft Entra Exte
 
 BYO UX connects a relying application's OAuth or OpenID Connect (OIDC) authorization request to your self-hosted page. The page uses the Native Authentication API for sign-up, sign-in, or password recovery, then returns control to Microsoft Entra External ID to finish the original authorization request.
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 Important
 
@@ -59,7 +59,7 @@ The relying application and self-hosted page have separate endpoints and respons
 
 The self-hosted page URL isn't the relying application's OAuth reply URL. Your team owns the page's hosting, maintenance, monitoring, and integration code.
 
-The relying application uses the same OAuth or Microsoft Authentication Library (MSAL) integration as a Microsoft-hosted flow. See the [authorization-code flow](../../identity-platform/v2-oauth2-auth-code-flow) and [MSAL guidance](../../identity-platform/msal-overview) for that application.
+The relying application uses the same OAuth or Microsoft Authentication Library (MSAL) integration as a Microsoft-hosted flow. See the [authorization-code flow](../../identity-platform/v2-oauth2-auth-code-flow.md) and [MSAL guidance](../../identity-platform/msal-overview.md) for that application.
 
 MSAL isn't supported on the custom authentication page you host. Use the Native Authentication API directly to handle the handoff, authentication steps, and browser completion.
 
@@ -69,7 +69,7 @@ Unlike Microsoft-hosted company branding or branding themes, BYO UX gives your t
 
 Sharing the Native Authentication API doesn't make these approaches' initialization, completion, sessions, or supported capabilities interchangeable. An OAuth library used by the relying application doesn't implement the page's BYO UX handoff or native authentication transaction.
 
-For the decision framework, see [Choose an authentication approach](concept-choose-authentication-approach).
+For the decision framework, see [Choose an authentication approach](concept-choose-authentication-approach.md).
 
 ## Common policy boundaries and supported journeys
 
@@ -86,9 +86,9 @@ Your page can offer returned actions to the user or select an available action t
 
 Passwordless accounts have no password to reset. Sign-up, password recovery, or successful first-factor verification can lead to more MFA or policy interactions rather than immediate authorization completion.
 
-BYO UX supports custom authentication extensions for email one-time passcode sending (`OnOtpSend`) and token issuance (`OnTokenIssuanceStart`). Attribute collection start and submit extension events aren't supported for BYO UX. See [Custom authentication extensions](concept-custom-extensions) for event-specific configuration and behavior.
+BYO UX supports custom authentication extensions for email one-time passcode sending (`OnOtpSend`) and token issuance (`OnTokenIssuanceStart`). Attribute collection start and submit extension events aren't supported for BYO UX. See [Custom authentication extensions](concept-custom-extensions.md) for event-specific configuration and behavior.
 
-Availability can differ by approach, journey, and user flow. See [Supported features](concept-supported-features-customers) for the capabilities available with each approach.
+Availability can differ by approach, journey, and user flow. See [Supported features](concept-supported-features-customers.md) for the capabilities available with each approach.
 
 ## Browser handoff and protocol lifecycle
 
@@ -109,7 +109,7 @@ Use the same response handling for initialization and every later response. The 
 
 The page's API requests and its browser finish operation are different transports. Finish isn't a background API request. The browser handles Microsoft Entra cookies automatically; the page doesn't read or manually forward HTTP-only cookies.
 
-For the envelopes and transport, see the [BYO UX API and protocol reference](reference-bring-your-own-ux). For shared response handling, see [Native authentication flow concepts](../../identity-platform/concept-native-authentication-flow).
+For the envelopes and transport, see the [BYO UX API and protocol reference](reference-bring-your-own-ux.md). For shared response handling, see [Native authentication flow concepts](../../identity-platform/concept-native-authentication-flow.md).
 
 ## Sessions, navigation, and fallback
 
@@ -121,18 +121,18 @@ The following scenarios can display Microsoft-hosted UX. Configure the relying a
 
 | Scenario | Microsoft-hosted experience | Workaround |
 | --- | --- | --- |
-| **Sign-out without an account hint** | Account selection during sign-out. | Include `logout_hint` in the relying application's logout request to identify the account to sign out. See [Send a sign-out request](../../identity-platform/v2-protocols-oidc#send-a-sign-out-request). |
-| **Multiple browser sessions** | Account selection when the authorization request doesn't identify the intended account. | Include `login_hint` in the relying application's authorization request to identify the intended account, or use `prompt=login` to require fresh authentication. `prompt=login` disables SSO for that request. See [Authorization request parameters](../../identity-platform/v2-oauth2-auth-code-flow#request-an-authorization-code). |
-| **Stay signed in?** | A prompt asking the user whether to persist the browser session. | Configure the Conditional Access **Persistent browser session** control as **Always persistent** or **Never persistent**, according to your requirements. Either setting suppresses the prompt. See [Configure the tenant-level session policy](how-to-configure-bring-your-own-ux#configure-session-persistence). |
-| **Application consent** | A consent interaction for the relying application's requested API permissions. | Have an administrator review and grant admin consent for the required API permissions on the **relying application registration** before users sign in. See [Grant admin consent in App registrations](../../identity/enterprise-apps/grant-admin-consent#grant-admin-consent-in-app-registrations-pane). |
+| **Sign-out without an account hint** | Account selection during sign-out. | Include `logout_hint` in the relying application's logout request to identify the account to sign out. See [Send a sign-out request](../../identity-platform/v2-protocols-oidc.md#send-a-sign-out-request). |
+| **Multiple browser sessions** | Account selection when the authorization request doesn't identify the intended account. | Include `login_hint` in the relying application's authorization request to identify the intended account, or use `prompt=login` to require fresh authentication. `prompt=login` disables SSO for that request. See [Authorization request parameters](../../identity-platform/v2-oauth2-auth-code-flow.md#request-an-authorization-code). |
+| **Stay signed in?** | A prompt asking the user whether to persist the browser session. | Configure the Conditional Access **Persistent browser session** control as **Always persistent** or **Never persistent**, according to your requirements. Either setting suppresses the prompt. See [Configure the tenant-level session policy](how-to-configure-bring-your-own-ux.md#configure-session-persistence). |
+| **Application consent** | A consent interaction for the relying application's requested API permissions. | Have an administrator review and grant admin consent for the required API permissions on the **relying application registration** before users sign in. See [Grant admin consent in App registrations](../../identity/enterprise-apps/grant-admin-consent.md#grant-admin-consent-in-app-registrations-pane). |
 
 The authorization and logout parameters belong to the relying application's OAuth integration, not the self-hosted page's Native Authentication API requests. These workarounds address the listed interactions; they don't guarantee that every request avoids Microsoft-hosted UX.
 
 Tip
 
-Even when you use BYO UX, configure [custom branding](how-to-customize-branding-customers) or custom HTML for Microsoft-hosted flows to match your self-hosted page. This helps minimize disruption to the user experience when Microsoft-hosted fallback occurs.
+Even when you use BYO UX, configure [custom branding](how-to-customize-branding-customers.md) or custom HTML for Microsoft-hosted flows to match your self-hosted page. This helps minimize disruption to the user experience when Microsoft-hosted fallback occurs.
 
-Support for managing account selection on the self-hosted page is planned. See [Future account selection](reference-bring-your-own-ux#future-account-selection) for the reserved `disambiguate` action and current handling requirements.
+Support for managing account selection on the self-hosted page is planned. See [Future account selection](reference-bring-your-own-ux.md#future-account-selection) for the reserved `disambiguate` action and current handling requirements.
 
 Keep the latest continuation token and its links together for the active transaction. Browser Back/Forward navigation or a restored page can contain stale transaction state. If the current token expires or the service requires a restart, start a new authorization request from the relying application instead of replaying that state.
 
@@ -159,6 +159,6 @@ Use these boundaries when designing the page and relying application:
 
 ## Implement BYO UX
 
-- [Configure Bring Your Own UX authentication](how-to-configure-bring-your-own-ux)
-- [Implement the BYO UX handoff and finish protocol](reference-bring-your-own-ux)
-- [Handle native authentication flow responses](../../identity-platform/concept-native-authentication-flow)
+- [Configure Bring Your Own UX authentication](how-to-configure-bring-your-own-ux.md)
+- [Implement the BYO UX handoff and finish protocol](reference-bring-your-own-ux.md)
+- [Handle native authentication flow responses](../../identity-platform/concept-native-authentication-flow.md)

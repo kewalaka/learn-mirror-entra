@@ -40,7 +40,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 You can provide single sign-on for on-premises applications published through application proxy that are secured with integrated Windows authentication. These applications require a Kerberos ticket for access. Application proxy uses Kerberos Constrained Delegation (KCD) to support these applications.
 
-To learn more about single sign-on (SSO), see [What is single sign-on?](../enterprise-apps/what-is-single-sign-on).
+To learn more about single sign-on (SSO), see [What is single sign-on?](../enterprise-apps/what-is-single-sign-on.md).
 
 You can enable single sign-on to your applications using integrated Windows authentication (IWA) by giving private network connectors permission in Active Directory to impersonate users. The connectors use this permission to send and receive tokens on their behalf.
 
@@ -48,7 +48,7 @@ You can enable single sign-on to your applications using integrated Windows auth
 
 The diagram explains the flow when a user attempts to access an on-premises application that uses IWA.
 
-![Microsoft Entra authentication flow diagram.](media/application-proxy-configure-single-sign-on-with-kcd/authdiagram.png)
+![Microsoft Entra authentication flow diagram.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-single-sign-on-with-kcd/authdiagram.png)
 
 1. The user enters the URL to access the on-premises application through application proxy.
 2. Application proxy redirects the request to Microsoft Entra authentication services to preauthenticate. At this point, Microsoft Entra ID applies any applicable authentication and authorization policies, such as multifactor authentication. If the user is validated, Microsoft Entra ID creates a token and sends it to the user.
@@ -63,9 +63,9 @@ The diagram explains the flow when a user attempts to access an on-premises appl
 
 Before you get started with single sign-on for IWA applications, make sure your environment is ready with the following settings and configurations:
 
-- Your apps, like SharePoint Web apps, are set to use integrated Windows authentication. For more information, see [Enable Support for Kerberos Authentication](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd759186%28v=ws.11%29), or for SharePoint see [Plan for Kerberos authentication in SharePoint 2013](/en-us/SharePoint/security-for-sharepoint-server/kerberos-authentication-planning).
-- All your apps have [Service Principal Names](/en-us/windows/win32/ad/service-principal-names).
-- The server running the connector and the server running the app are domain joined and part of the same domain or trusting domains. For more information on domain join, see [Join a Computer to a Domain](/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/dd807102%28v=ws.11%29).
+- Your apps, like SharePoint Web apps, are set to use integrated Windows authentication. For more information, see [Enable Support for Kerberos Authentication](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd759186%28v=ws.11%29), or for SharePoint see [Plan for Kerberos authentication in SharePoint 2013](https://learn.microsoft.com/en-us/SharePoint/security-for-sharepoint-server/kerberos-authentication-planning).
+- All your apps have [Service Principal Names](https://learn.microsoft.com/en-us/windows/win32/ad/service-principal-names).
+- The server running the connector and the server running the app are domain joined and part of the same domain or trusting domains. For more information on domain join, see [Join a Computer to a Domain](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/dd807102%28v=ws.11%29).
 - Ensure the connector server can read the `TokenGroupsGlobalAndUniversal` attribute for users. Security hardening might restrict this access. Enable the connector servers by adding them to the *Windows Authorization Access* group.
 
 ### Configure Active Directory
@@ -81,11 +81,11 @@ The Active Directory configuration varies, depending on whether your private net
 5. Select **Use any authentication protocol**.
 6. Under **Services to which this account can present delegated credentials**, add the value for the SPN identity of the application server. The setting enables the private network connector to impersonate users in AD against the applications defined in the list.
 
-    ![Screenshot that shows the Connector-SVR Properties window with Delegation tab.](media/application-proxy-configure-single-sign-on-with-kcd/properties.jpg)
+    ![Screenshot that shows the Connector-SVR Properties window with Delegation tab.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-single-sign-on-with-kcd/properties.jpg)
 
 #### Connector and application server in different domains
 
-1. For a list of prerequisites for working with KCD across domains, see [Kerberos Constrained Delegation across domains](/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831477%28v=ws.11%29).
+1. For a list of prerequisites for working with KCD across domains, see [Kerberos Constrained Delegation across domains](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831477%28v=ws.11%29).
 2. To enable Kerberos authentication delegation from the application proxy (connector), use the `PrincipalsAllowedToDelegateTo` property of the web application's service account (`webserviceaccount`). The application server runs under `webserviceaccount`, and the delegating server is `connectorcomputeraccount`. Run the following commands on a Domain Controller (Windows Server 2012 R2 or later) in the same domain as `webserviceaccount`. Use flat names (non-UPN) for both accounts.
 
     If the `webserviceaccount` is a computer account, use these commands:
@@ -110,13 +110,13 @@ The Active Directory configuration varies, depending on whether your private net
 
 ## Configure single sign-on
 
-1. Publish your application according to the instructions in [Publish applications with application proxy](application-proxy-add-on-premises-application). Make sure to select **Microsoft Entra ID** as the **Preauthentication Method**.
+1. Publish your application according to the instructions in [Publish applications with application proxy](application-proxy-add-on-premises-application.md). Make sure to select **Microsoft Entra ID** as the **Preauthentication Method**.
 2. After your application appears in the list of enterprise applications, select it and select **Single sign-on**.
 3. Set the single sign-on mode to **Integrated Windows authentication**.
 4. Enter the **Internal Application SPN** of the application server. In this example, the SPN for our published application is `http/www.contoso.com`. The SPN needs to be in the list of services to which the connector can present delegated credentials.
 5. Choose the **Delegated Login Identity** for the connector to use on behalf of your users. For more information, see Working with different on-premises and cloud identities.
 
-    ![Screenshot that shows the Integrated Windows Authentication configuration settings.](media/application-proxy-configure-single-sign-on-with-kcd/cwap_auth2.png)
+    ![Screenshot that shows the Integrated Windows Authentication configuration settings.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-single-sign-on-with-kcd/cwap_auth2.png)
 
 ## SSO for non-Windows apps
 
@@ -153,7 +153,7 @@ This feature allows organizations to enable SSO from the cloud to on-premises ap
 
 With application proxy, you can choose the identity used to obtain the Kerberos ticket. This setting is configured per application and supports systems that require nonemail formats or alternative sign-in methods.
 
-![Screenshot that shows the Delegated Login Identity dropdown options.](media/application-proxy-configure-single-sign-on-with-kcd/app_proxy_sso_diff_id_upn.png)
+![Screenshot that shows the Delegated Login Identity dropdown options.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-single-sign-on-with-kcd/app_proxy_sso_diff_id_upn.png)
 
 If delegated sign-in identity is used, the value might not be unique across all the domains or forests in your organization. You can avoid this issue by publishing these applications twice using two different Connector groups. Since each application has a different user audience, you can join its connectors to a different domain.
 
@@ -161,7 +161,7 @@ If **On-premises SAM account name** is used for the sign-in identity, the comput
 
 ### Configure SSO for different identities
 
-1. Configure Microsoft Entra Connect settings so the main identity is the email address (mail). The configuration is done as part of the customize process, by changing the **User Principal Name** field in the sync settings. These settings also determine how users sign in to Microsoft 365, Windows computers, and other applications that use Microsoft Entra ID as their identity store.![User Principal Name dropdown for identifying users.](media/application-proxy-configure-single-sign-on-with-kcd/app_proxy_sso_diff_id_connect_settings.png)
+1. Configure Microsoft Entra Connect settings so the main identity is the email address (mail). The configuration is done as part of the customize process, by changing the **User Principal Name** field in the sync settings. These settings also determine how users sign in to Microsoft 365, Windows computers, and other applications that use Microsoft Entra ID as their identity store.![User Principal Name dropdown for identifying users.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-single-sign-on-with-kcd/app_proxy_sso_diff_id_connect_settings.png)
 2. In the Application Configuration settings for the application you would like to modify, select the **Delegated Login Identity** to be used:
 
     - User Principal Name (for example, `joe@contoso.com`)

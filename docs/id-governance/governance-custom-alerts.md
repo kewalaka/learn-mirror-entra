@@ -40,19 +40,19 @@ The following table outlines some of the standard notifications that Microsoft E
 
 | Persona | Alert method | Timeliness | Example alert |
 | --- | --- | --- | --- |
-| End user | Email | Minutes | You need to approve or deny this request for access; The access you requested is approved, go use your new app.[Learn more](/en-us/entra/id-governance/entitlement-management-process#email-notifications-table) |
-| End user | Email | Days | The access you requested is going to expire next week, please renew.[Learn more](/en-us/entra/id-governance/entitlement-management-process#email-notifications-table) |
-| End user | Email | Days | Welcome to Woodgrove, here is your temporary access pass. [Learn more.](/en-us/entra/id-governance/lifecycle-workflow-tasks#generate-temporary-access-pass-and-send-via-email-to-users-manager) |
-| Help desk | ServiceNow | Minutes | A user needs to be manually provisioned into a legacy application. [Learn more](entitlement-management-ticketed-provisioning) |
-| IT operations | Email | Hours | Newly hired employees aren't being imported from Workday. [Learn more](/en-us/entra/identity/app-provisioning/application-provisioning-quarantine-status) |
+| End user | Email | Minutes | You need to approve or deny this request for access; The access you requested is approved, go use your new app.[Learn more](entitlement-management-process.md#email-notifications-table) |
+| End user | Email | Days | The access you requested is going to expire next week, please renew.[Learn more](entitlement-management-process.md#email-notifications-table) |
+| End user | Email | Days | Welcome to Woodgrove, here is your temporary access pass. [Learn more.](lifecycle-workflow-tasks.md#generate-temporary-access-pass-and-send-via-email-to-users-manager) |
+| Help desk | ServiceNow | Minutes | A user needs to be manually provisioned into a legacy application. [Learn more](entitlement-management-ticketed-provisioning.md) |
+| IT operations | Email | Hours | Newly hired employees aren't being imported from Workday. [Learn more](../identity/app-provisioning/application-provisioning-quarantine-status.md) |
 
 ## Custom alert notifications
 
 In addition to the standard notifications provided by Microsoft Entra ID Governance, organizations can create custom alerts to meet their needs.
 
-All activity performed by the Microsoft Entra ID Governance services is logged in the Microsoft Entra [Audit Logs](/en-us/entra/identity/monitoring-health/concept-audit-logs). By pushing the logs to an Azure Monitor [Log Analytics workspace](/en-us/entra/identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs), organizations can create [custom alerts](/en-us/entra/identity/monitoring-health/howto-analyze-activity-logs-log-analytics#set-up-alerts).
+All activity performed by the Microsoft Entra ID Governance services is logged in the Microsoft Entra [Audit Logs](../identity/monitoring-health/concept-audit-logs.md). By pushing the logs to an Azure Monitor [Log Analytics workspace](../identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md), organizations can create [custom alerts](../identity/monitoring-health/howto-analyze-activity-logs-log-analytics.md#set-up-alerts).
 
-The following section provides examples of custom alerts that customers can create by integrating Microsoft Entra ID Governance with Azure Monitor. By using Azure Monitor, organizations can customize what alerts are generated, who receives the alerts, and how they receive the alert (email, SMS, [help desk ticket](/en-us/azure/azure-monitor/alerts/itsm-connector-secure-webhook-connections-azure-configuration), etc.).
+The following section provides examples of custom alerts that customers can create by integrating Microsoft Entra ID Governance with Azure Monitor. By using Azure Monitor, organizations can customize what alerts are generated, who receives the alerts, and how they receive the alert (email, SMS, [help desk ticket](https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/itsm-connector-secure-webhook-connections-azure-configuration), etc.).
 
 | Feature | Example alert |
 | --- | --- |
@@ -72,7 +72,7 @@ The following section provides examples of custom alerts that customers can crea
 
 ## Access reviews
 
-### Alert an IT admin when an [access review](/en-us/entra/id-governance/access-reviews-overview) has been deleted.
+### Alert an IT admin when an [access review](access-reviews-overview.md) has been deleted.
 
 *Query*
 
@@ -83,7 +83,7 @@ AuditLogs
 
 ## Entitlement management
 
-### Alert an IT admin when a user is directly added to a group, without using an [access package](/en-us/entra/id-governance/entitlement-management-access-package-create).
+### Alert an IT admin when a user is directly added to a group, without using an [access package](entitlement-management-access-package-create.md).
 
 *Query*
 
@@ -95,7 +95,7 @@ AuditLogs
 | where ActorName != "Azure AD Identity Governance - User Management"
 ```
 
-### Alert an IT admin when a new [connected organization](/en-us/entra/id-governance/entitlement-management-organization) is created. Users from this organization can now request access to resources made available to all connected organizations.
+### Alert an IT admin when a new [connected organization](entitlement-management-organization.md) is created. Users from this organization can now request access to resources made available to all connected organizations.
 
 *Query*
 
@@ -110,7 +110,7 @@ AuditLogs
 | distinct TenantID
 ```
 
-### Alert an IT admin when an entitlement management [custom extension](/en-us/entra/id-governance/entitlement-management-logic-apps-integration) fails.
+### Alert an IT admin when an entitlement management [custom extension](entitlement-management-logic-apps-integration.md) fails.
 
 *Query*
 
@@ -123,7 +123,7 @@ AuditLogs
 | where CustomExtensionName in ('<input custom extension name>', '<input custom extension name>')
 ```
 
-### Alert an IT admin when an entitlement management access package assignment policy is created or updated without requiring [approval.](/en-us/entra/id-governance/entitlement-management-access-package-approval-policy)
+### Alert an IT admin when an entitlement management access package assignment policy is created or updated without requiring [approval.](entitlement-management-access-package-approval-policy.md)
 
 *Query*
 
@@ -140,7 +140,7 @@ AuditLogs
 
 ## Lifecycle workflows
 
-### Alert an IT admin when a specific [lifecycle workflow](/en-us/entra/id-governance/what-are-lifecycle-workflows) fails.
+### Alert an IT admin when a specific [lifecycle workflow](what-are-lifecycle-workflows.md) fails.
 
 *Query*
 
@@ -171,7 +171,7 @@ Alert logic
 
 ## Multitenant collaboration
 
-### Alert an IT admin when a new [cross-tenant access policy](/en-us/entra/external-id/cross-tenant-access-overview) is created. This allows your organization to detect when a relationship has been formed with a new organization.
+### Alert an IT admin when a new [cross-tenant access policy](../external-id/cross-tenant-access-overview.md) is created. This allows your organization to detect when a relationship has been formed with a new organization.
 
 *Query*
 
@@ -186,7 +186,7 @@ AuditLogs
 | project-rename source_tenant= AADTenantId
 ```
 
-### As an admin, I can get an alert when an [inbound cross-tenant sync policy](/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure) is set to true. This allows your organization to detect when an organization is authorized to synchronize identities into your tenant.
+### As an admin, I can get an alert when an [inbound cross-tenant sync policy](../identity/multi-tenant-organizations/cross-tenant-synchronization-configure.md) is set to true. This allows your organization to detect when an organization is authorized to synchronize identities into your tenant.
 
 *Query*
 
@@ -202,7 +202,7 @@ Alert logic
 
 ## Privileged identity management
 
-### Alert an IT admin when specific [PIM security alerts](/en-us/entra/id-governance/privileged-identity-management/pim-how-to-configure-security-alerts) are disabled.
+### Alert an IT admin when specific [PIM security alerts](privileged-identity-management/pim-how-to-configure-security-alerts.md) are disabled.
 
 *Query*
 
@@ -213,7 +213,7 @@ AuditLogs
 
 ### Alert an IT admin when a user is added to a role outside of PIM
 
-The following query is based on a templateId. You can find a list of template IDs [here](/en-us/entra/identity/role-based-access-control/permissions-reference).
+The following query is based on a templateId. You can find a list of template IDs [here](../identity/role-based-access-control/permissions-reference.md).
 
 *Query*
 
@@ -250,7 +250,7 @@ AuditLogs
 | where ActivityDisplayName in ('Add provisioning configuration','Delete provisioning configuration','Disable/pause provisioning configuration', 'Enable/restart provisioning configuration', 'Enable/start provisioning configuration')
 ```
 
-### Alert an IT admin when a provisioning job goes into [quarantine](/en-us/entra/identity/app-provisioning/application-provisioning-quarantine-status)
+### Alert an IT admin when a provisioning job goes into [quarantine](../identity/app-provisioning/application-provisioning-quarantine-status.md)
 
 *Query*
 
@@ -261,8 +261,8 @@ AuditLogs
 
 **Next steps**
 
-- [Analyze Microsoft Entra activity logs with Azure Monitor log analytics](/en-us/entra/identity/monitoring-health/howto-analyze-activity-logs-log-analytics)
-- [Get started with queries in Azure Monitor logs](/en-us/azure/azure-monitor/logs/get-started-queries)
-- [Create and manage alert groups in the Azure portal](/en-us/azure/azure-monitor/alerts/action-groups)
-- [Install and use the log analytics views for Microsoft Entra ID](/en-us/azure/azure-monitor/visualize/workbooks-view-designer-conversion-overview)
-- [Archive logs and reporting on entitlement management in Azure Monitor](/en-us/entra/id-governance/entitlement-management-logs-and-reporting)
+- [Analyze Microsoft Entra activity logs with Azure Monitor log analytics](../identity/monitoring-health/howto-analyze-activity-logs-log-analytics.md)
+- [Get started with queries in Azure Monitor logs](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries)
+- [Create and manage alert groups in the Azure portal](https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/action-groups)
+- [Install and use the log analytics views for Microsoft Entra ID](https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-view-designer-conversion-overview)
+- [Archive logs and reporting on entitlement management in Azure Monitor](entitlement-management-logs-and-reporting.md)

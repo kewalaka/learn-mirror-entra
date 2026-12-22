@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A HubSpot subscription with single sign-on enabled.
 
@@ -66,12 +66,12 @@ HubSpot supports the following features:
 
 To configure the integration of HubSpot into Microsoft Entra ID, you need to add HubSpot from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **HubSpot** in the search box.
 4. Select **HubSpot** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for HubSpot
 
@@ -88,12 +88,12 @@ To configure and test Microsoft Entra SSO with HubSpot, perform the following st
 
 ## Configure Microsoft Entra SSO
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **HubSpot** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** pane, to configure **IDP-initiated mode**, perform the following steps:
 
     1. In the **Identifier** box, enter a URL that has the following pattern: https://api.hubspot.com/login-api/v1/saml/login?portalId=&lt;CUSTOMER ID&gt;.
@@ -108,27 +108,27 @@ To configure and test Microsoft Entra SSO with HubSpot, perform the following st
     2. In the **Sign on URL** box, enter **https://app.hubspot.com/login**.
 7. In the **Set up Single Sign-On with SAML** pane, in the **SAML Signing Certificate** section, select **Download** next to **Certificate (Base64)**. Select a download option based on your requirements. Save the certificate on your computer.
 
-    ![The Certificate (Base64) download option](common/certificatebase64.png)
+    ![The Certificate (Base64) download option](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. In the **Set up HubSpot** section, copy the following URLs based on your requirements:
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure HubSpot SSO
 
 1. Open a new tab in your browser and sign in to your HubSpot administrator account.
 2. Select the **Settings** icon in the upper-right corner of the page.
 
-    ![The Settings icon in HubSpot](media/hubspot-tutorial/icon.png)
+    ![The Settings icon in HubSpot](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hubspot-tutorial/icon.png)
 3. Select **Account Defaults**.
 
-    ![The Account Defaults option in HubSpot](media/hubspot-tutorial/account.png)
+    ![The Account Defaults option in HubSpot](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hubspot-tutorial/account.png)
 4. Scroll down to the **Security** section, and then select **Set up**.
 
-    ![The Set up option in HubSpot](media/hubspot-tutorial/security.png)
+    ![The Set up option in HubSpot](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hubspot-tutorial/security.png)
 5. In the **Set up single sign-on** section, perform the following steps:
 
     1. In the **Audience URl (Service Provider Entity ID)** box, select **Copy** to copy the value. In the Azure portal, in the **Basic SAML Configuration** pane, paste the value in the **Identifier** box.
@@ -138,7 +138,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     5. In Windows Notepad, open the **Certificate(Base64)** file that you downloaded. Select and copy the contents of the file. Then, in HubSpot, paste it in the **X.509 Certificate** box.
     6. Select **Verify**.
 
-        ![The Set up single sign-on section in HubSpot](media/hubspot-tutorial/certificate.png)
+        ![The Set up single sign-on section in HubSpot](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hubspot-tutorial/certificate.png)
 
 ### Create HubSpot test user
 
@@ -149,22 +149,22 @@ To provision a user account in HubSpot:
 1. Sign in to your HubSpot company site as administrator.
 2. Select the **Settings** icon in the upper-right corner of the page.
 
-    ![The Settings icon in HubSpot](media/hubspot-tutorial/icon.png)
+    ![The Settings icon in HubSpot](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hubspot-tutorial/icon.png)
 3. Select **Users & Teams**.
 
-    ![The Users &amp; Teams option in HubSpot](media/hubspot-tutorial/users.png)
+    ![The Users &amp; Teams option in HubSpot](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hubspot-tutorial/users.png)
 4. Select **Create user**.
 
-    ![The Create user option in HubSpot](media/hubspot-tutorial/teams.png)
+    ![The Create user option in HubSpot](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hubspot-tutorial/teams.png)
 5. In the **Add email address(es)** box, enter the email address of the user in the format brittasimon@contoso.com, and then select **Next**.
 
-    ![The Add email address(es) box in the Create users section in HubSpot](media/hubspot-tutorial/add-user.png)
+    ![The Add email address(es) box in the Create users section in HubSpot](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hubspot-tutorial/add-user.png)
 6. In the **Create users** section, select each tab. On each tab, set the relevant options and permissions for the user. Then, select **Next**.
 
-    ![Tabs in the Create users section in HubSpot](media/hubspot-tutorial/create-user.png)
+    ![Tabs in the Create users section in HubSpot](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hubspot-tutorial/create-user.png)
 7. To send the invitation to the user, select **Send**.
 
-    ![The Send option in HubSpot](media/hubspot-tutorial/invitation.png)
+    ![The Send option in HubSpot](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/hubspot-tutorial/invitation.png)
 
     Note
 

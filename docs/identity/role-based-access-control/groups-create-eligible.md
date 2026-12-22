@@ -37,21 +37,21 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article describes how to create a role-assignable group using the Microsoft Entra admin center, Microsoft Graph PowerShell, or Microsoft Graph API.
 
-With Microsoft Entra ID P1 or P2, you can create [role-assignable groups](groups-concept) and assign Microsoft Entra roles to these groups. You create a new role-assignable group by setting **Microsoft Entra roles can be assigned to the group** to **Yes** or by setting the `isAssignableToRole` property set to `true`. A role-assignable group can't be a part of a [dynamic membership group](../users/groups-dynamic-membership) type. In Microsoft Entra, a single tenant can have a maximum of 500 role-assignable groups.
+With Microsoft Entra ID P1 or P2, you can create [role-assignable groups](groups-concept.md) and assign Microsoft Entra roles to these groups. You create a new role-assignable group by setting **Microsoft Entra roles can be assigned to the group** to **Yes** or by setting the `isAssignableToRole` property set to `true`. A role-assignable group can't be a part of a [dynamic membership group](../users/groups-dynamic-membership.md) type. In Microsoft Entra, a single tenant can have a maximum of 500 role-assignable groups.
 
 ## Prerequisites
 
 - Microsoft Entra ID P1 or P2 license
-- [Privileged Role Administrator](permissions-reference#privileged-role-administrator)
-- [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation) module when using PowerShell
+- [Privileged Role Administrator](permissions-reference.md#privileged-role-administrator)
+- [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) module when using PowerShell
 - Admin consent when using Graph explorer for Microsoft Graph API
 
-For more information, see [Prerequisites to use PowerShell or Graph Explorer](prerequisites).
+For more information, see [Prerequisites to use PowerShell or Graph Explorer](prerequisites.md).
 
 ## Create a role-assignable group
 
 # [Admin center](#tab/admin-center)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference.md#privileged-role-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups**.
 3. Select **New group**.
 4. On the **New Group** page, provide group type, name, and description.
@@ -59,7 +59,7 @@ For more information, see [Prerequisites to use PowerShell or Graph Explorer](pr
 
     This option is visible to Privileged Role Administrators because this role can set this option.
 
-    [![Screenshot of option to make group a role-assignable group.](media/groups-create-eligible/eligible-switch.png)](media/groups-create-eligible/eligible-switch.png#lightbox)
+    [![Screenshot of option to make group a role-assignable group.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/groups-create-eligible/eligible-switch.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/groups-create-eligible/eligible-switch.png#lightbox)
 6. Select the members and owners for the group. You also have the option to assign roles to the group, but assigning a role isn't required here.
 7. Select **Create**.
 
@@ -67,13 +67,13 @@ For more information, see [Prerequisites to use PowerShell or Graph Explorer](pr
 
     Creating a group to which Microsoft Entra roles can be assigned is a setting that cannot be changed later. Are you sure you want to add this capability?
 
-    [![Screenshot of confirm message when creating a role-assignable group.](media/groups-create-eligible/group-create-message.png)](media/groups-create-eligible/group-create-message.png#lightbox)
+    [![Screenshot of confirm message when creating a role-assignable group.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/groups-create-eligible/group-create-message.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/groups-create-eligible/group-create-message.png#lightbox)
 8. Select **Yes**.
 
     The group is created with any roles you might have assigned to it.
 
 # [PowerShell](#tab/ms-powershell)
-Use the [New-MgGroup](/en-us/powershell/module/microsoft.graph.groups/new-mggroup?branch=main) command to create a role-assignable group.
+Use the [New-MgGroup](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/new-mggroup?branch=main) command to create a role-assignable group.
 
 This example shows how to create a Security role-assignable group.
 
@@ -90,7 +90,7 @@ $group = New-MgGroup -DisplayName "Contoso_Helpdesk_Administrators" -Description
 ```
 
 # [Graph API](#tab/ms-graph)
-Use the [Create group](/en-us/graph/api/group-post-groups?branch=main) API to create a role-assignable group.
+Use the [Create group](https://learn.microsoft.com/en-us/graph/api/group-post-groups?branch=main) API to create a role-assignable group.
 
 This example shows how to create a Security role-assignable group.
 

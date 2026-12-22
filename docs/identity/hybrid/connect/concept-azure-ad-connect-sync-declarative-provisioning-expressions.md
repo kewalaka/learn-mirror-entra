@@ -39,7 +39,7 @@ Microsoft Entra Connect Sync builds on declarative provisioning first introduced
 
 An essential part of declarative provisioning is the expression language used in attribute flows. The language used is a subset of Microsoft® Visual Basic® for Applications (VBA). This language is used in Microsoft Office and users with experience of VBScript will also recognize it. The Declarative Provisioning Expression Language is only using functions and isn't a structured language. There are no methods or statements. Functions are instead nested to express program flow.
 
-For more information, see [Welcome to the Visual Basic for Applications language reference for Office 2013](/en-us/office/vba/api/overview/language-reference).
+For more information, see [Welcome to the Visual Basic for Applications language reference for Office 2013](https://learn.microsoft.com/en-us/office/vba/api/overview/language-reference).
 
 The attributes are strongly typed. A function only accepts attributes of the correct type. It's also case-sensitive. Both function names and attribute names must have proper casing or an error is thrown.
 
@@ -59,7 +59,7 @@ Declarative provisioning uses many functions to enable the possibility to transf
 
 `Function1(Function2(Function3()))`
 
-The complete list of functions can be found in the [function reference](reference-connect-sync-functions-reference).
+The complete list of functions can be found in the [function reference](reference-connect-sync-functions-reference.md).
 
 ### Parameters
 

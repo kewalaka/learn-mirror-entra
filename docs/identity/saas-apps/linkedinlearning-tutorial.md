@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - LinkedIn Learning single sign-on (SSO) enabled subscription.
 
@@ -64,12 +64,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of LinkedIn Learning into Microsoft Entra ID, you need to add LinkedIn Learning from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **LinkedIn Learning** in the search box.
 4. Select **LinkedIn Learning** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for LinkedIn Learning
 
@@ -88,12 +88,12 @@ To configure and test Microsoft Entra SSO with LinkedIn Learning, perform the fo
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **LinkedIn Learning** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, perform the following steps:
 
     a. In the **Identifier** textbox, enter the **Entity ID** copied from LinkedIn Portal.
@@ -109,64 +109,64 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. You update these values with the actual Identifier, Reply URL and Sign on URL which is explained later in the **Configure LinkedIn Learning SSO** section of article.
 6. LinkedIn Learning application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes, whereas **nameidentifier** is mapped with **user.userprincipalname**. LinkedIn Learning application expects **nameidentifier** to be mapped with **user.mail**, so you need to edit the attribute mapping by selecting **Edit** icon and change the attribute mapping.
 
-    ![image](common/edit-attribute.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 7. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 8. On the **Set up LinkedIn Learning** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure LinkedIn Learning SSO
 
 1. Log in to your LinkedIn Learning company site as an administrator.
 2. Select **Go to Admin** &gt; **Me** &gt; **Authenticate**.
 
-    ![Account](media/linkedinlearning-tutorial/welcome-back-authenticate.png)
+    ![Account](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinlearning-tutorial/welcome-back-authenticate.png)
 3. Select **Configure single sign-on** under **Authenticate** and select **Add new SSO**.
 
-    ![Configure single sign-on](media/linkedinlearning-tutorial/admin.png)
+    ![Configure single sign-on](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinlearning-tutorial/admin.png)
 4. Select **SAML** from the **Add new SSO** dropdown.
 
-    ![SAML Authentication](media/linkedinlearning-tutorial/new-method.png)
+    ![SAML Authentication](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinlearning-tutorial/new-method.png)
 5. Under **Basics** tab, enter **SAML Connection Name** and select **Next**.
 
-    ![SSO Connection](media/linkedinlearning-tutorial/users.png)
+    ![SSO Connection](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinlearning-tutorial/users.png)
 6. Navigate to **Identity provider settings** tab, select **Download file** to download the metadata file and save it on your computer and select **Next**.
 
-    ![Identity provider settings](media/linkedinlearning-tutorial/download-file.png)
+    ![Identity provider settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinlearning-tutorial/download-file.png)
 
     Note
 
     You may not be able to import this file into your Identity Provider. For example, Okta doesn't have this functionality. If this case matches your configuration requirements, continue to Working with Individual Fields.
 7. In the **Identity provider settings** tab, select **Load and copy information from fields** to copy the required fields and paste into the **Basic SAML Configuration** section and select **Next**.
 
-    ![Settings](media/linkedinlearning-tutorial/fields.png)
+    ![Settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinlearning-tutorial/fields.png)
 8. Navigate to **SSO settings** tab, select **Upload XML file** to upload the **Federation Metadata XML** file which you have downloaded.
 
-    ![Certificate file](media/linkedinlearning-tutorial/upload-file.png)
+    ![Certificate file](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinlearning-tutorial/upload-file.png)
 9. Fill the required fields manually which you have copied under **SSO settings** tab.
 
-    ![Entering Values](media/linkedinlearning-tutorial/certificate.png)
+    ![Entering Values](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinlearning-tutorial/certificate.png)
 10. Under **SSO settings**, select your SSO options as per your requirement and select **Save**.
 
-    ![SSO settings](media/linkedinlearning-tutorial/options.png)
+    ![SSO settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinlearning-tutorial/options.png)
 
 #### Enabling Single Sign-On
 
 After completing your configuration, enable SSO by selecting **Active** from the SSO Status drop down.
 
-![Enabling Single Sign-On](media/linkedinlearning-tutorial/configuration.png)
+![Enabling Single Sign-On](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinlearning-tutorial/configuration.png)
 
 ### Assign licenses
 
 Once you have enabled SSO, you can automatically assign licenses to your employees by toggling **Automatically provision licenses** to **On** and select **Save**. When you enable this option, users are automatically granted a license when they are authenticated for the first time.
 
-![Assign Licenses](media/linkedinlearning-tutorial/license.png)
+![Assign Licenses](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinlearning-tutorial/license.png)
 
 Note
 

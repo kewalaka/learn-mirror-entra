@@ -32,7 +32,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Build and secure an ASP.NET Core web API with the Microsoft identity platform - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 This tutorial series demonstrates how to protect an ASP.NET Core web API with the Microsoft identity platform to limit it's access to only authorized users and client apps. The web API you build uses both delegated permissions (scopes) and application permissions (app roles).
 
@@ -45,10 +45,10 @@ In this tutorial, you:
 
 ## Prerequisites
 
-- If you haven't already, complete the steps in [Quickstart: Call a web API that is protected by the Microsoft identity platform](quickstart-web-api-dotnet-protect-app?tabs=aspnet-core). You don't have to clone and run the code sample, but ensure you have the following:
+- If you haven't already, complete the steps in [Quickstart: Call a web API that is protected by the Microsoft identity platform](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-api-dotnet-protect-app?tabs=aspnet-core). You don't have to clone and run the code sample, but ensure you have the following:
     - The web API's app registration details from the Microsoft Entra admin center, including the client ID and tenant ID.
-    - *ToDoList.Read* and *ToDoList.ReadWrite* as the [delegated permissions (scopes) exposed by the Web API](quickstart-web-api-dotnet-protect-app?tabs=aspnet-core#add-delegated-permissions-scopes)
-    - *ToDoList.Read.All* and *ToDoList.ReadWrite.All* as the [application permissions (app roles) exposed by the Web API](quickstart-web-api-dotnet-protect-app?tabs=aspnet-core#add-application-permissions-app-roles)
+    - *ToDoList.Read* and *ToDoList.ReadWrite* as the [delegated permissions (scopes) exposed by the Web API](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-api-dotnet-protect-app?tabs=aspnet-core#add-delegated-permissions-scopes)
+    - *ToDoList.Read.All* and *ToDoList.ReadWrite.All* as the [application permissions (app roles) exposed by the Web API](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-api-dotnet-protect-app?tabs=aspnet-core#add-application-permissions-app-roles)
 - [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet) or later.
 - [Visual Studio Code](https://code.visualstudio.com/download) or another code editor.
 
@@ -132,10 +132,10 @@ Use a custom domain to fully brand the authentication URL. From a user perspecti
 
 Follow these steps to use a custom domain:
 
-1. Use the steps in [Enable custom URL domains for apps in external tenants](../external-id/customers/how-to-custom-url-domain) to enable custom URL domain for your external tenant.
+1. Use the steps in [Enable custom URL domains for apps in external tenants](../external-id/customers/how-to-custom-url-domain.md) to enable custom URL domain for your external tenant.
 2. Open *appsettings.json* file:
 
-    1. Update the value of the `Instance` property to *https://Enter\_the\_Custom\_Domain\_Here/Enter\_the\_Tenant\_ID\_Here*. Replace `Enter_the_Custom_Domain_Here` with your custom URL domain and `Enter_the_Tenant_ID_Here` with your tenant ID. If you don't have your tenant ID, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    1. Update the value of the `Instance` property to *https://Enter\_the\_Custom\_Domain\_Here/Enter\_the\_Tenant\_ID\_Here*. Replace `Enter_the_Custom_Domain_Here` with your custom URL domain and `Enter_the_Tenant_ID_Here` with your tenant ID. If you don't have your tenant ID, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
     2. Add `knownAuthorities` property with a value *[Enter\_the\_Custom\_Domain\_Here]*.
 
 After you make the changes to your *appsettings.json* file, if your custom URL domain is *login.contoso.com*, and your tenant ID is *aaaabbbb-0000-cccc-1111-dddd2222eeee*, then your file should look similar to the following snippet:
@@ -228,7 +228,7 @@ The preceding code creates a model called *ToDo*. This model represents data tha
 
 ### Add a database context
 
-Next, we define a database context class, which coordinates the [Entity Framework](/en-us/ef/core/) functionality for a data model. This class inherits from the [Microsoft.EntityFrameworkCore.DbContext](/en-us/dotnet/api/microsoft.entityframeworkcore.dbcontext?) class that manages interactions between the application and the database. To add the database context, follow these steps:
+Next, we define a database context class, which coordinates the [Entity Framework](https://learn.microsoft.com/en-us/ef/core/) functionality for a data model. This class inherits from the [Microsoft.EntityFrameworkCore.DbContext](https://learn.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.dbcontext?) class that manages interactions between the application and the database. To add the database context, follow these steps:
 
 1. Create a folder called *DbContext* in the root folder of your project.
 2. Navigate into the *DbContext* folder and create a file named `ToDoContext.cs` then add the following code:
@@ -415,7 +415,7 @@ In the preceding code snippet, the `AddControllers()` method prepares the applic
 
 ## Run your API
 
-Run your API to ensure that it's running without any errors using the command `dotnet run`. If you intend to use HTTPS protocol even during testing, you need to [trust .NET's development certificate](/en-us/aspnet/core/tutorials/first-web-api#test-the-project).
+Run your API to ensure that it's running without any errors using the command `dotnet run`. If you intend to use HTTPS protocol even during testing, you need to [trust .NET's development certificate](https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-web-api#test-the-project).
 
 1. Start the application by typing the following in the terminal:
 
@@ -435,6 +435,6 @@ Run your API to ensure that it's running without any errors using the command `d
 
 The web page `http://localhost:{host}` displays an output similar to the following image. This is because the API is being called without authentication. In order to make an authorized call, refer to Next steps for guidance on how to access a protected web API.
 
-![Screenshot that shows the 401 error when the web page is launched.](media/web-api-tutorial-03-protect-endpoint/display-web-page-401.png)
+![Screenshot that shows the 401 error when the web page is launched.](https://learn.microsoft.com/en-us/entra/identity-platform/media/web-api-tutorial-03-protect-endpoint/display-web-page-401.png)
 
 For a full example of this API code, see the [samples file](https://github.com/Azure-Samples/ms-identity-ciam-dotnet-tutorial/tree/main/2-Authorization/3-call-own-api-dotnet-core-daemon).

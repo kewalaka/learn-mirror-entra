@@ -45,9 +45,9 @@ Microsoft is committed to helping organizations adopt modern, phishing-resistant
 
 These methods also avoid the delivery variability inherent in global telecom networks. Microsoft recommends transitioning to these more secure alternatives:
 
-- [Passkeys (FIDO2)](concept-authentication-passwordless#fido2-security-keys)
-- [Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/)
-- [Certificate-based authentication](concept-certificate-based-authentication)
+- [Passkeys (FIDO2)](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passwordless#fido2-security-keys)
+- [Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/)
+- [Certificate-based authentication](concept-certificate-based-authentication.md)
 
 ## How global telecom delivery works
 
@@ -104,13 +104,13 @@ Microsoft doesn't publish RCAs for issues that originate with external telecom p
 
 To help Microsoft Support investigate provider-related issues:
 
-- **Submit a Correlation ID and timestamp** for the sign-ins that need investigation. You can find these values in the [sign-in logs](../monitoring-health/concept-sign-ins). The Correlation ID returns all Request IDs associated with the sign-in.
+- **Submit a Correlation ID and timestamp** for the sign-ins that need investigation. You can find these values in the [sign-in logs](../monitoring-health/concept-sign-ins.md). The Correlation ID returns all Request IDs associated with the sign-in.
 
     To view the sign-in logs from the Microsoft Entra admin center:
 
-    1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+    1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
     2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Sign-in logs**.
 
-    [![Screenshot that shows the Date and Correlation ID fields in the sign-in logs in the Microsoft Entra admin center.](media/troubleshoot-voice-call-sms/sign-in-log-correlation-id.png)](media/troubleshoot-voice-call-sms/sign-in-log-correlation-id.png#lightbox)
+    [![Screenshot that shows the Date and Correlation ID fields in the sign-in logs in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/troubleshoot-voice-call-sms/sign-in-log-correlation-id.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/troubleshoot-voice-call-sms/sign-in-log-correlation-id.png#lightbox)
 - **Provide fresh samples.** End carriers often require Correlation IDs from the last 48–72 hours. Older requests may not propagate to the final end carrier in time for investigation. You may be asked to provide multiple samples.
 - **Provide evidence of altered messages.** If the message you received didn't appear with the expected branding or channel, share a screenshot or description of what you received.

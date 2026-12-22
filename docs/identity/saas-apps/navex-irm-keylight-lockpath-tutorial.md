@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - NAVEX IRM (Lockpath/Keylight) single sign-on enabled subscription.
 
@@ -64,12 +64,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of NAVEX IRM (Lockpath/Keylight) into Microsoft Entra ID, you need to add NAVEX IRM (Lockpath/Keylight) from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **NAVEX IRM (Lockpath/Keylight)** in the search box.
 4. Select **NAVEX IRM (Lockpath/Keylight)** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for NAVEX IRM (Lockpath/Keylight)
 
@@ -90,12 +90,12 @@ In this section, you enable Microsoft Entra single sign-on.
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **NAVEX IRM (Lockpath/Keylight)** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type a URL using the following pattern: `https://<COMPANY_NAME>.keylightgrc.com`
@@ -109,14 +109,14 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign on URL. Contact [NAVEX IRM (Lockpath/Keylight) Client support team](https://www.lockpath.com/contact/) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Raw)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificateraw.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificateraw.png)
 7. On the **Set up NAVEX IRM (Lockpath/Keylight)** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure NAVEX IRM (Lockpath/Keylight) SSO
 
@@ -126,18 +126,18 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
     b. In the menu on the top, select **User Icon**, and select **Setup**.
 
-    ![Screenshot that shows the &quot;Person&quot; icon selected, and &quot;Keylight Setup&quot; selected from the drop-down.](media/keylight-tutorial/setup-icon.png)
+    ![Screenshot that shows the &quot;Person&quot; icon selected, and &quot;Keylight Setup&quot; selected from the drop-down.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/keylight-tutorial/setup-icon.png)
 
     c. In the treeview on the left, select **SAML**.
 
-    ![Screenshot that shows &quot;S A M L&quot; selected in the tree view.](media/keylight-tutorial/tree-view.png)
+    ![Screenshot that shows &quot;S A M L&quot; selected in the tree view.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/keylight-tutorial/tree-view.png)
 
     d. On the **SAML Settings** dialog, select **Edit**.
 
-    ![Screenshot that shows the &quot;S A M L Settings&quot; window with the &quot;Edit&quot; button selected.](media/keylight-tutorial/edit-icon.png)
+    ![Screenshot that shows the &quot;S A M L Settings&quot; window with the &quot;Edit&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/keylight-tutorial/edit-icon.png)
 2. On the **Edit SAML Settings** dialog page, perform the following steps:
 
-    ![Configure Single Sign-On](media/keylight-tutorial/settings.png)
+    ![Configure Single Sign-On](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/keylight-tutorial/settings.png)
 
     a. Set **SAML authentication** to **Active**.
 

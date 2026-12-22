@@ -34,13 +34,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Plan your Microsoft Entra join deployment - Microsoft Entra ID
 
-You can join devices directly to Microsoft Entra ID without the need to join to on-premises Active Directory while keeping your users productive and secure. Microsoft Entra join is enterprise-ready for both at-scale and scoped deployments. Single sign-on (SSO) access to on-premises resources is also available to devices that are Microsoft Entra joined. For more information, see [How SSO to on-premises resources works on Microsoft Entra joined devices](device-sso-to-on-premises-resources).
+You can join devices directly to Microsoft Entra ID without the need to join to on-premises Active Directory while keeping your users productive and secure. Microsoft Entra join is enterprise-ready for both at-scale and scoped deployments. Single sign-on (SSO) access to on-premises resources is also available to devices that are Microsoft Entra joined. For more information, see [How SSO to on-premises resources works on Microsoft Entra joined devices](device-sso-to-on-premises-resources.md).
 
 This article provides you with the information you need to plan your Microsoft Entra join implementation.
 
 ## Prerequisites
 
-This article assumes that you're familiar with the [Introduction to device management in Microsoft Entra ID](overview).
+This article assumes that you're familiar with the [Introduction to device management in Microsoft Entra ID](overview.md).
 
 ## Plan your implementation
 
@@ -71,7 +71,7 @@ Microsoft Entra join works in managed and federated environments. Most organizat
 
 ### Managed environment
 
-A managed environment can be deployed either through [Password Hash Sync](../hybrid/connect/how-to-connect-password-hash-synchronization) or [Pass Through Authentication](../hybrid/connect/how-to-connect-pta-quick-start) with Seamless single sign-on.
+A managed environment can be deployed either through [Password Hash Sync](../hybrid/connect/how-to-connect-password-hash-synchronization.md) or [Pass Through Authentication](../hybrid/connect/how-to-connect-pta-quick-start.md) with Seamless single sign-on.
 
 ### Federated environment
 
@@ -86,13 +86,13 @@ If your identity provider doesn't support these protocols, Microsoft Entra join 
 
 Note
 
-Currently, Microsoft Entra join does not work with [AD FS 2019 configured with external authentication providers as the primary authentication method](/en-us/windows-server/identity/ad-fs/operations/additional-authentication-methods-ad-fs#enable-external-authentication-methods-as-primary). Microsoft Entra join defaults to password authentication as the primary method, which results in authentication failures in this scenario
+Currently, Microsoft Entra join does not work with [AD FS 2019 configured with external authentication providers as the primary authentication method](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/additional-authentication-methods-ad-fs#enable-external-authentication-methods-as-primary). Microsoft Entra join defaults to password authentication as the primary method, which results in authentication failures in this scenario
 
 ### User configuration
 
 If you create users in your:
 
-- **On-premises Active Directory**, you need to synchronize them to Microsoft Entra ID using [Microsoft Entra Connect](../hybrid/connect/how-to-connect-sync-whatis).
+- **On-premises Active Directory**, you need to synchronize them to Microsoft Entra ID using [Microsoft Entra Connect](../hybrid/connect/how-to-connect-sync-whatis.md).
 - **Microsoft Entra ID**, no extra setup is required.
 
 On-premises user principal names (UPNs) that are different from Microsoft Entra UPNs aren't supported on Microsoft Entra joined devices. If your users use an on-premises UPN, you should plan to switch to using their primary UPN in Microsoft Entra ID.
@@ -124,22 +124,22 @@ There are two approaches for managing Microsoft Entra joined devices:
 - **MDM-only** - A device is exclusively managed by an MDM provider like Intune. All policies are delivered as part of the MDM enrollment process. For Microsoft Entra ID P1 or P2 or EMS customers, MDM enrollment is an automated step that is part of a Microsoft Entra join.
 - **Co-management** - A device is managed by an MDM provider and Microsoft Configuration Manager. In this approach, the Microsoft Configuration Manager agent is installed on an MDM-managed device to administer certain aspects.
 
-If you're using Group Policies, evaluate your Group Policy Object (GPO) and MDM policy parity by using [Group Policy analytics](/en-us/mem/intune/configuration/group-policy-analytics) in Microsoft Intune.
+If you're using Group Policies, evaluate your Group Policy Object (GPO) and MDM policy parity by using [Group Policy analytics](https://learn.microsoft.com/en-us/mem/intune/configuration/group-policy-analytics) in Microsoft Intune.
 
 Review supported and unsupported policies to determine whether you can use an MDM solution instead of Group policies. For unsupported policies, consider the following questions:
 
 - Are the unsupported policies necessary for Microsoft Entra joined devices or users?
 - Are the unsupported policies applicable in a cloud-driven deployment?
 
-If your MDM solution isn't available through the Microsoft Entra app gallery, you can add it following the process outlined in [Microsoft Entra integration with MDM](/en-us/windows/client-management/azure-active-directory-integration-with-mdm).
+If your MDM solution isn't available through the Microsoft Entra app gallery, you can add it following the process outlined in [Microsoft Entra integration with MDM](https://learn.microsoft.com/en-us/windows/client-management/azure-active-directory-integration-with-mdm).
 
-Through co-management, you can use Microsoft Configuration Manager to manage certain aspects of your devices while policies are delivered through your MDM platform. Microsoft Intune enables co-management with Microsoft Configuration Manager. For more information on co-management for Windows 10 or newer devices, see [What is co-management?](/en-us/mem/configmgr/comanage/overview). If you use an MDM product other than Intune, check with your MDM provider on applicable co-management scenarios.
+Through co-management, you can use Microsoft Configuration Manager to manage certain aspects of your devices while policies are delivered through your MDM platform. Microsoft Intune enables co-management with Microsoft Configuration Manager. For more information on co-management for Windows 10 or newer devices, see [What is co-management?](https://learn.microsoft.com/en-us/mem/configmgr/comanage/overview). If you use an MDM product other than Intune, check with your MDM provider on applicable co-management scenarios.
 
 **Recommendation:** Consider MDM only management for Microsoft Entra joined devices.
 
 ## Understand considerations for applications and resources
 
-We recommend migrating applications from on-premises to cloud for a better user experience and access control. Microsoft Entra joined devices can seamlessly provide access to both on-premises and cloud applications. For more information, see [How SSO to on-premises resources works on Microsoft Entra joined devices](device-sso-to-on-premises-resources).
+We recommend migrating applications from on-premises to cloud for a better user experience and access control. Microsoft Entra joined devices can seamlessly provide access to both on-premises and cloud applications. For more information, see [How SSO to on-premises resources works on Microsoft Entra joined devices](device-sso-to-on-premises-resources.md).
 
 The following sections list considerations for different types of applications and resources.
 
@@ -159,7 +159,7 @@ If your apps are custom built or hosted on-premises, you need to add them to you
 - Enable Windows integrated authentication to work
 - Provide a no-prompt SSO experience to users.
 
-If you use AD FS, see [Verify and manage single sign-on with AD FS](/en-us/previous-versions/azure/azure-services/jj151809%28v%3dazure.100%29).
+If you use AD FS, see [Verify and manage single sign-on with AD FS](https://learn.microsoft.com/en-us/previous-versions/azure/azure-services/jj151809%28v%3dazure.100%29).
 
 **Recommendation:** Consider hosting in the cloud (for example, Azure) and integrating with Microsoft Entra ID for a better experience.
 
@@ -169,17 +169,17 @@ Users get SSO from Microsoft Entra joined devices if the device has access to a 
 
 Note
 
-Microsoft Entra joined devices can seamlessly provide access to both on-premises and cloud applications. For more information, see [How SSO to on-premises resources works on Microsoft Entra joined devices](device-sso-to-on-premises-resources).
+Microsoft Entra joined devices can seamlessly provide access to both on-premises and cloud applications. For more information, see [How SSO to on-premises resources works on Microsoft Entra joined devices](device-sso-to-on-premises-resources.md).
 
-**Recommendation:** Deploy [Microsoft Entra application proxy](/en-us/entra/identity/app-proxy) to enable secure access for these applications.
+**Recommendation:** Deploy [Microsoft Entra application proxy](../app-proxy/index.md) to enable secure access for these applications.
 
 ### On-premises network shares
 
-Your users have SSO from Microsoft Entra joined devices when a device has access to an on-premises domain controller. [Learn how this works](device-sso-to-on-premises-resources)
+Your users have SSO from Microsoft Entra joined devices when a device has access to an on-premises domain controller. [Learn how this works](device-sso-to-on-premises-resources.md)
 
 ### Printers
 
-We recommend deploying [Universal Print](/en-us/universal-print/fundamentals/universal-print-whatis) to have a cloud-based print management solution without any on-premises dependencies.
+We recommend deploying [Universal Print](https://learn.microsoft.com/en-us/universal-print/fundamentals/universal-print-whatis) to have a cloud-based print management solution without any on-premises dependencies.
 
 ### On-premises applications relying on machine authentication
 
@@ -189,7 +189,7 @@ Microsoft Entra joined devices don't support on-premises applications relying on
 
 ### Remote Desktop Services
 
-Remote desktop connection to a Microsoft Entra joined devices requires the host machine to be either Microsoft Entra joined or Microsoft Entra hybrid joined. Remote desktop from an unjoined or non-Windows device isn't supported. For more information, see [Connect to remote Microsoft Entra joined PC](/en-us/windows/client-management/client-tools/connect-to-remote-aadj-pc)
+Remote desktop connection to a Microsoft Entra joined devices requires the host machine to be either Microsoft Entra joined or Microsoft Entra hybrid joined. Remote desktop from an unjoined or non-Windows device isn't supported. For more information, see [Connect to remote Microsoft Entra joined PC](https://learn.microsoft.com/en-us/windows/client-management/client-tools/connect-to-remote-aadj-pc)
 
 After the Windows 10 2004 update, users can use remote desktop from a Microsoft Entra registered Windows 10 or newer device to another Microsoft Entra joined device.
 
@@ -206,8 +206,8 @@ Microsoft Entra joined devices can't be deployed using System Preparation Tool (
 You can provision Microsoft Entra joined devices using the following approaches:
 
 - **Self-service in OOBE/Settings** - In the self-service mode, users go through the Microsoft Entra join process either during Windows Out of Box Experience (OOBE) or from Windows Settings. For more information, see [Join your work device to your organization's network](https://support.microsoft.com/account-billing/join-your-work-device-to-your-work-or-school-network-ef4d6adb-5095-4e51-829e-5457430f3973).
-- **Windows Autopilot** - Windows Autopilot enables preconfiguration of devices for a smoother Microsoft Entra join experience in OOBE. For more information, see the [Overview of Windows Autopilot](/en-us/windows/deployment/windows-autopilot/windows-10-autopilot).
-- **Bulk enrollment** - Bulk enrollment enables an administrator driven Microsoft Entra join by using a bulk provisioning tool to configure devices. For more information, see [Bulk enrollment for Windows devices](/en-us/mem/intune/enrollment/windows-bulk-enroll).
+- **Windows Autopilot** - Windows Autopilot enables preconfiguration of devices for a smoother Microsoft Entra join experience in OOBE. For more information, see the [Overview of Windows Autopilot](https://learn.microsoft.com/en-us/windows/deployment/windows-autopilot/windows-10-autopilot).
+- **Bulk enrollment** - Bulk enrollment enables an administrator driven Microsoft Entra join by using a bulk provisioning tool to configure devices. For more information, see [Bulk enrollment for Windows devices](https://learn.microsoft.com/en-us/mem/intune/enrollment/windows-bulk-enroll).
 
 Here's a comparison of these three approaches.
 
@@ -237,27 +237,27 @@ Choose your deployment approach or approaches by reviewing the previous table an
 
 ## Configure your device settings
 
-The [Microsoft Entra admin center](https://entra.microsoft.com) allows you to control the deployment of Microsoft Entra joined devices in your organization. To configure the related settings, browse to **Entra ID** &gt; **Devices** &gt; **All devices** &gt; **Device settings**. [Learn more](manage-device-identities)
+The [Microsoft Entra admin center](https://entra.microsoft.com) allows you to control the deployment of Microsoft Entra joined devices in your organization. To configure the related settings, browse to **Entra ID** &gt; **Devices** &gt; **All devices** &gt; **Device settings**. [Learn more](manage-device-identities.md)
 
 ### Users might join devices to Microsoft Entra ID
 
 Set this option to **All** or **Selected** based on the scope of your deployment and who you want to set up a Microsoft Entra joined device.
 
-![Users might join devices to Microsoft Entra ID](media/device-join-plan/01.png)
+![Users might join devices to Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-plan/01.png)
 
 ### Additional local administrators on Microsoft Entra joined devices
 
 Choose **Selected** and selects the users you want to add to the local administrators' group on all Microsoft Entra joined devices.
 
-![Additional local administrators on Microsoft Entra joined devices](media/device-join-plan/02.png)
+![Additional local administrators on Microsoft Entra joined devices](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-plan/02.png)
 
 ### Require multifactor authentication (MFA) to join devices
 
 Select **Yes** if you require users to do MFA while joining devices to Microsoft Entra ID.
 
-![Require multifactor Auth to join devices](media/device-join-plan/03.png)
+![Require multifactor Auth to join devices](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-plan/03.png)
 
-**Recommendation:** Use the user action [Register or join devices](../conditional-access/concept-conditional-access-cloud-apps#user-actions) in Conditional Access for enforcing MFA for joining devices.
+**Recommendation:** Use the user action [Register or join devices](../conditional-access/concept-conditional-access-cloud-apps.md#user-actions) in Conditional Access for enforcing MFA for joining devices.
 
 ## Configure your mobility settings
 
@@ -269,7 +269,7 @@ Before you can configure your mobility settings, you might have to add an MDM pr
 2. Select **Add application**.
 3. Select your MDM provider from the list.
 
-    ![Screenshot of the Microsoft Entra ID Add an application page. Several M D M providers are listed.](media/device-join-plan/04.png)
+    ![Screenshot of the Microsoft Entra ID Add an application page. Several M D M providers are listed.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-plan/04.png)
 
 Select your MDM provider to configure the related settings.
 
@@ -277,7 +277,7 @@ Select your MDM provider to configure the related settings.
 
 Select **Some** or **All** based on the scope of your deployment.
 
-![MDM user scope](media/device-join-plan/05.png)
+![MDM user scope](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-plan/05.png)
 
 Based on your scope, one of the following happens:
 
@@ -292,7 +292,7 @@ There are three URLs that are related to your MDM configuration:
 - MDM discovery URL
 - MDM compliance URL
 
-![Screenshot of part of the Microsoft Entra M D M configuration section, with U R L fields for M D M terms of use, discovery, and compliance.](media/device-join-plan/06.png)
+![Screenshot of part of the Microsoft Entra M D M configuration section, with U R L fields for M D M terms of use, discovery, and compliance.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-plan/06.png)
 
 Each URL has a predefined default value. If these fields are empty, contact your MDM provider for more information.
 
@@ -302,7 +302,7 @@ Mobile Application Management (MAM) doesn't apply to Microsoft Entra join.
 
 ## Configure enterprise state roaming
 
-If you want to enable state roaming to Microsoft Entra ID so that users can sync their settings across devices, see [Enable Enterprise State Roaming in Microsoft Entra ID](enterprise-state-roaming-enable).
+If you want to enable state roaming to Microsoft Entra ID so that users can sync their settings across devices, see [Enable Enterprise State Roaming in Microsoft Entra ID](enterprise-state-roaming-enable.md).
 
 **Recommendation**: Enable this setting even for Microsoft Entra hybrid joined devices.
 
@@ -310,6 +310,6 @@ If you want to enable state roaming to Microsoft Entra ID so that users can sync
 
 If you have an MDM provider configured for your Microsoft Entra joined devices, the provider flags the device as compliant as soon as the device is under management.
 
-![Compliant device](media/device-join-plan/46.png)
+![Compliant device](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-join-plan/46.png)
 
-You can use this implementation to [require managed devices for cloud app access with Conditional Access](../conditional-access/concept-conditional-access-grant).
+You can use this implementation to [require managed devices for cloud app access with Conditional Access](../conditional-access/concept-conditional-access-grant.md).

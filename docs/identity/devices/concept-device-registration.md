@@ -47,7 +47,7 @@ The goal of Microsoft Entra registered - also known as Workplace joined - device
 | **Device management** | - Mobile Device Management (example: Microsoft Intune)<br>- Mobile Application Management |
 | **Key capabilities** | - Single sign-on (SSO) to cloud resources<br>- Conditional Access when enrolled into Intune<br>- Conditional Access via App protection policy<br>- Enables Phone sign in with Microsoft Authenticator app |
 
-![Microsoft Entra registered devices](media/concept-device-registration/azure-ad-registered-device.png)
+![Microsoft Entra registered devices](https://learn.microsoft.com/en-us/entra/identity/devices/media/concept-device-registration/azure-ad-registered-device.png)
 
 Microsoft Entra registered devices are signed in to using a local account like a Microsoft account on a Windows 10 or newer device. These devices have a Microsoft Entra account for access to organizational resources. Access to resources in the organization can be limited based on that Microsoft Entra account and Conditional Access policies applied to the device identity.
 
@@ -63,4 +63,4 @@ Another user wants to access their organizational email on their personal Androi
 
 Note
 
-Microsoft Entra registered devices don't support the [Unified Write Filter](/en-us/windows/configuration/unified-write-filter/) feature.
+Microsoft Entra registered devices don't support the [Unified Write Filter](https://learn.microsoft.com/en-us/windows/configuration/unified-write-filter/) feature.

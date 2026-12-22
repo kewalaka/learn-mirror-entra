@@ -73,15 +73,15 @@ To configure Microsoft and Palo Alto Prisma Access for a unified SASE solution, 
 
 To set up Global Secure Access and test all scenarios in this documentation you will need to perform the following.
 
-- Enable and disable different Global Secure Access traffic forwarding profiles for your Microsoft Entra tenant. For more information about enabling and disabling profiles, see [Global Secure Access traffic forwarding profiles](/en-us/entra/global-secure-access/concept-traffic-forwarding).
-- Install and configure the Microsoft Entra private network connector. For information on how to install and configure the connector, see [How to configure connectors](/en-us/entra/global-secure-access/how-to-configure-connectors).
+- Enable and disable different Global Secure Access traffic forwarding profiles for your Microsoft Entra tenant. For more information about enabling and disabling profiles, see [Global Secure Access traffic forwarding profiles](concept-traffic-forwarding.md).
+- Install and configure the Microsoft Entra private network connector. For information on how to install and configure the connector, see [How to configure connectors](how-to-configure-connectors.md).
 
 Note
 
 Private Network Connectors are required for Microsoft Entra Private Access applications.
 
-- Configure Quick Access to your private resources and set up Private Domain Name System (DNS) and DNS suffixes. For information on how to configure Quick Access, see [How to configure Quick Access](/en-us/entra/global-secure-access/how-to-configure-quick-access).
-- Install and configure the Global Secure Access client on end-user devices. For more information about clients, see [Global Secure Access clients](/en-us/entra/global-secure-access/concept-clients). For information on how to install the Windows client, see [Global Secure Access client for Windows](/en-us/entra/global-secure-access/how-to-install-windows-client). For macOS, see [Global Secure Access Client for macOS](/en-us/entra/global-secure-access/how-to-install-macos-client).
+- Configure Quick Access to your private resources and set up Private Domain Name System (DNS) and DNS suffixes. For information on how to configure Quick Access, see [How to configure Quick Access](how-to-configure-quick-access.md).
+- Install and configure the Global Secure Access client on end-user devices. For more information about clients, see [Global Secure Access clients](concept-clients.md). For information on how to install the Windows client, see [Global Secure Access client for Windows](how-to-install-windows-client.md). For macOS, see [Global Secure Access Client for macOS](how-to-install-macos-client.md).
 
 **Palo Alto Prisma Access**
 
@@ -105,7 +105,7 @@ App Settings:
     The setting **"Resolve All FQDNs Using DNS Servers Assigned by the Tunnel (Windows Only)"** should be **disabled** when using Microsoft Entra Private DNS (Configurations 1 and 2). During testing, this setting was **enabled** (checked) for Configurations 3 and 4.
 3. Navigate to **Workflows** &gt; **Prisma Access Setup** &gt; **GlobalProtect** &gt; **GlobalProtect App**. Select **Push Config** and select **Push** on the top right side of your screen.
 4. Verify that the configuration pushed to the GlobalProtect client. Navigate to **Manage** &gt; **Operations** &gt; **Push Status**.
-5. Install the Palo Alto Networks GlobalProtect client. For more information on installing the Palo Alto Networks GlobalProtect client, for Windows see [GlobalProtect App for Windows](https://docs.paloaltonetworks.com/globalprotect/6-2/globalprotect-app-user-guide/globalprotect-app-for-windows). For macOS see, [GlobalProtect App for macOS](https://docs.paloaltonetworks.com/globalprotect/6-2/globalprotect-app-user-guide/globalprotect-app-for-mac). To set up the GlobalProtect client there are a lot of options like tying in Microsoft Entra ID to create your accounts. For more information about the options, see [Microsoft Entra single sign-on (SSO) integration with Palo Alto Networks - GlobalProtect](/en-us/entra/identity/saas-apps/palo-alto-networks-globalprotect-tutorial). For the most basic setup, add a local user to the GlobalProtect from Palo Alto Networks’ Strata Cloud Manager.
+5. Install the Palo Alto Networks GlobalProtect client. For more information on installing the Palo Alto Networks GlobalProtect client, for Windows see [GlobalProtect App for Windows](https://docs.paloaltonetworks.com/globalprotect/6-2/globalprotect-app-user-guide/globalprotect-app-for-windows). For macOS see, [GlobalProtect App for macOS](https://docs.paloaltonetworks.com/globalprotect/6-2/globalprotect-app-user-guide/globalprotect-app-for-mac). To set up the GlobalProtect client there are a lot of options like tying in Microsoft Entra ID to create your accounts. For more information about the options, see [Microsoft Entra single sign-on (SSO) integration with Palo Alto Networks - GlobalProtect](../identity/saas-apps/palo-alto-networks-globalprotect-tutorial.md). For the most basic setup, add a local user to the GlobalProtect from Palo Alto Networks’ Strata Cloud Manager.
 6. Browse to **Manage** &gt; **Configuration** &gt; **NGFW and Prisma Access**.
 7. Select **Configuration Scope** &gt; **GlobalProtect** and then select **Identity Services** &gt; **Local Users & Groups** &gt; **Local Users**. Add a user and password for testing.
 8. After the client is installed, users enter the portal address and their credentials.
@@ -123,9 +123,9 @@ In this scenario Global Secure Access will handle private application traffic. P
 For this scenario you will need to do the following.
 
 - [Enable Microsoft Entra Private Access forwarding profile](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/global-secure-access/how-to-manage-private-access-profile.md#enable-the-private-access-traffic-forwarding-profile).
-- Install a [Private Network Connector](/en-us/entra/global-secure-access/how-to-configure-connectors) for Microsoft Entra Private Access.
-- Configure [Quick Access and set up Private DNS](/en-us/entra/global-secure-access/how-to-configure-quick-access).
-- Install and configure the [Global Secure Access client for Windows](/en-us/entra/global-secure-access/how-to-install-windows-client) or [macOS](/en-us/entra/global-secure-access/how-to-install-macos-client).
+- Install a [Private Network Connector](how-to-configure-connectors.md) for Microsoft Entra Private Access.
+- Configure [Quick Access and set up Private DNS](how-to-configure-quick-access.md).
+- Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client.md) or [macOS](how-to-install-macos-client.md).
 
 **Palo Alto Prisma Access configuration**
 
@@ -144,7 +144,7 @@ Verify configuration for Global Secure Access client.
 
 Note
 
-For information about troubleshooting health check failures, see [Troubleshoot the Global Secure Access client: Health check - Global Secure Access | Microsoft Learn](/en-us/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check).
+For information about troubleshooting health check failures, see [Troubleshoot the Global Secure Access client: Health check - Global Secure Access | Microsoft Learn](troubleshoot-global-secure-access-client-diagnostics-health-check.md).
 
 **Test traffic flow**
 
@@ -171,9 +171,9 @@ In this scenario both clients will handle traffic for separate private applicati
 For this scenario you will need to:
 
 - [Enable Microsoft Entra Private Access forwarding profile](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/global-secure-access/how-to-manage-private-access-profile.md#enable-the-private-access-traffic-forwarding-profile).
-- Install a [Private Network Connector](/en-us/entra/global-secure-access/how-to-configure-connectors) for Microsoft Entra Private Access.
-- Configure [Quick Access and set up Private DNS](/en-us/entra/global-secure-access/how-to-configure-quick-access).
-- Install and configure the [Global Secure Access client for Windows](/en-us/entra/global-secure-access/how-to-install-windows-client) or [macOS](/en-us/entra/global-secure-access/how-to-install-macos-client).
+- Install a [Private Network Connector](how-to-configure-connectors.md) for Microsoft Entra Private Access.
+- Configure [Quick Access and set up Private DNS](how-to-configure-quick-access.md).
+- Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client.md) or [macOS](how-to-install-macos-client.md).
 
 **Palo Alto Networks configuration**
 
@@ -192,7 +192,7 @@ Verify configuration for Global Secure Access client.
 
 Note
 
-For information about troubleshooting health check failures, see [Troubleshoot the Global Secure Access client: Health check - Global Secure Access | Microsoft Learn](/en-us/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check).
+For information about troubleshooting health check failures, see [Troubleshoot the Global Secure Access client: Health check - Global Secure Access | Microsoft Learn](troubleshoot-global-secure-access-client-diagnostics-health-check.md).
 
 **Test traffic flow**
 
@@ -220,7 +220,7 @@ In this scenario Global Secure Access will handle all Microsoft 365 traffic. Pri
 For this scenario you will need to:
 
 - [Enable Microsoft traffic forwarding profile](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/global-secure-access/how-to-manage-microsoft-profile.md#enable-the-microsoft-traffic-profile).
-- Install and configure the [Global Secure Access client for Windows](/en-us/entra/global-secure-access/how-to-install-windows-client) or [macOS](/en-us/entra/global-secure-access/how-to-install-macos-client).
+- Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client.md) or [macOS](how-to-install-macos-client.md).
 
 **Palo Alto Networks configuration**
 
@@ -243,7 +243,7 @@ Verify configuration for Global Secure Access client.
 
 Note
 
-For information about troubleshooting health check failures, see [Troubleshoot the Global Secure Access client: Health check - Global Secure Access | Microsoft Learn](/en-us/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check).
+For information about troubleshooting health check failures, see [Troubleshoot the Global Secure Access client: Health check - Global Secure Access | Microsoft Learn](troubleshoot-global-secure-access-client-diagnostics-health-check.md).
 
 **Test traffic flow**
 
@@ -273,7 +273,7 @@ In this scenario Global Secure Access will handle Internet and Microsoft traffic
 For this scenario you will need to do the following.
 
 - [Enable Microsoft traffic forwarding profile](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/global-secure-access/how-to-manage-microsoft-profile.md#enable-the-microsoft-traffic-profile) and [Microsoft Entra Internet Access forwarding profile](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/global-secure-access/how-to-manage-internet-access-profile.md#prerequisites).
-- Install and configure the [Global Secure Access client for Windows](/en-us/entra/global-secure-access/how-to-install-windows-client) or [macOS](/en-us/entra/global-secure-access/how-to-install-macos-client).
+- Install and configure the [Global Secure Access client for Windows](how-to-install-windows-client.md) or [macOS](how-to-install-macos-client.md).
 - Add a Microsoft Entra Internet Access traffic forwarding profile custom bypass to exclude Prisma Access service FQDN.
 
 Add a custom bypass for Prisma Access in Global Secure Access:
@@ -304,7 +304,7 @@ Verify configuration for Global Secure Access client.
 
 Note
 
-For information about troubleshooting health check failures, see [Troubleshoot the Global Secure Access client: Health check - Global Secure Access | Microsoft Learn](/en-us/entra/global-secure-access/troubleshoot-global-secure-access-client-diagnostics-health-check).
+For information about troubleshooting health check failures, see [Troubleshoot the Global Secure Access client: Health check - Global Secure Access | Microsoft Learn](troubleshoot-global-secure-access-client-diagnostics-health-check.md).
 
 **Test traffic flow**
 

@@ -61,18 +61,18 @@ The MCP firewall inspects MCP traffic (JSON-RPC 2.0 over streamable HTTP and Ser
 To configure the MCP firewall, you need the following prerequisites:
 
 - A valid Microsoft Entra tenant.
-- A valid Microsoft Entra Internet Access license. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
-- A user with the [Global Secure Access Administrator](reference-role-based-permissions#global-secure-access-administrator) role to configure Global Secure Access settings.
-- A user with the [Conditional Access Administrator](reference-role-based-permissions#conditional-access-administrator) role to configure Conditional Access policies.
+- A valid Microsoft Entra Internet Access license. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- A user with the [Global Secure Access Administrator](reference-role-based-permissions.md#global-secure-access-administrator) role to configure Global Secure Access settings.
+- A user with the [Conditional Access Administrator](reference-role-based-permissions.md#conditional-access-administrator) role to configure Conditional Access policies.
 - The Global Secure Access client installed on a device (or virtual machine) that is Microsoft Entra joined or Microsoft Entra hybrid joined.
-- [Transport Layer Security (TLS) inspection](how-to-transport-layer-security) enabled. TLS inspection is required because MCP messages travel in the encrypted payload of the traffic. Without TLS inspection, Global Secure Access can’t parse or enforce MCP policy.
+- [Transport Layer Security (TLS) inspection](how-to-transport-layer-security.md) enabled. TLS inspection is required because MCP messages travel in the encrypted payload of the traffic. Without TLS inspection, Global Secure Access can’t parse or enforce MCP policy.
 
 ## Initial configuration
 
 To prepare your environment for MCP policies, complete the following initial setup steps:
 
-1. [Enable the Internet Access traffic forwarding profile](how-to-manage-internet-access-profile#enable-the-internet-access-traffic-forwarding-profile) and ensure correct user assignments.
-2. [Configure the TLS inspection policy](how-to-transport-layer-security) so that MCP traffic is decrypted for inspection.
+1. [Enable the Internet Access traffic forwarding profile](how-to-manage-internet-access-profile.md#enable-the-internet-access-traffic-forwarding-profile) and ensure correct user assignments.
+2. [Configure the TLS inspection policy](how-to-transport-layer-security.md) so that MCP traffic is decrypted for inspection.
 3. Install and configure the Global Secure Access client:
 
     1. Install the Global Secure Access client on Windows or macOS.
@@ -96,7 +96,7 @@ To configure the MCP firewall, complete the following steps:
 
 ### Create an MCP policy
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](reference-role-based-permissions#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](reference-role-based-permissions.md#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Secure** &gt; **MCP policies (Preview)**.
 3. Select **+ Create policy**.
 4. On the **Basics** tab, enter the policy **Name** and **Description**.
@@ -104,14 +104,14 @@ To configure the MCP firewall, complete the following steps:
 6. On the **Add rules** tab, add one or more rules. For each rule, enter the **Rule name**, **Priority, Description**, **Status**, and then configure the matching conditions.
 7. (Optional) To target specific supported local agent types (preview), under **Agent conditions**, select **Any** under **Agent types**. In the **Select agent types** pane, choose one or more agent types, then select **Add**. If you don't select any agent types, the rule isn't restricted by agent type.
 
-    [![Screenshot of the Select agent types pane showing the search field, agent type checkboxes, selected items pane, and Add button.](media/how-to-configure-mcp-firewall/select-agent-types.png)](media/how-to-configure-mcp-firewall/select-agent-types.png#lightbox)
+    [![Screenshot of the Select agent types pane showing the search field, agent type checkboxes, selected items pane, and Add button.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-mcp-firewall/select-agent-types.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-mcp-firewall/select-agent-types.png#lightbox)
 
     Both the agent type and the configured MCP matching conditions must match. User traffic and traffic from other agent types don't match this rule. Other rules or the policy's default action can still block that traffic.
 
-    For the current list of supported local agent types on Windows, see the [Microsoft Defender for Endpoint AI agent support matrix](/en-us/defender-endpoint/ai-agent-support-matrix#windows).
+    For the current list of supported local agent types on Windows, see the [Microsoft Defender for Endpoint AI agent support matrix](https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-support-matrix#windows).
 8. Configure **MCP protocol versions** to allow or block based on MCP version used for communication.
 
-    [![Screenshot showing MCP protocol version.](media/how-to-configure-mcp-firewall/mcp-protocol-version.png)](media/how-to-configure-mcp-firewall/mcp-protocol-version.png#lightbox)
+    [![Screenshot showing MCP protocol version.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-mcp-firewall/mcp-protocol-version.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-mcp-firewall/mcp-protocol-version.png#lightbox)
 9. You may also configure specific **MCP methods**, **Transport protocol**, and **Protected resource metadata**.
 10. Configure **MCP server primitives** based on your requirements:
 
@@ -133,7 +133,7 @@ To configure the MCP firewall, complete the following steps:
         - You can granularly select the tools to be in scope for this rule.
         - Select a matching condition on the tool name for this rule to be applied.
 
-        [![Screenshot showing discovered tools.](media/how-to-configure-mcp-firewall/mcp-discovered-tools.png)](media/how-to-configure-mcp-firewall/mcp-discovered-tools.png#lightbox)
+        [![Screenshot showing discovered tools.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-mcp-firewall/mcp-discovered-tools.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-mcp-firewall/mcp-discovered-tools.png#lightbox)
     - **Add a primitive manually.** If an MCP server requires authentication or isn't reachable, tools, resources, or prompts can be added manually as well.
 
         - Add an MCP server URL. Select **Add server**.
@@ -143,7 +143,7 @@ To configure the MCP firewall, complete the following steps:
         - Select **Add**.
         - Select a matching condition on the tool name for this rule to be applied.
 
-        [![Screenshot showing manual option.](media/how-to-configure-mcp-firewall/mcp-manual-tools.png)](media/how-to-configure-mcp-firewall/mcp-manual-tools.png#lightbox)
+        [![Screenshot showing manual option.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-mcp-firewall/mcp-manual-tools.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-mcp-firewall/mcp-manual-tools.png#lightbox)
 11. Set the **Action** to **Allow** or **Block**.
 12. Click **Add**.
 13. Select **Next** when all rules are added.
@@ -152,7 +152,7 @@ To configure the MCP firewall, complete the following steps:
 
 Tip
 
-To discover which MCP servers and tools are in use in your organization before you author rules, review MCP traffic in **Global Secure Access** &gt; **Monitor** &gt; **Generative AI Insights**. Select an `initialize` response event to see a server’s reported tools and capabilities. For more information, see [How to view Model Context Protocol (MCP) traffic logs in Global Secure Access](how-to-view-model-context-protocol-logging). These insights also feed into the **View suggested MCP servers from recent activity** option above.
+To discover which MCP servers and tools are in use in your organization before you author rules, review MCP traffic in **Global Secure Access** &gt; **Monitor** &gt; **Generative AI Insights**. Select an `initialize` response event to see a server’s reported tools and capabilities. For more information, see [How to view Model Context Protocol (MCP) traffic logs in Global Secure Access](how-to-view-model-context-protocol-logging.md). These insights also feed into the **View suggested MCP servers from recent activity** option above.
 
 ### Link the MCP policy to a security profile
 
@@ -180,7 +180,7 @@ To enforce the Global Secure Access security profile, create a Conditional Acces
 8. Under **Session**, select **Use Global Secure Access Security Profile** and select the security profile you created.
 9. To create the policy, select **Create**.
 
-For more information, see [Create and link a Conditional Access policy](how-to-configure-web-content-filtering#create-and-link-conditional-access-policy).
+For more information, see [Create and link a Conditional Access policy](how-to-configure-web-content-filtering.md#create-and-link-conditional-access-policy).
 
 The MCP policy is successfully configured.
 
@@ -217,18 +217,18 @@ This example blocks all connections while allowing an approved list of MCP serve
 
 To view the network-level traffic logs and confirm allow or block decisions:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Global Secure Access** &gt; **Monitor** &gt; **Traffic logs**.
 
 ### Review MCP activity in Generative AI Insights
 
 To review MCP sessions, tool invocations, and discovered servers:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../identity/role-based-access-control/permissions-reference#security-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader).
 2. Browse to **Global Secure Access** &gt; **Monitor** &gt; **Generative AI Insights**.
 3. Use the **Activity** filter and select **MCP** to view only MCP traffic events.
 
-For details on the fields captured and how to interpret them, see [How to view Model Context Protocol (MCP) traffic logs in Global Secure Access](how-to-view-model-context-protocol-logging).
+For details on the fields captured and how to interpret them, see [How to view Model Context Protocol (MCP) traffic logs in Global Secure Access](how-to-view-model-context-protocol-logging.md).
 
 ## Known limitations
 

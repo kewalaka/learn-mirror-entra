@@ -46,11 +46,11 @@ Before you begin, prepare a recovery profile and confirm licensing, Face Check s
 
 Before configuring recovery settings, prepare:
 
-- A Microsoft Entra ID P1 license and the applicable [identity verification licenses](../../fundamentals/licensing#identity-verification).
-- [Verified ID](../../verified-id/verifiable-credentials-configure-tenant-quick) enabled and [Face Check](../../verified-id/using-facecheck) configured in your tenant.
-- The [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) role to manage Account recovery settings.
+- A Microsoft Entra ID P1 license and the applicable [identity verification licenses](../../fundamentals/licensing.md#identity-verification).
+- [Verified ID](../../verified-id/verifiable-credentials-configure-tenant-quick.md) enabled and [Face Check](../../verified-id/using-facecheck.md) configured in your tenant.
+- The [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) role to manage Account recovery settings.
 - An ID verification profile for recovery, configured in Microsoft Entra Verified ID, and a dedicated test group.
-- Eligible users in the test group. Account recovery doesn't support B2B users, invited or external guest users, or users who authenticate through federation. Review [high assurance user eligibility](../../verified-id/high-assurance#user-eligibility) before assigning the profile.
+- Eligible users in the test group. Account recovery doesn't support B2B users, invited or external guest users, or users who authenticate through federation. Review [high assurance user eligibility](../../verified-id/high-assurance.md#user-eligibility) before assigning the profile.
 - Microsoft Authenticator version 6.2610.7075 or later for Android, or version 6.8.58 or later for iOS, installed on users' devices.
 - Supported replacement authentication methods enabled for the users in scope. For the TAP-based path, confirm that users are enabled for the Temporary Access Pass method.
 
@@ -64,7 +64,7 @@ To open the settings blade:
 
 ## Configure an ID verification profile
 
-Create and manage profiles in **Verified ID** &gt; **ID verification profiles** &gt; **Profiles**. For provider selection, user groups, profile mode, and account-validation steps, follow [Create an ID verification profile](../../verified-id/how-to-create-id-verification-profile). Select **Recovery** as the profile purpose.
+Create and manage profiles in **Verified ID** &gt; **ID verification profiles** &gt; **Profiles**. For provider selection, user groups, profile mode, and account-validation steps, follow [Create an ID verification profile](../../verified-id/how-to-create-id-verification-profile.md). Select **Recovery** as the profile purpose.
 
 Profile configuration isn't part of the Account recovery settings blade. Creating a profile doesn't enable the tenant's Account recovery policy or choose actions after recovery.
 
@@ -120,26 +120,26 @@ Caution
 
 Review which users are in scope before using a recovery profile in Production mode. Confirm that only the intended test users can participate before expanding the deployment.
 
-For the user journey, see [Perform account recovery](how-to-account-recovery-for-users).
+For the user journey, see [Perform account recovery](how-to-account-recovery-for-users.md).
 
 ## Review policy and extension integration
 
-Use Conditional Access to protect the **Account onboarding and recovery** user action. Review targeting and exclusions with your policy owner so that unrelated access requirements don't block the recovery journey. See [Protect onboarding and recovery with Conditional Access](../conditional-access/policy-require-identity-verification#configure-an-onboarding-and-recovery-policy) for configuration guidance.
+Use Conditional Access to protect the **Account onboarding and recovery** user action. Review targeting and exclusions with your policy owner so that unrelated access requirements don't block the recovery journey. See [Protect onboarding and recovery with Conditional Access](../conditional-access/policy-require-identity-verification.md#configure-an-onboarding-and-recovery-policy) for configuration guidance.
 
-Review the [global onboarding and recovery exclusion](../conditional-access/policy-require-identity-verification#enable-the-global-onboarding-and-recovery-exclusion-preview) with your Conditional Access policy owner. This tenant-wide setting excludes the combined onboarding and recovery user action from **All resources** policies. Policies targeting the user action still apply, and ordinary application access remains subject to resource-access policies. Configure and test the intended user-action policy rather than using the exclusion as a replacement for protecting recovery.
+Review the [global onboarding and recovery exclusion](../conditional-access/policy-require-identity-verification.md#enable-the-global-onboarding-and-recovery-exclusion-preview) with your Conditional Access policy owner. This tenant-wide setting excludes the combined onboarding and recovery user action from **All resources** policies. Policies targeting the user action still apply, and ordinary application access remains subject to resource-access policies. Configure and test the intended user-action policy rather than using the exclusion as a replacement for protecting recovery.
 
 Conditional Access policies can block account recovery if they require controls that aren't supported for the onboarding and recovery user action.
 
 Note
 
-**Terms of use**, **Require authentication strength**, and most other Microsoft Entra-specific controls aren't supported for the onboarding and recovery user action. Unsupported recovery policy requirements can block recovery or leave intended requirements unenforced. Review the [control limitations](../conditional-access/policy-require-identity-verification#review-control-limitations) and test policy enforcement before rollout.
+**Terms of use**, **Require authentication strength**, and most other Microsoft Entra-specific controls aren't supported for the onboarding and recovery user action. Unsupported recovery policy requirements can block recovery or leave intended requirements unenforced. Review the [control limitations](../conditional-access/policy-require-identity-verification.md#review-control-limitations) and test policy enforcement before rollout.
 
 Before enabling account recovery, review your Conditional Access policies and test the recovery experience with a small group of users. Successful identity verification alone doesn't confirm that recovery can complete.
 
 If recovery is blocked, review the Conditional Access results in the sign-in logs to identify the blocking policy.
 
-If you can't save the Conditional Access policy, review [Policy configuration errors](../conditional-access/policy-require-identity-verification#troubleshoot-onboarding-and-recovery-policy-configuration-errors) for client-app and named-location validation guidance. Policy-save errors are separate from a saved policy blocking recovery.
+If you can't save the Conditional Access policy, review [Policy configuration errors](../conditional-access/policy-require-identity-verification.md#troubleshoot-onboarding-and-recovery-policy-configuration-errors) for client-app and named-location validation guidance. Policy-save errors are separate from a saved policy blocking recovery.
 
-Configure custom claim validation in the [ID verification profile](../../verified-id/how-to-create-id-verification-profile#configure-an-optional-custom-extension), not in recovery settings.
+Configure custom claim validation in the [ID verification profile](../../verified-id/how-to-create-id-verification-profile.md#configure-an-optional-custom-extension), not in recovery settings.
 
 Recovery currently supports one custom authentication extension. You can link the same extension to multiple identity verification profiles.

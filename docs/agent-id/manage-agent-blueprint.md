@@ -89,7 +89,7 @@ The manifest editor is currently in preview.
 
 Configure the credentials that agent identities use to authenticate. The credentials page has three tabs for different credential types.
 
-[![Screenshot of the blueprint credentials page showing three tabs for certificates, client secrets, and federated credentials.](media/manage-agent-blueprint/blueprint-credentials-page.png)](media/manage-agent-blueprint/blueprint-credentials-page.png#lightbox)
+[![Screenshot of the blueprint credentials page showing three tabs for certificates, client secrets, and federated credentials.](https://learn.microsoft.com/en-us/entra/agent-id/media/manage-agent-blueprint/blueprint-credentials-page.png)](https://learn.microsoft.com/en-us/entra/agent-id/media/manage-agent-blueprint/blueprint-credentials-page.png#lightbox)
 
 Important
 
@@ -119,7 +119,7 @@ Your tenant policy might limit the maximum lifetime for client secrets.
 
 ### Add a federated credential
 
-Federated credentials use workload identity federation to establish trust between Microsoft Entra and external identity providers without storing secrets. For more information about these scenarios and how workload identity federation works, see [Workload identity federation](/en-us/entra/workload-id/workload-identity-federation).
+Federated credentials use workload identity federation to establish trust between Microsoft Entra and external identity providers without storing secrets. For more information about these scenarios and how workload identity federation works, see [Workload identity federation](../workload-id/workload-identity-federation.md).
 
 Take the following steps to add a federated credential for an agent identity blueprint principal.
 
@@ -138,7 +138,7 @@ Take the following steps to add a federated credential for an agent identity blu
 
 Owners and sponsors help establish governance for your blueprint. From the **Owners and sponsors** page in the left menu, you can manage ownership for both the agent blueprint and the agent blueprint principal.
 
-For detailed steps on adding, removing, and managing owners and sponsors, see [Add and manage owners and sponsors for agent identities and blueprints](manage-owners-sponsors-agents).
+For detailed steps on adding, removing, and managing owners and sponsors, see [Add and manage owners and sponsors for agent identities and blueprints](manage-owners-sponsors-agents.md).
 
 ## View audit and sign-in logs
 
@@ -149,7 +149,7 @@ You can view logs for both the agent blueprint principal and the blueprint itsel
 The agent blueprint principal supports both audit and sign-in logs:
 
 - To view administrative actions taken on the blueprint principal, select **Audit logs** from the left menu under **Agent blueprint principal activity**.
-- To view sign-in activity for the blueprint principal, select **Sign-in logs** from the left menu under **Agent blueprint principal activity**. For more information, see [view sign-in logs for agents](sign-in-audit-logs-agents).
+- To view sign-in activity for the blueprint principal, select **Sign-in logs** from the left menu under **Agent blueprint principal activity**. For more information, see [view sign-in logs for agents](sign-in-audit-logs-agents.md).
 
 ### Agent blueprint activity
 

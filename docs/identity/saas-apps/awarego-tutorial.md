@@ -46,9 +46,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - An AwareGo single sign-on (SSO)-enabled subscription.
 
@@ -60,7 +60,7 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of AwareGo into Microsoft Entra ID, you need to add AwareGo from the gallery to your list of managed software as a service (SaaS) apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **AwareGo** in the search box.
 4. In the results pane, select **AwareGo**, and then add the app. In a few seconds, the app is added to your tenant.
@@ -82,12 +82,12 @@ To configure and test Microsoft Entra SSO with AwareGo, do the following:
 
 To enable Microsoft Entra SSO in the Azure portal, do the following:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **AwareGo** application integration page, under **Manage**, select **single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. To edit the settings, on the **Set up Single Sign-On with SAML** pane, select the **Edit** button.
 
-    ![Screenshot of the Edit button for Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot of the Edit button for Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the edit pane, under **Basic SAML Configuration**, do the following:
 
     a. In the **Sign on URL** box, enter either of the following URLs:
@@ -104,14 +104,14 @@ To enable Microsoft Entra SSO in the Azure portal, do the following:
     The preceding values aren't real. Update them with the actual identifier and reply URLs. To obtain the values, contact the [AwareGo client support team](mailto:support@awarego.com). You can also refer to the examples in the **Basic SAML Configuration** section.
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, next to **Certificate (Base64)**, select **Download** to download the certificate and save it to your computer.
 
-    ![Screenshot of the certificate &quot;Download&quot; link on the SAML Signing Certificate pane.](common/certificatebase64.png)
+    ![Screenshot of the certificate &quot;Download&quot; link on the SAML Signing Certificate pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. In the **Set up AwareGo** section, copy one or more URLs, depending on your requirements.
 
-    ![Screenshot of the &quot;Set up AwareGo&quot; pane for copying configuration URLs.](common/copy-configuration-urls.png)
+    ![Screenshot of the &quot;Set up AwareGo&quot; pane for copying configuration URLs.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure AwareGo SSO
 

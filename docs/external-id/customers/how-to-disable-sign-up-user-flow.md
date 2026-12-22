@@ -35,16 +35,16 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Disable sign-up in a sign-up and sign-in user flow - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 To restrict access so that only existing external users can sign in, you can disable the sign-up option in your sign-up and sign-in user flow. This article shows you how to use the Microsoft Graph API to update your user flow settings, preventing new registrations while allowing sign-in for current users.
 
-You use the [Update authenticationEventsFlow API in Microsoft Graph](/en-us/graph/api/authenticationeventsflow-update) to update the **onInteractiveAuthFlowStart** property &gt; **isSignUpAllowed** property to `false`.
+You use the [Update authenticationEventsFlow API in Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/authenticationeventsflow-update) to update the **onInteractiveAuthFlowStart** property &gt; **isSignUpAllowed** property to `false`.
 
 ## Prerequisites
 
-- **A sign-up and sign-in user flow**: Before you begin, [create the user flow](how-to-user-flow-sign-up-sign-in-customers) that you want to associate with your application.
-- **Application registration**: In your external tenant, [register your application](/en-us/entra/identity-platform/quickstart-register-app).
+- **A sign-up and sign-in user flow**: Before you begin, [create the user flow](how-to-user-flow-sign-up-sign-in-customers.md) that you want to associate with your application.
+- **Application registration**: In your external tenant, [register your application](../../identity-platform/quickstart-register-app.md).
 
 ## Disable sign-up flow
 
@@ -58,8 +58,8 @@ Follow these steps to disable the sign-up flow:
     2. From the list, select your user flow.
     3. In the left menu, under **Use**, select **Applications**.
     4. From the list, under **Application (client) ID** column, copy the Application (client) ID.
-2. Identify the ID of the user flow whose sign-up you want to disable. To do so, [List the user flow associated with the specific application](/en-us/graph/api/identitycontainer-list-authenticationeventsflows#example-4-list-user-flow-associated-with-specific-application-id). This Microsoft Graph API endpoint requires you to know the application ID you obtained from the previous step.
-3. [Update your user flow](/en-us/graph/api/authenticationeventsflow-update) to disable sign-up.
+2. Identify the ID of the user flow whose sign-up you want to disable. To do so, [List the user flow associated with the specific application](https://learn.microsoft.com/en-us/graph/api/identitycontainer-list-authenticationeventsflows#example-4-list-user-flow-associated-with-specific-application-id). This Microsoft Graph API endpoint requires you to know the application ID you obtained from the previous step.
+3. [Update your user flow](https://learn.microsoft.com/en-us/graph/api/authenticationeventsflow-update) to disable sign-up.
 
     **Example**:
 

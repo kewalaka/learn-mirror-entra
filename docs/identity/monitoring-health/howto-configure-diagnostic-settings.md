@@ -43,27 +43,27 @@ This article provides the steps to configure Microsoft Entra diagnostic settings
 To configure diagnostic settings, you need:
 
 - An Azure subscription. If you don't have an Azure subscription, you can [sign up for a free trial](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- [Security Administrator](../role-based-access-control/permissions-reference#security-administrator) access to create general diagnostic settings for the Microsoft Entra tenant.
-- [Attribute Log Administrator](../role-based-access-control/permissions-reference#attribute-log-administrator) access to create diagnostic settings for [custom security attribute](../../fundamentals/custom-security-attributes-overview) logs.
+- [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator) access to create general diagnostic settings for the Microsoft Entra tenant.
+- [Attribute Log Administrator](../role-based-access-control/permissions-reference.md#attribute-log-administrator) access to create diagnostic settings for [custom security attribute](../../fundamentals/custom-security-attributes-overview.md) logs.
 - A destination that is already set up. For example, if you want to stream logs to an event hub, you need to create the event hub before you can configure the diagnostic settings.
 
 ## How to access diagnostic settings
 
-This article provides the steps to access diagnostic settings for the Microsoft Entra logs. If you need to configure diagnostic settings for Azure Monitor or Azure resources outside of Microsoft Entra ID, see [Diagnostic settings in Azure Monitor](/en-us/azure/azure-monitor/essentials/diagnostic-settings).
+This article provides the steps to access diagnostic settings for the Microsoft Entra logs. If you need to configure diagnostic settings for Azure Monitor or Azure resources outside of Microsoft Entra ID, see [Diagnostic settings in Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Diagnostic settings**. The **General** settings appear by default.
 3. Any existing diagnostic settings appear in the table. Select **edit settings** to change an existing setting, or select **Add diagnostic setting** to create a new setting.
 
-    ![Screenshot of the Microsoft Entra diagnostic settings page.](media/howto-configure-diagnostic-settings/diagnostic-settings-start.png)
+    ![Screenshot of the Microsoft Entra diagnostic settings page.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-configure-diagnostic-settings/diagnostic-settings-start.png)
 
 ### Custom security attributes
 
-The custom security attributes logs are a subset of the standard audit logs. You must have the **Attribute Log Administrator** role active to configure diagnostic settings for the custom security attributes. For more information, see [Custom security attributes overview](../../fundamentals/custom-security-attributes-overview).
+The custom security attributes logs are a subset of the standard audit logs. You must have the **Attribute Log Administrator** role active to configure diagnostic settings for the custom security attributes. For more information, see [Custom security attributes overview](../../fundamentals/custom-security-attributes-overview.md).
 
 To configure diagnostic settings for the custom security attribute audit logs, select **Custom security attributes**. The process to configure diagnostic settings is the same for both categories of logs.
 
-![Screenshot of the custom security attributes page for diagnostic settings.](media/howto-configure-diagnostic-settings/custom-security-attributes.png)
+![Screenshot of the custom security attributes page for diagnostic settings.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-configure-diagnostic-settings/custom-security-attributes.png)
 
 Tip
 
@@ -75,29 +75,29 @@ When you create or edit a diagnostic setting, you can choose which logs to inclu
 
 ### Log categories
 
-You can select one, some, or all of the available logs. Some logs might be part of a preview feature. Even if you select a log category, you might not see any data until the feature is generally available. For a description of the available logs, see [Log options for streaming to endpoints](concept-diagnostic-settings-logs-options).
+You can select one, some, or all of the available logs. Some logs might be part of a preview feature. Even if you select a log category, you might not see any data until the feature is generally available. For a description of the available logs, see [Log options for streaming to endpoints](concept-diagnostic-settings-logs-options.md).
 
-![Screenshot of the log categories in diagnostic settings.](media/howto-configure-diagnostic-settings/diagnostic-settings-log-categories.png)
+![Screenshot of the log categories in diagnostic settings.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-configure-diagnostic-settings/diagnostic-settings-log-categories.png)
 
 ### Destination details
 
-You can send logs to a Log Analytics workspace, stream logs to an event hub, or archive logs to a storage account. Through Azure Native ISV services, you can send logs to services through the Azure Marketplace. For more information, see [Azure Native ISV services overview](/en-us/azure/partner-solutions/overview).
+You can send logs to a Log Analytics workspace, stream logs to an event hub, or archive logs to a storage account. Through Azure Native ISV services, you can send logs to services through the Azure Marketplace. For more information, see [Azure Native ISV services overview](https://learn.microsoft.com/en-us/azure/partner-solutions/overview).
 
 You must have a destination set up prior to configuring diagnostic settings.
 
-- [Configure a Log Analytics workspace](tutorial-configure-log-analytics-workspace)
-- [Create an event hub](/en-us/azure/event-hubs/event-hubs-create)
-- [Create a storage account](/en-us/azure/storage/common/storage-account-create)
+- [Configure a Log Analytics workspace](tutorial-configure-log-analytics-workspace.md)
+- [Create an event hub](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-create)
+- [Create a storage account](https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create)
 
 When you select a destination, more fields appear. Select the appropriate subscription and destination from the fields that appear.
 
-![Screenshot of the destination options in diagnostic settings.](media/howto-configure-diagnostic-settings/diagnostic-settings-destination-details.png)
+![Screenshot of the destination options in diagnostic settings.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-configure-diagnostic-settings/diagnostic-settings-destination-details.png)
 
 For details on configuring diagnostic settings for a specific destination, see the following articles:
 
-- [Integrate logs with Azure monitor logs](howto-integrate-activity-logs-with-azure-monitor-logs)
-- [Stream logs to an event hub](howto-stream-logs-to-event-hub)
-- [Archive logs to an Azure storage account](howto-archive-logs-to-storage-account)
+- [Integrate logs with Azure monitor logs](howto-integrate-activity-logs-with-azure-monitor-logs.md)
+- [Stream logs to an event hub](howto-stream-logs-to-event-hub.md)
+- [Archive logs to an Azure storage account](howto-archive-logs-to-storage-account.md)
 
 ## Basic process
 
@@ -113,4 +113,4 @@ It might take up to three days for the logs to start appearing in the destinatio
 4. Select the destination and subscription from the dropdown menus that appear.
 5. Select the **Save** button.
 
-    ![Screenshot of the create diagnostic settings page, with several logs selected to go to a Log Analytics workspace.](media/howto-configure-diagnostic-settings/diagnostic-settings-save.png)
+    ![Screenshot of the create diagnostic settings page, with several logs selected to go to a Log Analytics workspace.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-configure-diagnostic-settings/diagnostic-settings-save.png)

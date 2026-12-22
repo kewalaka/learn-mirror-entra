@@ -77,7 +77,7 @@ At sign-in time, Conditional Access combines a rule's conditions with the plan's
 
 Note
 
-During preview, policy plans that target users with Location as a condition will be issued one-hour access tokens without instant IP enforcement check. For more information, see [Named location limitations](concept-continuous-access-evaluation#named-location-limitations).
+During preview, policy plans that target users with Location as a condition will be issued one-hour access tokens without instant IP enforcement check. For more information, see [Named location limitations](concept-continuous-access-evaluation.md#named-location-limitations).
 
 ## Relationship to existing Conditional Access policies
 
@@ -97,4 +97,4 @@ To create, modify, or delete a policy plan, sign in with the Conditional Access 
 
 ## License requirements
 
-For license requirements, see [Conditional Access license requirements](overview#license-requirements).
+For license requirements, see [Conditional Access license requirements](overview.md#license-requirements).

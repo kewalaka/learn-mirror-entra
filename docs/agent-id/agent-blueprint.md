@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 An agent identity blueprint is an object in Microsoft Entra ID that serves as a template for creating agent identities. It establishes the foundation for how agents are created, authenticated, and managed within an organization. The agent identity blueprint is a key component of the Microsoft agent identity platform that enables secure development and administration of AI agents at scale.
 
-![Diagram showing relationship between agent identity and agent identity blueprint.](media/agent-blueprint/agent-blueprint.png)
+![Diagram showing relationship between agent identity and agent identity blueprint.](https://learn.microsoft.com/en-us/entra/agent-id/media/agent-blueprint/agent-blueprint.png)
 
 Blueprints hold the configuration used to create and authenticate agent identities. The instance mode determines whether a blueprint represents one agent identity or provides a template for multiple identities.
 
@@ -53,7 +53,7 @@ An agent identity blueprint has the following properties that are shared across 
 - **Verified publisher**: The organization that built the agent.
 - **Settings for authentication protocols**: Configure which information is included in access tokens issued to the agent, such as **OptionalClaims**.
 
-The full schema is available in the [Microsoft Graph API reference documentation](/en-us/graph/api/resources/agentidentityblueprint).
+The full schema is available in the [Microsoft Graph API reference documentation](https://learn.microsoft.com/en-us/graph/api/resources/agentidentityblueprint).
 
 ## Instance modes (preview)
 
@@ -91,9 +91,9 @@ A single-instance Agent ID uses standard OAuth requests with the blueprint's `ap
 
 Permissions are granted to the Agent ID through consent or app role assignments. Single-instance blueprints don't support inheritable permissions because they don't have a blueprint principal. Declaring permissions in `requiredResourceAccess` doesn't grant them.
 
-Inbound authorization is a separate configuration. For a single-instance agent API, declare the user-access role on the blueprint and publish the same role GUID and value on the Agent ID service principal, then assign it to users or groups. This role configuration isn't permission inheritance. See [Control access to agents with app roles](control-user-access-agents).
+Inbound authorization is a separate configuration. For a single-instance agent API, declare the user-access role on the blueprint and publish the same role GUID and value on the Agent ID service principal, then assign it to users or groups. This role configuration isn't permission inheritance. See [Control access to agents with app roles](control-user-access-agents.md).
 
-Single-instance provisioning in Microsoft Graph and single-instance authentication must both be enabled for the tenant. They are separate requirements. For the setup procedure, see [Create a single-instance agent identity](create-single-instance-agent). For token requests, see [Authenticate a single-instance agent identity](authenticate-single-instance-agent).
+Single-instance provisioning in Microsoft Graph and single-instance authentication must both be enabled for the tenant. They are separate requirements. For the setup procedure, see [Create a single-instance agent identity](create-single-instance-agent.md). For token requests, see [Authenticate a single-instance agent identity](authenticate-single-instance-agent.md).
 
 ## Key characteristics of agent identity blueprints
 
@@ -101,7 +101,7 @@ In addition to standard properties, the agent identity blueprint includes key ch
 
 ### Credentials
 
-For confidential clients, credentials used to authenticate an agent identity are configured on the agent identity blueprint. A multi-instance blueprint uses its credentials to impersonate a child Agent ID. A single-instance Agent ID uses the credential directly with the shared client ID. Public-client Agent IDs don't send a client credential. For more information, see [credentials for agent identities](agent-identities#authorizing-agent-identities) and [Agent ID authentication protocols](agent-oauth-protocols).
+For confidential clients, credentials used to authenticate an agent identity are configured on the agent identity blueprint. A multi-instance blueprint uses its credentials to impersonate a child Agent ID. A single-instance Agent ID uses the credential directly with the shared client ID. Public-client Agent IDs don't send a client credential. For more information, see [credentials for agent identities](agent-identities.md#authorizing-agent-identities) and [Agent ID authentication protocols](agent-oauth-protocols.md).
 
 ### Security
 
@@ -119,7 +119,7 @@ Blueprints don't just hold information. They're also a special identity type in 
 
 A service uses the multi-instance blueprint's client ID, credentials, and permissions to send Agent ID creation requests through Microsoft Graph APIs. For a single-instance blueprint, an authorized management client creates the blueprint and then provisions its one Agent ID through Microsoft Graph. This process doesn't create a blueprint principal or require a runtime credential for a public client.
 
-For more information, see [create agent identities](create-delete-agent-identities).
+For more information, see [create agent identities](create-delete-agent-identities.md).
 
 ## Inheritable permissions and required resource access
 
@@ -130,13 +130,13 @@ Agent identity blueprints include two important permission-related configuration
 
 These configurations are declarations that don't grant authorization by themselves. Administrators must still consent to permissions on the blueprint principal or individual agent identities.
 
-For more information, see [Inheritable permissions](concept-inheritable-permissions).
+For more information, see [Inheritable permissions](concept-inheritable-permissions.md).
 
 ## Agent identity blueprint principals
 
-An agent identity blueprint principal represents a multi-instance blueprint within a specific tenant. Managed creation experiences can create both objects. If you create the blueprint through Microsoft Graph, [create an agent blueprint principal](create-blueprint#create-an-agent-blueprint-principal) before creating child identities. A single-instance blueprint doesn't have this principal.
+An agent identity blueprint principal represents a multi-instance blueprint within a specific tenant. Managed creation experiences can create both objects. If you create the blueprint through Microsoft Graph, [create an agent blueprint principal](create-blueprint.md#create-an-agent-blueprint-principal) before creating child identities. A single-instance blueprint doesn't have this principal.
 
-![Diagram showing illustration of an agent blueprint principal.](media/agent-blueprint/agent-blueprint-principal.png)
+![Diagram showing illustration of an agent blueprint principal.](https://learn.microsoft.com/en-us/entra/agent-id/media/agent-blueprint/agent-blueprint-principal.png)
 
 This principal serves several important roles:
 

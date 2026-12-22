@@ -39,28 +39,28 @@ Administrators can use Azure Monitor Metrics to configure a scope for Microsoft 
 
 - In Azure Monitor Metrics, select **New chart** &gt; **Select a scope** and select the Domain Services instance:
 
-    ![Screenshot of how to select Domain Services for fleet metrics.](media/fleet-metrics/select.png)
+    ![Screenshot of how to select Domain Services for fleet metrics.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/fleet-metrics/select.png)
 - In Domain Services, under **Monitoring**, select **Metrics**:
 
-    ![Screenshot of how to select Domain Services as scope in Azure Monitor Metrics.](media/fleet-metrics/metrics-scope.png)
+    ![Screenshot of how to select Domain Services as scope in Azure Monitor Metrics.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/fleet-metrics/metrics-scope.png)
 
     The following screenshot shows how to select combined metrics for Total Processor Time and LDAP searches:
 
-    ![Screenshot of combined metrics in Azure Monitor Metrics.](media/fleet-metrics/combined-metrics.png)
+    ![Screenshot of combined metrics in Azure Monitor Metrics.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/fleet-metrics/combined-metrics.png)
 
     You can also view metrics for a fleet of Domain Services instances:
 
-    ![Screenshot of how to select a Domain Services instance as the scope for fleet metrics.](media/fleet-metrics/metrics-instance.png)
+    ![Screenshot of how to select a Domain Services instance as the scope for fleet metrics.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/fleet-metrics/metrics-instance.png)
 
     The following screenshot shows combined metrics for Total Processor Time, DNS Queries, and LDAP searches by role instance:
 
-    ![Screenshot of combined metrics for a Domain Services instance.](media/fleet-metrics/combined-metrics-instance.png)
+    ![Screenshot of combined metrics for a Domain Services instance.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/fleet-metrics/combined-metrics-instance.png)
 
 ## Metrics definitions and descriptions
 
 You can select a metric for more details about the data collection.
 
-![Screenshot of fleet metric descriptions.](media/fleet-metrics/descriptions.png)
+![Screenshot of fleet metric descriptions.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/fleet-metrics/descriptions.png)
 
 The following table describes the metrics that are available for Domain Services.
 
@@ -79,36 +79,36 @@ The following table describes the metrics that are available for Domain Services
 
 ## Azure Monitor alert
 
-You can configure metric alerts for Domain Services to be notified of possible problems. Metric alerts are one type of alert for Azure Monitor. For more information about other types of alerts, see [What are Azure Monitor Alerts?](/en-us/azure/azure-monitor/alerts/alerts-overview).
+You can configure metric alerts for Domain Services to be notified of possible problems. Metric alerts are one type of alert for Azure Monitor. For more information about other types of alerts, see [What are Azure Monitor Alerts?](https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview).
 
-To view and manage Azure Monitor alert, a user needs to be assigned [Azure Monitor roles](/en-us/azure/azure-monitor/roles-permissions-security).
+To view and manage Azure Monitor alert, a user needs to be assigned [Azure Monitor roles](https://learn.microsoft.com/en-us/azure/azure-monitor/roles-permissions-security).
 
 In Azure Monitor or Domain Services Metrics, select **New alert** and configure a Domain Services instance as the scope. Then choose the metrics you want to measure from the list of available signals:
 
-![Screenshot of available alerts.](media/fleet-metrics/available-alerts.png)
+![Screenshot of available alerts.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/fleet-metrics/available-alerts.png)
 
 The following screenshot shows how to define a metric alert with a threshold for **Total Processor Time**:
 
-![Screenshot of defining a threshold.](media/fleet-metrics/define.png)
+![Screenshot of defining a threshold.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/fleet-metrics/define.png)
 
 You can also configure an alert notification, which can be email, SMS, or voice call:
 
-![Screenshot of how to configure an alert notification.](media/fleet-metrics/configure-alert.png)
+![Screenshot of how to configure an alert notification.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/fleet-metrics/configure-alert.png)
 
 The following screenshot shows a metrics alert triggered for **Total Processor Time**:
 
-![Screenshot of alert trigger.](media/fleet-metrics/trigger.png)
+![Screenshot of alert trigger.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/fleet-metrics/trigger.png)
 
 In this case, an email notification is sent after an alert activation:
 
-![Screenshot of alert trigger details.](media/fleet-metrics/trigger-details.png)
+![Screenshot of alert trigger details.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/fleet-metrics/trigger-details.png)
 
 Another email notification is sent after deactivation of the alert:
 
-![Screenshot of alert resolution.](media/fleet-metrics/resolution.png)
+![Screenshot of alert resolution.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/fleet-metrics/resolution.png)
 
 ## Select multiple resources
 
 You can upvote to enable multiple resource selection to correlate data between resource types.
 
-![Screenshot of feature upvote.](media/fleet-metrics/upvote.png)
+![Screenshot of feature upvote.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/fleet-metrics/upvote.png)

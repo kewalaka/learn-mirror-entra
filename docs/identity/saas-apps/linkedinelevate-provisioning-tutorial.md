@@ -42,9 +42,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A LinkedIn Elevate tenant
 - An administrator account in LinkedIn Elevates with access to the LinkedIn Account Center
@@ -59,7 +59,7 @@ Microsoft Entra ID uses a concept called "assignments" to determine which users 
 
 Before configuring and enabling the provisioning service, you need to decide what users and/or groups in Microsoft Entra ID represent the users who need access to LinkedIn Elevate. Once decided, you can assign these users to LinkedIn Elevate by following the instructions here:
 
-[Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal)
+[Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal.md)
 
 ### Important tips for assigning users to LinkedIn Elevate
 
@@ -89,16 +89,16 @@ If you're accessing the account center directly rather than through a link, you 
 
     When auto-assign licenses isn't enabled, it means that only user data is synced.
 
-    ![Screenshot shows the LinkedIn Account Center Global Settings.](media/linkedinelevate-provisioning-tutorial/linkedin_elevate1.png)
+    ![Screenshot shows the LinkedIn Account Center Global Settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinelevate-provisioning-tutorial/linkedin_elevate1.png)
 
     Note
 
     When auto-license assignment is enabled, you need to note the application instance and license type. Licenses are assigned on a first come, first serve basis until all the licenses are taken.
 
-    ![Screenshot shows the S C I M Setup page.](media/linkedinelevate-provisioning-tutorial/linkedin_elevate2.png)
+    ![Screenshot shows the S C I M Setup page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinelevate-provisioning-tutorial/linkedin_elevate2.png)
 5. Select **Generate token**. You should see your access token display under the **Access token** field.
 6. Save your access token to your clipboard or computer before leaving the page.
-7. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+7. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 8. Browse to **Entra ID** &gt; **Enterprise apps**.
 9. If you have already configured LinkedIn Elevate for single sign-on, search for your instance of LinkedIn Elevate using the search field. Otherwise, select **Add** and search for **LinkedIn Elevate** in the application gallery. Select LinkedIn Elevate from the search results, and add it to your list of applications.
 10. Select your instance of LinkedIn Elevate, then select the **Provisioning** tab.
@@ -113,15 +113,15 @@ If you're accessing the account center directly rather than through a link, you 
 15. Select the **Edit** icon to edit the properties. Enable notification emails and provide an email to receive quarantine notifications. Enable **Accidental deletions prevention**. Select **Apply** to save the changes.
 16. In the **Attribute Mappings** section, review the user and group attributes that are synchronized from Microsoft Entra ID to LinkedIn Elevate. The attributes selected as **Matching** properties are used to match the user accounts and groups in LinkedIn Elevate for update operations. Select the Save button to commit any changes.
 
-    ![Screenshot shows Mappings, including Attribute Mappings.](media/linkedinelevate-provisioning-tutorial/linkedin_elevate4.png)
-17. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-18. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+    ![Screenshot shows Mappings, including Attribute Mappings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/linkedinelevate-provisioning-tutorial/linkedin_elevate4.png)
+17. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+18. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 19. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
 ## Step 3: Monitor your deployment
 
 Once you configure provisioning, use the following resources to monitor your deployment:
 
-1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs) to determine which users are provisioned successfully or unsuccessfully
-2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user) to see the status of the provisioning cycle and how close it's to completion
-3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status) article.
+1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs.md) to determine which users are provisioned successfully or unsuccessfully
+2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md) to see the status of the provisioning cycle and how close it's to completion
+3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status.md) article.

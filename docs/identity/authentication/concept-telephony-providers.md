@@ -42,13 +42,13 @@ CYOT combines providers evaluated by Microsoft for geographic coverage and fraud
 
 Microsoft Entra continues to manage the authentication experience, including one-time passcode (OTP) generation and validation. Your organization selects and configures a provider based on its coverage, pricing, and other requirements, while the provider delivers SMS messages and voice calls.
 
-To get started, [set up the integration in the admin center (CYOT)](choose-your-own-telephony-set-up).
+To get started, [set up the integration in the admin center (CYOT)](choose-your-own-telephony-set-up.md).
 
-**When to use BYOT:** Consider Bring Your Own Telephony Provider (BYOT) when an existing provider agreement or a specific requirement cannot be accommodated through the supported CYOT offerings. See [Set up SMS and voice with your own telephony provider by using APIs (BYOT)](bring-your-own-telephony-set-up).
+**When to use BYOT:** Consider Bring Your Own Telephony Provider (BYOT) when an existing provider agreement or a specific requirement cannot be accommodated through the supported CYOT offerings. See [Set up SMS and voice with your own telephony provider by using APIs (BYOT)](bring-your-own-telephony-set-up.md).
 
 Important
 
-Microsoft recommends phishing-resistant authentication methods, such as [passkeys](concept-authentication-passkeys-fido2), instead of SMS or voice. Use a telephony provider only for user populations that have a business, regulatory, or technical requirement for telephony-based authentication.
+Microsoft recommends phishing-resistant authentication methods, such as [passkeys](concept-authentication-passkeys-fido2.md), instead of SMS or voice. Use a telephony provider only for user populations that have a business, regulatory, or technical requirement for telephony-based authentication.
 
 ## How CYOT and BYOT work
 
@@ -62,7 +62,7 @@ When SMS or voice authentication is required:
 
 The Azure Function deployed in your subscription connects Microsoft Entra with your telephony provider.
 
-[![Simplified CYOT architecture diagram showing Microsoft Entra connected to a telephony provider through an Azure Function in your Azure subscription.](media/concept-phone-providers/telephony-provider-integration-diagram.jpeg)](media/concept-phone-providers/telephony-provider-integration-diagram.jpeg#lightbox)
+[![Simplified CYOT architecture diagram showing Microsoft Entra connected to a telephony provider through an Azure Function in your Azure subscription.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-phone-providers/telephony-provider-integration-diagram.jpeg)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-phone-providers/telephony-provider-integration-diagram.jpeg#lightbox)
 
 ## Available telephony providers
 
@@ -78,7 +78,7 @@ Note
 
 CYOT provider availability, coverage, pricing, and commercial terms can vary. Review the provider's [Microsoft Security Store](https://securitystore.microsoft.com/) listing for the latest information before purchasing. Marketplace purchase availability is separate from telephony coverage.
 
-For BYOT, obtain your provider's ready-to-deploy integration package and setup instructions, and confirm channel support, coverage, and commercial terms directly with the provider. See [Set up SMS and voice with your own telephony provider by using APIs (BYOT)](bring-your-own-telephony-set-up).
+For BYOT, obtain your provider's ready-to-deploy integration package and setup instructions, and confirm channel support, coverage, and commercial terms directly with the provider. See [Set up SMS and voice with your own telephony provider by using APIs (BYOT)](bring-your-own-telephony-set-up.md).
 
 ## Understand your responsibilities
 
@@ -100,13 +100,13 @@ At a high level, setting up CYOT involves:
 4. **Evaluate.** Validate the integration while Microsoft continues to deliver messages, so users aren't affected.
 5. **Roll out.** Move traffic to your provider gradually, validating at each stage.
 
-For detailed instructions, see [Set up SMS and voice with your own telephony provider in the Microsoft Entra admin center](choose-your-own-telephony-set-up).
+For detailed instructions, see [Set up SMS and voice with your own telephony provider in the Microsoft Entra admin center](choose-your-own-telephony-set-up.md).
 
 ## Get started with BYOT
 
 Obtain your provider's ready-to-deploy integration package and set up your account directly with the provider. Deploy the integration in your Azure subscription, complete provider authorization, and configure the authentication method policy through APIs. Evaluate the integration before gradually moving traffic to your provider. Preserve existing production SMS and voice targets throughout evaluation and rollout.
 
-For detailed instructions, see [Set up SMS and voice with your own telephony provider by using APIs (BYOT)](bring-your-own-telephony-set-up).
+For detailed instructions, see [Set up SMS and voice with your own telephony provider by using APIs (BYOT)](bring-your-own-telephony-set-up.md).
 
 ## Plan your deployment
 
@@ -116,7 +116,7 @@ Before moving production authentication traffic to CYOT or BYOT, consider fraud 
 
 Work with your telephony provider to configure the fraud protection, destination, usage, and spending controls appropriate for your organization's traffic and risk requirements.
 
-See [Prevent telephony fraud when using your own telephony provider](choose-your-own-telephony-fraud-protection).
+See [Prevent telephony fraud when using your own telephony provider](choose-your-own-telephony-fraud-protection.md).
 
 ### Plan for resiliency
 
@@ -124,7 +124,7 @@ Plan the availability and recovery of the Azure resources and telephony provider
 
 Organizations with additional availability requirements can implement cross-region resiliency and, where appropriate, configure provider redundancy.
 
-See [Plan for resiliency when using your own telephony provider](choose-your-own-telephony-reliability).
+See [Plan for resiliency when using your own telephony provider](choose-your-own-telephony-reliability.md).
 
 ### Understand costs
 
@@ -137,10 +137,10 @@ Review both before moving production authentication traffic to CYOT or BYOT.
 
 For CYOT, provider charges follow the offer you purchase through Microsoft Security Store. For BYOT, charges follow the terms you agree directly with your provider.
 
-See [Estimate telephony-provider and Azure hosting costs](telephony-providers-faq#how-much-does-choose-your-own-telephony-provider-cost).
+See [Estimate telephony-provider and Azure hosting costs](telephony-providers-faq.md#how-much-does-choose-your-own-telephony-provider-cost).
 
 ## Troubleshoot CYOT
 
 To diagnose SMS or voice issues, identify whether the issue is in Microsoft Entra authentication and configuration, your CYOT or BYOT integration, or telephony provider delivery.
 
-See [Troubleshoot SMS and voice with your own telephony provider](choose-your-own-telephony-troubleshoot#monitor-and-troubleshoot-your-own-telephony-provider) for diagnostic guidance and information about where to get support.
+See [Troubleshoot SMS and voice with your own telephony provider](choose-your-own-telephony-troubleshoot.md#monitor-and-troubleshoot-your-own-telephony-provider) for diagnostic guidance and information about where to get support.

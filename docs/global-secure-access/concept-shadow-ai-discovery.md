@@ -68,7 +68,7 @@ With shadow AI discovery, you can:
 
 Shadow AI discovery insights are surfaced in the Application Usage Analytics of Global Secure Access.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Log Reader](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-log-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Log Reader](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-log-reader).
 2. Browse to **Global Secure Access** &gt; **Applications** &gt; **Insights and Analytics**.
 3. Use the **Generative AI apps and tools** filter or toggle to highlight detected AI applications and view details like usage statistics and risk scores.
 
@@ -85,4 +85,4 @@ The Global Secure Access dashboard also features widgets that summarize shadow A
 
 ## Shadow AI discovery vs. Generative AI Insights
 
-Shadow AI discovery and [Generative AI Insights](concept-generative-ai-insights) are complementary. Shadow AI discovery uses the Microsoft Defender for Cloud Apps cloud app catalog to identify which Generative AI SaaS applications users access. Generative AI Insights uses TLS inspection and deep packet inspection to log the actual prompt content and Model Context Protocol (MCP) operations sent to those services. Use both together for layered visibility — Shadow AI discovery for application-level inventory and risk scoring, and Generative AI Insights for event-level prompt and MCP payloads.
+Shadow AI discovery and [Generative AI Insights](concept-generative-ai-insights.md) are complementary. Shadow AI discovery uses the Microsoft Defender for Cloud Apps cloud app catalog to identify which Generative AI SaaS applications users access. Generative AI Insights uses TLS inspection and deep packet inspection to log the actual prompt content and Model Context Protocol (MCP) operations sent to those services. Use both together for layered visibility — Shadow AI discovery for application-level inventory and risk scoring, and Generative AI Insights for event-level prompt and MCP payloads.

@@ -40,11 +40,11 @@ Privileged Identity Management (PIM) in Microsoft Entra ID enables you to limit 
 
 ### Overview
 
-- [What is Microsoft Entra Privileged Identity Management?](pim-configure)
+- [What is Microsoft Entra Privileged Identity Management?](pim-configure.md)
 
 ### Concept
 
-- [License requirements](../licensing-fundamentals)
+- [License requirements](../licensing-fundamentals.md)
 
 ### video
 
@@ -54,38 +54,38 @@ Privileged Identity Management (PIM) in Microsoft Entra ID enables you to limit 
 
 ### How-To Guide
 
-- [Deploy Privileged Identity Management](pim-deployment-plan)
-- [Start using Privileged Identity Management](pim-getting-started)
+- [Deploy Privileged Identity Management](pim-deployment-plan.md)
+- [Start using Privileged Identity Management](pim-getting-started.md)
 
 ## Activate my roles (eligible and active role users)
 
 ### How-To Guide
 
-- [Activate my Microsoft Entra roles](pim-how-to-activate-role)
-- [Activate my Azure resource roles](pim-resource-roles-activate-your-roles)
-- [Connect to an Azure Virtual Machine from the My Access portal](pim-connect-virtual-machine-my-access)
-- [My Access portal (preview)](../my-access-portal-overview#activate-eligible-role-assignments)
+- [Activate my Microsoft Entra roles](pim-how-to-activate-role.md)
+- [Activate my Azure resource roles](pim-resource-roles-activate-your-roles.md)
+- [Connect to an Azure Virtual Machine from the My Access portal](pim-connect-virtual-machine-my-access.md)
+- [My Access portal (preview)](../my-access-portal-overview.md#activate-eligible-role-assignments)
 
 ## Assign roles
 
 ### How-To Guide
 
-- [Assign Microsoft Entra roles](pim-how-to-add-role-to-user)
-- [Assign Azure resource roles](pim-resource-roles-assign-roles)
-- [Assign eligibility for groups](groups-assign-member-owner)
-- [Assign app roles (preview)](app-roles-assign)
+- [Assign Microsoft Entra roles](pim-how-to-add-role-to-user.md)
+- [Assign Azure resource roles](pim-resource-roles-assign-roles.md)
+- [Assign eligibility for groups](groups-assign-member-owner.md)
+- [Assign app roles (preview)](app-roles-assign.md)
 
 ## Approve requests
 
 ### How-To Guide
 
-- [Approve requests for Microsoft Entra roles](pim-approval-workflow)
-- [Approve requests for Azure resource roles](pim-resource-roles-approval-workflow)
+- [Approve requests for Microsoft Entra roles](pim-approval-workflow.md)
+- [Approve requests for Azure resource roles](pim-resource-roles-approval-workflow.md)
 
 ## Configure role settings
 
 ### How-To Guide
 
-- [Configure Microsoft Entra role settings](pim-how-to-change-default-settings)
-- [Configure Azure resource role settings](pim-resource-roles-configure-role-settings)
-- [Configure PIM for Groups settings](groups-role-settings)
+- [Configure Microsoft Entra role settings](pim-how-to-change-default-settings.md)
+- [Configure Azure resource role settings](pim-resource-roles-configure-role-settings.md)
+- [Configure PIM for Groups settings](groups-role-settings.md)

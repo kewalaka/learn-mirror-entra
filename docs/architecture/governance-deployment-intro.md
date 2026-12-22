@@ -33,9 +33,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Introduction to Microsoft Entra ID Governance deployment guide - Microsoft Entra
 
-[Microsoft Entra ID Governance](../id-governance/identity-governance-overview) is an identity governance solution to improve productivity, strengthen security, and meet compliance and regulatory requirements. It can be used to ensure the right people have the right access to the right resources, enabling identity and access process automation, delegation to business groups, with increased visibility. With Microsoft Entra ID Governance and related Microsoft Security features, organizations can mitigate identity and access risk, protect, monitor, and audit access to their assets. Learn more about Microsoft Entra ID Governance [use cases](../id-governance/scenarios/identity-governance-use-cases) and [documentation](../id-governance/identity-governance-overview).
+[Microsoft Entra ID Governance](../id-governance/identity-governance-overview.md) is an identity governance solution to improve productivity, strengthen security, and meet compliance and regulatory requirements. It can be used to ensure the right people have the right access to the right resources, enabling identity and access process automation, delegation to business groups, with increased visibility. With Microsoft Entra ID Governance and related Microsoft Security features, organizations can mitigate identity and access risk, protect, monitor, and audit access to their assets. Learn more about Microsoft Entra ID Governance [use cases](../id-governance/scenarios/identity-governance-use-cases.md) and [documentation](../id-governance/identity-governance-overview.md).
 
-This version of the guide is focused on identity governance use cases for employees and business guests. For more information on governance of AI agent identity and access, see [Governing Agent Identities](../id-governance/agent-id-governance-overview).
+This version of the guide is focused on identity governance use cases for employees and business guests. For more information on governance of AI agent identity and access, see [Governing Agent Identities](../id-governance/agent-id-governance-overview.md).
 
 ## Deployment approach
 
@@ -44,10 +44,10 @@ To ensure a comprehensive approach to identity governance, there are phases alig
 In alignment with the approach, the guide has this introduction and four scenarios. Use the links to see each scenario.
 
 - Introduction
-- [Scenario 1: Employee lifecycle automation](governance-deployment-employee-lifecycle)
-- [Scenario 2: Assign employee access to resources](governance-deployment-employee-access)
-- [Scenario 3: Govern guest and partner access](governance-deployment-guest-access)
-- [Scenario 4: Govern privileged identities and their access](governance-deployment-privileged-identities)
+- [Scenario 1: Employee lifecycle automation](governance-deployment-employee-lifecycle.md)
+- [Scenario 2: Assign employee access to resources](governance-deployment-employee-access.md)
+- [Scenario 3: Govern guest and partner access](governance-deployment-guest-access.md)
+- [Scenario 4: Govern privileged identities and their access](governance-deployment-privileged-identities.md)
 
 While most services are in General Availability (GA), some features or services might be in Public Preview, or other states before GA. GA indicates a product or service is publicly available to all customers and backed by service-level agreement (SLA) guarantees. See the following section for licensing information.
 
@@ -61,9 +61,9 @@ Microsoft Entra ID Governance is a feature in Microsoft Entra ID. To enable the 
     - In the tenant, ensure there’s a license for each governed user (nonguest). Include the users that request access to apps, approve access, or review app access.
 - To govern guest access to the application, link the Microsoft Entra tenant to a subscription for monthly active user (MAU) billing
 
-For more information, see [Microsoft Entra ID Governance licensing fundamentals](../id-governance/licensing-fundamentals).
+For more information, see [Microsoft Entra ID Governance licensing fundamentals](../id-governance/licensing-fundamentals.md).
 
-Learn about [prerequisites before you configure Microsoft Entra ID and Microsoft Entra ID Governance](../id-governance/identity-governance-applications-prepare).
+Learn about [prerequisites before you configure Microsoft Entra ID and Microsoft Entra ID Governance](../id-governance/identity-governance-applications-prepare.md).
 
 ### Participation model
 
@@ -106,7 +106,7 @@ A project is a success when you achieve the expected outcomes within budget and 
 - Dates that affect delivery
 - Dependencies
 
-Learn more about [Microsoft Entra ID Governance](../id-governance/identity-governance-overview).
+Learn more about [Microsoft Entra ID Governance](../id-governance/identity-governance-overview.md).
 
 In your project schedule:
 
@@ -137,7 +137,7 @@ Assessment and discovery establish an understanding of the current state of iden
 - **Understand the solution** - Study and understand Microsoft Entra ID Governance architecture
 - **Maintain stakeholder alignment** - Identify and align with stakeholders across teams. Ensure agreement on objectives and timelines.
 
-For more information about assessment and discovery, see [best practices for securely deploying Microsoft Entra ID Governance](../id-governance/best-practices-secure-id-governance)
+For more information about assessment and discovery, see [best practices for securely deploying Microsoft Entra ID Governance](../id-governance/best-practices-secure-id-governance.md)
 
 ### Data collection
 
@@ -146,8 +146,8 @@ Collect current identity governance configuration data to establish an accurate 
 - **User provisioning workflows** - Provisioning rules, connectors, business processes, or use cases
 - **Joiner, Mover, Leaver** - Onboarding for joiners, processes for movers, and leaver offboarding
 - **Entitlements and roles** - Current resources, entitlements, roles, their structure, and assignments
-- **[Access reviews](../id-governance/access-reviews-overview)** - Plan access review scenarios for users, groups, and levels for apps, access packages, or groups
-- **[Privileged Identity Management (PIM)](../id-governance/privileged-identity-management/pim-configure)** - Replicate activation rules, approval workflows, and role eligibility
+- **[Access reviews](../id-governance/access-reviews-overview.md)** - Plan access review scenarios for users, groups, and levels for apps, access packages, or groups
+- **[Privileged Identity Management (PIM)](../id-governance/privileged-identity-management/pim-configure.md)** - Replicate activation rules, approval workflows, and role eligibility
 - **Critical apps and integrations**- Apps and systems integrated with the current solution
     - Document migration priorities, based on organizational needs and risks
 
@@ -169,9 +169,9 @@ Confirm the user provisioning target and a need for writeback to the HR cloud ap
 
 You can use on-premises Active Directory Domain Services (AD DS) connectors and Microsoft Entra ID connectors. Topologies depend on mapping and requirements.
 
-Learn more about the [Microsoft Entra Connect provisioning agent](../identity/hybrid/cloud-sync/what-is-provisioning-agent).
+Learn more about the [Microsoft Entra Connect provisioning agent](../identity/hybrid/cloud-sync/what-is-provisioning-agent.md).
 
-You can [plan cloud HR application to Microsoft Entra user provisioning](../identity/app-provisioning/plan-cloud-hr-provision).
+You can [plan cloud HR application to Microsoft Entra user provisioning](../identity/app-provisioning/plan-cloud-hr-provision.md).
 
 ## Define provisioning
 
@@ -179,7 +179,7 @@ Active Directory topology, if applicable:
 
 - **Evaluate the directory structure** - Understand the organizational units, forests, and domains in your Active Directory environment
 - **Plan for synchronization** - Synchronize specific organizational units, or the directory. Consider scalability, redundancy, and replication latency.
-- **Review hybrid scenarios and ensure Microsoft Entra Connect is optimized** - For forests with separate trusts, evaluate use of [Microsoft Entra Cloud Sync](../identity/hybrid/cloud-sync/reference-cloud-sync-faq)
+- **Review hybrid scenarios and ensure Microsoft Entra Connect is optimized** - For forests with separate trusts, evaluate use of [Microsoft Entra Cloud Sync](../identity/hybrid/cloud-sync/reference-cloud-sync-faq.md)
 
 ### Pre-provisioning tasks
 
@@ -197,7 +197,7 @@ For provisioning, define the **scope of source objects**. To enhance performance
 
 Plan for **attribute calculation**. Handle long strings, special characters, or choose a unique username. Do calculations with expressions.
 
-For more information, see [writing expressions for attribute mappings in Microsoft Entra app provisioning](../identity/app-provisioning/functions-for-customizing-application-data)
+For more information, see [writing expressions for attribute mappings in Microsoft Entra app provisioning](../identity/app-provisioning/functions-for-customizing-application-data.md)
 
 ### Configure provisioning
 
@@ -205,11 +205,11 @@ You can use guidance on cloud HR system integration, such as Workday, SuccessFac
 
 | HR source | Integration guidance |
 | --- | --- |
-| Workday | [Microsoft Entra ID and Workday integration](../identity/app-provisioning/workday-integration-reference) |
-| SAP SuccessFactors | [Microsoft Entra ID and SAP SuccessFactors integration](../identity/app-provisioning/sap-successfactors-integration-reference) |
-| Oracle HCM | [Microsoft Entra ID integration with Oracle HCM](../identity/saas-apps/oracle-hcm-provisioning-tutorial) |
+| Workday | [Microsoft Entra ID and Workday integration](../identity/app-provisioning/workday-integration-reference.md) |
+| SAP SuccessFactors | [Microsoft Entra ID and SAP SuccessFactors integration](../identity/app-provisioning/sap-successfactors-integration-reference.md) |
+| Oracle HCM | [Microsoft Entra ID integration with Oracle HCM](../identity/saas-apps/oracle-hcm-provisioning-tutorial.md) |
 | Rippling | [Sync identities from Rippling to Microsoft Entra ID](https://techcommunity.microsoft.com/blog/identity/sync-identities-from-rippling-to-microsoft-entra-id/4279690) |
-| Other API-driven sources | [API-driven inbound provisioning concepts](../identity/app-provisioning/inbound-provisioning-api-concepts) |
+| Other API-driven sources | [API-driven inbound provisioning concepts](../identity/app-provisioning/inbound-provisioning-api-concepts.md) |
 
 ### API-driven provisioning
 
@@ -219,7 +219,7 @@ When planning for API-driven inbound provisioning, consider your use cases and a
 
 The **/bulkUpload** API endpoint expands the number of ways that you can manage users in Microsoft Entra ID. Determine if the **/bulkUpload** API endpoint is right for your integration scenario.
 
-Discover more about the [API-driven inbound learning path](../identity/app-provisioning/inbound-provisioning-api-concepts).
+Discover more about the [API-driven inbound learning path](../identity/app-provisioning/inbound-provisioning-api-concepts.md).
 
 ## Joiner, Mover, Leaver workflows
 
@@ -236,7 +236,7 @@ Microsoft Entra ID lifecycle workflows, entitlement management, and access revie
 
 Some workflows trigger on a time value like **employeeHireDate** and **employeeLeaveDateTime**.
 
-You can [synchronize attributes for lifecycle workflows](../id-governance/how-to-lifecycle-workflow-sync-attributes).
+You can [synchronize attributes for lifecycle workflows](../id-governance/how-to-lifecycle-workflow-sync-attributes.md).
 
 The following list shows pre-defined lifecycle workflow tasks. You can enable others.
 
@@ -246,7 +246,7 @@ The following list shows pre-defined lifecycle workflow tasks. You can enable ot
 - Create the workflow
 - Conduct a pilot, run, and test
 
-Learn how to [plan a lifecycle workflow deployment](../id-governance/lifecycle-workflows-deployment).
+Learn how to [plan a lifecycle workflow deployment](../id-governance/lifecycle-workflows-deployment.md).
 
 ### Provision and onboard apps
 
@@ -254,9 +254,9 @@ Determination of other target systems requires user provisioning, for instance I
 
 | Target system | Approach | Guidance |
 | --- | --- | --- |
-| ITSM | - Automated app user provisioning  - Lifecycle workflows custom extensions: APIs, private/on-premises systems | - [Automated app user provisioning](../identity/app-provisioning/user-provisioning) - [Workflow extensibility](../id-governance/lifecycle-workflow-extensibility) |
-| Private/on-premises apps | - Extensible Connectivity Management Agent (ECMA) host  - Lifecycle workflows custom extensions | - Microsoft Entra on-premises app provisioning architecture - [Workflow extensibility](../id-governance/lifecycle-workflow-extensibility) |
-| Software-as-a-Service (SaaS) apps integrated with Microsoft Entra ID | Automated app user provisioning | [Automated app user provisioning](../identity/app-provisioning/user-provisioning) |
+| ITSM | - Automated app user provisioning  - Lifecycle workflows custom extensions: APIs, private/on-premises systems | - [Automated app user provisioning](../identity/app-provisioning/user-provisioning.md) - [Workflow extensibility](../id-governance/lifecycle-workflow-extensibility.md) |
+| Private/on-premises apps | - Extensible Connectivity Management Agent (ECMA) host  - Lifecycle workflows custom extensions | - Microsoft Entra on-premises app provisioning architecture - [Workflow extensibility](../id-governance/lifecycle-workflow-extensibility.md) |
+| Software-as-a-Service (SaaS) apps integrated with Microsoft Entra ID | Automated app user provisioning | [Automated app user provisioning](../identity/app-provisioning/user-provisioning.md) |
 
 ### Common tasks
 
@@ -266,9 +266,9 @@ Review the common tasks to automate for user onboarding, such as notification em
 
 Define a process for credential provisioning and distribution. Use lifecycle workflows to generate a temporary access pass (TAP) at a trigger time, aligned with security policies.
 
-For example, on an employee hire date, generate a TAP and send it to the user manager. The manager shares the TAP, and the new-hire can set up passwordless authentication methods, such as FIDO2 and passwordless phone sign-in. You can use [Microsoft Authenticator](../identity/authentication/concept-authentication-authenticator-app) to enable sign-in without a password.
+For example, on an employee hire date, generate a TAP and send it to the user manager. The manager shares the TAP, and the new-hire can set up passwordless authentication methods, such as FIDO2 and passwordless phone sign-in. You can use [Microsoft Authenticator](../identity/authentication/concept-authentication-authenticator-app.md) to enable sign-in without a password.
 
-TAP users navigate setup on Windows 10 and 11 for device join and to configure Windows Hello for Business. Use of [TAP](../identity/authentication/howto-authentication-temporary-access-pass) to set up [Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/) varies based on device joined state.
+TAP users navigate setup on Windows 10 and 11 for device join and to configure Windows Hello for Business. Use of [TAP](../identity/authentication/howto-authentication-temporary-access-pass.md) to set up [Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/) varies based on device joined state.
 
 Also, you can create a custom task extension to deliver the initial credentials. Common built-in onboarding tasks:
 
@@ -296,20 +296,20 @@ Offboarding and ending access are important security tasks you can automate. Use
 - Delete user accounts
 - End access package assignments
 
-Learn more about [lifecycle workflows tasks and definitions](../id-governance/lifecycle-workflow-tasks).
+Learn more about [lifecycle workflows tasks and definitions](../id-governance/lifecycle-workflow-tasks.md).
 
 ### Ongoing operations
 
 The following list has links to documentation about common operational tasks including maintenance, troubleshooting, and reporting:
 
-- [Run a workflow on demand](../id-governance/on-demand-workflow)
-- [Customize emails from workflow tasks](../id-governance/customize-workflow-email)
-- [Download workflow history reports](../id-governance/download-workflow-history)
-- [Check lifecycle workflow status](../id-governance/check-status-workflow)
-- [Customize workflow schedules](../id-governance/customize-workflow-schedule)
-- [Manage users synchronized from Active Directory Domain Services (AD DS) with lifecycle workflows](../id-governance/manage-workflow-on-premises)
-- [Check workflow execution with Workflow Insights](../id-governance/manage-workflow-insights)
-- [Use custom security attributes to scope workflows](../id-governance/manage-workflow-custom-security-attribute)
+- [Run a workflow on demand](../id-governance/on-demand-workflow.md)
+- [Customize emails from workflow tasks](../id-governance/customize-workflow-email.md)
+- [Download workflow history reports](../id-governance/download-workflow-history.md)
+- [Check lifecycle workflow status](../id-governance/check-status-workflow.md)
+- [Customize workflow schedules](../id-governance/customize-workflow-schedule.md)
+- [Manage users synchronized from Active Directory Domain Services (AD DS) with lifecycle workflows](../id-governance/manage-workflow-on-premises.md)
+- [Check workflow execution with Workflow Insights](../id-governance/manage-workflow-insights.md)
+- [Use custom security attributes to scope workflows](../id-governance/manage-workflow-custom-security-attribute.md)
 
 ## Best practices and recommendations
 
@@ -318,14 +318,14 @@ A best practice is a tested method or technique that helps deliver higher qualit
 - Follow security protocols and guidelines when you assign resource access
 - Enable Group Provisioning to AD to control access to on-premises AD group applications and resources
 
-    - [Govern on-premises Active Directory (Kerberos) application access with groups from the cloud](../identity/hybrid/cloud-sync/govern-on-premises-groups)
+    - [Govern on-premises Active Directory (Kerberos) application access with groups from the cloud](../identity/hybrid/cloud-sync/govern-on-premises-groups.md)
 - Use autoassignment policies to streamline assignments and their removal
 
-    - Ensure alignment with Microsoft Entra entitlement management rules and governance [service limits](../id-governance/governance-service-limits)
+    - Ensure alignment with Microsoft Entra entitlement management rules and governance [service limits](../id-governance/governance-service-limits.md)
 - To manage permissions, request user access package assignment. For approval processes, select **Enforce policy approval** for administrator direct assignments.
 - To reflect user role changes, evaluate and update access packages
 
-    - See [Create an access review of an access package in entitlement management](../id-governance/entitlement-management-access-reviews-create)
+    - See [Create an access review of an access package in entitlement management](../id-governance/entitlement-management-access-reviews-create.md)
 - Automate common tasks for lifecycle workflows: send notification emails, add users to teams.
 
     - Built-in tasks enhance user onboarding efficiency and accuracy, resource assignment, and authorization processes

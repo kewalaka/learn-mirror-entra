@@ -53,7 +53,7 @@ Or
 2. Switch to the **Troubleshooting** view.
 3. Under **Advanced diagnostics tool**, select **Run tool**.
 
-![Screenshot of the Troubleshooting view of the Global Secure Access client interface with the Run tool button highlighted.](media/troubleshoot-global-secure-access-client-advanced-diagnostics/client-interface-troubleshooting-run-tool.png)
+![Screenshot of the Troubleshooting view of the Global Secure Access client interface with the Run tool button highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-advanced-diagnostics/client-interface-troubleshooting-run-tool.png)
 
 ## Overview tab
 
@@ -66,11 +66,11 @@ The advanced diagnostics **Overview** tab shows general configuration details fo
 - **Forwarding Profile last checked**: The time the client last checked for an updated forwarding profile.
 - **Client version**: The version of the Global Secure Access client that is currently installed on the device.
 
-![Screenshot of the Global Secure Access Client - Advanced diagnostics dialog box on the Overview tab.](media/troubleshoot-global-secure-access-client-advanced-diagnostics/global-secure-access-client-advanced-diagnostics-overview-tab.png)
+![Screenshot of the Global Secure Access Client - Advanced diagnostics dialog box on the Overview tab.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-advanced-diagnostics/global-secure-access-client-advanced-diagnostics-overview-tab.png)
 
 ## Health check tab
 
-The **Health check** tab runs common tests to verify that the client and its components are functioning correctly. For more information, see [Troubleshoot the Global Secure Access client: Health check tab](troubleshoot-global-secure-access-client-diagnostics-health-check).
+The **Health check** tab runs common tests to verify that the client and its components are functioning correctly. For more information, see [Troubleshoot the Global Secure Access client: Health check tab](troubleshoot-global-secure-access-client-diagnostics-health-check.md).
 
 ## Forwarding profile tab
 
@@ -83,7 +83,7 @@ The **Forwarding profile** tab shows the list of active rules set for the forwar
 - **Add filter**: Select to set filters to see only a subset of the rules according to a specific set of filter properties.
 - **Columns**: Select to pick which columns to display in the table.
 
-![Screenshot of the Global Secure Access Client - Advanced diagnostics dialog box on the Forwarding profile tab.](media/troubleshoot-global-secure-access-client-advanced-diagnostics/global-secure-access-client-advanced-diagnostics-forwarding-profile-tab.png)
+![Screenshot of the Global Secure Access Client - Advanced diagnostics dialog box on the Forwarding profile tab.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-advanced-diagnostics/global-secure-access-client-advanced-diagnostics-forwarding-profile-tab.png)
 
 The rules section lists rules grouped by workload (**M365 rules**, **Private access rules**, **Internet access rules**). This list only includes rules for the workloads activated in your tenant.
 
@@ -161,7 +161,7 @@ The advanced log collection tab lets you collect verbose logs of the client, ope
 - **Start recording**: Select to begin recording the verbose logs. Reproduce the issue while recording. If the issue doesn't occur, collect logs until it reappears. Log collection includes several hours of Global Secure Access activity.
 - **Stop recording**: After reproducing the issue, select this button to stop the recording and save the collected logs to a ZIP file. Share the ZIP file with support for troubleshooting assistance.
 
-![Screenshot showing the Global Secure Access Client - Advanced diagnostics dialog box on the Advanced log collection tab.](media/troubleshoot-global-secure-access-client-advanced-diagnostics/global-secure-access-client-advanced-advanced-log-collection-tab.png)
+![Screenshot showing the Global Secure Access Client - Advanced diagnostics dialog box on the Advanced log collection tab.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-global-secure-access-client-advanced-diagnostics/global-secure-access-client-advanced-advanced-log-collection-tab.png)
 
 When advanced log collection stops, the folder containing the log files opens. By default, the folder is *C:\Program Files\Global Secure Access Client\Logs*. The folder contains a zip file and two event trace log (ETL) files. If needed, you can remove the zip files after resolving the issues. It's best to leave the ETL files because they're circular logs, and removing them might create issues with future log collection.
 

@@ -34,23 +34,23 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Developer guidance for Microsoft Entra Conditional Access - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 The Conditional Access feature in Microsoft Entra ID offers one of several ways that you can use to secure your app and protect a service. Conditional Access enables developers and enterprise customers to protect services in a multitude of ways including:
 
-- [Multifactor authentication](../identity/authentication/concept-mfa-howitworks)
+- [Multifactor authentication](../identity/authentication/concept-mfa-howitworks.md)
 - Allowing only Intune enrolled devices to access specific services
 - Restricting user locations and IP ranges
 
-For more information on the full capabilities of Conditional Access, see the article [What is Conditional Access](../identity/conditional-access/overview).
+For more information on the full capabilities of Conditional Access, see the article [What is Conditional Access](../identity/conditional-access/overview.md).
 
 For developers building apps for Microsoft Entra ID, this article shows how you can use Conditional Access and you'll also learn about the impact of accessing resources that you don't have control over that may have Conditional Access policies applied. The article also explores the implications of Conditional Access in the on-behalf-of flow, web apps, accessing Microsoft Graph, and calling APIs.
 
-Knowledge of [single](quickstart-register-app) and [multitenant](howto-convert-app-to-be-multi-tenant) apps and [common authentication patterns](authentication-vs-authorization) is assumed.
+Knowledge of [single](quickstart-register-app.md) and [multitenant](howto-convert-app-to-be-multi-tenant.md) apps and [common authentication patterns](authentication-vs-authorization.md) is assumed.
 
 Note
 
-Using this feature requires a Microsoft Entra ID P1 license. To find the right license for your requirements, see [Comparing generally available features of the Free, Basic, and Premium editions](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing). Customers with [Microsoft 365 Business licenses](/en-us/office365/servicedescriptions/office-365-service-descriptions-technet-library) also have access to Conditional Access features.
+Using this feature requires a Microsoft Entra ID P1 license. To find the right license for your requirements, see [Comparing generally available features of the Free, Basic, and Premium editions](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing). Customers with [Microsoft 365 Business licenses](https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-service-descriptions-technet-library) also have access to Conditional Access features.
 
 ## How does Conditional Access impact an app?
 
@@ -65,7 +65,7 @@ Specifically, the following scenarios require code to handle Conditional Access 
 - Single-page apps using MSAL.js
 - Web Apps calling a resource
 
-Conditional Access policies can be applied to the app, but also can be applied to a web API your app accesses. To learn more about how to configure a Conditional Access policy, see [Quickstart: Require MFA for specific apps with Microsoft Entra Conditional Access](../identity/authentication/tutorial-enable-azure-mfa).
+Conditional Access policies can be applied to the app, but also can be applied to a web API your app accesses. To learn more about how to configure a Conditional Access policy, see [Quickstart: Require MFA for specific apps with Microsoft Entra Conditional Access](../identity/authentication/tutorial-enable-azure-mfa.md).
 
 Depending on the scenario, an enterprise customer can apply and remove Conditional Access policies at any time. For your app to continue functioning when a new policy is applied, implement challenge handling. The following examples illustrate challenge handling.
 
@@ -106,7 +106,7 @@ Developers can take this challenge and append it onto a new request to Microsoft
 
 ### Prerequisites
 
-Microsoft Entra Conditional Access is a feature included in [Microsoft Entra ID P1 or P2](../fundamentals/licensing). Customers with [Microsoft 365 Business licenses](/en-us/office365/servicedescriptions/office-365-service-descriptions-technet-library) also have access to Conditional Access features.
+Microsoft Entra Conditional Access is a feature included in [Microsoft Entra ID P1 or P2](../fundamentals/licensing.md). Customers with [Microsoft 365 Business licenses](https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-service-descriptions-technet-library) also have access to Conditional Access features.
 
 ### Considerations for specific scenarios
 
@@ -122,7 +122,7 @@ The following sections discuss common scenarios that are more complex. The core 
 
 In this scenario, we walk through the case in which a native app calls a web service/API. In turn, this service does the "on-behalf-of" flow to call a downstream service. In our case, we've applied our Conditional Access policy to the downstream service (Web API 2) and are using a native app rather than a server/daemon app.
 
-![App performing the on-behalf-of flow diagram](media/v2-conditional-access-dev-guide/app-performing-on-behalf-of-scenario.png)
+![App performing the on-behalf-of flow diagram](https://learn.microsoft.com/en-us/entra/identity-platform/media/v2-conditional-access-dev-guide/app-performing-on-behalf-of-scenario.png)
 
 The initial token request for Web API 1 does not prompt the end user for multifactor authentication as Web API 1 may not always hit the downstream API. Once Web API 1 tries to request a token on-behalf-of the user for Web API 2, the request fails since the user has not signed in with multifactor authentication.
 
@@ -149,7 +149,7 @@ In this scenario, we walk through the case in which a web app accesses two servi
 
 Let's assume we have web service A and B and web service B has our Conditional Access policy applied. While the initial interactive auth request requires consent for both services, the Conditional Access policy is not required in all cases. If the app requests a token for web service B, then the policy is invoked and subsequent requests for web service A also succeeds as follows.
 
-![App accessing multiple-services flow diagram](media/v2-conditional-access-dev-guide/app-accessing-multiple-services-scenario.png)
+![App accessing multiple-services flow diagram](https://learn.microsoft.com/en-us/entra/identity-platform/media/v2-conditional-access-dev-guide/app-accessing-multiple-services-scenario.png)
 
 Alternatively, if the app initially requests a token for web service A, the end user does not invoke the Conditional Access policy. This allows the app developer to control the end-user experience and not force the Conditional Access policy to be invoked in all cases. The tricky case is if the app later requests a token for web service B. At this point, the end user needs to comply with the Conditional Access policy. When the app tries to `acquireToken`, it may generate the following error (illustrated in the following diagram):
 
@@ -160,7 +160,7 @@ error_description=AADSTS50076: Due to a configuration change made by your admini
 claims={"access_token":{"polids":{"essential":true,"Values":["<GUID>"]}}}
 ```
 
-![App accessing multiple services requesting a new token](media/v2-conditional-access-dev-guide/app-accessing-multiple-services-new-token.png)
+![App accessing multiple services requesting a new token](https://learn.microsoft.com/en-us/entra/identity-platform/media/v2-conditional-access-dev-guide/app-accessing-multiple-services-new-token.png)
 
 If the app is using the MSAL library, a failure to acquire the token is always retried interactively. When this interactive request occurs, the end user has the opportunity to comply with the Conditional Access. This is true unless the request is a `AcquireTokenSilentAsync` or `PromptBehavior.Never` in which case the app needs to perform an interactive `AcquireToken` request to give the end user the opportunity to comply with the policy.
 
@@ -175,7 +175,7 @@ In MSAL.js, there are a few functions that obtain tokens: `acquireTokenSilent()`
 
 When an app needs an access token to call a web API, it attempts an `acquireTokenSilent()`. If the token is expired or we need to comply with a Conditional Access policy, then the *acquireToken* function fails and the app uses `acquireTokenPopup()` or `acquireTokenRedirect()`.
 
-![Single-page app using MSAL flow diagram](media/v2-conditional-access-dev-guide/spa-using-msal-scenario.png)
+![Single-page app using MSAL flow diagram](https://learn.microsoft.com/en-us/entra/identity-platform/media/v2-conditional-access-dev-guide/spa-using-msal-scenario.png)
 
 Let's walk through an example with our Conditional Access scenario. The end user just landed on the site and doesn’t have a session. We perform a `loginPopup()` call, get an ID token without multifactor authentication. Then the user hits a button that requires the app to request data from a web API. The app tries to do an `acquireTokenSilent()` call but fails since the user has not performed multifactor authentication yet and needs to comply with the Conditional Access policy.
 

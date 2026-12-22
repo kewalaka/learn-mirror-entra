@@ -43,7 +43,7 @@ In this tutorial, learn to integrate Microsoft Entra ID with Cloudflare Zero Tru
 - A Microsoft Entra subscription
     - If you don't have one, get an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)
 - A Microsoft Entra tenant linked to the Microsoft Entra subscription
-    - See, [Quickstart: Create a new tenant in Microsoft Entra ID](../../fundamentals/create-new-tenant)
+    - See, [Quickstart: Create a new tenant in Microsoft Entra ID](../../fundamentals/create-new-tenant.md)
 - A Cloudflare Zero Trust account
     - If you don't have one, go to [Get started with Cloudflare's Zero Trust platform](https://dash.cloudflare.com/sign-up/teams)
 - One of the following roles: Cloud Application Administrator, or Application Administrator.
@@ -56,7 +56,7 @@ To add an IdP as a sign-in method, sign in to Cloudflare on the [Cloudflare sign
 
 The following architecture diagram shows the integration.
 
-![Diagram of the Cloudflare and Microsoft Entra integration architecture.](media/cloudflare-integration/cloudflare-architecture-diagram.png)
+![Diagram of the Cloudflare and Microsoft Entra integration architecture.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/cloudflare-integration/cloudflare-architecture-diagram.png)
 
 ## Integrate a Cloudflare Zero Trust account with Microsoft Entra ID
 
@@ -67,7 +67,7 @@ Integrate Cloudflare Zero Trust account with an instance of Microsoft Entra ID.
 3. Select **Authentication**.
 4. For **Login methods**, select **Add new**.
 
-    ![Screenshot of the Login methods option on Authentication.](media/cloudflare-integration/login-methods.png)
+    ![Screenshot of the Login methods option on Authentication.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/cloudflare-integration/login-methods.png)
 5. Under **Select an identity provider**, select **Microsoft Entra ID**.
 6. The **Add Azure ID** dialog appears.
 7. Enter Microsoft Entra instance credentials and make needed selections.
@@ -77,7 +77,7 @@ Integrate Cloudflare Zero Trust account with an instance of Microsoft Entra ID.
 
 Use the instructions in the following three sections to register Cloudflare with Microsoft Entra ID.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Navigate to **Entra ID** &gt; **App registrations**.
 3. Select **New registration**.
 4. Enter an application **Name**.
@@ -86,16 +86,16 @@ Use the instructions in the following three sections to register Cloudflare with
 
 See the [team domain](https://developers.cloudflare.com/cloudflare-one/glossary#team-domain) definition in the Cloudflare Glossary.
 
-![Screenshot of options and selections for Register an application.](media/cloudflare-integration/register-application.png)
+![Screenshot of options and selections for Register an application.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/cloudflare-integration/register-application.png)
 
 ### Certificates & secrets
 
 1. On the **Cloudflare Access** screen, under **Essentials**, copy and save the Application (Client) ID and the Directory (Tenant) ID.
 
-    [![Screenshot of the Cloudflare Access screen.](media/cloudflare-integration/cloudflare-access.png)](media/cloudflare-integration/cloudflare-access.png#lightbox)
+    [![Screenshot of the Cloudflare Access screen.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/cloudflare-integration/cloudflare-access.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/cloudflare-integration/cloudflare-access.png#lightbox)
 2. In the left menu, under **Manage**, select **Certificates & secrets**.
 
-    ![Screenshot of the certificates and secrets screen.](media/cloudflare-integration/add-client-secret.png)
+    ![Screenshot of the certificates and secrets screen.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/cloudflare-integration/add-client-secret.png)
 3. Under **Client secrets**, select **+ New client secret**.
 4. In **Description**, enter the Client Secret.
 5. Under **Expires**, select an expiration.
@@ -108,7 +108,7 @@ See the [team domain](https://developers.cloudflare.com/cloudflare-one/glossary#
 2. Select **+ Add a permission**.
 3. Under **Select an API**, select **Microsoft Graph**.
 
-    ![Screenshot of the Microsoft Graph option under Request API permissions.](media/cloudflare-integration/microsoft-graph.png)
+    ![Screenshot of the Microsoft Graph option under Request API permissions.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/cloudflare-integration/microsoft-graph.png)
 4. Select **Delegated permissions** for the following permissions:
 
     - Email
@@ -120,10 +120,10 @@ See the [team domain](https://developers.cloudflare.com/cloudflare-one/glossary#
     - group.read.all
 5. Under **Manage**, select **+ Add permissions**.
 
-    [![Screenshot options and selections for Request API permissions.](media/cloudflare-integration/request-api-permissions.png)](media/cloudflare-integration/request-api-permissions.png#lightbox)
+    [![Screenshot options and selections for Request API permissions.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/cloudflare-integration/request-api-permissions.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/cloudflare-integration/request-api-permissions.png#lightbox)
 6. Select **Grant Admin Consent for ...**.
 
-    [![Screenshot of configured permissions under API permissions.](media/cloudflare-integration/grant-admin-consent.png)](media/cloudflare-integration/grant-admin-consent.png#lightbox)
+    [![Screenshot of configured permissions under API permissions.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/cloudflare-integration/grant-admin-consent.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/cloudflare-integration/grant-admin-consent.png#lightbox)
 7. On the Cloudflare Zero Trust dashboard, navigate to **Settings &gt; Authentication**.
 8. Under **Login methods**, select **Add new**.
 9. Select **Microsoft Entra ID**.
@@ -141,4 +141,4 @@ For Microsoft Entra groups, in **Edit your Microsoft Entra identity provider**, 
 3. Enter Microsoft Entra credentials.
 4. The **Your connection works** message appears.
 
-    ![Screenshot of the Your connection works message.](media/cloudflare-integration/connection-success-screen.png)
+    ![Screenshot of the Your connection works message.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/cloudflare-integration/connection-success-screen.png)

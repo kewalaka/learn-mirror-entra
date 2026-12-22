@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - OpenAthens single sign-on (SSO) enabled subscription.
 
@@ -64,12 +64,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of OpenAthens into Microsoft Entra ID, you need to add OpenAthens from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **OpenAthens** in the search box.
 4. Select **OpenAthens** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for OpenAthens
 
@@ -88,35 +88,35 @@ To configure and test Microsoft Entra SSO with OpenAthens, perform the following
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **OpenAthens** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, upload the **Service Provider metadata file**, the steps for which are mentioned later in this article.
 
     a. Select **Upload metadata file**.
 
-    ![openathens upload metadata](common/upload-metadata.png)
+    ![openathens upload metadata](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/upload-metadata.png)
 
     b. Select **folder logo** to select the metadata file and select **Upload**.
 
-    ![Openathens browse upload metadata](common/browse-upload-metadata.png)
+    ![Openathens browse upload metadata](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/browse-upload-metadata.png)
 
     c. Once the metadata file is successfully uploaded, the **Identifier** value get auto populated in **Basic SAML Configuration** section textbox:
 
-    ![OpenAthens Domain and URLs single sign-on information](common/idp-identifier.png)
+    ![OpenAthens Domain and URLs single sign-on information](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/idp-identifier.png)
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. On the **Set up OpenAthens** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure OpenAthens SSO
 
@@ -124,13 +124,13 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. Select **Connections** from the list under the **Management** tab.
 3. Select **SAML 1.1/2.0**, and then select the **Configure** button.
 
-    ![Screenshot that shows the &quot;Select local authentication system type.&quot; dialog with &quot;S A M L 1.1/2.0&quot; and the &quot;Configure&quot; button selected.](media/openathens-tutorial/saml.png)
+    ![Screenshot that shows the &quot;Select local authentication system type.&quot; dialog with &quot;S A M L 1.1/2.0&quot; and the &quot;Configure&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/openathens-tutorial/saml.png)
 4. To add the configuration, select the **Browse** button to upload the metadata .xml file that you downloaded, and then select **Add**.
 
-    ![Screenshot that shows the &quot;Add S A M L authentication system.&quot; dialog with the &quot;Browse&quot; action and &quot;Add button selected.](media/openathens-tutorial/configure.png)
+    ![Screenshot that shows the &quot;Add S A M L authentication system.&quot; dialog with the &quot;Browse&quot; action and &quot;Add button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/openathens-tutorial/configure.png)
 5. Perform the following steps under the **Details** tab.
 
-    ![Configure single sign-on](media/openathens-tutorial/add.png)
+    ![Configure single sign-on](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/openathens-tutorial/add.png)
 
     a. In **Display name mapping**, select **Use attribute**.
 
@@ -148,7 +148,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
     h. From the **&lt;/&gt; Relying Party** tab, copy the **Metadata URL** and open this in the browser to download the **SP metadata XML** file. Upload this SP metadata file on the **Basic SAML Configuration** section in Microsoft Entra ID.
 
-    ![Screenshot that shows the &quot;Relying party&quot; tab selected and the &quot;Metadata U R L&quot; highlighted.](media/openathens-tutorial/metadata.png)
+    ![Screenshot that shows the &quot;Relying party&quot; tab selected and the &quot;Metadata U R L&quot; highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/openathens-tutorial/metadata.png)
 
 ### Create OpenAthens test user
 

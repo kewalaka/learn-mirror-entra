@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Simplify group management and reduce manual maintenance with two new capabilities for dynamic membership groups in Microsoft Entra ID, available with Microsoft Entra ID Governance:
 
-- **MemberOf Next** is the new version of the [MemberOf capability](groups-dynamic-rule-member-of). It populates a dynamic membership group or dynamic administrative unit with the members of other groups that you choose. Microsoft Entra flattens the membership, so the group contains the users or devices themselves, not the groups. That means you can use the group in scenarios like app assignments.
+- **MemberOf Next** is the new version of the [MemberOf capability](groups-dynamic-rule-member-of.md). It populates a dynamic membership group or dynamic administrative unit with the members of other groups that you choose. Microsoft Entra flattens the membership, so the group contains the users or devices themselves, not the groups. That means you can use the group in scenarios like app assignments.
 - **Transitive Reports To** extends membership across a manager's entire reporting hierarchy, not just the manager's direct reports.
 
 Use these capabilities to scope governance controls, including entitlement management auto-assignment policies and lifecycle workflows.
@@ -74,15 +74,15 @@ Because Standard priority groups update on a schedule, their membership can be o
 ## Prerequisites
 
 - One of the following Microsoft Entra roles. Use the least privileged role that meets your needs.
-    - [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
-    - [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
-    - [Intune Administrator](../role-based-access-control/permissions-reference#intune-administrator), for security groups only. This role can't manage Microsoft 365 groups.
-    - [Global Administrator](../role-based-access-control/permissions-reference#global-administrator).
+    - [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
+    - [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
+    - [Intune Administrator](../role-based-access-control/permissions-reference.md#intune-administrator), for security groups only. This role can't manage Microsoft 365 groups.
+    - [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator).
 - Microsoft Entra ID Governance licenses in your tenant. See License requirements.
 
 ## License requirements
 
-MemberOf Next and Transitive Reports To require Microsoft Entra ID Governance. Microsoft Entra ID Governance is also included in other Microsoft license plans. For the current list, see [Microsoft Entra ID Governance licensing fundamentals](../../id-governance/licensing-fundamentals).
+MemberOf Next and Transitive Reports To require Microsoft Entra ID Governance. Microsoft Entra ID Governance is also included in other Microsoft license plans. For the current list, see [Microsoft Entra ID Governance licensing fundamentals](../../id-governance/licensing-fundamentals.md).
 
 For member users in your tenant, you must have enough licenses that include Microsoft Entra ID Governance to cover:
 
@@ -93,9 +93,9 @@ Count each user only once, even if they belong to multiple groups that use these
 
 For example, if these groups contain 1,000 unique member users and two administrators who aren’t included in those groups configure them, your tenant needs at least 1,002 licenses that include Microsoft Entra ID Governance.
 
-Licensing requirements for other dynamic membership groups are unchanged. For more information, see [License requirements for dynamic membership groups](groups-dynamic-membership#license-requirements).
+Licensing requirements for other dynamic membership groups are unchanged. For more information, see [License requirements for dynamic membership groups](groups-dynamic-membership.md#license-requirements).
 
-For licensing prerequisites for advanced dynamic groups capabilities, see [Microsoft Entra ID Governance licensing fundamentals](../../id-governance/licensing-fundamentals).
+For licensing prerequisites for advanced dynamic groups capabilities, see [Microsoft Entra ID Governance licensing fundamentals](../../id-governance/licensing-fundamentals.md).
 
 If your tenant no longer has Microsoft Entra ID Governance licenses, groups that use these rules stop updating and show a processing error on the group's overview page.
 
@@ -131,7 +131,7 @@ What stays the same is the name you see in the product and the rule syntax, so y
 
 MemberOf Next and Transitive Reports To are built for governance scenarios in large tenants and run on dedicated processing. That's why they're part of Microsoft Entra ID Governance.
 
-For retirement and migration guidance for the earlier preview, see [Deprecated memberOf preview for dynamic membership groups](groups-dynamic-rule-member-of).
+For retirement and migration guidance for the earlier preview, see [Deprecated memberOf preview for dynamic membership groups](groups-dynamic-rule-member-of.md).
 
 ### Rule syntax
 
@@ -151,7 +151,7 @@ Replace each placeholder with the object ID of a source group. The syntax is the
 
 ### Create a group with MemberOf Next
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups**.
 3. Select **New group**.
 4. For **Group type**, select **Security** or **Microsoft 365**, and then enter a group name.
@@ -268,7 +268,7 @@ The following tips can help you use the rule properly:
 
 ### Create a group with Transitive Reports To
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups**.
 3. Select **New group**.
 4. For **Group type**, select **Security** or **Microsoft 365**, and then enter a group name.
@@ -297,7 +297,7 @@ You can also use MemberOf Next in the membership rule of a dynamic administrativ
 
 ## Check whether a group is up to date
 
-Open the group's page in the Microsoft Entra admin center to see its processing status and when the membership was last updated. If processing failed, the page shows the error. For more information, see [Check the processing status for a rule](groups-create-rule#check-the-processing-status-for-a-rule).
+Open the group's page in the Microsoft Entra admin center to see its processing status and when the membership was last updated. If processing failed, the page shows the error. For more information, see [Check the processing status for a rule](groups-create-rule.md#check-the-processing-status-for-a-rule).
 
 ## Preview limitations
 

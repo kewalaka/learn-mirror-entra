@@ -34,15 +34,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 Welcome! This probably isn't the page you were expecting. While we work on a fix, this link should take you to the right article:
 
 > 
-> [Quickstart: Acquire a token and call Microsoft Graph from a Node.js console app](quickstart-console-app-nodejs-acquire-token)
+> [Quickstart: Acquire a token and call Microsoft Graph from a Node.js console app](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-console-app-nodejs-acquire-token)
 
 We apologize for the inconvenience and appreciate your patience while we work to get this resolved.
 
 # Quickstart: Acquire a token and call Microsoft Graph API from a Node.js console app using app's identity
 
-In this quickstart, you download and run a code sample that demonstrates how a Node.js console application can get an access token using the app's identity to call the Microsoft Graph API and display a [list of users](/en-us/graph/api/user-list) in the directory. The code sample demonstrates how an unattended job or Windows service can run with an application identity, instead of a user's identity.
+In this quickstart, you download and run a code sample that demonstrates how a Node.js console application can get an access token using the app's identity to call the Microsoft Graph API and display a [list of users](https://learn.microsoft.com/en-us/graph/api/user-list) in the directory. The code sample demonstrates how an unattended job or Windows service can run with an application identity, instead of a user's identity.
 
-This quickstart uses the [Microsoft Authentication Library for Node.js (MSAL Node)](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node) with the [client credentials grant](v2-oauth2-client-creds-grant-flow).
+This quickstart uses the [Microsoft Authentication Library for Node.js (MSAL Node)](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node) with the [client credentials grant](v2-oauth2-client-creds-grant-flow.md).
 
 ## Prerequisites
 
@@ -55,7 +55,7 @@ This quickstart uses the [Microsoft Authentication Library for Node.js (MSAL Nod
 
 For the code sample for this quickstart to work, you need to create a client secret, and add Graph API's **User.Read.All** application permission.
 
-![Already configured](media/quickstart-v2-netcore-daemon/green-check.png) Your application is configured with these attributes.
+![Already configured](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-v2-netcore-daemon/green-check.png) Your application is configured with these attributes.
 
 #### Step 2: Download the Node.js sample project
 
@@ -101,7 +101,7 @@ Below, some of the important aspects of the sample application are discussed.
 
 ### MSAL Node
 
-[MSAL Node](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node) is the library used to sign in users and request tokens used to access an API protected by Microsoft identity platform. As described, this quickstart requests tokens by application permissions (using the application's own identity) instead of delegated permissions. The authentication flow used in this case is known as [OAuth 2.0 client credentials flow](v2-oauth2-client-creds-grant-flow). For more information on how to use MSAL Node with daemon apps, see [Scenario: Daemon application](scenario-daemon-app-configuration).
+[MSAL Node](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node) is the library used to sign in users and request tokens used to access an API protected by Microsoft identity platform. As described, this quickstart requests tokens by application permissions (using the application's own identity) instead of delegated permissions. The authentication flow used in this case is known as [OAuth 2.0 client credentials flow](v2-oauth2-client-creds-grant-flow.md). For more information on how to use MSAL Node with daemon apps, see [Scenario: Daemon application](scenario-daemon-app-configuration.md).
 
 You can install MSAL Node by running the following npm command.
 
@@ -163,4 +163,4 @@ const tokenResponse = await cca.acquireTokenByClientCredential(tokenRequest);
 
 ## Help and support
 
-If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options).
+If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options.md).

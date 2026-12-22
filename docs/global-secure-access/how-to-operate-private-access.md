@@ -38,14 +38,14 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This guide covers day-to-day operations for Microsoft Entra Private Access after deployment. It provides prescriptive procedures for alerting, health checks, integration, and automation specific to Private Access connectors, application segments, and connector groups.
 
-For initial deployment and configuration, see the [Global Secure Access deployment guide](/en-us/entra/architecture/gsa-deployment-guide-intro). For shared operational topics (roles, change management, metrics framework), see the [Common operations guide](how-to-operations-common).
+For initial deployment and configuration, see the [Global Secure Access deployment guide](../architecture/gsa-deployment-guide-intro.md). For shared operational topics (roles, change management, metrics framework), see the [Common operations guide](how-to-operations-common.md).
 
 ### How to use this guide
 
 Every section helps you answer three questions:
 
 - **What needs to be checked?**—See Automated posture assessment, Alerting and monitoring, and Maintenance and health checks.
-- **Who performs the check?**—The **Role** column on every table names the owner. Role definitions live in the [Common operations guide](how-to-operations-common#roles-and-responsibilities). If your operating model uses different role names, map them to the ones here.
+- **Who performs the check?**—The **Role** column on every table names the owner. Role definitions live in the [Common operations guide](how-to-operations-common.md#roles-and-responsibilities). If your operating model uses different role names, map them to the ones here.
 - **How is failure reported automatically?**—The **Automated by** column points to the Sentinel analytics rule, Azure Monitor alert, Zero Trust Assessment check, or playbook that reports the failure. Any row marked *Manual* is a candidate to automate.
 
 Important
@@ -65,9 +65,9 @@ Both models often coexist in the same environment. When performing application s
 
 ## Automated posture assessment
 
-The [Zero Trust Assessment](/en-us/security/zero-trust/assessment/overview) continuously evaluates your tenant against the [Protect networks](/en-us/entra/fundamentals/configure-security#protect-networks) pillar, which includes a dedicated set of Private Access checks. **Running the Zero Trust Assessment replaces most of the manual configuration-review work that used to fall on Private Access operators.** Use it as your primary *"is my configuration correct?"* control—you don't need to build these checks yourself.
+The [Zero Trust Assessment](https://learn.microsoft.com/en-us/security/zero-trust/assessment/overview) continuously evaluates your tenant against the [Protect networks](../fundamentals/configure-security.md#protect-networks) pillar, which includes a dedicated set of Private Access checks. **Running the Zero Trust Assessment replaces most of the manual configuration-review work that used to fall on Private Access operators.** Use it as your primary *"is my configuration correct?"* control—you don't need to build these checks yourself.
 
-For the full list of checks and the latest additions, see [Configure Microsoft Entra for increased security—Protect networks](/en-us/entra/fundamentals/configure-security#protect-networks). The **Automated by** column in the tables throughout this guide calls out which specific Zero Trust Assessment check covers each operational task.
+For the full list of checks and the latest additions, see [Configure Microsoft Entra for increased security—Protect networks](../fundamentals/configure-security.md#protect-networks). The **Automated by** column in the tables throughout this guide calls out which specific Zero Trust Assessment check covers each operational task.
 
 ### Schedule the assessment and deliver results
 
@@ -83,21 +83,21 @@ Lead your operational practice with alerts—don't rely on manually watching das
 
 ### Critical alerts to configure
 
-Configure the following alerts and document the response action for each. Use [Microsoft Sentinel](/en-us/azure/sentinel/) with the [Global Secure Access Sentinel integration](/en-us/entra/global-secure-access/how-to-sentinel-integration), or Azure Monitor alert rules.
+Configure the following alerts and document the response action for each. Use [Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/) with the [Global Secure Access Sentinel integration](how-to-sentinel-integration.md), or Azure Monitor alert rules.
 
 | Alert | Condition | Role | Automated by | What to do next |
 | --- | --- | --- | --- | --- |
 | All connectors in a group offline | No connectors in a connector group are sending heartbeats | Network Ops L2 + Incident Commander | Sentinel analytics rule *Connector group offline* + Playbook 2 | **Severity: Critical.** All users of applications assigned to this group lose access.1. Escalate immediately per your incident management process.2. Check for common root cause: network outage, firewall change, or server patching affecting all connector hosts.3. If recovery isn't immediate, activate your fallback connectivity plan (for example, temporary VPN access). |
 | Connector high resource usage | CPU &gt; 80% or memory &gt; 85% sustained for 15+ minutes on a connector host | Network Ops L1 | Azure Monitor alert (Playbook 5) | 1. Check the number of active sessions on the connector.2. Redistribute load by adding another connector to the group.3. Investigate if a specific application is generating unusual traffic volume. |
-| Application segment unreachable | Users receive connection failures for a specific Private Access application | Network Ops L1 → App Owner | Sentinel analytics rule *Private access segment failures* | 1. Verify the backend application server is running and reachable from the connector host.2. Test DNS resolution from the connector host for the application fully qualified domain name (FQDN).3. Check the application segment configuration in the Microsoft Entra admin center for correct IP/FQDN and port ranges. See [Troubleshoot application access](/en-us/entra/global-secure-access/troubleshoot-app-access#how-does-dns-work-with-global-secure-access) and [Troubleshoot problems installing the private network connector](/en-us/entra/global-secure-access/troubleshoot-connectors#troubleshooting-connector-functionality). |
+| Application segment unreachable | Users receive connection failures for a specific Private Access application | Network Ops L1 → App Owner | Sentinel analytics rule *Private access segment failures* | 1. Verify the backend application server is running and reachable from the connector host.2. Test DNS resolution from the connector host for the application fully qualified domain name (FQDN).3. Check the application segment configuration in the Microsoft Entra admin center for correct IP/FQDN and port ranges. See [Troubleshoot application access](troubleshoot-app-access.md#how-does-dns-work-with-global-secure-access) and [Troubleshoot problems installing the private network connector](troubleshoot-connectors.md#troubleshooting-connector-functionality). |
 | Unusual access denials spike | Access denial count for Private Access applications increases by more than 50% compared to the seven-day baseline | Identity and access management (IAM) Ops + SOC | Sentinel scheduled analytics rule *Unusual private access denials* (derived from the top-denied-apps Kusto Query Language (KQL) query) | 1. Review `NetworkAccessTraffic` for the denied sessions—identify the users, apps, and denial reasons.2. Determine whether this denial pattern is a policy misconfiguration (legitimate users blocked) or a security event (unauthorized access attempts).3. For policy issues, adjust the Conditional Access or app assignment. For security events, escalate to your SOC. |
 | App segment published without user assignment | An application segment is added or updated while the parent enterprise application has zero user or group assignments | IAM Admin | Sentinel scheduled rule *Private Access segment created without assignment* + the pre-flight safety gate in Playbook 4 | The segment matches traffic but no user is authorized, which can disrupt user access. 1. Assign at least one user or group to the parent enterprise app, **or** delete the offending **segment** — not the parent enterprise app. 2. Confirm activity returns to baseline before closing the alert. |
-| App segment with broad destination | A new or updated application segment uses `destinationType` of `dnsSuffix` (wildcard suffix match), or its `destinationHost` is `0.0.0.0/0` or `::/0` | IAM Admin + Network Ops L2 | Sentinel scheduled rule *Private Access broad segment destination* (conservative trigger) + Zero Trust Assessment check [Entra Private Access Application segments are defined to enforce least-privilege access](/en-us/entra/fundamentals/zero-trust-protect-networks#entra-private-access-application-segments-are-defined-to-enforce-least-privilege-access) | A wildcard or default-route segment can capture traffic intended for unrelated services, including globally-deployed agents. 1. Confirm with the change requester that the broad destination is intentional. 2. If unintentional, narrow to specific FQDNs or `/24`-or-tighter ranges and remove `dnsSuffix` wildcards. 3. Run Playbook 7 to pick up the wider posture findings (CIDR &gt; /24, broad port ranges, missing Custom Security Attributes) that ZT Assessment 25395 reports. |
-| Unauthorized configuration change | A Private Access configuration change is made by an unexpected identity or without a matching change ticket | SOC + IAM Admin | Playbook 8: Private Access configuration change alert | 1. Identify the actor and change details in Microsoft Entra audit logs.2. Verify whether the change was approved through your change management process.3. If unauthorized, revert the change and investigate the identity compromise. See [How to access the Global Secure Access audit logs](/en-us/entra/global-secure-access/how-to-access-audit-logs#overview), [Microsoft Entra audit log categories and activities](/en-us/entra/identity/monitoring-health/reference-audit-activities#global-secure-access), and [Microsoft Entra Security Operations Guide](https://aka.ms/AzureADSecOps). |
+| App segment with broad destination | A new or updated application segment uses `destinationType` of `dnsSuffix` (wildcard suffix match), or its `destinationHost` is `0.0.0.0/0` or `::/0` | IAM Admin + Network Ops L2 | Sentinel scheduled rule *Private Access broad segment destination* (conservative trigger) + Zero Trust Assessment check [Entra Private Access Application segments are defined to enforce least-privilege access](../fundamentals/zero-trust-protect-networks.md#entra-private-access-application-segments-are-defined-to-enforce-least-privilege-access) | A wildcard or default-route segment can capture traffic intended for unrelated services, including globally-deployed agents. 1. Confirm with the change requester that the broad destination is intentional. 2. If unintentional, narrow to specific FQDNs or `/24`-or-tighter ranges and remove `dnsSuffix` wildcards. 3. Run Playbook 7 to pick up the wider posture findings (CIDR &gt; /24, broad port ranges, missing Custom Security Attributes) that ZT Assessment 25395 reports. |
+| Unauthorized configuration change | A Private Access configuration change is made by an unexpected identity or without a matching change ticket | SOC + IAM Admin | Playbook 8: Private Access configuration change alert | 1. Identify the actor and change details in Microsoft Entra audit logs.2. Verify whether the change was approved through your change management process.3. If unauthorized, revert the change and investigate the identity compromise. See [How to access the Global Secure Access audit logs](how-to-access-audit-logs.md#overview), [Microsoft Entra audit log categories and activities](../identity/monitoring-health/reference-audit-activities.md#global-secure-access), and [Microsoft Entra Security Operations Guide](https://aka.ms/AzureADSecOps). |
 
 Tip
 
-Use [Microsoft Security Copilot](/en-us/security-copilot/) to investigate alert context. Security Copilot can correlate Private Access connection failures with identity risk signals and summarize cross-data findings. For example, prompt: *"Summarize the risk context for users with denied Private Access connections and elevated identity risk in the last 24 hours."*
+Use [Microsoft Security Copilot](https://learn.microsoft.com/en-us/security-copilot/) to investigate alert context. Security Copilot can correlate Private Access connection failures with identity risk signals and summarize cross-data findings. For example, prompt: *"Summarize the risk context for users with denied Private Access connections and elevated identity risk in the last 24 hours."*
 
 ### KQL queries for Private Access monitoring
 
@@ -107,7 +107,7 @@ Use these queries in Microsoft Sentinel or Log Analytics to monitor Private Acce
 
 Important
 
-Heartbeats between the connector service and the Microsoft Entra cloud determine the connector status (Active/Inactive). This status is visible in the Microsoft Entra admin center and via Graph API, but is **not** written to a Log Analytics table. To monitor connector host availability via KQL, deploy [Azure Monitor Agent](/en-us/azure/azure-monitor/agents/agents-overview) on each connector host and configure a data collection rule that sends `Heartbeat` data to your Log Analytics workspace.
+Heartbeats between the connector service and the Microsoft Entra cloud determine the connector status (Active/Inactive). This status is visible in the Microsoft Entra admin center and via Graph API, but is **not** written to a Log Analytics table. To monitor connector host availability via KQL, deploy [Azure Monitor Agent](https://learn.microsoft.com/en-us/azure/azure-monitor/agents/agents-overview) on each connector host and configure a data collection rule that sends `Heartbeat` data to your Log Analytics workspace.
 
 ```kusto
 let connectorHosts = dynamic(["connector-host-01", "connector-host-02", "connector-host-03"]); // replace with your hostnames
@@ -212,7 +212,7 @@ After setting up Sentinel integration (see Sentinel integration), open **Workboo
 
 ## Maintenance and health checks
 
-If required by your organization, you can use the [Private Access health check template](reference-private-access-health-check) to record results for each check. Also see the [Daily health check template](reference-daily-health-check) to record results of cross-capability daily checks if needed.
+If required by your organization, you can use the [Private Access health check template](reference-private-access-health-check.md) to record results for each check. Also see the [Daily health check template](reference-daily-health-check.md) to record results of cross-capability daily checks if needed.
 
 ### Daily checks
 
@@ -242,7 +242,7 @@ If required by your organization, you can use the [Private Access health check t
 | Capacity assessment | Network Ops L2 + Capacity Planner | Playbook 10: Monthly capacity trend report (email) | Review the monthly capacity-trend email. | If any connector group is consistently above 70% capacity, plan to add connectors. See Capacity thresholds. |
 | Performance baseline comparison | Network Ops L2 | Sentinel workbook *GSA traffic trend* against the 30-day baseline query | Compare the current month to the baseline captured in your first month. | Investigate significant deviations. Update the baseline after approved growth events (for example, new user populations). |
 | Disaster recovery (DR) / fallback plan review | Network Ops Lead | Manual—documentation review | Confirm the fallback connectivity plan and contacts are current. | Update the plan and retest the fallback path. |
-| New feature and functionality review | Network Ops L2 + IAM Admin | Manual—documentation review | Review two sources for new Private Access features, preview announcements, deprecations, and breaking changes: [What's new in Microsoft Entra](/en-us/entra/fundamentals/whats-new) and [Global Secure Access documentation](/en-us/entra/global-secure-access/). Document relevant items and assess impact on your environment. | Create change requests for features that improve your security posture or operational efficiency. Plan adoption of new GA features and evaluate previews for future roadmap. Update runbooks and procedures to reflect any deprecations or behavioral changes. |
+| New feature and functionality review | Network Ops L2 + IAM Admin | Manual—documentation review | Review two sources for new Private Access features, preview announcements, deprecations, and breaking changes: [What's new in Microsoft Entra](../fundamentals/whats-new.md) and [Global Secure Access documentation](index.md). Document relevant items and assess impact on your environment. | Create change requests for features that improve your security posture or operational efficiency. Plan adoption of new GA features and evaluate previews for future roadmap. Update runbooks and procedures to reflect any deprecations or behavioral changes. |
 
 ### Failover validation
 
@@ -270,7 +270,7 @@ Only perform failover testing during a scheduled maintenance window. Before test
 
 Tip
 
-Connector sizing depends on the host server specifications and workload. Use the [Private Access Sizing Planner](https://aka.ms/gsaPAPlanner) to estimate connector requirements based on your user counts and application patterns. For general connector architecture guidance, see [Understand the Microsoft Entra private network connector](/en-us/entra/global-secure-access/concept-connectors). As a starting point, a 4-vCPU / 16-GB RAM server can handle approximately 200–300 concurrent connections, but always validate with your own workload.
+Connector sizing depends on the host server specifications and workload. Use the [Private Access Sizing Planner](https://aka.ms/gsaPAPlanner) to estimate connector requirements based on your user counts and application patterns. For general connector architecture guidance, see [Understand the Microsoft Entra private network connector](concept-connectors.md). As a starting point, a 4-vCPU / 16-GB RAM server can handle approximately 200–300 concurrent connections, but always validate with your own workload.
 
 ## Integration and automation
 
@@ -317,7 +317,7 @@ Schedule this script to run weekly (for example, via Azure Automation or a sched
 
 ### Sentinel integration — step by step
 
-For the full walkthrough, see [Configure Microsoft Sentinel for Global Secure Access](/en-us/entra/global-secure-access/how-to-sentinel-integration).
+For the full walkthrough, see [Configure Microsoft Sentinel for Global Secure Access](how-to-sentinel-integration.md).
 
 1. **Enable diagnostic settings** for Global Secure Access: In the Microsoft Entra admin center, go to **Global Secure Access** &gt; **Settings** &gt; **Diagnostic settings**. Add a setting that sends `NetworkAccessTrafficLogs` and `AuditLogs` to your Log Analytics workspace.
 2. **Install the content pack**: In Microsoft Sentinel, go to **Content hub**, search for **Global Secure Access**, and install the solution. The content pack adds analytics rules, workbooks, and hunting queries.
@@ -400,7 +400,7 @@ Run the four-step **pre-flight safety gate** below before every segment creation
 
     If the response is empty, assign a pilot user or group first.
 2. **Check the destination for conservative-trigger patterns.** Reject the change automatically if the proposed `destinationHost` is `0.0.0.0/0` or `::/0`, or the `destinationType` is `dnsSuffix` — these patterns can capture traffic intended for unrelated services.
-3. **Check for overlap with existing segments and broader posture findings.** Run the Zero Trust Assessment check [Entra Private Access Application segments are defined to enforce least-privilege access](/en-us/entra/fundamentals/zero-trust-protect-networks#entra-private-access-application-segments-are-defined-to-enforce-least-privilege-access) — it flags broad CIDR (&gt; /24), broad port ranges, missing Custom Security Attributes, and other risky configurations. Resolve any findings on the parent app before proceeding.
+3. **Check for overlap with existing segments and broader posture findings.** Run the Zero Trust Assessment check [Entra Private Access Application segments are defined to enforce least-privilege access](../fundamentals/zero-trust-protect-networks.md#entra-private-access-application-segments-are-defined-to-enforce-least-privilege-access) — it flags broad CIDR (&gt; /24), broad port ranges, missing Custom Security Attributes, and other risky configurations. Resolve any findings on the parent app before proceeding.
 4. **Pilot before broad rollout.** Assign the segment to a pilot group of 5–10 users. Watch `NetworkAccessTraffic` for unexpected denials for **30 minutes**. Only expand the assignment after the pilot window is clean.
 
 **Import steps:**
@@ -469,12 +469,12 @@ Run the four-step **pre-flight safety gate** below before every segment creation
 
 **Steps:**
 
-1. In Azure Automation, create a PowerShell runbook that installs and invokes the [Zero Trust Assessment](/en-us/security/zero-trust/assessment/overview) module on a schedule.
+1. In Azure Automation, create a PowerShell runbook that installs and invokes the [Zero Trust Assessment](https://learn.microsoft.com/en-us/security/zero-trust/assessment/overview) module on a schedule.
 2. Filter the output to the **Protect networks** pillar and the checks tagged with *Microsoft Entra Private Access* licensing (see Automated posture assessment for the full list).
 3. Post an HTML summary email to the Network Ops and IAM Admin distribution lists: pass/fail totals, diffs since last run, and links to each failing check's remediation guidance.
 4. For each *Fail* finding, open an ITSM ticket via the Logic Apps ServiceNow (or equivalent) connector with severity set by the Zero Trust Assessment severity.
 5. Store the raw JSON in Azure Blob Storage with versioning enabled for trend analysis.
-6. Add a [Grafana](/en-us/azure/managed-grafana/) or Sentinel-workbook tile showing "Zero Trust Assessment pass rate (Private Access)"—this tile becomes the single posture number for management reporting.
+6. Add a [Grafana](https://learn.microsoft.com/en-us/azure/managed-grafana/) or Sentinel-workbook tile showing "Zero Trust Assessment pass rate (Private Access)"—this tile becomes the single posture number for management reporting.
 
 #### Playbook 8: Private Access configuration change alert
 
@@ -529,13 +529,13 @@ Run the four-step **pre-flight safety gate** below before every segment creation
 
 If your organization uses ServiceNow, Microsoft System Center Service Manager, or another ITSM tool:
 
-1. **Alert-to-ticket**: Use Playbook 2 as a starting point. Extend the same pattern with the [ServiceNow connector for Logic Apps](/en-us/connectors/service-now/) to cover more Private Access alerts.
+1. **Alert-to-ticket**: Use Playbook 2 as a starting point. Extend the same pattern with the [ServiceNow connector for Logic Apps](https://learn.microsoft.com/en-us/connectors/service-now/) to cover more Private Access alerts.
 2. **Change tracking**: Log all Private Access configuration changes as change records in your ITSM. Use the audit log KQL query to generate a daily change summary.
 3. **CMDB entries**: Register each connector server and connector group as configuration items in your CMDB. Associate Private Access applications with their connector groups for impact analysis.
 
 ## Operational metrics
 
-Track these metrics specific to Private Access. For the broader metrics framework and reporting cadence, see the [Common operations guide](how-to-operations-common#metrics-and-reporting).
+Track these metrics specific to Private Access. For the broader metrics framework and reporting cadence, see the [Common operations guide](how-to-operations-common.md#metrics-and-reporting).
 
 | Metric | Role (owner) | How to measure | Target | Review cadence |
 | --- | --- | --- | --- | --- |

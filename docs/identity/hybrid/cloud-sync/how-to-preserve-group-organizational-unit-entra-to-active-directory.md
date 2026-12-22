@@ -38,11 +38,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 When you convert a group's Source of Authority (SOA) to Microsoft Entra ID, the group's original organizational unit (OU) isn't detected automatically. Use the `GroupDN` directory extension to capture the group's distinguished name (DN) before you convert its SOA, then reference that extension in the OU and common name (CN) mapping expressions.
 
-This article covers the one-time setup. Complete it **before** you convert the group to cloud-managed. For the mapping expressions that consume the extension, see [Preserve a group's original organizational unit](how-to-configure-entra-to-active-directory#preserve-a-groups-original-organizational-unit).
+This article covers the one-time setup. Complete it **before** you convert the group to cloud-managed. For the mapping expressions that consume the extension, see [Preserve a group's original organizational unit](how-to-configure-entra-to-active-directory.md#preserve-a-groups-original-organizational-unit).
 
 ## Prerequisites
 
-Complete the steps in [Prerequisites for provisioning from Microsoft Entra ID to Active Directory](how-to-prerequisites-provision-entra-to-active-directory) before you continue.
+Complete the steps in [Prerequisites for provisioning from Microsoft Entra ID to Active Directory](how-to-prerequisites-provision-entra-to-active-directory.md) before you continue.
 
 ## Set up the GroupDN extension
 
@@ -127,7 +127,7 @@ Cloud Sync only supports extensions created on the `CloudSyncCustomExtensionsApp
 
 ---
 
-For more information, see [Directory extensions for provisioning Microsoft Entra ID to Active Directory](custom-attribute-mapping-entra-to-active-directory).
+For more information, see [Directory extensions for provisioning Microsoft Entra ID to Active Directory](custom-attribute-mapping-entra-to-active-directory.md).
 
 ### Map distinguishedName to the GroupDN extension
 
@@ -155,4 +155,4 @@ Get-MgGroup -GroupId $grp.Id -Property "id,displayName,$propName" |
   Select-Object id, displayName, @{n=$propName; e={$_."$propName"}}
 ```
 
-Once the DN is stored in the extension, [convert the group's Source of Authority to Microsoft Entra ID](../how-to-group-source-of-authority-configure). The group becomes cloud-managed while its original DN is preserved in the extension for use in the OU and CN mapping expressions that follow.
+Once the DN is stored in the extension, [convert the group's Source of Authority to Microsoft Entra ID](../how-to-group-source-of-authority-configure.md). The group becomes cloud-managed while its original DN is preserved in the extension for use in the OU and CN mapping expressions that follow.

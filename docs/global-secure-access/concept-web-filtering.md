@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Web filtering in Microsoft Entra Internet Access lets you control internet access for your organization based on website categorization, Uniform Resource Locators (URLs), and fully qualified domain names (FQDNs). The V2 object model aligns web filtering with the same policy structure used by other Global Secure Access security features, giving you a single, consistent way to author and manage filtering rules.
 
-This article explains what changes in the V2 model, how policies and rules are structured, how policies can be evaluated across security profiles, how destination matching works, and how V2 coexists with the earlier V1 (web content filtering) model. To configure web filtering, see [How to configure Global Secure Access web content filtering](how-to-configure-web-content-filtering).
+This article explains what changes in the V2 model, how policies and rules are structured, how policies can be evaluated across security profiles, how destination matching works, and how V2 coexists with the earlier V1 (web content filtering) model. To configure web filtering, see [How to configure Global Secure Access web content filtering](how-to-configure-web-content-filtering.md).
 
 ## Overview
 
@@ -89,7 +89,7 @@ Understanding how the V2 objects relate helps you plan your filtering configurat
 
 - **Rule**: The unit that defines a destination (web category or URL) and the action to take (**Allow** or **Block**). Rules are evaluated in priority order within a policy.
 - **Policy**: A single web filtering policy contains one or more rules once configured. In V2, a security profile contains one web filtering policy. Each policy also defines a default action for traffic that doesn't match an enabled enforcement rule. The action can produce an **Allow** or **Block** outcome or use **Continue** to evaluate the web filtering policy in the next applicable security profile.
-- **Security profile**: A grouping of filtering policies that you link to a Microsoft Entra Conditional Access policy to make enforcement user-aware and context-aware. For more information, see [How to configure Global Secure Access web content filtering](how-to-configure-web-content-filtering).
+- **Security profile**: A grouping of filtering policies that you link to a Microsoft Entra Conditional Access policy to make enforcement user-aware and context-aware. For more information, see [How to configure Global Secure Access web content filtering](how-to-configure-web-content-filtering.md).
 
 Conditional Access remains the delivery mechanism for user and context awareness. Security profiles are referenced by profile identifier (GUID) in Conditional Access session controls, and those references remain valid across the transition to V2.
 
@@ -148,9 +148,9 @@ A web filtering rule includes the following settings:
 
 To target specific local agent types, turn on **Source** and select **Agent** under **Session type**. Next to **Agent type**, select **Add agent types**. In the **Select agent types** pane, choose one or more agent types, then select **Add**.
 
-[![Screenshot of the Select agent types pane showing the search field, agent type checkboxes, selected items pane, and Add button.](media/concept-web-filtering/select-agent-types.png)](media/concept-web-filtering/select-agent-types.png#lightbox)
+[![Screenshot of the Select agent types pane showing the search field, agent type checkboxes, selected items pane, and Add button.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-web-filtering/select-agent-types.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-web-filtering/select-agent-types.png#lightbox)
 
-For the current list of supported local agent types on Windows, see the [Microsoft Defender for Endpoint AI agent support matrix](/en-us/defender-endpoint/ai-agent-support-matrix#windows).
+For the current list of supported local agent types on Windows, see the [Microsoft Defender for Endpoint AI agent support matrix](https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-support-matrix#windows).
 
 For example, to block a local agent type from accessing a website, select that agent type as the source, enter the website URL as the destination, and set the action to **Block**. Both the agent type and the URL must match. User traffic and traffic from other agent types don't match this rule. Other rules or the policy's default action can still block that traffic.
 

@@ -50,8 +50,8 @@ This article describes several methods for accessing and analyzing the remote ne
 
 To view the remote network health logs in the Microsoft Entra admin center, you need:
 
-- One of the following roles: [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator), or [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator).
-- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- One of the following roles: [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator), or [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
+- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 - Separate roles are required for accessing the logs with the Microsoft Graph API and integrating with Log Analytics and Azure Workbooks.
 
 ## View the logs
@@ -61,10 +61,10 @@ To view the **Remote network health logs**, you can use either the Microsoft Ent
 # [Microsoft Entra admin center](#tab/microsoft-entra-admin-center)
 To view Remote network health logs in Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Monitor** &gt; **Remote network health logs**.
 
-    ![Screenshot that shows the Remote network health logs.](media/how-to-remote-network-health-logs/remote-network-health-logs.png)
+    ![Screenshot that shows the Remote network health logs.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-remote-network-health-logs/remote-network-health-logs.png)
 
 # [Microsoft Graph API](#tab/microsoft-graph-api)
 Global Secure Access remote network health logs can be viewed and managed using Microsoft Graph on the `/beta` endpoint.
@@ -127,22 +127,22 @@ GET https://graph.microsoft.com/beta/networkAccess/logs/remotenetworks
 
 ## Configure diagnostic settings to export logs
 
-Integrating logs with a SIEM tool like Log Analytics is configured through diagnostic settings in Microsoft Entra ID. This process is covered in detail in the [Configure Microsoft Entra diagnostic settings for activity logs](../identity/monitoring-health/howto-configure-diagnostic-settings) article.
+Integrating logs with a SIEM tool like Log Analytics is configured through diagnostic settings in Microsoft Entra ID. This process is covered in detail in the [Configure Microsoft Entra diagnostic settings for activity logs](../identity/monitoring-health/howto-configure-diagnostic-settings.md) article.
 
 To configure diagnostic settings, you need:
 
-- [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) access.
-- A [Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace).
+- [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) access.
+- A [Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace).
 
 The basic steps to configure diagnostic settings are as follows:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Diagnostic settings**.
 3. Any existing diagnostic settings appear in the table. Select **edit settings** to change an existing setting, or select **Add diagnostic setting** to create a new setting.
 4. Provide a name.
 5. Select the `RemoteNetworkHealthLogs` (and any other logs) you want to include.
 
-    ![Screenshot that shows the Microsoft Entra diagnostic settings page.](media/how-to-remote-network-health-logs/diagnostic-settings-remote-network-logs.png)
+    ![Screenshot that shows the Microsoft Entra diagnostic settings page.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-remote-network-health-logs/diagnostic-settings-remote-network-logs.png)
 6. Select the destinations you want to send the logs to.
 7. Select the subscription and the destination from the dropdown menus that appear.
 8. Select the **Save** button.
@@ -154,24 +154,24 @@ It might take up to three days for the logs to start appearing in the destinatio
 Once your logs are routed to Log Analytics, you can take advantage of the following features:
 
 - Create alert rules to get notified for things like a BGP tunnel failure.
-    - For more information, see [Create an alert rule](/en-us/azure/azure-monitor/alerts/alerts-create-activity-log-alert-rule).
+    - For more information, see [Create an alert rule](https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-create-activity-log-alert-rule).
 - Visualize the data with an Azure Workbook for Microsoft Entra (covered in the next section).
 - Integrate logs with Microsoft Sentinel for security analytics and threat intelligence.
-    - For more information, follow the [Onboard Microsoft Sentinel](/en-us/azure/sentinel/quickstart-onboard) Quickstart.
+    - For more information, follow the [Onboard Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/quickstart-onboard) Quickstart.
 
 ## Analyze logs with a Workbook
 
-[Azure Workbooks for Microsoft Entra](../identity/monitoring-health/overview-workbooks) provide a visual representation of your data. Once you've configured a Log Analytics workspace and diagnostic settings to integrate your logs with Log Analytics, you can use a Workbook to analyze the data through these powerful tools.
+[Azure Workbooks for Microsoft Entra](../identity/monitoring-health/overview-workbooks.md) provide a visual representation of your data. Once you've configured a Log Analytics workspace and diagnostic settings to integrate your logs with Log Analytics, you can use a Workbook to analyze the data through these powerful tools.
 
 Check out these helpful resources for workbooks:
 
-- [Create an Azure workbook](/en-us/azure/azure-monitor/visualize/workbooks-create-workbook)
-- [How to use Identity Workbooks](../identity/monitoring-health/howto-use-workbooks)
-- [Create a workbook alert](/en-us/azure/azure-monitor/alerts/tutorial-log-alert)
+- [Create an Azure workbook](https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-create-workbook)
+- [How to use Identity Workbooks](../identity/monitoring-health/howto-use-workbooks.md)
+- [Create a workbook alert](https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/tutorial-log-alert)
 
 ## Download logs
 
-A **Download** button is available on all logs, both within Global Secure Access and Microsoft Entra Monitoring and health. You can download logs as a JSON or CSV file. For more information, see [How to download logs](../identity/monitoring-health/howto-download-logs).
+A **Download** button is available on all logs, both within Global Secure Access and Microsoft Entra Monitoring and health. You can download logs as a JSON or CSV file. For more information, see [How to download logs](../identity/monitoring-health/howto-download-logs.md).
 
 To narrow down the results of the logs, select **Add filter**. You can filter by:
 

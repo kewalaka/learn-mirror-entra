@@ -42,7 +42,7 @@ This article explains how the local administrators membership update works and h
 
 At the time of Microsoft Entra join, the following security principals are added to the local administrators group on the device:
 
-- The [Microsoft Entra Joined Device Local Administrator](../role-based-access-control/permissions-reference#microsoft-entra-joined-device-local-administrator) and the [Global Administrator](../role-based-access-control/permissions-reference#global-administrator) roles
+- The [Microsoft Entra Joined Device Local Administrator](../role-based-access-control/permissions-reference.md#microsoft-entra-joined-device-local-administrator) and the [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) roles
 - The user performing the Microsoft Entra join
 
 Note
@@ -53,16 +53,16 @@ By adding users to the Microsoft Entra Joined Device Local Administrator role, y
 
 ## Manage administrator roles
 
-To view and update the membership of an [administrator role](../role-based-access-control/permissions-reference) role, see:
+To view and update the membership of an [administrator role](../role-based-access-control/permissions-reference.md) role, see:
 
-- [View all members of an administrator role in Microsoft Entra ID](../role-based-access-control/view-assignments)
-- [Assign a user to administrator roles in Microsoft Entra ID](../role-based-access-control/manage-roles-portal)
+- [View all members of an administrator role in Microsoft Entra ID](../role-based-access-control/view-assignments.md)
+- [Assign a user to administrator roles in Microsoft Entra ID](../role-based-access-control/manage-roles-portal.md)
 
 ## Manage the Microsoft Entra Joined Device Local Administrator role
 
-You can manage the [Microsoft Entra Joined Device Local Administrator](../role-based-access-control/permissions-reference#microsoft-entra-joined-device-local-administrator) role from **Device settings**.
+You can manage the [Microsoft Entra Joined Device Local Administrator](../role-based-access-control/permissions-reference.md#microsoft-entra-joined-device-local-administrator) role from **Device settings**.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **Entra ID** &gt; **Devices** &gt; **All devices** &gt; **Device settings**.
 3. Select **Manage Additional local administrators on all Microsoft Entra joined devices**.
 4. Select **Add assignments** then choose the other administrators you want to add and select **Add**.
@@ -86,11 +86,11 @@ The above actions are not applicable to users who have not signed in to the rele
 
 ## Manage administrator privileges using Microsoft Entra groups
 
-You can use Microsoft Entra groups to manage administrator privileges on Microsoft Entra joined devices with the [Local Users and Groups](/en-us/windows/client-management/mdm/policy-csp-localusersandgroups) mobile device management (MDM) policy. This policy allows you to assign individual users or Microsoft Entra groups to the local administrators group on a Microsoft Entra joined device, providing you with the granularity to configure distinct administrators for different groups of devices.
+You can use Microsoft Entra groups to manage administrator privileges on Microsoft Entra joined devices with the [Local Users and Groups](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-localusersandgroups) mobile device management (MDM) policy. This policy allows you to assign individual users or Microsoft Entra groups to the local administrators group on a Microsoft Entra joined device, providing you with the granularity to configure distinct administrators for different groups of devices.
 
-Organizations can use Intune to manage these policies using [Custom OMA-URI Settings](/en-us/mem/intune/configuration/custom-settings-windows-10) or [Account protection policy](/en-us/mem/intune/protect/endpoint-security-account-protection-policy). A few considerations for using this policy:
+Organizations can use Intune to manage these policies using [Custom OMA-URI Settings](https://learn.microsoft.com/en-us/mem/intune/configuration/custom-settings-windows-10) or [Account protection policy](https://learn.microsoft.com/en-us/mem/intune/protect/endpoint-security-account-protection-policy). A few considerations for using this policy:
 
-- Adding Microsoft Entra groups through the policy requires the group's security identifier (SID) that can be obtained by executing the [Microsoft Graph API for Groups](/en-us/graph/api/resources/group). The SID equates to the property `securityIdentifier` in the API response.
+- Adding Microsoft Entra groups through the policy requires the group's security identifier (SID) that can be obtained by executing the [Microsoft Graph API for Groups](https://learn.microsoft.com/en-us/graph/api/resources/group). The SID equates to the property `securityIdentifier` in the API response.
 - Administrator privileges using this policy are evaluated only for the following well-known groups on a Windows 10 or newer device - Administrators, Users, Guests, Power Users, Remote Desktop Users, and Remote Management Users.
 - Managing local administrators using Microsoft Entra groups isn't applicable to Microsoft Entra hybrid joined or Microsoft Entra registered devices.
 - Microsoft Entra groups deployed to a device with this policy don't apply to remote desktop connections or Server Message Block (SMB) access to administrative shares, such as `\\<device>\C$` or `\\<device>\Admin$`. To grant these permissions on Microsoft Entra joined devices, add the individual user's SID to the appropriate local group. For administrative shares, add the user to the local Administrators group.
@@ -103,9 +103,9 @@ Windows sign-in with Microsoft Entra ID supports evaluation of up to 20 groups f
 
 By default, Microsoft Entra ID adds the user performing the Microsoft Entra join to the administrator group on the device. If you want to prevent regular users from becoming local administrators, you have the following options:
 
-- **Device registration policy** - The device registration policy controls whether users who perform Microsoft Entra join become local administrators on the devices they join. This setting affects membership in the local Administrators group on the joined device. It doesn't assign a Microsoft Entra directory role, such as Global Administrator, and it doesn't add the user to the Microsoft Entra Joined Device Local Administrator role. In Microsoft Graph, this setting is represented by the `azureADJoin.localAdmins.registeringUsers` property of the [device registration policy](/en-us/graph/api/resources/deviceregistrationpolicy).
-- [Windows Autopilot](/en-us/autopilot/windows-autopilot) - Windows Autopilot provides you with an option to prevent primary user performing the join from becoming a local administrator by [creating an Autopilot profile](/en-us/autopilot/enrollment-autopilot#create-an-autopilot-deployment-profile).
-- [Bulk enrollment](/en-us/mem/intune/enrollment/windows-bulk-enroll) - a Microsoft Entra join that is performed in the context of a bulk enrollment happens in the context of an autocreated user. Users signing in after a device is joined aren't added to the administrators group.
+- **Device registration policy** - The device registration policy controls whether users who perform Microsoft Entra join become local administrators on the devices they join. This setting affects membership in the local Administrators group on the joined device. It doesn't assign a Microsoft Entra directory role, such as Global Administrator, and it doesn't add the user to the Microsoft Entra Joined Device Local Administrator role. In Microsoft Graph, this setting is represented by the `azureADJoin.localAdmins.registeringUsers` property of the [device registration policy](https://learn.microsoft.com/en-us/graph/api/resources/deviceregistrationpolicy).
+- [Windows Autopilot](https://learn.microsoft.com/en-us/autopilot/windows-autopilot) - Windows Autopilot provides you with an option to prevent primary user performing the join from becoming a local administrator by [creating an Autopilot profile](https://learn.microsoft.com/en-us/autopilot/enrollment-autopilot#create-an-autopilot-deployment-profile).
+- [Bulk enrollment](https://learn.microsoft.com/en-us/mem/intune/enrollment/windows-bulk-enroll) - a Microsoft Entra join that is performed in the context of a bulk enrollment happens in the context of an autocreated user. Users signing in after a device is joined aren't added to the administrators group.
 
 ## Manually elevate a user on a device
 
@@ -122,5 +122,5 @@ Additionally, you can also add users using the command prompt:
 
 - You can only assign role based groups to the Microsoft Entra Joined Device Local Administrator role.
 - The Microsoft Entra Joined Device Local Administrator role is assigned to all Microsoft Entra joined devices. This role can't be scoped to a specific set of devices.
-- Local administrator rights on Windows devices aren't applicable to [Microsoft Entra B2B guest users](../../external-id/what-is-b2b).
+- Local administrator rights on Windows devices aren't applicable to [Microsoft Entra B2B guest users](../../external-id/what-is-b2b.md).
 - When you remove users from the Microsoft Entra Joined Device Local Administrator role, changes aren't instant. Users still have local administrator privilege on a device as long as they're signed in to it. The privilege is revoked during their next sign-in when a new primary refresh token is issued. This revocation, similar to the privilege elevation, could take up to 4 hours.

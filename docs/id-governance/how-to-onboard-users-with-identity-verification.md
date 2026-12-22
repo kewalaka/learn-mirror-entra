@@ -43,39 +43,39 @@ Before you start, review the roles, policies, and pilot-account settings in Prer
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
-- At least the [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator) role to create and manage the workflows.
-- An [ID verification profile](../verified-id/how-to-create-id-verification-profile) with purpose set to `all` or `onboarding`, and the provider configuration required for your verification journey.
+- At least the [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator) role to create and manage the workflows.
+- An [ID verification profile](../verified-id/how-to-create-id-verification-profile.md) with purpose set to `all` or `onboarding`, and the provider configuration required for your verification journey.
 - Pilot user accounts with a populated `otherMails` attribute containing an email address each user can access. The employee example also uses `employeeHireDate` and a rule-based workflow scope.
 - Microsoft Authenticator version 6.2610.7075 or later for Android, or version 6.8.58 or later for iOS, installed on pilot users' devices.
-- A configured [passkey profile](../identity/authentication/how-to-authentication-passkeys-fido2) for the pilot users. Review its **Enforce attestation** setting before choosing the registration path.
+- A configured [passkey profile](../identity/authentication/how-to-authentication-passkeys-fido2.md) for the pilot users. Review its **Enforce attestation** setting before choosing the registration path.
 - For manager verification-status emails, a populated manager relationship and a mailbox for the manager.
-- For the TAP alternative, an enabled [TAP authentication methods policy](../identity/authentication/howto-authentication-temporary-access-pass#enable-the-temporary-access-pass-policy), eligible users in scope, and the [TAP task prerequisites](lifecycle-workflow-tasks#generate-temporary-access-pass-and-send-via-email-to-users-manager). Creating a TAP doesn't make an account eligible to use it.
-- If you configure the recommended Conditional Access registration policy, at least the [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) role.
-- For the recommended Conditional Access-protected registration, an ID verification profile that targets the new-hire pilot group. Review profile priority if multiple profiles apply. Complete the [Verified ID and FaceCheck setup](../verified-id/how-to-create-id-verification-profile#prerequisites) before testing that registration journey.
-- For identity-verification status and history review, confirm that tenant-wide **Collect identity verification history** is enabled. Creating an ID verification profile enables collection automatically. See [Identity verification collection prerequisites](../identity/authentication/concept-authentication-verified-id#prerequisites).
+- For the TAP alternative, an enabled [TAP authentication methods policy](../identity/authentication/howto-authentication-temporary-access-pass.md#enable-the-temporary-access-pass-policy), eligible users in scope, and the [TAP task prerequisites](lifecycle-workflow-tasks.md#generate-temporary-access-pass-and-send-via-email-to-users-manager). Creating a TAP doesn't make an account eligible to use it.
+- If you configure the recommended Conditional Access registration policy, at least the [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) role.
+- For the recommended Conditional Access-protected registration, an ID verification profile that targets the new-hire pilot group. Review profile priority if multiple profiles apply. Complete the [Verified ID and FaceCheck setup](../verified-id/how-to-create-id-verification-profile.md#prerequisites) before testing that registration journey.
+- For identity-verification status and history review, confirm that tenant-wide **Collect identity verification history** is enabled. Creating an ID verification profile enables collection automatically. See [Identity verification collection prerequisites](../identity/authentication/concept-authentication-verified-id.md#prerequisites).
 
-Before testing onboarding, review [Configure an onboarding and recovery policy](../identity/conditional-access/policy-require-identity-verification#configure-an-onboarding-and-recovery-policy). The combined **Account onboarding and recovery** user action protects both bootstrap journeys. It is separate from the **Register security information** policy used for the TAP alternative in this guide.
+Before testing onboarding, review [Configure an onboarding and recovery policy](../identity/conditional-access/policy-require-identity-verification.md#configure-an-onboarding-and-recovery-policy). The combined **Account onboarding and recovery** user action protects both bootstrap journeys. It is separate from the **Register security information** policy used for the TAP alternative in this guide.
 
-Review the [global onboarding and recovery exclusion](../identity/conditional-access/policy-require-identity-verification#enable-the-global-onboarding-and-recovery-exclusion-preview) with your Conditional Access policy owner. This tenant-wide setting excludes the combined user action from **All resources** policies. Policies targeting the user action still apply, and ordinary application access remains subject to resource-access policies. Configure and test the intended user-action policy rather than using the exclusion as a replacement for protecting onboarding.
+Review the [global onboarding and recovery exclusion](../identity/conditional-access/policy-require-identity-verification.md#enable-the-global-onboarding-and-recovery-exclusion-preview) with your Conditional Access policy owner. This tenant-wide setting excludes the combined user action from **All resources** policies. Policies targeting the user action still apply, and ordinary application access remains subject to resource-access policies. Configure and test the intended user-action policy rather than using the exclusion as a replacement for protecting onboarding.
 
 ## Check user eligibility
 
-Confirm [high assurance user eligibility](../verified-id/high-assurance#user-eligibility) before including users in an identity-verification workflow. Invited or external guest users, including B2B collaboration guests, and users who authenticate through federation aren't supported during preview.
+Confirm [high assurance user eligibility](../verified-id/high-assurance.md#user-eligibility) before including users in an identity-verification workflow. Invited or external guest users, including B2B collaboration guests, and users who authenticate through federation aren't supported during preview.
 
-Lifecycle Workflows supports [member and guest accounts](workflows-faqs#can-i-create-custom-workflows-for-guests) for other workflows. That support doesn't establish eligibility for the identity-verification journeys in this guide. Selecting **User** and **otherMails** as email delivery settings doesn't change account or TAP eligibility.
+Lifecycle Workflows supports [member and guest accounts](workflows-faqs.md#can-i-create-custom-workflows-for-guests) for other workflows. That support doesn't establish eligibility for the identity-verification journeys in this guide. Selecting **User** and **otherMails** as email delivery settings doesn't change account or TAP eligibility.
 
 For existing TAP-based guest access outside these identity-verified journeys:
 
-1. Determine whether the guest account is internal or external. For the account-type distinctions, see [B2B guest user properties](../external-id/user-properties).
-2. Review the [TAP guest-access requirements](../identity/authentication/howto-authentication-temporary-access-pass#guest-access).
+1. Determine whether the guest account is internal or external. For the account-type distinctions, see [B2B guest user properties](../external-id/user-properties.md).
+2. Review the [TAP guest-access requirements](../identity/authentication/howto-authentication-temporary-access-pass.md#guest-access).
 
     | Account type | TAP boundary |
     | --- | --- |
     | **Internal guest** | An internal guest can be issued a TAP, subject to the authentication methods policy. If you use the Lifecycle Workflows TAP task, its task prerequisites also apply. |
     | **External guest** | You can't issue a TAP to the external guest account in the resource tenant. A TAP issued by the user's home tenant can support sign-in under the documented home-tenant and cross-tenant trust conditions. This isn't the resource-tenant TAP task described in this guide. |
-3. Use the existing [TAP setup and sign-in guidance](../identity/authentication/howto-authentication-temporary-access-pass) for eligible internal guests. Don't apply the employee passkey-registration walkthrough to guest accounts. [Passkey (FIDO2) registration isn't supported for internal or external guests](../identity/authentication/how-to-authentication-passkeys-fido2#guest-users), and the current preview doesn't add an exception.
+3. Use the existing [TAP setup and sign-in guidance](../identity/authentication/howto-authentication-temporary-access-pass.md) for eligible internal guests. Don't apply the employee passkey-registration walkthrough to guest accounts. [Passkey (FIDO2) registration isn't supported for internal or external guests](../identity/authentication/how-to-authentication-passkeys-fido2.md#guest-users), and the current preview doesn't add an exception.
 
 The standalone TAP guidance isn't a workaround for the high assurance guest or federation restrictions.
 
@@ -114,14 +114,14 @@ In the current release, `otherMails` is the only supported and recommended recip
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a Lifecycle Workflows Administrator.
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **Create a workflow**.
 3. Select **Pre-hire identity verification initiation (Preview)**.
-4. On **Basics**, enter the workflow details and review **Trigger type**. The template's default timing is seven days before `employeeHireDate`; see [Lifecycle Workflows templates](lifecycle-workflow-templates) for customization options.
+4. On **Basics**, enter the workflow details and review **Trigger type**. The template's default timing is seven days before `employeeHireDate`; see [Lifecycle Workflows templates](lifecycle-workflow-templates.md) for customization options.
 5. On **Configure scope**, define the rule for the intended users. Department values shown in screenshots are examples, not required scope settings.
 6. On **Select identity verification profile**, select the profile from **Verified ID Profile**. Its purpose must be `all` or `onboarding`.
 
-    [![Screenshot of the identity verification profile selection page, with the Verified ID Profile dropdown and a link to create a profile.](media/create-lifecycle-workflow/select-identity-verification-profile.png)](media/create-lifecycle-workflow/select-identity-verification-profile.png#lightbox)
+    [![Screenshot of the identity verification profile selection page, with the Verified ID Profile dropdown and a link to create a profile.](https://learn.microsoft.com/en-us/entra/id-governance/media/create-lifecycle-workflow/select-identity-verification-profile.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/create-lifecycle-workflow/select-identity-verification-profile.png#lightbox)
 7. On **Review tasks**, review **Select verification profile for identity verification (Preview)** and **Send manager verification status email (Preview)**.
 8. Open the identity-verification task. Set **To recipient** to **User** and **To recipient email address property** to **otherMails**. Select or change the verification profile at the workflow level, not in the task pane.
-9. Review the workflow and create it with the scheduling checkbox cleared for the pilot. For the complete wizard procedure, see [Create a lifecycle workflow](create-lifecycle-workflow#create-a-lifecycle-workflow-by-using-a-template-in-the-microsoft-entra-admin-center).
+9. Review the workflow and create it with the scheduling checkbox cleared for the pilot. For the complete wizard procedure, see [Create a lifecycle workflow](create-lifecycle-workflow.md#create-a-lifecycle-workflow-by-using-a-template-in-the-microsoft-entra-admin-center).
 
 The user opens the invitation sent to their `otherMails` address, completes the email OTP check to access the verification link, and completes the configured verification journey to receive a Verified ID in Microsoft Authenticator.
 
@@ -130,7 +130,7 @@ The user opens the invitation sent to their `otherMails` address, completes the 
 Use this path only when the device, account, and passkey profile support inline registration.
 
 1. Create a workflow from **New Hire employee onboarding with identity verification (Preview)**.
-2. Configure the workflow details and intended scope. The template defaults to running on `employeeHireDate`; see [Lifecycle Workflows templates](lifecycle-workflow-templates).
+2. Configure the workflow details and intended scope. The template defaults to running on `employeeHireDate`; see [Lifecycle Workflows templates](lifecycle-workflow-templates.md).
 3. On **Select identity verification profile**, select the profile used for the onboarding verification journey.
 4. On **Review tasks**, review the default task order: **Enable User Account**, **Select verification for Verified ID presentation (Preview)**, and **Send manager verification status email (Preview)**.
 5. Open **Select verification for Verified ID presentation (Preview)**. Set **To recipient** to **User** and **To recipient email address property** to **otherMails**.
@@ -138,7 +138,7 @@ Use this path only when the device, account, and passkey profile support inline 
 
 The user opens the protected presentation link, presents their Verified ID with FaceCheck, and follows the inline passkey-registration experience. For iOS attestation or Android work-profile constraints, use the alternative below instead.
 
-On successful completion of the inline flow, Microsoft Entra ID stamps the user's identity-verification attribute as `verified` and records the identity-verification event. The new passkey has identity-verified provenance and **High** credential assurance. Review all three outcomes after registration; the user-level state and events are separate from the credential-level assurance. For the shared definitions, see [Identity verification status and history](../identity/authentication/concept-authentication-methods-manage#identity-verification-status-and-history) and [Credential assurance classification](../identity/authentication/concept-authentication-passkeys-fido2#credential-assurance-classification-preview).
+On successful completion of the inline flow, Microsoft Entra ID stamps the user's identity-verification attribute as `verified` and records the identity-verification event. The new passkey has identity-verified provenance and **High** credential assurance. Review all three outcomes after registration; the user-level state and events are separate from the credential-level assurance. For the shared definitions, see [Identity verification status and history](../identity/authentication/concept-authentication-methods-manage.md#identity-verification-status-and-history) and [Credential assurance classification](../identity/authentication/concept-authentication-passkeys-fido2.md#credential-assurance-classification-preview).
 
 ## Configure TAP with identity-verification-protected registration
 
@@ -158,14 +158,14 @@ Conditional Access doesn't prompt you to select an ID verification profile in th
 4. Under **Grant**, select **Require identity verification**. With this policy configured, registration requires presentation of the user's Verified ID with FaceCheck. If you combine grant controls, don't provide an alternative that allows registration without identity verification.
 5. Apply the policy to the pilot before testing the registration journey. A report-only policy doesn't enforce identity verification.
 
-For the registration user action and policy structure, see [Protect security info registration with Conditional Access](../identity/conditional-access/policy-all-users-security-info-registration). That article's existing example isn't the identity-verification policy described here.
+For the registration user action and policy structure, see [Protect security info registration with Conditional Access](../identity/conditional-access/policy-all-users-security-info-registration.md). That article's existing example isn't the identity-verification policy described here.
 
 ### Configure the Day 1 TAP task
 
 Change the registration task, not the pre-hire verification stage.
 
 1. In the new-hire workflow's **Review tasks**, remove **Select verification for Verified ID presentation (Preview)** for this alternative path.
-2. Add the existing [Generate Temporary Access Pass and send via email to user's manager](lifecycle-workflow-tasks#generate-temporary-access-pass-and-send-via-email-to-users-manager) task. Its settings pane can display **Generate TAP and Send Email**; despite the catalog name, the recipient is configurable.
+2. Add the existing [Generate Temporary Access Pass and send via email to user's manager](lifecycle-workflow-tasks.md#generate-temporary-access-pass-and-send-via-email-to-users-manager) task. Its settings pane can display **Generate TAP and Send Email**; despite the catalog name, the recipient is configurable.
 3. In the TAP task, set **To recipient** to **User** and **To recipient email address property** to **otherMails**. Confirm that the user's address is populated and accessible.
 4. Update **Task description** to reflect delivery to the user, for example, "Generate a Temporary Access Pass and email it to the user."
 5. For the default TAP email body, confirm that the user's `manager` relationship is populated. Alternatively, provide a custom body under **Email Customization** to remove this default-body manager requirement. The manager's `mail` attribute isn't required for delivery to `otherMails`.
@@ -180,14 +180,14 @@ For Android work-profile registration, complete credential registration in the i
 
 Check workflow execution and user completion separately before expanding beyond the pilot. Keep the pilot workflows enabled (`isEnabled` is `true`) with scheduling disabled (`isSchedulingEnabled` is `false`). Disabling scheduling doesn't prevent on-demand runs; disabling the workflow itself does.
 
-1. [Run the pre-hire workflow on-demand](on-demand-workflow) for the pilot user.
+1. [Run the pre-hire workflow on-demand](on-demand-workflow.md) for the pilot user.
 2. Confirm that the user can access the invitation through email OTP, complete verification, and receive the Verified ID.
-3. Run the selected Day 1 workflow on-demand and check [workflow and task status](check-status-workflow).
+3. Run the selected Day 1 workflow on-demand and check [workflow and task status](check-status-workflow.md).
 4. Complete the selected registration path as the pilot user. Confirm that the passkey is registered in the intended device/profile context. If you configured the recommended Conditional Access policy for the TAP alternative, confirm that it resolves the intended ID verification profile through group targeting and priority and requires Verified ID presentation with FaceCheck.
 5. Review the assurance stamps for the user and the newly registered passkey separately from the workflow's task status. Successful task execution or email delivery alone doesn't confirm these outcomes.
 6. Enable scheduling only after validating the intended user scope and onboarding journey.
 
-The three Preview identity-verification tasks are available in Microsoft Graph `/beta`, not `/v1.0`. Workflow configuration in this guide uses the Microsoft Entra admin center; the assurance review below also includes a Microsoft Graph beta query. For workflow API guidance, see [Create a lifecycle workflow by using Microsoft Graph](create-lifecycle-workflow#create-a-lifecycle-workflow-by-using-microsoft-graph).
+The three Preview identity-verification tasks are available in Microsoft Graph `/beta`, not `/v1.0`. Workflow configuration in this guide uses the Microsoft Entra admin center; the assurance review below also includes a Microsoft Graph beta query. For workflow API guidance, see [Create a lifecycle workflow by using Microsoft Graph](create-lifecycle-workflow.md#create-a-lifecycle-workflow-by-using-microsoft-graph).
 
 ### Review the assurance stamps
 
@@ -195,15 +195,15 @@ Review the user's current identity-verification state, verification events, and 
 
 Before reviewing these outcomes, confirm the following reporting prerequisites:
 
-- **Licensing:** Confirm entitlement to identity-verification status, history, and credential-provenance reporting in [Identity verification licensing](../fundamentals/licensing#identity-verification). A Lifecycle Workflows license alone doesn't establish entitlement to these reports.
-- **Collection:** Confirm that tenant-wide **Collect identity verification history** is enabled. Creating an ID verification profile enables collection automatically. See [Identity verification collection prerequisites](../identity/authentication/concept-authentication-verified-id#prerequisites).
-- **Read access:** To review the user's **Identity verification** page, use an account assigned the [Security Reader](../identity/role-based-access-control/permissions-reference#security-reader) role. Separately, confirm permission to read the user's passkey details. For the Graph review, also confirm the application's [permissions to read the user's FIDO2 methods](/en-us/graph/api/fido2authenticationmethod-list?view=graph-rest-beta&amp;preserve-view=true#permissions). Don't assume the Lifecycle Workflows Administrator role grants these reporting or Graph permissions.
+- **Licensing:** Confirm entitlement to identity-verification status, history, and credential-provenance reporting in [Identity verification licensing](../fundamentals/licensing.md#identity-verification). A Lifecycle Workflows license alone doesn't establish entitlement to these reports.
+- **Collection:** Confirm that tenant-wide **Collect identity verification history** is enabled. Creating an ID verification profile enables collection automatically. See [Identity verification collection prerequisites](../identity/authentication/concept-authentication-verified-id.md#prerequisites).
+- **Read access:** To review the user's **Identity verification** page, use an account assigned the [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader) role. Separately, confirm permission to read the user's passkey details. For the Graph review, also confirm the application's [permissions to read the user's FIDO2 methods](https://learn.microsoft.com/en-us/graph/api/fido2authenticationmethod-list?view=graph-rest-beta&preserve-view=true#permissions). Don't assume the Lifecycle Workflows Administrator role grants these reporting or Graph permissions.
 
 These checks establish whether you can view the outcomes; they don't establish that verification or registration succeeded. This read-only review doesn't require permissions to overwrite identity-verification events or credential provenance. An unavailable view isn't evidence that verification failed.
 
-1. In the Microsoft Entra admin center, open the pilot user's **Identity verification** page. Review the current status and the verification event for the completed Day 1 journey. This page is separate from **Authentication methods**. See [Identity verification status and history](../identity/authentication/concept-authentication-methods-manage#identity-verification-status-and-history).
-2. On the user's **Authentication methods** page, open the passkey registered during this pilot. Review its **Credential assurance** classification and [credential provenance](../identity/authentication/concept-authentication-passkeys-fido2#credential-provenance).
-3. In Microsoft Graph Explorer, sign in to the same pilot tenant with the [permissions to read the user's FIDO2 methods](/en-us/graph/api/fido2authenticationmethod-list?view=graph-rest-beta&amp;preserve-view=true#permissions). Run this preview query, replacing `{userObjectId}` with the pilot user's object ID:
+1. In the Microsoft Entra admin center, open the pilot user's **Identity verification** page. Review the current status and the verification event for the completed Day 1 journey. This page is separate from **Authentication methods**. See [Identity verification status and history](../identity/authentication/concept-authentication-methods-manage.md#identity-verification-status-and-history).
+2. On the user's **Authentication methods** page, open the passkey registered during this pilot. Review its **Credential assurance** classification and [credential provenance](../identity/authentication/concept-authentication-passkeys-fido2.md#credential-provenance).
+3. In Microsoft Graph Explorer, sign in to the same pilot tenant with the [permissions to read the user's FIDO2 methods](https://learn.microsoft.com/en-us/graph/api/fido2authenticationmethod-list?view=graph-rest-beta&preserve-view=true#permissions). Run this preview query, replacing `{userObjectId}` with the pilot user's object ID:
 
     ```http
     GET https://graph.microsoft.com/beta/users/{userObjectId}/authentication/fido2methods?$select=provenance
@@ -219,4 +219,4 @@ These checks establish whether you can view the outcomes; they don't establish t
 
 The TAP-only row describes what TAP establishes, not the user's existing verification state or the assurance of other passkeys. If an expected stamp is missing, don't treat workflow success or email delivery as confirmation of high-assurance onboarding.
 
-For the shared reporting model and investigation guidance, see [Identity verification reporting](../identity/authentication/howto-authentication-methods-activity#identity-verification-reporting). Registering a new passkey in an identity-verified journey is distinct from using an existing passkey with identity verification; see [Credential assurance classification](../identity/authentication/concept-authentication-passkeys-fido2#credential-assurance-classification-preview).
+For the shared reporting model and investigation guidance, see [Identity verification reporting](../identity/authentication/howto-authentication-methods-activity.md#identity-verification-reporting). Registering a new passkey in an identity-verified journey is distinct from using an existing passkey with identity verification; see [Credential assurance classification](../identity/authentication/concept-authentication-passkeys-fido2.md#credential-assurance-classification-preview).

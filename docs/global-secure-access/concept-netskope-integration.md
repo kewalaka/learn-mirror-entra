@@ -38,18 +38,18 @@ In today's evolving threat landscape, organizations face challenges protecting s
 
 This guide provides step-by-step instructions for configuring ATP and DLP policies to safeguard your organization. By following these steps, IT administrators can apply the power of Microsoft SSE and Netskope to enhance their organization's security posture and streamline threat management.
 
-**High-level architecture**![Diagram that shows how data is routed and analyzed between Microsoft Entra, Global Secure Access, and Netskope.](media/concept-netskope-integration/high-level-architecture.png)
+**High-level architecture**![Diagram that shows how data is routed and analyzed between Microsoft Entra, Global Secure Access, and Netskope.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/high-level-architecture.png)
 
 ## Prerequisites
 
 To complete these steps, make sure you have the following prerequisites:
 
 - A Global Secure Access Administrator role in Microsoft Entra ID to configure Global Secure Access settings.
-- A tenant configured with a Transport Layer Security (TLS) inspection policy as described in [Configure Transport Layer Security Inspection](how-to-transport-layer-security).
+- A tenant configured with a Transport Layer Security (TLS) inspection policy as described in [Configure Transport Layer Security Inspection](how-to-transport-layer-security.md).
 - Devices or virtual machines running Windows 10 or Windows 11 that are joined or hybrid joined to a Microsoft Entra ID.
-- Devices with the Global Secure Access client installed. See [Global Secure Access client for Microsoft Windows](how-to-install-windows-client) for requirements and installation instructions.
+- Devices with the Global Secure Access client installed. See [Global Secure Access client for Microsoft Windows](how-to-install-windows-client.md) for requirements and installation instructions.
 - A Conditional Access Administrator role to configure Conditional Access policies.
-- Trial Microsoft Entra Internet Access licenses. For licensing details, see the Global Secure Access [Licensing overview](overview-what-is-global-secure-access#licensing-overview). You can purchase licenses or get trial licenses. To activate an Internet Access trial, browse to https://aka.ms/InternetAccessTrial.
+- Trial Microsoft Entra Internet Access licenses. For licensing details, see the Global Secure Access [Licensing overview](overview-what-is-global-secure-access.md#licensing-overview). You can purchase licenses or get trial licenses. To activate an Internet Access trial, browse to https://aka.ms/InternetAccessTrial.
 
 Important
 
@@ -61,7 +61,7 @@ Complete and verify the configuration steps marked **Important** before proceedi
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Traffic forwarding** and enable the Internet access profile.
 3. Under **Internet access profile** &gt; **User and Group assignments**, select **View** to choose the participating users.
 
-    For more information, see [How to manage the Internet Access traffic forwarding profile](how-to-manage-internet-access-profile).
+    For more information, see [How to manage the Internet Access traffic forwarding profile](how-to-manage-internet-access-profile.md).
 
     Important
 
@@ -69,13 +69,13 @@ Complete and verify the configuration steps marked **Important** before proceedi
 4. On your test device, right-click the Global Secure Access icon in the system tray and select **Advanced diagnostics**.
 5. On the **Forwarding Profile** tab, verify **Internet Access rules** are present in the **Rules** section. This configuration can take up to 15 minutes to apply to clients after you enable the Internet access traffic profile.
 
-![Screenshot of the Forwarding Profile tab with the Internet access rules highlighted.](media/concept-netskope-integration/internet-access-rules.png)
+![Screenshot of the Forwarding Profile tab with the Internet access rules highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/internet-access-rules.png)
 
 ### Enable TLS inspection
 
 A large percentage of internet traffic is encrypted. Terminating TLS at the edge lets Global Secure Access inspect and apply security policies to decrypted traffic. This process enables threat detection, content filtering, and granular access controls.
 
-To enable TLS inspection, follow the steps in [Configure Transport Layer Security Inspection](how-to-transport-layer-security).
+To enable TLS inspection, follow the steps in [Configure Transport Layer Security Inspection](how-to-transport-layer-security.md).
 
 Caution
 
@@ -100,32 +100,32 @@ You can activate a free trial or contact Netskope for a private offer. Select th
 # [Free trial](#tab/free-trial)
 To activate a free trial of Netskope through the Global Secure Access marketplace:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Third Party Security Solutions** &gt; **Marketplace**.
 3. Select the Netskope **Get it Now** button.
-4. Select **Try free for 30 days**.[![Screenshot showing the Netskope One marketplace page with the Try free for 30 days button highlighted.](media/concept-netskope-integration/try-free-thirty.png)](media/concept-netskope-integration/try-free-thirty.png#lightbox)
+4. Select **Try free for 30 days**.[![Screenshot showing the Netskope One marketplace page with the Try free for 30 days button highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/try-free-thirty.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/try-free-thirty.png#lightbox)
 5. Complete the form to request the trial.
 6. Netskope reaches out within two business days to alert you if they accepted or rejected the trial.
 7. If Netskope accepts your trial request, return to the Microsoft Entra admin center.
 8. Browse to **Global Secure Access** &gt; **Third Party Security Solutions** &gt; **Marketplace**.
 9. Select the Netskope **Get it Now** button.
 10. Select **Validate Netskope license**. This step provisions Netskope for your tenant and begins the 30-day trial period.
-11. After 30 days, the free trial expires.[![Screenshot showing that the Netskope trial is expired.](media/concept-netskope-integration/offer-expired.png)](media/concept-netskope-integration/offer-expired.png#lightbox)
+11. After 30 days, the free trial expires.[![Screenshot showing that the Netskope trial is expired.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/offer-expired.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/offer-expired.png#lightbox)
 
 # [Private offer](#tab/private-offer)
 To contact Netskope to request a private offer for your tenant:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Third Party Security Solutions** &gt; **Marketplace**.
 3. Select the Netskope **Get it Now** button.
-4. Select **Contact Netskope for private plan**.[![Screenshot showing the Netskope One marketplace page with the Contact Netskope for private plan button highlighted.](media/concept-netskope-integration/contact-private-plan.png)](media/concept-netskope-integration/contact-private-plan.png#lightbox)
+4. Select **Contact Netskope for private plan**.[![Screenshot showing the Netskope One marketplace page with the Contact Netskope for private plan button highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/contact-private-plan.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/contact-private-plan.png#lightbox)
 5. Complete the form to request the private offer.
 6. Netskope reaches out within two business days to discuss the private offer.
 7. After agreeing to the private offer terms with Netskope, return to the Microsoft Entra admin center.
 8. Browse to **Global Secure Access** &gt; **Third Party Security Solutions** &gt; **Marketplace**.
 9. Select the Netskope **Get it Now** button.
 10. Select **Validate Netskope license**. This step provisions Netskope for your tenant.
-11. Once the offer is provisioned, the **Offers** page lists the Netskope status as **Active**.![Screenshot of the Offers page with the Netskope status of Active highlighted.](media/concept-netskope-integration/offers-active.png)
+11. Once the offer is provisioned, the **Offers** page lists the Netskope status as **Active**.![Screenshot of the Offers page with the Netskope status of Active highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/offers-active.png)
 
 ---
 
@@ -189,7 +189,7 @@ To contact Netskope to request a private offer for your tenant:
     11. Select **Next**.
 5. Review the details and select **Submit**.
 
-For instructions on how to create custom DLP profiles, see [Create a custom DLP profile](how-to-full-data-loss-protection).
+For instructions on how to create custom DLP profiles, see [Create a custom DLP profile](how-to-full-data-loss-protection.md).
 
 ### Link an ATP, DLP, or TLS inspection policy to the security profile
 
@@ -217,7 +217,7 @@ Use **Security profiles** and **Conditional Access** to assign ATP and DLP polic
 
 To prevent confusion between Microsoft and Netskope policies, Netskope policies include **NS** in their priority listing. The platform evaluates Microsoft security policies first. The traffic then goes to Netskope, which applies ATP and DLP policies before sending the traffic to its destination.
 
-![Screenshot of the Link policies view showing the NS marker that identifies Netskope ATP and DLP policies.](media/concept-netskope-integration/link-policies.png)
+![Screenshot of the Link policies view showing the NS marker that identifies Netskope ATP and DLP policies.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/link-policies.png)
 
 Note
 
@@ -225,7 +225,7 @@ Don't use the baseline security profile to enforce ATP and DLP policies, as the 
 
 ### Create a conditional access policy to enforce ATP, DLP, and TLS inspection policies
 
-To enforce the Global Secure Access security profile and TLS inspection policy, create a conditional access policy with the following details. For more information, see [Create and link Conditional Access policy](how-to-configure-web-content-filtering#create-and-link-conditional-access-policy).
+To enforce the Global Secure Access security profile and TLS inspection policy, create a conditional access policy with the following details. For more information, see [Create and link Conditional Access policy](how-to-configure-web-content-filtering.md#create-and-link-conditional-access-policy).
 
 | **Policy detail** | **Description** |
 | --- | --- |
@@ -237,7 +237,7 @@ To enforce the Global Secure Access security profile and TLS inspection policy, 
 
 Because of token life validity on the Global Secure Access client, changes to the Security Profile policy or the ATP policy can take up to one hour to apply.
 
-To ensure that TLS inspection works as expected, acquire and block QUIC traffic with cloud firewall so that HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP. Applications without fallback might lose connectivity. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients#control-quic-traffic-on-udp-port-443). For more detail, see the troubleshooting section TLS inspection only works on some sites.
+To ensure that TLS inspection works as expected, acquire and block QUIC traffic with cloud firewall so that HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP. Applications without fallback might lose connectivity. For configuration and verification steps, see [Control QUIC traffic on UDP port 443](how-to-configure-cloud-firewall-clients.md#control-quic-traffic-on-udp-port-443). For more detail, see the troubleshooting section TLS inspection only works on some sites.
 
 Important
 
@@ -249,9 +249,9 @@ To validate your configuration settings:
 2. Validate that the corresponding Security Profile using Conditional Access is enforced.
 3. Browse to [netskope.com/url-lookup](https://www.netskope.com/url-lookup).
 
-**Success**: If you see a search field and **Search** button, Netskope is analyzing your traffic and the policies are in effect. [![Screenshot of Netskope URL Lookup page showing a search field and Search button, indicating successful traffic analysis and active policies.](media/concept-netskope-integration/lookup-success.png)](media/concept-netskope-integration/lookup-success.png#lightbox)
+**Success**: If you see a search field and **Search** button, Netskope is analyzing your traffic and the policies are in effect. [![Screenshot of Netskope URL Lookup page showing a search field and Search button, indicating successful traffic analysis and active policies.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/lookup-success.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/lookup-success.png#lightbox)
 
-**Failure**: If you see the message, "The URL Lookup is only available for Netskope customers. Use a Netskope steering method to access this service.", the test failed. Check the Troubleshooting section for guidance.[![Screenshot of Netskope URL Lookup failure message indicating that the service is restricted to Netskope customers.](media/concept-netskope-integration/lookup-fail.png)](media/concept-netskope-integration/lookup-fail.png#lightbox)
+**Failure**: If you see the message, "The URL Lookup is only available for Netskope customers. Use a Netskope steering method to access this service.", the test failed. Check the Troubleshooting section for guidance.[![Screenshot of Netskope URL Lookup failure message indicating that the service is restricted to Netskope customers.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/lookup-fail.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/lookup-fail.png#lightbox)
 
 ### Test ATP policies
 
@@ -259,7 +259,7 @@ To test your ATP policies, use the European Institute for Computer Antivirus Res
 
 1. Sign in to the test device by using a test user targeted by the Conditional Access policy you created.
 2. Download the [EICAR test file](http://secure.eicar.org/eicar_com.zip). If Microsoft Defender SmartScreen blocks the download, select **More actions**, then select **Keep**.
-3. Verify QUIC acquisition and blocking with cloud firewall. See [Troubleshoot QUIC acquisition and blocking](troubleshoot-global-secure-access-client-diagnostics-health-check#troubleshoot-quic-acquisition-and-blocking).
+3. Verify QUIC acquisition and blocking with cloud firewall. See [Troubleshoot QUIC acquisition and blocking](troubleshoot-global-secure-access-client-diagnostics-health-check.md#troubleshoot-quic-acquisition-and-blocking).
 
 ### Test DLP policies
 
@@ -277,14 +277,14 @@ Check alerts by going to **Global Secure Access** &gt; **Dashboard**.
 
 ### Threat alerts
 
-To view threat alerts, go to **Global Secure Access** &gt; **Alerts**. [![Screenshot of the Alerts dashboard showing a list of detected alerts.](media/concept-netskope-integration/threat-alerts-dashboard.png)](media/concept-netskope-integration/threat-alerts-dashboard.png#lightbox)
+To view threat alerts, go to **Global Secure Access** &gt; **Alerts**. [![Screenshot of the Alerts dashboard showing a list of detected alerts.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/threat-alerts-dashboard.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/threat-alerts-dashboard.png#lightbox)
 
 More reporting might be available depending on the type of threat, such as **Malware detected** or **Data loss prevention**. Select the alert **Description** to inspect the alert type and view more details.
 
 1. Expand the **Entities** section.
 2. Switch to the **File hash** tab.
 3. To download the Structured Threat Information eXpression threat report, select **Download malware STIX report**.
-4. To download detonation images, if available, select **Download additional malware details**.[![Screenshot of the Entities section with malware download links highlighted.](media/concept-netskope-integration/file-hash-links.png)](media/concept-netskope-integration/file-hash-links.png#lightbox)
+4. To download detonation images, if available, select **Download additional malware details**.[![Screenshot of the Entities section with malware download links highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/file-hash-links.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/file-hash-links.png#lightbox)
 5. To view the threat URL, switch to the **URL** tab.
 
 ### Traffic logs
@@ -297,7 +297,7 @@ To show all traffic subject to Netskope inspection:
 2. Select **Add filter**.
 3. Search for or scroll to find the **Vendor names** filter.
 4. Enter `Netskope` in the field to show only Netskope traffic.
-5. Select **Apply**.[![Screenshot of the Traffic logs with the Vendor names contains Netskope filter highlighted.](media/concept-netskope-integration/traffic-logs-filter.png)](media/concept-netskope-integration/traffic-logs-filter.png#lightbox)
+5. Select **Apply**.[![Screenshot of the Traffic logs with the Vendor names contains Netskope filter highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/traffic-logs-filter.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/traffic-logs-filter.png#lightbox)
 
 This sample shows an event triggered by an ATP policy with blocked content. Check the **filteringProfileName** and **policyName** to identify the policies responsible for the applied action.
 
@@ -356,7 +356,7 @@ Important
 
 You must set up TLS inspection before purchasing a Netskope offer from the marketplace.
 
-To enable TLS inspection, follow the steps in [Configure Transport Layer Security Inspection](how-to-transport-layer-security).
+To enable TLS inspection, follow the steps in [Configure Transport Layer Security Inspection](how-to-transport-layer-security.md).
 
 ### I configured TLS inspection and now get errors browsing the internet
 
@@ -367,13 +367,13 @@ If you see errors like "Your connection isn't private" or other certificate erro
 
 ### Check that TLS inspection is working correctly
 
-To check if TLS inspection is working correctly, go to the website you'd like to check, select the **View site information** icon, and then select **Connection is secure**. Select the **Show certificate** icon and validate the issuer of the certificate is **Microsoft Global Secure Access Intermediate**. The presence of this certificate issuer indicates Microsoft intercepted the TLS session.[![Screenshot of the Certificate Viewer dialog showing the issuer of the certificate is Microsoft Global Secure Access Intermediate.](media/concept-netskope-integration/certificate-viewer.png)](media/concept-netskope-integration/certificate-viewer.png#lightbox)
+To check if TLS inspection is working correctly, go to the website you'd like to check, select the **View site information** icon, and then select **Connection is secure**. Select the **Show certificate** icon and validate the issuer of the certificate is **Microsoft Global Secure Access Intermediate**. The presence of this certificate issuer indicates Microsoft intercepted the TLS session.[![Screenshot of the Certificate Viewer dialog showing the issuer of the certificate is Microsoft Global Secure Access Intermediate.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/certificate-viewer.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/certificate-viewer.png#lightbox)
 
 If you configured TLS inspection correctly, waited at least 10 minutes after configuring it, and still don't see TLS sessions issued by Microsoft Global Secure Access Intermediate, check the configuration of your host file.
 
 ### TLS inspection only works on some sites
 
-TLS inspection doesn't inspect QUIC traffic. Cloud firewall can acquire and block QUIC traffic so that HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP. Known client issues can also cause QUIC connectivity failures on some platforms even when a firewall rule allows the traffic; those failures don't establish that inspection is enforced. Verify acquisition and a matching cloud firewall **Block** decision. Applications without fallback might lose connectivity. For configuration and health check considerations, see [Troubleshoot QUIC acquisition and blocking](troubleshoot-global-secure-access-client-diagnostics-health-check#troubleshoot-quic-acquisition-and-blocking).
+TLS inspection doesn't inspect QUIC traffic. Cloud firewall can acquire and block QUIC traffic so that HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP. Known client issues can also cause QUIC connectivity failures on some platforms even when a firewall rule allows the traffic; those failures don't establish that inspection is enforced. Verify acquisition and a matching cloud firewall **Block** decision. Applications without fallback might lose connectivity. For configuration and health check considerations, see [Troubleshoot QUIC acquisition and blocking](troubleshoot-global-secure-access-client-diagnostics-health-check.md#troubleshoot-quic-acquisition-and-blocking).
 
 ### Check which Netskope web category a URL maps to
 
@@ -381,7 +381,7 @@ To ensure Netskope policies are set to the correct web or application categories
 
 ### Check if Netskope ATP is analyzing your traffic
 
-To test if Netskope's ATP engine is analyzing traffic, check the test machine's egress IP address by going to https://iplocation.net. Check the ISP field to confirm whether traffic is routed through Netskope's ATP engine.[![Screenshot of the IP Location website with the ISP field showing that the traffic is routed through Netskope.](media/concept-netskope-integration/ip-location.png)](media/concept-netskope-integration/ip-location.png#lightbox)
+To test if Netskope's ATP engine is analyzing traffic, check the test machine's egress IP address by going to https://iplocation.net. Check the ISP field to confirm whether traffic is routed through Netskope's ATP engine.[![Screenshot of the IP Location website with the ISP field showing that the traffic is routed through Netskope.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/ip-location.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-netskope-integration/ip-location.png#lightbox)
 
 Note
 
@@ -428,7 +428,7 @@ By default, Netskope scans traffic categorized as 'Browse,' so you don't need to
 
 ### How can I customize or modify DLP profiles to suit organizational policies?
 
-For instructions on how to create custom DLP profiles, see [Create a custom DLP profile](how-to-full-data-loss-protection).
+For instructions on how to create custom DLP profiles, see [Create a custom DLP profile](how-to-full-data-loss-protection.md).
 
 Learn more about Netskope Threat Protection in these articles:
 

@@ -35,18 +35,18 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Use this article to update an assigned policy, roll back, or delete and restore policies. Assess a new version through a separate report-only assignment while the existing version stays enforced.
 
-For your first policy assignment, testing, and enforcement readiness, see [Safely deploy resource policy assignments](resource-policy-safe-deployment). For parameter-value changes, see [Edit an assignment](resource-policy-manage-portal#edit-an-existing-assignment) and [Parameter update behavior](resource-policy-parameters#assignment-update-behavior).
+For your first policy assignment, testing, and enforcement readiness, see [Safely deploy resource policy assignments](resource-policy-safe-deployment.md). For parameter-value changes, see [Edit an assignment](resource-policy-manage-portal.md#edit-an-existing-assignment) and [Parameter update behavior](resource-policy-parameters.md#assignment-update-behavior).
 
-Use [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) to call the linked Microsoft Graph APIs for these procedures. For portal assignment controls, see [Manage policies in the Microsoft Entra admin center](resource-policy-manage-portal).
+Use [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer) to call the linked Microsoft Graph APIs for these procedures. For portal assignment controls, see [Manage policies in the Microsoft Entra admin center](resource-policy-manage-portal.md).
 
 ## Prerequisites
 
-- A work or school account in the target tenant with active [Resource Policy Administrator](resource-policy-concepts#roles-and-api-permissions) and [Reports Reader](../../identity/role-based-access-control/permissions-reference#reports-reader) roles. Use Resource Policy Administrator for policy management and evaluation, and Reports Reader for evaluation audit events.
+- A work or school account in the target tenant with active [Resource Policy Administrator](resource-policy-concepts.md#roles-and-api-permissions) and [Reports Reader](../../identity/role-based-access-control/permissions-reference.md#reports-reader) roles. Use Resource Policy Administrator for policy management and evaluation, and Reports Reader for evaluation audit events.
 - [Microsoft Graph Explorer](https://developer.microsoft.com/graph/graph-explorer), signed in to that tenant with the same account, with admin consent for the delegated permissions listed below. Request only the permissions for the procedures you follow.
-- A Microsoft Entra ID Governance service plan for publishing or updating policies, creating or updating assignments, and restoring deleted items. See [licensing requirements and exceptions](licensing#resource-policy-preview).
+- A Microsoft Entra ID Governance service plan for publishing or updating policies, creating or updating assignments, and restoring deleted items. See [licensing requirements and exceptions](licensing.md#resource-policy-preview).
 - A policy or assignment to update, retire, or restore. For the parallel rollout below, the existing assignment must be enabled and enforced.
 - A saved copy of the current policy and assignment settings, including parameter values.
-- For policies that use `fetchAsPolicy()`, a [configured privileged-read application](resource-policy-privileged-read-app) with application permissions for the Microsoft Graph reads used by the policy.
+- For policies that use `fetchAsPolicy()`, a [configured privileged-read application](resource-policy-privileged-read-app.md) with application permissions for the Microsoft Graph reads used by the policy.
 
 Activate any eligible roles through Privileged Identity Management (PIM) before signing in to Graph Explorer.
 
@@ -66,11 +66,11 @@ For a built-in policy, select an available newer version and go directly to Roll
     ```rego
     package graph.application_name_prefix["1.1.0"]
     ```
-2. [Test the revised policy](resource-policy-test-troubleshoot) with the intended parameter values and requests that should pass and fail. Check that unchanged requirements still behave as expected.
-3. [Update the custom definition](/en-us/graph/api/resourcepolicydefinition-update?view=graph-rest-beta&amp;preserve-view=true) with the revised Rego, following the API reference's update requirements.
+2. [Test the revised policy](resource-policy-test-troubleshoot.md) with the intended parameter values and requests that should pass and fail. Check that unchanged requirements still behave as expected.
+3. [Update the custom definition](https://learn.microsoft.com/en-us/graph/api/resourcepolicydefinition-update?view=graph-rest-beta&preserve-view=true) with the revised Rego, following the API reference's update requirements.
 4. Confirm that both versions are available. Keep your existing assignment unchanged.
 
-A parameter schema change requires a higher major version, such as `2.0.0`, and compatible parameter values. Keep the target resource type unchanged. See [Author policies with Rego](resource-policy-rego).
+A parameter schema change requires a higher major version, such as `2.0.0`, and compatible parameter values. Keep the target resource type unchanged. See [Author policies with Rego](resource-policy-rego.md).
 
 ## Roll out the new version
 
@@ -78,11 +78,11 @@ Use two assignments: one enforces the old version, and the other evaluates the n
 
 Each version can have only one live assignment in a tenant, including a disabled assignment. Choose a new version that isn't already assigned; don't repoint the existing assignment to it.
 
-1. [Create a new assignment](/en-us/graph/api/resourcepolicyassignment-create?view=graph-rest-beta&amp;preserve-view=true) with a different name, the new policy version, and its intended parameter values. Set it to enabled (`isEnabled: true`) and report-only (`enforcementMode: doNotEnforce`). Leave the existing enforced assignment on.
-2. Wait for [assignment changes to take effect](resource-policy-evaluation#assignment-propagation).
+1. [Create a new assignment](https://learn.microsoft.com/en-us/graph/api/resourcepolicyassignment-create?view=graph-rest-beta&preserve-view=true) with a different name, the new policy version, and its intended parameter values. Set it to enabled (`isEnabled: true`) and report-only (`enforcementMode: doNotEnforce`). Leave the existing enforced assignment on.
+2. Wait for [assignment changes to take effect](resource-policy-evaluation.md#assignment-propagation).
 3. Confirm that evaluation audit events include both assignment names and their expected policy versions.
-4. [Review the new assignment's impact](resource-policy-logs#assess-assignment-impact-from-evaluation-events), agree on remediation or supported temporary exceptions, and complete the [checks before enforcement](resource-policy-safe-deployment#6-enable-enforcement).
-5. [Update the new assignment](/en-us/graph/api/resourcepolicyassignment-update?view=graph-rest-beta&amp;preserve-view=true) to **Enforce** (`enforcementMode: enforce`). Keep the old assignment enforced while the change takes effect.
+4. [Review the new assignment's impact](resource-policy-logs.md#assess-assignment-impact-from-evaluation-events), agree on remediation or supported temporary exceptions, and complete the [checks before enforcement](resource-policy-safe-deployment.md#6-enable-enforcement).
+5. [Update the new assignment](https://learn.microsoft.com/en-us/graph/api/resourcepolicyassignment-update?view=graph-rest-beta&preserve-view=true) to **Enforce** (`enforcementMode: enforce`). Keep the old assignment enforced while the change takes effect.
 6. Verify the new assignment's enforced results in evaluation audit events, and test compliant and noncompliant requests.
 7. Once the new version is enforcing as expected, turn the old assignment **Off** (`isEnabled: false`). Keep that assignment and its policy version available for rollback.
 
@@ -94,7 +94,7 @@ To return to the old version, use the assignment you retained:
 
 1. Check that the old assignment still references the tested version and has its original parameter values.
 2. Turn the old assignment **On** with **Enforcement** set to **Enforce**.
-3. Wait for [assignment changes to take effect](resource-policy-evaluation#assignment-propagation).
+3. Wait for [assignment changes to take effect](resource-policy-evaluation.md#assignment-propagation).
 4. Verify the old assignment's enforced results in evaluation audit events and test requests.
 5. Turn the new assignment **Off** after the old assignment is enforcing again.
 
@@ -107,14 +107,14 @@ Rollback doesn't undo resource changes that were already allowed.
 Keep the old version and assignment until you no longer need them for recovery.
 
 1. Confirm that the replacement works and the policy owner approves retirement.
-2. [Delete the old assignment](/en-us/graph/api/resourcepolicyassignment-delete?view=graph-rest-beta&amp;preserve-view=true). A disabled assignment still prevents you from deleting its policy version.
-3. For a custom policy, [delete the unused previous version](/en-us/graph/api/resourcepolicydefinitionversion-delete?view=graph-rest-beta&amp;preserve-view=true). Don't delete Microsoft-managed built-in versions.
+2. [Delete the old assignment](https://learn.microsoft.com/en-us/graph/api/resourcepolicyassignment-delete?view=graph-rest-beta&preserve-view=true). A disabled assignment still prevents you from deleting its policy version.
+3. For a custom policy, [delete the unused previous version](https://learn.microsoft.com/en-us/graph/api/resourcepolicydefinitionversion-delete?view=graph-rest-beta&preserve-view=true). Don't delete Microsoft-managed built-in versions.
 
 Warning
 
 Deleting a previous version is permanent. It can't be restored.
 
-Keep custom policy source in your own repository. See [Version-history limits](resource-policy-service-limits#version-history-and-deleted-items).
+Keep custom policy source in your own repository. See [Version-history limits](resource-policy-service-limits.md#version-history-and-deleted-items).
 
 ## Delete a custom policy
 
@@ -122,7 +122,7 @@ To remove a custom policy you no longer need:
 
 1. Save its Rego and assignment settings if you might need them later.
 2. Delete all assignments that reference the definition, including disabled assignments.
-3. [Delete the custom definition](/en-us/graph/api/resourcepolicydefinition-delete?view=graph-rest-beta&amp;preserve-view=true).
+3. [Delete the custom definition](https://learn.microsoft.com/en-us/graph/api/resourcepolicydefinition-delete?view=graph-rest-beta&preserve-view=true).
 
 Deleted definitions and assignments can be restored for 30 days. Permanent deletion or expiration removes this recovery option.
 
@@ -130,10 +130,10 @@ Deleted definitions and assignments can be restored for 30 days. Permanent delet
 
 Restore the policy before an assignment that uses it:
 
-1. [Restore the custom definition](/en-us/graph/api/resourcepolicydefinition-restore?view=graph-rest-beta&amp;preserve-view=true) if it was deleted, and confirm that the required version is available.
+1. [Restore the custom definition](https://learn.microsoft.com/en-us/graph/api/resourcepolicydefinition-restore?view=graph-rest-beta&preserve-view=true) if it was deleted, and confirm that the required version is available.
 2. Review the deleted assignment's version, parameters, and enablement and enforcement settings.
 3. Confirm that the version has no other live assignment, including a disabled assignment.
-4. [Restore the assignment](/en-us/graph/api/resourcepolicyassignment-restore?view=graph-rest-beta&amp;preserve-view=true).
+4. [Restore the assignment](https://learn.microsoft.com/en-us/graph/api/resourcepolicyassignment-restore?view=graph-rest-beta&preserve-view=true).
 5. Allow the restored settings to take effect, then verify request behavior and evaluation audit events.
 
 Restore the deleted assignment rather than reusing its reserved name.

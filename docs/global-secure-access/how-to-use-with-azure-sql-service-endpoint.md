@@ -39,17 +39,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Access Azure services using Microsoft Entra Private Access with a virtual network service endpoint. The combination provides direct connectivity using an optimal network route. A virtual network service endpoint lets you limit network access to Azure service resources and remove access from the internet. Service endpoints provide a direct connection between your virtual network and supported Azure services. You use your virtual networks private address space to access the Azure services.
 
-To learn more about virtual networks, see [What is Azure Virtual Network?](/en-us/azure/virtual-network/virtual-networks-overview).
+To learn more about virtual networks, see [What is Azure Virtual Network?](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview).
 
 This article shows you how to access Azure SQL with a service endpoint using Microsoft Entra Private Access.
 
 ## Prerequisites
 
 - Administrators who interact with **Global Secure Access**features must have one or more of the following role assignments depending on the tasks they're performing.
-    - The [Global Secure Access Administrator role](/en-us/azure/active-directory/roles/permissions-reference) role to manage the Global Secure Access features.
-    - The [Conditional Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#conditional-access-administrator) to create and interact with Conditional Access policies.
+    - The [Global Secure Access Administrator role](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference) role to manage the Global Secure Access features.
+    - The [Conditional Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#conditional-access-administrator) to create and interact with Conditional Access policies.
 - Azure SQL Server configured with service endpoint
-- Microsoft Entra private network connector deployed in the service endpoint subnet. To learn how to deploy a connector, see [How to configure private network connectors for Microsoft Entra Private Access and Microsoft Entra application proxy](how-to-configure-connectors). To learn more about connectors, see [Understand the Microsoft Entra private network connector](concept-connectors). To learn more about connector groups, see [Understand Microsoft Entra private network connector groups](concept-connector-groups).
+- Microsoft Entra private network connector deployed in the service endpoint subnet. To learn how to deploy a connector, see [How to configure private network connectors for Microsoft Entra Private Access and Microsoft Entra application proxy](how-to-configure-connectors.md). To learn more about connectors, see [Understand the Microsoft Entra private network connector](concept-connectors.md). To learn more about connector groups, see [Understand Microsoft Entra private network connector groups](concept-connector-groups.md).
 
 ## Change Azure SQL Server connection policy to proxy
 
@@ -62,11 +62,11 @@ To set the policy to `proxy`:
 3. On the **Connectivity** tab, set **Connection Policy** to `Proxy`.
 4. Select **Save**.
 
-[![Screenshot showing the connectivity tab on the networking page within Security section.](media/how-to-use-with-azure-sql-service-endpoint/networking-connectivity.png)](media/how-to-use-with-azure-sql-service-endpoint/networking-connectivity.png#lightbox)
+[![Screenshot showing the connectivity tab on the networking page within Security section.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-use-with-azure-sql-service-endpoint/networking-connectivity.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-use-with-azure-sql-service-endpoint/networking-connectivity.png#lightbox)
 
 ## Create a Global Secure Access application for the Azure SQL server
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Applications** &gt; **Enterprise applications**.
 3. Select **New application**.
 4. Choose the right connector group with the connector deployed in the service endpoint subnet.

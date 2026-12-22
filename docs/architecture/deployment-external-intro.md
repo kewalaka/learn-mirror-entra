@@ -33,9 +33,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Introduction to Microsoft Entra External ID deployment guide - Microsoft Entra
 
-This document is intended for identity architects and engineering leadership in security and identity teams. It assumes readers understand customer identity and access management (CIAM) capabilities and relevant business use cases. Use this guide to help plan, design, implement, and operate [Microsoft Entra External ID](../external-id/external-identities-overview) tenants.
+This document is intended for identity architects and engineering leadership in security and identity teams. It assumes readers understand customer identity and access management (CIAM) capabilities and relevant business use cases. Use this guide to help plan, design, implement, and operate [Microsoft Entra External ID](../external-id/external-identities-overview.md) tenants.
 
-[CIAM](../external-id/customers/overview-customers-ciam) is a set of technologies and processes that incorporates security methods like multifactor authentication to ensure only authorized individuals access an organization's sensitive information.
+[CIAM](../external-id/customers/overview-customers-ciam.md) is a set of technologies and processes that incorporates security methods like multifactor authentication to ensure only authorized individuals access an organization's sensitive information.
 
 ## CIAM design
 
@@ -45,7 +45,7 @@ Increasingly, digital identities are used on omnichannel and hybrid scenarios, s
 
 The key facets are illustrated in the following diagram:
 
-[![Diagram of CIAM features and options.](media/deployment-external/ciam-facets.png)](media/deployment-external/ciam-facets-expanded.png#lightbox)
+[![Diagram of CIAM features and options.](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-external/ciam-facets.png)](https://learn.microsoft.com/en-us/entra/architecture/media/deployment-external/ciam-facets-expanded.png#lightbox)
 
 Also consider your operational details:
 
@@ -65,7 +65,7 @@ In Microsoft Entra External ID, you can customize the user experience of the aut
 - Enable single sign-on (SSO) applications offered to customers
 - Localize content to reach users around the world
 
-In Microsoft Entra External ID, you can create [user flows](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers) to define the structure, experience, and branding of authentication flows. The user flow defines the series of sign-up and sign-in steps customers follow. Sign-in methods include email and password, one-time passcodes (OTP), or social accounts from Google or Facebook. Enable user flows to collect information from customers during sign-up: select from built-in user attributes or add custom attributes. Configure user flows to execute custom workflows or federate with Security Assertion Markup Language (SAML) and OpenID Connect (OIDC) IdPs.
+In Microsoft Entra External ID, you can create [user flows](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers.md) to define the structure, experience, and branding of authentication flows. The user flow defines the series of sign-up and sign-in steps customers follow. Sign-in methods include email and password, one-time passcodes (OTP), or social accounts from Google or Facebook. Enable user flows to collect information from customers during sign-up: select from built-in user attributes or add custom attributes. Configure user flows to execute custom workflows or federate with Security Assertion Markup Language (SAML) and OpenID Connect (OIDC) IdPs.
 
 Use your branding requirements to configure the look and feel of the screens that users see when authenticating through a user flow. The branding appears universally in all user flows in the Microsoft Entra External ID tenant. There's a near-future goal to add per-application branding.
 
@@ -75,7 +75,7 @@ A Microsoft Entra ID user flow is a container that holds user experience customi
 
 ### Customize
 
-When designing your user flow, you might require more workflows. For example, a trigger might occur when validating a customer loyalty number, or it might send a welcome email. Achieve these scenarios with the [custom authentication extensions](../identity-platform/custom-extension-overview) capability. Run your own custom logic via REST API endpoints that you create.
+When designing your user flow, you might require more workflows. For example, a trigger might occur when validating a customer loyalty number, or it might send a welcome email. Achieve these scenarios with the [custom authentication extensions](../identity-platform/custom-extension-overview.md) capability. Run your own custom logic via REST API endpoints that you create.
 
 Take more control of the authentication journey and integrate with your business processes.
 
@@ -88,7 +88,7 @@ A CIAM exposes anonymously accessible endpoints to the internet, which authentic
 
 These endpoints are the front door when authenticating to applications. Therefore, implement multiple layers of security controls to protect the endpoints.
 
-- **Edge protection** - Use [Azure Web Application Firewall](/en-us/azure/web-application-firewall/overview) (WAF) to protect endpoints from bot abuse
+- **Edge protection** - Use [Azure Web Application Firewall](https://learn.microsoft.com/en-us/azure/web-application-firewall/overview) (WAF) to protect endpoints from bot abuse
 - **Sign up fraud prevention** - Integrate fraud prevention techniques such as email verification, short message service (SMS) verification, captcha controls, and fraud analysis techniques to help ensure bots can't sign up
 - **Account takeover protection** - Integrate risk-based authentication solutions to detect sign-in risk, and prompt a stronger authentication factor, if necessary. Microsoft has a goal to add an integrated third-party account takeover protection solution.
 - **Authorization** - Use Microsoft Entra groups and roles to determine which users have access to applications, and what they can access in the applications
@@ -103,4 +103,4 @@ Microsoft Entra External ID uses Microsoft Entra ID directory technology for sca
 
 The authentication journey is the front door to your services. Monitor it to determine its overall health: authentication journey success rates, multifactor authentication (MFA) rates, throttling, and logging. Use this data to evolve your authentication journeys for a balance between frictionless and security. To determine the balance between your deployment, present the collected data to the business.
 
-Microsoft Entra External ID has a user insights dashboard to generate analytics on users interacting with your authentication journeys. See more detailed authentication logs to analyze using the Microsoft Entra ID sign in and audit logs. Export them with [Microsoft Azure Monitor](/en-us/azure/azure-monitor/), or [Microsoft Graph](/en-us/graph/overview) API. With Azure Monitor, logs are retained in a log analytics workspace for up to two years. Log archival for longer periods is achieved with a storage account. Learn more in [Security operations](deployment-external-operations).
+Microsoft Entra External ID has a user insights dashboard to generate analytics on users interacting with your authentication journeys. See more detailed authentication logs to analyze using the Microsoft Entra ID sign in and audit logs. Export them with [Microsoft Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/), or [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview) API. With Azure Monitor, logs are retained in a log analytics workspace for up to two years. Log archival for longer periods is achieved with a storage account. Learn more in [Security operations](deployment-external-operations.md).

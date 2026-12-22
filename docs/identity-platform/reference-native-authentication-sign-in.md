@@ -35,15 +35,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Native authentication sign-in API reference - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 **Authentication approach:** Embedded native authentication.
 
 Sign-in discovers the methods allowed for a customer's identifier and completes the required credential checks. Email-with-password and email one-time passcode (OTP) first-factor sign-in use the same response-driven model. The application selects allowed operations from the response through user choice or application flow logic, then satisfies the remaining authentication requirements before resuming authorization.
 
-For existing V1 integrations, use the [V1 API reference](reference-native-authentication-api-v1).
+For existing V1 integrations, use the [V1 API reference](reference-native-authentication-api-v1.md).
 
-The examples use a [tenant-verified custom-domain authority](reference-native-authentication#operations-and-authority). `custom_domain` is the authentication domain and `tenant` is the tenant GUID.
+The examples use a [tenant-verified custom-domain authority](reference-native-authentication.md#operations-and-authority). `custom_domain` is the authentication domain and `tenant` is the tenant GUID.
 
 ## Start sign-in discovery
 
@@ -52,7 +52,7 @@ The diagram shows one possible sign-in sequence. Policy requirements can add, re
 [!\[Sequence diagram of native sign-in, credential verification, additional policy interactions, and authorization-code exchange.\](media/native-authentication-v2/native-sign-in-sequence.svg)
  Only when the current response permits continuation does the application resume authorization and exchange the resulting authorization code for tokens.](media/native-authentication-v2/native-sign-in-sequence.svg#lightbox)
 
-[Start authorization](reference-native-authentication#start-authorization), then follow the returned `sign_in` link. Send the OAuth response's `continuation_token` value as `continuationToken`:
+[Start authorization](reference-native-authentication.md#start-authorization), then follow the returned `sign_in` link. Send the OAuth response's `continuation_token` value as `continuationToken`:
 
 ```http
 POST https://{custom_domain}/{tenant}/api/v2.0/signin/start
@@ -110,7 +110,7 @@ Follow the method's `challenge` link with `POST` and the latest continuation tok
 }
 ```
 
-The [shared challenge contract](reference-native-authentication#challenge-or-resend) defines headers, response fields, and resend behavior.
+The [shared challenge contract](reference-native-authentication.md#challenge-or-resend) defines headers, response fields, and resend behavior.
 
 | Returned method | Interaction |
 | --- | --- |
@@ -150,7 +150,7 @@ A successful verification can return another `interactionRequired` response with
 
 Multifactor authentication (MFA) uses the same shared credential operations and supports email and SMS one-time passcodes as second factors. MFA through system policies is supported. Select a method from those returned for the required factor. The SMS example describes a second-factor interaction.
 
-If the next response requires `enroll` or `activate`, use the [inline registration contract](reference-native-authentication#authentication-method-enrollment). Email-with-password accounts can register an offered email or SMS factor. Email-OTP first-factor accounts can't reuse email as their second factor; use an offered alternative such as SMS.
+If the next response requires `enroll` or `activate`, use the [inline registration contract](reference-native-authentication.md#authentication-method-enrollment). Email-with-password accounts can register an offered email or SMS factor. Email-OTP first-factor accounts can't reuse email as their second factor; use an offered alternative such as SMS.
 
 If a required interaction isn't supported by your client, or the service returns `state: redirect`, stop native requests and offer a separately configured browser sign-in or a clear failure.
 
@@ -170,11 +170,11 @@ When policy requirements are satisfied, a response can return:
 }
 ```
 
-Post the token as form-encoded `continuation_token` to the returned link. Then [exchange the authorization code](reference-native-authentication#exchange-the-authorization-code) for tokens. Neither a challenge response nor a successful verification response substitutes for that exchange.
+Post the token as form-encoded `continuation_token` to the returned link. Then [exchange the authorization code](reference-native-authentication.md#exchange-the-authorization-code) for tokens. Neither a challenge response nor a successful verification response substitutes for that exchange.
 
 ## Errors
 
-Use the [shared error envelope](reference-native-authentication#errors) with these sign-in conditions:
+Use the [shared error envelope](reference-native-authentication.md#errors) with these sign-in conditions:
 
 | Condition | Status or error | Handling |
 | --- | --- | --- |

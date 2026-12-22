@@ -48,7 +48,7 @@ Applications and service principals that have permissions for Microsoft Graph AP
 
 **Remediation action**
 
-- [Move applications away from shared secrets to managed identities and adopt more secure practices](/en-us/entra/identity/enterprise-apps/migrate-applications-from-secrets).
+- [Move applications away from shared secrets to managed identities and adopt more secure practices](../identity/enterprise-apps/migrate-applications-from-secrets.md).
     - Use managed identities for Azure resources
     - Deploy Conditional Access policies for workload identities
     - Implement secret scanning
@@ -62,7 +62,7 @@ Service principals without proper authentication credentials (certificates or cl
 
 **Remediation action**
 
-- For your organization's service principals: [Add certificates or client secrets to the app registration](/en-us/entra/identity-platform/how-to-add-credentials)
+- For your organization's service principals: [Add certificates or client secrets to the app registration](../identity-platform/how-to-add-credentials.md)
 - For external service principals: Review and remove any unnecessary credentials to reduce security risk
 
 ### Applications don't have certificates with expiration longer than 180 days
@@ -72,10 +72,10 @@ Certificates, if not securely stored, can be extracted and exploited by attacker
 **Remediation action**
 
 - [Define certificate based application configuration](https://devblogs.microsoft.com/identity/app-management-policy/)
-- [Define trusted certificate authorities for apps and service principals in the tenant](/en-us/graph/api/resources/certificatebasedapplicationconfiguration)
-- [Define application management policies](/en-us/graph/api/resources/applicationauthenticationmethodpolicy)
-- [Enforce secret and certificate standards](/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards)
-- [Create a least-privileged custom role to rotate application credentials](/en-us/entra/identity/role-based-access-control/custom-create)
+- [Define trusted certificate authorities for apps and service principals in the tenant](https://learn.microsoft.com/en-us/graph/api/resources/certificatebasedapplicationconfiguration)
+- [Define application management policies](https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy)
+- [Enforce secret and certificate standards](../identity/enterprise-apps/tutorial-enforce-secret-standards.md)
+- [Create a least-privileged custom role to rotate application credentials](../identity/role-based-access-control/custom-create.md)
 
 ### Application certificates must be rotated on a regular basis
 
@@ -85,9 +85,9 @@ Query all of your service principals and application registrations that have cer
 
 **Remediation action**
 
-- [Define an application management policy to manage certificate lifetimes](/en-us/graph/api/resources/applicationauthenticationmethodpolicy)
-- [Define a trusted certificate chain of trust](/en-us/graph/api/resources/certificatebasedapplicationconfiguration)
-- [Create a least privileged custom role to rotate application credentials](/en-us/entra/identity/role-based-access-control/custom-create)
+- [Define an application management policy to manage certificate lifetimes](https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy)
+- [Define a trusted certificate chain of trust](https://learn.microsoft.com/en-us/graph/api/resources/certificatebasedapplicationconfiguration)
+- [Create a least privileged custom role to rotate application credentials](../identity/role-based-access-control/custom-create.md)
 - [Learn more about app management policies to manage certificate based credentials](https://devblogs.microsoft.com/identity/app-management-policy/)
 
 ### Enforce standards for app secrets and certificates
@@ -98,7 +98,7 @@ Configuring appropriate app management policies helps organizations stay ahead o
 
 **Remediation action**
 
-- [Learn how to enforce secret and certificate standards using application management policies](/en-us/entra/identity/enterprise-apps/tutorial-enforce-secret-standards)
+- [Learn how to enforce secret and certificate standards using application management policies](../identity/enterprise-apps/tutorial-enforce-secret-standards.md)
 
 ### Microsoft services applications don't have credentials configured
 
@@ -127,7 +127,7 @@ Unrestricted user consent also limits an organization's ability to enforce centr
 
 **Remediation action**
 
-- [Configure restricted user consent settings](/en-us/entra/identity/enterprise-apps/configure-user-consent) to prevent illicit consent grants by disabling user consent or limiting it to verified publishers with low-risk permissions only.
+- [Configure restricted user consent settings](../identity/enterprise-apps/configure-user-consent.md) to prevent illicit consent grants by disabling user consent or limiting it to verified publishers with low-risk permissions only.
 
 ### Admin consent workflow is enabled
 
@@ -137,8 +137,8 @@ Enabling the admin consent workflow in a Microsoft Entra tenant ensures that use
 
 For admin consent requests, set the **Users can request admin consent to apps they are unable to consent to** setting to **Yes**. Specify other settings, such as who can review requests.
 
-- [Enable the admin consent workflow](/en-us/entra/identity/enterprise-apps/configure-admin-consent-workflow#enable-the-admin-consent-workflow)
-- Or use the [Update adminConsentRequestPolicy](/en-us/graph/api/adminconsentrequestpolicy-update) API to set the `isEnabled` property to true and other settings
+- [Enable the admin consent workflow](../identity/enterprise-apps/configure-admin-consent-workflow.md#enable-the-admin-consent-workflow)
+- Or use the [Update adminConsentRequestPolicy](https://learn.microsoft.com/en-us/graph/api/adminconsentrequestpolicy-update) API to set the `isEnabled` property to true and other settings
 
 ### High Global Administrator to privileged user ratio
 
@@ -146,7 +146,7 @@ When organizations maintain a disproportionately high ratio of Global Administra
 
 **Remediation action**
 
-- [Minimize the number of Global Administrator role assignments](/en-us/entra/identity/role-based-access-control/best-practices#5-limit-the-number-of-global-administrators-to-less-than-5)
+- [Minimize the number of Global Administrator role assignments](../identity/role-based-access-control/best-practices.md#5-limit-the-number-of-global-administrators-to-less-than-5)
 
 ### Administrative privileges are tightly limited to prevent compromise
 
@@ -154,9 +154,9 @@ Excessive assignment of roles like Global Administrator and Global Secure Access
 
 **Remediation action**
 
-- [Emergency access accounts are configured appropriately](/en-us/entra/fundamentals/zero-trust-protect-engineering-systems#emergency-access-accounts-are-configured-appropriately)
-- [Limit Global Administrator and Global Secure Access Administrator role assignments to a small set of administrators.](/en-us/entra/fundamentals/zero-trust-protect-identities#high-global-administrator-to-privileged-user-ratio)
-- [Configure role settings to require approval for Global Administrator activation](/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings)
+- [Emergency access accounts are configured appropriately](zero-trust-protect-engineering-systems.md#emergency-access-accounts-are-configured-appropriately)
+- [Limit Global Administrator and Global Secure Access Administrator role assignments to a small set of administrators.](zero-trust-protect-identities.md#high-global-administrator-to-privileged-user-ratio)
+- [Configure role settings to require approval for Global Administrator activation](../id-governance/privileged-identity-management/pim-how-to-change-default-settings.md)
 
 ### Application admin rights are constrained to specific Private Access apps
 
@@ -170,10 +170,10 @@ If you don't scope Application Administrator assignments to specific apps:
 
 **Remediation action**
 
-- [Assign Application Administrator roles scoped to specific app registrations](/en-us/entra/identity/role-based-access-control/custom-enterprise-app-permissions) instead of tenant-wide.
-- [Assign Microsoft Entra roles](/en-us/entra/identity/role-based-access-control/manage-roles-portal) with the least privilege necessary to perform required tasks.
-- [Use Privileged Identity Management to manage just-in-time role activation](/en-us/entra/id-governance/privileged-identity-management/pim-configure).
-- [Manage Microsoft Entra role assignments in the admin center](/en-us/entra/identity/role-based-access-control/manage-roles-portal).
+- [Assign Application Administrator roles scoped to specific app registrations](../identity/role-based-access-control/custom-enterprise-app-permissions.md) instead of tenant-wide.
+- [Assign Microsoft Entra roles](../identity/role-based-access-control/manage-roles-portal.md) with the least privilege necessary to perform required tasks.
+- [Use Privileged Identity Management to manage just-in-time role activation](../id-governance/privileged-identity-management/pim-configure.md).
+- [Manage Microsoft Entra role assignments in the admin center](../identity/role-based-access-control/manage-roles-portal.md).
 
 ### Privileged accounts are cloud native identities
 
@@ -183,11 +183,11 @@ If privileged cloud accounts are synchronized with on-premises accounts, an atta
 
 **Remediation action**
 
-- [Protecting Microsoft 365 from on-premises attacks](/en-us/entra/architecture/protect-m365-from-on-premises-attacks#specific-security-recommendations)
+- [Protecting Microsoft 365 from on-premises attacks](../architecture/protect-m365-from-on-premises-attacks.md#specific-security-recommendations)
 
 For each role with high privileges (assigned permanently or eligible through Microsoft Entra Privileged Identity Management), you should do the following actions:
 
-- Review the users that have onPremisesImmutableId and onPremisesSyncEnabled set. See [Microsoft Graph API user resource type](/en-us/graph/api/resources/user).
+- Review the users that have onPremisesImmutableId and onPremisesSyncEnabled set. See [Microsoft Graph API user resource type](https://learn.microsoft.com/en-us/graph/api/resources/user).
 - Create cloud-only user accounts for those individuals and remove their hybrid identity from privileged roles.
 
 ### All privileged role assignments are activated just in time and not permanently active
@@ -198,8 +198,8 @@ Use Microsoft Entra Privileged Identity Management (PIM) to provide time-bound j
 
 **Remediation action**
 
-- [Start using Privileged Identity Management](/en-us/entra/id-governance/privileged-identity-management/pim-getting-started)
-- [Create an access review of Azure resource and Microsoft Entra roles in PIM](/en-us/entra/id-governance/privileged-identity-management/pim-create-roles-and-resource-roles-review)
+- [Start using Privileged Identity Management](../id-governance/privileged-identity-management/pim-getting-started.md)
+- [Create an access review of Azure resource and Microsoft Entra roles in PIM](../id-governance/privileged-identity-management/pim-create-roles-and-resource-roles-review.md)
 
 ### All Microsoft Entra privileged role assignments are managed with PIM
 
@@ -209,7 +209,7 @@ Requiring eligible role assignments to be activated just-in-time, reduces the at
 
 **Remediation action**
 
-- [Use Privileged Identity Management to manage privileged Microsoft Entra roles](/en-us/entra/id-governance/privileged-identity-management/pim-getting-started)
+- [Use Privileged Identity Management to manage privileged Microsoft Entra roles](../id-governance/privileged-identity-management/pim-getting-started.md)
 
 ### Passkey authentication method enabled
 
@@ -219,8 +219,8 @@ Passkeys provide phishing-resistant authentication using cryptographic proof tha
 
 **Remediation action**
 
-- Learn how to [enable the passkey authentication method](/en-us/entra/identity/authentication/how-to-enable-passkey-fido2#enable-passkey-fido2-authentication-method).
-- Learn how to [plan a phishing-resistant passwordless authentication deployment](/en-us/entra/identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication).
+- Learn how to [enable the passkey authentication method](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-enable-passkey-fido2#enable-passkey-fido2-authentication-method).
+- Learn how to [plan a phishing-resistant passwordless authentication deployment](../identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication.md).
 
 ### Security key attestation is enforced
 
@@ -228,8 +228,8 @@ When security key attestation isn't enforced, threat actors can exploit weak or 
 
 **Remediation action**
 
-- [Enable attestation enforcement through the Authentication methods policy configuration](/en-us/entra/identity/authentication/how-to-enable-passkey-fido2#enable-passkey-fido2-authentication-method).
-- [Configure approved list of security keys by Authenticator Attestation Globally Unique Identifier (AAGUID)](/en-us/entra/identity/authentication/concept-fido2-hardware-vendor).
+- [Enable attestation enforcement through the Authentication methods policy configuration](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-enable-passkey-fido2#enable-passkey-fido2-authentication-method).
+- [Configure approved list of security keys by Authenticator Attestation Globally Unique Identifier (AAGUID)](../identity/authentication/concept-fido2-hardware-vendor.md).
 
 ### Privileged accounts have phishing-resistant methods registered
 
@@ -239,8 +239,8 @@ Passkeys provide phishing-resistant authentication using cryptographic proof tha
 
 **Remediation action**
 
-- Learn how to [enable the passkey authentication method](/en-us/entra/identity/authentication/how-to-enable-passkey-fido2#enable-passkey-fido2-authentication-method).
-- Learn how to [plan a phishing-resistant passwordless authentication deployment](/en-us/entra/identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication).
+- Learn how to [enable the passkey authentication method](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-enable-passkey-fido2#enable-passkey-fido2-authentication-method).
+- Learn how to [plan a phishing-resistant passwordless authentication deployment](../identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication.md).
 
 ### Privileged Microsoft Entra built-in roles are targeted with Conditional Access policies to enforce phishing-resistant methods
 
@@ -250,10 +250,10 @@ Once a privileged account or session is compromised due to weak authentication m
 
 **Remediation action**
 
-- [Get started with a phishing-resistant passwordless authentication deployment](/en-us/entra/identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication)
-- [Ensure that privileged accounts register and use phishing resistant methods](/en-us/entra/identity/authentication/concept-authentication-strengths#authentication-strengths)
-- [Deploy a Conditional Access policy to target privileged accounts and require phishing resistant credentials](/en-us/entra/identity/conditional-access/policy-admin-phish-resistant-mfa)
-- [Monitor authentication method activity](/en-us/entra/identity/monitoring-health/concept-usage-insights-report#authentication-methods-activity)
+- [Get started with a phishing-resistant passwordless authentication deployment](../identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication.md)
+- [Ensure that privileged accounts register and use phishing resistant methods](../identity/authentication/concept-authentication-strengths.md#authentication-strengths)
+- [Deploy a Conditional Access policy to target privileged accounts and require phishing resistant credentials](../identity/conditional-access/policy-admin-phish-resistant-mfa.md)
+- [Monitor authentication method activity](../identity/monitoring-health/concept-usage-insights-report.md#authentication-methods-activity)
 
 ### Conditional Access policies enforce strong authentication for private apps
 
@@ -269,7 +269,7 @@ Microsoft recommends enforcing phishing-resistant authentication methods such as
 
 **Remediation action**
 
-- [Configure Conditional Access policies to require phishing-resistant authentication](/en-us/entra/identity/conditional-access/policy-all-users-mfa-strength).
+- [Configure Conditional Access policies to require phishing-resistant authentication](../identity/conditional-access/policy-all-users-mfa-strength.md).
 
 ### Application Proxy applications require preauthentication to block anonymous access
 
@@ -283,8 +283,8 @@ If you don't configure preauthentication on Application Proxy applications:
 
 **Remediation action**
 
-- [Configure Microsoft Entra preauthentication for Application Proxy applications](/en-us/entra/identity/app-proxy/application-proxy-add-on-premises-application#add-an-on-premises-app-to-microsoft-entra-id) by changing the Pre-Authentication method from **Passthrough** to **Microsoft Entra ID**.
-- [Use Microsoft Graph API to programmatically update Application Proxy settings](/en-us/graph/application-proxy-configure-api).
+- [Configure Microsoft Entra preauthentication for Application Proxy applications](../identity/app-proxy/application-proxy-add-on-premises-application.md#add-an-on-premises-app-to-microsoft-entra-id) by changing the Pre-Authentication method from **Passthrough** to **Microsoft Entra ID**.
+- [Use Microsoft Graph API to programmatically update Application Proxy settings](https://learn.microsoft.com/en-us/graph/application-proxy-configure-api).
 
 ### Require password reset notifications for administrator roles
 
@@ -292,7 +292,7 @@ Configuring password reset notifications for administrator roles in Microsoft En
 
 **Remediation action**
 
-- [Notify all admins when other admins reset their passwords](/en-us/entra/identity/authentication/concept-sspr-howitworks#notify-all-admins-when-other-admins-reset-their-passwords)
+- [Notify all admins when other admins reset their passwords](../identity/authentication/concept-sspr-howitworks.md#notify-all-admins-when-other-admins-reset-their-passwords)
 
 ### Block legacy authentication policy is configured
 
@@ -306,7 +306,7 @@ From there, attackers can use legacy protocols to access other systems that are 
 
 **Remediation action**
 
-- [Deploy a Conditional Access policy to Block legacy authentication](/en-us/entra/identity/conditional-access/policy-block-legacy-authentication)
+- [Deploy a Conditional Access policy to Block legacy authentication](../identity/conditional-access/policy-block-legacy-authentication.md)
 
 ### Temporary access pass is enabled
 
@@ -316,9 +316,9 @@ Enable TAP and use it with security info registration to secure this potential g
 
 **Remediation action**
 
-- [Learn how to enable Temporary Access Pass in the Authentication methods policy](/en-us/entra/identity/authentication/howto-authentication-temporary-access-pass#enable-the-temporary-access-pass-policy)
-- [Learn how to update authentication strength policies to include Temporary Access Pass](/en-us/entra/identity/authentication/concept-authentication-strength-advanced-options)
-- [Learn how to create a Conditional Access policy for security info registration with authentication strength enforcement](/en-us/entra/identity/conditional-access/policy-all-users-security-info-registration)
+- [Learn how to enable Temporary Access Pass in the Authentication methods policy](../identity/authentication/howto-authentication-temporary-access-pass.md#enable-the-temporary-access-pass-policy)
+- [Learn how to update authentication strength policies to include Temporary Access Pass](../identity/authentication/concept-authentication-strength-advanced-options.md)
+- [Learn how to create a Conditional Access policy for security info registration with authentication strength enforcement](../identity/conditional-access/policy-all-users-security-info-registration.md)
 
 ### Restrict Temporary Access Pass to Single Use
 
@@ -326,7 +326,7 @@ When Temporary Access Pass (TAP) is configured to allow multiple uses, threat ac
 
 **Remediation action**
 
-- [Configure Temporary Access Pass for one-time use in authentication methods policy](/en-us/entra/identity/authentication/howto-authentication-temporary-access-pass#enable-the-temporary-access-pass-policy)
+- [Configure Temporary Access Pass for one-time use in authentication methods policy](../identity/authentication/howto-authentication-temporary-access-pass.md#enable-the-temporary-access-pass-policy)
 
 ### Migrate from legacy MFA and SSPR policies
 
@@ -338,8 +338,8 @@ Microsoft announced the deprecation of legacy MFA and SSPR policies, with a reti
 
 **Remediation action**
 
-- [Enable combined security information registration](/en-us/entra/identity/authentication/howto-registration-mfa-sspr-combined)
-- [How to migrate MFA and SSPR policy settings to the Authentication methods policy for Microsoft Entra ID](/en-us/entra/identity/authentication/how-to-authentication-methods-manage)
+- [Enable combined security information registration](../identity/authentication/howto-registration-mfa-sspr-combined.md)
+- [How to migrate MFA and SSPR policy settings to the Authentication methods policy for Microsoft Entra ID](../identity/authentication/how-to-authentication-methods-manage.md)
 
 ### Block administrators from using SSPR
 
@@ -349,7 +349,7 @@ Once compromised, attackers can immediately reset the password to lock out legit
 
 **Remediation action**
 
-- [Disable SSPR for administrators by updating the authorization policy](/en-us/entra/identity/authentication/concept-sspr-policy#administrator-reset-policy-differences)
+- [Disable SSPR for administrators by updating the authorization policy](../identity/authentication/concept-sspr-policy.md#administrator-reset-policy-differences)
 
 ### Self-service password reset doesn't use security questions
 
@@ -359,8 +359,8 @@ Eliminating this method removes a weak link in the password reset process. Some 
 
 **Remediation action**
 
-- [Disable security questions in SSPR policy](/en-us/entra/identity/authentication/concept-authentication-security-questions)
-- [Select authentication methods and registration options](/en-us/entra/identity/authentication/tutorial-enable-sspr#select-authentication-methods-and-registration-options)
+- [Disable security questions in SSPR policy](../identity/authentication/concept-authentication-security-questions.md)
+- [Select authentication methods and registration options](../identity/authentication/tutorial-enable-sspr.md#select-authentication-methods-and-registration-options)
 
 ### SMS and Voice Call authentication methods are disabled
 
@@ -370,10 +370,10 @@ Once basic credentials are compromised, threat actors use these weaknesses in SM
 
 **Remediation action**
 
-- [Deploy authentication method registration campaigns to encourage stronger methods](/en-us/graph/api/authenticationmethodspolicy-update?view=graph-rest-beta&amp;preserve-view=true)
-- [Disable authentication methods](/en-us/entra/identity/authentication/concept-authentication-methods-manage)
-- [Disable phone-based methods in legacy MFA settings](/en-us/entra/identity/authentication/howto-mfa-mfasettings)
-- [Deploy Conditional Access policies using authentication strength](/en-us/entra/identity/authentication/concept-authentication-strength-how-it-works)
+- [Deploy authentication method registration campaigns to encourage stronger methods](https://learn.microsoft.com/en-us/graph/api/authenticationmethodspolicy-update?view=graph-rest-beta&preserve-view=true)
+- [Disable authentication methods](../identity/authentication/concept-authentication-methods-manage.md)
+- [Disable phone-based methods in legacy MFA settings](../identity/authentication/howto-mfa-mfasettings.md)
+- [Deploy Conditional Access policies using authentication strength](../identity/authentication/concept-authentication-strength-how-it-works.md)
 
 ### Turn off Seamless SSO if there is no usage
 
@@ -381,9 +381,9 @@ Microsoft Entra seamless single sign-on (Seamless SSO) is a legacy authenticatio
 
 **Remediation action**
 
-- [Review how Seamless SSO works](/en-us/entra/identity/hybrid/connect/how-to-connect-sso-how-it-works)
-- [Disable Seamless SSO](/en-us/entra/identity/hybrid/connect/how-to-connect-sso-faq#how-can-i-disable-seamless-sso-)
-- [Clean up stale devices in Microsoft Entra ID](/en-us/entra/identity/devices/manage-stale-devices)
+- [Review how Seamless SSO works](../identity/hybrid/connect/how-to-connect-sso-how-it-works.md)
+- [Disable Seamless SSO](../identity/hybrid/connect/how-to-connect-sso-faq.md#how-can-i-disable-seamless-sso-)
+- [Clean up stale devices in Microsoft Entra ID](../identity/devices/manage-stale-devices.md)
 
 ### Secure the MFA registration (My Security Info) page
 
@@ -391,9 +391,9 @@ Without Conditional Access policies protecting security information registration
 
 **Remediation action**
 
-- [Deploy a Conditional Access policy for security info registration](/en-us/entra/identity/conditional-access/policy-all-users-security-info-registration)
-- [Configure known network locations](/en-us/entra/identity/conditional-access/concept-assignment-network)
-- [Enable combined security info registration](/en-us/entra/identity/authentication/howto-registration-mfa-sspr-combined)
+- [Deploy a Conditional Access policy for security info registration](../identity/conditional-access/policy-all-users-security-info-registration.md)
+- [Configure known network locations](../identity/conditional-access/concept-assignment-network.md)
+- [Enable combined security info registration](../identity/authentication/howto-registration-mfa-sspr-combined.md)
 
 ### Use cloud authentication
 
@@ -401,7 +401,7 @@ An on-premises federation server introduces a critical attack surface by serving
 
 **Remediation action**
 
-- [Migrate from federation to cloud authentication like Microsoft Entra Password hash synchronization (PHS)](/en-us/entra/identity/hybrid/connect/migrate-from-federation-to-cloud-authentication).
+- [Migrate from federation to cloud authentication like Microsoft Entra Password hash synchronization (PHS)](../identity/hybrid/connect/migrate-from-federation-to-cloud-authentication.md).
 
 ### All users are required to register for MFA
 
@@ -409,7 +409,7 @@ Require multifactor authentication (MFA) registration for all users. Based on st
 
 **Remediation action**
 
-- [Configure the multifactor authentication registration policy](/en-us/entra/id-protection/howto-identity-protection-configure-mfa-policy)
+- [Configure the multifactor authentication registration policy](../id-protection/howto-identity-protection-configure-mfa-policy.md)
 
 ### Users have strong authentication methods configured
 
@@ -419,10 +419,10 @@ Attackers might use these accounts as entry points into the tenant. By using int
 
 **Remediation action**
 
-- [Deploy multifactor authentication](/en-us/entra/identity/authentication/howto-mfa-getstarted)
-- [Get started with a phishing-resistant passwordless authentication deployment](/en-us/entra/identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication)
-- [Deploy a Conditional Access policy to require phishing-resistant MFA for all users](/en-us/entra/identity/conditional-access/policy-all-users-mfa-strength)
-- [Review authentication methods activity](/en-us/entra/identity/monitoring-health/concept-usage-insights-report?tabs=microsoft-entra-admin-center#authentication-methods-activity)
+- [Deploy multifactor authentication](../identity/authentication/howto-mfa-getstarted.md)
+- [Get started with a phishing-resistant passwordless authentication deployment](../identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication.md)
+- [Deploy a Conditional Access policy to require phishing-resistant MFA for all users](../identity/conditional-access/policy-all-users-mfa-strength.md)
+- [Review authentication methods activity](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-usage-insights-report?tabs=microsoft-entra-admin-center#authentication-methods-activity)
 
 ### Reduce the user-visible password surface area
 
@@ -432,9 +432,9 @@ Without passwordless methods like Windows Hello for Business, FIDO2 security key
 
 **Remediation action**
 
-- [Plan a phishing-resistant passwordless authentication deployment](/en-us/entra/identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication).
-- [Enable passkeys (FIDO2)](/en-us/entra/identity/authentication/how-to-enable-passkey-fido2).
-- [Configure Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/).
+- [Plan a phishing-resistant passwordless authentication deployment](../identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication.md).
+- [Enable passkeys (FIDO2)](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-enable-passkey-fido2).
+- [Configure Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/).
 
 ### User sign-in activity uses token protection
 
@@ -444,7 +444,7 @@ Token protection, also called token binding, helps prevent token theft by making
 
 **Remediation action**
 
-- [Deploy a Conditional Access policy to require token protection](/en-us/entra/identity/conditional-access/concept-token-protection)
+- [Deploy a Conditional Access policy to require token protection](../identity/conditional-access/concept-token-protection.md)
 
 ### Token protection policies are configured
 
@@ -454,7 +454,7 @@ Token protection in Microsoft Entra ID binds sign-in session tokens to the devic
 
 **Remediation action**
 
-- [Configure token protection in Conditional Access](/en-us/entra/identity/conditional-access/concept-token-protection#create-a-conditional-access-policy).
+- [Configure token protection in Conditional Access](../identity/conditional-access/concept-token-protection.md#create-a-conditional-access-policy).
 
 ### All user sign-in activity uses phishing-resistant authentication methods
 
@@ -462,8 +462,8 @@ Phishing-resistant authentication methods like passkeys and FIDO2 security keys 
 
 **Remediation action**
 
-- [Configure Conditional Access for all users with MFA strength](/en-us/entra/identity/conditional-access/policy-all-users-mfa-strength)
-- [Deploy phishing-resistant passwordless authentication](/en-us/entra/identity/authentication/how-to-deploy-phishing-resistant-passwordless-authentication)
+- [Configure Conditional Access for all users with MFA strength](../identity/conditional-access/policy-all-users-mfa-strength.md)
+- [Deploy phishing-resistant passwordless authentication](../identity/authentication/how-to-deploy-phishing-resistant-passwordless-authentication.md)
 
 ### All sign-in activity comes from managed devices
 
@@ -471,8 +471,8 @@ Requiring sign-ins from managed devices ensures that users access organizational
 
 **Remediation action**
 
-- [Require compliant or hybrid joined devices with Conditional Access](/en-us/entra/identity/conditional-access/policy-all-users-device-compliance)
-- [Configure device compliance policies in Microsoft Intune](/en-us/mem/intune/protect/device-compliance-get-started)
+- [Require compliant or hybrid joined devices with Conditional Access](../identity/conditional-access/policy-all-users-device-compliance.md)
+- [Configure device compliance policies in Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/protect/device-compliance-get-started)
 
 ### Security key authentication method enabled
 
@@ -480,8 +480,8 @@ FIDO2 security keys provide hardware-backed, phishing-resistant authentication t
 
 **Remediation action**
 
-- [Enable FIDO2 security key authentication method](/en-us/entra/identity/authentication/how-to-enable-passkey-fido2#enable-passkey-fido2-authentication-method)
-- [Manage authentication methods](/en-us/entra/identity/authentication/concept-authentication-methods-manage)
+- [Enable FIDO2 security key authentication method](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-enable-passkey-fido2#enable-passkey-fido2-authentication-method)
+- [Manage authentication methods](../identity/authentication/concept-authentication-methods-manage.md)
 
 ### Privileged roles aren't assigned to stale identities
 
@@ -489,9 +489,9 @@ Privileged roles should not remain assigned to identities that show no recent si
 
 **Remediation action**
 
-- [Review privileged role assignments using access reviews](/en-us/entra/id-governance/privileged-identity-management/pim-create-roles-and-resource-roles-review)
-- [Remove privileged role assignments from inactive identities](/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles#update-or-remove-an-existing-role-assignment)
-- [Configure automated access reviews for privileged roles](/en-us/entra/id-governance/access-reviews-overview)
+- [Review privileged role assignments using access reviews](../id-governance/privileged-identity-management/pim-create-roles-and-resource-roles-review.md)
+- [Remove privileged role assignments from inactive identities](../id-governance/privileged-identity-management/pim-resource-roles-assign-roles.md#update-or-remove-an-existing-role-assignment)
+- [Configure automated access reviews for privileged roles](../id-governance/access-reviews-overview.md)
 
 ### Restrict device code flow
 
@@ -499,7 +499,7 @@ Device code flow is a cross-device authentication flow designed for input-constr
 
 **Remediation action**
 
-- [Deploy a Conditional Access policy to block device code flow](/en-us/entra/identity/conditional-access/policy-block-authentication-flows#device-code-flow-policies).
+- [Deploy a Conditional Access policy to block device code flow](../identity/conditional-access/policy-block-authentication-flows.md#device-code-flow-policies).
 
 ### Authentication transfer is blocked
 
@@ -507,7 +507,7 @@ Blocking authentication transfer in Microsoft Entra ID is a critical security co
 
 **Remediation action**
 
-- [Deploy a Conditional Access policy to block authentication transfer](/en-us/entra/identity/conditional-access/policy-block-authentication-flows#authentication-transfer-policies)
+- [Deploy a Conditional Access policy to block authentication transfer](../identity/conditional-access/policy-block-authentication-flows.md#authentication-transfer-policies)
 
 ### Microsoft Authenticator app shows sign-in context
 
@@ -515,7 +515,7 @@ Without sign-in context, threat actors can exploit authentication fatigue by flo
 
 **Remediation action** Give users the context they need to make informed approval decisions. Configure Microsoft Authenticator notifications by setting the Authentication methods policy to include the application name and geographic location.
 
-- [Use additional context in Authenticator notifications - Authentication methods policy](/en-us/entra/identity/authentication/how-to-mfa-additional-context)
+- [Use additional context in Authenticator notifications - Authentication methods policy](../identity/authentication/how-to-mfa-additional-context.md)
 
 ### Microsoft Authenticator app report suspicious activity setting is enabled
 
@@ -525,7 +525,7 @@ When reporting is enabled for all users, any unexpected push or phone prompt can
 
 **Remediation action**
 
-- [Enable the report suspicious activity setting in the Microsoft Authenticator app](/en-us/entra/identity/authentication/howto-mfa-mfasettings#report-suspicious-activity)
+- [Enable the report suspicious activity setting in the Microsoft Authenticator app](../identity/authentication/howto-mfa-mfasettings.md#report-suspicious-activity)
 
 ### Password expiration is disabled
 
@@ -539,10 +539,10 @@ Research shows that users create weaker, more predictable passwords when they ar
 
 **Remediation action**
 
-- [Set the password expiration policy for your organization](/en-us/microsoft-365/admin/manage/set-password-expiration-policy).
+- [Set the password expiration policy for your organization](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/set-password-expiration-policy).
     - Sign in to the [Microsoft 365 admin center](https://admin.microsoft.com/). Go to **Settings** &gt; **Org Settings** &gt;\*\* Security & Privacy\*\* &gt; **Password expiration policy**. Ensure the **Set passwords to never expire** setting is checked.
-- [Disable password expiration using Microsoft Graph](/en-us/graph/api/domain-update?view=graph-rest-1.0&amp;preserve-view=true).
-- [Set individual user passwords to never expire using Microsoft Graph PowerShell](/en-us/microsoft-365/admin/add-users/set-password-to-never-expire)
+- [Disable password expiration using Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/domain-update?view=graph-rest-1.0&preserve-view=true).
+- [Set individual user passwords to never expire using Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/microsoft-365/admin/add-users/set-password-to-never-expire)
     - `Update-MgUser -UserId <UserID> -PasswordPolicies DisablePasswordExpiration`
 
 ### Smart lockout threshold set to 10 or less
@@ -553,7 +553,7 @@ Smart lockout helps lock out bad actors who try to guess your users' passwords o
 
 **Remediation action**
 
-- [Set Microsoft Entra smart lockout threshold to 10 or less](/en-us/entra/identity/authentication/howto-password-smart-lockout).
+- [Set Microsoft Entra smart lockout threshold to 10 or less](../identity/authentication/howto-password-smart-lockout.md).
 
 ### Smart lockout duration is set to a minimum of 60
 
@@ -561,7 +561,7 @@ When Smart Lockout duration is configured below the default 60 seconds, threat a
 
 **Remediation action**
 
-- [Set Smart Lockout duration to 60 seconds or higher](/en-us/entra/identity/authentication/howto-password-smart-lockout#manage-microsoft-entra-smart-lockout-values)
+- [Set Smart Lockout duration to 60 seconds or higher](../identity/authentication/howto-password-smart-lockout.md#manage-microsoft-entra-smart-lockout-values)
 
 ### Add organizational terms to the banned password list
 
@@ -571,7 +571,7 @@ The custom banned password list helps organizations plug this critical gap to pr
 
 **Remediation action**
 
-- [Learn how to enable custom banned password protection and add organizational terms](/en-us/entra/identity/authentication/tutorial-configure-custom-password-protection)
+- [Learn how to enable custom banned password protection and add organizational terms](../identity/authentication/tutorial-configure-custom-password-protection.md)
 
 ### Require multifactor authentication for device join and device registration using user action
 
@@ -579,7 +579,7 @@ Threat actors can exploit the lack of multifactor authentication during new devi
 
 **Remediation action**
 
-- [Deploy a Conditional Access policy to require multifactor authentication for device registration](/en-us/entra/identity/conditional-access/policy-all-users-device-registration).
+- [Deploy a Conditional Access policy to require multifactor authentication for device registration](../identity/conditional-access/policy-all-users-device-registration.md).
 
 ### Local Admin Password Solution is deployed
 
@@ -594,7 +594,7 @@ The automated password rotation and centralized management of LAPS closes this s
 
 **Remediation action**
 
-- [Configure Windows Local Administrator Password Solution](/en-us/entra/identity/devices/howto-manage-local-admin-passwords).
+- [Configure Windows Local Administrator Password Solution](../identity/devices/howto-manage-local-admin-passwords.md).
 
 ### Entra Connect Sync is configured with Service Principal Credentials
 
@@ -602,8 +602,8 @@ Microsoft Entra Connect Sync using user accounts instead of service principals c
 
 **Remediation action**
 
-- [Configure service principal authentication for Entra Connect](/en-us/entra/identity/hybrid/connect/authenticate-application-id?tabs=default#onboard-to-application-based-authentication)
-- [Remove legacy Directory Synchronization Accounts](/en-us/entra/identity/hybrid/connect/authenticate-application-id?tabs=default#remove-a-legacy-service-account)
+- [Configure service principal authentication for Entra Connect](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/authenticate-application-id?tabs=default#onboard-to-application-based-authentication)
+- [Remove legacy Directory Synchronization Accounts](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/authenticate-application-id?tabs=default#remove-a-legacy-service-account)
 
 ### Directory sync account is locked down to specific named location
 
@@ -620,7 +620,7 @@ Unrestricted network access allows threat actors to operate remotely from compro
 
 **Remediation action**
 
-- [Block access by location with Conditional Access](/en-us/entra/identity/conditional-access/policy-block-by-location).
+- [Block access by location with Conditional Access](../identity/conditional-access/policy-block-by-location.md).
 
 ### No usage of ADAL in the tenant
 
@@ -628,7 +628,7 @@ Microsoft ended support and security fixes for ADAL on June 30, 2023. Continued 
 
 **Remediation action**
 
-- [Migrate applications to the Microsoft Authentication Library (MSAL)](/en-us/entra/identity-platform/msal-migration)
+- [Migrate applications to the Microsoft Authentication Library (MSAL)](../identity-platform/msal-migration.md)
 
 ### Block legacy Azure AD PowerShell module
 
@@ -638,7 +638,7 @@ Block the Azure AD PowerShell module (appID: 00001111-aaaa-2222-bbbb-3333cccc444
 
 **Remediation action**
 
-- [Disable user sign-in for application](/en-us/entra/identity/enterprise-apps/disable-user-sign-in-portal)
+- [Disable user sign-in for application](../identity/enterprise-apps/disable-user-sign-in-portal.md)
 
 ### Enable Microsoft Entra ID security defaults for free tenants
 
@@ -646,4 +646,4 @@ Enabling security defaults in Microsoft Entra is essential for organizations wit
 
 **Remediation action**
 
-- [Enable security defaults in Microsoft Entra ID](/en-us/entra/fundamentals/security-defaults#enabling-security-defaults)
+- [Enable security defaults in Microsoft Entra ID](security-defaults.md#enabling-security-defaults)

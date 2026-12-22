@@ -87,12 +87,12 @@ Tests start at 10:00 local time in each region, in three waves across the Americ
 
 Before the test window for your region, take the following steps:
 
-1. Turn on security audits for the managed domain by following [Enable security and DNS audits for Microsoft Entra Domain Services](security-audit-events).
-2. Use [Sample query 7](security-audit-events#sample-query-7) to identify Kerberos RC4 ticket issuance in your environment.
+1. Turn on security audits for the managed domain by following [Enable security and DNS audits for Microsoft Entra Domain Services](security-audit-events.md).
+2. Use [Sample query 7](security-audit-events.md#sample-query-7) to identify Kerberos RC4 ticket issuance in your environment.
 3. Migrate the affected workloads to AES encryption.
 
 ## Recover if you're impacted
 
-If your workloads experience authentication failures during the test, members of the *AAD DC Administrators* group can immediately restore RC4 by using the [self-service RC4 configuration](troubleshoot-alerts#self-service-rc4-configuration) steps. Set `rc4DefaultDisablementPhase` to `1` (audit mode) and `defaultDomainSupportedEncTypes` to `60`. Changes apply within about 10 minutes.
+If your workloads experience authentication failures during the test, members of the *AAD DC Administrators* group can immediately restore RC4 by using the [self-service RC4 configuration](troubleshoot-alerts.md#self-service-rc4-configuration) steps. Set `rc4DefaultDisablementPhase` to `1` (audit mode) and `defaultDomainSupportedEncTypes` to `60`. Changes apply within about 10 minutes.
 
 File an Azure support request only if the self-service steps don't restore your workloads.

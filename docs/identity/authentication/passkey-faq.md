@@ -93,7 +93,7 @@ On Android, Authenticator only stores a passkey (private key) if the Android dev
 
 ### Can I restore or sync Authenticator passkeys to a new device?
 
-Authenticator passkeys are only device-bound and can't be synced. For more information, see [Device-bound passkeys in Microsoft Authenticator](/en-us/entra/identity/authentication/concept-authentication-authenticator-app#device-bound-passkey).
+Authenticator passkeys are only device-bound and can't be synced. For more information, see [Device-bound passkeys in Microsoft Authenticator](concept-authentication-authenticator-app.md#device-bound-passkey).
 
 ### Do I need to enable Bluetooth to perform cross-device authentication?
 
@@ -108,7 +108,7 @@ Make sure both devices have internet access and Bluetooth enabled. For cross-dev
 | Android | `cable.ua5v.com` |
 | iOS | `cable.auth.com``app-site-association.cdn-apple.com``app-site-association.networking.apple` |
 
-If your organization restricts Bluetooth usage, you can [permit Bluetooth pairing exclusively with passkey-enabled FIDO2 authenticators](/en-us/windows/security/identity-protection/passkeys/?tabs=windows%2Cintune#passkeys-in-bluetooth-restricted-environments) to allow cross-device sign-in and registration of passkeys.
+If your organization restricts Bluetooth usage, you can [permit Bluetooth pairing exclusively with passkey-enabled FIDO2 authenticators](https://learn.microsoft.com/en-us/windows/security/identity-protection/passkeys/?tabs=windows%2Cintune#passkeys-in-bluetooth-restricted-environments) to allow cross-device sign-in and registration of passkeys.
 
 ### Can I have multiple passkeys in Authenticator?
 

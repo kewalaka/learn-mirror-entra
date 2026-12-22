@@ -42,7 +42,7 @@ Microsoft and Tableau worked together so you can use application proxy to provid
 ## Prerequisites
 
 - Configure [Tableau](https://help.tableau.com/current/server/en-us/proxy.htm#azure).
-- Install a [private network connector](application-proxy-add-on-premises-application).
+- Install a [private network connector](application-proxy-add-on-premises-application.md).
 
 ## Enabling application proxy for Tableau
 
@@ -52,12 +52,12 @@ Application proxy supports the OAuth 2.0 Grant Flow, which is required for Table
 
 To publish Tableau, you need to publish an application in the Microsoft Entra admin center.
 
-- Steps 1 through 8 are detailed in the application proxy tutorial. For more information, see [Publish applications using Microsoft Entra application proxy](application-proxy-add-on-premises-application).
+- Steps 1 through 8 are detailed in the application proxy tutorial. For more information, see [Publish applications using Microsoft Entra application proxy](application-proxy-add-on-premises-application.md).
 - Information about how to find Tableau values for the application proxy fields, see the Tableau documentation.
 
 **To publish your app**:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select **New application** at the top of the page.
 4. Select **On-premises application**.

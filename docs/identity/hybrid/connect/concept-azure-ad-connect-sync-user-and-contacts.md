@@ -56,8 +56,8 @@ Keep in mind that when you add a user from another forest to the group, there is
 Important points to be aware of when synchronizing groups from Active Directory to Microsoft Entra ID:
 
 - Microsoft Entra Connect excludes built-in security groups from directory synchronization.
-- Microsoft Entra Connect doesn't support synchronizing [Primary Group memberships](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc771489%28v=ws.11%29) to Microsoft Entra ID.
-- Microsoft Entra Connect doesn't support synchronizing [Dynamic Distribution Group memberships](/en-us/exchange/recipients/dynamic-distribution-groups/dynamic-distribution-groups) to Microsoft Entra ID.
+- Microsoft Entra Connect doesn't support synchronizing [Primary Group memberships](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc771489%28v=ws.11%29) to Microsoft Entra ID.
+- Microsoft Entra Connect doesn't support synchronizing [Dynamic Distribution Group memberships](https://learn.microsoft.com/en-us/exchange/recipients/dynamic-distribution-groups/dynamic-distribution-groups) to Microsoft Entra ID.
 - To synchronize an Active Directory group to Microsoft Entra ID as a mail-enabled group:
 
     - If the group's *proxyAddress* attribute is empty, its *mail* attribute must have a value

@@ -38,34 +38,34 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra groups are used to manage users that all need the same access and permissions to resources, such as potentially restricted apps and services. Instead of adding special permissions to individual users, you create a group that applies the special permissions to every member of that group.
 
-This article covers basic group scenarios where a single group is added to a single resource and users are added as members to that group. For more complex scenarios like dynamic membership groups and rule creation, see the [Microsoft Entra user management documentation](../identity/users/).
+This article covers basic group scenarios where a single group is added to a single resource and users are added as members to that group. For more complex scenarios like dynamic membership groups and rule creation, see the [Microsoft Entra user management documentation](../identity/users/index.md).
 
-Before adding groups and members, [learn about groups and membership types](concept-learn-about-groups) to help you decide which options to use when you create a group.
+Before adding groups and members, [learn about groups and membership types](concept-learn-about-groups.md) to help you decide which options to use when you create a group.
 
 ## Prerequisites
 
 The following prerequisites are required to manage groups in Microsoft Entra:
 
-- **[User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator)** or **[Groups Administrator](../identity/role-based-access-control/permissions-reference#groups-administrator)** role is required to manage group membership settings.
+- **[User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator)** or **[Groups Administrator](../identity/role-based-access-control/permissions-reference.md#groups-administrator)** role is required to manage group membership settings.
 - An Azure subscription. If you don't have one, create a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- Access to a Microsoft Entra tenant. For more information, see [Create a new tenant](create-new-tenant).
+- Access to a Microsoft Entra tenant. For more information, see [Create a new tenant](create-new-tenant.md).
 
 ## Create a basic group and add members
 
-You can create a basic group and add your members at the same time using the Microsoft Entra admin center. You must have at least the **Groups Administrator** or **User Administrator** role assigned to create groups. Review the [appropriate Microsoft Entra roles for managing groups](../identity/role-based-access-control/delegate-by-task#groups-least-privileged-roles).
+You can create a basic group and add your members at the same time using the Microsoft Entra admin center. You must have at least the **Groups Administrator** or **User Administrator** role assigned to create groups. Review the [appropriate Microsoft Entra roles for managing groups](../identity/role-based-access-control/delegate-by-task.md#groups-least-privileged-roles).
 
 Note
 
-[Cross-tenant delegated administration](../id-governance/tenant-governance/cross-tenant-delegated-administration) uses granular delegated admin privileges (GDAP). Group creation by GDAP administrators isn't supported if the target tenant uses a group naming policy prefix or suffix that references attributes of the calling user, such as department or company name. Use an administrator account in the target tenant to create the group.
+[Cross-tenant delegated administration](../id-governance/tenant-governance/cross-tenant-delegated-administration.md) uses granular delegated admin privileges (GDAP). Group creation by GDAP administrators isn't supported if the target tenant uses a group naming policy prefix or suffix that references attributes of the calling user, such as department or company name. Use an administrator account in the target tenant to create the group.
 
 To create a basic group and add members:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../identity/role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../identity/role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups**.
 3. Select **New group**.
 
-    ![Screenshot of the 'Microsoft Entra groups' page with 'New group' option highlighted.](media/how-to-manage-groups/new-group.png)
-4. Select a **Group type**. For more information on group types, see the [learn about groups and membership types](concept-learn-about-groups) article.
+    ![Screenshot of the 'Microsoft Entra groups' page with 'New group' option highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-groups/new-group.png)
+4. Select a **Group type**. For more information on group types, see the [learn about groups and membership types](concept-learn-about-groups.md) article.
 
     - Selecting the **Microsoft 365** Group type enables the **Group email address** option.
 5. Enter a **Group name.** Choose a name that you'll remember and that makes sense for the group. A check will be performed to determine if the name is already in use. If the name is already in use, you'll be asked to change the name of your group.
@@ -79,14 +79,14 @@ To create a basic group and add members:
     - You must have at least the **Privileged Role Administrator** role.
     - Enabling this option automatically selects **Assigned** as the Membership type.
     - The ability to add roles while creating the group is added to the process.
-    - [Learn more about role-assignable groups](../identity/role-based-access-control/groups-create-eligible).
-9. Select a **Membership type.** For more information on membership types, see the [learn about groups and membership types](concept-learn-about-groups) article.
+    - [Learn more about role-assignable groups](../identity/role-based-access-control/groups-create-eligible.md).
+9. Select a **Membership type.** For more information on membership types, see the [learn about groups and membership types](concept-learn-about-groups.md) article.
 10. Optionally add **Owners** or **Members**. Members and owners can be added after creating your group.
 
     1. Select the link under **Owners** or **Members** to populate a list of every user in your directory.
     2. Choose users from the list and then select the **Select** button at the bottom of the window.
 
-    ![Screenshot of selecting members for your group during the group creation process.](media/how-to-manage-groups/add-members.png)
+    ![Screenshot of selecting members for your group during the group creation process.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-groups/add-members.png)
 11. Select **Create**. Your group is created and ready for you to manage other settings.
 
 ### Turn off group welcome email
@@ -99,14 +99,14 @@ Members and owners can be added from existing groups. The process is the same fo
 
 Note
 
-Need to add multiple members at one time? Learn about the [add members in bulk](../identity/users/groups-bulk-import-members) option.
+Need to add multiple members at one time? Learn about the [add members in bulk](../identity/users/groups-bulk-import-members.md) option.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../identity/role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../identity/role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups**.
 3. Select the group you need to manage.
 4. Select either **Members** or **Owners**.
 
-    ![Screenshot of the Group overview page with Members and Owners menu options highlighted.](media/how-to-manage-groups/groups-members-owners.png)
+    ![Screenshot of the Group overview page with Members and Owners menu options highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-groups/groups-members-owners.png)
 5. Select **+ Add** (members or owners).
 6. Scroll through the list or enter a name in the search box. You can choose multiple names at one time. When you're ready, select the **Select** button.
 
@@ -116,13 +116,13 @@ Need to add multiple members at one time? Learn about the [add members in bulk](
 
 Members and owners can be removed from existing groups. The process is the same for members and owners. You'll need the **Groups Administrator** or **User Administrator** role to remove members and owners.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../identity/role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../identity/role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups**.
 3. Select the group you need to manage.
 4. Select either **Members** or **Owners**.
 5. Check the box next to a name from the list and select the **Remove** button.
 
-    ![Screenshot of group members with a name selected and the Remove button highlighted.](media/how-to-manage-groups/groups-remove-member.png)
+    ![Screenshot of group members with a name selected and the Remove button highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-groups/groups-remove-member.png)
 
 ## Edit group settings
 
@@ -130,7 +130,7 @@ You can edit a group's name, description, or membership type. You'll need the **
 
 To edit your group settings:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../identity/role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../identity/role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups**.
 3. Scroll through the list or enter a group name in the search box. Select the group you need to manage.
 4. Select **Properties** from the side menu.
@@ -139,8 +139,8 @@ To edit your group settings:
     - **Group name.** Edit the existing group name.
     - **Group description.** Edit the existing group description.
     - **Group type.** You can't change the type of group after it's been created. To change the **Group type**, you must delete the group and create a new one.
-    - **Membership type.** Change the membership type. If you enabled the **Microsoft Entra roles can be assigned to the group** option, you can't change the membership type. For more info about the available membership types, see the [learn about groups and membership types](concept-learn-about-groups) article.
-    - **Object ID.** You can't change the Object ID, but you can copy it to use in your PowerShell commands for the group. For more info about using PowerShell cmdlets, see [Microsoft Entra cmdlets for configuring group settings](../identity/users/groups-settings-v2-cmdlets).
+    - **Membership type.** Change the membership type. If you enabled the **Microsoft Entra roles can be assigned to the group** option, you can't change the membership type. For more info about the available membership types, see the [learn about groups and membership types](concept-learn-about-groups.md) article.
+    - **Object ID.** You can't change the Object ID, but you can copy it to use in your PowerShell commands for the group. For more info about using PowerShell cmdlets, see [Microsoft Entra cmdlets for configuring group settings](../identity/users/groups-settings-v2-cmdlets.md).
 
 ## Add a group to another group
 
@@ -157,7 +157,7 @@ We currently don't support:
 - Adding security groups as members of mail-enabled security groups.
 - Adding groups as members of a role-assignable group.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../identity/role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../identity/role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups**.
 3. On the **All groups** page, search for and select the group you want to become a member of another group.
 
@@ -170,7 +170,7 @@ We currently don't support:
 
     For this exercise, we're adding "MDM policy - West" to the "MDM policy - All org" group. The "MDM - policy - West" group will have the same access as the "MDM policy - All org" group.
 
-    ![Screenshot of making a group the member of another group with Group membership from the side menu and 'Add membership' option highlighted.](media/how-to-manage-groups/nested-groups-selected.png)
+    ![Screenshot of making a group the member of another group with Group membership from the side menu and 'Add membership' option highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-groups/nested-groups-selected.png)
 
     Now you can review the "MDM policy - West - Group memberships" page to see the group and member relationship.
 
@@ -187,7 +187,7 @@ You can remove an existing Security group from another Security group; however, 
 
     For this exercise, we're now going to remove "MDM policy - West" from the "MDM policy - All org" group.
 
-    ![Screenshot of the 'Group membership' page showing both the member and the group details with 'Remove membership' option highlighted.](media/how-to-manage-groups/remove-nested-group.png)
+    ![Screenshot of the 'Group membership' page showing both the member and the group details with 'Remove membership' option highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/how-to-manage-groups/remove-nested-group.png)
 
 ## Delete a group
 
@@ -197,7 +197,7 @@ You can delete a group for any number of reasons, but typically it will be becau
 - Created a duplicate group by mistake.
 - No longer need the group.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../identity/role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../identity/role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups**.
 3. Search for and select the group you want to delete.
 4. Select **Delete**.

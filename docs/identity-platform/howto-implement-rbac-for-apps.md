@@ -32,23 +32,23 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Implement role-based access control in applications - Microsoft identity platform
 
-Role-based access control (RBAC) allows users or groups to have specific permissions to access and manage resources. Typically, implementing RBAC to protect a resource includes protecting either a web application, a single-page application (SPA), or an API. This protection could be for the entire application or API, specific areas and features, or API methods. For more information about the basics of authorization, see [Authorization basics](authorization-basics).
+Role-based access control (RBAC) allows users or groups to have specific permissions to access and manage resources. Typically, implementing RBAC to protect a resource includes protecting either a web application, a single-page application (SPA), or an API. This protection could be for the entire application or API, specific areas and features, or API methods. For more information about the basics of authorization, see [Authorization basics](authorization-basics.md).
 
-As discussed in [Role-based access control for application developers](custom-rbac-for-developers), there are three ways to implement RBAC using the Microsoft identity platform:
+As discussed in [Role-based access control for application developers](custom-rbac-for-developers.md), there are three ways to implement RBAC using the Microsoft identity platform:
 
-- **App Roles** – using the [App Roles feature in an application](howto-add-app-roles-in-apps#declare-roles-for-an-application) using logic within the application to interpret incoming app role assignments.
+- **App Roles** – using the [App Roles feature in an application](howto-add-app-roles-in-apps.md#declare-roles-for-an-application) using logic within the application to interpret incoming app role assignments.
 - **Groups** – using group assignments of an incoming identity using logic within the application to interpret the group assignments.
 - **Custom Data Store** – retrieve and interpret role assignments using logic within the application.
 
-The preferred approach is to use *App Roles* as it is the easiest to implement. This approach is supported directly by the SDKs that are used in building apps utilizing the Microsoft identity platform. For more information on how to choose an approach, see [Choose an approach](custom-rbac-for-developers#choose-an-approach).
+The preferred approach is to use *App Roles* as it is the easiest to implement. This approach is supported directly by the SDKs that are used in building apps utilizing the Microsoft identity platform. For more information on how to choose an approach, see [Choose an approach](custom-rbac-for-developers.md#choose-an-approach).
 
 ## Define app roles
 
-The first step for implementing RBAC for an application is to define the app roles for it and assign users or groups to it. This process is outlined in [How to: Add app roles to your application and receive them in the token](howto-add-app-roles-in-apps). After defining the app roles and assigning users or groups to them, access the role assignments in the tokens coming into the application and act on them accordingly.
+The first step for implementing RBAC for an application is to define the app roles for it and assign users or groups to it. This process is outlined in [How to: Add app roles to your application and receive them in the token](howto-add-app-roles-in-apps.md). After defining the app roles and assigning users or groups to them, access the role assignments in the tokens coming into the application and act on them accordingly.
 
 ## Implement RBAC in ASP.NET Core
 
-ASP.NET Core supports adding RBAC to an ASP.NET Core web application or web API. Adding RBAC allows for easy implementation by using [role checks](/en-us/aspnet/core/security/authorization/roles?view=aspnetcore-5.0&amp;preserve-view=true#adding-role-checks) with the ASP.NET Core *Authorize* attribute. It's also possible to use ASP.NET Core’s support for [policy-based role checks](/en-us/aspnet/core/security/authorization/roles?view=aspnetcore-5.0&amp;preserve-view=true#policy-based-role-checks).
+ASP.NET Core supports adding RBAC to an ASP.NET Core web application or web API. Adding RBAC allows for easy implementation by using [role checks](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/roles?view=aspnetcore-5.0&preserve-view=true#adding-role-checks) with the ASP.NET Core *Authorize* attribute. It's also possible to use ASP.NET Core’s support for [policy-based role checks](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/roles?view=aspnetcore-5.0&preserve-view=true#policy-based-role-checks).
 
 ### ASP.NET Core MVC web application
 
@@ -68,8 +68,8 @@ Implementing RBAC in an ASP.NET Core MVC web application is straightforward. It 
         dotnet add package Microsoft.Identity.Web 
         dotnet add package Microsoft.Identity.Web.UI 
         ```
-3. Follow the instructions specified in [Quickstart: Add sign-in with Microsoft to an ASP.NET Core web app](quickstart-v2-aspnet-core-webapp?view=aspnetcore-5.0&amp;preserve-view=true) to add authentication to the application.
-4. Add role checks on the controller actions as outlined in [Adding role checks](/en-us/aspnet/core/security/authorization/roles?view=aspnetcore-5.0&amp;preserve-view=true#adding-role-checks).
+3. Follow the instructions specified in [Quickstart: Add sign-in with Microsoft to an ASP.NET Core web app](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-v2-aspnet-core-webapp?view=aspnetcore-5.0&preserve-view=true) to add authentication to the application.
+4. Add role checks on the controller actions as outlined in [Adding role checks](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/roles?view=aspnetcore-5.0&preserve-view=true#adding-role-checks).
 5. Test the application by trying to access one of the protected MVC routes.
 
 ### ASP.NET Core web API
@@ -90,8 +90,8 @@ Implementing RBAC in an ASP.NET Core web API mainly involves utilizing the *Auth
         dotnet add package Microsoft.Identity.Web
         dotnet add package Swashbuckle.AspNetCore 
         ```
-3. Follow the instructions specified in [Quickstart: Add sign-in with Microsoft to an ASP.NET Core web app](quickstart-v2-aspnet-core-webapp?view=aspnetcore-5.0&amp;preserve-view=true) to add authentication to the application.
-4. Add role checks on the controller actions as outlined in [Adding role checks](/en-us/aspnet/core/security/authorization/roles?view=aspnetcore-5.0&amp;preserve-view=true#adding-role-checks).
+3. Follow the instructions specified in [Quickstart: Add sign-in with Microsoft to an ASP.NET Core web app](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-v2-aspnet-core-webapp?view=aspnetcore-5.0&preserve-view=true) to add authentication to the application.
+4. Add role checks on the controller actions as outlined in [Adding role checks](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/roles?view=aspnetcore-5.0&preserve-view=true#adding-role-checks).
 5. Call the API from a client application. See [Angular single-page application calling ASP.NET Core web API and using App Roles to implement Role-Based Access Control](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/samples/msal-angular-samples) for an end to end sample.
 
 ## Implement RBAC in other platforms

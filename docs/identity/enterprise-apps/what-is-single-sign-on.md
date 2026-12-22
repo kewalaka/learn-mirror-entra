@@ -114,7 +114,7 @@ A successful SSO rollout depends on app hosting, user needs, and integration opt
 - **On-premises apps** can use federation protocols or password-based SSO through Application Proxy.
 - **Hybrid scenarios** might combine approaches, based on each app's needs.
 
-For comprehensive planning guidance, see [Plan a single sign-on deployment](plan-sso-deployment) for organizations and [Plan SSO integration for ISV applications](plan-sso-integration-isv) for application developers.
+For comprehensive planning guidance, see [Plan a single sign-on deployment](plan-sso-deployment.md) for organizations and [Plan SSO integration for ISV applications](plan-sso-integration-isv.md) for application developers.
 
 ## User experience: My Apps portal
 

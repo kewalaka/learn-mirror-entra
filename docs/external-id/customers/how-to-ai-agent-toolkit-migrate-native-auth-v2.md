@@ -39,11 +39,11 @@ Use the `eeid-native-auth-migrate-v2` skill to migrate an existing app's native 
 
 You can migrate sign-in, sign-up, and self-service password reset together or one flow at a time. Multifactor authentication and strong authentication method registration move with the flow they belong to.
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 ## Prerequisites
 
-- Completion of [Install the AI agent toolkit](how-to-install-ai-agent-toolkit).
+- Completion of [Install the AI agent toolkit](how-to-install-ai-agent-toolkit.md).
 - An existing app that uses native authentication V1, with source code the agent can inspect and change.
 
 Build and unit test tools are recommended for validation, but they aren't required to use the skill. If you choose to run validation commands, make sure your project's tools are available.

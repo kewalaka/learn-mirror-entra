@@ -39,12 +39,12 @@ Use application permissions when an autonomous agent calls Microsoft Graph witho
 
 ## Prerequisites
 
-- Completion of [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities), including the agent's registration and client ID.
+- Completion of [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities.md), including the agent's registration and client ID.
 - Administrator consent for the Microsoft Graph application permission `Organization.Read.All` on the Agent ID.
 
 ## Configure access
 
-1. [Grant the Microsoft Graph application permission `Organization.Read.All`](grant-application-permissions-agent-identity) to the Agent ID and have an administrator consent to it.
+1. [Grant the Microsoft Graph application permission `Organization.Read.All`](grant-application-permissions-agent-identity.md) to the Agent ID and have an administrator consent to it.
 2. Configure a sidecar API, such as `graph-app`, with the Microsoft Graph base URL and `https://graph.microsoft.com/.default` scope.
 
 Application permissions can provide broad tenant access. Grant only the permissions required by the scenario.
@@ -67,7 +67,7 @@ Add an app-only profile for Microsoft Graph with the configured client ID:
 }
 ```
 
-For the blueprint identity, credential, and container configuration, see [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities).
+For the blueprint identity, credential, and container configuration, see [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities.md).
 
 ## Read the organization with Microsoft Graph
 
@@ -97,4 +97,4 @@ async function getOrganizationAsAgent() {
 }
 ```
 
-Call `getOrganizationAsAgent()` from the agent. A successful request returns `200 OK` and one organization object containing its ID and display name. If Graph returns `403`, verify that `Organization.Read.All` is granted to the Agent ID and admin consent is current; then retry. If the sidecar returns `401`, check token acquisition and the `graph-app` profile. Don't log the authorization header. See the [List organizations API](/en-us/graph/api/organization-list) for its application permission requirements.
+Call `getOrganizationAsAgent()` from the agent. A successful request returns `200 OK` and one organization object containing its ID and display name. If Graph returns `403`, verify that `Organization.Read.All` is granted to the Agent ID and admin consent is current; then retry. If the sidecar returns `401`, check token acquisition and the `graph-app` profile. Don't log the authorization header. See the [List organizations API](https://learn.microsoft.com/en-us/graph/api/organization-list) for its application permission requirements.

@@ -136,7 +136,7 @@ The baseline security profile applies to any internet traffic tunneled through G
     It can take up to 20 minutes for the policy to apply to your client device.
 3. Verify that the webpages don't load.
 
-    ![Screenshot that shows connection reset.](media/tutorial-internet-access-web-content-filtering/connection-reset-error.png)
+    ![Screenshot that shows connection reset.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-web-content-filtering/connection-reset-error.png)
 
 You received this error message because you didn't enable Transport Layer Security (TLS) inspection, which provides a customizable block message and unlocks more security capabilities. You see a more user-friendly error message in the TLS inspection tutorial.
 

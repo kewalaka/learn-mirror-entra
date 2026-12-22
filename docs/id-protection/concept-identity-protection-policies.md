@@ -37,17 +37,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Risk-based access control policies can be applied to protect organizations when a sign-in or user is detected to be at risk.
 
-![Diagram of user, location, device, application, and risk signals informing Conditional Access decisions, including requiring identity verification.](media/concept-identity-protection-policies/risk-based-conditional-access-diagram.png)
+![Diagram of user, location, device, application, and risk signals informing Conditional Access decisions, including requiring identity verification.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-identity-protection-policies/risk-based-conditional-access-diagram.png)
 
-Microsoft Entra Conditional Access offers two user-specific risk conditions powered by Microsoft Entra ID Protection signals: **[Sign-in risk](../identity/conditional-access/concept-conditional-access-conditions#sign-in-risk)** and **[User risk](../identity/conditional-access/concept-conditional-access-conditions#user-risk)**. Organizations can create risk-based Conditional Access policies by configuring these two risk conditions and choosing an access control method. During each sign-in, ID Protection sends the detected risk levels to Conditional Access, and the risk-based policies apply if the policy conditions are satisfied.
+Microsoft Entra Conditional Access offers two user-specific risk conditions powered by Microsoft Entra ID Protection signals: **[Sign-in risk](../identity/conditional-access/concept-conditional-access-conditions.md#sign-in-risk)** and **[User risk](../identity/conditional-access/concept-conditional-access-conditions.md#user-risk)**. Organizations can create risk-based Conditional Access policies by configuring these two risk conditions and choosing an access control method. During each sign-in, ID Protection sends the detected risk levels to Conditional Access, and the risk-based policies apply if the policy conditions are satisfied.
 
 You might require multifactor authentication when the sign-in risk level is medium or high. Users are only prompted at that level.
 
-![Diagram that shows a conceptual risk-based Conditional Access policy with self-remediation.](media/concept-identity-protection-policies/risk-based-conditional-access-policy-example.png)
+![Diagram that shows a conceptual risk-based Conditional Access policy with self-remediation.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-identity-protection-policies/risk-based-conditional-access-policy-example.png)
 
 The previous example also demonstrates a main benefit of a risk-based policy: **automatic risk remediation**. When a user successfully completes the required access control, like a secure password change, their risk is remediated. That sign-in session and user account are no longer at risk, and no action is needed from the administrator.
 
-Allowing users to self-remediate using this process significantly reduces the risk investigation and remediation burden on administrators while protecting your organization from security compromises. More information about risk remediation can be found in the article, [Remediate risks and unblock users](howto-identity-protection-remediate-unblock).
+Allowing users to self-remediate using this process significantly reduces the risk investigation and remediation burden on administrators while protecting your organization from security compromises. More information about risk remediation can be found in the article, [Remediate risks and unblock users](howto-identity-protection-remediate-unblock.md).
 
 Note
 
@@ -66,7 +66,7 @@ Policies requiring either #1 or #2 forces end users to remediate their user risk
 
 ## Require risk remediation control
 
-This control uses adaptive risk remediation to let you author a Conditional Access risk policy that accommodates all authentication methods, including password-based and passwordless. This means that when you select "Require risk remediation" in your policy's grant controls, Microsoft Entra ID Protection manages the appropriate remediation flow based on the threat observed and the user's authentication method. For detailed steps on how to enable adaptive risk remediation, see [Configure risk policies](howto-identity-protection-configure-risk-policies#microsoft-recommendations).
+This control uses adaptive risk remediation to let you author a Conditional Access risk policy that accommodates all authentication methods, including password-based and passwordless. This means that when you select "Require risk remediation" in your policy's grant controls, Microsoft Entra ID Protection manages the appropriate remediation flow based on the threat observed and the user's authentication method. For detailed steps on how to enable adaptive risk remediation, see [Configure risk policies](howto-identity-protection-configure-risk-policies.md#microsoft-recommendations).
 
 - **Password authentication**: Risky user has an active risk detection, such as a leaked credential, password spray, or session history involving a compromised password. The user is prompted to perform a secure password change and when completed, their previous sessions are revoked.
 - **Passwordless authentication**: Risky user has an active risk detection, but it doesn't involve a compromised password. Possible risk detections include anomalous token, impossible travel, or unfamiliar sign-in properties. The user's sessions are revoked and they're prompted to sign in again.
@@ -86,7 +86,7 @@ This control uses adaptive risk remediation to let you author a Conditional Acce
 
 The **Require Identity Verification (preview)** grant control lets users remediate risk by verifying their identity in supported scenarios. Use this control in a Conditional Access policy with a **User risk** or **Sign-in risk** condition to require identity verification when the detected risk matches the policy. Create separate policies for the two risk conditions.
 
-An eligible identity verification profile is a prerequisite for a policy that uses this grant control to work. Before configuring the policy, [create and configure an identity verification profile](../identity/authentication/concept-authentication-verified-id#create-and-manage-identity-verification-profiles) with **Profile purpose** set to **All** or **Verification** and a provider and credential type that support your risk scenario. For tenant-issued credentials, select **Verification**. Don't use an **Onboarding**- or **Recovery**-purpose profile for the risk-based resource-access policy.
+An eligible identity verification profile is a prerequisite for a policy that uses this grant control to work. Before configuring the policy, [create and configure an identity verification profile](../identity/authentication/concept-authentication-verified-id.md#create-and-manage-identity-verification-profiles) with **Profile purpose** set to **All** or **Verification** and a provider and credential type that support your risk scenario. For tenant-issued credentials, select **Verification**. Don't use an **Onboarding**- or **Recovery**-purpose profile for the risk-based resource-access policy.
 
 - **Policy configuration:** Select an identity verification profile and credential type that support the risk scenario, and apply the identity verification grant control to your risk-based policy.
 - **User experience:** When the policy applies, the user completes the required identity verification challenge. Microsoft Entra ID Protection can use the successful verification result to remediate the applicable risk.
@@ -98,11 +98,11 @@ Note
 
 **Require Identity Verification (preview)** is independent of the **Require risk remediation** control described earlier. **Require risk remediation** manages adaptive remediation based on the observed threat and authentication method; selecting it doesn't automatically require an identity verification challenge.
 
-Follow the existing guidance to [configure identity verification for risk](howto-identity-protection-configure-risk-policies#configure-identity-verification-for-risk), [complete the verification journey](concept-identity-protection-user-experience#identity-verification-for-risk), and [validate the remediation outcome](howto-identity-protection-remediate-unblock#validate-identity-verification-remediation). Review the risk targeted by the triggering policy; don't infer that every risk was cleared.
+Follow the existing guidance to [configure identity verification for risk](howto-identity-protection-configure-risk-policies.md#configure-identity-verification-for-risk), [complete the verification journey](concept-identity-protection-user-experience.md#identity-verification-for-risk), and [validate the remediation outcome](howto-identity-protection-remediate-unblock.md#validate-identity-verification-remediation). Review the risk targeted by the triggering policy; don't infer that every risk was cleared.
 
-For licensing specific to this integration, see [identity verification licensing](../fundamentals/licensing#identity-verification).
+For licensing specific to this integration, see [identity verification licensing](../fundamentals/licensing.md#identity-verification).
 
-[![Screenshot of the Conditional Access Grant pane with Grant access selected and Require identity verification checked.](../identity/conditional-access/media/policy-require-identity-verification/require-identity-verification-grant-control.png)](../identity/conditional-access/media/policy-require-identity-verification/require-identity-verification-grant-control.png#lightbox)
+[![Screenshot of the Conditional Access Grant pane with Grant access selected and Require identity verification checked.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/policy-require-identity-verification/require-identity-verification-grant-control.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/policy-require-identity-verification/require-identity-verification-grant-control.png#lightbox)
 
 ## Sign-in risk-based Conditional Access policy
 
@@ -116,7 +116,7 @@ During each sign-in, ID Protection analyzes hundreds of signals in real-time and
 
 If risks are detected on a sign-in, users can perform the required access control such as multifactor authentication to self-remediate and close the risky sign-in event to prevent unnecessary noise for administrators.
 
-![Screenshot of a sign-in risk-based Conditional Access policy.](media/concept-identity-protection-policies/sign-in-risk-policy.png)
+![Screenshot of a sign-in risk-based Conditional Access policy.](https://learn.microsoft.com/en-us/entra/id-protection/media/concept-identity-protection-policies/sign-in-risk-policy.png)
 
 Note
 
@@ -124,7 +124,7 @@ If your sign-in risk policy requires multifactor authentication, users must have
 
 ## Migrate ID Protection risk policies to Conditional Access
 
-If you have the legacy **user risk policy** or **sign-in risk policy** enabled in ID Protection (formerly Identity Protection), [migrate them to Conditional Access](howto-identity-protection-configure-risk-policies#migrate-risk-policies-to-conditional-access).
+If you have the legacy **user risk policy** or **sign-in risk policy** enabled in ID Protection (formerly Identity Protection), [migrate them to Conditional Access](howto-identity-protection-configure-risk-policies.md#migrate-risk-policies-to-conditional-access).
 
 Warning
 
@@ -144,4 +144,4 @@ Configuring risk policies in Conditional Access provides benefits like the abili
 
 ID Protection helps organizations roll out Microsoft Entra multifactor authentication using a policy requiring registration at sign-in. Enabling this policy ensures new users in your organization register for MFA on their first day. Multifactor authentication is one of the self-remediation methods for risk events within ID Protection. Self-remediation allows your users to take action on their own to reduce helpdesk call volume.
 
-Learn more about Microsoft Entra multifactor authentication in the article, [How it works: Microsoft Entra multifactor authentication](../identity/authentication/concept-mfa-howitworks).
+Learn more about Microsoft Entra multifactor authentication in the article, [How it works: Microsoft Entra multifactor authentication](../identity/authentication/concept-mfa-howitworks.md).

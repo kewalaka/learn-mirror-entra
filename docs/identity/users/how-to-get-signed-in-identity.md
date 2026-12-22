@@ -39,7 +39,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article gives simple steps to get the identity of the currently signed in account. You can use this identity information later to grant role-based access control access to the signed in account to either manage data or resources in Azure.
 
-The current Azure CLI session could be signed in with a human identity (your account), a managed identity, a workload identity, or a service principal. No matter what type of identity you use with Azure CLI, to steps to get the details of the identity can be similar. For more information, see [Microsoft Entra identity fundamentals](/en-us/entra/fundamentals/identity-fundamental-concepts#identity).
+The current Azure CLI session could be signed in with a human identity (your account), a managed identity, a workload identity, or a service principal. No matter what type of identity you use with Azure CLI, to steps to get the details of the identity can be similar. For more information, see [Microsoft Entra identity fundamentals](../../fundamentals/identity-fundamental-concepts.md#identity).
 
 ## Prerequisites
 
@@ -47,24 +47,24 @@ The current Azure CLI session could be signed in with a human identity (your acc
 
 ::: zone pivot="interface-cli"
 
-- Use the Bash environment in [Azure Cloud Shell](/en-us/azure/cloud-shell/overview). For more information, see [Get started with Azure Cloud Shell](/en-us/azure/cloud-shell/quickstart).
+- Use the Bash environment in [Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/overview). For more information, see [Get started with Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/quickstart).
 
-    [![](../../reusable-content/azure-cli/media/hdi-launch-cloud-shell.png)](https://shell.azure.com)
-- If you prefer to run CLI reference commands locally, [install](/en-us/cli/azure/install-azure-cli) the Azure CLI. If you're running on Windows or macOS, consider running Azure CLI in a Docker container. For more information, see [How to run the Azure CLI in a Docker container](/en-us/cli/azure/run-azure-cli-docker).
+    [![](https://learn.microsoft.com/en-us/entra/reusable-content/azure-cli/media/hdi-launch-cloud-shell.png)](https://shell.azure.com)
+- If you prefer to run CLI reference commands locally, [install](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) the Azure CLI. If you're running on Windows or macOS, consider running Azure CLI in a Docker container. For more information, see [How to run the Azure CLI in a Docker container](https://learn.microsoft.com/en-us/cli/azure/run-azure-cli-docker).
 
-    - If you're using a local installation, sign in to the Azure CLI by using the [az login](/en-us/cli/azure/reference-index#az-login) command. To finish the authentication process, follow the steps displayed in your terminal. For other sign-in options, see [Authenticate to Azure using Azure CLI](/en-us/cli/azure/authenticate-azure-cli).
-    - When you're prompted, install the Azure CLI extension on first use. For more information about extensions, see [Use and manage extensions with the Azure CLI](/en-us/cli/azure/azure-cli-extensions-overview).
-    - Run [az version](/en-us/cli/azure/reference-index?#az-version) to find the version and dependent libraries that are installed. To upgrade to the latest version, run [az upgrade](/en-us/cli/azure/reference-index?#az-upgrade).
+    - If you're using a local installation, sign in to the Azure CLI by using the [az login](https://learn.microsoft.com/en-us/cli/azure/reference-index#az-login) command. To finish the authentication process, follow the steps displayed in your terminal. For other sign-in options, see [Authenticate to Azure using Azure CLI](https://learn.microsoft.com/en-us/cli/azure/authenticate-azure-cli).
+    - When you're prompted, install the Azure CLI extension on first use. For more information about extensions, see [Use and manage extensions with the Azure CLI](https://learn.microsoft.com/en-us/cli/azure/azure-cli-extensions-overview).
+    - Run [az version](https://learn.microsoft.com/en-us/cli/azure/reference-index?#az-version) to find the version and dependent libraries that are installed. To upgrade to the latest version, run [az upgrade](https://learn.microsoft.com/en-us/cli/azure/reference-index?#az-upgrade).
 
 ::: zone-end
 
 ::: zone pivot="interface-shell"
 
 - If you choose to use Azure PowerShell locally:
-    - [Install the latest version of the Az PowerShell module](/en-us/powershell/azure/install-azure-powershell).
-    - Connect to your Azure account using the [Connect-AzAccount](/en-us/powershell/module/az.accounts/connect-azaccount) cmdlet.
+    - [Install the latest version of the Az PowerShell module](https://learn.microsoft.com/en-us/powershell/azure/install-azure-powershell).
+    - Connect to your Azure account using the [Connect-AzAccount](https://learn.microsoft.com/en-us/powershell/module/az.accounts/connect-azaccount) cmdlet.
 - If you choose to use Azure Cloud Shell:
-    - See [Overview of Azure Cloud Shell](/en-us/azure/cloud-shell/overview) for more information.
+    - See [Overview of Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/overview) for more information.
 
 ::: zone-end
 
@@ -74,7 +74,7 @@ Use the command line to query the graph for information about your account's uni
 
 ::: zone pivot="interface-cli"
 
-1. Get the details for the currently logged-in account using [`az ad signed-in-user`](/en-us/cli/azure/ad/signed-in-user#az-ad-signed-in-user-show).
+1. Get the details for the currently logged-in account using [`az ad signed-in-user`](https://learn.microsoft.com/en-us/cli/azure/ad/signed-in-user#az-ad-signed-in-user-show).
 
     ```azurecli
     az ad signed-in-user show
@@ -111,24 +111,24 @@ Use the in-portal panes for Microsoft Entra ID to get details of your currently 
 1. Sign in to the Azure portal (https://portal.azure.com).
 2. On the **Home** pane, locate and select the **Microsoft Entra ID** option.
 
-    [![Screenshot of the Microsoft Entra ID option in the 'Home' page of the Azure portal.](media/get-signed-in-identity/home-entra-id-option.png)](media/get-signed-in-identity/home-entra-id-option-full.png#lightbox)
+    [![Screenshot of the Microsoft Entra ID option in the 'Home' page of the Azure portal.](https://learn.microsoft.com/en-us/entra/identity/users/media/get-signed-in-identity/home-entra-id-option.png)](https://learn.microsoft.com/en-us/entra/identity/users/media/get-signed-in-identity/home-entra-id-option-full.png#lightbox)
 
     Tip
 
     If this option isn't listed, select **More services** and then search for **Microsoft Entra ID** using the search term **"Entra"**.
 3. Within the **Overview** pane for the Microsoft Entra ID tenant, select **Users** inside the **Manage** section of the service menu.
 
-    ![Screenshot of the 'Users' option in the service menu for the Microsoft Entra ID tenant.](media/get-signed-in-identity/users-option-service-menu.png)
+    ![Screenshot of the 'Users' option in the service menu for the Microsoft Entra ID tenant.](https://learn.microsoft.com/en-us/entra/identity/users/media/get-signed-in-identity/users-option-service-menu.png)
 4. In the list of users, select the identity (user) that you want to get more details about.
 
-    ![Screenshot of the list of users for a Microsoft Entra ID tenant with an example user highlighted.](media/get-signed-in-identity/users-list.png)
+    ![Screenshot of the list of users for a Microsoft Entra ID tenant with an example user highlighted.](https://learn.microsoft.com/en-us/entra/identity/users/media/get-signed-in-identity/users-list.png)
 
     Note
 
     This screenshot illustrates an example user named *"Kai Carter"* with a principal of `kai@adventure-works.com`.
 5. On the details pane for the specific user, observe the value of the **Object ID** property.
 
-    ![Screenshot of the details pane for a specific user in a Microsoft Entra ID tenant with their unique 'Object ID' highlighted.](media/get-signed-in-identity/user-details.png)
+    ![Screenshot of the details pane for a specific user in a Microsoft Entra ID tenant with their unique 'Object ID' highlighted.](https://learn.microsoft.com/en-us/entra/identity/users/media/get-signed-in-identity/user-details.png)
 
     Tip
 
@@ -138,7 +138,7 @@ Use the in-portal panes for Microsoft Entra ID to get details of your currently 
 
 ::: zone pivot="interface-shell"
 
-1. Get the details for the currently logged-in account using [`Get-AzADUser`](/en-us/powershell/module/az.resources/get-azaduser).
+1. Get the details for the currently logged-in account using [`Get-AzADUser`](https://learn.microsoft.com/en-us/powershell/module/az.resources/get-azaduser).
 
     ```azurepowershell
     Get-AzADUser -SignedIn | Format-List `

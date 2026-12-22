@@ -44,9 +44,9 @@ The following scenarios for users in a hybrid environment are supported:
 
 To get started with FIDO2 security keys and hybrid access to on-premises resources, see the following articles:
 
-- [Passwordless security keys](howto-authentication-passwordless-security-key)
-- [Passwordless Windows 10](howto-authentication-passwordless-security-key-windows)
-- [Passwordless on-premises](howto-authentication-passwordless-security-key-on-premises)
+- [Passwordless security keys](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-security-key)
+- [Passwordless Windows 10](howto-authentication-passwordless-security-key-windows.md)
+- [Passwordless on-premises](howto-authentication-passwordless-security-key-on-premises.md)
 
 ## Known issues
 

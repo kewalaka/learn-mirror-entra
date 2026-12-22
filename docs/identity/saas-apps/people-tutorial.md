@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - People single sign-on (SSO) enabled subscription.
 
@@ -68,12 +68,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of People into Microsoft Entra ID, you need to add People from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **People** in the search box.
 4. Select **People** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for People
 
@@ -92,12 +92,12 @@ To configure and test Microsoft Entra SSO with People, perform the following ste
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **People** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     a. In the **Sign-on URL** text box, type a URL using the following pattern: `https://<company name>.peoplehr.net`
@@ -111,27 +111,27 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Sign-On URL and Reply URL. Contact [People Client support team](mailto:customerservices@peoplehr.com) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up People** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure People SSO
 
 1. In a different web browser window, sign in to your People company site as an administrator
 2. In the menu on the left side, select **Settings**.
 
-    ![Screenshot that shows the left-side menu with &quot;Settings&quot; selected.](media/people-tutorial/settings.png)
+    ![Screenshot that shows the left-side menu with &quot;Settings&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/people-tutorial/settings.png)
 3. Select **Company**.
 
-    ![Screenshot that shows &quot;Company&quot; selected from the &quot;Settings&quot; menu.](media/people-tutorial/company.png)
+    ![Screenshot that shows &quot;Company&quot; selected from the &quot;Settings&quot; menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/people-tutorial/company.png)
 4. On the **Upload 'Single Sign On' SAML meta-data file**, select **Browse** to upload the downloaded metadata file.
 
-    ![Configure Single Sign-On](media/people-tutorial/xml.png)
+    ![Configure Single Sign-On](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/people-tutorial/xml.png)
 
 ### Create People test user
 
@@ -149,10 +149,10 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 1. Open People Mobile application. On the sign in page, enter the **Email ID** and then select **Single Sign On**.
 
-    ![The sign in](media/people-tutorial/test01.png)
+    ![The sign in](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/people-tutorial/test01.png)
 2. Enter **organization UserID** and select **Next**.
 
-    ![The email](media/people-tutorial/test02.png)
+    ![The email](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/people-tutorial/test02.png)
 3. Finally after successful sign in, the application homepage is displayed shown below:
 
-    ![The once](media/people-tutorial/test03.png)
+    ![The once](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/people-tutorial/test03.png)

@@ -37,7 +37,7 @@ To sign in a user, your application must send a login request to the Microsoft E
 
 ## Prerequisites
 
-- [Quickstart: Register an app in Microsoft Entra ID](quickstart-register-app).
+- [Quickstart: Register an app in Microsoft Entra ID](quickstart-register-app.md).
 
 ## Add a redirect URI
 
@@ -61,4 +61,4 @@ Follow these steps to configure settings based on your target platform or device
 
 ### Redirect URI restrictions
 
-There are some restrictions on the format of the redirect URIs you add to an app registration. For details about these restrictions, see [Redirect URI (reply URL) restrictions and limitations](reply-url).
+There are some restrictions on the format of the redirect URIs you add to an app registration. For details about these restrictions, see [Redirect URI (reply URL) restrictions and limitations](reply-url.md).

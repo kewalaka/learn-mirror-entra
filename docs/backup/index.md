@@ -39,28 +39,28 @@ Learn how to use Microsoft Entra Backup and Recovery to protect your tenant from
 
 ### Overview
 
-- [What is Microsoft Entra Backup and Recovery?](overview)
+- [What is Microsoft Entra Backup and Recovery?](overview.md)
 
 ### Concept
 
-- [Standard and Premium plans](backup-recovery-plans)
-- [Premium pricing](backup-recovery-premium-pricing)
-- [Backup, difference report, and recovery model](backup-difference-report-recovery-model)
-- [Supported objects and recoverable properties](scope-supported-objects-limitations)
-- [Soft deletion](soft-deletion)
+- [Standard and Premium plans](backup-recovery-plans.md)
+- [Premium pricing](backup-recovery-premium-pricing.md)
+- [Backup, difference report, and recovery model](backup-difference-report-recovery-model.md)
+- [Supported objects and recoverable properties](scope-supported-objects-limitations.md)
+- [Soft deletion](soft-deletion.md)
 
 ## How-to guides
 
 ### How-To Guide
 
-- [View available backups](view-available-backups)
-- [Configure Hard Deletion Protection](configure-hard-deletion-protection)
-- [Create and review difference reports](create-review-difference-reports)
-- [Recover objects](recover-objects)
-- [Review recovery history](review-recovery-history)
+- [View available backups](view-available-backups.md)
+- [Configure Hard Deletion Protection](configure-hard-deletion-protection.md)
+- [Create and review difference reports](create-review-difference-reports.md)
+- [Recover objects](recover-objects.md)
+- [Review recovery history](review-recovery-history.md)
 
 ## Troubleshooting
 
 ### How-To Guide
 
-- [Troubleshoot Backup and Recovery](troubleshooting)
+- [Troubleshoot Backup and Recovery](troubleshooting.md)

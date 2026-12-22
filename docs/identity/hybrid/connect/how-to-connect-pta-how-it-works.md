@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra Connect: Pass-through Authentication - How it works - Microsoft Entra ID
 
-This article is an overview of how Microsoft Entra pass-through authentication works. For deep technical and security information, see the [Security deep dive](how-to-connect-pta-security-deep-dive) article.
+This article is an overview of how Microsoft Entra pass-through authentication works. For deep technical and security information, see the [Security deep dive](how-to-connect-pta-security-deep-dive.md) article.
 
 ## How does Microsoft Entra pass-through authentication work?
 
@@ -62,4 +62,4 @@ When a user tries to sign in to an application secured by Microsoft Entra ID, an
 
 The following diagram illustrates all the components and the steps involved:
 
-![Pass-through Authentication](media/how-to-connect-pta-how-it-works/pta2.png)
+![Pass-through Authentication](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-pta-how-it-works/pta2.png)

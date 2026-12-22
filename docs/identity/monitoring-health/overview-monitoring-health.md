@@ -50,11 +50,11 @@ This article describes the types of activity logs available in Microsoft Entra I
 
 Activity logs help you understand the behavior of users in your organization. There are three types of activity logs in Microsoft Entra ID:
 
-- [**Audit logs**](concept-audit-logs) include the history of every task performed in your tenant.
-- [**Sign-in logs**](concept-sign-ins) capture the sign-in attempts of your users and client applications.
-- [**Provisioning logs**](concept-provisioning-logs) provide information around users provisioned in your tenant through a third party service.
+- [**Audit logs**](concept-audit-logs.md) include the history of every task performed in your tenant.
+- [**Sign-in logs**](concept-sign-ins.md) capture the sign-in attempts of your users and client applications.
+- [**Provisioning logs**](concept-provisioning-logs.md) provide information around users provisioned in your tenant through a third party service.
 
-The activity logs can be viewed in the Azure portal or using the Microsoft Graph API. Activity logs can also be routed to various endpoints for storage or analysis. To learn about all of the options for viewing the activity logs, see [How to access activity logs](howto-access-activity-logs).
+The activity logs can be viewed in the Azure portal or using the Microsoft Graph API. Activity logs can also be routed to various endpoints for storage or analysis. To learn about all of the options for viewing the activity logs, see [How to access activity logs](howto-access-activity-logs.md).
 
 ### Audit logs
 
@@ -84,11 +84,11 @@ You can use the provisioning logs to find answers to questions like:
 
 Reviewing the data in the Microsoft Entra activity logs can provide helpful information for IT administrators. To streamline the process of reviewing data on key scenarios, we've created several reports on common scenarios that use the activity logs.
 
-- [Identity Protection](../../id-protection/overview-identity-protection) uses sign-in data to create reports on risky users and sign-in activities.
-- Activity related to your applications, such as service principal and app credential activity, are used to create reports in [Usage and insights](concept-usage-insights-report).
-- [Microsoft Entra workbooks](overview-workbooks) provide a customizable way to view and analyze the activity logs.
-- Use [Microsoft Entra recommendations](overview-recommendations) to monitor and improve your tenant's security.
-- [Microsoft Entra Health](concept-microsoft-entra-health) capture global service level agreement attainment and health signals for several key scenarios.
+- [Identity Protection](../../id-protection/overview-identity-protection.md) uses sign-in data to create reports on risky users and sign-in activities.
+- Activity related to your applications, such as service principal and app credential activity, are used to create reports in [Usage and insights](concept-usage-insights-report.md).
+- [Microsoft Entra workbooks](overview-workbooks.md) provide a customizable way to view and analyze the activity logs.
+- Use [Microsoft Entra recommendations](overview-recommendations.md) to monitor and improve your tenant's security.
+- [Microsoft Entra Health](concept-microsoft-entra-health.md) capture global service level agreement attainment and health signals for several key scenarios.
 
 ## Identity monitoring and tenant health
 
@@ -96,9 +96,9 @@ Reviewing Microsoft Entra activity logs is the first step in maintaining and imp
 
 Monitoring Microsoft Entra activity logs requires routing the log data to a monitoring and analysis solution. Endpoints include Azure Monitor logs, Microsoft Sentinel, or a third-party solution third-party Security Information and Event Management (SIEM) tool.
 
-- [Stream logs to an event hub to integrate with third-party SIEM tools.](howto-stream-logs-to-event-hub)
-- [Integrate logs with Azure Monitor logs.](howto-integrate-activity-logs-with-azure-monitor-logs)
-- [Analyze logs with Azure Monitor logs and Log Analytics.](howto-analyze-activity-logs-log-analytics)
+- [Stream logs to an event hub to integrate with third-party SIEM tools.](howto-stream-logs-to-event-hub.md)
+- [Integrate logs with Azure Monitor logs.](howto-integrate-activity-logs-with-azure-monitor-logs.md)
+- [Analyze logs with Azure Monitor logs and Log Analytics.](howto-analyze-activity-logs-log-analytics.md)
 
 ## Use cases
 
@@ -113,6 +113,6 @@ How you use the logs, reports, and monitoring services available depends on your
 
 With Microsoft Entra monitoring, you can route Microsoft Entra activity logs and retain them for long-term reporting and analysis to gain environment insights, and integrate it with SIEM tools. Use the following decision flow chart to help select an architecture.
 
-![Graphic of decision matrix for business-need architecture.](media/overview-monitoring-health/deploy-reporting-flow-diagram.png)
+![Graphic of decision matrix for business-need architecture.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/overview-monitoring-health/deploy-reporting-flow-diagram.png)
 
-For an overview of how to access, store, and analyze activity logs, see [How to access activity logs](howto-access-activity-logs).
+For an overview of how to access, store, and analyze activity logs, see [How to access activity logs](howto-access-activity-logs.md).

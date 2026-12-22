@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - SkyDesk Email single sign-on (SSO) enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of SkyDesk Email into Microsoft Entra ID, you need to add SkyDesk Email from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **SkyDesk Email** in the search box.
 4. Select **SkyDesk Email** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for SkyDesk Email
 
@@ -91,53 +91,53 @@ To configure and test Microsoft Entra SSO with SkyDesk Email, perform the follow
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **SkyDesk Email** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following step:
 
     In the **Sign-on URL** text box, type a URL using the following pattern: `https://mail.skydesk.jp/portal/<companyname>`
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up SkyDesk Email** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure SkyDesk Email SSO
 
 1. In a different web browser, sign-on to your SkyDesk Email account as administrator.
 2. In the menu on the top, select **Setup**, and select **Org**.
 
-    ![Screenshot shows Org selected from the Setup menu.](media/skydeskemail-tutorial/menu.png)
+    ![Screenshot shows Org selected from the Setup menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/skydeskemail-tutorial/menu.png)
 3. Select **Domains** from the left panel.
 
-    ![Screenshot shows Domains selected from Control Panel.](media/skydeskemail-tutorial/domain.png)
+    ![Screenshot shows Domains selected from Control Panel.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/skydeskemail-tutorial/domain.png)
 4. Select **Add Domain**.
 
-    ![Screenshot shows Add Domain selected.](media/skydeskemail-tutorial/user.png)
+    ![Screenshot shows Add Domain selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/skydeskemail-tutorial/user.png)
 5. Enter your Domain name, and then verify the Domain.
 
-    ![Screenshot shows the Add Domain tab where you can enter your domain.](media/skydeskemail-tutorial/details.png)
+    ![Screenshot shows the Add Domain tab where you can enter your domain.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/skydeskemail-tutorial/details.png)
 6. Select **SAML Authentication** from the left panel.
 
-    ![Screenshot shows SAML Authentication selected from Control Panel.](media/skydeskemail-tutorial/authentication.png)
+    ![Screenshot shows SAML Authentication selected from Control Panel.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/skydeskemail-tutorial/authentication.png)
 7. On the **SAML Authentication** dialog page, perform the following steps:
 
-    ![Screenshot shows the SAML Authentication Details dialog box where you can enter the values described.](media/skydeskemail-tutorial/portal.png)
+    ![Screenshot shows the SAML Authentication Details dialog box where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/skydeskemail-tutorial/portal.png)
 
     Note
 
     To use SAML based authentication, you should either have **verified domain** or **portal URL** setup. You can set the portal URL with the unique name.
 
-    ![Screenshot shows the Portal U R L where you enter the name.](media/skydeskemail-tutorial/file.png)
+    ![Screenshot shows the Portal U R L where you enter the name.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/skydeskemail-tutorial/file.png)
 
     a. In the **Login URL** textbox, paste the value of **Login URL**.
 
@@ -157,7 +157,7 @@ In this section, you create a user called Britta Simon in SkyDesk Email.
 
 Select **User Access** from the left panel in SkyDesk Email and then enter your username.
 
-![Screenshot shows User Access selected from Control Panel.](media/skydeskemail-tutorial/create-users.png)
+![Screenshot shows User Access selected from Control Panel.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/skydeskemail-tutorial/create-users.png)
 
 ## Test SSO
 
@@ -165,4 +165,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, this option redirects to SkyDesk Email Sign-on URL where you can initiate the login flow.
 - Go to SkyDesk Email Sign-on URL directly and initiate the login flow from there.
-- You can use Microsoft My Apps. When you select the SkyDesk Email tile in the My Apps, this option redirects to SkyDesk Email Sign-on URL. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+- You can use Microsoft My Apps. When you select the SkyDesk Email tile in the My Apps, this option redirects to SkyDesk Email Sign-on URL. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

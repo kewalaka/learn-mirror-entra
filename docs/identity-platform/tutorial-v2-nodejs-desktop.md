@@ -33,9 +33,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Sign in users and call the Microsoft Graph API in an Electron desktop app - Microsoft identity platform
 
-In this tutorial, you build an Electron desktop application that signs in users and calls Microsoft Graph by using the authorization code flow with PKCE. The desktop app you build uses the [Microsoft Authentication Library (MSAL) for Node.js](/en-us/javascript/api/@azure/msal-node/).
+In this tutorial, you build an Electron desktop application that signs in users and calls Microsoft Graph by using the authorization code flow with PKCE. The desktop app you build uses the [Microsoft Authentication Library (MSAL) for Node.js](https://learn.microsoft.com/en-us/javascript/api/@azure/msal-node/).
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 In this tutorial, you:
 
@@ -48,11 +48,11 @@ In this tutorial, you:
 
 ## Prerequisites
 
-- A workforce tenant. You can use your [Default Directory](quickstart-create-new-tenant) or set up a new tenant.
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- A workforce tenant. You can use your [Default Directory](quickstart-create-new-tenant.md) or set up a new tenant.
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Mobile and desktop applications** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Mobile and desktop applications** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `http://localhost`
 - [Node.js](https://nodejs.org/en/download/)
 - [Electron](https://www.electronjs.org/)
@@ -597,10 +597,10 @@ Fill in these details with the values you obtain from Azure app registration por
 - `Enter_the_Application_Id_Here`: The **Application (client) ID** of the application you registered.
 - `Enter_the_Cloud_Instance_Id_Here`: The Azure cloud instance in which your application is registered.
     - For the main (or *global*) Azure cloud, enter `https://login.microsoftonline.com/`.
-    - For **national** clouds (for example, China), you can find appropriate values in [National clouds](authentication-national-cloud).
+    - For **national** clouds (for example, China), you can find appropriate values in [National clouds](authentication-national-cloud.md).
 - `Enter_the_Graph_Endpoint_Here`is the instance of the Microsoft Graph API the application should communicate with.
     - For the **global** Microsoft Graph API endpoint, replace both instances of this string with `https://graph.microsoft.com/`.
-    - For endpoints in **national** cloud deployments, see [National cloud deployments](/en-us/graph/deployments) in the Microsoft Graph documentation.
+    - For endpoints in **national** cloud deployments, see [National cloud deployments](https://learn.microsoft.com/en-us/graph/deployments) in the Microsoft Graph documentation.
 
 ## Test the app
 
@@ -618,17 +618,17 @@ electron App/main.js
 
 After the *index.html* file loads, select **Sign In**. You're prompted to sign in with the Microsoft identity platform:
 
-![sign-in prompt](media/tutorial-v2-nodejs-desktop/desktop-01-signin-prompt.png)
+![sign-in prompt](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-v2-nodejs-desktop/desktop-01-signin-prompt.png)
 
 If you consent to the requested permissions, the web applications displays your user name, signifying a successful login:
 
-![successful sign-in](media/tutorial-v2-nodejs-desktop/desktop-03-after-signin.png)
+![successful sign-in](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-v2-nodejs-desktop/desktop-03-after-signin.png)
 
 ## Test web API call
 
 After you sign in, select **See Profile** to view the user profile information returned in the response from the call to the Microsoft Graph API. After consent, you'll view the profile information returned in the response:
 
-![profile information from Microsoft Graph](media/tutorial-v2-nodejs-desktop/desktop-04-profile.png)
+![profile information from Microsoft Graph](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-v2-nodejs-desktop/desktop-04-profile.png)
 
 ## How the application works
 
@@ -644,4 +644,4 @@ As you add scopes, your users might be prompted to provide another consent for t
 
 ## Help and support
 
-If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options).
+If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options.md).

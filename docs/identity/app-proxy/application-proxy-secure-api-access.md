@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Business logic often lives in a private Application Programming Interface (API). The API runs on premises or in a private cloud. Your native Android, iOS, Mac, or Windows apps need to interact with the API endpoints to use data or provide user interaction. Microsoft Entra application proxy and the [Microsoft Authentication Library (MSAL)](../../identity-platform/reference-v2-libraries) let your native apps securely access your private cloud APIs. Microsoft Entra application proxy is a faster and more secure solution than opening firewall ports and controlling authentication and authorization at the app layer.
+Business logic often lives in a private Application Programming Interface (API). The API runs on premises or in a private cloud. Your native Android, iOS, Mac, or Windows apps need to interact with the API endpoints to use data or provide user interaction. Microsoft Entra application proxy and the [Microsoft Authentication Library (MSAL)](../../identity-platform/reference-v2-libraries.md) let your native apps securely access your private cloud APIs. Microsoft Entra application proxy is a faster and more secure solution than opening firewall ports and controlling authentication and authorization at the app layer.
 
 Tip
 
@@ -48,31 +48,31 @@ This article walks you through setting up a Microsoft Entra application proxy so
 
 The following diagram shows a traditional way to publish on-premises APIs. This approach requires opening incoming ports 80 and 443.
 
-![Diagram showing traditional API publishing architecture with incoming ports 80 and 443 open to the internet.](media/application-proxy-secure-api-access/overview-publish-api-open-ports.png)
+![Diagram showing traditional API publishing architecture with incoming ports 80 and 443 open to the internet.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-secure-api-access/overview-publish-api-open-ports.png)
 
 The following diagram shows how you can use Microsoft Entra application proxy to securely publish APIs without opening any incoming ports:
 
-![Diagram showing Microsoft Entra application proxy architecture for secure API publishing with no incoming ports required.](media/application-proxy-secure-api-access/overview-publish-api-app-proxy.png)
+![Diagram showing Microsoft Entra application proxy architecture for secure API publishing with no incoming ports required.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-secure-api-access/overview-publish-api-app-proxy.png)
 
-The Microsoft Entra application proxy forms the backbone of the solution, working as a public endpoint for API access, and providing authentication and authorization. You can access your APIs from a vast array of platforms by using the [Microsoft Authentication Library (MSAL)](../../identity-platform/reference-v2-libraries) libraries.
+The Microsoft Entra application proxy forms the backbone of the solution, working as a public endpoint for API access, and providing authentication and authorization. You can access your APIs from a vast array of platforms by using the [Microsoft Authentication Library (MSAL)](../../identity-platform/reference-v2-libraries.md) libraries.
 
-Because Microsoft Entra application proxy authentication and authorization are built on top of Microsoft Entra ID, you can use Microsoft Entra Conditional Access to ensure only trusted devices can access APIs published through application proxy. Use Microsoft Entra join or Microsoft Entra hybrid joined for desktops, and Intune Managed for devices. You can also take advantage of Microsoft Entra ID P1 or P2 features like Microsoft Entra multifactor authentication, and the machine learning-backed security of [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection).
+Because Microsoft Entra application proxy authentication and authorization are built on top of Microsoft Entra ID, you can use Microsoft Entra Conditional Access to ensure only trusted devices can access APIs published through application proxy. Use Microsoft Entra join or Microsoft Entra hybrid joined for desktops, and Intune Managed for devices. You can also take advantage of Microsoft Entra ID P1 or P2 features like Microsoft Entra multifactor authentication, and the machine learning-backed security of [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection.md).
 
 ## Prerequisites
 
 To follow this walkthrough, you need:
 
 - Admin access to an Azure directory, with an account that can create and register apps
-- The sample web API and native client apps from the [Microsoft Authentication Library (MSAL)](../../identity-platform/msal-overview)
+- The sample web API and native client apps from the [Microsoft Authentication Library (MSAL)](../../identity-platform/msal-overview.md)
 
 ## Publish the API through application proxy
 
-To publish an API outside of your intranet through application proxy, you follow the same pattern as for publishing web apps. For more information, see [Tutorial: Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application).
+To publish an API outside of your intranet through application proxy, you follow the same pattern as for publishing web apps. For more information, see [Tutorial: Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application.md).
 
 To publish the SecretAPI web API through application proxy:
 
 1. Build and publish the sample SecretAPI project as an ASP.NET web app on your local computer or intranet. Make sure you can access the web app locally.
-2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 3. Browse to **Entra ID** &gt; **Enterprise apps**.
 4. At the top of the **Enterprise applications - All applications** page, select **New application**.
 5. On the **Browse Microsoft Entra Gallery** page, locate section **On-premises applications** and select **Add an on-premises application**. The **Add your own on-premises application** page appears.
@@ -84,12 +84,12 @@ To publish the SecretAPI web API through application proxy:
     3. Make sure **Pre-Authentication** is set to **Microsoft Entra ID**.
     4. Select **Create**, and wait for the app to be created.
 
-    ![Enterprise application creation dialog for SecretAPI app.](media/application-proxy-secure-api-access/3-add-api-app.png)
+    ![Enterprise application creation dialog for SecretAPI app.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-secure-api-access/3-add-api-app.png)
 8. On the **Enterprise applications - All applications** page, select the **SecretAPI** app.
 9. On the **SecretAPI - Overview** page, select **Properties** in the left navigation.
 10. You don't want APIs to be available to end users in the **MyApps** panel, so set **Visible to users** to **No** at the bottom of the **Properties** page, and then select **Save**.
 
-    ![Screenshot of properties page in the Microsoft Entra admin center showing the Visible to users toggle.](media/application-proxy-secure-api-access/5-not-visible-to-users.png)
+    ![Screenshot of properties page in the Microsoft Entra admin center showing the Visible to users toggle.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-secure-api-access/5-not-visible-to-users.png)
 
 The web API is now published through Microsoft Entra application proxy. Next, add users who can access the app.
 
@@ -98,12 +98,12 @@ The web API is now published through Microsoft Entra application proxy. Next, ad
 3. On the **Add assignment** page, select **Users and groups**.
 4. On the **Users and groups** page, search for and select users who can access the app, including at least yourself. After selecting all users, select **Select**.
 
-    ![Screenshot of users and groups page in the Microsoft Entra admin center showing assigned users.](media/application-proxy-secure-api-access/7-select-admin-user.png)
+    ![Screenshot of users and groups page in the Microsoft Entra admin center showing assigned users.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-secure-api-access/7-select-admin-user.png)
 5. On the **Add Assignment** page, select **Assign**.
 
 Note
 
-APIs that use integrated Windows authentication might require [Kerberos Constrained Delegation configuration](how-to-configure-sso-with-kcd).
+APIs that use integrated Windows authentication might require [Kerberos Constrained Delegation configuration](how-to-configure-sso-with-kcd.md).
 
 ## Register the native app and grant access to the API
 
@@ -111,7 +111,7 @@ Native apps are programs developed to use on a particular platform or device. Be
 
 To register the AppProxyNativeAppSample native app:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations**.
 3. Select **New registration**.
 4. Enter information on the **Register an application** page.
@@ -121,7 +121,7 @@ To register the AppProxyNativeAppSample native app:
     3. Under **Redirect URL**, drop down and select **Public client/native (mobile & desktop)**, and then enter *`https://login.microsoftonline.com/common/oauth2/nativeclient`*.
     4. Select **Register**, and wait for the app to be successfully registered.
 
-        ![App registration form showing AppProxyNativeAppSample configuration.](media/application-proxy-secure-api-access/8-create-reg-ga.png)
+        ![App registration form showing AppProxyNativeAppSample configuration.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-secure-api-access/8-create-reg-ga.png)
 
 The `AppProxyNativeAppSample` app is now registered in Microsoft Entra ID. Give your native app access to the `SecretAPI` web API:
 
@@ -134,10 +134,10 @@ The `AppProxyNativeAppSample` app is now registered in Microsoft Entra ID. Give 
 
 ## Configure the native app code
 
-The last step is to configure the native app. The code must be added to the `Form1.cs` file in the `NativeClient` sample app. The code uses the [MSAL library](../../identity-platform/reference-v2-libraries) to acquire the token. The token requests the API call and attaches it to the header in the request. The token is attached as a bearer certificate. For more information about MSAL, see [Add MSAL to your project](../../identity-platform/tutorial-v2-windows-desktop#add-msal-to-your-project) and [Add the reference to MSAL](../../identity-platform/tutorial-v2-windows-desktop#add-the-code-to-initialize-msal).
+The last step is to configure the native app. The code must be added to the `Form1.cs` file in the `NativeClient` sample app. The code uses the [MSAL library](../../identity-platform/reference-v2-libraries.md) to acquire the token. The token requests the API call and attaches it to the header in the request. The token is attached as a bearer certificate. For more information about MSAL, see [Add MSAL to your project](../../identity-platform/tutorial-v2-windows-desktop.md#add-msal-to-your-project) and [Add the reference to MSAL](../../identity-platform/tutorial-v2-windows-desktop.md#add-the-code-to-initialize-msal).
 
 1. In *Form1.cs*, add the namespace `using Microsoft.Identity.Client;` to the code.
-2. Edit the native application code in the authentication context of the Microsoft Authentication Library (MSAL) to include this [customized code sample](application-proxy-configure-native-client-application#step-4-add-the-microsoft-authentication-library-to-your-code-net-c-sample).
+2. Edit the native application code in the authentication context of the Microsoft Authentication Library (MSAL) to include this [customized code sample](application-proxy-configure-native-client-application.md#step-4-add-the-microsoft-authentication-library-to-your-code-net-c-sample).
 
 Configure the native app to connect to Microsoft Entra ID and call the API using application proxy. Then, update the placeholder values in the `App.config` file of the `NativeClient sample app` with values from Microsoft Entra ID.
 
@@ -153,4 +153,4 @@ If the solution doesn't build and reports the error `invalid Resx file`, in Solu
 
 After you configure the parameters, build and run the native app. When you select the **Sign In** button, the app lets you sign in, and then displays a success screen to confirm that it successfully connected to the SecretAPI.
 
-![Success message showing Secret API Successful with OK button.](media/application-proxy-secure-api-access/success.png)
+![Success message showing Secret API Successful with OK button.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-secure-api-access/success.png)

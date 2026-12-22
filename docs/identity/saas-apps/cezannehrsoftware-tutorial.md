@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Cezanne HR Software single sign-on (SSO) enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Cezanne HR Software into Microsoft Entra ID, you need to add Cezanne HR Software from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Cezanne HR Software** in the search box.
 4. Select **Cezanne HR Software** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Cezanne HR Software
 
@@ -91,12 +91,12 @@ To configure and test Microsoft Entra SSO with Cezanne HR Software, perform the 
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Cezanne HR Software** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Sign on URL** text box, type a URL using the following pattern: `https://w3.cezanneondemand.com/CezanneOnDemand/-/<tenantidentifier>`
@@ -110,30 +110,30 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Sign-On URL and Reply URL. Contact [Cezanne HR Software Client support team](https://cezannehr.com/services/support/) to get these values.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Cezanne HR Software** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Cezanne HR Software SSO
 
 1. In a different web browser window, sign-on to your Cezanne HR Software tenant as an administrator.
 2. On the side menu, select **Administration**. Then navigate to **Security Settings** and select **Single Sign-On**.
 
-    ![Screenshot shows the Cezanne H R Software tenant with Security Settings and Single Sign-On Configuration selected.](media/cezannehrsoftware-tutorial/settings.png)
+    ![Screenshot shows the Cezanne H R Software tenant with Security Settings and Single Sign-On Configuration selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cezannehrsoftware-tutorial/settings.png)
 3. In the **Allow users to log in using the following Single Sign-On (SSO) Service** panel, check the **SAML 2.0** box and select the **Advanced Configuration** option.
 
-    ![Screenshot shows the Allow users pane with SAML 2.0 and Advanced Configuration selected.](media/cezannehrsoftware-tutorial/configuration.png)
+    ![Screenshot shows the Allow users pane with SAML 2.0 and Advanced Configuration selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cezannehrsoftware-tutorial/configuration.png)
 4. Select **Add New** button.
 
-    ![Screenshot shows the Add New button.](media/cezannehrsoftware-tutorial/new-button.png)
+    ![Screenshot shows the Add New button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cezannehrsoftware-tutorial/new-button.png)
 5. Enter the following fields on **SAML 2.0 IDENTITY PROVIDERS** section and select **OK**.
 
-    ![Screenshot shows a pane where you can enter the values described in this step.](media/cezannehrsoftware-tutorial/identity-provider.png)
+    ![Screenshot shows a pane where you can enter the values described in this step.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cezannehrsoftware-tutorial/identity-provider.png)
 
     a. **Display Name** - Enter the name of your Identity Provider as the Display Name..
 
@@ -149,7 +149,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 6. Select OK.
 7. Select Save button.
 
-    ![Screenshot shows the Save button for Single Sign-on Configuration.](media/cezannehrsoftware-tutorial/save-button.png)
+    ![Screenshot shows the Save button for Single Sign-on Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cezannehrsoftware-tutorial/save-button.png)
 
 ### Create Cezanne HR Software test user
 
@@ -160,10 +160,10 @@ In order to enable Microsoft Entra users to log into Cezanne HR Software, they m
 1. Log into your Cezanne HR Software company site as an administrator.
 2. On the side menu, select **Administration**. Then navigate to **Users** and select **Add New User**
 
-    ![Screenshot shows the Cezanne H R Software tenant with Manage Users and Add New User selected.](media/cezannehrsoftware-tutorial/manage-users.png)
+    ![Screenshot shows the Cezanne H R Software tenant with Manage Users and Add New User selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cezannehrsoftware-tutorial/manage-users.png)
 3. On **PERSON DETAILS** section, perform below steps:
 
-    ![Screenshot shows the PERSON DETAILS section where you can enter the values described in this step.](media/cezannehrsoftware-tutorial/details.png)
+    ![Screenshot shows the PERSON DETAILS section where you can enter the values described in this step.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cezannehrsoftware-tutorial/details.png)
 
     a. Set **Internal User** as OFF.
 
@@ -174,7 +174,7 @@ In order to enable Microsoft Entra users to log into Cezanne HR Software, they m
     d. Enter E-mail Address.
 4. On **Account Information** section, perform below steps:
 
-    ![Screenshot shows ACCOUNT INFORMATION where you can enter the values described in this step.](media/cezannehrsoftware-tutorial/account.png)
+    ![Screenshot shows ACCOUNT INFORMATION where you can enter the values described in this step.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cezannehrsoftware-tutorial/account.png)
 
     a. In the **Username** textbox, type the email of user like Brittasimon@contoso.com.
 
@@ -185,13 +185,13 @@ In order to enable Microsoft Entra users to log into Cezanne HR Software, they m
     d. Select **OK**. ![Screenshot shows OK button.](https://user-images.githubusercontent.com/80324891/115694644-f6eb5700-a358-11eb-9b23-a87a24921052.png)
 5. Navigate to **Single Sign-On** tab and select **Add New** in the **SAML 2.0 Identifiers** area.
 
-    ![Screenshot shows the Single Sign-On tab where you can select Add New.](media/cezannehrsoftware-tutorial/single-sign-on.png)
+    ![Screenshot shows the Single Sign-On tab where you can select Add New.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cezannehrsoftware-tutorial/single-sign-on.png)
 6. Choose your Identity Provider for the **Identity Provider** and in the text box of **User Identifier**, enter the user email address.
 
-    ![Screenshot shows the SAML 2.0 Identifiers where you can select your Identity Provider and User Identifier.](media/cezannehrsoftware-tutorial/user-identifier.png)
+    ![Screenshot shows the SAML 2.0 Identifiers where you can select your Identity Provider and User Identifier.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cezannehrsoftware-tutorial/user-identifier.png)
 7. Select **Save** button.
 
-    ![Screenshot shows the Save button for User Settings.](media/cezannehrsoftware-tutorial/save.png)
+    ![Screenshot shows the Save button for User Settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cezannehrsoftware-tutorial/save.png)
 
 ## Test SSO
 

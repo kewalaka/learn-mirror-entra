@@ -88,7 +88,7 @@ Example: If you're using a Salesforce Sandbox, you might need to append another 
 
 **Function:** AppRoleAssignmentsComplex([appRoleAssignments])
 
-**Description:** Used to configure multiple roles for a user. For detailed usage, see [Tutorial - Customize user provisioning attribute-mappings for SaaS applications in Microsoft Entra ID](customize-application-attributes#provisioning-a-role-to-a-scim-app).
+**Description:** Used to configure multiple roles for a user. For detailed usage, see [Tutorial - Customize user provisioning attribute-mappings for SaaS applications in Microsoft Entra ID](customize-application-attributes.md#provisioning-a-role-to-a-scim-app).
 
 **Parameters:**
 
@@ -142,7 +142,7 @@ In other words, it returns 0 in all cases except when the corresponding bits of 
 
 | Name | Required/ Repeating | Type | Notes |
 | --- | --- | --- | --- |
-| **Expression** | Required | Expression | Any valid string that represents a date/time. For supported formats, refer to [.NET custom date and time format strings](/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings). |
+| **Expression** | Required | Expression | Any valid string that represents a date/time. For supported formats, refer to [.NET custom date and time format strings](https://learn.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings). |
 
 **Remarks:** The returned string is always in UTC and follows the format **M/d/yyyy h:mm:ss tt**.
 
@@ -383,8 +383,8 @@ To generate a user principal name using the tenant's default domain:
 | Name | Required/ Repeating | Type | Notes |
 | --- | --- | --- | --- |
 | **source** | Required | String | Usually name of the attribute from the source object. |
-| **dateTimeStyles** | Optional | String | Use this parameter to specify the formatting options that customize string parsing for some date and time parsing methods. For supported values, see [DateTimeStyles doc](/en-us/dotnet/api/system.globalization.datetimestyles). If left empty, the default value used is DateTimeStyles.RoundtripKind, DateTimeStyles.AllowLeadingWhite, DateTimeStyles.AllowTrailingWhite |
-| **inputFormat** | Required | String | Expected format of the source value. For supported formats, see [.NET custom date and time format strings](/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings). |
+| **dateTimeStyles** | Optional | String | Use this parameter to specify the formatting options that customize string parsing for some date and time parsing methods. For supported values, see [DateTimeStyles doc](https://learn.microsoft.com/en-us/dotnet/api/system.globalization.datetimestyles). If left empty, the default value used is DateTimeStyles.RoundtripKind, DateTimeStyles.AllowLeadingWhite, DateTimeStyles.AllowTrailingWhite |
+| **inputFormat** | Required | String | Expected format of the source value. For supported formats, see [.NET custom date and time format strings](https://learn.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings). |
 | **outputFormat** | Required | String | Format of the output date. |
 
 #### Output date as a string in a certain format
@@ -452,7 +452,7 @@ The following comparison operators can be used in the *condition*:
 
 #### Known limitations
 
-This section includes limitations and workarounds for the IIF function. For information about troubleshooting user creation issues, see [Creation fails due to null / empty values](hr-user-creation-issues).
+This section includes limitations and workarounds for the IIF function. For information about troubleshooting user creation issues, see [Creation fails due to null / empty values](hr-user-creation-issues.md).
 
 - The IIF function currently doesn't support AND and OR logical operators.
 - To implement AND logic, use nested IIF statement chained along the *trueValue* path. Example: If country="USA" and state="CA", return value "True", else return "False". `IIF([country]="USA",IIF([state]="CA","True","False"),"False")`
@@ -762,7 +762,7 @@ Example: Transliterate German diacritical characters by using the `"de"` culture
 
 **Function:** NumFromDate(value)
 
-**Description:** The NumFromDate function converts a DateTime value to Active Directory format that is required to set attributes like [accountExpires](/en-us/windows/win32/adschema/a-accountexpires). Use this function to convert DateTime values received from cloud HR apps like Workday and SuccessFactors to their equivalent AD representation.
+**Description:** The NumFromDate function converts a DateTime value to Active Directory format that is required to set attributes like [accountExpires](https://learn.microsoft.com/en-us/windows/win32/adschema/a-accountexpires). Use this function to convert DateTime values received from cloud HR apps like Workday and SuccessFactors to their equivalent AD representation.
 
 **Parameters:**
 
@@ -790,7 +790,7 @@ Example: Transliterate German diacritical characters by using the `"de"` culture
 
 **Remarks:**
 
-- If the *wordSeparators* parameter isn't specified, then PCase internally invokes the .NET function [ToTitleCase](/en-us/dotnet/api/system.globalization.textinfo.totitlecase) to convert the *source* string to proper case. The .NET function *ToTitleCase* supports a comprehensive set of the [Unicode character categories](https://www.unicode.org/reports/tr44/#General_Category_Values)as word separators.
+- If the *wordSeparators* parameter isn't specified, then PCase internally invokes the .NET function [ToTitleCase](https://learn.microsoft.com/en-us/dotnet/api/system.globalization.textinfo.totitlecase) to convert the *source* string to proper case. The .NET function *ToTitleCase* supports a comprehensive set of the [Unicode character categories](https://www.unicode.org/reports/tr44/#General_Category_Values)as word separators.
     - Space character
     - New line character
     - *Control* characters like CRLF
@@ -820,7 +820,7 @@ Let's say you're sourcing the attributes *firstName* and *lastName* from SAP Suc
 
 **Function:** RandomString(Length, MinimumNumbers, MinimumSpecialCharacters, MinimumCapital, MinimumLowerCase, CharactersToAvoid)
 
-**Description:** The RandomString function generates a random string based on the conditions specified. Characters allowed can be identified [here](/en-us/windows/security/threat-protection/security-policy-settings/password-must-meet-complexity-requirements#reference).
+**Description:** The RandomString function generates a random string based on the conditions specified. Characters allowed can be identified [here](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/password-must-meet-complexity-requirements#reference).
 
 **Parameters:**
 
@@ -887,7 +887,7 @@ Let's say you're sourcing the attributes *firstName* and *lastName* from SAP Suc
 
 Note
 
-To learn more about regex grouping constructs and named sub-expressions, see [Grouping Constructs in Regular Expressions](/en-us/dotnet/standard/base-types/grouping-constructs-in-regular-expressions).
+To learn more about regex grouping constructs and named sub-expressions, see [Grouping Constructs in Regular Expressions](https://learn.microsoft.com/en-us/dotnet/standard/base-types/grouping-constructs-in-regular-expressions).
 
 - When **regexPattern**, **regexGroupName**, **replacementValue** are provided:
 
@@ -1134,7 +1134,7 @@ Example: Define the time zone of the user based on the state code stored in Micr
 
 **Description:** Takes a *source* string value and converts it to lower case using the culture rules that are specified. If there's no *culture* info specified, then it uses Invariant culture.
 
-If you would like to set existing values in the target system to lower case, [update the schema for your target application](customize-application-attributes#editing-the-list-of-supported-attributes) and set the property caseExact to 'true' for the attribute that you're interested in.
+If you would like to set existing values in the target system to lower case, [update the schema for your target application](customize-application-attributes.md#editing-the-list-of-supported-attributes) and set the property caseExact to 'true' for the attribute that you're interested in.
 
 **Parameters:**
 
@@ -1161,7 +1161,7 @@ Example: You would like to generate the UPN value by concatenating the Preferred
 
 **Description:** Takes a *source* string value and converts it to upper case using the culture rules that are specified. If there's no *culture* info specified, then it uses Invariant culture.
 
-If you want to set existing values in the target system to upper case, [update the schema for your target application](customize-application-attributes#editing-the-list-of-supported-attributes) and set the property caseExact to 'true' for the attribute that you're interested in.
+If you want to set existing values in the target system to upper case, [update the schema for your target application](customize-application-attributes.md#editing-the-list-of-supported-attributes) and set the property caseExact to 'true' for the attribute that you're interested in.
 
 **Parameters:**
 
@@ -1299,6 +1299,6 @@ The case of the prefix is critical. Use `SMTP:` (uppercase) for exactly one prim
 
 For more complex proxyAddresses scenarios with conditional logic based on department, company, or division, see:
 
-- [SuccessFactors expression mapping functions — ProxyAddresses configuration](successfactors-expression-mapping-functions-guide#proxyaddresses-configuration)
-- [Workday expression mapping functions — ProxyAddresses configuration](workday-expression-mapping-functions-guide#proxyaddresses-configuration)
-- [How the proxyAddresses attribute is populated in Microsoft Entra ID](/en-us/troubleshoot/entra/entra-id/user-prov-sync/proxyaddresses-attribute-populate)
+- [SuccessFactors expression mapping functions — ProxyAddresses configuration](successfactors-expression-mapping-functions-guide.md#proxyaddresses-configuration)
+- [Workday expression mapping functions — ProxyAddresses configuration](workday-expression-mapping-functions-guide.md#proxyaddresses-configuration)
+- [How the proxyAddresses attribute is populated in Microsoft Entra ID](https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/user-prov-sync/proxyaddresses-attribute-populate)

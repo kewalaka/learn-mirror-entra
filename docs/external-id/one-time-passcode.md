@@ -36,11 +36,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Email one-time passcode authentication - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 The email one-time passcode feature is a way to authenticate B2B collaboration users when they can't be authenticated through other means, such as Microsoft Entra ID, Microsoft account (MSA), or social identity providers. When a B2B guest user tries to redeem your invitation or sign in to your shared resources, they can request a temporary passcode, which is sent to their email address. Then they enter this passcode to continue signing in.
 
-![Diagram showing an overview of Email one-time passcode.](media/one-time-passcode/email-otp.png)
+![Diagram showing an overview of Email one-time passcode.](https://learn.microsoft.com/en-us/entra/external-id/media/one-time-passcode/email-otp.png)
 
 Important
 
@@ -48,11 +48,11 @@ Important
 
 Note
 
-Currently you can't apply authentication strength policies via Conditional Access to email one-time passcode accounts. Use the Conditional Access grant control 'Require MFA' instead. For more information, see the [Authentication strength policies for external users](authentication-conditional-access#authentication-strength-policies-for-external-users) section of the [Authentication and Conditional Access for External ID](authentication-conditional-access) page.
+Currently you can't apply authentication strength policies via Conditional Access to email one-time passcode accounts. Use the Conditional Access grant control 'Require MFA' instead. For more information, see the [Authentication strength policies for external users](authentication-conditional-access.md#authentication-strength-policies-for-external-users) section of the [Authentication and Conditional Access for External ID](authentication-conditional-access.md) page.
 
 ## Sign-in endpoints
 
-Email one-time passcode guest users can now sign in to your multitenant or Microsoft first-party apps by using a [common endpoint](redemption-experience#redemption-process-and-sign-in-through-a-common-endpoint) (in other words, a general app URL that doesn't include your tenant context). During the sign-in process, the guest user chooses **Sign-in options**, and then selects **Sign in to an organization**. The user then types the name of your organization and continues signing in using one-time passcode.
+Email one-time passcode guest users can now sign in to your multitenant or Microsoft first-party apps by using a [common endpoint](redemption-experience.md#redemption-process-and-sign-in-through-a-common-endpoint) (in other words, a general app URL that doesn't include your tenant context). During the sign-in process, the guest user chooses **Sign-in options**, and then selects **Sign in to an organization**. The user then types the name of your organization and continues signing in using one-time passcode.
 
 Email one-time passcode guest users can also use application endpoints that include your tenant information, for example:
 
@@ -72,11 +72,11 @@ When the email one-time passcode feature is enabled, newly invited users who mee
 
 With one-time passcode authentication, the guest user can redeem your invitation by clicking a direct link or by using the invitation email. In either case, a message in the browser indicates that a code will be sent to the guest user's email address. The guest user selects **Send code**:
 
-![Screenshot showing the Send code button.](media/one-time-passcode/otp-send-code.png)
+![Screenshot showing the Send code button.](https://learn.microsoft.com/en-us/entra/external-id/media/one-time-passcode/otp-send-code.png)
 
 A passcode is sent to the user’s email address. The user retrieves the passcode from the email and enters it in the browser window:
 
-![Screenshot showing the Enter code page.](media/one-time-passcode/otp-enter-code.png)
+![Screenshot showing the Enter code page.](https://learn.microsoft.com/en-us/entra/external-id/media/one-time-passcode/otp-enter-code.png)
 
 The guest user is now authenticated, and they can see the shared resource or continue signing in.
 
@@ -90,7 +90,7 @@ When a guest user redeems an invitation or uses a link to a resource that has be
 
 - They don't have a Microsoft Entra account.
 - They don't have a Microsoft account.
-- The inviting tenant didn't set up federation with social (like [Google](google-federation)) or other identity providers.
+- The inviting tenant didn't set up federation with social (like [Google](google-federation.md)) or other identity providers.
 - They don't have any other authentication method or any password-backed accounts.
 - Email one-time passcode is enabled.
 
@@ -98,7 +98,7 @@ At the time of invitation, there's no indication that the user you're inviting w
 
 Note
 
-If you redeem a one-time passcode and later get an MSA, Microsoft Entra account, or another federated account, you’ll still use a one-time passcode for authentication. The system continues to authenticate you with a one-time passcode even after you obtain another account type. If you want to update the user's authentication method, you can [reset their redemption status](reset-redemption-status).
+If you redeem a one-time passcode and later get an MSA, Microsoft Entra account, or another federated account, you’ll still use a one-time passcode for authentication. The system continues to authenticate you with a one-time passcode even after you obtain another account type. If you want to update the user's authentication method, you can [reset their redemption status](reset-redemption-status.md).
 
 ### Example
 
@@ -110,12 +110,12 @@ The email one-time passcode feature is now turned on by default for all new tena
 
 Note
 
-- Email one-time passcode settings can also be configured with the [emailAuthenticationMethodConfiguration](/en-us/graph/api/resources/emailauthenticationmethodconfiguration) resource type in the Microsoft Graph API.
-- If the email one-time passcode feature has been enabled in your tenant and you turn it off, any guest users who have redeemed a one-time passcode won't be able to sign in. You can [reset their redemption status](reset-redemption-status) so they can sign in again using another authentication method.
+- Email one-time passcode settings can also be configured with the [emailAuthenticationMethodConfiguration](https://learn.microsoft.com/en-us/graph/api/resources/emailauthenticationmethodconfiguration) resource type in the Microsoft Graph API.
+- If the email one-time passcode feature has been enabled in your tenant and you turn it off, any guest users who have redeemed a one-time passcode won't be able to sign in. You can [reset their redemption status](reset-redemption-status.md) so they can sign in again using another authentication method.
 
 ### To enable or disable email one-time passcodes
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../identity/role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **All identity providers**.
 3. On the **Built-in** tab, next to Email one-time passcode, select **Configured**.
 4. Under **Email one-time passcode for guests**, select one of the following:
@@ -123,7 +123,7 @@ Note
     - **Yes**: The toggle is set to **Yes** by default unless the feature has been explicitly turned off. To enable the feature, make sure **Yes** is selected.
     - **No**: If you want to disable the email one-time passcode feature, select **No**.
 
-    ![Screenshot showing the Email one-time passcode toggle.](media/one-time-passcode/email-one-time-passcode-toggle.png)
+    ![Screenshot showing the Email one-time passcode toggle.](https://learn.microsoft.com/en-us/entra/external-id/media/one-time-passcode/email-one-time-passcode-toggle.png)
 5. Select **Save**.
 
 ## Frequently asked questions
@@ -138,12 +138,12 @@ If you’ve disabled the email one-time passcode feature, the user is prompted t
 
 Also, when email one-time passcode is disabled, users might see a sign-in error when they're redeeming a direct application link and they weren't added to your directory in advance.
 
-For more information about the different redemption process pathways, see [B2B collaboration invitation redemption](redemption-experience).
+For more information about the different redemption process pathways, see [B2B collaboration invitation redemption](redemption-experience.md).
 
 **Will the “No account? Create one!” option for self-service sign-up go away?**
 
-No. It’s easy to get [self-service sign-up in the context of External ID](self-service-sign-up-overview) confused with self-service sign-up for email-verified users, but they're two different features. The unmanaged ("viral") feature that has been deprecated is [self-service sign-up with email-verified users](../identity/users/directory-self-service-signup), which resulted in guests creating an unmanaged Microsoft Entra account. However, self-service sign-up for External ID will continue to be available, which results in your guests signing up to your organization with a [variety of identity providers](identity-providers). 
+No. It’s easy to get [self-service sign-up in the context of External ID](self-service-sign-up-overview.md) confused with self-service sign-up for email-verified users, but they're two different features. The unmanaged ("viral") feature that has been deprecated is [self-service sign-up with email-verified users](../identity/users/directory-self-service-signup.md), which resulted in guests creating an unmanaged Microsoft Entra account. However, self-service sign-up for External ID will continue to be available, which results in your guests signing up to your organization with a [variety of identity providers](identity-providers.md). 
 
 **What does Microsoft recommend we do with existing Microsoft accounts (MSA)?**
 
-When we support the ability to disable Microsoft Account in the Identity providers settings (not available today), we strongly recommend you disable Microsoft Account and enable email one-time passcode. Then you should [reset the redemption status](reset-redemption-status) of existing guests with Microsoft accounts so that they can re-redeem using email one-time passcode authentication and use email one-time passcode to sign in going forward.
+When we support the ability to disable Microsoft Account in the Identity providers settings (not available today), we strongly recommend you disable Microsoft Account and enable email one-time passcode. Then you should [reset the redemption status](reset-redemption-status.md) of existing guests with Microsoft accounts so that they can re-redeem using email one-time passcode authentication and use email one-time passcode to sign in going forward.

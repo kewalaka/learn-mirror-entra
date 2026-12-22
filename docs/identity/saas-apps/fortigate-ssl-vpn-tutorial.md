@@ -58,12 +58,12 @@ FortiGate SSL VPN supports SP-initiated SSO.
 
 To configure the integration of FortiGate SSL VPN into Microsoft Entra ID, you need to add FortiGate SSL VPN from the gallery to your list of managed SaaS apps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, enter **FortiGate SSL VPN** in the search box.
 4. Select **FortiGate SSL VPN** in the results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for FortiGate SSL VPN
 
@@ -82,12 +82,12 @@ To configure and test Microsoft Entra SSO with FortiGate SSL VPN, you complete t
 
 Follow these steps to enable Microsoft Entra SSO in the Azure portal:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **FortiGate SSL VPN** application integration page, in the **Manage** section, select **single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the **Edit** button for **Basic SAML Configuration** to edit the settings:
 
-    ![Screenshot of showing Basic SAML configuration page.](media/fortigate-ssl-vpn-tutorial/saml-configuration.png)
+    ![Screenshot of showing Basic SAML configuration page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/fortigate-ssl-vpn-tutorial/saml-configuration.png)
 5. On the **Set up Single Sign-On with SAML** page, enter the following values:
 
     a. In the **Identifier** box, enter a URL in the pattern `https://<FortiGate IP or FQDN address>:<Custom SSL VPN port>/remote/saml/metadata`.
@@ -103,7 +103,7 @@ Follow these steps to enable Microsoft Entra SSO in the Azure portal:
     These values are just patterns. You need to use the actual **Sign on URL**, **Identifier**, **Reply URL**, and **Logout URL** that's configured on the FortiGate. FortiGate support needs to supply the correct values for the environment.
 6. The FortiGate SSL VPN application expects SAML assertions in a specific format, which requires you to add custom attribute mappings to the configuration. The following screenshot shows the list of default attributes.
 
-    ![Screenshot of showing Attributes and Claims section.](media/fortigate-ssl-vpn-tutorial/claims.png)
+    ![Screenshot of showing Attributes and Claims section.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/fortigate-ssl-vpn-tutorial/claims.png)
 7. The claims required by FortiGate SSL VPN are shown in the following table. The names of these claims must match the names used in the **Perform FortiGate command-line configuration** section of this article. Names are case-sensitive.
 
     | Name | Source attribute |
@@ -138,16 +138,16 @@ Follow these steps to enable Microsoft Entra SSO in the Azure portal:
     j. Select **Save**.
 8. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select the **Download** link next to **Certificate (Base64)** to download the certificate and save it on your computer:
 
-    ![Screenshot that shows the certificate download link.](common/certificatebase64.png)
+    ![Screenshot that shows the certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 9. In the **Set up FortiGate SSL VPN** section, copy the appropriate URL or URLs, based on your requirements:
 
-    ![Screenshot that shows the configuration URLs.](common/copy-configuration-urls.png)
+    ![Screenshot that shows the configuration URLs.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 #### Create a Microsoft Entra test user
 
 In this section, you create a test user named B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:

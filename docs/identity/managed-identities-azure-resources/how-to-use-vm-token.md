@@ -41,13 +41,13 @@ This article provides various code and script examples for token acquisition. It
 
 ## Prerequisites
 
-- If you're not familiar with the managed identities for Azure resources feature, see this [overview](overview). If you don't have an Azure account, [sign up for a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you continue.
+- If you're not familiar with the managed identities for Azure resources feature, see this [overview](overview.md). If you don't have an Azure account, [sign up for a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you continue.
 
-If you plan to use the Azure PowerShell examples in this article, be sure to install the latest version of [Azure PowerShell](/en-us/powershell/azure/install-azure-powershell).
+If you plan to use the Azure PowerShell examples in this article, be sure to install the latest version of [Azure PowerShell](https://learn.microsoft.com/en-us/powershell/azure/install-azure-powershell).
 
 Important
 
-- All sample code/script in this article assumes the client is running on a virtual machine with managed identities for Azure resources. Use the virtual machine "Connect" feature in the Azure portal, to remotely connect to your VM. For details on enabling managed identities for Azure resources on a VM, see [Configure managed identities for Azure resources on a VM using the Azure portal](qs-configure-portal-windows-vm), or one of the variant articles (using PowerShell, CLI, a template, or an Azure SDK).
+- All sample code/script in this article assumes the client is running on a virtual machine with managed identities for Azure resources. Use the virtual machine "Connect" feature in the Azure portal, to remotely connect to your VM. For details on enabling managed identities for Azure resources on a VM, see [Configure managed identities for Azure resources on a VM using the Azure portal](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-portal-windows-vm), or one of the variant articles (using PowerShell, CLI, a template, or an Azure SDK).
 
 Important
 
@@ -55,7 +55,7 @@ Important
 
 ## Overview
 
-A client application can request a managed identity [app-only access token](../../identity-platform/developer-glossary#access-token) to access a given resource. The token is [based on the managed identities for Azure resources service principal](overview#managed-identity-types). As such, there's no need for the client to obtain an access token under its own service principal. The token is suitable for use as a bearer token in [service-to-service calls requiring client credentials](../../identity-platform/v2-oauth2-client-creds-grant-flow).
+A client application can request a managed identity [app-only access token](../../identity-platform/developer-glossary.md#access-token) to access a given resource. The token is [based on the managed identities for Azure resources service principal](overview.md#managed-identity-types). As such, there's no need for the client to obtain an access token under its own service principal. The token is suitable for use as a bearer token in [service-to-service calls requiring client credentials](../../identity-platform/v2-oauth2-client-creds-grant-flow.md).
 
 | Link | Description |
 | --- | --- |
@@ -143,7 +143,7 @@ Using the Azure Identity client library is the recommended way to use managed id
     KeyVaultSecret secret = await client.GetSecretAsync("MySecret");
     ```
 
-For more information, see [Use a user-assigned managed identity](/en-us/dotnet/azure/sdk/authentication/user-assigned-managed-identity) and [Use a system-assigned managed identity](/en-us/dotnet/azure/sdk/authentication/system-assigned-managed-identity).
+For more information, see [Use a user-assigned managed identity](https://learn.microsoft.com/en-us/dotnet/azure/sdk/authentication/user-assigned-managed-identity) and [Use a system-assigned managed identity](https://learn.microsoft.com/en-us/dotnet/azure/sdk/authentication/system-assigned-managed-identity).
 
 ## Get a token using C#
 
@@ -394,11 +394,11 @@ This section documents the possible error responses. A "200 OK" status is a succ
 | 400 Bad Request | bad\_request\_102 | Required metadata header not specified | Either the `Metadata` request header field is missing from your request, or is formatted incorrectly. The value must be specified as `true`, in all lower case. See the "Sample request" in the preceding REST section for an example. |
 | 401 Unauthorized | unknown\_source | Unknown Source *&lt;URI&gt;* | Verify that your HTTP GET request URI is formatted correctly. The `scheme:host/resource-path` portion must be specified as `http://localhost:50342/oauth2/token`. See the "Sample request" in the preceding REST section for an example. |
 |  | invalid\_request | The request is missing a required parameter, includes an invalid parameter value, includes a parameter more than once, or is otherwise malformed. |  |
-|  | unauthorized\_client | The client isn't authorized to request an access token using this method. | Caused by a request on a VM that doesn't have managed identities for Azure resources configured correctly. See [Configure managed identities for Azure resources on a VM using the Azure portal](qs-configure-portal-windows-vm) if you need assistance with VM configuration. |
+|  | unauthorized\_client | The client isn't authorized to request an access token using this method. | Caused by a request on a VM that doesn't have managed identities for Azure resources configured correctly. See [Configure managed identities for Azure resources on a VM using the Azure portal](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-portal-windows-vm) if you need assistance with VM configuration. |
 |  | access\_denied | The resource owner or authorization server denied the request. |  |
 |  | unsupported\_response\_type | The authorization server doesn't support obtaining an access token using this method. |  |
 |  | invalid\_scope | The requested scope is invalid, unknown, or malformed. |  |
-| 500 Internal server error | unknown | Failed to retrieve token from the Active directory. For details see logs in *&lt;file path&gt;* | Verify that the VM has managed identities for Azure resources enabled. See [Configure managed identities for Azure resources on a VM using the Azure portal](qs-configure-portal-windows-vm) if you need assistance with VM configuration.Also verify that your HTTP GET request URI is formatted correctly, particularly the resource URI specified in the query string. See the "Sample request" in the preceding REST section for an example, or [Azure services that support Microsoft Entra authentication](managed-identities-status) for a list of services and their respective resource IDs. |
+| 500 Internal server error | unknown | Failed to retrieve token from the Active directory. For details see logs in *&lt;file path&gt;* | Verify that the VM has managed identities for Azure resources enabled. See [Configure managed identities for Azure resources on a VM using the Azure portal](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-portal-windows-vm) if you need assistance with VM configuration.Also verify that your HTTP GET request URI is formatted correctly, particularly the resource URI specified in the query string. See the "Sample request" in the preceding REST section for an example, or [Azure services that support Microsoft Entra authentication](managed-identities-status.md) for a list of services and their respective resource IDs. |
 
 Important
 
@@ -418,4 +418,4 @@ For retry, we recommend the following strategy:
 
 ## Resource IDs for Azure services
 
-See [Azure Services with managed identities support](managed-identities-status) for a list of resources that support managed identities for Azure resources.
+See [Azure Services with managed identities support](managed-identities-status.md) for a list of resources that support managed identities for Azure resources.

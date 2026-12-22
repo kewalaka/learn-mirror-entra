@@ -43,7 +43,7 @@ Integrating Jobscience with Microsoft Entra ID provides you with the following b
 - You can enable your users to automatically get signed-on to Jobscience (Single Sign-On) with their Microsoft Entra accounts
 - You can manage your accounts in one central location - the Azure portal
 
-If you want to know more details about SaaS app integration with Microsoft Entra ID, see [what is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on).
+If you want to know more details about SaaS app integration with Microsoft Entra ID, see [what is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on.md).
 
 ## Prerequisites
 
@@ -51,9 +51,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A Jobscience single sign-on enabled subscription
 
@@ -79,7 +79,7 @@ To configure the integration of Jobscience into Microsoft Entra ID, you need to 
 
 **To add Jobscience from the gallery, perform the following steps:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Jobscience** in the search box.
 4. Select **Jobscience** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
@@ -106,10 +106,10 @@ In this section, you enable Microsoft Entra single sign-on in the Azure portal a
 
 **To configure Microsoft Entra single sign-on with Jobscience, perform the following steps:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Jobscience** application integration page, select **Single sign-on**.
 
-    ![Screenshot shows Single sign-on selected under Manage.](media/jobscience-tutorial/tutorial_general_04.png)
+    ![Screenshot shows Single sign-on selected under Manage.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/tutorial_general_04.png)
 3. On the **Single sign-on** dialog, select **Mode** as **SAML-based Sign-on** to enable single sign-on.
 4. In the **Sign-on URL** textbox, type a URL using the following pattern: `http://<company name>.my.salesforce.com`
 
@@ -122,26 +122,26 @@ In this section, you enable Microsoft Entra single sign-on in the Azure portal a
 8. Log in to your Jobscience company site as an administrator.
 9. Go to **Setup**.
 
-    ![Screenshot shows the Setup item for your company.](media/jobscience-tutorial/ic784358.png)
+    ![Screenshot shows the Setup item for your company.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/ic784358.png)
 10. On the left navigation pane, in the **Administer** section, select **Domain Management** to expand the related section, and then select **My Domain** to open the **My Domain** page.
 
-    ![My Domain](media/jobscience-tutorial/ic767825.png)
+    ![My Domain](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/ic767825.png)
 11. To verify that your domain has been set up correctly, make sure that it's in "**Step 4 Deployed to Users**" and review your "**My Domain Settings**".
 
-    ![Domain Deployed to User](media/jobscience-tutorial/ic784377.png)
+    ![Domain Deployed to User](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/ic784377.png)
 12. On the Jobscience company site, select **Security Controls**, and then select **Single Sign-On Settings**.
 
-    ![Screenshot shows Single Sign-On Settings selected from Security Controls.](media/jobscience-tutorial/ic784364.png)
+    ![Screenshot shows Single Sign-On Settings selected from Security Controls.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/ic784364.png)
 13. In the **Single Sign-On Settings** section, perform the following steps:
 
-    ![Single Sign-On Settings](media/jobscience-tutorial/ic781026.png)
+    ![Single Sign-On Settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/ic781026.png)
 
     a. Select **SAML Enabled**.
 
     b. Select **New**.
 14. On the **SAML Single Sign-On Setting Edit** dialog, perform the following steps:
 
-    ![SAML Single Sign-On Setting](media/jobscience-tutorial/ic784365.png)
+    ![SAML Single Sign-On Setting](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/ic784365.png)
 
     a. In the **Name** textbox, type a name for your configuration.
 
@@ -162,16 +162,16 @@ In this section, you enable Microsoft Entra single sign-on in the Azure portal a
     i. Select **Save**.
 15. On the left navigation pane, in the **Administer** section, select **Domain Management** to expand the related section, and then select **My Domain** to open the **My Domain** page.
 
-    ![My Domain](media/jobscience-tutorial/ic767825.png)
+    ![My Domain](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/ic767825.png)
 16. On the **My Domain** page, in the **Login Page Branding** section, select **Edit**.
 
-    ![Screenshot shows the Login Page Branding section with the Edit button.](media/jobscience-tutorial/ic767826.png)
+    ![Screenshot shows the Login Page Branding section with the Edit button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/ic767826.png)
 17. On the **Login Page Branding** page, in the **Authentication Service** section, the name of your **SAML SSO Settings** is displayed. Select it, and then select **Save**.
 
-    ![Screenshot shows the Login Page Branding section with PPE and Save selected.](media/jobscience-tutorial/ic784366.png)
+    ![Screenshot shows the Login Page Branding section with PPE and Save selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/ic784366.png)
 18. To get the SP initiated Single Sign on Login URL select the **Single Sign On settings** in the **Security Controls** menu section.
 
-    ![Screenshot shows Administer Security Controls with Single Sign-On Settings selected.](media/jobscience-tutorial/ic784368.png)
+    ![Screenshot shows Administer Security Controls with Single Sign-On Settings selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/ic784368.png)
 
     Select the SSO profile you have created in the step above. This page shows the Single Sign on URL for your company (for example, `https://companyname.my.salesforce.com?so=companyid`.
 
@@ -183,19 +183,19 @@ You can now read a concise version of these instructions inside the [Azure porta
 
 The objective of this section is to create a test user called Britta Simon.
 
-![Create Microsoft Entra user](media/jobscience-tutorial/tutorial_general_100.png)
+![Create Microsoft Entra user](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/tutorial_general_100.png)
 
 **To create a test user in Microsoft Entra ID, perform the following steps:**
 
 1. In the Microsoft Entra admin center, navigate to **Entra ID** &gt; **Users**.
 
-    ![Screenshot shows Users and groups selected from the Manage menu, with All users selected.](media/jobscience-tutorial/create_aaduser_02.png)
+    ![Screenshot shows Users and groups selected from the Manage menu, with All users selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/create_aaduser_02.png)
 2. To open the **User** dialog, select **Add** on the top of the dialog.
 
-    ![Screenshot shows the Add button to open the User dialog box.](media/jobscience-tutorial/create_aaduser_03.png)
+    ![Screenshot shows the Add button to open the User dialog box.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/create_aaduser_03.png)
 3. On the **User** dialog page, perform the following steps:
 
-    ![Screenshot shows the User dialog box where you can enter the values in this step.](media/jobscience-tutorial/create_aaduser_04.png)
+    ![Screenshot shows the User dialog box where you can enter the values in this step.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/create_aaduser_04.png)
 
     a. In the **Name** textbox, type **BrittaSimon**.
 
@@ -218,16 +218,16 @@ You can use any other Jobscience user account creation tools or APIs provided by
 1. Log in to your **Jobscience** company site as administrator.
 2. Go to Setup.
 
-    ![Screenshot shows the Setup item.](media/jobscience-tutorial/ic784358.png)
+    ![Screenshot shows the Setup item.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/ic784358.png)
 3. Go to **Manage Users** &gt; **Users**.
 
-    ![Users](media/jobscience-tutorial/ic784369.png)
+    ![Users](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/ic784369.png)
 4. Select **New User**.
 
-    ![All Users](media/jobscience-tutorial/ic784370.png)
+    ![All Users](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/ic784370.png)
 5. On the **Edit User** dialog, perform the following steps:
 
-    ![User Edit](media/jobscience-tutorial/ic784371.png)
+    ![User Edit](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/ic784371.png)
 
     a. In the **First Name** textbox, type a first name of the user like Britta.
 
@@ -251,20 +251,20 @@ The Microsoft Entra account holder receives an email and follows a link to confi
 
 In this section, you enable Britta Simon to use Azure single sign-on by granting access to Jobscience.
 
-![Screenshot shows an account display name.](media/jobscience-tutorial/tutorial_general_200.png)
+![Screenshot shows an account display name.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/tutorial_general_200.png)
 
 **To assign Britta Simon to Jobscience, perform the following steps:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Jobscience**.
 
-    ![Screenshot shows Jobscience selected.](media/jobscience-tutorial/tutorial_jobscience_app.png)
+    ![Screenshot shows Jobscience selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/tutorial_jobscience_app.png)
 3. In the menu on the left, select **Users and groups**.
 
-    ![Screenshot shows Users and Groups selected menu.](media/jobscience-tutorial/tutorial_general_202.png)
+    ![Screenshot shows Users and Groups selected menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/tutorial_general_202.png)
 4. Select **Add** button. Then select **Users and groups** on **Add Assignment** dialog.
 
-    ![Screenshot shows the Add button, used to add assignments.](media/jobscience-tutorial/tutorial_general_203.png)
+    ![Screenshot shows the Add button, used to add assignments.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/jobscience-tutorial/tutorial_general_203.png)
 5. On **Users and groups** dialog, select **Britta Simon** in the Users list.
 6. Select **Select** button on **Users and groups** dialog.
 7. Select **Assign** button on **Add Assignment** dialog.

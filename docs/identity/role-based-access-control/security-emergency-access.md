@@ -56,15 +56,15 @@ An organization might need to use an emergency access account in the following s
 
 Create two or more emergency access accounts. These accounts should be cloud-only accounts that use the \*.onmicrosoft.com domain and that aren't federated or synchronized from an on-premises environment. At a high level, follow these steps.
 
-1. Find your existing emergency access accounts or [create new cloud-only users](../../fundamentals/how-to-create-delete-users#create-a-new-user) and assign them the Global Administrator role.
-2. Choose one of these passwordless authentication methods for your emergency access accounts. These methods satisfy the [mandatory multifactor authentication requirements](../authentication/concept-mandatory-multifactor-authentication).
+1. Find your existing emergency access accounts or [create new cloud-only users](../../fundamentals/how-to-create-delete-users.md#create-a-new-user) and assign them the Global Administrator role.
+2. Choose one of these passwordless authentication methods for your emergency access accounts. These methods satisfy the [mandatory multifactor authentication requirements](../authentication/concept-mandatory-multifactor-authentication.md).
 
-    - [Passkey (FIDO2)](../authentication/concept-authentication-passkeys-fido2) (Recommended)
-    - [Certificate-based authentication](../authentication/concept-authentication-passkeys-fido2) if your organization already has a Public Key Infrastructure (PKI) setup
+    - [Passkey (FIDO2)](../authentication/concept-authentication-passkeys-fido2.md) (Recommended)
+    - [Certificate-based authentication](../authentication/concept-authentication-passkeys-fido2.md) if your organization already has a Public Key Infrastructure (PKI) setup
 3. Register credentials for the authentication method you chose in the previous step.
 
-    - **Passkey (FIDO2)**: [Enable passkeys (FIDO2) for your organization](../authentication/how-to-authentication-passkeys-fido2), then [register a passkey (FIDO2)](../authentication/how-to-register-passkey-with-security-key)
-    - **Certificate-based authentication**: [Configure certificate-based authentication](../authentication/concept-certificate-based-authentication)
+    - **Passkey (FIDO2)**: [Enable passkeys (FIDO2) for your organization](../authentication/how-to-authentication-passkeys-fido2.md), then [register a passkey (FIDO2)](../authentication/how-to-register-passkey-with-security-key.md)
+    - **Certificate-based authentication**: [Configure certificate-based authentication](../authentication/concept-certificate-based-authentication.md)
 4. Verify that emergency access accounts are excluded from any Conditional Access policy that blocks or restricts sign-in. The phishing-resistant authentication method registered in the previous step protects the account; an enforced Conditional Access policy could prevent sign-in during the exact emergency the account is designed for. Report-only policies don't block access and don't require an exclusion. For details, see Conditional Access considerations.
 5. Store account credentials safely.
 6. Monitor sign-in and audit logs.
@@ -77,10 +77,10 @@ When you configure these accounts, ensure the following requirements are met:
 - Don't associate emergency access accounts with any individual user in the organization. Store credentials in a known secure location that's available to multiple members of the administration team. Don't connect these accounts with any employee-supplied devices, such as phones. This approach unifies emergency access account management. Most organizations need emergency access accounts not only for Microsoft Cloud infrastructure, but also for on-premises environments, federated SaaS applications, and other critical systems.
 
     Alternatively, you can choose to create individual emergency access accounts for administrators. This solution promotes accountability and allows administrators to use emergency access accounts from remote locations.
-- Use strong authentication for your emergency access accounts and make sure it doesn't use the same authentication methods as your other administrative accounts. For example, if your normal administrator account uses the Microsoft Authenticator app for strong authentication, use a FIDO2 security key for your emergency accounts. To avoid adding external requirements into the authentication process, consider the [dependencies of various authentication methods](../../architecture/resilience-in-credentials).
+- Use strong authentication for your emergency access accounts and make sure it doesn't use the same authentication methods as your other administrative accounts. For example, if your normal administrator account uses the Microsoft Authenticator app for strong authentication, use a FIDO2 security key for your emergency accounts. To avoid adding external requirements into the authentication process, consider the [dependencies of various authentication methods](../../architecture/resilience-in-credentials.md).
 - The device or credential must not expire or be in scope of automated cleanup due to lack of use.
 - In Microsoft Entra Privileged Identity Management, make the Global Administrator role assignment active permanent rather than eligible for your emergency access accounts.
-- Individuals authorized to use these emergency access accounts must utilize a designated, secure workstation or similar client computing environment, such as a Privileged Access Workstation. Use these workstations when interacting with the emergency access accounts. For more information about configuring a Microsoft Entra tenant where there are designated workstations, see [deploying a privileged access solution](/en-us/security/privileged-access-workstations/privileged-access-deployment).
+- Individuals authorized to use these emergency access accounts must utilize a designated, secure workstation or similar client computing environment, such as a Privileged Access Workstation. Use these workstations when interacting with the emergency access accounts. For more information about configuring a Microsoft Entra tenant where there are designated workstations, see [deploying a privileged access solution](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-deployment).
 
 ## Federation guidance
 
@@ -88,7 +88,7 @@ Some organizations use Active Directory Domain Services and Active Directory Fed
 
 ## Store account credentials safely
 
-Ensure that the credentials for emergency access accounts are kept secure and known only to individuals who are authorized to use them. For example, you might use [FIDO2 security keys](../authentication/how-to-authentication-passkeys-fido2) for Microsoft Entra ID or smartcards for Windows Server Active Directory. Store credentials in secure, fireproof safes that are in secure, separate locations.
+Ensure that the credentials for emergency access accounts are kept secure and known only to individuals who are authorized to use them. For example, you might use [FIDO2 security keys](../authentication/how-to-authentication-passkeys-fido2.md) for Microsoft Entra ID or smartcards for Windows Server Active Directory. Store credentials in secure, fireproof safes that are in secure, separate locations.
 
 ## Conditional Access considerations
 
@@ -98,9 +98,9 @@ When planning your Conditional Access deployment, consider the following points:
 
 - Create a dedicated security group for your emergency access accounts, such as **EmergencyAccess**, and exclude this group from Conditional Access policies that block or restrict sign-in.
 - Regularly test (for example, every quarter) that emergency access accounts can sign in successfully with your current Conditional Access configuration.
-- Create contingency Conditional Access policies that you can enable during an outage to restore access for critical users. For more information, see [Create a resilient access control management strategy](../authentication/concept-resilient-controls).
+- Create contingency Conditional Access policies that you can enable during an outage to restore access for critical users. For more information, see [Create a resilient access control management strategy](../authentication/concept-resilient-controls.md).
 
-For more information about planning Conditional Access exclusions, see [Plan a Conditional Access deployment](../conditional-access/plan-conditional-access).
+For more information about planning Conditional Access exclusions, see [Plan a Conditional Access deployment](../conditional-access/plan-conditional-access.md).
 
 ## Security guardrails summary
 
@@ -111,7 +111,7 @@ The following checklist summarizes the security requirements for emergency acces
 - Use phishing-resistant authentication methods (FIDO2 security keys or certificate-based authentication) that are different from your normal admin accounts.
 - Ensure credentials and devices don't expire and aren't subject to automated cleanup.
 - In Privileged Identity Management, assign the Global Administrator role as permanent active (not eligible) for emergency accounts.
-- Require the use of a designated secure workstation or [Privileged Access Workstation](/en-us/security/privileged-access-workstations/privileged-access-deployment) when using emergency access accounts.
+- Require the use of a designated secure workstation or [Privileged Access Workstation](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-deployment) when using emergency access accounts.
 - Store credentials in separate, secure, fireproof locations accessible to authorized individuals.
 - Exclude emergency access accounts from Conditional Access policies that block or restrict sign-in. Report-only policies don't require an exclusion.
 - Monitor all sign-in and audit log activity for emergency access accounts with alerts to detect unnecessary or unauthorized use.
@@ -124,7 +124,7 @@ Organizations in regulated industries might need to demonstrate that the use of 
 - **Sign-in and audit log monitoring**: Configure alerts for every use of an emergency access account. Capture sign-in logs and audit logs for review. For details, see Monitor sign-in and audit logs in this article.
 - **Post-mortem review**: After any use of an emergency access account, conduct a review to determine whether the use was authorized and whether the actions taken were appropriate. For details, see Prepare a post-mortem team in this article.
 - **Regular validation**: Perform account validation drills at least every 90 days, including reviewing the authorized-user list and testing sign-in and administrative task functionality. For details, see Validate accounts regularly in this article.
-- **Compliance mapping**: If your organization must comply with HIPAA regulations, Microsoft provides guidance on how emergency access accounts map to HIPAA emergency access procedure requirements. For more information, see [HIPAA access controls](../../standards/hipaa-access-controls).
+- **Compliance mapping**: If your organization must comply with HIPAA regulations, Microsoft provides guidance on how emergency access accounts map to HIPAA emergency access procedure requirements. For more information, see [HIPAA access controls](../../standards/hipaa-access-controls.md).
 
 ## Monitor sign-in and audit logs
 
@@ -132,11 +132,11 @@ Monitor sign-in and audit log activity from the emergency accounts and trigger n
 
 ### Prerequisites
 
-- [Send Microsoft Entra sign-in logs](../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs) to Azure Monitor.
+- [Send Microsoft Entra sign-in logs](../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md) to Azure Monitor.
 
 ### Obtain Object IDs of the emergency access accounts
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Search for the emergency access account and select the user's name.
 4. Copy and save the Object ID attribute so that you can use it later.
@@ -144,7 +144,7 @@ Monitor sign-in and audit log activity from the emergency accounts and trigger n
 
 ### Create an alert rule
 
-1. Sign in to the [Azure portal](https://portal.azure.com) as at least a [Monitoring Contributor](/en-us/azure/role-based-access-control/built-in-roles#monitoring-contributor).
+1. Sign in to the [Azure portal](https://portal.azure.com) as at least a [Monitoring Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#monitoring-contributor).
 2. Search for and open **Monitor**.
 3. In the left menu, select **Alerts**.
 4. Select **+ Create** &gt; **Alert rule**. The **Create an alert rule** page opens.
@@ -198,7 +198,7 @@ Monitor sign-in and audit log activity from the emergency accounts and trigger n
         3. Set the **Threshold value** to **0**.
         4. Set the **Frequency of evaluation** to how often you want the query to run.
 
-        [![Screenshot of Alert logic settings with example values for Threshold type, Operator, Threshold value, and Frequency of evaluation.](media/security-emergency-access/alert-logic.png)](media/security-emergency-access/alert-logic.png#lightbox)
+        [![Screenshot of Alert logic settings with example values for Threshold type, Operator, Threshold value, and Frequency of evaluation.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/security-emergency-access/alert-logic.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/security-emergency-access/alert-logic.png#lightbox)
     7. Select **Next** to proceed.
 7. On the **Actions** tab, select an action group to be notified by the alert. If you want to create one, see Create an action group.
 8. On the **Details** tab:
@@ -216,7 +216,7 @@ Monitor sign-in and audit log activity from the emergency accounts and trigger n
 
 1. Select **Create an action group**.
 
-    [![Screenshot of the Create an action group screen open to the Basics tab.](media/security-emergency-access/create-action-group.png)](media/security-emergency-access/create-action-group.png#lightbox)
+    [![Screenshot of the Create an action group screen open to the Basics tab.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/security-emergency-access/create-action-group.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/security-emergency-access/create-action-group.png#lightbox)
 2. On the **Basics** tab, enter the following information:
 
     - **Subscription** and **Resource group**: Select where to store the action group.

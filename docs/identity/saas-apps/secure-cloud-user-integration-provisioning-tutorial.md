@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 In this tutorial, you learn how to configure automatic user provisioning between Microsoft Entra ID and Secure Cloud. When configured, Microsoft Entra ID automatically creates, updates, and deprovisions users and groups in [Secure Cloud](https://cp.appriver.com/) using the SCIM 2.0 protocol. This reduces administrative overhead and helps ensure user access remains synchronized between Microsoft Entra ID and Secure Cloud.
 
-For important details about what the service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+For important details about what the service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 ## Capabilities supported
 
@@ -53,12 +53,12 @@ For important details about what the service does, how it works, and frequently 
 Before you begin, ensure that you have the following prerequisites:
 
 - Single sign-on has already been configured by following Step 3: Add Secure Cloud User Integration to your Microsoft Entra tenant.
-- [A Microsoft Entra tenant](../../identity-platform/quickstart-create-new-tenant).
+- [A Microsoft Entra tenant](../../identity-platform/quickstart-create-new-tenant.md).
 - The Secure Cloud User Integration enterprise application exists in your Microsoft Entra tenant.
 - A Microsoft Entra account with one of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator).
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator).
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 - A Secure Cloud User Integration subscription that supports automatic provisioning.
 - Administrator access to Secure Cloud with permission to configure provisioning.
 - Access to the Secure Cloud provisioning configuration page to obtain SCIM provisioning credentials.
@@ -70,31 +70,31 @@ The Secure Cloud User Integration enterprise application is created during the i
 
 ## Step 1: Plan your provisioning deployment
 
-1. Learn about [how the provisioning service works](../app-provisioning/user-provisioning).
-2. Determine who is in [scope for provisioning](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-3. Determine what data to [map between Microsoft Entra ID and Secure Cloud User Integration](../app-provisioning/customize-application-attributes).
+1. Learn about [how the provisioning service works](../app-provisioning/user-provisioning.md).
+2. Determine who is in [scope for provisioning](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+3. Determine what data to [map between Microsoft Entra ID and Secure Cloud User Integration](../app-provisioning/customize-application-attributes.md).
 
 ## Step 2: Configure Secure Cloud User Integration to support provisioning with Microsoft Entra ID
 
 1. Sign in to the [Secure Cloud User Integration admin portal](https://cp.appriver.com/) as an administrator.
 2. Browse to **Service Administration** &gt; **Account Management** &gt; **User Integration** &gt; **Import Plans**.
 
-    ![Screenshot of the User Integration page with Import Plans highlighted.](media/secure-cloud-user-integration-provisioning-tutorial/navigate-import-plans.png)
+    ![Screenshot of the User Integration page with Import Plans highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/navigate-import-plans.png)
 3. Select **New Microsoft Entra Plan**.
 
-    ![Screenshot of the User Integration Import Plans section with New Microsoft Entra Plan highlighted.](media/secure-cloud-user-integration-provisioning-tutorial/new-microsoft-entra-plan.png)
+    ![Screenshot of the User Integration Import Plans section with New Microsoft Entra Plan highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/new-microsoft-entra-plan.png)
 4. Under **Provisioning Settings**, turn on **Enable Microsoft Entra Provisioning**.
 
-    ![Screenshot of the Provisioning Settings section with Enable Microsoft Entra Provisioning turned on.](media/secure-cloud-user-integration-provisioning-tutorial/enable-microsoft-entra-provisioning.png)
+    ![Screenshot of the Provisioning Settings section with Enable Microsoft Entra Provisioning turned on.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/enable-microsoft-entra-provisioning.png)
 5. Under **Services**, select the services to assign to provisioned users. These services are assigned only to newly provisioned users. Existing Secure Cloud User Integration users aren't changed by this setting.
 
-    ![Screenshot of the Services section of the Microsoft Entra plan.](media/secure-cloud-user-integration-provisioning-tutorial/microsoft-entra-plan-services.png)
+    ![Screenshot of the Services section of the Microsoft Entra plan.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/microsoft-entra-plan-services.png)
 6. Optionally, under **Notifications**, select **Send Welcome Email**.
 
-    ![Screenshot of the Notifications section of the Microsoft Entra plan with Send Welcome Email.](media/secure-cloud-user-integration-provisioning-tutorial/microsoft-entra-plan-notifications.png)
+    ![Screenshot of the Notifications section of the Microsoft Entra plan with Send Welcome Email.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/microsoft-entra-plan-notifications.png)
 7. Select **Save**. The **Plan Details - Microsoft Entra Provisioning Plan** page opens.
 
-    ![Screenshot of the Plan Details - Microsoft Entra Provisioning Plan page.](media/secure-cloud-user-integration-provisioning-tutorial/microsoft-entra-plan-details.png)
+    ![Screenshot of the Plan Details - Microsoft Entra Provisioning Plan page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/microsoft-entra-plan-details.png)
 8. In the **Microsoft Entra Admin Center** section, copy the following values. You enter them in Microsoft Entra ID in Step 5.
 
     | Secure Cloud User Integration value | Microsoft Entra field |
@@ -104,7 +104,7 @@ The Secure Cloud User Integration enterprise application is created during the i
     | **Client ID** | **Client identifier** |
     | **Client Secret** (select **Show** to reveal it) | **Client secret** |
 
-    ![Screenshot of the Microsoft Entra Admin Center section with the Tenant URL, Token Endpoint, Client ID, and Client Secret fields.](media/secure-cloud-user-integration-provisioning-tutorial/microsoft-entra-provisioning-credentials.png)
+    ![Screenshot of the Microsoft Entra Admin Center section with the Tenant URL, Token Endpoint, Client ID, and Client Secret fields.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/microsoft-entra-provisioning-credentials.png)
 
 Important
 
@@ -118,50 +118,50 @@ The Secure Cloud User Integration enterprise application uses consent-based onbo
 
 1. In the [Secure Cloud User Integration admin portal](https://cp.appriver.com/), browse to **Service Administration** &gt; **Account Management** &gt; **User Integration** &gt; **Authentication**.
 
-    ![Screenshot of the User Integration page with Authentication highlighted.](media/secure-cloud-user-integration-provisioning-tutorial/navigate-authentication.png)
+    ![Screenshot of the User Integration page with Authentication highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/navigate-authentication.png)
 2. In the **Authentication Type** list, select **Microsoft Entra SSO**.
 
-    ![Screenshot of the Authentication Type list with Microsoft Entra SSO selected.](media/secure-cloud-user-integration-provisioning-tutorial/select-authentication-type.png)
+    ![Screenshot of the Authentication Type list with Microsoft Entra SSO selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/select-authentication-type.png)
 3. Under **Configuration**, turn on **Enable Microsoft Entra Authentication**.
 
-    ![Screenshot of the Configuration section with Enable Microsoft Entra Authentication turned on.](media/secure-cloud-user-integration-provisioning-tutorial/enable-microsoft-entra-authentication.png)
+    ![Screenshot of the Configuration section with Enable Microsoft Entra Authentication turned on.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/enable-microsoft-entra-authentication.png)
 4. Optionally, turn on **Fallback User Password** during initial setup. This option provides an alternate sign-in method if Microsoft Entra authentication is unavailable.
 
     - If **Fallback User Password** is on, users can select **Sign in with Microsoft**, or sign in with their Secure Cloud User Integration credentials or LDAP credentials, if LDAP authentication is configured.
     - If **Fallback User Password** is off, users are redirected to Microsoft Entra ID after they enter their username, and Secure Cloud User Integration or LDAP credentials can't be used.
 
-    ![Screenshot of the Fallback User Password option.](media/secure-cloud-user-integration-provisioning-tutorial/fallback-user-password.png)
+    ![Screenshot of the Fallback User Password option.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/fallback-user-password.png)
 5. Select **Save**.
 
 ### Sign in and grant consent
 
 1. Sign out of Secure Cloud User Integration, or use a different browser, and go to the [Secure Cloud User Integration sign-in page](https://account.appriver.com/).
 
-    ![Screenshot of the Secure Cloud User Integration sign-in page.](media/secure-cloud-user-integration-provisioning-tutorial/secure-cloud-sign-in.png)
+    ![Screenshot of the Secure Cloud User Integration sign-in page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/secure-cloud-sign-in.png)
 2. Enter the username of a Secure Cloud User Integration account whose email address matches a Microsoft Entra account that can grant consent to applications in the tenant, and then select **Continue**.
 
-    ![Screenshot of the sign-in page with Continue highlighted.](media/secure-cloud-user-integration-provisioning-tutorial/secure-cloud-sign-in-continue.png)
+    ![Screenshot of the sign-in page with Continue highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/secure-cloud-sign-in-continue.png)
 3. If **Fallback User Password** is on, select **Sign in with Microsoft** under **Use your organization's digital identity**. If it's off, you're redirected to Microsoft Entra ID automatically.
 
-    ![Screenshot of the sign-in page with Sign in with Microsoft highlighted.](media/secure-cloud-user-integration-provisioning-tutorial/secure-cloud-sign-in-with-microsoft.png)
+    ![Screenshot of the sign-in page with Sign in with Microsoft highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/secure-cloud-sign-in-with-microsoft.png)
 4. Sign in with your Microsoft Entra credentials and complete any multifactor authentication prompts.
 5. On the **Permissions requested** page, review the requested permissions.
 
-    ![Screenshot of the Permissions requested page.](media/secure-cloud-user-integration-provisioning-tutorial/secure-cloud-user-integration-permissions-requested.png)
-6. Optionally, select **Consent on behalf of your organization** so that users aren't prompted for consent at their first sign-in. For more information, see [Overview of user and admin consent](../enterprise-apps/user-admin-consent-overview).
+    ![Screenshot of the Permissions requested page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/secure-cloud-user-integration-permissions-requested.png)
+6. Optionally, select **Consent on behalf of your organization** so that users aren't prompted for consent at their first sign-in. For more information, see [Overview of user and admin consent](../enterprise-apps/user-admin-consent-overview.md).
 
-    ![Screenshot of the Permissions requested page with Consent on behalf of your organization selected.](media/secure-cloud-user-integration-provisioning-tutorial/secure-cloud-user-integration-permissions-requested-organization-consent.png)
+    ![Screenshot of the Permissions requested page with Consent on behalf of your organization selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/secure-cloud-user-integration-permissions-requested-organization-consent.png)
 7. Select **Accept**. Microsoft Entra ID creates the **Secure Cloud User Integration** enterprise application in your tenant and redirects you back to Secure Cloud User Integration, where you're signed in.
 8. To confirm, sign in to the [Microsoft Entra admin center](https://entra.microsoft.com), browse to **Entra ID** &gt; **Enterprise apps**, and search for **Secure Cloud User Integration**.
 
-    ![Screenshot of the Enterprise applications list with Secure Cloud User Integration highlighted.](media/secure-cloud-user-integration-provisioning-tutorial/secure-cloud-user-integration-listed.png)
+    ![Screenshot of the Enterprise applications list with Secure Cloud User Integration highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/secure-cloud-user-integration-listed.png)
 
 ## Step 4: Define who is in scope for provisioning
 
-The Microsoft Entra provisioning service allows you to scope who is provisioned based on assignment to the application, or based on attributes of the user or group. If you choose to scope who is provisioned to your app based on assignment, you can use the [steps to assign users and groups to the application](../enterprise-apps/assign-user-or-group-access-portal). If you choose to scope who is provisioned based solely on attributes of the user or group, you can [use a scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
+The Microsoft Entra provisioning service allows you to scope who is provisioned based on assignment to the application, or based on attributes of the user or group. If you choose to scope who is provisioned to your app based on assignment, you can use the [steps to assign users and groups to the application](../enterprise-apps/assign-user-or-group-access-portal.md). If you choose to scope who is provisioned based solely on attributes of the user or group, you can [use a scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
 
-- Start small. Test with a small set of users and groups before rolling out to everyone. When scope for provisioning is set to assigned users and groups, you can control this by assigning one or two users or groups to the app. When scope is set to all users and groups, you can specify an [attribute based scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-- If you need extra roles, you can [update the application manifest](../../identity-platform/howto-add-app-roles-in-apps) to add new roles.
+- Start small. Test with a small set of users and groups before rolling out to everyone. When scope for provisioning is set to assigned users and groups, you can control this by assigning one or two users or groups to the app. When scope is set to all users and groups, you can specify an [attribute based scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+- If you need extra roles, you can [update the application manifest](../../identity-platform/howto-add-app-roles-in-apps.md) to add new roles.
 
 ## Step 5: Configure automatic user provisioning to Secure Cloud User Integration
 
@@ -169,17 +169,17 @@ This section guides you through connecting Microsoft Entra ID to the Secure Clou
 
 ### Configure automatic user provisioning for Secure Cloud User Integration in Microsoft Entra ID
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 
-    ![Screenshot of the Enterprise applications page.](common/enterprise-applications.png)
+    ![Screenshot of the Enterprise applications page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select **Secure Cloud User Integration**.
 4. Select **Provisioning**.
 
-    ![Screenshot of the Manage menu with Provisioning highlighted.](common/provisioning.png)
+    ![Screenshot of the Manage menu with Provisioning highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 5. Select **New configuration**.
 
-    ![Screenshot of the New configuration option on the Provisioning page.](common/application-provisioning.png)
+    ![Screenshot of the New configuration option on the Provisioning page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 6. Enter the values that you copied in Step 2:
 
     | Microsoft Entra field | Value |
@@ -195,9 +195,9 @@ This section guides you through connecting Microsoft Entra ID to the Secure Clou
 11. Enable **Prevent accidental deletion** and set an appropriate threshold.
 12. Select **Apply**.
 
-    ![Screenshot of the provisioning properties page.](common/provisioning-properties.png)
+    ![Screenshot of the provisioning properties page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 13. Select **Attribute Mapping**, and then select **users**.
-14. Review the user attributes that are synchronized from Microsoft Entra ID to Secure Cloud User Integration. The default user matching attribute is `userName`, sourced from `userPrincipalName`. Attributes selected as **Matching** properties are used to match user accounts in Secure Cloud User Integration for update operations. If you change the [matching target attribute](../app-provisioning/customize-application-attributes), ensure that the Secure Cloud User Integration API supports filtering users by that attribute. Select **Save** to commit any changes.
+14. Review the user attributes that are synchronized from Microsoft Entra ID to Secure Cloud User Integration. The default user matching attribute is `userName`, sourced from `userPrincipalName`. Attributes selected as **Matching** properties are used to match user accounts in Secure Cloud User Integration for update operations. If you change the [matching target attribute](../app-provisioning/customize-application-attributes.md), ensure that the Secure Cloud User Integration API supports filtering users by that attribute. Select **Save** to commit any changes.
 
     | Attribute | Type | Supported for matching/filtering | Required by Secure Cloud User Integration | Notes |
     | --- | --- | --- | --- | --- |
@@ -228,8 +228,8 @@ This section guides you through connecting Microsoft Entra ID to the Secure Clou
     | `members` | Reference |  |  | Mapped from `members`. |
     | `externalId` | String |  |  | Mapped from `objectId`. |
     | `urn:ietf:params:scim:schemas:extension:opentext:2.0:Mailbox:proxyAddresses` | String |  |  | Mapped from `Join(",", [proxyAddresses])`. |
-17. Set **Scope** to **Sync only assigned users and groups** (recommended). If you use **Sync all users and groups**, use scoping filters to limit which objects are provisioned. To configure scoping filters, follow the instructions in [Attribute-based application provisioning with scoping filters](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-18. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate initial synchronization with a small number of test users before deploying more broadly. Include a disposable test account for the deprovisioning test.
+17. Set **Scope** to **Sync only assigned users and groups** (recommended). If you use **Sync all users and groups**, use scoping filters to limit which objects are provisioned. To configure scoping filters, follow the instructions in [Attribute-based application provisioning with scoping filters](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+18. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate initial synchronization with a small number of test users before deploying more broadly. Include a disposable test account for the deprovisioning test.
 19. Keep the provisioning scope limited to your test users and groups, and select **Start Provisioning** on the **Overview** page.
 20. Update a test user's attributes in Microsoft Entra ID and verify that the changes synchronize to Secure Cloud User Integration.
 21. Remove the disposable test user's application assignment and allow the appropriate provisioning cycle to process the assignment removal. Verify that the user is deprovisioned according to the configured provisioning behavior. The initial on-demand provisioning operation alone doesn't validate deprovisioning.
@@ -239,17 +239,17 @@ This section guides you through connecting Microsoft Entra ID to the Secure Clou
 
 Once you configure provisioning, use the following resources to monitor your deployment:
 
-1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs) to determine which users are provisioned successfully or unsuccessfully
-2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user) to see the status of the provisioning cycle and how close it's to completion
-3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status) article.
+1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs.md) to determine which users are provisioned successfully or unsuccessfully
+2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md) to see the status of the provisioning cycle and how close it's to completion
+3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status.md) article.
 
 To confirm the results in Secure Cloud User Integration, browse to **Service Administration** &gt; **Users** &gt; **User Management** to check provisioned users, and to **Service Administration** &gt; **Users** &gt; **User Groups** to check provisioned groups and memberships.
 
 Also verify the expected attributes and group memberships of test users before deploying more broadly.
 
-![Screenshot of the Users page with User Management highlighted.](media/secure-cloud-user-integration-provisioning-tutorial/navigate-user-management.png)
+![Screenshot of the Users page with User Management highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/navigate-user-management.png)
 
-![Screenshot of the Users page with User Groups highlighted.](media/secure-cloud-user-integration-provisioning-tutorial/navigate-user-groups.png)
+![Screenshot of the Users page with User Groups highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/secure-cloud-user-integration-provisioning-tutorial/navigate-user-groups.png)
 
 ## Troubleshooting
 
@@ -263,7 +263,7 @@ Also verify the expected attributes and group memberships of test users before d
 ### Users can't grant consent
 
 - **Symptom:** Users see a message that administrator approval is required.
-- **Resolution:** Check your tenant's consent settings, or ask a Cloud Application Administrator to grant consent on behalf of the organization. For more information, see [Overview of user and admin consent](../enterprise-apps/user-admin-consent-overview).
+- **Resolution:** Check your tenant's consent settings, or ask a Cloud Application Administrator to grant consent on behalf of the organization. For more information, see [Overview of user and admin consent](../enterprise-apps/user-admin-consent-overview.md).
 
 ### A user can't sign in
 
@@ -281,7 +281,7 @@ Also verify the expected attributes and group memberships of test users before d
 - **Resolution:**
     1. Confirm that provisioning status is set to **On**.
     2. Confirm that the users or groups are assigned directly to the **Secure Cloud User Integration** application and are in the configured scope.
-    3. Check the [provisioning logs](../monitoring-health/concept-provisioning-logs) for errors.
+    3. Check the [provisioning logs](../monitoring-health/concept-provisioning-logs.md) for errors.
 
 ### Known limitations
 

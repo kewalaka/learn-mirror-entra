@@ -49,16 +49,16 @@ Another benefit of this work is improved error messaging. Here are some examples
 
 - The username is mistyped or the username hasn't yet been synced to Microsoft Entra ID:
 
-    ![Screenshot of the username is mistyped or not found.](media/signin-realm-discovery/typo-username.png)
+    ![Screenshot of the username is mistyped or not found.](https://learn.microsoft.com/en-us/entra/identity/users/media/signin-realm-discovery/typo-username.png)
 - The domain name is mistyped:
 
-    ![Screenshot of the domain name is mistyped or not found.](media/signin-realm-discovery/typo-domain.png)
+    ![Screenshot of the domain name is mistyped or not found.](https://learn.microsoft.com/en-us/entra/identity/users/media/signin-realm-discovery/typo-domain.png)
 - User tries to sign in with a known consumer domain:
 
-    ![Screenshot of sign-in with a known consumer domain.](media/signin-realm-discovery/consumer-domain.png)
+    ![Screenshot of sign-in with a known consumer domain.](https://learn.microsoft.com/en-us/entra/identity/users/media/signin-realm-discovery/consumer-domain.png)
 - The password is mistyped but the username is accurate:
 
-    ![Screenshot of password is mistyped with good username.](media/signin-realm-discovery/incorrect-password.png)
+    ![Screenshot of password is mistyped with good username.](https://learn.microsoft.com/en-us/entra/identity/users/media/signin-realm-discovery/incorrect-password.png)
 
 Important
 

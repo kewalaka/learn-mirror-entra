@@ -38,7 +38,7 @@ Organizations with Software-as-a-Service (SaaS) or Line-of-Business (LOB) applic
 
 Tip
 
-**Source IP anchoring** and **source IP restoration** are different features. Source IP anchoring (this article) routes application traffic through your private network connector so that a SaaS app sees your known egress IP address. [Source IP restoration](how-to-source-ip-restoration) preserves the user's original public IP address in Microsoft Entra sign-in logs when traffic flows through Global Secure Access. Choose the feature that matches your scenario.
+**Source IP anchoring** and **source IP restoration** are different features. Source IP anchoring (this article) routes application traffic through your private network connector so that a SaaS app sees your known egress IP address. [Source IP restoration](how-to-source-ip-restoration.md) preserves the user's original public IP address in Microsoft Entra sign-in logs when traffic flows through Global Secure Access. Choose the feature that matches your scenario.
 
 ## Configure source IP anchoring to route traffic from a dedicated IP address
 
@@ -48,13 +48,13 @@ This solution acquires application traffic and routes it from the client device.
 
 The following architectural diagram illustrates an example configuration.
 
-[![Diagram of an example architectural configuration.](media/source-ip-anchoring/architectural-diagram-example-inline.png)](media/source-ip-anchoring/architectural-diagram-example-expanded.png#lightbox)
+[![Diagram of an example architectural configuration.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/source-ip-anchoring/architectural-diagram-example-inline.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/source-ip-anchoring/architectural-diagram-example-expanded.png#lightbox)
 
 In the example configuration, the application only allows connections that originate from 15.4.23.54, which is the egress IP address of customer's on-premises network. When a user attempts to access the application, the Global Secure Access client acquires and tunnels the traffic through Microsoft's Secure Service Edge where authorization control enforcement (such as Conditional Access) can occur. The traffic tunnels to the on-premises network using the Private Network Connector. Finally, the traffic uses the internet to connect to the web application. The application sees the connection originating from 15.4.23.54 and allows access.
 
 Note
 
-Configuring source IP anchoring is necessary when a SaaS app enforces its own network-based controls. If your requirement is limited to location enforcement from the identity provider, [compliant network check](how-to-compliant-network) is sufficient. Compliant network check enforces network-based access controls at the authentication layer and avoids the need to hairpin traffic through your private network. Global Secure Access binds traffic to your tenant ID to ensure that other organizations using Global Secure Access can't satisfy your Conditional Access policies.
+Configuring source IP anchoring is necessary when a SaaS app enforces its own network-based controls. If your requirement is limited to location enforcement from the identity provider, [compliant network check](how-to-compliant-network.md) is sufficient. Compliant network check enforces network-based access controls at the authentication layer and avoids the need to hairpin traffic through your private network. Global Secure Access binds traffic to your tenant ID to ensure that other organizations using Global Secure Access can't satisfy your Conditional Access policies.
 
 ## Prerequisites
 
@@ -63,13 +63,13 @@ Before you get started with configuring source IP anchoring, make sure your envi
 - You have a SaaS application that enforces its own network-based access control policy.
 - Your license includes Microsoft Entra Suite or Microsoft Entra Private Access.
 - You enabled the Microsoft Entra Private Access forwarding profile.
-- You have the latest version of the [Global Secure Access client](concept-clients).
+- You have the latest version of the [Global Secure Access client](concept-clients.md).
 
 ## Deploy private network connectors
 
 When you meet the prerequisites, perform the following steps to deploy private network connectors:
 
-1. [Install a private network connector](how-to-configure-connectors) in a private network that has outbound connectivity to the destination web application. A good option is to host the connector in an Azure Virtual Network where you control the outbound egress IP. We recommend that you install two or more connectors for resiliency and high availability.
+1. [Install a private network connector](how-to-configure-connectors.md) in a private network that has outbound connectivity to the destination web application. A good option is to host the connector in an Azure Virtual Network where you control the outbound egress IP. We recommend that you install two or more connectors for resiliency and high availability.
 2. Provide the public IP address of the connectors to the SaaS app so that your users can connect to the app.
 
 ## Configure source IP anchoring
@@ -89,7 +89,7 @@ After you install and configure the private network connectors, perform the foll
     3. **Ports** -- If the application uses HTTP, enter **80**. If the application uses HTTPS, enter **443**. You might also enter both ports.
     4. **Protocol** -- Select **TCP**.
 
-        ![Screenshot of Create application segment dialog.](media/source-ip-anchoring/create-application-segment.png)
+        ![Screenshot of Create application segment dialog.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/source-ip-anchoring/create-application-segment.png)
 8. Select **Apply**.
 9. Select **Save**.
 10. Navigate back to **Enterprise applications**. Select the application that you created.
@@ -107,7 +107,7 @@ After you configure an enterprise application for the web application, perform t
 2. Select **Forwarding profile**.
 3. Expand **Private access rules**. Validate that the web application's fully qualified domain name (FQDN) is in the list.
 
-    ![ Screenshot of Global Secure Access - Advanced diagnostics - Rules.](media/source-ip-anchoring/advanced-diagnostics-rules.png)
+    ![ Screenshot of Global Secure Access - Advanced diagnostics - Rules.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/source-ip-anchoring/advanced-diagnostics-rules.png)
 4. Select **Traffic**.
 5. Select **Start collecting**.
 6. In a browser, navigate to the web application.
@@ -119,9 +119,9 @@ After you configure an enterprise application for the web application, perform t
     2. The **Channel** field is **Private Access**.
     3. The **Action** field is **Tunnel**.
 
-        [![Screenshot of Global Secure Access - Advanced diagnostics - Network traffic.](media/source-ip-anchoring/advanced-diagnostics-network-traffic-inline.png)](media/source-ip-anchoring/advanced-diagnostics-network-traffic-expanded.png#lightbox)
+        [![Screenshot of Global Secure Access - Advanced diagnostics - Network traffic.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/source-ip-anchoring/advanced-diagnostics-network-traffic-inline.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/source-ip-anchoring/advanced-diagnostics-network-traffic-expanded.png#lightbox)
 10. Check the application's logs (not in Microsoft Entra ID). Validate that the application sees the sign-in from an IP address that matches an egress IP of your private network.
 
 ## Troubleshooting
 
-Ensure that you disabled QUIC, IPv6, and encrypted DNS. You can find details in our [troubleshooting guide for the Global Secure Access client](troubleshoot-global-secure-access-client-diagnostics-health-check).
+Ensure that you disabled QUIC, IPv6, and encrypted DNS. You can find details in our [troubleshooting guide for the Global Secure Access client](troubleshoot-global-secure-access-client-diagnostics-health-check.md).

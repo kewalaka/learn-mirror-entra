@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft-provided SMS and voice authentication retirement starts rolling out on **February 1, 2027**. What a user sees depends on their registered methods, the app they use, and whether your organization has migrated them to a telephony provider.
 
-This article explains the user and admin experiences when retirement reaches your tenant. For preparation steps and the full timeline, see [Passkeys by default and retirement of Microsoft-provided SMS and voice authentication](concept-sms-voice-retirement).
+This article explains the user and admin experiences when retirement reaches your tenant. For preparation steps and the full timeline, see [Passkeys by default and retirement of Microsoft-provided SMS and voice authentication](concept-sms-voice-retirement.md).
 
 ## At a glance
 
@@ -68,11 +68,11 @@ February 1 is the start of a rollout, not a single moment when every tenant chan
 | Users other than Global Administrators and external users, including internal guest users. | February 1, 2027. |
 | Global Administrators and external users. | July 1, 2027. |
 
-This retirement applies only to public cloud and Government Community Cloud (GCC) environments. Other cloud environments aren't in scope. Azure AD B2C and Microsoft Entra External ID tenant timelines are outside the scope of this article. See the [retirement FAQ](concept-sms-voice-retirement-faq).
+This retirement applies only to public cloud and Government Community Cloud (GCC) environments. Other cloud environments aren't in scope. Azure AD B2C and Microsoft Entra External ID tenant timelines are outside the scope of this article. See the [retirement FAQ](concept-sms-voice-retirement-faq.md).
 
 Microsoft can't provide the specific date when retirement behavior will reach each tenant. Prepare your organization before February 1, 2027, rather than waiting for a tenant-specific date. The separate rollout for Global Administrators and external users starts July 1, 2027.
 
-The temporary opt-out applies to the **[passkeys-by-default rollout that began September 1, 2026](concept-sms-voice-retirement)**, including automatic passkey enablement and the Microsoft-managed registration campaign. It doesn't exempt your tenant from Microsoft-provided SMS and voice retirement. Retirement enforcement still applies when the applicable rollout reaches your tenant.
+The temporary opt-out applies to the **[passkeys-by-default rollout that began September 1, 2026](concept-sms-voice-retirement.md)**, including automatic passkey enablement and the Microsoft-managed registration campaign. It doesn't exempt your tenant from Microsoft-provided SMS and voice retirement. Retirement enforcement still applies when the applicable rollout reaches your tenant.
 
 ## What users see during sign-in
 
@@ -130,7 +130,7 @@ Users migrated before their retirement date can continue using SMS or voice in s
 
 Configuring a provider without completing user migration isn't sufficient. Test delivery and sign-in for the intended users before rollout.
 
-For setup guidance, see [Choose a telephony provider for SMS and voice authentication](concept-telephony-providers).
+For setup guidance, see [Choose a telephony provider for SMS and voice authentication](concept-telephony-providers.md).
 
 For users migrated to your telephony provider (CYOT), the usual SMS verification flow is unchanged. The following screens show the user entering their username and password, selecting **Text** on **Verify your identity**, and entering the text message code to complete sign-in. **Call** remains available as another verification option. This flow doesn't require the user to register a passkey because of retirement.
 
@@ -156,15 +156,15 @@ Select the image to enlarge the three-screen sequence.
 
 Registering a passkey on another browser or device doesn't make the original session support passkeys. A user might be able to use a passkey in one environment but still need another method in a different environment.
 
-Before retirement, review every browser and device combination affected users need, using the [passkey compatibility matrix](concept-fido2-compatibility). Register and test an alternative supported by those sessions, such as:
+Before retirement, review every browser and device combination affected users need, using the [passkey compatibility matrix](concept-fido2-compatibility.md). Register and test an alternative supported by those sessions, such as:
 
 - Microsoft Authenticator push notifications.
-- [Passwordless phone sign-in with Microsoft Authenticator](howto-authentication-passwordless-phone).
+- [Passwordless phone sign-in with Microsoft Authenticator](howto-authentication-passwordless-phone.md).
 - Time-based one-time passwords (TOTP), such as verification codes from Microsoft Authenticator.
 
 The method must be supported in the affected session, enabled for the user, and allowed by applicable Conditional Access policies and authentication strengths. Installing Microsoft Authenticator alone isn't enough; the user needs to complete the relevant registration and setup.
 
-If SMS or voice is still required, configure a supported [customer-managed telephony provider](concept-telephony-providers) and complete migration for the affected users. Before retirement, test the same browser and device combinations the users need. Customer-managed telephony provides a separate SMS or voice path; it doesn't add passkey support.
+If SMS or voice is still required, configure a supported [customer-managed telephony provider](concept-telephony-providers.md) and complete migration for the affected users. Before retirement, test the same browser and device combinations the users need. Customer-managed telephony provides a separate SMS or voice path; it doesn't add passkey support.
 
 If a user reaches this screen, direct them to [My Sign-Ins](https://aka.ms/mysignins) and have them use their existing SMS or voice registration to verify their identity and register another method. If they can't complete registration or still can't sign in, contact your support team. Don't tell them to skip registration or assume another SMS code allows them to continue to the application. Confirm the replacement method works with their actual session and access policies, not just their primary browser.
 
@@ -196,7 +196,7 @@ A passkey registration doesn't override Conditional Access. If a policy requires
 
 Before retirement, review custom authentication strengths that allow SMS or voice but don't allow passkeys (FIDO2). Identify the Conditional Access policies that require each strength and the users and resources they cover. Finding an affected strength doesn't mean every user in the organization is affected.
 
-In the Microsoft Entra admin center, affected strengths are under **Entra ID** &gt; **Authentication methods** &gt; **Authentication strengths**. Add passkeys (FIDO2) as an allowed method and save the changes, after reviewing your security and compliance requirements. For configuration guidance, see [Overview of Conditional Access authentication strengths](concept-authentication-strengths).
+In the Microsoft Entra admin center, affected strengths are under **Entra ID** &gt; **Authentication methods** &gt; **Authentication strengths**. Add passkeys (FIDO2) as an allowed method and save the changes, after reviewing your security and compliance requirements. For configuration guidance, see [Overview of Conditional Access authentication strengths](concept-authentication-strengths.md).
 
 Test with representative users under the affected policies. Verify both passkey registration and access to protected resources. Tell affected users and your helpdesk what to do if registration succeeds but sign-in remains blocked.
 
@@ -307,7 +307,7 @@ Tenants that don't have SMS or voice enabled when retirement reaches them don't 
 
 ### Registration campaign versus retirement enforcement
 
-The registration campaign [encourages early passkey registration](concept-sms-voice-retirement). It is separate from retirement enforcement.
+The registration campaign [encourages early passkey registration](concept-sms-voice-retirement.md). It is separate from retirement enforcement.
 
 Note
 
@@ -359,11 +359,11 @@ At https://aka.ms/sspr, Microsoft-provided SMS and voice are removed from the av
 
 For a one-method policy, the user needs at least one eligible method after Microsoft-provided SMS and voice are removed. For a two-method policy, the user needs two eligible methods.
 
-Don't count every registration as an independent recovery method. For example, Microsoft Authenticator and OATH methods don't necessarily count separately toward a two-method requirement. Review the rules in [How Microsoft Entra self-service password reset works](concept-sspr-howitworks).
+Don't count every registration as an independent recovery method. For example, Microsoft Authenticator and OATH methods don't necessarily count separately toward a two-method requirement. Review the rules in [How Microsoft Entra self-service password reset works](concept-sspr-howitworks.md).
 
 ### Password change after secure sign-in is a separate option
 
-The retirement doesn't automatically enable [password change after secure sign-in](concept-sspr-howitworks?tabs=secure-sign-in) or rewrite your recovery policies. An administrator must enable this option for users in their tenant.
+The retirement doesn't automatically enable [password change after secure sign-in](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sspr-howitworks?tabs=secure-sign-in) or rewrite your recovery policies. An administrator must enable this option for users in their tenant.
 
 This feature lets eligible users change their cloud password from **Security info** in [My Sign-Ins](https://aka.ms/mysignins) without entering their current password, after signing in with a supported passwordless method such as a passkey. It's separate from SSPR and doesn't require SSPR registration.
 
@@ -383,17 +383,17 @@ Select a method supported by the client, authentication protocol, and NPS extens
 
 | Connection | Supported alternative guidance |
 | --- | --- |
-| Azure VPN Gateway point-to-site RADIUS with NPS. | Use a supported method such as Microsoft Authenticator push notifications. The documented integration doesn't support methods that require code entry in the VPN client, including TOTP. See [Azure VPN Gateway RADIUS authentication with NPS for MFA](/en-us/azure/vpn-gateway/vpn-gateway-radius-mfa-nsp). |
-| Remote Desktop Gateway with NPS. | Use Microsoft Authenticator Approve/Deny push notifications. The gateway doesn't provide a verification-code entry experience, so TOTP isn't supported for this flow. See [Remote Desktop Gateway with the NPS extension](howto-mfa-nps-extension-rdg). |
-| Other VPN deployments with NPS. | Use Microsoft Authenticator push notifications, or TOTP only where the client and authentication protocol support it. See [NPS extension for VPN authentication](howto-mfa-nps-extension-vpn). |
+| Azure VPN Gateway point-to-site RADIUS with NPS. | Use a supported method such as Microsoft Authenticator push notifications. The documented integration doesn't support methods that require code entry in the VPN client, including TOTP. See [Azure VPN Gateway RADIUS authentication with NPS for MFA](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-radius-mfa-nsp). |
+| Remote Desktop Gateway with NPS. | Use Microsoft Authenticator Approve/Deny push notifications. The gateway doesn't provide a verification-code entry experience, so TOTP isn't supported for this flow. See [Remote Desktop Gateway with the NPS extension](howto-mfa-nps-extension-rdg.md). |
+| Other VPN deployments with NPS. | Use Microsoft Authenticator push notifications, or TOTP only where the client and authentication protocol support it. See [NPS extension for VPN authentication](howto-mfa-nps-extension-vpn.md). |
 
-NPS doesn't support Authenticator number matching. For deployments that require Approve/Deny push notifications, review the [NPS configuration guidance](howto-mfa-nps-extension#determine-which-authentication-methods-your-users-can-use) so users aren't directed to an unsupported TOTP challenge.
+NPS doesn't support Authenticator number matching. For deployments that require Approve/Deny push notifications, review the [NPS configuration guidance](howto-mfa-nps-extension.md#determine-which-authentication-methods-your-users-can-use) so users aren't directed to an unsupported TOTP challenge.
 
 Complete alternative-method registration outside the NPS connection flow. Don't rely on VPN or Remote Desktop sign-in to enroll users. Test each actual connection type with representative users; successful browser sign-in alone doesn't validate NPS access.
 
 ### Customer-managed telephony for NPS
 
-If SMS or voice is still required, configure a supported [customer-managed telephony provider](concept-telephony-providers) for the affected users when available for your tenant. Complete migration and test the NPS-protected connections before retirement reaches your tenant.
+If SMS or voice is still required, configure a supported [customer-managed telephony provider](concept-telephony-providers.md) for the affected users when available for your tenant. Complete migration and test the NPS-protected connections before retirement reaches your tenant.
 
 Customer-managed telephony doesn't change the methods supported by the client. Validate the provider, deployment, and connection together rather than assuming every telephony option works with every NPS flow.
 
@@ -427,7 +427,7 @@ Complete the following before the applicable retirement rollout starts:
 7. **Prepare your helpdesk.** Provide instructions for failed passkey setup, unsupported clients, NPS verification problems, and insufficient SSPR methods.
 8. **Communicate dates and actions.** Distinguish the February and July populations and each tenant's separate SSPR transition.
 
-Use the [retirement overview](concept-sms-voice-retirement) for migration steps and the [authentication methods activity report](howto-authentication-methods-activity) to support your readiness review.
+Use the [retirement overview](concept-sms-voice-retirement.md) for migration steps and the [authentication methods activity report](howto-authentication-methods-activity.md) to support your readiness review.
 
 ## Frequently asked questions
 
@@ -458,7 +458,7 @@ The blocking retirement prompt is separate from the registration campaign. Regis
 
 Migration doesn't automatically undo passkey settings or profile assignments already applied. Your organization's own passkey requirements and Conditional Access policies still apply.
 
-For CYOT and BYOT options and setup guidance, see [Choose your own telephony provider](concept-telephony-providers).
+For CYOT and BYOT options and setup guidance, see [Choose your own telephony provider](concept-telephony-providers.md).
 
 ### What if I want my users to register only a specific type of passkey?
 
@@ -470,7 +470,7 @@ Review all passkey profiles assigned to the affected users, including the **Tele
 
 More restrictions can make registration more complicated. Make sure users have a device or authenticator that supports an allowed passkey type and can complete setup in their browser. The retirement prompt doesn't bypass those requirements. If no allowed passkey can be registered on the current device, the user sees the retirement guidance shown in Scenario 6.
 
-If affected users can't complete registration and need immediate sign-in relief, configure a supported [telephony provider (CYOT)](concept-telephony-providers) and complete their migration. This restores SMS or voice sign-in for those migrated users in supported scenarios.
+If affected users can't complete registration and need immediate sign-in relief, configure a supported [telephony provider (CYOT)](concept-telephony-providers.md) and complete their migration. This restores SMS or voice sign-in for those migrated users in supported scenarios.
 
 ### What if another registration campaign or Conditional Access prompt applies?
 

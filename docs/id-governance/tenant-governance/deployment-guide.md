@@ -43,8 +43,8 @@ Use related tenants and governance relationships for tenant discovery and cross-
 | Adoption path | Start here |
 | --- | --- |
 | Discover and administer related tenants. | Follow the prerequisites and existing phases in this guide. Skip optional phases that don't apply. |
-| Monitor existing resource configuration. | Review [configuration management](configuration-management) and its service permissions. |
-| Adopt resource policy in a tenant. | Start with the [built-in policy quickstart](resource-policy-quickstart-portal), continue with the [observe-and-enforce tutorial](resource-policy-tutorial-portal), then follow [safe assignment deployment](resource-policy-safe-deployment) for a production rollout. |
+| Monitor existing resource configuration. | Review [configuration management](configuration-management.md) and its service permissions. |
+| Adopt resource policy in a tenant. | Start with the [built-in policy quickstart](resource-policy-quickstart-portal.md), continue with the [observe-and-enforce tutorial](resource-policy-tutorial-portal.md), then follow [safe assignment deployment](resource-policy-safe-deployment.md) for a production rollout. |
 
 The resource policy path doesn't require related tenant discovery or a governance relationship. Its permissions, licensing, and procedures are separate from the cross-tenant prerequisites below.
 
@@ -52,14 +52,14 @@ The resource policy path doesn't require related tenant discovery or a governanc
 
 Before you begin, confirm that your environment meets these requirements:
 
-- A Microsoft Entra tenant with the appropriate license for Tenant Governance. For details, see [Microsoft Entra licensing](../../fundamentals/licensing#microsoft-entra-tenant-governance).
+- A Microsoft Entra tenant with the appropriate license for Tenant Governance. For details, see [Microsoft Entra licensing](../../fundamentals/licensing.md#microsoft-entra-tenant-governance).
 - An account with the Tenant Governance Administrator or Global Administrator role.
 - For configuration management: an account with the Global Administrator or Privileged Role Administrator role.
-- For secure tenant creation: either a paid [Enterprise Agreement (EA)](/en-us/azure/cost-management-billing/manage/understand-ea-roles) or [Pay-As-You-Go](https://azure.microsoft.com/pricing/offers/ms-azr-0003p?cid=msft_learn) subscription. Both [Microsoft Online Subscription Agreement (MOSA)](/en-us/azure/cost-management-billing/manage/view-all-accounts#microsoft-online-services-program) and [Microsoft Customer Agreement (MCA)](/en-us/azure/cost-management-billing/manage/view-all-accounts#microsoft-customer-agreement) billing accounts are supported. You also need the required Azure Resource Manager (ARM) permissions for the selected subscription through the Tenant Contributor or Subscription Owner/Creator role. To identify your billing account type, see [View your billing accounts in the Azure portal](/en-us/azure/cost-management-billing/manage/view-all-accounts).
+- For secure tenant creation: either a paid [Enterprise Agreement (EA)](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/understand-ea-roles) or [Pay-As-You-Go](https://azure.microsoft.com/pricing/offers/ms-azr-0003p?cid=msft_learn) subscription. Both [Microsoft Online Subscription Agreement (MOSA)](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/view-all-accounts#microsoft-online-services-program) and [Microsoft Customer Agreement (MCA)](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/view-all-accounts#microsoft-customer-agreement) billing accounts are supported. You also need the required Azure Resource Manager (ARM) permissions for the selected subscription through the Tenant Contributor or Subscription Owner/Creator role. To identify your billing account type, see [View your billing accounts in the Azure portal](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/view-all-accounts).
 
 ## Phase 1: Enable related tenant discovery
 
-Tenant discovery identifies other Microsoft Entra tenants that have observable relationships with your tenant. These relationships are based on signals such as B2B collaboration, multitenant application usage, and shared billing accounts. For more information about what related tenants represent, see [Related tenants](related-tenants).
+Tenant discovery identifies other Microsoft Entra tenants that have observable relationships with your tenant. These relationships are based on signals such as B2B collaboration, multitenant application usage, and shared billing accounts. For more information about what related tenants represent, see [Related tenants](related-tenants.md).
 
 ### Enable related tenants
 
@@ -72,7 +72,7 @@ Important
 
 Enabling tenant discovery is permanent. After you enable it, the setting can't be reversed.
 
-Discovery signals begin aggregating after you enable the feature. It might take several days for data to populate. For more information about the signals and metrics that tenant discovery uses, see [Signals and metrics for tenant discovery](signals-metrics).
+Discovery signals begin aggregating after you enable the feature. It might take several days for data to populate. For more information about the signals and metrics that tenant discovery uses, see [Signals and metrics for tenant discovery](signals-metrics.md).
 
 ### Review and classify discovered tenants
 
@@ -85,9 +85,9 @@ After signals aggregate, review the related tenants inventory and classify each 
 
     - **Known and acceptable**: Clearly identifiable tenants (partners, vendors, customers) with expected activity. Document as a known relationship. No immediate governance action is needed.
     - **Requires governance**: Internal-looking tenants with moderate or growing activity and unclear ownership. Investigate and consider establishing a governance relationship.
-    - **Potentially risky**: Unknown tenants with unexpected activity and no clear business justification. Consider quarantining. For more information, see [Quarantine unsanctioned tenants](/en-us/entra/fundamentals/quarantine-unsanctioned-tenants).
+    - **Potentially risky**: Unknown tenants with unexpected activity and no clear business justification. Consider quarantining. For more information, see [Quarantine unsanctioned tenants](../../fundamentals/quarantine-unsanctioned-tenants.md).
 
-For detailed guidance on interpreting discovery data, see [Interpret tenant discovery data](how-to-interpret-discovery-data).
+For detailed guidance on interpreting discovery data, see [Interpret tenant discovery data](how-to-interpret-discovery-data.md).
 
 ## Phase 2: Create governance policy templates
 
@@ -101,11 +101,11 @@ Before you establish governance relationships, create one or more governance pol
 4. Configure the template:
 
     - **Cross-tenant delegated administration** (optional): Select the Microsoft Entra built-in roles to assign, and specify the security groups in the governing tenant that receive those roles.
-    - **Tenant configuration** (optional): Add application and delegated permissions for Tenant Configuration Management. For details, see [Tenant configuration permissions](governance-policy-templates#tenant-configuration-permissions).
+    - **Tenant configuration** (optional): Add application and delegated permissions for Tenant Configuration Management. For details, see [Tenant configuration permissions](governance-policy-templates.md#tenant-configuration-permissions).
     - **Multitenant applications** (optional): Select custom applications to provision in governed tenants.
 5. Save the template.
 
-Policy template updates don't automatically apply to existing governance relationships. To apply changes, send a new governance request and have the governed tenant accept it. For more information, see [Governance policy templates](governance-policy-templates).
+Policy template updates don't automatically apply to existing governance relationships. To apply changes, send a new governance request and have the governed tenant accept it. For more information, see [Governance policy templates](governance-policy-templates.md).
 
 ### Configure a default policy template (optional)
 
@@ -114,11 +114,11 @@ If you plan to use the secure add-on tenant creation feature, configure a defaul
 1. Create or update a policy template with the ID `default`.
 2. Configure the delegated administration roles and applications for new tenants.
 
-If no default template exists, new tenants created through the secure add-on flow don't automatically get a governance relationship. For more information, see [Create a governed tenant](how-to-create-tenant).
+If no default template exists, new tenants created through the secure add-on flow don't automatically get a governance relationship. For more information, see [Create a governed tenant](how-to-create-tenant.md).
 
 ## Phase 3: Set up governance relationships
 
-Governance relationships connect a governing tenant to one or more governed tenants. The process depends on whether the tenants share a billing account. For background on governance relationships, see [Governance relationships](governance-relationships).
+Governance relationships connect a governing tenant to one or more governed tenants. The process depends on whether the tenants share a billing account. For background on governance relationships, see [Governance relationships](governance-relationships.md).
 
 ### Two-step handshake (related tenants with shared billing accounts)
 
@@ -169,11 +169,11 @@ After the governed tenant accepts the request, verify that these resources are p
 - GDAP role assignments (if delegated administration is configured)
 - Service principals for multitenant applications (if application management is configured)
 
-For complete setup instructions, see [Set up a governance relationship](how-to-set-up-governance-relationship).
+For complete setup instructions, see [Set up a governance relationship](how-to-set-up-governance-relationship.md).
 
 ## Phase 4: Implement cross-tenant delegated administration
 
-After you establish governance relationships with delegated administration configured, administrators in the governing tenant can manage governed tenants without local or B2B accounts. For background, see [Cross-tenant delegated administration](cross-tenant-delegated-administration).
+After you establish governance relationships with delegated administration configured, administrators in the governing tenant can manage governed tenants without local or B2B accounts. For background, see [Cross-tenant delegated administration](cross-tenant-delegated-administration.md).
 
 ### Add users to security groups
 
@@ -197,11 +197,11 @@ To change the roles assigned through a governance relationship:
 2. Send a new governance request to the governed tenant with the updated template.
 3. The governed tenant reviews and accepts the request to apply the updated roles.
 
-For more information, see [Use cross-tenant delegated administration](how-to-delegated-administration) and [Monitor governing tenant admin activity](how-to-monitor-governing-activity).
+For more information, see [Use cross-tenant delegated administration](how-to-delegated-administration.md) and [Monitor governing tenant admin activity](how-to-monitor-governing-activity.md).
 
 ## Phase 5: Set up configuration management
 
-Configuration management lets you define a desired configuration state and monitor tenants for drift. Set up monitoring in each tenant where you want to detect configuration changes. For background, see [Configuration management](configuration-management).
+Configuration management lets you define a desired configuration state and monitor tenants for drift. Set up monitoring in each tenant where you want to detect configuration changes. For background, see [Configuration management](configuration-management.md).
 
 ### Set up permissions
 
@@ -213,7 +213,7 @@ The configuration management service requires explicit permissions to read tenan
 4. On the **Entra roles** tab, assign any required roles (for example, Teams Reader for Teams resources).
 5. For Exchange, Security, and Compliance resources, assign permissions in the respective service admin centers.
 
-For detailed instructions, see [Set up permissions for tenant monitoring](how-to-set-up-permissions-tenant-monitoring).
+For detailed instructions, see [Set up permissions for tenant monitoring](how-to-set-up-permissions-tenant-monitoring.md).
 
 ### Author a configuration baseline
 
@@ -225,7 +225,7 @@ A configuration baseline is a JSON representation of the desired tenant configur
 
 Each baseline can include up to 200 resource instances. The overall daily limit is 800 resource instances across all monitors.
 
-For more information, see [Configuration management](configuration-management).
+For more information, see [Configuration management](configuration-management.md).
 
 ### Create a monitor
 
@@ -238,7 +238,7 @@ For more information, see [Configuration management](configuration-management).
 
 The monitor runs automatically every six hours. Results and drift data are available after the first run, which might take up to six hours.
 
-For more information, see [Create a configuration monitor](how-to-create-monitor).
+For more information, see [Create a configuration monitor](how-to-create-monitor.md).
 
 ### Review results and address drift
 
@@ -249,7 +249,7 @@ For more information, see [Create a configuration monitor](how-to-create-monitor
 
 To address a drift, either update the resource to match the baseline or update the baseline to reflect the acceptable current state. The next monitor run automatically marks the drift as resolved.
 
-For more information, see [See monitor results and configuration drifts](how-to-see-monitor-results).
+For more information, see [See monitor results and configuration drifts](how-to-see-monitor-results.md).
 
 ## Create governed tenants (optional)
 
@@ -265,4 +265,4 @@ Note
 
 A default governance policy template must be configured before you use this feature. If no default template exists, the tenant is created but no governance relationship is established.
 
-For more information, see [Create a governed workforce tenant](how-to-create-tenant).
+For more information, see [Create a governed workforce tenant](how-to-create-tenant.md).

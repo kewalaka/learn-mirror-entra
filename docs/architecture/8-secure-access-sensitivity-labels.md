@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Use sensitivity labels to help control access to your content in Office 365 applications, and in containers like Microsoft Teams, Microsoft 365 Groups, and SharePoint sites. They protect content without hindering user collaboration. Use sensitivity labels to send organization-wide content across devices, apps, and services, while protecting data. Sensitivity labels help organizations meet compliance and security policies.
 
-See, Learn about [sensitivity labels](/en-us/purview/sensitivity-labels?preserve-view=true&amp;view=o365-worldwide)
+See, Learn about [sensitivity labels](https://learn.microsoft.com/en-us/purview/sensitivity-labels?preserve-view=true&view=o365-worldwide)
 
 ## Before you begin
 
@@ -50,8 +50,8 @@ Enforce protection settings such as encryption, watermarks, and access restricti
 
 Learn more:
 
-- [Restrict access to content by using sensitivity labels to apply encryption](/en-us/purview/encryption-sensitivity-labels?preserve-view=true&amp;view=o365-worldwide)
-- [Use sensitivity labels to protect content in Microsoft Teams, Microsoft 365 Groups, and SharePoint sites](/en-us/purview/sensitivity-labels-teams-groups-sites)
+- [Restrict access to content by using sensitivity labels to apply encryption](https://learn.microsoft.com/en-us/purview/encryption-sensitivity-labels?preserve-view=true&view=o365-worldwide)
+- [Use sensitivity labels to protect content in Microsoft Teams, Microsoft 365 Groups, and SharePoint sites](https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites)
 
 Sensitivity labels on containers can restrict access to the container, but content in the container doesn't inherit the label. For example, a user takes content from a protected site, downloads it, and then shares it without restrictions, unless the content had a sensitivity label.
 
@@ -64,9 +64,9 @@ To apply sensitivity labels users sign in to their Microsoft work or school acco
 Team members who need to create sensitivity labels require permissions to:
 
 - Microsoft 365 Defender portal or
-- [Microsoft Purview portal](/en-us/purview/purview-portal?view=o365-worldwide&amp;preserve-view=true)
+- [Microsoft Purview portal](https://learn.microsoft.com/en-us/purview/purview-portal?view=o365-worldwide&preserve-view=true)
 
-By default, [Global Administrators](../identity/role-based-access-control/permissions-reference#global-administrator) have access to admin centers and can provide access, without granting tenant Admin permissions. For this delegated limited admin access, add users to the following role groups:
+By default, [Global Administrators](../identity/role-based-access-control/permissions-reference.md#global-administrator) have access to admin centers and can provide access, without granting tenant Admin permissions. For this delegated limited admin access, add users to the following role groups:
 
 - Compliance Data Administrator,
 - Compliance Administrator, or
@@ -81,7 +81,7 @@ As you plan the governance of external access to your content, consider content,
 To define high business impact (HBI), medium business impact (MBI), or low business impact (LBI) for data, sites, and groups, consider the effect on your organization if the wrong content types are shared.
 
 - Credit card, passport, national/regional ID numbers
-    - [Apply a sensitivity label to content automatically](/en-us/purview/apply-sensitivity-label-automatically?preserve-view=true&amp;view=o365-worldwide)
+    - [Apply a sensitivity label to content automatically](https://learn.microsoft.com/en-us/purview/apply-sensitivity-label-automatically?preserve-view=true&view=o365-worldwide)
 - Content created by corporate officers: compliance, finance, executive, and so on.
 - Strategic or financial data in libraries or sites.
 
@@ -91,7 +91,7 @@ Consider the content categories that external users can't have access to, such a
 
 Sensitivity labels can be applied automatically or manually to content.
 
-See, [Apply a sensitivity label to content automatically](/en-us/purview/apply-sensitivity-label-automatically?view=o365-worldwide&amp;preserve-view=true)
+See, [Apply a sensitivity label to content automatically](https://learn.microsoft.com/en-us/purview/apply-sensitivity-label-automatically?view=o365-worldwide&preserve-view=true)
 
 #### Sensitivity labels on email and content
 
@@ -109,7 +109,7 @@ Each content item can have one sensitivity label applied.
 
 Determine the access criteria if Microsoft 365 Groups, Teams, or SharePoint sites are restricted with sensitivity labels. You can label content in containers or use automatic labeling for files in SharePoint, OneDrive, and so on.
 
-Learn more: [Get started with sensitivity labels](/en-us/purview/get-started-with-sensitivity-labels?preserve-view=true&amp;view=o365-worldwide)
+Learn more: [Get started with sensitivity labels](https://learn.microsoft.com/en-us/purview/get-started-with-sensitivity-labels?preserve-view=true&view=o365-worldwide)
 
 #### Sensitivity labels on containers
 
@@ -119,20 +119,20 @@ You can apply sensitivity labels to containers such as Microsoft 365 Groups, Mic
 - **External user access** - determine whether group owners can add guests to a group
 - **Access from unmanaged devices** - decide whether and how unmanaged devices access content
 
-    ![Screenshot of options and entries under Site and group settings.](media/secure-external-access/8-edit-label.png)
+    ![Screenshot of options and entries under Site and group settings.](https://learn.microsoft.com/en-us/entra/architecture/media/secure-external-access/8-edit-label.png)
 
 Sensitivity labels applied to a container, such as a SharePoint site, aren't applied to content in the container; they control access to content in the container. Labels can be applied automatically to the content in the container. For users to manually apply labels to content, enable sensitivity labels for Office files in SharePoint and OneDrive.
 
 Learn more:
 
-- [Enable sensitivity labels for Office files in SharePoint and OneDrive](/en-us/purview/sensitivity-labels-sharepoint-onedrive-files?view=o365-worldwide&amp;preserve-view=true).
-- [Use sensitivity labels to protect content in Microsoft Teams, Microsoft 365 Groups, and SharePoint sites](/en-us/purview/sensitivity-labels-teams-groups-sites)
-- [Assign sensitivity labels to Microsoft 365 groups in Microsoft Entra ID](../identity/users/groups-assign-sensitivity-labels)
+- [Enable sensitivity labels for Office files in SharePoint and OneDrive](https://learn.microsoft.com/en-us/purview/sensitivity-labels-sharepoint-onedrive-files?view=o365-worldwide&preserve-view=true).
+- [Use sensitivity labels to protect content in Microsoft Teams, Microsoft 365 Groups, and SharePoint sites](https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites)
+- [Assign sensitivity labels to Microsoft 365 groups in Microsoft Entra ID](../identity/users/groups-assign-sensitivity-labels.md)
 
 ### Implement sensitivity labels
 
 After you determine use of sensitivity labels, see the following documentation for implementation.
 
-- [Get started with sensitivity labels](/en-us/purview/get-started-with-sensitivity-labels?view=o365-worldwide&amp;preserve-view=true)
-- [Create and publish sensitivity labels](/en-us/purview/create-sensitivity-labels?view=o365-worldwide&amp;preserve-view=true)
-- [Restrict access to content by using sensitivity labels to apply encryption](/en-us/purview/encryption-sensitivity-labels?view=o365-worldwide&amp;preserve-view=true)
+- [Get started with sensitivity labels](https://learn.microsoft.com/en-us/purview/get-started-with-sensitivity-labels?view=o365-worldwide&preserve-view=true)
+- [Create and publish sensitivity labels](https://learn.microsoft.com/en-us/purview/create-sensitivity-labels?view=o365-worldwide&preserve-view=true)
+- [Restrict access to content by using sensitivity labels to apply encryption](https://learn.microsoft.com/en-us/purview/encryption-sensitivity-labels?view=o365-worldwide&preserve-view=true)

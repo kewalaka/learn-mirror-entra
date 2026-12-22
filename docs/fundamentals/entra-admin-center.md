@@ -54,87 +54,87 @@ The Microsoft Entra admin center is organized by product. Access the products th
 **Home** includes at-a-glance information about your tenant, recent activities, and other helpful resources, including shortcuts and deployment guides. The home page provides quick access to:
 
 - **Tenant overview** — View your tenant name, ID, and license information.
-- **Recommended actions** — Personalized [recommendations](../identity/monitoring-health/overview-recommendations) to help improve the security and health of your tenant.
+- **Recommended actions** — Personalized [recommendations](../identity/monitoring-health/overview-recommendations.md) to help improve the security and health of your tenant.
 - **Deployment guides** — Step-by-step guidance for deploying Microsoft Entra features.
 - **Recent activity** — Quick access to recently visited pages and recent changes.
 
-![Screenshot of the Microsoft Entra admin center overview home page.](media/entra-admin-center/entra-admin-center-home.png)
+![Screenshot of the Microsoft Entra admin center overview home page.](https://learn.microsoft.com/en-us/entra/fundamentals/media/entra-admin-center/entra-admin-center-home.png)
 
 The following sections provide a high-level overview of the product interfaces and links to learn more about the features.
 
 ### Entra ID
 
-**Entra ID** gives administrators and developers access to [Microsoft Entra ID](what-is-entra) and [Microsoft Entra External ID](../external-id/external-identities-overview) solutions, including tenants, users, groups, devices, applications, roles, and licensing.
+**Entra ID** gives administrators and developers access to [Microsoft Entra ID](what-is-entra.md) and [Microsoft Entra External ID](../external-id/external-identities-overview.md) solutions, including tenants, users, groups, devices, applications, roles, and licensing.
 
-![Screenshot of the Microsoft Entra admin center Identity menu.](media/entra-admin-center/entra-admin-identity.png)
+![Screenshot of the Microsoft Entra admin center Identity menu.](https://learn.microsoft.com/en-us/entra/fundamentals/media/entra-admin-center/entra-admin-identity.png)
 
 For more information about configuring and managing Microsoft Entra ID solutions, see the following documentation:
 
-- [Users and groups](../identity/users/directory-overview-user-model)
-- [Devices](../identity/devices/overview)
-- [Agents](../agent-id/what-is-microsoft-entra-agent-id)
-- [Enterprise applications](../identity/enterprise-apps/what-is-application-management)
-- [App registrations](../identity-platform/application-model)
-- [Roles and admins](../identity/role-based-access-control/custom-overview)
-- [External identities](../external-id/external-identities-overview)
-- [Conditional Access](../identity/conditional-access/overview)
-- [Multifactor authentication](../identity/authentication/concept-mfa-howitworks)
-- [Identity secure score](../identity/monitoring-health/concept-identity-secure-score)
-- [Authentication methods](../identity/authentication/overview-authentication)
-- [Password reset](../identity/authentication/concept-sspr-howitworks)
-- [Custom security attributes](custom-security-attributes-overview)
+- [Users and groups](../identity/users/directory-overview-user-model.md)
+- [Devices](../identity/devices/overview.md)
+- [Agents](../agent-id/what-is-microsoft-entra-agent-id.md)
+- [Enterprise applications](../identity/enterprise-apps/what-is-application-management.md)
+- [App registrations](../identity-platform/application-model.md)
+- [Roles and admins](../identity/role-based-access-control/custom-overview.md)
+- [External identities](../external-id/external-identities-overview.md)
+- [Conditional Access](../identity/conditional-access/overview.md)
+- [Multifactor authentication](../identity/authentication/concept-mfa-howitworks.md)
+- [Identity secure score](../identity/monitoring-health/concept-identity-secure-score.md)
+- [Authentication methods](../identity/authentication/overview-authentication.md)
+- [Password reset](../identity/authentication/concept-sspr-howitworks.md)
+- [Custom security attributes](custom-security-attributes-overview.md)
 
 ### ID Protection
 
-**ID Protection** gives administrators and developers access to [Microsoft Entra ID Protection](../id-protection/overview-identity-protection) solutions, including the protection dashboard, risk-based access policies, risky users report, multifactor authentication, and password reset.
+**ID Protection** gives administrators and developers access to [Microsoft Entra ID Protection](../id-protection/overview-identity-protection.md) solutions, including the protection dashboard, risk-based access policies, risky users report, multifactor authentication, and password reset.
 
-![Screenshot of the Microsoft Entra admin center Protection menu.](media/entra-admin-center/entra-admin-protection.png)
+![Screenshot of the Microsoft Entra admin center Protection menu.](https://learn.microsoft.com/en-us/entra/fundamentals/media/entra-admin-center/entra-admin-protection.png)
 
 For more information about configuring and managing Microsoft Entra ID Protection solutions, see the following documentation:
 
-- [Identity Protection dashboard](../id-protection/id-protection-dashboard)
-- [Risk-based access policies](../id-protection/concept-identity-protection-policies)
-- [Risky users](../id-protection/howto-identity-protection-investigate-risk)
-- [Risky workload identities](../id-protection/concept-workload-identity-risk)
+- [Identity Protection dashboard](../id-protection/id-protection-dashboard.md)
+- [Risk-based access policies](../id-protection/concept-identity-protection-policies.md)
+- [Risky users](../id-protection/howto-identity-protection-investigate-risk.md)
+- [Risky workload identities](../id-protection/concept-workload-identity-risk.md)
 
 ### ID Governance
 
-**ID Governance** gives administrators and developers access to [Microsoft Entra ID Governance](../id-governance/identity-governance-overview) solutions, including entitlement management, access reviews, and lifecycle workflows.
+**ID Governance** gives administrators and developers access to [Microsoft Entra ID Governance](../id-governance/identity-governance-overview.md) solutions, including entitlement management, access reviews, and lifecycle workflows.
 
-![Screenshot of the Microsoft Entra admin center Identity governance menu.](media/entra-admin-center/entra-admin-identity-governance.png)
+![Screenshot of the Microsoft Entra admin center Identity governance menu.](https://learn.microsoft.com/en-us/entra/fundamentals/media/entra-admin-center/entra-admin-identity-governance.png)
 
 For more information about configuring and managing Microsoft Entra ID Governance solutions, see the following documentation:
 
-- [Identity Governance dashboard](../id-governance/governance-dashboard)
-- [Entitlement management](../id-governance/entitlement-management-overview)
-- [Access reviews](../id-governance/access-reviews-overview)
-- [Privileged Identity Management](../id-governance/privileged-identity-management/pim-configure)
-- [Lifecycle workflows](../id-governance/what-are-lifecycle-workflows)
-- [Custom task extensions for Lifecycle workflows](../id-governance/lifecycle-workflow-extensibility)
+- [Identity Governance dashboard](../id-governance/governance-dashboard.md)
+- [Entitlement management](../id-governance/entitlement-management-overview.md)
+- [Access reviews](../id-governance/access-reviews-overview.md)
+- [Privileged Identity Management](../id-governance/privileged-identity-management/pim-configure.md)
+- [Lifecycle workflows](../id-governance/what-are-lifecycle-workflows.md)
+- [Custom task extensions for Lifecycle workflows](../id-governance/lifecycle-workflow-extensibility.md)
 
 ### Verified ID
 
-**Verified ID** gives administrators and developers access to [Microsoft Entra Verified ID](../verified-id/decentralized-identifier-overview) solutions, including credentials and organization settings.
+**Verified ID** gives administrators and developers access to [Microsoft Entra Verified ID](../verified-id/decentralized-identifier-overview.md) solutions, including credentials and organization settings.
 
-![Screenshot of the Microsoft Entra admin center Verified ID menu.](media/entra-admin-center/entra-admin-verified-id.png)
+![Screenshot of the Microsoft Entra admin center Verified ID menu.](https://learn.microsoft.com/en-us/entra/fundamentals/media/entra-admin-center/entra-admin-verified-id.png)
 
 For more information about configuring and managing Microsoft Entra Verified ID solutions, see the following documentation:
 
-- [Credentials](../verified-id/verifiable-credentials-configure-tenant-quick)
+- [Credentials](../verified-id/verifiable-credentials-configure-tenant-quick.md)
 
 ### Global Secure Access
 
-**Global Secure Access** gives administrators and developers access to [Microsoft Entra Private Access](../global-secure-access/overview-what-is-global-secure-access#microsoft-entra-private-access) and [Microsoft Entra Internet Access](../global-secure-access/overview-what-is-global-secure-access#microsoft-entra-internet-access) solutions, including the Global Secure Access dashboard, clients, connectors, and monitoring.
+**Global Secure Access** gives administrators and developers access to [Microsoft Entra Private Access](../global-secure-access/overview-what-is-global-secure-access.md#microsoft-entra-private-access) and [Microsoft Entra Internet Access](../global-secure-access/overview-what-is-global-secure-access.md#microsoft-entra-internet-access) solutions, including the Global Secure Access dashboard, clients, connectors, and monitoring.
 
-![Screenshot of the Microsoft Entra admin center Global Secure Access menu.](media/entra-admin-center/entra-admin-global-secure-access.png)
+![Screenshot of the Microsoft Entra admin center Global Secure Access menu.](https://learn.microsoft.com/en-us/entra/fundamentals/media/entra-admin-center/entra-admin-global-secure-access.png)
 
 For more information about configuring and managing Global Secure Access solutions, see the following documentation:
 
-- [Global Secure Access dashboard](../global-secure-access/concept-traffic-dashboard)
-- [Global Secure Access client](../global-secure-access/concept-clients)
-- [Traffic forwarding](../global-secure-access/concept-traffic-forwarding)
-- [Remote networks](../global-secure-access/concept-remote-network-connectivity)
-- [Logs and monitoring](../global-secure-access/concept-global-secure-access-logs-monitoring)
+- [Global Secure Access dashboard](../global-secure-access/concept-traffic-dashboard.md)
+- [Global Secure Access client](../global-secure-access/concept-clients.md)
+- [Traffic forwarding](../global-secure-access/concept-traffic-forwarding.md)
+- [Remote networks](../global-secure-access/concept-remote-network-connectivity.md)
+- [Logs and monitoring](../global-secure-access/concept-global-secure-access-logs-monitoring.md)
 
 ## Common admin tasks
 
@@ -142,19 +142,19 @@ The following table lists common administrative tasks you can perform from the M
 
 | Task | Description | Learn more |
 | --- | --- | --- |
-| Create or delete users | Add new members or guests to your organization, or remove existing users. | [Create or delete users](how-to-create-delete-users) |
-| Manage groups | Create and manage groups to organize users for access management and licensing. | [Manage groups and group membership](how-to-manage-groups) |
-| Assign roles | Delegate administrative responsibilities using built-in or custom roles. | [Overview of role-based access control](../identity/role-based-access-control/custom-overview) |
-| Manage applications | Register and configure applications for single sign-on and API access. | [What is application management?](../identity/enterprise-apps/what-is-application-management) |
-| Create a Conditional Access policy | Define access controls based on conditions such as user, device, location, and risk. | [What is Conditional Access?](../identity/conditional-access/overview) |
-| Review identity secure score | Check your tenant's security posture and follow recommendations to improve it. | [What is Identity Secure Score?](../identity/monitoring-health/concept-identity-secure-score) |
-| Set up multifactor authentication | Require users to verify their identity with more than one authentication method. | [How it works: Microsoft Entra multifactor authentication](../identity/authentication/concept-mfa-howitworks) |
-| Configure self-service password reset | Allow users to reset their own passwords without contacting an administrator. | [How it works: Microsoft Entra self-service password reset](../identity/authentication/concept-sspr-howitworks) |
+| Create or delete users | Add new members or guests to your organization, or remove existing users. | [Create or delete users](how-to-create-delete-users.md) |
+| Manage groups | Create and manage groups to organize users for access management and licensing. | [Manage groups and group membership](how-to-manage-groups.md) |
+| Assign roles | Delegate administrative responsibilities using built-in or custom roles. | [Overview of role-based access control](../identity/role-based-access-control/custom-overview.md) |
+| Manage applications | Register and configure applications for single sign-on and API access. | [What is application management?](../identity/enterprise-apps/what-is-application-management.md) |
+| Create a Conditional Access policy | Define access controls based on conditions such as user, device, location, and risk. | [What is Conditional Access?](../identity/conditional-access/overview.md) |
+| Review identity secure score | Check your tenant's security posture and follow recommendations to improve it. | [What is Identity Secure Score?](../identity/monitoring-health/concept-identity-secure-score.md) |
+| Set up multifactor authentication | Require users to verify their identity with more than one authentication method. | [How it works: Microsoft Entra multifactor authentication](../identity/authentication/concept-mfa-howitworks.md) |
+| Configure self-service password reset | Allow users to reset their own passwords without contacting an administrator. | [How it works: Microsoft Entra self-service password reset](../identity/authentication/concept-sspr-howitworks.md) |
 
 ## Need help?
 
 **Diagnose & solve problems** provides troubleshooting resources to fix common problems, and the option to contact the support team by opening a **New support request**.
 
-![Screenshot of the Microsoft Entra admin center Diagnose &amp; solve menu.](media/entra-admin-center/entra-admin-diagnose-and-solve.png)
+![Screenshot of the Microsoft Entra admin center Diagnose &amp; solve menu.](https://learn.microsoft.com/en-us/entra/fundamentals/media/entra-admin-center/entra-admin-diagnose-and-solve.png)
 
-![Screenshot of the Microsoft Entra admin center Learn &amp; support menu.](media/entra-admin-center/entra-admin-learn-and-support.png)
+![Screenshot of the Microsoft Entra admin center Learn &amp; support menu.](https://learn.microsoft.com/en-us/entra/fundamentals/media/entra-admin-center/entra-admin-learn-and-support.png)

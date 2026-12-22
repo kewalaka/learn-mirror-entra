@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure Akamai WAF with Microsoft Entra External ID - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 You can integrate third-party Web Application Firewall (WAF) solutions with Microsoft Entra External ID to improve overall security. A WAF helps protect your organization from attacks such as distributed denial of service (DDoS), malicious bots, and Open Worldwide Application Security Project [(OWASP) Top-10](https://owasp.org/www-project-top-ten/) security risks.
 
@@ -54,11 +54,11 @@ The solution uses three main components:
 
 To get started, you need:
 
-- An [external tenant](how-to-create-external-tenant-portal).
-- A Microsoft [Azure Front Door (AFD)](/en-us/azure/frontdoor/front-door-overview) configuration. Traffic from the Akamai WAF routes to Azure Front Door, which then routes to the external tenant.
+- An [external tenant](how-to-create-external-tenant-portal.md).
+- A Microsoft [Azure Front Door (AFD)](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview) configuration. Traffic from the Akamai WAF routes to Azure Front Door, which then routes to the external tenant.
 - An Akamai account. If you don't have one, go to the [Security Store](https://securitystore.microsoft.com/solutions/akamai-technologies.akamai_wapplusion_public) to create and purchase your account.
 - An [Akamai WAF](https://www.akamai.com/glossary/what-is-a-waf) that manages traffic sent to the authorization server.
-- A [custom domain](/en-us/entra/external-id/customers/how-to-custom-url-domain) in your external tenant that's enabled with Azure Front Door (AFD).
+- A [custom domain](how-to-custom-url-domain.md) in your external tenant that's enabled with Azure Front Door (AFD).
 
 ## Akamai setup steps
 
@@ -120,7 +120,7 @@ Create a Canonical Name (CNAME) record in your DNS, such as `login.domain.com`, 
 5. To get started with the security configuration, see https://techdocs.akamai.com/cloud-security/docs/app-api-protector.
 6. In a subsequent security configuration version, change the action under **Web Application Firewall** for **Attack Group**, and set **Group Action** to **Deny**.
 
-![ 	Screenshot of denied attack groups, in the Group action column.](media/how-to-configure-akamai-integration/denied-attack-groups.png)
+![ 	Screenshot of denied attack groups, in the Group action column.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-akamai-integration/denied-attack-groups.png)
 
 ---
 
@@ -131,13 +131,13 @@ After completing the configuration steps, verify that Akamai WAF is protecting y
 # [Microsoft Entra admin center](#tab/admin-center)
 ## WAF provider configuration
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#security-reader).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant you created earlier from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../../identity/role-based-access-control/permissions-reference.md#security-reader).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant you created earlier from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **Security Store**.
 4. Select the **Protect apps from DDoS with WAF** tile by selecting **Get started**.
 5. Under **Choose a WAF Provider** select **Akamai** and then select **Next**.
 
-    ![Screenshot of the choose WAF provider page.](media/how-to-configure-akamai-integration/choose-waf-provider.png)
+    ![Screenshot of the choose WAF provider page.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-akamai-integration/choose-waf-provider.png)
 6. Create an Akamai account. If you don't have an account yet, create and purchase one in the [Security Store](https://securitystore.microsoft.com/solutions/akamai-technologies.akamai_wapplusion_public).
 7. To grant access to the Akamai API to perform actions, create [EdgeGrid authentication credentials](https://techdocs.akamai.com/developer/docs/set-up-authentication-credentials) and note all the generated information (`client_secret`, `host`, `access_token`, `client_token`). You reuse these values later in the setup process.
 
@@ -156,7 +156,7 @@ Additionally, update the **API restrictions** for the actions to the appropriate
     - **Access token**: The access token from your Akamai EdgeGrid API credentials.
     - **Client token**: The client token from your Akamai EdgeGrid API credentials.
 
-![Screenshot of the configure WAF provider page.](media/how-to-configure-akamai-integration/configure-akamai-provider.png)
+![Screenshot of the configure WAF provider page.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-akamai-integration/configure-akamai-provider.png)
 
 1. Select **Next** to go to the next step.
 
@@ -167,18 +167,18 @@ Select the custom URL domains that Azure Front Door (AFD) enables to verify and 
 1. Select **Verify domain** to start the verification process.
 2. Select the custom URL domains you want to protect with Akamai WAF and then select **Verify**.
 
-![Screenshot of the verify domain page.](media/how-to-configure-akamai-integration/verify-domain.png)
+![Screenshot of the verify domain page.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-akamai-integration/verify-domain.png)
 
 1. After verification, select **Done** to complete the process.
 
 # [Microsoft Graph API](#tab/graph-api)
 You can use the Microsoft Graph API through [Graph Explorer](https://developer.microsoft.com/en-us/graph/graph-explorer) to configure the Akamai WAF integration.
 
-Make sure the caller has the [Security Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#security-reader) role and has consented to the [RiskPreventionProviders.Read.All](/en-us/graph/permissions-reference#riskpreventionprovidersreadall) permission.
+Make sure the caller has the [Security Reader](../../identity/role-based-access-control/permissions-reference.md#security-reader) role and has consented to the [RiskPreventionProviders.Read.All](https://learn.microsoft.com/en-us/graph/permissions-reference#riskpreventionprovidersreadall) permission.
 
-![Screenshot showing consent to permissions.](media/how-to-configure-akamai-integration/consent-to-permissions.png)
+![Screenshot showing consent to permissions.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-akamai-integration/consent-to-permissions.png)
 
-![Screenshot showing the consent button.](media/how-to-configure-akamai-integration/consent-button.png)
+![Screenshot showing the consent button.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-configure-akamai-integration/consent-button.png)
 
 This permission allows you to call `POST .../riskPrevention/webApplicationFirewallProviders` to create provider and then call `POST .../riskPrevention/webApplicationFirewallProviders/{webApplicationFirewallProviderId}/verify` to verify.
 

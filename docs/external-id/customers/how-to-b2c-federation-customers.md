@@ -35,21 +35,21 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Add Azure AD B2C for customer sign-in - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 Important
 
-Effective May 1, 2025, Azure AD B2C will no longer be available to purchase for new customers. To learn more, please see [Is Azure AD B2C still available to purchase?](/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ.
+Effective May 1, 2025, Azure AD B2C will no longer be available to purchase for new customers. To learn more, please see [Is Azure AD B2C still available to purchase?](https://learn.microsoft.com/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ.
 
 Tip
 
-This article covers federating with an existing Azure AD B2C tenant. If you're looking to migrate your users and applications from Azure AD B2C to External ID instead, see [Plan your migration from Azure AD B2C to External ID](plan-your-migration-from-b2c-to-external-id).
+This article covers federating with an existing Azure AD B2C tenant. If you're looking to migrate your users and applications from Azure AD B2C to External ID instead, see [Plan your migration from Azure AD B2C to External ID](plan-your-migration-from-b2c-to-external-id.md).
 
 To configure your Azure AD B2C tenant as an identity provider, you need to create an Azure AD B2C custom policy, and then an application.
 
 ## Prerequisites
 
-- Your Azure AD B2C tenant configured with the custom policy starter pack. See [Tutorial - Create user flows and custom policies - Azure Active Directory B2C | Microsoft Learn](/en-us/azure/active-directory-b2c/tutorial-create-user-flows?pivots=b2c-custom-policy)
+- Your Azure AD B2C tenant configured with the custom policy starter pack. See [Tutorial - Create user flows and custom policies - Azure Active Directory B2C | Microsoft Learn](https://learn.microsoft.com/en-us/azure/active-directory-b2c/tutorial-create-user-flows?pivots=b2c-custom-policy)
     - When the email is a required claim in the ID Token, to receive the email claim, you might need to use a custom policy in your Azure AD B2C tenant.
     - You can use the [custom policy deployment tool](https://aka.ms/iefsetup)
 
@@ -105,7 +105,7 @@ To create an application:
 9. In the left menu, under **Manage**, select **Certificates & secrets**.
 10. Select **New client secret**.
 11. Enter a description for the client secret in the **Description** box. For example: "FederationWithEntraID".
-12. Under **Expires**, select a duration for which the [secret is valid](/en-us/azure/active-directory-b2c/policy-keys-overview), and then select **Add**.
+12. Under **Expires**, select a duration for which the [secret is valid](https://learn.microsoft.com/en-us/azure/active-directory-b2c/policy-keys-overview), and then select **Add**.
 13. Record the secret's **Value**. You need this value when you configure the identity provider in the next section.
 
 ## Configure your Azure AD B2C tenant as an identity provider in your external tenant

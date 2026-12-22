@@ -36,9 +36,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Employees with accounts in your Microsoft Entra ID environment can have Verifiable Credentials of the type VerifiedEmployee, created with claims sourced from their user profiles. In this tutorial, you create a credential with claims sourced from a user's profile in Microsoft Entra ID.
 
-You can create VerifiedEmployee credentials using the [Quick setup](verifiable-credentials-configure-tenant-quick) or the [advanced setup](verifiable-credentials-configure-tenant). If you use the quick setup, the VerifiedEmployee credential is automatically created for you in a workforce tenant. If you use the advanced setup, you need to manually create the VerifiedEmployee credential as explained in this guide.
+You can create VerifiedEmployee credentials using the [Quick setup](verifiable-credentials-configure-tenant-quick.md) or the [advanced setup](verifiable-credentials-configure-tenant.md). If you use the quick setup, the VerifiedEmployee credential is automatically created for you in a workforce tenant. If you use the advanced setup, you need to manually create the VerifiedEmployee credential as explained in this guide.
 
-Issuing a VerifiedEmployee credential is now supported in [MyAccount](https://myaccount.microsoft.com). Instructions to enable it in Verified ID are available in the [quick setup guide](verifiable-credentials-configure-tenant-quick#myaccount-available-now-to-simplify-issuance-of-workplace-credentials). Configuring a sample to issue VerifiedEmployee credentials is only necessary if you would like to handle issuance in your own app.
+Issuing a VerifiedEmployee credential is now supported in [MyAccount](https://myaccount.microsoft.com). Instructions to enable it in Verified ID are available in the [quick setup guide](verifiable-credentials-configure-tenant-quick.md#myaccount-available-now-to-simplify-issuance-of-workplace-credentials). Configuring a sample to issue VerifiedEmployee credentials is only necessary if you would like to handle issuance in your own app.
 
 In this article, you learn how to:
 
@@ -49,13 +49,13 @@ In this article, you learn how to:
 
 ## Prerequisites
 
-- [Set up a tenant for Microsoft Entra Verified ID Credentials](verifiable-credentials-configure-tenant).
-- Complete the tutorial for [issuance](verifiable-credentials-configure-issuer) and [verification](verifiable-credentials-configure-verifier) of verifiable credentials.
+- [Set up a tenant for Microsoft Entra Verified ID Credentials](verifiable-credentials-configure-tenant.md).
+- Complete the tutorial for [issuance](verifiable-credentials-configure-issuer.md) and [verification](verifiable-credentials-configure-verifier.md) of verifiable credentials.
 - A mobile phone with Microsoft Authenticator that can be used as the test user account.
 
 ## Configure your test user account
 
-1. [Create a new user](../fundamentals/how-to-create-delete-users#create-a-new-user) to use in your testing.
+1. [Create a new user](../fundamentals/how-to-create-delete-users.md#create-a-new-user) to use in your testing.
 2. Sign in with your new user. The user name would be something like meganb@yourtenant.onmicrosoft.com. You must change your password.
 
 ### Set up your test user for Microsoft Authenticator
@@ -74,15 +74,15 @@ If https://aka.ms/mfasetup launches without prompting you to sign in, that means
 
 When you select + Add credential in the portal, you get the option to launch two quickstarts. Select **Verified employee** and select Next.
 
-![Screenshot of the quickstart start screen.](media/how-to-use-quickstart-verifiedemployee/verifiable-credentials-configure-verifiedemployee-quickstart.png)
+![Screenshot of the quickstart start screen.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart-verifiedemployee/verifiable-credentials-configure-verifiedemployee-quickstart.png)
 
 In the next screen, you enter some of the Display definitions, like logo URL, text and background color. Since the credential is a managed credential with directory based claims, rules definitions are predefined and can't be changed. You don't need to enter rule definition details. The credential type is **VerifiedEmployee** and the claims from the user’s profile are preset. Select Create to create the credential.
 
-![Screenshot of the created credential, verified employee, card styling section.](media/how-to-use-quickstart-verifiedemployee/verifiable-credentials-configure-verifiedemployee-styling.png)
+![Screenshot of the created credential, verified employee, card styling section.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart-verifiedemployee/verifiable-credentials-configure-verifiedemployee-styling.png)
 
 ## Claims schema for Verified employee credential
 
-All of the claims in the Verified employee credential come from attributes in the [user's profile](/en-us/graph/api/resources/user) in Microsoft Entra ID for the issuing tenant. You can't modify the set of claims. All claims, except photo, come from the Microsoft Graph Query [https://graph.microsoft.com/v1.0/me](/en-us/graph/api/user-get). The photo claim comes from the value returned from the Microsoft Graph Query [https://graph.microsoft.com/v1.0/me/photo/$value.](/en-us/graph/api/profilephoto-get)
+All of the claims in the Verified employee credential come from attributes in the [user's profile](https://learn.microsoft.com/en-us/graph/api/resources/user) in Microsoft Entra ID for the issuing tenant. You can't modify the set of claims. All claims, except photo, come from the Microsoft Graph Query [https://graph.microsoft.com/v1.0/me](https://learn.microsoft.com/en-us/graph/api/user-get). The photo claim comes from the value returned from the Microsoft Graph Query [https://graph.microsoft.com/v1.0/me/photo/$value.](https://learn.microsoft.com/en-us/graph/api/profilephoto-get)
 
 | Claim | Directory attribute | Value |
 | --- | --- | --- |
@@ -95,7 +95,7 @@ All of the claims in the Verified employee credential come from attributes in th
 | `mail` | `mail` | The user's email address. The `mail` value isn't the same as the UPN. It's also an attribute that doesn't have a value by default. |
 | `photo` | `photo` | The uploaded photo for the user. The image type should be JPEG and the maximum size is 2 MB. When presenting the photo claim to a verifier, the photo claim is in the UrlEncode(Base64Encode(photo)) format. To use the photo, the verifier application has to Base64Decode(UrlDecode(photo)). |
 
-See full Microsoft Entra user profile [properties reference](/en-us/graph/api/resources/user).
+See full Microsoft Entra user profile [properties reference](https://learn.microsoft.com/en-us/graph/api/resources/user).
 
 Important
 
@@ -105,7 +105,7 @@ If attribute values change in the user's Microsoft Entra profile, the VC isn't a
 
 Verifiable Credentials for directory based claims can be issued and verified just like any other credentials you create. All you need is your issuer DID for your tenant, the credential type, and the manifest url to your credential. The easiest way to find these values for a Managed Credential is to view the credential in the portal, select **Issue credential** and you get a header named **Custom issue**. These steps bring up a textbox with a skeleton JSON payload for the Request Service API.
 
-![Screenshot of the custom issuance request section.](media/how-to-use-quickstart-verifiedemployee/verifiable-credentials-configure-verifiedemployee-custom-issue.png)
+![Screenshot of the custom issuance request section.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart-verifiedemployee/verifiable-credentials-configure-verifiedemployee-custom-issue.png)
 
 In this screen, you have values that you can copy and paste to your sample deployment’s configuration files. Issuer’s DID is the authority value.
 

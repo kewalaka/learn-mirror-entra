@@ -63,7 +63,7 @@ The UPN is used by Microsoft Entra ID to allow users to log in. The UPN that a u
 
 The attribute is synchronized by Microsoft Entra Connect. During installation, you can view the domains that are verified and the ones that aren't.
 
-![Unverified domains](media/plan-connect-userprincipalname/unverifieddomain.png)
+![Unverified domains](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/plan-connect-userprincipalname/unverifieddomain.png)
 
 ## Alternate login ID
 
@@ -73,9 +73,9 @@ Alternate login ID allows you to configure a login experience where users can lo
 
 To enable Alternate login ID with Microsoft Entra ID, no extra configurations steps are needed when using Microsoft Entra Connect. Alternate ID can be configured directly from the wizard. See Microsoft Entra login configuration for your users under the section Sync. Under the **User Principal Name** drop-down, select the attribute for Alternate login ID.
 
-![Screenshot that highlights User Principal Name list where you select the Alternate login ID attribute.](media/plan-connect-userprincipalname/altloginid.png)
+![Screenshot that highlights User Principal Name list where you select the Alternate login ID attribute.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/plan-connect-userprincipalname/altloginid.png)
 
-For more information, see [Configure Alternate login ID](/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id) and [Microsoft Entra login configuration](how-to-connect-install-custom#azure-ad-sign-in-configuration).
+For more information, see [Configure Alternate login ID](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id) and [Microsoft Entra login configuration](how-to-connect-install-custom.md#azure-ad-sign-in-configuration).
 
 ## Nonverified UPN Suffix
 
@@ -109,7 +109,7 @@ Microsoft Entra ID recalculates the UserPrincipalName attribute value only in ca
 
 Whenever Microsoft Entra ID recalculates the UserPrincipalName attribute and the user has an Exchange license assigned, the new UserPrincipalName value is also added as a secondary smtp proxy address.
 
-In case of a verified domain change operation (for example, adding a new verified domain or removing an existent domain), Microsoft Entra ID also recalculates the UserPrincipalName attribute for all the users on the tenant. For more information, see [Troubleshoot: Audit data on verified domain change](../../monitoring-health/troubleshoot-audit-data-verified-domain)
+In case of a verified domain change operation (for example, adding a new verified domain or removing an existent domain), Microsoft Entra ID also recalculates the UserPrincipalName attribute for all the users on the tenant. For more information, see [Troubleshoot: Audit data on verified domain change](../../monitoring-health/troubleshoot-audit-data-verified-domain.md)
 
 ## UPN scenarios
 
@@ -117,7 +117,7 @@ The following are example scenarios of how the UPN is calculated based on the gi
 
 ### Scenario 1: Nonverified UPN suffix – initial synchronization
 
-![Scenario1](media/plan-connect-userprincipalname/example1.png)
+![Scenario1](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/plan-connect-userprincipalname/example1.png)
 
 On-premises user object:
 
@@ -139,7 +139,7 @@ Microsoft Entra tenant user object:
 
 ### Scenario 2: Nonverified UPN suffix – set on-premises mailNickName attribute
 
-![Scenario2](media/plan-connect-userprincipalname/example2.png)
+![Scenario2](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/plan-connect-userprincipalname/example2.png)
 
 On-premises user object:
 
@@ -160,7 +160,7 @@ Microsoft Entra tenant user object:
 
 ### Scenario 3: Nonverified UPN suffix – update on-premises userPrincipalName attribute
 
-![Scenario3](media/plan-connect-userprincipalname/example3.png)
+![Scenario3](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/plan-connect-userprincipalname/example3.png)
 
 On-premises user object:
 
@@ -182,7 +182,7 @@ Microsoft Entra tenant user object:
 
 ### Scenario 4: Nonverified UPN suffix – update primary SMTP address and on-premises mail attribute
 
-![Scenario4](media/plan-connect-userprincipalname/example4.png)
+![Scenario4](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/plan-connect-userprincipalname/example4.png)
 
 On-premises user object:
 
@@ -202,7 +202,7 @@ Microsoft Entra tenant user object:
 
 ### Scenario 5: Verified UPN suffix – update on-premises userPrincipalName attribute suffix
 
-![Scenario5](media/plan-connect-userprincipalname/example5.png)
+![Scenario5](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/plan-connect-userprincipalname/example5.png)
 
 On-premises user object:
 

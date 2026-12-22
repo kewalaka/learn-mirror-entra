@@ -40,7 +40,7 @@ Establish a governance relationship between any two Microsoft Entra tenants by u
 ## Prerequisites
 
 - You need the **Tenant Governance Administrator** role.
-- Review license requirements for sending governance requests in [Microsoft Entra licensing](../../fundamentals/licensing#microsoft-entra-tenant-governance).
+- Review license requirements for sending governance requests in [Microsoft Entra licensing](../../fundamentals/licensing.md#microsoft-entra-tenant-governance).
 - You must create a governance policy template in the governing tenant before you initiate the handshake process.
 - If you're using the three-step handshake, you must enable governance invitations in the governing tenant.
 
@@ -53,9 +53,9 @@ Before you can set up a governance relationship, you must create a governance po
 3. Create a new policy template and configure these options as needed:
 
     - **Delegated administration**: Select one or more Microsoft Entra built-in roles and assign them to a role assignable security group in the governing tenant. Members of this group can use their governing tenant credentials to sign in to the governed tenant without needing an account in the governed tenant. Each group can have multiple role assignments, and each policy template can have multiple groups defined.
-    - **Tenant configuration**: Add application and delegated permissions for Tenant Configuration Management. Application permissions support snapshots and monitoring; delegated permissions support configuration deployments on behalf of the signed-in administrator. For workload-specific requirements, see [Configure configuration management service permissions](how-to-set-up-permissions-tenant-monitoring).
+    - **Tenant configuration**: Add application and delegated permissions for Tenant Configuration Management. Application permissions support snapshots and monitoring; delegated permissions support configuration deployments on behalf of the signed-in administrator. For workload-specific requirements, see [Configure configuration management service permissions](how-to-set-up-permissions-tenant-monitoring.md).
     - **Multitenant application management**: Select a custom, multitenant application. The governed tenant creates a service principal with the same permissions when you establish the relationship.
-    - **Relationship lifetime (Preview)**: Optionally set a whole number from 1 to 730 days. The governed tenant reviews and approves the lifetime with the request. Leaving it unset creates a non-expiring relationship. For details, see [Manage relationship expiration and renewal](how-to-manage-relationship-expiration).
+    - **Relationship lifetime (Preview)**: Optionally set a whole number from 1 to 730 days. The governed tenant reviews and approves the lifetime with the request. Leaving it unset creates a non-expiring relationship. For details, see [Manage relationship expiration and renewal](how-to-manage-relationship-expiration.md).
 
 ## Set up a governance relationship using a three-step handshake
 

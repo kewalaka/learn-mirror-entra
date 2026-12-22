@@ -37,23 +37,23 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra Internet Access isolates the traffic for Microsoft applications and resources, such as Exchange Online and SharePoint Online. Users can access these resources by connecting to the Global Secure Access client or through a remote network, such as in a branch office location.
 
-This quickstart shows you the steps needed to install the client and start acquiring Microsoft traffic. For more information about Global Secure Access, see [What is Global Secure Access?](overview-what-is-global-secure-access)
+This quickstart shows you the steps needed to install the client and start acquiring Microsoft traffic. For more information about Global Secure Access, see [What is Global Secure Access?](overview-what-is-global-secure-access.md)
 
 ## Prerequisites
 
-Administrators who interact with **Global Secure Access** features must have the [Global Secure Access Administrator role](/en-us/azure/active-directory/roles/permissions-reference). Some features might also require other roles.
+Administrators who interact with **Global Secure Access** features must have the [Global Secure Access Administrator role](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference). Some features might also require other roles.
 
-To follow the [Zero Trust principle of least privilege](/en-us/security/zero-trust/), consider using [Privileged Identity Management (PIM)](/en-us/azure/active-directory/privileged-identity-management/pim-configure) to activate just-in-time privileged role assignments.
+To follow the [Zero Trust principle of least privilege](https://learn.microsoft.com/en-us/security/zero-trust/), consider using [Privileged Identity Management (PIM)](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/pim-configure) to activate just-in-time privileged role assignments.
 
-The product requires licensing. For details, see the licensing section of [What is Global Secure Access?](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+The product requires licensing. For details, see the licensing section of [What is Global Secure Access?](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 
 ## Install the client to acquire Microsoft traffic
 
-[![Diagram of the basic Microsoft Entra Internet Access traffic flow.](media/quickstart-install-client/internet-access-basic-option.png)](media/quickstart-install-client/internet-access-basic-option.png#lightbox)
+[![Diagram of the basic Microsoft Entra Internet Access traffic flow.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/quickstart-install-client/internet-access-basic-option.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/quickstart-install-client/internet-access-basic-option.png#lightbox)
 
-1. [Enable the Microsoft traffic forwarding profile](how-to-manage-microsoft-profile).
-2. [Install and configure the Global Secure Access Client on end-user devices](how-to-install-windows-client).
-3. [Enable universal tenant restrictions](how-to-universal-tenant-restrictions).
-4. [Enable enhanced Global Secure Access signaling and Conditional Access](how-to-compliant-network).
+1. [Enable the Microsoft traffic forwarding profile](how-to-manage-microsoft-profile.md).
+2. [Install and configure the Global Secure Access Client on end-user devices](how-to-install-windows-client.md).
+3. [Enable universal tenant restrictions](how-to-universal-tenant-restrictions.md).
+4. [Enable enhanced Global Secure Access signaling and Conditional Access](how-to-compliant-network.md).
 
 After you complete these four steps, users with the Global Secure Access client installed on their Windows device can securely access Microsoft resources from anywhere. Conditional Access policy requires users to use the Global Secure Access client or a configured remote network, when they access Exchange Online and SharePoint Online.

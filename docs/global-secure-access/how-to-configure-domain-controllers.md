@@ -44,7 +44,7 @@ This guide describes how to configure Microsoft Entra Private Access for Active 
 To configure Microsoft Entra Private Access for Active Directory Domain Controllers, you must have the following:
 
 - The **Global Secure Access Administrator** role in Microsoft Entra ID.
-- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 - A client machine that runs at least Windows 10 and is a Microsoft Entra joined or hybrid joined device. The client machine must also have line of sight to the private resources and DC (user is in a corporate network and accessing on-premises resources). The user identity used for joining the device and accessing these resources must be created in Active Directory (AD) and synced to Microsoft Entra ID using Microsoft Entra Connect.
 - The latest Microsoft Entra Private network connector is installed and has a line of sight to the DC.
 - Open inbound Transmission Control Protocol (TCP) port `1337` in the Windows Firewall on the DCs.
@@ -55,7 +55,7 @@ Note
 
 The SPNs are *case insensitive* and should be an *exact match* or a wildcard in the format `<serviceclass>/*` such as `cifs/*`.
 
-- Install the latest Private Access Sensor on the DC. For version details, see [Private Access Sensor release notes](reference-private-access-sensor-release-history). You can install only one Private Access Sensor on a DC. Silent installation is supported with Private Access Sensor version 2.2.0 or higher, and PowerShell version 5.x.
+- Install the latest Private Access Sensor on the DC. For version details, see [Private Access Sensor release notes](reference-private-access-sensor-release-history.md). You can install only one Private Access Sensor on a DC. Silent installation is supported with Private Access Sensor version 2.2.0 or higher, and PowerShell version 5.x.
 - To test this functionality, you can install sensors on a few DCs in a site that issue Kerberos tickets for the SPNs you want to protect. A sensor is installed in `Audit` mode by default and you need to change it to `enforce` mode.
 - As a best practice, test this functionality with the private apps first. You can enforce MFA to the DC itself by using its SPN. However, consider testing that at a later stage to avoid any issues of admin lockout.
 - If you use NT LAN Manager (NTLM) v1/v2 in your environment, you might need to restrict NTLM and use Kerberos auth in the domain.
@@ -64,7 +64,7 @@ Note
 
 Setting the policy Restrict NTLM: NTLM authentication in this domain without performing an impact assessment first might cause service outage for those applications and users still using NTLM authentication.
 
-[Auditing and restricting NTLM usage guide | Microsoft Learn](/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/jj865674%28v=ws.10%29)[Using security policies to restrict NTLM traffic | Microsoft Learn](/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/jj865668%28v=ws.10%29)
+[Auditing and restricting NTLM usage guide | Microsoft Learn](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/jj865674%28v=ws.10%29)[Using security policies to restrict NTLM traffic | Microsoft Learn](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/jj865668%28v=ws.10%29)
 
 ## Network requirements
 
@@ -79,7 +79,7 @@ The Private Access Sensor communicates with the same Microsoft Entra cloud servi
 
 If your firewall or proxy lets you configure access rules based on domain suffixes, you can allow connections to `*.msappproxy.net`, `*.servicebus.windows.net`, and the other URLs in the table. If not, allow access to the [Azure IP ranges and Service Tags - Public Cloud](https://www.microsoft.com/download/details.aspx?id=56519), which are updated weekly.
 
-These requirements match the Microsoft Entra private network connector. For the source tables, see [Allow access to URLs](how-to-configure-connectors#allow-access-to-urls) and [Open ports](how-to-configure-connectors#open-ports).
+These requirements match the Microsoft Entra private network connector. For the source tables, see [Allow access to URLs](how-to-configure-connectors.md#allow-access-to-urls) and [Open ports](how-to-configure-connectors.md#open-ports).
 
 Important
 
@@ -103,7 +103,7 @@ To route the sensor's traffic through an outbound proxy:
     ```
 3. Save the file, and then restart the Private Access Sensor service.
 
-Proxy authentication isn't supported, so allow the sensor anonymous access to the required destinations. For more about the outbound proxy scenarios, see [Work with existing on-premises proxy servers](../identity/app-proxy/application-proxy-configure-connectors-with-proxy-servers).
+Proxy authentication isn't supported, so allow the sensor anonymous access to the required destinations. For more about the outbound proxy scenarios, see [Work with existing on-premises proxy servers](../identity/app-proxy/application-proxy-configure-connectors-with-proxy-servers.md).
 
 ## Configuration steps
 
@@ -129,13 +129,13 @@ Create a new Enterprise Application or use Quick Access to publish the domain co
 2. Go to **Global Secure Access** &gt; **Applications** &gt; **Quick Access** &gt; **Application segment**, then select **Add Quick Access application segment**. Use port `88` and select **TCP**.
 3. Next, go to **Service principal name** and then select **Add Service principal name** to add the SPNs for the resources you want to secure. The system automatically delivers these SPNs to the Private Access Sensors installed on your domain controllers.
 
-[![Diagram showing Quick Access settings when configuring Microsoft Entra Private Access integration with Active Directory Domain Controllers.](media/how-to-configure-domain-controllers/quick-access-settings.png)](media/how-to-configure-domain-controllers/quick-access-settings.png#lightbox)
+[![Diagram showing Quick Access settings when configuring Microsoft Entra Private Access integration with Active Directory Domain Controllers.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-domain-controllers/quick-access-settings.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-domain-controllers/quick-access-settings.png#lightbox)
 
 ### 3. Assign users and configure Conditional Access
 
 1. On the application settings page, Quick Access in this example, select **Users and groups**.
 2. Select **Add user/group** to assign the users who are synchronized from Active Directory in the Microsoft Entra application where you configured the domain controllers.
-3. [Create a Conditional Access policy that requires phishing-resistant authentication](/en-us/entra/identity/conditional-access/policy-all-users-mfa-strength) for these users.
+3. [Create a Conditional Access policy that requires phishing-resistant authentication](../identity/conditional-access/policy-all-users-mfa-strength.md) for these users.
 
 ### 4. Enable the Private Access profile
 
@@ -143,7 +143,7 @@ Create a new Enterprise Application or use Quick Access to publish the domain co
 2. Go to **Global Secure Access** &gt; **Connect** &gt; **Traffic forwarding** &gt; **Private Access Profile**.
 3. Enable the Private Access profile.
 
-[![Screenshot that shows the Private Access traffic forwarding profile activated in the Microsoft Entra admin center.](media/how-to-configure-domain-controllers/traffic-forwarding-profile.png)](media/how-to-configure-domain-controllers/traffic-forwarding-profile.png#lightbox)
+[![Screenshot that shows the Private Access traffic forwarding profile activated in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-domain-controllers/traffic-forwarding-profile.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-domain-controllers/traffic-forwarding-profile.png#lightbox)
 
 ### 5. Install the Global Secure Access client
 
@@ -159,7 +159,7 @@ Create a new Enterprise Application or use Quick Access to publish the domain co
 3. During installation, sign in with a Microsoft Entra ID user when prompted.
 4. After installation, in the Microsoft Entra admin center, go to **Global Secure Access** &gt; **Connect** &gt; **Connectors and sensors** &gt; **Private access sensors** and verify the sensor status is **Active**.
 
-[![Screenshot that shows the Private Access sensor as activated in the Microsoft Entra admin center.](media/how-to-configure-domain-controllers/connectors-and-sensors.png)](media/how-to-configure-domain-controllers/connectors-and-sensors.png#lightbox)
+[![Screenshot that shows the Private Access sensor as activated in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-domain-controllers/connectors-and-sensors.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-domain-controllers/connectors-and-sensors.png#lightbox)
 
 Important
 
@@ -307,7 +307,7 @@ Use exclusions and inclusions to fine-tune access for users and devices that don
 
 Example of how to configure SPN username exclusions and inclusions from the Microsoft Entra admin center:
 
-[![Screenshot that shows the localpolicy file showing how to configure the file for SPN username exclusions and inclusions.](media/how-to-configure-domain-controllers/exclusions-and-inclusions.png)](media/how-to-configure-domain-controllers/exclusions-and-inclusions.png#lightbox)
+[![Screenshot that shows the localpolicy file showing how to configure the file for SPN username exclusions and inclusions.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-domain-controllers/exclusions-and-inclusions.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-domain-controllers/exclusions-and-inclusions.png#lightbox)
 
 #### Break glass mode
 
@@ -332,7 +332,7 @@ Example of how to configure SPN username exclusions and inclusions from the Micr
 
 ### 10. Investigation and troubleshooting
 
-- Use **Event Viewer** from **Application and Service Logs** &gt; **Microsoft** &gt; **Windows** &gt; **Private Access Sensor** to review Private Access Sensor logs. [![Screenshot that shows Event Viewer page.](media/how-to-configure-domain-controllers/event-viewer.png)](media/how-to-configure-domain-controllers/event-viewer.png#lightbox)
+- Use **Event Viewer** from **Application and Service Logs** &gt; **Microsoft** &gt; **Windows** &gt; **Private Access Sensor** to review Private Access Sensor logs. [![Screenshot that shows Event Viewer page.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-domain-controllers/event-viewer.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-domain-controllers/event-viewer.png#lightbox)
 - To collect Private Access Sensor logs, run `PrivateAccessSensorLogsCollector` from the sensor installation path and share the generated zip file with Microsoft support.
 - For Global Secure Access client logs:
     1. Right-click the Global Secure Access tray icon.

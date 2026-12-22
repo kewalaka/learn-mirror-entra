@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Cisco Webex single sign-on (SSO) enabled subscription.
 - Service Provider Metadata file from Cisco Webex.
@@ -59,7 +59,7 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - Cisco Webex supports **SP** initiated SSO.
-- Cisco Webex supports [**Automated user provisioning**](cisco-webex-provisioning-tutorial).
+- Cisco Webex supports [**Automated user provisioning**](cisco-webex-provisioning-tutorial.md).
 
 Note
 
@@ -69,12 +69,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Cisco Webex into Microsoft Entra ID, you need to add Cisco Webex from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Cisco Webex** in the search box.
 4. Select **Cisco Webex** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Cisco Webex
 
@@ -93,12 +93,12 @@ To configure and test Microsoft Entra SSO with Cisco Webex, perform the followin
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Cisco Webex** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, upload the downloaded **Service Provider metadata** file and configure the application by performing the following steps:
 
     Note
@@ -118,7 +118,7 @@ Follow these steps to enable Microsoft Entra SSO.
     This value isn't real. Copy the literal Reply URL value and add this value to the `https://web.ciscospark.com/` to formulate the actual Sign on URL value.
 6. Cisco Webex application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 7. In addition to above, Cisco Webex application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -130,27 +130,27 @@ Follow these steps to enable Microsoft Entra SSO.
     The source attribute value is by default mapped to userprincipalname. This can be changed to user.mail or user.onpremiseuserprincipalname or any other value as per the setting in Webex.
 8. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Cisco Webex SSO
 
 1. Sign in to Cisco Webex with your administrator credentials.
 2. Select **Organization Settings** and under the **Authentication** section, select **Modify**.
 
-    ![Screenshot shows Authentication Settings where you can select Modify.](media/cisco-spark-tutorial/organization-settings.png)
+    ![Screenshot shows Authentication Settings where you can select Modify.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cisco-spark-tutorial/organization-settings.png)
 3. Select **Integrate a 3rd-party identity provider. (Advanced)** and select **Next**.
 
-    ![Screenshot shows Integrate a 3rd-party identity provider.](media/cisco-spark-tutorial/enterprise-settings.png)
+    ![Screenshot shows Integrate a 3rd-party identity provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cisco-spark-tutorial/enterprise-settings.png)
 4. Select **Download Metadata File** to download the **Service Provider Metadata file** and save it in your computer, select **Next**.
 
-    ![Screenshot shows Service Provider Metadata file.](media/cisco-spark-tutorial/sp-metadata.png)
+    ![Screenshot shows Service Provider Metadata file.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cisco-spark-tutorial/sp-metadata.png)
 5. Select **file browser** option to locate and upload the Microsoft Entra metadata file. Then, select **Require certificate signed by a certificate authority in Metadata (more secure)** and select **Next**.
 
-    ![Screenshot shows Import I d P Metadata page.](media/cisco-spark-tutorial/idp-metadata.png)
+    ![Screenshot shows Import I d P Metadata page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cisco-spark-tutorial/idp-metadata.png)
 6. Select **Test SSO Connection**, and when a new browser tab opens, authenticate with Microsoft Entra ID by signing in.
 7. Return to the **Cisco Cloud Collaboration Management** browser tab. If the test was successful, select **This test was successful. Enable Single Sign-On option** and select **Next**.
 8. Select **Save**.
@@ -161,18 +161,18 @@ To know more about how to configure the Cisco Webex, please refer to [this](http
 
 ### Create Cisco Webex test user
 
-In this section, a user called B.Simon is created in Cisco Webex.This application supports automatic user provisioning, which enables automatic provisioning and deprovisioning based on your business rules. Microsoft recommends using automatic provisioning whenever possible. See how to enable auto provisioning for [Cisco Webex](cisco-webex-provisioning-tutorial).
+In this section, a user called B.Simon is created in Cisco Webex.This application supports automatic user provisioning, which enables automatic provisioning and deprovisioning based on your business rules. Microsoft recommends using automatic provisioning whenever possible. See how to enable auto provisioning for [Cisco Webex](cisco-webex-provisioning-tutorial.md).
 
 If you need to create a user manually, perform the following steps:
 
 1. Sign in to Cisco Webex with your administrator credentials.
 2. Select **Users** and then **Manage Users**.
 
-    ![Screenshot shows the Users page where you can Manage Users.](media/cisco-spark-tutorial/user-1.png)
+    ![Screenshot shows the Users page where you can Manage Users.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cisco-spark-tutorial/user-1.png)
 3. In the **Manage Users** window, select **Manually Add or Modify Users**.
 4. Select **Names and Email address**. Then, fill out the textbox as follows:
 
-    ![Screenshot shows the Mange Users dialog box where you can manually add or modify users.](media/cisco-spark-tutorial/user-3.png)
+    ![Screenshot shows the Mange Users dialog box where you can manually add or modify users.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cisco-spark-tutorial/user-3.png)
 
     a. In the **First Name** textbox, type first name of user like **B**.
 

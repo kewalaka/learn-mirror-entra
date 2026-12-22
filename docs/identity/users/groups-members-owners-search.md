@@ -53,7 +53,7 @@ The contains search uses tokenized matching, not literal substring matching. Thi
 
 The substring search is done using whole words only, and any special characters are searched for also as an ANDed search. For example, searching for -Name starts a search for the substring "Name" and a search for "-". Substring search is case-sensitive. Object ID or mailNickname properties are also searched.
 
-![Screenshot of new substring searches on the All Groups page.](media/groups-members-owners-search/members-list.png)
+![Screenshot of new substring searches on the All Groups page.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-members-owners-search/members-list.png)
 
 For example, a search for “policy” returns both "MDM policy – West" and "Policy group." A group named "New\_policy" wouldn't be returned. You can sort the **All groups** list by name in ascending or descending order.
 
@@ -63,7 +63,7 @@ For example, a search for “policy” returns both "MDM policy – West" and "P
 
 When you search the members or owners of a group, a tokenized contains search is automatically used. For example, a search for “Scott” returns both Scott Wilkinson and Maya Scott.
 
-![Screenshot of new substring searches on the group members and owners lists.](media/groups-members-owners-search/groups-search-preview.png)
+![Screenshot of new substring searches on the group members and owners lists.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-members-owners-search/groups-search-preview.png)
 
 ### Filter member and owner lists
 
@@ -81,4 +81,4 @@ You can also view group memberships on the **Group memberships** page. The **Gro
 
 The group **Overview** page provides member counts for groups. You can see the total number of direct members for a group and the total membership count (all the unique members of group including inherited memberships) on the **Overview** page.
 
-![Screenshot of higher accuracy in group membership counts.](media/groups-members-owners-search/member-numbers.png)
+![Screenshot of higher accuracy in group membership counts.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-members-owners-search/member-numbers.png)

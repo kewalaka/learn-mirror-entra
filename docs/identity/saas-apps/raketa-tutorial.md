@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Raketa single sign-on (SSO) enabled subscription.
 
@@ -67,7 +67,7 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Raketa into Microsoft Entra ID, you need to add Raketa from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Browse Microsoft Entra Gallery** page, in the search box, type *Raketa* in the search box.
 4. Select **Raketa**. In the **Raketa** pane, provide a name and select **Create**.
@@ -89,18 +89,18 @@ To configure and test Microsoft Entra SSO with Raketa, perform the following ste
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Raketa** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 
-    ![rkt_5](media/raketa-tutorial/method.png)
+    ![rkt_5](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/raketa-tutorial/method.png)
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     1. In the **Identifier (Entity ID)** and **Sign on URL** text boxes, type the URL: `https://raketa.travel/`.
     2. In the **Reply URL** text box, type a URL using the following pattern: `https://raketa.travel/sso/acs?clientId=<CLIENT_ID>`.
 
-    ![rkt_6](media/raketa-tutorial/values.png)
+    ![rkt_6](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/raketa-tutorial/values.png)
 
     Note
 
@@ -114,7 +114,7 @@ Follow these steps to enable Microsoft Entra SSO.
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Raketa SSO
 
@@ -130,4 +130,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, this option redirects to Raketa Sign-on URL where you can initiate the login flow.
 - Go to Raketa Sign-on URL directly and initiate the login flow from there.
-- You can use Microsoft My Apps. When you select the Raketa tile in the My Apps, this option redirects to Raketa Sign-on URL. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+- You can use Microsoft My Apps. When you select the Raketa tile in the My Apps, this option redirects to Raketa Sign-on URL. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

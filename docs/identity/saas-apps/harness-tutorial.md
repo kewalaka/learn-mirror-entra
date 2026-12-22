@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Harness single sign-on (SSO) enabled subscription.
 
@@ -58,7 +58,7 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - Harness supports **SP and IDP** initiated SSO.
-- Harness supports [Automated user provisioning](harness-provisioning-tutorial).
+- Harness supports [Automated user provisioning](harness-provisioning-tutorial.md).
 
 Note
 
@@ -68,12 +68,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Harness into Microsoft Entra ID, you need to add Harness from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Harness** in the search box.
 4. Select **Harness** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Harness
 
@@ -92,12 +92,12 @@ To configure and test Microsoft Entra SSO with Harness, perform the following st
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Harness** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, perform the following step:
 
     In the **Reply URL** text box, type a URL using the following pattern: `https://app.harness.io/gateway/api/users/saml-login?accountId=<harness_account_id>`
@@ -110,16 +110,16 @@ Follow these steps to enable Microsoft Entra SSO.
     The Reply URL value isn't real. You get the actual Reply URL from the **Configure Harness SSO** section, which is explained later in the article. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 8. On the **Set up Harness** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -133,7 +133,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to Harness.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Harness**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment**dialog.
@@ -146,13 +146,13 @@ In this section, you enable B.Simon to use single sign-on by granting access to 
 1. In a different web browser window, sign in to your Harness company site as an administrator
 2. On the top-right of the page, select **Continuous Security** &gt; **Access Management** &gt; **Authentication Settings**.
 
-    ![Screenshot that shows the &quot;Continuous Security&quot; menu with &quot;Access Management&quot; and &quot;Authentication Settings&quot; selected.](media/harness-tutorial/authentication.png)
+    ![Screenshot that shows the &quot;Continuous Security&quot; menu with &quot;Access Management&quot; and &quot;Authentication Settings&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/harness-tutorial/authentication.png)
 3. On the **SSO Providers** section, select **+ Add SSO Providers** &gt; **SAML**.
 
-    ![Screenshot that shows the &quot;S S O Providers&quot; with &quot;+ Add S S O Providers - S A M L&quot; selected.](media/harness-tutorial/providers.png)
+    ![Screenshot that shows the &quot;S S O Providers&quot; with &quot;+ Add S S O Providers - S A M L&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/harness-tutorial/providers.png)
 4. On the **SAML Provider** pop-up, perform the following steps:
 
-    ![Screenshot that shows the &quot;S A M L Provider&quot; pop-up with the &quot;U R L&quot; and &quot;Display Name&quot; fields highlighted, and the &quot;Choose File&quot; and &quot;Submit&quot; buttons selected.](media/harness-tutorial/file.png)
+    ![Screenshot that shows the &quot;S A M L Provider&quot; pop-up with the &quot;U R L&quot; and &quot;Display Name&quot; fields highlighted, and the &quot;Choose File&quot; and &quot;Submit&quot; buttons selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/harness-tutorial/file.png)
 
     a. Copy the **In your SSO Provider, please enable SAML-based login, then enter the following URL** instance and paste it in Reply URL textbox in **Basic SAML Configuration** section.
 
@@ -171,13 +171,13 @@ To enable Microsoft Entra users to sign in to Harness, they must be provisioned 
 1. Sign in to Harness as an Administrator.
 2. On the top-right of the page, select **Continuous Security** &gt; **Access Management** &gt; **Users**.
 
-    ![Screenshot that shows the &quot;Continuous Security&quot; menu with &quot;Access Management&quot; and &quot;Users&quot; selected.](media/harness-tutorial/users.png)
+    ![Screenshot that shows the &quot;Continuous Security&quot; menu with &quot;Access Management&quot; and &quot;Users&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/harness-tutorial/users.png)
 3. On the right side of page, select **+ Add User**.
 
-    ![Screenshot that shows the &quot;Users&quot; page with the &quot;+ Add User&quot; action selected.](media/harness-tutorial/add-user.png)
+    ![Screenshot that shows the &quot;Users&quot; page with the &quot;+ Add User&quot; action selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/harness-tutorial/add-user.png)
 4. On the **Add User** pop-up, perform the following steps:
 
-    ![Harness configuration](media/harness-tutorial/configure.png)
+    ![Harness configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/harness-tutorial/configure.png)
 
     a. In **Email Address(es)** text box, enter the email of user like `B.simon@contoso.com`.
 
@@ -185,7 +185,7 @@ To enable Microsoft Entra users to sign in to Harness, they must be provisioned 
 
     c. Select **Submit**.
 
-Harness also supports automatic user provisioning, you can find more details [here](harness-provisioning-tutorial) on how to configure automatic user provisioning.
+Harness also supports automatic user provisioning, you can find more details [here](harness-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 

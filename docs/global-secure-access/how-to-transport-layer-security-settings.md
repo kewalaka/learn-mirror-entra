@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Transport Layer Security (TLS) inspection in Microsoft Entra Internet Access uses a two-tier intermediate certificate model to issue dynamically generated leaf certificates for decrypting traffic. This bring your own certificate (BYOC) option lets you use your organization's public key infrastructure (PKI) to sign the certificate authority (CA) that serves as the Global Secure Access intermediate CA.
 
-This article explains how to create a certificate signing request (CSR), sign it with your CA, and upload the signed certificate. If you don't want to operate your own CA for TLS inspection, see [Configure TLS inspection with a Microsoft-managed certificate](how-to-transport-layer-security-settings-managed-certificate).
+This article explains how to create a certificate signing request (CSR), sign it with your CA, and upload the signed certificate. If you don't want to operate your own CA for TLS inspection, see [Configure TLS inspection with a Microsoft-managed certificate](how-to-transport-layer-security-settings-managed-certificate.md).
 
 ## Prerequisites
 
@@ -44,13 +44,13 @@ To complete the steps in this process, you must have the following prerequisites
 
 - A PKI service to sign the CSR and generate an intermediate certificate for TLS inspection. For testing scenarios, you can also use a self-signed root certificate created with OpenSSL.
 - A trial license for Microsoft Entra Internet Access.
-- [Global Secure Access prerequisites](how-to-configure-web-content-filtering).
+- [Global Secure Access prerequisites](how-to-configure-web-content-filtering.md).
 
 ## Create a CSR and upload your signed certificate
 
 To create a CSR and upload the signed certificate for TLS termination:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Secure** &gt; **TLS inspection policies**.
 3. Switch to the **TLS inspection settings** tab.
 4. Select **+ Create certificate** to start generating a certificate signing request.
@@ -61,16 +61,16 @@ To create a CSR and upload the signed certificate for TLS termination:
     - **Organizational Unit** (OU): Enter an organization name, for example, `Contoso IT`.
 6. Select **Create CSR**. The `.csr` file is saved to your default download folder.
 
-    [![Screenshot of the Create certificate pane with fields filled and the Create CSR button highlighted.](media/how-to-transport-layer-security-settings/create-certificate.png)](media/how-to-transport-layer-security-settings/create-certificate.png#lightbox)
+    [![Screenshot of the Create certificate pane with fields filled and the Create CSR button highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security-settings/create-certificate.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security-settings/create-certificate.png#lightbox)
 7. Sign the CSR using your PKI service. Make sure **Server Auth** is in Extended Key Usage and `certificate authority (CA)=true`, `keyCertSign,cRLSign`, `basicConstraints=critical,CA:TRUE`, and `pathLenConstraint = 1` are in Basic Extension. Save the signed certificate in `.pem` format. If you're testing with a self-signed certificate, follow the instructions to use OpenSSL to sign the CSR.
 8. Select **+ Upload certificate**.
 9. In the **Upload certificate** form, upload the `certificate.pem` and `chain.pem` files.
 10. Select **Upload signed certificate**.
 
-    [![Screenshot of Upload certificate form with example certificate and chain certificate files in the upload fields.](media/how-to-transport-layer-security-settings/upload-certificate.png)](media/how-to-transport-layer-security-settings/upload-certificate.png#lightbox)
+    [![Screenshot of Upload certificate form with example certificate and chain certificate files in the upload fields.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security-settings/upload-certificate.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security-settings/upload-certificate.png#lightbox)
 11. The uploaded certificate defaults to **Disabled** status. Set the status to **Enabled**. You can have one enabled certificate.
 
-    [![Screenshot of the TLS inspection settings tab showing certificate status is Enabled.](media/how-to-transport-layer-security-settings/status-active.png)](media/how-to-transport-layer-security-settings/status-active.png#lightbox)
+    [![Screenshot of the TLS inspection settings tab showing certificate status is Enabled.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security-settings/status-active.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security-settings/status-active.png#lightbox)
 
 ## Test with a self-signed root certificate authority using OpenSSL
 
@@ -125,5 +125,5 @@ The following video shows how to configure TLS inspection in Microsoft Entra Int
 
 For examples that configure a certificate authority for TLS inspection using Active Directory Certificate Services (AD CS) or OpenSSL, see:
 
-- [Create TLS certificates using AD CS](scripts/powershell-active-directory-certificate-service)
-- [Create a TLS certificate using OpenSSL](scripts/powershell-open-secure-sockets-layer)
+- [Create TLS certificates using AD CS](scripts/powershell-active-directory-certificate-service.md)
+- [Create a TLS certificate using OpenSSL](scripts/powershell-open-secure-sockets-layer.md)

@@ -34,11 +34,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Visual Studio Code extension for External ID - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 Integrating authentication into your consumer and business customer applications is essential for securing resources and customer data. The Microsoft Entra External ID extension for Visual Studio Code lets you quickly create external tenants, configure sign-in experiences for external users, and set up an External ID sample, all directly within Visual Studio Code. Using the extension walkthrough, you can learn how to set up a customized, branded sign-in experience for external users of your application and bootstrap your projects with preconfigured sample applications.
 
-![Screenshot showing an overview of the extension.](media/visual-studio-code-extension/extension-overview.png)
+![Screenshot showing an overview of the extension.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-code-extension/extension-overview.png)
 
 This extension provides a basic setup that automatically creates a tenant for applications and prepares it for users. It also streamlines your workflow by automatically populating values such as application IDs into your configuration file for a smoother setup process.
 
@@ -51,7 +51,7 @@ The Microsoft Entra External ID extension is available in the Visual Studio Code
 
 After the extension is installed, you can access it using the icon on the activity bar.
 
-![Screenshot showing the open extension walkthrough options.](media/visual-studio-code-extension/open-extension-walkthrough.png)
+![Screenshot showing the open extension walkthrough options.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-code-extension/open-extension-walkthrough.png)
 
 You can also open the extension from Visual Studio Code **Welcome** page: Select **Help** &gt; **Welcome**, and then under **Walkthroughs**, select **Get started with Microsoft Entra External ID**. You might need to select **More…** to expand the list of extensions.
 
@@ -64,7 +64,7 @@ The Microsoft Entra External ID extension creates a tenant in an external config
     - If you don't already have an Azure Account, select **Set up a free trial**.
     - If you already have an Azure account, select **Use my subscription**.
 
-    ![Screenshot of the get started options.](media/visual-studio-code-extension/get-started-step.png)
+    ![Screenshot of the get started options.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-code-extension/get-started-step.png)
 
 ### Set up a free trial (preview)
 
@@ -74,7 +74,7 @@ The Microsoft Entra External ID extension creates a tenant in an external config
 4. Return to Visual Studio Code. In the **Where should the tenant be located?** menu, select a location for your tenant data. This selection can't be changed later.
 5. Enter a unique name for the tenant.
 
-    ![Screenshot of the tenant name field.](media/visual-studio-code-extension/name-tenant.png)
+    ![Screenshot of the tenant name field.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-code-extension/name-tenant.png)
 6. The extension creates your trial tenant. You can view the progress by opening the **View** &gt; **Output** window. When the process is complete, **The tenant is created** appears.
 
 ### Use your subscription
@@ -82,7 +82,7 @@ The Microsoft Entra External ID extension creates a tenant in an external config
 1. Select **Use my subscription**.
 2. If there are multiple tenants associated with your account, the **Choose a directory** menu appears. Select the directory (tenant) associated with the subscription you want to use.
 
-    ![Screenshot of the directory field.](media/visual-studio-code-extension/choose-directory.png)
+    ![Screenshot of the directory field.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-code-extension/choose-directory.png)
 
     Note
 
@@ -93,7 +93,7 @@ The Microsoft Entra External ID extension creates a tenant in an external config
 6. In the **Where should the tenant be located?** menu, select a location for your tenant data. This selection can't be changed later.
 7. Enter a name for the tenant, and then select **Enter** to create the tenant.
 
-    ![Screenshot of the trial tenant name field.](media/visual-studio-code-extension/name-tenant.png)
+    ![Screenshot of the trial tenant name field.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-code-extension/name-tenant.png)
 
     Note
 
@@ -105,18 +105,18 @@ You can configure your app to allow users to sign in with their email and a pass
 
 1. Under **Set up sign-in for your users**, select **Set up sign-in and branding**.
 
-    ![Screenshot showing the set up sign-in and branding step.](media/visual-studio-code-extension/set-up-sign-in-step.png)
+    ![Screenshot showing the set up sign-in and branding step.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-code-extension/set-up-sign-in-step.png)
 2. You’re prompted to sign in to the new tenant. Select **Allow**, and in the browser window that opens, choose the account you’re currently using and sign in. Return to Visual Studio Code.
 3. In the **How would you like your users to sign in?** menu at the top, choose the sign-in method you want to make available to your users: **Email and password** or **Email and one-time passcode**.
 
-    ![Screenshot showing sign-in methods.](media/visual-studio-code-extension/select-sign-in-method.png)
+    ![Screenshot showing sign-in methods.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-code-extension/select-sign-in-method.png)
 4. Select **OK**.
 5. Choose where you want the sign-in page to appear in the browser window, either **Center-aligned** or **Right-aligned**.
 
-    ![Screenshot showing the sign-in layout selections.](media/visual-studio-code-extension/select-alignment.png)
+    ![Screenshot showing the sign-in layout selections.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-code-extension/select-alignment.png)
 6. Select a background color for your sign-up page.
 
-    ![Screenshot showing background colors.](media/visual-studio-code-extension/select-background.png)
+    ![Screenshot showing background colors.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-code-extension/select-background.png)
 7. Next, a File Explorer window opens so you can add your company logo. Browse to your company logo file, and then select **Upload**.
 
     Note
@@ -132,7 +132,7 @@ You can configure your app to allow users to sign in with their email and a pass
 
 The **Try out your sign-in experience** step in the walkthrough allows you to preview the sign-in experience you configured.
 
-![Screenshot of option to try out your sign-in experience.](media/visual-studio-code-extension/try-out.png)
+![Screenshot of option to try out your sign-in experience.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-code-extension/try-out.png)
 
 1. Select the **Run it now** button. A new browser tab opens with the sign-up page for your tenant that can be used to create and sign in users.
 2. Select **No account? Create one** to create a new user in the tenant.
@@ -140,7 +140,7 @@ The **Try out your sign-in experience** step in the walkthrough allows you to pr
 
 Note
 
-Use a different email address than the one used to create your trial. If you use your tenant admin email to create a customer account through [self-service sign-up](/en-us/entra/external-id/self-service-sign-up-overview) or by [adding a new external user](/en-us/entra/external-id/customers/how-to-manage-customer-accounts#create-a-customer-account) in the Microsoft Entra admin center, the system creates a second account with the same email address. This new account has customer-level privileges, which can cause conflicts.
+Use a different email address than the one used to create your trial. If you use your tenant admin email to create a customer account through [self-service sign-up](../self-service-sign-up-overview.md) or by [adding a new external user](how-to-manage-customer-accounts.md#create-a-customer-account) in the Microsoft Entra admin center, the system creates a second account with the same email address. This new account has customer-level privileges, which can cause conflicts.
 
 1. Complete the sign-up steps on the screen. Typically, once the user signs in, they're redirected back to your app. However, since you haven’t set up an app at this step, you're redirected to JWT.ms instead, where you can view the contents of the token issued during the sign-in process.
 
@@ -152,10 +152,10 @@ The extension contains several code samples that demonstrate how authentication 
 
 1. Under **Set up and run a sample app**, select the **Set up sample app** button.
 
-    ![Screenshot of the Set up and run a sample app step.](media/visual-studio-code-extension/set-up-sample-app.png)
+    ![Screenshot of the Set up and run a sample app step.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-code-extension/set-up-sample-app.png)
 2. In the menu, select the type of app you want to download. If you're prompted to select your account again, choose the same account you’ve been using.
 
-    ![Screenshot of the app selection.](media/visual-studio-code-extension/select-app-type.png)
+    ![Screenshot of the app selection.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-code-extension/select-app-type.png)
 3. A File Explorer window opens so you can choose where you want to save the sample repository. Select a folder, and then select **Download repository here**.
 4. When the download completes, a new Visual Studio Code project workspace opens with the downloaded app folder displayed in the Explorer.
 5. Open a new terminal in the Visual Studio Code window.
@@ -163,7 +163,7 @@ The extension contains several code samples that demonstrate how authentication 
 
 When the extension downloads the application, it automatically updates the Microsoft Authentication Library (MSAL) configuration to connect to your new tenant and to use the experience you set up. No further configuration is needed; you can run the application as soon as the project is built. For example in the authConfig file, the **clientId** is set to your application ID and the **authority** is set to the subdomain for your new tenant.
 
-![Screenshot of an auth-config file.](media/visual-studio-code-extension/auth-config-file.png)
+![Screenshot of an auth-config file.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-code-extension/auth-config-file.png)
 
 ## Run the experience
 
@@ -177,14 +177,14 @@ The Explorer view displays **Manage resources**, **Getting started** and **Help 
 
 In the **Manage resources** section, you can view and manage your external tenants, registered applications, user flows, and company branding. To view project resources, expand the nodes in the left panel under **Manage Resources**.
 
-![Screenshot of the explorer view.](media/visual-studio-code-extension/explorer-manage-resources.png)
+![Screenshot of the explorer view.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-code-extension/explorer-manage-resources.png)
 
 In the **Manage resources** section, you can select a resource and go directly to the Microsoft Entra admin center to manage or configure it. For example, right-click an application and select **Open in admin center**. You’re prompted to sign in, and then the Microsoft Entra admin center opens directly to the app registration page for that application.
 
-![Screenshot of the open in admin center option.](media/visual-studio-code-extension/explorer-open-admin-center.png)
+![Screenshot of the open in admin center option.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-code-extension/explorer-open-admin-center.png)
 
 ## Getting Started actions
 
 In the Getting Started section, you can access documentation for the free trial, or go directly to the sign-in experience configuration or sample app download pages without opening the extension walkthrough.
 
-![Screenshot of the left menu option for starting the walkthrough.](media/visual-studio-code-extension/left-menu-configure-sign-in.png)
+![Screenshot of the left menu option for starting the walkthrough.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/visual-studio-code-extension/left-menu-configure-sign-in.png)

@@ -34,24 +34,24 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Add and manage customer accounts - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
-User accounts for your consumers and business customers are most commonly created when users sign up for your applications. However, you can also create user accounts in the Microsoft Entra admin center or by using Microsoft Graph. Because consumers and business customers are considered end users, you don't typically assign them admin roles, so they retain [default user permissions](reference-user-permissions).
+User accounts for your consumers and business customers are most commonly created when users sign up for your applications. However, you can also create user accounts in the Microsoft Entra admin center or by using Microsoft Graph. Because consumers and business customers are considered end users, you don't typically assign them admin roles, so they retain [default user permissions](reference-user-permissions.md).
 
-This article focuses on managing user accounts using the Microsoft Entra admin center. You must have at least [User Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#user-administrator) permissions to add or delete users.
+This article focuses on managing user accounts using the Microsoft Entra admin center. You must have at least [User Administrator](../../identity/role-based-access-control/permissions-reference.md#user-administrator) permissions to add or delete users.
 
-See also [Add and manage admin accounts](how-to-manage-admin-accounts) for information about user accounts for your external tenant admins.
+See also [Add and manage admin accounts](how-to-manage-admin-accounts.md) for information about user accounts for your external tenant admins.
 
 ## Prerequisites
 
-- If you haven't already created your own Microsoft Entra external tenant, [create one now](how-to-create-external-tenant-portal).
+- If you haven't already created your own Microsoft Entra external tenant, [create one now](how-to-create-external-tenant-portal.md).
 - Understand user accounts in Microsoft Entra External ID.
 - Understand user roles to control resource access.
 
 ## Create a customer account
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#user-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../../identity/role-based-access-control/permissions-reference.md#user-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **Users**.
 4. Select **New user** &gt; **Create new external user**.
 5. Next to **Identities**:
@@ -70,8 +70,8 @@ As an administrator, you can reset a user's password, if the user forgets their 
 
 To reset a user's password:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#user-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../../identity/role-based-access-control/permissions-reference.md#user-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **Users**.
 4. Search for and select the user that needs the reset, and then select **Reset Password**.
 5. In the **Reset password** page, select **Reset password**.
@@ -79,10 +79,10 @@ To reset a user's password:
 
 ## Delete a user account
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#user-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../../identity/role-based-access-control/permissions-reference.md#user-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **Users**.
 4. Search for and select the user to delete.
 5. Select **Delete**, and then **Yes** to confirm the deletion.
 
-For details about restoring a user within the first 30 days after deletion, or for permanently deleting a user, see [Restore or remove a recently deleted user using Microsoft Entra ID](../../fundamentals/users-restore).
+For details about restoring a user within the first 30 days after deletion, or for permanently deleting a user, see [Restore or remove a recently deleted user using Microsoft Entra ID](../../fundamentals/users-restore.md).

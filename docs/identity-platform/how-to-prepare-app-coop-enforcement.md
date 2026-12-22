@@ -50,7 +50,7 @@ Microsoft Entra COOP policy applies to all Microsoft Entra web protocols on new 
 
 The recommended fix is to become COOP-compatible by updating your authentication method to avoid parent-window messaging. If you use MSAL.js, upgrade to the latest supported version (v5). MSAL.js v5 uses COOP-compatible window communication.
 
-For migration instructions, see [Migrate from MSAL Browser v4 to v5](/en-us/entra/msal/javascript/browser/v4-migration).
+For migration instructions, see [Migrate from MSAL Browser v4 to v5](https://learn.microsoft.com/en-us/entra/msal/javascript/browser/v4-migration).
 
 1. Update your MSAL.js package to the latest supported version (v5).
 2. Test interactive sign-in to confirm that popups complete successfully with COOP enabled.
@@ -79,7 +79,7 @@ Opting out of the COOP policy doesn't fix the underlying vulnerability. While th
 
 Only opt out if the application severs the parent-window relationship before redirecting to sign-in and ensures that only trusted sites can open the sign-in popup. Re-enable enforcement as soon as the application uses a compatible flow.
 
-1. Follow [Configure application authentication behaviors by using Microsoft Graph](/en-us/graph/applications-authenticationbehaviors?tabs=http) to opt out while you migrate.
+1. Follow [Configure application authentication behaviors by using Microsoft Graph](https://learn.microsoft.com/en-us/graph/applications-authenticationbehaviors?tabs=http) to opt out while you migrate.
 2. Implement a COOP-compatible authentication flow or upgrade to MSAL.js v5.
 3. Test the application's authentication flows.
 4. Use the `coopEnforcement` property to opt back in.

@@ -39,7 +39,7 @@ In Privileged Identity Management (PIM) in Microsoft Entra ID, which is part of 
 
 ## Prerequisites
 
-To modify app role settings, you need PIM AdminReadWrite permissions. The `microsoft.directory/servicePrincipals/appRoleAssignedTo/update` permission grants this access. Each of the administrative roles listed in [Role assignment conditions](app-roles-assign#permissions) provides the required permission.
+To modify app role settings, you need PIM AdminReadWrite permissions. The `microsoft.directory/servicePrincipals/appRoleAssignedTo/update` permission grants this access. Each of the administrative roles listed in [Role assignment conditions](app-roles-assign.md#permissions) provides the required permission.
 
 PIM role settings are also known as PIM policies.
 
@@ -61,7 +61,7 @@ To open the settings for an app role:
 
 ## Role settings
 
-For background on eligible and active app role assignments, see [PIM for app roles (preview)](concept-pim-for-app-roles).
+For background on eligible and active app role assignments, see [PIM for app roles (preview)](concept-pim-for-app-roles.md).
 
 ### Activation maximum duration
 
@@ -93,7 +93,7 @@ You can require approval for activation of an eligible assignment. On the **Acti
 
 The **Activation** tab also includes **Require pre-approval custom extension to activate (Preview)** and **Require post-approval custom extension to activate (Preview)**.
 
-To learn more about approvals, see [Approve or deny app role requests in PIM (preview)](app-roles-approval-workflow).
+To learn more about approvals, see [Approve or deny app role requests in PIM (preview)](app-roles-approval-workflow.md).
 
 ### Assignment duration
 
@@ -117,7 +117,7 @@ You can also choose from these active assignment duration settings.
 
 Permanent eligibility doesn't remove the need to activate the role before use. Review the activation settings separately from the assignment duration settings.
 
-For information about creating assignments, see [Assign app roles in PIM (preview)](app-roles-assign). For information about changing an assignment's end date, see [Extend or renew app role assignments in PIM (preview)](app-roles-renew-extend).
+For information about creating assignments, see [Assign app roles in PIM (preview)](app-roles-assign.md). For information about changing an assignment's end date, see [Extend or renew app role assignments in PIM (preview)](app-roles-renew-extend.md).
 
 ### Require multifactor authentication on active assignment
 
@@ -125,13 +125,13 @@ You can require users who are eligible for a role to prove who they are by using
 
 Users might not be prompted for multifactor authentication if they authenticated with strong credentials or provided multifactor authentication earlier in this session.
 
-If your goal is to ensure that users must provide authentication during activation, you can use [On activation, require Microsoft Entra Conditional Access authentication context](pim-how-to-change-default-settings#on-activation-require-azure-ad-conditional-access-authentication-context) together with [Authentication Strengths](../../identity/authentication/concept-authentication-strengths). These options require users to authenticate during activation by using methods different from the one they used to sign in to the machine.
+If your goal is to ensure that users must provide authentication during activation, you can use [On activation, require Microsoft Entra Conditional Access authentication context](pim-how-to-change-default-settings.md#on-activation-require-azure-ad-conditional-access-authentication-context) together with [Authentication Strengths](../../identity/authentication/concept-authentication-strengths.md). These options require users to authenticate during activation by using methods different from the one they used to sign in to the machine.
 
 For example, if users sign in to the machine by using Windows Hello for Business, you can use **On activation, require Microsoft Entra Conditional Access authentication context** and **Authentication Strengths** to require users to do passwordless sign-in with Microsoft Authenticator when they activate the role.
 
 After the user provides passwordless sign-in with Microsoft Authenticator once in this example, they can do their next activation in this session without another authentication. Passwordless sign-in with Microsoft Authenticator is already part of their token.
 
-Enable the multifactor authentication feature of Microsoft Entra ID for all users. For more information, see [Plan a Microsoft Entra multifactor authentication deployment](../../identity/authentication/howto-mfa-getstarted).
+Enable the multifactor authentication feature of Microsoft Entra ID for all users. For more information, see [Plan a Microsoft Entra multifactor authentication deployment](../../identity/authentication/howto-mfa-getstarted.md).
 
 ### Require justification on active assignment
 

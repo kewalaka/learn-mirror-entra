@@ -36,20 +36,20 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra ID includes connectivity to provision into applications that support the following protocols and interfaces:
 
-- [SCIM 2.0](on-premises-scim-provisioning)
-- [SQL](tutorial-ecma-sql-connector)
-- [LDAP](on-premises-ldap-connector-configure)
-- [REST](on-premises-web-services-connector)
-- [SOAP](on-premises-web-services-connector)
-- [PowerShell](on-premises-powershell-connector)
+- [SCIM 2.0](on-premises-scim-provisioning.md)
+- [SQL](tutorial-ecma-sql-connector.md)
+- [LDAP](on-premises-ldap-connector-configure.md)
+- [REST](on-premises-web-services-connector.md)
+- [SOAP](on-premises-web-services-connector.md)
+- [PowerShell](on-premises-powershell-connector.md)
 
-For connectivity to applications that don't support one of the aforementioned protocols and interfaces, customers and [partners](/en-us/archive/technet-wiki/1589.fim-2010-mim-2016-management-agents-from-partners) have built custom [ECMA 2.0](/en-us/previous-versions/windows/desktop/forefront-2010/hh859557%28v=vs.100%29) connectors for use with Microsoft Identity Manager (MIM) 2016. ECMA2 connectors can be used to provision into apps with the Microsoft Entra provisioning agent and Extensible Connectivity(ECMA) Connector host, without needing MIM sync deployed.
+For connectivity to applications that don't support one of the aforementioned protocols and interfaces, customers and [partners](https://learn.microsoft.com/en-us/archive/technet-wiki/1589.fim-2010-mim-2016-management-agents-from-partners) have built custom [ECMA 2.0](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/forefront-2010/hh859557%28v=vs.100%29) connectors for use with Microsoft Identity Manager (MIM) 2016. ECMA2 connectors can be used to provision into apps with the Microsoft Entra provisioning agent and Extensible Connectivity(ECMA) Connector host, without needing MIM sync deployed.
 
 ## Exporting and importing a MIM connector
 
-If you have a custom ECMA 2.0 connector in MIM, you can export its configuration by following the instructions [here](on-premises-migrate-microsoft-identity-manager#export-a-connector-configuration-from-mim-sync). You need to save the XML file, the DLL, and related software for your connector.
+If you have a custom ECMA 2.0 connector in MIM, you can export its configuration by following the instructions [here](on-premises-migrate-microsoft-identity-manager.md#export-a-connector-configuration-from-mim-sync). You need to save the XML file, the DLL, and related software for your connector.
 
-To import your connector, you can use the instructions [here](on-premises-migrate-microsoft-identity-manager#import-a-connector-configuration). You need to copy the DLL for your connector, and any of its prerequisite DLLs, to that same ECMA subdirectory of the Service directory. After the xml import, continue through the wizard and ensure that all the required fields are populated.
+To import your connector, you can use the instructions [here](on-premises-migrate-microsoft-identity-manager.md#import-a-connector-configuration). You need to copy the DLL for your connector, and any of its prerequisite DLLs, to that same ECMA subdirectory of the Service directory. After the xml import, continue through the wizard and ensure that all the required fields are populated.
 
 ## Updating a custom connector DLL
 
@@ -69,14 +69,14 @@ If multiple connectors are using the same custom DLL, complete step 3.ii and 3.i
 
 ## Troubleshooting
 
-Custom connectors built for MIM rely on the [ECMA framework](/en-us/previous-versions/windows/desktop/forefront-2010/hh859557%28v=vs.100%29). If you're having difficulties importing and using a connector, please ensure that you're following best practices:
+Custom connectors built for MIM rely on the [ECMA framework](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/forefront-2010/hh859557%28v=vs.100%29). If you're having difficulties importing and using a connector, please ensure that you're following best practices:
 
 - Ensuring that methods in your connector are declared as public
 - Excluding prefixes from method names. For example:
     - **Correct:** public Schema GetSchema (KeyedCollection&lt;string, ConfigParameter&gt; configParameters)
     - **Incorrect:** Schema PrefixGetSchema.GetSchema (KeyedCollection&lt;string, ConfigParameter&gt; configParameters)
 
-The following table includes capabilities of the ECMA framework that differ between MIM and the Microsoft Entra provisioning agent. For a list of known limitations for the Microsoft Entra provisioning service and on-premises application provisioning, see [here](known-issues#on-premises-application-provisioning).
+The following table includes capabilities of the ECMA framework that differ between MIM and the Microsoft Entra provisioning agent. For a list of known limitations for the Microsoft Entra provisioning service and on-premises application provisioning, see [here](known-issues.md#on-premises-application-provisioning).
 
 | **Capability** | **Comments** |
 | --- | --- |

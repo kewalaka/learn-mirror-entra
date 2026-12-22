@@ -37,7 +37,7 @@ The **Microsoft Enterprise SSO plug-in for Apple devices** provides single sign-
 The Enterprise SSO plug-in is currently a built-in feature of the following apps:
 
 - [Microsoft Authenticator](https://support.microsoft.com/account-billing/how-to-use-the-microsoft-authenticator-app-9783c865-0308-42fb-a519-8cf666fe0acc): iOS, iPadOS
-- Microsoft Intune [Company Portal](/en-us/mem/intune/apps/apps-company-portal-macos): macOS
+- Microsoft Intune [Company Portal](https://learn.microsoft.com/en-us/mem/intune/apps/apps-company-portal-macos): macOS
 
 ## Features
 
@@ -56,7 +56,7 @@ To use the Microsoft Enterprise SSO plug-in for Apple devices:
 - The device must *support*and have an installed app that has the Microsoft Enterprise SSO plug-in for Apple devices:
     - iOS 13.0 and later: [Microsoft Authenticator app](https://support.microsoft.com/account-billing/how-to-use-the-microsoft-authenticator-app-9783c865-0308-42fb-a519-8cf666fe0acc)
     - iPadOS 13.0 and later: [Microsoft Authenticator app](https://support.microsoft.com/account-billing/how-to-use-the-microsoft-authenticator-app-9783c865-0308-42fb-a519-8cf666fe0acc)
-    - macOS 10.15 and later: [Intune Company Portal app](/en-us/mem/intune/user-help/enroll-your-device-in-intune-macos-cp)
+    - macOS 10.15 and later: [Intune Company Portal app](https://learn.microsoft.com/en-us/mem/intune/user-help/enroll-your-device-in-intune-macos-cp)
 - The device must be *enrolled in MDM*, for example, through Microsoft Intune.
 - Configuration must be *pushed to the device* to enable the Enterprise SSO plug-in. Apple requires this security constraint.
 - Apple devices must be allowed to reach to both identity provider URLs and its own URLs. For more information, see [Use Apple products on enterprise networks](https://support.apple.com/101555).
@@ -84,7 +84,7 @@ The minimum set of URLs that need to be allowed for the SSO plug-in to function 
 
 **URLs that need to be allowed for Device registration flows**
 
-Ensure that traffic to the URLs listed [here](/en-us/entra/identity/devices/plan-device-deployment#network-requirements-for-device-registration-with-microsoft-entra) is allowed by default and explicitly exempted from TLS interception or inspection. This is critical for registration flows that rely on TLS challenges to complete successfully.
+Ensure that traffic to the URLs listed [here](../identity/devices/plan-device-deployment.md#network-requirements-for-device-registration-with-microsoft-entra) is allowed by default and explicitly exempted from TLS interception or inspection. This is critical for registration flows that rely on TLS challenges to complete successfully.
 
 Important
 
@@ -98,7 +98,7 @@ If your organization uses proxy servers that intercept SSL traffic for scenarios
 
 Note
 
-Platform SSO is incompatible with the Microsoft Entra ID Tenant Restriction v2 feature when Tenant Restrictions are deployed using a corporate proxy. Alternate option is listed in [TRv2 Known limitation](/en-us/entra/external-id/tenant-restrictions-v2#known-limitation)
+Platform SSO is incompatible with the Microsoft Entra ID Tenant Restriction v2 feature when Tenant Restrictions are deployed using a corporate proxy. Alternate option is listed in [TRv2 Known limitation](../external-id/tenant-restrictions-v2.md#known-limitation)
 
 If your organization blocks these URLs users may see errors like `1012 NSURLErrorDomain error`, `1000 com.apple.AuthenticationServices.AuthorizationError` or `1001 Unexpected`.
 
@@ -112,7 +112,7 @@ Other Apple URLs that may need to be allowed are documented in their support art
 ### macOS requirements
 
 - macOS 10.15 or higher must be installed on the device.
-- A Microsoft application that provides the Microsoft Enterprise SSO plug-in for Apple devices must be installed on the device. This app is the [Intune Company Portal app](/en-us/mem/intune/user-help/enroll-your-device-in-intune-macos-cp).
+- A Microsoft application that provides the Microsoft Enterprise SSO plug-in for Apple devices must be installed on the device. This app is the [Intune Company Portal app](https://learn.microsoft.com/en-us/mem/intune/user-help/enroll-your-device-in-intune-macos-cp).
 
 ## Enable the SSO plug-in
 
@@ -122,8 +122,8 @@ Use the following information to enable the SSO plug-in by using MDM.
 
 If you use Microsoft Intune as your MDM service, you can use built-in configuration profile settings to enable the Microsoft Enterprise SSO plug-in:
 
-1. Configure the [SSO app plug-in](/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-ios-ipados-with-intune) settings of a configuration profile.
-2. If the profile isn't already assigned, [assign the profile to a user or device group](/en-us/mem/intune/configuration/device-profile-assign).
+1. Configure the [SSO app plug-in](https://learn.microsoft.com/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-ios-ipados-with-intune) settings of a configuration profile.
+2. If the profile isn't already assigned, [assign the profile to a user or device group](https://learn.microsoft.com/en-us/mem/intune/configuration/device-profile-assign).
 
 The profile settings that enable the SSO plug-in are automatically applied to the group's devices the next time each device checks in with Intune.
 
@@ -158,18 +158,18 @@ Use the following deployment guides to enable the Microsoft Enterprise SSO plug-
 
 #### Intune:
 
-- [iOS Guide](/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-ios-ipados-with-intune?tabs=prereq-intune%2Ccreate-profile-intune)
-- [macOS Guide](/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-macos-with-intune?tabs=prereq-intune%2Ccreate-profile-intune)
+- [iOS Guide](https://learn.microsoft.com/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-ios-ipados-with-intune?tabs=prereq-intune%2Ccreate-profile-intune)
+- [macOS Guide](https://learn.microsoft.com/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-macos-with-intune?tabs=prereq-intune%2Ccreate-profile-intune)
 
 #### Jamf Pro:
 
-- [iOS Guide](/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-ios-ipados-with-intune?tabs=prereq-jamf-pro%2Ccreate-profile-jamf-pro)
-- [macOS Guide](/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-macos-with-intune?tabs=prereq-jamf-pro%2Ccreate-profile-jamf-pro)
+- [iOS Guide](https://learn.microsoft.com/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-ios-ipados-with-intune?tabs=prereq-jamf-pro%2Ccreate-profile-jamf-pro)
+- [macOS Guide](https://learn.microsoft.com/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-macos-with-intune?tabs=prereq-jamf-pro%2Ccreate-profile-jamf-pro)
 
 #### Other MDM:
 
-- [iOS Guide](/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-ios-ipados-with-intune?tabs=prereq-other-mdm%2Ccreate-profile-other-mdm)
-- [macOS Guide](/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-macos-with-intune?tabs=prereq-other-mdm%2Ccreate-profile-other-mdm)
+- [iOS Guide](https://learn.microsoft.com/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-ios-ipados-with-intune?tabs=prereq-other-mdm%2Ccreate-profile-other-mdm)
+- [macOS Guide](https://learn.microsoft.com/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-macos-with-intune?tabs=prereq-other-mdm%2Ccreate-profile-other-mdm)
 
 ### More configuration options
 
@@ -348,7 +348,7 @@ Disable app prompt and select an account from the list of matching SSO accounts 
 
 ##### Apps that use a Microsoft Authentication Library:
 
-Following settings aren't recommended if [App protection policies](/en-us/mem/intune/apps/app-protection-policy) are in use.
+Following settings aren't recommended if [App protection policies](https://learn.microsoft.com/en-us/mem/intune/apps/app-protection-policy) are in use.
 
 Disable the app prompt and display the account picker:
 
@@ -390,7 +390,7 @@ Learn more about Just in Time Registration [here](https://techcommunity.microsof
 
 #### Conditional Access policies and password changes
 
-Microsoft Enterprise SSO plug-in for Apple devices is compatible with various [Microsoft Entra Conditional Access policies](../identity/conditional-access/overview) and password change events. `browser_sso_interaction_enabled` is required to be enabled to achieve compatibility.
+Microsoft Enterprise SSO plug-in for Apple devices is compatible with various [Microsoft Entra Conditional Access policies](../identity/conditional-access/overview.md) and password change events. `browser_sso_interaction_enabled` is required to be enabled to achieve compatibility.
 
 Compatible events and policies are documented in the following sections:
 
@@ -400,23 +400,23 @@ When a user resets their password, all tokens that were issued before that will 
 
 ##### Microsoft Entra multifactor authentication
 
-[Multifactor authentication](../identity/authentication/concept-mfa-howitworks) is a process in which users are prompted during the sign-in process for an additional form of identification, such as a code on their cellphone or a fingerprint scan. Multifactor authentication can be enabled for specific resources. When the Microsoft Enterprise SSO plug-in is enabled, user will be asked to perform multifactor authentication in the first application that requires it. Microsoft Enterprise SSO plug-in will show its own user interface on top of the application that is currently active.
+[Multifactor authentication](../identity/authentication/concept-mfa-howitworks.md) is a process in which users are prompted during the sign-in process for an additional form of identification, such as a code on their cellphone or a fingerprint scan. Multifactor authentication can be enabled for specific resources. When the Microsoft Enterprise SSO plug-in is enabled, user will be asked to perform multifactor authentication in the first application that requires it. Microsoft Enterprise SSO plug-in will show its own user interface on top of the application that is currently active.
 
 ##### User sign-in frequency
 
-[Sign-in frequency](../identity/conditional-access/concept-session-lifetime#user-sign-in-frequency) defines the time period before a user is asked to sign in again when attempting to access a resource. If a user is trying to access a resource after the time period has passed in various apps, a user would normally need to sign in again in each of those apps. When the Microsoft Enterprise SSO plug-in is enabled, a user will be asked to sign in to the first application that participates in SSO. Microsoft Enterprise SSO plug-in will show its own user interface on top of the application that is currently active.
+[Sign-in frequency](../identity/conditional-access/concept-session-lifetime.md#user-sign-in-frequency) defines the time period before a user is asked to sign in again when attempting to access a resource. If a user is trying to access a resource after the time period has passed in various apps, a user would normally need to sign in again in each of those apps. When the Microsoft Enterprise SSO plug-in is enabled, a user will be asked to sign in to the first application that participates in SSO. Microsoft Enterprise SSO plug-in will show its own user interface on top of the application that is currently active.
 
 #### Use Intune for simplified configuration
 
 You can use Intune as your MDM service to ease configuration of the Microsoft Enterprise SSO plug-in. For example, you can use Intune to enable the plug-in and add old apps to an allowlist so they get SSO.
 
-For more information, see the [Deploy the Microsoft Enterprise SSO plug-in for Apple devices using Intune](/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-ios-ipados-macos).
+For more information, see the [Deploy the Microsoft Enterprise SSO plug-in for Apple devices using Intune](https://learn.microsoft.com/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-ios-ipados-macos).
 
 ## Use the SSO plug-in in your application
 
 [MSAL for Apple devices](https://github.com/AzureAD/microsoft-authentication-library-for-objc) versions 1.1.0 and later support the Microsoft Enterprise SSO plug-in for Apple devices. It's the recommended way to add support for the Microsoft Enterprise SSO plug-in. It ensures you get the full capabilities of the Microsoft identity platform.
 
-If you're building an application for frontline-worker scenarios, see [Shared device mode for iOS devices](/en-us/entra/msal/objc/shared-devices-ios) for setup information.
+If you're building an application for frontline-worker scenarios, see [Shared device mode for iOS devices](https://learn.microsoft.com/en-us/entra/msal/objc/shared-devices-ios) for setup information.
 
 ## Understand how the SSO plug-in works
 
@@ -426,13 +426,13 @@ Native applications can also implement custom operations and communicate directl
 
 Tip
 
-Learn more about how the SSO plug-in works and how to troubleshoot the Microsoft Enterprise SSO Extension with the [SSO troubleshooting guide for Apple devices](../identity/devices/troubleshoot-mac-sso-extension-plugin).
+Learn more about how the SSO plug-in works and how to troubleshoot the Microsoft Enterprise SSO Extension with the [SSO troubleshooting guide for Apple devices](../identity/devices/troubleshoot-mac-sso-extension-plugin.md).
 
 ### Applications that use MSAL
 
 [MSAL for Apple devices](https://github.com/AzureAD/microsoft-authentication-library-for-objc) versions 1.1.0 and later supports the Microsoft Enterprise SSO plug-in for Apple devices natively for work and school accounts.
 
-You don't need any special configuration if you followed [all recommended steps](quickstart-v2-ios) and used the default [redirect URI format](/en-us/entra/msal/objc/redirect-uris-ios). On devices that have the SSO plug-in, MSAL automatically invokes it for all interactive and silent token requests. It also invokes it for account enumeration and account removal operations. Because MSAL implements a native SSO plug-in protocol that relies on custom operations, this setup provides the smoothest native experience to the end user.
+You don't need any special configuration if you followed [all recommended steps](quickstart-v2-ios.md) and used the default [redirect URI format](https://learn.microsoft.com/en-us/entra/msal/objc/redirect-uris-ios). On devices that have the SSO plug-in, MSAL automatically invokes it for all interactive and silent token requests. It also invokes it for account enumeration and account removal operations. Because MSAL implements a native SSO plug-in protocol that relies on custom operations, this setup provides the smoothest native experience to the end user.
 
 On iOS and iPadOS devices, if the SSO plug-in isn't enabled by MDM but the Microsoft Authenticator app is present on the device, MSAL instead uses the Authenticator app for any interactive token requests. The Microsoft Enterprise SSO plug-in shares SSO with the Authenticator app.
 
@@ -448,7 +448,7 @@ You don't need to change the code in those apps as long as the following conditi
 
 In this case, SSO is provided when the application creates a network request and opens a web browser to sign the user in. When a user is redirected to a Microsoft Entra sign-in URL, the SSO plug-in validates the URL and checks for an SSO credential for that URL. If it finds the credential, the SSO plug-in passes it to Microsoft Entra ID, which authorizes the application to complete the network request without asking the user to enter credentials. Additionally, if the device is known to Microsoft Entra ID, the SSO plug-in passes the device certificate to satisfy the device-based Conditional Access check.
 
-To support SSO for non-MSAL apps, the SSO plug-in implements a protocol similar to the Windows browser plug-in described in [What is a primary refresh token?](../identity/devices/concept-primary-refresh-token#how-is-a-prt-used).
+To support SSO for non-MSAL apps, the SSO plug-in implements a protocol similar to the Windows browser plug-in described in [What is a primary refresh token?](../identity/devices/concept-primary-refresh-token.md#how-is-a-prt-used).
 
 Compared to MSAL-based apps, the SSO plug-in acts more transparently for non-MSAL apps. It integrates with the existing browser sign-in experience that apps provide.
 
@@ -462,7 +462,7 @@ If your applications or MDM solutions depend on accessing Microsoft Entra device
 
 Important
 
-Managed devices using Secure Enclave for storing device identity keys will also need to be provisioned with Enterprise SSO or [Platform SSO](/en-us/intune/intune-service/configuration/platform-sso-macos) to report [device identity](../identity/devices/overview) to Microsoft Entra ID.
+Managed devices using Secure Enclave for storing device identity keys will also need to be provisioned with Enterprise SSO or [Platform SSO](https://learn.microsoft.com/en-us/intune/intune-service/configuration/platform-sso-macos) to report [device identity](../identity/devices/overview.md) to Microsoft Entra ID.
 
 ### Using Microsoft Authentication Library (MSAL) to read registration device Information
 
@@ -484,7 +484,7 @@ Please find more details about this API documentation [here](https://azuread.git
 
 After enabling Secure Enclave based storage, you may encounter an error message advising you to set up your device to get access. This error message indicates that the application has failed to recognize the managed state of the device, suggesting an incompatibility with the new key storage location.
 
-[![Screenshot of a Conditional Access error message informing the user that the device must be managed before this resource can be accessed.](media/apple-sso-plugin/device-mgmt-reqd.png)](media/apple-sso-plugin/device-mgmt-reqd.png#lightbox)
+[![Screenshot of a Conditional Access error message informing the user that the device must be managed before this resource can be accessed.](https://learn.microsoft.com/en-us/entra/identity-platform/media/apple-sso-plugin/device-mgmt-reqd.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/apple-sso-plugin/device-mgmt-reqd.png#lightbox)
 
 This error appears in Microsoft Entra ID sign-in logs with the following details:
 
@@ -539,7 +539,7 @@ Important
 
 Temporary exclusions from secure storage are limited to 6 months and are discouraged, because they may prevent your organization from benefiting from this security enhancement and future security enhancements, and could limit support options when Microsoft eventually phases out legacy storage methods.
 
-To opt in for Secure storage at a future date, you must contact [Microsoft customer support](/en-us/services-hub/unified/support/open-support-requests).
+To opt in for Secure storage at a future date, you must contact [Microsoft customer support](https://learn.microsoft.com/en-us/services-hub/unified/support/open-support-requests).
 
 ### Scenarios impacted
 
@@ -565,7 +565,7 @@ With Secure Enclave-based storage enabled, browsers require specific configurati
 **Microsoft Edge (iOS and macOS)**
 
 - Sign in to your Edge profile for automatic Microsoft SSO integration
-- Learn more: [Microsoft Edge security and identity](/en-us/deployedge/microsoft-edge-security-identity#seamless-sso)
+- Learn more: [Microsoft Edge security and identity](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-security-identity#seamless-sso)
 
 **Firefox (macOS)**
 

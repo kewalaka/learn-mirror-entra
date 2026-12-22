@@ -78,13 +78,13 @@ The following Azure regions are currently supported for this feature:
 - Azure Government
 - Microsoft Azure operated by 21Vianet
 
-Use of the SSH extension for the Azure CLI on Azure Kubernetes Service (AKS) clusters is not supported. For more information, see [Support policies for AKS](/en-us/azure/aks/support-policies).
+Use of the SSH extension for the Azure CLI on Azure Kubernetes Service (AKS) clusters is not supported. For more information, see [Support policies for AKS](https://learn.microsoft.com/en-us/azure/aks/support-policies).
 
-If you choose to install and use the Azure CLI locally, it must be version 2.22.1 or later. Run `az --version` to find the version. If you need to install or upgrade, see [Install the Azure CLI](/en-us/cli/azure/install-azure-cli).
+If you choose to install and use the Azure CLI locally, it must be version 2.22.1 or later. Run `az --version` to find the version. If you need to install or upgrade, see [Install the Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli).
 
 Note
 
-This functionality is also available for [Azure Arc-enabled servers](/en-us/azure/azure-arc/servers/ssh-arc-overview).
+This functionality is also available for [Azure Arc-enabled servers](https://learn.microsoft.com/en-us/azure/azure-arc/servers/ssh-arc-overview).
 
 ## Meet requirements for login with Microsoft Entra ID using OpenSSH certificate-based authentication
 
@@ -168,11 +168,11 @@ There are a few ways to open Cloud Shell:
 - Open Cloud Shell in your browser.
 - Select the Cloud Shell button on the menu in the upper-right corner of the Azure portal.
 
-If you choose to install and use the Azure CLI locally, this article requires you to use version 2.22.1 or later. Run `az --version` to find the version. If you need to install or upgrade, see [Install the Azure CLI](/en-us/cli/azure/install-azure-cli).
+If you choose to install and use the Azure CLI locally, this article requires you to use version 2.22.1 or later. Run `az --version` to find the version. If you need to install or upgrade, see [Install the Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli).
 
-1. Create a resource group by running [az group create](/en-us/cli/azure/group#az-group-create).
-2. Create a VM by running [az vm create](/en-us/cli/azure/vm?#az-vm-create). Use a supported distribution in a supported region.
-3. Install the Microsoft Entra login VM extension by using [az vm extension set](/en-us/cli/azure/vm/extension#az-vm-extension-set).
+1. Create a resource group by running [az group create](https://learn.microsoft.com/en-us/cli/azure/group#az-group-create).
+2. Create a VM by running [az vm create](https://learn.microsoft.com/en-us/cli/azure/vm?#az-vm-create). Use a supported distribution in a supported region.
+3. Install the Microsoft Entra login VM extension by using [az vm extension set](https://learn.microsoft.com/en-us/cli/azure/vm/extension#az-vm-extension-set).
 
 The following example deploys a VM and then installs the extension to enable Microsoft Entra login for a Linux VM. VM extensions are small applications that provide post-deployment configuration and automation tasks on Azure Virtual Machines. Customize the example as needed to support your testing requirements.
 
@@ -196,15 +196,15 @@ It takes a few minutes to create the VM and supporting resources.
 
 The AADSSHLoginForLinux extension can be installed on an existing (supported distribution) Linux VM with a running VM agent to enable Microsoft Entra authentication. If you're deploying this extension to a previously created VM, the VM must have at least 1 GB of memory allocated or the installation will fail.
 
-The `provisioningState` value of `Succeeded` appears when the extension is successfully installed on the VM. The VM must have a running [VM agent](/en-us/azure/virtual-machines/extensions/agent-linux) to install the extension.
+The `provisioningState` value of `Succeeded` appears when the extension is successfully installed on the VM. The VM must have a running [VM agent](https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/agent-linux) to install the extension.
 
 ## Enable Microsoft Entra login for a Azure Arc-enabled Linux servers
 
-You can find the relevant details on [SSH access to Azure Arc-enabled servers](/en-us/azure/azure-arc/servers/ssh-arc-overview)
+You can find the relevant details on [SSH access to Azure Arc-enabled servers](https://learn.microsoft.com/en-us/azure/azure-arc/servers/ssh-arc-overview)
 
 ## Configure role assignments for the VM
 
-Now that you've created the VM, you need to assign one of the following Azure roles to determine who can sign in to the VM. To assign these roles, you must have the [Virtual Machine Data Access Administrator](/en-us/azure/role-based-access-control/built-in-roles#virtual-machine-data-access-administrator-preview) role, or any role that includes the `Microsoft.Authorization/roleAssignments/write` action such as the [Role Based Access Control Administrator](/en-us/azure/role-based-access-control/built-in-roles#role-based-access-control-administrator-preview) role. However, if you use a different role than Virtual Machine Data Access Administrator, we recommend you [add a condition to reduce the permission to create role assignments](/en-us/azure/role-based-access-control/delegate-role-assignments-overview).
+Now that you've created the VM, you need to assign one of the following Azure roles to determine who can sign in to the VM. To assign these roles, you must have the [Virtual Machine Data Access Administrator](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#virtual-machine-data-access-administrator-preview) role, or any role that includes the `Microsoft.Authorization/roleAssignments/write` action such as the [Role Based Access Control Administrator](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#role-based-access-control-administrator-preview) role. However, if you use a different role than Virtual Machine Data Access Administrator, we recommend you [add a condition to reduce the permission to create role assignments](https://learn.microsoft.com/en-us/azure/role-based-access-control/delegate-role-assignments-overview).
 
 - **Virtual Machine Administrator Login:** Users who have this role assigned can sign in to an Azure virtual machine with administrator privileges.
 - **Virtual Machine User Login:** Users who have this role assigned can sign in to an Azure virtual machine with regular user privileges.
@@ -220,7 +220,7 @@ There are two ways to configure role assignments for a VM:
 
 Note
 
-The Virtual Machine Administrator Login and Virtual Machine User Login roles use `dataActions` and can be assigned at the management group, subscription, resource group, or resource scope. We recommend that you assign the roles at the management group, subscription, or resource group level and not at the individual VM level. This practice avoids the risk of reaching the [Azure role assignments limit](/en-us/azure/role-based-access-control/troubleshoot-limits) per subscription.
+The Virtual Machine Administrator Login and Virtual Machine User Login roles use `dataActions` and can be assigned at the management group, subscription, resource group, or resource scope. We recommend that you assign the roles at the management group, subscription, or resource group level and not at the individual VM level. This practice avoids the risk of reaching the [Azure role assignments limit](https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshoot-limits) per subscription.
 
 ### Azure portal
 
@@ -229,20 +229,20 @@ To configure role assignments for your Microsoft Entra ID-enabled Linux VMs:
 1. For **Resource Group**, select the resource group that contains the VM and its associated virtual network, network interface, public IP address, or load balancer resource.
 2. Select **Access control (IAM)**.
 3. Select **Add** &gt; **Add role assignment** to open the **Add role assignment** page.
-4. Assign the following role. For detailed steps, see [Assign Azure roles by using the Azure portal](/en-us/azure/role-based-access-control/role-assignments-portal).
+4. Assign the following role. For detailed steps, see [Assign Azure roles by using the Azure portal](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal).
 
 | Setting | Value |
 | --- | --- |
 | Role | **Virtual Machine Administrator Login** or **Virtual Machine User Login** |
 | Assign access to | User, group, service principal, or managed identity |
 
-![Screenshot that shows the page for adding a role assignment.](../../media/common/add-role-assignment-page.png)
+![Screenshot that shows the page for adding a role assignment.](https://learn.microsoft.com/en-us/entra/media/common/add-role-assignment-page.png)
 
 After a few moments, the security principal is assigned the role at the selected scope.
 
 ### Azure Cloud Shell
 
-The following example uses [az role assignment create](/en-us/cli/azure/role/assignment#az-role-assignment-create) to assign the Virtual Machine Administrator Login role to the VM for your current Azure user. You obtain the username of your current Azure account by using [az account show](/en-us/cli/azure/account#az-account-show), and you set the scope to the VM created in a previous step by using [az vm show](/en-us/cli/azure/vm#az-vm-show).
+The following example uses [az role assignment create](https://learn.microsoft.com/en-us/cli/azure/role/assignment#az-role-assignment-create) to assign the Virtual Machine Administrator Login role to the VM for your current Azure user. You obtain the username of your current Azure account by using [az account show](https://learn.microsoft.com/en-us/cli/azure/account#az-account-show), and you set the scope to the VM created in a previous step by using [az vm show](https://learn.microsoft.com/en-us/cli/azure/vm#az-vm-show).
 
 You can also assign the scope at a resource group or subscription level. Normal Azure RBAC inheritance permissions apply.
 
@@ -258,9 +258,9 @@ az role assignment create \
 
 Note
 
-If your Microsoft Entra domain and login username domain don't match, you must specify the object ID of your user account by using `--assignee-object-id`, not just the username for `--assignee`. You can obtain the object ID for your user account by using [az ad user list](/en-us/cli/azure/ad/user#az-ad-user-list).
+If your Microsoft Entra domain and login username domain don't match, you must specify the object ID of your user account by using `--assignee-object-id`, not just the username for `--assignee`. You can obtain the object ID for your user account by using [az ad user list](https://learn.microsoft.com/en-us/cli/azure/ad/user#az-ad-user-list).
 
-For more information on how to use Azure RBAC to manage access to your Azure subscription resources, see [Steps to assign an Azure role](/en-us/azure/role-based-access-control/role-assignments-steps).
+For more information on how to use Azure RBAC to manage access to your Azure subscription resources, see [Steps to assign an Azure role](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps).
 
 ## Install the SSH extension for the Azure CLI
 
@@ -296,7 +296,7 @@ Conditional Access policy enforcement that requires device compliance or Microso
 
 If the Azure Linux VM Sign-In application is missing from Conditional Access, make sure the application isn't in the tenant:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Remove the filters to see all applications, and search for **Virtual Machine**. If you don't see Microsoft Azure Linux Virtual Machine Sign-In as a result, the service principal is missing from the tenant.
 
@@ -354,7 +354,7 @@ az role assignment create \
     --scope "/subscriptions/<subscription-id>/resourceGroups/<resourcegroup-name>"
 ```
 
-Use the following example to authenticate to the Azure CLI by using the service principal. For more information, see the article [Sign in to the Azure CLI with a service principal](/en-us/cli/azure/authenticate-azure-cli#sign-in-with-a-service-principal).
+Use the following example to authenticate to the Azure CLI by using the service principal. For more information, see the article [Sign in to the Azure CLI with a service principal](https://learn.microsoft.com/en-us/cli/azure/authenticate-azure-cli#sign-in-with-a-service-principal).
 
 ```azurecli
 az login --service-principal -u <sp-app-id> -p <password-or-cert> --tenant <tenant-id>
@@ -448,7 +448,7 @@ Use Azure Policy to:
 
 With this capability, you can use many levels of enforcement. You can flag new and existing Linux VMs within your environment that don't have Microsoft Entra login enabled. You can also use Azure Policy to deploy the Microsoft Entra extension on new Linux VMs that don't have Microsoft Entra login enabled, as well as remediate existing Linux VMs to the same standard.
 
-In addition to these capabilities, you can use Azure Policy to detect and flag Linux VMs that have unapproved local accounts created on their machines. To learn more, review [Azure Policy](/en-us/azure/governance/policy/overview).
+In addition to these capabilities, you can use Azure Policy to detect and flag Linux VMs that have unapproved local accounts created on their machines. To learn more, review [Azure Policy](https://learn.microsoft.com/en-us/azure/governance/policy/overview).
 
 ## Troubleshoot sign-in issues
 
@@ -460,7 +460,7 @@ If you get a message that says the token couldn't be retrieved from the local ca
 
 ### Access denied: Azure role not assigned
 
-If you see an "Azure role not assigned" error on your SSH prompt, verify that you've configured Azure RBAC policies for the VM that grants the user either the Virtual Machine Administrator Login role or the Virtual Machine User Login role. If you're having problems with Azure role assignments, see the article [Troubleshoot Azure RBAC](/en-us/azure/role-based-access-control/troubleshooting).
+If you see an "Azure role not assigned" error on your SSH prompt, verify that you've configured Azure RBAC policies for the VM that grants the user either the Virtual Machine Administrator Login role or the Virtual Machine User Login role. If you're having problems with Azure role assignments, see the article [Troubleshoot Azure RBAC](https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshooting).
 
 ### Problems deleting the old (AADLoginForLinux) extension
 

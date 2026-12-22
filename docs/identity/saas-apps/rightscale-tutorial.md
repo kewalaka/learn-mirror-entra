@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Rightscale single sign-on enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of Rightscale into Microsoft Entra ID, you need to add Rightscale from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Rightscale** in the search box.
 4. Select **Rightscale** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Rightscale
 
@@ -87,51 +87,51 @@ To configure and test Microsoft Entra SSO with Rightscale, perform the following
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Rightscale** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot of Edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot of Edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, the user doesn't have to perform any step as the app is already pre-integrated with Azure.
 6. Select **Set additional URLs** and perform the following step if you wish to configure the application in **SP** initiated mode:
 
     In the **Sign-on URL** text box, type the URL: `https://login.rightscale.com/`
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link.](common/certificatebase64.png)
+    ![The Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. On the **Set up Rightscale** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs.](common/copy-configuration-urls.png)
+    ![Copy configuration URLs.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Rightscale SSO
 
 1. To get SSO configured for your application, you need to sign-on to your RightScale tenant as an administrator.
 2. In the menu on the top, select the **Settings** tab and select **Single Sign-On**.
 
-    ![Screenshot shows Single Sign-On selected from Settings.](media/rightscale-tutorial/settings.png)
+    ![Screenshot shows Single Sign-On selected from Settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/rightscale-tutorial/settings.png)
 3. Select the **new** button to add **Your SAML Identity Providers**.
 
-    ![Screenshot shows the new buttons selected to add a SAML Identity Provider.](media/rightscale-tutorial/new-button.png)
+    ![Screenshot shows the new buttons selected to add a SAML Identity Provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/rightscale-tutorial/new-button.png)
 4. In the textbox of **Display Name**, input your company name.
 
-    ![Screenshot shows where enter a display name.](media/rightscale-tutorial/display-name.png)
+    ![Screenshot shows where enter a display name.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/rightscale-tutorial/display-name.png)
 5. Select **Allow RightScale-initiated SSO using a discovery hint** and input your **domain name** in the below textbox.
 
-    ![Screenshot shows where you can specify a Login Method.](media/rightscale-tutorial/login-method.png)
+    ![Screenshot shows where you can specify a Login Method.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/rightscale-tutorial/login-method.png)
 6. Paste the value of **Login URL** which you have into **SAML SSO Endpoint** in RightScale.
 
-    ![Screenshot shows where you can enter a SAML S S O Endpoint.](media/rightscale-tutorial/login-url.png)
+    ![Screenshot shows where you can enter a SAML S S O Endpoint.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/rightscale-tutorial/login-url.png)
 7. Paste the value of **Microsoft Entra Identifier** which you have into **SAML EntityID** in RightScale.
 
-    ![Screenshot shows where you can enter a SAML Entity I D.](media/rightscale-tutorial/identifier.png)
+    ![Screenshot shows where you can enter a SAML Entity I D.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/rightscale-tutorial/identifier.png)
 8. Select **Browser** button to upload the certificate which you downloaded previously.
 
-    ![Screenshot shows where you can specify your SAML Signing Certificate.](media/rightscale-tutorial/browse.png)
+    ![Screenshot shows where you can specify your SAML Signing Certificate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/rightscale-tutorial/browse.png)
 9. Select **Save**.
 
 ### Create Rightscale test user

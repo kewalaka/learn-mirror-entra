@@ -36,13 +36,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article includes answers to frequently asked questions about Microsoft Entra ID Protection. FAQ sections include: detections, leaked credentials, remediation, licensing, and B2B users.
 
-For more information, see [Microsoft Entra ID Protection overview](overview-identity-protection).
+For more information, see [Microsoft Entra ID Protection overview](overview-identity-protection.md).
 
 ## Detections
 
 ### How can I simulate risk to understand why a user is getting flagged?
 
-We have a guide for [how to simulate risk](howto-identity-protection-simulate-risk). This guide provides several options to simulating different types of risk. You can also use the [Conditional Access WhatIf](../identity/conditional-access/what-if-tool) tool to see how specific policies get applied. We also recommend turning on Conditional Access policies in **Report-Only** mode to understand how policies work in the tenant without affecting your users' ability to access the resources they need.
+We have a guide for [how to simulate risk](howto-identity-protection-simulate-risk.md). This guide provides several options to simulating different types of risk. You can also use the [Conditional Access WhatIf](../identity/conditional-access/what-if-tool.md) tool to see how specific policies get applied. We also recommend turning on Conditional Access policies in **Report-Only** mode to understand how policies work in the tenant without affecting your users' ability to access the resources they need.
 
 ### I just received a high-risk alert but they aren't showing up in the "Impact analysis of risk-based policies" workbook. Why?
 
@@ -54,7 +54,7 @@ ID Protection generates risk detections only when the correct credentials are us
 
 ### Is password hash synchronization required?
 
-Risk detections like leaked credentials require the presence of password hashes for detection to occur. For more information about password hash synchronization, see [Implement password hash synchronization with Microsoft Entra Connect Sync](../identity/hybrid/connect/how-to-connect-password-hash-synchronization).
+Risk detections like leaked credentials require the presence of password hashes for detection to occur. For more information about password hash synchronization, see [Implement password hash synchronization with Microsoft Entra Connect Sync](../identity/hybrid/connect/how-to-connect-password-hash-synchronization.md).
 
 ### Why are risk detections generated for disabled accounts?
 
@@ -81,15 +81,15 @@ Microsoft operates a large-scale credential scanning pipeline that continuously 
 
 When new leaked credentials are discovered from any source, they're ingested into the Microsoft leaked credentials service and processed in multiple batches per day. The service receives the actual credential pair — including password material — and validates it against your tenant's current valid password hashes. This direct credential validation is what makes the detection high fidelity. A detection is only emitted when the discovered credential is confirmed to match a user's current password. Plaintext passwords aren't stored at any point, and all discovered credential data is deleted shortly after processing.
 
-When a match is confirmed, ID Protection flags the affected user with **high** risk because the detection represents verified credential exposure, not a heuristic or probabilistic signal. Risk-based Conditional Access policies can then automatically require a secure password change before the compromised credential can be exploited. A cloud-based password reset through Microsoft Entra fully remediates the user risk for this detection. Microsoft Defender for Identity now also surfaces leaked credentials detections for on-premises passwords. For more information, see [Accounts security posture assessments](/en-us/defender-for-identity/security-posture-assessments/accounts#change-password-for-on-premises-account-with-potentially-leaked-credentials-preview).
+When a match is confirmed, ID Protection flags the affected user with **high** risk because the detection represents verified credential exposure, not a heuristic or probabilistic signal. Risk-based Conditional Access policies can then automatically require a secure password change before the compromised credential can be exploited. A cloud-based password reset through Microsoft Entra fully remediates the user risk for this detection. Microsoft Defender for Identity now also surfaces leaked credentials detections for on-premises passwords. For more information, see [Accounts security posture assessments](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/accounts#change-password-for-on-premises-account-with-potentially-leaked-credentials-preview).
 
-The leaked credentials detection requires [password hash synchronization](../identity/hybrid/connect/how-to-connect-password-hash-synchronization) to be enabled for hybrid users. Only credentials discovered **after** PHS is enabled are matched against your tenant. Previously found credential pairs aren't retroactively checked.
+The leaked credentials detection requires [password hash synchronization](../identity/hybrid/connect/how-to-connect-password-hash-synchronization.md) to be enabled for hybrid users. Only credentials discovered **after** PHS is enabled are matched against your tenant. Previously found credential pairs aren't retroactively checked.
 
 ### Why am I not seeing any leaked credentials?
 
 Leaked credentials are processed anytime Microsoft finds a new, publicly available batch. Because of the sensitive nature, the leaked credentials are deleted shortly after processing. Only new leaked credentials found **after** you enable password hash synchronization (PHS) are processed against your tenant. Verifying against previously found credential pairs isn't done.
 
-To see how leaked credentials could appear in ID Protection for your tenant, try simulating leaked credentials in GitHub for Workload Identities. For more information, see [Simulate risk detections in Microsoft Entra ID Protection](howto-identity-protection-simulate-risk#leaked-credentials-for-workload-identities).
+To see how leaked credentials could appear in ID Protection for your tenant, try simulating leaked credentials in GitHub for Workload Identities. For more information, see [Simulate risk detections in Microsoft Entra ID Protection](howto-identity-protection-simulate-risk.md#leaked-credentials-for-workload-identities).
 
 If you don't see any leaked credential risk events, it is because of the following reasons:
 
@@ -110,31 +110,31 @@ ID Protection autoresolves users with low user risk after six months without ele
 
 ### What if I use a non-Microsoft provider for multifactor authentication?
 
-If you don't use Microsoft Entra multifactor authentication, you might still see sign-in risk remediated in your environment if you use a non-Microsoft MFA provider. [External authentication methods](/en-us/entra/identity/authentication/how-to-authentication-external-method-manage) make it possible to remediate risk when using a non-Microsoft MFA provider.
+If you don't use Microsoft Entra multifactor authentication, you might still see sign-in risk remediated in your environment if you use a non-Microsoft MFA provider. [External authentication methods](../identity/authentication/how-to-authentication-external-method-manage.md) make it possible to remediate risk when using a non-Microsoft MFA provider.
 
 ### What if I use federation authentication?
 
-Even if you configure federation authentication, risk-based Conditional Access operates at the authorization layer and remains effective. If you use Microsoft Entra ID for multifactor authentication, the remediation action of MFA is triggered as usual by Microsoft Entra ID. If MFA is configured on the authentication provider side of the federation, you can use the **Federated multifactor** factor of [authentication strengths](../identity/authentication/concept-authentication-strengths) as a remediation action.
+Even if you configure federation authentication, risk-based Conditional Access operates at the authorization layer and remains effective. If you use Microsoft Entra ID for multifactor authentication, the remediation action of MFA is triggered as usual by Microsoft Entra ID. If MFA is configured on the authentication provider side of the federation, you can use the **Federated multifactor** factor of [authentication strengths](../identity/authentication/concept-authentication-strengths.md) as a remediation action.
 
 ### What if I haven't rolled out multifactor authentication to end users yet?
 
-We strongly recommend rolling out MFA as a first step. If MFA can't be implemented immediately, apply controls to [block high-risk users](howto-identity-protection-configure-risk-policies) as a mitigation measure.
+We strongly recommend rolling out MFA as a first step. If MFA can't be implemented immediately, apply controls to [block high-risk users](howto-identity-protection-configure-risk-policies.md) as a mitigation measure.
 
 ### What are the best Conditional Access controls for accounts that are passwordless?
 
-Check out our guidance on deploying phishing-resistant passwordless authentication: [Get started with a phishing-resistant passwordless authentication deployment](../identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication)
+Check out our guidance on deploying phishing-resistant passwordless authentication: [Get started with a phishing-resistant passwordless authentication deployment](../identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication.md)
 
 ### Should we add "Enforce sign-in frequency - Every time" to our Conditional Access policies for high risk?
 
 This setting depends on your organization's risk tolerance. Some organizations might choose to block high risk. Enforcing sign-in every time can lead to sign-in or MFA fatigue, which can increase the chance of a phishing attack.
 
-We also recommend turning on Conditional Access policies in **Report-Only** mode to understand how policies work in the tenant without affecting your users' ability to access the resources they need. You can also check the [**Impact analysis of risk-based policies** workbook](workbook-risk-based-policy-impact) in ID Protection.
+We also recommend turning on Conditional Access policies in **Report-Only** mode to understand how policies work in the tenant without affecting your users' ability to access the resources they need. You can also check the [**Impact analysis of risk-based policies** workbook](workbook-risk-based-policy-impact.md) in ID Protection.
 
 ### What if I am in a hybrid environment?
 
-User risk can be self-remediated using a secure password change (MFA + password change). This flow doesn't require self-service password reset (SSPR) to be enabled; however, for hybrid users with on-premises or hybrid-joined Windows devices, password hash synchronization must be enabled. Consider enabling [allow on-premises password change to reset user risk](howto-identity-protection-remediate-unblock#allow-on-premises-password-reset-to-remediate-user-risks) so that on-premises password changes also remediate user risk.
+User risk can be self-remediated using a secure password change (MFA + password change). This flow doesn't require self-service password reset (SSPR) to be enabled; however, for hybrid users with on-premises or hybrid-joined Windows devices, password hash synchronization must be enabled. Consider enabling [allow on-premises password change to reset user risk](howto-identity-protection-remediate-unblock.md#allow-on-premises-password-reset-to-remediate-user-risks) so that on-premises password changes also remediate user risk.
 
-For more information, see [How to remediate risk and unblock users](howto-identity-protection-remediate-unblock#considerations-for-cloud-and-hybrid-users).
+For more information, see [How to remediate risk and unblock users](howto-identity-protection-remediate-unblock.md#considerations-for-cloud-and-hybrid-users).
 
 ### If I deploy a risk policy, will the system autoremediate users differently or do I need to redo past remediations?
 
@@ -144,9 +144,9 @@ The system relies on the grant controls specified in the Conditional Access poli
 
 ### What license do I need to use Microsoft Entra ID Protection?
 
-There are several capabilities in Microsoft Entra ID Protection that require different licenses. For example, you can get limited information in the risky sign-ins report with the Microsoft Entra ID Free license, but you get full access to these reports with the Microsoft Entra ID P2 or the Microsoft Entra Suite license. For more information, see [Microsoft Entra ID Protection license requirements](overview-identity-protection#license-requirements).
+There are several capabilities in Microsoft Entra ID Protection that require different licenses. For example, you can get limited information in the risky sign-ins report with the Microsoft Entra ID Free license, but you get full access to these reports with the Microsoft Entra ID P2 or the Microsoft Entra Suite license. For more information, see [Microsoft Entra ID Protection license requirements](overview-identity-protection.md#license-requirements).
 
-Microsoft Entra ID Protection also uses signals from Microsoft Defender products that are licensed separately. For more information, see [What is Microsoft Entra ID Protection?](overview-identity-protection#microsoft-defender).
+Microsoft Entra ID Protection also uses signals from Microsoft Defender products that are licensed separately. For more information, see [What is Microsoft Entra ID Protection?](overview-identity-protection.md#microsoft-defender).
 
 ## B2B users
 
@@ -156,7 +156,7 @@ The risk evaluation and remediation for B2B users occurs in their home directory
 
 ### What do I do if a B2B collaboration user was blocked due to a risk-based policy in my organization?
 
-If a risky B2B user in your directory is blocked by your risk-based policy, the user needs to remediate that risk in their home directory. Users can remediate their risk by performing a secure password change (MFA + password change) in their home directory. This flow doesn't require self-service password reset (SSPR) to be enabled. If the user can't complete a secure password change, they need to contact their own organization's IT Staff to have an administrator manually dismiss their risk or change their password. For more information, see [Remediate user risk](howto-identity-protection-remediate-unblock).
+If a risky B2B user in your directory is blocked by your risk-based policy, the user needs to remediate that risk in their home directory. Users can remediate their risk by performing a secure password change (MFA + password change) in their home directory. This flow doesn't require self-service password reset (SSPR) to be enabled. If the user can't complete a secure password change, they need to contact their own organization's IT Staff to have an administrator manually dismiss their risk or change their password. For more information, see [Remediate user risk](howto-identity-protection-remediate-unblock.md).
 
 ### How do I prevent risk-based policies from affecting B2B collaboration users?
 

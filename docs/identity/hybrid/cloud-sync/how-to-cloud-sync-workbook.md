@@ -60,7 +60,7 @@ This workbook:
 
 ## Enabling provisioning logs
 
-You should already be familiar with Azure monitoring and Log Analytics. If not, jump over to learn about them, and then come back to learn about application provisioning logs. To learn more about Azure monitoring, see [Azure Monitor overview](/en-us/azure/azure-monitor/overview). To learn more about Azure Monitor logs and Log Analytics, see [Overview of log queries in Azure Monitor](/en-us/azure/azure-monitor/logs/log-query-overview) and [Provisioning Logs for troubleshooting cloud sync](how-to-troubleshoot).
+You should already be familiar with Azure monitoring and Log Analytics. If not, jump over to learn about them, and then come back to learn about application provisioning logs. To learn more about Azure monitoring, see [Azure Monitor overview](https://learn.microsoft.com/en-us/azure/azure-monitor/overview). To learn more about Azure Monitor logs and Log Analytics, see [Overview of log queries in Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-query-overview) and [Provisioning Logs for troubleshooting cloud sync](how-to-troubleshoot.md).
 
 ## Sync summary
 
@@ -71,7 +71,7 @@ The sync summary section provides a summary of your organizations synchronizatio
 - Unique sync count by status
 - Recent sync errors
 
-[![Screenshot of the cloud sync summary.](media/how-to-cloud-sync-workbook/workbook-2.png)](media/how-to-cloud-sync-workbook/workbook-2.png#lightbox)
+[![Screenshot of the cloud sync summary.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-cloud-sync-workbook/workbook-2.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-cloud-sync-workbook/workbook-2.png#lightbox)
 
 ## Sync details
 
@@ -80,11 +80,11 @@ The sync details tab allows you to drill into the synchronization data and get m
 - Objects sync by status
 - Sync log details
 
-[![Screenshot of the cloud sync details.](media/how-to-cloud-sync-workbook/workbook-3.png)](media/how-to-cloud-sync-workbook/workbook-3.png#lightbox)
+[![Screenshot of the cloud sync details.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-cloud-sync-workbook/workbook-3.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-cloud-sync-workbook/workbook-3.png#lightbox)
 
 You can further drill in to the sync log details for additional information.
 
-[![Screenshot of the log details.](media/how-to-cloud-sync-workbook/workbook-4.png)](media/how-to-cloud-sync-workbook/workbook-4.png#lightbox)
+[![Screenshot of the log details.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-cloud-sync-workbook/workbook-4.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-cloud-sync-workbook/workbook-4.png#lightbox)
 
 ## Job Id
 
@@ -92,10 +92,10 @@ A Job Id is created for each configuration when it runs and is populated with da
 
 ## Custom queries
 
-You can create custom queries and show the data on Azure dashboards. To learn how, see [Create and share dashboards of Log Analytics data](/en-us/azure/azure-monitor/logs/get-started-queries). Also, be sure to check out [Overview of log queries in Azure Monitor](/en-us/azure/azure-monitor/logs/log-query-overview).
+You can create custom queries and show the data on Azure dashboards. To learn how, see [Create and share dashboards of Log Analytics data](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries). Also, be sure to check out [Overview of log queries in Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-query-overview).
 
 ## Custom alerts
 
 Azure Monitor lets you configure custom alerts so that you can get notified about key events related to Provisioning. For example, you might want to receive an alert on spikes in failures. Or perhaps spikes in disables or deletes. Another example of where you might want to be alerted is a lack of any provisioning, which indicates something is wrong.
 
-To learn more about alerts, see [Azure Monitor Log Alerts](/en-us/azure/azure-monitor/alerts/alerts-create-new-alert-rule).
+To learn more about alerts, see [Azure Monitor Log Alerts](https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-create-new-alert-rule).

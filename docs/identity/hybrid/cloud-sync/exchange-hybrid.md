@@ -38,19 +38,19 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 An Exchange hybrid deployment offers organizations the ability to extend the feature-rich experience and administrative control they have with their existing on-premises Microsoft Exchange organization to the cloud. A hybrid deployment provides the seamless look and feel of a single Exchange organization between an on-premises Exchange organization and Exchange Online.
 
-[![Conceptual image of exchange hybrid scenario.](media/exchange-hybrid/exchange-hybrid.png)](media/exchange-hybrid/exchange-hybrid.png#lightbox)
+[![Conceptual image of exchange hybrid scenario.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/exchange-hybrid/exchange-hybrid.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/exchange-hybrid/exchange-hybrid.png#lightbox)
 
 This scenario is now supported in cloud sync. Cloud sync detects the Exchange on-premises schema attributes and then "writes back" the exchange on-line attributes to your on-premises AD environment.
 
-For more information on Exchange Hybrid deployments, see [Exchange Hybrid](/en-us/exchange/exchange-hybrid).
+For more information on Exchange Hybrid deployments, see [Exchange Hybrid](https://learn.microsoft.com/en-us/exchange/exchange-hybrid).
 
 ## Prerequisites
 
 Before deploying Exchange Hybrid with cloud sync, you must meet the following prerequisites.
 
-- The [provisioning agent](what-is-provisioning-agent) must be version 1.1.1107.0 or later.
+- The [provisioning agent](what-is-provisioning-agent.md) must be version 1.1.1107.0 or later.
 - Your on-premises Active Directory must be extended to contain the Exchange schema.
-    - To extend your schema for Exchange see [Prepare Active Directory and domains for Exchange Server](/en-us/exchange/plan-and-deploy/prepare-ad-and-domains?view=exchserver-2019&amp;preserve-view=true)
+    - To extend your schema for Exchange see [Prepare Active Directory and domains for Exchange Server](https://learn.microsoft.com/en-us/exchange/plan-and-deploy/prepare-ad-and-domains?view=exchserver-2019&preserve-view=true)
 
     Note
 
@@ -60,15 +60,15 @@ Before deploying Exchange Hybrid with cloud sync, you must meet the following pr
 
 Exchange Hybrid Writeback is disabled by default.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 
-    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
+    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
 
 1. Select on an existing configuration.
 2. At the top, select **Properties**. You should see Exchange hybrid writeback disabled.
-3. Select the pencil next to **Basic**. [![Screenshot of the basic properties.](media/exchange-hybrid/exchange-hybrid-1.png)](media/exchange-hybrid/exchange-hybrid-1.png#lightbox)
-4. On the right, place a check in **Exchange hybrid writeback** and select **Apply**. [![Screenshot of enabling Exchange writeback.](media/exchange-hybrid/exchange-hybrid-2.png)](media/exchange-hybrid/exchange-hybrid-2.png#lightbox)
+3. Select the pencil next to **Basic**. [![Screenshot of the basic properties.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/exchange-hybrid/exchange-hybrid-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/exchange-hybrid/exchange-hybrid-1.png#lightbox)
+4. On the right, place a check in **Exchange hybrid writeback** and select **Apply**. [![Screenshot of enabling Exchange writeback.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/exchange-hybrid/exchange-hybrid-2.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/exchange-hybrid/exchange-hybrid-2.png#lightbox)
 
 Note
 
@@ -80,7 +80,7 @@ Cloud sync writes Exchange Online attributes back to users in order to enable Ex
 
 ### Entra2ADExchangeOnlineAttributeWriteback (LES Writeback)
 
-For the Exchange Online-authoritative attribute writeback (LES Writeback) scenario, see [Cloud-based management of Exchange attributes for Remote Mailboxes in hybrid environments](/en-us/exchange/hybrid-deployment/enable-exchange-attributes-cloud-management).
+For the Exchange Online-authoritative attribute writeback (LES Writeback) scenario, see [Cloud-based management of Exchange attributes for Remote Mailboxes in hybrid environments](https://learn.microsoft.com/en-us/exchange/hybrid-deployment/enable-exchange-attributes-cloud-management).
 
 In this scenario, Exchange Online is the source of truth for specific Exchange-related user attributes, and cloud sync writes those cloud-managed attributes back to your on-premises Active Directory.
 
@@ -108,17 +108,17 @@ Provisioning on-demand with Exchange hybrid writeback requires two steps. You ne
 
 Provisioning on-demand with Exchange hybrid use the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 
-    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
+    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
 
 1. Under **Configuration**, select your configuration.
 2. On the left, select **Provision on demand**.
 3. Enter the distinguished name of a user and select the **Provision** button.
 4. A success screen appears with four green check marks.
 5. Select **Next**. On the **Writeback exchange attributes to Active Directory** tab, the synchronization starts.
-6. You should see the success details. [![Screenshot of Exchange attributes being written back.](media/exchange-hybrid/exchange-hybrid-4.png)](media/exchange-hybrid/exchange-hybrid-4.png#lightbox)
+6. You should see the success details. [![Screenshot of Exchange attributes being written back.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/exchange-hybrid/exchange-hybrid-4.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/exchange-hybrid/exchange-hybrid-4.png#lightbox)
 
     Note
 
@@ -126,4 +126,4 @@ Provisioning on-demand with Exchange hybrid use the following steps:
 
 ## Exchange hybrid writeback using MS Graph
 
-You can use MS Graph API to enable Exchange hybrid writeback. For more information, see [Exchange hybrid writeback with MS Graph](how-to-inbound-synch-ms-graph#exchange-hybrid-writeback-public-preview).
+You can use MS Graph API to enable Exchange hybrid writeback. For more information, see [Exchange hybrid writeback with MS Graph](how-to-inbound-synch-ms-graph.md#exchange-hybrid-writeback-public-preview).

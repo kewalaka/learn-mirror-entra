@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Multifactor authentication (MFA) in Microsoft Entra External ID helps protect your applications by requiring additional verification during sign-up or sign-in.
 
-**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach). Check feature availability in the [authentication support matrix](concept-supported-features-customers#authentication-approach-supportability).
+**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach.md). Check feature availability in the [authentication support matrix](concept-supported-features-customers.md#authentication-approach-supportability).
 
 You can configure the following methods in an external tenant. Your authentication approach determines which methods users can register and use.
 
@@ -48,13 +48,13 @@ You can configure the following methods in an external tenant. Your authenticati
 
 ## Authentication approach applicability
 
-Configure MFA policies and methods in your external tenant. Confirm method coverage and registration requirements in the [MFA support matrix](concept-supported-features-customers#multifactor-authentication-behavior). For policy enforcement and browser fallback support, see the [integration and policy comparison](concept-supported-features-customers#integration-policy-and-sessions-by-approach).
+Configure MFA policies and methods in your external tenant. Confirm method coverage and registration requirements in the [MFA support matrix](concept-supported-features-customers.md#multifactor-authentication-behavior). For policy enforcement and browser fallback support, see the [integration and policy comparison](concept-supported-features-customers.md#integration-policy-and-sessions-by-approach).
 
 With the Native Authentication API, inline registration uses the returned `enroll` and `activate` operations and can satisfy the policy without a separate MFA challenge. Complete required verification after sign-up or password reset before requesting tokens or completing a BYO UX browser flow.
 
-A separate native-app browser sign-in restarts authentication. It isn't an escape-to-web-and-resume mechanism for an active native or BYO UX transaction. See the [Native authentication overview](../../identity-platform/concept-native-authentication) and [Bring Your Own UX guidance](concept-choose-authentication-approach#when-to-use-bring-your-own-ux).
+A separate native-app browser sign-in restarts authentication. It isn't an escape-to-web-and-resume mechanism for an active native or BYO UX transaction. See the [Native authentication overview](../../identity-platform/concept-native-authentication.md) and [Bring Your Own UX guidance](concept-choose-authentication-approach.md#when-to-use-bring-your-own-ux).
 
-For architectural guidance, see [Choose an authentication approach](concept-choose-authentication-approach).
+For architectural guidance, see [Choose an authentication approach](concept-choose-authentication-approach.md).
 
 ## Create an MFA policy
 
@@ -62,11 +62,11 @@ In an external tenant, you can use Microsoft Entra Conditional Access to create 
 
 In the policy, you define the applications that require MFA. You can apply the policy to all cloud apps or select specific apps, while excluding any applications that don't require MFA. Then you configure the policy to grant access only if users complete the MFA requirement.
 
-For details, see [how to create a Conditional Access policy in an external tenant](how-to-multifactor-authentication-customers#create-a-conditional-access-policy).
+For details, see [how to create a Conditional Access policy in an external tenant](how-to-multifactor-authentication-customers.md#create-a-conditional-access-policy).
 
 ### Step-up MFA with Conditional Access authentication context
 
-MFA with authentication context lets you require additional verification when users access sensitive data or perform critical actions, rather than for the entire app. With Microsoft Entra [Conditional Access authentication context](/en-us/entra/identity-platform/developer-guide-conditional-access-authentication-context), developers can add step-up authentication, such as MFA, inside their apps. Use this for scenarios like high-value transactions or viewing personal information. This approach supports Zero Trust principles and least-privilege access while reducing user friction.
+MFA with authentication context lets you require additional verification when users access sensitive data or perform critical actions, rather than for the entire app. With Microsoft Entra [Conditional Access authentication context](../../identity-platform/developer-guide-conditional-access-authentication-context.md), developers can add step-up authentication, such as MFA, inside their apps. Use this for scenarios like high-value transactions or viewing personal information. This approach supports Zero Trust principles and least-privilege access while reducing user friction.
 
 This later-operation step-up capability applies to Microsoft-hosted authentication and BYO UX, not Embedded native authentication. Satisfying claims and MFA requirements established at the start of a native authorization transaction is different from requesting step-up for a later operation.
 
@@ -74,7 +74,7 @@ This later-operation step-up capability applies to Microsoft-hosted authenticati
 
 When you select identity provider options in your user flows, you define the first-factor authentication methods for sign-up and sign-in. Second-factor verification methods for MFA are configured in the Microsoft Entra admin center under **Entra ID** &gt; **Authentication methods**.
 
-With Microsoft-hosted authentication, the first-factor choice determines which second-factor methods are available for [multifactor authentication (MFA)](how-to-multifactor-authentication-customers). See the comparison for other authentication approaches.
+With Microsoft-hosted authentication, the first-factor choice determines which second-factor methods are available for [multifactor authentication (MFA)](how-to-multifactor-authentication-customers.md). See the comparison for other authentication approaches.
 
 The following method combinations describe Microsoft-hosted coverage. For the Native Authentication API and BYO UX, the supported second factors are email and SMS, subject to the same restriction against reusing email OTP as both factors.
 
@@ -82,7 +82,7 @@ The following method combinations describe Microsoft-hosted coverage. For the Na
 - **External identity providers**: You can enable email one-time passcode, SMS, TOTP, or a combination as second-factor verification methods for MFA. Passkey (FIDO2) isn't currently available for users who sign in with an external identity provider.
 - **Email one-time passcode**: When email with one-time passcode is selected as the first-factor authentication method, it can't be used for second-factor verification. You can enable SMS or TOTP for MFA. Passkey (FIDO2) isn't currently available for email one-time passcode users.
 
-For details, see [how to enable MFA methods in an external tenant](how-to-multifactor-authentication-customers).
+For details, see [how to enable MFA methods in an external tenant](how-to-multifactor-authentication-customers.md).
 
 ## Email one-time passcode
 
@@ -96,18 +96,18 @@ SMS is available at an additional cost for second-factor verification and for se
 
 When SMS is enabled for MFA, users sign in with their primary method and are prompted to verify their identity with a code sent via text. They enter their phone number and receive an SMS with the verification code.
 
-![Screenshot of an SMS message with an MFA verification code.](media/concept-multifactor-authentication-customers/sms-text.png)
+![Screenshot of an SMS message with an MFA verification code.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/concept-multifactor-authentication-customers/sms-text.png)
 
 External ID helps prevent fraudulent sign-ups and sign-ins via SMS with these measures:
 
-- Telephony throttling limits help prevent outages and slowdowns. See [Service limits and restrictions](reference-service-limits).
+- Telephony throttling limits help prevent outages and slowdowns. See [Service limits and restrictions](reference-service-limits.md).
 - CAPTCHA for SMS MFA helps prevent automated attacks by distinguishing human users from bots. Microsoft-hosted pages can present this challenge before an SMS is sent.
 
 ### SMS pricing tiers by country/region
 
 The following table lists SMS authentication pricing tiers by country or region. For pricing details, see [Microsoft Entra External ID pricing](https://aka.ms/ExternalIDPricing).
 
-SMS is an add-on feature and requires a [linked subscription](../external-identities-pricing#link-an-external-tenant-to-a-subscription). If your subscription expires or is canceled, end users will no longer be able to authenticate using SMS, which could block them from signing in depending on your MFA policy.
+SMS is an add-on feature and requires a [linked subscription](../external-identities-pricing.md#link-an-external-tenant-to-a-subscription). If your subscription expires or is canceled, end users will no longer be able to authenticate using SMS, which could block them from signing in depending on your MFA policy.
 
 | Tier | Countries/Regions |
 | --- | --- |
@@ -118,7 +118,7 @@ SMS is an add-on feature and requires a [linked subscription](../external-identi
 
 ### Opt-in regions for SMS
 
-Since January 2025, certain country codes are deactivated by default for SMS verification. To allow traffic from deactivated regions, activate them for your application using the Microsoft Graph `onPhoneMethodLoadStart` event policy. See [Regions requiring opt-in for SMS verification](how-to-region-code-opt-in).
+Since January 2025, certain country codes are deactivated by default for SMS verification. To allow traffic from deactivated regions, activate them for your application using the Microsoft Graph `onPhoneMethodLoadStart` event policy. See [Regions requiring opt-in for SMS verification](how-to-region-code-opt-in.md).
 
 ## Time-based one-time password (TOTP)
 
@@ -130,12 +130,12 @@ TOTP is a standards-based method that generates a temporary verification code in
 
 When TOTP is enabled and MFA is required, users register an authenticator app by scanning a QR code. For subsequent MFA challenges, users enter the verification code displayed in their authenticator app.
 
-For setup steps, see [Add multifactor authentication (MFA) to an app](how-to-multifactor-authentication-customers#enable-totp-as-an-mfa-method).
+For setup steps, see [Add multifactor authentication (MFA) to an app](how-to-multifactor-authentication-customers.md#enable-totp-as-an-mfa-method).
 
 ## Passkey (FIDO2)
 
-Passkeys (FIDO2) provide phishing-resistant, passwordless authentication that uses public-key cryptography. A passkey can be used to satisfy MFA in a single gesture (face, fingerprint, PIN, or security key) or as a primary, passwordless sign-in method. Only email + password and username + password local account users can register a passkey. Passkey registration requires a [custom URL domain](how-to-custom-url-domain), and users must complete MFA before registering a passkey.
+Passkeys (FIDO2) provide phishing-resistant, passwordless authentication that uses public-key cryptography. A passkey can be used to satisfy MFA in a single gesture (face, fingerprint, PIN, or security key) or as a primary, passwordless sign-in method. Only email + password and username + password local account users can register a passkey. Passkey registration requires a [custom URL domain](how-to-custom-url-domain.md), and users must complete MFA before registering a passkey.
 
 These passkey capabilities apply to Microsoft-hosted authentication, not the Native Authentication API or BYO UX.
 
-For setup steps, see [Sign in with passkeys](how-to-sign-in-with-passkey).
+For setup steps, see [Sign in with passkeys](how-to-sign-in-with-passkey.md).

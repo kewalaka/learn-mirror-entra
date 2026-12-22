@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Important
 
-For new deployments, use [secure enterprise browser (preview)](how-to-configure-global-secure-access-browser-settings) for native integration between Microsoft Edge and Global Secure Access.
+For new deployments, use [secure enterprise browser (preview)](how-to-configure-global-secure-access-browser-settings.md) for native integration between Microsoft Edge and Global Secure Access.
 
 You can automatically deliver proxy settings and certificate authority trust settings in Microsoft Edge by using an Intune mobile application management (MAM) policy. The policy can take advantage of the Explicit Forward Proxy feature of Global Secure Access.
 
@@ -74,7 +74,7 @@ You can automatically deliver proxy settings and certificate authority trust set
     2. Select **Microsoft Edge** / **Windows**.
     3. Choose **Select**.
 
-    ![Screenshot that shows Microsoft Edge and Windows selected for a public app.](media/how-to-configure-microsoft-edge-mam-policy/select-target-apps.png)
+    ![Screenshot that shows Microsoft Edge and Windows selected for a public app.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-microsoft-edge-mam-policy/select-target-apps.png)
 7. Select **Next** to advance to the **Settings catalog** tab.
 
 ### 3. Add proxy settings
@@ -85,12 +85,12 @@ You can automatically deliver proxy settings and certificate authority trust set
     2. In the results, select **Microsoft Edge/Proxy server**.
     3. Select the **Proxy settings** checkbox.
 
-        ![Screenshot that shows the configuration of proxy settings.](media/how-to-configure-microsoft-edge-mam-policy/proxy-settings.png)
+        ![Screenshot that shows the configuration of proxy settings.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-microsoft-edge-mam-policy/proxy-settings.png)
     4. Enter **TLS** in the search box, and then select **Search**.
     5. In the search results, select **Microsoft Edge Certificate management settings**.
     6. Select the **TLS server certificates that should be trusted by Microsoft Edge** checkbox.
 
-        ![Screenshot that shows the configuration of TLS certificate settings.](media/how-to-configure-microsoft-edge-mam-policy/tls-certificate-settings.png)
+        ![Screenshot that shows the configuration of TLS certificate settings.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-microsoft-edge-mam-policy/tls-certificate-settings.png)
     7. Close the **Settings picker** pane (**X** on the upper right).
 2. In the **Proxy Server** section, configure proxy settings as follows:
 
@@ -145,7 +145,7 @@ Convert the TLS inspection root public key (certificate) to a contiguous plain-t
     Don't use the **Import** button in this section. Import is intended for bulk configuration settings, where you have multiple certificates that need to be trusted. The import function of the Intune portal expects a CSV file with a list of plain-text contiguous keys, not the PEM/CER file.
 2. Your resulting configuration should look similar to the following screenshot. Select **Next**.
 
-    ![Screenshot that shows a completed proxy and certificate configuration.](media/how-to-configure-microsoft-edge-mam-policy/completed-settings-configuration.png)
+    ![Screenshot that shows a completed proxy and certificate configuration.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-microsoft-edge-mam-policy/completed-settings-configuration.png)
 
 ### 6. Assign the security group and create the policy
 
@@ -157,11 +157,11 @@ Convert the TLS inspection root public key (certificate) to a contiguous plain-t
     3. Select **Next**.
 3. Your **Review + create** tab should look similar to the following screenshot. Select **Create**.
 
-    ![Screenshot that shows the tab for reviewing and creating a configured policy.](media/how-to-configure-microsoft-edge-mam-policy/review-create.png)
+    ![Screenshot that shows the tab for reviewing and creating a configured policy.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-microsoft-edge-mam-policy/review-create.png)
 
 ## Validation
 
 1. Open Microsoft Edge on a Windows device. Sign in with a work or school account.
 2. Go to `edge://policy`. Confirm that the policy settings that you configured for Explicit Forward Proxy appear.
 
-    ![Screenshot that shows configured Microsoft Edge policy settings for Explicit Forward Proxy.](media/how-to-configure-microsoft-edge-mam-policy/edge-policy-validation.png)
+    ![Screenshot that shows configured Microsoft Edge policy settings for Explicit Forward Proxy.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-microsoft-edge-mam-policy/edge-policy-validation.png)

@@ -54,8 +54,8 @@ The user might have accessed Directory Readers by way of a role-assignable group
 
 The user could be an owner of a role-assignable group. We protect owners of role-assignable groups to avoid elevation of privilege. An example might be if a group Contoso\_Security\_Admins is assigned to Security Administrator role, where Bob is the group owner and Alice is the Password Administrator within the organization. Without this protection, Alice could reset Bob's credentials and take over his identity. Alice could then add herself or anyone to the group Contoso\_Security\_Admins group to become a Security Administrator in the organization. To find out if a user is a group owner, access the list of owned objects for that user and see if any of the groups have isAssignableToRole set to true. If yes, then that user is protected and the behavior is by design. Refer to the following documentation for accessing owned objects:
 
-- [Get-MgUserOwnedObject](/en-us/powershell/module/microsoft.graph.users/get-mguserownedobject)
-- [List ownedObjects](/en-us/graph/api/user-list-ownedobjects?tabs=http)
+- [Get-MgUserOwnedObject](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/get-mguserownedobject)
+- [List ownedObjects](https://learn.microsoft.com/en-us/graph/api/user-list-ownedobjects?tabs=http)
 
 ## Can I create an access review on groups that can be assigned to Microsoft Entra roles (specifically, groups with isAssignableToRole property set to true)?
 
@@ -83,7 +83,7 @@ Yes, you can. User Administrator has the permissions to put any group in an acce
 
 This answer is applicable only to Microsoft Entra ID P1 organizations.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference.md#privileged-role-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select a user.
 4. Select **Assigned roles**.
@@ -118,4 +118,4 @@ If you assign an existing group to a role, the existing group owner could add ot
 
 ## Can a group owner restore a deleted role-assignable group?
 
-Yes. Group owners can restore deleted role-assignable groups within the 30-day soft-delete window. For information about how to restore a deleted group, see [Restore a deleted Microsoft 365 group or cloud security group in Microsoft Entra ID](../users/groups-restore-deleted).
+Yes. Group owners can restore deleted role-assignable groups within the 30-day soft-delete window. For information about how to restore a deleted group, see [Restore a deleted Microsoft 365 group or cloud security group in Microsoft Entra ID](../users/groups-restore-deleted.md).

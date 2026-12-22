@@ -45,14 +45,14 @@ Multiple profiles let you provide different private application access to intern
 
 To manage Private Access traffic forwarding profiles, you must have:
 
-- A [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator) role in Microsoft Entra ID.
-- An [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator) role to manage Private Access applications.
-- A [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) role to create and manage Conditional Access policies.
-- Microsoft Entra Private Access or Microsoft Entra Suite licensing. For more information, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access).
+- A [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator) role in Microsoft Entra ID.
+- An [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator) role to manage Private Access applications.
+- A [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) role to create and manage Conditional Access policies.
+- Microsoft Entra Private Access or Microsoft Entra Suite licensing. For more information, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md).
 
 ### Known limitations
 
-For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations).
+For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations.md).
 
 During preview:
 
@@ -67,7 +67,7 @@ During preview:
 
 The page displays the system-created profiles and any custom profiles. Select a profile name to manage its **Basics**, **Acquisition rules**, and **Assignments**.
 
-To add a custom profile, see [Create a Private Access traffic forwarding profile](how-to-create-traffic-forwarding-profile).
+To add a custom profile, see [Create a Private Access traffic forwarding profile](how-to-create-traffic-forwarding-profile.md).
 
 ## Manage profile settings
 
@@ -84,7 +84,7 @@ Acquisition rules determine which private resources are included in a profile.
 3. Configure whether the profile includes Quick Access.
 4. Select the applications link to add or remove Private Access applications.
 
-    ![Screenshot of the Acquisition rules page for a custom Private Access profile.](media/how-to-manage-private-access-profile/custom-profile-acquisition-rules.png)
+    ![Screenshot of the Acquisition rules page for a custom Private Access profile.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-manage-private-access-profile/custom-profile-acquisition-rules.png)
 
 Use **Select all** to include all available applications, and then remove the applications that shouldn't be part of the profile.
 
@@ -106,11 +106,11 @@ Select **Assignments** to configure:
 - **User and device assignments**: Assign no users or devices, all users and devices, or selected users, groups, and devices.
 - **Device platform assignments**: Select the device platforms that receive the profile.
 
-    ![Screenshot of the Assignments page showing user and device assignments and device platform assignments.](media/how-to-manage-private-access-profile/private-access-profile-assignments.png)
+    ![Screenshot of the Assignments page showing user and device assignments and device platform assignments.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-manage-private-access-profile/private-access-profile-assignments.png)
 
 The two assignment conditions are evaluated together. For example, if a profile is assigned to selected users and the Android platform, only Android devices used by those selected users receive the profile.
 
-For detailed steps and assignment examples, see [Assign users and devices to traffic forwarding profiles](how-to-manage-users-groups-assignment).
+For detailed steps and assignment examples, see [Assign users and devices to traffic forwarding profiles](how-to-manage-users-groups-assignment.md).
 
 ## Linked Conditional Access policies
 
@@ -119,10 +119,10 @@ Conditional Access policies for Private Access are configured at the application
 - Browse to **Global Secure Access** &gt; **Applications** &gt; **Enterprise applications**. Select an application, and then select **Conditional Access**.
 - Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**, and then select **New policy**.
 
-For more information, see [Apply Conditional Access policies to Private Access applications](how-to-target-resource-private-access-apps).
+For more information, see [Apply Conditional Access policies to Private Access applications](how-to-target-resource-private-access-apps.md).
 
 ## Delete a custom profile
 
 Custom Private Access profiles can be deleted. The system-created default profile can't be deleted. Deleted custom profiles can't be restored.
 
-For detailed steps, see [Delete a Private Access traffic forwarding profile](how-to-delete-traffic-forwarding-profile).
+For detailed steps, see [Delete a Private Access traffic forwarding profile](how-to-delete-traffic-forwarding-profile.md).

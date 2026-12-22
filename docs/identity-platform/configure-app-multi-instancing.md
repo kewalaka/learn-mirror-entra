@@ -62,7 +62,7 @@ The IDP initiated SSO feature exposes the following settings for each applicatio
 
 ### Configure IDP initiated SSO
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Open any SSO enabled enterprise app and navigate to the SAML single sign-on blade.
 4. Select **Edit** on the **User Attributes & Claims** panel.

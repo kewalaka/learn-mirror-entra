@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Acquire a token to call a web API using device code flow (desktop app) - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 If you're writing a command-line tool that doesn't have web controls, and you can't or don't want to use the previous flows, use the device code flow.
 
@@ -57,7 +57,7 @@ Interactive authentication with Microsoft Entra ID requires a web browser. For m
 This method takes as parameters:
 
 - The `scopes` to request an access token for.
-- A callback that receives the [`DeviceCodeResult`](/en-us/dotnet/api/microsoft.identity.client.devicecoderesult).
+- A callback that receives the [`DeviceCodeResult`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.identity.client.devicecoderesult).
 
 The following sample code presents the synopsis of most current cases, with explanations of the kind of exceptions you can get and their mitigation. For a fully functional code sample, see [active-directory-dotnetcore-devicecodeflow-v2](https://github.com/azure-samples/active-directory-dotnetcore-devicecodeflow-v2) on GitHub.
 

@@ -46,10 +46,10 @@ Microsoft recommends hardening your Microsoft Entra Connect server to decrease t
 
 To learn more, see:
 
-- [Securing administrators groups](/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-g--securing-administrators-groups-in-active-directory)
-- [Securing built-in administrator accounts](/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-d--securing-built-in-administrator-accounts-in-active-directory)
-- [Security improvement and sustainment by reducing attack surfaces](/en-us/security/privileged-access-workstations/overview#2-reduce-attack-surfaces)
-- [Reducing the Active Directory attack surface](/en-us/windows-server/identity/ad-ds/plan/security-best-practices/reducing-the-active-directory-attack-surface)
+- [Securing administrators groups](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-g--securing-administrators-groups-in-active-directory)
+- [Securing built-in administrator accounts](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-d--securing-built-in-administrator-accounts-in-active-directory)
+- [Security improvement and sustainment by reducing attack surfaces](https://learn.microsoft.com/en-us/security/privileged-access-workstations/overview#2-reduce-attack-surfaces)
+- [Reducing the Active Directory attack surface](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/reducing-the-active-directory-attack-surface)
 
 ### Does the installation work if the Microsoft Entra Hybrid Identity Administrator has two-factor authentication (2FA) enabled?
 
@@ -71,7 +71,7 @@ Yes. After you install the agent, you can complete the registration process by u
 
 ### Does Microsoft Entra Connect support syncing from two domains to a Microsoft Entra ID?
 
-Yes, this scenario is supported. Refer to [Multiple Domains](how-to-connect-install-multiple-domains).
+Yes, this scenario is supported. Refer to [Multiple Domains](how-to-connect-install-multiple-domains.md).
 
 ### Can you have multiple connectors for the same Active Directory domain in Microsoft Entra Connect?
 
@@ -79,17 +79,17 @@ No, multiple connectors for the same AD domain aren't supported.
 
 ### Can I move the Microsoft Entra Connect database from the local database to a remote SQL Server instance?
 
-Yes, the following steps provide general guidance on how to do this move. For more information, see [Move Microsoft Entra Connect database from SQL Server Express to remote SQL Server](how-to-connect-install-move-db)
+Yes, the following steps provide general guidance on how to do this move. For more information, see [Move Microsoft Entra Connect database from SQL Server Express to remote SQL Server](how-to-connect-install-move-db.md)
 
 1. Back up the LocalDB ADSync database. The simplest way to make this backup is to use SQL Server Management Studio installed on the same machine as Microsoft Entra Connect. Connect to *(LocalDb).\ADSync*, and then back up the ADSync database.
 2. Restore the ADSync database to your remote SQL Server instance.
-3. Install Microsoft Entra Connect against the existing [remote SQL database](how-to-connect-install-existing-database). The article demonstrates how to migrate to using a local SQL database. If you're migrating to using a remote SQL database, in step 5 of the process you must also enter an existing service account that the Windows ADSync service uses. This sync engine service account is described here:
+3. Install Microsoft Entra Connect against the existing [remote SQL database](how-to-connect-install-existing-database.md). The article demonstrates how to migrate to using a local SQL database. If you're migrating to using a remote SQL database, in step 5 of the process you must also enter an existing service account that the Windows ADSync service uses. This sync engine service account is described here:
 
-    **Use an existing service account**: By default, Microsoft Entra Connect uses a virtual service account for the synchronization services to use. For remote SQL Server instance or web proxy with authentication, use a managed service account or a service account in the domain. In those cases, enter the account to use. Make sure that users who are running the installation are system administrators in SQL so that login credentials for the service account can be created. For more information, see [Microsoft Entra Connect accounts and permissions](reference-connect-accounts-permissions#adsync-service-account).
+    **Use an existing service account**: By default, Microsoft Entra Connect uses a virtual service account for the synchronization services to use. For remote SQL Server instance or web proxy with authentication, use a managed service account or a service account in the domain. In those cases, enter the account to use. Make sure that users who are running the installation are system administrators in SQL so that login credentials for the service account can be created. For more information, see [Microsoft Entra Connect accounts and permissions](reference-connect-accounts-permissions.md#adsync-service-account).
 
-    With the latest build, the SQL administrator can provision the database and grant the Microsoft Entra Connect administrator with database owner rights to install the product. For more information, see [Install Microsoft Entra Connect by using SQL delegated administrator permissions](how-to-connect-install-sql-delegation).
+    With the latest build, the SQL administrator can provision the database and grant the Microsoft Entra Connect administrator with database owner rights to install the product. For more information, see [Install Microsoft Entra Connect by using SQL delegated administrator permissions](how-to-connect-install-sql-delegation.md).
 
-To keep things simple, we recommend the users who install Microsoft Entra Connectto have system administrator rights in SQL. However, with recent builds you can now use delegated SQL administrators, as described in [Install Microsoft Entra Connect using SQL delegated administrator permissions](how-to-connect-install-sql-delegation).
+To keep things simple, we recommend the users who install Microsoft Entra Connectto have system administrator rights in SQL. However, with recent builds you can now use delegated SQL administrators, as described in [Install Microsoft Entra Connect using SQL delegated administrator permissions](how-to-connect-install-sql-delegation.md).
 
 ### What are some of the best practices from the field?
 
@@ -104,7 +104,7 @@ The following is an informational document that presents some of the best practi
 - If a web proxy is required, then you must add the web proxy configuration to the machine.config file.
 - Be aware of local SQL jobs and maintenance and how they'll impact Microsoft Entra Connect - particularly re-indexing.
 - Ensure that DNS can resolve names externally.
-- Ensure that [server specifications](how-to-connect-install-prerequisites#hardware-requirements-for-azure-ad-connect) are per recommendation whether you're using physical or virtual servers.
+- Ensure that [server specifications](how-to-connect-install-prerequisites.md#hardware-requirements-for-azure-ad-connect) are per recommendation whether you're using physical or virtual servers.
 - Ensure that if you're using a virtual server that resources required are dedicated.
 - Ensure that you have the disk and disk configuration meet Best Practices for SQL Server.
 - Install and configure Microsoft Entra Connect Health for monitoring.
@@ -158,17 +158,17 @@ No, Microsoft Entra Connect doesn't support a pure IPv6 environment.
 
 ### I have a multi-forest environment and the network between the two forests is using NAT (Network Address Translation). Is using Microsoft Entra Connect between these two forests supported?
 
-No, using Microsoft Entra Connect over NAT isn't supported because it's dependent on Active Directory which does not support NAT. See [support boundaries for Active Directory over NAT](/en-us/troubleshoot/windows-server/active-directory/support-for-active-directory-over-nat).
+No, using Microsoft Entra Connect over NAT isn't supported because it's dependent on Active Directory which does not support NAT. See [support boundaries for Active Directory over NAT](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/support-for-active-directory-over-nat).
 
 ## Federation
 
 ### What do I do if I receive an email that asks me to renew my Microsoft 365 certificate?
 
-For guidance about renewing the certificate, see [renew certificates](how-to-connect-fed-o365-certs).
+For guidance about renewing the certificate, see [renew certificates](how-to-connect-fed-o365-certs.md).
 
 ### I have "Automatically update relying party" set for the Microsoft 365 relying party. Do I have to take any action when my token signing certificate automatically rolls over?
 
-Use the guidance that's outlined in the article [renew certificates](how-to-connect-fed-o365-certs).
+Use the guidance that's outlined in the article [renew certificates](how-to-connect-fed-o365-certs.md).
 
 ## Environment
 
@@ -197,7 +197,7 @@ For information, see these articles:
 - [Usernames in Microsoft 365, Azure, or Intune don't match the on-premises UPN or alternate login ID](https://mskb.pkisolutions.com/kb/2523192)
 - [Changes aren't synced by the Azure Active Directory sync tool after you change the UPN of a user account to use a different federated domain](https://mskb.pkisolutions.com/kb/2669550)
 
-You can also configure Microsoft Entra ID to allow the sync engine to update the UPN, as described in [Microsoft Entra Connect Sync service features](how-to-connect-syncservice-features).
+You can also configure Microsoft Entra ID to allow the sync engine to update the UPN, as described in [Microsoft Entra Connect Sync service features](how-to-connect-syncservice-features.md).
 
 ### Is it supported to soft-match an on-premises Microsoft Entra group or contact object with an existing Microsoft Entra group or contact object?
 
@@ -215,7 +215,7 @@ With the exception of the cmdlets that are documented on this site, other PowerS
 
 ### Can I use the "Server export/server import" option that's found in Synchronization Service Manager to move the configuration between servers?
 
-No. This option doesn't retrieve all configuration settings, and it shouldn't be used. Instead, use the wizard to create the base configuration on the second server, and use the sync rule editor to generate PowerShell scripts to move any custom rule between servers. For more information, see [Swing migration](how-to-upgrade-previous-version#swing-migration).
+No. This option doesn't retrieve all configuration settings, and it shouldn't be used. Instead, use the wizard to create the base configuration on the second server, and use the sync rule editor to generate PowerShell scripts to move any custom rule between servers. For more information, see [Swing migration](how-to-upgrade-previous-version.md#swing-migration).
 
 ### Can passwords be cached for the Azure sign-in page, and can this caching be prevented because it contains a password input element with the autocomplete = "false" attribute?
 
@@ -243,7 +243,7 @@ Depending on the size of the environment, the process can take a couple of hours
 
 Last year, we released a version of Microsoft Entra Connect that, under certain circumstances, might have disabled the autoupgrade feature on your server. We have fixed the issue in Microsoft Entra Connect version 1.1.750.0. If you have been affected by the issue, you can mitigate it by running a PowerShell script to repair it or by manually upgrading to the latest version of Microsoft Entra Connect.
 
-To run the PowerShell script, [download the script](/en-us/samples/browse/?redirectedfrom=TechNet-Gallery) and run it on your Microsoft Entra Connect server in an administrative PowerShell window. To learn how to run the script, [view this short video](https://aka.ms/repairaadcau).
+To run the PowerShell script, [download the script](https://learn.microsoft.com/en-us/samples/browse/?redirectedfrom=TechNet-Gallery) and run it on your Microsoft Entra Connect server in an administrative PowerShell window. To learn how to run the script, [view this short video](https://aka.ms/repairaadcau).
 
 To manually upgrade, you must download and run the latest version of the `AADConnect.msi` file.
 
@@ -266,15 +266,15 @@ You don’t need to know the username and password that was initially used to up
 
 To verify which version of Microsoft Entra Connect is installed on your server, go to Control Panel and look up the installed version of Microsoft Entra Connect by selecting **Programs** &gt; **Programs and Features**, as shown here:
 
-![Microsoft Entra Connect version in Control Panel](media/reference-connect-faq/faq1.png)
+![Microsoft Entra Connect version in Control Panel](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/reference-connect-faq/faq1.png)
 
 ### How do I upgrade to the latest version of Microsoft Entra Connect?
 
-To learn how to upgrade to the latest version, see [Microsoft Entra Connect: Upgrade from a previous version to the latest](how-to-upgrade-previous-version).
+To learn how to upgrade to the latest version, see [Microsoft Entra Connect: Upgrade from a previous version to the latest](how-to-upgrade-previous-version.md).
 
 ### We already upgraded to the latest version of Microsoft Entra Connect last year. Do we need to upgrade again?
 
-The Microsoft Entra Connect team makes frequent updates to the service. To benefit from bug fixes and security updates as well as new features, it's important to keep your server up to date with the latest version. If you enable autoupgrade, your software version is updated automatically. To find the version release history of Microsoft Entra Connect, see [Microsoft Entra Connect: Version release history](reference-connect-version-history).
+The Microsoft Entra Connect team makes frequent updates to the service. To benefit from bug fixes and security updates as well as new features, it's important to keep your server up to date with the latest version. If you enable autoupgrade, your software version is updated automatically. To find the version release history of Microsoft Entra Connect, see [Microsoft Entra Connect: Version release history](reference-connect-version-history.md).
 
 ### How long does it take to perform the upgrade, and what is the impact on my users?
 
@@ -298,7 +298,7 @@ You won't be notified of the result of the upgrade. The feature is being evaluat
 
 ### Do you publish a timeline for when you plan to push out autoupgrades?
 
-autoupgrade is the first step in the release process of a newer version. Whenever there's a new release, upgrades are pushed automatically. Newer versions of Microsoft Entra Connect are pre-announced in the [Microsoft Entra Roadmap](../../../fundamentals/whats-new).
+autoupgrade is the first step in the release process of a newer version. Whenever there's a new release, upgrades are pushed automatically. Newer versions of Microsoft Entra Connect are pre-announced in the [Microsoft Entra Roadmap](../../../fundamentals/whats-new.md).
 
 ### Does autoupgrade also upgrades Microsoft Entra Connect Health?
 
@@ -310,11 +310,11 @@ Yes, you can autoupgrade a Microsoft Entra Connect server that is in staging mod
 
 ### If autoupgrade fails and my Microsoft Entra Connect server doesn't start, what should I do?
 
-In rare cases, the Microsoft Entra Connect service doesn't start after you perform the upgrade. In these cases, rebooting the server usually fixes the issue. If the Microsoft Entra Connect service still doesn't start, open a support ticket. For more information, see [Create a service request to contact Microsoft 365 support](/en-us/archive/blogs/praveenkumar/how-to-create-service-requests-to-contact-office-365-support).
+In rare cases, the Microsoft Entra Connect service doesn't start after you perform the upgrade. In these cases, rebooting the server usually fixes the issue. If the Microsoft Entra Connect service still doesn't start, open a support ticket. For more information, see [Create a service request to contact Microsoft 365 support](https://learn.microsoft.com/en-us/archive/blogs/praveenkumar/how-to-create-service-requests-to-contact-office-365-support).
 
 ### I’m not sure what the risks are when I upgrade to a newer version of Microsoft Entra Connect. Can you call me to help me with the upgrade?
 
-If you need help with upgrading to a newer version of Microsoft Entra Connect, open a support ticket at [Create a service request to contact Microsoft 365 support](/en-us/archive/blogs/praveenkumar/how-to-create-service-requests-to-contact-office-365-support).
+If you need help with upgrading to a newer version of Microsoft Entra Connect, open a support ticket at [Create a service request to contact Microsoft 365 support](https://learn.microsoft.com/en-us/archive/blogs/praveenkumar/how-to-create-service-requests-to-contact-office-365-support).
 
 ### Operational best practice
 
@@ -322,9 +322,9 @@ Below are some best practices you should implement when syncing between Windows 
 
 **Apply Multi-Factor Authentication for all synced accounts** Microsoft Entra multifactor authentication helps safeguard access to data and applications while maintaining simplicity for users. It provides additional security by requiring a second form of authentication and delivers strong authentication via a range of easy to use authentication methods. Users may or may not be challenged for MFA based on configuration decisions that an administrator makes. You can read more about MFA here: https://www.microsoft.com/security/business/identity/mfa?rtc=1
 
-**Follow the Microsoft Entra Connect server security guidelines** The Microsoft Entra Connect server contains critical identity data and should be treated as a Tier 0 component as documented in the [Active Directory administrative tier model](/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access-reference-material). Please also refer to our [guidelines for securing your Microsoft Entra Connect server](how-to-connect-install-prerequisites#azure-ad-connect-server).
+**Follow the Microsoft Entra Connect server security guidelines** The Microsoft Entra Connect server contains critical identity data and should be treated as a Tier 0 component as documented in the [Active Directory administrative tier model](https://learn.microsoft.com/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access-reference-material). Please also refer to our [guidelines for securing your Microsoft Entra Connect server](how-to-connect-install-prerequisites.md#azure-ad-connect-server).
 
-**Enable PHS for leaked credentials detection** Password Hash Sync also enables [leaked credential detection](../../../id-protection/concept-identity-protection-risks) for your hybrid accounts. Microsoft works alongside dark web researchers and law enforcement agencies to find publicly available username/password pairs. If any of these pairs match those of your users, the associated account is moved to high risk.
+**Enable PHS for leaked credentials detection** Password Hash Sync also enables [leaked credential detection](../../../id-protection/concept-identity-protection-risks.md) for your hybrid accounts. Microsoft works alongside dark web researchers and law enforcement agencies to find publicly available username/password pairs. If any of these pairs match those of your users, the associated account is moved to high risk.
 
 ## Troubleshooting
 
@@ -334,12 +334,12 @@ Below are some best practices you should implement when syncing between Windows 
 
 - Search the KB for technical solutions to common break-fix issues about support for Microsoft Entra Connect.
 
-[Microsoft Q&A question page for Microsoft Entra ID](/en-us/answers/topics/azure-active-directory.html)
+[Microsoft Q&A question page for Microsoft Entra ID](https://learn.microsoft.com/en-us/answers/topics/azure-active-directory.html)
 
-- Search for technical questions and answers or ask your own questions by going to [the Microsoft Entra community](/en-us/answers/topics/azure-active-directory.html).
+- Search for technical questions and answers or ask your own questions by going to [the Microsoft Entra community](https://learn.microsoft.com/en-us/answers/topics/azure-active-directory.html).
 
-[Get support for Microsoft Entra ID](../../../fundamentals/how-to-get-support)
+[Get support for Microsoft Entra ID](../../../fundamentals/how-to-get-support.md)
 
 ### Why am I seeing Events 6311 and 6401 occur after Sync Step Errors?
 
-The events 6311 - **The server encountered an unexpected error while performing a callback** and 6401 - **The management agent controller encountered an unexpected error** - are always logged after a synchronization step error. To resolve these errors, you need to clean up the synchronization step errors. For more information, see [Troubleshooting errors during synchronization](tshoot-connect-sync-errors) and [Troubleshoot object synchronization with Microsoft Entra Connect Sync](tshoot-connect-objectsync)
+The events 6311 - **The server encountered an unexpected error while performing a callback** and 6401 - **The management agent controller encountered an unexpected error** - are always logged after a synchronization step error. To resolve these errors, you need to clean up the synchronization step errors. For more information, see [Troubleshooting errors during synchronization](tshoot-connect-sync-errors.md) and [Troubleshoot object synchronization with Microsoft Entra Connect Sync](tshoot-connect-objectsync.md)

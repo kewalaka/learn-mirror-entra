@@ -40,7 +40,7 @@ Microsoft Entra access reviews support up to three review stages, in which multi
 
 Multi-stage access reviews allow you and your organization to enable complex workflows to meet recertification and audit requirements calling for multiple reviewers to attest to access for users in a particular sequence. It also helps you design more efficient reviews for your resource owners and auditors by reducing the number of decisions each reviewer is accountable for. This approach allows for combining otherwise disjoint, separate reviews for the same resource, to be combined in one access review.
 
-[![Screenshot of admin experience to configure multi-stage access reviews.](media/using-multi-stage-reviews/new-access-reviews.png)](media/using-multi-stage-reviews/new-access-reviews.png#lightbox)
+[![Screenshot of admin experience to configure multi-stage access reviews.](https://learn.microsoft.com/en-us/entra/id-governance/media/using-multi-stage-reviews/new-access-reviews.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/using-multi-stage-reviews/new-access-reviews.png#lightbox)
 
 Here are some scenarios you might want to consider:
 
@@ -99,7 +99,7 @@ An example would be a review of a group that grants an IT exception, that an adm
 | Reviewees going to the next stage | Select **Approved reviewees** |
 | If reviewers don’t respond | Remove Access |
 
-[![Screenshot of multi-stage access reviews.](media/using-multi-stage-reviews/multi-stage-reviews.png)](media/using-multi-stage-reviews/multi-stage-reviews.png#lightbox)
+[![Screenshot of multi-stage access reviews.](https://learn.microsoft.com/en-us/entra/id-governance/media/using-multi-stage-reviews/multi-stage-reviews.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/using-multi-stage-reviews/multi-stage-reviews.png#lightbox)
 
 ## Guest user reviews
 
@@ -135,7 +135,7 @@ The **Action to apply on denied guest users** setting is only visible in the rev
 
 Review administrators define the duration of every review stage and therefore, how much time reviewers in their stage have to record their decisions. Each stage can be configured to have its own duration, to cater for availability and expectation of reviewers.
 
-[![Screenshot of using multi-stage access reviews.](media/using-multi-stage-reviews/using-multi-stage-reviews.png)](media/using-multi-stage-reviews/using-multi-stage-reviews.png#lightbox)
+[![Screenshot of using multi-stage access reviews.](https://learn.microsoft.com/en-us/entra/id-governance/media/using-multi-stage-reviews/using-multi-stage-reviews.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/using-multi-stage-reviews/using-multi-stage-reviews.png#lightbox)
 
 Each review stage stays open for reviewers to add decisions for the length of the duration. Review administrators can stop a running stage and automatically progress the overall review to the next review stage on the reviewer overview page, by selecting **Stop current stage**.
 

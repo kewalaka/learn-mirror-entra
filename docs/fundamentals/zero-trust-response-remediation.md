@@ -46,7 +46,7 @@ Set up risk-based Conditional Access policies for workload identities based on r
 
 **Remediation action** Create a risk-based Conditional Access policy for workload identities.
 
-- [Create a risk-based Conditional Access policy](/en-us/entra/identity/conditional-access/workload-identity#create-a-risk-based-conditional-access-policy)
+- [Create a risk-based Conditional Access policy](../identity/conditional-access/workload-identity.md#create-a-risk-based-conditional-access-policy)
 
 ### Restrict high risk sign-ins
 
@@ -54,7 +54,7 @@ When high-risk sign-ins are not properly restricted through Conditional Access p
 
 **Remediation action**
 
-- [Deploy a Conditional Access policy to require MFA for elevated sign-in risk](/en-us/entra/identity/conditional-access/policy-risk-based-sign-in)
+- [Deploy a Conditional Access policy to require MFA for elevated sign-in risk](../identity/conditional-access/policy-risk-based-sign-in.md)
 
 ### Restrict access to high risk users
 
@@ -66,5 +66,5 @@ Organizations using passwordless credentials already mitigate most risk events t
 
 **Remediation action**
 
-- [Deploy a Conditional Access policy to require a secure password change for elevated user risk](/en-us/entra/identity/conditional-access/policy-risk-based-user).
-- Use Microsoft Entra ID Protection to [investigate risk further](/en-us/entra/id-protection/howto-identity-protection-investigate-risk).
+- [Deploy a Conditional Access policy to require a secure password change for elevated user risk](../identity/conditional-access/policy-risk-based-user.md).
+- Use Microsoft Entra ID Protection to [investigate risk further](../id-protection/howto-identity-protection-investigate-risk.md).

@@ -38,7 +38,7 @@ The objective of this article is to demonstrate the steps to be performed in Bon
 
 Note
 
-This article describes a connector built on top of the Microsoft Entra user Provisioning Service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+This article describes a connector built on top of the Microsoft Entra user Provisioning Service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 ## Prerequisites
 
@@ -46,9 +46,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A [Bonusly tenant](https://bonus.ly/pricing)
 - A user account in Bonusly with Admin permissions
@@ -63,11 +63,11 @@ Before configuring Bonusly for automatic user provisioning with Microsoft Entra 
 
 **To add Bonusly from the Microsoft Entra application gallery, perform the following steps:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the search box, type **Bonusly**, select **Bonusly** from result panel then select **Add** button to add the application.
 
-    ![Bonusly in the results list](common/search-new-app.png)
+    ![Bonusly in the results list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 
 ## Assigning users to Bonusly
 
@@ -75,7 +75,7 @@ Microsoft Entra ID uses a concept called "assignments" to determine which users 
 
 Before configuring and enabling automatic user provisioning, you should decide which users and/or groups in Microsoft Entra ID need access to Bonusly. Once decided, you can assign these users and/or groups to Bonusly by following the instructions here:
 
-- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal)
+- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal.md)
 
 ### Important tips for assigning users to Bonusly
 
@@ -88,50 +88,50 @@ This section guides you through the steps to configure the Microsoft Entra provi
 
 Tip
 
-You may also choose to enable SAML-based single sign-on for Bonusly, following the instructions provided in the [Bonusly single sign-on article](bonus-tutorial). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other.
+You may also choose to enable SAML-based single sign-on for Bonusly, following the instructions provided in the [Bonusly single sign-on article](bonus-tutorial.md). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other.
 
 ### To configure automatic user provisioning for Bonusly in Microsoft Entra ID:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Bonusly**.
 
-    ![Enterprise applications blade](common/enterprise-applications.png)
+    ![Enterprise applications blade](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select **Bonusly**.
 
-    ![The Bonusly link in the Applications list](common/all-applications.png)
+    ![The Bonusly link in the Applications list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Provisioning** tab.
 
-    ![Screenshot of the Bonusly - Provisioning tab. Under Manage, Provisioning is highlighted.](media/bonusly-provisioning-tutorial/provisioningtab.png)
+    ![Screenshot of the Bonusly - Provisioning tab. Under Manage, Provisioning is highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/bonusly-provisioning-tutorial/provisioningtab.png)
 5. Set **+ New configuration**.
 
-    ![Screenshot of Provisioning tab automatic.](common/application-provisioning.png)
+    ![Screenshot of Provisioning tab automatic.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 6. Under the **Admin Credentials** section, input the **Secret Token** of your Bonusly account as described in Step 6.
 
-    ![Screenshot of the Admin credentials section. The Secret token box is empty, but the box is highlighted.](media/bonusly-provisioning-tutorial/secrettoken.png)
+    ![Screenshot of the Admin credentials section. The Secret token box is empty, but the box is highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/bonusly-provisioning-tutorial/secrettoken.png)
 7. The **Secret Token** for your Bonusly account is located in **Admin &gt; Company &gt; Integrations**. In the **If you want to code** section, select **API &gt; Create New API Access Token** to create a new Secret Token.
 
-    ![Screenshot of the Bonusly menu. Under Admin, Company is highlighted. Under Company, Integrations is highlighted.](media/bonusly-provisioning-tutorial/bonuslyintegrations.png)
+    ![Screenshot of the Bonusly menu. Under Admin, Company is highlighted. Under Company, Integrations is highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/bonusly-provisioning-tutorial/bonuslyintegrations.png)
 
-    ![Screenshot of the If you want to code section of the Bonusly site, with A P I highlighted.](media/bonusly-provisioning-tutorial/bonsulyrestapi.png)
+    ![Screenshot of the If you want to code section of the Bonusly site, with A P I highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/bonusly-provisioning-tutorial/bonsulyrestapi.png)
 
-    ![Screenshot of the Bonusly site. The Services tab is open. Under Your A P I access tokens, Create new A P I access token is highlighted.](media/bonusly-provisioning-tutorial/createtoken.png)
+    ![Screenshot of the Bonusly site. The Services tab is open. Under Your A P I access tokens, Create new A P I access token is highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/bonusly-provisioning-tutorial/createtoken.png)
 8. On the following screen, type a name for the access token in the provided text box, then press **Create Api Key**. The new access token appears for a few seconds in a pop-up.
 
-    ![Screenshot of the New access token page of the Bonusly site. An unlabeled box contains My Token, and the Create A P I key button is highlighted.](media/bonusly-provisioning-tutorial/token01.png)
+    ![Screenshot of the New access token page of the Bonusly site. An unlabeled box contains My Token, and the Create A P I key button is highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/bonusly-provisioning-tutorial/token01.png)
 
-    ![Screenshot of the Bonusly site. A notification is visible that displays New access token created, followed by an indecipherable token.](media/bonusly-provisioning-tutorial/token02.png)
+    ![Screenshot of the Bonusly site. A notification is visible that displays New access token created, followed by an indecipherable token.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/bonusly-provisioning-tutorial/token02.png)
 9. Upon populating the fields shown in Step 5, select **Test Connection** to ensure Microsoft Entra ID can connect to Bonusly. If the connection fails, ensure your Bonusly account has Admin permissions and try again.
 
-    ![Screenshot of the Admin Credentials section. The Text connection button is highlighted.](media/bonusly-provisioning-tutorial/testconnection.png)
+    ![Screenshot of the Admin Credentials section. The Text connection button is highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/bonusly-provisioning-tutorial/testconnection.png)
 10. Select **Create** to create your configuration.
 11. Select **Properties** in the **Overview** page.
 12. Select the pencil to edit the properties. Enable notification emails and provide an email to receive quarantine emails. Enable accidental deletions prevention. Select **Apply** to save the changes.
 
-    ![Screenshot of Provisioning properties.](common/provisioning-properties.png)
+    ![Screenshot of Provisioning properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 13. Select **Attribute Mapping** in the left panel and select **users**.
 14. Review the user attributes that are synchronized from Microsoft Entra ID to Bonusly in the **Attribute Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Bonusly for update operations. Select the **Save** button to commit any changes.
 
-    ![Screenshot of the Attribute Mappings page. A table lists Microsoft Entra attributes, corresponding Bonusly attributes, and the matching status.](media/bonusly-provisioning-tutorial/userattributemapping.png)
-15. To configure scoping filters, refer to the following instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-16. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+    ![Screenshot of the Attribute Mappings page. A table lists Microsoft Entra attributes, corresponding Bonusly attributes, and the matching status.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/bonusly-provisioning-tutorial/userattributemapping.png)
+15. To configure scoping filters, refer to the following instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+16. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 17. When you're ready to provision, select **Start Provisioning** from the **Overview** page.

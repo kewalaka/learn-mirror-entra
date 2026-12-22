@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra ID Governance operations reference guide - Microsoft Entra
 
-This section of the [Microsoft Entra operations reference guide](ops-guide-intro) describes the checks and actions you should take to assess and attest the access granted nonprivileged and privileged identities, audit, and control changes to the environment.
+This section of the [Microsoft Entra operations reference guide](ops-guide-intro.md) describes the checks and actions you should take to assess and attest the access granted nonprivileged and privileged identities, audit, and control changes to the environment.
 
 Note
 
@@ -64,7 +64,7 @@ As you review your list, you might find you need to either assign an owner for t
 
 #### Owner recommended reading
 
-- [Assigning administrator roles in Microsoft Entra ID](../identity/role-based-access-control/permissions-reference)
+- [Assigning administrator roles in Microsoft Entra ID](../identity/role-based-access-control/permissions-reference.md)
 
 ### Configuration changes testing
 
@@ -72,7 +72,7 @@ There are changes that require special considerations when testing, from simple 
 
 | Scenario | Recommendation |
 | --- | --- |
-| Change the authentication type from federated to PHS/PTA or vice-versa | Use [staged rollout](../identity/hybrid/connect/how-to-connect-staged-rollout) to test the effect of changing the authentication type. |
+| Change the authentication type from federated to PHS/PTA or vice-versa | Use [staged rollout](../identity/hybrid/connect/how-to-connect-staged-rollout.md) to test the effect of changing the authentication type. |
 | Rolling out a new Conditional Access policy | Create a new Conditional Access policy and assign to test users. |
 | Onboard a test environment of an application | Add the application to a production environment, hide it from the MyApps panel, and assign it to test users during the quality assurance (QA) phase. |
 | Change of sync rules | Perform the changes in a test Microsoft Entra Connect with the same configuration that is currently in production, also known as staging mode, and analyze Export Results. If satisfied, swap to production when ready. |
@@ -80,7 +80,7 @@ There are changes that require special considerations when testing, from simple 
 | Rolling out a new feature | If the feature supports rollout to a target set of users, identify pilot users and build out. For example, self-service password reset and multifactor authentication can target specific users or groups. |
 | Move to an application from an on-premises Identity provider (IdP), for example, Active Directory, to Microsoft Entra ID | If the application supports multiple IdP configurations, for example, Salesforce, configure both and test Microsoft Entra ID during a change window (in case the application introduces a page). If the application doesn't support multiple IdPs, schedule the testing during a change control window and program downtime. |
 | Update rules for dynamic membership groups | Create a parallel dynamic group with the new rule. Compare against the calculated outcome, for example, run PowerShell with the same condition.If test pass, swap the places where the old group was used (if feasible). |
-| Migrate product licenses | Refer to [Assign or unassign licenses to a group in the Microsoft 365 admin center](/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&amp;preserve-view=true). |
+| Migrate product licenses | Refer to [Assign or unassign licenses to a group in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&preserve-view=true). |
 | Change AD FS rules such as Authorization, Issuance, MFA | Use group claim to target subset of users. |
 | Change AD FS authentication experience or similar farm-wide changes | Create a parallel farm with same host name, implement config changes, test from clients using HOSTS file, NLB routing rules, or similar routing. If the target platform doesn't support HOSTS files (for example mobile devices), control change. |
 
@@ -88,9 +88,9 @@ There are changes that require special considerations when testing, from simple 
 
 ### Access reviews to applications
 
-Over time, users might accumulate access to resources as they move throughout different teams and positions. It's important that resource owners review the access to applications regularly. This review process can involve removing privileges that are no longer needed throughout the lifecycle of users. Microsoft Entra [access reviews](../id-governance/access-reviews-overview) enable organizations to efficiently manage group memberships, access to enterprise applications, and role assignments. Resource owners should review users' access regularly to make sure only the right people continue to have access. Ideally, you should consider using Microsoft Entra access reviews for this task.
+Over time, users might accumulate access to resources as they move throughout different teams and positions. It's important that resource owners review the access to applications regularly. This review process can involve removing privileges that are no longer needed throughout the lifecycle of users. Microsoft Entra [access reviews](../id-governance/access-reviews-overview.md) enable organizations to efficiently manage group memberships, access to enterprise applications, and role assignments. Resource owners should review users' access regularly to make sure only the right people continue to have access. Ideally, you should consider using Microsoft Entra access reviews for this task.
 
-![Access reviews start page](media/ops-guide-auth/ops-img15.png)
+![Access reviews start page](https://learn.microsoft.com/en-us/entra/architecture/media/ops-guide-auth/ops-img15.png)
 
 Note
 
@@ -98,7 +98,7 @@ Each user who interacts with access reviews must have a paid Microsoft Entra ID 
 
 ### Access reviews to external identities
 
-It's crucial to keep access to external identities constrained only to resources that are needed, during the time that is needed. Establish a regular automated access review process for all external identities and application access using Microsoft Entra [access reviews](../id-governance/access-reviews-overview). If a process already exists on-premises, consider using Microsoft Entra access reviews. Once an application is retired or no longer used, remove all the external identities that had access to the application.
+It's crucial to keep access to external identities constrained only to resources that are needed, during the time that is needed. Establish a regular automated access review process for all external identities and application access using Microsoft Entra [access reviews](../id-governance/access-reviews-overview.md). If a process already exists on-premises, consider using Microsoft Entra access reviews. Once an application is retired or no longer used, remove all the external identities that had access to the application.
 
 Note
 
@@ -110,17 +110,17 @@ Each user who interacts with access reviews must have a paid Microsoft Entra ID 
 
 Hackers often target admin accounts and other elements of privileged access to rapidly gain access to sensitive data and systems. Since users with privileged roles tend to accumulate over time, it's important to review and manage admin access regularly and provide just-in-time privileged access to Microsoft Entra ID and Azure resources.
 
-If no process exists in your organization to manage privileged accounts or you currently have admins who use their regular user accounts to manage services and resources, you should immediately begin using separate accounts. For example, one for regular day-to-day activities, and the other for privileged access and configured with MFA. Better yet, if your organization has a Microsoft Entra ID P2 subscription, then you should immediately deploy [Microsoft Entra Privileged Identity Management (PIM)](../id-governance/privileged-identity-management/pim-configure#license-requirements). In the same token, you should also review those privileged accounts and [assign less privileged roles](../identity/role-based-access-control/security-planning) if applicable.
+If no process exists in your organization to manage privileged accounts or you currently have admins who use their regular user accounts to manage services and resources, you should immediately begin using separate accounts. For example, one for regular day-to-day activities, and the other for privileged access and configured with MFA. Better yet, if your organization has a Microsoft Entra ID P2 subscription, then you should immediately deploy [Microsoft Entra Privileged Identity Management (PIM)](../id-governance/privileged-identity-management/pim-configure.md#license-requirements). In the same token, you should also review those privileged accounts and [assign less privileged roles](../identity/role-based-access-control/security-planning.md) if applicable.
 
-Another aspect of privileged account management that should be implemented is in defining [access reviews](../id-governance/access-reviews-overview) for those accounts, either manually or [automated through PIM](../id-governance/privileged-identity-management/pim-perform-roles-and-resource-roles-review).
+Another aspect of privileged account management that should be implemented is in defining [access reviews](../id-governance/access-reviews-overview.md) for those accounts, either manually or [automated through PIM](../id-governance/privileged-identity-management/pim-perform-roles-and-resource-roles-review.md).
 
 #### Privileged account management recommended reading
 
-- [Roles in Microsoft Entra Privileged Identity Management](../id-governance/privileged-identity-management/pim-roles)
+- [Roles in Microsoft Entra Privileged Identity Management](../id-governance/privileged-identity-management/pim-roles.md)
 
 ### Emergency access accounts
 
-Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out. These accounts should be created following the [emergency access account recommendations](/en-us/entra/identity/role-based-access-control/security-emergency-access).
+Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out. These accounts should be created following the [emergency access account recommendations](../identity/role-based-access-control/security-emergency-access.md).
 
 ### Privileged access to Azure EA portal
 
@@ -130,11 +130,11 @@ To be clear, if the EA portal authorization level is currently set to "mixed mod
 
 #### Privileged access recommended reading
 
-- [Administrator role permissions in Microsoft Entra ID](../identity/role-based-access-control/permissions-reference)
+- [Administrator role permissions in Microsoft Entra ID](../identity/role-based-access-control/permissions-reference.md)
 
 ## Entitlement management
 
-[Entitlement management (EM)](../id-governance/entitlement-management-overview) allows app owners to bundle resources and assign them to specific personas in the organization (both internal and external). EM allows self-service signup and delegation to business owners while keeping governance policies to grant access, set access durations, and allow approval workflows.
+[Entitlement management (EM)](../id-governance/entitlement-management-overview.md) allows app owners to bundle resources and assign them to specific personas in the organization (both internal and external). EM allows self-service signup and delegation to business owners while keeping governance policies to grant access, set access durations, and allow approval workflows.
 
 Note
 

@@ -47,7 +47,7 @@ The pattern connects pre-hire identity verification with new-hire credential reg
 
 For this pattern, use an identity verification (IDV) partner offer with **Security Store-based integration**. The [IDV partner gallery](https://aka.ms/verifiedidisv) lists Security Store integration partners separately from Verified ID API-based integration partners. Review the relevant integration type when selecting a provider.
 
-For configuration and the complete user journey, see [Onboard users with identity verification (Preview)](../id-governance/how-to-onboard-users-with-identity-verification). That guide covers:
+For configuration and the complete user journey, see [Onboard users with identity verification (Preview)](../id-governance/how-to-onboard-users-with-identity-verification.md). That guide covers:
 
 - Pre-hire and new-hire workflow configuration.
 - Inline passkey registration and the alternative that uses a Temporary Access Pass (TAP) with Conditional Access-protected registration.
@@ -63,7 +63,7 @@ For this pattern, select a provider that supports **Verified ID API-based integr
 
 The following employee-onboarding example assumes a human resources (HR) system with API support for querying records and matching user profiles. The new hire's account is already provisioned in Microsoft Entra ID, and the organization uses TAP as part of its passwordless onboarding.
 
-A backend job sends the new hire a link to their onboarding process. [Lifecycle Workflows](../id-governance/what-are-lifecycle-workflows) can trigger this invitation, but the custom portal still implements the API-based flow described here.
+A backend job sends the new hire a link to their onboarding process. [Lifecycle Workflows](../id-governance/what-are-lifecycle-workflows.md) can trigger this invitation, but the custom portal still implements the API-based flow described here.
 
 | Stage | Custom-portal behavior |
 | --- | --- |
@@ -71,7 +71,7 @@ A backend job sends the new hire a link to their onboarding process. [Lifecycle 
 | **Identity verification and issuance** | The portal redirects the new hire to the IDV partner to complete verification and receive a Verified ID in their wallet. |
 | **Credential presentation** | The new hire returns to the onboarding portal and presents the Verified ID. The portal uses the Verified ID service to request presentation and receive the credential claims. |
 | **Account matching** | The application validates the claims against the HR record and locates the new hire's Microsoft Entra account. |
-| **TAP generation** | The application uses Microsoft Graph to [generate a TAP](/en-us/graph/api/resources/temporaryaccesspassauthenticationmethod?view=graph-rest-1.0&amp;preserve-view=true), then presents it to the new hire to continue onboarding. |
+| **TAP generation** | The application uses Microsoft Graph to [generate a TAP](https://learn.microsoft.com/en-us/graph/api/resources/temporaryaccesspassauthenticationmethod?view=graph-rest-1.0&preserve-view=true), then presents it to the new hire to continue onboarding. |
 
 The sequence diagram shows this custom-portal example, not the built-in Lifecycle Workflows templates.
 

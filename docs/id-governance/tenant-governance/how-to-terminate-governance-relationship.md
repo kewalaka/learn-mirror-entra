@@ -99,4 +99,4 @@ After termination, users from the governing tenant can no longer sign in to the 
 
 Other active relationships or independently granted permissions can still provide access. Terminating one link in a multi-tier arrangement doesn't terminate the other links.
 
-Time-bound relationships can also end automatically through [expiration](how-to-manage-relationship-expiration). Automatic expiration doesn't require the manual confirmation workflow described in this article.
+Time-bound relationships can also end automatically through [expiration](how-to-manage-relationship-expiration.md). Automatic expiration doesn't require the manual confirmation workflow described in this article.

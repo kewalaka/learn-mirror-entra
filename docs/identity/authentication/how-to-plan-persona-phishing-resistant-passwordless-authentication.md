@@ -46,20 +46,20 @@ Admins and highly regulated users represent the most security-sensitive personas
 
 IT pros and DevOps workers are especially reliant on remote access and multiple user accounts, which is why they're considered different from information workers. Many of the challenges posed by phishing-resistant passwordless for IT pros are caused by their increased need for remote access to systems and ability to run automations.
 
-![Diagram that shows examples of requirements for IT pro workers.](media/how-to-deploy-phishing-resistant-passwordless-authentication/it-pro-examples.png)
+![Diagram that shows examples of requirements for IT pro workers.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/it-pro-examples.png)
 
 Understand the supported options for phishing-resistant with RDP especially for this persona.
 
 Make sure to understand where users are using scripts that run in the user context and are therefore not using MFA today. Instruct your IT pros on the proper way to run automations using service principals and managed identities. You should also consider processes to allow IT pros and other professionals to request new service principals and get the proper permissions assigned to them.
 
-- [What are managed identities for Azure resources?](../managed-identities-azure-resources/overview)
-- [Securing service principals in Microsoft Entra ID](../../architecture/service-accounts-principal)
+- [What are managed identities for Azure resources?](../managed-identities-azure-resources/overview.md)
+- [Securing service principals in Microsoft Entra ID](../../architecture/service-accounts-principal.md)
 
 #### IT pros/DevOps worker deployment flow
 
 Phases 1-3 of the deployment flow for IT pro/DevOps workers should typically follow the standard deployment flow as previously pictured for the user’s primary account. IT pros/DevOps workers often have secondary accounts that require different considerations. Adjust the methods used at each step as needed in your environment for the primary accounts:
 
-![Diagram that shows deployment flow for IT pros/DevOps workers.](media/how-to-deploy-phishing-resistant-passwordless-authentication/it-pro-deployment.png)
+![Diagram that shows deployment flow for IT pros/DevOps workers.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/it-pro-deployment.png)
 
 1. Phase 1: Onboarding
     1. Microsoft Entra Verified ID service used to acquire a Temporary Access Pass
@@ -72,7 +72,7 @@ Phases 1-3 of the deployment flow for IT pro/DevOps workers should typically fol
 
 If your IT pro/DevOps workers have secondary accounts, you may need to handle those accounts differently. For example, for secondary accounts you may choose to use alternative portable credentials and forego local credentials on your computing devices entirely:
 
-![Diagram that shows an alternative deployment flow for IT pros/DevOps workers.](media/how-to-deploy-phishing-resistant-passwordless-authentication/it-pro-secondary.png)
+![Diagram that shows an alternative deployment flow for IT pros/DevOps workers.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/it-pro-secondary.png)
 
 1. Phase 1: Onboarding
     1. Microsoft Entra Verified ID service used to acquire a Temporary Access Pass (preferred)
@@ -87,7 +87,7 @@ If your IT pro/DevOps workers have secondary accounts, you may need to handle th
 
 Highly regulated workers pose more challenges than the average information worker because they may work on locked down devices, work in locked down environments, or have special regulatory requirements they must satisfy.
 
-![Diagram that shows examples of requirements for highly regulated workers.](media/how-to-deploy-phishing-resistant-passwordless-authentication/regulated-worker-examples.png)
+![Diagram that shows examples of requirements for highly regulated workers.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/regulated-worker-examples.png)
 
 Highly regulated workers often use smart cards due to regulated environments already having heavy adoption of PKI and smart card infrastructure. However, consider when smart cards are desirable and required and when they can be balanced with more user-friendly options, such as Windows Hello for Business.
 
@@ -99,7 +99,7 @@ If you don't plan to use certificates, smart cards, and PKI, then the highly reg
 
 If you plan to use certificates, smart cards, and PKI, then the deployment flow for highly regulated workers typically differs from the information worker setup flow in key places. There's an increased need to identify if local authentication methods are viable for some users. Similarly, you need to identify if there are some users who need portable-only credentials, such as smart cards, that can work without internet connections. Depending on your needs, you may adjust the deployment flow further, and tailor it to the various user personas identified in your environment. Adjust the methods used at each step as needed in your environment:
 
-![Diagram that shows deployment flow for highly regulated workers.](media/how-to-deploy-phishing-resistant-passwordless-authentication/regulated-worker-deployment.png)
+![Diagram that shows deployment flow for highly regulated workers.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/regulated-worker-deployment.png)
 
 1. Phase 1: Onboarding
     1. Microsoft Entra Verified ID service used to acquire a Temporary Access Pass (preferred)
@@ -125,13 +125,13 @@ Deployment for non admins users requires proper communication and support. This 
 
 Information workers typically have the simplest requirements and are the easiest to begin your phishing-resistant passwordless deployment with. However, there are still some issues that frequently arise when deploying for these users. Common examples include:
 
-![Diagram that shows examples of requirements for information workers.](media/how-to-deploy-phishing-resistant-passwordless-authentication/information-worker-examples.png)
+![Diagram that shows examples of requirements for information workers.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/information-worker-examples.png)
 
 #### Information worker deployment flow
 
 Steps 1-3 of the deployment flow for information workers should typically follow the standard deployment flow, as shown in the following image. Adjust the methods used at each step as needed in your environment:
 
-![Diagram that shows deployment flow for information workers.](media/how-to-deploy-phishing-resistant-passwordless-authentication/information-worker-deployment.png)
+![Diagram that shows deployment flow for information workers.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/information-worker-deployment.png)
 
 1. Onboarding
     1. Microsoft Entra Verified ID service used to acquire a Temporary Access Pass
@@ -148,13 +148,13 @@ Steps 1-3 of the deployment flow for information workers should typically follow
 
 Frontline workers often have more complicated requirements due to increased needs for the portability of their credentials and limitations on which devices they can carry in retail or manufacturing settings. Synced passkey is a great option for frontline workers. In scenarios where synced passkeys can't be used, security keys and smart cards are other phishing-resistant options.
 
-![Diagram that shows examples of requirements for frontline workers.](media/how-to-deploy-phishing-resistant-passwordless-authentication/frontline-worker-examples.png)
+![Diagram that shows examples of requirements for frontline workers.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/frontline-worker-examples.png)
 
 #### Frontline worker deployment flow
 
 Steps 1-3 of the deployment flow for frontline workers should typically follow a modified flow that emphasizes portable credentials. Many frontline workers may not have a permanent computing device, and they never need a local credential on a Windows or Mac workstation. Instead, they largely rely on portable credentials that they can take with them from device to device. Adjust the methods used at each step as needed in your environment:
 
-![Diagram that shows deployment flow for frontline workers.](media/how-to-deploy-phishing-resistant-passwordless-authentication/frontline-worker-deployment.png)
+![Diagram that shows deployment flow for frontline workers.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/frontline-worker-deployment.png)
 
 1. Phase 1: Onboarding
     1. FIDO2 security key on-behalf-of registration (preferred)
@@ -171,4 +171,4 @@ Steps 1-3 of the deployment flow for frontline workers should typically follow a
 
 ## General considerations
 
-When dealing with concerns about biometrics, make sure that you understand how technologies like Windows Hello for Business handle biometrics. The biometric data is stored only locally on the device and can't be converted back into raw biometric data even if stolen. For more information, see [Windows Hello for Business Biometric data storage](/en-us/windows/security/identity-protection/hello-for-business/how-it-works#biometric-data-storage).
+When dealing with concerns about biometrics, make sure that you understand how technologies like Windows Hello for Business handle biometrics. The biometric data is stored only locally on the device and can't be converted back into raw biometric data even if stolen. For more information, see [Windows Hello for Business Biometric data storage](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/how-it-works#biometric-data-storage).

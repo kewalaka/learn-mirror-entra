@@ -62,7 +62,7 @@ Source IP restoration is enabled by default for new tenants. If you enabled Glob
 2. Browse to **Global Secure Access** &gt; **Settings** &gt; **Session management** &gt; **Adaptive Access**.
 3. Select the toggle to **Enable Conditional Access Signaling for Microsoft Entra ID**.
 
-    [![Screenshot that shows the Enable Conditional Access Signaling for Microsoft Entra ID toggle enabled.](media/tutorial-microsoft-traffic/conditional-access-signaling.png)](media/tutorial-microsoft-traffic/conditional-access-signaling.png#lightbox)
+    [![Screenshot that shows the Enable Conditional Access Signaling for Microsoft Entra ID toggle enabled.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/conditional-access-signaling.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/conditional-access-signaling.png#lightbox)
 
 By enabling this setting, Microsoft Entra ID and Microsoft Graph receive the public egress source IP address of the user.
 
@@ -85,7 +85,7 @@ If your organization has active Conditional Access policies based on IP location
 5. Select the sign-in event that you generated in the previous step.
 6. Verify that the sign-in log includes the user's actual public egress IP address.
 
-    [![Screenshot of sign-in activity details that show the user IP address and Through Global Secure Access set to Yes.](media/tutorial-microsoft-traffic/source-ip-restoration.png)](media/tutorial-microsoft-traffic/source-ip-restoration.png#lightbox)
+    [![Screenshot of sign-in activity details that show the user IP address and Through Global Secure Access set to Yes.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/source-ip-restoration.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-microsoft-traffic/source-ip-restoration.png#lightbox)
 
 Sign-in log data might take some time to appear. This delay is normal because the data undergoes processing before it appears.
 

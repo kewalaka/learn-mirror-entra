@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 In this article, you learn how to restore a soft deleted enterprise application in your Microsoft Entra tenant. Soft deleted enterprise applications can be restored from the recycle bin within the first 30 days after their deletion. After the 30-day window, the enterprise application is permanently deleted and can't be restored.
 
-If you deleted an [application registration](../../identity-platform/howto-remove-app) in its home tenant through app registrations in the Microsoft Entra admin center, the enterprise application, which is its corresponding service principal also got deleted.
+If you deleted an [application registration](../../identity-platform/howto-remove-app.md) in its home tenant through app registrations in the Microsoft Entra admin center, the enterprise application, which is its corresponding service principal also got deleted.
 
 If you restore the deleted application registration through the Microsoft Entra admin center, its corresponding service principal, is also restored. You therefore be able to recover the service principal's previous configurations, except its previous policies such as Conditional Access policies, which aren't restored.
 
@@ -51,17 +51,17 @@ To restore an enterprise application, you need:
     - Cloud Application Administrator
     - Application Administrator
     - owner of the service principal.
-- A [soft deleted enterprise application](delete-application-portal) in your tenant.
+- A [soft deleted enterprise application](delete-application-portal.md) in your tenant.
 
-Take the following steps to recover a recently deleted enterprise application. For more information on frequently asked questions about deletion and recovery of applications, see [Deleting and recovering applications FAQs](delete-recover-faq).
+Take the following steps to recover a recently deleted enterprise application. For more information on frequently asked questions about deletion and recovery of applications, see [Deleting and recovering applications FAQs](delete-recover-faq.md).
 
 ::: zone pivot="entra-powershell"
 
 ## View restorable enterprise applications using Microsoft Entra PowerShell
 
-Make sure you're using the [Microsoft Entra PowerShell](/en-us/powershell/entra-powershell/?preserve-view=true&amp;view=entra-powershell) module.
+Make sure you're using the [Microsoft Entra PowerShell](https://learn.microsoft.com/en-us/powershell/entra-powershell/?preserve-view=true&view=entra-powershell) module.
 
-You need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+You need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 
 1. Run the following command to view the recently deleted enterprise application.
 
@@ -78,7 +78,7 @@ Replace ID with the object ID of the service principal that you want to restore.
 
 ## View restorable enterprise applications using Microsoft Graph PowerShell
 
-1. Run `connect-MgGraph -Scopes "Application.ReadWrite.All"`. You need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Run `connect-MgGraph -Scopes "Application.ReadWrite.All"`. You need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. To view the recently deleted enterprise applications, run the following command.
 
     ```powershell
@@ -93,7 +93,7 @@ Replace ID with the object ID of the service principal that you want to restore.
 
 ## View restorable enterprise applications using Microsoft Graph API
 
-View and restore recently deleted enterprise applications using [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer). You need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+View and restore recently deleted enterprise applications using [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer). You need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 
 To get the list of deleted enterprise applications in your tenant, run the following query.
 

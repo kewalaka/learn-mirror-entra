@@ -52,33 +52,33 @@ In this tutorial, you learn how to:
 
 The following diagram illustrates the Verified ID architecture and the component you configure.
 
-![Diagram that illustrates the Microsoft Entra Verified ID architecture.](media/verifiable-credentials-configure-tenant/verifiable-credentials-architecture.png)
+![Diagram that illustrates the Microsoft Entra Verified ID architecture.](https://learn.microsoft.com/en-us/entra/verified-id/media/verifiable-credentials-configure-tenant/verifiable-credentials-architecture.png)
 
 ## Prerequisites
 
-- Ensure that you have the [Authentication Policy Administrator](../identity/role-based-access-control/permissions-reference#authentication-policy-administrator) permission for the directory you want to configure. If you need to perform app registration tasks, you'll also need the [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator) permission. The [Global Administrator](../identity/role-based-access-control/permissions-reference#global-administrator) role also has these permissions but should only be used if no other role combination meets your needs.
-- Ensure that you have the [contributor](/en-us/azure/role-based-access-control/built-in-roles#contributor) role for the Azure subscription or the resource group where you are deploying Azure Key Vault.
-- Ensure that you provide access permissions for Key Vault. For more information, see [Provide access to Key Vault keys, certificates, and secrets with an Azure role-based access control](/en-us/azure/key-vault/general/rbac-guide).
+- Ensure that you have the [Authentication Policy Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-policy-administrator) permission for the directory you want to configure. If you need to perform app registration tasks, you'll also need the [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator) permission. The [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) role also has these permissions but should only be used if no other role combination meets your needs.
+- Ensure that you have the [contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#contributor) role for the Azure subscription or the resource group where you are deploying Azure Key Vault.
+- Ensure that you provide access permissions for Key Vault. For more information, see [Provide access to Key Vault keys, certificates, and secrets with an Azure role-based access control](https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide).
 
 ## Create a key vault
 
-[Azure Key Vault](/en-us/azure/key-vault/general/basic-concepts) is a cloud service that enables the secure storage and access management of secrets and keys. The Verified ID service stores public and private keys in Azure Key Vault. These keys are used to sign and verify credentials.
+[Azure Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/general/basic-concepts) is a cloud service that enables the secure storage and access management of secrets and keys. The Verified ID service stores public and private keys in Azure Key Vault. These keys are used to sign and verify credentials.
 
-If you don't have an Azure Key Vault instance available, follow [these steps](/en-us/azure/key-vault/general/quick-create-portal) to create a key vault using the Azure portal.
+If you don't have an Azure Key Vault instance available, follow [these steps](https://learn.microsoft.com/en-us/azure/key-vault/general/quick-create-portal) to create a key vault using the Azure portal.
 
 Note
 
-The Verified ID service needs [access to the key vault](/en-us/azure/key-vault/general/basic-concepts). The vault's creator account requires permissions to create and delete keys. It also requires permission to sign so that it can create the domain binding for Verified ID.
+The Verified ID service needs [access to the key vault](https://learn.microsoft.com/en-us/azure/key-vault/general/basic-concepts). The vault's creator account requires permissions to create and delete keys. It also requires permission to sign so that it can create the domain binding for Verified ID.
 
 ### Manage access to the key vault
 
-Before you can set up Verified ID, you need Key Vault [access](/en-us/azure/key-vault/general/rbac-guide). Provide access permissions to your key vault for both the Verified ID administrator account, and for the Request Service API principal that you created.
+Before you can set up Verified ID, you need Key Vault [access](https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide). Provide access permissions to your key vault for both the Verified ID administrator account, and for the Request Service API principal that you created.
 
 After you create your key vault, Verifiable Credentials generates a set of keys used to provide message security. These keys are stored in Key Vault. You use a key set for signing verifiable credentials.
 
 ## Set up Verified ID
 
-![Screenshot that shows how to set up Verifiable Credentials.](media/verifiable-credentials-configure-tenant/verifiable-credentials-setup-advanced-1-2-3.png)
+![Screenshot that shows how to set up Verifiable Credentials.](https://learn.microsoft.com/en-us/entra/verified-id/media/verifiable-credentials-configure-tenant/verifiable-credentials-setup-advanced-1-2-3.png)
 
 To set up Verified ID, follow these steps:
 
@@ -97,7 +97,7 @@ To set up Verified ID, follow these steps:
     3. **Key vault**: Select the key vault that you created earlier.
 6. Select **Save**.
 
-    ![Screenshot that shows how to set up Verifiable Credentials first step.](media/verifiable-credentials-configure-tenant/verifiable-credentials-advanced-setup-save.png)
+    ![Screenshot that shows how to set up Verifiable Credentials first step.](https://learn.microsoft.com/en-us/entra/verified-id/media/verifiable-credentials-configure-tenant/verifiable-credentials-advanced-setup-save.png)
 
 ## Register an application in Microsoft Entra ID
 
@@ -107,12 +107,12 @@ Your application needs to get access tokens when it wants to call into Microsoft
 2. Select **Microsoft Entra ID**.
 3. Under **Applications**, select **App registrations** &gt; **New registration**.
 
-    ![Screenshot that shows how to select a new application registration.](media/verifiable-credentials-configure-tenant/register-app.png)
+    ![Screenshot that shows how to select a new application registration.](https://learn.microsoft.com/en-us/entra/verified-id/media/verifiable-credentials-configure-tenant/register-app.png)
 4. Enter a display name for your application. For example: *verifiable-credentials-app*.
 5. For **Supported account types**, select **Accounts in this organizational directory only (Default Directory only - Single tenant)**.
 6. Select **Register** to create the application.
 
-    ![Screenshot that shows how to register the verifiable credentials app.](media/verifiable-credentials-configure-tenant/register-app-properties.png)
+    ![Screenshot that shows how to register the verifiable credentials app.](https://learn.microsoft.com/en-us/entra/verified-id/media/verifiable-credentials-configure-tenant/register-app-properties.png)
 
 ### Grant permissions to get access tokens
 
@@ -122,31 +122,31 @@ To add the required permissions, follow these steps:
 
 1. Stay in the **verifiable-credentials-app** application details page. Select **API permissions** &gt; **Add a permission**.
 
-    ![Screenshot that shows how to add permissions to the verifiable credentials app.](media/verifiable-credentials-configure-tenant/add-app-api-permissions.png)
+    ![Screenshot that shows how to add permissions to the verifiable credentials app.](https://learn.microsoft.com/en-us/entra/verified-id/media/verifiable-credentials-configure-tenant/add-app-api-permissions.png)
 2. Select **APIs my organization uses**.
 3. Search for the **Verifiable Credentials Service Request** service principal and select it.
 
-    ![Screenshot that shows how to select the service principal.](media/verifiable-credentials-configure-tenant/add-app-api-permissions-select-service-principal.png)
+    ![Screenshot that shows how to select the service principal.](https://learn.microsoft.com/en-us/entra/verified-id/media/verifiable-credentials-configure-tenant/add-app-api-permissions-select-service-principal.png)
 4. Choose **Application Permission**, and expand **VerifiableCredential.Create.All**.
 
-    ![Screenshot that shows how to select the required permissions.](media/verifiable-credentials-configure-tenant/add-app-api-permissions-verifiable-credentials.png)
+    ![Screenshot that shows how to select the required permissions.](https://learn.microsoft.com/en-us/entra/verified-id/media/verifiable-credentials-configure-tenant/add-app-api-permissions-verifiable-credentials.png)
 5. Select **Add permissions**.
 6. Select **Grant admin consent for &lt;your tenant name&gt;**.
 
 You can choose to grant issuance and presentation permissions separately if you prefer to segregate the scopes to different applications.
 
-![Screenshot that shows how to select granular permissions for issuance or presentation.](media/verifiable-credentials-configure-tenant/granular-app-permissions.png)
+![Screenshot that shows how to select granular permissions for issuance or presentation.](https://learn.microsoft.com/en-us/entra/verified-id/media/verifiable-credentials-configure-tenant/granular-app-permissions.png)
 
 ## Register decentralized ID and verify domain ownership
 
 After Azure Key Vault is set up, and the service has a signing key, you must complete steps 2 and 3 in the setup.
 
-![Screenshot that shows how to set up Verifiable Credentials step 2 and 3.](media/verifiable-credentials-configure-tenant/verifiable-credentials-getting-started-step-2-3.png)
+![Screenshot that shows how to set up Verifiable Credentials step 2 and 3.](https://learn.microsoft.com/en-us/entra/verified-id/media/verifiable-credentials-configure-tenant/verifiable-credentials-getting-started-step-2-3.png)
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with the [Authentication Policy Administrator](../identity/role-based-access-control/permissions-reference#authentication-policy-administrator) role.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with the [Authentication Policy Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-policy-administrator) role.
 2. Select **Verified ID**.
 3. From the left menu, select **Overview**.
-4. From the middle menu, select **Register decentralized ID** to register your DID document, as per instructions in article [How to register your decentralized ID for did:web](how-to-register-didwebsite). You must complete this step before you can continue to verify your domain.
-5. From the middle menu, select **Verify domain ownership** to verify your domain, as per instructions in article [Verify domain ownership to your Decentralized Identifier (DID)](how-to-dnsbind).
+4. From the middle menu, select **Register decentralized ID** to register your DID document, as per instructions in article [How to register your decentralized ID for did:web](how-to-register-didwebsite.md). You must complete this step before you can continue to verify your domain.
+5. From the middle menu, select **Verify domain ownership** to verify your domain, as per instructions in article [Verify domain ownership to your Decentralized Identifier (DID)](how-to-dnsbind.md).
 
 After you've successfully completed the verification steps, and have green checkmarks on all three steps, you're ready to continue to the next tutorial.

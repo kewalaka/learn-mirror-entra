@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article provides details for integrating your Remote Desktop Gateway infrastructure with Microsoft Entra multifactor authentication using the Network Policy Server (NPS) extension for Microsoft Azure.
 
-The Network Policy Server (NPS) extension for Azure allows customers to safeguard Remote Authentication Dial-In User Service (RADIUS) client authentication using Azure's cloud-based [multifactor authentication](concept-mfa-howitworks). This solution provides two-step verification for adding a second layer of security to user sign-ins and transactions.
+The Network Policy Server (NPS) extension for Azure allows customers to safeguard Remote Authentication Dial-In User Service (RADIUS) client authentication using Azure's cloud-based [multifactor authentication](concept-mfa-howitworks.md). This solution provides two-step verification for adding a second layer of security to user sign-ins and transactions.
 
 This article provides step-by-step instructions for integrating the NPS infrastructure with Microsoft Entra multifactor authentication using the NPS extension for Azure. This enables secure verification for users attempting to sign in to a Remote Desktop Gateway.
 
@@ -53,11 +53,11 @@ The Network Policy and Access Services (NPS) gives organizations the ability to 
 
 Typically, organizations use NPS (RADIUS) to simplify and centralize the management of VPN policies. However, many organizations also use NPS to simplify and centralize the management of RD Desktop Connection Authorization Policies (RD CAPs).
 
-Organizations can also integrate NPS with Microsoft Entra multifactor authentication to enhance security and provide a high level of compliance. This helps ensure that users establish two-step verification to sign in to the Remote Desktop Gateway. For users to be granted access, they must provide their username/password combination along with information that the user has in their control. This information must be trusted and not easily duplicated, such as a cell phone number, landline number, application on a mobile device, and so on. RDG currently supports phone call and **Approve**/**Deny** push notifications from Microsoft authenticator app methods for 2FA. For more information about supported authentication methods, see the section [Determine which authentication methods your users can use](howto-mfa-nps-extension#determine-which-authentication-methods-your-users-can-use).
+Organizations can also integrate NPS with Microsoft Entra multifactor authentication to enhance security and provide a high level of compliance. This helps ensure that users establish two-step verification to sign in to the Remote Desktop Gateway. For users to be granted access, they must provide their username/password combination along with information that the user has in their control. This information must be trusted and not easily duplicated, such as a cell phone number, landline number, application on a mobile device, and so on. RDG currently supports phone call and **Approve**/**Deny** push notifications from Microsoft authenticator app methods for 2FA. For more information about supported authentication methods, see the section [Determine which authentication methods your users can use](howto-mfa-nps-extension.md#determine-which-authentication-methods-your-users-can-use).
 
-If your organization uses Remote Desktop Gateway and the user is registered for a TOTP code along with Authenticator push notifications, the user can't meet the MFA challenge and the Remote Desktop Gateway sign-in fails. In that case, you can override this behaviour by creating a new registry key (**OVERRIDE\_NUMBER\_MATCHING\_WITH\_OTP**) to fallback to push notifications to Approve/Deny with Authenticator. To perform it, follow [NPS extension override number matching](how-to-mfa-number-match#nps-extension) procedure, assuming final value will be *OVERRIDE\_NUMBER\_MATCHING\_WITH\_OTP = FALSE*.
+If your organization uses Remote Desktop Gateway and the user is registered for a TOTP code along with Authenticator push notifications, the user can't meet the MFA challenge and the Remote Desktop Gateway sign-in fails. In that case, you can override this behaviour by creating a new registry key (**OVERRIDE\_NUMBER\_MATCHING\_WITH\_OTP**) to fallback to push notifications to Approve/Deny with Authenticator. To perform it, follow [NPS extension override number matching](how-to-mfa-number-match.md#nps-extension) procedure, assuming final value will be *OVERRIDE\_NUMBER\_MATCHING\_WITH\_OTP = FALSE*.
 
-Prior to the availability of the NPS extension for Azure, customers who wished to implement two-step verification for integrated NPS and Microsoft Entra multifactor authentication environments had to configure and maintain a separate MFA Server in the on-premises environment as documented in [Remote Desktop Gateway and Azure Multi-Factor Authentication Server using RADIUS](howto-mfaserver-nps-rdg).
+Prior to the availability of the NPS extension for Azure, customers who wished to implement two-step verification for integrated NPS and Microsoft Entra multifactor authentication environments had to configure and maintain a separate MFA Server in the on-premises environment as documented in [Remote Desktop Gateway and Azure Multi-Factor Authentication Server using RADIUS](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfaserver-nps-rdg).
 
 The availability of the NPS extension for Azure now gives organizations the choice to deploy either an on-premises based MFA solution or a cloud-based MFA solution to secure RADIUS client authentication.
 
@@ -92,7 +92,7 @@ This section details the prerequisites necessary before integrating Microsoft En
 
 You must have a working Remote Desktop Services (RDS) infrastructure in place. If you don't, then you can quickly create this infrastructure in Azure using the following quickstart template: [Create Remote Desktop Session Collection deployment](https://github.com/Azure/azure-quickstart-templates/tree/ad20c78b36d8e1246f96bb0e7a8741db481f957f/rds-deployment).
 
-If you wish to manually create an on-premises RDS infrastructure quickly for testing purposes, follow the steps to deploy one. **Learn more**: [Deploy RDS with Azure quickstart](/en-us/windows-server/remote/remote-desktop-services/rds-in-azure) and [Basic RDS infrastructure deployment](/en-us/windows-server/remote/remote-desktop-services/rds-deploy-infrastructure).
+If you wish to manually create an on-premises RDS infrastructure quickly for testing purposes, follow the steps to deploy one. **Learn more**: [Deploy RDS with Azure quickstart](https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-in-azure) and [Basic RDS infrastructure deployment](https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-deploy-infrastructure).
 
 ### Windows Server software
 
@@ -102,11 +102,11 @@ The NPS extension requires Windows Server 2008 R2 SP1 or above with the NPS role
 
 The NPS role service provides the RADIUS server and client functionality and Network Access Policy health service. This role must be installed on at least two computers in your infrastructure: The Remote Desktop Gateway and another member server or domain controller. By default, the role is already present on the computer configured as the Remote Desktop Gateway. You must also install the NPS role on at least on another computer, such as a domain controller or member server.
 
-For information on installing the NPS role service Windows Server 2012 or older, see [Install a NAP Health Policy Server](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd296890%28v=ws.10%29). For a description of best practices for NPS, including the recommendation to install NPS on a domain controller, see [Best Practices for NPS](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc771746%28v=ws.10%29).
+For information on installing the NPS role service Windows Server 2012 or older, see [Install a NAP Health Policy Server](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd296890%28v=ws.10%29). For a description of best practices for NPS, including the recommendation to install NPS on a domain controller, see [Best Practices for NPS](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc771746%28v=ws.10%29).
 
 ### Microsoft Entra synced with on-premises Active Directory
 
-To use the NPS extension, on-premises users must be synced with Microsoft Entra ID and enabled for MFA. This section assumes that on-premises users are synced with Microsoft Entra ID using AD Connect. For information on Microsoft Entra Connect, see [Integrate your on-premises directories with Microsoft Entra ID](../hybrid/whatis-hybrid-identity).
+To use the NPS extension, on-premises users must be synced with Microsoft Entra ID and enabled for MFA. This section assumes that on-premises users are synced with Microsoft Entra ID using AD Connect. For information on Microsoft Entra Connect, see [Integrate your on-premises directories with Microsoft Entra ID](../hybrid/whatis-hybrid-identity.md).
 
 ### Microsoft Entra GUID ID
 
@@ -116,7 +116,7 @@ To install NPS extension, you need to know the GUID of the Microsoft Entra ID. T
 
 This section provides instructions for integrating Microsoft Entra multifactor authentication with the Remote Desktop Gateway. As an administrator, you must configure the Microsoft Entra multifactor authentication service before users can self-register their multifactor devices or applications.
 
-Follow the steps in [Getting started with Microsoft Entra multifactor authentication in the cloud](howto-mfa-getstarted) to enable MFA for your Microsoft Entra users.
+Follow the steps in [Getting started with Microsoft Entra multifactor authentication in the cloud](howto-mfa-getstarted.md) to enable MFA for your Microsoft Entra users.
 
 ### Configure accounts for two-step verification
 
@@ -143,7 +143,7 @@ As part of the configuration of the NPS extension, you must supply administrator
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
 2. Browse to **Entra ID** &gt; **Overview** &gt; **Properties**.
 
-    ![Getting the Tenant ID from the Microsoft Entra admin center](media/howto-mfa-nps-extension-vpn/tenant-id.png)
+    ![Getting the Tenant ID from the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-vpn/tenant-id.png)
 
 ### Install the NPS extension
 
@@ -181,11 +181,11 @@ To use the script, provide the extension with your Microsoft Entra Admin credent
 2. At the PowerShell prompt, type `cd 'c:\Program Files\Microsoft\AzureMfa\Config'`, and press **ENTER**.
 3. Type `.\AzureMfaNpsExtnConfigSetup.ps1`, and press **ENTER**. The script checks to see if the PowerShell module is installed. If not installed, the script installs the module for you.
 
-    ![Running AzureMfaNpsExtnConfigSetup.ps1 in PowerShell](media/howto-mfa-nps-extension-rdg/image4.png)
+    ![Running AzureMfaNpsExtnConfigSetup.ps1 in PowerShell](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image4.png)
 4. After the script verifies the installation of the PowerShell module, it displays the PowerShell module dialog box. In the dialog box, enter your Microsoft Entra admin credentials and password, and select **Sign In**.
 5. When prompted, paste the *Tenant ID* you copied to the clipboard earlier, and press **ENTER**.
 
-    ![Inputting the Tenant ID in PowerShell](media/howto-mfa-nps-extension-rdg/image6.png)
+    ![Inputting the Tenant ID in PowerShell](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image6.png)
 6. The script creates a self-signed certificate and performs other configuration changes.
 
 ## Configure NPS components on Remote Desktop Gateway
@@ -205,7 +205,7 @@ Remote Desktop connection authorization policies (RD CAPs) specify the requireme
 5. On the RD CAP Store tab, select **Central server running NPS**.
 6. In the **Enter a name or IP address for the server running NPS** field, type the IP address or server name of the server where you installed the NPS extension.
 
-    ![Enter the name or IP Address of your NPS Server](media/howto-mfa-nps-extension-rdg/image10.png)
+    ![Enter the name or IP Address of your NPS Server](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image10.png)
 7. Select **Add**.
 8. In the **Shared Secret** dialog box, enter a shared secret, and then select **OK**. Ensure you record this shared secret and store the record securely.
 
@@ -213,7 +213,7 @@ Remote Desktop connection authorization policies (RD CAPs) specify the requireme
 
     Shared secret is used to establish trust between the RADIUS servers and clients. Create a long and complex secret.
 
-    ![Creating a shared secret to establish trust](media/howto-mfa-nps-extension-rdg/image11.png)
+    ![Creating a shared secret to establish trust](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image11.png)
 9. Select **OK** to close the dialog box.
 
 ### Configure RADIUS timeout value on Remote Desktop Gateway NPS
@@ -223,7 +223,7 @@ To ensure there is time to validate users' credentials, perform two-step verific
 1. On the RD Gateway server, open Server Manager. On the menu, select **Tools**, and then select **Network Policy Server**.
 2. In the **NPS (Local)** console, expand **RADIUS Clients and Servers**, and select **Remote RADIUS Server**.
 
-    ![Network Policy Server management console showing Remote RADIUS Server](media/howto-mfa-nps-extension-rdg/image12.png)
+    ![Network Policy Server management console showing Remote RADIUS Server](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image12.png)
 3. In the details pane, double-select **TS GATEWAY SERVER GROUP**.
 
     Note
@@ -231,12 +231,12 @@ To ensure there is time to validate users' credentials, perform two-step verific
     This RADIUS Server Group was created when you configured the central server for NPS policies. The RD Gateway forwards RADIUS messages to this server or group of servers, if more than one in the group.
 4. In the **TS GATEWAY SERVER GROUP Properties** dialog box, select the IP address or name of the NPS server you configured to store RD CAPs, and then select **Edit**.
 
-    ![Select the IP or name of the NPS Server configured earlier](media/howto-mfa-nps-extension-rdg/image13.png)
+    ![Select the IP or name of the NPS Server configured earlier](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image13.png)
 5. In the **Edit RADIUS Server** dialog box, select the **Load Balancing** tab.
 6. In the **Load Balancing** tab, in the **Number of seconds without response before request is considered dropped** field, change the default value from 3 to a value between 30 and 60 seconds.
 7. In the **Number of seconds between requests when server is identified as unavailable** field, change the default value of 30 seconds to a value that is equal to or greater than the value you specified in the previous step.
 
-    ![Edit Radius Server timeout settings on the load balancing tab](media/howto-mfa-nps-extension-rdg/image14.png)
+    ![Edit Radius Server timeout settings on the load balancing tab](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image14.png)
 8. Select **OK** two times to close the dialog boxes.
 
 ### Verify Connection Request Policies
@@ -248,12 +248,12 @@ By default, when you configure the RD Gateway to use a central policy store for 
 3. In the **TS GATEWAY AUTHORIZATION POLICY properties** dialog box, select the **Settings** tab.
 4. On **Settings** tab, under Forwarding Connection Request, select **Authentication**. RADIUS client is configured to forward requests for authentication.
 
-    ![Configure Authentication Settings specifying the server group](media/howto-mfa-nps-extension-rdg/image15.png)
+    ![Configure Authentication Settings specifying the server group](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image15.png)
 5. Select **Cancel**.
 
 Note
 
-For more information about creating a connection request policy, see the article [Configure connection request policies](/en-us/windows-server/networking/technologies/nps/nps-crp-configure#add-a-connection-request-policy) documentation for the same.
+For more information about creating a connection request policy, see the article [Configure connection request policies](https://learn.microsoft.com/en-us/windows-server/networking/technologies/nps/nps-crp-configure#add-a-connection-request-policy) documentation for the same.
 
 ## Configure NPS on the server where the NPS extension is installed
 
@@ -268,7 +268,7 @@ To function properly in this scenario, the NPS server needs to be registered in 
 3. In the Network Policy Server console, right-select **NPS (Local)**, and then select **Register server in Active Directory**.
 4. Select **OK** two times.
 
-    ![Register the NPS server in Active Directory](media/howto-mfa-nps-extension-rdg/image16.png)
+    ![Register the NPS server in Active Directory](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image16.png)
 5. Leave the console open for the next procedure.
 
 ### Create and configure RADIUS client
@@ -277,11 +277,11 @@ The Remote Desktop Gateway needs to be configured as a RADIUS client to the NPS 
 
 1. On the NPS server where the NPS extension is installed, in the **NPS (Local)** console, right-select **RADIUS Clients** and select **New**.
 
-    ![Create a New RADIUS Client in the NPS console](media/howto-mfa-nps-extension-rdg/image17.png)
+    ![Create a New RADIUS Client in the NPS console](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image17.png)
 2. In the **New RADIUS Client** dialog box, provide a friendly name, such as *Gateway*, and the IP address or DNS name of the Remote Desktop Gateway server.
 3. In the **Shared secret** and the **Confirm shared secret** fields, enter the same secret that you used before.
 
-    ![Configure a friendly name and the IP or DNS address](media/howto-mfa-nps-extension-rdg/image18.png)
+    ![Configure a friendly name and the IP or DNS address](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image18.png)
 4. Select **OK** to close the New RADIUS Client dialog box.
 
 ### Configure Network Policy
@@ -291,21 +291,21 @@ Recall that the NPS server with the Microsoft Entra multifactor authentication e
 1. On the NPS Server, open the NPS (Local) console, expand **Policies**, and select **Network Policies**.
 2. Right-select **Connections to other access servers**, and select **Duplicate Policy**.
 
-    ![Duplicate the connection to other access servers policy](media/howto-mfa-nps-extension-rdg/image19.png)
+    ![Duplicate the connection to other access servers policy](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image19.png)
 3. Right-select **Copy of Connections to other access servers**, and select **Properties**.
 4. In the **Copy of Connections to other access servers** dialog box, in **Policy name**, enter a suitable name, such as *RDG\_CAP*. Check **Policy enabled**, and select **Grant access**. Optionally, in **Type of network access server**, select **Remote Desktop Gateway**, or you can leave it as **Unspecified**.
 
-    ![Name the policy, enable, and grant access](media/howto-mfa-nps-extension-rdg/image21.png)
+    ![Name the policy, enable, and grant access](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image21.png)
 5. Select the **Constraints** tab, and check **Allow clients to connect without negotiating an authentication method**.
 
-    ![Modify authentication methods to allow clients to connect](media/howto-mfa-nps-extension-rdg/image22.png)
+    ![Modify authentication methods to allow clients to connect](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image22.png)
 6. Optionally, select the **Conditions** tab and add conditions that must be met for the connection to be authorized, for example, membership in a specific Windows group.
 
-    ![Optionally specify connection conditions](media/howto-mfa-nps-extension-rdg/image23.png)
+    ![Optionally specify connection conditions](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image23.png)
 7. Select **OK**. When prompted to view the corresponding Help topic, select **No**.
 8. Ensure that your new policy is at the top of the list, that the policy is enabled, and that it grants access.
 
-    ![Move your policy to the top of the list](media/howto-mfa-nps-extension-rdg/image24.png)
+    ![Move your policy to the top of the list](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image24.png)
 
 ## Verify configuration
 
@@ -313,17 +313,17 @@ To verify the configuration, you need to sign in to the Remote Desktop Gateway w
 
 As show in the following image, you can use the **Remote Desktop Web Access** page.
 
-![Testing in Remote Desktop Web Access](media/howto-mfa-nps-extension-rdg/image25.png)
+![Testing in Remote Desktop Web Access](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image25.png)
 
 When you successfully entering your credentials for primary authentication, the Remote Desktop Connect dialog box shows a status of Initiating remote connection, as shown in the following section.
 
 If you successfully authenticate with the secondary authentication method you previously configured in Microsoft Entra multifactor authentication, you're connected to the resource. However, if the secondary authentication isn't successful, you're denied access to the resource.
 
-![Remote Desktop Connection initiating a remote connection](media/howto-mfa-nps-extension-rdg/image26.png)
+![Remote Desktop Connection initiating a remote connection](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image26.png)
 
 In the following example, the Authenticator app on a Windows phone is used to provide the secondary authentication.
 
-![Example Windows Phone Authenticator app showing verification](media/howto-mfa-nps-extension-rdg/image27.png)
+![Example Windows Phone Authenticator app showing verification](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image27.png)
 
 Once you have successfully authenticated using the secondary authentication method, you're logged into the Remote Desktop Gateway as normal. However, because you're required to use a secondary authentication method using a mobile app on a trusted device, the sign in process is more secure than it would be otherwise.
 
@@ -336,27 +336,27 @@ To query successful sign-in events in the Gateway operational logs *(Event Viewe
 - `Get-WinEvent -Logname Microsoft-Windows-TerminalServices-Gateway/Operational | where {$_.ID -eq '300'} | FL`
 - This command displays Windows events that show the user met resource authorization policy requirements (RD RAP) and was granted access.
 
-![Viewing events using PowerShell](media/howto-mfa-nps-extension-rdg/image28.png)
+![Viewing events using PowerShell](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image28.png)
 
 - `Get-WinEvent -Logname Microsoft-Windows-TerminalServices-Gateway/Operational | where {$_.ID -eq '200'} | FL`
 - This command displays the events that show when user met connection authorization policy requirements.
 
-![Viewing the connection authorization policy using PowerShell](media/howto-mfa-nps-extension-rdg/image29.png)
+![Viewing the connection authorization policy using PowerShell](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image29.png)
 
 You can also view this log and filter on event IDs, 300 and 200. To query successful logon events in the Security event viewer logs, use the following command:
 
 - `Get-WinEvent -Logname Security | where {$_.ID -eq '6272'} | FL`
 - This command can be run on either the central NPS or the RD Gateway Server.
 
-![Sample successful logon events](media/howto-mfa-nps-extension-rdg/image30.png)
+![Sample successful logon events](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image30.png)
 
 You can also view the Security log or the Network Policy and Access Services custom view:
 
-![Network Policy and Access Services Event Viewer](media/howto-mfa-nps-extension-rdg/image31.png)
+![Network Policy and Access Services Event Viewer](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image31.png)
 
 On the server where you installed the NPS extension for Microsoft Entra multifactor authentication, you can find Event Viewer application logs specific to the extension at *Application and Services Logs\Microsoft\AzureMfa*.
 
-![Event Viewer AuthZ application logs](media/howto-mfa-nps-extension-rdg/image32.png)
+![Event Viewer AuthZ application logs](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image32.png)
 
 ## Troubleshoot Guide
 
@@ -366,16 +366,16 @@ If Microsoft Entra multifactor authentication is working for the user(s), you sh
 
 See the following example output of Security log showing a failed logon event (Event ID 6273).
 
-![Sample of a Failed logon event](media/howto-mfa-nps-extension-rdg/image33.png)
+![Sample of a Failed logon event](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image33.png)
 
 What follows is a related event from the AzureMFA logs:
 
-![Sample Microsoft Entra multifactor authentication log in Event Viewer](media/howto-mfa-nps-extension-rdg/image34.png)
+![Sample Microsoft Entra multifactor authentication log in Event Viewer](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image34.png)
 
 To perform advanced troubleshoot options, consult the NPS database format log files where the NPS service is installed. These log files are created in *%SystemRoot%\System32\Logs* folder as comma-delimited text files.
 
-For a description of these log files, see [Interpret NPS Database Format Log Files](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc771748%28v=ws.10%29). The entries in these log files can be difficult to interpret without importing them into a spreadsheet or a database. You can find several IAS parsers online to assist you in interpreting the log files.
+For a description of these log files, see [Interpret NPS Database Format Log Files](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc771748%28v=ws.10%29). The entries in these log files can be difficult to interpret without importing them into a spreadsheet or a database. You can find several IAS parsers online to assist you in interpreting the log files.
 
 The following image shows the output of one such downloadable [shareware application](https://www.deepsoftware.com/iasviewer).
 
-![Sample Shareware app IAS parser](media/howto-mfa-nps-extension-rdg/image35.png)
+![Sample Shareware app IAS parser](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-rdg/image35.png)

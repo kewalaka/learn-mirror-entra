@@ -32,9 +32,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure an app's publisher domain - Microsoft identity platform
 
-An app’s publisher domain informs users where their information is being sent. The publisher domain also acts as an input or prerequisite for [publisher verification](publisher-verification-overview). Depending on when the app was registered and the status of the Publisher Verification, it would be displayed directly to the user on the [application's consent prompt](application-consent-experience). An application’s publisher domain is displayed to users (depending on the state of Publisher Verification) on the consent UX to let users know where their information is being sent for trustworthiness.
+An app’s publisher domain informs users where their information is being sent. The publisher domain also acts as an input or prerequisite for [publisher verification](publisher-verification-overview.md). Depending on when the app was registered and the status of the Publisher Verification, it would be displayed directly to the user on the [application's consent prompt](application-consent-experience.md). An application’s publisher domain is displayed to users (depending on the state of Publisher Verification) on the consent UX to let users know where their information is being sent for trustworthiness.
 
-In an app's consent prompt, either the publisher domain or the publisher verification status appears. Which information is shown depends on whether the app is a [multitenant app](/en-us/azure/architecture/guide/multitenant/overview), when the app was registered, and the app's publisher verification status.
+In an app's consent prompt, either the publisher domain or the publisher verification status appears. Which information is shown depends on whether the app is a [multitenant app](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/overview), when the app was registered, and the app's publisher verification status.
 
 ## Understand multitenant apps
 
@@ -70,12 +70,12 @@ If your multitenant app was registered *between May 21, 2019, and November 30, 2
 
 - If the app's publisher domain isn't set, or if it's set to a domain that ends in `.onmicrosoft.com`, the app's consent prompt shows *unverified* for the publisher domain value.
 - If the app has a verified app domain, the consent prompt shows the verified domain.
-- If the app is publisher verified, the publisher domain shows a [blue *verified* badge](publisher-verification-overview) that indicates the status.
+- If the app is publisher verified, the publisher domain shows a [blue *verified* badge](publisher-verification-overview.md) that indicates the status.
 
 If your multitenant was registered *after November 30, 2020*:
 
 - If the app isn't publisher verified, the consent prompt for the app shows *unverified*. No publisher domain-related information appears.
-- If the app is publisher verified, the app consent prompt shows a [blue *verified* badge](publisher-verification-overview).
+- If the app is publisher verified, the app consent prompt shows a [blue *verified* badge](publisher-verification-overview.md).
 
 #### Apps created before May 21, 2019
 
@@ -86,7 +86,7 @@ If your app was registered *before May 21, 2019*, your app's consent prompt show
 To set a publisher domain for your app by using the Microsoft Entra admin center:
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top right and select the tenant where the app is registered from the **Directories + subscriptions** menu.
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/admin-center-settings-icon.png) in the top right and select the tenant where the app is registered from the **Directories + subscriptions** menu.
 3. In Microsoft Entra admin center browse to **Entra ID** &gt; **App registrations**.
 4. Search for and select the app you want to configure.
 5. In **Overview**, in the resource menu under **Manage**, select **Branding**.
@@ -137,19 +137,19 @@ Content will be interpreted as UTF-8 JSON for deserialization. Supported `Conten
 
 ## Publisher domain and the app consent prompt
 
-Configuring the publisher domain affects what users see in the app consent prompt. For more information about the components of the consent prompt, see [Understand the application consent experience](application-consent-experience).
+Configuring the publisher domain affects what users see in the app consent prompt. For more information about the components of the consent prompt, see [Understand the application consent experience](application-consent-experience.md).
 
 The following figure shows how publisher domain appears in app consent prompts for apps that were created before May 21, 2019:
 
-![Diagram that shows consent prompt behavior for apps created before May 21, 2019.](media/howto-configure-publisher-domain/old-app-behavior-table.png)
+![Diagram that shows consent prompt behavior for apps created before May 21, 2019.](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-configure-publisher-domain/old-app-behavior-table.png)
 
 For apps that were created between May 21, 2019, and November 30, 2020, how the publisher domain appears in an app's consent prompt depends on the publisher domain and the type of app. The following figure describes what appears on the consent prompt for different combinations of configurations:
 
-![Diagram that shows consent prompt behavior for apps created between May 21, 2019, and November 30, 2020.](media/howto-configure-publisher-domain/new-app-behavior-table.png)
+![Diagram that shows consent prompt behavior for apps created between May 21, 2019, and November 30, 2020.](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-configure-publisher-domain/new-app-behavior-table.png)
 
 For multitenant apps that were created after November 30, 2020, only publisher verification status is shown in an app's consent prompt. The following table describes what appears in a consent prompt depending on whether an app is verified. The consent prompt for single-tenant apps remains the same.
 
-![Diagram that shows  consent prompt results for apps that were created after November 30, 2020.](media/howto-configure-publisher-domain/new-app-behavior-publisher-verification-table.png)
+![Diagram that shows  consent prompt results for apps that were created after November 30, 2020.](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-configure-publisher-domain/new-app-behavior-publisher-verification-table.png)
 
 ## Publisher domain and redirect URIs
 

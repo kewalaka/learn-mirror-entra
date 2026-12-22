@@ -91,7 +91,7 @@ Values belong in the assignment's `params` property:
 
 This assignment overrides the default `case_sensitive` value. When creating an assignment, omitting `case_sensitive` uses `true`, and omitting `banned_word_list` uses an empty array. Updates follow the merge rules instead.
 
-These fragments aren't complete policy or assignment requests. For assignment procedures, see [Create or update an assignment](resource-policy-manage-portal#create-or-update-an-assignment).
+These fragments aren't complete policy or assignment requests. For assignment procedures, see [Create or update an assignment](resource-policy-manage-portal.md#create-or-update-an-assignment).
 
 ## Parameters in Rego
 
@@ -111,13 +111,13 @@ banned_words := params.banned_word_list
 
 Without the alias, the prefix reference is `data.graph.application_name_prefix_parameterized["1.0.0"].params.required_prefix`. The import changes only Rego access; assignment and evaluation request bodies still use the JSON property `params`.
 
-Don't declare your own `params` rule. For the complete policy structure and rule requirements, see [Author resource policies with Rego](resource-policy-rego).
+Don't declare your own `params` rule. For the complete policy structure and rule requirements, see [Author resource policies with Rego](resource-policy-rego.md).
 
 ## Validation and defaults
 
 The service validates values against the policy version's schema when creating or updating an assignment. Required parameters must have values, and supplied values must match their declared types. Optional parameters can have a `default` of the declared type; required parameters can't.
 
-`evaluatePolicy` also validates supplied `params` against the inline policy's schema, independently of assignments. It can check proposed values before an assignment changes. See [Test and troubleshoot a resource policy](resource-policy-test-troubleshoot#evaluate-custom-policy-logic).
+`evaluatePolicy` also validates supplied `params` against the inline policy's schema, independently of assignments. It can check proposed values before an assignment changes. See [Test and troubleshoot a resource policy](resource-policy-test-troubleshoot.md#evaluate-custom-policy-logic).
 
 Parameter validation failures are configuration errors, not successfully evaluated policy violations. Passing schema validation doesn't prove that a resource change meets the policy's requirements.
 
@@ -163,12 +163,12 @@ Because updates merge values, supplying the previous object alone doesn't remove
 
 Only one live assignment is allowed per version, including a disabled assignment. Different parameter values can't be assessed through a second report-only assignment to the same version.
 
-For editing steps, see [Edit an existing assignment](resource-policy-manage-portal#edit-an-existing-assignment). Allow [assignment changes to take effect](resource-policy-evaluation#assignment-propagation) before interpreting request results.
+For editing steps, see [Edit an existing assignment](resource-policy-manage-portal.md#edit-an-existing-assignment). Allow [assignment changes to take effect](resource-policy-evaluation.md#assignment-propagation) before interpreting request results.
 
 ## Schema and version changes
 
-Changing the schema or logic requires a new definition version. A schema change requires a higher major version, such as `2.0.0`. See [Publish a new custom policy version](resource-policy-lifecycle#publish-a-new-custom-policy-version).
+Changing the schema or logic requires a new definition version. A schema change requires a higher major version, such as `2.0.0`. See [Publish a new custom policy version](resource-policy-lifecycle.md#publish-a-new-custom-policy-version).
 
 Update parameter references or imports to match the new package version. Remove obsolete stored values with `null` members in `params`, and supply new required values in the same object.
 
-If you change `assignedPolicy.version`, explicitly include `params` and check that the resulting values meet the new schema. For rollout without losing existing enforcement, see [Roll out the new version](resource-policy-lifecycle#roll-out-the-new-version).
+If you change `assignedPolicy.version`, explicitly include `params` and check that the resulting values meet the new schema. For rollout without losing existing enforcement, see [Roll out the new version](resource-policy-lifecycle.md#roll-out-the-new-version).

@@ -33,24 +33,24 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Delegated Workflow Management - Microsoft Entra ID Governance
 
-Workflows by default, unless specified during creation, are managed by users with either the Lifecycle Workflows, or Global, administrator roles. As workflows grow and change to meet the needs of members of your organization, so does the need to limit who can manage them. With delegated workflow management, you can scope management of workflows using [Administrative Units](../identity/role-based-access-control/administrative-units). When scoped, specific admins are only granted access to manage specific workflows. Scoping allows for greater security within your environment by following Microsoft's least privileged access guidelines by only giving access to specifically what's needed.
+Workflows by default, unless specified during creation, are managed by users with either the Lifecycle Workflows, or Global, administrator roles. As workflows grow and change to meet the needs of members of your organization, so does the need to limit who can manage them. With delegated workflow management, you can scope management of workflows using [Administrative Units](../identity/role-based-access-control/administrative-units.md). When scoped, specific admins are only granted access to manage specific workflows. Scoping allows for greater security within your environment by following Microsoft's least privileged access guidelines by only giving access to specifically what's needed.
 
 The following table shows the differences between the Lifecycle Workflows Administrator role, and the scoped workflow administrator role in terms of Lifecycle workflow capabilities:
 
 | Capability | Lifecycle Workflows Administrator | Workflow Administrator |
 | --- | --- | --- |
-| [Create Workflow](create-lifecycle-workflow) | Yes | No |
-| [Edit Workflow](manage-workflow-properties) | Yes | Yes (only assigned workflows) |
-| [Custom Task Extensions](trigger-custom-task) | Yes | No |
-| [Delete Workflow](delete-lifecycle-workflow#delete-a-workflow-by-using-the-microsoft-entra-admin-center) | Yes | Yes (only assigned workflows) |
-| [Restore Workflow](delete-lifecycle-workflow#view-deleted-workflows-in-the-microsoft-entra-admin-center) | Yes | Yes (only assigned workflows) |
-| [View workflow history](lifecycle-workflow-history) | Yes | Yes (only assigned workflows) |
-| [Run Workflow on-demand](on-demand-workflow) | Yes | Yes (only assigned workflows) |
-| [Scope Workflows](manage-delegate-workflow#edit-the-administrative-scopes-of-an-existing-workflow-using-the-microsoft-entra-admin-center) | Yes | No |
+| [Create Workflow](create-lifecycle-workflow.md) | Yes | No |
+| [Edit Workflow](manage-workflow-properties.md) | Yes | Yes (only assigned workflows) |
+| [Custom Task Extensions](trigger-custom-task.md) | Yes | No |
+| [Delete Workflow](delete-lifecycle-workflow.md#delete-a-workflow-by-using-the-microsoft-entra-admin-center) | Yes | Yes (only assigned workflows) |
+| [Restore Workflow](delete-lifecycle-workflow.md#view-deleted-workflows-in-the-microsoft-entra-admin-center) | Yes | Yes (only assigned workflows) |
+| [View workflow history](lifecycle-workflow-history.md) | Yes | Yes (only assigned workflows) |
+| [Run Workflow on-demand](on-demand-workflow.md) | Yes | Yes (only assigned workflows) |
+| [Scope Workflows](manage-delegate-workflow.md#edit-the-administrative-scopes-of-an-existing-workflow-using-the-microsoft-entra-admin-center) | Yes | No |
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals). You must also have at least one administrative unit within your tenant. For steps on creating an administrative unit, see [Create an administrative unit](../identity/role-based-access-control/admin-units-manage#create-an-administrative-unit).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md). You must also have at least one administrative unit within your tenant. For steps on creating an administrative unit, see [Create an administrative unit](../identity/role-based-access-control/admin-units-manage.md#create-an-administrative-unit).
 
 ## Assign Lifecycle Workflows Administrator role to administrative unit
 
@@ -60,12 +60,12 @@ Tip
 
 While the following steps walk you through setting the role for a specific user, you can set the role to a group within the administrative unit to delegate management within a scope to multiple users.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. On the users page, select the user you want to assign the admin scope to.
 4. From the user overview page, select **Assigned roles**.
 5. On the assigned roles page, select **Add assignments**.
-6. On the add assignments page select the following:**Select role**: Lifecycle Workflows Administrator**Scope type**: Administrative unit ![Screenshot of adding administrative unit.](media/manage-delegate-workflow/add-administrative-unit.png)
+6. On the add assignments page select the following:**Select role**: Lifecycle Workflows Administrator**Scope type**: Administrative unit ![Screenshot of adding administrative unit.](https://learn.microsoft.com/en-us/entra/id-governance/media/manage-delegate-workflow/add-administrative-unit.png)
 7. On the **Selected scope** pane, select the administrative unit where your workflow will be scoped to, and select **Next**.
 8. On the **Setting** tab, you can set the assignment as either **Eligible** or **Active**.
 
@@ -78,10 +78,10 @@ While the following steps walk you through setting the role for a specific user,
 
 To add an administrative scope to a new workflow, set the administrative scope during workflow creation by doing the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **Create a workflow**.
 3. On the **Choose a workflow** page, select the workflow template that you want to use.
-4. On the **Basics** tab, enter a unique display name, description, and administrative scope for the workflow, and then select **Next**. ![Screenshot of setting admin scope of a new workflow.](media/manage-delegate-workflow/create-admin-scope.png)
+4. On the **Basics** tab, enter a unique display name, description, and administrative scope for the workflow, and then select **Next**. ![Screenshot of setting admin scope of a new workflow.](https://learn.microsoft.com/en-us/entra/id-governance/media/manage-delegate-workflow/create-admin-scope.png)
 5. Finish setting the execution conditions, tasks, and create the workflow.
 
 Note
@@ -92,7 +92,7 @@ You can assign up to five administrative scopes per workflow.
 
 With the role set for admins over the administrative unit, you must edit the workflow to be assigned within the scope of that administrative unit. To edit the properties of a workflow to be in an administrative unit's scope using the Microsoft Entra admin center, you do the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **workflows**.
 3. On the list of workflows page, select the workflow that you want to edit the administrative scopes of.
 4. On the workflow overview page, select **Administration Scope**.
@@ -130,7 +130,7 @@ POST `https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments`
 
 When managing workflows, it's important to see what administrative scopes they fall under. This allows you to quickly see who can manage each specific workflow. To see the administrative scopes of a workflow, do the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **workflows**.
 3. On the workflow list screen, you can see the number of scopes assigned to the workflow under the **Administration scope assigned** column.
 4. Select the number in the column to see the list of scopes assigned to that workflow.
@@ -139,7 +139,7 @@ When managing workflows, it's important to see what administrative scopes they f
 
 Administration scopes can be removed from a workflow at any time. To remove an administrative unit scope from a workflow, do the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **workflows**.
 3. On the list of workflows page, select the workflow that you want to remove an administrative scope from.
 4. On the workflow overview page, select **Properties**.
@@ -150,12 +150,12 @@ Administration scopes can be removed from a workflow at any time. To remove an a
 
 ## Edit the administrative scopes of a workflow using Microsoft Graph
 
-To edit the administrative scopes of a workflow via API using Microsoft Graph, see: [Update workflow](/en-us/graph/api/identitygovernance-workflow-createnewversion).
+To edit the administrative scopes of a workflow via API using Microsoft Graph, see: [Update workflow](https://learn.microsoft.com/en-us/graph/api/identitygovernance-workflow-createnewversion).
 
 ## View the administrative scopes of a workflow using Microsoft Graph
 
-To view the administrative scopes of a workflow via API using Microsoft Graph, see: [Get workflow](/en-us/graph/api/identitygovernance-workflow-get).
+To view the administrative scopes of a workflow via API using Microsoft Graph, see: [Get workflow](https://learn.microsoft.com/en-us/graph/api/identitygovernance-workflow-get).
 
 ## Remove the administrative scopes of a workflow using Microsoft Graph
 
-To remove the administrative scopes of a workflow via API using Microsoft Graph, see: [Update workflow](/en-us/graph/api/identitygovernance-workflow-createnewversion).
+To remove the administrative scopes of a workflow via API using Microsoft Graph, see: [Update workflow](https://learn.microsoft.com/en-us/graph/api/identitygovernance-workflow-createnewversion).

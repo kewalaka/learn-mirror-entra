@@ -34,17 +34,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-A [rules definition](rules-and-display-definitions-model#rulesmodel-type) that uses the [presentations attestation](rules-and-display-definitions-model#verifiablepresentationattestation-type) type produces an issuance flow where you want the user to present another verifiable credential in the wallet during issuance and where claim values for issuance of the new credential are taken from the presented credential. An example of this type of flow can be when you present your VerifiedEmployee credential to get a visitors pass credential.
+A [rules definition](rules-and-display-definitions-model.md#rulesmodel-type) that uses the [presentations attestation](rules-and-display-definitions-model.md#verifiablepresentationattestation-type) type produces an issuance flow where you want the user to present another verifiable credential in the wallet during issuance and where claim values for issuance of the new credential are taken from the presented credential. An example of this type of flow can be when you present your VerifiedEmployee credential to get a visitors pass credential.
 
 ## Create a custom credential with the presentations attestation type
 
 In the **Azure portal**, when you select **Add credential**, you get the option to launch two quickstarts. Select **custom credential**, and then select **Next**.
 
-![Screenshot of the 'Issue credentials' quickstart for creating a custom credential.](media/how-to-use-quickstart/quickstart-startscreen.png)
+![Screenshot of the 'Issue credentials' quickstart for creating a custom credential.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart/quickstart-startscreen.png)
 
 On the **Create a new credential** page, enter the JSON code for the display and the rules definitions. In the **Credential name** box, give the credential a name. This name is just an internal name for the credential in the portal. The type name of the credential is defined in the `vc.type` property name in the rules definition. To create the credential, select **Create**.
 
-![Screenshot of the 'Create a new credential' page, displaying JSON samples for the display and rules files.](media/how-to-use-quickstart/quickstart-create-new.png)
+![Screenshot of the 'Create a new credential' page, displaying JSON samples for the display and rules files.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart/quickstart-create-new.png)
 
 ## Sample JSON display definitions
 
@@ -135,7 +135,7 @@ The following rules definition prompts the user to present the **True Identity**
 
 During issuance, Authenticator prompts the user to select a matching credential. If the user has multiple matching credentials in the wallet, the user must select which one to present.
 
-![Screenshot of presentations claims input.](media/how-to-use-quickstart-presentation/issue-presentation.png)
+![Screenshot of presentations claims input.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart-presentation/issue-presentation.png)
 
 ## Configure the samples to issue your custom credential
 
@@ -147,4 +147,4 @@ To configure your sample code to issue and verify your custom credential, you ne
 
 The easiest way to find this information for a custom credential is to go to your credential in the Azure portal. Select **Issue credential**. Then you have access to a text box with a JSON payload for the Request Service API.Replace the placeholder values with your environment's information. The issuer’s DID is the authority value.
 
-![Screenshot of the quickstart custom credential issue.](media/how-to-use-quickstart/quickstart-config-sample-2.png)
+![Screenshot of the quickstart custom credential issue.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart/quickstart-config-sample-2.png)

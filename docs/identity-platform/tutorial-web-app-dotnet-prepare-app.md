@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Prepare a web application for authentication - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 In this tutorial, you create an ASP.NET Core web app and configure it for authentication. This is part 1 of a series that demonstrates how to build an ASP.NET Core web application and prepare it for authentication using the Microsoft Entra admin center. This application can be used for employees in a workforce tenant or for customers using an external tenant
 
@@ -51,27 +51,27 @@ In this tutorial, you:
     - Application Developer
 - Although any integrated development environment (IDE) that supports ASP.NET Core applications can be used, this tutorial uses **Visual Studio Code**. You can download it [here](https://visualstudio.microsoft.com/downloads/).
 - A minimum requirement of [.NET 8.0 SDK](https://dotnet.microsoft.com/download/dotnet).
-- An ASP.NET Core developer certificate. Install one using [dotnet dev-certs](/en-us/dotnet/core/additional-tools/self-signed-certificates-guide#with-dotnet-dev-certs)
+- An ASP.NET Core developer certificate. Install one using [dotnet dev-certs](https://learn.microsoft.com/en-us/dotnet/core/additional-tools/self-signed-certificates-guide#with-dotnet-dev-certs)
 
 # [Workforce tenant](#tab/workforce-tenant)
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `https://localhost:5001/signin-oidc`
     - **Front channel logout URL**: `https://localhost:5001/signout-oidc`
-- For development purposes, [create a self signed certificate](howto-create-self-signed-certificate). Refer to [add credentials](how-to-add-credentials) to upload the certificate and record the certificate **Thumbprint**. **Do not use a self signed certificate** for production apps. Use a trusted certificate authority.
+- For development purposes, [create a self signed certificate](howto-create-self-signed-certificate.md). Refer to [add credentials](how-to-add-credentials.md) to upload the certificate and record the certificate **Thumbprint**. **Do not use a self signed certificate** for production apps. Use a trusted certificate authority.
 
 # [External tenant](#tab/external-tenant)
-- An external tenant. If you don't have one, [create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal) in the Microsoft Entra admin center.
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- An external tenant. If you don't have one, [create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal.md) in the Microsoft Entra admin center.
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Web** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `https://localhost:5001/signin-oidc`
     - **Front channel logout URL**: `https://localhost:5001/signout-oidc`
-- For development purposes, [create a self signed certificate](howto-create-self-signed-certificate). Refer to [add credentials](how-to-add-credentials) to upload the certificate and record the certificate **Thumbprint**. **Do not use a self signed certificate** for production apps. Use a trusted certificate authority.
-- Associate your app with a user flow in the Microsoft Entra admin center. This user flow can be used across multiple applications. For more information, see [Create self-service sign-up user flows for apps in external tenants](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers) and [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application).
+- For development purposes, [create a self signed certificate](howto-create-self-signed-certificate.md). Refer to [add credentials](how-to-add-credentials.md) to upload the certificate and record the certificate **Thumbprint**. **Do not use a self signed certificate** for production apps. Use a trusted certificate authority.
+- Associate your app with a user flow in the Microsoft Entra admin center. This user flow can be used across multiple applications. For more information, see [Create self-service sign-up user flows for apps in external tenants](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers.md) and [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application.md).
 
 ---
 
@@ -89,7 +89,7 @@ In this section, you create an ASP.NET Core project in Visual Studio Code.
 
 ## Install identity packages
 
-This application uses [Microsoft.Identity.Web](/en-us/entra/msal/dotnet/microsoft-identity-web/) and the related NuGet package must be installed.
+This application uses [Microsoft.Identity.Web](https://learn.microsoft.com/en-us/entra/msal/dotnet/microsoft-identity-web/) and the related NuGet package must be installed.
 
 Use the following snippet to change into the new *identity-client-web-app* folder and install the relevant NuGet package:
 
@@ -108,16 +108,16 @@ Web applications that sign in users by using the Microsoft identity platform are
 | `Instance` | The authentication endpoint to run your app in national clouds. Use one of: - `https://login.microsoftonline.com/` (Azure public cloud) - `https://login.microsoftonline.us/` (Azure US government) - `https://login.microsoftonline.de/` (Microsoft Entra Germany) - `https://login.partner.microsoftonline.cn/` (Microsoft Entra China operated by 21Vianet) |
 | `TenantId` | The identifier of the tenant where the app is registered. **Recommended:** use the tenant ID from the app registration. **Alternatives:**- `organizations` (any work or school account) - `common` (work/school or Microsoft personal account) - `consumers` (Microsoft personal accounts only). |
 | `ClientId` | Identifier of the application (client) obtained from the application registration. |
-| `CertificateThumbprint` | Thumbprint of the certificate uploaded in the Microsoft Entra admin center (see [add credentials](how-to-add-credentials)). |
+| `CertificateThumbprint` | Thumbprint of the certificate uploaded in the Microsoft Entra admin center (see [add credentials](how-to-add-credentials.md)). |
 | `CallbackPath` | Path used to redirect responses; set to `/signin-oidc` for this tutorial. |
 | `DownstreamApi` | Identifier that defines an endpoint for accessing Microsoft Graph. Combine the application URI with the required scope (for example, `user.read`). |
 
 # [External tenant](#tab/external-tenant)
 | Setting | Description |
 | --- | --- |
-| `Authority` | URL of the external tenant where the application is registered. Format: `https://<tenant_subdomain>.ciamlogin.com/`. To obtain your tenant subdomain details, see [Create an external tenant](/en-us/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details). |
+| `Authority` | URL of the external tenant where the application is registered. Format: `https://<tenant_subdomain>.ciamlogin.com/`. To obtain your tenant subdomain details, see [Create an external tenant](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details). |
 | `ClientId` | Identifier of the application (client) obtained from the application registration. |
-| `CertificateThumbprint` | Thumbprint of the certificate obtained from [add credentials](how-to-add-credentials) in the Microsoft Entra admin center. |
+| `CertificateThumbprint` | Thumbprint of the certificate obtained from [add credentials](how-to-add-credentials.md) in the Microsoft Entra admin center. |
 
 ---
 

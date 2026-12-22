@@ -41,7 +41,7 @@ This article explains the components that work to keep your users and applicatio
 
 The following diagram shows how Microsoft Entra ID enables secure remote access to your on-premises applications.
 
-![Diagram of secure remote access through Microsoft Entra application proxy](media/application-proxy-security/secure-remote-access.png)
+![Diagram of secure remote access through Microsoft Entra application proxy](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-security/secure-remote-access.png)
 
 ## Security benefits
 
@@ -67,9 +67,9 @@ If you choose passthrough as your preauthentication method, you don't get this b
 
 Apply richer policy controls before connections to your network are established.
 
-With [Conditional Access](../conditional-access/concept-conditional-access-cloud-apps), you can define restrictions on how users are allowed to access your applications. You can create policies that restrict sign-ins based on location, strength of authentication, and user risk profile.
+With [Conditional Access](../conditional-access/concept-conditional-access-cloud-apps.md), you can define restrictions on how users are allowed to access your applications. You can create policies that restrict sign-ins based on location, strength of authentication, and user risk profile.
 
-You can also use Conditional Access to configure multifactor authentication policies, adding another layer of security to your user authentication. Your applications can also be routed to Microsoft Defender for Cloud Apps via Microsoft Entra Conditional Access to provide real-time monitoring and controls, through [access](/en-us/defender-cloud-apps/access-policy-aad) and [session](/en-us/defender-cloud-apps/session-policy-aad) policies.
+You can also use Conditional Access to configure multifactor authentication policies, adding another layer of security to your user authentication. Your applications can also be routed to Microsoft Defender for Cloud Apps via Microsoft Entra Conditional Access to provide real-time monitoring and controls, through [access](https://learn.microsoft.com/en-us/defender-cloud-apps/access-policy-aad) and [session](https://learn.microsoft.com/en-us/defender-cloud-apps/session-policy-aad) policies.
 
 ### Traffic termination
 
@@ -83,13 +83,13 @@ You don't need to open inbound connections to the corporate network.
 
 Private network connectors only use outbound connections to the Microsoft Entra application proxy service. There's no need to open firewall ports for incoming connections. Traditional proxies require a perimeter network (also known as *demilitarized zone (DMZ)*, or *screened subnet*) and allow unauthenticated connections at the network edge. With application proxy, you don't need a perimeter network because all connections are outbound and take place over a secure channel.
 
-For more information about connectors, see [Understand Microsoft Entra private network connectors](application-proxy-conceptual-connectors).
+For more information about connectors, see [Understand Microsoft Entra private network connectors](application-proxy-conceptual-connectors.md).
 
 ### Cloud-scale analytics and machine learning
 
 Get cutting-edge security protection.
 
-Because it's part of Microsoft Entra ID, application proxy uses [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection), with data from the Microsoft Security Response Center and Digital Crimes Unit. Together they proactively identify compromised accounts and offer protection from high-risk sign-ins. Numerous factors determine which sign-in attempts are high risk. These factors include infected devices, anonymizing networks, and atypical or unlikely locations.
+Because it's part of Microsoft Entra ID, application proxy uses [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection.md), with data from the Microsoft Security Response Center and Digital Crimes Unit. Together they proactively identify compromised accounts and offer protection from high-risk sign-ins. Numerous factors determine which sign-in attempts are high risk. These factors include infected devices, anonymizing networks, and atypical or unlikely locations.
 
 Many of these reports and events are already available through an API for integration with your security information and event management (SIEM) systems.
 
@@ -110,7 +110,7 @@ Applications published through application proxy are protected against Distribut
 Microsoft Entra application proxy consists of two parts:
 
 - The cloud-based service: This service runs in the Microsoft cloud, and is where external clients and users connect.
-- [The on-premises connector](application-proxy-conceptual-connectors): An on-premises component, the connector listens for requests from the Microsoft Entra application proxy service and handles connections to internal applications.
+- [The on-premises connector](application-proxy-conceptual-connectors.md): An on-premises component, the connector listens for requests from the Microsoft Entra application proxy service and handles connections to internal applications.
 
 A flow between the connector and the application proxy service is established when:
 

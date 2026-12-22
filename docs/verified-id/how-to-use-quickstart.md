@@ -34,17 +34,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-A [rules definition](rules-and-display-definitions-model#rulesmodel-type) that uses the [idTokenHint attestation](rules-and-display-definitions-model#idtokenhintattestation-type) produces an issuance flow where the relying party application passes claim values in the [issuance request payload](issuance-request-api#issuance-request-payload). The relying party application is responsible for passing the required claim values in the request. The application determines how to gather the claim values.
+A [rules definition](rules-and-display-definitions-model.md#rulesmodel-type) that uses the [idTokenHint attestation](rules-and-display-definitions-model.md#idtokenhintattestation-type) produces an issuance flow where the relying party application passes claim values in the [issuance request payload](issuance-request-api.md#issuance-request-payload). The relying party application is responsible for passing the required claim values in the request. The application determines how to gather the claim values.
 
 ## Create a custom credential
 
 In the **Azure portal**, when you select **Add credential**, you get the option to launch two quickstarts. Select **custom credential**, and then select **Next**.
 
-![Screenshot of the Issue credentials quickstart for creating a custom credential.](media/how-to-use-quickstart/quickstart-startscreen.png)
+![Screenshot of the Issue credentials quickstart for creating a custom credential.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart/quickstart-startscreen.png)
 
 On the **Create a new credential** page, enter the JSON code for the rules and display definitions. In the **Credential name** box, give the credential a type name. To create the credential, select **Create**.
 
-![Screenshot of the Create a new credential page, displaying JSON samples for the rules and display files.](media/how-to-use-quickstart/quickstart-create-new.png)
+![Screenshot of the Create a new credential page, displaying JSON samples for the rules and display files.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart/quickstart-create-new.png)
 
 ## Sample JSON display definitions
 
@@ -129,4 +129,4 @@ Before you can configure your sample code to issue and verify using custom crede
 
 The easiest way to find this information for a custom credential is to go to your credential in the Azure portal. Select **Issue credential**. There you have access to a text box with a JSON payload for the Request Service API. Replace the placeholder values with your environment's information. The issuer’s DID is the authority value.
 
-![Screenshot of the quickstart custom credential issue.](media/how-to-use-quickstart/quickstart-config-sample-2.png)
+![Screenshot of the quickstart custom credential issue.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-to-use-quickstart/quickstart-config-sample-2.png)

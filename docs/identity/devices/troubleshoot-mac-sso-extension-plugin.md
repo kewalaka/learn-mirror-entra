@@ -35,11 +35,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Troubleshooting the Microsoft Enterprise SSO Extension plugin on Apple devices - Microsoft Entra ID
 
-This article provides troubleshooting guidance used by administrators to resolve issues with deploying and using the [Enterprise SSO plugin](../../identity-platform/apple-sso-plugin). The Apple SSO extension can be deployed to iOS/iPadOS and macOS.
+This article provides troubleshooting guidance used by administrators to resolve issues with deploying and using the [Enterprise SSO plugin](../../identity-platform/apple-sso-plugin.md). The Apple SSO extension can be deployed to iOS/iPadOS and macOS.
 
-Organizations can opt to deploy SSO to their corporate devices to provide a better experience for their end users. On Apple platforms, this process involves implementing Single Sign On (SSO) via [Primary Refresh Tokens](concept-primary-refresh-token). SSO relieves end users of the burden of excessive authentication prompts.
+Organizations can opt to deploy SSO to their corporate devices to provide a better experience for their end users. On Apple platforms, this process involves implementing Single Sign On (SSO) via [Primary Refresh Tokens](concept-primary-refresh-token.md). SSO relieves end users of the burden of excessive authentication prompts.
 
-Microsoft has implemented a plugin built on top of Apple's SSO framework, which provides brokered authentication for applications integrated with Microsoft Entra ID. For more information, see the article [Microsoft Enterprise SSO plug-in for Apple devices](../../identity-platform/apple-sso-plugin).
+Microsoft has implemented a plugin built on top of Apple's SSO framework, which provides brokered authentication for applications integrated with Microsoft Entra ID. For more information, see the article [Microsoft Enterprise SSO plug-in for Apple devices](../../identity-platform/apple-sso-plugin.md).
 
 ## Extension types
 
@@ -59,17 +59,17 @@ Microsoft has implementations for brokered authentication for the following clie
 | Android | Microsoft Authenticator or Microsoft Intune Company Portal |
 | macOS | Microsoft Intune Company Portal (via SSO Extension) |
 
-All Microsoft broker applications use a key artifact known as a Primary Refresh Token (PRT), which is a JSON Web Token (JWT) used to acquire access tokens for applications and web resources secured with Microsoft Entra ID. When deployed through an MDM, the Enterprise SSO extension for macOS or iOS obtains a PRT that is similar to the PRTs used on Windows devices by the Web Account Manager (WAM). For more information, see the article [What is a Primary Refresh Token](concept-primary-refresh-token).
+All Microsoft broker applications use a key artifact known as a Primary Refresh Token (PRT), which is a JSON Web Token (JWT) used to acquire access tokens for applications and web resources secured with Microsoft Entra ID. When deployed through an MDM, the Enterprise SSO extension for macOS or iOS obtains a PRT that is similar to the PRTs used on Windows devices by the Web Account Manager (WAM). For more information, see the article [What is a Primary Refresh Token](concept-primary-refresh-token.md).
 
 ## Troubleshooting model
 
 The following flowchart outlines a logical flow for approaching troubleshooting the SSO Extension. The rest of this article goes into detail on the steps depicted in this flowchart. The troubleshooting can be broken down into two separate focus areas: Deployment and Application Auth Flow.
 
 # [iOS](#tab/flowchart-ios)
-[![Screenshot of flowchart showing the troubleshooting process flow for Apple SSO extension on iOS devices.](media/troubleshoot-mac-sso-extension-plugin/ios-enterprise-sso-tsg-model.png)](media/troubleshoot-mac-sso-extension-plugin/ios-enterprise-sso-tsg-model.png#lightbox)
+[![Screenshot of flowchart showing the troubleshooting process flow for Apple SSO extension on iOS devices.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/ios-enterprise-sso-tsg-model.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/ios-enterprise-sso-tsg-model.png#lightbox)
 
 # [macOS](#tab/flowchart-macos)
-[![Screenshot of flowchart showing the troubleshooting process flow for Apple SSO extension on macOS devices.](media/troubleshoot-mac-sso-extension-plugin/macos-enterprise-sso-tsg-model.png)](media/troubleshoot-mac-sso-extension-plugin/macos-enterprise-sso-tsg-model.png#lightbox)
+[![Screenshot of flowchart showing the troubleshooting process flow for Apple SSO extension on macOS devices.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/macos-enterprise-sso-tsg-model.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/macos-enterprise-sso-tsg-model.png#lightbox)
 
 ---
 
@@ -110,7 +110,7 @@ Most issues that customers encounter stem from either improper Mobile Device Man
 - macOS operating system: **version 10.15 (Catalina)** or greater.
 - iOS operating system: **version 13** or greater.
 - Device managed by any MDM vendor that supports [Apple macOS and/or iOS](https://support.apple.com/guide/deployment/dep1d7afa557/web) (MDM Enrollment).
-- Authentication Broker Software installed: [**Microsoft Intune Company Portal**](/en-us/mem/intune/apps/apps-company-portal-macos) or [**Microsoft Authenticator for iOS**](https://support.microsoft.com/account-billing/download-and-install-the-microsoft-authenticator-app-351498fc-850a-45da-b7b6-27e523b8702a).
+- Authentication Broker Software installed: [**Microsoft Intune Company Portal**](https://learn.microsoft.com/en-us/mem/intune/apps/apps-company-portal-macos) or [**Microsoft Authenticator for iOS**](https://support.microsoft.com/account-billing/download-and-install-the-microsoft-authenticator-app-351498fc-850a-45da-b7b6-27e523b8702a).
 
 #### Check macOS operating system version
 
@@ -138,11 +138,11 @@ Use the following steps to check the operating system (OS) version on the macOS 
 
 Use the following steps to check the operating system (OS) version on the iOS device. Apple SSO Extension profiles are only deployed to devices running **iOS 13** or greater. You can check the iOS version from the **Settings app**. Open the **Settings app**:
 
-![Screenshot showing iOS Settings app icon.](media/troubleshoot-mac-sso-extension-plugin/settings-app.jpg)
+![Screenshot showing iOS Settings app icon.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/settings-app.jpg)
 
 Navigate to **General** and then **About**. This screen lists information about the device, including the iOS version number:
 
-![Screenshot showing iOS version in the Settings app.](media/troubleshoot-mac-sso-extension-plugin/ios-version.png)
+![Screenshot showing iOS version in the Settings app.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/ios-version.png)
 
 #### MDM deployment of SSO extension configuration profile
 
@@ -154,12 +154,12 @@ Apple requires devices are enrolled into an MDM for the SSO extension to be depl
 
 The following table provides specific MDM installation guidance depending on which OS you're deploying the extension to:
 
-- [**iOS/iPadOS**: Deploy the Microsoft Enterprise SSO plug-in](/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-ios-ipados-with-intune)
-- [**macOS**: Deploy the Microsoft Enterprise SSO plug-in](/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-macos-with-intune)
+- [**iOS/iPadOS**: Deploy the Microsoft Enterprise SSO plug-in](https://learn.microsoft.com/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-ios-ipados-with-intune)
+- [**macOS**: Deploy the Microsoft Enterprise SSO plug-in](https://learn.microsoft.com/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-macos-with-intune)
 
 Important
 
-Although, any MDM is supported for deploying the SSO Extension, many organizations implement [**device-based Conditional Access polices**](../conditional-access/concept-conditional-access-grant#require-device-to-be-marked-as-compliant) by way of evaluating MDM compliance policies. If a third-party MDM is being used, ensure that the MDM vendor supports [**Intune Partner Compliance**](/en-us/mem/intune/protect/device-compliance-partners) if you would like to use device-based Conditional Access policies. When the SSO Extension is deployed via Intune or an MDM provider that supports Intune Partner Compliance, the extension can pass the device certificate to Microsoft Entra ID so that device authentication can be completed.
+Although, any MDM is supported for deploying the SSO Extension, many organizations implement [**device-based Conditional Access polices**](../conditional-access/concept-conditional-access-grant.md#require-device-to-be-marked-as-compliant) by way of evaluating MDM compliance policies. If a third-party MDM is being used, ensure that the MDM vendor supports [**Intune Partner Compliance**](https://learn.microsoft.com/en-us/mem/intune/protect/device-compliance-partners) if you would like to use device-based Conditional Access policies. When the SSO Extension is deployed via Intune or an MDM provider that supports Intune Partner Compliance, the extension can pass the device certificate to Microsoft Entra ID so that device authentication can be completed.
 
 #### Validate Networking Configuration on macOS device
 
@@ -178,7 +178,7 @@ sudo sysdiagnose -f ~/Desktop/
 
 The sysdiagnose will be saved to your desktop as a .tar.gz archive. Extract the archive and open the **system\_logs.logarchive** file. This will open in the Console application. Search for **com.apple.appsso** and change the filter to **SUBSYSTEM**:
 
-[![Screenshot showing sysdiagnose.](media/troubleshoot-mac-sso-extension-plugin/sysdiagnose-console.png)](media/troubleshoot-mac-sso-extension-plugin/sysdiagnose-console.png#lightbox)
+[![Screenshot showing sysdiagnose.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/sysdiagnose-console.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/sysdiagnose-console.png#lightbox)
 
 Look for events stating that there are Associated Domain failures, especially related to Microsoft domains, such as login.microsoftonline.com. These events might indicate TLS inspection issues, which will prevent the SSO Extension from working properly. Apple domains will not appear in the sysdiagnose log, even if they are impacted by an unsupported TLS inspection configuration.
 
@@ -186,7 +186,7 @@ Look for events stating that there are Associated Domain failures, especially re
 
 Apple provides a macOS tool for checking a number of common configuration issues called the Mac Evaluation Utility. This tool can be downloaded from [AppleSeed for IT](https://beta.apple.com/for-it/). If you have access to AppleSeed for IT then download the Mac Evaluation Utility from the Resources area. After installing the application, run an evaluation. Once the evaluation is complete, navigate to **HTTPS Interception** --&gt; **Additional Content** --&gt; and check the two items below:
 
-[![Screenshot showing the Mac Evaluation Utility.](media/troubleshoot-mac-sso-extension-plugin/mac-evaluation-utility.png)](media/troubleshoot-mac-sso-extension-plugin/mac-evaluation-utility.png#lightbox)
+[![Screenshot showing the Mac Evaluation Utility.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/mac-evaluation-utility.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/mac-evaluation-utility.png#lightbox)
 
 If these checks have a warning or error then there might be TLS inspection occurring on the device. Work with your network team to exempt \***.cdn-apple.com** and \***.networking.apple** from TLS inspection.
 
@@ -252,7 +252,7 @@ Assuming the MDM administrator has followed the steps in the previous section MD
 2. When the **System Settings** appears type **Profiles** and hit **return**.
 3. This action should bring up the **Profiles** panel.
 
-    ![Screenshot showing configuration profiles.](media/troubleshoot-mac-sso-extension-plugin/profiles-within-system-settings.png)
+    ![Screenshot showing configuration profiles.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/profiles-within-system-settings.png)
 
     | Screenshot callout | Description |
     | --- | --- |
@@ -264,7 +264,7 @@ Assuming the MDM administrator has followed the steps in the previous section MD
     Depending on the type of MDM being used, there could be several profiles listed and their naming scheme is arbitrary depending on the MDM configuration. Select each one and inspect that the **Settings** row indicates that it is a **Single Sign On Extension**.
 4. Double-click on the configuration profile that matches a **Settings** value of **Single Sign On Extension**.
 
-    ![Screenshot showing SSO extension configuration profile.](media/troubleshoot-mac-sso-extension-plugin/sso-extension-config-profile.png)
+    ![Screenshot showing SSO extension configuration profile.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/sso-extension-config-profile.png)
 
     | Screenshot callout | Configuration profile setting | Description |
     | --- | --- | --- |
@@ -273,7 +273,7 @@ Assuming the MDM administrator has followed the steps in the previous section MD
     | **3** | **Settings: Single Sign On Extension** | Indicates that this configuration profile is an **Apple SSO Extension** type. |
     | **4** | **Extension** | Identifier that maps to the **bundle ID** of the application that is running the **Microsoft Enterprise Extension Plugin**. The identifier must **always** be set to **`com.microsoft.CompanyPortalMac.ssoextension`** and the Team Identifier must appear as **(UBF8T346G9)** if the profile is installed on a macOS device. If any values differ, then the MDM doesn't invoke the extension correctly. |
     | **5** | **Type** | The **Microsoft Enterprise SSO Extension** must **always** be set to a **Redirect** extension type. For more information, see Redirect vs Credential Extension Types. |
-    | **6** | **URLs** | The login URLs belonging to the Identity Provider **(Microsoft Entra ID)**. See list of [supported URLs](../../identity-platform/apple-sso-plugin#manual-configuration-for-other-mdm-services). |
+    | **6** | **URLs** | The login URLs belonging to the Identity Provider **(Microsoft Entra ID)**. See list of [supported URLs](../../identity-platform/apple-sso-plugin.md#manual-configuration-for-other-mdm-services). |
 
     All Apple SSO Redirect Extensions must have the following MDM Payload components in the configuration profile:
 
@@ -282,11 +282,11 @@ Assuming the MDM administrator has followed the steps in the previous section MD
     | **Extension Identifier** | Includes both the Bundle Identifier and Team Identifier of the application on the macOS device, running the Extension. Note: The Microsoft Enterprise SSO Extension should always be set to: **com.microsoft.CompanyPortalMac.ssoextension (UBF8T346G9)** to inform the macOS operating system that the extension client code is part of the **Intune Company Portal application**. |
     | **Type** | Must be set to **Redirect** to indicate a **Redirect Extension** type. |
     | **URLs** | Endpoint URLs of the identity provider (Microsoft Entra ID), where the operating system routes authentication requests to the extension. |
-    | **Optional Extension Specific Configuration** | Dictionary values that can act as configuration parameters. In the context of Microsoft Enterprise SSO Extension, these configuration parameters are called feature flags. See [feature flag definitions](../../identity-platform/apple-sso-plugin#more-configuration-options). |
+    | **Optional Extension Specific Configuration** | Dictionary values that can act as configuration parameters. In the context of Microsoft Enterprise SSO Extension, these configuration parameters are called feature flags. See [feature flag definitions](../../identity-platform/apple-sso-plugin.md#more-configuration-options). |
 
     Note
 
-    The MDM definitions for Apple's SSO Extension profile can be referenced in the article [Extensible Single Sign-on MDM payload settings for Apple devices](https://support.apple.com/guide/deployment/depfd9cdf845/web) Microsoft has implemented our extension based on this schema. See [Microsoft Enterprise SSO plug-in for Apple devices](../../identity-platform/apple-sso-plugin#manual-configuration-for-other-mdm-services)
+    The MDM definitions for Apple's SSO Extension profile can be referenced in the article [Extensible Single Sign-on MDM payload settings for Apple devices](https://support.apple.com/guide/deployment/depfd9cdf845/web) Microsoft has implemented our extension based on this schema. See [Microsoft Enterprise SSO plug-in for Apple devices](../../identity-platform/apple-sso-plugin.md#manual-configuration-for-other-mdm-services)
 5. To verify that the correct profile for the Microsoft Enterprise SSO Extension is installed, the **Extension** field should match: **com.microsoft.CompanyPortalMac.ssoextension (UBF8T346G9)**.
 6. Take note of the **Installed** field in the configuration profile as it can be a useful troubleshooting indicator, when changes are made to its configuration.
 
@@ -302,14 +302,14 @@ If the SSO extension configuration profile doesn't appear in the **Profiles** li
 2. Double-click on the **Console** application.
 3. Click the **Start** button to enable the Console trace logging.
 
-    ![Screenshot showing the Console app and the start button being clicked.](media/troubleshoot-mac-sso-extension-plugin/console-window-start-button.png)
+    ![Screenshot showing the Console app and the start button being clicked.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/console-window-start-button.png)
 4. Have the MDM administrator try to redeploy the config profile to this macOS device/user and force a sync cycle.
 5. Type **subsystem:com.apple.ManagedClient** into the **search bar** and hit **return**.
 
-    ![Screenshot showing the Console app with the subsystem filter.](media/troubleshoot-mac-sso-extension-plugin/console-subsystem-filter.png)
+    ![Screenshot showing the Console app with the subsystem filter.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/console-subsystem-filter.png)
 6. Where the cursor is flashing in the **search bar** type **message:Extensible**.
 
-    ![Screenshot showing the console being further filtered on the message field.](media/troubleshoot-mac-sso-extension-plugin/filter-console-message-extensible.png)
+    ![Screenshot showing the console being further filtered on the message field.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/filter-console-message-extensible.png)
 7. You should now see the MDM Console logs filtered on **Extensible SSO** configuration profile activities. The following screenshot shows a log entry **Installed configuration profile**, showing that the configuration profile was installed.
 
 ## Application auth flow troubleshooting
@@ -322,8 +322,8 @@ Once deployed the **Microsoft Enterprise SSO Extension for Apple devices** suppo
 
 | Application type | Interactive auth | Silent auth | Description | Examples |
 | --- | --- | --- | --- | --- |
-| [**Native MSAL App**](../../identity-platform/apple-sso-plugin#applications-that-use-msal) | X | X | MSAL (Microsoft Authentication Library) is an application developer framework tailored for building applications with the Microsoft identity platform (Microsoft Entra ID).Apps built on **MSAL version 1.1 or greater** are able to integrate with the Microsoft Enterprise SSO Extension.*If the application is SSO extension (broker) aware it utilizes the extension without any further configuration* for more information, see our [MSAL developer sample documentation](https://github.com/AzureAD/microsoft-authentication-library-for-objc). | Microsoft To Do |
-| [**Non-MSAL Native/Browser SSO**](../../identity-platform/apple-sso-plugin#applications-that-dont-use-msal) |  | X | Applications that use Apple networking technologies or webviews can be configured to obtain a shared credential from the SSO ExtensionFeature flags must be configured to ensure that the bundle ID for each app is allowed to obtain the shared credential (PRT). | Microsoft WordSafariMicrosoft EdgeVisual Studio |
+| [**Native MSAL App**](../../identity-platform/apple-sso-plugin.md#applications-that-use-msal) | X | X | MSAL (Microsoft Authentication Library) is an application developer framework tailored for building applications with the Microsoft identity platform (Microsoft Entra ID).Apps built on **MSAL version 1.1 or greater** are able to integrate with the Microsoft Enterprise SSO Extension.*If the application is SSO extension (broker) aware it utilizes the extension without any further configuration* for more information, see our [MSAL developer sample documentation](https://github.com/AzureAD/microsoft-authentication-library-for-objc). | Microsoft To Do |
+| [**Non-MSAL Native/Browser SSO**](../../identity-platform/apple-sso-plugin.md#applications-that-dont-use-msal) |  | X | Applications that use Apple networking technologies or webviews can be configured to obtain a shared credential from the SSO ExtensionFeature flags must be configured to ensure that the bundle ID for each app is allowed to obtain the shared credential (PRT). | Microsoft WordSafariMicrosoft EdgeVisual Studio |
 
 Important
 
@@ -345,7 +345,7 @@ Not all Microsoft first-party native applications use the MSAL framework. At the
     % osascript -e 'id of app "Microsoft Edge"'
     com.microsoft.edgemac
     ```
-4. Now that the bundle ID(s) have been gathered, follow our [guidance to configure the feature flags](../../identity-platform/apple-sso-plugin#enable-sso-for-all-apps-with-a-specific-bundle-id-prefix) to ensure that **Non-MSAL Native/Browser SSO apps** can utilize the SSO Extension. **Note: All bundle ids are case sensitive for the Feature flag configuration**.
+4. Now that the bundle ID(s) have been gathered, follow our [guidance to configure the feature flags](../../identity-platform/apple-sso-plugin.md#enable-sso-for-all-apps-with-a-specific-bundle-id-prefix) to ensure that **Non-MSAL Native/Browser SSO apps** can utilize the SSO Extension. **Note: All bundle ids are case sensitive for the Feature flag configuration**.
 
 Caution
 
@@ -353,7 +353,7 @@ Applications that do not use Apple Networking technologies (**like WKWebview and
 
 ### Bootstrapping
 
-By default, only MSAL apps invoke the SSO Extension, and then in turn the Extension acquires a shared credential (PRT) from Microsoft Entra ID. However, the **Safari** browser application or other **Non-MSAL** applications can be configured to acquire the PRT. See [Allow users to sign in from applications that don't use MSAL and the Safari browser](../../identity-platform/apple-sso-plugin#allow-users-to-sign-in-from-applications-that-dont-use-msal-and-the-safari-browser). After the SSO extension acquires a PRT, it will store the credential in the user login Keychain. Next, check to ensure that the PRT is present in the user's keychain:
+By default, only MSAL apps invoke the SSO Extension, and then in turn the Extension acquires a shared credential (PRT) from Microsoft Entra ID. However, the **Safari** browser application or other **Non-MSAL** applications can be configured to acquire the PRT. See [Allow users to sign in from applications that don't use MSAL and the Safari browser](../../identity-platform/apple-sso-plugin.md#allow-users-to-sign-in-from-applications-that-dont-use-msal-and-the-safari-browser). After the SSO extension acquires a PRT, it will store the credential in the user login Keychain. Next, check to ensure that the PRT is present in the user's keychain:
 
 #### Checking keychain access for PRT
 
@@ -364,7 +364,7 @@ By default, only MSAL apps invoke the SSO Extension, and then in turn the Extens
     - Ensure that the **All Items** is selected.
     - In the search bar, on the right-hand side, type `primaryrefresh` (To filter).
 
-    ![screenshot showing how to find the PRT in Keychain access app.](media/troubleshoot-mac-sso-extension-plugin/prt-located-in-keychain-access.png)
+    ![screenshot showing how to find the PRT in Keychain access app.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/prt-located-in-keychain-access.png)
 
     | Screenshot callout | Keychain credential component | Description |
     | --- | --- | --- |
@@ -388,7 +388,7 @@ Now that the PRT (shared credential) has been verified, before doing any deeper 
 
 Scenario: An application developed to use MSAL (Example: **Microsoft To Do** client) that is running on an Apple device needs to sign the user in with their Microsoft Entra account in order to access a Microsoft Entra protected service (Example: **Microsoft To Do Service**).
 
-![A GIF animation showing the authentication flow of an MSAL app with a PRT.](media/troubleshoot-mac-sso-extension-plugin/macos-prt-msal-app.gif)
+![A GIF animation showing the authentication flow of an MSAL app with a PRT.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/macos-prt-msal-app.gif)
 
 1. MSAL-developed applications invoke the SSO extension directly, and send the PRT to the Microsoft Entra token endpoint along with the application's request for a token for a Microsoft Entra protected resource
 2. Microsoft Entra ID validates the PRT credential, and returns an application-specific token back to the SSO extension broker
@@ -399,7 +399,7 @@ Scenario: An application developed to use MSAL (Example: **Microsoft To Do** cli
 
 Scenario: A user on an Apple device opens up the Safari web browser (or any Non-MSAL native app that supports the Apple Networking Stack) to sign into a Microsoft Entra protected resource (Example: `https://office.com`).
 
-![An animation showing the high level authentication flow of a Non-MSAL app using the SSO Extension.](media/troubleshoot-mac-sso-extension-plugin/macos-prt-non-msal-app.gif)
+![An animation showing the high level authentication flow of a Non-MSAL app using the SSO Extension.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/macos-prt-non-msal-app.gif)
 
 1. Using a Non-MSAL application (Example: **Safari**), the user attempts to sign into a Microsoft Entra integrated application (Example: office.com) and is redirected to obtain a token from Microsoft Entra ID
 2. As long as the Non-MSAL application is allow-listed in the MDM payload configuration, the Apple network stack intercepts the authentication request and redirects the request to the SSO Extension broker
@@ -418,7 +418,7 @@ One of the most useful tools to troubleshoot various issues with the SSO extensi
 2. Double-click on the **Company Portal** application.
 3. When the **Company Portal** loads, navigate to the top menu bar: **Help**-&gt;**Save diagnostic report**. There's no need to Sign into the app.
 
-    ![Screenshot showing how to navigate the Help top menu to Save the diagnostic report.](media/troubleshoot-mac-sso-extension-plugin/company-portal-help-save-diagnostic.png)
+    ![Screenshot showing how to navigate the Help top menu to Save the diagnostic report.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/company-portal-help-save-diagnostic.png)
 4. Save the Company Portal Log archive to place of your choice (for example: Desktop).
 5. Open the **CompanyPortal.zip** archive and Open the **SSOExtension.log** file with any text editor.
 
@@ -464,26 +464,26 @@ It isn't possible to view iOS SSO Extension logs in real time, as it is on macOS
 
 1. Open the Microsoft Authenticator app:
 
-    ![Screenshot showing the icon of the Microsoft Authenticator app on iOS.](media/troubleshoot-mac-sso-extension-plugin/auth-app.jpg)
+    ![Screenshot showing the icon of the Microsoft Authenticator app on iOS.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/auth-app.jpg)
 2. Press the menu button in the upper left:
 
-    ![Screenshot showing the location of the menu button in the Microsoft Authenticator app.](media/troubleshoot-mac-sso-extension-plugin/auth-app-menu-button.png)
+    ![Screenshot showing the location of the menu button in the Microsoft Authenticator app.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/auth-app-menu-button.png)
 3. Choose the "Send feedback" option:
 
-    ![Screenshot showing the location of the send feedback option in the Microsoft Authenticator app.](media/troubleshoot-mac-sso-extension-plugin/auth-app-send-feedback.png)
+    ![Screenshot showing the location of the send feedback option in the Microsoft Authenticator app.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/auth-app-send-feedback.png)
 4. Choose the "Having trouble" option:
 
-    ![Screenshot showing the location of having trouble option in the Microsoft Authenticator app.](media/troubleshoot-mac-sso-extension-plugin/auth-app-having-trouble.png)
+    ![Screenshot showing the location of having trouble option in the Microsoft Authenticator app.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/auth-app-having-trouble.png)
 5. Press the View diagnostic data option:
 
-    ![Screenshot showing the view diagnostic data button in the Microsoft Authenticator app.](media/troubleshoot-mac-sso-extension-plugin/auth-app-view-diagnostic-data.png)
+    ![Screenshot showing the view diagnostic data button in the Microsoft Authenticator app.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/auth-app-view-diagnostic-data.png)
 
     Tip
 
     If you are working with Microsoft Support, at this stage you can press the **Send** button to send the logs to support. This will provide you with an Incident ID, which you can provide to your Microsoft Support contact.
 6. Press the "Copy all" button to copy the logs to your iOS device's clipboard. You can then save the log files elsewhere for review or send them via email or other file sharing methods:
 
-    ![Screenshot showing the Copy all logs option in the Microsoft Authenticator app.](media/troubleshoot-mac-sso-extension-plugin/auth-app-copy-all-logs.png)
+    ![Screenshot showing the Copy all logs option in the Microsoft Authenticator app.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/auth-app-copy-all-logs.png)
 
 ### Understanding the SSO extension logs
 
@@ -506,7 +506,7 @@ The SSO extension logs are extremely verbose, especially when looking at Keychai
 
 The SSO extension logs are broken down into columns. The following screenshot shows the column breakdown of the logs:
 
-![Screenshot showing the column structure of the SSO extension logs.](media/troubleshoot-mac-sso-extension-plugin/sso-extension-column-structure.png)
+![Screenshot showing the column structure of the SSO extension logs.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/sso-extension-column-structure.png)
 
 | Column | Column name | Description |
 | --- | --- | --- |
@@ -521,20 +521,20 @@ The SSO extension logs are broken down into columns. The following screenshot sh
 
 #### Feature flag configuration
 
-During the MDM configuration of the Microsoft Enterprise SSO Extension, an optional extension specific data can be sent as instructions to change how the SSO extension behaves. These configuration specific instructions are known as **Feature Flags**. The Feature Flag configuration is especially important for Non-MSAL/Browser SSO authorization requests types, as the Bundle ID can determine if the Extension is invoked or not. See [Feature Flag documentation](../../identity-platform/apple-sso-plugin#more-configuration-options). Every authorization request begins with a Feature Flag configuration report. The following screenshot walks through an example feature flag configuration:
+During the MDM configuration of the Microsoft Enterprise SSO Extension, an optional extension specific data can be sent as instructions to change how the SSO extension behaves. These configuration specific instructions are known as **Feature Flags**. The Feature Flag configuration is especially important for Non-MSAL/Browser SSO authorization requests types, as the Bundle ID can determine if the Extension is invoked or not. See [Feature Flag documentation](../../identity-platform/apple-sso-plugin.md#more-configuration-options). Every authorization request begins with a Feature Flag configuration report. The following screenshot walks through an example feature flag configuration:
 
-![Screenshot showing an example feature flag configuration of the Microsoft SSO Extension.](media/troubleshoot-mac-sso-extension-plugin/feature-flag-configuration.png)
+![Screenshot showing an example feature flag configuration of the Microsoft SSO Extension.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/feature-flag-configuration.png)
 
 | Callout | Feature flag | Description |
 | --- | --- | --- |
-| **1** | **[browser_sso_interaction_enabled](../../identity-platform/apple-sso-plugin#allow-users-to-sign-in-from-applications-that-dont-use-msal-and-the-safari-browser)** | Non-MSAL or Safari browser can bootstrap a PRT |
+| **1** | **[browser_sso_interaction_enabled](../../identity-platform/apple-sso-plugin.md#allow-users-to-sign-in-from-applications-that-dont-use-msal-and-the-safari-browser)** | Non-MSAL or Safari browser can bootstrap a PRT |
 | **2** | **browser\_sso\_disable\_mfa** | (Now deprecated) During bootstrapping of the PRT credential, by default MFA is required. Notice this configuration is set to **null** which means that the default configuration is enforced |
-| **3** | **[disable_explicit_app_prompt](../../identity-platform/apple-sso-plugin#disable-oauth-2-application-prompts)** | Replaces **prompt=login** authentication requests from applications to reduce prompting |
-| **4** | **[AppPrefixAllowList](../../identity-platform/apple-sso-plugin#enable-sso-for-all-apps-with-a-specific-bundle-id-prefix)** | Any Non-MSAL application that has a Bundle ID that starts with **`com.microsoft.`** can be intercepted and handled by the SSO extension broker |
+| **3** | **[disable_explicit_app_prompt](../../identity-platform/apple-sso-plugin.md#disable-oauth-2-application-prompts)** | Replaces **prompt=login** authentication requests from applications to reduce prompting |
+| **4** | **[AppPrefixAllowList](../../identity-platform/apple-sso-plugin.md#enable-sso-for-all-apps-with-a-specific-bundle-id-prefix)** | Any Non-MSAL application that has a Bundle ID that starts with **`com.microsoft.`** can be intercepted and handled by the SSO extension broker |
 
 Important
 
-Feature flags set to **null** means that their **default** configuration is in place. Check **[Feature Flag documentation](../../identity-platform/apple-sso-plugin#more-configuration-options)** for more details
+Feature flags set to **null** means that their **default** configuration is in place. Check **[Feature Flag documentation](../../identity-platform/apple-sso-plugin.md#more-configuration-options)** for more details
 
 #### MSAL native application sign-in flow
 
@@ -557,7 +557,7 @@ The sample log snippets that follows, have been annotated with comment headers /
 
 The user clicks on the **Call Microsoft Graph API** button to invoke the sign-in process.
 
-![Screenshot showing MSAL example app for macOS launched with Call Microsoft Graph API button.](media/troubleshoot-mac-sso-extension-plugin/msal-macos-example-click-call-microsoft-graph.png)
+![Screenshot showing MSAL example app for macOS launched with Call Microsoft Graph API button.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/msal-macos-example-click-call-microsoft-graph.png)
 
 ```SSOExtensionLogs
 //////////////////////////
@@ -627,13 +627,13 @@ The logging sample can be broken down into three segments:
 
 The SSO Webview Controller appears and user is prompted to enter their Microsoft Entra login (UPN/email)
 
-![Screenshot showing the Apple SSO prompt with a User information being entered and more information callout.](media/troubleshoot-mac-sso-extension-plugin/sso-webview-controller-prompt.png)
+![Screenshot showing the Apple SSO prompt with a User information being entered and more information callout.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/sso-webview-controller-prompt.png)
 
 Note
 
 Clicking on the ***i*** in the bottom left corner of the webview controller displays more information about the SSO extension and the specifics about the app that has invoked it.
 
-![Screenshot showing the more information details about the SSO extension from the prompt SSO screen.](media/troubleshoot-mac-sso-extension-plugin/about-single-sign-on-i-flyout.png) After the user successfully enters their Microsoft Entra credentials, the following log entries are written to the SSO extension logs
+![Screenshot showing the more information details about the SSO extension from the prompt SSO screen.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/about-single-sign-on-i-flyout.png) After the user successfully enters their Microsoft Entra credentials, the following log entries are written to the SSO extension logs
 
 ```
 SSOExtensionLogs
@@ -711,7 +711,7 @@ Finished SSO request.
 
 At this point in the authentication/authorization flow, the PRT has been bootstrapped and it should be visible in the macOS keychain access. See Checking Keychain Access for PRT. The **MSAL macOS sample** application uses the access token received from the Microsoft SSO Extension Broker to display the user's information.
 
-Next, examine server-side [Microsoft Entra sign-in logs](../monitoring-health/concept-sign-in-log-activity-details) based on the correlation ID collected from the client-side SSO extension logs. For more information, see [Sign-in logs in Microsoft Entra ID](../monitoring-health/concept-sign-ins).
+Next, examine server-side [Microsoft Entra sign-in logs](../monitoring-health/concept-sign-in-log-activity-details.md) based on the correlation ID collected from the client-side SSO extension logs. For more information, see [Sign-in logs in Microsoft Entra ID](../monitoring-health/concept-sign-ins.md).
 
 ###### View Microsoft Entra sign-in logs by correlation ID filter
 
@@ -722,11 +722,11 @@ Next, examine server-side [Microsoft Entra sign-in logs](../monitoring-health/co
 
 For the MSAL Interactive Login Flow, we expect to see an interactive sign-in for the resource **Microsoft Authentication Broker** service. This event is where the user entered their password to bootstrap the PRT.
 
-![Screenshot showing the interactive User Sign-ins from Microsoft Entra ID showing an interactive sign into the Microsoft Authentication Broker Service.](media/troubleshoot-mac-sso-extension-plugin/msal-interactive-azure-ad-details-interactive.png)
+![Screenshot showing the interactive User Sign-ins from Microsoft Entra ID showing an interactive sign into the Microsoft Authentication Broker Service.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/msal-interactive-azure-ad-details-interactive.png)
 
 There are also non-interactive sign-in events, due to the fact the PRT is used to acquire the access token for the client application's request. Follow the View Microsoft Entra sign-in logs by Correlation ID Filter but in step 2, select **User sign-ins (non-interactive)**.
 
-![Screenshot showing how the SSO extension uses the PRT to acquire an access token for the Microsoft Graph.](media/troubleshoot-mac-sso-extension-plugin/msal-interactive-azure-ad-details-non-interactive-microsoft-graph.png)
+![Screenshot showing how the SSO extension uses the PRT to acquire an access token for the Microsoft Graph.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/msal-interactive-azure-ad-details-non-interactive-microsoft-graph.png)
 
 | Sign-in log attribute | Description |
 | --- | --- |
@@ -801,7 +801,7 @@ The logging sample can be broken down into two segments:
 
 We can again take the **correlation Id** obtained from the client-side **SSO Extension** logs and cross reference with the server-side Microsoft Entra sign-in logs.
 
-![Screenshot showing the Microsoft Entra silent sign-in request using the Enterprise SSO Broker plugin.](media/troubleshoot-mac-sso-extension-plugin/msal-silent-azure-ad-sign-ins-access-token.png)
+![Screenshot showing the Microsoft Entra silent sign-in request using the Enterprise SSO Broker plugin.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/msal-silent-azure-ad-sign-ins-access-token.png)
 
 The Microsoft Entra Sign-in shows identical information to the Microsoft Graph resource from the **login** operation in the previous interactive login section.
 
@@ -862,7 +862,7 @@ Request complete
 
 Next, use the correlation ID obtained from the Browser SSO extension logs to cross-reference the Microsoft Entra sign-in logs.
 
-![Screenshot showing cross reference in the Microsoft Entra sign-in logs for the Browser SSO Extension.](media/troubleshoot-mac-sso-extension-plugin/browser-sso-azure-ad-sign-ins-interactive.png)
+![Screenshot showing cross reference in the Microsoft Entra sign-in logs for the Browser SSO Extension.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-mac-sso-extension-plugin/browser-sso-azure-ad-sign-ins-interactive.png)
 
 | Sign-in log attribute | Description |
 | --- | --- |

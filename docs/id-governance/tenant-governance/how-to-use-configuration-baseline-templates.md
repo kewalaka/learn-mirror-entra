@@ -39,18 +39,18 @@ Configuration management supports operations in the home tenant and in other ten
 
 ## Prerequisites
 
-- Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference#global-administrator).
-- The tenant has licenses for **Tenant Governance Basic** or **Tenant Governance Premium**. Basic includes templates for home-tenant and cross-tenant configuration management. See [Microsoft Entra Tenant Governance licensing](licensing).
+- Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference.md#global-administrator).
+- The tenant has licenses for **Tenant Governance Basic** or **Tenant Governance Premium**. Basic includes templates for home-tenant and cross-tenant configuration management. See [Microsoft Entra Tenant Governance licensing](licensing.md).
 - Baseline JSON or a completed snapshot that contains the resource settings you want to reuse.
 - Required workload permissions for operations that use the template. For deployments or monitors in another tenant, an active governance relationship and required delegated access.
 
-For permission setup, see [Configure configuration management service permissions](how-to-set-up-permissions-tenant-monitoring).
+For permission setup, see [Configure configuration management service permissions](how-to-set-up-permissions-tenant-monitoring.md).
 
 ## Create a template
 
 To create a reusable baseline template, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference.md#global-administrator).
 2. Browse to **Tenant Governance** &gt; **Templates** &gt; **Configuration Baseline Template**.
 3. Select **New configuration template**.
 4. In the **Configuration JSON** editor, provide the template metadata and baseline by uploading a JSON file, importing a completed snapshot, or composing JSON.
@@ -74,7 +74,7 @@ To monitor a tenant against the template baseline, follow these steps:
 1. Browse to **Tenant Governance**. Under **Tenant management**, select **Monitors** for the home tenant, or under **Other tenants**, select **Monitors (Preview)** for a governed tenant. Select **New monitor**.
 2. For a governed-tenant monitor, select the target on **Tenants**.
 3. On **Configuration baseline**, choose the template option and select the approved template.
-4. Review the baseline and target tenant, then complete permission checks and the remaining steps in [Create a configuration monitor](how-to-create-monitor).
+4. Review the baseline and target tenant, then complete permission checks and the remaining steps in [Create a configuration monitor](how-to-create-monitor.md).
 
 ## Apply a template to a deployment
 
@@ -83,7 +83,7 @@ To apply the template baseline to a tenant, follow these steps:
 1. Browse to **Tenant Governance**. Under **Tenant management** or **Other tenants**, select **Configuration deployments** for the required scope, and select **Deploy configuration**.
 2. For a governed-tenant deployment, select the target on **Tenants**.
 3. On **Configuration baseline**, choose the template option and select the approved template.
-4. Review the settings, tenant-specific references, and write permissions before completing [Create a configuration deployment](how-to-create-configuration-deployment).
+4. Review the settings, tenant-specific references, and write permissions before completing [Create a configuration deployment](how-to-create-configuration-deployment.md).
 
 ## Manage template versions
 

@@ -41,7 +41,7 @@ In Microsoft Entra ID, you can use Privileged Identity Management (PIM) to manag
 
 ## Identify groups to manage
 
-Before starting, you need a Microsoft Entra Security group or Microsoft 365 group. To learn more about group management in Microsoft Entra ID, see [Manage Microsoft Entra groups and group membership](/en-us/entra/fundamentals/how-to-manage-groups).
+Before starting, you need a Microsoft Entra Security group or Microsoft 365 group. To learn more about group management in Microsoft Entra ID, see [Manage Microsoft Entra groups and group membership](../../fundamentals/how-to-manage-groups.md).
 
 Dynamic groups and groups synchronized from an on-premises environment can't be managed in PIM for Groups.
 
@@ -59,16 +59,16 @@ Administrators and group owners can manage groups through the Groups experience 
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Groups**.
 3. View groups that are already enabled for PIM for Groups.
 
-    [![Screenshot of where to view groups that are already enabled for PIM for Groups.](media/pim-for-groups/pim-group-1.png)](media/pim-for-groups/pim-group-1.png#lightbox)
+    [![Screenshot of where to view groups that are already enabled for PIM for Groups.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-1.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-1.png#lightbox)
 4. Select **Discover groups** and select a group that you want to bring under management with PIM.
 
-    [![Screenshot of where to select a group that you want to bring under management with PIM.](media/pim-for-groups/pim-group-2.png)](media/pim-for-groups/pim-group-2.png#lightbox)
+    [![Screenshot of where to select a group that you want to bring under management with PIM.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-2.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/pim-group-2.png#lightbox)
 5. Select **Manage groups** and **OK**.
 6. Select **Groups** to return to the list of groups enabled in PIM for Groups.
 
 Or, you can use the Groups pane to bring a group under Privileged Identity Management.
 
-[![Screenshot of the Groups pane, so you can select a group to bring under management with PIM.](media/pim-for-groups/enable-pim-group.png)](media/pim-for-groups/enable-pim-group.png#lightbox)
+[![Screenshot of the Groups pane, so you can select a group to bring under management with PIM.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/enable-pim-group.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-for-groups/enable-pim-group.png#lightbox)
 
 Important
 

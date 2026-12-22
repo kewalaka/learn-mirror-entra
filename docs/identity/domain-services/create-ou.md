@@ -54,11 +54,11 @@ To complete this article, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
+    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
 - A Windows Server management VM that is joined to the Domain Services managed domain.
-    - If needed, complete the tutorial to [create a management VM](tutorial-create-management-vm).
+    - If needed, complete the tutorial to [create a management VM](tutorial-create-management-vm.md).
 - A user account that's a member of the *Microsoft Entra DC administrators* group in your Microsoft Entra tenant.
 
 ## Custom OU considerations and limitations
@@ -81,18 +81,18 @@ Note
 
 To create a custom OU in a managed domain, you must be signed in to a user account that's a member of the *AAD DC Administrators* group.
 
-1. Sign in to your management VM. For steps on how to connect using the Microsoft Entra admin center, see [Connect to a Windows Server VM](join-windows-vm#connect-to-the-windows-server-vm).
-2. From the Start screen, select **Administrative Tools**. A list of available management tools is shown that were installed in the tutorial to [create a management VM](tutorial-create-management-vm).
+1. Sign in to your management VM. For steps on how to connect using the Microsoft Entra admin center, see [Connect to a Windows Server VM](join-windows-vm.md#connect-to-the-windows-server-vm).
+2. From the Start screen, select **Administrative Tools**. A list of available management tools is shown that were installed in the tutorial to [create a management VM](tutorial-create-management-vm.md).
 3. To create and manage OUs, select **Active Directory Administrative Center** from the list of administrative tools.
 4. In the left pane, choose your managed domain, such as *aaddscontoso.com*. A list of existing OUs and resources is shown:
 
-    ![Select your managed domain in the Active Directory Administrative Center](media/create-ou/create-ou-adac-overview.png)
+    ![Select your managed domain in the Active Directory Administrative Center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/create-ou/create-ou-adac-overview.png)
 5. The **Tasks** pane is shown on the right side of the Active Directory Administrative Center. Under the domain, such as *aaddscontoso.com*, select **New &gt; Organizational Unit**.
 
-    ![Select the option to create a new OU in the Active Directory Administrative Center](media/create-ou/create-ou-adac-new-ou.png)
+    ![Select the option to create a new OU in the Active Directory Administrative Center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/create-ou/create-ou-adac-new-ou.png)
 6. In the **Create Organizational Unit** dialog, specify a **Name** for the new OU, such as *MyCustomOu*. Provide a short description for the OU, such as *Custom OU for service accounts*. If desired, you can also set the **Managed By** field for the OU. To create the custom OU, select **OK**.
 
-    ![Create a custom OU from the Active Directory Administrative Center](media/create-ou/create-ou-dialog.png)
+    ![Create a custom OU from the Active Directory Administrative Center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/create-ou/create-ou-dialog.png)
 7. Back in the Active Directory Administrative Center, the custom OU is now listed and is available for use:
 
-    ![Custom OU available for use in the Active Directory Administrative Center](media/create-ou/create-ou-done.png)
+    ![Custom OU available for use in the Active Directory Administrative Center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/create-ou/create-ou-done.png)

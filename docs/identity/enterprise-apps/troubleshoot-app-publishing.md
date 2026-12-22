@@ -41,7 +41,7 @@ This article provides information for resolving a blocked sign-in to the Microso
 
 The user sees this message when trying to sign in to the Microsoft Application Network portal.
 
-![Screenshot that shows a blocked sign-in to the portal.](media/howto-app-gallery-listing/blocked.png)
+![Screenshot that shows a blocked sign-in to the portal.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/howto-app-gallery-listing/blocked.png)
 
 ## Cause
 

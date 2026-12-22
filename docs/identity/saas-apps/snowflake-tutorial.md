@@ -41,13 +41,13 @@ In this article, you learn how to integrate Snowflake with Microsoft Entra ID. W
 - Enable your users to be automatically signed-in to Snowflake with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Snowflake is available in the following [national cloud deployments](/en-us/graph/deployments).
+Snowflake is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
 | ✅ | ✅ |  |
 
-For information about governing access to Snowflake roles, see [Configure Snowflake access governance (Preview)](../../id-governance/entitlement-management-snowflake-configure).
+For information about governing access to Snowflake roles, see [Configure Snowflake access governance (Preview)](../../id-governance/entitlement-management-snowflake-configure.md).
 
 ## Prerequisites
 
@@ -55,7 +55,7 @@ To configure Microsoft Entra integration with Snowflake, you need the following 
 
 - A Microsoft Entra subscription. If you don't have a Microsoft Entra environment, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Snowflake account and administrator role in that account.
-- An administrator role in Microsoft Entra. Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference).
+- An administrator role in Microsoft Entra. Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference.md).
 
 ## Scenario description
 
@@ -63,19 +63,19 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 - Snowflake supports **SP and IDP** initiated SAML SSO.
 - Snowflake also has an OpenID Connect (OIDC) integration, but that is not discussed in this article. For more information, see [Configuring OpenID Connect (OIDC) federated authentication](https://docs.snowflake.com/en/user-guide/admin-security-fed-auth-oidc).
-- Snowflake supports [automated user provisioning and deprovisioning](snowflake-provisioning-tutorial) (recommended).
+- Snowflake supports [automated user provisioning and deprovisioning](snowflake-provisioning-tutorial.md) (recommended).
 - Snowflake also supports Workload Identity Federation and OAuth for applications and agents using Microsoft Entra.
 
 ## Add Snowflake from the gallery
 
 To configure the integration of Snowflake into Microsoft Entra ID, you need to add Snowflake from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Snowflake** in the search box.
 4. Select **Snowflake** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Snowflake
 
@@ -94,12 +94,12 @@ To configure and test Microsoft Entra SSO with Snowflake, perform the following 
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Snowflake** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows to edit Basic S A M L Configuration.](common/edit-urls.png)
+    ![Screenshot shows to edit Basic S A M L Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** section, perform the following steps, if you wish to configure the application in **IDP** initiated mode:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<SNOWFLAKE-URL>.snowflakecomputing.com`
@@ -116,14 +116,14 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL, Sign-on URL, and sign out URL. For more information, see [Configuring SAML 2.0 federated authentication](https://docs.snowflake.com/en/user-guide/admin-security-fed-auth-security-integration). You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/certificatebase64.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. On the **Set up Snowflake** section, copy one or more appropriate URLs as per your requirement.
 
-    ![Screenshot shows to copy configuration appropriate U R L.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration appropriate U R L.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Snowflake SSO
 
@@ -134,7 +134,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
     This is separate from the context you have selected in the top-right corner under your User Name.
 
-    ![The Snowflake admin](media/snowflake-tutorial/account.png)
+    ![The Snowflake admin](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/snowflake-tutorial/account.png)
 3. Create a SQL notebook, paste the following, but do not run it. For more information, see the [CREATE SECURITY INTEGRATION (SAML2)](https://docs.snowflake.com/en/sql-reference/sql/create-security-integration-saml2) guide on how to create a SAML2 security integration in Snowflake.
 
     ```
@@ -163,7 +163,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 8. In the **SAML2\_PROVIDER**, give the value like `CUSTOM`.
 9. Select the **All Queries** and select **Run**.
 
-    ![Snowflake sql](media/snowflake-tutorial/certificate.png)
+    ![Snowflake sql](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/snowflake-tutorial/certificate.png)
 10. If you're using a new Snowflake URL with an organization name as the sign in URL, it's necessary to update the following parameters by altering the integration to add Snowflake Issuer URL and SAML2 Snowflake ACS URL.
 
 - [ SAML2\_SNOWFLAKE\_ISSUER\_URL = '&lt;string\_literal&gt;' ]
@@ -191,10 +191,10 @@ To enable Microsoft Entra users to sign in to Snowflake, they must be provisione
 1. Sign in to Snowflake as an Account Administrator.
 2. **Switch Role** to **ACCOUNTADMIN**, by selecting **profile** on the top right side of page.
 
-    ![The Snowflake admin](media/snowflake-tutorial/account.png)
+    ![The Snowflake admin](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/snowflake-tutorial/account.png)
 3. Create the user by running the below SQL query, ensuring "sign in name" is set to the Microsoft Entra username on the worksheet as shown below.
 
-    ![The Snowflake adminsql](media/snowflake-tutorial/user.png)
+    ![The Snowflake adminsql](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/snowflake-tutorial/user.png)
 
     ```
      use role accountadmin;
@@ -203,7 +203,7 @@ To enable Microsoft Entra users to sign in to Snowflake, they must be provisione
 
 Note
 
-Manually provisioning is unnecessary, if users and groups are provisioned with a SCIM integration. See how to enable auto provisioning for [Snowflake](snowflake-provisioning-tutorial).
+Manually provisioning is unnecessary, if users and groups are provisioned with a SCIM integration. See how to enable auto provisioning for [Snowflake](snowflake-provisioning-tutorial.md).
 
 ## Test SSO
 
@@ -218,7 +218,7 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, and you should be automatically signed in to the Snowflake for which you set up the SSO.
 
-You can also use Microsoft My Apps to test the application in any mode. When you select the Snowflake tile in the My Apps, if configured in SP mode you would be redirected to the application sign-on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Snowflake for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+You can also use Microsoft My Apps to test the application in any mode. When you select the Snowflake tile in the My Apps, if configured in SP mode you would be redirected to the application sign-on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Snowflake for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
 
 ## Prevent application access through local accounts
 

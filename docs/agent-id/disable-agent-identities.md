@@ -62,7 +62,7 @@ To identify whether an audit event involves an agent identity, check the `agentT
 
 The `agentSignIn` resource type provides descriptive information that identifies and classifies sign-in events as agentic. With this value you can determine when an agent identity was the subtype of the identity involved in an authentication event.
 
-For more information, see [agent sign-in logs](sign-in-audit-logs-agents)
+For more information, see [agent sign-in logs](sign-in-audit-logs-agents.md)
 
 ## Approaches to disabling agent identities
 
@@ -70,7 +70,7 @@ After reviewing agent activity, choose the approach that matches your scenario. 
 
 Conditional Access policies can block authentication and token issuance of agent identities. Applying the policies prevents existing and new agent identities from authenticating, but it doesn't prevent the creation of agent identities in your tenant.
 
-We recommend running these policies in [report-only mode](/en-us/entra/identity/conditional-access/concept-conditional-access-report-only) to understand their impact before enforcing them.
+We recommend running these policies in [report-only mode](../identity/conditional-access/concept-conditional-access-report-only.md) to understand their impact before enforcing them.
 
 **Disable agents in the Microsoft Entra admin center when:**
 
@@ -90,19 +90,19 @@ We recommend running these policies in [report-only mode](/en-us/entra/identity/
 
 To disable an agent identity:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Agent ID Administrator](../identity/role-based-access-control/permissions-reference#agent-id-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Agent ID Administrator](../identity/role-based-access-control/permissions-reference.md#agent-id-administrator).
 2. Browse to **Entra ID** &gt; **Agents** &gt; **Agent identities**.
 3. Select the agent identity you want to disable then select **Disable**.
 
 To disable an agent identity blueprint:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Agent ID Administrator](../identity/role-based-access-control/permissions-reference#agent-id-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Agent ID Administrator](../identity/role-based-access-control/permissions-reference.md#agent-id-administrator).
 2. Browse to **Entra ID** &gt; **Agents** &gt; **Agent blueprints**.
 3. Select the agent identity blueprint you want to disable then select **Disable**.
 
 To disable an agent identity blueprint in all tenants:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Agent ID Administrator](../identity/role-based-access-control/permissions-reference#agent-id-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Agent ID Administrator](../identity/role-based-access-control/permissions-reference.md#agent-id-administrator).
 2. Browse to **Entra ID** &gt; **Agents** &gt; **Agent blueprints**.
 3. Select the agent identity blueprint you want to globally disable, select the **Disable** menu and then choose **Disable in all tenants**.
 
@@ -119,7 +119,7 @@ There are three policy templates you can use to block token issuance or prevent 
 The following steps help create a Conditional Access policy to block issuance of access tokens requested using agent identities.
 
 # [Microsoft Entra admin center](#tab/microsoft-entra-admin-center)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Give your policy a name. We recommend that organizations create a meaningful standard for the names of their policies.
@@ -174,7 +174,7 @@ Content-type: application/json
 The following steps help create a Conditional Access policy to block issuance of access tokens requested using agents' user accounts.
 
 # [Microsoft Entra admin center](#tab/microsoft-entra-admin-center)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Give your policy a name. We recommend that organizations create a meaningful standard for the names of their policies.
@@ -225,7 +225,7 @@ Content-type: application/json
 The following steps help create a Conditional Access policy to block issuance of access tokens to agent resources when requested by human users. This blocks human users from signing into agents and agents performing actions on their behalf.
 
 # [Microsoft Entra admin center](#tab/microsoft-entra-admin-center)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Give your policy a name. We recommend that organizations create a meaningful standard for the names of their policies.
@@ -278,7 +278,7 @@ Content-type: application/json
 
 The Conditional Access policies are sufficient to prevent all usage of agent identities in your tenant, including newly created agent identities. Should you wish to prevent creation of agent identities in your tenant, follow the steps in this section.
 
-Agent identities can enter your tenant through various channels. For more information, see [Agent ID creation channels](agent-id-creation-channels). You can block creation of agent identities through the following methods.
+Agent identities can enter your tenant through various channels. For more information, see [Agent ID creation channels](agent-id-creation-channels.md). You can block creation of agent identities through the following methods.
 
 - Block creation of agent identities in the Microsoft Entra admin center and other Microsoft Entra experiences.
 - Block acquisition of agent identities from Independent Software Vendors (ISVs).
@@ -302,11 +302,11 @@ To prevent users from creating agent identities in the Microsoft Entra admin cen
 | `AgentIdUser.ReadWrite.All` | Delegated and application permission |
 | `User.ReadWrite.All` | Delegated and application permission. These permissions can also be used to manage human user accounts. Removing this permission causes systems to lose access to manage human users. |
 
-See the [Microsoft Graph permissions reference](/en-us/graph/permissions-reference) for full details of these permissions.
+See the [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference) for full details of these permissions.
 
 ### Block acquisition of agent identities from ISVs
 
-To prevent users from creating agent identities by granting consent to an ISVs agent identity blueprint, use Microsoft Entra [settings to disable user ability to consent to applications](/en-us/entra/identity/enterprise-apps/configure-user-consent). There's no method to prevent users from granting consent to agent identities without also affecting ability to grant consent to applications. Disabling user consent is broad and also blocks onboarding of legitimate non-agent SaaS apps that depend on user consent flows and granting permissions to existing non-agent apps.
+To prevent users from creating agent identities by granting consent to an ISVs agent identity blueprint, use Microsoft Entra [settings to disable user ability to consent to applications](../identity/enterprise-apps/configure-user-consent.md). There's no method to prevent users from granting consent to agent identities without also affecting ability to grant consent to applications. Disabling user consent is broad and also blocks onboarding of legitimate non-agent SaaS apps that depend on user consent flows and granting permissions to existing non-agent apps.
 
 If this impact is too high, keep user consent enabled and instead rely on the Conditional Access block policies to prevent tokens for unapproved ISV agent identities.
 
@@ -316,7 +316,7 @@ To block Microsoft products and services from creating agent identities in your 
 
 #### Security Copilot
 
-To disable agent identity creation by Security Copilot, shut off Security Copilot by deleting all Security Compute Unit (SCU) capacity. This blocks both agents and Security Copilot itself. For more information, see [Security Copilot documentation](/en-us/copilot/security/). Users with the following roles can turn Security Copilot back on by creating SCU capacity:
+To disable agent identity creation by Security Copilot, shut off Security Copilot by deleting all Security Compute Unit (SCU) capacity. This blocks both agents and Security Copilot itself. For more information, see [Security Copilot documentation](https://learn.microsoft.com/en-us/copilot/security/). Users with the following roles can turn Security Copilot back on by creating SCU capacity:
 
 - Billing Administrator
 - Microsoft Entra Compliance Administrator
@@ -349,7 +349,7 @@ To disable use of Copilot Studio and creation of agent identities, you can restr
 - Data policies:
     - Apply policies that prevent agents from being published, so nobody can chat with an agent. This does **not** block agent creation.
 
-See Copilot Studio documentation for details, which [recommends using data policies](/en-us/microsoft-copilot-studio/security-faq#can-i-disable-microsoft-copilot-studio-agent-creation-in-my-organization).
+See Copilot Studio documentation for details, which [recommends using data policies](https://learn.microsoft.com/en-us/microsoft-copilot-studio/security-faq#can-i-disable-microsoft-copilot-studio-agent-creation-in-my-organization).
 
 #### Azure AI Foundry
 
@@ -361,7 +361,7 @@ To disable creation of agent identities, prevent users from creating projects an
 
 By not assigning these roles to users, users can't create agents or agent identities.
 
-For more information, see [Azure AI Foundry documentation here](/en-us/azure/ai-foundry/concepts/rbac-azure-ai-foundry).
+For more information, see [Azure AI Foundry documentation here](https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/rbac-azure-ai-foundry).
 
 #### Microsoft Teams
 
@@ -371,4 +371,4 @@ To disable creation of agent identities via Microsoft Teams, use settings in the
 - Pivot by Microsoft apps, third-party apps, or custom apps.
 - Enable specific apps/agents for specific users/groups as needed.
 
-For more information, see [Teams admin center documentation](/en-us/microsoftteams/manage-apps).
+For more information, see [Teams admin center documentation](https://learn.microsoft.com/en-us/microsoftteams/manage-apps).

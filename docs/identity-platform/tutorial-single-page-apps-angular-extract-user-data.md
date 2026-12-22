@@ -32,9 +32,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Extract user data with an Angular single-page app (SPA) - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
-This tutorial is the final part of a series that demonstrates building an Angular single-page application (SPA) and adding authentication using the Microsoft identity platform. In [Part 2 of this series](tutorial-single-page-apps-angular-sign-in-users-app), you created an Angular SPA and prepared it for authentication with your workforce tenant.
+This tutorial is the final part of a series that demonstrates building an Angular single-page application (SPA) and adding authentication using the Microsoft identity platform. In [Part 2 of this series](tutorial-single-page-apps-angular-sign-in-users-app.md), you created an Angular SPA and prepared it for authentication with your workforce tenant.
 
 In this tutorial, you
 
@@ -43,7 +43,7 @@ In this tutorial, you
 
 ## Prerequisites
 
-- [Tutorial: Add sign in and sign out in your Angular single-page application](tutorial-single-page-apps-angular-sign-in-users-app)
+- [Tutorial: Add sign in and sign out in your Angular single-page application](tutorial-single-page-apps-angular-sign-in-users-app.md)
 
 ## Extract data to view in the application UI
 
@@ -381,7 +381,7 @@ To test the application, complete the following steps:
 2. Select the **Sign in** button to authenticate with your Microsoft Entra tenant.
 3. After signing in, select the **View Profile** link to navigate to the **Profile** page. Verify that the user profile information is displayed, including the user's name, email, job title, and other details.
 
-    ![Screenshot of JavaScript App depicting the results of the API call.](media/tutorial/angular-spa/tutorial-angular-spa-sign-in.png)
+    ![Screenshot of JavaScript App depicting the results of the API call.](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial/angular-spa/tutorial-angular-spa-sign-in.png)
 4. Select the **Sign out** button to sign out of the application.
 
 # [External tenant](#tab/external-tenant)
@@ -393,11 +393,11 @@ To test the application, complete the following steps:
     ```
 2. In your browser, enter `http://localhost:4200` to open the application.
 
-    ![Screenshot of a web browser displaying sign-in dialog](media/single-page-app-tutorial-04-call-api/angular-01-not-signed-in.png)
+    ![Screenshot of a web browser displaying sign-in dialog](https://learn.microsoft.com/en-us/entra/identity-platform/media/single-page-app-tutorial-04-call-api/angular-01-not-signed-in.png)
 3. Select the **Login** button in the top right corner of the screen.
 4. After you're signed in, you'll see your profile information displayed on the page.
 
-    ![Web browser displaying signed in app](media/single-page-app-tutorial-04-call-api/angular-02-signed-in.png)
+    ![Web browser displaying signed in app](https://learn.microsoft.com/en-us/entra/identity-platform/media/single-page-app-tutorial-04-call-api/angular-02-signed-in.png)
 5. Select the **Logout** button in the top right corner of the screen to sign out.
 
 ---

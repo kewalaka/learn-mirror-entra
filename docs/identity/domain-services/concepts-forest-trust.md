@@ -46,9 +46,9 @@ Note
 
 Domain Services supports multiple forest trust directions, including a current preview of two-way trusts and one-way trusts that can be either incoming or outgoing.
 
-For an overview of how trusts apply to Domain Services, see [Forest concepts and features](tutorial-create-forest-trust).
+For an overview of how trusts apply to Domain Services, see [Forest concepts and features](tutorial-create-forest-trust.md).
 
-To get started using trusts in Domain Services, [create a managed domain that uses forest trusts](tutorial-create-instance-advanced).
+To get started using trusts in Domain Services, [create a managed domain that uses forest trusts](tutorial-create-instance-advanced.md).
 
 ## Trust relationship flows
 
@@ -58,7 +58,7 @@ The direction of the trust determines the flow of communication over trusts. Tru
 
 The following diagram shows that all domains in *Tree 1* and *Tree 2* have transitive trust relationships by default. As a result, users in *Tree 1* can access resources in domains in *Tree 2* and users in *Tree 2* can access resources in *Tree 1*, when the proper permissions are assigned at the resource.
 
-![Diagram of trust relationships between two forests](media/concepts-forest-trust/trust-relationships.png)
+![Diagram of trust relationships between two forests](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/concepts-forest-trust/trust-relationships.png)
 
 ### One-way and two-way trusts
 
@@ -93,7 +93,7 @@ A forest trust can only be created between a forest root domain in one forest an
 
 The following diagram shows two separate forest trust relationships between three AD DS forests in a single organization.
 
-![Diagram of forest trusts relationships within a single organization](media/concepts-forest-trust/forest-trusts-diagram.png)
+![Diagram of forest trusts relationships within a single organization](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/concepts-forest-trust/forest-trusts-diagram.png)
 
 This example configuration provides the following access:
 
@@ -192,7 +192,7 @@ When a workstation in one forest attempts to access data on a resource computer 
 
 The following diagram and steps provide a detailed description of the Kerberos authentication process used when computers running Windows attempt to access resources from a computer located in another forest.
 
-![Diagram of the Kerberos process over a forest trust](media/concepts-forest-trust/kerberos-over-forest-trust-process-diagram.png)
+![Diagram of the Kerberos process over a forest trust](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/concepts-forest-trust/kerberos-over-forest-trust-process-diagram.png)
 
 1. *User1* signs in to *Workstation1* using credentials from the *europe.tailspintoys.com* domain. The user then attempts to access a shared resource on *FileServer1* located in the *usa.wingtiptoys.com* forest.
 2. *Workstation1* contacts the Kerberos KDC on a domain controller in its domain, *ChildDC1*, and requests a service ticket for the *FileServer1* SPN.
@@ -254,7 +254,7 @@ Important
 
 Active Directory Domain Services doesn't support restricting Active Directory RPC traffic to specific ports.
 
-For more information about which ports need to be open to use a trust, see [Configure firewall settings for AD DS trusts](/en-us/troubleshoot/windows-server/active-directory/config-firewall-for-ad-domains-and-trusts). All domain controllers in the domain that has a trust with Domain Services need to have these ports open.
+For more information about which ports need to be open to use a trust, see [Configure firewall settings for AD DS trusts](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/config-firewall-for-ad-domains-and-trusts). All domain controllers in the domain that has a trust with Domain Services need to have these ports open.
 
 ## Supporting services and tools
 

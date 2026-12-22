@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - SAML SSO for Jira by resolution GmbH single sign-on (SSO) enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of SAML SSO for Jira by resolution GmbH into Microsoft Entra ID, you need to add SAML SSO for Jira by resolution GmbH from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **SAML SSO for Jira by resolution GmbH** in the search box.
 4. Select **SAML SSO for Jira by resolution GmbH** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for SAML SSO for Jira by resolution GmbH
 
@@ -91,12 +91,12 @@ To configure and test Microsoft Entra SSO with SAML SSO for Jira by resolution G
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **SAML SSO for Jira by resolution GmbH** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** section, if you wish to configure the application in the **IDP** initiated mode, then perform the following steps:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<server-base-url>/plugins/servlet/samlsso`
@@ -112,39 +112,39 @@ Follow these steps to enable Microsoft Entra SSO.
     For the Identifier, Reply URL and Sign-on URL, substitute **&lt;server-base-url&gt;** with the base URL of your Jira instance. You can also refer to the patterns shown in the **Basic SAML Configuration** section. If you have a problem, contact us at [SAML SSO for Jira by resolution GmbH Client support team](https://www.resolution.de/go/support).
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, download the **Federation Metadata XML** and save it to your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure SAML SSO for Jira by resolution GmbH SSO
 
 1. In a different web browser window, sign in to your Jira instance as an administrator.
 2. Hover over the cog at the right side and select **Manage apps**.
 
-    ![Screenshot that shows an arrow pointing at the &quot;Cog&quot; icon, and &quot;Manage apps&quot; selected from the drop-down.](media/samlssojira-tutorial/add-on-1.png)
+    ![Screenshot that shows an arrow pointing at the &quot;Cog&quot; icon, and &quot;Manage apps&quot; selected from the drop-down.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/add-on-1.png)
 3. If you're redirected to Administrator Access page, enter the **Password** and select the **Confirm** button.
 
-    ![Screenshot that shows the &quot;Administrator Access&quot; page.](media/samlssojira-tutorial/add-on-2.png)
+    ![Screenshot that shows the &quot;Administrator Access&quot; page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/add-on-2.png)
 4. Jira normally redirects you to the Atlassian marketplace. If not, select **Find new apps** in the left panel. Search for **SAML Single Sign On (SSO) for JIRA** and select the **Install** button to install the SAML plugin.
 
-    ![Screenshot that shows the &quot;Atlassian Marketplace for JIRA&quot; page with an arrow pointing at the &quot;Install&quot; button for the &quot;S A M L Single Sign On (S S O) Jira, S A M L/S S O&quot; app.](media/samlssojira-tutorial/store.png)
+    ![Screenshot that shows the &quot;Atlassian Marketplace for JIRA&quot; page with an arrow pointing at the &quot;Install&quot; button for the &quot;S A M L Single Sign On (S S O) Jira, S A M L/S S O&quot; app.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/store.png)
 5. The plugin installation will start. When it's done, select the **Close** button.
 
-    ![Screenshot that shows the &quot;Installing&quot; dialog.](media/samlssojira-tutorial/store-2.png)
+    ![Screenshot that shows the &quot;Installing&quot; dialog.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/store-2.png)
 
-    ![Screenshot that shows the &quot;Installed and ready to go!&quot; dialog with the &quot;Close&quot; button selected.](media/samlssojira-tutorial/store-3.png)
+    ![Screenshot that shows the &quot;Installed and ready to go!&quot; dialog with the &quot;Close&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/store-3.png)
 6. Then, select **Manage**.
 7. Afterwards, select **Configure** to configure the just installed plugin.
 
-    ![Screenshot that shows the &quot;Manage apps&quot; page, with the &quot;Configure&quot; button selected for the &quot;S A M L SingleSignOn for Jira&quot; app.](media/samlssojira-tutorial/store-5.png)
+    ![Screenshot that shows the &quot;Manage apps&quot; page, with the &quot;Configure&quot; button selected for the &quot;S A M L SingleSignOn for Jira&quot; app.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/store-5.png)
 8. In the **SAML SingleSignOn Plugin Configuration** wizard, select **Add new IdP** to configure Microsoft Entra ID as a new Identity Provider.
 
-    ![Screenshot shows the &quot;Welcome&quot; page, with the &quot;Add new I d P&quot; button selected.](media/samlssojira-tutorial/add-on-4.png)
+    ![Screenshot shows the &quot;Welcome&quot; page, with the &quot;Add new I d P&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/add-on-4.png)
 9. On the **Choose your SAML Identity Provider** page, perform the following steps:
 
-    ![Screenshot that shows the &quot;Choose your S A M L Identity Provider&quot; page with the &quot;I d P Type&quot; and &quot;Name&quot; text boxes highlighted, and the &quot;Next&quot; button selected.](media/samlssojira-tutorial/identity-provider.png)
+    ![Screenshot that shows the &quot;Choose your S A M L Identity Provider&quot; page with the &quot;I d P Type&quot; and &quot;Name&quot; text boxes highlighted, and the &quot;Next&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/identity-provider.png)
 
     a. Set **Microsoft Entra ID** as the IdP type.
 
@@ -156,7 +156,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 10. On the **Identity provider configuration** page, select **Next**.
 11. On **Import SAML IdP Metadata** page, perform the following steps:
 
-    ![Screenshot that shows the &quot;Import S A M L I d P Metadata&quot; page with the &quot;Select Metadata X M L File&quot; action selected.](media/samlssojira-tutorial/metadata.png)
+    ![Screenshot that shows the &quot;Import S A M L I d P Metadata&quot; page with the &quot;Select Metadata X M L File&quot; action selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/metadata.png)
 
     a. Select the **Select Metadata XML File** button and pick the **Federation Metadata XML** file you downloaded before.
 
@@ -167,16 +167,16 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     d. Select the **Next** button.
 12. On **User ID attribute and transformation** page, select the **Next** button.
 
-    ![Screenshot that shows the &quot;User I D attribute and transformation&quot; page with the &quot;Next&quot; button selected.](media/samlssojira-tutorial/transformation.png)
+    ![Screenshot that shows the &quot;User I D attribute and transformation&quot; page with the &quot;Next&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/transformation.png)
 13. On the **User creation and update** page, select **Save & Next** to save the settings.
 
-    ![Screenshot that shows the &quot;User creation and update&quot; page with the &quot;Save &amp; Next&quot; button selected.](media/samlssojira-tutorial/update.png)
+    ![Screenshot that shows the &quot;User creation and update&quot; page with the &quot;Save &amp; Next&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/update.png)
 14. On the **Test your settings** page, select **Skip test & configure manually** to skip the user test for now. This are performed in the next section and requires some settings.
 
-    ![Screenshot that shows the &quot;Test your settings&quot; page with the &quot;Skip test &amp; configure manually&quot; button selected.](media/samlssojira-tutorial/test.png)
+    ![Screenshot that shows the &quot;Test your settings&quot; page with the &quot;Skip test &amp; configure manually&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/test.png)
 15. Select **OK** to skip the warning.
 
-    ![Screenshot that shows the warning dialog with the &quot;O K&quot; button selected.](media/samlssojira-tutorial/warning.png)
+    ![Screenshot that shows the warning dialog with the &quot;O K&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/warning.png)
 
 ### Create SAML SSO for Jira by resolution GmbH test user
 
@@ -187,16 +187,16 @@ To enable Microsoft Entra users to sign in to SAML SSO for Jira by resolution Gm
 1. Sign in to Jira instance as an administrator.
 2. Hover over the cog and select **User management**.
 
-    ![Screenshot that shows an arrow pointing at the &quot;Cog&quot; icon with &quot;User management&quot; selected from the drop-down.](media/samlssojira-tutorial/user-1.png)
+    ![Screenshot that shows an arrow pointing at the &quot;Cog&quot; icon with &quot;User management&quot; selected from the drop-down.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/user-1.png)
 3. If you're redirected to the Administrator Access page, then enter the **Password** and select the **Confirm** button.
 
-    ![Screenshot that shows the &quot;Administrator Access&quot; page with the &quot;Password&quot; textbox highlighted.](media/samlssojira-tutorial/user-2.png)
+    ![Screenshot that shows the &quot;Administrator Access&quot; page with the &quot;Password&quot; textbox highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/user-2.png)
 4. Under the **User management** tab section, select **create user**.
 
-    ![Screenshot that shows the &quot;User management&quot; tab with the &quot;Create user&quot; button selected.](media/samlssojira-tutorial/user-3-new.png)
+    ![Screenshot that shows the &quot;User management&quot; tab with the &quot;Create user&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/user-3-new.png)
 5. On the **“Create new user”** dialog page, perform the following steps. You have to create the user exactly like in Microsoft Entra ID:
 
-    ![Add Employee](media/samlssojira-tutorial/user-4-new.png)
+    ![Add Employee](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/user-4-new.png)
 
     a. In the **Email address** textbox, type the email address of the user: **BrittaSimon@contoso.com**.
 
@@ -235,7 +235,7 @@ To activate SSO redirect, do the following in **your Jira instance**:
 2. Select **Redirection** in the left panel.
 3. Tick **Enable SSO Redirect**.
 
-    ![Partial screenshot of the Jira SAML SingleSignOn Plugin Configuration page highlighting the selected &quot;Enable SSO Redirect&quot; check box.](media/samlssojira-tutorial/configure-2.png)
+    ![Partial screenshot of the Jira SAML SingleSignOn Plugin Configuration page highlighting the selected &quot;Enable SSO Redirect&quot; check box.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/samlssojira-tutorial/configure-2.png)
 4. Press the **Save Settings** button in the top right corner.
 
 After activating the option, you can still reach the username/password prompt if the **Enable nosso** option is ticked by navigating to `https://<server-base-url>/login.jsp?nosso`. As always, substitute **&lt;server-base-url&gt;** with your base URL.

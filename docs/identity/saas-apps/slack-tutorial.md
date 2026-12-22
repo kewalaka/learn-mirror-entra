@@ -41,7 +41,7 @@ In this article, you learn how to integrate Slack with Microsoft Entra ID. When 
 - Enable your users to be automatically signed-in to Slack with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Slack is available in the following [national cloud deployments](/en-us/graph/deployments).
+Slack is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Slack single sign-on (SSO) enabled subscription.
 
@@ -69,7 +69,7 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 - Slack supports **SP (service provider)** initiated SSO.
 - Slack supports **Just In Time** user provisioning.
-- Slack supports [**Automated** user provisioning](slack-provisioning-tutorial).
+- Slack supports [**Automated** user provisioning](slack-provisioning-tutorial.md).
 
 Note
 
@@ -79,12 +79,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Slack into Microsoft Entra ID, you need to add Slack from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Slack** in the search box.
 4. Select **Slack** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Slack
 
@@ -103,12 +103,12 @@ To configure and test Microsoft Entra SSO with Slack, perform the following step
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Slack** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the edit/pen icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows how to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows how to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     a. In the **Identifier (Entity ID)** text box, type the URL: `https://slack.com`
@@ -136,30 +136,30 @@ Follow these steps to enable Microsoft Entra SSO.
     The value for **Identifier (Entity ID)** can be a variable if you have more than one Slack instance that you need to integrate with the tenant. Use the pattern `https://<DOMAIN NAME>.slack.com`. In this scenario, you also must pair with another setting in Slack by using the same value.
 6. Slack application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![Screenshot shows the image of attributes configuration.](common/default-attributes.png)
+    ![Screenshot shows the image of attributes configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 7. In addition to above, Slack application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
-    ![Screenshot of the Required Claims.](media/slack-tutorial/claims.png)
+    ![Screenshot of the Required Claims.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/slack-tutorial/claims.png)
 8. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/certificatebase64.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 9. On the **Set up Slack** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Screenshot shows to copy configuration URLs.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration URLs.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Slack SSO
 
 1. In a different web browser window, sign in to your up Slack company site as an administrator
 2. select your workspace name in the top left, then go to **Settings & administration** &gt; **Workspace settings**.
 
-    ![Screenshot of Configure single sign-on for Microsoft Entra ID.](media/slack-tutorial/tutorial-slack-team-settings.png)
+    ![Screenshot of Configure single sign-on for Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/slack-tutorial/tutorial-slack-team-settings.png)
 3. In the **Settings & permissions** section, select the **Authentication** tab, and then select **Configure** button at SAML authentication method.
 
-    ![Screenshot of Configure single sign-on On Team Settings.](media/slack-tutorial/tutorial-slack-authentication.png)
+    ![Screenshot of Configure single sign-on On Team Settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/slack-tutorial/tutorial-slack-authentication.png)
 4. On the **Configure SAML authentication for Azure** dialog, perform the below steps:
 
     a. In the top right, toggle **Test** mode on.
@@ -171,7 +171,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     d. Open your downloaded certificate file in Notepad, copy the content of it into your clipboard, and then paste it to the **Public Certificate** textbox.
 5. Expand the **Advanced options** and perform the below steps:
 
-    ![Screenshot of Configure Advanced options single sign-on On App Side.](media/slack-tutorial/advanced-settings.png)
+    ![Screenshot of Configure Advanced options single sign-on On App Side.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/slack-tutorial/advanced-settings.png)
 
     a. If you need an end-to-end encryption key, tick the box **Sign AuthnRequest** to show the certificate.
 
@@ -188,7 +188,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     Set the **AuthnContextClassRef** to **Don't send this value** to resolve the error message, "Error - AADSTS75011 Authentication method by which the user authenticated with the service doesn't match requested authentication method AuthnContextClassRef".
 6. Under **Settings**, decide if members can edit their profile information (like their email or display name) after SSO is enabled. You can also choose whether SSO is required, partially required or optional.
 
-    ![Screenshot of Configure Save configuration single sign-on On App Side.](media/slack-tutorial/save-configuration-button.png)
+    ![Screenshot of Configure Save configuration single sign-on On App Side.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/slack-tutorial/save-configuration-button.png)
 7. Select **Save Configuration**.
 
     Note
@@ -197,7 +197,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
 ### Create Slack test user
 
-The objective of this section is to create a user called B.Simon in Slack. Slack supports just-in-time provisioning, which is by default enabled. There's no action item for you in this section. A new user is created during an attempt to access Slack if it doesn't exist yet. Slack also supports automatic user provisioning, you can find more details [here](slack-provisioning-tutorial) on how to configure automatic user provisioning.
+The objective of this section is to create a user called B.Simon in Slack. Slack supports just-in-time provisioning, which is by default enabled. There's no action item for you in this section. A new user is created during an attempt to access Slack if it doesn't exist yet. Slack also supports automatic user provisioning, you can find more details [here](slack-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 Note
 

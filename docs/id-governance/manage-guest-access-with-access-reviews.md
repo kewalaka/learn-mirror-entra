@@ -34,19 +34,19 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Manage guest access with access reviews - Microsoft Entra ID Governance
 
-With access reviews, you can easily enable collaboration across organizational boundaries by using the [Microsoft Entra B2B feature](../external-id/what-is-b2b). Guest users from other tenants can be [invited by administrators](../external-id/add-users-administrator) or by [other users](../external-id/what-is-b2b). This capability also applies to social identities such as Microsoft accounts.
+With access reviews, you can easily enable collaboration across organizational boundaries by using the [Microsoft Entra B2B feature](../external-id/what-is-b2b.md). Guest users from other tenants can be [invited by administrators](../external-id/add-users-administrator.md) or by [other users](../external-id/what-is-b2b.md). This capability also applies to social identities such as Microsoft accounts.
 
 You also can easily ensure that guest users have appropriate access. You can ask the guests themselves or a decision maker to participate in an access review and re-certify (or attest) to the guests' access. The reviewers can give their input on each user's need for continued access, based on suggestions from Microsoft Entra ID. When an access review is finished, you can then make changes and remove access for guests who no longer need it.
 
 Note
 
-This document focuses on reviewing guest users' access. If you want to review all users' access, not just guests, see [Manage user access with access reviews](manage-user-access-with-access-reviews). If you want to review users' membership in administrative roles, such as Global Administrator, see [Start an access review in Microsoft Entra Privileged Identity Management](privileged-identity-management/pim-create-roles-and-resource-roles-review).
+This document focuses on reviewing guest users' access. If you want to review all users' access, not just guests, see [Manage user access with access reviews](manage-user-access-with-access-reviews.md). If you want to review users' membership in administrative roles, such as Global Administrator, see [Start an access review in Microsoft Entra Privileged Identity Management](privileged-identity-management/pim-create-roles-and-resource-roles-review.md).
 
 ## Prerequisites
 
 - Microsoft Entra ID P2 or Microsoft Entra ID Governance
 
-For more information, see [License requirements](access-reviews-overview#license-requirements).
+For more information, see [License requirements](access-reviews-overview.md#license-requirements).
 
 ## Create and perform an access review for guests
 
@@ -74,9 +74,9 @@ These scenarios are covered in the following sections.
 
 You can use access reviews to ensure that users who were invited and added to a group continue to need access. You can easily ask guests to review their own membership in that group.
 
-1. To create an access review for the group, select the review to include guest user members only and that members review themselves. For more information, see [Create an access review of groups or applications](create-access-review).
-2. Ask each guest to review their own membership. By default, each guest who accepted an invitation receives an email from Microsoft Entra ID with a link to the access review. Microsoft Entra ID has instructions for guests on how to [review access to groups or applications](perform-access-review).
-3. After the reviewers give input, stop the access review and apply the changes. For more information, see [Complete an access review of groups or applications](complete-access-review).
+1. To create an access review for the group, select the review to include guest user members only and that members review themselves. For more information, see [Create an access review of groups or applications](create-access-review.md).
+2. Ask each guest to review their own membership. By default, each guest who accepted an invitation receives an email from Microsoft Entra ID with a link to the access review. Microsoft Entra ID has instructions for guests on how to [review access to groups or applications](perform-access-review.md).
+3. After the reviewers give input, stop the access review and apply the changes. For more information, see [Complete an access review of groups or applications](complete-access-review.md).
 4. In addition to those users who denied their own need for continued access, you can also remove users who didn't respond. Non-responding users potentially no longer receive email.
 5. If the group isn't used for access management, you also can remove users who weren't selected to participate in the review because they didn't accept their invitation. Not accepting might indicate that the invited user's email address had a typo. If a group is used as a distribution list, perhaps some guest users weren't selected to participate because they're contact objects.
 
@@ -84,26 +84,26 @@ You can use access reviews to ensure that users who were invited and added to a 
 
 You can ask an authorized user, such as the owner of a group, to review a guest's need for continued membership in a group.
 
-1. To create an access review for the group, select the review to include guest user members only. Then specify one or more reviewers. For more information, see [Create an access review of groups or applications](create-access-review).
-2. Ask the reviewers to give input. By default, they each receive an email from Microsoft Entra ID with a link to the access panel, where they [review access to groups or applications](perform-access-review).
-3. After the reviewers give input, stop the access review and apply the changes. For more information, see [Complete an access review of groups or applications](complete-access-review).
+1. To create an access review for the group, select the review to include guest user members only. Then specify one or more reviewers. For more information, see [Create an access review of groups or applications](create-access-review.md).
+2. Ask the reviewers to give input. By default, they each receive an email from Microsoft Entra ID with a link to the access panel, where they [review access to groups or applications](perform-access-review.md).
+3. After the reviewers give input, stop the access review and apply the changes. For more information, see [Complete an access review of groups or applications](complete-access-review.md).
 
 ### Ask guests to review their own access to an application
 
 You can use access reviews to ensure that users who were invited for a particular application continue to need access. You can easily ask the guests themselves to review their own need for access.
 
-1. To create an access review for the application, select the review to include guests only and that users review their own access. For more information, see [Create an access review of groups or applications](create-access-review).
-2. Ask each guest to review their own access to the application. By default, each guest who accepted an invitation receives an email from Microsoft Entra ID. That email has a link to the access review in your organization's access panel. Microsoft Entra ID has instructions for guests on how to [review access to groups or applications](perform-access-review).
-3. After the reviewers give input, stop the access review and apply the changes. For more information, see [Complete an access review of groups or applications](complete-access-review).
+1. To create an access review for the application, select the review to include guests only and that users review their own access. For more information, see [Create an access review of groups or applications](create-access-review.md).
+2. Ask each guest to review their own access to the application. By default, each guest who accepted an invitation receives an email from Microsoft Entra ID. That email has a link to the access review in your organization's access panel. Microsoft Entra ID has instructions for guests on how to [review access to groups or applications](perform-access-review.md).
+3. After the reviewers give input, stop the access review and apply the changes. For more information, see [Complete an access review of groups or applications](complete-access-review.md).
 4. In addition to users who denied their own need for continued access, you also can remove guest users who didn't respond. Non-responding users potentially no longer receive email. You also can remove guest users who weren't selected to participate, especially if they weren't recently invited. Those users didn't accept their invitation and so didn't have access to the application.
 
 ### Ask an authorized user to review a guest's access to an application
 
 You can ask an authorized user, such as the owner of an application, to review a guest's need for continued access to the application.
 
-1. To create an access review for the application, select the review to include guests only. Then specify one or more users as reviewers. For more information, see [Create an access review of groups or applications](create-access-review).
-2. Ask the reviewers to give input. By default, they each receive an email from Microsoft Entra ID with a link to the access panel, where they [review access to groups or applications](perform-access-review).
-3. After the reviewers give input, stop the access review and apply the changes. For more information, see [Complete an access review of groups or applications](complete-access-review).
+1. To create an access review for the application, select the review to include guests only. Then specify one or more users as reviewers. For more information, see [Create an access review of groups or applications](create-access-review.md).
+2. Ask the reviewers to give input. By default, they each receive an email from Microsoft Entra ID with a link to the access panel, where they [review access to groups or applications](perform-access-review.md).
+3. After the reviewers give input, stop the access review and apply the changes. For more information, see [Complete an access review of groups or applications](complete-access-review.md).
 
 ### Ask guests to review their need for access, in general
 
@@ -119,12 +119,12 @@ Note
 
 Guest users who are members of Microsoft Entra groups can see other members of the same group when viewing **My profile &gt; Groups I’m in**. This behavior is independent of access reviews. If your organization wants to prevent guest users from seeing other guest accounts, you can update **Guest user access restrictions** in Microsoft Entra ID. For example, you can restrict guests to view only their own profile information. To configure this setting, go to **Entra ID &gt; External Identities &gt; External collaboration settings**, and adjust the **Guest user access restrictions** accordingly.
 
-1. To create an access review for that group, select the reviewers to be the members themselves. For more information, see [Create an access review of groups or applications](create-access-review).
-2. Ask each guest to review their own membership. By default, each guest who accepted an invitation receives an email from Microsoft Entra ID with a link to the access review in your organization's access panel. Microsoft Entra ID has instructions for guests on how to [review access to groups or applications](perform-access-review). Those guests who didn't accept their invite appear in the review results as "Not Notified".
-3. After the reviewers give input, stop the access review. For more information, see [Complete an access review of groups or applications](complete-access-review).
+1. To create an access review for that group, select the reviewers to be the members themselves. For more information, see [Create an access review of groups or applications](create-access-review.md).
+2. Ask each guest to review their own membership. By default, each guest who accepted an invitation receives an email from Microsoft Entra ID with a link to the access review in your organization's access panel. Microsoft Entra ID has instructions for guests on how to [review access to groups or applications](perform-access-review.md). Those guests who didn't accept their invite appear in the review results as "Not Notified".
+3. After the reviewers give input, stop the access review. For more information, see [Complete an access review of groups or applications](complete-access-review.md).
 4. You can automatically delete the guest users Microsoft Entra B2B accounts as part of an access review when you're configuring an Access review for **Select Team + Groups**. This option isn't available for **All Microsoft 365 groups with guest users**.
 
-![Screenshot showing page to create access review.](media/manage-guest-access-with-access-reviews/new-access-review.png)
+![Screenshot showing page to create access review.](https://learn.microsoft.com/en-us/entra/id-governance/media/manage-guest-access-with-access-reviews/new-access-review.png)
 
 To do so, select **Auto apply results to resource** as this will automatically remove the user from the resource. **If reviewers don't respond** should be set to **Remove access**, and **Action to apply on denied guest users** should also be set to **Block from signing in for 30 days then remove user from the tenant**.
 

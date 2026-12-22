@@ -50,7 +50,7 @@ For example, if an App Service accesses a Storage Account by using a managed ide
 
 Assignment restriction applies to the relationship between the managed identity and the *source resource*. It doesn't apply to the target resource.
 
-If you want a managed identity to be restricted to source resources across multiple resource providers (for example, both `Microsoft.Web` and `Microsoft.ContainerRegistry`), [set resource restrictions](configure-managed-identities-assignment-restriction) that include each allowed resource provider.
+If you want a managed identity to be restricted to source resources across multiple resource providers (for example, both `Microsoft.Web` and `Microsoft.ContainerRegistry`), [set resource restrictions](configure-managed-identities-assignment-restriction.md) that include each allowed resource provider.
 
 ## Assignment restriction scope
 
@@ -114,7 +114,7 @@ Selecting **None** for resource assignment restrictions leaves the identity unre
 
 Configure resource assignment restrictions only when you want to limit identity assignment to specific resource providers. The **Select Resource Types** list in the Azure portal might not include all supported resource providers and resource types.
 
-If the resource provider or resource type you want to configure isn't listed in the **Select Resource Types** pane, use the Azure CLI. For configuration steps and command examples, see [Configure assignment restriction for user-assigned managed identities](configure-managed-identities-assignment-restriction).
+If the resource provider or resource type you want to configure isn't listed in the **Select Resource Types** pane, use the Azure CLI. For configuration steps and command examples, see [Configure assignment restriction for user-assigned managed identities](configure-managed-identities-assignment-restriction.md).
 
 Warning
 

@@ -48,9 +48,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - SANnav Management Portal application installed with a valid subscription license.
 
@@ -64,12 +64,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Brocade SANnav Management Portal into Microsoft Entra ID, you need to add Brocade SANnav Management Portal from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Brocade SANnav Management Portal** in the search box.
 4. Select **Brocade SANnav Management Portal** from the results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Brocade SANnav Management Portal
 
@@ -88,19 +88,19 @@ To configure and test Microsoft Entra SSO with Brocade SANnav Management Portal,
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Brocade SANnav Management Portal** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows how to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows how to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you have **Service Provider metadata file**, then perform the following steps:
 
     a. Select **Upload metadata file**.
 
     b. Select **folder logo** to select the metadata file and select **Add**.
 
-    ![Screenshot shows how to choose metadata file.](common/browse-upload-metadata.png)
+    ![Screenshot shows how to choose metadata file.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/browse-upload-metadata.png)
 
     c. After the metadata file is successfully uploaded, the **Identifier** and **Reply URL** values get auto populated in **Basic SAML Configuration** section.
 
@@ -109,16 +109,16 @@ Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin ce
     You get the **Service Provider metadata file** from the **Configure Brocade SANnav Management Portal SSO** section, which is explained later in the article. If the **Identifier** and **Reply URL** values don't get auto populated, then fill in the values manually according to your requirement.
 6. Brocade SANnav Management Portal application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![Screenshot shows user attributes and claims with default values.](common/default-attributes.png)
+    ![Screenshot shows user attributes and claims with default values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 7. On the **Set up single sign-On with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/metadataxml.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user in the Microsoft Entra admin center called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -132,7 +132,7 @@ In this section, you create a test user in the Microsoft Entra admin center call
 
 In this section, you enable B.Simon to use Microsoft Entra single sign-on by granting access to Brocade SANnav Management Portal.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Brocade SANnav Management Portal**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment**dialog.
@@ -145,20 +145,20 @@ In this section, you enable B.Simon to use Microsoft Entra single sign-on by gra
 1. Log in to your Brocade SANnav Management Portal company site as an administrator.
 2. Go to **SANnav** tab and perform the following steps in the SANnav Authentication and Authorization page:
 
-    ![Screenshot shows settings of Identity Provider configuration.](media/brocade-sannav-management-portal-tutorial/settings.png)
+    ![Screenshot shows settings of Identity Provider configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/brocade-sannav-management-portal-tutorial/settings.png)
 
     1. Select Primary Authentication as **SAML**.
     2. Select **Import** to upload the downloaded **Federation Metadata XML** file from Microsoft Entra admin center.
     3. Select **Enable**.
 3. Navigate to **SAML Service Provider (SP)** and select **Download the Service Provider Metadata XML** file and upload it in the **Basic SAML Configuration** section in Microsoft Entra admin center.
 
-    ![Screenshot shows settings of Service Provider Metadata.](media/brocade-sannav-management-portal-tutorial/values.png)
+    ![Screenshot shows settings of Service Provider Metadata.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/brocade-sannav-management-portal-tutorial/values.png)
 
 ### Create Brocade SANnav Management Portal groups
 
 In this section, you create a group called "SANnav\_Group" in the Brocade SANnav Management Portal as shown in the below screenshot.
 
-![Screenshot shows how to create groups in brocade.](media/brocade-sannav-management-portal-tutorial/groups.png)
+![Screenshot shows how to create groups in brocade.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/brocade-sannav-management-portal-tutorial/groups.png)
 
 ## Test SSO
 

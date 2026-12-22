@@ -47,7 +47,7 @@ This article describes how to configure per-app access using Enterprise applicat
 To configure a Global Secure Access Enterprise app, you must have:
 
 - The **Global Secure Access Administrator** and **Application Administrator** roles in Microsoft Entra ID
-- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 
 To manage Microsoft Entra private network connector groups, which is required for Global Secure Access apps, you must have:
 
@@ -56,13 +56,13 @@ To manage Microsoft Entra private network connector groups, which is required fo
 
 ### Known limitations
 
-For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations).
+For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations.md).
 
 ## High level steps
 
 Per-App Access is configured by creating a new Global Secure Access app. You create the app, select a connector group, and add network access segments. These settings make up the individual app that you can assign users and groups to.
 
-To configure Per-App Access, you need to have a connector group with at least one active [Microsoft Entra private network](/en-us/entra/identity/app-proxy/) connector. This connector group handles the traffic to this new application. With Connectors, you can isolate apps per network and connector.
+To configure Per-App Access, you need to have a connector group with at least one active [Microsoft Entra private network](../identity/app-proxy/index.md) connector. This connector group handles the traffic to this new application. With Connectors, you can isolate apps per network and connector.
 
 To summarize, the overall process is as follows:
 
@@ -78,7 +78,7 @@ To summarize, the overall process is as follows:
 
 To configure a Global Secure Access app, you must have a connector group with at least one active private network connector.
 
-If you don't already have a connector set up, see [Configure connectors](how-to-configure-connectors).
+If you don't already have a connector set up, see [Configure connectors](how-to-configure-connectors.md).
 
 Note
 
@@ -96,13 +96,13 @@ To create a new app, you provide a name, select a connector group, and then add 
 2. Browse to **Global Secure Access** &gt; **Applications** &gt; **Enterprise applications**.
 3. Select **New application**.
 
-    ![Screenshot that shows the Enterprise apps and Add new application button.](media/how-to-configure-per-app-access/new-enterprise-app.png)
+    ![Screenshot that shows the Enterprise apps and Add new application button.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-per-app-access/new-enterprise-app.png)
 4. Enter a name for the app.
 5. Select a Connector group from the dropdown menu.
 
     Important
 
-    You must have at least one active connector to create an application. To learn more about connectors, see [Understand the Microsoft Entra private network connector](concept-connectors).
+    You must have at least one active connector to create an application. To learn more about connectors, see [Understand the Microsoft Entra private network connector](concept-connectors.md).
 6. Select the **Save** button at the bottom of the page to create your app without adding private resources.
 
 ### Add application segment
@@ -139,7 +139,7 @@ You can add fully qualified domain names (FQDN), IP addresses, and IP address ra
     - Spaces between values are removed when you apply the changes.
     - For example, `400-500, 80, 443`.
 
-    ![Screenshot that shows the create app segment panel with multiple ports added.](media/how-to-configure-per-app-access/app-segment-multiple-ports.png)
+    ![Screenshot that shows the create app segment panel with multiple ports added.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-per-app-access/app-segment-multiple-ports.png)
 
     The following table provides the most commonly used ports and their associated networking protocols:
 
@@ -164,7 +164,7 @@ Rules with smaller numerical priority values take precedence over rules with lar
 
 ## Assign users and groups
 
-You need to grant access to the app you created by assigning users and/or groups to the app. For more information, see [Assign users and groups to an application.](/en-us/azure/active-directory/manage-apps/assign-user-or-group-access-portal)
+You need to grant access to the app you created by assigning users and/or groups to the app. For more information, see [Assign users and groups to an application.](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/assign-user-or-group-access-portal)
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
 2. Browse to **Global Secure Access** &gt; **Applications** &gt; **Enterprise applications**.
@@ -199,7 +199,7 @@ Tip
 
 Session persistence only works with Global Secure Access applications, not Microsoft Entra application proxy applications.
 
-You can configure the traffic routing method for the Global Secure Access app by updating the `trafficRoutingMethod` property on the application through Microsoft Graph. For the `trafficRoutingMethod` property definition and supported values, see [onPremisesPublishing resource type](/en-us/graph/api/resources/onpremisespublishing?view=graph-rest-beta&amp;preserve-view=true).
+You can configure the traffic routing method for the Global Secure Access app by updating the `trafficRoutingMethod` property on the application through Microsoft Graph. For the `trafficRoutingMethod` property definition and supported values, see [onPremisesPublishing resource type](https://learn.microsoft.com/en-us/graph/api/resources/onpremisespublishing?view=graph-rest-beta&preserve-view=true).
 
 Update the application object with a separate `PATCH` request to Microsoft Graph:
 
@@ -214,7 +214,7 @@ Content-Type: application/json
 }
 ```
 
-Replace `{appRegistrationObjectId}` with the application registration's object ID. You can find this value in the Microsoft Entra admin center under **Identity** &gt; **Applications** &gt; **App registrations** by selecting the app registration for your Global Secure Access application and copying the **Object ID** from the **Overview** page. To return to the default behavior, set `trafficRoutingMethod` to `random`. For more information, see [Update application](/en-us/graph/api/application-update?view=graph-rest-beta&amp;preserve-view=true).
+Replace `{appRegistrationObjectId}` with the application registration's object ID. You can find this value in the Microsoft Entra admin center under **Identity** &gt; **Applications** &gt; **App registrations** by selecting the app registration for your Global Secure Access application and copying the **Object ID** from the **Overview** page. To return to the default behavior, set `trafficRoutingMethod` to `random`. For more information, see [Update application](https://learn.microsoft.com/en-us/graph/api/application-update?view=graph-rest-beta&preserve-view=true).
 
 To confirm that the configuration was committed, retrieve the app registration object with a $select parameter and `GET` request to review the `onPremisesPublishing.trafficRoutingMethod` value:
 
@@ -222,13 +222,13 @@ To confirm that the configuration was committed, retrieve the app registration o
 GET https://graph.microsoft.com/beta/applications/{appRegistrationObjectId}
 ```
 
-For more information, see [Get application](/en-us/graph/api/application-get?view=graph-rest-beta&amp;preserve-view=true) and [Customize Microsoft Graph responses with query parameters](/en-us/graph/query-parameters?tabs=http#select)
+For more information, see [Get application](https://learn.microsoft.com/en-us/graph/api/application-get?view=graph-rest-beta&preserve-view=true) and [Customize Microsoft Graph responses with query parameters](https://learn.microsoft.com/en-us/graph/query-parameters?tabs=http#select)
 
 ## Enable or disable access with the Global Secure Access Client
 
 You can enable or disable access to the Global Secure Access app using the Global Secure Access Client. This option is selected by default, but can be disabled, so the FQDNs and IP addresses included in the app segments aren't tunneled through the service.
 
-![Screenshot that shows the enable access checkbox.](media/how-to-configure-per-app-access/per-app-access-enable-checkbox.png)
+![Screenshot that shows the enable access checkbox.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-per-app-access/per-app-access-enable-checkbox.png)
 
 ## Assign Conditional Access policies
 
@@ -237,7 +237,7 @@ Conditional Access policies for per-app access are configured at the application
 - Go to **Global Secure Access** &gt; **Applications** &gt; **Enterprise applications**. Select an application and then select **Conditional Access** from the side menu.
 - Go to **Microsoft Entra ID** &gt; **Conditional Access** &gt; **Policies**. Select **+ Create new policy**.
 
-For more information, see [Apply Conditional Access policies to Private Access apps](how-to-target-resource-private-access-apps).
+For more information, see [Apply Conditional Access policies to Private Access apps](how-to-target-resource-private-access-apps.md).
 
 ## Enable Microsoft Entra Private Access
 
@@ -249,7 +249,7 @@ Once you have your app configured, your private resources added, users assigned 
 
 This diagram demonstrates how Microsoft Entra Private Access works when attempting to use Remote Desktop Protocol to connect to a server on a private network.
 
-[![Diagram of Microsoft Entra Private Access working with Remote Desktop Protocol.](media/how-to-configure-per-app-access/private-access-remote-desktop-protocol-network-diagram.png)](media/how-to-configure-per-app-access/private-access-remote-desktop-protocol-network-diagram.png#lightbox)
+[![Diagram of Microsoft Entra Private Access working with Remote Desktop Protocol.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-per-app-access/private-access-remote-desktop-protocol-network-diagram.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-per-app-access/private-access-remote-desktop-protocol-network-diagram.png#lightbox)
 
 | Step | Description |
 | --- | --- |

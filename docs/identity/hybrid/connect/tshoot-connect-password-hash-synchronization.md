@@ -89,7 +89,7 @@ The troubleshooting task performs the following checks:
 
 The following diagram illustrates the results of the cmdlet for a single-domain, on-premises Active Directory topology:
 
-![Diagnostic output for password hash synchronization](media/tshoot-connect-password-hash-synchronization/phsglobalgeneral.png)
+![Diagnostic output for password hash synchronization](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/phsglobalgeneral.png)
 
 The rest of this section describes specific results returned by the task and corresponding issues.
 
@@ -97,13 +97,13 @@ The rest of this section describes specific results returned by the task and cor
 
 If password hash synchronization isn't enabled by using the Microsoft Entra Connect wizard, the following error is returned:
 
-![password hash synchronization isn't enabled](media/tshoot-connect-password-hash-synchronization/phsglobaldisabled.png)
+![password hash synchronization isn't enabled](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/phsglobaldisabled.png)
 
 #### Microsoft Entra Connect server is in staging mode
 
 If the Microsoft Entra Connect server is in staging mode, password hash synchronization is temporarily disabled, and the following error is returned:
 
-![Microsoft Entra Connect server is in staging mode](media/tshoot-connect-password-hash-synchronization/phsglobalstaging.png)
+![Microsoft Entra Connect server is in staging mode](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/phsglobalstaging.png)
 
 #### No password hash synchronization heartbeat events
 
@@ -111,19 +111,19 @@ Each on-premises Active Directory connector maintains its own password hash sync
 
 To verify channel health, the cmdlet checks for heartbeat events from each connector within the past three hours. If none are found, it returns the following error:
 
-![No password hash synchronization heart beat event](media/tshoot-connect-password-hash-synchronization/phsglobalnoheartbeat.png)
+![No password hash synchronization heart beat event](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/phsglobalnoheartbeat.png)
 
 #### AD DS account does not have correct permissions
 
 If the AD DS account that's used by the on-premises Active Directory connector to synchronize password hashes does not have the appropriate permissions, the following error is returned:
 
-![Screenshot that shows the error that's returned when the AD DS account has an incorrect username or password.](media/tshoot-connect-password-hash-synchronization/phsglobalaccountincorrectpermission.png)
+![Screenshot that shows the error that's returned when the AD DS account has an incorrect username or password.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/phsglobalaccountincorrectpermission.png)
 
 #### Incorrect AD DS account username or password
 
 If the AD DS account used by the on-premises Active Directory connector to synchronize password hashes has an incorrect username or password, the following error is returned:
 
-![Incorrect credential](media/tshoot-connect-password-hash-synchronization/phsglobalaccountincorrectcredential.png)
+![Incorrect credential](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/phsglobalaccountincorrectcredential.png)
 
 ## One object isn't synchronizing passwords: troubleshoot by using the troubleshooting task
 
@@ -155,7 +155,7 @@ The troubleshooting task performs the following checks:
 
 The following diagram illustrates the results of the cmdlet when troubleshooting password hash synchronization for a single object:
 
-![Diagnostic output for password hash synchronization - single object](media/tshoot-connect-password-hash-synchronization/phssingleobjectgeneral.png)
+![Diagnostic output for password hash synchronization - single object](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/phssingleobjectgeneral.png)
 
 The rest of this section describes specific results returned by the cmdlet and corresponding issues.
 
@@ -163,21 +163,21 @@ The rest of this section describes specific results returned by the cmdlet and c
 
 password hash synchronization for this on-premises Active Directory account fails because there's no corresponding object in the Microsoft Entra tenant. The following error is returned:
 
-![Microsoft Entra object is missing](media/tshoot-connect-password-hash-synchronization/phssingleobjectnotexported.png)
+![Microsoft Entra object is missing](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/phssingleobjectnotexported.png)
 
 #### User has a temporary password
 
 Older versions of Microsoft Entra Connect did not support synchronizing temporary passwords with Microsoft Entra ID. A password is considered to be temporary if the **Change password at next logon** option is set on the on-premises Active Directory user. The following error is returned with these older versions:
 
-![Temporary password isn't exported](media/tshoot-connect-password-hash-synchronization/phssingleobjecttemporarypassword.png)
+![Temporary password isn't exported](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/phssingleobjecttemporarypassword.png)
 
-To enable synchronizations of temporary passwords, you must have Microsoft Entra Connect version 2.0.3.0 or higher installed and the feature [ForcePasswordChangeOnLogon](how-to-connect-password-hash-synchronization#synchronizing-temporary-passwords-and-force-password-change-on-next-logon) must be enabled.
+To enable synchronizations of temporary passwords, you must have Microsoft Entra Connect version 2.0.3.0 or higher installed and the feature [ForcePasswordChangeOnLogon](how-to-connect-password-hash-synchronization.md#synchronizing-temporary-passwords-and-force-password-change-on-next-logon) must be enabled.
 
 #### Results of last attempt to synchronize password aren't available
 
 By default, Microsoft Entra Connect stores the results of password hash synchronization attempts for seven days. If there are no results available for the selected Active Directory object, the following warning is returned:
 
-![Diagnostic output for single object - no password sync history](media/tshoot-connect-password-hash-synchronization/phssingleobjectnohistory.png)
+![Diagnostic output for single object - no password sync history](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/phssingleobjectnohistory.png)
 
 ## No passwords are synchronized: troubleshoot by using the diagnostic cmdlet
 
@@ -227,10 +227,10 @@ To troubleshoot issues where no passwords are synchronized for a user:
 
 Follow these steps to determine why no passwords are synchronized:
 
-1. Is the Connect server in [staging mode](how-to-connect-sync-staging-server)? A server in staging mode does not synchronize any passwords.
+1. Is the Connect server in [staging mode](how-to-connect-sync-staging-server.md)? A server in staging mode does not synchronize any passwords.
 2. Run the script in the Get the status of password sync settings section. It gives you an overview of the password sync configuration.
 
-    ![PowerShell script output from password sync settings](media/tshoot-connect-password-hash-synchronization/psverifyconfig.png)
+    ![PowerShell script output from password sync settings](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/psverifyconfig.png)
 3. If the feature isn't enabled in Microsoft Entra ID or if the sync channel status isn't enabled, run the Connect installation wizard. Select **Customize synchronization options**, and unselect password sync. This change temporarily disables the feature. Then run the wizard again and re-enable password sync. Run the script again to verify that the configuration is correct.
 4. Look in the event log for errors. Look for the following events, which would indicate a problem:
 
@@ -255,14 +255,14 @@ If you used custom installation, assign the permissions manually by following th
 3. Select the connector, and then select **Properties**.
 4. Go to **Connect to Active Directory Forest**.
 
-    ![Account used by Active Directory connector](media/tshoot-connect-password-hash-synchronization/connectoraccount.png) Note the username and the domain where the account is located.
+    ![Account used by Active Directory connector](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/connectoraccount.png) Note the username and the domain where the account is located.
 5. Start **Active Directory Users and Computers**, and then verify that the account you found earlier has the following permissions set at the root of all domains in your forest:
 
     - Replicate Directory Changes
     - Replicate Directory Changes All
 6. Are the domain controllers reachable by Microsoft Entra Connect? If the Connect server can't connect to all domain controllers, configure **Only use preferred domain controller**.
 
-    ![Domain controller used by Active Directory connector](media/tshoot-connect-password-hash-synchronization/preferreddc.png)
+    ![Domain controller used by Active Directory connector](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/preferreddc.png)
 7. Go back to **Synchronization Service Manager** and **Configure Directory Partition**.
 8. Select your domain in **Select directory partitions**, select the **Only use preferred domain controllers** check box, and then select **Configure**.
 9. In the list, enter the domain controllers that Connect should use for password sync. The same list is used for import and export as well. Do these steps for all your domains.
@@ -279,13 +279,13 @@ You can easily troubleshoot password hash synchronization issues by reviewing th
 
 1. In **Active Directory Users and Computers**, search for the user, and then verify that the **User must change password at next logon** check box is cleared.
 
-    ![Active Directory productive passwords](media/tshoot-connect-password-hash-synchronization/adprodpassword.png)
+    ![Active Directory productive passwords](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/adprodpassword.png)
 
 If the check box is selected, ask the user to sign in and change the password. Temporary passwords aren't synchronized with Microsoft Entra ID.
 
 1. If the password looks correct in Active Directory, follow the user in the sync engine. By following the user from on-premises Active Directory to Microsoft Entra ID, you can see whether there's a descriptive error on the object.
 
-    a. Start the [Synchronization Service Manager](how-to-connect-sync-service-manager-ui).
+    a. Start the [Synchronization Service Manager](how-to-connect-sync-service-manager-ui.md).
 
     b. Select **Connectors**.
 
@@ -295,33 +295,33 @@ If the check box is selected, ask the user to sign in and change the password. T
 
     e. In the **Scope** box, select **DN or Anchor**, and then enter the full DN of the user you are troubleshooting.
 
-    ![Search for user in connector space with DN](media/tshoot-connect-password-hash-synchronization/searchcs.png)
+    ![Search for user in connector space with DN](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/searchcs.png)
 
-    f. Locate the user you are looking for, and then select **Properties** to see all the attributes. If the user isn't in the search result, verify your [filtering rules](how-to-connect-sync-configure-filtering) and make sure that you run [Apply and verify changes](how-to-connect-sync-configure-filtering#apply-and-verify-changes) for the user to appear in Connect.
+    f. Locate the user you are looking for, and then select **Properties** to see all the attributes. If the user isn't in the search result, verify your [filtering rules](how-to-connect-sync-configure-filtering.md) and make sure that you run [Apply and verify changes](how-to-connect-sync-configure-filtering.md#apply-and-verify-changes) for the user to appear in Connect.
 
     g. To see the password sync details of the object for the past week, select **Log**.
 
-    ![Object log details](media/tshoot-connect-password-hash-synchronization/csobjectlog.png)
+    ![Object log details](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/csobjectlog.png)
 
     If the object log is empty, Microsoft Entra Connect is unable to read the password hash from Active Directory. Continue your troubleshooting with Connectivity Errors. If you see any other value than **success**, refer to the table in Password sync log.
 
     h. Select the **lineage** tab, and make sure that at least one sync rule in the **PasswordSync** column is **True**. In the default configuration, the name of the sync rule is **In from AD - User AccountEnabled**.
 
-    ![Lineage information about a user](media/tshoot-connect-password-hash-synchronization/cspasswordsync.png)
+    ![Lineage information about a user](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/cspasswordsync.png)
 
     i. Select **Metaverse Object Properties** to display a list of user attributes.
 
-    ![Screenshot that shows the list of user attributes for the Metaverse Object Properties.](media/tshoot-connect-password-hash-synchronization/mvpasswordsync.png)
+    ![Screenshot that shows the list of user attributes for the Metaverse Object Properties.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/mvpasswordsync.png)
 
     Verify that there's no **cloudFiltered** attribute present. Make sure that the domain attributes (domainFQDN and domainNetBios) have the expected values.
 
     j. Select the **Connectors** tab. Make sure that you see connectors to both on-premises Active Directory and Microsoft Entra ID.
 
-    ![Metaverse information](media/tshoot-connect-password-hash-synchronization/mvconnectors.png)
+    ![Metaverse information](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/mvconnectors.png)
 
     k. Select the row that represents Microsoft Entra ID, select **Properties**, and then select the **Lineage** tab. The connector space object should have an outbound rule in the **PasswordSync** column set to **True**. In the default configuration, the name of the sync rule is **Out to Microsoft Entra ID - User Join**.
 
-    ![Connector Space Object Properties dialog box](media/tshoot-connect-password-hash-synchronization/cspasswordsync2.png)
+    ![Connector Space Object Properties dialog box](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-password-hash-synchronization/cspasswordsync2.png)
 
 ### Password Hash Sync log
 

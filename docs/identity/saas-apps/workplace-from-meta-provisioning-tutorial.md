@@ -36,16 +36,16 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure Workplace from Meta for automatic user provisioning with Microsoft Entra ID - Microsoft Entra ID
 
-This article describes the steps you need to do in both Workplace from Meta and Microsoft Entra ID to configure automatic user provisioning. When configured, Microsoft Entra ID automatically provisions and deprovisions users to [Workplace from Meta](https://work.workplace.com/) using the Microsoft Entra provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+This article describes the steps you need to do in both Workplace from Meta and Microsoft Entra ID to configure automatic user provisioning. When configured, Microsoft Entra ID automatically provisions and deprovisions users to [Workplace from Meta](https://work.workplace.com/) using the Microsoft Entra provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 ## Capabilities supported
 
 - Create users in Workplace from Meta
 - Remove users in Workplace from Meta when they don't require access anymore
 - Keep user attributes synchronized between Microsoft Entra ID and Workplace from Meta
-- [Single sign-on](workplacebyfacebook-tutorial) to Workplace from Meta (recommended)
+- [Single sign-on](workplacebyfacebook-tutorial.md) to Workplace from Meta (recommended)
 
-Workplace from Meta is available in the following [national cloud deployments](/en-us/graph/deployments).
+Workplace from Meta is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -55,8 +55,8 @@ Workplace from Meta is available in the following [national cloud deployments](/
 
 The scenario outlined in this article assumes that you already have the following prerequisites:
 
-- [A Microsoft Entra tenant](../../identity-platform/quickstart-create-new-tenant)
-- One of the following roles: [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator), [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator), or [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+- [A Microsoft Entra tenant](../../identity-platform/quickstart-create-new-tenant.md)
+- One of the following roles: [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator), [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator), or [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 - A Workplace from Meta single-sign on enabled subscription
 
 Note
@@ -72,9 +72,9 @@ To test the steps in this article, you should follow these recommendations:
 
 Perform the following planning tasks before you configure provisioning:
 
-1. Learn about [how the provisioning service works](../app-provisioning/user-provisioning).
-2. Determine who's in [scope for provisioning](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-3. Determine what data to [map between Microsoft Entra ID and Workplace from Meta](../app-provisioning/customize-application-attributes).
+1. Learn about [how the provisioning service works](../app-provisioning/user-provisioning.md).
+2. Determine who's in [scope for provisioning](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+3. Determine what data to [map between Microsoft Entra ID and Workplace from Meta](../app-provisioning/customize-application-attributes.md).
 
 ## Step 2: Configure Workplace from Meta to support provisioning with Microsoft Entra ID
 
@@ -85,43 +85,43 @@ Before configuring and enabling the provisioning service, you need to decide wha
 
 ## Step 3: Add Workplace from Meta from the Microsoft Entra application gallery
 
-Add Workplace from Meta from the Microsoft Entra application gallery to start managing provisioning to Workplace from Meta. If you have previously setup Workplace from Meta for single sign-on (SSO, you can use the same application. However, we recommended that you create a separate app when testing out the integration initially. Learn more about [adding an application from the gallery](../enterprise-apps/add-application-portal).
+Add Workplace from Meta from the Microsoft Entra application gallery to start managing provisioning to Workplace from Meta. If you have previously setup Workplace from Meta for single sign-on (SSO, you can use the same application. However, we recommended that you create a separate app when testing out the integration initially. Learn more about [adding an application from the gallery](../enterprise-apps/add-application-portal.md).
 
 ## Step 4: Define who is in scope for provisioning
 
 Use the following steps to define which users and groups are in scope for provisioning:
 
-The Microsoft Entra provisioning service allows you to scope who is provisioned based on assignment to the application, or based on attributes of the user or group. If you choose to scope who is provisioned to your app based on assignment, you can use the [steps to assign users and groups to the application](../enterprise-apps/assign-user-or-group-access-portal). If you choose to scope who is provisioned based solely on attributes of the user or group, you can [use a scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
+The Microsoft Entra provisioning service allows you to scope who is provisioned based on assignment to the application, or based on attributes of the user or group. If you choose to scope who is provisioned to your app based on assignment, you can use the [steps to assign users and groups to the application](../enterprise-apps/assign-user-or-group-access-portal.md). If you choose to scope who is provisioned based solely on attributes of the user or group, you can [use a scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
 
-- Start small. Test with a small set of users and groups before rolling out to everyone. When scope for provisioning is set to assigned users and groups, you can control this by assigning one or two users or groups to the app. When scope is set to all users and groups, you can specify an [attribute based scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-- If you need extra roles, you can [update the application manifest](../../identity-platform/howto-add-app-roles-in-apps) to add new roles.
+- Start small. Test with a small set of users and groups before rolling out to everyone. When scope for provisioning is set to assigned users and groups, you can control this by assigning one or two users or groups to the app. When scope is set to all users and groups, you can specify an [attribute based scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+- If you need extra roles, you can [update the application manifest](../../identity-platform/howto-add-app-roles-in-apps.md) to add new roles.
 
 ## Step 5: Configure automatic user provisioning to Workplace from Meta
 
 This section guides you through the steps to configure the Microsoft Entra provisioning service to create, update, and disable users in Workplace from Meta App based on user assignments in Microsoft Entra ID.
 
-1. Sign in to the [Azure portal](https://portal.azure.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Azure portal](https://portal.azure.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Microsoft Entra ID** &gt; **Enterprise applications**.
 
-    ![Screenshot of Enterprise applications blade.](common/enterprise-applications.png)
+    ![Screenshot of Enterprise applications blade.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select **Workplace from Meta**.
 
-    ![Screenshot of the Workplace from Meta link in the Applications list.](common/all-applications.png)
+    ![Screenshot of the Workplace from Meta link in the Applications list.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Provisioning** tab.
 
-    ![Screenshot of the Manage options with the Provisioning option called out.](common/provisioning.png)
+    ![Screenshot of the Manage options with the Provisioning option called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 5. Select **+ New configuration**.
 
-    ![Screenshot of Provisioning tab automatic.](common/application-provisioning.png)
+    ![Screenshot of Provisioning tab automatic.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 
     Important
 
     Configure OAuth-based provisioning admin credentials that require interactive consent in the [Azure portal](https://portal.azure.com). The Microsoft Entra admin center doesn't currently support this authorization flow. In the Azure portal, go to **Microsoft Entra ID** &gt; **Enterprise applications**, select your application, and then select **Provisioning** before you authorize access.
 6. Ensure the "Tenant URL" section is populated with the correct endpoint: `https://scim.workplace.com/`. Under the **Admin Credentials** section, select **Authorize**. You're redirected to Workplace from Meta's authorization page. Enter your Workplace from Meta username and select the **Continue** button. Select **Test Connection** to ensure Microsoft Entra ID can connect to Workplace from Meta. If the connection fails, ensure your Workplace from Meta account has Admin permissions and try again.
 
-    ![Screenshot shows Admin Credentials dialog box with an Authorize option.](media/workplace-by-facebook-provisioning-tutorial/provisionings.png)
+    ![Screenshot shows Admin Credentials dialog box with an Authorize option.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workplace-by-facebook-provisioning-tutorial/provisionings.png)
 
-    ![Screenshot of Authorize.](media/workplace-by-facebook-provisioning-tutorial/workplace-login.png)
+    ![Screenshot of Authorize.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workplace-by-facebook-provisioning-tutorial/workplace-login.png)
 
     Note
 
@@ -130,9 +130,9 @@ This section guides you through the steps to configure the Microsoft Entra provi
 8. Select **Properties** on the **Overview** page.
 9. Select the **Edit** icon to edit the properties. Enable notification emails and provide an email to receive quarantine notifications. Enable **Accidental deletions prevention**. Select **Apply** to save the changes.
 
-    ![Screenshot of Provisioning properties.](common/provisioning-properties.png)
+    ![Screenshot of Provisioning properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 10. Select **Attribute Mapping** in the left panel and select **users**.
-11. Review the user attributes that are synchronized from Microsoft Entra ID to Workplace from Meta in the **Attribute-Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Workplace from Meta for update operations. If you choose to change the [matching target attribute](../app-provisioning/customize-application-attributes), you need to ensure that the Workplace from Meta API supports filtering users based on that attribute. Select the **Save** button to commit any changes.
+11. Review the user attributes that are synchronized from Microsoft Entra ID to Workplace from Meta in the **Attribute-Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Workplace from Meta for update operations. If you choose to change the [matching target attribute](../app-provisioning/customize-application-attributes.md), you need to ensure that the Workplace from Meta API supports filtering users based on that attribute. Select the **Save** button to commit any changes.
 
     | Attribute | Type |
     | --- | --- |
@@ -165,8 +165,8 @@ This section guides you through the steps to configure the Microsoft Entra provi
     | urn:scim:schemas:extension:facebook:auth\_method:1.0:auth\_method | String |
     | urn:scim:schemas:extension:facebook:frontline:1.0.is\_frontline | Boolean |
     | urn:scim:schemas:extension:facebook:starttermdates:1.0.startDate | Integer |
-12. To configure scoping filters, follow the steps in [Define conditional rules for provisioning user accounts](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-13. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a few users before deploying more broadly in your organization.
+12. To configure scoping filters, follow the steps in [Define conditional rules for provisioning user accounts](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+13. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a few users before deploying more broadly in your organization.
 14. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
 ## Step 6: Monitor your deployment
@@ -175,9 +175,9 @@ Use the following guidance to monitor provisioning activity and verify that your
 
 Once you configure provisioning, use the following resources to monitor your deployment:
 
-1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs) to determine which users are provisioned successfully or unsuccessfully
-2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user) to see the status of the provisioning cycle and how close it's to completion
-3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status) article.
+1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs.md) to determine which users are provisioned successfully or unsuccessfully
+2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md) to see the status of the provisioning cycle and how close it's to completion
+3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status.md) article.
 
 ## Troubleshooting tips
 
@@ -199,19 +199,19 @@ Note
 
 Be sure to note any changes made to the settings listed in the previous section before completing the following steps. Failure to do so results in the loss of customized settings.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Workplace from Meta**.
 3. In the Properties section of your new custom app, copy the Object ID.
 
-    ![Screenshot of Workplace from Meta app in the Azure portal](media/workplace-by-facebook-provisioning-tutorial/app-properties.png)
+    ![Screenshot of Workplace from Meta app in the Azure portal](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workplace-by-facebook-provisioning-tutorial/app-properties.png)
 4. In a new web browser window, go to https://developer.microsoft.com/graph/graph-explorer and sign in as the administrator for the Microsoft Entra tenant where your app is added.
 
-    ![Screenshot of Microsoft Graph explorer sign in page](media/workplace-by-facebook-provisioning-tutorial/permissions.png)
+    ![Screenshot of Microsoft Graph explorer sign in page](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workplace-by-facebook-provisioning-tutorial/permissions.png)
 5. Check to make sure the account being used has the correct permissions. The permission “Directory.ReadWrite.All” is required to make this change.
 
-    ![Screenshot of Microsoft Graph settings option](media/workplace-by-facebook-provisioning-tutorial/permissions-2.png)
+    ![Screenshot of Microsoft Graph settings option](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workplace-by-facebook-provisioning-tutorial/permissions-2.png)
 
-    ![Screenshot of Microsoft Graph permissions](media/workplace-by-facebook-provisioning-tutorial/permissions-3.png)
+    ![Screenshot of Microsoft Graph permissions](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workplace-by-facebook-provisioning-tutorial/permissions-3.png)
 6. Using the Object ID copied in step 3 from the app's Properties section, run the following command to list the synchronization jobs configured for the service principal:
 
     ```http
@@ -228,11 +228,11 @@ Be sure to note any changes made to the settings listed in the previous section 
     POST https://graph.microsoft.com/beta/servicePrincipals/[object-id]/synchronization/jobs { "templateId": "FacebookWorkplace" }
     ```
 
-    ![Screenshot of Microsoft Graph request](media/workplace-by-facebook-provisioning-tutorial/graph-request.png)
+    ![Screenshot of Microsoft Graph request](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workplace-by-facebook-provisioning-tutorial/graph-request.png)
 9. Return to the first web browser window and select the Provisioning tab for your application. Your configuration is reset. You can confirm the upgrade is successful by confirming the Job ID starts with "FacebookWorkplace."
 10. Update the tenant URL in the Admin Credentials section to the following URL: `https://scim.workplace.com/`
 
-    ![Screenshot of Admin Credentials in the Workplace from Meta app in the Azure portal](media/workplace-by-facebook-provisioning-tutorial/provisionings.png)
+    ![Screenshot of Admin Credentials in the Workplace from Meta app in the Azure portal](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workplace-by-facebook-provisioning-tutorial/provisionings.png)
 11. Restore any previous changes you made to the application (Authentication details, Scoping filters, Custom attribute mappings) and re-enable provisioning.
 
     Note

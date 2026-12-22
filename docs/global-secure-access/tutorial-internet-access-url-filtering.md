@@ -47,7 +47,7 @@ In this tutorial, you learn how to:
 
 ## Prerequisites
 
-Complete the tutorial [Configure TLS inspection](tutorial-internet-access-tls-inspection). TLS inspection is a prerequisite for URL filtering.
+Complete the tutorial [Configure TLS inspection](tutorial-internet-access-tls-inspection.md). TLS inspection is a prerequisite for URL filtering.
 
 ## Key concepts
 
@@ -138,7 +138,7 @@ Newly created security profiles can take up to an hour to take effect. If you li
 
 1. On your test device, open a browser and go to `www.bing.com`. Verify that you're blocked and that the custom error message is displayed.
 
-    ![Screenshot that shows a Custom error page showing the custom block message for a blocked site.](media/tutorial-internet-access-url-filtering/url-filtering-custom-block-page.png)
+    ![Screenshot that shows a Custom error page showing the custom block message for a blocked site.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-internet-access-url-filtering/url-filtering-custom-block-page.png)
 2. Go to `www.bing.com`. Verify that access is still blocked from the FQDN filtering tutorial.
 3. Go to `www.bing.com/maps`. Verify that access is allowed.
 4. Go to `www.youtube.com`. Verify that access is allowed.

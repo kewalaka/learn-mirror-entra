@@ -41,8 +41,8 @@ Microsoft Entra ID Governance helps you to protect, monitor, and audit access to
 
 ### Overview
 
-- [What is ID Governance?](identity-governance-overview)
-- [What is the My Access portal?](my-access-portal-overview)
+- [What is ID Governance?](identity-governance-overview.md)
+- [What is the My Access portal?](my-access-portal-overview.md)
 
 ### video
 
@@ -50,91 +50,91 @@ Microsoft Entra ID Governance helps you to protect, monitor, and audit access to
 
 ### Reference
 
-- [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals)
-- [Identity Governance dashboard](governance-dashboard)
-- [Identity Governance service limits](governance-service-limits)
+- [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md)
+- [Identity Governance dashboard](governance-dashboard.md)
+- [Identity Governance service limits](governance-service-limits.md)
 
 ## Scenarios
 
 ### Overview
 
-- [What are identity governance use cases?](scenarios/identity-governance-use-cases)
-- [Govern the employee and guest lifecycle](scenarios/govern-the-employee-lifecycle)
-- [Planning new governance scenarios for business partners and external users](scenarios/govern-guest-lifecycle-new-project)
-- [Govern access for applications in your environment](identity-governance-applications-prepare)
-- [Govern agent identities and their access](agent-id-governance-overview)
+- [What are identity governance use cases?](scenarios/identity-governance-use-cases.md)
+- [Govern the employee and guest lifecycle](scenarios/govern-the-employee-lifecycle.md)
+- [Planning new governance scenarios for business partners and external users](scenarios/govern-guest-lifecycle-new-project.md)
+- [Govern access for applications in your environment](identity-governance-applications-prepare.md)
+- [Govern agent identities and their access](agent-id-governance-overview.md)
 
 ## Govern the lifecycle of access to groups, apps, and sites
 
 ### Overview
 
-- [What is entitlement management?](entitlement-management-overview)
+- [What is entitlement management?](entitlement-management-overview.md)
 
 ### Tutorial
 
-- [Manage access to resources - Microsoft Entra](entitlement-management-access-package-first)
-- [Manage access to resources - Microsoft Graph](/en-us/graph/tutorial-access-package-api?toc=/azure/active-directory/governance/toc.json&amp;bc=/azure/active-directory/governance/breadcrumb/toc.json)
+- [Manage access to resources - Microsoft Entra](entitlement-management-access-package-first.md)
+- [Manage access to resources - Microsoft Graph](https://learn.microsoft.com/en-us/graph/tutorial-access-package-api?toc=/azure/active-directory/governance/toc.json&bc=/azure/active-directory/governance/breadcrumb/toc.json)
 
 ### Concept
 
-- [Delegation and roles](entitlement-management-delegate)
+- [Delegation and roles](entitlement-management-delegate.md)
 
 ## Recertify app access, group and role memberships
 
 ### Overview
 
-- [What are access reviews?](access-reviews-overview)
+- [What are access reviews?](access-reviews-overview.md)
 
 ### How-To Guide
 
-- [Create an access review to ensure users do not retain excessive access](create-access-review)
-- [Review access to group or apps](perform-access-review)
+- [Create an access review to ensure users do not retain excessive access](create-access-review.md)
+- [Review access to group or apps](perform-access-review.md)
 
 ## Govern the lifecycle of users as they join, move within, and leave the organization
 
 ### Overview
 
-- [What are Lifecycle Workflows?](what-are-lifecycle-workflows)
+- [What are Lifecycle Workflows?](what-are-lifecycle-workflows.md)
 
 ### Tutorial
 
-- [On-boarding users to your organization using Lifecycle workflows with the Microsoft Entra admin center](tutorial-onboard-custom-workflow-portal)
-- [On-boarding users to your organization using Lifecycle workflows with Microsoft Graph](/en-us/graph/tutorial-lifecycle-workflows-onboard-custom-workflow)
+- [On-boarding users to your organization using Lifecycle workflows with the Microsoft Entra admin center](tutorial-onboard-custom-workflow-portal.md)
+- [On-boarding users to your organization using Lifecycle workflows with Microsoft Graph](https://learn.microsoft.com/en-us/graph/tutorial-lifecycle-workflows-onboard-custom-workflow)
 
 ### Concept
 
-- [Understanding Lifecycle Workflows](understanding-lifecycle-workflows)
-- [Lifecycle Workflows built-in tasks](lifecycle-workflow-tasks)
-- [Custom task extensions](lifecycle-workflow-extensibility)
+- [Understanding Lifecycle Workflows](understanding-lifecycle-workflows.md)
+- [Lifecycle Workflows built-in tasks](lifecycle-workflow-tasks.md)
+- [Custom task extensions](lifecycle-workflow-extensibility.md)
 
 ### How-To Guide
 
-- [Trigger Logic Apps based on custom task extensions](trigger-custom-task)
+- [Trigger Logic Apps based on custom task extensions](trigger-custom-task.md)
 
 ## Govern tenants across your organization (preview)
 
 ### Overview
 
-- [What is Microsoft Entra Tenant Governance?](tenant-governance/overview)
+- [What is Microsoft Entra Tenant Governance?](tenant-governance/overview.md)
 
 ### Concept
 
-- [Related tenants](tenant-governance/related-tenants)
-- [Governance relationships](tenant-governance/governance-relationships)
-- [Configuration management](tenant-governance/configuration-management)
+- [Related tenants](tenant-governance/related-tenants.md)
+- [Governance relationships](tenant-governance/governance-relationships.md)
+- [Configuration management](tenant-governance/configuration-management.md)
 
 ### How-To Guide
 
-- [Deploy Tenant Governance](tenant-governance/deployment-guide)
+- [Deploy Tenant Governance](tenant-governance/deployment-guide.md)
 
 ## Make users eligible for privileged roles
 
 ### Overview
 
-- [What is Privileged Identity Management?](privileged-identity-management/pim-configure)
+- [What is Privileged Identity Management?](privileged-identity-management/pim-configure.md)
 
 ## Ensure users see disclaimers
 
 ### How-To Guide
 
-- [Require users to agree to a terms of use when using an app](../identity/conditional-access/terms-of-use)
+- [Require users to agree to a terms of use when using an app](../identity/conditional-access/terms-of-use.md)

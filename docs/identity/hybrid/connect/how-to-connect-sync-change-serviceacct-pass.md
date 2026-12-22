@@ -48,7 +48,7 @@ If you use Microsoft Entra Connect with a build from March 2017 or earlier, don'
 
 Microsoft Entra Connect, as part of the Synchronization Services uses an encryption key to store the passwords of the AD DS Connector account and ADSync service account. These accounts are encrypted before they're stored in the database.
 
-The encryption key used is secured using [Windows Data Protection (DPAPI)](/en-us/previous-versions/ms995355%28v=msdn.10%29). DPAPI protects the encryption key using the **ADSync service account**.
+The encryption key used is secured using [Windows Data Protection (DPAPI)](https://learn.microsoft.com/en-us/previous-versions/ms995355%28v=msdn.10%29). DPAPI protects the encryption key using the **ADSync service account**.
 
 If you need to change the service account password you can use the procedures in Abandoning the ADSync service account encryption key to accomplish this. These procedures should also be used if you need to abandon the encryption key for any reason.
 
@@ -102,19 +102,19 @@ Abandon the existing encryption key so that new encryption key can be created:
 3. Navigate to folder: `'$env:ProgramFiles\Microsoft Azure AD Sync\bin\'`
 4. Run the command: `./miiskmu.exe /a`
 
-![Screenshot that shows PowerShell after running the command.](media/how-to-connect-sync-change-serviceacct-pass/key5.png)
+![Screenshot that shows PowerShell after running the command.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-serviceacct-pass/key5.png)
 
 #### Provide the password of the AD DS Connector account
 
 As the existing passwords stored inside the database can no longer be decrypted, you need to provide the Synchronization Service with the password of the AD DS Connector account. The Synchronization Service encrypts the passwords using the new encryption key:
 
-1. Start the Synchronization Service Manager (START → Synchronization Service). ![Sync Service Manager](media/how-to-connect-sync-change-serviceacct-pass/startmenu.png)
+1. Start the Synchronization Service Manager (START → Synchronization Service). ![Sync Service Manager](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-serviceacct-pass/startmenu.png)
 2. Go to the **Connectors** tab.
 3. Select the **AD Connector** that corresponds to your on-premises AD. If you have more than one AD connector, repeat the following steps for each of them.
 4. Under **Actions**, select **Properties**.
 5. In the pop-up dialog, select **Connect to Active Directory Forest**:
 6. Enter the password of the AD DS account in the **Password** textbox. If you don't know its password, you must set it to a known value before performing this step.
-7. Click **OK** to save the new password and close the pop-up dialog. ![Screenshot that shows the &quot;Connect to Active Directory Forest&quot; page in the &quot;Properties&quot; window.](media/how-to-connect-sync-change-serviceacct-pass/key6.png)
+7. Click **OK** to save the new password and close the pop-up dialog. ![Screenshot that shows the &quot;Connect to Active Directory Forest&quot; page in the &quot;Properties&quot; window.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-serviceacct-pass/key6.png)
 
 #### Reinitialize the password of the Entra ID Connector account
 

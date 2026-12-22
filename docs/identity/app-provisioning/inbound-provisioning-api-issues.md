@@ -49,13 +49,13 @@ This document covers commonly encountered errors and issues with inbound provisi
 
 **Probable causes**
 
-1. You're sending a valid bulk request as per the provisioning [/bulkUpload](/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API specs, but you have not set the HTTP Request Header 'Content-Type' to `application/scim+json`.
-2. You're sending a bulk request that doesn't comply to the provisioning [/bulkUpload](/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API specs.
+1. You're sending a valid bulk request as per the provisioning [/bulkUpload](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API specs, but you have not set the HTTP Request Header 'Content-Type' to `application/scim+json`.
+2. You're sending a bulk request that doesn't comply to the provisioning [/bulkUpload](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API specs.
 
 **Resolution:**
 
 1. Ensure the HTTP Request has the `Content-Type` header set to the value `application/scim+json`.
-2. Ensure that the bulk request payload complies to the provisioning [/bulkUpload](/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API specs.
+2. Ensure that the bulk request payload complies to the provisioning [/bulkUpload](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-post-bulkupload) API specs.
 
 ### There's nothing in the provisioning logs
 

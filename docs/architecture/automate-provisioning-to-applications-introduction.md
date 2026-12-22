@@ -40,22 +40,22 @@ The article helps architects, Microsoft partners, and IT professionals with info
 
 Employees in an organization rely on many applications to perform their work. These applications often require IT admins or application owners to provision accounts before an employee can start accessing them. Organizations also need to manage the lifecycle of these accounts and keep them up to date with the latest information and remove accounts when users don't require them anymore.
 
-The Microsoft Entra provisioning service automates your identity lifecycle and keeps identities in sync across trusted source systems (like HR systems) and applications that users need access to. It enables you to bring users into Microsoft Entra ID and provision them into the various applications that they require. The provisioning capabilities are foundational building blocks that enable rich governance and lifecycle workflows. For [hybrid](../identity/hybrid/whatis-hybrid-identity) scenarios, the Microsoft Entra agent model connects to on-premises or infrastructure as a service (IaaS) systems, and includes components such as the Microsoft Entra provisioning agent, Microsoft Identity Manager (MIM), and Microsoft Entra Connect.
+The Microsoft Entra provisioning service automates your identity lifecycle and keeps identities in sync across trusted source systems (like HR systems) and applications that users need access to. It enables you to bring users into Microsoft Entra ID and provision them into the various applications that they require. The provisioning capabilities are foundational building blocks that enable rich governance and lifecycle workflows. For [hybrid](../identity/hybrid/whatis-hybrid-identity.md) scenarios, the Microsoft Entra agent model connects to on-premises or infrastructure as a service (IaaS) systems, and includes components such as the Microsoft Entra provisioning agent, Microsoft Identity Manager (MIM), and Microsoft Entra Connect.
 
 Thousands of organizations are running Microsoft Entra cloud-hosted services, with its hybrid components delivered on-premises, for provisioning scenarios. Microsoft invests in cloud-hosted and on-premises functionality, including MIM and Microsoft Entra Connect Sync, to help organizations provision users in their connected systems and applications. This article focuses on how organizations can use Microsoft Entra ID to address their provisioning needs and make clear which technology is most right for each scenario.
 
-![Typical deployment of MIM](media/automate-user-provisioning-to-applications-introduction/typical-mim-deployment.png)
+![Typical deployment of MIM](https://learn.microsoft.com/en-us/entra/architecture/media/automate-user-provisioning-to-applications-introduction/typical-mim-deployment.png)
 
 Use the following table to find content specific to your scenario. For example, if you want employee and contractor identities management from an HR system to Active Directory Domain Services (AD DS) or Microsoft Entra ID, follow the link to *Connect identities with your system of record*.
 
 | What | From | To | Read |
 | --- | --- | --- | --- |
-| Employees and contractors | HR systems | Microsoft Windows Server Active Directory and Microsoft Entra ID | [Connect identities with your system of record](automate-provisioning-to-applications-solutions) |
-| Existing Microsoft Windows Server Active Directory users and groups | AD DS | Microsoft Entra ID | [Synchronize identities between Microsoft Entra ID and Active Directory](automate-provisioning-to-applications-solutions) |
-| Users, groups | Microsoft Entra ID | software as a service (SaaS) and on-premises apps | [Automate provisioning to non-Microsoft applications](../id-governance/entitlement-management-organization) |
-| Access rights | Microsoft Entra ID Governance | SaaS and on-premises apps | [Entitlement management](../id-governance/entitlement-management-overview) |
-| Existing users and groups | Microsoft Windows Server Active Directory, SaaS and on-premises apps | Identity governance (so I can review them) | [Microsoft Entra access reviews](../id-governance/access-reviews-overview) |
-| Non-employee users (with approval) | Other cloud directories | SaaS and on-premises apps | [Connected organizations](../id-governance/entitlement-management-organization) |
+| Employees and contractors | HR systems | Microsoft Windows Server Active Directory and Microsoft Entra ID | [Connect identities with your system of record](automate-provisioning-to-applications-solutions.md) |
+| Existing Microsoft Windows Server Active Directory users and groups | AD DS | Microsoft Entra ID | [Synchronize identities between Microsoft Entra ID and Active Directory](automate-provisioning-to-applications-solutions.md) |
+| Users, groups | Microsoft Entra ID | software as a service (SaaS) and on-premises apps | [Automate provisioning to non-Microsoft applications](../id-governance/entitlement-management-organization.md) |
+| Access rights | Microsoft Entra ID Governance | SaaS and on-premises apps | [Entitlement management](../id-governance/entitlement-management-overview.md) |
+| Existing users and groups | Microsoft Windows Server Active Directory, SaaS and on-premises apps | Identity governance (so I can review them) | [Microsoft Entra access reviews](../id-governance/access-reviews-overview.md) |
+| Non-employee users (with approval) | Other cloud directories | SaaS and on-premises apps | [Connected organizations](../id-governance/entitlement-management-organization.md) |
 | Users, groups | Microsoft Entra ID | Managed Microsoft Windows Server Active Directory domain | [Microsoft Entra Domain Services](https://azure.microsoft.com/services/active-directory-ds/) |
 
 ## Example topologies
@@ -66,17 +66,17 @@ Organizations vary greatly in the applications and infrastructure that they rely
 
 In this example, the organization has a cloud HR system such as Workday or SuccessFactors, uses Microsoft 365 for collaboration, and SaaS apps such as ServiceNow and Zoom.
 
-![Cloud only deployment](media/automate-user-provisioning-to-applications-introduction/cloud-only-identity-management.png)
+![Cloud only deployment](https://learn.microsoft.com/en-us/entra/architecture/media/automate-user-provisioning-to-applications-introduction/cloud-only-identity-management.png)
 
 1. The Microsoft Entra provisioning service imports users from the cloud HR system and creates an account in Microsoft Entra ID, based on business rules that the organization defines.
-2. The user complete sets up the suitable authentication methods, such as the authenticator app, Fast Identity Online 2 (FIDO2)/Windows Hello for Business (WHfB) keys via [Temporary Access Pass](../identity/authentication/howto-authentication-temporary-access-pass) and then signs into Teams. This Temporary Access Pass was automatically generated for the user through Microsoft Entra lifecycle workflows.
+2. The user complete sets up the suitable authentication methods, such as the authenticator app, Fast Identity Online 2 (FIDO2)/Windows Hello for Business (WHfB) keys via [Temporary Access Pass](../identity/authentication/howto-authentication-temporary-access-pass.md) and then signs into Teams. This Temporary Access Pass was automatically generated for the user through Microsoft Entra lifecycle workflows.
 3. The Microsoft Entra provisioning service creates accounts in the various applications that the user needs, such as ServiceNow and Zoom. The user can request the necessary devices they need and start chatting with their teams.
 
 ### Hybrid-basic
 
 In this example, the organization has a mix of cloud and on-premises infrastructure. In addition to the systems mentioned above, the organization relies on SaaS applications and on-premises applications that are both Microsoft Windows Server Active Directory integrated and non-Microsoft Windows Server Active Directory integrated.
 
-![Hybrid deployment model](media/automate-user-provisioning-to-applications-introduction/hybrid-basic.png)
+![Hybrid deployment model](https://learn.microsoft.com/en-us/entra/architecture/media/automate-user-provisioning-to-applications-introduction/hybrid-basic.png)
 
 1. The Microsoft Entra provisioning service imports the user from Workday and creates an account in AD DS, enabling the user to access Microsoft Windows Server Active Directory-integrated applications.
 2. Microsoft Entra Connect cloud sync provisions the user into Microsoft Entra ID, which enables the user to access SharePoint in Microsoft 365 and their OneDrive files.
@@ -86,7 +86,7 @@ In this example, the organization has a mix of cloud and on-premises infrastruct
 
 In this example, the organization has users spread across multiple on-premises HR systems and cloud HR. They have large groups and device synchronization requirements.
 
-![Advanced hybrid deployment model](media/automate-user-provisioning-to-applications-introduction/hybrid-advanced.png)
+![Advanced hybrid deployment model](https://learn.microsoft.com/en-us/entra/architecture/media/automate-user-provisioning-to-applications-introduction/hybrid-advanced.png)
 
 1. MIM imports user information from each HR stem. MIM determines which users are needed for those employees in different directories. MIM provisions those identities in AD DS.
 2. Microsoft Entra Connect Sync then synchronizes those users and groups to Microsoft Entra ID and provides users access to their resources.

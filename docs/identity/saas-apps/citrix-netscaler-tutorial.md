@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Citrix ADC SAML Connector for Microsoft Entra single sign-on (SSO) enabled subscription.
 
@@ -60,18 +60,18 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 - **SP-initiated** SSO for Citrix ADC SAML Connector for Microsoft Entra ID.
 - **Just in time** user provisioning for Citrix ADC SAML Connector for Microsoft Entra ID.
 - Kerberos-based authentication for Citrix ADC SAML Connector for Microsoft Entra ID.
-- [Header-based authentication for Citrix ADC SAML Connector for Microsoft Entra ID](header-citrix-netscaler-tutorial#publish-the-web-server).
+- [Header-based authentication for Citrix ADC SAML Connector for Microsoft Entra ID](header-citrix-netscaler-tutorial.md#publish-the-web-server).
 
 ## Add Citrix ADC SAML Connector for Microsoft Entra ID from the gallery
 
 To integrate Citrix ADC SAML Connector for Microsoft Entra ID with Microsoft Entra ID, first add Citrix ADC SAML Connector for Microsoft Entra ID to your list of managed SaaS apps from the gallery:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, enter **Citrix ADC SAML Connector for Microsoft Entra ID** in the search box.
 4. In the results, select **Citrix ADC SAML Connector for Microsoft Entra ID**, and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Citrix ADC SAML Connector for Microsoft Entra ID
 
@@ -92,12 +92,12 @@ To configure and test Microsoft Entra SSO with Citrix ADC SAML Connector for Mic
 
 To enable Microsoft Entra SSO by using the Azure portal, complete these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Citrix ADC SAML Connector for Microsoft Entra ID** application integration pane, under **Manage**, select **Single sign-on**.
 3. On the **Select a single sign-on method** pane, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** pane, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** section, to configure the application in **IDP-initiated** mode, perform the following steps:
 
     1. In the **Identifier** text box, enter a URL that has the following pattern: `https://<YOUR_FQDN>`
@@ -112,21 +112,21 @@ To enable Microsoft Entra SSO by using the Azure portal, complete these steps:
     - To set up SSO, the URLs must be accessible from public websites. You must enable the firewall or other security settings on the Citrix ADC SAML Connector for Microsoft Entra ID side to enable Microsoft Entra ID to post the token at the configured URL.
 7. On the **Set up Single Sign-On with SAML** pane, in the **SAML Signing Certificate** section, for **App Federation Metadata Url**, copy the URL and save it in Notepad.
 
-    ![Screenshot shows the Certificate download link.](common/certificatebase64.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. In the **Set up Citrix ADC SAML Connector for Microsoft Entra ID** section, copy the relevant URLs based on your requirements.
 
-    ![Screenshot shows to copy configuration URLs.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration URLs.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Citrix ADC SAML Connector for Microsoft Entra SSO
 
 Select a link for steps for the kind of authentication you want to configure:
 
 - Configure Citrix ADC SAML Connector for Microsoft Entra SSO for Kerberos-based authentication
-- [Configure Citrix ADC SAML Connector for Microsoft Entra SSO for header-based authentication](header-citrix-netscaler-tutorial#publish-the-web-server)
+- [Configure Citrix ADC SAML Connector for Microsoft Entra SSO for header-based authentication](header-citrix-netscaler-tutorial.md#publish-the-web-server)
 
 ### Publish the web server
 
@@ -135,7 +135,7 @@ To create a virtual server:
 1. Select **Traffic Management** &gt; **Load Balancing** &gt; **Services**.
 2. Select **Add**.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Services pane.](media/citrix-netscaler-tutorial/service.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Services pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/service.png)
 3. Set the following values for the web server that's running the applications:
 
     - **Service Name**
@@ -157,7 +157,7 @@ To configure the load balancer:
     - **Port**
 4. Select **OK**.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Basic Settings pane.](media/citrix-netscaler-tutorial/basic.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Basic Settings pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/basic.png)
 
 ### Bind the virtual server
 
@@ -165,10 +165,10 @@ To bind the load balancer with the virtual server:
 
 1. In the **Services and Service Groups** pane, select **No Load Balancing Virtual Server Service Binding**.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Load Balancing Virtual Server Service Binding pane.](media/citrix-netscaler-tutorial/binding.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Load Balancing Virtual Server Service Binding pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/binding.png)
 2. Verify the settings as shown in the following screenshot, and then select **Close**.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Verify the virtual server services binding.](media/citrix-netscaler-tutorial/verify.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Verify the virtual server services binding.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/verify.png)
 
 ### Bind the certificate
 
@@ -176,10 +176,10 @@ To publish this service as TLS, bind the server certificate, and then test your 
 
 1. Under **Certificate**, select **No Server Certificate**.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Server Certificate pane.](media/citrix-netscaler-tutorial/certificate.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Server Certificate pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/certificate.png)
 2. Verify the settings as shown in the following screenshot, and then select **Close**.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Verify the certificate.](media/citrix-netscaler-tutorial/verify-certificate.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Verify the certificate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/verify-certificate.png)
 
 ## Citrix ADC SAML Connector for Microsoft Entra SAML profile
 
@@ -197,7 +197,7 @@ To create an authentication policy:
     - **Action**: Enter **SAML**, and then select **Add**.
     - **Expression**: Enter **true**.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Create Authentication Policy pane.](media/citrix-netscaler-tutorial/policy.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Create Authentication Policy pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/policy.png)
 4. Select **Create**.
 
 ### Create an authentication SAML server
@@ -212,7 +212,7 @@ To create an authentication SAML server, go to the **Create Authentication SAML 
 3. For **Issuer Name**, enter the relevant URL.
 4. Select **Create**.
 
-![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Create Authentication SAML Server pane.](media/citrix-netscaler-tutorial/authentication.png)
+![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Create Authentication SAML Server pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/authentication.png)
 
 ### Create an authentication virtual server
 
@@ -233,25 +233,25 @@ Modify two sections for the authentication virtual server:
 
 1. On the **Advanced Authentication Policies** pane, select **No Authentication Policy**.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Advanced Authentication Policies pane.](media/citrix-netscaler-tutorial/advanced.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Advanced Authentication Policies pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/advanced.png)
 2. On the **Policy Binding** pane, select the authentication policy, and then select **Bind**.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Policy Binding pane](media/citrix-netscaler-tutorial/policy-binding.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Policy Binding pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/policy-binding.png)
 3. On the **Form Based Virtual Servers** pane, select **No Load Balancing Virtual Server**.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Form Based Virtual Servers pane.](media/citrix-netscaler-tutorial/virtual-server.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Form Based Virtual Servers pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/virtual-server.png)
 4. For **Authentication FQDN**, enter a fully qualified domain name (FQDN) (required).
 5. Select the load balancing virtual server that you want to protect with Microsoft Entra authentication.
 6. Select **Bind**.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Load Balancing Virtual Server Binding pane.](media/citrix-netscaler-tutorial/load.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Load Balancing Virtual Server Binding pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/load.png)
 
     Note
 
     Be sure to select **Done** on the **Authentication Virtual Server Configuration** pane.
 7. To verify your changes, in a browser, go to the application URL. You should see your tenant sign-in page instead of the unauthenticated access that you would have seen previously.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - A sign-in page in a web browser.](media/citrix-netscaler-tutorial/sign.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - A sign-in page in a web browser.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/sign.png)
 
 ## Configure Citrix ADC SAML Connector for Microsoft Entra SSO for Kerberos-based authentication
 
@@ -259,7 +259,7 @@ Modify two sections for the authentication virtual server:
 
 1. Create a user account (in this example, we use *AppDelegation*).
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Properties pane.](media/citrix-netscaler-tutorial/properties.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Properties pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/properties.png)
 2. Set up a HOST SPN for this account.
 
     Example: `setspn -S HOST/AppDelegation.IDENTT.WORK identt\appdelegation`
@@ -271,7 +271,7 @@ Modify two sections for the authentication virtual server:
     - `appdelegation` is the delegation user account name.
 3. Configure delegation for the web server as shown in the following screenshot:
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Delegation under Properties pane.](media/citrix-netscaler-tutorial/delegation.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Delegation under Properties pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/delegation.png)
 
     Note
 
@@ -309,7 +309,7 @@ To configure the Citrix traffic policy and traffic profile:
     - **KCD Account**: Select the KCD account you created in the preceding section.
 5. Select **OK**.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Configure Traffic Profile pane.](media/citrix-netscaler-tutorial/traffic.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Configure Traffic Profile pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/traffic.png)
 6. Select **Traffic Policy**.
 7. Select **Add**.
 8. To configure a traffic policy, enter or select the following values:
@@ -319,7 +319,7 @@ To configure the Citrix traffic policy and traffic profile:
     - **Expression**: Enter **true**.
 9. Select **OK**.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Configure Traffic Policy pane](media/citrix-netscaler-tutorial/traffic-policy.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Configure Traffic Policy pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/traffic-policy.png)
 
 ### Bind a traffic policy to a virtual server in Citrix
 
@@ -329,24 +329,24 @@ To bind a traffic policy to a virtual server by using the GUI:
 2. In the list of virtual servers, select the virtual server to which you want to bind the rewrite policy, and then select **Open**.
 3. On the **Load Balancing Virtual Server** pane, under **Advanced Settings**, select **Policies**. All policies that are configured for your NetScaler instance appear in the list.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Load Balancing Virtual Server pane.](media/citrix-netscaler-tutorial/balancing.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Load Balancing Virtual Server pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/balancing.png)
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Policies dialog box.](media/citrix-netscaler-tutorial/dialog.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Policies dialog box.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/dialog.png)
 4. Select the check box next to the name of the policy you want to bind to this virtual server.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Load Balancing Virtual Server Traffic Policy Binding pane.](media/citrix-netscaler-tutorial/pane.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Load Balancing Virtual Server Traffic Policy Binding pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/pane.png)
 5. In the **Choose Type** dialog box:
 
     1. For **Choose Policy**, select **Traffic**.
     2. For **Choose Type**, select **Request**.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Choose Type pane.](media/citrix-netscaler-tutorial/choose.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Choose Type pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/choose.png)
 6. When the policy is bound, select **Done**.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Policies pane.](media/citrix-netscaler-tutorial/policies.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - Policies pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/policies.png)
 7. Test the binding by using the WIA website.
 
-    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - A test page in a web browser](media/citrix-netscaler-tutorial/test.png)
+    ![Screenshot of Citrix ADC SAML Connector for Microsoft Entra configuration - A test page in a web browser](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/citrix-netscaler-tutorial/test.png)
 
 ### Create Citrix ADC SAML Connector for Microsoft Entra test user
 

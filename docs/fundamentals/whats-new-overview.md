@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Microsoft Entra is updated regularly to deliver new features, enhance existing functionality, fix defects, and address customer feedback. The best way to stay current with these developments is to visit **What's new** in the [Microsoft Entra admin center](entra-admin-center).
+Microsoft Entra is updated regularly to deliver new features, enhance existing functionality, fix defects, and address customer feedback. The best way to stay current with these developments is to visit **What's new** in the [Microsoft Entra admin center](entra-admin-center.md).
 
 **What's new** is an information hub that provides a consolidated view of the Microsoft Entra roadmap and change announcements. It gives administrators a centralized location to track, learn, and plan for the releases and changes across the Microsoft Entra family of products.
 
@@ -47,13 +47,13 @@ The remaining sections describe the features and functionality of the **What's n
 
 The **Highlights** tab summarizes important product releases and impactful changes. From the Highlights tab, you can select an announcement or release to view its details and access links to documentation for more information.
 
-![Screenshot of the Microsoft Entra What's new Highlights experience in the Microsoft Entra admin center.](media/whats-new/entra-whats-new-highlights.png)
+![Screenshot of the Microsoft Entra What's new Highlights experience in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/fundamentals/media/whats-new/entra-whats-new-highlights.png)
 
 ### Roadmap
 
 The **Roadmap** tab lists the details of public preview and recent general availability releases in a sortable table. From the table, you can select a release to view the release **Details**, which includes an overview and a link to learn more.
 
-![Screenshot of the Microsoft Entra What's new Roadmap experience in the Microsoft Entra admin center.](media/whats-new/entra-whats-new-roadmap.png)
+![Screenshot of the Microsoft Entra What's new Roadmap experience in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/fundamentals/media/whats-new/entra-whats-new-roadmap.png)
 
 To find a release, you can customize the table view using the following controls:
 
@@ -72,7 +72,7 @@ The following are the descriptions for the sortable columns in the roadmap table
 | **Title** | Brief description of the product or feature. |
 | **Category** | The identity and network access category of the product or feature (for example, *Identity Governance*, *Identity Security & Protection*). |
 | **Service** | The Microsoft Entra service of the product or feature (for example, *Entitlement Management*, *Conditional Access*). |
-| **Release Type** | The [lifecycle phase](licensing-preview-info) of the release: <br>- *Public Preview*: Available to all customers with the required license. The release might include limited customer support, and standard service level agreements don't apply.<br>- *GA* (general availability): Available to all licensed customers. The release is supported via all Microsoft support channels. |
+| **Release Type** | The [lifecycle phase](licensing-preview-info.md) of the release: <br>- *Public Preview*: Available to all customers with the required license. The release might include limited customer support, and standard service level agreements don't apply.<br>- *GA* (general availability): Available to all licensed customers. The release is supported via all Microsoft support channels. |
 | **Release Date** | Date the release is made available. |
 | **State** | Indicates whether the release is *Available* or *Coming Soon*. |
 
@@ -80,7 +80,7 @@ The following are the descriptions for the sortable columns in the roadmap table
 
 The **Change announcements** tab lists the upcoming changes to existing products and features in a sortable table. From the table, you can select a change announcement to view the change **Details**, which includes an overview of what's changing and a link to learn more.
 
-![Screenshot of the Microsoft Entra What's new Change announcements experience in the Microsoft Entra admin center.](media/whats-new/entra-whats-new-change-announcements.png)
+![Screenshot of the Microsoft Entra What's new Change announcements experience in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/fundamentals/media/whats-new/entra-whats-new-change-announcements.png)
 
 To find a change announcement, you can customize the table view using the following controls:
 
@@ -115,11 +115,11 @@ No, to access What's new you must sign in to the Microsoft Entra admin center. T
 
 ### Can I consume Microsoft Entra updates programmatically and automate processes?
 
-Yes, in the future you can use [Microsoft Graph](/en-us/graph/identity-network-access-overview) to retrieve updates (currently in beta) and automate processes. For example, you can automate responses to feature lifecycle events or integrate them with a product lifecycle management system.
+Yes, in the future you can use [Microsoft Graph](https://learn.microsoft.com/en-us/graph/identity-network-access-overview) to retrieve updates (currently in beta) and automate processes. For example, you can automate responses to feature lifecycle events or integrate them with a product lifecycle management system.
 
 ### Can I still use the existing RSS feeds and view the public release notes for What's new information?
 
-Yes, the existing RSS feeds and [release notes](whats-new) are still available.
+Yes, the existing RSS feeds and [release notes](whats-new.md) are still available.
 
 ### Can I access What's new in the Microsoft 365 or Azure portal?
 

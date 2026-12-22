@@ -44,15 +44,15 @@ To deploy Seamless SSO for Microsoft Entra ID by using Microsoft Entra Connect, 
 
 Ensure that the following prerequisites are in place:
 
-- **Set up your Microsoft Entra Connect server**: If you use [pass-through authentication](how-to-connect-pta) as your sign-in method, no other prerequisite check is required. If you use [password hash synchronization](how-to-connect-password-hash-synchronization) as your sign-in method and there's a firewall between Microsoft Entra Connect and Microsoft Entra ID, ensure that:
+- **Set up your Microsoft Entra Connect server**: If you use [pass-through authentication](how-to-connect-pta.md) as your sign-in method, no other prerequisite check is required. If you use [password hash synchronization](how-to-connect-password-hash-synchronization.md) as your sign-in method and there's a firewall between Microsoft Entra Connect and Microsoft Entra ID, ensure that:
 
     - You use Microsoft Entra Connect version 1.1.644.0 or later.
     - If your firewall or proxy allows, add the connections to your allowlist for `*.msappproxy.net` URLs over port 443. If you require a specific URL instead of a wildcard for proxy configuration, you can configure `tenantid.registration.msappproxy.net`, where `tenantid` is the GUID of the tenant for which you're configuring the feature. If URL-based proxy exceptions aren't possible in your organization, you can instead allow access to the [Azure datacenter IP ranges](https://www.microsoft.com/download/details.aspx?id=41653), which are updated weekly. This prerequisite is applicable only when you enable the Seamless SSO feature. It isn't required for direct user sign-ins.
 
         Note
 
-        - Microsoft Entra Connect versions 1.1.557.0, 1.1.558.0, 1.1.561.0, and 1.1.614.0 have a problem related to password hash sync. If you *don't* intend to use password hash sync in conjunction with pass-through authentication, review the [Microsoft Entra Connect release notes](reference-connect-version-history) to learn more.
-- **Use a supported Microsoft Entra Connect topology**: Ensure that you're using one of the Microsoft Entra Connect [supported topologies](plan-connect-topologies).
+        - Microsoft Entra Connect versions 1.1.557.0, 1.1.558.0, 1.1.561.0, and 1.1.614.0 have a problem related to password hash sync. If you *don't* intend to use password hash sync in conjunction with pass-through authentication, review the [Microsoft Entra Connect release notes](reference-connect-version-history.md) to learn more.
+- **Use a supported Microsoft Entra Connect topology**: Ensure that you're using one of the Microsoft Entra Connect [supported topologies](plan-connect-topologies.md).
 
     Note
 
@@ -61,7 +61,7 @@ Ensure that the following prerequisites are in place:
 
     - You sync to Microsoft Entra ID through Microsoft Entra Connect.
     - Contains users you want to enable Seamless SSO for.
-- **Enable modern authentication**: To use this feature, you must enable [modern authentication](/en-us/microsoft-365/enterprise/modern-auth-for-office-2013-and-2016) on your tenant.
+- **Enable modern authentication**: To use this feature, you must enable [modern authentication](https://learn.microsoft.com/en-us/microsoft-365/enterprise/modern-auth-for-office-2013-and-2016) on your tenant.
 - **Use the latest versions of Microsoft 365 clients**: To get a silent sign-on experience with Microsoft 365 clients (for example, with Outlook, Word, or Excel), your users must use versions 16.0.8730.xxxx or later.
 
 Note
@@ -70,15 +70,15 @@ If you have an outgoing HTTP proxy, make sure that the URL `autologon.microsofta
 
 ## Enable the feature
 
-Enable Seamless SSO through [Microsoft Entra Connect](../whatis-hybrid-identity).
+Enable Seamless SSO through [Microsoft Entra Connect](../whatis-hybrid-identity.md).
 
 Note
 
-If Microsoft Entra Connect doesn't meet your requirements, you can [enable Seamless SSO by using PowerShell](tshoot-connect-sso#manual-reset-of-the-feature). Use this option if you have more than one domain per Windows Server AD forest, and you want to target the domain to enable Seamless SSO for.
+If Microsoft Entra Connect doesn't meet your requirements, you can [enable Seamless SSO by using PowerShell](tshoot-connect-sso.md#manual-reset-of-the-feature). Use this option if you have more than one domain per Windows Server AD forest, and you want to target the domain to enable Seamless SSO for.
 
-If you're doing a *fresh installation of Microsoft Entra Connect*, choose the [custom installation path](how-to-connect-install-custom). On the **User sign-in** page, select the **Enable single sign on** option.
+If you're doing a *fresh installation of Microsoft Entra Connect*, choose the [custom installation path](how-to-connect-install-custom.md). On the **User sign-in** page, select the **Enable single sign on** option.
 
-![Screenshot that shows the User sign-in page in Microsoft Entra Connect, with Enable single sign on selected.](media/how-to-connect-sso-quick-start/sso8.png)
+![Screenshot that shows the User sign-in page in Microsoft Entra Connect, with Enable single sign on selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sso-quick-start/sso8.png)
 
 Note
 
@@ -86,7 +86,7 @@ The option is available to select only if the sign-on method that's selected is 
 
 If you *already have an installation of Microsoft Entra Connect*, in **Additional tasks**, select **Change user sign-in**, and then select **Next**. If you're using Microsoft Entra Connect versions 1.1.880.0 or later, the **Enable single sign on** option is selected by default. If you're using an earlier version of Microsoft Entra Connect, select the **Enable single sign on** option.
 
-![Screenshot that shows the Additional tasks page with Change the user sign-in selected.](media/how-to-connect-pta-quick-start/changeusersignin.png)
+![Screenshot that shows the Additional tasks page with Change the user sign-in selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-pta-quick-start/changeusersignin.png)
 
 Continue through the wizard to the **Enable single sign on** page. Provide Domain Administrator credentials for each Windows Server AD forest that:
 
@@ -101,11 +101,11 @@ The Domain Administrator credentials are not stored in Microsoft Entra Connect o
 
 To verify that you have enabled Seamless SSO correctly:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Connect sync**.
 3. Verify that **Seamless single sign-on** is set to **Enabled**.
 
-![Screenshot that shows the Microsoft Entra Connect pane in the admin portal.](media/how-to-connect-sso-quick-start/sso10.png)
+![Screenshot that shows the Microsoft Entra Connect pane in the admin portal.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sso-quick-start/sso10.png)
 
 Important
 
@@ -144,7 +144,7 @@ There are two ways you can modify user intranet zone settings:
 2. Edit the group policy that's applied to some or all your users. This example uses **Default Domain Policy**.
 3. Go to **User Configuration** &gt; **Policies** &gt; **Administrative Templates** &gt; **Windows Components** &gt; **Internet Explorer** &gt; **Internet Control Panel** &gt; **Security Page**. Select **Site to Zone Assignment List**.
 
-    ![Screenshot that shows the Security Page with Site to Zone Assignment List selected.](media/how-to-connect-sso-quick-start/sso6.png)
+    ![Screenshot that shows the Security Page with Site to Zone Assignment List selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sso-quick-start/sso6.png)
 4. Enable the policy, and then enter the following values in the dialog:
 
     - **Value name**: The Microsoft Entra URL where the Kerberos tickets are forwarded.
@@ -161,13 +161,13 @@ There are two ways you can modify user intranet zone settings:
     If you want to prevent some users from using Seamless SSO (for instance, if these users sign in on shared kiosks), set the preceding values to **4**. This action adds the Microsoft Entra URL to the restricted zone and Seamless SSO fails for the users all the time.
 5. Select **OK**, and then select **OK** again.
 
-    ![Screenshot that shows the Show Contents window with a zone assignment selected.](media/how-to-connect-sso-quick-start/sso7.png)
+    ![Screenshot that shows the Show Contents window with a zone assignment selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sso-quick-start/sso7.png)
 6. Go to **User Configuration** &gt; **Policies** &gt; **Administrative Templates** &gt; **Windows Components** &gt; **Internet Explorer** &gt; **Internet Control Panel** &gt; **Security Page** &gt; **Intranet Zone**. Select **Allow updates to status bar via script**.
 
-    [![Screenshot that shows the Intranet Zone page with Allow updates to status bar via script selected.](media/how-to-connect-sso-quick-start/sso11.png)](media/how-to-connect-sso-quick-start/sso11.png#lightbox)
+    [![Screenshot that shows the Intranet Zone page with Allow updates to status bar via script selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sso-quick-start/sso11.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sso-quick-start/sso11.png#lightbox)
 7. Enable the policy setting, and then select **OK**.
 
-    ![Screenshot that shows the Allow updates to status bar via script window with the policy setting enabled.](media/how-to-connect-sso-quick-start/sso12.png)
+    ![Screenshot that shows the Allow updates to status bar via script window with the policy setting enabled.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sso-quick-start/sso12.png)
 
 ### Group policy preference detailed steps
 
@@ -175,7 +175,7 @@ There are two ways you can modify user intranet zone settings:
 2. Edit the group policy that's applied to some or all your users. This example uses **Default Domain Policy**.
 3. Go to **User Configuration** &gt; **Preferences** &gt; **Windows Settings** &gt; **Registry** &gt; **New** &gt; **Registry item**.
 
-    ![Screenshot that shows Registry selected and Registry Item selected.](media/how-to-connect-sso-quick-start/sso15.png)
+    ![Screenshot that shows Registry selected and Registry Item selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sso-quick-start/sso15.png)
 4. Enter or select the following values as demonstrated, and then select **OK**.
 
     - **Key Path**: Software\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\Domains\microsoftazuread-sso.com\autologon
@@ -183,9 +183,9 @@ There are two ways you can modify user intranet zone settings:
     - **Value type**: REG\_DWORD
     - **Value data**: 00000001
 
-        ![Screenshot that shows the New Registry Properties window.](media/how-to-connect-sso-quick-start/sso16.png)
+        ![Screenshot that shows the New Registry Properties window.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sso-quick-start/sso16.png)
 
-        ![Screenshot that shows the new values listed in Registry Editor.](media/how-to-connect-sso-quick-start/sso17.png)
+        ![Screenshot that shows the new values listed in Registry Editor.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sso-quick-start/sso17.png)
 
 ### Browser considerations
 
@@ -203,11 +203,11 @@ Instructions for joining your macOS device to Windows Server AD are outside the 
 
 #### Microsoft Edge based on Chromium (all platforms)
 
-If you've overridden the [AuthNegotiateDelegateAllowlist](/en-us/DeployEdge/microsoft-edge-policies#authnegotiatedelegateallowlist) or [AuthServerAllowlist](/en-us/DeployEdge/microsoft-edge-policies#authserverallowlist) policy settings in your environment, ensure that you also add the Microsoft Entra URL (`https://autologon.microsoftazuread-sso.com`) to these policy settings.
+If you've overridden the [AuthNegotiateDelegateAllowlist](https://learn.microsoft.com/en-us/DeployEdge/microsoft-edge-policies#authnegotiatedelegateallowlist) or [AuthServerAllowlist](https://learn.microsoft.com/en-us/DeployEdge/microsoft-edge-policies#authserverallowlist) policy settings in your environment, ensure that you also add the Microsoft Entra URL (`https://autologon.microsoftazuread-sso.com`) to these policy settings.
 
 #### Microsoft Edge based on Chromium (macOS and other non-Windows platforms)
 
-For Microsoft Edge based on Chromium on macOS and other non-Windows platforms, see the [Microsoft Edge based on Chromium Policy List](/en-us/DeployEdge/microsoft-edge-policies#authserverallowlist) for information on how to add the Microsoft Entra URL for integrated authentication to your allowlist.
+For Microsoft Edge based on Chromium on macOS and other non-Windows platforms, see the [Microsoft Edge based on Chromium Policy List](https://learn.microsoft.com/en-us/DeployEdge/microsoft-edge-policies#authserverallowlist) for information on how to add the Microsoft Entra URL for integrated authentication to your allowlist.
 
 #### Google Chrome (all platforms)
 
@@ -223,7 +223,7 @@ Seamless SSO doesn't work on Internet Explorer if the browser is running in Enha
 
 You might need to configure `AmbientAuthenticationInPrivateModesEnabled` for InPrivate or guest users based on the corresponding documentation:
 
-- [Microsoft Edge Chromium](/en-us/DeployEdge/microsoft-edge-policies#ambientauthenticationinprivatemodesenabled)
+- [Microsoft Edge Chromium](https://learn.microsoft.com/en-us/DeployEdge/microsoft-edge-policies#ambientauthenticationinprivatemodesenabled)
 - [Google Chrome](https://chromeenterprise.google/policies/?policy=AmbientAuthenticationInPrivateModesEnabled)
 
 ## Test Seamless SSO
@@ -231,7 +231,7 @@ You might need to configure `AmbientAuthenticationInPrivateModesEnabled` for InP
 To test the feature for a specific user, ensure that all the following conditions are in place:
 
 - The user signs in on a corporate device.
-- The device is joined to your Windows Server AD domain. The device *doesn't* need to be [Microsoft Entra joined](../../devices/overview).
+- The device is joined to your Windows Server AD domain. The device *doesn't* need to be [Microsoft Entra joined](../../devices/overview.md).
 - The device has a direct connection to your domain controller, either on the corporate wired or wireless network or via a remote access connection, such as a VPN connection.
 - You've rolled out the feature to this user through Group Policy.
 
@@ -246,13 +246,13 @@ To test a scenario in which the user doesn't have to enter a username or passwor
 
 ## Roll over keys
 
-In Enable the feature, Microsoft Entra Connect creates computer accounts (representing Microsoft Entra ID) in all the Windows Server AD forests on which you enabled Seamless SSO. To learn more, see [Microsoft Entra seamless single sign-on: Technical deep dive](how-to-connect-sso-how-it-works).
+In Enable the feature, Microsoft Entra Connect creates computer accounts (representing Microsoft Entra ID) in all the Windows Server AD forests on which you enabled Seamless SSO. To learn more, see [Microsoft Entra seamless single sign-on: Technical deep dive](how-to-connect-sso-how-it-works.md).
 
 Important
 
 The Kerberos decryption key on a computer account, if leaked, can be used to generate Kerberos tickets for any synchronized user. Malicious actors can then impersonate Microsoft Entra sign-ins for compromised users. We highly recommend that you periodically roll over these Kerberos decryption keys, or at least once every 30 days.
 
-For instructions on how to roll over keys, see [Microsoft Entra seamless single sign-on: Frequently asked questions](how-to-connect-sso-faq#how-can-i-roll-over-the-kerberos-decryption-key-of-the--azureadsso--computer-account-).
+For instructions on how to roll over keys, see [Microsoft Entra seamless single sign-on: Frequently asked questions](how-to-connect-sso-faq.md#how-can-i-roll-over-the-kerberos-decryption-key-of-the--azureadsso--computer-account-).
 
 Important
 

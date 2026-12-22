@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Adobe Experience Manager single sign-on (SSO) enabled subscription.
 
@@ -64,12 +64,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Adobe Experience Manager into Microsoft Entra ID, you need to add Adobe Experience Manager from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Adobe Experience Manager** in the search box.
 4. Select **Adobe Experience Manager** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Adobe Experience Manager
 
@@ -88,12 +88,12 @@ To configure and test Microsoft Entra SSO with Adobe Experience Manager, perform
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Adobe Experience Manager** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, enter the values for the following fields:
 
     a. In the **Identifier** text box, type a unique value that you define on your AEM server as well.
@@ -108,50 +108,50 @@ Follow these steps to enable Microsoft Entra SSO.
     In the **Sign-on URL** text box, type your Adobe Experience Manager server URL.
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. On the **Set up Adobe Experience Manager** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Adobe Experience Manager SSO
 
 1. In another browser window, open the **Adobe Experience Manager** admin portal.
 2. Select **Settings** &gt; **Security** &gt; **Users**.
 
-    ![Screenshot that shows the Users tile in the Adobe Experience Manager.](media/adobe-experience-manager-tutorial/user.png)
+    ![Screenshot that shows the Users tile in the Adobe Experience Manager.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adobe-experience-manager-tutorial/user.png)
 3. Select **Administrator** or any other relevant user.
 4. Select **Account settings** &gt; **Manage TrustStore**.
 
-    ![Screenshot that shows Manage TrustStore under Account settings.](media/adobe-experience-manager-tutorial/manage-trust.png)
+    ![Screenshot that shows Manage TrustStore under Account settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adobe-experience-manager-tutorial/manage-trust.png)
 5. Under **Add Certificate from CER file**, select **Select Certificate File**. Browse to and select the certificate file, which you already downloaded.
 
-    ![Screenshot that highlights the Select Certificate File button.](media/adobe-experience-manager-tutorial/certificate-file.png)
+    ![Screenshot that highlights the Select Certificate File button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adobe-experience-manager-tutorial/certificate-file.png)
 6. The certificate is added to the TrustStore. Note the alias of the certificate.
 
-    ![Screenshot that shows that the certificate is added to the TrustStore.](media/adobe-experience-manager-tutorial/trust-store.png)
+    ![Screenshot that shows that the certificate is added to the TrustStore.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adobe-experience-manager-tutorial/trust-store.png)
 7. On the **Users** page, select **authentication-service**.
 
-    ![Screenshot that highlights authentication-service on the screen.](media/adobe-experience-manager-tutorial/authentication-service.png)
+    ![Screenshot that highlights authentication-service on the screen.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adobe-experience-manager-tutorial/authentication-service.png)
 8. Select **Account settings** &gt; **Create/Manage KeyStore**. Create KeyStore by supplying a password.
 
-    ![Screenshot that highlights Manage KeyStore.](media/adobe-experience-manager-tutorial/manage-key-store.png)
+    ![Screenshot that highlights Manage KeyStore.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adobe-experience-manager-tutorial/manage-key-store.png)
 9. Go back to the admin screen. Then select **Settings** &gt; **Operations** &gt; **Web Console**.
 
-    ![Screenshot that highlights Web Console under Operations within the Settings section.](media/adobe-experience-manager-tutorial/web-console.png)
+    ![Screenshot that highlights Web Console under Operations within the Settings section.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adobe-experience-manager-tutorial/web-console.png)
 
     This opens the configuration page.
 
-    ![Configure the single sign-on save button.](media/adobe-experience-manager-tutorial/configuration-page.png)
+    ![Configure the single sign-on save button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adobe-experience-manager-tutorial/configuration-page.png)
 10. Find **Adobe Granite SAML 2.0 Authentication Handler**. Then select the **Add** icon.
 
-    ![Screenshot that highlights Adobe Granite SAML 2.0 Authentication Handler.](media/adobe-experience-manager-tutorial/saml-handler.png)
+    ![Screenshot that highlights Adobe Granite SAML 2.0 Authentication Handler.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adobe-experience-manager-tutorial/saml-handler.png)
 11. Take the following actions on this page.
 
-    ![Screenshot shows for Configure Single Sign-On Save button.](media/adobe-experience-manager-tutorial/adobe-configuration.png)
+    ![Screenshot shows for Configure Single Sign-On Save button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adobe-experience-manager-tutorial/adobe-configuration.png)
 
     a. In the **Path** box, enter **/**.
 
@@ -174,7 +174,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     j. Select **Save**.
 12. In **Apache Sling Referrer Filter** section, perform the below steps:
 
-    ![Screenshot shows for Sling Referrer Filter.](media/adobe-experience-manager-tutorial/allow-host.png)
+    ![Screenshot shows for Sling Referrer Filter.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/adobe-experience-manager-tutorial/allow-host.png)
 
     a. Ensure **allow.empty** value is set to true.
 

@@ -57,7 +57,7 @@ Always use the role with the fewest permissions available to accomplish the requ
 | Infrastructure admins | Certificate rollover owner | Cloud Application Administrator |
 | Business owner/stakeholder | User attestation in application, configuration on users with permissions | None |
 
-To learn more about Microsoft Entra administrative roles, see [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference).
+To learn more about Microsoft Entra administrative roles, see [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference.md).
 
 ## Certificates
 
@@ -69,7 +69,7 @@ You change that certificate duration in the Microsoft Entra admin center. Make s
 - Owner On-Call for application troubleshooting support
 - Closely monitored email distribution list for certificate-related change notifications
 
-Set up a process for how to handle a certificate change between Microsoft Entra ID and your application. By having this process in place, you can help prevent or minimize an outage due to a certificate expiring or a forced certificate rollover. For more information, see [Manage certificates for federated single sign-on in Microsoft Entra ID](tutorial-manage-certificates-for-federated-single-sign-on).
+Set up a process for how to handle a certificate change between Microsoft Entra ID and your application. By having this process in place, you can help prevent or minimize an outage due to a certificate expiring or a forced certificate rollover. For more information, see [Manage certificates for federated single sign-on in Microsoft Entra ID](tutorial-manage-certificates-for-federated-single-sign-on.md).
 
 ## Communications
 
@@ -100,22 +100,22 @@ From the sign-in perspective, applications with shared accounts aren't different
 There are several ways you can configure an application for SSO. Choosing an SSO method depends on how the application is configured for authentication.
 
 - Cloud applications can use OpenID Connect, OAuth, SAML, password-based, or linked for SSO. Single sign-on can also be disabled.
-- On-premises applications can use password-based, Integrated Windows Authentication, header-based, or linked for SSO. The on-premises choices work when applications are configured for [Application Proxy](../app-proxy/overview-what-is-app-proxy).
+- On-premises applications can use password-based, Integrated Windows Authentication, header-based, or linked for SSO. The on-premises choices work when applications are configured for [Application Proxy](../app-proxy/overview-what-is-app-proxy.md).
 
 This flowchart can help you decide which SSO method is best for your situation.
 
-![Image of decision flowchart for single sign‑on method.](media/plan-sso-deployment/single-sign-on-options.png)
+![Image of decision flowchart for single sign‑on method.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/plan-sso-deployment/single-sign-on-options.png)
 
 The following SSO protocols are available to use:
 
-- **OpenID Connect and OAuth** - Choose OpenID Connect and OAuth 2.0 if the application you're connecting to supports it. For more information, see [OAuth 2.0 and OpenID Connect protocols on the Microsoft identity platform](../../identity-platform/v2-protocols). For steps to implement OpenID Connect SSO, see [Set up OIDC-based single sign-on for an application in Microsoft Entra ID](add-application-portal-setup-oidc-sso).
-- **SAML** - Choose SAML whenever possible for existing applications that don't use OpenID Connect or OAuth. For more information, see [single sign-on SAML protocol](../../identity-platform/single-sign-on-saml-protocol).
+- **OpenID Connect and OAuth** - Choose OpenID Connect and OAuth 2.0 if the application you're connecting to supports it. For more information, see [OAuth 2.0 and OpenID Connect protocols on the Microsoft identity platform](../../identity-platform/v2-protocols.md). For steps to implement OpenID Connect SSO, see [Set up OIDC-based single sign-on for an application in Microsoft Entra ID](add-application-portal-setup-oidc-sso.md).
+- **SAML** - Choose SAML whenever possible for existing applications that don't use OpenID Connect or OAuth. For more information, see [single sign-on SAML protocol](../../identity-platform/single-sign-on-saml-protocol.md).
 - **Password-based** - Choose password-based when the application has an HTML sign-in page. Password-based SSO is also known as password vaulting. Password-based SSO enables you to manage user access and passwords to web applications that don't support identity federation. It's also useful where several users need to share a single account, such as to your organization's social media app accounts.
 
-    Password-based SSO supports applications that require multiple sign-in fields for applications that require more than just username and password fields to sign in. You can customize the labels of the username and password fields your users see on My Apps when they enter their credentials. For steps to implement password-based SSO, see [Password-based single sign-on](configure-password-single-sign-on-non-gallery-applications).
+    Password-based SSO supports applications that require multiple sign-in fields for applications that require more than just username and password fields to sign in. You can customize the labels of the username and password fields your users see on My Apps when they enter their credentials. For steps to implement password-based SSO, see [Password-based single sign-on](configure-password-single-sign-on-non-gallery-applications.md).
 - **Linked** - Choose linked when the application is configured for SSO in another identity provider service. The linked option lets you configure the target location when a user selects the application in your organization's end user portals. You can add a link to a custom web application that currently uses federation, such as Active Directory Federation Services (ADFS).
 
-    You can also add links to specific web pages that you want to appear on your user's access panels and to an app that doesn't require authentication. The Linked option doesn't provide sign-on functionality through Microsoft Entra credentials. For steps to implement linked SSO, see [Linked single sign-on](configure-linked-sign-on).
+    You can also add links to specific web pages that you want to appear on your user's access panels and to an app that doesn't require authentication. The Linked option doesn't provide sign-on functionality through Microsoft Entra credentials. For steps to implement linked SSO, see [Linked single sign-on](configure-linked-sign-on.md).
 - **Disabled** - Choose disabled SSO when the application isn't ready to be configured for SSO.
-- **Integrated Windows Authentication (IWA)** - Choose IWA single sign-on for applications that use IWA, or for claims-aware applications. For more information, see [Kerberos Constrained Delegation for single sign-on to your applications with Application Proxy](../app-proxy/how-to-configure-sso-with-kcd).
-- **Header-based** - Choose header-based single sign-on when the application uses headers for authentication. For more information, see [Header-based SSO](../app-proxy/application-proxy-configure-single-sign-on-with-headers).
+- **Integrated Windows Authentication (IWA)** - Choose IWA single sign-on for applications that use IWA, or for claims-aware applications. For more information, see [Kerberos Constrained Delegation for single sign-on to your applications with Application Proxy](../app-proxy/how-to-configure-sso-with-kcd.md).
+- **Header-based** - Choose header-based single sign-on when the application uses headers for authentication. For more information, see [Header-based SSO](../app-proxy/application-proxy-configure-single-sign-on-with-headers.md).

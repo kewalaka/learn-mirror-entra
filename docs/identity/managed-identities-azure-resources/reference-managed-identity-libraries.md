@@ -45,15 +45,15 @@ MSAL libraries offer lower-level abstractions than libraries like Azure Identity
 - If you're developing a new application and plan to call other Azure resources, use an Azure Identity library. This library provides an improved developer experience by allowing the app to authenticate on local developer machines where managed identities are not available.
 - If you need to call other downstream web APIs like Microsoft Graph or your own web API, use MSAL. For .NET applications, use the *Microsoft.Identity.Web* library, which is built on top of MSAL.
 
-In cases where an Azure service built a client library on top of these libraries, consider using the service-specific client library. For example, for Azure SQL, use the [`Microsoft.Data.SqlClient`](/en-us/sql/connect/ado-net/sql/azure-active-directory-authentication#using-managed-identity-authentication) package.
+In cases where an Azure service built a client library on top of these libraries, consider using the service-specific client library. For example, for Azure SQL, use the [`Microsoft.Data.SqlClient`](https://learn.microsoft.com/en-us/sql/connect/ado-net/sql/azure-active-directory-authentication#using-managed-identity-authentication) package.
 
 ## Language-specific API references
 
 | Language | Azure Identity | MSAL |
 | --- | --- | --- |
-| .NET | [Azure Identity client library for .NET](/en-us/dotnet/api/overview/azure/identity-readme#managed-identity-support) | [MSAL .NET](/en-us/dotnet/api/microsoft.identity.client.managedidentityapplication) |
+| .NET | [Azure Identity client library for .NET](https://learn.microsoft.com/en-us/dotnet/api/overview/azure/identity-readme#managed-identity-support) | [MSAL .NET](https://learn.microsoft.com/en-us/dotnet/api/microsoft.identity.client.managedidentityapplication) |
 | C++ | [Azure Identity client library for C++](https://azure.github.io/azure-sdk-for-cpp/identity.html) |  |
-| Java | [Azure Identity client library for Java](/en-us/java/api/overview/azure/identity-readme#managed-identity-support) | [MSAL Java](/en-us/java/api/com.microsoft.aad.msal4j.managedidentityapplication) |
-| JavaScript | [Azure Identity client library for JavaScript](/en-us/javascript/api/overview/azure/identity-readme#managed-identity-support) | [MSAL JavaScript](https://github.com/AzureAD/microsoft-authentication-library-for-js/blob/dev/lib/msal-node/docs/managed-identity.md) |
-| Python | [Azure Identity client library for Python](/en-us/python/api/overview/azure/identity-readme#managed-identity-support) | [MSAL Python](/en-us/python/api/msal/msal.managed_identity) |
+| Java | [Azure Identity client library for Java](https://learn.microsoft.com/en-us/java/api/overview/azure/identity-readme#managed-identity-support) | [MSAL Java](https://learn.microsoft.com/en-us/java/api/com.microsoft.aad.msal4j.managedidentityapplication) |
+| JavaScript | [Azure Identity client library for JavaScript](https://learn.microsoft.com/en-us/javascript/api/overview/azure/identity-readme#managed-identity-support) | [MSAL JavaScript](https://github.com/AzureAD/microsoft-authentication-library-for-js/blob/dev/lib/msal-node/docs/managed-identity.md) |
+| Python | [Azure Identity client library for Python](https://learn.microsoft.com/en-us/python/api/overview/azure/identity-readme#managed-identity-support) | [MSAL Python](https://learn.microsoft.com/en-us/python/api/msal/msal.managed_identity) |
 | Go | [Azure Identity client library for Go](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azidentity) | [MSAL Go](https://pkg.go.dev/github.com/AzureAD/microsoft-authentication-library-for-go) |

@@ -32,7 +32,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # What is provisioning with Microsoft Entra ID? - Microsoft Entra ID Governance
 
-Provisioning and deprovisioning are the processes that ensure consistency of digital identities across multiple systems. These processes are typically used as part of [identity lifecycle management](scenarios/govern-the-employee-lifecycle).
+Provisioning and deprovisioning are the processes that ensure consistency of digital identities across multiple systems. These processes are typically used as part of [identity lifecycle management](scenarios/govern-the-employee-lifecycle.md).
 
 **Provisioning** is the processes of creating an identity in a target system based on certain conditions. **De-provisioning** is the process of removing the identity from the target system, when conditions are no longer met. **Synchronization** is the process of keeping the provisioned object, up to date, so that the source object and target object are similar.
 
@@ -44,11 +44,11 @@ Microsoft Entra ID currently provides three areas of automated provisioning. The
 - Provisioning from Microsoft Entra ID to applications, via **App provisioning**
 - Provisioning between Microsoft Entra ID and Active Directory Domain Services, via **inter-directory provisioning**
 
-![Diagram of the identity lifecycle management.](media/what-is-provisioning/provisioning.png)
+![Diagram of the identity lifecycle management.](https://learn.microsoft.com/en-us/entra/id-governance/media/what-is-provisioning/provisioning.png)
 
 ## HR-driven provisioning
 
-![Diagram of the HR provisioning.](media/what-is-provisioning/cloud-2a.png)
+![Diagram of the HR provisioning.](https://learn.microsoft.com/en-us/entra/id-governance/media/what-is-provisioning/cloud-2a.png)
 
 Provisioning from HR to Microsoft Entra ID involves the creation of objects, typically user identities representing each employee, but in some cases other objects representing departments or other structures, based on the information that is in your HR system.
 
@@ -65,21 +65,21 @@ There are three deployment options for HR-driven provisioning with Microsoft Ent
 2. For organizations with a single subscription to Workday or SuccessFactors, and have both Active Directory and Microsoft Entra ID
 3. For organizations with multiple HR systems, or an on-premises HR system such as SAP HCM, Oracle E-Business Suite or PeopleSoft
 
-For more information, see [What is HR driven provisioning?](../identity/app-provisioning/what-is-hr-driven-provisioning)
+For more information, see [What is HR driven provisioning?](../identity/app-provisioning/what-is-hr-driven-provisioning.md)
 
 ## App provisioning
 
-![Diagram that shows the app provisioning flow.](media/what-is-provisioning/cloud-3b.png)
+![Diagram that shows the app provisioning flow.](https://learn.microsoft.com/en-us/entra/id-governance/media/what-is-provisioning/cloud-3b.png)
 
-In Microsoft Entra ID, the term **[app provisioning](../identity/app-provisioning/user-provisioning)** refers to automatically creating copies of user identities in the applications that users need access to, for applications that have their own data store, distinct from Microsoft Entra ID or Active Directory. In addition to creating user identities, app provisioning includes the maintenance and removal of user identities from those apps, as the user's status or roles change. Common scenarios include provisioning a Microsoft Entra user into applications like [Dropbox](../identity/saas-apps/dropboxforbusiness-provisioning-tutorial), [Salesforce](../identity/saas-apps/salesforce-provisioning-tutorial), [ServiceNow](../identity/saas-apps/servicenow-provisioning-tutorial), as each of these applications have their own user repository distinct from Microsoft Entra ID.
+In Microsoft Entra ID, the term **[app provisioning](../identity/app-provisioning/user-provisioning.md)** refers to automatically creating copies of user identities in the applications that users need access to, for applications that have their own data store, distinct from Microsoft Entra ID or Active Directory. In addition to creating user identities, app provisioning includes the maintenance and removal of user identities from those apps, as the user's status or roles change. Common scenarios include provisioning a Microsoft Entra user into applications like [Dropbox](../identity/saas-apps/dropboxforbusiness-provisioning-tutorial.md), [Salesforce](../identity/saas-apps/salesforce-provisioning-tutorial.md), [ServiceNow](../identity/saas-apps/servicenow-provisioning-tutorial.md), as each of these applications have their own user repository distinct from Microsoft Entra ID.
 
-Microsoft Entra ID also supports provisioning users into applications hosted on-premises or in a virtual machine, without having to open up any firewalls. If your application supports [SCIM](https://aka.ms/scimoverview), or you've built a SCIM gateway to connect to your legacy application, you can use the Microsoft Entra provisioning agent to [directly connect](../identity/app-provisioning/on-premises-scim-provisioning) with your application and automate provisioning and deprovisioning. If you have legacy applications that don't support SCIM and rely on an [LDAP](../identity/app-provisioning/on-premises-ldap-connector-configure) user store or a [SQL](../identity/app-provisioning/on-premises-sql-connector-configure) database, or that have a [SOAP or REST API](../identity/app-provisioning/on-premises-web-services-connector), Microsoft Entra ID can support those as well.
+Microsoft Entra ID also supports provisioning users into applications hosted on-premises or in a virtual machine, without having to open up any firewalls. If your application supports [SCIM](https://aka.ms/scimoverview), or you've built a SCIM gateway to connect to your legacy application, you can use the Microsoft Entra provisioning agent to [directly connect](../identity/app-provisioning/on-premises-scim-provisioning.md) with your application and automate provisioning and deprovisioning. If you have legacy applications that don't support SCIM and rely on an [LDAP](../identity/app-provisioning/on-premises-ldap-connector-configure.md) user store or a [SQL](../identity/app-provisioning/on-premises-sql-connector-configure.md) database, or that have a [SOAP or REST API](../identity/app-provisioning/on-premises-web-services-connector.md), Microsoft Entra ID can support those as well.
 
-For more information, see [What is app provisioning?](../identity/app-provisioning/user-provisioning)
+For more information, see [What is app provisioning?](../identity/app-provisioning/user-provisioning.md)
 
 ## Inter-directory provisioning
 
-![Diagram that shows the inter-directory provisioning](media/what-is-provisioning/cloud-4a.png)
+![Diagram that shows the inter-directory provisioning](https://learn.microsoft.com/en-us/entra/id-governance/media/what-is-provisioning/cloud-4a.png)
 
 Many organizations rely upon both Active Directory and Microsoft Entra ID, and may have applications connected to Active Directory, such as on-premises file servers.
 
@@ -87,4 +87,4 @@ As many organizations historically have deployed HR-driven provisioning on-premi
 
 In addition, organizations may wish to also provision to on-premises systems from Microsoft Entra ID. For example, an organization may have guests in the Microsoft Entra directory, but those guests need access to on-premises Windows Integrated Authentication (WIA) based web applications via the app proxy. This scenario requires the provisioning of on-premises AD accounts for those users in Microsoft Entra ID.
 
-For more information, see [What is inter-directory provisioning?](../identity/hybrid/what-is-inter-directory-provisioning)
+For more information, see [What is inter-directory provisioning?](../identity/hybrid/what-is-inter-directory-provisioning.md)

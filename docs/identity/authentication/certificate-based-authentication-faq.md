@@ -40,7 +40,7 @@ This article addresses frequently asked questions about how Microsoft Entra cert
 
 ## Why don't I see an option to sign in to Microsoft Entra ID by using certificates after I enter my username?
 
-An administrator must turn on CBA for the tenant to make the option to sign in by using a certificate available to users. For more information, see [Step 3: Configure the authentication binding policy](how-to-certificate-based-authentication#step-3-configure-an-authentication-binding-policy).
+An administrator must turn on CBA for the tenant to make the option to sign in by using a certificate available to users. For more information, see [Step 3: Configure the authentication binding policy](how-to-certificate-based-authentication.md#step-3-configure-an-authentication-binding-policy).
 
 ## Where can I get more diagnostic information after a user sign-in fails?
 
@@ -48,7 +48,7 @@ On the error page, select **More Details** for more information to help your ten
 
 ## How do we turn on Microsoft Entra CBA?
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) role assigned.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) role assigned.
 2. Go to **Entra ID** &gt; **Authentication methods** &gt; **Policies**.
 3. Select the **Certificate-based authentication** policy.
 4. On the **Enable and Target** tab, select **Enable**.
@@ -84,7 +84,7 @@ The following table and figure show how to map information from the CA certifica
 | Subject | = | Issuer |
 | Subject Key Identifier (SKI) | = | Authority Key Identifier (KeyID) |
 
-![Screenshot that compares CA certificate fields with CRL information.](media/how-to-certificate-based-authentication/certificate-crl-compare.png)
+![Screenshot that compares CA certificate fields with CRL information.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/certificate-crl-compare.png)
 
 ## How do I validate the CA configuration?
 
@@ -112,11 +112,11 @@ A user is considered capable of multifactor authentication (MFA) when the user i
 
 We support single-factor CBA to get MFA. CBA single-factor with passwordless phone sign-in and CBA single-factor with FIDO2 are the two supported combinations to get MFA by using single-factor certificates.
 
-For more information, see [MFA with single-factor certificates](concept-certificate-based-authentication-technical-deep-dive#mfa-authentication-flow-by-using-single-factor-certificates-and-passwordless-sign-in).
+For more information, see [MFA with single-factor certificates](concept-certificate-based-authentication-technical-deep-dive.md#mfa-authentication-flow-by-using-single-factor-certificates-and-passwordless-sign-in).
 
 ## The certificateUserIds update fails because it's an existing value. How can an admin query all the user objects that have the same value?
 
-Tenant admins can run Microsoft Graph queries to find all the users that have a specific `certificateUserIds` value. For more information, see [`certificateUserIds` Graph queries](concept-certificate-based-authentication-certificateuserids#update-certificateuserids-using-microsoft-graph-queries).
+Tenant admins can run Microsoft Graph queries to find all the users that have a specific `certificateUserIds` value. For more information, see [`certificateUserIds` Graph queries](concept-certificate-based-authentication-certificateuserids.md#update-certificateuserids-using-microsoft-graph-queries).
 
 For example, this command returns all user objects that have the value `bob@contoso.com` in `certificateUserIds`:
 

@@ -43,14 +43,14 @@ The Internet Access traffic forwarding profile routes internet traffic through t
 
 To enable the Internet Access forwarding profile for your tenant, you must have:
 
-- A [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator) role in Microsoft Entra ID.
-- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- A [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator) role in Microsoft Entra ID.
+- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 
 ## Internet Access traffic forwarding profile policies
 
 View the policies that relate to the Internet Access traffic forwarding profile. To view them:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Traffic forwarding**.
 3. Select the **View** link in the Internet Access policies section.
 
@@ -74,14 +74,14 @@ For example, a cloud firewall rule for UDP traffic doesn't cause the **Default A
 
 Choose the configuration steps for your traffic source:
 
-- [Configure cloud firewall for Global Secure Access clients](how-to-configure-cloud-firewall-clients).
-- [Configure cloud firewall for remote networks](how-to-configure-cloud-firewall).
+- [Configure cloud firewall for Global Secure Access clients](how-to-configure-cloud-firewall-clients.md).
+- [Configure cloud firewall for remote networks](how-to-configure-cloud-firewall.md).
 
 For broader acquisition, see Acquire traffic with wildcard destinations.
 
 ## How to add a custom bypass policy
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Traffic forwarding**.
 3. In the Internet Access traffic forwarding profile area, in the **Internet Access policies** section, select the **View** link
 4. Expand the **Custom Bypass** policy.
@@ -92,7 +92,7 @@ For broader acquisition, see Acquire traffic with wildcard destinations.
 
 ## How to add a custom acquire policy
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Traffic forwarding**.
 3. In the Internet Access traffic forwarding profile area, in the **Internet Access policies** section, select the **View** link.
 4. Expand the **Custom Acquire** policy.
@@ -136,21 +136,21 @@ Important
 
 Cloud firewall supports QUIC traffic acquisition and blocking. However, known client issues can affect QUIC connectivity on some platforms, so connections might succeed or fail depending on the client platform and application, even when a firewall rule allows UDP port 443. Browsers and other HTTP applications that support fallback can use HTTP/2 or HTTP/1.1 over TCP when QUIC fails. Applications without a fallback mechanism might lose connectivity. Cloud firewall is generally available on Windows, iOS, and Android, and remains in preview on macOS.
 
-Acquisition wildcard syntax doesn't define firewall-rule FQDN matching behavior. For firewall configuration and the specific-port acquisition example, see [Configure cloud firewall for Global Secure Access clients](how-to-configure-cloud-firewall-clients).
+Acquisition wildcard syntax doesn't define firewall-rule FQDN matching behavior. For firewall configuration and the specific-port acquisition example, see [Configure cloud firewall for Global Secure Access clients](how-to-configure-cloud-firewall-clients.md).
 
 ## How to enable agentic acquire policy
 
 Use the Internet Access profile's source matching conditions to forward traffic from local AI agents, such as GitHub Copilot CLI or Claude Code, to Global Secure Access while another SWG vendor handles user traffic.
 
-For the current list of supported local agent types by operating system, see the [Microsoft Defender for Endpoint AI agent support matrix](/en-us/defender-endpoint/ai-agent-support-matrix#ai-agent-discovery-support).
+For the current list of supported local agent types by operating system, see the [Microsoft Defender for Endpoint AI agent support matrix](https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-support-matrix#ai-agent-discovery-support).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](reference-role-based-permissions#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](reference-role-based-permissions.md#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Traffic forwarding**.
 3. Select the **Internet traffic forwarding profile**.
 4. On the **Basics** page, set **Status** to **Enable**.
 5. Under **Source matching conditions**, select **Agents** (**Match traffic from local agents only**).
 
-    [![Screenshot of the Internet traffic forwarding profile Basics page showing the Any and Agents source matching options.](media/how-to-manage-internet-access-profile/source-matching-conditions.png)](media/how-to-manage-internet-access-profile/source-matching-conditions.png#lightbox)
+    [![Screenshot of the Internet traffic forwarding profile Basics page showing the Any and Agents source matching options.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-manage-internet-access-profile/source-matching-conditions.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-manage-internet-access-profile/source-matching-conditions.png#lightbox)
 6. Select **Save**.
 
 The **Agents** option limits acquisition to traffic from local agents. The **Any** option (**Match traffic from all sources**) doesn't restrict acquisition by source. Acquisition rules still determine which destinations, ports, and protocols the profile acquires.
@@ -163,19 +163,19 @@ Agentic acquire is supported only on Windows and macOS. For Windows, use the rec
 
 You can scope the Internet Access profile to specific users and groups.
 
-For more information about user and group assignment, see [How to assign and manage users and groups with traffic forwarding profiles](how-to-manage-users-groups-assignment).
+For more information about user and group assignment, see [How to assign and manage users and groups with traffic forwarding profiles](how-to-manage-users-groups-assignment.md).
 
 ## Enable the Internet Access traffic forwarding profile
 
 To enable the Microsoft Entra Internet Access forwarding profile to forward user traffic:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Traffic forwarding**.
 3. Set policies on the traffic profile. For example, set a custom bypass rule to exclude specific traffic.
 4. Enable the **Internet access profile**. Internet traffic starts forwarding from all client devices to Microsoft's Security Service Edge (SSE) proxy, where you configure granular security policies. 
     Note
 
-    When you enable the Internet Access forwarding profile, you should also enable the Microsoft traffic forwarding profile for optimal routing of Microsoft traffic. You enable the **Microsoft traffic profile** by selecting the profile checkbox on the same page where you enable the Internet Access traffic forwarding profile. For more information about the Microsoft traffic forwarding profile, see [How to enable and manage the Microsoft profile](how-to-manage-microsoft-profile).
+    When you enable the Internet Access forwarding profile, you should also enable the Microsoft traffic forwarding profile for optimal routing of Microsoft traffic. You enable the **Microsoft traffic profile** by selecting the profile checkbox on the same page where you enable the Internet Access traffic forwarding profile. For more information about the Microsoft traffic forwarding profile, see [How to enable and manage the Microsoft profile](how-to-manage-microsoft-profile.md).
 
 ## Validate the Internet Access traffic forwarding profile
 

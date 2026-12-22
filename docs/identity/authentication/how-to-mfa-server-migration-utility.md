@@ -53,7 +53,7 @@ Take a look at our video for an overview of the MFA Server Migration Utility and
     Note
 
     The MFA Server Migration Utility can be executed on a secondary MFA Server. For more information, please check Run a secondary MFA Server (optional).
-- The MFA Server Migration Utility copies the data from the database file onto the user objects in Microsoft Entra ID. During migration, users can be targeted for Microsoft Entra multifactor authentication for testing purposes using [Staged Rollout](../hybrid/connect/how-to-connect-staged-rollout). Staged migration lets you test without making any changes to your domain federation settings. Once migrations are complete, you must finalize your migration by making changes to your domain federation settings.
+- The MFA Server Migration Utility copies the data from the database file onto the user objects in Microsoft Entra ID. During migration, users can be targeted for Microsoft Entra multifactor authentication for testing purposes using [Staged Rollout](../hybrid/connect/how-to-connect-staged-rollout.md). Staged migration lets you test without making any changes to your domain federation settings. Once migrations are complete, you must finalize your migration by making changes to your domain federation settings.
 - AD FS running Windows Server 2016 or higher is required to provide MFA authentication on any AD FS relying parties, not including Microsoft Entra ID and Office 365.
 - Review your AD FS access control policies and make sure none requires MFA to be performed on-premises as part of the authentication process.
 - Staged rollout can target a maximum of 500,000 users (10 groups containing a maximum of 50,000 users each).
@@ -78,7 +78,7 @@ Take a look at our video for an overview of the MFA Server Migration Utility and
 
 An MFA Server migration generally includes the steps in the following process:
 
-![Diagram of MFA Server migration phases.](media/how-to-mfa-server-migration-utility/migration-phases.png)
+![Diagram of MFA Server migration phases.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/migration-phases.png)
 
 A few important points:
 
@@ -91,7 +91,7 @@ A few important points:
 
 During the previous phases, you can remove users from the Staged Rollout folders to take them out of scope of Microsoft Entra multifactor authentication and route them back to your on-premises Microsoft Entra multifactor authentication server for all MFA requests originating from Microsoft Entra ID.
 
-**Phase 3** requires moving all clients that authenticate to the on-premises MFA Server (VPNs, password managers, and so on) to Microsoft Entra federation via SAML/OAUTH. If modern authentication standards aren't supported, you're required to stand up NPS server(s) with the Microsoft Entra multifactor authentication extension installed. Once dependencies are migrated, users should no longer use the User portal on the MFA Server, but rather should manage their authentication methods in Microsoft Entra ID (https://aka.ms/mfasetup). Once users begin managing their authentication data in Microsoft Entra ID, those methods aren't synced back to MFA Server. If you roll back to the on-premises MFA Server after users have made changes to their Authentication Methods in Microsoft Entra ID, those changes are lost. After user migrations are complete, change the [federatedIdpMfaBehavior](/en-us/graph/api/resources/internaldomainfederation?view=graph-rest-1.0&amp;preserve-view=true#federatedidpmfabehavior-values) domain federation setting. The change tells Microsoft Entra ID to no longer perform MFA on-premises and to perform *all* MFA requests with Microsoft Entra multifactor authentication, regardless of group membership.
+**Phase 3** requires moving all clients that authenticate to the on-premises MFA Server (VPNs, password managers, and so on) to Microsoft Entra federation via SAML/OAUTH. If modern authentication standards aren't supported, you're required to stand up NPS server(s) with the Microsoft Entra multifactor authentication extension installed. Once dependencies are migrated, users should no longer use the User portal on the MFA Server, but rather should manage their authentication methods in Microsoft Entra ID (https://aka.ms/mfasetup). Once users begin managing their authentication data in Microsoft Entra ID, those methods aren't synced back to MFA Server. If you roll back to the on-premises MFA Server after users have made changes to their Authentication Methods in Microsoft Entra ID, those changes are lost. After user migrations are complete, change the [federatedIdpMfaBehavior](https://learn.microsoft.com/en-us/graph/api/resources/internaldomainfederation?view=graph-rest-1.0&preserve-view=true#federatedidpmfabehavior-values) domain federation setting. The change tells Microsoft Entra ID to no longer perform MFA on-premises and to perform *all* MFA requests with Microsoft Entra multifactor authentication, regardless of group membership.
 
 The following sections explain the migration steps in more detail.
 
@@ -109,7 +109,7 @@ To help your migration, we've matched widely used MFA Server features with the f
 
 Open MFA Server, select **Company Settings**:
 
-![Screenshot of Company Settings.](media/how-to-mfa-server-migration-utility/company-settings.png)
+![Screenshot of Company Settings.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/company-settings.png)
 
 | MFA Server | Microsoft Entra multifactor authentication |
 | --- | --- |
@@ -120,15 +120,15 @@ Open MFA Server, select **Company Settings**:
 | Mobile app (Standard) | No action needed |
 | Phone Call (PIN)^\*^ | Enable Voice OTP |
 | Text message (OTP + PIN)^\*\*^ | No action needed |
-| Mobile app (PIN)^\*^ | Enable [number matching](how-to-mfa-number-match) |
+| Mobile app (PIN)^\*^ | Enable [number matching](how-to-mfa-number-match.md) |
 | Phone call/text message/mobile app/OATH token language | Language settings are automatically applied to a user based on the locale settings in their browser |
 | **Default PIN rules section** | Not applicable; see updated methods in the preceding screenshot |
 | **Username Resolution tab** | Not applicable; username resolution isn't required for Microsoft Entra multifactor authentication |
 | **Text Message tab** | Not applicable; Microsoft Entra multifactor authentication uses a default message for text messages |
 | OATH Token tab | Not applicable; Microsoft Entra multifactor authentication uses a default message for OATH tokens |
-| Reports | [Microsoft Entra authentication Methods Activity reports](howto-authentication-methods-activity) |
+| Reports | [Microsoft Entra authentication Methods Activity reports](howto-authentication-methods-activity.md) |
 
-^\*^When a PIN is used to provide proof-of-presence functionality, the functional equivalent is provided above. PINs that aren't cryptographically tied to a device don't sufficiently protect against scenarios where a device has been compromised. To protect against these scenarios, including [SIM swap attacks](https://wikipedia.org/wiki/SIM_swap_scam), move users to more secure methods according to Microsoft authentication methods [best practices](overview-authentication).
+^\*^When a PIN is used to provide proof-of-presence functionality, the functional equivalent is provided above. PINs that aren't cryptographically tied to a device don't sufficiently protect against scenarios where a device has been compromised. To protect against these scenarios, including [SIM swap attacks](https://wikipedia.org/wiki/SIM_swap_scam), move users to more secure methods according to Microsoft authentication methods [best practices](overview-authentication.md).
 
 ^\*\*^The default Text MFA experience in Microsoft Entra multifactor authentication sends users a code, which they're required to enter in the login window as part of authentication. The requirement to roundtrip the code provides proof-of-presence functionality.
 
@@ -136,44 +136,44 @@ Open MFA Server, select **Company Settings**:
 
 Open MFA Server, select **User Portal**:
 
-![Screenshot of User portal.](media/how-to-mfa-server-migration-utility/user-portal.png)
+![Screenshot of User portal.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/user-portal.png)
 
 | MFA Server | Microsoft Entra multifactor authentication |
 | --- | --- |
 | **Settings Tab** |  |
 | User portal URL | https://aka.ms/mfasetup |
-| Allow user enrollment | See [Combined security information registration](concept-registration-mfa-sspr-combined) |
-| - Prompt for backup phone | See [MFA Service settings](howto-mfa-mfasettings#mfa-service-settings) |
-| - Prompt for third-party OATH token | See [MFA Service settings](howto-mfa-mfasettings#mfa-service-settings) |
-| Allow users to initiate a One-Time Bypass | See [Microsoft Entra ID TAP functionality](howto-authentication-temporary-access-pass) |
-| Allow users to select method | See [MFA Service settings](howto-mfa-mfasettings#mfa-service-settings) |
-| - Phone call | See [Phone call documentation](howto-mfa-mfasettings#phone-call-settings) |
-| - Text message | See [MFA Service settings](howto-mfa-mfasettings#mfa-service-settings) |
-| - Mobile app | See [MFA Service settings](howto-mfa-mfasettings#mfa-service-settings) |
-| - OATH token | See [OATH token documentation](howto-mfa-mfasettings#oath-tokens) |
+| Allow user enrollment | See [Combined security information registration](concept-registration-mfa-sspr-combined.md) |
+| - Prompt for backup phone | See [MFA Service settings](howto-mfa-mfasettings.md#mfa-service-settings) |
+| - Prompt for third-party OATH token | See [MFA Service settings](howto-mfa-mfasettings.md#mfa-service-settings) |
+| Allow users to initiate a One-Time Bypass | See [Microsoft Entra ID TAP functionality](howto-authentication-temporary-access-pass.md) |
+| Allow users to select method | See [MFA Service settings](howto-mfa-mfasettings.md#mfa-service-settings) |
+| - Phone call | See [Phone call documentation](howto-mfa-mfasettings.md#phone-call-settings) |
+| - Text message | See [MFA Service settings](howto-mfa-mfasettings.md#mfa-service-settings) |
+| - Mobile app | See [MFA Service settings](howto-mfa-mfasettings.md#mfa-service-settings) |
+| - OATH token | See [OATH token documentation](howto-mfa-mfasettings.md#oath-tokens) |
 | Allow users to select language | Language settings are automatically applied to a user based on the locale settings in their browser |
-| Allow users to activate mobile app | See [MFA Service settings](howto-mfa-mfasettings#mfa-service-settings) |
+| Allow users to activate mobile app | See [MFA Service settings](howto-mfa-mfasettings.md#mfa-service-settings) |
 | - Device limit | Microsoft Entra ID limits users to five cumulative devices (mobile app instances + hardware OATH token + software OATH token) per user |
 | Use security questions for fallback | Microsoft Entra ID allows users to choose a fallback method at authentication time should the chosen authentication method fail |
-| - Questions to answer | Security Questions in Microsoft Entra ID can only be used for SSPR. See more details for [Microsoft Entra Custom Security Questions](concept-authentication-security-questions#custom-security-questions) |
-| Allow users to associate third-party OATH token | See [OATH token documentation](howto-mfa-mfasettings#oath-tokens) |
-| Use OATH token for fallback | See [OATH token documentation](howto-mfa-mfasettings#oath-tokens) |
+| - Questions to answer | Security Questions in Microsoft Entra ID can only be used for SSPR. See more details for [Microsoft Entra Custom Security Questions](concept-authentication-security-questions.md#custom-security-questions) |
+| Allow users to associate third-party OATH token | See [OATH token documentation](howto-mfa-mfasettings.md#oath-tokens) |
+| Use OATH token for fallback | See [OATH token documentation](howto-mfa-mfasettings.md#oath-tokens) |
 | Session Timeout |  |
-| **Security Questions tab** | Security questions in MFA Server were used to gain access to the User portal. Microsoft Entra multifactor authentication only supports security questions for self-service password reset. See [security questions documentation](concept-authentication-security-questions). |
+| **Security Questions tab** | Security questions in MFA Server were used to gain access to the User portal. Microsoft Entra multifactor authentication only supports security questions for self-service password reset. See [security questions documentation](concept-authentication-security-questions.md). |
 | **Passed Sessions tab** | All authentication method registration flows are managed by Microsoft Entra ID and don't require configuration |
-| **Trusted IPs** | [Microsoft Entra ID trusted IPs](howto-mfa-mfasettings#trusted-ips) |
+| **Trusted IPs** | [Microsoft Entra ID trusted IPs](howto-mfa-mfasettings.md#trusted-ips) |
 
-Any MFA methods available in MFA Server must be enabled in Microsoft Entra multifactor authentication by using [MFA Service settings](howto-mfa-mfasettings#mfa-service-settings). Users can't try their newly migrated MFA methods unless they're enabled.
+Any MFA methods available in MFA Server must be enabled in Microsoft Entra multifactor authentication by using [MFA Service settings](howto-mfa-mfasettings.md#mfa-service-settings). Users can't try their newly migrated MFA methods unless they're enabled.
 
 #### Authentication services
 
 Microsoft Entra multifactor authentication Server can provide MFA functionality for third-party solutions that use RADIUS or LDAP by acting as an authentication proxy. To discover RADIUS or LDAP dependencies, select **RADIUS Authentication** and **LDAP Authentication** options in MFA Server. For each of these dependencies, determine if these third parties support modern authentication. If so, consider federation directly with Microsoft Entra ID.
 
-For RADIUS deployments that can't be upgraded, you'll need to deploy an NPS Server and install the [Microsoft Entra multifactor authentication NPS extension](howto-mfa-nps-extension).
+For RADIUS deployments that can't be upgraded, you'll need to deploy an NPS Server and install the [Microsoft Entra multifactor authentication NPS extension](howto-mfa-nps-extension.md).
 
-For LDAP deployments that can't be upgraded or moved to RADIUS, [determine if Microsoft Entra Domain Services can be used](../../architecture/auth-ldap). In most cases, LDAP was deployed to support in-line password changes for end users. Once migrated, end users can manage their passwords by using [self-service password reset in Microsoft Entra ID](tutorial-enable-sspr).
+For LDAP deployments that can't be upgraded or moved to RADIUS, [determine if Microsoft Entra Domain Services can be used](../../architecture/auth-ldap.md). In most cases, LDAP was deployed to support in-line password changes for end users. Once migrated, end users can manage their passwords by using [self-service password reset in Microsoft Entra ID](tutorial-enable-sspr.md).
 
-If you enabled the [MFA Server Authentication provider in AD FS 2.0](howto-mfaserver-adfs-windows-server#secure-windows-server-ad-fs-with-azure-multi-factor-authentication-server) on any relying party trusts except for the Office 365 relying party trust, you'll need to upgrade to [AD FS 3.0](/en-us/windows-server/identity/ad-fs/deployment/upgrading-to-ad-fs-in-windows-server) or federate those relying parties directly to Microsoft Entra ID if they support modern authentication methods. Determine the best plan of action for each of the dependencies.
+If you enabled the [MFA Server Authentication provider in AD FS 2.0](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfaserver-adfs-windows-server#secure-windows-server-ad-fs-with-azure-multi-factor-authentication-server) on any relying party trusts except for the Office 365 relying party trust, you'll need to upgrade to [AD FS 3.0](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/upgrading-to-ad-fs-in-windows-server) or federate those relying parties directly to Microsoft Entra ID if they support modern authentication methods. Determine the best plan of action for each of the dependencies.
 
 ### Backup Microsoft Entra multifactor authentication Server datafile
 
@@ -204,11 +204,11 @@ You'll also need access to the following URLs:
 
 The script instructs you to grant admin consent to the newly created application. Navigate to the URL provided, or within the Microsoft Entra admin center, select **Application Registrations**, find and select the **MFA Server Migration Utility** app, select on **API permissions** and then grant the appropriate permissions.
 
-![Screenshot of permissions.](media/how-to-mfa-server-migration-utility/permissions.png)
+![Screenshot of permissions.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/permissions.png)
 
 Once complete, navigate to the Multi-Factor Authentication Server folder, and open the **MultiFactorAuthMigrationUtilityUI** application. You should see the following screen:
 
-![Screenshot of MFA Server Migration Utility.](media/how-to-mfa-server-migration-utility/utility.png)
+![Screenshot of MFA Server Migration Utility.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/utility.png)
 
 You've successfully installed the Migration Utility.
 
@@ -232,13 +232,13 @@ To begin the migration process, enter the name or GUID of the Microsoft Entra gr
 
 To view attribute data for a user, highlight the user, and select **View**:
 
-![Screenshot of how to view use settings.](media/how-to-mfa-server-migration-utility/view-user.png)
+![Screenshot of how to view use settings.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/view-user.png)
 
 This window displays the attributes for the selected user in both Microsoft Entra ID and the on-premises MFA Server. You can use this window to view how data was written to a user after migration.
 
 The **Settings** option allows you to change the settings for the migration process:
 
-![Screenshot of settings.](media/how-to-mfa-server-migration-utility/settings.png)
+![Screenshot of settings.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/settings.png)
 
 - Migrate – there are three options for migrating the user's default authentication method:
 
@@ -264,7 +264,7 @@ The manual process steps are:
 3. To migrate all users in the group, select **Migrate Users** &gt; **All users in Microsoft Entra group** &gt; **OK**.
 4. You can migrate users even if they're unchanged. By default, the utility is set to **Only migrate users that have changed**. Select **Migrate all users** to re-migrate previously migrated users that are unchanged. Migrating unchanged users can be useful during testing if an administrator needs to reset a user's Microsoft Entra multifactor authentication settings and wants to re-migrate them.
 
-    ![Screenshot of Migrate users dialog.](media/how-to-mfa-server-migration-utility/migrate-users.png)
+    ![Screenshot of Migrate users dialog.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/migrate-users.png)
 
 For the automatic process, select **Automatic synchronization** in **Settings**, and then select whether you want all users to be synced, or only members of a given Microsoft Entra group.
 
@@ -283,7 +283,7 @@ During testing, we recommend doing a manual migration first, and test to ensure 
 
 Once complete, a confirmation informs you of the tasks completed:
 
-![Screenshot of confirmation.](media/how-to-mfa-server-migration-utility/confirmation.png)
+![Screenshot of confirmation.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/confirmation.png)
 
 As mentioned in the confirmation message, it can take several minutes for the migrated data to appear on user objects within Microsoft Entra ID. Users can view their migrated methods by navigating to https://aka.ms/mfasetup.
 
@@ -299,19 +299,19 @@ You can use Audit logs or Log Analytics to view details of MFA Server to Microso
 
 To access the Audit logs in the Microsoft Entra admin center to view details of MFA Server to Microsoft Entra multifactor authentication user migrations, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference#authentication-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference.md#authentication-administrator).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Audit logs**. To filter the logs, select **Add filters**.
 
-    ![Screenshot of how to add filters.](media/how-to-mfa-server-migration-utility/add-filter.png)
+    ![Screenshot of how to add filters.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/add-filter.png)
 3. Select **Initiated by (actor)** and select **Apply**.
 
-    ![Screenshot of Initiated by Actor option.](media/how-to-mfa-server-migration-utility/actor.png)
+    ![Screenshot of Initiated by Actor option.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/actor.png)
 4. Type *Microsoft Entra multifactor authentication Management* and select **Apply**.
 
-    ![Screenshot of MFA management option.](media/how-to-mfa-server-migration-utility/apply-actor.png)
+    ![Screenshot of MFA management option.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/apply-actor.png)
 5. This filter displays only MFA Server Migration Utility logs. To view details for a user migration, select a row, and then choose the **Modified Properties** tab. This tab shows changes to registered MFA methods and phone numbers.
 
-    ![Screenshot of user migration details.](media/how-to-mfa-server-migration-utility/changes.png)
+    ![Screenshot of user migration details.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/changes.png)
 
     The following table lists the authentication method for each code.
 
@@ -325,7 +325,7 @@ To access the Audit logs in the Microsoft Entra admin center to view details of 
     | 7 | Hardware or software token OTP |
 6. If any user devices were migrated, there's a separate log entry.
 
-    ![Screenshot of a migrated device.](media/how-to-mfa-server-migration-utility/migrated-device.png)
+    ![Screenshot of a migrated device.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/migrated-device.png)
 
 ##### Use Log Analytics
 
@@ -345,11 +345,11 @@ AuditLogs
 
 This screenshot shows changes for user migration:
 
-![Screenshot of Log Analytics for migrated user.](media/how-to-mfa-server-migration-utility/log-analytics-user-changes.png)
+![Screenshot of Log Analytics for migrated user.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/log-analytics-user-changes.png)
 
 This screenshot shows changes for device migration:
 
-![Screenshot of Log Analytics for migrated device.](media/how-to-mfa-server-migration-utility/log-analytics-device-changes.png)
+![Screenshot of Log Analytics for migrated device.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/log-analytics-device-changes.png)
 
 Log Analytics can also be used to summarize user migration activity.
 
@@ -362,7 +362,7 @@ AuditLogs
 | summarize UsersMigrated = dcount(UserObjectId) by InitiatedBy, bin(ActivityDateTime, 1d)
 ```
 
-![Screenshot of Log Analytics summary.](media/how-to-mfa-server-migration-utility/log-analytics-summary.png)
+![Screenshot of Log Analytics summary.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/log-analytics-summary.png)
 
 ### Validate and test
 
@@ -373,14 +373,14 @@ Once you've successfully migrated user data, you can validate the end-user exper
 1. Navigate to the following url: [Enable staged rollout features - Microsoft Azure](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/StagedRolloutEnablementBladeV2).
 2. Change **Azure multifactor authentication** to **On**, and then select **Manage groups**.
 
-    ![Screenshot of Staged Rollout.](media/how-to-mfa-server-migration-utility/staged-rollout.png)
+    ![Screenshot of Staged Rollout.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/staged-rollout.png)
 3. Select **Add groups** and add the group(s) containing users you wish to enable for Microsoft Entra multifactor authentication. Selected groups appear in the displayed list.
 
     Note
 
     Any groups you target using the following Microsoft Graph method also appear in this list.
 
-    ![Screenshot of Manage Groups menu.](media/how-to-mfa-server-migration-utility/managed-groups.png)
+    ![Screenshot of Manage Groups menu.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/managed-groups.png)
 
 #### Enable Staged Rollout using Microsoft Graph
 
@@ -400,10 +400,10 @@ Once you've successfully migrated user data, you can validate the end-user exper
         }
         ```
 
-        ![Screenshot of request.](media/how-to-mfa-server-migration-utility/body.png)
+        ![Screenshot of request.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/body.png)
     4. Perform a GET with the same endpoint and make note of the **ID** value (crossed out in the following image):
 
-        ![Screenshot of GET command.](media/how-to-mfa-server-migration-utility/get.png)
+        ![Screenshot of GET command.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-mfa-server-migration-utility/get.png)
 2. Target the Microsoft Entra group(s) that contain the users you wish to test
 
     1. Create a POST request with the following endpoint (replace {ID of policy} with the **ID** value you copied from step 1d):
@@ -421,7 +421,7 @@ Once you've successfully migrated user data, you can validate the end-user exper
 
         `https://graph.microsoft.com/v1.0/policies/featureRolloutPolicies/{policyID}?$expand=appliesTo`
 
-        The preceding process uses the [featureRolloutPolicy resource](/en-us/graph/api/resources/featurerolloutpolicy?view=graph-rest-1.0&amp;preserve-view=true). The public documentation hasn't yet been updated with the new multifactorAuthentication feature, but it has detailed information on how to interact with the API.
+        The preceding process uses the [featureRolloutPolicy resource](https://learn.microsoft.com/en-us/graph/api/resources/featurerolloutpolicy?view=graph-rest-1.0&preserve-view=true). The public documentation hasn't yet been updated with the new multifactorAuthentication feature, but it has detailed information on how to interact with the API.
 3. Confirm that the end-user MFA experience. Here are a few things to check:
 
     1. Do users see their methods in https://aka.ms/mfasetup?
@@ -448,7 +448,7 @@ Using the data points you collected in Authentication services, begin carrying o
 
 Once you've completed user migrations, and moved all of your Authentication services off of MFA Server, it's time to update your domain federation settings. After the update, Microsoft Entra no longer sends MFA request to your on-premises federation server.
 
-To configure Microsoft Entra ID to ignore MFA requests to your on-premises federation server, install the [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&amp;preserve-view=true&amp;viewFallbackFrom=graph-powershell-) and set [federatedIdpMfaBehavior](/en-us/graph/api/resources/internaldomainfederation?view=graph-rest-1.0&amp;preserve-view=true#federatedidpmfabehavior-values) to `rejectMfaByFederatedIdp`, as shown in the following example.
+To configure Microsoft Entra ID to ignore MFA requests to your on-premises federation server, install the [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation?view=graph-powershell-1.0&preserve-view=true&viewFallbackFrom=graph-powershell-) and set [federatedIdpMfaBehavior](https://learn.microsoft.com/en-us/graph/api/resources/internaldomainfederation?view=graph-rest-1.0&preserve-view=true#federatedidpmfabehavior-values) to `rejectMfaByFederatedIdp`, as shown in the following example.
 
 #### Request
 
@@ -518,7 +518,7 @@ If the upgrade had issues, follow these steps to roll back:
 
     Any changes since the backup was made are lost, but should be minimal if backup was made right before upgrade and upgrade was unsuccessful.
 3. Run the installer for your previous version (for example, 8.0.x.x).
-4. Configure Microsoft Entra ID to accept MFA requests to your on-premises federation server. Use Graph PowerShell to set [federatedIdpMfaBehavior](/en-us/graph/api/resources/internaldomainfederation?view=graph-rest-1.0&amp;preserve-view=true#federatedidpmfabehavior-values) to `enforceMfaByFederatedIdp`, as shown in the following example.
+4. Configure Microsoft Entra ID to accept MFA requests to your on-premises federation server. Use Graph PowerShell to set [federatedIdpMfaBehavior](https://learn.microsoft.com/en-us/graph/api/resources/internaldomainfederation?view=graph-rest-1.0&preserve-view=true#federatedidpmfabehavior-values) to `enforceMfaByFederatedIdp`, as shown in the following example.
 
     **Request**
 

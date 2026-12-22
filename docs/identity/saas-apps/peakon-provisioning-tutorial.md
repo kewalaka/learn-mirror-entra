@@ -39,11 +39,11 @@ The objective of this article is to demonstrate the steps to be performed in Pea
 
 Note
 
-This article describes a connector built on top of the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+This article describes a connector built on top of the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 This connector is currently in Preview. For more information about previews, see [Universal License Terms For Online Services](https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all).
 
-Peakon is available in the following [national cloud deployments](/en-us/graph/deployments).
+Peakon is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ Peakon is available in the following [national cloud deployments](/en-us/graph/d
 
 The scenario outlined in this article assumes that you already have the following prerequisites.
 
-- - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn). - One of the following roles: - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator) - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator) - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications)..
+- - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn). - One of the following roles: - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications)..
 - [A Peakon tenant](https://www.workday.com/en-us/products/employee-voice/overview.html).
 - A user account in Peakon with Admin permissions.
 
@@ -63,7 +63,7 @@ Microsoft Entra ID uses a concept called *assignments* to determine which users 
 
 Before configuring and enabling automatic user provisioning, you should decide which users and/or groups in Microsoft Entra ID need access to Peakon. Once decided, you can assign these users and/or groups to Peakon by following the instructions here:
 
-- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal)
+- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal.md)
 
 ## Step 2: Important tips for assigning users to Peakon
 
@@ -74,25 +74,25 @@ Before configuring and enabling automatic user provisioning, you should decide w
 
 1. Sign in to your [Peakon Admin Console](https://app.Peakon.com/login). Select **Configuration**.
 
-    ![Peakon Admin Console](media/peakon-provisioning-tutorial/peakon-admin-configuration.png)
+    ![Peakon Admin Console](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/peakon-provisioning-tutorial/peakon-admin-configuration.png)
 2. Select **Integrations**.
 
-    ![Screenshot of the Configuration options with the Integrations option called out.](media/peakon-provisioning-tutorial/peakon-select-integration.png)
+    ![Screenshot of the Configuration options with the Integrations option called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/peakon-provisioning-tutorial/peakon-select-integration.png)
 3. Enable **Employee Provisioning**.
 
-    ![Screenshot of the Employee Provisioning section with the Enable option called out.](media/peakon-provisioning-tutorial/peakon05.png)
+    ![Screenshot of the Employee Provisioning section with the Enable option called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/peakon-provisioning-tutorial/peakon05.png)
 4. Copy the values for **SCIM 2.0 URL** and **OAuth Bearer Token**. These values are entered in the **Tenant URL** and **Secret Token** field in the Provisioning tab of your Peakon application.
 
-    ![Peakon Create Token](media/peakon-provisioning-tutorial/peakon04.png)
+    ![Peakon Create Token](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/peakon-provisioning-tutorial/peakon04.png)
 
 ## Step 4: Add Peakon from the gallery
 
 To configure Peakon for automatic user provisioning with Microsoft Entra ID, you need to add Peakon from the Microsoft Entra application gallery to your list of managed SaaS applications.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Peakon**, select **Peakon** in the search box.
-4. Select **Peakon** from results panel and then add the app. Wait a few seconds while the app is added to your tenant. ![Peakon  in the results list](common/search-new-app.png)
+4. Select **Peakon** from results panel and then add the app. Wait a few seconds while the app is added to your tenant. ![Peakon  in the results list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 
 ## Step 5: Configure automatic user provisioning to Peakon
 
@@ -100,46 +100,46 @@ This section guides you through the steps to configure the Microsoft Entra provi
 
 Tip
 
-You may also choose to enable SAML-based single sign-on for Peakon, following the instructions provided in the [Peakon Single sign-on article](peakon-tutorial). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other.
+You may also choose to enable SAML-based single sign-on for Peakon, following the instructions provided in the [Peakon Single sign-on article](peakon-tutorial.md). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other.
 
 ### To configure automatic user provisioning for Peakon in Microsoft Entra ID
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**
 
-    ![Enterprise applications blade](common/enterprise-applications.png)
+    ![Enterprise applications blade](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select **Peakon**.
 
-    ![The Peakon  link in the Applications list](common/all-applications.png)
+    ![The Peakon  link in the Applications list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Provisioning** tab.
 
-    ![Screenshot of the Manage options with the Provisioning option called out.](common/provisioning.png)
+    ![Screenshot of the Manage options with the Provisioning option called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 5. Select **+ New configuration**.
 
-    ![Screenshot of Provisioning tab automatic.](common/application-provisioning.png)
+    ![Screenshot of Provisioning tab automatic.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 6. In the **Tenant URL** field, input your Peakon Tenant URL and Secret Token. Select **Test Connection** to ensure Microsoft Entra ID can connect to Peakon. If the connection fails, ensure your Peakon account has the required admin permissions and try again.
 
-    ![Screenshot of Provisioning test connection.](common/provisioning-test-connection.png)
+    ![Screenshot of Provisioning test connection.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-test-connection.png)
 7. Select **Create** to create your configuration.
 8. Select **Properties** on the **Overview** page.
 9. Select the **Edit** icon to edit the properties. Enable notification emails and provide an email to receive quarantine emails. Enable accidental deletions prevention. Select **Apply** to save the changes.
 
-    ![Screenshot of Provisioning properties.](common/provisioning-properties.png)
+    ![Screenshot of Provisioning properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 10. Select **Attribute Mapping** in the left panel and select **users**.
 11. Review the user attributes that are synchronized from Microsoft Entra ID to Peakon in the **Attribute Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Peakon for update operations. Select the **Save** button to commit any changes.
 
-    ![Peakon User Attributes](media/peakon-provisioning-tutorial/peakon-user-attributes.png)
-12. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-13. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+    ![Peakon User Attributes](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/peakon-provisioning-tutorial/peakon-user-attributes.png)
+12. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+13. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 14. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
 ## Step 6: Monitor your deployment
 
 Once you configure provisioning, use the following resources to monitor your deployment:
 
-1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs) to determine which users are provisioned successfully or unsuccessfully
-2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user) to see the status of the provisioning cycle and how close it's to completion
-3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status) article.
+1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs.md) to determine which users are provisioned successfully or unsuccessfully
+2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md) to see the status of the provisioning cycle and how close it's to completion
+3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status.md) article.
 
 ## Connector limitations
 

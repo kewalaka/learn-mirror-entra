@@ -35,14 +35,14 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Add Google as an identity provider - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
-By setting up federation with Google, you allow customers to sign in to your applications with their own Google accounts. (Learn more about [authentication methods and identity providers for customers](concept-authentication-methods-customers).)
+By setting up federation with Google, you allow customers to sign in to your applications with their own Google accounts. (Learn more about [authentication methods and identity providers for customers](concept-authentication-methods-customers.md).)
 
 ## Prerequisites
 
-- An [external tenant](how-to-create-external-tenant-portal).
-- A [sign-up and sign-in user flow](how-to-user-flow-sign-up-sign-in-customers).
+- An [external tenant](how-to-create-external-tenant-portal.md).
+- A [sign-up and sign-in user flow](how-to-user-flow-sign-up-sign-in-customers.md).
 
 ## Create a Google application
 
@@ -67,7 +67,7 @@ To enable sign-in for customers with a Google account, you need to create an app
 14. Under **Application type**, select **Web application**.
 
     1. Enter a suitable **Name** for your application, such as "Microsoft Entra External ID."
-    2. In **Valid OAuth redirect URIs**, enter the following URIs. Replace `<tenant-ID>` with your customer Directory (tenant) ID and `<tenant-subdomain>` with your customer Directory (tenant) subdomain. If you don't have your tenant name, [learn how to read your tenant details](how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    2. In **Valid OAuth redirect URIs**, enter the following URIs. Replace `<tenant-ID>` with your customer Directory (tenant) ID and `<tenant-subdomain>` with your customer Directory (tenant) subdomain. If you don't have your tenant name, [learn how to read your tenant details](how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
 
     - `https://login.microsoftonline.com`
     - `https://login.microsoftonline.com/te/<tenant-ID>/oauth2/authresp`
@@ -97,9 +97,9 @@ After you create the Google application, in this step you set the Google client 
 
 To configure Google federation by using PowerShell, follow these steps:
 
-1. Install the latest version of the [Microsoft Graph PowerShell for Graph module](/en-us/powershell/microsoftgraph/installation).
+1. Install the latest version of the [Microsoft Graph PowerShell for Graph module](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 2. Run the following command: `Connect-MgGraph`
-3. At the sign-in prompt, sign in as at least an [External Identity Provider Administrator](../../identity/role-based-access-control/permissions-reference#external-identity-provider-administrator).
+3. At the sign-in prompt, sign in as at least an [External Identity Provider Administrator](../../identity/role-based-access-control/permissions-reference.md#external-identity-provider-administrator).
 4. Run the following command:
 
     ```powershell
@@ -118,4 +118,4 @@ Use the client ID and client secret from the app you created in Create a Google 
 
 ## Enable users to sign in and sign up with the identity provider
 
-After you configure Google as an identity provider, add it to a user flow to allow sign-in and sign-up with the identity provider. See [Add an identity provider to a user flow](how-to-add-identity-provider-to-user-flow-customers).
+After you configure Google as an identity provider, add it to a user flow to allow sign-in and sign-up with the identity provider. See [Add an identity provider to a user flow](how-to-add-identity-provider-to-user-flow-customers.md).

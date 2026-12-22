@@ -38,11 +38,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Note
 
-Self-service password reset writeback with Cloud Sync isn't supported in Microsoft Azure operated by 21Vianet. Instead, admins can deploy SSPR writeback with [Microsoft Entra Connect sync](tutorial-enable-sspr-writeback).
+Self-service password reset writeback with Cloud Sync isn't supported in Microsoft Azure operated by 21Vianet. Instead, admins can deploy SSPR writeback with [Microsoft Entra Connect sync](tutorial-enable-sspr-writeback.md).
 
 Use this tutorial to enable password writeback with self-service password reset (SSPR) for users managed in on-premises Active Directory Domain Services (AD DS) and synchronized to Microsoft Entra ID. If you manage your users in Microsoft Entra ID and provision them to AD, start with the configuration guide in Choose your user provisioning flow.
 
-Cloud Sync uses the Microsoft Entra provisioning agent and can run side-by-side with [Microsoft Entra Connect Sync](tutorial-enable-sspr-writeback) in different domains. For example, you can configure password writeback for disconnected domains after a company split or merge.
+Cloud Sync uses the Microsoft Entra provisioning agent and can run side-by-side with [Microsoft Entra Connect Sync](tutorial-enable-sspr-writeback.md) in different domains. For example, you can configure password writeback for disconnected domains after a company split or merge.
 
 ## Choose your user provisioning flow
 
@@ -54,17 +54,17 @@ For users managed in AD and synchronized to Microsoft Entra ID, writeback suppor
 
 ### Password writeback for cloud-managed users provisioned to AD
 
-In user provisioning to Active Directory (UPAD), Microsoft Entra ID manages users, and Cloud Sync provisions their accounts to AD. Self-service password reset (SSPR) handles password writeback for supported resets and changes, separately from user provisioning. Forced password changes are supported after a reset, as specified in the matrix. Start with [Configure password writeback for Microsoft Entra ID users provisioned to AD](../hybrid/cloud-sync/how-to-configure-password-writeback) for the requirements, setup, and validation for this flow.
+In user provisioning to Active Directory (UPAD), Microsoft Entra ID manages users, and Cloud Sync provisions their accounts to AD. Self-service password reset (SSPR) handles password writeback for supported resets and changes, separately from user provisioning. Forced password changes are supported after a reset, as specified in the matrix. Start with [Configure password writeback for Microsoft Entra ID users provisioned to AD](../hybrid/cloud-sync/how-to-configure-password-writeback.md) for the requirements, setup, and validation for this flow.
 
 ## Prerequisites
 
 Before you enable password writeback, check the requirements for your user provisioning flow:
 
 - A Microsoft Entra tenant with at least a Microsoft Entra ID P1 or trial license enabled. If needed, [create one for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- A [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator) account.
-- **AD to Microsoft Entra ID:** SSPR enabled in Microsoft Entra ID. If needed, [enable SSPR](tutorial-enable-sspr#enable-self-service-password-reset).
-- **AD to Microsoft Entra ID:** An on-premises AD DS environment configured with [Microsoft Entra Cloud Sync version 1.1.977.0 or later](../app-provisioning/provisioning-agent-release-version-history). Learn how to [identify the agent's current version](../hybrid/cloud-sync/how-to-automatic-upgrade).
-- **Microsoft Entra ID to AD:** Provisioning agent build version [1.1.2334.0](../hybrid/cloud-sync/reference-version-history#1123340) or later and the [UPAD infrastructure and licensing prerequisites](../hybrid/cloud-sync/how-to-prerequisites-provision-entra-to-active-directory).
+- A [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) account.
+- **AD to Microsoft Entra ID:** SSPR enabled in Microsoft Entra ID. If needed, [enable SSPR](tutorial-enable-sspr.md#enable-self-service-password-reset).
+- **AD to Microsoft Entra ID:** An on-premises AD DS environment configured with [Microsoft Entra Cloud Sync version 1.1.977.0 or later](../app-provisioning/provisioning-agent-release-version-history.md). Learn how to [identify the agent's current version](../hybrid/cloud-sync/how-to-automatic-upgrade.md).
+- **Microsoft Entra ID to AD:** Provisioning agent build version [1.1.2334.0](../hybrid/cloud-sync/reference-version-history.md#1123340) or later and the [UPAD infrastructure and licensing prerequisites](../hybrid/cloud-sync/how-to-prerequisites-provision-entra-to-active-directory.md).
 
 For UPAD, enabling SSPR and registering users for SSPR aren't prerequisites for password writeback. The requirements for the selected password operation still apply.
 
@@ -89,7 +89,7 @@ Configure SSPR integration so supported password operations can write back to AD
 
 To verify and enable password writeback in SSPR, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Password reset**, then choose **On-premises integration**.
 3. Check the option for **Enable password write back for synced users**.
 4. Check the option for **Write back passwords with Microsoft Entra Connect cloud sync**. This checkbox is required for UPAD. If the option isn't available, verify that the provisioning agent is installed and detected before you continue.
@@ -126,7 +126,7 @@ Supported password resets and changes write back to AD for both provisioning flo
 
 Operation support doesn't grant permission to reset an account's password. The caller must meet the selected interface's authorization requirements, and the password operation must succeed before writeback can occur. Password writeback must be enabled, and the UPAD user's AD account must exist. An SSPR reset also requires the user to meet SSPR requirements; those requirements don't apply to other supported UPAD password operations.
 
-For UPAD, use the [password writeback and application sign-in validation](../hybrid/cloud-sync/how-to-configure-password-writeback#validate-password-writeback) to verify the provisioned account's password.
+For UPAD, use the [password writeback and application sign-in validation](../hybrid/cloud-sync/how-to-configure-password-writeback.md#validate-password-writeback) to verify the provisioned account's password.
 
 ## Troubleshooting
 
@@ -154,13 +154,13 @@ Warning
 
 Test minimum password age changes in an isolated environment. Don't set the production minimum password age to zero solely to repeat a test. Keep production password policies aligned with your organization's security requirements.
 
-For more information about how to validate or set up the appropriate permissions, see [Configure account permissions for Microsoft Entra Connect](tutorial-enable-sspr-writeback#configure-account-permissions-for-azure-ad-connect).
+For more information about how to validate or set up the appropriate permissions, see [Configure account permissions for Microsoft Entra Connect](tutorial-enable-sspr-writeback.md#configure-account-permissions-for-azure-ad-connect).
 
 ## Clean up resources
 
 If you no longer want to use the SSPR writeback functionality you configured as part of this tutorial, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Password reset**, then choose **On-premises integration**.
 3. Uncheck the option for **Enable password write back for synced users**.
 4. Uncheck the option for **Write back passwords with Microsoft Entra Connect cloud sync**.
@@ -169,7 +169,7 @@ If you no longer want to use the SSPR writeback functionality you configured as 
 
 If you no longer want to use the Microsoft Entra Connect cloud sync for SSPR writeback functionality but want to continue using Microsoft Entra Connect Sync agent for writebacks complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Password reset**, then choose **On-premises integration**.
 3. Uncheck the option for **Write back passwords with Microsoft Entra Connect cloud sync**.
 4. When ready, select **Save**.

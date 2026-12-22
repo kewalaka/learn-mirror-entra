@@ -45,11 +45,11 @@ Use this article to diagnose unusually slow provisioning or intermittent timeout
 Before you begin, review these prerequisites:
 
 - Coordinate with the teams that manage the provisioning application, provisioning-agent servers, Active Directory, and networking.
-- Run the optional PowerShell connectivity checks from the provisioning-agent server. The provisioning agent package includes `ADConnectivityTools` in `C:\Program Files\Microsoft Azure AD Connect Provisioning Agent\Utility`. For cmdlet details, see the [ADConnectivityTools PowerShell reference](../hybrid/connect/reference-connect-adconnectivitytools).
-- If you need to index an attribute, the [indexing procedure](index-employeeid-attribute-entra-id-to-active-directory) requires membership in the **Schema Admins** group. This requirement applies to the schema change, not to every diagnostic check.
+- Run the optional PowerShell connectivity checks from the provisioning-agent server. The provisioning agent package includes `ADConnectivityTools` in `C:\Program Files\Microsoft Azure AD Connect Provisioning Agent\Utility`. For cmdlet details, see the [ADConnectivityTools PowerShell reference](../hybrid/connect/reference-connect-adconnectivitytools.md).
+- If you need to index an attribute, the [indexing procedure](index-employeeid-attribute-entra-id-to-active-directory.md) requires membership in the **Schema Admins** group. This requirement applies to the schema change, not to every diagnostic check.
 - Use privileged access only for approved diagnostic, configuration, or schema-change tasks, and remove elevated access when each task is complete.
-- Use the [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) role to configure the provisioning application's attribute mappings.
-- Use the [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator) role when configuring the provisioning agent.
+- Use the [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role to configure the provisioning application's attribute mappings.
+- Use the [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role when configuring the provisioning agent.
 
 ## Check job status and identify symptoms
 
@@ -61,7 +61,7 @@ Before investigating directory latency, check the provisioning application's **C
 
 Confirm that the provisioning job is running. A registered, healthy provisioning agent alone doesn't establish that the job is processing users successfully. If the job hasn't started or is in quarantine, investigate the reported status before treating the lack of progress as a slow Active Directory operation.
 
-For details, see [Check the status of user provisioning](check-status-user-account-provisioning#provisioning-progress-bar).
+For details, see [Check the status of user provisioning](check-status-user-account-provisioning.md#provisioning-progress-bar).
 
 ### Identify the symptoms
 
@@ -119,7 +119,7 @@ Common examples include:
 
 If multiple matching properties are configured with matching precedence, review all of them.
 
-For details about configuring **Match objects using this attribute** and **Matching precedence**, see [Understanding attribute-mapping properties](customize-application-attributes#understanding-attribute-mapping-properties).
+For details about configuring **Match objects using this attribute** and **Matching precedence**, see [Understanding attribute-mapping properties](customize-application-attributes.md#understanding-attribute-mapping-properties).
 
 #### Verify that matching attributes are indexed
 
@@ -129,7 +129,7 @@ The same principle applies to other attributes configured as matching properties
 
 For configurations with multiple matching properties, check whether every matching attribute used by the provisioning application is indexed in Active Directory.
 
-For indexing guidance, see [Index the employeeId attribute](index-employeeid-attribute-entra-id-to-active-directory).
+For indexing guidance, see [Index the employeeId attribute](index-employeeid-attribute-entra-id-to-active-directory.md).
 
 #### Review whether multiple matching attributes are necessary
 
@@ -148,7 +148,7 @@ The investigation should distinguish between:
 - Reading or matching the user in Active Directory.
 - Creating or updating the Active Directory object.
 
-Use [`Export-AADCloudSyncToolsLogs`](../hybrid/cloud-sync/reference-powershell#export-aadcloudsynctoolslogs) to collect provisioning-agent logs and compare timestamps for the affected operation.
+Use [`Export-AADCloudSyncToolsLogs`](../hybrid/cloud-sync/reference-powershell.md#export-aadcloudsynctoolslogs) to collect provisioning-agent logs and compare timestamps for the affected operation.
 
 Important
 
@@ -156,7 +156,7 @@ The default collection enables and disables verbose tracing, which restarts the 
 
 To collect and review the logs:
 
-1. Review the [AADCloudSyncTools module prerequisites and setup](../hybrid/cloud-sync/reference-powershell#prerequisites). On the provisioning-agent server, open Windows PowerShell with administrative privileges and import the module:
+1. Review the [AADCloudSyncTools module prerequisites and setup](../hybrid/cloud-sync/reference-powershell.md#prerequisites). On the provisioning-agent server, open Windows PowerShell with administrative privileges and import the module:
 
     ```powershell
     Import-Module -Name "C:\Program Files\Microsoft Azure AD Connect Provisioning Agent\Utility\AADCloudSyncTools"
@@ -176,7 +176,7 @@ If most of the delay occurs during the Active Directory operation, continue with
 
 ### Review provisioning-agent domain controller selection
 
-The provisioning agent uses DNS-based discovery to locate Active Directory domain controllers. For details about the discovery process, see [Locate Active Directory domain controllers](/en-us/windows-server/identity/ad-ds/manage/dc-locator?tabs=dns-based-discovery).
+The provisioning agent uses DNS-based discovery to locate Active Directory domain controllers. For details about the discovery process, see [Locate Active Directory domain controllers](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/dc-locator?tabs=dns-based-discovery).
 
 In environments with multiple domain controllers, geographically distributed sites, or multiple provisioning-agent instances, verify which domain controllers the agents are using.
 
@@ -194,11 +194,11 @@ Completing the wizard restarts the provisioning-agent service. Coordinate the co
 2. In the **Connect Microsoft Entra ID** step, authenticate and connect to your Microsoft Entra tenant.
 3. In the **Connect Active Directory** step, select your configured domain, then select **Change Credentials**.
 
-    [![Screenshot of the provisioning agent wizard with Change Credentials highlighted for a configured Active Directory domain.](media/hr-intermittent-timeouts-slow-performance/select-configured-domain.png)](media/hr-intermittent-timeouts-slow-performance/select-configured-domain.png#lightbox)
+    [![Screenshot of the provisioning agent wizard with Change Credentials highlighted for a configured Active Directory domain.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/hr-intermittent-timeouts-slow-performance/select-configured-domain.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/hr-intermittent-timeouts-slow-performance/select-configured-domain.png#lightbox)
 4. Enter your domain administrator credentials and select **Select domain controller priority**.
 5. Add the domain controllers that the provisioning agent should connect to, and use the arrow controls to set their priority order.
 
-    [![Screenshot of the AD Domain Account dialog with Select domain controller priority and the controller list highlighted.](media/hr-intermittent-timeouts-slow-performance/select-domain-controller-priority.png)](media/hr-intermittent-timeouts-slow-performance/select-domain-controller-priority.png#lightbox)
+    [![Screenshot of the AD Domain Account dialog with Select domain controller priority and the controller list highlighted.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/hr-intermittent-timeouts-slow-performance/select-domain-controller-priority.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/hr-intermittent-timeouts-slow-performance/select-domain-controller-priority.png#lightbox)
 
     If the first domain controller in the list is unavailable, the agent tries the next controller in the configured order.
 6. Select **OK** to save the domain credentials and domain-controller priority list.
@@ -221,7 +221,7 @@ Check:
 - Active Directory Sites and Services configuration.
 - Connectivity from the agent host to the expected domain controllers.
 
-For DNS validation from the provisioning-agent server, use [`Confirm-DnsConnectivity`](../hybrid/connect/reference-connect-adconnectivitytools#confirm-dnsconnectivity). This cmdlet tests name resolution for the forest and the relevant domain controllers. It doesn't validate subnet-to-site mappings; review those separately in **Active Directory Sites and Services**.
+For DNS validation from the provisioning-agent server, use [`Confirm-DnsConnectivity`](../hybrid/connect/reference-connect-adconnectivitytools.md#confirm-dnsconnectivity). This cmdlet tests name resolution for the forest and the relevant domain controllers. It doesn't validate subnet-to-site mappings; review those separately in **Active Directory Sites and Services**.
 
 To verify the provisioning-agent server's subnet-to-site mapping:
 
@@ -230,7 +230,7 @@ To verify the provisioning-agent server's subnet-to-site mapping:
 3. In **Active Directory Sites and Services**, expand **Subnets**. Verify that a subnet covering the server's IP address exists and is associated with the intended site.
 4. If the subnet is missing or associated with the wrong site, work with the Active Directory team to correct the configuration. Allow the change to replicate, then repeat the verification from the provisioning-agent server.
 
-For subnet-to-site association guidance, see [Creating a site design](/en-us/windows-server/identity/ad-ds/plan/creating-a-site-design). The `ipconfig` and `nltest /dsgetsite` checks are also documented under [device network-location verification](/en-us/intune/configmgr/core/servers/deploy/configure/boundaries).
+For subnet-to-site association guidance, see [Creating a site design](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/creating-a-site-design). The `ipconfig` and `nltest /dsgetsite` checks are also documented under [device network-location verification](https://learn.microsoft.com/en-us/intune/configmgr/core/servers/deploy/configure/boundaries).
 
 These checks verify the server's site association, not which domain controller a particular provisioning operation used.
 
@@ -265,7 +265,7 @@ For environments using referrals, also verify the availability of domain control
 
 When possible, reproduce the relevant directory operation directly from the provisioning-agent server outside the provisioning agent.
 
-For a basic matching-attribute lookup using `employeeId`, use the [`Get-ADUser` cmdlet](/en-us/powershell/module/activedirectory/get-aduser). This test requires the `ActiveDirectory` PowerShell module and an account with permission to read the relevant users.
+For a basic matching-attribute lookup using `employeeId`, use the [`Get-ADUser` cmdlet](https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-aduser). This test requires the `ActiveDirectory` PowerShell module and an account with permission to read the relevant users.
 
 1. On the provisioning-agent server, open Windows PowerShell using an account with the required directory read permissions.
 2. Run the following command, replacing `12345` with a valid `employeeId` value for an existing user involved in the slow or failing provisioning operation:
@@ -277,7 +277,7 @@ For a basic matching-attribute lookup using `employeeId`, use the [`Get-ADUser` 
 
 This is a basic lookup test, not proof that the provisioning agent uses the same domain controller, credentials, or search scope. A successful lookup alone doesn't establish that the agent's connection is healthy.
 
-The Active Directory PowerShell cmdlet connects through Active Directory Web Services (ADWS) on port 9389 rather than directly to the LDAP endpoint. Its network trace doesn't directly reproduce the provisioning agent's LDAP connection. For details, see [Active Directory PowerShell connection behavior](/en-us/troubleshoot/windows-server/active-directory/specify-server-port-active-directory-powershell-cmdlet).
+The Active Directory PowerShell cmdlet connects through Active Directory Web Services (ADWS) on port 9389 rather than directly to the LDAP endpoint. Its network trace doesn't directly reproduce the provisioning agent's LDAP connection. For details, see [Active Directory PowerShell connection behavior](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/specify-server-port-active-directory-powershell-cmdlet).
 
 If a comparable independent lookup experiences about the same delay, use that evidence to investigate the Active Directory or network path.
 
@@ -291,7 +291,7 @@ From the provisioning-agent server, check DNS resolution separately for the Acti
 
 If external name resolution fails, work with the DNS and networking teams to review the server's DNS configuration and the organization's DNS forwarding configuration.
 
-For agent-to-Microsoft Entra communication, follow [Provisioning-agent troubleshooting](../hybrid/cloud-sync/how-to-troubleshoot#verify-the-required-open-ports) to verify the required outbound ports, allowed destinations, and firewall or proxy rules. The same guide covers endpoint DNS resolution. Review firewall logs around the timeout timestamp to determine whether a connection was terminated before the agent could report completion.
+For agent-to-Microsoft Entra communication, follow [Provisioning-agent troubleshooting](../hybrid/cloud-sync/how-to-troubleshoot.md#verify-the-required-open-ports) to verify the required outbound ports, allowed destinations, and firewall or proxy rules. The same guide covers endpoint DNS resolution. Review firewall logs around the timeout timestamp to determine whether a connection was terminated before the agent could report completion.
 
 For agent-to-Active Directory communication, investigate:
 
@@ -300,7 +300,7 @@ For agent-to-Active Directory communication, investigate:
 - Slow domain-controller responses.
 - Network paths between the agent host and domain controllers.
 
-Use [`Confirm-NetworkConnectivity`](../hybrid/connect/reference-connect-adconnectivitytools#confirm-networkconnectivity) from the provisioning-agent server to test connectivity to the relevant domain controllers. The cmdlet checks ports 53 (DNS), 88 (Kerberos), and 389 (LDAP). If DNS is hosted on a separate server rather than on the domain controllers, use the documented `-SkipDnsPort` option and validate DNS resolution separately.
+Use [`Confirm-NetworkConnectivity`](../hybrid/connect/reference-connect-adconnectivitytools.md#confirm-networkconnectivity) from the provisioning-agent server to test connectivity to the relevant domain controllers. The cmdlet checks ports 53 (DNS), 88 (Kerberos), and 389 (LDAP). If DNS is hosted on a separate server rather than on the domain controllers, use the documented `-SkipDnsPort` option and validate DNS resolution separately.
 
 These DNS and network checks don't reproduce the matching-attribute LDAP lookup or establish that provisioning performance is healthy. Continue with the independent directory-operation test to investigate the operation itself.
 
@@ -310,7 +310,7 @@ Use the diagnostic evidence to choose a corrective action. Don't change matching
 
 ### Address unindexed matching attributes
 
-If the checks identify unindexed matching attributes, review [Index the employeeId attribute](index-employeeid-attribute-entra-id-to-active-directory) before making changes.
+If the checks identify unindexed matching attributes, review [Index the employeeId attribute](index-employeeid-attribute-entra-id-to-active-directory.md) before making changes.
 
 The indexing guidance applies to all configured matching properties. Plan for increased domain storage and allow time for schema changes to replicate to all domain controllers.
 
@@ -334,7 +334,7 @@ If multiple provisioning agents service the same provisioning configuration, rev
 
 If investigation shows that the provisioning agent's connection to Active Directory regularly needs more time to establish, review the provisioning-agent LDAP connection-timeout configuration.
 
-The [agent registry-options documentation](../hybrid/cloud-sync/how-to-manage-registry-options#configure-ldap-connection-timeout) describes `LdapConnectionTimeoutInMilliseconds`. This setting also applies to the HR provisioning scenarios covered in this article.
+The [agent registry-options documentation](../hybrid/cloud-sync/how-to-manage-registry-options.md#configure-ldap-connection-timeout) describes `LdapConnectionTimeoutInMilliseconds`. This setting also applies to the HR provisioning scenarios covered in this article.
 
 Increasing the timeout can help in environments where Active Directory connections legitimately require more time. Don't use a longer timeout to hide an unhealthy domain controller, DNS problem, incorrect Active Directory site configuration, or network issue.
 
@@ -358,7 +358,7 @@ Collect:
 - Provisioning job IDs.
 - Request or correlation IDs available in the provisioning logs.
 
-For additional diagnostic guidance, see the [agent troubleshooting documentation](../hybrid/cloud-sync/how-to-troubleshoot#log-files).
+For additional diagnostic guidance, see the [agent troubleshooting documentation](../hybrid/cloud-sync/how-to-troubleshoot.md#log-files).
 
 For an independent directory-operation test, correlate the timestamps with:
 

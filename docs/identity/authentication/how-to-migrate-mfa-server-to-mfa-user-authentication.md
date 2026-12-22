@@ -38,11 +38,11 @@ Multifactor authentication helps secure your infrastructure and assets from bad 
 
 There are several options for migrating from MFA Server to Microsoft Entra ID:
 
-- Good: Moving only your [MFA service to Microsoft Entra ID](how-to-migrate-mfa-server-to-azure-mfa).
+- Good: Moving only your [MFA service to Microsoft Entra ID](how-to-migrate-mfa-server-to-azure-mfa.md).
 - Better: Moving your MFA service and user authentication to Microsoft Entra ID, covered in this article.
 - Best: Moving all of your applications, your MFA service, and user authentication to Microsoft Entra ID. See the move applications to Microsoft Entra ID section of this article if you plan to move applications, covered in this article.
 
-To select the appropriate MFA migration option for your organization, see the considerations in [Migrate from MFA Server to Microsoft Entra multifactor authentication](how-to-migrate-mfa-server-to-azure-mfa).
+To select the appropriate MFA migration option for your organization, see the considerations in [Migrate from MFA Server to Microsoft Entra multifactor authentication](how-to-migrate-mfa-server-to-azure-mfa.md).
 
 The following diagram shows the process for migrating to Microsoft Entra multifactor authentication and cloud authentication while keeping some of your applications on AD FS. This process enables the iterative migration of users from MFA Server to Microsoft Entra multifactor authentication based on group membership.
 
@@ -54,7 +54,7 @@ If you're planning on moving any applications to Microsoft Entra ID as a part of
 
 ## Process to migrate to Microsoft Entra ID and user authentication
 
-![Process to migrate to Microsoft Entra ID and user authentication.](media/how-to-migrate-mfa-server-to-mfa-user-authentication/mfa-cloud-authentication-flow.png)
+![Process to migrate to Microsoft Entra ID and user authentication.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-migrate-mfa-server-to-mfa-user-authentication/mfa-cloud-authentication-flow.png)
 
 ## Prepare groups and Conditional Access
 
@@ -84,8 +84,8 @@ If your federated domains have the **federatedIdpMfaBehavior** set to `enforceMf
 
 If necessary, configure Conditional Access policies before you enable Staged Rollout. For more information, see the following resources:
 
-- [Plan a Conditional Access deployment](../conditional-access/plan-conditional-access)
-- [Common Conditional Access policies](../conditional-access/concept-conditional-access-policy-common)
+- [Plan a Conditional Access deployment](../conditional-access/plan-conditional-access.md)
+- [Common Conditional Access policies](../conditional-access/concept-conditional-access-policy-common.md)
 
 ## Prepare AD FS
 
@@ -95,7 +95,7 @@ If you don't have any applications in AD FS that require MFA, you can skip this 
 
 In AD FS 2019, Microsoft released new functionality to help specify additional authentication methods for a relying party, such as an application. You can specify an additional authentication method by using group membership to determine the authentication provider. By specifying an additional authentication method, you can transition to Microsoft Entra multifactor authentication while keeping other authentication intact during the transition.
 
-For more information, see [Upgrading to AD FS in Windows Server 2016 using a WID database](/en-us/windows-server/identity/ad-fs/deployment/upgrading-to-ad-fs-in-windows-server). The article covers both upgrading your farm to AD FS 2019 and upgrading your FBL to 4.
+For more information, see [Upgrading to AD FS in Windows Server 2016 using a WID database](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/upgrading-to-ad-fs-in-windows-server). The article covers both upgrading your farm to AD FS 2019 and upgrading your FBL to 4.
 
 ### Configure claims rules to invoke Microsoft Entra multifactor authentication
 
@@ -149,7 +149,7 @@ Get-ADGroup GroupName
 
 The following Microsoft Graph PowerShell cmdlets invoke Microsoft Entra multifactor authentication for users in the group when they aren't on the corporate network. Replace `"YourGroupSid"` with the SID found by running the preceding cmdlet.
 
-Make sure you review the [How to Choose Additional Auth Providers in 2019](/en-us/windows-server/identity/ad-fs/overview/whats-new-active-directory-federation-services-windows-server#how-to-choose-additional-auth-providers-in-2019).
+Make sure you review the [How to Choose Additional Auth Providers in 2019](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/overview/whats-new-active-directory-federation-services-windows-server#how-to-choose-additional-auth-providers-in-2019).
 
 Important
 
@@ -213,20 +213,20 @@ Value=="YourGroupSid"]) => issue(Type =
 
 In order to configure Microsoft Entra multifactor authentication for AD FS, you must configure each AD FS server. If multiple AD FS servers are in your farm, you can configure them remotely using Microsoft Graph PowerShell.
 
-For step-by-step directions on this process, see [Configure the AD FS servers](/en-us/windows-server/identity/ad-fs/operations/configure-ad-fs-and-azure-mfa#configure-the-ad-fs-servers).
+For step-by-step directions on this process, see [Configure the AD FS servers](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configure-ad-fs-and-azure-mfa#configure-the-ad-fs-servers).
 
 After you configure the servers, you can add Microsoft Entra multifactor authentication as an additional authentication method.
 
-![Screenshot of how to add Microsoft Entra multifactor authentication as an additional authentication method.](media/how-to-migrate-mfa-server-to-mfa-user-authentication/edit-authentication-methods.png)
+![Screenshot of how to add Microsoft Entra multifactor authentication as an additional authentication method.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-migrate-mfa-server-to-mfa-user-authentication/edit-authentication-methods.png)
 
 ## Prepare Staged Rollout
 
-Now you're ready to enable [Staged Rollout](../hybrid/connect/how-to-connect-staged-rollout). Staged Rollout helps you to iteratively move your users to either PHS or PTA while also migrating their on-premises MFA settings.
+Now you're ready to enable [Staged Rollout](../hybrid/connect/how-to-connect-staged-rollout.md). Staged Rollout helps you to iteratively move your users to either PHS or PTA while also migrating their on-premises MFA settings.
 
-- Be sure to review the [supported scenarios](../hybrid/connect/how-to-connect-staged-rollout#supported-scenarios).
-- First, you'll need to do either the [prework for PHS](../hybrid/connect/how-to-connect-staged-rollout#prework-for-password-hash-sync) or the [prework for PTA](../hybrid/connect/how-to-connect-staged-rollout#prework-for-pass-through-authentication). We recommend PHS.
-- Next, you'll do the [prework for seamless SSO](../hybrid/connect/how-to-connect-staged-rollout#prework-for-seamless-sso).
-- [Enable the Staged Rollout of cloud authentication](../hybrid/connect/how-to-connect-staged-rollout#enable-a-staged-rollout-of-a-specific-feature-on-your-tenant) for your selected authentication method.
+- Be sure to review the [supported scenarios](../hybrid/connect/how-to-connect-staged-rollout.md#supported-scenarios).
+- First, you'll need to do either the [prework for PHS](../hybrid/connect/how-to-connect-staged-rollout.md#prework-for-password-hash-sync) or the [prework for PTA](../hybrid/connect/how-to-connect-staged-rollout.md#prework-for-pass-through-authentication). We recommend PHS.
+- Next, you'll do the [prework for seamless SSO](../hybrid/connect/how-to-connect-staged-rollout.md#prework-for-seamless-sso).
+- [Enable the Staged Rollout of cloud authentication](../hybrid/connect/how-to-connect-staged-rollout.md#enable-a-staged-rollout-of-a-specific-feature-on-your-tenant) for your selected authentication method.
 - Add the group(s) you created for Staged Rollout. Remember that you'll add users to groups iteratively, and that they can't be nested or dynamic membership groups.
 
 ## Register users for Microsoft Entra multifactor authentication
@@ -239,7 +239,7 @@ We recommend having your users register for combined security information, which
 
 Microsoft provides communication templates that you can provide to your users to guide them through the combined registration process. These include templates for email, posters, table tents, and various other assets. Users register their information at `https://aka.ms/mysecurityinfo`, which takes them to the combined security registration screen.
 
-We recommend that you [secure the security registration process with Conditional Access](../conditional-access/policy-all-users-security-info-registration) that requires the registration to occur from a trusted device or location. For information on tracking registration statuses, see [Authentication method activity for Microsoft Entra ID](howto-authentication-methods-activity).
+We recommend that you [secure the security registration process with Conditional Access](../conditional-access/policy-all-users-security-info-registration.md) that requires the registration to occur from a trusted device or location. For information on tracking registration statuses, see [Authentication method activity for Microsoft Entra ID](howto-authentication-methods-activity.md).
 
 Note
 
@@ -247,7 +247,7 @@ Users who MUST register their combined security information from a non-trusted l
 
 ### Migrate MFA settings from MFA Server
 
-You can use the [MFA Server Migration utility](how-to-mfa-server-migration-utility) to synchronize registered MFA settings for users from MFA Server to Microsoft Entra ID. You can synchronize phone numbers, hardware tokens, and device registrations such as Microsoft Authenticator app settings.
+You can use the [MFA Server Migration utility](how-to-mfa-server-migration-utility.md) to synchronize registered MFA settings for users from MFA Server to Microsoft Entra ID. You can synchronize phone numbers, hardware tokens, and device registrations such as Microsoft Authenticator app settings.
 
 ### Add users to the appropriate groups
 
@@ -263,7 +263,7 @@ We don't recommend that you reuse groups that are used for security. If you're u
 
 ## Monitoring
 
-Many [Azure Monitor workbooks](../monitoring-health/howto-use-workbooks) and **Usage & insights** reports are available to monitor your deployment. These reports can be found in Microsoft Entra ID in the navigation pane under **Monitoring**.
+Many [Azure Monitor workbooks](../monitoring-health/howto-use-workbooks.md) and **Usage & insights** reports are available to monitor your deployment. These reports can be found in Microsoft Entra ID in the navigation pane under **Monitoring**.
 
 ### Monitoring Staged Rollout
 
@@ -279,19 +279,19 @@ This workbook can be used to monitor the following activities:
 
 Microsoft Entra multifactor authentication registration can be monitored using the [Authentication methods usage & insights report](https://portal.azure.com/#blade/Microsoft_AAD_IAM/AuthenticationMethodsMenuBlade/AuthMethodsActivity/menuId/AuthMethodsActivity). This report can be found in Microsoft Entra ID. Select **Monitoring**, then select **Usage & insights**.
 
-![Screenshot of how to find the Usage and insights report.](media/how-to-migrate-mfa-server-to-mfa-user-authentication/usage-report.png)
+![Screenshot of how to find the Usage and insights report.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-migrate-mfa-server-to-mfa-user-authentication/usage-report.png)
 
 In Usage & insights, select **Authentication methods**.
 
 Detailed Microsoft Entra multifactor authentication registration information can be found on the Registration tab. You can drill down to view a list of registered users by selecting the **Users registered for Azure multifactor authentication** hyperlink.
 
-![Screenshot of the Registration tab.](media/how-to-migrate-mfa-server-to-mfa-user-authentication/registration-tab.png)
+![Screenshot of the Registration tab.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-migrate-mfa-server-to-mfa-user-authentication/registration-tab.png)
 
 ### Monitoring app sign-in health
 
 Monitor applications you moved to Microsoft Entra ID with the App sign-in health workbook or the application activity usage report.
 
-- **App sign-in health workbook**. See [Monitoring application sign-in health for resilience](../../architecture/monitor-sign-in-health-for-resilience) for detailed guidance on using this workbook.
+- **App sign-in health workbook**. See [Monitoring application sign-in health for resilience](../../architecture/monitor-sign-in-health-for-resilience.md) for detailed guidance on using this workbook.
 - **Microsoft Entra application activity usage report**. This [report](https://portal.azure.com/#blade/Microsoft_AAD_IAM/UsageAndInsightsMenuBlade/Azure%20AD%20application%20activity) can be used to view the successful and failed sign-ins for individual applications as well as the ability to drill down and view sign-in activity for a specific application.
 
 ## Clean up tasks
@@ -300,7 +300,7 @@ After you move all users to Microsoft Entra cloud authentication and Microsoft E
 
 ### Convert your domains to managed authentication
 
-You should now [convert your federated domains in Microsoft Entra ID to managed](../hybrid/connect/migrate-from-federation-to-cloud-authentication) and remove the Staged Rollout configuration. This conversion ensures new users use cloud authentication without being added to the migration groups.
+You should now [convert your federated domains in Microsoft Entra ID to managed](../hybrid/connect/migrate-from-federation-to-cloud-authentication.md) and remove the Staged Rollout configuration. This conversion ensures new users use cloud authentication without being added to the migration groups.
 
 ### Revert claims rules on AD FS and remove MFA Server authentication provider
 
@@ -344,6 +344,6 @@ If you migrate all your application authentication with your MFA and user authen
 
 The process for moving all application authentication is shown in the following diagram.
 
-![Process to migrate applications to to Microsoft Entra multifactor authentication.](media/how-to-migrate-mfa-server-to-mfa-user-authentication/mfa-app-migration-flow.png)
+![Process to migrate applications to to Microsoft Entra multifactor authentication.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-migrate-mfa-server-to-mfa-user-authentication/mfa-app-migration-flow.png)
 
-If you can't move all your applications before the migration, move as many as possible before you start. For more information about migrating applications to Azure, see [Resources for migrating applications to Microsoft Entra ID](../enterprise-apps/migration-resources).
+If you can't move all your applications before the migration, move as many as possible before you start. For more information about migrating applications to Azure, see [Resources for migrating applications to Microsoft Entra ID](../enterprise-apps/migration-resources.md).

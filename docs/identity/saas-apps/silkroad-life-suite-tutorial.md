@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - SilkRoad Life Suite single sign-on enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of SilkRoad Life Suite into Microsoft Entra ID, you need to add SilkRoad Life Suite from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **SilkRoad Life Suite** in the search box.
 4. Select **SilkRoad Life Suite** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for SilkRoad Life Suite
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with SilkRoad Life Suite, perform the 
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **SilkRoad Life Suite** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you have **Service Provider metadata file**, perform the following steps:
 
     Note
@@ -101,11 +101,11 @@ Follow these steps to enable Microsoft Entra SSO.
 
     a. Select **Upload metadata file**.
 
-    ![Screenshot shows Basic SAML Configuration with the Upload metadata file link.](common/upload-metadata.png)
+    ![Screenshot shows Basic SAML Configuration with the Upload metadata file link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/upload-metadata.png)
 
     b. Select **folder logo** to select the metadata file and select **Upload**.
 
-    ![Screenshot shows a dialog box where you can select and upload a file.](common/browse-upload-metadata.png)
+    ![Screenshot shows a dialog box where you can select and upload a file.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/browse-upload-metadata.png)
 
     c. Once the metadata file is successfully uploaded, the **Identifier** and **Reply URL** values get auto populated in Basic SAML Configuration section.
 
@@ -137,14 +137,14 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier,Reply URL and Sign-On URL. Contact [SilkRoad Life Suite Client support team](https://www.silkroad.com/locations/) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 8. On the **Set up SilkRoad Life Suite** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure SilkRoad Life Suite SSO
 
@@ -155,29 +155,29 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     To obtain access to the SilkRoad Life Suite Authentication application for configuring federation with Microsoft Entra ID, please contact SilkRoad Support or your SilkRoad Services representative.
 2. Go to **Service Provider**, and then select **Federation Details**.
 
-    ![Screenshot shows Federation Details selected from Service Provider.](media/silkroad-life-suite-tutorial/details.png)
+    ![Screenshot shows Federation Details selected from Service Provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/silkroad-life-suite-tutorial/details.png)
 3. Select **Download Federation Metadata**, and then save the metadata file on your computer. Use Downloaded Federation Metadata as a **Service Provider metadata file** in the **Basic SAML Configuration** section.
 
-    ![Screenshot shows the Download Federation Metadata link.](media/silkroad-life-suite-tutorial/metadata.png)
+    ![Screenshot shows the Download Federation Metadata link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/silkroad-life-suite-tutorial/metadata.png)
 4. In your **SilkRoad** application, select **Authentication Sources**.
 
-    ![Screenshot shows Authentication Sources selected.](media/silkroad-life-suite-tutorial/sources.png)
+    ![Screenshot shows Authentication Sources selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/silkroad-life-suite-tutorial/sources.png)
 5. Select **Add Authentication Source**.
 
-    ![Screenshot shows the Add Authentication Source link.](media/silkroad-life-suite-tutorial/add-source.png)
+    ![Screenshot shows the Add Authentication Source link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/silkroad-life-suite-tutorial/add-source.png)
 6. In the **Add Authentication Source** section, perform the following steps:
 
-    ![Screenshot shows Add Authentication Source with the Create Identity Provider using File Data button selected.](media/silkroad-life-suite-tutorial/metadata-file.png)
+    ![Screenshot shows Add Authentication Source with the Create Identity Provider using File Data button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/silkroad-life-suite-tutorial/metadata-file.png)
 
     a. Under **Option 2 - Metadata File**, select **Browse** to upload the downloaded metadata file from Azure portal.
 
     b. Select **Create Identity Provider using File Data**.
 7. In the **Authentication Sources** section, select **Edit**.
 
-    ![Screenshot shows Authentication Sources with the Edit option selected.](media/silkroad-life-suite-tutorial/edit-source.png)
+    ![Screenshot shows Authentication Sources with the Edit option selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/silkroad-life-suite-tutorial/edit-source.png)
 8. On the **Edit Authentication Source** dialog, perform the following steps:
 
-    ![Screenshot shows the Edit Authentication Source dialog box where you can enter the values described.](media/silkroad-life-suite-tutorial/authentication.png)
+    ![Screenshot shows the Edit Authentication Source dialog box where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/silkroad-life-suite-tutorial/authentication.png)
 
     a. As **Enabled**, select **Yes**.
 
@@ -196,7 +196,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     h. Select **Save**.
 9. Disable all other authentication sources.
 
-    ![Screenshot shows Authentication Sources where you can disable other sources.](media/silkroad-life-suite-tutorial/manage-source.png)
+    ![Screenshot shows Authentication Sources where you can disable other sources.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/silkroad-life-suite-tutorial/manage-source.png)
 
 ### Create SilkRoad Life Suite test user
 

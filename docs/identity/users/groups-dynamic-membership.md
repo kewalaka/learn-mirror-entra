@@ -86,9 +86,9 @@ No license is required for devices that are members of a dynamic membership grou
 
 Microsoft Entra ID provides a rule builder to create and update your important rules more quickly. The rule builder supports the construction of up to five expressions. You can use the rule builder to form a rule with a few simple expressions, but you can't use it to reproduce every rule. If the rule builder doesn't support the rule that you want to create, you can use the text box.
 
-![Screenshot that shows the rule builder, with the action for adding an expression highlighted.](media/groups-dynamic-membership/update-dynamic-group-rule.png)
+![Screenshot that shows the rule builder, with the action for adding an expression highlighted.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-dynamic-membership/update-dynamic-group-rule.png)
 
-For step-by-step instructions, see [Create or update a dynamic membership group](groups-create-rule).
+For step-by-step instructions, see [Create or update a dynamic membership group](groups-create-rule.md).
 
 Important
 
@@ -200,7 +200,7 @@ The following table lists all the supported operators and their syntax for a sin
 
 Caution
 
-For best results, minimize the use of `Match` or `Contains` as much as possible. The article [Create simpler, more efficient rules for dynamic membership groups](groups-dynamic-rule-more-efficient) provides guidance on how to create rules that result in better dynamic group processing times. The earlier [`memberOf` preview](groups-dynamic-rule-member-of) was deprecated. For current capabilities and migration guidance, see [MemberOf Next and Transitive Reports To](groups-dynamic-rule-advanced).
+For best results, minimize the use of `Match` or `Contains` as much as possible. The article [Create simpler, more efficient rules for dynamic membership groups](groups-dynamic-rule-more-efficient.md) provides guidance on how to create rules that result in better dynamic group processing times. The earlier [`memberOf` preview](groups-dynamic-rule-member-of.md) was deprecated. For current capabilities and migration guidance, see [MemberOf Next and Transitive Reports To](groups-dynamic-rule-advanced.md).
 
 | Operator | Syntax |
 | --- | --- |
@@ -348,7 +348,7 @@ You can use the following operators to apply a condition to one or all of the it
 
 ##### Example 1
 
-`assignedPlans` is a multi-value property that lists all service plans assigned to the user. Service plans aren't the same as licenses or products. For more information, see [Product names and service plan identifiers for licensing](/en-us/entra/identity/users/licensing-service-plan-reference).
+`assignedPlans` is a multi-value property that lists all service plans assigned to the user. Service plans aren't the same as licenses or products. For more information, see [Product names and service plan identifiers for licensing](licensing-service-plan-reference.md).
 
 To find the service plan IDs assigned to a user, use Microsoft Graph PowerShell with the `User.Read.All` permission:
 
@@ -467,7 +467,7 @@ device.objectId -ne null
 
 Extension attributes and custom extension properties are supported as string properties in rules for dynamic membership groups.
 
-You can [sync extension attributes](/en-us/graph/api/resources/onpremisesextensionattributes) from on-premises Windows Server Active Directory. Or you can update extension attributes by using Microsoft Graph.
+You can [sync extension attributes](https://learn.microsoft.com/en-us/graph/api/resources/onpremisesextensionattributes) from on-premises Windows Server Active Directory. Or you can update extension attributes by using Microsoft Graph.
 
 Extension attributes take the format of `ExtensionAttribute<X>`, where `<X>` equals `1`-`15`. Multi-value extension properties aren't supported in rules for dynamic membership groups.
 
@@ -477,7 +477,7 @@ Here's an example of a rule that uses an extension attribute as a property:
 (user.extensionAttribute15 -eq "Marketing")
 ```
 
-You can [sync custom extension properties](../hybrid/connect/how-to-connect-sync-feature-directory-extensions) from on-premises Windows Server Active Directory or from a connected software as a service (SaaS) application. You can create custom extension properties by using Microsoft Graph.
+You can [sync custom extension properties](../hybrid/connect/how-to-connect-sync-feature-directory-extensions.md) from on-premises Windows Server Active Directory or from a connected software as a service (SaaS) application. You can create custom extension properties by using Microsoft Graph.
 
 Custom extension properties take the format of `user.extension_[GUID]_[Attribute]`, where:
 
@@ -494,11 +494,11 @@ Custom extension properties are also called directory or Microsoft Entra extensi
 
 You can find the custom property name in the directory by querying a user's property in Graph Explorer and searching for the property name. Also, you can now select the **Get custom extension properties** link in the dynamic rule builder to enter a unique app ID and receive the full list of custom extension properties to use when creating a rule for dynamic membership groups. You can refresh this list to get any new custom extension properties for that app. Extension attributes and custom extension properties must be from applications in your tenant.
 
-For more information, see [Use the attributes in dynamic membership groups](../hybrid/connect/how-to-connect-sync-feature-directory-extensions#use-the-attributes-in-dynamic-membership-groups).
+For more information, see [Use the attributes in dynamic membership groups](../hybrid/connect/how-to-connect-sync-feature-directory-extensions.md#use-the-attributes-in-dynamic-membership-groups).
 
 ## Rules for devices
 
-You can create a rule that selects device objects for membership in a group. You can't have both users and devices as group members. For Intune app and policy assignments, use assignment filters when they meet the targeting need. Filters include or exclude managed devices or apps within an assigned group. Use dynamic groups for non-Intune or cross-workload scenarios, such as Conditional Access, licensing, or Autopilot profile assignment. For more information, see [Create assignment filters in Microsoft Intune](/en-us/intune/fundamentals/filters/overview).
+You can create a rule that selects device objects for membership in a group. You can't have both users and devices as group members. For Intune app and policy assignments, use assignment filters when they meet the targeting need. Filters include or exclude managed devices or apps within an assigned group. Use dynamic groups for non-Intune or cross-workload scenarios, such as Conditional Access, licensing, or Autopilot profile assignment. For more information, see [Create assignment filters in Microsoft Intune](https://learn.microsoft.com/en-us/intune/fundamentals/filters/overview).
 
 Note
 
@@ -548,13 +548,13 @@ You can use the following device attributes.
 | `managementType` | Mobile device management (for mobile devices) | `device.managementType -eq "MDM"` |
 | `memberOf` (preview) | Collection of strings (group object IDs) | `device.memberOf -any (group.objectId -in ['value'])` |
 | `objectId` | A valid Microsoft Entra object ID | `device.objectId -eq "aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb"` |
-| `profileType` | A valid [profile type](/en-us/graph/api/resources/device?view=graph-rest-1.0&amp;preserve-view=true#properties) in Microsoft Entra ID | `device.profileType -eq "RegisteredDevice"` |
+| `profileType` | A valid [profile type](https://learn.microsoft.com/en-us/graph/api/resources/device?view=graph-rest-1.0&preserve-view=true#properties) in Microsoft Entra ID | `device.profileType -eq "RegisteredDevice"` |
 | `systemLabels`^4^ | A read-only string that matches the Intune device property for tagging Modern Workplace devices | `device.systemLabels -startsWith "M365Managed" SystemLabels` |
 
-^1^ When you use `deviceOwnership` to create dynamic membership groups for devices, you need to set the value equal to `Company`. On Intune, the device ownership is represented instead as `Corporate`. For more information, see [`ownerTypes`](/en-us/mem/intune/developer/reports-ref-devices#ownertypes).
+^1^ When you use `deviceOwnership` to create dynamic membership groups for devices, you need to set the value equal to `Company`. On Intune, the device ownership is represented instead as `Corporate`. For more information, see [`ownerTypes`](https://learn.microsoft.com/en-us/mem/intune/developer/reports-ref-devices#ownertypes).
 
 ^2^ When you use `deviceTrustType` to create dynamic membership groups for devices, you need to set the value equal to `AzureAD` to represent Microsoft Entra joined devices, `ServerAD` to represent Microsoft Entra hybrid joined devices, or `Workplace` to represent Microsoft Entra registered devices.
 
-^3^ When you use `extensionAttribute1-15` to create dynamic membership groups for devices, you need to set the value for `extensionAttribute1-15` on the device. [Learn more about how to write `extensionAttributes` on a Microsoft Entra device object](/en-us/graph/api/device-update?view=graph-rest-1.0&amp;tabs=http&amp;preserve-view=true#example-2--write-extensionattributes-on-a-device).
+^3^ When you use `extensionAttribute1-15` to create dynamic membership groups for devices, you need to set the value for `extensionAttribute1-15` on the device. [Learn more about how to write `extensionAttributes` on a Microsoft Entra device object](https://learn.microsoft.com/en-us/graph/api/device-update?view=graph-rest-1.0&tabs=http&preserve-view=true#example-2--write-extensionattributes-on-a-device).
 
 ^4^ When you use `systemLabels`, a read-only attribute that's used in various contexts (such as device management and sensitivity labeling) isn't editable through Intune.

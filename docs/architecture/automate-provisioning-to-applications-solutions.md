@@ -46,15 +46,15 @@ In most designs, the human resources (HR) system is the source-of-authority for 
 
 ### Synchronizing identities with cloud HR
 
-The Microsoft Entra provisioning service enables organizations to [bring identities from popular HR systems](../identity/app-provisioning/what-is-hr-driven-provisioning) (examples: [Workday](../identity/saas-apps/workday-inbound-tutorial) and [SuccessFactors](../identity/saas-apps/sap-successfactors-inbound-provisioning-cloud-only-tutorial)), into Microsoft Entra ID directly, or into AD DS. This provisioning capability enables new hires to access the resources they need from the first day of work.
+The Microsoft Entra provisioning service enables organizations to [bring identities from popular HR systems](../identity/app-provisioning/what-is-hr-driven-provisioning.md) (examples: [Workday](../identity/saas-apps/workday-inbound-tutorial.md) and [SuccessFactors](../identity/saas-apps/sap-successfactors-inbound-provisioning-cloud-only-tutorial.md)), into Microsoft Entra ID directly, or into AD DS. This provisioning capability enables new hires to access the resources they need from the first day of work.
 
 ### On-premises HR + joining multiple data sources
 
-To create a full user profile for an employee identity, organizations often merge information from multiple HR systems, databases, and other user data stores. MIM provides a rich set of [connectors](/en-us/microsoft-identity-manager/supported-management-agents) and integration solutions interoperating with heterogeneous platforms both on-premises and in the cloud.
+To create a full user profile for an employee identity, organizations often merge information from multiple HR systems, databases, and other user data stores. MIM provides a rich set of [connectors](https://learn.microsoft.com/en-us/microsoft-identity-manager/supported-management-agents) and integration solutions interoperating with heterogeneous platforms both on-premises and in the cloud.
 
-MIM offers [rule extension](/en-us/previous-versions/windows/desktop/forefront-2010/ms698810%28v=vs.100%29?redirectedfrom=MSDN) and [workflow capabilities](https://microsoft.github.io/MIMWAL/) features for advanced scenarios requiring data transformation and consolidation from multiple sources. These connectors, rule extensions, and workflow capabilities enable organizations to aggregate user data in the MIM Metaverse to form a single identity for each user. The identity can be [provisioned into downstream systems](/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-supported-platforms) such as AD DS.
+MIM offers [rule extension](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/forefront-2010/ms698810%28v=vs.100%29?redirectedfrom=MSDN) and [workflow capabilities](https://microsoft.github.io/MIMWAL/) features for advanced scenarios requiring data transformation and consolidation from multiple sources. These connectors, rule extensions, and workflow capabilities enable organizations to aggregate user data in the MIM Metaverse to form a single identity for each user. The identity can be [provisioned into downstream systems](https://learn.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-supported-platforms) such as AD DS.
 
-![Systems of record model](media/automate-user-provisioning-to-applications-solutions/system-of-record.png)
+![Systems of record model](https://learn.microsoft.com/en-us/entra/architecture/media/automate-user-provisioning-to-applications-solutions/system-of-record.png)
 
 ## Synchronize identities between Active Directory Domain Services (AD DS) and Microsoft Entra ID
 
@@ -73,16 +73,16 @@ Use the numbered sections in the next two section to cross reference the followi
 
 As customers transition identity management to the cloud, more users and groups are created directly in Microsoft Entra ID. However, they still need a presence on-premises in AD DS to access various resources.
 
-1. When an external user from a partner organization is created in Microsoft Entra ID using B2B, MIM can automatically provision them [into AD DS](/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-graph-b2b-scenario) and give those guests access to [on-premises Windows-Integrated Authentication or Kerberos-based applications](../external-id/hybrid-cloud-to-on-premises). Alternatively, customers can user [PowerShell scripts](https://github.com/Azure-Samples/B2B-to-AD-Sync) to automate the creation of guest accounts on-premises.
-2. When a group is created in Microsoft Entra ID, it can be automatically synchronized to AD DS using [Microsoft Entra Connect Sync](../identity/hybrid/connect/how-to-connect-group-writeback-v2).
+1. When an external user from a partner organization is created in Microsoft Entra ID using B2B, MIM can automatically provision them [into AD DS](https://learn.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-graph-b2b-scenario) and give those guests access to [on-premises Windows-Integrated Authentication or Kerberos-based applications](../external-id/hybrid-cloud-to-on-premises.md). Alternatively, customers can user [PowerShell scripts](https://github.com/Azure-Samples/B2B-to-AD-Sync) to automate the creation of guest accounts on-premises.
+2. When a group is created in Microsoft Entra ID, it can be automatically synchronized to AD DS using [Microsoft Entra Connect Sync](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-group-writeback-v2).
 3. When users need access to cloud apps that still rely on legacy access protocols (for example, LDAP and Kerberos/NTLM), [Microsoft Entra Domain Services](https://azure.microsoft.com/services/active-directory-ds/) synchronizes identities between Microsoft Entra ID and a managed Microsoft Windows Server Active Directory domain.
 
 | No. | What | From | To | Technology |
 | --- | --- | --- | --- | --- |
-| 1 | Users, groups | AD DS | Microsoft Entra ID | [Microsoft Entra Connect cloud sync](../identity/hybrid/cloud-sync/what-is-cloud-sync) |
-| 2 | Users, groups, devices | AD DS | Microsoft Entra ID | [Microsoft Entra Connect Sync](../identity/hybrid/connect/whatis-azure-ad-connect) |
-| 3 | Groups | Microsoft Entra ID | AD DS | [Microsoft Entra Connect Sync](../identity/hybrid/connect/how-to-connect-group-writeback-v2) |
-| 4 | Guest accounts | Microsoft Entra ID | AD DS | [MIM](/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-graph-b2b-scenario), [PowerShell](https://github.com/Azure-Samples/B2B-to-AD-Sync) |
+| 1 | Users, groups | AD DS | Microsoft Entra ID | [Microsoft Entra Connect cloud sync](../identity/hybrid/cloud-sync/what-is-cloud-sync.md) |
+| 2 | Users, groups, devices | AD DS | Microsoft Entra ID | [Microsoft Entra Connect Sync](../identity/hybrid/connect/whatis-azure-ad-connect.md) |
+| 3 | Groups | Microsoft Entra ID | AD DS | [Microsoft Entra Connect Sync](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-group-writeback-v2) |
+| 4 | Guest accounts | Microsoft Entra ID | AD DS | [MIM](https://learn.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-graph-b2b-scenario), [PowerShell](https://github.com/Azure-Samples/B2B-to-AD-Sync) |
 | 5 | Users, groups | Microsoft Entra ID | Managed Microsoft Windows Server Active Directory | [Microsoft Entra Domain Services](https://azure.microsoft.com/services/active-directory-ds/) |
 
 The table depicts common scenarios and the recommended technology.
@@ -91,17 +91,17 @@ The table depicts common scenarios and the recommended technology.
 
 After identities are in Microsoft Entra ID through HR-provisioning or Microsoft Entra Connect cloud sync / Microsoft Entra Connect Sync, the employee can use the identity to access Teams, SharePoint, and Microsoft 365 applications. However, employees still need access to many Microsoft applications to perform their work.
 
-![Automation decision matrix](media/automate-user-provisioning-to-applications-solutions/automate-provisioning-decision-matrix.png)
+![Automation decision matrix](https://learn.microsoft.com/en-us/entra/architecture/media/automate-user-provisioning-to-applications-solutions/automate-provisioning-decision-matrix.png)
 
 ### Automate provisioning to apps and clouds that support the SCIM standard
 
-Microsoft Entra ID supports the System for Cross-Domain Identity Management (SCIM) ([SCIM 2.0](https://aka.ms/scimoverview)) standard and integrates with hundreds of popular software as a service (SaaS) applications such as [Dropbox](../identity/saas-apps/dropboxforbusiness-provisioning-tutorial) and [Atlassian](../identity/saas-apps/atlassian-cloud-provisioning-tutorial) or other clouds such as [Amazon Web Services (AWS)](../identity/saas-apps/aws-single-sign-on-provisioning-tutorial), [Google Cloud](../identity/saas-apps/g-suite-provisioning-tutorial). Application developers can use the System for Cross-Domain Identity Management (SCIM) user management API to automate provisioning users and groups between Microsoft Entra ID and your application.
+Microsoft Entra ID supports the System for Cross-Domain Identity Management (SCIM) ([SCIM 2.0](https://aka.ms/scimoverview)) standard and integrates with hundreds of popular software as a service (SaaS) applications such as [Dropbox](../identity/saas-apps/dropboxforbusiness-provisioning-tutorial.md) and [Atlassian](../identity/saas-apps/atlassian-cloud-provisioning-tutorial.md) or other clouds such as [Amazon Web Services (AWS)](../identity/saas-apps/aws-single-sign-on-provisioning-tutorial.md), [Google Cloud](../identity/saas-apps/g-suite-provisioning-tutorial.md). Application developers can use the System for Cross-Domain Identity Management (SCIM) user management API to automate provisioning users and groups between Microsoft Entra ID and your application.
 
-![SCIM standard](media/automate-user-provisioning-to-applications-solutions/automate-provisioning-scim-standard.png)
+![SCIM standard](https://learn.microsoft.com/en-us/entra/architecture/media/automate-user-provisioning-to-applications-solutions/automate-provisioning-scim-standard.png)
 
-In addition to the pre-integrated gallery applications, Microsoft Entra ID supports provisioning to SCIM enabled line of business applications, whether hosted [on-premises](../identity/app-provisioning/on-premises-scim-provisioning) or in the cloud. The Microsoft Entra provisioning service creates users and groups in these applications, and manages updates such as when a user is promoted or leaves the company).
+In addition to the pre-integrated gallery applications, Microsoft Entra ID supports provisioning to SCIM enabled line of business applications, whether hosted [on-premises](../identity/app-provisioning/on-premises-scim-provisioning.md) or in the cloud. The Microsoft Entra provisioning service creates users and groups in these applications, and manages updates such as when a user is promoted or leaves the company).
 
-Learn more about [provisioning to SCIM enabled applications](../identity/app-provisioning/use-scim-to-provision-users-and-groups)
+Learn more about [provisioning to SCIM enabled applications](../identity/app-provisioning/use-scim-to-provision-users-and-groups.md)
 
 ### Automate provisioning to on-premises applications
 
@@ -109,36 +109,36 @@ Many applications don't support the SCIM standard, and customers have historical
 
 | Protocol | Connector |
 | --- | --- |
-| LDAP | [LDAP](../identity/app-provisioning/on-premises-ldap-connector-configure) |
-| SQL | [SQL](../identity/app-provisioning/tutorial-ecma-sql-connector) |
-| REST | [Web Services](../identity/app-provisioning/on-premises-web-services-connector) |
-| Simple Object Access Protocol (SOAP) | [Web Services](../identity/app-provisioning/on-premises-web-services-connector) |
-| Flat-file | [PowerShell](../identity/app-provisioning/on-premises-powershell-connector) |
-| Custom | [Custom ECMA connectors](../identity/app-provisioning/on-premises-custom-connector) |
+| LDAP | [LDAP](../identity/app-provisioning/on-premises-ldap-connector-configure.md) |
+| SQL | [SQL](../identity/app-provisioning/tutorial-ecma-sql-connector.md) |
+| REST | [Web Services](../identity/app-provisioning/on-premises-web-services-connector.md) |
+| Simple Object Access Protocol (SOAP) | [Web Services](../identity/app-provisioning/on-premises-web-services-connector.md) |
+| Flat-file | [PowerShell](../identity/app-provisioning/on-premises-powershell-connector.md) |
+| Custom | [Custom ECMA connectors](../identity/app-provisioning/on-premises-custom-connector.md) |
 
-Learn more about [on-premises application provisioning](../identity/app-provisioning/user-provisioning)
+Learn more about [on-premises application provisioning](../identity/app-provisioning/user-provisioning.md)
 
 ### Use integrations developed by partners
 
 Microsoft partners have developed SCIM gateways that allow you to synchronize users between Microsoft Entra ID and various systems such as mainframes, HR systems, and legacy databases. In the following image, the SCIM Gateways are built and managed by partners.
 
-![Agent with SCIM gateway](media/automate-user-provisioning-to-applications-solutions/provisioning-agent-with-scim-gateway.png)
+![Agent with SCIM gateway](https://learn.microsoft.com/en-us/entra/architecture/media/automate-user-provisioning-to-applications-solutions/provisioning-agent-with-scim-gateway.png)
 
-Learn more about [partner driven integrations](../identity/app-provisioning/partner-driven-integrations)
+Learn more about [partner driven integrations](../identity/app-provisioning/partner-driven-integrations.md)
 
 ### Manage local app passwords
 
 Many applications have a local authentication store and a UI that only checks the user's supplied credentials against that store. As a result, these applications can't support Multi Factor Authentication (MFA) through Microsoft Entra ID and pose a security risk. Microsoft recommends enabling single sign-on and multifactor authentication for all your applications. Based on our studies, your account is more than 99.9% less likely to be compromised if you [use multifactor authentication](https://aka.ms/securitysteps). However, in cases where the application can't externalize authentication, customers can use MIM to sync password changes to these applications.
 
-![Provision access from org data](media/automate-user-provisioning-to-applications-solutions/provision-access-based-on-org-data.png)
+![Provision access from org data](https://learn.microsoft.com/en-us/entra/architecture/media/automate-user-provisioning-to-applications-solutions/provision-access-based-on-org-data.png)
 
-Learn more about the [MIM password change notification service](/en-us/microsoft-identity-manager/infrastructure/mim2016-password-management)
+Learn more about the [MIM password change notification service](https://learn.microsoft.com/en-us/microsoft-identity-manager/infrastructure/mim2016-password-management)
 
 ### Define and provision access for a user based on organizational data
 
 MIM enables you to import organizational data such as job codes and locations. That information can then be used to automatically set up access rights for that user.
 
-![Manage local app passwords](media/automate-user-provisioning-to-applications-solutions/manage-local-app-passwords.png)
+![Manage local app passwords](https://learn.microsoft.com/en-us/entra/architecture/media/automate-user-provisioning-to-applications-solutions/manage-local-app-passwords.png)
 
 ### Automate common business workflows
 
@@ -147,11 +147,11 @@ After users are provisioned into Microsoft Entra ID, use Lifecycle Workflows (LC
 - **Joiner:** When a user joins the organization, they're ready to go on day one. They have the correct access to the information and applications they need. They have the required hardware necessary to do their job.
 - **Leaver:** When users leave the company for various reasons (termination, separation, leave of absence or retirement), have their access revoked in a timely manner.
 
-Learn more about [Microsoft Entra Lifecycle Workflows](../id-governance/what-are-lifecycle-workflows)
+Learn more about [Microsoft Entra Lifecycle Workflows](../id-governance/what-are-lifecycle-workflows.md)
 
 Note
 
-For scenarios not covered by LCW, customers can use the extensibility of [Logic Applications](/en-us/azure/logic-apps/logic-apps-overview).
+For scenarios not covered by LCW, customers can use the extensibility of [Logic Applications](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview).
 
 ### Reconcile changes made directly in the target system
 
@@ -159,6 +159,6 @@ Organizations often need a complete audit trail of what users have access to app
 
 ### Next steps
 
-1. Automate provisioning with any of your applications that are in the [Microsoft Entra app gallery](../identity/saas-apps/tutorial-list), support [SCIM](../identity/app-provisioning/use-scim-to-provision-users-and-groups), [SQL](../identity/app-provisioning/on-premises-sql-connector-configure), or [LDAP](../identity/app-provisioning/on-premises-ldap-connector-configure).
-2. Evaluate [Microsoft Entra Connect cloud sync](../identity/hybrid/cloud-sync/what-is-cloud-sync) for synchronization between AD DS and Microsoft Entra ID
-3. Use the [Microsoft Identity Manager](/en-us/microsoft-identity-manager/microsoft-identity-manager-2016) for complex provisioning scenarios
+1. Automate provisioning with any of your applications that are in the [Microsoft Entra app gallery](../identity/saas-apps/tutorial-list.md), support [SCIM](../identity/app-provisioning/use-scim-to-provision-users-and-groups.md), [SQL](../identity/app-provisioning/on-premises-sql-connector-configure.md), or [LDAP](../identity/app-provisioning/on-premises-ldap-connector-configure.md).
+2. Evaluate [Microsoft Entra Connect cloud sync](../identity/hybrid/cloud-sync/what-is-cloud-sync.md) for synchronization between AD DS and Microsoft Entra ID
+3. Use the [Microsoft Identity Manager](https://learn.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016) for complex provisioning scenarios

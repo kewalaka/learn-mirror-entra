@@ -67,7 +67,7 @@ After the SSPR portal is displayed in the required language, the user is prompte
         - If the authentication methods aren't configured, the user is advised to contact their administrator to reset their password.
     - If the policy requires two methods, check that the user has the appropriate data defined for at least two of the authentication methods enabled by the administrator policy.
         - If the authentication methods aren't configured, the user is advised to contact their administrator to reset their password.
-    - If a Microsoft Entra administrator role is assigned to the user, then the strong two-gate password policy is enforced. For more information, see [Administrator reset policy differences](concept-sspr-policy#administrator-reset-policy-differences).
+    - If a Microsoft Entra administrator role is assigned to the user, then the strong two-gate password policy is enforced. For more information, see [Administrator reset policy differences](concept-sspr-policy.md#administrator-reset-policy-differences).
 - Checks to see if the user's password is managed on-premises, such as if the Microsoft Entra tenant is using federated, pass-through authentication, or password hash synchronization:
     - If SSPR writeback is configured and the user's password is managed on-premises, the user is allowed to proceed to authenticate and reset their password.
     - If SSPR writeback isn't deployed and the user's password is managed on-premises, the user is asked to contact their administrator to reset their password.
@@ -90,7 +90,7 @@ Instead of completing a traditional SSPR flow, passwordless users can change the
 - Microsoft Entra certificate-based authentication (CBA).
 - A passkey (FIDO2).
 - A Microsoft Authenticator passwordless phone sign-in notification.
-- A [Temporary Access Pass (TAP)](howto-authentication-temporary-access-pass).
+- A [Temporary Access Pass (TAP)](howto-authentication-temporary-access-pass.md).
 
 This password change experience is separate from SSPR. Users don't need to be registered for SSPR, and the number of authentication methods required by the SSPR policy doesn't apply.
 
@@ -98,7 +98,7 @@ To use this feature, users need a Microsoft Entra ID P1 or P2 license.
 
 ### Enable the setting
 
-By default, passwordless users can't change their password without entering their current password. To enable the experience, you need at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) role.
+By default, passwordless users can't change their password without entering their current password. To enable the experience, you need at least the [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) role.
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt; **Policies**.
@@ -148,7 +148,7 @@ This is no longer a password change scenario. The user has lost the only credent
 - If your organization has configured account recovery, the user starts recovery from the sign-in page, completes identity verification, receives a TAP, and registers a new passkey.
 - If account recovery isn't configured, an administrator can reset the user's password and issue a TAP so the user can register a new passkey.
 
-In both paths, the TAP is a temporary bootstrap credential. It doesn't satisfy the phishing-resistant authentication strength, so plan your Conditional Access and recovery design to allow the user to complete passkey registration. See [Account recovery overview](concept-account-recovery-overview) for the recommended recovery architecture.
+In both paths, the TAP is a temporary bootstrap credential. It doesn't satisfy the phishing-resistant authentication strength, so plan your Conditional Access and recovery design to allow the user to complete passkey registration. See [Account recovery overview](concept-account-recovery-overview.md) for the recommended recovery architecture.
 
 #### Summary
 
@@ -171,7 +171,7 @@ You can enable the option to require a user to complete the SSPR registration if
 
 When you don't require registration, users aren't prompted during sign-in, but they can manually register. Users can either visit https://aka.ms/ssprsetup or select the **Register for password reset** link under the **Profile** tab in the Access Panel.
 
-![Screenshot of password reset registration for Microsoft Entra ID.](media/concept-sspr-howitworks/registration.png)
+![Screenshot of password reset registration for Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-sspr-howitworks/registration.png)
 
 Note
 
@@ -191,24 +191,24 @@ If SSPR requires more than one authentication method, a user who deletes a metho
 
 ## Authentication methods
 
-When a user is enabled for SSPR, they must register at least one authentication method. We highly recommend that you choose two or more authentication methods so that your users have more flexibility in case they're unable to access one method when they need it. For more information, see [What are authentication methods?](overview-authentication).
+When a user is enabled for SSPR, they must register at least one authentication method. We highly recommend that you choose two or more authentication methods so that your users have more flexibility in case they're unable to access one method when they need it. For more information, see [What are authentication methods?](overview-authentication.md).
 
 The following authentication methods are available for SSPR:
 
-- [Microsoft Authenticator push notifications](concept-authentication-authenticator-app#mfa-via-notifications-through-mobile-app)
-- [Hardware OATH tokens (preview)](concept-authentication-oath-tokens#hardware-oath-tokens-preview)
-- [Software OATH tokens](concept-authentication-oath-tokens#software-oath-tokens)
-- [Short Message Service (SMS) sign-in](howto-authentication-sms-signin)
-- [Voice call](concept-authentication-phone-options)
+- [Microsoft Authenticator push notifications](concept-authentication-authenticator-app.md#mfa-via-notifications-through-mobile-app)
+- [Hardware OATH tokens (preview)](concept-authentication-oath-tokens.md#hardware-oath-tokens-preview)
+- [Software OATH tokens](concept-authentication-oath-tokens.md#software-oath-tokens)
+- [Short Message Service (SMS) sign-in](howto-authentication-sms-signin.md)
+- [Voice call](concept-authentication-phone-options.md)
 - Email OTP
 
 Users can only reset their password if they register an authentication method that the administrator has enabled.
 
 Warning
 
-Accounts assigned Azure *administrator* roles are required to use methods as defined in the section [Administrator reset policy differences](concept-sspr-policy#administrator-reset-policy-differences).
+Accounts assigned Azure *administrator* roles are required to use methods as defined in the section [Administrator reset policy differences](concept-sspr-policy.md#administrator-reset-policy-differences).
 
-![Screenshot of the Authentication methods policy for Microsoft Entra ID.](media/concept-sspr-howitworks/authentication-methods.png)
+![Screenshot of the Authentication methods policy for Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-sspr-howitworks/authentication-methods.png)
 
 ### Number of authentication methods required
 
@@ -220,7 +220,7 @@ If a user doesn't register the minimum number of required methods, they see an e
 
 #### Mobile app and SSPR
 
-For SSPR, Microsoft Authenticator, software OATH tokens, and hardware OATH tokens count as a single authentication method. This behavior applies whether or not an organization has [migrated to the centralized Authentication methods policy](how-to-authentication-methods-manage). A user can't use a combination of these methods to satisfy a requirement for two authentication methods.
+For SSPR, Microsoft Authenticator, software OATH tokens, and hardware OATH tokens count as a single authentication method. This behavior applies whether or not an organization has [migrated to the centralized Authentication methods policy](how-to-authentication-methods-manage.md). A user can't use a combination of these methods to satisfy a requirement for two authentication methods.
 
 If an organization hasn't migrated to the centralized Authentication methods policy, the following considerations also apply when users reset their passwords with a mobile app such as Microsoft Authenticator:
 
@@ -279,15 +279,15 @@ Email notifications from the SSPR service will be sent from the following addres
 
 If you observe issues in receiving notifications, please check your spam settings.
 
-If you want custom administrators to receive the notification emails, use SSPR customizations and [set up a custom helpdesk link or email](/en-us/entra/identity/authentication/tutorial-enable-sspr#set-up-notifications-and-customizations).
+If you want custom administrators to receive the notification emails, use SSPR customizations and [set up a custom helpdesk link or email](tutorial-enable-sspr.md#set-up-notifications-and-customizations).
 
 ## On-premises integration
 
 In a hybrid environment, you can configure Microsoft Entra Connect cloud sync to write password change events back from Microsoft Entra ID to an on-premises directory.
 
-![Screenshot of password writeback enabled for Microsoft Entra ID to an on-premises integration.](media/concept-sspr-howitworks/password-writeback-enabled.png)
+![Screenshot of password writeback enabled for Microsoft Entra ID to an on-premises integration.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-sspr-howitworks/password-writeback-enabled.png)
 
-Microsoft Entra ID checks your current hybrid connectivity and provides messages in the Microsoft Entra admin center. For help with resolving possible errors, see [Troubleshoot Microsoft Entra Connect](troubleshoot-sspr-writeback).
+Microsoft Entra ID checks your current hybrid connectivity and provides messages in the Microsoft Entra admin center. For help with resolving possible errors, see [Troubleshoot Microsoft Entra Connect](troubleshoot-sspr-writeback.md).
 
 To get started with SSPR writeback, complete the following tutorial:
 
@@ -307,15 +307,15 @@ By default, Microsoft Entra ID unlocks accounts when it performs a password rese
 
 ### On-premises Active Directory password filters
 
-SSPR performs the equivalent of an admin-initiated password reset in Active Directory. If you use a third-party password filter to enforce custom password rules, and you require that this password filter is checked during Microsoft Entra self-service password reset, ensure that the third-party password filter solution is configured to apply in the admin password reset scenario. [Microsoft Entra password protection for Active Directory Domain Services](concept-password-ban-bad-on-premises) is supported by default.
+SSPR performs the equivalent of an admin-initiated password reset in Active Directory. If you use a third-party password filter to enforce custom password rules, and you require that this password filter is checked during Microsoft Entra self-service password reset, ensure that the third-party password filter solution is configured to apply in the admin password reset scenario. [Microsoft Entra password protection for Active Directory Domain Services](concept-password-ban-bad-on-premises.md) is supported by default.
 
 ## Password reset for B2B users
 
 Password reset and change are fully supported on all business-to-business (B2B) configurations. B2B user password reset is supported in the following three cases:
 
 - **Users from a partner organization with an existing Microsoft Entra tenant**: If your partner has a Microsoft Entra tenant, we respect whatever password reset policies are enabled on that tenant. For password reset to work, the partner organization just needs to make sure that Microsoft Entra SSPR is enabled. There's no other charge for Microsoft 365 customers.
-- **Users who sign up through self-service sign-up**: If your partner used the [self-service sign-up](../users/directory-self-service-signup) feature to get into a tenant, we let them reset the password with the email they registered.
-- **B2B users**: Any new B2B users created by using the new [Microsoft Entra B2B capabilities](../../external-id/what-is-b2b) can also reset their passwords with the email they registered during the invite process.
+- **Users who sign up through self-service sign-up**: If your partner used the [self-service sign-up](../users/directory-self-service-signup.md) feature to get into a tenant, we let them reset the password with the email they registered.
+- **B2B users**: Any new B2B users created by using the new [Microsoft Entra B2B capabilities](../../external-id/what-is-b2b.md) can also reset their passwords with the email they registered during the invite process.
 
 To test this scenario, go to `https://passwordreset.microsoftonline.com` with one of these partner users. If the user defined an alternate email or authentication email, password reset works as expected.
 

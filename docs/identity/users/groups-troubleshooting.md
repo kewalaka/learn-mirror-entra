@@ -79,7 +79,7 @@ If you run into this limit, to create any new dynamic groups, you first need to 
 **I configured a rule on a group but no memberships get updated in the group**
 
 1. Verify the values for user or device attributes in the rule. Ensure there are users that satisfy the rule. For devices, check the device properties to ensure any synced attributes contain the expected values.
-2. Check the membership processing status to confirm if it's complete. You can check the [membership processing status](groups-create-rule#check-the-processing-status-for-a-rule) and the last updated date on the **Overview** page for the group.
+2. Check the membership processing status to confirm if it's complete. You can check the [membership processing status](groups-create-rule.md#check-the-processing-status-for-a-rule) and the last updated date on the **Overview** page for the group.
 
 If everything looks good, allow some time for the group to populate. Depending on the size of your Microsoft Entra organization, the group could take up to 24 hours for populating for the first time or after a rule change.
 
@@ -97,6 +97,6 @@ Typically, directories with small numbers of users see the dynamic membership gr
 
 | Rule parser error | Error usage | Corrected usage |
 | --- | --- | --- |
-| Error: Attribute not supported. | (user.invalidProperty -eq "Value") | (user.department -eq "value")Make sure the attribute is on the [supported properties list](groups-dynamic-membership#supported-properties). |
+| Error: Attribute not supported. | (user.invalidProperty -eq "Value") | (user.department -eq "value")Make sure the attribute is on the [supported properties list](groups-dynamic-membership.md#supported-properties). |
 | Error: Operator isn't supported on attribute. | (user.accountEnabled -contains true) | (user.accountEnabled -eq true)The operator used isn't supported for the property type (in this example, -contains can't be used on type boolean). Use the correct operators for the property type. |
 | Error: Query compilation error. | 1. (user.department -eq "Sales") (user.department -eq "Marketing")2. (user.userPrincipalName -match "\*@domain.ext") | 1. Missing operator. Use -and or -or to join predicates(user.department -eq "Sales") -or (user.department -eq "Marketing")2. Error in regular expression used with -match(user.userPrincipalName -match ".\*@domain.ext")or alternatively: (user.userPrincipalName -match "@domain.ext$") |

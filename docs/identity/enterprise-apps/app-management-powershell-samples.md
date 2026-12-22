@@ -37,13 +37,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 The following table includes links to PowerShell script examples for Microsoft Entra Application Management.
 
-These samples require the [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation) SDK module.
+These samples require the [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) SDK module.
 
 | Link | Description |
 | --- | --- |
 | **Application Management scripts** |  |
-| [Export secrets and certs (app registrations)](scripts/powershell-export-all-app-registrations-secrets-and-certs) | Export secrets and certificates for app registrations in Microsoft Entra tenant. |
-| [Export secrets and certs (enterprise apps)](scripts/powershell-export-all-enterprise-apps-secrets-and-certs) | Export secrets and certificates for enterprise apps in Microsoft Entra tenant. |
-| [Export expiring secrets and certs (app registrations)](scripts/powershell-export-apps-with-expiring-secrets) | Export app registrations with expiring secrets and certificates and their Owners in Microsoft Entra tenant. |
-| [Export expiring secrets and certs (enterprise apps)](scripts/powershell-export-enterprise-apps-with-expiring-secrets) | Export enterprise apps with expiring secrets and certificates and their Owners in Microsoft Entra tenant. |
-| [Export secrets and certs expiring beyond required date](scripts/powershell-export-apps-with-secrets-beyond-required) | Export App Registrations with secrets and certificates expiring beyond the required date in Microsoft Entra tenant. This scenario uses the noninteractive Client\_Credentials Oauth flow. |
+| [Export secrets and certs (app registrations)](scripts/powershell-export-all-app-registrations-secrets-and-certs.md) | Export secrets and certificates for app registrations in Microsoft Entra tenant. |
+| [Export secrets and certs (enterprise apps)](scripts/powershell-export-all-enterprise-apps-secrets-and-certs.md) | Export secrets and certificates for enterprise apps in Microsoft Entra tenant. |
+| [Export expiring secrets and certs (app registrations)](scripts/powershell-export-apps-with-expiring-secrets.md) | Export app registrations with expiring secrets and certificates and their Owners in Microsoft Entra tenant. |
+| [Export expiring secrets and certs (enterprise apps)](scripts/powershell-export-enterprise-apps-with-expiring-secrets.md) | Export enterprise apps with expiring secrets and certificates and their Owners in Microsoft Entra tenant. |
+| [Export secrets and certs expiring beyond required date](scripts/powershell-export-apps-with-secrets-beyond-required.md) | Export App Registrations with secrets and certificates expiring beyond the required date in Microsoft Entra tenant. This scenario uses the noninteractive Client\_Credentials Oauth flow. |

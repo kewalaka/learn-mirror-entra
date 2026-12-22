@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 In this article, you learn how to install and configure the Microsoft Entra Connect Health agents.
 
-Learn how to [download the agents](how-to-connect-install-roadmap#download-and-install-azure-ad-connect-health-agent).
+Learn how to [download the agents](how-to-connect-install-roadmap.md#download-and-install-azure-ad-connect-health-agent).
 
 Note
 
@@ -49,14 +49,14 @@ The following table lists requirements for using Microsoft Entra Connect Health:
 
 | Requirement | Description |
 | --- | --- |
-| You have a Microsoft Entra ID P1 or P2 subscription. | Microsoft Entra Connect Health is a feature of Microsoft Entra ID P1 or P2. For more information, see [Sign up for Microsoft Entra ID P1 or P2](../../../fundamentals/get-started-premium). To start a free 30-day trial, see [Start a trial](https://azure.microsoft.com/trial/get-started-active-directory/). |
-| You're either a [Global Administrator](../../role-based-access-control/permissions-reference#global-administrator) or a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator) in Microsoft Entra ID. | By using Azure role-based access control (Azure RBAC), you can allow other users in your organization to access Microsoft Entra Connect Health. For more information, see [Azure RBAC for Microsoft Entra Connect Health](how-to-connect-health-operations#manage-access-with-azure-rbac). **Important**: Use a work or school account to install the agents. You can't use a Microsoft account to install the agents. For more information, see [Sign up for Azure as an organization](../../../fundamentals/sign-up-organization). |
+| You have a Microsoft Entra ID P1 or P2 subscription. | Microsoft Entra Connect Health is a feature of Microsoft Entra ID P1 or P2. For more information, see [Sign up for Microsoft Entra ID P1 or P2](../../../fundamentals/get-started-premium.md). To start a free 30-day trial, see [Start a trial](https://azure.microsoft.com/trial/get-started-active-directory/). |
+| You're either a [Global Administrator](../../role-based-access-control/permissions-reference.md#global-administrator) or a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) in Microsoft Entra ID. | By using Azure role-based access control (Azure RBAC), you can allow other users in your organization to access Microsoft Entra Connect Health. For more information, see [Azure RBAC for Microsoft Entra Connect Health](how-to-connect-health-operations.md#manage-access-with-azure-rbac). **Important**: Use a work or school account to install the agents. You can't use a Microsoft account to install the agents. For more information, see [Sign up for Azure as an organization](https://learn.microsoft.com/en-us/entra/fundamentals/sign-up-organization). |
 | The Microsoft Entra Connect Health agent is installed on each targeted server. | Health agents must be installed and configured on targeted servers so that they can receive data and provide monitoring and analytics capabilities. For example, to get data from your Active Directory Federation Services (AD FS) infrastructure, you must install the agent on the AD FS server and on the Web Application Proxy server. Similarly, to get data from your on-premises AD Domain Services infrastructure, you must install the agent on the domain controllers. |
 | The agent is installed on a supported Windows Server version. | The Microsoft Entra Connect Health agent is supported on Windows Server 2016, 2019, 2022, and 2025. |
 | The Azure service endpoints have outbound connectivity. | During installation and runtime, the agent requires connectivity to Microsoft Entra Connect Health service endpoints. If firewalls block outbound connectivity, add the outbound connectivity endpoints to an allowlist. |
 | Outbound connectivity is based on IP addresses. | For information about firewall filtering based on IP addresses, see [Azure IP ranges](https://www.microsoft.com/download/details.aspx?id=56519). |
-| TLS inspection for outbound traffic is filtered or disabled. | The agent registration step or data upload operations might fail if there's TLS inspection or termination for outbound traffic at the network layer. For more information, see [Set up TLS inspection](/en-us/previous-versions/tn-archive/ee796230%28v=technet.10%29). |
-| Firewall ports on the server are running the agent. | The agent requires the following firewall ports to be open so that it can communicate with the Microsoft Entra Connect Health service endpoints: - TCP port 443 - TCP port 5671 The latest version of the agent doesn't require port 5671. Upgrade to the latest version so that only port 443 is required. For more information, see [Hybrid identity required ports and protocols](reference-connect-ports). |
+| TLS inspection for outbound traffic is filtered or disabled. | The agent registration step or data upload operations might fail if there's TLS inspection or termination for outbound traffic at the network layer. For more information, see [Set up TLS inspection](https://learn.microsoft.com/en-us/previous-versions/tn-archive/ee796230%28v=technet.10%29). |
+| Firewall ports on the server are running the agent. | The agent requires the following firewall ports to be open so that it can communicate with the Microsoft Entra Connect Health service endpoints: - TCP port 443 - TCP port 5671 The latest version of the agent doesn't require port 5671. Upgrade to the latest version so that only port 443 is required. For more information, see [Hybrid identity required ports and protocols](reference-connect-ports.md). |
 | If Internet Explorer enhanced security is enabled, allow specified websites. | If Internet Explorer enhanced security is enabled, allow the following websites on the server where you install the agent:- `https://login.microsoftonline.com`- `https://secure.aadcdn.microsoftonline-p.com`- `https://login.windows.net`- `https://aadcdn.msftauth.net`- The federation server for your organization that's trusted by Microsoft Entra ID (for example, `https://sts.contoso.com`). For more information, see [How to configure Internet Explorer](https://support.microsoft.com/help/815141/internet-explorer-enhanced-security-configuration-changes-the-browsing). If you have a proxy in your network, see the note that appears at the end of this table. |
 | PowerShell version 5.0 or later is installed. | Windows Server 2016 includes PowerShell version 5.0. |
 
@@ -98,14 +98,14 @@ To download and install the Microsoft Entra Connect Health agent:
     - [Download the Microsoft Entra Connect Health agent for AD FS](https://www.microsoft.com/en-us/download/details.aspx?id=108777).
     - See the installation instructions.
 - Get started using Microsoft Entra Connect Health for sync:
-    - [Download and install the latest version of Microsoft Entra Connect](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted). The health agent for sync is installed as part of the Microsoft Entra Connect installation [version 2.5.79.0 or higher](reference-connect-version-history).
+    - [Download and install the latest version of Microsoft Entra Connect](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted). The health agent for sync is installed as part of the Microsoft Entra Connect installation [version 2.5.79.0 or higher](reference-connect-version-history.md).
 - Get started using Microsoft Entra Connect Health for AD Domain Services:
     - [Download the Microsoft Entra Connect Health agent for AD Domain Services](https://www.microsoft.com/en-us/download/details.aspx?id=108777).
     - See the installation instructions.
 
 ## Install the agent for AD FS
 
-For information on installing and monitoring AD FS with the Microsoft Entra Connect Health agent, see [Microsoft Entra Connect Health agents for AD FS](how-to-connect-health-adfs).
+For information on installing and monitoring AD FS with the Microsoft Entra Connect Health agent, see [Microsoft Entra Connect Health agents for AD FS](how-to-connect-health-adfs.md).
 
 ## Install the agent for sync
 
@@ -116,7 +116,7 @@ To verify that the agent has been installed, look for the following services on 
 - Microsoft Entra Connect Agent Updater
 - Microsoft Entra Connect Health Agent
 
-![Screenshot that shows the running Microsoft Entra Connect Health for sync services on the server.](media/how-to-connect-health-agent-install/install5.png)
+![Screenshot that shows the running Microsoft Entra Connect Health for sync services on the server.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-agent-install/install5.png)
 
 Note
 
@@ -147,15 +147,15 @@ When you're prompted for authentication, use the same Global Administrator or Hy
 
 To start the agent installation, double-click the *.exe* file that you downloaded. In the first window, select **Install**.
 
-![Screenshot that shows the Microsoft Entra Connect Health agent for AD DS installation window.](media/how-to-connect-health-agent-install/aadconnect-health-adds-agent-install1.png)
+![Screenshot that shows the Microsoft Entra Connect Health agent for AD DS installation window.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-agent-install/aadconnect-health-adds-agent-install1.png)
 
 When you're prompted, sign in by using a Microsoft Entra account that has permissions to register the agent. By default, the Global Administrator account has permissions.
 
-![Screenshot that shows the sign-in window for Microsoft Entra Connect Health AD DS.](media/how-to-connect-health-agent-install/install3.png)
+![Screenshot that shows the sign-in window for Microsoft Entra Connect Health AD DS.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-agent-install/install3.png)
 
 After you sign in, the installation process will complete and you can close the window.
 
-![Screenshot that shows the confirmation message for the Microsoft Entra Connect Health AD DS agent installation.](media/how-to-connect-health-agent-install/install2.png)
+![Screenshot that shows the confirmation message for the Microsoft Entra Connect Health AD DS agent installation.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-agent-install/install2.png)
 
 At this point, the agent services should start to automatically allow the agent to securely upload the required data to the cloud service.
 
@@ -164,12 +164,12 @@ To verify that the agent was installed, look for the following services on the s
 - Microsoft Entra Connect Agent Updater
 - Microsoft Entra Connect Health Agent
 
-![Screenshot that shows how to check the status of Microsoft Entra Connect Health AD DS services.](media/how-to-connect-health-agent-install/install5.png)
+![Screenshot that shows how to check the status of Microsoft Entra Connect Health AD DS services.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-agent-install/install5.png)
 
 ### Quickly install the agent on multiple servers
 
 1. Create a user account in Microsoft Entra ID. Secure the account by using a password.
-2. [Assign the Owner role](how-to-connect-health-operations#manage-access-with-azure-rbac) for this local Microsoft Entra account in Microsoft Entra Connect Health by using the portal. Assign the role to all service instances.
+2. [Assign the Owner role](how-to-connect-health-operations.md#manage-access-with-azure-rbac) for this local Microsoft Entra account in Microsoft Entra Connect Health by using the portal. Assign the role to all service instances.
 3. Download the *.exe* MSI file in the local domain controller for the installation.
 4. Run the following script. Replace the parameters with your new user account and its password.
 
@@ -211,7 +211,7 @@ These commands accept `Credential` as a parameter to complete the registration n
 
 - You can capture `Credential` in a PowerShell variable that's passed as a parameter.
 - You can provide any Microsoft Entra identity that has permissions to register the agents, and which does *not* have multifactor authentication enabled.
-- By default, Global Administrators and Hybrid Identity Administrators have permissions to register the agents. You can also allow less-privileged identities to do this step. For more information, see [Azure RBAC](how-to-connect-health-operations#manage-access-with-azure-rbac).
+- By default, Global Administrators and Hybrid Identity Administrators have permissions to register the agents. You can also allow less-privileged identities to do this step. For more information, see [Azure RBAC](how-to-connect-health-operations.md#manage-access-with-azure-rbac).
 
 ```powershell
     $cred = Get-Credential

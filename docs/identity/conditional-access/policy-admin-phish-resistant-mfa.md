@@ -40,7 +40,7 @@ Accounts with privileged administrative roles are frequent targets of attackers.
 
 Caution
 
-Before creating a policy requiring phishing-resistant multifactor authentication, make sure your administrators register the appropriate methods. Enabling this policy without completing this step risks locking you out of your tenant. Administrators can [configure Temporary Access Pass to register passwordless authentication methods](../authentication/howto-authentication-temporary-access-pass) or follow the steps in [register a passkey (FIDO2)](../authentication/how-to-register-passkey-with-security-key).
+Before creating a policy requiring phishing-resistant multifactor authentication, make sure your administrators register the appropriate methods. Enabling this policy without completing this step risks locking you out of your tenant. Administrators can [configure Temporary Access Pass to register passwordless authentication methods](../authentication/howto-authentication-temporary-access-pass.md) or follow the steps in [register a passkey (FIDO2)](../authentication/how-to-register-passkey-with-security-key.md).
 
 Microsoft recommends requiring phishing-resistant multifactor authentication for at least the following roles:
 
@@ -61,40 +61,40 @@ Microsoft recommends requiring phishing-resistant multifactor authentication for
 
 Organizations can include or exclude roles based on their requirements.
 
-Organizations can use this policy with features like Privileged Identity Management (PIM), which lets you [require MFA for role activation](/en-us/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings#on-activation-require-multifactor-authentication).
+Organizations can use this policy with features like Privileged Identity Management (PIM), which lets you [require MFA for role activation](../../id-governance/privileged-identity-management/pim-how-to-change-default-settings.md#on-activation-require-multifactor-authentication).
 
 ## Authentication strength
 
-This article helps your organization create an MFA policy for your environment using authentication strengths. Microsoft Entra ID offers three [built-in authentication strengths](/en-us/entra/identity/authentication/concept-authentication-strengths):
+This article helps your organization create an MFA policy for your environment using authentication strengths. Microsoft Entra ID offers three [built-in authentication strengths](../authentication/concept-authentication-strengths.md):
 
 - Multifactor authentication strength (less restrictive)
 - Passwordless MFA strength
 - **Phishing-resistant MFA strength** (most restrictive), recommended in this article
 
-Use one of the built-in strengths or create a [custom authentication strength](/en-us/entra/identity/authentication/concept-authentication-strength-advanced-options) based on the authentication methods you want to require.
+Use one of the built-in strengths or create a [custom authentication strength](../authentication/concept-authentication-strength-advanced-options.md) based on the authentication methods you want to require.
 
-For external user scenarios, the MFA authentication methods that a resource tenant accepts vary depending on whether the user completes MFA in their home tenant or in the resource tenant. For more information, see [Authentication strength for external users](/en-us/entra/identity/authentication/concept-authentication-strength-external-users).
+For external user scenarios, the MFA authentication methods that a resource tenant accepts vary depending on whether the user completes MFA in their home tenant or in the resource tenant. For more information, see [Authentication strength for external users](../authentication/concept-authentication-strength-external-users.md).
 
 ## User exclusions
 
 Conditional Access policies are powerful tools. We recommend excluding the following accounts from your policies:
 
 - **Emergency access** or **break-glass**accounts to prevent lockout due to policy misconfiguration. In the unlikely scenario where all administrators are locked out, your emergency access administrative account can be used to sign in and recover access.
-    - More information can be found in the article, [Manage emergency access accounts in Microsoft Entra ID](../role-based-access-control/security-emergency-access).
+    - More information can be found in the article, [Manage emergency access accounts in Microsoft Entra ID](../role-based-access-control/security-emergency-access.md).
 - **Service accounts** and **Service principals**, such as the Microsoft Entra Connect Sync Account. Service accounts are noninteractive accounts that aren't tied to any specific user. They're typically used by backend services to allow programmatic access to applications, but they're also used to sign in to systems for administrative purposes. Calls made by service principals aren't blocked by Conditional Access policies scoped to users. Use Conditional Access for workload identities to define policies that target service principals.
-    - If your organization uses these accounts in scripts or code, replace them with [managed identities](../managed-identities-azure-resources/overview).
+    - If your organization uses these accounts in scripts or code, replace them with [managed identities](../managed-identities-azure-resources/overview.md).
 
 ## Template deployment
 
-Organizations can deploy this policy by following the steps outlined below or by using the [Conditional Access templates](concept-conditional-access-policy-common).
+Organizations can deploy this policy by following the steps outlined below or by using the [Conditional Access templates](concept-conditional-access-policy-common.md).
 
 ## Create a Conditional Access policy
 
 Warning
 
-If you use [external authentication methods](/en-us/entra/identity/authentication/how-to-authentication-external-method-manage), these methods are currently incompatible with authentication strengths. Use the **[Require multifactor authentication](concept-conditional-access-grant#require-multifactor-authentication)** grant control instead.
+If you use [external authentication methods](../authentication/how-to-authentication-external-method-manage.md), these methods are currently incompatible with authentication strengths. Use the **[Require multifactor authentication](concept-conditional-access-grant.md#require-multifactor-authentication)** grant control instead.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Name your policy. Create a meaningful naming standard for your organization's policies.
@@ -103,7 +103,7 @@ If you use [external authentication methods](/en-us/entra/identity/authenticatio
 
         Warning
 
-        Conditional Access policies support built-in roles. Conditional Access policies aren't enforced for other role types including [administrative unit-scoped](../role-based-access-control/manage-roles-portal) or [custom roles](../role-based-access-control/custom-create).
+        Conditional Access policies support built-in roles. Conditional Access policies aren't enforced for other role types including [administrative unit-scoped](../role-based-access-control/manage-roles-portal.md) or [custom roles](../role-based-access-control/custom-create.md).
     2. Under **Exclude**, select **Users and groups**, and choose your organization's emergency access or break-glass accounts.
 6. Under **Target resources** &gt; **Resources (formerly cloud apps)** &gt; **Include**, select **All resources (formerly 'All cloud apps')**.
 7. Under **Access controls** &gt; **Grant**, select **Grant access**.
@@ -112,4 +112,4 @@ If you use [external authentication methods](/en-us/entra/identity/authenticatio
 8. Confirm your settings, and set **Enable policy** to **Report-only**.
 9. Select **Create** to enable your policy.
 
-After confirming your settings using [policy impact or report-only mode](concept-conditional-access-report-only#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
+After confirming your settings using [policy impact or report-only mode](concept-conditional-access-report-only.md#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.

@@ -35,15 +35,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Native authentication sign-up API reference - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 **Authentication approach:** Embedded native authentication.
 
 This reference describes sign-up through server-driven attribute collection. Email-with-password and email one-time passcode sign-up use the same operations and message shapes. For these email methods, the user flow associated with the application selects the sign-up method; the client doesn't select it in the start request.
 
-The examples show email-based sign-up. For existing V1 integrations, use the [V1 API reference](reference-native-authentication-api-v1).
+The examples show email-based sign-up. For existing V1 integrations, use the [V1 API reference](reference-native-authentication-api-v1.md).
 
-The examples use a [tenant-verified custom-domain authority](reference-native-authentication#operations-and-authority). `custom_domain` is the authentication domain and `tenant` is the tenant GUID.
+The examples use a [tenant-verified custom-domain authority](reference-native-authentication.md#operations-and-authority). `custom_domain` is the authentication domain and `tenant` is the tenant GUID.
 
 ## Start sign-up
 
@@ -52,7 +52,7 @@ The diagram shows a response-driven sign-up sequence. The user flow determines t
 [!\[Sequence diagram of native sign-up with response-defined attribute collection, verification, and authorization-code exchange.\](media/native-authentication-v2/native-sign-up-sequence.svg)
  At `state: continue`, the application resumes authorization and exchanges the resulting authorization code for tokens.](media/native-authentication-v2/native-sign-up-sequence.svg#lightbox)
 
-[Start authorization](reference-native-authentication#start-authorization), then follow its `sign_up` link with the returned token:
+[Start authorization](reference-native-authentication.md#start-authorization), then follow its `sign_up` link with the returned token:
 
 ```http
 POST https://{custom_domain}/{tenant}/api/v2.0/signup/start
@@ -139,7 +139,7 @@ Submit fields according to the user flow's returned descriptors. Email one-time 
 
 The service can request email first, collect several attributes together, or return to attribute collection after verification. Submit attributes requested by the latest response rather than predicting the sequence from the values submitted.
 
-Your app can organize collection according to its flow logic and the available descriptors. See [Collection order and email verification](concept-native-authentication-user-attributes#collection-order-and-email-verification). Each response determines the available next operations.
+Your app can organize collection according to its flow logic and the available descriptors. See [Collection order and email verification](concept-native-authentication-user-attributes.md#collection-order-and-email-verification). Each response determines the available next operations.
 
 ## Interpret attribute and page descriptors
 
@@ -158,7 +158,7 @@ Each response describes the current form. The following fields define an attribu
 | **`options`** | Optional choices with `label` and `value` properties. |
 | **`confirmationInput`** | Optional confirmation behavior, such as `retype`, `reveal`, or `none`. |
 
-Don't require a `pages` member. The current `attributes` array defines the fields and requirements; page-grouping metadata, if returned, is additional presentation information. Input control types don't change the string-valued submission object. See [User attribute concepts](concept-native-authentication-user-attributes).
+Don't require a `pages` member. The current `attributes` array defines the fields and requirements; page-grouping metadata, if returned, is additional presentation information. Input control types don't change the string-valued submission object. See [User attribute concepts](concept-native-authentication-user-attributes.md).
 
 ## Verify email
 
@@ -232,13 +232,13 @@ Submit the requested values and continue handling the next response.
 
 After account creation and any required verification, complete any multifactor authentication (MFA) and Conditional Access requirements before resuming authorization.
 
-If the response advertises another method challenge, use the [shared challenge and verification operations](reference-native-authentication#challenge-or-resend). Method registration is distinct from verifying a sign-up email. See [Method discovery and registration](concept-native-authentication-flow#method-discovery-isnt-method-registration) for the enrollment contract.
+If the response advertises another method challenge, use the [shared challenge and verification operations](reference-native-authentication.md#challenge-or-resend). Method registration is distinct from verifying a sign-up email. See [Method discovery and registration](concept-native-authentication-flow.md#method-discovery-isnt-method-registration) for the enrollment contract.
 
-When the service returns `state: continue`, follow `_links.continue`, [resume authorization](reference-native-authentication#resume-authorization), and exchange the code. This acquires tokens without starting an unrelated sign-in transaction.
+When the service returns `state: continue`, follow `_links.continue`, [resume authorization](reference-native-authentication.md#resume-authorization), and exchange the code. This acquires tokens without starting an unrelated sign-in transaction.
 
 ## Errors and lifecycle
 
-Use the [shared error envelope](reference-native-authentication#errors). Structured validation entries can contain `code`, `message`, `attributeIds`, `suggestions`, and optional `recovery`.
+Use the [shared error envelope](reference-native-authentication.md#errors). Structured validation entries can contain `code`, `message`, `attributeIds`, `suggestions`, and optional `recovery`.
 
 | Condition | Status or behavior | Handling |
 | --- | --- | --- |

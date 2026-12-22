@@ -36,9 +36,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Add sponsors to a guest user in the Microsoft Entra admin center - External ID - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
-The sponsor feature helps you manage B2B users in your directory. It allows tracking of who is responsible for each guest user. While [entitlement management](/en-us/entra/id-governance/entitlement-management-overview) can track guests in certain domains, it doesn't include guests outside these areas. By using the sponsor feature, you can assign a person or group to each guest user. This helps track who invited them and supports accountability.
+The sponsor feature helps you manage B2B users in your directory. It allows tracking of who is responsible for each guest user. While [entitlement management](../id-governance/entitlement-management-overview.md) can track guests in certain domains, it doesn't include guests outside these areas. By using the sponsor feature, you can assign a person or group to each guest user. This helps track who invited them and supports accountability.
 
 This article provides an overview of the sponsor feature and explains how to use it in B2B scenarios.
 
@@ -46,7 +46,7 @@ This article provides an overview of the sponsor feature and explains how to use
 
 The **Sponsors** field on the user object refers to the person or group who manages and monitors the lifecycle of the user, ensuring they have access to the right resources. Being a sponsor doesn't grant administrative powers for the sponsor user or the group, but it can be used for approval processes in entitlement management. You can also use it for custom solutions, but it doesn't offer any other built-in directory powers.
 
-![Screenshot of a guest user profile showing one sponsor listed in the Sponsors field.](media/b2b-sponsors/single-sponsor.png)
+![Screenshot of a guest user profile showing one sponsor listed in the Sponsors field.](https://learn.microsoft.com/en-us/entra/external-id/media/b2b-sponsors/single-sponsor.png)
 
 ## Who can be a sponsor?
 
@@ -61,18 +61,18 @@ The Microsoft Entra B2B collaboration sponsor feature serves as a foundation for
 
 ## Add sponsors when inviting a new guest user
 
-You can add up to five sponsors when inviting a new guest user. If you don’t specify a sponsor, the inviter will be added as a sponsor. To invite a guest user, you need to have at least the [Guest Inviter](/en-us/entra/identity/role-based-access-control/permissions-reference#guest-inviter) or [User Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#user-administrator) role.
+You can add up to five sponsors when inviting a new guest user. If you don’t specify a sponsor, the inviter will be added as a sponsor. To invite a guest user, you need to have at least the [Guest Inviter](../identity/role-based-access-control/permissions-reference.md#guest-inviter) or [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator) role.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Invite external user** from the menu.
 4. Enter the details on the **Basics** tab, and then select **Next: Properties**.
 5. You can add sponsors under **Job information** on the **Properties** tab.
 
-    ![Screenshot of the invite external user flow showing where to add sponsors under Job information on the Properties tab.](media/b2b-sponsors/add-sponsors.png)
+    ![Screenshot of the invite external user flow showing where to add sponsors under Job information on the Properties tab.](https://learn.microsoft.com/en-us/entra/external-id/media/b2b-sponsors/add-sponsors.png)
 6. Select the **Review and invite** button to finalize the process.
 
-You can also add sponsors with the Microsoft Graph API, using invitation manager for any new guest users, by including them in the payload. If there are no sponsors in the payload, the inviter will be marked as the sponsor. To learn more, see [Assign sponsors](/en-us/graph/api/user-post-sponsors).
+You can also add sponsors with the Microsoft Graph API, using invitation manager for any new guest users, by including them in the payload. If there are no sponsors in the payload, the inviter will be marked as the sponsor. To learn more, see [Assign sponsors](https://learn.microsoft.com/en-us/graph/api/user-post-sponsors).
 
 Note
 
@@ -82,21 +82,21 @@ Currently, if an external user is invited through SharePoint (for example, when 
 
 When you invite a guest user, you become their sponsor by default. If you need to manually change the guest user's sponsor, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. In the list, select the user's name to open their user profile.
 4. Under **Properties** &gt; **Job information** check the **Sponsors** field. If the guest user already has a sponsor, you can select **View** to see the sponsor's name.
 
-    ![Screenshot of the sponsors field under the job information.](media/b2b-sponsors/sponsors-under-properties.png)
+    ![Screenshot of the sponsors field under the job information.](https://learn.microsoft.com/en-us/entra/external-id/media/b2b-sponsors/sponsors-under-properties.png)
 5. Close the window with the sponsor name list, if you want to edit the **Sponsors** field.
 6. There are two ways to edit the **Sponsors** field. Either select the pencil icon next to the **Job Information**, or select **Edit properties** from the top of the page and go to the **Job Information** tab.
 7. If the user has only one sponsor, you can see the sponsor's name. If the user has multiple sponsors, you can't see the individual names:
 
-    ![Screenshot of multiple sponsors option.](media/b2b-sponsors/multiple-sponsors.png)
+    ![Screenshot of multiple sponsors option.](https://learn.microsoft.com/en-us/entra/external-id/media/b2b-sponsors/multiple-sponsors.png)
 8. To add or remove sponsors, select **Edit**, select or remove the users or groups, and select **Save** on the **Job Information** tab.
 9. If the guest user doesn't have a sponsor, select **Add sponsors**.
 
-    ![Screenshot of adding a sponsor to an existing user.](media/b2b-sponsors/add-sponsors-existing-user.png)
+    ![Screenshot of adding a sponsor to an existing user.](https://learn.microsoft.com/en-us/entra/external-id/media/b2b-sponsors/add-sponsors-existing-user.png)
 10. Once you select sponsor users or groups, save the changes on the **Job Information** tab.
 
 ## Edit the Sponsors field with PowerShell

@@ -43,9 +43,9 @@ The following scenarios for users in a hybrid environment are supported:
 
 To get started with FIDO2 security keys and hybrid access to on-premises resources, see the following articles:
 
-- [Passwordless FIDO2 security keys](howto-authentication-passwordless-security-key)
-- [Passwordless Windows 10](howto-authentication-passwordless-security-key-windows)
-- [Passwordless on-premises](howto-authentication-passwordless-security-key-on-premises)
+- [Passwordless FIDO2 security keys](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-security-key)
+- [Passwordless Windows 10](howto-authentication-passwordless-security-key-windows.md)
+- [Passwordless on-premises](howto-authentication-passwordless-security-key-on-premises.md)
 
 ## Security keys
 
@@ -58,11 +58,11 @@ To get started with FIDO2 security keys and hybrid access to on-premises resourc
 
 ### My organization requires multifactor authentication to access resources. What can I do to support this requirement?
 
-FIDO2 Security keys come in a variety of form factors. Contact the device manufacturer of interest to discuss how their devices can be enabled with a PIN or biometric as a second factor. For a list of supported providers, see [FIDO2 security keys providers](concept-authentication-passkeys-fido2).
+FIDO2 Security keys come in a variety of form factors. Contact the device manufacturer of interest to discuss how their devices can be enabled with a PIN or biometric as a second factor. For a list of supported providers, see [FIDO2 security keys providers](concept-authentication-passkeys-fido2.md).
 
 ### Where can I find compliant FIDO2 security keys?
 
-For a list of supported providers, see [FIDO2 security keys providers](concept-authentication-passkeys-fido2).
+For a list of supported providers, see [FIDO2 security keys providers](concept-authentication-passkeys-fido2.md).
 
 ### What if I lose my security key?
 
@@ -74,7 +74,7 @@ FIDO2 security keys have secure enclaves that protect the private keys stored on
 
 ### How does the registering of FIDO2 security keys work?
 
-For more information how to register and use FIDO2 security keys, see [Enable passwordless security key sign-in](howto-authentication-passwordless-security-key).
+For more information how to register and use FIDO2 security keys, see [Enable passwordless security key sign-in](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-security-key).
 
 ### Is there a way for admins to provision the keys for the users directly?
 
@@ -116,7 +116,7 @@ The following endpoints are needed for registration and authentication:
 - `policykeyservice.dc.ad.msft.net`
 - `secure.aadcdn.microsoftonline-p.com`
 
-For a full list of endpoints needed to use Microsoft online products, see [Office 365 URLs and IP address ranges](/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges).
+For a full list of endpoints needed to use Microsoft online products, see [Office 365 URLs and IP address ranges](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges).
 
 ### How do I identify the domain join type (Microsoft Entra joined or Microsoft Entra hybrid joined) for my Windows 10 device?
 
@@ -220,7 +220,7 @@ If you have multiple AD DS forests, you have one `KerberosDomain` object for eac
 
 To view all objects, use the Microsoft Entra Kerberos server PowerShell cmdlets included with the latest version of Microsoft Entra Connect.
 
-For more information, including instructions on how to view the objects, see [create a Kerberos Server object](howto-authentication-passwordless-security-key-on-premises#create-a-kerberos-server-object).
+For more information, including instructions on how to view the objects, see [create a Kerberos Server object](howto-authentication-passwordless-security-key-on-premises.md#create-a-kerberos-server-object).
 
 ### Why can't we have the public key registered to on-premises AD DS so there's no dependency on the internet?
 
@@ -232,7 +232,7 @@ Like any other DC, the Microsoft Entra Kerberos server encryption *krbtgt* keys 
 
 Note
 
-Although there are other tools to rotate the *krbtgt* keys, you must [use the PowerShell cmdlets to rotate the *krbtgt* keys](howto-authentication-passwordless-security-key-on-premises#rotate-the-azure-ad-kerberos-server-key) of your Microsoft Entra Kerberos server. This method makes sure that the keys are updated in both the on-premises AD DS environment and in Microsoft Entra ID.
+Although there are other tools to rotate the *krbtgt* keys, you must [use the PowerShell cmdlets to rotate the *krbtgt* keys](howto-authentication-passwordless-security-key-on-premises.md#rotate-the-azure-ad-kerberos-server-key) of your Microsoft Entra Kerberos server. This method makes sure that the keys are updated in both the on-premises AD DS environment and in Microsoft Entra ID.
 
 ### Why do we need Microsoft Entra Connect? Does it write any info back to AD DS from Microsoft Entra ID?
 

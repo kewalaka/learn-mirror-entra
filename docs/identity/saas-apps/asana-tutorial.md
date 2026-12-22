@@ -53,18 +53,18 @@ To get started, you need the following items:
 In this article, you configure and test Microsoft Entra single sign-on in a test environment.
 
 - Asana supports **SP** initiated SSO.
-- Asana supports [**automated** user provisioning](asana-provisioning-tutorial).
+- Asana supports [**automated** user provisioning](asana-provisioning-tutorial.md).
 
 ## Add Asana from the gallery
 
 To configure the integration of Asana into Microsoft Entra ID, you need to add Asana from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Asana** in the search box.
 4. Select **Asana** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Asana
 
@@ -83,12 +83,12 @@ To configure and test Microsoft Entra SSO with Asana, perform the following step
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Asana** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows how to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows how to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type the URL: `https://app.asana.com/`
@@ -106,16 +106,16 @@ Follow these steps to enable Microsoft Entra SSO.
     If you own many email domains, feel free to use any one of them.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/certificatebase64.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Asana** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Screenshot shows to copy configuration appropriate URL.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration appropriate URL.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -129,7 +129,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to Asana.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Asana**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment**dialog.
@@ -141,13 +141,13 @@ In this section, you enable B.Simon to use single sign-on by granting access to 
 
 1. In a different browser window, sign on to your Asana application. To configure SSO in Asana, access the admin console by selecting the avatar on the top right corner of the screen. Then, select **Admin Console**.
 
-    ![Screenshot showing Asana admin console settings.](media/asana-tutorial/settings.png)
+    ![Screenshot showing Asana admin console settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/asana-tutorial/settings.png)
 2. Navigate to the **Security** tab. Then select **SAML Authentication**.
 
-    ![Screenshot showing Configure Single Sign-On Organization settings.](media/asana-tutorial/save.png)
+    ![Screenshot showing Configure Single Sign-On Organization settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/asana-tutorial/save.png)
 3. Perform the following steps in the below page:
 
-    ![Screenshot showing Configure Single Sign-On SAML Authentication settings.](media/asana-tutorial/authentication.png)
+    ![Screenshot showing Configure Single Sign-On SAML Authentication settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/asana-tutorial/authentication.png)
 
     a. Select Required for all members, except guest accounts.
 
@@ -159,7 +159,7 @@ Go to Asana [guide](https://asana.com/guide/help/premium/authentication#gl-saml)
 
 ### Create Asana test user
 
-The objective of this section is to create a user called Britta Simon in Asana. Asana supports automatic user provisioning, which is by default enabled. You can find more details [here](asana-provisioning-tutorial) on how to configure automatic user provisioning.
+The objective of this section is to create a user called Britta Simon in Asana. Asana supports automatic user provisioning, which is by default enabled. You can find more details [here](asana-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 **If you need to create user manually, please perform following steps:**
 
@@ -167,7 +167,7 @@ In this section, you create a user called Britta Simon in Asana.
 
 1. On **Asana**, go to the **Teams** section on the left panel. Select the plus sign button.
 
-    ![Screenshot showing Creating a Microsoft Entra test user.](media/asana-tutorial/teams.png)
+    ![Screenshot showing Creating a Microsoft Entra test user.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/asana-tutorial/teams.png)
 2. Type the email of the user like **britta.simon@contoso.com** in the text box and then select **Invite**.
 3. Select **Send Invite**. The new user receives an email into their email account. user needs to create and validate the account.
 

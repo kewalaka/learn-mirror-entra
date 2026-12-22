@@ -48,9 +48,9 @@ Users are directed to one of the following identity providers for authentication
 
 Organizations might configure domains in their Microsoft Entra tenant to federate with another IdP, such as AD FS, for user authentication. When users sign in to an application, they initially see a Microsoft Entra sign-in page. If they belong to a federated domain, they're redirected to the IdP's sign-in page for that domain. Administrators might want to bypass the initial Microsoft Entra ID page for specific applications. This process is called *sign-in auto-acceleration*.
 
-Microsoft advises against configuring auto-acceleration because it can hinder stronger authentication methods like FIDO and collaboration. For more information, see [Enable passwordless security key sign-in](../authentication/howto-authentication-passwordless-security-key). To learn how to prevent sign-in auto-acceleration, see [Disable auto-acceleration sign-in](prevent-domain-hints-with-home-realm-discovery).
+Microsoft advises against configuring auto-acceleration because it can hinder stronger authentication methods like FIDO and collaboration. For more information, see [Enable passwordless security key sign-in](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-security-key). To learn how to prevent sign-in auto-acceleration, see [Disable auto-acceleration sign-in](prevent-domain-hints-with-home-realm-discovery.md).
 
-Auto-acceleration can streamline sign-in for tenants federated with another IdP. You can configure it for individual applications. To learn how to force auto-acceleration by using HRD, See [Configure auto-acceleration](configure-authentication-for-federated-users-portal).
+Auto-acceleration can streamline sign-in for tenants federated with another IdP. You can configure it for individual applications. To learn how to force auto-acceleration by using HRD, See [Configure auto-acceleration](configure-authentication-for-federated-users-portal.md).
 
 Note
 
@@ -59,8 +59,8 @@ Configuring an application for auto-acceleration prevents users from using manag
 You can control auto-acceleration to a federated IdP in three ways:
 
 - Use a domain hint on authentication requests for an application.
-- Configure an HRD policy to [force auto-acceleration](configure-authentication-for-federated-users-portal).
-- Configure an HRD policy to [ignore domain hints](prevent-domain-hints-with-home-realm-discovery) for specific applications or domains.
+- Configure an HRD policy to [force auto-acceleration](configure-authentication-for-federated-users-portal.md).
+- Configure an HRD policy to [ignore domain hints](prevent-domain-hints-with-home-realm-discovery.md) for specific applications or domains.
 
 ## Domain confirmation dialog
 
@@ -76,7 +76,7 @@ If you recognize the domain, select **Confirm** to proceed. If you don't recogni
 
 The following screenshot shows an example of what the domain confirmation dialog might look like.
 
-![Screenshot of the domain confirmation dialog that shows a sign-in identifier and a tenant domain.](media/home-realm-discovery-policy/domain-confirmation-dialog-new.png)
+![Screenshot of the domain confirmation dialog that shows a sign-in identifier and a tenant domain.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/home-realm-discovery-policy/domain-confirmation-dialog-new.png)
 
 The identifier at the top of the dialog, `kelly@contoso.com`, represents the identifier for signing in. The dialog's heading and text show the domain of the account's home tenant.
 
@@ -109,15 +109,15 @@ A domain hint in an authentication request overrides auto-acceleration set for t
 
 ### HRD policy for auto-acceleration
 
-Some applications don't allow configuration of authentication requests. In such cases, it's not possible to use domain hints to control auto-acceleration. Use a [Home Realm Discovery](configure-authentication-for-federated-users-portal) policy to configure auto-acceleration.
+Some applications don't allow configuration of authentication requests. In such cases, it's not possible to use domain hints to control auto-acceleration. Use a [Home Realm Discovery](configure-authentication-for-federated-users-portal.md) policy to configure auto-acceleration.
 
 ### HRD policy to prevent auto-acceleration
 
-Some Microsoft and software as a service (SaaS) applications automatically include domain hints, which can disrupt managed credential rollouts like FIDO. Use a [Home Realm Discovery policy to ignore domain hints](prevent-domain-hints-with-home-realm-discovery) from certain apps or domains during managed credential rollouts.
+Some Microsoft and software as a service (SaaS) applications automatically include domain hints, which can disrupt managed credential rollouts like FIDO. Use a [Home Realm Discovery policy to ignore domain hints](prevent-domain-hints-with-home-realm-discovery.md) from certain apps or domains during managed credential rollouts.
 
 ## Direct ROPC authentication of federated users for legacy applications
 
-The best practice is for applications to use Microsoft Entra libraries and interactive sign-in for user authentication. Legacy applications that use Resource Owner Password Credentials (ROPC) grants might submit credentials directly to Microsoft Entra ID without understanding federation. They don't perform HRD or interact with the correct federated endpoint. You can use a [Home Realm Discovery policy to enable specific legacy applications](configure-authentication-for-federated-users-portal) to authenticate directly with Microsoft Entra ID. This option works if password hash synchronization is enabled.
+The best practice is for applications to use Microsoft Entra libraries and interactive sign-in for user authentication. Legacy applications that use Resource Owner Password Credentials (ROPC) grants might submit credentials directly to Microsoft Entra ID without understanding federation. They don't perform HRD or interact with the correct federated endpoint. You can use a [Home Realm Discovery policy to enable specific legacy applications](configure-authentication-for-federated-users-portal.md) to authenticate directly with Microsoft Entra ID. This option works if password hash synchronization is enabled.
 
 Important
 
@@ -131,7 +131,7 @@ To set an HRD policy on an application for federated sign-in auto-acceleration o
 2. Locate the service principal to attach the policy.
 3. Attach the policy to the service principal.
 
-Policies take effect for a specific application when they're attached to a service principal. Only one HRD policy can be active on a service principal at a time. Use [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview) cmdlets to create and manage the HRD policy.
+Policies take effect for a specific application when they're attached to a service principal. Only one HRD policy can be active on a service principal at a time. Use [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview) cmdlets to create and manage the HRD policy.
 
 Here's an example HRD policy definition:
 
@@ -151,8 +151,8 @@ Here's an example HRD policy definition:
 
 Additional tenant-level HRD options are:
 
-- `AlternateIdLogin`: Optional. Enables [AlternateLoginID](../authentication/howto-authentication-use-email-signin) for email sign-in instead of UPN at the Microsoft Entra sign-in page. Relies on users not being auto-accelerated to a federated IDP.
-- `DomainHintPolicy`: Optional complex object that [prevents domain hints from auto-accelerating users](prevent-domain-hints-with-home-realm-discovery) to federated domains. Ensures that applications that send domain hints don't prevent cloud-managed credential sign-ins.
+- `AlternateIdLogin`: Optional. Enables [AlternateLoginID](../authentication/howto-authentication-use-email-signin.md) for email sign-in instead of UPN at the Microsoft Entra sign-in page. Relies on users not being auto-accelerated to a federated IDP.
+- `DomainHintPolicy`: Optional complex object that [prevents domain hints from auto-accelerating users](prevent-domain-hints-with-home-realm-discovery.md) to federated domains. Ensures that applications that send domain hints don't prevent cloud-managed credential sign-ins.
 
 ### Priority and evaluation of HRD policies
 

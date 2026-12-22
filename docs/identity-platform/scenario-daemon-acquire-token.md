@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Acquire tokens to call a web API using a daemon application - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 ## Acquire a token for a confidential client application
 
@@ -111,7 +111,7 @@ When MSAL requests an access token for a resource that accepts a version 1.0 acc
 To acquire a token for the app, use `AcquireTokenForClient` or its equivalent, depending on the platform.
 
 # [.NET](#tab/idweb)
-With Microsoft.Identity.Web, you don't need to acquire a token directly. You can use higher level APIs, as you see in [Calling a web API from a daemon application](scenario-daemon-call-api). If however you're using an SDK that requires a token, you can obtain an app token through the `ITokenAcquirer` abstraction as shown in the following example:
+With Microsoft.Identity.Web, you don't need to acquire a token directly. You can use higher level APIs, as you see in [Calling a web API from a daemon application](scenario-daemon-call-api.md). If however you're using an SDK that requires a token, you can obtain an app token through the `ITokenAcquirer` abstraction as shown in the following example:
 
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
@@ -275,7 +275,7 @@ scope=https%3A%2F%2Fgraph.microsoft.com%2F.default
 &grant_type=client_credentials
 ```
 
-For more information, see the protocol documentation: [Microsoft identity platform and the OAuth 2.0 client credentials flow](v2-oauth2-client-creds-grant-flow).
+For more information, see the protocol documentation: [Microsoft identity platform and the OAuth 2.0 client credentials flow](v2-oauth2-client-creds-grant-flow.md).
 
 ## Troubleshooting
 
@@ -326,4 +326,4 @@ The error `AADSTS50011: No reply address is registered for the application` may 
 
 ### Are you calling your own API?
 
-If your daemon app calls your own web API and you weren't able to add an app permission to the daemon's app registration, you need to [Add app roles to the web API's app registration](howto-add-app-roles-in-apps).
+If your daemon app calls your own web API and you weren't able to add an app permission to the daemon's app registration, you need to [Add app roles to the web API's app registration](howto-add-app-roles-in-apps.md).

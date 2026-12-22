@@ -69,7 +69,7 @@ From this traffic, Global Secure Access builds the agent inventory. The inventor
 - **Cloud agents (Copilot Studio agents)**: Agents that run in Microsoft Copilot Studio rather than on a user's device. When the Copilot Studio integration with Global Secure Access is enabled, their network activity flows through Global Secure Access. Each Copilot Studio agent has its own agent ID.
 - **Agentic traffic (unclassified agents)**: Agentic activity that Global Secure Access can't map to a known agent type. Detection is based on network behavior rather than a fixed catalog, so Global Secure Access can identify agents outside the Microsoft Agent 365 catalog, including custom-built agents.
 
-AI agent discovery in Global Secure Access is aligned with [local AI agent discovery in Microsoft Defender](/en-us/defender-endpoint/discover-local-ai-agents). Agents that Global Secure Access discovers on the network complement the agents that Defender detects on your endpoints. Microsoft Agent 365 provides a unified view of the agents that both products discover.
+AI agent discovery in Global Secure Access is aligned with [local AI agent discovery in Microsoft Defender](https://learn.microsoft.com/en-us/defender-endpoint/discover-local-ai-agents). Agents that Global Secure Access discovers on the network complement the agents that Defender detects on your endpoints. Microsoft Agent 365 provides a unified view of the agents that both products discover.
 
 ## Unclassified agent discovery
 
@@ -83,15 +83,15 @@ Unclassified agent discovery gives you visibility into custom and third-party ag
 
 To discover AI agents, you need:
 
-- A Microsoft Entra tenant with a Global Secure Access license. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access).
-- At least the [Global Secure Access Log Reader](reference-role-based-permissions#global-secure-access-log-reader) role to view discovered agents.
-- For local agents: The [Global Secure Access client](how-to-install-windows-client) installed on the endpoint. The [Internet Access traffic forwarding profile](how-to-manage-internet-access-profile) and [Transport Layer Security (TLS) inspection](how-to-transport-layer-security) must be enabled.
-- For local agent type discovery: Windows devices that run [Global Secure Access client](how-to-install-windows-client) version 2.34.222.0 or later, and Microsoft Defender Antivirus platform version 4.18.26090.9 (2609) or later. The devices must meet the [prerequisites for local AI agent discovery in Microsoft Defender for Endpoint](/en-us/defender-endpoint/discover-local-ai-agents#prerequisites). Local agent type discovery isn't available on other operating systems.
-- For Copilot Studio agents: The [Global Secure Access integration with Copilot Studio](how-to-secure-web-ai-gateway-agents#enable-network-controls-for-copilot-studio-agents) enabled.
+- A Microsoft Entra tenant with a Global Secure Access license. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md).
+- At least the [Global Secure Access Log Reader](reference-role-based-permissions.md#global-secure-access-log-reader) role to view discovered agents.
+- For local agents: The [Global Secure Access client](how-to-install-windows-client.md) installed on the endpoint. The [Internet Access traffic forwarding profile](how-to-manage-internet-access-profile.md) and [Transport Layer Security (TLS) inspection](how-to-transport-layer-security.md) must be enabled.
+- For local agent type discovery: Windows devices that run [Global Secure Access client](how-to-install-windows-client.md) version 2.34.222.0 or later, and Microsoft Defender Antivirus platform version 4.18.26090.9 (2609) or later. The devices must meet the [prerequisites for local AI agent discovery in Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/discover-local-ai-agents#prerequisites). Local agent type discovery isn't available on other operating systems.
+- For Copilot Studio agents: The [Global Secure Access integration with Copilot Studio](how-to-secure-web-ai-gateway-agents.md#enable-network-controls-for-copilot-studio-agents) enabled.
 
 ## View discovered agents
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Secure Access Log Reader](reference-role-based-permissions#global-secure-access-log-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Secure Access Log Reader](reference-role-based-permissions.md#global-secure-access-log-reader).
 2. Browse to **Global Secure Access** &gt; **Agents** &gt; **Discovered agents**.
 
     You can also open this page from the **AI Agent Discovery** widget on the **Global Secure Access** &gt; **Overview** dashboard.
@@ -150,7 +150,7 @@ In the inventory row for an agent type, select the value in the **Agents**, **Us
 | **Devices** | Each device that the agent ran on. | Device ID, Operating system, Traffic type, Last access |
 | **Destinations** | Each endpoint that the agent connected to. | FQDN, IP, Traffic type, Transactions, Last access |
 
-![Screenshot of the details pane for the OpenClaw agent type with the Users tab selected, showing one user with traffic type, transactions, and last access time.](media/concept-ai-agent-discovery/agent-details-users.png)
+![Screenshot of the details pane for the OpenClaw agent type with the Users tab selected, showing one user with traffic type, transactions, and last access time.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/concept-ai-agent-discovery/agent-details-users.png)
 
 ### View agent traffic logs
 

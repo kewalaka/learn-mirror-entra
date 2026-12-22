@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra Conditional Access Optimization Agent
 
-The Microsoft Entra Conditional Access Optimization Agent helps you ensure that all users, applications, and agent identities are protected by Conditional Access policies. The agent can recommend new policies and update existing policies, based on best practices aligned with [Zero Trust](/en-us/security/zero-trust/deploy/identity) and Microsoft's learnings. The agent also creates policy review reports (preview), which provide insights into spikes or dips that might indicate a policy misconfiguration.
+The Microsoft Entra Conditional Access Optimization Agent helps you ensure that all users, applications, and agent identities are protected by Conditional Access policies. The agent can recommend new policies and update existing policies, based on best practices aligned with [Zero Trust](https://learn.microsoft.com/en-us/security/zero-trust/deploy/identity) and Microsoft's learnings. The agent also creates policy review reports (preview), which provide insights into spikes or dips that might indicate a policy misconfiguration.
 
 The Conditional Access Optimization Agent evaluates policies such as:
 
@@ -53,16 +53,16 @@ The ServiceNow integration and activity-based runs in the Conditional Access Opt
 
 ## Prerequisites
 
-- You must have at least the [Microsoft Entra ID P1](../identity/conditional-access/overview#license-requirements) license.
-- You must have available [security compute units (SCUs)](/en-us/copilot/security/manage-usage). On average, each agent run consumes less than one SCU.
+- You must have at least the [Microsoft Entra ID P1](../identity/conditional-access/overview.md#license-requirements) license.
+- You must have available [security compute units (SCUs)](https://learn.microsoft.com/en-us/copilot/security/manage-usage). On average, each agent run consumes less than one SCU.
 - You must have the appropriate Microsoft Entra role.
-    - A [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) role is required to *activate the agent the first time*.
-    - [Security Reader](../identity/role-based-access-control/permissions-reference#security-reader) and [Global Reader](../identity/role-based-access-control/permissions-reference#global-reader) roles can *view the agent and any suggestions, but can't take any action*.
-    - [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) and [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) roles can *view the agent and take action on the suggestions*.
-    - You can assign [Conditional Access Administrators](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) with Microsoft Security Copilot access, which gives your Conditional Access Administrators the ability to use the agent.
-    - For more information about roles, see [Assign Security Copilot access](/en-us/copilot/security/authentication#assign-security-copilot-access).
-- Device-based controls require [Microsoft Intune licenses](/en-us/intune/intune-service/fundamentals/licenses).
-- Review [Privacy and data security in Microsoft Security Copilot](/en-us/copilot/security/privacy-data-security).
+    - A [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) role is required to *activate the agent the first time*.
+    - [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader) and [Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader) roles can *view the agent and any suggestions, but can't take any action*.
+    - [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) and [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) roles can *view the agent and take action on the suggestions*.
+    - You can assign [Conditional Access Administrators](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) with Microsoft Security Copilot access, which gives your Conditional Access Administrators the ability to use the agent.
+    - For more information about roles, see [Assign Security Copilot access](https://learn.microsoft.com/en-us/copilot/security/authentication#assign-security-copilot-access).
+- Device-based controls require [Microsoft Intune licenses](https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/licenses).
+- Review [Privacy and data security in Microsoft Security Copilot](https://learn.microsoft.com/en-us/copilot/security/privacy-data-security).
 
 ### Limitations
 
@@ -120,35 +120,35 @@ Two policies can be consolidated if they differ by no more than two conditions o
 
 ## Getting started
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
 2. On the new home page, select **Go to agents** from the agent notification card.
 
     You can also select **Security Copilot agents** from the left menu.
 
-    [![Screenshot of the Microsoft Entra admin center that shows the new Security Copilot agents experience.](media/conditional-access-agent-optimization/go-to-agents.png)](media/conditional-access-agent-optimization/go-to-agents.png#lightbox)
+    [![Screenshot of the Microsoft Entra admin center that shows the new Security Copilot agents experience.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization/go-to-agents.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization/go-to-agents.png#lightbox)
 3. On the **Conditional Access Optimization Agent** tile, select **View details**.
 
-    [![Screenshot of the Conditional Access agent tile with the button for viewing details highlighted.](media/conditional-access-agent-optimization/view-details.png)](media/conditional-access-agent-optimization/view-details.png#lightbox)
+    [![Screenshot of the Conditional Access agent tile with the button for viewing details highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization/view-details.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization/view-details.png#lightbox)
 4. Select **Start agent** to begin your first run.
 
-    [![Screenshot that shows the button for starting an agent on the Conditional Access Optimization Agent pane.](media/conditional-access-agent-optimization/start-agent.png)](media/conditional-access-agent-optimization/start-agent.png#lightbox)
+    [![Screenshot that shows the button for starting an agent on the Conditional Access Optimization Agent pane.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization/start-agent.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization/start-agent.png#lightbox)
 
-On the **Overview** tab for the agent, any suggestions appear in the **Recent suggestions** box. You can then review the policy, determine policy impact, and apply the changes if needed. For more information, see [Review and apply suggestions from the Conditional Access Optimization Agent](conditional-access-agent-optimization-review-suggestions).
+On the **Overview** tab for the agent, any suggestions appear in the **Recent suggestions** box. You can then review the policy, determine policy impact, and apply the changes if needed. For more information, see [Review and apply suggestions from the Conditional Access Optimization Agent](conditional-access-agent-optimization-review-suggestions.md).
 
-[![Screenshot of an agent summary and recent suggestions, with buttons for reviewing suggestions highlighted.](media/conditional-access-agent-optimization/review-suggestions.png)](media/conditional-access-agent-optimization/review-suggestions.png#lightbox)
+[![Screenshot of an agent summary and recent suggestions, with buttons for reviewing suggestions highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization/review-suggestions.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization/review-suggestions.png#lightbox)
 
 ## Settings
 
-The agent includes several powerful settings to expand the capabilities while making them unique to your organization. You can configure the following capabilities on the **Settings** tab. For more information, see [Conditional Access Optimization Agent settings](conditional-access-agent-optimization-settings).
+The agent includes several powerful settings to expand the capabilities while making them unique to your organization. You can configure the following capabilities on the **Settings** tab. For more information, see [Conditional Access Optimization Agent settings](conditional-access-agent-optimization-settings.md).
 
 - Allow the agent to run automatically, every 24 hours.
-- Enable [activity-based runs](conditional-access-agent-optimization-settings#trigger) to trigger the agent when relevant tenant changes occur (preview).
+- Enable [activity-based runs](conditional-access-agent-optimization-settings.md#trigger) to trigger the agent when relevant tenant changes occur (preview).
 - Set the agent to check for changes to users and applications.
 - Allow the agent to create policies in report-only mode.
-- Allow the agent to [send notifications](conditional-access-agent-optimization-settings#notifications) through Microsoft Teams.
-- Allow the agent to create [phased rollout plans](conditional-access-agent-optimization-phased-rollout).
-- Enable [integration with ServiceNow](conditional-access-agent-optimization-settings#servicenow-integration-preview) for automatic ticket creation.
-- Provide [knowledge sources](conditional-access-agent-optimization-settings#knowledge-sources) to the agent for organization-specific suggestions.
+- Allow the agent to [send notifications](conditional-access-agent-optimization-settings.md#notifications) through Microsoft Teams.
+- Allow the agent to create [phased rollout plans](conditional-access-agent-optimization-phased-rollout.md).
+- Enable [integration with ServiceNow](conditional-access-agent-optimization-settings.md#servicenow-integration-preview) for automatic ticket creation.
+- Provide [knowledge sources](conditional-access-agent-optimization-settings.md#knowledge-sources) to the agent for organization-specific suggestions.
 
 ## Built-in integrations
 
@@ -219,4 +219,4 @@ The Conditional Access Optimization Agent and Microsoft Copilot Chat provide dif
 
 It's possible that you activated the agent before Microsoft Ignite 2025 by using an account that required role activation with Privileged Identity Management (PIM). So when the agent attempted to run, it failed because the account didn't have the required permissions at that time. A Conditional Access Optimization Agent that was activated after November 17, 2025, no longer uses the identity of the user who activated it.
 
-You can resolve this problem by migrating to [Microsoft Entra Agent ID](../agent-id/identity-professional/what-is-microsoft-entra-agent-id). Select **Create agent identity** from either the banner message on the agent page or the **Permissions** section of the agent settings.
+You can resolve this problem by migrating to [Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/identity-professional/what-is-microsoft-entra-agent-id). Select **Create agent identity** from either the banner message on the agent page or the **Permissions** section of the agent settings.

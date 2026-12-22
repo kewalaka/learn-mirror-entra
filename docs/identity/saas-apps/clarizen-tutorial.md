@@ -47,14 +47,14 @@ To get started, you need the following items:
 
 - A Microsoft Entra subscription. If you don't have a subscription, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - Clarizen One single sign-on (SSO) enabled subscription.
-- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference).
+- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference.md).
 
 ## Scenario description
 
 In this article, you configure and test Microsoft Entra single sign-on in a test environment.
 
 - Clarizen One supports **IDP** initiated SSO.
-- Clarizen One supports [**automated** user provisioning and deprovisioning](clarizen-one-provisioning-tutorial) (recommended).
+- Clarizen One supports [**automated** user provisioning and deprovisioning](clarizen-one-provisioning-tutorial.md) (recommended).
 
 Note
 
@@ -64,12 +64,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Clarizen One into Microsoft Entra ID, you need to add Clarizen One from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Clarizen One** in the search box.
 4. Select **Clarizen One** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Clarizen One
 
@@ -88,12 +88,12 @@ To configure and test Microsoft Entra SSO with Clarizen One, perform the followi
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Clarizen One** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** text box, type the value: `Clarizen`
@@ -105,27 +105,27 @@ Follow these steps to enable Microsoft Entra SSO.
     This value isn't real. Update this value with the actual Reply URL. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Clarizen One** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Clarizen One SSO
 
 1. In a different web browser window, sign in to your Clarizen One company site as an administrator.
 2. Select your username, and then select **Settings**.
 
-    ![Selecting &quot;Settings&quot; under your username](media/clarizen-tutorial/setting.png)
+    ![Selecting &quot;Settings&quot; under your username](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clarizen-tutorial/setting.png)
 3. Select the **Global Settings** tab. Then, next to **Federated Authentication**, select **edit**.
 
-    ![&quot;Global Settings&quot; tab](media/clarizen-tutorial/authentication.png)
+    ![&quot;Global Settings&quot; tab](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clarizen-tutorial/authentication.png)
 4. In the **Federated Authentication** dialog box, perform the following steps:
 
-    ![&quot;Federated Authentication&quot; dialog box](media/clarizen-tutorial/federated-authentication.png)
+    ![&quot;Federated Authentication&quot; dialog box](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clarizen-tutorial/federated-authentication.png)
 
     a. Select **Enable Federated Authentication**.
 
@@ -150,13 +150,13 @@ To enable Microsoft Entra users to sign in to Clarizen One, you must provision u
 1. Sign in to your Clarizen One company site as an administrator.
 2. Select **People**.
 
-    ![Selecting &quot;People&quot;](media/clarizen-tutorial/people.png)
+    ![Selecting &quot;People&quot;](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clarizen-tutorial/people.png)
 3. Select **Invite User**.
 
-    ![&quot;Invite User&quot; button](media/clarizen-tutorial/user.png)
+    ![&quot;Invite User&quot; button](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clarizen-tutorial/user.png)
 4. In the **Invite People** dialog box, perform the following steps:
 
-    ![&quot;Invite People&quot; dialog box](media/clarizen-tutorial/invite-people.png)
+    ![&quot;Invite People&quot; dialog box](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/clarizen-tutorial/invite-people.png)
 
     a. In the **Email** box, type the email address of the Britta Simon account.
 

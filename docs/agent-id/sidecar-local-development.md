@@ -41,7 +41,7 @@ Use the official sidecar sample to test Agent ID authentication without placing 
 
 - Docker Desktop or another Docker Compose environment.
 - A Microsoft Entra tenant.
-- Completion of [Create an identity for your agent](create-single-instance-agent), including tenant enablement, administrator approvals, and the recorded client and object IDs.
+- Completion of [Create an identity for your agent](create-single-instance-agent.md), including tenant enablement, administrator approvals, and the recorded client and object IDs.
 - A development credential on the blueprint.
 
 Use a client secret only for local testing. Use managed identity federation for hosted deployments.
@@ -50,15 +50,15 @@ Use a client secret only for local testing. Use managed identity federation for 
 
 Clone the [Microsoft Entra Agent ID samples](https://github.com/microsoft/entra-agentid-samples) repository and open the `sidecar/dev` directory.
 
-Use the sample's container layout with the [cloud-agent sidecar configuration](microsoft-entra-sdk-for-agent-identities). Set the client ID recorded during setup and the blueprint credential, and keep identity overrides disabled. Don't use sample flows with `AgentIdentity` or `AgentUserId` overrides. Don't commit the environment file or client secret.
+Use the sample's container layout with the [cloud-agent sidecar configuration](microsoft-entra-sdk-for-agent-identities.md). Set the client ID recorded during setup and the blueprint credential, and keep identity overrides disabled. Don't use sample flows with `AgentIdentity` or `AgentUserId` overrides. Don't commit the environment file or client secret.
 
 ## Start the sample
 
 Start the containers by following the [`sidecar/dev` sample instructions](https://github.com/microsoft/entra-agentid-samples/tree/dev/sidecar/dev).
 
-The agent must call the sidecar through `localhost` in a shared network namespace. Use the [Docker Compose configuration](microsoft-entra-sdk-for-agent-identities#add-the-sidecar-container), not separate containers communicating through a `sidecar` DNS name. Don't expose the sidecar port publicly.
+The agent must call the sidecar through `localhost` in a shared network namespace. Use the [Docker Compose configuration](microsoft-entra-sdk-for-agent-identities.md#add-the-sidecar-container), not separate containers communicating through a `sidecar` DNS name. Don't expose the sidecar port publicly.
 
-Before testing, verify the sidecar with the [health check](microsoft-entra-sdk-for-agent-identities#verify-the-sidecar). It confirms the sidecar is accepting requests, not that credentials, consent, or API access are configured correctly.
+Before testing, verify the sidecar with the [health check](microsoft-entra-sdk-for-agent-identities.md#verify-the-sidecar). It confirms the sidecar is accepting requests, not that credentials, consent, or API access are configured correctly.
 
 ## Understand the token flow
 

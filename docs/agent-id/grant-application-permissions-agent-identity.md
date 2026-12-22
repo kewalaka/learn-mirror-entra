@@ -47,14 +47,14 @@ You can grant application permissions to an agent identity in three ways:
 
 Note
 
-For Azure services, grant the agent identity an Azure RBAC role on the target resource rather than an application permission. See [Call Azure services as an agent with ASP.NET Core](call-api-azure-services).
+For Azure services, grant the agent identity an Azure RBAC role on the target resource rather than an application permission. See [Call Azure services as an agent with ASP.NET Core](call-api-azure-services.md).
 
 ## Prerequisites
 
-- An agent identity created from a blueprint. Record its client ID for methods 1 and 2, and its service principal object ID for method 3. For identifier meanings, see [Record the identifiers for your scenario](key-concepts#record-the-identifiers-for-your-scenario).
+- An agent identity created from a blueprint. Record its client ID for methods 1 and 2, and its service principal object ID for method 3. For identifier meanings, see [Record the identifiers for your scenario](key-concepts.md#record-the-identifiers-for-your-scenario).
 - Global Administrator or Privileged Role Administrator role to grant admin consent.
 - For methods 1 and 2, a web redirect URI registered on the blueprint.
-- For method 3, a Microsoft Graph management client with `AppRoleAssignment.ReadWrite.All` and `Application.Read.All`. For delegated access, the signed-in administrator also needs **Privileged Role Administrator** to assign Microsoft Graph app roles. See the [app role assignment API permissions](/en-us/graph/api/serviceprincipal-post-approleassignments#permissions).
+- For method 3, a Microsoft Graph management client with `AppRoleAssignment.ReadWrite.All` and `Application.Read.All`. For delegated access, the signed-in administrator also needs **Privileged Role Administrator** to assign Microsoft Graph app roles. See the [app role assignment API permissions](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-post-approleassignments#permissions).
 
 ## Method 1: Request administrator consent with an authorization request
 

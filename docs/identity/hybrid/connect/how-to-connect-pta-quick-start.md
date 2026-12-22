@@ -43,11 +43,11 @@ Microsoft Entra pass-through authentication allows your users to sign in to both
 
 Important
 
-If you're migrating from AD FS (or other federation technologies) to Pass-through Authentication, view [Resources for migrating applications to Microsoft Entra ID](../../enterprise-apps/migration-resources).
+If you're migrating from AD FS (or other federation technologies) to Pass-through Authentication, view [Resources for migrating applications to Microsoft Entra ID](../../enterprise-apps/migration-resources.md).
 
 Note
 
-If you're deploying Pass Through Authentication with the Azure Government cloud, view [Hybrid Identity Considerations for Azure Government](reference-connect-government-cloud).
+If you're deploying Pass Through Authentication with the Azure Government cloud, view [Hybrid Identity Considerations for Azure Government](reference-connect-government-cloud.md).
 
 Follow these instructions to deploy Pass-through Authentication on your tenant:
 
@@ -57,26 +57,26 @@ Ensure that the following prerequisites are in place.
 
 Important
 
-From a security standpoint, administrators should treat the server running the PTA agent as if it were a domain controller. The PTA agent servers should be hardened along the same lines as outlined in [Securing Domain Controllers Against Attack](/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack)
+From a security standpoint, administrators should treat the server running the PTA agent as if it were a domain controller. The PTA agent servers should be hardened along the same lines as outlined in [Securing Domain Controllers Against Attack](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack)
 
 ### In the Microsoft Entra admin center
 
-1. Create a cloud-only Hybrid Identity Administrator account or a Hybrid Identity Administrator account on your Microsoft Entra tenant. This way, you can manage the configuration of your tenant should your on-premises services fail or become unavailable. Learn about [adding a cloud-only Hybrid Identity Administrator account](../../../fundamentals/how-to-create-delete-users). Completing this step is critical to ensure that you don't get locked out of your tenant.
-2. Add one or more [custom domain names](../../../fundamentals/add-custom-domain) to your Microsoft Entra tenant. Your users can sign in with one of these domain names.
+1. Create a cloud-only Hybrid Identity Administrator account or a Hybrid Identity Administrator account on your Microsoft Entra tenant. This way, you can manage the configuration of your tenant should your on-premises services fail or become unavailable. Learn about [adding a cloud-only Hybrid Identity Administrator account](../../../fundamentals/how-to-create-delete-users.md). Completing this step is critical to ensure that you don't get locked out of your tenant.
+2. Add one or more [custom domain names](../../../fundamentals/add-custom-domain.md) to your Microsoft Entra tenant. Your users can sign in with one of these domain names.
 
 ### In your on-premises environment
 
-1. Identify a server that runs Windows Server 2025, Windows Server 2022, Windows Server 2019, or Windows Server 2016 to run Microsoft Entra Connect. If not enabled already, [enable TLS 1.2 on the server](how-to-connect-install-prerequisites#enable-tls-12-for-azure-ad-connect). Add the server to the same Active Directory forest as the users whose passwords you need to validate. It should be noted that installation of Pass-Through Authentication agent on Windows Server Core versions isn't supported.
+1. Identify a server that runs Windows Server 2025, Windows Server 2022, Windows Server 2019, or Windows Server 2016 to run Microsoft Entra Connect. If not enabled already, [enable TLS 1.2 on the server](how-to-connect-install-prerequisites.md#enable-tls-12-for-azure-ad-connect). Add the server to the same Active Directory forest as the users whose passwords you need to validate. It should be noted that installation of Pass-Through Authentication agent on Windows Server Core versions isn't supported.
 2. Install the [latest version of Microsoft Entra Connect](https://www.microsoft.com/download/details.aspx?id=47594) on the server identified in the preceding step. If you already have Microsoft Entra Connect running, ensure that the version is supported.
 
     Note
 
-    Microsoft Entra Connect versions 1.1.557.0, 1.1.558.0, 1.1.561.0, and 1.1.614.0 have a problem related to password hash synchronization. If you *don't* intend to use password hash synchronization in conjunction with Pass-through Authentication, read the [Microsoft Entra Connect release notes](reference-connect-version-history).
+    Microsoft Entra Connect versions 1.1.557.0, 1.1.558.0, 1.1.561.0, and 1.1.614.0 have a problem related to password hash synchronization. If you *don't* intend to use password hash synchronization in conjunction with Pass-through Authentication, read the [Microsoft Entra Connect release notes](reference-connect-version-history.md).
 3. Identify another server that runs Windows Server 2025, Windows Server 2022, Windows Server 2019, or Windows Server 2016 with TLS 1.2 enabled where you can run standalone Authentication Agents. These additional servers are needed to ensure the high availability of requests to sign in. Add the servers to the same Active Directory forest as the users whose passwords you need to validate.
 
     Important
 
-    In production environments, we recommend that you have a minimum of 3 Authentication Agents running on your tenant. There's a system limit of 40 Authentication Agents per tenant. And as best practice, treat all servers running Authentication Agents as Tier 0 systems (see [reference](/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access-reference-material)).
+    In production environments, we recommend that you have a minimum of 3 Authentication Agents running on your tenant. There's a system limit of 40 Authentication Agents per tenant. And as best practice, treat all servers running Authentication Agents as Tier 0 systems (see [reference](https://learn.microsoft.com/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access-reference-material)).
 4. If there's a firewall between your servers and Microsoft Entra ID, configure the following items:
 
     - Ensure that Authentication Agents can make *outbound* requests to Microsoft Entra ID over the following ports:
@@ -96,29 +96,29 @@ From a security standpoint, administrators should treat the server running the P
 
 ### Azure Government cloud prerequisite
 
-Prior to enabling Pass-through Authentication through Microsoft Entra Connect with Step 2, download the latest release of the PTA agent from the [Microsoft Entra admin center](https://entra.microsoft.com). You need to ensure that your agent is versions **1.5.1742.0.** or later. To verify your agent see [Upgrade authentication agents](how-to-connect-pta-upgrade-preview-authentication-agents)
+Prior to enabling Pass-through Authentication through Microsoft Entra Connect with Step 2, download the latest release of the PTA agent from the [Microsoft Entra admin center](https://entra.microsoft.com). You need to ensure that your agent is versions **1.5.1742.0.** or later. To verify your agent see [Upgrade authentication agents](how-to-connect-pta-upgrade-preview-authentication-agents.md)
 
 After downloading the latest release of the agent, proceed with the below instructions to configure Pass-Through Authentication through Microsoft Entra Connect.
 
 ## Step 2: Enable the feature
 
-Enable Pass-through Authentication through [Microsoft Entra Connect](../whatis-hybrid-identity).
+Enable Pass-through Authentication through [Microsoft Entra Connect](../whatis-hybrid-identity.md).
 
 Important
 
 You can enable Pass-through Authentication on the Microsoft Entra Connect primary or staging server. It's highly recommended that you enable it from the primary server. If you're setting up a Microsoft Entra Connect staging server in the future, you **must** continue to choose Pass-through Authentication as the sign-in option; choosing another option will **disable** Pass-through Authentication on the tenant and override the setting in the primary server.
 
-If you're installing Microsoft Entra Connect for the first time, choose the [custom installation path](how-to-connect-install-custom). At the **User sign-in** page, choose **Pass-through Authentication** as the **Sign On method**. On successful completion, a Pass-through Authentication Agent is installed on the same server as Microsoft Entra Connect. In addition, the Pass-through Authentication feature is enabled on your tenant.
+If you're installing Microsoft Entra Connect for the first time, choose the [custom installation path](how-to-connect-install-custom.md). At the **User sign-in** page, choose **Pass-through Authentication** as the **Sign On method**. On successful completion, a Pass-through Authentication Agent is installed on the same server as Microsoft Entra Connect. In addition, the Pass-through Authentication feature is enabled on your tenant.
 
-![Microsoft Entra Connect: User sign-in](media/how-to-connect-pta-quick-start/sso3.png)
+![Microsoft Entra Connect: User sign-in](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-pta-quick-start/sso3.png)
 
-If you have already installed Microsoft Entra Connect by using the [express installation](how-to-connect-install-express) or the [custom installation](how-to-connect-install-custom) path, select the **Change user sign-in** task on Microsoft Entra Connect, and then select **Next**. Then select **Pass-through Authentication** as the sign-in method. On successful completion, a Pass-through Authentication Agent is installed on the same server as Microsoft Entra Connect and the feature is enabled on your tenant.
+If you have already installed Microsoft Entra Connect by using the [express installation](how-to-connect-install-express.md) or the [custom installation](how-to-connect-install-custom.md) path, select the **Change user sign-in** task on Microsoft Entra Connect, and then select **Next**. Then select **Pass-through Authentication** as the sign-in method. On successful completion, a Pass-through Authentication Agent is installed on the same server as Microsoft Entra Connect and the feature is enabled on your tenant.
 
-![Microsoft Entra Connect: Change user sign-in](media/how-to-connect-pta-quick-start/changeusersignin.png)
+![Microsoft Entra Connect: Change user sign-in](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-pta-quick-start/changeusersignin.png)
 
 Important
 
-Pass-through Authentication is a tenant-level feature. Turning it on affects the sign-in for users across *all* the managed domains in your tenant. If you're switching from Active Directory Federation Services (AD FS) to Pass-through Authentication, you should wait at least 12 hours before shutting down your AD FS infrastructure. This wait time is to ensure that users can keep signing in to Exchange ActiveSync during the transition. For more help on migrating from AD FS to Pass-through Authentication, check out our deployment plans published [here](../../enterprise-apps/migration-resources).
+Pass-through Authentication is a tenant-level feature. Turning it on affects the sign-in for users across *all* the managed domains in your tenant. If you're switching from Active Directory Federation Services (AD FS) to Pass-through Authentication, you should wait at least 12 hours before shutting down your AD FS infrastructure. This wait time is to ensure that users can keep signing in to Exchange ActiveSync during the transition. For more help on migrating from AD FS to Pass-through Authentication, check out our deployment plans published [here](../../enterprise-apps/migration-resources.md).
 
 ## Step 3: Test the feature
 
@@ -130,9 +130,9 @@ Follow these instructions to verify that you have enabled Pass-through Authentic
 4. Verify that the **Pass-through authentication** feature appears as **Enabled**.
 5. Select **Pass-through authentication**. The **Pass-through authentication** pane lists the servers where your Authentication Agents are installed.
 
-    ![Screenshot shows Microsoft Entra admin center: Microsoft Entra Connect pane.](media/how-to-connect-pta-quick-start/azure-ad-connect-blade.png)
+    ![Screenshot shows Microsoft Entra admin center: Microsoft Entra Connect pane.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-pta-quick-start/azure-ad-connect-blade.png)
 
-    ![Screenshot shows Microsoft Entra admin center: Pass-through Authentication pane.](media/how-to-connect-pta-quick-start/pta-server-list.png)
+    ![Screenshot shows Microsoft Entra admin center: Pass-through Authentication pane.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-pta-quick-start/pta-server-list.png)
 
 At this stage, users from all the managed domains in your tenant can sign in by using Pass-through Authentication. However, users from federated domains continue to sign in by using AD FS or another federation provider that you have previously configured. If you convert a domain from federated to managed, all users from that domain automatically start signing in by using Pass-through Authentication. The Pass-through Authentication feature doesn't affect cloud-only users.
 
@@ -142,7 +142,7 @@ If you plan to deploy Pass-through Authentication in a production environment, y
 
 Important
 
-In production environments, we recommend that you have a minimum of 3 Authentication Agents running on your tenant. There's a system limit of 40 Authentication Agents per tenant. And as best practice, treat all servers running Authentication Agents as Tier 0 systems (see [reference](/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access-reference-material)).
+In production environments, we recommend that you have a minimum of 3 Authentication Agents running on your tenant. There's a system limit of 40 Authentication Agents per tenant. And as best practice, treat all servers running Authentication Agents as Tier 0 systems (see [reference](https://learn.microsoft.com/en-us/windows-server/identity/securing-privileged-access/securing-privileged-access-reference-material)).
 
 Installing multiple Pass-through Authentication Agents ensures high availability, but not deterministic load balancing between the Authentication Agents. To determine how many Authentication Agents you need for your tenant, consider the peak and average load of sign-in requests that you expect to see on your tenant. As a benchmark, a single Authentication Agent can handle 300 to 400 authentications per second on a standard 4-core CPU, 16-GB RAM server.
 
@@ -160,7 +160,7 @@ To begin, follow these instructions to download the Authentication Agent softwar
 3. Select **Microsoft Entra Connect**, select **Connect Sync** and then **Pass-through authentication**, and next select **Download**.
 4. Select the **Accept terms and download** button.
 
-    [![Screenshot shows Microsoft Entra admin center: Download Authentication Agent button.](media/how-to-connect-pta-quick-start/download-agent.png)](media/how-to-connect-pta-quick-start/download-agent.png#lightbox)
+    [![Screenshot shows Microsoft Entra admin center: Download Authentication Agent button.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-pta-quick-start/download-agent.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-pta-quick-start/download-agent.png#lightbox)
 
 Note
 
@@ -194,4 +194,4 @@ If an Authentication Agent is installed on a Virtual Machine, you can't clone th
 
 ## Step 5: Configure Smart Lockout capability
 
-Smart Lockout assists in locking out bad actors who are trying to guess your users’ passwords or using brute-force methods to get in. By configuring Smart Lockout settings in Microsoft Entra ID and / or appropriate lockout settings in on-premises Active Directory, attacks can be filtered out before they reach Active Directory. Read [this article](../../authentication/howto-password-smart-lockout) to learn more on how to configure Smart Lockout settings on your tenant to protect your user accounts.
+Smart Lockout assists in locking out bad actors who are trying to guess your users’ passwords or using brute-force methods to get in. By configuring Smart Lockout settings in Microsoft Entra ID and / or appropriate lockout settings in on-premises Active Directory, attacks can be filtered out before they reach Active Directory. Read [this article](../../authentication/howto-password-smart-lockout.md) to learn more on how to configure Smart Lockout settings on your tenant to protect your user accounts.

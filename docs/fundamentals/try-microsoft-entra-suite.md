@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Welcome to the Microsoft Entra Suite trial user guide. Make the most of your free trial by discovering the robust and comprehensive capabilities of [Microsoft Entra](what-is-entra).
+Welcome to the Microsoft Entra Suite trial user guide. Make the most of your free trial by discovering the robust and comprehensive capabilities of [Microsoft Entra](what-is-entra.md).
 
 Tip
 
@@ -45,7 +45,7 @@ Save this trial user guide to your browser favorites. When links in the trial us
 
 ## What is the Microsoft Entra Suite?
 
-[Microsoft Entra Suite](licensing) is the solution to deliver unified Zero Trust user access, enabling your employees to securely access cloud and on-premises applications. The suite allows you to provide least privilege access across public and private networks, inside and outside of your corporate perimeter. By combining network access, ID Protection, governance, and identity verification solutions, the Microsoft Entra Suite extends Conditional Access across identities and network controls, filtering out malicious content, and ensuring least privilege access for a simple and consistent user experience, whether employees are in the office or remote.
+[Microsoft Entra Suite](licensing.md) is the solution to deliver unified Zero Trust user access, enabling your employees to securely access cloud and on-premises applications. The suite allows you to provide least privilege access across public and private networks, inside and outside of your corporate perimeter. By combining network access, ID Protection, governance, and identity verification solutions, the Microsoft Entra Suite extends Conditional Access across identities and network controls, filtering out malicious content, and ensuring least privilege access for a simple and consistent user experience, whether employees are in the office or remote.
 
 ## Trial licensing prerequisites
 
@@ -58,15 +58,15 @@ When you start a trial or purchase Microsoft Entra Suite, your first step is to 
 
 The Microsoft Entra Suite includes these products:
 
-[**Microsoft Entra Private Access**](../global-secure-access/concept-private-access): Removes the risk and operational complexity of legacy VPNs while boosting user productivity. Quickly and securely connects remote users from any device and any global network to private apps—on-premises, across clouds, and anywhere in between.
+[**Microsoft Entra Private Access**](../global-secure-access/concept-private-access.md): Removes the risk and operational complexity of legacy VPNs while boosting user productivity. Quickly and securely connects remote users from any device and any global network to private apps—on-premises, across clouds, and anywhere in between.
 
-[**Microsoft Entra Internet Access**](../global-secure-access/concept-internet-access): Secures global access to all internet, SaaS, and Microsoft 365 apps and resources while protecting organizations against internet threats, malicious network traffic, and unsafe or noncompliant content with an identity-centric Secure Web Gateway (SWG).
+[**Microsoft Entra Internet Access**](../global-secure-access/concept-internet-access.md): Secures global access to all internet, SaaS, and Microsoft 365 apps and resources while protecting organizations against internet threats, malicious network traffic, and unsafe or noncompliant content with an identity-centric Secure Web Gateway (SWG).
 
-[**Microsoft Entra ID Governance**](../id-governance/identity-governance-overview): Manages user identities, access rights, and entitlements across IT environments to ensure proper access controls, mitigate risk, and maintain compliance with regulatory requirements.
+[**Microsoft Entra ID Governance**](../id-governance/identity-governance-overview.md): Manages user identities, access rights, and entitlements across IT environments to ensure proper access controls, mitigate risk, and maintain compliance with regulatory requirements.
 
-[**Microsoft Entra ID Protection**](../id-protection/overview-identity-protection): Blocks identity takeover in real time by analyzing user and sign-in patterns based on integrated risk scores from various sources. Protects against identity-based attacks, such as phishing, infected devices, and leaked credentials.
+[**Microsoft Entra ID Protection**](../id-protection/overview-identity-protection.md): Blocks identity takeover in real time by analyzing user and sign-in patterns based on integrated risk scores from various sources. Protects against identity-based attacks, such as phishing, infected devices, and leaked credentials.
 
-[**Microsoft Entra Verified ID**](../verified-id/decentralized-identifier-overview): Validate users with secure verification methods to ensure secure identity authentication scenarios like user onboarding, and secure access to sensitive resources and account recovery processes.
+[**Microsoft Entra Verified ID**](../verified-id/decentralized-identifier-overview.md): Validate users with secure verification methods to ensure secure identity authentication scenarios like user onboarding, and secure access to sensitive resources and account recovery processes.
 
 ## Microsoft Entra Suite product guides
 
@@ -80,7 +80,7 @@ The following how-to guides are expanded upon in this section:
 - Step 4: Enable private access gateways: Replace costly VPN systems with Quick Access.
 - Step 5: Onboard customers with a workflow portal: Automate employee onboarding with lifecycle workflows.
 
-![Screenshot of the Microsoft Entra Suite Zero Trust strategy steps.](media/entra-suite-trial/entra-suite-trial.png)
+![Screenshot of the Microsoft Entra Suite Zero Trust strategy steps.](https://learn.microsoft.com/en-us/entra/fundamentals/media/entra-suite-trial/entra-suite-trial.png)
 
 The following sections include process steps to walk you through each product. Each of these steps is fully documented in a separate how-to guide that you can access by selecting the link at the end of each step.
 
@@ -93,7 +93,7 @@ Microsoft Entra ID Protection detects identity-based risks and reports them, all
 3. Configure your policies
 4. Monitoring and continuous operational needs
 
-To view the complete how-to guide, see [Plan a Microsoft Entra ID Protection deployment](../id-protection/how-to-deploy-identity-protection).
+To view the complete how-to guide, see [Plan a Microsoft Entra ID Protection deployment](../id-protection/how-to-deploy-identity-protection.md).
 
 ### Step 2: Enact access reviews
 
@@ -105,7 +105,7 @@ Microsoft Entra access reviews are a Microsoft Entra ID Governance capability th
 4. Use the Access Reviews API
 5. Monitor access reviews
 
-To view the complete how-to guide, see [Plan a Microsoft Entra access reviews deployment](../id-governance/deploy-access-reviews).
+To view the complete how-to guide, see [Plan a Microsoft Entra access reviews deployment](../id-governance/deploy-access-reviews.md).
 
 ### Step 3: Secure access to the internet
 
@@ -117,7 +117,7 @@ Microsoft Entra Internet Access protects enterprise users and managed devices fr
 4. Block a group from accessing websites based on FQDN
 5. Allow a user to access a blocked website
 
-To view the complete how-to guide, see [Deployment guide for Microsoft Entra Internet Access](../architecture/gsa-deployment-guide-internet-access).
+To view the complete how-to guide, see [Deployment guide for Microsoft Entra Internet Access](../architecture/gsa-deployment-guide-internet-access.md).
 
 ### Step 4: Enable private access gateways
 
@@ -127,7 +127,7 @@ Microsoft Entra Private Access converges network and identity access controls so
 2. Apply Microsoft Entra Conditional Access
 3. Control access by multiple users to multiple apps
 
-To view the complete how-to guide, see [Deployment guide for Microsoft Entra Private Access](../architecture/gsa-deployment-guide-private-access).
+To view the complete how-to guide, see [Deployment guide for Microsoft Entra Private Access](../architecture/gsa-deployment-guide-private-access.md).
 
 ### Step 5: Onboard customers with a workflow portal
 
@@ -138,7 +138,7 @@ The Microsoft Entra admin portal enables you to automate prehire tasks with Life
 3. Check tasks and workflow status
 4. Enable the workflow schedule
 
-To view the complete how-to guide, see [Automate employee onboarding tasks with Microsoft Entra](../id-governance/tutorial-onboard-custom-workflow-portal).
+To view the complete how-to guide, see [Automate employee onboarding tasks with Microsoft Entra](../id-governance/tutorial-onboard-custom-workflow-portal.md).
 
 ## Customer scenarios for using the Microsoft Entra Suite trial
 
@@ -167,7 +167,7 @@ The workforce and guest onboarding, identity, and access lifecycle governance sc
 - Provide remote employees with secure and seamless access to necessary apps and resources.
 - Collaborate with external users by providing them with access to relevant apps and resources.
 
-The step-by-step guidance focuses on Microsoft Entra Verified ID, Microsoft Entra ID Governance, Microsoft Entra ID Protection, and Microsoft Entra Conditional Access. For more information, see [Microsoft Entra deployment scenario - Workforce and guest lifecycle](../architecture/deployment-scenario-workforce-guest).
+The step-by-step guidance focuses on Microsoft Entra Verified ID, Microsoft Entra ID Governance, Microsoft Entra ID Protection, and Microsoft Entra Conditional Access. For more information, see [Microsoft Entra deployment scenario - Workforce and guest lifecycle](../architecture/deployment-scenario-workforce-guest.md).
 
 ### Scenario 2: Modernize remote access to on-premises apps with MFA per app
 
@@ -176,7 +176,7 @@ The modernized remote access to on-premises apps with MFA per app scenarios desc
 - Upgrade existing VPN to a scalable cloud-based solution that helps to move towards Secure Access Service Edge (SASE).
 - Resolve issues where business application access relies on corporate network connectivity.
 
-The step-by-step guidance focuses on Microsoft Entra Private Access, Microsoft Entra ID Protection, and Microsoft Entra ID Governance. For more information, see [Microsoft Entra deployment scenario - Modernize remote access](../architecture/deployment-scenario-remote-access).
+The step-by-step guidance focuses on Microsoft Entra Private Access, Microsoft Entra ID Protection, and Microsoft Entra ID Governance. For more information, see [Microsoft Entra deployment scenario - Modernize remote access](../architecture/deployment-scenario-remote-access.md).
 
 ### Scenario 3: Secure internet access based on business needs
 
@@ -185,4 +185,4 @@ The secure internet access based on business needs scenario describes these goal
 - Augment existing strict default internet access policies with Microsoft Entra Internet Access control.
 - Allow users to request access to prohibited sites in My Access. The approval process adds users to a group that grants them access. Examples include marketing department access to social networking sites and security department access to high-risk internet destinations while investigating incidents.
 
-The step-by-step guidance focuses on Microsoft Entra Internet Access, Microsoft Entra ID Governance, Microsoft Entra Conditional Access, and Global Secure Access. For more information, see [Microsoft Entra deployment scenario - Secure internet access](../architecture/deployment-scenario-internet-access).
+The step-by-step guidance focuses on Microsoft Entra Internet Access, Microsoft Entra ID Governance, Microsoft Entra Conditional Access, and Global Secure Access. For more information, see [Microsoft Entra deployment scenario - Secure internet access](../architecture/deployment-scenario-internet-access.md).

@@ -81,7 +81,7 @@ To configure enterprise application's SAML token encryption, follow these steps:
 
 You can add the public cert to your application configuration within the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Enter the name of the existing application in the search box, and then select the application from the search results.
 4. On the application's page, select **Token encryption**.
@@ -91,7 +91,7 @@ You can add the public cert to your application configuration within the Microso
     The **Token encryption** option is only available for SAML applications that have been set up from the **Enterprise applications** pane in the Microsoft Entra admin center, either from the application gallery or a non-gallery app. For other applications, this option is disabled.
 5. On the **Token encryption** page, select **Import Certificate** to import the .cer file that contains your public X.509 certificate.
 
-    ![Screenshot shows how to import a certificate file using Microsoft Entra admin center.](media/howto-saml-token-encryption/import-certificate-small.png)
+    ![Screenshot shows how to import a certificate file using Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/howto-saml-token-encryption/import-certificate-small.png)
 6. Once the certificate is imported, and the private key is configured for use on the application side, activate encryption by selecting the **...** next to the thumbprint status, and then select **Activate token encryption** from the options in the dropdown menu.
 7. Select **Yes** to confirm activation of the token encryption certificate.
 8. Confirm that the SAML assertions emitted for the application are encrypted.
@@ -115,10 +115,10 @@ When you configure a keyCredential using Graph, PowerShell, or in the applicatio
 To configure token encryption for an application registration, follow these steps:
 
 # [Portal](#tab/azure-portal)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations** &gt; **All applications**.
 3. Enter the name of the existing application in the search box, and then select the application from the search results.
-4. In the application's page, select **Manifest** to edit the [application manifest](../../identity-platform/reference-app-manifest).
+4. In the application's page, select **Manifest** to edit the [application manifest](../../identity-platform/reference-app-manifest.md).
 
     The following example shows an application manifest configured with two encryption certificates, and with the second selected as the active one using the tokenEncryptionKeyId.
 
@@ -190,8 +190,8 @@ To configure token encryption for an application registration, follow these step
     ```
 
 # [Microsoft Graph PowerShell](#tab/msgraph-powershell)
-1. Use the Microsoft Graph PowerShell module to connect to your tenant. You need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
-2. Set the token encryption settings using the **[Update-MgApplication](/en-us/powershell/module/microsoft.graph.applications/update-mgapplication?view=graph-powershell-1.0&amp;preserve-view=true)** command.
+1. Use the Microsoft Graph PowerShell module to connect to your tenant. You need to sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
+2. Set the token encryption settings using the **[Update-MgApplication](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/update-mgapplication?view=graph-powershell-1.0&preserve-view=true)** command.
 
     ```powershell
     connect-MgGraph -Scopes "Application.ReadWrite.All"

@@ -39,8 +39,8 @@ In a fleet, the runtime acquires app-only tokens for many agents with one bluepr
 
 ## Prerequisites
 
-- Complete [Provision agent identities for a fleet with ASP.NET Core](aspnet-core-fleet-provision-agent-identities).
-- Application permissions for the target API, [granted to the agent identity](grant-application-permissions-agent-identity) or [inherited from the blueprint](set-up-blueprint-agent-fleet#optionally-configure-inheritable-permissions).
+- Complete [Provision agent identities for a fleet with ASP.NET Core](aspnet-core-fleet-provision-agent-identities.md).
+- Application permissions for the target API, [granted to the agent identity](grant-application-permissions-agent-identity.md) or [inherited from the blueprint](set-up-blueprint-agent-fleet.md#optionally-configure-inheritable-permissions).
 - A Redis service reachable from the runtime. Set `Redis:ConnectionString` in the runtime's configuration, using your hosting platform's protected configuration for connection credentials.
 
 ## Install the packages
@@ -77,7 +77,7 @@ builder.Services.AddScoped<FleetTokenService>();
 // Register your IAgentDirectory implementation.
 ```
 
-The runtime caches tokens for every agent identity in the fleet. Use a distributed token cache so the cache is shared across runtime instances and survives restarts. For options, see [Token cache serialization](/en-us/entra/msal/dotnet/how-to/token-cache-serialization).
+The runtime caches tokens for every agent identity in the fleet. Use a distributed token cache so the cache is shared across runtime instances and survives restarts. For options, see [Token cache serialization](https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/token-cache-serialization).
 
 ## Get a token for an agent
 
@@ -134,9 +134,9 @@ Use the resource scopes and permission setup from the linked articles, while kee
 
 | Resource | Scope | Guidance |
 | --- | --- | --- |
-| Custom API | `api://<custom-api-client-id>/.default` | [Call a custom API as an agent](call-api-custom) |
-| Azure services | The service's `.default` scope, such as `https://storage.azure.com/.default` | [Call Azure services as an agent](call-api-azure-services) |
-| Microsoft Graph | `https://graph.microsoft.com/.default` | [Call Microsoft Graph as an agent](call-api-microsoft-graph) |
+| Custom API | `api://<custom-api-client-id>/.default` | [Call a custom API as an agent](call-api-custom.md) |
+| Azure services | The service's `.default` scope, such as `https://storage.azure.com/.default` | [Call Azure services as an agent](call-api-azure-services.md) |
+| Microsoft Graph | `https://graph.microsoft.com/.default` | [Call Microsoft Graph as an agent](call-api-microsoft-graph.md) |
 
 ### Use the Microsoft Graph SDK
 

@@ -51,9 +51,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - LaunchDarkly single sign-on enabled subscription.
 
@@ -72,12 +72,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of LaunchDarkly into Microsoft Entra ID, you need to add LaunchDarkly from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **LaunchDarkly** in the search box.
 4. Select **LaunchDarkly** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for LaunchDarkly
 
@@ -96,12 +96,12 @@ To configure and test Microsoft Entra SSO with LaunchDarkly, perform the followi
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **LaunchDarkly** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** text box, type the URL: `app.launchdarkly.com`
@@ -113,30 +113,30 @@ Follow these steps to enable Microsoft Entra SSO.
     The Reply URL value isn't real. You update the value with the actual Reply URL, which is explained later in the article. LaunchDarkly currently supports **IDP** initiated SSO. To use this application in **IDP** mode, you need to leave the **Sign on URL** field blank, otherwise you not be able to initiate the login from the **IDP**. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up LaunchDarkly** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure LaunchDarkly SSO
 
 1. In a different web browser window, log into your LaunchDarkly company site as an administrator.
 2. Select **Account Settings** from the left navigation panel.
 
-    ![Screenshot shows the Account Settings item selected under Production.](media/launchdarkly-tutorial/configure-1.png)
+    ![Screenshot shows the Account Settings item selected under Production.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/launchdarkly-tutorial/configure-1.png)
 3. Select **Security** tab.
 
-    ![Screenshot shows the Security tab of Account settings.](media/launchdarkly-tutorial/configure-2.png)
+    ![Screenshot shows the Security tab of Account settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/launchdarkly-tutorial/configure-2.png)
 4. Select **ENABLE SSO** and then **EDIT SAML CONFIGURATION**.
 
-    ![Screenshot shows the Single sign-on page where you can ENABLE S S O and EDIT SAML CONFIGURATION.](media/launchdarkly-tutorial/configure-3.png)
+    ![Screenshot shows the Single sign-on page where you can ENABLE S S O and EDIT SAML CONFIGURATION.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/launchdarkly-tutorial/configure-3.png)
 5. On the **Edit your SAML configuration** section, perform the following steps:
 
-    ![Screenshot shows the Edit your SAML configuration section where you can make the changes described here.](media/launchdarkly-tutorial/configure-4.png)
+    ![Screenshot shows the Edit your SAML configuration section where you can make the changes described here.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/launchdarkly-tutorial/configure-4.png)
 
     a. Copy the **SAML consumer service URL** for your instance and paste it in Reply URL textbox in **LaunchDarkly Domain and URLs** section on Azure portal.
 

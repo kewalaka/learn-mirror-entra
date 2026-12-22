@@ -42,7 +42,7 @@ Microsoft Entra ID uses access and session cookies to access on-premises applica
 
 ## What are the cookie settings?
 
-[Application proxy](overview-what-is-app-proxy) uses the following access and session cookie settings.
+[Application proxy](overview-what-is-app-proxy.md) uses the following access and session cookie settings.
 
 | Cookie setting | Default | Description | Recommendations |
 | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ Additionally, if your back-end application has cookies that need third-party con
 
 To set the cookie settings using the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Application proxy**.
 3. Under **Additional Settings**, set the cookie setting to **Yes** or **No**.
 4. Select **Save** to apply your changes.

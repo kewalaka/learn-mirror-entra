@@ -39,19 +39,19 @@ Learn how to protect web APIs and call downstream web APIs from an upstream API 
 
 ### Quickstart
 
-- [ASP.NET](quickstart-web-api-aspnet-protect-api)
-- [ASP.NET Core](quickstart-web-api-aspnet-core-protect-api)
+- [ASP.NET](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-api-aspnet-protect-api)
+- [ASP.NET Core](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-api-aspnet-core-protect-api)
 
 ## Learn by building
 
 ### Tutorial
 
-- [ASP.NET Core - Build and protect your web API](tutorial-web-api-dotnet-core-build-app)
-- [ASP.NET Core - Call your protected web API](tutorial-web-api-dotnet-core-call-protected-api)
+- [ASP.NET Core - Build and protect your web API](tutorial-web-api-dotnet-core-build-app.md)
+- [ASP.NET Core - Call your protected web API](tutorial-web-api-dotnet-core-call-protected-api.md)
 
 ## Scenarios in depth
 
 ### How-To Guide
 
-- [Call a Web API with cURL](howto-call-a-web-api-with-curl)
-- [Call a Web API with Insomnia](howto-call-a-web-api-with-rest-client)
+- [Call a Web API with cURL](howto-call-a-web-api-with-curl.md)
+- [Call a Web API with Insomnia](howto-call-a-web-api-with-rest-client.md)

@@ -44,7 +44,7 @@ To improve the security posture of application provisioning, Microsoft is retiri
 
 Note
 
-This article describes a connector built on top of the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+This article describes a connector built on top of the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 ## Prerequisites
 
@@ -52,9 +52,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - [A Dropbox for Business tenant](https://www.dropbox.com/business/pricing)
 - A user account in Dropbox for Business with Admin permissions.
@@ -65,10 +65,10 @@ Before configuring Dropbox for Business for automatic user provisioning with Mic
 
 **To add Dropbox for Business from the Microsoft Entra application gallery, perform the following steps:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Dropbox for Business**, select **Dropbox for Business** in the search box.
-4. Select **Dropbox for Business** from results panel and then add the app. Wait a few seconds while the app is added to your tenant. ![Screenshot of Dropbox for Business in the results list.](common/search-new-app.png)
+4. Select **Dropbox for Business** from results panel and then add the app. Wait a few seconds while the app is added to your tenant. ![Screenshot of Dropbox for Business in the results list.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 
 ## Assigning users to Dropbox for Business
 
@@ -76,7 +76,7 @@ Microsoft Entra ID uses a concept called *assignments* to determine which users 
 
 Before configuring and enabling automatic user provisioning, you should decide which users and/or groups in Microsoft Entra ID need access to Dropbox for Business. Once decided, you can assign these users and/or groups to Dropbox for Business by following the instructions here:
 
-- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal)
+- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal.md)
 
 ### Important tips for assigning users to Dropbox for Business
 
@@ -89,7 +89,7 @@ Before configuring and enabling automatic user provisioning, you should decide w
 2. Under **Team**, select **Settings**, then go to **Security &gt; Provisioning**.
 3. Turn on **SCIM**.
 
-    ![Screenshot of showing Dropbox configuration.](media/dropboxforbusiness-provisioning-tutorial/dropbox-configuration.png)
+    ![Screenshot of showing Dropbox configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dropboxforbusiness-provisioning-tutorial/dropbox-configuration.png)
 4. In the **Add SCIM configuration** dialog, paste the **Token Issuer**, **JWKS URL**, **Audience**, and **Authorized Party** values from the Entra configuration and click **Save**.
 5. The **Provisioning** section displays the **Client ID**, **Token URL** and **SCIM URL**.
 6. Return to the provisioning configuration in Microsoft Entra and enter the values displayed in Dropbox.
@@ -98,28 +98,28 @@ Before configuring and enabling automatic user provisioning, you should decide w
 
 Tip
 
-You may also choose to enable SAML-based single sign-on for Dropbox for Business, following the instructions provided in the [Dropbox for Business single sign-on article](dropboxforbusiness-tutorial). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other.
+You may also choose to enable SAML-based single sign-on for Dropbox for Business, following the instructions provided in the [Dropbox for Business single sign-on article](dropboxforbusiness-tutorial.md). Single sign-on can be configured independently of automatic user provisioning, though these two features complement each other.
 
 ### Configure automatic user provisioning for Dropbox for Business in Microsoft Entra ID
 
-1. Sign in to the [Azure portal](https://portal.azure.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Azure portal](https://portal.azure.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Microsoft Entra ID** &gt; **Enterprise applications**.
 
-    ![Screenshot of Enterprise applications blade.](common/enterprise-applications.png)
+    ![Screenshot of Enterprise applications blade.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select **Dropbox for Business**.
 
-    ![Screenshot of The Dropbox for Business link in the Applications list](common/all-applications.png)
+    ![Screenshot of The Dropbox for Business link in the Applications list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Provisioning** tab.
 
-    ![Screenshot of the Manage options with the Provisioning option called out.](common/provisioning.png)
+    ![Screenshot of the Manage options with the Provisioning option called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 5. Select **+ New configuration**.
 
-    ![Screenshot of Provisioning tab automatic.](common/application-provisioning.png)
+    ![Screenshot of Provisioning tab automatic.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 6. Under **Authentication** method, select the authentication type from dropdown.
 
     1. For the **workload identity based authentication** method, perform the following steps:
 
-        ![Screenshot of showing the workload identity based authentication.](media/dropboxforbusiness-provisioning-tutorial/authentication.png)
+        ![Screenshot of showing the workload identity based authentication.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dropboxforbusiness-provisioning-tutorial/authentication.png)
 
         a. In the **Application API URL**, paste the application API URL value.
 
@@ -130,7 +130,7 @@ You may also choose to enable SAML-based single sign-on for Dropbox for Business
         d. In the **OAuth token endpoint** and **Client identifier** fields, please input their respective values, please refer to the [Microsoft’s workload identity setup guide](https://github.com/AzureAD/SCIMReferenceCode/blob/master/Workload-Identity-Federation-for-SCIM-Provisioning.md#wif-configuration-flow-3-step-admin-setup).
     2. For **Oauth2 code grant** authentication method, please select the **Authorize** button to complete the authorization.
 
-        ![Screenshot of showing Oauth2 code grant method.](media/dropboxforbusiness-provisioning-tutorial/oauth.png)
+        ![Screenshot of showing Oauth2 code grant method.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dropboxforbusiness-provisioning-tutorial/oauth.png)
 
         Note
 
@@ -141,20 +141,20 @@ You may also choose to enable SAML-based single sign-on for Dropbox for Business
 10. Select the **Edit** icon to edit the properties. Enable notification emails and provide an email to receive quarantine notifications. Enable **Accidental deletions prevention**. Select **Apply** to save the changes.
 11. In the **Notification Email** field, enter the email address of a person who should receive the provisioning error notifications and select the **Send an email notification when a failure occurs** check box.
 
-    ![Screenshot of Provisioning properties.](common/provisioning-properties.png)
+    ![Screenshot of Provisioning properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 12. Select **Attribute Mapping** in the left panel and select **users**.
 13. Review the user attributes that are synchronized from Microsoft Entra ID to Dropbox in the **Attribute Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Dropbox for update operations. Select the **Save** button to commit any changes.
 
-    ![Screenshot of Dropbox User Attributes.](media/dropboxforbusiness-provisioning-tutorial/dropbox-user-attributes.png)
+    ![Screenshot of Dropbox User Attributes.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dropboxforbusiness-provisioning-tutorial/dropbox-user-attributes.png)
 14. Select **Attribute Mapping** in the left panel and select **Groups**.
 15. Review the group attributes that are synchronized from Microsoft Entra ID to Dropbox in the **Attribute Mapping** section. The attributes selected as **Matching** properties are used to match the groups in Dropbox for update operations. Select the **Save** button to commit any changes.
 
-    ![Screenshot of Dropbox Group Attributes.](media/dropboxforbusiness-provisioning-tutorial/dropbox-group-attributes.png)
-16. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-17. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+    ![Screenshot of Dropbox Group Attributes.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dropboxforbusiness-provisioning-tutorial/dropbox-group-attributes.png)
+16. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+17. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 18. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
-For more information on how to read the Microsoft Entra provisioning logs, see [Reporting on automatic user account provisioning](../app-provisioning/check-status-user-account-provisioning).
+For more information on how to read the Microsoft Entra provisioning logs, see [Reporting on automatic user account provisioning](../app-provisioning/check-status-user-account-provisioning.md).
 
 Important
 

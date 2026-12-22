@@ -42,7 +42,7 @@ This article explains how to create the Trusted Domain Object, configure clients
 
 Note
 
-The Trusted Domain Object isn't required for Windows Hello for Business cloud Kerberos trust or for passwordless security key (FIDO2) sign-in to on-premises resources. Those scenarios need only the Microsoft Entra Kerberos server object, which you create with `Set-AzureADKerberosServer` without the `-SetupCloudTrust` parameter. For more information, see [Enable passwordless security key sign-in to on-premises resources](howto-authentication-passwordless-security-key-on-premises).
+The Trusted Domain Object isn't required for Windows Hello for Business cloud Kerberos trust or for passwordless security key (FIDO2) sign-in to on-premises resources. Those scenarios need only the Microsoft Entra Kerberos server object, which you create with `Set-AzureADKerberosServer` without the `-SetupCloudTrust` parameter. For more information, see [Enable passwordless security key sign-in to on-premises resources](howto-authentication-passwordless-security-key-on-premises.md).
 
 ## Prerequisites
 
@@ -75,7 +75,7 @@ You only need to set up the Trusted Domain Object once per domain. If you alread
     5. Installs the PowerShellGet module.
     6. Installs the Azure AD Hybrid Authentication Management PowerShell module.
 
-    Use the Azure AD Hybrid Authentication Management PowerShell module to configure Microsoft Entra Kerberos. For installation and version requirements, see [Install the AzureADHybridAuthenticationManagement module](howto-authentication-passwordless-security-key-on-premises#install-the-azureadhybridauthenticationmanagement-module).
+    Use the Azure AD Hybrid Authentication Management PowerShell module to configure Microsoft Entra Kerberos. For installation and version requirements, see [Install the AzureADHybridAuthenticationManagement module](howto-authentication-passwordless-security-key-on-premises.md#install-the-azureadhybridauthenticationmanagement-module).
 
     ```powershell
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -121,7 +121,7 @@ You only need to set up the Trusted Domain Object once per domain. If you alread
 
     The first time you call a Microsoft Entra Kerberos command, you're prompted for Microsoft Entra ID access. Enter the password for your Microsoft Entra Global Administrator account. If your organization uses another modern authentication method, such as Microsoft Entra multifactor authentication or a smart card, follow the sign-in instructions.
 
-    If Microsoft Entra Kerberos isn't configured, the [Get-AzureADKerberosServer cmdlet](howto-authentication-passwordless-security-key-on-premises#view-and-verify-the-microsoft-entra-kerberos-server) displays empty information:
+    If Microsoft Entra Kerberos isn't configured, the [Get-AzureADKerberosServer cmdlet](howto-authentication-passwordless-security-key-on-premises.md#view-and-verify-the-microsoft-entra-kerberos-server) displays empty information:
 
     ```output
     ID                  :
@@ -160,7 +160,7 @@ You only need to set up the Trusted Domain Object once per domain. If you alread
     ```
 4. Add the Trusted Domain Object.
 
-    Run the [Set-AzureADKerberosServer cmdlet](howto-authentication-passwordless-security-key-on-premises#create-a-kerberos-server-object) with the `-SetupCloudTrust` parameter. If a Microsoft Entra service account doesn't exist, this command creates one. The command creates the Trusted Domain Object only when a Microsoft Entra service account is available.
+    Run the [Set-AzureADKerberosServer cmdlet](howto-authentication-passwordless-security-key-on-premises.md#create-a-kerberos-server-object) with the `-SetupCloudTrust` parameter. If a Microsoft Entra service account doesn't exist, this command creates one. The command creates the Trusted Domain Object only when a Microsoft Entra service account is available.
 
     ```powershell
     Set-AzureADKerberosServer -Domain $domain `
@@ -218,7 +218,7 @@ You only need to set up the Trusted Domain Object once per domain. If you alread
 
 ## Configure clients to retrieve Kerberos tickets
 
-Identify your [Microsoft Entra tenant ID](/en-us/entra/fundamentals/how-to-find-tenant), and use Group Policy to configure every client that needs to retrieve Microsoft Entra Kerberos tickets.
+Identify your [Microsoft Entra tenant ID](../../fundamentals/how-to-find-tenant.md), and use Group Policy to configure every client that needs to retrieve Microsoft Entra Kerberos tickets.
 
 Set **Administrative Templates\System\Kerberos\Specify KDC proxy servers for Kerberos clients** to **Enabled**:
 

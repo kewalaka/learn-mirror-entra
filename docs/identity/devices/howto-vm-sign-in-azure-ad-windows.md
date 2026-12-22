@@ -55,7 +55,7 @@ MDM autoenrollment requires Microsoft Entra ID P1 licenses. Windows Server VMs d
 
 Important
 
-After you enable this capability, your Arc-enabled machine will be Microsoft Entra joined. This scenario is for machines that are planned to not be joined to another domain, like on-premises Active Directory or Microsoft Entra Domain Services. If you need to do so, disconnect the device from Microsoft Entra by uninstalling the extension and instead use the [Entra hybrid join](concept-hybrid-join) solution. If you deploy a supported golden image, you can enable Microsoft Entra ID authentication by installing the extension after the machine is deployed. Device configuration details as part of Conditional Access policy for Entra are not available for Windows Server operating systems.
+After you enable this capability, your Arc-enabled machine will be Microsoft Entra joined. This scenario is for machines that are planned to not be joined to another domain, like on-premises Active Directory or Microsoft Entra Domain Services. If you need to do so, disconnect the device from Microsoft Entra by uninstalling the extension and instead use the [Entra hybrid join](concept-hybrid-join.md) solution. If you deploy a supported golden image, you can enable Microsoft Entra ID authentication by installing the extension after the machine is deployed. Device configuration details as part of Conditional Access policy for Entra are not available for Windows Server operating systems.
 
 Important
 
@@ -107,16 +107,16 @@ Microsoft Azure operated by 21Vianet:
 
 ### Authentication requirements
 
-- **User account type**: Only standard Microsoft Entra user accounts from the same tenant as the azure windows virtual machine are supported. [Guest accounts (B2B users)](../../external-id/what-is-b2b) cannot be used for authentication.
+- **User account type**: Only standard Microsoft Entra user accounts from the same tenant as the azure windows virtual machine are supported. [Guest accounts (B2B users)](../../external-id/what-is-b2b.md) cannot be used for authentication.
 - **Managed identities**: You must enable system-assigned managed identity on your Azure virtual machine before installing the Microsoft Entra sign in virtual machine extension. Managed Identities are stored in a single Microsoft Entra tenant and currently don't support cross directory scenarios.
 - **Role assignments**: Users must be assigned either the **Virtual Machine Administrator Login** or **Virtual Machine User Login** role to sign in to the VM. Having the Owner or Contributor role alone doesn't grant sign-in privileges.
 - **Virtual Machine Administrator Login:** Users who have this role assigned can sign in to an Azure virtual machine with administrator privileges.
 - **Virtual Machine User Login:** Users who have this role assigned can sign in to an Azure virtual machine with regular user privileges.
 - **Authentication methods**:
 
-    - [Passwordless authentication](../authentication/concept-authentication-passkeys-fido2) is recommended and supported via Microsoft Entra credentials
-    - [Password-based authentication](../../architecture/auth-password-based-sso) is supported with proper role assignments
-    - [Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/) is supported using the certificate trust model only (not key trust model)
+    - [Passwordless authentication](../authentication/concept-authentication-passkeys-fido2.md) is recommended and supported via Microsoft Entra credentials
+    - [Password-based authentication](../../architecture/auth-password-based-sso.md) is supported with proper role assignments
+    - [Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/) is supported using the certificate trust model only (not key trust model)
     - Local administrator accounts created manually by adding users to local groups aren't supported
 
 ## Enable Microsoft Entra sign in for a Windows virtual machine in Azure
@@ -128,7 +128,7 @@ To use Microsoft Entra sign in for a Windows virtual machine, you must:
 
 ### Enable Microsoft Entra sign in extension
 
-- [Azure virtual machine running Windows](/en-us/azure/virtual-machines/extensions/features-windows#run-vm-extensions)
+- [Azure virtual machine running Windows](https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/features-windows#run-vm-extensions)
 
 You must enable system-assigned managed identity on your Azure virtual machine before you install the Microsoft Entra sign in virtual machine extension. Managed Identities are stored in a single Microsoft Entra tenant and currently don't support cross directory scenarios.
 
@@ -165,7 +165,7 @@ The following sample demonstrates Azure templates for Azure Virtual Machine exte
 
 ## Configure role assignments
 
-To assign user roles, you must have the [Virtual Machine Data Access Administrator](/en-us/azure/role-based-access-control/built-in-roles#virtual-machine-data-access-administrator-preview) role, or any role that includes the `Microsoft.Authorization/roleAssignments/write` action such as the [Role Based Access Control Administrator](/en-us/azure/role-based-access-control/built-in-roles#role-based-access-control-administrator-preview) role. However, if you use a different role than Virtual Machine Data Access Administrator, we recommend you [add a condition to reduce the permission to create role assignments](/en-us/azure/role-based-access-control/delegate-role-assignments-overview).
+To assign user roles, you must have the [Virtual Machine Data Access Administrator](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#virtual-machine-data-access-administrator-preview) role, or any role that includes the `Microsoft.Authorization/roleAssignments/write` action such as the [Role Based Access Control Administrator](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#role-based-access-control-administrator-preview) role. However, if you use a different role than Virtual Machine Data Access Administrator, we recommend you [add a condition to reduce the permission to create role assignments](https://learn.microsoft.com/en-us/azure/role-based-access-control/delegate-role-assignments-overview).
 
 - **Virtual Machine Administrator Login:** Users who have this role assigned can sign in to an Azure virtual machine with administrator privileges.
 - **Virtual Machine User Login:** Users who have this role assigned can sign in to an Azure virtual machine with regular user privileges.
@@ -180,9 +180,9 @@ An Azure user who has the Owner or Contributor role assigned doesn't automatical
 
 The following documentation provides step-by-step details to add user accounts to role assignments in Azure:
 
-- [Assign Azure roles by using the Azure portal](/en-us/azure/role-based-access-control/role-assignments-portal)
-- [Assign Azure roles by using the Azure CLI](/en-us/azure/role-based-access-control/role-assignments-cli)
-- [Assign Azure roles by using Azure PowerShell](/en-us/azure/role-based-access-control/role-assignments-powershell)
+- [Assign Azure roles by using the Azure portal](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal)
+- [Assign Azure roles by using the Azure CLI](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-cli)
+- [Assign Azure roles by using Azure PowerShell](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-powershell)
 
 ## Sign in by using Microsoft Entra credentials to a Windows VM
 
@@ -207,7 +207,7 @@ When using the **web account to sign in to the remote computer** option, there's
 To connect to the remote computer:
 
 - Launch **Remote Desktop Connection** from Windows Search, or by running `mstsc.exe`.
-- Select **Use a web account to sign in to the remote computer** option in the **Advanced** tab. This option is equivalent to the `enablerdsaadauth` RDP property. For more information, see [Supported RDP properties with Remote Desktop Services](/en-us/windows-server/remote/remote-desktop-services/clients/rdp-files).
+- Select **Use a web account to sign in to the remote computer** option in the **Advanced** tab. This option is equivalent to the `enablerdsaadauth` RDP property. For more information, see [Supported RDP properties with Remote Desktop Services](https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/rdp-files).
 - Specify the name of the remote computer and select **Connect**.
 
 Important
@@ -219,7 +219,7 @@ IP address can't be used with **Use a web account to sign in to the remote compu
 
 Important
 
-If your organization is using [Microsoft Entra Conditional Access](../conditional-access/overview), your device must satisfy the Conditional Access requirements to allow connection to the remote computer. Conditional Access policies might be applied to the application **Microsoft Remote Desktop (a4a365df-50f1-4397-bc59-1a1564b8bb9c)** for controlled access.
+If your organization is using [Microsoft Entra Conditional Access](../conditional-access/overview.md), your device must satisfy the Conditional Access requirements to allow connection to the remote computer. Conditional Access policies might be applied to the application **Microsoft Remote Desktop (a4a365df-50f1-4397-bc59-1a1564b8bb9c)** for controlled access.
 
 Note
 
@@ -227,13 +227,13 @@ The Windows lock screen in the remote session doesn't support Microsoft Entra au
 
 ### Sign in using password/passwordless authentication with Microsoft Entra ID
 
-Both [Password-based authentication](../../architecture/auth-password-based-sso), and [Passwordless authentication](../authentication/concept-authentication-passkeys-fido2) are supported to sign in to Windows virtual machines.
+Both [Password-based authentication](../../architecture/auth-password-based-sso.md), and [Passwordless authentication](../authentication/concept-authentication-passkeys-fido2.md) are supported to sign in to Windows virtual machines.
 
 Important
 
 Remote connection to VMs that are joined to Microsoft Entra ID is allowed only from Windows 10 or later PCs that are either Microsoft Entra registered(minimum required build is 20H1) or Microsoft Entra joined or Microsoft Entra hybrid joined to the *same* directory as the VM. Additionally, to RDP by using Microsoft Entra credentials, users must belong to one of the two Azure roles, Virtual Machine Administrator Login or Virtual Machine User Login.
 
-If you're using a Microsoft Entra registered windows 10 or later PC, you must enter credentials in the `AzureAD\UPN` format (for example, `AzureAD\john@contoso.com`). At this time, you can use Azure Bastion to sign in with Microsoft Entra authentication [via the Azure CLI and the native RDP client mstsc](/en-us/azure/bastion/native-client).
+If you're using a Microsoft Entra registered windows 10 or later PC, you must enter credentials in the `AzureAD\UPN` format (for example, `AzureAD\john@contoso.com`). At this time, you can use Azure Bastion to sign in with Microsoft Entra authentication [via the Azure CLI and the native RDP client mstsc](https://learn.microsoft.com/en-us/azure/bastion/native-client).
 
 To sign in to your Windows Server 2019 virtual machine by using Microsoft Entra ID:
 
@@ -252,9 +252,9 @@ You can save the `.RDP` file locally on your computer to start future remote des
 
 ## Enforce Conditional Access policies
 
-You can enforce Conditional Access policies, such as "[phishing resistant MFA](../conditional-access/policy-admin-phish-resistant-mfa)" or [user sign-in risk check](../conditional-access/policy-all-users-mfa-strength), before users can access Windows Server virtual machines in Azure. To apply a Conditional Access policy, you must select the **Microsoft Azure Windows Virtual Machine Sign-in** app from the cloud apps or actions assignment option.
+You can enforce Conditional Access policies, such as "[phishing resistant MFA](../conditional-access/policy-admin-phish-resistant-mfa.md)" or [user sign-in risk check](../conditional-access/policy-all-users-mfa-strength.md), before users can access Windows Server virtual machines in Azure. To apply a Conditional Access policy, you must select the **Microsoft Azure Windows Virtual Machine Sign-in** app from the cloud apps or actions assignment option.
 
-Conditional Access policies that restrict sign in using device configuration rules aren't supported when connecting from a Windows Server device. For a guide on setting conditional access policies, see: [Tutorial: Secure user sign-in events with Microsoft Entra multifactor authentication](../authentication/tutorial-enable-azure-mfa).
+Conditional Access policies that restrict sign in using device configuration rules aren't supported when connecting from a Windows Server device. For a guide on setting conditional access policies, see: [Tutorial: Secure user sign-in events with Microsoft Entra multifactor authentication](../authentication/tutorial-enable-azure-mfa.md).
 
 Note
 
@@ -269,7 +269,7 @@ Use Azure Policy to:
 
 With this capability, you can use many levels of enforcement. You can flag new and existing Windows Server virtual machines within your environment that don't have Microsoft Entra sign in enabled. You can also use Azure Policy to deploy the Microsoft Entra extension to Windows virtual machines in Azure.
 
-In addition to these capabilities, you can use Azure Policy to detect and flag Windows machines that have unapproved local accounts created on their devices. To learn more, review [Azure Policy](/en-us/azure/governance/policy/overview).
+In addition to these capabilities, you can use Azure Policy to detect and flag Windows machines that have unapproved local accounts created on their devices. To learn more, review [Azure Policy](https://learn.microsoft.com/en-us/azure/governance/policy/overview).
 
 ## Troubleshoot deployment problems
 
@@ -304,7 +304,7 @@ If the AADLoginForWindows extension fails with an error code, you can perform th
 
 ### Device name already exists
 
-If a device object with the same displayName as the hostname of the Azure virtual machine exists, the device fails to join Microsoft Entra with a hostname duplication error. Avoid duplication by [modifying the hostname](/en-us/azure/virtual-network/virtual-networks-viewing-and-modifying-hostnames#modify-a-hostname).
+If a device object with the same displayName as the hostname of the Azure virtual machine exists, the device fails to join Microsoft Entra with a hostname duplication error. Avoid duplication by [modifying the hostname](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-viewing-and-modifying-hostnames#modify-a-hostname).
 
 ### Terminal error code 1007 and exit code -2145648574
 
@@ -359,21 +359,21 @@ RDP sign-in via Microsoft Entra accounts is captured in Event Viewer under the *
 
 You might get the following error message when you initiate a remote desktop connection to your device: "Your account is configured to prevent you from using this device. For more info, contact your system administrator."
 
-![Screenshot of the message that says your account is configured to prevent you from using this device.](media/howto-vm-sign-in-azure-ad-windows/rbac-role-not-assigned.png)
+![Screenshot of the message that says your account is configured to prevent you from using this device.](https://learn.microsoft.com/en-us/entra/identity/devices/media/howto-vm-sign-in-azure-ad-windows/rbac-role-not-assigned.png)
 
 Verify the Azure role-based access control policies that grant the user the Virtual Machine Administrator Login or Virtual Machine User Login role.
 
-If you're having problems with Azure role assignments, see [Troubleshoot Azure role-based access control](/en-us/azure/role-based-access-control/troubleshooting).
+If you're having problems with Azure role assignments, see [Troubleshoot Azure role-based access control](https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshooting).
 
 ### Unauthorized client or password change required
 
 You might get the following error message when you initiate a remote desktop connection to your device: "Your credentials didn't work."
 
-![Screenshot of the message that says your credentials did not work.](media/howto-vm-sign-in-azure-ad-windows/your-credentials-did-not-work.png)
+![Screenshot of the message that says your credentials did not work.](https://learn.microsoft.com/en-us/entra/identity/devices/media/howto-vm-sign-in-azure-ad-windows/your-credentials-did-not-work.png)
 
 Try these solutions:
 
-- The Windows 10 or later PC that you're using to initiate the remote desktop connection must be Microsoft Entra joined, or Microsoft Entra hybrid joined to the same Microsoft Entra directory. For more information about device identity, see the article [What is a device identity?](overview).
+- The Windows 10 or later PC that you're using to initiate the remote desktop connection must be Microsoft Entra joined, or Microsoft Entra hybrid joined to the same Microsoft Entra directory. For more information about device identity, see the article [What is a device identity?](overview.md).
 
     Windows 10 Build 20H1 added support for a Microsoft Entra registered PC to initiate an RDP connection to your virtual machine. When you're using a client device that's Microsoft Entra registered (not Microsoft Entra joined or Microsoft Entra hybrid joined) as the RDP client to initiate connections to your virtual machine, you must enter credentials in the format `AzureAD\UPN` (for example, `AzureAD\john@contoso.com`).
 
@@ -395,7 +395,7 @@ Try these solutions:
 There are multiple ways to resolve the issue:
 
 1. Modify the HOSTS entry on client machine, add an A DNS record that points the correct device name (confirm from AAD Device record) to the IP of target machine. Use that device name in mstsc.
-2. Check if the target machine is managed and if the hostname is set through Group Policy or MDM via the DNS Client PrimaryDnsSuffix value [ADMX_DnsClient Policy CSP | Microsoft Learn](/en-us/windows/client-management/mdm/policy-csp-admx-dnsclient#dns_primarydnssuffix). If this is set and is incorrect, it needs to be removed or set correctly.
+2. Check if the target machine is managed and if the hostname is set through Group Policy or MDM via the DNS Client PrimaryDnsSuffix value [ADMX_DnsClient Policy CSP | Microsoft Learn](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-dnsclient#dns_primarydnssuffix). If this is set and is incorrect, it needs to be removed or set correctly.
 3. When customer requires to use FQDN to connect but AAD Device name is a short name, login to the target machine via local admin, add a “**Primary DNS Suffix**” for their domain suffix. Detailed instructions:
 
 - Navigate to **Advanced System Settings/System Properties** -&gt;\*\* Computer Name\*\* tab -&gt; select the "**Change**" button to rename the computer -&gt; select "**More**..." under the existing computer name -&gt; Type in your domain name and select **OK** -&gt; Save and reboot.
@@ -409,17 +409,17 @@ In such case, when Primary DNS Suffix is added, the Device-Sync scheduled task i
 
 You might see the following error message when you initiate a remote desktop connection to your device: "The sign-in method you're trying to use isn't allowed. Try a different sign-in method or contact your system administrator."
 
-![Screenshot of the message that says the sign-in method you're trying to use isn't allowed.](media/howto-vm-sign-in-azure-ad-windows/mfa-sign-in-method-required.png)
+![Screenshot of the message that says the sign-in method you're trying to use isn't allowed.](https://learn.microsoft.com/en-us/entra/identity/devices/media/howto-vm-sign-in-azure-ad-windows/mfa-sign-in-method-required.png)
 
 If you configure a Conditional Access policy that requires MFA, you need to ensure that the device initiating the connection uses strong authentication such as Windows Hello.
 
 Another MFA-related error message is the one described previously: "Your credentials didn't work."
 
-![Screenshot of the message that says your credentials didn't work.](media/howto-vm-sign-in-azure-ad-windows/your-credentials-did-not-work.png)
+![Screenshot of the message that says your credentials didn't work.](https://learn.microsoft.com/en-us/entra/identity/devices/media/howto-vm-sign-in-azure-ad-windows/your-credentials-did-not-work.png)
 
-If you configure a legacy per-user **Enabled/Enforced Microsoft Entra multifactor authentication** setting and you see the error, you can resolve the problem by removing the per-user MFA setting. For more information, see the article [Enable per-user Microsoft Entra multifactor authentication to secure sign-in events](../authentication/howto-mfa-userstates).
+If you configure a legacy per-user **Enabled/Enforced Microsoft Entra multifactor authentication** setting and you see the error, you can resolve the problem by removing the per-user MFA setting. For more information, see the article [Enable per-user Microsoft Entra multifactor authentication to secure sign-in events](../authentication/howto-mfa-userstates.md).
 
-If Windows Hello for Business isn't an option, configure a Conditional Access policy that excludes the Microsoft Azure Windows Virtual Machine Sign-in app. To learn more about Windows Hello for Business, see [Windows Hello for Business overview](/en-us/windows/security/identity-protection/hello-for-business/hello-identity-verification).
+If Windows Hello for Business isn't an option, configure a Conditional Access policy that excludes the Microsoft Azure Windows Virtual Machine Sign-in app. To learn more about Windows Hello for Business, see [Windows Hello for Business overview](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-identity-verification).
 
 Support for biometric authentication with RDP was added in Windows 10 version 1809. Using Windows Hello for Business authentication during RDP is available for deployments that use a certificate trust model or key trust model.
 
@@ -429,13 +429,13 @@ Share your feedback about this feature or report problems with using it on the [
 
 If the Microsoft Azure Windows Virtual Machine Sign-in application is missing from Conditional Access, make sure that the application is in the tenant:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Remove the filters to see all applications, and search for **VM**. If you don't see **Microsoft Azure Windows Virtual Machine Sign-in** as a result, the service principal is missing from the tenant.
 
 Another way to verify it is via Graph PowerShell:
 
-1. [Install the Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation).
+1. [Install the Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 2. Run `Connect-MgGraph -Scopes "ServicePrincipalEndpoint.ReadWrite.All"`, followed by `"Application.ReadWrite.All"`.
 3. Sign in with a Global Administrator account.
 4. Consent to the permission prompt.

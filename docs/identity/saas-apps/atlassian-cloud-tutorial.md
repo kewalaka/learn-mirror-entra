@@ -41,7 +41,7 @@ In this article, you learn how to integrate Atlassian Cloud with Microsoft Entra
 - Enable your users to be automatically signed-in to Atlassian Cloud with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Atlassian Cloud is available in the following [national cloud deployments](/en-us/graph/deployments).
+Atlassian Cloud is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Atlassian Cloud single sign-on (SSO) enabled subscription.
 - To enable Security Assertion Markup Language (SAML) single sign-on for Atlassian Cloud products, you need to set up Atlassian Access. Learn more about [Atlassian Access](https://www.atlassian.com/enterprise/cloud/identity-manager).
@@ -65,18 +65,18 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - Atlassian Cloud supports **SP and IDP** initiated SSO.
-- Atlassian Cloud supports [Automatic user provisioning and deprovisioning](atlassian-cloud-provisioning-tutorial).
+- Atlassian Cloud supports [Automatic user provisioning and deprovisioning](atlassian-cloud-provisioning-tutorial.md).
 
 ## Add Atlassian Cloud from the gallery
 
 To configure the integration of Atlassian Cloud into Microsoft Entra ID, you need to add Atlassian Cloud from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Atlassian Cloud** in the search box.
 4. Select **Atlassian Cloud** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. You can learn more about Microsoft 365 wizards [here](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides?view=o365-worldwide&amp;preserve-view=true).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. You can learn more about Microsoft 365 wizards [here](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides?view=o365-worldwide&preserve-view=true).
 
 ## Configure and test Microsoft Entra SSO
 
@@ -99,8 +99,8 @@ Follow these steps to enable Microsoft Entra SSO.
 3. Enter the **Directory name** and select **Add** button.
 4. Select **Set up SAML single sign-on** button to connect your identity provider to Atlassian organization.
 
-    ![Screenshot shows the Security of identity provider.](media/atlassian-cloud-tutorial/provider.png)
-5. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+    ![Screenshot shows the Security of identity provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/atlassian-cloud-tutorial/provider.png)
+5. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 6. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Atlassian Cloud** application integration page. Find the **Manage** section. Under **Getting Started**, select **Set up single sign-on**.
 7. On the **Select a Single sign-on method** page, select **SAML**.
 8. On the **Set up Single Sign-On with SAML** page, scroll down to **Set up Atlassian Cloud**.
@@ -111,12 +111,12 @@ Follow these steps to enable Microsoft Entra SSO.
 
     c. Copy **Microsoft Entra Identifier** value from Azure portal, paste it in the **Identity provider Entity ID** textbox in Atlassian.
 
-    ![Screenshot shows the Configuration values.](media/atlassian-cloud-tutorial/metadata.png)
+    ![Screenshot shows the Configuration values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/atlassian-cloud-tutorial/metadata.png)
 9. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![signing Certificate](media/atlassian-cloud-tutorial/certificate.png)
+    ![signing Certificate](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/atlassian-cloud-tutorial/certificate.png)
 
-    ![Screenshot shows the Certificate in Azure.](media/atlassian-cloud-tutorial/entity.png)
+    ![Screenshot shows the Certificate in Azure.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/atlassian-cloud-tutorial/entity.png)
 10. Save the SAML Configuration and select **Next** in Atlassian.
 11. On the **Basic SAML Configuration** section, perform the following steps.
 
@@ -126,42 +126,42 @@ Follow these steps to enable Microsoft Entra SSO.
 
     c. Select **Next**.
 
-    ![Screenshot shows the Service provider images.](media/atlassian-cloud-tutorial/steps.png)
+    ![Screenshot shows the Service provider images.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/atlassian-cloud-tutorial/steps.png)
 
-    ![Screenshot shows the Service provider Values.](media/atlassian-cloud-tutorial/provide.png)
+    ![Screenshot shows the Service provider Values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/atlassian-cloud-tutorial/provide.png)
 12. Your Atlassian Cloud application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. You can edit the attribute mapping by selecting **Edit** icon.
 
-    ![attributes](media/atlassian-cloud-tutorial/edit-attribute.png)
+    ![attributes](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/atlassian-cloud-tutorial/edit-attribute.png)
 
     1. Attribute mapping for a Microsoft Entra tenant with a Microsoft 365 license.
 
         a. Select the **Unique User Identifier (Name ID)** claim.
 
-        ![attributes and claims](media/atlassian-cloud-tutorial/user-attributes-and-claims.png)
+        ![attributes and claims](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/atlassian-cloud-tutorial/user-attributes-and-claims.png)
 
         b. Atlassian Cloud expects the **nameidentifier** (**Unique User Identifier**) to be mapped to the user's email (**user.mail**). Edit the **Source attribute** and change it to **user.mail**. Save the changes to the claim.
 
-        ![unique user ID](media/atlassian-cloud-tutorial/unique-user-identifier.png)
+        ![unique user ID](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/atlassian-cloud-tutorial/unique-user-identifier.png)
 
         c. The final attribute mappings should look as follows.
 
-        ![image 2](media/atlassian-cloud-tutorial/attributes.png)
+        ![image 2](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/atlassian-cloud-tutorial/attributes.png)
     2. Attribute mapping for a Microsoft Entra tenant without a Microsoft 365 license.
 
         a. Select the `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress` claim.
 
-        ![image 3](media/atlassian-cloud-tutorial/claims.png)
+        ![image 3](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/atlassian-cloud-tutorial/claims.png)
 
         b. While Azure doesn't populate the **user.mail** attribute for users created in Microsoft Entra tenants without Microsoft 365 licenses and stores the email for such users in **userprincipalname** attribute. Atlassian Cloud expects the **nameidentifier** (**Unique User Identifier**) to be mapped to the user's email (**user.userprincipalname**). Edit the **Source attribute** and change it to **user.userprincipalname**. Save the changes to the claim.
 
-        ![Set email](media/atlassian-cloud-tutorial/save-claims.png)
+        ![Set email](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/atlassian-cloud-tutorial/save-claims.png)
 
         c. The final attribute mappings should look as follows.
 
-        ![image 4](media/atlassian-cloud-tutorial/final-attributes.png)
+        ![image 4](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/atlassian-cloud-tutorial/final-attributes.png)
 13. Select **Stop and save SAML** button.
 
-    ![Screenshot shows the image of saving configuration.](media/atlassian-cloud-tutorial/continue.png)
+    ![Screenshot shows the image of saving configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/atlassian-cloud-tutorial/continue.png)
 14. To enforce SAML single sign-on in an authentication policy, perform the following steps.
 
     a. From the **Atlassian Admin** Portal, select **Security** tab and select **Authentication policies**.
@@ -172,7 +172,7 @@ Follow these steps to enable Microsoft Entra SSO.
 
     d. Select **Update**.
 
-    ![Screenshot showing Authentication policies.](media/atlassian-cloud-tutorial/policy.png)
+    ![Screenshot showing Authentication policies.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/atlassian-cloud-tutorial/policy.png)
 
     Note
 
@@ -180,7 +180,7 @@ Follow these steps to enable Microsoft Entra SSO.
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ### Create Atlassian Cloud test user
 
@@ -188,10 +188,10 @@ To enable Microsoft Entra users sign in to Atlassian Cloud, provision the user a
 
 1. Go to **Products** tab, select **Users** and select **Invite users**.
 
-    ![The Atlassian Cloud Users link](media/atlassian-cloud-tutorial/users.png)
+    ![The Atlassian Cloud Users link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/atlassian-cloud-tutorial/users.png)
 2. In the **Email address** textbox, enter the user's email address, and then select **Invite user**.
 
-    ![Create an Atlassian Cloud user](media/atlassian-cloud-tutorial/invite-users.png)
+    ![Create an Atlassian Cloud user](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/atlassian-cloud-tutorial/invite-users.png)
 
 ### Test SSO
 
@@ -210,4 +210,4 @@ You can also use Microsoft My Apps to test the application in any mode. When you
 
 ## Discover existing users in Atlassian Cloud
 
-Prior to integration with Microsoft Entra, your Atlassian account may already have one or more users. Using the account discovery functionality, you can generate a report of all the users in Atlassian Cloud, identify which users have matching accounts in Entra, and which users are local to Atlassian Cloud with one click. Learn more about the account discovery functionality [here](../app-provisioning/how-to-account-discovery). This enables you to simplify onboarding to Entra, while also periodically monitoring for unauthorized access.
+Prior to integration with Microsoft Entra, your Atlassian account may already have one or more users. Using the account discovery functionality, you can generate a report of all the users in Atlassian Cloud, identify which users have matching accounts in Entra, and which users are local to Atlassian Cloud with one click. Learn more about the account discovery functionality [here](../app-provisioning/how-to-account-discovery.md). This enables you to simplify onboarding to Entra, while also periodically monitoring for unauthorized access.

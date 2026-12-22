@@ -71,9 +71,9 @@ Registration and passwordless sign in with Microsoft Entra doesn't require a lic
 
 ### Integrate apps with Microsoft Entra ID
 
-Microsoft Entra ID is a cloud-based Identity and Access Management (IAM) service that integrates with many types of applications, including Software-as-a-Service (SaaS) apps, line-of-business (LOB) apps, on-premises apps, and more. You need to integrate your applications with Microsoft Entra ID to get the most benefit from your investment in passwordless and phishing-resistant authentication. As you integrate more apps with Microsoft Entra ID, you can protect more of your environment with Conditional Access policies that enforce the use of phishing-resistant authentication methods. To learn more about how to integrate apps with Microsoft Entra ID, see [Five steps to integrate your apps with Microsoft Entra ID](../../fundamentals/five-steps-to-full-application-integration).
+Microsoft Entra ID is a cloud-based Identity and Access Management (IAM) service that integrates with many types of applications, including Software-as-a-Service (SaaS) apps, line-of-business (LOB) apps, on-premises apps, and more. You need to integrate your applications with Microsoft Entra ID to get the most benefit from your investment in passwordless and phishing-resistant authentication. As you integrate more apps with Microsoft Entra ID, you can protect more of your environment with Conditional Access policies that enforce the use of phishing-resistant authentication methods. To learn more about how to integrate apps with Microsoft Entra ID, see [Five steps to integrate your apps with Microsoft Entra ID](../../fundamentals/five-steps-to-full-application-integration.md).
 
-When you develop your own applications, follow the developer guidance for supporting passwordless and phishing-resistant authentication. For more information, see [Support passwordless authentication with FIDO2 keys in apps you develop](../../identity-platform/support-fido2-authentication).
+When you develop your own applications, follow the developer guidance for supporting passwordless and phishing-resistant authentication. For more information, see [Support passwordless authentication with FIDO2 keys in apps you develop](../../identity-platform/support-fido2-authentication.md).
 
 ### Required roles
 
@@ -81,9 +81,9 @@ The following table lists least privileged role requirements for phishing-resist
 
 | Microsoft Entra role | Description |
 | --- | --- |
-| [User Administrator](../role-based-access-control/permissions-reference#user-administrator) | To implement combined registration experience |
-| [Authentication Administrator](../role-based-access-control/permissions-reference#authentication-administrator) | To implement and manage authentication methods |
-| [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) | To implement and manage the Authentication methods policy |
+| [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator) | To implement combined registration experience |
+| [Authentication Administrator](../role-based-access-control/permissions-reference.md#authentication-administrator) | To implement and manage authentication methods |
+| [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) | To implement and manage the Authentication methods policy |
 | User | To configure Authenticator app on device; to enroll security key device for web or Windows 10/11 sign-in |
 
 ### Customer stakeholder teams

@@ -36,17 +36,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Investigate identity risk in Microsoft Security Copilot
 
-[Microsoft Security Copilot](/en-us/security-copilot/microsoft-security-copilot) gets insights from your Microsoft Entra data through many different skills, such as Get Entra Risky Users and Get Audit Logs. IT admins and security operations center (SOC) analysts can use these skills and others to gain the right context to help investigate and remediate identity-based incidents using natural language prompts.
+[Microsoft Security Copilot](https://learn.microsoft.com/en-us/security-copilot/microsoft-security-copilot) gets insights from your Microsoft Entra data through many different skills, such as Get Entra Risky Users and Get Audit Logs. IT admins and security operations center (SOC) analysts can use these skills and others to gain the right context to help investigate and remediate identity-based incidents using natural language prompts.
 
 This article describes how a SOC analyst or IT admin could use the Microsoft Entra skills to investigate a potential security incident.
 
 ## Prerequisites
 
-- A tenant with Security Copilot enabled. Refer to [Get started with Microsoft Security Copilot](/en-us/copilot/security/get-started-security-copilot#option-2-provision-capacity-in-azure) for more information.
+- A tenant with Security Copilot enabled. Refer to [Get started with Microsoft Security Copilot](https://learn.microsoft.com/en-us/copilot/security/get-started-security-copilot#option-2-provision-capacity-in-azure) for more information.
 
 ## Scenario and investigation
 
-Natasha, a security operations center (SOC) analyst at Woodgrove Bank, receives an alert about a potential identity-based security incident. The alert indicates suspicious activity from a user account that has been flagged as a risky user. She starts her investigation and signs in to [Microsoft Security Copilot](https://securitycopilot.microsoft.com/) or the [Microsoft Entra admin center](https://entra.microsoft.com). In order to view user, group, risky user, sign-in logs, audit-logs, and diagnostic logs details, she signs in as at least a [Security Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#security-reader). She can use Microsoft Security Copilot to activate this role if she is blocked due to a lack of permissions to perform certain actions:
+Natasha, a security operations center (SOC) analyst at Woodgrove Bank, receives an alert about a potential identity-based security incident. The alert indicates suspicious activity from a user account that has been flagged as a risky user. She starts her investigation and signs in to [Microsoft Security Copilot](https://securitycopilot.microsoft.com/) or the [Microsoft Entra admin center](https://entra.microsoft.com). In order to view user, group, risky user, sign-in logs, audit-logs, and diagnostic logs details, she signs in as at least a [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader). She can use Microsoft Security Copilot to activate this role if she is blocked due to a lack of permissions to perform certain actions:
 
 - *Activate the {required role} so that I can perform {desired task}.*
 
@@ -112,4 +112,4 @@ After completing her tasks with Microsoft Security Copilot, Natasha needs to dea
 
 By using Security Copilot, Natasha is able to gather comprehensive information about the user, sign-in activities, audit logs, risky user detections, group memberships, and system diagnostics. After completing her investigation, Natasha needs to take action to remediate the risky user or unblock them.
 
-She reads about [risk remediation](/en-us/entra/id-protection/howto-identity-protection-remediate-unblock#risk-remediation), [unblocking users](/en-us/entra/id-protection/howto-identity-protection-remediate-unblock#unblocking-users), and [response playbooks](/en-us/security/operations/incident-response-playbooks) to determine possible actions to take next.
+She reads about [risk remediation](../id-protection/howto-identity-protection-remediate-unblock.md#risk-remediation), [unblocking users](../id-protection/howto-identity-protection-remediate-unblock.md#unblocking-users), and [response playbooks](https://learn.microsoft.com/en-us/security/operations/incident-response-playbooks) to determine possible actions to take next.

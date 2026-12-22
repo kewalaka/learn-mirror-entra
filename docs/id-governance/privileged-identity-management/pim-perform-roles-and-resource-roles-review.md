@@ -40,7 +40,7 @@ Privileged Identity Management (PIM) simplifies how enterprises manage privilege
 
 If you're assigned to an administrative role, your organization's Privileged Role Administrator may ask you to regularly confirm that you still need that role for your job. You might get an email that includes a link, or you can go straight to the [Microsoft Entra admin center](https://entra.microsoft.com) and begin.
 
-If you're at least a Privileged Role Administrator interested in access reviews, get more details at [How to start an access review](pim-create-roles-and-resource-roles-review).
+If you're at least a Privileged Role Administrator interested in access reviews, get more details at [How to start an access review](pim-create-roles-and-resource-roles-review.md).
 
 ## Approve or deny access
 
@@ -56,8 +56,8 @@ Follow these steps to find and complete the access review:
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **Review access**.
 3. If you have any pending access reviews, they appear in the access reviews page.
 
-    [![Screenshot of Privileged Identity Management application, with Review access pane selected for Microsoft Entra roles.](media/pim-perform-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-ad-complete.png)](media/pim-perform-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-ad-complete.png#lightbox)
+    [![Screenshot of Privileged Identity Management application, with Review access pane selected for Microsoft Entra roles.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-perform-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-ad-complete.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-perform-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-ad-complete.png#lightbox)
 4. Select the review you want to complete.
 5. Choose **Approve** or **Deny**. In the **Provide a reason box**, enter a business justification for your decision as needed.
 
-    [![Screenshot of Privileged Identity Management application, with the selected Access Review for Microsoft Entra roles.](media/pim-perform-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-ad-completed.png)](media/pim-perform-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-ad-completed.png#lightbox)
+    [![Screenshot of Privileged Identity Management application, with the selected Access Review for Microsoft Entra roles.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-perform-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-ad-completed.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-perform-azure-ad-roles-and-resource-roles-review/rbac-access-review-azure-ad-completed.png#lightbox)

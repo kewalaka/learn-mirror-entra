@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Access Microsoft 365 as an agent's user account with the Auth SDK sidecar - Microsoft Entra Agent ID
 
-Some Microsoft 365 scenarios require a user object rather than an application identity. Use an [agent's user account](agent-users) when an autonomous agent needs capabilities such as:
+Some Microsoft 365 scenarios require a user object rather than an application identity. Use an [agent's user account](agent-users.md) when an autonomous agent needs capabilities such as:
 
 - Membership in a Microsoft Teams team.
 - An Exchange Online mailbox.
@@ -45,9 +45,9 @@ Don't use an agent's user account when the service supports the required applica
 
 ## Configure the account
 
-1. [Create an agent's user account](create-delete-agent-user-account) and associate it with the Agent ID.
+1. [Create an agent's user account](create-delete-agent-user-account.md) and associate it with the Agent ID.
 2. Assign only the licenses and service access required by the scenario.
-3. [Grant the Agent ID the delegated permissions](grant-agent-access-microsoft-365) required by the Microsoft 365 workload, such as `Mail.ReadWrite` or `Files.ReadWrite`.
+3. [Grant the Agent ID the delegated permissions](grant-agent-access-microsoft-365.md) required by the Microsoft 365 workload, such as `Mail.ReadWrite` or `Files.ReadWrite`.
 4. Configure the Microsoft 365 API in the sidecar.
 5. Record the Agent ID and the agent user's object ID or user principal name.
 
@@ -161,7 +161,7 @@ Keep `SIDECAR_URL` on loopback in the shared network namespace. Treat `authoriza
 
 The access token doesn't add the agent user to a team, create a mailbox, share a file, or assign a license. Configure those resources through their supported administration or Microsoft Graph APIs:
 
-- [Add a member to a team](/en-us/graph/api/team-post-members)
-- [Create user mailboxes in Exchange Online](/en-us/exchange/recipients-in-exchange-online/create-user-mailboxes)
-- [Share a drive item](/en-us/graph/api/driveitem-invite)
-- [Assign a license to a user](/en-us/graph/api/user-assignlicense)
+- [Add a member to a team](https://learn.microsoft.com/en-us/graph/api/team-post-members)
+- [Create user mailboxes in Exchange Online](https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/create-user-mailboxes)
+- [Share a drive item](https://learn.microsoft.com/en-us/graph/api/driveitem-invite)
+- [Assign a license to a user](https://learn.microsoft.com/en-us/graph/api/user-assignlicense)

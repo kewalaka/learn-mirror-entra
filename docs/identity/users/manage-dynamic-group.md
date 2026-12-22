@@ -55,7 +55,7 @@ The three biggest factors that influence processing and can cause membership upd
 
 Note
 
-Stale devices and inactive user accounts can remain in scope for dynamic membership rules and can be added to groups when they satisfy the rule conditions. Review and clean up [stale devices](/en-us/entra/identity/devices/manage-stale-devices) and [inactive users](/en-us/entra/identity/monitoring-health/howto-manage-inactive-user-accounts) so your dynamic groups include only the objects you intend to manage.
+Stale devices and inactive user accounts can remain in scope for dynamic membership rules and can be added to groups when they satisfy the rule conditions. Review and clean up [stale devices](../devices/manage-stale-devices.md) and [inactive users](../monitoring-health/howto-manage-inactive-user-accounts.md) so your dynamic groups include only the objects you intend to manage.
 
 ## Best practices for dynamic membership groups in your tenant
 
@@ -81,9 +81,9 @@ Don't unpause the groups immediately. Wait a minimum of 24 hours to allow group 
 - Avoid the use of the `Match` operator in rules as much as possible. Instead, use the `StartsWith`, `Equals`, or `EndsWith` operator.
 - Avoid the use of the `Contains` operator in rules as much as possible. It can lead to increased processing time.
 - Use fewer `-or` operators. Instead, use the `-in` operator to group rules into a single criterion. Grouping rules makes them easier to evaluate.
-- The earlier [`memberOf` preview](groups-dynamic-rule-member-of) was deprecated because it could slow dynamic membership processing for the tenant. MemberOf Next uses separate processing on a twice-daily schedule. For requirements and migration guidance, see [Move existing MemberOf groups to MemberOf Next](groups-dynamic-rule-advanced#move-existing-memberof-groups-to-memberof-next).
+- The earlier [`memberOf` preview](groups-dynamic-rule-member-of.md) was deprecated because it could slow dynamic membership processing for the tenant. MemberOf Next uses separate processing on a twice-daily schedule. For requirements and migration guidance, see [Move existing MemberOf groups to MemberOf Next](groups-dynamic-rule-advanced.md#move-existing-memberof-groups-to-memberof-next).
 
-For more help with optimizing dynamic group processing, review [Create simpler, more efficient rules for dynamic membership groups in Microsoft Entra ID](groups-dynamic-rule-more-efficient).
+For more help with optimizing dynamic group processing, review [Create simpler, more efficient rules for dynamic membership groups in Microsoft Entra ID](groups-dynamic-rule-more-efficient.md).
 
 ## Summary
 

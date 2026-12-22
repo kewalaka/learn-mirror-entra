@@ -42,38 +42,38 @@ The set of restrictions available to configure includes:
 
 | Restriction name | Description | Security value | Availability |
 | --- | --- | --- | --- |
-| asymmetricKeyLifetime | Enforce a max lifetime range for an asymmetric key (certificate). | Reduces security risk from long-lived credentials | Can be configured through [app management policy APIs](/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&amp;preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). Referred to as `Restrict max certificate lifetime` in the Microsoft Entra admin center. |
-| audiences | Restricts creation or promotion of apps based on signInAudience values. | Prevents unsanctioned multitenant or consumer-facing applications | Can be configured through [app management policy APIs](/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&amp;preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). Referred to as `Block multitenant applications` and `Block consumer account applications` in the Microsoft Entra admin center. |
-| credentialAddition | Block new credentials on service principals, subject to configured exclusions. | Reduces security risk from credentials managed separately from the backing application | Can be configured through [app management policy APIs](../../identity-platform/service-principal-credential-restrictions#microsoft-graph-representation) and the [Microsoft Entra admin center](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/AppPolicies.ReactView). Referred to as **Block service principal credentials** under **Service principal credential restrictions** in the Microsoft Entra admin center. |
-| customPasswordAddition | Restrict a custom password secret on application or service principal. | Prevents new user-provided app passwords, which are more easily compromised than system-generated ones | Can be configured through [app management policy APIs](/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&amp;preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). Referred to as `Block custom passwords` in the Microsoft Entra admin center. |
-| foreignServicePrincipalCredentialAddition | Block new credentials on service principals whose backing application is homed in another tenant. | Reduces the risk of attacker persistence through credentials on foreign service principals | Can be configured through [app management policy APIs](../../identity-platform/service-principal-credential-restrictions#microsoft-graph-representation) and the [Microsoft Entra admin center](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/AppPolicies.ReactView). Referred to as **Block foreign service principal credentials** under **Service principal credential restrictions** in the Microsoft Entra admin center. |
-| nonDefaultUriAddition | Block new identifier URIs for apps unless they're one of the default formats `api://{appId}` or `api://{tenantId}/{appId}`. | Reduces security risk from improper audience validation | Can be configured through [app management policy APIs](/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&amp;preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). Referred to as `Block custom identifier URIs` in the Microsoft Entra admin center. |
-| uriAdditionWithoutUniqueTenantIdentifier | Block new identifier URIs for apps unless they're one of the [secure formats](https://aka.ms/identifier-uri-policy). | Reduces security risk from audience overlap | Can be configured through [app management policy APIs](/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&amp;preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). Referred to as **Block identifier URIs without unique tenant identifiers** in the Microsoft Entra admin center. |
-| passwordAddition | Block the addition of new passwords (also referred to as secrets) on applications altogether. | Prevents new passwords, which are the most easily compromised form of credential | Can be configured through [app management policy APIs](/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&amp;preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). In the Microsoft Entra admin center, combined with the `symmetricKeyAddition` restriction under the `Block password addition` setting. |
-| passwordLifetime | Enforce a max lifetime range for a password secret. | Reduces security risk from long-lived credentials | Can be configured through [app management policy APIs](/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&amp;preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). In the Microsoft Entra admin center, combined with the `symmetricKeyLifetime` restriction under the `Restrict max password lifetime` setting. |
-| symmetricKeyAddition | Restrict symmetric keys on applications. | Prevents new symmetric keys, which are effectively passwords - the most easily compromised form of credential | Can be configured through [app management policy APIs](/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&amp;preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). In the Microsoft Entra admin center, combined with the `passwordAddition` restriction under the `Block password addition` setting. |
-| symmetricKeyLifetime | Enforce a max lifetime range for a symmetric key. | Reduces security risk from long-lived credentials | Can be configured through [app management policy APIs](/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&amp;preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). In the Microsoft Entra admin center, combined with the `passwordLifetime` restriction under the `Restrict max password lifetime` setting. |
-| trustedCertificateAuthority | Block new certificate credentials if the issuer isn't listed in the trusted certificate authority list. | Ensures only trusted CAs are used by apps in your tenant | Can be configured through [app management policy APIs](/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&amp;preserve-view=true). |
-| uriWithBlockedScheme | Block specified schemes in redirect URIs, with optional URI-format exceptions. | Prevents new redirect URIs from using unwanted schemes | Configure through [Microsoft Graph](/en-us/graph/api/resources/redirecturiblockedschemeconfiguration?view=graph-rest-beta&amp;preserve-view=true) or **Block redirect URI schemes** in the Microsoft Entra admin center. |
-| uriWithoutAllowedScheme | Allow only specified schemes in redirect URIs. | Limits new redirect URIs to approved schemes | Configure through [Microsoft Graph](/en-us/graph/api/resources/redirecturiallowedschemeconfiguration?view=graph-rest-beta&amp;preserve-view=true) or **Require specific redirect URI schemes** in the Microsoft Entra admin center. |
-| uriWithBlockedDomain | Block specified domains and their subdomains in redirect URIs. | Prevents new redirect URIs from using unwanted destinations | Configure through [Microsoft Graph](/en-us/graph/api/resources/redirecturiblockeddomainconfiguration?view=graph-rest-beta&amp;preserve-view=true) or **Block redirect URI domains** in the Microsoft Entra admin center. |
-| uriWithoutAllowedDomain | Allow only specified domains and their subdomains in redirect URIs. | Limits new redirect URIs to approved destinations | Configure through [Microsoft Graph](/en-us/graph/api/resources/redirecturialloweddomainconfiguration?view=graph-rest-beta&amp;preserve-view=true) or **Require specific redirect URI domains** in the Microsoft Entra admin center. |
-| uriWithWildcard | Restrict wildcards in redirect URIs, with optional path exceptions. | Reduces the risk from overly broad redirect URI matching | Configure through [Microsoft Graph](/en-us/graph/api/resources/redirecturiwildcardconfiguration?view=graph-rest-beta&amp;preserve-view=true) or **Block redirect URIs with wildcards** in the Microsoft Entra admin center. |
+| asymmetricKeyLifetime | Enforce a max lifetime range for an asymmetric key (certificate). | Reduces security risk from long-lived credentials | Can be configured through [app management policy APIs](https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). Referred to as `Restrict max certificate lifetime` in the Microsoft Entra admin center. |
+| audiences | Restricts creation or promotion of apps based on signInAudience values. | Prevents unsanctioned multitenant or consumer-facing applications | Can be configured through [app management policy APIs](https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). Referred to as `Block multitenant applications` and `Block consumer account applications` in the Microsoft Entra admin center. |
+| credentialAddition | Block new credentials on service principals, subject to configured exclusions. | Reduces security risk from credentials managed separately from the backing application | Can be configured through [app management policy APIs](../../identity-platform/service-principal-credential-restrictions.md#microsoft-graph-representation) and the [Microsoft Entra admin center](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/AppPolicies.ReactView). Referred to as **Block service principal credentials** under **Service principal credential restrictions** in the Microsoft Entra admin center. |
+| customPasswordAddition | Restrict a custom password secret on application or service principal. | Prevents new user-provided app passwords, which are more easily compromised than system-generated ones | Can be configured through [app management policy APIs](https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). Referred to as `Block custom passwords` in the Microsoft Entra admin center. |
+| foreignServicePrincipalCredentialAddition | Block new credentials on service principals whose backing application is homed in another tenant. | Reduces the risk of attacker persistence through credentials on foreign service principals | Can be configured through [app management policy APIs](../../identity-platform/service-principal-credential-restrictions.md#microsoft-graph-representation) and the [Microsoft Entra admin center](https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/AppPolicies.ReactView). Referred to as **Block foreign service principal credentials** under **Service principal credential restrictions** in the Microsoft Entra admin center. |
+| nonDefaultUriAddition | Block new identifier URIs for apps unless they're one of the default formats `api://{appId}` or `api://{tenantId}/{appId}`. | Reduces security risk from improper audience validation | Can be configured through [app management policy APIs](https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). Referred to as `Block custom identifier URIs` in the Microsoft Entra admin center. |
+| uriAdditionWithoutUniqueTenantIdentifier | Block new identifier URIs for apps unless they're one of the [secure formats](https://aka.ms/identifier-uri-policy). | Reduces security risk from audience overlap | Can be configured through [app management policy APIs](https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). Referred to as **Block identifier URIs without unique tenant identifiers** in the Microsoft Entra admin center. |
+| passwordAddition | Block the addition of new passwords (also referred to as secrets) on applications altogether. | Prevents new passwords, which are the most easily compromised form of credential | Can be configured through [app management policy APIs](https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). In the Microsoft Entra admin center, combined with the `symmetricKeyAddition` restriction under the `Block password addition` setting. |
+| passwordLifetime | Enforce a max lifetime range for a password secret. | Reduces security risk from long-lived credentials | Can be configured through [app management policy APIs](https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). In the Microsoft Entra admin center, combined with the `symmetricKeyLifetime` restriction under the `Restrict max password lifetime` setting. |
+| symmetricKeyAddition | Restrict symmetric keys on applications. | Prevents new symmetric keys, which are effectively passwords - the most easily compromised form of credential | Can be configured through [app management policy APIs](https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). In the Microsoft Entra admin center, combined with the `passwordAddition` restriction under the `Block password addition` setting. |
+| symmetricKeyLifetime | Enforce a max lifetime range for a symmetric key. | Reduces security risk from long-lived credentials | Can be configured through [app management policy APIs](https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true) and the [Microsoft Entra admin center](https://aka.ms/app-mgmt-policy-ux). In the Microsoft Entra admin center, combined with the `passwordLifetime` restriction under the `Restrict max password lifetime` setting. |
+| trustedCertificateAuthority | Block new certificate credentials if the issuer isn't listed in the trusted certificate authority list. | Ensures only trusted CAs are used by apps in your tenant | Can be configured through [app management policy APIs](https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true). |
+| uriWithBlockedScheme | Block specified schemes in redirect URIs, with optional URI-format exceptions. | Prevents new redirect URIs from using unwanted schemes | Configure through [Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/resources/redirecturiblockedschemeconfiguration?view=graph-rest-beta&preserve-view=true) or **Block redirect URI schemes** in the Microsoft Entra admin center. |
+| uriWithoutAllowedScheme | Allow only specified schemes in redirect URIs. | Limits new redirect URIs to approved schemes | Configure through [Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/resources/redirecturiallowedschemeconfiguration?view=graph-rest-beta&preserve-view=true) or **Require specific redirect URI schemes** in the Microsoft Entra admin center. |
+| uriWithBlockedDomain | Block specified domains and their subdomains in redirect URIs. | Prevents new redirect URIs from using unwanted destinations | Configure through [Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/resources/redirecturiblockeddomainconfiguration?view=graph-rest-beta&preserve-view=true) or **Block redirect URI domains** in the Microsoft Entra admin center. |
+| uriWithoutAllowedDomain | Allow only specified domains and their subdomains in redirect URIs. | Limits new redirect URIs to approved destinations | Configure through [Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/resources/redirecturialloweddomainconfiguration?view=graph-rest-beta&preserve-view=true) or **Require specific redirect URI domains** in the Microsoft Entra admin center. |
+| uriWithWildcard | Restrict wildcards in redirect URIs, with optional path exceptions. | Reduces the risk from overly broad redirect URI matching | Configure through [Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/resources/redirecturiwildcardconfiguration?view=graph-rest-beta&preserve-view=true) or **Block redirect URIs with wildcards** in the Microsoft Entra admin center. |
 
-See [Service principal credential restrictions](../../identity-platform/service-principal-credential-restrictions) for their Microsoft Graph representation, policy behavior, and the rollout that enables only the foreign-service-principal restriction by default.
+See [Service principal credential restrictions](../../identity-platform/service-principal-credential-restrictions.md) for their Microsoft Graph representation, policy behavior, and the rollout that enables only the foreign-service-principal restriction by default.
 
-See [Restrict redirect URIs with app management policies](configure-app-management-redirect-uri-restrictions) for scheme and domain input formats, platform-specific settings, and exceptions.
+See [Restrict redirect URIs with app management policies](configure-app-management-redirect-uri-restrictions.md) for scheme and domain input formats, platform-specific settings, and exceptions.
 
-To learn more about how the app management policy API works, visit the [API documentation](/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&amp;preserve-view=true).
+To learn more about how the app management policy API works, visit the [API documentation](https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true).
 
 ## Prerequisites
 
 To configure app management policies, you need:
 
 - A user account. If you don't already have one, you can [create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- The [Security Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#security-administrator) role, AND the [Cloud App Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator) or [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator) role. OR, just the [Global Administrator](../role-based-access-control/permissions-reference#global-administrator) role.
+- The [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator) role, AND the [Cloud App Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) or [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role. OR, just the [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) role.
 
-For Microsoft Graph policy updates, the calling application also needs the `Policy.ReadWrite.ApplicationConfiguration` permission. To read audit logs through Microsoft Graph, use `AuditLog.Read.All`. For delegated audit-log access, the signed-in user also needs a supported role, such as [Reports Reader](../role-based-access-control/permissions-reference#reports-reader). See [List app management audit logs](/en-us/graph/api/appmanagementaudit-list?view=graph-rest-beta&amp;preserve-view=true) for the supported permissions and roles.
+For Microsoft Graph policy updates, the calling application also needs the `Policy.ReadWrite.ApplicationConfiguration` permission. To read audit logs through Microsoft Graph, use `AuditLog.Read.All`. For delegated audit-log access, the signed-in user also needs a supported role, such as [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader). See [List app management audit logs](https://learn.microsoft.com/en-us/graph/api/appmanagementaudit-list?view=graph-rest-beta&preserve-view=true) for the supported permissions and roles.
 
 ## Choose audit or enforce mode
 
@@ -171,7 +171,7 @@ Exercise representative app-management workflows during the assessment, includin
 Use **Would have been allowed** to review operations that passed evaluation in audit mode. You can export the logs matching your filters to CSV for further analysis.
 
 # [Microsoft Graph](#tab/graph)
-Retrieve [app management audit logs](/en-us/graph/api/appmanagementaudit-list?view=graph-rest-beta&amp;preserve-view=true):
+Retrieve [app management audit logs](https://learn.microsoft.com/en-us/graph/api/appmanagementaudit-list?view=graph-rest-beta&preserve-view=true):
 
 ```http
 GET https://graph.microsoft.com/beta/auditLogs/directoryAudits/microsoft.graph.appManagementAudit?$top=100
@@ -229,7 +229,7 @@ To block new passwords using the Microsoft Entra admin center:
 4. Set **Status** to **On**, select **Enforce mode (block operations)**, and set **Applies to** to **All applications**.
 5. Select **Save and close** to save your settings.
 
-![Screenshot of the 'password addition' restriction.](media/configure-app-management-policies/enable-password-addition-restriction.png)
+![Screenshot of the 'password addition' restriction.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/configure-app-management-policies/enable-password-addition-restriction.png)
 
 # [Microsoft Graph](#tab/graph)
 To block new password additions on applications and service principals using Microsoft Graph:
@@ -278,7 +278,7 @@ To block new password additions on applications and service principals using Mic
 
 Sometimes, exceptions are needed to your tenant-wide rules. This example grants an app an exception to the restriction blocking custom identifier URIs, so it can still have custom URIs added to it. A similar process can be followed for other restrictions.
 
-For service principal credential restrictions, the exception targets the service principal in your tenant. The admin center uses **All service principals with exclusions** and **Excluded service principals** for these restrictions. See [Grant an exception to a service principal](../../identity-platform/service-principal-credential-restrictions#grant-an-exception-to-a-service-principal).
+For service principal credential restrictions, the exception targets the service principal in your tenant. The admin center uses **All service principals with exclusions** and **Excluded service principals** for these restrictions. See [Grant an exception to a service principal](../../identity-platform/service-principal-credential-restrictions.md#grant-an-exception-to-a-service-principal).
 
 # [Microsoft Entra admin center](#tab/portal)
 To grant an app an exception to the restriction blocking custom identifier URIs using the Microsoft Entra admin center:
@@ -291,7 +291,7 @@ To grant an app an exception to the restriction blocking custom identifier URIs 
 6. Choose the application you'd like to exclude from the restriction.
 7. Select **Save** to save your settings.
 
-![Screenshot of the 'custom identifier URI' restriction.](media/configure-app-management-policies/identifier-uri-restriction-with-exemption.png)
+![Screenshot of the 'custom identifier URI' restriction.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/configure-app-management-policies/identifier-uri-restriction-with-exemption.png)
 
 # [Microsoft Graph](#tab/graph)
 To grant an app an exception to the restriction blocking custom identifier URIs using the Microsoft Graph:
@@ -334,14 +334,14 @@ To grant an app an exception to the restriction blocking custom identifier URIs 
 
 Sometimes, exceptions need to be granted to the user or service creating or modifying the application. For example, imagine an automated process in your organization periodically creates applications and sets passwords on them. You want to block the new passwords in your organization, but you don't want to break this automated process while you're working on updating it. Application exceptions wouldn't work in this case, because the apps being created/updated don't exist yet! Instead, you can apply an exception to the process itself.
 
-This type of exception - sometimes labeled an 'actor' or 'caller' exception - is configured using [custom security attributes](/en-us/entra/fundamentals/custom-security-attributes-overview). Because of this, you need two additional roles for this scenario, in addition to the roles from prerequisites.
+This type of exception - sometimes labeled an 'actor' or 'caller' exception - is configured using [custom security attributes](../../fundamentals/custom-security-attributes-overview.md). Because of this, you need two additional roles for this scenario, in addition to the roles from prerequisites.
 
-- [Attribute Definition Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#attribute-definition-administrator)
-- [Attribute Assignment Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#attribute-assignment-administrator)
+- [Attribute Definition Administrator](../role-based-access-control/permissions-reference.md#attribute-definition-administrator)
+- [Attribute Assignment Administrator](../role-based-access-control/permissions-reference.md#attribute-assignment-administrator)
 
 Note
 
-If you assign a caller-based exemption to a user, that user still may not be able to use the Entra admin center or Azure portal to modify applications in a way that violates the policy unless they have the [attribute assignment reader role](/en-us/entra/identity/role-based-access-control/permissions-reference#attribute-assignment-reader). This isn't required for other app management interfaces, like Microsoft Graph or Powershell.
+If you assign a caller-based exemption to a user, that user still may not be able to use the Entra admin center or Azure portal to modify applications in a way that violates the policy unless they have the [attribute assignment reader role](../role-based-access-control/permissions-reference.md#attribute-assignment-reader). This isn't required for other app management interfaces, like Microsoft Graph or Powershell.
 
 This example grants a service an exception to the restriction enforcing a max lifetime on new certificates it adds to other applications and service principals. The service will be represented by its service principal. Find the service principal for a service by searching for it in [Enterprise applications](https://entra.microsoft.com/#view/Microsoft_AAD_IAM/StartboardApplicationsMenuBlade/%7E/AppAppsPreview).
 
@@ -354,14 +354,14 @@ This example grants a service an exception to the restriction enforcing a max li
 6. Choose the user or service principal whose calls to create/update apps you'd like to exclude from the restriction.
 7. Select **Save** to save your settings.
 
-![Screenshot of the 'restrict max certificate lifetime' restriction.](media/configure-app-management-policies/restrict-certificate-lifetime.png)
+![Screenshot of the 'restrict max certificate lifetime' restriction.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/configure-app-management-policies/restrict-certificate-lifetime.png)
 
 # [Microsoft Graph](#tab/graph)
 ##### Create a custom security attribute definition
 
-This caller-based exemption is done through [custom security attributes](/en-us/entra/fundamentals/custom-security-attributes-overview). Custom security attributes are key-value pairs; they require a definition for the key-value pair to be created in the tenant, and then instances of the key-value pair can be added to specific users or service principals.
+This caller-based exemption is done through [custom security attributes](../../fundamentals/custom-security-attributes-overview.md). Custom security attributes are key-value pairs; they require a definition for the key-value pair to be created in the tenant, and then instances of the key-value pair can be added to specific users or service principals.
 
-Custom security attribute definitions can be [created through the Microsoft Entra admin center](/en-us/entra/fundamentals/custom-security-attributes-add), but you can also do so using Microsoft Graph. First, [create an attribute set](/en-us/graph/api/directory-post-attributesets) (if you don't have one already). Attribute sets are containers for custom security attribute definitions.
+Custom security attribute definitions can be [created through the Microsoft Entra admin center](../../fundamentals/custom-security-attributes-add.md), but you can also do so using Microsoft Graph. First, [create an attribute set](https://learn.microsoft.com/en-us/graph/api/directory-post-attributesets) (if you don't have one already). Attribute sets are containers for custom security attribute definitions.
 
 ```http
 POST https://graph.microsoft.com/v1.0/directory/attributeSets 
@@ -372,7 +372,7 @@ POST https://graph.microsoft.com/v1.0/directory/attributeSets
 }
 ```
 
-Then, [create the definition](/en-us/graph/api/directory-post-customsecurityattributedefinitions).
+Then, [create the definition](https://learn.microsoft.com/en-us/graph/api/directory-post-customsecurityattributedefinitions).
 
 ```http
 POST https://graph.microsoft.com/v1.0/directory/customSecurityAttributeDefinitions
@@ -449,7 +449,7 @@ This indicates to Microsoft Entra that you want users or service principals with
 
 ##### Assign the custom security attribute to the service principal
 
-Custom security attributes can be assigned to both [users](/en-us/entra/identity/users/users-custom-security-attributes) and [service principals](/en-us/entra/identity/enterprise-apps/custom-security-attributes-apps) through the Microsoft Entra admin center, but you can also do so using Microsoft Graph.
+Custom security attributes can be assigned to both [users](../users/users-custom-security-attributes.md) and [service principals](custom-security-attributes-apps.md) through the Microsoft Entra admin center, but you can also do so using Microsoft Graph.
 
 To assign to a service principal:
 
@@ -486,7 +486,7 @@ Sometimes, you aren't ready to apply a restriction to your entire tenant, but st
 6. Choose the application you'd like to apply the restriction to.
 7. Select **Save** to save your settings.
 
-![Screenshot of the 'block custom passwords' restriction.](media/configure-app-management-policies/block-custom-passwords.png)
+![Screenshot of the 'block custom passwords' restriction.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/configure-app-management-policies/block-custom-passwords.png)
 
 # [Microsoft Graph](#tab/graph)
 1. Create a new custom app management policy. When creating it, set the `customPasswordAddition` restriction under `restrictions.passwordCredentials` to `enabled`.
@@ -524,7 +524,7 @@ Sometimes, you aren't ready to apply a restriction to your entire tenant, but st
 
 ### View your custom policies
 
-[Custom policies](/en-us/graph/api/resources/appmanagementpolicy?view=graph-rest-beta&amp;preserve-view=true) are applied to specific applications and service principals. They're used to override the tenant-wide configuration for a specific app. You can learn more about that [here](/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&amp;preserve-view=true).
+[Custom policies](https://learn.microsoft.com/en-us/graph/api/resources/appmanagementpolicy?view=graph-rest-beta&preserve-view=true) are applied to specific applications and service principals. They're used to override the tenant-wide configuration for a specific app. You can learn more about that [here](https://learn.microsoft.com/en-us/graph/api/resources/applicationauthenticationmethodpolicy?view=graph-rest-beta&preserve-view=true).
 
 The Microsoft Entra admin center automatically configures custom policies for you based on your intent. For example, if you want to grant an exemption to a restriction for a specific app, the Microsoft Entra admin center crafts the custom policy with that behavior behind the scenes, and assigns it to the application.
 

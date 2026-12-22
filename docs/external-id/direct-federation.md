@@ -36,18 +36,18 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Add a SAML/WS-Fed identity provider - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](tenant-configurations.md))
 
 Your Microsoft Entra tenant can be directly federated with external organizations that use a SAML or WS-Fed identity provider (IdP). Users from the external organization can then use their own IdP-managed accounts to sign in to your apps or resources, either during invitation redemption or self-service sign-up, without having to create new Microsoft Entra credentials. The user is redirected to their IdP when signing up or signing in to your app, and then returned to Microsoft Entra once they successfully sign in.
 
 ## Prerequisites
 
-- Review the configuration considerations in [SAML/WS-Fed identity providers](direct-federation-overview).
-- A workforce tenant or an [external tenant](customers/how-to-create-external-tenant-portal).
+- Review the configuration considerations in [SAML/WS-Fed identity providers](direct-federation-overview.md).
+- A workforce tenant or an [external tenant](customers/how-to-create-external-tenant-portal.md).
 
 Note
 
-The Issuer value for the IdP must be a valid URI following RFC 3986 format (for example, `https://testdev.example.com` or `http://www.example.com/exk10l6w90DHM0yi`). Single-word or non-URI values (for example, `testdev`) aren't supported and are rejected by the portal. This aligns with Microsoft Entra ID's secure identifier patterns, as documented in [Restrictions on identifier URIs](../identity-platform/identifier-uri-restrictions). For SAML IdPs, the Issuer must uniquely identify the provider as a URI, per SAML 2.0 standards and [Microsoft Entra validation rules](../identity/hybrid/connect/how-to-connect-fed-saml-idp#required-attributes).
+The Issuer value for the IdP must be a valid URI following RFC 3986 format (for example, `https://testdev.example.com` or `http://www.example.com/exk10l6w90DHM0yi`). Single-word or non-URI values (for example, `testdev`) aren't supported and are rejected by the portal. This aligns with Microsoft Entra ID's secure identifier patterns, as documented in [Restrictions on identifier URIs](../identity-platform/identifier-uri-restrictions.md). For SAML IdPs, the Issuer must uniquely identify the provider as a URI, per SAML 2.0 standards and [Microsoft Entra validation rules](../identity/hybrid/connect/how-to-connect-fed-saml-idp.md#required-attributes).
 
 ## How to configure SAML/WS-Fed IdP federation
 
@@ -69,7 +69,7 @@ Next, your partner organization needs to configure their IdP with the required c
 
 Note
 
-To illustrate how to configure a SAML/WS-Fed IdP for federation, we use Active Directory Federation Services (AD FS) as an example. See the article [Configure SAML/WS-Fed IdP federation with AD FS](direct-federation-adfs), which gives examples of how to configure AD FS as a SAML 2.0 or WS-Fed IdP in preparation for federation.
+To illustrate how to configure a SAML/WS-Fed IdP for federation, we use Active Directory Federation Services (AD FS) as an example. See the article [Configure SAML/WS-Fed IdP federation with AD FS](direct-federation-adfs.md), which gives examples of how to configure AD FS as a SAML 2.0 or WS-Fed IdP in preparation for federation.
 
 #### To configure a SAML 2.0 identity provider
 
@@ -145,12 +145,12 @@ After your partner configures their IdP in step 2, configure federation in Micro
 
 #### To add the IdP to your tenant in the Microsoft Entra admin center
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference#external-identity-provider-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to your tenant from the **Directories** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference.md#external-identity-provider-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/media/common/admin-center-settings-icon.png) in the top menu to switch to your tenant from the **Directories** menu.
 3. Browse to **Microsoft Entra ID** &gt; **External Identities** &gt; **All identity providers**.
 4. Select the **Custom** tab, and then select **Add new** &gt; **SAML/WS-Fed**.
 
-    [![Screenshot showing button for adding a new SAML or WS-Fed IdP.](media/direct-federation/new-saml-wsfed-idp.png)](media/direct-federation/new-saml-wsfed-idp.png#lightbox)
+    [![Screenshot showing button for adding a new SAML or WS-Fed IdP.](https://learn.microsoft.com/en-us/entra/external-id/media/direct-federation/new-saml-wsfed-idp.png)](https://learn.microsoft.com/en-us/entra/external-id/media/direct-federation/new-saml-wsfed-idp.png#lightbox)
 5. On the **New SAML/WS-Fed IdP** page, enter the following:
 
     - **Display name** - Enter a name to help you identify the partner's IdP.
@@ -158,7 +158,7 @@ After your partner configures their IdP in step 2, configure federation in Micro
     - **Domainless** - For domain-based federation, leave this option cleared. To configure a SAML IdP without matching the user's email domain, see Configure domainless SAML IdP federation.
     - **Domain name of federating IdP** - Enter your partner's IdP target domain name for federation. During this initial configuration, enter just one domain name. You can add more domains later.
 
-    ![Screenshot showing the new SAML or WS-Fed IdP page.](media/direct-federation/new-saml-wsfed-idp-parse.png)
+    ![Screenshot showing the new SAML or WS-Fed IdP page.](https://learn.microsoft.com/en-us/entra/external-id/media/direct-federation/new-saml-wsfed-idp-parse.png)
 6. Select a method for populating metadata. If you have a file that contains the metadata, you can automatically populate the fields by selecting **Parse metadata file** and browsing for the file. Or, you can select **Input metadata manually** and enter the following information:
 
     - The **Issuer URI** of the partner's SAML IdP, or the **Entity ID** of the partner's WS-Fed IdP.
@@ -166,28 +166,28 @@ After your partner configures their IdP in step 2, configure federation in Micro
     - **Certificate** - Enter the Base64-encoded public portion of the IdP's token-signing certificate.
     - **Metadata URL** - The location of the IdP's metadata for automatic renewal of the signing certificate.
 
-    ![Screenshot showing metadata fields.](media/direct-federation/new-saml-wsfed-idp-input.png)
+    ![Screenshot showing metadata fields.](https://learn.microsoft.com/en-us/entra/external-id/media/direct-federation/new-saml-wsfed-idp-input.png)
 
     Note
 
     Metadata URL is optional. However, we strongly recommend it. If you provide the metadata URL, Microsoft Entra ID can automatically renew the signing certificate when it expires. If the certificate is rotated for any reason before the expiration time or if you don't provide a metadata URL, Microsoft Entra ID is unable to renew it. In this case, you need to update the signing certificate manually.
 7. Select **Save**. The identity provider is added to the **SAML/WS-Fed identity providers** list.
 
-    [![Screenshot showing the SAML/WS-Fed identity provider list with the new entry.](media/direct-federation/new-saml-wsfed-idp-list.png)](media/direct-federation/new-saml-wsfed-idp-list.png#lightbox)
+    [![Screenshot showing the SAML/WS-Fed identity provider list with the new entry.](https://learn.microsoft.com/en-us/entra/external-id/media/direct-federation/new-saml-wsfed-idp-list.png)](https://learn.microsoft.com/en-us/entra/external-id/media/direct-federation/new-saml-wsfed-idp-list.png#lightbox)
 8. (Optional) To add more domain names to this federating identity provider:
 
     1. Select the link in the **Domains** column.
 
-        [![Screenshot showing the link for adding domains to the SAML/WS-Fed identity provider.](media/direct-federation/new-saml-wsfed-idp-add-domain.png)](media/direct-federation/new-saml-wsfed-idp-add-domain.png#lightbox)
+        [![Screenshot showing the link for adding domains to the SAML/WS-Fed identity provider.](https://learn.microsoft.com/en-us/entra/external-id/media/direct-federation/new-saml-wsfed-idp-add-domain.png)](https://learn.microsoft.com/en-us/entra/external-id/media/direct-federation/new-saml-wsfed-idp-add-domain.png#lightbox)
     2. Next to **Domain name of federating IdP**, type the domain name, and then select **Add**. Repeat for each domain you want to add. When you're finished, select **Done**.
 
-        ![Screenshot showing the Add button in the domain details pane.](media/direct-federation/add-domain.png)
+        ![Screenshot showing the Add button in the domain details pane.](https://learn.microsoft.com/en-us/entra/external-id/media/direct-federation/add-domain.png)
 
 #### To configure federation using the Microsoft Graph API
 
-Use the Microsoft Graph v1.0 [samlOrWsFedExternalDomainFederation](/en-us/graph/api/resources/samlorwsfedexternaldomainfederation?view=graph-rest-1.0&amp;preserve-view=true) resource to retrieve or create federation configurations. The examples in this section use SAML. To configure a WS-Fed IdP, use the partner's WS-Fed settings and set `preferredAuthenticationProtocol` to `wsFed`.
+Use the Microsoft Graph v1.0 [samlOrWsFedExternalDomainFederation](https://learn.microsoft.com/en-us/graph/api/resources/samlorwsfedexternaldomainfederation?view=graph-rest-1.0&preserve-view=true) resource to retrieve or create federation configurations. The examples in this section use SAML. To configure a WS-Fed IdP, use the partner's WS-Fed settings and set `preferredAuthenticationProtocol` to `wsFed`.
 
-For delegated access, sign in as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference#external-identity-provider-administrator). The access token must have the permissions required for the operation:
+For delegated access, sign in as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference.md#external-identity-provider-administrator). The access token must have the permissions required for the operation:
 
 | Operation | Microsoft Graph permission |
 | --- | --- |
@@ -199,7 +199,7 @@ Replace `{token}` with an access token for Microsoft Graph. The sample responses
 
 ##### List SAML/WS-Fed IdP federations
 
-Use the following request to [list the SAML/WS-Fed federation configurations](/en-us/graph/api/samlorwsfedexternaldomainfederation-list?view=graph-rest-1.0&amp;preserve-view=true) in your tenant:
+Use the following request to [list the SAML/WS-Fed federation configurations](https://learn.microsoft.com/en-us/graph/api/samlorwsfedexternaldomainfederation-list?view=graph-rest-1.0&preserve-view=true) in your tenant:
 
 ```http
 GET https://graph.microsoft.com/v1.0/directory/federationConfigurations/graph.samlOrWsFedExternalDomainFederation
@@ -233,11 +233,11 @@ Content-Type: application/json
 }
 ```
 
-If the response includes `@odata.nextLink`, request that URL to retrieve the next page. Continue until no next link is returned. For more information, see [Paging Microsoft Graph data](/en-us/graph/paging).
+If the response includes `@odata.nextLink`, request that URL to retrieve the next page. Continue until no next link is returned. For more information, see [Paging Microsoft Graph data](https://learn.microsoft.com/en-us/graph/paging).
 
 ##### Find a federation by domain
 
-Use a `domains/any` filter to [find the federation configuration for a specific domain](/en-us/graph/api/samlorwsfedexternaldomainfederation-get?view=graph-rest-1.0&amp;preserve-view=true). The following request filters for `contoso.com`.
+Use a `domains/any` filter to [find the federation configuration for a specific domain](https://learn.microsoft.com/en-us/graph/api/samlorwsfedexternaldomainfederation-get?view=graph-rest-1.0&preserve-view=true). The following request filters for `contoso.com`.
 
 ```http
 GET https://graph.microsoft.com/v1.0/directory/federationConfigurations/graph.samlOrWsFedExternalDomainFederation?$filter=domains/any(x:x/id%20eq%20'contoso.com')
@@ -307,7 +307,7 @@ Content-Type: application/json
 
 ##### Create a domain-based SAML IdP
 
-Use the following request to [create a SAML federation configuration](/en-us/graph/api/samlorwsfedexternaldomainfederation-post?view=graph-rest-1.0&amp;preserve-view=true) for `contoso.com`:
+Use the following request to [create a SAML federation configuration](https://learn.microsoft.com/en-us/graph/api/samlorwsfedexternaldomainfederation-post?view=graph-rest-1.0&preserve-view=true) for `contoso.com`:
 
 ```http
 POST https://graph.microsoft.com/v1.0/directory/federationConfigurations/microsoft.graph.samlOrWsFedExternalDomainFederation
@@ -359,7 +359,7 @@ To create a SAML IdP that doesn't match users by email domain, see Create a doma
 
 #### Configure federation with Microsoft Graph PowerShell
 
-Install the [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation). These examples use [Invoke-MgGraphRequest](/en-us/powershell/module/microsoft.graph.authentication/invoke-mggraphrequest) from the `Microsoft.Graph.Authentication` module to call the same v1.0 endpoints.
+Install the [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation). These examples use [Invoke-MgGraphRequest](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.authentication/invoke-mggraphrequest) from the `Microsoft.Graph.Authentication` module to call the same v1.0 endpoints.
 
 Use an account with at least the External Identity Provider Administrator role. Replace the sample tenant ID, domain, federation ID, URLs, and certificate with your own values.
 
@@ -444,13 +444,13 @@ To create a domainless SAML IdP instead, see Create a domainless SAML IdP with P
 
 ### Step 4: Configure redemption order (B2B collaboration in workforce tenants)
 
-If you're configuring federation in your workforce tenant for B2B collaboration with a verified domain, make sure the federated IdP is used first during invitation redemption. [Configure the **Redemption order** settings](cross-tenant-access-settings-b2b-collaboration) in your cross-tenant access settings for inbound B2B collaboration. Move **SAML/WS-Fed identity providers** to the top of the **Primary identity providers** list to prioritize redemption with the federated IdP.
+If you're configuring federation in your workforce tenant for B2B collaboration with a verified domain, make sure the federated IdP is used first during invitation redemption. [Configure the **Redemption order** settings](cross-tenant-access-settings-b2b-collaboration.md) in your cross-tenant access settings for inbound B2B collaboration. Move **SAML/WS-Fed identity providers** to the top of the **Primary identity providers** list to prioritize redemption with the federated IdP.
 
-You can test your federation setup by inviting a new B2B guest user. For details, see [Add Microsoft Entra B2B collaboration users in the Microsoft Entra admin center](add-users-administrator).
+You can test your federation setup by inviting a new B2B guest user. For details, see [Add Microsoft Entra B2B collaboration users in the Microsoft Entra admin center](add-users-administrator.md).
 
 Note
 
-You can configure the invitation redemption order using the Microsoft Graph REST API (beta version). See [Example 2: Update default invitation redemption configuration](/en-us/graph/api/crosstenantaccesspolicyconfigurationdefault-update?view=graph-rest-beta&amp;tabs=http#example-2-update-default-invitation-redemption-configuration&amp;preserve-view=true) in the Microsoft Graph reference documentation.
+You can configure the invitation redemption order using the Microsoft Graph REST API (beta version). See [Example 2: Update default invitation redemption configuration](https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationdefault-update?view=graph-rest-beta&tabs=http#example-2-update-default-invitation-redemption-configuration&preserve-view=true) in the Microsoft Graph reference documentation.
 
 ## Domainless SAML IdP federation
 
@@ -486,12 +486,12 @@ Only one wildcard IdP can be configured per tenant. In Microsoft Graph, a domain
 
 To create a new domainless SAML IdP:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference#external-identity-provider-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference.md#external-identity-provider-administrator).
 2. Browse to **Microsoft Entra ID** &gt; **External Identities** &gt; **All identity providers**.
 3. Select the **Custom** tab, and then select **Add new** &gt; **SAML/WS-Fed**.
 4. On the **New SAML/WS-Fed IdP** page, enter a **Display name**, such as `Contoso SAML IdP`, select **SAML** for **Identity provider protocol**, and select **Domainless**. You don't need to enter a specific federation domain.
 
-    [![Screenshot showing the new SAML/WS-Fed identity provider page with Domainless selected.](media/direct-federation/new-saml-wsfed-identity-provider-domain-less.png)](media/direct-federation/new-saml-wsfed-identity-provider-domain-less.png#lightbox)
+    [![Screenshot showing the new SAML/WS-Fed identity provider page with Domainless selected.](https://learn.microsoft.com/en-us/entra/external-id/media/direct-federation/new-saml-wsfed-identity-provider-domain-less.png)](https://learn.microsoft.com/en-us/entra/external-id/media/direct-federation/new-saml-wsfed-identity-provider-domain-less.png#lightbox)
 5. Parse a metadata file or enter the issuer URI, passive authentication endpoint, signing certificate, and metadata URL manually, as described in To add the IdP to your tenant in the Microsoft Entra admin center.
 6. Select **Save**.
 
@@ -573,19 +573,19 @@ You can change a domain-based SAML IdP to domainless by using the Microsoft Entr
 
 Important
 
-If an existing guest can't sign in after the change, or if the IdP issuer URI has changed, [reset their redemption status](reset-redemption-status).
+If an existing guest can't sign in after the change, or if the IdP issuer URI has changed, [reset their redemption status](reset-redemption-status.md).
 
 #### Convert an existing SAML IdP in the Microsoft Entra admin center
 
 To change a domain-based SAML IdP to domainless in the admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference#external-identity-provider-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference.md#external-identity-provider-administrator).
 2. Browse to **Microsoft Entra ID** &gt; **External Identities** &gt; **All identity providers**.
 3. On **All identity providers**, select the **Custom** tab and locate the SAML IdP.
 4. Select the link in the **Domains** column to open the domain details pane.
 5. Select **Domainless**, and then select **Done**.
 
-    ![Screenshot of the domain details pane with the Domainless option.](media/direct-federation/edit-domains-domain-less.png)
+    ![Screenshot of the domain details pane with the Domainless option.](https://learn.microsoft.com/en-us/entra/external-id/media/direct-federation/edit-domains-domain-less.png)
 
 #### Convert a domain-based SAML IdP with Microsoft Graph
 
@@ -593,7 +593,7 @@ To convert a domain-based SAML IdP to domainless with Microsoft Graph, retrieve 
 
 Important
 
-Deleting a federation configuration can prevent existing federated guests from signing in. Plan and test the change before you use it in production, and save the existing settings before deletion so that you can recreate the original configuration if needed. The replacement IdP has a new ID. Record any user flow associations before deletion. In an external tenant, add the replacement IdP to the appropriate [user flow](customers/how-to-add-identity-provider-to-user-flow-customers).
+Deleting a federation configuration can prevent existing federated guests from signing in. Plan and test the change before you use it in production, and save the existing settings before deletion so that you can recreate the original configuration if needed. The replacement IdP has a new ID. Record any user flow associations before deletion. In an external tenant, add the replacement IdP to the appropriate [user flow](customers/how-to-add-identity-provider-to-user-flow-customers.md).
 
 Use `Domain.Read.All` to retrieve the configuration and `IdentityProvider.ReadWrite.All` to create the replacement. The latter permission also permits deletion. For delegated access, the administrator must have at least the External Identity Provider Administrator role.
 
@@ -626,7 +626,7 @@ Use `Domain.Read.All` to retrieve the configuration and `IdentityProvider.ReadWr
     }
     ```
 3. Prepare the replacement request before you delete the existing IdP. Keep the IdP's configuration values, remove the read-only `id` and any response-only OData annotations, and replace the `domains` collection with a single entry whose `id` is `*`. Confirm that your tenant doesn't already have another wildcard IdP.
-4. [Delete the existing federation configuration](/en-us/graph/api/samlorwsfedexternaldomainfederation-delete?view=graph-rest-1.0&amp;preserve-view=true). Include its ID in the request URL; don't send DELETE to the collection URL.
+4. [Delete the existing federation configuration](https://learn.microsoft.com/en-us/graph/api/samlorwsfedexternaldomainfederation-delete?view=graph-rest-1.0&preserve-view=true). Include its ID in the request URL; don't send DELETE to the collection URL.
 
     ```http
     DELETE https://graph.microsoft.com/v1.0/directory/federationConfigurations/11111111-2222-3333-4444-555555555555
@@ -758,13 +758,13 @@ After configuring domainless federation, you can invite guest users from the par
 Consider the following known issues when you configure domainless SAML IdP federation:
 
 - The IdP configuration gets deleted if an invalid domain name is entered even when the IdP config is not saved.
-- Whenever you convert a SAML IdP from domain-based to domainless, update the associated user flows. If you delete and recreate the IdP, first add the replacement IdP to each user flow. Then disable the IdP in the user flow, save, re-enable the IdP, and save again. For the user flow refresh procedure, see [Known limitations](customers/how-to-custom-oidc-federation-customers#known-limitations).
+- Whenever you convert a SAML IdP from domain-based to domainless, update the associated user flows. If you delete and recreate the IdP, first add the replacement IdP to each user flow. Then disable the IdP in the user flow, save, re-enable the IdP, and save again. For the user flow refresh procedure, see [Known limitations](customers/how-to-custom-oidc-federation-customers.md#known-limitations).
 
 ## How to update the certificate or configuration details
 
 On the **All identity providers** page, you can view the list of SAML/WS-Fed identity providers configured and their certificate expiration dates. From this list, you can renew certificates and modify other configuration details.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference#external-identity-provider-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference.md#external-identity-provider-administrator).
 2. Browse to **Microsoft Entra ID** &gt; **External Identities** &gt; **All identity providers**.
 3. Select the **Custom** tab.
 4. Scroll to an identity provider in the list or use the search box.
@@ -779,14 +779,14 @@ On the **All identity providers** page, you can view the list of SAML/WS-Fed ide
         - **Metadata URL** - The URL containing the partner's metadata, used for automatic renewal of the signing certificate.
     - Select **Save**.
 
-    ![Screenshot of the IDP configuration details.](media/direct-federation/modify-configuration.png)
+    ![Screenshot of the IDP configuration details.](https://learn.microsoft.com/en-us/entra/external-id/media/direct-federation/modify-configuration.png)
 6. To edit the domains associated with the partner, select the link in the **Domains** column. In the domain details pane:
 
     - To add a domain, type the domain name next to **Domain name of federating IdP**, and then select **Add**. Repeat for each domain you want to add.
     - To delete a domain, select the delete icon next to the domain.
     - When you're finished, select **Done**.
 
-    ![Screenshot of the domain configuration page.](media/direct-federation/edit-domains.png)
+    ![Screenshot of the domain configuration page.](https://learn.microsoft.com/en-us/entra/external-id/media/direct-federation/edit-domains.png)
 
 To switch to domainless federation, follow Convert an existing SAML IdP in the Microsoft Entra admin center.
 
@@ -796,16 +796,16 @@ To remove federation with a partner, first delete all domains except one, and th
 
 ## How to remove federation
 
-You can remove your federation configuration. If you do, federation guest users who already redeemed their invitations can no longer sign in. However, you can give them access to your resources again by [resetting their redemption status](reset-redemption-status). To remove a configuration for an IdP in the Microsoft Entra admin center:
+You can remove your federation configuration. If you do, federation guest users who already redeemed their invitations can no longer sign in. However, you can give them access to your resources again by [resetting their redemption status](reset-redemption-status.md). To remove a configuration for an IdP in the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference#external-identity-provider-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../identity/role-based-access-control/permissions-reference.md#external-identity-provider-administrator).
 2. Browse to **Microsoft Entra ID** &gt; **External Identities** &gt; **All identity providers**.
 3. Select the **Custom** tab, and then scroll to the identity provider in the list or use the search box.
 4. Select the link in the **Domains** column to view the IdP's domain details.
 5. Delete all but one of the domains in the **Domain name** list.
 6. Select **Delete Configuration**, and then select **Done**.
 
-    ![Screenshot of deleting a configuration.](media/direct-federation/delete-configuration.png)
+    ![Screenshot of deleting a configuration.](https://learn.microsoft.com/en-us/entra/external-id/media/direct-federation/delete-configuration.png)
 7. Select **OK** to confirm deletion.
 
-You can also remove federation using the Microsoft Graph API [samlOrWsFedExternalDomainFederation](/en-us/graph/api/resources/samlorwsfedexternaldomainfederation?view=graph-rest-beta&amp;preserve-view=true) resource type.
+You can also remove federation using the Microsoft Graph API [samlOrWsFedExternalDomainFederation](https://learn.microsoft.com/en-us/graph/api/resources/samlorwsfedexternaldomainfederation?view=graph-rest-beta&preserve-view=true) resource type.

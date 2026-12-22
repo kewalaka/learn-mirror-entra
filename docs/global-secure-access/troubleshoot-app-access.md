@@ -37,9 +37,9 @@ This article helps you identify and resolve application access problems with the
 
 ## Troubleshoot client connection
 
-To check that the client successfully connects to all channels, double-click the tray icon. Reference [Troubleshoot the Global Secure Access client: Health check tab](troubleshoot-global-secure-access-client-diagnostics-health-check) for known issue troubleshooting guidance for the **Health check** tab in the Advanced diagnostics utility.
+To check that the client successfully connects to all channels, double-click the tray icon. Reference [Troubleshoot the Global Secure Access client: Health check tab](troubleshoot-global-secure-access-client-diagnostics-health-check.md) for known issue troubleshooting guidance for the **Health check** tab in the Advanced diagnostics utility.
 
-Review Global Secure Access Windows client [known limitations](how-to-install-windows-client#known-limitations).
+Review Global Secure Access Windows client [known limitations](how-to-install-windows-client.md#known-limitations).
 
 ## Does Global Secure Access acquire application traffic?
 
@@ -51,7 +51,7 @@ This section helps you understand whether Global Secure Access acquires the traf
 4. Observe **Traffic** activity.
 5. If you know the target IPs and ports your app should connect to, filter by them and remove unrelated traffic, which makes troubleshooting easier. In the following example screenshot, filter `Destination Port == 3389` helps to troubleshoot Remote Desktop Protocol (RDP) connections.
 
-    [![Screenshot of Network traffic Destination port filter.](media/troubleshoot-app-access/network-traffic-destination-port.png)](media/troubleshoot-app-access/network-traffic-destination-port-expanded.png#lightbox)
+    [![Screenshot of Network traffic Destination port filter.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-app-access/network-traffic-destination-port.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-app-access/network-traffic-destination-port-expanded.png#lightbox)
 
 In the previous example screenshot, the default filter `Action==Tunnel` results with a line (or flow) that indicates the Global Secure Access client is:
 
@@ -65,7 +65,7 @@ If you don't know the destination IPs or ports, you can try filtering by process
 
 In **Traffic forwarding** &gt; **Microsoft traffic profile** and **Internet access profile**, you can configure bypass rules to defined destinations that Global Secure Access clients shouldn't handle. This scenario might cause the Global Secure Access client to not acquire and tunnel traffic.
 
-[![Screenshot of Internet access policies Internet traffic profile.](media/troubleshoot-app-access/internet-access-policies-bypass.png)](media/troubleshoot-app-access/internet-access-policies-bypass-expanded.png#lightbox)
+[![Screenshot of Internet access policies Internet traffic profile.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-app-access/internet-access-policies-bypass.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-app-access/internet-access-policies-bypass-expanded.png#lightbox)
 
 ## App connectivity requirements
 
@@ -77,7 +77,7 @@ It's common to have applications that require connectivity to destinations not i
 
 In the following example, the client successfully creates and tunnels an RDP connection. However, the user reports performance problems. To understand if traffic is being bypassed, you can remove the default `Action==Tunnel` filter, add a process name filter, and reproduce the problem. Then you can observe that `mstsc.exe` is trying to send traffic to the RDP server on 3389/UDP. The Global Secure Access client bypasses the traffic because it doesn't match a forwarding profile rule.
 
-[![Screenshot of Network traffic Process name filter.](media/troubleshoot-app-access/network-traffic-process-name.png)](media/troubleshoot-app-access/network-traffic-process-name-expanded.png#lightbox)
+[![Screenshot of Network traffic Process name filter.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-app-access/network-traffic-process-name.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-app-access/network-traffic-process-name-expanded.png#lightbox)
 
 In some cases, it's not as easy to spot missing traffic because the process that initiates the connection isn't the application process. A common example is authentication traffic.
 
@@ -90,15 +90,15 @@ For example, a user accesses a file share from a Windows 11 device. Observe the 
 - In this case, the authentication traffic is being tunneled because the corresponding rules are created. If this case isn't true, Windows generally falls back to NTLM which doesn't require other ports but, depending on configuration, this case might not be true.
 - We see a connection on 445/TCP, which is the SMB protocol used for file share access.
 
-[![Screenshot of Network traffic filter for Kerberos.](media/troubleshoot-app-access/network-traffic-filter-kerberos.png)](media/troubleshoot-app-access/network-traffic-filter-kerberos-expanded.png#lightbox)
+[![Screenshot of Network traffic filter for Kerberos.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-app-access/network-traffic-filter-kerberos.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-app-access/network-traffic-filter-kerberos-expanded.png#lightbox)
 
 ## Flows with zero sent or received bytes
 
-Flows that show some sent bytes but zero received bytes might indicate a server or Private Connector problem. Use the Correlation Vector ID to investigate with [Traffic logs](how-to-view-traffic-logs). In Traffic logs, the Correlation Vector ID is called **Connection ID**.
+Flows that show some sent bytes but zero received bytes might indicate a server or Private Connector problem. Use the Correlation Vector ID to investigate with [Traffic logs](how-to-view-traffic-logs.md). In Traffic logs, the Correlation Vector ID is called **Connection ID**.
 
 In some cases, you might see traffic that the Global Secure Access client acquires but see no outbound packets. In the following example, **Bytes sent** is 0. This behavior might occur when a Windows Firewall rule drops or blocks specific traffic. In the previous example, a Windows Firewall rule was blocking RDP.
 
-[![Screenshot of Network traffic Bytes sent.](media/troubleshoot-app-access/network-traffic-bytes-sent.png)](media/troubleshoot-app-access/network-traffic-bytes-sent-expanded.png#lightbox)
+[![Screenshot of Network traffic Bytes sent.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-app-access/network-traffic-bytes-sent.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-app-access/network-traffic-bytes-sent-expanded.png#lightbox)
 
 ## How does DNS work with Global Secure Access?
 
@@ -115,7 +115,7 @@ To check NRPT rules, run `Get-DnsClientNrptPolicy`. In the following example, Gl
 - One for a suffix configured on private DNS.
 - One to send unqualified names (also known as *single label*) through the tunnel. The Global Secure Access client adds a DNS search suffix for `AppId.globalsecureaccess.local`.
 
-[![Screenshot of Name Resolution Policy Table policy.](media/troubleshoot-app-access/nrpt-policies.png)](media/troubleshoot-app-access/nrpt-policies-expanded.png#lightbox)
+[![Screenshot of Name Resolution Policy Table policy.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-app-access/nrpt-policies.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/troubleshoot-app-access/nrpt-policies-expanded.png#lightbox)
 
 After queries resolve, Global Secure Access continues with the IP/port/protocol evaluation to determine if it should acquire and tunnel the traffic.
 
@@ -135,7 +135,7 @@ For more advanced troubleshooting, use the DNS Client log provider. This method 
 
 ## Microsoft Entra Private Access resource access failure
 
-Accessing resources through Private Access might fail for other reasons. Traffic logs can help you troubleshoot issues that might be unrelated to client-side problems. Here are some troubleshooting steps you can follow. Reference [Troubleshoot Global Secure Access client: Advanced Diagnostics](troubleshoot-global-secure-access-client-advanced-diagnostics).
+Accessing resources through Private Access might fail for other reasons. Traffic logs can help you troubleshoot issues that might be unrelated to client-side problems. Here are some troubleshooting steps you can follow. Reference [Troubleshoot Global Secure Access client: Advanced Diagnostics](troubleshoot-global-secure-access-client-advanced-diagnostics.md).
 
 - Capture traffic with the **Advanced Diagnostics** tool. Ensure that it acquires and tunnels the flows. Get and use the **Correlation vector ID** to look up Global Secure Access traffic logs on the Microsoft Entra admin center. Traffic logs show what connector handled the traffic and if errors occurred.
 - If there are no errors on traffic logs pointing at problems communicating with private network connectors, obtain and analyze a network capture to see the actual conversations going through the tunnel.
@@ -153,4 +153,4 @@ Note
 
 After creating a new app definition, allow approximately 5–10 minutes for the configuration to propagate and appear on the client.
 
-- Option 3: After confirming the application works through a single connector, enable session persistence. This consistently routes requests from the same user and device through the same connector during the session.See [Configure traffic routing for the app](how-to-configure-per-app-access#configure-traffic-routing-for-the-app).
+- Option 3: After confirming the application works through a single connector, enable session persistence. This consistently routes requests from the same user and device through the same connector during the session.See [Configure traffic routing for the app](how-to-configure-per-app-access.md#configure-traffic-routing-for-the-app).

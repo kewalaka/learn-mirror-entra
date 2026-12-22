@@ -37,7 +37,7 @@ OpenID Connect (OIDC) extends the OAuth 2.0 authorization protocol for use as an
 
 Tip
 
-For a map of every supported way to extend OIDC behavior, see [Microsoft identity platform OIDC extensibility reference](reference-oidc-extensibility).
+For a map of every supported way to extend OIDC behavior, see [Microsoft identity platform OIDC extensibility reference](reference-oidc-extensibility.md).
 
 The full specification for OIDC is available on the OpenID Foundation's website at [OpenID Connect Core 1.0 specification](https://openid.net/specs/openid-connect-core-1_0.html).
 
@@ -49,18 +49,18 @@ The Microsoft identity platform exposes the following OpenID Connect endpoints. 
 | --- | --- | --- | --- | --- |
 | Discovery | `/.well-known/openid-configuration` | GET | Returns the OpenID Provider Configuration Document with endpoint URLs, supported claims, and signing-key metadata. | Fetch the OpenID configuration document |
 | Authorize | `/oauth2/v2.0/authorize` | GET | Authenticates the user and returns an authorization code, ID token, or both. | Send the sign-in request |
-| Token | `/oauth2/v2.0/token` | POST | Redeems an authorization code, refresh token, or client credential for tokens. | [OAuth 2.0 auth code flow](v2-oauth2-auth-code-flow) |
-| UserInfo | `https://graph.microsoft.com/oidc/userinfo` | GET | Returns claims about the authenticated user (scoped by `openid`, `profile`, `email`). | [UserInfo endpoint](userinfo) |
-| JWKS | `/discovery/v2.0/keys` | GET | Returns the public signing keys for token signature validation. | Validate the ID token, [Signing key rollover](signing-key-rollover) |
+| Token | `/oauth2/v2.0/token` | POST | Redeems an authorization code, refresh token, or client credential for tokens. | [OAuth 2.0 auth code flow](v2-oauth2-auth-code-flow.md) |
+| UserInfo | `https://graph.microsoft.com/oidc/userinfo` | GET | Returns claims about the authenticated user (scoped by `openid`, `profile`, `email`). | [UserInfo endpoint](userinfo.md) |
+| JWKS | `/discovery/v2.0/keys` | GET | Returns the public signing keys for token signature validation. | Validate the ID token, [Signing key rollover](signing-key-rollover.md) |
 | Logout | `/oauth2/v2.0/logout` | GET, POST | Ends the user's session and triggers front-channel logout. | Send a sign-out request |
 
-For a map of every supported way to extend OIDC behavior (custom claims, token issuance events, federated credentials), see [OIDC extensibility reference](reference-oidc-extensibility).
+For a map of every supported way to extend OIDC behavior (custom claims, token issuance events, federated credentials), see [OIDC extensibility reference](reference-oidc-extensibility.md).
 
 ## Protocol flow: Sign-in
 
 The following diagram shows the basic OpenID Connect sign-in flow. The steps in the flow are described in more detail in later sections of the article.
 
-[![Swim-lane diagram showing the OpenID Connect authorization flow.](media/v2-protocols-oidc/oidc-authorization-flow.svg)](media/v2-protocols-oidc/oidc-authorization-flow.svg#lightbox)
+[![Swim-lane diagram showing the OpenID Connect authorization flow.](https://learn.microsoft.com/en-us/entra/identity-platform/media/v2-protocols-oidc/oidc-authorization-flow.svg)](https://learn.microsoft.com/en-us/entra/identity-platform/media/v2-protocols-oidc/oidc-authorization-flow.svg#lightbox)
 
 ## Enable ID tokens
 
@@ -100,7 +100,7 @@ Every app registration in Microsoft Entra ID is provided a publicly accessible e
 - Well-known configuration document path: `/.well-known/openid-configuration`
 - Authority URL: `https://login.microsoftonline.com/{tenant}/v2.0`
 
-The value of `{tenant}` varies based on the application's sign-in audience as shown in the following table. The authority URL also varies by [cloud instance](authentication-national-cloud#azure-ad-authentication-endpoints).
+The value of `{tenant}` varies based on the application's sign-in audience as shown in the following table. The authority URL also varies by [cloud instance](authentication-national-cloud.md#azure-ad-authentication-endpoints).
 
 | Value | Description |
 | --- | --- |
@@ -111,7 +111,7 @@ The value of `{tenant}` varies based on the application's sign-in audience as sh
 
 Tip
 
-Note that when using the `common` or `consumers` authority for personal Microsoft accounts, the consuming resource application must be configured to support such type of accounts in accordance with [signInAudience](supported-accounts-validation).
+Note that when using the `common` or `consumers` authority for personal Microsoft accounts, the consuming resource application must be configured to support such type of accounts in accordance with [signInAudience](supported-accounts-validation.md).
 
 To find the OIDC configuration document in the Microsoft Entra admin center, sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) and then:
 
@@ -154,7 +154,7 @@ The configuration metadata is returned in JSON format as shown in the following 
 
 ## Send the sign-in request
 
-To authenticate a user and request an ID token for use in your application, direct their user-agent to the Microsoft identity platform's */authorize* endpoint. The request is similar to the first leg of the [OAuth 2.0 authorization code flow](v2-oauth2-auth-code-flow) but with these distinctions:
+To authenticate a user and request an ID token for use in your application, direct their user-agent to the Microsoft identity platform's */authorize* endpoint. The request is similar to the first leg of the [OAuth 2.0 authorization code flow](v2-oauth2-auth-code-flow.md) but with these distinctions:
 
 - Include the `openid` scope in the `scope` parameter.
 - Specify `id_token` in the `response_type` parameter.
@@ -175,7 +175,7 @@ client_id=00001111-aaaa-2222-bbbb-3333cccc4444
 
 | Parameter | Condition | Description |
 | --- | --- | --- |
-| `tenant` | Required | You can use the `{tenant}` value in the path of the request to control who can sign in to the application. The allowed values are `common`, `organizations`, `consumers`, and tenant identifiers. For more information, see [protocol basics](v2-protocols#endpoints). Critically, for guest scenarios where you sign a user from one tenant into another tenant, you *must* provide the tenant identifier to correctly sign them into the resource tenant. |
+| `tenant` | Required | You can use the `{tenant}` value in the path of the request to control who can sign in to the application. The allowed values are `common`, `organizations`, `consumers`, and tenant identifiers. For more information, see [protocol basics](v2-protocols.md#endpoints). Critically, for guest scenarios where you sign a user from one tenant into another tenant, you *must* provide the tenant identifier to correctly sign them into the resource tenant. |
 | `client_id` | Required | The **Application (client) ID** that the [Microsoft Entra admin center – App registrations](https://go.microsoft.com/fwlink/?linkid=2083908) experience assigned to your app. |
 | `response_type` | Required | Must include `id_token` for OpenID Connect sign-in. |
 | `redirect_uri` | Recommended | The redirect URI of your app, where authentication responses can be sent and received by your app. It must exactly match one of the redirect URIs you registered in the portal, except that it must be URL-encoded. If not present, the endpoint picks one registered `redirect_uri` at random to send the user back to. |
@@ -184,10 +184,10 @@ client_id=00001111-aaaa-2222-bbbb-3333cccc4444
 | `response_mode` | Recommended | Specifies the method that should be used to send the resulting authorization code back to your app. Can be `form_post` or `fragment`. For web applications, we recommend using `response_mode=form_post`, to ensure the most secure transfer of tokens to your application.  Using `form_post` is also recommended for reliability. When you use `fragment`, the response is returned in the URL, which is subject to a 2,048-character length limit. If the token payload exceeds this limit, the response can be truncated, causing authentication failures. Using `form_post` avoids this limitation because tokens are sent in the HTTP request body instead of the URL. |
 | `state` | Recommended | A value included in the request that is also returned in the token response. It can be a string of any content you want. A randomly generated unique value typically is used to [prevent cross-site request forgery attacks](https://tools.ietf.org/html/rfc6749#section-10.12). The state also is used to encode information about the user's state in the app before the authentication request occurred, such as the page or view the user was on. |
 | `prompt` | Optional | Indicates the type of user interaction that is required. The only valid values at this time are `login`, `none`, `consent`, and `select_account`. The `prompt=login` claim forces the user to enter their credentials on that request, which negates single sign-on. The `prompt=none` parameter is the opposite, and should be paired with a `login_hint` to indicate which user must be signed in. These parameters ensure that the user isn't presented with any interactive prompt at all. If the request can't be completed silently via single sign-on, the Microsoft identity platform returns an error. Causes include no signed-in user, the hinted user isn't signed in, or multiple users are signed in but no hint was provided. The `prompt=consent` claim triggers the OAuth consent dialog after the user signs in. The dialog asks the user to grant permissions to the app. Finally, `select_account` shows the user an account selector, negating single sign-out but allowing the user to pick which account they intend to sign in with, without requiring credential entry. You can't use both `login_hint` and `select_account`. |
-| `login_hint` | Optional | You can use this parameter to prefill the username and email address field of the sign-in page for the user, if you know the username ahead of time. Often, apps use this parameter during reauthentication, after already extracting the `login_hint`[optional claim](optional-claims) from an earlier sign-in. |
+| `login_hint` | Optional | You can use this parameter to prefill the username and email address field of the sign-in page for the user, if you know the username ahead of time. Often, apps use this parameter during reauthentication, after already extracting the `login_hint`[optional claim](optional-claims.md) from an earlier sign-in. |
 | `domain_hint` | Optional | The realm of the user in a federated directory. This skips the email-based discovery process that the user goes through on the sign-in page, for a slightly more streamlined user experience. For tenants that are federated through an on-premises directory like AD FS, this often results in a seamless sign-in because of the existing login session. |
 
-At this point, the user is prompted to enter their credentials and complete the authentication. The Microsoft identity platform verifies that the user has consented to the permissions indicated in the `scope` query parameter. If the user hasn't consented to any of those permissions, the Microsoft identity platform prompts the user to consent to the required permissions. You can read more about [permissions, consent, and multitenant apps](permissions-consent-overview).
+At this point, the user is prompted to enter their credentials and complete the authentication. The Microsoft identity platform verifies that the user has consented to the permissions indicated in the `scope` query parameter. If the user hasn't consented to any of those permissions, the Microsoft identity platform prompts the user to consent to the required permissions. You can read more about [permissions, consent, and multitenant apps](permissions-consent-overview.md).
 
 After the user authenticates and grants consent, the Microsoft identity platform returns a response to your app at the indicated redirect URI by using the method specified in the `response_mode` parameter.
 
@@ -205,7 +205,7 @@ id_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6Ik1uQ19WWmNB...&state=12345
 
 | Parameter | Description |
 | --- | --- |
-| `id_token` | The ID token that the app requested. You can use the `id_token` parameter to verify the user's identity and begin a session with the user. For more information about ID tokens and their contents, see the [ID token reference](id-token-claims-reference). |
+| `id_token` | The ID token that the app requested. You can use the `id_token` parameter to verify the user's identity and begin a session with the user. For more information about ID tokens and their contents, see the [ID token reference](id-token-claims-reference.md). |
 | `state` | If a `state` parameter is included in the request, the same value should appear in the response. The app should verify that the state values in the request and response are identical. |
 
 ### Error response
@@ -254,13 +254,13 @@ If you validate ID tokens in your application, we recommend *not* doing so manua
 
 ### What to validate in an ID token
 
-In addition to validating ID token's signature, you should validate several of its claims as described in [Validating an ID token](id-tokens#validate-tokens). Also see [Important information about signing key-rollover](signing-key-rollover).
+In addition to validating ID token's signature, you should validate several of its claims as described in [Validating an ID token](id-tokens.md#validate-tokens). Also see [Important information about signing key-rollover](signing-key-rollover.md).
 
 Several other validations are common and vary by application scenario, including:
 
 - Ensuring the user/organization has signed up for the app.
 - Ensuring the user has proper authorization/privileges
-- Ensuring a certain strength of authentication has occurred, such as [multifactor authentication](../identity/authentication/concept-mfa-howitworks).
+- Ensuring a certain strength of authentication has occurred, such as [multifactor authentication](../identity/authentication/concept-mfa-howitworks.md).
 
 Once you've validated the ID token, you can begin a session with the user and use the information in the token's claims for app personalization, display, or for storing their data.
 
@@ -270,11 +270,11 @@ Many applications need not only to sign in a user, but also access a protected r
 
 The full OpenID Connect sign-in and token acquisition flow looks similar to this diagram:
 
-![OpenID Connect  protocol: Token acquisition](media/v2-protocols-oidc/convergence-scenarios-webapp-webapi.svg)
+![OpenID Connect  protocol: Token acquisition](https://learn.microsoft.com/en-us/entra/identity-platform/media/v2-protocols-oidc/convergence-scenarios-webapp-webapi.svg)
 
 ## Get an access token for the UserInfo endpoint
 
-In addition to the ID token, the authenticated user's information is also made available at the OIDC [UserInfo endpoint](userinfo).
+In addition to the ID token, the authenticated user's information is also made available at the OIDC [UserInfo endpoint](userinfo.md).
 
 To get an access token for the OIDC UserInfo endpoint, modify the sign-in request as described here:
 
@@ -291,7 +291,7 @@ client_id=00001111-aaaa-2222-bbbb-3333cccc4444        // Your app registration's
 &nonce=678910                                         // Any value - provided by your app
 ```
 
-You can use the [authorization code flow](v2-oauth2-auth-code-flow), the [device code flow](v2-oauth2-device-code), or a [refresh token](v2-oauth2-auth-code-flow#refresh-the-access-token) in place of `response_type=token` to get an access token for your app.
+You can use the [authorization code flow](v2-oauth2-auth-code-flow.md), the [device code flow](v2-oauth2-device-code.md), or a [refresh token](v2-oauth2-auth-code-flow.md#refresh-the-access-token) in place of `response_type=token` to get an access token for your app.
 
 ### Successful token response
 
@@ -317,7 +317,7 @@ Response parameters mean the same thing regardless of the flow used to acquire t
 | `token_type` | Always "Bearer" |
 | `expires_in` | How long until the access token expires, in seconds. |
 | `scope` | The permissions granted on the access token. Because the UserInfo endpoint is hosted on Microsoft Graph, it's possible for `scope` to contain others previously granted to the application (for example, `User.Read`). |
-| `id_token` | The ID token that the app requested. You can use the ID token to verify the user's identity and begin a session with the user. You'll find more details about ID tokens and their contents in the [ID token reference](id-token-claims-reference). |
+| `id_token` | The ID token that the app requested. You can use the ID token to verify the user's identity and begin a session with the user. You'll find more details about ID tokens and their contents in the [ID token reference](id-token-claims-reference.md). |
 | `state` | If a state parameter is included in the request, the same value should appear in the response. The app should verify that the state values in the request and response are identical. |
 
 For security and privacy, do not put URLs or other sensitive data directly in the state parameter. Instead, use a key or identifier that corresponds to data stored in browser storage, such as localStorage or sessionStorage. This approach lets your app securely reference the necessary data after authentication.
@@ -345,11 +345,11 @@ error=access_denied&error_description=the+user+canceled+the+authentication
 
 For a description of possible error codes and recommended client responses, see Error codes for authorization endpoint errors.
 
-When you have an authorization code and an ID token, you can sign the user in and get access tokens on their behalf. To sign the user in, you must validate the ID token as described in the [validate tokens](id-tokens#validate-tokens). To get access tokens, follow the steps described in [OAuth code flow documentation](v2-oauth2-auth-code-flow#redeem-a-code-for-an-access-token).
+When you have an authorization code and an ID token, you can sign the user in and get access tokens on their behalf. To sign the user in, you must validate the ID token as described in the [validate tokens](id-tokens.md#validate-tokens). To get access tokens, follow the steps described in [OAuth code flow documentation](v2-oauth2-auth-code-flow.md#redeem-a-code-for-an-access-token).
 
 ### Calling the UserInfo endpoint
 
-Review the [UserInfo documentation](userinfo#calling-the-api) to look over how to call the UserInfo endpoint with this token.
+Review the [UserInfo documentation](userinfo.md#calling-the-api) to look over how to call the UserInfo endpoint with this token.
 
 ## Send a sign-out request
 
@@ -370,7 +370,7 @@ post_logout_redirect_uri=http%3A%2F%2Flocalhost%2Fmyapp%2F
 | Parameter | Condition | Description |
 | --- | --- | --- |
 | `post_logout_redirect_uri` | Recommended | The URL that the user is redirected to after successfully signing out. If the parameter isn't included, the user is shown a generic message that's generated by the Microsoft identity platform. This URL must match one of the redirect URIs registered for your application in the app registration portal. |
-| `logout_hint` | Optional | Enables sign-out to occur without prompting the user to select an account. To use `logout_hint`, enable the `login_hint`[optional claim](optional-claims) in your client application and use the value of the `login_hint` optional claim as the `logout_hint` parameter. Don't use UPNs or phone numbers as the value of the `logout_hint` parameter. |
+| `logout_hint` | Optional | Enables sign-out to occur without prompting the user to select an account. To use `logout_hint`, enable the `login_hint`[optional claim](optional-claims.md) in your client application and use the value of the `login_hint` optional claim as the `logout_hint` parameter. Don't use UPNs or phone numbers as the value of the `logout_hint` parameter. |
 
 Note
 

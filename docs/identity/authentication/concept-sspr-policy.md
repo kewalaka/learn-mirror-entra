@@ -55,9 +55,9 @@ The following table outlines the username policies that apply to both on-premise
 
 ## Microsoft Entra password policies
 
-A password policy is applied to all user accounts that are created and managed directly in Microsoft Entra ID. Some of these password policy settings can't be modified, though you can [configure custom banned passwords for Microsoft Entra password protection](tutorial-configure-custom-password-protection) or account lockout parameters.
+A password policy is applied to all user accounts that are created and managed directly in Microsoft Entra ID. Some of these password policy settings can't be modified, though you can [configure custom banned passwords for Microsoft Entra password protection](tutorial-configure-custom-password-protection.md) or account lockout parameters.
 
-By default, an account is locked out after 10 unsuccessful sign-in attempts with the wrong password. The user is locked out for one minute. The lockout duration increases after further incorrect sign-in attempts. [Smart lockout](howto-password-smart-lockout) tracks the last three bad password hashes to avoid incrementing the lockout counter for the same password. If someone enters the same bad password multiple times, they aren't locked out. You can define the smart lockout threshold and duration.
+By default, an account is locked out after 10 unsuccessful sign-in attempts with the wrong password. The user is locked out for one minute. The lockout duration increases after further incorrect sign-in attempts. [Smart lockout](howto-password-smart-lockout.md) tracks the last three bad password hashes to avoid incrementing the lockout counter for the same password. If someone enters the same bad password multiple times, they aren't locked out. You can define the smart lockout threshold and duration.
 
 The following Microsoft Entra password policy options are defined. Unless noted, you can't change these settings:
 
@@ -75,13 +75,13 @@ Important
 
 The password change history applies to password writeback. For users in the cloud only, reset password for Microsoft Entra ID doesn't have the user's old password and can't check for or prevent password reuse.
 
-If you enable *EnforceCloudPasswordPolicyForPasswordSyncedUsers*, the Microsoft Entra password policy applies to user accounts synchronized from on-premises using Microsoft Entra Connect. In addition, if a user changes a password on-premises to include a unicode character, the password change may succeed on-premises but not in Microsoft Entra ID. If password hash synchronization is enabled with Microsoft Entra Connect, the user can still receive an access token for cloud resources. But if the tenant enables [User risk-based password change](../conditional-access/policy-risk-based-user), the password change is reported as high risk.
+If you enable *EnforceCloudPasswordPolicyForPasswordSyncedUsers*, the Microsoft Entra password policy applies to user accounts synchronized from on-premises using Microsoft Entra Connect. In addition, if a user changes a password on-premises to include a unicode character, the password change may succeed on-premises but not in Microsoft Entra ID. If password hash synchronization is enabled with Microsoft Entra Connect, the user can still receive an access token for cloud resources. But if the tenant enables [User risk-based password change](../conditional-access/policy-risk-based-user.md), the password change is reported as high risk.
 
-The user is prompted to change their password again. But if the change still includes a unicode character, they could get locked out if [smart lockout](howto-password-smart-lockout) is also enabled.
+The user is prompted to change their password again. But if the change still includes a unicode character, they could get locked out if [smart lockout](howto-password-smart-lockout.md) is also enabled.
 
 ## Risk-based password reset policy limitations
 
-If you enable [EnforceCloudPasswordPolicyForPasswordSyncedUsers](../conditional-access/policy-risk-based-user), a cloud password change is required once a high risk is identified. The user is prompted to change their password when they sign in to Microsoft Entra ID. The new password must comply with both the cloud and on-premises password policies.
+If you enable [EnforceCloudPasswordPolicyForPasswordSyncedUsers](../conditional-access/policy-risk-based-user.md), a cloud password change is required once a high risk is identified. The user is prompted to change their password when they sign in to Microsoft Entra ID. The new password must comply with both the cloud and on-premises password policies.
 
 If a password change meets on-premises requirements but fails to meet cloud requirements, the password change succeeds if password hash synchronization is enabled. For example, if the new password includes a Unicode character, the password change can be updated on-premises but not in the cloud.
 
@@ -142,7 +142,7 @@ Important
 When the password reset policy for administrators is disabled, administrators can't reset their passwords via SSPR, even if they are in scope of the password reset policy for users. If SSPR registration is enabled and administrators are included in the password reset policy for users, they're still prompted to register but see a message indicating they can't register any methods. To avoid this experience, explicitly exclude administrators from the password reset policy for users when the password reset policy for administrators is disabled.
 
 # [PowerShell](#tab/ms-powershell)
-[Update-MgPolicyAuthorizationPolicy](/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicyauthorizationpolicy)
+[Update-MgPolicyAuthorizationPolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicyauthorizationpolicy)
 
 ```powershell
 Connect-MgGraph -Scopes Policy.ReadWrite.Authorization
@@ -150,7 +150,7 @@ Update-MgPolicyAuthorizationPolicy -AllowedToUseSspr:$false
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Update authorizationPolicy](/en-us/graph/api/authorizationpolicy-update)
+[Update authorizationPolicy](https://learn.microsoft.com/en-us/graph/api/authorizationpolicy-update)
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/policies/authorizationPolicy
@@ -172,7 +172,7 @@ A one-gate policy requires one piece of authentication data, such as an email ad
 
 ## Password expiration policies
 
-[User Administrators](../role-based-access-control/permissions-reference#user-administrator) can use the [Microsoft Graph](/en-us/powershell/microsoftgraph/) to set user passwords not to expire.
+[User Administrators](../role-based-access-control/permissions-reference.md#user-administrator) can use the [Microsoft Graph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/) to set user passwords not to expire.
 
 You can also use PowerShell cmdlets to remove the never-expires configuration or to see which user passwords are set to never expire.
 
@@ -180,17 +180,17 @@ This guidance applies to other providers, such as Intune and Microsoft 365, whic
 
 Note
 
-By default only passwords for user accounts that aren't synchronized through Microsoft Entra Connect can be configured to not expire. For more information about directory synchronization, see [Connect AD with Microsoft Entra ID](../hybrid/connect/how-to-connect-password-hash-synchronization#password-expiration-policy).
+By default only passwords for user accounts that aren't synchronized through Microsoft Entra Connect can be configured to not expire. For more information about directory synchronization, see [Connect AD with Microsoft Entra ID](../hybrid/connect/how-to-connect-password-hash-synchronization.md#password-expiration-policy).
 
 ### Set or check the password policies by using PowerShell
 
-To get started, [download and install the Microsoft Graph PowerShell module](/en-us/powershell/microsoftgraph/installation) and [connect it to your Microsoft Entra tenant](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph).
+To get started, [download and install the Microsoft Graph PowerShell module](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) and [connect it to your Microsoft Entra tenant](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph).
 
 After the module is installed, use the following steps to complete each task as needed.
 
 ### Check the expiration policy for a password
 
-1. Open a PowerShell prompt and [connect to your Microsoft Entra tenant](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Open a PowerShell prompt and [connect to your Microsoft Entra tenant](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Run one of the following commands for either an individual user or for all users:
 
     - To see if a single user's password is set to never expire, run the following cmdlet. Replace `<user ID>` with the user ID of the user you want to check:
@@ -206,7 +206,7 @@ After the module is installed, use the following steps to complete each task as 
 
 ### Set a password to expire
 
-1. Open a PowerShell prompt and [connect to your Microsoft Entra tenant](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Open a PowerShell prompt and [connect to your Microsoft Entra tenant](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Run one of the following commands for either an individual user or for all users:
 
     - To set the password of one user so that the password expires, run the following cmdlet. Replace `<user ID>` with the user ID of the user you want to check:
@@ -222,7 +222,7 @@ After the module is installed, use the following steps to complete each task as 
 
 ### Set a password to never expire
 
-1. Open a PowerShell prompt and [connect to your Microsoft Entra tenant](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Open a PowerShell prompt and [connect to your Microsoft Entra tenant](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Run one of the following commands for either an individual user or for all users:
 
     - To set the password of one user to never expire, run the following cmdlet. Replace `<user ID>` with the user ID of the user you want to check:

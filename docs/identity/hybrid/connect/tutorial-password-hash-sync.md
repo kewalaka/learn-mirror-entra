@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This tutorial shows you how to create a hybrid identity environment in Azure by using password hash sync and Windows Server Active Directory (Windows Server AD). You can use the hybrid identity environment you create for testing or to get more familiar with how hybrid identity works.
 
-![Diagram that shows how to create a hybrid identity environment in Azure by using password hash sync.](../../../includes/governance/media/tutorial-password-hash-sync/diagram.png)
+![Diagram that shows how to create a hybrid identity environment in Azure by using password hash sync.](https://learn.microsoft.com/en-us/entra/includes/governance/media/tutorial-password-hash-sync/diagram.png)
 
 In this tutorial, you learn how to:
 
@@ -51,9 +51,9 @@ In this tutorial, you learn how to:
 
 ## Prerequisites
 
-- A computer with [Hyper-V](/en-us/windows-server/virtualization/hyper-v/hyper-v-technology-overview) installed. We suggest that you install Hyper-V on a [Windows 10](/en-us/virtualization/hyper-v-on-windows/about/supported-guest-os) or [Windows Server 2016](/en-us/windows-server/virtualization/hyper-v/supported-windows-guest-operating-systems-for-hyper-v-on-windows) computer.
+- A computer with [Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/hyper-v-technology-overview) installed. We suggest that you install Hyper-V on a [Windows 10](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/about/supported-guest-os) or [Windows Server 2016](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/supported-windows-guest-operating-systems-for-hyper-v-on-windows) computer.
 - An Azure subscription. If you don't have an Azure subscription, create a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
-- An [external network adapter](/en-us/virtualization/hyper-v-on-windows/quick-start/connect-to-network), so the virtual machine can connect to the internet.
+- An [external network adapter](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/quick-start/connect-to-network), so the virtual machine can connect to the internet.
 - A copy of Windows Server 2016.
 
 Note
@@ -213,7 +213,7 @@ Next, create a test user account. Create this account in your on-premises Active
 
 ## Create a Microsoft Entra tenant
 
-If you don't have one, follow the steps in the article [Create a new tenant in Microsoft Entra ID](../../../fundamentals/create-new-tenant) to create a new tenant.
+If you don't have one, follow the steps in the article [Create a new tenant in Microsoft Entra ID](../../../fundamentals/create-new-tenant.md) to create a new tenant.
 
 ## Create a Hybrid Identity Administrator in Microsoft Entra ID
 
@@ -249,11 +249,11 @@ Now you'll verify that the users in your on-premises Active Directory tenant hav
 
 To verify that the users are synced:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Users**
 3. Verify that the new users appear in your tenant.
 
-    ![Screenshot that shows verifying that users were synced in Microsoft Entra ID.](../../../includes/governance/media/tutorial-password-hash-sync/sync1.png)
+    ![Screenshot that shows verifying that users were synced in Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/includes/governance/media/tutorial-password-hash-sync/sync1.png)
 
 ## Sign in with a user account to test sync
 

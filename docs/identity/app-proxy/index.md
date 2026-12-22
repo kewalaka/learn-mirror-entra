@@ -41,17 +41,17 @@ Microsoft Entra application proxy provides secure remote access and cloud scale 
 
 ### Overview
 
-- [What is application proxy?](overview-what-is-app-proxy)
+- [What is application proxy?](overview-what-is-app-proxy.md)
 
 ## Get started
 
 ### Quickstart
 
-- [Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application)
-- [Understand Microsoft Entra private network connectors](../../global-secure-access/concept-connectors)
+- [Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application.md)
+- [Understand Microsoft Entra private network connectors](../../global-secure-access/concept-connectors.md)
 
 ## Understand single sign-on
 
 ### Architecture
 
-- [How to configure single sign-on to an application proxy application](how-to-configure-sso)
+- [How to configure single sign-on to an application proxy application](how-to-configure-sso.md)

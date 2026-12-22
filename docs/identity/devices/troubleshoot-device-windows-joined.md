@@ -37,11 +37,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 If you have a Windows 11 or Windows 10 device that isn't working with Microsoft Entra ID correctly, start your troubleshooting here.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Devices** &gt; **All devices** &gt; **Diagnose and solve problems**.
-3. Select **Troubleshoot** under the **Windows 10+ related issue** troubleshooter. [![A screenshot showing the Windows troubleshooter located in the diagnose and solve pane.](media/troubleshoot-device-windows-joined/devices-troubleshoot-windows.png)](media/troubleshoot-device-windows-joined/devices-troubleshoot-windows.png#lightbox)
+3. Select **Troubleshoot** under the **Windows 10+ related issue** troubleshooter. [![A screenshot showing the Windows troubleshooter located in the diagnose and solve pane.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-device-windows-joined/devices-troubleshoot-windows.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-device-windows-joined/devices-troubleshoot-windows.png#lightbox)
 4. Select **instructions** and follow the steps to download, run, and collect the required logs for the troubleshooter to analyze.
 5. Return to the Microsoft Entra admin center when you collect and zip the `authlogs` folder and contents.
-6. Select **Browse** and choose the zip file you wish to upload. [![A screenshot showing how to browse to select the logs gathered in the previous step to allow the troubleshooter to make recommendations.](media/troubleshoot-device-windows-joined/devices-troubleshoot-windows-upload.png)](media/troubleshoot-device-windows-joined/devices-troubleshoot-windows-upload.png#lightbox)
+6. Select **Browse** and choose the zip file you wish to upload. [![A screenshot showing how to browse to select the logs gathered in the previous step to allow the troubleshooter to make recommendations.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-device-windows-joined/devices-troubleshoot-windows-upload.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-device-windows-joined/devices-troubleshoot-windows-upload.png#lightbox)
 
 The troubleshooter will review the contents of the file you uploaded and provide suggested next steps. These next steps might include links to documentation or contacting support for further assistance.

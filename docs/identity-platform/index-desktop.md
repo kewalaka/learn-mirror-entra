@@ -39,18 +39,18 @@ Learn how to sign in users and access web APIs in desktop applications with our 
 
 ### Quickstart
 
-- [Node.js - Electron](quickstart-desktop-app-nodejs-electron-sign-in)
-- [Windows Presentation Foundation (WPF)](quickstart-desktop-app-wpf-sign-in)
+- [Node.js - Electron](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-desktop-app-nodejs-electron-sign-in)
+- [Windows Presentation Foundation (WPF)](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-desktop-app-wpf-sign-in)
 
 ## Learn by building
 
 ### Tutorial
 
-- [Node.js - Electron](tutorial-v2-nodejs-desktop)
-- [Windows Presentation Foundation (WPF)](tutorial-v2-windows-desktop)
+- [Node.js - Electron](tutorial-v2-nodejs-desktop.md)
+- [Windows Presentation Foundation (WPF)](tutorial-v2-windows-desktop.md)
 
 ## Scenario in depth
 
 ### How-To Guide
 
-- [Desktop app that calls a web API](scenario-desktop-app-configuration)
+- [Desktop app that calls a web API](scenario-desktop-app-configuration.md)

@@ -38,14 +38,14 @@ In the following sections, you learn how to modify your app's registration to ch
 
 ## Prerequisites
 
-- An [application registered in your Microsoft Entra tenant](quickstart-register-app)
+- An [application registered in your Microsoft Entra tenant](quickstart-register-app.md)
 
 ## Change the application registration to support different accounts
 
 To specify a different setting for the account types supported by an existing app registration:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](../identity/role-based-access-control/permissions-reference#application-developer).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant containing the app registration from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](../identity/role-based-access-control/permissions-reference.md#application-developer).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant containing the app registration from the **Directories + subscriptions** menu.
 3. Browse to **Entra ID** &gt; **App registrations**.
 4. Select your application, and then select **Manifest** to use the manifest editor.
 5. Download the manifest JSON file locally.
@@ -63,8 +63,8 @@ To specify a different setting for the account types supported by an existing ap
 
 Switching an app registration from single- to multi-tenant can sometimes fail due to Application ID URI (App ID URI) name collisions. An example App ID URI is `https://contoso.onmicrosoft.com/myapp`.
 
-The App ID URI is one of the ways an application is identified in protocol messages. For a single-tenant application, the App ID URI need only be unique within that tenant. For a multi-tenant application, it must be globally unique so Microsoft Entra ID can find the app across all tenants. Global uniqueness is enforced by requiring that the App ID URI's host name matches one of the Microsoft Entra tenant's [verified publisher domains](howto-configure-publisher-domain).
+The App ID URI is one of the ways an application is identified in protocol messages. For a single-tenant application, the App ID URI need only be unique within that tenant. For a multi-tenant application, it must be globally unique so Microsoft Entra ID can find the app across all tenants. Global uniqueness is enforced by requiring that the App ID URI's host name matches one of the Microsoft Entra tenant's [verified publisher domains](howto-configure-publisher-domain.md).
 
 For example, if the name of your tenant is *contoso.onmicrosoft.com*, then `https://contoso.onmicrosoft.com/myapp` is a valid App ID URI. If your tenant has a verified domain of *contoso.com*, then a valid App ID URI would also be `https://contoso.com/myapp`. If the App ID URI doesn't follow the second pattern, `https://contoso.com/myapp`, converting the app registration to multi-tenant fails.
 
-For more information about configuring a verified publisher domain, see [Configure a verified domain](howto-configure-publisher-domain).
+For more information about configuring a verified publisher domain, see [Configure a verified domain](howto-configure-publisher-domain.md).

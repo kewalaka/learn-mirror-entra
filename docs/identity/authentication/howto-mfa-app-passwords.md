@@ -100,12 +100,12 @@ In this scenario, you use the following credentials:
 
 By default, users can't create app passwords. The app passwords feature must be enabled before users can use them. To give users the ability to create app passwords, **admin needs** to complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Conditional Access** &gt; **Named locations**.
 3. Select **"Configure MFA trusted IPs"** in the bar across the top of the *Conditional Access | Named Locations* window.
 4. On the **Multifactor authentication** page, select the **Allow users to create app passwords to sign in to non-browser apps** option.
 
-    ![Screenshot that shows the service settings for multifactor authentication to allow the user of app passwords](media/concept-authentication-methods/app-password-authentication-method.png)
+    ![Screenshot that shows the service settings for multifactor authentication to allow the user of app passwords](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-methods/app-password-authentication-method.png)
 
 Note
 
@@ -113,7 +113,7 @@ If App passwords are enabled, users will be required to create an app password a
 
 When you disable the ability for users to create app passwords, existing app passwords continue to work. However, users can't manage or delete those existing app passwords once you disable this ability.
 
-When you disable the ability to create app passwords, it's also recommended to [create a Conditional Access policy to disable the use of legacy authentication](../conditional-access/policy-block-legacy-authentication). This approach prevents existing app passwords from working, and forces the use of modern authentication methods.
+When you disable the ability to create app passwords, it's also recommended to [create a Conditional Access policy to disable the use of legacy authentication](../conditional-access/policy-block-legacy-authentication.md). This approach prevents existing app passwords from working, and forces the use of modern authentication methods.
 
 ## Create an app password
 

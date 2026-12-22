@@ -34,13 +34,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Recommendation to migrate to Microsoft authenticator - Microsoft Entra ID
 
-[Microsoft Entra recommendations](overview-recommendations) is a feature that provides you with personalized insights and actionable guidance to align your tenant with recommended best practices.
+[Microsoft Entra recommendations](overview-recommendations.md) is a feature that provides you with personalized insights and actionable guidance to align your tenant with recommended best practices.
 
 This article covers the recommendation to migrate users to the Microsoft Authenticator app, which is currently a preview recommendation. This recommendation is called `useAuthenticatorApp` in the recommendations API in Microsoft Graph.
 
 ## Prerequisites
 
-There are different role requirements for viewing or updating a recommendation. Use the least-privileged role for the type of access needed. For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task#monitoring-and-health---recommendations-least-privileged-roles).
+There are different role requirements for viewing or updating a recommendation. Use the least-privileged role for the type of access needed. For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task.md#monitoring-and-health---recommendations-least-privileged-roles).
 
 | Microsoft Entra role | Access type |
 | --- | --- |
@@ -53,7 +53,7 @@ There are different role requirements for viewing or updating a recommendation. 
 | `DirectoryRecommendations.Read.All` | Read-only in Microsoft Graph |
 | `DirectoryRecommendations.ReadWrite.All` | Update and read in Microsoft Graph |
 
-Some recommendations might require a P2 or other license. For more information, see the [Recommendations overview table](overview-recommendations#recommendations-overview-table).
+Some recommendations might require a P2 or other license. For more information, see the [Recommendations overview table](overview-recommendations.md#recommendations-overview-table).
 
 ## Description
 

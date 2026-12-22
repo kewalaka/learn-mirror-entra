@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # AI-guided setup for Microsoft Entra Agent ID
 
-This workflow helps you provision a fleet of separately managed agents: it creates a multi-instance blueprint, configures its credentials and scopes, creates a blueprint principal, and provisions child identities. If you're building a cloud or local agent rather than a hosting platform, start with [Choose an integration path](choose-agent-integration-path). The skill described here isn't the single-instance or local public-client setup procedure.
+This workflow helps you provision a fleet of separately managed agents: it creates a multi-instance blueprint, configures its credentials and scopes, creates a blueprint principal, and provisions child identities. If you're building a cloud or local agent rather than a hosting platform, start with [Choose an integration path](choose-agent-integration-path.md). The skill described here isn't the single-instance or local public-client setup procedure.
 
 An AI coding assistant, such as GitHub Copilot in VS Code, can use a skill to help execute the provisioning steps. You remain responsible for reviewing proposed changes, arranging administrator approvals, and checking the results. Skill behavior depends on its version and the assistant; its completion summary isn't evidence of runtime authorization.
 
@@ -44,7 +44,7 @@ The assistant can help assemble provisioning commands, suggest names, and explai
 
 - Confirm the intended tenant, operator, management client, and required consent. Ask the administrator to approve only the operations your setup requires.
 - Review the sponsor, owner, credential type, and identity count. Don't accept defaults that create a fleet when your scenario needs one cloud or local agent.
-- Record the existing objects and the [identifiers for your scenario](key-concepts#record-the-identifiers-for-your-scenario). Before rerunning an interrupted setup, inspect what already exists; don't assume the skill is idempotent.
+- Record the existing objects and the [identifiers for your scenario](key-concepts.md#record-the-identifiers-for-your-scenario). Before rerunning an interrupted setup, inspect what already exists; don't assume the skill is idempotent.
 - Keep secrets, private keys, and access tokens out of prompts and logs. Review any proposed role or permission changes rather than treating a failed request as a reason to grant broader access.
 
 ## Prerequisites
@@ -60,22 +60,22 @@ The AI-guided setup requires an AI coding agent with terminal access:
 
 The skill supports two provisioning paths. Install one or both depending on your preference:
 
-- **PowerShell path**: [PowerShell 7](/en-us/powershell/scripting/install/installing-powershell) or later with the [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation). Install using `Install-Module Microsoft.Graph.Applications -Scope CurrentUser -Force`.
+- **PowerShell path**: [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell) or later with the [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation). Install using `Install-Module Microsoft.Graph.Applications -Scope CurrentUser -Force`.
 - **Python path**: [Python](https://www.python.org/downloads/) 3.8 or later with `azure-identity` and `requests`. Install using `pip install azure-identity requests`.
 
 ### Required accounts and permissions
 
 - Access to a **Microsoft Entra tenant**with one of the following roles:
-    - [Agent ID Developer](/en-us/entra/identity/role-based-access-control/permissions-reference#agent-id-developer) to create agent identity blueprints and agent identities. Any owner of an agent identity blueprint can create an agent identity for that blueprint without an Agent ID role.
-    - [Agent ID Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#agent-id-administrator) for full administrative access to Agent ID resources.
+    - [Agent ID Developer](../identity/role-based-access-control/permissions-reference.md#agent-id-developer) to create agent identity blueprints and agent identities. Any owner of an agent identity blueprint can create an agent identity for that blueprint without an Agent ID role.
+    - [Agent ID Administrator](../identity/role-based-access-control/permissions-reference.md#agent-id-administrator) for full administrative access to Agent ID resources.
 
 Note
 
 Owners of an agent identity blueprint or agent identity blueprint principal can create agent identities for that blueprint without a Microsoft Entra Agent ID role. Managed fleet creation experiences assign the creator as an owner of the blueprint and its associated principal. For programmatic creation, follow the procedure's owner assignments explicitly. Single-instance blueprints don't have a blueprint principal.
 
 - **Additional roles for permission grants:**
-    - [Privileged Role Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#privileged-role-administrator) to grant Microsoft Graph application permissions.
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator) or [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator) to grant Microsoft Graph delegated permissions.
+    - [Privileged Role Administrator](../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator) to grant Microsoft Graph application permissions.
+    - [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator) or [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator) to grant Microsoft Graph delegated permissions.
 
 ### Required Microsoft Graph permissions
 
@@ -105,7 +105,7 @@ If you already have a working agent project (Python, Node.js, or .NET) that need
 
 The AI-guided setup uses a skill, which is a single instruction file that contains all the steps and validation checks. You can access the skill in one of two ways:
 
-- **Through the GitHub Copilot for Azure extension** (recommended): Install the [GitHub Copilot for Azure VS Code extension](/en-us/azure/developer/github-copilot-azure/introduction). The Microsoft Entra Agent ID skill activates automatically when you ask about Agent ID setup in Copilot Chat.
+- **Through the GitHub Copilot for Azure extension** (recommended): Install the [GitHub Copilot for Azure VS Code extension](https://learn.microsoft.com/en-us/azure/developer/github-copilot-azure/introduction). The Microsoft Entra Agent ID skill activates automatically when you ask about Agent ID setup in Copilot Chat.
 - **Directly from GitHub**: Use the standalone [Microsoft Entra Agent ID skill](https://github.com/microsoft/GitHub-Copilot-for-Azure/blob/main/plugins/azure-skills/skills/entra-agent-id/SKILL.md) by referencing it in your Copilot Chat prompt.
 
 ### Step 1: Open your project in VS Code
@@ -165,10 +165,10 @@ The AI agent shows real values from your Microsoft Entra tenant as examples when
 
 After the setup completes, the AI agent provides instructions on how to verify the resources:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least an [Agent ID Developer](/en-us/entra/identity/role-based-access-control/permissions-reference#agent-id-developer).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least an [Agent ID Developer](../identity/role-based-access-control/permissions-reference.md#agent-id-developer).
 2. Browse to **Entra ID** &gt; **Agents** &gt; **Agent blueprints** to find the blueprint, then **Agent identities** to find its child identities.
 3. Verify the blueprint's credentials, identifier URI, and scope. Check the returned object types and parent relationships, not just display names. Confirm that the fleet blueprint principal exists.
-4. Continue with the [fleet runtime tutorial](plan-agent-fleet) for your language and access scenario. Acquire the intended agent's token and make an authorized call to the target API. A provisioned object, compiled application, or issued token alone doesn't establish that the API operation works.
+4. Continue with the [fleet runtime tutorial](plan-agent-fleet.md) for your language and access scenario. Acquire the intended agent's token and make an authorized call to the target API. A provisioned object, compiled application, or issued token alone doesn't establish that the API operation works.
 
 ## What the AI-guided setup covers
 
@@ -176,17 +176,17 @@ Use these source procedures to review the assistant's proposed provisioning step
 
 | Stage | What happens | Related documentation |
 | --- | --- | --- |
-| Prerequisites | Validates Microsoft Entra roles, PowerShell module, and Graph permissions | [Create a blueprint: Prerequisites](create-blueprint#prerequisites) |
-| Environment setup | Connects to Microsoft Graph with correct scopes | [Create a blueprint: Prepare your environment](create-blueprint#prepare-your-environment) |
-| Blueprint creation | Creates the agent identity blueprint with sponsor and owner | [Create a blueprint](create-blueprint#create-an-agent-identity-blueprint-1) |
-| Credential config | Adds managed identity FIC or client secret to the blueprint | [Configure credentials](create-blueprint#configure-credentials-for-the-agent-identity-blueprint) |
-| Scope config | Sets identifier URI and OAuth2 permission scope | [Configure identifier URI and scope](create-blueprint#configure-identifier-uri-and-scope) |
-| Principal creation | Creates the agent identity blueprint principal (service principal) | [Create an agent blueprint principal](create-blueprint#create-an-agent-blueprint-principal) |
-| Agent identities | Creates agent identity service principals under the blueprint | [Create agent identities](create-delete-agent-identities) |
+| Prerequisites | Validates Microsoft Entra roles, PowerShell module, and Graph permissions | [Create a blueprint: Prerequisites](create-blueprint.md#prerequisites) |
+| Environment setup | Connects to Microsoft Graph with correct scopes | [Create a blueprint: Prepare your environment](create-blueprint.md#prepare-your-environment) |
+| Blueprint creation | Creates the agent identity blueprint with sponsor and owner | [Create a blueprint](create-blueprint.md#create-an-agent-identity-blueprint-1) |
+| Credential config | Adds managed identity FIC or client secret to the blueprint | [Configure credentials](create-blueprint.md#configure-credentials-for-the-agent-identity-blueprint) |
+| Scope config | Sets identifier URI and OAuth2 permission scope | [Configure identifier URI and scope](create-blueprint.md#configure-identifier-uri-and-scope) |
+| Principal creation | Creates the agent identity blueprint principal (service principal) | [Create an agent blueprint principal](create-blueprint.md#create-an-agent-blueprint-principal) |
+| Agent identities | Creates agent identity service principals under the blueprint | [Create agent identities](create-delete-agent-identities.md) |
 
 Note
 
-The AI-guided setup doesn't replace the need to integrate Agent ID into your agent's code. You should understand how your agent [acquires tokens](create-delete-agent-identities#get-an-access-token-using-agent-identity-blueprint) and perform operations using its agent identity. The guided setup creates the identity infrastructure your agent code uses.
+The AI-guided setup doesn't replace the need to integrate Agent ID into your agent's code. You should understand how your agent [acquires tokens](create-delete-agent-identities.md#get-an-access-token-using-agent-identity-blueprint) and perform operations using its agent identity. The guided setup creates the identity infrastructure your agent code uses.
 
 ## Common provisioning pitfalls
 
@@ -214,11 +214,11 @@ Sponsors are required and can be users, groups with dynamic membership, or unifi
 400: No sponsor specified. Please provide at least one sponsor.
 ```
 
-The AI-guided setup only accepts **User** objects for sponsor assignment and uses the `/users/{objectId}` URL format (not `/directoryObjects/` or `/servicePrincipals/`). The setup resolves the current user's object ID and uses it as the default sponsor. To assign a [supported group](agent-owners-sponsors-managers#sponsors) as sponsor for a blueprint, use the Microsoft Graph API directly.
+The AI-guided setup only accepts **User** objects for sponsor assignment and uses the `/users/{objectId}` URL format (not `/directoryObjects/` or `/servicePrincipals/`). The setup resolves the current user's object ID and uses it as the default sponsor. To assign a [supported group](agent-owners-sponsors-managers.md#sponsors) as sponsor for a blueprint, use the Microsoft Graph API directly.
 
 ### Diagnose authorization before retrying
 
-New consent can take time to appear in a newly acquired token, but a `403 Forbidden` response doesn't by itself prove a propagation delay. First inspect the Graph error code, management client, tenant, granted scopes, and operator authorization. See [Agent identity error codes](error-codes).
+New consent can take time to appear in a newly acquired token, but a `403 Forbidden` response doesn't by itself prove a propagation delay. First inspect the Graph error code, management client, tenant, granted scopes, and operator authorization. See [Agent identity error codes](error-codes.md).
 
 If an administrator just granted the required permission, wait briefly, reconnect with the same explicit management client ID, tenant, and scopes, and check `Get-MgContext` before retrying. Use bounded retries only for a confirmed transient condition. Stop and retain the status, error code, and request ID if the denial persists; don't silently exhaust retries or broaden permissions.
 
@@ -244,7 +244,7 @@ When adding federated identity credentials (FIC) for managed identity federation
 POST /applications/{blueprint-obj-id}/microsoft.graph.agentIdentityBlueprint/federatedIdentityCredentials
 ```
 
-Use the supported request in [Configure credentials for the agent identity blueprint](create-blueprint#configure-credentials-for-the-agent-identity-blueprint). The placeholder is the blueprint's object ID, not its client ID. Preserve the request's OData header and verify that the credential's issuer, subject, and audience match the hosting identity.
+Use the supported request in [Configure credentials for the agent identity blueprint](create-blueprint.md#configure-credentials-for-the-agent-identity-blueprint). The placeholder is the blueprint's object ID, not its client ID. Preserve the request's OData header and verify that the credential's issuer, subject, and audience match the hosting identity.
 
 ### Token issuer varies by endpoint version
 
@@ -253,7 +253,7 @@ When validating tokens in your agent backend, be aware of the following variatio
 - v1.0 tokens use issuer `https://sts.windows.net/{tenant-id}/`
 - v2.0 tokens use issuer `https://login.microsoftonline.com/{tenant-id}/v2.0`
 
-Use the resource API's supported token-validation library and metadata configuration for its expected token version. Don't simply allow both issuer strings or disable issuer validation to get past a failure. See [Validate agent tokens in a downstream API](how-to-validate-agent-tokens-downstream-api).
+Use the resource API's supported token-validation library and metadata configuration for its expected token version. Don't simply allow both issuer strings or disable issuer validation to get past a failure. See [Validate agent tokens in a downstream API](how-to-validate-agent-tokens-downstream-api.md).
 
 ## Troubleshooting
 

@@ -45,7 +45,7 @@ To ensure identities have the right access to an access package, custom question
 
 To change the lifecycle settings for an access package, you need to open the corresponding policy. Follow these steps to open the lifecycle settings for an access package.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -56,10 +56,10 @@ To change the lifecycle settings for an access package, you need to open the cor
 
     The Policy details pane opens at the bottom of the page.
 
-    ![Access package - Policy details pane](media/entitlement-management-shared/policy-details.png)
+    ![Access package - Policy details pane](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-shared/policy-details.png)
 5. Select **Edit** to edit the policy.
 
-    ![Access package - Edit policy](media/entitlement-management-shared/policy-edit.png)
+    ![Access package - Edit policy](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-shared/policy-edit.png)
 6. Select the **Lifecycle** tab to open the lifecycle settings.
 
 ## Specify a lifecycle
@@ -76,7 +76,7 @@ On the **Lifecycle** tab, you specify when an identity's assignment to the acces
 2. If you want the user to request a specific start and end date for their access, select **Yes** for the **Users can request specific timeline** toggle.
 3. Select **Show advanced expiration settings** to show more settings.
 
-    ![Screenshot that shows lifecycle expiration settings for an access package.](../includes/media/entitlement-management-lifecycle-policy/expiration.png)
+    ![Screenshot that shows lifecycle expiration settings for an access package.](https://learn.microsoft.com/en-us/entra/includes/media/entitlement-management-lifecycle-policy/expiration.png)
 4. To allow the user to extend their assignments, set **Allow users to extend access** to **Yes**.
 
     If extensions are allowed in the policy, the user receives an email 14 days before, and then one day before, their access package assignment is set to expire. The email prompts the user to extend the assignment. The user must still be in the scope of the policy at the time that they request an extension.
@@ -87,5 +87,5 @@ On the **Lifecycle** tab, you specify when an identity's assignment to the acces
 5. To require approval to grant an extension, set **Require approval to grant extension** to **Yes**.
 
     This approval will use the same approval settings that you specified on the **Requests** tab.
-6. If you want to **Require an access review** for this access package, move the toggle to **Yes**. Refer to the [detailed article on configuring the access review](/en-us/entra/id-governance/entitlement-management-access-reviews-create) and then return back here to finish setting up the access package.
+6. If you want to **Require an access review** for this access package, move the toggle to **Yes**. Refer to the [detailed article on configuring the access review](entitlement-management-access-reviews-create.md) and then return back here to finish setting up the access package.
 7. If you didn't require an access review, or once you have configured it, select **Next** or **Update**.

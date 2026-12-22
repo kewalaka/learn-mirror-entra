@@ -73,13 +73,13 @@ The AD FS application migration dashboard is available in the Microsoft Entra ad
 
 From **Enterprise applications** section:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Under **Usage & Insights**, select **AD FS application migration** to access the AD FS applications migration dashboard.
 
 From **Monitoring & health** section:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Usage & insights**.
 3. Under **Manage**, select **Usage & Insights**, and then select **AD FS application migration** to access the AD FS applications migration dashboard.
 
@@ -109,9 +109,9 @@ Let's review each tab on the AD FS application migration dashboard in more detai
 
 The **All apps** tab shows all active AD FS relying party applications from selected date range. User can analyze the impact of each application by using the aggregated sign-in data. They can also navigate to the details pane by using the **Migration status** link.
 
-To view details about each validation rule, see [AD FS application migration validation rules](migrate-ad-fs-application-overview#ad-fs-application-migration-validation-tests).
+To view details about each validation rule, see [AD FS application migration validation rules](migrate-ad-fs-application-overview.md#ad-fs-application-migration-validation-tests).
 
-![Screenshot of the AD FS application migration details pane.](media/migrate-ad-fs-application-howto/migration-details.png)
+![Screenshot of the AD FS application migration details pane.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-ad-fs-application-howto/migration-details.png)
 
 Select a message to open other migration rule details. For a full list of the properties tested, see the following configuration tests table.
 
@@ -124,7 +124,7 @@ If you configured a claim rule for the application in AD FS, the experience prov
 
 The following example shows migration rule details for the IssuanceTransform rule. It lists the specific parts of the claim that need to be reviewed and addressed before you can migrate the application to Microsoft Entra ID.
 
-![Screenshot of the AD FS application migration rules details pane.](media/migrate-ad-fs-application-howto/migration-rules-details.png)
+![Screenshot of the AD FS application migration rules details pane.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-ad-fs-application-howto/migration-rules-details.png)
 
 #### Claim rule tests
 
@@ -132,15 +132,15 @@ The following table lists all claim rule tests that are performed on AD FS appli
 
 | Property | Description |
 | --- | --- |
-| UNSUPPORTED\_CONDITION\_PARAMETER | The condition statement uses Regular Expressions to evaluate if the claim matches a certain pattern. To achieve a similar functionality in Microsoft Entra ID, you can use predefined transformation such as IfEmpty(), StartWith(), Contains(), among others. For more information, see [Customize claims issued in the SAML token for enterprise applications](../../identity-platform/saml-claims-customization). |
-| UNSUPPORTED\_CONDITION\_CLASS | The condition statement has multiple conditions that need to be evaluated before running the issuance statement. Microsoft Entra ID can support this functionality with the claim’s transformation functions where you can evaluate multiple claim values. For more information, see [Customize claims issued in the SAML token for enterprise applications](../../identity-platform/saml-claims-customization). |
-| UNSUPPORTED\_RULE\_TYPE | The claim rule couldn’t be recognized. For more information on how to configure claims in Microsoft Entra ID, see [Customize claims issued in the SAML token for enterprise applications](../../identity-platform/saml-claims-customization). |
+| UNSUPPORTED\_CONDITION\_PARAMETER | The condition statement uses Regular Expressions to evaluate if the claim matches a certain pattern. To achieve a similar functionality in Microsoft Entra ID, you can use predefined transformation such as IfEmpty(), StartWith(), Contains(), among others. For more information, see [Customize claims issued in the SAML token for enterprise applications](../../identity-platform/saml-claims-customization.md). |
+| UNSUPPORTED\_CONDITION\_CLASS | The condition statement has multiple conditions that need to be evaluated before running the issuance statement. Microsoft Entra ID can support this functionality with the claim’s transformation functions where you can evaluate multiple claim values. For more information, see [Customize claims issued in the SAML token for enterprise applications](../../identity-platform/saml-claims-customization.md). |
+| UNSUPPORTED\_RULE\_TYPE | The claim rule couldn’t be recognized. For more information on how to configure claims in Microsoft Entra ID, see [Customize claims issued in the SAML token for enterprise applications](../../identity-platform/saml-claims-customization.md). |
 | CONDITION\_MATCHES\_UNSUPPORTED\_ISSUER | The condition statement uses an Issuer that isn't supported in Microsoft Entra ID. Currently, Microsoft Entra doesn’t source claims from stores different that Active Directory or Microsoft Entra ID. If this condition is blocking you from migrating applications to Microsoft Entra ID, [let us know](https://feedback.azure.com/d365community/forum/22920db1-ad25-ec11-b6e6-000d3a4f0789). |
-| UNSUPPORTED\_CONDITION\_FUNCTION | The condition statement uses an aggregate function to issue or add a single claim regardless of the number of matches. In Microsoft Entra ID, you can evaluate the attribute of a user to decide what value to use for the claim with functions like IfEmpty(), StartWith(), Contains(), among others. For more information, see [Customize claims issued in the SAML token for enterprise applications](../../identity-platform/saml-claims-customization). |
-| RESTRICTED\_CLAIM\_ISSUED | The condition statement uses a claim that is restricted in Microsoft Entra ID. You might be able to issue a restricted claim, but you can’t modify its source or apply any transformation. For more information, see [Customize claims emitted in tokens for a specific app in Microsoft Entra ID](../../identity-platform/saml-claims-customization). |
+| UNSUPPORTED\_CONDITION\_FUNCTION | The condition statement uses an aggregate function to issue or add a single claim regardless of the number of matches. In Microsoft Entra ID, you can evaluate the attribute of a user to decide what value to use for the claim with functions like IfEmpty(), StartWith(), Contains(), among others. For more information, see [Customize claims issued in the SAML token for enterprise applications](../../identity-platform/saml-claims-customization.md). |
+| RESTRICTED\_CLAIM\_ISSUED | The condition statement uses a claim that is restricted in Microsoft Entra ID. You might be able to issue a restricted claim, but you can’t modify its source or apply any transformation. For more information, see [Customize claims emitted in tokens for a specific app in Microsoft Entra ID](../../identity-platform/saml-claims-customization.md). |
 | EXTERNAL\_ATTRIBUTE\_STORE | The issuance statement uses an attribute store different that Active Directory. Currently, Microsoft Entra doesn’t source claims from stores different that Active Directory or Microsoft Entra ID. If this result is blocking you from migrating applications to Microsoft Entra ID, [let us know](https://feedback.azure.com/d365community/forum/22920db1-ad25-ec11-b6e6-000d3a4f0789). |
-| UNSUPPORTED\_ISSUANCE\_CLASS | The issuance statement uses ADD to add claims to the incoming claim set. In Microsoft Entra ID, this setting can be configured as multiple claim transformations. For more information, see [Customize claims issued in the SAML token for enterprise applications](../../identity-platform/saml-claims-customization). |
-| UNSUPPORTED\_ISSUANCE\_TRANSFORMATION | The issuance statement uses Regular Expressions to transform the value of the claim to be emitted. To achieve similar functionality in Microsoft Entra ID, you can use predefined transformation such as `Extract()`, `Trim()`, and `ToLower()`. For more information, see [Customize claims issued in the SAML token for enterprise applications](../../identity-platform/saml-claims-customization). |
+| UNSUPPORTED\_ISSUANCE\_CLASS | The issuance statement uses ADD to add claims to the incoming claim set. In Microsoft Entra ID, this setting can be configured as multiple claim transformations. For more information, see [Customize claims issued in the SAML token for enterprise applications](../../identity-platform/saml-claims-customization.md). |
+| UNSUPPORTED\_ISSUANCE\_TRANSFORMATION | The issuance statement uses Regular Expressions to transform the value of the claim to be emitted. To achieve similar functionality in Microsoft Entra ID, you can use predefined transformation such as `Extract()`, `Trim()`, and `ToLower()`. For more information, see [Customize claims issued in the SAML token for enterprise applications](../../identity-platform/saml-claims-customization.md). |
 
 ### Ready to migrate tab
 
@@ -199,7 +199,7 @@ Assisted users and groups configuration supports the following configurations fr
 - Permit everyone from the tenant.
 - Permit specific groups.
 
-![Screenshot of the AD FS users and groups settings pane.](media/migrate-ad-fs-application-howto/user-group-settings-on-premises.png)
+![Screenshot of the AD FS users and groups settings pane.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-ad-fs-application-howto/user-group-settings-on-premises.png)
 
 You can view the users and groups on the configuration wizard. This section is a read-only view, you can't make any changes to this section.
 
@@ -209,9 +209,9 @@ This tab shows the basic SAML properties that are used for the Single sign-on se
 
 These settings are directly implemented from your AD FS relying party application and can't be modified from this tab. However, after configuring application, you can modify these settings from the Microsoft Entra admin center's Single sign-on pane of your enterprise application.
 
-![Screenshot of the AD FS SAML configurations pane.](media/migrate-ad-fs-application-howto/saml-configurations-on-premises.png)
+![Screenshot of the AD FS SAML configurations pane.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-ad-fs-application-howto/saml-configurations-on-premises.png)
 
-![Screenshot of the AD FS application migration SAML configurations tab.](media/migrate-ad-fs-application-howto/saml-configuration-migration-wizard.png)
+![Screenshot of the AD FS application migration SAML configurations tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-ad-fs-application-howto/saml-configuration-migration-wizard.png)
 
 ### Claims tab
 
@@ -219,11 +219,11 @@ All AD FS claims don't get translated as is to the Microsoft Entra claims. The m
 
 In case, AD FS relying party application has `nameidentifier` configured which is supported in Microsoft Entra ID, then configured as `nameidentifier`. Otherwise, `user.userprincipalname` is used as default nameidentifier claim.
 
-![Screenshot of the AD FS claims configurations pane.](media/migrate-ad-fs-application-howto/claims-configurations-on-premises.png)
+![Screenshot of the AD FS claims configurations pane.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-ad-fs-application-howto/claims-configurations-on-premises.png)
 
 This section is read-only view, you can't make any changes here.
 
-![Screenshot of the AD FS application migration claims configurations tab.](media/migrate-ad-fs-application-howto/claims-configurations-application-migration.png)
+![Screenshot of the AD FS application migration claims configurations tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-ad-fs-application-howto/claims-configurations-application-migration.png)
 
 ### Next steps tab
 
@@ -231,7 +231,7 @@ This tab provides information about next steps or reviews that are expected from
 
 From this tab, you can access the relevant documentation to investigate and understand the issues.
 
-![Screenshot of the AD FS application migration next steps tab.](media/migrate-ad-fs-application-howto/next-steps-tab.png)
+![Screenshot of the AD FS application migration next steps tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-ad-fs-application-howto/next-steps-tab.png)
 
 ### Review + create tab
 
@@ -247,7 +247,7 @@ The application migration is currently a nine step process that you can monitor 
 
 Once the migration process is complete, you see a notification message that reads **Application migration successful**.
 
-![Screenshot of the application migration successful message.](media/migrate-ad-fs-application-howto/application-configuration-successful.png)
+![Screenshot of the application migration successful message.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-ad-fs-application-howto/application-configuration-successful.png)
 
 On application migration completion, you get redirected to the **Ready to configure** tab where all previously migrated applications are shown, including the latest ones that you configured.
 
@@ -255,7 +255,7 @@ On application migration completion, you get redirected to the **Ready to config
 
 1. From the **Ready to configure** tab, you can use the **Configure application in Microsoft Entra** link to navigate to the newly configured application under the "**Enterprise applications**" section. By default, it goes into the **SAML-based Sign-on** page of your application.
 
-    ![Screenshot of the SAML-based sign-on pane.](media/migrate-ad-fs-application-howto/saml-based-sign-on-pane.png)
+    ![Screenshot of the SAML-based sign-on pane.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/migrate-ad-fs-application-howto/saml-based-sign-on-pane.png)
 2. From the **SAML-based Sign-on** pane, all AD FS relying party application settings are already applied to the newly migrated Microsoft Entra application. The **Identifier** and **Reply URL** properties from the **Basic SAML Configuration** and list of claims from the **Attributes & Claims** tabs of the AD FS application migration wizard are the same as claims on the enterprise application.
 3. From the **Properties** pane of the application, the application template logo implies that the application is linked to the selected application template. On the **Owners** page, the current administrator user gets added as a one of the owners of the application.
 4. From **Users and groups** pane, all required groups are already assigned to the application.
@@ -268,8 +268,8 @@ The one-click configuration of AD FS application migration wizard migrates the n
 
 The wizard doesn't provide any automated clean-up. In case you don't want to proceed with setting up the migrated application, you have to manually delete the application from your tenant. For instructions on how to delete an application registration and its corresponding enterprise application, see the following URLs:
 
-- [Delete an application registration](../../identity-platform/howto-remove-app)
-- [Delete an enterprise application](delete-application-portal)
+- [Delete an application registration](../../identity-platform/howto-remove-app.md)
+- [Delete an enterprise application](delete-application-portal.md)
 
 ## Troubleshooting tips
 

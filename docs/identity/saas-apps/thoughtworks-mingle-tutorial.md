@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Thoughtworks Mingle single sign-on enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Thoughtworks Mingle into Microsoft Entra ID, you need to add Thoughtworks Mingle from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Thoughtworks Mingle** in the search box.
 4. Select **Thoughtworks Mingle** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Thoughtworks Mingle
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with Thoughtworks Mingle, perform the 
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Thoughtworks Mingle** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot of Edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot of Edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     In the **Sign-on URL** text box, type a URL using the following pattern: `https://<companyname>.mingle.thoughtworks.com`
@@ -102,24 +102,24 @@ Follow these steps to enable Microsoft Entra SSO.
     The value isn't real. Update the value with the actual Sign-On URL. Contact Thoughtworks Mingle Client support team to get the value. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![Screenshot of The Certificate download link.](common/metadataxml.png)
+    ![Screenshot of The Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. On the **Set up Thoughtworks Mingle** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Screenshot of Copy configuration URLs.](common/copy-configuration-urls.png)
+    ![Screenshot of Copy configuration URLs.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Thoughtworks Mingle SSO
 
 1. Sign in to your **Thoughtworks Mingle** company site as administrator.
 2. Select the **Admin** tab, and then, select **SSO Config**.
 
-    ![Screenshot of Admin tab.](media/thoughtworks-mingle-tutorial/admin-tab.png)
+    ![Screenshot of Admin tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/thoughtworks-mingle-tutorial/admin-tab.png)
 3. In the **SSO Config** section, perform the following steps:
 
-    ![Screenshot of SSO Config.](media/thoughtworks-mingle-tutorial/configuration.png)
+    ![Screenshot of SSO Config.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/thoughtworks-mingle-tutorial/configuration.png)
 
     a. To upload the metadata file, select **Choose file**.
 
@@ -134,16 +134,16 @@ For Microsoft Entra users to be able to sign in, they must be provisioned to the
 1. Sign in to your Thoughtworks Mingle company site as administrator.
 2. Select **Profile**.
 
-    ![Screenshot of Your First Project.](media/thoughtworks-mingle-tutorial/profile.png)
+    ![Screenshot of Your First Project.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/thoughtworks-mingle-tutorial/profile.png)
 3. Select the **Admin** tab, and then select **Users**.
 
-    ![Screenshot of Users.](media/thoughtworks-mingle-tutorial/admin.png)
+    ![Screenshot of Users.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/thoughtworks-mingle-tutorial/admin.png)
 4. Select **New User**.
 
-    ![Screenshot of New User.](media/thoughtworks-mingle-tutorial/new-user.png)
+    ![Screenshot of New User.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/thoughtworks-mingle-tutorial/new-user.png)
 5. On the **New User** dialog page, perform the following steps:
 
-    ![Screenshot of New User dialog.](media/thoughtworks-mingle-tutorial/create-user.png)
+    ![Screenshot of New User dialog.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/thoughtworks-mingle-tutorial/create-user.png)
 
     a. Type the **Sign-in name**, **Display name**, **Choose password**, **Confirm password** of a valid Microsoft Entra account you want to provision into the related textboxes.
 

@@ -43,7 +43,7 @@ Bulk operations in the Microsoft Entra admin portal could time out and fail on l
 
 Tip
 
-A new bulk operations experience is now available in preview that provides enhanced performance and removes scaling limitations for large tenants. For more information, see [Bulk operations in Microsoft Entra ID (Preview)](bulk-operations).
+A new bulk operations experience is now available in preview that provides enhanced performance and removes scaling limitations for large tenants. For more information, see [Bulk operations in Microsoft Entra ID (Preview)](bulk-operations.md).
 
 Note
 

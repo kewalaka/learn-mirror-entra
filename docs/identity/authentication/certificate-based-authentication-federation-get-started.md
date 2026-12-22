@@ -52,18 +52,18 @@ Configuring this feature eliminates the need to enter a username and password co
 
 Note
 
-As an alternative, organizations can deploy Microsoft Entra CBA without needing federation. For more information, see [Overview of Microsoft Entra certificate-based authentication against Microsoft Entra ID](concept-certificate-based-authentication).
+As an alternative, organizations can deploy Microsoft Entra CBA without needing federation. For more information, see [Overview of Microsoft Entra certificate-based authentication against Microsoft Entra ID](concept-certificate-based-authentication.md).
 
 This topic:
 
 - Provides steps to configure and utilize CBA for users of tenants in Office 365 Enterprise, Business, Education, and US Government plans.
-- Assumes that you already have a [public key infrastructure (PKI)](/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831740%28v=ws.11%29) and [AD FS](/en-us/entra/identity/hybrid/connect/how-to-connect-fed-whatis) configured.
+- Assumes that you already have a [public key infrastructure (PKI)](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831740%28v=ws.11%29) and [AD FS](../hybrid/connect/how-to-connect-fed-whatis.md) configured.
 
 ## Requirements
 
 To configure CBA with federation, the following statements must be true:
 
-- CBA with federation is only supported for Federated environments for browser applications, native clients using modern authentication, or MSAL libraries. The one exception is Exchange Active Sync (EAS) for Exchange Online (EXO), which can be used for federated and managed accounts. To configure Microsoft Entra CBA without needing federation, see [How to configure Microsoft Entra certificate-based authentication](how-to-certificate-based-authentication).
+- CBA with federation is only supported for Federated environments for browser applications, native clients using modern authentication, or MSAL libraries. The one exception is Exchange Active Sync (EAS) for Exchange Online (EXO), which can be used for federated and managed accounts. To configure Microsoft Entra CBA without needing federation, see [How to configure Microsoft Entra certificate-based authentication](how-to-certificate-based-authentication.md).
 - The root certificate authority and any intermediate certificate authorities must be configured in Microsoft Entra ID.
 - Each certificate authority must have a certificate revocation list (CRL) that can be referenced via an internet-facing URL.
 - You must have at least one certificate authority configured in Microsoft Entra ID. You can find related steps in the Configure the certificate authorities section.
@@ -84,8 +84,8 @@ As a first step, for the device platform you care about, you need to review the 
 
 The related information exists for the following device platforms:
 
-- [Android](certificate-based-authentication-federation-android)
-- [iOS](certificate-based-authentication-federation-ios)
+- [Android](certificate-based-authentication-federation-android.md)
+- [iOS](certificate-based-authentication-federation-ios.md)
 
 ## Step 2: Configure the certificate authorities
 
@@ -120,10 +120,10 @@ The schema for a certificate authority looks as follows:
     }
 ```
 
-For the configuration, you can use [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph):
+For the configuration, you can use [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph):
 
 1. Start Windows PowerShell with administrator privileges.
-2. Install [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation):
+2. Install [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation):
 
     ```powershell
         Install-Module Microsoft.Graph
@@ -133,7 +133,7 @@ As a first configuration step, you need to establish a connection with your tena
 
 ### Connect
 
-To establish a connection with your tenant, use [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph):
+To establish a connection with your tenant, use [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph):
 
 ```powershell
     Connect-MgGraph
@@ -141,7 +141,7 @@ To establish a connection with your tenant, use [Connect-MgGraph](/en-us/powersh
 
 ### Retrieve
 
-To retrieve the trusted certificate authorities that are defined in your directory, use [Get-MgOrganizationCertificateBasedAuthConfiguration](/en-us/powershell/module/microsoft.graph.identity.signins/get-mgorganizationcertificatebasedauthconfiguration).
+To retrieve the trusted certificate authorities that are defined in your directory, use [Get-MgOrganizationCertificateBasedAuthConfiguration](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgorganizationcertificatebasedauthconfiguration).
 
 ```powershell
     Get-MgOrganizationCertificateBasedAuthConfiguration
@@ -153,7 +153,7 @@ Microsoft recommends that you use roles with the fewest permissions. This practi
 
 To add, modify, or remove a CA, use the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator).
 2. Browse to **Entra ID** &gt; **Identity Secure Score** &gt; **Certificate authorities**.
 3. To upload a CA, select **Upload**:
 
@@ -163,7 +163,7 @@ To add, modify, or remove a CA, use the Microsoft Entra admin center:
     4. For **Delta Certificate Revocation List URL**, set the internet-facing URL for the CRL that contains all revoked certificates since the last base CRL was published.
     5. Select **Add**.
 
-        ![Screenshot of how to upload certification authority file.](media/how-to-certificate-based-authentication/upload-certificate-authority.png)
+        ![Screenshot of how to upload certification authority file.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-certificate-based-authentication/upload-certificate-authority.png)
 4. To delete a CA certificate, select the certificate and select **Delete**.
 5. Select **Columns** to add or delete columns.
 

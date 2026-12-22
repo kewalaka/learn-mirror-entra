@@ -35,13 +35,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Recommendation to remove unused credentials from apps - Microsoft Entra ID
 
-[Microsoft Entra recommendations](overview-recommendations) is a feature that provides you with personalized insights and actionable guidance to align your tenant with recommended best practices.
+[Microsoft Entra recommendations](overview-recommendations.md) is a feature that provides you with personalized insights and actionable guidance to align your tenant with recommended best practices.
 
 This article covers the recommendation to remove unused credentials from apps. This recommendation is called `staleAppCreds` in the recommendations API in Microsoft Graph.
 
 ## Prerequisites
 
-There are different role requirements for viewing or updating a recommendation. Use the least-privileged role for the type of access needed. For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task#monitoring-and-health---recommendations-least-privileged-roles).
+There are different role requirements for viewing or updating a recommendation. Use the least-privileged role for the type of access needed. For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task.md#monitoring-and-health---recommendations-least-privileged-roles).
 
 | Microsoft Entra role | Access type |
 | --- | --- |
@@ -54,7 +54,7 @@ There are different role requirements for viewing or updating a recommendation. 
 | `DirectoryRecommendations.Read.All` | Read-only in Microsoft Graph |
 | `DirectoryRecommendations.ReadWrite.All` | Update and read in Microsoft Graph |
 
-Some recommendations might require a P2 or other license. For more information, see the [Recommendations overview table](overview-recommendations#recommendations-overview-table).
+Some recommendations might require a P2 or other license. For more information, see the [Recommendations overview table](overview-recommendations.md#recommendations-overview-table).
 
 ## Description
 
@@ -81,7 +81,7 @@ This recommendation is available in the Microsoft Entra admin center and using t
 # [Microsoft Entra admin center](#tab/microsoft-entra-admin-center)
 Applications that the recommendation identified appear in the list of **Impacted resources** at the bottom of the recommendation.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference#search-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference.md#search-administrator).
 2. Browse to **Entra ID** &gt; **Overview**.
 3. Select the **Recommendations** tab and select the **Remove unused credentials from applications** recommendation.
 4. Take note of the following details from the **Impacted resources** table.
@@ -90,7 +90,7 @@ Applications that the recommendation identified appear in the list of **Impacted
     - The **ID** column displays the application ID
 5. Select **More Details** from the **Actions** column to view more details.
 
-    [![Screenshot of the recommendation with the More details options highlighted.](media/recommendation-remove-unused-credential-from-apps/recommendation-remove-unused-credentials-from-apps.png)](media/recommendation-remove-unused-credential-from-apps/recommendation-remove-unused-credentials-from-apps-expanded.png#lightbox)
+    [![Screenshot of the recommendation with the More details options highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/recommendation-remove-unused-credential-from-apps/recommendation-remove-unused-credentials-from-apps.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/recommendation-remove-unused-credential-from-apps/recommendation-remove-unused-credentials-from-apps-expanded.png#lightbox)
 
     Note
 
@@ -99,14 +99,14 @@ Applications that the recommendation identified appear in the list of **Impacted
 
     1. Alternatively, browse to **Entra ID** &gt; **App registrations** and select the application that was surfaced as part of this recommendation.
 
-        [![Screenshot of the Microsoft Entra app registration page.](media/recommendation-remove-unused-credential-from-apps/app-registrations-list.png)](media/recommendation-remove-unused-credential-from-apps/app-registrations-list-expanded.png#lightbox)
+        [![Screenshot of the Microsoft Entra app registration page.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/recommendation-remove-unused-credential-from-apps/app-registrations-list.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/recommendation-remove-unused-credential-from-apps/app-registrations-list-expanded.png#lightbox)
     2. Then navigate to the **Certificates & Secrets** section of the app registration.
 
-        [![Screenshot of the Certificates and secrets section of Microsoft Entra ID.](media/recommendation-remove-unused-credential-from-apps/app-certificates-secrets.png)](media/recommendation-remove-unused-credential-from-apps/app-certificates-secrets-expanded.png#lightbox)
+        [![Screenshot of the Certificates and secrets section of Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/recommendation-remove-unused-credential-from-apps/app-certificates-secrets.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/recommendation-remove-unused-credential-from-apps/app-certificates-secrets-expanded.png#lightbox)
 7. **Locate the unused credential and remove it.**
 
 # [Microsoft Graph API](#tab/microsoft-graph-api)
-The following requests can be used to retrieve the recommendation and the impacted resources using the Microsoft Graph API. To use the Microsoft Graph API, you need the `DirectoryRecommendations.Read.All` and `DirectoryRecommendations.ReadWrite.All` permissions. For more information, see [How to use Identity Recommendations](howto-use-recommendations).
+The following requests can be used to retrieve the recommendation and the impacted resources using the Microsoft Graph API. To use the Microsoft Graph API, you need the `DirectoryRecommendations.Read.All` and `DirectoryRecommendations.ReadWrite.All` permissions. For more information, see [How to use Identity Recommendations](howto-use-recommendations.md).
 
 1. Sign in to [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer).
 2. Select **GET** as the HTTP method from the dropdown.
@@ -133,8 +133,8 @@ GET https://graph.microsoft.com/eta/directory/recommendations/{tenantId}_staleAp
 
 - Take note of the `AppId`, `CredentialId`, and origin of the credential you want to remove.
 - Use these Microsoft Graph APIs to add a new password or key credential:
-    - [removePassword](/en-us/graph/api/application-removepassword?view=graph-rest-1.0&amp;preserve-view=true)
-    - [removeKey](/en-us/graph/api/application-removekey?view=graph-rest-1.0&amp;preserve-view=true)
+    - [removePassword](https://learn.microsoft.com/en-us/graph/api/application-removepassword?view=graph-rest-1.0&preserve-view=true)
+    - [removeKey](https://learn.microsoft.com/en-us/graph/api/application-removekey?view=graph-rest-1.0&preserve-view=true)
 
 #### Sample response
 
@@ -192,7 +192,7 @@ Because there's often multiple service principals for a single application, it m
 2. Search for and open the application that was surfaced as part of this recommendation.
 3. Select **Single sign-on** from the side menu.
 
-    If the credential is a service principal but there are SAML certificates in use, you can identify the details of the credential using the Microsoft Graph API. To use the Microsoft Graph API, you need the `DirectoryRecommendations.Read.All` and `DirectoryRecommendations.ReadWrite.All` permissions. For more information, see [How to use Identity Recommendations](howto-use-recommendations).
+    If the credential is a service principal but there are SAML certificates in use, you can identify the details of the credential using the Microsoft Graph API. To use the Microsoft Graph API, you need the `DirectoryRecommendations.Read.All` and `DirectoryRecommendations.ReadWrite.All` permissions. For more information, see [How to use Identity Recommendations](howto-use-recommendations.md).
 4. Sign in to [Graph Explorer](https://aka.ms/ge).
 5. Select **GET** as the HTTP method from the dropdown.
 6. Set the API version to **beta**.

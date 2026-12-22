@@ -40,7 +40,7 @@ In this article, you learn how to integrate Cisco Webex Meetings with Microsoft 
 - Enable your users to be automatically signed-in to Cisco Webex Meetings with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Cisco Webex Meetings is available in the following [national cloud deployments](/en-us/graph/deployments).
+Cisco Webex Meetings is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,26 +53,26 @@ To get started, you need the following items:
 - A Microsoft Entra subscription. If you don't have a subscription, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - Cisco Webex Meetings single sign-on (SSO) enabled subscription.
 - Service Provider Metadata file from Cisco Webex Meetings.
-- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference).
+- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference.md).
 
 ## Scenario description
 
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - Cisco Webex Meetings supports **SP and IDP** initiated SSO.
-- Cisco Webex Meetings supports [**Automated** user provisioning and deprovisioning](cisco-webex-provisioning-tutorial) (recommended).
+- Cisco Webex Meetings supports [**Automated** user provisioning and deprovisioning](cisco-webex-provisioning-tutorial.md) (recommended).
 - Cisco Webex Meetings supports **Just In Time** user provisioning.
 
 ## Add Cisco Webex Meetings from the gallery
 
 To configure the integration of Cisco Webex Meetings into Microsoft Entra ID, you need to add Cisco Webex Meetings from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Cisco Webex Meetings** in the search box.
 4. Select **Cisco Webex Meetings** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Cisco Webex Meetings
 
@@ -91,7 +91,7 @@ To configure and test Microsoft Entra SSO with Cisco Webex Meetings, perform the
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Cisco Webex Meetings** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, you can configure the application in **IDP** initiated mode by uploading the **Service Provider metadata** file as follows:
@@ -107,11 +107,11 @@ Follow these steps to enable Microsoft Entra SSO.
 
     1. On the **Basic SAML Configuration** section, select the pencil icon.
 
-        ![Edit Basic SAML Configuration](common/edit-urls.png)
+        ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
     2. In the **Sign on URL** textbox, type the URL using the following pattern: `https://<customername>.my.webex.com`
 6. Cisco Webex Meetings application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes. Select **Edit** icon to open User Attributes dialog.
 
-    ![image](common/edit-attribute.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 7. In addition to above, Cisco Webex Meetings application expects few more attributes to be passed back in SAML response. In the User Claims section on the User Attributes dialog, perform the following steps to add SAML token attribute as shown in the below table:
 
     | Name | Source Attribute |
@@ -129,24 +129,24 @@ Follow these steps to enable Microsoft Entra SSO.
     6. Select **Save**.
 8. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 9. On the **Set up Cisco Webex Meetings** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Cisco Webex Meetings SSO
 
 1. Sign in to Cisco Webex Meetings with your administrator credentials.
 2. Go to **Common Site Settings** and navigate to **SSO Configuration**.
 
-    ![Screenshot shows Cisco Webex Administration with Common Site Settings and S S O Configuration selected.](media/cisco-webex-tutorial/settings.png)
+    ![Screenshot shows Cisco Webex Administration with Common Site Settings and S S O Configuration selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cisco-webex-tutorial/settings.png)
 3. On the **Webex Administration** page, perform the following steps:
 
-    ![Screenshot shows the Webex Administration page with the information described in this step.](media/cisco-webex-tutorial/metadata.png)
+    ![Screenshot shows the Webex Administration page with the information described in this step.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cisco-webex-tutorial/metadata.png)
 
     1. Select **SAML 2.0** as **Federation Protocol**.
     2. Select **Import SAML Metadata** link to upload the metadata file, which you have downloaded previously.

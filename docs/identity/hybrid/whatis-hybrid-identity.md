@@ -38,11 +38,11 @@ Today, businesses, and corporations are increasingly deploying a combination of 
 
 Microsoft’s identity solutions span on-premises and cloud-based capabilities. These solutions create a common user identity for authentication and authorization to all resources, regardless of location. We call this **hybrid identity**.
 
-[![Diagram of new hybrid scenario.](media/common-scenarios/scenario-1.png)](media/common-scenarios/scenario-1.png#lightbox)
+[![Diagram of new hybrid scenario.](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/common-scenarios/scenario-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/media/common-scenarios/scenario-1.png#lightbox)
 
 Hybrid identity is accomplished through provisioning and synchronization. Provisioning is the process of creating an object based on certain conditions, keeping the object up to date and deleting the object when conditions are no longer met. Synchronization is responsible for making sure identity information for your on-premises users and groups is matching the cloud.
 
-For more information, see [What is provisioning?](what-is-provisioning) and [What is inter-directory provisioning?](what-is-inter-directory-provisioning).
+For more information, see [What is provisioning?](what-is-provisioning.md) and [What is inter-directory provisioning?](what-is-inter-directory-provisioning.md).
 
 ## License requirements for using Microsoft Entra Connect
 

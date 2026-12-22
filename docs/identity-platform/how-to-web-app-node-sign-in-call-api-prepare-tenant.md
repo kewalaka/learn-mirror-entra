@@ -32,20 +32,20 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Prepare external tenant to call an API in a Node.js web app - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 In this article, you prepare your external tenant for authorization. This article is the first part of a four-part guide.
 
 ## Prerequisite
 
-- Complete the steps in [Tutorial: Set up a Node.js web app to sign in users by using Microsoft identity platform](tutorial-web-app-node-sign-in-prepare-app).
-- Complete the steps in [Tutorial: Secure an ASP.NET web API registered in an external tenant](/en-us/entra/external-id/customers/tutorial-protect-web-api-dotnet-core-build-app). After you complete this tutorial, you register a web API in your customer's tenant, which exposes API permissions and publishes application roles. You also have a secured web API. You call this web API from the client web application.
+- Complete the steps in [Tutorial: Set up a Node.js web app to sign in users by using Microsoft identity platform](tutorial-web-app-node-sign-in-prepare-app.md).
+- Complete the steps in [Tutorial: Secure an ASP.NET web API registered in an external tenant](https://learn.microsoft.com/en-us/entra/external-id/customers/tutorial-protect-web-api-dotnet-core-build-app). After you complete this tutorial, you register a web API in your customer's tenant, which exposes API permissions and publishes application roles. You also have a secured web API. You call this web API from the client web application.
 
 ## Configure idtyp token claim [optional]
 
 You can add the **idtyp** optional claim to help the web API to determine whether a token is an **app** token or an **app + user** token. Although you can use a combination of **scp** and **roles** claims for the same purpose, using the **idtyp** claim is the easiest way to tell an app token and an app + user token apart. For example, the value of this claim is *app* when the token is an app-only token.
 
-Use the steps in [Configure optional claims](optional-claims?tabs=appui) article to add idtyp claim to the access token:
+Use the steps in [Configure optional claims](https://learn.microsoft.com/en-us/entra/identity-platform/optional-claims?tabs=appui) article to add idtyp claim to the access token:
 
 - For the **Token type** select **Access**.
 - From the optional claims list, select **idtyp**.

@@ -37,13 +37,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article describes hosted, confidential-client agents operating on behalf of regular, signed-in users. The protocol below applies to **multi-instance** Agent IDs and uses blueprint impersonation. The agent identity needs delegated permissions and user or administrator consent to access the downstream API.
 
-A single-instance Agent ID performs OBO directly with the shared client ID and a credential configured on the blueprint. It doesn't use a blueprint impersonation token or inherit permissions from a blueprint principal. For its requests and the preview consent workaround, see [Call a downstream API on behalf of a user with a single-instance Agent ID](authenticate-single-instance-agent#call-a-downstream-api-on-behalf-of-a-user).
+A single-instance Agent ID performs OBO directly with the shared client ID and a credential configured on the blueprint. It doesn't use a blueprint impersonation token or inherit permissions from a blueprint principal. For its requests and the preview consent workaround, see [Call a downstream API on behalf of a user with a single-instance Agent ID](authenticate-single-instance-agent.md#call-a-downstream-api-on-behalf-of-a-user).
 
-In this confidential-client pattern, the agent identity blueprint doesn't initiate an interactive authorization (`/authorize`) flow. It receives a user token from a client application and then performs an OBO token exchange. For an agent that runs locally and signs in the user directly, see [Authenticate a local agent with Microsoft Entra ID](authenticate-local-agent).
+In this confidential-client pattern, the agent identity blueprint doesn't initiate an interactive authorization (`/authorize`) flow. It receives a user token from a client application and then performs an OBO token exchange. For an agent that runs locally and signs in the user directly, see [Authenticate a local agent with Microsoft Entra ID](authenticate-local-agent.md).
 
 Important
 
-In this confidential-client OBO pattern, child agent identities can't initiate interactive `/authorize` flows. Consequently, users can't grant them consent interactively (attempting this on the child identity returns the error `AADSTS82014`). Instead, you must preauthorize the required delegated permissions by configuring inheritable permissions on the parent agent identity blueprint. Ensure an administrator has granted consent for these permissions on the blueprint. The child agent identities then inherit these scopes without triggering an interactive consent prompt. For step-by-step guidance, see [Configure inheritable permissions for agent identity blueprints](configure-inheritable-permissions-blueprints).
+In this confidential-client OBO pattern, child agent identities can't initiate interactive `/authorize` flows. Consequently, users can't grant them consent interactively (attempting this on the child identity returns the error `AADSTS82014`). Instead, you must preauthorize the required delegated permissions by configuring inheritable permissions on the parent agent identity blueprint. Ensure an administrator has granted consent for these permissions on the blueprint. The child agent identities then inherit these scopes without triggering an interactive consent prompt. For step-by-step guidance, see [Configure inheritable permissions for agent identity blueprints](configure-inheritable-permissions-blueprints.md).
 
 Warning
 
@@ -51,13 +51,13 @@ Microsoft recommends using the approved SDKs like Microsoft.Identity.Web and Mic
 
 ## Managed identities integration
 
-For Azure-hosted agents, prefer a managed identity when the hosting service provides one. Its token authenticates the parent blueprint through a configured federated identity credential; configuring the managed identity alone doesn't grant API access to the agent. A local developer's Azure CLI sign-in isn't a managed identity. For hosting requirements and local credential alternatives, see [Configure blueprint credentials](create-blueprint#configure-credentials-for-the-agent-identity-blueprint).
+For Azure-hosted agents, prefer a managed identity when the hosting service provides one. Its token authenticates the parent blueprint through a configured federated identity credential; configuring the managed identity alone doesn't grant API access to the agent. A local developer's Azure CLI sign-in isn't a managed identity. For hosting requirements and local credential alternatives, see [Configure blueprint credentials](create-blueprint.md#configure-credentials-for-the-agent-identity-blueprint).
 
 ## Protocol steps
 
 This OBO flow doesn't use an interactive (`/authorize`) request. Supported grant types are `client_credentials`, `jwt-bearer`, and `refresh_token`. The flow involves the agent identity blueprint, agent identity, and a client credential. The client credential can be a client secret, a client certificate, or a federated identity credential (FIC). When possible, use a managed identity to obtain the FIC.
 
-![Diagram showing the illustration of on-behalf-of token acquisition flow for agents.](media/agent-on-behalf-of-oauth-flow/on-behalf-of-flow.png)
+![Diagram showing the illustration of on-behalf-of token acquisition flow for agents.](https://learn.microsoft.com/en-us/entra/agent-id/media/agent-on-behalf-of-oauth-flow/on-behalf-of-flow.png)
 
 1. The user authenticates with the client and obtains a user access token (client token, Tc).
 2. Client sends the user access token (Tc) to the agent identity blueprint to act on behalf of the user. It's the token that is used for the OBO exchange for the agent identity blueprint.
@@ -65,7 +65,7 @@ This OBO flow doesn't use an interactive (`/authorize`) request. Supported grant
 
     Warning
 
-    Client secrets shouldn't be used as client credentials in production environments for agent identity blueprints due to security risks. Instead, use more secure authentication methods such as [federated identity credentials (FIC) with managed identities](/en-us/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) or client certificates. These methods provide enhanced security by eliminating the need to store sensitive secrets directly within your application configuration.
+    Client secrets shouldn't be used as client credentials in production environments for agent identity blueprints due to security risks. Instead, use more secure authentication methods such as [federated identity credentials (FIC) with managed identities](../workload-id/workload-identity-federation-config-app-trust-managed-identity.md) or client certificates. These methods provide enhanced security by eliminating the need to store sensitive secrets directly within your application configuration.
 
     ```
     POST /oauth2/v2.0/token
@@ -105,7 +105,7 @@ This OBO flow doesn't use an interactive (`/authorize`) request. Supported grant
 
 The following sequence diagram shows the OBO flow
 
-![Diagram showing the token sequence of on-behalf-of token acquisition flow for agents.](media/agent-on-behalf-of-oauth-flow/on-behalf-of-flow-token-sequence.png)
+![Diagram showing the token sequence of on-behalf-of token acquisition flow for agents.](https://learn.microsoft.com/en-us/entra/agent-id/media/agent-on-behalf-of-oauth-flow/on-behalf-of-flow-token-sequence.png)
 
 ### Refresh token support
 

@@ -35,44 +35,44 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Lifecycle Workflows templates and categories - Microsoft Entra ID Governance
 
-Lifecycle Workflows allows you to automate the lifecycle management process for your organization by creating workflows that contain both built-in tasks, and custom task extensions. These workflows, and the tasks within them, all fall into categories based on the Joiner-Mover-Leaver(JML) model of lifecycle management. To make this process even more efficient, Lifecycle Workflows also provide you with templates, which you can use to accelerate the setup, creation, and configuration of common lifecycle management processes. You can create workflows based on these templates as is, or you can customize them even further to match the requirements for users within your organization. In this article, you get the complete list of workflow templates, common template parameters, default template parameters for specific templates, and the list of compatible tasks for each template. For full task definitions, see [Lifecycle Workflow tasks and definitions](lifecycle-workflow-tasks).
+Lifecycle Workflows allows you to automate the lifecycle management process for your organization by creating workflows that contain both built-in tasks, and custom task extensions. These workflows, and the tasks within them, all fall into categories based on the Joiner-Mover-Leaver(JML) model of lifecycle management. To make this process even more efficient, Lifecycle Workflows also provide you with templates, which you can use to accelerate the setup, creation, and configuration of common lifecycle management processes. You can create workflows based on these templates as is, or you can customize them even further to match the requirements for users within your organization. In this article, you get the complete list of workflow templates, common template parameters, default template parameters for specific templates, and the list of compatible tasks for each template. For full task definitions, see [Lifecycle Workflow tasks and definitions](lifecycle-workflow-tasks.md).
 
 ## Lifecycle Workflows built-in templates
 
 Lifecycle Workflows currently have 16 built-in templates you can use or customize:
 
-[![Screenshot of the workflow template gallery showing 16 templates, including the two identity verification templates.](media/lifecycle-workflow-templates/templates-list.png)](media/lifecycle-workflow-templates/templates-list.png#lightbox)
+[![Screenshot of the workflow template gallery showing 16 templates, including the two identity verification templates.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/templates-list.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/templates-list.png#lightbox)
 
 The list of templates is as follows:
 
-- [Pre-hire identity verification initiation (Preview)](lifecycle-workflow-templates#pre-hire-identity-verification-initiation-preview)
-- [New Hire employee onboarding with identity verification (Preview)](lifecycle-workflow-templates#new-hire-employee-onboarding-with-identity-verification-preview)
-- [Onboard pre-hire employee](lifecycle-workflow-templates#onboard-pre-hire-employee)
-- [Onboard new hire employee](lifecycle-workflow-templates#onboard-new-hire-employee)
-- [Post-Onboarding of an employee](lifecycle-workflow-templates#post-onboarding-of-an-employee)
-- [Real-time employee change](lifecycle-workflow-templates#real-time-employee-change)
-- [Real-time employee termination](lifecycle-workflow-templates#real-time-employee-termination)
-- [Pre-Offboarding of an employee](lifecycle-workflow-templates#pre-offboarding-of-an-employee)
-- [Offboard an employee](lifecycle-workflow-templates#offboard-an-employee)
-- [Post-Offboarding of an employee](lifecycle-workflow-templates#post-offboarding-of-an-employee)
-- [Employee group membership changes](lifecycle-workflow-templates#employee-group-membership-changes)
-- [Employee job profile change](lifecycle-workflow-templates#employee-job-profile-change)
-- [Pre-Offboard inactive users](lifecycle-workflow-templates#pre-offboard-inactive-users)
-- [Offboard inactive users](lifecycle-workflow-templates#offboard-inactive-users)
-- [Transition agent sponsorships when a sponsor leaves](lifecycle-workflow-templates#transition-agent-sponsorships-when-a-sponsor-leaves)
-- [Transition agent sponsorships when a sponsor changes roles](lifecycle-workflow-templates#transition-agent-sponsorships-when-a-sponsor-changes-roles)
+- [Pre-hire identity verification initiation (Preview)](lifecycle-workflow-templates.md#pre-hire-identity-verification-initiation-preview)
+- [New Hire employee onboarding with identity verification (Preview)](lifecycle-workflow-templates.md#new-hire-employee-onboarding-with-identity-verification-preview)
+- [Onboard pre-hire employee](lifecycle-workflow-templates.md#onboard-pre-hire-employee)
+- [Onboard new hire employee](lifecycle-workflow-templates.md#onboard-new-hire-employee)
+- [Post-Onboarding of an employee](lifecycle-workflow-templates.md#post-onboarding-of-an-employee)
+- [Real-time employee change](lifecycle-workflow-templates.md#real-time-employee-change)
+- [Real-time employee termination](lifecycle-workflow-templates.md#real-time-employee-termination)
+- [Pre-Offboarding of an employee](lifecycle-workflow-templates.md#pre-offboarding-of-an-employee)
+- [Offboard an employee](lifecycle-workflow-templates.md#offboard-an-employee)
+- [Post-Offboarding of an employee](lifecycle-workflow-templates.md#post-offboarding-of-an-employee)
+- [Employee group membership changes](lifecycle-workflow-templates.md#employee-group-membership-changes)
+- [Employee job profile change](lifecycle-workflow-templates.md#employee-job-profile-change)
+- [Pre-Offboard inactive users](lifecycle-workflow-templates.md#pre-offboard-inactive-users)
+- [Offboard inactive users](lifecycle-workflow-templates.md#offboard-inactive-users)
+- [Transition agent sponsorships when a sponsor leaves](lifecycle-workflow-templates.md#transition-agent-sponsorships-when-a-sponsor-leaves)
+- [Transition agent sponsorships when a sponsor changes roles](lifecycle-workflow-templates.md#transition-agent-sponsorships-when-a-sponsor-changes-roles)
 
-For a complete guide on creating a new workflow from a template, see: [Tutorial: On-boarding users to your organization using Lifecycle workflows with the Microsoft Entra admin center](tutorial-onboard-custom-workflow-portal).
+For a complete guide on creating a new workflow from a template, see: [Tutorial: On-boarding users to your organization using Lifecycle workflows with the Microsoft Entra admin center](tutorial-onboard-custom-workflow-portal.md).
 
 Note
 
-Lifecycle workflows enhances Microsoft Entra ID Governance's [HR-driven provisioning](../identity/app-provisioning/what-is-hr-driven-provisioning) by automating routine processes. While HR provisioning manages the creation and attribute updates of user accounts, lifecycle workflows provide additional automation of tasks.
+Lifecycle workflows enhances Microsoft Entra ID Governance's [HR-driven provisioning](../identity/app-provisioning/what-is-hr-driven-provisioning.md) by automating routine processes. While HR provisioning manages the creation and attribute updates of user accounts, lifecycle workflows provide additional automation of tasks.
 
 ### Pre-hire identity verification initiation (Preview)
 
 The **Pre-hire identity verification initiation (Preview)** template completes initial identity verification activities for new employees before their first day of work. This pre-hire phase is Day 0.
 
-[![Screenshot of the pre-hire identity verification template summary, with a trigger seven days before employeeHireDate and two enabled tasks.](media/lifecycle-workflow-templates/employee-identity-verification-template.png)](media/lifecycle-workflow-templates/employee-identity-verification-template.png#lightbox)
+[![Screenshot of the pre-hire identity verification template summary, with a trigger seven days before employeeHireDate and two enabled tasks.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/employee-identity-verification-template.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/employee-identity-verification-template.png#lightbox)
 
 The default parameters and tasks for the **Pre-hire identity verification initiation (Preview)** template are as follows:
 
@@ -88,13 +88,13 @@ The default parameters and tasks for the **Pre-hire identity verification initia
 | **ID verification profile** | A profile with purpose set to `all` or `onboarding`. | ✔️ |
 | **Tasks** | **Select verification profile for identity verification (Preview)** **Send manager verification status email (Preview)** | ✔️ |
 
-You select the profile in the **Verified ID Profile** dropdown on the **Select identity verification profile** page. For profile configuration, see [Create an ID verification profile](../verified-id/how-to-create-id-verification-profile).
+You select the profile in the **Verified ID Profile** dropdown on the **Select identity verification profile** page. For profile configuration, see [Create an ID verification profile](../verified-id/how-to-create-id-verification-profile.md).
 
 ### New Hire employee onboarding with identity verification (Preview)
 
 The **New Hire employee onboarding with identity verification (Preview)** template enables new employees to onboard on their first day of work using identity verification. This new-hire phase is Day 1.
 
-[![Screenshot of the new-hire identity verification template summary, with a trigger on employeeHireDate and three enabled tasks.](media/lifecycle-workflow-templates/new-hire-identity-verification-template.png)](media/lifecycle-workflow-templates/new-hire-identity-verification-template.png#lightbox)
+[![Screenshot of the new-hire identity verification template summary, with a trigger on employeeHireDate and three enabled tasks.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/new-hire-identity-verification-template.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/new-hire-identity-verification-template.png#lightbox)
 
 The default parameters and tasks for the **New Hire employee onboarding with identity verification (Preview)** template are as follows:
 
@@ -110,13 +110,13 @@ The default parameters and tasks for the **New Hire employee onboarding with ide
 | **ID verification profile** | A profile with purpose set to `all` or `onboarding`. | ✔️ |
 | **Tasks** | **Enable User Account** **Select verification for Verified ID presentation (Preview)** **Send manager verification status email (Preview)** | ✔️ |
 
-You select the profile in the **Verified ID Profile** dropdown on the **Select identity verification profile** page. For profile configuration, see [Create an ID verification profile](../verified-id/how-to-create-id-verification-profile).
+You select the profile in the **Verified ID Profile** dropdown on the **Select identity verification profile** page. For profile configuration, see [Create an ID verification profile](../verified-id/how-to-create-id-verification-profile.md).
 
 ### Onboard pre-hire employee
 
 The **Onboard pre-hire employee** template is designed to configure tasks that must be completed before an employee's start date.
 
-![Screenshot of a Lifecycle Workflow onboard pre-hire template.](media/lifecycle-workflow-templates/onboard-pre-hire-template.png)
+![Screenshot of a Lifecycle Workflow onboard pre-hire template.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/onboard-pre-hire-template.png)
 
 The default specific parameters and properties for the **Onboard pre-hire employee** template are as follows:
 
@@ -131,13 +131,13 @@ The default specific parameters and properties for the **Onboard pre-hire employ
 | Scope | Depends on trigger. **Rule based**: Time based attribute, Attribute changes.**Group membership change**: Group based. | ✔️ |
 | Tasks | **Generate TAP And Send Email** | ✔️ |
 
-For a tutorial on setting up a workflow that uses the **Onboard pre-hire employee** template, see: [Automate employee onboarding tasks before their first day of work with the Microsoft Entra admin center](tutorial-onboard-custom-workflow-portal).
+For a tutorial on setting up a workflow that uses the **Onboard pre-hire employee** template, see: [Automate employee onboarding tasks before their first day of work with the Microsoft Entra admin center](tutorial-onboard-custom-workflow-portal.md).
 
 ### Onboard new hire employee
 
 The **Onboard new-hire employee** template is designed to configure tasks that are completed on an employee's start date.
 
-![Screenshot of a Lifecycle Workflow onboard new hire template.](media/lifecycle-workflow-templates/onboard-new-hire-template.png)
+![Screenshot of a Lifecycle Workflow onboard new hire template.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/onboard-new-hire-template.png)
 
 The default specific parameters for the **Onboard new hire employee** template are as follows:
 
@@ -156,7 +156,7 @@ The default specific parameters for the **Onboard new hire employee** template a
 
 The **Post-Onboarding of an employee** template is designed to configure tasks that are completed after an employee's start, or creation, date.
 
-![Screenshot of a Lifecycle Workflow post-onboard new hire template.](media/lifecycle-workflow-templates/onboard-post-employee-template.png)
+![Screenshot of a Lifecycle Workflow post-onboard new hire template.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/onboard-post-employee-template.png)
 
 The default specific parameters for the **Post-Onboarding of an employee** template are as follows:
 
@@ -175,7 +175,7 @@ The default specific parameters for the **Post-Onboarding of an employee** templ
 
 The **Real-time employee change** template is designed to configure tasks that are completed immediately when an employee changes roles.
 
-![Screenshot of a Lifecycle Workflow real time employee change template.](media/lifecycle-workflow-templates/on-demand-change-template.png)
+![Screenshot of a Lifecycle Workflow real time employee change template.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/on-demand-change-template.png)
 
 The default specific parameters for the **Real-time employee change** template are as follows:
 
@@ -193,7 +193,7 @@ As this template is designed to run on-demand, no execution condition is present
 
 The **Real-time employee termination** template is designed to configure tasks that are completed immediately when an employee is terminated.
 
-![Screenshot of a Lifecycle Workflow real time employee termination template.](media/lifecycle-workflow-templates/on-demand-termination-template.png)
+![Screenshot of a Lifecycle Workflow real time employee termination template.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/on-demand-termination-template.png)
 
 The default specific parameters for the **Real-time employee termination** template are as follows:
 
@@ -211,7 +211,7 @@ As this template is designed to run on-demand, no execution condition is present
 
 The **Pre-Offboarding of an employee** template is designed to configure tasks that are completed before an employee's last day of work.
 
-![Screenshot of a pre offboarding employee template.](media/lifecycle-workflow-templates/offboard-pre-employee-template.png)
+![Screenshot of a pre offboarding employee template.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/offboard-pre-employee-template.png)
 
 The default specific parameters for the **Pre-Offboarding of an employee** template are as follows:
 
@@ -230,7 +230,7 @@ The default specific parameters for the **Pre-Offboarding of an employee** templ
 
 The **Offboard an employee** template is designed to configure tasks that are completed on an employee's last day of work.
 
-![Screenshot of an offboard employee template lifecycle workflow.](media/lifecycle-workflow-templates/offboard-employee-template.png)
+![Screenshot of an offboard employee template lifecycle workflow.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/offboard-employee-template.png)
 
 The default specific parameters for the **Offboard an employee** template are as follows:
 
@@ -249,7 +249,7 @@ The default specific parameters for the **Offboard an employee** template are as
 
 The **Post-Offboarding of an employee** template is designed to configure tasks that are completed after an employee's last day of work.
 
-![Screenshot of an offboarding an employee after last day template.](media/lifecycle-workflow-templates/offboard-post-employee-template.png)
+![Screenshot of an offboarding an employee after last day template.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/offboard-post-employee-template.png)
 
 The default specific parameters for the **Post-Offboarding of an employee** template are as follows:
 
@@ -262,13 +262,13 @@ The default specific parameters for the **Post-Offboarding of an employee** temp
 | Scope | Depends on trigger. **Rule based**: Time based attribute, Attribute changes.**Group membership change**: Group based. | ✔️ |
 | Tasks | **Remove all licenses for user**, **Remove user from all Teams**, **Delete User Account** | ✔️ |
 
-For a tutorial on setting up a workflow that uses the **Post-Offboarding of an employee** template, see: [Automate employee offboarding tasks after their last day of work with the Microsoft Entra admin center](tutorial-scheduled-leaver-portal).
+For a tutorial on setting up a workflow that uses the **Post-Offboarding of an employee** template, see: [Automate employee offboarding tasks after their last day of work with the Microsoft Entra admin center](tutorial-scheduled-leaver-portal.md).
 
 ### Employee group membership changes
 
 The **Employee group membership changes** template is designed to configure tasks that are completed when an employee has a change in a group membership.
 
-![Screenshot of an Employee group membership changes template.](media/lifecycle-workflow-templates/employee-group-membership-changes-template.png)
+![Screenshot of an Employee group membership changes template.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/employee-group-membership-changes-template.png)
 
 The default specific parameters for the **Employee group membership changes** template are as follows:
 
@@ -284,7 +284,7 @@ The default specific parameters for the **Employee group membership changes** te
 
 The **Employee job profile change** template is designed to configure tasks that are completed when an employee has a change in job title.
 
-![Screenshot of the Employee job profile change template.](media/lifecycle-workflow-templates/employee-job-profile-change-template.png)
+![Screenshot of the Employee job profile change template.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/employee-job-profile-change-template.png)
 
 The default specific parameters for the **Employee job profile change** template are as follows:
 
@@ -296,13 +296,13 @@ The default specific parameters for the **Employee job profile change** template
 | Scope | Depends on trigger. **Rule based**: Attribute changes.**Group membership change**: Group based. | ✔️ |
 | Tasks | **Send email to notify manager of user move**, **Remove all access package assignments for user** (scheduled removal defaulting to 15 days), **Remove user from selected groups**, **Remove user from selected Teams**, **Request user access package assignment** | ✔️ |
 
-For a tutorial on setting up a workflow that uses the **Employee job profile change** template, see: [Automate employee mover tasks when they change jobs using the Microsoft Entra admin center](tutorial-mover-custom-workflow-portal).
+For a tutorial on setting up a workflow that uses the **Employee job profile change** template, see: [Automate employee mover tasks when they change jobs using the Microsoft Entra admin center](tutorial-mover-custom-workflow-portal.md).
 
 ### Pre-Offboard inactive users
 
 The **Pre-Offboard inactive users** template is designed to configure tasks that must be completed before offboarding inactive users.
 
-![Screenshot of the pre-offboard inactive users template.](media/lifecycle-workflow-templates/begin-off-board-inactive-users-template.png)
+![Screenshot of the pre-offboard inactive users template.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/begin-off-board-inactive-users-template.png)
 
 The default specific parameters for the **Pre-Offboard inactive users** template are as follows:
 
@@ -321,7 +321,7 @@ The default specific parameters for the **Pre-Offboard inactive users** template
 
 The **Offboard inactive users** template is designed to configure tasks that must be completed to offboard inactive users.
 
-![Screenshot of the offboard inactive users template.](media/lifecycle-workflow-templates/off-board-inactive-users-template.png)
+![Screenshot of the offboard inactive users template.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-templates/off-board-inactive-users-template.png)
 
 The default specific parameters for the **Offboard inactive users** template are as follows:
 

@@ -42,18 +42,18 @@ This article describes how you can use Microsoft Entra Connect to update the TLS
 
 You can perform the whole operation of updating TLS/SSL certificate for the AD FS farm across all federation and Web Application Proxy (WAP) servers in three simple steps:
 
-![Three steps](media/how-to-connect-fed-ssl-update/threesteps.png)
+![Three steps](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-ssl-update/threesteps.png)
 
 Note
 
-To learn more about certificates that are used by AD FS, see [Understanding certificates used by AD FS](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc730660%28v=ws.11%29).
+To learn more about certificates that are used by AD FS, see [Understanding certificates used by AD FS](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc730660%28v=ws.11%29).
 
 ## Prerequisites
 
 - **AD FS Farm**: Make sure that your AD FS farm is Windows Server 2012 R2-based or later.
 - **Microsoft Entra Connect**: Ensure that the version of Microsoft Entra Connect is 1.1.553.0 or higher. You'll use the task **Update AD FS SSL certificate**.
 
-![Update TLS task](media/how-to-connect-fed-ssl-update/updatessltask.png)
+![Update TLS task](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-ssl-update/updatessltask.png)
 
 ## Step 1: Provide AD FS farm information
 
@@ -64,11 +64,11 @@ Microsoft Entra Connect attempts to obtain information about the AD FS farm auto
 
 You can modify the list of servers that are displayed by adding or removing the servers to reflect the current configuration of the AD FS farm. As soon as the server information is provided, Microsoft Entra Connect displays the connectivity and current TLS/SSL certificate status.
 
-![AD FS server info](media/how-to-connect-fed-ssl-update/adfsserverinfo.png)
+![AD FS server info](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-ssl-update/adfsserverinfo.png)
 
 If the list contains a server that's no longer part of the AD FS farm, click **Remove** to delete the server from the list of servers in your AD FS farm.
 
-![Offline server in list](media/how-to-connect-fed-ssl-update/offlineserverlist.png)
+![Offline server in list](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-ssl-update/offlineserverlist.png)
 
 Note
 
@@ -78,7 +78,7 @@ Removing a server from the list of servers for an AD FS farm in Microsoft Entra 
 
 After you've confirmed the information about AD FS farm servers, Microsoft Entra Connect asks for the new TLS/SSL certificate. Provide a password-protected PFX certificate to continue the installation.
 
-![TLS/SSL certificate](media/how-to-connect-fed-ssl-update/certificate.png)
+![TLS/SSL certificate](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-ssl-update/certificate.png)
 
 After you provide the certificate, Microsoft Entra Connect goes through a series of prerequisites. Verify the certificate to ensure that the certificate is correct for the AD FS farm:
 
@@ -91,11 +91,11 @@ After you provide the certificate, Microsoft Entra Connect goes through a series
 
 In the next step, select the servers that need to have the TLS/SSL certificate updated. Servers that are offline can't be selected for the update.
 
-![Select servers to update](media/how-to-connect-fed-ssl-update/selectservers.png)
+![Select servers to update](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-ssl-update/selectservers.png)
 
 After you complete the configuration, Microsoft Entra Connect displays the message that indicates the status of the update and provides an option to verify the AD FS sign-in.
 
-![Configuration complete](media/how-to-connect-fed-ssl-update/configurecomplete.png)
+![Configuration complete](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-ssl-update/configurecomplete.png)
 
 ## FAQs
 

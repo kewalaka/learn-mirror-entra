@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-*Cross-tenant synchronization* automates creating, updating, and deleting [Microsoft Entra B2B collaboration](../../external-id/what-is-b2b) users and groups across tenants in an organization. It enables users to access applications and collaborate across tenants, while still allowing the organization to evolve.
+*Cross-tenant synchronization* automates creating, updating, and deleting [Microsoft Entra B2B collaboration](../../external-id/what-is-b2b.md) users and groups across tenants in an organization. It enables users to access applications and collaborate across tenants, while still allowing the organization to evolve.
 
 The primary goals of cross-tenant synchronization are:
 
@@ -48,13 +48,13 @@ The primary goals of cross-tenant synchronization are:
 
 ## Why use cross-tenant synchronization?
 
-Cross-tenant synchronization automates creating, updating, and deleting B2B collaboration users and groups. Users created through cross-tenant synchronization can access both Microsoft applications (such as Teams and SharePoint) and non-Microsoft applications (such as [ServiceNow](../saas-apps/servicenow-provisioning-tutorial), [Adobe](../saas-apps/adobe-identity-management-provisioning-saml-tutorial), and many more), regardless of which tenant the apps are integrated with.
+Cross-tenant synchronization automates creating, updating, and deleting B2B collaboration users and groups. Users created through cross-tenant synchronization can access both Microsoft applications (such as Teams and SharePoint) and non-Microsoft applications (such as [ServiceNow](../saas-apps/servicenow-provisioning-tutorial.md), [Adobe](../saas-apps/adobe-identity-management-provisioning-saml-tutorial.md), and many more), regardless of which tenant the apps are integrated with.
 
-These users continue to benefit from the security capabilities in Microsoft Entra ID, such as [Microsoft Entra Conditional Access](../conditional-access/overview) and [cross-tenant access settings](../../external-id/cross-tenant-access-overview). They can be governed through features such as [Microsoft Entra entitlement management](../../id-governance/entitlement-management-overview).
+These users continue to benefit from the security capabilities in Microsoft Entra ID, such as [Microsoft Entra Conditional Access](../conditional-access/overview.md) and [cross-tenant access settings](../../external-id/cross-tenant-access-overview.md). They can be governed through features such as [Microsoft Entra entitlement management](../../id-governance/entitlement-management-overview.md).
 
 The following diagram shows how you can use cross-tenant synchronization to enable users to access applications across tenants in your organization.
 
-[![Diagram that shows synchronization of users for multiple tenants.](media/cross-tenant-synchronization-overview/cross-tenant-synchronization-diagram.png)](media/cross-tenant-synchronization-overview/cross-tenant-synchronization-diagram.png#lightbox)
+[![Diagram that shows synchronization of users for multiple tenants.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-overview/cross-tenant-synchronization-diagram.png)](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-overview/cross-tenant-synchronization-diagram.png#lightbox)
 
 ## Who should use cross-tenant synchronization?
 
@@ -74,7 +74,7 @@ With cross-tenant synchronization, you can:
 
 ## Teams and Microsoft 365
 
-Users created through cross-tenant synchronization have the same experience when accessing Microsoft Teams and other Microsoft 365 services as B2B collaboration users created through a manual invitation. If your organization uses shared channels, see [Known issues for provisioning in Microsoft Entra ID](../app-provisioning/known-issues) for more details. Over time, the various Microsoft 365 services will use the `member` value of the `userType` property to provide differentiated experiences for users in a multitenant organization.
+Users created through cross-tenant synchronization have the same experience when accessing Microsoft Teams and other Microsoft 365 services as B2B collaboration users created through a manual invitation. If your organization uses shared channels, see [Known issues for provisioning in Microsoft Entra ID](../app-provisioning/known-issues.md) for more details. Over time, the various Microsoft 365 services will use the `member` value of the `userType` property to provide differentiated experiences for users in a multitenant organization.
 
 ## Properties
 
@@ -92,26 +92,26 @@ The following table shows the parts of cross-tenant synchronization and which te
 
 | Tenant | Cross-tenantaccess settings | Automatic redemption | Sync settingsconfiguration | Users in scope |
 | --- | --- | --- | --- | --- |
-| ![Icon for the source tenant.](../../media/common/icons/entra-id-purple.png)Source tenant |  | ✔️ | ✔️ | ✔️ |
-| ![Icon for the target tenant.](../../media/common/icons/entra-id.png)Target tenant | ✔️ | ✔️ |  |  |
+| ![Icon for the source tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id-purple.png)Source tenant |  | ✔️ | ✔️ | ✔️ |
+| ![Icon for the target tenant.](https://learn.microsoft.com/en-us/entra/media/common/icons/entra-id.png)Target tenant | ✔️ | ✔️ |  |  |
 
 ## Cross-tenant synchronization settings
 
-The cross-tenant synchronization settings are inbound-only organizational settings to allow the administrator of a source tenant to synchronize users and groups into a target tenant. These settings are checkboxes with the names **Allow user synchronization into this tenant** and **Allow group synchronization into this tenant** that are specified in the target tenant. These settings don't affect B2B invitations created through other processes such as [manual invitation](../../external-id/add-users-administrator) or [Microsoft Entra entitlement management](../../id-governance/entitlement-management-external-users).
+The cross-tenant synchronization settings are inbound-only organizational settings to allow the administrator of a source tenant to synchronize users and groups into a target tenant. These settings are checkboxes with the names **Allow user synchronization into this tenant** and **Allow group synchronization into this tenant** that are specified in the target tenant. These settings don't affect B2B invitations created through other processes such as [manual invitation](../../external-id/add-users-administrator.md) or [Microsoft Entra entitlement management](../../id-governance/entitlement-management-external-users.md).
 
 When role-enabled group sync is available in your environment, the target tenant also controls inbound role-assignable group synchronization through **Allow role-enabled group synchronization into this tenant**. Select this checkbox together with **Allow group synchronization into this tenant** to allow role-enabled group sync. This feature synchronizes role-assignability, not the source group's role assignments.
 
-[![Screenshot of the Cross-tenant sync tab showing the inbound user, group, and role-enabled group synchronization checkboxes.](../../media/external-identities/allow-role-enabled-groups-inbound.png)](../../media/external-identities/allow-role-enabled-groups-inbound.png#lightbox)
+[![Screenshot of the Cross-tenant sync tab showing the inbound user, group, and role-enabled group synchronization checkboxes.](https://learn.microsoft.com/en-us/entra/media/external-identities/allow-role-enabled-groups-inbound.png)](https://learn.microsoft.com/en-us/entra/media/external-identities/allow-role-enabled-groups-inbound.png#lightbox)
 
 The screenshot identifies the settings. The group and role-enabled group checkboxes aren't selected in this example.
 
-To configure these settings by using Microsoft Graph, see the [Update crossTenantIdentitySyncPolicyPartner](/en-us/graph/api/crosstenantidentitysyncpolicypartner-update?branch=main) API. For more information, see [Configure cross-tenant synchronization](cross-tenant-synchronization-configure).
+To configure these settings by using Microsoft Graph, see the [Update crossTenantIdentitySyncPolicyPartner](https://learn.microsoft.com/en-us/graph/api/crosstenantidentitysyncpolicypartner-update?branch=main) API. For more information, see [Configure cross-tenant synchronization](cross-tenant-synchronization-configure.md).
 
 ## Automatic redemption setting
 
 The automatic redemption setting is an inbound and outbound organizational trust setting to automatically redeem invitations. With this setting, users don't have to accept the consent prompt the first time they access the resource or target tenant. This setting is a checkbox with the name **Automatically redeem invitations with the tenant***tenant name*.
 
-[![Screenshot that shows the checkbox for inbound automatic redemption.](../../media/external-identities/inbound-consent-prompt-setting.png)](../../media/external-identities/inbound-consent-prompt-setting.png#lightbox)
+[![Screenshot that shows the checkbox for inbound automatic redemption.](https://learn.microsoft.com/en-us/entra/media/external-identities/inbound-consent-prompt-setting.png)](https://learn.microsoft.com/en-us/entra/media/external-identities/inbound-consent-prompt-setting.png#lightbox)
 
 ### How does the setting work in various scenarios?
 
@@ -126,42 +126,42 @@ The following table shows how this setting works when you enable it for these sc
 | Item | Cross-tenant synchronization | B2B collaboration | B2B direct connect |
 | --- | --- | --- | --- |
 | Automatic redemption setting | Required | Optional | Optional |
-| Users receive a [B2B collaboration invitation email](../../external-id/invitation-email-elements) | No | No | Not applicable |
-| Users must accept a [consent prompt](../../external-id/redemption-experience#consent-experience-for-the-guest) | No | No | No |
-| Users receive a [B2B collaboration notification email](../../external-id/redemption-experience#automatic-redemption-process-setting) | No | Yes | Not applicable |
+| Users receive a [B2B collaboration invitation email](../../external-id/invitation-email-elements.md) | No | No | Not applicable |
+| Users must accept a [consent prompt](../../external-id/redemption-experience.md#consent-experience-for-the-guest) | No | No | No |
+| Users receive a [B2B collaboration notification email](../../external-id/redemption-experience.md#automatic-redemption-process-setting) | No | Yes | Not applicable |
 
-This setting doesn't affect application consent experiences. For more information, see [Consent experience for applications in Microsoft Entra ID](../../identity-platform/application-consent-experience).
+This setting doesn't affect application consent experiences. For more information, see [Consent experience for applications in Microsoft Entra ID](../../identity-platform/application-consent-experience.md).
 
-This setting is supported for organizations across different Microsoft cloud environments, such as Azure commercial and Azure Government. For more information, see [Configure cross-tenant synchronization](cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization).
+This setting is supported for organizations across different Microsoft cloud environments, such as Azure commercial and Azure Government. For more information, see [Configure cross-tenant synchronization](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization).
 
 ### When is the consent prompt suppressed?
 
 The automatic redemption setting suppresses the consent prompt and invitation email only if you select this setting for both the home/source tenant (outbound) and resource/target tenant (inbound).
 
-![Diagram that shows the automatic redemption setting for both outbound and inbound.](../../media/automatic-redemption-include/automatic-redemption-setting.png)
+![Diagram that shows the automatic redemption setting for both outbound and inbound.](https://learn.microsoft.com/en-us/entra/media/automatic-redemption-include/automatic-redemption-setting.png)
 
 The following table shows the consent prompt behavior for source tenant users when the automatic redemption setting is selected for various combinations of cross-tenant access settings.
 
 | Home/source tenant | Resource/target tenant | Consent prompt behaviorfor source tenant users |
 | --- | --- | --- |
 | **Outbound** | **Inbound** |  |
-| ![Icon for check mark.](../../media/automatic-redemption-include/icon-check-mark.png) | ![Icon for check mark.](../../media/automatic-redemption-include/icon-check-mark.png) | Suppressed |
-| ![Icon for check mark.](../../media/automatic-redemption-include/icon-check-mark.png) | ![Icon for clear check mark.](../../media/automatic-redemption-include/icon-check-mark-clear.png) | Not suppressed |
-| ![Icon for clear check mark.](../../media/automatic-redemption-include/icon-check-mark-clear.png) | ![Icon for check mark.](../../media/automatic-redemption-include/icon-check-mark.png) | Not suppressed |
-| ![Icon for clear check mark.](../../media/automatic-redemption-include/icon-check-mark-clear.png) | ![Icon for clear check mark.](../../media/automatic-redemption-include/icon-check-mark-clear.png) | Not suppressed |
+| ![Icon for check mark.](https://learn.microsoft.com/en-us/entra/media/automatic-redemption-include/icon-check-mark.png) | ![Icon for check mark.](https://learn.microsoft.com/en-us/entra/media/automatic-redemption-include/icon-check-mark.png) | Suppressed |
+| ![Icon for check mark.](https://learn.microsoft.com/en-us/entra/media/automatic-redemption-include/icon-check-mark.png) | ![Icon for clear check mark.](https://learn.microsoft.com/en-us/entra/media/automatic-redemption-include/icon-check-mark-clear.png) | Not suppressed |
+| ![Icon for clear check mark.](https://learn.microsoft.com/en-us/entra/media/automatic-redemption-include/icon-check-mark-clear.png) | ![Icon for check mark.](https://learn.microsoft.com/en-us/entra/media/automatic-redemption-include/icon-check-mark.png) | Not suppressed |
+| ![Icon for clear check mark.](https://learn.microsoft.com/en-us/entra/media/automatic-redemption-include/icon-check-mark-clear.png) | ![Icon for clear check mark.](https://learn.microsoft.com/en-us/entra/media/automatic-redemption-include/icon-check-mark-clear.png) | Not suppressed |
 | **Inbound** | **Outbound** |  |
-| ![Icon for check mark.](../../media/automatic-redemption-include/icon-check-mark.png) | ![Icon for check mark.](../../media/automatic-redemption-include/icon-check-mark.png) | Not suppressed |
-| ![Icon for check mark.](../../media/automatic-redemption-include/icon-check-mark.png) | ![Icon for clear check mark.](../../media/automatic-redemption-include/icon-check-mark-clear.png) | Not suppressed |
-| ![Icon for clear check mark.](../../media/automatic-redemption-include/icon-check-mark-clear.png) | ![Icon for check mark.](../../media/automatic-redemption-include/icon-check-mark.png) | Not suppressed |
-| ![Icon for clear check mark.](../../media/automatic-redemption-include/icon-check-mark-clear.png) | ![Icon for clear check mark.](../../media/automatic-redemption-include/icon-check-mark-clear.png) | Not suppressed |
+| ![Icon for check mark.](https://learn.microsoft.com/en-us/entra/media/automatic-redemption-include/icon-check-mark.png) | ![Icon for check mark.](https://learn.microsoft.com/en-us/entra/media/automatic-redemption-include/icon-check-mark.png) | Not suppressed |
+| ![Icon for check mark.](https://learn.microsoft.com/en-us/entra/media/automatic-redemption-include/icon-check-mark.png) | ![Icon for clear check mark.](https://learn.microsoft.com/en-us/entra/media/automatic-redemption-include/icon-check-mark-clear.png) | Not suppressed |
+| ![Icon for clear check mark.](https://learn.microsoft.com/en-us/entra/media/automatic-redemption-include/icon-check-mark-clear.png) | ![Icon for check mark.](https://learn.microsoft.com/en-us/entra/media/automatic-redemption-include/icon-check-mark.png) | Not suppressed |
+| ![Icon for clear check mark.](https://learn.microsoft.com/en-us/entra/media/automatic-redemption-include/icon-check-mark-clear.png) | ![Icon for clear check mark.](https://learn.microsoft.com/en-us/entra/media/automatic-redemption-include/icon-check-mark-clear.png) | Not suppressed |
 
-To configure this setting by using Microsoft Graph, see the [Update crossTenantAccessPolicyConfigurationPartner](/en-us/graph/api/crosstenantaccesspolicyconfigurationpartner-update?branch=main) API. For more information, see [Configure cross-tenant synchronization](cross-tenant-synchronization-configure).
+To configure this setting by using Microsoft Graph, see the [Update crossTenantAccessPolicyConfigurationPartner](https://learn.microsoft.com/en-us/graph/api/crosstenantaccesspolicyconfigurationpartner-update?branch=main) API. For more information, see [Configure cross-tenant synchronization](cross-tenant-synchronization-configure.md).
 
 ### How do users know what tenants they belong to?
 
-For cross-tenant synchronization, users don't receive an email or have to accept a consent prompt. If users want to see what tenants they belong to, they can open their [My Account](https://support.microsoft.com/account-billing/my-account-portal-for-work-or-school-accounts-eab41bfe-3b9e-441e-82be-1f6e568d65fd) page and select **Organizations**. In the Microsoft Entra admin center, users can open their [portal settings](/en-us/azure/azure-portal/set-preferences), view **Directories + subscriptions**, and switch directories.
+For cross-tenant synchronization, users don't receive an email or have to accept a consent prompt. If users want to see what tenants they belong to, they can open their [My Account](https://support.microsoft.com/account-billing/my-account-portal-for-work-or-school-accounts-eab41bfe-3b9e-441e-82be-1f6e568d65fd) page and select **Organizations**. In the Microsoft Entra admin center, users can open their [portal settings](https://learn.microsoft.com/en-us/azure/azure-portal/set-preferences), view **Directories + subscriptions**, and switch directories.
 
-For more information, including privacy information, see [Leave an organization as an external user](../../external-id/leave-the-organization).
+For more information, including privacy information, see [Leave an organization as an external user](../../external-id/leave-the-organization.md).
 
 ## Steps for getting started
 
@@ -169,15 +169,15 @@ Here are the basic steps to start using cross-tenant synchronization.
 
 ### Step 1: Define how to structure the tenants in your organization
 
-Cross-tenant synchronization provides a flexible solution to enable collaboration, but every organization is different. For example, you might have a central tenant, satellite tenants, or a mesh of tenants. Cross-tenant synchronization supports any of these topologies. For more information, see [Topologies for cross-tenant synchronization](cross-tenant-synchronization-topology).
+Cross-tenant synchronization provides a flexible solution to enable collaboration, but every organization is different. For example, you might have a central tenant, satellite tenants, or a mesh of tenants. Cross-tenant synchronization supports any of these topologies. For more information, see [Topologies for cross-tenant synchronization](cross-tenant-synchronization-topology.md).
 
-![Diagram that shows various tenant topologies.](media/cross-tenant-synchronization-overview/topology-all.png)
+![Diagram that shows various tenant topologies.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-overview/topology-all.png)
 
 ### Step 2: Enable cross-tenant synchronization in the target tenant
 
-In the target tenant where users are created, go to the **Cross-tenant access settings** pane. Here you enable cross-tenant synchronization and the B2B automatic redemption settings by selecting the respective checkboxes. For more information, see [Configure cross-tenant synchronization](cross-tenant-synchronization-configure).
+In the target tenant where users are created, go to the **Cross-tenant access settings** pane. Here you enable cross-tenant synchronization and the B2B automatic redemption settings by selecting the respective checkboxes. For more information, see [Configure cross-tenant synchronization](cross-tenant-synchronization-configure.md).
 
-![Diagram that shows cross-tenant synchronization enabled in the target tenant.](media/cross-tenant-synchronization-overview/configure-target.png)
+![Diagram that shows cross-tenant synchronization enabled in the target tenant.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-overview/configure-target.png)
 
 ### Step 3: Enable cross-tenant synchronization in the source tenant
 
@@ -187,9 +187,9 @@ In any source tenant, go to the **Cross-tenant access settings** pane and enable
 - What attributes you want to include.
 - Any transformations.
 
-For anyone who has used Microsoft Entra ID to [provision identities into a software as service (SaaS) application](../app-provisioning/user-provisioning), this experience is familiar. After you configure synchronization, you can start testing with a few users and make sure they're created with all the attributes that you need. When you finish testing, you can quickly add more users to synchronize and roll out across your organization. For more information, see [Configure cross-tenant synchronization](cross-tenant-synchronization-configure).
+For anyone who has used Microsoft Entra ID to [provision identities into a software as service (SaaS) application](../app-provisioning/user-provisioning.md), this experience is familiar. After you configure synchronization, you can start testing with a few users and make sure they're created with all the attributes that you need. When you finish testing, you can quickly add more users to synchronize and roll out across your organization. For more information, see [Configure cross-tenant synchronization](cross-tenant-synchronization-configure.md).
 
-![Diagram that shows a cross-tenant synchronization job configured in the source tenant.](media/cross-tenant-synchronization-overview/configure-source.png)
+![Diagram that shows a cross-tenant synchronization job configured in the source tenant.](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/media/cross-tenant-synchronization-overview/configure-source.png)
 
 ## License requirements
 
@@ -199,11 +199,11 @@ The following table lists the required licenses, depending on your scenario.
 | --- | --- | --- |
 | Cross-tenant synchronization for users (same cloud) | Microsoft Entra ID P1 licenses | Not applicable |
 | Cross-tenant synchronization for groups (same cloud) | Microsoft Entra ID Governance or Microsoft Entra Suite licenses | Not applicable |
-| [Cross-cloud synchronization](cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization) | Microsoft Entra ID Governance or Microsoft Entra Suite licenses | Not applicable |
+| [Cross-cloud synchronization](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization) | Microsoft Entra ID Governance or Microsoft Entra Suite licenses | Not applicable |
 
-**Source tenant**: Each user who's synchronized with cross-tenant synchronization must have a Microsoft Entra ID P1 license in their home/source tenant. Synchronizing a group and its members requires a Microsoft Entra ID Governance or Microsoft Entra Suite license for each synchronized user in the source tenant. Using groups only to determine which users are synchronized, without synchronizing the groups themselves, requires Microsoft Entra ID P1 licenses. Each user who's synchronized with cross-cloud synchronization must have a Microsoft Entra ID Governance or Microsoft Entra Suite license in their home/source tenant. For more information, see [Microsoft Entra plans and pricing](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing) and [Microsoft Entra ID Governance licensing fundamentals](../../id-governance/licensing-fundamentals).
+**Source tenant**: Each user who's synchronized with cross-tenant synchronization must have a Microsoft Entra ID P1 license in their home/source tenant. Synchronizing a group and its members requires a Microsoft Entra ID Governance or Microsoft Entra Suite license for each synchronized user in the source tenant. Using groups only to determine which users are synchronized, without synchronizing the groups themselves, requires Microsoft Entra ID P1 licenses. Each user who's synchronized with cross-cloud synchronization must have a Microsoft Entra ID Governance or Microsoft Entra Suite license in their home/source tenant. For more information, see [Microsoft Entra plans and pricing](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing) and [Microsoft Entra ID Governance licensing fundamentals](../../id-governance/licensing-fundamentals.md).
 
-**Target tenant**: Licenses aren't required for cross-tenant synchronization or cross-cloud synchronization in the target tenant. However, depending on the features you're using in the target tenant, you might need additional licensing. For example, customers who enabled External ID billing and are provisioning external guests might be charged according to [the billing model for Microsoft Entra External ID](../../external-id/external-identities-pricing).
+**Target tenant**: Licenses aren't required for cross-tenant synchronization or cross-cloud synchronization in the target tenant. However, depending on the features you're using in the target tenant, you might need additional licensing. For example, customers who enabled External ID billing and are provisioning external guests might be charged according to [the billing model for Microsoft Entra External ID](../../external-id/external-identities-pricing.md).
 
 ## Frequently asked questions
 
@@ -221,9 +221,9 @@ Cross-tenant synchronization is supported within the commercial cloud, Azure Gov
 
 #### Is cross-cloud synchronization supported?
 
-Yes, [cross-cloud synchronization](cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization) (such as public cloud to Azure Government) is supported.
+Yes, [cross-cloud synchronization](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=cross-cloud-synchronization) (such as public cloud to Azure Government) is supported.
 
-For information about the relationship between the Azure cloud environments and Microsoft 365 (GCC, GCC High), see [Microsoft 365 integration](/en-us/azure/security/fundamentals/feature-availability#microsoft-365-integration).
+For information about the relationship between the Azure cloud environments and Microsoft 365 (GCC, GCC High), see [Microsoft 365 integration](https://learn.microsoft.com/en-us/azure/security/fundamentals/feature-availability#microsoft-365-integration).
 
 #### What cloud pairs are supported for cross-cloud synchronization?
 
@@ -243,9 +243,9 @@ Cross-tenant synchronization and cross-cloud synchronization are built via the s
 
 Synchronization of the `manager` attribute isn't currently supported in cross-cloud synchronization.
 
-For limitations with multitenant organizations, see [Multitenant org FAQ](/en-us/microsoft-365/enterprise/multitenant-org-faq#can-an-mto-be-created-across-worldwide-geographies).
+For limitations with multitenant organizations, see [Multitenant org FAQ](https://learn.microsoft.com/en-us/microsoft-365/enterprise/multitenant-org-faq#can-an-mto-be-created-across-worldwide-geographies).
 
-For Microsoft 365 limitations with external members, see [Collaborate with guests from other Microsoft 365 cloud environments](/en-us/microsoft-365/solutions/collaborate-guests-cross-cloud).
+For Microsoft 365 limitations with external members, see [Collaborate with guests from other Microsoft 365 cloud environments](https://learn.microsoft.com/en-us/microsoft-365/solutions/collaborate-guests-cross-cloud).
 
 ### Existing B2B users
 
@@ -265,7 +265,7 @@ The sync interval is currently fixed to start at 40-minute intervals. Sync durat
 
 #### How do I control what's synchronized into the target tenant?
 
-In the source tenant, you can control which users are provisioned by using the configuration-based or attribute-based filters. You can also control which attributes on the user object are synchronized. For more information, see [Scoping users or groups to be provisioned with scoping filters](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts?toc=/entra/identity/multi-tenant-organizations/toc.json&amp;pivots=cross-tenant-synchronization).
+In the source tenant, you can control which users are provisioned by using the configuration-based or attribute-based filters. You can also control which attributes on the user object are synchronized. For more information, see [Scoping users or groups to be provisioned with scoping filters](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts?toc=/entra/identity/multi-tenant-organizations/toc.json&pivots=cross-tenant-synchronization).
 
 #### If a user is removed from the scope of sync in a source tenant, will cross-tenant synchronization soft delete them in the target tenant?
 
@@ -283,7 +283,7 @@ You can synchronize internal members from source tenants. You can't synchronize 
 
 You can synchronize users to target tenants as external members (default) or external guests.
 
-For more information about the `userType` definitions, see [Understand and manage the properties of B2B guest users](../../external-id/user-properties).
+For more information about the `userType` definitions, see [Understand and manage the properties of B2B guest users](../../external-id/user-properties.md).
 
 #### I have existing B2B collaboration users. What will happen to them?
 
@@ -335,7 +335,7 @@ If you don't make any changes to the synced user in the source tenant, the setti
 
 Yes, cross-tenant synchronization can create security groups in the target tenant.
 
-When a group is synchronized, all members of the group who are in scope for synchronization are synchronized. For more information, see [Configure cross-tenant synchronization](cross-tenant-synchronization-configure?pivots=same-cloud-synchronization).
+When a group is synchronized, all members of the group who are in scope for synchronization are synchronized. For more information, see [Configure cross-tenant synchronization](https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-configure?pivots=same-cloud-synchronization).
 
 #### What happens if a group already exists in the target tenant?
 
@@ -354,7 +354,7 @@ Yes, when role-enabled group sync is available in your environment. Enable inbou
 
 Role-enabled group sync synchronizes the group's ability to receive role assignments. It doesn't copy role assignments from the source tenant. Assign the required roles separately in each target tenant.
 
-The `isAssignableToRole` property is set when the target group is created and can't be changed afterward. Adding the mapping doesn't convert previously synchronized non-role-assignable target groups. For configuration and replacement guidance, see [Configure role-enabled group sync](cross-tenant-synchronization-configure#configure-role-enabled-group-sync).
+The `isAssignableToRole` property is set when the target group is created and can't be changed afterward. Adding the mapping doesn't convert previously synchronized non-role-assignable target groups. For configuration and replacement guidance, see [Configure role-enabled group sync](cross-tenant-synchronization-configure.md#configure-role-enabled-group-sync).
 
 #### What are the restrictions for synchronizing groups?
 
@@ -377,11 +377,11 @@ Cross-tenant synchronization is configured as a single-direction peer-to-peer sy
 
 Cross-tenant synchronization syncs only users who are internal to the home/source tenant. This limitation ensures that you can't have a loop where a user is written back to the same tenant.
 
-Multiple topologies are supported. For more information, see [Topologies for cross-tenant synchronization](cross-tenant-synchronization-topology).
+Multiple topologies are supported. For more information, see [Topologies for cross-tenant synchronization](cross-tenant-synchronization-topology.md).
 
 #### Can I use cross-tenant synchronization across organizations (outside my multitenant organization)?
 
-For privacy reasons, cross-tenant synchronization is intended for use within an organization. Consider using [entitlement management](../../id-governance/entitlement-management-overview) for inviting B2B collaboration users across organizations.
+For privacy reasons, cross-tenant synchronization is intended for use within an organization. Consider using [entitlement management](../../id-governance/entitlement-management-overview.md) for inviting B2B collaboration users across organizations.
 
 #### Can I use cross-tenant synchronization to migrate users from one tenant to another tenant?
 
@@ -391,18 +391,18 @@ No. Cross-tenant synchronization isn't a migration tool because the source tenan
 
 #### Does cross-tenant synchronization resolve any present B2B collaboration limitations?
 
-Because cross-tenant synchronization is built on existing [B2B collaboration](../../external-id/what-is-b2b) technology, existing limitations apply. Examples include (but aren't limited to):
+Because cross-tenant synchronization is built on existing [B2B collaboration](../../external-id/what-is-b2b.md) technology, existing limitations apply. Examples include (but aren't limited to):
 
 | App or service | Limitations |
 | --- | --- |
-| Azure Virtual Desktop | For limitations, see [Prerequisites for Azure Virtual Desktop](/en-us/azure/virtual-desktop/prerequisites#users). |
-| Microsoft Teams | For limitations, see [Collaborate with guests from other Microsoft 365 cloud environments](/en-us/microsoft-365/solutions/collaborate-guests-cross-cloud). |
+| Azure Virtual Desktop | For limitations, see [Prerequisites for Azure Virtual Desktop](https://learn.microsoft.com/en-us/azure/virtual-desktop/prerequisites#users). |
+| Microsoft Teams | For limitations, see [Collaborate with guests from other Microsoft 365 cloud environments](https://learn.microsoft.com/en-us/microsoft-365/solutions/collaborate-guests-cross-cloud). |
 
 ### B2B direct connect
 
 #### How does cross-tenant synchronization relate to B2B direct connect?
 
-[B2B direct connect](../../external-id/b2b-direct-connect-overview) is the underlying identity technology required for [Teams Connect shared channels](/en-us/microsoftteams/platform/concepts/build-and-test/shared-channels).
+[B2B direct connect](../../external-id/b2b-direct-connect-overview.md) is the underlying identity technology required for [Teams Connect shared channels](https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/shared-channels).
 
 B2B direct connect and cross-tenant synchronization are designed to coexist. You can enable them both for broad coverage of cross-tenant scenarios.
 
@@ -422,7 +422,7 @@ Synchronized users have the same cross-tenant Microsoft 365 experiences availabl
 
 #### Can cross-tenant synchronization enable people-search scenarios in Microsoft 365?
 
-Yes, cross-tenant synchronization can enable people search in Microsoft 365. Ensure that the `showInAddressList` attribute is set to `True` on users in the target tenant. The `showInAddressList` attribute is set to `True` by default in the [attribute mappings](cross-tenant-synchronization-configure#step-9-review-attribute-mappings) for cross-tenant synchronization.
+Yes, cross-tenant synchronization can enable people search in Microsoft 365. Ensure that the `showInAddressList` attribute is set to `True` on users in the target tenant. The `showInAddressList` attribute is set to `True` by default in the [attribute mappings](cross-tenant-synchronization-configure.md#step-9-review-attribute-mappings) for cross-tenant synchronization.
 
 Cross-tenant synchronization creates B2B collaboration users and doesn't create contacts.
 
@@ -438,17 +438,17 @@ Synchronized users have the same cross-tenant Microsoft 365 experiences that are
 
 For each internal user in the source tenant, cross-tenant synchronization creates a federated external user (commonly used in B2B) in the target.
 
-Cross-tenant synchronization supports syncing internal users. This support includes internal users federated to other identity systems through domain federation (such as [Active Directory Federation Services](/en-us/windows-server/identity/ad-fs/ad-fs-overview)). Cross-tenant synchronization doesn't support syncing external users.
+Cross-tenant synchronization supports syncing internal users. This support includes internal users federated to other identity systems through domain federation (such as [Active Directory Federation Services](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/ad-fs-overview)). Cross-tenant synchronization doesn't support syncing external users.
 
 #### Does cross-tenant synchronization use SCIM?
 
-No. Currently, Microsoft Entra ID supports a System for Cross-domain Identity Management (SCIM) client, but not a SCIM server. For more information, see [SCIM synchronization with Microsoft Entra ID](../../architecture/sync-scim).
+No. Currently, Microsoft Entra ID supports a System for Cross-domain Identity Management (SCIM) client, but not a SCIM server. For more information, see [SCIM synchronization with Microsoft Entra ID](../../architecture/sync-scim.md).
 
 ### Deprovisioning
 
 #### Does cross-tenant synchronization support deprovisioning users?
 
-Yes. When the following actions occur in the source tenant, the user is [soft deleted](../../architecture/recover-from-deletions#soft-deletions) in the target tenant:
+Yes. When the following actions occur in the source tenant, the user is [soft deleted](../../architecture/recover-from-deletions.md#soft-deletions) in the target tenant:
 
 - You delete the user in the source tenant.
 - You unassign the user from the cross-tenant synchronization configuration.
@@ -469,7 +469,7 @@ Users aren't soft deleted from the target tenant in this scenario:
 
 Yes. If the user in the source tenant is restored, reassigned to the app, and meets the scoping condition again within 30 days of soft deletion, the user is restored in the target tenant.
 
-IT admins can also [manually restore](../../fundamentals/users-restore) the user directly in the target tenant.
+IT admins can also [manually restore](../../fundamentals/users-restore.md) the user directly in the target tenant.
 
 #### How can I deprovision all the users who are currently in the scope of cross-tenant synchronization?
 

@@ -43,7 +43,7 @@ Assigning Microsoft Entra roles through access packages and catalogs helps to ef
 
 Note
 
-As part of our ongoing commitment to strengthening security, we're evolving the preview capability of Microsoft Entra Roles in Entitlement Management access packages. Moving forward, Entitlement Management will only allow access packages to contain Microsoft Entra roles that don't have privileged permissions. Roles with privileged permissions should be managed through **Privileged Identity Management**. You can find more information on privileged built-in roles in the [roles reference](../identity/role-based-access-control/permissions-reference#all-roles). Privileged roles are labeled as **Privileged** within the reference.
+As part of our ongoing commitment to strengthening security, we're evolving the preview capability of Microsoft Entra Roles in Entitlement Management access packages. Moving forward, Entitlement Management will only allow access packages to contain Microsoft Entra roles that don't have privileged permissions. Roles with privileged permissions should be managed through **Privileged Identity Management**. You can find more information on privileged built-in roles in the [roles reference](../identity/role-based-access-control/permissions-reference.md#all-roles). Privileged roles are labeled as **Privileged** within the reference.
 
 Note
 
@@ -53,7 +53,7 @@ Assigning a Microsoft Entra role to a catalog can change its access and governan
 
 Let’s imagine that your organization recently hired 50 new employees for the Support team, and that you're tasked with giving these new employees access to the resources they need. These employees need access to the Support Group and certain support-related applications. They also need three Microsoft Entra roles, including the *Helpdesk Administrator* role, to do their jobs. Instead of individually assigning each of the 50 employees to all the resources and roles, you can set up an access package containing the SharePoint site, Group, and the specific Microsoft Entra roles. Then, you can configure the access package to have managers as approvers, and share the link with the Support team.
 
-![Screenshot of adding a resource role to new access package.](media/entitlement-management-roles/helpdesk-role-package.png)
+![Screenshot of adding a resource role to new access package.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-roles/helpdesk-role-package.png)
 
 Now, new members joining the Support team can request access to this access package in *My Access* and get access to everything they need as soon as their manager approves the request. This saves you time and energy because the Support team is planning on expanding globally, hiring ~1,000 new employees, but you no longer have to manually assign each person to an access package.
 
@@ -61,11 +61,11 @@ Now, new members joining the Support team can request access to this access pack
 
 Note
 
-We recommend that you use Privileged Identity Management to provide just-in-time access to a user to perform a task that requires elevated permissions. These permissions are provided through the Microsoft Entra Roles that are tagged as “privileged” in our documentation here: [Microsoft Entra built-in roles](../identity/role-based-access-control/permissions-reference). Entitlement Management is better suited for assigning users a bundle of resources, which can include a Microsoft Entra role, necessary to do one’s job. Users assigned to access packages tend to have more longstanding access to resources. While we recommend that you manage high-privileged roles through Privileged Identity Management, you can set up eligibility for those roles through access packages in Entitlement Management.
+We recommend that you use Privileged Identity Management to provide just-in-time access to a user to perform a task that requires elevated permissions. These permissions are provided through the Microsoft Entra Roles that are tagged as “privileged” in our documentation here: [Microsoft Entra built-in roles](../identity/role-based-access-control/permissions-reference.md). Entitlement Management is better suited for assigning users a bundle of resources, which can include a Microsoft Entra role, necessary to do one’s job. Users assigned to access packages tend to have more longstanding access to resources. While we recommend that you manage high-privileged roles through Privileged Identity Management, you can set up eligibility for those roles through access packages in Entitlement Management.
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 Note
 
@@ -75,17 +75,17 @@ You need to be a Global Administrator or a Privileged Role Administrator with Ca
 
 Follow these steps to change the list of incompatible groups or other access packages for an existing access package:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../identity/role-based-access-control/permissions-reference#global-administrator) or [Privileged Role Administrator](../identity/role-based-access-control/permissions-reference#privileged-role-administrator) with Catalog Owner permissions.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) or [Privileged Role Administrator](../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator) with Catalog Owner permissions.
 2. Browse to **ID Governance** &gt; **Entitlement management** &gt; **Access packages**.
 3. On the Access packages page, open the access package you want to add resource roles to and select **Resource roles**.
 4. On the **Add resource roles to access package page**, select **Microsoft Entra roles (Preview)** to open the Select Microsoft Entra roles pane.
-5. Select the Microsoft Entra roles you want to include in the access package. ![Screenshot of selecting role for access package.](media/entitlement-management-roles/select-role-access-package.png)
-6. In the **Role** list, select **Eligible Member** or **Active Member**. ![Screenshot of choosing role for resource role in access package.](media/entitlement-management-roles/access-package-role.png)
+5. Select the Microsoft Entra roles you want to include in the access package. ![Screenshot of selecting role for access package.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-roles/select-role-access-package.png)
+6. In the **Role** list, select **Eligible Member** or **Active Member**. ![Screenshot of choosing role for resource role in access package.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-roles/access-package-role.png)
 7. Select **Add**.
 
 Note
 
-If you select **Eligible**, users become eligible for that role and can activate their assignment using Privileged Identity Management in the Microsoft Entra admin center. If you select **Active**, users have an active role assignment until they no longer have access to the access package. For Microsoft Entra roles that are tagged as *“privileged”*, you'll only be able to select **Eligible**. You can find a list of privileged roles here: [Microsoft Entra built-in roles](../identity/role-based-access-control/permissions-reference).
+If you select **Eligible**, users become eligible for that role and can activate their assignment using Privileged Identity Management in the Microsoft Entra admin center. If you select **Active**, users have an active role assignment until they no longer have access to the access package. For Microsoft Entra roles that are tagged as *“privileged”*, you'll only be able to select **Eligible**. You can find a list of privileged roles here: [Microsoft Entra built-in roles](../identity/role-based-access-control/permissions-reference.md).
 
 ## Add a Microsoft Entra role as a resource in an access package programmatically
 
@@ -97,9 +97,9 @@ The delegated `EntitlementManagement.ReadWrite.All` permission isn't sufficient 
 
 ### Add a Microsoft Entra role as a resource in an access package using Graph
 
-First, call [Create accessPackageResourceRequest](/en-us/graph/api/entitlementmanagement-post-resourcerequests?tabs=http) to add the Microsoft Entra role as a resource to the catalog.
+First, call [Create accessPackageResourceRequest](https://learn.microsoft.com/en-us/graph/api/entitlementmanagement-post-resourcerequests?tabs=http) to add the Microsoft Entra role as a resource to the catalog.
 
-Then, to add that Microsoft Entra role to an access package as a resource role, use the following payload for [Create resourceRoleScope](/en-us/graph/api/accesspackage-post-resourcerolescopes?tabs=http):
+Then, to add that Microsoft Entra role to an access package as a resource role, use the following payload for [Create resourceRoleScope](https://learn.microsoft.com/en-us/graph/api/accesspackage-post-resourcerolescopes?tabs=http):
 
 ```json
 {

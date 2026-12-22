@@ -35,11 +35,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra External ID credential management API reference - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 The Microsoft Entra External ID credential management API lets you add self-service credential management to your customer-facing application by using low-privilege delegated permissions. Through your application, signed-in users can list, register, and delete their passkeys, and update their existing password. Your application owns the client experience and calls the API on the user's behalf.
 
-The credential management API complements Microsoft Entra [native authentication](concept-native-authentication), where your application hosts the sign-in experience instead of delegating it to a browser. Use the credential management API after a user signs in.
+The credential management API complements Microsoft Entra [native authentication](concept-native-authentication.md), where your application hosts the sign-in experience instead of delegating it to a browser. Use the credential management API after a user signs in.
 
 To support credential management in your app, use the [credential management sample app](https://github.com/Azure-Samples/ms-identity-ciam-native-javascript-samples/tree/main/passkey-sample). The sample calls the API by using delegated permissions. Follow the sample's README to configure and run the app.
 
@@ -47,8 +47,8 @@ Successful resource responses use HAL+JSON (`application/hal+json`). Requests wi
 
 ## Prerequisites
 
-- A Microsoft Entra external tenant. If you don't already have one, [create an external tenant](../external-id/customers/how-to-create-external-tenant-portal).
-- An application [registered in the Microsoft Entra admin center](quickstart-register-app). Record the **Application (client) ID** and **Directory (tenant) ID** for later use.
+- A Microsoft Entra external tenant. If you don't already have one, [create an external tenant](../external-id/customers/how-to-create-external-tenant-portal.md).
+- An application [registered in the Microsoft Entra admin center](quickstart-register-app.md). Record the **Application (client) ID** and **Directory (tenant) ID** for later use.
 
 ## Configure credential management API access
 
@@ -90,16 +90,16 @@ Use a delegated access token to call the credential management API on behalf of 
 
 The following diagram shows how a call is authenticated, from signing the user in to calling the API with the resulting token.
 
-[![Sequence diagram that shows your app signing the user in to get an access token for the credential management API, then calling the API with that token while Microsoft Entra External ID validates it.](media/reference-credential-management-api/authentication-authorization-flow.png)](media/reference-credential-management-api/authentication-authorization-flow.png#lightbox)
+[![Sequence diagram that shows your app signing the user in to get an access token for the credential management API, then calling the API with that token while Microsoft Entra External ID validates it.](https://learn.microsoft.com/en-us/entra/identity-platform/media/reference-credential-management-api/authentication-authorization-flow.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/reference-credential-management-api/authentication-authorization-flow.png#lightbox)
 
 Acquire the delegated token through the Microsoft Entra sign-in flow that applies to your application:
 
-- Single-page, mobile, and desktop apps: use the [Microsoft Authentication Library (MSAL)](msal-overview).
-- Server-side web apps: use the [OAuth 2.0 authorization code flow](v2-oauth2-auth-code-flow) with PKCE.
+- Single-page, mobile, and desktop apps: use the [Microsoft Authentication Library (MSAL)](msal-overview.md).
+- Server-side web apps: use the [OAuth 2.0 authorization code flow](v2-oauth2-auth-code-flow.md) with PKCE.
 
 Note
 
-Access tokens acquired through [native authentication](reference-native-authentication-api-v1) are currently supported by this API only for web apps. Mobile apps can use MSAL's browser-based sign-in to acquire tokens to list authentication methods, delete passkeys, and update passwords.
+Access tokens acquired through [native authentication](reference-native-authentication-api-v1.md) are currently supported by this API only for web apps. Mobile apps can use MSAL's browser-based sign-in to acquire tokens to list authentication methods, delete passkeys, and update passwords.
 
 Native passkey registration with Microsoft Entra External ID isn't currently supported on mobile platforms. Use the system browser to register passkeys.
 
@@ -122,7 +122,7 @@ Application-only access (the client credentials flow) isn't supported.
 
 If your external tenant uses a custom URL domain, configure authentication, API requests, and passkey registration to use that domain. The examples below use `login.contoso.com`; replace it with your configured custom URL domain.
 
-Before continuing, complete [Enable custom URL domains for apps in external tenants](../external-id/customers/how-to-custom-url-domain) and verify that customers can sign in through the custom domain.
+Before continuing, complete [Enable custom URL domains for apps in external tenants](../external-id/customers/how-to-custom-url-domain.md) and verify that customers can sign in through the custom domain.
 
 1. **Update your authentication configuration.**
 
@@ -194,7 +194,7 @@ This endpoint returns the signed-in user's credential methods, along with the me
 
 The following sequence diagram shows the list flow.
 
-[![Sequence diagram that shows your app calling the list endpoint with the user's access token and Microsoft Entra External ID returning the registered and available-to-register methods in HAL+JSON.](media/reference-credential-management-api/list-credential-methods.png)](media/reference-credential-management-api/list-credential-methods.png#lightbox)
+[![Sequence diagram that shows your app calling the list endpoint with the user's access token and Microsoft Entra External ID returning the registered and available-to-register methods in HAL+JSON.](https://learn.microsoft.com/en-us/entra/identity-platform/media/reference-credential-management-api/list-credential-methods.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/reference-credential-management-api/list-credential-methods.png#lightbox)
 
 See Authentication and authorization for the access token your application needs to call this endpoint. This endpoint accepts any of the read or write permissions listed in Required permissions.
 
@@ -381,7 +381,7 @@ Provisioning a passkey for the signed-in user takes two HTTP calls. First, your 
 
 The following sequence diagram shows the two-step provisioning flow.
 
-[![Sequence diagram that shows begin registration returning a WebAuthn challenge and continuation token, the authenticator creating the passkey, and the activate call registering the passkey with Microsoft Entra External ID.](media/reference-credential-management-api/provision-passkey.png)](media/reference-credential-management-api/provision-passkey.png#lightbox)
+[![Sequence diagram that shows begin registration returning a WebAuthn challenge and continuation token, the authenticator creating the passkey, and the activate call registering the passkey with Microsoft Entra External ID.](https://learn.microsoft.com/en-us/entra/identity-platform/media/reference-credential-management-api/provision-passkey.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/reference-credential-management-api/provision-passkey.png#lightbox)
 
 See Authentication and authorization for the access token your application needs to call these endpoints. Both calls require a write permission, `Me.UserAuthenticationMethod.Passkey.ReadWrite` or `Me.UserAuthenticationMethod.ReadWrite` (see Required permissions).
 
@@ -504,7 +504,7 @@ The response has the following properties:
 | `continuationToken` | string | Yes | Opaque state that must be returned during activation. |
 | `_links` | object | Yes | `self` and `activate` links for the in-progress registration. |
 
-The `publicKey` object aligns with the common fields in [webauthnPublicKeyCredentialCreationOptions](/en-us/graph/api/resources/webauthnpublickeycredentialcreationoptions). The service can also preserve additional WebAuthn properties for forward compatibility.
+The `publicKey` object aligns with the common fields in [webauthnPublicKeyCredentialCreationOptions](https://learn.microsoft.com/en-us/graph/api/resources/webauthnpublickeycredentialcreationoptions). The service can also preserve additional WebAuthn properties for forward compatibility.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -648,7 +648,7 @@ If the user deletes the passkey they used to sign in to their current session, t
 
 The following sequence diagram shows the delete flow.
 
-[![Sequence diagram that shows your app calling the delete endpoint with the user's access token and Microsoft Entra External ID removing the passkey and returning 204 No Content.](media/reference-credential-management-api/delete-credential-method.png)](media/reference-credential-management-api/delete-credential-method.png#lightbox)
+[![Sequence diagram that shows your app calling the delete endpoint with the user's access token and Microsoft Entra External ID removing the passkey and returning 204 No Content.](https://learn.microsoft.com/en-us/entra/identity-platform/media/reference-credential-management-api/delete-credential-method.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/reference-credential-management-api/delete-credential-method.png#lightbox)
 
 See Authentication and authorization for the access token your application needs to call this endpoint. This endpoint requires a write permission, `Me.UserAuthenticationMethod.Passkey.ReadWrite` or `Me.UserAuthenticationMethod.ReadWrite` (see Required permissions).
 
@@ -700,11 +700,11 @@ This endpoint can return `400`, `401`, or `403`. For the shared envelope and cal
 
 This flow updates the signed-in user's existing password. Use this flow when the user knows their current password and chooses to change it in your application's credential-management experience.
 
-This flow isn't a forgotten-password recovery flow. For password recovery in native authentication, see [Self-service password reset](reference-native-authentication-api-v1#self-service-password-reset-sspr).
+This flow isn't a forgotten-password recovery flow. For password recovery in native authentication, see [Self-service password reset](reference-native-authentication-api-v1.md#self-service-password-reset-sspr).
 
 Password updates require polling to confirm completion. The following flowchart shows the two-step update flow.
 
-[![Flowchart that shows the user entering their current and new passwords, the app submitting the update, waiting for the polling interval, and polling with a continuation token to confirm completion.](media/reference-credential-management-api/update-password.png)](media/reference-credential-management-api/update-password.png#lightbox)
+[![Flowchart that shows the user entering their current and new passwords, the app submitting the update, waiting for the polling interval, and polling with a continuation token to confirm completion.](https://learn.microsoft.com/en-us/entra/identity-platform/media/reference-credential-management-api/update-password.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/reference-credential-management-api/update-password.png#lightbox)
 
 See Authentication and authorization for the access token your application needs. Both the update and polling requests require `Me.UserAuthenticationMethod.Password.ReadWrite` or `Me.UserAuthenticationMethod.ReadWrite` (see Required permissions).
 

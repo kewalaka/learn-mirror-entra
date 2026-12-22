@@ -39,19 +39,19 @@ Learn how to sign in users and access web APIs in mobile applications with our q
 
 ### Quickstart
 
-- [Android](quickstart-mobile-app-android-sign-in)
-- [iOS and macOS](quickstart-mobile-app-ios-sign-in)
+- [Android](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-mobile-app-android-sign-in)
+- [iOS and macOS](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-mobile-app-ios-sign-in)
 
 ## Learn by building
 
 ### Tutorial
 
-- [Android](tutorial-v2-android)
-- [Android - Shared-device mode](tutorial-v2-shared-device-mode)
-- [iOS and macOS](tutorial-v2-ios)
+- [Android](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-v2-android)
+- [Android - Shared-device mode](tutorial-v2-shared-device-mode.md)
+- [iOS and macOS](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-v2-ios)
 
 ## Scenario in depth
 
 ### How-To Guide
 
-- [Mobile application that calls a web API](scenario-mobile-app-configuration)
+- [Mobile application that calls a web API](scenario-mobile-app-configuration.md)

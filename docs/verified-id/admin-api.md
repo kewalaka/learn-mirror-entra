@@ -51,7 +51,7 @@ The API is protected through Microsoft Entra ID and uses OAuth2 bearer tokens. T
 
 ### User bearer tokens
 
-The app registration needs to have the API Permission for `Verifiable Credentials Service Admin` and then when acquiring the access token the app should use scope `6a8b4b39-c021-437c-b060-5a14a3fd65f3/full_access`. The access token must be for a user with the [Authentication Policy Administrator](../identity/role-based-access-control/permissions-reference#authentication-policy-administrator) role. The [Global Administrator](../identity/role-based-access-control/permissions-reference#global-administrator) role also has these permissions but should only be used if no other role combination meets your needs. A user with role [global reader](../identity/role-based-access-control/permissions-reference#global-reader) can perform read-only API calls.
+The app registration needs to have the API Permission for `Verifiable Credentials Service Admin` and then when acquiring the access token the app should use scope `6a8b4b39-c021-437c-b060-5a14a3fd65f3/full_access`. The access token must be for a user with the [Authentication Policy Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-policy-administrator) role. The [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) role also has these permissions but should only be used if no other role combination meets your needs. A user with role [global reader](../identity/role-based-access-control/permissions-reference.md#global-reader) can perform read-only API calls.
 
 ### Application bearer tokens
 
@@ -62,10 +62,10 @@ The `Verifiable Credentials Service Admin` service supports the following applic
 | VerifiableCredential.Authority.ReadWrite | Permission to read/write authority objects |
 | VerifiableCredential.Contract.ReadWrite | Permission to read/write contract objects |
 | VerifiableCredential.Credential.Search | Permission to search for a credential to revoke |
-| VerifiableCredential.Credential.Revoke | Permission to [revoke a previously issued credential](how-to-issuer-revoke) |
-| VerifiableCredential.Network.Read | Permission to read entries from the [Verified ID Network](vc-network-api) |
+| VerifiableCredential.Credential.Revoke | Permission to [revoke a previously issued credential](how-to-issuer-revoke.md) |
+| VerifiableCredential.Network.Read | Permission to read entries from the [Verified ID Network](vc-network-api.md) |
 
-The app registration needs to have the API Permission for `Verifiable Credentials Service Admin` and permissions required from the table. When an app acquires an access token, via the [client credentials flow](../identity-platform/v2-oauth2-client-creds-grant-flow), the app should use scope `6a8b4b39-c021-437c-b060-5a14a3fd65f3/.default`.
+The app registration needs to have the API Permission for `Verifiable Credentials Service Admin` and permissions required from the table. When an app acquires an access token, via the [client credentials flow](../identity-platform/v2-oauth2-client-creds-grant-flow.md), the app should use scope `6a8b4b39-c021-437c-b060-5a14a3fd65f3/.default`.
 
 If the app intends to create a new authority, it needs two things. First, the app registration needs the `VerifiableCredential.Authority.ReadWrite` permission. Second, the app needs to have `Create Key` permission in Key Vaults Access Policies. If the app only read/writes existing authorities, it doesn't need the Key Vault permission.
 
@@ -494,7 +494,7 @@ Content-type: application/json
 
 ### Well-known DID configuration
 
-The `generateWellknownDidConfiguration` method generates the signed `did-configuration.json` file. The file must be uploaded to the `.well-known` folder in the root of the website hosted for the domain in the linked domain of this verifiable credential instance. For instructions, see [Verify domain ownership](how-to-dnsbind#verify-domain-ownership-and-distribute-the-did-configurationjson-file).
+The `generateWellknownDidConfiguration` method generates the signed `did-configuration.json` file. The file must be uploaded to the `.well-known` folder in the root of the website hosted for the domain in the linked domain of this verifiable credential instance. For instructions, see [Verify domain ownership](how-to-dnsbind.md#verify-domain-ownership-and-distribute-the-did-configurationjson-file).
 
 #### HTTP request
 
@@ -765,7 +765,7 @@ Content-type: application/json
 
 ### Synchronize with DID Document
 
-After rotating the signing key, the DID document should be [re-registered](how-to-register-didwebsite#how-do-you-register-your-decentralized-id) to reflect the update. When the process completes, the synchronizeWithDidDocument tells the system to start using the new key for signing.
+After rotating the signing key, the DID document should be [re-registered](how-to-register-didwebsite.md#how-do-you-register-your-decentralized-id) to reflect the update. When the process completes, the synchronizeWithDidDocument tells the system to start using the new key for signing.
 
 #### HTTP request
 
@@ -819,7 +819,7 @@ Content-type: application/json
 
 ## Contracts
 
-This endpoint allows you to create new contracts and update existing contracts. Contracts consist of two parts represented by two JSON definitions. For more information on how to design and create a contract, see [Credential design](credential-design).
+This endpoint allows you to create new contracts and update existing contracts. Contracts consist of two parts represented by two JSON definitions. For more information on how to design and create a contract, see [Credential design](credential-design.md).
 
 - The display definition is used by administrators to control the appearance of a verifiable credential, for example background color, logo and title of the verifiable credential. This file also contains the claims that need to be stored inside the verifiable credential.
 - The rules definition contains the information on how to gather and collect attestations like self-attested claims, another verifiable credential as input or an ID Token received after a user signs in to an OIDC compatible identity provider.
@@ -1276,7 +1276,7 @@ Content-type: application/json
 
 ### Search credentials
 
-[Search](how-to-issuer-revoke) for verifiable credentials with specific index claims. Since only a hash is stored, you need to search for the specific calculated value. The algorithm you need to use is: Base64Encode(SHA256(contractid + claim value)) An example in C# looks like this:
+[Search](how-to-issuer-revoke.md) for verifiable credentials with specific index claims. Since only a hash is stored, you need to search for the specific calculated value. The algorithm you need to use is: Base64Encode(SHA256(contractid + claim value)) An example in C# looks like this:
 
 ```csharp
   string claimvalue = "Bowen";

@@ -44,8 +44,8 @@ A pending renewal doesn't pause expiration. When a relationship expires, Tenant 
 ## Prerequisites
 
 - Have the **Tenant Governance Administrator** role in each tenant where you perform setup or approval.
-- Review the applicable [Tenant Governance licensing requirements](licensing).
-- Create or select a [governance policy template](governance-policy-templates) in the governing tenant.
+- Review the applicable [Tenant Governance licensing requirements](licensing.md).
+- Create or select a [governance policy template](governance-policy-templates.md) in the governing tenant.
 - For delegated administration, have a role-assignable security group in the governing tenant and configure its approved roles in the template. For application access, configure the required multitenant applications in the template.
 
 ## Create a time-bound relationship
@@ -56,7 +56,7 @@ Configure the lifetime before sending the governance request.
 2. Browse to **Tenant governance** &gt; **Templates** and create or select a governance policy template.
 3. Configure the delegated administration roles and multitenant applications that the relationship requires.
 4. Set **Relationship lifetime** to a whole number from **1 to 730 days**, and save the template.
-5. [Send a governance request](how-to-set-up-governance-relationship) using the template. Complete the invitation step first unless the tenant pair qualifies for the two-step handshake.
+5. [Send a governance request](how-to-set-up-governance-relationship.md) using the template. Complete the invitation step first unless the tenant pair qualifies for the two-step handshake.
 6. In the governed tenant, browse to **Tenant governance** &gt; **Governing tenants** &gt; **Received requests**. Open the request and review its permissions and lifetime.
 7. Accept the request to establish the relationship.
 8. Verify that the relationship is **Active** and **Expires on** shows the expected date in both tenants.

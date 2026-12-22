@@ -34,11 +34,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # How Microsoft Entra device registration works - Microsoft Entra ID
 
-Device Registration is a prerequisite to cloud-based authentication. Commonly, devices are Microsoft Entra ID or Microsoft Entra hybrid joined to complete device registration. This article provides details of how Microsoft Entra join and Microsoft Entra hybrid join work in managed and federated environments. For more information about how Microsoft Entra authentication works on these devices, see the article [Primary refresh tokens](concept-primary-refresh-token#detailed-flows).
+Device Registration is a prerequisite to cloud-based authentication. Commonly, devices are Microsoft Entra ID or Microsoft Entra hybrid joined to complete device registration. This article provides details of how Microsoft Entra join and Microsoft Entra hybrid join work in managed and federated environments. For more information about how Microsoft Entra authentication works on these devices, see the article [Primary refresh tokens](concept-primary-refresh-token.md#detailed-flows).
 
 ## Microsoft Entra joined in Managed environments
 
-[![Microsoft Entra joined  device flow in a managed environment](media/device-registration-how-it-works/device-registration-azure-ad-managed.png)](media/device-registration-how-it-works/device-registration-azure-ad-managed.png#lightbox)
+[![Microsoft Entra joined  device flow in a managed environment](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-how-it-works/device-registration-azure-ad-managed.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-how-it-works/device-registration-azure-ad-managed.png#lightbox)
 
 | Phase | Description |
 | --- | --- |
@@ -53,7 +53,7 @@ Device Registration is a prerequisite to cloud-based authentication. Commonly, d
 
 ## Microsoft Entra joined in Federated environments
 
-[![Microsoft Entra joined  device flow in a federated environment](media/device-registration-how-it-works/device-registration-azure-ad-federated.png)](media/device-registration-how-it-works/device-registration-azure-ad-federated.png#lightbox)
+[![Microsoft Entra joined  device flow in a federated environment](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-how-it-works/device-registration-azure-ad-federated.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-how-it-works/device-registration-azure-ad-federated.png#lightbox)
 
 | Phase | Description |
 | --- | --- |
@@ -69,7 +69,7 @@ Device Registration is a prerequisite to cloud-based authentication. Commonly, d
 
 ## Microsoft Entra hybrid joined in Managed environments
 
-[![Screenshot of Microsoft Entra hybrid joined device flow in a managed environment.](media/device-registration-how-it-works/device-registration-hybrid-azure-ad-managed.png)](media/device-registration-how-it-works/device-registration-hybrid-azure-ad-managed.png#lightbox)
+[![Screenshot of Microsoft Entra hybrid joined device flow in a managed environment.](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-how-it-works/device-registration-hybrid-azure-ad-managed.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-how-it-works/device-registration-hybrid-azure-ad-managed.png#lightbox)
 
 | Phase | Description |
 | --- | --- |
@@ -84,7 +84,7 @@ Device Registration is a prerequisite to cloud-based authentication. Commonly, d
 
 ## Microsoft Entra hybrid joined in Federated environments
 
-[![Microsoft Entra hybrid joined device flow in a managed environment](media/device-registration-how-it-works/device-registration-hybrid-azure-ad-federated.png)](media/device-registration-how-it-works/device-registration-hybrid-azure-ad-federated.png#lightbox)
+[![Microsoft Entra hybrid joined device flow in a managed environment](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-how-it-works/device-registration-hybrid-azure-ad-federated.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/device-registration-how-it-works/device-registration-hybrid-azure-ad-federated.png#lightbox)
 
 | Phase | Description |
 | --- | --- |

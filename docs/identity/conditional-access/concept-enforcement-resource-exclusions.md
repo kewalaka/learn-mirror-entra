@@ -41,7 +41,7 @@ Microsoft Entra ID is rolling out an improved enforcement model for Conditional 
 
 Previously, baseline scopes were automatically excluded from policy enforcement when a resource exclusion existed in an **All resources** policy. With this change, those scopes are now evaluated as directory access and are subject to your Conditional Access policies even when the policy has exclusions.
 
-For detailed technical background, see [New Conditional Access behavior when an ALL resources policy has a resource exclusion](concept-conditional-access-cloud-apps#new-conditional-access-behavior-when-an-all-resources-policy-has-a-resource-exclusion).
+For detailed technical background, see [New Conditional Access behavior when an ALL resources policy has a resource exclusion](concept-conditional-access-cloud-apps.md#new-conditional-access-behavior-when-an-all-resources-policy-has-a-resource-exclusion).
 
 Important
 
@@ -100,7 +100,7 @@ Use the following table to determine the required actions for your applications:
 
 Important
 
-For both public and confidential client applications owned by your tenant, ensure the application can handle Conditional Access challenges (for example, MFA or device compliance). If not, application updates might be required. Refer to the [Conditional Access developer guidance](../../identity-platform/v2-conditional-access-dev-guide) on how to update your application appropriately.
+For both public and confidential client applications owned by your tenant, ensure the application can handle Conditional Access challenges (for example, MFA or device compliance). If not, application updates might be required. Refer to the [Conditional Access developer guidance](../../identity-platform/v2-conditional-access-dev-guide.md) on how to update your application appropriately.
 
 ## Choose how baseline scopes are enforced
 
@@ -116,13 +116,13 @@ You can enable the improved enforcement behavior if it isn't already applied in 
 
 You're ready to enable enforcement when you have reviewed the app exclusions in your *All resources* policies and have *not* identified any scenarios similar to those outlined in the Who should use this setting section.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Access the [Baseline scopes settings](https://aka.ms/BaselineScopesSettingsUX) in Conditional Access. This direct link is required to view the settings.
 3. Select **Enable enforcement**.
 4. Select **Save**.
 5. Select **Enable enforcement** again to confirm the change.
 
-[![Screenshot of the baseline scope settings in Conditional Access.](media/concept-enforcement-resource-exclusions/baseline-scope-settings.png)](media/concept-enforcement-resource-exclusions/baseline-scope-settings.png#lightbox)
+[![Screenshot of the baseline scope settings in Conditional Access.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-enforcement-resource-exclusions/baseline-scope-settings.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-enforcement-resource-exclusions/baseline-scope-settings.png#lightbox)
 
 Note
 
@@ -144,7 +144,7 @@ Microsoft recommends aligning with the new enforcement model. Use the **Customiz
 
 To customize the behavior, configure a custom application to target baseline scopes.
 
-1. **Create an application**: [Register a new application](../enterprise-apps/add-application-portal) in Microsoft Entra ID to serve as the custom target resource for baseline scopes. Register the application as a single tenant application. No additional configuration is needed while registering the application.
+1. **Create an application**: [Register a new application](../enterprise-apps/add-application-portal.md) in Microsoft Entra ID to serve as the custom target resource for baseline scopes. Register the application as a single tenant application. No additional configuration is needed while registering the application.
 2. **Exclude the application from the relevant policy**: In the Conditional Access policy where you need to retain legacy behavior, exclude the custom application from the target resources.
 3. **Select the application in the Baseline scopes settings UX**: Go to the [Baseline scopes settings](https://aka.ms/BaselineScopesSettingsUX), select **Customize behavior**, then select **Save** and choose your placeholder application from the list.
 
@@ -165,7 +165,7 @@ Previously in all of these scenarios, if the *All resources* policy had resource
 
 ### Identify affected applications with a custom target resource
 
-You can use baseline scope settings to identify which applications in your tenant are affected by this change. After you configure the **Customize behavior** option, sign-in events where the applications request baseline scopes list the custom placeholder application as a Conditional Access audience in sign-in logs. For more information, see [Troubleshoot sign-in problems with Conditional Access](troubleshoot-conditional-access).
+You can use baseline scope settings to identify which applications in your tenant are affected by this change. After you configure the **Customize behavior** option, sign-in events where the applications request baseline scopes list the custom placeholder application as a Conditional Access audience in sign-in logs. For more information, see [Troubleshoot sign-in problems with Conditional Access](troubleshoot-conditional-access.md).
 
 #### Query for affected applications
 
@@ -218,7 +218,7 @@ There is no change in behavior when a client application requests a scope beyond
 
 Most applications request scopes beyond the previously listed scopes and are already subject to Conditional Access enforcement, unless the application is explicitly excluded from the policy. In such cases, there is no change in behavior.
 
-Custom applications that are intentionally designed to request only the previously listed scopes and are not designed to handle Conditional Access challenges might need to be updated so that they can handle Conditional Access challenges. Refer to the [Microsoft Conditional Access developer guidance](../../identity-platform/v2-conditional-access-dev-guide) for implementation details.
+Custom applications that are intentionally designed to request only the previously listed scopes and are not designed to handle Conditional Access challenges might need to be updated so that they can handle Conditional Access challenges. Refer to the [Microsoft Conditional Access developer guidance](../../identity-platform/v2-conditional-access-dev-guide.md) for implementation details.
 
 ## FAQ
 

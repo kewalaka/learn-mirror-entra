@@ -56,14 +56,14 @@ To configure password-based SSO in your Microsoft Entra tenant, you need:
 
 ## Configure password-based single sign-on
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Enter the name of the existing application in the search box, and then select the application from the search results.
 4. Select **Single sign-on** and then select **Password-based**.
 5. Enter the URL for the sign-in page of the application.
 6. Select **Save**.
 
-Microsoft Entra ID parses the HTML of the sign-in page for username and password input fields. If the attempt succeeds, you're signed in. Your next step is to [Assign users or groups](add-application-portal-assign-users) to the application.
+Microsoft Entra ID parses the HTML of the sign-in page for username and password input fields. If the attempt succeeds, you're signed in. Your next step is to [Assign users or groups](add-application-portal-assign-users.md) to the application.
 
 After assigning users and groups, you can provide credentials to be used for a user when they sign in to the application.
 
@@ -91,4 +91,4 @@ For password-based SSO, the end user’s browsers can be:
 - Microsoft Edge on Windows 10 Anniversary Edition or later
 - Chrome--on Windows 7 or later, and on macOS X or later
 
-Users might only have a maximum of [48 credentials](../users/directory-service-limits-restrictions) configured for applications utilizing password-based single sign-on.
+Users might only have a maximum of [48 credentials](../users/directory-service-limits-restrictions.md) configured for applications utilizing password-based single sign-on.

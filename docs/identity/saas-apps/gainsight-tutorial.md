@@ -48,7 +48,7 @@ You'll configure and test Microsoft Entra single sign-on for Gainsight in a test
 To integrate Microsoft Entra ID with Gainsight, you need:
 
 - A Microsoft Entra user account. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- One of the following roles: [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator), [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator), or [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+- One of the following roles: [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator), [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator), or [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 - A Microsoft Entra subscription. If you don't have a subscription, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - Gainsight single sign-on (SSO) enabled subscription.
 
@@ -58,28 +58,28 @@ Before you begin the process of configuring single sign-on, you need to add the 
 
 ### Add Gainsight SAML from the Microsoft Entra gallery
 
-Add Gainsight SAML from the Microsoft Entra application gallery to configure single sign-on with Gainsight. For more information on how to add application from the gallery, see the [Quickstart: Add application from the gallery](../enterprise-apps/add-application-portal).
+Add Gainsight SAML from the Microsoft Entra application gallery to configure single sign-on with Gainsight. For more information on how to add application from the gallery, see the [Quickstart: Add application from the gallery](../enterprise-apps/add-application-portal.md).
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) article to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) article to create a test user account called B.Simon.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, and assign roles. The wizard also provides a link to the single sign-on configuration pane. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, and assign roles. The wizard also provides a link to the single sign-on configuration pane. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure Microsoft Entra SSO
 
 Complete the following steps to enable Microsoft Entra single sign-on.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Gainsight** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. Provide any dummy url like (`https://gainsight.com`) in the **Identifier (Entity ID)** and **Reply URL (Assertion Consumer Service URL)** in **Basic SAML Configuration**.
 5. On the **Set-up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/certificatebase64.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 6. On the **Set up Gainsight SAML** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Screenshot shows to copy configuration appropriate URL.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration appropriate URL.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 7. Now on the Gainsight Side, Navigate to **User Management** and select **Authentication** tab, create a new **SAML** Authentication.
 
 ## Setup SAML 2.0 Authentication in Gainsight
@@ -93,13 +93,13 @@ SAML 2.0 Authentication allows the users to login to Gainsight via Microsoft Ent
 1. Log in to your **Gainsight** company site as an administrator.
 2. Select **search bar** on the left side menu and select **User Management**.
 
-    ![Screenshot shows the Gainsight Left Nav Search Bar.](media/gainsight-tutorial/search-bar.png)
+    ![Screenshot shows the Gainsight Left Nav Search Bar.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/gainsight-tutorial/search-bar.png)
 3. In the **User Management** page, navigate to **Authentication** tab and select **Add Authentication** &gt; **SAML**.
 
-    ![Screenshot shows the Gainsight User Management Authentication Page.](media/gainsight-tutorial/authentication.png)
+    ![Screenshot shows the Gainsight User Management Authentication Page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/gainsight-tutorial/authentication.png)
 4. In the **SAML Mechanism** page, perform the following steps:
 
-    ![Screenshot shows how to edit SAML configuration in Gainsight.](media/gainsight-tutorial/connection.png)
+    ![Screenshot shows how to edit SAML configuration in Gainsight.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/gainsight-tutorial/connection.png)
 
     1. Enter a unique connection **Name** in the textbox.
     2. Enter a valid **Email Domain** in the textbox.
@@ -114,7 +114,7 @@ SAML 2.0 Authentication allows the users to login to Gainsight via Microsoft Ent
     For more information on SAML creation, please refer [GAINSIGHT SAML](https://support.gainsight.com/Gainsight_NXT/01Onboarding_and_Implementation/Onboarding_for_Gainsight_NXT/Login_and_Permissions/03Gainsight_Authentication).
 5. Now back to Azure portal, On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows how to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows how to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 6. On the **Basic SAML Configuration** section, using the values obtained in the Step 4, perform the following steps:
 
     a. In the **Identifier (Entity ID)** textbox, type a value using one of the following patterns:
@@ -144,7 +144,7 @@ SAML 2.0 Authentication allows the users to login to Gainsight via Microsoft Ent
 1. In a different web browser window, sign in to your Gainsight website as an administrator.
 2. In the **User Management** page, navigate to **Users** &gt; **Add User**.
 
-    ![Screenshot shows how to add users in Gainsight.](media/gainsight-tutorial/user.png)
+    ![Screenshot shows how to add users in Gainsight.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/gainsight-tutorial/user.png)
 3. Fill required fields and select **Save**. Users must be created and activated before you use single sign-on.
 
 ## Test SSO
@@ -160,4 +160,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, and you should be automatically signed in to the Gainsight for which you set up the SSO.
 
-You can also use Microsoft My Apps to test the application in any mode. When you select the Gainsight tile in the My Apps, if configured in SP mode you would be redirected to the application sign-on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Gainsight for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+You can also use Microsoft My Apps to test the application in any mode. When you select the Gainsight tile in the My Apps, if configured in SP mode you would be redirected to the application sign-on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Gainsight for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

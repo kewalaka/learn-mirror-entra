@@ -41,11 +41,11 @@ In this article, you learn how to integrate Akamai with Microsoft Entra ID. When
 - Enable your users to be automatically signed-in to Akamai with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Microsoft Entra ID and Akamai Enterprise Application Access integration allows seamless access to legacy applications hosted in the cloud or on-premises. The integrated solution takes advantages of all the modern capabilities of Microsoft Entra ID like [Microsoft Entra Conditional Access](../conditional-access/overview), [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection), and [Microsoft Entra ID Governance](../../id-governance/identity-governance-overview) for legacy applications access without app modifications or agents installation.
+Microsoft Entra ID and Akamai Enterprise Application Access integration allows seamless access to legacy applications hosted in the cloud or on-premises. The integrated solution takes advantages of all the modern capabilities of Microsoft Entra ID like [Microsoft Entra Conditional Access](../conditional-access/overview.md), [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection.md), and [Microsoft Entra ID Governance](../../id-governance/identity-governance-overview.md) for legacy applications access without app modifications or agents installation.
 
 The following image describes, where Akamai EAA fits into the broader Hybrid Secure Access scenario.
 
-![Akamai EAA fits into the broader Hybrid Secure Access scenario](media/header-akamai-tutorial/introduction-1.png)
+![Akamai EAA fits into the broader Hybrid Secure Access scenario](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/introduction-1.png)
 
 ## Key Authentication Scenarios
 
@@ -77,7 +77,7 @@ Akamai EAA is configured as a single application on the Microsoft Entra ID. Admi
 - Users end up having two applications portals.
 - Single Common Conditional Access policy coverage for all Applications.
 
-![Integration Scenario 1](media/header-akamai-tutorial/scenario-1.png)
+![Integration Scenario 1](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/scenario-1.png)
 
 #### Integration Scenario 2
 
@@ -92,7 +92,7 @@ Akamai EAA Application is set up individually on the Azure portal. Admin can con
 
 - You need to configure multiple IDP.
 
-![Integration Scenario 2](media/header-akamai-tutorial/scenario-2.png)
+![Integration Scenario 2](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/scenario-2.png)
 
 ## Prerequisites
 
@@ -100,9 +100,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Akamai single sign-on (SSO) enabled subscription.
 
@@ -116,18 +116,18 @@ Important
 
 All the setup steps in the following procedure are the same for **Integration Scenario 1** and **Scenario 2**. For the **Integration scenario 2** you have to set up Individual IDP in the Akamai EAA and the Authentication configuration URL property needs to be modified to point to the application URL.
 
-![Screenshot of the General tab for AZURESSO-SP in Akamai Enterprise Application Access. The Authentication configuration URL field is highlighted.](media/header-akamai-tutorial/important.png)
+![Screenshot of the General tab for AZURESSO-SP in Akamai Enterprise Application Access. The Authentication configuration URL field is highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/important.png)
 
 ## Add Akamai from the gallery
 
 To configure the integration of Akamai into Microsoft Entra ID, you need to add Akamai from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Akamai** in the search box.
 4. Select **Akamai** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Akamai
 
@@ -151,12 +151,12 @@ To configure and test Microsoft Entra SSO with Akamai, perform the following ste
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Akamai** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, enter the values for the following fields:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<Yourapp>.login.go.akamai-access.com/saml/sp/response`
@@ -168,14 +168,14 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier and Reply URL. Contact [Akamai Client support team](https://www.akamai.com/us/en/contact-us/) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. On the **Set up Akamai** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Akamai SSO
 
@@ -186,7 +186,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 1. Sign in to **Akamai Enterprise Application Access** console.
 2. On the **Akamai EAA console**, Select **Identity** &gt; **Identity Providers** and select **Add Identity Provider**.
 
-    ![Screenshot of the Akamai EAA console Identity Providers window. Select Identity Providers on the Identity menu and select Add Identity Provider.](media/header-akamai-tutorial/configure-1.png)
+    ![Screenshot of the Akamai EAA console Identity Providers window. Select Identity Providers on the Identity menu and select Add Identity Provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-1.png)
 3. On the **Create New Identity Provider** perform the following steps:
 
     a. Specify the **Unique Name**.
@@ -214,13 +214,13 @@ In the **Authentication Configuration** section, configure the following SAML se
 3. Sign SAML Request: default unchecked.
 4. For the IDP Metadata File, add the Application in the Microsoft Entra ID Console.
 
-    ![Screenshot of the Akamai EAA console Authentication configuration showing settings for URL, Logout URL, Sign SAML Request, and IDP Metadata File.](media/header-akamai-tutorial/configure-4.png)
+    ![Screenshot of the Akamai EAA console Authentication configuration showing settings for URL, Logout URL, Sign SAML Request, and IDP Metadata File.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-4.png)
 
 ### Configure Akamai session settings
 
 Leave the settings as default.
 
-![Screenshot of the Akamai EAA console Session settings dialog.](media/header-akamai-tutorial/session-settings.png)
+![Screenshot of the Akamai EAA console Session settings dialog.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/session-settings.png)
 
 ### Configure directories in Akamai
 
@@ -247,27 +247,27 @@ Akamai Header Based Authentication
 
 1. Choose **Custom HTTP** form the Add Applications Wizard.
 
-    ![Screenshot of the Akamai EAA console Add Applications wizard showing CustomHTTP listed in the Access Apps section.](media/header-akamai-tutorial/configure-5.png)
+    ![Screenshot of the Akamai EAA console Add Applications wizard showing CustomHTTP listed in the Access Apps section.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-5.png)
 2. Enter **Application Name** and **Description**.
 
-    ![Screenshot of a Custom HTTP App dialog showing settings for Application Name and Description.](media/header-akamai-tutorial/configure-6.png)
+    ![Screenshot of a Custom HTTP App dialog showing settings for Application Name and Description.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-6.png)
 
-    ![Screenshot of the Akamai EAA console General tab showing general settings for MYHEADERAPP.](media/header-akamai-tutorial/configure-7.png)
+    ![Screenshot of the Akamai EAA console General tab showing general settings for MYHEADERAPP.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-7.png)
 
-    ![Screenshot of the Akamai EAA console showing settings for Certificate and Location.](media/header-akamai-tutorial/configure-8.png)
+    ![Screenshot of the Akamai EAA console showing settings for Certificate and Location.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-8.png)
 
 #### Authentication
 
 1. Select **Authentication** tab.
 
-    ![Screenshot of the Akamai EAA console with the Authentication tab selected.](media/header-akamai-tutorial/configure-9.png)
+    ![Screenshot of the Akamai EAA console with the Authentication tab selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-9.png)
 2. Select **Assign identity provider**.
 
 #### Services
 
 Select Save and Go to Authentication.
 
-![Screenshot of the Akamai EAA console Services tab for MYHEADERAPP showing the Save and go to AdvancedSettings button in the bottom right corner.](media/header-akamai-tutorial/configure-11.png)
+![Screenshot of the Akamai EAA console Services tab for MYHEADERAPP showing the Save and go to AdvancedSettings button in the bottom right corner.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-11.png)
 
 #### Advanced Settings
 
@@ -275,10 +275,10 @@ In Advanced Settings, configure the custom header mapping and then continue to d
 
 1. Under the **Customer HTTP Headers**, specify the **CustomerHeader** and **SAML Attribute**.
 
-    ![Screenshot of the Akamai EAA console Advanced Settings tab showing the SSO Logged URL field highlighted under Authentication.](media/header-akamai-tutorial/configure-12.png)
+    ![Screenshot of the Akamai EAA console Advanced Settings tab showing the SSO Logged URL field highlighted under Authentication.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-12.png)
 2. Select **Save and go to Deployment** button.
 
-    ![Screenshot of the Akamai EAA console Advanced Settings tab showing the Save and go to Deployment button in the bottom right corner.](media/header-akamai-tutorial/configure-13.png)
+    ![Screenshot of the Akamai EAA console Advanced Settings tab showing the Save and go to Deployment button in the bottom right corner.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-13.png)
 
 #### Deploy the Application
 
@@ -286,20 +286,20 @@ When configuration is complete, deploy the application.
 
 1. Select **Deploy Application** button.
 
-    ![Screenshot of the Akamai EAA console Deployment tab showing the Deploy application button.](media/header-akamai-tutorial/configure-14.png)
+    ![Screenshot of the Akamai EAA console Deployment tab showing the Deploy application button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-14.png)
 2. Verify the Application was deployed successfully.
 
-    ![Screenshot of the Akamai EAA console Deployment tab showing the Application status message: &quot;Application Successfully Deployed&quot;.](media/header-akamai-tutorial/configure-15.png)
+    ![Screenshot of the Akamai EAA console Deployment tab showing the Application status message: &quot;Application Successfully Deployed&quot;.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-15.png)
 3. End-User Experience.
 
-    ![Screenshot of the opening screen for myapps.microsoft.com with a background image and a Sign in dialog.](media/header-akamai-tutorial/end-user-1.png)
+    ![Screenshot of the opening screen for myapps.microsoft.com with a background image and a Sign in dialog.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/end-user-1.png)
 
-    ![Screenshot showing part of an Apps window with icons for Add-in, HRWEB, Akamai - CorpApps, Expense, Groups, and Access reviews.](media/header-akamai-tutorial/end-user-2.png)
+    ![Screenshot showing part of an Apps window with icons for Add-in, HRWEB, Akamai - CorpApps, Expense, Groups, and Access reviews.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/end-user-2.png)
 4. Conditional Access.
 
-    ![Screenshot of the message: Approve sign in request. We've sent a notification to your mobile device. Please respond to continue.](media/header-akamai-tutorial/conditional-access-1.png)
+    ![Screenshot of the message: Approve sign in request. We've sent a notification to your mobile device. Please respond to continue.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/conditional-access-1.png)
 
-    ![Screenshot of an Applications screen showing an icon for the MyHeaderApp.](media/header-akamai-tutorial/conditional-access-2.png)
+    ![Screenshot of an Applications screen showing an icon for the MyHeaderApp.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/conditional-access-2.png)
 
 #### Remote Desktop
 
@@ -307,12 +307,12 @@ To configure a Remote Desktop application in Akamai EAA, perform the following s
 
 1. Choose **RDP** from the ADD Applications Wizard.
 
-    ![Screenshot of the Akamai EAA console Add Applications wizard showing RDP listed among the apps in the Access Apps section.](media/header-akamai-tutorial/configure-16.png)
+    ![Screenshot of the Akamai EAA console Add Applications wizard showing RDP listed among the apps in the Access Apps section.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-16.png)
 2. Enter **Application Name**, such as *SecretRDPApp*.
 3. Select a **Description**, such as *Protect RDP Session using Microsoft Entra Conditional Access*.
 4. Specify the Connector that's servicing this.
 
-    ![Screenshot of the Akamai EAA console showing settings for Certificate and Location. Associated connectors is set to USWST-CON1.](media/header-akamai-tutorial/configure-19.png)
+    ![Screenshot of the Akamai EAA console showing settings for Certificate and Location. Associated connectors is set to USWST-CON1.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-19.png)
 
 #### Authentication
 
@@ -322,29 +322,29 @@ In the **Authentication** tab, select **Save and go to Services**.
 
 Select **Save and go to Advanced Settings**.
 
-![Screenshot of the Akamai EAA console Services tab for SECRETRDPAPP showing the Save and go to AdvancedSettings button in the bottom right corner.](media/header-akamai-tutorial/configure-21.png)
+![Screenshot of the Akamai EAA console Services tab for SECRETRDPAPP showing the Save and go to AdvancedSettings button in the bottom right corner.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-21.png)
 
 #### Advanced Settings
 
 1. Select **Save and go to Deployment**.
 
-    ![Screenshot of the Akamai EAA console Advanced Settings tab for SECRETRDPAPP showing the settings for Remote desktop configuration.](media/header-akamai-tutorial/configure-22.png)
+    ![Screenshot of the Akamai EAA console Advanced Settings tab for SECRETRDPAPP showing the settings for Remote desktop configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-22.png)
 
-    ![Screenshot of the Akamai EAA console Advanced Settings tab for SECRETRDPAPP showing the settings for Authentication and Health check configuration.](media/header-akamai-tutorial/configure-23.png)
+    ![Screenshot of the Akamai EAA console Advanced Settings tab for SECRETRDPAPP showing the settings for Authentication and Health check configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-23.png)
 
-    ![Screenshot of the Akamai EAA console Custom HTTP headers settings for SECRETRDPAPP with the Save and go to Deployment button in the bottom right corner.](media/header-akamai-tutorial/configure-24.png)
+    ![Screenshot of the Akamai EAA console Custom HTTP headers settings for SECRETRDPAPP with the Save and go to Deployment button in the bottom right corner.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-24.png)
 2. End-User Experience
 
-    ![Screenshot of a myapps.microsoft.com window with a background image and a Sign in dialog.](media/header-akamai-tutorial/end-user-3.png)
+    ![Screenshot of a myapps.microsoft.com window with a background image and a Sign in dialog.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/end-user-3.png)
 
-    ![Screenshot of the myapps.microsoft.com Apps window with icons for Add-in, HRWEB, Akamai - CorpApps, Expense, Groups, and Access reviews.](media/header-akamai-tutorial/end-user-2.png)
+    ![Screenshot of the myapps.microsoft.com Apps window with icons for Add-in, HRWEB, Akamai - CorpApps, Expense, Groups, and Access reviews.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/end-user-2.png)
 3. Conditional Access
 
-    ![Screenshot of the Conditional Access message: Approve sign in request. We've sent a notification to your mobile device. Please respond to continue.](media/header-akamai-tutorial/conditional-access-4.png)
+    ![Screenshot of the Conditional Access message: Approve sign in request. We've sent a notification to your mobile device. Please respond to continue.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/conditional-access-4.png)
 
-    ![Screenshot of an Applications screen showing icons for the MyHeaderApp and SecretRDPApp.](media/header-akamai-tutorial/conditional-access-5.png)
+    ![Screenshot of an Applications screen showing icons for the MyHeaderApp and SecretRDPApp.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/conditional-access-5.png)
 
-    ![Screenshot of  Windows Server 2012 RS screen showing generic user icons. The icons for administrator, user0, and user1 show that they are Signed in.](media/header-akamai-tutorial/conditional-access-6.png)
+    ![Screenshot of  Windows Server 2012 RS screen showing generic user icons. The icons for administrator, user0, and user1 show that they are Signed in.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/conditional-access-6.png)
 4. Alternatively, you can also directly Type the RDP Application URL.
 
 #### SSH
@@ -353,7 +353,7 @@ To configure SSH access through Akamai EAA, complete the following steps:
 
 1. Go to Add Applications, Choose **SSH**.
 
-    ![Screenshot of the Akamai EAA console Add Applications wizard showing SSH listed among the apps in the Access Apps section.](media/header-akamai-tutorial/configure-25.png)
+    ![Screenshot of the Akamai EAA console Add Applications wizard showing SSH listed among the apps in the Access Apps section.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-25.png)
 2. Enter **Application Name** and **Description**, such as *Microsoft Entra modern authentication to SSH*.
 3. Configure Application Identity.
 
@@ -375,15 +375,15 @@ In the **Authentication** tab, select **Save and go to Services**.
 
 Select **Save and go to Advanced Settings**.
 
-![Screenshot of the Akamai EAA console Services tab for SSH-SECURE showing the Save and go to AdvancedSettings button in the bottom right corner.](media/header-akamai-tutorial/configure-29.png)
+![Screenshot of the Akamai EAA console Services tab for SSH-SECURE showing the Save and go to AdvancedSettings button in the bottom right corner.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-29.png)
 
 #### Advanced Settings
 
 Select Save and to go Deployment.
 
-![Screenshot of the Akamai EAA console Advanced Settings tab for SSH-SECURE showing the settings for Authentication and Health check configuration.](media/header-akamai-tutorial/configure-30.png)
+![Screenshot of the Akamai EAA console Advanced Settings tab for SSH-SECURE showing the settings for Authentication and Health check configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-30.png)
 
-![Screenshot of the Akamai EAA console Custom HTTP headers settings for SSH-SECURE with the Save and go to Deployment button in the bottom right corner.](media/header-akamai-tutorial/configure-31.png)
+![Screenshot of the Akamai EAA console Custom HTTP headers settings for SSH-SECURE with the Save and go to Deployment button in the bottom right corner.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-31.png)
 
 #### Deployment
 
@@ -391,21 +391,21 @@ After you finish configuring the SSH application, deploy it.
 
 1. Select **Deploy application**.
 
-    ![Screenshot of the Akamai EAA console Deployment tab for SSH-SECURE showing the Deploy application button.](media/header-akamai-tutorial/configure-32.png)
+    ![Screenshot of the Akamai EAA console Deployment tab for SSH-SECURE showing the Deploy application button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-32.png)
 2. End-User Experience
 
-    ![Screenshot of a myapps.microsoft.com window Sign in dialog.](media/header-akamai-tutorial/end-user-3.png)
+    ![Screenshot of a myapps.microsoft.com window Sign in dialog.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/end-user-3.png)
 
-    ![Screenshot of the Apps window for myapps.microsoft.com showing icons for Add-in, HRWEB, Akamai - CorpApps, Expense, Groups, and Access reviews.](media/header-akamai-tutorial/end-user-4.png)
+    ![Screenshot of the Apps window for myapps.microsoft.com showing icons for Add-in, HRWEB, Akamai - CorpApps, Expense, Groups, and Access reviews.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/end-user-4.png)
 3. Conditional Access
 
-    ![Screenshot showing the message: Approve sign in request. We've sent a notification to your mobile device. Please respond to continue.](media/header-akamai-tutorial/conditional-access-4.png)
+    ![Screenshot showing the message: Approve sign in request. We've sent a notification to your mobile device. Please respond to continue.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/conditional-access-4.png)
 
-    ![Screenshot of an Applications screen showing icons for MyHeaderApp, SSH Secure, and SecretRDPApp.](media/header-akamai-tutorial/conditional-access-7.png)
+    ![Screenshot of an Applications screen showing icons for MyHeaderApp, SSH Secure, and SecretRDPApp.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/conditional-access-7.png)
 
-    ![Screenshot of a command window for ssh-secure-go.akamai-access.com showing a Password prompt.](media/header-akamai-tutorial/conditional-access-8.png)
+    ![Screenshot of a command window for ssh-secure-go.akamai-access.com showing a Password prompt.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/conditional-access-8.png)
 
-    ![Screenshot of a command window for ssh-secure-go.akamai-access.com showing information about the application and displaying a prompt for commands.](media/header-akamai-tutorial/conditional-access-9.png)
+    ![Screenshot of a command window for ssh-secure-go.akamai-access.com showing information about the application and displaying a prompt for commands.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/conditional-access-9.png)
 
 ### Kerberos Authentication
 
@@ -415,7 +415,7 @@ In the following example we publish an internal web server at `http://frp-app1.s
 
 The following screenshot shows the General tab settings for the Kerberos application.
 
-![Screenshot of the Akamai EAA console General tab for MYKERBOROSAPP.](media/header-akamai-tutorial/general-tab.png)
+![Screenshot of the Akamai EAA console General tab for MYKERBOROSAPP.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/general-tab.png)
 
 #### Authentication Tab
 
@@ -425,13 +425,13 @@ In the **Authentication** tab, assign the Identity Provider.
 
 The following screenshot shows the Services tab configuration for the Kerberos application.
 
-![Screenshot of the Akamai EAA console Services tab for MYKERBOROSAPP.](media/header-akamai-tutorial/services-tab.png)
+![Screenshot of the Akamai EAA console Services tab for MYKERBOROSAPP.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/services-tab.png)
 
 #### Advanced Settings
 
 Review the Advanced Settings values shown in the following example.
 
-![Screenshot of the Akamai EAA console Advanced Settings tab for MYKERBOROSAPP showing settings for Related Applications and Authentication.](media/header-akamai-tutorial/advance-settings-2.png)
+![Screenshot of the Akamai EAA console Advanced Settings tab for MYKERBOROSAPP showing settings for Related Applications and Authentication.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/advance-settings-2.png)
 
 Note
 
@@ -441,7 +441,7 @@ The Service Principal Name (SPN) for the Web Server has been set in SPN@Domain f
 
 The following screenshot shows the Deployment tab for the Kerberos application.
 
-![Screenshot of the Akamai EAA console Deployment tab for MYKERBOROSAPP showing the Deploy application button.](media/header-akamai-tutorial/deployment-tab.png)
+![Screenshot of the Akamai EAA console Deployment tab for MYKERBOROSAPP showing the Deploy application button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/deployment-tab.png)
 
 #### Adding Directory
 
@@ -449,19 +449,19 @@ To add an Active Directory source, complete the following steps:
 
 1. Select **AD** from the dropdown.
 
-    ![Screenshot of the Akamai EAA console Directories window showing a Create New Directory dialog with AD selected in the drop down for Directory Type.](media/header-akamai-tutorial/configure-33.png)
+    ![Screenshot of the Akamai EAA console Directories window showing a Create New Directory dialog with AD selected in the drop down for Directory Type.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-33.png)
 2. Provide the necessary data.
 
-    ![Screenshot of the Akamai EAA console SUPERDEMOLIVE window with settings for DirectoryName, Directory Service, Connector, and Attribute mapping.](media/header-akamai-tutorial/configure-34.png)
+    ![Screenshot of the Akamai EAA console SUPERDEMOLIVE window with settings for DirectoryName, Directory Service, Connector, and Attribute mapping.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/configure-34.png)
 3. Verify the Directory Creation.
 
-    ![Screenshot of the Akamai EAA console Directories window showing that the directory superdemo.live has been added.](media/header-akamai-tutorial/directory-domain.png)
+    ![Screenshot of the Akamai EAA console Directories window showing that the directory superdemo.live has been added.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/directory-domain.png)
 4. Add the Groups/OUs who would require access.
 
-    ![Screenshot of the settings for the directory superdemo.live. The icon that you select for adding Groups or OUs is highlighted.](media/header-akamai-tutorial/add-group.png)
+    ![Screenshot of the settings for the directory superdemo.live. The icon that you select for adding Groups or OUs is highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/add-group.png)
 5. In this example, the group is called EAAGroup and has one member.
 
-    ![Screenshot of the Akamai EAA console GROUPS ON SUPERDEMOLIVE DIRECTORY window. The EAAGroup with 1 User is listed under Groups.](media/header-akamai-tutorial/eaagroup.png)
+    ![Screenshot of the Akamai EAA console GROUPS ON SUPERDEMOLIVE DIRECTORY window. The EAAGroup with 1 User is listed under Groups.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/eaagroup.png)
 6. Add the Directory to your Identity Provider by selecting **Identity** &gt; **Identity Providers** and select the **Directories** Tab and Select **Assign directory**.
 
 ### Configure KCD Delegation for EAA Walkthrough
@@ -477,7 +477,7 @@ Create the delegation account in Active Directory as follows:
     The user name has to be in a specific format based on the **Identity Intercept Name**. In this example, the Identity Intercept Name is **corpapps.login.go.akamai-access.com**
 2. User logon Name is:`HTTP/corpapps.login.go.akamai-access.com`
 
-    ![Screenshot showing EAADelegation Properties with First name set to &quot;EAADelegation&quot; and User logon name set to HTTP/corpapps.login.go.akamai-access.com.](media/header-akamai-tutorial/eaadelegation.png)
+    ![Screenshot showing EAADelegation Properties with First name set to &quot;EAADelegation&quot; and User logon name set to HTTP/corpapps.login.go.akamai-access.com.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/eaadelegation.png)
 
 #### Step 2: Configure the Service Principal Name (SPN) for this account
 
@@ -486,7 +486,7 @@ Use the following command to register the SPN for the delegation account:
 1. Based on this sample the SPN is as below.
 2. setspn -s **Http/corpapps.login.go.akamai-access.com eaadelegation**
 
-    ![Screenshot of an Administrator Command Prompt showing the results of the command setspn -s Http/corpapps.login.go.akamai-access.com eaadelegation.](media/header-akamai-tutorial/spn.png)
+    ![Screenshot of an Administrator Command Prompt showing the results of the command setspn -s Http/corpapps.login.go.akamai-access.com eaadelegation.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/spn.png)
 
 #### Step 3: Configure Delegation
 
@@ -494,7 +494,7 @@ Next, configure delegation settings for the EAADelegation account.
 
 1. For the EAADelegation account select the Delegation tab.
 
-    ![Screenshot of an Administrator Command Prompt showing the command for configuring the SPN.](media/header-akamai-tutorial/delegation.png)
+    ![Screenshot of an Administrator Command Prompt showing the command for configuring the SPN.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/delegation.png)
 
     - Specify use any authentication Protocol.
     - Select Add and Add the App Pool Account for the Kerberos Website. It should automatically resolve to correct SPN if configured correctly.
@@ -517,7 +517,7 @@ Use the ktpass command to create a keytab file for Akamai EAA.
     |  |  |
 4. Ktpass /out EAADemo.keytab /princ HTTP/corpapps.login.go.akamai-access.com@superdemo.live /mapuser eaadelegation@superdemo.live /pass RANDOMPASS /crypto All ptype KRB5\_NT\_PRINCIPAL
 
-    ![Screenshot of an Administrator Command Prompt showing the results of the command for creating a Keytab File for AKAMAI EAA.](media/header-akamai-tutorial/administrator.png)
+    ![Screenshot of an Administrator Command Prompt showing the results of the command for creating a Keytab File for AKAMAI EAA.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/administrator.png)
 
 #### Step 5: Import Keytab in the AKAMAI EAA Console
 
@@ -525,25 +525,25 @@ After you create the keytab file, import it into the Akamai EAA console.
 
 1. Select **System** &gt; **Keytabs**.
 
-    ![Screenshot of the Akamai EAA console showing Keytabs being selected from the System menu.](media/header-akamai-tutorial/keytabs.png)
+    ![Screenshot of the Akamai EAA console showing Keytabs being selected from the System menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/keytabs.png)
 2. In the Keytab Type choose **Kerberos Delegation**.
 
-    ![Screenshot of the Akamai EAA console EAAKEYTAB screen showing the Keytab settings. The Keytab Type is set to Kerberos Delegation.](media/header-akamai-tutorial/keytab-delegation.png)
+    ![Screenshot of the Akamai EAA console EAAKEYTAB screen showing the Keytab settings. The Keytab Type is set to Kerberos Delegation.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/keytab-delegation.png)
 3. Ensure the Keytab shows up as Deployed and Verified.
 
-    ![Screenshot of the Akamai EAA console KEYTABS screen listing the EAA Keytab as &quot;Keytab deployed and verified&quot;.](media/header-akamai-tutorial/keytabs-2.png)
+    ![Screenshot of the Akamai EAA console KEYTABS screen listing the EAA Keytab as &quot;Keytab deployed and verified&quot;.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/keytabs-2.png)
 4. User Experience
 
-    ![Screenshot of the Sign in dialog at myapps.microsoft.com.](media/header-akamai-tutorial/end-user-3.png)
+    ![Screenshot of the Sign in dialog at myapps.microsoft.com.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/end-user-3.png)
 
-    ![Screenshot of the Apps window for myapps.microsoft.com showing App icons.](media/header-akamai-tutorial/end-user-4.png)
+    ![Screenshot of the Apps window for myapps.microsoft.com showing App icons.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/end-user-4.png)
 5. Conditional Access
 
-    ![Screenshot showing an Approve sign in request message. the message.](media/header-akamai-tutorial/conditional-access-4.png)
+    ![Screenshot showing an Approve sign in request message. the message.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/conditional-access-4.png)
 
-    ![Screenshot of an Applications screen showing icons for MyHeaderApp, SSH Secure, SecretRDPApp, and myKerberosApp.](media/header-akamai-tutorial/conditional-access-10.png)
+    ![Screenshot of an Applications screen showing icons for MyHeaderApp, SSH Secure, SecretRDPApp, and myKerberosApp.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/conditional-access-10.png)
 
-    ![Screenshot of the splash screen for the myKerberosApp. The message &quot;Welcome superdemo\user1&quot; is displayed over a background image.](media/header-akamai-tutorial/conditional-access-11.png)
+    ![Screenshot of the splash screen for the myKerberosApp. The message &quot;Welcome superdemo\user1&quot; is displayed over a background image.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/header-akamai-tutorial/conditional-access-11.png)
 
 ### Create Akamai test user
 

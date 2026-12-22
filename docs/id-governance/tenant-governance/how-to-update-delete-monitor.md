@@ -39,8 +39,8 @@ These actions apply to monitors targeting the home tenant or other tenants conne
 
 ## Prerequisites
 
-- Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference#global-administrator).
-- The tenant has licenses for **Tenant Governance Basic** or **Tenant Governance Premium**. Basic includes monitors targeting the home tenant and governed tenants. See [Microsoft Entra Tenant Governance licensing](licensing).
+- Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../../identity/role-based-access-control/permissions-reference.md#global-administrator).
+- The tenant has licenses for **Tenant Governance Basic** or **Tenant Governance Premium**. Basic includes monitors targeting the home tenant and governed tenants. See [Microsoft Entra Tenant Governance licensing](licensing.md).
 - At least one configuration monitor must exist in your tenant.
 - For a monitor targeting another tenant, verify the governance relationship and required delegated permissions. Workload permissions must remain valid for subsequent runs.
 
@@ -52,7 +52,7 @@ To update an existing configuration monitor:
 2. Open the monitor and confirm the target tenant.
 3. Use **Settings** to update its name or description, or **Baseline** to update its configuration.
 
-Review the monitor settings, target tenant, baseline, and permission readiness in the update wizard. You can update the baseline by using JSON, a snapshot, or a configuration baseline template, as available in the wizard. For details about baseline selection and tenant scope, see [Create a configuration monitor](how-to-create-monitor).
+Review the monitor settings, target tenant, baseline, and permission readiness in the update wizard. You can update the baseline by using JSON, a snapshot, or a configuration baseline template, as available in the wizard. For details about baseline selection and tenant scope, see [Create a configuration monitor](how-to-create-monitor.md).
 
 Changing the tenant filter in the monitor list doesn't retarget an existing monitor. The governed tenant is read-only when you edit a monitor. Create a new monitor to target a different tenant.
 
@@ -78,7 +78,7 @@ To delete a configuration monitor:
 4. Select the checkbox next to the monitor's name, then select **Delete** in the command bar. Alternatively, hover over the monitor name and select the delete icon that appears.
 5. In the confirmation dialog, select **Delete**.
 
-[![Screenshot of a selected monitor with the Delete command enabled in the command bar.](../media/tenant-governance-configuration-management/selected-monitor.png)](../media/tenant-governance-configuration-management/selected-monitor.png#lightbox)
+[![Screenshot of a selected monitor with the Delete command enabled in the command bar.](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/selected-monitor.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tenant-governance-configuration-management/selected-monitor.png#lightbox)
 
 Deleting an other-tenant monitor removes the selected monitor from its target tenant. It doesn't delete resources in the governed tenant, revert previously applied configuration, or terminate the governance relationship. Other monitors aren't affected.
 

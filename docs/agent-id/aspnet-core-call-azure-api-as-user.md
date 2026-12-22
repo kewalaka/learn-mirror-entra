@@ -41,9 +41,9 @@ The agent API validates the access token from the upstream client. Microsoft.Ide
 
 ## Prerequisites
 
-- Complete [Authenticate users to an ASP.NET Core agent API](aspnet-core-authenticate-users).
-- A credential on the agent identity blueprint. For local testing, use the [registered certificate and local credential configuration](call-api-custom#configure-a-local-development-credential). Use a managed identity federated credential in production.
-- [User or administrator consent](grant-agent-access-microsoft-365) for the agent identity to use the Azure service's delegated scope.
+- Complete [Authenticate users to an ASP.NET Core agent API](aspnet-core-authenticate-users.md).
+- A credential on the agent identity blueprint. For local testing, use the [registered certificate and local credential configuration](call-api-custom.md#configure-a-local-development-credential). Use a managed identity federated credential in production.
+- [User or administrator consent](grant-agent-access-microsoft-365.md) for the agent identity to use the Azure service's delegated scope.
 - An Azure RBAC role assigned to the signed-in user at the required scope.
 
 ## Install the packages
@@ -76,7 +76,7 @@ The managed identity example requires an Azure host with that identity assigned 
 
 Warning
 
-Client secrets shouldn't be used as client credentials in production environments for agent identity blueprints due to security risks. Instead, use more secure authentication methods such as [federated identity credentials (FIC) with managed identities](/en-us/entra/workload-id/workload-identity-federation-config-app-trust-managed-identity) or client certificates. These methods provide enhanced security by eliminating the need to store sensitive secrets directly within your application configuration.
+Client secrets shouldn't be used as client credentials in production environments for agent identity blueprints due to security risks. Instead, use more secure authentication methods such as [federated identity credentials (FIC) with managed identities](../workload-id/workload-identity-federation-config-app-trust-managed-identity.md) or client certificates. These methods provide enhanced security by eliminating the need to store sensitive secrets directly within your application configuration.
 
 ## Configure token validation and OBO
 
@@ -147,10 +147,10 @@ For another Azure service, use the delegated scope, endpoint, and Azure RBAC rol
 ## Verify the Azure call
 
 1. Start the agent API with `dotnet run --urls https://localhost:5001` in the environment where its configured credential is available.
-2. In the [local test client](aspnet-core-authenticate-users#run-the-test-client), change the request URL to `https://localhost:5001/azure-subscriptions`. Keep the requested scope as `api://<agent-client-id>/access_agent`, not the Azure Resource Manager scope.
+2. In the [local test client](aspnet-core-authenticate-users.md#run-the-test-client), change the request URL to `https://localhost:5001/azure-subscriptions`. Keep the requested scope as `api://<agent-client-id>/access_agent`, not the Azure Resource Manager scope.
 3. Run the client and sign in as the user covered by both consent grants. Expect `HTTP 200` and a JSON subscription list. An empty list can be valid when the user has no visible subscriptions; compare it with the user's expected Azure access.
 4. Call the agent endpoint without a token and confirm `401 Unauthorized`.
 
 If token acquisition reports missing consent, check the agent identity's delegated Azure permission. If the Azure call is denied or expected subscriptions are absent, check the signed-in user's Azure RBAC assignments separately. The sample's `EnsureSuccessStatusCode` throws for a downstream failure; it doesn't forward that status to the client. Record correlation IDs and request times, not tokens.
 
-Stop the API and test client when you're done. Follow the steps to [clean up the local agent authentication test](aspnet-core-authenticate-users#clean-up-the-local-test), and remove only test-specific grants or Azure role assignments you created.
+Stop the API and test client when you're done. Follow the steps to [clean up the local agent authentication test](aspnet-core-authenticate-users.md#clean-up-the-local-test), and remove only test-specific grants or Azure role assignments you created.

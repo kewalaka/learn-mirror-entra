@@ -36,21 +36,21 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial to configure Secure Hybrid Access with Microsoft Entra ID and Datawiza - Microsoft Entra ID
 
-In this tutorial, learn how to integrate Microsoft Entra ID with [Datawiza](https://www.datawiza.com/) for [hybrid access](../devices/concept-hybrid-join). [Datawiza Access Proxy (DAP)](https://www.datawiza.com) extends Microsoft Entra ID to enable single sign-on (SSO) and provide access controls to protect on-premises and cloud-hosted applications, such as Oracle E-Business Suite, Microsoft IIS, and SAP. With this solution, enterprises can transition from legacy web access managers (WAMs), such as Symantec SiteMinder, NetIQ, Oracle, and IBM, to Microsoft Entra ID without rewriting applications. Enterprises can use Datawiza as a no-code, or low-code, solution to integrate new applications to Microsoft Entra ID. This approach enables enterprises to implement their Zero Trust strategy while saving engineering time and reducing costs.
+In this tutorial, learn how to integrate Microsoft Entra ID with [Datawiza](https://www.datawiza.com/) for [hybrid access](../devices/concept-hybrid-join.md). [Datawiza Access Proxy (DAP)](https://www.datawiza.com) extends Microsoft Entra ID to enable single sign-on (SSO) and provide access controls to protect on-premises and cloud-hosted applications, such as Oracle E-Business Suite, Microsoft IIS, and SAP. With this solution, enterprises can transition from legacy web access managers (WAMs), such as Symantec SiteMinder, NetIQ, Oracle, and IBM, to Microsoft Entra ID without rewriting applications. Enterprises can use Datawiza as a no-code, or low-code, solution to integrate new applications to Microsoft Entra ID. This approach enables enterprises to implement their Zero Trust strategy while saving engineering time and reducing costs.
 
-Learn more: [Zero Trust security](/en-us/azure/security/fundamentals/zero-trust)
+Learn more: [Zero Trust security](https://learn.microsoft.com/en-us/azure/security/fundamentals/zero-trust)
 
 ## Datawiza with Microsoft Entra authentication Architecture
 
 Datawiza integration includes the following components:
 
-- **[Microsoft Entra ID](../../fundamentals/what-is-entra)** - Identity and access management service that helps users sign in and access external and internal resources
+- **[Microsoft Entra ID](../../fundamentals/what-is-entra.md)** - Identity and access management service that helps users sign in and access external and internal resources
 - **Datawiza Access Proxy (DAP)** - This service transparently passes identity information to applications through HTTP headers
 - **Datawiza Cloud Management Console (DCMC)** - UI and RESTful APIs for administrators to manage the DAP configuration and access control policies
 
 The following diagram illustrates the authentication architecture with Datawiza in a hybrid environment.
 
-![Architecture diagram of the authentication process for user access to an on-premises application.](media/datawiza-configure-sha/datawiza-architecture-diagram.png)
+![Architecture diagram of the authentication process for user access to an on-premises application.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-configure-sha/datawiza-architecture-diagram.png)
 
 1. The user requests access to the on-premises or cloud-hosted application. DAP proxies the request to the application.
 2. DAP checks user authentication state. If there's no session token, or the session token is invalid, DAP sends the user request to Microsoft Entra ID for authentication.
@@ -64,7 +64,7 @@ To get started, you need:
 
 - An Azure subscription
     - If you don't have one, you can get an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)
-- A [Microsoft Entra tenant](../../fundamentals/create-new-tenant) linked to the Azure subscription
+- A [Microsoft Entra tenant](../../fundamentals/create-new-tenant.md) linked to the Azure subscription
 - [Docker](https://docs.docker.com/get-docker/) and [docker-compose](https://docs.docker.com/compose/install/)are required to run DAP
     - Your applications can run on platforms, such as a virtual machine (VM) or bare metal
 - An on-premises or cloud-hosted application to transition from a legacy identity system to Microsoft Entra ID
@@ -79,12 +79,12 @@ To get started, you need:
 3. To create the app and generate the key pair, follow the instructions in [Datawiza Cloud Management Console](https://docs.datawiza.com/step-by-step/step2.html).
 4. Register your application in Microsoft Entra ID with [One Click Integration With Microsoft Entra ID](https://docs.datawiza.com/tutorial/web-app-azure-one-click.html).
 
-    ![Screenshot of the Automatic Generator feature on the Configure IdP dialog.](media/datawiza-configure-sha/configure-idp.png)
+    ![Screenshot of the Automatic Generator feature on the Configure IdP dialog.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-configure-sha/configure-idp.png)
 5. To use a web application, manually populate form fields: **Tenant ID**, **Client ID**, and **Client Secret**.
 
     Learn more: To create a web application and obtain values, go to docs.datawiza.com for [Microsoft Entra ID](https://docs.datawiza.com/idp/azure.html) documentation.
 
-    ![Screenshot of the Configure IdP dialog with the Automatic Generator turned off.](media/datawiza-configure-sha/use-form.png)
+    ![Screenshot of the Configure IdP dialog with the Automatic Generator turned off.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-configure-sha/use-form.png)
 6. Run DAP using either Docker or Kubernetes. The docker image is needed to create a sample header-based application.
 
 - For Kubernetes, see [Deploy Datawiza Access Proxy with a Web App using Kubernetes](https://docs.datawiza.com/tutorial/web-app-AKS.html)
@@ -120,7 +120,7 @@ ports:
 8. To pass user attributes such as email address, first name, and last name to the header-based application, see [Pass User Attributes](https://docs.datawiza.com/step-by-step/step4.html).
 9. To confirm configured user attributes, observe a green check mark next to each attribute.
 
-![Screenshot of the home page with host, email, firstname, and lastname attributes.](media/datawiza-configure-sha/datawiza-application-home-page.png)
+![Screenshot of the home page with host, email, firstname, and lastname attributes.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-configure-sha/datawiza-application-home-page.png)
 
 ## Test the flow
 

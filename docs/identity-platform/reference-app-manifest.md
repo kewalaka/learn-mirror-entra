@@ -32,9 +32,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Understanding the app manifest (Azure AD Graph format) - Microsoft identity platform
 
-The application manifest contains a definition of all the attributes of an application object in the Microsoft identity platform. It also serves as a mechanism for updating the application object. For more info on the Application entity and its schema, see the [Graph API Application entity documentation](/en-us/graph/api/resources/application).
+The application manifest contains a definition of all the attributes of an application object in the Microsoft identity platform. It also serves as a mechanism for updating the application object. For more info on the Application entity and its schema, see the [Graph API Application entity documentation](https://learn.microsoft.com/en-us/graph/api/resources/application).
 
-You can configure an app's attributes through the Microsoft Entra admin center or programmatically using [Microsoft Graph API](/en-us/graph/api/resources/application) or [Microsoft Graph PowerShell SDK](/en-us/powershell/module/microsoft.graph.applications/?view=graph-powershell-1.0&amp;preserve-view=true). However, there are some scenarios where you need to edit the app manifest to configure an app's attribute. These scenarios include:
+You can configure an app's attributes through the Microsoft Entra admin center or programmatically using [Microsoft Graph API](https://learn.microsoft.com/en-us/graph/api/resources/application) or [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/?view=graph-powershell-1.0&preserve-view=true). However, there are some scenarios where you need to edit the app manifest to configure an app's attribute. These scenarios include:
 
 - If you registered the app as Microsoft Entra multitenant and personal Microsoft accounts, you can't change the supported Microsoft accounts in the UI. Instead, you must use the application manifest editor to change the supported account type.
 - To define permissions and roles that your app supports, you must modify the application manifest.
@@ -43,7 +43,7 @@ You can configure an app's attributes through the Microsoft Entra admin center o
 
 To configure the application manifest:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](../identity/role-based-access-control/permissions-reference#application-developer).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](../identity/role-based-access-control/permissions-reference.md#application-developer).
 2. Browse to **Entra ID** &gt; **App registrations**.
 3. Select the app you want to configure.
 4. From the app's **Manage** section, select **Manifest**. A web-based manifest editor opens, allowing you to edit the manifest. Optionally, you can select **Download** to edit the manifest locally, and then use **Upload** to reapply it to your application.
@@ -72,7 +72,7 @@ Example:
 | --- | --- |
 | acceptMappedClaims | Nullable Boolean |
 
-As documented on the [`apiApplication` resource type](/en-us/graph/api/resources/apiapplication#properties), this allows an application to use [claims mapping](saml-claims-customization) without specifying a custom signing key. Applications that receive tokens rely on the fact that the claim values are authoritatively issued by Microsoft Entra ID and cannot be tampered with. However, when you modify the token contents through claims-mapping policies, these assumptions may no longer be correct. Applications must explicitly acknowledge that tokens have been modified by the creator of the claims-mapping policy to protect themselves from claims-mapping policies created by malicious actors.
+As documented on the [`apiApplication` resource type](https://learn.microsoft.com/en-us/graph/api/resources/apiapplication#properties), this allows an application to use [claims mapping](saml-claims-customization.md) without specifying a custom signing key. Applications that receive tokens rely on the fact that the claim values are authoritatively issued by Microsoft Entra ID and cannot be tampered with. However, when you modify the token contents through claims-mapping policies, these assumptions may no longer be correct. Applications must explicitly acknowledge that tokens have been modified by the creator of the claims-mapping policy to protect themselves from claims-mapping policies created by malicious actors.
 
 Warning
 
@@ -165,9 +165,9 @@ Example:
 | --- | --- |
 | appRoles | Collection |
 
-Specifies the collection of roles that an app may declare. These roles can be assigned to users, groups, or service principals. For more examples and info, see [Add app roles in your application and receive them in the token](howto-add-app-roles-in-apps).
+Specifies the collection of roles that an app may declare. These roles can be assigned to users, groups, or service principals. For more examples and info, see [Add app roles in your application and receive them in the token](howto-add-app-roles-in-apps.md).
 
-App roles and exposed delegated permission scopes share a default limit of 700 permission definitions per application or service principal. Disabled definitions also count. See [App role limits](howto-add-app-roles-in-apps#app-role-limits) for counting rules and behavior for existing objects above the limit.
+App roles and exposed delegated permission scopes share a default limit of 700 permission definitions per application or service principal. Disabled definitions also count. See [App role limits](howto-add-app-roles-in-apps.md#app-role-limits) for counting rules and behavior for existing objects above the limit.
 
 Example:
 
@@ -222,7 +222,7 @@ Example:
 
 The optional claims returned in the token by the security token service for this specific app.
 
-Apps that support both personal accounts and Microsoft Entra ID can't use optional claims. However, apps registered for just Microsoft Entra ID using the v2.0 endpoint can get the optional claims they requested in the manifest. For more info, see [Optional claims](optional-claims).
+Apps that support both personal accounts and Microsoft Entra ID can't use optional claims. However, apps registered for just Microsoft Entra ID using the v2.0 endpoint can get the optional claims they requested in the manifest. For more info, see [Optional claims](optional-claims.md).
 
 Example:
 
@@ -256,7 +256,7 @@ The following API and HTTP scheme-based application ID URI formats are supported
 - *&lt;string&gt;* - The string value for the host or the api path segment.
 - *&lt;tenantId&gt;* - A GUID generated by Azure to represent the tenant within Azure.
 - *&lt;tenantInitialDomain&gt;* - *&lt;tenantInitialDomain&gt;.onmicrosoft.com*, where *&lt;tenantInitialDomain&gt;* is the initial domain name the tenant creator specified at tenant creation.
-- *&lt;verifiedCustomDomain&gt;* - A [verified custom domain](../fundamentals/add-custom-domain) configured for your Microsoft Entra tenant.
+- *&lt;verifiedCustomDomain&gt;* - A [verified custom domain](../fundamentals/add-custom-domain.md) configured for your Microsoft Entra tenant.
 
 Note
 
@@ -282,7 +282,7 @@ Example:
 | --- | --- |
 | informationalUrls | String |
 
-Specifies the links to the app's terms of service and privacy statement. The terms of service and privacy statement are surfaced to users through the user consent experience. For more info, see [How to: Add Terms of service and privacy statement for registered Microsoft Entra apps](howto-add-terms-of-service-privacy-statement).
+Specifies the links to the app's terms of service and privacy statement. The terms of service and privacy statement are surfaced to users through the user consent experience. For more info, see [How to: Add Terms of service and privacy statement for registered Microsoft Entra apps](howto-add-terms-of-service-privacy-statement.md).
 
 Example:
 
@@ -381,7 +381,7 @@ Example:
 | --- | --- |
 | oauth2AllowImplicitFlow | Boolean |
 
-Specifies whether this web app can request OAuth2.0 implicit flow access tokens. The default is false. This flag is used for browser-based apps, like JavaScript single-page apps. To learn more, enter `OAuth 2.0 implicit grant flow` in the table of contents and see the topics about implicit flow. We, however, discourage the use of implicit grant even in SPAs and recommend using the [authorization code flow](v2-oauth2-auth-code-flow) with PKCE.
+Specifies whether this web app can request OAuth2.0 implicit flow access tokens. The default is false. This flag is used for browser-based apps, like JavaScript single-page apps. To learn more, enter `OAuth 2.0 implicit grant flow` in the table of contents and see the topics about implicit flow. We, however, discourage the use of implicit grant even in SPAs and recommend using the [authorization code flow](v2-oauth2-auth-code-flow.md) with PKCE.
 
 Example:
 
@@ -395,7 +395,7 @@ Example:
 | --- | --- |
 | oauth2AllowIdTokenImplicitFlow | Boolean |
 
-Specifies whether this web app can request OAuth2.0 implicit flow ID tokens. The default is false. This flag is used for browser-based apps, like JavaScript single-page apps. We, however, discourage the use of implicit grant even in SPAs and recommend using the [authorization code flow](v2-oauth2-auth-code-flow) with PKCE.
+Specifies whether this web app can request OAuth2.0 implicit flow ID tokens. The default is false. This flag is used for browser-based apps, like JavaScript single-page apps. We, however, discourage the use of implicit grant even in SPAs and recommend using the [authorization code flow](v2-oauth2-auth-code-flow.md) with PKCE.
 
 In the Microsoft Graph app manifest, this attribute is replaced by the `enableIdTokenIssuance` property of the `implicitGrantSettings` property in the `web` attribute.
 
@@ -533,7 +533,7 @@ This multi-value property holds the list of registered redirect\_uri values that
 - `InstalledClient`
 - `Spa`
 
-To learn more, see [replyUrl restrictions and limitations](reply-url).
+To learn more, see [replyUrl restrictions and limitations](reply-url.md).
 
 Example:
 
@@ -642,7 +642,7 @@ Example:
 
 ### Manifest limits
 
-Individual collections also have limits. App roles and exposed delegated permission scopes share a default limit of 700 permission definitions, separate from the aggregate manifest limit. See [App role limits](howto-add-app-roles-in-apps#app-role-limits).
+Individual collections also have limits. App roles and exposed delegated permission scopes share a default limit of 700 permission definitions, separate from the aggregate manifest limit. See [App role limits](howto-add-app-roles-in-apps.md#app-role-limits).
 
 An application manifest has multiple attributes that are referred to as collections; for example, appRoles, keyCredentials, knownClientApplications, identifierUris, redirectUris, requiredResourceAccess, and oauth2Permissions. Within the complete application manifest for any application, the total number of entries in all the collections combined has been capped at 1200. If you previously specify 100 redirect URIs in the application manifest, then you're only left with 1,100 remaining entries to use across all other collections combined that make up the manifest.
 

@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Picturepark single sign-on enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of Picturepark into Microsoft Entra ID, you need to add Picturepark from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Picturepark** in the search box.
 4. Select **Picturepark** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Picturepark
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with Picturepark, perform the followin
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Picturepark** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type a URL using one of the following patterns:
@@ -111,34 +111,34 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier and Sign on URL. Contact [Picturepark Client support team](https://picturepark.com/company/picturepark-customer-support) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. In the **SAML Signing Certificate** section, select **Edit** button to open **SAML Signing Certificate** dialog.
 
-    ![Edit SAML Signing Certificate](common/edit-certificate.png)
+    ![Edit SAML Signing Certificate](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-certificate.png)
 7. In the **SAML Signing Certificate** section, copy the **Thumbprint** and save it on your computer.
 
-    ![Copy Thumbprint value](common/copy-thumbprint.png)
+    ![Copy Thumbprint value](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-thumbprint.png)
 8. On the **Set up Picturepark** section, copy the appropriate URL(s) as per your requirement. For **Login URL**, use the value with the following pattern: `https://login.microsoftonline.com/_my_directory_id_/wsfed`
 
     Note
 
     *my\_directory\_id* is the tenant id of Microsoft Entra subscription.
 
-    ![Copy configuration URLs](media/picturepark-tutorial/configure.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/picturepark-tutorial/configure.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Picturepark SSO
 
 1. In a different web browser window, sign into your Picturepark company site as an administrator.
 2. In the toolbar on the top, select **Administrative tools**, and then select **Management Console**.
 
-    ![Management Console](media/picturepark-tutorial/tools.png)
+    ![Management Console](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/picturepark-tutorial/tools.png)
 3. Select **Authentication**, and then select **Identity providers**.
 
-    ![Authentication](media/picturepark-tutorial/identity-provider.png)
+    ![Authentication](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/picturepark-tutorial/identity-provider.png)
 4. In the **Identity provider configuration** section, perform the following steps:
 
-    ![Identity provider configuration](media/picturepark-tutorial/add-configuration.png)
+    ![Identity provider configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/picturepark-tutorial/add-configuration.png)
 
     a. Select **Add**.
 
@@ -152,7 +152,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 5. Select **JoinDefaultUsersGroup**.
 6. To set the **Emailaddress** attribute in the **Claim** textbox, type `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress` and select **Save**.
 
-    ![Configuration](media/picturepark-tutorial/claim.png)
+    ![Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/picturepark-tutorial/claim.png)
 
 ### Create Picturepark test user
 
@@ -163,13 +163,13 @@ In order to enable Microsoft Entra users to sign into Picturepark, they must be 
 1. Sign in to your **Picturepark** tenant.
 2. In the toolbar on the top, select **Administrative tools**, and then select **Users**.
 
-    ![Users](media/picturepark-tutorial/user.png)
+    ![Users](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/picturepark-tutorial/user.png)
 3. In the **Users overview** tab, select **New**.
 
-    ![User management](media/picturepark-tutorial/new-user.png)
+    ![User management](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/picturepark-tutorial/new-user.png)
 4. On the **Create User** dialog, perform the following steps of a valid Microsoft Entra user you want to provision:
 
-    ![Create User](media/picturepark-tutorial/details.png)
+    ![Create User](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/picturepark-tutorial/details.png)
 
     a. In the **Email Address** textbox, type the **email address** of the user `BrittaSimon@contoso.com`.
 

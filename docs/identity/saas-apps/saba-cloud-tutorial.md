@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Saba Cloud single sign-on (SSO) enabled subscription.
 
@@ -65,12 +65,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Saba Cloud into Microsoft Entra ID, you need to add Saba Cloud from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Saba Cloud** in the search box.
 4. Select **Saba Cloud** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Saba Cloud
 
@@ -90,12 +90,12 @@ To configure and test Microsoft Entra SSO with Saba Cloud, perform the following
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Saba Cloud** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, enter the values for the following fields:
 
     a. In the **Identifier** text box, type a URL using the following pattern (you'll get this value in the Configure Saba Cloud SSO section on step 6, but it usually is in the format of `<CUSTOMER_NAME>_sp`): `<CUSTOMER_NAME>_sp`
@@ -121,36 +121,36 @@ Follow these steps to enable Microsoft Entra SSO.
     This step is required only if you're attempting to convert from username/password to SSO. If this is a new Saba Cloud deployment that doesn't have existing users, you can skip this step.
 8. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 9. On the **Set up Saba Cloud** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Saba Cloud SSO
 
 1. In a different web browser window, sign in to your Saba Cloud company site as an administrator
 2. Select **Menu** icon and select **Admin**, then select **System Admin** tab.
 
-    ![screenshot for system admin](media/saba-cloud-tutorial/system.png)
+    ![screenshot for system admin](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saba-cloud-tutorial/system.png)
 3. In **Configure System**, select **SAML SSO Setup** and select **SETUP SAML SSO** button.
 
-    ![screenshot for configuration](media/saba-cloud-tutorial/configure.png)
+    ![screenshot for configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saba-cloud-tutorial/configure.png)
 4. In the pop up window, select **Microsite** from the dropdown and select **ADD AND CONFIGURE**.
 
-    ![screenshot for add site/microsite](media/saba-cloud-tutorial/microsite.png)
+    ![screenshot for add site/microsite](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saba-cloud-tutorial/microsite.png)
 5. In the **Configure IDP** section, select **BROWSE** to upload the **Federation Metadata XML** file, which you have downloaded. Enable the **Site Specific IDP** checkbox and select **IMPORT**.
 
-    ![screenshot for Certificate import](media/saba-cloud-tutorial/certificate.png)
+    ![screenshot for Certificate import](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saba-cloud-tutorial/certificate.png)
 6. In the **Configure SP** section, copy the **Entity Alias** value and paste this value into the **Identifier (Entity ID)** text box in the **Basic SAML Configuration** section. Select **GENERATE**.
 
-    ![screenshot for Configure SP](media/saba-cloud-tutorial/generate-metadata.png)
+    ![screenshot for Configure SP](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saba-cloud-tutorial/generate-metadata.png)
 7. In the **Configure Properties** section, verify the populated fields and select **SAVE**.
 
-    ![screenshot for Configure Properties](media/saba-cloud-tutorial/configure-properties.png)
+    ![screenshot for Configure Properties](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saba-cloud-tutorial/configure-properties.png)
 
     You might need to set **Max Authentication Age (in seconds)** to **7776000** (90 days) to match the default max rolling age Microsoft Entra ID allows for a login. Failure to do so could result in the error `(109) Login failed. Please contact system administrator.`
 
@@ -185,10 +185,10 @@ If the sign-on URL isn't populated in Microsoft Entra ID then the application is
 
 1. Open Saba Cloud Mobile application, give the **Site Name** in the textbox and select **Enter**.
 
-    ![Screenshot for Site name.](media/saba-cloud-tutorial/site-name.png)
+    ![Screenshot for Site name.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saba-cloud-tutorial/site-name.png)
 2. Enter your **email address** and select **Next**.
 
-    ![Screenshot for email address.](media/saba-cloud-tutorial/email-address.png)
+    ![Screenshot for email address.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saba-cloud-tutorial/email-address.png)
 3. Finally after successful sign in, the application page is displayed.
 
-    ![Screenshot for successful sign in.](media/saba-cloud-tutorial/dashboard.png)
+    ![Screenshot for successful sign in.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saba-cloud-tutorial/dashboard.png)

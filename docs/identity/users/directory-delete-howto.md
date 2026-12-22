@@ -61,14 +61,14 @@ Microsoft is aware that customers with certain tenant configurations might be un
 
 ## Delete the organization
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator).
 2. Select **Microsoft Entra ID**.
 3. On a tenant's **Overview** page, select **Manage tenants**.
 
-    ![Screenshot that shows the button for managing tenants.](media/directory-delete-howto/manage-tenants-command.png)
+    ![Screenshot that shows the button for managing tenants.](https://learn.microsoft.com/en-us/entra/identity/users/media/directory-delete-howto/manage-tenants-command.png)
 4. Select the checkbox for the tenant that you want to delete, and then select **Delete**.
 
-    ![Screenshot that shows the button for deleting an organization.](media/directory-delete-howto/manage-tenants-delete-command.png)
+    ![Screenshot that shows the button for deleting an organization.](https://learn.microsoft.com/en-us/entra/identity/users/media/directory-delete-howto/manage-tenants-delete-command.png)
 5. If your organization doesn't pass one or more checks, you get a link to more information on how to pass. After you pass all checks, select **Delete** to complete the process.
 
 ## Deprovision subscriptions to allow organization deletion
@@ -91,31 +91,31 @@ You can use the Microsoft admin center to put a subscription into the **Deprovis
 1. Sign in to the [Microsoft 365 admin center](https://admin.microsoft.com) with an account that is a Global Administrator in your organization. If you're trying to delete the Contoso organization that has the initial default domain `contoso.onmicrosoft.com`, sign in with a User Principal Name (UPN) such as `admin@contoso.onmicrosoft.com`.
 2. You need to cancel a subscription before you can delete it. Select **Billing** &gt; **Your products**, and then select **Cancel subscription** for the subscription that you want to cancel.
 
-    ![Screenshot that shows choosing a subscription to cancel.](media/directory-delete-howto/cancel-choose-subscription.png)
+    ![Screenshot that shows choosing a subscription to cancel.](https://learn.microsoft.com/en-us/entra/identity/users/media/directory-delete-howto/cancel-choose-subscription.png)
 3. Complete the feedback form, and then select **Cancel subscription**.
 
-    ![Screenshot that shows feedback options and the button for canceling a subscription.](media/directory-delete-howto/cancel-command.png)
+    ![Screenshot that shows feedback options and the button for canceling a subscription.](https://learn.microsoft.com/en-us/entra/identity/users/media/directory-delete-howto/cancel-command.png)
 4. Select **Delete** for the subscription that you want to delete. If you can't find the subscription on the **Your products** page, make sure that you have **Subscription status** set to **All**.
 
-    ![Screenshot that shows subscription status and the delete link.](media/directory-delete-howto/delete-command.png)
-5. Select the checkbox to accept terms and conditions, and then select **Delete subscription**. All data for the subscription is permanently deleted in three days. You can [reactivate the subscription](/en-us/microsoft-365/commerce/subscriptions/reactivate-your-subscription) during the three-day period if you change your mind.
+    ![Screenshot that shows subscription status and the delete link.](https://learn.microsoft.com/en-us/entra/identity/users/media/directory-delete-howto/delete-command.png)
+5. Select the checkbox to accept terms and conditions, and then select **Delete subscription**. All data for the subscription is permanently deleted in three days. You can [reactivate the subscription](https://learn.microsoft.com/en-us/microsoft-365/commerce/subscriptions/reactivate-your-subscription) during the three-day period if you change your mind.
 
-    ![Screenshot that shows the link for terms and conditions, along with the button for deleting a subscription.](media/directory-delete-howto/delete-terms.png)
+    ![Screenshot that shows the link for terms and conditions, along with the button for deleting a subscription.](https://learn.microsoft.com/en-us/entra/identity/users/media/directory-delete-howto/delete-terms.png)
 
     Now the subscription state is **Disabled**, and the subscription is marked for deletion. The subscription enters the **Deprovisioned** state 72 hours later.
 6. After 72 hours from the time you deleted a subscription, sign in to the Microsoft Entra admin center again. Confirm that no required actions or subscriptions are blocking your organization deletion. You should be able to successfully delete your Microsoft Entra organization.
 
-    ![Screenshot that shows resources that passed a subscription check.](media/directory-delete-howto/delete-checks-passed.png)
+    ![Screenshot that shows resources that passed a subscription check.](https://learn.microsoft.com/en-us/entra/identity/users/media/directory-delete-howto/delete-checks-passed.png)
 
 ## Delete an Azure subscription
 
 If you have an active or canceled Azure subscription associated with your Microsoft Entra tenant, you can't delete the tenant. After you cancel a subscription, your billing stops immediately. You can delete your subscription directly using the Azure portal seven days after you cancel it, when the Deleted subscription option becomes available. Once your subscription is deleted, Microsoft waits 30 to 90 days before permanently deleting your data in case you need to access it or reactivate your subscription. We don't charge you for retaining this data. To learn more, see [Microsoft Trust Center - How we manage your data](https://go.microsoft.com/fwLink/p/?LinkID=822930&amp;clcid=0x409).
 
-If you have a free trial or pay-as-you-go subscription, you can delete your subscription three days after you cancel it, when the **Delete subscription** option becomes available. For details, read through [Delete free trial or pay-as-you-go subscriptions](/en-us/azure/cost-management-billing/manage/cancel-azure-subscription#delete-subscriptions).
+If you have a free trial or pay-as-you-go subscription, you can delete your subscription three days after you cancel it, when the **Delete subscription** option becomes available. For details, read through [Delete free trial or pay-as-you-go subscriptions](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/cancel-azure-subscription#delete-subscriptions).
 
-All other subscription types are deleted only through the [subscription cancellation](/en-us/azure/cost-management-billing/manage/cancel-azure-subscription#cancel-a-subscription-in-the-azure-portal) process. In other words, you can't delete a subscription directly unless it's a free trial or pay-as-you-go subscription.
+All other subscription types are deleted only through the [subscription cancellation](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/cancel-azure-subscription#cancel-a-subscription-in-the-azure-portal) process. In other words, you can't delete a subscription directly unless it's a free trial or pay-as-you-go subscription.
 
-Alternatively, you can move the Azure subscription to another tenant. When you transfer billing ownership of your subscription to an account in another tenant, you can move the subscription to the new account's tenant. Performing a **Switch Directory** action on the subscription wouldn't help, because the billing would still be aligned with the Microsoft Entra tenant that was used to sign up for the subscription. For more information, review [Transfer a subscription to another Microsoft Entra tenant account](/en-us/azure/cost-management-billing/manage/billing-subscription-transfer#transfer-a-subscription-to-another-azure-ad-tenant-account).
+Alternatively, you can move the Azure subscription to another tenant. When you transfer billing ownership of your subscription to an account in another tenant, you can move the subscription to the new account's tenant. Performing a **Switch Directory** action on the subscription wouldn't help, because the billing would still be aligned with the Microsoft Entra tenant that was used to sign up for the subscription. For more information, review [Transfer a subscription to another Microsoft Entra tenant account](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/billing-subscription-transfer#transfer-a-subscription-to-another-azure-ad-tenant-account).
 
 After you have all the Azure, Office 365, and Microsoft 365 subscriptions canceled and deleted, you can clean up the rest of the things within a Microsoft Entra tenant before you delete it.
 
@@ -129,7 +129,7 @@ This code is provided as an example for demonstration purposes. If you intend to
 
 Use the following PowerShell code to remove those applications:
 
-1. [Install](/en-us/powershell/microsoftgraph/installation) the Microsoft Graph PowerShell module by running the following command:
+1. [Install](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) the Microsoft Graph PowerShell module by running the following command:
 
     ```powershell
     Install-Module Microsoft.Graph
@@ -171,25 +171,25 @@ Use the following PowerShell code to remove those applications:
     Get-MgServicePrincipal -All | ForEach-Object { Update-MgServicePrincipal -ServicePrincipalId $_.Id -BodyParameter $ServicePrincipalUpdate }
     Get-MgServicePrincipal -All | ForEach-Object { Remove-MgServicePrincipal -ServicePrincipalId $_.Id }
     ```
-8. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference#global-administrator), and remove any new admin account that you created in step 3.
+8. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator), and remove any new admin account that you created in step 3.
 9. Retry tenant deletion from the Microsoft Entra admin center.
 
 ## Handle a trial subscription that blocks deletion
 
-There are [self-service sign-up products](/en-us/microsoft-365/admin/misc/self-service-sign-up) like Microsoft Power BI, Azure Rights Management, Microsoft Power Apps, and Dynamics 365. Individual users can sign up via Microsoft 365, which also creates a guest user for authentication in your Microsoft Entra organization.
+There are [self-service sign-up products](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/self-service-sign-up) like Microsoft Power BI, Azure Rights Management, Microsoft Power Apps, and Dynamics 365. Individual users can sign up via Microsoft 365, which also creates a guest user for authentication in your Microsoft Entra organization.
 
 These self-service products block directory deletions until the products are fully deleted from the organization, to avoid data loss. Only the Microsoft Entra admin can delete them, whether the user signed up individually or was assigned the product.
 
 There are two types of self-service sign-up products, in terms of how they're assigned:
 
 - Organizational-level assignment: a Microsoft Entra administrator assigns the product to the entire organization. A user can actively use the service with the organizational-level assignment, even if the user isn't licensed individually.
-- User-level assignment: An individual user during self-service sign-up essentially self-assigns the product without an admin. After an admin starts managing the organization (see [Administrator takeover of an unmanaged organization](domains-admin-takeover)), the admin can directly assign the product to users without self-service sign-up.
+- User-level assignment: An individual user during self-service sign-up essentially self-assigns the product without an admin. After an admin starts managing the organization (see [Administrator takeover of an unmanaged organization](domains-admin-takeover.md)), the admin can directly assign the product to users without self-service sign-up.
 
-When you begin the deletion of a self-service sign-up product, the action permanently deletes the data and removes all user access to the service. Any user who was assigned the offer individually or on the organization level is then blocked from signing in or accessing any existing data. If you want to prevent data loss with a self-service sign-up product like [Microsoft Power BI dashboards](/en-us/power-bi/create-reports/service-export-to-pbix) or [Azure RMS policy configuration](/en-us/previous-versions/azure/information-protection/configure-policy#how-to-configure-the-azure-information-protection-policy), ensure that the data is backed up and saved elsewhere.
+When you begin the deletion of a self-service sign-up product, the action permanently deletes the data and removes all user access to the service. Any user who was assigned the offer individually or on the organization level is then blocked from signing in or accessing any existing data. If you want to prevent data loss with a self-service sign-up product like [Microsoft Power BI dashboards](https://learn.microsoft.com/en-us/power-bi/create-reports/service-export-to-pbix) or [Azure RMS policy configuration](https://learn.microsoft.com/en-us/previous-versions/azure/information-protection/configure-policy#how-to-configure-the-azure-information-protection-policy), ensure that the data is backed up and saved elsewhere.
 
-For more information about currently available self-service sign-up products and services, see [Available self-service programs](/en-us/microsoft-365/admin/misc/self-service-sign-up#available-self-service-programs).
+For more information about currently available self-service sign-up products and services, see [Available self-service programs](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/self-service-sign-up#available-self-service-programs).
 
-For what to expect when a trial Microsoft 365 subscription expires (not including paid Partner/CSP, Enterprise Agreement, or Volume Licensing), see the following table. For more information on Microsoft 365 data retention and subscription lifecycle, see [What happens to my data and access when my Microsoft 365 for Business subscription ends?](/en-us/microsoft-365/commerce/subscriptions/what-if-my-subscription-expires).
+For what to expect when a trial Microsoft 365 subscription expires (not including paid Partner/CSP, Enterprise Agreement, or Volume Licensing), see the following table. For more information on Microsoft 365 data retention and subscription lifecycle, see [What happens to my data and access when my Microsoft 365 for Business subscription ends?](https://learn.microsoft.com/en-us/microsoft-365/commerce/subscriptions/what-if-my-subscription-expires).
 
 | Product state | Data | Access to data |
 | --- | --- | --- |
@@ -204,21 +204,21 @@ Note
 
 If you're trying to delete the Contoso organization that has the initial default domain `contoso.onmicrosoft.com`, sign in with a UPN such as `admin@contoso.onmicrosoft.com`.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator).
 2. Select **Microsoft Entra ID**.
 3. Select **Licenses**, and then select **Self-service sign-up products**. You can see all the self-service sign-up products separately from the seat-based subscriptions. Choose the product that you want to permanently delete. Here's an example in Microsoft Power BI:
 
-    ![Screenshot that shows a list of self-service sign-up products.](media/directory-delete-howto/licenses-page.png)
+    ![Screenshot that shows a list of self-service sign-up products.](https://learn.microsoft.com/en-us/entra/identity/users/media/directory-delete-howto/licenses-page.png)
 4. Select **Delete** to delete the product. This action removes all users and removes organization access to the product. A dialog warns you that product deletion is immediate and irrevocable. Select **Yes** to confirm.
 
-    ![Screenshot of the confirmation dialog that warns about deletion of data.](media/directory-delete-howto/delete-product.png)
+    ![Screenshot of the confirmation dialog that warns about deletion of data.](https://learn.microsoft.com/en-us/entra/identity/users/media/directory-delete-howto/delete-product.png)
 
     A notification tells you that the deletion is in progress.
 
-    ![Screenshot of a notification that a deletion is in progress.](media/directory-delete-howto/progress-message.png)
+    ![Screenshot of a notification that a deletion is in progress.](https://learn.microsoft.com/en-us/entra/identity/users/media/directory-delete-howto/progress-message.png)
 5. The self-service sign-up product state is **Deleted**. Refresh the page, and verify that the product is removed from the **Self-service sign-up products** page.
 
-    ![Screenshot that shows the list of self-service sign-up products and a pane that confirms the deletion of a self-service sign-up product.](media/directory-delete-howto/product-deleted.png)
+    ![Screenshot that shows the list of self-service sign-up products and a pane that confirms the deletion of a self-service sign-up product.](https://learn.microsoft.com/en-us/entra/identity/users/media/directory-delete-howto/product-deleted.png)
 6. After you delete all the products, sign in to the Microsoft Entra admin center again. Confirm that no required actions or products are blocking your organization deletion. You should be able to successfully delete your Microsoft Entra organization.
 
-    ![Screenshot that shows status information for resources.](media/directory-delete-howto/delete-checks-passed.png)
+    ![Screenshot that shows status information for resources.](https://learn.microsoft.com/en-us/entra/identity/users/media/directory-delete-howto/delete-checks-passed.png)

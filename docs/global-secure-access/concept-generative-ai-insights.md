@@ -57,7 +57,7 @@ Generative AI Insights uses the inline network inspection capabilities of Global
 
 - **Prompt logging** uses TLS inspection to extract the prompt body from encrypted requests to supported GenAI applications. Each event records the prompt content, user identity, timestamp, destination URL, and the related Global Secure Access transaction ID.
 - **MCP logging** uses deep packet inspection to identify MCP traffic by the protocol itself, without depending on a cloud app catalog. Because identification doesn't rely on a known-app list, Global Secure Access discovers unknown, private, and shadow MCP servers.
-- **Copilot Studio integration** logs MCP traffic without the need to enable and configure TLS inspection. When the [Global Secure Access integration with Microsoft Copilot Studio](concept-secure-web-ai-gateway-agents) is enabled, agent traffic routes through Global Secure Access and MCP events are captured directly.
+- **Copilot Studio integration** logs MCP traffic without the need to enable and configure TLS inspection. When the [Global Secure Access integration with Microsoft Copilot Studio](concept-secure-web-ai-gateway-agents.md) is enabled, agent traffic routes through Global Secure Access and MCP events are captured directly.
 
 ## What Generative AI Insights captures
 
@@ -96,7 +96,7 @@ Prompt logging supports the following Generative AI applications:
 
 ## Generative AI Insights vs. Shadow AI discovery
 
-Generative AI Insights and [Shadow AI discovery](concept-shadow-ai-discovery) are complementary. Use both together for layered visibility.
+Generative AI Insights and [Shadow AI discovery](concept-shadow-ai-discovery.md) are complementary. Use both together for layered visibility.
 
 | Aspect | Shadow AI discovery | Generative AI Insights |
 | --- | --- | --- |
@@ -111,12 +111,12 @@ Generative AI Insights and [Shadow AI discovery](concept-shadow-ai-discovery) ar
 Generative AI Insights events are exposed as a Microsoft Entra diagnostic settings category. You can stream them to Azure Monitor Log Analytics or Microsoft Sentinel for long-term retention, correlation with other signals, and detection rules.
 
 - **Diagnostic settings category**: `NetworkAccessGenerativeAIInsights`
-- **Sentinel / Log Analytics table**: [`NetworkAccessGenerativeAIInsights`](/en-us/azure/azure-monitor/reference/tables/networkaccessgenerativeaiinsights)
+- **Sentinel / Log Analytics table**: [`NetworkAccessGenerativeAIInsights`](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/networkaccessgenerativeaiinsights)
 
-For configuration steps, see [Microsoft Sentinel integration](how-to-sentinel-integration).
+For configuration steps, see [Microsoft Sentinel integration](how-to-sentinel-integration.md).
 
 ## Limitations
 
 - MCP logging captures only traffic to **remote** MCP servers. Local MCP servers running on a device aren't visible because their traffic doesn't have a network footprint that Global Secure Access can inspect.
-- Prompt and MCP content extraction requires [TLS inspection](concept-transport-layer-security), except in the Copilot Studio integration path, where MCP traffic is logged without TLS inspection.
+- Prompt and MCP content extraction requires [TLS inspection](concept-transport-layer-security.md), except in the Copilot Studio integration path, where MCP traffic is logged without TLS inspection.
 - The MCP client name and MCP server name might be missing on some events when the name isn't included in the protocol payload. Use the destination URL as the reliable identifier.

@@ -46,7 +46,7 @@ Access tokens are sometimes referred to as "User+App" or "App-Only", depending o
 - "Authorization code" authorization grant, the end user authenticates first as the resource owner, delegating authorization to the client to access the resource. The client authenticates afterward when obtaining the access token. The token can sometimes be referred to more specifically as a "User+App" token, as it represents both the user that authorized the client application, and the application.
 - "Client credentials" authorization grant, the client provides the sole authentication, functioning without the resource-owner's authentication/authorization, so the token can sometimes be referred to as an "App-Only" token.
 
-See the [access tokens reference](access-tokens) for more details.
+See the [access tokens reference](access-tokens.md) for more details.
 
 ## Actor
 
@@ -58,13 +58,13 @@ The application ID, or *[client ID](https://datatracker.ietf.org/doc/html/rfc674
 
 ## Application manifest
 
-An application manifest is a feature that produces a JSON representation of the application's identity configuration, used as a mechanism for updating its associated [Application](/en-us/graph/api/resources/application) and [ServicePrincipal](/en-us/graph/api/resources/serviceprincipal) entities. See [Understanding the Microsoft Entra application manifest](reference-app-manifest) for more details.
+An application manifest is a feature that produces a JSON representation of the application's identity configuration, used as a mechanism for updating its associated [Application](https://learn.microsoft.com/en-us/graph/api/resources/application) and [ServicePrincipal](https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal) entities. See [Understanding the Microsoft Entra application manifest](reference-app-manifest.md) for more details.
 
 ## Application object
 
 When you register/update an application, both an application object and a corresponding service principal object are created/updated for that tenant. The application object *defines* the application's identity configuration globally (across all tenants where it has access), providing a template from which its corresponding service principal objects are *derived* for use locally at run-time (in a specific tenant).
 
-For more information, see [Application and Service Principal Objects](app-objects-and-service-principals).
+For more information, see [Application and Service Principal Objects](app-objects-and-service-principals.md).
 
 ## Application registration
 
@@ -74,7 +74,7 @@ In order to allow an application to integrate with and delegate Identity and Acc
 - Brokered access to protected resources by client applications, via OAuth 2.0 authorization server
 - Consent framework for managing client access to protected resources, based on resource owner authorization.
 
-See [Integrating applications with Microsoft Entra ID](quickstart-register-app) for more details.
+See [Integrating applications with Microsoft Entra ID](quickstart-register-app.md) for more details.
 
 ## Authentication
 
@@ -113,7 +113,7 @@ In the case of the Microsoft identity platform application integration, the Micr
 
 Claims are name/values pairs in a security token that provide assertions made by one entity to another. These entities are typically the client application or a resource owner providing assertions to a resource server. Claims relay facts about the token subject like the ID of the security principal that was authenticated by the authorization server. The claims present in a token can vary and depend on several factors like the type of token, type of credential used for authenticating the subject, the application configuration, and others.
 
-See the [Microsoft identity platform token reference](access-tokens) for more details.
+See the [Microsoft identity platform token reference](access-tokens.md) for more details.
 
 ## Client application
 
@@ -125,7 +125,7 @@ A client application requests authorization from a resource owner to participate
 
 The process of a resource owner granting authorization to a client application, to access protected resources under specific permissions, on behalf of the resource owner. Depending on the permissions requested by the client, an administrator or user will be asked for consent to allow access to their organization/individual data respectively. Note, in a multitenant scenario, the application's service principal is also recorded in the tenant of the consenting user.
 
-See [consent framework](application-consent-experience) for more information.
+See [consent framework](application-consent-experience.md) for more information.
 
 ## Identity provider
 
@@ -135,11 +135,11 @@ An identity provider (IdP) is a service that creates, maintains, and manages ide
 
 An [OpenID Connect](https://openid.net/specs/openid-connect-core-1_0.html#IDToken)security token provided by an authorization server'sauthorization endpoint, which contains claims pertaining to the authentication of an end user resource owner. Like an access token, ID tokens are also represented as a digitally signed [JSON Web Token (JWT)](https://tools.ietf.org/html/rfc7519). Unlike an access token though, an ID token's claims aren't used for purposes related to resource access and specifically access control.
 
-See the [ID token reference](id-tokens) for more details.
+See the [ID token reference](id-tokens.md) for more details.
 
 ## Managed identities
 
-Eliminate the need for developers to manage credentials. Managed identities provide an identity for applications to use when connecting to resources that support Microsoft Entra authentication. Applications may use the managed identity to obtain Microsoft identity platform tokens. For example, an application may use a managed identity to access resources like Azure Key Vault where developers can store credentials in a secure manner or to access storage accounts. For more information, see [managed identities overview](../identity/managed-identities-azure-resources/overview).
+Eliminate the need for developers to manage credentials. Managed identities provide an identity for applications to use when connecting to resources that support Microsoft Entra authentication. Applications may use the managed identity to obtain Microsoft identity platform tokens. For example, an application may use a managed identity to access resources like Azure Key Vault where developers can store credentials in a secure manner or to access storage accounts. For more information, see [managed identities overview](../identity/managed-identities-azure-resources/overview.md).
 
 ## Microsoft identity platform
 
@@ -149,7 +149,7 @@ The Microsoft identity platform is an evolution of the Microsoft Entra identity 
 
 A class of application that enables sign in and consent by users provisioned in any Microsoft Entra tenant, including tenants other than the one where the client is registered. Native client applications are multitenant by default, whereas web client and web resource/API applications have the ability to select between single or multitenant. By contrast, a web application registered as single-tenant, would only allow sign-ins from user accounts provisioned in the same tenant as the one where the application is registered.
 
-See [How to sign in any Microsoft Entra user using the multitenant application pattern](howto-convert-app-to-be-multi-tenant) for more details.
+See [How to sign in any Microsoft Entra user using the multitenant application pattern](howto-convert-app-to-be-multi-tenant.md) for more details.
 
 ## Native client
 
@@ -164,7 +164,7 @@ A client application gains access to a resource server by declaring permission r
 
 They also surface during the consent process, giving the administrator or resource owner the opportunity to grant/deny the client access to resources in their tenant.
 
-Permission requests are configured on the **API permissions** page for an application, by selecting the desired "Delegated Permissions" and "Application Permissions" (the latter requires membership in the Global Administrator role). Because a public client can't securely maintain credentials, it can only request delegated permissions, while a confidential client has the ability to request both delegated and application permissions. The client's application object stores the declared permissions in its [requiredResourceAccess property](/en-us/graph/api/resources/application).
+Permission requests are configured on the **API permissions** page for an application, by selecting the desired "Delegated Permissions" and "Application Permissions" (the latter requires membership in the Global Administrator role). Because a public client can't securely maintain credentials, it can only request delegated permissions, while a confidential client has the ability to request both delegated and application permissions. The client's application object stores the declared permissions in its [requiredResourceAccess property](https://learn.microsoft.com/en-us/graph/api/resources/application).
 
 ## Refresh token
 
@@ -172,7 +172,7 @@ A type of security token issued by an authorization server. Before an access tok
 
 Unlike access tokens, refresh tokens can be revoked. An authorization server denies any request from a client application that includes a refresh token that has been revoked. When the authorization server denies a request that includes a revoked refresh token, the client application loses the permission to access the resource server on behalf of the resource owner.
 
-See the [refresh tokens](refresh-tokens) for more details.
+See the [refresh tokens](refresh-tokens.md) for more details.
 
 ## Resource owner
 
@@ -194,17 +194,17 @@ Like scopes, app roles provide a way for a resource server to govern access to i
 
 App roles can support two assignment types: "user" assignment implements role-based access control for users/groups that require access to the resource, while "application" assignment implements the same for client applications that require access. An app role can be defined as user-assignable, app-assignable, or both.
 
-Roles are resource-defined strings (for example "Expense approver", "Read-only", "Directory.ReadWrite.All"), managed via the resource's application manifest, and stored in the resource's [appRoles property](/en-us/graph/api/resources/serviceprincipal). Users can be assigned to "user" assignable roles and client application permissions can be configured to request "application" assignable roles.
+Roles are resource-defined strings (for example "Expense approver", "Read-only", "Directory.ReadWrite.All"), managed via the resource's application manifest, and stored in the resource's [appRoles property](https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal). Users can be assigned to "user" assignable roles and client application permissions can be configured to request "application" assignable roles.
 
-For a detailed discussion of the application roles exposed by the Microsoft Graph API, see [Graph API Permission Scopes](/en-us/graph/permissions-reference). For a step-by-step implementation example, see [Add or remove Azure role assignments](/en-us/azure/role-based-access-control/role-assignments-portal).
+For a detailed discussion of the application roles exposed by the Microsoft Graph API, see [Graph API Permission Scopes](https://learn.microsoft.com/en-us/graph/permissions-reference). For a step-by-step implementation example, see [Add or remove Azure role assignments](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal).
 
 ## Scopes
 
 Like roles, scopes provide a way for a resource server to govern access to its protected resources. Scopes are used to implement [scope-based](https://tools.ietf.org/html/rfc6749#section-3.3) access control, for a client application that has been given delegated access to the resource by its owner.
 
-Scopes are resource-defined strings (for example "Mail.Read", "Directory.ReadWrite.All"), managed via the resource's application manifest, and stored in the resource's [oauth2Permissions property](/en-us/graph/api/resources/serviceprincipal). Client application delegated permissions can be configured to access a scope.
+Scopes are resource-defined strings (for example "Mail.Read", "Directory.ReadWrite.All"), managed via the resource's application manifest, and stored in the resource's [oauth2Permissions property](https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal). Client application delegated permissions can be configured to access a scope.
 
-A best practice naming convention, is to use a "resource.operation.constraint" format. For a detailed discussion of the scopes exposed by Microsoft Graph API, see [Graph API Permission Scopes](/en-us/graph/permissions-reference). For scopes exposed by Microsoft 365 services, see [Microsoft 365 API permissions reference](/en-us/graph/permissions-reference).
+A best practice naming convention, is to use a "resource.operation.constraint" format. For a detailed discussion of the scopes exposed by Microsoft Graph API, see [Graph API Permission Scopes](https://learn.microsoft.com/en-us/graph/permissions-reference). For scopes exposed by Microsoft 365 services, see [Microsoft 365 API permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference).
 
 ## Security token
 
@@ -214,7 +214,7 @@ A signed document containing claims, such as an OAuth 2.0 token or SAML 2.0 asse
 
 When you register/update an application, both an application object and a corresponding service principal object are created/updated for that tenant. The application object *defines* the application's identity configuration globally (across all tenants where the associated application has been granted access), and is the template from which its corresponding service principal object(s) are *derived* for use locally at run-time (in a specific tenant).
 
-For more information, see [Application and Service Principal Objects](app-objects-and-service-principals).
+For more information, see [Application and Service Principal Objects](app-objects-and-service-principals.md).
 
 ## Sign-in
 
@@ -238,9 +238,9 @@ An instance of a Microsoft Entra directory is referred to as a Microsoft Entra t
 - authentication of user accounts and registered applications
 - REST endpoints required to support various protocols including OAuth 2.0 and SAML, including the authorization endpoint, token endpoint and the "common" endpoint used by multi-tenant applications.
 
-Microsoft Entra tenants are created/associated with Azure and Microsoft 365 subscriptions during sign-up, providing Identity & Access Management features for the subscription. Azure subscription administrators can also create additional Microsoft Entra tenants. See [How to get a Microsoft Entra tenant](quickstart-create-new-tenant) for details on the various ways you can get access to a tenant. See [Associate or add an Azure subscription to your Microsoft Entra tenant](../fundamentals/how-subscriptions-associated-directory) for details on the relationship between subscriptions and a Microsoft Entra tenant, and for instructions on how to associate or add a subscription to a Microsoft Entra tenant.
+Microsoft Entra tenants are created/associated with Azure and Microsoft 365 subscriptions during sign-up, providing Identity & Access Management features for the subscription. Azure subscription administrators can also create additional Microsoft Entra tenants. See [How to get a Microsoft Entra tenant](quickstart-create-new-tenant.md) for details on the various ways you can get access to a tenant. See [Associate or add an Azure subscription to your Microsoft Entra tenant](../fundamentals/how-subscriptions-associated-directory.md) for details on the relationship between subscriptions and a Microsoft Entra tenant, and for instructions on how to associate or add a subscription to a Microsoft Entra tenant.
 
-Tenants can be configured for either workforce or external scenarios. The tenant configuration you choose depends on the type of users you want to authenticate and authorize in your application. For more information, see [Supported features in workforce and external tenants](../external-id/customers/concept-supported-features-customers).
+Tenants can be configured for either workforce or external scenarios. The tenant configuration you choose depends on the type of users you want to authenticate and authorize in your application. For more information, see [Supported features in workforce and external tenants](../external-id/customers/concept-supported-features-customers.md).
 
 ## Token endpoint
 
@@ -252,11 +252,11 @@ A type of client application that downloads code from a web server and executes 
 
 ## User flow (External tenants only)
 
-A user flow is a predefined, configurable policy that defines the steps a user goes through to sign up or sign in. User flows are used in Microsoft Entra External to provide a customizable experience for end users. They allow you to define the user journey, including the identity providers used, the attributes collected, and the UI customization options available. For more information, see [Create a User Flow in Microsoft Entra External ID](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers).
+A user flow is a predefined, configurable policy that defines the steps a user goes through to sign up or sign in. User flows are used in Microsoft Entra External to provide a customizable experience for end users. They allow you to define the user journey, including the identity providers used, the attributes collected, and the UI customization options available. For more information, see [Create a User Flow in Microsoft Entra External ID](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers.md).
 
 ## User principal
 
-Similar to the way a service principal object is used to represent an application instance, a user principal object is another type of security principal, which represents a user. The Microsoft Graph [`User` resource type](/en-us/graph/api/resources/user) defines the schema for a user object, including user-related properties like first and last name, user principal name, directory role membership, and so on. This provides the user identity configuration for Microsoft Entra ID to establish a user principal at run-time. The user principal is used to represent an authenticated user for single sign-on, recording consent delegation, making access control decisions, and so on.
+Similar to the way a service principal object is used to represent an application instance, a user principal object is another type of security principal, which represents a user. The Microsoft Graph [`User` resource type](https://learn.microsoft.com/en-us/graph/api/resources/user) defines the schema for a user object, including user-related properties like first and last name, user principal name, directory role membership, and so on. This provides the user identity configuration for Microsoft Entra ID to establish a user principal at run-time. The user principal is used to represent an authenticated user for single sign-on, recording consent delegation, making access control decisions, and so on.
 
 ## Web client
 
@@ -264,8 +264,8 @@ A type of client application that executes all code on a web server, functioning
 
 ## Workload identity
 
-An identity used by a software workload like an application, service, script, or container to authenticate and access other services and resources. In Microsoft Entra ID, workload identities are apps, service principals, and managed identities. For more information, see [workload identity overview](../workload-id/workload-identities-overview).
+An identity used by a software workload like an application, service, script, or container to authenticate and access other services and resources. In Microsoft Entra ID, workload identities are apps, service principals, and managed identities. For more information, see [workload identity overview](../workload-id/workload-identities-overview.md).
 
 ## Workload identity federation
 
-Allows you to securely access Microsoft Entra protected resources from external apps and services without needing to manage secrets (for supported scenarios). For more information, see [workload identity federation](../workload-id/workload-identity-federation).
+Allows you to securely access Microsoft Entra protected resources from external apps and services without needing to manage secrets (for supported scenarios). For more information, see [workload identity federation](../workload-id/workload-identity-federation.md).

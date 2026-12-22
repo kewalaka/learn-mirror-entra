@@ -48,9 +48,9 @@ My Account self-service issuance starts when you sign in and choose to get a cre
 - Microsoft Authenticator to receive the credential.
 - Access to the provider's or your organization's issuance site, when that credential uses an external issuance journey.
 
-For administrator setup, prepare Microsoft Entra Verified ID and the applicable issuer or provider configuration. The [tenant setup guide](verifiable-credentials-configure-tenant-quick) describes existing workplace credential issuance. Use [Create an ID verification profile](how-to-create-id-verification-profile) for profile-based configuration.
+For administrator setup, prepare Microsoft Entra Verified ID and the applicable issuer or provider configuration. The [tenant setup guide](verifiable-credentials-configure-tenant-quick.md) describes existing workplace credential issuance. Use [Create an ID verification profile](how-to-create-id-verification-profile.md) for profile-based configuration.
 
-Review the [identity verification licensing requirements](../fundamentals/licensing#identity-verification) for your intended scenario. Base Verified ID issuance and integrated onboarding or recovery have separate entitlement requirements; getting a credential in My Account doesn't establish eligibility for those integrated journeys.
+Review the [identity verification licensing requirements](../fundamentals/licensing.md#identity-verification) for your intended scenario. Base Verified ID issuance and integrated onboarding or recovery have separate entitlement requirements; getting a credential in My Account doesn't establish eligibility for those integrated journeys.
 
 ## Make credentials available for self-service issuance
 
@@ -61,10 +61,10 @@ For the profile-based paths, a provider subscription or credential configuration
 1. Identify the credential you want to offer and its issuance route. Use the table below to select the corresponding configuration.
 2. Configure the applicable issuance route:
 
-    - For `VerifiedEmployee`, use the existing My Account issuance and group controls in [Quick Microsoft Entra Verified ID setup](verifiable-credentials-configure-tenant-quick#myaccount-available-now-to-simplify-issuance-of-workplace-credentials). This path doesn't move to ID verification profile targeting.
+    - For `VerifiedEmployee`, use the existing My Account issuance and group controls in [Quick Microsoft Entra Verified ID setup](verifiable-credentials-configure-tenant-quick.md#myaccount-available-now-to-simplify-issuance-of-workplace-credentials). This path doesn't move to ID verification profile targeting.
     - For a tenant-issued credential whose type isn't `VerifiedEmployee`, configure an ID verification profile with the **Tenant issued credentials** verification method. Select the credential type and configure the issuance URL for your organization's portal.
     - For an identity verification provider Verified ID, configure an ID verification profile with the **Identity Verification Provider** verification method. Configure the provider through Microsoft Security Store and select it in the profile.
-3. For both profile-based paths, enable self-service issuance in the profile and configure the user groups in scope. See [Create an ID verification profile](how-to-create-id-verification-profile) for the shared profile setup. Review your organization's issuance destination before making it available to users.
+3. For both profile-based paths, enable self-service issuance in the profile and configure the user groups in scope. See [Create an ID verification profile](how-to-create-id-verification-profile.md) for the shared profile setup. Review your organization's issuance destination before making it available to users.
 4. Test with an eligible account and an account outside the configured scope. Check the credential offered and the destination reached, not just whether the My Account tile appears.
 
 | Credential offered | Configuration used by My Account | Issuance experience |

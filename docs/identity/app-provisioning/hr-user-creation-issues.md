@@ -54,6 +54,6 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Let's say the Workday attribute `BusinessTitle`, which maps to the Active Directory attribute `jobTitle`, can be null or empty.
 
-- To leave the optional target attribute empty during creation and clear it during future updates, [enable attribute value clearing](clear-attribute-values) for both the source attribute and target mapping. If you configure **Default value if null**, the provisioning service uses that value during creation only.
-- To populate a required target attribute with a nonblank fallback value, use the [Switch](functions-for-customizing-application-data#switch) function. For example, `Switch([BusinessTitle],[BusinessTitle],"","N/A")`.
-- To ignore the null or empty source value instead of clearing the target attribute, use the [IgnoreFlowIfNullOrEmpty](functions-for-customizing-application-data#ignoreflowifnullorempty) function. For example, `IgnoreFlowIfNullOrEmpty([BusinessTitle])`.
+- To leave the optional target attribute empty during creation and clear it during future updates, [enable attribute value clearing](clear-attribute-values.md) for both the source attribute and target mapping. If you configure **Default value if null**, the provisioning service uses that value during creation only.
+- To populate a required target attribute with a nonblank fallback value, use the [Switch](functions-for-customizing-application-data.md#switch) function. For example, `Switch([BusinessTitle],[BusinessTitle],"","N/A")`.
+- To ignore the null or empty source value instead of clearing the target attribute, use the [IgnoreFlowIfNullOrEmpty](functions-for-customizing-application-data.md#ignoreflowifnullorempty) function. For example, `IgnoreFlowIfNullOrEmpty([BusinessTitle])`.

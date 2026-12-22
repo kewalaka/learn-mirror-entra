@@ -35,9 +35,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Route Invited Users to an External Identity Provider - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
-You can invite consumers, business customers, and admins to a Microsoft Entra external tenant. By default, the [invitation redemption flow](../redemption-experience#invitation-redemption-flow) determines how an invited user authenticates. This article describes how to explicitly route an invited user to a configured external identity provider (IdP), such as a social provider, custom OpenID Connect (OIDC) provider, or Security Assertion Markup Language (SAML)/WS-Federation provider.
+You can invite consumers, business customers, and admins to a Microsoft Entra external tenant. By default, the [invitation redemption flow](../redemption-experience.md#invitation-redemption-flow) determines how an invited user authenticates. This article describes how to explicitly route an invited user to a configured external identity provider (IdP), such as a social provider, custom OpenID Connect (OIDC) provider, or Security Assertion Markup Language (SAML)/WS-Federation provider.
 
 Explicit identity provider routing is useful when:
 
@@ -49,11 +49,11 @@ Before you begin, ensure you have an external tenant, registered application, as
 
 ## Prerequisites
 
-- A [Microsoft Entra External ID tenant](how-to-create-external-tenant-portal).
-- A configured external identity provider: [Custom OIDC](how-to-custom-oidc-federation-customers), [Microsoft Entra ID](how-to-entra-id-federation-customers), [SAML/WS-Fed](../direct-federation), or a social provider ([Google](how-to-google-federation-customers), [Facebook](how-to-facebook-federation-customers), [Apple](how-to-apple-federation-customers)).
-- A [registered application](/en-us/entra/identity-platform/quickstart-register-app) in your external tenant.
-- A [user flow](how-to-user-flow-sign-up-sign-in-customers) associated with your application. The user flow is required even if sign-up is disabled. You don't need to add the identity provider to the user flow when you route invited users by using `domain_hint`.
-- The `domain_hint` value for the identity provider, as described in [Issuer acceleration](concept-authentication-methods-customers#issuer-acceleration).
+- A [Microsoft Entra External ID tenant](how-to-create-external-tenant-portal.md).
+- A configured external identity provider: [Custom OIDC](how-to-custom-oidc-federation-customers.md), [Microsoft Entra ID](how-to-entra-id-federation-customers.md), [SAML/WS-Fed](../direct-federation.md), or a social provider ([Google](how-to-google-federation-customers.md), [Facebook](how-to-facebook-federation-customers.md), [Apple](how-to-apple-federation-customers.md)).
+- A [registered application](../../identity-platform/quickstart-register-app.md) in your external tenant.
+- A [user flow](how-to-user-flow-sign-up-sign-in-customers.md) associated with your application. The user flow is required even if sign-up is disabled. You don't need to add the identity provider to the user flow when you route invited users by using `domain_hint`.
+- The `domain_hint` value for the identity provider, as described in [Issuer acceleration](concept-authentication-methods-customers.md#issuer-acceleration).
 
 Important
 
@@ -63,7 +63,7 @@ The `domain_hint` parameter changes authentication routing during invitation red
 
 If you want only explicitly invited users to access your application, disable sign-up in your user flow. This prevents users who aren't invited from creating accounts through self-service registration. Your application still controls authorization for invited users.
 
-For detailed steps on finding your user flow ID and disabling sign-up, see [Disable sign-up in a user flow](how-to-disable-sign-up-user-flow).
+For detailed steps on finding your user flow ID and disabling sign-up, see [Disable sign-up in a user flow](how-to-disable-sign-up-user-flow.md).
 
 ## Invite users
 
@@ -80,7 +80,7 @@ Unlike self-service sign-up users, invited users aren't prompted for additional 
 
 ### Option 1: Use the Microsoft Graph invitation API
 
-Create a user in the External ID tenant using the [Microsoft Graph Invitation API](/en-us/graph/api/invitation-post).
+Create a user in the External ID tenant using the [Microsoft Graph Invitation API](https://learn.microsoft.com/en-us/graph/api/invitation-post).
 
 ```http
 POST https://graph.microsoft.com/v1.0/invitations
@@ -95,7 +95,7 @@ Content-Type: application/json
 
 ### Option 2: Use the admin center
 
-You can also invite users through the Microsoft Entra admin center using the [Invite external user](../../fundamentals/how-to-create-delete-users#invite-an-external-user) option. To use this pattern, disable the default Microsoft invitation email and send your own custom invitation containing the `domain_hint` parameter as described in the next step.
+You can also invite users through the Microsoft Entra admin center using the [Invite external user](../../fundamentals/how-to-create-delete-users.md#invite-an-external-user) option. To use this pattern, disable the default Microsoft invitation email and send your own custom invitation containing the `domain_hint` parameter as described in the next step.
 
 ## Send a custom invitation email with the `domain_hint` parameter
 
@@ -107,7 +107,7 @@ The application route depends on your application. For example:
 https://<app-url>/<sign-in-route>?domain_hint=<identity-provider-domain>
 ```
 
-Use the `domain_hint` value specified for your provider in [Issuer acceleration](concept-authentication-methods-customers#issuer-acceleration). For example, for custom OIDC, use the domain part of the issuer URI. For a Microsoft Entra ID tenant configured as a custom OIDC provider, use the tenant domain, such as `contoso.onmicrosoft.com`.
+Use the `domain_hint` value specified for your provider in [Issuer acceleration](concept-authentication-methods-customers.md#issuer-acceleration). For example, for custom OIDC, use the domain part of the issuer URI. For a Microsoft Entra ID tenant configured as a custom OIDC provider, use the tenant domain, such as `contoso.onmicrosoft.com`.
 
 Include this link in your custom invitation email. For example:
 
@@ -124,7 +124,7 @@ Include this link in your custom invitation email. For example:
 
 Note
 
-If you use the default Microsoft invitation email, the [invitation redemption flow](../redemption-experience#invitation-redemption-flow) determines how the user authenticates and might not route the user to your intended identity provider.
+If you use the default Microsoft invitation email, the [invitation redemption flow](../redemption-experience.md#invitation-redemption-flow) determines how the user authenticates and might not route the user to your intended identity provider.
 
 ## End-user experience
 

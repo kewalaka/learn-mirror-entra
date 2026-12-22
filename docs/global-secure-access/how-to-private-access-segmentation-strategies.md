@@ -34,22 +34,22 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Private Access segmentation strategies for Global Secure Access - Global Secure Access
 
-Microsoft Entra Private Access provides a path from traditional VPN solutions to granular, per-application access. Many organizations begin by replacing their VPN with [Quick Access](how-to-configure-quick-access), which provides broad connectivity to corporate resources. The next step is to segment that broad access into individual applications so that each user only reaches the resources they need.
+Microsoft Entra Private Access provides a path from traditional VPN solutions to granular, per-application access. Many organizations begin by replacing their VPN with [Quick Access](how-to-configure-quick-access.md), which provides broad connectivity to corporate resources. The next step is to segment that broad access into individual applications so that each user only reaches the resources they need.
 
-This article walks through the recommended strategy for transitioning from Quick Access to per-application segmentation, using [Application Discovery](how-to-application-discovery) to inform your segmentation decisions.
+This article walks through the recommended strategy for transitioning from Quick Access to per-application segmentation, using [Application Discovery](how-to-application-discovery.md) to inform your segmentation decisions.
 
 Per-application segmentation aligns with the broader Zero Trust principle of network segmentation and software-defined perimeters. For wider context and planning guidance, see:
 
-- [Secure networks with Zero Trust: Network segmentation and software-defined perimeters](/en-us/security/zero-trust/deploy/networks#1-network-segmentation-and-software-defined-perimeters)
+- [Secure networks with Zero Trust: Network segmentation and software-defined perimeters](https://learn.microsoft.com/en-us/security/zero-trust/deploy/networks#1-network-segmentation-and-software-defined-perimeters)
 - [Microsoft Zero Trust](https://zerotrust.microsoft.com/)
 - [Zero Trust Workshop: Network segmentation guidance (NET_012)](https://microsoft.github.io/zerotrustassessment/docs/workshop-guidance/network/NET_012)
 
 ## Prerequisites
 
-- A Microsoft Entra tenant onboarded to [Microsoft Entra Private Access](concept-private-access).
-- A Microsoft Entra tenant configured with [Quick Access](how-to-configure-quick-access).
+- A Microsoft Entra tenant onboarded to [Microsoft Entra Private Access](concept-private-access.md).
+- A Microsoft Entra tenant configured with [Quick Access](how-to-configure-quick-access.md).
 - Users actively accessing resources through Quick Access so that Application Discovery has traffic data to analyze.
-- One of the following roles: [Global Secure Access Administrator](reference-role-based-permissions#global-secure-access-administrator) or [Application Administrator](reference-role-based-permissions#application-administrator).
+- One of the following roles: [Global Secure Access Administrator](reference-role-based-permissions.md#global-secure-access-administrator) or [Application Administrator](reference-role-based-permissions.md#application-administrator).
 
 ## Understand the segmentation journey
 
@@ -59,8 +59,8 @@ The transition from VPN to per-application segmentation follows a phased approac
 | --- | --- |
 | **Phase 1: VPN modernization** | Deploy Quick Access with broad IP ranges and wildcard FQDNs to replicate VPN-level connectivity. Users can access the same resources they reached through the VPN, and you can decommission the VPN. |
 | **Phase 2: Discovery** | Use Application Discovery to analyze traffic patterns and understand which applications users are accessing through Quick Access. Identify the most-used application segments and the users who access them. |
-| **Phase 3: Segmentation** | Create individual [per-app access](how-to-configure-per-app-access) enterprise applications for high-value or sensitive resources. Assign only the users and groups that require access to each application. |
-| **Phase 4: Governance** | Apply [Conditional Access](how-to-target-resource-private-access-apps) to your segmented applications, manage access with [Microsoft Entra ID Governance](/en-us/entra/id-governance/identity-governance-overview), and continue to monitor access patterns. |
+| **Phase 3: Segmentation** | Create individual [per-app access](how-to-configure-per-app-access.md) enterprise applications for high-value or sensitive resources. Assign only the users and groups that require access to each application. |
+| **Phase 4: Governance** | Apply [Conditional Access](how-to-target-resource-private-access-apps.md) to your segmented applications, manage access with [Microsoft Entra ID Governance](../id-governance/identity-governance-overview.md), and continue to monitor access patterns. |
 
 Tip
 
@@ -68,9 +68,9 @@ Don't attempt to segment all applications at once. Start with the most critical 
 
 ## Phase 1: Modernize your VPN with Quick Access
 
-If you haven't already, [configure Quick Access](how-to-configure-quick-access) with the IP ranges and FQDNs that your VPN currently provides access to. Quick Access gives users broad connectivity similar to a VPN but through Microsoft Entra Private Access.
+If you haven't already, [configure Quick Access](how-to-configure-quick-access.md) with the IP ranges and FQDNs that your VPN currently provides access to. Quick Access gives users broad connectivity similar to a VPN but through Microsoft Entra Private Access.
 
-Most customers also configure [Private DNS](concept-private-name-resolution) at this stage so users can reach internal resources by name. Configure your private DNS suffixes alongside Quick Access to replicate the name resolution behavior that users expect from a VPN.
+Most customers also configure [Private DNS](concept-private-name-resolution.md) at this stage so users can reach internal resources by name. Configure your private DNS suffixes alongside Quick Access to replicate the name resolution behavior that users expect from a VPN.
 
 At this stage, all users who are assigned to Quick Access can reach any resource within the defined ranges. This broad access is intentional — it ensures a smooth transition from VPN without disrupting user productivity.
 
@@ -78,7 +78,7 @@ At this stage, all users who are assigned to Quick Access can reach any resource
 
 After users have been accessing resources through Quick Access, use Application Discovery to understand traffic patterns.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Secure Access Administrator](reference-role-based-permissions#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Secure Access Administrator](reference-role-based-permissions.md#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Applications** &gt; **Application Discovery**.
 3. Review the discovered application segments, sorted by the number of users.
 
@@ -88,7 +88,7 @@ Focus on identifying:
 - **Sensitive applications** — Resources such as financial systems, HR platforms, or administrative tools that should be restricted to specific teams. For example, only the finance team should access SAP, and only HR staff should reach the HR management system.
 - **Application groupings** — Multiple application segments that belong to the same application. A single application might span several FQDNs, IP addresses, or ports. For example, Active Directory Domain Services (AD DS) for a specific site might include multiple domain controllers across several TCP and UDP ports.
 
-For detailed guidance on interpreting Application Discovery data, see [Application Discovery for Global Secure Access](how-to-application-discovery).
+For detailed guidance on interpreting Application Discovery data, see [Application Discovery for Global Secure Access](how-to-application-discovery.md).
 
 ## Phase 3: Segment access by application
 
@@ -102,7 +102,7 @@ After you identify the applications to segment, create individual enterprise app
 4. Review the application segments and add or remove segments as needed.
 5. Select **Save**.
 
-For complete steps, see [Create a new application](how-to-application-discovery#create-a-new-application) in the Application Discovery article.
+For complete steps, see [Create a new application](how-to-application-discovery.md#create-a-new-application) in the Application Discovery article.
 
 ### Assign users and groups with least privilege
 
@@ -154,7 +154,7 @@ After you create segmented applications, apply Conditional Access policies to ea
 - **Require compliant devices** for applications that handle confidential data.
 - **Block access from risky sign-ins** using Microsoft Entra ID Protection signals.
 
-For most environments, the recommended baseline is to apply the Conditional Access guidance in [Apply Conditional Access to Private Access apps](how-to-target-resource-private-access-apps) consistently across your segmented applications. Avoid creating many individual, app-specific policies unless a specific use case requires it — broad, well-tested policies are easier to operate and audit than dozens of one-off configurations. Reserve app-specific policies for cases where the data sensitivity, regulatory requirements, or user population of an application genuinely differs from the rest of your environment.
+For most environments, the recommended baseline is to apply the Conditional Access guidance in [Apply Conditional Access to Private Access apps](how-to-target-resource-private-access-apps.md) consistently across your segmented applications. Avoid creating many individual, app-specific policies unless a specific use case requires it — broad, well-tested policies are easier to operate and audit than dozens of one-off configurations. Reserve app-specific policies for cases where the data sensitivity, regulatory requirements, or user population of an application genuinely differs from the rest of your environment.
 
 ## Govern access and continue monitoring
 
@@ -162,11 +162,11 @@ Segmentation isn't a one-time activity. After you segment applications, use gove
 
 ### Govern access with Microsoft Entra ID Governance
 
-Manage who has access to your segmented enterprise applications by using [Microsoft Entra ID Governance](/en-us/entra/id-governance/identity-governance-overview):
+Manage who has access to your segmented enterprise applications by using [Microsoft Entra ID Governance](../id-governance/identity-governance-overview.md):
 
-- Use [access packages](/en-us/entra/id-governance/entitlement-management-overview) to bundle related Private Access enterprise applications and grant access through self-service requests with approval workflows.
-- Configure [access reviews](/en-us/entra/id-governance/access-reviews-overview) so application owners regularly recertify who needs access.
-- Use [lifecycle workflows](/en-us/entra/id-governance/what-are-lifecycle-workflows) to automatically remove access when users change roles or leave the organization.
+- Use [access packages](../id-governance/entitlement-management-overview.md) to bundle related Private Access enterprise applications and grant access through self-service requests with approval workflows.
+- Configure [access reviews](../id-governance/access-reviews-overview.md) so application owners regularly recertify who needs access.
+- Use [lifecycle workflows](../id-governance/what-are-lifecycle-workflows.md) to automatically remove access when users change roles or leave the organization.
 
 This approach scales segmentation: instead of manually managing user and group assignments on each enterprise application, owners request access through packages and reviews keep assignments accurate over time.
 

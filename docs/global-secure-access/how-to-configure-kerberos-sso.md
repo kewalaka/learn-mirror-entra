@@ -45,14 +45,14 @@ Before you get started with single sign-on, make sure your environment is ready.
 - An Active Directory forest. The guide uses a forest domain name that can be publicly resolved. However, a publicly resolved domain isn't a requirement.
 - You enabled the Microsoft Entra Private Access forwarding profile.
 - The latest version of the Microsoft Entra Private Access connector is installed on a Windows server that has access to your domain controllers.
-- The latest version of the Global Secure Access client. For more information on the client, see [Global Secure Access clients](concept-clients).
+- The latest version of the Global Secure Access client. For more information on the client, see [Global Secure Access clients](concept-clients.md).
 - Servers running Active Directory have a supported version of Windows Server installed.
 
 ### Publish resources for use with single sign-on
 
 To test single sign-on, create a new enterprise application that publishes a file share. Using an enterprise application to publish your file share lets you assign a Conditional Access policy to the resource and enforce extra security controls, such as multifactor authentication.
 
-1. Sign in to [Microsoft Entra](https://entra.microsoft.com/) as at least a [Application Administrator](reference-role-based-permissions#application-administrator).
+1. Sign in to [Microsoft Entra](https://entra.microsoft.com/) as at least a [Application Administrator](reference-role-based-permissions.md#application-administrator).
 2. Browse to **Global Secure Access** &gt; **Applications** &gt; **Enterprise Applications**.
 3. Select **New Application**.
 4. Add a new app segment with the IP of your file server using port `445/TCP` and then select **Save**. The Server Message Block (SMB) protocol uses the port.
@@ -62,18 +62,18 @@ To test single sign-on, create a new enterprise application that publishes a fil
 
 Extra configuration beyond this guide isn't needed if users use passwords to sign in to Windows.
 
-Microsoft Entra ID joined devices rely on the Active Directory domain and user information synchronized by Microsoft Entra ID Connect. The Windows domain controller locator finds the domain controllers because of the synchronization. The user’s User Principal Name (UPN) and password are used to request a Kerberos Ticket Granting Ticket (TGT). For more information about this flow, see [How SSO to on-premises resources works on Microsoft Entra joined devices](../identity/devices/device-sso-to-on-premises-resources).
+Microsoft Entra ID joined devices rely on the Active Directory domain and user information synchronized by Microsoft Entra ID Connect. The Windows domain controller locator finds the domain controllers because of the synchronization. The user’s User Principal Name (UPN) and password are used to request a Kerberos Ticket Granting Ticket (TGT). For more information about this flow, see [How SSO to on-premises resources works on Microsoft Entra joined devices](../identity/devices/device-sso-to-on-premises-resources.md).
 
 ## Microsoft Entra ID joined and Microsoft Entra ID hybrid joined devices – Windows Hello for Business single sign-on
 
 Extra configuration beyond this guide is required for Windows Hello for Business.
 
-Deployment of Hybrid Cloud Kerberos Trust with Microsoft Entra ID is recommended. Devices using cloud Kerberos trust get a TGT ticket that is used for single sign-on. For more information about cloud Kerberos trust, see [Enable passwordless security key sign-in to on-premises resources by using Microsoft Entra ID](../identity/authentication/howto-authentication-passwordless-security-key-on-premises#use-sso-to-sign-in-to-on-premises-resources-by-using-fido2-keys).
+Deployment of Hybrid Cloud Kerberos Trust with Microsoft Entra ID is recommended. Devices using cloud Kerberos trust get a TGT ticket that is used for single sign-on. For more information about cloud Kerberos trust, see [Enable passwordless security key sign-in to on-premises resources by using Microsoft Entra ID](../identity/authentication/howto-authentication-passwordless-security-key-on-premises.md#use-sso-to-sign-in-to-on-premises-resources-by-using-fido2-keys).
 
 To deploy Windows Hello for Business cloud Kerberos trust with on-premises Active Directory, complete the following steps:
 
-1. Create the Microsoft Entra ID Kerberos server object. For more information about creating the object, see [Install the AzureADHybridAuthenticationManagement module](../identity/authentication/howto-authentication-passwordless-security-key-on-premises#install-the-azureadhybridauthenticationmanagement-module).
-2. Enable WHfB Cloud Trust on your devices using Intune or Group Policies. For more information about enabling WHfB, see [Cloud Kerberos trust deployment guide](/en-us/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust?tabs=intune#configure-windows-hello-for-business-policy).
+1. Create the Microsoft Entra ID Kerberos server object. For more information about creating the object, see [Install the AzureADHybridAuthenticationManagement module](../identity/authentication/howto-authentication-passwordless-security-key-on-premises.md#install-the-azureadhybridauthenticationmanagement-module).
+2. Enable WHfB Cloud Trust on your devices using Intune or Group Policies. For more information about enabling WHfB, see [Cloud Kerberos trust deployment guide](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust?tabs=intune#configure-windows-hello-for-business-policy).
 
 ## Publish domain controllers
 
@@ -98,9 +98,9 @@ The Domain Controller ports are required to enable SSO to on-premises resources.
 
 Note
 
-The guide focuses on enabling SSO to on-premises resources and excludes configuration required for Windows domain-joined clients to perform domain operations (password change, Group Policy). For more information about Windows network port requirements including support for legacy versions of Windows Server, see [Service overview and network port requirements for Windows](/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements)
+The guide focuses on enabling SSO to on-premises resources and excludes configuration required for Windows domain-joined clients to perform domain operations (password change, Group Policy). For more information about Windows network port requirements including support for legacy versions of Windows Server, see [Service overview and network port requirements for Windows](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements)
 
-1. Sign in to [Microsoft Entra](https://entra.microsoft.com/) as at least a [Application Administrator](reference-role-based-permissions#application-administrator).
+1. Sign in to [Microsoft Entra](https://entra.microsoft.com/) as at least a [Application Administrator](reference-role-based-permissions.md#application-administrator).
 2. Browse to **Global Secure Access** &gt; **Applications** &gt; **Enterprise Applications**.
 3. Select **New Application** to create a new application to publish your Domain Controllers.
 4. Select **Add application segment** and then add all of your Domain Controllers’ IPs or Fully Qualified Domain Names (FQDNs) and ports as per the table. Only the Domain Controllers in the Active Directory site where the Private Access connectors are located should be published.
@@ -113,7 +113,7 @@ Once the enterprise application is created, browse back to the app and select **
 
 ## Publish DNS suffixes
 
-Configure private DNS so the Global Secure Access clients can resolve private DNS names. Private DNS names are required for single sign-on. The clients use them to access published on-premises resources. For more information about Private DNS with Quick Access, see [how-to-configure-quick-access.md#add-private-dns-suffixes](how-to-configure-quick-access).
+Configure private DNS so the Global Secure Access clients can resolve private DNS names. Private DNS names are required for single sign-on. The clients use them to access published on-premises resources. For more information about Private DNS with Quick Access, see [how-to-configure-quick-access.md#add-private-dns-suffixes](how-to-configure-quick-access.md).
 
 1. Browse to **Global Secure Access** &gt; **Applications** &gt; **Quick Access**.
 2. Select the **Private DNS** tab and then select **Enable Private DNS**.
@@ -124,7 +124,7 @@ Configure private DNS so the Global Secure Access clients can resolve private DN
 
 This diagram demonstrates how Microsoft Entra Private Access works when trying to access an SMB file share from a Windows device that is configured with Windows Hello for Business + Cloud Trust. In this example, the admin has configured Quick Access Private DNS and two enterprise apps - one for the Domain Controllers and one for the SMB file share.
 
-[![Diagram of Microsoft Entra Private Access using Kerberos SSO for SMB file share.](media/how-to-configure-kerberos-sso/private-access-kerberos-sso-to-smb.png)](media/how-to-configure-kerberos-sso/private-access-kerberos-sso-to-smb.png#lightbox)
+[![Diagram of Microsoft Entra Private Access using Kerberos SSO for SMB file share.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-kerberos-sso/private-access-kerberos-sso-to-smb.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-kerberos-sso/private-access-kerberos-sso-to-smb.png#lightbox)
 
 | Step | Description |
 | --- | --- |
@@ -140,7 +140,7 @@ This diagram demonstrates how Microsoft Entra Private Access works when trying t
 
 Microsoft Entra ID joined devices using password authentication rely on attributes being synchronized by Microsoft Entra ID Connect. Make sure the attributes `onPremisesDomainName`, `onPremisesUserPrincipalName`, and `onPremisesSamAccountName` have the right values. Use Graph Explorer and PowerShell to check the values.
 
-If these values aren't present, check your Microsoft Entra ID Connect synchronization settings and validate these attributes are being synchronized. For more information about attribute synchronization, see [Microsoft Entra Connect Sync: Attributes synchronized to Microsoft Entra ID](../identity/hybrid/connect/reference-connect-sync-attributes-synchronized).
+If these values aren't present, check your Microsoft Entra ID Connect synchronization settings and validate these attributes are being synchronized. For more information about attribute synchronization, see [Microsoft Entra Connect Sync: Attributes synchronized to Microsoft Entra ID](../identity/hybrid/connect/reference-connect-sync-attributes-synchronized.md).
 
 If using Windows Hello for Business to sign in, complete the following verification steps from a nonelevated command prompt:
 
@@ -152,8 +152,8 @@ If using Windows Hello for Business to sign in, complete the following verificat
 
     Verify the attributes have `YES` as values:
 
-    - `PRT` should be present. For more information about `PRT`, see [Troubleshoot primary refresh token issues on Windows devices](../identity/devices/troubleshoot-primary-refresh-token).
-    - `OnPremTgt`: *YES* indicates Entra Kerberos is correctly configured and the user has been issued a partial TGT for SSO to on-premises resources. For more information about configuring cloud Kerberos trust, see [Passwordless security key sign-in to on-premises resources](../identity/authentication/howto-authentication-passwordless-security-key-on-premises#install-the-azureadhybridauthenticationmanagement-module).
+    - `PRT` should be present. For more information about `PRT`, see [Troubleshoot primary refresh token issues on Windows devices](../identity/devices/troubleshoot-primary-refresh-token.md).
+    - `OnPremTgt`: *YES* indicates Entra Kerberos is correctly configured and the user has been issued a partial TGT for SSO to on-premises resources. For more information about configuring cloud Kerberos trust, see [Passwordless security key sign-in to on-premises resources](../identity/authentication/howto-authentication-passwordless-security-key-on-premises.md#install-the-azureadhybridauthenticationmanagement-module).
 2. Run the `klist cloud_debug` command.
 
     ```cmd

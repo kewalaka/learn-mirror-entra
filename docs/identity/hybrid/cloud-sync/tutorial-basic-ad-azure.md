@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This tutorial walks you through creating a basic Active Directory environment.
 
-![Diagram that shows a basic Microsoft Entra environment.](../../../includes/governance/media/tutorial-single-forest/diagram-2.png)
+![Diagram that shows a basic Microsoft Entra environment.](https://learn.microsoft.com/en-us/entra/includes/governance/media/tutorial-single-forest/diagram-2.png)
 
 You can use the environment you create in the tutorial to test various aspects of hybrid identity scenarios. This is a prerequisite for some of the tutorials. If you have an existing Active Directory environment, you can use that as a substitute. This information is provided for individuals are starting from nothing.
 
@@ -44,8 +44,8 @@ You can use the environment you create in the tutorial to test various aspects o
 
 The following are prerequisites required for completing this tutorial
 
-- A computer with [Hyper-V](/en-us/windows-server/virtualization/hyper-v/hyper-v-technology-overview) installed. It's suggested to do this on either a [Windows 10](/en-us/virtualization/hyper-v-on-windows/about/supported-guest-os) or a [Windows Server 2022](/en-us/windows-server/virtualization/hyper-v/supported-windows-guest-operating-systems-for-hyper-v-on-windows) computer.
-- An [external network adapter](/en-us/virtualization/hyper-v-on-windows/quick-start/connect-to-network) to allow the virtual machine to communicate with the internet.
+- A computer with [Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/hyper-v-technology-overview) installed. It's suggested to do this on either a [Windows 10](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/about/supported-guest-os) or a [Windows Server 2022](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/supported-windows-guest-operating-systems-for-hyper-v-on-windows) computer.
+- An [external network adapter](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/quick-start/connect-to-network) to allow the virtual machine to communicate with the internet.
 - An [Azure subscription](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)
 - A copy of Windows Server 2022
 - [Microsoft .NET framework 4.7.1](https://dotnet.microsoft.com/download/dotnet-framework/net471)
@@ -228,7 +228,7 @@ Now you need to create a Microsoft Entra tenant so that you can synchronize our 
 
 Now that you have a Microsoft Entra tenant, you create a Hybrid Identity Administrator account. To create the Hybrid Identity Administrator account do the following.
 
-1. Under **Manage**, select **Users**.![Screenshot that shows the &quot;Overview&quot; menu with &quot;Users&quot; selected.](../../../includes/governance/media/tutorial-single-forest/administrator-1.png)
+1. Under **Manage**, select **Users**.![Screenshot that shows the &quot;Overview&quot; menu with &quot;Users&quot; selected.](https://learn.microsoft.com/en-us/entra/includes/governance/media/tutorial-single-forest/administrator-1.png)
 2. Select **All users** and then select **+ New user**.
 3. Provide a name and username for this user. This is your Hybrid Identity Administrator for the tenant. Change the **Directory role** to **Hybrid Identity Administrator.** You can also show the temporary password. When you're done, select **Create**.
 4. Once this has completed, open a new web browser and sign-in to myapps.microsoft.com using the new Hybrid Identity Administrator account and the temporary password.
@@ -236,7 +236,7 @@ Now that you have a Microsoft Entra tenant, you create a Hybrid Identity Adminis
 
 ## Optional: Another server and forest
 
-The following is an optional section that provides steps to creating another server and or forest. This can be used in some of the more advanced tutorials such as [Pilot for Microsoft Entra Connect to cloud sync](tutorial-pilot-aadc-aadccp).
+The following is an optional section that provides steps to creating another server and or forest. This can be used in some of the more advanced tutorials such as [Pilot for Microsoft Entra Connect to cloud sync](tutorial-pilot-aadc-aadccp.md).
 
 If you only need another server, you can stop after the - **Create the virtual machine** step and join the server to the existing domain that you previously created.
 

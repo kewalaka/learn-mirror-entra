@@ -56,7 +56,7 @@ To view Activity Logs for applications, you need:
 
 Only certain events recorded in the Activity Logs are needed to see application permission activity. To view all events using the Microsoft Entra admin center, Take the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with at least a [Reports reader](../role-based-access-control/permissions-reference#reports-reader) role
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with at least a [Reports reader](../role-based-access-control/permissions-reference.md#reports-reader) role
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. In the left-hand navigation underneath **Activity**, browse to **Audit logs**.
 4. Filter the audit logs by using the information included in the Audit logs section to select only the needed logs to view permission activity for your applications.
@@ -68,7 +68,7 @@ It can be helpful to deep dive into the activity of a resource application to se
 
 To view the activity logs for a resource application:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with at least a [Reports reader](../role-based-access-control/permissions-reference#reports-reader) role
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with at least a [Reports reader](../role-based-access-control/permissions-reference.md#reports-reader) role
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Search for the resource application that owns the permission. For example, if you want to view which applications were awarded the Microsoft Graph `Mail.Read` permission in the last 30 days, search for *Microsoft Graph*.
 4. In the left-hand navigation underneath **Activity**, browse to **Audit logs**.

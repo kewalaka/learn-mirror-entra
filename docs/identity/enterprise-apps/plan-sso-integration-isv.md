@@ -42,7 +42,7 @@ SSO planning for independent software vendors (ISVs) differs from organizational
 
 This deployment approach is the "design once, configure per tenant" model. Decisions you make early shape how well you support diverse customers. Weak planning leads to onboarding friction, more support work, and lost enterprise sales.
 
-To plan well, first understand the basics. For background, see [What is single sign-on (SSO)](what-is-single-sign-on) and [Understand Microsoft's SSO model](understand-microsoft-sso-model).
+To plan well, first understand the basics. For background, see [What is single sign-on (SSO)](what-is-single-sign-on.md) and [Understand Microsoft's SSO model](understand-microsoft-sso-model.md).
 
 ## Start here: Recommended defaults for most SaaS ISVs
 
@@ -68,7 +68,7 @@ The separation between the application object and service principals lets your a
 
 **Critical implication for ISVs:** Protocol configuration lives in the service principal. So your app must tolerate different SSO protocols and claim mappings across tenants. One customer might use SAML with specific attribute mappings. Another might use OIDC with different claims. Your app architecture must handle this variation gracefully.
 
-For detailed explanation of this model, see [Application objects and service principals](../../identity-platform/app-objects-and-service-principals) and [Single-tenant vs multitenant apps](../../identity-platform/single-and-multi-tenant-apps).
+For detailed explanation of this model, see [Application objects and service principals](../../identity-platform/app-objects-and-service-principals.md) and [Single-tenant vs multitenant apps](../../identity-platform/single-and-multi-tenant-apps.md).
 
 ## Decide your tenancy model
 
@@ -84,7 +84,7 @@ For detailed explanation of this model, see [Application objects and service pri
 - Multitenancy is required for scalable enterprise distribution and gallery inclusion.
 - Gallery publishing requires multitenant architecture to serve diverse customers.
 
-The choice between single-tenant and multitenant architecture is hard to change after customers start using your app. For full guidance, see [Single-tenant vs multitenant apps](../../identity-platform/single-and-multi-tenant-apps).
+The choice between single-tenant and multitenant architecture is hard to change after customers start using your app. For full guidance, see [Single-tenant vs multitenant apps](../../identity-platform/single-and-multi-tenant-apps.md).
 
 ## Define your application architecture and sign-in patterns
 
@@ -103,7 +103,7 @@ Note
 
 If you choose incorrectly: Misaligned architecture and protocol choices often require significant rework during validation and can delay gallery publishing.
 
-For detailed guidance on application types and authentication patterns, see [Microsoft identity platform app types](../../identity-platform/v2-app-types) and [OAuth 2.0 authorization code flow](../../identity-platform/v2-oauth2-auth-code-flow).
+For detailed guidance on application types and authentication patterns, see [Microsoft identity platform app types](../../identity-platform/v2-app-types.md) and [OAuth 2.0 authorization code flow](../../identity-platform/v2-oauth2-auth-code-flow.md).
 
 ## Review protocol-specific planning considerations
 
@@ -113,7 +113,7 @@ For detailed guidance on application types and authentication patterns, see [Mic
 
 **Your protocol choice directly affects validation success and Test ID generation.** Apps that use recommended patterns and protocols usually pass Microsoft Entra validation faster. Nonstandard choices might need extra validation cycles.
 
-For a detailed comparison and decision framework, see [SAML vs OpenID Connect: Choose the right SSO protocol](saml-vs-oidc-decision-guide).
+For a detailed comparison and decision framework, see [SAML vs OpenID Connect: Choose the right SSO protocol](saml-vs-oidc-decision-guide.md).
 
 ## Plan customer configuration and onboarding experience
 
@@ -126,7 +126,7 @@ For a detailed comparison and decision framework, see [SAML vs OpenID Connect: C
 - Plan how customers will obtain and validate configuration values
 - Test the onboarding process with multiple customer scenarios
 
-Poor onboarding design directly impacts customer adoption and support overhead. For configuration concepts, see [App registration concepts](../../identity-platform/quickstart-register-app), [SAML metadata documentation](../../identity-platform/single-sign-on-saml-protocol), and [Redirect URI guidance](../../identity-platform/reply-url).
+Poor onboarding design directly impacts customer adoption and support overhead. For configuration concepts, see [App registration concepts](../../identity-platform/quickstart-register-app.md), [SAML metadata documentation](../../identity-platform/single-sign-on-saml-protocol.md), and [Redirect URI guidance](../../identity-platform/reply-url.md).
 
 ## Plan claims, identity data, and authorization mapping
 
@@ -139,7 +139,7 @@ Poor onboarding design directly impacts customer adoption and support overhead. 
 - Test your application with minimal and rich claim scenarios
 - Document fallback behavior for missing optional claims
 
-For claims and token concepts, see [Tokens and claims overview](../../identity-platform/security-tokens), [ID tokens](../../identity-platform/id-tokens), and [Security tokens](../../identity-platform/access-tokens).
+For claims and token concepts, see [Tokens and claims overview](../../identity-platform/security-tokens.md), [ID tokens](../../identity-platform/id-tokens.md), and [Security tokens](../../identity-platform/access-tokens.md).
 
 ## Plan sign-out, lifecycle, and long-term operations
 
@@ -152,7 +152,7 @@ For claims and token concepts, see [Tokens and claims overview](../../identity-p
 - Account deactivation and cleanup
 - Token refresh and expiration handling
 
-For implementation guidance, see [OpenID Connect logout documentation](../../identity-platform/v2-protocols-oidc#send-a-sign-out-request) and SAML sign-out references in the [SAML protocol documentation](../../identity-platform/single-sign-on-saml-protocol).
+For implementation guidance, see [OpenID Connect logout documentation](../../identity-platform/v2-protocols-oidc.md#send-a-sign-out-request) and SAML sign-out references in the [SAML protocol documentation](../../identity-platform/single-sign-on-saml-protocol.md).
 
 ## Prepare for validation and gallery publishing
 
@@ -167,7 +167,7 @@ For implementation guidance, see [OpenID Connect logout documentation](../../ide
 
 **Apps that follow established patterns usually pass validation faster.** Poor planning decisions often show up as validation failures that need significant rework.
 
-For publishing guidance and validation requirements, see the [Microsoft Entra application gallery documentation](v2-howto-app-gallery-listing).
+For publishing guidance and validation requirements, see the [Microsoft Entra application gallery documentation](v2-howto-app-gallery-listing.md).
 
 ## SSO planning readiness checklist
 

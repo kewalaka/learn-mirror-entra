@@ -45,7 +45,7 @@ Single-instance agent identities are in preview. This preview is provided withou
 ## Prerequisites
 
 - A Microsoft Entra tenant enabled for single-instance provisioning in Microsoft Graph. Confirm preview availability and tenant enablement with your Microsoft representative before you begin. To request tokens after setup, also confirm that single-instance authentication is enabled; provisioning and authentication are enabled separately.
-- An account authorized to create and update agent identity blueprints and agent identities, such as an [Agent ID Administrator](../identity/role-based-access-control/permissions-reference#agent-id-administrator).
+- An account authorized to create and update agent identity blueprints and agent identities, such as an [Agent ID Administrator](../identity/role-based-access-control/permissions-reference.md#agent-id-administrator).
 - A separate, single-tenant public management app with administrator consent for the delegated Microsoft Graph permissions `AgentIdentityBlueprint.ReadWrite.All` and `AgentIdentity.ReadWrite.All`, or permission to set up the management client.
 - An administrator who can grant consent to the management app's Graph permissions.
 - The object ID of a user who can be assigned as the blueprint's sponsor. The examples also assign that user as an owner.
@@ -66,7 +66,7 @@ Before creating objects, agree on the following handoff. Management consent and 
 | Developer or authorized operator. | Complete the registration steps below. | The blueprint object ID, agent identity object ID, and shared client ID are recorded. |
 | API owner and consent administrator. | Supply the API identifiers and approve the permissions required by the calling tutorial. | The required runtime grants are verified before the first API call. |
 
-Send the administrator your tenant ID, management client ID, and requested API permissions. Keep the [identifier worksheet](key-concepts#record-the-identifiers-for-your-scenario) alongside the setup steps.
+Send the administrator your tenant ID, management client ID, and requested API permissions. Keep the [identifier worksheet](key-concepts.md#record-the-identifiers-for-your-scenario) alongside the setup steps.
 
 If you're following a local HTTPS tutorial, also confirm that the development HTTPS certificate is trusted on your machine before browser sign-in. Follow your organization's trust process rather than disabling TLS validation.
 
@@ -74,12 +74,12 @@ If you're following a local HTTPS tutorial, also confirm that the development HT
 
 The management client signs in an administrator or authorized operator to create the agent's registration. It's separate from the agent's runtime identity. An existing Azure CLI sign-in doesn't establish this management context.
 
-1. [Register an application](../identity-platform/quickstart-register-app) in the same tenant. Select **Accounts in this organizational directory only**. Under **Authentication**, add the **Mobile and desktop applications** platform with the redirect URI `http://localhost`.
+1. [Register an application](../identity-platform/quickstart-register-app.md) in the same tenant. Select **Accounts in this organizational directory only**. Under **Authentication**, add the **Mobile and desktop applications** platform with the redirect URI `http://localhost`.
 2. Under **API permissions**, add these **Microsoft Graph &gt; Delegated permissions**:
 
     - `AgentIdentityBlueprint.ReadWrite.All`.
     - `AgentIdentity.ReadWrite.All`.
-3. Have an authorized administrator grant consent to these permissions. For information about admin consent, see [Permissions and consent in the Microsoft identity platform](../identity-platform/permissions-consent-overview).
+3. Have an authorized administrator grant consent to these permissions. For information about admin consent, see [Permissions and consent in the Microsoft identity platform](../identity-platform/permissions-consent-overview.md).
 4. Install the Microsoft Graph PowerShell authentication module and sign in with the management app. `Connect-MgGraph` opens a browser for the signed-in user:
 
     ```powershell
@@ -100,7 +100,7 @@ The management client signs in an administrator or authorized operator to create
 
     Confirm that `Account`, `TenantId`, and `ClientId` identify the intended operator, tenant, and management app, and that `Scopes` includes both permissions. If a scope is missing or consent is requested again, stop and have an authorized administrator verify the app registration and consent before continuing.
 
-On Windows, if `Connect-MgGraph` fails before sign-in with **A window handle must be configured**, use the [documented browser sign-in option](/en-us/powershell/module/microsoft.graph.authentication/set-mggraphoption) for your custom management client:
+On Windows, if `Connect-MgGraph` fails before sign-in with **A window handle must be configured**, use the [documented browser sign-in option](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.authentication/set-mggraphoption) for your custom management client:
 
 ```powershell
 Set-MgGraphOption -DisableLoginByWAM $true
@@ -124,7 +124,7 @@ $blueprintObjectId = $blueprint.id
 $agentClientId = $blueprint.appId
 ```
 
-For later requests, use the method, full URI, headers, and JSON body shown in each HTTP example. Omit `-Body` for a GET request. The module supplies the authorization header. For command syntax, see [Invoke-MgGraphRequest](/en-us/powershell/module/microsoft.graph.authentication/invoke-mggraphrequest).
+For later requests, use the method, full URI, headers, and JSON body shown in each HTTP example. Omit `-Body` for a GET request. The module supplies the authorization header. For command syntax, see [Invoke-MgGraphRequest](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.authentication/invoke-mggraphrequest).
 
 If registration or consent is denied, ask your tenant administrator to complete this setup. Don't grant these management permissions to the agent to work around an authorization error.
 
@@ -202,7 +202,7 @@ Don't provision a new identity for each installation, process, or user session. 
 
 For authorization code flow, register the redirect URI under the platform that matches the client. A confidential client uses `web`; a public client uses `publicClient`.
 
-The [browser-based administrator consent procedure](authenticate-single-instance-agent#grant-application-permissions) also requires a `web` redirect URI, even for an agent that only uses client credentials at runtime. The redirect handles the consent callback, not the client credentials token request. Skip this section only if neither authorization code flow nor browser-based administrator consent is needed.
+The [browser-based administrator consent procedure](authenticate-single-instance-agent.md#grant-application-permissions) also requires a `web` redirect URI, even for an agent that only uses client credentials at runtime. The redirect handles the consent callback, not the client credentials token request. Skip this section only if neither authorization code flow nor browser-based administrator consent is needed.
 
 1. Read the current redirect configuration:
 
@@ -239,9 +239,9 @@ The same blueprint can register both platforms. Each authorization request uses 
 
 For local confidential-client testing, register only the public certificate on the blueprint. The runtime keeps the private key for authentication.
 
-Skip this section for a public-only client. For an Azure-hosted agent using managed identity federation, [configure the federated credential](create-blueprint#configure-credentials-for-the-agent-identity-blueprint) instead, then continue with **Declare the API permissions**.
+Skip this section for a public-only client. For an Azure-hosted agent using managed identity federation, [configure the federated credential](create-blueprint.md#configure-credentials-for-the-agent-identity-blueprint) instead, then continue with **Declare the API permissions**.
 
-For a Windows development machine, you can [create a self-signed certificate](../identity-platform/howto-create-self-signed-certificate) and export its public certificate and password-protected PFX. Keep the PFX outside your source tree. Use the Base64-encoded DER public certificate for `key` below, not the PFX or a PEM file's header and footer. For example:
+For a Windows development machine, you can [create a self-signed certificate](../identity-platform/howto-create-self-signed-certificate.md) and export its public certificate and password-protected PFX. Keep the PFX outside your source tree. Use the Base64-encoded DER public certificate for `key` below, not the PFX or a PEM file's header and footer. For example:
 
 ```powershell
 $publicCertificate = Get-PfxCertificate -FilePath "<absolute-path-to-public-cer>"
@@ -277,7 +277,7 @@ Paste `$publicCertificateBase64` into the registration request. The public value
 
     A successful update returns `204 No Content`. Never upload the private key or distribute it with a public client.
 
-For certificate format and client assertion guidance, see [Microsoft identity platform certificate credentials](../identity-platform/certificate-credentials).
+For certificate format and client assertion guidance, see [Microsoft identity platform certificate credentials](../identity-platform/certificate-credentials.md).
 
 ## Declare the API permissions
 
@@ -319,7 +319,7 @@ Declare only the permissions the agent needs. Use `Scope` for a delegated permis
 
 These declarations don't grant access. User or administrator consent grants delegated permissions, and an administrator grants application permissions. Grants belong to the Agent ID directly.
 
-If the agent also receives calls from a front-end application, [expose an identifier URI and delegated scope on the blueprint](create-blueprint#configure-identifier-uri-and-scope). Preserve any existing API scopes and set `requestedAccessTokenVersion` to `2`. The front end requests that scope to obtain a token whose audience is the shared client ID.
+If the agent also receives calls from a front-end application, [expose an identifier URI and delegated scope on the blueprint](create-blueprint.md#configure-identifier-uri-and-scope). Preserve any existing API scopes and set `requestedAccessTokenVersion` to `2`. The front end requests that scope to obtain a token whose audience is the shared client ID.
 
 ## Troubleshoot Graph requests
 
@@ -331,4 +331,4 @@ If a request fails, inspect the HTTP status and the Graph error response before 
 | `401 Unauthorized` | Acquire a valid access token for Microsoft Graph and send it in the `Authorization` header. |
 | `403 Forbidden` | Confirm the management app has the required delegated permissions and admin consent, the signed-in user is authorized for the operation, and the tenant is enabled for the preview. |
 
-For details, see [Microsoft Graph error responses](/en-us/graph/errors). When you contact an administrator or Microsoft support, include the HTTP status, error code, and `request-id` response header. Don't include access tokens or other credentials.
+For details, see [Microsoft Graph error responses](https://learn.microsoft.com/en-us/graph/errors). When you contact an administrator or Microsoft support, include the HTTP status, error code, and `request-id` response header. Don't include access tokens or other credentials.

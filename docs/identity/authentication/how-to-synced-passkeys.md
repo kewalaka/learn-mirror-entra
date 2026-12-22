@@ -55,14 +55,14 @@ Based on learnings from hundreds of millions of consumer users of Microsoft acco
 - Synced passkeys are **14x faster compared to a password and traditional MFA combination: 3 seconds instead of 69 seconds.**
 - Users are **3x more successful signing in with a synced passkey than with legacy authentication methods (95% vs 30%).**
 
-Synced passkeys don't support attestation. For most users outside highly regulated environments or without access to sensitive systems, synced passkeys offer a convenient, low-cost alternative to traditional MFA. For admins and highly privileged users, consider device-bound passkeys such as [FIDO2 security keys](how-to-register-passkey-with-security-key) or [passkeys in Microsoft Authenticator](how-to-enable-authenticator-passkey).
+Synced passkeys don't support attestation. For most users outside highly regulated environments or without access to sensitive systems, synced passkeys offer a convenient, low-cost alternative to traditional MFA. For admins and highly privileged users, consider device-bound passkeys such as [FIDO2 security keys](how-to-register-passkey-with-security-key.md) or [passkeys in Microsoft Authenticator](how-to-enable-authenticator-passkey.md).
 
-For a comparison of passkey types, see [Passkeys (FIDO2) authentication method in Microsoft Entra ID](concept-authentication-passkeys-fido2).
+For a comparison of passkey types, see [Passkeys (FIDO2) authentication method in Microsoft Entra ID](concept-authentication-passkeys-fido2.md).
 
 ## Prerequisites for synced passkey
 
-- An account with at least [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator) permissions to configure authentication methods.
-- You need to [enable passkey sign-in](how-to-authentication-passkeys-fido2#enable-passkey-profiles) in the **Passkey (FIDO2)** policy in **Authentication methods** in the Microsoft Entra admin center.
+- An account with at least [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) permissions to configure authentication methods.
+- You need to [enable passkey sign-in](how-to-authentication-passkeys-fido2.md#enable-passkey-profiles) in the **Passkey (FIDO2)** policy in **Authentication methods** in the Microsoft Entra admin center.
 - The following table outlines the minimum device requirements for using synced passkeys. The columns represent the device platform where the user signs in.
 
     | Passkey provider | Windows | macOS | iOS | Android |
@@ -73,14 +73,14 @@ For a comparison of passkey types, see [Passkeys (FIDO2) authentication method i
 
 ## Configure a profile for synced passkeys
 
-1. Sign in to the Microsoft Entra admin center as at least an [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the Microsoft Entra admin center as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods**.
 3. On the **Authentication methods | Policies** page, select **Passkey (FIDO2)** &gt; **Configure**.
 4. Make sure **Allow self-service setup** is selected.
 5. Select **+ Add profile**.
 6. Provide a name and for **Passkey types**, select **Synced** and **Save**.
 
-    [![Screenshot that shows how to add a synced passkey profile.](media/how-to-authentication-passkey-profiles/synced-passkey-profile.png)](media/how-to-authentication-passkey-profiles/synced-passkey-profile.png#lightbox)
+    [![Screenshot that shows how to add a synced passkey profile.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/synced-passkey-profile.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/synced-passkey-profile.png#lightbox)
 
     Note
 
@@ -88,16 +88,16 @@ For a comparison of passkey types, see [Passkeys (FIDO2) authentication method i
 
 ## Enable and target groups for a profile for synced passkeys
 
-1. Sign in to the Microsoft Entra admin center as at least an [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the Microsoft Entra admin center as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods**.
 3. On the **Authentication methods | Policies** page, select **Passkey (FIDO2)** &gt; **Enable and target**.
 4. On the **Enable and Target** tab, make sure **Enable** is **On**.
 5. Select **Add target**, and choose **All users** or **Select targets** to choose specific groups.
 
-    [![Screenshot that shows how to add a target for a passkey profile.](media/how-to-authentication-passkey-profiles/add-target.png)](media/how-to-authentication-passkey-profiles/add-target.png#lightbox)
+    [![Screenshot that shows how to add a target for a passkey profile.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/add-target.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/add-target.png#lightbox)
 6. Select the profile for synced passkeys, and select **Save**.
 
-    [![Screenshot that shows how to enable a synced passkey profile.](media/how-to-authentication-passkey-profiles/enable-target-synced.png)](media/how-to-authentication-passkey-profiles/enable-target-synced.png#lightbox)
+    [![Screenshot that shows how to enable a synced passkey profile.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/enable-target-synced.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/enable-target-synced.png#lightbox)
 
     Note
 
@@ -108,10 +108,10 @@ For a comparison of passkey types, see [Passkeys (FIDO2) authentication method i
 
 After an admin enables synced passkeys, users can register a passkey on their device. The passkey syncs to other devices through the user's passkey provider (such as iCloud Keychain, Google Password Manager, or a third-party provider).
 
-For registration steps, see [Register a synced passkey (FIDO2)](how-to-register-passkey).
+For registration steps, see [Register a synced passkey (FIDO2)](how-to-register-passkey.md).
 
 ## Sign in with a synced passkey
 
 After registration, users can sign in to Microsoft Entra ID by using the synced passkey on any device where the passkey is available.
 
-For sign-in steps, see [Sign in with a synced passkey (FIDO2)](how-to-sign-in-passkey).
+For sign-in steps, see [Sign in with a synced passkey (FIDO2)](how-to-sign-in-passkey.md).

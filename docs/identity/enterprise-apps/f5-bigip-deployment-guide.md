@@ -41,7 +41,7 @@ In this tutorial, learn to deploy BIG-IP Virtual Edition (VE) in Azure infrastru
 - A prepared BIG-IP virtual machine (VM) to model a secure hybrid access (SHA) proof-of-concept
 - A staging instance to test new BIG-IP system updates and hotfixes
 
-Learn more: [SHA: Secure legacy apps with Microsoft Entra ID](secure-hybrid-access)
+Learn more: [SHA: Secure legacy apps with Microsoft Entra ID](secure-hybrid-access.md)
 
 ## Prerequisites
 
@@ -60,7 +60,7 @@ Deploying a BIG-IP in Azure for SHA requires:
     - Go to letsencrypt.org to see offers. Select [Get Started](https://letsencrypt.org/).
 - An SSL certificate to secure the BIG-IP management interface. You can use a certificate to publish web apps, if its subject corresponds to the BIG-IP fully qualified domain name (FQDN). For example, you can use a wildcard certificate with a subject `*.contoso.com` for `https://big-ip-vm.contoso.com:8443`.
 
-VM deployment and base system configurations take approximately 30 minutes, then BIG-IP is to implement SHA scenarios in [Integrate F5 BIG-IP with Microsoft Entra ID](f5-integration).
+VM deployment and base system configurations take approximately 30 minutes, then BIG-IP is to implement SHA scenarios in [Integrate F5 BIG-IP with Microsoft Entra ID](f5-integration.md).
 
 ### Testing scenarios
 
@@ -94,7 +94,7 @@ To deploy BIG-IP VE from the [Azure Marketplace](https://azuremarketplace.micros
 9. Select **F5 BIG-IP Virtual Edition (BYOL)** &gt; **Select a software plan** &gt; **F5 BIG-IP VE - ALL (BYOL, 2 Boot Locations)**.
 10. Select **Create**.
 
-    ![Screenshot of software plan selections.](media/f5ve-deployment-plan/software-plan.png)
+    ![Screenshot of software plan selections.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5ve-deployment-plan/software-plan.png)
 11. For **Basics**:
 
 - **Subscription**: Target subscription for the BIG-IP VM deployment
@@ -161,14 +161,14 @@ Exposing the management interfaces to the internet increases BIG-IP attack surfa
 
 The following diagram shows a NIC deployment of a BIG-IP VE in Azure, configured with a primary IP for general operations and management. There's a separate virtual server IP for publishing services. An NSG rule allows remote traffic destined for `intranet.contoso.com` to route to the public IP for the published service, before being forwarded to the BIG-IP virtual server.
 
-![Diagram of the single NIC deployment.](media/f5ve-deployment-plan/single-nic-deployment.png)
+![Diagram of the single NIC deployment.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5ve-deployment-plan/single-nic-deployment.png)
 
 By default, private and public IPs issued to Azure VMs are dynamic, so can change when a VM restarts. Avoid connectivity issues by changing the BIG-IP management IP to static. Do the same action on secondary IPs for publishing services.
 
 1. From your BIG-IP VM menu, go to **Settings** &gt; **Networking**.
 2. In the networking view, select the link to the right of **Network Interface**.
 
-    ![Screenshot of networking configurations.](media/f5ve-deployment-plan/network-config.png)
+    ![Screenshot of networking configurations.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5ve-deployment-plan/network-config.png)
 
 Note
 
@@ -210,7 +210,7 @@ Note
 
 You need the secondary IP mappings for publishing BIG-IP services.
 
-![Screenshot of IP configurations.](media/f5ve-deployment-plan/secondary-ips.png)
+![Screenshot of IP configurations.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5ve-deployment-plan/secondary-ips.png)
 
 To implement SHA using the BIG-IP Access Guided Configuration, repeat steps to create more private and public IP pairs for services you publish via the BIG-IP APM. Use the same approach for publishing services using BIG-IP Advanced Configuration. However, avoid public IP overhead by using a [Server Name Indicator (SNI)](https://support.f5.com/csp/#/article/K13452) configuration: a BIG-IP virtual server accepts client traffic it receives, and sends it to its destination.
 
@@ -224,7 +224,7 @@ To resolve your published SHA services to your BIG-IP-VM public IP(s), configure
 4. In the BIG-IP-VMs networking view, from the drop-down IP configuration list, select the first secondary IP.
 5. Select the **NIC Public IP** link.
 
-    ![Screenshot of NIC public IP.](media/f5ve-deployment-plan/networking.png)
+    ![Screenshot of NIC public IP.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5ve-deployment-plan/networking.png)
 6. In the left-hand pane, below the **Settings** section, select **Configuration**.
 7. The public IP and DNS properties menu appears.
 8. Select and **Create** alias record.
@@ -279,7 +279,7 @@ A BIG-IP system is administered with its web config UI. Access the UI from:
 
 - A machine in the BIG-IP internal network
 - A VPN client connected to the BIG-IP-VM internal network
-- Published via [Microsoft Entra application proxy](../app-proxy/application-proxy-add-on-premises-application)
+- Published via [Microsoft Entra application proxy](../app-proxy/application-proxy-add-on-premises-application.md)
 
 Note
 
@@ -298,7 +298,7 @@ You can manage a BIG-IP system with its SSH environment, typically used for comm
 
 To connect to the CLI:
 
-- [Azure Bastion service](/en-us/azure/bastion/bastion-overview): Connect to VMs in a VNet, from any location
+- [Azure Bastion service](https://learn.microsoft.com/en-us/azure/bastion/bastion-overview): Connect to VMs in a VNet, from any location
 - SSH client, such as PowerShell with the just-in-time (JIT) approach
 - Serial Console: In the portal, in the VM menu, Support and troubleshooting section. It doesn't support file transfers.
 - From the internet: Configure the BIG-IP primary IP with a public IP. Add an NSG rule to allow SSH traffic. Restrict your trusted IP source.
@@ -323,7 +323,7 @@ Note
 
 If the list does not appear, in the main tab, go to **System** &gt; **Resource Provisioning**. Check the provisioning column for Access Policy (APM)
 
-![Screenshot of access provisioning.](media/f5ve-deployment-plan/access-provisioning.png)
+![Screenshot of access provisioning.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5ve-deployment-plan/access-provisioning.png)
 
 1. Select **Submit**.
 2. Accept the warning.
@@ -347,7 +347,7 @@ It's important to secure management traffic to and from BIG-IP web config. To he
 6. From the left-navigation bar, go to **System** &gt; **Platform**.
 7. Under General Properties, enter a qualified **Host Name** and environment **Time Zone**.
 
-    ![Screenshot of general properties.](media/f5ve-deployment-plan/general-properties.png)
+    ![Screenshot of general properties.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5ve-deployment-plan/general-properties.png)
 8. Select **Update**.
 9. From the left-navigation bar, go to **System** &gt; **Configuration** &gt; **Device** &gt; **NTP**.
 10. Specify an NTP source.
@@ -379,14 +379,14 @@ For BIG-IP to be pre-configured and ready for SHA scenarios, provision Client an
 10. In the **New Client SSL Profile** page, enter a unique, friendly **Name**.
 11. Ensure the Parent profile is set to **clientssl**.
 
-    ![Screenshot of name and parent profile selections.](media/f5ve-deployment-plan/client-ssl.png)
+    ![Screenshot of name and parent profile selections.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5ve-deployment-plan/client-ssl.png)
 12. In the **Certificate Key Chain** row, select the far-right check box.
 13. Select **Add**.
 14. From the **Certificate**, **Key**, and **Chain** drop-down lists, select the wildcard certificate you imported without a passphrase.
 15. Select **Add**.
 16. Select **Finished**.
 
-    ![Screenshot of certificate, key, and chain selections.](media/f5ve-deployment-plan/contoso-wildcard.png)
+    ![Screenshot of certificate, key, and chain selections.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5ve-deployment-plan/contoso-wildcard.png)
 17. Repeat steps to create an **SSL server certificate profile**.
 18. From the top ribbon, select **SSL** &gt; **Server** &gt; **Create**.
 19. In the **New Server SSL Profile** page, enter a unique, friendly **Name**.
@@ -395,7 +395,7 @@ For BIG-IP to be pre-configured and ready for SHA scenarios, provision Client an
 22. From the **Certificate** and **Key** drop-down lists, select your imported certificate.
 23. Select **Finished**.
 
-    ![Screenshot of general properties and configuration selections.](media/f5ve-deployment-plan/server-ssl-profile.png)
+    ![Screenshot of general properties and configuration selections.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5ve-deployment-plan/server-ssl-profile.png)
 
 Note
 
@@ -421,12 +421,12 @@ See the following list for update-related guidance. Update instructions follow.
 - Run v15.x and above. See, [F5 download](https://downloads.f5.com/esd/productlines.jsp). Sign-in required.
 - To update the main TMOS, see the F5 article, [K34745165: Managing software images on the BIG-IP system](https://support.f5.com/csp/article/K34745165)
     - If you can't update the main TMOS, you can upgrade the Guided Configuration. Use the following steps.
-- See also, [scenario-based guidance](f5-integration)
+- See also, [scenario-based guidance](f5-integration.md)
 
 1. In the BIG-IP web config, on the main tab, go to **Access** &gt; **Guided Configuration**.
 2. On the **Guided Configuration** page, select **Upgrade Guided Configuration**.
 
-    ![Screenshot of guided configuration page.](media/f5ve-deployment-plan/update-big-ip.png)
+    ![Screenshot of guided configuration page.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/f5ve-deployment-plan/update-big-ip.png)
 3. On the **Upgrade Guided Configuration** dialog, select **Choose File**.
 4. Select **Upload and Install**.
 5. Wait for the upgrade to complete.
@@ -448,7 +448,7 @@ When the BIG-IP system is provisioned, we recommend a full configuration backup.
 10. Save the user configuration set (UCS) archive locally.
 11. Select **Download**.
 
-You can create a backup of the entire system disk using [Azure snapshots](/en-us/azure/virtual-machines/snapshot-copy-managed-disk). This tool provides contingency for testing between TMOS versions, or rolling back to a fresh system.
+You can create a backup of the entire system disk using [Azure snapshots](https://learn.microsoft.com/en-us/azure/virtual-machines/snapshot-copy-managed-disk). This tool provides contingency for testing between TMOS versions, or rolling back to a fresh system.
 
 ```PowerShell
 # Install modules

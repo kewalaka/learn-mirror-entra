@@ -51,12 +51,12 @@ Each of these methods provides you with capabilities that might align with certa
 
 ## Prerequisites
 
-- A working Microsoft Entra tenant with the appropriate Microsoft Entra license associated with it. For a full list of license requirements, see [Microsoft Entra monitoring and health licensing](../../fundamentals/licensing#microsoft-entra-monitoring-and-health).
-- [Reports Reader](../role-based-access-control/permissions-reference#reports-reader) is the least privileged role required to access the activity logs.
-- [Security Administrator](../role-based-access-control/permissions-reference#security-administrator) is the least privileged role required to configure diagnostic settings.
+- A working Microsoft Entra tenant with the appropriate Microsoft Entra license associated with it. For a full list of license requirements, see [Microsoft Entra monitoring and health licensing](../../fundamentals/licensing.md#microsoft-entra-monitoring-and-health).
+- [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader) is the least privileged role required to access the activity logs.
+- [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator) is the least privileged role required to configure diagnostic settings.
 - Audit logs are available for features that you have licensed.
-- To consent to the required permissions to view logs with Microsoft Graph, you need the [Privileged Role Administrator](../role-based-access-control/permissions-reference#privileged-role-administrator).
-- For a full list of roles, see [Least privileged role by task](../role-based-access-control/delegate-by-task#monitoring-and-health---audit-and-sign-in-logs-least-privileged-roles).
+- To consent to the required permissions to view logs with Microsoft Graph, you need the [Privileged Role Administrator](../role-based-access-control/permissions-reference.md#privileged-role-administrator).
+- For a full list of roles, see [Least privileged role by task](../role-based-access-control/delegate-by-task.md#monitoring-and-health---audit-and-sign-in-logs-least-privileged-roles).
 
 The required licenses vary based on the monitoring and health capability.
 
@@ -91,31 +91,31 @@ The reports available in the Azure portal provide a wide range of capabilities t
 Use the following basic steps to access the reports in the Microsoft Entra admin center.
 
 # [Microsoft Entra activity logs](#tab/microsoft-entra-activity-logs)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Audit logs**/**Sign-in logs**/**Provisioning logs**.
 3. Adjust the filter according to your needs.
-    - [Learn how to filter activity logs](howto-customize-filter-logs)
-    - [Explore the Microsoft Entra audit log categories and activities](reference-audit-activities)
-    - [Learn about basic info in the Microsoft Entra sign-in logs](concept-sign-in-log-activity-details)
+    - [Learn how to filter activity logs](howto-customize-filter-logs.md)
+    - [Explore the Microsoft Entra audit log categories and activities](reference-audit-activities.md)
+    - [Learn about basic info in the Microsoft Entra sign-in logs](concept-sign-in-log-activity-details.md)
 
 Audit logs can be accessed directly from the area of the Microsoft Entra admin center where you're working. For example, if you're in the **Groups** or **Licenses** section of Microsoft Entra ID, you can access the audit logs for those specific activities directly from that area. When you access the audit logs in this way, the filter categories are automatically set. For example, if you're in **Groups**, the audit log filter category is set to **GroupManagement**.
 
 # [Microsoft Entra ID Protection reports](#tab/microsoft-entra-id-protection-reports)
 1. Browse to **ID Protection** &gt; **Dashboard**.
 2. Explore the available reports.
-    - [Learn more about Identity Protection](../../id-protection/overview-identity-protection)
-    - [Learn how to investigate risk](../../id-protection/howto-identity-protection-investigate-risk)
+    - [Learn more about Identity Protection](../../id-protection/overview-identity-protection.md)
+    - [Learn how to investigate risk](../../id-protection/howto-identity-protection-investigate-risk.md)
 
 # [Usage and insights reports](#tab/usage-and-insights-reports)
 1. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Usage and insights**.
 2. Explore the available reports.
-    - [Learn more about the Usage and insights report](concept-usage-insights-report)
+    - [Learn more about the Usage and insights report](concept-usage-insights-report.md)
 
 ---
 
 ## Stream logs to an event hub to integrate with SIEM tools
 
-Streaming your activity logs to an event hub is required to integrate your activity logs with Security Information and Event Management (SIEM) tools, such as Splunk and SumoLogic. Before you can stream logs to an event hub, you need to [set up an Event Hubs namespace and an event hub](/en-us/azure/event-hubs/event-hubs-create) in your Azure subscription.
+Streaming your activity logs to an event hub is required to integrate your activity logs with Security Information and Event Management (SIEM) tools, such as Splunk and SumoLogic. Before you can stream logs to an event hub, you need to [set up an Event Hubs namespace and an event hub](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-create) in your Azure subscription.
 
 ### Recommended uses
 
@@ -126,12 +126,12 @@ The SIEM tools you can integrate with your event hub can provide analysis and mo
 
 ### Quick steps
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator).
 2. Create an Event Hubs namespace and event hub.
 3. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Diagnostic settings**.
 4. Choose the logs you want to stream, select the **Stream to an event hub**option, and complete the fields.
-    - [Set up an Event Hubs namespace and an event hub](/en-us/azure/event-hubs/event-hubs-create)
-    - [Learn more about streaming activity logs to an event hub](howto-stream-logs-to-event-hub)
+    - [Set up an Event Hubs namespace and an event hub](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-create)
+    - [Learn more about streaming activity logs to an event hub](howto-stream-logs-to-event-hub.md)
 
 Your independent security vendor should provide you with instructions on how to ingest data from Azure Event Hubs into their tool.
 
@@ -149,16 +149,16 @@ Using Microsoft Graph explorer, you can run queries to help you with the followi
 
 Note
 
-Microsoft Graph allows you to access data from multiple services that impose their own throttling limits. For more information on activity log throttling, see [Microsoft Graph service-specific throttling limits](/en-us/graph/throttling-limits#identity-and-access-service-limits).
+Microsoft Graph allows you to access data from multiple services that impose their own throttling limits. For more information on activity log throttling, see [Microsoft Graph service-specific throttling limits](https://learn.microsoft.com/en-us/graph/throttling-limits#identity-and-access-service-limits).
 
 ### Quick steps
 
-1. [Configure the prerequisites](howto-configure-prerequisites-for-reporting-api).
+1. [Configure the prerequisites](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-configure-prerequisites-for-reporting-api).
 2. Sign in to [Graph Explorer](https://aka.ms/ge).
 3. Set the HTTP method and API version.
 4. Add a query then select the **Run query**button.
-    - [Familiarize yourself with the Microsoft Graph properties for directory audits](/en-us/graph/api/resources/directoryaudit)
-    - [Complete the MS Graph Quickstart guide](quickstart-access-log-with-graph-api)
+    - [Familiarize yourself with the Microsoft Graph properties for directory audits](https://learn.microsoft.com/en-us/graph/api/resources/directoryaudit)
+    - [Complete the MS Graph Quickstart guide](quickstart-access-log-with-graph-api.md)
 
 ## Integrate logs with Azure Monitor logs
 
@@ -174,13 +174,13 @@ Integrating Microsoft Entra logs with Azure Monitor logs provides a centralized 
 
 ### Quick steps
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference#security-administrator).
-2. [Create a Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator).
+2. [Create a Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace).
 3. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Diagnostic settings**.
 4. Choose the logs you want to stream, select the **Send to Log Analytics workspace** option, and complete the fields.
 5. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Log Analytics**and begin querying the data.
-    - [Integrate Microsoft Entra logs with Azure Monitor logs](howto-integrate-activity-logs-with-azure-monitor-logs)
-    - [Learn how to query using Log Analytics](howto-analyze-activity-logs-log-analytics)
+    - [Integrate Microsoft Entra logs with Azure Monitor logs](howto-integrate-activity-logs-with-azure-monitor-logs.md)
+    - [Learn how to query using Log Analytics](howto-analyze-activity-logs-log-analytics.md)
 
 ## Monitor events with Microsoft Sentinel
 
@@ -197,11 +197,11 @@ We recommend using the real-time security detection capabilities of Microsoft Se
 
 ### Quick steps
 
-1. Learn about the [prerequisites](/en-us/azure/sentinel/prerequisites), [roles, and permissions](/en-us/azure/sentinel/roles).
-2. [Estimate potential costs](/en-us/azure/sentinel/billing).
-3. [Onboard to Microsoft Sentinel](/en-us/azure/sentinel/quickstart-onboard).
-4. [Collect Microsoft Entra data](/en-us/azure/sentinel/connect-azure-active-directory).
-5. [Begin hunting for threats](/en-us/azure/sentinel/hunting).
+1. Learn about the [prerequisites](https://learn.microsoft.com/en-us/azure/sentinel/prerequisites), [roles, and permissions](https://learn.microsoft.com/en-us/azure/sentinel/roles).
+2. [Estimate potential costs](https://learn.microsoft.com/en-us/azure/sentinel/billing).
+3. [Onboard to Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/quickstart-onboard).
+4. [Collect Microsoft Entra data](https://learn.microsoft.com/en-us/azure/sentinel/connect-azure-active-directory).
+5. [Begin hunting for threats](https://learn.microsoft.com/en-us/azure/sentinel/hunting).
 
 ## Export logs for storage and queries
 
@@ -211,11 +211,11 @@ The right solution for your long-term storage depends on your budget and what yo
 - Download logs for manual storage
 - Integrate logs with Azure Monitor logs
 
-[Azure Storage](/en-us/azure/storage/common/storage-introduction) is the right solution if you aren't planning on querying your data often. For more information, see [Archive directory logs to a storage account](howto-archive-logs-to-storage-account).
+[Azure Storage](https://learn.microsoft.com/en-us/azure/storage/common/storage-introduction) is the right solution if you aren't planning on querying your data often. For more information, see [Archive directory logs to a storage account](howto-archive-logs-to-storage-account.md).
 
-If you plan to query the logs often to run reports or perform analysis on the stored logs, you should [integrate your data with Azure Monitor logs](howto-integrate-activity-logs-with-azure-monitor-logs).
+If you plan to query the logs often to run reports or perform analysis on the stored logs, you should [integrate your data with Azure Monitor logs](howto-integrate-activity-logs-with-azure-monitor-logs.md).
 
-If your budget is tight, and you need a cheap method to create a long-term backup of your activity logs, you can [manually download your logs](howto-download-logs). The user interface of the activity logs in the portal provides you with an option to download the data as **JSON** or **CSV**. One trade off of the manual download is that it requires more manual interaction. If you're looking for a more professional solution, use either Azure Storage or Azure Monitor.
+If your budget is tight, and you need a cheap method to create a long-term backup of your activity logs, you can [manually download your logs](howto-download-logs.md). The user interface of the activity logs in the portal provides you with an option to download the data as **JSON** or **CSV**. One trade off of the manual download is that it requires more manual interaction. If you're looking for a more professional solution, use either Azure Storage or Azure Monitor.
 
 ### Recommended uses
 
@@ -230,17 +230,17 @@ We recommend manually downloading and storing your activity logs if you have bud
 Use the following basic steps to archive or download your activity logs.
 
 # [Archive activity logs to a storage account](#tab/archive-activity-logs-to-a-storage-account)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator).
 2. Create a storage account.
 3. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Diagnostic settings**.
 4. Choose the logs you want to stream, select the **Archive to a storage account**option, and complete the fields.
-    - [Review the data retention policies](reference-reports-data-retention)
+    - [Review the data retention policies](reference-reports-data-retention.md)
 
 # [Manually download activity logs](#tab/manually-download-activity-logs)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Audit logs**/**Sign-in logs**/**Provisioning logs** from the **Monitoring** menu.
 3. Select **Download**.
-    - [Learn more about how to download logs](howto-download-logs).
+    - [Learn more about how to download logs](howto-download-logs.md).
 
 ---
 

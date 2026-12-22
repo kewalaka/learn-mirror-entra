@@ -55,7 +55,7 @@ The following table lists the roles and supported operating system versions.
 | Role | Operating system / Version |
 | --- | --- |
 | Active Directory Federation Services (AD FS) | Windows Server 2016, 2019, 2022, or 2025 |
-| Microsoft Entra Connect | [Version 2.5.79.0 or higher](reference-connect-version-history) |
+| Microsoft Entra Connect | [Version 2.5.79.0 or higher](reference-connect-version-history.md) |
 | Active Directory Domain Services (AD DS) | Windows Server 2016, 2019, 2022, or 2025 |
 
 Windows Server Core installations aren't supported.
@@ -115,7 +115,7 @@ For example, installation of .NET 4.6.2 Framework may require a server reboot.
 
 ### Does Microsoft Entra Connect Health work through a pass-through HTTP proxy?
 
-Yes. For ongoing operations, you can configure the Health Agent to use an HTTP proxy to forward outbound HTTP requests. Read more about [configuring HTTP Proxy for Health Agents](how-to-connect-health-agent-install#configure-azure-ad-connect-health-agents-to-use-http-proxy).
+Yes. For ongoing operations, you can configure the Health Agent to use an HTTP proxy to forward outbound HTTP requests. Read more about [configuring HTTP Proxy for Health Agents](how-to-connect-health-agent-install.md#configure-azure-ad-connect-health-agents-to-use-http-proxy).
 
 If you need to configure a proxy during agent registration, you might need to modify your Internet Explorer Proxy settings beforehand.
 
@@ -129,7 +129,7 @@ No. A mechanism to specify an arbitrary user name and password for Basic authent
 
 ### What firewall ports do I need to open for the Microsoft Entra Connect Health Agent to work?
 
-See the [prerequisites section](how-to-connect-health-agent-install#prerequisites) for the list of firewall ports and other connectivity requirements.
+See the [prerequisites section](how-to-connect-health-agent-install.md#prerequisites) for the list of firewall ports and other connectivity requirements.
 
 ### Why do I see two servers with the same name in the Microsoft Entra Connect Health portal?
 
@@ -153,13 +153,13 @@ In order to install the Connect Health for Sync Agent, you need to be a Global A
 
 The health agent can fail to register due to the following possible reasons:
 
-- The agent can't communicate with the required endpoints because a firewall is blocking traffic. This issue is common on web application proxy servers. Make sure that you allowed outbound communication to the required endpoints and ports. See the [prerequisites section](how-to-connect-health-agent-install#prerequisites) for details.
+- The agent can't communicate with the required endpoints because a firewall is blocking traffic. This issue is common on web application proxy servers. Make sure that you allowed outbound communication to the required endpoints and ports. See the [prerequisites section](how-to-connect-health-agent-install.md#prerequisites) for details.
 - Outbound communication is subjected to a TLS inspection by the network layer. This causes the certificate that the agent uses to be replaced by the inspection server/entity, and the steps to complete the agent registration fail.
-- The user can't perform the registration of the agent. Global Administrators can by default. You can use [Azure role-based access control (Azure RBAC)](how-to-connect-health-operations#manage-access-with-azure-rbac) to delegate access to other users.
+- The user can't perform the registration of the agent. Global Administrators can by default. You can use [Azure role-based access control (Azure RBAC)](how-to-connect-health-operations.md#manage-access-with-azure-rbac) to delegate access to other users.
 
 ### I'm getting alerted that "Health Service data isn't up to date." How do I troubleshoot the issue?
 
-Microsoft Entra Connect Health generates the alert when it doesn't receive all the data points from the server in the last two hours. [Read more](how-to-connect-health-data-freshness).
+Microsoft Entra Connect Health generates the alert when it doesn't receive all the data points from the server in the last two hours. [Read more](how-to-connect-health-data-freshness.md).
 
 ## Operations questions
 
@@ -210,7 +210,7 @@ CheckForMS17-010
 
 ### Why are my AD FS audits not being generated?
 
-Please use the PowerShell cmdlet *Get-AdfsProperties -AuditLevel* to ensure audit logs aren't in disabled state. Read more about [AD FS audit logs](/en-us/windows-server/identity/ad-fs/technical-reference/auditing-enhancements-to-ad-fs-in-windows-server#auditing-levels-in-ad-fs-for-windows-server-2016). Notice if there are audit settings pushed to the AD FS server, any changes with auditpol.exe are overwritten (event if Application Generated isn't configured). In this case, set the local security policy to log Application Generated failures and success.
+Please use the PowerShell cmdlet *Get-AdfsProperties -AuditLevel* to ensure audit logs aren't in disabled state. Read more about [AD FS audit logs](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/technical-reference/auditing-enhancements-to-ad-fs-in-windows-server#auditing-levels-in-ad-fs-for-windows-server-2016). Notice if there are audit settings pushed to the AD FS server, any changes with auditpol.exe are overwritten (event if Application Generated isn't configured). In this case, set the local security policy to log Application Generated failures and success.
 
 ### When will the agent certificate be automatically renewed before expiration?
 
@@ -226,10 +226,10 @@ You can safely delete these certificates from the local certificate store on the
 
 ## Related links
 
-- [Microsoft Entra Connect Health](whatis-azure-ad-connect)
-- [Microsoft Entra Connect Health Agent installation](how-to-connect-health-agent-install)
-- [Microsoft Entra Connect Health operations](how-to-connect-health-operations)
-- [Using Microsoft Entra Connect Health with AD FS](how-to-connect-health-adfs)
-- [Using Microsoft Entra Connect Health for sync](how-to-connect-health-sync)
-- [Using Microsoft Entra Connect Health with AD DS](how-to-connect-health-adds)
-- [Microsoft Entra Connect Health version history](reference-connect-health-version-history)
+- [Microsoft Entra Connect Health](whatis-azure-ad-connect.md)
+- [Microsoft Entra Connect Health Agent installation](how-to-connect-health-agent-install.md)
+- [Microsoft Entra Connect Health operations](how-to-connect-health-operations.md)
+- [Using Microsoft Entra Connect Health with AD FS](how-to-connect-health-adfs.md)
+- [Using Microsoft Entra Connect Health for sync](how-to-connect-health-sync.md)
+- [Using Microsoft Entra Connect Health with AD DS](how-to-connect-health-adds.md)
+- [Microsoft Entra Connect Health version history](reference-connect-health-version-history.md)

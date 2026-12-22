@@ -34,17 +34,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 The application manifest contains all the attributes and their values of an app registration in the Microsoft identity platform.
 
-A Microsoft Graph app manifest is a JSON object that represents an app registration. It's also called the [Microsoft Graph Application resource type](/en-us/graph/api/resources/application) or Microsoft Graph app object (application object). It contains all the attributes and their values of an app registration.
+A Microsoft Graph app manifest is a JSON object that represents an app registration. It's also called the [Microsoft Graph Application resource type](https://learn.microsoft.com/en-us/graph/api/resources/application) or Microsoft Graph app object (application object). It contains all the attributes and their values of an app registration.
 
-The application object you receive using [Microsoft Graph Get Application method](/en-us/graph/api/application-get) is the same JSON object you see in **App Registration manifest** page in the [Microsoft Entra admin center](https://entra.microsoft.com).
+The application object you receive using [Microsoft Graph Get Application method](https://learn.microsoft.com/en-us/graph/api/application-get) is the same JSON object you see in **App Registration manifest** page in the [Microsoft Entra admin center](https://entra.microsoft.com).
 
 Note
 
-For apps registered with your personal Microsoft account (MSA account), you will continue to see app manifests in Azure AD Graph format in the Microsoft Entra admin center until further notice. For more information, see [Microsoft Entra app manifest (Azure AD Graph format)](reference-app-manifest).
+For apps registered with your personal Microsoft account (MSA account), you will continue to see app manifests in Azure AD Graph format in the Microsoft Entra admin center until further notice. For more information, see [Microsoft Entra app manifest (Azure AD Graph format)](reference-app-manifest.md).
 
 ## Configure the Microsoft Graph app manifest
 
-If you would like to configure Microsoft Graph App Manifest programmatically, you can either use [Microsoft Graph API](/en-us/graph/api/resources/application) or [Microsoft Graph PowerShell SDK](/en-us/powershell/module/microsoft.graph.applications/?view=graph-powershell-1.0&amp;preserve-view=true).
+If you would like to configure Microsoft Graph App Manifest programmatically, you can either use [Microsoft Graph API](https://learn.microsoft.com/en-us/graph/api/resources/application) or [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/?view=graph-powershell-1.0&preserve-view=true).
 
 You can also configure the app manifest through the Microsoft Entra admin center. Most attributes can be configured using a UI element in **App registrations**. However, some attributes need to be configured by editing the app manifest directly in the **Manifest** page.
 
@@ -52,7 +52,7 @@ You can also configure the app manifest through the Microsoft Entra admin center
 
 To configure the Microsoft Graph app manifest:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least an [Application Developer](/en-us/entra/identity/role-based-access-control/permissions-reference#application-developer).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least an [Application Developer](../identity/role-based-access-control/permissions-reference.md#application-developer).
 2. Browse to **Entra ID** &gt; **App registrations**.
 3. Select the app you want to configure.
 4. From the app's **Overview** page, select the **Manifest** section. A web-based manifest editor opens, allowing you to edit the manifest. Optionally, you can select **Download** to edit the manifest locally, and then use **Upload** to reapply it to your application.
@@ -128,9 +128,9 @@ Example:
 | --- | --- |
 | appRoles | Collection |
 
-Specifies the collection of roles that an app may declare. These roles can be assigned to users, groups, or service principals. For more examples and info, see [Add app roles in your application and receive them in the token](howto-add-app-roles-in-apps).
+Specifies the collection of roles that an app may declare. These roles can be assigned to users, groups, or service principals. For more examples and info, see [Add app roles in your application and receive them in the token](howto-add-app-roles-in-apps.md).
 
-App roles and exposed delegated permission scopes share a default limit of 700 permission definitions per application or service principal. Disabled definitions also count. See [App role limits](howto-add-app-roles-in-apps#app-role-limits) for counting rules and behavior for existing objects above the limit.
+App roles and exposed delegated permission scopes share a default limit of 700 permission definitions per application or service principal. Disabled definitions also count. See [App role limits](howto-add-app-roles-in-apps.md#app-role-limits) for counting rules and behavior for existing objects above the limit.
 
 Example:
 
@@ -177,7 +177,7 @@ Example:
 
 The optional claims returned in the token by the security token service for this specific app.
 
-Apps that support both personal accounts and Microsoft Entra ID can't use optional claims. However, apps registered for just Microsoft Entra ID using the v2.0 endpoint can get the optional claims they requested in the manifest. For more info, see [Optional claims](optional-claims).
+Apps that support both personal accounts and Microsoft Entra ID can't use optional claims. However, apps registered for just Microsoft Entra ID using the v2.0 endpoint can get the optional claims they requested in the manifest. For more info, see [Optional claims](optional-claims.md).
 
 Example:
 
@@ -227,7 +227,7 @@ The following API and HTTP scheme-based application ID URI formats are supported
 - *&lt;string&gt;* - The string value for the host or the api path segment.
 - *&lt;tenantId&gt;* - A GUID generated by Azure to represent the tenant within Azure.
 - *&lt;tenantInitialDomain&gt;* - *&lt;tenantInitialDomain&gt;.onmicrosoft.com*, where *&lt;tenantInitialDomain&gt;* is the initial domain name the tenant creator specified at tenant creation.
-- *&lt;verifiedCustomDomain&gt;* - A [verified custom domain](../fundamentals/add-custom-domain) configured for your Microsoft Entra tenant.
+- *&lt;verifiedCustomDomain&gt;* - A [verified custom domain](../fundamentals/add-custom-domain.md) configured for your Microsoft Entra tenant.
 
 Note
 
@@ -347,7 +347,7 @@ Example:
 | --- | --- |
 | publisherDomain | String |
 
-The verified publisher domain for the application. Read-only. To edit the publisher domain of your app registration, please follow the steps listed in [Configure an app's publisher domain](/en-us/entra/identity-platform/howto-configure-publisher-domain).
+The verified publisher domain for the application. Read-only. To edit the publisher domain of your app registration, please follow the steps listed in [Configure an app's publisher domain](howto-configure-publisher-domain.md).
 
 Example:
 
@@ -451,14 +451,14 @@ Example:
 
 | Key | Value type |
 | --- | --- |
-| info | [informationalUrl](/en-us/graph/api/resources/informationalurl) |
+| info | [informationalUrl](https://learn.microsoft.com/en-us/graph/api/resources/informationalurl) |
 
 Specifies basic profile information of the application including the app's marketing, support, terms of service, privacy statement and logo URLs.
 
 Note that:
 
 - "logoUrl" is a read-only property. You can't edit it in app manifest. Navigate to "branding and property" page in your desired app registration and use "Upload new logo" to upload a new logo.
-- The terms of service and privacy statement are surfaced to users through the user consent experience. For more info, see How to: [Add Terms of service and privacy statement for registered Microsoft Entra apps](/en-us/azure/active-directory/develop/howto-add-terms-of-service-privacy-statement).
+- The terms of service and privacy statement are surfaced to users through the user consent experience. For more info, see How to: [Add Terms of service and privacy statement for registered Microsoft Entra apps](https://learn.microsoft.com/en-us/azure/active-directory/develop/howto-add-terms-of-service-privacy-statement).
 
 Example:
 
@@ -476,7 +476,7 @@ Example:
 
 | Key | Value type |
 | --- | --- |
-| api | [apiApplication resource type](/en-us/graph/api/resources/apiapplication) |
+| api | [apiApplication resource type](https://learn.microsoft.com/en-us/graph/api/resources/apiapplication) |
 
 Specifies settings for an application that implements a web API. It includes five properties:
 
@@ -525,14 +525,14 @@ Example:
 
 | Key | Value type |
 | --- | --- |
-| web | [webApplication resource type](/en-us/graph/api/resources/webapplication) |
+| web | [webApplication resource type](https://learn.microsoft.com/en-us/graph/api/resources/webapplication) |
 
 Specifies settings for a web application. It includes four properties.
 
 | Property | Type | Description |
 | --- | --- | --- |
 | homePageUrl | String | Home page or landing page of the application. |
-| implicitGrantSettings | [implicitGrantSettings](/en-us/graph/api/resources/implicitgrantsettings) | Specifies whether this web application can request tokens using the OAuth 2.0 implicit flow. |
+| implicitGrantSettings | [implicitGrantSettings](https://learn.microsoft.com/en-us/graph/api/resources/implicitgrantsettings) | Specifies whether this web application can request tokens using the OAuth 2.0 implicit flow. |
 | logoutUrl | String | Specifies the URL that is used by Microsoft's authorization service to sign out a user using [front-channel](https://openid.net/specs/openid-connect-frontchannel-1_0.html), [back-channel](https://openid.net/specs/openid-connect-backchannel-1_0.html) or SAML sign out protocols. |
 | redirectUris | String collection | Specifies the URLs where user tokens are sent for sign-in, or the redirect URIs where OAuth 2.0 authorization codes and access tokens are sent in the web platform. |
 
@@ -556,7 +556,7 @@ Example:
 
 | Key | Value type |
 | --- | --- |
-| spa | [spaApplication resource type](/en-us/graph/api/resources/spaapplication) |
+| spa | [spaApplication resource type](https://learn.microsoft.com/en-us/graph/api/resources/spaapplication) |
 
 Specifies settings for a single-page application, including sign out URLs and redirect URIs for authorization codes and access tokens.
 
@@ -578,7 +578,7 @@ Example:
 
 | Key | Value type |
 | --- | --- |
-| publicClient | [publicClientApplication resource type](/en-us/graph/api/resources/publicclientapplication) |
+| publicClient | [publicClientApplication resource type](https://learn.microsoft.com/en-us/graph/api/resources/publicclientapplication) |
 
 Specifies settings for nonweb app or nonweb API (for example, iOS, Android, mobile or other public clients such as an installed application running on a desktop device).
 
@@ -600,7 +600,7 @@ Example:
 
 ### Manifest limits
 
-Individual collections also have limits. App roles and exposed delegated permission scopes share a default limit of 700 permission definitions, separate from the aggregate manifest limit. See [App role limits](howto-add-app-roles-in-apps#app-role-limits).
+Individual collections also have limits. App roles and exposed delegated permission scopes share a default limit of 700 permission definitions, separate from the aggregate manifest limit. See [App role limits](howto-add-app-roles-in-apps.md#app-role-limits).
 
 An application manifest has multiple attributes that are referred to as collections; for example, appRoles, keyCredentials, knownClientApplications, identifierUris, redirectUris, requiredResourceAccess, and oauth2PermissionScopes. Within the complete application manifest for any application, the total number of entries in all the collections combined has been capped at 1200. If you previously specify 100 appRoles in the application manifest, then you're only left with 1,100 remaining entries to use across all other collections combined that make up the manifest.
 
@@ -614,7 +614,7 @@ When you upload a previously downloaded app manifest in Azure AD Graph format, y
 
 #### Failed to update {app name} application. Error detail: invalid property '{property name}'.\*\*
 
-This might be due to the migration from Azure AD Graph to Microsoft Graph app manifest. Firstly, you should check if the app manifest is in [Azure AD Graph format](azure-active-directory-graph-app-manifest-deprecation#how-do-i-tell-the-format-of-my-app-manifest). If it is, you should [convert the app manifest to Microsoft Graph format](azure-active-directory-graph-app-manifest-deprecation#convert-an-app-manifest-in-azure-ad-graph-format-to-microsoft-graph-format).
+This might be due to the migration from Azure AD Graph to Microsoft Graph app manifest. Firstly, you should check if the app manifest is in [Azure AD Graph format](azure-active-directory-graph-app-manifest-deprecation.md#how-do-i-tell-the-format-of-my-app-manifest). If it is, you should [convert the app manifest to Microsoft Graph format](azure-active-directory-graph-app-manifest-deprecation.md#convert-an-app-manifest-in-azure-ad-graph-format-to-microsoft-graph-format).
 
 **I can't find trustedCertificateSubjects attribute**
 

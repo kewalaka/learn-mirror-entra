@@ -39,12 +39,12 @@ In a fleet, the sidecar acquires app-only tokens for many agents with one bluepr
 
 ## Prerequisites
 
-- Complete [Provision agent identities for a fleet with the Auth SDK sidecar](sidecar-fleet-provision-agent-identities).
-- Application permissions for the target API, [granted to the agent identity](grant-application-permissions-agent-identity) or [inherited from the blueprint](set-up-blueprint-agent-fleet#optionally-configure-inheritable-permissions).
+- Complete [Provision agent identities for a fleet with the Auth SDK sidecar](sidecar-fleet-provision-agent-identities.md).
+- Application permissions for the target API, [granted to the agent identity](grant-application-permissions-agent-identity.md) or [inherited from the blueprint](set-up-blueprint-agent-fleet.md#optionally-configure-inheritable-permissions).
 
 ## Configure the runtime sidecar
 
-Configure the sidecar with the blueprint credential, as described in [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities). Set `AzureAd:ClientId` to the fleet's blueprint client ID. Unlike the single-instance setup, the fleet runtime must enable `GetAuthorizationHeaderUnauthenticated` and define an app-only profile for each API:
+Configure the sidecar with the blueprint credential, as described in [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities.md). Set `AzureAd:ClientId` to the fleet's blueprint client ID. Unlike the single-instance setup, the fleet runtime must enable `GetAuthorizationHeaderUnauthenticated` and define an app-only profile for each API:
 
 ```json
 {
@@ -138,6 +138,6 @@ Use the scopes and endpoints from the linked resource articles, while keeping th
 
 | Resource | Guidance |
 | --- | --- |
-| Custom API | [Call a custom API as an agent](sidecar-call-custom-api-as-agent) |
-| Azure services | [Call Azure services as an agent](sidecar-call-azure-api-as-agent) |
-| Microsoft Graph | [Call Microsoft Graph as an agent](sidecar-call-graph-as-agent) |
+| Custom API | [Call a custom API as an agent](sidecar-call-custom-api-as-agent.md) |
+| Azure services | [Call Azure services as an agent](sidecar-call-azure-api-as-agent.md) |
+| Microsoft Graph | [Call Microsoft Graph as an agent](sidecar-call-graph-as-agent.md) |

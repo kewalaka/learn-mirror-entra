@@ -55,14 +55,14 @@ To complete this tutorial, you need the following resources and privileges:
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
 
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Microsoft Entra Domain Services managed domain created using the Azure Resource Manager deployment model and configured in your Microsoft Entra tenant.
 
-    - If needed, [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance-advanced).
+    - If needed, [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance-advanced.md).
 
     Important
 
-    You need to use a minimum of *Enterprise* SKU for your managed domain to support replica sets. If needed, [change the SKU for a managed domain](change-sku).
+    You need to use a minimum of *Enterprise* SKU for your managed domain to support replica sets. If needed, [change the SKU for a managed domain](change-sku.md).
 
 ## Sign in to the Microsoft Entra admin center
 
@@ -97,7 +97,7 @@ To create an additional replica set, complete the following steps:
 2. Choose your managed domain, such as *aaddscontoso.com*.
 3. On the left-hand side, select **Replica sets**. Each managed domain includes one initial replica set in the selected region, as shown in the following example screenshot:
 
-    ![Example screenshot to view and add a replica set in the Microsoft Entra admin center](media/tutorial-create-replica-set/replica-set-list.png)
+    ![Example screenshot to view and add a replica set in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-create-replica-set/replica-set-list.png)
 
     To create an additional replica set, select **+ Add**.
 4. In the *Add a replica set* window, select the destination region, such as *East US*.
@@ -108,14 +108,14 @@ To create an additional replica set, complete the following steps:
 
     The following example screenshot shows the process to create a new replica set in *East US*:
 
-    ![Example screenshot to create a replica set in the Microsoft Entra admin center](media/tutorial-create-replica-set/create-replica-set.png)
+    ![Example screenshot to create a replica set in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-create-replica-set/create-replica-set.png)
 5. When ready, select **Save**.
 
 The process to create the replica set takes some time as the resources are created in the destination region. The managed domain itself is then replicated using AD DS replication.
 
 The replica set reports as *Provisioning* as deployment continues, as shown in the following example screenshot. When complete, the replica set shows as *Running*.
 
-![Example screenshot of replica set deployment status in the Microsoft Entra admin center](media/tutorial-create-replica-set/replica-set-provisioning.png)
+![Example screenshot of replica set deployment status in the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/tutorial-create-replica-set/replica-set-provisioning.png)
 
 ## Delete a replica set
 

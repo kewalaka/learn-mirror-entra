@@ -34,13 +34,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 The Microsoft identity platform supports the [device authorization grant](https://tools.ietf.org/html/rfc8628), which allows users to sign in to input-constrained devices such as a smart TV, IoT device, or a printer. To enable this flow, the device has the user visit a webpage in a browser on another device to sign in. Once the user signs in, the device is able to get access tokens and refresh tokens as needed.
 
-This article describes how to program directly against the protocol in your application. When possible, we recommend you use the supported Microsoft Authentication Libraries (MSAL) instead to [acquire tokens and call secured web APIs](authentication-flows-app-scenarios#scenarios-and-supported-authentication-flows). You can refer to [sample apps that use MSAL](sample-v2-code) for examples.
+This article describes how to program directly against the protocol in your application. When possible, we recommend you use the supported Microsoft Authentication Libraries (MSAL) instead to [acquire tokens and call secured web APIs](authentication-flows-app-scenarios.md#scenarios-and-supported-authentication-flows). You can refer to [sample apps that use MSAL](sample-v2-code.md) for examples.
 
 ## Protocol diagram
 
 The entire device code flow is shown in the following diagram. Each step is explained throughout this article.
 
-![Device code flow](media/v2-oauth2-device-code/v2-oauth-device-flow.svg)
+![Device code flow](https://learn.microsoft.com/en-us/entra/identity-platform/media/v2-oauth2-device-code/v2-oauth-device-flow.svg)
 
 ## Device authorization request
 
@@ -63,7 +63,7 @@ client_id=00001111-aaaa-2222-bbbb-3333cccc4444
 | --- | --- | --- |
 | `tenant` | Required | Can be `/common`, `/consumers`, or `/organizations`. It can also be the directory tenant that you want to request permission from in GUID or friendly name format. |
 | `client_id` | Required | The **Application (client) ID** that the [Microsoft Entra admin center – App registrations](https://go.microsoft.com/fwlink/?linkid=2083908) experience assigned to your app. |
-| `scope` | Required | A space-separated list of [scopes](permissions-consent-overview) that you want the user to consent to. |
+| `scope` | Required | A space-separated list of [scopes](permissions-consent-overview.md) that you want the user to consent to. |
 
 ### Device authorization response
 
@@ -135,11 +135,11 @@ A successful token response looks like:
 | `token_type` | String | Always `Bearer`. |
 | `scope` | Space separated strings | If an access token was returned, this lists the scopes in which the access token is valid for. |
 | `expires_in` | int | Number of seconds the included access token is valid for. |
-| `access_token` | Opaque string | Issued for the [scopes](permissions-consent-overview) that were requested. |
+| `access_token` | Opaque string | Issued for the [scopes](permissions-consent-overview.md) that were requested. |
 | `id_token` | JWT | Issued if the original `scope` parameter included the `openid` scope. |
 | `refresh_token` | Opaque string | Issued if the original `scope` parameter included `offline_access`. |
 
-You can use the refresh token to acquire new access tokens and refresh tokens using the same flow documented in the [OAuth Code flow documentation](v2-oauth2-auth-code-flow#refresh-the-access-token).
+You can use the refresh token to acquire new access tokens and refresh tokens using the same flow documented in the [OAuth Code flow documentation](v2-oauth2-auth-code-flow.md#refresh-the-access-token).
 
 Warning
 

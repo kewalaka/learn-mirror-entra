@@ -41,7 +41,7 @@ Choose password-based SSO when an application authenticates with a username and 
 
 You need to protect with pre-authentication and provide SSO through password vaulting to web apps.
 
-![architectural diagram](media/authentication-patterns/password-based-sso-auth.png)
+![architectural diagram](https://learn.microsoft.com/en-us/entra/architecture/media/authentication-patterns/password-based-sso-auth.png)
 
 ## Components of system
 
@@ -52,6 +52,6 @@ You need to protect with pre-authentication and provide SSO through password vau
 
 ## Implement password-based SSO with Microsoft Entra ID
 
-- [What is password-based SSO](../identity/enterprise-apps/what-is-single-sign-on)
-- [Configure password-based SSO for cloud applications](../identity/enterprise-apps/configure-password-single-sign-on-non-gallery-applications)
-- [Configure password-based SSO for on-premises applications with Application Proxy](../identity/app-proxy/application-proxy-configure-single-sign-on-password-vaulting)
+- [What is password-based SSO](../identity/enterprise-apps/what-is-single-sign-on.md)
+- [Configure password-based SSO for cloud applications](../identity/enterprise-apps/configure-password-single-sign-on-non-gallery-applications.md)
+- [Configure password-based SSO for on-premises applications with Application Proxy](../identity/app-proxy/application-proxy-configure-single-sign-on-password-vaulting.md)

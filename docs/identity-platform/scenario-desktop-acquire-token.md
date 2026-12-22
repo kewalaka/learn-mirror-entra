@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Acquire a token to call a web API (desktop app) - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 After you've built an instance of the public client application, you'll use it to acquire a token that you'll then use to call a web API.
 
@@ -221,11 +221,11 @@ if not result:
 
 There are various ways you can acquire tokens in a desktop application.
 
-- [Interactively](scenario-desktop-acquire-token-interactive)
-- [Integrated Windows authentication](scenario-desktop-acquire-token-integrated-windows-authentication)
-- [WAM](scenario-desktop-acquire-token-wam)
-- [Username Password](scenario-desktop-acquire-token-username-password)
-- [Device code flow](scenario-desktop-acquire-token-device-code-flow)
+- [Interactively](scenario-desktop-acquire-token-interactive.md)
+- [Integrated Windows authentication](scenario-desktop-acquire-token-integrated-windows-authentication.md)
+- [WAM](scenario-desktop-acquire-token-wam.md)
+- [Username Password](scenario-desktop-acquire-token-username-password.md)
+- [Device code flow](scenario-desktop-acquire-token-device-code-flow.md)
 
 Important
 

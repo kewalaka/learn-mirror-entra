@@ -47,7 +47,7 @@ To get started, you need the following items:
 
 - A Microsoft Entra subscription. If you don't have a subscription, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - Microsoft Entra SAML Toolkit single sign-on (SSO) enabled subscription.
-- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference).
+- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference.md).
 
 ## Scenario description
 
@@ -63,12 +63,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Microsoft Entra SAML Toolkit into Microsoft Entra ID, you need to add Microsoft Entra SAML Toolkit from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Microsoft Entra SAML Toolkit** in the search box.
 4. Select **Microsoft Entra SAML Toolkit** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Microsoft Entra SAML Toolkit
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with Microsoft Entra SAML Toolkit, per
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Microsoft Entra SAML Toolkit** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Reply URL** text box, type the URL: `https://samltoolkit.azurewebsites.net/SAML/Consume`
@@ -100,27 +100,27 @@ Follow these steps to enable Microsoft Entra SSO.
     b. In the **Sign on URL** text box, type the URL: `https://samltoolkit.azurewebsites.net/`
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Raw)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificateraw.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificateraw.png)
 7. On the **Set up Microsoft Entra SAML Toolkit** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Microsoft Entra SAML Toolkit SSO
 
 1. Open a new web browser window, if you have not registered in the Microsoft Entra SAML Toolkit website, first register by selecting the **Register**. If you have registered already, sign into your Microsoft Entra SAML Toolkit company site using the registered sign-in credentials.
 
-    ![Microsoft Entra SAML Toolkit Register](media/saml-toolkit-tutorial/register.png)
+    ![Microsoft Entra SAML Toolkit Register](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-toolkit-tutorial/register.png)
 2. In the **SAML Toolkit** window, select **SAML Configuration**.
 3. Select **Create**.
 
-    ![Microsoft Entra SAML Toolkit](media/saml-toolkit-tutorial/createsso.png)
+    ![Microsoft Entra SAML Toolkit](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-toolkit-tutorial/createsso.png)
 4. On the **SAML SSO Configuration** page, perform the following steps:
 
-    ![Microsoft Entra SAML Toolkit Create SSO Configuration](media/saml-toolkit-tutorial/fill-details.png)
+    ![Microsoft Entra SAML Toolkit Create SSO Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saml-toolkit-tutorial/fill-details.png)
 
     1. In the **Login URL** textbox, paste the **Login URL** value, which you copied previously.
     2. In the **Microsoft Entra Identifier** textbox, paste the **Microsoft Entra Identifier** value, which you copied previously.
@@ -139,4 +139,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, this option redirects to Microsoft Entra SAML Toolkit Sign-on URL where you can initiate the login flow.
 - Go to Microsoft Entra SAML Toolkit Sign-on URL directly and initiate the login flow from there.
-- You can use Microsoft My Apps. When you select the Microsoft Entra SAML Toolkit tile in the My Apps, this option redirects to Microsoft Entra SAML Toolkit Sign-on URL. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+- You can use Microsoft My Apps. When you select the Microsoft Entra SAML Toolkit tile in the My Apps, this option redirects to Microsoft Entra SAML Toolkit Sign-on URL. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

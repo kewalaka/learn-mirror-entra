@@ -64,56 +64,56 @@ When you need to assume a Microsoft Entra role, you can request activation by op
 
 Note
 
-You can use the Azure mobile app on iOS or Android to activate eligible Microsoft Entra and Azure resource role assignments, request renewals, and check pending requests. See [Activate PIM roles using the Azure mobile app](pim-how-to-activate-role?pivots=azure-mobile-app#activate-pim-roles-using-the-azure-mobile-app).
+You can use the Azure mobile app on iOS or Android to activate eligible Microsoft Entra and Azure resource role assignments, request renewals, and check pending requests. See [Activate PIM roles using the Azure mobile app](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-activate-role?pivots=azure-mobile-app#activate-pim-roles-using-the-azure-mobile-app).
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a user who has an eligible role assignment.
-2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **My roles**. For information about how to add the Privileged Identity Management tile to your dashboard, see [Start using Privileged Identity Management](pim-getting-started).
+2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **My roles**. For information about how to add the Privileged Identity Management tile to your dashboard, see [Start using Privileged Identity Management](pim-getting-started.md).
 3. Select **Microsoft Entra roles** to see a list of your eligible Microsoft Entra roles.
 
-    ![Screenshot of the My roles page showing roles you can activate.](media/pim-how-to-activate-role/my-roles.png)
+    ![Screenshot of the My roles page showing roles you can activate.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-activate-role/my-roles.png)
 4. In the **Microsoft Entra roles** list, find the role you want to activate.
 
-    ![Screenshot of the Microsoft Entra roles list showing eligible roles.](media/pim-how-to-activate-role/activate-link.png)
+    ![Screenshot of the Microsoft Entra roles list showing eligible roles.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-activate-role/activate-link.png)
 5. Select **Activate** to open the Activate pane.
 
-    ![Screenshot of Microsoft Entra role activation details showing duration and scope.](media/pim-how-to-activate-role/activate-page.png)
+    ![Screenshot of Microsoft Entra role activation details showing duration and scope.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-activate-role/activate-page.png)
 6. Select **Additional verification required** and follow the instructions to provide security verification. You are required to authenticate only once per session.
 
-    ![Screenshot of the security verification screen for role activation.](media/pim-resource-roles-activate-your-roles/resources-mfa-enter-code.png)
+    ![Screenshot of the security verification screen for role activation.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/resources-mfa-enter-code.png)
 7. After multifactor authentication, select **Activate before proceeding**.
 
-    ![Screenshot of the identity verification prompt before role activation.](media/pim-how-to-activate-role/activate-role-mfa-banner.png)
+    ![Screenshot of the identity verification prompt before role activation.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-activate-role/activate-role-mfa-banner.png)
 8. If you want to specify a reduced scope, select **Scope** to open the filter pane. On the filter pane, you can specify the Microsoft Entra resources that you need access to. It's a best practice to request access to the fewest resources that you need.
 9. If necessary, specify a custom activation start time. The Microsoft Entra role would be activated after the selected time.
 10. In the **Reason** box, enter the reason for the activation request.
 11. Select **Activate**.
 
-    If the [role requires approval](pim-approval-workflow) to activate, a notification appears in the upper right corner of your browser informing you the request is pending approval.
+    If the [role requires approval](pim-approval-workflow.md) to activate, a notification appears in the upper right corner of your browser informing you the request is pending approval.
 
-    ![Screenshot of the notification that a role activation request is pending approval.](media/pim-resource-roles-activate-your-roles/resources-my-roles-activate-notification.png)
+    ![Screenshot of the notification that a role activation request is pending approval.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/resources-my-roles-activate-notification.png)
 
 ## View the status of activation requests
 
 You can view the status of your pending requests to activate.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **My requests**.
 3. When you select **My requests** you see a list of your Microsoft Entra role and Azure resource role requests.
 
-    [![Screenshot of My requests - Microsoft Entra ID page showing your pending requests](media/pim-how-to-activate-role/my-requests-page.png)](media/pim-how-to-activate-role/my-requests-page.png#lightbox)
+    [![Screenshot of My requests - Microsoft Entra ID page showing your pending requests](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-activate-role/my-requests-page.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-activate-role/my-requests-page.png#lightbox)
 4. Scroll to the right to view the **Request Status** column.
 
 ## Cancel a pending request in the Microsoft Entra admin center
 
 If you don't require activation of a role that requires approval, you can cancel a pending request at any time.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](../../identity/role-based-access-control/permissions-reference.md#privileged-role-administrator).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **My requests**.
 3. For the role that you want to cancel, select the **Cancel** link.
 
     When you select Cancel, the request is canceled. To activate the role again, you have to submit a new request for activation.
 
-    ![Screenshot of the My requests list with the Cancel action highlighted.](media/pim-resource-roles-activate-your-roles/resources-my-requests-cancel.png)
+    ![Screenshot of the My requests list with the Cancel action highlighted.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/resources-my-requests-cancel.png)
 
 ::: zone-end
 
@@ -121,7 +121,7 @@ If you don't require activation of a role that requires approval, you can cancel
 
 ## Activate a Microsoft Entra role in My Access portal (Preview)
 
-Use [**Roles**](https://aka.ms/pim/roles) under **My Access** in the [My Access portal](../my-access-portal-overview) to activate an eligible Microsoft Entra role assignment.
+Use [**Roles**](https://aka.ms/pim/roles) under **My Access** in the [My Access portal](../my-access-portal-overview.md) to activate an eligible Microsoft Entra role assignment.
 
 Microsoft Entra role assignment activation through the My Access portal is in preview. You activate an existing eligible role assignment to obtain temporary role access for your signed-in identity.
 
@@ -129,7 +129,7 @@ Microsoft Entra role assignment activation through the My Access portal is in pr
 2. Under **My Access**, select [**Roles**](https://aka.ms/pim/roles), and then select **Entra roles**.
 3. Find and select the eligible Microsoft Entra role assignment that you need for your task.
 
-    [![Screenshot of My Access Microsoft Entra roles showing an eligible role assignment and its Activate action.](media/pim-how-to-activate-role/my-access-entra-roles.png)](media/pim-how-to-activate-role/my-access-entra-roles.png#lightbox)
+    [![Screenshot of My Access Microsoft Entra roles showing an eligible role assignment and its Activate action.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-activate-role/my-access-entra-roles.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-activate-role/my-access-entra-roles.png#lightbox)
 4. Review the activation details and complete the activation requirements shown for your role assignment.
 5. Select **Activate** to submit your activation request. If approval is required, wait for approval before using the role.
 
@@ -147,7 +147,7 @@ If you no longer need a pending role assignment activation, cancel the request i
 
 ## Activate a role using Microsoft Graph API
 
-Use Microsoft Graph to list your eligible role assignments and submit a role activation request. The examples show a request that lists eligibility and an activation request with justification, schedule, and ticket information. For API permissions and resource details, see [Overview of role management through the privileged identity management (PIM) API](/en-us/graph/api/resources/privilegedidentitymanagementv3-overview).
+Use Microsoft Graph to list your eligible role assignments and submit a role activation request. The examples show a request that lists eligibility and an activation request with justification, schedule, and ticket information. For API permissions and resource details, see [Overview of role management through the privileged identity management (PIM) API](https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview).
 
 ### Get all eligible roles that you can activate
 
@@ -298,16 +298,16 @@ The signed-in user needs an active Premium P2 or EMS E5 license to use PIM in th
 
 1. Download the Azure mobile app for [iOS](https://apps.apple.com/us/app/microsoft-azure/id1219013620) or [Android](https://play.google.com/store/apps/details?id=com.microsoft.azure). You can also select **Open in mobile** from **Privileged Identity Management** &gt; **My roles** &gt; **Microsoft Entra roles** to download it.
 
-    [![Screenshot shows how to download the mobile app.](media/pim-how-to-activate-role/open-mobile.png)](media/pim-how-to-activate-role/open-mobile.png#lightbox)
+    [![Screenshot shows how to download the mobile app.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-activate-role/open-mobile.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-activate-role/open-mobile.png#lightbox)
 2. Open the Azure mobile app and sign in. Select the **Privileged Identity Management** card and select **My Microsoft Entra roles** to view your eligible and active role assignments.
 
-    [![Screenshots of the mobile app showing how a user would view available roles.](media/pim-how-to-activate-role/mobile-app-select-part-1.png)](media/pim-how-to-activate-role/mobile-app-select-part-1.png#lightbox)
+    [![Screenshots of the mobile app showing how a user would view available roles.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-activate-role/mobile-app-select-part-1.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-activate-role/mobile-app-select-part-1.png#lightbox)
 3. Select the role assignment, and then select **Action &gt; Activate** in its details. Complete the activation requirements, enter any required details, and select **Activate** at the bottom.
 
-    [![Screenshot of the mobile app showing a user how to fill out the required information.](media/pim-how-to-activate-role/mobile-app-select-part-2.png)](media/pim-how-to-activate-role/mobile-app-select-part-2.png#lightbox)
+    [![Screenshot of the mobile app showing a user how to fill out the required information.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-activate-role/mobile-app-select-part-2.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-activate-role/mobile-app-select-part-2.png#lightbox)
 4. View the status of your activation requests and your role assignments under **My Microsoft Entra roles**.
 
-    [![Screenshot of the mobile app showing the user's role status.](media/pim-how-to-activate-role/mobile-app-select-part-3.png)](media/pim-how-to-activate-role/mobile-app-select-part-3.png#lightbox)
+    [![Screenshot of the mobile app showing the user's role status.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-activate-role/mobile-app-select-part-3.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-to-activate-role/mobile-app-select-part-3.png#lightbox)
 
 ::: zone-end
 
@@ -315,4 +315,4 @@ The signed-in user needs an active Premium P2 or EMS E5 license to use PIM in th
 
 When a role assignment is activated, you see a **Deactivate** option in the portal for the role assignment. Also, you can't deactivate a role assignment within five minutes after activation.
 
-To deactivate your active role assignment by using Microsoft Graph, create a role assignment schedule request with `action` set to `selfDeactivate`. For the request format and permissions, see [Create roleAssignmentScheduleRequests](/en-us/graph/api/rbacapplication-post-roleassignmentschedulerequests).
+To deactivate your active role assignment by using Microsoft Graph, create a role assignment schedule request with `action` set to `selfDeactivate`. For the request format and permissions, see [Create roleAssignmentScheduleRequests](https://learn.microsoft.com/en-us/graph/api/rbacapplication-post-roleassignmentschedulerequests).

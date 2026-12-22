@@ -36,13 +36,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # B2B guest user properties - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 B2B collaboration is a capability of Microsoft Entra External ID that lets you collaborate with users and partners outside of your organization. With B2B collaboration, an external user is invited to sign in to your Microsoft Entra workforce tenant using their own credentials. This B2B collaboration user can then access the apps and resources you want to share with them. A user object is created for the B2B collaboration user in the same directory as your employees. B2B collaboration user objects have limited privileges in your directory by default, and they can be managed like employees—for example, added to groups or assigned to applications. This article discusses the properties of this user object and ways to manage it.
 
 The following table describes B2B collaboration users based on how they authenticate (internally or externally) and their relationship to your organization (guest or member).
 
-![Diagram showing B2B collaboration users.](media/user-properties/table-user-properties.png)
+![Diagram showing B2B collaboration users.](https://learn.microsoft.com/en-us/entra/external-id/media/user-properties/table-user-properties.png)
 
 - **External guest:** Most users who are commonly considered external users or guests fall into this category. This B2B collaboration user has an account in an external Microsoft Entra organization or an external identity provider (such as a social identity), and they have guest-level permissions in the resource organization. The user object created in the resource Microsoft Entra directory has a UserType of Guest.
 - **External member:** This B2B collaboration user has an account in an external Microsoft Entra organization or an external identity provider (such as a social identity) and member-level access to resources in your organization. This scenario is common in organizations consisting of multiple tenants, where users are considered part of the larger organization and need member-level access to resources in the organization's other tenants. The user object created in the resource Microsoft Entra directory has a UserType of Member.
@@ -53,12 +53,12 @@ The user type you choose has the following limitations for apps or services (but
 
 | App or service | Limitations |
 | --- | --- |
-| Azure Virtual Desktop | For limitations, see [Prerequisites for Azure Virtual Desktop](/en-us/azure/virtual-desktop/prerequisites#users). |
-| Microsoft Teams | For limitations, see [Collaborate with guests from other Microsoft 365 cloud environments](/en-us/microsoft-365/solutions/collaborate-guests-cross-cloud). |
+| Azure Virtual Desktop | For limitations, see [Prerequisites for Azure Virtual Desktop](https://learn.microsoft.com/en-us/azure/virtual-desktop/prerequisites#users). |
+| Microsoft Teams | For limitations, see [Collaborate with guests from other Microsoft 365 cloud environments](https://learn.microsoft.com/en-us/microsoft-365/solutions/collaborate-guests-cross-cloud). |
 
 Important
 
-The [email one-time passcode](one-time-passcode) feature is now turned on by default for all new tenants and for any existing tenants where you haven't explicitly turned it off. When this feature is turned off, the fallback authentication method is to prompt invitees to create a Microsoft account.
+The [email one-time passcode](one-time-passcode.md) feature is now turned on by default for all new tenants and for any existing tenants where you haven't explicitly turned it off. When this feature is turned off, the fallback authentication method is to prompt invitees to create a Microsoft account.
 
 ## Invitation redemption
 
@@ -68,7 +68,7 @@ Now, let's see what a Microsoft Entra B2B collaboration user looks like in Micro
 
 B2B collaboration user accounts are the result of inviting guest users to collaborate by using the guest users' own credentials. When the invitation is initially sent to the guest user, an account is created in your tenant. This account doesn’t have any credentials associated with it because authentication is performed by the guest user's identity provider. The **Identities** property for the guest user account in your directory is set to the host's organization domain until the guest redeems their invitation. The user sending the invitation is added as a default value for the **Sponsor** attribute on the guest user account. In the admin center, the invited user’s profile shows an **Invitation state** of **Pending acceptance**. Querying for `externalUserState` using the Microsoft Graph API returns `Pending Acceptance`.
 
-![Screenshot of user profile before redemption.](media/user-properties/before-redemption.png)
+![Screenshot of user profile before redemption.](https://learn.microsoft.com/en-us/entra/external-id/media/user-properties/before-redemption.png)
 
 ### After invitation redemption
 
@@ -76,7 +76,7 @@ After the B2B collaboration user accepts the invitation, the **Identities** prop
 
 - If the B2B collaboration user is using a Microsoft account or credentials from another external identity provider, **Identities** reflects the identity provider, for example **Microsoft Account**, **google.com**, or **facebook.com**.
 
-    ![Screenshot of user profile after redemption.](media/user-properties/after-redemption-state-1.png)
+    ![Screenshot of user profile after redemption.](https://learn.microsoft.com/en-us/entra/external-id/media/user-properties/after-redemption-state-1.png)
 - If the B2B collaboration user is using credentials from another Microsoft Entra organization, **Identities** is **ExternalAzureAD**.
 - For external users who are using internal credentials, the **Identities** property is set to the host's organization domain. The **Directory synced** property is **Yes** if the account is homed in the organization's on-premises Active Directory and synced with Microsoft Entra ID, or **No** if the account is a cloud-only Microsoft Entra account. The directory sync information is also available via the `onPremisesSyncEnabled` property in Microsoft Graph.
 
@@ -129,9 +129,9 @@ Typically, a Microsoft Entra B2B user and guest user are synonymous. Therefore, 
 
 In the **Users** list, you can use **Add filter** to display only the guest users in your directory.
 
-![Screenshot showing how to add a User type filter for guests.](media/user-properties/add-guest-filter.png)
+![Screenshot showing how to add a User type filter for guests.](https://learn.microsoft.com/en-us/entra/external-id/media/user-properties/add-guest-filter.png)
 
-![Screenshot showing the filter for guest users.](media/user-properties/filter-guest-users.png)
+![Screenshot showing the filter for guest users.](https://learn.microsoft.com/en-us/entra/external-id/media/user-properties/filter-guest-users.png)
 
 ## Convert UserType
 
@@ -139,26 +139,26 @@ It's possible to convert UserType from Member to Guest and vice-versa by editing
 
 ## Guest user permissions
 
-Guest users have [default restricted directory permissions](../fundamentals/users-default-permissions). They can manage their own profile, change their own password, and retrieve some information about other users, groups, and apps. However, they can't read all directory information.
+Guest users have [default restricted directory permissions](../fundamentals/users-default-permissions.md). They can manage their own profile, change their own password, and retrieve some information about other users, groups, and apps. However, they can't read all directory information.
 
-B2B guest users aren't supported in Microsoft Teams shared channels. For access to shared channels, see [B2B direct connect](b2b-direct-connect-overview).
+B2B guest users aren't supported in Microsoft Teams shared channels. For access to shared channels, see [B2B direct connect](b2b-direct-connect-overview.md).
 
-There might be cases where you want to give your guest users higher privileges. You can add a guest user to any role and even remove the default guest user restrictions in the directory to give a user the same privileges as members. It's possible to turn off the default limitations so that a guest user in the company directory has the same permissions as a member user. For more information, see [Restrict guest access permissions in Microsoft Entra External ID](../identity/users/users-restrict-guest-permissions).
+There might be cases where you want to give your guest users higher privileges. You can add a guest user to any role and even remove the default guest user restrictions in the directory to give a user the same privileges as members. It's possible to turn off the default limitations so that a guest user in the company directory has the same permissions as a member user. For more information, see [Restrict guest access permissions in Microsoft Entra External ID](../identity/users/users-restrict-guest-permissions.md).
 
-![Screenshot showing the External users option in the user settings.](media/user-properties/remove-guest-limitations.png)
+![Screenshot showing the External users option in the user settings.](https://learn.microsoft.com/en-us/entra/external-id/media/user-properties/remove-guest-limitations.png)
 
 ## Can I make guest users visible in the Exchange Global Address List?
 
-Yes. By default, guest objects aren't visible in your organization's global address list, but you can use Microsoft Graph PowerShell to make them visible. For details, see "Add guests to the global address list" in the [Microsoft 365 per-group guest access article](/en-us/microsoft-365/solutions/per-group-guest-access).
+Yes. By default, guest objects aren't visible in your organization's global address list, but you can use Microsoft Graph PowerShell to make them visible. For details, see "Add guests to the global address list" in the [Microsoft 365 per-group guest access article](https://learn.microsoft.com/en-us/microsoft-365/solutions/per-group-guest-access).
 
 ## Can I update a guest user's email address?
 
-If a guest user accepts your invitation and they later change their email address, the new email doesn't automatically sync to the guest user object in your directory. The mail property is created via [Microsoft Graph API](/en-us/graph/api/resources/user). You can update the mail property via the Microsoft Graph API, the Exchange admin center, or [Exchange Online PowerShell](/en-us/powershell/module/exchange/set-mailuser). The change is reflected in the Microsoft Entra guest user object.
+If a guest user accepts your invitation and they later change their email address, the new email doesn't automatically sync to the guest user object in your directory. The mail property is created via [Microsoft Graph API](https://learn.microsoft.com/en-us/graph/api/resources/user). You can update the mail property via the Microsoft Graph API, the Exchange admin center, or [Exchange Online PowerShell](https://learn.microsoft.com/en-us/powershell/module/exchange/set-mailuser). The change is reflected in the Microsoft Entra guest user object.
 
 ## Passkeys for internal guest users
 
 Passkey (FIDO2) registration and authentication are generally available for internal guest users. These users have **UserType** set to **Guest**, and their credentials are managed in your Microsoft Entra tenant.
 
-To use passkeys, internal guest users must be enabled for **Passkey (FIDO2)** in the Authentication methods policy and meet the applicable registration requirements. For setup instructions and requirements, see [Enable passkeys (FIDO2) for your organization](../identity/authentication/how-to-authentication-passkeys-fido2).
+To use passkeys, internal guest users must be enabled for **Passkey (FIDO2)** in the Authentication methods policy and meet the applicable registration requirements. For setup instructions and requirements, see [Enable passkeys (FIDO2) for your organization](../identity/authentication/how-to-authentication-passkeys-fido2.md).
 
 External users, whether guests or members, currently can't register passkeys in the resource tenant—the tenant hosting the apps and resources they access.

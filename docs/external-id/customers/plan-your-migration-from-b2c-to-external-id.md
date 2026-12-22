@@ -35,13 +35,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Plan your migration from Azure AD B2C to External ID - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
-Decide which migration approach is right for your Azure AD B2C tenant before you begin implementation. This article helps you choose between the standard migration and High Scale Compatibility (HSC) mode, understand the key decision points, and find the right next step. This article is for existing customers of Azure AD B2C who are planning to migrate. New customers evaluating Microsoft Entra External ID should refer to [Planning your solution](concept-planning-your-solution).
+Decide which migration approach is right for your Azure AD B2C tenant before you begin implementation. This article helps you choose between the standard migration and High Scale Compatibility (HSC) mode, understand the key decision points, and find the right next step. This article is for existing customers of Azure AD B2C who are planning to migrate. New customers evaluating Microsoft Entra External ID should refer to [Planning your solution](concept-planning-your-solution.md).
 
 Important
 
-Before you choose an approach, review the feature and service limitations that apply to Microsoft Entra External ID, and the additional limitations that apply in HSC mode. Some Azure AD B2C capabilities (for example, social identity providers, passkeys, age gating, and certain Conditional Access scenarios) aren't available in HSC mode today. See HSC mode limitations and [Capability support by scale and deployment mode](reference-service-limits#capability-support-by-scale-and-deployment-mode).
+Before you choose an approach, review the feature and service limitations that apply to Microsoft Entra External ID, and the additional limitations that apply in HSC mode. Some Azure AD B2C capabilities (for example, social identity providers, passkeys, age gating, and certain Conditional Access scenarios) aren't available in HSC mode today. See HSC mode limitations and [Capability support by scale and deployment mode](reference-service-limits.md#capability-support-by-scale-and-deployment-mode).
 
 In this article, you’ll learn how to:
 
@@ -62,7 +62,7 @@ Your first decision is which migration approach to use. Most customers should us
 
 Use the following decision tree to check whether your tenant is eligible for HSC mode.
 
-[![Diagram of a migration decision tree for Azure AD B2C showing steps for HSC and standard migration approaches.](media/plan-your-migration-from-b2c-to-external-id/b2c-migration-decision-process-large-tenant.png)](media/plan-your-migration-from-b2c-to-external-id/b2c-migration-decision-process-large-tenant.png#lightbox)
+[![Diagram of a migration decision tree for Azure AD B2C showing steps for HSC and standard migration approaches.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/plan-your-migration-from-b2c-to-external-id/b2c-migration-decision-process-large-tenant.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/plan-your-migration-from-b2c-to-external-id/b2c-migration-decision-process-large-tenant.png#lightbox)
 
 HSC mode migration might be a good choice if **all** the following are true:
 
@@ -118,7 +118,7 @@ Some Azure AD B2C capabilities aren't available (or aren't yet fully available) 
 - **Age gating**: Azure AD B2C tenants that use custom policies to derive or store age-based attributes (such as minor or major classification) need to plan for alternate approaches. Age gating isn't currently supported in Microsoft Entra External ID.
 - **Custom policies (IEF)**: Custom policy logic must be recreated using custom authentication extensions. One-to-one parity isn't guaranteed.
 
-For the full list of service limits and capability differences, see [Service limits and restrictions](reference-service-limits).
+For the full list of service limits and capability differences, see [Service limits and restrictions](reference-service-limits.md).
 
 ### When to choose standard migration
 
@@ -127,7 +127,7 @@ For the full list of service limits and capability differences, see [Service lim
 
 ### Configuration instructions
 
-If you’ve decided to use the standard migration approach, continue to [Migrate from Azure AD B2C to Microsoft Entra External ID](migrate-from-b2c-to-external-id) for guidance on configuring a new tenant and migrating your users and credentials from Azure AD B2C to your new environment.
+If you’ve decided to use the standard migration approach, continue to [Migrate from Azure AD B2C to Microsoft Entra External ID](migrate-from-b2c-to-external-id.md) for guidance on configuring a new tenant and migrating your users and credentials from Azure AD B2C to your new environment.
 
 ## High Scale Compatibility (HSC) mode migration approach
 
@@ -149,7 +149,7 @@ Before you enable HSC mode, confirm eligibility, review limitations, and validat
 
 ### Confirm tenant eligibility
 
-Your tenant is eligible for HSC mode if it exceeds the required object quota (approximately 5 million directory objects). You can check your current usage through the Graph API `directoryObject` resource type. For more information, see [directoryObject resource type](/en-us/graph/api/resources/directoryobject?view=graph-rest-1.0&amp;preserve-view=true).
+Your tenant is eligible for HSC mode if it exceeds the required object quota (approximately 5 million directory objects). You can check your current usage through the Graph API `directoryObject` resource type. For more information, see [directoryObject resource type](https://learn.microsoft.com/en-us/graph/api/resources/directoryobject?view=graph-rest-1.0&preserve-view=true).
 
 If your tenant doesn't exceed this object quota, HSC mode provides no additional benefit and the standard migration approach is recommended.
 
@@ -159,7 +159,7 @@ Important
 
 HSC mode is appropriate only if you can accept limitations that apply at large scale. Review the HSC mode limitations section below before enabling HSC mode or migrating additional applications.
 
-Some limitations are fundamental to operating at high scale and exist today in Azure AD B2C. These same constraints apply when running External ID in HSC mode. For a comprehensive list, see [Capability support by scale and deployment mode](reference-service-limits#capability-support-by-scale-and-deployment-mode).
+Some limitations are fundamental to operating at high scale and exist today in Azure AD B2C. These same constraints apply when running External ID in HSC mode. For a comprehensive list, see [Capability support by scale and deployment mode](reference-service-limits.md#capability-support-by-scale-and-deployment-mode).
 
 ### Application requirements for HSC mode
 
@@ -176,7 +176,7 @@ In HSC mode, Azure AD B2C and Microsoft Entra External ID run side by side withi
 
 **Stage 2:** Your tenant is enabled for HSC mode on your existing Azure AD B2C tenant. This is performed without impacting any apps. You can now migrate apps to run on External ID services while others remain on B2C.
 
-[![Diagram of HSC mode workflow showing app migration from B2C to External ID with endpoints and artifacts listed.](media/plan-your-migration-from-b2c-to-external-id/azure-b2c-external-id-coexistence-migration-flow.png)](media/plan-your-migration-from-b2c-to-external-id/azure-b2c-external-id-coexistence-migration-flow.png#lightbox)
+[![Diagram of HSC mode workflow showing app migration from B2C to External ID with endpoints and artifacts listed.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/plan-your-migration-from-b2c-to-external-id/azure-b2c-external-id-coexistence-migration-flow.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/plan-your-migration-from-b2c-to-external-id/azure-b2c-external-id-coexistence-migration-flow.png#lightbox)
 
 **Stage 3:** All apps completely moved over to External ID and your tenant is ready for Azure AD B2C retirement.
 
@@ -186,19 +186,19 @@ Application migration is always performed by you. HSC mode doesn't automatically
 
 ### Configuration instructions
 
-If you've decided to use High Scale Compatibility (HSC) mode, continue to [Enable External ID High Scale Compatibility (HSC) mode](enable-external-id-high-scale-compatibility-mode) for step-by-step instructions on enabling HSC mode for your tenant and guidance on how to configure your environment for coexistence.
+If you've decided to use High Scale Compatibility (HSC) mode, continue to [Enable External ID High Scale Compatibility (HSC) mode](enable-external-id-high-scale-compatibility-mode.md) for step-by-step instructions on enabling HSC mode for your tenant and guidance on how to configure your environment for coexistence.
 
-If after reviewing the HSC mode limitations you'd prefer the standard approach instead, see [Migrate from Azure AD B2C to Microsoft Entra External ID](migrate-from-b2c-to-external-id).
+If after reviewing the HSC mode limitations you'd prefer the standard approach instead, see [Migrate from Azure AD B2C to Microsoft Entra External ID](migrate-from-b2c-to-external-id.md).
 
 ## HSC mode limitations
 
-Review these limitations carefully before enabling HSC mode. They apply in addition to the general [External ID service limits](reference-service-limits). Some features might be partially available but haven't been fully validated in HSC mode, and feature availability timelines can differ between HSC mode and standard deployment. Refer to the official roadmap for the latest status.
+Review these limitations carefully before enabling HSC mode. They apply in addition to the general [External ID service limits](reference-service-limits.md). Some features might be partially available but haven't been fully validated in HSC mode, and feature availability timelines can differ between HSC mode and standard deployment. Refer to the official roadmap for the latest status.
 
 **Authentication and access control**
 
 - Advanced Conditional Access scenarios, including authentication context, step-up authentication, and session-based controls.
 - Application assignment via groups.
-- Passkeys (FIDO2) aren't currently available in HSC mode. They are available in standard Microsoft Entra External ID deployments. For setup, see [Sign in with passkeys](how-to-sign-in-with-passkey).
+- Passkeys (FIDO2) aren't currently available in HSC mode. They are available in standard Microsoft Entra External ID deployments. For setup, see [Sign in with passkeys](how-to-sign-in-with-passkey.md).
 
 **Federation and ecosystem integrations**
 
@@ -218,8 +218,8 @@ Review these limitations carefully before enabling HSC mode. They apply in addit
 
 - Administrative configuration and management are currently performed programmatically using Microsoft Graph and automation.
 
-For the authoritative capability comparison, see [Capability support by scale and deployment mode](reference-service-limits#capability-support-by-scale-and-deployment-mode).
+For the authoritative capability comparison, see [Capability support by scale and deployment mode](reference-service-limits.md#capability-support-by-scale-and-deployment-mode).
 
 ## Get help from a migration partner
 
-Microsoft works with services and integration partners who specialize in Azure AD B2C to Microsoft Entra External ID migrations. Partners can help with advisory, implementation, and engineering-led delivery across both the standard and HSC mode approaches. For a list of partners and how to engage them, see [Services and integration partners for External ID](services-integration-partners).
+Microsoft works with services and integration partners who specialize in Azure AD B2C to Microsoft Entra External ID migrations. Partners can help with advisory, implementation, and engineering-led delivery across both the standard and HSC mode approaches. For a list of partners and how to engage them, see [Services and integration partners for External ID](services-integration-partners.md).

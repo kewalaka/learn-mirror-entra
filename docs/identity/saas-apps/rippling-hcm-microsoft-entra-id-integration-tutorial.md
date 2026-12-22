@@ -52,24 +52,24 @@ In this step, the IT admin provides consent to Rippling to create an API-driven 
 
 The app integration has a default mapping of Rippling user fields to Active Directory attributes. The IT admin can customize this attribute mapping and select which user fields from Rippling flow downstream to on-premises Active Directory. To use Microsoft Entra ID Governance Lifecycle Workflows with this integration, ensure that the fields **user start date** and **termination date** are present in the attribute mapping.
 
-[![Screenshot showing Rippling attribute mapping.](media/rippling-hcm-microsoft-entra-id-integration-tutorial/microsoft-entra-id-attributes.png)](media/rippling-hcm-microsoft-entra-id-integration-tutorial/microsoft-entra-id-attributes.png#lightbox)
+[![Screenshot showing Rippling attribute mapping.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/rippling-hcm-microsoft-entra-id-integration-tutorial/microsoft-entra-id-attributes.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/rippling-hcm-microsoft-entra-id-integration-tutorial/microsoft-entra-id-attributes.png#lightbox)
 
 ## Step 3 – Test account provisioning
 
 In this step, the IT admin can test the attribute mapping and verify account creation or update using a test user profile.
 
-[![Screenshot of verification of account creation window.](media/rippling-hcm-microsoft-entra-id-integration-tutorial/rippling-test-account-creation.png)](media/rippling-hcm-microsoft-entra-id-integration-tutorial/rippling-test-account-creation.png#lightbox)
+[![Screenshot of verification of account creation window.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/rippling-hcm-microsoft-entra-id-integration-tutorial/rippling-test-account-creation.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/rippling-hcm-microsoft-entra-id-integration-tutorial/rippling-test-account-creation.png#lightbox)
 
 ## Step 4 – Configure account access rules
 
 In this step, the IT admin configures account provisioning rules for Active Directory. Using the options in this step, the IT admin can enforce business policies around account creation and revocation.
 
-[![Screenshot of Rippling account access rules and settings.](media/rippling-hcm-microsoft-entra-id-integration-tutorial/rippling-account-access-rules.png)](media/rippling-hcm-microsoft-entra-id-integration-tutorial/rippling-account-access-rules.png#lightbox)
+[![Screenshot of Rippling account access rules and settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/rippling-hcm-microsoft-entra-id-integration-tutorial/rippling-account-access-rules.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/rippling-hcm-microsoft-entra-id-integration-tutorial/rippling-account-access-rules.png#lightbox)
 
 ## Step 5 – Monitor provisioning
 
 In this step, the IT admin can monitor the actions performed by Rippling and review the API calls from the **Action history** tab. The data shown here corresponds to information retrieved from Microsoft Entra ID provisioning logs.
 
-[![Screenshot of API action history tab.](media/rippling-hcm-microsoft-entra-id-integration-tutorial/api-logs-action-history.png)](media/rippling-hcm-microsoft-entra-id-integration-tutorial/api-logs-action-history.png#lightbox)
+[![Screenshot of API action history tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/rippling-hcm-microsoft-entra-id-integration-tutorial/api-logs-action-history.png)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/rippling-hcm-microsoft-entra-id-integration-tutorial/api-logs-action-history.png#lightbox)
 
 Using the above steps, once employee data from Rippling is available in Microsoft Entra ID, the IT admin can configure Microsoft Entra ID Governance Lifecycle Workflows to automate the Joiner-Mover-Leaver business processes.

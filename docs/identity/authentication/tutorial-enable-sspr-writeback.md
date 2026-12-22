@@ -59,12 +59,12 @@ To complete this tutorial, you need the following resources and privileges:
 
 - A working Microsoft Entra tenant with at least a Microsoft Entra ID P1 or trial license enabled.
     - If needed, [create one for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-    - For more information, see [Licensing requirements for Microsoft Entra SSPR](concept-sspr-licensing).
-- An account with [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+    - For more information, see [Licensing requirements for Microsoft Entra SSPR](concept-sspr-licensing.md).
+- An account with [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 - Microsoft Entra ID configured for self-service password reset.
-    - If needed, [complete the previous tutorial to enable Microsoft Entra SSPR](tutorial-enable-sspr).
+    - If needed, [complete the previous tutorial to enable Microsoft Entra SSPR](tutorial-enable-sspr.md).
 - An existing on-premises AD DS environment configured with a current version of Microsoft Entra Connect.
-    - If needed, configure Microsoft Entra Connect using the [Express](../hybrid/connect/how-to-connect-install-express) or [Custom](../hybrid/connect/how-to-connect-install-custom) settings.
+    - If needed, configure Microsoft Entra Connect using the [Express](../hybrid/connect/how-to-connect-install-express.md) or [Custom](../hybrid/connect/how-to-connect-install-custom.md) settings.
     - To use password writeback, domain controllers can run any supported version of Windows Server.
 
 ## Configure account permissions for Microsoft Entra Connect
@@ -99,7 +99,7 @@ To set up the appropriate permissions for password writeback to occur, complete 
     - **Write lockoutTime**
     - **Write pwdLastSet**
 
-    [![Set the appropriate permissions in Active Users and Computers for the account that Microsoft Entra Connect uses.](media/tutorial-enable-sspr-writeback/set-ad-ds-permissions-cropped.png)](media/tutorial-enable-sspr-writeback/set-ad-ds-permissions.png#lightbox)
+    [![Set the appropriate permissions in Active Users and Computers for the account that Microsoft Entra Connect uses.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-sspr-writeback/set-ad-ds-permissions-cropped.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-sspr-writeback/set-ad-ds-permissions.png#lightbox)
 9. When ready, select **Apply / OK** to apply the changes.
 10. From the **Permissions** tab, select **Add**.
 11. For **Principal**, select the account that permissions should be applied to (the account Microsoft Entra Connect uses).
@@ -141,7 +141,7 @@ To enable SSPR writeback, first enable the writeback option in Microsoft Entra C
 
 Note
 
-Updating `PasswordWritebackEnabled` from [OnPremDirectorySynchronization service features](../hybrid/connect/how-to-connect-syncservice-features) isn't supported because this feature flag isn't in use.
+Updating `PasswordWritebackEnabled` from [OnPremDirectorySynchronization service features](../hybrid/connect/how-to-connect-syncservice-features.md) isn't supported because this feature flag isn't in use.
 
 ## Enable password writeback for SSPR
 
@@ -149,7 +149,7 @@ With password writeback enabled in Microsoft Entra Connect, you can now configur
 
 To enable password writeback in SSPR, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Password reset**, then choose **On-premises integration**.
 3. Check the option for **Write back passwords to your on-premises directory**.
 4. (optional) If Microsoft Entra Connect provisioning agents are detected, you can additionally check the option for **Write back passwords with Microsoft Entra Connect cloud sync**.
@@ -160,7 +160,7 @@ To enable password writeback in SSPR, complete the following steps:
 
 If you no longer want to use the SSPR writeback functionality you have configured as part of this tutorial, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Password reset**, then choose **On-premises integration**.
 3. Uncheck the option for **Write back passwords to your on-premises directory**.
 4. Uncheck the option for **Write back passwords with Microsoft Entra Connect cloud sync**.
@@ -169,7 +169,7 @@ If you no longer want to use the SSPR writeback functionality you have configure
 
 To stop using Microsoft Entra Connect cloud sync for SSPR writeback while continuing to use the Microsoft Entra Connect Sync agent, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Password reset**, then choose **On-premises integration**.
 3. Uncheck the option for **Write back passwords with Microsoft Entra Connect cloud sync**.
 4. When ready, select **Save**.

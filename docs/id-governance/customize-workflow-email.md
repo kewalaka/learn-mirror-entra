@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Customize emails sent from workflow tasks - Microsoft Entra ID Governance
 
-Lifecycle workflows provide several tasks that send email notifications. You can customize email notifications to suit the needs of a specific workflow. For a list of these tasks, see [Lifecycle workflow built-in tasks](lifecycle-workflow-tasks).
+Lifecycle workflows provide several tasks that send email notifications. You can customize email notifications to suit the needs of a specific workflow. For a list of these tasks, see [Lifecycle workflow built-in tasks](lifecycle-workflow-tasks.md).
 
 Email tasks allow for the customization of:
 
@@ -47,25 +47,25 @@ Email tasks allow for the customization of:
 
 When you're customizing the subject or message body, we recommend that you also enable the custom sender domain and organizational branding. Otherwise, your email contains an additional security disclaimer.
 
-For more information on these customizable parameters, see [Common email task parameters](lifecycle-workflow-tasks#common-email-task-parameters).
+For more information on these customizable parameters, see [Common email task parameters](lifecycle-workflow-tasks.md#common-email-task-parameters).
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 ## Customize email by using the Microsoft Entra admin center
 
 When you're customizing an email sent via lifecycle workflows, you can choose to customize either a new task or an existing task. You do these customizations the same way whether the task is new or existing, but the following steps walk you through updating an existing task. To customize emails sent from tasks within workflows by using the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **workflows**.
 3. Select the workflow that contains the email tasks you want to customize.
 4. On the pane that lists tasks, select the task for which you want to customize the email.
 5. On the pane for the specific task under **Basics**, you can edit the task name or description, along with configuring which recipient or recipients you want to send the email to outside the default audience. You can set the To recipient to the user, their manager, their sponsor, or specific users, and Cc additional users as needed. If the user is the recipient, you can select which of their available email addresses to use from the mail, otherMails, directoryExtensions, or custom security attributes fields.
 
-    ![Screenshot of the recipient list for an email customization task.](media/customize-workflow-email/email-recipient-list-new.png)
+    ![Screenshot of the recipient list for an email customization task.](https://learn.microsoft.com/en-us/entra/id-governance/media/customize-workflow-email/email-recipient-list-new.png)
 
-    ![Screenshot of the recipient list property for an email customization task.](media/customize-workflow-email/email-recipient-address-property.png)
+    ![Screenshot of the recipient list property for an email customization task.](https://learn.microsoft.com/en-us/entra/id-governance/media/customize-workflow-email/email-recipient-address-property.png)
 
     Note
 
@@ -75,7 +75,7 @@ When you're customizing an email sent via lifecycle workflows, you can choose to
 
     If you stay with the default templates and don't customize the subject and body of the email, the text is automatically translated into the recipient's preferred language. If you select an email language, the determination based on the recipient's preferred language is overridden. If you specify a custom subject or body, it won't be translated.
 
-    ![Screenshot of an example of a customized email from a workflow.](media/customize-workflow-email/customize-workflow-email-example.png)
+    ![Screenshot of an example of a customized email from a workflow.](https://learn.microsoft.com/en-us/entra/id-governance/media/customize-workflow-email/customize-workflow-email-example.png)
 8. Select **Save** to capture your changes in the customized email.
 
 ## Customize email text
@@ -101,7 +101,7 @@ To use dynamic attributes within your customized emails, you must follow formatt
 
 The following screenshot is an example of the proper format for dynamic attributes within a customized email:
 
-![Screenshot of an example of dynamic attributes within a customized email.](media/customize-workflow-email/workflow-dynamic-attribute-example.png)
+![Screenshot of an example of dynamic attributes within a customized email.](https://learn.microsoft.com/en-us/entra/id-governance/media/customize-workflow-email/workflow-dynamic-attribute-example.png)
 
 When you're typing a dynamic attribute, the email is written in the following way:
 
@@ -127,7 +127,7 @@ The following table shows examples of the dynamic attributes available within em
 | On-premises extension attributes | `{{user.onPremisesExtensionAttributes/extensionAttribute1}}` |
 | Manager attributes | `{{managerDisplayName}}`, `{{managerEmail}}` |
 
-For a full list of dynamic attributes that you can use with customized emails, see [Dynamic attributes within email](lifecycle-workflow-tasks#dynamic-attributes-within-email).
+For a full list of dynamic attributes that you can use with customized emails, see [Dynamic attributes within email](lifecycle-workflow-tasks.md#dynamic-attributes-within-email).
 
 Important
 
@@ -139,27 +139,27 @@ You can customize emails that you send via lifecycle workflows to have your own 
 
 To enable these features, you need the following prerequisites:
 
-- A verified domain. To add a custom domain, see [Managing custom domain names in Microsoft Entra ID](../identity/users/domains-manage).
-- Custom branding set within Microsoft Entra ID if you want to use your custom branding in emails. To set organizational branding within your Azure tenant, see [Configure your company branding](../fundamentals/how-to-customize-branding).
+- A verified domain. To add a custom domain, see [Managing custom domain names in Microsoft Entra ID](../identity/users/domains-manage.md).
+- Custom branding set within Microsoft Entra ID if you want to use your custom branding in emails. To set organizational branding within your Azure tenant, see [Configure your company branding](../fundamentals/how-to-customize-branding.md).
 
 Note
 
-For compliance with the [RFC for sending and receiving email](https://www.ietf.org/rfc/rfc2142.txt), we recommend using a domain that has the appropriate DNS records to facilitate email validation, like SPF, DKIM, DMARC, and MX. [Learn more about Exchange Online email routing](/en-us/exchange/mail-flow-best-practices/mail-flow-best-practices).
+For compliance with the [RFC for sending and receiving email](https://www.ietf.org/rfc/rfc2142.txt), we recommend using a domain that has the appropriate DNS records to facilitate email validation, like SPF, DKIM, DMARC, and MX. [Learn more about Exchange Online email routing](https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/mail-flow-best-practices).
 
 After you meet the prerequisites, follow these steps:
 
 1. On the page for lifecycle workflows, select **Workflow settings**.
 2. On the **Workflow settings** pane, for **Email domain**, select your domain from the drop-down list of verified domains.
 
-    ![Screenshot of workflow domain settings.](media/customize-workflow-email/workflow-email-settings.png)
+    ![Screenshot of workflow domain settings.](https://learn.microsoft.com/en-us/entra/id-governance/media/customize-workflow-email/workflow-email-settings.png)
 3. Turn on the **Use company branding banner logo** toggle if you want to use company branding in emails.
 
-    ![Screenshot of the email logo setting.](media/customize-workflow-email/customize-email-logo-setting.png)
+    ![Screenshot of the email logo setting.](https://learn.microsoft.com/en-us/entra/id-governance/media/customize-workflow-email/customize-email-logo-setting.png)
 
 ## Customize email by using Microsoft Graph
 
-To customize email by using the Microsoft Graph API, see [workflow: createNewVersion](/en-us/graph/api/identitygovernance-workflow-createnewversion).
+To customize email by using the Microsoft Graph API, see [workflow: createNewVersion](https://learn.microsoft.com/en-us/graph/api/identitygovernance-workflow-createnewversion).
 
 ## Set custom branding and domain workflow settings by using Microsoft Graph
 
-To turn on custom branding and domain feature settings in lifecycle workflows by using the Microsoft Graph API, see [`lifecycleManagementSettings` resource type](/en-us/graph/api/resources/identitygovernance-lifecyclemanagementsettings).
+To turn on custom branding and domain feature settings in lifecycle workflows by using the Microsoft Graph API, see [`lifecycleManagementSettings` resource type](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-lifecyclemanagementsettings).

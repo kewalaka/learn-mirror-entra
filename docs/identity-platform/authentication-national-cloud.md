@@ -63,7 +63,7 @@ Users with a Microsoft Entra guest account from another national cloud can’t a
 
 You can find the authentication endpoints for your application.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations**.
 3. Select **Endpoints** in the top menu.
 
@@ -92,14 +92,14 @@ For single-tenant applications, replace "common" in the previous URLs with your 
 
 ## Azure Germany (Microsoft Cloud Deutschland)
 
-If you haven't migrated your application from Azure Germany, follow [Microsoft Entra information for the migration from Azure Germany](/en-us/microsoft-365/enterprise/ms-cloud-germany-transition-azure-ad) to get started.
+If you haven't migrated your application from Azure Germany, follow [Microsoft Entra information for the migration from Azure Germany](https://learn.microsoft.com/en-us/microsoft-365/enterprise/ms-cloud-germany-transition-azure-ad) to get started.
 
 ## Microsoft Graph API
 
-To learn how to call the Microsoft Graph APIs in a national cloud environment, go to [Microsoft Graph in national cloud deployments](/en-us/graph/deployments).
+To learn how to call the Microsoft Graph APIs in a national cloud environment, go to [Microsoft Graph in national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 Some services and features in the global Azure cloud might be unavailable in other cloud instances like the national clouds.
 
 To find out which services and features are available in a given cloud instance, see [Products available by region](https://azure.microsoft.com/global-infrastructure/services/?products=all&amp;regions=usgov-non-regional,us-dod-central,us-dod-east,usgov-arizona,usgov-iowa,usgov-texas,usgov-virginia,china-non-regional,china-east,china-east-2,china-north,china-north-2,germany-non-regional,germany-central,germany-northeast).
 
-To learn how to build an application by using the Microsoft identity platform, follow the [Single-page application (SPA) using auth code flow tutorial](tutorial-v2-angular-auth-code). Specifically, this app will sign in a user and get an access token to call the Microsoft Graph API.
+To learn how to build an application by using the Microsoft identity platform, follow the [Single-page application (SPA) using auth code flow tutorial](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-v2-angular-auth-code). Specifically, this app will sign in a user and get an access token to call the Microsoft Graph API.

@@ -41,17 +41,17 @@ This article walks you through managing unsponsored guests using the **Unsponsor
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 Important
 
-This functionality is subject to the guest billing model. For details, see [Microsoft Entra ID Governance licensing for guest users](microsoft-entra-id-governance-licensing-for-guest-users).
+This functionality is subject to the guest billing model. For details, see [Microsoft Entra ID Governance licensing for guest users](microsoft-entra-id-governance-licensing-for-guest-users.md).
 
 ## Manage unsponsored guests using the Microsoft Entra admin center
 
 To create a workflow for managing unsponsored guests:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **Workflows**.
 3. On the workflow screen, select **Create new workflow**.
 4. On the template selection screen, find and select the **Unsponsored guest cleanup (Preview)** workflow template.
@@ -65,7 +65,7 @@ To create a workflow for managing unsponsored guests:
     - **Description**: Information about the workflow's purpose
 6. Configure the workflow execution conditions. The trigger type is set to **Guest sponsor status (Preview)** by the template and can't be changed.
 
-    ![Screenshot that shows the trigger details section with Guest sponsor status trigger type and number of sponsors set to equal to zero.](media/lifecycle-workflow-unsponsored-guest-removal/trigger-details.png)
+    ![Screenshot that shows the trigger details section with Guest sponsor status trigger type and number of sponsors set to equal to zero.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflow-unsponsored-guest-removal/trigger-details.png)
 
     Note
 
@@ -79,4 +79,4 @@ The **Unsponsored guest cleanup (Preview)** template includes the **Delete User 
 
 Note
 
-For detailed information about adding and configuring the email task, including recipient options, email customization, and dynamic attributes, see [Lifecycle Workflow tasks and definitions - Send email about unsponsored guest removal (Preview)](lifecycle-workflow-tasks#send-email-about-unsponsored-guest-removal-preview).
+For detailed information about adding and configuring the email task, including recipient options, email customization, and dynamic attributes, see [Lifecycle Workflow tasks and definitions - Send email about unsponsored guest removal (Preview)](lifecycle-workflow-tasks.md#send-email-about-unsponsored-guest-removal-preview).

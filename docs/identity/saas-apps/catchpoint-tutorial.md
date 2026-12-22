@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A Catchpoint subscription with single sign-on (SSO) enabled.
 
@@ -64,12 +64,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Catchpoint into Microsoft Entra ID, add Catchpoint to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Catchpoint** in the search box.
 4. Select **Catchpoint** from the results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Catchpoint
 
@@ -88,12 +88,12 @@ Complete the following sections:
 
 Follow these steps in the Azure portal to enable Microsoft Entra SSO:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Catchpoint** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set Up Single Sign-On with SAML** page, select the pencil icon to edit the **Basic SAML Configuration** settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. Configure the initiated mode for Catchpoint:
 
     - For **IDP**-initiated mode, enter the values for the following fields:
@@ -111,7 +111,7 @@ Follow these steps in the Azure portal to enable Microsoft Entra SSO:
     | Name | user.userprincipalname |
     | Unique User Identifier | user.userprincipalname |
 
-    ![User Attributes &amp; Claims list screenshot](common/default-attributes.png)
+    ![User Attributes &amp; Claims list screenshot](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 7. Also, the Catchpoint application expects another attribute to be passed in a SAML response. See the following table. This attribute is also pre-populated, but you can review and update it to fit your requirements.
 
     | Name | Source attribute |
@@ -120,27 +120,27 @@ Follow these steps in the Azure portal to enable Microsoft Entra SSO:
 
     Note
 
-    The `namespace` claim needs to be mapped with the account name. This account name should be set up with a role in Microsoft Entra ID to be passed back in SAML response. For more information about roles in Microsoft Entra ID, see [Configure the role claim issued in the SAML token for enterprise applications](../../identity-platform/howto-add-app-roles-in-apps#app-roles-ui).
+    The `namespace` claim needs to be mapped with the account name. This account name should be set up with a role in Microsoft Entra ID to be passed back in SAML response. For more information about roles in Microsoft Entra ID, see [Configure the role claim issued in the SAML token for enterprise applications](../../identity-platform/howto-add-app-roles-in-apps.md#app-roles-ui).
 8. Go to the **Set Up Single Sign-On with SAML** page. In the **SAML Signing Certificate** section, find **Certificate (Base64)**. Select **Download** to save the certificate to your computer.
 
-    ![The certificate download link](common/certificatebase64.png)
+    ![The certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 9. In the **Set up Catchpoint** section, copy the URLs that you need in a later step.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Catchpoint SSO
 
 1. In a different web browser window, sign in to the Catchpoint application as an administrator.
 2. Select the **Settings** icon and then **SSO Identity Provider**.
 
-    ![Catchpoint settings screenshot with SSO Identity Provider selected](media/catchpoint-tutorial/configuration1.png)
+    ![Catchpoint settings screenshot with SSO Identity Provider selected](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/catchpoint-tutorial/configuration1.png)
 3. On the **Single Sign On** page, enter the following fields:
 
-    ![Catchpoint Single Sign On page screenshot](media/catchpoint-tutorial/configuration2.png)
+    ![Catchpoint Single Sign On page screenshot](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/catchpoint-tutorial/configuration2.png)
 
     | Field | Value |
     | --- | --- |
@@ -175,4 +175,4 @@ Note
 
 When you're signed in to the Catchpoint application through the login page, after providing **Catchpoint Credentials**, enter the valid **Namespace** value in the **Company Credentials(SSO)** field and select **Login**.
 
-![Catchpoint configuration](media/catchpoint-tutorial/loginimage.png)
+![Catchpoint configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/catchpoint-tutorial/loginimage.png)

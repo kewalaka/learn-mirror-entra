@@ -47,7 +47,7 @@ Your code can use a managed identity to request access tokens for services that 
 
 The following diagram shows how managed service identities work with Azure virtual machines (VMs):
 
-![Diagram that shows how managed service identities are associated with Azure virtual machines, get an access token, and invoked a protected Microsoft Entra resource.](media/how-managed-identities-work-vm/data-flow.png)
+![Diagram that shows how managed service identities are associated with Azure virtual machines, get an access token, and invoked a protected Microsoft Entra resource.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/how-managed-identities-work-vm/data-flow.png)
 
 The following table shows the differences between the system-assigned and user-assigned managed identities:
 
@@ -62,7 +62,7 @@ The following table shows the differences between the system-assigned and user-a
 
 1. Azure Resource Manager receives a request to enable the system-assigned managed identity on a VM.
 2. Azure Resource Manager creates a service principal in Microsoft Entra ID for the identity of the VM. The service principal is created in the subscription's trusted Microsoft Entra tenant.
-3. Azure Resource Manager updates the VM identity using the Azure Instance Metadata Service identity endpoint (for [Windows](/en-us/azure/virtual-machines/windows/instance-metadata-service) and [Linux](/en-us/azure/virtual-machines/linux/instance-metadata-service)), providing the endpoint with the service principal client ID and certificate.
+3. Azure Resource Manager updates the VM identity using the Azure Instance Metadata Service identity endpoint (for [Windows](https://learn.microsoft.com/en-us/azure/virtual-machines/windows/instance-metadata-service) and [Linux](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/instance-metadata-service)), providing the endpoint with the service principal client ID and certificate.
 4. After the VM has an identity, use the service principal information to grant the VM access to Azure resources. To call Azure Resource Manager, use Azure Role-Based Access Control (Azure RBAC) to assign the appropriate role to the VM service principal. To call Key Vault, grant your code access to the specific secret or key in Key Vault.
 5. Your code that's running on the VM can request a token from the Azure Instance Metadata service endpoint, accessible only from within the VM: `http://169.254.169.254/metadata/identity/oauth2/token`
 
@@ -92,7 +92,7 @@ The following table shows the differences between the system-assigned and user-a
     - The resource parameter specifies the service to which the token is sent. To authenticate to Azure Resource Manager, use `resource=https://management.azure.com/`.
     - The `client_id` parameter specifies the identity for which the token is requested. This value is required for disambiguation when more than one user-assigned identity is on a single VM. You can find the **Client ID** in the Managed Identity **Overview**:
 
-        ![Screenshot that shows how to copy the managed identity client ID.](media/how-managed-identities-work-vm/managed-identity-client-id.png)
+        ![Screenshot that shows how to copy the managed identity client ID.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/how-managed-identities-work-vm/managed-identity-client-id.png)
     - The API version parameter specifies the Azure Instance Metadata Service version. Use `api-version=2018-02-01` or higher.
 
         The following example demonstrates how to to use CURL to make a request to the local Managed Identity endpoint to get an access token for Azure Instance Metadata service.

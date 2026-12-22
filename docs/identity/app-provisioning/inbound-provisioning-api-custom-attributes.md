@@ -39,7 +39,7 @@ By default, API-driven provisioning apps support processing attributes that are 
 
 Note
 
-Before trying this advanced scenario, we recommend verifying that your out-of-the-box provisioning app configuration works as expected using one of the following API clients [Graph Explorer](inbound-provisioning-api-graph-explorer), [cURL](inbound-provisioning-api-curl-tutorial).
+Before trying this advanced scenario, we recommend verifying that your out-of-the-box provisioning app configuration works as expected using one of the following API clients [Graph Explorer](inbound-provisioning-api-graph-explorer.md), [cURL](inbound-provisioning-api-curl-tutorial.md).
 
 ## Example scenario
 
@@ -54,22 +54,22 @@ In this step, we'll add the two attributes "HireDate" and "JobCode" that are not
 3. Open your API-driven provisioning app.
 4. Open the **Provisioning** blade.
 5. Click on the **Edit Provisioning** button.
-6. Expand the **Mappings** section and click on the attribute mapping link. [![Screenshot of edit attribute mapping.](media/inbound-provisioning-api-custom-attributes/edit-attribute-mapping.png)](media/inbound-provisioning-api-custom-attributes/edit-attribute-mapping.png#lightbox)
-7. On the **Attribute Mapping** page, select the **Advanced Options** dropdown and then select **Edit target User attributes**. [![Screenshot of edit API attribute list.](media/inbound-provisioning-api-custom-attributes/edit-api-attribute-list.png)](media/inbound-provisioning-api-custom-attributes/edit-api-attribute-list.png#lightbox)
+6. Expand the **Mappings** section and click on the attribute mapping link. [![Screenshot of edit attribute mapping.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/edit-attribute-mapping.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/edit-attribute-mapping.png#lightbox)
+7. On the **Attribute Mapping** page, select the **Advanced Options** dropdown and then select **Edit target User attributes**. [![Screenshot of edit API attribute list.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/edit-api-attribute-list.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/edit-api-attribute-list.png#lightbox)
 8. Scroll down to the end of the **Edit Attribute List** page.
-9. Add the following two attributes to the list as SCIM schema extensions. You can use your own SCIM schema namespace. `urn:ietf:params:scim:schemas:extension:contoso:1.0:User:HireDate``urn:ietf:params:scim:schemas:extension:contoso:1.0:User:JobCode`[![Screenshot of adding custom attributes.](media/inbound-provisioning-api-custom-attributes/add-custom-attributes.png)](media/inbound-provisioning-api-custom-attributes/add-custom-attributes.png#lightbox)
+9. Add the following two attributes to the list as SCIM schema extensions. You can use your own SCIM schema namespace. `urn:ietf:params:scim:schemas:extension:contoso:1.0:User:HireDate``urn:ietf:params:scim:schemas:extension:contoso:1.0:User:JobCode`[![Screenshot of adding custom attributes.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/add-custom-attributes.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/add-custom-attributes.png#lightbox)
 10. **Save** your changes
 
 Note
 
-If you'd like to add only a few additional attributes to the provisioning app, use Microsoft Entra admin center to extend the schema. If you'd like to add more custom attributes (let's say 20+ attributes), then we recommend using the [`UpdateSchema` mode of the CSV2SCIM PowerShell script](inbound-provisioning-api-powershell#extending-provisioning-job-schema) which automates the above manual process.
+If you'd like to add only a few additional attributes to the provisioning app, use Microsoft Entra admin center to extend the schema. If you'd like to add more custom attributes (let's say 20+ attributes), then we recommend using the [`UpdateSchema` mode of the CSV2SCIM PowerShell script](inbound-provisioning-api-powershell.md#extending-provisioning-job-schema) which automates the above manual process.
 
 ## Step 2 - Map the custom attributes
 
 Let's now add these extensions to the provisioning app attribute mapping.
 
-1. Click on the **Add New Mapping** link on the **Attribute mapping** page. [![Screenshot of add new mapping.](media/inbound-provisioning-api-custom-attributes/add-new-mapping.png)](media/inbound-provisioning-api-custom-attributes/add-new-mapping.png#lightbox)
-2. Map the `urn:ietf:params:scim:schemas:extension:contoso:1.0:User:HireDate` attribute to `employeeHireDate`. Click **OK**. [![Screenshot of hire date mapping.](media/inbound-provisioning-api-custom-attributes/hire-date-mapping.png)](media/inbound-provisioning-api-custom-attributes/hire-date-mapping.png#lightbox)
+1. Click on the **Add New Mapping** link on the **Attribute mapping** page. [![Screenshot of add new mapping.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/add-new-mapping.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/add-new-mapping.png#lightbox)
+2. Map the `urn:ietf:params:scim:schemas:extension:contoso:1.0:User:HireDate` attribute to `employeeHireDate`. Click **OK**. [![Screenshot of hire date mapping.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/hire-date-mapping.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/hire-date-mapping.png#lightbox)
 3. Next, select the existing mapping for `title` and click on it to edit the mapping.
 4. Edit the attribute mapping to an expression that will include the `urn:ietf:params:scim:schemas:extension:contoso:1.0:User:JobCode` as part of the `jobTitle` Microsoft Entra attribute.
 
@@ -77,7 +77,7 @@ Let's now add these extensions to the provisioning app attribute mapping.
       Join("", [title], "(", [urn:ietf:params:scim:schemas:extension:contoso:1.0:User:JobCode], ")")
     ```
 
-    [![Screenshot of job title mapping.](media/inbound-provisioning-api-custom-attributes/job-title-mapping.png)](media/inbound-provisioning-api-custom-attributes/job-title-mapping.png#lightbox)
+    [![Screenshot of job title mapping.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/job-title-mapping.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/job-title-mapping.png#lightbox)
 
     With this expression mapping, if the `title` is "Tour Lead" and `JobCode`is "TL-1001", then the Microsoft Entra attribute `jobTitle` will be set to "Tour Lead (TL-1001)".
 5. Save the attribute mappings.
@@ -86,9 +86,9 @@ Let's now add these extensions to the provisioning app attribute mapping.
 
 1. Open your API client (Graph Explorer / cURL).
 2. Copy-paste the bulk request with custom attributes.
-3. Send the bulk request to your provisioning API endpoint URL. [![Screenshot of bulk upload request.](media/inbound-provisioning-api-custom-attributes/upload-bulk-request.png)](media/inbound-provisioning-api-custom-attributes/upload-bulk-request.png#lightbox)
-4. After some time, you can check the provisioning logs to verify the attribute change. [![Screenshot of provisioning logs.](media/inbound-provisioning-api-custom-attributes/verify-provisioning-logs.png)](media/inbound-provisioning-api-custom-attributes/verify-provisioning-logs.png#lightbox)
-5. You can also verify the change in the Microsoft Entra user profile. The value for `Employee hire date` reflects your tenant time zone. [![Screenshot of user profile.](media/inbound-provisioning-api-custom-attributes/verify-user-profile.png)](media/inbound-provisioning-api-custom-attributes/verify-user-profile.png#lightbox)
+3. Send the bulk request to your provisioning API endpoint URL. [![Screenshot of bulk upload request.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/upload-bulk-request.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/upload-bulk-request.png#lightbox)
+4. After some time, you can check the provisioning logs to verify the attribute change. [![Screenshot of provisioning logs.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/verify-provisioning-logs.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/verify-provisioning-logs.png#lightbox)
+5. You can also verify the change in the Microsoft Entra user profile. The value for `Employee hire date` reflects your tenant time zone. [![Screenshot of user profile.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/verify-user-profile.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-custom-attributes/verify-user-profile.png#lightbox)
 
 ## Appendix
 

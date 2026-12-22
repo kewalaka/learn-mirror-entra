@@ -40,63 +40,63 @@ Learn about Microsoft Entra concepts and processes, such as creating a basic env
 
 ### Overview
 
-- [What is Microsoft Entra?](what-is-entra)
-- [What is the Microsoft Entra admin center?](entra-admin-center)
-- [What's new in Microsoft Entra](whats-new)
+- [What is Microsoft Entra?](what-is-entra.md)
+- [What is the Microsoft Entra admin center?](entra-admin-center.md)
+- [What's new in Microsoft Entra](whats-new.md)
 
 ### Concept
 
-- [Identity and access management](identity-fundamental-concepts)
-- [Microsoft Entra architecture](../architecture/architecture)
+- [Identity and access management](identity-fundamental-concepts.md)
+- [Microsoft Entra architecture](../architecture/architecture.md)
 
 ## Get started
 
 ### Quickstart
 
-- [Access the portal and create a tenant](create-new-tenant)
-- [Add company branding](how-to-customize-branding)
-- [Add your custom domain name](add-custom-domain)
+- [Access the portal and create a tenant](create-new-tenant.md)
+- [Add company branding](how-to-customize-branding.md)
+- [Add your custom domain name](add-custom-domain.md)
 
 ## Users and groups
 
 ### How-To Guide
 
-- [Create or delete users](how-to-create-delete-users)
-- [Assign roles to users](how-to-assign-roles-to-users)
-- [Manage groups and group membership](how-to-manage-groups)
+- [Create or delete users](how-to-create-delete-users.md)
+- [Assign roles to users](how-to-assign-roles-to-users.md)
+- [Manage groups and group membership](how-to-manage-groups.md)
 
 ## Licensing
 
 ### Concept
 
-- [Microsoft Entra licensing](licensing)
+- [Microsoft Entra licensing](licensing.md)
 
 ### How-To Guide
 
-- [Sign up for Microsoft Entra ID P1 or P2 editions](get-started-premium)
-- [Assign licenses to users](licensing)
+- [Sign up for Microsoft Entra ID P1 or P2 editions](get-started-premium.md)
+- [Assign licenses to users](licensing.md)
 
 ## Security best practices for Microsoft Entra
 
 ### Reference
 
-- [Configure security recommendations](configure-security)
+- [Configure security recommendations](configure-security.md)
 
 ### Concept
 
-- [Improve your security posture](configure-security)
-- [Securing identity with Zero Trust](/en-us/security/zero-trust/deploy/identity)
-- [Security defaults](security-defaults)
+- [Improve your security posture](configure-security.md)
+- [Securing identity with Zero Trust](https://learn.microsoft.com/en-us/security/zero-trust/deploy/identity)
+- [Security defaults](security-defaults.md)
 
 ## Microsoft Security Copilot + Microsoft Entra
 
 ### Overview
 
-- [Security Copilot in Microsoft Entra](../security-copilot/security-copilot-in-entra)
-- [Agents in Microsoft Entra](../security-copilot/entra-agents)
+- [Security Copilot in Microsoft Entra](../security-copilot/security-copilot-in-entra.md)
+- [Agents in Microsoft Entra](../security-copilot/entra-agents.md)
 
 ### How-To Guide
 
-- [Respond to identity threats](../security-copilot/entra-risky-user-summarization)
-- [Investigate incidents](../security-copilot/entra-investigate-incident)
-- [Investigate app risk](../security-copilot/entra-investigate-risky-apps)
+- [Respond to identity threats](../security-copilot/entra-risky-user-summarization.md)
+- [Investigate incidents](../security-copilot/entra-investigate-incident.md)
+- [Investigate app risk](../security-copilot/entra-investigate-risky-apps.md)

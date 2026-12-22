@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Plan a Lifecycle Workflow deployment - Microsoft Entra ID Governance
 
-[Lifecycle Workflows](what-are-lifecycle-workflows) help your organization to manage Microsoft Entra users by increasing automation. With Lifecycle Workflows, you can:
+[Lifecycle Workflows](what-are-lifecycle-workflows.md) help your organization to manage Microsoft Entra users by increasing automation. With Lifecycle Workflows, you can:
 
 - **Extend** your HR-driven provisioning process with other workflows that simplify and automate tasks.
 - **Centralize** your workflow process so you can easily create and manage workflows all in one location.
@@ -43,7 +43,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 - **Reduce** or remove manual tasks that were done in the past with automated Lifecycle Workflows.
 - **Apply** logic apps to extend workflows for more complex scenarios using your existing Logic apps.
 
-Lifecycle Workflows are a [Microsoft Entra ID Governance](identity-governance-overview) capability. The other capabilities are [entitlement management](entitlement-management-overview), [access reviews](access-reviews-overview),[Privileged Identity Management (PIM)](privileged-identity-management/pim-configure), and [terms of use](../identity/conditional-access/terms-of-use). Together, they help you address these questions:
+Lifecycle Workflows are a [Microsoft Entra ID Governance](identity-governance-overview.md) capability. The other capabilities are [entitlement management](entitlement-management-overview.md), [access reviews](access-reviews-overview.md),[Privileged Identity Management (PIM)](privileged-identity-management/pim-configure.md), and [terms of use](../identity/conditional-access/terms-of-use.md). Together, they help you address these questions:
 
 - Which users should have access to which resources?
 - What are those users doing with that access?
@@ -53,11 +53,11 @@ Lifecycle Workflows are a [Microsoft Entra ID Governance](identity-governance-ov
 
 Planning your Lifecycle Workflow deployment is essential to make sure you achieve your desired governance strategy for users in your organization.
 
-For more information on deployment plans, see [Microsoft Entra deployment plans](../architecture/deployment-plans).
+For more information on deployment plans, see [Microsoft Entra deployment plans](../architecture/deployment-plans.md).
 
 ## License requirements
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 ### Plan the Lifecycle Workflow deployment project
 
@@ -65,7 +65,7 @@ Consider your organizational needs to determine the strategy for deploying Lifec
 
 ### Engage the right stakeholders
 
-When technology projects fail, they typically do so because of mismatched expectations on impact, outcomes, and responsibilities. To avoid these pitfalls, [ensure that you're engaging the right stakeholders](../architecture/deployment-plans) and that project roles are clear.
+When technology projects fail, they typically do so because of mismatched expectations on impact, outcomes, and responsibilities. To avoid these pitfalls, [ensure that you're engaging the right stakeholders](../architecture/deployment-plans.md) and that project roles are clear.
 
 For Lifecycle Workflows, you'll likely include representatives from the following teams within your organization:
 
@@ -110,14 +110,14 @@ The following is important information about your organization and the technolog
 
 | Item | Description | Documentation |
 | --- | --- | --- |
-| Inbound Provisioning | You have a process to create user accounts for employees in Microsoft Entra such as HR inbound from Workday or SuccessFactors, or MIM. Alternatively you have a process to create user accounts in Active Directory and those accounts are provisioned to Microsoft Entra ID. | [Workday to Active Directory](../identity/saas-apps/workday-inbound-tutorial)[Workday to Microsoft Entra ID](../identity/saas-apps/workday-inbound-tutorial)[SuccessFactors to Active Directory](../identity/saas-apps/sap-successfactors-inbound-provisioning-tutorial)[SuccessFactors to Microsoft Entra ID](../identity/saas-apps/sap-successfactors-inbound-provisioning-cloud-only-tutorial)[Microsoft Entra Connect](../identity/hybrid/connect/whatis-azure-ad-connect-v2)[Microsoft Entra Connect cloud sync](../identity/hybrid/cloud-sync/what-is-cloud-sync)[API-driven inbound provisioning (Public preview)](../identity/app-provisioning/inbound-provisioning-api-configure-app) |
-| Attribute synchronization | The accounts in Microsoft Entra ID have the employeeHireDate and employeeLeaveDateTime attributes populated. The values might be populated when the accounts are created from an HR system or synchronized from AD using Microsoft Entra Connect or cloud sync. You have extra attributes that are used to determine the scope such as department, populated or the ability to populate, with data. | [How to synchronize attributes for Lifecycle Workflows](how-to-lifecycle-workflow-sync-attributes) |
+| Inbound Provisioning | You have a process to create user accounts for employees in Microsoft Entra such as HR inbound from Workday or SuccessFactors, or MIM. Alternatively you have a process to create user accounts in Active Directory and those accounts are provisioned to Microsoft Entra ID. | [Workday to Active Directory](../identity/saas-apps/workday-inbound-tutorial.md)[Workday to Microsoft Entra ID](../identity/saas-apps/workday-inbound-tutorial.md)[SuccessFactors to Active Directory](../identity/saas-apps/sap-successfactors-inbound-provisioning-tutorial.md)[SuccessFactors to Microsoft Entra ID](../identity/saas-apps/sap-successfactors-inbound-provisioning-cloud-only-tutorial.md)[Microsoft Entra Connect](../identity/hybrid/connect/whatis-azure-ad-connect-v2.md)[Microsoft Entra Connect cloud sync](../identity/hybrid/cloud-sync/what-is-cloud-sync.md)[API-driven inbound provisioning (Public preview)](../identity/app-provisioning/inbound-provisioning-api-configure-app.md) |
+| Attribute synchronization | The accounts in Microsoft Entra ID have the employeeHireDate and employeeLeaveDateTime attributes populated. The values might be populated when the accounts are created from an HR system or synchronized from AD using Microsoft Entra Connect or cloud sync. You have extra attributes that are used to determine the scope such as department, populated or the ability to populate, with data. | [How to synchronize attributes for Lifecycle Workflows](how-to-lifecycle-workflow-sync-attributes.md) |
 
 ## Understanding parts of a workflow
 
 Before you begin planning a Lifecycle Workflow deployment, you should become familiar with the parts of workflow and the terminology around Lifecycle Workflows.
 
-The [Understanding Lifecycle Workflows](understanding-lifecycle-workflows) document uses the portal to explain the parts of a workflow. The [Developer API reference Lifecycle Workflows](/en-us/graph/api/resources/identitygovernance-workflow) document uses a Graph example to explain the parts of a workflow.
+The [Understanding Lifecycle Workflows](understanding-lifecycle-workflows.md) document uses the portal to explain the parts of a workflow. The [Developer API reference Lifecycle Workflows](https://learn.microsoft.com/en-us/graph/api/resources/identitygovernance-workflow) document uses a Graph example to explain the parts of a workflow.
 
 You can use this document to become familiar with the parts of workflow before deploying them.
 
@@ -167,11 +167,11 @@ Before building a Lifecycle Workflow in the portal, you should determine which s
 | Employee group membership changes | Remove access package assignment for user Remove user from selected Teams Send email to notify manager of user move |
 | Employee job profile change | Send email to notify manager of user move Remove user from selected groups Remove user from selected Teams Request user access package assignment |
 
-[Employee group membership changes](lifecycle-workflow-templates#employee-group-membership-changes)
+[Employee group membership changes](lifecycle-workflow-templates.md#employee-group-membership-changes)
 
-- [Employee job profile change](lifecycle-workflow-templates#employee-job-profile-change)
+- [Employee job profile change](lifecycle-workflow-templates.md#employee-job-profile-change)
 
-For more information on the built-in templates, see [Lifecycle Workflow templates.](lifecycle-workflow-templates)
+For more information on the built-in templates, see [Lifecycle Workflow templates.](lifecycle-workflow-templates.md)
 
 ## Determine the execution conditions
 
@@ -194,7 +194,7 @@ The scope of a workflow uses attributes under the rule section. You can add the 
 
 You can also choose from the numerous user attributes as well.
 
-[![Screenshot of lifecycle workflow rule](media/lifecycle-workflows-deployment/attribute-1.png)](media/lifecycle-workflows-deployment/attribute-1.png#lightbox)
+[![Screenshot of lifecycle workflow rule](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflows-deployment/attribute-1.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflows-deployment/attribute-1.png#lightbox)
 
 However before selecting an attribute to use in your execution condition, you need to ensure that the attribute is either populated with data or that you can begin populating it with the required data.
 
@@ -206,9 +206,9 @@ The following is some important information regarding time zones that you should
 
 - Workday and SAP SF will always send the time in Coordinated Universal Time or UTC.
 - If you're in a single time zone, it's recommended that you hardcode the time portion to something that works for you. An example would be 5am for new hire scenarios and 10pm for last day of work scenarios.
-- It's recommended that if you're using temporary access pass (TAP), you set the maximum lifetime to 24 hours. Doing this will help ensure that the TAP hasn't expired after being sent to an employee who could be in a different timezone. For more information, see [Configure Temporary Access Pass in Microsoft Entra ID to register Passwordless authentication methods.](../identity/authentication/howto-authentication-temporary-access-pass#enable-the-temporary-access-pass-policy)
+- It's recommended that if you're using temporary access pass (TAP), you set the maximum lifetime to 24 hours. Doing this will help ensure that the TAP hasn't expired after being sent to an employee who could be in a different timezone. For more information, see [Configure Temporary Access Pass in Microsoft Entra ID to register Passwordless authentication methods.](../identity/authentication/howto-authentication-temporary-access-pass.md#enable-the-temporary-access-pass-policy)
 
-For more information, see [How to synchronize attributes for Lifecycle Workflows](how-to-lifecycle-workflow-sync-attributes).
+For more information, see [How to synchronize attributes for Lifecycle Workflows](how-to-lifecycle-workflow-sync-attributes.md).
 
 ## Review the tasks
 
@@ -240,17 +240,17 @@ Now that you've determined the scenario and the who and when, you should conside
 | Remove selected license assignments from user | Remove select license assignment from user | Leaver - Mover |
 | Cancel all pending access package assignment requests for users | Cancel all pending access package assignment requests for users | Leaver |
 
-For more information on tasks, see [Lifecycle Workflow tasks](lifecycle-workflow-tasks).
+For more information on tasks, see [Lifecycle Workflow tasks](lifecycle-workflow-tasks.md).
 
 ### Group and team tasks
 
 If you're using a group or team task, the workflow needs you to specify the group or groups. In the following screenshot, you see the yellow triangle on the task indicating that it's missing information.
 
-[![Screenshot of onboard new hire.](media/lifecycle-workflows-deployment/group-1.png)](media/lifecycle-workflows-deployment/group-1.png#lightbox)
+[![Screenshot of onboard new hire.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflows-deployment/group-1.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflows-deployment/group-1.png#lightbox)
 
 By selecting the task, you're presented with a navigation bar to add or remove groups. Select the "x groups selected" link to add groups.
 
-[![Screenshot of add groups.](media/lifecycle-workflows-deployment/group-2.png)](media/lifecycle-workflows-deployment/group-2.png#lightbox)
+[![Screenshot of add groups.](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflows-deployment/group-2.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/lifecycle-workflows-deployment/group-2.png#lightbox)
 
 ### Custom task extensions
 
@@ -261,11 +261,11 @@ The scenarios for how a custom task extension interacts with Lifecycle Workflows
 - **Fire-and-forget scenario**- The Logic App is started, and the sequential task execution immediately continues with no response expected from the Logic App.
 - **Sequential task execution waiting for response from the Logic App** - The Logic app is started, and the sequential task execution waits on the response from the Logic App.
 - **Sequential task execution waiting for the response of a 3rd party system**- The Logic app is started, and the sequential task execution waits on the response from a 3rd party system that triggers the Logic App to tell the Custom Task extension whether or not it ran successfully.
-- For more information on custom extensions, see [Lifecycle Workflow extensibility](lifecycle-workflow-extensibility)
+- For more information on custom extensions, see [Lifecycle Workflow extensibility](lifecycle-workflow-extensibility.md)
 
 ## Create your workflow
 
-Now that you have design and planned your workflow, you can create it in the portal. For detailed information on creating a workflow, see [Create a Lifecycle workflow.](create-lifecycle-workflow)
+Now that you have design and planned your workflow, you can create it in the portal. For detailed information on creating a workflow, see [Create a Lifecycle workflow.](create-lifecycle-workflow.md)
 
 ## Plan a pilot
 
@@ -276,11 +276,11 @@ In your pilot, we recommend that you:
 - Start with Lifecycle Workflows where the results are applied to a small subset of users.
 - Monitor audit logs to ensure all events are properly audited.
 
-For more information, see [Best practices for a pilot.](../architecture/deployment-plans).
+For more information, see [Best practices for a pilot.](../architecture/deployment-plans.md).
 
 #### Test and run the workflow
 
-Once you've created a workflow, you should test it by running the workflow [on-demand](on-demand-workflow).
+Once you've created a workflow, you should test it by running the workflow [on-demand](on-demand-workflow.md).
 
 Using the on-demand feature allows you to test and evaluate whether the Lifecycle Workflow is working as intended.
 
@@ -288,7 +288,7 @@ Once you have completed testing, you can either rework the Lifecycle Workflow or
 
 ### Audit logs
 
-You can also get more information from the audit logs. These logs can be accessed in the portal under Microsoft Entra ID/monitoring. For more information, see [Audit logs in Microsoft Entra ID](../identity/monitoring-health/concept-audit-logs) and [Lifecycle workflow history.](lifecycle-workflow-history)
+You can also get more information from the audit logs. These logs can be accessed in the portal under Microsoft Entra ID/monitoring. For more information, see [Audit logs in Microsoft Entra ID](../identity/monitoring-health/concept-audit-logs.md) and [Lifecycle workflow history.](lifecycle-workflow-history.md)
 
 #### Example Lifecycle Workflow plan
 

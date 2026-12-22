@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure a custom email provider for the OnOtpSend event - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 This article provides a guide on configuring and setting up a custom email provider for the One Time Passcode (OTP) Send event type. The event is triggered when an OTP email is activated, it allows you to call a REST API to use your own email provider by calling a REST API.
 
@@ -41,16 +41,16 @@ Watch this video to learn how to customize verification emails with Microsoft En
 
 ## Prerequisites
 
-- A familiarity and understanding of the concepts covered in [custom authentication extensions](/en-us/entra/identity-platform/custom-extension-overview).
+- A familiarity and understanding of the concepts covered in [custom authentication extensions](custom-extension-overview.md).
 - An Azure subscription. If you don't have an existing Azure account, sign up for a [free trial](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) or use your [Visual Studio Subscription](https://visualstudio.microsoft.com/subscriptions/) benefits when you [create an account](https://account.windowsazure.com/Home/Index).
-- A Microsoft Entra ID [external tenant](../external-id/customers/quickstart-tenant-setup).
+- A Microsoft Entra ID [external tenant](../external-id/customers/quickstart-tenant-setup.md).
 - A mail relay service provider:
 
 # [Azure Communication Services](#tab/azure-communication-services)
-- An Azure Communications Services resource. If you don't have one, create one in [Quickstart: Create and manage Communication Services resources](/en-us/azure/communication-services/quickstarts/create-communication-resource?tabs=windows&amp;pivots=platform-azp) using a new or existing resource group.
-    - An Azure Email Communication Services Resource created and ready with a provisioned domain. If you don't have one, refer to [Quickstart: Create and manage Email Communication Service resources](/en-us/azure/communication-services/quickstarts/email/create-email-communication-resource?pivots=platform-azp), and use the same resource group as the Azure Communication Services.
-    - An active Communication Services resource connected with an Email Domain. Refer to [Quickstart: How to connect a verified email domain](/en-us/azure/communication-services/quickstarts/email/connect-email-communication-resource?branch=main&amp;pivots=azure-portal)
-    - (Optional) [Send an email using Azure Communication Services](/en-us/azure/communication-services/quickstarts/email/send-email?tabs=windows%2Cconnection-string%2Csend-email-and-get-status-async%2Csync-client&amp;pivots=platform-azportal) to test sending emails to the desired recipients using Azure Communication Services, while verifying the configuration for your application to send email.
+- An Azure Communications Services resource. If you don't have one, create one in [Quickstart: Create and manage Communication Services resources](https://learn.microsoft.com/en-us/azure/communication-services/quickstarts/create-communication-resource?tabs=windows&pivots=platform-azp) using a new or existing resource group.
+    - An Azure Email Communication Services Resource created and ready with a provisioned domain. If you don't have one, refer to [Quickstart: Create and manage Email Communication Service resources](https://learn.microsoft.com/en-us/azure/communication-services/quickstarts/email/create-email-communication-resource?pivots=platform-azp), and use the same resource group as the Azure Communication Services.
+    - An active Communication Services resource connected with an Email Domain. Refer to [Quickstart: How to connect a verified email domain](https://learn.microsoft.com/en-us/azure/communication-services/quickstarts/email/connect-email-communication-resource?branch=main&pivots=azure-portal)
+    - (Optional) [Send an email using Azure Communication Services](https://learn.microsoft.com/en-us/azure/communication-services/quickstarts/email/send-email?tabs=windows%2Cconnection-string%2Csend-email-and-get-status-async%2Csync-client&pivots=platform-azportal) to test sending emails to the desired recipients using Azure Communication Services, while verifying the configuration for your application to send email.
 
 # [SendGrid](#tab/sendgrid)
 - A SendGrid account. If you don't already have one, start by setting up a SendGrid account. For setup instructions, see the [Create a SendGrid Account](https://docs.sendgrid.com/for-developers/partners/microsoft-azure-2021#create-a-sendgrid-account) section of [How to send email using SendGrid with Azure](https://docs.sendgrid.com/for-developers/partners/microsoft-azure-2021#create-a-twilio-sendgrid-accountcreate-a-twilio-sendgrid-account).
@@ -65,7 +65,7 @@ Tip
 
 Steps in this article might vary slightly based on the portal you start from.
 
-1. Sign in to the [Azure portal](https://portal.azure.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference#application-developer) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference#authentication-administrator).
+1. Sign in to the [Azure portal](https://portal.azure.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-developer) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-administrator).
 2. From the Azure portal menu or the **Home** page, select **Create a resource**.
 3. Search for and select **Function App** and select **Create**.
 4. On the **Create Function App** page, select **Consumption**, then **Select**.
@@ -74,7 +74,7 @@ Steps in this article might vary slightly based on the portal you start from.
     | Setting | Suggested value | Description |
     | --- | --- | --- |
     | **Subscription** | Your subscription | The subscription under which the new function app is created. |
-    | **[Resource Group](/en-us/azure/azure-resource-manager/management/overview)** | *myResourceGroup* | Select the resource group used to set up the [Azure Communications Service](/en-us/azure/communication-services/quickstarts/create-communication-resource?tabs=windows&amp;pivots=platform-azp) and [Email Communication Service](/en-us/azure/communication-services/quickstarts/email/create-email-communication-resource?pivots=platform-azp) resources as part of the prerequisites |
+    | **[Resource Group](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview)** | *myResourceGroup* | Select the resource group used to set up the [Azure Communications Service](https://learn.microsoft.com/en-us/azure/communication-services/quickstarts/create-communication-resource?tabs=windows&pivots=platform-azp) and [Email Communication Service](https://learn.microsoft.com/en-us/azure/communication-services/quickstarts/email/create-email-communication-resource?pivots=platform-azp) resources as part of the prerequisites |
     | **Function App name** | Globally unique name | A name that identifies the new function app. Valid characters are `a-z` (case insensitive), `0-9`, and `-`. |
     | **Deploy code or container image** | Code | Option to publish code files or a Docker container. For this tutorial, select **Code**. |
     | **Runtime stack** | .NET | Your preferred programming language. For this tutorial, select **.NET**. |
@@ -97,7 +97,7 @@ After the Azure Function app is created, create an HTTP trigger function. The HT
 
 ### 1.2 Edit the function
 
-The code starts with reading the incoming JSON object. Microsoft Entra ID sends the [JSON object](/en-us/entra/identity-platform/custom-claims-provider-reference) to your API. In this example, it reads the email address (identifier) and the OTP. Then, the code sends the details to the communications service to send the email using a [dynamic template](https://sendgrid.com/en-us/solutions/email-api/dynamic-email-templates).
+The code starts with reading the incoming JSON object. Microsoft Entra ID sends the [JSON object](custom-claims-provider-reference.md) to your API. In this example, it reads the email address (identifier) and the OTP. Then, the code sends the details to the communications service to send the email using a [dynamic template](https://sendgrid.com/en-us/solutions/email-api/dynamic-email-templates).
 
 This how-to guide demonstrates the OTP send event using Azure Communication Services and SendGrid. Use the tabs to select your implementation.
 
@@ -510,7 +510,7 @@ You can access your Communication Services connection strings and service endpoi
 3. In the left pane, select the **Settings** dropdown, then select **Keys**.
 4. Copy the **Endpoint**, and from **Primary key** copy the values for **Key** and **Connection string**.
 
-    [![Screenshot of the Azure Communications Service Keys page showing the endpoint and key locations.](media/custom-extension-email-otp-get-started/extract-communications-service-keys.png)](media/custom-extension-email-otp-get-started/extract-communications-service-keys.png#lightbox)
+    [![Screenshot of the Azure Communications Service Keys page showing the endpoint and key locations.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-email-otp-get-started/extract-communications-service-keys.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-email-otp-get-started/extract-communications-service-keys.png#lightbox)
 
 ### 2.2: Add the connection strings to the Azure Function
 
@@ -545,12 +545,12 @@ In this step, you configure a custom authentication extension, which Microsoft E
 # [Azure portal](#tab/azure-portal)
 ### Register a custom authentication extension
 
-1. Sign in to the [Azure portal](https://portal.azure.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference#application-developer) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference#authentication-administrator).
+1. Sign in to the [Azure portal](https://portal.azure.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-developer) and [Authentication Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-administrator).
 2. Search for and select **Microsoft Entra ID** and select **Enterprise applications**.
 3. Select **Custom authentication extensions**, and then select **Create a custom extension**.
 4. In **Basics**, select the **EmailOtpSend** event type and select **Next**.
 
-    [![Screenshot of the Azure portal highlighting the email OTP send event.](media/custom-extension-email-otp-get-started/select-email-otp-send-event.png)](media/custom-extension-email-otp-get-started/select-email-otp-send-event.png#lightbox)
+    [![Screenshot of the Azure portal highlighting the email OTP send event.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-email-otp-get-started/select-email-otp-send-event.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-email-otp-get-started/select-email-otp-send-event.png#lightbox)
 5. In the **Endpoint Configuration** tab, fill in the following properties, then select **Next** to continue.
 
     - **Name** - A name for your custom authentication extension. For example, *Email OTP Send*.
@@ -559,7 +559,7 @@ In this step, you configure a custom authentication extension, which Microsoft E
 6. In the **API Authentication** tab, select the **Create new app registration** option to create an app registration that represents your *function app*.
 7. Give the app a name, for example **Azure Functions authentication events API**, and select **Next**.
 8. In the **Applications** tab, select the application to associate with the custom authentication extension. Select **Next**. You have the option to apply it across the whole tenant by checking the box. Select **Next** to continue.
-9. In the **Review** tab, check that the details are correct for the custom authentication extension. Note the **App ID** under **API Authentication**, which is needed to [configure authentication for your Azure Function](custom-extension-tokenissuancestart-setup#configure-authentication-for-your-azure-function) in your Azure Function app. Select **Create**.
+9. In the **Review** tab, check that the details are correct for the custom authentication extension. Note the **App ID** under **API Authentication**, which is needed to [configure authentication for your Azure Function](custom-extension-tokenissuancestart-setup.md#configure-authentication-for-your-azure-function) in your Azure Function app. Select **Create**.
 
 # [Microsoft Graph](#tab/microsoft-graph)
 ### 3.1 Register an application in Graph Explorer
@@ -702,7 +702,7 @@ From the **API permissions** page, select the **Grant admin consent for "YourTen
 
 The following screenshot shows how to grant permissions.
 
-[![Screenshot of Azure portal and how to grant admin consent.](media/custom-extension-email-otp-get-started/application-grant-consent.png)](media/custom-extension-email-otp-get-started/application-grant-consent.png#lightbox)
+[![Screenshot of Azure portal and how to grant admin consent.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-email-otp-get-started/application-grant-consent.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-email-otp-get-started/application-grant-consent.png#lightbox)
 
 ## Step 4: Configure an OpenID Connect app to test with
 
@@ -712,7 +712,7 @@ Follow these steps to register the **jwt.ms** web application:
 
 ### 4.1 Register a test web application
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-developer).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-developer).
 2. Browse to **Entra ID** &gt; **App registrations**.
 3. Select **New registration**.
 4. Enter a **Name** for the application. For example, **My Test application**.
@@ -723,7 +723,7 @@ Follow these steps to register the **jwt.ms** web application:
 
 The following screenshot shows how to register the *My Test application*.
 
-[![Screenshot that shows how to select the supported account type and redirect URI.](media/custom-extension-email-otp-get-started/register-test-web-application.png)](media/custom-extension-email-otp-get-started/register-test-web-application.png#lightbox)
+[![Screenshot that shows how to select the supported account type and redirect URI.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-email-otp-get-started/register-test-web-application.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-email-otp-get-started/register-test-web-application.png#lightbox)
 
 ### 4.1 Get the application ID
 
@@ -735,7 +735,7 @@ The **jwt.ms** test application uses the implicit flow. Enable implicit flow in 
 
 Important
 
-Microsoft recommends using the most secure authentication flow available. The authentication flow used for testing in this procedure requires a high degree of trust in the application, and carries risks that aren't present in other flows. This approach shouldn't be used for authenticating users to your production apps ([learn more](v2-oauth2-implicit-grant-flow)).
+Microsoft recommends using the most secure authentication flow available. The authentication flow used for testing in this procedure requires a high degree of trust in the application, and carries risks that aren't present in other flows. This approach shouldn't be used for authenticating users to your production apps ([learn more](v2-oauth2-implicit-grant-flow.md)).
 
 1. Under **Manage**, select **Authentication**.
 2. Under **Implicit grant and hybrid flows**, select the **ID tokens (used for implicit and hybrid flows)** checkbox.
@@ -762,7 +762,7 @@ If the Azure function app is hosted in a different Azure tenant than the tenant 
 9. Unselect the **Token store** option.
 10. Select **Add** to add authentication to your Azure Function.
 
-[![Screenshot that shows how to add authentication to your function app.](media/custom-extension-email-otp-get-started/configure-auth-function-app.png)](media/custom-extension-email-otp-get-started/configure-auth-function-app.png#lightbox)
+[![Screenshot that shows how to add authentication to your function app.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-email-otp-get-started/configure-auth-function-app.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-email-otp-get-started/configure-auth-function-app.png#lightbox)
 
 ### 5.1 Using OpenID Connect identity provider
 
@@ -803,7 +803,7 @@ To test your custom email provider, follow these steps:
 2. Replace `{tenant-id}` with your tenant ID, tenant name, or one of your verified domain names. For example, `contoso.onmicrosoft.com`.
 3. Replace `{tenantname}` with the name of your tenant without the 'onmicrosoft.com'.
 4. Replace `{App_to_sendotp_ID}` with the My Test application registration ID.
-5. Ensure you sign in using an [Email One Time Passcode account](/en-us/entra/external-id/one-time-passcode). Then select **Send Code**. Ensure that the code sent to the registered email addresses uses the custom provider registered above.
+5. Ensure you sign in using an [Email One Time Passcode account](../external-id/one-time-passcode.md). Then select **Send Code**. Ensure that the code sent to the registered email addresses uses the custom provider registered above.
 
 ## Step 7: Fall back to Microsoft Provider
 

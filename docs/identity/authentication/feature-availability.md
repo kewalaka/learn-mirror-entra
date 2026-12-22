@@ -126,4 +126,4 @@ This following tables list Microsoft Entra feature availability in Azure for US 
 
 ## Other Microsoft Entra products
 
-[Microsoft Entra ID Governance](../../id-governance/licensing-fundamentals) is available in the US Government community cloud (GCC), GCC-High, and Department of Defense cloud environments. [Microsoft Entra Workload Identities Premium edition](../../workload-id/workload-identities-faqs#is-the-workload-id-premium-plan-available-on-azure-government-clouds) is available in Azure for US government.
+[Microsoft Entra ID Governance](../../id-governance/licensing-fundamentals.md) is available in the US Government community cloud (GCC), GCC-High, and Department of Defense cloud environments. [Microsoft Entra Workload Identities Premium edition](../../workload-id/workload-identities-faqs.md#is-the-workload-id-premium-plan-available-on-azure-government-clouds) is available in Azure for US government.

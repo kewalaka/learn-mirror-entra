@@ -49,7 +49,7 @@ You can bulk-invite external users to an organization from email addresses you s
     | Outlook B2B invitee | b2binvitee@outlook.com |
 2. Get the latest Microsoft Graph PowerShell
 
-    To use the new cmdlets, you must install the updated Microsoft Graph PowerShell module. For more information, see [Install the Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation)
+    To use the new cmdlets, you must install the updated Microsoft Graph PowerShell module. For more information, see [Install the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation)
 3. Sign in to your tenancy
 
     ```powershell

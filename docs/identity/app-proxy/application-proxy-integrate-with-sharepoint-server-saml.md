@@ -38,11 +38,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-This step-by-step guide explains how to secure the access to the [Microsoft Entra integrated on-premises SharePoint (SAML)](../saas-apps/sharepoint-on-premises-tutorial) using Microsoft Entra application proxy, where users in your organization (Microsoft Entra ID, B2B) connect to SharePoint through the Internet.
+This step-by-step guide explains how to secure the access to the [Microsoft Entra integrated on-premises SharePoint (SAML)](../saas-apps/sharepoint-on-premises-tutorial.md) using Microsoft Entra application proxy, where users in your organization (Microsoft Entra ID, B2B) connect to SharePoint through the Internet.
 
 Note
 
-If you're new to Microsoft Entra application proxy and want to learn more, see [Remote access to on-premises applications through Microsoft Entra application proxy](overview-what-is-app-proxy).
+If you're new to Microsoft Entra application proxy and want to learn more, see [Remote access to on-premises applications through Microsoft Entra application proxy](overview-what-is-app-proxy.md).
 
 There are three primary advantages of this setup:
 
@@ -54,21 +54,21 @@ This process requires two Enterprise Applications. One is a SharePoint on premis
 
 ## Prerequisites
 
-- A SharePoint 2013 farm or newer. The SharePoint farm must be [integrated with Microsoft Entra ID](../saas-apps/sharepoint-on-premises-tutorial).
+- A SharePoint 2013 farm or newer. The SharePoint farm must be [integrated with Microsoft Entra ID](../saas-apps/sharepoint-on-premises-tutorial.md).
 - A Microsoft Entra tenant with a plan that includes application proxy. Learn more about [Microsoft Entra ID plans and pricing](https://www.microsoft.com/security/business/microsoft-entra-pricing).
 - A Microsoft Office Web Apps Server farm to properly launch Office files from the on-premises SharePoint farm.
-- A [custom, verified domain](../../fundamentals/add-custom-domain) in the Microsoft Entra tenant. The verified domain must match the SharePoint URL suffix.
-- A Transport Layer Security (TLS) certificate is required. See the details in [custom domain publishing](how-to-configure-custom-domain).
+- A [custom, verified domain](../../fundamentals/add-custom-domain.md) in the Microsoft Entra tenant. The verified domain must match the SharePoint URL suffix.
+- A Transport Layer Security (TLS) certificate is required. See the details in [custom domain publishing](how-to-configure-custom-domain.md).
 - A private network connector installed and running on a machine within the corporate domain.
 
 The list includes more prerequisites.
 
-- On-premises Active Directory users must be synchronized with Microsoft Entra Connect, and must be configured to [sign in to Azure](../hybrid/connect/plan-connect-user-signin).
-- Cloud-only and B2B guest users must be [granted access to a guest account to SharePoint on premises in the Microsoft Entra admin center](../saas-apps/sharepoint-on-premises-tutorial#manage-guest-users-access).
+- On-premises Active Directory users must be synchronized with Microsoft Entra Connect, and must be configured to [sign in to Azure](../hybrid/connect/plan-connect-user-signin.md).
+- Cloud-only and B2B guest users must be [granted access to a guest account to SharePoint on premises in the Microsoft Entra admin center](../saas-apps/sharepoint-on-premises-tutorial.md#manage-guest-users-access).
 
 ## Step 1: Integrate SharePoint on premises with Microsoft Entra ID
 
-1. Configure the SharePoint on-premises application. For more information, see [Tutorial: Microsoft Entra single sign-on integration with SharePoint on-premises](../saas-apps/sharepoint-on-premises-tutorial).
+1. Configure the SharePoint on-premises application. For more information, see [Tutorial: Microsoft Entra single sign-on integration with SharePoint on-premises](../saas-apps/sharepoint-on-premises-tutorial.md).
 2. Access SharePoint on premises from the internal network and confirm it's accessible internally.
 
 ## Step 2: Publish the SharePoint on-premises application with application proxy
@@ -79,9 +79,9 @@ Note
 
 The Internal and External URLs must match the **Sign on URL** in the SAML Based Application configuration in Step 1.
 
-![The Sign on URL value.](media/application-proxy-integrate-with-sharepoint-server/sso-url-saml.png)
+![The Sign on URL value.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-sharepoint-server/sso-url-saml.png)
 
-1. Create a new Microsoft Entra application proxy application with custom domain. For step-by-step instructions, see [Custom domains in Microsoft Entra application proxy](how-to-configure-custom-domain).
+1. Create a new Microsoft Entra application proxy application with custom domain. For step-by-step instructions, see [Custom domains in Microsoft Entra application proxy](how-to-configure-custom-domain.md).
 
     - Internal URL: 'https://portal.contoso.com/'
     - External URL: 'https://portal.contoso.com/'
@@ -89,11 +89,11 @@ The Internal and External URLs must match the **Sign on URL** in the SAML Based 
     - Translate URLs in Headers: No
     - Translate URLs in Application Body: No
 
-        ![The options you use to create the app.](media/application-proxy-integrate-with-sharepoint-server/create-application-azure-entra.png)
-2. Assign the [same groups](../saas-apps/sharepoint-on-premises-tutorial#grant-permissions-to-a-security-group) you assigned to the on-premises SharePoint Gallery Application.
+        ![The options you use to create the app.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-sharepoint-server/create-application-azure-entra.png)
+2. Assign the [same groups](../saas-apps/sharepoint-on-premises-tutorial.md#grant-permissions-to-a-security-group) you assigned to the on-premises SharePoint Gallery Application.
 3. Finally, go to the **Properties** section and set **Visible to users?** to **No**. This option ensures that only the icon of the first application appears on the My Apps Portal (https://myapplications.microsoft.com).
 
-    ![Set the Visible to users? option.](media/application-proxy-integrate-with-sharepoint-server/configure-properties.png)
+    ![Set the Visible to users? option.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-integrate-with-sharepoint-server/configure-properties.png)
 
 ## Step 3: Test your application
 

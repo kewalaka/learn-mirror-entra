@@ -52,7 +52,7 @@ In this tutorial, you:
 
 The following diagram shows the workload identity federation flow: a workload gets a token from an external identity provider, exchanges it with the Microsoft identity platform for an access token, and uses that access token to reach an Azure resource. In this tutorial, the external identity provider is SPIRE and the token is a SPIFFE JWT-SVID.
 
-![Diagram of the workload identity federation flow: a workload exchanges an external token with Microsoft identity platform for Azure access.](media/workload-identity-federation/workflow.svg)
+![Diagram of the workload identity federation flow: a workload exchanges an external token with Microsoft identity platform for Azure access.](https://learn.microsoft.com/en-us/entra/workload-id/media/workload-identity-federation/workflow.svg)
 
 ## Prerequisites
 
@@ -61,7 +61,7 @@ The following diagram shows the workload identity federation flow: a workload ge
 - A registered domain name that you control for the OIDC discovery endpoint, and the ability to manage its DNS records. This tutorial uses the placeholder `oidc.contoso.com` for the OIDC discovery domain.
 - A container registry to hold your sample workload image. This tutorial uses the placeholder `<your-registry>` for the registry name.
 - The `kubectl`, `docker`, and Azure CLI (`az`) command-line tools installed and configured to reach your cluster, registry, and tenant.
-- Permission to add a federated identity credential to an app registration or managed identity. To add a federated credential to an app registration, your account must be an owner of the app or hold one of the [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator), [Application Developer](../identity/role-based-access-control/permissions-reference#application-developer), or [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator) roles, or have the `microsoft.directory/applications/credentials/update` permission.
+- Permission to add a federated identity credential to an app registration or managed identity. To add a federated credential to an app registration, your account must be an owner of the app or hold one of the [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator), [Application Developer](../identity/role-based-access-control/permissions-reference.md#application-developer), or [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator) roles, or have the `microsoft.directory/applications/credentials/update` permission.
 
 This tutorial uses the SPIFFE trust domain `example.org`. `example.org` is the example trust domain used throughout the official SPIRE quickstarts; replace it with your own trust domain in a real deployment. The SPIRE configuration files referenced in the following steps (`server-configmap-oidc.yaml`, `agent-configmap.yaml`, and so on) come from your SPIRE deployment manifests. Base your SPIRE server, agent, and OIDC discovery provider configuration on the current official [SPIRE documentation](https://spiffe.io/docs/latest/) and Kubernetes quickstart so that your node attestor and image versions stay current.
 
@@ -82,7 +82,7 @@ In this part, you deploy the SPIRE server, the SPIRE agents, and the OIDC discov
 
     Important
 
-    Microsoft Entra ID supports external issuers whose tokens are signed with the RS256 algorithm. SPIRE issues JWT-SVIDs signed with EC (ES256) by default, so configure the SPIRE server certificate authority to issue RS256-signed JWT-SVIDs (for example, by setting the server CA `jwt_key_type` to an RSA key type) so that the Microsoft identity platform accepts the tokens. For more information, see the supported signing algorithms and issuers guidance in [Important considerations and restrictions for federated identity credentials](workload-identity-federation-considerations).
+    Microsoft Entra ID supports external issuers whose tokens are signed with the RS256 algorithm. SPIRE issues JWT-SVIDs signed with EC (ES256) by default, so configure the SPIRE server certificate authority to issue RS256-signed JWT-SVIDs (for example, by setting the server CA `jwt_key_type` to an RSA key type) so that the Microsoft identity platform accepts the tokens. For more information, see the supported signing algorithms and issuers guidance in [Important considerations and restrictions for federated identity credentials](workload-identity-federation-considerations.md).
 2. Deploy the SPIRE server:
 
     ```bash
@@ -189,7 +189,7 @@ In this part, you add a federated identity credential to a Microsoft Entra app r
     az ad app federated-credential create --id <your-app-id> --parameters credential.json
     ```
 
-You can also add the federated credential in the Microsoft Entra admin center by selecting the **Other issuer** scenario and supplying the OIDC discovery URL as the issuer and the SPIFFE ID as the subject. For the detailed steps, see [Configure an app to trust an external identity provider](workload-identity-federation-create-trust). To configure the credential on a user-assigned managed identity instead of an app registration, see [Configure a user-assigned managed identity to trust an external identity provider](workload-identity-federation-create-trust-user-assigned-managed-identity).
+You can also add the federated credential in the Microsoft Entra admin center by selecting the **Other issuer** scenario and supplying the OIDC discovery URL as the issuer and the SPIFFE ID as the subject. For the detailed steps, see [Configure an app to trust an external identity provider](workload-identity-federation-create-trust.md). To configure the credential on a user-assigned managed identity instead of an app registration, see [Configure a user-assigned managed identity to trust an external identity provider](workload-identity-federation-create-trust-user-assigned-managed-identity.md).
 
 Grant your app or managed identity access to the Azure resources that your workload calls, such as a role assignment on your storage account.
 

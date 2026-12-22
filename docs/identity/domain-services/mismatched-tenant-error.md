@@ -61,7 +61,7 @@ In the following example deployment scenario, the Contoso managed domain is enab
 
 Both the managed domain and the virtual network belong to the same Microsoft Entra tenant. This example configuration is valid and fully supported.
 
-![Valid Domain Services tenant configuration with the managed domain and virtual network part of the same Microsoft Entra tenant](media/getting-started/valid-tenant-config.png)
+![Valid Domain Services tenant configuration with the managed domain and virtual network part of the same Microsoft Entra tenant](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/getting-started/valid-tenant-config.png)
 
 ### Mismatched tenant configuration
 
@@ -69,11 +69,11 @@ In this example deployment scenario, the Contoso managed domain is enabled in th
 
 The managed domain and the virtual network belong to two different Microsoft Entra tenants. This example configuration is a mismatched tenant and isn't supported. The virtual network must be moved to the same Microsoft Entra tenant as the managed domain.
 
-![Mismatched tenant configuration](media/getting-started/mismatched-tenant-config.png)
+![Mismatched tenant configuration](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/getting-started/mismatched-tenant-config.png)
 
 ## Resolve mismatched tenant error
 
 The following two options resolve the mismatched directory error:
 
-- First, [delete the managed domain](delete-aadds) from your existing Microsoft Entra directory. Then, [create a replacement managed domain](tutorial-create-instance) in the same Microsoft Entra directory as the virtual network you wish to use. When ready, join all machines previously joined to the deleted domain to the recreated managed domain.
-- [Move the Azure subscription](/en-us/azure/cost-management-billing/manage/billing-subscription-transfer) containing the virtual network to the same Microsoft Entra directory as the managed domain.
+- First, [delete the managed domain](https://learn.microsoft.com/en-us/entra/identity/domain-services/delete-aadds) from your existing Microsoft Entra directory. Then, [create a replacement managed domain](tutorial-create-instance.md) in the same Microsoft Entra directory as the virtual network you wish to use. When ready, join all machines previously joined to the deleted domain to the recreated managed domain.
+- [Move the Azure subscription](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/billing-subscription-transfer) containing the virtual network to the same Microsoft Entra directory as the managed domain.

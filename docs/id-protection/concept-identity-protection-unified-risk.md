@@ -51,9 +51,9 @@ Unified user risk signals require the following:
 
 | Role | Purpose |
 | --- | --- |
-| [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) | Manage ID Protection and risk policies |
-| [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) | Configure enforcement based on risk |
-| [Security Operator](../identity/role-based-access-control/permissions-reference#security-operator) or [Security Reader](../identity/role-based-access-control/permissions-reference#security-reader) | Investigate alerts and incidents |
+| [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) | Manage ID Protection and risk policies |
+| [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) | Configure enforcement based on risk |
+| [Security Operator](../identity/role-based-access-control/permissions-reference.md#security-operator) or [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader) | Investigate alerts and incidents |
 
 ## How compounded risk works
 
@@ -98,13 +98,13 @@ For linked Microsoft Entra accounts, unified user risk uses the **maximum risk l
 
 Note
 
-Even if the Microsoft Entra ID account itself appears unchanged, the user's risk can reelevate repeatedly as long as the underlying attack against a linked account persists. For more information about how accounts are linked in Microsoft Defender, see [Link or unlink an account to an identity](/en-us/defender-for-identity/manage-related-identities-accounts).
+Even if the Microsoft Entra ID account itself appears unchanged, the user's risk can reelevate repeatedly as long as the underlying attack against a linked account persists. For more information about how accounts are linked in Microsoft Defender, see [Link or unlink an account to an identity](https://learn.microsoft.com/en-us/defender-for-identity/manage-related-identities-accounts).
 
 ## View compounded risk
 
 ### In Microsoft Entra ID Protection
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../identity/role-based-access-control/permissions-reference#security-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader).
 2. Browse to **ID Protection** &gt; **Risky users**.
 3. Select a user marked as **High risk** to open the risky user details.
 4. In the **Timeline**, look for the progression:
@@ -125,7 +125,7 @@ To see the link back to the user's account in Microsoft Defender, select **Add/r
 4. Select the **Risk score** tab to see the identity's overall risk score (0–100), the account sets linked to the identity, and the Microsoft Entra ID risk level for each account.
 5. Select the **Overview** tab to see all alerts and incidents, the compounded risk, and contextual information like insider risk severity and blast radius.
 
-For more information, see [Investigate identities in Microsoft Defender](/en-us/defender-xdr/investigate-users).
+For more information, see [Investigate identities in Microsoft Defender](https://learn.microsoft.com/en-us/defender-xdr/investigate-users).
 
 ## Alert sync and risk decay
 

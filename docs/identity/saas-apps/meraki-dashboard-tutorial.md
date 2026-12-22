@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Meraki Dashboard single sign-on (SSO) enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Meraki Dashboard into Microsoft Entra ID, you need to add Meraki Dashboard from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Meraki Dashboard** in the search box.
 4. Select **Meraki Dashboard** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Meraki Dashboard
 
@@ -91,12 +91,12 @@ To configure and test Microsoft Entra SSO with Meraki Dashboard, perform the fol
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Meraki Dashboard** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the edit/pen icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     In the **Reply URL** textbox, type a URL using the following pattern: `https://n27.meraki.com/saml/login/m9ZEgb/< UNIQUE ID >`
@@ -107,7 +107,7 @@ Follow these steps to enable Microsoft Entra SSO.
 6. Select the **Save** button.
 7. Meraki Dashboard application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 8. In addition to above, Meraki Dashboard application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -117,52 +117,52 @@ Follow these steps to enable Microsoft Entra SSO.
 
     Note
 
-    To understand how to configure roles in Microsoft Entra ID, see [here](../../identity-platform/howto-add-app-roles-in-apps#app-roles-ui).
+    To understand how to configure roles in Microsoft Entra ID, see [here](../../identity-platform/howto-add-app-roles-in-apps.md#app-roles-ui).
 9. In the **SAML Signing Certificate** section, select **Edit** button to open **SAML Signing Certificate** dialog.
 
-    ![Edit SAML Signing Certificate](common/edit-certificate.png)
+    ![Edit SAML Signing Certificate](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-certificate.png)
 10. In the **SAML Signing Certificate** section, copy the **Thumbprint Value** and save it on your computer. This value needs to be converted to include colons in order for the Meraki dashboard to understand it . For example, if the thumbprint from Azure is `C2569F50A4AAEDBB8E` it will need to be changed to `C2:56:9F:50:A4:AA:ED:BB:8E` to use it later in Meraki Dashboard.
 
-    ![Copy Thumbprint value](common/copy-thumbprint.png)
+    ![Copy Thumbprint value](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-thumbprint.png)
 11. On the **Set up Meraki Dashboard** section, copy the Logout URL value and save it on your computer.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Meraki Dashboard SSO
 
 1. In a different web browser window, sign in to your Meraki Dashboard company site as an administrator
 2. Navigate to **Organization** &gt; **Settings**.
 
-    ![Meraki Dashboard Settings tab](media/meraki-dashboard-tutorial/configure-1.png)
+    ![Meraki Dashboard Settings tab](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/meraki-dashboard-tutorial/configure-1.png)
 3. Under Authentication, change **SAML SSO** to **SAML SSO enabled**.
 
-    ![Meraki Dashboard Authentication](media/meraki-dashboard-tutorial/configure-2.png)
+    ![Meraki Dashboard Authentication](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/meraki-dashboard-tutorial/configure-2.png)
 4. Select **Add a SAML IdP**.
 
-    ![Meraki Dashboard Add a SAML IdP](media/meraki-dashboard-tutorial/configure-3.png)
+    ![Meraki Dashboard Add a SAML IdP](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/meraki-dashboard-tutorial/configure-3.png)
 5. Paste the converted **Thumbprint** Value, which you have copied and converted in specified format as mentioned in step 9 of previous section into **X.590 cert SHA1 fingerprint** textbox. Then select **Save**. After saving, the Consumer URL will show up. Copy Consumer URL value and paste this into **Reply URL** textbox in the **Basic SAML Configuration Section**.
 
-    ![Meraki Dashboard Configuration](media/meraki-dashboard-tutorial/configure-4.png)
+    ![Meraki Dashboard Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/meraki-dashboard-tutorial/configure-4.png)
 
 ### Create Meraki Dashboard Admin Roles
 
 1. In a different web browser window, sign into meraki dashboard as an administrator.
 2. Navigate to **Organization** &gt; **Administrators**.
 
-    ![Meraki Dashboard Administrators](media/meraki-dashboard-tutorial/user-1.png)
+    ![Meraki Dashboard Administrators](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/meraki-dashboard-tutorial/user-1.png)
 3. In the SAML administrator roles section, select the **Add SAML role** button.
 
-    ![Meraki Dashboard Add SAML role button](media/meraki-dashboard-tutorial/user-2.png)
+    ![Meraki Dashboard Add SAML role button](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/meraki-dashboard-tutorial/user-2.png)
 4. Enter the Role **meraki\_full\_admin**, mark **Organization access** as **Full** and select **Create role**. Repeat the process for **meraki\_readonly\_admin**, this time mark **Organization access** as **Read-only** box.
 
-    ![Meraki Dashboard create user](media/meraki-dashboard-tutorial/user-3.png)
+    ![Meraki Dashboard create user](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/meraki-dashboard-tutorial/user-3.png)
 5. Follow the below steps to map the Meraki Dashboard roles to Microsoft Entra SAML roles:
 
-    ![Screenshot for App roles.](media/meraki-dashboard-tutorial/app-role.png)
+    ![Screenshot for App roles.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/meraki-dashboard-tutorial/app-role.png)
 
     a. In the Azure portal, select **App Registrations**.
 

@@ -52,19 +52,19 @@ If your user has a source of authority as External Microsoft Entra ID, you can't
 
 ## Prerequisites
 
-You must have at least the [Password Administrator](../identity/role-based-access-control/permissions-reference#password-administrator) role to reset a user's password. Other roles can reset passwords for a limited set of users. For more information, see [Who can reset passwords](../identity/role-based-access-control/privileged-roles-permissions#who-can-reset-passwords).
+You must have at least the [Password Administrator](../identity/role-based-access-control/permissions-reference.md#password-administrator) role to reset a user's password. Other roles can reset passwords for a limited set of users. For more information, see [Who can reset passwords](../identity/role-based-access-control/privileged-roles-permissions.md#who-can-reset-passwords).
 
 ## To reset a password
 
 Follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Password Administrator](../identity/role-based-access-control/permissions-reference#password-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Password Administrator](../identity/role-based-access-control/permissions-reference.md#password-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select the user that needs the reset, then select **Reset password**.
 
     The **Alain Charon - Profile** page appears with the **Reset password** option.
 
-    [![Screenshot of the User's profile page, with Reset password option highlighted.](media/users-reset-password-azure-portal/user-profile-reset-password-link.png)](media/users-reset-password-azure-portal/user-profile-reset-password-link.png#lightbox)
+    [![Screenshot of the User's profile page, with Reset password option highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/users-reset-password-azure-portal/user-profile-reset-password-link.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/users-reset-password-azure-portal/user-profile-reset-password-link.png#lightbox)
 4. In the **Reset password** page, select **Reset password**.
 
     Note
@@ -73,7 +73,7 @@ Follow these steps:
 5. Copy the password and give it to the user. The user must change the password during the next sign-in process.
 6. If you also need to revoke the user's existing sessions, go to the user's **Overview** page and select **Revoke sessions**. A password reset alone doesn't revoke all refresh tokens, including those issued to confidential clients.
 
-    Revoking sessions affects all of the user's refresh tokens, including tokens issued through non-password authentication. For more information and other steps to protect a compromised account, see [Revoke user access](../identity/users/users-revoke-access).
+    Revoking sessions affects all of the user's refresh tokens, including tokens issued through non-password authentication. For more information and other steps to protect a compromised account, see [Revoke user access](../identity/users/users-revoke-access.md).
 
 Note
 

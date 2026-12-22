@@ -60,9 +60,9 @@ Standalone Microsoft 365 Basic and Standard licensing plans don't support SSPR w
 
 For additional licensing information, including costs, see the following pages:
 
-- [Microsoft 365 licensing guidance for security & compliance](/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-365-security-compliance-licensing-guidance)
+- [Microsoft 365 licensing guidance for security & compliance](https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-365-security-compliance-licensing-guidance)
 - [Microsoft Entra pricing](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing)
 - [Microsoft Entra features and capabilities](https://www.microsoft.com/cloud-platform/azure-active-directory-features)
 - [Enterprise Mobility + Security](https://www.microsoft.com/cloud-platform/enterprise-mobility-security)
 - [Microsoft 365 Enterprise](https://www.microsoft.com/microsoft-365/enterprise)
-- [Microsoft 365 Business](/en-us/office365/servicedescriptions/office-365-service-descriptions-technet-library)
+- [Microsoft 365 Business](https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-service-descriptions-technet-library)

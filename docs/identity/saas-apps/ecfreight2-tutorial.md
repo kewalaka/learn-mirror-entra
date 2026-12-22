@@ -52,7 +52,7 @@ To get started, you need the following items:
 
 To configure the integration of ecFreight2 into Microsoft Entra ID, you need to add ecFreight2 from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, enter **ecFreight2** in the search box.
 4. Select **ecFreight2** in the results panel and then add the app. Wait a few seconds while the app is added to your tenant.
@@ -61,40 +61,40 @@ To configure the integration of ecFreight2 into Microsoft Entra ID, you need to 
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **ecFreight2** &gt; **Single sign-on**.
 3. Perform the following steps in the below section:
 
     1. Select **Go to application**.
 
-        ![Screenshot of showing the identity configuration.](common/go-to-application.png)
+        ![Screenshot of showing the identity configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/go-to-application.png)
     2. Copy **Application (client) ID** and use it later in the ecFreight2 side configuration.
 
-        ![Screenshot of application client values.](common/application-id.png)
+        ![Screenshot of application client values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-id.png)
     3. Under **Endpoints** tab, copy **OpenID Connect metadata document** link and use it later in the ecFreight2 side configuration.
 
-        ![Screenshot of showing the endpoints on tab.](common/endpoints.png)
+        ![Screenshot of showing the endpoints on tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/endpoints.png)
 4. Navigate to **Authentication** tab on the left menu and perform the following steps:
 
     1. In the **Redirect URIs** textbox, type a URL using the following pattern: `https://<HOST_NAME>`
 
-        ![Screenshot of showing the redirect values.](common/redirect.png)
+        ![Screenshot of showing the redirect values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/redirect.png)
     2. Select **Configure** button.
 5. Navigate to **Certificates & secrets** on the left menu and perform the following steps:
 
     1. Go to **Client secrets** tab and select **+New client secret**.
     2. Enter a valid **Description** in the textbox and select **Expires** days from the drop-down as per your requirement and select **Add**.
 
-        ![Screenshot of showing the client secrets value.](common/client-secret.png)
+        ![Screenshot of showing the client secrets value.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client-secret.png)
     3. Once you add a client secret, **Value** is generated. Copy the value and use it later in the ecFreight2 side configuration.
 
-        ![Screenshot of showing how to add a client secret.](common/client.png)
+        ![Screenshot of showing how to add a client secret.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client.png)
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -108,7 +108,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to ecFreight2.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **ecFreight2**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment**dialog.
@@ -121,7 +121,7 @@ In this section, you enable B.Simon to use single sign-on by granting access to 
 1. Log in to ecFreight2 Application as an administrator.
 2. Go to **Admin** &gt; **System Parameter** &gt; **Single Sign On** and perform the following steps:
 
-    ![Screenshot shows account setting for the configuration.](media/ecfreight2-tutorial/value.png)
+    ![Screenshot shows account setting for the configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/ecfreight2-tutorial/value.png)
 
     1. Check the **Enabled** box.
     2. In the **Discovery Document URI** textbox, paste the **OpenID Connect metadata document** link, which you have copied from Microsoft Entra admin center.

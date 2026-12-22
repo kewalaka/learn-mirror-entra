@@ -39,21 +39,21 @@ When you use cloud-based network proxy and SSE solutions, they abstract the orig
 
 Source IP restoration is part of the Adaptive Access feature of Microsoft Entra Internet Access for Microsoft Services. Source IP restoration detects and securely communicates the original egress IP address of the end user to Microsoft Entra ID and Microsoft Graph, bringing the following benefits to your organization:
 
-- You can continue to enforce IP-based location policies in [Microsoft Entra ID Conditional Access](/en-us/azure/active-directory/conditional-access/overview).
-- It improves the accuracy of risk detection in [Microsoft Entra ID Protection risk detections](/en-us/entra/id-protection/concept-identity-protection-risks).
-- It elevates your threat detection and response by recording accurate source IP in [Microsoft Entra sign-in logs](/en-us/azure/active-directory/reports-monitoring/concept-all-sign-ins) and in [Microsoft Entra audit logs](/en-us/entra/identity/monitoring-health/concept-audit-logs).
+- You can continue to enforce IP-based location policies in [Microsoft Entra ID Conditional Access](https://learn.microsoft.com/en-us/azure/active-directory/conditional-access/overview).
+- It improves the accuracy of risk detection in [Microsoft Entra ID Protection risk detections](../id-protection/concept-identity-protection-risks.md).
+- It elevates your threat detection and response by recording accurate source IP in [Microsoft Entra sign-in logs](https://learn.microsoft.com/en-us/azure/active-directory/reports-monitoring/concept-all-sign-ins) and in [Microsoft Entra audit logs](../identity/monitoring-health/concept-audit-logs.md).
 
 ## Prerequisites
 
 - Administrators who configure source IP restoration settings must have one of the following role assignments:
-    - The [Global Secure Access Administrator role](/en-us/azure/active-directory/roles/permissions-reference)
-    - The [Global Administrator role](/en-us/azure/active-directory/roles/permissions-reference)
-- The product requires Microsoft Entra ID P1 licenses. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
-- You must enable the [Microsoft Traffic Profile](concept-microsoft-traffic-profile) to use source IP restoration.
+    - The [Global Secure Access Administrator role](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference)
+    - The [Global Administrator role](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference)
+- The product requires Microsoft Entra ID P1 licenses. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- You must enable the [Microsoft Traffic Profile](concept-microsoft-traffic-profile.md) to use source IP restoration.
 
 ### Known limitations
 
-For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations).
+For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations.md).
 
 ## Enable Global Secure Access signaling for Microsoft Entra ID and Microsoft Graph
 
@@ -63,13 +63,13 @@ Source IP restoration is now enabled by default for new tenants. If you enabled 
 
 To enable the required setting to allow source IP restoration, an administrator must take the following steps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Settings** &gt; **Session management** &gt; **Adaptive Access**.
 3. Select the toggle to **Enable Conditional Access Signaling for Microsoft Entra ID**.
 
 By using this functionality, Microsoft Entra ID and Microsoft Graph receive the public egress source IP address of the user.
 
-[![Screenshot showing the toggle to enable Conditional Access Signaling for Microsoft Entra ID.](media/how-to-source-ip-restoration/enable-conditional-access-signaling.png)](media/how-to-source-ip-restoration/enable-conditional-access-signaling.png#lightbox)
+[![Screenshot showing the toggle to enable Conditional Access Signaling for Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-source-ip-restoration/enable-conditional-access-signaling.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-source-ip-restoration/enable-conditional-access-signaling.png#lightbox)
 
 Caution
 
@@ -79,11 +79,11 @@ If you create Conditional Access policies based on IP location checks, and you d
 
 To see source IP restoration in action, administrators can take the following steps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](/en-us/azure/active-directory/roles/permissions-reference#security-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Reader](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#security-reader).
 2. Browse to **Entra ID** &gt; **Users** &gt; select one of your test users &gt; **Sign-in logs**.
 3. When you enable source IP restoration, you see IP addresses that include the user's actual IP address.
     - When you disable source IP restoration, you can't see the user's actual IP address.
 
 Sign-in log data might take some time to appear. This delay is normal because the data undergoes some processing before it appears.
 
-[![Screenshot of the sign-in logs showing events with source IP restoration on, then off, then on again.](media/how-to-source-ip-restoration/user-log-data.png)](media/how-to-source-ip-restoration/user-log-data.png#lightbox)
+[![Screenshot of the sign-in logs showing events with source IP restoration on, then off, then on again.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-source-ip-restoration/user-log-data.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-source-ip-restoration/user-log-data.png#lightbox)

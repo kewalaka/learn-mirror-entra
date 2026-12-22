@@ -45,7 +45,7 @@ Note
 
 The following example shows the user consent experience for a multi-tenant app when the terms of service and privacy statement are configured and when these links are not configured.
 
-![Screenshots with and without a privacy statement and terms of service provided](media/howto-add-terms-of-service-privacy-statement/user-consent-exp-privacy-statement-terms-service.png)
+![Screenshots with and without a privacy statement and terms of service provided](https://learn.microsoft.com/en-us/entra/identity-platform/media/howto-add-terms-of-service-privacy-statement/user-consent-exp-privacy-statement-terms-service.png)
 
 ## Formatting links to the terms of service and privacy statement documents
 
@@ -71,7 +71,7 @@ When the terms of service and privacy statement are ready, you can add links to 
 
 Follow these steps to add links:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](../identity/role-based-access-control/permissions-reference#application-developer).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Developer](../identity/role-based-access-control/permissions-reference.md#application-developer).
 2. Browse to **Entra ID** &gt; **Custom Branding**.
 3. Select **Getting started**, and then select **Edit** for the **Default sign-in experience**.
 4. Select **Footer** and fill out the URL for **Terms of Use** and **Privacy & Cookies**.
@@ -95,7 +95,7 @@ If you prefer to modify the app object JSON directly, you can use the manifest e
 
 ### Using the Microsoft Graph API
 
-To programmatically [update your app](/en-us/graph/api/application-update), you can use the Microsoft Graph API to update all your apps to include links to the terms of service and privacy statement documents.
+To programmatically [update your app](https://learn.microsoft.com/en-us/graph/api/application-update), you can use the Microsoft Graph API to update all your apps to include links to the terms of service and privacy statement documents.
 
 ```
 PATCH https://graph.microsoft.com/v1.0/applications/{applicationObjectId}

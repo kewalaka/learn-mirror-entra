@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra identity and access management operations reference guide - Microsoft Entra
 
-This section of the [Microsoft Entra operations reference guide](ops-guide-intro) describes the checks and actions you should consider to secure and manage the lifecycle of identities and their assignments.
+This section of the [Microsoft Entra operations reference guide](ops-guide-intro.md) describes the checks and actions you should consider to secure and manage the lifecycle of identities and their assignments.
 
 Note
 
@@ -60,13 +60,13 @@ As you review your list, you might find you need to either assign an owner for t
 
 #### Assigning owners recommended reading
 
-- [Assigning administrator roles in Microsoft Entra ID](../identity/role-based-access-control/permissions-reference)
+- [Assigning administrator roles in Microsoft Entra ID](../identity/role-based-access-control/permissions-reference.md)
 
 ## On-premises identity synchronization
 
 ### Identify and resolve synchronization issues
 
-Microsoft recommends you have a good baseline and understanding of the issues in your on-premises environment that can result in synchronization issues to the cloud. Since automated tools, such as [IdFix](/en-us/microsoft-365/enterprise/set-up-directory-synchronization) and [Microsoft Entra Connect Health](../identity/hybrid/connect/whatis-azure-ad-connect#why-use-azure-ad-connect-health), can generate a high volume of false positives, we recommend you identify synchronization errors that have yet to be addressed for more than 100 days by cleaning up those objects in error. Long term unresolved synchronization errors can generate support incidents. [Troubleshooting errors during synchronization](../identity/hybrid/connect/tshoot-connect-sync-errors) provides an overview of different types of sync errors, some of the possible scenarios that cause those errors and potential ways to fix the errors.
+Microsoft recommends you have a good baseline and understanding of the issues in your on-premises environment that can result in synchronization issues to the cloud. Since automated tools, such as [IdFix](https://learn.microsoft.com/en-us/microsoft-365/enterprise/set-up-directory-synchronization) and [Microsoft Entra Connect Health](../identity/hybrid/connect/whatis-azure-ad-connect.md#why-use-azure-ad-connect-health), can generate a high volume of false positives, we recommend you identify synchronization errors that have yet to be addressed for more than 100 days by cleaning up those objects in error. Long term unresolved synchronization errors can generate support incidents. [Troubleshooting errors during synchronization](../identity/hybrid/connect/tshoot-connect-sync-errors.md) provides an overview of different types of sync errors, some of the possible scenarios that cause those errors and potential ways to fix the errors.
 
 ### Microsoft Entra Connect Sync configuration
 
@@ -97,7 +97,7 @@ Note
 
 If a single human identity has multiple accounts provisioned from something such as a legacy domain migration, merger, or acquisition, you should only synchronize the account used by the user on a day-to-day basis, for example, what they use to log in to their computer.
 
-Ideally, aim to reach a balance between reducing the number of objects to synchronize and the complexity in the rules. Generally, a combination between OU/container [filtering](../identity/hybrid/connect/how-to-connect-sync-configure-filtering) plus a simple attribute mapping to the cloudFiltered attribute is an effective filtering combination.
+Ideally, aim to reach a balance between reducing the number of objects to synchronize and the complexity in the rules. Generally, a combination between OU/container [filtering](../identity/hybrid/connect/how-to-connect-sync-configure-filtering.md) plus a simple attribute mapping to the cloudFiltered attribute is an effective filtering combination.
 
 Important
 
@@ -112,7 +112,7 @@ Microsoft Entra Connect plays a key role in the provisioning process. If the Syn
 
 If your organization is lacking a disaster recovery and failover strategy for Sync, you shouldn't hesitate to deploy Microsoft Entra Connect in Staging Mode. Likewise, if there's a mismatch between your production and staging configuration, you should rebaseline Microsoft Entra Connect staging mode to match the production configuration, including software versions and configurations.
 
-![A screenshot of Microsoft Entra Connect staging mode configuration](media/ops-guide-auth/ops-img1.png)
+![A screenshot of Microsoft Entra Connect staging mode configuration](https://learn.microsoft.com/en-us/entra/architecture/media/ops-guide-auth/ops-img1.png)
 
 #### Stay current
 
@@ -122,7 +122,7 @@ If your Microsoft Entra Connect version is more than six months behind, you shou
 
 #### Source anchor
 
-Using **ms-DS-consistencyguid** as the [source anchor](../identity/hybrid/connect/plan-connect-design-concepts) allows an easier migration of objects across forests and domains, which is common in AD Domain consolidation/cleanup, mergers, acquisitions, and divestitures.
+Using **ms-DS-consistencyguid** as the [source anchor](../identity/hybrid/connect/plan-connect-design-concepts.md) allows an easier migration of objects across forests and domains, which is common in AD Domain consolidation/cleanup, mergers, acquisitions, and divestitures.
 
 If you're currently using **ObjectGuid** as the source anchor, we recommend you switch to using **ms-DS-ConsistencyGuid**.
 
@@ -157,7 +157,7 @@ The current capabilities of the tool include:
 
 ### Group-based licensing for Microsoft cloud services
 
-Microsoft Entra ID streamlines the management of licenses through [group-based licensing](/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&amp;preserve-view=true) for Microsoft cloud services. This way, IAM provides the group infrastructure and delegated management of those groups to the proper teams in the organizations. There are multiple ways to set up the membership of groups in Microsoft Entra ID, including:
+Microsoft Entra ID streamlines the management of licenses through [group-based licensing](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&preserve-view=true) for Microsoft cloud services. This way, IAM provides the group infrastructure and delegated management of those groups to the proper teams in the organizations. There are multiple ways to set up the membership of groups in Microsoft Entra ID, including:
 
 - **Synchronized from on-premises** - Groups can come from on-premises directories, which could be a good fit for organizations who've established group management processes that can be extended to assign licenses in Microsoft 365.
 - **Dynamic membership groups** - Attribute-based groups can be created in the cloud based on an expression based on user attributes, for example, Department equals "sales". Microsoft Entra ID maintains the members of the group, keeping it consistent with the expression defined. Using dynamic membership groups for license assignment enables an attribute-based license assignment, which is a good fit for organizations that have high data quality in their directory.
@@ -175,13 +175,13 @@ Use the following guidelines to define service plans to users:
 
 Important
 
-Group-based licensing in Microsoft Entra ID introduces the concept of users in a licensing error state. If you notice any licensing errors, then you should immediately [identify and resolve](/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&amp;preserve-view=true#manage-group-based-licensing-errors) any license assignment problems.
+Group-based licensing in Microsoft Entra ID introduces the concept of users in a licensing error state. If you notice any licensing errors, then you should immediately [identify and resolve](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&preserve-view=true#manage-group-based-licensing-errors) any license assignment problems.
 
-![A screenshot of a computer screen Description automatically generated](media/ops-guide-auth/ops-img2.png)
+![A screenshot of a computer screen Description automatically generated](https://learn.microsoft.com/en-us/entra/architecture/media/ops-guide-auth/ops-img2.png)
 
 #### Lifecycle management
 
-If you're currently using a tool, such as [Microsoft Identity Manager](/en-us/microsoft-identity-manager/) or third-party system that relies on an on-premises infrastructure, we recommend you offload assignment from the existing tool. Instead, you should implement group-based licensing and define a group lifecycle management based on [dynamic membership groups](/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&amp;preserve-view=true).
+If you're currently using a tool, such as [Microsoft Identity Manager](https://learn.microsoft.com/en-us/microsoft-identity-manager/) or third-party system that relies on an on-premises infrastructure, we recommend you offload assignment from the existing tool. Instead, you should implement group-based licensing and define a group lifecycle management based on [dynamic membership groups](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&preserve-view=true).
 
 If your existing process doesn't account for new employees or employees that leave the organization, you should deploy group-based licensing based on dynamic membership groups and define their lifecycle. Finally, if group-based licensing is deployed against on-premises groups that lack lifecycle management, consider using cloud groups to enable capabilities such as delegated ownership or attribute-based dynamic membership groups.
 
@@ -191,26 +191,26 @@ Resource owners might believe that the **All users** group contains only **Enter
 
 Important
 
-If the **All users** group is enabled and used for Conditional Access policies, app or resource assignment, make sure to [secure the group](../external-id/use-dynamic-groups) if you don't want it to include guest users. Furthermore, you should fix your licensing assignments by creating and assigning to groups that contain **Enterprise Employees** only. On the other hand, if you find that the **All users** group is enabled but not being used to grant access to resources, make sure your organization's operational guidance is to intentionally use that group (which includes both **Enterprise Employees** and **Guests**).
+If the **All users** group is enabled and used for Conditional Access policies, app or resource assignment, make sure to [secure the group](../external-id/use-dynamic-groups.md) if you don't want it to include guest users. Furthermore, you should fix your licensing assignments by creating and assigning to groups that contain **Enterprise Employees** only. On the other hand, if you find that the **All users** group is enabled but not being used to grant access to resources, make sure your organization's operational guidance is to intentionally use that group (which includes both **Enterprise Employees** and **Guests**).
 
 ### Automated user provisioning to apps
 
-[Automated user provisioning](../identity/app-provisioning/user-provisioning) to applications is the best way to create a consistent provisioning, deprovisioning, and lifecycle of identities across multiple systems.
+[Automated user provisioning](../identity/app-provisioning/user-provisioning.md) to applications is the best way to create a consistent provisioning, deprovisioning, and lifecycle of identities across multiple systems.
 
-If you're currently provisioning apps in an ad-hoc manner or using CSV files, JIT, or an on-premises solution that doesn't address lifecycle management, we recommend you [implement application provisioning](../identity/app-provisioning/user-provisioning#how-do-i-set-up-automatic-provisioning-to-an-application) with Microsoft Entra ID. This solution provides supported applications and defines a consistent pattern for applications that are yet to be supported by Microsoft Entra ID.
+If you're currently provisioning apps in an ad-hoc manner or using CSV files, JIT, or an on-premises solution that doesn't address lifecycle management, we recommend you [implement application provisioning](../identity/app-provisioning/user-provisioning.md#how-do-i-set-up-automatic-provisioning-to-an-application) with Microsoft Entra ID. This solution provides supported applications and defines a consistent pattern for applications that are yet to be supported by Microsoft Entra ID.
 
-![Microsoft Entra provisioning service](media/ops-guide-auth/ops-img3.png)
+![Microsoft Entra provisioning service](https://learn.microsoft.com/en-us/entra/architecture/media/ops-guide-auth/ops-img3.png)
 
 ### Microsoft Entra Connect delta sync cycle baseline
 
 It's important to understand the volume of changes in your organization and make sure that it isn't taking too long to have a predictable synchronization time.
 
-The [default delta sync](../identity/hybrid/connect/how-to-connect-sync-feature-scheduler) frequency is 30 minutes. If the delta sync is taking longer than 30 minutes consistently or there are significant discrepancies between the delta sync performance of staging and production, you should investigate and review the [factors influencing the performance of Microsoft Entra Connect](../identity/hybrid/connect/plan-connect-performance-factors).
+The [default delta sync](../identity/hybrid/connect/how-to-connect-sync-feature-scheduler.md) frequency is 30 minutes. If the delta sync is taking longer than 30 minutes consistently or there are significant discrepancies between the delta sync performance of staging and production, you should investigate and review the [factors influencing the performance of Microsoft Entra Connect](../identity/hybrid/connect/plan-connect-performance-factors.md).
 
 #### Microsoft Entra Connect troubleshooting recommended reading
 
-- [Prepare directory attributes for synchronization with Microsoft 365 by using the IdFix tool](/en-us/microsoft-365/enterprise/set-up-directory-synchronization)
-- [Microsoft Entra Connect: Troubleshooting Errors during synchronization](../identity/hybrid/connect/tshoot-connect-sync-errors)
+- [Prepare directory attributes for synchronization with Microsoft 365 by using the IdFix tool](https://learn.microsoft.com/en-us/microsoft-365/enterprise/set-up-directory-synchronization)
+- [Microsoft Entra Connect: Troubleshooting Errors during synchronization](../identity/hybrid/connect/tshoot-connect-sync-errors.md)
 
 ## Summary
 

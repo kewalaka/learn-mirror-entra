@@ -73,7 +73,7 @@ The following sections cover four main scenarios for a hypothetical M&A scenario
 
 Suppose Contoso is an enterprise customer, and their IT has a single (on-premises) HR system, single Active Directory forest, single tenant Microsoft Entra ID for their apps, running as expected. Users are brought in from their HR system into Active Directory and projected into Microsoft Entra ID and from there into SaaS apps. This scenario is illustrated with the diagram below, with the arrows showing the flow of identity information. The same model is also applicable to customers with cloud HR system such as Workday or SuccessFactors provisioning Active Directory, not just customers using Microsoft Identity Manager (MIM).
 
-![single instance of each component](media/parallel-identity-options/identity-combined-1.png)
+![single instance of each component](https://learn.microsoft.com/en-us/entra/architecture/media/parallel-identity-options/identity-combined-1.png)
 
 Next, Contoso has begun to merge with Litware, which has previously been running their own IT independently. Contoso IT will handle the merger and expects that Contoso's IT will continue to have Contoso's apps remain unchanged, but they want to be able to have Litware's users receive access to them and collaborate within those apps. For Microsoft apps, third-party SaaS, and custom apps, the end state should be that Contoso and Litware users conceptually have access to the same data.
 
@@ -114,7 +114,7 @@ Table details
 
 Use the following decision tree to help you decide which scenario would work best for your organization.
 
-[![decision tree.](media/parallel-identity-options/identity-decision-tree.png)](media/parallel-identity-options/identity-decision-tree.png#lightbox)
+[![decision tree.](https://learn.microsoft.com/en-us/entra/architecture/media/parallel-identity-options/identity-decision-tree.png)](https://learn.microsoft.com/en-us/entra/architecture/media/parallel-identity-options/identity-decision-tree.png#lightbox)
 
 The rest of this document, will outline four scenarios A-D with various options supporting them.
 
@@ -130,7 +130,7 @@ Typically, customers would bring the Litware employees into the Contoso HR syste
 
 Sometimes converging the HR systems may not be possible, at least not in the short term. Instead, the customer would connect their provisioning system, for example, MIM, to read from *both* HR systems. In this diagram, the top HR is the existing Contoso environment, and the second HR is Litware's addition to the overall infrastructure.
 
-![Retain Litware HR system](media/parallel-identity-options/identity-combined-2.png)
+![Retain Litware HR system](https://learn.microsoft.com/en-us/entra/architecture/media/parallel-identity-options/identity-combined-2.png)
 
 The same scenario would also be possible using Microsoft Entra Workday or SuccessFactors inbound – Contoso could bring in users from Litware's Workday HR source alongside existing Contoso employees.
 
@@ -150,9 +150,9 @@ Litware may have many existing Active Directory-based apps that they rely on, an
 
 ### Option 3 - Forest trust with the acquired forest
 
-Using an [Active Directory forest trust](/en-us/windows-server/identity/ad-ds/plan/forest-design-models), Contoso and Litware can connect their Active Directory domains. This trust enables Litware users to authenticate Contoso's Active Directory-integrated apps. Also [Microsoft Entra Connect](../identity/hybrid/connect/whatis-azure-ad-connect) can also read from Litware's Active Directory forest so that Litware users authenticate with Contoso's Microsoft Entra integrated apps. This deployment topology requires a network route set up between the two domains, and TCP/IP network connectivity between any Litware user and Contoso Active Directory-integrated app. It's also straightforward to set up bidirectional trusts, so that Contoso users can access Litware AD-integrated apps (if any).
+Using an [Active Directory forest trust](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/forest-design-models), Contoso and Litware can connect their Active Directory domains. This trust enables Litware users to authenticate Contoso's Active Directory-integrated apps. Also [Microsoft Entra Connect](../identity/hybrid/connect/whatis-azure-ad-connect.md) can also read from Litware's Active Directory forest so that Litware users authenticate with Contoso's Microsoft Entra integrated apps. This deployment topology requires a network route set up between the two domains, and TCP/IP network connectivity between any Litware user and Contoso Active Directory-integrated app. It's also straightforward to set up bidirectional trusts, so that Contoso users can access Litware AD-integrated apps (if any).
 
-![forest trust with single tenant](media/parallel-identity-options/identity-combined-3.png)
+![forest trust with single tenant](https://learn.microsoft.com/en-us/entra/architecture/media/parallel-identity-options/identity-combined-3.png)
 
 ### Outcome of setting up a forest trust
 
@@ -167,7 +167,7 @@ Using an [Active Directory forest trust](/en-us/windows-server/identity/ad-ds/pl
 
 A customer can also configure Microsoft Entra Connect to read from another forest. This configuration enables the Litware users to authenticate to Contoso's Microsoft Entra integrated apps but doesn't supply access to Contoso's Active Directory integrated apps to the Litware user – those Contoso apps don't recognize Litware users. This deployment topology requires TCP/IP network connectivity between Microsoft Entra Connect and Litware's domain controllers. For example, if Microsoft Entra Connect is on a Contoso IaaS VM, they would need to establish a tunnel also to Litware's network as well.
 
-![Microsoft Entra Connect two forests](media/parallel-identity-options/identity-combined-4.png)
+![Microsoft Entra Connect two forests](https://learn.microsoft.com/en-us/entra/architecture/media/parallel-identity-options/identity-combined-4.png)
 
 ### Outcome of using Microsoft Entra Connect to provision one tenant
 
@@ -180,9 +180,9 @@ A customer can also configure Microsoft Entra Connect to read from another fores
 
 ### Option 5 - Deploy Microsoft Entra Connect cloud sync in the acquired forest
 
-[Microsoft Entra Connect cloud provisioning](../identity/hybrid/cloud-sync/what-is-cloud-sync) removes the network connectivity requirement, but you can only have one Active Directory to Microsoft Entra ID linking for a given user with cloud sync. Litware users can authenticate Contoso's Microsoft Entra integrated apps, but not Contoso's Active Directory-integrated apps. This topology doesn't require any TCP/IP connectivity between Litware and Contoso's on-premises environments.
+[Microsoft Entra Connect cloud provisioning](../identity/hybrid/cloud-sync/what-is-cloud-sync.md) removes the network connectivity requirement, but you can only have one Active Directory to Microsoft Entra ID linking for a given user with cloud sync. Litware users can authenticate Contoso's Microsoft Entra integrated apps, but not Contoso's Active Directory-integrated apps. This topology doesn't require any TCP/IP connectivity between Litware and Contoso's on-premises environments.
 
-![Deploy Microsoft Entra Connect cloud sync in the acquired forest](media/parallel-identity-options/identity-combined-5.png)
+![Deploy Microsoft Entra Connect cloud sync in the acquired forest](https://learn.microsoft.com/en-us/entra/architecture/media/parallel-identity-options/identity-combined-5.png)
 
 ### Outcome of deploying Microsoft Entra Connect cloud sync in the acquired forest
 
@@ -204,9 +204,9 @@ This scenario is suitable in cases where:
 
 ### Option 6 - Maintain parallel provisioning and SSO for apps in each Microsoft Entra ID
 
-One option is for each Microsoft Entra ID to independently provide SSO and [provision](../identity/app-provisioning/user-provisioning) users from their directory into the target app. For example, if Contoso IT are using an app such as Salesforce, they would provide Litware with administrative rights to create users in the same Salesforce subscription.
+One option is for each Microsoft Entra ID to independently provide SSO and [provision](../identity/app-provisioning/user-provisioning.md) users from their directory into the target app. For example, if Contoso IT are using an app such as Salesforce, they would provide Litware with administrative rights to create users in the same Salesforce subscription.
 
-![parallel provisioning for apps](media/parallel-identity-options/identity-combined-6.png)
+![parallel provisioning for apps](https://learn.microsoft.com/en-us/entra/architecture/media/parallel-identity-options/identity-combined-6.png)
 
 ### Outcome of parallel provisioning
 
@@ -220,11 +220,11 @@ One option is for each Microsoft Entra ID to independently provide SSO and [prov
 
 ### Option 7 - Configure B2B accounts for users from the acquired tenant
 
-If Litware has been running its own tenant, then Contoso can read the users from that tenant, and through the B2B API, invite each of those users into the Contoso tenant. (This bulk invite process can be done through the [MIM graph connector](/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-connector-graph), for example.) If Contoso also has AD-based apps that they wish to make available to Litware users, then MIM could also create users in Active Directory that would map to the UPNs of Microsoft Entra users, so that the app proxy could perform KCD on behalf of a representation of a Litware user in Contoso's Active Directory.
+If Litware has been running its own tenant, then Contoso can read the users from that tenant, and through the B2B API, invite each of those users into the Contoso tenant. (This bulk invite process can be done through the [MIM graph connector](https://learn.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016-connector-graph), for example.) If Contoso also has AD-based apps that they wish to make available to Litware users, then MIM could also create users in Active Directory that would map to the UPNs of Microsoft Entra users, so that the app proxy could perform KCD on behalf of a representation of a Litware user in Contoso's Active Directory.
 
 Then when a Litware employee wishes to access a Contoso app, they can do so by authenticating to their own directory, with access assignment to the resource tenant.
 
-![configure B2B accounts for user from the other tenant](media/parallel-identity-options/identity-combined-7.png)
+![configure B2B accounts for user from the other tenant](https://learn.microsoft.com/en-us/entra/architecture/media/parallel-identity-options/identity-combined-7.png)
 
 ### Outcome of setting up B2B accounts for users from the other tenant
 
@@ -239,7 +239,7 @@ Then when a Litware employee wishes to access a Contoso app, they can do so by a
 
 In some situations, after acquisition the organization may converge on a single HR platform, but still run existing identity management systems. In this scenario, MIM could provision users into multiple Active Directory systems, depending on which part of the organization the user is affiliated with. They could continue to use B2B so that users authenticate their existing directory, and have a unified GAL.
 
-![Configure B2B users but with a common HR system feed](media/parallel-identity-options/identity-combined-8.png)
+![Configure B2B users but with a common HR system feed](https://learn.microsoft.com/en-us/entra/architecture/media/parallel-identity-options/identity-combined-8.png)
 
 ### Outcome of setting up B2B guest users from a common HR system feed
 
@@ -264,9 +264,9 @@ In this scenario, Litware is assumed to have:
 - An identity provider that supports SAML, such as PingFederate or OKTA.
 - A publicly routed DNS domain such as Litware.com and users with email addresses in that domain
 
-In this approach, Contoso would configure a [direct federation](../external-id/direct-federation) relationship from their tenant for that domain to Litware's identity provider, and then regularly read updates to Litware users from their directory to invite the Litware users into Contoso's Microsoft Entra ID. This update can be done with a MIM Graph connector. If Contoso also has Active Directory-based apps that they wish to make available to Litware users, then MIM could also create users in Active Directory that would map to the UPNs of Microsoft Entra users, so that the app proxy could perform KCD on behalf of a representation of a Litware user in Contoso's Active Directory.
+In this approach, Contoso would configure a [direct federation](../external-id/direct-federation.md) relationship from their tenant for that domain to Litware's identity provider, and then regularly read updates to Litware users from their directory to invite the Litware users into Contoso's Microsoft Entra ID. This update can be done with a MIM Graph connector. If Contoso also has Active Directory-based apps that they wish to make available to Litware users, then MIM could also create users in Active Directory that would map to the UPNs of Microsoft Entra users, so that the app proxy could perform KCD on behalf of a representation of a Litware user in Contoso's Active Directory.
 
-![Use B2B direct federation](media/parallel-identity-options/identity-combined-9.png)
+![Use B2B direct federation](https://learn.microsoft.com/en-us/entra/architecture/media/parallel-identity-options/identity-combined-9.png)
 
 ### Outcome of using B2B direct federation
 

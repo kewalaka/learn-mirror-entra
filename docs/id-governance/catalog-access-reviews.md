@@ -37,13 +37,13 @@ Catalog access reviews in Microsoft Entra ID Governance enable organizations to 
 
 ## License requirements
 
-This feature requires Microsoft Entra ID Governance or Microsoft Entra Suite subscriptions, for your organization's users. For more information, see the articles of each capability for more details. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+This feature requires Microsoft Entra ID Governance or Microsoft Entra Suite subscriptions, for your organization's users. For more information, see the articles of each capability for more details. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 ## Add resources to catalog
 
 To enable access reviews across multiple resources in a single reviewer experience, you must first add those resources to a catalog. Groups, applications, and custom data provided resources are currently the three resources that can be reviewed through a catalog. To add resources to a catalog:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator) or catalog creator, and as the owner or administrator of the resources.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator) or catalog creator, and as the owner or administrator of the resources.
 2. Browse to **Entitlement management** &gt; **Catalogs**.
 3. On the catalogs screen, select an existing catalog or select **New Catalog** to create a new one.
 4. On the catalog overview page, select **Resources** &gt; **Add resources**.
@@ -51,31 +51,31 @@ To enable access reviews across multiple resources in a single reviewer experien
 
     Note
 
-    In catalog access reviews, only groups, applications, and [custom data provided resources](custom-data-resource-access-reviews) are supported.
+    In catalog access reviews, only groups, applications, and [custom data provided resources](custom-data-resource-access-reviews.md) are supported.
 6. With the resources selected, select **Add** to save them in the catalog.
-7. To enable the review to also include data from custom data providers, select **Custom Data Provided Resource**, and provide the name and description of the resource. For more information, see [custom data provided resource](custom-data-resource-access-reviews).
+7. To enable the review to also include data from custom data providers, select **Custom Data Provided Resource**, and provide the name and description of the resource. For more information, see [custom data provided resource](custom-data-resource-access-reviews.md).
 
-For more information on creating a catalog and adding resources, see [Create and manage a catalog of resources](entitlement-management-catalog-create). &gt; [!NOTE] &gt; Changes made within 12 hours before an access review starts such as adding users or resources may not be reflected in that review .
+For more information on creating a catalog and adding resources, see [Create and manage a catalog of resources](entitlement-management-catalog-create.md). &gt; [!NOTE] &gt; Changes made within 12 hours before an access review starts such as adding users or resources may not be reflected in that review .
 
 ## Create a catalog access review
 
 Once you add resources to a catalog, you can create a catalog access review so that reviewers can review access across all of these resources at once for the users they manage. To create a catalog access review, do the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Access Reviews** &gt; **New access review**.
-3. On the Access reviews template screen, select **Review users access across multiple resource types within a catalog** to select the **catalog review template**. ![Screenshot of the access review templates page.](media/catalog-access-reviews/access-review-templates.png)
-4. Enter [basic information](create-access-review) about the workflow and select **Next**.
+3. On the Access reviews template screen, select **Review users access across multiple resource types within a catalog** to select the **catalog review template**. ![Screenshot of the access review templates page.](https://learn.microsoft.com/en-us/entra/id-governance/media/catalog-access-reviews/access-review-templates.png)
+4. Enter [basic information](create-access-review.md) about the workflow and select **Next**.
 5. On the **resources** tab, select the catalog where you added the resources and select **Next**.
 6. On the **Reviewers and schedule** tab, choose reviewers.
-7. Optionally, you can configure [multi-stage reviews](using-multi-stage-reviews), where the resource owners (group or application owners) serve as secondary reviewers.
+7. Optionally, you can configure [multi-stage reviews](using-multi-stage-reviews.md), where the resource owners (group or application owners) serve as secondary reviewers.
 8. Configure **reviewer experience** options (email notifications, reminders, justification requirements) and **completion settings**.
 9. Select **Create** to finalize the access review.
 
-You can also create an access review programmatically using Microsoft Graph. For more information, see [Create a single stage access review on a catalog](/en-us/graph/api/accessreviewset-post-definitions?view=graph-rest-beta&amp;tabs=http&amp;preserve-view=true#example-6-create-a-single-stage-access-review-on-a-catalog).
+You can also create an access review programmatically using Microsoft Graph. For more information, see [Create a single stage access review on a catalog](https://learn.microsoft.com/en-us/graph/api/accessreviewset-post-definitions?view=graph-rest-beta&tabs=http&preserve-view=true#example-6-create-a-single-stage-access-review-on-a-catalog).
 
 ## Upload data from custom data resources
 
-If you have added custom data provided resources to the catalog, then you must upload the data while the review instance is initializing. For more information, see [custom data resource access review](custom-data-resource-access-reviews).
+If you have added custom data provided resources to the catalog, then you must upload the data while the review instance is initializing. For more information, see [custom data resource access review](custom-data-resource-access-reviews.md).
 
 ## Completing a catalog access review
 

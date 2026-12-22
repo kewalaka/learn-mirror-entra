@@ -35,13 +35,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Recommendation to migrate to Microsoft Graph API - Microsoft Entra ID
 
-[Microsoft Entra recommendations](overview-recommendations) provide you with personalized insights and actionable guidance to align your tenant with recommended best practices.
+[Microsoft Entra recommendations](overview-recommendations.md) provide you with personalized insights and actionable guidance to align your tenant with recommended best practices.
 
 This article covers two recommendations to migrate applications and service principals from Azure AD Graph APIs to Microsoft Graph. These recommendations are called `aadGraphDeprecationApplication` and `aadGraphDeprecationServicePrincipal` in the recommendations API in Microsoft Graph.
 
 ## Prerequisites
 
-There are different role requirements for viewing or updating a recommendation. Use the least-privileged role for the type of access needed. For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task#monitoring-and-health---recommendations-least-privileged-roles).
+There are different role requirements for viewing or updating a recommendation. Use the least-privileged role for the type of access needed. For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task.md#monitoring-and-health---recommendations-least-privileged-roles).
 
 | Microsoft Entra role | Access type |
 | --- | --- |
@@ -54,7 +54,7 @@ There are different role requirements for viewing or updating a recommendation. 
 | `DirectoryRecommendations.Read.All` | Read-only in Microsoft Graph |
 | `DirectoryRecommendations.ReadWrite.All` | Update and read in Microsoft Graph |
 
-Some recommendations might require a P2 or other license. For more information, see the [Recommendations overview table](overview-recommendations#recommendations-overview-table).
+Some recommendations might require a P2 or other license. For more information, see the [Recommendations overview table](overview-recommendations.md#recommendations-overview-table).
 
 ## Description
 
@@ -83,13 +83,13 @@ Both of the recommendations include a list of impacted resources. The process to
 1. Review the list of **applications** and **service principals** calling Azure AD Graph under **Impacted Resources** in the recommendations details.
 2. Select the **More Details** link to view the following details about the Azure AD Graph API activity.
 
-    ![Screenshot of the impacted applications.](media/recommendation-migrate-to-microsoft-graph-api/applications-to-migrate.png)
+    ![Screenshot of the impacted applications.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/recommendation-migrate-to-microsoft-graph-api/applications-to-migrate.png)
 
     - **Operation Name**: Description of the API operation, such as List Application, Create User, or Delete Group
     - **Requests - 30 Days**: The number of requests made by this application in the last 30 days
     - **Last Request Date**: The date and time the operation was last performed by the operation.
 
-    ![Screenshot of the additional details for the selected app.](media/recommendation-migrate-to-microsoft-graph-api/applications-to-migrate-additional-details.png)
+    ![Screenshot of the additional details for the selected app.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/recommendation-migrate-to-microsoft-graph-api/applications-to-migrate-additional-details.png)
 3. Work with the owner or publisher of the corresponding application to identify the steps required to update the application.
 
 These recommendations show as **Active** until there is no Azure AD Graph API activity for 30 days. After 30 days of no Azure AD Graph API activity, that application or service principal is marked as **Completed**. Once all resources are addressed, the recommendation is marked as **Completed**.

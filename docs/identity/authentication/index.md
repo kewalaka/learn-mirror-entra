@@ -41,60 +41,60 @@ Learn how to manage and deploy Microsoft Entra self-service password reset, mult
 
 ### Concept
 
-- [Passkeys (FIDO2)](concept-authentication-passkeys-fido2)
-- [Passkeys in Microsoft Authenticator](concept-authentication-authenticator-app)
-- [Windows Hello for Business](concept-authentication-windows-hello)
-- [Certificate-based authentication](concept-certificate-based-authentication)
-- [Platform SSO](/en-us/intune/intune-service/configuration/platform-sso-macos)
+- [Passkeys (FIDO2)](concept-authentication-passkeys-fido2.md)
+- [Passkeys in Microsoft Authenticator](concept-authentication-authenticator-app.md)
+- [Windows Hello for Business](concept-authentication-windows-hello.md)
+- [Certificate-based authentication](concept-certificate-based-authentication.md)
+- [Platform SSO](https://learn.microsoft.com/en-us/intune/intune-service/configuration/platform-sso-macos)
 
 ### Deploy
 
-- [Get started with phishing-resistant MFA](how-to-plan-prerequisites-phishing-resistant-passwordless-authentication)
+- [Get started with phishing-resistant MFA](how-to-plan-prerequisites-phishing-resistant-passwordless-authentication.md)
 
 ### How-To Guide
 
-- [Enable passkeys (FIDO2) for your organization](how-to-authentication-passkeys-fido2)
-- [Enable certificate-based authentication](how-to-certificate-based-authentication)
+- [Enable passkeys (FIDO2) for your organization](how-to-authentication-passkeys-fido2.md)
+- [Enable certificate-based authentication](how-to-certificate-based-authentication.md)
 
 ## About authentication
 
 ### Overview
 
-- [What is authentication?](overview-authentication)
-- [Authentication methods in Microsoft Entra ID](overview-authentication)
+- [What is authentication?](overview-authentication.md)
+- [Authentication methods in Microsoft Entra ID](overview-authentication.md)
 
 ## High assurance (preview)
 
 ### Overview
 
-- [Microsoft Entra High Assurance overview](../../verified-id/high-assurance)
+- [Microsoft Entra High Assurance overview](../../verified-id/high-assurance.md)
 
 ### Concept
 
-- [What is Microsoft Entra account recovery?](concept-account-recovery-overview)
-- [FAQs about Microsoft Entra account recovery](self-service-account-recovery)
-- [Passkeys (FIDO2)](concept-authentication-passkeys-fido2)
+- [What is Microsoft Entra account recovery?](concept-account-recovery-overview.md)
+- [FAQs about Microsoft Entra account recovery](self-service-account-recovery.md)
+- [Passkeys (FIDO2)](concept-authentication-passkeys-fido2.md)
 
 ### How-To Guide
 
-- [Configure Microsoft Entra account recovery](how-to-account-recovery-enable)
-- [How users can recover their accounts](how-to-account-recovery-for-users)
-- [Configure identity verification profiles](concept-authentication-verified-id#create-and-manage-identity-verification-profiles)
-- [Plan identity-verified onboarding](../../verified-id/high-assurance#deployment-sequence)
-- [Require identity verification with Conditional Access](../conditional-access/policy-require-identity-verification)
-- [Configure risk policies](../../id-protection/howto-identity-protection-configure-risk-policies)
+- [Configure Microsoft Entra account recovery](how-to-account-recovery-enable.md)
+- [How users can recover their accounts](how-to-account-recovery-for-users.md)
+- [Configure identity verification profiles](concept-authentication-verified-id.md#create-and-manage-identity-verification-profiles)
+- [Plan identity-verified onboarding](../../verified-id/high-assurance.md#deployment-sequence)
+- [Require identity verification with Conditional Access](../conditional-access/policy-require-identity-verification.md)
+- [Configure risk policies](../../id-protection/howto-identity-protection-configure-risk-policies.md)
 
 ## Enable Microsoft Entra multifactor authentication
 
 ### Concept
 
-- [How Microsoft Entra multifactor authentication works](concept-mfa-howitworks)
+- [How Microsoft Entra multifactor authentication works](concept-mfa-howitworks.md)
 
 ### Tutorial
 
-- [Enable Microsoft Entra multifactor authentication](tutorial-enable-azure-mfa)
-- [Enable risk-based Microsoft Entra multifactor authentication](tutorial-risk-based-sspr-mfa)
+- [Enable Microsoft Entra multifactor authentication](tutorial-enable-azure-mfa.md)
+- [Enable risk-based Microsoft Entra multifactor authentication](tutorial-risk-based-sspr-mfa.md)
 
 ### Deploy
 
-- [Deployment guide for Microsoft Entra multifactor authentication](howto-mfa-getstarted)
+- [Deployment guide for Microsoft Entra multifactor authentication](howto-mfa-getstarted.md)

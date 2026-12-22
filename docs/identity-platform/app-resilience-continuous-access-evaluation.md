@@ -32,11 +32,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # How to use Continuous Access Evaluation enabled APIs in your applications - Microsoft identity platform
 
-[Continuous Access Evaluation (CAE)](../identity/conditional-access/concept-continuous-access-evaluation) is a Microsoft Entra feature that allows access tokens to be revoked based on [critical events](../identity/conditional-access/concept-continuous-access-evaluation#critical-event-evaluation) and [policy evaluation](../identity/conditional-access/concept-continuous-access-evaluation#conditional-access-policy-evaluation), rather than relying on token expiry based on lifetime.
+[Continuous Access Evaluation (CAE)](../identity/conditional-access/concept-continuous-access-evaluation.md) is a Microsoft Entra feature that allows access tokens to be revoked based on [critical events](../identity/conditional-access/concept-continuous-access-evaluation.md#critical-event-evaluation) and [policy evaluation](../identity/conditional-access/concept-continuous-access-evaluation.md#conditional-access-policy-evaluation), rather than relying on token expiry based on lifetime.
 
-Because risk and policy are evaluated in real time, some resource APIs token lifetime can increase by up to 28 hours. These long-lived tokens are proactively refreshed by the [Microsoft Authentication Library (MSAL)](msal-overview), increasing the resiliency of your applications.
+Because risk and policy are evaluated in real time, some resource APIs token lifetime can increase by up to 28 hours. These long-lived tokens are proactively refreshed by the [Microsoft Authentication Library (MSAL)](msal-overview.md), increasing the resiliency of your applications.
 
-Applications not using MSAL can add support for [claims challenges, claims requests, and client capabilities](claims-challenge) to use CAE.
+Applications not using MSAL can add support for [claims challenges, claims requests, and client capabilities](claims-challenge.md) to use CAE.
 
 ## Implementation considerations
 
@@ -68,7 +68,7 @@ Your app checks for:
     - a `claims` parameter
 
 # [.NET](#tab/dotnet)
-When these conditions are met, the app can extract and decode the claims challenge using the [MSAL.NET](/en-us/entra/msal/dotnet/)`WwwAuthenticateParameters` class.
+When these conditions are met, the app can extract and decode the claims challenge using the [MSAL.NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/)`WwwAuthenticateParameters` class.
 
 ```csharp
 if (APIresponse.IsSuccessStatusCode)

@@ -41,7 +41,7 @@ Microsoft Entra Kerberos was introduced in 2021 to help bridge the gap between l
 
 In a hybrid scenario, where accounts exist in on-premises Active Directory Domain Services (AD DS) and those users are synchronized to Microsoft Entra ID, Microsoft Entra Kerberos plays a crucial role. It enables these hybrid users to authenticate to cloud and on-premises resources by using Kerberos without needing a direct line of sight to domain controllers. For example, if a Microsoft Entra ID-joined Windows client accesses a file share or application over the internet, Microsoft Entra ID can issue the necessary Kerberos tickets on behalf of the on-premises Active Directory environment.
 
-For more information about Kerberos in Windows, see [Kerberos authentication overview in Windows Server](/en-us/windows-server/security/kerberos/kerberos-authentication-overview).
+For more information about Kerberos in Windows, see [Kerberos authentication overview in Windows Server](https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview).
 
 Microsoft Entra Kerberos works with hybrid identities as well as cloud-only identities when the service supports.
 
@@ -71,11 +71,11 @@ For example, when a Microsoft Entra ID-joined Windows client accesses a file sha
 
 **Scalable group memberships**: Microsoft Entra Kerberos addresses traditional Kerberos limitations with large or dynamic group memberships to improve reliability and user experience. In scenarios that involve large groups of users, performance is optimized through automatic load distribution across all domain controllers (DCs) within a site. For deployments in Azure Virtual Desktop environments, we recommend ensuring that sufficient DCs are available and geographically close to the environment, to maintain responsiveness.
 
-For applications that use group SIDs in Kerberos service tickets, see [Configure optional group SID claims for Microsoft Entra Kerberos tickets](configure-optional-group-claims-kerberos).
+For applications that use group SIDs in Kerberos service tickets, see [Configure optional group SID claims for Microsoft Entra Kerberos tickets](configure-optional-group-claims-kerberos.md).
 
 ## How Microsoft Entra Kerberos works
 
-In hybrid scenarios, Microsoft Entra Kerberos allows your Microsoft Entra ID tenant to operate as a dedicated Kerberos realm alongside your existing on-premises Active Directory realm. When a user signs in to a Windows device that's either Microsoft Entra ID joined or hybrid joined, the device authenticates with Microsoft Entra ID and receives a [Primary Refresh Token (PRT)](../devices/concept-primary-refresh-token).
+In hybrid scenarios, Microsoft Entra Kerberos allows your Microsoft Entra ID tenant to operate as a dedicated Kerberos realm alongside your existing on-premises Active Directory realm. When a user signs in to a Windows device that's either Microsoft Entra ID joined or hybrid joined, the device authenticates with Microsoft Entra ID and receives a [Primary Refresh Token (PRT)](../devices/concept-primary-refresh-token.md).
 
 In addition to the PRT, Microsoft Entra ID issues a Cloud TGT for the realm `KERBEROS.MICROSOFTONLINE.COM`, which is used for authentication to resources configured to use Microsoft Entra Kerberos. For hybrid identities, a separate partial TGT supports access to resources that use traditional AD DS Kerberos, as described later in this document. In this model, Microsoft Entra ID acts as the KDC to facilitate seamless authentication.
 
@@ -87,7 +87,7 @@ Support for Microsoft Entra ID with Entra Kerberos for cloud-only identities all
 
 Currently the supported workloads are Azure Files, Azure Virtual Desktop and Windows authentication access to Azure SQL Managed Instance.
 
-To configure a proof-of-concept scenario for access to Kerberos-protected on-premises resources, see [Configure on-premises resource access for cloud-only identities with Microsoft Entra Kerberos](configure-cloud-only-identities-on-premises-access-kerberos).
+To configure a proof-of-concept scenario for access to Kerberos-protected on-premises resources, see [Configure on-premises resource access for cloud-only identities with Microsoft Entra Kerberos](configure-cloud-only-identities-on-premises-access-kerberos.md).
 
 ## Authentication flow
 
@@ -140,7 +140,7 @@ The OnPremTgt that Microsoft Entra ID issues:
 - Is issued only if the environment is configured to support it. For example, you have a hybrid identity setup and a Microsoft Entra Kerberos server object in Active Directory.
 - Must be exchanged with an on-premises Active Directory domain controller for a full TGT that includes the user's SID, full PAC (all group memberships), session key and other access control data. The full TGT is then used to access resources like Server Message Block (SMB) shares or SQL servers.
 
-The `dsregcmd /status` command will show the result for both TGT. More information at [Troubleshoot devices by using the dsregcmd command](../devices/troubleshoot-device-dsregcmd#sso-state).
+The `dsregcmd /status` command will show the result for both TGT. More information at [Troubleshoot devices by using the dsregcmd command](../devices/troubleshoot-device-dsregcmd.md#sso-state).
 
 - OnPremTgt: Set the state to YES if a Cloud Kerberos ticket to access on-premises resources is present on the device for the logged-in user.
 - CloudTgt: Set the state to YES if a Cloud Kerberos ticket to access cloud resources is present on the device for the logged-in user.
@@ -155,7 +155,7 @@ Microsoft Entra Kerberos uses the Read-Only Domain Controller (RODC) object's al
 
 To complete the exchange, the user must be listed in the allowlist on the RODC object and not in the blocklist.
 
-[![Screenshot of user account properties in Active Directory.](media/kerberos/kerberos-account.png)](media/kerberos/kerberos-account.png#lightbox)
+[![Screenshot of user account properties in Active Directory.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/kerberos/kerberos-account.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/kerberos/kerberos-account.png#lightbox)
 
 During the exchange process, an on-premises AD DS domain controller exchanges a partial Microsoft Entra Kerberos TGT for a full Active Directory TGT. The partial TGT is subject to the authorization restrictions configured for the Microsoft Entra Kerberos/RODC-style configuration. These restrictions determine which identities are eligible to use the corresponding Kerberos credentials.
 
@@ -269,11 +269,11 @@ Windows Hello for Business cloud Kerberos trust uses Microsoft Entra Kerberos to
 
 Important
 
-To access resources through the traditional AD DS Kerberos flow, the user must have a corresponding account in Active Directory. For cloud-managed users, use [Microsoft Entra ID to Active Directory provisioning](../hybrid/cloud-sync/overview-provision-entra-id-to-active-directory) to provision the user account. A cloud-only user who doesn't have an Active Directory account can't obtain an Active Directory TGT. For a resource explicitly configured to use Microsoft Entra Kerberos instead, see How the Kerberos ticket flow is selected.
+To access resources through the traditional AD DS Kerberos flow, the user must have a corresponding account in Active Directory. For cloud-managed users, use [Microsoft Entra ID to Active Directory provisioning](../hybrid/cloud-sync/overview-provision-entra-id-to-active-directory.md) to provision the user account. A cloud-only user who doesn't have an Active Directory account can't obtain an Active Directory TGT. For a resource explicitly configured to use Microsoft Entra Kerberos instead, see How the Kerberos ticket flow is selected.
 
 Microsoft Entra ID authenticates the user and issues a partial Kerberos TGT. The client exchanges that ticket with an Active Directory domain controller, which uses the provisioned Active Directory account and its group memberships to perform authorization and issue a full TGT and service tickets. Cloud Kerberos trust doesn't require the user's Windows Hello for Business key to be synchronized to Active Directory.
 
-For more information, see the [Windows Hello for Business cloud Kerberos trust deployment guide](/en-us/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust?tabs=intune).
+For more information, see the [Windows Hello for Business cloud Kerberos trust deployment guide](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust?tabs=intune).
 
 ### Access Active Directory resources with cloud-managed identities
 
@@ -314,39 +314,39 @@ Microsoft Entra Kerberos provides the Kerberos authentication bridge between mod
 
 For more information, see:
 
-- [Provision Microsoft Entra ID objects to Active Directory](../hybrid/cloud-sync/overview-provision-entra-id-to-active-directory).
-- [Microsoft Entra cloud-first identity guidance](../hybrid/guidance-it-architects-source-of-authority).
-- [Transfer user source of authority to Microsoft Entra ID](../hybrid/user-source-of-authority-overview).
+- [Provision Microsoft Entra ID objects to Active Directory](../hybrid/cloud-sync/overview-provision-entra-id-to-active-directory.md).
+- [Microsoft Entra cloud-first identity guidance](../hybrid/guidance-it-architects-source-of-authority.md).
+- [Transfer user source of authority to Microsoft Entra ID](../hybrid/user-source-of-authority-overview.md).
 
 ### Use Microsoft Entra Kerberos for Windows authentication access to Azure SQL Managed Instance
 
 Kerberos authentication for Microsoft Entra ID enables Windows authentication access to Azure SQL Managed Instance. Windows authentication for managed instances empowers customers to move existing services to the cloud while maintaining a seamless user experience. This ability provides the basis for infrastructure modernization.
 
-For detailed information, see [What is Windows Authentication for Microsoft Entra principals on Azure SQL Managed Instance?](/en-us/azure/azure-sql/managed-instance/winauth-azuread-overview).
+For detailed information, see [What is Windows Authentication for Microsoft Entra principals on Azure SQL Managed Instance?](https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/winauth-azuread-overview).
 
 ### Use SSO to sign in to on-premises resources by using FIDO2 keys
 
 Microsoft Entra Kerberos users can sign in to Windows by using modern credentials, such as FIDO2 security keys, and then access traditional Active Directory-based resources.
 
-For detailed information, see [Enable passwordless security key sign-in to on-premises resources by using Microsoft Entra ID](howto-authentication-passwordless-security-key-on-premises).
+For detailed information, see [Enable passwordless security key sign-in to on-premises resources by using Microsoft Entra ID](howto-authentication-passwordless-security-key-on-premises.md).
 
 ### Enable Kerberos SSO to on-premises Active Directory and Microsoft Entra ID Kerberos resources in Platform SSO
 
 Along with the Platform SSO PRT, Microsoft Entra issues both on-premises and cloud-based Kerberos TGTs. These TGTs are then shared with the native Kerberos stack in macOS via TGT mapping in Platform SSO.
 
-For detailed information, see [Enable Kerberos SSO to on-premises Active Directory and Microsoft Entra ID Kerberos resources in Platform SSO](../devices/device-join-macos-platform-single-sign-on-kerberos-configuration).
+For detailed information, see [Enable Kerberos SSO to on-premises Active Directory and Microsoft Entra ID Kerberos resources in Platform SSO](../devices/device-join-macos-platform-single-sign-on-kerberos-configuration.md).
 
 ### Store profile containers with FSLogix for Azure Virtual Desktop
 
 To host user profiles for virtual desktops, you can store profiles in an Azure file share accessed via Microsoft Entra Kerberos. Microsoft Entra Kerberos enables Microsoft Entra ID to issue the necessary Kerberos tickets to access the file share through the industry-standard SMB protocol.
 
-For detailed information, see [Store FSLogix profile containers on Azure Files using Microsoft Entra ID in a hybrid scenario](/en-us/fslogix/how-to-configure-profile-container-entra-id-hybrid).
+For detailed information, see [Store FSLogix profile containers on Azure Files using Microsoft Entra ID in a hybrid scenario](https://learn.microsoft.com/en-us/fslogix/how-to-configure-profile-container-entra-id-hybrid).
 
 ### Enable Microsoft Entra Kerberos authentication on Azure Files
 
 Microsoft Entra Kerberos authentication enables hybrid identities as well as cloud only identities to access Azure file shares by using Kerberos authentication. This scenario uses Microsoft Entra ID to issue the necessary Kerberos tickets to access the file share through the SMB protocol.
 
-For detailed information, see [Enable Microsoft Entra Kerberos authentication for hybrid identities on Azure Files](/en-us/azure/storage/files/storage-files-identity-auth-hybrid-identities-enable?tabs=azure-portal%2Cintune).
+For detailed information, see [Enable Microsoft Entra Kerberos authentication for hybrid identities on Azure Files](https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-auth-hybrid-identities-enable?tabs=azure-portal%2Cintune).
 
 ## Security considerations
 
@@ -368,7 +368,7 @@ Operating system requirements depend on the identity type and target workload. H
 
 #### Supported Windows versions for cloud-only identities
 
-For cloud-only identities, the [Microsoft Entra Kerberos authentication for Azure Files prerequisites](/en-us/azure/storage/files/storage-files-identity-auth-hybrid-identities-enable#prerequisites) list Windows 11 Enterprise or Pro, single or multi-session, and Windows Server 2025.
+For cloud-only identities, the [Microsoft Entra Kerberos authentication for Azure Files prerequisites](https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-auth-hybrid-identities-enable#prerequisites) list Windows 11 Enterprise or Pro, single or multi-session, and Windows Server 2025.
 
 For the best Windows 11 experience, use version 24H2 or later with the applicable cumulative updates:
 
@@ -383,7 +383,7 @@ For Windows Server, use Windows Server 2025 with the latest cumulative updates.
 
 Note
 
-This list describes the published Azure Files cloud-only requirements, not a separate agent-user support matrix. For other workloads, confirm their requirements. For agent-user deployments, also follow the requirements for the execution environment and client software, such as [Windows 365 for Agents](/en-us/windows-365/agents/create-provisioning-policy-agents) and the [Global Secure Access client for Windows](../../global-secure-access/how-to-install-windows-client).
+This list describes the published Azure Files cloud-only requirements, not a separate agent-user support matrix. For other workloads, confirm their requirements. For agent-user deployments, also follow the requirements for the execution environment and client software, such as [Windows 365 for Agents](https://learn.microsoft.com/en-us/windows-365/agents/create-provisioning-policy-agents) and the [Global Secure Access client for Windows](../../global-secure-access/how-to-install-windows-client.md).
 
 ### On-premises resource configuration for cloud-only identities
 
@@ -427,11 +427,11 @@ Kerberos ticket encryption with Microsoft Entra Kerberos uses AES-256 exclusivel
 
 ## Getting started with Microsoft Entra Kerberos
 
-1. To authenticate hybrid identities, you must first set up Microsoft Entra Connect to synchronize on-premises AD DS users to Microsoft Entra ID. For details, see the [Microsoft Entra Connect installation guide](../hybrid/connect/how-to-connect-install-prerequisites).
-2. Configure Azure Files or other services to use Microsoft Entra Kerberos authentication. For instructions, see [Enable Microsoft Entra Kerberos authentication](/en-us/azure/storage/files/storage-files-identity-auth-hybrid-cloud-trust#enable-microsoft-entra-kerberos-authentication?tabs=azure-portal).
-3. Ensure that Windows clients are up to date and [configured for Microsoft Entra Kerberos](/en-us/azure/azure-sql/managed-instance/winauth-azuread-setup-incoming-trust-based-flow#configure-the-group-policy-object-gpo).
+1. To authenticate hybrid identities, you must first set up Microsoft Entra Connect to synchronize on-premises AD DS users to Microsoft Entra ID. For details, see the [Microsoft Entra Connect installation guide](../hybrid/connect/how-to-connect-install-prerequisites.md).
+2. Configure Azure Files or other services to use Microsoft Entra Kerberos authentication. For instructions, see [Enable Microsoft Entra Kerberos authentication](https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-auth-hybrid-cloud-trust#enable-microsoft-entra-kerberos-authentication?tabs=azure-portal).
+3. Ensure that Windows clients are up to date and [configured for Microsoft Entra Kerberos](https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/winauth-azuread-setup-incoming-trust-based-flow#configure-the-group-policy-object-gpo).
 4. Monitor and rotate service principal passwords as required.
-5. Use [Microsoft Entra ID reports and monitoring tools](../monitoring-health/overview-monitoring-health) to keep track of authentication events.
+5. Use [Microsoft Entra ID reports and monitoring tools](../monitoring-health/overview-monitoring-health.md) to keep track of authentication events.
 
 ## Group SID limit in Entra Kerberos (Preview)
 
@@ -439,7 +439,7 @@ Kerberos tickets can include a maximum of 1,010 Security Identifiers (SIDs) for 
 
 To manage group SIDs in Microsoft Entra Kerberos tickets, administrators can configure optional claims for the application. Optional claims determine which group SID representations are included in the Kerberos ticket, while `groupMembershipClaims` can be used to scope the groups considered for the application. To help reduce ticket size and avoid exceeding the 1,010 group SID limit, use `ApplicationGroup` where possible and assign only the groups required by the application.
 
-For configuration details, see [Configure optional group claims for Kerberos tickets](configure-optional-group-claims-kerberos) and [Configure optional claims](../../identity-platform/optional-claims).
+For configuration details, see [Configure optional group claims for Kerberos tickets](configure-optional-group-claims-kerberos.md) and [Configure optional claims](../../identity-platform/optional-claims.md).
 
 ### Typical end-user errors
 

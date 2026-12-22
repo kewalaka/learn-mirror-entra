@@ -49,24 +49,24 @@ When you use the NPS extension for Microsoft Entra multifactor authentication, t
 
     Note
 
-    Although NPS doesn't support [number matching](how-to-mfa-number-match), the latest NPS extension does support time-based one-time password (TOTP) methods, such as the TOTP available in Microsoft Authenticator. TOTP sign-in provides better security than the alternative **Approve**/**Deny** experience.
+    Although NPS doesn't support [number matching](how-to-mfa-number-match.md), the latest NPS extension does support time-based one-time password (TOTP) methods, such as the TOTP available in Microsoft Authenticator. TOTP sign-in provides better security than the alternative **Approve**/**Deny** experience.
 
     After May 8, 2023, when number matching is enabled for all users, anyone who performs a RADIUS connection with NPS extension version 1.2.2216.1 or later will be prompted to sign in with a TOTP method instead. Users must have a TOTP authentication method registered to see this behavior. Without a TOTP method registered, users continue to see **Approve**/**Deny**.
 4. **Microsoft Entra multifactor authentication** communicates with Microsoft Entra ID to retrieve the user's details and performs the secondary authentication using a verification method configured to the user.
 
 The following diagram illustrates this high-level authentication request flow:
 
-![Diagram of the authentication flow for user authenticating through a VPN server to NPS server and the Microsoft Entra multifactor authentication NPS extension](media/howto-mfa-nps-extension/auth-flow.png)
+![Diagram of the authentication flow for user authenticating through a VPN server to NPS server and the Microsoft Entra multifactor authentication NPS extension](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension/auth-flow.png)
 
 ### RADIUS protocol behavior and the NPS extension
 
 As RADIUS is a UDP protocol, the sender assumes packet loss and awaits a response. After a period of time, the connection may time out. If so, the packet is resent as the sender assumes the packet didn't reach the destination. In the authentication scenario in this article, VPN servers send the request and wait for a response. If the connection times out, the VPN server sends the request again.
 
-![Diagram of RADIUS UDP packet flow and requests after timeout on response from NPS server](media/howto-mfa-nps-extension/radius-flow.png)
+![Diagram of RADIUS UDP packet flow and requests after timeout on response from NPS server](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension/radius-flow.png)
 
 The NPS server may not respond to the VPN server's original request before the connection times out as the MFA request may still be being processed. The user may not have successfully responded to the MFA prompt, so the Microsoft Entra multifactor authentication NPS extension is waiting for that event to complete. In this situation, the NPS server identifies additional VPN server requests as a duplicate request. The NPS server discards these duplicate VPN server requests.
 
-![Diagram of NPS server discarding duplicate requests from RADIUS server](media/howto-mfa-nps-extension/discard-duplicate-requests.png)
+![Diagram of NPS server discarding duplicate requests from RADIUS server](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension/discard-duplicate-requests.png)
 
 If you look at the NPS server logs, you may see these additional requests being discarded. This behavior is by design to protect the end user from getting multiple requests for a single authentication attempt. Discarded requests in the NPS server event log don't indicate there's a problem with the NPS server or the Microsoft Entra multifactor authentication NPS extension.
 
@@ -74,7 +74,7 @@ To minimize discarded requests, we recommend that VPN servers are configured wit
 
 Due to this UDP protocol behavior, the NPS server could receive a duplicate request and send another MFA prompt, even after the user has already responded to the initial request. To avoid this timing condition, the Microsoft Entra multifactor authentication NPS extension continues to filter and discard duplicate requests for up to 10 seconds after a successful response has been sent to the VPN server.
 
-![Diagram of NPS server continuing to discard duplicate requests from VPN server for ten seconds after a successful response is returned](media/howto-mfa-nps-extension/delay-after-successful-authentication.png)
+![Diagram of NPS server continuing to discard duplicate requests from VPN server for ten seconds after a successful response is returned](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension/delay-after-successful-authentication.png)
 
 Again, you may see discarded requests in the NPS server event logs, even when the Microsoft Entra multifactor authentication prompt was successful. This is expected behavior, and doesn't indicate a problem with the NPS server or Microsoft Entra multifactor authentication NPS extension.
 
@@ -92,11 +92,11 @@ The NPS extension is meant to work with your existing infrastructure. Make sure 
 
 ### Licenses
 
-The NPS Extension for Microsoft Entra multifactor authentication is available to customers with [licenses for Microsoft Entra multifactor authentication](concept-mfa-howitworks) (included with Microsoft Entra ID P1 and Premium P2 or Enterprise Mobility + Security). Consumption-based licenses for Microsoft Entra multifactor authentication, such as per user or per authentication licenses, aren't compatible with the NPS extension.
+The NPS Extension for Microsoft Entra multifactor authentication is available to customers with [licenses for Microsoft Entra multifactor authentication](concept-mfa-howitworks.md) (included with Microsoft Entra ID P1 and Premium P2 or Enterprise Mobility + Security). Consumption-based licenses for Microsoft Entra multifactor authentication, such as per user or per authentication licenses, aren't compatible with the NPS extension.
 
 ### Software
 
-- Windows Server 2012 or later. Please note that [Windows Server 2012 has reached end of support](/en-us/lifecycle/announcements/windows-server-2012-r2-end-of-support).
+- Windows Server 2012 or later. Please note that [Windows Server 2012 has reached end of support](https://learn.microsoft.com/en-us/lifecycle/announcements/windows-server-2012-r2-end-of-support).
 - .NET Framework 4.7.2 or later is required for the Microsoft Graph PowerShell module.
 - PowerShell version 5.1 or later. To check the version of PowerShell, run this command:
 
@@ -119,7 +119,7 @@ As part of the configuration of the NPS extension, you must supply administrator
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
 2. Browse to **Entra ID** &gt; **Overview** &gt; **Properties**.
 
-    ![Getting the Tenant ID from the Microsoft Entra admin center](media/howto-mfa-nps-extension-vpn/tenant-id.png)
+    ![Getting the Tenant ID from the Microsoft Entra admin center](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-mfa-nps-extension-vpn/tenant-id.png)
 
 ### Network requirements
 
@@ -179,11 +179,11 @@ Depending on which VPN solution you use, the steps to configure your RADIUS auth
 
 This step may already be complete on your tenant, but it's good to double-check that Microsoft Entra Connect has synchronized your databases recently.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect**.
 3. Verify that your sync status is **Enabled** and that your last sync was less than an hour ago.
 
-If you need to kick off a new round of synchronization, see [Microsoft Entra Connect Sync: Scheduler](../hybrid/connect/how-to-connect-sync-feature-scheduler#start-the-scheduler).
+If you need to kick off a new round of synchronization, see [Microsoft Entra Connect Sync: Scheduler](../hybrid/connect/how-to-connect-sync-feature-scheduler.md#start-the-scheduler).
 
 ### Determine which authentication methods your users can use
 
@@ -195,7 +195,7 @@ There are two factors that affect which authentication methods are available wit
     - **CHAPV2** and **EAP** support phone call and mobile app notification.
 - The input methods that the client application (VPN, Netscaler server, or other) can handle. For example, does the VPN client have some means to allow the user to type in a verification code from a text or mobile app?
 
-You can [disable unsupported authentication methods](howto-mfa-mfasettings#verification-methods) in Azure.
+You can [disable unsupported authentication methods](howto-mfa-mfasettings.md#verification-methods) in Azure.
 
 Note
 
@@ -211,16 +211,16 @@ If you need to create and configure a test account, use the following steps:
 
 1. Sign in to https://aka.ms/mfasetup with a test account.
 2. Follow the prompts to set up a verification method.
-3. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+3. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 4. Browse to **Entra ID** &gt; **Multifactor authentication** and enable for the test account.
 
 Important
 
 Make sure that users have successfully registered for Microsoft Entra multifactor authentication. If users have previously only registered for self-service password reset (SSPR), *StrongAuthenticationMethods* is enabled for their account. Microsoft Entra multifactor authentication is enforced when *StrongAuthenticationMethods* is configured, even if the user only registered for SSPR.
 
-Combined security registration can be enabled that configures SSPR and Microsoft Entra multifactor authentication at the same time. For more information, see [Enable combined security information registration in Microsoft Entra ID](howto-registration-mfa-sspr-combined).
+Combined security registration can be enabled that configures SSPR and Microsoft Entra multifactor authentication at the same time. For more information, see [Enable combined security information registration in Microsoft Entra ID](howto-registration-mfa-sspr-combined.md).
 
-You can also [force users to re-register authentication methods](howto-mfa-userdevicesettings) if they previously only enabled SSPR.
+You can also [force users to re-register authentication methods](howto-mfa-userdevicesettings.md) if they previously only enabled SSPR.
 
 Users who connect to the NPS server using username and password will be required to complete a multifactor authentication prompt.
 
@@ -279,7 +279,7 @@ To provide load-balancing capabilities or for redundancy, repeat these steps on 
     ```powershell
     .\AzureMfaNpsExtnConfigSetup.ps1
     ```
-4. When prompted, sign in to Microsoft Entra ID. A [Global Administrator](../role-based-access-control/permissions-reference#global-administrator) is needed to manage this feature.
+4. When prompted, sign in to Microsoft Entra ID. A [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) is needed to manage this feature.
 5. PowerShell prompts for your tenant ID. Use the *Tenant ID* GUID that you copied in the prerequisites section.
 6. A success message is shown when the script is finished.
 
@@ -340,7 +340,7 @@ This section includes design considerations and suggestions for successful NPS e
 
 - The NPS extension for Microsoft Entra multifactor authentication doesn't include tools to migrate users and settings from MFA Server to the cloud. For this reason, we suggest using the extension for new deployments, rather than existing deployment. If you use the extension on an existing deployment, your users have to perform proof-up again to populate their MFA details in the cloud.
 - The NPS extension doesn't support custom phone calls configured on Phone call settings. The default phone call language will be used (EN-US).
-- The NPS extension uses the UPN from the on-premises AD DS environment to identify the user on Microsoft Entra multifactor authentication for performing the Secondary Auth. The extension can be configured to use a different identifier like alternate login ID or custom AD DS field other than UPN. For more information, see the article, [Advanced configuration options for the NPS extension for multifactor authentication](howto-mfa-nps-extension-advanced).
+- The NPS extension uses the UPN from the on-premises AD DS environment to identify the user on Microsoft Entra multifactor authentication for performing the Secondary Auth. The extension can be configured to use a different identifier like alternate login ID or custom AD DS field other than UPN. For more information, see the article, [Advanced configuration options for the NPS extension for multifactor authentication](howto-mfa-nps-extension-advanced.md).
 - Not all encryption protocols support all verification methods.
     - **PAP** supports phone call, one-way text message, mobile app notification, and mobile app verification code
     - **CHAPV2** and **EAP** support phone call and mobile app notification
@@ -380,7 +380,7 @@ Connect-MgGraph -Scopes 'Application.ReadWrite.All'
 New-MgServicePrincipal -AppId 981f26a1-7f43-403b-a875-f8b09b8cd720 -DisplayName "Azure Multi-Factor Auth Client"
 ```
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; and search for "Azure Multi-factor Auth Client".
 3. Click **Check properties for this app**. Confirm if the service principal is enabled or disabled.
 4. Click the application entry &gt; **Properties**.
@@ -451,12 +451,12 @@ After May 8, 2023, when number matching is enabled for all users, anyone who per
 
 Users must have a TOTP authentication method registered to see this behavior. Without a TOTP method registered, users continue to see **Approve**/**Deny**.
 
-Prior to the release of NPS extension version 1.2.2216.1 after May 8, 2023, organizations that run earlier versions of NPS extension can modify the registry to require users to enter a TOTP. For more information, see [NPS extension](how-to-mfa-number-match#nps-extension).
+Prior to the release of NPS extension version 1.2.2216.1 after May 8, 2023, organizations that run earlier versions of NPS extension can modify the registry to require users to enter a TOTP. For more information, see [NPS extension](how-to-mfa-number-match.md#nps-extension).
 
 ## Managing the TLS/SSL Protocols and Cipher Suites
 
-It's recommended that older and weaker cipher suites be disabled or removed unless required by your organization. Information on how to complete this task can be found in the article, [Managing SSL/TLS Protocols and Cipher Suites for AD FS](/en-us/windows-server/identity/ad-fs/operations/manage-ssl-protocols-in-ad-fs)
+It's recommended that older and weaker cipher suites be disabled or removed unless required by your organization. Information on how to complete this task can be found in the article, [Managing SSL/TLS Protocols and Cipher Suites for AD FS](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/manage-ssl-protocols-in-ad-fs)
 
 ### Additional troubleshooting
 
-Additional troubleshooting guidance and possible solutions can be found in the article, [Resolve error messages from the NPS extension for Microsoft Entra multifactor authentication](howto-mfa-nps-extension-errors).
+Additional troubleshooting guidance and possible solutions can be found in the article, [Resolve error messages from the NPS extension for Microsoft Entra multifactor authentication](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-mfa-nps-extension-errors).

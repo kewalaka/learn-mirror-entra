@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Trigger Logic Apps with custom extensions in entitlement management - Microsoft Entra ID Governance
 
-[Azure Logic Apps](/en-us/azure/logic-apps/logic-apps-overview) can be used to automate custom workflows and connect apps and services in one place. Users can integrate Logic Apps with entitlement management to broaden their governance workflows beyond the core entitlement management use cases.
+[Azure Logic Apps](https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview) can be used to automate custom workflows and connect apps and services in one place. Users can integrate Logic Apps with entitlement management to broaden their governance workflows beyond the core entitlement management use cases.
 
 These Logic Apps can then be triggered to run in accordance with entitlement management use cases such as when an access package is granted or requested. For example, an admin could create and link a custom Logic App to entitlement management, so that when a user requests an access package, a Logic App is triggered that ensures the user is also assigned certain characteristics in a third party SAAS app (like Salesforce) or is sent a custom email.
 
@@ -51,11 +51,11 @@ These triggers to Logic Apps are controlled in a tab within access package polic
 
 ## License requirements
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 ## Create and add a Logic App workflow to a catalog for use in entitlement management
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -65,19 +65,19 @@ Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Sui
 4. In the header navigation bar, select **Add a Custom Extension**.
 5. In the **Basics** tab, enter the name of the custom extension, which should be the name of the Logic App you're linking, and a description of the workflow. These fields show up in the **Custom Extensions** tab of the Catalog.
 
-    ![Pane to create a custom extension](media/entitlement-management-logic-apps/create-custom-extension.png)
-6. The **Extension Type** tab defines what type of access package policies you can use the custom extension with. The “**Request workflow**” type supports policy stages: access package requested is created, when the request is approved, when assignment is granted, and when assignment is removed. This type also supports the [Launch and wait](entitlement-management-logic-apps-integration#configuring-custom-extensions-that-pause-entitlement-management-processes) capabilities.
+    ![Pane to create a custom extension](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-logic-apps/create-custom-extension.png)
+6. The **Extension Type** tab defines what type of access package policies you can use the custom extension with. The “**Request workflow**” type supports policy stages: access package requested is created, when the request is approved, when assignment is granted, and when assignment is removed. This type also supports the [Launch and wait](entitlement-management-logic-apps-integration.md#configuring-custom-extensions-that-pause-entitlement-management-processes) capabilities.
 7. The pre-expiration workflow supports the policy stages: 14 days until access package assignment expiry, and 1 day until access package assignment expiration. This extension type doesn't support Launch and Wait.
 
-    ![Screenshot of launch and wait configuration options.](media/entitlement-management-logic-apps/extension-configuration-launch-wait.png)
-8. The **Extension Configuration** tab allows you to decide if your extension has “launch and continue” or “launch and wait” behavior. With “Launch and continue” the linked policy action on the access package, such as a request, triggers the Logic App attached to the custom extension. After the Logic App is triggered, the entitlement management process associated with the access package will continue. For “Launch and wait,” we'll pause the associated access package action until after the Logic App linked to the extension completes its task, and a resume action is sent by the admin to continue the process. If no response is sent back in the wait time period defined, this process would be considered a failure. This process is further described in its own section [Configuring custom extensions that pause entitlement management processes](entitlement-management-logic-apps-integration#configuring-custom-extensions-that-pause-entitlement-management-processes).
+    ![Screenshot of launch and wait configuration options.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-logic-apps/extension-configuration-launch-wait.png)
+8. The **Extension Configuration** tab allows you to decide if your extension has “launch and continue” or “launch and wait” behavior. With “Launch and continue” the linked policy action on the access package, such as a request, triggers the Logic App attached to the custom extension. After the Logic App is triggered, the entitlement management process associated with the access package will continue. For “Launch and wait,” we'll pause the associated access package action until after the Logic App linked to the extension completes its task, and a resume action is sent by the admin to continue the process. If no response is sent back in the wait time period defined, this process would be considered a failure. This process is further described in its own section [Configuring custom extensions that pause entitlement management processes](entitlement-management-logic-apps-integration.md#configuring-custom-extensions-that-pause-entitlement-management-processes).
 9. In the **Details** tab, choose whether you’d like to use an existing consumption plan Logic App. Selecting Yes in the field “Create new logic app” (default) creates a new blank consumption plan Logic App that is already linked to this custom extension. Regardless, you need to provide:
 
     1. An Azure subscription.
     2. A resource group that has Logic App resource creation permissions if creating a new Logic App.
     3. Select “Create Logic App” if using that setting.
 
-        ![Screenshot of creating logic app detail selections.](media/entitlement-management-logic-apps/create-logic-app-extension-details.png)
+        ![Screenshot of creating logic app detail selections.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-logic-apps/create-logic-app-extension-details.png)
 
     Note
 
@@ -87,15 +87,15 @@ Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Sui
 
 ## View and Edit Existing Custom Extensions for a Catalog
 
-1. Navigate to the Custom Extensions tab within a Catalog as mentioned earlier as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Navigate to the Custom Extensions tab within a Catalog as mentioned earlier as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
     Other least privilege roles that can complete this task include the Catalog owner.
-2. Here, you can view all the custom extensions you've created, along with the associated Logic App and information about the custom extension type. [![Screenshot of a list of custom extensions.](media/entitlement-management-logic-apps/custom-extension-list.png)](media/entitlement-management-logic-apps/custom-extension-list.png#lightbox)
+2. Here, you can view all the custom extensions you've created, along with the associated Logic App and information about the custom extension type. [![Screenshot of a list of custom extensions.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-logic-apps/custom-extension-list.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-logic-apps/custom-extension-list.png#lightbox)
 3. Along with the Logic App name, the column Type dictates whether the custom extension was created in the new V2 auth model (after March 17, 2023), or the original model. If a custom extension was created in the new model, the Type column matches the selected type from the configuration modal that is either “*assignment request*” or “*pre-expiration*.” For older custom extensions, the type shows “*custom access package*.”
 4. The Token Security column shows the associated auth security framework used when creating the custom extension. New V2 custom extensions show “*proof-of-possession*” (PoP) as the token security type. Older custom extensions show “regular”.
-5. Old style custom extensions are no longer able to be created from the UI. Existing ones can be converted to new style custom extensions from the UI. ![Screenshot of converting old security token to new.](media/entitlement-management-logic-apps/convert-token-security-extension.png)
+5. Old style custom extensions are no longer able to be created from the UI. Existing ones can be converted to new style custom extensions from the UI. ![Screenshot of converting old security token to new.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-logic-apps/convert-token-security-extension.png)
 6. Selecting the three dots at the end of the row of an old custom extension allows you to update the custom extension to a new type quickly.
 
     Note
@@ -107,7 +107,7 @@ Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Sui
 
 ## Add custom extension to a policy in an access package
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -117,20 +117,20 @@ Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Sui
 
     Note
 
-    Select **New access package** if you want to create a new access package. For more information about how to create an access package, see [Create a new access package in entitlement management](entitlement-management-access-package-create). For more information about how to edit an existing access package, see [Change request settings for an access package in Microsoft Entra entitlement management](entitlement-management-access-package-request-policy#open-and-edit-an-existing-policys-request-settings).
+    Select **New access package** if you want to create a new access package. For more information about how to create an access package, see [Create a new access package in entitlement management](entitlement-management-access-package-create.md). For more information about how to edit an existing access package, see [Change request settings for an access package in Microsoft Entra entitlement management](entitlement-management-access-package-request-policy.md#open-and-edit-an-existing-policys-request-settings).
 4. Change to the policy tab, select the policy and select **Edit**.
 5. In the policy settings, go to the **Custom Extensions** tab.
 6. In the menu below **Stage**, select the access package event you wish to use as trigger for this custom extension (Logic App). For example, if you only want to trigger the custom extension Logic App workflow when a user requests the access package, select **Request is created**.
 7. In the menu below **Custom Extension**, select the custom extension (Logic App) you want to add to the access package. The action you select executes when the event selected in the *when* field occurs.
 8. Select **Update** to add it to an existing access package's policy.
 
-    ![Add a Logic App to access package](media/entitlement-management-logic-apps/add-logic-apps-access-package.png)
+    ![Add a Logic App to access package](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-logic-apps/add-logic-apps-access-package.png)
 
 ## Edit a linked Logic App's workflow definition
 
 For newly created Logic Apps linked to custom extensions, these Logic Apps begins blank. To create the workflows in the Logic Apps that will be triggered by the extension when the linked access package policy condition is triggered, you need to edit the definition of the Logic App workflow in Logic App designer. To accomplish this, you'd follow these steps:
 
-1. Navigate to the Custom Extensions tab within a Catalog as mentioned before as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Navigate to the Custom Extensions tab within a Catalog as mentioned before as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -138,7 +138,7 @@ For newly created Logic Apps linked to custom extensions, these Logic Apps begin
 2. Select the custom extension for whom you want to edit the Logic App.
 3. Select the Logic App under the Logic app column for the associated custom extension row. This allows you to edit or create the workflow in Logic App designer.
 
-For more information on creating logic app workflows, see [Quickstart: Create an example Consumption workflow in multitenant Azure Logic Apps](/en-us/azure/logic-apps/quickstart-create-example-consumption-workflow).
+For more information on creating logic app workflows, see [Quickstart: Create an example Consumption workflow in multitenant Azure Logic Apps](https://learn.microsoft.com/en-us/azure/logic-apps/quickstart-create-example-consumption-workflow).
 
 ## Configuring custom extensions that pause entitlement management processes
 
@@ -146,9 +146,9 @@ A new update to the custom extensions feature is the ability to pause the access
 
 This pause process allows admins to have control of workflows they’d like to run before continuing with access lifecycle tasks in entitlement management. The only exception to this is if a timeout occurs. Launch and wait processes require a timeout of up to 14 days noted in minutes, hours, or days. If a resume response isn't sent back to entitlement management by the time the “timeout” period elapses, the entitlement management request workflow process pauses.
 
-The admin is responsible for configuring an automated process that's able to send the API **resume request** payload back to entitlement management, once the Logic App workflow completes. To send back the resume request payload, follow the instructions here in the graph API documents. See information here on the [resume request](/en-us/graph/api/accesspackageassignmentrequest-resume).
+The admin is responsible for configuring an automated process that's able to send the API **resume request** payload back to entitlement management, once the Logic App workflow completes. To send back the resume request payload, follow the instructions here in the graph API documents. See information here on the [resume request](https://learn.microsoft.com/en-us/graph/api/accesspackageassignmentrequest-resume).
 
-Specifically, when an access package policy is enabled to call out a custom extension and the request processing is waiting for the callback from the customer, the customer can initiate a resume action. It's performed on an [accessPackageAssignmentRequest](/en-us/graph/api/resources/accesspackageassignmentrequest) object whose **requestStatus** is in a **WaitingForCallback** state.
+Specifically, when an access package policy is enabled to call out a custom extension and the request processing is waiting for the callback from the customer, the customer can initiate a resume action. It's performed on an [accessPackageAssignmentRequest](https://learn.microsoft.com/en-us/graph/api/resources/accesspackageassignmentrequest) object whose **requestStatus** is in a **WaitingForCallback** state.
 
 The resume request can be sent back for the following stages:
 
@@ -159,7 +159,7 @@ microsoft.graph.accessPackageCustomExtensionStage.assignmentRequestGranted
 microsoft.graph.accessPackageCustomExtensionStage.assignmentRequestRemoved
 ```
 
-The following flow diagram shows the entitlement management callout to Logic Apps workflow: [![A diagram of the entitlement management call to the logic apps workflow.](media/entitlement-management-logic-apps/extensibility-diagram-flow.png)](media/entitlement-management-logic-apps/extensibility-diagram-flow.png#lightbox)
+The following flow diagram shows the entitlement management callout to Logic Apps workflow: [![A diagram of the entitlement management call to the logic apps workflow.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-logic-apps/extensibility-diagram-flow.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-logic-apps/extensibility-diagram-flow.png#lightbox)
 
 The diagram flow diagram shows:
 
@@ -203,7 +203,7 @@ The following call is an example to resume the processing of an access package a
 
 Tip
 
-If you resume the access package assignment request via Azure Logic Apps, disable the [asynchronous pattern](/en-us/azure/connectors/connectors-native-http?tabs=standard#asynchronous-request-response-behavior).
+If you resume the access package assignment request via Azure Logic Apps, disable the [asynchronous pattern](https://learn.microsoft.com/en-us/azure/connectors/connectors-native-http?tabs=standard#asynchronous-request-response-behavior).
 
 ```http
 POST https://graph.microsoft.com/beta/identityGovernance/entitlementManagement/accessPackageAssignmentRequests/9e60f18c-b2a0-4887-9da8-da2e30a39d99/resume
@@ -229,7 +229,7 @@ Content-Type: application/json
 
 ### Approver experience
 
-An approver sees the string specified in the resume request payload under `customExtensionStageInstanceDetail` as shown in the payload located in [Configuring custom extensions that pause entitlement management processes](entitlement-management-logic-apps-integration#configuring-custom-extensions-that-pause-entitlement-management-processes). [![Screenshot of the approver screen.](media/entitlement-management-logic-apps/extensibility-approver-experience.png)](media/entitlement-management-logic-apps/extensibility-approver-experience.png#lightbox)
+An approver sees the string specified in the resume request payload under `customExtensionStageInstanceDetail` as shown in the payload located in [Configuring custom extensions that pause entitlement management processes](entitlement-management-logic-apps-integration.md#configuring-custom-extensions-that-pause-entitlement-management-processes). [![Screenshot of the approver screen.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-logic-apps/extensibility-approver-experience.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-logic-apps/extensibility-approver-experience.png#lightbox)
 
 ### Requestor experience
 
@@ -245,17 +245,17 @@ The following status updates are displayed to users based on their custom extens
 
 This is an example of a MyAccess request history from a requestor after the extension resumes:
 
-[![Screenshot of the requestor screen.](media/entitlement-management-logic-apps/extensibility-requestor-experience.png)](media/entitlement-management-logic-apps/extensibility-requestor-experience.png#lightbox)
+[![Screenshot of the requestor screen.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-logic-apps/extensibility-requestor-experience.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-logic-apps/extensibility-requestor-experience.png#lightbox)
 
 ## Troubleshooting and Validation
 
 For custom extensions associated with a request, you can view details about the custom extension (and launch and wait if enabled) process from the Request history details link within the request details page of the associated access package.
 
-![Screenshot of requesting history for a custom task extension.](media/entitlement-management-logic-apps/extension-request-history.png)![Screenshot of selection details for custom task extension.](media/entitlement-management-logic-apps/extension-selection-details.png)
+![Screenshot of requesting history for a custom task extension.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-logic-apps/extension-request-history.png)![Screenshot of selection details for custom task extension.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-logic-apps/extension-selection-details.png)
 
 For example, here you can see the time the request was submitted, and the time the launch and wait process (waiting for callback) began. The request was approved, and the entitlement management stage “resumed,” once the Logic App executed and the resume request was returned at 12:15pm.
 
-Additionally, a new **Custom extension instances link** within request details show information about the custom extension associated with the access package for the request.![Screenshot of selection details list items.](media/entitlement-management-logic-apps/extension-selection-details-list.png)
+Additionally, a new **Custom extension instances link** within request details show information about the custom extension associated with the access package for the request.![Screenshot of selection details list items.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-logic-apps/extension-selection-details-list.png)
 
 This shows the custom extension ID and the status. This information changes based on if there's an associated launch and wait callback.
 

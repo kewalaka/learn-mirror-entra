@@ -42,7 +42,7 @@ This article describes how to use permissions granted by custom roles in Microso
 - Assigning a built-in administrative role that grants access to manage configuration in Microsoft Entra ID for all applications. This is the recommended way to grant IT experts access to manage broad application configuration permissions without granting access to manage other parts of Microsoft Entra not related to application configuration.
 - Creating a custom role defining very specific permissions and assigning it to someone either to the scope of a single application as a limited owner, or at the directory scope (all applications) as a limited administrator.
 
-It's important to consider granting access using one of the above methods for two reasons. First, delegating the ability to perform administrative tasks reduces highly-privileged administrator overhead. Second, using limited permissions improves your security posture and reduces the potential for unauthorized access. For guidelines about role security planning, see [Securing privileged access for hybrid and cloud deployments in Microsoft Entra ID](security-planning).
+It's important to consider granting access using one of the above methods for two reasons. First, delegating the ability to perform administrative tasks reduces highly-privileged administrator overhead. Second, using limited permissions improves your security posture and reduces the potential for unauthorized access. For guidelines about role security planning, see [Securing privileged access for hybrid and cloud deployments in Microsoft Entra ID](security-planning.md).
 
 ## Restrict who can create applications and agents
 
@@ -52,7 +52,7 @@ By default in Microsoft Entra ID, all users can register applications and manage
 
 To disable the default ability to create application registrations or consent to applications, follow these steps to set one or both of these settings for your organization.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Users** &gt; **User settings**.
 3. Set the **Users can register applications** setting to **No**.
 
@@ -66,7 +66,7 @@ To disable the default ability to create application registrations or consent to
 
 By default, users in your organization can create agent identity blueprints. To restrict creation to administrators and users assigned the Agent ID Developer role, turn off **Users can create agent blueprints**.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Users** &gt; **User settings**.
 3. Set the **Users can create agent blueprints** setting to **No**.
 
@@ -74,11 +74,11 @@ By default, users in your organization can create agent identity blueprints. To 
 
 ### Grant individual permissions to create and consent to applications when the default ability is disabled
 
-Assign the [Application Developer role](permissions-reference#application-developer) to grant the ability to create application registrations when the **Users can register applications** setting is set to No. This role also grants permission to consent on one's own behalf when the **Users can consent to apps accessing company data on their behalf** setting is set to No.
+Assign the [Application Developer role](permissions-reference.md#application-developer) to grant the ability to create application registrations when the **Users can register applications** setting is set to No. This role also grants permission to consent on one's own behalf when the **Users can consent to apps accessing company data on their behalf** setting is set to No.
 
 ## Assign application owners
 
-Assigning owners is a simple way to grant the ability to manage all aspects of Microsoft Entra configuration for a specific application registration or enterprise application. For more information, see [Assign enterprise application owners](../enterprise-apps/assign-app-owners).
+Assigning owners is a simple way to grant the ability to manage all aspects of Microsoft Entra configuration for a specific application registration or enterprise application. For more information, see [Assign enterprise application owners](../enterprise-apps/assign-app-owners.md).
 
 ## Assign built-in Application Administrator roles
 
@@ -87,9 +87,9 @@ Microsoft Entra ID has a set of built-in admin roles for granting access to mana
 - Application Administrator: Users in this role can create and manage all aspects of enterprise applications, application registrations, and application proxy settings. This role also grants the ability to consent to delegated permissions, and application permissions excluding Microsoft Graph. Users assigned to this role are not added as owners when creating new application registrations or enterprise applications.
 - Cloud Application Administrator: Users in this role have the same permissions as the Application Administrator role, excluding the ability to manage application proxy. Users assigned to this role are not added as owners when creating new application registrations or enterprise applications.
 
-For more information and to view the description for these roles, see [Microsoft Entra built-in roles](permissions-reference).
+For more information and to view the description for these roles, see [Microsoft Entra built-in roles](permissions-reference.md).
 
-Follow the instructions in the [Assign roles to users with Microsoft Entra ID](../../fundamentals/how-subscriptions-associated-directory) how-to guide to assign the Application Administrator or Cloud Application Administrator roles.
+Follow the instructions in the [Assign roles to users with Microsoft Entra ID](../../fundamentals/how-subscriptions-associated-directory.md) how-to guide to assign the Application Administrator or Cloud Application Administrator roles.
 
 Important
 
@@ -99,18 +99,18 @@ Application Administrators and Cloud Application Administrators can add credenti
 
 Creating custom roles and assigning custom roles are separate steps:
 
-- [Create a custom *role definition*](custom-create) and [add permissions to it from a preset list](custom-available-permissions). These are the same permissions used in the built-in roles.
-- [Create a *role assignment*](manage-roles-portal) to assign the custom role.
+- [Create a custom *role definition*](custom-create.md) and [add permissions to it from a preset list](custom-available-permissions.md). These are the same permissions used in the built-in roles.
+- [Create a *role assignment*](manage-roles-portal.md) to assign the custom role.
 
 This separation allows you to create a single role definition and then assign it many times at different *scopes*. A custom role can be assigned at organization-wide scope, or it can be assigned at the scope of a single Microsoft Entra object. An example of an object scope is a single app registration. Using different scopes, the same role definition can be assigned to Sally over all app registrations in the organization and then to Naveen over only the Contoso Expense Reports app registration.
 
 Tips when creating and using custom roles for delegating application management:
 
 - Custom roles only grant access in the most current app registration blades of the Microsoft Entra admin center. They do not grant access in the legacy app registrations blades.
-- Custom roles do not grant access to the Microsoft Entra admin center when the [Restrict access to Microsoft Entra administration portal](../../fundamentals/users-default-permissions) user setting is set to **Yes**.
+- Custom roles do not grant access to the Microsoft Entra admin center when the [Restrict access to Microsoft Entra administration portal](../../fundamentals/users-default-permissions.md) user setting is set to **Yes**.
 - App registrations the user has access to using role assignments only show up in the ‘All applications’ tab on the App registration page. They do not show up in the ‘Owned applications’ tab.
 
-For more information on the basics of custom roles, see the [custom roles overview](custom-overview), as well as how to [create a custom role](custom-create) and how to [assign a role](manage-roles-portal).
+For more information on the basics of custom roles, see the [custom roles overview](custom-overview.md), as well as how to [create a custom role](custom-create.md) and how to [assign a role](manage-roles-portal.md).
 
 ## Troubleshoot
 
@@ -124,7 +124,7 @@ You do not have access
 You don't have permission to register applications in the <directoryName> directory. To request access, contact your administrator.
 ```
 
-[![Screenshot of access denied message when trying to create a new app registration.](media/delegate-app-roles/app-registrations-access-denied.png)](media/delegate-app-roles/app-registrations-access-denied.png#lightbox)
+[![Screenshot of access denied message when trying to create a new app registration.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/delegate-app-roles/app-registrations-access-denied.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/delegate-app-roles/app-registrations-access-denied.png#lightbox)
 
 **Cause**
 

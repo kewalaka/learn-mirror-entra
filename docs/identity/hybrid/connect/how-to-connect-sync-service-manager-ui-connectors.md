@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Connectors in the Microsoft Entra Connect Sync Service Manager UI' - Microsoft Entra ID
 
-![Screenshot that shows the Microsoft Entra Connect Sync Service Manager.](media/how-to-connect-sync-service-manager-ui-connectors/connectors.png)
+![Screenshot that shows the Microsoft Entra Connect Sync Service Manager.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-service-manager-ui-connectors/connectors.png)
 
 The Connectors tab is used to manage all systems the sync engine is connected to.
 
@@ -64,15 +64,15 @@ Deleting a connector or connector space is **not supported** and can have seriou
 
 This option allows you to see the run profiles configured for a Connector.
 
-![Screenshot that shows the &quot;Configure Run Profiles&quot; window with &quot;Delta Import&quot; selected.](media/how-to-connect-sync-service-manager-ui-connectors/configurerunprofiles.png)
+![Screenshot that shows the &quot;Configure Run Profiles&quot; window with &quot;Delta Import&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-service-manager-ui-connectors/configurerunprofiles.png)
 
 ### Search Connector Space
 
 The search connector space action is useful to find objects and troubleshoot data issues.
 
-![Screenshot that shows the &quot;Search Connector Space&quot; window.](media/how-to-connect-sync-service-manager-ui-connectors/cssearch.png)
+![Screenshot that shows the &quot;Search Connector Space&quot; window.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-service-manager-ui-connectors/cssearch.png)
 
-Start by selecting a **scope**. You can search based on data (RDN, DN, Anchor, Sub-Tree), or state of the object (all other options). ![Screenshot that shows the &quot;Scope&quot; drop-down menu.](media/how-to-connect-sync-service-manager-ui-connectors/cssearchscope.png) If you, for example, do a Sub-Tree search, you get all objects in one OU. ![Screenshot that shows an example of a &quot;Sub-Tree&quot; search.](media/how-to-connect-sync-service-manager-ui-connectors/cssearchsubtree.png) From this grid you can select an object, select **properties**, and [follow it](tshoot-connect-object-not-syncing) from the source connector space, through the metaverse, and to the target connector space.
+Start by selecting a **scope**. You can search based on data (RDN, DN, Anchor, Sub-Tree), or state of the object (all other options). ![Screenshot that shows the &quot;Scope&quot; drop-down menu.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-service-manager-ui-connectors/cssearchscope.png) If you, for example, do a Sub-Tree search, you get all objects in one OU. ![Screenshot that shows an example of a &quot;Sub-Tree&quot; search.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-service-manager-ui-connectors/cssearchsubtree.png) From this grid you can select an object, select **properties**, and [follow it](tshoot-connect-object-not-syncing.md) from the source connector space, through the metaverse, and to the target connector space.
 
 ### Changing the AD DS account password
 
@@ -83,12 +83,12 @@ If you change the account password, the Synchronization Service will no longer b
 
 To resolve the issue, update the AD DS user account using the following:
 
-1. Start the Synchronization Service Manager (START → Synchronization Service). ![Sync Service Manager](media/how-to-connect-sync-service-manager-ui-connectors/startmenu.png)
+1. Start the Synchronization Service Manager (START → Synchronization Service). ![Sync Service Manager](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-service-manager-ui-connectors/startmenu.png)
 2. Go to the **Connectors** tab.
 3. Select the AD Connector which is configured to use the AD DS account.
 4. Under Actions, select **Properties**.
 5. In the pop-up dialog, select Connect to Active Directory Forest:
 6. The Forest name indicates the corresponding on premises AD.
 7. The User name indicates the AD DS account used for synchronization.
-8. Enter the new password of the AD DS account in the Password textbox ![Microsoft Entra Connect Sync Encryption Key Utility](media/how-to-connect-sync-service-manager-ui-connectors/key6.png)
+8. Enter the new password of the AD DS account in the Password textbox ![Microsoft Entra Connect Sync Encryption Key Utility](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-service-manager-ui-connectors/key6.png)
 9. Select OK to save the new password and restart the Synchronization Service to remove the old password from memory cache.

@@ -45,9 +45,9 @@ To monitor the trust relationship, we recommend you set up alerts to be notified
 
 Follow these steps to set up alerts to monitor the trust relationship:
 
-1. [Configure Microsoft Entra audit logs](../../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs) to flow to an Azure Log Analytics Workspace.
-2. [Create an alert rule](/en-us/azure/azure-monitor/alerts/alerts-create-new-alert-rule) that triggers based on Microsoft Entra ID log query.
-3. [Add an action group](/en-us/azure/azure-monitor/alerts/action-groups) to the alert rule that gets notified when the alert condition is met.
+1. [Configure Microsoft Entra audit logs](../../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md) to flow to an Azure Log Analytics Workspace.
+2. [Create an alert rule](https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-create-new-alert-rule) that triggers based on Microsoft Entra ID log query.
+3. [Add an action group](https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/action-groups) to the alert rule that gets notified when the alert condition is met.
 
 After the environment is configured, the data flows as follows:
 

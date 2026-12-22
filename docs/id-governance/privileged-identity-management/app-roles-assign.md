@@ -65,9 +65,9 @@ To create, update, or remove app role assignments in Microsoft Entra PIM, you mu
 
 ## Assign a role
 
-Follow these steps to create an eligible or active app role assignment. Before adding an assignment, review the role's [activation and assignment settings](app-roles-settings).
+Follow these steps to create an eligible or active app role assignment. Before adding an assignment, review the role's [activation and assignment settings](app-roles-settings.md).
 
-The application must already define the app role you want to assign. You can manage any enterprise application with app roles, including Microsoft and third-party applications. The application's registration doesn't have to be owned by your tenant. For background, see [PIM for app roles (preview)](concept-pim-for-app-roles).
+The application must already define the app role you want to assign. You can manage any enterprise application with app roles, including Microsoft and third-party applications. The application's registration doesn't have to be owned by your tenant. For background, see [PIM for app roles (preview)](concept-pim-for-app-roles.md).
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
 2. Browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **App Roles (Preview)**.
@@ -94,7 +94,7 @@ The application must already define the app role you want to assign. You can man
 12. Review the role, assignee, assignment type, and schedule, and select **Assign**.
 13. Return to the role's **Eligible assignments** or **Active assignments** tab to verify the new assignment.
 
-For information about activating an eligible assignment, see [Activate app roles in PIM (preview)](app-roles-activate).
+For information about activating an eligible assignment, see [Activate app roles in PIM (preview)](app-roles-activate.md).
 
 ## Update or remove an existing role assignment
 
@@ -118,4 +118,4 @@ Follow these steps to update or remove an existing role assignment.
     - To remove the assignment, select **Remove**. In the **Remove** confirmation, check the member and role, and select **Yes** to proceed or **No** to cancel.
 8. Return to the assignment list and verify the result of your change. For an update, check that the assignment reflects the requested values rather than relying only on the queued notification.
 
-The eligible direct-user assignment list also provides an **Extend** action. For information about extending or renewing an assignment, see [Extend or renew app role assignments in PIM (preview)](app-roles-renew-extend).
+The eligible direct-user assignment list also provides an **Extend** action. For information about extending or renewing an assignment, see [Extend or renew app role assignments in PIM (preview)](app-roles-renew-extend.md).

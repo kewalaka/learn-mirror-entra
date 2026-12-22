@@ -50,25 +50,25 @@ Before you add a mapping for the **UserType** attribute, you must first decide h
 
 To add the **UserType** mapping:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 
-    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
+    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
 
 1. Under **Configuration**, select your configuration.
 2. Under **Manage attributes**, select **Click to edit mappings**.
 
-    ![Screenshot that shows editing the attribute mappings.](media/how-to-map-usertype/usertype-1.png)
+    ![Screenshot that shows editing the attribute mappings.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-map-usertype/usertype-1.png)
 3. Select **Add attribute mapping**.
 
-    ![Screenshot that shows adding a new attribute mapping.](media/how-to-map-usertype/usertype-2.png)
+    ![Screenshot that shows adding a new attribute mapping.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-map-usertype/usertype-2.png)
 4. Select the mapping type. You can do the mapping in one of three ways:
 
 - A direct mapping, for example, from an Active Directory attribute
 - An expression, such as IIF(InStr([userPrincipalName], "@partners") &gt; 0,"Guest","Member")
 - A constant, for example, make all user objects as Guest
 
-    ![Screenshot that shows adding a UserType attribute.](media/how-to-map-usertype/usertype-3.png)
+    ![Screenshot that shows adding a UserType attribute.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-map-usertype/usertype-3.png)
 
 1. In the **Target attribute** dropdown box, select **UserType**.
 2. Select **Apply** at the bottom of the page to create a mapping for the Microsoft Entra ID **UserType** attribute.

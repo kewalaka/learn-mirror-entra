@@ -36,11 +36,11 @@ This tutorial describes a common application scenario: an internal employee dash
 
 The goal of this tutorial *isn't* to show how to build the dashboard itself or visualize data. Rather, the tutorial focuses on the identity-related aspects of the described scenario. Learn how to:
 
-- [Configure authentication for a web app](multi-service-web-app-authentication-app-service) and limit access to users in your organization​. See A in the diagram.
-- [Securely access Azure Storage](multi-service-web-app-access-storage) from the web application using managed identities​. See B in the diagram.
+- [Configure authentication for a web app](multi-service-web-app-authentication-app-service.md) and limit access to users in your organization​. See A in the diagram.
+- [Securely access Azure Storage](multi-service-web-app-access-storage.md) from the web application using managed identities​. See B in the diagram.
 - Access data in Microsoft Graph from the web application (See C in the diagram):
-    - [as the signed-in user​](multi-service-web-app-access-microsoft-graph-as-user)
-    - [as the web application](multi-service-web-app-access-microsoft-graph-as-app) using managed identities​
-- [Clean up the resources](multi-service-web-app-clean-up-resources) you created for this tutorial.
+    - [as the signed-in user​](multi-service-web-app-access-microsoft-graph-as-user.md)
+    - [as the web application](multi-service-web-app-access-microsoft-graph-as-app.md) using managed identities​
+- [Clean up the resources](multi-service-web-app-clean-up-resources.md) you created for this tutorial.
 
-![Diagram that shows application scenarios in Microsoft identity platform.](media/multi-service-web-app-overview/web-app.svg)
+![Diagram that shows application scenarios in Microsoft identity platform.](https://learn.microsoft.com/en-us/entra/identity-platform/media/multi-service-web-app-overview/web-app.svg)

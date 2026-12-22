@@ -34,17 +34,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Recommendation to remove unused apps - Microsoft Entra ID
 
-[Microsoft Entra recommendations](overview-recommendations) is a feature that provides you with personalized insights and actionable guidance to align your tenant with recommended best practices.
+[Microsoft Entra recommendations](overview-recommendations.md) is a feature that provides you with personalized insights and actionable guidance to align your tenant with recommended best practices.
 
 This article covers the recommendation to investigate unused applications. This recommendation is called `staleApps` in the recommendations API in Microsoft Graph.
 
 Note
 
-With [Microsoft Security Copilot](/en-us/copilot/security/microsoft-security-copilot), you can use natural language prompts to get insights on unused applications. Learn more about how to [Assess application risks using Microsoft Security Copilot](/en-us/entra/fundamentals/copilot-security-entra-investigate-risky-apps#explore-unused-microsoft-entra-applications).
+With [Microsoft Security Copilot](https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot), you can use natural language prompts to get insights on unused applications. Learn more about how to [Assess application risks using Microsoft Security Copilot](https://learn.microsoft.com/en-us/entra/fundamentals/copilot-security-entra-investigate-risky-apps#explore-unused-microsoft-entra-applications).
 
 ## Prerequisites
 
-There are different role requirements for viewing or updating a recommendation. Use the least-privileged role for the type of access needed. For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task#monitoring-and-health---recommendations-least-privileged-roles).
+There are different role requirements for viewing or updating a recommendation. Use the least-privileged role for the type of access needed. For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task.md#monitoring-and-health---recommendations-least-privileged-roles).
 
 | Microsoft Entra role | Access type |
 | --- | --- |
@@ -57,14 +57,14 @@ There are different role requirements for viewing or updating a recommendation. 
 | `DirectoryRecommendations.Read.All` | Read-only in Microsoft Graph |
 | `DirectoryRecommendations.ReadWrite.All` | Update and read in Microsoft Graph |
 
-Some recommendations might require a P2 or other license. For more information, see the [Recommendations overview table](overview-recommendations#recommendations-overview-table).
+Some recommendations might require a P2 or other license. For more information, see the [Recommendations overview table](overview-recommendations.md#recommendations-overview-table).
 
 ## Description
 
 This recommendation shows up if your tenant has applications that haven't been used for over 90 days. The following scenarios are included in this recommendation:
 
 - The app was created but never used.
-- The app isn't [soft deleted](../../identity-platform/howto-restore-app) from the application portfolio.
+- The app isn't [soft deleted](../../identity-platform/howto-restore-app.md) from the application portfolio.
 - The app isn't used by the tenant where it resides nor any of its instances (Service Principal) in other tenants.
 - It's a client app that calls other resource apps, but hasn't been issued any tokens in the past 90 days.
 - It's a resource app that doesn't have a record of any client apps requesting a token in the past 90 days.
@@ -73,7 +73,7 @@ The following apps are exempted from this recommendation:
 
 - Apps that are managed by Microsoft, including anything created or modified by Microsoft-owned applications.
 - Apps that work with other apps to obtain tokens or are used to enable scenarios that don't require tokens.
-    - For example, [Peer-to-peer server](/en-us/windows/win32/p2psdk/what-is-peer-networking-), [Application proxy](../app-proxy/overview-what-is-app-proxy), [Microsoft Entra Cloud Sync](../hybrid/cloud-sync/what-is-cloud-sync), [linked single-sign-on](../enterprise-apps/configure-linked-sign-on), [password SSO](../enterprise-apps/configure-password-single-sign-on-non-gallery-applications), [Office add-ins](/en-us/office/dev/add-ins/publish/host-an-office-add-in-on-microsoft-azure), and [managed identities](../managed-identities-azure-resources/overview) are excluded from this recommendation.
+    - For example, [Peer-to-peer server](https://learn.microsoft.com/en-us/windows/win32/p2psdk/what-is-peer-networking-), [Application proxy](../app-proxy/overview-what-is-app-proxy.md), [Microsoft Entra Cloud Sync](../hybrid/cloud-sync/what-is-cloud-sync.md), [linked single-sign-on](../enterprise-apps/configure-linked-sign-on.md), [password SSO](../enterprise-apps/configure-password-single-sign-on-non-gallery-applications.md), [Office add-ins](https://learn.microsoft.com/en-us/office/dev/add-ins/publish/host-an-office-add-in-on-microsoft-azure), and [managed identities](../managed-identities-azure-resources/overview.md) are excluded from this recommendation.
 - Apps that were created within the past 90 days.
 
 ## Value
@@ -92,7 +92,7 @@ Applications identified by the recommendation appear in the list of **Impacted r
 
 ### Review the applications
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference#search-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference.md#search-administrator).
 2. Browse to **Entra ID** &gt; **Overview**.
 3. Select the **Recommendations** tab and select the **Remove unused applications** recommendation.
 4. From the **Impacted resources** table, select **More details** to view more details.
@@ -108,18 +108,18 @@ There are many reasons why an app might be unused. Consider the app's usage scen
 
 To remove the application:
 
-1. [Soft delete](../../identity-platform/howto-restore-app) the app from your tenant.
-2. Wait 15 days and then [permanently delete the app](../../identity-platform/howto-restore-app#permanently-delete-an-application).
+1. [Soft delete](../../identity-platform/howto-restore-app.md) the app from your tenant.
+2. Wait 15 days and then [permanently delete the app](../../identity-platform/howto-restore-app.md#permanently-delete-an-application).
 
 To indicate the application is still needed and skip the recommendation:
 
-- [Update the recommendation status](howto-use-recommendations#how-to-update-a-recommendation-and-impacted-resources) to **dismissed** or **postponed**.
+- [Update the recommendation status](howto-use-recommendations.md#how-to-update-a-recommendation-and-impacted-resources) to **dismissed** or **postponed**.
     - Use **dismissed** if determined that the app will remain inactive for the rest of its lifecycle.
     - Use **dismissed** if you think the app as included in the recommendation in error.
     - Use **postponed** if you need more time to review the app.
 
 # [Microsoft Graph API](#tab/microsoft-graph-api)
-The following requests can be used to retrieve the recommendation and the impacted resources using the Microsoft Graph API. To use the Microsoft Graph API, you need the `DirectoryRecommendations.Read.All` and `DirectoryRecommendations.ReadWrite.All` permissions. For more information, see [How to use Identity Recommendations](howto-use-recommendations).
+The following requests can be used to retrieve the recommendation and the impacted resources using the Microsoft Graph API. To use the Microsoft Graph API, you need the `DirectoryRecommendations.Read.All` and `DirectoryRecommendations.ReadWrite.All` permissions. For more information, see [How to use Identity Recommendations](howto-use-recommendations.md).
 
 1. Sign in to [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer).
 2. Select **GET** as the HTTP method from the dropdown.
@@ -197,6 +197,6 @@ DELETE /applications/{applicationObjectId}
 DELETE /applications(appId='{appId}')
 ```
 
-Wait 15 days and then follow the [Permanently delete an item](/en-us/graph/api/directory-deleteditems-delete?view=graph-rest-1.0&amp;preserve-view=true) Microsoft Graph API guidance.
+Wait 15 days and then follow the [Permanently delete an item](https://learn.microsoft.com/en-us/graph/api/directory-deleteditems-delete?view=graph-rest-1.0&preserve-view=true) Microsoft Graph API guidance.
 
 ---

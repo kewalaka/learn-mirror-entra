@@ -39,13 +39,13 @@ Use delegated Microsoft Graph permissions when an operation should run with the 
 
 ## Prerequisites
 
-- Completion of [Authenticate users with the Auth SDK sidecar](sidecar-authenticate-users), including consent for the upstream client to call the agent.
+- Completion of [Authenticate users with the Auth SDK sidecar](sidecar-authenticate-users.md), including consent for the upstream client to call the agent.
 - Consent for the Microsoft Graph delegated permissions required by the operation.
 
 ## Configure access
 
 1. Declare the Microsoft Graph delegated permission `User.Read` on the blueprint.
-2. [Obtain user or administrator consent](grant-agent-access-microsoft-365) for `User.Read` on the agent identity.
+2. [Obtain user or administrator consent](grant-agent-access-microsoft-365.md) for `User.Read` on the agent identity.
 3. Configure a sidecar API, such as `graph`, with the Microsoft Graph base URL and delegated scopes.
 
 Request only the scopes required by the operation.
@@ -67,7 +67,7 @@ Add a delegated profile for Microsoft Graph:
 }
 ```
 
-Replace `User.Read` with the delegated Microsoft Graph permissions required by the operation. Use the shared client ID and keep identity overrides disabled as described in [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities).
+Replace `User.Read` with the delegated Microsoft Graph permissions required by the operation. Use the shared client ID and keep identity overrides disabled as described in [Configure the Auth SDK sidecar](microsoft-entra-sdk-for-agent-identities.md).
 
 ## Read the signed-in user's profile
 
@@ -100,4 +100,4 @@ async function getMyGraphProfile(agentApiAccessToken) {
 }
 ```
 
-Call `getMyGraphProfile(agentApiAccessToken)` while handling that user's request. A successful request returns `200 OK` with that user's ID and display name. If Graph returns `403`, verify that `User.Read` is consented and the access token represents the expected signed-in user; then retry. If the sidecar returns `401`, check that the inbound token is an access token for the agent API and that delegated consent is in place. After changing consent, retry with a newly issued agent API access token. Don't replace this flow with an app-only token or `/AuthorizationHeaderUnauthenticated`; Microsoft Graph doesn't support application permissions for `/me`. See the [Get a user API](/en-us/graph/api/user-get) for the delegated permission requirement.
+Call `getMyGraphProfile(agentApiAccessToken)` while handling that user's request. A successful request returns `200 OK` with that user's ID and display name. If Graph returns `403`, verify that `User.Read` is consented and the access token represents the expected signed-in user; then retry. If the sidecar returns `401`, check that the inbound token is an access token for the agent API and that delegated consent is in place. After changing consent, retry with a newly issued agent API access token. Don't replace this flow with an app-only token or `/AuthorizationHeaderUnauthenticated`; Microsoft Graph doesn't support application permissions for `/me`. See the [Get a user API](https://learn.microsoft.com/en-us/graph/api/user-get) for the delegated permission requirement.

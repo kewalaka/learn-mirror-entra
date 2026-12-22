@@ -38,11 +38,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-This article explains how to use self-service sign-up to populate an organization in Microsoft Entra ID, part of Microsoft Entra. If you want to take over a domain name from an unmanaged Microsoft Entra organization, see [Take over an unmanaged tenant as administrator](domains-admin-takeover).
+This article explains how to use self-service sign-up to populate an organization in Microsoft Entra ID, part of Microsoft Entra. If you want to take over a domain name from an unmanaged Microsoft Entra organization, see [Take over an unmanaged tenant as administrator](domains-admin-takeover.md).
 
 Note
 
-This article covers self-service sign-up for email-verified users in Microsoft Entra ID organizations. For self-service sign-up experiences for external users, such as B2B collaboration users or customers, see [Self-service sign-up in Microsoft Entra External ID](../../external-id/self-service-sign-up-overview).
+This article covers self-service sign-up for email-verified users in Microsoft Entra ID organizations. For self-service sign-up experiences for external users, such as B2B collaboration users or customers, see [Self-service sign-up in Microsoft Entra External ID](../../external-id/self-service-sign-up-overview.md).
 
 ## Why use self-service sign-up?
 
@@ -86,7 +86,7 @@ Office 365 for Education users are currently the only ones who are added to exis
 For more information on Flow and Power Apps trial sign-ups, see the following articles:
 
 - [How can I prevent my existing users from starting to use Power BI?](https://support.office.com/article/Power-BI-in-your-Organization-d7941332-8aec-4e5e-87e8-92073ce73dc5#bkmk_preventjoining)
-- [Flow in your organization Q&A](/en-us/power-automate/organization-q-and-a)
+- [Flow in your organization Q&A](https://learn.microsoft.com/en-us/power-automate/organization-q-and-a)
 
 ### How do the controls work together?
 
@@ -104,12 +104,12 @@ Update-MgPolicyAuthorizationPolicy -BodyParameter $param
 
 The following flowchart explains the different combinations for these parameters and the resulting conditions for the tenant and self-service sign-up.
 
-![flowchart of self-service sign up controls.](media/directory-self-service-signup/selfservicesignupcontrols.png)
+![flowchart of self-service sign up controls.](https://learn.microsoft.com/en-us/entra/identity/users/media/directory-self-service-signup/selfservicesignupcontrols.png)
 
-You can retrieve this setting's details using the PowerShell cmdlet `Get-MgPolicyAuthorizationPolicy`. For more information, see [Get-MgPolicyAuthorizationPolicy](/en-us/powershell/module/microsoft.graph.identity.signins/get-mgpolicyauthorizationpolicy).
+You can retrieve this setting's details using the PowerShell cmdlet `Get-MgPolicyAuthorizationPolicy`. For more information, see [Get-MgPolicyAuthorizationPolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgpolicyauthorizationpolicy).
 
 ```powershell
 Get-MgPolicyAuthorizationPolicy | Select-Object AllowedToSignUpEmailBasedSubscriptions, AllowEmailVerifiedUsersToJoinOrganization
 ```
 
-For more information and examples of how to use these parameters, see [Update-MgPolicyAuthorizationPolicy](/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicyauthorizationpolicy?view=graph-powershell-1.0&amp;preserve-view=true).
+For more information and examples of how to use these parameters, see [Update-MgPolicyAuthorizationPolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicyauthorizationpolicy?view=graph-powershell-1.0&preserve-view=true).

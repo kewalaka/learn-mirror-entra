@@ -81,13 +81,13 @@ To get a list of current group members that you can edit, use the **Download mem
 
 ## Bulk remove group members
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups**.
 3. Open the group from which you're removing members and then select **Members**.
 4. On the **Members** page, select **Remove members**.
 5. On the **Bulk remove group members** page, select **Download** to get the CSV file template with required group member properties.
 
-    ![Screenshot that shows the Remove Members command is on the profile page for the group.](media/groups-bulk-remove-members/remove-panel.png)
+    ![Screenshot that shows the Remove Members command is on the profile page for the group.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-bulk-remove-members/remove-panel.png)
 6. Open the CSV file and add a line for each group member you want to remove from the group. For each member, enter either their **User principal name** (UPN, such as `user@contoso.com`) or their **Object ID** (a GUID like `aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb`). Enter one member per row. Then save the file.
 7. On the **Bulk remove group members** page, under **Upload your csv file**, browse to the file. When you select the file, validation of the CSV file starts.
 8. When the file contents are validated, the bulk remove page displays **File uploaded successfully**. If there are errors, you must fix them before you can submit the job.
@@ -102,7 +102,7 @@ For more information about bulk operations limitations, see Bulk removal service
 
 You can see the status of all of your pending bulk requests in the **Bulk operation results** page.
 
-![Screenshot that shows the Check status option on the Bulk operation results page.](media/groups-bulk-remove-members/bulk-center.png)
+![Screenshot that shows the Check status option on the Bulk operation results page.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-bulk-remove-members/bulk-center.png)
 
 For details about each line item within the bulk operation, select the values under the **# Success**, **# Failure**, or **Total Requests** columns. If failures occurred, the reasons for failure are listed.
 
@@ -110,4 +110,4 @@ For details about each line item within the bulk operation, select the values un
 
 Note
 
-When performing bulk operations, such as import or create, you can encounter a problem if the bulk operation doesn't complete within the hour. To work around this issue, we recommend splitting the number of records processed per batch. For example, before starting an export you could limit the result set by filtering on a group type or user name to reduce the size of the results. By refining your filters, essentially you limit the data returned by the bulk operation. For more information, see [Bulk operations service limitations](../../fundamentals/bulk-operations-service-limitations).
+When performing bulk operations, such as import or create, you can encounter a problem if the bulk operation doesn't complete within the hour. To work around this issue, we recommend splitting the number of records processed per batch. For example, before starting an export you could limit the result set by filtering on a group type or user name to reduce the size of the results. By refining your filters, essentially you limit the data returned by the bulk operation. For more information, see [Bulk operations service limitations](../../fundamentals/bulk-operations-service-limitations.md).

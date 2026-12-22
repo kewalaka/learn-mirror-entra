@@ -46,7 +46,7 @@ These companies face challenges in migrating mailboxes from on-premises to cloud
 
 This scenario provides a solution using existing Microsoft toolset to set up Hybrid configurations and subsequent mailbox migrations.
 
-[![Diagram of the parallel hybrid migration scenario.](media/parallel-hybrid-migration/parallel-hybrid-1.png)](media/parallel-hybrid-migration/parallel-hybrid-1.png#lightbox)
+[![Diagram of the parallel hybrid migration scenario.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/parallel-hybrid-migration/parallel-hybrid-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/parallel-hybrid-migration/parallel-hybrid-1.png#lightbox)
 
 ## Prerequisites
 
@@ -55,9 +55,9 @@ This scenario provides a solution using existing Microsoft toolset to set up Hyb
 - Users in your on-premises Active Directory should be in their own organizational unit (OU).
 - Each Microsoft Entra Connect Server has its synchronization rules scoped to individual OUs.
 - All of the migrating tenants primary domains must be added and verified in Microsoft 365.
-- You should be familiar with [Exchange hybrid deployments](/en-us/exchange/exchange-hybrid).
-- Ensure that you meet the [Microsoft Entra Connect prerequisites](how-to-connect-install-prerequisites).
-- Ensure that you meet the [prerequisites for the Hybrid Configuration Wizard](/en-us/exchange/hybrid-deployment-prerequisites).
+- You should be familiar with [Exchange hybrid deployments](https://learn.microsoft.com/en-us/exchange/exchange-hybrid).
+- Ensure that you meet the [Microsoft Entra Connect prerequisites](how-to-connect-install-prerequisites.md).
+- Ensure that you meet the [prerequisites for the Hybrid Configuration Wizard](https://learn.microsoft.com/en-us/exchange/hybrid-deployment-prerequisites).
 
 ## Parallel Hybrid Migration
 
@@ -65,32 +65,32 @@ The following outlines the steps for the multi-organizational on-premises Exchan
 
 ### Step 1 - Microsoft Entra Connect
 
-1. On each of the [virtual machines](/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-machine-in-hyper-v?tabs=hyper-v-manager) that were created, [download](https://www.microsoft.com/download/details.aspx?id=47594) Microsoft Entra Connect.
-2. Install Microsoft Entra Connect using [custom settings](how-to-connect-install-custom).
-3. Configure scoping to the source [on-premises Organizational Unit](how-to-connect-sync-configure-filtering#organizational-unitbased-filtering) that corresponds to the tenant you're synchronizing Microsoft Entra Connect with.
+1. On each of the [virtual machines](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-machine-in-hyper-v?tabs=hyper-v-manager) that were created, [download](https://www.microsoft.com/download/details.aspx?id=47594) Microsoft Entra Connect.
+2. Install Microsoft Entra Connect using [custom settings](how-to-connect-install-custom.md).
+3. Configure scoping to the source [on-premises Organizational Unit](how-to-connect-sync-configure-filtering.md#organizational-unitbased-filtering) that corresponds to the tenant you're synchronizing Microsoft Entra Connect with.
 
-    [![Screenshot of scoping OU.](media/parallel-hybrid-migration/scope-1.png)](media/parallel-hybrid-migration/scope-1.png#lightbox)
+    [![Screenshot of scoping OU.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/parallel-hybrid-migration/scope-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/parallel-hybrid-migration/scope-1.png#lightbox)
 4. Enable **Exchange Hybrid deployment** and **Password hash synchronization**
 
-    [![Screenshot of optional features.](media/parallel-hybrid-migration/features-1.png)](media/parallel-hybrid-migration/features-1.png#lightbox)
-5. Follow the [post installation tasks](how-to-connect-post-installation) for Microsoft Entra Connect.
+    [![Screenshot of optional features.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/parallel-hybrid-migration/features-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/parallel-hybrid-migration/features-1.png#lightbox)
+5. Follow the [post installation tasks](how-to-connect-post-installation.md) for Microsoft Entra Connect.
 6. Verify all of the users are synchronized to the target tenant.
 
 ### Step 2 - Hybrid Configuration Wizard
 
 Once you've configured the Microsoft Entra Connect servers and synchronization has completed, use the following steps to download and configure the Exchange Hybrid Configuration Wizard.
 
-1. On each of the virtual machines, [download](https://aka.ms/hybridwizard) and install the [Hybrid Configuration Wizard](/en-us/exchange/hybrid-deployment/deploy-hybrid).
-2. On the installation, select [Minimal Hybrid](/en-us/exchange/mailbox-migration/use-minimal-hybrid-to-quickly-migrate).
+1. On each of the virtual machines, [download](https://aka.ms/hybridwizard) and install the [Hybrid Configuration Wizard](https://learn.microsoft.com/en-us/exchange/hybrid-deployment/deploy-hybrid).
+2. On the installation, select [Minimal Hybrid](https://learn.microsoft.com/en-us/exchange/mailbox-migration/use-minimal-hybrid-to-quickly-migrate).
 
-    [![Screenshot of minimal hybrid.](media/parallel-hybrid-migration/minimal-hybrid-1.png)](media/parallel-hybrid-migration/minimal-hybrid-1.png#lightbox)
+    [![Screenshot of minimal hybrid.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/parallel-hybrid-migration/minimal-hybrid-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/parallel-hybrid-migration/minimal-hybrid-1.png#lightbox)
 
-For additional information on Exchange Hybrid, see [Exchange hybrid deployments](/en-us/exchange/exchange-hybrid)
+For additional information on Exchange Hybrid, see [Exchange hybrid deployments](https://learn.microsoft.com/en-us/exchange/exchange-hybrid)
 
 ### Step 3 - Exchange Administrative Center
 
-1. In [Exchange Admin Center](/en-us/exchange/exchange-admin-center), go to Migration and select the users to be migrated. You can access the EAC using the URL https://admin.exchange.microsoft.com/
-2. [Migrate users](/en-us/exchange/troubleshoot/move-or-migrate-mailboxes/migrate-data-with-admin-center).
+1. In [Exchange Admin Center](https://learn.microsoft.com/en-us/exchange/exchange-admin-center), go to Migration and select the users to be migrated. You can access the EAC using the URL https://admin.exchange.microsoft.com/
+2. [Migrate users](https://learn.microsoft.com/en-us/exchange/troubleshoot/move-or-migrate-mailboxes/migrate-data-with-admin-center).
 3. Complete migration batches after mailboxes are fully transferred.
 
 Note

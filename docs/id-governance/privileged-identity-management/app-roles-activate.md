@@ -40,11 +40,11 @@ Microsoft Entra Privileged Identity Management (PIM) for app roles is in preview
 ## Prerequisites
 
 - A Microsoft Entra ID Governance license.
-- An eligible app role assignment, either assigned directly or through a group. For information about assignments, see [Assign app roles in PIM](app-roles-assign).
+- An eligible app role assignment, either assigned directly or through a group. For information about assignments, see [Assign app roles in PIM](app-roles-assign.md).
 
 ## Activate a role
 
-When you need to take on an app role, you can request activation by using the **My roles** navigation option in PIM. The [app role's settings](app-roles-settings) determine the requirements for activation.
+When you need to take on an app role, you can request activation by using the **My roles** navigation option in PIM. The [app role's settings](app-roles-settings.md) determine the requirements for activation.
 
 If your eligibility comes from a group's eligible app role assignment, you activate the role for yourself. Your activation doesn't activate the role for the whole group or its other members.
 
@@ -61,7 +61,7 @@ If your eligibility comes from a group's eligible app role assignment, you activ
 
     The **Status** tab shows progress through request processing, validation, and completion. Wait for the stages to finish. The status panel indicates that the PIM page refreshes automatically after completion.
 
-If the [role requires approval](app-roles-approval-workflow) to activate, use **Pending requests** to view the status of your request while it awaits review. The request list shows **Pending approval** for a request awaiting a decision.
+If the [role requires approval](app-roles-approval-workflow.md) to activate, use **Pending requests** to view the status of your request while it awaits review. The request list shows **Pending approval** for a request awaiting a decision.
 
 After activation, select **My roles** &gt; **Active assignments** to review your active app roles. An activated assignment shows **Activated** in the **State** column and its **End time**.
 

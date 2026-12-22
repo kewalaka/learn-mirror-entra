@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 Welcome! This probably isn't the page you were expecting. While we work on a fix, this link should take you to the right article:
 
 > 
-> [Quickstart: Call an ASP.NET Core web API that is protected by the Microsoft identity platform](quickstart-web-api-aspnet-protect-api)
+> [Quickstart: Call an ASP.NET Core web API that is protected by the Microsoft identity platform](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-api-aspnet-protect-api)
 
 We apologize for the inconvenience and appreciate your patience while we work to get this resolved.
 
@@ -45,7 +45,7 @@ The following quickstart uses a ASP.NET Core web API code sample to demonstrate 
 ## Prerequisites
 
 - Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- [Microsoft Entra tenant](quickstart-create-new-tenant)
+- [Microsoft Entra tenant](quickstart-create-new-tenant.md)
 - A minimum requirement of [.NET 6.0 SDK](https://dotnet.microsoft.com/download/dotnet)
 - [Visual Studio 2022](https://visualstudio.microsoft.com/vs/) or [Visual Studio Code](https://code.visualstudio.com/)
 
@@ -53,7 +53,7 @@ The following quickstart uses a ASP.NET Core web API code sample to demonstrate 
 
 First, register the web API in your Microsoft Entra tenant and add a scope by following these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations**.
 3. Select **New registration**.
 4. For **Name**, enter a name for the application. For example, enter **AspNetCoreWebApi-Quickstart**. Users of the app will see this name, and can be changed later.
@@ -222,4 +222,4 @@ namespace webapi.Controllers
 
 ## Help and support
 
-If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options).
+If you need help, want to report an issue, or want to learn about your support options, see [Help and support for developers](developer-support-help-options.md).

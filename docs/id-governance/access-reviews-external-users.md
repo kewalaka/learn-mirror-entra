@@ -37,7 +37,7 @@ This article describes features and methods that allow you to pinpoint and selec
 
 Note
 
-A valid Microsoft Entra ID P2 or Microsoft Entra ID Governance, Enterprise Mobility + Security E5 paid, or trial license is required to use Microsoft Entra access reviews. For more information, see [Microsoft Entra editions](../fundamentals/licensing).
+A valid Microsoft Entra ID P2 or Microsoft Entra ID Governance, Enterprise Mobility + Security E5 paid, or trial license is required to use Microsoft Entra access reviews. For more information, see [Microsoft Entra editions](../fundamentals/licensing.md).
 
 ## Why review users from external organizations in your tenant?
 
@@ -45,7 +45,7 @@ In most organizations, end-users initiate the process of inviting business partn
 
 ## Use Entitlement Management to grant and revoke access
 
-Entitlement management features enable the [automated lifecycle of external identities](entitlement-management-external-users#manage-the-lifecycle-of-external-users) with access to resources. By establishing processes and procedures to manage access through Entitlement Management, and publishing resources through Access Packages, keeping track of external user access to resources becomes a far less complicated problem to solve. When managing access through [Entitlement Management Access Packages](entitlement-management-overview) in Microsoft Entra ID, your organization can centrally define and manage access for your users, and users from partner organizations alike. Entitlement Management uses approvals and assignments of Access Packages to track where external users have requested and been assigned access. If an external user loses all of their assignments, Entitlement Management can remove these external users automatically from the tenant.
+Entitlement management features enable the [automated lifecycle of external identities](entitlement-management-external-users.md#manage-the-lifecycle-of-external-users) with access to resources. By establishing processes and procedures to manage access through Entitlement Management, and publishing resources through Access Packages, keeping track of external user access to resources becomes a far less complicated problem to solve. When managing access through [Entitlement Management Access Packages](entitlement-management-overview.md) in Microsoft Entra ID, your organization can centrally define and manage access for your users, and users from partner organizations alike. Entitlement Management uses approvals and assignments of Access Packages to track where external users have requested and been assigned access. If an external user loses all of their assignments, Entitlement Management can remove these external users automatically from the tenant.
 
 ## Find guests not invited through Entitlement Management
 
@@ -63,7 +63,7 @@ The script previously referenced is a sample script that checks for group member
 
 ## Review resources used by external identities
 
-If you have external identities using resources such as Teams or other applications not yet governed by Entitlement Management, you might want to review access to these resources regularly, too. Microsoft Entra [Access Reviews](create-access-review) gives you the ability to review external identities’ access by either letting the resource owner, external identities themselves, or another delegated person you trust attest to whether continued access is required. Access Reviews target a resource and create a review activity scoped to either Everyone who has access to the resource or Guest users only. The reviewer then sees the resulting list of users they need to review – either all users, including employees of your organization or external identities only.
+If you have external identities using resources such as Teams or other applications not yet governed by Entitlement Management, you might want to review access to these resources regularly, too. Microsoft Entra [Access Reviews](create-access-review.md) gives you the ability to review external identities’ access by either letting the resource owner, external identities themselves, or another delegated person you trust attest to whether continued access is required. Access Reviews target a resource and create a review activity scoped to either Everyone who has access to the resource or Guest users only. The reviewer then sees the resulting list of users they need to review – either all users, including employees of your organization or external identities only.
 
 Establishing a resource owner-driven review culture helps govern access for external identities. Resource owners, accountable for access, availability, and security of the information they own, are in most cases your best audience to drive decisions around access to their resources and are closer to the users who access them than central IT or a sponsor who manages many externals.
 
@@ -73,24 +73,24 @@ Users that no longer have access to any resources in your tenant can be removed 
 
 To create an Access Review for external identities, you'd follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups**.
 3. Search for the group that contains members that are external identities that don't have access to resources in your tenant and make note of this group. To automate creating a group with members that fit this criteria, see: [Gathering information around external identity proliferation](https://github.com/microsoft/access-reviews-samples/tree/master/ExternalIdentityUse).
 4. Browse to **ID Governance** &gt; **Access Reviews**.
 5. Select **+ New access review**.
 6. Select **Teams + Groups** and then select the group you noted earlier that contains the external identities to set the **Review scope**.
-7. Set the **Scope** as **Guest users only**. [![Screenshot of limiting the scope of the review to guest users only.](media/access-reviews-external-users/guest-users-only.png)](media/access-reviews-external-users/guest-users-only.png#lightbox)
-8. In the **Upon completion settings** section, you can select **Block users from signing-in for 30 days, then remove user from the tenant** under the **Action to apply on denied users** option. For more information, see: [Disable and delete external identities with Microsoft Entra access reviews](access-reviews-external-users#disable-and-delete-external-identities-with-microsoft-entra-access-reviews).
-9. After the access review is created, the guest user must certify their access before the review finishes. This is done by the guest approving or not approving their access within the My Access portal. For a full step-by-step guide, see: [Review access to groups and applications in access reviews](perform-access-review).
+7. Set the **Scope** as **Guest users only**. [![Screenshot of limiting the scope of the review to guest users only.](https://learn.microsoft.com/en-us/entra/id-governance/media/access-reviews-external-users/guest-users-only.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/access-reviews-external-users/guest-users-only.png#lightbox)
+8. In the **Upon completion settings** section, you can select **Block users from signing-in for 30 days, then remove user from the tenant** under the **Action to apply on denied users** option. For more information, see: [Disable and delete external identities with Microsoft Entra access reviews](access-reviews-external-users.md#disable-and-delete-external-identities-with-microsoft-entra-access-reviews).
+9. After the access review is created, the guest user must certify their access before the review finishes. This is done by the guest approving or not approving their access within the My Access portal. For a full step-by-step guide, see: [Review access to groups and applications in access reviews](perform-access-review.md).
 
 When the review finishes, the **Results** page shows an overview of the response given by every external identity. You can choose to apply results automatically and let Access Reviews disable and delete them. Alternatively, you can look through the responses given and decide whether you want to remove a user’s access or follow-up with them and get additional information before making a decision. If some users still have access to resources that you haven't reviewed yet, you can use the review as part of your discovery and enrich your next review and attestation cycle.
 
-For a detailed step-by-step guide, see: [Create an access review of groups and applications in Microsoft Entra ID](create-access-review).
+For a detailed step-by-step guide, see: [Create an access review of groups and applications in Microsoft Entra ID](create-access-review.md).
 
 ## Disable and delete external identities with Microsoft Entra access reviews
 
 In addition to the option of removing unwanted external identities from resources such as groups or applications, Microsoft Entra access reviews can block external identities from signing-in to your tenant and delete the external identities from your tenant after 30 days. Once you select **Block user from signing-in for 30 days, then remove user from the tenant**, the review stays in the “applying” state for 30 days. During this period, you can't view or configure settings, results, reviewers, or audit logs under the current review.
 
-![upon completion settings](media/access-reviews-external-users/upon-completion-settings.png)
+![upon completion settings](https://learn.microsoft.com/en-us/entra/id-governance/media/access-reviews-external-users/upon-completion-settings.png)
 
 This setting allows you to identify, block, and delete external identities from your Microsoft Entra tenant. External identities who are reviewed and denied continued access by the reviewer will be blocked and deleted, irrespective of the resource access or group membership they have. This setting is best used as a last step after you validate that the external users in-review no longer carry resource access and can safely be removed from your tenant. You can also use this setting if you want to make sure they're removed, regardless of their current access. The “Disable and delete” feature blocks the external user first, taking away their ability to sign in to your tenant and accessing resources. Resource access isn't revoked in this stage, and in case you wanted to reinstantiate the external user, their ability to sign in can be reconfigured. Upon no further action, a blocked external identity will be deleted from the directory after 30 days, removing the account and their access.

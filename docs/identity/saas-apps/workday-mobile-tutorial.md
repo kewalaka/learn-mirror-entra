@@ -48,13 +48,13 @@ In this article, you’ll learn how to integrate Microsoft Entra ID, Conditional
 To get started:
 
 - Integrate Workday with Microsoft Entra ID.
-- Read [Microsoft Entra single sign-on (SSO) integration with Workday](workday-tutorial).
+- Read [Microsoft Entra single sign-on (SSO) integration with Workday](workday-tutorial.md).
 
 ## Scenario description
 
 In this article, you configure and test Microsoft Entra Conditional Access policies and Intune with Workday Mobile Application.
 
-For enabling single sign-on (SSO), you can configure Workday Federated application with Microsoft Entra ID. For more information, see [Microsoft Entra single sign-on (SSO) integration with Workday](workday-tutorial).
+For enabling single sign-on (SSO), you can configure Workday Federated application with Microsoft Entra ID. For more information, see [Microsoft Entra single sign-on (SSO) integration with Workday](workday-tutorial.md).
 
 Note
 
@@ -79,7 +79,7 @@ Activate pending security policy changes by running **Activate Pending Security 
 
 To apply Conditional Access to Workday Mobile Application, you must open the app in an external browser. In **Edit Tenant Setup - Security**, select **Enable Mobile Browser SSO for Native Apps**. This requires a browser approved by Intune to be installed on the device for iOS, and in the work profile for Android.
 
-![Screenshot of Workday Mobile Browser sign-in.](media/workday-tutorial/mobile-browser.png)
+![Screenshot of Workday Mobile Browser sign-in.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workday-tutorial/mobile-browser.png)
 
 ## Set up Conditional Access policy
 
@@ -97,7 +97,7 @@ Workday App doesn't support the following:
 
 To set up Workday as a managed device, perform the following steps:
 
-![Screenshot of Managed Devices Only and Cloud apps or actions.](media/workday-tutorial/managed-devices-only.png)
+![Screenshot of Managed Devices Only and Cloud apps or actions.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workday-tutorial/managed-devices-only.png)
 
 1. Select **Home** &gt; **Microsoft Intune** &gt; **Conditional Access-Policies**. Then select **Managed Devices Only**.
 2. In **Managed Devices Only**, under **Name**, select **Managed Devices Only** and then select **Cloud apps or actions**.
@@ -127,7 +127,7 @@ For **Grant** access, perform the following steps:
 
 To ensure that iOS devices are only able to sign in through Workday managed by mobile device management, you must block the App Store app by adding **com.workday.workdayapp** to the list of restricted apps. This ensures that only devices that have Workday installed through the company portal can access Workday. For the browser, devices are only able to access Workday if the device is managed by Intune and is using a managed browser.
 
-![Screenshot of iOS device compliance policy.](media/workday-tutorial/ios-policy.png)
+![Screenshot of iOS device compliance policy.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workday-tutorial/ios-policy.png)
 
 ## Set up Intune app configuration policies
 

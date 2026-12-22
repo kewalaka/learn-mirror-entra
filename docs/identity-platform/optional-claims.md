@@ -40,11 +40,11 @@ You can configure optional claims for your application through the Microsoft Ent
 ## Prerequisites
 
 - An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- Completion of [Quickstart: Register an application](quickstart-register-app)
+- Completion of [Quickstart: Register an application](quickstart-register-app.md)
 
 ## Configure optional claims in your application
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations**.
 3. Choose the application for which you want to configure optional claims based on your scenario and desired outcome.
 
@@ -110,7 +110,7 @@ If supported by a specific claim, you can also modify the behavior of the option
 
 ## Configure directory extension optional claims
 
-In addition to the standard optional claims set, you can also configure tokens to include Microsoft Graph extensions. For more information, see [Add custom data to resources using extensions](/en-us/graph/extensibility-overview).
+In addition to the standard optional claims set, you can also configure tokens to include Microsoft Graph extensions. For more information, see [Add custom data to resources using extensions](https://learn.microsoft.com/en-us/graph/extensibility-overview).
 
 Important
 
@@ -130,7 +130,7 @@ This section covers the configuration options under optional claims for changing
 
 Important
 
-The number of groups emitted in a token are limited to 150 for SAML assertions and 200 for JWT, including nested groups. For more information about group limits and important caveats for group claims from on-premises attributes, see [Configure group claims for applications](../identity/hybrid/connect/how-to-connect-fed-group-claims).
+The number of groups emitted in a token are limited to 150 for SAML assertions and 200 for JWT, including nested groups. For more information about group limits and important caveats for group claims from on-premises attributes, see [Configure group claims for applications](../identity/hybrid/connect/how-to-connect-fed-group-claims.md).
 
 Complete the following steps to configure groups optional claims using the Azure portal:
 
@@ -273,7 +273,7 @@ There are multiple options available for updating the properties on an applicati
 
 - You can use the Azure portal
 - You can use the manifest.
-- It's also possible to write an application that uses the [Microsoft Graph API](/en-us/graph/use-the-api) to update your application. The [OptionalClaims](/en-us/graph/api/resources/optionalclaims) type in the Microsoft Graph API reference guide can help you with configuring the optional claims.
+- It's also possible to write an application that uses the [Microsoft Graph API](https://learn.microsoft.com/en-us/graph/use-the-api) to update your application. The [OptionalClaims](https://learn.microsoft.com/en-us/graph/api/resources/optionalclaims) type in the Microsoft Graph API reference guide can help you with configuring the optional claims.
 
 In the following example, the Azure portal and manifest are used to add optional claims to the access, ID, and SAML tokens intended for your application. Different optional claims are added to each type of token that the application can receive:
 
@@ -294,7 +294,7 @@ Configure claims in the manifest:
 
 1. Select the application for which you want to configure optional claims.
 2. Under **Manage**, select **Manifest** to open the inline manifest editor.
-3. You can directly edit the manifest using this editor. The manifest follows the schema for the [Application entity](reference-app-manifest), and automatically formats the manifest once saved. New elements are added to the `optionalClaims` property.
+3. You can directly edit the manifest using this editor. The manifest follows the schema for the [Application entity](reference-app-manifest.md), and automatically formats the manifest once saved. New elements are added to the `optionalClaims` property.
 
     ```json
     "optionalClaims": {
@@ -358,7 +358,7 @@ To configure the application manifest:
     ```
 5. Select **Save**.
 
-Alternatively, use the Microsoft Graph [Update application](/en-us/graph/api/application-update) API. Replace `{applicationObjectId}` with the object ID of the application registration. Include any existing optional claim configuration that you want to retain in the request body.
+Alternatively, use the Microsoft Graph [Update application](https://learn.microsoft.com/en-us/graph/api/application-update) API. Replace `{applicationObjectId}` with the object ID of the application registration. Include any existing optional claim configuration that you want to retain in the request body.
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/applications/{applicationObjectId}
@@ -379,7 +379,7 @@ Content-Type: application/json
 }
 ```
 
-For more information about the SAML claim, see [authnmethodreferences](single-sign-on-saml-protocol#authnmethodreferences).
+For more information about the SAML claim, see [authnmethodreferences](single-sign-on-saml-protocol.md#authnmethodreferences).
 
 ### Configure the AMR claim for an OIDC application
 

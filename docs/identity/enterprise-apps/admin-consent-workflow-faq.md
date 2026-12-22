@@ -54,7 +54,7 @@ No, requestors are only able to receive updates using email notifications.
 
 ## As a reviewer, is it possible to approve the application, but not for everyone?
 
-If you're concerned about granting admin consent and allowing all users in the tenant to use the application, you should deny the request. You can then manually grant admin consent by restricting access to the application. Configure the application to require user assignment, and assign users or groups to the application to restrict access. For more information, see [Methods for assigning users and groups](assign-user-or-group-access-portal).
+If you're concerned about granting admin consent and allowing all users in the tenant to use the application, you should deny the request. You can then manually grant admin consent by restricting access to the application. Configure the application to require user assignment, and assign users or groups to the application to restrict access. For more information, see [Methods for assigning users and groups](assign-user-or-group-access-portal.md).
 
 ## I have an application that requires user assignment. A user that I assigned to an application is being asked to request admin consent instead of being able to consent themselves. Why is that?
 

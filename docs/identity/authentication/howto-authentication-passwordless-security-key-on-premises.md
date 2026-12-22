@@ -41,7 +41,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Passwordless security key sign-in to on-premises resources - Microsoft Entra ID
 
-This topic shows how to enable passwordless authentication to on-premises resources for environments with devices that run Windows 10 version 2004 or later. Devices can be *Microsoft Entra joined* or *Microsoft Entra hybrid joined*. This passwordless authentication functionality provides seamless single sign-on (SSO) to on-premises resources when you use Microsoft-compatible security keys, or with [Windows Hello for Business Cloud trust](/en-us/windows/security/identity-protection/hello-for-business/hello-hybrid-cloud-kerberos-trust).
+This topic shows how to enable passwordless authentication to on-premises resources for environments with devices that run Windows 10 version 2004 or later. Devices can be *Microsoft Entra joined* or *Microsoft Entra hybrid joined*. This passwordless authentication functionality provides seamless single sign-on (SSO) to on-premises resources when you use Microsoft-compatible security keys, or with [Windows Hello for Business Cloud trust](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-hybrid-cloud-kerberos-trust).
 
 ## Use SSO to sign in to on-premises resources by using FIDO2 keys
 
@@ -49,7 +49,7 @@ Microsoft Entra ID can issue Kerberos ticket-granting tickets (TGTs) for one or 
 
 A Microsoft Entra Kerberos server object is created in your on-premises Active Directory instance and then securely published to Microsoft Entra ID by using Microsoft Entra Connect. The object isn't associated with any physical servers. It's simply a resource that can be used by Microsoft Entra ID to generate Kerberos TGTs for your Active Directory domain.
 
-[![Diagram showing how to get a TGT from Microsoft Entra ID and Active Directory Domain Services.](media/howto-authentication-passwordless-on-premises/fido2-ticket-granting-ticket-exchange-process.png)](media/howto-authentication-passwordless-on-premises/fido2-ticket-granting-ticket-exchange-process.png#lightbox)
+[![Diagram showing how to get a TGT from Microsoft Entra ID and Active Directory Domain Services.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-authentication-passwordless-on-premises/fido2-ticket-granting-ticket-exchange-process.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-authentication-passwordless-on-premises/fido2-ticket-granting-ticket-exchange-process.png#lightbox)
 
 1. A user signs in to a Windows 10 device with an FIDO2 security key and authenticates to Microsoft Entra ID.
 2. Microsoft Entra ID checks the directory for a Kerberos Server key that matches the user's on-premises Active Directory domain.
@@ -61,7 +61,7 @@ A Microsoft Entra Kerberos server object is created in your on-premises Active D
 
 ## Prerequisites
 
-Before you begin the procedures in this article, your organization must complete the instructions in [Enable passkeys (FIDO2) for your organization](howto-authentication-passwordless-security-key).
+Before you begin the procedures in this article, your organization must complete the instructions in [Enable passkeys (FIDO2) for your organization](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-security-key).
 
 You must also meet the following system requirements:
 
@@ -70,11 +70,11 @@ You must also meet the following system requirements:
 
     - [Windows Server 2016](https://support.microsoft.com/help/4534307/windows-10-update-kb4534307)
     - [Windows Server 2019](https://support.microsoft.com/help/4534321/windows-10-update-kb4534321)
-- AES256\_HMAC\_SHA1 must be enabled when **Network security: Configure encryption types allowed for Kerberos** policy is [configured](/en-us/windows/security/threat-protection/security-policy-settings/network-security-configure-encryption-types-allowed-for-kerberos) on domain controllers.
+- AES256\_HMAC\_SHA1 must be enabled when **Network security: Configure encryption types allowed for Kerberos** policy is [configured](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-configure-encryption-types-allowed-for-kerberos) on domain controllers.
 - Have the credentials required to complete the steps in the scenario:
 
     - An Active Directory user who is a member of the Domain Admins group for a domain and a member of the Enterprise Admins group for a forest. Referred to as **$domainCred**.
-    - A Microsoft Entra user with the [Hybrid Identity Administrators](../role-based-access-control/permissions-reference#hybrid-identity-administrator) role. Referred to as **$cloudCred**.
+    - A Microsoft Entra user with the [Hybrid Identity Administrators](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role. Referred to as **$cloudCred**.
 - Users must have the following Microsoft Entra attributes populated through Microsoft Entra Connect:
 
     - `onPremisesSamAccountName` (`accountName` in Microsoft Entra Connect)
@@ -331,7 +331,7 @@ We are working on this capability for the general availability (GA) release of t
 
 ### Where can I go to find compliant security keys?
 
-For information about compliant security keys, see [FIDO2 security keys](concept-authentication-passkeys-fido2).
+For information about compliant security keys, see [FIDO2 security keys](concept-authentication-passkeys-fido2.md).
 
 ### What can I do if I lose my security key?
 
@@ -358,7 +358,7 @@ Yes, you can have up to 1,010 groups per token.
 
 ### How do I resolve `Failed to read secrets` error when running `AzureADHybridAuthenticationManagement` module commands?
 
-Temporarily disable [FIPS Policy](/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/system-cryptography-use-fips-compliant-algorithms-for-encryption-hashing-and-signing). FIPS policy can be re-enabled after performing the steps with the `AzureADHybridAuthenticationManagement` module. If error persists after disabling FIPS policy, ensure account being used has default administrative permissions.
+Temporarily disable [FIPS Policy](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/system-cryptography-use-fips-compliant-algorithms-for-encryption-hashing-and-signing). FIPS policy can be re-enabled after performing the steps with the `AzureADHybridAuthenticationManagement` module. If error persists after disabling FIPS policy, ensure account being used has default administrative permissions.
 
 ### Do FIDO2 security keys work in a Windows login with RODC present in the hybrid environment?
 

@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Envi MMIS single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of Envi MMIS into Microsoft Entra ID, you need to add Envi MMIS from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Envi MMIS** in the search box.
 4. Select **Envi MMIS** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Envi MMIS
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with Envi MMIS, perform the following 
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Envi MMIS** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, If you wish to configure the application in **IDP** initiated mode, perform the following steps:
 
     1. In the **Identifier** text box, type a URL using the following pattern: `https://www.<CUSTOMER DOMAIN>.com/Account`
@@ -106,40 +106,40 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign-on URL. Contact [Envi MMIS Client support team](mailto:support@ioscorp.com) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. On the **Set-up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 8. On the **Set up Envi MMIS** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Envi MMIS SSO
 
 1. In a different web browser window, sign into your Envi MMIS site as an administrator.
 2. Select **My Domain** tab.
 
-    ![Screenshot that shows the &quot;User&quot; menu with &quot;My Domain&quot; selected.](media/envimmis-tutorial/domain.png)
+    ![Screenshot that shows the &quot;User&quot; menu with &quot;My Domain&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/envimmis-tutorial/domain.png)
 3. Select **Edit**.
 
-    ![Screenshot that shows the &quot;Edit&quot; button selected.](media/envimmis-tutorial/edit-icon.png)
+    ![Screenshot that shows the &quot;Edit&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/envimmis-tutorial/edit-icon.png)
 4. Select **Use remote authentication** checkbox and then select **HTTP Redirect** from the **Authentication Type** dropdown.
 
-    ![Screenshot that shows the &quot;Details&quot; tab with &quot;Use remote authentication&quot; checked and &quot;H T T P Redirect&quot; selected.](media/envimmis-tutorial/details.png)
+    ![Screenshot that shows the &quot;Details&quot; tab with &quot;Use remote authentication&quot; checked and &quot;H T T P Redirect&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/envimmis-tutorial/details.png)
 5. Select **Resources** tab and then select **Upload Metadata**.
 
-    ![Screenshot that shows the &quot;Resources&quot; tab with the &quot;Upload Metadata&quot; action selected.](media/envimmis-tutorial/metadata.png)
+    ![Screenshot that shows the &quot;Resources&quot; tab with the &quot;Upload Metadata&quot; action selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/envimmis-tutorial/metadata.png)
 6. In the **Upload Metadata** pop-up, perform the following steps:
 
-    ![Screenshot that shows the &quot;Upload Metadata&quot; pop-up with the &quot;File&quot; option selected and the &quot;choose file&quot; icon and &quot;OK&quot; button highlighted.](media/envimmis-tutorial/file.png)
+    ![Screenshot that shows the &quot;Upload Metadata&quot; pop-up with the &quot;File&quot; option selected and the &quot;choose file&quot; icon and &quot;OK&quot; button highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/envimmis-tutorial/file.png)
 
     1. Select **File** option from the **Upload From** dropdown.
     2. Upload the downloaded metadata file from Azure portal by selecting the **choose file icon**.
     3. Select **Ok**.
 7. After uploading the downloaded metadata file, the fields gets populated automatically. Select **Update**.
 
-    ![Configure Single Sign-On Save button](media/envimmis-tutorial/fields.png)
+    ![Configure Single Sign-On Save button](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/envimmis-tutorial/fields.png)
 
 ### Create Envi MMIS test user
 
@@ -150,13 +150,13 @@ To enable Microsoft Entra users to sign in to Envi MMIS, they must be provisione
 1. Sign in to your Envi MMIS company site as an administrator.
 2. Select **User List** tab.
 
-    ![Screenshot that shows the &quot;User&quot; menu with &quot;User List&quot; selected.](media/envimmis-tutorial/list.png)
+    ![Screenshot that shows the &quot;User&quot; menu with &quot;User List&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/envimmis-tutorial/list.png)
 3. Select **Add User** button.
 
-    ![Screenshot that shows the &quot;Users&quot; section with the &quot;Add User&quot; button selected.](media/envimmis-tutorial/user.png)
+    ![Screenshot that shows the &quot;Users&quot; section with the &quot;Add User&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/envimmis-tutorial/user.png)
 4. In the **Add User** section, perform the following steps:
 
-    ![Screenshot that shows to Add Employee.](media/envimmis-tutorial/add-user.png)
+    ![Screenshot that shows to Add Employee.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/envimmis-tutorial/add-user.png)
 
     1. In the **User Name** textbox, type the username of Britta Simon account like **brittasimon@contoso.com**.
     2. In the **First Name** textbox, type the first name of BrittaSimon like **Britta**.

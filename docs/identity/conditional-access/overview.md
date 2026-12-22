@@ -36,9 +36,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Modern security extends beyond an organization's network perimeter to include user and device identity. Organizations now use identity-driven signals as part of their access control decisions. Microsoft Entra Conditional Access brings signals together, to make decisions, and enforce organizational policies. Conditional Access is Microsoft's [Zero Trust policy engine](/en-us/security/zero-trust/deploy/identity) taking signals from various sources into account when enforcing policy decisions.
+Modern security extends beyond an organization's network perimeter to include user and device identity. Organizations now use identity-driven signals as part of their access control decisions. Microsoft Entra Conditional Access brings signals together, to make decisions, and enforce organizational policies. Conditional Access is Microsoft's [Zero Trust policy engine](https://learn.microsoft.com/en-us/security/zero-trust/deploy/identity) taking signals from various sources into account when enforcing policy decisions.
 
-[![Diagram showing concept of Conditional Access signals plus decision to enforce organizational policy.](media/common-conditional-access-media/conditional-access-signal-decision-enforcement.png)](media/common-conditional-access-media/conditional-access-signal-decision-enforcement.png#lightbox)
+[![Diagram showing concept of Conditional Access signals plus decision to enforce organizational policy.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/common-conditional-access-media/conditional-access-signal-decision-enforcement.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/common-conditional-access-media/conditional-access-signal-decision-enforcement.png#lightbox)
 
 Conditional Access policies at their simplest are if-then statements: **if** a user wants to access a resource, **then** they must complete an action. For example: If a user wants to access an application or service like Microsoft 365, then they must perform multifactor authentication to gain access.
 
@@ -57,7 +57,7 @@ Conditional Access policies are enforced after first-factor authentication is co
 
 Conditional Access uses signals from various sources to make access decisions.
 
-![Diagram that shows Conditional Access as the Zero Trust policy engine aggregating signals from various sources.](media/overview/conditional-access-central-policy-engine-zero-trust.png)
+![Diagram that shows Conditional Access as the Zero Trust policy engine aggregating signals from various sources.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/overview/conditional-access-central-policy-engine-zero-trust.png)
 
 Some of these signals include:
 
@@ -74,8 +74,8 @@ Some of these signals include:
     - Trigger different Conditional Access policies when users attempt to access specific applications.
     - Apply policies to traditional cloud apps, on-premises applications, and agent resources.
 - **Real-time and calculated risk detection**
-    - Integrates signals from [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection) to identify and remediate risky users, sign-in behavior, and agent activities.
-- **[Microsoft Defender for Cloud Apps](/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps)**
+    - Integrates signals from [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection.md) to identify and remediate risky users, sign-in behavior, and agent activities.
+- **[Microsoft Defender for Cloud Apps](https://learn.microsoft.com/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps)**
     - Monitors and controls user application access and sessions in real time. This integration improves visibility and control over access and activities in your cloud environment.
 
 ## Common decisions
@@ -94,7 +94,7 @@ Some of these signals include:
 
 ## Commonly applied policies
 
-Many organizations have [common access concerns that Conditional Access policies can help with](concept-conditional-access-policy-common), such as:
+Many organizations have [common access concerns that Conditional Access policies can help with](concept-conditional-access-policy-common.md), such as:
 
 - Requiring multifactor authentication for users with administrative roles
 - Requiring multifactor authentication for Azure management tasks
@@ -108,36 +108,36 @@ Admins can create policies from scratch or start with a template policy in the p
 
 ## Admin experience
 
-Admins with at least the [Security Reader](../role-based-access-control/permissions-reference#security-reader) role can find Conditional Access in the [Microsoft Entra admin center](https://entra.microsoft.com) under **Entra ID** &gt; **Conditional Access**.
+Admins with at least the [Security Reader](../role-based-access-control/permissions-reference.md#security-reader) role can find Conditional Access in the [Microsoft Entra admin center](https://entra.microsoft.com) under **Entra ID** &gt; **Conditional Access**.
 
-- The **Overview** page shows a summary of recent activity that relates to Conditional Access policies. Here you can see how many policies are enabled vs report-only, agent and user activity, applications, devices, and general security alerts with suggestions. [![Screenshot of the Conditional Access overview page.](media/overview/conditional-access-overview.png)](media/overview/conditional-access-overview.png#lightbox)
-- The **Coverage** tab shows a summary of applications with and without Conditional Access policy coverage over the past seven days. [![Screenshot of the Conditional Access coverage tab showing application policy coverage.](media/overview/conditional-access-coverage-tab.png)](media/overview/conditional-access-coverage-tab.png#lightbox)
-- The **Policies** page lists all of the polices in your tenant, including report-only policies and policies created by the Conditional Access Optimization Agent (if applicable). Options to filter, view "What if" scenarios, and create new policies are available here. [![Screenshot of the Conditional Access policies list page.](media/overview/conditional-access-policies-list.png)](media/overview/conditional-access-policies-list.png#lightbox)
+- The **Overview** page shows a summary of recent activity that relates to Conditional Access policies. Here you can see how many policies are enabled vs report-only, agent and user activity, applications, devices, and general security alerts with suggestions. [![Screenshot of the Conditional Access overview page.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/overview/conditional-access-overview.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/overview/conditional-access-overview.png#lightbox)
+- The **Coverage** tab shows a summary of applications with and without Conditional Access policy coverage over the past seven days. [![Screenshot of the Conditional Access coverage tab showing application policy coverage.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/overview/conditional-access-coverage-tab.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/overview/conditional-access-coverage-tab.png#lightbox)
+- The **Policies** page lists all of the polices in your tenant, including report-only policies and policies created by the Conditional Access Optimization Agent (if applicable). Options to filter, view "What if" scenarios, and create new policies are available here. [![Screenshot of the Conditional Access policies list page.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/overview/conditional-access-policies-list.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/overview/conditional-access-policies-list.png#lightbox)
 
 ### Conditional Access Optimization Agent
 
-The [Conditional Access Optimization Agent](../../security-copilot/conditional-access-agent-optimization) with Microsoft Security Copilot suggests new policies and changes to existing ones based on Zero Trust principles and Microsoft best practices. With one click, apply the suggestion to automatically update or create a Conditional Access policy. The agent needs at least the Microsoft Entra ID P1 license and [security compute units (SCU)](/en-us/copilot/security/manage-usage).
+The [Conditional Access Optimization Agent](../../security-copilot/conditional-access-agent-optimization.md) with Microsoft Security Copilot suggests new policies and changes to existing ones based on Zero Trust principles and Microsoft best practices. With one click, apply the suggestion to automatically update or create a Conditional Access policy. The agent needs at least the Microsoft Entra ID P1 license and [security compute units (SCU)](https://learn.microsoft.com/en-us/copilot/security/manage-usage).
 
 ## License requirements
 
 Using this feature requires Microsoft Entra ID P1 licenses. To find the right license for your requirements, see [Compare generally available features of Microsoft Entra ID](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing).
 
-Customers with [Microsoft 365 Business Premium licenses](/en-us/office365/servicedescriptions/office-365-service-descriptions-technet-library) can also use Conditional Access features.
+Customers with [Microsoft 365 Business Premium licenses](https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-service-descriptions-technet-library) can also use Conditional Access features.
 
-Risk-based Conditional Access policies (sign-in risk and user risk) require [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection), which is a Microsoft Entra ID P2 feature. For details, see [Microsoft Entra licensing](../../fundamentals/licensing).
+Risk-based Conditional Access policies (sign-in risk and user risk) require [Microsoft Entra ID Protection](../../id-protection/overview-identity-protection.md), which is a Microsoft Entra ID P2 feature. For details, see [Microsoft Entra licensing](../../fundamentals/licensing.md).
 
 Other products and features that interact with Conditional Access policies require appropriate licensing for those products and features, including Microsoft Entra Workload ID, Microsoft Entra ID Protection, Microsoft Intune, and Microsoft Purview.
 
 When the licenses required for Conditional Access expire, policies aren't automatically disabled or deleted. This graceful state lets customers migrate away from Conditional Access policies without a sudden change in their security posture. You can view and delete remaining policies, but you can't update them.
 
-[Security defaults](../../fundamentals/security-defaults) help protect against identity-related attacks and are available for all customers.
+[Security defaults](../../fundamentals/security-defaults.md) help protect against identity-related attacks and are available for all customers.
 
 ## Zero Trust
 
-This feature helps organizations to align their [identities](/en-us/security/zero-trust/deploy/identity) with the three guiding principles of a Zero Trust architecture:
+This feature helps organizations to align their [identities](https://learn.microsoft.com/en-us/security/zero-trust/deploy/identity) with the three guiding principles of a Zero Trust architecture:
 
 - Verify explicitly
 - Use least privilege
 - Assume breach
 
-To find out more about Zero Trust and other ways to align your organization to the guiding principles, see the [Zero Trust Guidance Center](/en-us/security/zero-trust/).
+To find out more about Zero Trust and other ways to align your organization to the guiding principles, see the [Zero Trust Guidance Center](https://learn.microsoft.com/en-us/security/zero-trust/).

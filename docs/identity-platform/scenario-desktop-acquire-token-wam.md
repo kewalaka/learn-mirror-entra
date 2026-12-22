@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Acquire a token to call a web API by using Web Account Manager (desktop app) - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 The Microsoft Authentication Library (MSAL) calls Web Account Manager (WAM), a Windows 10+ component that acts as an authentication broker. The broker allows users of your app to benefit from integration with accounts known to Windows, such as the account you signed into your Windows session.
 
@@ -41,7 +41,7 @@ The Microsoft Authentication Library (MSAL) calls Web Account Manager (WAM), a W
 
 Using an authentication broker such as WAM has numerous benefits:
 
-- Enhanced security. See [Token protection](../identity/conditional-access/concept-token-protection).
+- Enhanced security. See [Token protection](../identity/conditional-access/concept-token-protection.md).
 - Support for Windows Hello, Conditional Access, and FIDO keys.
 - Integration with the Windows **Email & accounts** view.
 - Fast single sign-on.
@@ -112,7 +112,7 @@ ms-appx-web://Microsoft.AAD.BrokerPlugin/{client_id}
 
 ### Token cache persistence
 
-It's important to persist the MSAL token cache because MSAL continues to store ID tokens and account metadata there. For more information, see [Token cache serialization in MSAL.NET](/en-us/entra/msal/dotnet/how-to/token-cache-serialization?tabs=desktop).
+It's important to persist the MSAL token cache because MSAL continues to store ID tokens and account metadata there. For more information, see [Token cache serialization in MSAL.NET](https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/token-cache-serialization?tabs=desktop).
 
 ### Account for silent login
 
@@ -127,7 +127,7 @@ You must configure MSAL with the window that the interactive experience should b
 
 ### UI applications
 
-For UI apps like Windows Forms (WinForms), Windows Presentation Foundation (WPF), or Windows UI Library version 3 (WinUI3), see [Retrieve a window handle](/en-us/windows/apps/develop/ui-input/retrieve-hwnd).
+For UI apps like Windows Forms (WinForms), Windows Presentation Foundation (WPF), or Windows UI Library version 3 (WinUI3), see [Retrieve a window handle](https://learn.microsoft.com/en-us/windows/apps/develop/ui-input/retrieve-hwnd).
 
 ### Console applications
 
@@ -183,17 +183,17 @@ The "WAM Account Picker did not return an account" message indicates that either
 
 ### "MsalClientException: ErrorCode: wam\_runtime\_init\_failed" error message during a single file deployment
 
-You might see the following error when packaging your application into a [single file bundle](/en-us/dotnet/core/deploying/single-file/overview):
+You might see the following error when packaging your application into a [single file bundle](https://learn.microsoft.com/en-us/dotnet/core/deploying/single-file/overview):
 
 ```
 MsalClientException: wam_runtime_init_failed: The type initializer for 'Microsoft.Identity.Client.NativeInterop.API' threw an exception. See https://aka.ms/msal-net-wam#troubleshooting
 ```
 
-This error indicates that the native binaries from [Microsoft.Identity.Client.NativeInterop](https://www.nuget.org/packages/Microsoft.Identity.Client.NativeInterop/) were not packaged into the single file bundle. To embed those files for extraction and get one output file, set the property `IncludeNativeLibrariesForSelfExtract` to `true`. [Read more about how to package native binaries into a single file](/en-us/dotnet/core/deploying/single-file/overview?tabs=cli#native-libraries).
+This error indicates that the native binaries from [Microsoft.Identity.Client.NativeInterop](https://www.nuget.org/packages/Microsoft.Identity.Client.NativeInterop/) were not packaged into the single file bundle. To embed those files for extraction and get one output file, set the property `IncludeNativeLibrariesForSelfExtract` to `true`. [Read more about how to package native binaries into a single file](https://learn.microsoft.com/en-us/dotnet/core/deploying/single-file/overview?tabs=cli#native-libraries).
 
 ### Connection problems
 
-If the application user regularly sees an error message that's similar to "Please check your connection and try again," see the [troubleshooting guide for Office](/en-us/microsoft-365/troubleshoot/authentication/connection-issue-when-sign-in-office-2016). That troubleshooting guide also uses the broker.
+If the application user regularly sees an error message that's similar to "Please check your connection and try again," see the [troubleshooting guide for Office](https://learn.microsoft.com/en-us/microsoft-365/troubleshoot/authentication/connection-issue-when-sign-in-office-2016). That troubleshooting guide also uses the broker.
 
 ## Sample
 

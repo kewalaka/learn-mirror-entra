@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Workday single sign-on (SSO) enabled subscription.
 
@@ -58,7 +58,7 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - Workday supports **SP** initiated SSO.
-- Workday Mobile application can now be configured with Microsoft Entra ID for enabling SSO. For more details on how to configure, please follow [this](workday-mobile-tutorial) link.
+- Workday Mobile application can now be configured with Microsoft Entra ID for enabling SSO. For more details on how to configure, please follow [this](workday-mobile-tutorial.md) link.
 
 Note
 
@@ -68,12 +68,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Workday into Microsoft Entra ID, you need to add Workday from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Workday** in the search box.
 4. Select **Workday** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Workday
 
@@ -92,12 +92,12 @@ To configure and test Microsoft Entra SSO with Workday, perform the following st
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Workday** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot showing Edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot showing Edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** page, enter the values for the following fields:
 
     a. In the **Sign-on URL** text box, type a URL using the following pattern: `https://impl.workday.com/<tenant>/login-saml2.flex`
@@ -111,41 +111,41 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't the real. Update these values with the actual Sign-on URL, Reply URL and Logout URL. Your reply URL must have a subdomain for example: www, wd2, wd3, wd3-impl, wd5, wd5-impl). Using something like `http://www.myworkday.com` works but `http://myworkday.com` doesn't. Contact [Workday Client support team](https://www.workday.com/en-us/customer-experience/support.html) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. Your Workday application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes, whereas **nameidentifier** is mapped with **user.userprincipalname**. Workday application expects **nameidentifier** to be mapped with **user.mail**, **UPN**, and so on. so you need to edit the attribute mapping by selecting **Edit** icon and change the attribute mapping.
 
-    ![Screenshot shows User Attributes with the Edit icon selected.](common/edit-attribute.png)
+    ![Screenshot shows User Attributes with the Edit icon selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 
     Note
 
     Here we have mapped the Name ID with UPN (user.userprincipalname) as default. You need to map the Name ID with actual User ID in your Workday account (your email, UPN, and so on) for successful working of SSO.
 7. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot showing The Certificate download link.](common/metadataxml.png)
+    ![Screenshot showing The Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 8. To modify the **Signing** options as per your requirement, select **Edit** button to open **SAML Signing Certificate** dialog.
 
-    ![Screenshot showing Certificate.](common/edit-certificate.png)
+    ![Screenshot showing Certificate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-certificate.png)
 
     a. Select **Sign SAML response and assertion** for **Signing Option**.
 
     b. Select **Save**
 9. On the **Set up Workday** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Screenshot showing Copy configuration URLs.](common/copy-configuration-urls.png)
+    ![Screenshot showing Copy configuration URLs.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Workday
 
 1. In a different web browser window, sign in to your Workday company site as an administrator.
 2. In the **Search box**, search with the name **Edit Tenant Setup – Security** on the top left side of the home page.
 
-    ![Screenshot showing Edit Tenant Security.](media/workday-tutorial/search-box.png)
+    ![Screenshot showing Edit Tenant Security.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workday-tutorial/search-box.png)
 3. In the **SAML Setup** section, select **Import Identity Provider**.
 
-    ![Screenshot showing SAML Setup.](media/workday-tutorial/saml-setup.png)
+    ![Screenshot showing SAML Setup.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workday-tutorial/saml-setup.png)
 4. In **Import Identity Provider** section, perform the below steps:
 
-    ![Screenshot showing Importing Identity Provider.](media/workday-tutorial/import-identity-provider.png)
+    ![Screenshot showing Importing Identity Provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workday-tutorial/import-identity-provider.png)
 
     a. Give the **Identity Provider Name** like `AzureAD` in the textbox.
 
@@ -156,7 +156,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     d. Select **OK**.
 5. After selecting **OK**, a new row is added in the **SAML Identity Providers** and then you can add the below steps for the newly created row.
 
-    ![Screenshot showing SAML Identity Providers.](media/workday-tutorial/saml-identity-providers.png)
+    ![Screenshot showing SAML Identity Providers.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workday-tutorial/saml-identity-providers.png)
 
     a. Select **Enable IDP Initiated Logout** checkbox.
 
@@ -186,11 +186,11 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. Select **Profile** at top-right corner, select **Home** and Select **Directory** in the **Applications** tab.
 3. In the **Directory** page, select **Find Workers** in view tab.
 
-    ![Screenshot showing Find workers.](media/workday-tutorial/user-directory.png)
+    ![Screenshot showing Find workers.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workday-tutorial/user-directory.png)
 4. In the **Find Workers** page, select the user from the results.
 5. In the following page, select **Job &gt; Worker Security** and the **Workday account** has to match with the Microsoft Entra ID as the **Name ID** value.
 
-    ![Screenshot showing Worker Security.](media/workday-tutorial/worker-security.png)
+    ![Screenshot showing Worker Security.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/workday-tutorial/worker-security.png)
 
 Note
 

@@ -47,6 +47,6 @@ The following table presents Microsoft Entra integration with synchronization pa
 
 | Synchronization pattern | Directory synchronization | User provisioning |
 | --- | --- | --- |
-| [Directory synchronization](sync-directory) | ![check mark](media/authentication-patterns/check.png) |  |
-| [LDAP Synchronization](sync-ldap) | ![check mark](media/authentication-patterns/check.png) |  |
-| [System for Cross-Domain Identity Management (SCIM) synchronization](sync-scim) | ![check mark](media/authentication-patterns/check.png) | ![check mark](media/authentication-patterns/check.png) |
+| [Directory synchronization](sync-directory.md) | ![check mark](https://learn.microsoft.com/en-us/entra/architecture/media/authentication-patterns/check.png) |  |
+| [LDAP Synchronization](sync-ldap.md) | ![check mark](https://learn.microsoft.com/en-us/entra/architecture/media/authentication-patterns/check.png) |  |
+| [System for Cross-Domain Identity Management (SCIM) synchronization](sync-scim.md) | ![check mark](https://learn.microsoft.com/en-us/entra/architecture/media/authentication-patterns/check.png) | ![check mark](https://learn.microsoft.com/en-us/entra/architecture/media/authentication-patterns/check.png) |

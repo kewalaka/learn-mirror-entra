@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Troubleshoot primary refresh token issues on Windows devices - Microsoft Entra ID
 
-This article discusses how to troubleshoot issues that involve the [primary refresh token (PRT)](concept-primary-refresh-token) when you authenticate on a Microsoft Entra joined Windows device by using your Microsoft Entra credentials.
+This article discusses how to troubleshoot issues that involve the [primary refresh token (PRT)](concept-primary-refresh-token.md) when you authenticate on a Microsoft Entra joined Windows device by using your Microsoft Entra credentials.
 
 On devices that are joined to Microsoft Entra ID or hybrid Microsoft Entra ID, the main component of authentication is the PRT. You obtain this token by signing in to Windows 10 by using Microsoft Entra credentials on a Microsoft Entra joined device for the first time. The PRT is cached on that device. For subsequent sign-ins, the cached token is used to let you use the desktop.
 
@@ -48,8 +48,8 @@ If you suspect that a PRT problem exists, we recommend that you first collect Mi
 
 1. Sign in to Windows under the user account in which you experience PRT issues.
 2. Select **Start**, and then search for and select **Command Prompt**.
-3. To run the device registration command ([dsregcmd](troubleshoot-device-dsregcmd)), enter `dsregcmd /status`.
-4. Locate the [SSO state](troubleshoot-device-dsregcmd#sso-state) section of the device registration command's output. The following text shows an example of this section:
+3. To run the device registration command ([dsregcmd](troubleshoot-device-dsregcmd.md)), enter `dsregcmd /status`.
+4. Locate the [SSO state](troubleshoot-device-dsregcmd.md#sso-state) section of the device registration command's output. The following text shows an example of this section:
 
     ```output
     +----------------------------------------------------------------------+
@@ -198,7 +198,7 @@ The user realm discovery failed because the Microsoft Entra authentication servi
 - Add the domain of the user principal name (UPN) of the user as a custom domain in Microsoft Entra ID. To find the provided UPN, look for Event ID 1144 in the Microsoft Entra analytic logs.
 
     To view Event IDs in the Microsoft Entra analytic logs, refer to the Method 2: Use Event Viewer to examine Microsoft Entra analytic and operational logs section.
-- If the on-premises domain name can't be routed (for example, if the UPN is something such as `jdoe@contoso.local`), [configure the Alternate Login ID](/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id) (AltID). (To view the prerequisites, see [Plan your Microsoft Entra hybrid join implementation](hybrid-join-plan).)
+- If the on-premises domain name can't be routed (for example, if the UPN is something such as `jdoe@contoso.local`), [configure the Alternate Login ID](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id) (AltID). (To view the prerequisites, see [Plan your Microsoft Entra hybrid join implementation](hybrid-join-plan.md).)
 
 #### Common CloudAP plug-in error codes ("AAD\_CLOUDAP\_E\_" prefix, codes that begin with "0xc004")
 
@@ -218,14 +218,14 @@ The UPN for the user isn't in the expected format. The UPN value varies accordin
 - Set the UPN of the user to an internet-style sign-in name, based on internet standard RFC 822. To find the current UPN, look for event ID 1144 in the Microsoft Entra analytic logs.
 
     To view Event IDs in the Microsoft Entra analytic logs, refer to the Method 2: Use Event Viewer to examine Microsoft Entra analytic and operational logs section.
-- For Microsoft Entra hybrid joined devices, make sure that you configured the domain controller to return the UPN in the correct format. To display the configured UPN in the domain controller, run the following [whoami](/en-us/windows-server/administration/windows-commands/whoami) command:
+- For Microsoft Entra hybrid joined devices, make sure that you configured the domain controller to return the UPN in the correct format. To display the configured UPN in the domain controller, run the following [whoami](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/whoami) command:
 
     ```cmd
     whoami /upn
     ```
 
     If Active Directory is configured with the correct UPN, collect time travel traces for the Local Security Authority Subsystem Service (LSASS or *lsass.exe*).
-- If the on-premises domain name can't be routed (for example, if the UPN is something such as `jdoe@contoso.local`), [configure the Alternate Login ID](/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id) (AltID). (To view the prerequisites, see [Plan your Microsoft Entra hybrid join implementation](hybrid-join-plan).)
+- If the on-premises domain name can't be routed (for example, if the UPN is something such as `jdoe@contoso.local`), [configure the Alternate Login ID](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id) (AltID). (To view the prerequisites, see [Plan your Microsoft Entra hybrid join implementation](hybrid-join-plan.md).)
 
 AAD\_CLOUDAP\_E\_OAUTH\_USER\_SID\_IS\_EMPTY (-1073445822 / 0xc0048442)
 
@@ -289,18 +289,18 @@ The XML response from the [WS-Trust protocol](http://docs.oasis-open.org/ws-sx/w
 
 #### Common server error codes ("AADSTS" prefix)
 
-You can find a full list and description of server error codes in [Microsoft Entra authentication and authorization error codes](../../identity-platform/reference-error-codes).
+You can find a full list and description of server error codes in [Microsoft Entra authentication and authorization error codes](../../identity-platform/reference-error-codes.md).
 
 AADSTS50155: Device authentication failed
 
 ##### Cause
 
 - Microsoft Entra ID can't authenticate the device to issue a PRT.
-- The device might have been deleted or disabled. (For more information, see [Why do my users see an error message saying "Your organization has deleted the device" or "Your organization has disabled the device" on their Windows 10/11 devices?](faq#why-do-my-users-see-an-error-message-saying--your-organization-has-deleted-the-device--or--your-organization-has-disabled-the-device--on-their-windows-10-11-devices))
+- The device might have been deleted or disabled. (For more information, see [Why do my users see an error message saying "Your organization has deleted the device" or "Your organization has disabled the device" on their Windows 10/11 devices?](faq.md#why-do-my-users-see-an-error-message-saying--your-organization-has-deleted-the-device--or--your-organization-has-disabled-the-device--on-their-windows-10-11-devices))
 
 ##### Solution
 
-Re-register the device based on the device join type. For instructions, see [I disabled or deleted my device. But the local state on the device says it's still registered. What should I do?](faq#i-disabled-or-deleted-my-device--but-the-local-state-on-the-device-says-it-s-registered--what-should-i-do).
+Re-register the device based on the device join type. For instructions, see [I disabled or deleted my device. But the local state on the device says it's still registered. What should I do?](faq.md#i-disabled-or-deleted-my-device--but-the-local-state-on-the-device-says-it-s-registered--what-should-i-do).
 
 AADSTS50034: The user account &lt;Account&gt; does not exist in the &lt;tenant-id&gt; directory
 
@@ -323,7 +323,7 @@ AADSTS50126: Error validating credentials due to invalid username or password
 - The user entered an incorrect username or password in the sign-in UI.
 - The password hasn't been synchronized to Microsoft Entra ID because of the following scenario:
 
-    - The tenant has enabled [password hash synchronization](../hybrid/connect/whatis-phs).
+    - The tenant has enabled [password hash synchronization](../hybrid/connect/whatis-phs.md).
     - The device is a Microsoft Entra hybrid joined device.
     - The user recently changed the password.
 
@@ -333,7 +333,7 @@ To acquire a fresh PRT that has the new credentials, wait for the Microsoft Entr
 
 #### Common network error codes ("ERROR\_WINHTTP\_" prefix)
 
-You can find a full list and description of network error codes in [Error messages (Winhttp.h)](/en-us/windows/win32/winhttp/error-messages).
+You can find a full list and description of network error codes in [Error messages (Winhttp.h)](https://learn.microsoft.com/en-us/windows/win32/winhttp/error-messages).
 
 ERROR\_WINHTTP\_TIMEOUT (12002), ERROR\_WINHTTP\_NAME\_NOT\_RESOLVED (12007), ERROR\_WINHTTP\_CANNOT\_CONNECT (12029), ERROR\_WINHTTP\_CONNECTION\_ERROR (12030)
 
@@ -353,7 +353,7 @@ Common general network-related issues.
 
     Don't use Fiddler during this procedure.
 
-    1. Run the following [netsh trace start](/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/jj129382%28v=ws.11%29#start) command:
+    1. Run the following [netsh trace start](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/jj129382%28v=ws.11%29#start) command:
 
         ```cmd
         netsh trace start scenario=InternetClient_dbg capture=yes persistent=yes
@@ -361,7 +361,7 @@ Common general network-related issues.
     2. Lock the device.
     3. If the device is a Microsoft Entra hybrid joined device, wait at least 60 seconds to let the PRT acquisition task finish.
     4. Unlock the device.
-    5. Run the following [netsh trace stop](/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/jj129382%28v=ws.11%29#stop) command:
+    5. Run the following [netsh trace stop](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/jj129382%28v=ws.11%29#stop) command:
 
         ```cmd
         netsh trace stop
@@ -392,7 +392,7 @@ Common general network-related issues.
 
 #### Time travel traces
 
-The following procedure describes how to capture traces by using the [Time Travel Debugging (TTD)](/en-us/windows-hardware/drivers/debugger/time-travel-debugging-overview) feature.
+The following procedure describes how to capture traces by using the [Time Travel Debugging (TTD)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/time-travel-debugging-overview) feature.
 
 Warning
 
@@ -404,13 +404,13 @@ Time travel traces contain personal data. In addition, Local Security Authority 
     ```cmd
     mkdir c:\temp
     ```
-3. Run the following [tasklist](/en-us/windows-server/administration/windows-commands/tasklist) command:
+3. Run the following [tasklist](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tasklist) command:
 
     ```cmd
     tasklist /m lsasrv.dll
     ```
 4. In the `tasklist` command output, find the process identifier (`PID`) of *lsass.exe*.
-5. To begin a tracing session of the *lsass.exe* process, run the following time travel debugging command (*[TTD.exe](/en-us/windows-hardware/drivers/debugger/time-travel-debugging-ttd-exe-command-line-util)*):
+5. To begin a tracing session of the *lsass.exe* process, run the following time travel debugging command (*[TTD.exe](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/time-travel-debugging-ttd-exe-command-line-util)*):
 
     ```cmd
     TTD.exe -attach <lsass-pid> -out c:\temp

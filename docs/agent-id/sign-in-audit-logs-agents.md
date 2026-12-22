@@ -86,11 +86,11 @@ The following table summarizes how these agent activities and values map togethe
 
 Tip
 
-To receive `agentIdentityBlueprintPrincipal` and `agentIDuser` values in Microsoft Graph responses, include the `Prefer: include-unknown-enum-members` request header. These values are part of an [evolvable enumeration](/en-us/graph/best-practices-concept#handling-future-members-in-evolvable-enumerations).
+To receive `agentIdentityBlueprintPrincipal` and `agentIDuser` values in Microsoft Graph responses, include the `Prefer: include-unknown-enum-members` request header. These values are part of an [evolvable enumeration](https://learn.microsoft.com/en-us/graph/best-practices-concept#handling-future-members-in-evolvable-enumerations).
 
 ### blueprintId
 
-The `blueprintId` property is the object ID of the [agentIdentityBlueprint](/en-us/graph/api/resources/agentidentityblueprint?view=graph-rest-beta&amp;preserve-view=true) associated with the agent. Use this property to correlate an agent identity (instance) back to its blueprint (template). This property appears on `auditAppIdentity`, [targetResource](/en-us/graph/api/resources/targetresource?view=graph-rest-beta&amp;preserve-view=true), and `auditActivityPerformer`.
+The `blueprintId` property is the object ID of the [agentIdentityBlueprint](https://learn.microsoft.com/en-us/graph/api/resources/agentidentityblueprint?view=graph-rest-beta&preserve-view=true) associated with the agent. Use this property to correlate an agent identity (instance) back to its blueprint (template). This property appears on `auditAppIdentity`, [targetResource](https://learn.microsoft.com/en-us/graph/api/resources/targetresource?view=graph-rest-beta&preserve-view=true), and `auditActivityPerformer`.
 
 The relationship between `blueprintId` and the agent identity is similar to the relationship between an app registration and its service principal. Multiple agent identities can share the same blueprint.
 
@@ -99,8 +99,8 @@ The relationship between `blueprintId` and the agent identity is similar to the 
 The following changes to the audit log schema enable agent identity tracking:
 
 - The `initiatedBy.app` property now uses the `auditAppIdentity` resource type, which includes `agentType` and `blueprintId` alongside the existing `appId`, `displayName`, `servicePrincipalId`, and `servicePrincipalName` properties.
-- The [targetResource](/en-us/graph/api/resources/targetresource?view=graph-rest-beta&amp;preserve-view=true) resource type now includes `agentType` and `blueprintId` properties.
-- The [auditUserIdentity](/en-us/graph/api/resources/audituseridentity?view=graph-rest-beta&amp;preserve-view=true) resource type now includes an `agentType` property.
+- The [targetResource](https://learn.microsoft.com/en-us/graph/api/resources/targetresource?view=graph-rest-beta&preserve-view=true) resource type now includes `agentType` and `blueprintId` properties.
+- The [auditUserIdentity](https://learn.microsoft.com/en-us/graph/api/resources/audituseridentity?view=graph-rest-beta&preserve-view=true) resource type now includes an `agentType` property.
 - A new `auditActivityPerformer` resource type provides `agentType`, `appId`, and `blueprintId` for the actor of an audit event.
 
 ## Sign-in logs
@@ -110,7 +110,7 @@ The `agentSignIn` sign-in event type contains properties about the agent, such a
 The `agentSignIn` sign-in event type is available in the Microsoft Entra admin center and the Microsoft Graph API.
 
 # [Microsoft Entra admin center](#tab/microsoft-entra-admin-center)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../identity/role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Sign-in logs**.
 3. Use the following filter options to view agent sign-ins:
     - **Agent type**: Choose from **Agent ID user**, **Agent Identity**, **Agent Identity Blueprint** or **Not Agentic**

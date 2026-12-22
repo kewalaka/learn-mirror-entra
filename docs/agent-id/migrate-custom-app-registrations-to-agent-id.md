@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 If you built AI agents by using standard Microsoft Entra app registrations or service principals, your agents authenticate like any other application. They don't take advantage of agent-specific governance capabilities like Conditional Access policies, centralized audit logging, and lifecycle management that Agent ID provides.
 
-This article shows you how to migrate agents where you own the code and the identity configuration to Agent ID. You create Agent ID resources (a blueprint and agent identity), update your application code, and decommission the old identity. For agents created through Microsoft Copilot Studio, see [Migrate Copilot Studio agents to Agent ID](migrate-copilot-studio-agents-to-agent-id).
+This article shows you how to migrate agents where you own the code and the identity configuration to Agent ID. You create Agent ID resources (a blueprint and agent identity), update your application code, and decommission the old identity. For agents created through Microsoft Copilot Studio, see [Migrate Copilot Studio agents to Agent ID](migrate-copilot-studio-agents-to-agent-id.md).
 
 ## Prerequisites
 
@@ -45,13 +45,13 @@ This article shows you how to migrate agents where you own the code and the iden
 - **Agent ID Developer** or **Agent ID Administrator** role to create blueprints and agent identities.
 - **Privileged Role Administrator** role to grant Microsoft Graph application permissions.
 - Access to the Microsoft Graph v1.0 API and the beta agent identity endpoint used in Step 2.
-- Familiarity with Agent ID key concepts. For more information, see [Agent identity concepts](key-concepts).
+- Familiarity with Agent ID key concepts. For more information, see [Agent identity concepts](key-concepts.md).
 
 ### Licensing requirements
 
 Microsoft Entra Agent ID is a product within Microsoft Entra that provides the platform for creating and managing agent identities and agent identity blueprints. Agent ID is available for all Microsoft Entra customers.
 
-[Microsoft Agent 365](/en-us/microsoft-agent-365/overview) enables agents to operate across Microsoft 365 services and enterprise workflows, which requires a **Microsoft Agent 365** license for each user. For pricing details, see [Microsoft Agent 365 plans and pricing](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing).
+[Microsoft Agent 365](https://learn.microsoft.com/en-us/microsoft-agent-365/overview) enables agents to operate across Microsoft 365 services and enterprise workflows, which requires a **Microsoft Agent 365** license for each user. For pricing details, see [Microsoft Agent 365 plans and pricing](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing).
 
 Extending Microsoft security features to agents requires Microsoft 365 E7. Agent 365 is included with Microsoft 365 E7 and is available as an add-on to Microsoft E5/A5/Business Premium (or Microsoft Defender Suite + Microsoft Purview Suite). See our latest [Agent 365 product terms for more details](https://www.microsoft.com/licensing/terms/productoffering/Agent365/EAEAS#clause-2755-h3-1).
 
@@ -170,7 +170,7 @@ Important
 
 There's no in-place conversion that transforms an existing app registration or service principal into an agent identity. Migration requires creating a new agent identity alongside your existing identity, then transitioning your agent to use it.
 
-The blueprint and per-agent provisioning steps below follow the fleet pattern. If your deployment runs one agent with one configured identity, use [Create a single-instance agent](create-single-instance-agent) for identity setup and then follow the single-instance API tutorials. For a shared runtime that selects among agent identities, keep the fleet setup and per-request identity selection together. Record the old and new identifiers separately by using [Record the identifiers for your scenario](key-concepts#record-the-identifiers-for-your-scenario).
+The blueprint and per-agent provisioning steps below follow the fleet pattern. If your deployment runs one agent with one configured identity, use [Create a single-instance agent](create-single-instance-agent.md) for identity setup and then follow the single-instance API tutorials. For a shared runtime that selects among agent identities, keep the fleet setup and per-request identity selection together. Record the old and new identifiers separately by using [Record the identifiers for your scenario](key-concepts.md#record-the-identifiers-for-your-scenario).
 
 ### Step 1: Create an agent identity blueprint
 
@@ -270,11 +270,11 @@ Replicate the API permissions from your original app registration onto the agent
 - **Direct assignment:** Assign permissions directly to the agent identity. Use this option when each agent identity needs different permissions.
 - **Inherited permissions:** Configure permissions on the blueprint and enable inheritance. Use this option when all agent identities under a blueprint share the same permissions.
 
-To replicate Microsoft Graph application permissions, grant the same `appRoles` to the agent identity's service principal by using the [Grant an appRoleAssignment to a service principal](/en-us/graph/api/serviceprincipal-post-approleassignments) API. For delegated permissions, add the required `oauth2PermissionGrants` by using the [Create oAuth2PermissionGrant](/en-us/graph/api/oauth2permissiongrant-post) API. Ensure admin consent is granted for application permissions that require it.
+To replicate Microsoft Graph application permissions, grant the same `appRoles` to the agent identity's service principal by using the [Grant an appRoleAssignment to a service principal](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-post-approleassignments) API. For delegated permissions, add the required `oauth2PermissionGrants` by using the [Create oAuth2PermissionGrant](https://learn.microsoft.com/en-us/graph/api/oauth2permissiongrant-post) API. Ensure admin consent is granted for application permissions that require it.
 
 #### Configure OBO support (interactive agents only)
 
-If your fleet uses the on-behalf-of (OBO) flow to act on behalf of a user, expose the inbound scope on the blueprint and update the front-end application to request that scope instead of the previous resource's scope. Then [authenticate and route user requests](aspnet-core-fleet-authenticate-users) and [call APIs as the user with the routed agent's identity](aspnet-core-fleet-call-apis-as-user). For the single-instance path, follow [Call a custom API as a user with ASP.NET Core](aspnet-core-call-custom-api-as-user) instead of copying the fleet's blueprint-audience configuration.
+If your fleet uses the on-behalf-of (OBO) flow to act on behalf of a user, expose the inbound scope on the blueprint and update the front-end application to request that scope instead of the previous resource's scope. Then [authenticate and route user requests](aspnet-core-fleet-authenticate-users.md) and [call APIs as the user with the routed agent's identity](aspnet-core-fleet-call-apis-as-user.md). For the single-instance path, follow [Call a custom API as a user with ASP.NET Core](aspnet-core-call-custom-api-as-user.md) instead of copying the fleet's blueprint-audience configuration.
 
 If your original app registration had Azure RBAC role assignments, assign the same roles to the new agent identity's service principal so it can access the required Azure resources at runtime:
 
@@ -289,10 +289,10 @@ New-AzRoleAssignment `
 
 Agent ID uses a two-stage token acquisition model. Your agent first acquires a bootstrap token by using the blueprint's credential, then exchanges it for an agent-specific token. For more information on updating your code, see these scenarios:
 
-- [Call a custom API as an agent with ASP.NET Core](call-api-custom) for the complete app-only token acquisition walkthrough.
-- [Call a custom API as a user with ASP.NET Core](aspnet-core-call-custom-api-as-user) for interactive agent guidance, code samples, and token configuration. The token flow in these agents adds an OBO exchange where a user token is exchanged for an agent token with user context.
+- [Call a custom API as an agent with ASP.NET Core](call-api-custom.md) for the complete app-only token acquisition walkthrough.
+- [Call a custom API as a user with ASP.NET Core](aspnet-core-call-custom-api-as-user.md) for interactive agent guidance, code samples, and token configuration. The token flow in these agents adds an OBO exchange where a user token is exchanged for an agent token with user context.
 
-These two tutorials use one configured agent identity. For a fleet, use [Call APIs as an agent in a fleet](aspnet-core-fleet-call-apis-as-agent) or [Call APIs as a user in a fleet](aspnet-core-fleet-call-apis-as-user) so each operation selects the correct agent identity from the runtime's directory.
+These two tutorials use one configured agent identity. For a fleet, use [Call APIs as an agent in a fleet](aspnet-core-fleet-call-apis-as-agent.md) or [Call APIs as a user in a fleet](aspnet-core-fleet-call-apis-as-user.md) so each operation selects the correct agent identity from the runtime's directory.
 
 ## Phase 4: Validate and decommission
 

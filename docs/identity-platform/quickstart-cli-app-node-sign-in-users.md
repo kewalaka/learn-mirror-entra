@@ -32,9 +32,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Quickstart - Sign in users in a sample Node.js CLI app - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
-In this quickstart, you use a sample Node Command Line Interface (CLI) application to sign in users in your external tenant. The sample application uses the [Microsoft Authentication Library for Node](/en-us/javascript/api/%40azure/msal-node/) (MSAL Node) to handle authentication.
+In this quickstart, you use a sample Node Command Line Interface (CLI) application to sign in users in your external tenant. The sample application uses the [Microsoft Authentication Library for Node](https://learn.microsoft.com/en-us/javascript/api/%40azure/msal-node/) (MSAL Node) to handle authentication.
 
 ## Prerequisites
 
@@ -42,13 +42,13 @@ In this quickstart, you use a sample Node Command Line Interface (CLI) applicati
 - [Node.js](https://nodejs.org).
 - An external tenant. To create one, choose from the following methods:
     - (Recommended) Use the [Microsoft Entra External ID extension](https://aka.ms/ciamvscode/samples/marketplace) to set up an external tenant directly in Visual Studio Code.
-    - [Create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal) in the Microsoft Entra admin center.
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+    - [Create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal.md) in the Microsoft Entra admin center.
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add the following redirect URIs using the **Mobile and desktop applications** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Mobile and desktop applications** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Custom redirect URIs**: `http://localhost`
-- Associate your app with a user flow in the Microsoft Entra admin center. This user flow can be used across multiple applications. For more information, see [Create self-service sign-up user flows for apps in external tenants](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers) and [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application).
+- Associate your app with a user flow in the Microsoft Entra admin center. This user flow can be used across multiple applications. For more information, see [Create self-service sign-up user flows for apps in external tenants](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers.md) and [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application.md).
 
 ## Enable public client flows
 
@@ -77,7 +77,7 @@ To configure the client application (Node.js CLI app) to use your Microsoft Entr
 2. Find the placeholder:
 
     - `Enter_the_Application_Id_Here` and replace the existing value with the application ID (clientId) of `node-cli-app` application copied from the Microsoft Entra admin center.
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details)
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details)
 
 ## Run and test the sample Node.js CLI application
 
@@ -91,9 +91,9 @@ You can now test the sample Node.js CLI application.
     ```
 2. The browser opens up automatically and you should see a page similar to the following:
 
-    ![Screenshot of the sign in page in a node CLI application.](media/tutorial-node-cli-app-sign-in/node-cli-app-sign-in-page.png)
+    ![Screenshot of the sign in page in a node CLI application.](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-node-cli-app-sign-in/node-cli-app-sign-in-page.png)
 3. On the sign-in page, type your **Email address**. If you don't have an account, select **No account? Create one**, which starts the sign-up flow.
 4. If you choose the sign-up option, after filling in your email, one-time passcode, new password, and more account details, you complete the whole sign-up flow. After completing the sign up flow and signing in, you see a page similar to the following screenshot:
 
-    ![Screenshot showing a signed-in user in a node CLI application.](media/tutorial-node-cli-app-sign-in/node-cli-app-signed-in-user.png)
+    ![Screenshot showing a signed-in user in a node CLI application.](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-node-cli-app-sign-in/node-cli-app-signed-in-user.png)
 5. Go back to the terminal and see your authentication information including the ID token claims.

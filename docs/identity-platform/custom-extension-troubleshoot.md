@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Troubleshoot a custom authentication extension - Microsoft identity platform
 
-Authentication events and [custom claims providers](custom-claims-provider-overview) allow you to customize the Microsoft Entra authentication experience by integrating with external systems. For example, you can create a custom claims provider API and configure an [OpenID Connect app](custom-extension-tokenissuancestart-configuration) to receive tokens with claims from an external store.
+Authentication events and [custom claims providers](custom-claims-provider-overview.md) allow you to customize the Microsoft Entra authentication experience by integrating with external systems. For example, you can create a custom claims provider API and configure an [OpenID Connect app](custom-extension-tokenissuancestart-configuration.md) to receive tokens with claims from an external store.
 
 ## Error behavior
 
@@ -50,18 +50,18 @@ In order to troubleshoot issues with your custom claims provider REST API endpoi
 
 ## Microsoft Entra sign-in logs
 
-You can also use [Microsoft Entra sign-in logs](../identity/monitoring-health/concept-sign-ins) in addition to your REST API logs, and hosting environment diagnostics solutions. Using Microsoft Entra sign-in logs, you can find errors, which may affect the users' sign-ins. The Microsoft Entra sign-in logs provide information about the HTTP status, error code, execution duration, and number of retries that occurred the API was called by Microsoft Entra ID.
+You can also use [Microsoft Entra sign-in logs](../identity/monitoring-health/concept-sign-ins.md) in addition to your REST API logs, and hosting environment diagnostics solutions. Using Microsoft Entra sign-in logs, you can find errors, which may affect the users' sign-ins. The Microsoft Entra sign-in logs provide information about the HTTP status, error code, execution duration, and number of retries that occurred the API was called by Microsoft Entra ID.
 
-Microsoft Entra sign-in logs also integrate with [Azure Monitor](/en-us/azure/azure-monitor/). You can set up alerts and monitoring, visualize the data, and integrate with security information and event management (SIEM) tools. For example, you can set up notifications if the number of errors exceed a certain threshold that you choose.
+Microsoft Entra sign-in logs also integrate with [Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/). You can set up alerts and monitoring, visualize the data, and integrate with security information and event management (SIEM) tools. For example, you can set up notifications if the number of errors exceed a certain threshold that you choose.
 
 To access the Microsoft Entra sign-in logs:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select **Sign-in logs**, and then select the latest sign-in log.
 4. For more details, select the **Authentication Events** tab. Information related to the custom authentication extension REST API call is displayed, including any error codes.
 
-    [![Screenshot that shows the authentication events information.](media/custom-extension-troubleshoot/authentication-events.png)](media/custom-extension-troubleshoot/authentication-events-expanded.png#lightbox)
+    [![Screenshot that shows the authentication events information.](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-troubleshoot/authentication-events.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/custom-extension-troubleshoot/authentication-events-expanded.png#lightbox)
 
 ## Error codes reference
 
@@ -101,7 +101,7 @@ Use the following table to diagnose an error code.
 
 Your REST API is protected by a Microsoft Entra access token. You can test your API by;
 
-- Obtaining an access token with an [application registration](custom-extension-tokenissuancestart-configuration#12-grant-admin-consent) associated with the custom authentication extensions
+- Obtaining an access token with an [application registration](custom-extension-tokenissuancestart-configuration.md#12-grant-admin-consent) associated with the custom authentication extensions
 - Test your API locally using an API testing tool.
 
 # [API testing tools](#tab/api-testing-tools)
@@ -203,10 +203,10 @@ Your REST API is protected by a Microsoft Entra access token. You can test your 
 # [Obtain an access token](#tab/obtain-an-access-token)
 After you acquire an access token, pass it the HTTP `Authorization` header. To obtain an access token, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations**.
-3. Select the *Azure Functions authentication events API* app registration, previously configured in [configure a custom claim provider for a token issuance event](custom-extension-tokenissuancestart-configuration#step-1-register-a-custom-authentication-extension).
-4. Copy the [application ID](custom-extension-tokenissuancestart-configuration#12-grant-admin-consent).
+3. Select the *Azure Functions authentication events API* app registration, previously configured in [configure a custom claim provider for a token issuance event](custom-extension-tokenissuancestart-configuration.md#step-1-register-a-custom-authentication-extension).
+4. Copy the [application ID](custom-extension-tokenissuancestart-configuration.md#12-grant-admin-consent).
 5. If you haven't created an app secret, follow these steps:
 
     1. Select **Certificates & secrets** &gt; **Client secrets** &gt; **New client secret**.
@@ -231,8 +231,8 @@ After you acquire an access token, pass it the HTTP `Authorization` header. To o
     | `client_secret` | The **Client Secret** of your application. |
     | `scope` | The **Application ID URI** of your application, then add `.default`. For example, `api://contoso.azurewebsites.net/aaaabbbb-0000-cccc-1111-dddd2222eeee/.default` |
 11. Run the HTTP query and copy the `access_token` into the https://jwt.ms web app.
-12. Compare the `iss` with the issuer name you [configured in your API](custom-extension-tokenissuancestart-configuration#step-4-protect-your-azure-function).
-13. Compare the `aud` with the client ID you [configured in your API](custom-extension-tokenissuancestart-configuration#step-4-protect-your-azure-function).
+12. Compare the `iss` with the issuer name you [configured in your API](custom-extension-tokenissuancestart-configuration.md#step-4-protect-your-azure-function).
+13. Compare the `aud` with the client ID you [configured in your API](custom-extension-tokenissuancestart-configuration.md#step-4-protect-your-azure-function).
 
 ---
 
@@ -242,5 +242,5 @@ One of the most common issues is that your custom claims provider API doesn't re
 
 1. If your API accesses any downstream APIs, cache the access token used to call these APIs, so a new token doesn't have to be acquired on every execution.
 2. Performance issues are often related to downstream services. Add logging, which records the process time to call to any downstream services.
-3. If you use a cloud provider to host your API, use a hosting plan that keeps the API always "warm". For Azure Functions, it can be either [the Premium plan or Dedicated plan](/en-us/azure/azure-functions/functions-scale).
-4. [Run automated integration tests](test-automate-integration-testing) for your authentications. You can also use API testing tools to test just your API performance.
+3. If you use a cloud provider to host your API, use a hosting plan that keeps the API always "warm". For Azure Functions, it can be either [the Premium plan or Dedicated plan](https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale).
+4. [Run automated integration tests](test-automate-integration-testing.md) for your authentications. You can also use API testing tools to test just your API performance.

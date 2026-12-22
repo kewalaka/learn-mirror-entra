@@ -44,21 +44,21 @@ You can use the Azure portal or PowerShell to enable **TLS 1.2 Only Mode**.
 
 ## Prerequisites
 
-You need the [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) and [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator) roles in Microsoft Entra ID to change security settings such as **TLS 1.2 Only Mode**.
+You need the [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) and [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator) roles in Microsoft Entra ID to change security settings such as **TLS 1.2 Only Mode**.
 
 ## Identify applications that use deprecated TLS versions
 
-Before you enable **TLS 1.2 Only Mode**, it's important to identify applications that still use TLS 1.0 or 1.1, and update them or replace them with alternatives that support TLS 1.2. For more information about apps that are expected to be impacted, see [TLS 1.0 and TLS 1.1 deprecation in Windows](/en-us/windows/win32/secauthn/tls-10-11-deprecation-in-windows).
+Before you enable **TLS 1.2 Only Mode**, it's important to identify applications that still use TLS 1.0 or 1.1, and update them or replace them with alternatives that support TLS 1.2. For more information about apps that are expected to be impacted, see [TLS 1.0 and TLS 1.1 deprecation in Windows](https://learn.microsoft.com/en-us/windows/win32/secauthn/tls-10-11-deprecation-in-windows).
 
 # [Azure portal](#tab/portal)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) and a [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) and a [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Search for **Domain Services**, and select your Domain Services instance.
 3. Select **Security Settings**.
 4. If **TLS 1.2 Only Mode** is set to **Disable**, the instance enables TLS versions 1.0 and 1.1. Set **TLS 1.2 Only Mode** to **Enable**, and then click **Save**.
 
     This change may take about 10 minutes to complete as domain security updates are enforced.
 
-    ![Screenshot that shows how to enable TLS 1.2 Only Mode for Domain Services.](media/reference-domain-services-tls-enforcement/enable.png)
+    ![Screenshot that shows how to enable TLS 1.2 Only Mode for Domain Services.](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/reference-domain-services-tls-enforcement/enable.png)
 
 Note
 
@@ -95,6 +95,6 @@ Until June 30, 2026, you can select **Disable** to temporarily allow legacy TLS 
     ```powershell
     Update-AzADDomainService -Name $domainService.Name -ResourceGroupName $domainService.ResourceGroupName -DomainSecuritySettingTlsV1 Enabled
     ```
-- For more troubleshooting help, you can [create an Azure support request](/en-us/entra/fundamentals/how-to-get-support).
+- For more troubleshooting help, you can [create an Azure support request](../../fundamentals/how-to-get-support.md).
 
 ---

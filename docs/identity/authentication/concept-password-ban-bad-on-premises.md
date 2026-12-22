@@ -62,7 +62,7 @@ Many organizations want to carefully test Microsoft Entra Password Protection on
 
 It's important to understand the underlying design and function concepts before you deploy Microsoft Entra Password Protection in an on-premises AD DS environment. The following diagram shows how the components of Microsoft Entra Password Protection work together:
 
-![How Microsoft Entra Password Protection components work together](media/concept-password-ban-bad-on-premises/azure-ad-password-protection.png)
+![How Microsoft Entra Password Protection components work together](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-password-ban-bad-on-premises/azure-ad-password-protection.png)
 
 - The Microsoft Entra Password Protection Proxy service runs on any domain-joined machine in the current AD DS forest. The service's primary purpose is to forward password policy download requests from DCs to Microsoft Entra ID and then return the responses from Microsoft Entra ID to the DC.
 - The password filter DLL of the DC Agent receives user password-validation requests from the operating system. The filter forwards them to the DC Agent service that's running locally on the DC.

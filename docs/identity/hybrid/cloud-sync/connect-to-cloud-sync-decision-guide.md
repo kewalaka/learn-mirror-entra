@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra Cloud Sync represents Microsoft's strategic direction for hybrid identity synchronization. It provides cloud-managed synchronization of users, groups, and contacts between Active Directory and Microsoft Entra ID. When device sync is enabled, Cloud Sync can synchronize Active Directory computer objects to Microsoft Entra ID for hybrid join.
 
-This decision guide helps IT architects and decision makers evaluate migration from Microsoft Entra Connect Sync to Cloud Sync by comparing technical capabilities, identifying architectural advantages, and providing migration readiness assessments. For basic overview information, see [What is Microsoft Entra Cloud Sync?](what-is-cloud-sync). For step-by-step migration procedures, see [Migrating from Microsoft Entra Connect to Microsoft Entra Cloud Sync](migrate-azure-ad-connect-to-cloud-sync).
+This decision guide helps IT architects and decision makers evaluate migration from Microsoft Entra Connect Sync to Cloud Sync by comparing technical capabilities, identifying architectural advantages, and providing migration readiness assessments. For basic overview information, see [What is Microsoft Entra Cloud Sync?](what-is-cloud-sync.md). For step-by-step migration procedures, see [Migrating from Microsoft Entra Connect to Microsoft Entra Cloud Sync](migrate-azure-ad-connect-to-cloud-sync.md).
 
 New identity and synchronization features are being developed primarily on the Cloud Sync platform, making it the recommended path forward for most organizations.
 
@@ -79,7 +79,7 @@ The following table provides a detailed comparison of technical capabilities bet
 
 Note
 
-This table describes capabilities available in Connect Sync and Cloud Sync. It doesn't indicate whether the guided migration tool can transfer each capability. Review the [guided migration-tool prerequisites and limits](migrate-connect-sync-cloud-sync-tool#prerequisites) before starting migration.
+This table describes capabilities available in Connect Sync and Cloud Sync. It doesn't indicate whether the guided migration tool can transfer each capability. Review the [guided migration-tool prerequisites and limits](migrate-connect-sync-cloud-sync-tool.md#prerequisites) before starting migration.
 
 | Feature/Capability | Connect Sync | Cloud Sync | Technical Notes |
 | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ This table describes capabilities available in Connect Sync and Cloud Sync. It d
 | **Single Connected Forest** | ✓ | ✓ | Both support standard single-forest topologies |
 | **Multiple Connected Forests** | ✓ | ✓ | Both support multiple connected forest scenarios |
 | **Disconnected Forest Support** | ✗ | ✓ | Cloud Sync enables M&A scenarios without forest consolidation |
-| **Device Synchronization** | ✓ | ✓ | Both support device synchronization for Microsoft Entra hybrid join; enable device sync separately in Cloud Sync. The current guided migration tool lists device synchronization as a migration blocker. Review the [migration-tool requirements](migrate-connect-sync-cloud-sync-tool#prerequisites) separately. |
+| **Device Synchronization** | ✓ | ✓ | Both support device synchronization for Microsoft Entra hybrid join; enable device sync separately in Cloud Sync. The current guided migration tool lists device synchronization as a migration blocker. Review the [migration-tool requirements](migrate-connect-sync-cloud-sync-tool.md#prerequisites) separately. |
 | **Multiple Active Sync Instances** | ✗ | ✓ | Cloud Sync agents provide automatic failover and load distribution |
 | **Scale Limits per Domain** | Unlimited | 150K objects | Cloud Sync currently supports up to 150,000 objects per domain |
 | **Large Group Support** | 250K members | 50K members | Connect supports larger groups; Cloud Sync limited to 50,000 members |
@@ -115,7 +115,7 @@ This table describes capabilities available in Connect Sync and Cloud Sync. It d
 | **Seamless Single Sign-On** | ✓ | ✓ | Both platforms support seamless SSO |
 | **US Government Cloud** | ✓ | ✓ | Both support sovereign cloud deployments |
 
-For configuration steps, see [Configure device sync with Microsoft Entra Cloud Sync](device-sync).
+For configuration steps, see [Configure device sync with Microsoft Entra Cloud Sync](device-sync.md).
 
 ## Migration readiness assessment
 
@@ -127,7 +127,7 @@ Use these criteria to assess platform readiness. They don't establish guided-too
 
 - **Object Scale**: Fewer than 150,000 objects per Active Directory domain
 - **Group Size**: Groups with fewer than 50,000 members
-- **Device Management**: If you use Microsoft Entra hybrid join, include [device sync](device-sync) in your Cloud Sync migration plan
+- **Device Management**: If you use Microsoft Entra hybrid join, include [device sync](device-sync.md) in your Cloud Sync migration plan
 - **Authentication**: Using Password Hash Sync or managing ADFS/PTA configurations separately.
 - **Filtering**: Using OU-based filtering rather than complex attribute-based rules
 - **Forest Configuration**: Single forest or connected forests (no disconnected forest requirements)
@@ -162,11 +162,11 @@ Use this framework to make your migration decision:
 - **Assess Current Dependencies**: Review your usage of Connect-specific features using the comprehensive feature table above
 - **Evaluate Migration Readiness**: Determine which readiness scenario matches your environment
 - **Plan Migration Timing**: Monitor feature announcements, consider business cycles, and assess resource availability
-- **Validate Prerequisites**: Ensure your environment meets [Cloud Sync prerequisites](how-to-prerequisites)
-- **Test Migration Process**: Use the [pilot migration tutorial](tutorial-pilot-aadc-aadccp) to validate the migration process
+- **Validate Prerequisites**: Ensure your environment meets [Cloud Sync prerequisites](how-to-prerequisites.md)
+- **Test Migration Process**: Use the [pilot migration tutorial](tutorial-pilot-aadc-aadccp.md) to validate the migration process
 
 Choose an outcome based on both platform support and the available migration path:
 
-- **Use the guided migration tool:** Your organization and active Connect Sync installation meet the [current tool requirements](migrate-connect-sync-cloud-sync-tool#prerequisites), and the readiness review confirms eligibility.
-- **Use documented manual guidance:** Cloud Sync supports your required scenario and Microsoft provides a documented manual migration procedure. Review the [migration overview](migrate-azure-ad-connect-to-cloud-sync#choose-a-migration-path) and [manual pilot tutorial](tutorial-pilot-aadc-aadccp#considerations).
-- **Continue using Connect Sync:** A required capability or documented migration path isn't available. Review the feature comparison. If a confirmed blocker prevents you from meeting a notified migration deadline, [request more time](migrate-connect-sync-cloud-sync-tool#request-more-time-to-migrate).
+- **Use the guided migration tool:** Your organization and active Connect Sync installation meet the [current tool requirements](migrate-connect-sync-cloud-sync-tool.md#prerequisites), and the readiness review confirms eligibility.
+- **Use documented manual guidance:** Cloud Sync supports your required scenario and Microsoft provides a documented manual migration procedure. Review the [migration overview](migrate-azure-ad-connect-to-cloud-sync.md#choose-a-migration-path) and [manual pilot tutorial](tutorial-pilot-aadc-aadccp.md#considerations).
+- **Continue using Connect Sync:** A required capability or documented migration path isn't available. Review the feature comparison. If a confirmed blocker prevents you from meeting a notified migration deadline, [request more time](migrate-connect-sync-cloud-sync-tool.md#request-more-time-to-migrate).

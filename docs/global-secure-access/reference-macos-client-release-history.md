@@ -41,10 +41,10 @@ This article lists the released versions of the Global Secure Access client for 
 
 You can download the current version of the Global Secure Access client from the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Client download**.
 3. Select the **macOS** tab.
-4. Select **Download Client**. ![Screenshot of the client download screen with the Download Client button highlighted.](media/reference-macos-client-release-history/macos-client-download-screen.png)
+4. Select **Download Client**. ![Screenshot of the client download screen with the Download Client button highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/reference-macos-client-release-history/macos-client-download-screen.png)
 
 ## Version 1.1.26060207
 
@@ -168,7 +168,7 @@ Released for download on June 24, 2025.
     - Previous: `com.microsoft.naas.globalsecure.tunnel-df` → New: `com.microsoft.globalsecureaccess.tunnel`
 - Special upgrade instructions apply when moving from version **1.1.584.1** (or older) to version **1.1.25060400**(or newer):
     1. Exclude macOS devices you want to upgrade from MDM policies that distribute previous client versions to avoid side-by-side installations, which can break client behavior.
-    2. Deploy MDM policies to automatically [allow system extensions](how-to-install-macos-client#allow-system-extensions-through-mobile-device-management-mdm) and [allow transparent app proxy](how-to-install-macos-client#allow-transparent-application-proxy-through-mdm).
+    2. Deploy MDM policies to automatically [allow system extensions](how-to-install-macos-client.md#allow-system-extensions-through-mobile-device-management-mdm) and [allow transparent app proxy](how-to-install-macos-client.md#allow-transparent-application-proxy-through-mdm).
     3. Follow the updated instructions for the new identifiers:
         - `com.microsoft.globalsecureaccess`
         - `com.microsoft.globalsecureaccess.tunnel`

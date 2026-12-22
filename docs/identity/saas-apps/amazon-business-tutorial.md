@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - An Amazon Business single sign-on (SSO) enabled subscription. Go to the [Amazon Business](https://business.amazon.com) page to create an Amazon Business account.
 
@@ -59,7 +59,7 @@ In this article, you configure and test Microsoft Entra SSO in an existing Amazo
 
 - Amazon Business supports **SP and IDP** initiated SSO.
 - Amazon Business supports **Just In Time** user provisioning.
-- Amazon Business supports [Automated user provisioning](amazon-business-provisioning-tutorial).
+- Amazon Business supports [Automated user provisioning](amazon-business-provisioning-tutorial.md).
 
 Note
 
@@ -69,12 +69,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Amazon Business into Microsoft Entra ID, you need to add Amazon Business from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Amazon Business** in the search box.
 4. Select **Amazon Business** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Amazon Business
 
@@ -93,12 +93,12 @@ To configure and test Microsoft Entra SSO with Amazon Business, perform the foll
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Amazon Business** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure in **IDP** initiated mode, perform the following steps:
 
     1. In the **Identifier (Entity ID)** text box, type one of the following URLs:
@@ -122,40 +122,40 @@ Follow these steps to enable Microsoft Entra SSO.
 6. If you want to configure the application in **SP** initiated mode, you need to add the full URL provided in the Amazon Business configuration to the **Sign-on URL** in the **Set additional URLs** section.
 7. The following screenshot shows the list of default attributes. Edit the attributes by selecting the **pencil** icon in the **User Attributes & Claims** section.
 
-    ![Screenshot shows User Attributes &amp; Claims with default values such as Givenname user.givenname and Emailaddress user.mail.](media/amazon-business-tutorial/map-attribute.png)
+    ![Screenshot shows User Attributes &amp; Claims with default values such as Givenname user.givenname and Emailaddress user.mail.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-business-tutorial/map-attribute.png)
 8. Edit Attributes and copy **Namespace** value of these attributes into the Notepad.
 
-    ![Screenshot shows User Attributes &amp; Claims with columns for Claim name and value.](media/amazon-business-tutorial/attribute.png)
+    ![Screenshot shows User Attributes &amp; Claims with columns for Claim name and value.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-business-tutorial/attribute.png)
 9. In addition to above, Amazon Business application expects few more attributes to be passed back in SAML response. In the **User Attributes & Claims** section on the **Group Claims** dialog, perform the following steps:
 
     1. Select the **pen** next to **Groups returned in claim**.
 
-        ![Screenshot shows User Attributes &amp; Claims with the icon for Groups returned in claim selected.](media/amazon-business-tutorial/claim.png)
+        ![Screenshot shows User Attributes &amp; Claims with the icon for Groups returned in claim selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-business-tutorial/claim.png)
     2. In the **Group Claims** dialog, select **All Groups** from the radio list.
     3. Select **Group ID** as **Source attribute**.
     4. Check **Customize the name of the group claim** checkbox and enter the group name according to your Organization requirement.
     5. Select **Save**.
 10. On the **Set up single sign-on with SAML** page, In the **SAML Signing Certificate** section, select copy button to copy **App Federation Metadata Url** and save it on your computer.
 
-    ![The Certificate download link](common/copy-metadataurl.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 11. On the **Set up Amazon Business** section, copy the appropriate URLs based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ### Assign the Microsoft Entra Security Group in the Azure portal
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Amazon Business**.
 3. In the applications list, type and select **Amazon Business**.
 4. In the menu on the left, select **Users and groups**.
 5. Select the **Added user**.
 6. Search for the Security Group you want to use, then select the group to add it to the Select members section. Select **Select**, then select **Assign**.
 
-    ![Search Security Group](media/amazon-business-tutorial/assign-group.png)
+    ![Search Security Group](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-business-tutorial/assign-group.png)
 
     Note
 
@@ -166,10 +166,10 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 1. In a different web browser window, sign in to your up Amazon Business company site as an administrator
 2. Select the **User Profile** and select **Business Settings**.
 
-    ![User Profile](media/amazon-business-tutorial/user-profile.png)
+    ![User Profile](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-business-tutorial/user-profile.png)
 3. On the **System integrations** wizard, select **Single Sign-On (SSO)**.
 
-    ![Single Sign-On (SSO)](media/amazon-business-tutorial/sso-settings.png)
+    ![Single Sign-On (SSO)](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-business-tutorial/sso-settings.png)
 4. On the **Set up SSO** wizard, select the provider according to your Organizational requirements and select **Next**.
 
     Note
@@ -177,7 +177,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     Although Microsoft ADFS is a listed option, it won't work with Microsoft Entra SSO.
 5. On the **New user account defaults** wizard, select the **Default Group** and then select **Default Buying Role** according to user role in your Organization and select **Next**.
 
-    ![Screenshot shows New user account defaults with Microsoft S S O, Requisitioner, and Next selected.](media/amazon-business-tutorial/group.png)
+    ![Screenshot shows New user account defaults with Microsoft S S O, Requisitioner, and Next selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-business-tutorial/group.png)
 6. On the **Upload your metadata file** wizard, choose **Paste XML Link** option to paste the **App Federation Metadata URL** value, and select **Validate**.
 
     Note
@@ -186,23 +186,23 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 7. After uploading the downloaded metadata file, the fields in the **Connection data** section populates automatically. After that select **Next**.
 8. On the **Upload your Attribute statement** wizard, select **Skip**.
 
-    ![Screenshot shows Upload your Attribute statement, which allows you to browse to an attribute statement, but in this case, select Skip.](media/amazon-business-tutorial/upload-attribute.png)
+    ![Screenshot shows Upload your Attribute statement, which allows you to browse to an attribute statement, but in this case, select Skip.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-business-tutorial/upload-attribute.png)
 9. On the **Attribute mapping** wizard, add the requirement fields by selecting the **+ Add a field** option. Add the attribute values including the namespace, which you have copied from the **User Attributes & Claims** section of Azure portal into the **SAML AttributeName** field, and select **Next**.
 
-    ![Screenshot shows Attribute mapping, where you can edit your Amazon data SAML attribute names.](media/amazon-business-tutorial/attribute-mapping.png)
+    ![Screenshot shows Attribute mapping, where you can edit your Amazon data SAML attribute names.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-business-tutorial/attribute-mapping.png)
 10. On the **Amazon connection data** wizard, please confirm your IDP has configured and select **Continue**.
 
-    ![Screenshot shows Amazon connection data, where you can select next to continue.](media/amazon-business-tutorial/amazon-connect.png)
+    ![Screenshot shows Amazon connection data, where you can select next to continue.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-business-tutorial/amazon-connect.png)
 11. Check the **Status** of the steps that have been configured and select **Start testing**.
 12. On the **Test SSO Connection** wizard, select **Test**.
 
-    ![Screenshot shows Test S S O Connection with the Test button.](media/amazon-business-tutorial/test.png)
+    ![Screenshot shows Test S S O Connection with the Test button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-business-tutorial/test.png)
 13. On the **IDP initiated URL** wizard, before you select **Activate**, copy the value, which is assigned to **idpid** and paste into the **idpid** parameter in the **Reply URL** in the **Basic SAML Configuration** section.
 
-    ![Screenshot shows I D P initiated U R L where you can get a U R L necessary for testing and then select Activate.](media/amazon-business-tutorial/activate.png)
+    ![Screenshot shows I D P initiated U R L where you can get a U R L necessary for testing and then select Activate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-business-tutorial/activate.png)
 14. On the **Are you ready to switch to active SSO?** wizard, check **I have fully tested SSO and am ready to go live** checkbox and select **Switch to active**.
 
-    ![Screenshot shows the Are you ready to switch to active S S O confirmation where you can select Switch to active.](media/amazon-business-tutorial/switch-active.png)
+    ![Screenshot shows the Are you ready to switch to active S S O confirmation where you can select Switch to active.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/amazon-business-tutorial/switch-active.png)
 15. Finally in the **SSO Connection Details** section the **Status** is shown as **Active**.
 
     Note

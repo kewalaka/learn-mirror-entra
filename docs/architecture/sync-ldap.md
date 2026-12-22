@@ -43,7 +43,7 @@ Microsoft Entra ID can replace LDAP synchronization with Microsoft Entra Connect
 
 Use LDAP synchronization when you need to synchronize identity data between your on premises LDAP v3 directories and Microsoft Entra ID as illustrated in the following diagram.
 
-![architectural diagram](media/authentication-patterns/ldap-sync.png)
+![architectural diagram](https://learn.microsoft.com/en-us/entra/architecture/media/authentication-patterns/ldap-sync.png)
 
 ## System components
 
@@ -57,9 +57,9 @@ Use LDAP synchronization when you need to synchronize identity data between your
 
 Explore the following resources to learn more about LDAP synchronization with Microsoft Entra ID.
 
-- [Hybrid Identity: Directory integration tools comparison](../identity/hybrid/) describes differences between Microsoft Entra Connect Sync and Microsoft Entra Connect cloud provisioning.
-- [Microsoft Entra Connect and Microsoft Entra Connect Health installation roadmap](../identity/hybrid/connect/how-to-connect-install-roadmap) provides detailed installation and configuration steps.
-- The [Generic LDAP Connector](/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-genericldap) enables you to integrate the synchronization service with an LDAP v3 server.
+- [Hybrid Identity: Directory integration tools comparison](../identity/hybrid/index.md) describes differences between Microsoft Entra Connect Sync and Microsoft Entra Connect cloud provisioning.
+- [Microsoft Entra Connect and Microsoft Entra Connect Health installation roadmap](../identity/hybrid/connect/how-to-connect-install-roadmap.md) provides detailed installation and configuration steps.
+- The [Generic LDAP Connector](https://learn.microsoft.com/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-genericldap) enables you to integrate the synchronization service with an LDAP v3 server.
 
     Note
 

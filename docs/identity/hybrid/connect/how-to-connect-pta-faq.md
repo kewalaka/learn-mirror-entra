@@ -42,7 +42,7 @@ This article addresses frequently asked questions about Microsoft Entra pass-thr
 
 ## Which of the methods to sign in to Microsoft Entra ID, Pass-through Authentication, password hash synchronization, and Active Directory Federation Services (AD FS) should I choose?
 
-Review [this guide](choose-ad-authn) for a comparison of the various Microsoft Entra sign-in methods and how to choose the right sign-in method for your organization.
+Review [this guide](choose-ad-authn.md) for a comparison of the various Microsoft Entra sign-in methods and how to choose the right sign-in method for your organization.
 
 ## Is Pass-through Authentication a free feature?
 
@@ -50,15 +50,15 @@ Pass-through Authentication is a free feature. You don't need any paid editions 
 
 ## Does Conditional Access work with Pass-through Authentication?
 
-Yes. All [Conditional Access](../../conditional-access/overview) capabilities, including Microsoft Entra multifactor authentication, work with Pass-through Authentication.
+Yes. All [Conditional Access](../../conditional-access/overview.md) capabilities, including Microsoft Entra multifactor authentication, work with Pass-through Authentication.
 
 ## Does Pass-through Authentication support "Alternate ID" as the username, instead of "userPrincipalName"?
 
-Yes, both pass-through authentication (PTA) and password hash sync (PHS) support sign-in using a non-UPN value, such as an alternate email. For more information about [Alternate Sign-in ID](../../authentication/howto-authentication-use-email-signin).
+Yes, both pass-through authentication (PTA) and password hash sync (PHS) support sign-in using a non-UPN value, such as an alternate email. For more information about [Alternate Sign-in ID](../../authentication/howto-authentication-use-email-signin.md).
 
 ## Does password hash synchronization act as a fallback to Pass-through Authentication?
 
-No. Pass-through Authentication *doesn't* automatically failover to password hash synchronization. To avoid user sign-in failures, you should configure Pass-through Authentication for [high availability](how-to-connect-pta-quick-start#step-4-ensure-high-availability).
+No. Pass-through Authentication *doesn't* automatically failover to password hash synchronization. To avoid user sign-in failures, you should configure Pass-through Authentication for [high availability](how-to-connect-pta-quick-start.md#step-4-ensure-high-availability).
 
 ## What happens when I switch from password hash synchronization to Pass-through Authentication?
 
@@ -76,7 +76,7 @@ For this feature to work, you need version 1.1.750.0 or later for Microsoft Entr
 
 This may be due to either the updater service not working correctly or if there are no new updates available that the service can install. The updater service is healthy if it’s running and there are no errors recorded in the event log (Applications and Services logs -&gt; Microsoft -&gt; AzureADConnect-Agent -&gt; Updater -&gt; Admin).
 
-Only major versions are released for auto upgrade. We recommend updating your Agent manually only if it's necessary. For example, you can't wait for a major release, because you must fix a known problem or you want to use a new feature. For more information on new releases, the type of the release (download, auto upgrade), bug fixes, and new features see, [Microsoft Entra pass-through authentication agent: Version release history](reference-connect-pta-version-history).
+Only major versions are released for auto upgrade. We recommend updating your Agent manually only if it's necessary. For example, you can't wait for a major release, because you must fix a known problem or you want to use a new feature. For more information on new releases, the type of the release (download, auto upgrade), bug fixes, and new features see, [Microsoft Entra pass-through authentication agent: Version release history](reference-connect-pta-version-history.md).
 
 To manually upgrade a connector:
 
@@ -86,7 +86,7 @@ To manually upgrade a connector:
 
 ## What happens if my user's password expired and they try to sign in by using Pass-through Authentication?
 
-If you've configured [password writeback](../../authentication/concept-sspr-writeback) for a specific user, and if the user signs in by using Pass-through Authentication, they can change or reset their passwords. The passwords are written back to on-premises Active Directory as expected.
+If you've configured [password writeback](../../authentication/concept-sspr-writeback.md) for a specific user, and if the user signs in by using Pass-through Authentication, they can change or reset their passwords. The passwords are written back to on-premises Active Directory as expected.
 
 If you haven't configured password writeback for a specific user or if the user doesn't have a valid Microsoft Entra ID license assigned, the user can't update their password in the cloud. They can't update their password, even if their password expired. The user instead sees this message: "Your organization doesn't allow you to update your password on this site. Update it according to the method recommended by your organization, or ask your admin if you need help." The user or the administrator must reset their password in on-premises Active Directory.
 
@@ -96,11 +96,11 @@ The password expiry doesn't trigger the revocation of authentication tokens or c
 
 For more details please check the following documentation:
 
-[Microsoft identity platform access tokens - Microsoft identity platform | Microsoft Docs](../../../identity-platform/access-tokens)
+[Microsoft identity platform access tokens - Microsoft identity platform | Microsoft Docs](../../../identity-platform/access-tokens.md)
 
 ## How does Pass-through Authentication protect you against brute-force password attacks?
 
-[Read information about Smart Lockout](../../authentication/howto-password-smart-lockout).
+[Read information about Smart Lockout](../../authentication/howto-password-smart-lockout.md).
 
 ## What do Pass-through Authentication Agents communicate over ports 80 and 443?
 
@@ -113,7 +113,7 @@ For more details please check the following documentation:
 
 ## Can the Pass-through Authentication Agents communicate over an outbound web proxy server?
 
-Yes. If Web Proxy Auto-Discovery (WPAD) is enabled in your on-premises environment, Authentication Agents automatically attempt to locate and use a web proxy server on the network. For more information about using the outbound proxy server, see [Work with existing on-premises proxy servers](../../app-proxy/application-proxy-configure-connectors-with-proxy-servers#use-the-outbound-proxy-server).
+Yes. If Web Proxy Auto-Discovery (WPAD) is enabled in your on-premises environment, Authentication Agents automatically attempt to locate and use a web proxy server on the network. For more information about using the outbound proxy server, see [Work with existing on-premises proxy servers](../../app-proxy/application-proxy-configure-connectors-with-proxy-servers.md#use-the-outbound-proxy-server).
 
 If you don't have WPAD in your environment, you can add proxy information to allow a Pass-through Authentication Agent to communicate with Microsoft Entra ID:
 
@@ -135,21 +135,21 @@ If you don't have WPAD in your environment, you can add proxy information to all
 
 ## Can I install two or more Pass-through Authentication Agents on the same server?
 
-No, you can only install one Pass-through Authentication Agent on a single server. If you want to configure Pass-through Authentication for high availability, [follow the instructions here](how-to-connect-pta-quick-start#step-4-ensure-high-availability).
+No, you can only install one Pass-through Authentication Agent on a single server. If you want to configure Pass-through Authentication for high availability, [follow the instructions here](how-to-connect-pta-quick-start.md#step-4-ensure-high-availability).
 
 ## Do I have to manually renew certificates used by Pass-through Authentication Agents?
 
-The communication between each Pass-through Authentication Agent and Microsoft Entra ID is secured using certificate-based authentication. These [certificates are automatically renewed every few months by Microsoft Entra ID](how-to-connect-pta-security-deep-dive#operational-security-of-the-authentication-agents). There's no need to manually renew these certificates. You can clean up older expired certificates as required.
+The communication between each Pass-through Authentication Agent and Microsoft Entra ID is secured using certificate-based authentication. These [certificates are automatically renewed every few months by Microsoft Entra ID](how-to-connect-pta-security-deep-dive.md#operational-security-of-the-authentication-agents). There's no need to manually renew these certificates. You can clean up older expired certificates as required.
 
 ## How do I remove a Pass-through Authentication Agent?
 
 As long as a Pass-through Authentication Agent is running, it remains active and continually handles user sign-in requests. If you want to uninstall an Authentication Agent, go to **Control Panel -&gt; Programs -&gt; Programs and Features**. Uninstall both the **Microsoft Entra Connect Authentication Agent** and the **Microsoft Entra Connect Agent Updater** programs.
 
-If you check the Pass-through Authentication blade on the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator). You should see the Authentication Agent showing as **Inactive**. This is *expected*. The Authentication Agent is automatically dropped from the list after 10 days.
+If you check the Pass-through Authentication blade on the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator). You should see the Authentication Agent showing as **Inactive**. This is *expected*. The Authentication Agent is automatically dropped from the list after 10 days.
 
 ## I already use AD FS to sign in to Microsoft Entra ID. How do I switch it to Pass-through Authentication?
 
-If you're migrating from AD FS (or other federation technologies) to Pass-through Authentication, we highly recommend that you follow our [quickstart guide](how-to-connect-pta-quick-start).
+If you're migrating from AD FS (or other federation technologies) to Pass-through Authentication, we highly recommend that you follow our [quickstart guide](how-to-connect-pta-quick-start.md).
 
 ## Can I use Pass-through Authentication in a multi-forest Active Directory environment?
 
@@ -157,11 +157,11 @@ Yes. Multi-forest environments are supported if there are forest trusts (two-way
 
 ## Does Pass-through Authentication provide load balancing across multiple Authentication Agents?
 
-No, installing multiple Pass-through Authentication Agents ensures only [high availability](how-to-connect-pta-quick-start#step-4-ensure-high-availability). It doesn't provide deterministic load balancing between the Authentication Agents. Any Authentication Agent (at random) can process a particular user sign-in request.
+No, installing multiple Pass-through Authentication Agents ensures only [high availability](how-to-connect-pta-quick-start.md#step-4-ensure-high-availability). It doesn't provide deterministic load balancing between the Authentication Agents. Any Authentication Agent (at random) can process a particular user sign-in request.
 
 ## How many Pass-through Authentication Agents do I need to install?
 
-Installing multiple Pass-through Authentication Agents ensures [high availability](how-to-connect-pta-quick-start#step-4-ensure-high-availability). But, it doesn't provide deterministic load balancing between the Authentication Agents.
+Installing multiple Pass-through Authentication Agents ensures [high availability](how-to-connect-pta-quick-start.md#step-4-ensure-high-availability). But, it doesn't provide deterministic load balancing between the Authentication Agents.
 
 Consider the peak and average load of sign-in requests that you expect to see on your tenant. As a benchmark, a single Authentication Agent can handle 300 to 400 authentications per second on a standard 4-core CPU, 16-GB RAM server.
 
@@ -178,7 +178,7 @@ There's a system limit of 40 Authentication Agents per tenant.
 
 ## What role do I need to enable Pass-through Authentication?
 
-It's recommended that you enable or disable Pass-through Authentication using a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator) account. Doing it this way ensures that you don't get locked out of your tenant. ]
+It's recommended that you enable or disable Pass-through Authentication using a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) account. Doing it this way ensures that you don't get locked out of your tenant. ]
 
 ## How can I disable Pass-through Authentication?
 
@@ -196,7 +196,7 @@ Under the following circumstances your on-premises UPN changes might not synchro
 - You initially were federated with your Microsoft Entra tenant using AD FS for authentication.
 - You switched to having managed users using PTA as authentication.
 
-This is because the default behavior of tenants created prior to June 15, 2015 was to block UPN changes. If you need to un-block UPN changes you need to run the following PowerShell cmdlet. Get the ID by using the [Get-MgDirectoryOnPremiseSynchronization](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryonpremisesynchronization) cmdlet.
+This is because the default behavior of tenants created prior to June 15, 2015 was to block UPN changes. If you need to un-block UPN changes you need to run the following PowerShell cmdlet. Get the ID by using the [Get-MgDirectoryOnPremiseSynchronization](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryonpremisesynchronization) cmdlet.
 
 ```powershell
 $params = @{ "SynchronizeUpnForManagedUsersEnabled" = "True" }

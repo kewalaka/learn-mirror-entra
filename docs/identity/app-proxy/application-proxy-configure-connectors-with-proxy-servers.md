@@ -46,7 +46,7 @@ This article covers these main deployment scenarios:
 - Configure connectors to use an outbound proxy to access Microsoft Entra application proxy.
 - Configure using a proxy between the connector and backend application.
 
-For more information about how connectors work, see [Microsoft Entra private network connectors](../../global-secure-access/concept-connectors).
+For more information about how connectors work, see [Microsoft Entra private network connectors](../../global-secure-access/concept-connectors.md).
 
 ## Bypass outbound proxies
 
@@ -83,7 +83,7 @@ Some environments require all outbound traffic to go through an outbound proxy, 
 
 You can configure the connector traffic to go through the outbound proxy, as shown in the following diagram:
 
-![Configuring connector traffic to go through an outbound proxy to Microsoft Entra application proxy.](media/application-proxy-configure-connectors-with-proxy-servers/configure-proxy-settings.png)
+![Configuring connector traffic to go through an outbound proxy to Microsoft Entra application proxy.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-connectors-with-proxy-servers/configure-proxy-settings.png)
 
 As a result of having only outbound traffic, there's no need to configure inbound access through your firewalls.
 
@@ -196,7 +196,7 @@ You can use the monitoring tool of your choice. For the purposes of this article
 
 Note
 
-[Microsoft Message Analyzer (MMA) was retired](/en-us/openspecs/blog/ms-winintbloglp/dd98b93c-0a75-4eb0-b92e-e760c502394f) and its download packages removed from microsoft.com sites on November 25 2019. There's currently no Microsoft replacement for Microsoft Message Analyzer in development at this time. For similar functionality, consider using a non-Microsoft partner network protocol analyzer tool such as Wireshark.
+[Microsoft Message Analyzer (MMA) was retired](https://learn.microsoft.com/en-us/openspecs/blog/ms-winintbloglp/dd98b93c-0a75-4eb0-b92e-e760c502394f) and its download packages removed from microsoft.com sites on November 25 2019. There's currently no Microsoft replacement for Microsoft Message Analyzer in development at this time. For similar functionality, consider using a non-Microsoft partner network protocol analyzer tool such as Wireshark.
 
 The following examples are specific to Message Analyzer, but the principles can be applied to any analysis tool.
 
@@ -206,13 +206,13 @@ For initial troubleshooting, perform the following steps:
 
 1. From `services.msc`, stop the Microsoft Entra private network connector service.
 
-    ![Microsoft Entra private network connector service in services.msc.](media/application-proxy-configure-connectors-with-proxy-servers/services-local.png)
+    ![Microsoft Entra private network connector service in services.msc.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-connectors-with-proxy-servers/services-local.png)
 2. Run *Message Analyzer* as an administrator.
 3. Select **Start local trace**.
 4. Start the Microsoft Entra private network connector service.
 5. Stop the network capture.
 
-    ![Screenshot shows the Stop network capture button.](media/application-proxy-configure-connectors-with-proxy-servers/stop-trace.png)
+    ![Screenshot shows the Stop network capture button.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-connectors-with-proxy-servers/stop-trace.png)
 
 ### Check if the connector traffic bypasses outbound proxies
 

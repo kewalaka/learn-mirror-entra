@@ -41,7 +41,7 @@ This article walks you through configuring a workflow with the Update user attri
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 ## Supported attributes
 
@@ -70,19 +70,19 @@ Before configuring this task, be aware of the following limitations:
 
 To add the Update user attributes task to a workflow using the Microsoft Entra admin center, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference#lifecycle-workflows-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Lifecycle Workflows Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflows-administrator).
 2. Browse to **ID Governance** &gt; **Lifecycle workflows** &gt; **Workflows**.
 3. Select an existing workflow or create a new workflow where you want to add the task.
 4. On the workflow screen, select **Tasks**.
 5. Select **Add task**, and then select **Update user attributes** from the list of available tasks.
 
-    ![Screenshot showing the Select tasks panel with Update user attributes (Preview) selected.](media/how-to-lifecycle-workflow-update-user-attributes/select-update-user-attributes-task.png)
+    ![Screenshot showing the Select tasks panel with Update user attributes (Preview) selected.](https://learn.microsoft.com/en-us/entra/id-governance/media/how-to-lifecycle-workflow-update-user-attributes/select-update-user-attributes-task.png)
 6. Configure the attribute updates:
 
     - Select the attributes you want to update or clear.
     - Provide the new values for each attribute, or leave the value empty to clear an attribute.
 
-    ![Screenshot showing the attribute configuration panel for the Update user attributes task.](media/how-to-lifecycle-workflow-update-user-attributes/configure-attribute-user-task.png)
+    ![Screenshot showing the attribute configuration panel for the Update user attributes task.](https://learn.microsoft.com/en-us/entra/id-governance/media/how-to-lifecycle-workflow-update-user-attributes/configure-attribute-user-task.png)
 7. Select **Save** to add the task to the workflow.
 
 Note

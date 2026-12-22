@@ -42,7 +42,7 @@ Taking one step farther to highlight sync errors, Microsoft Entra Connect Health
 
 - It provides a diagnostic procedure that narrows down duplicated attribute sync errors. And it gives specific fixes.
 - It applies a fix for dedicated scenarios from Microsoft Entra ID to resolve the error in a single step.
-- No upgrade or configuration is required to enable this feature. For more information about Microsoft Entra ID, see [Identity synchronization and duplicate attribute resiliency](how-to-connect-syncservice-duplicate-attribute-resiliency).
+- No upgrade or configuration is required to enable this feature. For more information about Microsoft Entra ID, see [Identity synchronization and duplicate attribute resiliency](how-to-connect-syncservice-duplicate-attribute-resiliency.md).
 
 ## Problems
 
@@ -50,7 +50,7 @@ Taking one step farther to highlight sync errors, Microsoft Entra Connect Health
 
 When **QuarantinedAttributeValueMustBeUnique** and **AttributeValueMustBeUnique** sync errors happen, it's common to see a **UserPrincipalName** or **Proxy Addresses** conflict in Microsoft Entra ID. You might solve the sync errors by updating the conflicting source object from the on-premises side. The sync error will be resolved after the next sync. For example, this image indicates that two users have a conflict of their **UserPrincipalName**. Both are **Joe.J@contoso.com**. The conflicting objects are quarantined in Microsoft Entra ID.
 
-![Diagram that shows a common duplicated attribute synchronization error scenario.](media/how-to-connect-health-diagnose-sync-errors/iidfixcommoncase.png)
+![Diagram that shows a common duplicated attribute synchronization error scenario.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-diagnose-sync-errors/iidfixcommoncase.png)
 
 ### Orphaned object scenario
 
@@ -60,7 +60,7 @@ When an existing user is a cloud-only object, you can also see the conflicting u
 
 As an example, the existing object in Microsoft Entra ID preserves the license of Joe. A newly synchronized object with a different **Source Anchor** occurs in a duplicated attribute state in Microsoft Entra ID. Changes for Joe in on-premises Active Directory won't be applied to Joe’s original user (existing object) in Microsoft Entra ID.
 
-![Diagram that shows an orphaned object synchronization error scenario.](media/how-to-connect-health-diagnose-sync-errors/iidfixorphanedcase.png)
+![Diagram that shows an orphaned object synchronization error scenario.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-diagnose-sync-errors/iidfixorphanedcase.png)
 
 ## Diagnostic and troubleshooting steps in Connect Health
 
@@ -88,7 +88,7 @@ From the [Microsoft Entra admin center](https://entra.microsoft.com), take a few
 
 The wizard provides a directory query to help verify the affected user, asks diagnostic questions, and provides expandable guidance before you continue to a proposed resolution.
 
-[![Screenshot of the Connect Health Fix Synchronization Error wizard with callouts for the suggested directory query, diagnostic answer choices, and guidance.](media/how-to-connect-health-diagnose-sync-errors/connect-health-sync-diagnostic-wizard.png)](media/how-to-connect-health-diagnose-sync-errors/connect-health-sync-diagnostic-wizard.png#lightbox)
+[![Screenshot of the Connect Health Fix Synchronization Error wizard with callouts for the suggested directory query, diagnostic answer choices, and guidance.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-diagnose-sync-errors/connect-health-sync-diagnostic-wizard.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-diagnose-sync-errors/connect-health-sync-diagnostic-wizard.png#lightbox)
 
 The panel can show the following statuses:
 
@@ -121,11 +121,11 @@ This question tries to identify the source object of the existing user from on-p
 
 In these examples, the question tries to identify whether **Joe Jackson** still exists in on-premises Active Directory. For the **common scenario**, both users **Joe Johnson** and **Joe Jackson** are present in on-premises Active Directory. The quarantined objects are two different users.
 
-![Diagram that shows a common duplicated attribute synchronization error scenario.](media/how-to-connect-health-diagnose-sync-errors/iidfixcommoncase.png)
+![Diagram that shows a common duplicated attribute synchronization error scenario.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-diagnose-sync-errors/iidfixcommoncase.png)
 
 For the **orphaned object scenario**, only the single user **Joe Johnson** is present in on-premises Active Directory:
 
-![Diagram that shows the does-user-exist question for an orphaned object synchronization error scenario.](media/how-to-connect-health-diagnose-sync-errors/iidfixorphanedcase.png)
+![Diagram that shows the does-user-exist question for an orphaned object synchronization error scenario.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-diagnose-sync-errors/iidfixorphanedcase.png)
 
 ### Do both of these accounts belong to the same user?
 
@@ -139,7 +139,7 @@ This question checks an incoming conflicting user and the existing user object i
 
 In the following example, the two objects belong to the same user **Joe Johnson**.
 
-![Diagram that shows the same-user question for an orphaned object synchronization error scenario.](media/how-to-connect-health-diagnose-sync-errors/iidfixorphanedcase.png)
+![Diagram that shows the same-user question for an orphaned object synchronization error scenario.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-diagnose-sync-errors/iidfixorphanedcase.png)
 
 ## What happens after the fix is applied in the orphaned object scenario
 
@@ -148,7 +148,7 @@ Based on the answers to the preceding questions, you'll see the **Apply Fix** bu
 1. Updates the **Source Anchor** to the correct object in Microsoft Entra ID.
 2. Deletes the conflicting object in Microsoft Entra ID if it's present.
 
-![Diagram that shows the synchronization error scenario after the fix is applied.](media/how-to-connect-health-diagnose-sync-errors/iidfixafterfix.png)
+![Diagram that shows the synchronization error scenario after the fix is applied.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-diagnose-sync-errors/iidfixafterfix.png)
 
 Important
 
@@ -158,11 +158,11 @@ After the preceding steps, the user can access the original resource, which is a
 
 ## Failures and error messages
 
-**User with conflicting attribute is soft deleted in the Microsoft Entra ID. Ensure the user is hard deleted before retry.** The user with conflicting attribute in Microsoft Entra ID should be cleaned before you can apply fix. Check out [how to delete the user permanently in Microsoft Entra ID](../../../fundamentals/users-restore) before retrying the fix. The user will also be automatically deleted permanently after 30 days in soft deleted state.
+**User with conflicting attribute is soft deleted in the Microsoft Entra ID. Ensure the user is hard deleted before retry.** The user with conflicting attribute in Microsoft Entra ID should be cleaned before you can apply fix. Check out [how to delete the user permanently in Microsoft Entra ID](../../../fundamentals/users-restore.md) before retrying the fix. The user will also be automatically deleted permanently after 30 days in soft deleted state.
 
 **Updating source anchor to cloud-based user in your tenant is not supported.** Cloud-based user in Microsoft Entra ID should not have source anchor. Updating source anchor is not supported in this case. Manual fix is required from on premises.
 
-**The fix process failed to update the values.** The specific settings such as [UserWriteback in Microsoft Entra Connect](how-to-connect-preview#user-writeback) is not supported. Please disable in the settings.
+**The fix process failed to update the values.** The specific settings such as [UserWriteback in Microsoft Entra Connect](how-to-connect-preview.md#user-writeback) is not supported. Please disable in the settings.
 
 ## FAQ
 

@@ -59,7 +59,7 @@ It's not possible to define separate sites and define replication settings betwe
 
 The following diagram shows a managed domain with two replica sets. The first replica set is created with the domain namespace. A second replica set is created after that:
 
-![Diagram of example managed domain with two replica sets](media/concepts-replica-sets/two-replica-set-example.png)
+![Diagram of example managed domain with two replica sets](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/concepts-replica-sets/two-replica-set-example.png)
 
 Note
 
@@ -69,11 +69,11 @@ Resiliency of other services required for the application to function, such as A
 
 The following example shows a managed domain with three replica sets to further provide resiliency and ensure availability of authentication services. In both examples, application workloads exist in the same region as the managed domain replica set:
 
-![Diagram of example managed domain with three replica sets](media/concepts-replica-sets/three-replica-set-example.png)
+![Diagram of example managed domain with three replica sets](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/concepts-replica-sets/three-replica-set-example.png)
 
 ## Deployment considerations
 
-The default SKU for a managed domain is the *Enterprise* SKU, which supports multiple replica sets. To create additional replica sets if you changed to the *Standard* SKU, [upgrade the managed domain](change-sku) to *Enterprise* or *Premium*.
+The default SKU for a managed domain is the *Enterprise* SKU, which supports multiple replica sets. To create additional replica sets if you changed to the *Standard* SKU, [upgrade the managed domain](change-sku.md) to *Enterprise* or *Premium*.
 
 The supported maximum number of replica sets is five, including the first replica created when you created the managed domain.
 
@@ -97,4 +97,4 @@ Just like with on-premises AD DS, an extended disconnected state can cause disru
 
 ### How do I make changes in my managed domain after I have replica sets?
 
-Changes within the managed domain work just like they previously did. You [create and use a management VM with the RSAT tools that is joined to the managed domain](tutorial-create-management-vm). You can join as many management VMs to the managed domain as you wish.
+Changes within the managed domain work just like they previously did. You [create and use a management VM with the RSAT tools that is joined to the managed domain](tutorial-create-management-vm.md). You can join as many management VMs to the managed domain as you wish.

@@ -35,19 +35,19 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Export resource policy evaluation logs to Log Analytics for KQL queries, Azure Storage for archival, or Azure Event Hubs for downstream processing.
 
-For direct request investigation or assignment assessment, use the [Microsoft Graph evaluation audit-log API](resource-policy-logs). Export is optional.
+For direct request investigation or assignment assessment, use the [Microsoft Graph evaluation audit-log API](resource-policy-logs.md). Export is optional.
 
 The queries summarize exported requests, not tenant-wide resource compliance. Azure destinations can incur separate charges.
 
 ## Prerequisites
 
 - A Microsoft Entra ID P1 or P2 tenant license for log export.
-- A work or school account with an active [Security Administrator](../../identity/role-based-access-control/permissions-reference#security-administrator) role in the Microsoft Entra tenant to configure diagnostic settings in the [Microsoft Entra admin center](https://entra.microsoft.com).
-- An Azure subscription with an existing destination. For the KQL workflow, use a [Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace) that you can select as the destination. An Event Hubs-only export doesn't require a workspace.
-- For KQL queries in the [Azure portal](https://portal.azure.com), the [Log Analytics Reader](/en-us/azure/role-based-access-control/built-in-roles/monitor#log-analytics-reader) role on the destination workspace. Microsoft Entra roles don't grant Azure workspace access. For access options, see [Manage access to log data and workspaces](/en-us/azure/azure-monitor/logs/manage-access).
+- A work or school account with an active [Security Administrator](../../identity/role-based-access-control/permissions-reference.md#security-administrator) role in the Microsoft Entra tenant to configure diagnostic settings in the [Microsoft Entra admin center](https://entra.microsoft.com).
+- An Azure subscription with an existing destination. For the KQL workflow, use a [Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace) that you can select as the destination. An Event Hubs-only export doesn't require a workspace.
+- For KQL queries in the [Azure portal](https://portal.azure.com), the [Log Analytics Reader](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles/monitor#log-analytics-reader) role on the destination workspace. Microsoft Entra roles don't grant Azure workspace access. For access options, see [Manage access to log data and workspaces](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/manage-access).
 - An enabled policy assignment and representative requests that match its resource type and operations.
 
-If you access Log Analytics through the Microsoft Entra admin center instead of the Azure portal, also use the [Reports Reader](../../identity/role-based-access-control/permissions-reference#reports-reader) role. See [Analyze activity logs with Log Analytics](../../identity/monitoring-health/howto-analyze-activity-logs-log-analytics).
+If you access Log Analytics through the Microsoft Entra admin center instead of the Azure portal, also use the [Reports Reader](../../identity/role-based-access-control/permissions-reference.md#reports-reader) role. See [Analyze activity logs with Log Analytics](../../identity/monitoring-health/howto-analyze-activity-logs-log-analytics.md).
 
 Activate any eligible roles through Privileged Identity Management (PIM) before starting.
 
@@ -64,7 +64,7 @@ Create the diagnostic setting for the Microsoft Entra tenant, not an application
 7. Select the destination subscription and workspace, and then select **Save**.
 8. Reopen the setting and verify that the category is enabled and the intended workspace is selected.
 
-For other destinations, follow [Configure Microsoft Entra diagnostic settings](../../identity/monitoring-health/howto-configure-diagnostic-settings) or [Stream logs to an event hub](../../identity/monitoring-health/howto-stream-logs-to-event-hub). For automation, use the tenant-scoped [diagnostic settings resource](/en-us/azure/templates/microsoft.aadiam/2017-04-01/diagnosticsettings), not a workspace diagnostic setting.
+For other destinations, follow [Configure Microsoft Entra diagnostic settings](../../identity/monitoring-health/howto-configure-diagnostic-settings.md) or [Stream logs to an event hub](../../identity/monitoring-health/howto-stream-logs-to-event-hub.md). For automation, use the tenant-scoped [diagnostic settings resource](https://learn.microsoft.com/en-us/azure/templates/microsoft.aadiam/2017-04-01/diagnosticsettings), not a workspace diagnostic setting.
 
 If the category isn't available, confirm that resource policy log export is enabled for your preview tenant. Don't substitute a different category.
 
@@ -84,9 +84,9 @@ MicrosoftGraphPolicyLogs
 | summarize Evaluations = count(), LastEvaluation = max(TimeGenerated)
 ```
 
-Use `AadTenantId`, not the workspace's `TenantId`. See the [table reference](/en-us/azure/azure-monitor/reference/tables/microsoftgraphpolicylogs) for column definitions.
+Use `AadTenantId`, not the workspace's `TenantId`. See the [table reference](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/microsoftgraphpolicylogs) for column definitions.
 
-Allow for [export and ingestion delay](../../identity/monitoring-health/howto-configure-diagnostic-settings#basic-process). If no rows appear, check the tenant, destination, time range, and enabled assignment. Requests outside enabled assignments don't produce policy evaluation records; no rows isn't proof of compliance.
+Allow for [export and ingestion delay](../../identity/monitoring-health/howto-configure-diagnostic-settings.md#basic-process). If no rows appear, check the tenant, destination, time range, and enabled assignment. Requests outside enabled assignments don't produce policy evaluation records; no rows isn't proof of compliance.
 
 ## Analyze outcomes over time
 
@@ -110,7 +110,7 @@ A `deny` decision means blocked. Nonblocking outcomes can use `audit` or `none`;
 
 1. Enter the tenant and assignment names, and choose a time range covering representative traffic.
 2. Run this query to separate violations from loading, applicability, and evaluation errors.
-3. Use the caller `AppId` and request details to work with affected application owners on remediation or supported temporary exceptions. Follow [safe deployment](resource-policy-safe-deployment) before enabling enforcement.
+3. Use the caller `AppId` and request details to work with affected application owners on remediation or supported temporary exceptions. Follow [safe deployment](resource-policy-safe-deployment.md) before enabling enforcement.
 
 ```kusto
 let targetTenantId = "<tenant-id>";
@@ -156,9 +156,9 @@ MicrosoftGraphPolicyLogs
 
 `MatchingAssignments` uses the available count column. A null count means unknown, not zero; don't substitute the length of a potentially truncated `PolicyDetails` array.
 
-For batch children, filter on the parent's `OperationId`; each child has its own `RequestId`. To correlate with [Graph activity logs](/en-us/graph/microsoft-graph-activity-logs-overview), enable `MicrosoftGraphActivityLogs` separately and match `RequestId` and `OperationId`.
+For batch children, filter on the parent's `OperationId`; each child has its own `RequestId`. To correlate with [Graph activity logs](https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview), enable `MicrosoftGraphActivityLogs` separately and match `RequestId` and `OperationId`.
 
-For a diagnostic checklist, see [Test and troubleshoot a resource policy](resource-policy-test-troubleshoot).
+For a diagnostic checklist, see [Test and troubleshoot a resource policy](resource-policy-test-troubleshoot.md).
 
 ## Protect evaluation data
 

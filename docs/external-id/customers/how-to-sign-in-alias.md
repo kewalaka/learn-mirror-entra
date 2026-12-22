@@ -36,27 +36,27 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 You can allow users who sign in with an email address and password also sign up or sign in with a username and password. A username, also called an alternate sign-in identifier, can be a customer ID, account number, or another identifier that you choose.
 
-**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach). Check feature availability in the [authentication support matrix](concept-supported-features-customers#authentication-approach-supportability).
+**Applies to external tenants:** Compare Microsoft-hosted authentication, Embedded native authentication, and Bring Your Own UX (BYO UX) in the [authentication approach overview](concept-choose-authentication-approach.md). Check feature availability in the [authentication support matrix](concept-supported-features-customers.md#authentication-approach-supportability).
 
-![Screenshot of the username sign-in option.](media/how-to-sign-in-alias/username-login-option.png)
+![Screenshot of the username sign-in option.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-sign-in-alias/username-login-option.png)
 
 ## Prerequisites
 
-- If you haven't already created your own Microsoft Entra external tenant, [create one now](how-to-create-external-tenant-portal).
-- [Register an app](/en-us/entra/identity-platform/quickstart-register-app).
-- [Create a user flow](how-to-user-flow-sign-up-sign-in-customers).
-- [Add your application](how-to-user-flow-add-application) to the user flow.
+- If you haven't already created your own Microsoft Entra external tenant, [create one now](how-to-create-external-tenant-portal.md).
+- [Register an app](../../identity-platform/quickstart-register-app.md).
+- [Create a user flow](how-to-user-flow-sign-up-sign-in-customers.md).
+- [Add your application](how-to-user-flow-add-application.md) to the user flow.
 
 ## Enable username in sign-in identifier policy
 
 To enable username as a sign-in identifier, first enable the sign-in identifier policy in the Microsoft Entra admin center. UserPrincipalName (UPN) and email address are selected by default. Once username is also enabled, users who have been assigned a username will be able to sign in using either their email address or username.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../../identity/role-based-access-control/permissions-reference.md#authentication-policy-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
 3. Browse to **Sign-in identifiers** either from **Entra ID** &gt; **External Identities** or from **Entra ID** &gt; **Authentication methods**.
 4. On the **Sign-in identifiers** page, enable **Username** as a sign-in identifier by choosing **Default regex**, which accepts any string, or specifying up to two custom regular expression patterns for stricter validation. If any pattern matches, the username is considered valid. Note that there is no built-in validation for custom regular expressions, apart from ensuring they don’t match the format of an email address. Authentication may fail at runtime if the provided value doesn’t match the regex or if the regex itself is invalid.
 
-    [![Screenshot of the Sign-in identifiers option in the Microsoft Entra admin center.](media/how-to-sign-in-alias/sign-in-identifiers.png)](media/how-to-sign-in-alias/sign-in-identifiers.png#lightbox)
+    [![Screenshot of the Sign-in identifiers option in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-sign-in-alias/sign-in-identifiers.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-sign-in-alias/sign-in-identifiers.png#lightbox)
 5. Select **Save** at the top of the page.
 
 ## Create and update users with username
@@ -68,37 +68,37 @@ Once you enable username as a sign-in identifier, you can create new users with 
 
 You can create external users with both email address and username as sign-in identifiers using either the Microsoft Entra admin center or the Microsoft Graph API. This section describes creating users in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../../identity/role-based-access-control/permissions-reference.md#authentication-policy-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
 3. In your external tenant, browse to **Entra ID** &gt; **Users**.
 4. Select **+ New user** &gt; **Create external user**.
 5. Next to **Identities**, enter values for both **Email** and **User Name** sign-in methods. The selection order doesn’t matter.
 
-    [![Screenshot of the Sign-in method dropdown in the Create external user pane in the Microsoft Entra admin center.](media/how-to-sign-in-alias/sign-in-method-dropdown.png)](media/how-to-sign-in-alias/sign-in-method-dropdown.png#lightbox)
+    [![Screenshot of the Sign-in method dropdown in the Create external user pane in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-sign-in-alias/sign-in-method-dropdown.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-sign-in-alias/sign-in-method-dropdown.png#lightbox)
 6. On the **Properties** tab, specify the email attribute for the user.
 
-    [![Screenshot of the Email attribute field in the Create external user pane in the Microsoft Entra admin center.](media/how-to-sign-in-alias/email-attribute.png)](media/how-to-sign-in-alias/email-attribute.png#lightbox)
+    [![Screenshot of the Email attribute field in the Create external user pane in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-sign-in-alias/email-attribute.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-sign-in-alias/email-attribute.png#lightbox)
 7. Select **Review + create** to create the user.
 
 ### Update existing users to add a username in the admin center
 
 Follow these steps to add a username to an existing external user in the Microsoft Entra admin center. Username can only be added to external users with email and password accounts.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../../identity/role-based-access-control/permissions-reference.md#authentication-policy-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
 3. In your external tenant, browse to **Entra ID** &gt; **Users**.
 4. Select the external user you want to update.
 5. In the user pane, select **Edit properties**.
 6. On the **Identity** tab, in the **Identities** section select **+ Add identity**.
 7. Select **User Name** from the dropdown and enter the username you want to assign to the user.
 
-    [![Screenshot of adding username to an existing user in the Microsoft Entra admin center.](media/how-to-sign-in-alias/edit-user-to-add-alias.png)](media/how-to-sign-in-alias/edit-user-to-add-alias.png#lightbox)
+    [![Screenshot of adding username to an existing user in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-sign-in-alias/edit-user-to-add-alias.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-sign-in-alias/edit-user-to-add-alias.png#lightbox)
 8. Select **Save** to apply the changes.
 
 # [Microsoft Graph API](#tab/graph-api)
 ### Create users with username with the Microsoft Graph API
 
-After you sign in to the [MS Graph explorer](https://developer.microsoft.com/en-us/graph/graph-explorer), you can use the [Users API](/en-us/graph/api/user-post-users) to create users with both email address and username as sign-in identifiers. The following request example shows how to create a user with both email address and username as sign-in identifiers.
+After you sign in to the [MS Graph explorer](https://developer.microsoft.com/en-us/graph/graph-explorer), you can use the [Users API](https://learn.microsoft.com/en-us/graph/api/user-post-users) to create users with both email address and username as sign-in identifiers. The following request example shows how to create a user with both email address and username as sign-in identifiers.
 
 ```http
 POST https://graph.microsoft.com/v1.0/users
@@ -205,15 +205,15 @@ You can allow users to sign up with a username or alias in addition to their ema
 
 ### Step 1: Add the username attribute to your user flow
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../../identity/role-based-access-control/permissions-reference.md#authentication-policy-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to your external tenant from the **Directories + subscriptions** menu.
 3. In your external tenant, browse to **Entra ID** &gt; **External Identities** &gt; **User flows**.
 4. Select the user flow you created in the prerequisites.
 5. Under **Settings**, select **User attributes**.
 6. Select the **Username** attribute.
 7. Select **Save** to add the attribute to your user flow.
 
-    [![Screenshot of the Username attribute in the Microsoft Entra admin center.](media/how-to-sign-in-alias/username-attribute.png)](media/how-to-sign-in-alias/username-attribute.png#lightbox)
+    [![Screenshot of the Username attribute in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-sign-in-alias/username-attribute.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-sign-in-alias/username-attribute.png#lightbox)
 
 ### Step 2: (Optional) Change the label of the username field
 
@@ -224,11 +224,11 @@ You can change the label of the username field that appears on the sign-up page.
 3. Find the **Username** attribute and edit the label. For example, you can change it to "Alias" or "User ID".
 4. Select **Save**.
 
-    [![Screenshot of the change label option in the Microsoft Entra admin center.](media/how-to-sign-in-alias/change-label.png)](media/how-to-sign-in-alias/change-label.png#lightbox)
+    [![Screenshot of the change label option in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-sign-in-alias/change-label.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-sign-in-alias/change-label.png#lightbox)
 
 ### Step 3: (Optional) Set custom validation regex for username with Microsoft Graph API
 
-You can set a custom regular expression for input validation by configuring the `validationRegEx` for the username attribute. This setting isn't currently available in the admin center UI, but you can configure it using Microsoft Graph. To set this value, use the [authenticationAttributeCollectionInputConfiguration](/en-us/graph/api/resources/authenticationattributecollectioninputconfiguration) resource type. For reference, see the example on [updating the page layout of a self-service sign up user flow](/en-us/graph/api/authenticationeventsflow-update#example-2-update-the-page-layout-of-a-self-service-sign-up-user-flow).
+You can set a custom regular expression for input validation by configuring the `validationRegEx` for the username attribute. This setting isn't currently available in the admin center UI, but you can configure it using Microsoft Graph. To set this value, use the [authenticationAttributeCollectionInputConfiguration](https://learn.microsoft.com/en-us/graph/api/resources/authenticationattributecollectioninputconfiguration) resource type. For reference, see the example on [updating the page layout of a self-service sign up user flow](https://learn.microsoft.com/en-us/graph/api/authenticationeventsflow-update#example-2-update-the-page-layout-of-a-self-service-sign-up-user-flow).
 
 Note that there is no built-in validation for custom regular expressions, apart from ensuring they don't match the format of an email address. Validation may fail at runtime if the provided value doesn't match the regex or if the regex itself is invalid.
 
@@ -236,7 +236,7 @@ Also, if you configure a custom regex for both the sign-up attribute validation 
 
 ## Prefill or assign usernames (preview)
 
-Like other attributes, you can customize signup by pre-filling username or assigning it after gathering other user information. To prefill the value, use a custom extension with the [onAttributeCollectionStart](../../identity-platform/custom-extension-onattributecollectionstart-retrieve-return-data) event, and configure how it is presented via Page Layout or [via Microsoft Graph](how-to-define-custom-attributes#configure-attribute-visibility-and-editability-with-microsoft-graph). If you need to assign, modify, or validate the username after collecting more details, use the [onAttributeCollectionSubmit](../../identity-platform/custom-extension-onattributecollectionsubmit-retrieve-return-data) event.
+Like other attributes, you can customize signup by pre-filling username or assigning it after gathering other user information. To prefill the value, use a custom extension with the [onAttributeCollectionStart](../../identity-platform/custom-extension-onattributecollectionstart-retrieve-return-data.md) event, and configure how it is presented via Page Layout or [via Microsoft Graph](how-to-define-custom-attributes.md#configure-attribute-visibility-and-editability-with-microsoft-graph). If you need to assign, modify, or validate the username after collecting more details, use the [onAttributeCollectionSubmit](../../identity-platform/custom-extension-onattributecollectionsubmit-retrieve-return-data.md) event.
 
 Note
 
@@ -244,7 +244,7 @@ If the username field is hidden from the user and the username value is assigned
 
 ## Test signing in with the alias or username
 
-You can test signing up and signing in with the email address and username you assigned to the user you created using the [Run user flow](how-to-test-user-flows) feature. If you sign in with email address, you'll see email address in `preferred_username` claim. If you sign in with username, you'll see the username in `preferred_username` claim.
+You can test signing up and signing in with the email address and username you assigned to the user you created using the [Run user flow](how-to-test-user-flows.md) feature. If you sign in with email address, you'll see email address in `preferred_username` claim. If you sign in with username, you'll see the username in `preferred_username` claim.
 
 Note
 
@@ -256,21 +256,21 @@ You can customize the sign-in page to provide a better experience for your users
 
 ### Customize the hint text of the identifier field on the sign-in page
 
-You can customize the hint text of identifier field on the sign-in page for all apps via [Custom branding](/en-us/entra/external-id/customers/how-to-customize-branding-customers#to-customize-the-sign-in-form).
+You can customize the hint text of identifier field on the sign-in page for all apps via [Custom branding](how-to-customize-branding-customers.md#to-customize-the-sign-in-form).
 
 Tip
 
-You can also customize the hint text for a specific application, or subset of applications, by using [Branding themes](../../fundamentals/how-to-customize-branding-themes-apps#apply-a-theme-to-applications).
+You can also customize the hint text for a specific application, or subset of applications, by using [Branding themes](../../fundamentals/how-to-customize-branding-themes-apps.md#apply-a-theme-to-applications).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Organizational Branding Administrator](../../identity/role-based-access-control/permissions-reference#organizational-branding-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant you created earlier from the **Directories + subscriptions** menu.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Organizational Branding Administrator](../../identity/role-based-access-control/permissions-reference.md#organizational-branding-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/external-id/customers/media/common/admin-center-settings-icon.png) in the top menu to switch to the external tenant you created earlier from the **Directories + subscriptions** menu.
 3. Browse to **Company branding** either by using the search bar or by navigating to **Entra ID** &gt; **Custom Branding**.
 4. Select **Edit** to modify the branding.
 5. In the **Sign-in form** tab, you can customize the hint text of identifier field on the sign-in page. For example, you can change it to *Email address or Member ID*.
 
-    [![Screenshot of customizing the username hint text  in the Microsoft Entra admin center.](media/how-to-sign-in-alias/edit-username-hint.png)](media/how-to-sign-in-alias/edit-username-hint.png#lightbox)
+    [![Screenshot of customizing the username hint text  in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-sign-in-alias/edit-username-hint.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-sign-in-alias/edit-username-hint.png#lightbox)
 6. Select **Review + save** to save your changes.
 
 ### Customize and localize other strings related to username
 
-You can customize and localize other strings related to an end user's experience of signing in with a username by uploading a language file. For more information, see [Add language customization to a user flow](/en-us/entra/external-id/customers/how-to-customize-languages-customers#add-language-customization-to-a-user-flow).
+You can customize and localize other strings related to an end user's experience of signing in with a username by uploading a language file. For more information, see [Add language customization to a user flow](how-to-customize-languages-customers.md#add-language-customization-to-a-user-flow).

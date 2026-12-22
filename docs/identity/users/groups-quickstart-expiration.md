@@ -59,19 +59,19 @@ The least-privileged role required to set up group expiration is User Administra
 
 ## Turn on user creation for groups
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups** and then select **General**.
 
-    ![Screenshot of the Self-service group settings page.](media/groups-quickstart-expiration/self-service-settings.png)
+    ![Screenshot of the Self-service group settings page.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-quickstart-expiration/self-service-settings.png)
 3. Set **Users can create Microsoft 365 groups in Azure portals, API or PowerShell** to **Yes**.
 4. Select **Save** to save the groups settings when you're done.
 
 ## Set group expiration
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups** &gt; **Expiration** to open the expiration settings.
 
-    ![Screenshot of the Expiration settings page for group.](media/groups-quickstart-expiration/expiration-settings.png)
+    ![Screenshot of the Expiration settings page for group.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-quickstart-expiration/expiration-settings.png)
 3. Set the expiration interval. Select a preset value or enter a custom value over 31 days.
 4. Provide an email address where expiration notifications should be sent when a group has no owner.
 5. For this quickstart, set **Enable expiration for these Microsoft 365 groups** to **All**.
@@ -85,7 +85,7 @@ To remove the expiration policy and turn off user creation for groups, use the f
 
 ### Remove the expiration policy
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 2. Browse to **Entra ID** &gt; **Groups** &gt; **All groups** &gt; **Expiration**.
 3. Set **Enable expiration for these Microsoft 365 groups** to **None**.
 

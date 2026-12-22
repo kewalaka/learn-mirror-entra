@@ -64,26 +64,26 @@ You can view and enable hardware OATH tokens in the Authentication methods polic
 
 To enable hardware OATH tokens in the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt; **Hardware OATH tokens (Preview)**.
 3. Select **Enable**, choose which groups of users to include in the policy, and select **Save**.
 
-    ![Screenshot of how to enable hardware OATH tokens in the Microsoft Entra admin center.](media/concept-authentication-oath-tokens/enable.png)
+    ![Screenshot of how to enable hardware OATH tokens in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-oath-tokens/enable.png)
 
-We recommend that you [migrate to the Authentication methods policy](how-to-authentication-methods-manage) to manage hardware OATH tokens. If you enable OATH tokens in the legacy MFA policy, browse to the policy in the Microsoft Entra admin center as an Authentication Policy Administrator: **Entra ID** &gt; **Multifactor authentication** &gt; **Additional cloud-based multifactor authentication settings**. Clear the checkbox for **Verification code from mobile app or hardware token**.
+We recommend that you [migrate to the Authentication methods policy](how-to-authentication-methods-manage.md) to manage hardware OATH tokens. If you enable OATH tokens in the legacy MFA policy, browse to the policy in the Microsoft Entra admin center as an Authentication Policy Administrator: **Entra ID** &gt; **Multifactor authentication** &gt; **Additional cloud-based multifactor authentication settings**. Clear the checkbox for **Verification code from mobile app or hardware token**.
 
 ## Manage third-party software OATH tokens
 
-Third-party software OATH tokens are enabled for sign in by default. An [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) can disable them to prevent users from signing in with a one-time password from a third-party Identity Provider.
+Third-party software OATH tokens are enabled for sign in by default. An [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) can disable them to prevent users from signing in with a one-time password from a third-party Identity Provider.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt; **Third-party software OATH tokens**.
 3. Move the silder for the **Enable** control to prevent users from signing in with third-party software OATH tokens.
 4. Click **I Acknowledge**, then click **Save**.
 
 ## Scenario: Admin creates, assigns, and activates a hardware OATH token
 
-This scenario covers how to create, assign, and activate a hardware OATH token as an admin, including the necessary API calls and verification steps. For more information about the permissions required to invoke these APIs and to inspect the request-response samples, see [Create hardwareOathTokenAuthenticationMethodDevice](/en-us/graph/api/authenticationmethoddevice-post-hardwareoathdevices?view=graph-rest-beta&amp;preserve-view=true).
+This scenario covers how to create, assign, and activate a hardware OATH token as an admin, including the necessary API calls and verification steps. For more information about the permissions required to invoke these APIs and to inspect the request-response samples, see [Create hardwareOathTokenAuthenticationMethodDevice](https://learn.microsoft.com/en-us/graph/api/authenticationmethoddevice-post-hardwareoathdevices?view=graph-rest-beta&preserve-view=true).
 
 Note
 
@@ -230,25 +230,25 @@ Here are steps a user can follow to self-activate their hardware OATH token in S
 1. Sign in to [Security info](https://aka.ms/mysecurityinfo).
 2. Select **Add sign-in method** and choose **Hardware token**.
 
-    ![Screenshot of how to add a new sign-in method in Security info.](media/concept-authentication-oath-tokens/add-sign-in-method.png)
+    ![Screenshot of how to add a new sign-in method in Security info.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-oath-tokens/add-sign-in-method.png)
 3. After you select **Hardware token**, select **Add**.
 
-    ![Screenshot of how to add a hardware OATH token in Security info.](media/concept-authentication-oath-tokens/add-hardware-token.png)
+    ![Screenshot of how to add a hardware OATH token in Security info.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-oath-tokens/add-hardware-token.png)
 4. Check the back of the device for the serial number, enter it, and select **Next**.
 
-    ![Screenshot of how to add the serial number of a hardware OATH token.](media/concept-authentication-oath-tokens/add-serial-number.png)
+    ![Screenshot of how to add the serial number of a hardware OATH token.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-oath-tokens/add-serial-number.png)
 5. Create a friendly name to help you choose this method to complete multifactor authentication, and select **Next**.
 
-    ![Screenshot of how to add a friendly name for a hardware OATH token.](media/concept-authentication-oath-tokens/add-name.png)
+    ![Screenshot of how to add a friendly name for a hardware OATH token.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-oath-tokens/add-name.png)
 6. Supply the random verification code that appears when you tap the button on the device. For a token that refreshes its code every 30 seconds, you need to enter the code and select **Next** within one minute. For a token that refreshes every 60 seconds, you have two minutes.
 
-    ![Screenshot of how to add a verification code to activate a hardware OATH token.](media/concept-authentication-oath-tokens/add-code.png)
+    ![Screenshot of how to add a verification code to activate a hardware OATH token.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-oath-tokens/add-code.png)
 7. When you see the hardware OATH token is successfully added, select **Done**.
 
-    ![Screenshot of a hardware OATH token after it's added.](media/concept-authentication-oath-tokens/success.png)
+    ![Screenshot of a hardware OATH token after it's added.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-oath-tokens/success.png)
 8. The hardware OATH token appears in the list of your available authentication methods.
 
-    ![Screenshot of a hardware OATH token in Security info.](media/concept-authentication-oath-tokens/new-token.png)
+    ![Screenshot of a hardware OATH token in Security info.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-oath-tokens/new-token.png)
 
 Here are steps users can follow to self-activate their hardware OATH token by using Graph Explorer.
 
@@ -322,7 +322,7 @@ GET https://graph.microsoft.com/beta/users/{user-upn-or-objectid}/authentication
 
 Both instances of the token are also listed in **OATH tokens (Preview)** in the Microsoft Entra admin center:
 
-![Screenshot of the duplicate tokens in the Microsoft Entra admin center.](media/concept-authentication-oath-tokens/duplicate-tokens.png)
+![Screenshot of the duplicate tokens in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-oath-tokens/duplicate-tokens.png)
 
 To identify and remove the legacy token.
 

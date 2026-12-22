@@ -36,17 +36,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 The Microsoft Entra Suite deployment scenarios provide you with detailed guidance on how to combine and test these Microsoft Entra Suite products:
 
-- [Microsoft Entra ID Protection](../id-protection/overview-identity-protection)
-- [Microsoft Entra ID Governance](../id-governance/identity-governance-overview)
-- [Microsoft Entra Verified ID (premium capabilities)](../verified-id/decentralized-identifier-overview)
-- [Microsoft Entra Internet Access](../global-secure-access/concept-internet-access)
-- [Microsoft Entra Private Access](../global-secure-access/concept-private-access)
+- [Microsoft Entra ID Protection](../id-protection/overview-identity-protection.md)
+- [Microsoft Entra ID Governance](../id-governance/identity-governance-overview.md)
+- [Microsoft Entra Verified ID (premium capabilities)](../verified-id/decentralized-identifier-overview.md)
+- [Microsoft Entra Internet Access](../global-secure-access/concept-internet-access.md)
+- [Microsoft Entra Private Access](../global-secure-access/concept-private-access.md)
 
 In each guide, we describe scenarios that show the value of the Microsoft Entra Suite and how its capabilities work together.
 
 ## Workforce and guest onboarding, identity, and access lifecycle governance across all your apps
 
-The [Workforce and guest onboarding, identity, and access lifecycle governance](deployment-scenario-workforce-guest) scenario describes these goals:
+The [Workforce and guest onboarding, identity, and access lifecycle governance](deployment-scenario-workforce-guest.md) scenario describes these goals:
 
 - Provide remote employees with secure and seamless access to necessary apps and resources.
 - Collaborate with external users by providing them with access to relevant apps and resources.
@@ -59,7 +59,7 @@ The step-by-step solution focuses on Microsoft Entra Verified ID, Microsoft Entr
 
 ## Modernize remote access to on-premises apps with MFA per app
 
-The [Modernize remote access to on-premises apps with MFA per app](deployment-scenario-remote-access) scenarios describe these goals:
+The [Modernize remote access to on-premises apps with MFA per app](deployment-scenario-remote-access.md) scenarios describe these goals:
 
 - Upgrade existing VPN to a scalable cloud-based solution that helps to move towards Secure Access Service Edge (SASE).
 - Resolve issues where business application access relies on corporate network connectivity.
@@ -72,10 +72,10 @@ The step-by-step solution focuses on Microsoft Entra Private Access, Microsoft E
 
 ## Secure internet access based on business needs
 
-The [Secure internet access based on business needs](deployment-scenario-internet-access) scenario describes these goals:
+The [Secure internet access based on business needs](deployment-scenario-internet-access.md) scenario describes these goals:
 
 - Augment existing strict default internet access policies with more internet access control.
-- Allow users to request access to prohibited sites in [My Access](../id-governance/my-access-portal-overview). The approval process adds users to a group that grants them access. Examples include marketing department access to social networking sites and security department access to high-risk internet destinations while investigating incidents.
+- Allow users to request access to prohibited sites in [My Access](../id-governance/my-access-portal-overview.md). The approval process adds users to a group that grants them access. Examples include marketing department access to social networking sites and security department access to high-risk internet destinations while investigating incidents.
 
 The step-by-step solution focuses on Microsoft Entra Internet Access, Microsoft Entra ID Governance, Conditional Access, and Global Secure Access:
 

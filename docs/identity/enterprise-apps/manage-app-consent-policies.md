@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Manage app consent policies - Microsoft Entra ID
 
-App consent policies are a way to manage the permissions that apps have to access data in your organization. They're used to control what apps users can consent to and to ensure that apps meet certain criteria before they can access data. These policies help organizations maintain control over their data and ensure they only grant access to trusted apps. With [Microsoft Graph](/en-us/graph/overview) and [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/get-started?view=graph-powershell-1.0&amp;preserve-view=true), you can view and manage app consent policies.
+App consent policies are a way to manage the permissions that apps have to access data in your organization. They're used to control what apps users can consent to and to ensure that apps meet certain criteria before they can access data. These policies help organizations maintain control over their data and ensure they only grant access to trusted apps. With [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview) and [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/get-started?view=graph-powershell-1.0&preserve-view=true), you can view and manage app consent policies.
 
 In this article, you learn how to manage built-in and custom app consent policies to control when consent can be granted. App consent policies can be assigned to specific users or groups using custom roles, or you can set a default app consent policy for end-users in your organization.
 
@@ -58,7 +58,7 @@ There are three main parts of app consent policies:
 
 Each condition set consists of several conditions. For an event to match a condition set, *all* conditions in the condition set must be met. For example, a condition set might specify "Client applications that are publisher verified, created in this tenant, and requesting Microsoft Graph delegated Mail.Read" wouldn't match on a consent request for a client application that is publisher verified, created in the tenant, and requesting openid and profile scopes.
 
-Condition sets include one or more properties used to define characteristics of the app or permissions requested. A full list of the properties is located [here.](/en-us/graph/api/resources/permissiongrantconditionset)
+Condition sets include one or more properties used to define characteristics of the app or permissions requested. A full list of the properties is located [here.](https://learn.microsoft.com/en-us/graph/api/resources/permissiongrantconditionset)
 
 ## Built-in consent policies
 
@@ -111,13 +111,13 @@ Similarly, a user or service principal can be given the ability to grant consent
 
 - A user or service with one of the following roles:
     - Privileged Role Administrator directory role
-    - A custom directory role with the necessary [permissions to manage app consent policies](../role-based-access-control/custom-consent-permissions#managing-app-consent-policies)
+    - A custom directory role with the necessary [permissions to manage app consent policies](../role-based-access-control/custom-consent-permissions.md#managing-app-consent-policies)
     - The Microsoft Graph app role (application permission) `Policy.ReadWrite.PermissionGrant` when connecting as an app or a service
-- Familiarize yourself with [Permission grant condition sets](/en-us/graph/api/resources/permissiongrantconditionset?view=graph-rest-1.0)
+- Familiarize yourself with [Permission grant condition sets](https://learn.microsoft.com/en-us/graph/api/resources/permissiongrantconditionset?view=graph-rest-1.0)
 
 ::: zone pivot="ms-powershell"
 
-To manage app consent policies for applications with Microsoft Graph PowerShell, connect to [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/get-started?view=graph-powershell-1.0&amp;preserve-view=true).
+To manage app consent policies for applications with Microsoft Graph PowerShell, connect to [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/get-started?view=graph-powershell-1.0&preserve-view=true).
 
 ```powershell
 Connect-MgGraph -Scopes "Policy.ReadWrite.PermissionGrant"
@@ -200,7 +200,7 @@ Follow these steps to create a custom app consent policy:
 
     Repeat this step to add more "exclude" condition sets.
 
-After creating the app consent policy, you need to assign it to a custom role in Microsoft Entra ID. You then need to assign users to that custom role, which is attached to the app consent policy you created. For more information on how to assign the app consent policy to a custom role, see [App consent permissions for custom roles](../role-based-access-control/custom-consent-permissions).
+After creating the app consent policy, you need to assign it to a custom role in Microsoft Entra ID. You then need to assign users to that custom role, which is attached to the app consent policy you created. For more information on how to assign the app consent policy to a custom role, see [App consent permissions for custom roles](../role-based-access-control/custom-consent-permissions.md).
 
 ## Delete a custom app consent policy using PowerShell
 
@@ -284,7 +284,7 @@ Follow these steps to create a custom app consent policy:
 
     Repeat this step to add more "exclude" condition sets.
 
-After creating the app consent policy, you need to assign it to a custom role in Microsoft Entra ID. You then need to assign users to that custom role, which is attached to the app consent policy you created. For more information on how to assign the app consent policy to a custom role, see [App consent permissions for custom roles](../role-based-access-control/custom-consent-permissions).
+After creating the app consent policy, you need to assign it to a custom role in Microsoft Entra ID. You then need to assign users to that custom role, which is attached to the app consent policy you created. For more information on how to assign the app consent policy to a custom role, see [App consent permissions for custom roles](../role-based-access-control/custom-consent-permissions.md).
 
 ## Delete a custom app consent policy Microsoft Graph
 

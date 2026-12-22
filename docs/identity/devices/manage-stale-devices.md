@@ -55,7 +55,7 @@ Because a stale device is defined as a registered device that hasn't been used t
 
 The evaluation of the activity timestamp is triggered by an authentication attempt of a device. Microsoft Entra ID evaluates the activity timestamp when:
 
-- A Conditional Access policies requiring [managed devices](../conditional-access/concept-conditional-access-grant) or [approved client apps](../conditional-access/policy-all-users-device-compliance) has been triggered.
+- A Conditional Access policies requiring [managed devices](../conditional-access/concept-conditional-access-grant.md) or [approved client apps](../conditional-access/policy-all-users-device-compliance.md) has been triggered.
 - Windows 10 or newer devices that are either Microsoft Entra joined or Microsoft Entra hybrid joined are active on the network.
 - Intune managed devices have checked in to the service.
 
@@ -67,10 +67,10 @@ You have two options to retrieve the value of the activity timestamp:
 
 - The **Activity** column on the all devices page.
 
-    ![Screenshot listing the name, owner, and other information of devices. One column lists the activity time stamp.](media/manage-stale-devices/01.png)
-- The [Get-MgDevice](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdevice) cmdlet.
+    ![Screenshot listing the name, owner, and other information of devices. One column lists the activity time stamp.](https://learn.microsoft.com/en-us/entra/identity/devices/media/manage-stale-devices/01.png)
+- The [Get-MgDevice](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdevice) cmdlet.
 
-    ![Screenshot showing command-line output. One line is highlighted and lists a time stamp for the ApproximateLastSignInDateTime value.](media/manage-stale-devices/02.png)
+    ![Screenshot showing command-line output. One line is highlighted and lists a time stamp for the ApproximateLastSignInDateTime value.](https://learn.microsoft.com/en-us/entra/identity/devices/media/manage-stale-devices/02.png)
 
 ## Plan the cleanup of your stale devices
 
@@ -90,14 +90,14 @@ Caution
 
 If your organization uses BitLocker drive encryption, you should ensure that BitLocker recovery keys are either backed up or no longer needed before deleting devices. Failure to do this may cause loss of data.
 
-If you use features like [Autopilot](/en-us/autopilot/registration-overview#deregister-from-autopilot-using-intune) or [Universal Print](/en-us/universal-print/reference/portal/register-unregister-printers), those devices should be cleaned up in their respective admin portals.
+If you use features like [Autopilot](https://learn.microsoft.com/en-us/autopilot/registration-overview#deregister-from-autopilot-using-intune) or [Universal Print](https://learn.microsoft.com/en-us/universal-print/reference/portal/register-unregister-printers), those devices should be cleaned up in their respective admin portals.
 
 ### Cleanup account
 
 To update a device in Microsoft Entra ID, you need an account that has one of the following roles assigned:
 
-- [Cloud Device Administrator](../role-based-access-control/permissions-reference#cloud-device-administrator)
-- [Intune Administrator](../role-based-access-control/permissions-reference#intune-administrator)
+- [Cloud Device Administrator](../role-based-access-control/permissions-reference.md#cloud-device-administrator)
+- [Intune Administrator](../role-based-access-control/permissions-reference.md#intune-administrator)
 
 In your cleanup policy, select accounts that have the required roles assigned.
 
@@ -111,7 +111,7 @@ It isn't advisable to immediately delete a device that appears to be stale becau
 
 ### MDM-controlled devices
 
-If your device is under control of Intune or any other Mobile Device Management (MDM) solution, retire the device in the management system before disabling or deleting it. For more information, see the article [Remove devices by using wipe, retire, or manually unenrolling the device](/en-us/mem/intune/remote-actions/devices-wipe).
+If your device is under control of Intune or any other Mobile Device Management (MDM) solution, retire the device in the management system before disabling or deleting it. For more information, see the article [Remove devices by using wipe, retire, or manually unenrolling the device](https://learn.microsoft.com/en-us/mem/intune/remote-actions/devices-wipe).
 
 ### System-managed devices
 
@@ -128,7 +128,7 @@ To clean up Microsoft Entra ID:
 
 Note
 
-- Deleting devices in your on-premises Active Directory or Microsoft Entra ID does not remove registration on the client. It will only prevent access to resources using device as an identity (such as Conditional Access). Read additional information on how to [remove registration on the client](faq).
+- Deleting devices in your on-premises Active Directory or Microsoft Entra ID does not remove registration on the client. It will only prevent access to resources using device as an identity (such as Conditional Access). Read additional information on how to [remove registration on the client](faq.md).
 - Deleting a Windows 10 or newer device only in Microsoft Entra ID will re-synchronize the device from your on-premises using Microsoft Entra Connect but as a new object in "Pending" state. A re-registration is required on the device.
 - Removing the device from sync scope for Windows 10 or newer /Server 2016 devices will delete the Microsoft Entra device. Adding it back to sync scope will place a new object in "Pending" state. A re-registration of the device is required.
 - If you are not using Microsoft Entra Connect for Windows 10 or newer devices to synchronize (such as ONLY using AD FS for registration), you must manage lifecycle similar to Windows 7/8 devices.
@@ -140,7 +140,7 @@ Disable or delete Microsoft Entra joined devices in the Microsoft Entra ID.
 Note
 
 - Deleting a Microsoft Entra device does not remove registration on the client. It will only prevent access to resources using device as an identity (such as Conditional Access).
-- Read more on [how to unjoin on Microsoft Entra ID](faq)
+- Read more on [how to unjoin on Microsoft Entra ID](faq.md)
 
 ### Microsoft Entra registered devices
 
@@ -149,7 +149,7 @@ Disable or delete Microsoft Entra registered devices in the Microsoft Entra ID.
 Note
 
 - Deleting a Microsoft Entra registered device in Microsoft Entra ID does not remove registration on the client. It will only prevent access to resources using device as an identity (such as Conditional Access).
-- Read more on [how to remove a registration on the client](faq)
+- Read more on [how to remove a registration on the client](faq.md)
 
 ## Clean up stale devices
 
@@ -157,11 +157,11 @@ While you can clean up stale devices in the Microsoft Entra admin center, it's m
 
 A typical routine consists of the following steps:
 
-1. Connect to Microsoft Entra ID using the [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands) cmdlet
+1. Connect to Microsoft Entra ID using the [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands) cmdlet
 2. Get the list of devices.
-3. Disable the device using the [Update-MgDevice](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdevice) cmdlet (disable by using -AccountEnabled option).
+3. Disable the device using the [Update-MgDevice](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdevice) cmdlet (disable by using -AccountEnabled option).
 4. Wait for the grace period of however many days you choose before deleting the device.
-5. Remove the device using the [Remove-MgDevice](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/remove-mgdevice) cmdlet.
+5. Remove the device using the [Remove-MgDevice](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/remove-mgdevice) cmdlet.
 
 ### Get the list of devices
 
@@ -234,11 +234,11 @@ When you delete a Microsoft Entra device that was associated with a Windows Auto
 - With Windows Autopilot self-deploying mode deployments, they'll fail because an associate Microsoft Entra device can’t be found. (This failure is a security mechanism to make sure that no "impostor" devices try to join Microsoft Entra ID with no credentials.) The failure indicates a ZTDID mismatch.
 - With Windows Autopilot pre-provisioning deployments, they fail because an associated Microsoft Entra device can’t be found. (Behind the scenes, pre-provisioning deployments use the same self-deploying mode process, so they enforce the same security mechanisms.)
 
-Use the [Get-MgDeviceManagementWindowsAutopilotDeviceIdentity](/en-us/powershell/module/microsoft.graph.devicemanagement.enrollment/get-mgdevicemanagementwindowsautopilotdeviceidentity) to list of Windows Autopilot devices in your organization and compare it to the list of devices to clean up.
+Use the [Get-MgDeviceManagementWindowsAutopilotDeviceIdentity](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.devicemanagement.enrollment/get-mgdevicemanagementwindowsautopilotdeviceidentity) to list of Windows Autopilot devices in your organization and compare it to the list of devices to clean up.
 
 ### How do I know all the type of devices joined?
 
-To learn more about the different types, see the [device management overview](overview).
+To learn more about the different types, see the [device management overview](overview.md).
 
 ### What happens when I disable a device?
 

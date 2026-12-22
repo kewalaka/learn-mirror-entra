@@ -39,7 +39,7 @@ Cross-tenant delegated administration enables administrators in a governing tena
 
 ## Prerequisites
 
-- An active governance relationship between the governing tenant and the governed tenant, with delegated administration configured in the governance policy template. For more information, see [GDAP supported workloads](/en-us/partner-center/customers/gdap-supported-workloads).
+- An active governance relationship between the governing tenant and the governed tenant, with delegated administration configured in the governance policy template. For more information, see [GDAP supported workloads](https://learn.microsoft.com/en-us/partner-center/customers/gdap-supported-workloads).
 - The administrator must belong to a security group in the governing tenant that the governance relationship specifies.
 
 ## Sign in to a governed tenant as a delegated administrator
@@ -48,7 +48,7 @@ After the governance relationship is active and GDAP role assignments are in pla
 
 You can sign in to a governed tenant in the following ways:
 
-- From the **Governed tenants** view under **Entra ID** &gt; **Overview** &gt; **Manage tenants** (Preview). This view discovers tenants based on active relationships and active delegated-role group membership. See [Switch between governed tenants](how-to-switch-governed-tenants).
+- From the **Governed tenants** view under **Entra ID** &gt; **Overview** &gt; **Manage tenants** (Preview). This view discovers tenants based on active relationships and active delegated-role group membership. See [Switch between governed tenants](how-to-switch-governed-tenants.md).
 - From the **Governed tenants** page in the Microsoft Entra admin center.
 - By opening a supported admin portal URL directly.
 
@@ -72,7 +72,7 @@ If there are multiple active relationships between the same pair of tenants, the
 
 ### Sign in by using an admin portal URL
 
-1. Open a supported admin portal URL and append the domain or tenant ID of the governed tenant. For a list of supported portals and workloads, see [GDAP supported workloads](/en-us/partner-center/customers/gdap-supported-workloads). For example:
+1. Open a supported admin portal URL and append the domain or tenant ID of the governed tenant. For a list of supported portals and workloads, see [GDAP supported workloads](https://learn.microsoft.com/en-us/partner-center/customers/gdap-supported-workloads). For example:
 
     `https://entra.microsoft.com/{governed-tenant-domain-or-id}`
 2. Sign in with your governing tenant credentials.

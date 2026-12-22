@@ -35,19 +35,19 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra External ID Custom HTML - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](tenant-configurations.md))
 
 Create a sign-in experience that feels like part of your application. Custom HTML in Microsoft Entra External ID gives your brand a broader canvas, with your own layout, imagery, navigation, and content around Microsoft's sign-in and sign-up controls. Put onboarding guidance where your users need it, make support easy to find, and keep your brand recognizable throughout the journey.
 
 Bring the page to life with custom JavaScript that adapts your content to the current step. From timely verification guidance to clear progress indicators, help your users move forward with confidence.
 
-[![Screenshot of a Contoso Journeys custom HTML page with branded navigation, contextual guidance, and a progress indicator around the sign-in box.](customers/media/modern-ux-customization/overview-custom-html.png)](customers/media/modern-ux-customization/overview-custom-html.png#lightbox)
+[![Screenshot of a Contoso Journeys custom HTML page with branded navigation, contextual guidance, and a progress indicator around the sign-in box.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/overview-custom-html.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/overview-custom-html.png#lightbox)
 
 Important
 
 Custom HTML and custom JavaScript are scheduled to become available in preview on December 7, 2026. This information relates to a prerelease product that may be substantially modified before it's released. Microsoft makes no warranties, expressed or implied, with respect to the information provided here.
 
-For an overview of the customization options, see [Customize your authentication experience](customization-overview).
+For an overview of the customization options, see [Customize your authentication experience](customization-overview.md).
 
 ## When to choose custom HTML
 
@@ -61,13 +61,13 @@ Use custom HTML when you need your own page layout and content around the sign-i
 | **A layout tailored to your audience** | Build the surrounding page to accommodate desktop and mobile screens, browser zoom, and different localized text lengths. |
 | **Defined customization contracts** | Customize your page and documented content slots while Microsoft provides the sign-in controls and authentication flow. |
 
-A custom page isn't required for supported logos, sign-in guidance, colors, or typography. Use built-in branding properties or [Basic and Advanced styling](styling) for those changes. You can also combine custom HTML with Advanced styling to carry your page's design into the supported authentication controls.
+A custom page isn't required for supported logos, sign-in guidance, colors, or typography. Use built-in branding properties or [Basic and Advanced styling](styling.md) for those changes. You can also combine custom HTML with Advanced styling to carry your page's design into the supported authentication controls.
 
 ## Prerequisites
 
 Before you begin, you need:
 
-- An **external tenant** with the customization preview and [modern authentication experience (Fluent)](modern-authentication-experience) enabled.
+- An **external tenant** with the customization preview and [modern authentication experience (Fluent)](modern-authentication-experience.md) enabled.
 - A **custom domain** configured for your application's authentication experience.
 - If you use **custom JavaScript**, an organization-controlled public HTTPS location to host the scripts. Reference them from the HTML and ensure the page's security policy allows them; don't weaken the policy to load blocked resources.
 
@@ -90,7 +90,7 @@ You're responsible for securing your custom domain and all HTML, scripts, and ex
 | **Use approved externally hosted resources that fail gracefully.** | Make sign-in depend on a script, resource, or event being available. |
 | **Use the application's authentication response for the result.** | Read or collect credentials, verification codes, secrets, tokens, protocol data, or entered values; automate controls; or skip authentication steps. |
 
-[![Diagram of one page shell showing customer-owned header, footer, background, layout, and content around Microsoft-owned sign-in controls rendered at the required sisuBox mount point.](customers/media/modern-ux-customization/custom-html-ownership-unified.png)](customers/media/modern-ux-customization/custom-html-ownership-unified.png#lightbox)
+[![Diagram of one page shell showing customer-owned header, footer, background, layout, and content around Microsoft-owned sign-in controls rendered at the required sisuBox mount point.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/custom-html-ownership-unified.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/custom-html-ownership-unified.png#lightbox)
 
 ## Content areas and Microsoft-owned controls
 
@@ -106,7 +106,7 @@ Supported content slots let you add guidance without changing Microsoft's contro
 | **Form area** (`formSection`) | Content you provide after Microsoft fields and before submit actions. |
 | **Bottom area** (`bottomSection`) | Identifies the area after the actions, including display message box text. Doesn't allow arbitrary script injection. |
 
-[![Screenshot of annotated sign-in content areas showing the subheading and form slots above the actions and the bottom area after them.](customers/media/modern-ux-customization/custom-html-content-areas.png)](customers/media/modern-ux-customization/custom-html-content-areas.png#lightbox)
+[![Screenshot of annotated sign-in content areas showing the subheading and form slots above the actions and the bottom area after them.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/custom-html-content-areas.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/custom-html-content-areas.png#lightbox)
 
 ### Microsoft-owned controls
 
@@ -175,12 +175,12 @@ For field definitions and implementation notes, see Appendix: Custom HTML and ev
 
 1. Open your branding theme's **Custom HTML** settings.
 
-    [![Screenshot of Edit Custom HTML with template download links, the custom-domain requirement, and the HTML file upload area.](customers/media/modern-ux-customization/custom-html-upload-pane.png)](customers/media/modern-ux-customization/custom-html-upload-pane.png#lightbox)
+    [![Screenshot of Edit Custom HTML with template download links, the custom-domain requirement, and the HTML file upload area.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/custom-html-upload-pane.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/custom-html-upload-pane.png#lightbox)
 2. Select **Download the HTML template** to get started, or adapt the sample HTML below. Replace the organization text, links, and layout.
 3. Define exactly one empty `<div id="sisuBox"></div>` in the document's body, after the closing `</head>` tag. Microsoft renders the sign-in experience in this container. Don't put your own content inside it or use `sisuBox` as another element's ID.
 4. Under **Upload file**, drag and drop your HTML file or select the upload area to browse for it.
 
-    [![Screenshot of an uploaded custom HTML template in the editor with Save, Remove, Upload, and Download controls.](customers/media/modern-ux-customization/custom-html-editor-pane.png)](customers/media/modern-ux-customization/custom-html-editor-pane.png#lightbox)
+    [![Screenshot of an uploaded custom HTML template in the editor with Save, Remove, Upload, and Download controls.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/custom-html-editor-pane.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/modern-ux-customization/custom-html-editor-pane.png#lightbox)
 5. Select **Apply** to apply the custom HTML to the theme.
 6. Preview and test the authentication experience through your application's configured custom domain. Start without JavaScript and check that users can complete sign-in, including with a keyboard and on mobile screens.
 

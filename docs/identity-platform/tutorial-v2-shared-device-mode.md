@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Add shared-device mode support to your Android application - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 In this tutorial, Android developers learn how to add shared device mode support in an Android application using the Microsoft Authentication Library (MSAL) for Android.
 
@@ -47,7 +47,7 @@ In this tutorial, you:
 
 ### Create or modify an existing Android application
 
-To complete the rest of the tutorial, you need to create a new or modify an existing Android application. If you haven't already, see the [MSAL Android tutorial](tutorial-v2-android) for guidance on how to integrate MSAL with your Android app, sign in a user, call Microsoft graph, and sign out a user. If you prefer using a completed code sample for learning and testing, clone the [sample application](https://github.com/Azure-Samples/ms-identity-android-java/) from GitHub. The sample has the capability to work in [single or multi account mode](single-multi-account).
+To complete the rest of the tutorial, you need to create a new or modify an existing Android application. If you haven't already, see the [MSAL Android tutorial](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-v2-android) for guidance on how to integrate MSAL with your Android app, sign in a user, call Microsoft graph, and sign out a user. If you prefer using a completed code sample for learning and testing, clone the [sample application](https://github.com/Azure-Samples/ms-identity-android-java/) from GitHub. The sample has the capability to work in [single or multi account mode](https://learn.microsoft.com/en-us/entra/identity-platform/single-multi-account).
 
 ### Add the MSAL SDK to your local Maven repository
 
@@ -61,7 +61,7 @@ dependencies{
 
 ### Add support for single account mode
 
-Applications written using the Microsoft Authentication Library (MSAL) SDK can manage a single account or multiple accounts. For details, see [single-account mode or multiple-account mode](single-multi-account).
+Applications written using the Microsoft Authentication Library (MSAL) SDK can manage a single account or multiple accounts. For details, see [single-account mode or multiple-account mode](https://learn.microsoft.com/en-us/entra/identity-platform/single-multi-account).
 
 The Microsoft identity platform features available to your app vary depending on whether the application is running in single-account mode or multiple-account mode.
 
@@ -81,7 +81,7 @@ There are two different interfaces that represent the type of device your applic
 
 The following object model illustrates the type of object you may receive and what it means in the context of a shared device:
 
-![Diagram of the public client application inheritance model.](media/v2-shared-device-mode/ipublic-client-app-inheritance.png)
+![Diagram of the public client application inheritance model.](https://learn.microsoft.com/en-us/entra/identity-platform/media/v2-shared-device-mode/ipublic-client-app-inheritance.png)
 
 You need to do a type check and cast to the appropriate interface when you get your `PublicClientApplication` object. The following code checks for multiple account modes or single account modes, and casts the application object appropriately:
 
@@ -110,7 +110,7 @@ The following differences apply depending on whether your app is running on a sh
 
 ### Configure your app to use shared-device mode
 
-Refer to the [configuration documentation](msal-configuration) for more information on setting up your config file.
+Refer to the [configuration documentation](https://learn.microsoft.com/en-us/entra/identity-platform/msal-configuration) for more information on setting up your config file.
 
 Set `"shared_device_mode_supported"` to `true` in your MSAL configuration file.
 
@@ -289,13 +289,13 @@ private void registerAccountChangeBroadcastReceiver(){
 
 Before you can set up your application and put your device into shared-device mode, you need to register the application within your organizational tenant. You then provide these values in *auth\_config.json* for your application to run correctly.
 
-For information on how to do this, refer to [Register your application](tutorial-v2-android).
+For information on how to do this, refer to [Register your application](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-v2-android).
 
 Note
 
 When you register your app, please use the quickstart guide on the left-hand side and then select **Android**. This will lead you to a page where you'll be asked to provide the **Package Name** and **Signature Hash** for your app. These are very important to ensure your app configuration will work. You'll then receive a configuration object that you can use for your app that you'll cut and paste into your auth\_config.json file.
 
-![Configure your Android app page](media/tutorial-v2-shared-device-mode/register-app.png)
+![Configure your Android app page](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-v2-shared-device-mode/register-app.png)
 
 You should select **Make this change for me** and then provide the values the quickstart asks for. When done, Microsoft Entra ID generates all the configuration files you need.
 
@@ -305,4 +305,4 @@ For testing purposes, set up the following roles in your tenant - at least two e
 
 The Sample Application is a simple app that will call the Graph API of your organization. On first run, you'll be prompted to consent as the application is new to your employee account.
 
-![Application configuration info screen](media/tutorial-v2-shared-device-mode/run-app-permissions-requested.png)
+![Application configuration info screen](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-v2-shared-device-mode/run-app-permissions-requested.png)

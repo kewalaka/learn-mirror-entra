@@ -32,7 +32,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Call protected web API from your .NET daemon app - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 This tutorial demonstrates how to call a protected web API from a .NET daemon app. You enable the client daemon app to acquire an access token using its own identity, then call the web API. In our case, we call a protected Microsoft Graph endpoint.
 
@@ -45,7 +45,7 @@ In this tutorial;
 
 - [.NET](https://dotnet.microsoft.com/download). In this tutorial, we use .NET 9.0.
 - [Visual Studio Code](https://code.visualstudio.com/download) or another code editor.
-- [An app registration](quickstart-register-app)in your tenant. Make sure you have the following from your app registration details:
+- [An app registration](quickstart-register-app.md)in your tenant. Make sure you have the following from your app registration details:
     - The *Application (client) ID* of the client web app that you registered.
     - The *Directory (tenant) ID* where you registered your web app.
     - The *Client secret* value for the web app you created.

@@ -45,14 +45,14 @@ To view applications registered in your Microsoft Entra tenant, you need:
 
 - A Microsoft Entra user account. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles: Cloud Application Administrator, or owner of the service principal.
-- Completion of the steps in [Quickstart: Add an enterprise application](add-application-portal).
+- Completion of the steps in [Quickstart: Add an enterprise application](add-application-portal.md).
 
 ## View a list of applications
 
 To view the enterprise applications registered in your tenant:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
-2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**. [![View the registered applications in your Microsoft Entra tenant.](media/view-applications-portal/view-enterprise-applications.png)](media/view-applications-portal/view-enterprise-applications.png#lightbox)
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
+2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**. [![View the registered applications in your Microsoft Entra tenant.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/view-applications-portal/view-enterprise-applications.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/view-applications-portal/view-enterprise-applications.png#lightbox)
 3. To view more applications, select **Load more** at the bottom of the list. If there are many applications in your tenant, it might be easier to search for a particular application instead of scrolling through the list.
 
 ## Search for an application
@@ -89,4 +89,4 @@ Select options according to what you're looking for:
 
 ## Clean up resources
 
-If you created a test application named **Microsoft Entra SAML Toolkit 1** that was used throughout the quickstarts, you can consider deleting it now to clean up your tenant. For more information, see [Delete an application](delete-application-portal).
+If you created a test application named **Microsoft Entra SAML Toolkit 1** that was used throughout the quickstarts, you can consider deleting it now to clean up your tenant. For more information, see [Delete an application](delete-application-portal.md).

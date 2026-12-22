@@ -36,13 +36,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 Active Directory offers four types of on-premises service accounts:
 
 - Group-managed service accounts (gMSAs)
-    - [Secure group managed service accounts](service-accounts-group-managed)
+    - [Secure group managed service accounts](service-accounts-group-managed.md)
 - Standalone managed service accounts (sMSAs)
-    - [Secure standalone managed service accounts](service-accounts-standalone-managed)
+    - [Secure standalone managed service accounts](service-accounts-standalone-managed.md)
 - On-premises computer accounts
-    - [Secure on-premises computer accounts with Active Directory](service-accounts-computer)
+    - [Secure on-premises computer accounts with Active Directory](service-accounts-computer.md)
 - User accounts functioning as service accounts
-    - [Secure user-based service accounts in Active Directory](service-accounts-user-on-premises)
+    - [Secure user-based service accounts in Active Directory](service-accounts-user-on-premises.md)
 
 Part of service account governance includes:
 
@@ -151,14 +151,14 @@ Consider the following restrictions, although some might not be relevant to your
 
 - For user accounts used as service accounts, define a realistic end date
     - Use the **Account Expires** flag to set the date
-    - Learn more: [Set-ADAccountExpiration](/en-us/powershell/module/activedirectory/set-adaccountexpiration)
-- See, [Set-ADUser (Active Directory)](/en-us/powershell/module/activedirectory/set-aduser)
+    - Learn more: [Set-ADAccountExpiration](https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountexpiration)
+- See, [Set-ADUser (Active Directory)](https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-aduser)
 - Password policy requirements
-    - See, [Password and account lockout policies on Microsoft Entra Domain Services managed domains](/en-us/entra/identity/domain-services/password-policy)
+    - See, [Password and account lockout policies on Microsoft Entra Domain Services managed domains](../identity/domain-services/password-policy.md)
 - Create accounts in an organizational unit location that ensures only some users will manage it
-    - See, [Delegating Administration of Account OUs and Resource OUs](/en-us/windows-server/identity/ad-ds/plan/delegating-administration-of-account-ous-and-resource-ous)
+    - See, [Delegating Administration of Account OUs and Resource OUs](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-of-account-ous-and-resource-ous)
 - Set up and collect auditing that detects service account changes:
-    - See, [Audit Directory Service Changes](/en-us/windows/security/threat-protection/auditing/audit-directory-service-changes), and
+    - See, [Audit Directory Service Changes](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-directory-service-changes), and
     - Go to manageengine.com for [How to audit Kerberos authentication events in AD](https://www.manageengine.com/products/active-directory-audit/how-to/audit-kerberos-authentication-events.html)
 - Grant account access more securely before it goes into production
 
@@ -188,6 +188,6 @@ To deprovision:
 5. Create a business policy that determines the amount of time that accounts are disabled.
 6. Delete the service account.
 
-- **MSAs** - see, [Uninstall-ADServiceAccount](/en-us/powershell/module/activedirectory/uninstall-adserviceaccount?view=winserver2012-ps&amp;preserve-view=true)
+- **MSAs** - see, [Uninstall-ADServiceAccount](https://learn.microsoft.com/en-us/powershell/module/activedirectory/uninstall-adserviceaccount?view=winserver2012-ps&preserve-view=true)
     - Use PowerShell, or delete it manually from the managed service account container
 - **Computer or user accounts** - manually delete the account from Active Directory

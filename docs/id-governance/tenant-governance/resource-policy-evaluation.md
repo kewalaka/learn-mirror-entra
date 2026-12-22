@@ -82,7 +82,7 @@ Both actions return `appliedPoliciesEffects` and `isBlocked`. A noncompliant res
 
 Request detailed results with `isResultDetailed: true` to inspect policy-provided violation reasons separately from evaluation errors.
 
-For testing guidance, see [Test and troubleshoot a resource policy](resource-policy-test-troubleshoot).
+For testing guidance, see [Test and troubleshoot a resource policy](resource-policy-test-troubleshoot.md).
 
 ## Assignment propagation
 
@@ -105,4 +105,4 @@ Review per-policy results and available error details. Don't assume that an eval
 
 For additional reads, the policy must inspect the `fetchAsPolicy()` response code. A failed read isn't automatically a noncompliant result; the policy's handling of that response determines whether it returns a result or encounters an evaluation error.
 
-Use [evaluation audit logs](resource-policy-logs) to investigate real requests. Inspect the assignment and version in each event: a request's overall decision can differ from an individual assignment's result. These logs don't assess preexisting resource configuration.
+Use [evaluation audit logs](resource-policy-logs.md) to investigate real requests. Inspect the assignment and version in each event: a request's overall decision can differ from an individual assignment's result. These logs don't assess preexisting resource configuration.

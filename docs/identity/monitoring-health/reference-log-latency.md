@@ -61,19 +61,19 @@ There are many more steps in this process that aren't reflected here. Even with 
 
 ## Last sign-in
 
-The last sign-in of a user is one of the most common questions related to log latency. This information is provided by the `signInActivity` property in Microsoft Graph. The signInActivity property provides the last interactive and non-interactive sign-in *attempt* for a user. This property might take up to 24 hours to update. For more information, see [signInActivity resource type](/en-us/graph/api/resources/signinactivity?view=graph-rest-beta&amp;preserve-view=true).
+The last sign-in of a user is one of the most common questions related to log latency. This information is provided by the `signInActivity` property in Microsoft Graph. The signInActivity property provides the last interactive and non-interactive sign-in *attempt* for a user. This property might take up to 24 hours to update. For more information, see [signInActivity resource type](https://learn.microsoft.com/en-us/graph/api/resources/signinactivity?view=graph-rest-beta&preserve-view=true).
 
-You must be using a [Microsoft Entra role](howto-access-activity-logs#prerequisites) that grants access to the sign-in logs to see this detail, which is found in several places:
+You must be using a [Microsoft Entra role](howto-access-activity-logs.md#prerequisites) that grants access to the sign-in logs to see this detail, which is found in several places:
 
 - The **Sign-ins** tile in the **My Feed** section of the user's profile.
 
-    [![Screenshot of the user details page with the Sign-ins tile in the My Feed section highlighted.](media/reference-log-latency/user-last-sign-in-tile.png)](media/reference-log-latency/user-last-sign-in-tile-expanded.png#lightbox)
+    [![Screenshot of the user details page with the Sign-ins tile in the My Feed section highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/reference-log-latency/user-last-sign-in-tile.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/reference-log-latency/user-last-sign-in-tile-expanded.png#lightbox)
 - The **Last interactive sign-in** and **Last non-interactive sign-in** columns in the **Users** list.
 
-    [![Screenshot of the all users list with the last interactive sign-in column highlighted.](media/reference-log-latency/users-list-interactive-sign-in-column.png)](media/reference-log-latency/users-list-interactive-sign-in-column.png#lightbox)
+    [![Screenshot of the all users list with the last interactive sign-in column highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/reference-log-latency/users-list-interactive-sign-in-column.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/reference-log-latency/users-list-interactive-sign-in-column.png#lightbox)
 - The sign-in logs filtered for a particular user.
 
-    [![Screenshot of the sign-in logs filtered to a particular user.](media/reference-log-latency/user-filtered-sign-in-logs.png)](media/reference-log-latency/user-filtered-sign-in-logs.png#lightbox)
+    [![Screenshot of the sign-in logs filtered to a particular user.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/reference-log-latency/user-filtered-sign-in-logs.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/reference-log-latency/user-filtered-sign-in-logs.png#lightbox)
 
 The last sign-in details that appear on the **Sign-ins** tile on the user profile and the **Last interactive sign-in** and **Last non-interactive sign-in** columns in the **Users** list are *not* real-time.
 

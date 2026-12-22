@@ -47,19 +47,19 @@ This article gives you an overview of the **Multifactor authentication gaps** wo
 
 To use Azure Workbooks for Microsoft Entra ID, you need:
 
-- A Microsoft Entra tenant with a [Premium P1 license](../../fundamentals/get-started-premium)
+- A Microsoft Entra tenant with a [Premium P1 license](../../fundamentals/get-started-premium.md)
 - A Log Analytics workspace *and* access to that workspace
 - The appropriate roles for Azure Monitor *and* Microsoft Entra ID
 
 ### Log Analytics workspace
 
-You must create a [Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace)*before* you can use Microsoft Entra Workbooks. several factors determine access to Log Analytics workspaces. You need the right roles for the workspace *and* the resources sending the data.
+You must create a [Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace)*before* you can use Microsoft Entra Workbooks. several factors determine access to Log Analytics workspaces. You need the right roles for the workspace *and* the resources sending the data.
 
-For more information, see [Manage access to Log Analytics workspaces](/en-us/azure/azure-monitor/logs/manage-access).
+For more information, see [Manage access to Log Analytics workspaces](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/manage-access).
 
 ### Azure Monitor roles
 
-Azure Monitor provides [two built-in roles](/en-us/azure/azure-monitor/roles-permissions-security#monitoring-reader) for viewing monitoring data and editing monitoring settings. Azure role-based access control (RBAC) also provides two Log Analytics built-in roles that grant similar access.
+Azure Monitor provides [two built-in roles](https://learn.microsoft.com/en-us/azure/azure-monitor/roles-permissions-security#monitoring-reader) for viewing monitoring data and editing monitoring settings. Azure role-based access control (RBAC) also provides two Log Analytics built-in roles that grant similar access.
 
 - **View**:
 
@@ -83,9 +83,9 @@ Read only access allows you to view Microsoft Entra ID log data inside a workboo
 
     - Security Administrator
 
-For more information on Microsoft Entra built-in roles, see [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference).
+For more information on Microsoft Entra built-in roles, see [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference.md).
 
-For more information on the Log Analytics RBAC roles, see [Azure built-in roles](/en-us/azure/role-based-access-control/built-in-roles#log-analytics-contributor).
+For more information on the Log Analytics RBAC roles, see [Azure built-in roles](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#log-analytics-contributor).
 
 ## How to import the workbook
 
@@ -96,20 +96,20 @@ The **MFA gaps** workbook is currently not available as a template, but you can 
 3. Select **+ New**.
 4. Select the **Advanced Editor** button from the top of the page. A JSON editor opens.
 
-    ![Screenshot of the Advanced Editor button on the new workbook page.](media/workbook-mfa-gaps/advanced-editor-button.png)
+    ![Screenshot of the Advanced Editor button on the new workbook page.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/workbook-mfa-gaps/advanced-editor-button.png)
 5. Use the following link to access the GitHub repository that contains the JSON file for the **Multifactor Authentication Gaps** workbook:
 
     - **Direct link to the Multifactor Authentication Gaps JSON file**: https://github.com/microsoft/Application-Insights-Workbooks/blob/master/Workbooks/Azure%20Active%20Directory/MultiFactorAuthenticationGaps/MultiFactorAuthenticationGaps.workbook
     - Make sure you're on the *MultiFactorAuthenticationGaps.workbook* file in the GitHub repository.
 6. Copy the entire JSON file from the GitHub repository.
 
-    ![Screenshot of the GitHub repository with the breadcrumbs and copy file button highlighted.](media/workbook-mfa-gaps/github-repository.png)
+    ![Screenshot of the GitHub repository with the breadcrumbs and copy file button highlighted.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/workbook-mfa-gaps/github-repository.png)
 7. Return to the workbook Advanced Editor window and paste the JSON file over the existing text.
 8. Select the **Apply** button. The workbook might take a few moments to populate.
 9. Select **Done Editing** and then select the **Save** button and provide the required information.
 
     - Provide a **Title**, **Subscription**, **Resource Group** (you must have the ability to save a workbook for the selected Resource Group), and **Location**.
-    - Optionally choose to save your workbook content to an [Azure Storage Account](/en-us/azure/azure-monitor/visualize/workbooks-bring-your-own-storage).
+    - Optionally choose to save your workbook content to an [Azure Storage Account](https://learn.microsoft.com/en-us/azure/azure-monitor/visualize/workbooks-bring-your-own-storage).
 10. Select the **Apply** button.
 
 ## Summary

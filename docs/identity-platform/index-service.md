@@ -39,20 +39,20 @@ Learn how to access protected web APIs in daemons, services, and non-interactive
 
 ### Quickstart
 
-- [ASP.NET Core](quickstart-daemon-dotnet-acquire-token)
-- [Java](quickstart-daemon-app-java-acquire-token)
-- [Node.js](quickstart-console-app-nodejs-acquire-token)
-- [Python](quickstart-daemon-app-python-acquire-token)
+- [ASP.NET Core](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-daemon-dotnet-acquire-token)
+- [Java](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-daemon-app-java-acquire-token)
+- [Node.js](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-console-app-nodejs-acquire-token)
+- [Python](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-daemon-app-python-acquire-token)
 
 ## Learn by building
 
 ### Tutorial
 
-- [ASP.NET](tutorial-v2-aspnet-daemon-web-app)
-- [Node.js](tutorial-v2-nodejs-console)
+- [ASP.NET](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-v2-aspnet-daemon-web-app)
+- [Node.js](tutorial-v2-nodejs-console.md)
 
 ## Scenario in depth
 
 ### How-To Guide
 
-- [Service, daemon, or script that calls web APIs](scenario-daemon-app-configuration)
+- [Service, daemon, or script that calls web APIs](scenario-daemon-app-configuration.md)

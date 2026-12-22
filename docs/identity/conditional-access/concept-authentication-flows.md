@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Microsoft Entra ID supports various authentication and authorization flows to provide a seamless experience across all application and device types. Some authentication flows are higher risk than others. To give you more control over your security posture, Conditional Access lets you control certain authentication flows. This control begins with explicitly targeting [device code flow](../../identity-platform/v2-oauth2-device-code).
+Microsoft Entra ID supports various authentication and authorization flows to provide a seamless experience across all application and device types. Some authentication flows are higher risk than others. To give you more control over your security posture, Conditional Access lets you control certain authentication flows. This control begins with explicitly targeting [device code flow](../../identity-platform/v2-oauth2-device-code.md).
 
 ## Device code flow
 
@@ -67,9 +67,9 @@ To aid in troubleshooting protocol tracking related errors, we’ve added a new 
 
 ## Enforcement of Authentication Flows policies on Device Registration Service resource
 
-Starting early September 2024, Microsoft began enforcing authentication flows policies on Device Registration Service. This applies only to policies which target **all resources** in the resource picker. If your organization currently uses Device Code Flow for device registration purposes, and you have an authentication flows policy targeting **all resources**, you need to exempt the Device Registration Resource from the scope of your Conditional Access policy to avoid impact. You can find the Device Registration Service resource in the [Target Resources](concept-conditional-access-cloud-apps) option present within the Conditional Access policy configuration experience. To exempt Device Registration Service via Conditional Access UX, you need to go to **Target Resources** &gt; **Exclude** &gt; **Select excluded cloud apps** &gt; **Device Registration Service**. For API, you need to update your policy by excluding the Client ID for Device Registration Service: 01cb2876-7ebd-4aa4-9cc9-d28bd4d359a9.
+Starting early September 2024, Microsoft began enforcing authentication flows policies on Device Registration Service. This applies only to policies which target **all resources** in the resource picker. If your organization currently uses Device Code Flow for device registration purposes, and you have an authentication flows policy targeting **all resources**, you need to exempt the Device Registration Resource from the scope of your Conditional Access policy to avoid impact. You can find the Device Registration Service resource in the [Target Resources](concept-conditional-access-cloud-apps.md) option present within the Conditional Access policy configuration experience. To exempt Device Registration Service via Conditional Access UX, you need to go to **Target Resources** &gt; **Exclude** &gt; **Select excluded cloud apps** &gt; **Device Registration Service**. For API, you need to update your policy by excluding the Client ID for Device Registration Service: 01cb2876-7ebd-4aa4-9cc9-d28bd4d359a9.
 
-If you're unsure whether your organization uses Device Code Flow against Device Registration Service, you can utilize the Microsoft Entra [Sign-in logs](../monitoring-health/concept-sign-ins) to check. There, you can filter for the Device Registration Service client ID in the **Resource ID** filter, and narrow it down to Device Code Flow usage by utilizing the **Device code** option within the **Authentication Protocol** filter.
+If you're unsure whether your organization uses Device Code Flow against Device Registration Service, you can utilize the Microsoft Entra [Sign-in logs](../monitoring-health/concept-sign-ins.md) to check. There, you can filter for the Device Registration Service client ID in the **Resource ID** filter, and narrow it down to Device Code Flow usage by utilizing the **Device code** option within the **Authentication Protocol** filter.
 
 ## Troubleshooting unexpected blocks
 

@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 A single high available AD FS farm can federate multiple forests if they have two-way trust between them. These multiple forests may or may not correspond to the same Microsoft Entra ID. This article provides instructions on how to configure federation between a single AD FS deployment and multiple instances of Microsoft Entra ID.
 
-![Multi-tenant federation with single AD FS](media/how-to-connect-fed-single-adfs-multitenant-federation/concept.png)
+![Multi-tenant federation with single AD FS](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-single-adfs-multitenant-federation/concept.png)
 
 Note
 
@@ -54,7 +54,7 @@ Consider a domain contoso.com in Microsoft Entra contoso.onmicrosoft.com is alre
 
 ## Step 1: Establish a two-way trust
 
-For AD FS in contoso.com to be able to authenticate users in fabrikam.com, a two-way trust is needed between contoso.com and fabrikam.com. Follow the guideline in this [article](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc816590%28v=ws.10%29) to create the two-way trust.
+For AD FS in contoso.com to be able to authenticate users in fabrikam.com, a two-way trust is needed between contoso.com and fabrikam.com. Follow the guideline in this [article](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc816590%28v=ws.10%29) to create the two-way trust.
 
 ## Step 2: Modify contoso.com federation settings
 

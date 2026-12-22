@@ -36,11 +36,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article is the second in a series of articles that provide guidance for configuring and providing user lifecycle management in Microsoft Entra multitenant environments. The following articles in the series provide more information as described.
 
-- [Multitenant user management introduction](multi-tenant-user-management-introduction) is the first in the series of articles that provide guidance for configuring and providing user lifecycle management in Microsoft Entra multitenant environments.
-- [Common considerations for multitenant user management](multi-tenant-common-considerations) provides guidance for these considerations: cross-tenant synchronization, directory object, Microsoft Entra Conditional Access, additional access control, and Office 365.
-- [Common solutions for multitenant user management](multi-tenant-common-solutions) when single tenancy doesn't work for your scenario, this article provides guidance for these challenges: automatic user lifecycle management and resource allocation across tenants, sharing on-premises apps across tenants.
+- [Multitenant user management introduction](multi-tenant-user-management-introduction.md) is the first in the series of articles that provide guidance for configuring and providing user lifecycle management in Microsoft Entra multitenant environments.
+- [Common considerations for multitenant user management](multi-tenant-common-considerations.md) provides guidance for these considerations: cross-tenant synchronization, directory object, Microsoft Entra Conditional Access, additional access control, and Office 365.
+- [Common solutions for multitenant user management](multi-tenant-common-solutions.md) when single tenancy doesn't work for your scenario, this article provides guidance for these challenges: automatic user lifecycle management and resource allocation across tenants, sharing on-premises apps across tenants.
 
-The guidance helps to you achieve a consistent state of user lifecycle management. Lifecycle management includes provisioning, managing, and deprovisioning users across tenants using the available Azure tools that include [Microsoft Entra B2B collaboration](../external-id/what-is-b2b) (B2B) and [cross-tenant synchronization](../identity/multi-tenant-organizations/cross-tenant-synchronization-overview).
+The guidance helps to you achieve a consistent state of user lifecycle management. Lifecycle management includes provisioning, managing, and deprovisioning users across tenants using the available Azure tools that include [Microsoft Entra B2B collaboration](../external-id/what-is-b2b.md) (B2B) and [cross-tenant synchronization](../identity/multi-tenant-organizations/cross-tenant-synchronization-overview.md).
 
 This article describes three scenarios for which you can use multitenant user management features.
 
@@ -58,11 +58,11 @@ For example, a global professional services firm collaborates with subcontractor
 
 Here are the most widely used ways to invite end users to access tenant resources.
 
-- [**Application-based invitations.**](../external-id/what-is-b2b) Microsoft applications (such as Teams and SharePoint) can enable external user invitations. Configure B2B invitation settings in both Microsoft Entra B2B and in the relevant applications.
-- [**MyApps.**](../identity/enterprise-apps/myapps-overview) Users can invite and assign external users to applications using MyApps. The user account must have [application self-service sign up](../identity/enterprise-apps/manage-self-service-access) approver permissions. Group owners can invite external users to their groups.
-- [**Entitlement management.**](../id-governance/entitlement-management-overview) Enable admins or resource owners to create access packages with resources, allowed external organizations, external user expiration, and access policies. Publish access packages to enable external user self-service sign-up for resource access.
-- [**Azure portal.**](../external-id/add-users-administrator) End users with the [Guest Inviter role](../external-id/external-collaboration-settings-configure) can sign in to the Azure portal and invite external users from the **Users** menu in Microsoft Entra ID.
-- [**Programmatic (PowerShell, Graph API).**](../external-id/customize-invitation-api) End users with the [Guest Inviter role](../external-id/external-collaboration-settings-configure) can use PowerShell or Graph API to invite external users.
+- [**Application-based invitations.**](../external-id/what-is-b2b.md) Microsoft applications (such as Teams and SharePoint) can enable external user invitations. Configure B2B invitation settings in both Microsoft Entra B2B and in the relevant applications.
+- [**MyApps.**](../identity/enterprise-apps/myapps-overview.md) Users can invite and assign external users to applications using MyApps. The user account must have [application self-service sign up](../identity/enterprise-apps/manage-self-service-access.md) approver permissions. Group owners can invite external users to their groups.
+- [**Entitlement management.**](../id-governance/entitlement-management-overview.md) Enable admins or resource owners to create access packages with resources, allowed external organizations, external user expiration, and access policies. Publish access packages to enable external user self-service sign-up for resource access.
+- [**Azure portal.**](../external-id/add-users-administrator.md) End users with the [Guest Inviter role](../external-id/external-collaboration-settings-configure.md) can sign in to the Azure portal and invite external users from the **Users** menu in Microsoft Entra ID.
+- [**Programmatic (PowerShell, Graph API).**](../external-id/customize-invitation-api.md) End users with the [Guest Inviter role](../external-id/external-collaboration-settings-configure.md) can use PowerShell or Graph API to invite external users.
 
 ### Redeeming invitations
 
@@ -73,18 +73,18 @@ When an invited user receives an invitation, they can follow the link contained 
 Invited users can also try to directly access the resource, referred to as just-in-time (JIT) redemption, if either of the following scenarios are true.
 
 - The invited user already has a Microsoft Entra ID or Microsoft account, or
-- Admins have enabled [email one-time passcodes](../external-id/one-time-passcode).
+- Admins have enabled [email one-time passcodes](../external-id/one-time-passcode.md).
 
 During JIT redemption, the following considerations might apply.
 
-- If administrators haven't [suppressed consent prompts](../external-id/cross-tenant-access-settings-b2b-collaboration), the user must consent before accessing the resource.
-- You can allow or block invitations to external users from specific organizations by using an [allowlist or a blocklist](../external-id/allow-deny-list).
+- If administrators haven't [suppressed consent prompts](../external-id/cross-tenant-access-settings-b2b-collaboration.md), the user must consent before accessing the resource.
+- You can allow or block invitations to external users from specific organizations by using an [allowlist or a blocklist](../external-id/allow-deny-list.md).
 
-For more information, see [Microsoft Entra B2B collaboration invitation redemption](../external-id/redemption-experience).
+For more information, see [Microsoft Entra B2B collaboration invitation redemption](../external-id/redemption-experience.md).
 
 ### Enabling one-time passcode authentication
 
-In scenarios where you allow for ad hoc B2B, enable [email one-time passcode authentication](../external-id/one-time-passcode). This feature authenticates external users when you can't authenticate them through other means, such as:
+In scenarios where you allow for ad hoc B2B, enable [email one-time passcode authentication](../external-id/one-time-passcode.md). This feature authenticates external users when you can't authenticate them through other means, such as:
 
 - Microsoft Entra ID.
 - Microsoft account.
@@ -108,11 +108,11 @@ You can configure more attributes on external user objects to facilitate differe
 
 You might set these attributes to add external users to the global address list (GAL) and to people search (such as SharePoint People Picker). Other scenarios might require different attributes (such as setting entitlements and permissions for Access Packages, Dynamic Group Membership, and SAML Claims).
 
-By default, the GAL hides invited external users. Set external user attributes to be unhidden to include them in the unified GAL. The Microsoft Exchange Online section of [Common considerations for multitenant user management](multi-tenant-common-considerations) describes how you can lessen limits by creating external member users instead of external guest users.
+By default, the GAL hides invited external users. Set external user attributes to be unhidden to include them in the unified GAL. The Microsoft Exchange Online section of [Common considerations for multitenant user management](multi-tenant-common-considerations.md) describes how you can lessen limits by creating external member users instead of external guest users.
 
 ### Deprovisioning accounts
 
-End user-initiated scenarios decentralize access decisions, which can create the challenge of deciding when to remove an external user and their associated access. [Entitlement management](../id-governance/entitlement-management-overview) and [access reviews](../id-governance/manage-guest-access-with-access-reviews) let you review and remove existing external users and their resource access.
+End user-initiated scenarios decentralize access decisions, which can create the challenge of deciding when to remove an external user and their associated access. [Entitlement management](../id-governance/entitlement-management-overview.md) and [access reviews](../id-governance/manage-guest-access-with-access-reviews.md) let you review and remove existing external users and their resource access.
 
 When you invite users outside of entitlement management, you must create a separate process to review and manage their access. For example, if you directly invite an external user through SharePoint in Microsoft 365, it isn't in your entitlement management process.
 
@@ -131,7 +131,7 @@ In this scenario, each organization's tenant is the home tenant for its existing
 
 ### Provisioning accounts
 
-With [Delta Query](/en-us/graph/delta-query-overview), tenant admins can deploy a scripted pull process to automate discovery and identity provisioning to support resource access. This process checks the home tenant for new users. It uses the B2B Graph APIs to provision new users as external users in the resource tenant as illustrated in the following multitenant topology diagram.
+With [Delta Query](https://learn.microsoft.com/en-us/graph/delta-query-overview), tenant admins can deploy a scripted pull process to automate discovery and identity provisioning to support resource access. This process checks the home tenant for new users. It uses the B2B Graph APIs to provision new users as external users in the resource tenant as illustrated in the following multitenant topology diagram.
 
 [!\[Diagram illustrates using B2B Graph APIs to provision new users as external users in the resource tenant.\](media/multi-tenant-user-management-scenarios/diagram-multi-tenant-scripted-scenario-inline.png)
  Diagram title: multitenant topology diagram. On the left, a box labeled Company A contains internal users and external users. On the right, a box labeled Company B contains internal users and external users. Between Company A and Company B, an interaction goes from Company A to Company B with the label, Script to pull A users to B. Another interaction goes from Company B to Company A with the label, Script to pull B users to A.](media/multi-tenant-user-management-scenarios/diagram-multi-tenant-scripted-scenario-expanded.png#lightbox)
@@ -147,7 +147,7 @@ The resource organization may augment profile data to support sharing scenarios 
 
 ### Deprovisioning accounts
 
-[Delta Query](/en-us/graph/delta-query-overview) can signal when an external user needs to be deprovisioned. [Entitlement management](../id-governance/entitlement-management-overview) and [access reviews](../id-governance/manage-guest-access-with-access-reviews) can provide a way to review and remove existing external users and their access to resources.
+[Delta Query](https://learn.microsoft.com/en-us/graph/delta-query-overview) can signal when an external user needs to be deprovisioned. [Entitlement management](../id-governance/entitlement-management-overview.md) and [access reviews](../id-governance/manage-guest-access-with-access-reviews.md) can provide a way to review and remove existing external users and their access to resources.
 
 If you invite users outside of entitlement management, create a separate process to review and manage external user access. For example, if you invite the external user directly through SharePoint in Microsoft 365, it isn't in your entitlement management process.
 
@@ -175,21 +175,21 @@ To act like a single company deployed into a cross-cloud architecture, all users
 
 This scenario requires automatic synchronization and identity management to configure users in both tenants while associating them with the proper entitlement and data protection policies.
 
-[Cross-cloud B2B](https://techcommunity.microsoft.com/t5/microsoft-entra-azure-ad-blog/collaborate-securely-across-organizational-boundaries-and/ba-p/3094109) requires you to configure [Cross-Tenant Access Settings](../external-id/cross-cloud-settings) for each organization with which you want to collaborate in the remote cloud instance.
+[Cross-cloud B2B](https://techcommunity.microsoft.com/t5/microsoft-entra-azure-ad-blog/collaborate-securely-across-organizational-boundaries-and/ba-p/3094109) requires you to configure [Cross-Tenant Access Settings](../external-id/cross-cloud-settings.md) for each organization with which you want to collaborate in the remote cloud instance.
 
 ### Provisioning accounts
 
 This section describes three techniques for automating account provisioning in the automated scenario.
 
-#### Technique 1: Use the [built-in cross-tenant synchronization capability in Microsoft Entra ID](../identity/multi-tenant-organizations/cross-tenant-synchronization-overview)
+#### Technique 1: Use the [built-in cross-tenant synchronization capability in Microsoft Entra ID](../identity/multi-tenant-organizations/cross-tenant-synchronization-overview.md)
 
 This approach only works when all tenants that you need to synchronize are in the same cloud instance (such as Commercial to Commercial).
 
 #### Technique 2: Provision accounts with Microsoft Identity Manager
 
-Use an external Identity and Access Management (IAM) solution such as [Microsoft Identity Manager (MIM)](/en-us/microsoft-identity-manager/microsoft-identity-manager-2016) as a synchronization engine.
+Use an external Identity and Access Management (IAM) solution such as [Microsoft Identity Manager (MIM)](https://learn.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016) as a synchronization engine.
 
-This advanced deployment uses MIM as a synchronization engine. MIM calls the [Microsoft Graph API](https://developer.microsoft.com/graph) and [Exchange Online PowerShell](/en-us/powershell/exchange/exchange-online-powershell?view=exchange-ps&amp;preserve-view=true). Alternative implementations can include the cloud-hosted [Active Directory Synchronization Service (ADSS)](/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) managed service offering. There are non-Microsoft offerings that you can create from scratch with other IAM offerings (such as SailPoint, Omada, and OKTA).
+This advanced deployment uses MIM as a synchronization engine. MIM calls the [Microsoft Graph API](https://developer.microsoft.com/graph) and [Exchange Online PowerShell](https://learn.microsoft.com/en-us/powershell/exchange/exchange-online-powershell?view=exchange-ps&preserve-view=true). Alternative implementations can include the cloud-hosted [Active Directory Synchronization Service (ADSS)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) managed service offering. There are non-Microsoft offerings that you can create from scratch with other IAM offerings (such as SailPoint, Omada, and OKTA).
 
 You perform a cloud-to-cloud synchronization of identity (users, contacts, and groups) from one tenant to another as illustrated in the following diagram.
 
@@ -238,7 +238,7 @@ Reference the following table as a decision tree while you design your solution.
 | You can share ALL applications connected to Microsoft Entra ID among all companies. | Yes | No. Only applications in the resource tenant are shared. You can't share applications remaining in other tenants. |
 | Global resource administration | Continue at tenant level. | Consolidated in the resource tenant. |
 | Licensing: Office 365 SharePoint in Microsoft 365, unified GAL, Teams access all support guests; however, other Exchange Online scenarios don't. | Continues at tenant level. | Continues at tenant level. |
-| Licensing: [Microsoft Entra ID (premium)](../external-id/external-identities-pricing) | First 50 K Monthly Active Users are free (per tenant). | First 50 K Monthly Active Users are free. |
+| Licensing: [Microsoft Entra ID (premium)](../external-id/external-identities-pricing.md) | First 50 K Monthly Active Users are free (per tenant). | First 50 K Monthly Active Users are free. |
 | Licensing: software as a service (SaaS) apps | Remain in individual tenants, might require licenses per user per tenant. | All shared resources reside in the single resource tenant. You can investigate consolidating licenses to the single tenant if appropriate. |
 
 #### Mesh topology
@@ -253,7 +253,7 @@ In a mesh topology, every user in each home tenant synchronizes to each of the o
 - You can share any resource within a tenant with external users.
 - Each organization can see all users in the conglomerate. In the above diagram, there are four unified GALs, each of which contains the home users and the external users from the other three tenants.
 
-[Common considerations for multitenant user management](multi-tenant-common-considerations) provides information on provisioning, managing, and deprovisioning users in this scenario.
+[Common considerations for multitenant user management](multi-tenant-common-considerations.md) provides information on provisioning, managing, and deprovisioning users in this scenario.
 
 #### Mesh topology for cross-cloud
 
@@ -281,4 +281,4 @@ This solution detects and syncs attribute changes from source tenant users to re
 
 Automation detects object deletion in the source environment and deletes the associated external user object in the target environment.
 
-[Common considerations for multitenant user management](multi-tenant-common-considerations) provides additional information on provisioning, managing, and deprovisioning users in this scenario.
+[Common considerations for multitenant user management](multi-tenant-common-considerations.md) provides additional information on provisioning, managing, and deprovisioning users in this scenario.

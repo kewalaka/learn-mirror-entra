@@ -42,7 +42,7 @@ As attackers increasingly use sophisticated attacks, it's crucial to guard again
 - Enforcing device-bound tokens where possible
 - Implementing network-based enforcements
 
-This document summarizes the basics of what tokens are, how tokens are stolen, and provide concrete steps you can take to mitigate the risk of successful attacks in your environment. Due to the complexity and wide variety of tokens in Microsoft Entra, some topics are generalized for simplicity and may not cover all edge cases. However, this guidance covers most scenarios for public clients. [Confidential client](../../identity-platform/msal-client-applications#public-client-and-confidential-client-authorization) scenarios aren't in scope.
+This document summarizes the basics of what tokens are, how tokens are stolen, and provide concrete steps you can take to mitigate the risk of successful attacks in your environment. Due to the complexity and wide variety of tokens in Microsoft Entra, some topics are generalized for simplicity and may not cover all edge cases. However, this guidance covers most scenarios for public clients. [Confidential client](../../identity-platform/msal-client-applications.md#public-client-and-confidential-client-authorization) scenarios aren't in scope.
 
 Password-based attacks still comprise over 99% of attacks seen by Microsoft and are the root cause of most compromised identities. Organizations should deploy phishing-resistant MFA as a frontline of defense for their identities. Doing so forces adversaries to adjust their tactics, moving to the next logical attack vector, which is likely token theft. “Although token theft results in far fewer identity compromises than password attacks, our detections indicate incidents have grown to an estimated 39,000 per day. Moreover, over the last year we’ve seen a 146% rise in AiTM phishing attacks, which occur when attackers trick users into clicking a link and completing MFA on the attacker’s behalf.”\* While the deployment of phishing-resistant MFA should be a top priority, organizations should also begin preparing a token theft mitigation strategy as token theft attack vectors continue to increase over time. Protecting against token theft becomes more important as password-based attacks become less viable.
 
@@ -63,7 +63,7 @@ There are many kinds of tokens, but they generally fall into one of two categori
 
 Tokens may also vary depending on the client application. Web applications accessed via browsers sometimes use different kinds of tokens compared with native apps such as Outlook and Teams.
 
-![Screenshot of tokens evaluated by Microsoft Entra ID and other applications and services.](media/concept-tokens-microsoft-entra-id/tokens-evaluated-by-microsoft-entra-id.png)
+![Screenshot of tokens evaluated by Microsoft Entra ID and other applications and services.](https://learn.microsoft.com/en-us/entra/identity/devices/media/concept-tokens-microsoft-entra-id/tokens-evaluated-by-microsoft-entra-id.png)
 
 As a best practice, you want to prioritize protecting your sign-in session tokens first as these tokens can last for weeks or months, potentially enabling persistent unauthorized access if stolen.
 

@@ -44,7 +44,7 @@ This article describes how to enable Privileged Identity Management (PIM) and ge
 
 ## Prerequisites
 
-To use Privileged Identity Management, you must have a Microsoft Entra ID P2 or Microsoft Entra ID Governance license. For more information on licensing, see [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals).
+To use Privileged Identity Management, you must have a Microsoft Entra ID P2 or Microsoft Entra ID Governance license. For more information on licensing, see [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals.md).
 
 PIM for app roles (preview) requires Microsoft Entra ID Governance licenses.
 
@@ -60,7 +60,7 @@ When a Microsoft Entra tenant has a Microsoft Entra ID P2 or Microsoft Entra ID 
 
 - Open the **Roles and administrators** page in Microsoft Entra ID and select a role.
 - Open the **Privileged Identity Management** page.
-- Make calls to PIM using the [Microsoft Entra roles API](/en-us/graph/identity-network-access-overview/).
+- Make calls to PIM using the [Microsoft Entra roles API](https://learn.microsoft.com/en-us/graph/identity-network-access-overview/).
 
 Microsoft Entra enables PIM for the tenant in the following ways:
 
@@ -74,30 +74,30 @@ These behaviors are expected and shouldn't affect your workflows.
 
 Here are the recommended tasks to prepare Privileged Identity Management to manage Microsoft Entra roles:
 
-1. [Configure Microsoft Entra role settings](pim-how-to-change-default-settings)
-2. [Give eligible assignments](pim-how-to-add-role-to-user)
-3. [Allow eligible users to activate their Microsoft Entra role just-in-time](pim-how-to-activate-role)
+1. [Configure Microsoft Entra role settings](pim-how-to-change-default-settings.md)
+2. [Give eligible assignments](pim-how-to-add-role-to-user.md)
+3. [Allow eligible users to activate their Microsoft Entra role just-in-time](pim-how-to-activate-role.md)
 
 ## Prepare PIM for Azure roles
 
 Here are the recommended tasks to prepare Privileged Identity Management to manage Azure roles for a subscription:
 
-1. [Discover Azure resources](pim-resource-roles-discover-resources)
-2. [Configure Azure role settings](pim-resource-roles-configure-role-settings)
-3. [Give eligible assignments](pim-resource-roles-assign-roles)
-4. [Allow eligible users to activate their Azure roles just-in-time](pim-resource-roles-activate-your-roles)
+1. [Discover Azure resources](pim-resource-roles-discover-resources.md)
+2. [Configure Azure role settings](pim-resource-roles-configure-role-settings.md)
+3. [Give eligible assignments](pim-resource-roles-assign-roles.md)
+4. [Allow eligible users to activate their Azure roles just-in-time](pim-resource-roles-activate-your-roles.md)
 
 ## Prepare PIM for app roles (preview)
 
-Use PIM for app roles to give users eligible assignments to roles defined by an application. Users activate those assignments when they need access and deactivate them when they finish. For background, see [PIM for app roles (preview)](concept-pim-for-app-roles).
+Use PIM for app roles to give users eligible assignments to roles defined by an application. Users activate those assignments when they need access and deactivate them when they finish. For background, see [PIM for app roles (preview)](concept-pim-for-app-roles.md).
 
 Applications with existing app roles can be managed directly in PIM. No application onboarding or bring-under-management step is required.
 
 Here are the recommended tasks to prepare Privileged Identity Management to manage app roles:
 
-1. [Configure app role settings](app-roles-settings).
-2. [Give eligible app role assignments](app-roles-assign).
-3. [Allow eligible users to activate their app roles just-in-time](app-roles-activate).
+1. [Configure app role settings](app-roles-settings.md).
+2. [Give eligible app role assignments](app-roles-assign.md).
+3. [Allow eligible users to activate their app roles just-in-time](app-roles-activate.md).
 
 To open the app role experience, sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) and browse to **ID Governance** &gt; **Privileged Identity Management** &gt; **App Roles (Preview)**.
 
@@ -105,7 +105,7 @@ To open the app role experience, sign in to the [Microsoft Entra admin center](h
 
 Once Privileged Identity Management is set up, you can learn your way around.
 
-[![Screenshot showing the navigation window in Privileged Identity Management showing Tasks, Manage, Activity, and Troubleshooting + Support options.](media/pim-getting-started/pim-quickstart-tasks.png)](media/pim-getting-started/pim-quickstart-tasks.png#lightbox)
+[![Screenshot showing the navigation window in Privileged Identity Management showing Tasks, Manage, Activity, and Troubleshooting + Support options.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-getting-started/pim-quickstart-tasks.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-getting-started/pim-quickstart-tasks.png#lightbox)
 
 | Menu item | Description |
 | --- | --- |

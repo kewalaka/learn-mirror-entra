@@ -32,7 +32,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Use MSAL in a national cloud app - Microsoft identity platform
 
-[National clouds](authentication-national-cloud), also known as Sovereign clouds, are physically isolated instances of Azure. These regions of Azure help make sure that data residency, sovereignty, and compliance requirements are honored within geographical boundaries.
+[National clouds](authentication-national-cloud.md), also known as Sovereign clouds, are physically isolated instances of Azure. These regions of Azure help make sure that data residency, sovereignty, and compliance requirements are honored within geographical boundaries.
 
 In addition to the Microsoft worldwide cloud, the Microsoft Authentication Library (MSAL) enables application developers in national clouds to acquire tokens in order to authenticate and call secured web APIs. These web APIs can be Microsoft Graph or other Microsoft APIs.
 
@@ -50,7 +50,7 @@ Warning
 
 Azure Germany (Microsoft Cloud Deutschland) will be [closed on October 29, 2021](https://www.microsoft.com/cloud-platform/germany-cloud-regions). Services and applications you choose *not* to migrate to a region in global Azure before that date will become inaccessible.
 
-If you haven't migrated your application from Azure Germany, follow [Microsoft Entra information for the migration from Azure Germany](/en-us/microsoft-365/enterprise/ms-cloud-germany-transition-azure-ad) to get started.
+If you haven't migrated your application from Azure Germany, follow [Microsoft Entra information for the migration from Azure Germany](https://learn.microsoft.com/en-us/microsoft-365/enterprise/ms-cloud-germany-transition-azure-ad) to get started.
 
 ## Prerequisites
 
@@ -58,7 +58,7 @@ Before you start, make sure that you meet these prerequisites.
 
 ### Choose the appropriate identities
 
-[Azure Government](/en-us/azure/azure-government/) applications can use Microsoft Entra Government identities and Microsoft Entra Public identities to authenticate users. Because you can use any of these identities, decide which authority endpoint you should choose for your scenario:
+[Azure Government](https://learn.microsoft.com/en-us/azure/azure-government/) applications can use Microsoft Entra Government identities and Microsoft Entra Public identities to authenticate users. Because you can use any of these identities, decide which authority endpoint you should choose for your scenario:
 
 - Microsoft Entra Public: Commonly used if your organization already has a Microsoft Entra Public tenant to support Microsoft 365 (Public or GCC) or another application.
 - Microsoft Entra Government: Commonly used if your organization already has a Microsoft Entra Government tenant to support Office 365 (GCC High or DoD) or is creating a new tenant in Microsoft Entra Government.
@@ -67,7 +67,7 @@ After you decide, a special consideration is where you perform your app registra
 
 ### Get an Azure Government subscription
 
-To get an Azure Government subscription, see [Managing and connecting to your subscription in Azure Government](/en-us/azure/azure-government/compare-azure-government-global-azure).
+To get an Azure Government subscription, see [Managing and connecting to your subscription in Azure Government](https://learn.microsoft.com/en-us/azure/azure-government/compare-azure-government-global-azure).
 
 If you don't have an Azure Government subscription, create a [free account](https://azure.microsoft.com/global-infrastructure/government/request/) before you begin.
 
@@ -84,10 +84,10 @@ The following tutorials demonstrate how to build an ASP.NET Core web app. The ap
 # [JavaScript](#tab/javascript)
 To enable your MSAL.js application for sovereign clouds:
 
-- Register your application in a specific portal, depending on the cloud. For more information on how to choose the portal refer [App registration endpoints](authentication-national-cloud#app-registration-endpoints)
+- Register your application in a specific portal, depending on the cloud. For more information on how to choose the portal refer [App registration endpoints](authentication-national-cloud.md#app-registration-endpoints)
 - Use any of the [samples](https://github.com/Azure-Samples/ms-identity-javascript-tutorial) from the repo with a few changes to the configuration, depending on the cloud, which is mentioned next.
-- Use a specific authority, depending on the cloud you registered the application in. For more information on authorities for different clouds, refer to [Microsoft Entra authentication endpoints](authentication-national-cloud#azure-ad-authentication-endpoints).
-- Calling the Microsoft Graph API requires an endpoint URL specific to the cloud you are using. To find Microsoft Graph endpoints for all the national clouds, refer to [Microsoft Graph and Graph Explorer service root endpoints](/en-us/graph/deployments#microsoft-graph-and-graph-explorer-service-root-endpoints).
+- Use a specific authority, depending on the cloud you registered the application in. For more information on authorities for different clouds, refer to [Microsoft Entra authentication endpoints](authentication-national-cloud.md#azure-ad-authentication-endpoints).
+- Calling the Microsoft Graph API requires an endpoint URL specific to the cloud you are using. To find Microsoft Graph endpoints for all the national clouds, refer to [Microsoft Graph and Graph Explorer service root endpoints](https://learn.microsoft.com/en-us/graph/deployments#microsoft-graph-and-graph-explorer-service-root-endpoints).
 
 Here's an example authority:
 
@@ -140,16 +140,16 @@ fetch("https://graph.microsoft.us/v1.0/me", {
 # [Python](#tab/python)
 To enable your MSAL Python application for sovereign clouds:
 
-- Register your application in a specific portal, depending on the cloud. For more information on how to choose the portal refer [App registration endpoints](authentication-national-cloud#app-registration-endpoints)
+- Register your application in a specific portal, depending on the cloud. For more information on how to choose the portal refer [App registration endpoints](authentication-national-cloud.md#app-registration-endpoints)
 - Use any of the [samples](https://github.com/AzureAD/microsoft-authentication-library-for-python/tree/dev/sample) from the repo with a few changes to the configuration, depending on the cloud, which is mentioned next.
-- Use a specific authority, depending on the cloud you registered the application in. For more information on authorities for different clouds, refer [Microsoft Entra authentication endpoints](authentication-national-cloud#azure-ad-authentication-endpoints).
+- Use a specific authority, depending on the cloud you registered the application in. For more information on authorities for different clouds, refer [Microsoft Entra authentication endpoints](authentication-national-cloud.md#azure-ad-authentication-endpoints).
 
     Here's an example authority:
 
     ```json
     "authority": "https://login.microsoftonline.us/Enter_the_Tenant_Info_Here"
     ```
-- Calling the Microsoft Graph API requires an endpoint URL specific to the cloud you are using. To find Microsoft Graph endpoints for all the national clouds, refer to [Microsoft Graph and Graph Explorer service root endpoints](/en-us/graph/deployments#microsoft-graph-and-graph-explorer-service-root-endpoints).
+- Calling the Microsoft Graph API requires an endpoint URL specific to the cloud you are using. To find Microsoft Graph endpoints for all the national clouds, refer to [Microsoft Graph and Graph Explorer service root endpoints](https://learn.microsoft.com/en-us/graph/deployments#microsoft-graph-and-graph-explorer-service-root-endpoints).
 
     Here's an example of a Microsoft Graph endpoint, with scope:
 
@@ -161,9 +161,9 @@ To enable your MSAL Python application for sovereign clouds:
 # [Java](#tab/java)
 To enable your MSAL for Java application for sovereign clouds:
 
-- Register your application in a specific portal, depending on the cloud. For more information on how to choose the portal refer [App registration endpoints](authentication-national-cloud#app-registration-endpoints)
+- Register your application in a specific portal, depending on the cloud. For more information on how to choose the portal refer [App registration endpoints](authentication-national-cloud.md#app-registration-endpoints)
 - Use any of the [samples](https://github.com/AzureAD/microsoft-authentication-library-for-java/tree/dev/msal4j-sdk/src/samples) from the repo with a few changes to the configuration, depending on the cloud, which are mentioned next.
-- Use a specific authority, depending on the cloud you registered the application in. For more information on authorities for different clouds, refer [Microsoft Entra authentication endpoints](authentication-national-cloud#azure-ad-authentication-endpoints).
+- Use a specific authority, depending on the cloud you registered the application in. For more information on authorities for different clouds, refer [Microsoft Entra authentication endpoints](authentication-national-cloud.md#azure-ad-authentication-endpoints).
 
 Here's an example authority:
 
@@ -171,7 +171,7 @@ Here's an example authority:
 "authority": "https://login.microsoftonline.us/Enter_the_Tenant_Info_Here"
 ```
 
-- Calling the Microsoft Graph API requires an endpoint URL specific to the cloud you are using. To find Microsoft Graph endpoints for all the national clouds, refer to [Microsoft Graph and Graph Explorer service root endpoints](/en-us/graph/deployments#microsoft-graph-and-graph-explorer-service-root-endpoints).
+- Calling the Microsoft Graph API requires an endpoint URL specific to the cloud you are using. To find Microsoft Graph endpoints for all the national clouds, refer to [Microsoft Graph and Graph Explorer service root endpoints](https://learn.microsoft.com/en-us/graph/deployments#microsoft-graph-and-graph-explorer-service-root-endpoints).
 
 Here's an example of a graph endpoint, with scope:
 

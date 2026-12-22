@@ -48,21 +48,21 @@ Use the prompts and examples in this article to compile your findings into actio
 
 ## Prerequisites
 
-- A tenant with Security Copilot enabled. Refer to [Get started with Microsoft Security Copilot](/en-us/copilot/security/get-started-security-copilot#option-2-provision-capacity-in-azure) for more information.
+- A tenant with Security Copilot enabled. Refer to [Get started with Microsoft Security Copilot](https://learn.microsoft.com/en-us/copilot/security/get-started-security-copilot#option-2-provision-capacity-in-azure) for more information.
 - The following roles and licenses are required for different governance and optimization use cases.
 
     | Use case | Role(s) | License | Tenant |
     | --- | --- | --- | --- |
-    | Access reviews | [Identity Governance Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator) | [Microsoft Entra ID P2](/en-us/entra/id-protection/overview-identity-protection#license-requirements) | Tenant with access reviews configured |
-    | Entitlement management | [Identity Governance Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#identity-governance-administrator) | [Microsoft Entra ID P2](/en-us/entra/id-protection/overview-identity-protection#license-requirements) | Any tenant |
-    | Privileged Identity Management | [Security Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#security-administrator), [Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader), [Security Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#security-reader) | [Microsoft Entra ID P2](/en-us/entra/id-protection/overview-identity-protection#license-requirements) | Tenant with PIM configured |
+    | Access reviews | [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator) | [Microsoft Entra ID P2](../id-protection/overview-identity-protection.md#license-requirements) | Tenant with access reviews configured |
+    | Entitlement management | [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator) | [Microsoft Entra ID P2](../id-protection/overview-identity-protection.md#license-requirements) | Any tenant |
+    | Privileged Identity Management | [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator), [Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader), [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader) | [Microsoft Entra ID P2](../id-protection/overview-identity-protection.md#license-requirements) | Tenant with PIM configured |
 
 ## Launch Security Copilot in Microsoft Entra
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with the appropriate administrative role(s) for your scenario based off the specific use cases.
 2. Launch Security Copilot from the **Copilot** button in the Microsoft Entra admin center.
 
-    ![Screenshot that shows Security Copilot in the Microsoft Entra admin center.](media/copilot-security-entra/security-copilot-entra-admin-center.png)
+    ![Screenshot that shows Security Copilot in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/security-copilot/media/copilot-security-entra/security-copilot-entra-admin-center.png)
 3. Refer to the following use cases and prompts to retrieve information or perform actions using natural language queries.
 
 Note

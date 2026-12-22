@@ -41,7 +41,7 @@ In this article, you learn how to integrate Kemp LoadMaster Microsoft Entra inte
 - Enable your users to be automatically signed-in to Kemp LoadMaster Microsoft Entra integration with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Kemp LoadMaster is available in the following [national cloud deployments](/en-us/graph/deployments).
+Kemp LoadMaster is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Kemp LoadMaster Microsoft Entra integration single sign-on (SSO) enabled subscription.
 
@@ -69,12 +69,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Kemp LoadMaster Microsoft Entra integration into Microsoft Entra ID, you need to add Kemp LoadMaster Microsoft Entra integration from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Kemp LoadMaster Microsoft Entra integration** in the search box.
 4. Select **Kemp LoadMaster Microsoft Entra integration** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Kemp LoadMaster Microsoft Entra integration
 
@@ -105,12 +105,12 @@ To configure and test Microsoft Entra SSO with Kemp LoadMaster Microsoft Entra i
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Kemp LoadMaster Microsoft Entra integration** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     a. In the **Identifier (Entity ID)** text box, type a URL: `https://<KEMP-CUSTOMER-DOMAIN>.com/`
@@ -122,14 +122,14 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier and Reply URL. Contact [Kemp LoadMaster Microsoft Entra integration Client support team](mailto:support@kemp.ax) to get these values. You can also refer to the patterns shown in the Basic SAML Configuration section.
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and **Federation Metadata XML**, select **Download** to download the certificate and federation metadata XML files and save it on your computer.
 
-    ![The Certificate download link](media/kemp-tutorial/certificate-base-64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kemp-tutorial/certificate-base-64.png)
 7. On the **Set up Kemp LoadMaster Microsoft Entra integration** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Kemp LoadMaster Microsoft Entra integration SSO
 
@@ -141,7 +141,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. Select Add New.
 3. Specify the Parameters for the Virtual Service.
 
-    ![Screenshot that shows the &quot;Please Specify the Parameters for the Virtual Service&quot; page with example values in the boxes.](media/kemp-tutorial/kemp-1.png)
+    ![Screenshot that shows the &quot;Please Specify the Parameters for the Virtual Service&quot; page with example values in the boxes.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kemp-tutorial/kemp-1.png)
 
     a. Virtual Address
 
@@ -154,7 +154,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 5. Select Add New.
 6. Specify the Parameters for the Real Server.
 
-    ![Screenshot that shows the &quot;Please Specify the Parameters for the Real Server&quot; page with example values in the boxes.](media/kemp-tutorial/kemp-2.png)
+    ![Screenshot that shows the &quot;Please Specify the Parameters for the Real Server&quot; page with example values in the boxes.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kemp-tutorial/kemp-2.png)
 
     a. Select Allow Remote Addresses
 
@@ -188,7 +188,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. Select in Modify under Operation.
 3. Select SSL Properties, (which operates at Layer 7).
 
-    ![Screenshot that shows the &quot;S S L Properties&quot; section with &quot;S S L Acceleration - Enabled&quot; selected and an example certificate selected.](media/kemp-tutorial/kemp-3.png)
+    ![Screenshot that shows the &quot;S S L Properties&quot; section with &quot;S S L Acceleration - Enabled&quot; selected and an example certificate selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kemp-tutorial/kemp-3.png)
 
     a. Select Enabled in SSL Acceleration.
 
@@ -208,7 +208,7 @@ Go to Kemp LoadMaster Microsoft Entra integration Web Console.
 
 1. Select Intermediate Certificates under Certificates and Authority.
 
-    ![Screenshot that shows the &quot;Currently installed Intermediate Certificates&quot; section with an example certificate selected.](media/kemp-tutorial/kemp-6.png)
+    ![Screenshot that shows the &quot;Currently installed Intermediate Certificates&quot; section with an example certificate selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kemp-tutorial/kemp-6.png)
 
     a. Select choose file in Add a new Intermediate Certificate.
 
@@ -224,7 +224,7 @@ Go to Kemp LoadMaster Microsoft Entra integration Web Console.
 
 Go to Manage SSO under Virtual Services.
 
-![Screenshot that shows the &quot;Manage S S O&quot; page.](media/kemp-tutorial/kemp-7.png)
+![Screenshot that shows the &quot;Manage S S O&quot; page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kemp-tutorial/kemp-7.png)
 
 a. Select Add under Add new Client Side Configuration after giving it a name.
 
@@ -252,7 +252,7 @@ On Kemp LoadMaster Microsoft Entra integration Web Console.
 2. Select View/Modify Services.
 3. Select Modify and navigate to ESP Options.
 
-    ![Screenshot that shows the &quot;View/Modify Services&quot; page, with the &quot;ESP Options&quot; and &quot;Real Servers&quot; sections expanded.](media/kemp-tutorial/kemp-8.png)
+    ![Screenshot that shows the &quot;View/Modify Services&quot; page, with the &quot;ESP Options&quot; and &quot;Real Servers&quot; sections expanded.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kemp-tutorial/kemp-8.png)
 
     a. Select Enable ESP.
 
@@ -270,7 +270,7 @@ Browse to the application URL.
 
 You should see your tenanted login page instead of unauthenticated access previously.
 
-![Screenshot that shows the tenanted &quot;Sign in&quot; page.](media/kemp-tutorial/kemp-9.png)
+![Screenshot that shows the tenanted &quot;Sign in&quot; page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kemp-tutorial/kemp-9.png)
 
 ## Configuring Kerberos Based Authentication
 
@@ -290,7 +290,7 @@ You should see your tenanted login page instead of unauthenticated access previo
 2. Open the user properties window again and the Delegation tab becomes available.
 3. Select the Delegation tab.
 
-    ![Screenshot that shows the &quot;kcd user Properties&quot; window with the &quot;Delegation&quot; tab selected.](media/kemp-tutorial/kemp-11.png)
+    ![Screenshot that shows the &quot;kcd user Properties&quot; window with the &quot;Delegation&quot; tab selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kemp-tutorial/kemp-11.png)
 
     a. Select Trust this user for delegation to specified services only.
 
@@ -312,7 +312,7 @@ Set the SPN on the Application / Website as applicable. To access application wh
 
 Go to Kemp LoadMaster Microsoft Entra integration Web Console &gt; Virtual Services &gt; Manage SSO.
 
-![Screenshot that shows the &quot;Manage S S O - Manage Domain&quot; page.](media/kemp-tutorial/kemp-12.png)
+![Screenshot that shows the &quot;Manage S S O - Manage Domain&quot; page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kemp-tutorial/kemp-12.png)
 
 a. Navigate to Server Side Single Sign On Configurations.
 
@@ -340,7 +340,7 @@ k. Select Set KCD trusted user password.
 
 Go to Virtual Services &gt; View/Modify Services.
 
-![Kemp LoadMaster Microsoft Entra integration webserver](media/kemp-tutorial/kemp-13.png)
+![Kemp LoadMaster Microsoft Entra integration webserver](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/kemp-tutorial/kemp-13.png)
 
 a. Select Modify on the Nick Name of the Virtual Service.
 

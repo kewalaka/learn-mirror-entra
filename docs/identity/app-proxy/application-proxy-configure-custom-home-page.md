@@ -67,13 +67,13 @@ You can set the home page URL either through the Microsoft Entra admin center or
 
 To change the home page URL of your app through the Microsoft Entra admin center, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Select your username in the upper-right corner. Verify you're signed in to a directory that uses application proxy. If you need to change directories, select **Switch directory** and choose a directory that uses application proxy.
 3. Browse to **Entra ID** &gt; **App registrations**. The list of registered apps appears.
 4. Choose your app from the list. A page showing the details of the registered app appears.
 5. Under **Manage**, select **Branding**.
 6. Update the **Home page URL** with your new path.
-7. Select **Save**. [![Screenshot of the Branding &amp; properties page for a registered app with the Home Page URL field highlighted.](media/application-proxy-configure-custom-home-page/application-proxy-branding-properties.png)](media/application-proxy-configure-custom-home-page/application-proxy-branding-properties-expanded.png#lightbox)
+7. Select **Save**. [![Screenshot of the Branding &amp; properties page for a registered app with the Home Page URL field highlighted.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-custom-home-page/application-proxy-branding-properties.png)](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-custom-home-page/application-proxy-branding-properties-expanded.png#lightbox)
 
 ## Change the home page with PowerShell
 

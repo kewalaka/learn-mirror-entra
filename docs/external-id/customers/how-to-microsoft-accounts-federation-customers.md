@@ -35,29 +35,29 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Add MSA for customer sign-in - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 Setting up federation with Microsoft account (live.com) by using an OpenID Connect (OIDC) identity provider and adding it to your user flow enables users to sign up and sign in to your applications by using their existing Microsoft accounts (MSA).
 
 ## Prerequisites
 
-- An [external tenant](how-to-create-external-tenant-portal).
-- A [sign-up and sign-in user flow](how-to-user-flow-sign-up-sign-in-customers).
+- An [external tenant](how-to-create-external-tenant-portal.md).
+- A [sign-up and sign-in user flow](how-to-user-flow-sign-up-sign-in-customers.md).
 - A Microsoft account (live.com). If you don't already have one, sign up at https://www.live.com/.
 
 Note
 
-This feature is available only for users who sign up with a Microsoft account (MSA). It isn’t available for [B2B guest users](/en-us/entra/external-id/user-properties) invited to the tenant.
+This feature is available only for users who sign up with a Microsoft account (MSA). It isn’t available for [B2B guest users](../user-properties.md) invited to the tenant.
 
 ## Create a Microsoft account application
 
 To enable sign-in for users with a Microsoft account, you need to create an application in a Microsoft Entra ID tenant. The resource tenant for the application can be any Microsoft Entra ID tenant, like your workforce or external tenant.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations** then select **New registration**.
 3. Name the application, for example *ContosoApp*.
 4. Under **Supported account types**, select *Accounts in any organizational directory (Any Microsoft Entra ID tenant - Multitenant) and personal Microsoft accounts (for example, Skype, Xbox)*.
-5. Under **Redirect URI**, select **Web** and enter your populated redirect URI described in [Set up your OpenID Connect identity provider](/en-us/entra/external-id/customers/how-to-custom-oidc-federation-customers#set-up-your-openid-connect-identity-provider).
+5. Under **Redirect URI**, select **Web** and enter your populated redirect URI described in [Set up your OpenID Connect identity provider](how-to-custom-oidc-federation-customers.md#set-up-your-openid-connect-identity-provider).
 6. Select **Register**.
 
     When registration finishes, the Microsoft Entra admin center displays the app registration's **Overview** pane. You see the **Application (client) ID**. Record this value, as you need it later.
@@ -69,7 +69,7 @@ To enable sign-in for users with a Microsoft account, you need to create an appl
 
 You can also configure optional claims to be provided for your application such as *family\_name* and *given\_name*.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations**.
 3. Select your MSA application that you created earlier.
 4. Under **Manage**, select **Token configuration**.
@@ -82,11 +82,11 @@ You can also configure optional claims to be provided for your application such 
 
 Once you have configured your Microsoft account (live.com) as an application, you can proceed to set it up as an OIDC identity provider in your external tenant.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../../identity/role-based-access-control/permissions-reference#external-identity-provider-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [External Identity Provider Administrator](../../identity/role-based-access-control/permissions-reference.md#external-identity-provider-administrator).
 2. Browse to **Entra ID** &gt; **External identities** &gt; **All identity providers**.
 3. Select the **Custom** tab, and then select **Add new** &gt; **Open ID Connect**.
 
-    ![Screenshot of the All identity providers page showing the Custom tab and the Add new menu with Open ID Connect selected.](media/how-to-custom-oidc-federation-customers/add-new.jpg)
+    ![Screenshot of the All identity providers page showing the Custom tab and the Add new menu with Open ID Connect selected.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-custom-oidc-federation-customers/add-new.jpg)
 4. Enter the following details for your identity provider on the **Basics** tab:
 
     - **Display name**: Enter a name for your identity provider, for example *Microsoft account* This name is displayed to your users during the sign-in and sign-up flows. For example, *Sign in with Microsoft account* or *Sign up with your Microsoft account*.
@@ -95,10 +95,10 @@ Once you have configured your Microsoft account (live.com) as an application, yo
     - **Client ID** and **Client Secret**: Enter the **Application (client) ID** and **Value** of the client secret you created earlier.
     - **Client Authentication**: Select **client\_secret** and add `openid profile email` to **Scope**.
     - **Response type**: Select **code**.
-5. You can select **Next: Claims mapping** to configure [claims mapping](reference-oidc-claims-mapping-customers) or **Review + create** to add your identity provider.
+5. You can select **Next: Claims mapping** to configure [claims mapping](reference-oidc-claims-mapping-customers.md) or **Review + create** to add your identity provider.
 
-    ![Screenshot of the Basics tab for an Open ID Connect identity provider configured for Microsoft account, including endpoint, issuer, client ID, secret, and scope values.](media/how-to-microsoft-accounts-federation-customers/msa-setup.png)
+    ![Screenshot of the Basics tab for an Open ID Connect identity provider configured for Microsoft account, including endpoint, issuer, client ID, secret, and scope values.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-microsoft-accounts-federation-customers/msa-setup.png)
 
 ## Enable users to sign in and sign up with the identity provider
 
-After you configure Microsoft account as an identity provider, add it to a user flow to allow sign-in and sign-up with the identity provider. See [Add an identity provider to a user flow](how-to-add-identity-provider-to-user-flow-customers).
+After you configure Microsoft account as an identity provider, add it to a user flow to allow sign-in and sign-up with the identity provider. See [Add an identity provider to a user flow](how-to-add-identity-provider-to-user-flow-customers.md).

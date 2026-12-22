@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra ID Protection helps organizations detect, investigate, and remediate identity-based risks. These risks can be fed into tools like Conditional Access to make access decisions or sent to a security information and event management (SIEM) tool for further investigation and correlation.
 
-![Diagram showing how ID Protection works at a high level.](media/overview-identity-protection/identity-protection-overview.png)
+![Diagram showing how ID Protection works at a high level.](https://learn.microsoft.com/en-us/entra/id-protection/media/overview-identity-protection/identity-protection-overview.png)
 
 ## Detect risks
 
@@ -48,7 +48,7 @@ Microsoft continually adds and updates detections in our catalog to protect orga
 
 During each sign-in, ID Protection runs all real-time sign-in detections, generating a sign-in session risk level that indicates how likely the sign-in is compromised. Based on this risk level, policies are applied to protect the user and the organization.
 
-For a full listing of risks and how they're detected, see the article [What is risk](concept-identity-protection-risks).
+For a full listing of risks and how they're detected, see the article [What is risk](concept-identity-protection-risks.md).
 
 ## Investigate
 
@@ -60,7 +60,7 @@ Any risks detected on an identity are tracked with reporting. ID Protection prov
     - The user has one or more Risky sign-ins.
     - One or more risk detections are reported.
 
-For more information about how to use the reports, see the article [How To: Investigate risk](howto-identity-protection-investigate-risk).
+For more information about how to use the reports, see the article [How To: Investigate risk](howto-identity-protection-investigate-risk.md).
 
 ## Remediate risks
 
@@ -79,7 +79,7 @@ These statistics continue to trend upwards, with no sign of slowing down. In thi
 
 ### Automatic remediation
 
-[Risk-based Conditional Access policies](howto-identity-protection-configure-risk-policies) can be enabled to require access controls such as providing a strong authentication method, perform multifactor authentication, or perform a secure password reset based on the detected risk level. If the user successfully completes the access control, the risk is automatically remediated.
+[Risk-based Conditional Access policies](howto-identity-protection-configure-risk-policies.md) can be enabled to require access controls such as providing a strong authentication method, perform multifactor authentication, or perform a secure password reset based on the detected risk level. If the user successfully completes the access control, the risk is automatically remediated.
 
 ### Manual remediation
 
@@ -87,11 +87,11 @@ When user remediation isn't enabled, an admin must manually review them in the r
 
 ## Making use of the data
 
-Data from ID Protection can be exported to other tools for archive, further investigation, and correlation. The Microsoft Graph based APIs allow organizations to collect this data for further processing in a tool such as their SIEM. Information about how to access the ID Protection API can be found in the article, [Get started with Microsoft Entra ID Protection and Microsoft Graph](howto-identity-protection-graph-api)
+Data from ID Protection can be exported to other tools for archive, further investigation, and correlation. The Microsoft Graph based APIs allow organizations to collect this data for further processing in a tool such as their SIEM. Information about how to access the ID Protection API can be found in the article, [Get started with Microsoft Entra ID Protection and Microsoft Graph](howto-identity-protection-graph-api.md)
 
-Information about integrating ID Protection information with Microsoft Sentinel can be found in the article, [Connect data from Microsoft Entra ID Protection](/en-us/azure/sentinel/data-connectors-reference#microsoft).
+Information about integrating ID Protection information with Microsoft Sentinel can be found in the article, [Connect data from Microsoft Entra ID Protection](https://learn.microsoft.com/en-us/azure/sentinel/data-connectors-reference#microsoft).
 
-Organizations might store data for longer periods by changing the diagnostic settings in Microsoft Entra ID. They can choose to send data to a Log Analytics workspace, archive data to a storage account, stream data to Event Hubs, or send data to another solution. Detailed information about how to do so can be found in the article, [How To: Export risk data](howto-export-risk-data).
+Organizations might store data for longer periods by changing the diagnostic settings in Microsoft Entra ID. They can choose to send data to a Log Analytics workspace, archive data to a storage account, stream data to Event Hubs, or send data to another solution. Detailed information about how to do so can be found in the article, [How To: Export risk data](howto-export-risk-data.md).
 
 ## Required roles
 
@@ -99,12 +99,12 @@ ID Protection requires users to be assigned one or more of the following roles.
 
 | Role | Can do | Can't do |
 | --- | --- | --- |
-| [Global Reader](../identity/role-based-access-control/permissions-reference#global-reader) | Read-only access to ID Protection | Write access to ID Protection |
-| [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator) | Reset user passwords | Read or write to ID Protection |
-| [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) | Create policies that factor in user or sign-in risk as a condition | Read or write to legacy ID Protection policies |
-| [Security Reader](../identity/role-based-access-control/permissions-reference#security-reader) | View all ID Protection reports and Overview | Configure or change policies  Reset password for a user  Configure alerts  Give feedback on detections |
-| [Security Operator](../identity/role-based-access-control/permissions-reference#security-operator) | View all ID Protection reports and Overview  Dismiss user risk, confirm safe sign-in, confirm compromise | Configure or change policies  Reset password for a user  Configure alerts |
-| [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) | Full access to ID Protection | Reset password for a user |
+| [Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader) | Read-only access to ID Protection | Write access to ID Protection |
+| [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator) | Reset user passwords | Read or write to ID Protection |
+| [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) | Create policies that factor in user or sign-in risk as a condition | Read or write to legacy ID Protection policies |
+| [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader) | View all ID Protection reports and Overview | Configure or change policies  Reset password for a user  Configure alerts  Give feedback on detections |
+| [Security Operator](../identity/role-based-access-control/permissions-reference.md#security-operator) | View all ID Protection reports and Overview  Dismiss user risk, confirm safe sign-in, confirm compromise | Configure or change policies  Reset password for a user  Configure alerts |
+| [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) | Full access to ID Protection | Reset password for a user |
 
 ## License requirements
 
@@ -122,7 +122,7 @@ Using this feature requires Microsoft Entra ID P2 licenses. To find the right li
 | MFA registration policy | Require MFA (via Conditional Access) | No | No | Yes |
 | Microsoft Graph | All risk reports | No | No | Yes |
 
-To view the **Risky workload identities** report and the **Workload identity detections** tab in the **Risk detections** report, you need Workload Identities Premium licensing. For more information, see [Securing workload identities](concept-workload-identity-risk).
+To view the **Risky workload identities** report and the **Workload identity detections** tab in the **Risk detections** report, you need Workload Identities Premium licensing. For more information, see [Securing workload identities](concept-workload-identity-risk.md).
 
 ### Microsoft Defender
 

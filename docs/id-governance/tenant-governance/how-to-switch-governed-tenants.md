@@ -43,7 +43,7 @@ You can select a target without opening each governance relationship individuall
 - Have an active direct governance relationship with the target tenant and active membership in a group referenced by its delegated role assignments.
 - Have the delegated role required for the task you want to perform in the target tenant.
 
-If your group membership is eligible through Privileged Identity Management (PIM), activate it before using the governed-tenant discovery view. Eligible membership alone doesn't qualify. See [Use cross-tenant delegated administration](how-to-delegated-administration).
+If your group membership is eligible through Privileged Identity Management (PIM), activate it before using the governed-tenant discovery view. Eligible membership alone doesn't qualify. See [Use cross-tenant delegated administration](how-to-delegated-administration.md).
 
 ## Find your governed tenants
 

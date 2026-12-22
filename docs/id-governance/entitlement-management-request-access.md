@@ -64,7 +64,7 @@ Once you find the access package in the My Access portal, you can submit a reque
 
 1. Find the access package in the list. If you didn't receive a link for a specific access package, you can search by typing a search string. You can search by name, description, or resources.
 2. To request access, you can either select the row or select **Request**.
-3. On the Request details pane, select whether or not you're requesting the access package for yourself, or a direct employee, or an agent. ![Screenshot of manager requesting package.](media/entitlement-management-request-behalf/manager-request-package.png)
+3. On the Request details pane, select whether or not you're requesting the access package for yourself, or a direct employee, or an agent. ![Screenshot of manager requesting package.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-request-behalf/manager-request-package.png)
 4. Review the details of the access package, then select **Continue**.
 5. You might have to answer questions and provide business justification for your request. If there are questions that you need to answer, type in your responses in the fields.
 6. If the **Business justification** box is displayed, type a justification for needing access.
@@ -73,7 +73,7 @@ Once you find the access package in the My Access portal, you can submit a reque
     1. If the person or agent receiving access will need it indefinitely, set the **Request for specific period?** toggle to **No**.
     2. If the person or agent receiving access will only need access for a certain time period, set the **Request for specific period?** toggle to **Yes**. Then, specify the start date and end date for access.
 
-        ![My Access portal - Request access](media/entitlement-management-shared/my-access-request-access.png)
+        ![My Access portal - Request access](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-shared/my-access-request-access.png)
 8. When finished, select **Submit request** to submit your request.
 9. Select **Request history** to see a list of your requests and the status.
 
@@ -83,19 +83,19 @@ Once you find the access package in the My Access portal, you can submit a reque
 
 If you request access to an access package that has multiple policies that apply, you might be asked to select a policy. For example, an access package manager might configure an access package with two policies for two groups of employees. The first policy might allow access for 60 days and require approval. The second policy might allow access for two days and not require approval. If you encounter this scenario, you must select the policy you want to use.
 
-![My Access portal - Request access - multiple policies](media/entitlement-management-request-access/my-access-multiple-policies.png)
+![My Access portal - Request access - multiple policies](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-request-access/my-access-multiple-policies.png)
 
 ### Fill out requestor information
 
 You can request access to an access package that requires business justification and extra requestor information before granting you access to the access package. Fill out all the requestor information required to access the access package.
 
-![My Access portal - Request access](media/entitlement-management-shared/my-access-request-access.png)
+![My Access portal - Request access](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-shared/my-access-request-access.png)
 
 If you're a manager requesting access on behalf of an employee, keep in mind that you're filling out the requestor information section on behalf of the employee, as well:
 
-![Screenshot of manager requesting question.](media/entitlement-management-request-behalf/manager-request-questions.png)
+![Screenshot of manager requesting question.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-request-behalf/manager-request-questions.png)
 
-For more information on this process, see: [Request access packages on-behalf-of other users (Preview)](entitlement-management-request-behalf)
+For more information on this process, see: [Request access packages on-behalf-of other users (Preview)](entitlement-management-request-behalf.md)
 
 Note
 
@@ -117,11 +117,11 @@ When you request access to an access package, your request might be denied or yo
 4. Select the check mark to select the access package.
 5. Select the blue **View** link of the selected access package.
 
-    ![Select access package and view link](media/entitlement-management-request-access/resubmit-request-select-request-and-view.png)
+    ![Select access package and view link](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-request-access/resubmit-request-select-request-and-view.png)
 
     A pane opens with the request history for the access package.
 
-    ![Select resubmit button](media/entitlement-management-request-access/resubmit-request-select-resubmit.png)
+    ![Select resubmit button](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-request-access/resubmit-request-select-resubmit.png)
 6. Select the **Resubmit** button at the bottom of the pane.
 
 ## Cancel a request
@@ -134,7 +134,7 @@ If you submit an access request and the request is still in the **pending approv
 2. Select the **View** link for the request you want to cancel.
 3. If the request is still in the **pending approval** state, you can select **Cancel request** to cancel the request.
 
-    ![My Access portal - Cancel request](media/entitlement-management-request-access/my-access-cancel-request.png)
+    ![My Access portal - Cancel request](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-request-access/my-access-cancel-request.png)
 4. Select **Request history** to confirm the request was canceled.
 
 ## View approver information for pending requests

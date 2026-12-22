@@ -33,9 +33,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Developer guidance for Microsoft Entra Conditional Access authentication context - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
-[Conditional Access](../identity/conditional-access/overview) is the Zero Trust control plane that allows you to target policies for access to all your apps – old or new, private, or public, on-premises, or multicloud. With [Conditional Access authentication context](../identity/conditional-access/concept-conditional-access-cloud-apps#authentication-context), you can apply different policies within those apps.
+[Conditional Access](../identity/conditional-access/overview.md) is the Zero Trust control plane that allows you to target policies for access to all your apps – old or new, private, or public, on-premises, or multicloud. With [Conditional Access authentication context](../identity/conditional-access/concept-conditional-access-cloud-apps.md#authentication-context), you can apply different policies within those apps.
 
 Conditional Access authentication context (auth context) allows you to apply granular policies to sensitive data and actions instead of just at the app level. You can refine your Zero Trust policies for least privileged access while minimizing user friction and keeping users more productive and your resources more secure. Today, it's used by applications using [OpenId Connect](https://openid.net/specs/openid-connect-core-1_0.html) for authentication developed by your company to protect sensitive resources, like high-value transactions or viewing employee personal data.
 
@@ -53,11 +53,11 @@ For example, while users might sign in to SharePoint using multifactor authentic
 
 ## Prerequisites
 
-**First**, your app should be integrated with the Microsoft identity platform using the use [OpenID Connect](v2-protocols-oidc)/ [OAuth 2.0](v2-oauth2-auth-code-flow) protocols for authentication and authorization. We recommend you use [Microsoft identity platform authentication libraries](reference-v2-libraries) to integrate and secure your application with Microsoft Entra ID. [Microsoft identity platform documentation](./) is a good place to start learning how to integrate your apps with the Microsoft identity platform. Conditional Access Auth Context feature support is built on top of protocol extensions provided by the industry standard [OpenID Connect](v2-protocols-oidc) protocol. Developers use a [Conditional Access Auth Context reference](/en-us/graph/api/conditionalaccessroot-list-authenticationcontextclassreferences)**value** with the [Claims Request](claims-challenge) parameter to give apps a way to trigger and satisfy policy.
+**First**, your app should be integrated with the Microsoft identity platform using the use [OpenID Connect](v2-protocols-oidc.md)/ [OAuth 2.0](v2-oauth2-auth-code-flow.md) protocols for authentication and authorization. We recommend you use [Microsoft identity platform authentication libraries](reference-v2-libraries.md) to integrate and secure your application with Microsoft Entra ID. [Microsoft identity platform documentation](index.md) is a good place to start learning how to integrate your apps with the Microsoft identity platform. Conditional Access Auth Context feature support is built on top of protocol extensions provided by the industry standard [OpenID Connect](v2-protocols-oidc.md) protocol. Developers use a [Conditional Access Auth Context reference](https://learn.microsoft.com/en-us/graph/api/conditionalaccessroot-list-authenticationcontextclassreferences)**value** with the [Claims Request](claims-challenge.md) parameter to give apps a way to trigger and satisfy policy.
 
-**Second**, [Conditional Access](../identity/conditional-access/overview) requires Microsoft Entra ID P1 licensing. More information about licensing can be found on the [Microsoft Entra pricing page](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing).
+**Second**, [Conditional Access](../identity/conditional-access/overview.md) requires Microsoft Entra ID P1 licensing. More information about licensing can be found on the [Microsoft Entra pricing page](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing).
 
-**Third**, today it's only available to applications that sign-in users. Applications that authenticate as themselves aren't supported. Use the [Authentication flows and application scenarios guide](authentication-flows-app-scenarios) to learn about the supported authentication app types and flows in the Microsoft identity platform.
+**Third**, today it's only available to applications that sign-in users. Applications that authenticate as themselves aren't supported. Use the [Authentication flows and application scenarios guide](authentication-flows-app-scenarios.md) to learn about the supported authentication app types and flows in the Microsoft identity platform.
 
 ## Integration steps
 
@@ -67,7 +67,7 @@ Note
 
 A detailed walkthrough of this feature is also available as a recorded session at [Use Conditional Access Auth Context in your app for step-up authentication](https://www.youtube.com/watch?v=_iO7CfoktTY).
 
-**First**, declare and make the authentication contexts available in your tenant. For more information, see [Configure authentication contexts](../identity/conditional-access/concept-conditional-access-cloud-apps#configure-authentication-contexts).
+**First**, declare and make the authentication contexts available in your tenant. For more information, see [Configure authentication contexts](../identity/conditional-access/concept-conditional-access-cloud-apps.md#configure-authentication-contexts).
 
 Values **C1-C99** are available for use as **Auth Context IDs** in a tenant. Examples of auth context might be:
 
@@ -92,24 +92,24 @@ The Conditional Access auth context values are declared and maintained separatel
 
 These steps are the changes that you need to carry in your code base. The steps broadly comprise of
 
-- Query MS Graph to [list all the available Auth Contexts](/en-us/graph/api/conditionalaccessroot-list-authenticationcontextclassreferences).
+- Query MS Graph to [list all the available Auth Contexts](https://learn.microsoft.com/en-us/graph/api/conditionalaccessroot-list-authenticationcontextclassreferences).
 - Allow IT admins to select sensitive/ high-privileged operations and assign them against the available Auth Contexts using Conditional Access policies.
 - Save this mapping information in your database/local store.
 
-![Setup flow for creating an authentication context](media/developer-guide-conditional-access-authentication-context/configure-conditional-access-authentication-context.png)
+![Setup flow for creating an authentication context](https://learn.microsoft.com/en-us/entra/identity-platform/media/developer-guide-conditional-access-authentication-context/configure-conditional-access-authentication-context.png)
 
 **Third**: Your application, and for this example, we'd assume it's a web API, then needs to evaluate calls against the saved mapping and accordingly raise claim challenges for its client apps. To prepare for this action, the following steps are to be taken:
 
-1. In a sensitive and protected by auth context operation, evaluate the values in the **acrs** claim against the Auth Context ID mappings saved earlier and raise a [Claims Challenge](claims-challenge) as provided in the following code snippet.
+1. In a sensitive and protected by auth context operation, evaluate the values in the **acrs** claim against the Auth Context ID mappings saved earlier and raise a [Claims Challenge](claims-challenge.md) as provided in the following code snippet.
 2. The following diagram shows the interaction between the user, client app, and the web API.
 
-    ![Diagram showing the interaction of user, web app, API, and Microsoft Entra ID](media/developer-guide-conditional-access-authentication-context/authentication-context-application-flow.png)
+    ![Diagram showing the interaction of user, web app, API, and Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity-platform/media/developer-guide-conditional-access-authentication-context/authentication-context-application-flow.png)
 
     The code snippet that follows is from the code sample, [Use the Conditional Access auth context to perform step-up authentication](https://github.com/Azure-Samples/ms-identity-ca-auth-context/blob/main/README.md). The first method, `CheckForRequiredAuthContext()` in the API
 
     - Checks if the application's action being called requires step-up authentication. It does so by checking its database for a saved mapping for this method
     - If this action indeed requires an elevated auth context, it checks the **acrs** claim for an existing, matching Auth Context ID.
-    - If a matching Auth Context ID isn't found, it raises a [claims challenge](claims-challenge#claims-challenge-header-format).
+    - If a matching Auth Context ID isn't found, it raises a [claims challenge](claims-challenge.md#claims-challenge-header-format).
 
     ```csharp
     public void CheckForRequiredAuthContext(string method)
@@ -156,7 +156,7 @@ These steps are the changes that you need to carry in your code base. The steps 
 
     Note
 
-    The format of the claims challenge is described in the article, [Claims Challenge in the Microsoft identity platform](claims-challenge).
+    The format of the claims challenge is described in the article, [Claims Challenge in the Microsoft identity platform](claims-challenge.md).
 3. In the client application, Intercept the claims challenge and redirect the user back to Microsoft Entra ID for further policy evaluation. The code snippet that follows is from the code sample, [Use the Conditional Access auth context to perform step-up authentication](https://github.com/Azure-Samples/ms-identity-ca-auth-context/blob/main/README.md).
 
     ```csharp
@@ -218,11 +218,11 @@ These steps are the changes that you need to carry in your code base. The steps 
     }
     return RedirectToAction("Index");
     ```
-4. (Optional) Declare client capability. Client capabilities help resources providers (RP) like our Web API to detect if the client application understands the claims challenge and can then customize its response accordingly. This capability could be useful where not all of the APIs clients are capable of handling claim challenges and some older ones still expect a different response. For more information, see the section [Client capabilities](claims-challenge#client-capabilities).
+4. (Optional) Declare client capability. Client capabilities help resources providers (RP) like our Web API to detect if the client application understands the claims challenge and can then customize its response accordingly. This capability could be useful where not all of the APIs clients are capable of handling claim challenges and some older ones still expect a different response. For more information, see the section [Client capabilities](claims-challenge.md#client-capabilities).
 
 ## Caveats and recommendations
 
-Don't hard-code Auth Context values in your app. Apps should read and apply auth context [using MS Graph calls](/en-us/graph/api/resources/authenticationcontextclassreference). This practice is critical for [multi-tenant applications](howto-convert-app-to-be-multi-tenant). The Auth Context values vary between Microsoft Entra tenants and aren't available in Microsoft Entra ID Free edition. For more information on how an app should query, set, and use auth context in their code, see the code sample, [Use the Conditional Access auth context to perform step-up authentication](https://github.com/Azure-Samples/ms-identity-ca-auth-context/blob/main/README.md).
+Don't hard-code Auth Context values in your app. Apps should read and apply auth context [using MS Graph calls](https://learn.microsoft.com/en-us/graph/api/resources/authenticationcontextclassreference). This practice is critical for [multi-tenant applications](howto-convert-app-to-be-multi-tenant.md). The Auth Context values vary between Microsoft Entra tenants and aren't available in Microsoft Entra ID Free edition. For more information on how an app should query, set, and use auth context in their code, see the code sample, [Use the Conditional Access auth context to perform step-up authentication](https://github.com/Azure-Samples/ms-identity-ca-auth-context/blob/main/README.md).
 
 Don't use auth context where the app itself is going to be a target of Conditional Access policies. The feature works best when parts of the application require the user to meet a higher bar of authentication.
 

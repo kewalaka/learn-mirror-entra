@@ -60,7 +60,7 @@ Key features:
 - View initial and recent metrics about the volume of relationships between your tenant and related tenants.
 - Filter and sort the list of related tenants based on discovery signal findings to focus on tenants with particular types of risk that your organization prioritizes.
 
-Learn more about [related tenants](related-tenants).
+Learn more about [related tenants](related-tenants.md).
 
 ## Governance relationships
 
@@ -74,7 +74,7 @@ Key features:
 - Streamlined app injection experience to provision and maintain permissions for your custom application in a governed tenant.
 - Governance policy templates to easily request the same permissions in different tenants where you need the same administrative permissions.
 
-Learn more about [governance relationships](governance-relationships).
+Learn more about [governance relationships](governance-relationships.md).
 
 ## Configuration management
 
@@ -88,7 +88,7 @@ Key features:
 - View monitor results that show summary statistics each time the monitor runs. Currently, each monitor runs at six-hour intervals.
 - View a list of configuration drifts in one monitor or across all monitors running in the tenant. Each configuration drift shows which properties of the resource differ from what the configuration baseline defines.
 
-Learn more about [configuration management](configuration-management).
+Learn more about [configuration management](configuration-management.md).
 
 ## Resource policy (preview)
 
@@ -105,7 +105,7 @@ Key features:
 
 Request-time policy evaluation doesn't automatically scan or remediate preexisting resources.
 
-Learn more about [resource policy](resource-policy-overview) and the [built-in policy quickstart](resource-policy-quickstart-portal).
+Learn more about [resource policy](resource-policy-overview.md) and the [built-in policy quickstart](resource-policy-quickstart-portal.md).
 
 ## Secure tenant creation
 
@@ -118,7 +118,7 @@ Key features:
 - Use the Microsoft Entra asset in your commerce billing account to streamline recovery of administrative access to an add-on tenant, such as when the last administrator of that tenant leaves your organization, or when a threat actor compromises the add-on tenant.
 - Use the commerce API or the Microsoft Entra admin center to create a new add-on tenant.
 
-Learn more about [creating a governed tenant](how-to-create-tenant).
+Learn more about [creating a governed tenant](how-to-create-tenant.md).
 
 ## Getting started
 
@@ -126,4 +126,4 @@ To begin using Tenant Governance features, sign in to the [Microsoft Entra admin
 
 ## Licensing and support
 
-Tenant Governance is available at two service levels: Tenant Governance Basic and Tenant Governance Premium. To see which Tenant Governance features are available at each service level, see [Microsoft Entra licensing](../../fundamentals/licensing).
+Tenant Governance is available at two service levels: Tenant Governance Basic and Tenant Governance Premium. To see which Tenant Governance features are available at each service level, see [Microsoft Entra licensing](../../fundamentals/licensing.md).

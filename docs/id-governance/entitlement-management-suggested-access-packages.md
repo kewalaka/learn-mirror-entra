@@ -42,10 +42,10 @@ The suggested access packages list is created by finding people related to the u
 
 Follow these steps to enable suggested access packages in My Access.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Entitlement management** &gt; **Control configurations** &gt; **My Access settings for end users**.
 
-    [![Screenshot of opt-in feature selection option.](media/entitlement-management-suggested-access-packages/opt-in-features-selection.png)](media/entitlement-management-suggested-access-packages/opt-in-features-selection.png#lightbox)
+    [![Screenshot of opt-in feature selection option.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-suggested-access-packages/opt-in-features-selection.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-suggested-access-packages/opt-in-features-selection.png#lightbox)
 3. For Show insights for suggested access packages in My Access, select *Past assignments, Past assignments and peers without names*, or *Past assignments and peers with names*.
 4. Select **Save**.
-5. Sign in to the My Access portal at https://myaccess.microsoft.com. Select **Access packages** to see your suggested access packages.[![Screenshot of suggested access packages.](media/entitlement-management-suggested-access-packages/suggested-access-packages.png)](media/entitlement-management-suggested-access-packages/suggested-access-packages.png#lightbox)
+5. Sign in to the My Access portal at https://myaccess.microsoft.com. Select **Access packages** to see your suggested access packages.[![Screenshot of suggested access packages.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-suggested-access-packages/suggested-access-packages.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-suggested-access-packages/suggested-access-packages.png#lightbox)

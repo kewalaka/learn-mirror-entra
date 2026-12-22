@@ -42,22 +42,22 @@ Microsoft Entra ID enables your organization to meet these goals with device ide
 
 There are multiple methods to integrate your devices into Microsoft Entra ID. These methods can work separately or together based on the operating system and your requirements:
 
-- You can [register devices](concept-device-registration) with Microsoft Entra ID.
-- [Join devices](concept-directory-join) to Microsoft Entra ID (cloud-only).
-- [Microsoft Entra hybrid join](concept-hybrid-join) devices to your on-premises Active Directory domain and Microsoft Entra ID.
+- You can [register devices](concept-device-registration.md) with Microsoft Entra ID.
+- [Join devices](concept-directory-join.md) to Microsoft Entra ID (cloud-only).
+- [Microsoft Entra hybrid join](concept-hybrid-join.md) devices to your on-premises Active Directory domain and Microsoft Entra ID.
 
 ## Learn
 
-Before you begin, make sure that you're familiar with the [device identity management overview](overview).
+Before you begin, make sure that you're familiar with the [device identity management overview](overview.md).
 
 ### Benefits
 
 The key benefits of giving your devices a Microsoft Entra identity:
 
-- Increase productivity – Users can do [seamless sign-on (SSO)](device-sso-to-on-premises-resources) to your on-premises and cloud resources, enabling productivity wherever they are.
-- Increase security – Apply [Conditional Access policies](../conditional-access/overview) to resources based on the identity of the device or user. Joining a device to Microsoft Entra ID is a prerequisite for increasing your security with a [Passwordless](../authentication/concept-authentication-passkeys-fido2) strategy.
-- Improve user experience – Provide your users with easy access to your organization’s cloud-based resources from both personal and corporate devices. Administrators can enable [Enterprise State Roaming](enterprise-state-roaming-enable) for a unified experience across all Windows devices.
-- Simplify deployment and management – Simplify the process of bringing devices to Microsoft Entra ID with [Windows Autopilot](/en-us/windows/deployment/windows-autopilot/windows-10-autopilot), [bulk provisioning](/en-us/mem/intune/enrollment/windows-bulk-enroll), or [self-service: Out of Box Experience (OOBE)](https://support.microsoft.com/account-billing/join-your-work-device-to-your-work-or-school-network-ef4d6adb-5095-4e51-829e-5457430f3973). Manage devices with Mobile Device Management (MDM) tools like [Microsoft Intune](/en-us/mem/intune/fundamentals/what-is-intune), and their identities in the [Microsoft Entra admin center](https://entra.microsoft.com).
+- Increase productivity – Users can do [seamless sign-on (SSO)](device-sso-to-on-premises-resources.md) to your on-premises and cloud resources, enabling productivity wherever they are.
+- Increase security – Apply [Conditional Access policies](../conditional-access/overview.md) to resources based on the identity of the device or user. Joining a device to Microsoft Entra ID is a prerequisite for increasing your security with a [Passwordless](../authentication/concept-authentication-passkeys-fido2.md) strategy.
+- Improve user experience – Provide your users with easy access to your organization’s cloud-based resources from both personal and corporate devices. Administrators can enable [Enterprise State Roaming](enterprise-state-roaming-enable.md) for a unified experience across all Windows devices.
+- Simplify deployment and management – Simplify the process of bringing devices to Microsoft Entra ID with [Windows Autopilot](https://learn.microsoft.com/en-us/windows/deployment/windows-autopilot/windows-10-autopilot), [bulk provisioning](https://learn.microsoft.com/en-us/mem/intune/enrollment/windows-bulk-enroll), or [self-service: Out of Box Experience (OOBE)](https://support.microsoft.com/account-billing/join-your-work-device-to-your-work-or-school-network-ef4d6adb-5095-4e51-829e-5457430f3973). Manage devices with Mobile Device Management (MDM) tools like [Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/fundamentals/what-is-intune), and their identities in the [Microsoft Entra admin center](https://entra.microsoft.com).
 
 ## Plan the deployment project
 
@@ -65,7 +65,7 @@ Consider your organizational needs while you determine the strategy for this dep
 
 ### Engage the right stakeholders
 
-When technology projects fail, they typically do because of mismatched expectations on impact, outcomes, and responsibilities. To avoid these pitfalls, [ensure that you're engaging the right stakeholders,](../../architecture/deployment-plans) and that stakeholder roles in the project are well understood.
+When technology projects fail, they typically do because of mismatched expectations on impact, outcomes, and responsibilities. To avoid these pitfalls, [ensure that you're engaging the right stakeholders,](../../architecture/deployment-plans.md) and that stakeholder roles in the project are well understood.
 
 For this plan, add the following stakeholders to your list:
 
@@ -82,9 +82,9 @@ Communication is critical to the success of any new service. Proactively communi
 
 ### Plan a pilot
 
-We recommend that the initial configuration of your integration method is in a test environment, or with a small group of test devices. See [Best practices for a pilot](../../architecture/deployment-plans).
+We recommend that the initial configuration of your integration method is in a test environment, or with a small group of test devices. See [Best practices for a pilot](../../architecture/deployment-plans.md).
 
-You might want to do a [targeted deployment of Microsoft Entra hybrid join](hybrid-join-control) before enabling it across the entire organization.
+You might want to do a [targeted deployment of Microsoft Entra hybrid join](hybrid-join-control.md) before enabling it across the entire organization.
 
 Warning
 
@@ -121,7 +121,7 @@ Note
 
 Personal or bring-your-own device (BYOD) scenarios are not pictured in this diagram. They always result in Microsoft Entra registration.
 
-![Decision tree](media/plan-device-deployment/flowchart.png)
+![Decision tree](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/flowchart.png)
 
 ### Comparison matrix
 
@@ -130,71 +130,71 @@ iOS and Android devices are only Microsoft Entra registered. The following table
 | Consideration | Microsoft Entra registered | Microsoft Entra joined | Microsoft Entra hybrid joined |
 | --- | --- | --- | --- |
 | **Client operating systems** |  |  |  |
-| Windows 11 or Windows 10 devices | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) |
-| Linux Desktop - Ubuntu 20.04/22.04/24.04, RHEL 8/9 | ![Checkmark for these values.](media/plan-device-deployment/check.png) |  |  |
+| Windows 11 or Windows 10 devices | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |
+| Linux Desktop - Ubuntu 20.04/22.04/24.04, RHEL 8/9 | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |  |  |
 | **Sign in options** |  |  |  |
-| End-user local credentials | ![Checkmark for these values.](media/plan-device-deployment/check.png) |  |  |
-| Password | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) |
-| Device PIN | ![Checkmark for these values.](media/plan-device-deployment/check.png) |  |  |
-| Windows Hello | ![Checkmark for these values.](media/plan-device-deployment/check.png) |  |  |
-| Windows Hello for Business |  | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) |
-| FIDO 2.0 security keys |  | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) |
-| Microsoft Authenticator App (passwordless) | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) |
+| End-user local credentials | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |  |  |
+| Password | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |
+| Device PIN | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |  |  |
+| Windows Hello | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |  |  |
+| Windows Hello for Business |  | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |
+| FIDO 2.0 security keys |  | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |
+| Microsoft Authenticator App (passwordless) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |
 | **Key capabilities** |  |  |  |
-| SSO to cloud resources | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) |
-| SSO to on-premises resources |  | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) |
-| Conditional Access  (Require devices be marked as compliant)  (Must be managed by MDM) | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) |
-| Conditional Access (Require Microsoft Entra hybrid joined devices) |  |  | ![Checkmark for these values.](media/plan-device-deployment/check.png) |
-| Self-service password reset from the Windows login screen |  | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) |
-| Windows Hello PIN reset |  | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) |
+| SSO to cloud resources | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |
+| SSO to on-premises resources |  | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |
+| Conditional Access  (Require devices be marked as compliant)  (Must be managed by MDM) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |
+| Conditional Access (Require Microsoft Entra hybrid joined devices) |  |  | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |
+| Self-service password reset from the Windows login screen |  | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |
+| Windows Hello PIN reset |  | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |
 
 ## Microsoft Entra Registration
 
-Registered devices are often managed with [Microsoft Intune](/en-us/mem/intune/fundamentals/deployment-guide-enrollment). Devices are enrolled in Intune in several ways, depending on the operating system.
+Registered devices are often managed with [Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/fundamentals/deployment-guide-enrollment). Devices are enrolled in Intune in several ways, depending on the operating system.
 
-Microsoft Entra registered devices provide support for Bring Your Own Devices (BYOD) and corporate owned devices to SSO to cloud resources. Access to resources is based on the Microsoft Entra [Conditional Access policies](../conditional-access/concept-conditional-access-grant) applied to the device and the user.
+Microsoft Entra registered devices provide support for Bring Your Own Devices (BYOD) and corporate owned devices to SSO to cloud resources. Access to resources is based on the Microsoft Entra [Conditional Access policies](../conditional-access/concept-conditional-access-grant.md) applied to the device and the user.
 
 ### Registering devices
 
-Registered devices are often managed with [Microsoft Intune](/en-us/mem/intune/fundamentals/deployment-guide-enrollment). Devices are enrolled in Intune in several ways, depending on the operating system.
+Registered devices are often managed with [Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/fundamentals/deployment-guide-enrollment). Devices are enrolled in Intune in several ways, depending on the operating system.
 
 Users install the Company portal app to register BYOD and corporate owned mobile devices.
 
-- [iOS](/en-us/mem/intune/user-help/sign-in-to-the-company-portal)
-- [Android](/en-us/mem/intune/user-help/enroll-device-android-company-portal)
-- [Windows 10 or newer](/en-us/mem/intune/user-help/enroll-windows-10-device)
-- [macOS](/en-us/mem/intune/user-help/enroll-your-device-in-intune-macos-cp)
-- [Linux Desktop](/en-us/mem/intune/user-help/enroll-device-linux)
+- [iOS](https://learn.microsoft.com/en-us/mem/intune/user-help/sign-in-to-the-company-portal)
+- [Android](https://learn.microsoft.com/en-us/mem/intune/user-help/enroll-device-android-company-portal)
+- [Windows 10 or newer](https://learn.microsoft.com/en-us/mem/intune/user-help/enroll-windows-10-device)
+- [macOS](https://learn.microsoft.com/en-us/mem/intune/user-help/enroll-your-device-in-intune-macos-cp)
+- [Linux Desktop](https://learn.microsoft.com/en-us/mem/intune/user-help/enroll-device-linux)
 
 If registering your devices is the best option for your organization, see the following resources:
 
-- This overview of [Microsoft Entra registered devices](concept-device-registration).
+- This overview of [Microsoft Entra registered devices](concept-device-registration.md).
 - This end-user documentation on [Register your personal device on your organization’s network](https://support.microsoft.com/account-billing/register-your-personal-device-on-your-work-or-school-network-8803dd61-a613-45e3-ae6c-bd1ab25bf8a8).
 
 ## Microsoft Entra join
 
 Microsoft Entra join enables you to transition towards a cloud-first model with Windows. It provides a great foundation if you're planning to modernize your device management and reduce device-related IT costs. Microsoft Entra join works with Windows 10 or newer devices only. Consider it as the first choice for new devices.
 
-[Microsoft Entra joined devices can SSO to on-premises resources](device-sso-to-on-premises-resources) when they are on the organization's network, can authenticate to on-premises servers like file, print, and other applications.
+[Microsoft Entra joined devices can SSO to on-premises resources](device-sso-to-on-premises-resources.md) when they are on the organization's network, can authenticate to on-premises servers like file, print, and other applications.
 
 If this option is best for your organization, see the following resources:
 
-- This overview of [Microsoft Entra joined devices](concept-directory-join).
-- Familiarize yourself with the [Microsoft Entra join implementation plan](device-join-plan).
+- This overview of [Microsoft Entra joined devices](concept-directory-join.md).
+- Familiarize yourself with the [Microsoft Entra join implementation plan](device-join-plan.md).
 
 ### Provisioning Microsoft Entra joined devices
 
 To provision devices to Microsoft Entra join, you have the following approaches:
 
-- Self-Service: [Windows 10 first-run experience](device-join-out-of-box)
+- Self-Service: [Windows 10 first-run experience](device-join-out-of-box.md)
 
 If you have either Windows 10 Professional or Windows 10 Enterprise installed on a device, the experience defaults to the setup process for company-owned devices.
 
 - [Windows Out of Box Experience (OOBE) or from Windows Settings](https://support.microsoft.com/account-billing/join-your-work-device-to-your-work-or-school-network-ef4d6adb-5095-4e51-829e-5457430f3973)
-- [Windows Autopilot](/en-us/windows/deployment/windows-autopilot/windows-autopilot)
-- [Bulk Enrollment](/en-us/mem/intune/enrollment/windows-bulk-enroll)
+- [Windows Autopilot](https://learn.microsoft.com/en-us/windows/deployment/windows-autopilot/windows-autopilot)
+- [Bulk Enrollment](https://learn.microsoft.com/en-us/mem/intune/enrollment/windows-bulk-enroll)
 
-Choose your deployment procedure after careful [comparison of these approaches](device-join-plan).
+Choose your deployment procedure after careful [comparison of these approaches](device-join-plan.md).
 
 You might determine that Microsoft Entra join is the best solution for a device in a different state. The following table shows how to change the state of a device.
 
@@ -206,23 +206,23 @@ You might determine that Microsoft Entra join is the best solution for a device 
 
 ## Microsoft Entra hybrid join
 
-If you have an on-premises Active Directory environment and want to join your existing domain-joined computers to Microsoft Entra ID, you can accomplish this task with Microsoft Entra hybrid join. It supports a [broad range of Windows devices](hybrid-join-plan).
+If you have an on-premises Active Directory environment and want to join your existing domain-joined computers to Microsoft Entra ID, you can accomplish this task with Microsoft Entra hybrid join. It supports a [broad range of Windows devices](hybrid-join-plan.md).
 
 Most organizations already have domain joined devices and manage them via Group Policy or System Center Configuration Manager (SCCM). In that case, we recommend configuring Microsoft Entra hybrid join to start getting benefits while using existing investments.
 
 If Microsoft Entra hybrid join is the best option for your organization, see the following resources:
 
-- This overview of [Microsoft Entra hybrid joined devices](concept-hybrid-join).
-- Familiarize yourself with the [Microsoft Entra hybrid join implementation](hybrid-join-plan) plan.
+- This overview of [Microsoft Entra hybrid joined devices](concept-hybrid-join.md).
+- Familiarize yourself with the [Microsoft Entra hybrid join implementation](hybrid-join-plan.md) plan.
 
 ### Provisioning Microsoft Entra hybrid join to your devices
 
-[Review your identity infrastructure](hybrid-join-plan). Microsoft Entra Connect provides you with a wizard to configure Microsoft Entra hybrid join for:
+[Review your identity infrastructure](hybrid-join-plan.md). Microsoft Entra Connect provides you with a wizard to configure Microsoft Entra hybrid join for:
 
-- [Managed domains](how-to-hybrid-join#managed-domains)
-- [Federated domains](how-to-hybrid-join#federated-domains)
+- [Managed domains](how-to-hybrid-join.md#managed-domains)
+- [Federated domains](how-to-hybrid-join.md#federated-domains)
 
-If installing the required version of Microsoft Entra Connect isn't an option for you, see [how to manually configure Microsoft Entra hybrid join](hybrid-join-manual).
+If installing the required version of Microsoft Entra Connect isn't an option for you, see [how to manually configure Microsoft Entra hybrid join](hybrid-join-manual.md).
 
 Note
 
@@ -233,20 +233,20 @@ You might determine that Microsoft Entra hybrid join is the best solution for a 
 | Current device state | Desired device state | How-to |
 | --- | --- | --- |
 | On-premises domain joined | Microsoft Entra hybrid joined | Use Microsoft Entra Connect or AD FS to join to Azure. |
-| On-premises workgroup joined or new | Microsoft Entra hybrid joined | Supported with [Windows Autopilot](/en-us/windows/deployment/windows-autopilot/windows-autopilot). Otherwise device needs to be on-premises domain joined before Microsoft Entra hybrid join. |
+| On-premises workgroup joined or new | Microsoft Entra hybrid joined | Supported with [Windows Autopilot](https://learn.microsoft.com/en-us/windows/deployment/windows-autopilot/windows-autopilot). Otherwise device needs to be on-premises domain joined before Microsoft Entra hybrid join. |
 | Microsoft Entra joined | Microsoft Entra hybrid joined | Unjoin from Microsoft Entra ID, which puts it in the on-premises workgroup or new state. |
-| Microsoft Entra registered | Microsoft Entra hybrid joined | Depends on Windows version. [See these considerations](hybrid-join-plan). |
+| Microsoft Entra registered | Microsoft Entra hybrid joined | Depends on Windows version. [See these considerations](hybrid-join-plan.md). |
 
 ## Manage your devices
 
 Once you've registered or joined your devices to Microsoft Entra ID, use the [Microsoft Entra admin center](https://entra.microsoft.com) as a central place to manage your device identities. The Microsoft Entra devices page enables you to:
 
-- [Configure your device settings](manage-device-identities#configure-device-settings).
-- You need to be a local administrator to manage Windows devices. [Microsoft Entra ID updates this membership for Microsoft Entra joined devices](assign-local-admin), automatically adding users with the device manager role as administrators to all joined devices.
+- [Configure your device settings](manage-device-identities.md#configure-device-settings).
+- You need to be a local administrator to manage Windows devices. [Microsoft Entra ID updates this membership for Microsoft Entra joined devices](assign-local-admin.md), automatically adding users with the device manager role as administrators to all joined devices.
 
-Make sure that you keep the environment clean by [managing stale devices](manage-stale-devices), and focus your resources on managing current devices.
+Make sure that you keep the environment clean by [managing stale devices](manage-stale-devices.md), and focus your resources on managing current devices.
 
-- [Review device-related audit logs](manage-device-identities#audit-logs)
+- [Review device-related audit logs](manage-device-identities.md#audit-logs)
 
 ### Supported device management tools
 
@@ -256,10 +256,10 @@ Review supported and unsupported platforms for integrated devices:
 
 | Device management tools | Microsoft Entra registered | Microsoft Entra joined | Microsoft Entra hybrid joined |
 | --- | --- | --- | --- |
-| [Mobile Device Management (MDM)](/en-us/windows/client-management/azure-active-directory-integration-with-mdm)Example: Microsoft Intune | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) |
-| [Co-management with Microsoft Intune and Microsoft Configuration Manager](/en-us/mem/configmgr/comanage/overview)(Windows 10 or newer) |  | ![Checkmark for these values.](media/plan-device-deployment/check.png) | ![Checkmark for these values.](media/plan-device-deployment/check.png) |
-| [Group policy](/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831791%28v=ws.11%29)(Windows only) |  |  | ![Checkmark for these values.](media/plan-device-deployment/check.png) |
+| [Mobile Device Management (MDM)](https://learn.microsoft.com/en-us/windows/client-management/azure-active-directory-integration-with-mdm)Example: Microsoft Intune | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |
+| [Co-management with Microsoft Intune and Microsoft Configuration Manager](https://learn.microsoft.com/en-us/mem/configmgr/comanage/overview)(Windows 10 or newer) |  | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |
+| [Group policy](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831791%28v=ws.11%29)(Windows only) |  |  | ![Checkmark for these values.](https://learn.microsoft.com/en-us/entra/identity/devices/media/plan-device-deployment/check.png) |
 
-We recommend that you consider [Microsoft Intune Mobile Application management (MAM)](/en-us/mem/intune/apps/app-management) with or without device management for registered iOS or Android devices.
+We recommend that you consider [Microsoft Intune Mobile Application management (MAM)](https://learn.microsoft.com/en-us/mem/intune/apps/app-management) with or without device management for registered iOS or Android devices.
 
-Administrators can also [deploy virtual desktop infrastructure (VDI) platforms](howto-device-identity-virtual-desktop-infrastructure) hosting Windows operating systems in their organizations to streamline management and reduce costs through consolidation and centralization of resources.
+Administrators can also [deploy virtual desktop infrastructure (VDI) platforms](howto-device-identity-virtual-desktop-infrastructure.md) hosting Windows operating systems in their organizations to streamline management and reduce costs through consolidation and centralization of resources.

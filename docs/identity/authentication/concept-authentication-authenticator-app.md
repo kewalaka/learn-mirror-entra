@@ -44,7 +44,7 @@ Microsoft Authenticator supports passkey, passwordless sign in, and MFA by using
 - Users can receive an MFA request on their mobile device, and approve or deny the sign-in attempt from their phone.
 - They can also use an OATH verification code in the Authenticator app and enter it in a sign-in interface.
 
-For more information, see [Enable passwordless sign-in with the Microsoft Authenticator](howto-authentication-passwordless-phone).
+For more information, see [Enable passwordless sign-in with the Microsoft Authenticator](howto-authentication-passwordless-phone.md).
 
 Note
 
@@ -78,17 +78,17 @@ Note
 
 For both iOS and Android, Authenticator attestation relies upon Apple and Google services to verify the authenticity of the Authenticator app. Heavy service usage can make passkey registration fail, and users may need to try again. If Apple and Google services are down, Authenticator attestation blocks registration that requires attestation until services are restored. To monitor the status of Google Play Integrity service, see [Google Play Status Dashboard](https://status.play.google.com/). To monitor the status of the iOS App Attest service, see [System Status](https://developer.apple.com/system-status/).
 
-For more information about how to configure attestation, see [How to enable passkeys in Microsoft Authenticator for Microsoft Entra ID](how-to-enable-authenticator-passkey).
+For more information about how to configure attestation, see [How to enable passkeys in Microsoft Authenticator for Microsoft Entra ID](how-to-enable-authenticator-passkey.md).
 
 ## Passwordless sign-in via notifications
 
 Instead of seeing a prompt for a password after entering a username, users who enable phone sign-in from the Authenticator app sees a message to enter a number in their app. When the correct number is selected, the sign-in process is complete.
 
-![Example of a browser sign-in asking for user to approve the sign-in.](media/howto-authentication-passwordless-phone/phone-sign-in-microsoft-authenticator-app.png)
+![Example of a browser sign-in asking for user to approve the sign-in.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-authentication-passwordless-phone/phone-sign-in-microsoft-authenticator-app.png)
 
 This authentication method provides a high level of security, and removes the need for the user to provide a password at sign-in.
 
-To get started with passwordless sign-in, see [Enable passwordless sign-in with the Microsoft Authenticator](howto-authentication-passwordless-phone).
+To get started with passwordless sign-in, see [Enable passwordless sign-in with the Microsoft Authenticator](howto-authentication-passwordless-phone.md).
 
 ## MFA via notifications through mobile app
 
@@ -98,7 +98,7 @@ Note
 
 Starting in August, 2023, anomalous sign-ins don't generate notifications, similarly to how sign-ins from unfamiliar locations don't generate notifications. To approve an anomalous sign-in, users can open Microsoft Authenticator, or Authenticator Lite in a relevant companion app like Outlook. Then they can either pull down to refresh or tap **Refresh**, and approve the request.
 
-![Screenshot of example web browser prompt for Authenticator app notification to complete sign-in process.](media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-browser-prompt.png)
+![Screenshot of example web browser prompt for Authenticator app notification to complete sign-in process.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/tutorial-enable-azure-mfa/tutorial-enable-azure-mfa-browser-prompt.png)
 
 In China, the *Notification through mobile app* method on Android devices doesn't work because as Google play services (including push notifications) are blocked in the region. However, iOS notifications do work. For Android devices, alternate authentication methods should be made available for those users.
 
@@ -114,7 +114,7 @@ Users can have a combination of up to five OATH hardware tokens or authenticator
 
 ## FIPS 140 compliant for Microsoft Entra authentication
 
-Consistent with the guidelines outlined in [National Institute of Standards and Technologies (NIST) Special Publication 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html), authenticators used by US government agencies are required to use FIPS 140 validated cryptography. This guideline helps US government agencies meet the requirements of Executive Order (EO) 14028. Additionally, this guideline helps other regulated industries such as healthcare organizations working with [Electronic Prescriptions for Controlled Substances (EPCS)](/en-us/azure/compliance/offerings/offering-epcs-us) meet their regulatory requirements.
+Consistent with the guidelines outlined in [National Institute of Standards and Technologies (NIST) Special Publication 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html), authenticators used by US government agencies are required to use FIPS 140 validated cryptography. This guideline helps US government agencies meet the requirements of Executive Order (EO) 14028. Additionally, this guideline helps other regulated industries such as healthcare organizations working with [Electronic Prescriptions for Controlled Substances (EPCS)](https://learn.microsoft.com/en-us/azure/compliance/offerings/offering-epcs-us) meet their regulatory requirements.
 
 FIPS 140 is a US government standard that defines minimum security requirements for cryptographic modules in information technology products and systems. The [Cryptographic Module Validation Program (CMVP)](https://csrc.nist.gov/Projects/cryptographic-module-validation-program?azure-portal=true) maintains the testing against the FIPS 140 standard.
 

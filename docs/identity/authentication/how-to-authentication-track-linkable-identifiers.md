@@ -44,7 +44,7 @@ There are two types of linkable identifiers used to support advanced identity in
 
 ### Session ID-based identifiers
 
-An identifier based on session ID (SID-based identifier) enables correlation of all authentication artifacts such as [access token (AT)](/en-us/entra/identity-platform/access-tokens), [refresh token (RT)](/en-us/entra/identity-platform/refresh-tokens), and session cookies issued from a single root authentication event. This identifier is especially useful for tracking activity across a session.
+An identifier based on session ID (SID-based identifier) enables correlation of all authentication artifacts such as [access token (AT)](../../identity-platform/access-tokens.md), [refresh token (RT)](../../identity-platform/refresh-tokens.md), and session cookies issued from a single root authentication event. This identifier is especially useful for tracking activity across a session.
 
 Common SID-based investigation scenarios include:
 
@@ -55,7 +55,7 @@ Common SID-based investigation scenarios include:
 
 ### Unique token identifiers
 
-The unique token identifier (UTI) is a globally unique identifier (GUID) embedded in every Microsoft Entra [access token (AT)](/en-us/entra/identity-platform/access-tokens) or [ID token](/en-us/entra/identity-platform/id-tokens). It uniquely identifies each token or request, providing fine-grained traceability.
+The unique token identifier (UTI) is a globally unique identifier (GUID) embedded in every Microsoft Entra [access token (AT)](../../identity-platform/access-tokens.md) or [ID token](../../identity-platform/id-tokens.md). It uniquely identifies each token or request, providing fine-grained traceability.
 
 A common UTI-based investigation scenario is **token-level activity tracing**. Start with a UTI from Microsoft Entra sign-in logs and correlate it with workload logs, such as the Exchange Online audit logs or Microsoft Graph activity logs, to trace all actions performed by a specific access token.
 
@@ -102,21 +102,21 @@ All sign-in log entries have the linkable identifier claims. The following table
 
 To view the sign-in logs from the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least a [Reports Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Microsoft Entra ID** &gt; **Monitoring & health** &gt; **Sign-in logs**.
 3. Filter by time, or by specific user to look at the specific log entries.
 4. Select any sign-in log entry.
 5. **Basic Info** shows the User ID, Resource Tenant ID, Session ID, Unique Token Identifier, and Date. **Devices** shows the Device ID for registered and domain-joined devices.
 
-![Screenshot of sign-in log entry in Microsoft Entra admin center.](media/how-to-authentication-track-linkable-identifiers/sign-in-logs-entry.png)
+![Screenshot of sign-in log entry in Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/sign-in-logs-entry.png)
 
-![Screenshot of sign-in log entry with linkable identifiers.](media/how-to-authentication-track-linkable-identifiers/log-entry-linkable-identifiers.png)
+![Screenshot of sign-in log entry with linkable identifiers.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/log-entry-linkable-identifiers.png)
 
 Start with the User ID attribute in Microsoft Entra sign-in logs, then search the workload audit logs to track all activities using a specific access token. Similarly, use the Session ID attribute to search the workload audit logs and track all activities within a session.
 
 ## Linkable identifiers in Microsoft Entra audit logs
 
-[Microsoft Entra audit logs](../monitoring-health/concept-audit-logs) provide visibility into administrative and directory operations in a tenant. These logs capture activities such as user and group management, application and service principal changes, role assignments, policy updates, and device lifecycle events.
+[Microsoft Entra audit logs](../monitoring-health/concept-audit-logs.md) provide visibility into administrative and directory operations in a tenant. These logs capture activities such as user and group management, application and service principal changes, role assignments, policy updates, and device lifecycle events.
 
 For supported audit events, the logs include the directory user session identifier (DUSI). DUSI enables security analysts to correlate an administrative operation with the authenticated user session from which the operation originated.
 
@@ -156,7 +156,7 @@ Use the same DUSI value to correlate Microsoft Entra sign-in logs with Microsoft
 
 This approach helps you determine whether a sign-in resulted in changes to users, groups, applications, devices, policies, or role assignments.
 
-[![Screenshot of Microsoft Entra audit log details showing a session ID and synthetic example values.](media/how-to-authentication-track-linkable-identifiers/entra-audit-log-linkable-identifier.png)](media/how-to-authentication-track-linkable-identifiers/entra-audit-log-linkable-identifier.png#lightbox)
+[![Screenshot of Microsoft Entra audit log details showing a session ID and synthetic example values.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/entra-audit-log-linkable-identifier.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/entra-audit-log-linkable-identifier.png#lightbox)
 
 ### Example: Investigate administrative activity from a compromised session
 
@@ -188,7 +188,7 @@ For scenarios such as mailbox updates, item moves, or deletions, you can:
 
 This approach enables security analysts to trace activity across services and identify potential misuse or compromise.
 
-For detailed guidance about searching Exchange Online audit logs, see [Search the audit log](/en-us/purview/audit-search).
+For detailed guidance about searching Exchange Online audit logs, see [Search the audit log](https://learn.microsoft.com/en-us/purview/audit-search).
 
 This table shows the mapping between linkable identifier claims and Exchange Online audit log attribute.
 
@@ -206,13 +206,13 @@ This table shows the mapping between linkable identifier claims and Exchange Onl
 1. Go to [Microsoft Purview portal](https://purview.microsoft.com/).
 2. Search for logs with a specific timeframe and record types starting with Exchange.
 
-    ![Screenshot of Microsoft Purview portal showing search for logs with Exchange workload.](media/how-to-authentication-track-linkable-identifiers/purview-search.png)
+    ![Screenshot of Microsoft Purview portal showing search for logs with Exchange workload.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/purview-search.png)
 3. You can further filter for a specific user, or a UTI value from Microsoft Entra sign-in logs. You can filter all the activity logs within a session with `SessionId`.
 4. The results show all the linkable identifiers.
 
-    ![Screenshot of Microsoft Purview portal showing log item with linkable identifiers.](media/how-to-authentication-track-linkable-identifiers/purview-search-linkable-identifiers.png)
+    ![Screenshot of Microsoft Purview portal showing log item with linkable identifiers.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/purview-search-linkable-identifiers.png)
 
-    ![Screenshot of Microsoft Purview portal showing detailed log item.](media/how-to-authentication-track-linkable-identifiers/purview-search-linkable-identifiers-details.png)
+    ![Screenshot of Microsoft Purview portal showing detailed log item.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/purview-search-linkable-identifiers-details.png)
 5. Export the audit log and investigate for a specific `SessionId` or `UniqueTokenId` for all the activities for Exchange Online.
 
 ### View Exchange Online logs using PowerShell cmdlets
@@ -252,13 +252,13 @@ Note
 
 The linkable identifiers aren't available in the Exchange Online audit logs on some aggregated log entries, or logs generated from background processes.
 
-For more information, see [Exchange Online PowerShell](/en-us/powershell/exchange/exchange-online-powershell).
+For more information, see [Exchange Online PowerShell](https://learn.microsoft.com/en-us/powershell/exchange/exchange-online-powershell).
 
 ## Linkable identifiers in Microsoft Graph activity logs
 
 Microsoft Graph activity logs provide an audit trail of all HTTP requests received and processed by the Microsoft Graph service for a tenant. These logs are stored in a Log Analytics workspace, enabling advanced analysis and investigation.
 
-If you configure Microsoft Graph activity logs to be sent to a Log Analytics workspace, you can query them using [Kusto Query Language](/en-us/azure/data-explorer/kusto/query/). This allows you to perform detailed investigations into user and application behavior across Microsoft 365 services.
+If you configure Microsoft Graph activity logs to be sent to a Log Analytics workspace, you can query them using [Kusto Query Language](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/). This allows you to perform detailed investigations into user and application behavior across Microsoft 365 services.
 
 ### Investigation scenarios using linkable identifiers
 
@@ -266,7 +266,7 @@ For scenarios involving Microsoft Graph activity, you can:
 
 - Start with linkable identifiers from Microsoft Entra sign-in logs, such as SID or UTI.
 - Use these identifiers to correlate and trace user actions across Microsoft Graph activity logs.
-- Track all operations performed on mailbox items or other resources by a specific token or session see [Microsoft Graph Activity Logs](/en-us/graph/microsoft-graph-activity-logs-overview).
+- Track all operations performed on mailbox items or other resources by a specific token or session see [Microsoft Graph Activity Logs](https://learn.microsoft.com/en-us/graph/microsoft-graph-activity-logs-overview).
 
 This table shows the mapping between linkable identifier claims and Microsoft Graph activity log attribute.
 
@@ -304,9 +304,9 @@ ADFSSignInLogs
 on $left.SignInActivityId == $right.UniqueTokenIdentifier
 ```
 
-![Screenshot of KQL query results showing joined logs.](media/how-to-authentication-track-linkable-identifiers/kusto-query.png)
+![Screenshot of KQL query results showing joined logs.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/kusto-query.png)
 
-For more information about queries in Log Analytics Workspace, see [Analyze Microsoft Entra activity logs with Log Analytics](/en-us/azure/active-directory/reports-monitoring/howto-analyze-activity-logs-log-analytics).
+For more information about queries in Log Analytics Workspace, see [Analyze Microsoft Entra activity logs with Log Analytics](https://learn.microsoft.com/en-us/azure/active-directory/reports-monitoring/howto-analyze-activity-logs-log-analytics).
 
 ## Example scenario: Trace user activity across Exchange Online and Microsoft Graph
 
@@ -324,34 +324,34 @@ By using the SID, analysts can trace all activities across services that origina
 
 1. Find the interactive login log line in the sign in logs, and capture the `SessionId`:
 
-    ![Screenshot of interactive sign-in log line with session ID.](media/how-to-authentication-track-linkable-identifiers/sign-in-log-session-id.png)
+    ![Screenshot of interactive sign-in log line with session ID.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/sign-in-log-session-id.png)
 2. Add a filter by `SessionId`. You can get the `SessionId` for interactive or noninteractive sign-ins.
 
     **Interactive sign-ins:**
 
-    ![Screenshot of interactive sign-ins filtered by session ID.](media/how-to-authentication-track-linkable-identifiers/interactive-sign-in.png)
+    ![Screenshot of interactive sign-ins filtered by session ID.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/interactive-sign-in.png)
 
     **Noninteractive sign-ins:**
 
-    ![Screenshot of non-interactive sign-ins filtered by session ID.](media/how-to-authentication-track-linkable-identifiers/noninteractive-sign-in.png)
+    ![Screenshot of non-interactive sign-ins filtered by session ID.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/noninteractive-sign-in.png)
 3. To get all the activities on Microsoft Graph workload done by the user within this specific session, go to Log Analytics in Microsoft Entra admin center and run the query to join Microsoft Entra sign in logs and Microsoft Graph Activity logs. The following query filters by `UserId` and `SessionId`.
 
-    ![Screenshot of Microsoft Graph activities filtered by user ID and session ID.](media/how-to-authentication-track-linkable-identifiers/graph-filter.png)
+    ![Screenshot of Microsoft Graph activities filtered by user ID and session ID.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/graph-filter.png)
 
     Further filtering can be done on a `SignInActivityId` (uti claim) attribute to learn more about the access by specific request.
 4. To get Exchange Online activities, open the Microsoft Purview portal and search by Users or Record Types.
 
-    ![Screenshot of Microsoft Purview portal showing search by Users or Record Types.](media/how-to-authentication-track-linkable-identifiers/purview-record-types.png)
+    ![Screenshot of Microsoft Purview portal showing search by Users or Record Types.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/purview-record-types.png)
 5. Export the data.
 
-    ![Screenshot of data export in Microsoft Purview portal.](media/how-to-authentication-track-linkable-identifiers/export-data.png)
+    ![Screenshot of data export in Microsoft Purview portal.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/export-data.png)
 6. The log entry has all of the linkable identifiers. You can search by `UniqueTokenId` for each unique activity, and search by `AADSessionId` for all activities within the session.
 
-    ![Screenshot of log line with linkable identifiers.](media/how-to-authentication-track-linkable-identifiers/search-token-id.png)
+    ![Screenshot of log line with linkable identifiers.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/search-token-id.png)
 
 ## Linkable identifiers in Microsoft SharePoint Online audit logs
 
-Microsoft SharePoint Online audit logs provide a comprehensive audit trail of all requests processed by the SharePoint Online service for a tenant. These logs capture a wide range of user activities, including operations such as file and folder creation, updates, deletions, and list modifications. For a detailed overview of SharePoint Online audit logging, see [SharePoint Online Audit Logs](/en-us/purview/audit-log-sharing?tabs=microsoft-purview-portal).
+Microsoft SharePoint Online audit logs provide a comprehensive audit trail of all requests processed by the SharePoint Online service for a tenant. These logs capture a wide range of user activities, including operations such as file and folder creation, updates, deletions, and list modifications. For a detailed overview of SharePoint Online audit logging, see [SharePoint Online Audit Logs](https://learn.microsoft.com/en-us/purview/audit-log-sharing?tabs=microsoft-purview-portal).
 
 **Investigation scenarios using linkable identifiers**
 
@@ -363,7 +363,7 @@ For scenarios involving SharePoint Online activity, you can:
 
 This approach enables security analysts to correlate authentication events with SharePoint activity, supporting effective investigation and response to potential threats.
 
-For guidance on searching SharePoint Online audit logs, see [Search the audit log | Microsoft Learn](/en-us/purview/audit-search).
+For guidance on searching SharePoint Online audit logs, see [Search the audit log | Microsoft Learn](https://learn.microsoft.com/en-us/purview/audit-search).
 
 The following table shows the mapping between linkable identifier claims and Microsoft SharePoint Online audit log attributes.
 
@@ -381,24 +381,24 @@ The following table shows the mapping between linkable identifier claims and Mic
 1. Go to [Microsoft Purview portal](https://purview.microsoft.com/).
 2. Search for logs with a specific timeframe and workload as Microsoft SharePoint Online.
 
-    ![Screenshot of Microsoft Purview portal showing search for SharePoint Online logs.](media/how-to-authentication-track-linkable-identifiers/sharepoint-purview-workload-search.png)
+    ![Screenshot of Microsoft Purview portal showing search for SharePoint Online logs.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/sharepoint-purview-workload-search.png)
 3. To filter by Record Types, the supported record types can be found by items starting with SharePoint.
 
-    ![Screenshot of Microsoft Purview portal showing supported Record Types for SharePoint Online.](media/how-to-authentication-track-linkable-identifiers/sharepoint-purview-record-types-search.png)
+    ![Screenshot of Microsoft Purview portal showing supported Record Types for SharePoint Online.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/sharepoint-purview-record-types-search.png)
 4. You can further filter for a specific user, or a UTI value from Microsoft Entra sign-in logs. You can filter all the activity logs within a session with `AADSessionId`.
 5. The audit search results will show all the log lines from the SharePoint Online activities.
 
-    ![Screenshot of Microsoft Purview portal showing audit log results for SharePoint Online.](media/how-to-authentication-track-linkable-identifiers/purview-search-linkable-identifiers-sharepoint-results.png)
+    ![Screenshot of Microsoft Purview portal showing audit log results for SharePoint Online.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/purview-search-linkable-identifiers-sharepoint-results.png)
 6. Each log item shows all the linkable identifiers.
 
-    ![Screenshot of Microsoft Purview portal showing log item with linkable identifiers for SharePoint Online.](media/how-to-authentication-track-linkable-identifiers/purview-search-linkable-identifiers-sharepoint.png)
+    ![Screenshot of Microsoft Purview portal showing log item with linkable identifiers for SharePoint Online.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/purview-search-linkable-identifiers-sharepoint.png)
 7. Export the audit log and investigate for a specific `AADSessionId` or `UniqueTokenId` for all the activities for Microsoft SharePoint Online.
 
 ## Linkable identifiers in Microsoft Teams audit logs
 
 Microsoft Teams audit logs capture a detailed record of all requests processed by the Teams service for a tenant. Audited activities include team creation and deletion, channel additions and removals, and changes to channel settings.
 
-For a full list of audited Teams activities, see [Teams activities in the audit log](/en-us/purview/audit-log-activities). For more information about Teams audit logs, see [Teams Audit Logs](/en-us/purview/audit-teams-audit-log-events). For more information about how to search the Teams audit logs, see [Search the audit log](/en-us/purview/audit-search).
+For a full list of audited Teams activities, see [Teams activities in the audit log](https://learn.microsoft.com/en-us/purview/audit-log-activities). For more information about Teams audit logs, see [Teams Audit Logs](https://learn.microsoft.com/en-us/purview/audit-teams-audit-log-events). For more information about how to search the Teams audit logs, see [Search the audit log](https://learn.microsoft.com/en-us/purview/audit-search).
 
 ### Investigation scenarios using linkable identifiers
 
@@ -431,23 +431,23 @@ Teams-related actions such as team or channel creation, deletion, or configurati
 
 1. Start with Microsoft Entra sign-in logs to find the session id of this access token by filtering around the time the token was phished and the user objectId.
 
-    ![Screenshot of Microsoft Purview portal showing log item with linkable identifiers for Teams scenario.](media/how-to-authentication-track-linkable-identifiers/linkable-sign-in-log-entries.png)
+    ![Screenshot of Microsoft Purview portal showing log item with linkable identifiers for Teams scenario.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/linkable-sign-in-log-entries.png)
 2. Determine the linkable identifiers from Microsoft Entra sign-in logs, such as SID or UTI, to use as a filter on Teams and SharePoint Online audit logs.
 3. In the Purview portal, search for logs with a specific timeframe for workloads such as Teams and SharePoint Online, and for the specific user.
 
-    ![Screenshot of Microsoft Purview portal showing search for logs for SharePoint and Teams workload.](media/how-to-authentication-track-linkable-identifiers/purview-search-teams-sharepoint.png)
+    ![Screenshot of Microsoft Purview portal showing search for logs for SharePoint and Teams workload.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/purview-search-teams-sharepoint.png)
 4. The search returns all audit log entries within that timeframe, filtered by the user and workloads as Teams and SharePoint Online.
 
-    ![Screenshot of Microsoft Purview portal showing results for SPO and Teams logs.](media/how-to-authentication-track-linkable-identifiers/purview-search-teams-sharepoint-results.png)
+    ![Screenshot of Microsoft Purview portal showing results for SPO and Teams logs.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/purview-search-teams-sharepoint-results.png)
 5. The administrator can review the full audit trail showing that the attacker added users to a Teams channel, posted a phishing message, and deleted files from SharePoint.
 6. Each log item can be opened to get detailed information on linkable identifiers. The following example shows a user posting a message.
 
-    ![Screenshot of Microsoft Purview portal showing log item for Teams and SPO.](media/how-to-authentication-track-linkable-identifiers/purview-search-teams-sharepoint-log-item.png)
+    ![Screenshot of Microsoft Purview portal showing log item for Teams and SPO.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/purview-search-teams-sharepoint-log-item.png)
 7. The following example shows a user downloading a file from SharePoint Online.
 
-    ![Screenshot of Microsoft Purview portal showing search for log item for Teams and SPO.](media/how-to-authentication-track-linkable-identifiers/purview-search-sharepoint-log-item.png)
+    ![Screenshot of Microsoft Purview portal showing search for log item for Teams and SPO.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/purview-search-sharepoint-log-item.png)
 8. Export the audit log and investigate for a specific `SessionId` or `UniqueTokenId` for specific activities. The following image shows all the operations performed by the attacker.
 
-    ![Screenshot of Microsoft Purview portal showing search for logs exported.](media/how-to-authentication-track-linkable-identifiers/purview-search-teams-sharepoint-exported-file.png)
+    ![Screenshot of Microsoft Purview portal showing search for logs exported.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-track-linkable-identifiers/purview-search-teams-sharepoint-exported-file.png)
 
 By analyzing the log files with linkable identifiers, tenant administrators and security professionals can effectively trace, analyze, and respond to malicious activity across sessions and tokens.

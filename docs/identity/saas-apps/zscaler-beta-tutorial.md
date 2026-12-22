@@ -41,7 +41,7 @@ In this article, you learn how to integrate Zscaler Beta with Microsoft Entra ID
 - Allow your users to be automatically signed in to Zscaler Beta with their Microsoft Entra accounts. This access control is called single sign-on (SSO).
 - Manage your accounts in one central location by using the Azure portal.
 
-Zscaler Beta is available in the following [national cloud deployments](/en-us/graph/deployments).
+Zscaler Beta is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A Zscaler Beta subscription that uses single sign-on.
 
@@ -65,18 +65,18 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 - Zscaler Beta supports **SP** initiated SSO.
 - Zscaler Beta supports **Just In Time** user provisioning.
-- Zscaler Beta supports [Automated user provisioning](zscaler-beta-provisioning-tutorial).
+- Zscaler Beta supports [Automated user provisioning](zscaler-beta-provisioning-tutorial.md).
 
 ## Adding Zscaler Beta from the gallery
 
 To configure the integration of Zscaler Beta into Microsoft Entra ID, you need to add Zscaler Beta from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Zscaler Beta** in the search box.
 4. Select **Zscaler Beta** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Zscaler Beta
 
@@ -95,12 +95,12 @@ To configure and test Microsoft Entra SSO with Zscaler Beta, perform the followi
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Zscaler Beta** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
 4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     In the **Sign on URL** box, enter the URL used by your users to sign in to your Zscaler Beta Beta application.
@@ -110,7 +110,7 @@ Follow these steps to enable Microsoft Entra SSO.
     The value isn't real. Update the value with the actual Sign on URL value. To get the value, contact the [Zscaler Beta client support team](https://www.zscaler.com/company/contact).
 6. The Zscaler Beta application expects the SAML assertions in a specific format. You must add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes. Select **Edit** to open the **User Attributes** dialog box.
 
-    ![User Attributes dialog box](common/edit-attribute.png)
+    ![User Attributes dialog box](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 7. The Zscaler Beta application expects a few more attributes to be passed back in SAML response. In the **User claims** section in the **User Attributes** dialog box, follow these steps to add the SAML token attribute, as shown in the following table.
 
     | Name | Source attribute |
@@ -133,35 +133,35 @@ Follow these steps to enable Microsoft Entra SSO.
 
     Note
 
-    Please select [here](../../identity-platform/howto-add-app-roles-in-apps#app-roles-ui) to know how to configure Role in Microsoft Entra ID.
+    Please select [here](../../identity-platform/howto-add-app-roles-in-apps.md#app-roles-ui) to know how to configure Role in Microsoft Entra ID.
 8. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)**. Save it on your computer.
 
-    ![Certificate download link](common/certificatebase64.png)
+    ![Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 9. In the **Set up Zscaler Beta** section, copy the URLs you need for your requirements:
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Zscaler Beta SSO
 
 1. To automate the configuration within Zscaler Beta, install **My Apps Secure Sign-in browser extension** by selecting **Install the extension**.
 
-    ![My Apps extension](common/install-myappssecure-extension.png)
+    ![My Apps extension](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/install-myappssecure-extension.png)
 2. After you add the extension to the browser, selecting **Set up Zscaler Beta** directs you to the Zscaler Beta application. From there, provide the admin credentials to sign in to Zscaler Beta. The browser extension automatically configures the application for you and automates steps 3 through 6.
 
-    ![Setup configuration](common/setup-sso.png)
+    ![Setup configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/setup-sso.png)
 3. To set up Zscaler Beta manually, open a new web browser window. Sign in to your Zscaler Beta company site as an administrator, and follow these steps.
 4. Go to **Administration** &gt; **Authentication** &gt; **Authentication Settings**, and follow these steps.
 
-    ![Administration](media/zscaler-beta-tutorial/settings.png)
+    ![Administration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-beta-tutorial/settings.png)
 
     a. Under **Authentication Type**, select **SAML**.
 
     b. Select **Configure SAML**.
-5. In the **Edit SAML** window, follow these steps: ![Manage Users &amp; Authentication](media/zscaler-beta-tutorial/certificate.png)
+5. In the **Edit SAML** window, follow these steps: ![Manage Users &amp; Authentication](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-beta-tutorial/certificate.png)
 
     a. In the **SAML Portal URL** box, paste in the **Login URL** that you copied.
 
@@ -180,7 +180,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     h. Select **Save**.
 6. On the **Configure User Authentication** dialog page, follow these steps:
 
-    ![Activation menu and Activate button](media/zscaler-beta-tutorial/status.png)
+    ![Activation menu and Activate button](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-beta-tutorial/status.png)
 
     a. Hover over the **Activation** menu at the bottom left.
 
@@ -193,14 +193,14 @@ To configure the proxy settings in Internet Explorer, follow these steps.
 1. Start **Internet Explorer**.
 2. Select **Internet options** from the **Tools** menu to open the **Internet Options** dialog box.
 
-    ![Internet Options dialog box](media/zscaler-beta-tutorial/connection.png)
+    ![Internet Options dialog box](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-beta-tutorial/connection.png)
 3. Select the **Connections** tab.
 
-    ![Connections tab](media/zscaler-beta-tutorial/server.png)
+    ![Connections tab](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-beta-tutorial/server.png)
 4. Select **LAN settings** to open the **Local Area Network (LAN) Settings** dialog box.
 5. In the **Proxy server** section, follow these steps:
 
-    ![Proxy server section](media/zscaler-beta-tutorial/network.png)
+    ![Proxy server section](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-beta-tutorial/network.png)
 
     a. Select the **Use a proxy server for your LAN** check box.
 
@@ -223,7 +223,7 @@ To create a user manually, contact the [Zscaler Beta support team](https://www.z
 
 Note
 
-Zscaler Beta also supports automatic user provisioning, you can find more details [here](zscaler-beta-provisioning-tutorial) on how to configure automatic user provisioning.
+Zscaler Beta also supports automatic user provisioning, you can find more details [here](zscaler-beta-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 
@@ -231,4 +231,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, this option redirects to Zscaler Beta Sign-on URL where you can initiate the login flow.
 - Go to Zscaler Beta Sign-on URL directly and initiate the login flow from there.
-- You can use Microsoft My Apps. When you select the Zscaler Beta tile in the My Apps, this option redirects to Zscaler Beta Sign-on URL. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+- You can use Microsoft My Apps. When you select the Zscaler Beta tile in the My Apps, this option redirects to Zscaler Beta Sign-on URL. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

@@ -36,19 +36,19 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Manage custom security attributes for an application - Microsoft Entra ID
 
-[Custom security attributes](../../fundamentals/custom-security-attributes-overview) in Microsoft Entra ID are business-specific attributes (key-value pairs) that you can define and assign to Microsoft Entra objects. For example, you can assign custom security attribute to filter your applications or to help determine who gets access. This article describes how to assign, update, list, or remove custom security attributes for Microsoft Entra enterprise applications.
+[Custom security attributes](../../fundamentals/custom-security-attributes-overview.md) in Microsoft Entra ID are business-specific attributes (key-value pairs) that you can define and assign to Microsoft Entra objects. For example, you can assign custom security attribute to filter your applications or to help determine who gets access. This article describes how to assign, update, list, or remove custom security attributes for Microsoft Entra enterprise applications.
 
 ## Prerequisites
 
 To assign or remove custom security attributes for an application in your Microsoft Entra tenant, you need:
 
 - A Microsoft Entra account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- [Attribute Assignment Administrator](../role-based-access-control/permissions-reference#attribute-assignment-administrator) role.
-- Make sure you have existing custom security attributes. To learn how to create a security attribute, see [Add or deactivate custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-add).
+- [Attribute Assignment Administrator](../role-based-access-control/permissions-reference.md#attribute-assignment-administrator) role.
+- Make sure you have existing custom security attributes. To learn how to create a security attribute, see [Add or deactivate custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-add.md).
 
 Important
 
-By default, [Global Administrator](../role-based-access-control/permissions-reference#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
+By default, [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
 
 ## Assign, update, list, or remove custom attributes for an application
 
@@ -60,7 +60,7 @@ Learn how to work with custom attributes for applications in Microsoft Entra ID.
 
 Undertake the following steps to assign custom security attributes through the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Attribute Assignment Administrator](../role-based-access-control/permissions-reference#attribute-assignment-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Attribute Assignment Administrator](../role-based-access-control/permissions-reference.md#attribute-assignment-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Find and select the application you want to add a custom security attribute to.
 4. In the Manage section, select **Custom security attributes**.
@@ -73,12 +73,12 @@ Undertake the following steps to assign custom security attributes through the M
     - For predefined custom security attribute values, select a value from the **Assigned values** list.
     - For multi-valued custom security attributes, select **Add values** to open the **Attribute values** pane and add your values. When finished adding values, select **Done**.
 
-    [![Screenshot shows how to assign a custom security attribute to an application.](media/custom-security-attributes-apps/apps-attributes-assign.png)](media/custom-security-attributes-apps/apps-attributes-assign.png#lightbox)
+    [![Screenshot shows how to assign a custom security attribute to an application.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/custom-security-attributes-apps/apps-attributes-assign.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/custom-security-attributes-apps/apps-attributes-assign.png#lightbox)
 9. When finished, select **Save** to assign the custom security attributes to the application.
 
 ### Update custom security attribute assignment values for an application
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Attribute Assignment Administrator](../role-based-access-control/permissions-reference#attribute-assignment-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Attribute Assignment Administrator](../role-based-access-control/permissions-reference.md#attribute-assignment-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Find and select the application that has a custom security attribute assignment value you want to update.
 4. In the Manage section, select **Custom security attributes**.
@@ -92,7 +92,7 @@ Undertake the following steps to assign custom security attributes through the M
 
 You can filter the list of custom security attributes assigned to applications on the **All applications** page.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Attribute Assignment Reader](../role-based-access-control/permissions-reference#attribute-assignment-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Attribute Assignment Reader](../role-based-access-control/permissions-reference.md#attribute-assignment-reader).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select **Add filters** to open the Pick a field pane.
 
@@ -105,7 +105,7 @@ You can filter the list of custom security attributes assigned to applications o
 
 ### Remove custom security attribute assignments from applications
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Attribute Assignment Administrator](../role-based-access-control/permissions-reference#attribute-assignment-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Attribute Assignment Administrator](../role-based-access-control/permissions-reference.md#attribute-assignment-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Find and select the application that has the custom security attribute assignments you want to remove.
 4. In the **Manage** section, select **Custom security attributes (preview)**.
@@ -122,7 +122,7 @@ To manage custom security attribute assignments for applications in your Microso
 
 ### Assign a custom security attribute with a multi-string value to an application (service principal) using Microsoft Graph PowerShell
 
-Use the [Update-MgServicePrincipal](/en-us/powershell/module/microsoft.graph.applications/update-mgserviceprincipal) command to assign a custom security attribute with a multi-string value to an application (service principal).
+Use the [Update-MgServicePrincipal](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/update-mgserviceprincipal) command to assign a custom security attribute with a multi-string value to an application (service principal).
 
 Given the values
 
@@ -226,11 +226,11 @@ Update-MgServicePrincipal -ServicePrincipalId $ServicePrincipal -CustomSecurityA
 
 To manage custom security attribute assignments for applications in your Microsoft Entra organization, you can use the Microsoft Graph API. Make the following API calls to manage assignments.
 
-For other similar Microsoft Graph API examples for users, see [Assign, update, list, or remove custom security attributes for a user](../users/users-custom-security-attributes#powershell-or-microsoft-graph-api) and [Examples: Assign, update, list, or remove custom security attribute assignments using the Microsoft Graph API](/en-us/graph/custom-security-attributes-examples).
+For other similar Microsoft Graph API examples for users, see [Assign, update, list, or remove custom security attributes for a user](../users/users-custom-security-attributes.md#powershell-or-microsoft-graph-api) and [Examples: Assign, update, list, or remove custom security attribute assignments using the Microsoft Graph API](https://learn.microsoft.com/en-us/graph/custom-security-attributes-examples).
 
 ### Assign a custom security attribute with a multi-string value to an application (service principal) using Microsoft Graph API
 
-Use the [Update servicePrincipal](/en-us/graph/api/serviceprincipal-update) API to assign a custom security attribute with a string value to an application.
+Use the [Update servicePrincipal](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-update) API to assign a custom security attribute with a string value to an application.
 
 Given the values
 

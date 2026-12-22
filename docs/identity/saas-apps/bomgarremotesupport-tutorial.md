@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - BeyondTrust Remote Support single sign-on (SSO) enabled subscription.
 
@@ -64,12 +64,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of BeyondTrust Remote Support into Microsoft Entra ID, you need to add BeyondTrust Remote Support from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **BeyondTrust Remote Support** in the search box.
 4. Select **BeyondTrust Remote Support** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for BeyondTrust Remote Support
 
@@ -88,12 +88,12 @@ To configure and test Microsoft Entra SSO with BeyondTrust Remote Support, perfo
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **BeyondTrust Remote Support** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the edit/pen icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     a. In the **Identifier** box, type a URL using the following pattern: `https://<HOSTNAME>.bomgar.com`
@@ -107,7 +107,7 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign-On URL. You get these values explained later in the article.
 6. BeyondTrust Remote Support application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 7. In addition to above, BeyondTrust Remote Support application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -124,17 +124,17 @@ Follow these steps to enable Microsoft Entra SSO.
 8. When setting the Unique User Identifier, this value must be set to NameID-Format: **Persistent**. We require this to be a Persistent identifier to correctly identify and associate the user into the correct group policies for permissions. Select the edit icon to open the **User Attributes & Claims** dialog to edit the Unique User Identifier value.
 9. On the **Manage Claim** section, select the **Choose name identifier format** and set the value to **Persistent** and select **Save**.
 
-    ![User Attributes and Claims](media/bomgarremotesupport-tutorial/attribute-unique-user-identifier.png)
+    ![User Attributes and Claims](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/bomgarremotesupport-tutorial/attribute-unique-user-identifier.png)
 10. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 11. On the **Set up BeyondTrust Remote Support** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure BeyondTrust Remote Support SSO
 
@@ -142,15 +142,15 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. Navigate to **Users & Security** &gt; **Security Providers**.
 3. Select **Edit** icon in the **SAML Providers**.
 
-    ![SAML Providers edit icon](media/bomgarremotesupport-tutorial/saml-providers.png)
+    ![SAML Providers edit icon](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/bomgarremotesupport-tutorial/saml-providers.png)
 4. Expand the **Service Provider Settings** section.
 5. Select **Download Service Provider Metadata** or you can copy the **Entity ID** and **ACS URL** values and use these values in the **Basic SAML Configuration** section.
 
-    ![Download Service Provider Metadata](media/bomgarremotesupport-tutorial/service-provider-metadata.png)
+    ![Download Service Provider Metadata](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/bomgarremotesupport-tutorial/service-provider-metadata.png)
 6. Under the Identity Provider Settings section, select **Upload Identity Provider Metadata** and locate the Metadata XML file that you have downloaded.
 7. The **Entity ID**, **Single Sign-On Service URL** and **Server Certificate** will automatically be uploaded, and the **SSO URL Protocol Binding** will need to be changed to **HTTP POST**.
 
-    ![Screenshot shows the Identity Provider Settings section where you perform these actions.](media/bomgarremotesupport-tutorial/identity-provider.png)
+    ![Screenshot shows the Identity Provider Settings section where you perform these actions.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/bomgarremotesupport-tutorial/identity-provider.png)
 8. Select **Save**.
 
 ### Create BeyondTrust Remote Support test user
@@ -161,15 +161,15 @@ Follow the below procedure, which is mandatory for configuring the BeyondTrust R
 
 We is configuring the User Provision Settings here. The values used in this section is referenced from the **User Attributes & Claims** section. We configured this to be the default values which are already imported at the time of creation, however, the value can be customized if necessary.
 
-![Screenshot shows the User Provision Settings where you can configure user values.](media/bomgarremotesupport-tutorial/user-attribute.png)
+![Screenshot shows the User Provision Settings where you can configure user values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/bomgarremotesupport-tutorial/user-attribute.png)
 
 Note
 
 The groups and e-mail attribute aren't necessary for this implementation. If utilizing Microsoft Entra groups and assigning them to BeyondTrust Remote Support Group Policies for permissions, the Object ID of the group will need to be referenced via its properties in the Azure portal and placed in the ‘Available Groups’ section. Once this has been completed, the Object ID/AD Group will now be available for assignment to a group policy for permissions.
 
-![Screenshot shows the I T section with Membership type, Source, Type, and Object I D.](media/bomgarremotesupport-tutorial/config-user-2.png)
+![Screenshot shows the I T section with Membership type, Source, Type, and Object I D.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/bomgarremotesupport-tutorial/config-user-2.png)
 
-![Screenshot shows the Basic Settings page for a group policy.](media/bomgarremotesupport-tutorial/group-policy.png)
+![Screenshot shows the Basic Settings page for a group policy.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/bomgarremotesupport-tutorial/group-policy.png)
 
 Note
 

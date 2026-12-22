@@ -46,7 +46,7 @@ This article guides you through connecting your SAP IAG instance to Microsoft En
 
 ## License requirements
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 ## Prerequisites
 
@@ -54,14 +54,14 @@ To utilize the Microsoft Entra Entitlement Management integration with SAP IAG, 
 
 SAP Cloud Identity Services instance that is already integrated with Microsoft Entra for:
 
-- User Provisioning: See, [Configure SAP Cloud Identity Services for automatic user provisioning with Microsoft Entra ID](../identity/saas-apps/sap-cloud-platform-identity-authentication-provisioning-tutorial)
+- User Provisioning: See, [Configure SAP Cloud Identity Services for automatic user provisioning with Microsoft Entra ID](../identity/saas-apps/sap-cloud-platform-identity-authentication-provisioning-tutorial.md)
 - In your attribute mapping, add a new mapping to sync Microsoft Entra ObjectId to be mapped as SAP Global User ID. This is required to allow the correct object lookup between the two systems.
 - Click *Add New Mapping* and set the attribute mapping as below:
 
     - Source Attribute: objectId
     - Target Attribute: urn:ietf:params:scim:schemas:extension:sap:2.0:User:userUuid
 
-    [![Screenshot of setting manager attribute for SAP integration.](media/entitlement-management-sap-integration/new-user-id-mapping.png)](media/entitlement-management-sap-integration/new-user-id-mapping.png#lightbox)
+    [![Screenshot of setting manager attribute for SAP integration.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-sap-integration/new-user-id-mapping.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-sap-integration/new-user-id-mapping.png#lightbox)
 - Add a mapping for the manager attribute. This allows manager information to be synchronized from Microsoft Entra to SAP Cloud Identity Services.
 
     - Click *Add New Mapping*and set the attribute mapping as below:
@@ -69,9 +69,9 @@ SAP Cloud Identity Services instance that is already integrated with Microsoft E
         - Target Attribute: urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:manager
 - Your Attribute Mapping should look like this when the prerequisites are complete:
 
-[![Screenshot of attribute mapping for SAP integration.](media/entitlement-management-sap-integration/sap-iag-mapping.png)](media/entitlement-management-sap-integration/sap-iag-mapping.png#lightbox)
+[![Screenshot of attribute mapping for SAP integration.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-sap-integration/sap-iag-mapping.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-sap-integration/sap-iag-mapping.png#lightbox)
 
-- User single sign-on (Optional): See, [Configure SAP Cloud Identity Services for Single sign-on with Microsoft Entra ID](../identity/saas-apps/sap-hana-cloud-platform-identity-authentication-tutorial)
+- User single sign-on (Optional): See, [Configure SAP Cloud Identity Services for Single sign-on with Microsoft Entra ID](../identity/saas-apps/sap-hana-cloud-platform-identity-authentication-tutorial.md)
 - An existing SAP IAG Business Role.
 
 SAP Cloud Identity and Access Governance (IAG) tenant license:
@@ -86,7 +86,7 @@ You also need an Azure subscription, containing an Azure Key Vault, to store you
 
 Before integrating Microsoft Entra entitlement management with SAP Cloud Identity Access Governance (IAG), ensure that Microsoft Entra and SAP IAG have the same lists of the user identities. When entitlement management then refer to a user in an access request it sends to SAP IAG, SAP IAG can recognize that user. You can synchronize the user lists by connecting Microsoft Entra to provision users into SAP Cloud Identity Services, and then connecting SAP Cloud Identity Services to SAP IAG.
 
-![Diagram of the relationship of Microsoft Entra, Azure Key Vault, and SAP Cloud Identity Services and SAP IAG in the integration described in this article.](media/entitlement-management-sap-integration/microsoft-entra-and-sap-integration-architecture.png)
+![Diagram of the relationship of Microsoft Entra, Azure Key Vault, and SAP Cloud Identity Services and SAP IAG in the integration described in this article.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-sap-integration/microsoft-entra-and-sap-integration-architecture.png)
 
 Once you have provisioned the users from Microsoft Entra into SAP Cloud Identity Services, then to synchronize user-group and attribute data from SAP Cloud Identity Services to [SAP Cloud Identity Access Governance (IAG)](https://help.sap.com/docs/SAP_CLOUD_IDENTITY_ACCESS_GOVERNANCE?state=DRAFT), complete these steps:
 
@@ -95,7 +95,7 @@ Once you have provisioned the users from Microsoft Entra into SAP Cloud Identity
 1. Sign in to your SAP Cloud Identity Services Admin Console, `https://<tenantID>.accounts.ondemand.com/admin,` or `https://<tenantID>.trial-accounts.ondemand.com/admin` if using a trial. Navigate to **Users & Authorizations &gt; Administrators**.
 2. Press the **+Add** button on the left hand panel in order to add a new administrator to the list. Choose **Add System** and enter the name of the system.
 3. Give it a name, such as **IAG Sync**, and assign the provisioning roles (Manage Users, Manage Groups, Proxy System API, Real-Time Provisioning API, Identity Provisioning Tenant Admin API)
-4. Under **Configure System Authentication &gt; Certificate**, generate a certificate and save it. You can either keep the downloaded certificate p12 file and the password for the certificate, or you can upload a .p12 certificate. ![Screenshot of uploading a p12 certificate in SAP.](media/entitlement-management-sap-integration/generate-sap-certificate.png)
+4. Under **Configure System Authentication &gt; Certificate**, generate a certificate and save it. You can either keep the downloaded certificate p12 file and the password for the certificate, or you can upload a .p12 certificate. ![Screenshot of uploading a p12 certificate in SAP.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-sap-integration/generate-sap-certificate.png)
 
 ### 2. Create the BTP HTTP destination
 
@@ -174,15 +174,15 @@ The SAP IAG instance secret created in Register IAG Sync system administrator mu
         - To obtain this value: Sign in to SAP BTP Cockpit, navigate to **Instances and Subscriptions**, locate your SAP IAG Service instance (Service Technical Name: `grc-iag-api`), select **View Credentials**, and copy the `clientID` value.
     - Leave the other values to their defaults. Select **Create**.
 
-For more information, see [Set and retrieve a secret from Azure Key Vault using the Azure portal](/en-us/azure/key-vault/secrets/quick-create-portal).
+For more information, see [Set and retrieve a secret from Azure Key Vault using the Azure portal](https://learn.microsoft.com/en-us/azure/key-vault/secrets/quick-create-portal).
 
 ## Connect your SAP IAG instance in Microsoft Entra
 
 Now that you have set up an Azure subscription containing an Azure Key Vault with a credential for Microsoft Entra to use to authenticate to SAP IAG, you can connect Entitlement Management to that SAP IAG and have Microsoft Entra rely upon the credential in that Key Vault.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Entitlement management** &gt; **Control configurations**.
-3. On the Control Configurations page, there is a Manage External Connectors card. Select **View Connectors**. [![Screenshot of control configurations connectors screen.](media/entitlement-management-sap-integration/external-connectors.png)](media/entitlement-management-sap-integration/external-connectors.png#lightbox)
+3. On the Control Configurations page, there is a Manage External Connectors card. Select **View Connectors**. [![Screenshot of control configurations connectors screen.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-sap-integration/external-connectors.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-sap-integration/external-connectors.png#lightbox)
 4. On the Connectors page, select **New connector**.
 5. In the New Connector context, select **SAP IAG** from the drop-down list.
 6. After you select SAP IAG, you'll see the option to fill out the following fields:
@@ -208,16 +208,16 @@ Catalog Administrators within Microsoft Entra are now able to add SAP business r
 
 Now that you have the external connector to SAP IAG configured, you can then add a business role from that SAP IAG as a resource role in an access package.
 
-![Diagram of the relationship of the external connector, the catalog, and the access package resource role.](media/entitlement-management-sap-integration/data-model-relationships.png)
+![Diagram of the relationship of the external connector, the catalog, and the access package resource role.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-sap-integration/data-model-relationships.png)
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 2. Browse to **ID Governance** &gt; **Entitlement management** &gt; **Catalogs**.
-3. [Create a new catalog](entitlement-management-catalog-create), or select an existing catalog where you'll want to add the SAP business role.
+3. [Create a new catalog](entitlement-management-catalog-create.md), or select an existing catalog where you'll want to add the SAP business role.
 4. Once the catalog is created or chosen, go to its **Resource** section and select **Add resources**.
-5. Select the SAP IAG button to open a context pane where you can select the SAP IAG instance you want to include in this catalog as a resource. In the dropdown, select the SAP IAG instance you connected. ![Screenshot of adding SAP IAG as a resource to catalog.](media/entitlement-management-sap-integration/sap-resource.png)
-6. Once you’ve added the SAP IAG instance to your catalog, go to the Access packages tab within the catalog and select the New access package button. Enter in [basic information](entitlement-management-access-package-create#configure-basics) and select **Next** see Resource roles that can be added to the access package.
+5. Select the SAP IAG button to open a context pane where you can select the SAP IAG instance you want to include in this catalog as a resource. In the dropdown, select the SAP IAG instance you connected. ![Screenshot of adding SAP IAG as a resource to catalog.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-sap-integration/sap-resource.png)
+6. Once you’ve added the SAP IAG instance to your catalog, go to the Access packages tab within the catalog and select the New access package button. Enter in [basic information](entitlement-management-access-package-create.md#configure-basics) and select **Next** see Resource roles that can be added to the access package.
 7. In the Resource roles tab, select SAP IAG. Here, you're able to select the SAP IAG Access Rights.
-8. In the resources table, you can select the specific business roles you want to include in the access package and select **Next**. [![Screenshot of setting role for an SAP IAG resource.](media/entitlement-management-sap-integration/sap-resource-roles.png)](media/entitlement-management-sap-integration/sap-resource-roles.png#lightbox)
+8. In the resources table, you can select the specific business roles you want to include in the access package and select **Next**. [![Screenshot of setting role for an SAP IAG resource.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-sap-integration/sap-resource-roles.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-sap-integration/sap-resource-roles.png#lightbox)
 9. On the Requests tab, you create the first policy to specify who can request the access package. You also configure approval settings for that policy.
 
     1. Select “**For Users, service principals, and agent identities in your Directory**”
@@ -227,11 +227,11 @@ Now that you have the external connector to SAP IAG configured, you can then add
     5. Select **Next: Requestor Information**
 10. On Requestor Information Tab, select **Next: Lifecycle**
 11. On Lifecycle Tab, enter the number of days you want to grant access, make sure **Require Access Review** is unselected, and select **Next: Rules**.
-12. Select **Create** to finish setting up the access package with your settings. For more information on creating an access package, see: [Create an access package in entitlement management](entitlement-management-access-package-create).
+12. Select **Create** to finish setting up the access package with your settings. For more information on creating an access package, see: [Create an access package in entitlement management](entitlement-management-access-package-create.md).
 
 ## Testing Integration
 
 Once you've configured the new SAP IAG Connector, You can follow these steps for an end-to-end test scenario:
 
-- As an Identity Governance Administrator, you can [directly assign an identity](entitlement-management-access-package-assignments#directly-assign-an-identity) to the access package.
-- As a user, request the access package created in the Set up catalog and access package with SAP business role step. For information on how to request an access package, see: [Request access to an access package in entitlement management](entitlement-management-request-access).
+- As an Identity Governance Administrator, you can [directly assign an identity](entitlement-management-access-package-assignments.md#directly-assign-an-identity) to the access package.
+- As a user, request the access package created in the Set up catalog and access package with SAP business role step. For information on how to request an access package, see: [Request access to an access package in entitlement management](entitlement-management-request-access.md).

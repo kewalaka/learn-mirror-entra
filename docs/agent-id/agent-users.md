@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Learn about the agent's user account in Microsoft Entra Agent ID - Microsoft Entra Agent ID
 
-Create an agent's user account only when the agent needs its own user identity to access a resource. This optional account belongs to a parent agent identity; it isn't the human user who signs in to an agent. If your agent instead calls an API on behalf of a signed-in human, use [user-delegated access](aspnet-core-call-custom-api-as-user).
+Create an agent's user account only when the agent needs its own user identity to access a resource. This optional account belongs to a parent agent identity; it isn't the human user who signs in to an agent. If your agent instead calls an API on behalf of a signed-in human, use [user-delegated access](aspnet-core-call-custom-api-as-user.md).
 
 ## Example of agent's user account scenarios
 
@@ -60,7 +60,7 @@ The agent's user account:
 - Has distinct unique identifiers, separate from the agent identity.
 - Can only authenticate by presenting a token issued to the associated agent identity.
 
-![Diagram showing the relationship between an agent's user account and agent identity.](media/agent-users/agent-user.png)
+![Diagram showing the relationship between an agent's user account and agent identity.](https://learn.microsoft.com/en-us/entra/agent-id/media/agent-users/agent-user.png)
 
 ## Agent's user account and agent identity relationship
 
@@ -74,7 +74,7 @@ Admins manage the lifecycle of an agent's user account. An admin user can delete
 
 The authentication model for the agent's user account differs significantly from human-user accounts:
 
-- **Blueprint credentials**: The blueprint authenticates with its configured credential, such as a federated identity credential. The associated agent identity then obtains tokens for its dedicated agent user through their parent relationship. Don't assign a federated credential, password, or certificate directly to the agent's user account. For the exchange, see [Agent user OAuth flow](agent-user-oauth-flow).
+- **Blueprint credentials**: The blueprint authenticates with its configured credential, such as a federated identity credential. The associated agent identity then obtains tokens for its dedicated agent user through their parent relationship. Don't assign a federated credential, password, or certificate directly to the agent's user account. For the exchange, see [Agent user OAuth flow](agent-user-oauth-flow.md).
 - **Restricted credential model**: The agent's user account doesn't have regular credentials like passwords. Instead, it's restricted to using the credentials provided through its parent relationship. This restriction on credentials, along with restrictions on interactive sign-in, ensures that the agent's user account can't be used like a standard user account.
 - **Impersonation mechanism**: The associated agent identity can impersonate its child agent's user account. It allows the parent's business logic to obtain tokens and act as the agent's user account when needed.
 
@@ -103,4 +103,4 @@ Note
 
 Creating an agent's user account directly through the Microsoft Graph API establishes the identity in Microsoft Entra but doesn't provision Microsoft 365 capabilities. Use the Graph API approach only for scenarios that don't require Microsoft 365 participation.
 
-For more information, see the [Microsoft 365 Agents SDK documentation](/en-us/microsoft-365/agents-sdk/).
+For more information, see the [Microsoft 365 Agents SDK documentation](https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/).

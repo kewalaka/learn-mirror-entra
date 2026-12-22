@@ -45,7 +45,7 @@ This article is for members who need to activate their Azure resource role in Pr
 
 Note
 
-Agents and agent identities can receive and activate eligible Azure resource role assignments in preview. This requires a **Microsoft 365 E7** license plan to preview. Capabilities are subject to change and licensing requirements have not yet been announced. See [agent preview requirements](pim-resource-roles-assign-roles#eligible-assignments-for-agents-preview). For activation, see [Agent identity API activation (preview)](pim-resource-roles-activate-your-roles?pivots=api#activate-an-agent-identity-with-azure-resource-manager-api-preview).
+Agents and agent identities can receive and activate eligible Azure resource role assignments in preview. This requires a **Microsoft 365 E7** license plan to preview. Capabilities are subject to change and licensing requirements have not yet been announced. See [agent preview requirements](pim-resource-roles-assign-roles.md#eligible-assignments-for-agents-preview). For activation, see [Agent identity API activation (preview)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles?pivots=api#activate-an-agent-identity-with-azure-resource-manager-api-preview).
 
 Choose the method you will use to activate your Azure role assignment.
 
@@ -63,62 +63,62 @@ When you need to take on an Azure resource role, you can request activation by u
 
 Note
 
-PIM is now available in the Azure mobile app (iOS | Android) for Microsoft Entra ID and Azure resource roles. Easily activate eligible assignments, request renewals for ones that are expiring, or check the status of pending requests. [Activate roles with the Azure mobile app](pim-resource-roles-activate-your-roles?pivots=azure-mobile-app#activate-pim-roles-using-the-azure-mobile-app)
+PIM is now available in the Azure mobile app (iOS | Android) for Microsoft Entra ID and Azure resource roles. Easily activate eligible assignments, request renewals for ones that are expiring, or check the status of pending requests. [Activate roles with the Azure mobile app](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles?pivots=azure-mobile-app#activate-pim-roles-using-the-azure-mobile-app)
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
 2. Browse to **Identity Governance** &gt; **Privileged Identity Management** &gt; **My roles**.
 
-    [![Screenshot of my roles page showing roles you can activate.](media/pim-resource-roles-activate-your-roles/resources-my-roles.png)](media/pim-resource-roles-activate-your-roles/resources-my-roles.png#lightbox)
+    [![Screenshot of my roles page showing roles you can activate.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/resources-my-roles.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/resources-my-roles.png#lightbox)
 3. Select **Azure resources** to see a list of your eligible Azure resource roles.
 
-    ![Screenshot of my roles - Azure resource roles page.](media/pim-resource-roles-activate-your-roles/resources-my-roles-azure-resources.png)
+    ![Screenshot of my roles - Azure resource roles page.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/resources-my-roles-azure-resources.png)
 4. In the **Azure resource roles** list, find the role you want to activate.
 
-    [![Screenshot of azure resource roles - My eligible roles list.](media/pim-resource-roles-activate-your-roles/resources-my-roles-activate.png)](media/pim-resource-roles-activate-your-roles/resources-my-roles-activate.png#lightbox)
+    [![Screenshot of azure resource roles - My eligible roles list.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/resources-my-roles-activate.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/resources-my-roles-activate.png#lightbox)
 5. Select **Activate** to open the Activate page.
 
-    ![Screenshot of the opened Activate pane with scope, start time, duration, and reason.](media/pim-resource-roles-activate-your-roles/azure-role-eligible-activate.png)
+    ![Screenshot of the opened Activate pane with scope, start time, duration, and reason.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/azure-role-eligible-activate.png)
 6. If your role requires multifactor authentication, select **Verify your identity before proceeding**. You only have to authenticate once per session.
 7. Select **Verify my identity** and follow the instructions to provide additional security verification.
 
-    ![Screenshot of screen to provide security verification such as a PIN code.](media/pim-resource-roles-activate-your-roles/resources-mfa-enter-code.png)
+    ![Screenshot of screen to provide security verification such as a PIN code.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/resources-mfa-enter-code.png)
 8. It's a best practice to only request access to the resources you need. If you want to specify a reduced scope.
 
     1. Go to the **Scope** tab.
     2. Click **Select scope** to select the scope.
 
-        ![Screenshot of the Scope tab in the Activate - Billing Reader pane, showing the 'Select scope' button and a management group listed under Selected resources. This helps users identify where to click to begin scoping their activation request.](media/pim-resource-roles-activate-your-roles/activate-billing-reader-select-scope.png)
+        ![Screenshot of the Scope tab in the Activate - Billing Reader pane, showing the 'Select scope' button and a management group listed under Selected resources. This helps users identify where to click to begin scoping their activation request.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/activate-billing-reader-select-scope.png)
     3. Use the dropdown provided to scope the search to a specific resource.
     4. The reduced scoped resources are shown in **Selected resources** before activation and should be selected from the grid provided. The dropdown selection does not define the reduced scope.
 
-        ![Screenshot showing the process of setting the scope for activation, with a management group selected in the grid. This image demonstrates how to confirm the correct resource is selected before proceeding with activation.](media/pim-resource-roles-activate-your-roles/active-billing-reader-set-scope.png)
+        ![Screenshot showing the process of setting the scope for activation, with a management group selected in the grid. This image demonstrates how to confirm the correct resource is selected before proceeding with activation.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/active-billing-reader-set-scope.png)
 
         Note
 
         If your eligibility is at the management group level, the dropdown will show all direct child resources (management group and subscription). You can select either a management group or subscription from the grid shown, or further scope down the search by selecting the appropriate management group or subscription.
 
-        ![Screenshot of activate - Resource filter pane to specify scope.](media/pim-resource-roles-activate-your-roles/resources-my-roles-resource-filter.png)
+        ![Screenshot of activate - Resource filter pane to specify scope.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/resources-my-roles-resource-filter.png)
 9. If necessary, specify a custom activation start time. The member would be activated after the selected time.
 10. In the **Reason** box, enter the reason for the activation request.
-11. Optional: If your administrator enabled [Allow least-privilege role activation](pim-resource-roles-configure-role-settings#allow-least-privilege-role-activation) on the policy for your eligible role, select the **Role** tab. In the **Role** dropdown, choose an available lower-privileged role whose permissions are sufficient for your task.
+11. Optional: If your administrator enabled [Allow least-privilege role activation](pim-resource-roles-configure-role-settings.md#allow-least-privilege-role-activation) on the policy for your eligible role, select the **Role** tab. In the **Role** dropdown, choose an available lower-privileged role whose permissions are sufficient for your task.
 
     The eligible role's policy governs approval, authentication, justification, and activation maximum duration, including selection of a lower-privileged role.
 
-    [![Screenshot of the Role tab in the Microsoft Entra admin center activation pane, showing the Role dropdown for manual role selection.](media/pim-resource-roles-activate-your-roles/entra-manual-role-selection.png)](media/pim-resource-roles-activate-your-roles/entra-manual-role-selection.png#lightbox)
+    [![Screenshot of the Role tab in the Microsoft Entra admin center activation pane, showing the Role dropdown for manual role selection.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/entra-manual-role-selection.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/entra-manual-role-selection.png#lightbox)
 12. Optional: To request a Microsoft Security Copilot recommendation, select the **Activate** tab and review the task description in the **Reason** box. Select **Copilot can recommend a lower-privileged role**.
 
     This option requires **Allow least-privilege role activation** to be enabled and access to Microsoft Security Copilot in your tenant. A default Security Copilot workspace must be available for the Microsoft Entra integration, and you must have access to it. Recommendations consume security compute units (SCUs). You can select a role manually without Copilot when **Allow least-privilege role activation** is enabled.
 
-    [![Screenshot of the Activate tab with the Reason box and the Copilot can recommend a lower-privileged role button.](media/pim-resource-roles-activate-your-roles/entra-copilot-request.png)](media/pim-resource-roles-activate-your-roles/entra-copilot-request.png#lightbox)
+    [![Screenshot of the Activate tab with the Reason box and the Copilot can recommend a lower-privileged role button.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/entra-copilot-request.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/entra-copilot-request.png#lightbox)
 
     Review the recommended role and its suitability for your task. To use it, select **Switch to the recommended role**. Copilot doesn't create eligible role assignments or activate a role on your behalf. The eligible role's policy requirements still apply.
 
-    [![Screenshot of a Copilot role recommendation with the Switch to the recommended role button and a separate Activate button.](media/pim-resource-roles-activate-your-roles/entra-copilot-recommendation.png)](media/pim-resource-roles-activate-your-roles/entra-copilot-recommendation.png#lightbox)
+    [![Screenshot of a Copilot role recommendation with the Switch to the recommended role button and a separate Activate button.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/entra-copilot-recommendation.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/entra-copilot-recommendation.png#lightbox)
 13. Select **Activate**.
 
     Note
 
-    If the [role requires approval](pim-resource-roles-approval-workflow) to activate, a notification will appear in the upper right corner of your browser informing you the request is pending approval.
+    If the [role requires approval](pim-resource-roles-approval-workflow.md) to activate, a notification will appear in the upper right corner of your browser informing you the request is pending approval.
 
 ::: zone-end
 
@@ -130,13 +130,13 @@ Privileged Identity Management role activation is integrated into the Billing an
 
 From the Subscriptions blade, select “View eligible subscriptions” in the horizontal command menu to check your eligible, active, and expired assignments. From there, you can activate an eligible assignment in the same pane.
 
-![Screenshot of view eligible subscriptions on the Subscriptions page.](media/pim-resource-roles-activate-your-roles/view-subscriptions-1.png)
+![Screenshot of view eligible subscriptions on the Subscriptions page.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/view-subscriptions-1.png)
 
-![Screenshot of view eligible subscriptions on the Cost Management: Integration Service page.](media/pim-resource-roles-activate-your-roles/view-subscriptions-2.png)
+![Screenshot of view eligible subscriptions on the Cost Management: Integration Service page.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/view-subscriptions-2.png)
 
 In Access control (IAM) for a resource, you can now select “View my access” to see your currently active and eligible role assignments and activate directly.
 
-![Screenshot of current role assignments on the Measurement page.](media/pim-resource-roles-activate-your-roles/view-my-access.png)
+![Screenshot of current role assignments on the Measurement page.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/view-my-access.png)
 
 By integrating PIM capabilities into different Azure portal blades, this new feature allows you to gain temporary access to view or edit subscriptions and resources more easily.
 
@@ -151,7 +151,7 @@ You can view the status of your pending requests to activate.
 1. Open Microsoft Entra Privileged Identity Management.
 2. Select **My requests** to see a list of your Microsoft Entra role and Azure resource role requests.
 
-    [![Screenshot of my requests - Azure resource page showing your pending requests.](media/pim-resource-roles-activate-your-roles/resources-my-requests.png)](media/pim-resource-roles-activate-your-roles/resources-my-requests.png#lightbox)
+    [![Screenshot of my requests - Azure resource page showing your pending requests.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/resources-my-requests.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/resources-my-requests.png#lightbox)
 3. Scroll to the right to view the **Request Status** column.
 
 ## Cancel a pending request
@@ -164,7 +164,7 @@ If you don't require activation of a role that requires approval, you can cancel
 
     When you select Cancel, the request will be canceled. To activate the role again, you will have to submit a new request for activation.
 
-    ![Screenshot of my request list with Cancel action highlighted.](media/pim-resource-roles-activate-your-roles/resources-my-requests-cancel.png)
+    ![Screenshot of my request list with Cancel action highlighted.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/resources-my-requests-cancel.png)
 
 ::: zone-end
 
@@ -172,7 +172,7 @@ If you don't require activation of a role that requires approval, you can cancel
 
 ## Activate an Azure resource role in My Access portal (Preview)
 
-Use [**Roles**](https://aka.ms/pim/roles) under **My Access** in the [My Access portal](../my-access-portal-overview) to activate an eligible Azure resource role assignment.
+Use [**Roles**](https://aka.ms/pim/roles) under **My Access** in the [My Access portal](../my-access-portal-overview.md) to activate an eligible Azure resource role assignment.
 
 Azure resource role assignment activation through the My Access portal is in preview. Activation uses an existing eligible role assignment to give your signed-in identity temporary access.
 
@@ -180,15 +180,15 @@ Azure resource role assignment activation through the My Access portal is in pre
 2. Under **My Access**, select [**Roles**](https://aka.ms/pim/roles), and then select **Azure Roles**.
 3. Find the role assignments and select **Activate**.
 
-    [![Screenshot of My Access Azure roles showing eligible role assignments and their Activate actions.](media/pim-resource-roles-activate-your-roles/my-access-azure-roles.png)](media/pim-resource-roles-activate-your-roles/my-access-azure-roles.png#lightbox)
+    [![Screenshot of My Access Azure roles showing eligible role assignments and their Activate actions.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/my-access-azure-roles.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/my-access-azure-roles.png#lightbox)
 4. Review the role assignment, start time, and duration. Enter a **Justification** that describes the task you need to complete.
 
-    [![Screenshot of the Role Activation dialog showing role details, justification, and the Customize action.](media/pim-resource-roles-activate-your-roles/my-access-role-activation.png)](media/pim-resource-roles-activate-your-roles/my-access-role-activation.png#lightbox)
-5. Optional: If your administrator enabled [Allow least-privilege role activation](pim-resource-roles-configure-role-settings#allow-least-privilege-role-activation) on the policy for your eligible role, select **Customize**. Choose an available lower-privileged role from the **Role** dropdown whose permissions are sufficient for your task.
+    [![Screenshot of the Role Activation dialog showing role details, justification, and the Customize action.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/my-access-role-activation.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/my-access-role-activation.png#lightbox)
+5. Optional: If your administrator enabled [Allow least-privilege role activation](pim-resource-roles-configure-role-settings.md#allow-least-privilege-role-activation) on the policy for your eligible role, select **Customize**. Choose an available lower-privileged role from the **Role** dropdown whose permissions are sufficient for your task.
 
     The eligible role's policy governs approval, authentication, justification, and activation maximum duration, including selection of a lower-privileged role.
 
-    [![Screenshot of the customized Role Activation dialog with the Role dropdown open and alternative roles available.](media/pim-resource-roles-activate-your-roles/my-access-customize-role.png)](media/pim-resource-roles-activate-your-roles/my-access-customize-role.png#lightbox)
+    [![Screenshot of the customized Role Activation dialog with the Role dropdown open and alternative roles available.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/my-access-customize-role.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/my-access-customize-role.png#lightbox)
 6. Optional: To request a Microsoft Security Copilot recommendation, follow Get a role recommendation, and then return to the final activation step.
 7. Review the selected role assignment and role activation details, complete the requirements from the eligible role's policy, and select **Activate** to submit your role assignment activation request.
 
@@ -200,13 +200,13 @@ Microsoft Security Copilot can recommend an available lower-privileged Azure res
 
 This step requires **Allow least-privilege role activation** to be enabled and access to Microsoft Security Copilot in your tenant. A default Security Copilot workspace must be available for the Microsoft Entra integration, and you must have access to it. Recommendations consume security compute units (SCUs). If these workspace requirements aren't met, the recommendation control will not be shown to you. You can still select a role manually when **Allow least-privilege role activation** is enabled.
 
-1. Open the Azure resource role activation dialog in the [My Access portal](../my-access-portal-overview) and enter a **Justification** that describes your task.
+1. Open the Azure resource role activation dialog in the [My Access portal](../my-access-portal-overview.md) and enter a **Justification** that describes your task.
 2. Under **Suggest a least-privileged role**, select **Suggest**.
 3. Review the recommended role. Select **Apply suggestion** to use it, or **Dismiss** to keep your current selection.
 
-    [![Screenshot of a Copilot role recommendation showing Virtual Machine User Login with Apply suggestion and Dismiss actions.](media/pim-resource-roles-activate-your-roles/my-access-copilot-recommendation.png)](media/pim-resource-roles-activate-your-roles/my-access-copilot-recommendation.png#lightbox)
+    [![Screenshot of a Copilot role recommendation showing Virtual Machine User Login with Apply suggestion and Dismiss actions.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/my-access-copilot-recommendation.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/my-access-copilot-recommendation.png#lightbox)
 
-    [![Screenshot of the Role Activation dialog with Virtual Machine User Login selected before submitting the activation request.](media/pim-resource-roles-activate-your-roles/my-access-copilot-role-selected.png)](media/pim-resource-roles-activate-your-roles/my-access-copilot-role-selected.png#lightbox)
+    [![Screenshot of the Role Activation dialog with Virtual Machine User Login selected before submitting the activation request.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/my-access-copilot-role-selected.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/my-access-copilot-role-selected.png#lightbox)
 
 Return to the final step of Activate an Azure resource role in My Access portal to submit the role assignment activation request.
 
@@ -224,15 +224,15 @@ If you no longer need a pending role assignment activation request, cancel it in
 
 ## Activate a role with Azure Resource Manager API
 
-Privileged Identity Management supports Azure Resource Manager API commands to manage Azure resource roles, as documented in the [PIM ARM API reference](/en-us/rest/api/authorization/role-eligibility-schedule-requests). For the permissions required to use the PIM API, see [Understand the Privileged Identity Management APIs](pim-apis).
+Privileged Identity Management supports Azure Resource Manager API commands to manage Azure resource roles, as documented in the [PIM ARM API reference](https://learn.microsoft.com/en-us/rest/api/authorization/role-eligibility-schedule-requests). For the permissions required to use the PIM API, see [Understand the Privileged Identity Management APIs](pim-apis.md).
 
-To activate an eligible Azure role assignment and gain activated access, use the [Role Assignment Schedule Requests - Create REST API](/en-us/rest/api/authorization/role-assignment-schedule-requests/create?tabs=HTTP) to create a new request and specify the security principal, role definition, requestType = SelfActivate and scope. To call this API, you must have an eligible role assignment on the scope.
+To activate an eligible Azure role assignment and gain activated access, use the [Role Assignment Schedule Requests - Create REST API](https://learn.microsoft.com/en-us/rest/api/authorization/role-assignment-schedule-requests/create?tabs=HTTP) to create a new request and specify the security principal, role definition, requestType = SelfActivate and scope. To call this API, you must have an eligible role assignment on the scope.
 
 Use a GUID tool to generate a unique identifier for the role assignment identifier. The identifier has the format: 00000000-0000-0000-0000-000000000000.
 
 Replace {roleAssignmentScheduleRequestName} in the PUT request with the GUID identifier of the role assignment.
 
-For more information about eligible roles for Azure resources management, see [PIM ARM API tutorial](/en-us/rest/api/authorization/privileged-role-assignment-rest-sample?source=docs#activate-an-eligible-role-assignment).
+For more information about eligible roles for Azure resources management, see [PIM ARM API tutorial](https://learn.microsoft.com/en-us/rest/api/authorization/privileged-role-assignment-rest-sample?source=docs#activate-an-eligible-role-assignment).
 
 This is a sample HTTP request to activate an eligible assignment for an Azure role.
 
@@ -372,16 +372,16 @@ PIM is now available in the Microsoft Entra ID and Azure resource roles mobile a
 
 1. To activate an eligible Microsoft Entra role assignment, start by downloading the Azure mobile app ([iOS](https://apps.apple.com/us/app/microsoft-azure/id1219013620) | [Android](https://play.google.com/store/apps/details?id=com.microsoft.azure)). You can also download the app by selecting **Open in mobile** from Privileged Identity Management &gt; My roles &gt; Microsoft Entra roles.
 
-    [![Screenshot shows how to download the mobile app.](media/pim-resource-roles-activate-your-roles/download-mobile-app.png)](media/pim-resource-roles-activate-your-roles/download-mobile-app.png#lightbox)
+    [![Screenshot shows how to download the mobile app.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/download-mobile-app.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/download-mobile-app.png#lightbox)
 2. Open the Azure mobile app and sign in. Click on the ‘Privileged Identity Management’ card and select **My Azure Resource roles** to view your eligible and active role assignments.
 
-    [![Screenshot of the mobile app showing privileged identity management and the user's roles.](media/pim-resource-roles-activate-your-roles/mobile-select-role.png)](media/pim-resource-roles-activate-your-roles/mobile-select-role.png#lightbox)
+    [![Screenshot of the mobile app showing privileged identity management and the user's roles.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/mobile-select-role.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/mobile-select-role.png#lightbox)
 3. Select the role assignment and click on **Action &gt; Activate** under the role assignment details. Complete the activation steps and fill in any required details before clicking **Activate** at the bottom.
 
-    [![Screenshot of the mobile app showing the validation process has completed. The image shows an Activate button.](media/pim-resource-roles-activate-your-roles/mobile-activate-role.png)](media/pim-resource-roles-activate-your-roles/mobile-activate-role.png#lightbox)
+    [![Screenshot of the mobile app showing the validation process has completed. The image shows an Activate button.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/mobile-activate-role.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/mobile-activate-role.png#lightbox)
 4. View the status of your activation requests and your role assignments under ‘My Azure Resource roles’.
 
-    [![Screenshot of the mobile app showing the activation in progress message.](media/pim-resource-roles-activate-your-roles/mobile-activation-processing.png)](media/pim-resource-roles-activate-your-roles/mobile-activation-processing.png#lightbox)
+    [![Screenshot of the mobile app showing the activation in progress message.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/mobile-activation-processing.png)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-resource-roles-activate-your-roles/mobile-activation-processing.png#lightbox)
 
 ::: zone-end
 
@@ -389,4 +389,4 @@ PIM is now available in the Microsoft Entra ID and Azure resource roles mobile a
 
 When a role assignment is activated, you see a **Deactivate** option in the PIM portal for the role assignment. Also, you can't deactivate a role assignment within five minutes after activation.
 
-To deactivate your active role assignment by using the Azure Resource Manager API, create a role assignment schedule request with `properties.requestType` set to `SelfDeactivate`. For the request format and authorization details, see [Role Assignment Schedule Requests - Create](/en-us/rest/api/authorization/role-assignment-schedule-requests/create).
+To deactivate your active role assignment by using the Azure Resource Manager API, create a role assignment schedule request with `properties.requestType` set to `SelfDeactivate`. For the request format and authorization details, see [Role Assignment Schedule Requests - Create](https://learn.microsoft.com/en-us/rest/api/authorization/role-assignment-schedule-requests/create).

@@ -33,11 +33,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Quickstart - Sign in users in a sample Desktop app - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 In this quickstart, you’ll use a sample application to learn how to add authentication to a desktop application. The sample application enables users to sign in and sign out and uses the Microsoft Authentication Library (MSAL) to handle authentication.
 
-Before you begin, use the **Choose a tenant type** selector at the top of this page to select tenant type. Microsoft Entra ID provides two tenant configurations, [workforce](../external-id/tenant-configurations#workforce-tenants) and [external](../external-id/tenant-configurations#external-tenants). A workforce tenant configuration is for your employees, internal apps, and other organizational resources. An external tenant is for your customer-facing apps.
+Before you begin, use the **Choose a tenant type** selector at the top of this page to select tenant type. Microsoft Entra ID provides two tenant configurations, [workforce](../external-id/tenant-configurations.md#workforce-tenants) and [external](../external-id/tenant-configurations.md#external-tenants). A workforce tenant configuration is for your employees, internal apps, and other organizational resources. An external tenant is for your customer-facing apps.
 
 ::: zone pivot="workforce"
 
@@ -47,22 +47,22 @@ Before you begin, use the **Choose a tenant type** selector at the top of this p
 - This Azure account must have permissions to manage applications. Any of the following Microsoft Entra roles include the required permissions:
     - Application Administrator
     - Application Developer
-- A workforce tenant. You can use your Default Directory or [set up a new tenant](quickstart-create-new-tenant).
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- A workforce tenant. You can use your Default Directory or [set up a new tenant](quickstart-create-new-tenant.md).
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
 
 # [Node.js Electron](#tab/node-js-workforce)
-- Add the following redirect URIs using the **Mobile and desktop applications** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Mobile and desktop applications** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `http://localhost`
 - [Node.js](https://nodejs.org/en/download/package-manager)
 - [Visual Studio Code](https://code.visualstudio.com/download) or another code editor
 
 # [Windows Presentation Foundation (WPF)](#tab/wpf-workforce)
-- Add the following redirect URIs using the **Mobile and desktop applications** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Mobile and desktop applications** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `https://login.microsoftonline.com/common/oauth2/nativeclient`
     - **Custom redirect URIs**: `ms-appx-web://microsoft.aad.brokerplugin/{client_id}` where {client\_id} is the application (client) ID of your application.
-- [Visual Studio](https://visualstudio.microsoft.com/vs/) with the [Universal Windows Platform development](/en-us/windows/apps/windows-app-sdk/set-up-your-development-environment) workload installed
+- [Visual Studio](https://visualstudio.microsoft.com/vs/) with the [Universal Windows Platform development](https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/set-up-your-development-environment) workload installed
 
 ---
 
@@ -207,34 +207,34 @@ You should see some basic token information and user data obtained from the call
     - Cloud Application Administrator
 - An external tenant. To create one, choose from the following methods:
     - (Recommended) Use the [Microsoft Entra External ID extension](https://aka.ms/ciamvscode/samples/marketplace) to set up an external tenant directly in Visual Studio Code
-    - [Create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal) in the Microsoft Entra admin center
-- A user flow. For more information, refer to [create self-service sign-up user flows for apps in external tenants](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers). This user flow can be used for multiple applications.
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+    - [Create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal.md) in the Microsoft Entra admin center
+- A user flow. For more information, refer to [create self-service sign-up user flows for apps in external tenants](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers.md). This user flow can be used for multiple applications.
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- [Add your application to the user flow](/en-us/entra/external-id/customers/how-to-user-flow-add-application)
+- [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application.md)
 
 # [Node.js Electron](#tab/node-js-external)
-- Add the following redirect URIs using the **Mobile and desktop applications** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Mobile and desktop applications** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `http://localhost`
 - [Node.js](https://nodejs.org)
 - [Visual Studio Code](https://code.visualstudio.com/download) or another code editor\*
 
 # [.NET (MAUI)](#tab/wpfdotnet-maui-external)
-- Add the following redirect URIs using the **Mobile and desktop applications** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Mobile and desktop applications** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Redirect URI**: `msal{client_id}://auth` where {client\_id} is the application (client) ID of your application.
 - [.NET 7.0 SDK](https://dotnet.microsoft.com/download/dotnet/7.0) or later
 - [Visual Studio 2022](https://aka.ms/vsdownloads)with the MAUI workload installed:
-    - [Instructions for Windows](/en-us/dotnet/maui/get-started/installation?tabs=vswin)
-    - [Instructions for macOS](/en-us/dotnet/maui/get-started/installation?tabs=vsmac)
-- [Add your application to the user flow](/en-us/entra/external-id/customers/how-to-user-flow-add-application)
+    - [Instructions for Windows](https://learn.microsoft.com/en-us/dotnet/maui/get-started/installation?tabs=vswin)
+    - [Instructions for macOS](https://learn.microsoft.com/en-us/dotnet/maui/get-started/installation?tabs=vsmac)
+- [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application.md)
 
 # [.NET (MAUI) WPF](#tab/wpfdotnet-wpf-external)
-- Add the following redirect URIs using the **Mobile and desktop applications** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri)for more details.
+- Add the following redirect URIs using the **Mobile and desktop applications** platform configuration. Refer to [How to add a redirect URI in your application](how-to-add-redirect-uri.md)for more details.
     - **Custom redirect URI**: `https://login.microsoftonline.com/common/oauth2/nativeclient`. This needs to be entered manually.
 - [Visual Studio Code](https://code.visualstudio.com/download) or another code editor
 - [.NET 7.0](https://dotnet.microsoft.com/download/dotnet/7.0) or later
-- [Add your application to the user flow](/en-us/entra/external-id/customers/how-to-user-flow-add-application)
+- [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application.md)
 
 ---
 
@@ -292,19 +292,19 @@ To obtain the sample application, you can either clone it from GitHub or downloa
 2. Find the placeholder:
 
     1. `Enter_the_Application_Id_Here` and replace it with the Application (client) ID of the app you registered earlier.
-    2. `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    2. `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
 
 # [.NET (MAUI)](#tab/wpfdotnet-maui-external)
 1. In Visual Studio, open *ms-identity-ciam-dotnet-tutorial-main/1-Authentication/2-sign-in-maui/appsettings.json* file.
 2. Find the placeholder:
-    1. `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    1. `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
     2. `Enter_the_Application_Id_Here` and replace it with the Application (client) ID of the app you registered earlier.
 
 # [.NET (MAUI) WPF](#tab/wpfdotnet-wpf-external)
 1. Open the project in your IDE (like Visual Studio or Visual Studio Code) to configure the code.
 2. In your code editor, open the *appsettings.json* file in the **ms-identity-ciam-dotnet-tutorial** &gt; **1-Authentication** &gt; **5-sign-in-dotnet-wpf** folder.
 3. Replace `Enter_the_Application_Id_Here` with the Application (client) ID of the app you registered earlier.
-4. Replace `Enter_the_Tenant_Subdomain_Here` with the Directory (tenant) subdomain. For example, if your primary domain is *contoso.onmicrosoft.com*, replace `Enter_the_Tenant_Subdomain_Here` with *contoso*. If you don't have your primary domain, learn how to [read tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+4. Replace `Enter_the_Tenant_Subdomain_Here` with the Directory (tenant) subdomain. For example, if your primary domain is *contoso.onmicrosoft.com*, replace `Enter_the_Tenant_Subdomain_Here` with *contoso*. If you don't have your primary domain, learn how to [read tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
 
 ---
 
@@ -319,12 +319,12 @@ You can now test the sample Electron desktop app. After you run the app, the des
     npm start
     ```
 
-    ![Screenshot of sign in into an electron desktop app.](media/how-to-desktop-app-electron-sample-sign-in/desktop-app-electron-sign-in.png)
+    ![Screenshot of sign in into an electron desktop app.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-desktop-app-electron-sample-sign-in/desktop-app-electron-sign-in.png)
 2. On the desktop window that appears, select the **Sign In** or **Sign up** button. A browser window opens, and you're prompted to sign in.
 3. On the browser sign-in page, type your **Email address**, select **Next**, type your **Password**, then select **Sign in**. If you don't have an account, select **No account? Create one** link, which starts the sign-up flow.
 4. If you choose the sign-up option, after filling in your email, one-time passcode, new password and more account details, you complete the whole sign-up flow. You see a page similar to the following screenshot. You see a similar page if you choose the sign-in option. The page displays token ID claims.
 
-    ![Screenshot of view token claims in an electron desktop app.](media/how-to-desktop-app-electron-sample-sign-in/desktop-app-electron-view-claims.png)
+    ![Screenshot of view token claims in an electron desktop app.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-desktop-app-electron-sample-sign-in/desktop-app-electron-view-claims.png)
 
 # [.NET (MAUI)](#tab/wpfdotnet-maui-external)
 .NET MAUI apps are designed to run on multiple operating systems and devices. You'll need to select which target you want to test and debug your app with.
@@ -339,14 +339,14 @@ Run the app by pressing *F5* or select the *play button* at the top of Visual St
 
 1. You can now test the sample .NET MAUI desktop application. After you run the application, the desktop application window appears automatically:
 
-    ![Screenshot of the sign-in button in the desktop application](media/how-to-desktop-app-maui-sample-sign-in/maui-desktop-sign-in-page.jpg)
+    ![Screenshot of the sign-in button in the desktop application](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-desktop-app-maui-sample-sign-in/maui-desktop-sign-in-page.jpg)
 2. On the desktop window that appears, select the **Sign In** button. A browser window opens, and you're prompted to sign in.
 
-    ![Screenshot of user prompt to enter credential in desktop application.](media/how-to-desktop-app-maui-sample-sign-in/maui-desktop-sign-in-prompt.jpg)
+    ![Screenshot of user prompt to enter credential in desktop application.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-desktop-app-maui-sample-sign-in/maui-desktop-sign-in-prompt.jpg)
 
     During the sign in process, you're prompted to grant various permissions (to allow the application to access your data). Upon successful sign in and consent, the application screen displays the main page.
 
-    ![Screenshot of the main page in the desktop application after signing in.](media/how-to-desktop-app-maui-sample-sign-in/maui-desktop-after-sign-in.png)
+    ![Screenshot of the main page in the desktop application after signing in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-desktop-app-maui-sample-sign-in/maui-desktop-after-sign-in.png)
 
 # [.NET (MAUI) WPF](#tab/wpfdotnet-wpf-external)
 1. Open a console window, and change to the directory that contains the WPF desktop sample app:
@@ -361,7 +361,7 @@ Run the app by pressing *F5* or select the *play button* at the top of Visual St
     ```
 3. After you launch the sample, you should see a window with a **Sign-In** button. Select the **Sign-In** button.
 
-    ![Screenshot of sign-in screen for a WPF desktop application.](media/sample-wpf-dotnet-sign-in/wpf-sign-in-screen.png)
+    ![Screenshot of sign-in screen for a WPF desktop application.](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-wpf-dotnet-sign-in/wpf-sign-in-screen.png)
 4. On the sign-in page, enter your account email address. If you don't have an account, select **No account? Create one**, which starts the sign-up flow. Follow through this flow to create a new account and sign in.
 5. Once you sign in, you'll see a screen displaying successful sign-in and basic information about your user account stored in the retrieved token. The basic information is displayed in the *Token Info* section of the sign-in screen
 

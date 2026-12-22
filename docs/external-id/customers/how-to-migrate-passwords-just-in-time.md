@@ -34,43 +34,43 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Just-in-time password migration to Microsoft Entra External ID - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 This guide describes how to implement Just-In-Time (JIT) password migration to migrate user credentials from a legacy identity provider to Microsoft Entra External ID. If you're a developer or administrator responsible for managing user identities, this guide will help you understand the steps involved in the migration process.
 
-If you're an Azure AD B2C customer and haven't yet reviewed the available options for migration, refer to [Plan your migration from Azure AD B2C to External ID](plan-your-migration-from-b2c-to-external-id).
+If you're an Azure AD B2C customer and haven't yet reviewed the available options for migration, refer to [Plan your migration from Azure AD B2C to External ID](plan-your-migration-from-b2c-to-external-id.md).
 
 Note
 
-If you have access to user passwords, either at rest or runtime, in your legacy system, you can also proactively populate them. For more information, see [Migrate users and credentials to External ID](how-to-migrate-users).
+If you have access to user passwords, either at rest or runtime, in your legacy system, you can also proactively populate them. For more information, see [Migrate users and credentials to External ID](how-to-migrate-users.md).
 
-If you also need to synchronize password resets from External ID back to your legacy provider during coexistence, see [Synchronize password resets to a legacy identity provider (Preview)](how-to-synchronize-password-resets-to-legacy-identity-provider).
+If you also need to synchronize password resets from External ID back to your legacy provider during coexistence, see [Synchronize password resets to a legacy identity provider (Preview)](how-to-synchronize-password-resets-to-legacy-identity-provider.md).
 
 Important
 
-Effective May 1, 2025, Azure AD B2C will no longer be available to purchase for new customers. To learn more, please see [Is Azure AD B2C still available to purchase?](/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ.
+Effective May 1, 2025, Azure AD B2C will no longer be available to purchase for new customers. To learn more, please see [Is Azure AD B2C still available to purchase?](https://learn.microsoft.com/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ.
 
 ## Prerequisites
 
 Before you begin, ensure you have:
 
-- **Microsoft Entra External ID tenant**: An active External ID tenant. If you don't have one, see [Get started with Microsoft Entra External ID](/en-us/entra/external-id/customers/quickstart-tenant-setup).
+- **Microsoft Entra External ID tenant**: An active External ID tenant. If you don't have one, see [Get started with Microsoft Entra External ID](quickstart-tenant-setup.md).
 - **Legacy identity provider access**: Ability to validate user credentials against your existing identity provider.
 - **Development environment**: To test your migration implementation before deploying to production.
 - **Understanding of the following concepts**:
-    - [User management in Microsoft Entra ID](/en-us/entra/fundamentals/how-to-create-delete-users): Creating and managing user accounts
-    - [App registrations](/en-us/entra/identity-platform/quickstart-register-app): Registering applications in Microsoft Entra ID
-    - [Microsoft Graph API](/en-us/graph/api/user-post-users): Programmatic user and directory management
-    - [Directory extensions](/en-us/graph/extensibility-overview): Adding custom properties to directory objects
-    - [Azure Functions](/en-us/azure/azure-functions/functions-overview): Serverless compute for hosting custom logic
+    - [User management in Microsoft Entra ID](../../fundamentals/how-to-create-delete-users.md): Creating and managing user accounts
+    - [App registrations](../../identity-platform/quickstart-register-app.md): Registering applications in Microsoft Entra ID
+    - [Microsoft Graph API](https://learn.microsoft.com/en-us/graph/api/user-post-users): Programmatic user and directory management
+    - [Directory extensions](https://learn.microsoft.com/en-us/graph/extensibility-overview): Adding custom properties to directory objects
+    - [Azure Functions](https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview): Serverless compute for hosting custom logic
 - An account with the following roles assigned:
-    - [Application Administrator](../../identity/role-based-access-control/permissions-reference#application-administrator)
-    - [User Administrator](../../identity/role-based-access-control/permissions-reference#user-administrator)
-    - [Authentication Extensibility Password Administrator](../../identity/role-based-access-control/permissions-reference#authentication-extensibility-password-administrator). This built-in role is available in the Azure portal and gives you the necessary permissions to create and manage custom authentication extensions for password migration. For more information about role assignments, see [Assign Microsoft Entra roles](/en-us/entra/identity/role-based-access-control/manage-roles-portal).
+    - [Application Administrator](../../identity/role-based-access-control/permissions-reference.md#application-administrator)
+    - [User Administrator](../../identity/role-based-access-control/permissions-reference.md#user-administrator)
+    - [Authentication Extensibility Password Administrator](../../identity/role-based-access-control/permissions-reference.md#authentication-extensibility-password-administrator). This built-in role is available in the Azure portal and gives you the necessary permissions to create and manage custom authentication extensions for password migration. For more information about role assignments, see [Assign Microsoft Entra roles](../../identity/role-based-access-control/manage-roles-portal.md).
 
 ## Overview of the JIT migration process
 
-JIT migration works by invoking a custom API during the sign-in process to validate user credentials against the legacy identity provider. Microsoft Entra External ID supports this process by using [custom authentication extensions](/en-us/graph/api/resources/customauthenticationextension) to facilitate the integration. These extensions allow you to define custom logic that runs during the authentication process, enabling you to interact with external systems and perform more processing as part of the sign-in flow.
+JIT migration works by invoking a custom API during the sign-in process to validate user credentials against the legacy identity provider. Microsoft Entra External ID supports this process by using [custom authentication extensions](https://learn.microsoft.com/en-us/graph/api/resources/customauthenticationextension) to facilitate the integration. These extensions allow you to define custom logic that runs during the authentication process, enabling you to interact with external systems and perform more processing as part of the sign-in flow.
 
 From the user's perspective, the migration is completely seamless. Users sign in with their existing credentials from the legacy system. If the credentials are correct, they're authenticated successfully and can access your application. Behind the scenes, their password is securely migrated to Microsoft Entra External ID, and subsequent sign-ins authenticate directly against Entra without invoking the legacy system. This approach minimizes disruption during migration and eliminates the need for users to reset their passwords or learn new credentials.
 
@@ -80,7 +80,7 @@ This process is for password migration and not password validation. The legacy s
 
 The JIT migration process is illustrated in the following diagram:
 
-[![Diagram of the JIT migration process showing user sign-in with legacy credentials, migration flag check, and password validation via a custom API.](media/how-to-migrate-passwords-just-in-time/jit-migration-process-diagram.png)](media/how-to-migrate-passwords-just-in-time/jit-migration-process-diagram.png#lightbox)
+[![Diagram of the JIT migration process showing user sign-in with legacy credentials, migration flag check, and password validation via a custom API.](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-migrate-passwords-just-in-time/jit-migration-process-diagram.png)](https://learn.microsoft.com/en-us/entra/external-id/customers/media/how-to-migrate-passwords-just-in-time/jit-migration-process-diagram.png#lightbox)
 
 ### How the JIT migration process works
 
@@ -123,16 +123,16 @@ Configuration steps for `disableStrongPassword` are maintained alongside the cus
 
 ## Throttling and service limits
 
-JIT password migration relies on [custom authentication extensions](/en-us/graph/api/resources/customauthenticationextension), which are subject to Microsoft Entra service limits and throttling. For high-volume migrations or large initial sign-in waves, stage your rollout in batches and monitor sign-in telemetry for custom-extension failures.
+JIT password migration relies on [custom authentication extensions](https://learn.microsoft.com/en-us/graph/api/resources/customauthenticationextension), which are subject to Microsoft Entra service limits and throttling. For high-volume migrations or large initial sign-in waves, stage your rollout in batches and monitor sign-in telemetry for custom-extension failures.
 
-- For the authoritative limits — per-call timeout, automatic retries, and per-tenant invocation cap — see [Microsoft Entra External ID service limits](reference-service-limits).
-- For the error codes surfaced when an extension call fails or is throttled, including `CustomExtensionThrottlingError` and `CustomExtensionTimedOut`, see [Troubleshoot a custom authentication extension](../../identity-platform/custom-extension-troubleshoot#error-codes-reference).
+- For the authoritative limits — per-call timeout, automatic retries, and per-tenant invocation cap — see [Microsoft Entra External ID service limits](reference-service-limits.md).
+- For the error codes surfaced when an extension call fails or is throttled, including `CustomExtensionThrottlingError` and `CustomExtensionTimedOut`, see [Troubleshoot a custom authentication extension](../../identity-platform/custom-extension-troubleshoot.md#error-codes-reference).
 
 Outbound calls from your custom extension (for example, to Microsoft Graph or to your legacy identity provider) are governed by the target service's own throttling and aren't part of the Microsoft Entra extension limits. Design your function to handle those transient errors independently.
 
 ## Stage 1: Prepare users for migration
 
-Before implementing JIT migration, complete Stages 1 and 2 in [Migrate users and credentials to External ID](how-to-migrate-users). This ensures that:
+Before implementing JIT migration, complete Stages 1 and 2 in [Migrate users and credentials to External ID](how-to-migrate-users.md). This ensures that:
 
 - User accounts exist in your External ID tenant (Stage 1).
 - The migration extension property is defined and each user is flagged with `toBeMigrated: true` (Stage 2).
@@ -160,7 +160,7 @@ Your Azure Function needs to access the private key stored in Key Vault to decry
 
 #### 2.1.2 Grant Key Vault access
 
-1. In the Azure portal, go to your Key Vault (or [create a new one](/en-us/azure/key-vault/general/quick-create-portal) if needed).
+1. In the Azure portal, go to your Key Vault (or [create a new one](https://learn.microsoft.com/en-us/azure/key-vault/general/quick-create-portal) if needed).
 2. In the left menu, under **Settings**, select **Access policies**.
 3. Select **Create**.
 4. Under **Secret permissions**, select **Get**, and then select **Next**.
@@ -862,7 +862,7 @@ Create an application registration to represent your custom authentication exten
 
 ### 3.1 Create EEID Auth extension application
 
-Create an application registration to represent your custom authentication extension. This application will authenticate calls between Microsoft Entra External ID and your Azure Function. For general guidance on app registrations, see [Register an application](/en-us/entra/identity-platform/quickstart-register-app).
+Create an application registration to represent your custom authentication extension. This application will authenticate calls between Microsoft Entra External ID and your Azure Function. For general guidance on app registrations, see [Register an application](../../identity-platform/quickstart-register-app.md).
 
 Register a new application in the [Microsoft Entra admin center](https://entra.microsoft.com/) with the following settings:
 
@@ -982,7 +982,7 @@ After configuring your custom authentication extension, prepare for production c
 
 ### 4.1 Create the app
 
-Register a client application for testing the JIT migration process. This application will trigger the custom authentication extension during sign-in. For detailed instructions on registering applications, see [Quickstart: Register an application](/en-us/entra/identity-platform/quickstart-register-app).
+Register a client application for testing the JIT migration process. This application will trigger the custom authentication extension during sign-in. For detailed instructions on registering applications, see [Quickstart: Register an application](../../identity-platform/quickstart-register-app.md).
 
 Register a new web application with these JIT migration-specific settings:
 
@@ -1036,7 +1036,7 @@ Content-type: application/json
 
 ## Stage 5: Test and validate before deploying to production
 
-Before deploying JIT migration to production, thoroughly test the implementation to ensure it works correctly and securely. For more information on testing custom extensions, see [Test your custom authentication extension](../../identity-platform/custom-extension-tokenissuancestart-configuration#step-5-test-the-application).
+Before deploying JIT migration to production, thoroughly test the implementation to ensure it works correctly and securely. For more information on testing custom extensions, see [Test your custom authentication extension](../../identity-platform/custom-extension-tokenissuancestart-configuration.md#step-5-test-the-application).
 
 Consider the following testing checklist:
 
@@ -1047,7 +1047,7 @@ Consider the following testing checklist:
 - **Monitor Azure Function logs**: Review logs to identify any errors or issues during the authentication process.
 - **Validate encryption**: Ensure that passwords are encrypted end-to-end and never exposed in logs or error messages.
 
-If you encounter issues during testing, see [Troubleshoot your custom authentication extension](../../identity-platform/custom-extension-troubleshoot) for guidance on common problems and solutions.
+If you encounter issues during testing, see [Troubleshoot your custom authentication extension](../../identity-platform/custom-extension-troubleshoot.md) for guidance on common problems and solutions.
 
 ## Known issues
 
@@ -1071,4 +1071,4 @@ Deploy JIT migration components in a secure identity subscription with limited R
 
 ## Complete validation and cutover
 
-After you complete JIT password migration setup and testing, return to the migrate guide to validate end-to-end authentication flows and plan your application cutover: [Stage 4: Validate, monitor, and plan cutover](migrate-from-b2c-to-external-id#stage-4-validate-monitor-and-plan-cutover).
+After you complete JIT password migration setup and testing, return to the migrate guide to validate end-to-end authentication flows and plan your application cutover: [Stage 4: Validate, monitor, and plan cutover](migrate-from-b2c-to-external-id.md#stage-4-validate-monitor-and-plan-cutover).

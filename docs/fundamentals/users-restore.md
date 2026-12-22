@@ -57,13 +57,13 @@ You can see all the users that were deleted less than 30 days ago. These users c
 
 ### To view your restorable users
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**, and then select **Deleted users**.
 
     If you don't see **Deleted users**, use the Microsoft Entra admin center search box to search for and select **Deleted users**.
 3. Review the list of users that are available to restore.
 
-    [![Screenshot of the Users - Deleted users page, with users that can still be restored.](media/users-restore/users-deleted-users-view-restorable.png)](media/users-restore/users-deleted-users-view-restorable.png#lightbox)
+    [![Screenshot of the Users - Deleted users page, with users that can still be restored.](https://learn.microsoft.com/en-us/entra/fundamentals/media/users-restore/users-deleted-users-view-restorable.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/users-restore/users-deleted-users-view-restorable.png#lightbox)
 
 ## Restore a recently deleted user
 
@@ -78,7 +78,7 @@ Once a user is restored, licenses that were assigned to the user at the time of 
 1. On the **Deleted users** page, search for and select one of the available users. For example, *Mary Parker*.
 2. Select **Restore user**.
 
-    [![Screenshot of the Users - Deleted users page, with Restore user option highlighted.](media/users-restore/users-deleted-users-restore-user.png)](media/users-restore/users-deleted-users-restore-user.png#lightbox)
+    [![Screenshot of the Users - Deleted users page, with Restore user option highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/users-restore/users-deleted-users-restore-user.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/users-restore/users-deleted-users-restore-user.png#lightbox)
 
 ## Permanently delete a user
 
@@ -86,11 +86,11 @@ You can permanently delete a user from your organization without waiting the 30 
 
 Note
 
-If you permanently delete a user by mistake, you have to create a new user and manually enter all the previous information. For more information about creating a new user, see [Add or delete users](how-to-create-delete-users).
+If you permanently delete a user by mistake, you have to create a new user and manually enter all the previous information. For more information about creating a new user, see [Add or delete users](how-to-create-delete-users.md).
 
 ### To permanently delete a user
 
 1. On the **Deleted users** page, search for and select one of the available users. For example, *Rae Huff*.
 2. Select **Delete permanently**.
 
-    [![Screenshot of the Users - Deleted users page, with Delete user option highlighted.](media/users-restore/users-deleted-users-permanent-delete-user.png)](media/users-restore/users-deleted-users-permanent-delete-user.png#lightbox)
+    [![Screenshot of the Users - Deleted users page, with Delete user option highlighted.](https://learn.microsoft.com/en-us/entra/fundamentals/media/users-restore/users-deleted-users-permanent-delete-user.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/users-restore/users-deleted-users-permanent-delete-user.png#lightbox)

@@ -42,9 +42,9 @@ When you assign a group to an application, only users in the group have access. 
 
 Group-based assignment requires Microsoft Entra ID P1 or P2 edition. Nested group memberships aren't currently supported. For more licensing requirements for the features discussed in this article, see the [Microsoft Entra pricing page](https://azure.microsoft.com/pricing/details/active-directory).
 
-For greater control, certain types of enterprise applications can be configured to require user assignment. For more information on requiring user assignment for an app, see [Manage access to an application](what-is-access-management#requiring-user-assignment-for-an-app). Applications that require users to be assigned to the application must have their permissions consented by an administrator, even if the user consent policies for your directory would otherwise allow a user to consent on behalf of themselves.
+For greater control, certain types of enterprise applications can be configured to require user assignment. For more information on requiring user assignment for an app, see [Manage access to an application](what-is-access-management.md#requiring-user-assignment-for-an-app). Applications that require users to be assigned to the application must have their permissions consented by an administrator, even if the user consent policies for your directory would otherwise allow a user to consent on behalf of themselves.
 
-Prior to integration with Microsoft Entra, your application may already have one or more users. Using the account discovery functionality, you can generate a report of all the users in your application, identify which users have matching accounts in Entra, and which users are local to your application with one click. Learn more about the account discovery functionality [here](../app-provisioning/how-to-account-discovery). This enables you to simplify onboarding to Entra, while also periodically monitoring for unauthorized access.
+Prior to integration with Microsoft Entra, your application may already have one or more users. Using the account discovery functionality, you can generate a report of all the users in your application, identify which users have matching accounts in Entra, and which users are local to your application with one click. Learn more about the account discovery functionality [here](../app-provisioning/how-to-account-discovery.md). This enables you to simplify onboarding to Entra, while also periodically monitoring for unauthorized access.
 
 Note
 
@@ -68,12 +68,12 @@ To assign users to an enterprise application, you need:
 
 To assign a user or group account to an enterprise application:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Enter the name of the existing application in the search box, and then select the application from the search results.
 4. Select **Users and groups**, and then select **Add user/group**.
 
-    ![Assign user account to an application in your Microsoft Entra tenant.](media/add-application-portal-assign-users/assign-user.png)
+    ![Assign user account to an application in your Microsoft Entra tenant.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/add-application-portal-assign-users/assign-user.png)
 5. On the **Add Assignment** pane, select **None Selected** under **Users and groups**.
 6. Search for and select the user or group that you want to assign to the application. For example, `contosouser1@contoso.com` or `contosoteam1@contoso.com`.
 7. Select **Select**.
@@ -92,7 +92,7 @@ To assign a user or group account to an enterprise application:
 
 ## Assign users and groups to an application using Microsoft Entra PowerShell
 
-1. Sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Use the following script to assign a user to an application:
 
     ```powershell
@@ -158,7 +158,7 @@ To assign a group to an enterprise app, replace `Get-EntraUser` with `Get-EntraG
 ## Unassign users and groups from an application using Microsoft Entra PowerShell
 
 1. Open an elevated Windows PowerShell command prompt.
-2. Sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+2. Sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 3. Use the following script to remove a user and role from an application.
 
     ```powershell
@@ -209,7 +209,7 @@ $assignments | ForEach-Object {
 ## Assign users and groups to an application using Microsoft Graph PowerShell
 
 1. Open an elevated Windows PowerShell command prompt.
-2. Run `Connect-MgGraph -Scopes "Application.ReadWrite.All", "AppRoleAssignment.ReadWrite.All"` and sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+2. Run `Connect-MgGraph -Scopes "Application.ReadWrite.All", "AppRoleAssignment.ReadWrite.All"` and sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 3. Use the following script to assign a user to an application:
 
     ```powershell
@@ -287,12 +287,12 @@ This example assigns the user Britta Simon to the Microsoft Workplace Analytics 
 
 To assign a group to an enterprise app, replace `Get-MgUser` with `Get-MgGroup` and replace `New-MgUserAppRoleAssignment` with `New-MgGroupAppRoleAssignment`.
 
-For more information on how to assign a group to an application role, see the documentation for [New-MgGroupAppRoleAssignment](/en-us/powershell/module/microsoft.graph.applications/new-mggroupapproleassignment).
+For more information on how to assign a group to an application role, see the documentation for [New-MgGroupAppRoleAssignment](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/new-mggroupapproleassignment).
 
 ## Unassign users and groups from an application using Microsoft Graph PowerShell
 
 1. Open an elevated Windows PowerShell command prompt.
-2. Run `Connect-MgGraph -Scopes "Application.ReadWrite.All", "AppRoleAssignment.ReadWrite.All"` and sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+2. Run `Connect-MgGraph -Scopes "Application.ReadWrite.All", "AppRoleAssignment.ReadWrite.All"` and sign in as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 3. Get the user and the service principal
 
     ```powershell
@@ -332,7 +332,7 @@ $assignments | ForEach-Object {
 
 ## Assign users and groups to an application using Microsoft Graph API
 
-1. To assign users and groups to an application, sign in to [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer)as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. To assign users and groups to an application, sign in to [Graph Explorer](https://developer.microsoft.com/graph/graph-explorer)as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 
     You need to consent to the following permissions:
 

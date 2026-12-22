@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Blinq single sign-on (SSO) enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Blinq into Microsoft Entra ID, you need to add Blinq from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Blinq** in the search box.
 4. Select **Blinq** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Blinq
 
@@ -91,12 +91,12 @@ To configure and test Microsoft Entra SSO with Blinq, perform the following step
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Blinq** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows how to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows how to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type the URL: `https://auth.blinq.me/`
@@ -110,21 +110,21 @@ Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin ce
     These values aren't real. Update these values with the actual Reply URL and Sign on URL. Contact [Blinq support team](mailto:support@blinq.me) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section in the Microsoft Entra admin center.
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/certificatebase64.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Blinq** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Screenshot shows to copy configuration URLs.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration URLs.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Blinq SSO
 
 1. Log in to Blinq company site as an administrator.
 2. Go to **My Team** &gt; **Team Settings** &gt; **Integrations** and perform the following steps:
 
-    ![Screenshot shows the Configuration.](media/blinq-tutorial/settings.png)
+    ![Screenshot shows the Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/blinq-tutorial/settings.png)
 
     1. In the **Identity Provider Entity ID** textbox, paste the **Microsoft Entra Identifier** value, which you have copied from the Microsoft Entra admin center.
     2. In the **Single Sign On URL** text box, paste the **Login URL** value, which you have copied from the Microsoft Entra admin center.
@@ -138,10 +138,10 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 1. In a different web browser window, sign into Blinq website as an administrator.
 2. Go to **Team members** and select **Add team member +**.
 
-    ![Screenshot shows how to add New User.](media/blinq-tutorial/user.png)
+    ![Screenshot shows how to add New User.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/blinq-tutorial/user.png)
 3. Perform the following steps in the below page.
 
-    ![Screenshot shows a New User section where you enter user information.](media/blinq-tutorial/profile.png)
+    ![Screenshot shows a New User section where you enter user information.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/blinq-tutorial/profile.png)
 
     1. In the **Email** textbox, enter a valid emailaddress of the user.
     2. Invite as **Member** or **Administrator** from the drop-down according to your organization requirement.

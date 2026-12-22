@@ -41,7 +41,7 @@ In this article, you learn how to integrate InstaVR Viewer with Microsoft Entra 
 - You can enable your users to be automatically signed-in to InstaVR Viewer (Single Sign-On) with their Microsoft Entra accounts.
 - You can manage your accounts in one central location.
 
-If you want to know more details about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on). If you don't have an Azure subscription, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
+If you want to know more details about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on.md). If you don't have an Azure subscription, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
 
 ## Prerequisites
 
@@ -49,9 +49,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - InstaVR Viewer single sign-on enabled subscription
 
@@ -68,11 +68,11 @@ To configure the integration of InstaVR Viewer into Microsoft Entra ID, you need
 
 **To add InstaVR Viewer from the gallery, perform the following steps:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the search box, type **InstaVR Viewer**, select **InstaVR Viewer** from result panel then select **Add** button to add the application.
 
-    ![InstaVR Viewer in the results list](common/search-new-app.png)
+    ![InstaVR Viewer in the results list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 
 ## Configure and test Microsoft Entra single sign-on
 
@@ -93,19 +93,19 @@ In this section, you enable Microsoft Entra single sign-on.
 
 To configure Microsoft Entra single sign-on with InstaVR Viewer, perform the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **InstaVR Viewer** application integration page, select **Single sign-on**.
 
-    ![Configure single sign-on link](common/select-sso.png)
+    ![Configure single sign-on link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-sso.png)
 3. On the **Select a Single sign-on method** dialog, select **SAML/WS-Fed** mode to enable single sign-on.
 
-    ![Single sign-on select mode](common/select-saml-option.png)
+    ![Single sign-on select mode](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-saml-option.png)
 4. On the **Set up Single Sign-On with SAML** page, select **Edit** icon to open **Basic SAML Configuration** dialog.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
-    ![InstaVR Viewer Domain and URLs single sign-on information](common/sp-identifier.png)
+    ![InstaVR Viewer Domain and URLs single sign-on information](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/sp-identifier.png)
 
     a. In the **Sign on URL** text box, type a URL using the following pattern: `https://console.instavr.co/auth/saml/login/<WEBPackagedURL>`
 
@@ -120,10 +120,10 @@ To configure Microsoft Entra single sign-on with InstaVR Viewer, perform the fol
     The Identifier value isn't real. Update this value with the actual Identifier value which is explained later in this article.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** and **Federation Metadata File** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadata-certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadata-certificatebase64.png)
 7. On the **Set up InstaVR Viewer** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
     a. Login URL
 
@@ -136,10 +136,10 @@ To configure Microsoft Entra single sign-on with InstaVR Viewer, perform the fol
 1. Open a new web browser window and log into your InstaVR Viewer company site as an administrator.
 2. Select **User Icon** and select **Account**.
 
-    ![Screenshot shows your InstaVR Viewer site with a user selected.](media/instavr-viewer-tutorial/tutorial-instavr-viewer-account.png)
+    ![Screenshot shows your InstaVR Viewer site with a user selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/instavr-viewer-tutorial/tutorial-instavr-viewer-account.png)
 3. Scroll down to the **SAML Auth** and perform the following steps:
 
-    ![Screenshot shows the SAML Auth page where you can enter the values described in this step.](media/instavr-viewer-tutorial/tutorial-instavr-viewer-configure.png)
+    ![Screenshot shows the SAML Auth page where you can enter the values described in this step.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/instavr-viewer-tutorial/tutorial-instavr-viewer-configure.png)
 
     a. In the **SSO URL** textbox, paste the **Login URL** value, which you copied previously.
 
@@ -155,7 +155,7 @@ To configure Microsoft Entra single sign-on with InstaVR Viewer, perform the fol
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ### Create InstaVR Viewer test user
 
@@ -166,11 +166,11 @@ In this section, a user called Britta Simon is created in InstaVR Viewer. InstaV
 1. Open a new web browser window and log into your InstaVR Viewer company site as an administrator.
 2. Select **Package** from the left navigation panel and select **Make package for Web**.
 
-    ![Screenshot shows InstaVR Viewer company site with Select Package and Make package for Web selected.](media/instavr-viewer-tutorial/tutorial-instavr-viewer-testing1.png)
+    ![Screenshot shows InstaVR Viewer company site with Select Package and Make package for Web selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/instavr-viewer-tutorial/tutorial-instavr-viewer-testing1.png)
 3. Select **Download**.
 
-    ![Screenshot shows the Download icon selected.](media/instavr-viewer-tutorial/tutorial-instavr-viewer-testing2.png)
+    ![Screenshot shows the Download icon selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/instavr-viewer-tutorial/tutorial-instavr-viewer-testing2.png)
 4. Select **Open Hosted Page** after that it's redirected to Microsoft Entra ID for login.
 
-    ![Screenshot shows Open Hosted Page selected.](media/instavr-viewer-tutorial/tutorial-instavr-viewer-testing3.png)
+    ![Screenshot shows Open Hosted Page selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/instavr-viewer-tutorial/tutorial-instavr-viewer-testing3.png)
 5. Enter your Microsoft Entra credentials to successfully login to the Microsoft Entra ID via SSO.

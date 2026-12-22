@@ -43,7 +43,7 @@ This guide shows you how to connect Snowflake to Microsoft Entra ID Governance, 
 
 - Discover existing Snowflake roles for centralized access governance in Microsoft Entra ID Governance.
 - Govern access to Snowflake account, database, and application roles through access packages.
-- [Automate user provisioning and deprovisioning in Snowflake](../identity/saas-apps/snowflake-provisioning-tutorial).
+- [Automate user provisioning and deprovisioning in Snowflake](../identity/saas-apps/snowflake-provisioning-tutorial.md).
 
 Important
 
@@ -53,7 +53,7 @@ Importing and direct governance of Snowflake account, database, and application 
 
 ## Prerequisites
 
-- This feature requires [Microsoft Entra ID Governance licenses](licensing-fundamentals).
+- This feature requires [Microsoft Entra ID Governance licenses](licensing-fundamentals.md).
 - A Snowflake account. Microsoft recommends piloting with a non-production Snowflake account during preview.
 - Access to a Snowflake user with the `ACCOUNTADMIN` role.
 - The Microsoft Entra administrative roles required for your tasks.
@@ -129,17 +129,17 @@ Configure provisioning and run discovery on the selected Snowflake enterprise ap
 
 Use the Snowflake enterprise application from the Microsoft Entra application gallery.
 
-If you already have a Snowflake gallery application for the account you're governing, reuse it, including any existing single sign-on (SSO) and user provisioning configuration. Make sure you're an [owner of that enterprise application](../identity/enterprise-apps/assign-app-owners).
+If you already have a Snowflake gallery application for the account you're governing, reuse it, including any existing single sign-on (SSO) and user provisioning configuration. Make sure you're an [owner of that enterprise application](../identity/enterprise-apps/assign-app-owners.md).
 
 If you don't have an application for that Snowflake account, add one:
 
-1. Sign in to the Microsoft Entra admin center as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the Microsoft Entra admin center as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Open **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In **Add from the gallery**, search for **Snowflake**.
 4. Select **Snowflake** and add the application to your tenant.
-5. Make sure the administrator who will configure governance connectivity is an [owner of the application](../identity/enterprise-apps/assign-app-owners).
+5. Make sure the administrator who will configure governance connectivity is an [owner of the application](../identity/enterprise-apps/assign-app-owners.md).
 
-For more information, see [Add Snowflake from the gallery](../identity/saas-apps/snowflake-tutorial#add-snowflake-from-the-gallery). Use the same enterprise application throughout the remaining steps.
+For more information, see [Add Snowflake from the gallery](../identity/saas-apps/snowflake-tutorial.md#add-snowflake-from-the-gallery). Use the same enterprise application throughout the remaining steps.
 
 ### Configure and start discovery
 
@@ -152,18 +152,18 @@ These credentials let Microsoft Entra ID Governance retrieve Snowflake users, ro
     - **API token**: The token generated when you prepared Snowflake for discovery.
     - **Warehouse**: The warehouse specified in the preparation script. The warehouse name is case-sensitive.
 
-    [![Screenshot of Snowflake discovery and identity governance connectivity settings with Tenant URL, API token, and Warehouse fields.](media/tutorial-dynamic-permissions-prevent-excessive-permissions/configure-snowflake-discovery-connection.png)](media/tutorial-dynamic-permissions-prevent-excessive-permissions/configure-snowflake-discovery-connection.png#lightbox)
+    [![Screenshot of Snowflake discovery and identity governance connectivity settings with Tenant URL, API token, and Warehouse fields.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-dynamic-permissions-prevent-excessive-permissions/configure-snowflake-discovery-connection.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-dynamic-permissions-prevent-excessive-permissions/configure-snowflake-discovery-connection.png#lightbox)
 3. Select **Save**.
 4. In the selected Snowflake enterprise application, open **Provisioning** &gt; **Discover identities**.
 5. On the discovery page, select **Discover identities** to start the process. Discovery can take several hours to complete. For the initial run, allow discovery to run overnight. To view the discovery report, complete Configure and start provisioning to create the provisioning job and ensure attribute mappings are present. The discovery report requires attribute mappings to display.
 
-    [![Screenshot of the Snowflake enterprise application with Discover identities highlighted in the left navigation and toolbar.](media/tutorial-dynamic-permissions-prevent-excessive-permissions/discover-snowflake-identities.png)](media/tutorial-dynamic-permissions-prevent-excessive-permissions/discover-snowflake-identities.png#lightbox)
+    [![Screenshot of the Snowflake enterprise application with Discover identities highlighted in the left navigation and toolbar.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-dynamic-permissions-prevent-excessive-permissions/discover-snowflake-identities.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-dynamic-permissions-prevent-excessive-permissions/discover-snowflake-identities.png#lightbox)
 
 ### Configure and start provisioning
 
 Configure provisioning on the selected Snowflake enterprise application. If provisioning is already configured, review its settings and test the connection instead of creating another configuration.
 
-1. Follow [Configure Snowflake for automatic user provisioning with Microsoft Entra ID](../identity/saas-apps/snowflake-provisioning-tutorial) to prepare Snowflake and configure provisioning on that enterprise application.
+1. Follow [Configure Snowflake for automatic user provisioning with Microsoft Entra ID](../identity/saas-apps/snowflake-provisioning-tutorial.md) to prepare Snowflake and configure provisioning on that enterprise application.
 2. In the provisioning configuration, test the connection and review the attribute mappings and provisioning scope.
 3. After configuring provisioning, check the **Job ID** on the provisioning **Overview** page. Confirm that it begins with `snowFlake` rather than `scim` to verify you're using the Snowflake gallery application.
 4. On the provisioning **Overview** page, confirm that the provisioning job has been started. If it hasn't, select **Start provisioning**.
@@ -175,11 +175,11 @@ Enable permission remediation on the catalog where you'll add Snowflake resource
 This setting applies to every supported resource in the catalog that has connectivity configured. Snowflake is currently the only supported application.
 
 1. As at least an Identity Governance Administrator, open the Microsoft Entra admin center through https://aka.ms/SnowflakeGovernance and sign in. Use this link to include the required preview feature flag in the URL.
-2. If you don't have a catalog for Snowflake, [create a catalog](entitlement-management-catalog-create#create-a-catalog).
+2. If you don't have a catalog for Snowflake, [create a catalog](entitlement-management-catalog-create.md#create-a-catalog).
 3. Open **ID Governance** &gt; **Dynamic permissions (preview)**.
 4. On **Resources**, choose **Enable dynamic permissions**.
 
-    [![Screenshot of the Dynamic permissions Resources page with the Enable dynamic permissions button highlighted.](media/dynamic-permissions-manage-catalog-settings/enable-dynamic-permissions.png)](media/dynamic-permissions-manage-catalog-settings/enable-dynamic-permissions.png#lightbox)
+    [![Screenshot of the Dynamic permissions Resources page with the Enable dynamic permissions button highlighted.](https://learn.microsoft.com/en-us/entra/id-governance/media/dynamic-permissions-manage-catalog-settings/enable-dynamic-permissions.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/dynamic-permissions-manage-catalog-settings/enable-dynamic-permissions.png#lightbox)
 5. Choose the catalog where you want permission remediation enabled.
 6. Review the information and change **Permission remediation** to **Enabled**.
 7. Confirm by selecting **Enable dynamic permissions**.
@@ -208,7 +208,7 @@ The Snowflake administrator needs catalog administration rights and the required
 
     If the **Resource Type** dropdown doesn't appear, see Resource Type doesn't appear in the Select applications pane.
 
-    [![Screenshot of the Select applications pane showing App-local database (Preview) and discovered Snowflake databases.](media/entitlement-management-snowflake-configure/select-snowflake-database.png)](media/entitlement-management-snowflake-configure/select-snowflake-database.png#lightbox)
+    [![Screenshot of the Select applications pane showing App-local database (Preview) and discovered Snowflake databases.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-snowflake-configure/select-snowflake-database.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-snowflake-configure/select-snowflake-database.png#lightbox)
 8. To add a Snowflake application, repeat these steps using the same enterprise application. In **Resource Type**, select **App-local application (Preview)**, select the Snowflake application you want to govern, and select **Select**, then **Add**.
 
 Discovery must be working and the required preview feature flag must be present in the URL for **Resource Type** to appear.
@@ -221,11 +221,11 @@ Create one access package containing both the enterprise application's **User** 
 
 When a user receives the access package, the **User** app role creates an assignment to the Snowflake enterprise application in Microsoft Entra ID. The provisioning service uses that application assignment to provision the user into Snowflake. The database roles grant access within Snowflake.
 
-[![Diagram of one access package containing the User app role for identity provisioning and selected Snowflake roles for access.](media/entitlement-management-snowflake-configure/snowflake-identity-and-role-access.png)](media/entitlement-management-snowflake-configure/snowflake-identity-and-role-access.png#lightbox)
+[![Diagram of one access package containing the User app role for identity provisioning and selected Snowflake roles for access.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-snowflake-configure/snowflake-identity-and-role-access.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-snowflake-configure/snowflake-identity-and-role-access.png#lightbox)
 
 For group-managed account roles, see Choose one assignment path for each account role.
 
-1. Open the Microsoft Entra admin center through https://aka.ms/SnowflakeGovernance to include the required preview feature flag in the URL. Follow [Create an access package](entitlement-management-access-package-create) to start the creation process in that session.
+1. Open the Microsoft Entra admin center through https://aka.ms/SnowflakeGovernance to include the required preview feature flag in the URL. Follow [Create an access package](entitlement-management-access-package-create.md) to start the creation process in that session.
 2. On **Basics**, enter the package name and description, and select the catalog.
 3. Select **Next: Resource roles**.
 4. Select **Applications** to open the **Select applications** pane.
@@ -239,17 +239,17 @@ For group-managed account roles, see Choose one assignment path for each account
 10. In **Application**, select the same Snowflake enterprise application. In **Resource Type**, select **App-local database (Preview)**.
 11. Select the database in the results, then select **Select**.
 
-    [![Screenshot of the Select applications pane with a Snowflake database selected for an access package.](media/entitlement-management-snowflake-configure/add-snowflake-database-to-package.png)](media/entitlement-management-snowflake-configure/add-snowflake-database-to-package.png#lightbox)
+    [![Screenshot of the Select applications pane with a Snowflake database selected for an access package.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-snowflake-configure/add-snowflake-database-to-package.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-snowflake-configure/add-snowflake-database-to-package.png#lightbox)
 12. In the database resource row, choose the Snowflake role from the **Role** dropdown. Repeat the resource-selection steps for any additional resources and roles required in the same package.
 
     Snowflake database and application roles are labeled **App-local role**. To include a Snowflake application role, add the application resource to the catalog and then to this package, and choose its role from the resource row's **Role** dropdown. Keep the enterprise application's **User** app role in the same package.
 
-    [![Screenshot of a Snowflake database resource row with an App-local role available in the Role dropdown.](media/entitlement-management-snowflake-configure/select-snowflake-database-role.png)](media/entitlement-management-snowflake-configure/select-snowflake-database-role.png#lightbox)
+    [![Screenshot of a Snowflake database resource row with an App-local role available in the Role dropdown.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-snowflake-configure/select-snowflake-database-role.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-snowflake-configure/select-snowflake-database-role.png#lightbox)
 13. Confirm that **Resource roles** includes both the enterprise application's **User** app role and the selected Snowflake roles, including the optional test role if you're using it.
 14. Continue to **Requests** and configure who can receive the package and any required approvals. To have a Snowflake resource owner approve requests, designate that person as an approver in the policy; a catalog role isn't required for approval.
 15. Configure the assignment lifecycle and finish creating the package. To test user requests, use a policy that lets the test user request access. To test administrator assignments, use a policy that permits direct assignments.
 
-For an existing package, use [Add or remove resource roles](entitlement-management-access-package-resources).
+For an existing package, use [Add or remove resource roles](entitlement-management-access-package-resources.md).
 
 ## Test Snowflake access and removal
 
@@ -259,8 +259,8 @@ Before broader deployment, use a dedicated Microsoft Entra test user to test the
 
 Choose one assignment path:
 
-- **My Access:** Have an eligible test user [request the access package](entitlement-management-request-access). Complete any required approvals and check **Request history** for status.
-- **Administrator assignment:**[Add an assignment](entitlement-management-access-package-assignments) using a policy that permits direct assignment and for which the test user is eligible.
+- **My Access:** Have an eligible test user [request the access package](entitlement-management-request-access.md). Complete any required approvals and check **Request history** for status.
+- **Administrator assignment:**[Add an assignment](entitlement-management-access-package-assignments.md) using a policy that permits direct assignment and for which the test user is eligible.
 
 ### Verify access in Snowflake
 
@@ -268,7 +268,7 @@ An approved request alone doesn't confirm access in Snowflake.
 
 1. Confirm that the access package assignment completed without resource delivery errors.
 2. Open the Snowflake enterprise application and select **Users and groups**. Verify that the test user is assigned either directly or through membership in a group assigned to the enterprise application.
-3. View the [provisioning logs](../identity/monitoring-health/concept-provisioning-logs) filtered for the test user. Logs might take a few minutes to appear. Have a Snowflake administrator confirm that the corresponding user exists in Snowflake.
+3. View the [provisioning logs](../identity/monitoring-health/concept-provisioning-logs.md) filtered for the test user. Logs might take a few minutes to appear. Have a Snowflake administrator confirm that the corresponding user exists in Snowflake.
 4. Have a Snowflake administrator verify the user's role access on the selected resource. For the optional test role, run:
 
     ```sql
@@ -282,7 +282,7 @@ An approved request alone doesn't confirm access in Snowflake.
 
 Remove the test assignment and check the resulting access in Snowflake.
 
-1. Remove the test assignment by using [Remove an assignment](entitlement-management-access-package-assignments#remove-an-assignment).
+1. Remove the test assignment by using [Remove an assignment](entitlement-management-access-package-assignments.md#remove-an-assignment).
 2. Verify that package-delivered access was removed. For the optional test role, run `SHOW GRANTS OF ROLE ENTRA_GOV_TEST_ROLE;` again and confirm that the grant to the test user is absent. Account for access that remains through other grants or role inheritance.
 
 For group-provisioned account roles, also check group membership and the selected assignment path.
@@ -291,7 +291,7 @@ For group-provisioned account roles, also check group membership and the selecte
 
 After verifying removal, clean up only resources created for this test.
 
-1. [Remove the test role from the access package](entitlement-management-access-package-resources#remove-resource-roles).
+1. [Remove the test role from the access package](entitlement-management-access-package-resources.md#remove-resource-roles).
 2. If you created `ENTRA_GOV_TEST_ROLE`, have its owner delete it:
 
     ```sql
@@ -299,7 +299,7 @@ After verifying removal, clean up only resources created for this test.
     ```
 
     See [DROP ROLE](https://docs.snowflake.com/en/sql-reference/sql/drop-role).
-3. Remove the dedicated test user's remaining test package assignments, if any, and follow your configured [provisioning lifecycle](../identity/saas-apps/snowflake-provisioning-tutorial) for user deprovisioning. Don't delete an existing user or remove assignments needed for other work.
+3. Remove the dedicated test user's remaining test package assignments, if any, and follow your configured [provisioning lifecycle](../identity/saas-apps/snowflake-provisioning-tutorial.md) for user deprovisioning. Don't delete an existing user or remove assignments needed for other work.
 
 ## Plan Snowflake access governance
 
@@ -331,8 +331,8 @@ Before creating Snowflake role-access packages, check whether Microsoft Entra gr
 
 For example, if the **Team A reporting** group is provisioned to Snowflake, its members receive access through the corresponding account role. If discovery also lists that role, continue governing access through the group's membership. Don't also assign the same role through a Snowflake role-access package.
 
-1. Identify the account roles you intend to govern and whether each has a source Microsoft Entra group. Review the [group mappings and provisioning scope](../identity/saas-apps/snowflake-provisioning-tutorial#step-5-configure-automatic-user-provisioning-to-snowflake), provisioning logs, and corresponding Snowflake roles. Don't rely on matching display names alone.
-2. For roles already managed through Microsoft Entra group provisioning, govern membership in the source group. To use entitlement management, add the group to a catalog and include its **Member** resource role in an access package. Use a group whose membership entitlement management can update; see [Add a group or team resource role](entitlement-management-access-package-resources#add-a-group-or-team-resource-role). Don't also include the corresponding Snowflake account role as another assignment path.
+1. Identify the account roles you intend to govern and whether each has a source Microsoft Entra group. Review the [group mappings and provisioning scope](../identity/saas-apps/snowflake-provisioning-tutorial.md#step-5-configure-automatic-user-provisioning-to-snowflake), provisioning logs, and corresponding Snowflake roles. Don't rely on matching display names alone.
+2. For roles already managed through Microsoft Entra group provisioning, govern membership in the source group. To use entitlement management, add the group to a catalog and include its **Member** resource role in an access package. Use a group whose membership entitlement management can update; see [Add a group or team resource role](entitlement-management-access-package-resources.md#add-a-group-or-team-resource-role). Don't also include the corresponding Snowflake account role as another assignment path.
 3. For account roles not managed through Microsoft Entra group provisioning, use the Snowflake account role in a role-access package. Coordinate with the application administrator before introducing group provisioning for that same role.
 4. Record the selected assignment path and the administrator responsible for it. Before moving an existing role from group-based provisioning to Snowflake role-access packages, validate assignment and removal behavior in a test environment and plan the transition with the application and Snowflake administrators.
 
@@ -347,12 +347,12 @@ Use these roles for the tasks you perform.
 | Role | Tasks |
 | --- | --- |
 | **Application Administrator** | - Add the application from the gallery. |
-| **Application owner** | - [Configure user provisioning](../identity/saas-apps/snowflake-provisioning-tutorial#step-5-configure-automatic-user-provisioning-to-snowflake). |
-| **Identity Governance Administrator** | - [Create catalogs](entitlement-management-catalog-create#create-a-catalog). |
-| **Catalog creator** | - [Create catalogs](entitlement-management-catalog-create#create-a-catalog). |
-| **Catalog owner** | - [Add resources to a catalog](entitlement-management-delegate#required-roles-to-add-resources-to-a-catalog), with ownership of the Snowflake enterprise application.<br>- [Configure access packages and policies](entitlement-management-access-package-create).<br>- [Add and remove access package assignments](entitlement-management-access-package-assignments). |
-| **Access package manager** | - [Configure access packages and policies](entitlement-management-access-package-create).<br>- [Add and remove access package assignments](entitlement-management-access-package-assignments). |
-| **Access package assignment manager** | - [Add and remove access package assignments](entitlement-management-access-package-assignments). |
+| **Application owner** | - [Configure user provisioning](../identity/saas-apps/snowflake-provisioning-tutorial.md#step-5-configure-automatic-user-provisioning-to-snowflake). |
+| **Identity Governance Administrator** | - [Create catalogs](entitlement-management-catalog-create.md#create-a-catalog). |
+| **Catalog creator** | - [Create catalogs](entitlement-management-catalog-create.md#create-a-catalog). |
+| **Catalog owner** | - [Add resources to a catalog](entitlement-management-delegate.md#required-roles-to-add-resources-to-a-catalog), with ownership of the Snowflake enterprise application.<br>- [Configure access packages and policies](entitlement-management-access-package-create.md).<br>- [Add and remove access package assignments](entitlement-management-access-package-assignments.md). |
+| **Access package manager** | - [Configure access packages and policies](entitlement-management-access-package-create.md).<br>- [Add and remove access package assignments](entitlement-management-access-package-assignments.md). |
+| **Access package assignment manager** | - [Add and remove access package assignments](entitlement-management-access-package-assignments.md). |
 
 ### Manage access centrally
 
@@ -365,14 +365,14 @@ Use this model when the Snowflake administrator manages the Snowflake access pac
 | **Snowflake resource owner** | None | Approve requests when designated in a package policy |
 | **Snowflake user** | None | Request packages for which the user is eligible |
 
-1. **Central IT team:** Create a catalog and assign the Snowflake administrator as a [Catalog owner](entitlement-management-catalog-create#add-more-catalog-owners) and an owner of the Snowflake enterprise application.
+1. **Central IT team:** Create a catalog and assign the Snowflake administrator as a [Catalog owner](entitlement-management-catalog-create.md#add-more-catalog-owners) and an owner of the Snowflake enterprise application.
 2. **Snowflake administrator:** Add the enterprise application to the catalog for its **User** app role and any required account roles. Add each database or Snowflake application that provides the required database or application roles.
 3. **Snowflake administrator:** Create the access packages in that catalog, including **User** alongside the required Snowflake roles. Configure eligible requestors, approvals, and assignment duration.
-4. **Snowflake administrator:** Where resource-owner approval is needed, [designate the Snowflake resource owner as an approver](entitlement-management-access-package-approval-policy) in the corresponding package policy.
+4. **Snowflake administrator:** Where resource-owner approval is needed, [designate the Snowflake resource owner as an approver](entitlement-management-access-package-approval-policy.md) in the corresponding package policy.
 
 ## Use access packages alongside dynamic permissions
 
-Access packages and [dynamic permissions](dynamic-permissions-overview) provide complementary governance experiences. Access packages use the catalog resources that provide the required roles.
+Access packages and [dynamic permissions](dynamic-permissions-overview.md) provide complementary governance experiences. Access packages use the catalog resources that provide the required roles.
 
 For dynamic permissions, onboard the enterprise application representing the Snowflake account. You don't need to add individual Snowflake resources separately to a catalog for that model.
 
@@ -404,7 +404,7 @@ If **Resource Type** is missing, ask the application and licensing administrator
 - **Preview URL:** Open the Microsoft Entra admin center through https://aka.ms/SnowflakeGovernance, then reopen the catalog or access package. The link adds the required preview feature flag to the URL.
 - **Dynamic permissions:** Confirm that dynamic permissions is enabled on the selected catalog. See Enable dynamic permissions remediation for a catalog.
 - **Discovery:** Review governance connectivity by following Configure and start discovery. In the selected enterprise application, open **Provisioning** &gt; **Discover identities** to check discovery progress. Check discovered resources in the **Select applications** pane and roles in the access package's **Role** dropdown.
-- **Licensing:** Check active products and prerequisites against [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+- **Licensing:** Check active products and prerequisites against [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 - **Provisioning job:** Confirm that the Snowflake enterprise application has an active provisioning job and that you've started it.
 - **License changes:** If the tenant previously had the required license, include that context when investigating.
 
@@ -440,9 +440,9 @@ Use the **User** application role for identity provisioning and a Snowflake role
 
 If the user account is missing from Snowflake, verify provisioning before troubleshooting role delivery:
 
-1. Open the access package containing the enterprise application's **User** app role, select **Assignments**, and select the user's assignment to review its details. Confirm that delivery completed without errors. See [View access package assignments](entitlement-management-access-package-assignments#view-who-has-an-assignment).
-2. Have the application administrator check whether the user is [in scope for provisioning](../identity/saas-apps/snowflake-provisioning-tutorial#step-4-define-who-is-in-scope-for-provisioning).
-3. Review the user's provisioning results in the [provisioning logs](../identity/monitoring-health/concept-provisioning-logs). Resolve errors by using the [Snowflake provisioning guide](../identity/saas-apps/snowflake-provisioning-tutorial).
+1. Open the access package containing the enterprise application's **User** app role, select **Assignments**, and select the user's assignment to review its details. Confirm that delivery completed without errors. See [View access package assignments](entitlement-management-access-package-assignments.md#view-who-has-an-assignment).
+2. Have the application administrator check whether the user is [in scope for provisioning](../identity/saas-apps/snowflake-provisioning-tutorial.md#step-4-define-who-is-in-scope-for-provisioning).
+3. Review the user's provisioning results in the [provisioning logs](../identity/monitoring-health/concept-provisioning-logs.md). Resolve errors by using the [Snowflake provisioning guide](../identity/saas-apps/snowflake-provisioning-tutorial.md).
 4. Confirm that the corresponding user exists in Snowflake before retrying role delivery.
 
 ### A role assignment isn't delivered
@@ -454,13 +454,13 @@ To view delivery errors for the failed role assignment:
 3. If delivery errors are listed, select the error count to view their details.
 4. Compare the failed resource with the resource and role configured in the package.
 
-For the complete procedure, see [View a request's delivery errors](entitlement-management-troubleshoot#view-a-requests-delivery-errors).
+For the complete procedure, see [View a request's delivery errors](entitlement-management-troubleshoot.md#view-a-requests-delivery-errors).
 
 Check these possible causes and next steps:
 
 - **User and role:** Have the Snowflake administrator verify access in Snowflake for the intended user and resource. That procedure includes an example for the optional test role. Capture the reported delivery error.
 - **Shared databases:** Granting access to shared Snowflake databases isn't supported.
-- **Retry:** After correcting the cause, follow [Reprocess a request](entitlement-management-troubleshoot#reprocess-a-request) if eligible. Avoid replacement assignments while a request is processing.
+- **Retry:** After correcting the cause, follow [Reprocess a request](entitlement-management-troubleshoot.md#reprocess-a-request) if eligible. Avoid replacement assignments while a request is processing.
 
 ### Collect troubleshooting information
 

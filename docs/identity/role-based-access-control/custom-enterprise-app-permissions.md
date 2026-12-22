@@ -43,7 +43,7 @@ Using this feature requires Microsoft Entra ID P1 licenses. To find the right li
 
 ## Enterprise application permissions
 
-For more information about how to use these permissions, see [Assign custom roles to manage enterprise apps](custom-enterprise-apps)
+For more information about how to use these permissions, see [Assign custom roles to manage enterprise apps](custom-enterprise-apps.md)
 
 #### Assigning users or groups to an application
 

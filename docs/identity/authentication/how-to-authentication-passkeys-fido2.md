@@ -39,9 +39,9 @@ For enterprises that use passwords today, passkeys (FIDO2) provide a seamless wa
 
 This article lists requirements and steps to enable passkeys in your organization. After you complete these steps, users in your organization can then register and sign in to their Microsoft Entra account using a passkey stored on a FIDO2 security key, a native or third-party passkey provider, or in Microsoft Authenticator.
 
-For more information about enabling passkeys in Microsoft Authenticator, see [How to enable passkeys in Microsoft Authenticator](how-to-enable-authenticator-passkey).
+For more information about enabling passkeys in Microsoft Authenticator, see [How to enable passkeys in Microsoft Authenticator](how-to-enable-authenticator-passkey.md).
 
-For more information about passkey authentication, see [Support for FIDO2 authentication with Microsoft Entra ID](concept-fido2-compatibility).
+For more information about passkey authentication, see [Support for FIDO2 authentication with Microsoft Entra ID](concept-fido2-compatibility.md).
 
 Note
 
@@ -50,7 +50,7 @@ Microsoft Entra ID currently supports:
 - synced passkeys
 - device-bound passkeys stored on FIDO2 security keys and in Microsoft Authenticator
 
-Passkeys (FIDO2) are available in all Microsoft Entra ID editions, including Microsoft Entra ID Free. No extra licenses are required. For more information, see [Passkeys (FIDO2) authentication method in Microsoft Entra ID](concept-authentication-passkeys-fido2).
+Passkeys (FIDO2) are available in all Microsoft Entra ID editions, including Microsoft Entra ID Free. No extra licenses are required. For more information, see [Passkeys (FIDO2) authentication method in Microsoft Entra ID](concept-authentication-passkeys-fido2.md).
 
 ## Get started
 
@@ -108,9 +108,9 @@ Note
 
 The vendor must ensure that the AAGUID is identical across all substantially identical security keys or passkey (FIDO2) providers made by that vendor, and different (with high probability) from the AAGUIDs of all other types of security keys or passkey (FIDO2) providers. To ensure this, the AAGUID for a given security key model or passkey (FIDO2) provider should be randomly generated. For more information, see [Web Authentication: An API for accessing Public Key Credentials - Level 2 (w3.org)](https://w3c.github.io/webauthn/).
 
-You can work with your passkey vendor to determine the AAGUID of the passkey (FIDO2), or see [FIDO2 security keys eligible for attestation with Microsoft Entra ID](concept-fido2-hardware-vendor#fido2-security-keys-eligible-for-attestation-with-microsoft-entra-id). If the passkey (FIDO2) is already registered, you can find the AAGUID by viewing the authentication method details of the passkey (FIDO2) for the user.
+You can work with your passkey vendor to determine the AAGUID of the passkey (FIDO2), or see [FIDO2 security keys eligible for attestation with Microsoft Entra ID](concept-fido2-hardware-vendor.md#fido2-security-keys-eligible-for-attestation-with-microsoft-entra-id). If the passkey (FIDO2) is already registered, you can find the AAGUID by viewing the authentication method details of the passkey (FIDO2) for the user.
 
-![Screenshot of how to view the AAGUID for a passkey.](media/how-to-enable-passkey-fido2/security-key-aaguid-details.png)
+![Screenshot of how to view the AAGUID for a passkey.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-enable-passkey-fido2/security-key-aaguid-details.png)
 
 ### Passkey profile prerequisites
 
@@ -125,7 +125,7 @@ You can work with your passkey vendor to determine the AAGUID of the passkey (FI
         - Passkey profile with no AAGUIDs: 0.4 KB
         - Passkey profile with 10 AAGUIDs: 0.3 KB
 - Users must complete multifactor authentication (MFA) within the past five minutes before they can register a passkey (FIDO2).
-- Users need an authenticator that supports Microsoft Entra ID's attestation requirements. For more information, see [Microsoft Entra ID attestation for FIDO2 security key vendors](concept-fido2-hardware-vendor).
+- Users need an authenticator that supports Microsoft Entra ID's attestation requirements. For more information, see [Microsoft Entra ID attestation for FIDO2 security key vendors](concept-fido2-hardware-vendor.md).
 
 ### Enable passkey profiles
 
@@ -133,7 +133,7 @@ Note
 
 When you enable passkey profiles, your global passkey (FIDO2) policy settings automatically transfer to a **Default passkey profile**. Up to three passkey profiles, including the **Default passkey profile**, are supported. Support for more passkey profiles is in development.
 
-1. Sign in to the Microsoft Entra admin center as at least an [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the Microsoft Entra admin center as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Security** &gt; **Authentication methods** &gt; **Policies**.
 3. Select **Passkey (FIDO2)**. Select the link in the banner text to opt-in to using passkeys profiles.
 
@@ -141,11 +141,11 @@ When you enable passkey profiles, your global passkey (FIDO2) policy settings au
 
     After you opt in to enable passkey profiles, you can't opt out.
 
-    [![Screenshot that shows how to enable passkey profiles.](media/how-to-authentication-passkey-profiles/passkey-settings.png)](media/how-to-authentication-passkey-profiles/passkey-settings.png#lightbox)
+    [![Screenshot that shows how to enable passkey profiles.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/passkey-settings.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/passkey-settings.png#lightbox)
 4. On the **Configure** tab, set **Allow self-service set up** to **Yes**. If set to **No**, users can't register a passkey by using [Security info](https://mysignins.microsoft.com/security-info), even if passkeys (FIDO2) are enabled by the Authentication methods policy. This setting is a global policy; it's not on the profile level.
 5. Select the **Default passkey profile**.
 
-    [![Screenshot that shows the default passkey profile.](media/how-to-authentication-passkey-profiles/default-passkey-profile.png)](media/how-to-authentication-passkey-profiles/default-passkey-profile.png#lightbox)
+    [![Screenshot that shows the default passkey profile.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/default-passkey-profile.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/default-passkey-profile.png#lightbox)
 
     For **Passkey types**, select the types of passkeys that you want to allow.
 6. Select **Save**.
@@ -155,14 +155,14 @@ When you enable passkey profiles, your global passkey (FIDO2) policy settings au
 1. On the **Configure** tab, select **+ Add passkey profile**.
 2. Fill in the profile details.
 
-    [![Screenshot that shows how to add a passkey profile.](media/how-to-authentication-passkey-profiles/add-passkey-profile.png)](media/how-to-authentication-passkey-profiles/add-passkey-profile.png#lightbox)
+    [![Screenshot that shows how to add a passkey profile.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/add-passkey-profile.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/add-passkey-profile.png#lightbox)
 
     Warning
 
     - If you set **Enforce attestation** to **Yes**, attestation is required at registration time. Microsoft Entra ID can verify the authenticator's make and model against trusted metadata. Attestation assures your organization that the passkey is genuine and comes from the stated vendor. If enforce attestation is set to **No**, Microsoft Entra ID can't guarantee any attribute about a passkey, including if it's synced or device-bound.
     - Attestation enforcement governs whether a passkey (FIDO2) is allowed only during registration. Users who register a passkey (FIDO2) without attestation aren't blocked from sign-in if **Enforce attestation** is set to **Yes** later.
 
-    For other vendor attestation requirements, see [Microsoft Entra ID attestation for FIDO2 security key vendors](concept-fido2-hardware-vendor).
+    For other vendor attestation requirements, see [Microsoft Entra ID attestation for FIDO2 security key vendors](concept-fido2-hardware-vendor.md).
 
     **Key Restriction Policy**
 
@@ -179,10 +179,10 @@ When you enable passkey profiles, your global passkey (FIDO2) policy settings au
 1. Select **Enable and Target**.
 2. Select **Add target**, and then choose **All users** or **Select targets** to choose specific groups.
 
-    [![Screenshot that shows how to add a target for a passkey profile.](media/how-to-authentication-passkey-profiles/add-target.png)](media/how-to-authentication-passkey-profiles/add-target.png#lightbox)
+    [![Screenshot that shows how to add a target for a passkey profile.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/add-target.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/add-target.png#lightbox)
 3. Select the passkey profiles that you want to assign to a specific target.
 
-    [![Screenshot that shows how to select a passkey profile.](media/how-to-authentication-passkey-profiles/select-passkey-profile.png)](media/how-to-authentication-passkey-profiles/select-passkey-profile.png#lightbox)
+    [![Screenshot that shows how to select a passkey profile.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/select-passkey-profile.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/select-passkey-profile.png#lightbox)
 
     Note
 
@@ -197,7 +197,7 @@ When you enable passkey profiles, your global passkey (FIDO2) policy settings au
 
     You can delete a profile only if it's not assigned to a group of users in **Enable and target**. If the delete icon is unavailable, first remove any targets that are assigned that profile.
 
-    [![Screenshot that shows how to delete a passkey profile.](media/how-to-authentication-passkey-profiles/delete-passkey-profile.png)](media/how-to-authentication-passkey-profiles/delete-passkey-profile.png#lightbox)
+    [![Screenshot that shows how to delete a passkey profile.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/delete-passkey-profile.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-authentication-passkey-profiles/delete-passkey-profile.png#lightbox)
 
 ## Synced passkeys (FIDO2)
 
@@ -219,7 +219,7 @@ Treat synced passkeys as phishing-resistant credentials but with the same securi
 
 ### Synced passkey requirements
 
-- An account with at least [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator) permissions.
+- An account with at least [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) permissions.
 - The following table outlines the minimum device requirements for using synced passkeys. The columns represent the device platform where the user signs in.
 
     | Passkey provider | Windows | macOS | iOS | Android |
@@ -232,7 +232,7 @@ Treat synced passkeys as phishing-resistant credentials but with the same securi
 
 If you haven't opted in to passkey profiles yet and you have attestation enforcement off, synced passkeys are already enabled. Otherwise, you can follow these steps to enable synced passkeys:
 
-1. Sign in to the Microsoft Entra admin center as at least an [Authentication Policy Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the Microsoft Entra admin center as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Make sure passkey profiles are enabled.
 3. Browse to **Entra ID** &gt; **Security** &gt; **Authentication methods** &gt; **Policies**.
 4. Select **Passkey (FIDO2)** &gt; **Configure**.
@@ -259,9 +259,9 @@ To make users sign in with a passkey (FIDO2) when they access a sensitive resour
     Or
 - Create a custom authentication strength
 
-The following steps show how to create a custom authentication strength. It's a Conditional Access policy that allows passkey (FIDO2) sign-in for only a specific security key model or passkey (FIDO2) provider. For a list of FIDO2 providers, see [FIDO2 security keys eligible for attestation with Microsoft Entra ID](/en-us/entra/identity/authentication/concept-fido2-hardware-vendor).
+The following steps show how to create a custom authentication strength. It's a Conditional Access policy that allows passkey (FIDO2) sign-in for only a specific security key model or passkey (FIDO2) provider. For a list of FIDO2 providers, see [FIDO2 security keys eligible for attestation with Microsoft Entra ID](concept-fido2-hardware-vendor.md).
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt; **Authentication strengths**.
 3. Select **New authentication strength**.
 4. Provide a **Name** for your new authentication strength.
@@ -272,7 +272,7 @@ The following steps show how to create a custom authentication strength. It's a 
 
 ## Provision FIDO2 security keys using Microsoft Graph API (preview)
 
-Currently in preview, administrators can use [Microsoft Graph and custom clients to provision FIDO2 security keys on behalf of users](https://aka.ms/passkeyprovision). Provisioning requires the [Authentication Administrator role](/en-us/entra/identity/role-based-access-control/permissions-reference#authentication-administrator) or a client application with UserAuthenticationMethod.ReadWrite.All permission. The provisioning improvements include:
+Currently in preview, administrators can use [Microsoft Graph and custom clients to provision FIDO2 security keys on behalf of users](https://aka.ms/passkeyprovision). Provisioning requires the [Authentication Administrator role](../role-based-access-control/permissions-reference.md#authentication-administrator) or a client application with UserAuthenticationMethod.ReadWrite.All permission. The provisioning improvements include:
 
 - The ability to request WebAuthn **creation Options** from Microsoft Entra ID
 - The ability to register the provisioned security key directly with Microsoft Entra ID
@@ -283,7 +283,7 @@ With these new APIs, organizations can build their own clients to provision pass
 2. **Provision** the passkey (FIDO2) credential with the creation Options: Use the `creationOptions` and a client that supports the Client to Authenticator Protocol (CTAP) to provision the credential. During this step, you need to insert the security key and set a PIN.
 3. **Register** the provisioned credential with Microsoft Entra ID: Use the formatted output from the provisioning process to provide Microsoft Entra ID the necessary data to register the passkey (FIDO2) credential for the targeted user.
 
-![Conceptual diagram that shows the steps required to provision passkeys (FIDO2).](media/how-to-enable-passkey-fido2/provision.png)
+![Conceptual diagram that shows the steps required to provision passkeys (FIDO2).](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-enable-passkey-fido2/provision.png)
 
 ## Known issues
 

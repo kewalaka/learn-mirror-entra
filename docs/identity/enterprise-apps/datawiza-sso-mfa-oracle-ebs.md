@@ -42,8 +42,8 @@ Here are some benefits of integrating applications with Microsoft Entra ID via D
 
 - A [Zero Trust](https://www.microsoft.com/security/business/zero-trust) security model adapts to modern environments and embraces a hybrid workplace while it helps protect people, devices, apps, and data.
 - [Single sign-on](https://azure.microsoft.com/solutions/active-directory-sso/#overview) provides secure and seamless access for device users and apps from any location.
-- [Multifactor authentication](../authentication/concept-mfa-howitworks) prompts users during sign-in for forms of identification, such as a code on their device or a fingerprint scan.
-- [Conditional Access](../conditional-access/overview) provides policies as if/then statements. If a user wants to access a resource, then they must complete an action.
+- [Multifactor authentication](../authentication/concept-mfa-howitworks.md) prompts users during sign-in for forms of identification, such as a code on their device or a fingerprint scan.
+- [Conditional Access](../conditional-access/overview.md) provides policies as if/then statements. If a user wants to access a resource, then they must complete an action.
 - [Datawiza](https://www.microsoft.com/security/blog/2022/05/17/easy-authentication-and-authorization-in-azure-active-directory-with-no-code-datawiza/) provides authentication and authorization in Microsoft Entra ID with no code. Use web applications such as Oracle JDE, Oracle EBS, Oracle Siebel, and home-grown apps.
 - Use the [Datawiza Cloud Management Console (DCMC)](https://console.datawiza.com) to manage access to applications in public clouds and on-premises.
 
@@ -64,9 +64,9 @@ To complete the steps in this article, you need:
 
 - An Azure subscription. If you don't have one, you can get an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant linked to the Azure subscription.
-- A [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) role.
+- A [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role.
 - Docker and Docker Compose, to run DAP. For more information, see [Get Docker](https://docs.docker.com/get-docker/) and [Docker Compose Overview](https://docs.docker.com/compose/install/).
-- User identities synchronized from an on-premises directory to Microsoft Entra ID, or created in Microsoft Entra ID and flowed back to your on-premises directory. For more information, see [Microsoft Entra Connect Sync: Understand and customize synchronization](../hybrid/connect/how-to-connect-sync-whatis).
+- User identities synchronized from an on-premises directory to Microsoft Entra ID, or created in Microsoft Entra ID and flowed back to your on-premises directory. For more information, see [Microsoft Entra Connect Sync: Understand and customize synchronization](../hybrid/connect/how-to-connect-sync-whatis.md).
 - An Oracle EBS environment.
 
 ## Configure the Oracle EBS environment for SSO and create the DBC file
@@ -76,17 +76,17 @@ To enable SSO in the Oracle EBS environment:
 1. Sign in to the Oracle EBS management console as an administrator.
 2. Scroll down the navigation pane, expand **User Management**, and then select **Users**.
 
-    [![Screenshot of the navigation pane in the Oracle EBS management console.](media/datawiza-sso-mfa-oracle-ebs/navigator-user-management.png)](media/datawiza-sso-mfa-oracle-ebs/navigator-user-management.png#lightbox)
+    [![Screenshot of the navigation pane in the Oracle EBS management console.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/navigator-user-management.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/navigator-user-management.png#lightbox)
 3. Add a user account. Select **Create User** &gt; **User Account**.
 
-    [![Screenshot of selections for creating a user account.](media/datawiza-sso-mfa-oracle-ebs/user-account.png)](media/datawiza-sso-mfa-oracle-ebs/user-account.png#lightbox)
+    [![Screenshot of selections for creating a user account.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/user-account.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/user-account.png#lightbox)
 4. For **User Name**, enter **DWSSOUSER**.
 5. For **Password**, enter a password.
 6. For **Description**, enter **DW User account for SSO**.
 7. For **Password Expiration**, select **None**.
 8. Assign **Apps Schema Connect Role** to the user.
 
-    [![Screenshot of selections to assign Apps Schema Connect Role in search results.](media/datawiza-sso-mfa-oracle-ebs/assign-role.png)](media/datawiza-sso-mfa-oracle-ebs/assign-role.png#lightbox)
+    [![Screenshot of selections to assign Apps Schema Connect Role in search results.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/assign-role.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/assign-role.png#lightbox)
 
 ## Register DAP with Oracle EBS
 
@@ -107,10 +107,10 @@ In the Oracle EBS Linux environment, generate a new DBC file for DAP. You need t
     The welcome page appears.
 2. Select the orange **Getting started** button.
 
-    ![Screenshot of the button for getting started with an access proxy on the Datawiza Cloud Management Console.](media/datawiza-sso-mfa-oracle-ebs/getting-started.png#lightbox)
+    ![Screenshot of the button for getting started with an access proxy on the Datawiza Cloud Management Console.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/getting-started.png#lightbox)
 3. For **Name**, enter a name for the deployment.
 
-    [![Screenshot of the text box for a deployment name.](media/datawiza-sso-mfa-oracle-ebs/deployment-name.png)](media/datawiza-sso-mfa-oracle-ebs/deployment-name.png#lightbox)
+    [![Screenshot of the text box for a deployment name.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/deployment-name.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/deployment-name.png#lightbox)
 4. For **Description**, enter a description of the deployment.
 5. Select **Next**.
 6. On **Add Application**, for **Platform**, select **Oracle E-Business Suite**.
@@ -128,7 +128,7 @@ In the Oracle EBS Linux environment, generate a new DBC file for DAP. You need t
 
 Use the DCMC one-click integration to help you complete Microsoft Entra configuration. With this feature, you can reduce management costs and the likelihood of configuration errors.
 
-[![Screenshot of entries and selections for configuring IdP.](media/datawiza-sso-mfa-oracle-ebs/configure-idp.png)](media/datawiza-sso-mfa-oracle-ebs/configure-idp.png#lightbox)
+[![Screenshot of entries and selections for configuring IdP.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/configure-idp.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/configure-idp.png#lightbox)
 
 ### Docker Compose file
 
@@ -138,26 +138,26 @@ Configuration on the management console is complete. You're prompted to deploy D
 
 1. For certificate configuration, select the **Advanced** tab on your application page. Then select **SSL** &gt; **Edit**.
 
-    [![Screenshot of the tab for advanced settings.](media/datawiza-sso-mfa-oracle-ebs/advanced-tab.png)](media/datawiza-sso-mfa-oracle-ebs/advanced-tab.png#lightbox)
+    [![Screenshot of the tab for advanced settings.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/advanced-tab.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/advanced-tab.png#lightbox)
 2. Turn on the **Enable SSL** toggle.
 3. For **Cert Type**, select a certificate type.
 
-    [![Screenshot of options for enabling SSL and selecting a certificate type.](media/datawiza-sso-mfa-oracle-ebs/cert-type.png)](media/datawiza-sso-mfa-oracle-ebs/cert-type.png#lightbox)
+    [![Screenshot of options for enabling SSL and selecting a certificate type.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/cert-type.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/cert-type.png#lightbox)
 
     There's a self-signed certificate for localhost. To use that certificate for testing, select **Self Signed**.
 
-    [![Screenshot of the option to use a self-signed certificate.](media/datawiza-sso-mfa-oracle-ebs/self-signed-cert-type.png)](media/datawiza-sso-mfa-oracle-ebs/self-signed-cert-type.png#lightbox)
+    [![Screenshot of the option to use a self-signed certificate.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/self-signed-cert-type.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/self-signed-cert-type.png#lightbox)
 
     Optionally, you can upload a certificate from a file. For **Cert Type**, select **Upload**. Then, for **Select Option**, select **File Based**.
 
-    [![Screenshot of the option to upload a file-based certificate.](media/datawiza-sso-mfa-oracle-ebs/file-based-cert-option.png)](media/datawiza-sso-mfa-oracle-ebs/file-based-cert-option.png#lightbox)
+    [![Screenshot of the option to upload a file-based certificate.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/file-based-cert-option.png)](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-sso-mfa-oracle-ebs/file-based-cert-option.png#lightbox)
 4. Select **Save**.
 
 ### Optional: Enable multifactor authentication on Microsoft Entra ID
 
 To provide more security for sign-ins, you can enable multifactor authentication in the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Application Administrator](../role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Application Administrator](../role-based-access-control/permissions-reference.md#global-administrator).
 2. Browse to **Entra ID** &gt; **Overview** &gt; **Properties** tab.
 3. Under **Security defaults**, select **Manage security defaults**.
 4. On the **Security defaults** pane, toggle the dropdown menu to select **Enabled**.

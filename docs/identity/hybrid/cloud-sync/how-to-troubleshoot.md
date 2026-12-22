@@ -51,10 +51,10 @@ You can verify these items in the portal and on the local server that's running 
 
 To verify that Azure detects the agent, and that the agent is healthy, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 
-    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
+    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
 
 1. Select **cloud sync**.
 2. You should see the agents you've installed. Verify that the agent in question is there. If all is well, you will see the *active* (green) status for the agent.
@@ -100,7 +100,7 @@ To verify that the agent is running, follow these steps:
 1. On the server with the agent installed, open **Services**. Do this by going to **Start** &gt; **Run** &gt; **Services.msc**.
 2. Under **Services**, make sure **Microsoft Entra Connect Agent Updater** and **Microsoft Entra Provisioning Agent** are there. Also confirm that their status is *Running*.
 
-    ![Screenshot of local services and their status.](media/how-to-troubleshoot/troubleshoot-1.png)
+    ![Screenshot of local services and their status.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-troubleshoot/troubleshoot-1.png)
 
 ### Common agent installation problems
 
@@ -121,13 +121,13 @@ To resolve this problem, follow these steps:
 3. Under **Services**, double-click **Microsoft Entra Provisioning Agent**.
 4. On the **Log On** tab, change **This account** to a domain admin. Then restart the service.
 
-    ![Screenshot that shows options available from the log on tab.](media/how-to-troubleshoot/troubleshoot-3.png)
+    ![Screenshot that shows options available from the log on tab.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-troubleshoot/troubleshoot-3.png)
 
 #### Agent times out or certificate isn't valid
 
 You might get the following error message when you attempt to register the agent.
 
-![Screenshot that shows a time-out error message.](media/how-to-troubleshoot/troubleshoot-4.png)
+![Screenshot that shows a time-out error message.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-troubleshoot/troubleshoot-4.png)
 
 This problem is usually caused by the agent being unable to connect to the hybrid identity service. To resolve this problem, configure an outbound proxy.
 
@@ -151,7 +151,7 @@ Add the following lines into it, toward the end of the file, just before the clo
 
 You might get an error message when you install the cloud provisioning agent. This problem is typically caused by the agent being unable to run the PowerShell registration scripts, due to local PowerShell execution policies.
 
-To resolve this problem, change the PowerShell execution policies on the server. You need to have machine and user policies set as `Undefined` or `RemoteSigned`. If they're set as `Unrestricted`, you'll see this error. For more information, see [PowerShell execution policies](/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies).
+To resolve this problem, change the PowerShell execution policies on the server. You need to have machine and user policies set as `Undefined` or `RemoteSigned`. If they're set as `Unrestricted`, you'll see this error. For more information, see [PowerShell execution policies](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies).
 
 ### Log files
 
@@ -159,7 +159,7 @@ By default, the agent emits minimal error messages and stack trace information. 
 
 To gather additional details for troubleshooting agent-related problems, follow these steps.
 
-1. [Install the AADCloudSyncTools PowerShell module](reference-powershell#install-the-aadcloudsynctools-powershell-module).
+1. [Install the AADCloudSyncTools PowerShell module](reference-powershell.md#install-the-aadcloudsynctools-powershell-module).
 2. Use the `Export-AADCloudSyncToolsLogs`PowerShell cmdlet to capture the information. You can use the following options to fine-tune your data collection.
     - `SkipVerboseTrace` to only export current logs without capturing verbose logs (default = false).
     - `TracingDurationMins` to specify a different capture duration (default = 3 minutes).
@@ -169,15 +169,15 @@ To gather additional details for troubleshooting agent-related problems, follow 
 
 In the portal, you can use provisioning logs to help track down and troubleshoot object synchronization problems. To view the logs, select **Logs**.
 
-![Screenshot that shows the logs button.](media/how-to-troubleshoot/log-1.png)
+![Screenshot that shows the logs button.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-troubleshoot/log-1.png)
 
 Provisioning logs provide a wealth of information on the state of the objects being synchronized between your on-premises Active Directory environment and Azure.
 
-![Screenshot that shows information about provisioning logs.](media/how-to-troubleshoot/log-2.png)
+![Screenshot that shows information about provisioning logs.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-troubleshoot/log-2.png)
 
 You can filter the view to focus on specific problems, such as dates. You can also search the logs for activities relating to an Active Directory object using its Active Directory `ObjectGuid`. Double-click an individual event to see additional information.
 
-![Screenshot that shows the provisioning logs dropdown list information.](media/how-to-troubleshoot/log-3.png)
+![Screenshot that shows the provisioning logs dropdown list information.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-troubleshoot/log-3.png)
 
 This information provides detailed steps and where the synchronization problem is occurring. In this way, you can pinpoint the exact spot of the problem.
 
@@ -192,15 +192,15 @@ By default, the scoping rules exclude the following objects from being synchroni
 - users, groups and contacts with `IsCriticalSystemObject` set to TRUE, including many of the built-in users and groups in Active Directory
 - replication victim objects
 
-Additional restrictions can be present in the [synchronization schema](concept-attributes).
+Additional restrictions can be present in the [synchronization schema](concept-attributes.md).
 
 #### Microsoft Entra object deletion threshold
 
 If you have an implementation topology with Microsoft Entra Connect and Microsoft Entra Cloud Sync, both exporting to the same Microsoft Entra tenant, or if you completely moved from using Microsoft Entra Connect to Microsoft Entra Cloud Sync, you might get the following export error message when you're deleting or moving multiple objects out of the defined scope:
 
-![Screenshot that shows the export error.](media/how-to-troubleshoot/log-4.png)
+![Screenshot that shows the export error.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-troubleshoot/log-4.png)
 
-This error isn't related to the [accidental deletions prevention feature](/en-us/azure/active-directory/cloud-sync/how-to-accidental-deletes) of Microsoft Entra Connect cloud sync. It's triggered by the [accidental deletion prevention feature](../connect/how-to-connect-sync-feature-prevent-accidental-deletes) set in the Microsoft Entra directory from Microsoft Entra Connect. If you don't have a Microsoft Entra Connect server installed from which you could toggle the feature, you can use the ["AADCloudSyncTools"](/en-us/azure/active-directory/cloud-sync/reference-powershell) PowerShell module installed with the Microsoft Entra Connect cloud sync agent to disable the setting on the tenant and allow the blocked deletions to export after confirming they are expected and should be allowed. Use the following command:
+This error isn't related to the [accidental deletions prevention feature](https://learn.microsoft.com/en-us/azure/active-directory/cloud-sync/how-to-accidental-deletes) of Microsoft Entra Connect cloud sync. It's triggered by the [accidental deletion prevention feature](../connect/how-to-connect-sync-feature-prevent-accidental-deletes.md) set in the Microsoft Entra directory from Microsoft Entra Connect. If you don't have a Microsoft Entra Connect server installed from which you could toggle the feature, you can use the ["AADCloudSyncTools"](https://learn.microsoft.com/en-us/azure/active-directory/cloud-sync/reference-powershell) PowerShell module installed with the Microsoft Entra Connect cloud sync agent to disable the setting on the tenant and allow the blocked deletions to export after confirming they are expected and should be allowed. Use the following command:
 
 ```PowerShell
 Disable-AADCloudSyncToolsDirSyncAccidentalDeletionPrevention -tenantId "aaaabbbb-0000-cccc-1111-dddd2222eeee"
@@ -212,11 +212,11 @@ During the next provisioning cycle, the objects that were marked for deletion sh
 
 Cloud sync monitors the health of your configuration, and places unhealthy objects in a quarantine state. If most or all of the calls made against the target system consistently fail because of an error (for example, invalid admin credentials), the sync job is marked as in quarantine.
 
-![Screenshot that shows the quarantine status.](media/how-to-troubleshoot/quarantine-1.png)
+![Screenshot that shows the quarantine status.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-troubleshoot/quarantine-1.png)
 
 By selecting the status, you can see additional information about the quarantine. You can also obtain the error code and message.
 
-![Screenshot that shows additional information about the quarantine.](media/how-to-troubleshoot/quarantine-2.png)
+![Screenshot that shows additional information about the quarantine.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-troubleshoot/quarantine-2.png)
 
 Right-clicking on the status will bring up additional options to:
 
@@ -224,7 +224,7 @@ Right-clicking on the status will bring up additional options to:
 - View the agents.
 - Clear the quarantine.
 
-![Screenshot that shows the right-click menu options.](media/how-to-troubleshoot/quarantine-4.png)
+![Screenshot that shows the right-click menu options.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-troubleshoot/quarantine-4.png)
 
 ### Resolve a quarantine
 
@@ -236,19 +236,19 @@ To clear the watermark and run a delta sync on the provisioning job after you ha
 
 You should see a notice that the quarantine is clearing.
 
-![Screenshot that shows the notice that the quarantine is clearing.](media/how-to-troubleshoot/quarantine-5.png)
+![Screenshot that shows the notice that the quarantine is clearing.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-troubleshoot/quarantine-5.png)
 
 Then you should see the status on your agent as healthy.
 
-![Screenshot that shows the agent status is healthy.](media/how-to-troubleshoot/quarantine-6.png)
+![Screenshot that shows the agent status is healthy.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-troubleshoot/quarantine-6.png)
 
 #### Restart the provisioning job
 
 Use the portal to restart the provisioning job. On the agent configuration page, select **Restart sync**.
 
-![Screenshot that shows options on the agent configuration page.](media/how-to-troubleshoot/quarantine-3.png)
+![Screenshot that shows options on the agent configuration page.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-troubleshoot/quarantine-3.png)
 
-Alternatively, you can use Microsoft Graph to [restart the provisioning job](/en-us/graph/api/synchronization-synchronizationjob-restart?tabs=http&amp;view=graph-rest-beta&amp;preserve-view=true). You have full control over what you restart. You can choose to clear:
+Alternatively, you can use Microsoft Graph to [restart the provisioning job](https://learn.microsoft.com/en-us/graph/api/synchronization-synchronizationjob-restart?tabs=http&view=graph-rest-beta&preserve-view=true). You have full control over what you restart. You can choose to clear:
 
 - Escrows, to restart the escrow counter that accrues toward quarantine status.
 - Quarantine, to remove the application from quarantine.
@@ -282,7 +282,7 @@ If you run the first query again, you should see that the service principal has 
 
 To enable and use password writeback with cloud sync, keep the following in mind:
 
-- If you need to update the [gMSA permissions](how-to-gmsa-cmdlets#using-set-aadcloudsyncpermissions), it might take an hour or more for these permissions to replicate to all the objects in your directory. If you don't assign these permissions, writeback can appear to be configured correctly, but users might encounter errors when they update their on-premises passwords from the cloud. Permissions must be applied to **This object and all descendant objects** for **Unexpire Password** to appear.
+- If you need to update the [gMSA permissions](how-to-gmsa-cmdlets.md#using-set-aadcloudsyncpermissions), it might take an hour or more for these permissions to replicate to all the objects in your directory. If you don't assign these permissions, writeback can appear to be configured correctly, but users might encounter errors when they update their on-premises passwords from the cloud. Permissions must be applied to **This object and all descendant objects** for **Unexpire Password** to appear.
 - If passwords for some user accounts aren't written back to the on-premises directory, make sure that inheritance isn't disabled for the account in the on-premises Active Directory Domain Services (AD DS) environment. Write permissions for passwords must be applied to descendant objects for the feature to work correctly.
 - Password policies in the on-premises AD DS environment might prevent password resets from being correctly processed. If you're testing this feature and want to reset passwords for users more than once per day, the group policy for the minimum password age must be set to 0. You can find this setting in the following location: **Computer Configuration** &gt; **Policies** &gt; **Windows Settings** &gt; **Security Settings** &gt; **Account Policies**, within **gpmc.msc**.
     - If you update the group policy, wait for the updated policy to replicate, or use the `gpupdate /force` command.

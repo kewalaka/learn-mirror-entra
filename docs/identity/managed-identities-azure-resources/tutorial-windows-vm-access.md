@@ -47,7 +47,7 @@ You'll learn how to:
 
 ## Use a Windows VM system-assigned managed identity to access resource manager
 
-This tutorial explains how to create a system-assigned identity, assign it to a Windows Virtual Machine (VM), and then use that identity to access the [Azure Resource Manager](/en-us/azure/azure-resource-manager/management/overview) API. Managed Service Identities are automatically managed by Azure. They enable authentication to services that support Microsoft Entra authentication, without needing to embed credentials into your code.
+This tutorial explains how to create a system-assigned identity, assign it to a Windows Virtual Machine (VM), and then use that identity to access the [Azure Resource Manager](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview) API. Managed Service Identities are automatically managed by Azure. They enable authentication to services that support Microsoft Entra authentication, without needing to embed credentials into your code.
 
 You'll learn how to:
 
@@ -65,13 +65,13 @@ You'll learn how to:
 9. For the **Manage identity** dropdown, select **Virtual Machine**.
 10. For **Select**, choose your VM in the dropdown, then select **Save**.
 
-    ![Screenshot that shows adding the reader role to the managed identity.](media/msi-tutorial-linux-vm-access-arm/msi-permission-linux.png)
+    ![Screenshot that shows adding the reader role to the managed identity.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-linux-vm-access-arm/msi-permission-linux.png)
 
 ## Get an access token
 
 Use the VM's system-assigned managed identity and call the Resource Manager to get an access token.
 
-To complete these steps, you need an SSH client. If you're using Windows, you can use the SSH client in the [Windows Subsystem for Linux](/en-us/windows/wsl/about). If you need assistance configuring your SSH client's keys, see [How to Use SSH keys with Windows on Azure](/en-us/azure/virtual-machines/linux/ssh-from-windows), or [How to create and use an SSH public and private key pair for Linux VMs in Azure](/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
+To complete these steps, you need an SSH client. If you're using Windows, you can use the SSH client in the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/about). If you need assistance configuring your SSH client's keys, see [How to Use SSH keys with Windows on Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/ssh-from-windows), or [How to create and use an SSH public and private key pair for Linux VMs in Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
 
 1. In the portal, navigate to your Linux VM and in the **Overview**, select **Connect**.
 2. **Connect** to the VM with the SSH client of your choice.
@@ -131,7 +131,7 @@ The response back with the specific resource group information:
 
 ## Use a Linux VM system-assigned managed identity to access a resource group in resource manager
 
-This tutorial explains how to create a system-assigned identity, assign it to a Linux Virtual Machine (VM), and then use that identity to access the [Azure Resource Manager](/en-us/azure/azure-resource-manager/management/overview) API. Managed Service Identities are automatically managed by Azure. They enable authentication to services that support Microsoft Entra authentication, without needing to embed credentials into your code.
+This tutorial explains how to create a system-assigned identity, assign it to a Linux Virtual Machine (VM), and then use that identity to access the [Azure Resource Manager](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview) API. Managed Service Identities are automatically managed by Azure. They enable authentication to services that support Microsoft Entra authentication, without needing to embed credentials into your code.
 
 You learn how to:
 
@@ -149,13 +149,13 @@ You learn how to:
 9. In the **Manage identity** dropdown, select **Virtual Machine**.
 10. In the **Select** option, choose your VM in the dropdown, then select **Save**.
 
-    ![Screenshot that shows adding the reader role to the managed identity.](media/msi-tutorial-linux-vm-access-arm/msi-permission-linux.png)
+    ![Screenshot that shows adding the reader role to the managed identity.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-linux-vm-access-arm/msi-permission-linux.png)
 
 ## Get an access token
 
 Use the VM's system-assigned managed identity and call the resource manager to get an access token.
 
-To complete these steps, you need an SSH client. If you're using Windows, you can use the SSH client in the [Windows Subsystem for Linux](/en-us/windows/wsl/about). If you need assistance configuring your SSH client's keys, see [How to Use SSH keys with Windows on Azure](/en-us/azure/virtual-machines/linux/ssh-from-windows), or [How to create and use an SSH public and private key pair for Linux VMs in Azure](/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
+To complete these steps, you need an SSH client. If you're using Windows, you can use the SSH client in the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/about). If you need assistance configuring your SSH client's keys, see [How to Use SSH keys with Windows on Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/ssh-from-windows), or [How to create and use an SSH public and private key pair for Linux VMs in Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
 
 1. In the Azure portal, navigate to your Linux VM.
 2. In the **Overview**, select **Connect**.

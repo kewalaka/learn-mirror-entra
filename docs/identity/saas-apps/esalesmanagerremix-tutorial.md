@@ -43,7 +43,7 @@ By integrating Microsoft Entra ID with E Sales Manager Remix, you get the follow
 - You can enable your users to get signed in automatically to E Sales Manager Remix (single sign-on, or SSO) with their Microsoft Entra accounts.
 - You can manage your accounts in one central location, the Azure portal.
 
-To learn more about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID?](../enterprise-apps/what-is-single-sign-on).
+To learn more about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID?](../enterprise-apps/what-is-single-sign-on.md).
 
 ## Prerequisites
 
@@ -74,14 +74,14 @@ The scenario outlined in this article consists of two main building blocks:
 
 To configure the integration of Microsoft Entra ID with E Sales Manager Remix, add E Sales Manager Remix from the gallery to your list of managed SaaS apps by doing the following:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. To add a new application, select **New application** at the top of the window.
 
-    ![The New application button](media/esalesmanagerremix-tutorial/tutorial_general_03.png)
+    ![The New application button](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/tutorial_general_03.png)
 4. In the search box, type **E Sales Manager Remix**, select **E Sales Manager Remix** in the results list, and then select **Add**.
 
-    ![E Sales Manager Remix in the results list](media/esalesmanagerremix-tutorial/tutorial_esalesmanagerremix_addfromgallery.png)
+    ![E Sales Manager Remix in the results list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/tutorial_esalesmanagerremix_addfromgallery.png)
 
 ## Configure and test Microsoft Entra single sign-on
 
@@ -95,10 +95,10 @@ To configure and test Microsoft Entra single sign-on with E Sales Manager Remix,
 
 Enable Microsoft Entra single sign-on in the Azure portal and configure single sign-on in your E Sales Manager Remix application by doing the following:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **E Sales Manager Remix** application integration page, select **Single sign-on**.
 
-    ![The &quot;Single sign-on&quot; link](media/esalesmanagerremix-tutorial/tutorial_general_04.png)
+    ![The &quot;Single sign-on&quot; link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/tutorial_general_04.png)
 3. In the **Single sign-on** window, in the **Single Sign-on Mode** box, select **SAML-based Sign-on**.
 4. Under **E Sales Manager Remix Domain and URLs**, do the following:
 
@@ -114,32 +114,32 @@ Enable Microsoft Entra single sign-on in the Azure portal and configure single s
 5. Under **SAML Signing Certificate**, select **Certificate (Base64)**, and then save the certificate file on your computer.
 6. Select the **View and edit all other user attributes** check box, and then select the **emailaddress** attribute.
 
-    ![The User Attributes window](media/esalesmanagerremix-tutorial/configure1.png)
+    ![The User Attributes window](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/configure1.png)
 
     The **Edit Attribute** window opens.
 7. Copy the **Namespace** and **Name** values. Generate the value in the pattern *&lt;Namespace&gt;/&lt;Name&gt;*, and save it for later use in this article.
 
-    ![The Edit Attribute window](media/esalesmanagerremix-tutorial/configure2.png)
+    ![The Edit Attribute window](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/configure2.png)
 8. Under **E Sales Manager Remix Configuration**, select **Configure E Sales Manager Remix**.
 
     The **Configure sign-on** window opens.
 9. In the **Quick Reference** section, copy the sign-out URL and the SAML single sign-on service URL.
 10. Select **Save**.
 
-    ![The Save button](media/esalesmanagerremix-tutorial/tutorial_general_400.png)
+    ![The Save button](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/tutorial_general_400.png)
 11. Sign in to your E Sales Manager Remix application as an administrator.
 12. At the top right, select **To Administrator Menu**.
 
-    ![The &quot;To Administrator Menu&quot; command](media/esalesmanagerremix-tutorial/configure4.png)
+    ![The &quot;To Administrator Menu&quot; command](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/configure4.png)
 13. In the left pane, select **System settings** &gt; **Cooperation with external system**.
 
-    ![The &quot;System settings&quot; and &quot;Cooperation with external system&quot; links](media/esalesmanagerremix-tutorial/configure5.png)
+    ![The &quot;System settings&quot; and &quot;Cooperation with external system&quot; links](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/configure5.png)
 14. In the **Cooperation with external system** window, select **SAML**.
 
-    ![The &quot;Cooperation with external system&quot; window](media/esalesmanagerremix-tutorial/configure6.png)
+    ![The &quot;Cooperation with external system&quot; window](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/configure6.png)
 15. Under **SAML authentication setting**, do the following:
 
-    ![The &quot;SAML authentication setting&quot; section](media/esalesmanagerremix-tutorial/configure3.png)
+    ![The &quot;SAML authentication setting&quot; section](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/configure3.png)
 
     a. Select the **PC version** check box.
 
@@ -165,7 +165,7 @@ As you're setting up the app, you can read a concise version of the preceding in
 
 In this section, you create test user.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -180,13 +180,13 @@ In this section, you create test user.
 1. Sign on to your E Sales Manager Remix application as an administrator.
 2. Select **To Administrator Menu** from the menu at the top right.
 
-    ![E Sales Manager Remix Configuration](media/esalesmanagerremix-tutorial/configure4.png)
+    ![E Sales Manager Remix Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/configure4.png)
 3. Select **Your company's settings** &gt; **Maintenance of departments and employees**, and then select **Employees registered**.
 
-    ![The &quot;Employees registered&quot; tab](media/esalesmanagerremix-tutorial/user1.png)
+    ![The &quot;Employees registered&quot; tab](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/user1.png)
 4. In the **New employee registration** section, do the following:
 
-    ![The &quot;New employee registration&quot; section](media/esalesmanagerremix-tutorial/user2.png)
+    ![The &quot;New employee registration&quot; section](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/user2.png)
 
     a. In the **Employee Name** box, type the name of the user (for example, **Britta**).
 
@@ -197,25 +197,25 @@ In this section, you create test user.
     d. Select **Registration**.
 5. In the future, to sign in as an administrator, sign in as the user who has administrator permissions and then, at the top right, select **To Administrator Menu**.
 
-    ![The &quot;To Administrator Menu&quot; command](media/esalesmanagerremix-tutorial/configure4.png)
+    ![The &quot;To Administrator Menu&quot; command](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/configure4.png)
 
 ### Assign the Microsoft Entra test user
 
 In this section, you enable user Britta Simon to use Azure single sign-on by granting access to E Sales Manager Remix. To do so, do the following:
 
-![Assign the user role](media/esalesmanagerremix-tutorial/tutorial_general_200.png)
+![Assign the user role](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/tutorial_general_200.png)
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. In the **Applications** list, select **E Sales Manager Remix**.
 
-    ![The E Sales Manager Remix link](media/esalesmanagerremix-tutorial/tutorial_esalesmanagerremix_app.png)
+    ![The E Sales Manager Remix link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/tutorial_esalesmanagerremix_app.png)
 4. In the left pane, select **Users and groups**.
 
-    ![The &quot;Users and groups&quot; link](media/esalesmanagerremix-tutorial/tutorial_general_202.png)
+    ![The &quot;Users and groups&quot; link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/tutorial_general_202.png)
 5. Select **Add** and then, in the **Add Assignment** pane, select **Users and groups**.
 
-    ![The Add Assignment pane](media/esalesmanagerremix-tutorial/tutorial_general_203.png)
+    ![The Add Assignment pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/esalesmanagerremix-tutorial/tutorial_general_203.png)
 6. In the **Users and groups** window, in the **Users** list, select **Britta Simon**.
 7. Select the **Select** button.
 8. In the **Add Assignment** window, select **Assign**.

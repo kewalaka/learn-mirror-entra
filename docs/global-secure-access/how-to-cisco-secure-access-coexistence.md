@@ -62,10 +62,10 @@ To configure Global Secure Access and Cisco Secure Access for a unified SASE sol
 
 ## Global Secure Access setup
 
-1. **Enable and disable different traffic forwarding profiles** for your Microsoft Entra tenant. See [Traffic forwarding profiles](concept-traffic-forwarding).
-2. **Install and configure the private network connector** for Private Access applications. See [Configure connectors](how-to-configure-connectors).
-3. **Configure Quick Access** to private resources and set up private DNS and DNS suffixes. See [Configure Quick Access](how-to-configure-quick-access).
-4. **Install and configure the Global Secure Access client** on end-user devices. See [Global Secure Access clients](concept-clients).
+1. **Enable and disable different traffic forwarding profiles** for your Microsoft Entra tenant. See [Traffic forwarding profiles](concept-traffic-forwarding.md).
+2. **Install and configure the private network connector** for Private Access applications. See [Configure connectors](how-to-configure-connectors.md).
+3. **Configure Quick Access** to private resources and set up private DNS and DNS suffixes. See [Configure Quick Access](how-to-configure-quick-access.md).
+4. **Install and configure the Global Secure Access client** on end-user devices. See [Global Secure Access clients](concept-clients.md).
 
 Note
 
@@ -254,4 +254,4 @@ For this scenario, Cisco Secure Access only handles private traffic. The Umbrell
 
 Note
 
-For troubleshooting health check failures, see [Troubleshoot the Global Secure Access client: Health check](troubleshoot-global-secure-access-client-diagnostics-health-check).
+For troubleshooting health check failures, see [Troubleshoot the Global Secure Access client: Health check](troubleshoot-global-secure-access-client-diagnostics-health-check.md).

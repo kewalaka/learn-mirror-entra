@@ -49,8 +49,8 @@ This article describes how to migrate Group Writeback by using Microsoft Entra C
 
 This scenario is only supported for:
 
-- Cloud-created [security groups](../../../fundamentals/concept-learn-about-groups#group-types).
-- Groups written back to Active Directory with the scope of [universal](/en-us/windows-server/identity/ad-ds/manage/understand-security-groups#group-scope).
+- Cloud-created [security groups](../../../fundamentals/concept-learn-about-groups.md#group-types).
+- Groups written back to Active Directory with the scope of [universal](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups#group-scope).
 
 Important
 
@@ -60,18 +60,18 @@ The supported coexistence model is to keep Microsoft Entra Connect Sync aware of
 
 `JoinNoFlow` isn't a full staging (read-only) mode. It prevents object adds, object deletes, and non-reference attribute updates. However, reference attribute updates, such as group membership references, can still flow for reference resolution. Removing groups or referenced objects from Microsoft Entra Connect Sync scope before cutover can cause Microsoft Entra Connect Sync to drop references or deprovision on-premises group objects unexpectedly.
 
-Mail-enabled groups and distribution lists written back to Active Directory continue to work with Microsoft Entra Connect Group Writeback but revert to the behavior of Group Writeback v1. In this scenario, after you disable Group Writeback v2, all Microsoft 365 groups are written back to Active Directory independently of the **Writeback Enabled** setting in the Microsoft Entra admin center. For more information, see [Provision to Active Directory with Microsoft Entra Cloud Sync FAQ](reference-provision-to-active-directory-faq).
+Mail-enabled groups and distribution lists written back to Active Directory continue to work with Microsoft Entra Connect Group Writeback but revert to the behavior of Group Writeback v1. In this scenario, after you disable Group Writeback v2, all Microsoft 365 groups are written back to Active Directory independently of the **Writeback Enabled** setting in the Microsoft Entra admin center. For more information, see [Provision to Active Directory with Microsoft Entra Cloud Sync FAQ](reference-provision-to-active-directory-faq.md).
 
 ## Prerequisites
 
-- A Microsoft Entra account with at least a [Hybrid Identity administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator) role.
+- A Microsoft Entra account with at least a [Hybrid Identity administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role.
 - An on-premises Active Directory account with at least domain administrator permissions.
 
     Required to access the `adminDescription` attribute and copy it to the `msDS-ExternalDirectoryObjectId` attribute.
 - On-premises Active Directory Domain Services environment that runs Windows Server 2022, Windows Server 2019, or Windows Server 2016.
 
     Required for the Active Directory Schema attribute `msDS-ExternalDirectoryObjectId`.
-- Provisioning agent with build version [1.1.1367.0](reference-version-history#) or later.
+- Provisioning agent with build version [1.1.1367.0](reference-version-history.md) or later.
 - The provisioning agent must be able to communicate with the domain controllers on ports TCP/389 (LDAP) and TCP/3268 (global catalog).
 
     Required for global catalog lookup to filter out invalid membership references.
@@ -99,7 +99,7 @@ If you want Microsoft Entra Cloud Sync to use the same default format as Microso
 | Cloud sync default expression by using `DisplayName` | `Append(Append(Left(Trim([displayName]), 51), "_"), Mid([objectId], 25, 12))` | The default expression used by Microsoft Entra Cloud Sync (that is, the new format). |
 | Cloud sync new expression without using `DisplayName` | `Append("Group_", [objectId])` | The new expression to use the default format from Microsoft Entra Connect Sync. |
 
-For more information, see [Change other attribute mappings as needed](how-to-configure-entra-to-active-directory#change-other-attribute-mappings-as-needed).
+For more information, see [Change other attribute mappings as needed](how-to-configure-entra-to-active-directory.md#change-other-attribute-mappings-as-needed).
 
 ## Step 1: Copy adminDescription to msDS-ExternalDirectoryObjectID
 
@@ -108,10 +108,10 @@ To validate group membership references, Microsoft Entra Cloud Sync must query t
 1. In your on-premises environment, open **ADSI Edit**.
 2. Copy the value that's in the group's `adminDescription` attribute.
 
-    [![Screenshot that shows the adminDescription attribute.](media/migrate-group-writeback/migrate-1.png)](media/migrate-group-writeback/migrate-1.png#lightbox)
+    [![Screenshot that shows the adminDescription attribute.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-1.png#lightbox)
 3. Paste the value in the `msDS-ExternalDirectoryObjectID` attribute.
 
-    [![Screenshot that shows the msDS-ExternalDirectoryObjectID attribute.](media/migrate-group-writeback/migrate-2.png)](media/migrate-group-writeback/migrate-2.png#lightbox)
+    [![Screenshot that shows the msDS-ExternalDirectoryObjectID attribute.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-2.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-2.png#lightbox)
 
 You can use the following PowerShell script to help automate this step. This script takes all of the groups in the `OU=Groups,DC=Contoso,DC=com` container and copies the `adminDescription` attribute value to the `msDS-ExternalDirectoryObjectID` attribute value. Before you use this script, update the variable `$gwbOU` with the `DistinguishedName` value of your group writeback's target organizational unit (OU).
 
@@ -158,11 +158,11 @@ $groups | select displayName, adminDescription, 'msDS-ExternalDirectoryObjectID'
 4. Enter Microsoft Entra credentials.
 5. Select the **Enable staging mode** checkbox and select **Next**.
 
-    [![Screenshot that shows enabling staging mode.](media/migrate-group-writeback/migrate-3.png)](media/migrate-group-writeback/migrate-3.png#lightbox)
+    [![Screenshot that shows enabling staging mode.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-3.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-3.png#lightbox)
 6. Select **Configure**.
 7. Select **Exit**.
 
-    [![Screenshot that shows staging mode success.](media/migrate-group-writeback/migrate-4.png)](media/migrate-group-writeback/migrate-4.png#lightbox)
+    [![Screenshot that shows staging mode success.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-4.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-4.png#lightbox)
 8. On your Microsoft Entra Connect server, open a PowerShell prompt as an administrator.
 9. Disable the sync scheduler:
 
@@ -193,7 +193,7 @@ You can create this sync rule by using either the user interface or PowerShell w
     - **Precedence**: Provide a value that's unique in the system. We recommend that you use a value lower than 100 so that it takes precedence over the default rules.
     - **Tag:** Leave the field empty.
 
-    [![Screenshot that shows the inbound sync rule.](media/migrate-group-writeback/migrate-5.png)](media/migrate-group-writeback/migrate-5.png#lightbox)
+    [![Screenshot that shows the inbound sync rule.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-5.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-5.png#lightbox)
 4. On the **Scoping filter** page, add the following values and select **Next**:
 
     | Attribute | Operator | Value |
@@ -201,11 +201,11 @@ You can create this sync rule by using either the user interface or PowerShell w
     | `cloudMastered` | `EQUAL` | `true` |
     | `mail` | `ISNULL` |  |
 
-    [![Screenshot that shows the scoping filter.](media/migrate-group-writeback/migrate-6.png)](media/migrate-group-writeback/migrate-6.png#lightbox)
+    [![Screenshot that shows the scoping filter.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-6.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-6.png#lightbox)
 5. On the **Join rules** page, select **Next**.
 6. On the **Add transformations** page, for **FlowType**, select **Constant**. For **Target Attribute**, select **cloudNoFlow**. For **Source**, select **True**.
 
-    [![Screenshot that shows adding transformations.](media/migrate-group-writeback/migrate-7.png)](media/migrate-group-writeback/migrate-7.png#lightbox)
+    [![Screenshot that shows adding transformations.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-7.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-7.png#lightbox)
 7. Select **Add**.
 
 ### Create a custom group inbound rule in PowerShell
@@ -293,10 +293,10 @@ You can create this sync rule by using either the user interface or PowerShell w
     - **Precedence**: Provide a value that's unique in the system. We recommend that you use a value lower than 100 so that it takes precedence over the default rules.
     - **Tag**: Leave the field empty.
 
-    [![Screenshot that shows the outbound sync rule.](media/migrate-group-writeback/migrate-8.png)](media/migrate-group-writeback/migrate-8.png#lightbox)
+    [![Screenshot that shows the outbound sync rule.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-8.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-8.png#lightbox)
 3. On the **Scoping filter** page, for **Attribute**, select **cloudNoFlow**. For **Operator** select **EQUAL**. For **Value**, select **True**. Then select **Next**.
 
-    [![Screenshot that shows the outbound scoping filter.](media/migrate-group-writeback/migrate-9.png)](media/migrate-group-writeback/migrate-9.png#lightbox)
+    [![Screenshot that shows the outbound scoping filter.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-9.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-9.png#lightbox)
 4. On the **Join rules** page, select **Next**.
 5. On the **Transformations** page, select **Add**.
 
@@ -389,7 +389,7 @@ You can create this sync rule by using either the user interface or PowerShell w
     Set-ADSyncScheduler -SyncCycleEnabled $true  
     ```
 
-    [![Screenshot that shows PowerShell execution.](media/migrate-group-writeback/migrate-11.png)](media/migrate-group-writeback/migrate-11.png#lightbox)
+    [![Screenshot that shows PowerShell execution.](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-11.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/migrate-group-writeback/migrate-11.png#lightbox)
 
 ## Step 6: Remove the Microsoft Entra Connect Sync server from staging mode
 
@@ -403,6 +403,6 @@ You can create this sync rule by using either the user interface or PowerShell w
 
 ## Step 7: Configure Microsoft Entra Cloud Sync
 
-Now that Microsoft Entra Connect Sync has the no-flow rules configured for the existing written-back groups, set up and configure Microsoft Entra Cloud Sync to take over provisioning of the security groups to Active Directory. For more information, see [Provision groups to Active Directory by using Microsoft Entra Cloud Sync](how-to-configure-entra-to-active-directory).
+Now that Microsoft Entra Connect Sync has the no-flow rules configured for the existing written-back groups, set up and configure Microsoft Entra Cloud Sync to take over provisioning of the security groups to Active Directory. For more information, see [Provision groups to Active Directory by using Microsoft Entra Cloud Sync](how-to-configure-entra-to-active-directory.md).
 
 Before you decommission Microsoft Entra Connect Sync Group Writeback, verify that Microsoft Entra Cloud Sync provisions the groups and maintains their memberships in Active Directory.

@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Enable SharePoint User Profile service with Domain Services - Microsoft Entra ID
 
-SharePoint Server includes a service to synchronize user profiles. This feature allows user profiles to be stored in a central location and accessible across multiple SharePoint sites and farms. To configure the SharePoint Server user profile service, the appropriate permissions must be granted in a Microsoft Entra Domain Services managed domain. For more information, see [user profile synchronization in SharePoint Server](/en-us/SharePoint/administration/user-profile-service-administration).
+SharePoint Server includes a service to synchronize user profiles. This feature allows user profiles to be stored in a central location and accessible across multiple SharePoint sites and farms. To configure the SharePoint Server user profile service, the appropriate permissions must be granted in a Microsoft Entra Domain Services managed domain. For more information, see [user profile synchronization in SharePoint Server](https://learn.microsoft.com/en-us/SharePoint/administration/user-profile-service-administration).
 
 This article shows you how to configure Domain Services to allow the SharePoint Server user profile sync service.
 
@@ -45,13 +45,13 @@ To complete this article, you need the following resources and privileges:
 - An active Azure subscription.
     - If you don't have an Azure subscription, [create an account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - A Microsoft Entra tenant associated with your subscription, either synchronized with an on-premises directory or a cloud-only directory.
-    - If needed, [create a Microsoft Entra tenant](/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
+    - If needed, [create a Microsoft Entra tenant](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/sign-up-organization) or [associate an Azure subscription with your account](https://learn.microsoft.com/en-us/azure/active-directory/fundamentals/how-subscriptions-associated-directory).
 - A Microsoft Entra Domain Services managed domain enabled and configured in your Microsoft Entra tenant.
-    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance).
+    - If needed, complete the tutorial to [create and configure a Microsoft Entra Domain Services managed domain](tutorial-create-instance.md).
 - A Windows Server management VM that is joined to the Domain Services managed domain.
-    - If needed, complete the tutorial to [create a management VM](tutorial-create-management-vm).
+    - If needed, complete the tutorial to [create a management VM](tutorial-create-management-vm.md).
 - A user account that's a member of the *Microsoft Entra DC administrators* group in your Microsoft Entra tenant.
-- The SharePoint service account name for the user profile synchronization service. For more information about the *Profile Synchronization account*, see [Plan for administrative and service accounts in SharePoint Server](/en-us/sharepoint/security-for-sharepoint-server/plan-for-administrative-and-service-accounts). To get the *Profile Synchronization account* name from the SharePoint Central Administration website, click **Application Management** &gt; **Manage service applications** &gt; **User Profile service application**. For more information, see [Configure profile synchronization by using SharePoint Active Directory Import in SharePoint Server](/en-us/SharePoint/administration/configure-profile-synchronization-by-using-sharepoint-active-directory-import).
+- The SharePoint service account name for the user profile synchronization service. For more information about the *Profile Synchronization account*, see [Plan for administrative and service accounts in SharePoint Server](https://learn.microsoft.com/en-us/sharepoint/security-for-sharepoint-server/plan-for-administrative-and-service-accounts). To get the *Profile Synchronization account* name from the SharePoint Central Administration website, click **Application Management** &gt; **Manage service applications** &gt; **User Profile service application**. For more information, see [Configure profile synchronization by using SharePoint Active Directory Import in SharePoint Server](https://learn.microsoft.com/en-us/SharePoint/administration/configure-profile-synchronization-by-using-sharepoint-active-directory-import).
 
 ## Service accounts overview
 
@@ -74,11 +74,11 @@ Note
 
 To edit group membership in a managed domain, you must be signed in to a user account that's a member of the *AAD DC Administrators* group.
 
-1. From the Start screen, select **Administrative Tools**. A list of available management tools is shown that were installed in the tutorial to [create a management VM](tutorial-create-management-vm).
+1. From the Start screen, select **Administrative Tools**. A list of available management tools is shown that were installed in the tutorial to [create a management VM](tutorial-create-management-vm.md).
 2. To manage group membership, select **Active Directory Administrative Center** from the list of administrative tools.
 3. In the left pane, choose your managed domain, such as *aaddscontoso.com*. A list of existing OUs and resources is shown.
 4. Select the **Users** OU, then choose the *Microsoft Entra DC Service Accounts* security group.
 5. Select **Members**, then choose **Add...**.
 6. Enter the name of the SharePoint service account, then select **OK**. In the following example, the SharePoint service account is named *spadmin*:
 
-    ![Add the SharePoint service account to the Microsoft Entra DC Service Accounts security group](media/deploy-sp-profile-sync/add-member-to-aad-dc-service-accounts-group.png)
+    ![Add the SharePoint service account to the Microsoft Entra DC Service Accounts security group](https://learn.microsoft.com/en-us/entra/identity/domain-services/media/deploy-sp-profile-sync/add-member-to-aad-dc-service-accounts-group.png)

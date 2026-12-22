@@ -36,13 +36,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 In the event of an outage or connectivity failure to Microsoft Entra Internet Access, your users remain protected. However, you might want to perform a "break glass" operation: Temporarily disabling traffic forwarding profiles and disabling the Compliant Network condition policies can help your users regain access to their Microsoft apps in favor of productivity.
 
-The following sample script helps you quickly disable traffic forwarding and switch your Conditional Access policies using the [Compliant Network](../how-to-compliant-network) condition into Report-Only mode.
+The following sample script helps you quickly disable traffic forwarding and switch your Conditional Access policies using the [Compliant Network](../how-to-compliant-network.md) condition into Report-Only mode.
 
 ## List and disable Conditional Access policies using the Compliant Network condition in a break glass scenario
 
 The PowerShell script effectively disables any Conditional Access policies that use the Compliant Network condition. In an emergency situation, use this script to temporarily regain access for your users.
 
-The sample requires the [Microsoft Graph Beta PowerShell module](/en-us/powershell/microsoftgraph/installation) 2.10 or newer.
+The sample requires the [Microsoft Graph Beta PowerShell module](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) 2.10 or newer.
 
 ```powershell
 # gsabreakglass.ps1 places the Compliant Network Conditional Access Policies for a given tenant using Microsoft Entra Internet Access into Report-Only mode.

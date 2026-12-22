@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article describes how to manage a federated identity credential on a user-assigned managed identity in Microsoft Entra ID. The federated identity credential creates a trust relationship between a user-assigned managed identity and an external identity provider (IdP). Configuring a federated identity credential on a system-assigned managed identity isn't supported.
 
-After you configure your user-assigned managed identity to trust an external IdP, configure your external software workload to exchange a token from the external IdP for an access token from Microsoft identity platform. The external workload uses the access token to access Microsoft Entra protected resources without needing to manage secrets (in supported scenarios). To learn more about the token exchange workflow, read about [workload identity federation](workload-identity-federation).
+After you configure your user-assigned managed identity to trust an external IdP, configure your external software workload to exchange a token from the external IdP for an access token from Microsoft identity platform. The external workload uses the access token to access Microsoft Entra protected resources without needing to manage secrets (in supported scenarios). To learn more about the token exchange workflow, read about [workload identity federation](workload-identity-federation.md).
 
 In this article, you learn how to create, list, and delete federated identity credentials on a user-assigned managed identity.
 
@@ -65,17 +65,17 @@ When you configure a federated identity credential, there are several important 
 
 Wildcard characters aren't supported in any federated identity credential property value.
 
-To learn more about supported regions, time to propagate federated credential updates, supported issuers and more, read [Important considerations and restrictions for federated identity credentials](workload-identity-federation-considerations).
+To learn more about supported regions, time to propagate federated credential updates, supported issuers and more, read [Important considerations and restrictions for federated identity credentials](workload-identity-federation-considerations.md).
 
 ::: zone pivot="identity-wif-mi-methods-azp"
 
 ## Prerequisites
 
-- If you're unfamiliar with managed identities for Azure resources, check out the [overview section](../identity/managed-identities-azure-resources/overview). Be sure to review the [difference between a system-assigned and user-assigned managed identity](../identity/managed-identities-azure-resources/overview#managed-identity-types).
+- If you're unfamiliar with managed identities for Azure resources, check out the [overview section](../identity/managed-identities-azure-resources/overview.md). Be sure to review the [difference between a system-assigned and user-assigned managed identity](../identity/managed-identities-azure-resources/overview.md#managed-identity-types).
 - If you don't already have an Azure account, [sign up for a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you continue.
 - Get the information for your external IdP and software workload, which you need in the following steps.
-- To create a user-assigned managed identity and configure a federated identity credential, your account needs the [Contributor](/en-us/azure/role-based-access-control/built-in-roles#contributor) or [Owner](/en-us/azure/role-based-access-control/built-in-roles#owner) role assignment.
-- [Create a user-assigned managed identity](../identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-azp#create-a-user-assigned-managed-identity)
+- To create a user-assigned managed identity and configure a federated identity credential, your account needs the [Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#contributor) or [Owner](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#owner) role assignment.
+- [Create a user-assigned managed identity](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-azp#create-a-user-assigned-managed-identity)
 - Find the name of the user-assigned managed identity, which you need in the following steps.
 
 ## Configure a federated identity credential on a user-assigned managed identity
@@ -100,8 +100,8 @@ Use the following values from your Microsoft Entra managed identity for your Git
 
     The following screenshot demonstrates how to copy the managed identity ID and subscription ID.
 
-    [![Screenshot that demonstrates how to copy the managed identity ID and subscription ID from Azure portal.](media/workload-identity-federation-create-trust-user-assigned-managed-identity/copy-managed-identity-id.png)](media/workload-identity-federation-create-trust-user-assigned-managed-identity/copy-managed-identity-id.png#lightbox)
-- `AZURE_TENANT_ID` the **Directory (tenant) ID**. Learn [how to find your Microsoft Entra tenant ID](/en-us/azure/active-directory-b2c/tenant-management-read-tenant-name).
+    [![Screenshot that demonstrates how to copy the managed identity ID and subscription ID from Azure portal.](https://learn.microsoft.com/en-us/entra/workload-id/media/workload-identity-federation-create-trust-user-assigned-managed-identity/copy-managed-identity-id.png)](https://learn.microsoft.com/en-us/entra/workload-id/media/workload-identity-federation-create-trust-user-assigned-managed-identity/copy-managed-identity-id.png#lightbox)
+- `AZURE_TENANT_ID` the **Directory (tenant) ID**. Learn [how to find your Microsoft Entra tenant ID](https://learn.microsoft.com/en-us/azure/active-directory-b2c/tenant-management-read-tenant-name).
 
 #### Entity type examples
 
@@ -168,7 +168,7 @@ For a workflow triggered by a pull request event, specify an **Entity type** of 
 
 Fill in the **Cluster issuer URL**, **Namespace**, **Service account name**, and **Name** fields:
 
-- **Cluster issuer URL** is the [OIDC issuer URL](/en-us/azure/aks/use-oidc-issuer) for the managed cluster or the [OIDC Issuer URL](https://azure.github.io/azure-workload-identity/docs/installation/self-managed-clusters/oidc-issuer.html) for a self-managed cluster.
+- **Cluster issuer URL** is the [OIDC issuer URL](https://learn.microsoft.com/en-us/azure/aks/use-oidc-issuer) for the managed cluster or the [OIDC Issuer URL](https://azure.github.io/azure-workload-identity/docs/installation/self-managed-clusters/oidc-issuer.html) for a self-managed cluster.
 - **Service account name** is the name of the Kubernetes service account, which provides an identity for processes that run in a Pod.
 - **Namespace** is the service account namespace.
 - **Name** is the name of the federated credential, which can't be changed later.
@@ -207,25 +207,25 @@ To delete a specific federated identity credential, select the **Delete** icon f
 
 ## Prerequisites
 
-- If you're unfamiliar with managed identities for Azure resources, check out the [overview section](../identity/managed-identities-azure-resources/overview). Be sure to review the [difference between a system-assigned and user-assigned managed identity](../identity/managed-identities-azure-resources/overview#managed-identity-types).
+- If you're unfamiliar with managed identities for Azure resources, check out the [overview section](../identity/managed-identities-azure-resources/overview.md). Be sure to review the [difference between a system-assigned and user-assigned managed identity](../identity/managed-identities-azure-resources/overview.md#managed-identity-types).
 - If you don't already have an Azure account, [sign up for a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you continue.
 - Get the information for your external IdP and software workload, which you need in the following steps.
-- To create a user-assigned managed identity and configure a federated identity credential, your account needs the [Contributor](/en-us/azure/role-based-access-control/built-in-roles#contributor) or [Owner](/en-us/azure/role-based-access-control/built-in-roles#owner) role assignment.
-- [Create a user-assigned managed identity](../identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-azcli#create-a-user-assigned-managed-identity-1)
+- To create a user-assigned managed identity and configure a federated identity credential, your account needs the [Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#contributor) or [Owner](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#owner) role assignment.
+- [Create a user-assigned managed identity](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-azcli#create-a-user-assigned-managed-identity-1)
 - Find the name of the user-assigned managed identity, which you need in the following steps.
 
-- Use the Bash environment in [Azure Cloud Shell](/en-us/azure/cloud-shell/overview). For more information, see [Get started with Azure Cloud Shell](/en-us/azure/cloud-shell/quickstart).
+- Use the Bash environment in [Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/overview). For more information, see [Get started with Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/quickstart).
 
-    [![](../reusable-content/azure-cli/media/hdi-launch-cloud-shell.png)](https://shell.azure.com)
-- If you prefer to run CLI reference commands locally, [install](/en-us/cli/azure/install-azure-cli) the Azure CLI. If you're running on Windows or macOS, consider running Azure CLI in a Docker container. For more information, see [How to run the Azure CLI in a Docker container](/en-us/cli/azure/run-azure-cli-docker).
+    [![](https://learn.microsoft.com/en-us/entra/reusable-content/azure-cli/media/hdi-launch-cloud-shell.png)](https://shell.azure.com)
+- If you prefer to run CLI reference commands locally, [install](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) the Azure CLI. If you're running on Windows or macOS, consider running Azure CLI in a Docker container. For more information, see [How to run the Azure CLI in a Docker container](https://learn.microsoft.com/en-us/cli/azure/run-azure-cli-docker).
 
-    - If you're using a local installation, sign in to the Azure CLI by using the [az login](/en-us/cli/azure/reference-index#az-login) command. To finish the authentication process, follow the steps displayed in your terminal. For other sign-in options, see [Authenticate to Azure using Azure CLI](/en-us/cli/azure/authenticate-azure-cli).
-    - When you're prompted, install the Azure CLI extension on first use. For more information about extensions, see [Use and manage extensions with the Azure CLI](/en-us/cli/azure/azure-cli-extensions-overview).
-    - Run [az version](/en-us/cli/azure/reference-index?#az-version) to find the version and dependent libraries that are installed. To upgrade to the latest version, run [az upgrade](/en-us/cli/azure/reference-index?#az-upgrade).
+    - If you're using a local installation, sign in to the Azure CLI by using the [az login](https://learn.microsoft.com/en-us/cli/azure/reference-index#az-login) command. To finish the authentication process, follow the steps displayed in your terminal. For other sign-in options, see [Authenticate to Azure using Azure CLI](https://learn.microsoft.com/en-us/cli/azure/authenticate-azure-cli).
+    - When you're prompted, install the Azure CLI extension on first use. For more information about extensions, see [Use and manage extensions with the Azure CLI](https://learn.microsoft.com/en-us/cli/azure/azure-cli-extensions-overview).
+    - Run [az version](https://learn.microsoft.com/en-us/cli/azure/reference-index?#az-version) to find the version and dependent libraries that are installed. To upgrade to the latest version, run [az upgrade](https://learn.microsoft.com/en-us/cli/azure/reference-index?#az-upgrade).
 
 ## Configure a federated identity credential on a user-assigned managed identity
 
-Run the [az identity federated-credential create](/en-us/cli/azure/identity/federated-credential#az-identity-federated-credential-create) command to create a new federated identity credential on your user-assigned managed identity (specified by the name). Specify the *name*, *issuer*, *subject*, and other parameters.
+Run the [az identity federated-credential create](https://learn.microsoft.com/en-us/cli/azure/identity/federated-credential#az-identity-federated-credential-create) command to create a new federated identity credential on your user-assigned managed identity (specified by the name). Specify the *name*, *issuer*, *subject*, and other parameters.
 
 ```azurecli
 az login
@@ -253,7 +253,7 @@ az identity federated-credential create --name $ficId --identity-name $uaId --re
 
 ## List federated identity credentials on a user-assigned managed identity
 
-Run the [az identity federated-credential list](/en-us/cli/azure/identity/federated-credential#az-identity-federated-credential-list) command to read all the federated identity credentials configured on a user-assigned managed identity:
+Run the [az identity federated-credential list](https://learn.microsoft.com/en-us/cli/azure/identity/federated-credential#az-identity-federated-credential-list) command to read all the federated identity credentials configured on a user-assigned managed identity:
 
 ```azurecli
 az login
@@ -270,7 +270,7 @@ az identity federated-credential list --identity-name $uaId --resource-group $rg
 
 ## Get a federated identity credential on a user-assigned managed identity
 
-Run the [az identity federated-credential show](/en-us/cli/azure/identity/federated-credential#az-identity-federated-credential-show) command to show a federated identity credential (by ID):
+Run the [az identity federated-credential show](https://learn.microsoft.com/en-us/cli/azure/identity/federated-credential#az-identity-federated-credential-show) command to show a federated identity credential (by ID):
 
 ```azurecli
 az login
@@ -290,7 +290,7 @@ az identity federated-credential show --name $ficId --identity-name $uaId --reso
 
 ## Delete a federated identity credential from a user-assigned managed identity
 
-Run the [az identity federated-credential delete](/en-us/cli/azure/identity/federated-credential#az-identity-federated-credential-delete) command to delete a federated identity credential under an existing user assigned identity.
+Run the [az identity federated-credential delete](https://learn.microsoft.com/en-us/cli/azure/identity/federated-credential#az-identity-federated-credential-delete) command to delete a federated identity credential under an existing user assigned identity.
 
 ```azurecli
 az login
@@ -314,27 +314,27 @@ az identity federated-credential delete --name $ficId --identity-name $uaId --re
 
 ## Prerequisites
 
-- If you're unfamiliar with managed identities for Azure resources, check out the [overview section](../identity/managed-identities-azure-resources/overview). Be sure to review the [difference between a system-assigned and user-assigned managed identity](../identity/managed-identities-azure-resources/overview#managed-identity-types).
+- If you're unfamiliar with managed identities for Azure resources, check out the [overview section](../identity/managed-identities-azure-resources/overview.md). Be sure to review the [difference between a system-assigned and user-assigned managed identity](../identity/managed-identities-azure-resources/overview.md#managed-identity-types).
 - If you don't already have an Azure account, [sign up for a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you continue.
 - Get the information for your external IdP and software workload, which you need in the following steps.
-- To create a user-assigned managed identity and configure a federated identity credential, your account needs the [Contributor](/en-us/azure/role-based-access-control/built-in-roles#contributor) or [Owner](/en-us/azure/role-based-access-control/built-in-roles#owner) role assignment.
+- To create a user-assigned managed identity and configure a federated identity credential, your account needs the [Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#contributor) or [Owner](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#owner) role assignment.
 - To run the example scripts, you have two options:
-    - Use [Azure Cloud Shell](/en-us/azure/cloud-shell/overview), which you can open by using the **Try It** button in the upper-right corner of code blocks.
+    - Use [Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/overview), which you can open by using the **Try It** button in the upper-right corner of code blocks.
     - Run scripts locally with Azure PowerShell, as described in the next section.
-- [Create a user-assigned managed identity](../identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-powershell#list-user-assigned-managed-identities-2)
+- [Create a user-assigned managed identity](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-powershell#list-user-assigned-managed-identities-2)
 - Find the name of the user-assigned managed identity, which you need in the following steps.
 
 ### Configure Azure PowerShell locally
 
 To use Azure PowerShell locally for this article instead of using Cloud Shell:
 
-1. Install [the latest version of Azure PowerShell](/en-us/powershell/azure/install-azure-powershell) if you haven't already.
+1. Install [the latest version of Azure PowerShell](https://learn.microsoft.com/en-us/powershell/azure/install-azure-powershell) if you haven't already.
 2. Sign in to Azure.
 
     ```azurepowershell
     Connect-AzAccount
     ```
-3. Install the [latest version of PowerShellGet](/en-us/powershell/gallery/powershellget/install-powershellget).
+3. Install the [latest version of PowerShellGet](https://learn.microsoft.com/en-us/powershell/gallery/powershellget/install-powershellget).
 
     ```azurepowershell
     Install-Module -Name PowerShellGet -AllowPrerelease
@@ -349,7 +349,7 @@ To use Azure PowerShell locally for this article instead of using Cloud Shell:
 
 ## Configure a federated identity credential on a user-assigned managed identity
 
-Run the [New-AzFederatedIdentityCredentials](/en-us/powershell/module/az.managedserviceidentity/new-azfederatedidentitycredential) command to create a new federated identity credential on your user-assigned managed identity (specified by the name). Specify the *name*, *issuer*, *subject*, and other parameters.
+Run the [New-AzFederatedIdentityCredentials](https://learn.microsoft.com/en-us/powershell/module/az.managedserviceidentity/new-azfederatedidentitycredential) command to create a new federated identity credential on your user-assigned managed identity (specified by the name). Specify the *name*, *issuer*, *subject*, and other parameters.
 
 ```azurepowershell
 New-AzFederatedIdentityCredentials -ResourceGroupName azure-rg-test -IdentityName uai-pwsh01 `
@@ -358,7 +358,7 @@ New-AzFederatedIdentityCredentials -ResourceGroupName azure-rg-test -IdentityNam
 
 ## List federated identity credentials on a user-assigned managed identity
 
-Run the [Get-AzFederatedIdentityCredentials](/en-us/powershell/module/az.managedserviceidentity/get-azfederatedidentitycredential) command to read all the federated identity credentials configured on a user-assigned managed identity:
+Run the [Get-AzFederatedIdentityCredentials](https://learn.microsoft.com/en-us/powershell/module/az.managedserviceidentity/get-azfederatedidentitycredential) command to read all the federated identity credentials configured on a user-assigned managed identity:
 
 ```azurepowershell
 Get-AzFederatedIdentityCredentials -ResourceGroupName azure-rg-test -IdentityName uai-pwsh01
@@ -366,7 +366,7 @@ Get-AzFederatedIdentityCredentials -ResourceGroupName azure-rg-test -IdentityNam
 
 ## Get a federated identity credential on a user-assigned managed identity
 
-Run the [Get-AzFederatedIdentityCredentials](/en-us/powershell/module/az.managedserviceidentity/get-azfederatedidentitycredential) command to show a federated identity credential (by name):
+Run the [Get-AzFederatedIdentityCredentials](https://learn.microsoft.com/en-us/powershell/module/az.managedserviceidentity/get-azfederatedidentitycredential) command to show a federated identity credential (by name):
 
 ```azurepowershell
 Get-AzFederatedIdentityCredentials -ResourceGroupName azure-rg-test -IdentityName uai-pwsh01 -Name fic-pwsh01
@@ -374,7 +374,7 @@ Get-AzFederatedIdentityCredentials -ResourceGroupName azure-rg-test -IdentityNam
 
 ## Delete a federated identity credential from a user-assigned managed identity
 
-Run the [Remove-AzFederatedIdentityCredentials](/en-us/powershell/module/az.managedserviceidentity/remove-azfederatedidentitycredential) command to delete a federated identity credential under an existing user assigned identity.
+Run the [Remove-AzFederatedIdentityCredentials](https://learn.microsoft.com/en-us/powershell/module/az.managedserviceidentity/remove-azfederatedidentitycredential) command to delete a federated identity credential under an existing user assigned identity.
 
 ```azurepowershell
 Remove-AzFederatedIdentityCredentials -ResourceGroupName azure-rg-test -IdentityName uai-pwsh01 -Name fic-pwsh01
@@ -386,25 +386,25 @@ Remove-AzFederatedIdentityCredentials -ResourceGroupName azure-rg-test -Identity
 
 ## Prerequisites
 
-- If you're unfamiliar with managed identities for Azure resources, check out the [overview section](../identity/managed-identities-azure-resources/overview). Be sure to review the [difference between a system-assigned and user-assigned managed identity](../identity/managed-identities-azure-resources/overview#managed-identity-types).
+- If you're unfamiliar with managed identities for Azure resources, check out the [overview section](../identity/managed-identities-azure-resources/overview.md). Be sure to review the [difference between a system-assigned and user-assigned managed identity](../identity/managed-identities-azure-resources/overview.md#managed-identity-types).
 - If you don't already have an Azure account, [sign up for a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you continue.
 - Get the information for your external IdP and software workload, which you need in the following steps.
-- To create a user-assigned managed identity and configure a federated identity credential, your account needs the [Contributor](/en-us/azure/role-based-access-control/built-in-roles#contributor) or [Owner](/en-us/azure/role-based-access-control/built-in-roles#owner) role assignment.
-- [Create a user-assigned managed identity](../identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-arm#create-a-user-assigned-managed-identity-3)
+- To create a user-assigned managed identity and configure a federated identity credential, your account needs the [Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#contributor) or [Owner](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#owner) role assignment.
+- [Create a user-assigned managed identity](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-arm#create-a-user-assigned-managed-identity-3)
 - Find the name of the user-assigned managed identity, which you need in the following steps.
 
 ## Template creation and editing
 
 Resource Manager templates help you deploy new or modified resources defined by an Azure resource group. Several options are available for template editing and deployment, both local and portal-based. You can:
 
-- Use a [custom template from Azure Marketplace](/en-us/azure/azure-resource-manager/templates/deploy-portal#deploy-resources-from-custom-template) to create a template from scratch or base it on an existing common or [quickstart template](https://azure.microsoft.com/resources/templates/).
-- Derive from an existing resource group by exporting a template. You can export them from either [the original deployment](/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal#export-resource-groups-to-templates) or from the [current state of the deployment](/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal#export-resource-groups-to-templates).
-- Use a local [JSON editor (such as VS Code)](/en-us/azure/azure-resource-manager/templates/quickstart-create-templates-use-the-portal), and then upload and deploy by using PowerShell or the Azure CLI.
-- Use the Visual Studio [Azure Resource Group project](/en-us/azure/azure-resource-manager/templates/create-visual-studio-deployment-project) to create and deploy a template.
+- Use a [custom template from Azure Marketplace](https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deploy-portal#deploy-resources-from-custom-template) to create a template from scratch or base it on an existing common or [quickstart template](https://azure.microsoft.com/resources/templates/).
+- Derive from an existing resource group by exporting a template. You can export them from either [the original deployment](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal#export-resource-groups-to-templates) or from the [current state of the deployment](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal#export-resource-groups-to-templates).
+- Use a local [JSON editor (such as VS Code)](https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/quickstart-create-templates-use-the-portal), and then upload and deploy by using PowerShell or the Azure CLI.
+- Use the Visual Studio [Azure Resource Group project](https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/create-visual-studio-deployment-project) to create and deploy a template.
 
 ## Configure a federated identity credential on a user-assigned managed identity
 
-Federated identity credential and parent user assigned identity can be created or updated be means of template below. You can [deploy ARM templates](/en-us/azure/azure-resource-manager/templates/quickstart-create-templates-use-the-portal) from the [Azure portal](https://portal.azure.com).
+Federated identity credential and parent user assigned identity can be created or updated be means of template below. You can [deploy ARM templates](https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/quickstart-create-templates-use-the-portal) from the [Azure portal](https://portal.azure.com).
 
 All of the template parameters are mandatory.
 
@@ -503,14 +503,14 @@ Make sure that any kind of automation creates federated identity credentials und
 
 ## Prerequisites
 
-- If you're unfamiliar with managed identities for Azure resources, check out the [overview section](../identity/managed-identities-azure-resources/overview). Be sure to review the [difference between a system-assigned and user-assigned managed identity](../identity/managed-identities-azure-resources/overview#managed-identity-types).
+- If you're unfamiliar with managed identities for Azure resources, check out the [overview section](../identity/managed-identities-azure-resources/overview.md). Be sure to review the [difference between a system-assigned and user-assigned managed identity](../identity/managed-identities-azure-resources/overview.md#managed-identity-types).
 - If you don't already have an Azure account, [sign up for a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you continue.
 - Get the information for your external IdP and software workload, which you need in the following steps.
-- To create a user-assigned managed identity and configure a federated identity credential, your account needs the [Contributor](/en-us/azure/role-based-access-control/built-in-roles#contributor) or [Owner](/en-us/azure/role-based-access-control/built-in-roles#owner) role assignment.
+- To create a user-assigned managed identity and configure a federated identity credential, your account needs the [Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#contributor) or [Owner](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#owner) role assignment.
 - You can run all the commands in this article either in the cloud or locally:
-    - To run in the cloud, use [Azure Cloud Shell](/en-us/azure/cloud-shell/overview).
-    - To run locally, install [curl](https://curl.se/download.html) and the [Azure CLI](/en-us/cli/azure/install-azure-cli).
-- [Create a user-assigned managed identity](../identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-rest#create-a-user-assigned-managed-identity-4)
+    - To run in the cloud, use [Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/overview).
+    - To run locally, install [curl](https://curl.se/download.html) and the [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli).
+- [Create a user-assigned managed identity](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-rest#create-a-user-assigned-managed-identity-4)
 - Find the name of the user-assigned managed identity, which you need in the following steps.
 
 ## Obtain a bearer access token
@@ -520,7 +520,7 @@ Make sure that any kind of automation creates federated identity credentials und
     ```
     az login
     ```
-2. Obtain an access token by using [az account get-access-token](/en-us/cli/azure/account#az-account-get-access-token).
+2. Obtain an access token by using [az account get-access-token](https://learn.microsoft.com/en-us/cli/azure/account#az-account-get-access-token).
 
     ```azurecli
     az account get-access-token
@@ -528,7 +528,7 @@ Make sure that any kind of automation creates federated identity credentials und
 
 ## Configure a federated identity credential on a user-assigned managed identity
 
-[Create or update a federated identity credential](/en-us/rest/api/managedidentity/2022-01-31-preview/federated-identity-credentials/create-or-update) on the specified user-assigned managed identity.
+[Create or update a federated identity credential](https://learn.microsoft.com/en-us/rest/api/managedidentity/2022-01-31-preview/federated-identity-credentials/create-or-update) on the specified user-assigned managed identity.
 
 ```bash
 curl 'https://management.azure.com/subscriptions/<SUBSCRIPTION ID>/resourceGroups/<RESOURCE GROUP>/provider
@@ -567,7 +567,7 @@ PUT https://management.azure.com/subscriptions/<SUBSCRIPTION ID>/resourceGroups/
 
 ## List federated identity credentials on a user-assigned managed identity
 
-[List all the federated identity credentials](/en-us/rest/api/managedidentity/2022-01-31-preview/federated-identity-credentials/list) on the specified user-assigned managed identity.
+[List all the federated identity credentials](https://learn.microsoft.com/en-us/rest/api/managedidentity/2022-01-31-preview/federated-identity-credentials/list) on the specified user-assigned managed identity.
 
 ```bash
 curl 'https://management.azure.com/subscriptions/<SUBSCRIPTION ID>/resourceGroups/<RESOURCE GROUP>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/<USER ASSIGNED IDENTITY NAME>/<RESOURCE NAME>/federatedIdentityCredentials?api-version=2022-01-31-preview' -H "Content-Type: application/json" -X GET -H "Authorization: Bearer <ACCESS TOKEN>"
@@ -587,7 +587,7 @@ https://management.azure.com/subscriptions/<SUBSCRIPTION ID>/resourceGroups/<RES
 
 ## Get a federated identity credential on a user-assigned managed identity
 
-[Get a federated identity credential](/en-us/rest/api/managedidentity/2022-01-31-preview/federated-identity-credentials/get) on the specified user-assigned managed identity.
+[Get a federated identity credential](https://learn.microsoft.com/en-us/rest/api/managedidentity/2022-01-31-preview/federated-identity-credentials/get) on the specified user-assigned managed identity.
 
 ```bash
 curl 'https://management.azure.com/subscriptions/<SUBSCRIPTION ID>/resourceGroups/<RESOURCE GROUP>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/<USER ASSIGNED IDENTITY NAME>/<RESOURCE NAME>/federatedIdentityCredentials/<FEDERATED IDENTITY CREDENTIAL RESOURCENAME>?api-version=2022-01-31-preview' -X GET -H "Content-Type: application/json" -H "Authorization: Bearer <ACCESS TOKEN>"
@@ -607,7 +607,7 @@ https://management.azure.com/subscriptions/<SUBSCRIPTION ID>/resourceGroups/<RES
 
 ## Delete a federated identity credential from a user-assigned managed identity
 
-[Delete a federated identity credential](/en-us/rest/api/managedidentity/2022-01-31-preview/federated-identity-credentials/delete) on the specified user-assigned managed identity.
+[Delete a federated identity credential](https://learn.microsoft.com/en-us/rest/api/managedidentity/2022-01-31-preview/federated-identity-credentials/delete) on the specified user-assigned managed identity.
 
 ```bash
 curl 'https://management.azure.com/subscriptions/<SUBSCRIPTION ID>/resourceGroups/<RESOURCE GROUP>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/<USER ASSIGNED IDENTITY NAME>/<RESOURCE NAME>/federatedIdentityCredentials/<FEDERATED IDENTITY CREDENTIAL RESOURCENAME>?api-version=2022-01-31-preview' -X DELETE -H "Content-Type: application/json" -H "Authorization: Bearer <ACCESS TOKEN>"

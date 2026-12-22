@@ -45,7 +45,7 @@ To bulk restore users in the Microsoft Entra admin center, sign in as at least a
 
 Download and fill in the CSV template to help you successfully restore Microsoft Entra users in bulk. The CSV template you download might look like this example:
 
-![Screenshot of a bulk restore CSV template with the required Object ID column.](media/users-bulk-restore/understand-template.png)
+![Screenshot of a bulk restore CSV template with the required Object ID column.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-restore/understand-template.png)
 
 ### CSV template structure
 
@@ -75,12 +75,12 @@ aaaaaaaa-0000-1111-2222-bbbbbbbbbbbb
 
 ## Bulk restore users
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Select Microsoft Entra ID.
 3. Select **Users** &gt; **All users** &gt; **Deleted**.
 4. On the **Deleted users** page, select **Bulk restore** to upload a valid CSV file of properties of the users to restore.
 
-    ![Screenshot of selecting the bulk restore command on the Deleted users page.](media/users-bulk-restore/bulk-restore.png)
+    ![Screenshot of selecting the bulk restore command on the Deleted users page.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-restore/bulk-restore.png)
 5. Open the CSV template, preserve the column header exactly as downloaded, and add a line for each user you want to restore. The only required value is **Object ID**. Then save the file.
 6. On the **Bulk restore** page, under **Upload your csv file**, browse to the file. When you select the file and select **Submit**, validation of the CSV file starts.
 7. When the file contents are validated, you see **File uploaded successfully**. If there are errors, you must fix them before you can submit the job.
@@ -95,13 +95,13 @@ For more information about bulk operations limitations, see Bulk restore service
 
 You can see the status of all of your pending bulk requests in the **Bulk operation results** page.
 
-[![Screenshot of checking the status in the Bulk Operations Results page.](media/users-bulk-restore/bulk-center.png)](media/users-bulk-restore/bulk-center.png#lightbox)
+[![Screenshot of checking the status in the Bulk Operations Results page.](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-restore/bulk-center.png)](https://learn.microsoft.com/en-us/entra/identity/users/media/users-bulk-restore/bulk-center.png#lightbox)
 
 Next, you can check to see that the users you restored exist in the Microsoft Entra organization via either Microsoft Entra ID or PowerShell.
 
 ## View restored users in the Microsoft Entra admin center
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Select Microsoft Entra ID.
 3. Under **Manage**, select **Users** &gt; **All users**.
 4. Under **Show**, select **All users** and verify that the users you restored are listed.
@@ -120,10 +120,10 @@ Note
 
 Azure AD and MSOnline PowerShell modules are deprecated as of March 30, 2024. To learn more, read the [deprecation update](https://techcommunity.microsoft.com/t5/microsoft-entra-blog/important-azure-ad-graph-retirement-and-powershell-module/ba-p/3848270). After this date, support for these modules are limited to migration assistance to Microsoft Graph PowerShell SDK and security fixes. The deprecated modules will continue to function through March, 30 2025.
 
-We recommend migrating to [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview) to interact with Microsoft Entra ID (formerly Azure AD). For common migration questions, refer to the [Migration FAQ](/en-us/powershell/azure/active-directory/migration-faq). *Note:* Versions 1.0.x of MSOnline may experience disruption after June 30, 2024.
+We recommend migrating to [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview) to interact with Microsoft Entra ID (formerly Azure AD). For common migration questions, refer to the [Migration FAQ](https://learn.microsoft.com/en-us/powershell/azure/active-directory/migration-faq). *Note:* Versions 1.0.x of MSOnline may experience disruption after June 30, 2024.
 
 ## Bulk restore service limits
 
 Note
 
-When performing bulk operations, such as import or create, you can encounter a problem if the bulk operation doesn't complete within the hour. To work around this issue, we recommend splitting the number of records processed per batch. For example, before starting an export you could limit the result set by filtering on a group type or user name to reduce the size of the results. By refining your filters, essentially you limit the data returned by the bulk operation. For more information, see [Bulk operations service limitations](../../fundamentals/bulk-operations-service-limitations).
+When performing bulk operations, such as import or create, you can encounter a problem if the bulk operation doesn't complete within the hour. To work around this issue, we recommend splitting the number of records processed per batch. For example, before starting an export you could limit the result set by filtering on a group type or user name to reduce the size of the results. By refining your filters, essentially you limit the data returned by the bulk operation. For more information, see [Bulk operations service limitations](../../fundamentals/bulk-operations-service-limitations.md).

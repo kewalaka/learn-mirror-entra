@@ -46,11 +46,11 @@ To use PowerShell commands to do the following:
 
 You must have the Microsoft Graph PowerShell SDK installed:
 
-- [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation)
+- [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation)
 
 ## Graph Explorer
 
-To manage Microsoft Entra roles using the [Microsoft Graph API](/en-us/graph/overview) and [Graph Explorer](/en-us/graph/graph-explorer/graph-explorer-overview), you must do the following:
+To manage Microsoft Entra roles using the [Microsoft Graph API](https://learn.microsoft.com/en-us/graph/overview) and [Graph Explorer](https://learn.microsoft.com/en-us/graph/graph-explorer/graph-explorer-overview), you must do the following:
 
 1. If you don't have an Azure subscription, create a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
 2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
@@ -59,5 +59,5 @@ To manage Microsoft Entra roles using the [Microsoft Graph API](/en-us/graph/ove
 5. Select **Permissions**.
 6. Select **Grant admin consent for Graph explorer**.
 
-    ![Screenshot showing the &quot;Grant admin consent for Graph explorer&quot; link.](media/prerequisites/select-graph-explorer.png)
+    ![Screenshot showing the &quot;Grant admin consent for Graph explorer&quot; link.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/prerequisites/select-graph-explorer.png)
 7. Use [Graph Explorer tool](https://aka.ms/ge).

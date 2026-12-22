@@ -40,7 +40,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Privileged Identity Management (PIM) is a service in Microsoft Entra ID that enables you to manage, control, and monitor access to important resources in your organization. These resources include resources in Microsoft Entra ID, Azure, and other Microsoft Online Services such as Microsoft 365 or Microsoft Intune. The following video explains important PIM concepts and features. 
 
-PIM also supports eligible and active assignments for application-defined roles through [PIM for app roles (preview)](concept-pim-for-app-roles). Users can activate eligible app roles when they need them and deactivate them when they finish.
+PIM also supports eligible and active assignments for application-defined roles through [PIM for app roles (preview)](concept-pim-for-app-roles.md). Users can activate eligible app roles when they need them and deactivate them when they finish.
 
 ## Reasons to use
 
@@ -53,7 +53,7 @@ However, users still need to carry out privileged operations in Microsoft Entra 
 
 ## License requirements
 
-Using Privileged Identity Management requires licenses. For more information on licensing, see [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals) .
+Using Privileged Identity Management requires licenses. For more information on licensing, see [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals.md) .
 
 ## What does it do?
 
@@ -75,19 +75,19 @@ The available capabilities depend on the PIM provider.
 
 PIM also includes preview capabilities for role activation, agent access, and privileged sessions. Licensing and setup requirements vary by feature; see the linked guides for prerequisites.
 
-- **Activate roles in My Access.** Activate eligible Microsoft Entra roles, Azure resource roles, and group membership or ownership from one portal. See [Role activation in My Access (preview)](../my-access-portal-overview#activate-eligible-role-assignments).
+- **Activate roles in My Access.** Activate eligible Microsoft Entra roles, Azure resource roles, and group membership or ownership from one portal. See [Role activation in My Access (preview)](../my-access-portal-overview.md#activate-eligible-role-assignments).
 - **Govern Azure resource access for agents and agent identities.** Assign eligible Azure resource roles to agents and agent identities so they can activate access only when needed. See PIM assignment support.
-- **Connect to virtual machines.** Use My Access to activate existing eligible access for Azure virtual machines or supported Azure Arc-enabled Linux servers. Then connect through an available path, including Azure Bastion. See [Virtual machine connections in My Access (preview)](pim-connect-virtual-machine-my-access).
-- **Review session activity and recordings.** Session analytics show PIM role lifecycle and Azure Bastion connection activity, not commands run inside a virtual machine. With Azure Bastion Premium and recording configured, you can review recordings of supported connections. See [Session analytics (preview)](azure-pim-resource-rbac#review-session-activity-preview) and [Azure Bastion session recordings (preview)](azure-pim-resource-rbac#review-azure-bastion-session-recordings).
-- **Manage active sessions.** Find and disconnect selected active Azure Bastion sessions without deactivating the user's role assignments. See [Session management in PIM (preview)](pim-manage-bastion-sessions).
-- **Activate a lower-privileged role.** When the eligible role's policy allows it, select an available lower-privileged Azure resource role. You can optionally request a Microsoft Security Copilot recommendation based on your justification when the Copilot prerequisites are met. See [Least-privilege role activation (preview)](pim-resource-roles-configure-role-settings#allow-least-privilege-role-activation) and [Role recommendations with Microsoft Security Copilot](pim-resource-roles-activate-your-roles?pivots=my-access#get-a-role-recommendation-with-microsoft-security-copilot).
-- **Reduce standing access.** Convert selected active Azure resource role assignments to eligible assignments that require activation before use. See [Active-to-eligible assignment conversion (preview)](pim-resource-roles-assign-roles?pivots=portal#convert-active-role-assignments-to-eligible-role-assignments).
+- **Connect to virtual machines.** Use My Access to activate existing eligible access for Azure virtual machines or supported Azure Arc-enabled Linux servers. Then connect through an available path, including Azure Bastion. See [Virtual machine connections in My Access (preview)](pim-connect-virtual-machine-my-access.md).
+- **Review session activity and recordings.** Session analytics show PIM role lifecycle and Azure Bastion connection activity, not commands run inside a virtual machine. With Azure Bastion Premium and recording configured, you can review recordings of supported connections. See [Session analytics (preview)](azure-pim-resource-rbac.md#review-session-activity-preview) and [Azure Bastion session recordings (preview)](azure-pim-resource-rbac.md#review-azure-bastion-session-recordings).
+- **Manage active sessions.** Find and disconnect selected active Azure Bastion sessions without deactivating the user's role assignments. See [Session management in PIM (preview)](pim-manage-bastion-sessions.md).
+- **Activate a lower-privileged role.** When the eligible role's policy allows it, select an available lower-privileged Azure resource role. You can optionally request a Microsoft Security Copilot recommendation based on your justification when the Copilot prerequisites are met. See [Least-privilege role activation (preview)](pim-resource-roles-configure-role-settings.md#allow-least-privilege-role-activation) and [Role recommendations with Microsoft Security Copilot](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-activate-your-roles?pivots=my-access#get-a-role-recommendation-with-microsoft-security-copilot).
+- **Reduce standing access.** Convert selected active Azure resource role assignments to eligible assignments that require activation before use. See [Active-to-eligible assignment conversion (preview)](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-resource-roles-assign-roles?pivots=portal#convert-active-role-assignments-to-eligible-role-assignments).
 
 ## What can I do with it?
 
 After you set up Privileged Identity Management, use the **Tasks**, **Manage**, and **Activity** options in the left navigation menu. Choose the provider you want to manage: **Microsoft Entra roles**, **Azure resource roles**, **App roles (preview)**, or PIM for Groups. Each provider has its own management options.
 
-![Screenshot of Privileged Identity Management in the Azure portal.](media/pim-configure/pim-quickstart.png)
+![Screenshot of Privileged Identity Management in the Azure portal.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-configure/pim-quickstart.png)
 
 ## Who can do what?
 
@@ -95,7 +95,7 @@ For Microsoft Entra roles in Privileged Identity Management, only a user who is 
 
 For Azure resource roles in Privileged Identity Management, only a subscription administrator, a resource Owner, or a resource User Access Administrator can manage assignments for other administrators. Users who are Privileged Role Administrators, Security Administrators, or Security Readers don't by default have access to view assignments to Azure resource roles in Privileged Identity Management.
 
-For app role assignments, owners of the target service principal and users with a supported administrative role can create, update, and remove assignments. For the supported roles, see [Permissions for app role assignments (preview)](app-roles-assign#permissions).
+For app role assignments, owners of the target service principal and users with a supported administrative role can create, update, and remove assignments. For the supported roles, see [Permissions for app role assignments (preview)](app-roles-assign.md#permissions).
 
 ## Terminology
 
@@ -119,11 +119,11 @@ To better understand Privileged Identity Management and its documentation, you s
 
 The PIM role assignments give you a secure way to grant access to resources in your organization. This section describes the assignment process. It includes assigning roles to members, activating assignments, approving or denying requests, and extending and renewing assignments.
 
-PIM keeps you informed by sending you and other participants [email notifications](pim-email-notifications). These emails might also include links to relevant tasks, such as activating, approving, or denying a request.
+PIM keeps you informed by sending you and other participants [email notifications](pim-email-notifications.md). These emails might also include links to relevant tasks, such as activating, approving, or denying a request.
 
 The following screenshot shows an email message sent by PIM. The email informs Patti that Alex updated a role assignment for Emily.
 
-![Screenshot shows an email message sent by Privileged Identity Management.](media/pim-configure/pim-email.png)
+![Screenshot shows an email message sent by Privileged Identity Management.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-configure/pim-email.png)
 
 ### Assign
 
@@ -138,7 +138,7 @@ The assignment process starts by assigning roles to members. To grant access to 
 
 The following screenshot shows how administrator assigns a role to members.
 
-![Screenshot of Privileged Identity Management role assignment.](media/pim-configure/role-assignment.png)
+![Screenshot of Privileged Identity Management role assignment.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-configure/role-assignment.png)
 
 This table describes which types of identities are supported by PIM provider and license:
 
@@ -149,7 +149,7 @@ This table describes which types of identities are supported by PIM provider and
 | Groups | Supported | Supported | Supported | Supported |
 | App roles (preview, E7 license) | Supported | Supported | Supported | Supported |
 
-For more information, check out the following articles: [Assign Microsoft Entra roles](pim-how-to-add-role-to-user), [Assign Azure resource roles](pim-resource-roles-assign-roles), [Assign eligibility for a PIM for Groups](groups-assign-member-owner), and [Assign app roles (preview)](app-roles-assign).
+For more information, check out the following articles: [Assign Microsoft Entra roles](pim-how-to-add-role-to-user.md), [Assign Azure resource roles](pim-resource-roles-assign-roles.md), [Assign eligibility for a PIM for Groups](groups-assign-member-owner.md), and [Assign app roles (preview)](app-roles-assign.md).
 
 ### Activate
 
@@ -157,21 +157,21 @@ If users are eligible for a role, then they must activate the role assignment be
 
 The following screenshot shows how members activate their role to a limited time.
 
-![Screenshot of Privileged Identity Management role activation.](media/pim-configure/role-activation.png)
+![Screenshot of Privileged Identity Management role activation.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-configure/role-activation.png)
 
-If the role requires [approval](pim-resource-roles-approval-workflow) to activate, a notification appears in the upper right corner of the user's browser informing them the request is pending approval. If an approval isn't required, the member can start using the role.
+If the role requires [approval](pim-resource-roles-approval-workflow.md) to activate, a notification appears in the upper right corner of the user's browser informing them the request is pending approval. If an approval isn't required, the member can start using the role.
 
-For app roles (preview), don't assume that completing PIM activation immediately changes application access. See the [app role activation considerations](app-roles-activate#overview).
+For app roles (preview), don't assume that completing PIM activation immediately changes application access. See the [app role activation considerations](app-roles-activate.md#overview).
 
-For more information, check out the following articles: [Activate Microsoft Entra roles](pim-how-to-activate-role), [Activate my Azure resource roles](pim-resource-roles-activate-your-roles), [Activate my PIM for Groups roles](groups-activate-roles), and [Activate app roles (preview)](app-roles-activate).
+For more information, check out the following articles: [Activate Microsoft Entra roles](pim-how-to-activate-role.md), [Activate my Azure resource roles](pim-resource-roles-activate-your-roles.md), [Activate my PIM for Groups roles](groups-activate-roles.md), and [Activate app roles (preview)](app-roles-activate.md).
 
 ### Approve or deny
 
 Delegated approvers receive email notifications when a role request is pending their approval. Approvers can view, approve, or deny these pending requests in PIM. After the request is approved, the member can start using the role. For example, if a user or a group was assigned with Contribution role to a resource group, they can manage that particular resource group.
 
-For app roles (preview), approval alone doesn't confirm that the application has started granting access. See the [app role activation considerations](app-roles-activate#overview).
+For app roles (preview), approval alone doesn't confirm that the application has started granting access. See the [app role activation considerations](app-roles-activate.md#overview).
 
-For more information, check out the following articles: [Approve or deny requests for Microsoft Entra roles](pim-approval-workflow), [Approve or deny requests for Azure resource roles](pim-resource-roles-approval-workflow), [Approve activation requests for PIM for Groups](groups-approval-workflow), and [Approve or deny app role requests (preview)](app-roles-approval-workflow).
+For more information, check out the following articles: [Approve or deny requests for Microsoft Entra roles](pim-approval-workflow.md), [Approve or deny requests for Azure resource roles](pim-resource-roles-approval-workflow.md), [Approve activation requests for PIM for Groups](groups-approval-workflow.md), and [Approve or deny app role requests (preview)](app-roles-approval-workflow.md).
 
 ### Extend and renew assignments
 
@@ -182,7 +182,7 @@ After administrators set up time-bound owner or member assignments, the first qu
 
 For Microsoft Entra role assignments, both user-initiated actions require an approval from a Global Administrator or Privileged Role Administrator. Admins don't need to be in the business of managing assignment expirations. You can just wait for the extension or renewal requests to arrive for simple approval or denial.
 
-For more information, check out the following articles: [Extend or renew Microsoft Entra role assignments](pim-how-to-renew-extend), [Extend or renew Azure resource role assignments](pim-resource-roles-renew-extend), [Extend or renew PIM for Groups assignments](groups-renew-extend), and [Extend or renew app role assignments (preview)](app-roles-renew-extend).
+For more information, check out the following articles: [Extend or renew Microsoft Entra role assignments](pim-how-to-renew-extend.md), [Extend or renew Azure resource role assignments](pim-resource-roles-renew-extend.md), [Extend or renew PIM for Groups assignments](groups-renew-extend.md), and [Extend or renew app role assignments (preview)](app-roles-renew-extend.md).
 
 ## Scenarios
 
@@ -210,5 +210,5 @@ Privileged Identity Management supports the following scenarios:
 
 You can use Privileged Identity Management programmatically through the following Microsoft Graph APIs:
 
-- [PIM for Microsoft Entra roles APIs](/en-us/graph/api/resources/privilegedidentitymanagementv3-overview)
-- [PIM for groups APIs](/en-us/graph/api/resources/privilegedidentitymanagement-for-groups-api-overview)
+- [PIM for Microsoft Entra roles APIs](https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview)
+- [PIM for groups APIs](https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagement-for-groups-api-overview)

@@ -45,14 +45,14 @@ The off-boarding tutorials only require one account that has group and Teams mem
 
 ## Prerequisites
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 - A Microsoft Entra tenant
 - An administrator account with appropriate permissions for the Microsoft Entra tenant. This account is used to create our users and workflows.
 
 ## Before you begin
 
-In most cases, users are going to be provisioned to Microsoft Entra ID either from an on-premises solution (such as Microsoft Entra Connect or Cloud sync) or with an HR solution. These users have the attributes and values populated at the time of creation. Setting up the infrastructure to provision users is outside the scope of this tutorial. For information, see [Tutorial: Basic Active Directory environment](../identity/hybrid/cloud-sync/tutorial-basic-ad-azure) and [Tutorial: Integrate a single forest with a single Microsoft Entra tenant](../identity/hybrid/cloud-sync/tutorial-single-forest).
+In most cases, users are going to be provisioned to Microsoft Entra ID either from an on-premises solution (such as Microsoft Entra Connect or Cloud sync) or with an HR solution. These users have the attributes and values populated at the time of creation. Setting up the infrastructure to provision users is outside the scope of this tutorial. For information, see [Tutorial: Basic Active Directory environment](../identity/hybrid/cloud-sync/tutorial-basic-ad-azure.md) and [Tutorial: Integrate a single forest with a single Microsoft Entra tenant](../identity/hybrid/cloud-sync/tutorial-single-forest.md).
 
 ## Create users in Microsoft Entra ID
 
@@ -90,7 +90,7 @@ First we create our employee, Melva Prince.
 }
 ```
 
-[![Screenshot of POST create Melva in graph explorer.](media/tutorial-lifecycle-workflows/graph-post-user.png)](media/tutorial-lifecycle-workflows/graph-post-user.png#lightbox)
+[![Screenshot of POST create Melva in graph explorer.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/graph-post-user.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/graph-post-user.png#lightbox)
 
 Next, we create Britta Simon. This account is used as our manager.
 
@@ -187,7 +187,7 @@ Once your user or users are successfully created in Microsoft Entra ID, you can 
 
 ## Other steps for prehire scenario
 
-There are some other steps that you should be aware of when testing either the [On-boarding users to your organization using Lifecycle workflows with the Microsoft Entra admin center](tutorial-onboard-custom-workflow-portal) tutorial or the [On-boarding users to your organization using Lifecycle workflows with Microsoft Graph](/en-us/graph/tutorial-lifecycle-workflows-onboard-custom-workflow) tutorial.
+There are some other steps that you should be aware of when testing either the [On-boarding users to your organization using Lifecycle workflows with the Microsoft Entra admin center](tutorial-onboard-custom-workflow-portal.md) tutorial or the [On-boarding users to your organization using Lifecycle workflows with Microsoft Graph](https://learn.microsoft.com/en-us/graph/tutorial-lifecycle-workflows-onboard-custom-workflow) tutorial.
 
 ### Edit the users attributes using the Microsoft Entra admin center
 
@@ -202,7 +202,7 @@ These attributes are:
 
 For the tutorial, the **mail** attribute only needs to be set on the manager account and the **manager** attribute set on the employee account. Use the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to &gt; **Entra ID** &gt; **Users**.
 3. Select **Melva Prince**.
 4. At the top, select **Edit**.
@@ -223,7 +223,7 @@ Be aware that a workflow won't trigger when the employee hire date (Days from ev
 
 In order to do this, we must get the object ID for our user Melva Prince.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to &gt; **Entra ID** &gt; **Users**.
 3. Select **Melva Prince**.
 4. Select the copy sign next to the **Object ID**.
@@ -238,8 +238,8 @@ In order to do this, we must get the object ID for our user Melva Prince.
     }
     ```
 
-    [![Screenshot of the PATCH employeeHireDate.](media/tutorial-lifecycle-workflows/update-1.png)](media/tutorial-lifecycle-workflows/update-1.png#lightbox)
-9. Verify the change by changing **PATCH** back to **GET** and **v1.0** to **beta**. Select **Run query**. You should see the attributes for Melva set.[![Screenshot of the GET employeeHireDate.](media/tutorial-lifecycle-workflows/update-3.png)](media/tutorial-lifecycle-workflows/update-3.png#lightbox)
+    [![Screenshot of the PATCH employeeHireDate.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/update-1.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/update-1.png#lightbox)
+9. Verify the change by changing **PATCH** back to **GET** and **v1.0** to **beta**. Select **Run query**. You should see the attributes for Melva set.[![Screenshot of the GET employeeHireDate.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/update-3.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/update-3.png#lightbox)
 
 ### Edit the manager attribute on the employee account
 
@@ -257,14 +257,14 @@ The manager attribute is used for email notification tasks. It emails the manage
     }
     ```
 
-    [![Screenshot of Adding a manager in Graph explorer.](media/tutorial-lifecycle-workflows/graph-add-manager.png)](media/tutorial-lifecycle-workflows/graph-add-manager.png#lightbox)
+    [![Screenshot of Adding a manager in Graph explorer.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/graph-add-manager.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/graph-add-manager.png#lightbox)
 6. Now, we can verify that the manager is set correctly by changing the **PUT** to **GET**.
 7. Make sure `https://graph.microsoft.com/v1.0/users/<id>/manager/` is in the box. The `<id>` is still that of Melva Prince.
 8. Select **Run query**. You should see Britta Simon returned in the Response.
 
-    [![Screenshot of getting a manager in Graph explorer.](media/tutorial-lifecycle-workflows/graph-get-manager.png)](media/tutorial-lifecycle-workflows/graph-get-manager.png#lightbox)
+    [![Screenshot of getting a manager in Graph explorer.](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/graph-get-manager.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/tutorial-lifecycle-workflows/graph-get-manager.png#lightbox)
 
-For more information about updating manager information for a user in Graph API, see [assign manager](/en-us/graph/api/user-post-manager?view=graph-rest-1.0&amp;tabs=http&amp;preserve-view=true) documentation. You can also set this attribute in the Azure Admin center. For more information, see [add or change profile information](../fundamentals/how-to-manage-user-profile-info?context=azure/active-directory/users-groups-roles/context/ugr-context).
+For more information about updating manager information for a user in Graph API, see [assign manager](https://learn.microsoft.com/en-us/graph/api/user-post-manager?view=graph-rest-1.0&tabs=http&preserve-view=true) documentation. You can also set this attribute in the Azure Admin center. For more information, see [add or change profile information](https://learn.microsoft.com/en-us/entra/fundamentals/how-to-manage-user-profile-info?context=azure/active-directory/users-groups-roles/context/ugr-context).
 
 ### Enabling the Temporary Access Pass (TAP)
 
@@ -274,7 +274,7 @@ In this scenario, we use this feature of Microsoft Entra ID to generate a tempor
 
 To use this feature, it must be enabled on our Microsoft Entra tenant. To enable this feature, use the following steps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Authentication Policy Administrator](../identity/role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Authentication Policy Administrator](../identity/role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt; **Temporary Access Pass**
 3. Select **Yes** to enable the policy and add Britta Simon and select which users have the policy applied, and any **General** settings.
 

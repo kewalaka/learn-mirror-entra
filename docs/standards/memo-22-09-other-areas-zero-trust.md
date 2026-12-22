@@ -48,16 +48,16 @@ It's important to monitor your Microsoft Entra tenant. Assume a breach mindset a
 
 - **Azure audit logs**to monitor operational activities of the directory, such as creating, deleting, updating objects like users or groups
     - Use also to make changes to Microsoft Entra configurations, like modifications to a Conditional Access policy
-    - See, [Audit logs in Microsoft Entra ID](../identity/monitoring-health/concept-audit-logs)
+    - See, [Audit logs in Microsoft Entra ID](../identity/monitoring-health/concept-audit-logs.md)
 - **Provisioning logs**have information about objects synchronized from Microsoft Entra ID to applications like Service Now with Microsoft Identity Manager
-    - See, [Provisioning logs in Microsoft Entra ID](../identity/monitoring-health/concept-provisioning-logs)
+    - See, [Provisioning logs in Microsoft Entra ID](../identity/monitoring-health/concept-provisioning-logs.md)
 - **Microsoft Entra sign-in logs**to monitor sign-in activities associated with users, applications, and service principals.
     - Sign-in logs have categories for differentiation
     - Interactive sign-ins show successful and failed sign-ins, policies applied, and other metadata
     - Non-interactive user sign-ins show no interaction during sign-in: clients signing in on behalf of the user, such as mobile applications or email clients
     - Service principal sign-ins show service principal or application sign-in: services or applications accessing services, applications, or the Microsoft Entra directory through the REST API
     - Managed identities for Azure resource sign-in: Azure resources or applications accessing Azure resources, such as a web application service authenticating to an Azure SQL back end.
-    - See, [Sign-in logs in Microsoft Entra ID (preview)](../identity/monitoring-health/concept-sign-ins)
+    - See, [Sign-in logs in Microsoft Entra ID (preview)](../identity/monitoring-health/concept-sign-ins.md)
 
 In Microsoft Entra ID Free tenants, log entries are stored for seven days. Tenants with a Microsoft Entra ID P1 or P2 license retain log entries for 30 days.
 
@@ -67,15 +67,15 @@ We recommend you integrate Microsoft Entra logs with Microsoft Sentinel. Configu
 
 Learn more:
 
-- [What is Microsoft Sentinel?](/en-us/azure/sentinel/overview)
-- [Connect Microsoft Entra ID to Microsoft Sentinel](/en-us/azure/sentinel/connect-azure-active-directory)
+- [What is Microsoft Sentinel?](https://learn.microsoft.com/en-us/azure/sentinel/overview)
+- [Connect Microsoft Entra ID to Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/connect-azure-active-directory)
 
 For the Microsoft Entra tenant, you can configure the diagnostic settings to send the data to an Azure Storage account, Azure Event Hubs, or a Log Analytics workspace. Use these storage options to integrate other SIEM tools to collect data.
 
 Learn more:
 
-- [What is Microsoft Entra monitoring?](../identity/monitoring-health/overview-monitoring-health)
-- [Microsoft Entra reporting and monitoring deployment dependencies](../identity/monitoring-health/plan-monitoring-and-reporting)
+- [What is Microsoft Entra monitoring?](../identity/monitoring-health/overview-monitoring-health.md)
+- [Microsoft Entra reporting and monitoring deployment dependencies](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/plan-monitoring-and-reporting)
 
 ## Analytics
 
@@ -84,17 +84,17 @@ You can use analytics in the following tools to aggregate information from Micro
 - **Microsoft Entra ID Protection**analyzes sign-ins and other telemetry sources for risky behavior
     - ID Protection assigns a risk score to sign-in events
     - Prevent sign-ins, or force a step-up authentication, to access a resource or application based on risk score
-    - See, [What is ID Protection?](../id-protection/overview-identity-protection)
+    - See, [What is ID Protection?](../id-protection/overview-identity-protection.md)
 - **Microsoft Entra usage and insights reports**have information similar to Azure Sentinel workbooks, including applications with highest usage or sign-in trends.
     - Use reports to understand aggregate trends that might indicate an attack or other events
-    - See, [Usage and insights in Microsoft Entra ID](../identity/monitoring-health/concept-usage-insights-report)
+    - See, [Usage and insights in Microsoft Entra ID](../identity/monitoring-health/concept-usage-insights-report.md)
 - **Microsoft Sentinel**analyze information from Microsoft Entra ID:
     - Microsoft Sentinel User and Entity Behavior Analytics (UEBA) delivers intelligence on potential threats from user, host, IP address, and application entities.
     - Use analytics rule templates to hunt for threats and alerts in your Microsoft Entra logs. Your security or operation analyst can triage and remediate threats.
     - Microsoft Sentinel workbooks help visualize Microsoft Entra data sources. See sign-ins by country/region or applications.
-    - See, [Commonly used Microsoft Sentinel workbooks](/en-us/azure/sentinel/top-workbooks)
-    - See, [Visualize collected data](/en-us/azure/sentinel/get-visibility)
-    - See, [Identify advanced threats with UEBA in Microsoft Sentinel](/en-us/azure/sentinel/identify-threats-with-entity-behavior-analytics)
+    - See, [Commonly used Microsoft Sentinel workbooks](https://learn.microsoft.com/en-us/azure/sentinel/top-workbooks)
+    - See, [Visualize collected data](https://learn.microsoft.com/en-us/azure/sentinel/get-visibility)
+    - See, [Identify advanced threats with UEBA in Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/identify-threats-with-entity-behavior-analytics)
 
 ## Automation and orchestration
 
@@ -104,7 +104,7 @@ Use Microsoft Graph API REST calls to access Microsoft Entra ID programmatically
 
 We recommend you set up an Azure function or an Azure logic app to use a system-assigned managed identity. The logic app or function has steps or code to automate actions. Assign permissions to the managed identity to grant the service principal directory permissions to perform actions. Grant managed identities minimum rights.
 
-Learn more: [What are managed identities for Azure resources?](../identity/managed-identities-azure-resources/overview)
+Learn more: [What are managed identities for Azure resources?](../identity/managed-identities-azure-resources/overview.md)
 
 Another automation integration point is Microsoft Graph PowerShell modules. Use Microsoft Graph PowerShell to perform common tasks or configurations in Microsoft Entra ID, or incorporate into Azure functions or Azure Automation runbooks.
 
@@ -114,7 +114,7 @@ Document your processes for operating the Microsoft Entra environment. Use Micro
 
 Learn more:
 
-- [Microsoft Entra ID Governance operations reference guide](../architecture/ops-guide-govern)
-- [Microsoft Entra security operations guide](../architecture/security-operations-introduction)
-- [What is Microsoft Entra ID Governance?](../id-governance/identity-governance-overview)
-- [Meet authorization requirements of memorandum 22-09](memo-22-09-authorization).
+- [Microsoft Entra ID Governance operations reference guide](../architecture/ops-guide-govern.md)
+- [Microsoft Entra security operations guide](../architecture/security-operations-introduction.md)
+- [What is Microsoft Entra ID Governance?](../id-governance/identity-governance-overview.md)
+- [Meet authorization requirements of memorandum 22-09](memo-22-09-authorization.md).

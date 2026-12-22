@@ -42,33 +42,33 @@ Learn how to securely manage access to your services and resources using Microso
 
 ### Architecture
 
-- [What is Microsoft Entra ID?](../fundamentals/what-is-entra)
-- [Microsoft Entra architecture](architecture)
+- [What is Microsoft Entra ID?](../fundamentals/what-is-entra.md)
+- [Microsoft Entra architecture](architecture.md)
 
 ## Deployment guidance
 
 ### Get started
 
-- [Deploy Microsoft Entra ID](deployment-plans)
-- [Deploy Microsoft Entra External ID](external-identity-deployment-architectures)
+- [Deploy Microsoft Entra ID](deployment-plans.md)
+- [Deploy Microsoft Entra External ID](external-identity-deployment-architectures.md)
 
 ## Operational references
 
 ### How-To Guide
 
-- [Maintaining your environment](ops-guide-intro)
-- [Operations guide](ops-guide-ops)
+- [Maintaining your environment](ops-guide-intro.md)
+- [Operations guide](ops-guide-ops.md)
 
 ## Security operations
 
 ### How-To Guide
 
-- [Microsoft Entra SecOps Guide](security-operations-introduction)
-- [Protecting cloud resources from on-premises attacks](protect-m365-from-on-premises-attacks)
+- [Microsoft Entra SecOps Guide](security-operations-introduction.md)
+- [Protecting cloud resources from on-premises attacks](protect-m365-from-on-premises-attacks.md)
 
 ## Secure for AI
 
 ### Get started
 
-- [Copilot in Microsoft Entra](../security-copilot/security-copilot-in-entra)
-- [Secure Gen AI](secure-generative-ai)
+- [Copilot in Microsoft Entra](../security-copilot/security-copilot-in-entra.md)
+- [Secure Gen AI](secure-generative-ai.md)

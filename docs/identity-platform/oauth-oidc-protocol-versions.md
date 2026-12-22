@@ -40,10 +40,10 @@ The 2026-08 profile adds the discovery metadata and security defaults that moder
 
 ## Which version should you use?
 
-- **Using MSAL?** Keep using a [Microsoft Authentication Library (MSAL)](msal-overview). MSAL picks the right endpoints and handles validation for you.
+- **Using MSAL?** Keep using a [Microsoft Authentication Library (MSAL)](msal-overview.md). MSAL picks the right endpoints and handles validation for you.
 - **Building a new app, MCP client, or MCP server?** Use the **OAuth 2.1 profile (2026-08)**. Its discovery metadata advertises PKCE and issuer checks that modern clients require.
 - **Running an existing v1.0 or v2.0 app?** You don't need to move right away, but upgrading to OAuth 2.1 gives your app stronger security defaults.
-- **Validating access tokens in a web API or MCP server?** Your validation code stays the same. Access tokens still use the version configured in the [app manifest](/en-us/graph/api/resources/apiapplication) (`requestedAccessTokenVersion`).
+- **Validating access tokens in a web API or MCP server?** Your validation code stays the same. Access tokens still use the version configured in the [app manifest](https://learn.microsoft.com/en-us/graph/api/resources/apiapplication) (`requestedAccessTokenVersion`).
 
 | Version | Guidance | Endpoint path |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ The 2026-08 profile adds the discovery metadata and security defaults that moder
 
 ## Endpoints for the 2026-08 profile
 
-For the global Azure cloud, use this base URL (for sovereign clouds, see [National clouds](authentication-national-cloud)):
+For the global Azure cloud, use this base URL (for sovereign clouds, see [National clouds](authentication-national-cloud.md)):
 
 ```
 https://login.microsoftonline.com/{tenant}/oauth21/2026-08
@@ -91,15 +91,15 @@ If your client checks that the metadata `issuer` matches the base URL it called,
 | Area | v2.0 | 2026-08 |
 | --- | --- | --- |
 | PKCE | Optional for most apps. | Required whenever `response_type` includes `code`. Use `S256` (metadata also lists `plain`). |
-| Implicit flow (`token` in `response_type`) | Supported if enabled. | Removed. Use [authorization code flow](v2-oauth2-auth-code-flow) with PKCE. |
+| Implicit flow (`token` in `response_type`) | Supported if enabled. | Removed. Use [authorization code flow](v2-oauth2-auth-code-flow.md) with PKCE. |
 | Hybrid flow (`code id_token`) | Supported if ID tokens are enabled. | Unchanged. |
-| [Password sign-in (ROPC)](v2-oauth-ropc) (`grant_type=password`) | Supported. | Removed. |
+| [Password sign-in (ROPC)](v2-oauth-ropc.md) (`grant_type=password`) | Supported. | Removed. |
 | Sign-in response `iss` | Not returned. | Returned. Matches the metadata `issuer`. |
 | Sign-in response `session_state` | Returned. | Removed. Use the ID token's `sid` claim instead (included by default). |
 | Redirect URI matching | Accepts encoded variants. | Exact match, including encoded characters. For example, `.../callback%2Fadmin` doesn't match `.../callback/admin`. |
 | Metadata `issuer` (`common` or `organizations`) | Placeholder with `{tenantid}`. | Actual base URL, such as `.../common/oauth21/2026-08`. |
 | ID token `iss` | Ends in `/v2.0`. | Ends in `/oauth21/2026-08` (`ver` stays `2.0`). |
-| Access tokens | Format from [app manifest](/en-us/graph/api/resources/apiapplication). | Unchanged. |
+| Access tokens | Format from [app manifest](https://learn.microsoft.com/en-us/graph/api/resources/apiapplication). | Unchanged. |
 
 Per the [OAuth 2.1 draft](https://www.ietf.org/archive/id/draft-ietf-oauth-v2-1-15.html#section-10.2), you can omit `redirect_uri` on the token request if the sign-in request used PKCE and an exact match to a registered redirect URI.
 
@@ -108,7 +108,7 @@ Per the [OAuth 2.1 draft](https://www.ietf.org/archive/id/draft-ietf-oauth-v2-1-
 If your app authenticates with a signed JWT client assertion (`private_key_jwt`), set the `aud` claim to the authorization server's issuer URL (for example, `https://login.microsoftonline.com/{tenant-id}/oauth21/2026-08`), with no query string or fragment.
 
 - **Registered apps** can still use the 2026-08 token endpoint URL on `login.microsoftonline.com` (or your tenant's `ciamlogin.com` host) for compatibility.
-- **Apps using a [Client ID Metadata Document (CIMD)](../agent-id/client-id-metadata-documents)** on 2026-08 must use the issuer URL.
+- **Apps using a [Client ID Metadata Document (CIMD)](../agent-id/client-id-metadata-documents.md)** on 2026-08 must use the issuer URL.
 
 ## What's new in discovery metadata
 
@@ -120,7 +120,7 @@ Compared with v2.0, the 2026-08 discovery document adds or updates these key fie
 | `authorization_response_iss_parameter_supported` | Set to true so clients check the issuer parameter on sign-in callbacks. |
 | `code_challenge_methods_supported` | Advertises PKCE support (plain and S256), which MCP clients check before sign-in. |
 | `response_types_supported` | Lists code, id\_token, and code id\_token (implicit token responses are removed). |
-| `client_id_metadata_document_supported` | Advertises [Client ID Metadata Documents (CIMD)](../agent-id/client-id-metadata-documents) support. |
+| `client_id_metadata_document_supported` | Advertises [Client ID Metadata Documents (CIMD)](../agent-id/client-id-metadata-documents.md) support. |
 
 To view the full live JSON document for `common`, open `https://login.microsoftonline.com/common/oauth21/2026-08/.well-known/openid-configuration` in a browser or HTTP client.
 
@@ -140,7 +140,7 @@ For personal Microsoft accounts (`consumers`), the tenant ID is `9188040d-6c67-4
 
 1. **Discovery metadata:** Use a tenant ID, `common`, or `organizations` in your base URL so the metadata `issuer` matches the URL you called. For personal accounts, use the tenant ID `9188040d-6c67-4c5b-b112-36a304b66dad`.
 2. **Sign-in response:** Verify that `iss` matches the metadata `issuer` (or your configured issuer), and reject mismatches. This lets clients that talk to multiple identity providers confirm who sent the sign-in response.
-3. **ID token:** For a single tenant, `iss` must match the metadata `issuer`. For `common` or `organizations`, see [Validate the issuer for multitenant applications](access-tokens#multitenant-applications).
+3. **ID token:** For a single tenant, `iss` must match the metadata `issuer`. For `common` or `organizations`, see [Validate the issuer for multitenant applications](access-tokens.md#multitenant-applications).
 
 ## Standards support
 
@@ -154,7 +154,7 @@ The `2026-08` profile supports these standards:
 | [OpenID Connect Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html) | Standard discovery for a tenant ID, `common`, and `organizations`. |
 | [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) | Standard ID tokens. To check `iss`, see How to validate the issuer. |
 | [MCP authorization (2025-11-25)](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization) | The discovery metadata MCP clients check before sign-in, including PKCE support. |
-| [Client ID Metadata Documents](../agent-id/client-id-metadata-documents) | Lets clients identify themselves with a URL instead of registering first. |
+| [Client ID Metadata Documents](../agent-id/client-id-metadata-documents.md) | Lets clients identify themselves with a URL instead of registering first. |
 
 The v1.0 and v2.0 endpoints don't change.
 

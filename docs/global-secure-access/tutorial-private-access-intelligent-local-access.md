@@ -88,7 +88,7 @@ The GSA client will indicate if it is currently connected to a configured privat
 1. On your Windows device, click the GSA client icon from the system tray.
 2. On the **Connections** tab verify you see **Connected to a private network**.
 
-    [![Screenshot of the Global Secure Access client Connections page with Connected to a private network highlighted.](media/tutorial-private-access-intelligent-local-access/connected-to-private-network.png)](media/tutorial-private-access-intelligent-local-access/connected-to-private-network.png#lightbox)
+    [![Screenshot of the Global Secure Access client Connections page with Connected to a private network highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-private-access-intelligent-local-access/connected-to-private-network.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-private-access-intelligent-local-access/connected-to-private-network.png#lightbox)
 3. Click on **Connected to a private network** to view the list of which private networks the GSA client is connected to.
 
 ### Step 3: Validate Intelligent Local Access traffic flow
@@ -108,7 +108,7 @@ To verify that Intelligent Local Access is working correctly, use the **Advanced
     - **Connection Status**: Should show as **Bypassed**
     - **Action**: Should show as **Local**
 
-    ![Screenshot showing network traffic capture with Intelligent Local Access bypassed traffic.](media/tutorial-private-access-intelligent-local-access/intelligent-local-access-traffic-capture.png)
+    ![Screenshot showing network traffic capture with Intelligent Local Access bypassed traffic.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-private-access-intelligent-local-access/intelligent-local-access-traffic-capture.png)
 
 Note
 

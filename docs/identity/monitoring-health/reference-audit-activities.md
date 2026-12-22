@@ -40,7 +40,7 @@ This article provides a comprehensive list of the audit categories and their rel
 
 Audit log activities and categories change periodically. The tables are updated regularly, but might not be in sync with what is available in Microsoft Entra ID. Provide us with feedback if you think there's a missing audit category or activity.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Audit logs**.
 3. Adjust the filters accordingly.
 4. To view the details, select a row from the resulting table.
@@ -84,7 +84,7 @@ Audit log activities and categories change periodically. The tables are updated 
 
 ## Access reviews
 
-With [Microsoft Entra ID Governance access reviews](../../id-governance/manage-user-access-with-access-reviews), you can ensure users have the appropriate access. Access review audit logs can tell you who initiated or ended an access review. These logs can also tell you if any access review settings were changed.
+With [Microsoft Entra ID Governance access reviews](../../id-governance/manage-user-access-with-access-reviews.md), you can ensure users have the appropriate access. Access review audit logs can tell you who initiated or ended an access review. These logs can also tell you if any access review settings were changed.
 
 | Audit Category | Activity |
 | --- | --- |
@@ -129,7 +129,7 @@ With [Microsoft Entra ID Governance access reviews](../../id-governance/manage-u
 
 ## Account provisioning
 
-Configuration changes for application provisioning, HR provisioning, cross-tenant synchronization, and [Microsoft Entra Connect cloud sync](../hybrid/cloud-sync/what-is-cloud-sync), are found in this log. The provisioning service only has one audit category in the logs. For actions that the provisioning service performs such as creating users, updating users, and deleting users we recommend using the [provisioning logs](howto-analyze-provisioning-logs). For monitoring changes to your provisioning configuration, we recommend using the [audit logs](concept-audit-logs).
+Configuration changes for application provisioning, HR provisioning, cross-tenant synchronization, and [Microsoft Entra Connect cloud sync](../hybrid/cloud-sync/what-is-cloud-sync.md), are found in this log. The provisioning service only has one audit category in the logs. For actions that the provisioning service performs such as creating users, updating users, and deleting users we recommend using the [provisioning logs](howto-analyze-provisioning-logs.md). For monitoring changes to your provisioning configuration, we recommend using the [audit logs](concept-audit-logs.md).
 
 | Audit Category | Activity | Description |
 | --- | --- | --- |
@@ -143,7 +143,7 @@ Configuration changes for application provisioning, HR provisioning, cross-tenan
 | ProvisioningManagement | Import | The provisioning job imported the object from the source system (ex: import the user properties in Entra before provisioning the account into Salesforce). |
 | ProvisioningManagement | Other |  |
 | ProvisioningManagement | Process escrow | The provisioning service was unable to export a change to the target application and is retrying the operation. |
-| ProvisioningManagement | Quarantine | The provisioning job is executing at a reduced frequency due to issues such as a lack of connectivity to the target application. [Learn more](../app-provisioning/application-provisioning-quarantine-status) |
+| ProvisioningManagement | Quarantine | The provisioning job is executing at a reduced frequency due to issues such as a lack of connectivity to the target application. [Learn more](../app-provisioning/application-provisioning-quarantine-status.md) |
 | ProvisioningManagement | Synchronization rule action | The provisioning service evaluated the object and did not export a change to the target system. This even is most often emitted when a user is skipped due to being out of scope for provisioning. |
 | ProvisioningManagement | Update attribute mappings or scope | The attribute mappings or scoping rules for the provisioning job have been updated. |
 | ProvisioningManagement | Update provisioning setting or credentials | The settings on your provisioning job (ex: notification email change, sync all vs. sync assigned users and groups, accidental deletions prevention) have been updated. The credentials for your provisioning job (ex: add a new bearer token) have been updated. |
@@ -151,7 +151,7 @@ Configuration changes for application provisioning, HR provisioning, cross-tenan
 
 ## Application proxy
 
-If you're utilizing [Application Proxy](../app-proxy/overview-what-is-app-proxy) to provide your users with remote access to internal apps, the Application Proxy audit logs can help you keep track of changes to available applications or [Connector groups](../../global-secure-access/concept-connector-groups).
+If you're utilizing [Application Proxy](../app-proxy/overview-what-is-app-proxy.md) to provide your users with remote access to internal apps, the Application Proxy audit logs can help you keep track of changes to available applications or [Connector groups](../../global-secure-access/concept-connector-groups.md).
 
 | Audit Category | Activity |
 | --- | --- |
@@ -243,7 +243,7 @@ The Audit logs for Authentication Methods can be used to make sure that your use
 
 ## Microsoft Entra (Azure AD) Recommendations
 
-[Microsoft Entra Recommendations](overview-recommendations) monitors your Microsoft Entra tenant and provides personalized insights and actionable guidance to implement best practices for Microsoft Entra features and optimize your tenant configurations. These logs provide a history of the changes made to the status of a recommendation.
+[Microsoft Entra Recommendations](overview-recommendations.md) monitors your Microsoft Entra tenant and provides personalized insights and actionable guidance to implement best practices for Microsoft Entra features and optimize your tenant configurations. These logs provide a history of the changes made to the status of a recommendation.
 
 | Audit Category | Activity |
 | --- | --- |
@@ -281,7 +281,7 @@ The Microsoft Entra multifactor authentication audit logs can help you track tre
 
 ## B2C
 
-This set of audit logs is related to [B2C](/en-us/azure/active-directory-b2c/overview). Due to the number of connected resources and potential external accounts, this service has a large set of categories and activities. Audit categories include ApplicationManagement, Authentication, Authorization, DirectoryManagement, IdentityProtection, KeyManagement, PolicyManagement, and ResourceManagement. Logs related to one-time passwords are found in the Other category.
+This set of audit logs is related to [B2C](https://learn.microsoft.com/en-us/azure/active-directory-b2c/overview). Due to the number of connected resources and potential external accounts, this service has a large set of categories and activities. Audit categories include ApplicationManagement, Authentication, Authorization, DirectoryManagement, IdentityProtection, KeyManagement, PolicyManagement, and ResourceManagement. Logs related to one-time passwords are found in the Other category.
 
 | Audit Category | Activity |
 | --- | --- |
@@ -575,7 +575,7 @@ This set of audit logs is related to [B2C](/en-us/azure/active-directory-b2c/ove
 
 ## Conditional Access
 
-Use these logs to see when changes were made to your [Conditional Access policies](../conditional-access/troubleshoot-policy-changes-audit-log).
+Use these logs to see when changes were made to your [Conditional Access policies](../conditional-access/troubleshoot-policy-changes-audit-log.md).
 
 | Audit Category | Activity |
 | --- | --- |
@@ -861,7 +861,7 @@ Logs captured in the Core Directory service cover a wide variety of scenarios. C
 
 ## Device Registration Service
 
-If you need to manage [Microsoft Entra ID and Microsoft Entra hybrid joined devices](../devices/overview), use the logs captured in the Device Registration Service to review changes to devices.
+If you need to manage [Microsoft Entra ID and Microsoft Entra hybrid joined devices](../devices/overview.md), use the logs captured in the Device Registration Service to review changes to devices.
 
 | Audit Category | Activity |
 | --- | --- |
@@ -950,7 +950,7 @@ Use these logs to monitor changes to Entitlement Management settings. Entitlemen
 
 ## Global Secure Access
 
-If you're using Microsoft Entra Internet Access or Microsoft Entra Private Access to acquire and secure network traffic to your corporate resources, these logs can help identify when changes were made to your network policies. These logs capture changes to traffic forwarding policies and remote networks, such as branch office locations. For more information, see [What is Global Secure Access](/en-us/entra/global-secure-access/overview-what-is-global-secure-access).
+If you're using Microsoft Entra Internet Access or Microsoft Entra Private Access to acquire and secure network traffic to your corporate resources, these logs can help identify when changes were made to your network policies. These logs capture changes to traffic forwarding policies and remote networks, such as branch office locations. For more information, see [What is Global Secure Access](../../global-secure-access/overview-what-is-global-secure-access.md).
 
 | Audit Category | Activity |
 | --- | --- |
@@ -1022,7 +1022,7 @@ Use the Invited users logs to help you manage the status of users who were invit
 
 ## Lifecycle Workflows
 
-[Lifecycle Workflows](../../id-governance/what-are-lifecycle-workflows)(preview) are a great way to automate identity related processes for joiners, movers, and leavers so you don't have to. For more information, see [Lifecycle Workflows audits](../../id-governance/lifecycle-workflow-audits).
+[Lifecycle Workflows](../../id-governance/what-are-lifecycle-workflows.md)(preview) are a great way to automate identity related processes for joiners, movers, and leavers so you don't have to. For more information, see [Lifecycle Workflows audits](../../id-governance/lifecycle-workflow-audits.md).
 
 | Audit Category | Activity |
 | --- | --- |
@@ -1054,7 +1054,7 @@ Use the Invited users logs to help you manage the status of users who were invit
 
 ## Microsoft Identity Manager (MIM) Service
 
-If you're using [MIM](/en-us/microsoft-identity-manager/microsoft-identity-manager-2016) to automate identity and group provisioning based on business policy and workflow, these audit logs can help track when change were made to groups and members through the MIM service.
+If you're using [MIM](https://learn.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016) to automate identity and group provisioning based on business policy and workflow, these audit logs can help track when change were made to groups and members through the MIM service.
 
 | Audit Category | Activity |
 | --- | --- |
@@ -1087,7 +1087,7 @@ If you're using [MIM](/en-us/microsoft-identity-manager/microsoft-identity-manag
 
 ## MyApps
 
-Use the [MyApps](../enterprise-apps/myapps-overview) audit logs to identify when an application was added to a collection for your MyApp portal.
+Use the [MyApps](../enterprise-apps/myapps-overview.md) audit logs to identify when an application was added to a collection for your MyApp portal.
 
 | Audit Category | Activity |
 | --- | --- |
@@ -1099,7 +1099,7 @@ Use the [MyApps](../enterprise-apps/myapps-overview) audit logs to identify when
 
 ## Privileged Identity Management (PIM)
 
-Many of the activities captured in the PIM audit logs are similar, so take note of details like *renew*, *timebound*, and *permanent*. PIM activities can generate many logs in a 24 hour period, so utilize the filters to narrow things down. For more information on the audit capabilities within the PIM service, see [View audit history for Microsoft Entra roles in PIM](../../id-governance/privileged-identity-management/pim-how-to-use-audit-log).
+Many of the activities captured in the PIM audit logs are similar, so take note of details like *renew*, *timebound*, and *permanent*. PIM activities can generate many logs in a 24 hour period, so utilize the filters to narrow things down. For more information on the audit capabilities within the PIM service, see [View audit history for Microsoft Entra roles in PIM](../../id-governance/privileged-identity-management/pim-how-to-use-audit-log.md).
 
 | Audit Category | Activity |
 | --- | --- |
@@ -1302,7 +1302,7 @@ Many of the activities captured in the PIM audit logs are similar, so take note 
 
 ## Resource policy
 
-With [Microsoft Entra resource policy](../../id-governance/tenant-governance/resource-policy-overview), you can prevent resource configuration changes that don't meet your organization's requirements. Resource policy audit logs record changes to policy definitions, assignments, and configuration.
+With [Microsoft Entra resource policy](../../id-governance/tenant-governance/resource-policy-overview.md), you can prevent resource configuration changes that don't meet your organization's requirements. Resource policy audit logs record changes to policy definitions, assignments, and configuration.
 
 | Audit Category | Activity |
 | --- | --- |

@@ -33,21 +33,21 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure a web API that calls web APIs - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
-This article describes how to configure code for a Web API app using the [OAuth 2.0 authorization code flow](v2-oauth2-auth-code-flow).
+This article describes how to configure code for a Web API app using the [OAuth 2.0 authorization code flow](v2-oauth2-auth-code-flow.md).
 
-Microsoft recommends that you use the [Microsoft.Identity.Web](https://www.nuget.org/packages/Microsoft.Identity.Web) NuGet package when developing an ASP.NET Core protected API calling downstream web APIs. See [Protected web API: Code configuration | Microsoft.Identity.Web](scenario-protected-web-api-app-configuration#microsoftidentityweb) for a quick presentation of that library in the context of a web API.
+Microsoft recommends that you use the [Microsoft.Identity.Web](https://www.nuget.org/packages/Microsoft.Identity.Web) NuGet package when developing an ASP.NET Core protected API calling downstream web APIs. See [Protected web API: Code configuration | Microsoft.Identity.Web](scenario-protected-web-api-app-configuration.md#microsoftidentityweb) for a quick presentation of that library in the context of a web API.
 
 ## Prerequisites
 
 - An Azure account with an active subscription. [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn). This account must have permissions to manage applications. Use any of the following roles needed to register the application:
     - Application Administrator
     - Application Developer
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add a client certificate to the app registration. For more information, see [Add and manage application credentials in Microsoft Entra ID](how-to-add-credentials).
+- Add a client certificate to the app registration. For more information, see [Add and manage application credentials in Microsoft Entra ID](how-to-add-credentials.md).
 
 ## Configure the app
 
@@ -229,11 +229,11 @@ Similar to web apps, various token cache implementations can be chosen. For deta
 
 The following image shows the possibilities of *Microsoft.Identity.Web* and the impact on *Program.cs*:
 
-![Block diagram showing service configuration options in startup dot C S for calling a web API and specifying a token cache implementation](media/scenarios/microsoft-identity-web-startup-cs.svg)
+![Block diagram showing service configuration options in startup dot C S for calling a web API and specifying a token cache implementation](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/microsoft-identity-web-startup-cs.svg)
 
 Note
 
-To fully understand the code examples here, be familiar with [ASP.NET Core fundamentals](/en-us/aspnet/core/fundamentals/), and in particular with [dependency injection](/en-us/aspnet/core/fundamentals/dependency-injection) and [options](/en-us/aspnet/core/fundamentals/configuration/options).
+To fully understand the code examples here, be familiar with [ASP.NET Core fundamentals](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/), and in particular with [dependency injection](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection) and [options](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/options).
 
 # [ASP.NET](#tab/aspnet)
 ## Client secrets or client certificates
@@ -483,4 +483,4 @@ You can also see an example of OBO flow implementation in [Node.js and Azure Fun
 
 ## Protocol
 
-For more information about the OBO protocol, see the [Microsoft identity platform and OAuth 2.0 On-Behalf-Of flow](v2-oauth2-on-behalf-of-flow).
+For more information about the OBO protocol, see the [Microsoft identity platform and OAuth 2.0 On-Behalf-Of flow](v2-oauth2-on-behalf-of-flow.md).

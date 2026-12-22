@@ -40,7 +40,7 @@ Identity Governance helps organizations achieve a balance between *productivity*
 
 **Identity lifecycle management** is the foundation for Identity Governance, and effective governance at scale requires modernizing the identity lifecycle management infrastructure for applications. Identity Lifecycle Management aims to automate and manage the entire digital identity lifecycle process for individuals affiliated with an organization.
 
-![Diagram of the Microsoft Entra relationship in provisioning with other sources and targets.](media/what-is-identity-lifecycle-management/cloud-1-id-governance.png)
+![Diagram of the Microsoft Entra relationship in provisioning with other sources and targets.](https://learn.microsoft.com/en-us/entra/id-governance/scenarios/media/what-is-identity-lifecycle-management/cloud-1-id-governance.png)
 
 ## What is a digital identity?
 
@@ -68,7 +68,7 @@ When planning identity lifecycle management for employees, or other individuals 
 
 So for example, if a new employee joins your organization and that employee has never been affiliated with your organization before, that employee requires a new digital identity, represented as a user account in Microsoft Entra ID. The creation of this account would fall into a "Joiner" process, which could be automated if there was a system of record such as Workday that could indicate when the new employee starts work. Later, if your organization has an employee move from say, Sales to Marketing, they would fall into a "Mover" process. This move would require removing the access rights they had in the Sales organization, which they no longer require, and granting them rights in the Marketing organization that they new require.
 
-Account provisioning is separate from identity verification and credential registration. For employee onboarding, the Lifecycle Workflows identity-verification templates (preview) support pre-hire verification and new-hire credential registration. See [Onboard users with identity verification (Preview)](../how-to-onboard-users-with-identity-verification) for configuration and registration constraints. Review guest eligibility separately before applying this employee journey to a guest account.
+Account provisioning is separate from identity verification and credential registration. For employee onboarding, the Lifecycle Workflows identity-verification templates (preview) support pre-hire verification and new-hire credential registration. See [Onboard users with identity verification (Preview)](../how-to-onboard-users-with-identity-verification.md) for configuration and registration constraints. Review guest eligibility separately before applying this employee journey to a guest account.
 
 ## Identity lifecycle management for guests
 
@@ -76,4 +76,4 @@ Similar processes are also needed for additional identities, for partners, suppl
 
 ## License requirements
 
-Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals).
+Using this feature requires Microsoft Entra ID Governance or Microsoft Entra Suite licenses. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](../licensing-fundamentals.md).

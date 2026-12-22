@@ -40,9 +40,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 You can use the Microsoft Entra Privileged Identity Management (PIM) Resource audit logs to see role assignment changes, role activations, and PIM Policy changes. Data is available for the past 30 days.
 
-The PIM Resource audit log is a subset of Microsoft Entra audit logs. Use [Microsoft Entra security and activity reports](../../identity/monitoring-health/overview-monitoring-health) to view the full audit history of Microsoft Entra ID activity including administrator, end user, and synchronization activity.
+The PIM Resource audit log is a subset of Microsoft Entra audit logs. Use [Microsoft Entra security and activity reports](../../identity/monitoring-health/overview-monitoring-health.md) to view the full audit history of Microsoft Entra ID activity including administrator, end user, and synchronization activity.
 
-If you want to retain audit data for longer than the default retention period, you can use Diagnostic Settings in Azure Monitor to route it to an Azure storage account or Log Analytics. For more information, see [Integrate Microsoft Entra logs with Azure Monitor logs](../../identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs).
+If you want to retain audit data for longer than the default retention period, you can use Diagnostic Settings in Azure Monitor to route it to an Azure storage account or Log Analytics. For more information, see [Integrate Microsoft Entra logs with Azure Monitor logs](../../identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md).
 
 Follow these steps to view the audit history for Microsoft Entra roles.
 
@@ -55,7 +55,7 @@ Use the **Resource audit** blade to view all activity associated with your Micro
 3. Select **Resource audit**.
 4. Filter the history using a predefined date or custom range.
 
-    ![Screenshot showing the Microsoft Entra role audit list with filters.](media/pim-how-use-audit-log/resource-audit.png)
+    ![Screenshot showing the Microsoft Entra role audit list with filters.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-use-audit-log/resource-audit.png)
 
 ## View my audit
 
@@ -66,7 +66,7 @@ Use the **My audit** blade to view your role activity for Microsoft Entra role a
 3. Select **My audit**.
 4. Filter the history using a predefined date or custom range.
 
-    ![Screenshot showing the Audit list page for the current user.](media/pim-how-use-audit-log/my-audit.png)
+    ![Screenshot showing the Audit list page for the current user.](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/media/pim-how-use-audit-log/my-audit.png)
 
 ## Correlating events related to the same activation cycle
 

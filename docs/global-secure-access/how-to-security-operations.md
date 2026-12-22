@@ -38,7 +38,7 @@ This guide provides security monitoring and detection guidance for Microsoft Ent
 
 This guide is a companion to the [Microsoft Entra Security Operations Guide](https://aka.ms/AzureADSecOps), which covers identity-centric signals. Use both guides together - identity signals and network signals often need to be correlated to determine the scope and impact of a security event.
 
-For day-to-day operational procedures (health checks, change management, capacity planning), see the [Microsoft Entra Global Secure Access operations guide](overview-operations).
+For day-to-day operational procedures (health checks, change management, capacity planning), see the [Microsoft Entra Global Secure Access operations guide](overview-operations.md).
 
 ## Who this guide is for
 
@@ -87,7 +87,7 @@ As you monitor Global Secure Access telemetry for security incidents, review the
 
 ## Where to look
 
-Global Secure Access exposes several native diagnostic categories. Each maps to a dedicated Log Analytics table and surfaces a different layer of network telemetry. Combine them with the Microsoft Entra identity tables and customer-premises equipment (CPE) syslog where applicable. CPE refers to the [branch routers that terminate Remote Network tunnels](/en-us/entra/global-secure-access/quickstart-remote-network).
+Global Secure Access exposes several native diagnostic categories. Each maps to a dedicated Log Analytics table and surfaces a different layer of network telemetry. Combine them with the Microsoft Entra identity tables and customer-premises equipment (CPE) syslog where applicable. CPE refers to the [branch routers that terminate Remote Network tunnels](quickstart-remote-network.md).
 
 | Source | What it contains | When to use it |
 | --- | --- | --- |
@@ -99,16 +99,16 @@ Global Secure Access exposes several native diagnostic categories. Each maps to 
 | `SigninLogs` | Microsoft Entra ID sign-in events with Global Secure Access-aware fields (`IsThroughGlobalSecureAccess`, `NetworkLocationDetails`) | Correlate identity risk with network activity |
 | `AuditLogs` | Microsoft Entra admin operations: Global Secure Access filtering and forwarding policies, profiles, remote networks, certificates, onboarding | Detect unauthorized configuration changes (see Detect unauthorized configuration changes). **Note:** offboarding does **not** emit an audit log entry - the Global Secure Access traffic heartbeat detection covers that case. |
 | Deployment logs | Status of Global Secure Access configuration propagations such as forwarding profile redistribution, remote network changes, and audit-log-setting updates | Confirm whether an authorized or unauthorized change deployed successfully across the service |
-| `OfficeActivity` | Microsoft 365 audit events (Exchange, SharePoint, Teams). Join to `NetworkAccessTraffic` on `UniqueTokenId` to add user, device, and network context to Microsoft 365 activity. SharePoint is the only supported workload now. | Enabled via the Microsoft 365 Sentinel data connector - see [Enable enriched Microsoft 365 logs (optional)](/en-us/entra/global-secure-access/how-to-sentinel-integration#enable-enriched-microsoft-365-logs-optional). |
+| `OfficeActivity` | Microsoft 365 audit events (Exchange, SharePoint, Teams). Join to `NetworkAccessTraffic` on `UniqueTokenId` to add user, device, and network context to Microsoft 365 activity. SharePoint is the only supported workload now. | Enabled via the Microsoft 365 Sentinel data connector - see [Enable enriched Microsoft 365 logs (optional)](how-to-sentinel-integration.md#enable-enriched-microsoft-365-logs-optional). |
 | `CommonSecurityLog` | Common Event Format (CEF)-formatted logs from branch CPE devices | Supplement `RemoteNetworkHealthLogs` with CPE-side IKE/IPsec events |
 
 The Azure portal and Microsoft Sentinel offer several integration points for these data sources:
 
-- [Microsoft Sentinel](/en-us/azure/sentinel/overview) - install the [**Global Secure Access** solution from the Sentinel Content hub](/en-us/azure/sentinel/sentinel-solutions-deploy) for prebuilt analytics rules, workbooks, and hunting queries that complement this guide.
-- [Azure Monitor](/en-us/azure/azure-monitor/overview) - for workbook-based dashboards and alert rules over Log Analytics.
-- [Azure Event Hubs](/en-us/azure/event-hubs/event-hubs-about) - to stream Global Secure Access logs to third-party security information and event management (SIEM) tools, such as Splunk, ArcSight, QRadar, and Sumo Logic.
-- [Microsoft Entra Health](/en-us/entra/identity/monitoring-health/concept-microsoft-entra-health) - built-in tenant-level health signals for Remote Network tunnel and BGP connectivity. Use these signals before layering on custom Remote Network analytics.
-- [Microsoft Security Copilot](/en-us/security-copilot/) - for cross-table investigation and natural-language triage.
+- [Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/overview) - install the [**Global Secure Access** solution from the Sentinel Content hub](https://learn.microsoft.com/en-us/azure/sentinel/sentinel-solutions-deploy) for prebuilt analytics rules, workbooks, and hunting queries that complement this guide.
+- [Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) - for workbook-based dashboards and alert rules over Log Analytics.
+- [Azure Event Hubs](https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about) - to stream Global Secure Access logs to third-party security information and event management (SIEM) tools, such as Splunk, ArcSight, QRadar, and Sumo Logic.
+- [Microsoft Entra Health](../identity/monitoring-health/concept-microsoft-entra-health.md) - built-in tenant-level health signals for Remote Network tunnel and BGP connectivity. Use these signals before layering on custom Remote Network analytics.
+- [Microsoft Security Copilot](https://learn.microsoft.com/en-us/security-copilot/) - for cross-table investigation and natural-language triage.
 
 Tip
 
@@ -118,8 +118,8 @@ Start with the built-in signals Microsoft already emits: review **Global Secure 
 
 The following components carry dedicated detections in this guide. Treat connector hosts, branch CPE devices, and TLS inspection certificates as Tier 0 assets - a compromise of any of them weakens enforcement across every Global Secure Access capability.
 
-- **Microsoft Entra private network connector** - lightweight Windows service that initiates outbound connections to the Private Access service and carries user-to-app traffic over those established sessions, so the connector host doesn't require inbound ports. Monitor service state, host CPU/memory, and outbound destinations. For more information, see [Microsoft Entra private network connectors](/en-us/entra/global-secure-access/concept-connectors).
-- **Global Secure Access client** - Windows, macOS, Android, and iOS endpoint agent that tunnels user traffic to Global Secure Access. Used by the Private Access from nonmanaged device detection to confirm device join state. For more information, see [Global Secure Access clients](/en-us/entra/global-secure-access/concept-clients).
+- **Microsoft Entra private network connector** - lightweight Windows service that initiates outbound connections to the Private Access service and carries user-to-app traffic over those established sessions, so the connector host doesn't require inbound ports. Monitor service state, host CPU/memory, and outbound destinations. For more information, see [Microsoft Entra private network connectors](concept-connectors.md).
+- **Global Secure Access client** - Windows, macOS, Android, and iOS endpoint agent that tunnels user traffic to Global Secure Access. Used by the Private Access from nonmanaged device detection to confirm device join state. For more information, see [Global Secure Access clients](concept-clients.md).
 - **Remote Networks (Generic Routing Encapsulation (GRE) and IPsec tunnels)** - site-to-cloud tunnels that terminate branch traffic into Global Secure Access without per-device clients. Monitor tunnel up/down state, BGP session state, advertised route counts, and IKE authentication failures via `RemoteNetworkHealthLogs` and CPE syslog.
 - **Branch customer-premises equipment (CPE)** - routers or firewalls that terminate the tunnel on the branch side. Treat as Tier 0; monitor firmware version, configuration changes, and IKE phase-1/phase-2 failures.
 - **Traffic forwarding profiles** - Microsoft 365, Internet, and Private Access profiles that decide which traffic Global Secure Access acquires. Monitor profile enable/disable, deletion, and rule changes via `AuditLogs`, deployment logs, and the Global Secure Access traffic heartbeat detection.
@@ -166,13 +166,13 @@ Record per traffic type: daily sessions, blocked-session ratio, distinct users, 
 
 Note
 
-Rerun this baseline and the per-capability baselines after any of the following events: a [Global Secure Access service update](/en-us/entra/fundamentals/whats-new), a major policy change, a user-population growth event, or onboarding/offboarding a Remote Network. If you don't track service updates actively, **re-baseline at least once per quarter**. Stale baselines are the leading cause of false positives.
+Rerun this baseline and the per-capability baselines after any of the following events: a [Global Secure Access service update](../fundamentals/whats-new.md), a major policy change, a user-population growth event, or onboarding/offboarding a Remote Network. If you don't track service updates actively, **re-baseline at least once per quarter**. Stale baselines are the leading cause of false positives.
 
 **Get notified of service changes automatically:**
 
-- Subscribe to the [What's new in Microsoft Entra](/en-us/entra/fundamentals/whats-new) RSS feed for feature announcements and schema changes, which includes Global Secure Access-related topics.
-- Configure [Azure Service Health alerts](/en-us/azure/service-health/alerts-activity-log-service-notifications-portal) for the **Global Secure Access** service to receive incident, planned-maintenance, and health-advisory notifications in your monitoring channel.
-- For tenant-level admin announcements, monitor the [Microsoft 365 Message Center](/en-us/microsoft-365/admin/manage/message-center) filtered to Microsoft Entra and Global Secure Access.
+- Subscribe to the [What's new in Microsoft Entra](../fundamentals/whats-new.md) RSS feed for feature announcements and schema changes, which includes Global Secure Access-related topics.
+- Configure [Azure Service Health alerts](https://learn.microsoft.com/en-us/azure/service-health/alerts-activity-log-service-notifications-portal) for the **Global Secure Access** service to receive incident, planned-maintenance, and health-advisory notifications in your monitoring channel.
+- For tenant-level admin announcements, monitor the [Microsoft 365 Message Center](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/message-center) filtered to Microsoft Entra and Global Secure Access.
 
 ## Private Access
 
@@ -218,12 +218,12 @@ NetworkAccessTraffic
 
 | What to monitor | Risk level | Where to look | Filter / Subfilter | Notes |
 | --- | --- | --- | --- | --- |
-| Connector compromise indicators | Critical | Connector host telemetry (Defender for Endpoint or equivalent on the connector virtual machine (VM)) - not detectable from `NetworkAccessTraffic` alone | Connector host generates outbound traffic to destinations outside `*.msappproxy.net`, `*.servicebus.windows.net`, and known application backends | Investigation pattern - this guide does **not** ship a Sentinel rule because the signal lives on the connector host, not in Global Secure Access logs. Configure endpoint detection on the connector hosts and rely on the [**Global Secure Access** Content hub solution](/en-us/azure/sentinel/sentinel-solutions-deploy) for any prebuilt connector-aware rules. Hand off to [Microsoft Incident Response Playbooks](https://aka.ms/IRPlaybooks) on confirmed indicators. |
+| Connector compromise indicators | Critical | Connector host telemetry (Defender for Endpoint or equivalent on the connector virtual machine (VM)) - not detectable from `NetworkAccessTraffic` alone | Connector host generates outbound traffic to destinations outside `*.msappproxy.net`, `*.servicebus.windows.net`, and known application backends | Investigation pattern - this guide does **not** ship a Sentinel rule because the signal lives on the connector host, not in Global Secure Access logs. Configure endpoint detection on the connector hosts and rely on the [**Global Secure Access** Content hub solution](https://learn.microsoft.com/en-us/azure/sentinel/sentinel-solutions-deploy) for any prebuilt connector-aware rules. Hand off to [Microsoft Incident Response Playbooks](https://aka.ms/IRPlaybooks) on confirmed indicators. |
 | Lateral movement via Private Access | High | `NetworkAccessTraffic` | Single user accesses &gt; 10 distinct application segments within 15 minutes (see the lateral movement detection query that follows) | Validate with the application owner; if unauthorized, hand off to [IR Playbooks](https://aka.ms/IRPlaybooks). MITRE T1021. |
 | Access from risky identity to private apps | High | `NetworkAccessTraffic` joined with `SigninLogs` | User with medium/high `RiskLevelDuringSignIn` successfully connects to Private Access apps | Use the risky-user cross-signal query. Triage in Microsoft Entra ID Protection. |
 | Private application access from a nonmanaged device | High | `NetworkAccessTraffic` joined with `NetworkAccessConnectionEvents` on `ConnectionId` | Successful Private Access session where `DeviceJoinType` is `unjoined` or empty | Verify with the device owner and endpoint team. If unsanctioned, hand off to [IR Playbooks](https://aka.ms/IRPlaybooks). MITRE T1078. **Validate `NetworkAccessConnectionEvents` column names with `NetworkAccessConnectionEvents &#124; take 10` before enabling.** |
 | Off-hours private application access | Medium | `NetworkAccessTraffic` | Access to sensitive application segments outside business hours by a nonservice account | Review with application owner; verify authorized access. |
-| Brute-force against private app | High | `SigninLogs` | &gt; 50 failed sign-ins (`ResultType != 0`) to a Private Access app's Microsoft Entra application by one user within 5 minutes | Confirm against Microsoft Entra ID Protection risk. If a credential attack is confirmed, block the source identity and escalate to [IR Playbooks](https://aka.ms/IRPlaybooks). MITRE T1110. Microsoft Sentinel template: [Global Secure Access Content hub solution](/en-us/azure/sentinel/sentinel-solutions-deploy). |
+| Brute-force against private app | High | `SigninLogs` | &gt; 50 failed sign-ins (`ResultType != 0`) to a Private Access app's Microsoft Entra application by one user within 5 minutes | Confirm against Microsoft Entra ID Protection risk. If a credential attack is confirmed, block the source identity and escalate to [IR Playbooks](https://aka.ms/IRPlaybooks). MITRE T1110. Microsoft Sentinel template: [Global Secure Access Content hub solution](https://learn.microsoft.com/en-us/azure/sentinel/sentinel-solutions-deploy). |
 | Unauthorized connector group change | High | `AuditLogs` | Connector reassigned to a different group by an actor outside the change-management allow list | Revert the change; investigate actor via the audit log query. |
 | Unauthorized application segment change | High | `AuditLogs` | Application Proxy application updated - connector group reassignment, backend URL change, or other property modification by an actor outside the change-management allow list | Verify with the application owner; revert if unauthorized. MITRE T1562 / T1098. |
 
@@ -401,7 +401,7 @@ Start with the built-in alerts surfaced in **Global Secure Access** &gt; **Monit
 
 | What to monitor | Risk level | Where to look | Filter / Subfilter | Notes |
 | --- | --- | --- | --- | --- |
-| Malware or phishing URL detected | High | `NetworkAccessAlerts` and `NetworkAccessTraffic` | Global Secure Access threat intelligence detects an attempted connection to a known malicious URL (`ThreatType` is populated) | Check whether the payload was downloaded; coordinate with endpoint protection to scan the device. Hand off to [IR Playbooks](https://aka.ms/IRPlaybooks) on confirmed compromise. Microsoft Sentinel template: [Global Secure Access Content hub solution](/en-us/azure/sentinel/sentinel-solutions-deploy). |
+| Malware or phishing URL detected | High | `NetworkAccessAlerts` and `NetworkAccessTraffic` | Global Secure Access threat intelligence detects an attempted connection to a known malicious URL (`ThreatType` is populated) | Check whether the payload was downloaded; coordinate with endpoint protection to scan the device. Hand off to [IR Playbooks](https://aka.ms/IRPlaybooks) on confirmed compromise. Microsoft Sentinel template: [Global Secure Access Content hub solution](https://learn.microsoft.com/en-us/azure/sentinel/sentinel-solutions-deploy). |
 | Netskope Threat Protection alert | High | `NetworkAccessAlerts` | Built-in Netskope alert type is **Threat Protection** | Requires Netskope Advanced Threat Protection (ATP) in Global Secure Access. Verify whether malicious content was downloaded, coordinate with the endpoint team, and hand off to [IR Playbooks](https://aka.ms/IRPlaybooks) on confirmed compromise. |
 | Netskope Data Loss Prevention alert | High | `NetworkAccessAlerts` | Built-in Netskope alert type is **Data Loss Prevention** | Requires Netskope Data Loss Prevention (DLP) in Global Secure Access. Validate whether sensitive data left the tenant, engage the DLP owner, and escalate to [IR Playbooks](https://aka.ms/IRPlaybooks) if data exposure is confirmed. |
 | Netskope Fallback alert | Medium | `NetworkAccessAlerts` | Built-in Netskope alert type is **Fallback** | Indicates traffic couldn't be fully inspected because of file size limits, scan timeout, or unsupported content. Review the affected destination and inspection gap, then decide whether to block, bypass intentionally, or tune the integration. |
@@ -515,7 +515,7 @@ RemoteNetworkHealthLogs
 
 Important
 
-The detection queries in this section follow the canonical [`RemoteNetworkHealthLogs`](/en-us/azure/azure-monitor/reference/tables/remotenetworkhealthlogs) schema. The `Status` column carries both tunnel and BGP state with these values: `tunnelConnected`, `tunnelDisconnected`, `bgpConnected`, `bgpDisconnected`, `remoteNetworkAlive`, `packetDropped`, `unknownFutureValue`. BGP route counts are exposed as `BgpRoutesAdvertisedCount`. The table doesn't expose `RemoteNetworkName` - use `RemoteNetworkId` and join to a Graph-derived lookup if you need site names.
+The detection queries in this section follow the canonical [`RemoteNetworkHealthLogs`](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/remotenetworkhealthlogs) schema. The `Status` column carries both tunnel and BGP state with these values: `tunnelConnected`, `tunnelDisconnected`, `bgpConnected`, `bgpDisconnected`, `remoteNetworkAlive`, `packetDropped`, `unknownFutureValue`. BGP route counts are exposed as `BgpRoutesAdvertisedCount`. The table doesn't expose `RemoteNetworkName` - use `RemoteNetworkId` and join to a Graph-derived lookup if you need site names.
 
 ### Alert summary
 
@@ -684,7 +684,7 @@ NetworkAccessAlerts
 
 | What to monitor | Risk level | Where to look | Filter / Subfilter | Notes |
 | --- | --- | --- | --- | --- |
-| Compliant network bypass - successful sign-in | High | `SigninLogs` | Successful sign-in to a Microsoft 365 service where `IsThroughGlobalSecureAccess == "false"` | Review Conditional Access policies; verify compliant-network enforcement is active. MITRE T1562. Microsoft Sentinel template: [Global Secure Access Content hub solution](/en-us/azure/sentinel/sentinel-solutions-deploy). |
+| Compliant network bypass - successful sign-in | High | `SigninLogs` | Successful sign-in to a Microsoft 365 service where `IsThroughGlobalSecureAccess == "false"` | Review Conditional Access policies; verify compliant-network enforcement is active. MITRE T1562. Microsoft Sentinel template: [Global Secure Access Content hub solution](https://learn.microsoft.com/en-us/azure/sentinel/sentinel-solutions-deploy). |
 | Token / Device Inconsistency alert | Critical | `NetworkAccessAlerts` | Global Secure Access emits a `Token / Device Inconsistency` alert | High-fidelity token-theft signal. Pair with `SigninLogs.TokenIssuerType` and Microsoft Entra ID Protection. Hand off to [IR Playbooks](https://aka.ms/IRPlaybooks). MITRE T1528 / T1550. |
 | Increased External Tenant Activity alert | High | `NetworkAccessAlerts` | Global Secure Access emits an `Increased External Tenant Activity` alert | Correlate with `SigninLogs` cross-tenant access events; review B2B and cross-tenant access settings. |
 | Microsoft 365 access from blocked geography | High | `NetworkAccessConnectionEvents` joined with `NetworkAccessTraffic` | Source country in your blocked-country list (`CN`, `RU`, `KP`, `IR`, or your policy) | Review the user's full activity; review Conditional Access geographic block policies. |
@@ -783,7 +783,7 @@ The following detections focus on generative AI usage, Model Context Protocol (M
 
 ### Generative AI baseline (Preview)
 
-Ground the Generative AI detections by capturing typical organization-wide and per-user prompt volume. Use the **P99** per-user daily prompt count as the high end of legitimate usage, then set the **anomalous prompt volume** alert above that level. A threshold higher than `5x` the **P95** is a reasonable starting point for a tuned rule in many environments. For percentile terminology, see [percentile(), percentiles()](/en-us/kusto/query/percentiles-aggregation-function?view=microsoft-fabric&amp;preserve-view=true#nearest-rank-percentile).
+Ground the Generative AI detections by capturing typical organization-wide and per-user prompt volume. Use the **P99** per-user daily prompt count as the high end of legitimate usage, then set the **anomalous prompt volume** alert above that level. A threshold higher than `5x` the **P95** is a reasonable starting point for a tuned rule in many environments. For percentile terminology, see [percentile(), percentiles()](https://learn.microsoft.com/en-us/kusto/query/percentiles-aggregation-function?view=microsoft-fabric&preserve-view=true#nearest-rank-percentile).
 
 **Use this baseline to set thresholds for:** Shadow AI usage, unsanctioned MCP server access, anomalous prompt volume per user.
 
@@ -929,7 +929,7 @@ NetworkAccessGenerativeAIInsights
 
 Tip
 
-Use [Microsoft Security Copilot](/en-us/security-copilot/) to correlate AI usage patterns with identity risk signals across `NetworkAccessGenerativeAIInsights` and `SigninLogs`. Prompt example: *"Show me all users with medium or high sign-in risk who accessed unsanctioned AI services in the last 24 hours, and list which services they used."*
+Use [Microsoft Security Copilot](https://learn.microsoft.com/en-us/security-copilot/) to correlate AI usage patterns with identity risk signals across `NetworkAccessGenerativeAIInsights` and `SigninLogs`. Prompt example: *"Show me all users with medium or high sign-in risk who accessed unsanctioned AI services in the last 24 hours, and list which services they used."*
 
 ## Cross-signal: identity and network correlation
 
@@ -975,11 +975,11 @@ SigninLogs
 
 Tip
 
-Use [Microsoft Security Copilot](/en-us/security-copilot/) to correlate cross-signal findings at scale. Prompt example: *"For users who were denied by Global Secure Access Private Access in the last 24 hours, summarize their identity risk signals and any successful sign-ins from different IP addresses."*
+Use [Microsoft Security Copilot](https://learn.microsoft.com/en-us/security-copilot/) to correlate cross-signal findings at scale. Prompt example: *"For users who were denied by Global Secure Access Private Access in the last 24 hours, summarize their identity risk signals and any successful sign-ins from different IP addresses."*
 
 ## Detect unauthorized configuration changes
 
-Configuration changes to Global Secure Access policies outside your change management process are a high-priority detection. The queries in this section filter `AuditLogs` on the Global Secure Access `OperationName` values listed in the [Microsoft Entra audit activities reference](/en-us/entra/identity/monitoring-health/reference-audit-activities#global-secure-access). Pair `AuditLogs` with **Global Secure Access** &gt; **Monitor** &gt; **Deployment logs** so you can tell whether a change merely started or failed during propagation.
+Configuration changes to Global Secure Access policies outside your change management process are a high-priority detection. The queries in this section filter `AuditLogs` on the Global Secure Access `OperationName` values listed in the [Microsoft Entra audit activities reference](../identity/monitoring-health/reference-audit-activities.md#global-secure-access). Pair `AuditLogs` with **Global Secure Access** &gt; **Monitor** &gt; **Deployment logs** so you can tell whether a change merely started or failed during propagation.
 
 ### Audit operations baseline
 
@@ -1073,12 +1073,12 @@ Global Secure Access audit logs capture admin-intent operations for **onboarding
 
 This runtime heartbeat also catches:
 
-- A forwarding profile being disabled or deleted. The per-capability detections in [Internet Access](how-to-operate-internet-access#alerting-and-monitoring) and [Microsoft Traffic](how-to-operate-microsoft-traffic#alerting-and-monitoring) cover the audit-log side. The Global Secure Access traffic heartbeat catches the *outcome* even when no audit row appears.
+- A forwarding profile being disabled or deleted. The per-capability detections in [Internet Access](how-to-operate-internet-access.md#alerting-and-monitoring) and [Microsoft Traffic](how-to-operate-microsoft-traffic.md#alerting-and-monitoring) cover the audit-log side. The Global Secure Access traffic heartbeat catches the *outcome* even when no audit row appears.
 - Diagnostic settings being removed (log shipping itself broken).
 - Broad Global Secure Access platform outage.
 - Network connectivity loss between tenant and Global Secure Access PoPs.
 
-Pair this detection with the [Zero Trust Assessment](/en-us/security/zero-trust/assessment/overview) configuration-posture check **"Network traffic is routed through Global Secure Access for security policy enforcement"** (assessment ID 25381) and the built-in [Microsoft Entra Health](/en-us/entra/identity/monitoring-health/concept-microsoft-entra-health) signals.
+Pair this detection with the [Zero Trust Assessment](https://learn.microsoft.com/en-us/security/zero-trust/assessment/overview) configuration-posture check **"Network traffic is routed through Global Secure Access for security policy enforcement"** (assessment ID 25381) and the built-in [Microsoft Entra Health](../identity/monitoring-health/concept-microsoft-entra-health.md) signals.
 
 - **Rule name:** Global Secure Access - Traffic heartbeat (anti-tamper)
 - **Severity:** Drive Sentinel incident severity from the `Severity` column emitted by the query (Critical / High / Medium).
@@ -1133,13 +1133,13 @@ Important
 
 Suppress this rule during planned maintenance windows. A scheduled change that intentionally drains traffic (for example, a forwarding profile reassignment during a remediation) triggers the alert otherwise. Use a Sentinel **automation rule** keyed off your change-management calendar, or expand the `baselineWindow` so a single quiet maintenance hour doesn't move the mean.
 
-**Cross-checking with Zero Trust Assessment:** pair with [Zero Trust Assessment](/en-us/entra/fundamentals/zero-trust-protect-networks#network-traffic-is-routed-through-global-secure-access-for-security-policy-enforcement) (*Network traffic is routed through Global Secure Access for security policy enforcement*).
+**Cross-checking with Zero Trust Assessment:** pair with [Zero Trust Assessment](../fundamentals/zero-trust-protect-networks.md#network-traffic-is-routed-through-global-secure-access-for-security-policy-enforcement) (*Network traffic is routed through Global Secure Access for security policy enforcement*).
 
 What to do next: confirm the current state in **Global Secure Access** &gt; **Connect** &gt; **Traffic forwarding** and **Global Secure Access** &gt; **Settings** &gt; **Diagnostic settings**. If a forwarding profile is disabled, re-enable it and hand off the audit-log review to [IR Playbooks](https://aka.ms/IRPlaybooks). If diagnostic settings were removed, restore them and treat the missing log shipping as the lead indicator of a tamper attempt.
 
 ### TLS inspection certificate change
 
-`Create Certificate`, `Update Certificate`, and `Delete Certificate` under the Global Secure Access service correspond to TLS inspection certificate operations. Pair this detection with the [TLS inspection certificate lifecycle](how-to-operate-internet-access#tls-inspection-certificate-lifecycle) procedure so SOC and network operations teams see the same signal.
+`Create Certificate`, `Update Certificate`, and `Delete Certificate` under the Global Secure Access service correspond to TLS inspection certificate operations. Pair this detection with the [TLS inspection certificate lifecycle](how-to-operate-internet-access.md#tls-inspection-certificate-lifecycle) procedure so SOC and network operations teams see the same signal.
 
 ```kusto
 AuditLogs

@@ -48,7 +48,7 @@ The number of groups emitted in a token is limited to 150 for SAML assertions an
 ## Important caveats for this functionality
 
 - Support for use of `sAMAccountName` and security identifier (SID) attributes synced from on-premises is designed to enable moving existing applications from Active Directory Federation Services (AD FS) and other identity providers. Groups managed in Microsoft Entra ID don't contain the attributes necessary to emit these claims.
-- In order to avoid the number of groups limit if your users have large numbers of group memberships, you can restrict the groups emitted in claims to the relevant groups for the application. Read more about emitting groups assigned to the application for [JWT tokens](../../../identity-platform/optional-claims#configure-groups-optional-claims) and SAML tokens. If assigning groups to your applications is not possible, you can also configure a group filter to reduce the number of groups emitted in the claim. Group filtering applies to tokens emitted for apps where group claims and filtering were configured in the **Enterprise apps** blade in the portal. Keep in mind that in larger organizations, the number of groups where a user is a member might exceed the limit that Microsoft Entra ID applies before emitting groups claims in a token. Exceeding this limit will cause Microsoft Entra ID to completely omit sending group claims in the token.
+- In order to avoid the number of groups limit if your users have large numbers of group memberships, you can restrict the groups emitted in claims to the relevant groups for the application. Read more about emitting groups assigned to the application for [JWT tokens](../../../identity-platform/optional-claims.md#configure-groups-optional-claims) and SAML tokens. If assigning groups to your applications is not possible, you can also configure a group filter to reduce the number of groups emitted in the claim. Group filtering applies to tokens emitted for apps where group claims and filtering were configured in the **Enterprise apps** blade in the portal. Keep in mind that in larger organizations, the number of groups where a user is a member might exceed the limit that Microsoft Entra ID applies before emitting groups claims in a token. Exceeding this limit will cause Microsoft Entra ID to completely omit sending group claims in the token.
 - Group claims have a five-group limit if the token is issued through the implicit flow. Tokens requested via the implicit flow will have a `"hasgroups":true` claim only if the user is in more than five groups.
 - We recommend basing in-app authorization on application roles rather than groups when:
 
@@ -83,7 +83,7 @@ However, if an existing application expects to consume group information via cla
 
 - When you're using group membership for in-application authorization, it's preferable to use the group `ObjectID` attribute. The group `ObjectID` attribute is immutable and unique in Microsoft Entra ID. It's available for all groups.
 - If you're using the on-premises group `sAMAccountName` attribute for authorization, use domain-qualified names. It reduces the chance of names clashing. `sAMAccountName` might be unique within an Active Directory domain, but if more than one Active Directory domain is synchronized with a Microsoft Entra tenant, there's a possibility for more than one group to have the same name.
-- Consider using [application roles](../../../identity-platform/howto-add-app-roles-in-apps) to provide a layer of indirection between the group membership and the application. The application then makes internal authorization decisions based on role claims in the token.
+- Consider using [application roles](../../../identity-platform/howto-add-app-roles-in-apps.md) to provide a layer of indirection between the group membership and the application. The application then makes internal authorization decisions based on role claims in the token.
 - If the application is configured to get group attributes that are synced from Active Directory and a group doesn't contain those attributes, it won't be included in the claims.
 - Group claims in tokens include nested groups, except when you're using the option to restrict the group claims to groups that are assigned to the application.
 
@@ -109,10 +109,10 @@ To configure group claims for a gallery or non-gallery SAML application via sing
 1. Open **Enterprise Applications**, select the application in the list, select **Single Sign On configuration**, and then select **User Attributes & Claims**.
 2. Select **Add a group claim**.
 
-    ![Screenshot that shows the page for user attributes and claims, with the button for adding a group claim selected.](media/how-to-connect-fed-group-claims/group-claims-ui-1.png)
+    ![Screenshot that shows the page for user attributes and claims, with the button for adding a group claim selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-group-claims/group-claims-ui-1.png)
 3. Use the options to select which groups should be included in the token.
 
-    ![Screenshot that shows the Group Claims window with group options.](media/how-to-connect-fed-group-claims/group-claims-ui-2.png)
+    ![Screenshot that shows the Group Claims window with group options.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-group-claims/group-claims-ui-2.png)
 
     | Selection | Description |
     | --- | --- |
@@ -123,20 +123,20 @@ To configure group claims for a gallery or non-gallery SAML application via sing
 
     - For example, to emit all the security groups that the user is a member of, select **Security groups**.
 
-        ![Screenshot that shows the Group Claims window, with the option for security groups selected.](media/how-to-connect-fed-group-claims/group-claims-ui-3.png)
+        ![Screenshot that shows the Group Claims window, with the option for security groups selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-group-claims/group-claims-ui-3.png)
 
         To emit groups by using Active Directory attributes synced from Active Directory instead of Microsoft Entra ID `objectID` attributes, select the required format from the **Source attribute** drop-down list. Only groups synchronized from Active Directory will be included in the claims.
 
-        ![Screenshot that shows the drop-down menu for the source attribute.](media/how-to-connect-fed-group-claims/group-claims-ui-4.png)
+        ![Screenshot that shows the drop-down menu for the source attribute.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-group-claims/group-claims-ui-4.png)
     - To emit only groups assigned to the application, select **Groups assigned to the application**.
 
-        ![Screenshot that shows the Group Claims window, with the option for groups assigned to the application selected.](media/how-to-connect-fed-group-claims/group-claims-ui-4-1.png)
+        ![Screenshot that shows the Group Claims window, with the option for groups assigned to the application selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-group-claims/group-claims-ui-4-1.png)
 
         Groups assigned to the application will be included in the token. Other groups that the user is a member of will be omitted. With this option, nested groups are not included and the user must be a direct member of the group assigned to the application.
 
         To change the groups assigned to the application, select the application from the **Enterprise Applications** list. Then select **Users and Groups** from the application's left menu.
 
-        For more information about managing group assignment to applications, see [Assign a user or group to an enterprise app](../../enterprise-apps/assign-user-or-group-access-portal).
+        For more information about managing group assignment to applications, see [Assign a user or group to an enterprise app](../../enterprise-apps/assign-user-or-group-access-portal.md).
 
 ## Emit cloud-only group display name in token
 
@@ -146,14 +146,14 @@ You can configure group claim to include the group display name for the cloud-on
 2. If you already have group claims configured, select it from the **Additional claims** section. Otherwise, you can add the group claim as described in the previous steps.
 3. For the group type emitted in the token select **Groups assigned to the application**:
 
-    ![Screenshot that shows the Group Claims window, with the option for groups assigned to the application selected.](media/how-to-connect-fed-group-claims/group-claims-ui-4-1.png)
+    ![Screenshot that shows the Group Claims window, with the option for groups assigned to the application selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-group-claims/group-claims-ui-4-1.png)
 4. To emit group display name just for cloud groups, in the **Source attribute** dropdown select the **Cloud-only group display names**:
 
-[![Screenshot that shows the Group Claims source attribute dropdown, with the option for configuring cloud only group names selected.](media/how-to-connect-fed-group-claims/group-claims-ui-8-new.png)](media/how-to-connect-fed-group-claims/group-claims-ui-8-new.png#lightbox)
+[![Screenshot that shows the Group Claims source attribute dropdown, with the option for configuring cloud only group names selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-group-claims/group-claims-ui-8-new.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-group-claims/group-claims-ui-8-new.png#lightbox)
 
 1. For a hybrid setup, to emit on-premises group attribute for synced groups and display name for cloud groups, you can select the desired on-premises sources attribute and check the checkbox **Emit group name for cloud-only groups**:
 
-[![Screenshot that shows the configuration to emit on-premises group attribute for synced groups and display name for cloud groups.](media/how-to-connect-fed-group-claims/group-claims-ui-9-new.png)](media/how-to-connect-fed-group-claims/group-claims-ui-9-new.png#lightbox)
+[![Screenshot that shows the configuration to emit on-premises group attribute for synced groups and display name for cloud groups.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-group-claims/group-claims-ui-9-new.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-group-claims/group-claims-ui-9-new.png#lightbox)
 
 Note
 
@@ -167,11 +167,11 @@ You can modify the way that group claims are emitted by using the settings under
 
 If you select **Customize the name of the group claim**, you can specify a different claim type for group claims. Enter the claim type in the **Name** box and the optional namespace for the claim in the **Namespace** box.
 
-![Screenshot that shows advanced options, with the option of customizing the name of the group claim selected and the name and namespace values entered.](media/how-to-connect-fed-group-claims/group-claims-ui-5.png)
+![Screenshot that shows advanced options, with the option of customizing the name of the group claim selected and the name and namespace values entered.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-group-claims/group-claims-ui-5.png)
 
 Some applications require the group membership information to appear in the role claim. You can optionally emit the user's groups as roles by selecting the **Emit groups as role claims** checkbox.
 
-![Screenshot that shows advanced options, with the checkboxes selected for customizing the name of the group claim and emitting groups as role claims.](media/how-to-connect-fed-group-claims/group-claims-ui-6.png)
+![Screenshot that shows advanced options, with the checkboxes selected for customizing the name of the group claim and emitting groups as role claims.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-group-claims/group-claims-ui-6.png)
 
 Note
 
@@ -191,7 +191,7 @@ You can configure filters to be applied to the group's display name or `SAMAccou
 - **Suffix**: Matches the end of the selected attribute.
 - **Contains**: Matches any location in the selected attribute.
 
-![Screenshot that shows filtering options.](media/how-to-connect-fed-group-claims/group-filter-1.png)
+![Screenshot that shows filtering options.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-group-claims/group-filter-1.png)
 
 **Group Filtering Limitations**: Microsoft Entra ID supports group filtering only if a user belongs to 1,000 or fewer groups (including direct and transitive memberships). If this limit is exceeded, filtering won’t apply and an overage claim is sent instead.
 
@@ -199,12 +199,12 @@ You can configure filters to be applied to the group's display name or `SAMAccou
 
 Some applications might require the groups in a different format from how they're represented in Microsoft Entra ID. To support this requirement, you can apply a transformation to each group that will be emitted in the group claim. You achieve it by allowing the configuration of a regular expression (regex) and a replacement value on custom group claims.
 
-![Screenshot of group transformation, with regex information added.](media/how-to-connect-fed-group-claims/group-transform-1.png)\
+![Screenshot of group transformation, with regex information added.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-group-claims/group-transform-1.png)\
 
 - **Regex pattern**: Use a regex to parse text strings according to the pattern that you set in this box. If the regex pattern that you outline evaluates to `true`, the regex replacement pattern will run.
 - **Regex replacement pattern**: Outline in regex notation how you want to replace your string if the regex pattern that you outlined evaluates to `true`. Use capture groups to match subexpressions in this replacement regex.
 
-For more information about regex replace and capture groups, see [The Regular Expression Object Model: The Captured Group](/en-us/dotnet/standard/base-types/the-regular-expression-object-model?WT.mc_id=Portal-fx#the-captured-group).
+For more information about regex replace and capture groups, see [The Regular Expression Object Model: The Captured Group](https://learn.microsoft.com/en-us/dotnet/standard/base-types/the-regular-expression-object-model?WT.mc_id=Portal-fx#the-captured-group).
 
 Note
 
@@ -218,11 +218,11 @@ If the transform applied to the original groups claim results in a new custom cl
 
 After you add a group claim configuration to the **User Attributes & Claims** configuration, the option to add a group claim will be unavailable. To change the group claim configuration, select the group claim in the **Additional claims** list.
 
-![Screenshot of the area for user attributes and claims, with the name of a group claim highlighted.](media/how-to-connect-fed-group-claims/group-claims-ui-7.png)
+![Screenshot of the area for user attributes and claims, with the name of a group claim highlighted.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-group-claims/group-claims-ui-7.png)
 
 ## Configure the Microsoft Entra application registration for group attributes
 
-You can also configure group claims in the [optional claims](../../../identity-platform/optional-claims) section of the [application manifest](../../../identity-platform/reference-app-manifest).
+You can also configure group claims in the [optional claims](../../../identity-platform/optional-claims.md) section of the [application manifest](../../../identity-platform/reference-app-manifest.md).
 
 1. In the portal, select **Entra ID** &gt; **App registrations** &gt; **Select Application** &gt; **Manifest**.
 2. Enable group membership claims by changing `groupMembershipClaims`.

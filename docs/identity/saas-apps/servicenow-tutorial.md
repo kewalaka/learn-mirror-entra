@@ -41,7 +41,7 @@ In this article, you learn how to integrate ServiceNow with Microsoft Entra ID. 
 - Enable your users to be automatically signed-in to ServiceNow with their Microsoft Entra accounts.
 - Manage your accounts in one central location: the Azure portal.
 
-ServiceNow is available in the following [national cloud deployments](/en-us/graph/deployments).
+ServiceNow is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A ServiceNow single sign-on (SSO) enabled subscription.
 - For ServiceNow, an instance or tenant of ServiceNow supports Calgary, Kingston, London, Madrid, New York, Orlando, Paris and San Diego versions or later.
@@ -69,19 +69,19 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - ServiceNow supports **SP** initiated SSO.
-- ServiceNow supports [Automated user provisioning](servicenow-provisioning-tutorial).
+- ServiceNow supports [Automated user provisioning](servicenow-provisioning-tutorial.md).
 - You can configure the ServiceNow Agent (Mobile) application with Microsoft Entra ID for enabling SSO. It supports both Android and iOS users. In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 ## Add ServiceNow from the gallery
 
 To configure the integration of ServiceNow into Microsoft Entra ID, you need to add ServiceNow from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, enter **ServiceNow** in the search box.
 4. Select **ServiceNow** from results panel, and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for ServiceNow
 
@@ -103,12 +103,12 @@ To configure and test Microsoft Entra SSO with ServiceNow, perform the following
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **ServiceNow** application integration page, find the **Manage** section. Select **single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pen icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot of Set up Single Sign-On with SAML page, with pen icon highlighted](common/edit-urls.png)
+    ![Screenshot of Set up Single Sign-On with SAML page, with pen icon highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** section, perform the following steps:
 
     a. In **Sign on URL**, enter one of the following URL patterns:
@@ -144,31 +144,31 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. You need to update these values with the actual sign-on URL, Reply URL, Logout URL and identifier, which is explained later in the article. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)**.
 
-    ![Screenshot of the SAML Signing Certificate section, with Download highlighted](common/certificatebase64.png)
+    ![Screenshot of the SAML Signing Certificate section, with Download highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 
     a. Select the copy button to copy **App Federation Metadata Url**, and paste it into Notepad. This URL is used later in the article.
 
     b. Select **Download** to download **Certificate(Base64)**, and then save the certificate file on your computer.
 7. In the **Set up ServiceNow** section, copy the appropriate URLs, based on your requirement.
 
-    ![Screenshot of Set up ServiceNow section, with URLs highlighted](common/copy-configuration-urls.png)
+    ![Screenshot of Set up ServiceNow section, with URLs highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ### Configure Microsoft Entra SSO for ServiceNow Express
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **ServiceNow** application integration page, select **single sign-on**.
 
-    ![Screenshot of ServiceNow application integration page, with Single sign-on highlighted](common/select-sso.png)
+    ![Screenshot of ServiceNow application integration page, with Single sign-on highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-sso.png)
 3. In the **Select a single sign-on method** dialog box, select **SAML/WS-Fed** mode to enable single sign-on.
 
-    ![Screenshot of Select a single sign-on method, with SAML highlighted](common/select-saml-option.png)
+    ![Screenshot of Select a single sign-on method, with SAML highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-saml-option.png)
 4. On the **Set up single sign-on with SAML** page, select the pen icon to open the **Basic SAML Configuration** dialog box.
 
-    ![Screenshot of Set up single sign-on with SAML page, with pen icon highlighted](common/edit-urls.png)
+    ![Screenshot of Set up single sign-on with SAML page, with pen icon highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. In the **Basic SAML Configuration** section, perform the following steps:
 
     a. For **Sign on URL**, enter one of the following URL patterns:
@@ -200,11 +200,11 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     These values aren't real. You need to update these values with the actual sign-on URL, Reply URL, Logout URL and identifier, which is explained later in the article. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the specified options, as per your requirement. Save it on your computer.
 
-    ![Screenshot of SAML Signing Certificate section, with Download highlighted](common/certificatebase64.png)
+    ![Screenshot of SAML Signing Certificate section, with Download highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. You can have Microsoft Entra ID automatically configure ServiceNow for SAML-based authentication. To enable this service, go to the **Set up ServiceNow** section, and select **View step-by-step instructions** to open the **Configure sign-on** window.
 8. In the **Configure sign-on** form, enter your ServiceNow instance name, admin username, and admin password. Select **Configure Now**. The admin username provided must have the **security\_admin** role assigned in ServiceNow for this to work. Otherwise, to manually configure ServiceNow to use Microsoft Entra ID as a SAML Identity Provider, select **Manually configure single sign-on**. Copy the **Logout URL, Microsoft Entra Identifier, and Login URL** from the Quick Reference section.
 
-    ![Screenshot of Configure sign-on form, with Configure Now highlighted](media/servicenow-tutorial/configure.png)
+    ![Screenshot of Configure sign-on form, with Configure Now highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/configure.png)
 
 ## Configure ServiceNow
 
@@ -213,17 +213,17 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
     a. In the left pane, search for the **System Definition** section from the search box, and then select **Plugins**.
 
-    ![Screenshot of System Definition section, with System Definition and Plugins highlighted](media/servicenow-tutorial/tutorial-servicenow-03.png)
+    ![Screenshot of System Definition section, with System Definition and Plugins highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/tutorial-servicenow-03.png)
 
     b. Search for **Integration - Multiple Provider single sign-on Installer** then, **Install** and **activate** it.
 
-    ![Screenshot of System Plugins page, with Integration - Multiple Provider Single Sign-On Installer highlighted](media/servicenow-tutorial/tutorial-servicenow-04.png)
+    ![Screenshot of System Plugins page, with Integration - Multiple Provider Single Sign-On Installer highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/tutorial-servicenow-04.png)
 3. In the left pane, search for the **Multi-Provider SSO** section from the search bar, and then select **Properties** in the **Administration**.
 
-    ![Screenshot of Multi-Provider SSO section, with Multi-Provider SSO and Properties highlighted](media/servicenow-tutorial/tutorial-servicenow-06.png)
+    ![Screenshot of Multi-Provider SSO section, with Multi-Provider SSO and Properties highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/tutorial-servicenow-06.png)
 4. In the **Multiple Provider SSO Properties** dialog box, perform the following steps:
 
-    ![Screenshot of Multiple Provider SSO Properties dialog box](media/servicenow-tutorial/multi-provider.png)
+    ![Screenshot of Multiple Provider SSO Properties dialog box](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/multi-provider.png)
 
     - For **Enable multiple provider SSO**, select **Yes**.
     - For **Enable Auto Importing of users from all identity providers into the user table**, select **Yes**.
@@ -235,23 +235,23 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     1. Return to the **ServiceNow** single sign-on page.
     2. One-select configure service is provided for ServiceNow. To enable this service, go to the **ServiceNow Configuration** section, and select **Configure ServiceNow** to open the **Configure sign-on** window.
 
-        ![Screenshot of Set up ServiceNow, with View step-by-step instructions highlighted](media/servicenow-tutorial/tutorial-servicenow-configure.png)
+        ![Screenshot of Set up ServiceNow, with View step-by-step instructions highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/tutorial-servicenow-configure.png)
     3. In the **Configure sign-on** form, enter your ServiceNow instance name, admin username, and admin password. Select **Configure Now**. The admin username provided must have the **security-admin** role assigned in ServiceNow for this to work. Otherwise, to manually configure ServiceNow to use Microsoft Entra ID as a SAML Identity Provider, select **Manually configure single sign-on**. Copy the **Sign-Out URL, SAML Entity ID, and SAML single sign-on Service URL** from the Quick Reference section.
 
-        ![Screenshot of Configure sign-on form, with Configure Now highlighted](media/servicenow-tutorial/configure.png)
+        ![Screenshot of Configure sign-on form, with Configure Now highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/configure.png)
     4. Sign on to your ServiceNow application as an administrator.
 
         - In the automatic configuration, all the necessary settings are configured on the **ServiceNow** side, but the **X.509 Certificate** isn't enabled by default and give the **Single Sign-On Script** value as **MultiSSOv2\_SAML2\_custom**. You have to map it manually to your identity provider in ServiceNow. Follow these steps:
 
             1. In the left pane, search for the **Multi-Provider SSO** section from the search box, and select **Identity Providers**.
 
-                ![Screenshot of Multi-Provider SSO section, with Identity Providers highlighted](media/servicenow-tutorial/tutorial-servicenow-07.png)
+                ![Screenshot of Multi-Provider SSO section, with Identity Providers highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/tutorial-servicenow-07.png)
             2. Select the automatically generated identity provider.
 
-                ![Screenshot of identity providers, with automatically generated identity provider highlighted](media/servicenow-tutorial/tutorial-servicenow-08.png)
+                ![Screenshot of identity providers, with automatically generated identity provider highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/tutorial-servicenow-08.png)
             3. On the **Identity Provider** section, perform the following steps:
 
-                ![Screenshot of Identity Provider section](media/servicenow-tutorial/automatic-config.png)
+                ![Screenshot of Identity Provider section](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/automatic-config.png)
 
                 a. Right select the grey bar at the top of the screen and select **Copy sys\_id** and use this value to the **Sign on URL** in **Basic SAML Configuration** section.
 
@@ -270,21 +270,21 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
                 f. Select **Advanced** and give the **Single Sign-On Script** value as **MultiSSOv2\_SAML2\_custom**.
             4. Scroll down to the **X.509 Certificate** section, and select **Edit**.
 
-                ![Screenshot of X.509 Certificate section, with Edit highlighted](media/servicenow-tutorial/tutorial-servicenow-09.png)
+                ![Screenshot of X.509 Certificate section, with Edit highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/tutorial-servicenow-09.png)
             5. Select the certificate, and select the right arrow icon to add the certificate
 
-                ![Screenshot of Collection, with certificate and right arrow icon highlighted](media/servicenow-tutorial/tutorial-servicenow-11.png)
+                ![Screenshot of Collection, with certificate and right arrow icon highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/tutorial-servicenow-11.png)
             6. Select **Save**.
             7. At the upper-right corner of the page, select **Test Connection**.
 
-                ![Screenshot of page, with Test Connection highlighted](media/servicenow-tutorial/tutorial-activate-2.png)
+                ![Screenshot of page, with Test Connection highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/tutorial-activate-2.png)
 
                 Note
 
                 If the Test Connection is failing and you aren't able to activate this connection then ServiceNow does offer the override switch. You have to enter **Sys\_properties.LIST** in the **Search Navigation** and it will open the new page of System Properties. Here you have to create a new property with the name as **glide.authenticate.multisso.test.connection.mandatory** with **datatype** as **True/False** and then set the **value** as **False**.
 
 > 
-> ![Screenshot of Test connection page](media/servicenow-tutorial/test-connection-fail.png)
+> ![Screenshot of Test connection page](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/test-connection-fail.png)
             8. When asked for your credentials, enter them. You'll see the following page. The **SSO Logout Test Results** error is expected. Ignore the error and select **Activate**.
 
                 ![Screenshot of credentials page](media/servicenow-tutorial/servicenow-activate.png)
@@ -293,22 +293,22 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     1. Sign on to your ServiceNow application as an administrator.
     2. In the left pane, select **Identity Providers**.
 
-        ![Screenshot of Multi-Provider SSO, with Identity Providers highlighted](media/servicenow-tutorial/tutorial-servicenow-07.png)
+        ![Screenshot of Multi-Provider SSO, with Identity Providers highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/tutorial-servicenow-07.png)
     3. In the **Identity Providers** dialog box, select **New**.
 
-        ![Screenshot of Identity Providers dialog box, with New highlighted](media/servicenow-tutorial/new-button.png)
+        ![Screenshot of Identity Providers dialog box, with New highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/new-button.png)
     4. In the **Identity Providers** dialog box, select **SAML**.
 
-        ![Screenshot of Identity Providers dialog box, with SAML highlighted](media/servicenow-tutorial/kind-of-sso.png)
+        ![Screenshot of Identity Providers dialog box, with SAML highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/kind-of-sso.png)
     5. In **Import Identity Provider Metadata**, perform the following steps:
 
-        ![Screenshot of Import Identity Provider Metadata, with URL and Import highlighted](media/servicenow-tutorial/idp.png)
+        ![Screenshot of Import Identity Provider Metadata, with URL and Import highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/idp.png)
 
         1. Enter the **App Federation Metadata Url** that you've copied.
         2. Select **Import**.
     6. It reads the IdP metadata URL, and populates all the fields information.
 
-        ![Screenshot of Identity Provider](media/servicenow-tutorial/identity-provider.png)
+        ![Screenshot of Identity Provider](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/identity-provider.png)
 
         a. Right select the grey bar at the top of the screen and select **Copy sys\_id** and use this value to the **Sign on URL** in **Basic SAML Configuration** section.
 
@@ -337,7 +337,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
         If the Test Connection is failing and you aren't able to activate this connection then ServiceNow does offer the override switch. You have to enter **Sys\_properties.LIST** in the **Search Navigation** and it will open the new page of System Properties. Here you have to create a new property with the name as **glide.authenticate.multisso.test.connection.mandatory** with **datatype** as **True/False** and then set the **value** as **False**.
 
 > 
-> ![Screenshot of Test connection](media/servicenow-tutorial/test-connection-fail.png)
+> ![Screenshot of Test connection](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/test-connection-fail.png)
 
         h. When asked for your credentials, enter them. You'll see the following page. The **SSO Logout Test Results** error is expected. Ignore the error and select **Activate**.
 
@@ -356,10 +356,10 @@ If you need to create a user manually, contact the [ServiceNow Client support te
 1. Sign on to your ServiceNow Express application as an administrator.
 2. In the left pane, select **Single Sign-On**.
 
-    ![Screenshot of ServiceNow Express application, with Single Sign-On highlighted](media/servicenow-tutorial/ic7694980ex.png)
+    ![Screenshot of ServiceNow Express application, with Single Sign-On highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/ic7694980ex.png)
 3. In the **Single Sign-On** dialog box, select the configuration icon on the upper right, and set the following properties:
 
-    ![Screenshot of Single Sign-On dialog box](media/servicenow-tutorial/ic7694981ex.png)
+    ![Screenshot of Single Sign-On dialog box](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/ic7694981ex.png)
 
     a. Toggle **Enable multiple provider SSO** to the right.
 
@@ -368,10 +368,10 @@ If you need to create a user manually, contact the [ServiceNow Client support te
     c. In **The field on the user table that...**, enter **user\_name**.
 4. In the **Single Sign-On** dialog box, select **Add New Certificate**.
 
-    ![Screenshot of Single Sign-On dialog box, with Add New Certificate highlighted](media/servicenow-tutorial/ic7694973ex.png)
+    ![Screenshot of Single Sign-On dialog box, with Add New Certificate highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/ic7694973ex.png)
 5. In the **X.509 Certificates** dialog box, perform the following steps:
 
-    ![Screenshot of X.509 Certificates dialog box](media/servicenow-tutorial/certificate.png)
+    ![Screenshot of X.509 Certificates dialog box](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/certificate.png)
 
     a. For **Name**, enter a name for your configuration (for example: **TestSAML2.0**).
 
@@ -386,10 +386,10 @@ If you need to create a user manually, contact the [ServiceNow Client support te
     f. Select **Update**
 6. In the **Single Sign-On** dialog box, select **Add New IdP**.
 
-    ![Screenshot of Single Sign-On dialog box, with Add New IdP highlighted](media/servicenow-tutorial/ic7694976ex.png)
+    ![Screenshot of Single Sign-On dialog box, with Add New IdP highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/ic7694976ex.png)
 7. In the **Add New Identity Provider** dialog box, under **Configure Identity Provider**, perform the following steps:
 
-    ![Screenshot of Add New Identity Provider dialog box](media/servicenow-tutorial/new-identity-provider.png)
+    ![Screenshot of Add New Identity Provider dialog box](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/new-identity-provider.png)
 
     a. For **Name**, enter a name for your configuration (for example: **SAML 2.0**).
 
@@ -402,7 +402,7 @@ If you need to create a user manually, contact the [ServiceNow Client support te
     e. For **Identity Provider Certificate**, select the certificate you created in the previous step.
 8. Select **Advanced Settings**. Under **Additional Identity Provider Properties**, perform the following steps:
 
-    ![Screenshot of Add New Identity Provider dialog box, with Advanced Settings highlighted](media/servicenow-tutorial/advanced-settings.png)
+    ![Screenshot of Add New Identity Provider dialog box, with Advanced Settings highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/advanced-settings.png)
 
     a. For **Protocol Binding for the IDP's SingleLogoutRequest**, enter **urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect**.
 
@@ -413,7 +413,7 @@ If you need to create a user manually, contact the [ServiceNow Client support te
     d. For **Create an AuthnContextClass**, toggle it to off (unselected).
 9. Under **Additional Service Provider Properties**, perform the following steps:
 
-    ![Screenshot of Add New Identity Provider dialog box, with various properties highlighted](media/servicenow-tutorial/service-provider.png)
+    ![Screenshot of Add New Identity Provider dialog box, with various properties highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/service-provider.png)
 
     a. For **ServiceNow Homepage**, enter the URL of your ServiceNow instance homepage.
 
@@ -445,14 +445,14 @@ When you select the ServiceNow tile in the Access Panel, you should be automatic
 
     b. Enter your ServiceNow instance address, nickname and select **Save and Login**.
 
-    ![Screenshot of Add Instance page, with Continue highlighted](media/servicenow-tutorial/mobile-instance.png)
+    ![Screenshot of Add Instance page, with Continue highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/mobile-instance.png)
 
     c. On the **Log in** page, perform the following steps:
 
-    ![Screenshot of Log in page, with Use external login highlighted](media/servicenow-tutorial/mobile-login.png)
+    ![Screenshot of Log in page, with Use external login highlighted](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/mobile-login.png)
 
     - Enter **Username**, like B.simon@contoso.com.
     - Select **Use external login**. You're redirected to the Microsoft Entra ID page for sign-in.
     - Enter your credentials. If there is any third-party authentication, or any other security feature enabled, the user must respond accordingly. The application **Home page** appears.
 
-        ![Screenshot of the application home page](media/servicenow-tutorial/mobile-landing-page.png)
+        ![Screenshot of the application home page](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/servicenow-tutorial/mobile-landing-page.png)

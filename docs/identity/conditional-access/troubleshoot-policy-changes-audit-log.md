@@ -50,25 +50,25 @@ Audit log data is kept for 30 days by default, which might not be enough for eve
 - Stream data to Event Hubs
 - Send data to a partner solution
 
-Find these options under **Entra ID** &gt; **Monitoring & health** &gt; **Diagnostic settings** &gt; **Edit setting**. If you don't have a diagnostic setting, see [Create diagnostic settings to send platform logs and metrics to different destinations](/en-us/azure/azure-monitor/essentials/diagnostic-settings) for instructions to create one.
+Find these options under **Entra ID** &gt; **Monitoring & health** &gt; **Diagnostic settings** &gt; **Edit setting**. If you don't have a diagnostic setting, see [Create diagnostic settings to send platform logs and metrics to different destinations](https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings) for instructions to create one.
 
 ## Use the audit log
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Audit logs**.
 3. Select the **Date** range to query.
 4. From the **Service** filter, select **Conditional Access** and select the **Apply** button.
 
-    By default, the audit logs display all activities. Use the **Activity** filter to narrow down the activities. For a full list of the audit log activities for Conditional Access, see the [Audit log activities](../monitoring-health/reference-audit-activities#conditional-access).
+    By default, the audit logs display all activities. Use the **Activity** filter to narrow down the activities. For a full list of the audit log activities for Conditional Access, see the [Audit log activities](../monitoring-health/reference-audit-activities.md#conditional-access).
 5. Select a row to view the details. The **Modified Properties** tab lists the modified JSON values for the selected audit activity.
 
-[![Screenshot of an audit log entry showing old and new JSON values for a Conditional Access policy.](media/troubleshoot-policy-changes-audit-log/old-and-new-policy-properties.png)](media/troubleshoot-policy-changes-audit-log/old-and-new-policy-properties.png#lightbox)
+[![Screenshot of an audit log entry showing old and new JSON values for a Conditional Access policy.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/troubleshoot-policy-changes-audit-log/old-and-new-policy-properties.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/troubleshoot-policy-changes-audit-log/old-and-new-policy-properties.png#lightbox)
 
 ## Use Log Analytics
 
-Log Analytics lets organizations query data using built-in queries or custom-created Kusto queries. For more information, see [Get started with log queries in Azure Monitor](/en-us/azure/azure-monitor/logs/get-started-queries).
+Log Analytics lets organizations query data using built-in queries or custom-created Kusto queries. For more information, see [Get started with log queries in Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries).
 
-[![Screenshot of a Log Analytics query for updates to Conditional Access policies, showing the new and old value location.](media/troubleshoot-policy-changes-audit-log/log-analytics-new-old-value.png)](media/troubleshoot-policy-changes-audit-log/log-analytics-new-old-value.png#lightbox)
+[![Screenshot of a Log Analytics query for updates to Conditional Access policies, showing the new and old value location.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/troubleshoot-policy-changes-audit-log/log-analytics-new-old-value.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/troubleshoot-policy-changes-audit-log/log-analytics-new-old-value.png#lightbox)
 
 After enabling it, find Log Analytics in **Entra ID** &gt; **Monitoring & health** &gt; **Log Analytics**. The table most relevant to Conditional Access administrators is **AuditLogs**.
 

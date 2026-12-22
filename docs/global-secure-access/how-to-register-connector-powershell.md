@@ -44,13 +44,13 @@ Unattended installation is useful when you want to:
 - Integrate the connector installation and registration as part of another procedure.
 - Create a standard server image that contains the connector bits but isn't registered.
 
-For the [private network connector](concept-connectors) to work, you must register it with Microsoft Entra ID. Registration is done in the user interface when you install the connector, but you can use PowerShell to automate the process.
+For the [private network connector](concept-connectors.md) to work, you must register it with Microsoft Entra ID. Registration is done in the user interface when you install the connector, but you can use PowerShell to automate the process.
 
 There are two steps for an unattended installation. First, install the connector. Second, register the connector with Microsoft Entra ID.
 
 Important
 
-If you are installing the connector for the Microsoft Azure Government cloud, review the [prerequisites](../identity/hybrid/connect/reference-connect-government-cloud#allow-access-to-urls) and [installation steps](../identity/hybrid/connect/reference-connect-government-cloud#install-the-agent-for-the-azure-government-cloud). The Microsoft Azure Government cloud requires enabling access to a different set of URLs and an additional parameter to run the installation.
+If you are installing the connector for the Microsoft Azure Government cloud, review the [prerequisites](../identity/hybrid/connect/reference-connect-government-cloud.md#allow-access-to-urls) and [installation steps](../identity/hybrid/connect/reference-connect-government-cloud.md#install-the-agent-for-the-azure-government-cloud). The Microsoft Azure Government cloud requires enabling access to a different set of URLs and an additional parameter to run the installation.
 
 ## Install the connector
 

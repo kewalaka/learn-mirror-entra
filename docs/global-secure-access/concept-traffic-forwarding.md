@@ -59,15 +59,15 @@ You can assign traffic forwarding profiles to users, groups, devices, and device
 
 When multiple enabled profiles for the same traffic type apply to a user and device, only the applicable profile with the highest priority is used by the client.
 
-For assignment details and examples, see [Assign users and devices to traffic forwarding profiles](how-to-manage-users-groups-assignment).
+For assignment details and examples, see [Assign users and devices to traffic forwarding profiles](how-to-manage-users-groups-assignment.md).
 
 ## Microsoft traffic
 
 The Microsoft traffic forwarding profile includes Microsoft Teams, SharePoint Online, Exchange Online, and other Microsoft apps. Traffic forwarding policies are grouped based on the workload - for example, Exchange Online. You can choose to either forward the traffic from each group to Global Secure Access, or to bypass it.
 
-Microsoft traffic is forwarded to the service through either [remote network connectivity](concept-remote-network-connectivity), such as branch office location, or through the [Global Secure Access client](how-to-install-windows-client).
+Microsoft traffic is forwarded to the service through either [remote network connectivity](concept-remote-network-connectivity.md), such as branch office location, or through the [Global Secure Access client](how-to-install-windows-client.md).
 
-[Learn more about the Microsoft traffic profile](concept-microsoft-traffic-profile)
+[Learn more about the Microsoft traffic profile](concept-microsoft-traffic-profile.md)
 
 ### Licensing
 
@@ -88,7 +88,7 @@ Every tenant has a default Private Access profile. You can also create custom Pr
 
 Each custom profile has its own acquisition rules, assignments, status, and priority. During preview, you can create up to 10 custom Private Access profiles.
 
-Private access traffic is forwarded by the [Global Secure Access client](concept-clients).
+Private access traffic is forwarded by the [Global Secure Access client](concept-clients.md).
 
 ### Licensing
 
@@ -105,7 +105,7 @@ Note
 
 Internet access profile does not include internet destinations that are available in the Microsoft traffic profile. For complete coverage, enable the Microsoft traffic profile together with the Internet access profile.
 
-Internet access traffic can be forwarded to the service by connecting through the [Global Secure Access desktop client](how-to-install-windows-client).
+Internet access traffic can be forwarded to the service by connecting through the [Global Secure Access desktop client](how-to-install-windows-client.md).
 
 ### Licensing
 
@@ -127,4 +127,4 @@ Key characteristics:
 
 Note
 
-If you use Network conditions in Conditional Access policies, enable Conditional Access signaling for Microsoft Entra ID in Global Secure Access. See [Enable Global Secure Access signaling for Conditional Access](how-to-source-ip-restoration).
+If you use Network conditions in Conditional Access policies, enable Conditional Access signaling for Microsoft Entra ID in Global Secure Access. See [Enable Global Secure Access signaling for Conditional Access](how-to-source-ip-restoration.md).

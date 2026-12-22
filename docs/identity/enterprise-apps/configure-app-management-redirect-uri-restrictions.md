@@ -42,7 +42,7 @@ These restrictions apply to application objects registered in your tenant. They 
 
 ## Prerequisites
 
-Meet the [app management policy prerequisites](configure-app-management-policies#prerequisites). To assess impact before blocking operations, start in [audit mode](configure-app-management-policies#put-a-restriction-in-audit-mode).
+Meet the [app management policy prerequisites](configure-app-management-policies.md#prerequisites). To assess impact before blocking operations, start in [audit mode](configure-app-management-policies.md#put-a-restriction-in-audit-mode).
 
 The Microsoft Graph examples use `/beta`. APIs under `/beta` are subject to change, and their use in production applications isn't supported.
 
@@ -54,7 +54,7 @@ The wildcard restriction checks the resulting redirect URI configuration when re
 
 Enabling a restriction doesn't remove existing redirect URIs or block token issuance. Audit mode observes relevant changes; it doesn't inventory existing redirect URIs.
 
-The restrictions are additional to the platform's [redirect URI requirements](../../identity-platform/reply-url). An allowed scheme, domain, or exception doesn't make an otherwise unsupported redirect URI valid. A URI must satisfy every applicable enforced restriction.
+The restrictions are additional to the platform's [redirect URI requirements](../../identity-platform/reply-url.md). An allowed scheme, domain, or exception doesn't make an otherwise unsupported redirect URI valid. A URI must satisfy every applicable enforced restriction.
 
 If you set **Only apply to apps created after** (`restrictForAppsCreatedAfterDateTime` in Microsoft Graph), the date scopes the restriction by the application's creation date. It isn't a scheduled date for switching enforcement on, and it isn't the date the redirect URI was added.
 
@@ -242,7 +242,7 @@ For domain restrictions, use **Domains Configuration** and enter allowed or bloc
     Adapt the example to preserve existing lists, platform settings, creation-date scope, and caller exclusions you still need. When updating a collection, send the complete intended collection.
 4. Retrieve the policy again to verify the saved settings.
 
-For a custom policy assigned to an application, use `/beta/policies/appManagementPolicies/{id}` and place the redirect URI configuration under `restrictions.applicationRestrictions.redirectUris`. Don't place it under `servicePrincipalRestrictions`. See [Apply a restriction to a specific application](configure-app-management-policies#apply-a-restriction-to-a-specific-application) for policy assignment.
+For a custom policy assigned to an application, use `/beta/policies/appManagementPolicies/{id}` and place the redirect URI configuration under `restrictions.applicationRestrictions.redirectUris`. Don't place it under `servicePrincipalRestrictions`. See [Apply a restriction to a specific application](configure-app-management-policies.md#apply-a-restriction-to-a-specific-application) for policy assignment.
 
 ---
 
@@ -256,4 +256,4 @@ Resolve unexpected results by checking the URI's platform, the combined global a
 
 When you're ready, keep the assessed scope and settings and select **Enforce mode (block operations)**, or change the restriction's Graph `state` from `audit` to `enabled`. Monitor **Blocked** activity after the change.
 
-For the full rollout procedure and the Graph audit-log fields to inspect, see [Evaluate the impact in audit mode](configure-app-management-policies#evaluate-the-impact-in-audit-mode) and [Move from audit to enforce mode](configure-app-management-policies#move-from-audit-to-enforce-mode).
+For the full rollout procedure and the Graph audit-log fields to inspect, see [Evaluate the impact in audit mode](configure-app-management-policies.md#evaluate-the-impact-in-audit-mode) and [Move from audit to enforce mode](configure-app-management-policies.md#move-from-audit-to-enforce-mode).

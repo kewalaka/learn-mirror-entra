@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # B2B collaboration FAQs - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 These frequently asked questions (FAQs) about Microsoft Entra business-to-business (B2B) collaboration are periodically updated to include new topics.
 
@@ -51,15 +51,15 @@ Yes. However, the ability to search for existing guest users in SharePoint Onlin
 
 ## Can B2B collaboration users access Power BI content?
 
-Yes, you can [distribute Power BI content to external guest users using B2B collaboration](/en-us/fabric/enterprise/powerbi/service-admin-entra-b2b). To share Power BI content across Microsoft clouds, you can [use Microsoft cloud settings](cross-tenant-access-overview#microsoft-cloud-settings) to establish mutual B2B collaboration between your cloud and an external cloud.
+Yes, you can [distribute Power BI content to external guest users using B2B collaboration](https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-admin-entra-b2b). To share Power BI content across Microsoft clouds, you can [use Microsoft cloud settings](cross-tenant-access-overview.md#microsoft-cloud-settings) to establish mutual B2B collaboration between your cloud and an external cloud.
 
 ## Is the CSV upload feature still supported?
 
-Yes. For more information about using the .csv file upload feature, see [this PowerShell sample](code-samples).
+Yes. For more information about using the .csv file upload feature, see [this PowerShell sample](code-samples.md).
 
 ## How can I customize my invitation emails?
 
-You can customize almost everything about the inviter process by using the [B2B invitation APIs](customize-invitation-api).
+You can customize almost everything about the inviter process by using the [B2B invitation APIs](customize-invitation-api.md).
 
 ## Can guest users reset their multifactor authentication method?
 
@@ -71,7 +71,7 @@ The inviting organization performs multifactor authentication. The inviting orga
 
 ## What if a partner organization already has multifactor authentication set up? Can we trust their multifactor authentication?
 
-[Cross-tenant access settings](cross-tenant-access-overview) let you trust multifactor authentication and device claims ([compliant claims and Microsoft Entra hybrid joined claims](../identity/conditional-access/policy-alt-all-users-compliant-hybrid-or-mfa)) from other Microsoft Entra organizations.
+[Cross-tenant access settings](cross-tenant-access-overview.md) let you trust multifactor authentication and device claims ([compliant claims and Microsoft Entra hybrid joined claims](../identity/conditional-access/policy-alt-all-users-compliant-hybrid-or-mfa.md)) from other Microsoft Entra organizations.
 
 ## How many organizations can I add in cross-tenant access settings?
 
@@ -83,11 +83,11 @@ An organization might want to add B2B collaboration users, provision them to app
 
 ## Can I make guest users visible in the Exchange Global Address List?
 
-Yes. By default, guest objects aren't visible in your organization's global address list, but you can make them visible. For details, see [Add guests to the global address list](/en-us/microsoft-365/solutions/per-group-guest-access#add-guests-to-the-global-address-list) in the Microsoft 365 per-group guest access article.
+Yes. By default, guest objects aren't visible in your organization's global address list, but you can make them visible. For details, see [Add guests to the global address list](https://learn.microsoft.com/en-us/microsoft-365/solutions/per-group-guest-access#add-guests-to-the-global-address-list) in the Microsoft 365 per-group guest access article.
 
 ## Can I make a guest user a limited administrator?
 
-Absolutely. For more information, see [Adding guest users to a role](add-users-administrator).
+Absolutely. For more information, see [Adding guest users to a role](add-users-administrator.md).
 
 ## Does Microsoft Entra B2B collaboration allow B2B users to access the Microsoft Entra admin center?
 
@@ -95,7 +95,7 @@ Unless a user is assigned the role of limited administrator, B2B collaboration u
 
 ## Can I block access to the Microsoft Entra admin center for guest users?
 
-Yes, you can create a Conditional Access policy that blocks guest user access to the admin center or portal. When configuring the Conditional Access policy, you have granular control over the types of external users you want to apply the policy to. When you configure this policy, be careful to avoid accidentally blocking access to members and admins. Learn more about [Conditional Access for external users](authentication-conditional-access#conditional-access-for-external-users).
+Yes, you can create a Conditional Access policy that blocks guest user access to the admin center or portal. When configuring the Conditional Access policy, you have granular control over the types of external users you want to apply the policy to. When you configure this policy, be careful to avoid accidentally blocking access to members and admins. Learn more about [Conditional Access for external users](authentication-conditional-access.md#conditional-access-for-external-users).
 
 ## Does Microsoft Entra B2B collaboration support multifactor authentication and consumer email accounts?
 
@@ -103,17 +103,17 @@ Yes. Multifactor authentication and consumer email accounts are both supported f
 
 ## Do you support password reset for Microsoft Entra B2B collaboration users?
 
-If your Microsoft Entra tenant is the home directory for a user, you can [reset the user's password](../fundamentals/users-reset-password-azure-portal) from the Microsoft Entra admin center. But you can't directly reset a password for a guest user who signs in with an account that's managed by another Microsoft Entra directory or external identity provider. Only the guest user or an administrator in the user’s home directory can reset the password. Here are some examples of how password reset works for guest users:
+If your Microsoft Entra tenant is the home directory for a user, you can [reset the user's password](../fundamentals/users-reset-password-azure-portal.md) from the Microsoft Entra admin center. But you can't directly reset a password for a guest user who signs in with an account that's managed by another Microsoft Entra directory or external identity provider. Only the guest user or an administrator in the user’s home directory can reset the password. Here are some examples of how password reset works for guest users:
 
 - Guest users in a Microsoft Entra tenant that are marked "Guest" (UserType==Guest) can't register for SSPR through https://aka.ms/ssprsetup. These type of guest user can only perform SSPR through https://aka.ms/sspr.
 - Guest users who sign in with a Microsoft account (for example guestuser@live.com) can reset their own passwords using Microsoft account self-service password reset (SSPR). See [How to reset your Microsoft account password](https://support.microsoft.com/help/4026971/microsoft-account-how-to-reset-your-password).
 - Guest users who sign in with a Google account or another external identity provider can reset their own passwords using their identity provider's SSPR method. For example, a guest user with the Google account guestuser@gmail.com can reset their password by following the instructions in [Change or reset your password](https://support.google.com/accounts/answer/41078).
-- If the identity tenant is a just-in-time (JIT) or "viral" tenant (meaning it's a separate, unmanaged Azure tenant), only the guest user can reset their password. Sometimes an organization will [take over management of viral tenants](../identity/users/domains-admin-takeover) that are created when employees use their work email addresses to sign up for services. After the organization takes over a viral tenant, only an administrator in that organization can reset the user's password or enable SSPR. If necessary, as the inviting organization, you can remove the guest user account from your directory and resend an invitation.
+- If the identity tenant is a just-in-time (JIT) or "viral" tenant (meaning it's a separate, unmanaged Azure tenant), only the guest user can reset their password. Sometimes an organization will [take over management of viral tenants](../identity/users/domains-admin-takeover.md) that are created when employees use their work email addresses to sign up for services. After the organization takes over a viral tenant, only an administrator in that organization can reset the user's password or enable SSPR. If necessary, as the inviting organization, you can remove the guest user account from your directory and resend an invitation.
 - If the guest user's home directory is your Microsoft Entra tenant, you can reset the user's password. For example, you might have created a user or synced a user from your on-premises Active Directory and set their UserType to Guest. Because this user is homed in your directory, you can reset their password from the Microsoft Entra admin center.
 
 ## Does Microsoft Dynamics 365 provide online support for Microsoft Entra B2B collaboration?
 
-Yes, Dynamics 365 (online) supports Microsoft Entra B2B collaboration. For more information, see the Dynamics 365 article [Invite users with Microsoft Entra B2B collaboration](/en-us/power-platform/admin/invite-users-azure-active-directory-b2b-collaboration).
+Yes, Dynamics 365 (online) supports Microsoft Entra B2B collaboration. For more information, see the Dynamics 365 article [Invite users with Microsoft Entra B2B collaboration](https://learn.microsoft.com/en-us/power-platform/admin/invite-users-azure-active-directory-b2b-collaboration).
 
 ## What is the lifetime of an initial password for a newly created B2B collaboration user?
 
@@ -128,7 +128,7 @@ For federated accounts, password policy depends on the policy that is applied in
 
 ## An organization might want to have different experiences in their applications for tenant users and guest users. Is there standard guidance for this? Is the presence of the identity provider claim the correct model to use?
 
-A guest user can use any identity provider to authenticate. For more information, see [Properties of a B2B collaboration user](user-properties). Use the **UserType** property to determine user experience. The **UserType** claim isn't currently included in the token. Applications should use the Microsoft Graph API to query the directory for the user, and to get the UserType.
+A guest user can use any identity provider to authenticate. For more information, see [Properties of a B2B collaboration user](user-properties.md). Use the **UserType** property to determine user experience. The **UserType** claim isn't currently included in the token. Applications should use the Microsoft Graph API to query the directory for the user, and to get the UserType.
 
 ## Where can I find a B2B collaboration community to share solutions and to submit ideas?
 
@@ -138,7 +138,7 @@ We also invite you to submit your ideas and vote for future features at [B2B Col
 
 ## Can we send an invitation that is automatically redeemed, so that the user is just “ready to go”? Or does the user always have to click through to the redemption URL?
 
-You can invite other users in the partner organization by using the UI, PowerShell scripts, or APIs. You can then send the guest user a direct link to a shared app. In most cases, there's no longer a need to open the email invitation and click a redemption URL. See [Microsoft Entra B2B collaboration invitation redemption](redemption-experience).
+You can invite other users in the partner organization by using the UI, PowerShell scripts, or APIs. You can then send the guest user a direct link to a shared app. In most cases, there's no longer a need to open the email invitation and click a redemption URL. See [Microsoft Entra B2B collaboration invitation redemption](redemption-experience.md).
 
 ## How does B2B collaboration work when the invited partner is using federation to add their own on-premises authentication?
 
@@ -150,15 +150,15 @@ No. An Azure AD B2C local account can only be used to sign in to the Azure AD B2
 
 Important
 
-Effective May 1, 2025, Azure Active Directory B2C (Azure AD B2C) is no longer available for new customers to purchase. To learn more, see [Is Azure AD B2C still available to purchase?](/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ.
+Effective May 1, 2025, Azure Active Directory B2C (Azure AD B2C) is no longer available for new customers to purchase. To learn more, see [Is Azure AD B2C still available to purchase?](https://learn.microsoft.com/en-us/azure/active-directory-b2c/faq?tabs=app-reg-ga#azure-ad-b2c-end-of-sale) in our FAQ.
 
 ## What applications and services support Azure B2B guest users?
 
-All Microsoft Entra integrated applications can support Azure B2B guest users, but they must use an endpoint set up as a tenant to authenticate guest users. You might also need to [customize the claims](claims-mapping) in the SAML token that is issued when a guest user authenticates to the app.
+All Microsoft Entra integrated applications can support Azure B2B guest users, but they must use an endpoint set up as a tenant to authenticate guest users. You might also need to [customize the claims](claims-mapping.md) in the SAML token that is issued when a guest user authenticates to the app.
 
 ## Can we force multifactor authentication for B2B guest users if our partners don't have multifactor authentication?
 
-Yes. For more information, see [Conditional Access for B2B collaboration users](authentication-conditional-access).
+Yes. For more information, see [Conditional Access for B2B collaboration users](authentication-conditional-access.md).
 
 ## In SharePoint, you can define an "allow" or "deny" list for external users. Can we do this in Azure?
 
@@ -166,21 +166,21 @@ Yes. Microsoft Entra B2B collaboration supports allowlists and blocklists.
 
 ## What licenses do we need to use Microsoft Entra B2B?
 
-For information about what licenses your organization needs to use Microsoft Entra B2B, see [External ID pricing](external-identities-pricing).
+For information about what licenses your organization needs to use Microsoft Entra B2B, see [External ID pricing](external-identities-pricing.md).
 
 ## What happens if I invite a user whose email and UPN don’t match?
 
-It depends. By default, Microsoft Entra ID allows only UPN as the login ID. When UPN and email are the same, Microsoft Entra B2B invitations and subsequent sign-ins work as expected. However, issues can arise when a user's email and UPN don't match, and the email is used instead of the UPN to sign in. When a user is invited with a non-UPN email, they will be able to redeem the invitation if they redeem using the [email invitation link](redemption-experience#redemption-process-through-the-invitation-email), but redemptions via a [direct link](redemption-experience#redemption-process-through-a-direct-link) will fail. However, even if the user successfully redeems the invitation, subsequent sign-in attempts using the non-UPN email will fail unless the identity provider (either Microsoft Entra ID or a federated identity provider) is configured to allow email as an alternative login ID. This issue can be mitigated by:
+It depends. By default, Microsoft Entra ID allows only UPN as the login ID. When UPN and email are the same, Microsoft Entra B2B invitations and subsequent sign-ins work as expected. However, issues can arise when a user's email and UPN don't match, and the email is used instead of the UPN to sign in. When a user is invited with a non-UPN email, they will be able to redeem the invitation if they redeem using the [email invitation link](redemption-experience.md#redemption-process-through-the-invitation-email), but redemptions via a [direct link](redemption-experience.md#redemption-process-through-a-direct-link) will fail. However, even if the user successfully redeems the invitation, subsequent sign-in attempts using the non-UPN email will fail unless the identity provider (either Microsoft Entra ID or a federated identity provider) is configured to allow email as an alternative login ID. This issue can be mitigated by:
 
-1. [Enabling email as an alternate login ID](../identity/authentication/howto-authentication-use-email-signin) in the invited/home Microsoft Entra tenant
+1. [Enabling email as an alternate login ID](../identity/authentication/howto-authentication-use-email-signin.md) in the invited/home Microsoft Entra tenant
 2. Enabling the federated identity provider to support email as login ID (if Microsoft Entra ID is federated to another identity provider) or
 3. Instructing the user to redeem/sign-in using their UPN.
 
 To avoid this issue entirely, administrators should ensure users’ UPN and email are the same value.
 
-![Flow diagram showing invitation redemption behavior when a guest user's email and UPN don't match.](media/user-invitation-different-email-upn/guest-redemption.png)
+![Flow diagram showing invitation redemption behavior when a guest user's email and UPN don't match.](https://learn.microsoft.com/en-us/entra/external-id/media/user-invitation-different-email-upn/guest-redemption.png)
 
-![Flow diagram showing subsequent sign-in behavior when a guest user's email and UPN don't match.](media/user-invitation-different-email-upn/subsequent-sign-in.png)
+![Flow diagram showing subsequent sign-in behavior when a guest user's email and UPN don't match.](https://learn.microsoft.com/en-us/entra/external-id/media/user-invitation-different-email-upn/subsequent-sign-in.png)
 
 Note
 
@@ -192,4 +192,4 @@ In the B2B collaboration flows, we add users to the directory and dynamically up
 
 ## Is your app ready for Google's WebView deprecation and Microsoft’s OTP defaults?
 
-Starting January 4, 2021, Google [deprecated WebView sign-in support](https://developers.googleblog.com/2020/08/guidance-for-our-effort-to-block-less-secure-browser-and-apps.html). If you're using Google federation or self-service sign-up with Gmail, you should [test your line-of-business native applications for compatibility](google-federation#deprecation-of-web-view-sign-in-support). The [email one-time passcode](one-time-passcode) feature is now turned on by default for all new tenants and for any existing tenants where you haven't explicitly turned it off. When this feature is turned off, the fallback authentication method is to prompt invitees to create a Microsoft account.
+Starting January 4, 2021, Google [deprecated WebView sign-in support](https://developers.googleblog.com/2020/08/guidance-for-our-effort-to-block-less-secure-browser-and-apps.html). If you're using Google federation or self-service sign-up with Gmail, you should [test your line-of-business native applications for compatibility](google-federation.md#deprecation-of-web-view-sign-in-support). The [email one-time passcode](one-time-passcode.md) feature is now turned on by default for all new tenants and for any existing tenants where you haven't explicitly turned it off. When this feature is turned off, the fallback authentication method is to prompt invitees to create a Microsoft account.

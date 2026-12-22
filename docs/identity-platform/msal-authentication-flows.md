@@ -37,13 +37,13 @@ The Microsoft Authentication Library (MSAL) supports several authorization grant
 
 | Authentication flow | Enables | Supported application types |
 | --- | --- | --- |
-| Authorization code | User sign-in and access to web APIs on behalf of the user. | [Desktop](scenario-desktop-app-configuration)[Mobile](scenario-mobile-app-configuration)[Single-page app (SPA)](scenario-spa-app-registration) (requires PKCE) [Web](scenario-web-api-call-api-app-configuration) |
-| Client credentials | Access to web APIs by using the identity of the application itself. Typically used for server-to-server communication and automated scripts requiring no user interaction. | [Daemon](scenario-daemon-app-configuration) |
-| Device code | User sign-in and access to web APIs on behalf of the user on input-constrained devices like smart TVs and IoT devices. Also used by command line interface (CLI) applications. | [Desktop, Mobile](scenario-desktop-acquire-token-device-code-flow) |
-| Implicit grant | User sign-in and access to web APIs on behalf of the user. *Do not use this flow - use authorization code with PKCE instead.* | \* [Single-page app (SPA)](scenario-spa-app-registration) \* [Web](scenario-web-api-call-api-app-configuration) |
-| On-behalf-of (OBO) | Access from an "upstream" web API to a "downstream" web API on behalf of the user. The user's identity and delegated permissions are passed through to the downstream API from the upstream API. | [Web API](scenario-web-api-call-api-app-configuration) |
-| Username/password (ROPC) | Allows an application to sign in the user by directly handling their password. *Do not use this flow.* | [Desktop, Mobile](scenario-desktop-acquire-token-username-password) |
-| Integrated Windows authentication (IWA) | Allows applications on domain or Microsoft Entra joined computers to acquire a token silently (without any UI interaction from the user) *Workforce tenants only*. | [Desktop, Mobile](scenario-desktop-acquire-token-integrated-windows-authentication) |
+| Authorization code | User sign-in and access to web APIs on behalf of the user. | [Desktop](scenario-desktop-app-configuration.md)[Mobile](scenario-mobile-app-configuration.md)[Single-page app (SPA)](https://learn.microsoft.com/en-us/entra/identity-platform/scenario-spa-app-registration) (requires PKCE) [Web](scenario-web-api-call-api-app-configuration.md) |
+| Client credentials | Access to web APIs by using the identity of the application itself. Typically used for server-to-server communication and automated scripts requiring no user interaction. | [Daemon](scenario-daemon-app-configuration.md) |
+| Device code | User sign-in and access to web APIs on behalf of the user on input-constrained devices like smart TVs and IoT devices. Also used by command line interface (CLI) applications. | [Desktop, Mobile](scenario-desktop-acquire-token-device-code-flow.md) |
+| Implicit grant | User sign-in and access to web APIs on behalf of the user. *Do not use this flow - use authorization code with PKCE instead.* | \* [Single-page app (SPA)](https://learn.microsoft.com/en-us/entra/identity-platform/scenario-spa-app-registration) \* [Web](scenario-web-api-call-api-app-configuration.md) |
+| On-behalf-of (OBO) | Access from an "upstream" web API to a "downstream" web API on behalf of the user. The user's identity and delegated permissions are passed through to the downstream API from the upstream API. | [Web API](scenario-web-api-call-api-app-configuration.md) |
+| Username/password (ROPC) | Allows an application to sign in the user by directly handling their password. *Do not use this flow.* | [Desktop, Mobile](scenario-desktop-acquire-token-username-password.md) |
+| Integrated Windows authentication (IWA) | Allows applications on domain or Microsoft Entra joined computers to acquire a token silently (without any UI interaction from the user) *Workforce tenants only*. | [Desktop, Mobile](scenario-desktop-acquire-token-integrated-windows-authentication.md) |
 
 ## Tokens
 
@@ -51,14 +51,14 @@ Your application can use one or more authentication flows. Each flow uses certai
 
 | Authentication flow or action | Requires | ID token | Access token | Refresh token | Authorization code |
 | --- | --- | --- | --- | --- | --- |
-| [Authorization code flow](v2-oauth2-auth-code-flow) |  | ![Auth flow works for ID token](media/common/yes.png) | ![Auth flow works for access token](media/common/yes.png) | ![Auth flow works for refresh token](media/common/yes.png) | ![Authorization code works](media/common/yes.png) |
-| [Client credentials](v2-oauth2-client-creds-grant-flow) |  |  | ![Auth flow works for access token](media/common/yes.png) (app-only) |  |  |
-| [Device code flow](v2-oauth2-device-code) |  | ![Auth flow works for ID token](media/common/yes.png) | ![Auth flow works for access token](media/common/yes.png) | ![Auth flow works for refresh token](media/common/yes.png) |  |
-| [Implicit flow](v2-oauth2-implicit-grant-flow) |  | ![Auth flow works for ID token](media/common/yes.png) | ![Auth flow works for access token](media/common/yes.png) |  |  |
-| [On-behalf-of flow](v2-oauth2-on-behalf-of-flow) | access token | ![Auth flow works for ID token](media/common/yes.png) | ![Auth flow works for access token](media/common/yes.png) | ![Auth flow works for refresh token](media/common/yes.png) |  |
-| [Username/password](v2-oauth-ropc) (ROPC) | username, password | ![Auth flow works for ID token](media/common/yes.png) | ![Auth flow works for access token](media/common/yes.png) | ![Auth flow works for refresh token](media/common/yes.png) |  |
-| [Hybrid OIDC flow](v2-protocols-oidc#protocol-diagram-access-token-acquisition) |  | ![Auth flow works for ID token](media/common/yes.png) |  |  | ![Authorization code works](media/common/yes.png) |
-| [Refresh token redemption](v2-oauth2-auth-code-flow#refresh-the-access-token) | refresh token | ![Auth flow works for ID token](media/common/yes.png) | ![Auth flow works for access token](media/common/yes.png) | ![Auth flow works for refresh token](media/common/yes.png) |  |
+| [Authorization code flow](v2-oauth2-auth-code-flow.md) |  | ![Auth flow works for ID token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Auth flow works for access token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Auth flow works for refresh token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Authorization code works](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) |
+| [Client credentials](v2-oauth2-client-creds-grant-flow.md) |  |  | ![Auth flow works for access token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) (app-only) |  |  |
+| [Device code flow](v2-oauth2-device-code.md) |  | ![Auth flow works for ID token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Auth flow works for access token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Auth flow works for refresh token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) |  |
+| [Implicit flow](v2-oauth2-implicit-grant-flow.md) |  | ![Auth flow works for ID token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Auth flow works for access token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) |  |  |
+| [On-behalf-of flow](v2-oauth2-on-behalf-of-flow.md) | access token | ![Auth flow works for ID token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Auth flow works for access token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Auth flow works for refresh token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) |  |
+| [Username/password](v2-oauth-ropc.md) (ROPC) | username, password | ![Auth flow works for ID token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Auth flow works for access token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Auth flow works for refresh token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) |  |
+| [Hybrid OIDC flow](v2-protocols-oidc.md#protocol-diagram-access-token-acquisition) |  | ![Auth flow works for ID token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) |  |  | ![Authorization code works](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) |
+| [Refresh token redemption](v2-oauth2-auth-code-flow.md#refresh-the-access-token) | refresh token | ![Auth flow works for ID token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Auth flow works for access token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | ![Auth flow works for refresh token](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) |  |
 
 ### Interactive and non-interactive authentication
 
@@ -67,11 +67,11 @@ Several of these flows support both interactive and non-interactive token acquis
 - **Interactive** - The user may be prompted for input by the authorization server. For example, to sign in, perform multifactor authentication (MFA), or to grant consent to more resource access permissions.
 - **Non-interactive (silent)** - The user may *not* be prompted for input. Also called "silent" token acquisition, the application tries to get a token by using a method in which the authorization server *may not* prompt the user for input.
 
-Your MSAL-based application should first try to acquire a token silently and fall back to the interactive method only if the non-interactive attempt fails. For more information about this pattern, see [Acquire and cache tokens using the Microsoft Authentication Library (MSAL)](msal-acquire-cache-tokens).
+Your MSAL-based application should first try to acquire a token silently and fall back to the interactive method only if the non-interactive attempt fails. For more information about this pattern, see [Acquire and cache tokens using the Microsoft Authentication Library (MSAL)](msal-acquire-cache-tokens.md).
 
 ## Authorization code
 
-The [OAuth 2.0 authorization code grant](v2-oauth2-auth-code-flow) can be used by web apps, single-page apps (SPA), and native (mobile and desktop) apps to gain access to protected resources like web APIs.
+The [OAuth 2.0 authorization code grant](v2-oauth2-auth-code-flow.md) can be used by web apps, single-page apps (SPA), and native (mobile and desktop) apps to gain access to protected resources like web APIs.
 
 When users sign in to web applications, the application receives an authorization code that it can redeem for an access token to call web APIs.
 
@@ -80,7 +80,7 @@ In the following diagram, the application:
 1. Requests an authorization code which was redeemed for an access token
 2. Uses the access token to call a web API, Microsoft Graph
 
-![Diagram of authorization code flow.](media/msal-authentication-flows/authorization-code.png)
+![Diagram of authorization code flow.](https://learn.microsoft.com/en-us/entra/identity-platform/media/msal-authentication-flows/authorization-code.png)
 
 ### Constraints for authorization code
 
@@ -95,7 +95,7 @@ In the following diagram, the application:
 
 ## Client credentials
 
-The [OAuth 2.0 client credentials flow](v2-oauth2-client-creds-grant-flow) allows you to access web-hosted resources by using the identity of an application. This type of grant is commonly used for server-to-server interactions that must run in the background, without immediate interaction with a user. These types of applications are often referred to as daemons or service accounts.
+The [OAuth 2.0 client credentials flow](v2-oauth2-client-creds-grant-flow.md) allows you to access web-hosted resources by using the identity of an application. This type of grant is commonly used for server-to-server interactions that must run in the background, without immediate interaction with a user. These types of applications are often referred to as daemons or service accounts.
 
 The client credentials grant flow permits a web service (a confidential client) to use its own credentials, instead of impersonating a user, to authenticate when calling another web service. In this scenario, the client is typically a middle-tier web service, a daemon service, or a website. For a higher level of assurance, the Microsoft identity platform also allows the calling service to use a certificate (instead of a shared secret) as a credential.
 
@@ -106,7 +106,7 @@ In the following diagram, the application:
 1. Acquires a token by using application secret or password credentials
 2. Uses the token to make requests of the resource
 
-![Diagram of confidential client with password.](media/msal-authentication-flows/confidential-client-password.png)
+![Diagram of confidential client with password.](https://learn.microsoft.com/en-us/entra/identity-platform/media/msal-authentication-flows/confidential-client-password.png)
 
 ### Certificates
 
@@ -115,7 +115,7 @@ In the following diagram, the application:
 1. Acquires a token by using certificate credentials
 2. Uses the token to make requests of the resource
 
-![Diagram of confidential client with cert.](media/msal-authentication-flows/confidential-client-certificate.png)
+![Diagram of confidential client with cert.](https://learn.microsoft.com/en-us/entra/identity-platform/media/msal-authentication-flows/confidential-client-certificate.png)
 
 These client credentials need to be:
 
@@ -128,16 +128,16 @@ The confidential client flow is **unsupported** on mobile platforms like Android
 
 ## Device code
 
-The [OAuth 2.0 device code flow](v2-oauth2-device-code) allows users to sign in to input-constrained devices like smart TVs, IoT devices, and printers. Interactive authentication with Microsoft Entra ID requires a web browser. Where the device or operating system doesn't provide a web browser, the device code flow allows the user use another device like a computer or mobile phone to sign in interactively.
+The [OAuth 2.0 device code flow](v2-oauth2-device-code.md) allows users to sign in to input-constrained devices like smart TVs, IoT devices, and printers. Interactive authentication with Microsoft Entra ID requires a web browser. Where the device or operating system doesn't provide a web browser, the device code flow allows the user use another device like a computer or mobile phone to sign in interactively.
 
 By using the device code flow, the application obtains tokens through a two-step process designed for these devices and operating systems. Examples of such applications include those running on IoT devices and command-line interface (CLI) tools.
 
 In the following diagram:
 
-1. Whenever user authentication is required, the app provides a code and asks the user to use another device like an internet-connected smartphone to visit a URL (for example, `https://microsoft.com/devicelogin`). The user is then prompted to enter the code, and proceeding through a normal authentication experience including consent prompts and [multifactor authentication](../identity/authentication/concept-mfa-howitworks), if necessary.
+1. Whenever user authentication is required, the app provides a code and asks the user to use another device like an internet-connected smartphone to visit a URL (for example, `https://microsoft.com/devicelogin`). The user is then prompted to enter the code, and proceeding through a normal authentication experience including consent prompts and [multifactor authentication](../identity/authentication/concept-mfa-howitworks.md), if necessary.
 2. Upon successful authentication, the command-line app receives the required tokens through a back channel, and uses them to perform the web API calls it needs.
 
-![Diagram of device code flow.](media/msal-authentication-flows/device-code.png)
+![Diagram of device code flow.](https://learn.microsoft.com/en-us/entra/identity-platform/media/msal-authentication-flows/device-code.png)
 
 ### Constraints for device code
 
@@ -148,7 +148,7 @@ In the following diagram:
 
 ## Implicit grant
 
-The implicit grant flow has been replaced by the [authorization code flow with PKCE](v2-oauth2-auth-code-flow) as the preferred and more secure token grant flow for client-side single page-applications (SPAs)
+The implicit grant flow has been replaced by the [authorization code flow with PKCE](v2-oauth2-auth-code-flow.md) as the preferred and more secure token grant flow for client-side single page-applications (SPAs)
 
 Warning
 
@@ -156,9 +156,9 @@ It's no longer recommended to use the implicit grant flow. If you're building a 
 
 Single-page web apps written in JavaScript (including frameworks like Angular, Vue.js, or React.js) are downloaded from the server and their code runs directly in the browser. Because their client-side code runs in the browser and not on a web server, they have different security characteristics than traditional server-side web applications. Prior to the availability of Proof Key for Code Exchange (PKCE) for the authorization code flow, the implicit grant flow was used by SPAs for improved responsiveness and efficiency in getting access tokens.
 
-The [OAuth 2.0 implicit grant flow](v2-oauth2-implicit-grant-flow) allows the app to get access tokens from the Microsoft identity platform without performing a back-end server credential exchange. The implicit grant flow allows an app to sign in the user, maintain a session, and get tokens for other web APIs from within the JavaScript code downloaded and run by the user-agent (typically a web browser).
+The [OAuth 2.0 implicit grant flow](v2-oauth2-implicit-grant-flow.md) allows the app to get access tokens from the Microsoft identity platform without performing a back-end server credential exchange. The implicit grant flow allows an app to sign in the user, maintain a session, and get tokens for other web APIs from within the JavaScript code downloaded and run by the user-agent (typically a web browser).
 
-![Diagram of implicit grant flow](media/msal-authentication-flows/implicit-grant.svg)
+![Diagram of implicit grant flow](https://learn.microsoft.com/en-us/entra/identity-platform/media/msal-authentication-flows/implicit-grant.svg)
 
 ### Constraints for implicit grant
 
@@ -168,7 +168,7 @@ Tokens issued via the implicit flow mode have a **length limitation** because th
 
 ## On-behalf-of (OBO)
 
-The [OAuth 2.0 on-behalf-of authentication flow](v2-oauth2-on-behalf-of-flow) flow is used when an application invokes a service or web API that in turn needs to call another service or web API. The idea is to propagate the delegated user identity and permissions through the request chain. For the middle-tier service to make authenticated requests to the downstream service, it needs to secure an access token from the Microsoft identity platform *on behalf of* the user.
+The [OAuth 2.0 on-behalf-of authentication flow](v2-oauth2-on-behalf-of-flow.md) flow is used when an application invokes a service or web API that in turn needs to call another service or web API. The idea is to propagate the delegated user identity and permissions through the request chain. For the middle-tier service to make authenticated requests to the downstream service, it needs to secure an access token from the Microsoft identity platform *on behalf of* the user.
 
 In the following diagram:
 
@@ -177,11 +177,11 @@ In the following diagram:
 3. When the client calls the web API, the web API requests another token on-behalf-of the user.
 4. The protected web API uses this token to call a downstream web API on-behalf-of the user. The web API can also later request tokens for other downstream APIs (but still on behalf of the same user).
 
-![Diagram of on-behalf-of flow.](media/msal-authentication-flows/on-behalf-of.png)
+![Diagram of on-behalf-of flow.](https://learn.microsoft.com/en-us/entra/identity-platform/media/msal-authentication-flows/on-behalf-of.png)
 
 ## Username/password (ROPC)
 
-The [OAuth 2.0 resource owner password credentials](v2-oauth-ropc) (ROPC) grant allows an application to sign in the user by directly handling their password. In your desktop application, you can use the username/password flow to acquire a token silently. No UI is required when using the application.
+The [OAuth 2.0 resource owner password credentials](v2-oauth-ropc.md) (ROPC) grant allows an application to sign in the user by directly handling their password. In your desktop application, you can use the username/password flow to acquire a token silently. No UI is required when using the application.
 
 Warning
 
@@ -192,7 +192,7 @@ In the following diagram, the application:
 1. Acquires a token by sending the username and password to the identity provider
 2. Calls a web API by using the token
 
-![Diagram of the username/password flow.](media/msal-authentication-flows/username-password.png)
+![Diagram of the username/password flow.](https://learn.microsoft.com/en-us/entra/identity-platform/media/msal-authentication-flows/username-password.png)
 
 To acquire a token silently on Windows domain-joined machines, we recommend integrated Windows authentication (IWA) instead of ROPC. For other scenarios, use the device code flow.
 
@@ -209,7 +209,7 @@ The following constraints apply to the applications using the ROPC flow:
 - ROPC is **supported** in .NET desktop and ASP.NET Core applications.
 - ROPC is **unsupported** in Universal Windows Platform (UWP) applications.
 - ROPC in Azure AD B2C is supported *only*for local accounts.
-    - For information about ROPC in MSAL.NET and Azure AD B2C, see [Using ROPC with Azure AD B2C](/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/social-identities#resource-owner-password-credentials-ropc).
+    - For information about ROPC in MSAL.NET and Azure AD B2C, see [Using ROPC with Azure AD B2C](https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/social-identities#resource-owner-password-credentials-ropc).
 
 ## Integrated Windows authentication (IWA)
 
@@ -220,7 +220,7 @@ In the following diagram, the application:
 1. Acquires a token by using integrated Windows authentication
 2. Uses the token to make requests of the resource
 
-![Diagram of integrated Windows authentication.](media/msal-authentication-flows/integrated-windows-authentication.png)
+![Diagram of integrated Windows authentication.](https://learn.microsoft.com/en-us/entra/identity-platform/media/msal-authentication-flows/integrated-windows-authentication.png)
 
 ### Constraints for IWA
 
@@ -257,8 +257,8 @@ Because IWA is a silent flow:
 To satisfy either requirement, one of these operations must have been completed:
 
 - You as the application developer have selected **Grant** in the Azure portal for yourself.
-- A tenant admin has selected **Grant/revoke admin consent for {tenant domain}** in the **API permissions** tab of the app registration in the Azure portal; see [Add permissions to access your web API](quickstart-configure-app-access-web-apis#add-permissions-to-access-your-web-api).
-- You provided a way for users to consent to the application; see [User consent](../identity/enterprise-apps/user-admin-consent-overview#user-consent).
-- You provided a way for the tenant admin to consent for the application; see [Administrator consent](../identity/enterprise-apps/user-admin-consent-overview#admin-consent).
+- A tenant admin has selected **Grant/revoke admin consent for {tenant domain}** in the **API permissions** tab of the app registration in the Azure portal; see [Add permissions to access your web API](quickstart-configure-app-access-web-apis.md#add-permissions-to-access-your-web-api).
+- You provided a way for users to consent to the application; see [User consent](../identity/enterprise-apps/user-admin-consent-overview.md#user-consent).
+- You provided a way for the tenant admin to consent for the application; see [Administrator consent](../identity/enterprise-apps/user-admin-consent-overview.md#admin-consent).
 
-For more information on consent, see [Permissions and consent](permissions-consent-overview#consent).
+For more information on consent, see [Permissions and consent](permissions-consent-overview.md#consent).

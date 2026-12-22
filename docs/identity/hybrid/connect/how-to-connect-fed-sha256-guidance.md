@@ -56,7 +56,7 @@ After you have set the signature algorithm with one of the two processes below, 
 4. Select the **Advanced** tab and select the secure hash algorithm SHA256.
 5. Click **OK**.
 
-![SHA256 signing algorithm--MMC](media/how-to-connect-fed-sha256-guidance/mmc.png)
+![SHA256 signing algorithm--MMC](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-sha256-guidance/mmc.png)
 
 ### AD FS PowerShell cmdlets
 
@@ -67,4 +67,4 @@ After you have set the signature algorithm with one of the two processes below, 
 
 ## Also read
 
-- [Repair Microsoft 365 trust with Microsoft Entra Connect](how-to-connect-fed-management#repairthetrust)
+- [Repair Microsoft 365 trust with Microsoft Entra Connect](how-to-connect-fed-management.md#repairthetrust)

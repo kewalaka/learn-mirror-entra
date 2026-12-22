@@ -37,11 +37,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra ID provides a central place to manage device identities and monitor related event information.
 
-[![Screenshot that shows the devices overview.](media/manage-device-identities/devices-azure-portal.png)](media/manage-device-identities/devices-azure-portal.png#lightbox)
+[![Screenshot that shows the devices overview.](https://learn.microsoft.com/en-us/entra/identity/devices/media/manage-device-identities/devices-azure-portal.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/manage-device-identities/devices-azure-portal.png#lightbox)
 
 You can access the devices overview by completing these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a user with at least [default user permissions](../../fundamentals/users-default-permissions).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a user with at least [default user permissions](../../fundamentals/users-default-permissions.md).
 2. Go to **Entra ID** &gt; **Devices** &gt; **Overview**.
 
 In the devices overview, you can view the number of total devices, stale devices, noncompliant devices, and unmanaged devices. It provides links to Intune, Conditional Access, BitLocker keys, and basic monitoring. Other features like Conditional Access and Microsoft Intune require additional role assignments
@@ -52,21 +52,21 @@ From there, you can go to **All devices** to:
 
 - Identify devices, including:
     - Devices joined or registered in Microsoft Entra ID.
-    - Devices deployed via [Windows Autopilot](/en-us/autopilot/windows-autopilot).
-    - Printers that use [Universal Print](/en-us/universal-print/fundamentals/universal-print-getting-started).
+    - Devices deployed via [Windows Autopilot](https://learn.microsoft.com/en-us/autopilot/windows-autopilot).
+    - Printers that use [Universal Print](https://learn.microsoft.com/en-us/universal-print/fundamentals/universal-print-getting-started).
 - Complete device identity management tasks like enable, disable, delete, and manage.
-    - The management options for [Printers](/en-us/universal-print/fundamentals/) and [Windows Autopilot](/en-us/autopilot/windows-autopilot) are limited in Microsoft Entra ID. These devices must be managed from their respective admin interfaces.
+    - The management options for [Printers](https://learn.microsoft.com/en-us/universal-print/fundamentals/) and [Windows Autopilot](https://learn.microsoft.com/en-us/autopilot/windows-autopilot) are limited in Microsoft Entra ID. These devices must be managed from their respective admin interfaces.
 - Configure your device identity settings.
 - Enable or disable enterprise state roaming.
 - Review device-related audit logs.
 - Download devices.
 
-[![Screenshot that shows the All devices view.](media/manage-device-identities/all-devices-azure-portal.png)](media/manage-device-identities/all-devices-azure-portal.png#lightbox)
+[![Screenshot that shows the All devices view.](https://learn.microsoft.com/en-us/entra/identity/devices/media/manage-device-identities/all-devices-azure-portal.png)](https://learn.microsoft.com/en-us/entra/identity/devices/media/manage-device-identities/all-devices-azure-portal.png#lightbox)
 
 Tip
 
 - Microsoft Entra hybrid joined Windows 10 or newer devices don't have an owner unless the primary user is set in Microsoft Intune. If you're looking for a device by owner and don't find it, search by the device ID.
-- If you see a device that's **Microsoft Entra hybrid joined** with a state of **Pending** in the **Registered** column, the device has been synchronized from Microsoft Entra Connect and is waiting to complete registration from the client. See [How to plan your Microsoft Entra hybrid join implementation](hybrid-join-plan). For more information, see [Device management frequently asked questions](faq).
+- If you see a device that's **Microsoft Entra hybrid joined** with a state of **Pending** in the **Registered** column, the device has been synchronized from Microsoft Entra Connect and is waiting to complete registration from the client. See [How to plan your Microsoft Entra hybrid join implementation](hybrid-join-plan.md). For more information, see [Device management frequently asked questions](faq.md).
 - For some iOS devices, device names that contain apostrophes can use different characters that look like apostrophes. So searching for such devices is a little tricky. If you don't see correct search results, be sure the search string contains the matching apostrophe character.
 
 ## Manage an Intune device
@@ -104,31 +104,31 @@ Important
     - Removes all details attached to the device. For example, BitLocker keys for Windows devices.
     - Is a nonrecoverable activity. We don't recommend it unless it's required.
 
-If a device is managed in another management authority, like Microsoft Intune, be sure it's wiped or retired before you delete it. See [How to manage stale devices](manage-stale-devices) before you delete a device.
+If a device is managed in another management authority, like Microsoft Intune, be sure it's wiped or retired before you delete it. See [How to manage stale devices](manage-stale-devices.md) before you delete a device.
 
 ## View or copy a device ID
 
 You can use a device ID to verify the device ID details on the device or to troubleshoot via PowerShell. To access the copy option, select the device.
 
-![Screenshot that shows a device ID and the copy button.](media/manage-device-identities/device-details.png)
+![Screenshot that shows a device ID and the copy button.](https://learn.microsoft.com/en-us/entra/identity/devices/media/manage-device-identities/device-details.png)
 
 ## View or copy BitLocker keys
 
 You can view and copy BitLocker keys to allow users to recover encrypted drives. These keys are available only for Windows devices that are encrypted and store their keys in Microsoft Entra ID. You can find these keys when you view a device's details by selecting **Show Recovery Key**. Selecting **Show Recovery Key** generates an audit log entry, which you can find in the `KeyManagement` category.
 
-![Screenshot that shows how to view BitLocker keys.](media/manage-device-identities/show-bitlocker-key.png)
+![Screenshot that shows how to view BitLocker keys.](https://learn.microsoft.com/en-us/entra/identity/devices/media/manage-device-identities/show-bitlocker-key.png)
 
 To view or copy BitLocker keys, you need to be the owner of the device or have one of these roles:
 
-- [Cloud Device Administrator](../role-based-access-control/permissions-reference#cloud-device-administrator)
-- [Helpdesk Administrator](../role-based-access-control/permissions-reference#helpdesk-administrator)
-- [Intune Administrator](../role-based-access-control/permissions-reference#intune-administrator)
-- [Security Administrator](../role-based-access-control/permissions-reference#security-administrator)
-- [Security Reader](../role-based-access-control/permissions-reference#security-reader)
+- [Cloud Device Administrator](../role-based-access-control/permissions-reference.md#cloud-device-administrator)
+- [Helpdesk Administrator](../role-based-access-control/permissions-reference.md#helpdesk-administrator)
+- [Intune Administrator](../role-based-access-control/permissions-reference.md#intune-administrator)
+- [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator)
+- [Security Reader](../role-based-access-control/permissions-reference.md#security-reader)
 
 Note
 
-When devices that utilize [Windows Autopilot](/en-us/mem/autopilot/windows-autopilot) are reused, **and there is a new device owner**, that new device owner must contact a non-device owner administrator to acquire the BitLocker recovery key for that device, even if the new device owner is an admin. Custom role or administrative unit scoped administrators will continue to have access to BitLocker recovery keys for those devices that have undergone device ownership changes, unless the new device owner belongs to a custom role or administrative unit scope. In such an instance, the user will need to contact other scoped administrator for the recovery keys. For more information, see the article [Find the primary user of an Intune device](/en-us/mem/intune/remote-actions/find-primary-user#change-a-devices-primary-user).
+When devices that utilize [Windows Autopilot](https://learn.microsoft.com/en-us/mem/autopilot/windows-autopilot) are reused, **and there is a new device owner**, that new device owner must contact a non-device owner administrator to acquire the BitLocker recovery key for that device, even if the new device owner is an admin. Custom role or administrative unit scoped administrators will continue to have access to BitLocker recovery keys for those devices that have undergone device ownership changes, unless the new device owner belongs to a custom role or administrative unit scope. In such an instance, the user will need to contact other scoped administrator for the recovery keys. For more information, see the article [Find the primary user of an Intune device](https://learn.microsoft.com/en-us/mem/intune/remote-actions/find-primary-user#change-a-devices-primary-user).
 
 ## View and filter your devices
 
@@ -140,7 +140,7 @@ You can filter the device list by these attributes:
 - Activity timestamp
 - OS type and OS version
     - Windows is displayed for Windows 11 and Windows 10 devices (with KB5006738).
-    - Windows Server is displayed for [supported versions managed with Microsoft Defender for Endpoint](/en-us/mem/intune/protect/mde-security-integration#supported-platforms).
+    - Windows Server is displayed for [supported versions managed with Microsoft Defender for Endpoint](https://learn.microsoft.com/en-us/mem/intune/protect/mde-security-integration#supported-platforms).
 - Device type (printer, secure VM, shared device, registered device)
 - MDM
 - Autopilot
@@ -179,44 +179,44 @@ Selecting **Owner** or **User principal name** can make processing take longer. 
 
 ## Configure device settings
 
-If you want to manage device identities by using the Microsoft Entra admin center, the devices need to be either [registered or joined](overview) to Microsoft Entra ID. As an administrator, you can control the process of registering and joining devices by configuring the following device settings.
+If you want to manage device identities by using the Microsoft Entra admin center, the devices need to be either [registered or joined](overview.md) to Microsoft Entra ID. As an administrator, you can control the process of registering and joining devices by configuring the following device settings.
 
 You must be assigned one of the following roles to read or modify device settings:
 
-- [Cloud Device Administrator](../role-based-access-control/permissions-reference#cloud-device-administrator) (read and modify)
-- [Intune Administrator](../role-based-access-control/permissions-reference#intune-administrator) (read only)
-- [Windows 365 Administrator](../role-based-access-control/permissions-reference#windows-365-administrator) (read only)
+- [Cloud Device Administrator](../role-based-access-control/permissions-reference.md#cloud-device-administrator) (read and modify)
+- [Intune Administrator](../role-based-access-control/permissions-reference.md#intune-administrator) (read only)
+- [Windows 365 Administrator](../role-based-access-control/permissions-reference.md#windows-365-administrator) (read only)
 
 Tip
 
-If users observe errors when attempting registering or joining devices, ensure the settings for **[register](/en-us/editor/MicrosoftDocs/entra-docs-pr/docs%2Fidentity%2Fdevices%2Fmanage-device-identities.md/main/295390ca-aab1-5f76-adce-5faa90dc55b0/concept-device-registration.md)** or **[join](/en-us/editor/MicrosoftDocs/entra-docs-pr/docs%2Fidentity%2Fdevices%2Fmanage-device-identities.md/main/295390ca-aab1-5f76-adce-5faa90dc55b0/concept-directory-join.md)** are configured appropriately for their supported OS platforms. Different operating systems support register or join respectively.
+If users observe errors when attempting registering or joining devices, ensure the settings for **[register](https://learn.microsoft.com/en-us/editor/MicrosoftDocs/entra-docs-pr/docs%2Fidentity%2Fdevices%2Fmanage-device-identities.md/main/295390ca-aab1-5f76-adce-5faa90dc55b0/concept-device-registration.md)** or **[join](https://learn.microsoft.com/en-us/editor/MicrosoftDocs/entra-docs-pr/docs%2Fidentity%2Fdevices%2Fmanage-device-identities.md/main/295390ca-aab1-5f76-adce-5faa90dc55b0/concept-directory-join.md)** are configured appropriately for their supported OS platforms. Different operating systems support register or join respectively.
 
-![Screenshot that shows device settings related to Microsoft Entra ID.](media/manage-device-identities/device-settings-azure-portal.png)
+![Screenshot that shows device settings related to Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/identity/devices/media/manage-device-identities/device-settings-azure-portal.png)
 
 - **Users may join devices to Microsoft Entra ID**: This setting enables you to select the users who can register their devices as Microsoft Entra joined devices. The default is **All**.
 
     Note
 
-    The **Users may join devices to Microsoft Entra ID** setting is applicable only to Microsoft Entra join on Windows 10 or newer, macOS, or Linux. This setting doesn't apply to Microsoft Entra hybrid joined devices, [Microsoft Entra joined VMs in Azure](howto-vm-sign-in-azure-ad-windows#enable-microsoft-entra-sign-in-for-a-windows-virtual-machine-in-azure), or Microsoft Entra joined devices that use [Windows Autopilot self-deployment mode](/en-us/autopilot/self-deploying) because these methods work in a userless context.
+    The **Users may join devices to Microsoft Entra ID** setting is applicable only to Microsoft Entra join on Windows 10 or newer, macOS, or Linux. This setting doesn't apply to Microsoft Entra hybrid joined devices, [Microsoft Entra joined VMs in Azure](howto-vm-sign-in-azure-ad-windows.md#enable-microsoft-entra-sign-in-for-a-windows-virtual-machine-in-azure), or Microsoft Entra joined devices that use [Windows Autopilot self-deployment mode](https://learn.microsoft.com/en-us/autopilot/self-deploying) because these methods work in a userless context.
 - **Users may register their devices with Microsoft Entra ID**: You need to configure this setting to allow users to register Windows 10 or newer personal, iOS, Android, and macOS devices with Microsoft Entra ID. If you select **None**, devices aren't allowed to register with Microsoft Entra ID. Enrollment with Microsoft Intune or mobile device management for Microsoft 365 requires registration. If you've configured either of these services, **ALL** is selected, and **NONE** is unavailable.
 - **Require multifactor authentication to register or join devices with Microsoft Entra ID**:
 
-    - We recommend organizations use the [Register or join devices user action](../conditional-access/concept-conditional-access-cloud-apps#user-actions) in Conditional Access to enforce multifactor authentication. You must configure this toggle to **No** if you use a [Conditional Access policy to require multifactor authentication](../conditional-access/policy-all-users-device-registration).
-    - This setting allows you to specify whether users are required to provide another authentication factor to join or register their devices to Microsoft Entra ID. The default is **No**. We recommend that you require multifactor authentication when a device is registered or joined. Before you enable multifactor authentication for this service, you must ensure that multifactor authentication is configured for users that register their devices. For more information on Microsoft Entra multifactor authentication services, see [getting started with Microsoft Entra multifactor authentication](../authentication/concept-mfa-howitworks). This setting might not work with third-party identity providers.
+    - We recommend organizations use the [Register or join devices user action](../conditional-access/concept-conditional-access-cloud-apps.md#user-actions) in Conditional Access to enforce multifactor authentication. You must configure this toggle to **No** if you use a [Conditional Access policy to require multifactor authentication](../conditional-access/policy-all-users-device-registration.md).
+    - This setting allows you to specify whether users are required to provide another authentication factor to join or register their devices to Microsoft Entra ID. The default is **No**. We recommend that you require multifactor authentication when a device is registered or joined. Before you enable multifactor authentication for this service, you must ensure that multifactor authentication is configured for users that register their devices. For more information on Microsoft Entra multifactor authentication services, see [getting started with Microsoft Entra multifactor authentication](../authentication/concept-mfa-howitworks.md). This setting might not work with third-party identity providers.
 
     Note
 
-    The **Require multifactor authentication to register or join devices with Microsoft Entra ID** setting applies to devices that are either Microsoft Entra joined (with some exceptions) or Microsoft Entra registered. This setting doesn't apply to Microsoft Entra hybrid joined devices, [Microsoft Entra joined VMs in Azure](howto-vm-sign-in-azure-ad-windows#enable-microsoft-entra-sign-in-for-a-windows-virtual-machine-in-azure), or Microsoft Entra joined devices that use [Windows Autopilot self-deployment mode](/en-us/autopilot/self-deploying).
+    The **Require multifactor authentication to register or join devices with Microsoft Entra ID** setting applies to devices that are either Microsoft Entra joined (with some exceptions) or Microsoft Entra registered. This setting doesn't apply to Microsoft Entra hybrid joined devices, [Microsoft Entra joined VMs in Azure](howto-vm-sign-in-azure-ad-windows.md#enable-microsoft-entra-sign-in-for-a-windows-virtual-machine-in-azure), or Microsoft Entra joined devices that use [Windows Autopilot self-deployment mode](https://learn.microsoft.com/en-us/autopilot/self-deploying).
 - **Maximum number of devices**: This setting enables you to select the maximum number of Microsoft Entra joined or Microsoft Entra registered devices that a user can have in Microsoft Entra ID. If users reach this limit, they can't add more devices until one or more of the existing devices are removed. The default value is **50**. You can increase the value up to 100. If you enter a value above 100, Microsoft Entra ID sets it to 100. You can also use **Unlimited** to enforce no limit other than existing quota limits.
 
     Note
 
     The **Maximum number of devices** setting applies to devices that are either Microsoft Entra joined or Microsoft Entra registered. This setting doesn't apply to Microsoft Entra hybrid joined devices.
 - **Manage Additional local administrators on Microsoft Entra joined devices**: This setting lets you select users who are granted local administrator rights on all Microsoft Entra joined devices in the tenant. These users are assigned to the Microsoft Entra Joined Device Local Administrator role, which applies tenant-wide.
-- **Registering user is added as local administrator on the device during Microsoft Entra join**: This setting controls whether users who perform Microsoft Entra join are added to the local Administrators group on the device they join. This setting affects local device administrator membership only. It doesn't assign a Microsoft Entra directory role, such as Global Administrator, and it doesn't add the user to the Microsoft Entra Joined Device Local Administrator role. To verify the result, check the local Administrators group on the device or use a device management tool. In Microsoft Graph, this setting is represented by the `azureADJoin.localAdmins.registeringUsers` property of the [device registration policy](/en-us/graph/api/resources/deviceregistrationpolicy).
-- **Enable Microsoft Entra Local Administrator Password Solution (LAPS) (preview)**: LAPS is the management of local account passwords on Windows devices. LAPS provides a solution to securely manage and retrieve the built-in local admin password. With cloud version of LAPS, customers can enable storing and rotation of local admin passwords for both Microsoft Entra ID and Microsoft Entra hybrid join devices. To learn how to manage LAPS in Microsoft Entra ID, see [the overview article](howto-manage-local-admin-passwords).
-- **Restrict non-admin users from recovering the BitLocker key(s) for their owned devices**: Admins can block self-service BitLocker key access to the registered owner of the device. Default users without the BitLocker read permission are unable to view or copy their BitLocker key(s) for their owned devices. You must be at least a [Privileged Role Administrator](../role-based-access-control/permissions-reference#privileged-role-administrator) to update this setting.
-- **Enterprise State Roaming**: For information about this setting, see [the overview article](enterprise-state-roaming-enable).
+- **Registering user is added as local administrator on the device during Microsoft Entra join**: This setting controls whether users who perform Microsoft Entra join are added to the local Administrators group on the device they join. This setting affects local device administrator membership only. It doesn't assign a Microsoft Entra directory role, such as Global Administrator, and it doesn't add the user to the Microsoft Entra Joined Device Local Administrator role. To verify the result, check the local Administrators group on the device or use a device management tool. In Microsoft Graph, this setting is represented by the `azureADJoin.localAdmins.registeringUsers` property of the [device registration policy](https://learn.microsoft.com/en-us/graph/api/resources/deviceregistrationpolicy).
+- **Enable Microsoft Entra Local Administrator Password Solution (LAPS) (preview)**: LAPS is the management of local account passwords on Windows devices. LAPS provides a solution to securely manage and retrieve the built-in local admin password. With cloud version of LAPS, customers can enable storing and rotation of local admin passwords for both Microsoft Entra ID and Microsoft Entra hybrid join devices. To learn how to manage LAPS in Microsoft Entra ID, see [the overview article](howto-manage-local-admin-passwords.md).
+- **Restrict non-admin users from recovering the BitLocker key(s) for their owned devices**: Admins can block self-service BitLocker key access to the registered owner of the device. Default users without the BitLocker read permission are unable to view or copy their BitLocker key(s) for their owned devices. You must be at least a [Privileged Role Administrator](../role-based-access-control/permissions-reference.md#privileged-role-administrator) to update this setting.
+- **Enterprise State Roaming**: For information about this setting, see [the overview article](enterprise-state-roaming-enable.md).
 
 ## Audit logs
 
@@ -229,7 +229,7 @@ Device activities are visible in the activity logs. These logs include activitie
 
 Note
 
-When performing bulk operations, such as import or create, you can encounter a problem if the bulk operation doesn't complete within the hour. To work around this issue, we recommend splitting the number of records processed per batch. For example, before starting an export you could limit the result set by filtering on a group type or user name to reduce the size of the results. By refining your filters, essentially you limit the data returned by the bulk operation. For more information, see [Bulk operations service limitations](../../fundamentals/bulk-operations-service-limitations).
+When performing bulk operations, such as import or create, you can encounter a problem if the bulk operation doesn't complete within the hour. To work around this issue, we recommend splitting the number of records processed per batch. For example, before starting an export you could limit the result set by filtering on a group type or user name to reduce the size of the results. By refining your filters, essentially you limit the data returned by the bulk operation. For more information, see [Bulk operations service limitations](../../fundamentals/bulk-operations-service-limitations.md).
 
 The entry point to the auditing data is **Audit logs** in the **Activity** section of the **Devices** page.
 
@@ -240,11 +240,11 @@ The audit log has a default list view that shows:
 - The initiator/actor of an activity.
 - The activity.
 
-![Screenshot that shows a table in the Activity section of the Devices page. The table shows the date, target, actor, and activity for four audit logs.](media/manage-device-identities/63.png)
+![Screenshot that shows a table in the Activity section of the Devices page. The table shows the date, target, actor, and activity for four audit logs.](https://learn.microsoft.com/en-us/entra/identity/devices/media/manage-device-identities/63.png)
 
 You can customize the list view by selecting **Columns** in the toolbar:
 
-![Screenshot that shows the toolbar of the Devices page.](media/manage-device-identities/64.png)
+![Screenshot that shows the toolbar of the Devices page.](https://learn.microsoft.com/en-us/entra/identity/devices/media/manage-device-identities/64.png)
 
 To reduce the reported data to a level that works for you, you can filter it by using these fields:
 
@@ -257,4 +257,4 @@ To reduce the reported data to a level that works for you, you can filter it by 
 
 You can also search for specific entries.
 
-![Screenshot that shows audit data filtering controls.](media/manage-device-identities/65.png)
+![Screenshot that shows audit data filtering controls.](https://learn.microsoft.com/en-us/entra/identity/devices/media/manage-device-identities/65.png)

@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra ID is a cloud-based identity and access management solution. It's a directory and identity management service that operates in the cloud and offers authentication and authorization services to various Microsoft services, such as Microsoft 365, Dynamics 365, and Microsoft Azure.
 
-For more information, see [What is Microsoft Entra ID?](what-is-entra)
+For more information, see [What is Microsoft Entra ID?](what-is-entra.md)
 
 ## Help with accessing Microsoft Entra ID and Azure
 
@@ -45,7 +45,7 @@ For more information, see [What is Microsoft Entra ID?](what-is-entra)
 
 To access the Microsoft Entra admin center or the Azure portal, each user needs permissions with a valid subscription. If you don't have a paid Microsoft 365 or Microsoft Entra subscription, you need to activate a free [Microsoft Entra Account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) or establish a paid subscription. All Azure subscriptions, whether paid or free, have a trust relationship with a Microsoft Entra tenant. All subscriptions rely on the Microsoft Entra tenant (directory) to authenticate and authorize security principals and devices.
 
-For more information, see [How Azure subscriptions are associated with Microsoft Entra ID](how-subscriptions-associated-directory).
+For more information, see [How Azure subscriptions are associated with Microsoft Entra ID](how-subscriptions-associated-directory.md).
 
 ### What's the relationship between Microsoft Entra ID, Microsoft Azure, and other Microsoft services, such as Microsoft 365?
 
@@ -57,17 +57,17 @@ For more information, see [Microsoft Entra ID Plans & Pricing](https://www.micro
 
 Microsoft Entra paid services, such as Enterprise Mobility + Security (Microsoft Enterprise Mobility + Security) complement other Microsoft services like Microsoft 365, with comprehensive enterprise-scale development, management, and security solutions.
 
-For more information, see The [Microsoft Cloud](/en-us/microsoft-cloud).
+For more information, see The [Microsoft Cloud](https://learn.microsoft.com/en-us/microsoft-cloud).
 
 ### What are the differences between Owner and Global Administrator?
 
 By default, the person who signs up for a Microsoft Entra or Azure subscription is assigned the Owner role for Azure resources. An Owner can use either a Microsoft account or a work or school account from the directory that the Microsoft Entra or Azure subscription is associated with. This role is also authorized to manage services in the Azure portal.
 
-If others need to sign in and access services by using the same subscription, you can assign them the appropriate [built-in role](/en-us/azure/role-based-access-control/built-in-roles). For more information, see [Assign Azure roles using the Azure portal](/en-us/azure/role-based-access-control/role-assignments-portal).
+If others need to sign in and access services by using the same subscription, you can assign them the appropriate [built-in role](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles). For more information, see [Assign Azure roles using the Azure portal](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal).
 
-By default, the user who creates a Microsoft Entra tenant is automatically assigned the [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator) role. This user has access to all Microsoft Entra directory features. Microsoft Entra ID has a different set of administrator roles to manage the directory and identity-related features. These administrators have access to various features in the Azure portal. The administrator's role determines what they can do, like create or edit users, assign administrative roles to others, reset user passwords, manage user licenses, or manage domains.
+By default, the user who creates a Microsoft Entra tenant is automatically assigned the [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) role. This user has access to all Microsoft Entra directory features. Microsoft Entra ID has a different set of administrator roles to manage the directory and identity-related features. These administrators have access to various features in the Azure portal. The administrator's role determines what they can do, like create or edit users, assign administrative roles to others, reset user passwords, manage user licenses, or manage domains.
 
-For more information, see [Assign a user to administrator roles in Microsoft Entra ID](how-subscriptions-associated-directory) and [Assigning administrator roles in Microsoft Entra ID](../identity/role-based-access-control/permissions-reference).
+For more information, see [Assign a user to administrator roles in Microsoft Entra ID](how-subscriptions-associated-directory.md) and [Assigning administrator roles in Microsoft Entra ID](../identity/role-based-access-control/permissions-reference.md).
 
 ### Is there a report that shows when my Microsoft Entra user licenses expire?
 
@@ -81,7 +81,7 @@ To optimize connectivity between your network and the Microsoft Entra admin cent
 - \*.entra.microsoft.us
 - \*.entra.microsoftonline.cn
 
-For more information, see [Using Microsoft Entra application proxy to publish on-premises apps for remote users](../identity/app-proxy/overview-what-is-app-proxy). Additional URLs that you should include are listed in the article [Allow the Azure portal URLs on your firewall or proxy server](/en-us/azure/azure-portal/azure-portal-safelist-urls).
+For more information, see [Using Microsoft Entra application proxy to publish on-premises apps for remote users](../identity/app-proxy/overview-what-is-app-proxy.md). Additional URLs that you should include are listed in the article [Allow the Azure portal URLs on your firewall or proxy server](https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-safelist-urls).
 
 ## Help with hybrid Microsoft Entra ID
 
@@ -89,13 +89,13 @@ For more information, see [Using Microsoft Entra application proxy to publish on
 
 You can usually leave an organization on your own without having to contact an administrator. However, in some cases this option isn't available and you need to contact your tenant admin, who can delete your account in the external organization.
 
-For more information, see [Leave an organization as an external user](../external-id/leave-the-organization).
+For more information, see [Leave an organization as an external user](../external-id/leave-the-organization.md).
 
 ### How can I connect my on-premises directory to Microsoft Entra ID?
 
 You can connect your on-premises directory to Microsoft Entra ID by using Microsoft Entra Connect.
 
-For more information, see [Integrating your on-premises identities with Microsoft Entra ID](../identity/hybrid/whatis-hybrid-identity).
+For more information, see [Integrating your on-premises identities with Microsoft Entra ID](../identity/hybrid/whatis-hybrid-identity.md).
 
 ### How do I set up SSO between my on-premises directory and my cloud applications?
 
@@ -103,7 +103,7 @@ You only need to set up single sign-on (SSO) between your on-premises directory 
 
 Implementing SSO from on-premises can be easily achieved with federation solutions such as Active Directory Federation Services (AD FS), or by configuring password hash sync. You can easily deploy both options by using the Microsoft Entra Connect configuration wizard.
 
-For more information, see [Integrating your on-premises identities with Microsoft Entra ID](../identity/hybrid/whatis-hybrid-identity).
+For more information, see [Integrating your on-premises identities with Microsoft Entra ID](../identity/hybrid/whatis-hybrid-identity.md).
 
 ### Does Microsoft Entra ID provide a self-service portal for users in my organization?
 
@@ -115,7 +115,7 @@ For more information, see [Introduction to the Access Panel](https://support.mic
 
 Yes. The Microsoft Entra ID P1 or P2 edition provides you with Microsoft Entra Connect Health. Microsoft Entra Connect Health helps you monitor and gain insight into your on-premises identity infrastructure and the synchronization services.
 
-For more information, see [Monitor your on-premises identity infrastructure and synchronization services in the cloud](../identity/hybrid/connect/whatis-azure-ad-connect).
+For more information, see [Monitor your on-premises identity infrastructure and synchronization services in the cloud](../identity/hybrid/connect/whatis-azure-ad-connect.md).
 
 ## Help with password management
 
@@ -129,24 +129,24 @@ This example scenario doesn't require the on-premises password to be tracked in 
 
 Password write-back operates in real time.
 
-For more information, see [Getting started with password management](../identity/authentication/tutorial-enable-sspr).
+For more information, see [Getting started with password management](../identity/authentication/tutorial-enable-sspr.md).
 
 ### Can I use password write-back with passwords that are managed by an admin?
 
 Yes, if you have password write-back enabled, the password operations performed by an admin are written back to your on-premises environment.
 
-For more answers to password-related questions, see [Password management frequently asked questions](../identity/authentication/passwords-faq).
+For more answers to password-related questions, see [Password management frequently asked questions](../identity/authentication/passwords-faq.md).
 
 ### What can I do if I can't remember my existing Microsoft 365 / Microsoft Entra password while trying to change my password?
 
-There are a couple of options. You can use the self-service password reset (SSPR) if it's available. Whether SSPR works depends on how it's configured. For more information about resetting Microsoft Entra passwords, see [How does the password reset portal work](../identity/authentication/howto-sspr-deployment).
+There are a couple of options. You can use the self-service password reset (SSPR) if it's available. Whether SSPR works depends on how it's configured. For more information about resetting Microsoft Entra passwords, see [How does the password reset portal work](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-sspr-deployment).
 
 For Microsoft 365 users, your admin can reset the password by using the steps outlined in [Reset user passwords](https://support.office.com/article/Admins-Reset-user-passwords-7A5D073B-7FAE-4AA5-8F96-9ECD041ABA9C?ui=en-US&amp;rs=en-US&amp;ad=US).
 
 For Microsoft Entra accounts, admins can reset passwords by using one of the following:
 
-- [Reset a user's password using Microsoft Entra ID](users-reset-password-azure-portal)
-- [Reset a password using PowerShell](/en-us/powershell/module/microsoft.graph.identity.signins/reset-mguserauthenticationmethodpassword)
+- [Reset a user's password using Microsoft Entra ID](users-reset-password-azure-portal.md)
+- [Reset a password using PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/reset-mguserauthenticationmethodpassword)
 
 ## Help with security
 
@@ -174,7 +174,7 @@ For a complete list of the pre-integrated applications, see the [Azure Marketpla
 
 With Microsoft Entra ID P1 or P2, you can add and configure any application that you want. Depending on your application's capabilities and your preferences, you can configure SSO and automated provisioning.
 
-For more information, see [Single sign-on SAML protocol](../identity-platform/single-sign-on-saml-protocol) and [Develop and plan provisioning for a SCIM endpoint](../identity/app-provisioning/use-scim-to-provision-users-and-groups).
+For more information, see [Single sign-on SAML protocol](../identity-platform/single-sign-on-saml-protocol.md) and [Develop and plan provisioning for a SCIM endpoint](../identity/app-provisioning/use-scim-to-provision-users-and-groups.md).
 
 ### How do users sign in to applications using Microsoft Entra ID?
 
@@ -185,34 +185,34 @@ Microsoft Entra ID provides several ways for users to view and access their appl
 - Direct sign-in to federated apps
 - Deep links to federated, password-based, or existing apps
 
-For more information, see [End user experiences for applications](../identity/enterprise-apps/end-user-experiences).
+For more information, see [End user experiences for applications](../identity/enterprise-apps/end-user-experiences.md).
 
 ### What are the different ways Microsoft Entra ID enables authentication and single sign-on to applications?
 
 Microsoft Entra ID supports many standardized protocols for authentication and authorization, such as SAML 2.0, OpenID Connect, OAuth 2.0, and WS-Federation. Microsoft Entra ID also supports password vaulting and automated sign-in capabilities for apps that only support forms-based authentication.
 
-For more information, see [Identity fundamentals](identity-fundamental-concepts) and [Single sign-on for applications in Microsoft Entra ID](../identity/enterprise-apps/what-is-single-sign-on).
+For more information, see [Identity fundamentals](identity-fundamental-concepts.md) and [Single sign-on for applications in Microsoft Entra ID](../identity/enterprise-apps/what-is-single-sign-on.md).
 
 ### Can I add applications that I'm running on-premises?
 
-[Microsoft Entra application proxy](/en-us/entra/identity/app-proxy) provides you with easy and secure access to on-premises web applications that you choose. You can access these applications in the same way that you access your software as a service (SaaS) apps in Microsoft Entra ID. There's no need for a VPN or to change your network infrastructure.
+[Microsoft Entra application proxy](../identity/app-proxy/index.md) provides you with easy and secure access to on-premises web applications that you choose. You can access these applications in the same way that you access your software as a service (SaaS) apps in Microsoft Entra ID. There's no need for a VPN or to change your network infrastructure.
 
-For more information, see [How to provide secure remote access to on-premises applications](/en-us/entra/identity/app-proxy).
+For more information, see [How to provide secure remote access to on-premises applications](../identity/app-proxy/index.md).
 
 ### How do I require multifactor authentication for users who access a particular application?
 
-With [Microsoft Entra Conditional Access](../identity/conditional-access/overview), you can assign a unique access policy for each application. In your policy, you can require multifactor authentication always, or when users aren't connected to the local network.
+With [Microsoft Entra Conditional Access](../identity/conditional-access/overview.md), you can assign a unique access policy for each application. In your policy, you can require multifactor authentication always, or when users aren't connected to the local network.
 
-For more information, see [Securing access to Microsoft 365 and other apps connected to Microsoft Entra ID](../identity/conditional-access/overview).
+For more information, see [Securing access to Microsoft 365 and other apps connected to Microsoft Entra ID](../identity/conditional-access/overview.md).
 
 ### What is automated user provisioning for SaaS apps?
 
 Use Microsoft Entra ID to automate the creation, maintenance, and removal of user identities in many popular cloud SaaS apps.
 
-For more information, see [What is app provisioning in Microsoft Entra ID?](../identity/app-provisioning/user-provisioning).
+For more information, see [What is app provisioning in Microsoft Entra ID?](../identity/app-provisioning/user-provisioning.md).
 
 ### Can I set up a secure LDAP connection with Microsoft Entra ID?
 
 No. Microsoft Entra ID doesn't support the Lightweight Directory Access Protocol (LDAP) protocol or Secure LDAP directly. However, it's possible to enable Microsoft Entra Domain Services instance on your Microsoft Entra tenant with properly configured network security groups through Azure Networking to achieve LDAP connectivity.
 
-For more information, see [Configure secure LDAP for a Microsoft Entra Domain Services managed domain](/en-us/entra/identity/domain-services/tutorial-configure-ldaps).
+For more information, see [Configure secure LDAP for a Microsoft Entra Domain Services managed domain](../identity/domain-services/tutorial-configure-ldaps.md).

@@ -42,15 +42,15 @@ Microsoft-managed certificates for TLS inspection are currently in preview. This
 
 This article explains how to create a Microsoft-managed certificate, deploy the root CA certificate to client devices, and enable the certificate for TLS inspection. The private key is protected in Microsoft's secure key infrastructure and isn't exposed.
 
-If your organization must use its own PKI, see [Configure TLS inspection with your own certificate](how-to-transport-layer-security-settings).
+If your organization must use its own PKI, see [Configure TLS inspection with your own certificate](how-to-transport-layer-security-settings.md).
 
 ## Prerequisites
 
 To complete the steps in this article, you need:
 
 - A trial license for Microsoft Entra Internet Access.
-- [Global Secure Access prerequisites](how-to-configure-web-content-filtering).
-- The [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator) role.
+- [Global Secure Access prerequisites](how-to-configure-web-content-filtering.md).
+- The [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator) role.
 
 ## Create a Microsoft-managed certificate
 
@@ -59,10 +59,10 @@ To complete the steps in this article, you need:
 3. Select the **TLS inspection settings** tab.
 4. Select **Create certificate**, and then select **Microsoft-managed**.
 
-    [![Screenshot that shows the Microsoft-managed option on the Create certificate menu.](media/how-to-transport-layer-security-settings-managed-certificate/create-microsoft-managed-certificate-menu.png)](media/how-to-transport-layer-security-settings-managed-certificate/create-microsoft-managed-certificate-menu.png#lightbox)
+    [![Screenshot that shows the Microsoft-managed option on the Create certificate menu.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security-settings-managed-certificate/create-microsoft-managed-certificate-menu.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security-settings-managed-certificate/create-microsoft-managed-certificate-menu.png#lightbox)
 5. In the **Create Microsoft-managed certificate** pane, review the certificate details and lifecycle. Microsoft automatically configures the tenant-specific certificate authority. No certificate information is required.
 
-    [![Screenshot that shows the details and lifecycle of a Microsoft-managed certificate.](media/how-to-transport-layer-security-settings-managed-certificate/create-microsoft-managed-certificate-pane.png)](media/how-to-transport-layer-security-settings-managed-certificate/create-microsoft-managed-certificate-pane.png#lightbox)
+    [![Screenshot that shows the details and lifecycle of a Microsoft-managed certificate.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security-settings-managed-certificate/create-microsoft-managed-certificate-pane.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security-settings-managed-certificate/create-microsoft-managed-certificate-pane.png#lightbox)
 
     Note
 
@@ -77,9 +77,9 @@ Client devices must trust the managed root CA before you enable TLS inspection. 
 1. On the **TLS inspection settings** tab, find the managed certificate.
 2. Select the actions menu (**...**), and then select **Download root certificate**.
 
-    [![Screenshot that shows the Download root certificate action for a Microsoft-managed certificate.](media/how-to-transport-layer-security-settings-managed-certificate/download-root-certificate.png)](media/how-to-transport-layer-security-settings-managed-certificate/download-root-certificate.png#lightbox)
+    [![Screenshot that shows the Download root certificate action for a Microsoft-managed certificate.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security-settings-managed-certificate/download-root-certificate.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-transport-layer-security-settings-managed-certificate/download-root-certificate.png#lightbox)
 3. Save the `.cer` file.
-4. Use your MDM solution to deploy the root CA certificate to client devices. For Microsoft Intune, see [Trusted root certificate profiles for Microsoft Intune](/en-us/intune/intune-service/protect/certificates-trusted-root).
+4. Use your MDM solution to deploy the root CA certificate to client devices. For Microsoft Intune, see [Trusted root certificate profiles for Microsoft Intune](https://learn.microsoft.com/en-us/intune/intune-service/protect/certificates-trusted-root).
 5. On a test device, confirm that the certificate is installed in the **Trusted Root Certification Authorities** store.
 
 The downloaded file contains the public root CA certificate. It doesn't contain the private key.
@@ -92,7 +92,7 @@ After you deploy the root CA certificate to your client devices:
 2. Select the actions menu (**...**), and then select **Enable**.
 3. Confirm that the certificate status changes to **Active**.
 
-You can now [create and assign a TLS inspection policy](how-to-transport-layer-security).
+You can now [create and assign a TLS inspection policy](how-to-transport-layer-security.md).
 
 ## Manage the certificate
 

@@ -47,31 +47,31 @@ Some federal agencies deployed modern credentials such as FIDO2 security keys or
 
 Learn more:
 
-- [FIDO2 security keys](../identity/authentication/concept-authentication-passkeys-fido2)
-- [Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/hello-overview)
-- [Overview of Microsoft Entra certificate-based authentication](../identity/authentication/concept-certificate-based-authentication)
+- [FIDO2 security keys](../identity/authentication/concept-authentication-passkeys-fido2.md)
+- [Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-overview)
+- [Overview of Microsoft Entra certificate-based authentication](../identity/authentication/concept-certificate-based-authentication.md)
 
 Some agencies are modernizing their authentication credentials. There are multiple options for meeting phishing-resistant multifactor authentication requirements with Microsoft Entra ID. Microsoft recommends adopting phishing-resistant multifactor authentication method that matches the agency capabilities. Consider what's possible now for phishing-resistance multifactor authentication to improve the overall cybersecurity posture. Implement modern credentials. However, if the quickest path isn't a modern approach, take the step to begin the journey toward modern approaches.
 
-![Diagram of Microsoft Entra phishing-resistant multifactor authentication methods.](media/memo-22-09/azure-entra-pr-methods.png)
+![Diagram of Microsoft Entra phishing-resistant multifactor authentication methods.](https://learn.microsoft.com/en-us/entra/standards/media/memo-22-09/azure-entra-pr-methods.png)
 
 ### Modern approaches
 
 - **FIDO2 security keys**are, according to the Cybersecurity & Infrastructure Security Agency (CISA) the gold standard of multifactor authentication
-    - See, [Passwordless authentication options for Microsoft Entra ID, FIDO2 security keys](../identity/authentication/concept-authentication-passkeys-fido2)
+    - See, [Passwordless authentication options for Microsoft Entra ID, FIDO2 security keys](../identity/authentication/concept-authentication-passkeys-fido2.md)
     - Go to cisa.gov for [More than a Password](https://www.cisa.gov/mfa)
 - **Microsoft Entra certificate authentication**without dependency on a federated identity provider.
     - This solution includes smart card implementations: Common Access Card (CAC), Personal Identity Verification (PIV), and derived PIV credentials for mobile devices or security keys
-    - See, [Overview of Microsoft Entra certificate-based authentication](../identity/authentication/concept-certificate-based-authentication)
+    - See, [Overview of Microsoft Entra certificate-based authentication](../identity/authentication/concept-certificate-based-authentication.md)
 - **Windows Hello for Business**has phishing-resistant multifactor authentication
-    - See, [Windows Hello for Business Deployment Overview](/en-us/windows/security/identity-protection/hello-for-business/hello-deployment-guide)
-    - See, [Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/)
+    - See, [Windows Hello for Business Deployment Overview](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-deployment-guide)
+    - See, [Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/)
 
 ### Protection from external phishing
 
 Microsoft Authenticator and Conditional Access policies enforce managed devices: Microsoft Entra hybrid joined devices or devices marked as compliant. Install Microsoft Authenticator on devices accessing applications protected by Microsoft Entra ID.
 
-Learn more: [Authentication methods in Microsoft Entra ID - Microsoft Authenticator app](../identity/authentication/concept-authentication-authenticator-app)
+Learn more: [Authentication methods in Microsoft Entra ID - Microsoft Authenticator app](../identity/authentication/concept-authentication-authenticator-app.md)
 
 Important
 
@@ -79,9 +79,9 @@ To meet the phishing-resistant requirement: Manage only the devices accessing th
 
 Learn more:
 
-- [Plan your Microsoft Entra hybrid join implementation](../identity/devices/hybrid-join-plan), or
-- [How to: Plan your Microsoft Entra join implementation](../identity/devices/device-join-plan)
-- See also, [Common Conditional Access policy: Require a compliant device, Microsoft Entra hybrid joined device, or multifactor authentication for all users](../identity/conditional-access/policy-alt-all-users-compliant-hybrid-or-mfa)
+- [Plan your Microsoft Entra hybrid join implementation](../identity/devices/hybrid-join-plan.md), or
+- [How to: Plan your Microsoft Entra join implementation](../identity/devices/device-join-plan.md)
+- See also, [Common Conditional Access policy: Require a compliant device, Microsoft Entra hybrid joined device, or multifactor authentication for all users](../identity/conditional-access/policy-alt-all-users-compliant-hybrid-or-mfa.md)
 
 Note
 
@@ -93,9 +93,9 @@ Federated identity providers (IdPs) such as Active Directory Federation Services
 
 Learn more:
 
-- [Protecting Microsoft 365 from on-premises attacks](../architecture/protect-m365-from-on-premises-attacks)
-- [Deploying AD Federation Services in Azure](/en-us/windows-server/identity/ad-fs/deployment/how-to-connect-fed-azure-adfs)
-- [Configuring AD FS for user certificate authentication](/en-us/windows-server/identity/ad-fs/operations/configure-user-certificate-authentication)
+- [Protecting Microsoft 365 from on-premises attacks](../architecture/protect-m365-from-on-premises-attacks.md)
+- [Deploying AD Federation Services in Azure](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/how-to-connect-fed-azure-adfs)
+- [Configuring AD FS for user certificate authentication](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configure-user-certificate-authentication)
 
 ### Phishing-resistant method considerations
 
@@ -105,8 +105,8 @@ Your current device capabilities, user personas, and other requirements might di
 - **Organizational user personas**: frontline workers, remote workers with and without company-owned hardware, administrators with privileged access workstations, and business-to-business guest users
 - **Logistics**: distribute, configure, and register multifactor authentication methods such as FIDO2 security keys, smart cards, government-furnished equipment, or Windows devices with TPM chips
 - **Federal Information Processing Standards (FIPS) 140 validation at an authenticator assurance level**: some FIDO security keys are FIPS 140 validated at levels for AAL3 set by NIST SP 800-63B
-    - See, [Authenticator assurance levels](nist-about-authenticator-assurance-levels)
-    - See, [NIST authenticator assurance level 3 by using Microsoft Entra ID](nist-authenticator-assurance-level-3)
+    - See, [Authenticator assurance levels](nist-about-authenticator-assurance-levels.md)
+    - See, [NIST authenticator assurance level 3 by using Microsoft Entra ID](nist-authenticator-assurance-level-3.md)
     - Go to nist.gov for [NIST Special Publication 800-63B, Digital Identity Guidelines](https://pages.nist.gov/800-63-3/sp800-63b.html)
 
 ## Implementation considerations for phishing-resistant multifactor authentication
@@ -119,12 +119,12 @@ The following table details the availability of phishing-resistant multifactor a
 
 | Device | AD FS as a federated IdP with certificate authentication | Microsoft Entra certificate authentication | FIDO2 security keys | Windows Hello for Business | Microsoft Authenticator with Conditional Access policies enforcing Microsoft Entra hybrid join or compliant devices |
 | --- | --- | --- | --- | --- | --- |
-| Windows device | ![Checkmark with solid fill](media/memo-22-09/check.jpg) | ![Checkmark with solid fill](media/memo-22-09/check.jpg) | ![Checkmark with solid fill](media/memo-22-09/check.jpg) | ![Checkmark with solid fill](media/memo-22-09/check.jpg) | ![Checkmark with solid fill](media/memo-22-09/check.jpg) |
-| iOS mobile device | ![Checkmark with solid fill](media/memo-22-09/check.jpg) | ![Checkmark with solid fill](media/memo-22-09/check.jpg) | Not applicable | Not applicable | ![Checkmark with solid fill](media/memo-22-09/check.jpg) |
-| Android mobile device | ![Checkmark with solid fill](media/memo-22-09/check.jpg) | ![Checkmark with solid fill](media/memo-22-09/check.jpg) | Not applicable | Not applicable | ![Checkmark with solid fill](media/memo-22-09/check.jpg) |
-| macOS device | ![Checkmark with solid fill](media/memo-22-09/check.jpg) | ![Checkmark with solid fill](media/memo-22-09/check.jpg) | Edge/Chrome | Not applicable | ![Checkmark with solid fill](media/memo-22-09/check.jpg) |
+| Windows device | ![Checkmark with solid fill](https://learn.microsoft.com/en-us/entra/standards/media/memo-22-09/check.jpg) | ![Checkmark with solid fill](https://learn.microsoft.com/en-us/entra/standards/media/memo-22-09/check.jpg) | ![Checkmark with solid fill](https://learn.microsoft.com/en-us/entra/standards/media/memo-22-09/check.jpg) | ![Checkmark with solid fill](https://learn.microsoft.com/en-us/entra/standards/media/memo-22-09/check.jpg) | ![Checkmark with solid fill](https://learn.microsoft.com/en-us/entra/standards/media/memo-22-09/check.jpg) |
+| iOS mobile device | ![Checkmark with solid fill](https://learn.microsoft.com/en-us/entra/standards/media/memo-22-09/check.jpg) | ![Checkmark with solid fill](https://learn.microsoft.com/en-us/entra/standards/media/memo-22-09/check.jpg) | Not applicable | Not applicable | ![Checkmark with solid fill](https://learn.microsoft.com/en-us/entra/standards/media/memo-22-09/check.jpg) |
+| Android mobile device | ![Checkmark with solid fill](https://learn.microsoft.com/en-us/entra/standards/media/memo-22-09/check.jpg) | ![Checkmark with solid fill](https://learn.microsoft.com/en-us/entra/standards/media/memo-22-09/check.jpg) | Not applicable | Not applicable | ![Checkmark with solid fill](https://learn.microsoft.com/en-us/entra/standards/media/memo-22-09/check.jpg) |
+| macOS device | ![Checkmark with solid fill](https://learn.microsoft.com/en-us/entra/standards/media/memo-22-09/check.jpg) | ![Checkmark with solid fill](https://learn.microsoft.com/en-us/entra/standards/media/memo-22-09/check.jpg) | Edge/Chrome | Not applicable | ![Checkmark with solid fill](https://learn.microsoft.com/en-us/entra/standards/media/memo-22-09/check.jpg) |
 
-Learn more: [Browser support for FIDO2 passwordless authentication](../identity/authentication/fido2-compatibility)
+Learn more: [Browser support for FIDO2 passwordless authentication](https://learn.microsoft.com/en-us/entra/identity/authentication/fido2-compatibility)
 
 ### Virtual device sign-in scenarios that require integration
 
@@ -132,17 +132,17 @@ To enforce phishing-resistant multifactor authentication, integration might be n
 
 | Target system | Integration actions |
 | --- | --- |
-| Azure Linux virtual machine (VM) | Enable the [Linux VM for Microsoft Entra sign-in](../identity/devices/howto-vm-sign-in-azure-ad-linux) |
-| Azure Windows VM | Enable the [Windows VM for Microsoft Entra sign-in](../identity/devices/howto-vm-sign-in-azure-ad-windows) |
-| Azure Virtual Desktop | Enable [Azure Virtual Desktop for Microsoft Entra sign-in](/en-us/azure/architecture/example-scenario/wvd/azure-virtual-desktop-azure-active-directory-join) |
-| VMs hosted on-premises or in other clouds | Enable [Azure Arc](/en-us/azure/azure-arc/overview) on the VM and then enable Microsoft Entra sign-in. Currently in private preview for Linux. Support for Windows VMs hosted in these environments is on our roadmap. |
+| Azure Linux virtual machine (VM) | Enable the [Linux VM for Microsoft Entra sign-in](../identity/devices/howto-vm-sign-in-azure-ad-linux.md) |
+| Azure Windows VM | Enable the [Windows VM for Microsoft Entra sign-in](../identity/devices/howto-vm-sign-in-azure-ad-windows.md) |
+| Azure Virtual Desktop | Enable [Azure Virtual Desktop for Microsoft Entra sign-in](https://learn.microsoft.com/en-us/azure/architecture/example-scenario/wvd/azure-virtual-desktop-azure-active-directory-join) |
+| VMs hosted on-premises or in other clouds | Enable [Azure Arc](https://learn.microsoft.com/en-us/azure/azure-arc/overview) on the VM and then enable Microsoft Entra sign-in. Currently in private preview for Linux. Support for Windows VMs hosted in these environments is on our roadmap. |
 | Non-Microsoft virtual desktop solution | Integrate the virtual desktop solution as an app in Microsoft Entra ID |
 
 ### Enforcing phishing-resistant multifactor authentication
 
 Use Conditional Access to enforce multifactor authentication for users in your tenant. With the addition of cross-tenant access policies, you can enforce it on external users.
 
-Learn more: [Overview: Cross-tenant access with Microsoft Entra External ID](../external-id/cross-tenant-access-overview)
+Learn more: [Overview: Cross-tenant access with Microsoft Entra External ID](../external-id/cross-tenant-access-overview.md)
 
 #### Enforcement across agencies
 
@@ -151,7 +151,7 @@ Use Microsoft Entra B2B collaboration to meet requirements that facilitate integ
 - Limit what other Microsoft tenants your users access
 - Allow access to users you don't have to manage in your tenant, but enforce multifactor authentication and other access requirements
 
-Learn more: [B2B collaboration overview](../external-id/what-is-b2b)
+Learn more: [B2B collaboration overview](../external-id/what-is-b2b.md)
 
 Enforce multifactor authentication for partners and external users who access organizational resources. This action is common in inter-agency collaboration scenarios. Use Microsoft Entra cross-tenant access policies to configure multifactor authentication for external users who access applications and resources.
 
@@ -163,11 +163,11 @@ The memo requires organizations to change ineffective password policies, such as
 
 - **Password protection**to enforce a common list of weak passwords that Microsoft maintains
     - In addition, include custom banned passwords
-    - See, [Eliminate bad passwords using Microsoft Entra Password Protection](../identity/authentication/concept-password-ban-bad)
+    - See, [Eliminate bad passwords using Microsoft Entra Password Protection](../identity/authentication/concept-password-ban-bad.md)
 - **Self-service password reset**to enable users to reset passwords, for instance after account recovery
-    - [Tutorial: Enable users to unlock their account or reset passwords using Microsoft Entra self-service password reset](../identity/authentication/tutorial-enable-sspr)
+    - [Tutorial: Enable users to unlock their account or reset passwords using Microsoft Entra self-service password reset](../identity/authentication/tutorial-enable-sspr.md)
 - **Microsoft Entra ID Protection** for alerts about compromised credentials
-- [What is risk?](../id-protection/concept-identity-protection-risks)
+- [What is risk?](../id-protection/concept-identity-protection-risks.md)
 
 Although the memo isn't specific about policies to use with passwords, consider the standard from NIST 800-63B.
 

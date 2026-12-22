@@ -45,15 +45,15 @@ The default out-of-box sync rules have a thumbprint. If you make a change to the
 
 ## Synchronization Rules Editor
 
-The Synchronization Rules Editor is used to see and change the default configuration. You can find it on the **Start** menu under the **Microsoft Entra Connect** group.![Start menu with Sync Rule Editor](media/how-to-connect-sync-change-the-configuration/startmenu2.png)
+The Synchronization Rules Editor is used to see and change the default configuration. You can find it on the **Start** menu under the **Microsoft Entra Connect** group.![Start menu with Sync Rule Editor](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/startmenu2.png)
 
 When you open the editor, you see the default out-of-box rules.
 
-![Sync Rule Editor](media/how-to-connect-sync-change-the-configuration/sre2.png)
+![Sync Rule Editor](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/sre2.png)
 
 ### Navigating in the editor
 
-Using the drop-downs at the top of the editor, you can quickly find a specific rule. For example, if you want to see the rules where the attribute proxyAddresses is included, you can change the drop-downs to the following:![SRE filtering](media/how-to-connect-sync-change-the-configuration/filtering.png) To reset filtering and load a fresh configuration, press F5 on the keyboard.
+Using the drop-downs at the top of the editor, you can quickly find a specific rule. For example, if you want to see the rules where the attribute proxyAddresses is included, you can change the drop-downs to the following:![SRE filtering](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/filtering.png) To reset filtering and load a fresh configuration, press F5 on the keyboard.
 
 On the upper right is the **Add new rule** button. You use this button to create your own custom rule.
 
@@ -65,14 +65,14 @@ The most common changes are to the attribute flows. The data in your source dire
 
 ### Disable the scheduler
 
-The [scheduler](how-to-connect-sync-feature-scheduler) runs every 30 minutes by default. Make sure it is not starting while you are making changes and troubleshooting your new rules. To temporarily disable the scheduler, start PowerShell and run `Set-ADSyncScheduler -SyncCycleEnabled $false`.
+The [scheduler](how-to-connect-sync-feature-scheduler.md) runs every 30 minutes by default. Make sure it is not starting while you are making changes and troubleshooting your new rules. To temporarily disable the scheduler, start PowerShell and run `Set-ADSyncScheduler -SyncCycleEnabled $false`.
 
-![Disable the scheduler](media/how-to-connect-sync-change-the-configuration/schedulerdisable.png)
+![Disable the scheduler](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/schedulerdisable.png)
 
 ### Create the rule
 
 1. Click **Add new rule**.
-2. On the **Description** page, enter the following:![Inbound rule filtering](media/how-to-connect-sync-change-the-configuration/description2.png)
+2. On the **Description** page, enter the following:![Inbound rule filtering](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/description2.png)
     - **Name**: Give the rule a descriptive name.
     - **Description**: Give some clarification so someone else can understand what the rule is for.
     - **Connected System**: This is the system in which the object can be found. In this case, select **Active Directory Connector**.
@@ -80,9 +80,9 @@ The [scheduler](how-to-connect-sync-feature-scheduler) runs every 30 minutes by 
     - **Link Type**: Change this value to **Join**.
     - **Precedence**: Provide a value that is unique in the system. A lower numeric value indicates higher precedence.
     - **Tag**: Leave this empty. Only out-of-box rules from Microsoft should have this box populated with a value.
-3. On the **Scoping filter** page, enter **givenName ISNOTNULL**.![Inbound rule scoping filter](media/how-to-connect-sync-change-the-configuration/scopingfilter.png) This section is used to define to which objects the rule should apply. If it's left empty, the rule would apply to all user objects. However, that would include conference rooms, service accounts, and other non-people user objects.
+3. On the **Scoping filter** page, enter **givenName ISNOTNULL**.![Inbound rule scoping filter](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/scopingfilter.png) This section is used to define to which objects the rule should apply. If it's left empty, the rule would apply to all user objects. However, that would include conference rooms, service accounts, and other non-people user objects.
 4. On the **Join rules** page, leave the field empty.
-5. On the **Transformations** page, change **FlowType** to **Expression**. For **Target Attribute**, select **givenName**. And for **Source**, enter **PCase([givenName])**. ![Inbound rule transformations](media/how-to-connect-sync-change-the-configuration/transformations.png) The sync engine is case-sensitive for both the function name and the name of the attribute. If you type something wrong, you see a warning when you add the rule. You can save and continue, but you need to reopen and correct the rule.
+5. On the **Transformations** page, change **FlowType** to **Expression**. For **Target Attribute**, select **givenName**. And for **Source**, enter **PCase([givenName])**. ![Inbound rule transformations](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/transformations.png) The sync engine is case-sensitive for both the function name and the name of the attribute. If you type something wrong, you see a warning when you add the rule. You can save and continue, but you need to reopen and correct the rule.
 6. Click **Add** to save the rule.
 
 Your new custom rule should be visible with the other sync rules in the system.
@@ -100,20 +100,20 @@ Open the **Synchronization Service** from the **Start** menu. The steps in this 
 
 1. Select **Connectors** at the top. Identify the connector that you changed in the previous section (in this case, Active Directory Domain Services), and select it.
 2. For **Actions**, select **Run**.
-3. Select **Full Synchronization**, and then select **OK**. ![Full sync](media/how-to-connect-sync-change-the-configuration/fullsync.png) The objects are now updated in the metaverse. Verify your changes by looking at the object in the metaverse.
+3. Select **Full Synchronization**, and then select **OK**. ![Full sync](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/fullsync.png) The objects are now updated in the metaverse. Verify your changes by looking at the object in the metaverse.
 
 **Preview and full sync on a single object**
 
 1. Select **Connectors** at the top. Identify the connector that you changed in the previous section (in this case, Active Directory Domain Services), and select it.
 2. Select **Search Connector Space**.
 3. Use **Scope** to find an object that you want to use to test the change. Select the object and click **Preview**.
-4. On the new screen, select **Commit Preview**.![Commit preview](media/how-to-connect-sync-change-the-configuration/commitpreview.png) The change is now committed to the metaverse.
+4. On the new screen, select **Commit Preview**.![Commit preview](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/commitpreview.png) The change is now committed to the metaverse.
 
 **View the object in the metaverse**
 
 1. Pick a few sample objects to make sure that the value is expected and that the rule applied.
 2. Select **Metaverse Search** from the top. Add any filter that you need to find the relevant objects.
-3. From the search result, open an object. Look at the attribute values, and also verify in the **Sync Rules** column that the rule applied as expected.![Metaverse search](media/how-to-connect-sync-change-the-configuration/mvsearch.png)
+3. From the search result, open an object. Look at the attribute values, and also verify in the **Sync Rules** column that the rule applied as expected.![Metaverse search](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/mvsearch.png)
 
 ### Enable the scheduler
 
@@ -127,20 +127,20 @@ The previous section described how to make changes to an attribute flow. In this
 
 In this Fabrikam scenario, there is a forest where the local alphabet is used for given name, surname, and display name. The Latin character representation of these attributes can be found in the extension attributes. For building a global address list in Microsoft Entra ID and Microsoft 365, the organization wants to use these attributes instead.
 
-With a default configuration, an object from the local forest looks like this:![Attribute flow 1](media/how-to-connect-sync-change-the-configuration/attributeflowjp1.png)
+With a default configuration, an object from the local forest looks like this:![Attribute flow 1](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/attributeflowjp1.png)
 
 To create a rule with other attribute flows, do the following:
 
 1. Open the **Synchronization Rules Editor** from the **Start** menu.
 2. With **Inbound** still selected to the left, click the **Add new rule** button.
-3. Give the rule a name and description. Select the on-premises Active Directory instance and the relevant object types. In **Link Type**, select **Join**. For **Precedence**, pick a number that is not used by another rule. The out-of-box rules start with 100, so the value 50 can be used in this example. ![Attribute flow 2](media/how-to-connect-sync-change-the-configuration/attributeflowjp2.png)
+3. Give the rule a name and description. Select the on-premises Active Directory instance and the relevant object types. In **Link Type**, select **Join**. For **Precedence**, pick a number that is not used by another rule. The out-of-box rules start with 100, so the value 50 can be used in this example. ![Attribute flow 2](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/attributeflowjp2.png)
 4. Leave **Scoping filter** empty. (That is, it should apply to all user objects in the forest.)
 5. Leave **Join rules** empty. (That is, let the out-of-box rule handle any joins.)
-6. In **Transformations**, create the following flows:![Attribute flow 3](media/how-to-connect-sync-change-the-configuration/attributeflowjp3.png)
+6. In **Transformations**, create the following flows:![Attribute flow 3](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/attributeflowjp3.png)
 7. Click **Add** to save the rule.
 8. Go to **Synchronization Service Manager**. On **Connectors**, select the connector where you added the rule. Select **Run**, and then select **Full Synchronization**. A full synchronization recalculates all objects by using the current rules.
 
-This is the result for the same object with this custom rule:![Attribute flow 4](media/how-to-connect-sync-change-the-configuration/attributeflowjp4.png)
+This is the result for the same object with this custom rule:![Attribute flow 4](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/attributeflowjp4.png)
 
 ### Length of attributes
 
@@ -162,18 +162,18 @@ In this expression, if the attribute has a value, take the first item (*Item*) i
 
 ### Do not flow an attribute
 
-For background on the scenario for this section, see [Control the attribute flow process](concept-azure-ad-connect-sync-declarative-provisioning#control-the-attribute-flow-process).
+For background on the scenario for this section, see [Control the attribute flow process](concept-azure-ad-connect-sync-declarative-provisioning.md#control-the-attribute-flow-process).
 
-There are two ways to not flow an attribute. The first is by using the installation wizard to [remove selected attributes](how-to-connect-install-custom#azure-ad-app-and-attribute-filtering). This option works if you have never synchronized the attribute before. However, if you have started to synchronize this attribute and later remove it with this feature, the sync engine stops managing the attribute and the existing values are left in Microsoft Entra ID.
+There are two ways to not flow an attribute. The first is by using the installation wizard to [remove selected attributes](how-to-connect-install-custom.md#azure-ad-app-and-attribute-filtering). This option works if you have never synchronized the attribute before. However, if you have started to synchronize this attribute and later remove it with this feature, the sync engine stops managing the attribute and the existing values are left in Microsoft Entra ID.
 
 If you want to remove the value of an attribute and make sure it does not flow in the future, you need create a custom rule.
 
-In this Fabrikam scenario, we have realized that some of the attributes we synchronize to the cloud should not be there. We want to make sure these attributes are removed from Microsoft Entra ID.![Bad extension attributes](media/how-to-connect-sync-change-the-configuration/badextensionattribute.png)
+In this Fabrikam scenario, we have realized that some of the attributes we synchronize to the cloud should not be there. We want to make sure these attributes are removed from Microsoft Entra ID.![Bad extension attributes](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/badextensionattribute.png)
 
-1. Create a new inbound synchronization rule and populate the description. ![Descriptions](media/how-to-connect-sync-change-the-configuration/syncruledescription.png)
-2. Create attribute flows with **Expression** for **FlowType** and with **AuthoritativeNull** for **Source**. The literal **AuthoritativeNull** indicates that the value should be empty in the metaverse, even if a lower-precedence sync rule tries to populate the value. ![Transformation for extension attributes](media/how-to-connect-sync-change-the-configuration/syncruletransformations.png)
+1. Create a new inbound synchronization rule and populate the description. ![Descriptions](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/syncruledescription.png)
+2. Create attribute flows with **Expression** for **FlowType** and with **AuthoritativeNull** for **Source**. The literal **AuthoritativeNull** indicates that the value should be empty in the metaverse, even if a lower-precedence sync rule tries to populate the value. ![Transformation for extension attributes](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/syncruletransformations.png)
 3. Save the sync rule. Start the **Synchronization Service**, find the connector, select **Run**, and then select **Full Synchronization**. This step recalculates all attribute flows.
-4. Verify that the intended changes are about to be exported by searching the Connector Space. ![Staged delete](media/how-to-connect-sync-change-the-configuration/deletetobeexported.png)
+4. Verify that the intended changes are about to be exported by searching the Connector Space. ![Staged delete](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/deletetobeexported.png)
 
 ## Create rules with PowerShell
 
@@ -189,10 +189,10 @@ The out-of-box sync rules start with a precedence value of 100. If you have many
 
 You can instruct the sync engine that you want additional rules inserted before the out-of-box rules. To get this behavior, follow these steps:
 
-1. Mark the first out-of-box sync rule (**In from AD-User Join**) in the sync rules editor and select **Export**. Copy the SR Identifier value.![PowerShell before change](media/how-to-connect-sync-change-the-configuration/powershell1.png)
+1. Mark the first out-of-box sync rule (**In from AD-User Join**) in the sync rules editor and select **Export**. Copy the SR Identifier value.![PowerShell before change](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/powershell1.png)
 2. Create the new sync rule. You can use the sync rules editor to create it. Export the rule to a PowerShell script.
 3. In the property **PrecedenceBefore**, insert the Identifier value from the out-of-box rule. Set the **Precedence** to **0**. Make sure the Identifier attribute is unique and that you are not reusing a GUID from another rule. Also make sure that the **ImmutableTag** property is not set. This property should be set only for an out-of-box rule.
-4. Save the PowerShell script and run it. The result is that your custom rule is assigned the precedence value of 100 and all other out-of-box rules are incremented.![PowerShell after change](media/how-to-connect-sync-change-the-configuration/powershell2.png)
+4. Save the PowerShell script and run it. The result is that your custom rule is assigned the precedence value of 100 and all other out-of-box rules are incremented.![PowerShell after change](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/powershell2.png)
 
 You can have many custom sync rules by using the same **PrecedenceBefore** value when needed.
 
@@ -207,7 +207,7 @@ By default, the UserType attribute is not enabled for synchronization because th
 
 - Microsoft Entra-only accepts two values for the UserType attribute: **Member** and **Guest**.
 - If the UserType attribute is not enabled for synchronization in Microsoft Entra Connect, Microsoft Entra users created through directory synchronization would have the UserType attribute set to **Member**.
-- Prior to version 1.5.30.0, Microsoft Entra ID did not permit the UserType attribute on existing Microsoft Entra users to be changed by Microsoft Entra Connect. In older versions, it could only be set during the creation of the Microsoft Entra users and [changed via PowerShell](/en-us/powershell/module/microsoft.graph.users/update-mguser).
+- Prior to version 1.5.30.0, Microsoft Entra ID did not permit the UserType attribute on existing Microsoft Entra users to be changed by Microsoft Entra Connect. In older versions, it could only be set during the creation of the Microsoft Entra users and [changed via PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/update-mguser).
 
 Before enabling synchronization of the UserType attribute, you must first decide how the attribute is derived from on-premises Active Directory. The following are the most common approaches:
 
@@ -249,7 +249,7 @@ Not all Microsoft Entra attributes are imported into the on-premises AD Connecto
 2. Right-click the on-premises AD Connector and select **Properties**.
 3. In the pop-up dialog box, go to the **Select Attributes** tab.
 4. Make sure the source attribute is checked in the attribute list.
-5. Click **OK** to save. ![Add source attribute to on-premises AD Connector schema](media/how-to-connect-sync-change-the-configuration/usertype1.png)
+5. Click **OK** to save. ![Add source attribute to on-premises AD Connector schema](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/usertype1.png)
 
 ### Step 3: Add the UserType attribute to the Microsoft Entra Connector schema
 
@@ -261,7 +261,7 @@ By default, the UserType attribute is not imported into the Microsoft Entra Conn
 4. Make sure the UserType attribute is checked in the attribute list.
 5. Click **OK** to save.
 
-![Add source attribute to Microsoft Entra Connector schema](media/how-to-connect-sync-change-the-configuration/usertype2.png)
+![Add source attribute to Microsoft Entra Connector schema](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/usertype2.png)
 
 ### Step 4: Create an inbound synchronization rule to flow the attribute value from on-premises Active Directory
 
@@ -301,7 +301,7 @@ The inbound synchronization rule permits the attribute value to flow from the so
     | Expression | UserType | IIF(IsPresent([userPrincipalName]),IIF(CBool(InStr(LCase([userPrincipalName]),"@partners.fabrikam123.org")=0),"Member","Guest"),Error("UserPrincipalName is not present to determine UserType")) | Unchecked | Update |
 7. Click **Add** to create the inbound rule.
 
-![Create inbound synchronization rule](media/how-to-connect-sync-change-the-configuration/usertype3.png)
+![Create inbound synchronization rule](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/usertype3.png)
 
 ### Step 5: Create an outbound synchronization rule to flow the attribute value to Microsoft Entra ID
 
@@ -336,7 +336,7 @@ The outbound synchronization rule permits the attribute value to flow from the m
     | Direct | UserType | UserType | Unchecked | Update |
 7. Click **Add** to create the outbound rule.
 
-![Create outbound synchronization rule](media/how-to-connect-sync-change-the-configuration/usertype4.png)
+![Create outbound synchronization rule](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-change-the-configuration/usertype4.png)
 
 ### Step 6: Run a full synchronization cycle
 

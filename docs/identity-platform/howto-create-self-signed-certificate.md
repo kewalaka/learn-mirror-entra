@@ -54,7 +54,7 @@ This article uses the `New-SelfSignedCertificate` PowerShell cmdlet to create th
 - The certificate is valid for only one year.
 - The certificate is supported for use for both client and server authentication.
 
-To customize the start and expiry date and other properties of the certificate, refer to [New-SelfSignedCertificate](/en-us/powershell/module/pki/new-selfsignedcertificate?view=windowsserver2019-ps&amp;preserve-view=true).
+To customize the start and expiry date and other properties of the certificate, refer to [New-SelfSignedCertificate](https://learn.microsoft.com/en-us/powershell/module/pki/new-selfsignedcertificate?view=windowsserver2019-ps&preserve-view=true).
 
 ## Create and export your public certificate
 

@@ -54,7 +54,7 @@ Each assignment references a specific definition and version, including assignme
 
 Keep policy code and its change history in source control. Service-maintained version history isn't a substitute for a source repository.
 
-For update, rollback, and retirement procedures, see [Update and retire resource policies](resource-policy-lifecycle).
+For update, rollback, and retirement procedures, see [Update and retire resource policies](resource-policy-lifecycle.md).
 
 ## Policy assignments
 
@@ -90,15 +90,15 @@ Use `doNotEnforce` to assess impact before enforcing a policy. It isn't an excep
 
 Parameters let you reuse policy logic with different values, such as a required naming prefix.
 
-Custom definitions declare parameter types and defaults in `__metadata__.paramsSchema`; assignments supply values in `params`. For validation rules, Rego references, and examples, see [Resource policy parameters](resource-policy-parameters).
+Custom definitions declare parameter types and defaults in `__metadata__.paramsSchema`; assignments supply values in `params`. For validation rules, Rego references, and examples, see [Resource policy parameters](resource-policy-parameters.md).
 
 ## Applicability and exceptions
 
-The required `__metadata__.selector` identifies matching resource types or actions and operations. An optional `applicable` rule can further narrow which requests a custom policy evaluates. For selector syntax and derived-type behavior, see [Applicability metadata](resource-policy-rego#applicability-metadata).
+The required `__metadata__.selector` identifies matching resource types or actions and operations. An optional `applicable` rule can further narrow which requests a custom policy evaluates. For selector syntax and derived-type behavior, see [Applicability metadata](resource-policy-rego.md#applicability-metadata).
 
 Use parameters and applicability logic to express narrowly defined exceptions when the policy supports them. An exception excludes a request from that policy; it doesn't grant permission to perform the operation or bypass other policies.
 
-Review exception ownership, scope, and continued need as part of [safe deployment](resource-policy-safe-deployment).
+Review exception ownership, scope, and continued need as part of [safe deployment](resource-policy-safe-deployment.md).
 
 ## Roles and API permissions
 
@@ -106,10 +106,10 @@ Microsoft Entra roles and Microsoft Graph API permissions serve different purpos
 
 | Role | Intended tasks |
 | --- | --- |
-| [Resource Policy Administrator](../../identity/role-based-access-control/permissions-reference#resource-policy-administrator) | Manage definitions and assignments, and evaluate policies. |
-| [Resource Policy Reader](../../identity/role-based-access-control/permissions-reference#resource-policy-reader) | Read definitions and assignments, and inspect policy behavior. |
-| [Resource Policy Evaluator](../../identity/role-based-access-control/permissions-reference#resource-policy-evaluator) | Evaluate policy logic without policy management permissions. |
-| [Reports Reader](../../identity/role-based-access-control/permissions-reference#reports-reader) | Read [evaluation audit events](resource-policy-logs). |
+| [Resource Policy Administrator](../../identity/role-based-access-control/permissions-reference.md#resource-policy-administrator) | Manage definitions and assignments, and evaluate policies. |
+| [Resource Policy Reader](../../identity/role-based-access-control/permissions-reference.md#resource-policy-reader) | Read definitions and assignments, and inspect policy behavior. |
+| [Resource Policy Evaluator](../../identity/role-based-access-control/permissions-reference.md#resource-policy-evaluator) | Evaluate policy logic without policy management permissions. |
+| [Reports Reader](../../identity/role-based-access-control/permissions-reference.md#reports-reader) | Read [evaluation audit events](resource-policy-logs.md). |
 
 The following Microsoft Graph API permissions cover resource policy tasks and are available as delegated and application permissions:
 
@@ -122,14 +122,14 @@ The following Microsoft Graph API permissions cover resource policy tasks and ar
 | `ResourcePolicyEvaluation.Read.All` | Test inline or assigned policies with `evaluatePolicy` and `evaluateAssignedPolicies`. |
 | `ResourcePolicyConfiguration.Read.All` | Read tenant configuration and retrieve the federated identity credential subject. |
 | `ResourcePolicyConfiguration.ReadWrite.All` | Read and update tenant configuration, including the privileged-read application. |
-| `AuditLog.Read.All` | Read [evaluation audit events](resource-policy-logs). |
+| `AuditLog.Read.All` | Read [evaluation audit events](resource-policy-logs.md). |
 
 Use standard role assignment and consent experiences. Choose the least-privileged role and API permissions for each task. Policy management access doesn't grant access to the resources used in a test operation.
 
-Real additional reads through `fetchAsPolicy()` use a [configured privileged-read application](resource-policy-privileged-read-app). Running those reads through `evaluatePolicy` also requires `ResourcePolicyDefinition.ReadWrite.All` and, for delegated access, a role that can manage definitions.
+Real additional reads through `fetchAsPolicy()` use a [configured privileged-read application](resource-policy-privileged-read-app.md). Running those reads through `evaluatePolicy` also requires `ResourcePolicyDefinition.ReadWrite.All` and, for delegated access, a role that can manage definitions.
 
 ## Delete and restore
 
 Deleting a custom definition or assignment follows a soft-delete lifecycle. Restore dependencies in order: restore the definition before an assignment that references it.
 
-Deleting an individual previous definition version is different: that operation is permanent. For retention, dependency checks, and irreversible operations, see [Update and retire resource policies](resource-policy-lifecycle).
+Deleting an individual previous definition version is different: that operation is permanent. For retention, dependency checks, and irreversible operations, see [Update and retire resource policies](resource-policy-lifecycle.md).

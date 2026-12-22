@@ -47,7 +47,7 @@ This deployment plan offers guidance and best practices for deploying Microsoft 
 SSPR has the following key capabilities:
 
 - Self-service allows end users to reset their expired or non-expired passwords without contacting an administrator or helpdesk for support.
-- [Password Writeback](concept-sspr-writeback) allows management of on-premises passwords and resolution of account lockout through the cloud.
+- [Password Writeback](concept-sspr-writeback.md) allows management of on-premises passwords and resolution of account lockout through the cloud.
 - Password management activity reports give administrators insight into password reset and registration activity occurring in their organization.
 
 This deployment guide shows you how to plan and then test an SSPR roll-out.
@@ -60,7 +60,7 @@ As a companion to this article, we recommend using the [Plan your self-service p
 
 ## Learn about SSPR
 
-Learn more about SSPR. See [How it works: Microsoft Entra self-service password reset](concept-sspr-howitworks).
+Learn more about SSPR. See [How it works: Microsoft Entra self-service password reset](concept-sspr-howitworks.md).
 
 ### Key benefits
 
@@ -75,14 +75,14 @@ The key benefits of enabling SSPR are:
 
 Microsoft Entra ID is licensed per-user meaning each user requires an appropriate license for the features they use. We recommend group-based licensing for SSPR.
 
-To compare editions and features and enable group or user-based licensing, see [Licensing requirements for Microsoft Entra self-service password reset](concept-sspr-licensing).
+To compare editions and features and enable group or user-based licensing, see [Licensing requirements for Microsoft Entra self-service password reset](concept-sspr-licensing.md).
 
 For more information about pricing, see [Microsoft Entra pricing](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing).
 
 ### Prerequisites
 
 - A working Microsoft Entra tenant with at least a trial license enabled. If needed, [create one for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- You must be assigned at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) role.
+- You must be assigned at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) role.
 
 ### Guided walkthrough
 
@@ -99,16 +99,16 @@ For a guided walkthrough of many of the recommendations in this article, see the
 |  | [How to \[prepare users to\] register \[their\] security information for Microsoft Entra ID](https://youtu.be/gXuh0XS18wA) |
 | Online courses | [Managing Identities in Microsoft Entra ID](https://www.pluralsight.com/courses/microsoft-azure-active-directory-managing-identities) Use SSPR to give your users a modern, protected experience. See especially the "[`Managing Microsoft Entra Users and Groups`](https://app.pluralsight.com/library/courses/microsoft-azure-active-directory-managing-identities/table-of-contents)" module. |
 |  | [Getting Started with the Microsoft Enterprise Mobility Suite](https://www.pluralsight.com/courses/microsoft-enterprise-mobility-suite-getting-started) Learn the best practices for extending on-premises assets to the cloud in a manner that allows for authentication, authorization, encryption, and a secured mobile experience. See especially the "Configuring Advanced Features of Microsoft Entra ID P1 or P2" module. |
-| Tutorials | [Complete a Microsoft Entra self-service password reset pilot roll out](tutorial-enable-sspr) |
-|  | [Enabling password writeback](tutorial-enable-sspr-writeback) |
-|  | [Microsoft Entra password reset from the login screen for Windows 10](howto-sspr-windows) |
-| FAQ | [Password management frequently asked questions](passwords-faq) |
+| Tutorials | [Complete a Microsoft Entra self-service password reset pilot roll out](tutorial-enable-sspr.md) |
+|  | [Enabling password writeback](tutorial-enable-sspr-writeback.md) |
+|  | [Microsoft Entra password reset from the login screen for Windows 10](howto-sspr-windows.md) |
+| FAQ | [Password management frequently asked questions](passwords-faq.md) |
 
 ### Solution architecture
 
 The following example describes the password reset solution architecture for common hybrid environments.
 
-![Diagram of solution architecture](media/howto-sspr-deployment/solutions-architecture.png)
+![Diagram of solution architecture](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-sspr-deployment/solutions-architecture.png)
 
 Description of workflow
 
@@ -119,7 +119,7 @@ To reset the password, users go to the [password reset portal](https://aka.ms/ss
 
 Note
 
-For users who have [Password hash synchronization (PHS)](../hybrid/connect/whatis-phs) disabled, SSPR stores the passwords in the on-premises Active Directory only.
+For users who have [Password hash synchronization (PHS)](../hybrid/connect/whatis-phs.md) disabled, SSPR stores the passwords in the on-premises Active Directory only.
 
 ### Best practices
 
@@ -129,7 +129,7 @@ Before deploying SSPR, you may opt to determine the number and the average cost 
 
 ### Combined registration for SSPR and Microsoft Entra multifactor authentication
 
-SSPR allows users to reset their password in a secure way using the same methods they use for Microsoft Entra multifactor authentication. [Combined registration](howto-registration-mfa-sspr-combined) is a single registration step for end users which enables registration of both MFA and SSPR methods at the same time. To make sure you understand the functionality and end-user experience, see the [Combined security information registration concepts](concept-registration-mfa-sspr-combined).
+SSPR allows users to reset their password in a secure way using the same methods they use for Microsoft Entra multifactor authentication. [Combined registration](howto-registration-mfa-sspr-combined.md) is a single registration step for end users which enables registration of both MFA and SSPR methods at the same time. To make sure you understand the functionality and end-user experience, see the [Combined security information registration concepts](concept-registration-mfa-sspr-combined.md).
 
 It's critical to inform users about upcoming changes, registration requirements, and any necessary user actions. We provide [communication templates](https://aka.ms/mfatemplates) and [user documentation](https://support.microsoft.com/account-billing/set-up-security-info-from-a-sign-in-page-28180870-c256-4ebf-8bd7-5335571bf9a8) to prepare your users for the new experience and help to ensure a successful rollout. Send users to https://myprofile.microsoft.com to register by selecting the **Security Info** link on that page.
 
@@ -139,7 +139,7 @@ Consider your organizational needs while you determine the strategy for this dep
 
 ### Engage the right stakeholders
 
-When technology projects fail, they typically do so due to mismatched expectations on impact, outcomes, and responsibilities. To avoid these pitfalls, [ensure that you are engaging the right stakeholders](../../architecture/deployment-plans) and that stakeholder roles in the project are well understood by documenting the stakeholders and their project input and accountabilities.
+When technology projects fail, they typically do so due to mismatched expectations on impact, outcomes, and responsibilities. To avoid these pitfalls, [ensure that you are engaging the right stakeholders](../../architecture/deployment-plans.md) and that stakeholder roles in the project are well understood by documenting the stakeholders and their project input and accountabilities.
 
 #### Required administrator roles
 
@@ -151,9 +151,9 @@ When technology projects fail, they typically do so due to mismatched expectatio
 
 ### Plan a pilot
 
-We recommend that the initial configuration of SSPR is in a test environment. Start with a pilot group by enabling SSPR for a subset of users in your organization. See [Best practices for a pilot](../../architecture/deployment-plans).
+We recommend that the initial configuration of SSPR is in a test environment. Start with a pilot group by enabling SSPR for a subset of users in your organization. See [Best practices for a pilot](../../architecture/deployment-plans.md).
 
-To create a group, see how to [create a group and add members in Microsoft Entra ID](/en-us/entra/fundamentals/how-to-manage-groups).
+To create a group, see how to [create a group and add members in Microsoft Entra ID](../../fundamentals/how-to-manage-groups.md).
 
 ## Plan configuration
 
@@ -182,14 +182,14 @@ When enabling SSPR, choose an appropriate security group in the pilot environmen
 
 ### Authentication methods
 
-When SSPR is enabled, users can only reset their password if they have data present in the authentication methods that the administrator has enabled. Methods include phone, Authenticator app notification, security questions, and so on. For more information, see [What are authentication methods?](overview-authentication).
+When SSPR is enabled, users can only reset their password if they have data present in the authentication methods that the administrator has enabled. Methods include phone, Authenticator app notification, security questions, and so on. For more information, see [What are authentication methods?](overview-authentication.md).
 
 We recommend the following authentication method settings:
 
 - Set the **Authentication methods required to register** to at least one more than the number required to reset. Allowing multiple authentications gives users flexibility when they need to reset.
 - Set **Number of methods required to reset** to a level appropriate to your organization. One requires the least friction, while two may increase your security posture.
 
-Note: The user must have the authentication methods configured in the [Password policies and restrictions in Microsoft Entra ID](concept-sspr-policy).
+Note: The user must have the authentication methods configured in the [Password policies and restrictions in Microsoft Entra ID](concept-sspr-policy.md).
 
 ### Registration settings
 
@@ -215,11 +215,11 @@ If you observe issues in receiving notifications, check your spam settings.
 
 It's critical to customize the helpdesk email or URL to ensure users who experience problems can get help immediately. Set this option to a common helpdesk email address or web page that your users are familiar with.
 
-For more information, see [Customize the Microsoft Entra functionality for self-service password reset](howto-sspr-customization).
+For more information, see [Customize the Microsoft Entra functionality for self-service password reset](howto-sspr-customization.md).
 
 ### Password Writeback
 
-**Password Writeback** is enabled with [Microsoft Entra Connect](../hybrid/whatis-hybrid-identity) and writes password resets in the cloud back to an existing on-premises directory in real time. For more information, see [What is Password Writeback?](concept-sspr-writeback)
+**Password Writeback** is enabled with [Microsoft Entra Connect](../hybrid/whatis-hybrid-identity.md) and writes password resets in the cloud back to an existing on-premises directory in real time. For more information, see [What is Password Writeback?](concept-sspr-writeback.md)
 
 We recommend the following settings:
 
@@ -239,7 +239,7 @@ We recommend that you don't sync your on-premises Active Directory admin account
 
 ### Environments with multiple identity management systems
 
-Some environments have multiple identity management systems. On-premises identity managers like Oracle IAM and SiteMinder, require synchronization with AD for passwords. You can do this using a tool like the Password Change Notification Service (PCNS) with Microsoft Identity Manager (MIM). To find information on this more complex scenario, see the article [Deploy the MIM Password Change Notification Service on a domain controller](/en-us/microsoft-identity-manager/deploying-mim-password-change-notification-service-on-domain-controller).
+Some environments have multiple identity management systems. On-premises identity managers like Oracle IAM and SiteMinder, require synchronization with AD for passwords. You can do this using a tool like the Password Change Notification Service (PCNS) with Microsoft Identity Manager (MIM). To find information on this more complex scenario, see the article [Deploy the MIM Password Change Notification Service on a domain controller](https://learn.microsoft.com/en-us/microsoft-identity-manager/deploying-mim-password-change-notification-service-on-domain-controller).
 
 ## Plan Testing and Support
 
@@ -247,7 +247,7 @@ At each stage of your deployment from initial pilot groups through organization-
 
 ### Plan testing
 
-To ensure that your deployment works as expected, plan a set of test cases to validate the implementation. To assess the test cases, you need a non-administrator test user with a password. If you need to create a user, see [Add new users to Microsoft Entra ID](../../fundamentals/how-to-create-delete-users).
+To ensure that your deployment works as expected, plan a set of test cases to validate the implementation. To assess the test cases, you need a non-administrator test user with a password. If you need to create a user, see [Add new users to Microsoft Entra ID](../../fundamentals/how-to-create-delete-users.md).
 
 The following table includes useful test scenarios you can use to document your organizations expected results based on your policies. 
 
@@ -263,7 +263,7 @@ The following table includes useful test scenarios you can use to document your 
 | Reset user password from Windows 10 Microsoft Entra joined or Microsoft Entra hybrid joined device lock screen | User can reset password |
 | SSPR registration and usage data are available to administrators in near real time | Is available via audit logs |
 
-You can also refer to [Complete out a Microsoft Entra self-service password reset pilot roll](tutorial-enable-sspr). In this tutorial, you enable a pilot roll out of SSPR in your organization and test using a non-administrator account.
+You can also refer to [Complete out a Microsoft Entra self-service password reset pilot roll](tutorial-enable-sspr.md). In this tutorial, you enable a pilot roll out of SSPR in your organization and test using a non-administrator account.
 
 ### Plan support
 
@@ -296,17 +296,17 @@ Before deploying, ensure that you have done the following:
 
 **You're now ready to deploy SSPR!**
 
-See [Enable self-service password reset](tutorial-enable-sspr#enable-self-service-password-reset) for complete step-by-step directions on configuring the following areas.
+See [Enable self-service password reset](tutorial-enable-sspr.md#enable-self-service-password-reset) for complete step-by-step directions on configuring the following areas.
 
-1. [Authentication methods](overview-authentication)
-2. [Registration settings](concept-registration-mfa-sspr-combined)
+1. [Authentication methods](overview-authentication.md)
+2. [Registration settings](concept-registration-mfa-sspr-combined.md)
 3. Notifications settings
-4. [Customization settings](howto-sspr-customization)
-5. [On-premises integration](tutorial-enable-sspr-writeback)
+4. [Customization settings](howto-sspr-customization.md)
+5. [On-premises integration](tutorial-enable-sspr-writeback.md)
 
 ### Enable SSPR in Windows
 
-For machines running Windows 7, 8, 8.1, and 10 you can [enable users to reset their password at the Windows sign in screen](howto-sspr-windows)
+For machines running Windows 7, 8, 8.1, and 10 you can [enable users to reset their password at the Windows sign in screen](howto-sspr-windows.md)
 
 ## Manage SSPR
 
@@ -314,29 +314,29 @@ Microsoft Entra ID can provide additional information on your SSPR performance t
 
 ### Password management activity reports
 
-You can use pre-built reports on Microsoft Entra admin center to measure the SSPR performance. If you're appropriately licensed, you can also create custom queries. For more information, see [Reporting options for Microsoft Entra password management](howto-sspr-reporting).
+You can use pre-built reports on Microsoft Entra admin center to measure the SSPR performance. If you're appropriately licensed, you can also create custom queries. For more information, see [Reporting options for Microsoft Entra password management](howto-sspr-reporting.md).
 
 Note
 
 You must opt-in for this data to be gathered for your organization. To opt in, you must visit the Reporting tab or the audit logs on the Microsoft Entra admin center at least once. Until then, the data doesn't collect for your organization.
 
-Audit logs for registration and password reset are available for 30 days. If security auditing within your corporation requires longer retention, the logs need to be exported and consumed into a SIEM tool such as [Microsoft Sentinel](/en-us/azure/sentinel/connect-azure-active-directory), Splunk, or ArcSight.
+Audit logs for registration and password reset are available for 30 days. If security auditing within your corporation requires longer retention, the logs need to be exported and consumed into a SIEM tool such as [Microsoft Sentinel](https://learn.microsoft.com/en-us/azure/sentinel/connect-azure-active-directory), Splunk, or ArcSight.
 
-![SSPR Reporting screenshot](media/howto-sspr-deployment/sspr-reporting.png)
+![SSPR Reporting screenshot](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-sspr-deployment/sspr-reporting.png)
 
 ### Authentication methods - Usage and insights
 
-[Usage and insights](howto-authentication-methods-activity) enable you to understand how authentication methods for features like Microsoft Entra multifactor authentication and SSPR are working in your organization. This reporting capability provides your organization with the means to understand what methods register and how to use them.
+[Usage and insights](howto-authentication-methods-activity.md) enable you to understand how authentication methods for features like Microsoft Entra multifactor authentication and SSPR are working in your organization. This reporting capability provides your organization with the means to understand what methods register and how to use them.
 
 ### Troubleshoot
 
-- Refer to [Troubleshoot self-service password reset](troubleshoot-sspr)
-- Follow [Password management frequently asked questions](passwords-faq)
+- Refer to [Troubleshoot self-service password reset](troubleshoot-sspr.md)
+- Follow [Password management frequently asked questions](passwords-faq.md)
 
 ### Helpful documentation
 
-- [What are authentication methods?](overview-authentication)
-- [How it works: Microsoft Entra self-service password reset?](concept-sspr-howitworks)
-- [Customize the Microsoft Entra functionality for self-service password reset](howto-sspr-customization)
-- [Password policies and restrictions in Microsoft Entra ID](concept-sspr-policy)
-- [What is Password Writeback?](concept-sspr-writeback)
+- [What are authentication methods?](overview-authentication.md)
+- [How it works: Microsoft Entra self-service password reset?](concept-sspr-howitworks.md)
+- [Customize the Microsoft Entra functionality for self-service password reset](howto-sspr-customization.md)
+- [Password policies and restrictions in Microsoft Entra ID](concept-sspr-policy.md)
+- [What is Password Writeback?](concept-sspr-writeback.md)

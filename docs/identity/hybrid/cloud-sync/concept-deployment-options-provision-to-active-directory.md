@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 When you provision from Microsoft Entra ID to on-premises Active Directory Domain Services (AD DS) with Microsoft Entra Cloud Sync, you choose *what* a configuration provisions through its **scoping filters**. This article compares the three deployment options and helps you pick the right one and the right scale.
 
-For a conceptual introduction, see [Overview of provisioning from Microsoft Entra ID to Active Directory](overview-provision-entra-id-to-active-directory). To configure any of these options, see [Configure provisioning to Active Directory](how-to-configure-entra-to-active-directory).
+For a conceptual introduction, see [Overview of provisioning from Microsoft Entra ID to Active Directory](overview-provision-entra-id-to-active-directory.md). To configure any of these options, see [Configure provisioning to Active Directory](how-to-configure-entra-to-active-directory.md).
 
 ## The three deployment options
 
@@ -62,7 +62,7 @@ You select the option in the scoping filters of a configuration:
 - To provision **groups**, bring security groups into scope.
 - To provision **both**, enable both object types in the same configuration.
 
-For the step-by-step scoping procedure, see [Configure provisioning to Active Directory](how-to-configure-entra-to-active-directory#configure-scoping-filters).
+For the step-by-step scoping procedure, see [Configure provisioning to Active Directory](how-to-configure-entra-to-active-directory.md#configure-scoping-filters).
 
 ## Configurations per domain and per tenant
 
@@ -71,7 +71,7 @@ There can be only one configuration per AD domain, so you don't run separate use
 - Enable **both** users and groups to manage both object types for the domain in one place.
 - Enable **one** object type if you only need to provision users or only groups. If you later decide to provision the other type, change the existing configuration to include it rather than creating a second one.
 
-Configurations for different domains remain independent, so you can scope, schedule, and troubleshoot each domain separately. You can run up to 20 configurations per tenant, subject to the [license requirements](how-to-prerequisites-provision-entra-to-active-directory). This limit covers all configurations, whether they provision users, groups, or both.
+Configurations for different domains remain independent, so you can scope, schedule, and troubleshoot each domain separately. You can run up to 20 configurations per tenant, subject to the [license requirements](how-to-prerequisites-provision-entra-to-active-directory.md). This limit covers all configurations, whether they provision users, groups, or both.
 
 ## Performance and scale limits
 
@@ -93,7 +93,7 @@ The two scoping modes have opposite filter requirements. **All users and groups*
 
 Provisioning membership to on-premises users keeps a cloud group aligned with members that Active Directory still owns. It works, but it isn't the best use of the feature: every cycle spends effort maintaining links to objects that another system controls.
 
-The recommended end state is to [convert the group's Source of Authority to Microsoft Entra ID](../how-to-group-source-of-authority-configure) and provision that cloud-managed group to Active Directory. The group and its members are then managed in one place, and there are no membership links to synchronized users left to maintain.
+The recommended end state is to [convert the group's Source of Authority to Microsoft Entra ID](../how-to-group-source-of-authority-configure.md) and provision that cloud-managed group to Active Directory. The group and its members are then managed in one place, and there are no membership links to synchronized users left to maintain.
 
 ### What isn't supported
 
@@ -124,7 +124,7 @@ Exceeding the recommended limits slows initial and delta sync and can cause sync
 
 ### Expanded group selection via API
 
-If you need to select more than 999 groups, use the [Grant an appRoleAssignment for a service principal](/en-us/graph/api/serviceprincipal-post-approleassignedto) API:
+If you need to select more than 999 groups, use the [Grant an appRoleAssignment for a service principal](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-post-approleassignedto) API:
 
 ```https
 POST https://graph.microsoft.com/v1.0/servicePrincipals/{servicePrincipalID}/appRoleAssignedTo

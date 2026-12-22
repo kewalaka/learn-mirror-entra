@@ -66,9 +66,9 @@ The implementation of some tenant-wide configurations can be scoped, provided th
 
 Conditional Access policies are access control configurations that bring together signals to make decisions and enforce organizational policies.
 
-![Screenshot that shows user, location, device, application, and risk signals coming together in Conditional Access policies.](media/recoverability/miscofigurations-conditional-accss-signals.png)
+![Screenshot that shows user, location, device, application, and risk signals coming together in Conditional Access policies.](https://learn.microsoft.com/en-us/entra/architecture/media/recoverability/miscofigurations-conditional-accss-signals.png)
 
-To learn more about Conditional Access policies, see [What is Conditional Access in Microsoft Entra ID?](../identity/conditional-access/overview).
+To learn more about Conditional Access policies, see [What is Conditional Access in Microsoft Entra ID?](../identity/conditional-access/overview.md).
 
 Note
 
@@ -101,14 +101,14 @@ Misconfiguration is most likely to occur when:
 It's critical that alterations to the intended configuration of a Microsoft Entra tenant are subject to robust change management processes, including:
 
 - Documenting the change, including prior state and intended post-change state.
-- Using Privileged Identity Management (PIM) to ensure that administrators with intent to change must deliberately escalate their privileges to do so. To learn more about PIM, see [What is Privileged Identity Management?](../id-governance/privileged-identity-management/pim-configure).
-- Using a strong approval workflow for changes, for example, requiring [approval of PIM escalation of privileges](../id-governance/privileged-identity-management/pim-approval-workflow).
+- Using Privileged Identity Management (PIM) to ensure that administrators with intent to change must deliberately escalate their privileges to do so. To learn more about PIM, see [What is Privileged Identity Management?](../id-governance/privileged-identity-management/pim-configure.md).
+- Using a strong approval workflow for changes, for example, requiring [approval of PIM escalation of privileges](../id-governance/privileged-identity-management/pim-approval-workflow.md).
 
 ## Monitor for configuration changes
 
 While you want to prevent misconfiguration, you can't set the bar for changes so high that it affects the ability of administrators to perform their work efficiently.
 
-Closely monitor for configuration changes by watching for the following operations in your [Microsoft Entra audit log](../identity/monitoring-health/concept-audit-logs):
+Closely monitor for configuration changes by watching for the following operations in your [Microsoft Entra audit log](../identity/monitoring-health/concept-audit-logs.md):
 
 - Add
 - Create
@@ -169,17 +169,17 @@ You can make changes to these settings on the **External identities** or **Exter
 
 Selecting some audit entries in the Audit log will provide you with details on the old and new configuration values. For example, for Conditional Access policy configuration changes, you can see the information in the following screenshot.
 
-![Screenshot that shows Audit log details for a change to a Conditional Access policy.](media/recoverability/misconfiguration-audit-log-details.png)
+![Screenshot that shows Audit log details for a change to a Conditional Access policy.](https://learn.microsoft.com/en-us/entra/architecture/media/recoverability/misconfiguration-audit-log-details.png)
 
 ## Use workbooks to track changes
 
 Azure Monitor workbooks can help you monitor configuration changes.
 
-The [Sensitive operations report workbook](../identity/monitoring-health/workbook-sensitive-operations-report) can help identify suspicious application and service principal activity that might indicate a compromise, including:
+The [Sensitive operations report workbook](../identity/monitoring-health/workbook-sensitive-operations-report.md) can help identify suspicious application and service principal activity that might indicate a compromise, including:
 
 - Modified application or service principal credentials or authentication methods.
 - New permissions granted to service principals.
 - Directory role and group membership updates for service principals.
 - Modified federation settings.
 
-The [Cross-tenant access activity workbook](../identity/monitoring-health/workbook-cross-tenant-access-activity) can help you monitor which applications in external tenants your users are accessing and which applications your tenant external users are accessing. Use this workbook to look for anomalous changes in either inbound or outbound application access across tenants.
+The [Cross-tenant access activity workbook](../identity/monitoring-health/workbook-cross-tenant-access-activity.md) can help you monitor which applications in external tenants your users are accessing and which applications your tenant external users are accessing. Use this workbook to look for anomalous changes in either inbound or outbound application access across tenants.

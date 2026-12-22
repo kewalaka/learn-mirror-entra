@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Learn how to access Microsoft Graph from a web app running on Azure App Service.
 
-![Diagram that shows accessing Microsoft Graph.](media/multi-service-web-app-access-microsoft-graph/web-app-access-graph.svg)
+![Diagram that shows accessing Microsoft Graph.](https://learn.microsoft.com/en-us/entra/identity-platform/media/multi-service-web-app-access-microsoft-graph/web-app-access-graph.svg)
 
 You want to add access to Microsoft Graph from your web app and perform some action as the signed-in user. This section describes how to grant delegated permissions to the web app and get the signed-in user's profile information from Microsoft Entra ID.
 
@@ -43,11 +43,11 @@ In this tutorial, you:
 - Grant delegated permissions to a web app.
 - Call Microsoft Graph from a web app for a signed-in user.
 
-If you don't have an [Azure subscription](/en-us/azure/guides/developer/azure-developer-guide#understanding-accounts-subscriptions-and-billing), create an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
+If you don't have an [Azure subscription](https://learn.microsoft.com/en-us/azure/guides/developer/azure-developer-guide#understanding-accounts-subscriptions-and-billing), create an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
 
 ## Prerequisites
 
-- A web application running on Azure App Service that has the [App Service authentication/authorization module enabled](multi-service-web-app-authentication-app-service).
+- A web application running on Azure App Service that has the [App Service authentication/authorization module enabled](multi-service-web-app-authentication-app-service.md).
 
 ## Grant front-end access to call Microsoft Graph
 
@@ -96,7 +96,7 @@ In the **authsettingsV2** view, select **Edit**. Find the **login** section of *
 Save your settings by selecting **PUT**. This setting can take several minutes to take effect. Your web app is now configured to access Microsoft Graph with a proper access token. If you don't, Microsoft Graph returns an error saying that the format of the compact token is incorrect.
 
 # [Azure CLI](#tab/azure-cli)
-Use the Azure CLI to call the App Service Web App REST APIs to [get](/en-us/rest/api/appservice/web-apps/get-auth-settings) and [update](/en-us/rest/api/appservice/web-apps/update-auth-settings) the auth configuration settings so your web app can call Microsoft Graph. Open a command window and login to Azure CLI:
+Use the Azure CLI to call the App Service Web App REST APIs to [get](https://learn.microsoft.com/en-us/rest/api/appservice/web-apps/get-auth-settings) and [update](https://learn.microsoft.com/en-us/rest/api/appservice/web-apps/update-auth-settings) the auth configuration settings so your web app can call Microsoft Graph. Open a command window and login to Azure CLI:
 
 ```azurecli
 az login
@@ -144,9 +144,9 @@ To see this code as part of a sample application, see the [sample on GitHub](htt
 
 Note
 
-The Microsoft.Identity.Web library isn't required in your web app for basic authentication/authorization or to authenticate requests with Microsoft Graph. It's possible to [securely call downstream APIs](/en-us/azure/app-service/tutorial-auth-aad#call-api-securely-from-server-code) with only the App Service authentication/authorization module enabled.
+The Microsoft.Identity.Web library isn't required in your web app for basic authentication/authorization or to authenticate requests with Microsoft Graph. It's possible to [securely call downstream APIs](https://learn.microsoft.com/en-us/azure/app-service/tutorial-auth-aad#call-api-securely-from-server-code) with only the App Service authentication/authorization module enabled.
 
-However, the App Service authentication/authorization is designed for more basic authentication scenarios. For more complex scenarios (handling custom claims, for example), you need the Microsoft.Identity.Web library or [Microsoft Authentication Library](msal-overview). There's a little more setup and configuration work in the beginning, but the Microsoft.Identity.Web library can run alongside the App Service authentication/authorization module. Later, when your web app needs to handle more complex scenarios, you can disable the App Service authentication/authorization module and Microsoft.Identity.Web will already be a part of your app.
+However, the App Service authentication/authorization is designed for more basic authentication scenarios. For more complex scenarios (handling custom claims, for example), you need the Microsoft.Identity.Web library or [Microsoft Authentication Library](msal-overview.md). There's a little more setup and configuration work in the beginning, but the Microsoft.Identity.Web library can run alongside the App Service authentication/authorization module. Later, when your web app needs to handle more complex scenarios, you can disable the App Service authentication/authorization module and Microsoft.Identity.Web will already be a part of your app.
 
 ### Install client library packages
 
@@ -368,4 +368,4 @@ getAuthenticatedClient = (accessToken) => {
 
 ## Clean up resources
 
-If you're finished with this tutorial and no longer need the web app or associated resources, [clean up the resources you created](multi-service-web-app-clean-up-resources).
+If you're finished with this tutorial and no longer need the web app or associated resources, [clean up the resources you created](multi-service-web-app-clean-up-resources.md).

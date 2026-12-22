@@ -42,7 +42,7 @@ This article describes technical concepts to explain how Microsoft Entra certifi
 
 The following figure depicts what happens when a user tries to sign in to an application in a tenant that has Microsoft Entra CBA configured.
 
-![Diagram that shows an overview of the steps in Microsoft Entra certificate-based authentication.](media/concept-certificate-based-authentication-technical-deep-dive/how-it-works.png)
+![Diagram that shows an overview of the steps in Microsoft Entra certificate-based authentication.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/how-it-works.png)
 
 The following steps summarize the Microsoft Entra CBA process:
 
@@ -50,21 +50,21 @@ The following steps summarize the Microsoft Entra CBA process:
 2. If the user isn't already signed in, they're redirected to the Microsoft Entra ID user sign-in page at `https://login.microsoftonline.com/`.
 3. They enter their username on the Microsoft Entra sign-in page, and then select **Next**. Microsoft Entra ID completes home realm discovery by using the tenant name. It uses the username to look up the user in the tenant.
 
-    ![Screenshot that shows the sign-in page for the MyApps portal.](media/concept-certificate-based-authentication-technical-deep-dive/sign-in.png)
+    ![Screenshot that shows the sign-in page for the MyApps portal.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/sign-in.png)
 4. Microsoft Entra ID checks whether CBA is set up for the tenant. If CBA is set up, the user sees a link to **Use a certificate or smart card** on the password page. If the user doesn't see the sign-in link, make sure that CBA is set up for the tenant.
 
-    For more information, see [How do we turn on Microsoft Entra CBA?](certificate-based-authentication-faq#how-do-we-turn-on-microsoft-entra-cba-).
+    For more information, see [How do we turn on Microsoft Entra CBA?](certificate-based-authentication-faq.md#how-do-we-turn-on-microsoft-entra-cba-).
 
     Note
 
     If CBA is set up for the tenant, all users see the **Use a certificate or smart card** link on the password sign-in page. However, only users who are in scope for CBA can successfully authenticate for an application that uses Microsoft Entra ID as their identity provider.
 
-    ![Screenshot that shows the option to use a certificate or smart card.](media/concept-certificate-based-authentication-technical-deep-dive/sign-in-cert.png)
+    ![Screenshot that shows the option to use a certificate or smart card.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/sign-in-cert.png)
 
     If you make other authentication methods available, like phone sign-in or security keys, your users might see a different sign-in dialog.
 
-    ![Screenshot that shows the sign-in dialog if FIDO2 authentication is also available.](media/concept-certificate-based-authentication-technical-deep-dive/sign-in-alt.png)
-5. After the user selects CBA, the client redirects to the certificate authentication endpoint. For public Microsoft Entra ID, the certificate authentication endpoint is `https://certauth.login.microsoftonline.com`. For [Azure Government](/en-us/azure/azure-government/compare-azure-government-global-azure#guidance-for-developers), the certificate authentication endpoint is `https://certauth.login.microsoftonline.us`.
+    ![Screenshot that shows the sign-in dialog if FIDO2 authentication is also available.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/sign-in-alt.png)
+5. After the user selects CBA, the client redirects to the certificate authentication endpoint. For public Microsoft Entra ID, the certificate authentication endpoint is `https://certauth.login.microsoftonline.com`. For [Azure Government](https://learn.microsoft.com/en-us/azure/azure-government/compare-azure-government-global-azure#guidance-for-developers), the certificate authentication endpoint is `https://certauth.login.microsoftonline.us`.
 
     The endpoint performs Transport Layer Security (TLS) mutual authentication and requests the client certificate as part of the TLS handshake. An entry for this request appears in the sign-in log.
 
@@ -77,9 +77,9 @@ The following steps summarize the Microsoft Entra CBA process:
     Unless access is allowed, CBA fails if you turn on issuer hints.
 6. Microsoft Entra ID requests a client certificate. The user selects the client certificate, and then selects **OK**.
 
-    [![Screenshot that shows the certificate picker.](media/concept-certificate-based-authentication-technical-deep-dive/cert-picker.png)](media/concept-certificate-based-authentication-technical-deep-dive/cert-picker.png#lightbox)
-7. Microsoft Entra ID verifies the certificate revocation list (CRL) to make sure that the certificate isn't revoked and that it's valid. Microsoft Entra ID identifies the user by using the [username binding configured](how-to-certificate-based-authentication#step-4-configure-username-binding-policy) on the tenant to map the certificate field value to the user attribute value.
-8. If a unique user is found via a Microsoft Entra Conditional Access policy that requires multifactor authentication (MFA) and the [certificate authentication binding rule](how-to-certificate-based-authentication#step-3-configure-an-authentication-binding-policy) satisfies MFA, Microsoft Entra ID signs in the user immediately. If MFA is required but the certificate satisfies only a single factor, if the user is already registered, passwordless sign-in and FIDO2 are offered as second factors.
+    [![Screenshot that shows the certificate picker.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/cert-picker.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/cert-picker.png#lightbox)
+7. Microsoft Entra ID verifies the certificate revocation list (CRL) to make sure that the certificate isn't revoked and that it's valid. Microsoft Entra ID identifies the user by using the [username binding configured](how-to-certificate-based-authentication.md#step-4-configure-username-binding-policy) on the tenant to map the certificate field value to the user attribute value.
+8. If a unique user is found via a Microsoft Entra Conditional Access policy that requires multifactor authentication (MFA) and the [certificate authentication binding rule](how-to-certificate-based-authentication.md#step-3-configure-an-authentication-binding-policy) satisfies MFA, Microsoft Entra ID signs in the user immediately. If MFA is required but the certificate satisfies only a single factor, if the user is already registered, passwordless sign-in and FIDO2 are offered as second factors.
 9. Microsoft Entra ID completes the sign-in process by sending a primary refresh token back to indicate successful sign-in.
 
 If user sign-in is successful, the user can access the application.
@@ -90,19 +90,19 @@ Issuer hints send back a *trusted CA* indicator as part of the TLS handshake. Th
 
 ### Turn on issuer hints
 
-To turn on issuer hints, select the **Issuer Hints** checkbox. An [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator) should select **I Acknowledge** after making sure that the proxy that has TLS inspection set up is updated correctly, and then save the changes.
+To turn on issuer hints, select the **Issuer Hints** checkbox. An [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator) should select **I Acknowledge** after making sure that the proxy that has TLS inspection set up is updated correctly, and then save the changes.
 
 Note
 
 If your organization has firewalls or proxies that use TLS inspection, acknowledge that you turned off TLS inspection of the CA endpoint that is capable of matching any name under `[*.]certauth.login.microsoftonline.com`, customized according to the specific proxy in use.
 
-[![Screenshot that shows how to turn on issuer hints.](media/concept-certificate-based-authentication-technical-deep-dive/issuer-hints.png)](media/concept-certificate-based-authentication-technical-deep-dive/issuer-hints.png#lightbox)
+[![Screenshot that shows how to turn on issuer hints.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/issuer-hints.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/issuer-hints.png#lightbox)
 
 Note
 
 After you turn on issuer hints, the CA URL has the format `t<tenantId>.certauth.login.microsoftonline.com`.
 
-![Screenshot that shows the certificate picker after you turn on issuer hints.](media/concept-certificate-based-authentication-technical-deep-dive/issuer-hints-picker.png)
+![Screenshot that shows the certificate picker after you turn on issuer hints.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/issuer-hints-picker.png)
 
 ### CA trust store update propagation
 
@@ -110,7 +110,7 @@ After you turn on issuer hints and add, update, or delete CAs from the trust sto
 
 Users can't authenticate by using certificates that are issued by new CAs until hints are propagated. Users see the following error message when CA trust store updates are being propagated:
 
-![Screenshot that shows the error users see if updates are in progress.](media/concept-certificate-based-authentication-technical-deep-dive/propagation-error.png)
+![Screenshot that shows the error users see if updates are in progress.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/propagation-error.png)
 
 ## MFA with single-factor CBA
 
@@ -118,16 +118,16 @@ Microsoft Entra CBA qualifies for both first-factor authentication and second-fa
 
 Here are some supported combinations:
 
-- CBA (first factor) and [passkeys](how-to-enable-authenticator-passkey) (second factor)
-- CBA (first factor) and [passwordless phone sign-in](howto-authentication-passwordless-phone#enable-passwordless-phone-sign-in-authentication-methods) (second factor)
-- CBA (first factor) and [FIDO2 security keys](howto-authentication-passwordless-security-key-windows) (second factor)
+- CBA (first factor) and [passkeys](how-to-enable-authenticator-passkey.md) (second factor)
+- CBA (first factor) and [passwordless phone sign-in](howto-authentication-passwordless-phone.md#enable-passwordless-phone-sign-in-authentication-methods) (second factor)
+- CBA (first factor) and [FIDO2 security keys](howto-authentication-passwordless-security-key-windows.md) (second factor)
 - Password (first factor) and CBA (second factor)
 
 Users must have a way to get MFA and register passwordless sign-in or FIDO2 in advance of signing in by using Microsoft Entra CBA.
 
 Important
 
-A user is considered MFA capable if their username appears in the CBA method settings. In this scenario, the user can't use their identity as part of their authentication to register other available methods. Make sure that users without a valid certificate aren't included in the CBA method settings. For more information about how authentication works, see [Microsoft Entra multifactor authentication](concept-mfa-howitworks).
+A user is considered MFA capable if their username appears in the CBA method settings. In this scenario, the user can't use their identity as part of their authentication to register other available methods. Make sure that users without a valid certificate aren't included in the CBA method settings. For more information about how authentication works, see [Microsoft Entra multifactor authentication](concept-mfa-howitworks.md).
 
 ## Options to get MFA capability with CBA enabled
 
@@ -156,18 +156,18 @@ If the CBA-capable user can't use a multifactor certificate, such as if they're 
 
 For passwordless phone sign-in to work, first turn off legacy notification through mobile app for the user.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
-2. Complete the steps described in [Enable passwordless phone sign-in authentication](howto-authentication-passwordless-phone#enable-passwordless-phone-sign-in-authentication-methods).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
+2. Complete the steps described in [Enable passwordless phone sign-in authentication](howto-authentication-passwordless-phone.md#enable-passwordless-phone-sign-in-authentication-methods).
 
     Important
 
     Make sure that you select the **Passwordless** option. For any groups you add to passwordless phone sign-in, you must change the value for **Authentication mode** to **Passwordless**. If you select **Any**, CBA and passwordless sign-in don't work.
 3. Select **Entra ID** &gt; **Multifactor authentication** &gt; **Additional cloud-based multifactor authentication settings**.
 
-    ![Screenshot that shows how to configure the MFA settings.](media/concept-certificate-based-authentication-technical-deep-dive/configure.png)
+    ![Screenshot that shows how to configure the MFA settings.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/configure.png)
 4. Under **Verification options**, clear the **Notification through mobile app** checkbox, and then select **Save**.
 
-    ![Screenshot that shows how to remove the notification through mobile app option.](media/concept-certificate-based-authentication-technical-deep-dive/clear-notification.png)
+    ![Screenshot that shows how to remove the notification through mobile app option.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/clear-notification.png)
 
 ## MFA authentication flow by using single-factor certificates and passwordless sign-in
 
@@ -175,24 +175,24 @@ Consider an example of a user who has a single-factor certificate and is configu
 
 1. Enter your user principal name (UPN), and then select **Next**.
 
-    ![Screenshot that shows how to enter a user principal name.](media/concept-certificate-based-authentication-technical-deep-dive/user-principal-name.png)
+    ![Screenshot that shows how to enter a user principal name.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/user-principal-name.png)
 2. Select **Use a certificate or smart card**.
 
-    ![Screenshot that shows how to sign in with a certificate.](media/concept-certificate-based-authentication-technical-deep-dive/sign-in-cert.png)
+    ![Screenshot that shows how to sign in with a certificate.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/sign-in-cert.png)
 
     If you make other authentication methods available, like phone sign-in or security keys, your users might see a different sign-in dialog.
 
-    ![Screenshot that shows an alternative way to sign in with a certificate.](media/concept-certificate-based-authentication-technical-deep-dive/sign-in-alt.png)
+    ![Screenshot that shows an alternative way to sign in with a certificate.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/sign-in-alt.png)
 3. In the client certificate picker, select the correct user certificate, and then select **OK**.
 
-    ![Screenshot that shows how to select a certificate.](media/concept-certificate-based-authentication-technical-deep-dive/cert-picker.png)
+    ![Screenshot that shows how to select a certificate.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/cert-picker.png)
 4. Because the certificate is configured to be the strength of single-factor authentication, you need a second factor to meet MFA requirements. Available second factors are shown in the sign-in dialog. In this case, it's passwordless sign-in. Select **Approve a request on my Microsoft Authenticator app**.
 
-    ![Screenshot that shows completing a second-factor request.](media/concept-certificate-based-authentication-technical-deep-dive/second-factor-request.png)
-5. You get a notification on your phone. Select **Approve sign-in?**. ![Screenshot that shows the phone approval request.](media/concept-certificate-based-authentication-technical-deep-dive/approve.png)
+    ![Screenshot that shows completing a second-factor request.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/second-factor-request.png)
+5. You get a notification on your phone. Select **Approve sign-in?**. ![Screenshot that shows the phone approval request.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/approve.png)
 6. In Microsoft Authenticator, enter the number you see in the browser or app.
 
-    [![Screenshot that shows a number match.](media/concept-certificate-based-authentication-technical-deep-dive/number.png)](media/concept-certificate-based-authentication-technical-deep-dive/number.png#lightbox)
+    [![Screenshot that shows a number match.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/number.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/number.png#lightbox)
 7. Select **Yes**, and you can authenticate and sign in.
 
 ## Authentication binding policy
@@ -247,7 +247,7 @@ The username binding policy helps validate the certificate of the user. By defau
 
 Microsoft Entra support seven methods for using certificate bindings. In general, mapping types are considered high affinity if they're based on identifiers that you can't reuse, such as `SubjectKeyIdentifier` (`SKI`) or `SHA1PublicKey`. These identifiers convey a higher assurance that only a single certificate can be used to authenticate a user.
 
-Mapping types based on usernames and email addresses are considered low affinity. Microsoft Entra ID implements three mappings that are considered low-affinity based on reusable identifiers. The others are considered high-affinity bindings. For more information, see [`certificateUserIds`](concept-certificate-based-authentication-certificateuserids).
+Mapping types based on usernames and email addresses are considered low affinity. Microsoft Entra ID implements three mappings that are considered low-affinity based on reusable identifiers. The others are considered high-affinity bindings. For more information, see [`certificateUserIds`](concept-certificate-based-authentication-certificateuserids.md).
 
 | Certificate mapping field | Examples of values in`certificateUserIds` | User object attributes | Type |
 | --- | --- | --- | --- |
@@ -261,7 +261,7 @@ Mapping types based on usernames and email addresses are considered low affinity
 
 Important
 
-You can use the [`CertificateBasedAuthentication` PowerShell module](concept-certificate-based-authentication-certificateuserids#how-to-find-the-correct-certificateuserids-values-for-a-user-from-the-end-user-certificate-using-powershell-module) to find the correct `certificateUserIds` value for a user in a certificate.
+You can use the [`CertificateBasedAuthentication` PowerShell module](concept-certificate-based-authentication-certificateuserids.md#how-to-find-the-correct-certificateuserids-values-for-a-user-from-the-end-user-certificate-using-powershell-module) to find the correct `certificateUserIds` value for a user in a certificate.
 
 ### Define and override affinity binding
 
@@ -435,38 +435,38 @@ An admin can use CA scoping to define rules that associate a CA (identified by i
 
 ### Set up the CA scoping feature
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Go to **Entra ID** &gt; **Authentication methods** &gt; **Certificate-based authentication**.
 3. Under **Configure**, go to **Certificate issuer scoping policy**.
 
-    ![Screenshot that shows CA scoping policy.](media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-config.png)
+    ![Screenshot that shows CA scoping policy.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-config.png)
 4. Select **Add rule**.
 
-    ![Screenshot that shows how to add a CA scoping rule.](media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-add-rule.png)
+    ![Screenshot that shows how to add a CA scoping rule.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-add-rule.png)
 5. Select **Filter CAs by PKI**.
 
     **Classic CAs** shows all the CAs from the classic CA store. Selecting a specific PKI shows all the CAs from the selected PKI.
 6. Select a PKI.
 
-    ![Screenshot that shows the CA scoping PKI filter.](media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-pki-filter.png)
+    ![Screenshot that shows the CA scoping PKI filter.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-pki-filter.png)
 7. The **Certificate issuer** list shows all the CAs from the selected PKI. Select a CA to create a scope rule.
 
-    ![Screenshot that shows how to select a CA in CA scoping.](media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-select-cert.png)
+    ![Screenshot that shows how to select a CA in CA scoping.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-select-cert.png)
 8. Select **Add group**.
 
-    ![Screenshot that shows the add group option in CA scoping.](media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-add-group.png)
+    ![Screenshot that shows the add group option in CA scoping.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-add-group.png)
 9. Select a group.
 
-    ![Screenshot that shows the select group option in CA scoping.](media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-select-group.png)
+    ![Screenshot that shows the select group option in CA scoping.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-select-group.png)
 10. Select **Add** to save the rule.
 
-    ![Screenshot that shows the save rule option in CA scoping.](media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-save-rule.png)
+    ![Screenshot that shows the save rule option in CA scoping.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-save-rule.png)
 11. Select the **I Acknowledge** checkbox, and then select **Save**.
 
-    ![Screenshot that shows the save CBA configuration option in CA scoping.](media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-save-cbaconfig.png)
+    ![Screenshot that shows the save CBA configuration option in CA scoping.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-save-cbaconfig.png)
 12. To edit or delete a CA scoping policy, select "..." on the rule row. To edit the rule, select **Edit**. To delete the rule, select **Delete**.
 
-    ![Screenshot that shows how to edit or delete in CA scoping.](media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-policy-edit-delete.png)
+    ![Screenshot that shows how to edit or delete in CA scoping.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-policy-edit-delete.png)
 
 ### Known limitations
 
@@ -479,28 +479,28 @@ An admin can use CA scoping to define rules that associate a CA (identified by i
 
 - The sign-in log shows success. On the **Additional Details** tab, the SKI of the CA from the scoping policy rule appears.
 
-    ![Screenshot that shows a CA scoping rule sign-in log success.](media/concept-certificate-based-authentication-technical-deep-dive/sign-in-log-success.png)
+    ![Screenshot that shows a CA scoping rule sign-in log success.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/sign-in-log-success.png)
 - When a CBA fails due to a CA scoping rule, the **Basic info** tab in the sign-in log shows the error code **500189**.
 
-    ![Screenshot that shows a CA scoping sign-in log error.](media/concept-certificate-based-authentication-technical-deep-dive/sign-in-log-error.png)
+    ![Screenshot that shows a CA scoping sign-in log error.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/sign-in-log-error.png)
 
     End users see the following error message:
 
-    [![Screenshot that shows a CA scoping user error.](media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-policy-user-error.png)](media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-policy-user-error.png#lightbox)
+    [![Screenshot that shows a CA scoping user error.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-policy-user-error.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/ca-scoping-policy-user-error.png#lightbox)
 
 ## How CBA works with a Conditional Access authentication strength policy
 
 You can use the built-in Microsoft Entra *Phishing-resistant MFA* authentication strength to create a Conditional Access authentication policy that specifies to use CBA to access a resource. The policy allows only authentication methods that are phishing-resistant, like CBA, FIDO2 security keys, and Windows Hello for Business.
 
-You can also create a custom authentication strength to allow only CBA to access sensitive resources. You can allow CBA as single-factor authentication, MFA, or both. For more information, see [Conditional Access authentication strength](concept-authentication-strengths).
+You can also create a custom authentication strength to allow only CBA to access sensitive resources. You can allow CBA as single-factor authentication, MFA, or both. For more information, see [Conditional Access authentication strength](concept-authentication-strengths.md).
 
 ### CBA strength with advanced options
 
-In the CBA method policy, an Authentication Policy Administrator can determine the strength of the certificate by using an authentication binding policy on the CBA method. Now you can require a specific certificate to be used based on issuer and policy OIDs when users perform CBA to access certain sensitive resources. When you create a custom authentication strength, go to **Advanced options**. The feature provides a more precise configuration to determine the certificates and users that can access resources. For more information, see [Advanced options for Conditional Access authentication strength](concept-authentication-strength-advanced-options).
+In the CBA method policy, an Authentication Policy Administrator can determine the strength of the certificate by using an authentication binding policy on the CBA method. Now you can require a specific certificate to be used based on issuer and policy OIDs when users perform CBA to access certain sensitive resources. When you create a custom authentication strength, go to **Advanced options**. The feature provides a more precise configuration to determine the certificates and users that can access resources. For more information, see [Advanced options for Conditional Access authentication strength](concept-authentication-strength-advanced-options.md).
 
 ## Sign-in logs
 
-Sign-in logs provide information about sign-ins and how your resources are used in the organization. For more information, see [Sign-in logs in Microsoft Entra ID](../monitoring-health/concept-sign-ins).
+Sign-in logs provide information about sign-ins and how your resources are used in the organization. For more information, see [Sign-in logs in Microsoft Entra ID](../monitoring-health/concept-sign-ins.md).
 
 Next, consider two scenarios. In one scenario, the certificate satisfies single-factor authentication. In the second scenario, the certificate satisfies MFA.
 
@@ -510,7 +510,7 @@ Configure the user binding policy by mapping **Subject Alternative Name** and **
 
 The user certificate should be configured like the example shown in this screenshot:
 
-![Screenshot that shows the user certificate.](media/concept-certificate-based-authentication-technical-deep-dive/user-certificate.png)
+![Screenshot that shows the user certificate.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/user-certificate.png)
 
 ### Troubleshoot sign-in issues with dynamic variables in sign-in logs
 
@@ -518,13 +518,13 @@ Although sign-in logs typically provide all the information you need to debug a 
 
 For example, the failure reason in the sign-in logs might show `"The Certificate Revocation List (CRL) failed signature validation. Expected Subject Key Identifier <expectedSKI> doesn't match CRL Authority Key <crlAK>. Request your tenant administrator to check the CRL configuration."` In this scenario,`<expectedSKI>` and `<crlAKI>` aren't populated with correct values.
 
-When user sign-in with CBA fails, you can copy the log details from the **More Details** link on the error page. For more information, see [Understanding the CBA error page](concept-certificate-based-authentication-technical-deep-dive#cba-error-page).
+When user sign-in with CBA fails, you can copy the log details from the **More Details** link on the error page. For more information, see [Understanding the CBA error page](concept-certificate-based-authentication-technical-deep-dive.md#cba-error-page).
 
 ### Test single-factor authentication
 
 For the first test scenario, configure the authentication policy where the `IssuerAndSubject` rule satisfies single-factor authentication.
 
-[![Screenshot that shows the Authentication policy configuration and single-factor authentication required.](media/concept-certificate-based-authentication-technical-deep-dive/single-factor.png)](media/concept-certificate-based-authentication-technical-deep-dive/single-factor.png#lightbox)
+[![Screenshot that shows the Authentication policy configuration and single-factor authentication required.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/single-factor.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/single-factor.png#lightbox)
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as the test user by using CBA. The authentication policy is set where the `IssuerAndSubject` rule satisfies single-factor authentication.
 2. Search for and then select **Sign-in logs**.
@@ -533,40 +533,40 @@ For the first test scenario, configure the authentication policy where the `Issu
 
     The first entry requests the X.509 certificate from the user. The **Interrupted** status means that Microsoft Entra ID validated that CBA is set up for the tenant. A certificate is requested for authentication.
 
-    [![Screenshot that shows single-factor authentication entry in the sign-in logs.](media/concept-certificate-based-authentication-technical-deep-dive/entry-one.png)](media/concept-certificate-based-authentication-technical-deep-dive/entry-one.png#lightbox)
+    [![Screenshot that shows single-factor authentication entry in the sign-in logs.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/entry-one.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/entry-one.png#lightbox)
 
     **Activity Details** shows that the request is part of the expected sign-in flow in which the user selects a certificate.
 
-    ![Screenshot that shows activity details in the sign-in logs.](media/concept-certificate-based-authentication-technical-deep-dive/cert-activity-details.png)
+    ![Screenshot that shows activity details in the sign-in logs.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/cert-activity-details.png)
 
     **Additional Details** shows the certificate information.
 
-    ![Screenshot that shows multifactor additional details in the sign-in logs.](media/concept-certificate-based-authentication-technical-deep-dive/additional-details.png)
+    ![Screenshot that shows multifactor additional details in the sign-in logs.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/additional-details.png)
 
     The other entries show that the authentication is complete, a primary refresh token is sent back to the browser, and the user is granted access to the resource.
 
-    [![Screenshot that shows a refresh token entry in the sign-in logs.](media/concept-certificate-based-authentication-technical-deep-dive/refresh-token.png)](media/concept-certificate-based-authentication-technical-deep-dive/refresh-token.png#lightbox)
+    [![Screenshot that shows a refresh token entry in the sign-in logs.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/refresh-token.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/refresh-token.png#lightbox)
 
 ### Test MFA
 
 For the next test scenario, configure the authentication policy where the `policyOID` rule satisfies MFA.
 
-[![Screenshot that shows the Authentication policy configuration showing MFA required.](media/concept-certificate-based-authentication-technical-deep-dive/multifactor.png)](media/concept-certificate-based-authentication-technical-deep-dive/multifactor.png#lightbox)
+[![Screenshot that shows the Authentication policy configuration showing MFA required.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/multifactor.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/multifactor.png#lightbox)
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) by using CBA. Because the policy was set to satisfy MFA, the user sign-in is successful without a second factor.
 2. Search for and then select **Sign-ins**.
 
     Several entries in the sign-in logs appear, including an entry with an **Interrupted** status.
 
-    [![Screenshot that shows several entries in the sign-in logs.](media/concept-certificate-based-authentication-technical-deep-dive/several-entries.png)](media/concept-certificate-based-authentication-technical-deep-dive/several-entries.png#lightbox)
+    [![Screenshot that shows several entries in the sign-in logs.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/several-entries.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/several-entries.png#lightbox)
 
     **Activity Details** shows that the request is part of the expected sign-in flow in which the user selects a certificate.
 
-    ![Screenshot that shows second-factor sign-in details in the sign-in logs.](media/concept-certificate-based-authentication-technical-deep-dive/mfacert-activity-details.png)
+    ![Screenshot that shows second-factor sign-in details in the sign-in logs.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/mfacert-activity-details.png)
 
     The entry with an **Interrupted** status displays more diagnostic information on the **Additional Details** tab.
 
-    ![Screenshot that shows interrupted attempt details in the sign-in logs.](media/concept-certificate-based-authentication-technical-deep-dive/interrupted-user-details.png)
+    ![Screenshot that shows interrupted attempt details in the sign-in logs.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/interrupted-user-details.png)
 
     The following table has a description of each field.
 
@@ -582,38 +582,38 @@ For the next test scenario, configure the authentication policy where the `polic
 
 CBA might fail for multiple reasons. Examples include an invalid certificate, the user selected the wrong certificate or an expired certificate, or a CRL issue occurs. When certificate validation fails, the user sees this error message:
 
-![Screenshot that shows a certificate validation error.](media/concept-certificate-based-authentication-technical-deep-dive/validation-error.png)
+![Screenshot that shows a certificate validation error.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/validation-error.png)
 
 If CBA fails on a browser, even if the failure is because you cancel the certificate picker, close the browser session. Open a new session to try CBA again. A new session is required because browsers cache certificates. When CBA is retried, the browser sends a cached certificate during the TLS challenge, which then causes sign-in failure and the validation error.
 
 1. To get logging information to send to an Authentication Policy Administrator for more information from the sign-in logs, select **More details**.
 
-    ![Screenshot that shows error details.](media/concept-certificate-based-authentication-technical-deep-dive/details.png)
+    ![Screenshot that shows error details.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/details.png)
 2. Select **Other ways to sign in** and try other available authentication methods to sign in.
 
-    ![Screenshot that shows a new sign-in attempt.](media/concept-certificate-based-authentication-technical-deep-dive/new-sign-in.png)
+    ![Screenshot that shows a new sign-in attempt.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/new-sign-in.png)
 
 ## Reset the certificate choice in Microsoft Edge
 
-The Microsoft Edge browser added a feature that [resets the certificate selection without restarting the browser](concept-certificate-based-authentication-technical-deep-dive#reset-the-certificate-choice-in-microsoft-edge).
+The Microsoft Edge browser added a feature that [resets the certificate selection without restarting the browser](concept-certificate-based-authentication-technical-deep-dive.md#reset-the-certificate-choice-in-microsoft-edge).
 
 The user completes the following steps:
 
 1. When CBA fails, the error page appears.
 
-    ![Screenshot that shows a certificate validation error.](media/concept-certificate-based-authentication-technical-deep-dive/validation-error.png)
+    ![Screenshot that shows a certificate validation error.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/validation-error.png)
 2. To the left of the address URL, select the lock icon, and then select **Your certificate choices**.
 
-    ![Screenshot that shows the Microsoft Edge browser certificate choice.](media/concept-certificate-based-authentication-technical-deep-dive/edge-certificate-choice.png)
+    ![Screenshot that shows the Microsoft Edge browser certificate choice.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/edge-certificate-choice.png)
 3. Select **Reset certificate choices**.
 
-    ![Screenshot that shows the Microsoft Edge browser certificate choice reset.](media/concept-certificate-based-authentication-technical-deep-dive/edge-certificate-choice-reset.png)
+    ![Screenshot that shows the Microsoft Edge browser certificate choice reset.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/edge-certificate-choice-reset.png)
 4. Select **Reset choices**.
 
-    ![Screenshot that shows the Microsoft Edge browser certificate choice reset acceptance.](media/concept-certificate-based-authentication-technical-deep-dive/edge-certificate-choice-reset-accept.png)
+    ![Screenshot that shows the Microsoft Edge browser certificate choice reset acceptance.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/edge-certificate-choice-reset-accept.png)
 5. Select **Other ways to sign in**.
 
-    ![Screenshot that shows a certificate validation error.](media/concept-certificate-based-authentication-technical-deep-dive/validation-error.png)
+    ![Screenshot that shows a certificate validation error.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-certificate-based-authentication-technical-deep-dive/validation-error.png)
 6. Select **Use a certificate or smart card** and continue with CBA authentication.
 
 ## CBA in MostRecentlyUsed methods
@@ -626,4 +626,4 @@ The MRU authentication method is set at the user level. If a user successfully s
 
 ## External identity support
 
-An external identity B2B guest user can use CBA on the home tenant. If the cross-tenant settings for the resource tenant are set up to trust MFA from the home tenant, the user's CBA on the home tenant is honored. For more information, see [Configure B2B collaboration cross-tenant access](../../external-id/cross-tenant-access-settings-b2b-collaboration). Currently, CBA on a resource tenant isn't supported.
+An external identity B2B guest user can use CBA on the home tenant. If the cross-tenant settings for the resource tenant are set up to trust MFA from the home tenant, the user's CBA on the home tenant is honored. For more information, see [Configure B2B collaboration cross-tenant access](../../external-id/cross-tenant-access-settings-b2b-collaboration.md). Currently, CBA on a resource tenant isn't supported.

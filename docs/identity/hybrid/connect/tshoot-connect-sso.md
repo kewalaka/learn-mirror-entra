@@ -51,7 +51,7 @@ This article helps you find troubleshooting information about common problems re
 - If a user is part of too many groups in Active Directory, the user's Kerberos ticket will likely be too large to process, and this will cause Seamless SSO to fail. Microsoft Entra HTTPS requests can have headers with a maximum size of 50 KB; Kerberos tickets need to be smaller than that limit to accommodate other Microsoft Entra artifacts (typically, 2 - 5 KB) such as cookies. Our recommendation is to reduce user's group memberships and try again.
 - If you're synchronizing 30 or more Active Directory forests, you can't enable Seamless SSO through Microsoft Entra Connect. As a workaround, you can manually enable the feature on your tenant.
 - Adding the Microsoft Entra service URL (`https://autologon.microsoftazuread-sso.com`) to the Trusted sites zone instead of the Local intranet zone *blocks users from signing in*.
-- Seamless SSO supports the AES256\_HMAC\_SHA1, AES128\_HMAC\_SHA1 and RC4\_HMAC\_MD5 encryption types for Kerberos. It's recommended that the encryption type for the AzureADSSOAcc$ account is set to AES256\_HMAC\_SHA1, or one of the AES types vs. RC4 for added security. The encryption type is stored on the msDS-SupportedEncryptionTypes attribute of the account in your Active Directory. If the AzureADSSOAcc$ account encryption type is set to RC4\_HMAC\_MD5, and you want to change it to one of the AES encryption types, please make sure that you first roll over the Kerberos decryption key of the AzureADSSOAcc$ account as explained in the [FAQ document](how-to-connect-sso-faq) under the relevant question, otherwise Seamless SSO won't happen.
+- Seamless SSO supports the AES256\_HMAC\_SHA1, AES128\_HMAC\_SHA1 and RC4\_HMAC\_MD5 encryption types for Kerberos. It's recommended that the encryption type for the AzureADSSOAcc$ account is set to AES256\_HMAC\_SHA1, or one of the AES types vs. RC4 for added security. The encryption type is stored on the msDS-SupportedEncryptionTypes attribute of the account in your Active Directory. If the AzureADSSOAcc$ account encryption type is set to RC4\_HMAC\_MD5, and you want to change it to one of the AES encryption types, please make sure that you first roll over the Kerberos decryption key of the AzureADSSOAcc$ account as explained in the [FAQ document](how-to-connect-sso-faq.md) under the relevant question, otherwise Seamless SSO won't happen.
 - If you have more than one forest with forest trust, enabling SSO in one of the forests, will enable SSO in all trusted forests. If you enable SSO in a forest where SSO is already enabled, you'll get an error saying that SSO is already enabled in the forest.
 - The policy that enables Seamless SSO has a 25600 char limit. This limit's for everything included in the policy, including the forest names you want Seamless SSO to be enabled on. You may hit the char limit if you have a high number of forests in your environment. If your forests have trust between them, it’s enough to enable Seamless SSO only on one forests. For example, if you have contoso.com and fabrikam.com and there’s trust between the two, you can enable Seamless SSO only on contoso.com and that will apply on fabrikam.com as well. This way, you can reduce the number of forests enabled in the policy and avoid hitting the policy char limit.
 
@@ -59,17 +59,17 @@ This article helps you find troubleshooting information about common problems re
 
 Ensure that the Seamless SSO feature is still **Enabled** on your tenant. You can check the status by going to the **Entra ID** &gt; **Entra Connect** &gt; **Connect Sync** pane in the [[Microsoft Entra admin center](https://entra.microsoft.com)](https://portal.azure.com/).
 
-![Screenshot of the Microsoft Entra admin center: Microsoft Entra Connect pane.](media/tshoot-connect-sso/sso10.png)
+![Screenshot of the Microsoft Entra admin center: Microsoft Entra Connect pane.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-sso/sso10.png)
 
 Click through to see all the AD forests that have been enabled for Seamless SSO.
 
-![Screenshot of the Microsoft Entra admin center: Seamless SSO pane.](media/tshoot-connect-sso/sso13.png)
+![Screenshot of the Microsoft Entra admin center: Seamless SSO pane.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-sso/sso13.png)
 
 ## Sign-in failure reasons in the [Microsoft Entra admin center](https://entra.microsoft.com) (needs a Premium license)
 
-If your tenant has a Microsoft Entra ID P1 or P2 license associated with it, you can also look at the [sign-in activity report](../../monitoring-health/concept-sign-ins) inside of Microsoft Entra ID in the [Microsoft Entra admin center](https://entra.microsoft.com).
+If your tenant has a Microsoft Entra ID P1 or P2 license associated with it, you can also look at the [sign-in activity report](../../monitoring-health/concept-sign-ins.md) inside of Microsoft Entra ID in the [Microsoft Entra admin center](https://entra.microsoft.com).
 
-![Screenshot of the Microsoft Entra admin center: Sign-ins report.](media/tshoot-connect-sso/sso9.png)
+![Screenshot of the Microsoft Entra admin center: Sign-ins report.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-sso/sso9.png)
 
 Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Sign-ins** in the [[Microsoft Entra admin center](https://entra.microsoft.com)](https://portal.azure.com/), and then select a specific user's sign-in activity. Look for the **SIGN-IN ERROR CODE** field. Map the value of that field to a failure reason and resolution by using the following table:
 
@@ -90,11 +90,11 @@ Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Sign-ins** in the [[M
 
 Use the following checklist to troubleshoot Seamless SSO problems:
 
-- If failures start after you enable Kerberos channel binding, check for TLS inspection and client CBT compatibility. See [Enable channel binding for Kerberos sign-in](../../authentication/kerberos-channel-binding#troubleshoot-failures-after-enforcement).
-- Ensure that the Seamless SSO feature is enabled in Microsoft Entra Connect. If you can't enable the feature (for example, due to a blocked port), ensure that you have all the [prerequisites](how-to-connect-sso-quick-start#step-1-check-the-prerequisites) in place.
-- If you have enabled both [Microsoft Entra join](../../devices/overview) and Seamless SSO on your tenant, ensure that the issue is not with Microsoft Entra join. SSO from Microsoft Entra join takes precedence over Seamless SSO if the device is both registered with Microsoft Entra ID and domain-joined. With SSO from Microsoft Entra join the user sees a sign-in tile that says "Connected to Windows".
+- If failures start after you enable Kerberos channel binding, check for TLS inspection and client CBT compatibility. See [Enable channel binding for Kerberos sign-in](../../authentication/kerberos-channel-binding.md#troubleshoot-failures-after-enforcement).
+- Ensure that the Seamless SSO feature is enabled in Microsoft Entra Connect. If you can't enable the feature (for example, due to a blocked port), ensure that you have all the [prerequisites](how-to-connect-sso-quick-start.md#step-1-check-the-prerequisites) in place.
+- If you have enabled both [Microsoft Entra join](../../devices/overview.md) and Seamless SSO on your tenant, ensure that the issue is not with Microsoft Entra join. SSO from Microsoft Entra join takes precedence over Seamless SSO if the device is both registered with Microsoft Entra ID and domain-joined. With SSO from Microsoft Entra join the user sees a sign-in tile that says "Connected to Windows".
 - Ensure that the Microsoft Entra URL (`https://autologon.microsoftazuread-sso.com`) is part of the user's Intranet zone settings.
-- Ensure that the corporate device is joined to the Active Directory domain. The device *doesn't* need to be [Microsoft Entra joined](../../devices/overview) for Seamless SSO to work.
+- Ensure that the corporate device is joined to the Active Directory domain. The device *doesn't* need to be [Microsoft Entra joined](../../devices/overview.md) for Seamless SSO to work.
 - Ensure that the user is logged on to the device through an Active Directory domain account.
 - Ensure that the user's account is from an Active Directory forest where Seamless SSO has been set up.
 - Ensure that the device is connected to the corporate network.

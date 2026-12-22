@@ -40,24 +40,24 @@ Microsoft Entra ID enforces a maximum limit of **15** certificate values on the 
 > 
 > *"The provisioned object is too large. Trim the number of attribute values on this object. The operation will be retried in the next synchronization cycle..."*
 
-The LargeObject error may be caused by other AD attributes. To confirm the cause is the userCertificate attribute, verify against the object either in on-premises AD or in the [Synchronization Service Manager Metaverse Search](how-to-connect-sync-service-manager-ui-mvsearch).
+The LargeObject error may be caused by other AD attributes. To confirm the cause is the userCertificate attribute, verify against the object either in on-premises AD or in the [Synchronization Service Manager Metaverse Search](how-to-connect-sync-service-manager-ui-mvsearch.md).
 
 To obtain the list of objects in your tenant with LargeObject errors, use one of the following methods:
 
-- If your tenant is enabled for Microsoft Entra Connect Health for sync, you can refer to the [Synchronization Error Report](how-to-connect-health-sync) provided.
-- The [Synchronization Service Manager Operations tab](how-to-connect-sync-service-manager-ui-operations) displays the list of objects with LargeObject errors if you select the latest Export to Microsoft Entra operation.
+- If your tenant is enabled for Microsoft Entra Connect Health for sync, you can refer to the [Synchronization Error Report](how-to-connect-health-sync.md) provided.
+- The [Synchronization Service Manager Operations tab](how-to-connect-sync-service-manager-ui-operations.md) displays the list of objects with LargeObject errors if you select the latest Export to Microsoft Entra operation.
 
 ## Mitigation options
 
 Until the LargeObject error is resolved, other attribute changes to the same object cannot be exported to Microsoft Entra ID. To resolve the error, you can consider the following options:
 
-- Upgrade Microsoft Entra Connect to build 1.1.524.0 or after. In Microsoft Entra Connect build 1.1.524.0, the out-of-box synchronization rules have been updated to not export attributes userCertificate and userSMIMECertificate if the attributes have more than 15 values. For details on how to upgrade Microsoft Entra Connect, refer to article [Microsoft Entra Connect: Upgrade from a previous version to the latest](how-to-upgrade-previous-version).
+- Upgrade Microsoft Entra Connect to build 1.1.524.0 or after. In Microsoft Entra Connect build 1.1.524.0, the out-of-box synchronization rules have been updated to not export attributes userCertificate and userSMIMECertificate if the attributes have more than 15 values. For details on how to upgrade Microsoft Entra Connect, refer to article [Microsoft Entra Connect: Upgrade from a previous version to the latest](how-to-upgrade-previous-version.md).
 - Implement an **outbound sync rule** in Microsoft Entra Connect that exports a **null value instead of the actual values for objects with more than 15 certificate values**. This option is suitable if you don't require any of the certificate values to be exported to Microsoft Entra ID for objects with more than 15 values. For details on how to implement this sync rule, refer to next section Implementing sync rule to limit export of userCertificate attribute.
-- Reduce the number of certificate values on the on-premises AD object (15 or less) by removing values that are no longer in use by your organization. This is suitable if expired or unused certificates are causing attribute bloat. You can use the cmdlet [Remove-ADSyncToolsExpiredCertificates](reference-connect-adsynctools#remove-adsynctoolsexpiredcertificates) to help find, backup, and delete expired certificates in your on-premises AD. Before deleting the certificates, it's recommended that you verify with the Public-Key-Infrastructure administrators in your organization.
+- Reduce the number of certificate values on the on-premises AD object (15 or less) by removing values that are no longer in use by your organization. This is suitable if expired or unused certificates are causing attribute bloat. You can use the cmdlet [Remove-ADSyncToolsExpiredCertificates](reference-connect-adsynctools.md#remove-adsynctoolsexpiredcertificates) to help find, backup, and delete expired certificates in your on-premises AD. Before deleting the certificates, it's recommended that you verify with the Public-Key-Infrastructure administrators in your organization.
 - Configure Microsoft Entra Connect to exclude the userCertificate attribute from being exported to Microsoft Entra ID. In general, we don't recommend this option since the attribute may be used by Microsoft Online Services to enable specific scenarios. In particular:
 
-    - The userCertificate attribute on the User object is used by Exchange Online and Outlook clients for message signing and encryption. To learn more about this feature, refer to article [S/MIME for message signing and encryption](/en-us/exchange/security-and-compliance/smime-exo/smime-exo).
-    - The userCertificate attribute on the Computer object is used by Microsoft Entra ID to allow Windows 10 on-premises domain-joined devices to connect to Microsoft Entra ID. To learn more about this feature, refer to article [Connect domain-joined devices to Microsoft Entra ID for Windows 10 experiences](../../devices/hybrid-join-plan).
+    - The userCertificate attribute on the User object is used by Exchange Online and Outlook clients for message signing and encryption. To learn more about this feature, refer to article [S/MIME for message signing and encryption](https://learn.microsoft.com/en-us/exchange/security-and-compliance/smime-exo/smime-exo).
+    - The userCertificate attribute on the Computer object is used by Microsoft Entra ID to allow Windows 10 on-premises domain-joined devices to connect to Microsoft Entra ID. To learn more about this feature, refer to article [Connect domain-joined devices to Microsoft Entra ID for Windows 10 experiences](../../devices/hybrid-join-plan.md).
 
 ## Implementing sync rule to limit export of userCertificate attribute
 

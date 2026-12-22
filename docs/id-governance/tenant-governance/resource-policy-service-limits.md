@@ -45,7 +45,7 @@ Resource policy limits apply to policy objects, policy content, request evaluati
 | Tenant | Policy assignments | 1,000. | Includes disabled assignments and assignments to built-in policies. Soft-deleted assignments don't count, but restoring them checks the quotas again. Exceeding the limit returns HTTP 400. |
 | Definition version | Live assignments per tenant | 1. | Disabling an assignment doesn't allow a second assignment. Update the existing assignment to change its settings. |
 | Policy definition | Top-level Rego entries | 50. | Includes metadata and helper rule results. Policy validation returns HTTP 400 if exceeded. |
-| Policy definition | Rego source size in UTF-8 | 1 MiB (1,048,576 bytes). | Oversized source returns HTTP 413. For line-formatting requirements, see [Format policy source](resource-policy-rego#format-policy-source). |
+| Policy definition | Rego source size in UTF-8 | 1 MiB (1,048,576 bytes). | Oversized source returns HTTP 413. For line-formatting requirements, see [Format policy source](resource-policy-rego.md#format-policy-source). |
 | Policy assignment | Serialized parameter values | 40 KiB (40,960 bytes). | Measured as compact UTF-8 JSON. Both submitted values and values after merging and applying defaults must fit. Exceeding the limit returns HTTP 413. |
 | Policy assignment | Serialized assignment size | 50 KiB (51,200 bytes). | Measured as compact UTF-8 JSON. Applies to the complete assignment after an update, not just changed properties. Exceeding the limit returns HTTP 413. |
 | Policy assignment evaluation | Distinct additional Microsoft Graph read paths | 2. | Covers both `applicable` and `deny` evaluations for one request. A different resource ID or query string counts as another path. See Additional read limits. |
@@ -72,7 +72,7 @@ Resource policy restricts the supported native Rego built-in functions. Only the
 
 Use the exact names and casing shown.
 
-Calls to disallowed native built-ins cause policy validation or loading errors, not a policy-compliance result. Replace those calls with permitted functions and [test the policy](resource-policy-test-troubleshoot) before assigning it.
+Calls to disallowed native built-ins cause policy validation or loading errors, not a policy-compliance result. Replace those calls with permitted functions and [test the policy](resource-policy-test-troubleshoot.md) before assigning it.
 
 Service-provided functions such as `fetchAsPolicy()` aren't native Rego built-ins. Their separate restrictions are described in Additional read limits.
 
@@ -84,7 +84,7 @@ For example, reading `/v1.0/applications/<id>?$select=displayName` twice uses on
 
 Across assignments, the same path counts once toward the request-wide limit of 10 paths. Each assignment still counts every invocation, including repeated paths, toward its five-call limit.
 
-For an example that processes a read response, see [Read additional Microsoft Graph data](resource-policy-rego#read-additional-microsoft-graph-data).
+For an example that processes a read response, see [Read additional Microsoft Graph data](resource-policy-rego.md#read-additional-microsoft-graph-data).
 
 ## Version history and deleted items
 
@@ -94,7 +94,7 @@ Soft-deleted definitions and assignments are retained for 30 days.
 
 Individual previous-version deletion is permanent and doesn't use the soft-delete retention period.
 
-For dependency handling, see [Update and retire resource policies](resource-policy-lifecycle).
+For dependency handling, see [Update and retire resource policies](resource-policy-lifecycle.md).
 
 ## API request throttling
 
@@ -104,12 +104,12 @@ These limits apply to management and explicit evaluation requests under `/admin/
 | --- | --- | --- |
 | Write policy definitions and assignments, or update configuration | 40 requests per 20 seconds | 2 requests per second |
 | Read policy definitions, assignments, and configuration | 60 requests per 20 seconds | 3 requests per second |
-| [evaluatePolicy](/en-us/graph/api/resourcepolicyroot-evaluatepolicy?view=graph-rest-beta&amp;preserve-view=true) | 100 requests per 20 seconds | 5 requests per second |
-| [evaluateAssignedPolicies](/en-us/graph/api/resourcepolicyroot-evaluateassignedpolicies?view=graph-rest-beta&amp;preserve-view=true) | 60 requests per 20 seconds | 3 requests per second |
+| [evaluatePolicy](https://learn.microsoft.com/en-us/graph/api/resourcepolicyroot-evaluatepolicy?view=graph-rest-beta&preserve-view=true) | 100 requests per 20 seconds | 5 requests per second |
+| [evaluateAssignedPolicies](https://learn.microsoft.com/en-us/graph/api/resourcepolicyroot-evaluateassignedpolicies?view=graph-rest-beta&preserve-view=true) | 60 requests per 20 seconds | 3 requests per second |
 
 Automatic policy evaluation on ordinary Microsoft Graph write requests doesn't count toward these limits.
 
-Throttled requests return HTTP 429. Wait for the interval in the `Retry-After` header before retrying. For more information, see [Microsoft Graph throttling guidance](/en-us/graph/throttling).
+Throttled requests return HTTP 429. Wait for the interval in the `Retry-After` header before retrying. For more information, see [Microsoft Graph throttling guidance](https://learn.microsoft.com/en-us/graph/throttling).
 
 ## Evaluation limits
 
@@ -125,4 +125,4 @@ If the body is too large, policy evaluation is skipped and enforced policies can
 
 Invalid simulated-response counts or oversized combined `data` values return HTTP 400. Correct the supplied responses and try again. Each simulated response must also fit within the additional-read response limit.
 
-Use [evaluation audit logs](resource-policy-logs) to investigate errors on real requests.
+Use [evaluation audit logs](resource-policy-logs.md) to investigate errors on real requests.

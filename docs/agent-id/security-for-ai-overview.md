@@ -54,7 +54,7 @@ Autonomous agents operate independently using their own identity, not a human us
 
 ### Agent's user account
 
-An agent's user account is an optional account that pairs 1:1 with an agent identity. It functions with human user characteristics, including persistent identities and access to organizational resources such as mailboxes, calendars, Teams channels, and documents. Use an agent's user account only when the agent must access systems that require a user object. An agent's user account doesn't replace the agent identity — both must exist. For more information, see [Agent's user accounts](agent-users).
+An agent's user account is an optional account that pairs 1:1 with an agent identity. It functions with human user characteristics, including persistent identities and access to organizational resources such as mailboxes, calendars, Teams channels, and documents. Use an agent's user account only when the agent must access systems that require a user object. An agent's user account doesn't replace the agent identity — both must exist. For more information, see [Agent's user accounts](agent-users.md).
 
 ### Security challenges
 
@@ -87,17 +87,17 @@ Agent security challenges manifest differently depending on the agent's purpose 
 
 ## Secure identities for AI agents
 
-AI agents require purpose-built identity constructs that differ from traditional application identities. [Microsoft Entra Agent ID](what-is-microsoft-entra-agent-id) provides an identity and security framework designed for AI agents.
+AI agents require purpose-built identity constructs that differ from traditional application identities. [Microsoft Entra Agent ID](what-is-microsoft-entra-agent-id.md) provides an identity and security framework designed for AI agents.
 
-![Diagram showing illustration of security for AI landscape with Microsoft Entra Agent ID.](media/security-for-ai-overview/microsoft-entra-agent-identities-diagram.png)
+![Diagram showing illustration of security for AI landscape with Microsoft Entra Agent ID.](https://learn.microsoft.com/en-us/entra/agent-id/media/security-for-ai-overview/microsoft-entra-agent-identities-diagram.png)
 
 Microsoft Entra Agent ID enables organizations to:
 
 - **Register and manage agents**: Create and manage agent identity blueprints as templates and agent identities as individual instances with parent-child relationships, enabling centralized metadata management and automatic organization into security collections.
-- **Assign secure, scalable identities**: The [Microsoft Entra Agent identity platform](what-is-agent-id-platform) provides the authentication and authorization foundation for agents. The [Microsoft Agent 365 registry](agent-registry-convergence) provides the broader agent inventory and metadata experience.
-- **Log and monitor identity activity**: Use Microsoft Entra sign-in and directory audit logs to investigate authentication and identity-management operations. Instrument the agent and its downstream services separately to observe application actions and results. See [Sign-in and audit logs for agents](sign-in-audit-logs-agents).
+- **Assign secure, scalable identities**: The [Microsoft Entra Agent identity platform](what-is-agent-id-platform.md) provides the authentication and authorization foundation for agents. The [Microsoft Agent 365 registry](agent-registry-convergence.md) provides the broader agent inventory and metadata experience.
+- **Log and monitor identity activity**: Use Microsoft Entra sign-in and directory audit logs to investigate authentication and identity-management operations. Instrument the agent and its downstream services separately to observe application actions and results. See [Sign-in and audit logs for agents](sign-in-audit-logs-agents.md).
 
-For more information about agent identities as identity constructs, including how they differ from application and user identities, see [What are agent identities?](what-are-agent-identities).
+For more information about agent identities as identity constructs, including how they differ from application and user identities, see [What are agent identities?](what-are-agent-identities.md).
 
 ## Control AI access with Zero Trust
 
@@ -111,7 +111,7 @@ Conditional Access enables organizations to define and enforce adaptive policies
 - Use real-time signals such as agent identity risk to control agent access to resources, with Microsoft Managed Policies providing a secure baseline by blocking high-risk agents.
 - Deploy Conditional Access policies at scale using custom security attributes, while still supporting fine-grained controls for individual agents.
 
-For more information, see [Conditional Access for agents](/en-us/entra/identity/conditional-access/agent-id).
+For more information, see [Conditional Access for agents](../identity/conditional-access/agent-id.md).
 
 ### Identity Protection for agents
 
@@ -121,7 +121,7 @@ Microsoft Entra ID Protection detects and blocks threats by flagging anomalous a
 - Provide risk signals to Conditional Access to enforce risk-based policies and session management controls.
 - Provide risk signals to inform agent discoverability and access, with automatic remediation of compromised agents using preconfigured policies.
 
-For more information, see [Identity Protection for agents](/en-us/entra/id-protection/concept-risky-agents).
+For more information, see [Identity Protection for agents](../id-protection/concept-risky-agents.md).
 
 ## Govern AI identities and permissions
 
@@ -130,12 +130,12 @@ As organizations deploy more AI agents, identity governance becomes critical to 
 - Govern agent identities at scale, from deployment to expiration.
 - Ensure sponsors and owners are assigned and maintained for each agent identity, preventing orphaned agent identities.
 - Enforce that agent access to resources is intentional, auditable, and time-bound through access packages.
-- Apply supported policy and governance controls at the [blueprint level](agent-blueprint). API permission inheritance is separate: fleets require consent and [explicit inheritance configuration](concept-inheritable-permissions), while single-instance agents receive grants directly.
-- Maintain a complete inventory of all agent identities through centralized discovery and management in the Microsoft Entra admin center and [Microsoft Graph](/en-us/graph/api/resources/agentidentity), preventing shadow AI and enabling organizations to track agents across the full lifecycle — from registration and credential management through deactivation and decommissioning.
+- Apply supported policy and governance controls at the [blueprint level](agent-blueprint.md). API permission inheritance is separate: fleets require consent and [explicit inheritance configuration](concept-inheritable-permissions.md), while single-instance agents receive grants directly.
+- Maintain a complete inventory of all agent identities through centralized discovery and management in the Microsoft Entra admin center and [Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/resources/agentidentity), preventing shadow AI and enabling organizations to track agents across the full lifecycle — from registration and credential management through deactivation and decommissioning.
 
-For more information, see [Identity governance for agents](/en-us/entra/id-governance/agent-id-governance-overview).
+For more information, see [Identity governance for agents](../id-governance/agent-id-governance-overview.md).
 
-For a general overview of Microsoft Entra ID Governance, see [What is Microsoft Entra ID Governance?](/en-us/entra/id-governance/identity-governance-overview).
+For a general overview of Microsoft Entra ID Governance, see [What is Microsoft Entra ID Governance?](../id-governance/identity-governance-overview.md).
 
 ## Secure AI services and automation
 
@@ -143,7 +143,7 @@ Many AI workloads run as applications, services, or automation pipelines rather 
 
 Microsoft Entra workload identities provide identity and access management for software workloads. Organizations can use managed identities and federated credentials to authenticate AI services without managing secrets.
 
-For more information, see [What are workload identities?](/en-us/entra/workload-id/workload-identities-overview).
+For more information, see [What are workload identities?](../workload-id/workload-identities-overview.md).
 
 ## Secure generative AI architectures
 
@@ -155,4 +155,4 @@ Network-level controls through Global Secure Access enforce consistent network s
 - Restrict file uploads and downloads using file-type policies to minimize risk, and automatically block and alert on malicious destinations using threat intelligence-based filtering.
 - Detect and block prompt injection attacks that attempt to manipulate agent behavior through malicious instructions.
 
-For more information, see [Secure Web and AI Gateway for agents](/en-us/entra/global-secure-access/concept-secure-web-ai-gateway-agents).
+For more information, see [Secure Web and AI Gateway for agents](../global-secure-access/concept-secure-web-ai-gateway-agents.md).

@@ -52,8 +52,8 @@ To help fight telephony fraud, B2C customers can take steps to improve security 
 - Use CAPTCHA to help distinguish between human users and automated bots
 - Review your telecom usage to make sure it matches the expected behavior from your users
 
-For more information, see [Securing phone-based MFA in B2C](/en-us/azure/active-directory-b2c/phone-based-mfa).
+For more information, see [Securing phone-based MFA in B2C](https://learn.microsoft.com/en-us/azure/active-directory-b2c/phone-based-mfa).
 
-In addition, you may sometimes encounter throttles because you're requesting traffic from a region that requires an opt-in. For more information, see [Regions that need to opt in for MFA telephony verification](concept-mfa-regional-opt-in).
+In addition, you may sometimes encounter throttles because you're requesting traffic from a region that requires an opt-in. For more information, see [Regions that need to opt in for MFA telephony verification](concept-mfa-regional-opt-in.md).
 
-For Microsoft Entra External ID, the default SMS verification for external tenants is disabled. To enable telephony traffic for a specific country code in your application, see [Regional opt-in for MFA telephony verification with external tenants](/en-us/entra/external-id/customers/how-to-region-code-opt-in).
+For Microsoft Entra External ID, the default SMS verification for external tenants is disabled. To enable telephony traffic for a specific country code in your application, see [Regional opt-in for MFA telephony verification with external tenants](../../external-id/customers/how-to-region-code-opt-in.md).

@@ -42,19 +42,19 @@ This article provides you with an overview of the **Conditional Access gap analy
 
 To use Azure Workbooks for Microsoft Entra ID, you need:
 
-- A Microsoft Entra tenant with a [Premium P1 license](../../fundamentals/get-started-premium)
+- A Microsoft Entra tenant with a [Premium P1 license](../../fundamentals/get-started-premium.md)
 - A Log Analytics workspace *and* access to that workspace
 - The appropriate roles for Azure Monitor *and* Microsoft Entra ID
 
 ### Log Analytics workspace
 
-You must create a [Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace)*before* you can use Microsoft Entra Workbooks. several factors determine access to Log Analytics workspaces. You need the right roles for the workspace *and* the resources sending the data.
+You must create a [Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace)*before* you can use Microsoft Entra Workbooks. several factors determine access to Log Analytics workspaces. You need the right roles for the workspace *and* the resources sending the data.
 
-For more information, see [Manage access to Log Analytics workspaces](/en-us/azure/azure-monitor/logs/manage-access).
+For more information, see [Manage access to Log Analytics workspaces](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/manage-access).
 
 ### Azure Monitor roles
 
-Azure Monitor provides [two built-in roles](/en-us/azure/azure-monitor/roles-permissions-security#monitoring-reader) for viewing monitoring data and editing monitoring settings. Azure role-based access control (RBAC) also provides two Log Analytics built-in roles that grant similar access.
+Azure Monitor provides [two built-in roles](https://learn.microsoft.com/en-us/azure/azure-monitor/roles-permissions-security#monitoring-reader) for viewing monitoring data and editing monitoring settings. Azure role-based access control (RBAC) also provides two Log Analytics built-in roles that grant similar access.
 
 - **View**:
 
@@ -78,13 +78,13 @@ Read only access allows you to view Microsoft Entra ID log data inside a workboo
 
     - Security Administrator
 
-For more information on Microsoft Entra built-in roles, see [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference).
+For more information on Microsoft Entra built-in roles, see [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference.md).
 
-For more information on the Log Analytics RBAC roles, see [Azure built-in roles](/en-us/azure/role-based-access-control/built-in-roles#log-analytics-contributor).
+For more information on the Log Analytics RBAC roles, see [Azure built-in roles](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#log-analytics-contributor).
 
 ## Description
 
-![Workbook category](media/workbook-conditional-access-gap-analyzer/workbook-category.png)
+![Workbook category](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/workbook-conditional-access-gap-analyzer/workbook-category.png)
 
 As an IT administrator, you want to make sure that only the right people can access your resources. Microsoft Entra Conditional Access helps you to accomplish this goal.
 
@@ -110,7 +110,7 @@ The workbook has four sections:
 - High risk sign-in events bypassing Conditional Access policies
 - Number of sign-ins by location that weren't affected by Conditional Access policies
 
-![Conditional Access coverage by location](media/workbook-conditional-access-gap-analyzer/conditianal-access-by-location.png)
+![Conditional Access coverage by location](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/workbook-conditional-access-gap-analyzer/conditianal-access-by-location.png)
 
 Each of these trends offers a breakdown of sign-ins to the user level, so that you can see which users per scenario are bypassing Conditional Access.
 
@@ -118,7 +118,7 @@ Each of these trends offers a breakdown of sign-ins to the user level, so that y
 
 This workbook supports setting a time range filter.
 
-![Time range filter](media/workbook-conditional-access-gap-analyzer/time-range.png)
+![Time range filter](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/workbook-conditional-access-gap-analyzer/time-range.png)
 
 ## Best practices
 

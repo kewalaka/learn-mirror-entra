@@ -39,15 +39,15 @@ Learn how to sign in users and access web APIs in your single-page apps with our
 
 ### Quickstart
 
-- [JavaScript](quickstart-single-page-app-sign-in)
-- [React](quickstart-single-page-app-sign-in)
-- [Angular](quickstart-single-page-app-sign-in)
-- [Blazor WebAssembly](quickstart-single-page-app-blazor-wasm-sign-in)
+- [JavaScript](quickstart-single-page-app-sign-in.md)
+- [React](quickstart-single-page-app-sign-in.md)
+- [Angular](quickstart-single-page-app-sign-in.md)
+- [Blazor WebAssembly](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-single-page-app-blazor-wasm-sign-in)
 
 ## Learn by building
 
 ### Tutorial
 
-- [JavaScript](tutorial-single-page-app-javascript-prepare-app)
-- [React](tutorial-single-page-app-react-prepare-app)
-- [Angular](tutorial-v2-angular-auth-code)
+- [JavaScript](tutorial-single-page-app-javascript-prepare-app.md)
+- [React](tutorial-single-page-app-react-prepare-app.md)
+- [Angular](https://learn.microsoft.com/en-us/entra/identity-platform/tutorial-v2-angular-auth-code)

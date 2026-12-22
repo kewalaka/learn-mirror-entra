@@ -61,11 +61,11 @@ Proofing and credential presentation are separate parts of the experience:
 
 The credential remains in the user's possession. Your application receives the claims the user presents, rather than receiving the proofing data directly from the partner. This supports data minimization, but presented claims can still contain personal data.
 
-The partner's proofing experience and credential requirements depend on your agreement with that partner. Work with the partner to establish onboarding requirements and a direct billing contract. For the canonical issuer and verifier flows, see [Integrate Verified ID APIs](../../verified-id/integration-guidance).
+The partner's proofing experience and credential requirements depend on your agreement with that partner. Work with the partner to establish onboarding requirements and a direct billing contract. For the canonical issuer and verifier flows, see [Integrate Verified ID APIs](../../verified-id/integration-guidance.md).
 
 ### External tenant setup
 
-For the External ID tenant configuration used with this pattern, see [Configure Microsoft Entra Verified ID in an external tenant](verified-id-setup-issuance-presentation). That article describes the supported setup method and external tenant limitations. The IDV partner is responsible for issuing the partner's identity credential; your application requests and verifies its presentation.
+For the External ID tenant configuration used with this pattern, see [Configure Microsoft Entra Verified ID in an external tenant](verified-id-setup-issuance-presentation.md). That article describes the supported setup method and external tenant limitations. The IDV partner is responsible for issuing the partner's identity credential; your application requests and verifies its presentation.
 
 ## Pattern 1b: IDV REST API integration with claims returned to the application
 
@@ -112,7 +112,7 @@ This direction matters: the IDV partner is the identity provider for External ID
 
 The partner must provide an OIDC service compatible with External ID's federation requirements. Configuration includes an OIDC discovery endpoint, issuer, client registration, supported client authentication method, scopes, and claims mapping. External ID supports the authorization code response type for this federation. A discovery endpoint establishes that a provider exposes OIDC metadata, but doesn't by itself establish compatibility with External ID.
 
-An IDV provider might return identity attributes or proofing results as top-level ID token claims or within a `verified_claims` structure. External ID's documented [claims mapping](reference-oidc-claims-mapping-customers) covers specific standard claims and user attributes; it doesn't establish that arbitrary proofing-result claims or nested structures can be passed through to your application. Before relying on federation for identity proofing, confirm which partner claim represents the required proofing outcome, whether External ID supports the necessary mapping, and what your application actually receives. Successful federated sign-in alone doesn't establish that the required identity proofing occurred.
+An IDV provider might return identity attributes or proofing results as top-level ID token claims or within a `verified_claims` structure. External ID's documented [claims mapping](reference-oidc-claims-mapping-customers.md) covers specific standard claims and user attributes; it doesn't establish that arbitrary proofing-result claims or nested structures can be passed through to your application. Before relying on federation for identity proofing, confirm which partner claim represents the required proofing outcome, whether External ID supports the necessary mapping, and what your application actually receives. Successful federated sign-in alone doesn't establish that the required identity proofing occurred.
 
 Don't assume that External ID can dynamically request specific proofing claims through the OIDC `claims` parameter. Provider documentation and discovery metadata can differ, and neither establishes end-to-end support through External ID. Validate the configured claim delivery with your selected partner, including whether it represents new proofing or an existing verification.
 
@@ -122,4 +122,4 @@ Don't treat `email_verified` or `phone_number_verified` alone as proof of govern
 
 OIDC federation brings the partner's verification experience into the sign-in redirect flow. It requires the partner to operate a compatible OIDC identity provider; a REST-only service isn't sufficient. In this pattern, the result is delivered through federation, rather than by issuing a reusable Verified ID credential to Microsoft Authenticator.
 
-You contract directly with the IDV partner. For the External ID setup procedure, see [Add OpenID Connect as an external identity provider](how-to-custom-oidc-federation-customers). Validate the end-to-end federation and claim handling with your selected partner before relying on the integration.
+You contract directly with the IDV partner. For the External ID setup procedure, see [Add OpenID Connect as an external identity provider](how-to-custom-oidc-federation-customers.md). Validate the end-to-end federation and claim handling with your selected partner before relying on the integration.

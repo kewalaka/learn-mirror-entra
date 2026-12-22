@@ -41,9 +41,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - OfficeSpace Software single sign-on (SSO) enabled subscription.
 
@@ -62,12 +62,12 @@ To configure and test Microsoft Entra SSO with OfficeSpace Software, perform the
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **OfficeSpace Software** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Sign on URL** text box, type a URL using the following pattern: `https://<company name>.officespacesoftware.com/users/sign_in/saml`
@@ -79,7 +79,7 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Sign-on URL and Identifier. Contact the [OfficeSpace Software Client support team](mailto:support@officespacesoftware.com) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. OfficeSpace Software application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes, whereas **nameidentifier** is mapped with **user.userprincipalname**. OfficeSpace Software application expects **nameidentifier** to be mapped with **user.mail**, so you need to edit the attribute mapping by selecting **Edit** icon and change the attribute mapping.
 
-    ![image](common/edit-attribute.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 7. In addition to above, OfficeSpace Software application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also prepopulated but you can review them as per your requirement.
 
     | Name | Source Attribute |
@@ -90,28 +90,28 @@ Follow these steps to enable Microsoft Entra SSO.
     | last\_name | user.surname |
 8. In the **SAML Signing Certificate** section, select **Edit** button to open **SAML Signing Certificate** dialog.
 
-    ![Edit SAML Signing Certificate](common/edit-certificate.png)
+    ![Edit SAML Signing Certificate](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-certificate.png)
 9. In the **SAML Signing Certificate Section**, download the PEM certificate.
 10. In the **Set up OfficeSpace Software** section, copy one or more appropriate URLs based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure OfficeSpace Software SSO
 
 1. In a different web browser window, sign in to your OfficeSpace Software tenant as an administrator.
 2. Go to **Settings** and select **Connectors**.
 
-    ![Screenshot that shows the &quot;Settings&quot; drop-down with &quot;Connectors&quot; selected.](media/officespace-tutorial/settings.png)
+    ![Screenshot that shows the &quot;Settings&quot; drop-down with &quot;Connectors&quot; selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/officespace-tutorial/settings.png)
 3. Select **SAML Authentication**.
 
-    ![Screenshot that shows the &quot;Authentication&quot; section with the &quot;S A M L Authentication&quot; action selected.](media/officespace-tutorial/authentication.png)
+    ![Screenshot that shows the &quot;Authentication&quot; section with the &quot;S A M L Authentication&quot; action selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/officespace-tutorial/authentication.png)
 4. In the **SAML Authentication** section, perform the following steps:
 
-    ![Configure Single Sign-On On App Side](media/officespace-tutorial/configuration.png)
+    ![Configure Single Sign-On On App Side](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/officespace-tutorial/configuration.png)
 
     a. In the **Logout provider url** textbox, paste the value of **Logout URL**..
 

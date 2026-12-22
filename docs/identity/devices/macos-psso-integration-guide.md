@@ -42,12 +42,12 @@ In this guide, you learn how to integrate macOS Platform Single Sign-On (PSSO) i
 Before getting started, we recommend that you familiarize yourself with the following articles:
 
 - Any documentation you were provided by Intune for Partner Managed Device Compliance Integration APIs
-- [Microsoft Enterprise Single Sign-On (SSO) plug-in for Apple devices](../../identity-platform/apple-sso-plugin).
-- [macOS Platform Single Sign-on overview](macos-psso).
+- [Microsoft Enterprise Single Sign-On (SSO) plug-in for Apple devices](../../identity-platform/apple-sso-plugin.md).
+- [macOS Platform Single Sign-on overview](macos-psso.md).
 
 ## Minimum required payload properties
 
-The following settings and payload properties are required for use with the [Microsoft Enterprise Single Sign-On (SSO) plug-in for Apple devices](../../identity-platform/apple-sso-plugin). Ensure these settings are configured with the following values and add other settings as required to ensure proper SSO for your apps.
+The following settings and payload properties are required for use with the [Microsoft Enterprise Single Sign-On (SSO) plug-in for Apple devices](../../identity-platform/apple-sso-plugin.md). Ensure these settings are configured with the following values and add other settings as required to ensure proper SSO for your apps.
 
 | **Setting** | **Value(s)** |
 | --- | --- |

@@ -33,17 +33,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Quickstart - Call a web API from a sample Nodejs web app - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 In this Quickstart, you learn how to sign in users and call a web API from a Node.js web application in your external tenant. The sample application calls a .NET API. The sample web application uses [Microsoft Authentication Library (MSAL)](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node) for Node to handle authentication.
 
 ## Prerequisites
 
-- Complete the steps and prerequisites in [Quickstart: Sign in users in a sample web app](quickstart-web-app-sign-in?pivots=external&amp;tabs=node-external) article. This article shows you how to sign in users by using a sample Node.js web app.
+- Complete the steps and prerequisites in [Quickstart: Sign in users in a sample web app](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-sign-in?pivots=external&tabs=node-external) article. This article shows you how to sign in users by using a sample Node.js web app.
 - An external tenant. To create one, choose from the following methods:
     - (Recommended) Use the [Microsoft Entra External ID extension](https://aka.ms/ciamvscode/samples/marketplace) to set up an external tenant directly in Visual Studio Code.
-    - [Create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal) in the Microsoft Entra admin center.
-- Register a new app for your web API in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+    - [Create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal.md) in the Microsoft Entra admin center.
+- Register a new app for your web API in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
 - [Visual Studio Code](https://code.visualstudio.com/download) or another code editor.
@@ -56,7 +56,7 @@ By registering the web API, you must configure API scopes to define the permissi
 
 ### Configure API scopes
 
-An API needs to publish a minimum of one scope, also called [Delegated Permission](permissions-consent-overview), for the client apps to obtain an access token for a user successfully. To publish a scope, follow these steps:
+An API needs to publish a minimum of one scope, also called [Delegated Permission](permissions-consent-overview.md), for the client apps to obtain an access token for a user successfully. To publish a scope, follow these steps:
 
 1. From the **App registrations** page, select the API application that you created (*ciam-ToDoList-api*) to open its **Overview** page.
 2. Under **Manage**, select **Expose an API**.
@@ -82,11 +82,11 @@ An API needs to publish a minimum of one scope, also called [Delegated Permissio
     | Admin consent description | *Allow the app to read and write the user's ToDo list using the 'ToDoListApi'* |
     | State | **Enabled** |
 
-Learn more about [the principle of least privilege when publishing permissions](/en-us/security/zero-trust/develop/protected-api-example) for a web API.
+Learn more about [the principle of least privilege when publishing permissions](https://learn.microsoft.com/en-us/security/zero-trust/develop/protected-api-example) for a web API.
 
 ### Configure app roles
 
-An API needs to publish a minimum of one app role for applications, also called [Application permission](permissions-consent-overview), for the client apps to obtain an access token as themselves. Application permissions are the type of permissions that APIs should publish when they want to enable client applications to successfully authenticate as themselves and not need to sign-in users. To publish an application permission, follow these steps:
+An API needs to publish a minimum of one app role for applications, also called [Application permission](permissions-consent-overview.md), for the client apps to obtain an access token as themselves. Application permissions are the type of permissions that APIs should publish when they want to enable client applications to successfully authenticate as themselves and not need to sign-in users. To publish an application permission, follow these steps:
 
 1. From the **App registrations** page, select the application that you created (such as *ciam-ToDoList-api*) to open its **Overview** page.
 2. Under **Manage**, select **App roles**.
@@ -113,7 +113,7 @@ An API needs to publish a minimum of one app role for applications, also called 
 
 You can add the **idtyp** optional claim to help the web API to determine whether a token is an **app** token or an **app + user** token. Although you can use a combination of **scp** and **roles** claims for the same purpose, using the **idtyp** claim is the easiest way to tell an app token and an app + user token apart. For example, the value of this claim is *app* when the token is an app-only token.
 
-Use the steps in [Configure optional claims](optional-claims?tabs=appui) article to add *idtyp* claim to the access token:
+Use the steps in [Configure optional claims](https://learn.microsoft.com/en-us/entra/identity-platform/optional-claims?tabs=appui) article to add *idtyp* claim to the access token:
 
 - For the **Token type** select **Access**.
 - From the optional claims list, select **idtyp**.
@@ -167,7 +167,7 @@ To use your app registration in the client web app sample:
 2. Find the placeholder:
 
     - `Enter_the_Application_Id_Here` and replace it with the Application (client) ID of the client app you registered earlier. The client app is one that you registered in the prerequisites.
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
     - `Enter_the_Client_Secret_Here` and replace it with the app secret value you copied earlier.
     - `Enter_the_Web_Api_Application_Id_Here` and replace it with the Application (client) ID of the web API you copied earlier as part of the prerequisites.
 
@@ -178,7 +178,7 @@ To use your app registration in the web API sample:
 
     - `Enter_the_Application_Id_Here` and replace it with the Application (client) ID of the web API you copied. The web API app is one that you registered earlier sa part of the prerequisites.
     - `Enter_the_Tenant_Id_Here` and replace it with the Directory (tenant) ID you copied earlier.
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
 
 ## Run and test sample web app and API
 
@@ -198,17 +198,17 @@ To use your app registration in the web API sample:
 3. Open your browser, then go to http://localhost:3000.
 4. Select the **Sign In** button. You're prompted to sign in.
 
-    ![Screenshot of sign in into a node web app.](media/how-to-web-app-node-sample-sign-in-call-api/web-app-node-sign-in.png)
+    ![Screenshot of sign in into a node web app.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-web-app-node-sample-sign-in-call-api/web-app-node-sign-in.png)
 5. On the sign-in page, type your **Email address**, select **Next**, type your **Password**, then select **Sign in**. If you don't have an account, select **No account? Create one** link, which starts the sign-up flow.
 6. If you choose the sign-up option, after filling in your email, one-time passcode, new password and more account details, you complete the whole sign-up flow. You see a page similar to the following screenshot. You see a similar page if you choose the sign-in option.
 
-    ![Screenshot of sign in into a node web app and call an API.](media/how-to-web-app-node-sample-sign-in-call-api/sign-in-call-api-view-to-do.png)
+    ![Screenshot of sign in into a node web app and call an API.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-web-app-node-sample-sign-in-call-api/sign-in-call-api-view-to-do.png)
 
 ### Call API
 
 1. To call the API, select the **View your todolist** link. You see a page similar to the following screenshot.
 
-    ![Screenshot of manipulate API to do list.](media/how-to-web-app-node-sample-sign-in-call-api/sign-in-call-api-manipulate-to-do.png)
+    ![Screenshot of manipulate API to do list.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-web-app-node-sample-sign-in-call-api/sign-in-call-api-manipulate-to-do.png)
 2. Manipulate the to-do list by creating and removing items.
 
 ### How it works

@@ -35,11 +35,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Entra Connect Sync: Technical concepts - Microsoft Entra ID
 
-This article is a summary of the topic [Understanding architecture](how-to-connect-sync-technical-concepts).
+This article is a summary of the topic [Understanding architecture](how-to-connect-sync-technical-concepts.md).
 
 Microsoft Entra Connect Sync builds upon a solid metadirectory synchronization platform. The following sections introduce the concepts for metadirectory synchronization. The Azure Active Directory Sync Services provides a platform for connecting to data sources, synchronizing data between data sources, and the provisioning and deprovisioning of identities.
 
-![Technical Concepts](media/how-to-connect-sync-technical-concepts/scenario.png)
+![Technical Concepts](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-technical-concepts/scenario.png)
 
 The following sections provide more details about the following aspects of the Synchronization Service:
 

@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # What is HR-driven provisioning with Microsoft Entra ID? - Microsoft Entra ID
 
-![HR provisioning](media/what-is-hr-driven-provisioning/cloud2a.png)
+![HR provisioning](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/what-is-hr-driven-provisioning/cloud2a.png)
 
 HR-driven provisioning is the process of creating digital identities based on a human resources system. The HR systems become the source of authority for these newly created digital identities and are often the starting point for numerous provisioning processes. For example, if a new employee joins your company, they're created in the human resource system. The creation triggers the provisioning of a user account into Active Directory, and then Microsoft Entra Connect provisions this account to Microsoft Entra ID.
 
@@ -48,21 +48,21 @@ HR systems come in various packages, software bundles and may use SQL servers or
 
 Customers who use SAP Human Capital Management (HCM) and have SAP SuccessFactors can bring identities into Microsoft Entra ID by using SAP Integration Suite to synchronize lists of workers between SAP HCM and SAP SuccessFactors. From there, you can bring identities directly into Microsoft Entra ID or provision them into Active Directory Domain Services.
 
-![Diagram of SAP HR integrations.](../../id-governance/media/sap/sap-hr-no-mim.png)
+![Diagram of SAP HR integrations.](https://learn.microsoft.com/en-us/entra/id-governance/media/sap/sap-hr-no-mim.png)
 
-Microsoft Entra [API-driven inbound provisioning](inbound-provisioning-api-concepts) also allows you to integrate with on-premises HR systems. Flat files, CSV files, and SQL staging tables are commonly used in enterprise integration scenarios. Employee, contractor, and vendor information are periodically exported into one of these formats and an automation tool is used to sync this data with enterprise identity directories. Partners can build custom HR connectors to meet different integration requirements around data flow from systems of record to Microsoft Entra ID. With API-driven inbound provisioning, integration is simplified as the Microsoft Entra provisioning service takes over the responsibility of performing identity profile comparison, restricting the data sync to scoping logic configured by the IT admin, and executing rule-based attribute flow and transformation managed in the Microsoft Entra admin center.
+Microsoft Entra [API-driven inbound provisioning](inbound-provisioning-api-concepts.md) also allows you to integrate with on-premises HR systems. Flat files, CSV files, and SQL staging tables are commonly used in enterprise integration scenarios. Employee, contractor, and vendor information are periodically exported into one of these formats and an automation tool is used to sync this data with enterprise identity directories. Partners can build custom HR connectors to meet different integration requirements around data flow from systems of record to Microsoft Entra ID. With API-driven inbound provisioning, integration is simplified as the Microsoft Entra provisioning service takes over the responsibility of performing identity profile comparison, restricting the data sync to scoping logic configured by the IT admin, and executing rule-based attribute flow and transformation managed in the Microsoft Entra admin center.
 
-[![Diagram showing API workflow scenarios.](media/inbound-provisioning-api-concepts/api-workflow-scenarios.png)](media/inbound-provisioning-api-concepts/api-workflow-scenarios.png#lightbox)
+[![Diagram showing API workflow scenarios.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-concepts/api-workflow-scenarios.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/inbound-provisioning-api-concepts/api-workflow-scenarios.png#lightbox)
 
-You can also use Microsoft Identity Manager to trigger provisioning when a new identity is created in an on-premises HR system. Using MIM, you can provision users from your on-premises HR systems to Active Directory or Microsoft Entra ID. For information on Microsoft Identity Manager and the systems it supports, see the [Microsoft Identity Manager](/en-us/microsoft-identity-manager/microsoft-identity-manager-2016) documentation.
+You can also use Microsoft Identity Manager to trigger provisioning when a new identity is created in an on-premises HR system. Using MIM, you can provision users from your on-premises HR systems to Active Directory or Microsoft Entra ID. For information on Microsoft Identity Manager and the systems it supports, see the [Microsoft Identity Manager](https://learn.microsoft.com/en-us/microsoft-identity-manager/microsoft-identity-manager-2016) documentation.
 
-![Diagram of SAP HR integrations with MIM.](../../id-governance/media/sap/sap-hr.png)
+![Diagram of SAP HR integrations with MIM.](https://learn.microsoft.com/en-us/entra/id-governance/media/sap/sap-hr.png)
 
 ## Cloud HR application to Microsoft Entra user provisioning
 
 Historically, IT staff have relied on manual methods to create, update, and delete employees. They've used methods such as uploading CSV files or custom scripts to sync employee data. These provisioning processes are error prone, insecure, and hard to manage.
 
-To manage the identity lifecycles of employees, vendors, or contingent workers, [Microsoft Entra user provisioning service](user-provisioning) offers integration with cloud-based human resources (HR) applications. Examples of applications include Workday or SuccessFactors.
+To manage the identity lifecycles of employees, vendors, or contingent workers, [Microsoft Entra user provisioning service](user-provisioning.md) offers integration with cloud-based human resources (HR) applications. Examples of applications include Workday or SuccessFactors.
 
 Microsoft Entra ID uses this integration to enable the following cloud HR application (app) workflows:
 
@@ -100,7 +100,7 @@ This capability of HR-driven IT provisioning offers the following significant bu
 
 ## Manage Joiner-Mover-Leaver lifecycle workflows
 
-You can extend your HR-driven provisioning process to further automate business processes and security controls associated with new hires, employment changes, and termination. With [Microsoft Entra ID Governance Lifecycle Workflows](../../id-governance/what-are-lifecycle-workflows), you can configure Joiner-Mover-Leaver workflows such as:
+You can extend your HR-driven provisioning process to further automate business processes and security controls associated with new hires, employment changes, and termination. With [Microsoft Entra ID Governance Lifecycle Workflows](../../id-governance/what-are-lifecycle-workflows.md), you can configure Joiner-Mover-Leaver workflows such as:
 
 - “X” days before the new hire joins, send email to manager, add user to groups, and generate a temporary access pass for first time login.
 - When there's a change in user’s department or job title or group membership, launch a custom task.

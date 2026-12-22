@@ -65,11 +65,11 @@ Enabling the forwarding profile alone doesn't grant access to every private reso
 2. Browse to **Global Secure Access &gt; Connect &gt; Traffic forwarding**.
 3. If the banner **Traffic Forwarding Profiles v2 is here** is visible, select **Switch to v2** then click **Okay** to confirm.
 
-    ![Screenshot of the Traffic Forwarding Profiles v2 banner with Switch to v2 highlighted.](media/tutorial-private-access-enable-traffic-forwarding/traffic-forwarding-profile-v2.png)
+    ![Screenshot of the Traffic Forwarding Profiles v2 banner with Switch to v2 highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-private-access-enable-traffic-forwarding/traffic-forwarding-profile-v2.png)
 4. Select **Private access traffic forwarding profile**.
 5. Set **Status** to **Enable** and click **Save**.
 
-    ![Screenshot of the Traffic forwarding page with the enabled Private access traffic forwarding profile highlighted.](media/tutorial-private-access-enable-traffic-forwarding/private-access-forwarding-profile-v2.png)
+    ![Screenshot of the Traffic forwarding page with the enabled Private access traffic forwarding profile highlighted.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-private-access-enable-traffic-forwarding/private-access-forwarding-profile-v2.png)
 
 ### Step 2: Assign users and groups
 
@@ -90,17 +90,17 @@ With the Private Access profile enabled and assigned to users, the GSA client ca
 
 ### Step 3: Install the GSA client
 
-1. Download the GSA client for Windows 11 from one of these links OR using this [sample PowerShell script](scripts/powershell-windows-client-install-proof-of-concept).
+1. Download the GSA client for Windows 11 from one of these links OR using this [sample PowerShell script](scripts/powershell-windows-client-install-proof-of-concept.md).
     - For standard Windows 11 machines use `https://aka.ms/GlobalSecureAccess-Windows`
     - For ARM-based Windows 11 machines use `https://aka.ms/GlobalSecureAccess-WindowsOnArm`
 2. Run the downloaded installer and complete the setup wizard.
 3. Verify the GSA client icon appears in the Windows system tray.
 
-![Screenshot showing the GSA client icon in the Windows system tray.](media/tutorial-private-access-enable-traffic-forwarding/global-secure-access-tray-icon.png)
+![Screenshot showing the GSA client icon in the Windows system tray.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-private-access-enable-traffic-forwarding/global-secure-access-tray-icon.png)
 
 Note
 
-If you installed the client without using the [sample PowerShell script](scripts/powershell-windows-client-install-proof-of-concept) and you plan to test MFA on an RDP connection, be sure to increase the `TimeoutTcpDirectConnection` value in your device's registry to at least 60 seconds to avoid timeout errors. If you wish to do so manually you can run the following:
+If you installed the client without using the [sample PowerShell script](scripts/powershell-windows-client-install-proof-of-concept.md) and you plan to test MFA on an RDP connection, be sure to increase the `TimeoutTcpDirectConnection` value in your device's registry to at least 60 seconds to avoid timeout errors. If you wish to do so manually you can run the following:
 
 ```
 function Test-IsAdmin {
@@ -131,7 +131,7 @@ Write-Host "Set $key\$name = $value" -ForegroundColor Green
 2. Open **Forwarding profile**.
 3. Confirm the **Private access** profile is present for the signed-in user.
 
-    ![Screenshot showing the Private Access forwarding profile in the GSA client.](media/tutorial-private-access-enable-traffic-forwarding/private-access-forwarding-profile.png)
+    ![Screenshot showing the Private Access forwarding profile in the GSA client.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-private-access-enable-traffic-forwarding/private-access-forwarding-profile.png)
 
     Tip
 

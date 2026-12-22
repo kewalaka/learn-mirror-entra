@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - KnowledgeOwl single sign-on (SSO) enabled subscription.
 
@@ -64,12 +64,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of KnowledgeOwl into Microsoft Entra ID, you need to add KnowledgeOwl from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **KnowledgeOwl** in the search box.
 4. Select **KnowledgeOwl** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for KnowledgeOwl
 
@@ -88,12 +88,12 @@ To configure and test Microsoft Entra SSO with KnowledgeOwl, perform the followi
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **KnowledgeOwl** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, enter the values for the following fields:
 
     a. In the **Identifier** text box, type the URL using one of the following patterns:
@@ -131,7 +131,7 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. You'll need to update these value from actual Identifier, Reply URL, and Sign-On URL which is explained later in the article.
 7. KnowledgeOwl application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 8. In addition to above, KnowledgeOwl application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute | Namespace |
@@ -139,14 +139,14 @@ Follow these steps to enable Microsoft Entra SSO.
     | ssoid | user.mail | `http://schemas.xmlsoap.org/ws/2005/05/identity/claims` |
 9. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Raw)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificateraw.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificateraw.png)
 10. On the **Set up KnowledgeOwl** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure KnowledgeOwl SSO
 
@@ -154,16 +154,16 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 2. Select **Security and access** and then select **Single sign-on**.
 3. In the **SAML Settings** tab, perform the following steps:
 
-    ![Screenshot shows the SAML settings where you can enable SAML SSO reader logins mentioned here.](media/knowledgeowl-tutorial/sso-saml-settings.png)
+    ![Screenshot shows the SAML settings where you can enable SAML SSO reader logins mentioned here.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/knowledgeowl-tutorial/sso-saml-settings.png)
 
     1. Select **Enable SAML SSO reader logins**.
 
-    ![Screenshot shows the Service provider metadata section where you can copy the values mentioned here.](media/knowledgeowl-tutorial/service-provider-metadata.png)
+    ![Screenshot shows the Service provider metadata section where you can copy the values mentioned here.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/knowledgeowl-tutorial/service-provider-metadata.png)
 
     1. In the **Service provider metadata** section, copy the **SP entity ID** value and paste it into the **Identifier (Entity ID)** in the **Basic SAML Configuration** section on the Azure portal.
     2. In the **Service provider metadata** section, copy the **SP login URL** value and paste it into the **Sign-on URL and Reply URL** textboxes in the **Basic SAML Configuration** section on the Azure portal.
 
-    ![Screenshot shows the Identity provider metadata section where you can complete the steps mentioned here.](media/knowledgeowl-tutorial/saml-identity-provider-metadata.png)
+    ![Screenshot shows the Identity provider metadata section where you can complete the steps mentioned here.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/knowledgeowl-tutorial/saml-identity-provider-metadata.png)
 
     1. In the **Identity provider metadata** section, paste the **Microsoft Entra Identifier** value you previously copied into the **IdP entityID** textbox.
     2. Paste the **Login URL** value you previously copied into the **IdP login URL**.
@@ -172,7 +172,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     5. Select **Save** at the bottom of the section.
 4. Open the **SAML attribute map** tab to map attributes and perform the following steps:
 
-    ![Screenshot shows Map SAML Attributes where you can make the changes described here.](media/knowledgeowl-tutorial/saml-attribute-map.png)
+    ![Screenshot shows Map SAML Attributes where you can make the changes described here.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/knowledgeowl-tutorial/saml-attribute-map.png)
 
     1. Enter `https://schemas.xmlsoap.org/ws/2005/05/identity/claims/ssoid` into the **SSO ID** textbox.
     2. Enter `https://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress` into the **Username/Email** textbox.
@@ -180,7 +180,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     4. Enter `https://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname` into the **Last Name** textbox.
     5. Select **Save** at the bottom of the page.
 
-    ![Screenshot shows the Save button.](media/knowledgeowl-tutorial/saml-attribute-map-save.png)
+    ![Screenshot shows the Save button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/knowledgeowl-tutorial/saml-attribute-map-save.png)
 
 ### Create KnowledgeOwl test user
 

@@ -39,17 +39,17 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Prerequisites
 
-- An understanding of managed identities. If you're not familiar with the managed identities for Azure resources feature, see this [overview](overview).
+- An understanding of managed identities. If you're not familiar with the managed identities for Azure resources feature, see this [overview](overview.md).
 - An Azure account, [sign up for a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- *Owner* permissions at the appropriate scope (your subscription or resource group) to perform required resource creation and role management steps. If you need assistance with role assignment, see [Assign Azure roles to manage access to your Azure subscription resources](/en-us/azure/role-based-access-control/role-assignments-portal).
+- *Owner* permissions at the appropriate scope (your subscription or resource group) to perform required resource creation and role management steps. If you need assistance with role assignment, see [Assign Azure roles to manage access to your Azure subscription resources](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal).
 - A Windows virtual machine (VM) that has system assigned managed identities enabled.
-    - If you need to create a VM for this tutorial, see [Create a virtual machine with system-assigned identity enabled](how-to-configure-managed-identities).
+    - If you need to create a VM for this tutorial, see [Create a virtual machine with system-assigned identity enabled](how-to-configure-managed-identities.md).
 
 ::: zone pivot="identity-windows-mi-vm-access-data-lake"
 
 ## Use a Windows VM system-assigned managed identity to access Azure Data Lake Store
 
-This tutorial shows you how to use a system-assigned managed identity for a Windows virtual machine (VM) to access an [Azure Data Lake Store](/en-us/azure/data-lake-store/data-lake-store-overview). Managed identities are automatically managed by Azure. They enable your application to authenticate to services that support Microsoft Entra authentication, without needing to insert credentials into your code.
+This tutorial shows you how to use a system-assigned managed identity for a Windows virtual machine (VM) to access an [Azure Data Lake Store](https://learn.microsoft.com/en-us/azure/data-lake-store/data-lake-store-overview). Managed identities are automatically managed by Azure. They enable your application to authenticate to services that support Microsoft Entra authentication, without needing to insert credentials into your code.
 
 In this article, you'll learn how to:
 
@@ -60,18 +60,18 @@ In this article, you'll learn how to:
 
 Enabling a system-assigned managed identity is a one-click experience. You can either enable it during the creation of a VM or in the properties of an existing VM.
 
-![Screenshot shows the System assigned tab for a virtual machine where you can turn on the System assigned status.](../../includes/media/msi-tut-enable/identity.png)
+![Screenshot shows the System assigned tab for a virtual machine where you can turn on the System assigned status.](https://learn.microsoft.com/en-us/entra/includes/media/msi-tut-enable/identity.png)
 
 **To enable a system-assigned managed identity on a new VM:**
 
 1. Sign in to the [Azure portal](https://portal.azure.com).
-2. [Create a virtual machine with system-assigned identity enabled](qs-configure-portal-windows-vm#system-assigned-managed-identity).
+2. [Create a virtual machine with system-assigned identity enabled](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-portal-windows-vm#system-assigned-managed-identity).
 
 ## Grant access
 
 You can grant your VM access to files and folders in an Azure Data Lake Store. For this step, you can use an existing Data Lake Store or create a new one.
 
-To create a new Data Lake Store using the Azure portal, see [Azure Data Lake Store quickstart](/en-us/azure/data-lake-store/data-lake-store-get-started-portal). There are also quickstarts that use the Azure CLI and Azure PowerShell in the [Azure Data Lake Store documentation](/en-us/azure/data-lake-store/data-lake-store-overview).
+To create a new Data Lake Store using the Azure portal, see [Azure Data Lake Store quickstart](https://learn.microsoft.com/en-us/azure/data-lake-store/data-lake-store-get-started-portal). There are also quickstarts that use the Azure CLI and Azure PowerShell in the [Azure Data Lake Store documentation](https://learn.microsoft.com/en-us/azure/data-lake-store/data-lake-store-overview).
 
 In your Data Lake Store, create a new folder and grant your VM's system-assigned identity permission. The identity needs rights to read, write, and execute files in that folder:
 
@@ -88,13 +88,13 @@ In your Data Lake Store, create a new folder and grant your VM's system-assigned
 11. Select **Select Permissions**, then **Read**, **Write** and **Execute**. Add to **This folder**, then add as **An access permission entry and a default permission entry**.
 12. Select **Ok**. The permission should be successfully added.
 
-Your VM's system-assigned managed identity can now perform all operations on files in the folder you created. For information on managing access to Data Lake Store, see [Access Control in Data Lake Store](/en-us/azure/data-lake-store/data-lake-store-access-control).
+Your VM's system-assigned managed identity can now perform all operations on files in the folder you created. For information on managing access to Data Lake Store, see [Access Control in Data Lake Store](https://learn.microsoft.com/en-us/azure/data-lake-store/data-lake-store-access-control).
 
 ## Access data
 
 Azure Data Lake Store natively supports Microsoft Entra authentication, so that it can directly accept access tokens obtained using managed identities for Azure resources. To authenticate to the Data Lake Store filesystem, you send an access token issued by Microsoft Entra ID to your Data Lake Store filesystem endpoint in an Authorization header. The header has the format `Bearer <ACCESS_TOKEN_VALUE>`.
 
-To learn more about Data Lake Store support for Microsoft Entra authentication, see [Authentication with Data Lake Store using Microsoft Entra ID](/en-us/azure/data-lake-store/data-lakes-store-authentication-using-azure-active-directory).
+To learn more about Data Lake Store support for Microsoft Entra authentication, see [Authentication with Data Lake Store using Microsoft Entra ID](https://learn.microsoft.com/en-us/azure/data-lake-store/data-lakes-store-authentication-using-azure-active-directory).
 
 Note
 
@@ -215,7 +215,7 @@ Finally, you can use other Data Lake Store filesystem APIs to append to and down
 
 To disable the system-assigned identity on your VM, set the status of the system-assigned identity to **Off**.
 
-![Screenshot shows the System assigned tab for a virtual machine where you can turn off the System assigned status.](../../includes/media/msi-tut-disable/identity.png)
+![Screenshot shows the System assigned tab for a virtual machine where you can turn off the System assigned status.](https://learn.microsoft.com/en-us/entra/includes/media/msi-tut-disable/identity.png)
 
 ::: zone-end
 
@@ -233,12 +233,12 @@ This tutorial shows you how to use a system-assigned managed identity for a Wind
 
 Enabling a system-assigned managed identity is a one-click experience. You can either enable it during the creation of a VM or in the properties of an existing VM.
 
-![Screenshot shows the System assigned tab for a virtual machine where you can turn on the System assigned status.](../../includes/media/msi-tut-enable/identity.png)
+![Screenshot shows the System assigned tab for a virtual machine where you can turn on the System assigned status.](https://learn.microsoft.com/en-us/entra/includes/media/msi-tut-enable/identity.png)
 
 **To enable a system-assigned managed identity on a new VM:**
 
 1. Sign in to the [Azure portal](https://portal.azure.com).
-2. [Create a virtual machine with system-assigned identity enabled](qs-configure-portal-windows-vm#system-assigned-managed-identity).
+2. [Create a virtual machine with system-assigned identity enabled](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-portal-windows-vm#system-assigned-managed-identity).
 
 ### Create storage account
 
@@ -251,7 +251,7 @@ In this section, you create a storage account.
 5. Ensure the **Subscription** and **Resource Group** match the ones you specified when you created your VM in the previous step.
 6. Select **Create**.
 
-    ![Screenshot showing how to create new storage account.](media/msi-tutorial-linux-vm-access-storage/msi-storage-create.png)
+    ![Screenshot showing how to create new storage account.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-linux-vm-access-storage/msi-storage-create.png)
 
 ### Create a blob container and upload a file to the storage account
 
@@ -262,10 +262,10 @@ Files require blob storage so you need to create a blob container in which to st
 3. Select **+ Container** on the top of the page.
 4. In the **New container** field, enter a name for the container, then in the **Public access level** option, keep the default value.
 
-    ![Screenshot showing how to create storage container.](media/msi-tutorial-linux-vm-access-storage/create-blob-container.png)
+    ![Screenshot showing how to create storage container.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-linux-vm-access-storage/create-blob-container.png)
 5. Using an editor of your choice, create a file titled *hello world.txt* on your local machine. Open the file and add the text *Hello world!*, then save it.
 6. Select the container name to upload the file to the newly created container, then select **Upload**.
-7. In the **Upload blob** pane, in the **Files** section, select the folder icon and browse to the file **hello\_world.txt** on your local machine. Then select the file and **Upload**. ![Screenshot showing the text file upload screen.](media/msi-tutorial-linux-vm-access-storage/upload-text-file.png)
+7. In the **Upload blob** pane, in the **Files** section, select the folder icon and browse to the file **hello\_world.txt** on your local machine. Then select the file and **Upload**. ![Screenshot showing the text file upload screen.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-linux-vm-access-storage/upload-text-file.png)
 
 ### Grant access
 
@@ -274,7 +274,7 @@ This section shows how to grant your VM access to an Azure Storage container. Yo
 1. Navigate to your newly created storage account.
 2. Select **Access control (IAM)**.
 3. Select **Add** &gt; **Add role assignment** to open the **Add role assignment** page.
-4. Assign the following role. For detailed steps, see [Assign Azure roles using the Azure portal](/en-us/azure/role-based-access-control/role-assignments-portal).
+4. Assign the following role. For detailed steps, see [Assign Azure roles using the Azure portal](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal).
 
     | Setting | Value |
     | --- | --- |
@@ -283,7 +283,7 @@ This section shows how to grant your VM access to an Azure Storage container. Yo
     | System-assigned | Virtual Machine |
     | Select | &lt;your virtual machine&gt; |
 
-    ![Screenshot that shows the page for adding a role assignment.](media/msi-tutorial-linux-vm-access-storage/add-role-assignment-page.png)
+    ![Screenshot that shows the page for adding a role assignment.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-linux-vm-access-storage/add-role-assignment-page.png)
 
 ## Access data
 
@@ -367,7 +367,7 @@ The response contains the contents of the file:
 
 To disable the system-assigned identity on your VM, set the status of the system-assigned identity to **Off**.
 
-![Screenshot shows the System assigned tab for a virtual machine where you can turn off the System assigned status.](../../includes/media/msi-tut-disable/identity.png)
+![Screenshot shows the System assigned tab for a virtual machine where you can turn off the System assigned status.](https://learn.microsoft.com/en-us/entra/includes/media/msi-tut-disable/identity.png)
 
 ::: zone-end
 
@@ -375,7 +375,7 @@ To disable the system-assigned identity on your VM, set the status of the system
 
 ## Use a Windows VM system-assigned managed identity to access Azure Storage via a SAS credential
 
-This tutorial shows you how to use a system-assigned identity for a Windows virtual machine (VM) to obtain a storage [Shared Access Signature (SAS)](/en-us/azure/storage/common/storage-sas-overview) credential.
+This tutorial shows you how to use a system-assigned identity for a Windows virtual machine (VM) to obtain a storage [Shared Access Signature (SAS)](https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview) credential.
 
 A service SAS provides the ability to grant limited access to objects in a storage account for limited time and for a specific service (in this case, a blob service). SAS does this without exposing an account access key. You can use a SAS credential as usual for storage operations; for example, when using a storage SDK. This tutorial demonstrates uploading and downloading a blob using Azure Storage PowerShell.
 
@@ -387,7 +387,7 @@ You'll learn how to:
 
 Note
 
-We recommend that you use the Azure Az PowerShell module to interact with Azure. See [Install Azure PowerShell](/en-us/powershell/azure/install-azure-powershell) to get started. To learn how to migrate to the Az PowerShell module, see [Migrate Azure PowerShell from AzureRM to Az](/en-us/powershell/azure/migrate-from-azurerm-to-az).
+We recommend that you use the Azure Az PowerShell module to interact with Azure. See [Install Azure PowerShell](https://learn.microsoft.com/en-us/powershell/azure/install-azure-powershell) to get started. To learn how to migrate to the Az PowerShell module, see [Migrate Azure PowerShell from AzureRM to Az](https://learn.microsoft.com/en-us/powershell/azure/migrate-from-azurerm-to-az).
 
 ## Create a storage account
 
@@ -399,7 +399,7 @@ If you don't already have one, you need to create a storage account. Otherwise, 
 4. Check to ensure that the **Subscription** and **Resource Group** match the items you specified when you created your VM in the previous step.
 5. Select **Create** to create your storage account.
 
-    ![Screenshot showing how to create new storage account.](media/msi-tutorial-linux-vm-access-storage/msi-storage-create.png)
+    ![Screenshot showing how to create new storage account.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-linux-vm-access-storage/msi-storage-create.png)
 
 ## Create a blob container in the storage account
 
@@ -410,7 +410,7 @@ Later in the tutorial, you'll upload and download a file to the new storage acco
 3. Select **+ Container** at the top of the page, then a **New container** panel should appear.
 4. Give the container a name, determine the access level, then Select **OK**. The name you specify here is used later in the tutorial.
 
-    ![Screenshot showing how to create a storage container.](media/msi-tutorial-linux-vm-access-storage/create-blob-container.png)
+    ![Screenshot showing how to create a storage container.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-linux-vm-access-storage/create-blob-container.png)
 
 ## Grant your VM's system-assigned managed identity access to use a storage SAS
 
@@ -419,7 +419,7 @@ Azure Storage doesn't natively support Microsoft Entra authentication. However, 
 1. Navigate back to your newly created storage account.
 2. Select **Access control (IAM)**.
 3. Select **Add** &gt; **Add role assignment** to open the **Add role** assignment page.
-4. Assign the following role. For detailed steps, see [Assign Azure roles using the Azure portal](/en-us/azure/role-based-access-control/role-assignments-portal).
+4. Assign the following role. For detailed steps, see [Assign Azure roles using the Azure portal](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal).
 
     | Setting | Value |
     | --- | --- |
@@ -428,11 +428,11 @@ Azure Storage doesn't natively support Microsoft Entra authentication. However, 
     | System-assigned | Virtual machine |
     | Select | &lt;your Windows virtual machine&gt; |
 
-    ![Screenshot that shows the page for adding a role assignment.](../../media/common/add-role-assignment-page.png)
+    ![Screenshot that shows the page for adding a role assignment.](https://learn.microsoft.com/en-us/entra/media/common/add-role-assignment-page.png)
 
 ## Get an access token using the VM's identity and use it to call Azure Resource Manager
 
-For the remainder of this tutorial, you work from your VM. You need to use the Azure Resource Manager PowerShell cmdlets in this portion. If you don’t have PowerShell installed, [download the latest version](/en-us/powershell/azure/) before continuing.
+For the remainder of this tutorial, you work from your VM. You need to use the Azure Resource Manager PowerShell cmdlets in this portion. If you don’t have PowerShell installed, [download the latest version](https://learn.microsoft.com/en-us/powershell/azure/) before continuing.
 
 1. In the Azure portal, navigate to **Virtual Machines**, go to your Windows virtual machine, then from the **Overview** page Select **Connect** at the top.
 2. Enter your **Username** and **Password** that you added when you created your Windows VM.
@@ -475,7 +475,7 @@ For this request, use the following HTTP request parameters to create the SAS cr
 }
 ```
 
-The parameters here are included in the POST body of the request for the SAS credential. For more information on parameters for creating a SAS credential, see the [List Service SAS REST reference](/en-us/rest/api/storagerp/storage-accounts/list-service-sas).
+The parameters here are included in the POST body of the request for the SAS credential. For more information on parameters for creating a SAS credential, see the [List Service SAS REST reference](https://learn.microsoft.com/en-us/rest/api/storagerp/storage-accounts/list-service-sas).
 
 1. Convert the parameters to JSON, then call the storage `listServiceSas` endpoint to create the SAS credential:
 
@@ -567,16 +567,16 @@ You'll learn how to:
 
 Enabling a system-assigned managed identity is a one-click experience. You can either enable it during the creation of a VM or in the properties of an existing VM.
 
-![Screenshot shows the System assigned tab for a virtual machine where you can turn on the System assigned status.](../../includes/media/msi-tut-enable/identity.png)
+![Screenshot shows the System assigned tab for a virtual machine where you can turn on the System assigned status.](https://learn.microsoft.com/en-us/entra/includes/media/msi-tut-enable/identity.png)
 
 **To enable a system-assigned managed identity on a new VM:**
 
 1. Sign in to the [Azure portal](https://portal.azure.com).
-2. [Create a virtual machine with system-assigned identity enabled](qs-configure-portal-windows-vm#system-assigned-managed-identity).
+2. [Create a virtual machine with system-assigned identity enabled](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-portal-windows-vm#system-assigned-managed-identity).
 
 ## Grant access
 
-To grant your VM access to a database in Azure SQL Database, use an existing [logical SQL server](/en-us/azure/azure-sql/database/logical-servers) or create a new one. To create a new server and database using the Azure portal, follow the [Azure SQL quickstart](/en-us/azure/azure-sql/database/single-database-create-quickstart). There are also quickstarts that use the Azure CLI and Azure PowerShell in the [Azure SQL documentation](/en-us/azure/azure-sql/).
+To grant your VM access to a database in Azure SQL Database, use an existing [logical SQL server](https://learn.microsoft.com/en-us/azure/azure-sql/database/logical-servers) or create a new one. To create a new server and database using the Azure portal, follow the [Azure SQL quickstart](https://learn.microsoft.com/en-us/azure/azure-sql/database/single-database-create-quickstart). There are also quickstarts that use the Azure CLI and Azure PowerShell in the [Azure SQL documentation](https://learn.microsoft.com/en-us/azure/azure-sql/).
 
 Follow these steps to grant your VM access to a database:
 
@@ -585,7 +585,7 @@ Follow these steps to grant your VM access to a database:
 
 ## Enable Microsoft Entra authentication
 
-To [configure Microsoft Entra authentication](/en-us/azure/azure-sql/database/authentication-aad-configure):
+To [configure Microsoft Entra authentication](https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-configure):
 
 1. In the Azure portal, select **SQL server** from the left-hand navigation.
 2. Select the SQL server you want to enable for Microsoft Entra authentication.
@@ -596,10 +596,10 @@ To [configure Microsoft Entra authentication](/en-us/azure/azure-sql/database/au
 
 ## Create contained user
 
-This section shows you how to create a contained user in the database that represents the VM's system assigned identity. For this step, you need [Microsoft SQL Server Management Studio (SSMS)](/en-us/sql/ssms/download-sql-server-management-studio-ssms) installed. Before starting, it may be helpful to review the following articles for background on Microsoft Entra integration:
+This section shows you how to create a contained user in the database that represents the VM's system assigned identity. For this step, you need [Microsoft SQL Server Management Studio (SSMS)](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms) installed. Before starting, it may be helpful to review the following articles for background on Microsoft Entra integration:
 
-- [Universal Authentication with SQL Database and Azure Synapse Analytics (SSMS support for MFA)](/en-us/azure/azure-sql/database/authentication-mfa-ssms-overview)
-- [Configure and manage Microsoft Entra authentication with SQL Database or Azure Synapse Analytics](/en-us/azure/azure-sql/database/authentication-aad-configure)
+- [Universal Authentication with SQL Database and Azure Synapse Analytics (SSMS support for MFA)](https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-mfa-ssms-overview)
+- [Configure and manage Microsoft Entra authentication with SQL Database or Azure Synapse Analytics](https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-configure)
 
 SQL databases require unique Microsoft Entra ID display names. With this, Microsoft Entra accounts, such as users, groups and service principals (applications), and VM names enabled for managed identity must be uniquely defined in Microsoft Entra ID specific to their corresponding display names. SQL checks the Microsoft Entra ID display names during T-SQL creation of such users. If the display names aren't unique, the command fails and prompts you to provide a unique Microsoft Entra ID display name for each given account.
 
@@ -664,7 +664,7 @@ conn.Open();
 
 Note
 
-You can use managed identities while working with other programming options using our [SDKs](how-to-configure-managed-identities).
+You can use managed identities while working with other programming options using our [SDKs](how-to-configure-managed-identities.md).
 
 Or, use PowerShell to test the end-to-end setup without having to write and deploy an app on the VM.
 
@@ -715,7 +715,7 @@ Finally, examine the value of `$DataSet.Tables[0]` to view the results of the qu
 
 To disable the system-assigned identity on your VM, set the status of the system-assigned identity to **Off**.
 
-![Screenshot shows the System assigned tab for a virtual machine where you can turn off the System assigned status.](../../includes/media/msi-tut-disable/identity.png)
+![Screenshot shows the System assigned tab for a virtual machine where you can turn off the System assigned status.](https://learn.microsoft.com/en-us/entra/includes/media/msi-tut-disable/identity.png)
 
 ::: zone-end
 
@@ -723,7 +723,7 @@ To disable the system-assigned identity on your VM, set the status of the system
 
 ## Use a Windows VM system-assigned managed identity to access Azure Key Vault
 
-This tutorial shows you how a Windows virtual machine (VM) can use a system-assigned managed identity to access [Azure Key Vault](/en-us/azure/key-vault/general/overview). Key Vault makes it possible for your client application to use a secret to access resources not secured by Microsoft Entra ID. Managed identities are automatically managed by Azure. They enable you to authenticate to services that support Microsoft Entra authentication, without including authentication information in your code.
+This tutorial shows you how a Windows virtual machine (VM) can use a system-assigned managed identity to access [Azure Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/general/overview). Key Vault makes it possible for your client application to use a secret to access resources not secured by Microsoft Entra ID. Managed identities are automatically managed by Azure. They enable you to authenticate to services that support Microsoft Entra authentication, without including authentication information in your code.
 
 You'll learn how to:
 
@@ -744,7 +744,7 @@ First, you need to create a Key Vault and grant your VM’s system-assigned mana
 4. Select **Key Vault** from the results, then select **Create**.
 5. Provide a **Name** for the new key vault.
 
-    ![Screenshot of the Create a Key vault screen.](media/msi-tutorial-windows-vm-access-nonaad/create-key-vault.png)
+    ![Screenshot of the Create a Key vault screen.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-windows-vm-access-nonaad/create-key-vault.png)
 6. Fill out all required information. Make sure that you choose the subscription and resource group that you're using for this tutorial.
 7. Select **Review+ create**.
 8. Select **Create**.
@@ -761,7 +761,7 @@ Next, you need to add a secret to the Key Vault, so you can retrieve it later us
 6. Leave the activation date and expiration date clear, and leave **Enabled** as **Yes**.
 7. Select **Create** to create the secret.
 
-    ![Screenshot showing how to create a secret.](media/msi-tutorial-windows-vm-access-nonaad/create-secret.png)
+    ![Screenshot showing how to create a secret.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-windows-vm-access-nonaad/create-secret.png)
 
 ## Grant access
 
@@ -771,7 +771,7 @@ The managed identity used by the VM needs to be granted access to read the secre
 2. Select **Access Policy** from the menu on the left side.
 3. Select **Add Access Policy**.
 
-    ![Screenshot showing the Key vault  access policy screen.](media/msi-tutorial-windows-vm-access-nonaad/key-vault-access-policy.png)
+    ![Screenshot showing the Key vault  access policy screen.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-windows-vm-access-nonaad/key-vault-access-policy.png)
 4. In the **Add access policy** section, under **Configure from template (optional)**, choose **Secret Management** from the drop-down menu.
 5. Choose **Select Principal**, then in the search field enter the name of the VM you created earlier.
 6. Select the VM in the result list, then choose **Select**.
@@ -780,7 +780,7 @@ The managed identity used by the VM needs to be granted access to read the secre
 
 ## Access data
 
-This section shows you how to get an access token using the VM identity and use it to retrieve the secret from Key Vault. If you don’t have PowerShell 4.3.1 or greater installed, you'll need to [download and install the latest version](/en-us/powershell/azure/).
+This section shows you how to get an access token using the VM identity and use it to retrieve the secret from Key Vault. If you don’t have PowerShell 4.3.1 or greater installed, you'll need to [download and install the latest version](https://learn.microsoft.com/en-us/powershell/azure/).
 
 Note
 
@@ -811,11 +811,11 @@ For example, `vault.usgovcloudapi.net` should be used when working with Azure Go
 
 `$Response = Invoke-RestMethod -Uri 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https%3A%2F%2Fvault.usgovcloudapi.net' -Method GET -Headers @{Metadata="true"`
 
-To confirm that the suffix matches your environment, review the article [Azure Key vault security overview](/en-us/azure/key-vault/general/security-features#privileged-access).
+To confirm that the suffix matches your environment, review the article [Azure Key vault security overview](https://learn.microsoft.com/en-us/azure/key-vault/general/security-features#privileged-access).
 
 The response should look like:
 
-![Screenshot showing a request with token response.](media/msi-tutorial-windows-vm-access-nonaad/token.png)
+![Screenshot showing a request with token response.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-windows-vm-access-nonaad/token.png)
 
 Next, extract the access token from the response.
 
@@ -843,7 +843,7 @@ Once you’ve retrieved the secret from the Key Vault, you can use it to authent
 
 Finally, when you want to clean up resources, sign in to the [Azure portal](https://portal.azure.com), select **Resource groups**, then locate and select the resource group that was created in the process of this tutorial (such as `mi-test`). Then use the **Delete resource group** command.
 
-Or, you can also clean up resources using [PowerShell or the CLI](/en-us/azure/azure-resource-manager/management/delete-resource-group).
+Or, you can also clean up resources using [PowerShell or the CLI](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/delete-resource-group).
 
 ::: zone-end
 
@@ -851,7 +851,7 @@ Or, you can also clean up resources using [PowerShell or the CLI](/en-us/azure/a
 
 ## Use a Windows VM system-assigned managed identity to access resource manager
 
-This tutorial explains how to create a system-assigned identity, assign it to a Windows Virtual Machine (VM), and then use that identity to access the [Azure Resource Manager](/en-us/azure/azure-resource-manager/management/overview) API. Managed Service Identities are automatically managed by Azure. They enable authentication to services that support Microsoft Entra authentication, without needing to embed credentials into your code.
+This tutorial explains how to create a system-assigned identity, assign it to a Windows Virtual Machine (VM), and then use that identity to access the [Azure Resource Manager](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview) API. Managed Service Identities are automatically managed by Azure. They enable authentication to services that support Microsoft Entra authentication, without needing to embed credentials into your code.
 
 You'll learn how to:
 
@@ -869,13 +869,13 @@ You'll learn how to:
 9. For the **Manage identity** dropdown, select **Virtual Machine**.
 10. For **Select**, choose your VM in the dropdown, then select **Save**.
 
-    ![Screenshot that shows adding the reader role to the managed identity.](media/msi-tutorial-linux-vm-access-arm/msi-permission-linux.png)
+    ![Screenshot that shows adding the reader role to the managed identity.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/msi-tutorial-linux-vm-access-arm/msi-permission-linux.png)
 
 ## Get an access token
 
 Use the VM's system-assigned managed identity and call the Resource Manager to get an access token.
 
-To complete these steps, you need an SSH client. If you're using Windows, you can use the SSH client in the [Windows Subsystem for Linux](/en-us/windows/wsl/about). If you need assistance configuring your SSH client's keys, see [How to Use SSH keys with Windows on Azure](/en-us/azure/virtual-machines/linux/ssh-from-windows), or [How to create and use an SSH public and private key pair for Linux VMs in Azure](/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
+To complete these steps, you need an SSH client. If you're using Windows, you can use the SSH client in the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/about). If you need assistance configuring your SSH client's keys, see [How to Use SSH keys with Windows on Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/ssh-from-windows), or [How to create and use an SSH public and private key pair for Linux VMs in Azure](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/mac-create-ssh-keys).
 
 1. In the portal, navigate to your Linux VM and in the **Overview**, select **Connect**.
 2. **Connect** to the VM with the SSH client of your choice.
@@ -935,7 +935,7 @@ The response back with the specific resource group information:
 
 ## Use a user-assigned managed identity on a Windows VM to access Azure Resource Manager
 
-This tutorial explains how to create a user-assigned identity, assign it to a Windows Virtual Machine (VM), and then use that identity to access the [Azure Resource Manager](/en-us/azure/azure-resource-manager/management/overview) API. Managed Service Identities are automatically managed by Azure. They enable authentication to services that support Microsoft Entra authentication, without needing to embed credentials into your code.
+This tutorial explains how to create a user-assigned identity, assign it to a Windows Virtual Machine (VM), and then use that identity to access the [Azure Resource Manager](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview) API. Managed Service Identities are automatically managed by Azure. They enable authentication to services that support Microsoft Entra authentication, without needing to embed credentials into your code.
 
 You'll learn how to:
 
@@ -947,24 +947,24 @@ You'll learn how to:
 
 Note
 
-We recommend that you use the Azure Az PowerShell module to interact with Azure. See [Install Azure PowerShell](/en-us/powershell/azure/install-azure-powershell) to get started. To learn how to migrate to the Az PowerShell module, see [Migrate Azure PowerShell from AzureRM to Az](/en-us/powershell/azure/migrate-from-azurerm-to-az).
+We recommend that you use the Azure Az PowerShell module to interact with Azure. See [Install Azure PowerShell](https://learn.microsoft.com/en-us/powershell/azure/install-azure-powershell) to get started. To learn how to migrate to the Az PowerShell module, see [Migrate Azure PowerShell from AzureRM to Az](https://learn.microsoft.com/en-us/powershell/azure/migrate-from-azurerm-to-az).
 
 ### Configure Azure PowerShell locally
 
 To run scripts in this example, you have two options:
 
-- Use the [Azure Cloud Shell](/en-us/azure/cloud-shell/overview), which you can open using the **Try It** button on the top-right corner of code blocks.
+- Use the [Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/overview), which you can open using the **Try It** button on the top-right corner of code blocks.
 - Run scripts locally with Azure PowerShell, as described in the next section.
 
 To use Azure PowerShell locally for this tutorial (rather than using Cloud Shell), complete the following steps:
 
-1. Install [the latest version of Azure PowerShell](/en-us/powershell/azure/install-azure-powershell), if you haven't already.
+1. Install [the latest version of Azure PowerShell](https://learn.microsoft.com/en-us/powershell/azure/install-azure-powershell), if you haven't already.
 2. Sign in to Azure:
 
     ```azurepowershell
     Connect-AzAccount
     ```
-3. Install the [latest version of PowerShellGet](/en-us/powershell/gallery/powershellget/install-powershellget).
+3. Install the [latest version of PowerShellGet](https://learn.microsoft.com/en-us/powershell/gallery/powershellget/install-powershellget).
 
     ```azurepowershell
     Install-Module -Name PowerShellGet -AllowPrerelease
@@ -986,11 +986,11 @@ For scenarios based on a user-assigned identity, you need to perform the followi
 
 ### Create identity
 
-This section shows you how to create a user-assigned identity, which is created as a standalone Azure resource. Using the [New-AzUserAssignedIdentity](/en-us/powershell/module/az.managedserviceidentity/get-azuserassignedidentity) cmdlet, Azure creates an identity in your Microsoft Entra tenant that you can assign to one or more Azure service instances.
+This section shows you how to create a user-assigned identity, which is created as a standalone Azure resource. Using the [New-AzUserAssignedIdentity](https://learn.microsoft.com/en-us/powershell/module/az.managedserviceidentity/get-azuserassignedidentity) cmdlet, Azure creates an identity in your Microsoft Entra tenant that you can assign to one or more Azure service instances.
 
 Important
 
-When you create user-assigned managed identities, the name must start with a letter or number, and may include a combination of alphanumeric characters, hyphens (-) and underscores (\_). For the assignment to a virtual machine or virtual machine scale set to work properly, the name is limited to 24 characters. For more information, see [FAQs and known issues](known-issues).
+When you create user-assigned managed identities, the name must start with a letter or number, and may include a combination of alphanumeric characters, hyphens (-) and underscores (\_). For the assignment to a virtual machine or virtual machine scale set to work properly, the name is limited to 24 characters. For more information, see [FAQs and known issues](known-issues.md).
 
 ```azurepowershell
 New-AzUserAssignedIdentity -ResourceGroupName myResourceGroupVM -Name ID1
@@ -1023,7 +1023,7 @@ Update-AzVM -ResourceGroupName TestRG -VM $vm -IdentityType "UserAssigned" -Iden
 
 ## Grant access
 
-This section shows you how to grant your user-assigned identity access to a resource group in [Azure Resource Manager](/en-us/azure/azure-resource-manager/management/overview). Managed identities for Azure resources provide identities that your code can use to request access tokens to authenticate to resource APIs that support Microsoft Entra authentication. In this tutorial, your code will access the Azure Resource Manager API.
+This section shows you how to grant your user-assigned identity access to a resource group in [Azure Resource Manager](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview). Managed identities for Azure resources provide identities that your code can use to request access tokens to authenticate to resource APIs that support Microsoft Entra authentication. In this tutorial, your code will access the Azure Resource Manager API.
 
 Before your code can access the API, you need to grant the identity access to a resource in Azure Resource Manager. In this case, you access the resource group for which the VM is contained. Update the value for `<SUBSCRIPTIONID>` as appropriate for your environment.
 
@@ -1082,6 +1082,6 @@ The response contains the specific Resource Group information, similar to the fo
 
 ## Learn more
 
-- [What are managed identities for Azure resources?](overview)
-- [Quickstart: Use a user-assigned managed identity on a VM to access Azure Resource Manager](tutorial-windows-vm-access)
-- [Create, list, or delete a user-assigned managed identity using Azure PowerShell](how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-powershell)
+- [What are managed identities for Azure resources?](overview.md)
+- [Quickstart: Use a user-assigned managed identity on a VM to access Azure Resource Manager](tutorial-windows-vm-access.md)
+- [Create, list, or delete a user-assigned managed identity using Azure PowerShell](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities?pivots=identity-mi-methods-powershell)

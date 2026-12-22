@@ -58,12 +58,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of Zoho into Microsoft Entra ID, you need to add Zoho from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Zoho** in the search box.
 4. Select **Zoho** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Zoho
 
@@ -82,12 +82,12 @@ To configure and test Microsoft Entra SSO with Zoho, perform the following steps
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Zoho** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     In the **Sign-on URL** text box, type a URL using the following pattern: `https://<company name>.zohomail.com`
@@ -97,16 +97,16 @@ Follow these steps to enable Microsoft Entra SSO.
     The value isn't real. Update the value with the actual Sign-On URL. Contact [Zoho Client support team](https://www.zoho.com/mail/contact.html) to get the value. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Zoho** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -120,7 +120,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to Zoho.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Zoho**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment**dialog.
@@ -133,13 +133,13 @@ In this section, you enable B.Simon to use single sign-on by granting access to 
 1. In a different web browser window, log into your Zoho Mail company site as an administrator.
 2. Go to the **Control panel**.
 
-    ![Control Panel](media/zoho-mail-tutorial/control-panel.png)
+    ![Control Panel](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zoho-mail-tutorial/control-panel.png)
 3. Select the **SAML Authentication** tab.
 
-    ![SAML Authentication](media/zoho-mail-tutorial/saml-authentication.png)
+    ![SAML Authentication](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zoho-mail-tutorial/saml-authentication.png)
 4. In the **SAML Authentication Details** section, perform the following steps:
 
-    ![SAML Authentication Details](media/zoho-mail-tutorial/details.png)
+    ![SAML Authentication Details](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zoho-mail-tutorial/details.png)
 
     a. In the **Login URL** textbox, paste **Login URL**..
 
@@ -167,10 +167,10 @@ You can use any other Zoho Mail user account creation tools or APIs provided by 
 2. Go to **Control Panel** &gt; **Mail & Docs**.
 3. Go to **User Details** &gt; **Add User**.
 
-    ![Screenshot shows the Zoho Mail site with User Details and Add User selected.](media/zoho-mail-tutorial/add-user-1.png)
+    ![Screenshot shows the Zoho Mail site with User Details and Add User selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zoho-mail-tutorial/add-user-1.png)
 4. On the **Add users** dialog, perform the following steps:
 
-    ![Screenshot shows the Add users dialog box where you can enter the values described.](media/zoho-mail-tutorial/add-user-2.png)
+    ![Screenshot shows the Add users dialog box where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zoho-mail-tutorial/add-user-2.png)
 
     a. In the **First Name** textbox, type the first name of user like **Britta**.
 

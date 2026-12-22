@@ -97,7 +97,7 @@ These scenarios typically mean that you're trying to reprovision the same user. 
 
 We added a configuration option to disable the hard matching feature in Microsoft Entra ID. We advise customers to disable hard matching unless they need it to take over cloud-only accounts.
 
-To disable hard matching, use the [Update-MgDirectoryOnPremiseSynchronization](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectoryonpremisesynchronization) Microsoft Graph PowerShell cmdlet:
+To disable hard matching, use the [Update-MgDirectoryOnPremiseSynchronization](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectoryonpremisesynchronization) Microsoft Graph PowerShell cmdlet:
 
 ```powershell
 Connect-MgGraph -Scopes "OnPremDirectorySynchronization.ReadWrite.All"
@@ -113,7 +113,7 @@ Update-MgDirectoryOnPremiseSynchronization `
 
 Similarly, we added a configuration option to disable the soft matching option in Microsoft Entra ID. We advise customers to disable soft matching unless they need it to take over cloud-only accounts.
 
-To disable soft matching, use the [Update-MgDirectoryOnPremiseSynchronization](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectoryonpremisesynchronization) Microsoft Graph PowerShell cmdlet:
+To disable soft matching, use the [Update-MgDirectoryOnPremiseSynchronization](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectoryonpremisesynchronization) Microsoft Graph PowerShell cmdlet:
 
 ```powershell
 Connect-MgGraph -Scopes "OnPremDirectorySynchronization.ReadWrite.All"
@@ -141,7 +141,7 @@ A hard match can be blocked when the target cloud account meets one or more of t
 
 These security protections don't disable hard match. Initial hard match for safe targets still works, and ongoing synchronization for users that are already correctly matched isn't affected. Cloud-managed accounts with writeback enabled are excluded from this enforcement. The check is enforced in the cloud, so it applies to both Microsoft Entra Connect Sync and Microsoft Entra Cloud Sync regardless of the client version. Soft match behavior is unchanged and continues to be governed separately by the `BlockSoftMatchEnabled` feature.
 
-For the exact error messages and error-specific fixes, see [Troubleshoot InvalidHardMatch errors](tshoot-connect-sync-errors#invalidhardmatch).
+For the exact error messages and error-specific fixes, see [Troubleshoot InvalidHardMatch errors](tshoot-connect-sync-errors.md#invalidhardmatch).
 
 Caution
 
@@ -276,4 +276,4 @@ To protect from untrusted on-premises users, Microsoft Entra ID won't match on-p
 
 Some customers start with a cloud-only solution with Microsoft Entra ID and they don't have an on-premises AD. Later they want to consume on-premises resources and want to build an on-premises AD based on Microsoft Entra data. Microsoft Entra Connect can't help with this scenario. It doesn't create users on-premises and it doesn't have any ability to set the password on-premises to the same as in Microsoft Entra ID.
 
-If the only reason you plan to add on-premises AD is to support line-of-business (LOB) apps, then consider using [Microsoft Entra Domain Services](../../domain-services/) instead.
+If the only reason you plan to add on-premises AD is to support line-of-business (LOB) apps, then consider using [Microsoft Entra Domain Services](../../domain-services/index.md) instead.

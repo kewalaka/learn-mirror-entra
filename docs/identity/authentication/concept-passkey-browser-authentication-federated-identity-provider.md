@@ -181,7 +181,7 @@ Connect-MgGraph -Scope "Domain-InternalFederation.ReadWrite.All"
 Update-MgDomainFederationConfiguration -DomainId 'contoso.com' -InternalDomainFederationId '<guid>'
 ```
 
-Related [InternalDomainFederation properties](/en-us/graph/api/resources/internaldomainfederation#properties):
+Related [InternalDomainFederation properties](https://learn.microsoft.com/en-us/graph/api/resources/internaldomainfederation#properties):
 
 - `displayName`
 - `issuerUri`

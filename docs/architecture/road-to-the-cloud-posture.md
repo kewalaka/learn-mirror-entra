@@ -44,7 +44,7 @@ Many companies that migrate from Active Directory to Microsoft Entra ID start wi
 - **Devices**: Focuses on domain-joined client devices.
 - **Users and Groups**: Represents human and workload identities and attributes for resource access and group membership for governance and policy creation.
 
-[![Architectural diagram that depicts the common technologies contained in the pillars of applications, devices, and users.](media/road-to-cloud-posture/road-to-the-cloud-start.png)](media/road-to-cloud-posture/road-to-the-cloud-start.png#lightbox)
+[![Architectural diagram that depicts the common technologies contained in the pillars of applications, devices, and users.](https://learn.microsoft.com/en-us/entra/architecture/media/road-to-cloud-posture/road-to-the-cloud-start.png)](https://learn.microsoft.com/en-us/entra/architecture/media/road-to-cloud-posture/road-to-the-cloud-start.png#lightbox)
 
 Microsoft has modeled five states of transformation that commonly align with the business goals of customers. As the goals of customers mature, it's typical for them to shift from one state to the next at a pace that suits their resources and culture.
 
@@ -70,7 +70,7 @@ The states logically group initiatives into projects toward completing a transfo
 
 The following diagram shows the five states:
 
-[![Diagram that shows five network architectures: cloud attached, hybrid, cloud first, Active Directory minimized, and 100% cloud.](media/road-to-cloud-posture/road-to-the-cloud-five-states.png)](media/road-to-cloud-posture/road-to-the-cloud-five-states.png#lightbox)
+[![Diagram that shows five network architectures: cloud attached, hybrid, cloud first, Active Directory minimized, and 100% cloud.](https://learn.microsoft.com/en-us/entra/architecture/media/road-to-cloud-posture/road-to-the-cloud-five-states.png)](https://learn.microsoft.com/en-us/entra/architecture/media/road-to-cloud-posture/road-to-the-cloud-five-states.png#lightbox)
 
 Note
 
@@ -143,9 +143,9 @@ In this state:
 
 The transformation between the states is similar to moving locations:
 
-1. **Establish a new location**: You purchase your destination and establish connectivity between the current location and the new location. These activities enable you to maintain your productivity and ability to operate. For more information, see [Establish a Microsoft Entra footprint](road-to-the-cloud-establish). The results transition you to state 2.
-2. **Limit new items in the old location**: You stop investing in the old location and set a policy to stage new items in the new location. For more information, see [Implement a cloud-first approach](road-to-the-cloud-implement). These activities set the foundation to migrate at scale and reach state 3.
-3. **Move existing items to the new location**: You move items from the old location to the new location. You assess the business value of the items to determine if you move them as is, upgrade them, replace them, or deprecate them. For more information, see [Transition to the cloud](road-to-the-cloud-migrate).
+1. **Establish a new location**: You purchase your destination and establish connectivity between the current location and the new location. These activities enable you to maintain your productivity and ability to operate. For more information, see [Establish a Microsoft Entra footprint](road-to-the-cloud-establish.md). The results transition you to state 2.
+2. **Limit new items in the old location**: You stop investing in the old location and set a policy to stage new items in the new location. For more information, see [Implement a cloud-first approach](road-to-the-cloud-implement.md). These activities set the foundation to migrate at scale and reach state 3.
+3. **Move existing items to the new location**: You move items from the old location to the new location. You assess the business value of the items to determine if you move them as is, upgrade them, replace them, or deprecate them. For more information, see [Transition to the cloud](road-to-the-cloud-migrate.md).
 
     These activities enable you to complete state 3 and reach states 4 and 5. Based on your business objectives, you decide what end state you want to target.
 
@@ -164,11 +164,11 @@ Transformation to the cloud isn't only the identity team's responsibility. The o
 
 As organizations start a migration of IAM to Microsoft Entra ID, they must determine the prioritization of efforts based on their specific needs. Operational staff and support staff must be trained to perform their jobs in the new environment. The following chart shows the high-level journey for migration from Active Directory to Microsoft Entra ID:
 
-![Chart that shows three major milestones in migrating from Active Directory to Microsoft Entra ID: establish Microsoft Entra capabilities, implement a cloud-first approach, and move workloads to the cloud.](media/road-to-cloud-posture/road-to-the-cloud-migration.png)
+![Chart that shows three major milestones in migrating from Active Directory to Microsoft Entra ID: establish Microsoft Entra capabilities, implement a cloud-first approach, and move workloads to the cloud.](https://learn.microsoft.com/en-us/entra/architecture/media/road-to-cloud-posture/road-to-the-cloud-migration.png)
 
-- **Establish a Microsoft Entra footprint**: Initialize your new Microsoft Entra tenant to support the vision for your end-state deployment. Adopt a [Zero Trust](https://www.microsoft.com/security/blog/2020/04/30/zero-trust-deployment-guide-azure-active-directory/) approach and a security model that [helps protect your tenant from on-premises compromise](protect-m365-from-on-premises-attacks) early in your journey.
+- **Establish a Microsoft Entra footprint**: Initialize your new Microsoft Entra tenant to support the vision for your end-state deployment. Adopt a [Zero Trust](https://www.microsoft.com/security/blog/2020/04/30/zero-trust-deployment-guide-azure-active-directory/) approach and a security model that [helps protect your tenant from on-premises compromise](protect-m365-from-on-premises-attacks.md) early in your journey.
 - **Implement a cloud-first approach**: Establish a policy that all new devices, apps, and services should be cloud-first. New applications and services that use legacy protocols (for example, NTLM, Kerberos, or LDAP) should be by exception only.
-- **Transition to the cloud**: Shift the management and integration of users, apps, and devices away from on-premises and over to cloud-first alternatives. Optimize user provisioning by taking advantage of [cloud-first provisioning capabilities](../id-governance/what-is-provisioning) that integrate with Microsoft Entra ID.
+- **Transition to the cloud**: Shift the management and integration of users, apps, and devices away from on-premises and over to cloud-first alternatives. Optimize user provisioning by taking advantage of [cloud-first provisioning capabilities](../id-governance/what-is-provisioning.md) that integrate with Microsoft Entra ID.
 
 The transformation changes how users accomplish tasks and how support teams provide user support. The organization should design and implement initiatives or projects in a way that minimizes the impact on user productivity.
 

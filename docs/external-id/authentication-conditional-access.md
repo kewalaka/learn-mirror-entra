@@ -36,13 +36,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Authentication and Conditional Access for B2B users - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 Tip
 
-This article applies to B2B collaboration and B2B direct connect in workforce tenants. For information about external tenants, see [Security and governance in Microsoft Entra External ID](customers/concept-security-customers).
+This article applies to B2B collaboration and B2B direct connect in workforce tenants. For information about external tenants, see [Security and governance in Microsoft Entra External ID](customers/concept-security-customers.md).
 
-When an external user accesses resources in your organization, the authentication flow is determined by the collaboration method (B2B collaboration or B2B direct connect), user's identity provider (for example, an external Microsoft Entra tenant or social identity provider), Conditional Access policies, and the [cross-tenant access settings](cross-tenant-access-overview) configured both in the user's home tenant and the tenant hosting resources.
+When an external user accesses resources in your organization, the authentication flow is determined by the collaboration method (B2B collaboration or B2B direct connect), user's identity provider (for example, an external Microsoft Entra tenant or social identity provider), Conditional Access policies, and the [cross-tenant access settings](cross-tenant-access-overview.md) configured both in the user's home tenant and the tenant hosting resources.
 
 This article describes the authentication flow for external users who are accessing resources in your organization. Organizations can enforce multiple Conditional Access policies for their external users, which can be enforced at the tenant, app, or individual user level in the same way that they're enabled for full-time employees and members of the organization.
 
@@ -50,7 +50,7 @@ This article describes the authentication flow for external users who are access
 
 The following diagram illustrates the authentication flow when a Microsoft Entra organization shares resources with users from other Microsoft Entra organizations. This diagram shows how cross-tenant access settings work with Conditional Access policies, such as multifactor authentication, to determine if the user can access resources. This flow applies to both B2B collaboration and B2B direct connect, except as noted in step 6.
 
-[![Diagram showing the cross-tenant authentication process.](media/authentication-conditional-access/cross-tenant-auth.png)](media/authentication-conditional-access/cross-tenant-auth.png#lightbox)
+[![Diagram showing the cross-tenant authentication process.](https://learn.microsoft.com/en-us/entra/external-id/media/authentication-conditional-access/cross-tenant-auth.png)](https://learn.microsoft.com/en-us/entra/external-id/media/authentication-conditional-access/cross-tenant-auth.png#lightbox)
 
 | Step | Description |
 | --- | --- |
@@ -71,7 +71,7 @@ When a Microsoft Entra organization shares resources with external users with an
 
 The following diagram illustrates the authentication flow when an external user signs in with an account from a non-Microsoft Entra ID identity provider, such as Google, Facebook, or a federated SAML/WS-Fed identity provider.
 
-[![Diagram showing the Authentication flow for B2B guest users from an external directory.](media/authentication-conditional-access/authentication-flow-b2b-guests.png)](media/authentication-conditional-access/authentication-flow-b2b-guests.png#lightbox)
+[![Diagram showing the Authentication flow for B2B guest users from an external directory.](https://learn.microsoft.com/en-us/entra/external-id/media/authentication-conditional-access/authentication-flow-b2b-guests.png)](https://learn.microsoft.com/en-us/entra/external-id/media/authentication-conditional-access/authentication-flow-b2b-guests.png#lightbox)
 
 | Step | Description |
 | --- | --- |
@@ -84,7 +84,7 @@ The following diagram illustrates the authentication flow when an external user 
 
 The following diagram illustrates the flow when email one-time passcode authentication is enabled and the external user isn't authenticated through other means, such as Microsoft Entra ID, Microsoft account (MSA), or social identity provider.
 
-[![Diagram showing the Authentication flow for B2B guest users with one-time passcode.](media/authentication-conditional-access/authentication-flow-b2b-guests-otp.png)](media/authentication-conditional-access/authentication-flow-b2b-guests-otp.png#lightbox)
+[![Diagram showing the Authentication flow for B2B guest users with one-time passcode.](https://learn.microsoft.com/en-us/entra/external-id/media/authentication-conditional-access/authentication-flow-b2b-guests-otp.png)](https://learn.microsoft.com/en-us/entra/external-id/media/authentication-conditional-access/authentication-flow-b2b-guests-otp.png#lightbox)
 
 | Step | Description |
 | --- | --- |
@@ -109,14 +109,14 @@ When configuring a Conditional Access policy, you have granular control over the
 - **B2B collaboration member users** - This B2B collaboration user has an account in an external Microsoft Entra organization or an external identity provider (such as a social identity) and member-level access to resources in your organization. This scenario is common in organizations consisting of multiple tenants, where users are considered part of the larger organization and need member-level access to resources in the organization’s other tenants. The user object created in the resource Microsoft Entra directory has a UserType of Member.
 - **B2B direct connect users** - External users who are able to access your resources via B2B direct connect, which is a mutual, two-way connection with another Microsoft Entra organization that allows single sign-on access to certain Microsoft applications (currently, Microsoft Teams Connect shared channels). B2B direct connect users don’t have a presence in your Microsoft Entra organization, but are instead managed from within the application (for example, by the Teams shared channel owner).
 - **Local guest users** - Local guest users have credentials that are managed in your directory. Before Microsoft Entra B2B collaboration was available, it was common to collaborate with distributors, suppliers, vendors, and others by setting up internal credentials for them and designating them as guests by setting the user object UserType to Guest.
-- **Service provider users** - Organizations that serve as cloud service providers for your organization (the isServiceProvider property in the Microsoft Graph [partner-specific configuration](/en-us/graph/api/resources/crosstenantaccesspolicyconfigurationpartner) is true).
+- **Service provider users** - Organizations that serve as cloud service providers for your organization (the isServiceProvider property in the Microsoft Graph [partner-specific configuration](https://learn.microsoft.com/en-us/graph/api/resources/crosstenantaccesspolicyconfigurationpartner) is true).
 - **Other external users** - Applies to any users who don't fall into these categories, but who aren't considered internal members of your organization, meaning they don't authenticate internally via Microsoft Entra ID, and the user object created in the resource Microsoft Entra directory doesn't have a UserType of Member.
 
 Note
 
 The "All guest and external users" selection has now been replaced with "Guest and external users" and all its sub types. For customers who previously had a Conditional Access policy with "All guest and external users" selected will now see "Guest and external users" along with all sub types being selected. This change in UX doesn't have any functional impact on how policy is evaluated by Conditional Access backend. The new selection provides customers the needed granularity to choose specific types of guest and external users to include/exclude from user scope when creating their Conditional Access policy.
 
-Learn more about [Conditional Access user assignments](../identity/conditional-access/concept-conditional-access-users-groups).
+Learn more about [Conditional Access user assignments](../identity/conditional-access/concept-conditional-access-users-groups.md).
 
 ### Compare External ID Conditional Access policies
 
@@ -125,9 +125,9 @@ The following table gives a detailed comparison of the security policy and compl
 | **Policy** | **B2B collaboration users** | **B2B direct connect users** |
 | --- | --- | --- |
 | **Grant controls—Block access** | Supported | Supported |
-| **Grant controls - Require multifactor authentication** | Supported | Supported, requires configuring your [inbound trust settings](cross-tenant-access-settings-b2b-direct-connect#to-change-inbound-trust-settings-for-mfa-and-device-state) to accept MFA claims from the external organization |
-| **Grant controls - Require compliant device** | Supported, requires configuring your [inbound trust settings](cross-tenant-access-settings-b2b-collaboration#to-change-inbound-trust-settings-for-mfa-and-device-claims) to accept compliant device claims from the external organization. | Supported, requires configuring your [inbound trust settings](cross-tenant-access-settings-b2b-direct-connect#to-change-inbound-trust-settings-for-mfa-and-device-state) to accept compliant device claims from the external organization. |
-| **Grant controls - Require Microsoft Entra hybrid joined device** | Supported, requires configuring your [inbound trust settings](cross-tenant-access-settings-b2b-collaboration#to-change-inbound-trust-settings-for-mfa-and-device-claims) to accept Microsoft Entra hybrid joined device claims from the external organization | Supported, requires configuring your [inbound trust settings](cross-tenant-access-settings-b2b-direct-connect#to-change-inbound-trust-settings-for-mfa-and-device-state) to accept Microsoft Entra hybrid joined device claims from the external organization |
+| **Grant controls - Require multifactor authentication** | Supported | Supported, requires configuring your [inbound trust settings](cross-tenant-access-settings-b2b-direct-connect.md#to-change-inbound-trust-settings-for-mfa-and-device-state) to accept MFA claims from the external organization |
+| **Grant controls - Require compliant device** | Supported, requires configuring your [inbound trust settings](cross-tenant-access-settings-b2b-collaboration.md#to-change-inbound-trust-settings-for-mfa-and-device-claims) to accept compliant device claims from the external organization. | Supported, requires configuring your [inbound trust settings](cross-tenant-access-settings-b2b-direct-connect.md#to-change-inbound-trust-settings-for-mfa-and-device-state) to accept compliant device claims from the external organization. |
+| **Grant controls - Require Microsoft Entra hybrid joined device** | Supported, requires configuring your [inbound trust settings](cross-tenant-access-settings-b2b-collaboration.md#to-change-inbound-trust-settings-for-mfa-and-device-claims) to accept Microsoft Entra hybrid joined device claims from the external organization | Supported, requires configuring your [inbound trust settings](cross-tenant-access-settings-b2b-direct-connect.md#to-change-inbound-trust-settings-for-mfa-and-device-state) to accept Microsoft Entra hybrid joined device claims from the external organization |
 | **Grant controls - Require approved client app** | Not supported | Not supported |
 | **Grant controls - Require app protection policy** | Not supported | Not supported |
 | **Grant controls - Require password change** | Not supported | Not supported |
@@ -148,7 +148,7 @@ If MFA trust isn't enabled, the user experience is different for B2B collaborati
 - **B2B collaboration users**: If the resource organization doesn't enable MFA trust with the user's home tenant, the user is presented with an MFA challenge from the resource organization. (The flow is the same as the MFA flow for non-Microsoft Entra ID external users.)
 - **B2B direct connect users**: If the resource organization doesn't enable MFA trust with the user's home tenant, the user is blocked from accessing resources. If you want to allow B2B direct connect with an external organization and your Conditional Access policies require MFA, you *must* configure your inbound trust settings to accept MFA claims from the organization.
 
-Learn more about how to [configure inbound trust settings for MFA](cross-tenant-access-settings-b2b-collaboration#to-change-inbound-trust-settings-for-mfa-and-device-claims).
+Learn more about how to [configure inbound trust settings for MFA](cross-tenant-access-settings-b2b-collaboration.md#to-change-inbound-trust-settings-for-mfa-and-device-claims).
 
 ### MFA for non-Microsoft Entra ID external users
 
@@ -159,7 +159,7 @@ For non-Microsoft Entra ID external users, the resource tenant is always respons
 3. When the B2B collaboration user from Contoso attempts to access Fabrikam's app, they're asked to complete the Microsoft Entra multifactor authentication challenge.
 4. The guest user can then set up their Microsoft Entra multifactor authentication with Fabrikam and select the options.
 
-Fabrikam must have sufficient premium Microsoft Entra ID licenses that support Microsoft Entra multifactor authentication. The user from Contoso then consumes this license from Fabrikam. See [billing model for Microsoft Entra External ID](external-identities-pricing) for information on the B2B licensing.
+Fabrikam must have sufficient premium Microsoft Entra ID licenses that support Microsoft Entra multifactor authentication. The user from Contoso then consumes this license from Fabrikam. See [billing model for Microsoft Entra External ID](external-identities-pricing.md) for information on the B2B licensing.
 
 Note
 
@@ -204,7 +204,7 @@ Note
 
 Currently, you can only apply authentication strength policies to external users who authenticate with Microsoft Entra ID. For email one-time passcode, SAML/WS-Fed, and Google federation users, use the MFA grant control to require MFA.
 
-When you apply an authentication strength policy to external Microsoft Entra users, the policy works together with [MFA trust settings](cross-tenant-access-settings-b2b-collaboration#to-change-inbound-trust-settings-for-mfa-and-device-claims) in your cross-tenant access settings to determine where and how the external user must perform MFA. A Microsoft Entra user first authenticates using their own account in their home Microsoft Entra tenant. Then when this user tries to access your resource, Microsoft Entra ID applies the authentication strength Conditional Access policy and checks to see if you enabled MFA trust.
+When you apply an authentication strength policy to external Microsoft Entra users, the policy works together with [MFA trust settings](cross-tenant-access-settings-b2b-collaboration.md#to-change-inbound-trust-settings-for-mfa-and-device-claims) in your cross-tenant access settings to determine where and how the external user must perform MFA. A Microsoft Entra user first authenticates using their own account in their home Microsoft Entra tenant. Then when this user tries to access your resource, Microsoft Entra ID applies the authentication strength Conditional Access policy and checks to see if you enabled MFA trust.
 
 In external user scenarios, the authentication methods that are acceptable for fulfilling authentication strength vary, depending on whether the user is completing MFA in their home tenant or the resource tenant. The following table indicates the acceptable methods in each tenant. If a resource tenant opts to trust claims from external Microsoft Entra organizations, only those claims listed in the “Home tenant” column are accepted by the resource tenant for MFA fulfillment. If the resource tenant disabled MFA trust, the external user must complete MFA in the resource tenant using one of the methods listed in the “Resource tenant” column.
 
@@ -222,11 +222,11 @@ In external user scenarios, the authentication methods that are acceptable for f
 | Windows Hello for Business | ✅ |  |
 | Certificate-based authentication | ✅ |  |
 
-To configure a Conditional Access policy that applies authentication strength requirements to external users or guests, see [Conditional Access: Require an authentication strength for external users](../identity/conditional-access/policy-guests-mfa-strength).
+To configure a Conditional Access policy that applies authentication strength requirements to external users or guests, see [Conditional Access: Require an authentication strength for external users](../identity/conditional-access/policy-guests-mfa-strength.md).
 
 #### User experience for external Microsoft Entra users
 
-Authentication strength policies work together with [MFA trust settings](cross-tenant-access-settings-b2b-collaboration#to-change-inbound-trust-settings-for-mfa-and-device-claims) in your cross-tenant access settings to determine where and how the external user must perform MFA.
+Authentication strength policies work together with [MFA trust settings](cross-tenant-access-settings-b2b-collaboration.md#to-change-inbound-trust-settings-for-mfa-and-device-claims) in your cross-tenant access settings to determine where and how the external user must perform MFA.
 
 First, a Microsoft Entra user authenticates with their own account in their home tenant. Then when this user tries to access your resource, Microsoft Entra ID applies the authentication strength Conditional Access policy and checks to see if you've enabled MFA trust.
 
@@ -239,7 +239,7 @@ If the user is unable to complete MFA, or if a Conditional Access policy (such a
 
 Organizations can use Conditional Access policies to require users' devices to be managed by Microsoft Intune. Such policies can block external user access, because an external user can't register their unmanaged device with the resource organization. Devices can only be managed by a user's home tenant.
 
-However, you can use device trust settings to unblock external users while still requiring managed devices. In your cross-tenant access settings, you can choose to trust claims from an external user's home tenant about whether the user's device meets their device compliance policies or is [Microsoft Entra hybrid joined](../identity/conditional-access/policy-alt-all-users-compliant-hybrid-or-mfa). You can set device trust settings for all Microsoft Entra organizations or individual organizations.
+However, you can use device trust settings to unblock external users while still requiring managed devices. In your cross-tenant access settings, you can choose to trust claims from an external user's home tenant about whether the user's device meets their device compliance policies or is [Microsoft Entra hybrid joined](../identity/conditional-access/policy-alt-all-users-compliant-hybrid-or-mfa.md). You can set device trust settings for all Microsoft Entra organizations or individual organizations.
 
 When device trust settings are enabled, Microsoft Entra ID checks a user's authentication session for a device claim. If the session contains a device claim indicating that the policies were already met in the user's home tenant, the external user is granted seamless sign-on to your shared resource.
 
@@ -254,34 +254,34 @@ When creating Conditional Access policies for external users, you can evaluate a
 Device filters can be used together with cross-tenant access settings to base policies on devices that are managed in other organizations. For example, suppose you want to block devices from an external Microsoft Entra tenant based on a specific device attribute. You can take the following steps to set up a device attribute-based policy:
 
 - Configure your cross-tenant access settings to trust device claims from that organization.
-- Assign the device attribute you want to use for filtering to one of the [supported device extension attributes](../identity/conditional-access/concept-condition-filters-for-devices#supported-operators-and-device-properties-for-filters).
+- Assign the device attribute you want to use for filtering to one of the [supported device extension attributes](../identity/conditional-access/concept-condition-filters-for-devices.md#supported-operators-and-device-properties-for-filters).
 - Create a Conditional Access policy with a device filter that blocks access to devices containing that attribute.
 
-Learn more about [filtering for devices with Conditional Access](../identity/conditional-access/concept-condition-filters-for-devices).
+Learn more about [filtering for devices with Conditional Access](../identity/conditional-access/concept-condition-filters-for-devices.md).
 
 ### Mobile application management policies
 
-We don't recommend requiring an app protection policy for external users. Conditional Access grant controls such as **Require approved client apps** and **Require app protection policies** require the device to be registered in the resource tenant. These controls can only be applied to [iOS and Android devices](../identity/conditional-access/concept-conditional-access-conditions#device-platforms). Because a user’s device can only be managed by their home tenant, these controls can't be applied to external guest users.
+We don't recommend requiring an app protection policy for external users. Conditional Access grant controls such as **Require approved client apps** and **Require app protection policies** require the device to be registered in the resource tenant. These controls can only be applied to [iOS and Android devices](../identity/conditional-access/concept-conditional-access-conditions.md#device-platforms). Because a user’s device can only be managed by their home tenant, these controls can't be applied to external guest users.
 
 ### Location-based Conditional Access
 
-The [location-based policy](../identity/conditional-access/concept-conditional-access-conditions#locations) based on IP ranges can be enforced if the inviting organization can create a trusted IP address range that defines their partner organizations.
+The [location-based policy](../identity/conditional-access/concept-conditional-access-conditions.md#locations) based on IP ranges can be enforced if the inviting organization can create a trusted IP address range that defines their partner organizations.
 
 Policies can also be enforced based on **geographical locations**.
 
 ### Risk-based Conditional Access
 
-The [Sign-in risk policy](../identity/conditional-access/concept-conditional-access-conditions#sign-in-risk) is enforced if the external guest user satisfies the grant control. For example, an organization could require Microsoft Entra multifactor authentication for medium or high sign-in risk. However, if a user hasn't previously registered for Microsoft Entra multifactor authentication in the resource tenant, the user is blocked. This is done to prevent malicious users from registering their own Microsoft Entra multifactor authentication credentials in the event they compromise a legitimate user’s password.
+The [Sign-in risk policy](../identity/conditional-access/concept-conditional-access-conditions.md#sign-in-risk) is enforced if the external guest user satisfies the grant control. For example, an organization could require Microsoft Entra multifactor authentication for medium or high sign-in risk. However, if a user hasn't previously registered for Microsoft Entra multifactor authentication in the resource tenant, the user is blocked. This is done to prevent malicious users from registering their own Microsoft Entra multifactor authentication credentials in the event they compromise a legitimate user’s password.
 
-The [User-risk policy](../identity/conditional-access/concept-conditional-access-conditions#user-risk), however, can't be resolved in the resource tenant. For example, if you require a password change for high-risk external guest users, they're blocked because of the inability to reset passwords in the resource directory.
+The [User-risk policy](../identity/conditional-access/concept-conditional-access-conditions.md#user-risk), however, can't be resolved in the resource tenant. For example, if you require a password change for high-risk external guest users, they're blocked because of the inability to reset passwords in the resource directory.
 
 ### Conditional Access client apps condition
 
-[Client apps conditions](../identity/conditional-access/concept-conditional-access-conditions#client-apps) behave the same for B2B guest users as they do for any other type of user. For example, you could prevent guest users from using legacy authentication protocols.
+[Client apps conditions](../identity/conditional-access/concept-conditional-access-conditions.md#client-apps) behave the same for B2B guest users as they do for any other type of user. For example, you could prevent guest users from using legacy authentication protocols.
 
 ### Conditional Access session controls
 
-[Session controls](../identity/conditional-access/concept-conditional-access-session) behave the same for B2B guest users as they do for any other type of user.
+[Session controls](../identity/conditional-access/concept-conditional-access-session.md) behave the same for B2B guest users as they do for any other type of user.
 
 ## Microsoft Entra ID Protection and user risk policies
 
@@ -293,4 +293,4 @@ Microsoft Entra ID Protection detects compromised credentials for Microsoft Entr
 
 You can prevent risk-based policies from affecting external users by creating a group in Microsoft Entra ID that contains all of your organization's external users. Then, add this group as an exclusion for your user risk and sign-in risk based Conditional Access policies.
 
-For more information, see [Microsoft Entra ID Protection and B2B users](../id-protection/concept-identity-protection-b2b).
+For more information, see [Microsoft Entra ID Protection and B2B users](../id-protection/concept-identity-protection-b2b.md).

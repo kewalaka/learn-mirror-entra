@@ -109,15 +109,15 @@ The provisioning service doesn't provide the ability to check for duplicate `use
 Here are some options that you can consider for generating unique UPNs:
 
 1. Add the logic for unique UPN generation in your API client.
-2. Update the sync rule for the UPN attribute to use the [RandomString](functions-for-customizing-application-data) function and set the apply mapping parameter to `On object creation only`. Example:
+2. Update the sync rule for the UPN attribute to use the [RandomString](functions-for-customizing-application-data.md) function and set the apply mapping parameter to `On object creation only`. Example:
 
 `Join("", Replace([userName], , "(?<Suffix>@(.)*)", "Suffix", "", , ), RandomString(3, 3, 0, 0, 0, ), "@", DefaultDomain())`
 
-1. If you are provisioning to on-premises Active Directory, you can use the [SelectUniqueValue](functions-for-customizing-application-data) function and set the apply mapping parameter to `On object creation only`.
+1. If you are provisioning to on-premises Active Directory, you can use the [SelectUniqueValue](functions-for-customizing-application-data.md) function and set the apply mapping parameter to `On object creation only`.
 
 ## How do we send more HR attributes to the provisioning /bulkUpload API endpoint?
 
-By default, the API endpoint supports processing any attribute that is part of the SCIM Core User and Enterprise User schema. If you'd like to send more attributes, you can extend the provisioning app schema, map the new attributes to Microsoft Entra attributes and update the bulk request to send those attributes. Refer to the tutorial [Extend API-driven provisioning to sync custom attributes](inbound-provisioning-api-custom-attributes).
+By default, the API endpoint supports processing any attribute that is part of the SCIM Core User and Enterprise User schema. If you'd like to send more attributes, you can extend the provisioning app schema, map the new attributes to Microsoft Entra attributes and update the bulk request to send those attributes. Refer to the tutorial [Extend API-driven provisioning to sync custom attributes](inbound-provisioning-api-custom-attributes.md).
 
 ## How do we exclude certain users from the provisioning flow?
 
@@ -125,7 +125,7 @@ You may have a scenario where you want to send all users to the API endpoint, bu
 
 You can achieve this using a **scoping filter**. In the provisioning app configuration, you can define scoping filter rules to exclude certain users from processing either using an "inclusion rule" (for example, only process users where department EQUALS **Sales**) or an "exclusion rule" (for example, exclude users belonging to Sales, department NOT EQUALS **Sales**).
 
-See [Scoping users or groups to be provisioned with scoping filters](define-conditional-rules-for-provisioning-user-accounts).
+See [Scoping users or groups to be provisioned with scoping filters](define-conditional-rules-for-provisioning-user-accounts.md).
 
 ## How do we update users using the provisioning /bulkUpload API endpoint?
 
@@ -141,11 +141,11 @@ To make sure that the right users get updated in Microsoft Entra ID, make sure y
 
 ## Can we clear an existing user attribute using the provisioning /bulkUpload API endpoint?
 
-Yes, you can clear an existing user attribute using API-driven inbound provisioning. For supported scenarios and configuration steps, see [Clear attribute values (Preview)](clear-attribute-values).
+Yes, you can clear an existing user attribute using API-driven inbound provisioning. For supported scenarios and configuration steps, see [Clear attribute values (Preview)](clear-attribute-values.md).
 
 ## Can we delete users using the provisioning /bulkUpload API endpoint?
 
-No, API-driven provisioning /bulkUpload API endpoint does not support user object deletion. To automate user object deletion "X" days after termination or account disable operation, we recommend using [Entra ID Governance Lifecycle Workflows delete user task](../../id-governance/lifecycle-workflow-tasks#delete-user).
+No, API-driven provisioning /bulkUpload API endpoint does not support user object deletion. To automate user object deletion "X" days after termination or account disable operation, we recommend using [Entra ID Governance Lifecycle Workflows delete user task](../../id-governance/lifecycle-workflow-tasks.md#delete-user).
 
 ## Can we create more than one app that supports API-driven inbound provisioning?
 
@@ -171,7 +171,7 @@ If the attribute is set to **true**, the default mapping rule enables the accoun
 
 ## How can we prevent accidental disabling/deletion of users?
 
-To prevent and recover from accidental deletions, we recommend [configuring accidental deletion threshold](accidental-deletions) in the provisioning app and [enabling the on-premises Active Directory recycle bin](../hybrid/connect/how-to-connect-sync-recycle-bin). In your provisioning app's **Attribute Mapping** blade, under **Target object actions** disable the **Delete** operation.
+To prevent and recover from accidental deletions, we recommend [configuring accidental deletion threshold](accidental-deletions.md) in the provisioning app and [enabling the on-premises Active Directory recycle bin](../hybrid/connect/how-to-connect-sync-recycle-bin.md). In your provisioning app's **Attribute Mapping** blade, under **Target object actions** disable the **Delete** operation.
 
 **Recovering deleted accounts**
 
@@ -198,7 +198,7 @@ The current API only supports inbound data. Here are some options to consider fo
 
 - **Option 1 – SCIM connectivity to HR endpoint/proxy service that in turn updates the HR source**
 
-    - If the system of record provides a SCIM endpoint for user updates, you can create a custom SCIM application in the enterprise app gallery and [configure provisioning as documented](use-scim-to-provision-users-and-groups#integrate-your-scim-endpoint-with-the-azure-ad-provisioning-service).
+    - If the system of record provides a SCIM endpoint for user updates, you can create a custom SCIM application in the enterprise app gallery and [configure provisioning as documented](use-scim-to-provision-users-and-groups.md#integrate-your-scim-endpoint-with-the-azure-ad-provisioning-service).
     - If the system of record doesn't provide a SCIM endpoint, explore the possibility of setting up a proxy SCIM service, which receives the update and propagate the change to the HR system.
 - **Option 2 – Use Microsoft Entra ECMA connector for the writeback scenario**
 

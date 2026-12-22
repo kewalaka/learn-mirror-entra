@@ -41,20 +41,20 @@ The Identity Risk Management Agent is currently being deployed and in preview. T
 
 ## Prerequisites
 
-- You must have at least the [Microsoft Entra ID P2](overview-identity-protection#license-requirements) license.
-- You must have available [security compute units (SCU)](/en-us/copilot/security/manage-usage).
+- You must have at least the [Microsoft Entra ID P2](overview-identity-protection.md#license-requirements) license.
+- You must have available [security compute units (SCU)](https://learn.microsoft.com/en-us/copilot/security/manage-usage).
     - On average, each agent run consumes less than one SCU.
 - You must have the appropriate Microsoft Entra role.
-    - [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) is required to *activate the agent the first time* and *view the agent and take action on the suggestions*.
-    - [Security Reader](../identity/role-based-access-control/permissions-reference#security-reader) and [Global Reader](../identity/role-based-access-control/permissions-reference#global-reader) roles can *view the agent and any suggestions, but can't take any actions*.
-    - For more information, see [Assign Security Copilot access](/en-us/copilot/security/authentication#assign-security-copilot-access).
-- Review [Privacy and data security in Microsoft Security Copilot](/en-us/copilot/security/privacy-data-security).
+    - [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) is required to *activate the agent the first time* and *view the agent and take action on the suggestions*.
+    - [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader) and [Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader) roles can *view the agent and any suggestions, but can't take any actions*.
+    - For more information, see [Assign Security Copilot access](https://learn.microsoft.com/en-us/copilot/security/authentication#assign-security-copilot-access).
+- Review [Privacy and data security in Microsoft Security Copilot](https://learn.microsoft.com/en-us/copilot/security/privacy-data-security).
 
 ## Review agent findings in the Risky users report
 
 The Identity Risk Management Agent is integrated directly into the Risky users report in Microsoft Entra ID Protection to support your existing workflow.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **ID Protection** &gt; **Risky users**.
 3. Select the **Agent view** option at the top of the report.
 
@@ -87,9 +87,9 @@ The **Risky user details** page provides a new **Agent view**, which presents ag
 - **Risk factors**: Key risk indicators summarized for easy review.
 - **Suggested remediation action**: A call-to-action button that allows you to quickly start remediating the risk.
 
-**Standard view**[![Screenshot of the standard view of the risky user details.](media/identity-risk-management-agent-risky-user-report/risky-user-details-standard-view.png)](media/identity-risk-management-agent-risky-user-report/risky-user-details-standard-view-expanded.png#lightbox)
+**Standard view**[![Screenshot of the standard view of the risky user details.](https://learn.microsoft.com/en-us/entra/id-protection/media/identity-risk-management-agent-risky-user-report/risky-user-details-standard-view.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/identity-risk-management-agent-risky-user-report/risky-user-details-standard-view-expanded.png#lightbox)
 
-**Agent view**[![Screenshot of the agent view of the risky user details.](media/identity-risk-management-agent-risky-user-report/risky-user-details-agent-view.png)](media/identity-risk-management-agent-risky-user-report/risky-user-details-agent-view-expanded.png#lightbox)
+**Agent view**[![Screenshot of the agent view of the risky user details.](https://learn.microsoft.com/en-us/entra/id-protection/media/identity-risk-management-agent-risky-user-report/risky-user-details-agent-view.png)](https://learn.microsoft.com/en-us/entra/id-protection/media/identity-risk-management-agent-risky-user-report/risky-user-details-agent-view-expanded.png#lightbox)
 
 The agent findings, summary, and risk factors are AI-generated and therefore dynamic. Language might vary between runs.
 

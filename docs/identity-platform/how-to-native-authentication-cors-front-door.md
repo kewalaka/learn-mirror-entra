@@ -40,17 +40,17 @@ Use this approach for production browser applications that need CORS policy at t
 
 Use these CORS rules for single-page applications with Embedded native authentication and Bring Your Own UX (BYO UX) websites. Android and iOS apps using native HTTP transports don't require CORS configuration.
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 **Authentication approach:** Embedded native authentication.
 
 ## Prerequisites
 
-- An Azure subscription and permission to deploy subscription-scoped templates, create the resource group, and manage its Front Door and monitoring resources. Use a scoped deployment role. If you use **Contributor** for this one-time provisioning task, limit the assignment's scope and duration, for example with [Privileged Identity Management](../id-governance/privileged-identity-management/pim-resource-roles-assign-roles).
-- Completion of [Configure an app for Embedded native authentication](how-to-native-authentication-configure-app).
-- A custom domain verified in your external tenant and associated with a custom URL domain. Complete the tenant-configuration steps in [Enable custom URL domains](../external-id/customers/how-to-custom-url-domain), and record the tenant GUID.
+- An Azure subscription and permission to deploy subscription-scoped templates, create the resource group, and manage its Front Door and monitoring resources. Use a scoped deployment role. If you use **Contributor** for this one-time provisioning task, limit the assignment's scope and duration, for example with [Privileged Identity Management](../id-governance/privileged-identity-management/pim-resource-roles-assign-roles.md).
+- Completion of [Configure an app for Embedded native authentication](how-to-native-authentication-configure-app.md).
+- A custom domain verified in your external tenant and associated with a custom URL domain. Complete the tenant-configuration steps in [Enable custom URL domains](../external-id/customers/how-to-custom-url-domain.md), and record the tenant GUID.
 - Permission to manage the custom domain's DNS `CNAME` and `TXT` records.
-- Git and [Azure Developer CLI](/en-us/azure/developer/azure-developer-cli/install-azd).
+- Git and [Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/install-azd).
 
 The deployment creates a Front Door profile, endpoint, origin group, service origin, custom domain with a managed certificate, rule set, and Log Analytics workspace. Review [Front Door pricing](https://azure.microsoft.com/pricing/details/frontdoor/) and monitoring costs. Standard is the sample default; Premium is also supported by its module. Neither tier selection adds a firewall policy to this template.
 
@@ -103,8 +103,8 @@ The pinned template outputs an `onmicrosoft.com` tenant path and matches `/*`. C
     httpsRedirect: 'Disabled'
     ```
 7. Keep `forwardingProtocol: 'HttpsOnly'`, `linkToDefaultDomain: 'Disabled'`, and the custom-domain association. Don't add an origin path or URL rewrite: the service receives the original tenant-GUID path and query.
-8. In `frontDoorOrigin.properties`, set `enforceCertificateNameCheck: true`. Keep `hostName` and `originHostHeader` set to the template's `originUrl`, as required by the [custom URL domain configuration](../external-id/customers/how-to-custom-url-domain). Don't point this origin back to the same custom domain's Front Door endpoint.
-9. Leave `cacheConfiguration` absent from the route and don't add a caching rule override. [Omitting this object disables route caching](/en-us/azure/templates/microsoft.cdn/profiles/afdendpoints/routes). Front Door proxies non-`GET` requests rather than caching them, but the explicit disabled configuration also covers other responses on the API route.
+8. In `frontDoorOrigin.properties`, set `enforceCertificateNameCheck: true`. Keep `hostName` and `originHostHeader` set to the template's `originUrl`, as required by the [custom URL domain configuration](../external-id/customers/how-to-custom-url-domain.md). Don't point this origin back to the same custom domain's Front Door endpoint.
+9. Leave `cacheConfiguration` absent from the route and don't add a caching rule override. [Omitting this object disables route caching](https://learn.microsoft.com/en-us/azure/templates/microsoft.cdn/profiles/afdendpoints/routes). Front Door proxies non-`GET` requests rather than caching them, but the explicit disabled configuration also covers other responses on the API route.
 10. In the same file's `audit` resource, set `enabled: false` for `FrontdoorAccessLog`. Keep metrics enabled. Access logs can record full authentication URLs; don't enable them without a reviewed data-handling policy.
 
 These are API-only routes. Keep hosted browser sign-in, fallback, and callback routing separate if your application uses those experiences. Don't widen this CORS route to `/*` to make an unrelated browser redirect work.
@@ -322,7 +322,7 @@ Check preflight and actual responses on the custom domain, not the default Front
 
 ## Operate the proxy safely
 
-Use the [shared proxy contract](concept-native-authentication-cors#proxy-contract) when reviewing changes to this deployment.
+Use the [shared proxy contract](concept-native-authentication-cors.md#proxy-contract) when reviewing changes to this deployment.
 
 1. Monitor availability, request volume, latency, throttling, and errors with metrics. Keep credentials, tokens, full authentication URLs, and bodies out of diagnostics, and limit access and retention for any reviewed logs.
 2. Keep the allowed origins, headers, route patterns, disabled caching, and TLS configuration in the infrastructure source. Review changes and have a previous working configuration available for rollback. Don't automatically retry ambiguous credential or password-update requests.

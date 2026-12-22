@@ -41,7 +41,7 @@ This article lists the released versions of the Microsoft Entra Private Access S
 
 You can download the current version of the Private Access Sensor from the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Connectors and sensors** &gt; **Private access sensors**.
 3. Select **Download private access sensor**.
 

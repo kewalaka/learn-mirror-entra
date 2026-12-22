@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Plan a Microsoft Entra access reviews deployment - Microsoft Entra ID Governance
 
-[Microsoft Entra access reviews](access-reviews-overview) help your organization keep the enterprise more secure by managing its [resource access lifecycle](identity-governance-overview). With access reviews, you can:
+[Microsoft Entra access reviews](access-reviews-overview.md) help your organization keep the enterprise more secure by managing its [resource access lifecycle](identity-governance-overview.md). With access reviews, you can:
 
 - Schedule regular reviews or do ad-hoc reviews to discover who has access to specific resources, such as applications and groups.
 - Track reviews for insights, compliance, or policy reasons.
@@ -43,9 +43,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 - Use the insights to efficiently determine if users should continue to have access.
 - Automate review outcomes, such as removing users' access to resources.
 
-    ![Diagram that shows the access reviews flow.](media/deploy-access-review/1-planning-review.png)
+    ![Diagram that shows the access reviews flow.](https://learn.microsoft.com/en-us/entra/id-governance/media/deploy-access-review/1-planning-review.png)
 
-Access reviews are a [Microsoft Entra ID Governance](identity-governance-overview) capability. The other capabilities are [entitlement management](entitlement-management-overview), [Privileged Identity Management (PIM)](privileged-identity-management/pim-configure), lifecycle workflows, provisioning, and [terms of use](../identity/conditional-access/terms-of-use). Together, they help you address these four questions:
+Access reviews are a [Microsoft Entra ID Governance](identity-governance-overview.md) capability. The other capabilities are [entitlement management](entitlement-management-overview.md), [Privileged Identity Management (PIM)](privileged-identity-management/pim-configure.md), lifecycle workflows, provisioning, and [terms of use](../identity/conditional-access/terms-of-use.md). Together, they help you address these four questions:
 
 - Which users should have access to which resources?
 - What are those users doing with that access?
@@ -75,11 +75,11 @@ The following videos help you learn about access reviews:
 
 ### Licenses
 
-This feature requires Microsoft Entra ID Governance or Microsoft Entra Suite subscriptions, for your organization's users. Some capabilities, within this feature, may operate with a Microsoft Entra ID P2 subscription. For more information, see the articles of each capability for more details. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals).
+This feature requires Microsoft Entra ID Governance or Microsoft Entra Suite subscriptions, for your organization's users. Some capabilities, within this feature, may operate with a Microsoft Entra ID P2 subscription. For more information, see the articles of each capability for more details. To find the right license for your requirements, see [Microsoft Entra ID Governance licensing fundamentals](licensing-fundamentals.md).
 
 Note
 
-To create a review of inactive users and with [user-to-group affiliation](review-recommendations-access-reviews#user-to-group-affiliation) recommendations requires a Microsoft Entra ID Governance license.
+To create a review of inactive users and with [user-to-group affiliation](review-recommendations-access-reviews.md#user-to-group-affiliation) recommendations requires a Microsoft Entra ID Governance license.
 
 ## Plan the access reviews deployment project
 
@@ -87,7 +87,7 @@ Consider your organizational needs to determine the strategy for deploying acces
 
 ### Engage the right stakeholders
 
-When technology projects fail, they typically do so because of mismatched expectations on impact, outcomes, and responsibilities. To avoid these pitfalls, [ensure that you're engaging the right stakeholders](../architecture/deployment-plans) and that project roles are clear.
+When technology projects fail, they typically do so because of mismatched expectations on impact, outcomes, and responsibilities. To avoid these pitfalls, [ensure that you're engaging the right stakeholders](../architecture/deployment-plans.md) and that project roles are clear.
 
 For access reviews, you'll likely include representatives from the following teams within your organization:
 
@@ -144,7 +144,7 @@ The email sent to reviewers can be customized to include a short message that en
 - Include a personal message to reviewers so they understand it's sent by your compliance or IT department.
 - Include a reference to internal information on what the expectations of the review are and extra reference or training material.
 
-    ![Screenshot that shows a reviewer email.](media/deploy-access-review/2-plan-reviewer-email.png)
+    ![Screenshot that shows a reviewer email.](https://learn.microsoft.com/en-us/entra/id-governance/media/deploy-access-review/2-plan-reviewer-email.png)
 
 After you select **Start review**, reviewers will be directed to the [My Access portal](https://myapplications.microsoft.com/) for group and application access reviews. The portal gives them an overview of all users who have access to the resource they're reviewing and system recommendations based on last sign-in and access information.
 
@@ -159,7 +159,7 @@ In your pilot, follow these recommendations:
 - Document any access removed as a part of the pilot in case you need to quickly restore it.
 - Monitor audit logs to ensure all events are properly audited.
 
-For more information, see [Best practices for a pilot](../architecture/deployment-plans).
+For more information, see [Best practices for a pilot](../architecture/deployment-plans.md).
 
 ## Introduction to access reviews
 
@@ -171,10 +171,10 @@ After you integrate your organization's resources with Microsoft Entra ID, such 
 
 Typical targets for review include:
 
-- [Applications integrated with Microsoft Entra ID for single sign-on](../identity/enterprise-apps/what-is-application-management), such as SaaS and line of business.
-- Group [membership](../fundamentals/concept-learn-about-groups?context=azure/active-directory/users-groups-roles/context/ugr-context) synchronized to Microsoft Entra ID, or created in Microsoft Entra ID or Microsoft 365, including Microsoft Teams.
-- [Access package](entitlement-management-overview) that groups resources such as groups, apps, and sites into a single package to manage access.
-- [Microsoft Entra roles​ and Azure resource roles](privileged-identity-management/pim-resource-roles-assign-roles) as defined in PIM.
+- [Applications integrated with Microsoft Entra ID for single sign-on](../identity/enterprise-apps/what-is-application-management.md), such as SaaS and line of business.
+- Group [membership](https://learn.microsoft.com/en-us/entra/fundamentals/concept-learn-about-groups?context=azure/active-directory/users-groups-roles/context/ugr-context) synchronized to Microsoft Entra ID, or created in Microsoft Entra ID or Microsoft 365, including Microsoft Teams.
+- [Access package](entitlement-management-overview.md) that groups resources such as groups, apps, and sites into a single package to manage access.
+- [Microsoft Entra roles​ and Azure resource roles](privileged-identity-management/pim-resource-roles-assign-roles.md) as defined in PIM.
 
 ### Who will create and manage access reviews?
 
@@ -182,12 +182,12 @@ The administrative role required to create, manage, or read an access review dep
 
 | Resource type | Create and manage access reviews (creators) | Read access review results |
 | --- | --- | --- |
-| Group or application | Global Administrator <br>User Administrator<br><br>Identity Governance Administrator<br><br>Privileged Role Administrator (only does reviews for Microsoft Entra role-assignable groups)<br><br>Group owner ([if enabled by an admin](create-access-review#allow-group-owners-to-create-and-manage-access-reviews-of-their-groups)) | Global Administrator<br>Global Reader<br><br>User Administrator<br><br>Identity Governance Administrator<br><br>Privileged Role Administrator<br><br>Security Reader<br><br>Group owner ([if enabled by an admin](create-access-review#allow-group-owners-to-create-and-manage-access-reviews-of-their-groups)) |
+| Group or application | Global Administrator <br>User Administrator<br><br>Identity Governance Administrator<br><br>Privileged Role Administrator (only does reviews for Microsoft Entra role-assignable groups)<br><br>Group owner ([if enabled by an admin](create-access-review.md#allow-group-owners-to-create-and-manage-access-reviews-of-their-groups)) | Global Administrator<br>Global Reader<br><br>User Administrator<br><br>Identity Governance Administrator<br><br>Privileged Role Administrator<br><br>Security Reader<br><br>Group owner ([if enabled by an admin](create-access-review.md#allow-group-owners-to-create-and-manage-access-reviews-of-their-groups)) |
 | Microsoft Entra roles | Global Administrator <br>Privileged Role Administrator | Global Administrator<br>Global Reader<br><br>User Administrator<br><br>Privileged Role Administrator<br><br>Security Reader |
 | Azure resource roles | User Access Administrator (for the resource)<br>Resource owner<br><br>Custom roles with Microsoft.Authorization/\* permission. | User Access Administrator (for the resource)<br>Resource owner<br><br>Reader (for the resource)<br><br>Custom roles with Microsoft.Authorization/\*/read permissions. |
 | Access package | Global Administrator<br>Identity Governance Administrator<br><br>Catalog owner (for the access package)<br><br>Access package manager (for the access package) | Global Administrator<br>Global Reader<br><br>User Administrator<br><br>Identity Governance Administrator<br><br>Catalog owner (for the access package)<br><br>Access package manager (for the access package)<br><br>Security reader |
 
-For more information, see [Administrator role permissions in Microsoft Entra ID](../identity/role-based-access-control/permissions-reference).
+For more information, see [Administrator role permissions in Microsoft Entra ID](../identity/role-based-access-control/permissions-reference.md).
 
 ### Who will review the access to the resource?
 
@@ -239,7 +239,7 @@ To create an access review policy, you must have the following information:
 
 You can choose to have access removal automated by setting the **Auto apply results to resource** option to **Enable**.
 
-![Screenshot that shows planning access reviews.](media/deploy-access-review/3-automate-actions-settings.png)
+![Screenshot that shows planning access reviews.](https://learn.microsoft.com/en-us/entra/id-governance/media/deploy-access-review/3-automate-actions-settings.png)
 
 After the review is finished and has ended, users who weren't approved by the reviewer will be automatically removed from the resource or kept with continued access. Options could mean removing their group membership or their application assignment or revoking their right to elevate to a privileged role.
 
@@ -264,7 +264,7 @@ For more information, see [sample script](https://github.com/microsoft/access-re
 
 When you create an access review for groups or applications, you can choose to let the reviewer focus on **All users** or **Guest users only**. By selecting **Guest users only**, reviewers are given a focused list of external identities from Microsoft Entra business to business (B2B) that have access to the resource.
 
-![Screenshot that shows reviewing guest users.](media/deploy-access-review/4-review-guest-users-admin-ui.png)
+![Screenshot that shows reviewing guest users.](https://learn.microsoft.com/en-us/entra/id-governance/media/deploy-access-review/4-review-guest-users-admin-ui.png)
 
 Important
 
@@ -272,17 +272,17 @@ This list *won't* include external members who have a **userType** of **member**
 
 ## Plan access reviews for access packages
 
-[Access packages](entitlement-management-overview) can vastly simplify your governance and access review strategy. An access package is a bundle of all the resources with the access a user needs to work on a project or do their task. For example, you might want to create an access package that includes all the applications that developers in your organization need, or all applications to which external users should have access. An administrator or delegated access package manager then groups the resources (groups or apps) and the roles the users need for those resources.
+[Access packages](entitlement-management-overview.md) can vastly simplify your governance and access review strategy. An access package is a bundle of all the resources with the access a user needs to work on a project or do their task. For example, you might want to create an access package that includes all the applications that developers in your organization need, or all applications to which external users should have access. An administrator or delegated access package manager then groups the resources (groups or apps) and the roles the users need for those resources.
 
-When you [create an access package](entitlement-management-access-package-create), you can create one or more access package policies that set conditions for which users can request an access package, what the approval process looks like, and how often a person would have to re-request access or have their access reviewed. Access reviews are configured while you create or edit those access package policies.
+When you [create an access package](entitlement-management-access-package-create.md), you can create one or more access package policies that set conditions for which users can request an access package, what the approval process looks like, and how often a person would have to re-request access or have their access reviewed. Access reviews are configured while you create or edit those access package policies.
 
 Select the **Lifecycle** tab and scroll down to access reviews.
 
-![Screenshot that shows the Lifecycle tab.](media/deploy-access-review/5-plan-access-packages-admin-ui.png)
+![Screenshot that shows the Lifecycle tab.](https://learn.microsoft.com/en-us/entra/id-governance/media/deploy-access-review/5-plan-access-packages-admin-ui.png)
 
 ## Plan access reviews for groups
 
-Besides access packages, reviewing group membership is the most effective way of governing access. Assign access to resources via [Security groups or Microsoft 365 groups](../fundamentals/concept-learn-about-groups). Add users to those groups to gain access.
+Besides access packages, reviewing group membership is the most effective way of governing access. Assign access to resources via [Security groups or Microsoft 365 groups](../fundamentals/concept-learn-about-groups.md). Add users to those groups to gain access.
 
 A single group can be granted access to all appropriate resources. You can assign the group access to individual resources or to an access package that groups applications and other resources. With this method, you can review access to the group rather than an individual's access to each application.
 
@@ -310,22 +310,22 @@ Define business policies that define how groups are created to ensure clear grou
 
 ### Review membership of exclusion groups in Conditional Access policies
 
-To learn how to review membership of excluded groups, see [Use Microsoft Entra access reviews to manage users excluded from Conditional Access policies](conditional-access-exclusion).
+To learn how to review membership of excluded groups, see [Use Microsoft Entra access reviews to manage users excluded from Conditional Access policies](conditional-access-exclusion.md).
 
 ### Review guest users' group memberships
 
-To learn how to review guest users' access to group memberships, see [Manage guest access with Microsoft Entra access reviews](manage-guest-access-with-access-reviews).
+To learn how to review guest users' access to group memberships, see [Manage guest access with Microsoft Entra access reviews](manage-guest-access-with-access-reviews.md).
 
 ### Review access to on-premises groups
 
-Access reviews can't change the membership of groups that you synchronize from on-premises AD with [Microsoft Entra Connect](../identity/hybrid/connect/whatis-azure-ad-connect). This restriction is because the source of authority for a group originating in AD is on-premises AD. To control access to AD group-based apps, use [Microsoft Entra Cloud Sync group writeback](../identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory).
+Access reviews can't change the membership of groups that you synchronize from on-premises AD with [Microsoft Entra Connect](../identity/hybrid/connect/whatis-azure-ad-connect.md). This restriction is because the source of authority for a group originating in AD is on-premises AD. To control access to AD group-based apps, use [Microsoft Entra Cloud Sync group writeback](../identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory.md).
 
 Until you have migrated to Microsoft Entra groups with group writeback, you can still use access reviews to schedule and maintain regular reviews of existing on-premises groups. In this case, admins will then take action in the on-premises group after each review completes. This strategy keeps access reviews as the tool for all reviews.
 
 You can use the results from an access review on on-premises groups and process them further, either by:
 
 - Downloading the CSV report from the access review and manually taking action.
-- Using Microsoft Graph to [programmatically retrieve the results of decisions of completed access reviews](complete-access-review#retrieve-the-results-programmatically).
+- Using Microsoft Graph to [programmatically retrieve the results of decisions of completed access reviews](complete-access-review.md#retrieve-the-results-programmatically).
 
 For example, to retrieve results for a Windows Server AD-managed group, use this [PowerShell sample script](https://github.com/microsoft/access-reviews-samples/tree/master/AzureADAccessReviewsOnPremises). The script outlines the required Microsoft Graph calls and exports the Windows Server AD PowerShell commands to carry out the changes.
 
@@ -342,11 +342,11 @@ Plan reviews for applications in the following scenarios when:
 
 Before you create access reviews for an application, the application needs to be integrated with Microsoft Entra ID as an application in your tenant, with users assigned to the app roles, and the **User assignment required?** option on the application set to **Yes**. If it's set to **No**, all users in your directory, including external identities, can access the application and you can't review access to the application.
 
-![Screenshot that shows planning app assignments.](media/deploy-access-review/6-plan-applications-assignment-required.png)
+![Screenshot that shows planning app assignments.](https://learn.microsoft.com/en-us/entra/id-governance/media/deploy-access-review/6-plan-applications-assignment-required.png)
 
-Then [assign the users and groups](../identity/enterprise-apps/assign-user-or-group-access-portal) whose access you want to have reviewed.
+Then [assign the users and groups](../identity/enterprise-apps/assign-user-or-group-access-portal.md) whose access you want to have reviewed.
 
-Read more about how to [prepare for an access review of users' access to an application](access-reviews-application-preparation).
+Read more about how to [prepare for an access review of users' access to an application](access-reviews-application-preparation.md).
 
 ### Reviewers for an application
 
@@ -354,7 +354,7 @@ Access reviews can be for the members of a group or for users who were assigned 
 
 ## Plan review of Microsoft Entra ID and Azure resource roles
 
-[Privileged Identity Management](privileged-identity-management/pim-configure) simplifies how enterprises manage privileged access to resources in Microsoft Entra ID. Using PIM keeps the list of privileged roles in [Microsoft Entra ID](../identity/role-based-access-control/permissions-reference) and [Azure resources](/en-us/azure/role-based-access-control/built-in-roles) smaller. It also increases the overall security of the directory.
+[Privileged Identity Management](privileged-identity-management/pim-configure.md) simplifies how enterprises manage privileged access to resources in Microsoft Entra ID. Using PIM keeps the list of privileged roles in [Microsoft Entra ID](../identity/role-based-access-control/permissions-reference.md) and [Azure resources](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles) smaller. It also increases the overall security of the directory.
 
 Access reviews allow reviewers to attest whether users still need to be in a role. Just like access reviews for access packages, reviews for Microsoft Entra roles and Azure resources are integrated into the PIM admin user experience.
 
@@ -371,7 +371,7 @@ Roles that are reviewed include permanent and eligible assignments.
 
 In the **Reviewers** section, select one or more people to review all the users. Or you can select **Manager**, to have a manager review the access of people they manage, or **Members (self)** to have the members review their own access.
 
-![Screenshot that shows selecting reviewers.](media/deploy-access-review/7-plan-azure-resources-reviewers-selection.png)
+![Screenshot that shows selecting reviewers.](https://learn.microsoft.com/en-us/entra/id-governance/media/deploy-access-review/7-plan-azure-resources-reviewers-selection.png)
 
 ## Deploy access reviews
 
@@ -383,9 +383,9 @@ To reduce the risk of stale access, administrators can enable periodic reviews o
 
 | How-to articles | Description |
 | --- | --- |
-| [Create access reviews](entitlement-management-access-reviews-create) | Enable reviews of an access package. |
-| [Do access reviews](entitlement-management-access-reviews-review-access) | Do access reviews for other users who are assigned to an access package. |
-| [Self-review assigned access package(s)](entitlement-management-access-reviews-self-review) | Do a self-review of assigned access packages. |
+| [Create access reviews](entitlement-management-access-reviews-create.md) | Enable reviews of an access package. |
+| [Do access reviews](entitlement-management-access-reviews-review-access.md) | Do access reviews for other users who are assigned to an access package. |
+| [Self-review assigned access package(s)](entitlement-management-access-reviews-self-review.md) | Do a self-review of assigned access packages. |
 
 Note
 
@@ -397,43 +397,43 @@ Access needs to groups and applications for employees and guests likely change o
 
 | How-to articles | Description |
 | --- | --- |
-| [Create access reviews](create-access-review) | Create one or more access reviews for group members or application access. |
-| [Do access reviews](perform-access-review) | Do an access review for members of a group or users with access to an application. |
-| [Self-review your access](review-your-access) | Allow members to review their own access to a group or an application. |
-| [Complete access review](complete-access-review) | View an access review and apply the results. |
+| [Create access reviews](create-access-review.md) | Create one or more access reviews for group members or application access. |
+| [Do access reviews](perform-access-review.md) | Do an access review for members of a group or users with access to an application. |
+| [Self-review your access](review-your-access.md) | Allow members to review their own access to a group or an application. |
+| [Complete access review](complete-access-review.md) | View an access review and apply the results. |
 | [Take action for on-premises groups](https://github.com/microsoft/access-reviews-samples/tree/master/AzureADAccessReviewsOnPremises) | Use a sample PowerShell script to act on access reviews for on-premises groups. |
 
 ### Review Microsoft Entra roles
 
 To reduce the risk associated with stale role assignments, regularly review access of privileged Microsoft Entra roles.
 
-![Screenshot that shows the Review membership list of Microsoft Entra roles.](media/deploy-access-review/8-review-azure-ad-roles-picker.png)
+![Screenshot that shows the Review membership list of Microsoft Entra roles.](https://learn.microsoft.com/en-us/entra/id-governance/media/deploy-access-review/8-review-azure-ad-roles-picker.png)
 
 Follow the instructions in the articles listed in the table.
 
 | How-to articles | Description |
 | --- | --- |
-| [Create access reviews](privileged-identity-management/pim-create-roles-and-resource-roles-review?toc=/azure/active-directory/governance/toc.json) | Create access reviews for privileged Microsoft Entra roles in PIM. |
-| [Self-review your access](privileged-identity-management/pim-perform-roles-and-resource-roles-review?toc=/azure/active-directory/governance/toc.json) | If you're assigned to an administrative role, approve or deny access to your role. |
-| [Complete an access review](privileged-identity-management/pim-complete-roles-and-resource-roles-review?toc=/azure/active-directory/governance/toc.json) | View an access review and apply the results. |
+| [Create access reviews](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-create-roles-and-resource-roles-review?toc=/azure/active-directory/governance/toc.json) | Create access reviews for privileged Microsoft Entra roles in PIM. |
+| [Self-review your access](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-perform-roles-and-resource-roles-review?toc=/azure/active-directory/governance/toc.json) | If you're assigned to an administrative role, approve or deny access to your role. |
+| [Complete an access review](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-complete-roles-and-resource-roles-review?toc=/azure/active-directory/governance/toc.json) | View an access review and apply the results. |
 
 ### Review Azure resource roles
 
 To reduce the risk associated with stale role assignments, regularly review access of privileged Azure resource roles.
 
-![Screenshot that shows reviewing Microsoft Entra roles.](media/deploy-access-review/9-review-azure-roles-picker.png)
+![Screenshot that shows reviewing Microsoft Entra roles.](https://learn.microsoft.com/en-us/entra/id-governance/media/deploy-access-review/9-review-azure-roles-picker.png)
 
 Follow the instructions in the articles listed in the table.
 
 | How-to articles | Description |
 | --- | --- |
-| [Create access reviews](privileged-identity-management/pim-create-roles-and-resource-roles-review?toc=/azure/active-directory/governance/toc.json) | Create access reviews for privileged Azure resource roles in PIM. |
-| [Self-review your access](privileged-identity-management/pim-perform-roles-and-resource-roles-review?toc=/azure/active-directory/governance/toc.json) | If you're assigned to an administrative role, approve or deny access to your role. |
-| [Complete an access review](privileged-identity-management/pim-complete-roles-and-resource-roles-review?toc=/azure/active-directory/governance/toc.json) | View an access review and apply the results. |
+| [Create access reviews](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-create-roles-and-resource-roles-review?toc=/azure/active-directory/governance/toc.json) | Create access reviews for privileged Azure resource roles in PIM. |
+| [Self-review your access](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-perform-roles-and-resource-roles-review?toc=/azure/active-directory/governance/toc.json) | If you're assigned to an administrative role, approve or deny access to your role. |
+| [Complete an access review](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-complete-roles-and-resource-roles-review?toc=/azure/active-directory/governance/toc.json) | View an access review and apply the results. |
 
 ## Use the Access Reviews API
 
-To interact with and manage reviewable resources, see [Microsoft Graph API methods](/en-us/graph/api/resources/accessreviewsv2-overview) and [role and application permission authorization checks](/en-us/graph/api/resources/accessreviewsv2-overview). The access reviews methods in the Microsoft Graph API are available for both application and user contexts. When you run scripts in the application context, the account used to run the API (the service principle) must be granted the AccessReview.Read.All permission to query access reviews information.
+To interact with and manage reviewable resources, see [Microsoft Graph API methods](https://learn.microsoft.com/en-us/graph/api/resources/accessreviewsv2-overview) and [role and application permission authorization checks](https://learn.microsoft.com/en-us/graph/api/resources/accessreviewsv2-overview). The access reviews methods in the Microsoft Graph API are available for both application and user contexts. When you run scripts in the application context, the account used to run the API (the service principle) must be granted the AccessReview.Read.All permission to query access reviews information.
 
 Popular access reviews tasks to automate by using the Microsoft Graph API for access reviews are:
 
@@ -448,7 +448,7 @@ When you create new Microsoft Graph API queries for automation, use [Graph Explo
 
 ## Monitor access reviews
 
-Access reviews activities are recorded and available from the [Microsoft Entra audit logs](../identity/monitoring-health/concept-audit-logs). You can filter the audit data on the category, activity type, and date range. Here's a sample query.
+Access reviews activities are recorded and available from the [Microsoft Entra audit logs](../identity/monitoring-health/concept-audit-logs.md). You can filter the audit data on the category, activity type, and date range. Here's a sample query.
 
 | Category | Policy |
 | --- | --- |
@@ -462,6 +462,6 @@ Access reviews activities are recorded and available from the [Microsoft Entra a
 |  | Apply decision |
 | Date range | Seven days |
 
-You can also use Microsoft Security Copilot to query current and recent access reviews. For more information, see [validate access through access reviews](../security-copilot/entra-governance-optimization#validate-access-through-access-reviews).
+You can also use Microsoft Security Copilot to query current and recent access reviews. For more information, see [validate access through access reviews](../security-copilot/entra-governance-optimization.md#validate-access-through-access-reviews).
 
-For more advanced queries and analysis of access reviews, and to track changes and completion of reviews over time, export your Microsoft Entra audit logs to [Azure Monitor Log Analytics](../identity/monitoring-health/howto-archive-logs-to-storage-account) or Azure Event Hubs. When audit logs are stored in Log Analytics, you can use the [powerful analytics language](../identity/monitoring-health/howto-analyze-activity-logs-log-analytics) and build your own dashboards. For more information, see [Archive logs and reporting on entitlement management in Azure Monitor](entitlement-management-logs-and-reporting).
+For more advanced queries and analysis of access reviews, and to track changes and completion of reviews over time, export your Microsoft Entra audit logs to [Azure Monitor Log Analytics](../identity/monitoring-health/howto-archive-logs-to-storage-account.md) or Azure Event Hubs. When audit logs are stored in Log Analytics, you can use the [powerful analytics language](../identity/monitoring-health/howto-analyze-activity-logs-log-analytics.md) and build your own dashboards. For more information, see [Archive logs and reporting on entitlement management in Azure Monitor](entitlement-management-logs-and-reporting.md).

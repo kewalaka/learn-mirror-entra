@@ -44,7 +44,7 @@ Yes, a set of Microsoft Graph APIs is available to manage Tenant Governance. For
 
 ### Are licenses required to use Tenant Governance?
 
-Tenant Governance offers free, basic, and premium capabilities. For a comprehensive list of license requirements per capability, see [Microsoft Entra licensing](../../fundamentals/licensing#microsoft-entra-tenant-governance).
+Tenant Governance offers free, basic, and premium capabilities. For a comprehensive list of license requirements per capability, see [Microsoft Entra licensing](../../fundamentals/licensing.md#microsoft-entra-tenant-governance).
 
 ### How does Microsoft Entra Tenant Governance compare to the multitenant organization feature?
 
@@ -64,7 +64,7 @@ You can also review B2B collaboration signals and multitenant application usage 
 
 ### How can I protect my organization if an administrator of another tenant doesn't approve my governance request?
 
-If administrators of another tenant reject or don't respond to your governance request, run a quarantine workflow to protect your organization from actions of the related tenant. Follow the steps in [Quarantine unsanctioned tenants](/en-us/entra/fundamentals/quarantine-unsanctioned-tenants) to block users or applications in the other tenant from accessing your resources. This approach protects the security and privacy of data in your tenant.
+If administrators of another tenant reject or don't respond to your governance request, run a quarantine workflow to protect your organization from actions of the related tenant. Follow the steps in [Quarantine unsanctioned tenants](../../fundamentals/quarantine-unsanctioned-tenants.md) to block users or applications in the other tenant from accessing your resources. This approach protects the security and privacy of data in your tenant.
 
 Consider cutting off outbound B2B user access or Commerce service provisioning as a test. This action could prompt the other tenant to reconsider your request.
 
@@ -78,7 +78,7 @@ Some customers use B2B accounts for multitenant administration. This approach re
 
 Yes. Cloud Solution Providers (CSPs), Managed Service Providers (MSPs), and Managed Security Service Providers (MSSPs) can use Tenant Governance relationships to manage customer tenants.
 
-However, Tenant Governance relationships can't coexist with [GDAP relationships that are configured through Partner Center](/en-us/partner-center/customers/gdap-introduction) between the same two tenants. If you already have a Partner Center GDAP relationship with a customer tenant, you must first remove that Partner Center relationship before creating a Tenant Governance relationship with the same tenant.
+However, Tenant Governance relationships can't coexist with [GDAP relationships that are configured through Partner Center](https://learn.microsoft.com/en-us/partner-center/customers/gdap-introduction) between the same two tenants. If you already have a Partner Center GDAP relationship with a customer tenant, you must first remove that Partner Center relationship before creating a Tenant Governance relationship with the same tenant.
 
 ### Can governed tenants independently terminate the relationship?
 
@@ -86,31 +86,31 @@ Yes. A governed tenant can always terminate the governance relationship. Adminis
 
 ### Does Tenant Governance support multi-tier relationships?
 
-Yes, in preview. A tenant can be governed by another tenant while governing downstream tenants. Each direct relationship has its own approval, permissions, and lifecycle. If A governs B and B governs C, A doesn't automatically gain access to C. See [Set up multi-tier governance relationships](how-to-set-up-multi-tier-governance).
+Yes, in preview. A tenant can be governed by another tenant while governing downstream tenants. Each direct relationship has its own approval, permissions, and lifecycle. If A governs B and B governs C, A doesn't automatically gain access to C. See [Set up multi-tier governance relationships](how-to-set-up-multi-tier-governance.md).
 
 ### Can governance relationships expire?
 
-Yes, in preview. Optionally set a lifetime from 1 to 730 days in the governance policy template. The governed tenant approves the lifetime, and renewal requires its approval before expiration. A pending renewal doesn't pause expiration. See [Manage relationship expiration and renewal](how-to-manage-relationship-expiration).
+Yes, in preview. Optionally set a lifetime from 1 to 730 days in the governance policy template. The governed tenant approves the lifetime, and renewal requires its approval before expiration. A pending renewal doesn't pause expiration. See [Manage relationship expiration and renewal](how-to-manage-relationship-expiration.md).
 
 ### Does switching to a governed tenant grant new access?
 
-No. The preview's Governed tenants view under Manage tenants discovers tenants using active governance relationships and active delegated-role group membership. Switching uses existing permissions and doesn't create relationships or guest accounts. See [Switch between governed tenants](how-to-switch-governed-tenants).
+No. The preview's Governed tenants view under Manage tenants discovers tenants using active governance relationships and active delegated-role group membership. Switching uses existing permissions and doesn't create relationships or guest accounts. See [Switch between governed tenants](how-to-switch-governed-tenants.md).
 
 ### Do governance relationships support PIM?
 
-Yes. Use [PIM for Groups](/en-us/entra/id-governance/privileged-identity-management/concept-pim-for-groups) so that admins activate group membership in the governing tenant before using GDAP access configured in the relationship to manage other tenants. PIM policies configured in the governed tenant and applied to a governing tenant administrator aren't supported.
+Yes. Use [PIM for Groups](../privileged-identity-management/concept-pim-for-groups.md) so that admins activate group membership in the governing tenant before using GDAP access configured in the relationship to manage other tenants. PIM policies configured in the governed tenant and applied to a governing tenant administrator aren't supported.
 
 ## Configuration management
 
 ### How does configuration management differ from resource policy?
 
-[Configuration management](configuration-management) detects drift from a baseline. [Resource policy (preview)](resource-policy-overview) evaluates matching Microsoft Graph requests and can block noncompliant changes. It doesn't scan or remediate preexisting resources.
+[Configuration management](configuration-management.md) detects drift from a baseline. [Resource policy (preview)](resource-policy-overview.md) evaluates matching Microsoft Graph requests and can block noncompliant changes. It doesn't scan or remediate preexisting resources.
 
 Use the features together to detect drift and help prevent noncompliant changes. Check each feature's supported resources, permissions, and policy format; they aren't interchangeable.
 
 ### What Microsoft services and resources can I monitor?
 
-Monitor any of over 200 resource types supported by Microsoft tenant configuration APIs. These resources span Microsoft Entra, Intune, Exchange Online, Teams, and Security & Compliance (Defender and Purview). For the full list of supported resource types, see the tenant configuration management documentation: [Entra](/en-us/graph/utcm-entra-resources), [Exchange](/en-us/graph/utcm-exchange-resources), [Intune](/en-us/graph/utcm-intune-resources), [Security and Compliance](/en-us/graph/utcm-securityandcompliance-resources), and [Teams](/en-us/graph/utcm-teams-resources).
+Monitor any of over 200 resource types supported by Microsoft tenant configuration APIs. These resources span Microsoft Entra, Intune, Exchange Online, Teams, and Security & Compliance (Defender and Purview). For the full list of supported resource types, see the tenant configuration management documentation: [Entra](https://learn.microsoft.com/en-us/graph/utcm-entra-resources), [Exchange](https://learn.microsoft.com/en-us/graph/utcm-exchange-resources), [Intune](https://learn.microsoft.com/en-us/graph/utcm-intune-resources), [Security and Compliance](https://learn.microsoft.com/en-us/graph/utcm-securityandcompliance-resources), and [Teams](https://learn.microsoft.com/en-us/graph/utcm-teams-resources).
 
 ### What does a configuration baseline look like, and how do you create one?
 
@@ -148,7 +148,7 @@ To use the secure add-on tenant creation feature, you need owner or contributor 
 
 ### What is the Microsoft Entra ID Free billing asset?
 
-Microsoft Entra ID Free is a free billing asset that represents your Microsoft Entra tenants within your billing account. This asset demonstrates commercial and legal ownership of the tenant. The Microsoft support team can use it to restore access or securely process sensitive requests. Each billing asset is tied directly to one Microsoft Entra tenant and doesn't expire or get removed unless the tenant is deleted by a Global Administrator. For more information, see [Microsoft Entra ID Free](/en-us/azure/cost-management-billing/manage/microsoft-entra-id-free).
+Microsoft Entra ID Free is a free billing asset that represents your Microsoft Entra tenants within your billing account. This asset demonstrates commercial and legal ownership of the tenant. The Microsoft support team can use it to restore access or securely process sensitive requests. Each billing asset is tied directly to one Microsoft Entra tenant and doesn't expire or get removed unless the tenant is deleted by a Global Administrator. For more information, see [Microsoft Entra ID Free](https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/microsoft-entra-id-free).
 
 ### How are add-on tenants governed?
 
@@ -156,4 +156,4 @@ When a user in your organization creates a new tenant through the secure add-on 
 
 ### Can add-on tenants be created from governed tenants?
 
-Yes. If your tenant is governed by another tenant, you can still create add-on tenants. Those add-on tenants are then governed by your tenant. Multi-tier governance also supports separately approved relationships with existing tenants in preview. See [Set up multi-tier governance relationships](how-to-set-up-multi-tier-governance).
+Yes. If your tenant is governed by another tenant, you can still create add-on tenants. Those add-on tenants are then governed by your tenant. Multi-tier governance also supports separately approved relationships with existing tenants in preview. See [Set up multi-tier governance relationships](how-to-set-up-multi-tier-governance.md).

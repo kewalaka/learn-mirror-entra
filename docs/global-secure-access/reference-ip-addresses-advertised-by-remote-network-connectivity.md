@@ -33,11 +33,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # IP addresses advertised over BGP by remote network connectivity - Global Secure Access
 
-[Remote network connectivity](concept-remote-network-connectivity) enables you to send Microsoft 365 or internet traffic from your branch offices to the Global Secure Access (GSA) service through IPsec tunnels. Installing the GSA client isn't required when using this connectivity method. This document provides critical IP address ranges that must be considered when configuring and troubleshooting remote connectivity.
+[Remote network connectivity](concept-remote-network-connectivity.md) enables you to send Microsoft 365 or internet traffic from your branch offices to the Global Secure Access (GSA) service through IPsec tunnels. Installing the GSA client isn't required when using this connectivity method. This document provides critical IP address ranges that must be considered when configuring and troubleshooting remote connectivity.
 
 ## IP addresses advertised over BGP by remote network connectivity for M365 traffic profile
 
-See a list of IPv4 IPs advertised for Microsoft 365 traffic profile at [Microsoft 365 URLs and IP address ranges](/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges?view=o365-worldwide&amp;preserve-view=true).
+See a list of IPv4 IPs advertised for Microsoft 365 traffic profile at [Microsoft 365 URLs and IP address ranges](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges?view=o365-worldwide&preserve-view=true).
 
 ## IP addresses bypassed by GSA for internet traffic profile
 
@@ -413,4 +413,4 @@ See a list of IPv4 IPs advertised for Microsoft 365 traffic profile at [Microsof
 
 ## Related links
 
-[Remote network valid configuration](reference-remote-network-configurations)
+[Remote network valid configuration](reference-remote-network-configurations.md)

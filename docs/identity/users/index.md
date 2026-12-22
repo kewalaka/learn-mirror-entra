@@ -40,40 +40,40 @@ Microsoft Entra ID provides user management services so that you can assign lice
 
 ### Overview
 
-- [Users, groups, domains, and licenses](directory-overview-user-model)
-- [Custom roles overview](../role-based-access-control/custom-overview?context=/azure/active-directory/enterprise-users/context/ugr-context)
+- [Users, groups, domains, and licenses](directory-overview-user-model.md)
+- [Custom roles overview](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/custom-overview?context=/azure/active-directory/enterprise-users/context/ugr-context)
 
 ### Concept
 
-- [Microsoft Entra organizational independence](licensing-directory-independence)
-- [Manage access using groups](../../fundamentals/concept-learn-about-groups?context=/azure/active-directory/enterprise-users/context/ugr-context)
+- [Microsoft Entra organizational independence](licensing-directory-independence.md)
+- [Manage access using groups](https://learn.microsoft.com/en-us/entra/fundamentals/concept-learn-about-groups?context=/azure/active-directory/enterprise-users/context/ugr-context)
 
 ## Get started
 
 ### Quickstart
 
-- [Add a user](../../fundamentals/how-to-create-delete-users?context=/azure/active-directory/enterprise-users/context/ugr-context)
-- [Set expiration policy for groups](groups-quickstart-expiration)
-- [Assign licenses to users](../../fundamentals/licensing?context=/azure/active-directory/enterprise-users/context/ugr-context)
+- [Add a user](https://learn.microsoft.com/en-us/entra/fundamentals/how-to-create-delete-users?context=/azure/active-directory/enterprise-users/context/ugr-context)
+- [Set expiration policy for groups](groups-quickstart-expiration.md)
+- [Assign licenses to users](https://learn.microsoft.com/en-us/entra/fundamentals/licensing?context=/azure/active-directory/enterprise-users/context/ugr-context)
 
 ## Manage Microsoft Entra domain names
 
 ### How-To Guide
 
-- [Add your custom domain name](../../fundamentals/add-custom-domain?context=/azure/active-directory/enterprise-users/context/ugr-context)
-- [Managing custom domain names](domains-manage)
+- [Add your custom domain name](https://learn.microsoft.com/en-us/entra/fundamentals/add-custom-domain?context=/azure/active-directory/enterprise-users/context/ugr-context)
+- [Managing custom domain names](domains-manage.md)
 
 ## Manage groups
 
 ### How-To Guide
 
-- [Create a dynamic group](groups-create-rule)
-- [Group settings in PowerShell](groups-settings-v2-cmdlets)
-- [Set naming policy for groups](groups-naming-policy)
+- [Create a dynamic group](groups-create-rule.md)
+- [Group settings in PowerShell](groups-settings-v2-cmdlets.md)
+- [Set naming policy for groups](groups-naming-policy.md)
 
 ## Add domains
 
 ### How-To Guide
 
-- [Add a custom domain name](../../fundamentals/add-custom-domain?context=/azure/active-directory/enterprise-users/context/ugr-context)
-- [Managing custom domain names](domains-manage)
+- [Add a custom domain name](https://learn.microsoft.com/en-us/entra/fundamentals/add-custom-domain?context=/azure/active-directory/enterprise-users/context/ugr-context)
+- [Managing custom domain names](domains-manage.md)

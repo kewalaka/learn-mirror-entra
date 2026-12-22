@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Acquire a token to call a web API interactively (desktop app) - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 The following example shows minimal code to get a token interactively for reading the user's profile with Microsoft Graph.
 
@@ -65,11 +65,11 @@ catch (MsalUiRequiredException)
 
 ### Mandatory parameters
 
-`AcquireTokenInteractive` has only one mandatory parameter, `scopes`. It contains an enumeration of strings that define the scopes for which a token is required. If the token is for Microsoft Graph, you can find the required scopes in the API reference of each Microsoft Graph API in the section named "Permissions." For instance, to [list the user's contacts](/en-us/graph/api/user-list-contacts), you must use both `User.Read` and `Contacts.Read` as the scope. For more information, see [Microsoft Graph permissions reference](/en-us/graph/permissions-reference).
+`AcquireTokenInteractive` has only one mandatory parameter, `scopes`. It contains an enumeration of strings that define the scopes for which a token is required. If the token is for Microsoft Graph, you can find the required scopes in the API reference of each Microsoft Graph API in the section named "Permissions." For instance, to [list the user's contacts](https://learn.microsoft.com/en-us/graph/api/user-list-contacts), you must use both `User.Read` and `Contacts.Read` as the scope. For more information, see [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference).
 
 On both desktop and mobile applications, it's important to specify the parent window or activity for the interactive sign-in UI by using `.WithParentActivityOrWindow`. In many cases, it's a requirement and MSAL will throw exceptions.
 
-For desktop applications, see [Parent window handles](scenario-desktop-acquire-token-wam#parent-window-handles).
+For desktop applications, see [Parent window handles](scenario-desktop-acquire-token-wam.md#parent-window-handles).
 
 For mobile applications, provide `Activity` (Android) or `UIViewController` (iOS).
 
@@ -109,7 +109,7 @@ Remarks:
 
 #### WithPrompt
 
-You use `WithPrompt()` to control the interactivity with the user by specifying a prompt. You can control the exact behavior by using the [Microsoft.Identity.Client.Prompt](/en-us/dotnet/api/microsoft.identity.client.prompt) structure.
+You use `WithPrompt()` to control the interactivity with the user by specifying a prompt. You can control the exact behavior by using the [Microsoft.Identity.Client.Prompt](https://learn.microsoft.com/en-us/dotnet/api/microsoft.identity.client.prompt) structure.
 
 The structure defines the following constants:
 
@@ -118,7 +118,7 @@ The structure defines the following constants:
     This option drives MSAL to send `prompt=select_account` to the identity provider. It provides the best possible experience based on available information, such as the account and the presence of a session for the user. Don't change it unless you have a good reason.
 - `Consent` enables you to force the user to be prompted for consent, even if the application granted consent before. In this case, MSAL sends `prompt=consent` to the identity provider. You can use this option in some security-focused applications where the organization's governance demands that the consent dialog box appears each time the user opens the application.
 - `ForceLogin` enables you to have the application prompt the user for credentials, even if this user prompt might not be needed. This option can be useful to let the user sign in again if token acquisition fails. In this case, MSAL sends `prompt=login` to the identity provider. Organizations sometimes use this option in security-focused applications where governance demands that users sign in each time they access specific parts of an application.
-- `Create` triggers a sign-up experience for external identities by sending `prompt=create` to the identity provider. Azure Active Directory B2C (Azure AD B2C) apps shouldn't send this prompt. For more information, see [Add a self-service sign-up user flow to an app](../external-id/self-service-sign-up-user-flow).
+- `Create` triggers a sign-up experience for external identities by sending `prompt=create` to the identity provider. Azure Active Directory B2C (Azure AD B2C) apps shouldn't send this prompt. For more information, see [Add a self-service sign-up user flow to an app](../external-id/self-service-sign-up-user-flow.md).
 - `Never` (for .NET 4.5 and Windows Runtime only) doesn't prompt the user. Instead, it tries to use the cookie stored in the hidden embedded web view.
 
     Use of this option might fail. In that case, `AcquireTokenInteractive` throws an exception to notify you that you need a UI interaction. Then, use another `Prompt` parameter.
@@ -128,7 +128,7 @@ The structure defines the following constants:
 
 #### WithUseEmbeddedWebView
 
-`WithUseEmbeddedWebView` enables you to specify whether to force the usage of an embedded WebView or the system WebView (when available). For more information, see [Usage of web browsers](/en-us/entra/msal/dotnet/acquiring-tokens/using-web-browsers).
+`WithUseEmbeddedWebView` enables you to specify whether to force the usage of an embedded WebView or the system WebView (when available). For more information, see [Usage of web browsers](https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/using-web-browsers).
 
 ```csharp
 var result = await app.AcquireTokenInteractive(scopes)
@@ -188,7 +188,7 @@ The MSAL.NET team has rewritten the UI tests to use this extensibility mechanism
 
 ##### Provide a great experience with SystemWebViewOptions
 
-From MSAL.NET 4.1 [`SystemWebViewOptions`](/en-us/dotnet/api/microsoft.identity.client.systemwebviewoptions), you can specify:
+From MSAL.NET 4.1 [`SystemWebViewOptions`](https://learn.microsoft.com/en-us/dotnet/api/microsoft.identity.client.systemwebviewoptions), you can specify:
 
 - The URI to go to (`BrowserRedirectError`) or the HTML fragment to display (`HtmlMessageError`) if sign-in or consent errors appear in the system web browser.
 - The URI to go to (`BrowserRedirectSuccess`) or the HTML fragment to display (`HtmlMessageSuccess`) if sign-in or consent is successful.
@@ -214,7 +214,7 @@ var result = app.AcquireTokenInteractive(scopes)
 
 #### Other optional parameters
 
-To learn about additional optional parameters for `AcquireTokenInteractive`, see [AcquireTokenInteractiveParameterBuilder](/en-us/dotnet/api/microsoft.identity.client.acquiretokeninteractiveparameterbuilder#methods).
+To learn about additional optional parameters for `AcquireTokenInteractive`, see [AcquireTokenInteractiveParameterBuilder](https://learn.microsoft.com/en-us/dotnet/api/microsoft.identity.client.acquiretokeninteractiveparameterbuilder#methods).
 
 # [Java](#tab/java)
 ### Code in MSAL Java

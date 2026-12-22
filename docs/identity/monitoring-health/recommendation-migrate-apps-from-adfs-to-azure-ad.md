@@ -34,13 +34,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Recommendation to migrate applications away from AD FS - Microsoft Entra ID
 
-[Microsoft Entra recommendations](overview-recommendations) provides you with personalized insights and actionable guidance to align your tenant with recommended best practices.
+[Microsoft Entra recommendations](overview-recommendations.md) provides you with personalized insights and actionable guidance to align your tenant with recommended best practices.
 
 This article covers the recommendation to migrate apps from Active Directory Federated Services (AD FS) to Microsoft Entra ID. This recommendation is called `adfsAppsMigration` in the recommendations API in Microsoft Graph.
 
 ## Prerequisites
 
-There are different role requirements for viewing or updating a recommendation. Use the least-privileged role for the type of access needed. For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task#monitoring-and-health---recommendations-least-privileged-roles).
+There are different role requirements for viewing or updating a recommendation. Use the least-privileged role for the type of access needed. For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task.md#monitoring-and-health---recommendations-least-privileged-roles).
 
 | Microsoft Entra role | Access type |
 | --- | --- |
@@ -53,11 +53,11 @@ There are different role requirements for viewing or updating a recommendation. 
 | `DirectoryRecommendations.Read.All` | Read-only in Microsoft Graph |
 | `DirectoryRecommendations.ReadWrite.All` | Update and read in Microsoft Graph |
 
-Some recommendations might require a P2 or other license. For more information, see the [Recommendations overview table](overview-recommendations#recommendations-overview-table).
+Some recommendations might require a P2 or other license. For more information, see the [Recommendations overview table](overview-recommendations.md#recommendations-overview-table).
 
 ## Description
 
-As an admin responsible for managing applications, you want your applications to use the security features of Microsoft Entra ID and maximize their value. This recommendation shows up if your tenant has apps on ADFS that can 100% be migrated to Microsoft Entra ID. For more information, see [Understand the stages of migrating application authentication from AD FS to Microsoft Entra ID](../enterprise-apps/migrate-adfs-apps-stages).
+As an admin responsible for managing applications, you want your applications to use the security features of Microsoft Entra ID and maximize their value. This recommendation shows up if your tenant has apps on ADFS that can 100% be migrated to Microsoft Entra ID. For more information, see [Understand the stages of migrating application authentication from AD FS to Microsoft Entra ID](../enterprise-apps/migrate-adfs-apps-stages.md).
 
 ## Value
 
@@ -65,10 +65,10 @@ Using Microsoft Entra ID gives you granular per-application access controls to s
 
 ## Action plan
 
-1. [Install Microsoft Entra Connect](../hybrid/connect/how-to-connect-install-roadmap) on your AD FS server.
-2. [Review the AD FS application activity report](../enterprise-apps/migrate-adfs-application-activity) to get insights about your AD FS applications.
-3. Read the solution guide for [migrating applications to Microsoft Entra ID](../enterprise-apps/migrate-adfs-apps-stages).
-4. Migrate applications to Microsoft Entra ID. For more information, see the article [Migrate from federation to cloud authentication](../hybrid/connect/migrate-from-federation-to-cloud-authentication).
+1. [Install Microsoft Entra Connect](../hybrid/connect/how-to-connect-install-roadmap.md) on your AD FS server.
+2. [Review the AD FS application activity report](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/migrate-adfs-application-activity) to get insights about your AD FS applications.
+3. Read the solution guide for [migrating applications to Microsoft Entra ID](../enterprise-apps/migrate-adfs-apps-stages.md).
+4. Migrate applications to Microsoft Entra ID. For more information, see the article [Migrate from federation to cloud authentication](../hybrid/connect/migrate-from-federation-to-cloud-authentication.md).
 
 ### Guided walkthrough
 

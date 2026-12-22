@@ -48,7 +48,7 @@ In the Approval section, you specify whether an approval is required when identi
 - If one of the selected approved in a stage denies a request before another approver in that stage approves it, or if no one approves, the request terminates and the identity doesn't receive access.
 - The approver can be a specified identity or member of a group, the requestor's Manager, Internal sponsor, or External sponsor depending on who the policy is governing access.
 
-You can also select **Catalog owner**, **Access package manager**, or **Access package assignment manager** as an approver (preview). These options route requests to users assigned the selected role in the access package's catalog. For more information about these catalog-specific roles, see [Delegation and roles in entitlement management](entitlement-management-delegate#entitlement-management-roles).
+You can also select **Catalog owner**, **Access package manager**, or **Access package assignment manager** as an approver (preview). These options route requests to users assigned the selected role in the access package's catalog. For more information about these catalog-specific roles, see [Delegation and roles in entitlement management](entitlement-management-delegate.md#entitlement-management-roles).
 
 For a demonstration of how to add approvers to a request policy, watch the following video:
 
@@ -62,7 +62,7 @@ Approvers aren't able to approve their own access package requests.
 
 Follow these steps to specify the approval settings for requests for the access package through a policy:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -78,7 +78,7 @@ Follow these steps to specify the approval settings for requests for the access 
 7. To require users to provide a justification to request the access package, set the **Require requestor justification** toggle to **Yes**.
 8. Now determine if requests require single or multi-stage approval. Set the **How many stages** to the number of stages of approval needed.
 
-    ![Access package - Requests - Approval settings](media/entitlement-management-access-package-approval-policy/approval.png)
+    ![Access package - Requests - Approval settings](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-approval-policy/approval.png)
 
 Use the following steps to add approvers after selecting how many stages you require:
 
@@ -88,14 +88,14 @@ Use the following steps to add approvers after selecting how many stages you req
 
     If the policy is set to govern access for users in your directory, you can select **Manager as approver**. Or, add a specific user by selecting **Add approvers** after selecting **Choose specific approvers** from the dropdown menu.
 
-    ![Access package - Requests - For users in directory - First Approver](media/entitlement-management-access-package-approval-policy/approval-single-stage-first-approver-manager.png)
+    ![Access package - Requests - For users in directory - First Approver](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-approval-policy/approval-single-stage-first-approver-manager.png)
 
     If this policy is set to govern access for users not in your directory, you can select **External sponsor** or **Internal sponsor**. Or, add a specific user by clicking **Add approvers** or groups under Choose specific approvers.
 
-    ![Access package - Requests - For users out of directory - First Approver](media/entitlement-management-access-package-approval-policy/out-directory-first-approver.png)
+    ![Access package - Requests - For users out of directory - First Approver](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-approval-policy/out-directory-first-approver.png)
 2. If you selected **Manager** as the first approver, select **Add fallback** to select one, or more users or groups in your directory to be a fallback approver. Fallback approvers receive the request if entitlement management can't find the manager for the user requesting access.
 
-    The manager is found by entitlement management using the **Manager** attribute. The attribute is in the user's profile in Microsoft Entra ID. For more information, see [Add or update a user's profile information using Microsoft Entra ID](../fundamentals/how-to-manage-user-profile-info).
+    The manager is found by entitlement management using the **Manager** attribute. The attribute is in the user's profile in Microsoft Entra ID. For more information, see [Add or update a user's profile information using Microsoft Entra ID](../fundamentals/how-to-manage-user-profile-info.md).
 3. If you selected **Choose specific approvers**, select **Add approvers** to choose one, or more, users or groups in your directory to be approvers.
 4. In the box under **Decision must be made in how many days?**, specify the number of days that an approver has to review a request for this access package.
 
@@ -112,11 +112,11 @@ If you selected a multi-stage approval, you need to add an approver for each ext
 
     If the users are in your directory, add a specific user as the second approver by selecting **Add approvers** under Choose specific approvers.
 
-    ![Access package - Requests - For users in directory - Second Approver](media/entitlement-management-access-package-approval-policy/in-directory-second-approver.png)
+    ![Access package - Requests - For users in directory - Second Approver](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-approval-policy/in-directory-second-approver.png)
 
     If the users aren't in your directory, select **Internal sponsor** or **External sponsor** as the second approver. After selecting the approver, add the fallback approvers.
 
-    ![Access package - Requests - For users out of directory - Second Approver](media/entitlement-management-access-package-approval-policy/out-directory-second-approver.png)
+    ![Access package - Requests - For users out of directory - Second Approver](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-approval-policy/out-directory-second-approver.png)
 2. Specify the number of days the second approver has to approve the request in the box under **Decision must be made in how many days?**.
 3. Set the Require approver justification toggle to **Yes** or **No**.
 
@@ -149,11 +149,11 @@ You can list people or groups of people to be approvers and alternate approvers.
 
 1. Under the approver on a stage, select **Show advanced request settings**.
 
-    ![Access package - Policy - Show advanced request settings](media/entitlement-management-access-package-approval-policy/alternate-approvers-click-advanced-request.png)
+    ![Access package - Policy - Show advanced request settings](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-approval-policy/alternate-approvers-click-advanced-request.png)
 2. Set **If no action taken, forward to alternate approvers?** toggle to **Yes**.
 3. Select **Add alternate approvers** and select the alternate approver(s) from the list.
 
-    ![Access package - Policy - Add Alternate Approvers](media/entitlement-management-access-package-approval-policy/alternate-approvers-add.png)
+    ![Access package - Policy - Add Alternate Approvers](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-approval-policy/alternate-approvers-add.png)
 
     If you select Manager as approver for the First Approver, you have an extra option, **Second level manager as alternate approver**, available to choose in the alternate approver field. If you select this option, you need to add a fallback approver to forward the request to in case the system can't find the second level manager.
 4. In the **Forward to alternate approver(s) after how many days** box, put in the number of days the approvers have to approve or deny a request. If no approvers have approved or denied the request before the request duration, the request expires (timeout), and the user has to submit another request for the access package.
@@ -166,8 +166,8 @@ You can list people or groups of people to be approvers and alternate approvers.
 
     If you selected **None (administrator direct assignments only)** and you set enable to **No**, then administrators can't directly assign this access package.
 
-    ![Access package - Policy- Enable policy setting](media/entitlement-management-access-package-approval-policy/enable-requests.png)
-2. When new requests are enabled, you can specify whether you want to **Allow managers to request on behalf of their employees (preview)**. ![Screenshot of manager approval of request options.](media/entitlement-management-access-package-approval-policy/manager-enable-approval.png)
+    ![Access package - Policy- Enable policy setting](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-approval-policy/enable-requests.png)
+2. When new requests are enabled, you can specify whether you want to **Allow managers to request on behalf of their employees (preview)**. ![Screenshot of manager approval of request options.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-approval-policy/manager-enable-approval.png)
 3. Select **Next**.
 
 ## Collect additional requestor information for approval
@@ -177,17 +177,17 @@ In order to make sure users are getting access to the right access packages, you
 1. Go to the **Requestor information** tab and select the **Questions** sub tab.
 2. Type in what you want to ask the requestor, also known as the display string, for the question in the **Question** box.
 
-    ![Access package - Policy- Enable Requestor information setting](media/entitlement-management-access-package-approval-policy/add-requestor-info-question.png)
+    ![Access package - Policy- Enable Requestor information setting](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-approval-policy/add-requestor-info-question.png)
 3. If the community of users who need access to the access package don't all have a common preferred language, then you can improve the experience for users requesting access on myaccess.microsoft.com. To improve the experience, you can provide alternative display strings for different languages. For example, if a user's web browser is set to Spanish, and you have Spanish display strings configured, then those strings are displayed to the requesting user. To configure localization for requests, select **add localization**.
 
     1. Once in the **Add localizations for question** pane, select the **language code** for the language in which you're localizing the question.
     2. In the language you configured, type the question in the **Localized Text** box.
     3. Once you've added all the localizations needed, select **Save**.
 
-    ![Access package - Policy- Configure localized text](media/entitlement-management-access-package-approval-policy/add-localization-question.png)
+    ![Access package - Policy- Configure localized text](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-approval-policy/add-localization-question.png)
 4. Select the **Answer format** in which you would like requestors to answer. Answer formats include: *short text*, *Multiple Choice*, and *long text*.
 
-    ![Access package - Policy- Select Edit and localize multiple choice answer format](media/entitlement-management-access-package-approval-policy/answer-format-view-edit.png)
+    ![Access package - Policy- Select Edit and localize multiple choice answer format](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-approval-policy/answer-format-view-edit.png)
 5. If selecting Multiple Choice, select the **Edit and localize** button to configure the answer options.
 
     1. After selecting Edit and localize the **View/edit question** pane opens.
@@ -197,9 +197,9 @@ In order to make sure users are getting access to the right access packages, you
     5. In the language you configured, type the option in the Localized text box.
     6. Once you add all of the localizations needed for each Multiple Choice option, select **Save**.
 
-    ![Access package - Policy- Enter multiple choice options](media/entitlement-management-access-package-approval-policy/answer-multiple-choice.png)
-6. If you would like to include a syntax check for text answers to questions, you can also specify a custom regex pattern.[![Screenshot of the add regex localization policy.](media/entitlement-management-access-package-approval-policy/add-regex-localization.png)](media/entitlement-management-access-package-approval-policy/add-regex-localization.png#lightbox) If you would like to include a syntax check for text answers to questions, you can also specify a custom regex pattern.
+    ![Access package - Policy- Enter multiple choice options](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-approval-policy/answer-multiple-choice.png)
+6. If you would like to include a syntax check for text answers to questions, you can also specify a custom regex pattern.[![Screenshot of the add regex localization policy.](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-approval-policy/add-regex-localization.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-access-package-approval-policy/add-regex-localization.png#lightbox) If you would like to include a syntax check for text answers to questions, you can also specify a custom regex pattern.
 7. To require requestors to answer this question when requesting access to an access package, select the check box under **Required**.
 8. Fill out the remaining tabs (for example, Lifecycle) based on your needs.
 
-After you configure requestor information in your access package's policy, can view the requestor's responses to the questions. For guidance on seeing requestor information, see [View requestor's answers to questions](entitlement-management-request-approve#view-requestors-answers-to-questions).
+After you configure requestor information in your access package's policy, can view the requestor's responses to the questions. For guidance on seeing requestor information, see [View requestor's answers to questions](entitlement-management-request-approve.md#view-requestors-answers-to-questions).

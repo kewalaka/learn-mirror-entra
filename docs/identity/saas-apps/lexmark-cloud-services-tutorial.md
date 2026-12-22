@@ -45,9 +45,9 @@ In this article you learn how to integrate Lexmark Cloud Services (SAML) with Mi
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Lexmark Cloud Services (SAML) single sign-on (SSO) enabled subscription.
 
@@ -59,23 +59,23 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of Lexmark Cloud Services (SAML) into Microsoft Entra ID, you need to add Lexmark Cloud Services (SAML) from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise applications** &gt; **New application**.
 3. In the **Browse Microsoft Entra App Gallery** section, type **Lexmark Cloud Services (SAML)** in the search box.
 4. Select **Lexmark Cloud Services (SAML)** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure Microsoft Entra SSO
 
 Complete the following steps to enable Microsoft Entra single sign-on.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Lexmark Cloud Services (SAML)** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows how to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows how to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** textbox, type a URL using one of the following patterns:
@@ -97,11 +97,11 @@ Complete the following steps to enable Microsoft Entra single sign-on.
     These values aren't real. Update these values with the actual Identifier and Reply URL. Contact Lexmark SSO Client support team to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up single sign-on with SAML** page, in the **SAML Certificates** section, select the copy button to copy **App Federation Metadata Url** and save it on your computer.
 
-    ![The Certificate download link](common/copy-metadataurl.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Lexmark Cloud Services (SAML) SSO
 
@@ -109,12 +109,12 @@ To configure single sign-on on **Lexmark Cloud Services (SAML)** side, you need 
 
 ## Configure your organization for SSO with SAML
 
-1. Log in to Lexmark Cloud Services. ![Screenshot of lexmark login page.](media/lexmark-oidc-tutorial/lexmark-login.png)
-2. From the navigation menu on the right side of the screen, select **Account Management**. ![Screenshot of account management page.](media/lexmark-oidc-tutorial/account-management.png)
-3. If necessary, select your organization, and then select **Next**. ![Screenshot of organization.](media/lexmark-oidc-tutorial/organization.png)
-4. From the Organization menu, select **Authentication Provider**. ![Screenshot of authentication provider.](media/lexmark-oidc-tutorial/authentication-provider.png)
-5. Select **Configure on Authentication Provider**. ![Screenshot of authentication provider configuration.](media/lexmark-oidc-tutorial/authentication-provider-configure.png)
-6. From the **Authentication Provider Type** menu, select **SAML**. ![Screenshot of authentication provider type.](media/lexmark-oidc-tutorial/authentication-provider-type.png)
+1. Log in to Lexmark Cloud Services. ![Screenshot of lexmark login page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lexmark-oidc-tutorial/lexmark-login.png)
+2. From the navigation menu on the right side of the screen, select **Account Management**. ![Screenshot of account management page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lexmark-oidc-tutorial/account-management.png)
+3. If necessary, select your organization, and then select **Next**. ![Screenshot of organization.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lexmark-oidc-tutorial/organization.png)
+4. From the Organization menu, select **Authentication Provider**. ![Screenshot of authentication provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lexmark-oidc-tutorial/authentication-provider.png)
+5. Select **Configure on Authentication Provider**. ![Screenshot of authentication provider configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lexmark-oidc-tutorial/authentication-provider-configure.png)
+6. From the **Authentication Provider Type** menu, select **SAML**. ![Screenshot of authentication provider type.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lexmark-oidc-tutorial/authentication-provider-type.png)
 
     Note
 
@@ -129,7 +129,7 @@ To configure single sign-on on **Lexmark Cloud Services (SAML)** side, you need 
 
 If you want to configure the **SAML Authentication Provider** section with Metadata URL, then perform the following steps:
 
-1. In the **SAML Authentication Provider** section, select **With Metadata URL**. ![Screenshot of authentication provider with metadata URL option.](media/lexmark-oidc-tutorial/authentication-provider.png)
+1. In the **SAML Authentication Provider** section, select **With Metadata URL**. ![Screenshot of authentication provider with metadata URL option.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lexmark-oidc-tutorial/authentication-provider.png)
 2. In the **SAML Metadata URL (Required)** field, paste the App Federation Metadata URL that you have previously copied and retained.
 
     Note
@@ -141,7 +141,7 @@ If you want to configure the **SAML Authentication Provider** section with Metad
 
 If you want to configure the SAML Authentication Provider section without Metadata URL, then perform the following steps:
 
-1. In the **SAML Authentication Provider** section, select **Without Metadata URL**. ![Screenshot of single sign on settings without metadata URL.](media/lexmark-oidc-tutorial/single-sign-on-settings.png)
+1. In the **SAML Authentication Provider** section, select **Without Metadata URL**. ![Screenshot of single sign on settings without metadata URL.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/lexmark-oidc-tutorial/single-sign-on-settings.png)
 2. In the **Identity provider entity ID (Required)** field, depending on your location, type either of the following:
 
     - For EU: **`https://lexmarkb2ceu.b2clogin.com/LexmarkB2CEU.onmicrosoft.com/B2C_1A_TrustFrameworkBase_ciam`**

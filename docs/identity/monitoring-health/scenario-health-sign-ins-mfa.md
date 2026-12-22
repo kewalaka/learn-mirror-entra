@@ -42,7 +42,7 @@ This scenario:
 - Captures interactive sign-ins with Microsoft Entra MFA, aggregating both successes and failures.
 - Excludes when a user refreshes the session without completing the interactive MFA or using passwordless sign-in methods.
 
-This article describes these health metrics and how to troubleshoot a potential issue when you receive an alert. For details on how to interact with the Health Monitoring scenarios and how to investigate all alerts, see [How to investigate health scenario alerts](howto-investigate-health-scenario-alerts).
+This article describes these health metrics and how to troubleshoot a potential issue when you receive an alert. For details on how to interact with the Health Monitoring scenarios and how to investigate all alerts, see [How to investigate health scenario alerts](howto-investigate-health-scenario-alerts.md).
 
 Important
 
@@ -50,36 +50,36 @@ Microsoft Entra Health scenario monitoring and alerts are currently in PREVIEW. 
 
 ## Prerequisites
 
-There are different roles, permissions, and license requirements to view health monitoring signals and configure and receive alerts. We recommend using a role with least privilege access to align with the [Zero Trust guidance](/en-us/security/zero-trust/zero-trust-overview).
+There are different roles, permissions, and license requirements to view health monitoring signals and configure and receive alerts. We recommend using a role with least privilege access to align with the [Zero Trust guidance](https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview).
 
-- A tenant with a [Microsoft Entra P1 or P2 license](../../fundamentals/get-started-premium) is required to *view* the Microsoft Entra health scenario monitoring signals.
-- A tenant with both a non-trial [Microsoft Entra P1 or P2 license](../../fundamentals/get-started-premium)*and* at least 100 monthly active users is required to *view alerts* and *receive alert notifications*.
-- The [Reports Reader](../role-based-access-control/permissions-reference#reports-reader) role is the least privileged role required to *view scenario monitoring signals, alerts, and alert configurations*.
-- The [Helpdesk Administrator](../role-based-access-control/permissions-reference#helpdesk-administrator) is the least privileged role required to *update alerts* and *update alert notification configurations*.
+- A tenant with a [Microsoft Entra P1 or P2 license](../../fundamentals/get-started-premium.md) is required to *view* the Microsoft Entra health scenario monitoring signals.
+- A tenant with both a non-trial [Microsoft Entra P1 or P2 license](../../fundamentals/get-started-premium.md)*and* at least 100 monthly active users is required to *view alerts* and *receive alert notifications*.
+- The [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader) role is the least privileged role required to *view scenario monitoring signals, alerts, and alert configurations*.
+- The [Helpdesk Administrator](../role-based-access-control/permissions-reference.md#helpdesk-administrator) is the least privileged role required to *update alerts* and *update alert notification configurations*.
 - The `HealthMonitoringAlert.Read.All` permission is required to *view the alerts using the Microsoft Graph API*.
 - The `HealthMonitoringAlert.ReadWrite.All` permission is required to *view and modify the alerts using the Microsoft Graph API*.
-- For a full list of roles, see [Least privileged role by task](../role-based-access-control/delegate-by-task#microsoft-entra-health-least-privileged-roles).
+- For a full list of roles, see [Least privileged role by task](../role-based-access-control/delegate-by-task.md#microsoft-entra-health-least-privileged-roles).
 
 ## Investigate the signals and alerts
 
-Investigating an alert starts with gathering data. With Microsoft Entra Health in the Microsoft Entra admin center, you can view the signal and alert details in one place. You can also view the signals and alerts using the Microsoft Graph API. For more information, see [How to investigate health scenario alerts](howto-investigate-health-scenario-alerts) for guidance on how to gather data using the Microsoft Graph API.
+Investigating an alert starts with gathering data. With Microsoft Entra Health in the Microsoft Entra admin center, you can view the signal and alert details in one place. You can also view the signals and alerts using the Microsoft Graph API. For more information, see [How to investigate health scenario alerts](howto-investigate-health-scenario-alerts.md) for guidance on how to gather data using the Microsoft Graph API.
 
-1. Sign into the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign into the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Health**. The page opens to the Service Level Agreement (SLA) Attainment page.
 3. Select the **Health Monitoring** tab.
 4. Select the **Sign-ins requiring Entra ID MFA** scenario and then select an active alert.
 
-    [![Screenshot of the Microsoft Entra Health landing page.](media/scenario-health-sign-ins-mfa/health-monitoring-landing-page.png)](media/scenario-health-sign-ins-mfa/health-monitoring-landing-page-expanded.png#lightbox)
+    [![Screenshot of the Microsoft Entra Health landing page.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/scenario-health-sign-ins-mfa/health-monitoring-landing-page.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/scenario-health-sign-ins-mfa/health-monitoring-landing-page-expanded.png#lightbox)
 5. View the signal from the **View data graph** section to get familiar with the pattern and identify anomalies.
 
-    [![Screenshot of the sign-ins requiring MFA signal.](media/scenario-health-sign-ins-mfa/scenario-monitoring-signal-mfa.png)](media/scenario-health-sign-ins-mfa/scenario-monitoring-signal-mfa-expanded.png#lightbox)
+    [![Screenshot of the sign-ins requiring MFA signal.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/scenario-health-sign-ins-mfa/scenario-monitoring-signal-mfa.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/scenario-health-sign-ins-mfa/scenario-monitoring-signal-mfa-expanded.png#lightbox)
 6. Review the sign-in logs.
 
-    - [Review the sign-in log details](concept-sign-in-log-activity-details).
+    - [Review the sign-in log details](concept-sign-in-log-activity-details.md).
     - Look for users being blocked from signing in *and* have a Conditional Access policy requiring MFA applied.
 7. Check the audit logs for recent policy changes.
 
-    - [Use the audit logs to troubleshoot Conditional Access policy changes](../conditional-access/troubleshoot-policy-changes-audit-log).
+    - [Use the audit logs to troubleshoot Conditional Access policy changes](../conditional-access/troubleshoot-policy-changes-audit-log.md).
 
 ## Mitigate common issues
 
@@ -120,7 +120,7 @@ To investigate:
         - Adjust the date to match the timeframe indicated in the impact summary.
     - Are the failed sign-in attempts coming from the same IP address?
     - Are the failed sign-in attempts from the same user?
-    - Run the [sign-in diagnostic](howto-use-sign-in-diagnostics) to rule out standard user error issues or initial MFA setup issues.
+    - Run the [sign-in diagnostic](howto-use-sign-in-diagnostics.md) to rule out standard user error issues or initial MFA setup issues.
 
 ### Network issues
 
@@ -133,7 +133,7 @@ To investigate:
     - A list of affected users appears in a panel. Select a user to navigate directly to their profile where you can view their sign-in activity and other details.
     - With the Microsoft Graph API, look for the "user" `resourceType` and the `impactedCount` value in the impact summary.
 2. Check your system and network health to see if an outage or update matches the same timeframe as the anomaly.
-3. [Review the sign-in logs](concept-sign-in-log-activity-details).
+3. [Review the sign-in logs](concept-sign-in-log-activity-details.md).
 
     - Adjust your filter to show sign-ins from a region where an affected user is located.
-4. If your organization is using Global Secure Access, review the [traffic logs](../../global-secure-access/how-to-view-traffic-logs).
+4. If your organization is using Global Secure Access, review the [traffic logs](../../global-secure-access/how-to-view-traffic-logs.md).

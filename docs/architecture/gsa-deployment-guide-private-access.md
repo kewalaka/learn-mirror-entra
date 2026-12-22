@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Global Secure Access Deployment Guide for Microsoft Entra Private Access - Microsoft Entra
 
-[Microsoft Global Secure Access](../global-secure-access/overview-what-is-global-secure-access) converges network, identity, and endpoint access controls for secure access to any app or resource from any location, device, or identity. It enables and orchestrates access policy management for corporate employees. You can continuously monitor and adjust, in real time, user access to your private apps, Software-as-a-Service (SaaS) apps, and Microsoft endpoints. Continuous monitoring and adjusting helps you to appropriately respond to permission and risk level changes as they occur.
+[Microsoft Global Secure Access](../global-secure-access/overview-what-is-global-secure-access.md) converges network, identity, and endpoint access controls for secure access to any app or resource from any location, device, or identity. It enables and orchestrates access policy management for corporate employees. You can continuously monitor and adjust, in real time, user access to your private apps, Software-as-a-Service (SaaS) apps, and Microsoft endpoints. Continuous monitoring and adjusting helps you to appropriately respond to permission and risk level changes as they occur.
 
 Microsoft Entra Private Access enables you to replace your corporate VPN. It provides your enterprise users with macro- and micro-segmented access to corporate applications that you control with Conditional Access policies. It helps you to:
 
@@ -41,7 +41,7 @@ Microsoft Entra Private Access enables you to replace your corporate VPN. It pro
 - Require multifactor authentication when users connect to private applications.
 - Tunnel data over Microsoft's vast global private wide area network to maximize secure network communications.
 
-The guidance in this article helps you to test and deploy [Microsoft Entra Private Access](../global-secure-access/concept-private-access) in your production environment as you enter your deployment execution phase. [Microsoft Global Secure Access deployment guide introduction](gsa-deployment-guide-intro) provides guidance on how to initiate, plan, execute, monitor, and close your Global Secure Access deployment project.
+The guidance in this article helps you to test and deploy [Microsoft Entra Private Access](../global-secure-access/concept-private-access.md) in your production environment as you enter your deployment execution phase. [Microsoft Global Secure Access deployment guide introduction](gsa-deployment-guide-intro.md) provides guidance on how to initiate, plan, execute, monitor, and close your Global Secure Access deployment project.
 
 ## Identify and plan for key use cases
 
@@ -57,24 +57,24 @@ After you understand the capabilities you require in your use cases, create an i
 
 ## Test and deploy Microsoft Entra Private Access
 
-At this point, you completed the initiate and plan stages of your Secure Access Service Edge (SASE) deployment project. You understand what you need to implement for whom. You defined the users to enable in each wave. You have a schedule for each wave's deployment. You have met [licensing requirements](../global-secure-access/overview-what-is-global-secure-access#licensing-overview). You're ready to enable Microsoft Entra Private Access.
+At this point, you completed the initiate and plan stages of your Secure Access Service Edge (SASE) deployment project. You understand what you need to implement for whom. You defined the users to enable in each wave. You have a schedule for each wave's deployment. You have met [licensing requirements](../global-secure-access/overview-what-is-global-secure-access.md#licensing-overview). You're ready to enable Microsoft Entra Private Access.
 
 1. Create end user communications to set expectations and provide an escalation path.
 2. Create a roll-back plan that defines the circumstances and procedures for when you remove Global Secure Access client from a user device or disable the traffic forwarding profile.
-3. [Create a Microsoft Entra group](../fundamentals/how-to-manage-groups) that includes your pilot users.
-4. Enable the [Microsoft Entra Private Access traffic forwarding profile](../global-secure-access/how-to-manage-private-access-profile) and assign your pilot group. [Assign users and groups to traffic forwarding profiles](../global-secure-access/how-to-manage-users-groups-assignment).
-5. Provision servers or virtual machines that have line of sight access to your applications to function as connectors, providing outbound connectivity to applications for your users. Consider load balancing scenarios and capacity requirements for acceptable performance. [Configure connectors for Microsoft Entra Private Access](../global-secure-access/how-to-configure-connectors) on each connector machine.
-6. If you have an inventory of enterprise applications, [configure per-app access using Global Secure Access applications](../global-secure-access/how-to-configure-per-app-access). If not, [configure Quick Access for Global Secure Access](../global-secure-access/how-to-configure-quick-access).
+3. [Create a Microsoft Entra group](../fundamentals/how-to-manage-groups.md) that includes your pilot users.
+4. Enable the [Microsoft Entra Private Access traffic forwarding profile](../global-secure-access/how-to-manage-private-access-profile.md) and assign your pilot group. [Assign users and groups to traffic forwarding profiles](../global-secure-access/how-to-manage-users-groups-assignment.md).
+5. Provision servers or virtual machines that have line of sight access to your applications to function as connectors, providing outbound connectivity to applications for your users. Consider load balancing scenarios and capacity requirements for acceptable performance. [Configure connectors for Microsoft Entra Private Access](../global-secure-access/how-to-configure-connectors.md) on each connector machine.
+6. If you have an inventory of enterprise applications, [configure per-app access using Global Secure Access applications](../global-secure-access/how-to-configure-per-app-access.md). If not, [configure Quick Access for Global Secure Access](../global-secure-access/how-to-configure-quick-access.md).
 7. Communicate expectations to your pilot group.
-8. Deploy the [Global Secure Access client for Windows](../global-secure-access/how-to-install-windows-client) on devices for your pilot group to test.
-9. Create [Conditional Access policies](../global-secure-access/how-to-configure-per-app-access#assign-conditional-access-policies) per your security requirements to apply to your pilot group when these users connect to your published Global Secure Access Enterprise applications.
+8. Deploy the [Global Secure Access client for Windows](../global-secure-access/how-to-install-windows-client.md) on devices for your pilot group to test.
+9. Create [Conditional Access policies](../global-secure-access/how-to-configure-per-app-access.md#assign-conditional-access-policies) per your security requirements to apply to your pilot group when these users connect to your published Global Secure Access Enterprise applications.
 10. Have your pilot users test your configuration.
 11. If needed, update your configuration and retest. If needed, initiate roll-back plan.
 12. As needed, iterate changes to your end user communications and deployment plan.
 
 ## Configure per-app access
 
-To maximize the value of your Microsoft Entra Private Access deployment, you should transition from Quick Access to per-app access. You can use [Application Discovery](../global-secure-access/how-to-application-discovery) feature to quickly create Global Secure Access applications from app segments your users access. You can also use [Global Secure Access Enterprise applications](../global-secure-access/how-to-configure-per-app-access) to do create them manually, or you can use [PowerShell](gsa-poc-private-access#use-powershell-to-manage-microsoft-entra-private-access) to automate creation.
+To maximize the value of your Microsoft Entra Private Access deployment, you should transition from Quick Access to per-app access. You can use [Application Discovery](../global-secure-access/how-to-application-discovery.md) feature to quickly create Global Secure Access applications from app segments your users access. You can also use [Global Secure Access Enterprise applications](../global-secure-access/how-to-configure-per-app-access.md) to do create them manually, or you can use [PowerShell](gsa-poc-private-access.md#use-powershell-to-manage-microsoft-entra-private-access) to automate creation.
 
 1. Create the application and scope it to either all users assigned to Quick Access (recommended) or all users that need to access the specific application.
 2. Add at least one app segment to the application. You don't need to add all app segments at the same time. You might prefer to add them slowly so that you can validate traffic flow for each segment.

@@ -40,30 +40,30 @@ The Microsoft Entra Verified ID Network simplifies the verification of credentia
 
 To use the Microsoft Entra Verified ID Network, you need to:
 
-- Complete [Getting started](verifiable-credentials-configure-tenant) and the subsequent [tutorial set](verifiable-credentials-configure-tenant).
+- Complete [Getting started](verifiable-credentials-configure-tenant.md) and the subsequent [tutorial set](verifiable-credentials-configure-tenant.md).
 
 ## What is the Microsoft Entra Verified ID Network?
 
 In this scenario, Proseware is a verifier. Woodgrove is the issuer. The verifier needs to know Woodgrove's issuer DID and the verifiable credential type that represents Woodgrove employees before it can create a presentation request for a verified credential for Woodgrove employees. The necessary information might come from some kind of manual exchange between the companies, but this approach would be both manual and complex.
 
-The Microsoft Entra Verified ID Network makes this process easier. Woodgrove, as an issuer, can publish credential types to the Microsoft Entra Verified ID Network. Proseware, as the verifier, can search for published credential types and schemas in the Microsoft Entra Verified ID Network. With this information, Woodgrove can create a [presentation request](presentation-request-api#presentation-request-payload) and easily invoke the Request Service API.
+The Microsoft Entra Verified ID Network makes this process easier. Woodgrove, as an issuer, can publish credential types to the Microsoft Entra Verified ID Network. Proseware, as the verifier, can search for published credential types and schemas in the Microsoft Entra Verified ID Network. With this information, Woodgrove can create a [presentation request](presentation-request-api.md#presentation-request-payload) and easily invoke the Request Service API.
 
-![Diagram that shows Microsoft DID implementation overview.](media/decentralized-identifier-overview/did-overview.png)
+![Diagram that shows Microsoft DID implementation overview.](https://learn.microsoft.com/en-us/entra/verified-id/media/decentralized-identifier-overview/did-overview.png)
 
 ## How do I use the Microsoft Entra Verified ID Network?
 
 1. On the start page of **Microsoft Entra Verified ID** in the **Azure portal**, you have a quickstart named **Verification request**. Selecting **Start** takes you to a page where you can browse the Verifiable Credentials Network.
 
-    ![Screenshot that shows the Verified ID Network quickstart.](media/how-use-vcnetwork/vcnetwork-quickstart.png)
+    ![Screenshot that shows the Verified ID Network quickstart.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-use-vcnetwork/vcnetwork-quickstart.png)
 2. When you choose **Select first issuer**, a panel opens on the right side of the screen where you can search for issuers by their linked domains. If you're looking for something from Woodgrove, enter **woodgrove** in the search text box. After you select an issuer in the list, the available credential types appear in the lower part labeled **Step 2**. Select the type you want to use and select **Add** to return to the first screen. If the expected linked domain isn't in the list, it means that the linked domain isn't verified yet. If the list of credentials is empty, it means that the issuer verified the linked domain but hasn't published any credential types yet.
 
-    ![Screenshot that shows Verified ID Network Search and select.](media/how-use-vcnetwork/vcnetwork-search-select.png)
+    ![Screenshot that shows Verified ID Network Search and select.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-use-vcnetwork/vcnetwork-search-select.png)
 3. On the first screen, Woodgrove is now in the issuer list. The next step is to select **Review**.
 
-    ![Screenshot that shows the verified ID Network list of issuers.](media/how-use-vcnetwork/vcnetwork-issuer-list.png)
+    ![Screenshot that shows the verified ID Network list of issuers.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-use-vcnetwork/vcnetwork-issuer-list.png)
 4. The **Review** screen displays a skeleton presentation request JSON payload for the Request Service API. The important pieces of information are the DID inside the `acceptedIssuers` collection and the `type` value. This information is needed to create a presentation request. The request prompts the user for a credential of a certain type issued by a trusted organization.
 
-    ![Screenshot that shows the Verified ID Network issuer's details.](media/how-use-vcnetwork/vcnetwork-issuer-details.png)
+    ![Screenshot that shows the Verified ID Network issuer's details.](https://learn.microsoft.com/en-us/entra/verified-id/media/how-use-vcnetwork/vcnetwork-issuer-details.png)
 
 ## How do I make my linked domain searchable?
 
@@ -71,7 +71,7 @@ Linked domains that are verified are searchable. Unverified domains aren't searc
 
 ## How do I make my credential types visible in the list?
 
-Each credential type that was created has an attribute named `availableInVcDirectory` that makes it visible in the list. You can update this attribute to make the credential type visible or not. For more information, see [Admin API reference](admin-api#contract-type).
+Each credential type that was created has an attribute named `availableInVcDirectory` that makes it visible in the list. You can update this attribute to make the credential type visible or not. For more information, see [Admin API reference](admin-api.md#contract-type).
 
 ## What is public when a credential type is made visible?
 

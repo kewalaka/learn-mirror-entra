@@ -38,13 +38,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-This article describes two ways to take over a DNS domain name in an unmanaged directory in Microsoft Entra ID. When a self-service user signs up for a cloud service that uses Microsoft Entra ID, they're added to an unmanaged Microsoft Entra directory based on their email domain. For more about self-service or "viral" sign-up for a service, see [What is self-service sign-up for Microsoft Entra ID?](directory-self-service-signup)
+This article describes two ways to take over a DNS domain name in an unmanaged directory in Microsoft Entra ID. When a self-service user signs up for a cloud service that uses Microsoft Entra ID, they're added to an unmanaged Microsoft Entra directory based on their email domain. For more about self-service or "viral" sign-up for a service, see [What is self-service sign-up for Microsoft Entra ID?](directory-self-service-signup.md)
 
 ## Decide how you want to take over an unmanaged directory
 
-During the process of admin takeover, you can prove ownership as described in [Add a custom domain name to Microsoft Entra ID](../../fundamentals/add-custom-domain). The next sections explain the admin experience in more detail, but here's a summary:
+During the process of admin takeover, you can prove ownership as described in [Add a custom domain name to Microsoft Entra ID](../../fundamentals/add-custom-domain.md). The next sections explain the admin experience in more detail, but here's a summary:
 
-- When you perform an "internal" admin takeover of an unmanaged directory, you're assigned the [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator) role of the unmanaged directory. No users, domains, or service plans are migrated to any other directory you administer.
+- When you perform an "internal" admin takeover of an unmanaged directory, you're assigned the [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) role of the unmanaged directory. No users, domains, or service plans are migrated to any other directory you administer.
 - When you perform an "external" admin takeover of an unmanaged directory, you add the DNS domain name of the unmanaged directory to your managed Azure directory. When you add the domain name, a mapping of users to resources is created in your managed directory so that users can continue to access services without interruption.
 
 Note
@@ -60,13 +60,13 @@ Some products that include SharePoint and OneDrive, such as Microsoft 365, don't
 3. In the confirmation email from Power BI, select **Yes, that's me**.
 4. Sign in to the [Microsoft 365 admin center](https://portal.office.com/admintakeover) with the Power BI user account.
 
-    ![Screenshot of the Microsoft 365 Welcome page.](media/domains-admin-takeover/m365-welcome-screen.png)
+    ![Screenshot of the Microsoft 365 Welcome page.](https://learn.microsoft.com/en-us/entra/identity/users/media/domains-admin-takeover/m365-welcome-screen.png)
 5. You receive a message that instructs you to **Become the Admin** of the domain name that was already verified in the unmanaged organization. select **Yes, I want to be the admin**.
 
-    ![Screenshot for Become the Admin.](media/domains-admin-takeover/become-admin-first.png)
+    ![Screenshot for Become the Admin.](https://learn.microsoft.com/en-us/entra/identity/users/media/domains-admin-takeover/become-admin-first.png)
 6. Add the TXT record to prove that you own the domain name **fourthcoffee.xyz** at your domain name registrar. In this example, it's GoDaddy.com.
 
-    ![Screenshot of Add a TXT record for the domain name.](media/domains-admin-takeover/become-admin-txt-record.png)
+    ![Screenshot of Add a TXT record for the domain name.](https://learn.microsoft.com/en-us/entra/identity/users/media/domains-admin-takeover/become-admin-txt-record.png)
 
 When the DNS TXT records are verified at your domain name registrar, you can manage the Microsoft Entra organization.
 
@@ -79,13 +79,13 @@ When you complete the preceding steps, you're now the Global Administrator of th
 3. Ensure that the new user account has Global Administrator privileges for the Microsoft Entra organization.
 4. Open the **Domains** tab in the Microsoft 365 admin center, select the domain name and select **Remove**.
 
-    ![Screenshot showing the option to remove the domain name from Microsoft 365.](media/domains-admin-takeover/remove-domain-from-o365.png)
+    ![Screenshot showing the option to remove the domain name from Microsoft 365.](https://learn.microsoft.com/en-us/entra/identity/users/media/domains-admin-takeover/remove-domain-from-o365.png)
 5. If you have any users or groups in Microsoft 365 that reference the removed domain name, they must be renamed to the .onmicrosoft.com domain. If you force delete the domain name, all users are automatically renamed, in this example to *user@fourthcoffeexyz.onmicrosoft.com*.
-6. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference#global-administrator).
+6. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator).
 7. In the search box at the top of the page, search for **Domain Names**.
 8. Select **+ Add custom domain names**, then add the domain name. You have to enter the DNS TXT records to verify ownership of the domain name.
 
-    ![Screenshot showing the domain verified as added to Microsoft Entra ID.](media/domains-admin-takeover/add-domain.png)
+    ![Screenshot showing the domain verified as added to Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/identity/users/media/domains-admin-takeover/add-domain.png)
 
 Note
 
@@ -93,7 +93,7 @@ Any users of Power BI or Azure Rights Management service who have licenses assig
 
 ## External admin takeover
 
-If you already manage an organization with Azure services or Microsoft 365, you can't add a custom domain name if it's already verified in another Microsoft Entra organization. However, from your managed organization in Microsoft Entra ID you can take over an unmanaged organization as an external admin takeover. The general procedure follows the article [Add a custom domain to Microsoft Entra ID](../../fundamentals/add-custom-domain).
+If you already manage an organization with Azure services or Microsoft 365, you can't add a custom domain name if it's already verified in another Microsoft Entra organization. However, from your managed organization in Microsoft Entra ID you can take over an unmanaged organization as an external admin takeover. The general procedure follows the article [Add a custom domain to Microsoft Entra ID](../../fundamentals/add-custom-domain.md).
 
 When you verify ownership of the domain name, Microsoft Entra ID removes the domain name from the unmanaged organization and moves it to your existing organization. External admin takeover of an unmanaged directory requires the same DNS TXT validation process as internal admin takeover. The difference is that the following are also moved over with the domain name:
 
@@ -124,7 +124,7 @@ External admin takeover isn't supported cross cloud boundaries (ex. Azure Commer
 
 #### More information about RMS for individuals
 
-For [RMS for individuals](/en-us/azure/information-protection/rms-for-individuals), when the unmanaged organization is in the same region as the organization that you own, the automatically created [Azure Information Protection organization key](/en-us/azure/information-protection/plan-implement-tenant-key) and [default protection templates](/en-us/azure/information-protection/configure-usage-rights#rights-included-in-the-default-templates) are additionally moved over with the domain name.
+For [RMS for individuals](https://learn.microsoft.com/en-us/azure/information-protection/rms-for-individuals), when the unmanaged organization is in the same region as the organization that you own, the automatically created [Azure Information Protection organization key](https://learn.microsoft.com/en-us/azure/information-protection/plan-implement-tenant-key) and [default protection templates](https://learn.microsoft.com/en-us/azure/information-protection/configure-usage-rights#rights-included-in-the-default-templates) are additionally moved over with the domain name.
 
 The key and templates aren't moved over when the unmanaged organization is in a different region. For example, if the unmanaged organization is in Europe and the organization that you own is in North America.
 
@@ -136,13 +136,13 @@ You can see these commands and API calls used in PowerShell example.
 
 | Command or API call | Usage |
 | --- | --- |
-| `Connect-MgGraph` | When prompted, sign in to your managed organization with the `Domain.ReadWrite.All` scope. For delegated access, the signed-in user must have a supported Microsoft Entra role. [Domain Name Administrator](../role-based-access-control/permissions-reference#domain-name-administrator) is the least privileged role supported for domain verification. |
+| `Connect-MgGraph` | When prompted, sign in to your managed organization with the `Domain.ReadWrite.All` scope. For delegated access, the signed-in user must have a supported Microsoft Entra role. [Domain Name Administrator](../role-based-access-control/permissions-reference.md#domain-name-administrator) is the least privileged role supported for domain verification. |
 | `Get-MgDomain` | Shows your domain names associated with the current organization. |
 | `New-MgDomain -BodyParameter @{Id="<your domain name>"; IsDefault="False"}` | Adds the domain name to organization as Unverified (no DNS verification has been performed yet). |
 | `Get-MgDomain` | The domain name is now included in the list of domain names associated with your managed organization, but is listed as **Unverified**. |
 | `Get-MgDomainVerificationDnsRecord` | Provides the information to put into a new DNS TXT record for the domain (MS=xxxxx). Verification might not happen immediately because it takes some time for the TXT record to propagate. |
 | `Confirm-MgDomain -DomainId <domain name>` | Verifies ownership for standard domain verification scenarios. The current `Confirm-MgDomain` cmdlet doesn't expose a `-ForceTakeover` parameter. |
-| `Invoke-MgGraphRequest` | Calls the Microsoft Graph [domain: verify](/en-us/graph/api/domain-verify?view=graph-rest-1.0&amp;preserve-view=true) API directly. For external admin takeover of an unmanaged domain, set the API's `forceTakeover` request body parameter to `true` after you add the required TXT record. |
+| `Invoke-MgGraphRequest` | Calls the Microsoft Graph [domain: verify](https://learn.microsoft.com/en-us/graph/api/domain-verify?view=graph-rest-1.0&preserve-view=true) API directly. For external admin takeover of an unmanaged domain, set the API's `forceTakeover` request body parameter to `true` after you add the required TXT record. |
 | `Get-MgDomain` | The domain list now shows the domain name as **Verified**. |
 
 Note
@@ -187,7 +187,7 @@ The unmanaged Microsoft Entra organization is deleted 10 days after a successful
 6. In your public DNS namespace, create a DNS txt record that contains the value that you copied in the previous step. The name for this record is the name of the parent domain, so if you create this resource record by using the DNS role from Windows Server, leave the Record name blank and just paste the value into the Text box.
 7. Choose how to verify the challenge.
 
-    For standard domain verification, run the [Confirm-MgDomain](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/confirm-mgdomain?view=graph-powershell-1.0&amp;preserve-view=true) cmdlet:
+    For standard domain verification, run the [Confirm-MgDomain](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/confirm-mgdomain?view=graph-powershell-1.0&preserve-view=true) cmdlet:
 
     ```powershell
     Confirm-MgDomain -DomainId "<your domain name>"
@@ -199,7 +199,7 @@ The unmanaged Microsoft Entra organization is deleted 10 days after a successful
     Confirm-MgDomain -DomainId "contoso.com"
     ```
 
-    For external admin takeover of an unmanaged domain, use [Invoke-MgGraphRequest](/en-us/powershell/module/microsoft.graph.authentication/invoke-mggraphrequest?view=graph-powershell-1.0&amp;preserve-view=true) to call the Microsoft Graph [domain: verify](/en-us/graph/api/domain-verify?view=graph-rest-1.0&amp;preserve-view=true) API with `forceTakeover` set to `true`:
+    For external admin takeover of an unmanaged domain, use [Invoke-MgGraphRequest](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.authentication/invoke-mggraphrequest?view=graph-powershell-1.0&preserve-view=true) to call the Microsoft Graph [domain: verify](https://learn.microsoft.com/en-us/graph/api/domain-verify?view=graph-rest-1.0&preserve-view=true) API with `forceTakeover` set to `true`:
 
     ```powershell
     $body = @{

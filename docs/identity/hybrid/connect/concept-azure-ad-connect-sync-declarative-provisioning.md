@@ -41,11 +41,11 @@ This article explains the configuration model in Microsoft Entra Connect. The mo
 
 Declarative provisioning is processing objects coming in from a source connected directory. It determines how the object and attributes should be transformed from a source to a target. An object is processed in a sync pipeline and the pipeline is the same for inbound and outbound rules. An inbound rule is from a connector space to the metaverse and an outbound rule is from the metaverse to a connector space.
 
-![Diagram that shows a sync pipeline example.](media/concept-azure-ad-connect-sync-declarative-provisioning/sync1.png)
+![Diagram that shows a sync pipeline example.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-declarative-provisioning/sync1.png)
 
 The pipeline has several different modules. Each one is responsible for one concept in object synchronization.
 
-![Diagram that shows the modules in the pipeline.](media/concept-azure-ad-connect-sync-declarative-provisioning/pipeline.png)
+![Diagram that shows the modules in the pipeline.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-declarative-provisioning/pipeline.png)
 
 - Source, The source object
 - Scope, Finds all sync rules that are in scope
@@ -56,11 +56,11 @@ The pipeline has several different modules. Each one is responsible for one conc
 
 ## Scope
 
-The scope module is evaluating an object and determines the rules that are in scope and should be included in the processing. Depending on the attributes values on the object, different sync rules are evaluated to be in scope. For example, a disabled user with no Exchange mailbox does have different rules than an enabled user with a mailbox.![Diagram that shows the scope module for an object.](media/concept-azure-ad-connect-sync-declarative-provisioning/scope1.png)
+The scope module is evaluating an object and determines the rules that are in scope and should be included in the processing. Depending on the attributes values on the object, different sync rules are evaluated to be in scope. For example, a disabled user with no Exchange mailbox does have different rules than an enabled user with a mailbox.![Diagram that shows the scope module for an object.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-declarative-provisioning/scope1.png)
 
 The scope is defined as groups and clauses. The clauses are inside a group. A logical AND is used between all clauses in a group. For example, (department =IT AND country = Denmark). A logical OR is used between groups.
 
-![Scope](media/concept-azure-ad-connect-sync-declarative-provisioning/scope2.png) The scope in this picture should be read as (department = IT AND country = Denmark) OR (country=Sweden). If either group 1 or group 2 is evaluated to true, then the rule is in scope.
+![Scope](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-declarative-provisioning/scope2.png) The scope in this picture should be read as (department = IT AND country = Denmark) OR (country=Sweden). If either group 1 or group 2 is evaluated to true, then the rule is in scope.
 
 The scope module supports the following operations.
 
@@ -79,13 +79,13 @@ The scope module supports the following operations.
 
 ## Join
 
-The join module in the sync pipeline is responsible for finding the relationship between the object in the source and an object in the target. On an inbound rule, this relationship would be an object in a connector space finding a relationship to an object in the metaverse.![Join between cs and mv](media/concept-azure-ad-connect-sync-declarative-provisioning/join1.png) The goal is to see if there's an object already in the metaverse, created by another Connector, it should be associated with. For example, in an account-resource forest the user from the account forest should be joined with the user from the resource forest.
+The join module in the sync pipeline is responsible for finding the relationship between the object in the source and an object in the target. On an inbound rule, this relationship would be an object in a connector space finding a relationship to an object in the metaverse.![Join between cs and mv](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-declarative-provisioning/join1.png) The goal is to see if there's an object already in the metaverse, created by another Connector, it should be associated with. For example, in an account-resource forest the user from the account forest should be joined with the user from the resource forest.
 
 Joins are used mostly on inbound rules to join connector space objects together to the same metaverse object.
 
-The joins are defined as one or more groups. Inside a group, you have clauses. A logical AND is used between all clauses in a group. A logical OR is used between groups. The groups are processed in order from top to bottom. When one group finds exactly one match with an object in the target, then no other join rules are evaluated. If zero or more than one object is found, processing continues to the next group of rules. For this reason, the rules should be created in the order of most explicit first and more fuzzy at the end.![Join definition](media/concept-azure-ad-connect-sync-declarative-provisioning/join2.png) The joins in this picture are processed from top to bottom. First the sync pipeline sees if there's a match on employeeID. If not, the second rule sees if the account name can be used to join the objects together. If that isn't a match either, the third and final rule is a more fuzzy match by using the name of user.
+The joins are defined as one or more groups. Inside a group, you have clauses. A logical AND is used between all clauses in a group. A logical OR is used between groups. The groups are processed in order from top to bottom. When one group finds exactly one match with an object in the target, then no other join rules are evaluated. If zero or more than one object is found, processing continues to the next group of rules. For this reason, the rules should be created in the order of most explicit first and more fuzzy at the end.![Join definition](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-declarative-provisioning/join2.png) The joins in this picture are processed from top to bottom. First the sync pipeline sees if there's a match on employeeID. If not, the second rule sees if the account name can be used to join the objects together. If that isn't a match either, the third and final rule is a more fuzzy match by using the name of user.
 
-If all join rules are evaluated, and there isn't exactly one match, the **Link Type** on the **Description** page is used. If this option is set to **Provision**, then a new object in the target is created.![Screenshot that shows the &quot;Link Type&quot; drop-down menu open.](media/concept-azure-ad-connect-sync-declarative-provisioning/join3.png)
+If all join rules are evaluated, and there isn't exactly one match, the **Link Type** on the **Description** page is used. If this option is set to **Provision**, then a new object in the target is created.![Screenshot that shows the &quot;Link Type&quot; drop-down menu open.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-declarative-provisioning/join3.png)
 
 An object should only have one single sync rule with join rules in scope. If there are multiple sync rules where join is defined, an error occurs. Precedence isn't used to resolve join conflicts. An object must have a join rule in scope for attributes to flow with the same inbound/outbound direction. If you need to flow attributes both inbound and outbound to the same object, you must have both an inbound and an outbound sync rule with join.
 
@@ -101,9 +101,9 @@ When a metaverse object is deleted, all objects associated with an outbound sync
 
 ## Transformations
 
-The transformations are used to define how attributes should flow from the source to the target. The flows can have one of the following **flow types**: Direct, Constant, or Expression. A direct flow, flows an attribute value as-is with no additional transformations. A constant value sets the specified value. An expression uses the declarative provisioning expression language to express how the transformation should be. The details for the expression language can be found in the [understanding declarative provisioning expression language](concept-azure-ad-connect-sync-declarative-provisioning-expressions) article.
+The transformations are used to define how attributes should flow from the source to the target. The flows can have one of the following **flow types**: Direct, Constant, or Expression. A direct flow, flows an attribute value as-is with no additional transformations. A constant value sets the specified value. An expression uses the declarative provisioning expression language to express how the transformation should be. The details for the expression language can be found in the [understanding declarative provisioning expression language](concept-azure-ad-connect-sync-declarative-provisioning-expressions.md) article.
 
-![Provision or join](media/concept-azure-ad-connect-sync-declarative-provisioning/transformations1.png)
+![Provision or join](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-declarative-provisioning/transformations1.png)
 
 The **Apply once** checkbox defines that the attribute should only be set when the object is initially created. For example, this configuration can be used to set an initial password for a new user object.
 
@@ -111,7 +111,7 @@ The **Apply once** checkbox defines that the attribute should only be set when t
 
 In the attribute flows there's a setting to determine if multi-valued attributes should be merged from several different Connectors. The default value is **Update**, which indicates that the sync rule with highest precedence should win.
 
-![Screenshot that shows the &quot;Add transformations&quot; section with the &quot;Merge Types&quot; drop-down menu open.](media/concept-azure-ad-connect-sync-declarative-provisioning/mergetype.png)
+![Screenshot that shows the &quot;Add transformations&quot; section with the &quot;Merge Types&quot; drop-down menu open.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-declarative-provisioning/mergetype.png)
 
 There is also **Merge** and **MergeCaseInsensitive**. These options allow you to merge values from different sources. For example, it can be used to merge the proxyAddresses attribute from several different forests. When you use this option, all sync rules in scope for an object must use the same merge type. You can't define **Update** from one Connector and **Merge** from another. If you try, you receive an error.
 
@@ -153,7 +153,7 @@ This function is required when the target directory might change or discard an e
 
 When several sync rules try to contribute the same attribute value to the target, the precedence value is used to determine the winner. The rule with highest precedence, lowest numeric value, is going to contribute the attribute in a conflict.
 
-![Merge Types](media/concept-azure-ad-connect-sync-declarative-provisioning/precedence1.png)
+![Merge Types](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-declarative-provisioning/precedence1.png)
 
 This ordering can be used to define more precise attribute flows for a small subset of objects. For example, the out-of-box-rules make sure that attributes from an enabled account (**User AccountEnabled**) have precedence from other accounts.
 
@@ -163,4 +163,4 @@ Precedence can be defined between Connectors. That allows Connectors with better
 
 It isn't possible to have several objects in the same connector space joined to the same metaverse object. This configuration is reported as ambiguous even if the attributes in the source have the same value.
 
-![Diagram that shows multiple objects joined to the same mv object with a transparent red X overlay.](media/concept-azure-ad-connect-sync-declarative-provisioning/multiple1.png)
+![Diagram that shows multiple objects joined to the same mv object with a transparent red X overlay.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-azure-ad-connect-sync-declarative-provisioning/multiple1.png)

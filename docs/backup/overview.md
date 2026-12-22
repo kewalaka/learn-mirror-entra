@@ -42,16 +42,16 @@ Supported objects include users, groups, apps, service principals, Conditional A
 
 The Standard plan takes backups of supported objects automatically, once a day, and retains up to seven days of backup history. The Standard plan is included with Microsoft Entra ID P1 and P2 licenses. The solution helps restore your tenant to a productive and secure state. Microsoft regularly improves and expands the solution to support more directory objects and more attributes.
 
-Microsoft creates Standard plan backups automatically and makes them available to administrators with sufficient permissions. No signed-in user or application, even with the highest admin privileges, can turn off, delete, or modify Standard plan backups in the tenant. Backup data resides securely in the same [geo-location as the Microsoft Entra tenant](/en-us/entra/fundamentals/data-residency), determined during tenant creation.
+Microsoft creates Standard plan backups automatically and makes them available to administrators with sufficient permissions. No signed-in user or application, even with the highest admin privileges, can turn off, delete, or modify Standard plan backups in the tenant. Backup data resides securely in the same [geo-location as the Microsoft Entra tenant](../fundamentals/data-residency.md), determined during tenant creation.
 
 ## Standard and Premium plans
 
 - **Standard**: Included with Microsoft Entra ID P1 and P2 licenses and retains up to 7 days of backup history.
 - **Premium (preview)**: An optional, consumption-based plan that retains up to 30 days of backup history. It offers faster initial difference report generation and recovery by skipping the one-time data loading phase for each backup.
 
-Premium charges depend on the number of protected directory objects captured in each backup. Configure billing and turn on Premium in the Microsoft 365 admin center. Microsoft Entra Backup Administrator is the least-privileged role that can turn on Premium for your tenant. For setup instructions, see [Set up Microsoft 365 Backup](/en-us/microsoft-365/backup/backup-setup?view=o365-worldwide).
+Premium charges depend on the number of protected directory objects captured in each backup. Configure billing and turn on Premium in the Microsoft 365 admin center. Microsoft Entra Backup Administrator is the least-privileged role that can turn on Premium for your tenant. For setup instructions, see [Set up Microsoft 365 Backup](https://learn.microsoft.com/en-us/microsoft-365/backup/backup-setup?view=o365-worldwide).
 
-For plan features and what happens when you turn Premium on or off, see [Microsoft Entra Backup and Recovery plans](backup-recovery-plans).
+For plan features and what happens when you turn Premium on or off, see [Microsoft Entra Backup and Recovery plans](backup-recovery-plans.md).
 
 ## Key capabilities
 
@@ -78,7 +78,7 @@ To get started, browse to the [Microsoft Entra admin center](https://entra.micro
 - **Settings**: View the current plan.
 - **Hard deletion protection (preview)**: Enable permanent protection for supported objects and view protected-object counts.
 
-To turn on the Premium plan, see [Set up Microsoft 365 Backup](/en-us/microsoft-365/backup/backup-setup?view=o365-worldwide).
+To turn on the Premium plan, see [Set up Microsoft 365 Backup](https://learn.microsoft.com/en-us/microsoft-365/backup/backup-setup?view=o365-worldwide).
 
 ## Prerequisites
 
@@ -86,7 +86,7 @@ To use Microsoft Entra Backup and Recovery, your tenant must meet these requirem
 
 - The tenant is a **workforce tenant**. External ID and Azure AD B2C tenants aren't supported.
 - To use the Standard plan, the tenant has **Microsoft Entra ID P1 or P2** licenses.
-- To use the Premium plan, the tenant has at least one [SharePoint license or a license that includes SharePoint](/en-us/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node?view=o365-worldwide#before-you-begin). Microsoft Entra ID P1 or P2 licenses aren't required.
+- To use the Premium plan, the tenant has at least one [SharePoint license or a license that includes SharePoint](https://learn.microsoft.com/en-us/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node?view=o365-worldwide#before-you-begin). Microsoft Entra ID P1 or P2 licenses aren't required.
 - You're signed in with one of these roles:
     - **Microsoft Entra Backup Reader**: Can view backups, view comparisons of changed objects between the backup state and the current state, and review recovery history.
     - **Microsoft Entra Backup Administrator**: Has all the permissions of Microsoft Entra Backup Reader, plus can initiate difference reports, trigger recovery for changed objects, and set up the Premium plan. All the permissions of Microsoft Entra Backup Administrator are included in the Global Administrator role.
@@ -95,8 +95,8 @@ To use Microsoft Entra Backup and Recovery, your tenant must meet these requirem
 
 Organizations that use hybrid identity with Microsoft Entra ID can create difference reports to identify changes to objects synchronized from Active Directory Domain Services (AD DS). For certain object types, such as groups, you can move the source of authority from AD DS to the cloud. This makes all Microsoft Entra Backup and Recovery functionality available for those converted objects. Use an alternative solution to back up and recover objects managed in AD DS.
 
-Soft-deleted users, Microsoft 365 Groups, cloud security groups, application registrations, and service principals can be restored for 30 days. For more information about how soft deletion relates to Backup and Recovery, see [Soft deletion in Microsoft Entra Backup and Recovery](soft-deletion). Backup and Recovery restores supported properties and links from retained backups and complements soft-delete recovery.
+Soft-deleted users, Microsoft 365 Groups, cloud security groups, application registrations, and service principals can be restored for 30 days. For more information about how soft deletion relates to Backup and Recovery, see [Soft deletion in Microsoft Entra Backup and Recovery](soft-deletion.md). Backup and Recovery restores supported properties and links from retained backups and complements soft-delete recovery.
 
 Microsoft Entra Backup and Recovery doesn't support the recovery or re-creation of hard-deleted objects.
 
-Use Microsoft Entra Backup and Recovery as part of a broader approach to recoverability that helps your organization be more resilient. For more information about limitations, hybrid scenarios, and recoverability best practices, see [Supported objects and recoverable properties](scope-supported-objects-limitations).
+Use Microsoft Entra Backup and Recovery as part of a broader approach to recoverability that helps your organization be more resilient. For more information about limitations, hybrid scenarios, and recoverability best practices, see [Supported objects and recoverable properties](scope-supported-objects-limitations.md).

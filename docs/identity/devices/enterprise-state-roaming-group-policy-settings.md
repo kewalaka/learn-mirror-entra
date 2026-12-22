@@ -40,11 +40,11 @@ Enterprises that want to manage roaming for personal (unmanaged) devices can use
 
 Note
 
-This article applies to the Microsoft Edge Legacy HTML-based browser launched with Windows 10 in July 2015. The article does not apply to the new Microsoft Edge Chromium-based browser released on January 15, 2020. For more information on the Sync behavior for the new Microsoft Edge, see the article [Microsoft Edge Sync](/en-us/deployedge/microsoft-edge-enterprise-sync).
+This article applies to the Microsoft Edge Legacy HTML-based browser launched with Windows 10 in July 2015. The article does not apply to the new Microsoft Edge Chromium-based browser released on January 15, 2020. For more information on the Sync behavior for the new Microsoft Edge, see the article [Microsoft Edge Sync](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-enterprise-sync).
 
 ## MDM settings
 
-The MDM policy settings apply to Windows 10 or newer. Refer to [Enterprise State Roaming settings catalog](/en-us/windows/configuration/windows-backup/catalog-esr) for details on what devices are supported for Microsoft Entra ID-based syncing.
+The MDM policy settings apply to Windows 10 or newer. Refer to [Enterprise State Roaming settings catalog](https://learn.microsoft.com/en-us/windows/configuration/windows-backup/catalog-esr) for details on what devices are supported for Microsoft Entra ID-based syncing.
 
 | Name | Description |
 | --- | --- |

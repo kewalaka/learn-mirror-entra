@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Group-based licensing in Microsoft Entra ID, part of Microsoft Entra, is managed in the [Microsoft 365 admin center](/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&amp;preserve-view=true). This article covers useful tasks that can be performed using [Microsoft Graph PowerShell cmdlets](/en-us/powershell/microsoftgraph/get-started).
+Group-based licensing in Microsoft Entra ID, part of Microsoft Entra, is managed in the [Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&preserve-view=true). This article covers useful tasks that can be performed using [Microsoft Graph PowerShell cmdlets](https://learn.microsoft.com/en-us/powershell/microsoftgraph/get-started).
 
 In this article, some examples are covered using Microsoft Graph PowerShell.
 
@@ -48,7 +48,7 @@ Before you begin running cmdlets, make sure you connect to your organization fir
 
 ## Assign licenses to a group
 
-[Group-based licensing](/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&amp;preserve-view=true) provides a convenient way to manage license assignment. You can assign one or more product licenses to a group and those licenses are assigned to all members of the group.
+[Group-based licensing](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&preserve-view=true) provides a convenient way to manage license assignment. You can assign one or more product licenses to a group and those licenses are assigned to all members of the group.
 
 ```powershell
 # Import the Microsoft.Graph.Groups module
@@ -77,7 +77,7 @@ Set-MgGroupLicense -GroupId $groupId -BodyParameter $params
 
 ## View product licenses assigned to a group
 
-The [Get-MgGroup](/en-us/powershell/module/microsoft.graph.groups/get-mggroup) cmdlet can be used to retrieve the group object and check the *AssignedLicenses* property: it lists all product licenses currently assigned to the group.
+The [Get-MgGroup](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.groups/get-mggroup) cmdlet can be used to retrieve the group object and check the *AssignedLicenses* property: it lists all product licenses currently assigned to the group.
 
 ```powershell
 # Define the group ID
@@ -513,7 +513,7 @@ Write-Host "CSV file generated at: $((Get-Item $path).FullName)"
 
 ## Remove direct licenses for users with group licenses
 
-The purpose of this script is to remove unnecessary direct licenses from users who already inherit the same license from a group; for example, as part of a [transition to group-based licensing](/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&amp;preserve-view=true).
+The purpose of this script is to remove unnecessary direct licenses from users who already inherit the same license from a group; for example, as part of a [transition to group-based licensing](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&preserve-view=true).
 
 Note
 

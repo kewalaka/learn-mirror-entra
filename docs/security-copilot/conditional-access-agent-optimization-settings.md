@@ -52,7 +52,7 @@ You can access the settings from two places in the Microsoft Entra admin center:
 - From **Agents** &gt; **Conditional Access Optimization Agent** &gt; **Settings**.
 - From **Conditional Access** &gt; select the **Conditional Access Optimization Agent** card under **Policy summary** &gt; **Settings**.
 
-[![Screenshot of the trigger option in the Conditional Access Optimization agent settings.](media/conditional-access-agent-optimization-settings/agent-settings.png)](media/conditional-access-agent-optimization-settings/agent-settings.png#lightbox)
+[![Screenshot of the trigger option in the Conditional Access Optimization agent settings.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-settings/agent-settings.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-settings/agent-settings.png#lightbox)
 
 Select the category from the left-side menu to navigate through all the settings. After making any changes, select the **Save** button at the bottom of the page.
 
@@ -104,9 +104,9 @@ The **Capabilities** category includes important settings that you should review
 - **Agent capabilities**: By default, the Conditional Access Optimization Agent *can't create new policies*, even in report-only mode. You can change this setting so that the agent can create report-only policies on your behalf.
     - With this setting enabled, an administrator must approve the new report-only policy before it's turned on. After reviewing the policy impact, you can turn on the policy directly from the agent experience or from Conditional Access.
     - With this setting disabled, you still receive the suggestion, insights, and policy details but you must manually approve the policy before it's created in report-only mode.
-- **Phased rollout**: When the agent creates a new policy in report-only mode and that policy meets the criteria for a phased rollout, the policy is rolled out in phases, so you can monitor the effect of the new policy. Phased rollout is on by default. For more information, see [Conditional Access Optimization Agent Phased Rollout](conditional-access-agent-optimization-phased-rollout).
+- **Phased rollout**: When the agent creates a new policy in report-only mode and that policy meets the criteria for a phased rollout, the policy is rolled out in phases, so you can monitor the effect of the new policy. Phased rollout is on by default. For more information, see [Conditional Access Optimization Agent Phased Rollout](conditional-access-agent-optimization-phased-rollout.md).
 
-[![Screenshot of the Conditional Access Optimization agent Capabilities settings.](media/conditional-access-agent-optimization-settings/agent-settings-capabilities.png)](media/conditional-access-agent-optimization-settings/agent-settings-capabilities.png#lightbox)
+[![Screenshot of the Conditional Access Optimization agent Capabilities settings.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-settings/agent-settings-capabilities.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-settings/agent-settings-capabilities.png#lightbox)
 
 ## Notifications
 
@@ -116,7 +116,7 @@ To add the agent app to Microsoft Teams:
 
 1. In Microsoft Teams, select **Apps** from the left navigation menu and search for and select the **Conditional Access agent**.
 
-    [![Screenshot of the Conditional Access app button in Teams.](media/conditional-access-agent-optimization-settings/agent-teams-app.png)](media/conditional-access-agent-optimization-settings/agent-teams-app.png#lightbox)
+    [![Screenshot of the Conditional Access app button in Teams.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-settings/agent-teams-app.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-settings/agent-teams-app.png#lightbox)
 2. Select the **Add** button, then select the **Open** button to open the app.
 3. To make accessing the app easier, right-click the app icon in the left navigation menu and select **Pin**.
 
@@ -125,14 +125,14 @@ To configure notifications in the Conditional Access optimization agent settings
 1. In the Conditional Access optimization agent settings, select the **Select users and groups** link.
 2. Select the users or groups you want to receive notifications, then select the **Select** button.
 
-    [![Screenshot of the Conditional Access agent setting to pick the users and groups for notifications.](media/conditional-access-agent-optimization-settings/agent-teams-people-picker.png)](media/conditional-access-agent-optimization-settings/agent-teams-people-picker.png#lightbox)
+    [![Screenshot of the Conditional Access agent setting to pick the users and groups for notifications.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-settings/agent-teams-people-picker.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-settings/agent-teams-people-picker.png#lightbox)
 3. At the bottom of the main **Settings** page, select the **Save** button.
 
 You can select up to 10 recipients to receive notifications. You can select a group to receive the notifications, but the membership of that group can't exceed 10 users. If you select a group that has fewer than 10 users but more are added later, the group no longer receives notifications. Similarly, the notifications can only be sent to five objects, such as a combination of individual users or groups. To stop receiving notifications, remove your user object or the group you're included in from the recipient's list.
 
 At this time, the agent's communication is one direction, so you can receive notifications but can't respond to them in Microsoft Teams. To take action on a suggestion, select **Review suggestion** from the chat to open the Conditional Access Optimization Agent in the Microsoft Entra admin center.
 
-[![Screenshot of the Conditional Access agent notification message in Teams.](media/conditional-access-agent-optimization-settings/agent-teams-suggestion-message.png)](media/conditional-access-agent-optimization-settings/agent-teams-suggestion-message.png#lightbox)
+[![Screenshot of the Conditional Access agent notification message in Teams.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-settings/agent-teams-suggestion-message.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-settings/agent-teams-suggestion-message.png#lightbox)
 
 ## Knowledge sources
 
@@ -140,7 +140,7 @@ The Conditional Access Optimization Agent can pull from two different knowledge 
 
 ### Files
 
-The Conditional Access Optimization Agent includes a mechanism to provide specific instructions about your organization. These instructions can include information such as Conditional Access policy naming conventions, unique procedures, and organizational structure so the agent suggestions are even more relevant to your environment. These uploaded files make up the knowledge base for the agent. For more information, see [Conditional Access Optimization Agent knowledge base](conditional-access-agent-optimization-knowledge-base).
+The Conditional Access Optimization Agent includes a mechanism to provide specific instructions about your organization. These instructions can include information such as Conditional Access policy naming conventions, unique procedures, and organizational structure so the agent suggestions are even more relevant to your environment. These uploaded files make up the knowledge base for the agent. For more information, see [Conditional Access Optimization Agent knowledge base](conditional-access-agent-optimization-knowledge-base.md).
 
 Important
 
@@ -180,19 +180,19 @@ Some of the content in the video, such as the user interface elements, is subjec
 
 ## Plugins
 
-In addition to the [Intune and Global Secure Access](conditional-access-agent-optimization#built-in-integrations) built-in integrations, the Conditional Access Optimization Agent also provides external integrations to streamline with your existing workflows.
+In addition to the [Intune and Global Secure Access](conditional-access-agent-optimization.md#built-in-integrations) built-in integrations, the Conditional Access Optimization Agent also provides external integrations to streamline with your existing workflows.
 
 ### ServiceNow integration (Preview)
 
-Organizations that use the [ServiceNow plugin for Security Copilot](/en-us/copilot/security/plugin-servicenow) can now have the Conditional Access optimization agent create ServiceNow change requests for each new suggestion the agent generates. This feature allows IT and security teams to track, review, and approve or reject agent suggestions within existing ServiceNow workflows. At this time, only change requests (CHG) are supported.
+Organizations that use the [ServiceNow plugin for Security Copilot](https://learn.microsoft.com/en-us/copilot/security/plugin-servicenow) can now have the Conditional Access optimization agent create ServiceNow change requests for each new suggestion the agent generates. This feature allows IT and security teams to track, review, and approve or reject agent suggestions within existing ServiceNow workflows. At this time, only change requests (CHG) are supported.
 
-To use the ServiceNow integration, your organization must have the [ServiceNow plugin](/en-us/copilot/security/plugin-servicenow) configured.
+To use the ServiceNow integration, your organization must have the [ServiceNow plugin](https://learn.microsoft.com/en-us/copilot/security/plugin-servicenow) configured.
 
-[![Screenshot of the ServiceNow integration settings.](media/conditional-access-agent-optimization-settings/agent-service-now-integration-setting.png)](media/conditional-access-agent-optimization-settings/agent-service-now-integration-setting.png#lightbox)
+[![Screenshot of the ServiceNow integration settings.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-settings/agent-service-now-integration-setting.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-settings/agent-service-now-integration-setting.png#lightbox)
 
 When the ServiceNow plugin is turned on in the Conditional Access optimization agent settings, each new suggestion from the agent creates a ServiceNow change request. The change request includes details about the suggestion, such as the type of policy, the users or groups affected, and the rationale behind the recommendation. The integration also provides a feedback loop: The agent monitors the state of the ServiceNow change request and can automatically implement the change when the change request is approved.
 
-[![Screenshot of the ServiceNow integration within an agent suggestion.](media/conditional-access-agent-optimization-settings/agent-service-now-integration-ticket.png)](media/conditional-access-agent-optimization-settings/agent-service-now-integration-ticket.png#lightbox)
+[![Screenshot of the ServiceNow integration within an agent suggestion.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-settings/agent-service-now-integration-ticket.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-settings/agent-service-now-integration-ticket.png#lightbox)
 
 ## Permissions
 
@@ -200,20 +200,20 @@ This section of the agent settings describes the identity under which the agent 
 
 ### Agent identity
 
-The Conditional Access Optimization Agent now supports [Microsoft Entra Agent ID](../agent-id/identity-professional/what-is-microsoft-entra-agent-id), allowing the agent to run under its own identity rather than a specific user’s identity. This capability improves security, simplifies management, and provides greater flexibility.
+The Conditional Access Optimization Agent now supports [Microsoft Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/identity-professional/what-is-microsoft-entra-agent-id), allowing the agent to run under its own identity rather than a specific user’s identity. This capability improves security, simplifies management, and provides greater flexibility.
 
 Select **Manage agent identity** to view the agent details in Microsoft Entra Agent ID.
 
-[![Screenshot of the agent settings view for permissions and identities.png](media/conditional-access-agent-optimization-settings/agent-settings-permissions.png)](media/conditional-access-agent-optimization-settings/agent-settings-permissions.png#lightbox)
+[![Screenshot of the agent settings view for permissions and identities.png](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-settings/agent-settings-permissions.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-settings/agent-settings-permissions.png#lightbox)
 
-- New installations of the agent default to use an [agent identity](../agent-id/what-are-agent-identities).
+- New installations of the agent default to use an [agent identity](../agent-id/what-are-agent-identities.md).
 - Existing installations can switch from the user context to run under an agent identity at any time.
     - This change doesn't impact reporting or analytics.
     - Existing policies and recommendations remain unaffected.
     - Customers can't switch back to the former user context.
     - Admins with the Security Administrator role can make this change. Select **Create agent identity** from either the banner message on the agent page or the **Identity and permissions** section of the agent settings.
 
-Turning on and using the Conditional Access Optimization Agent also requires Security Copilot roles. Security Administrator has access to Security Copilot by default. You can assign Conditional Access Administrators with Security Copilot access. This authorization gives your Conditional Access Administrators the ability to use the agent as well. For more information, see [Assign Security Copilot access](/en-us/copilot/security/authentication#assign-security-copilot-access).
+Turning on and using the Conditional Access Optimization Agent also requires Security Copilot roles. Security Administrator has access to Security Copilot by default. You can assign Conditional Access Administrators with Security Copilot access. This authorization gives your Conditional Access Administrators the ability to use the agent as well. For more information, see [Assign Security Copilot access](https://learn.microsoft.com/en-us/copilot/security/authentication#assign-security-copilot-access).
 
 ### Agent permissions
 
@@ -233,4 +233,4 @@ The agent identity uses the following permissions to perform its tasks. These pe
 
 ## Users
 
-The Conditional Access Optimization Agent uses role-based access control to use the agent. The least-privileged role needed to use the agent is [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+The Conditional Access Optimization Agent uses role-based access control to use the agent. The least-privileged role needed to use the agent is [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).

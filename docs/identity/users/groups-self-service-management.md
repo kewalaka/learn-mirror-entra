@@ -37,21 +37,21 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Microsoft Entra ID provides self-service group management features that enable users to create and manage their own security groups or Microsoft 365 groups. The owner of the group can approve or deny membership requests and delegate control of group membership. Self-service group management features aren't available for [mail-enabled security groups or distribution lists](../../fundamentals/concept-learn-about-groups).
+Microsoft Entra ID provides self-service group management features that enable users to create and manage their own security groups or Microsoft 365 groups. The owner of the group can approve or deny membership requests and delegate control of group membership. Self-service group management features aren't available for [mail-enabled security groups or distribution lists](../../fundamentals/concept-learn-about-groups.md).
 
 ## Self-service group membership
 
 You can allow users to create security groups to manage access to shared resources. Users can create security groups from the [Microsoft Entra admin center](https://entra.microsoft.com), using PowerShell, or from the [My Groups portal](https://myaccount.microsoft.com/groups).
 
-[![Screenshot that shows the My Groups portal.](media/groups-self-service-management/my-groups.png)](media/groups-self-service-management/my-groups.png#lightbox)
+[![Screenshot that shows the My Groups portal.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-self-service-management/my-groups.png)](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-self-service-management/my-groups.png#lightbox)
 
 Only the group's owners can update membership. You can give group owners the ability to approve or deny membership requests from the My Groups portal. Security groups created by self-service through the My Groups portal are available to join for all users, whether owner-approved or autoapproved. In the My Groups portal, you can change membership options when you create the group.
 
-Microsoft 365 groups provide collaboration opportunities for your users. You can create groups in any of the Microsoft 365 applications, such as SharePoint, and Microsoft Teams. You can also create Microsoft 365 groups in Azure portals by using Microsoft Graph PowerShell or from the My Groups portal. For more information on the difference between security groups and Microsoft 365 groups, see [Learn about groups](../../fundamentals/concept-learn-about-groups).
+Microsoft 365 groups provide collaboration opportunities for your users. You can create groups in any of the Microsoft 365 applications, such as SharePoint, and Microsoft Teams. You can also create Microsoft 365 groups in Azure portals by using Microsoft Graph PowerShell or from the My Groups portal. For more information on the difference between security groups and Microsoft 365 groups, see [Learn about groups](../../fundamentals/concept-learn-about-groups.md).
 
 | Groups created in | Security group default behavior | Microsoft 365 group default behavior |
 | --- | --- | --- |
-| [Microsoft Graph PowerShell](/en-us/entra/identity/users/groups-settings-v2-cmdlets) | Only owners can add members.Visible but not available to join in MyApp Groups Access Panel. | Open to join for all users. |
+| [Microsoft Graph PowerShell](groups-settings-v2-cmdlets.md) | Only owners can add members.Visible but not available to join in MyApp Groups Access Panel. | Open to join for all users. |
 | [Azure portal](https://portal.azure.com) | Only owners can add members.Visible but not available to join in My Groups portal.Owner isn't assigned automatically at group creation. | Open to join for all users. |
 | [My Groups portal](https://myaccount.microsoft.com/groups) | Users can manage groups and request access to join groups here.Membership options can be changed when a group is created. | Open to join for all users.Membership options can be changed when a group is created. |
 
@@ -67,7 +67,7 @@ The business owner doesn't need to wait for the administrator to manage access f
 
 Note
 
-For delegated scenarios, the administrator needs to have at least a [Privileged Role Administrator Microsoft Entra](../role-based-access-control/permissions-reference) role.
+For delegated scenarios, the administrator needs to have at least a [Privileged Role Administrator Microsoft Entra](../role-based-access-control/permissions-reference.md) role.
 
 ### Self-service group management
 
@@ -77,7 +77,7 @@ When someone wants access, they request it from the [My Groups portal](https://m
 
 ## Make a group available for user self-service
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Administrator](../role-based-access-control/permissions-reference#global-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator).
 2. Select **Microsoft Entra ID**.
 3. Select **All groups** &gt; **Groups**, and then select **General** settings.
 
@@ -85,7 +85,7 @@ When someone wants access, they request it from the [My Groups portal](https://m
 
     This setting only restricts access of group information in **My Groups**. It doesn't restrict access to group information via other methods like Microsoft Graph API calls or the Microsoft Entra admin center.
 
-    [![Screenshot that shows Microsoft Entra groups General settings.](media/groups-self-service-management/groups-settings-general.png)](media/groups-self-service-management/groups-settings-general.png#lightbox)
+    [![Screenshot that shows Microsoft Entra groups General settings.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-self-service-management/groups-settings-general.png)](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-self-service-management/groups-settings-general.png#lightbox)
 4. Set **Owners can manage group membership requests in the Access Panel** to **Yes**.
 5. Set **Restrict user ability to access groups features in the Access Panel** to **No**.
 6. Set **Users can create security groups in Azure portals, API or PowerShell** to **Yes** or **No**.
@@ -107,7 +107,7 @@ A Microsoft Entra ID P1 or P2 license is required for users to request to join a
 
 The group settings enable you to control who can create security and Microsoft 365 groups.
 
-![Screenshot that shows Microsoft Entra security groups setting change.](media/groups-self-service-management/security-groups-setting.png)
+![Screenshot that shows Microsoft Entra security groups setting change.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-self-service-management/security-groups-setting.png)
 
 The following table helps you decide which values to choose.
 
@@ -121,11 +121,11 @@ The following table helps you decide which values to choose.
 Here are some more details about these group settings:
 
 - These settings can take up to 15 minutes to take effect.
-- If you want to enable some, but not all, of your users to create groups, you can assign those users a role that can create groups, such as [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator).
+- If you want to enable some, but not all, of your users to create groups, you can assign those users a role that can create groups, such as [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator).
 - These settings are for users and don't affect service principals. For example, if you had a service principal with permissions to create groups, even if you set these settings to **No**, the service principal can still create groups.
 
 ## Configure group settings by using Microsoft Graph
 
-To configure the **Users can create Microsoft 365 groups in Azure portals, API or PowerShell** setting by using Microsoft Graph, configure the `EnableGroupCreation` object in the `groupSettings` object. For more information, see [Overview of group settings](/en-us/graph/group-directory-settings).
+To configure the **Users can create Microsoft 365 groups in Azure portals, API or PowerShell** setting by using Microsoft Graph, configure the `EnableGroupCreation` object in the `groupSettings` object. For more information, see [Overview of group settings](https://learn.microsoft.com/en-us/graph/group-directory-settings).
 
-To configure the **Users can create security groups in Azure portals, API or PowerShell** setting by using Microsoft Graph, update the `allowedToCreateSecurityGroups` property of `defaultUserRolePermissions` in the [authorizationPolicy](/en-us/graph/api/resources/authorizationpolicy) object.
+To configure the **Users can create security groups in Azure portals, API or PowerShell** setting by using Microsoft Graph, update the `allowedToCreateSecurityGroups` property of `defaultUserRolePermissions` in the [authorizationPolicy](https://learn.microsoft.com/en-us/graph/api/resources/authorizationpolicy) object.

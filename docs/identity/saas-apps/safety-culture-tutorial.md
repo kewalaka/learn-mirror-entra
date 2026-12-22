@@ -41,7 +41,7 @@ In this article, you learn how to integrate SafetyCulture (formerly iAuditor) wi
 - Enable your users to be automatically logged in to SafetyCulture with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-SafetyCulture is available in the following [national cloud deployments](/en-us/graph/deployments).
+SafetyCulture is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ To get started, you need the following items:
 
 - A Microsoft Entra subscription. If you don't have a subscription, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - [SafetyCulture paid plan](https://safetyculture.com/pricing/) - required for single sign-on.
-- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference).
+- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference.md).
 
 ## Scenario description
 
@@ -65,12 +65,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of SafetyCulture into Microsoft Entra ID, you need to add SafetyCulture from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **SafetyCulture** in the search box.
 4. Select **SafetyCulture** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for SafetyCulture
 
@@ -88,12 +88,12 @@ To configure and test Microsoft Entra SSO with SafetyCulture, perform the follow
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **SafetyCulture** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. Go to the SafetyCulture web app:
 
     1. Log in to the [SafetyCulture](https://app.safetyculture.com) web app.
@@ -103,7 +103,7 @@ Follow these steps to enable Microsoft Entra SSO.
     5. Select **SAML**, ***not Microsoft Entra ID***, as the connection option.
     6. Perform the following steps on the below page.
 
-        ![Screenshot shows sample SSO details from the SafetyCulture web app.](media/safety-culture-tutorial/connection-details.png)
+        ![Screenshot shows sample SSO details from the SafetyCulture web app.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/safety-culture-tutorial/connection-details.png)
 
         a. Copy **Service provider entity ID** value, paste this value into the **Identifier** text box in the **Basic SAML Configuration** section.
 
@@ -116,7 +116,7 @@ Follow these steps to enable Microsoft Entra SSO.
 7. If you wish to configure the application in **SP** initiated mode, in the **Sign-on URL(optional)** text box, enter the **Service provider assertion consumer service URL** from SafetyCulture.
 8. The SafetyCulture application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![Screenshot shows the image of the SafetyCulture application.](common/default-attributes.png)
+    ![Screenshot shows the image of the SafetyCulture application.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 9. In addition to above, the SafetyCulture application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre-populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -126,10 +126,10 @@ Follow these steps to enable Microsoft Entra SSO.
     | email | user.mail |
 10. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (PEM)** and select **Download** to download the certificate and save it for the following steps.
 
-    ![Screenshot shows the Certificate download link.](common/certificate-base64-download.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificate-base64-download.png)
 11. Go back to the SafetyCulture web app and select **Continue** and perform the below steps in the **Step 2: Login details** page.
 
-    ![Screenshot shows the login details step of SafetyCulture's SSO setup.](media/safety-culture-tutorial/sso-configuration.png)
+    ![Screenshot shows the login details step of SafetyCulture's SSO setup.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/safety-culture-tutorial/sso-configuration.png)
 
     a. In the **Login URL** textbox, paste the **Login URL** value which you copied previously.
 
@@ -139,7 +139,7 @@ Follow these steps to enable Microsoft Entra SSO.
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ### Create SafetyCulture test user
 
@@ -155,10 +155,10 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 2. On the SafetyCulture login page, initiate the SSO login by entering the test user's email address.
 3. Select **Log in with single sign-on (SSO)**.
 
-    ![Screenshot shows the log in with SSO option on SafetyCulture.](media/safety-culture-tutorial/test-sso.png)
+    ![Screenshot shows the log in with SSO option on SafetyCulture.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/safety-culture-tutorial/test-sso.png)
 
 #### IDP-initiated
 
 - Select **Test this application**, and you should be automatically logged in to SafetyCulture for which you set up the SSO.
 
-You can also use Microsoft My Apps to test the application in any mode. When you select the SafetyCulture tile in My Apps, if configured in SP mode you would be redirected to the application sign-on page for initiating the login flow and if configured in IdP mode, you should be automatically logged in to SafetyCulture for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+You can also use Microsoft My Apps to test the application in any mode. When you select the SafetyCulture tile in My Apps, if configured in SP mode you would be redirected to the application sign-on page for initiating the login flow and if configured in IdP mode, you should be automatically logged in to SafetyCulture for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

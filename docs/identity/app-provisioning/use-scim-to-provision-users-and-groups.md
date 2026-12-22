@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 As an application developer, you can use the System for Cross-Domain Identity Management (SCIM) user management API to enable automatic provisioning of users and groups between your application and Microsoft Entra ID. This article describes how to build a SCIM endpoint and integrate with the Microsoft Entra provisioning service. The SCIM specification provides a common user schema for provisioning. When used with federation standards like SAML or OpenID Connect, SCIM gives administrators an end-to-end, standards-based solution for access management.
 
-![Provisioning from Microsoft Entra ID to an app with SCIM](media/use-scim-to-provision-users-and-groups/scim-provisioning-overview.png)
+![Provisioning from Microsoft Entra ID to an app with SCIM](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/use-scim-to-provision-users-and-groups/scim-provisioning-overview.png)
 
 SCIM 2.0 is a standardized protocol that defines core resource endpoints, including a `/Users` endpoint and a `/Groups` endpoint. It uses common REST API endpoints to create, update, and delete objects. The SCIM consists of a predefined schema for common attributes like group name, username, first name, last name and email.
 
@@ -53,7 +53,7 @@ To automate provisioning to an application, it requires building and integrating
 4. Integrate your SCIM endpoint with the Microsoft Entra provisioning service. Microsoft Entra ID supports several third-party applications that implement SCIM 2.0. If you use one of these apps, then you can quickly automate both provisioning and deprovisioning of users and groups.
 5. [Optional] Publish your application to the Microsoft Entra application gallery - Make it easy for customers to discover your application and easily configure provisioning.
 
-![Diagram that shows the required steps for integrating a SCIM endpoint with Microsoft Entra ID.](media/use-scim-to-provision-users-and-groups/process.png)
+![Diagram that shows the required steps for integrating a SCIM endpoint with Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/use-scim-to-provision-users-and-groups/process.png)
 
 ## Design your user and group schema
 
@@ -124,7 +124,7 @@ Note
 
 In addition to the attributes required for the application, the JSON representation also includes the required `id`, `externalId`, and `meta` attributes.
 
-It helps to categorize between `/User` and `/Group` to map any default user attributes in Microsoft Entra ID to the SCIM RFC, see [how customize attributes are mapped between Microsoft Entra ID and your SCIM endpoint](customize-application-attributes).
+It helps to categorize between `/User` and `/Group` to map any default user attributes in Microsoft Entra ID to the SCIM RFC, see [how customize attributes are mapped between Microsoft Entra ID and your SCIM endpoint](customize-application-attributes.md).
 
 The following table lists an example of user attributes:
 
@@ -182,7 +182,7 @@ The Microsoft Entra provisioning service is designed to support a SCIM 2.0 user 
 
 Important
 
-The behavior of the Microsoft Entra SCIM implementation was last updated on December 18, 2018. For information on what changed, see [SCIM 2.0 protocol compliance of the Microsoft Entra user provisioning service](application-provisioning-config-problem-scim-compatibility).
+The behavior of the Microsoft Entra SCIM implementation was last updated on December 18, 2018. For information on what changed, see [SCIM 2.0 protocol compliance of the Microsoft Entra user provisioning service](application-provisioning-config-problem-scim-compatibility.md).
 
 Within the SCIM 2.0 protocol specification, your application must support these requirements:
 
@@ -216,7 +216,7 @@ Use the general guidelines when implementing a SCIM endpoint to ensure compatibi
 
 - Response to a query/filter request should always be a `ListResponse`.
 - Microsoft Entra-only uses the following operators: `eq`, `and`
-- The attribute that the resources can be queried on should be set as a matching attribute on the application, see [Customizing User Provisioning Attribute Mappings](customize-application-attributes).
+- The attribute that the resources can be queried on should be set as a matching attribute on the application, see [Customizing User Provisioning Attribute Mappings](customize-application-attributes.md).
 
 ### /Users:
 
@@ -241,7 +241,7 @@ Use the general guidelines when implementing a SCIM endpoint to ensure compatibi
 
 The following diagram shows the messages that Microsoft Entra ID sends to a SCIM endpoint to manage the lifecycle of a user in your application's identity store.
 
-[![Diagram that shows the user deprovisioning sequence.](media/use-scim-to-provision-users-and-groups/scim-figure-4.png)](media/use-scim-to-provision-users-and-groups/scim-figure-4.png#lightbox)
+[![Diagram that shows the user deprovisioning sequence.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/use-scim-to-provision-users-and-groups/scim-figure-4.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/use-scim-to-provision-users-and-groups/scim-figure-4.png#lightbox)
 
 ### Group provisioning and deprovisioning
 
@@ -252,7 +252,7 @@ Group provisioning and deprovisioning are optional. When implemented and enabled
 
 The following diagram shows the group deprovisioning sequence:
 
-[![Diagram that shows the group deprovisioning sequence.](media/use-scim-to-provision-users-and-groups/scim-figure-5.png)](media/use-scim-to-provision-users-and-groups/scim-figure-5.png#lightbox)
+[![Diagram that shows the group deprovisioning sequence.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/use-scim-to-provision-users-and-groups/scim-figure-5.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/use-scim-to-provision-users-and-groups/scim-figure-5.png#lightbox)
 
 ### SCIM protocol requests and responses
 
@@ -260,7 +260,7 @@ This article provides example SCIM requests emitted by the Microsoft Entra provi
 
 Important
 
-To understand how and when the Microsoft Entra user provisioning service emits the operations described in the example, see the section [Provisioning cycles: Initial and incremental](how-provisioning-works#provisioning-cycles-initial-and-incremental) in [How provisioning works](how-provisioning-works).
+To understand how and when the Microsoft Entra user provisioning service emits the operations described in the example, see the section [Provisioning cycles: Initial and incremental](how-provisioning-works.md#provisioning-cycles-initial-and-incremental) in [How provisioning works](how-provisioning-works.md).
 
 User Operations
 
@@ -1043,15 +1043,15 @@ TLS 1.2 Cipher Suites minimum bar:
 
 ### IP Ranges
 
-The Microsoft Entra provisioning service currently operates under the IP Ranges for Microsoft Entra ID as listed [here](https://www.microsoft.com/download/details.aspx?id=56519). You can add the IP ranges listed under the `AzureActiveDirectory` tag to allow traffic from the Microsoft Entra provisioning service into your application. You need to review the IP range list carefully for computed addresses. An address such as '40.126.25.32' could be represented in the IP range list as '40.126.0.0/18'. You can also programmatically retrieve the IP range list using the following [API](/en-us/rest/api/virtualnetwork/service-tags/list).
+The Microsoft Entra provisioning service currently operates under the IP Ranges for Microsoft Entra ID as listed [here](https://www.microsoft.com/download/details.aspx?id=56519). You can add the IP ranges listed under the `AzureActiveDirectory` tag to allow traffic from the Microsoft Entra provisioning service into your application. You need to review the IP range list carefully for computed addresses. An address such as '40.126.25.32' could be represented in the IP range list as '40.126.0.0/18'. You can also programmatically retrieve the IP range list using the following [API](https://learn.microsoft.com/en-us/rest/api/virtualnetwork/service-tags/list).
 
-Microsoft Entra ID also supports an agent based solution to provide connectivity to applications in private networks (on-premises, hosted in Azure, hosted in AWS, and so on). Customers can deploy a lightweight agent, which provides connectivity to Microsoft Entra ID without opening any inbound ports, on a server in their private network. Learn more [here](on-premises-scim-provisioning).
+Microsoft Entra ID also supports an agent based solution to provide connectivity to applications in private networks (on-premises, hosted in Azure, hosted in AWS, and so on). Customers can deploy a lightweight agent, which provides connectivity to Microsoft Entra ID without opening any inbound ports, on a server in their private network. Learn more [here](on-premises-scim-provisioning.md).
 
 ## Build a SCIM endpoint
 
 Now that you've designed your schema and understood the Microsoft Entra SCIM implementation, you can get started developing your SCIM endpoint. Rather than starting from scratch and building the implementation completely on your own, you can rely on many open source SCIM libraries published by the SCIM community.
 
-For guidance on how to build a SCIM endpoint including examples, see [Develop a sample SCIM endpoint](use-scim-to-build-users-and-groups-endpoints).
+For guidance on how to build a SCIM endpoint including examples, see [Develop a sample SCIM endpoint](use-scim-to-build-users-and-groups-endpoints.md).
 
 The open source .NET Core [reference code example](https://aka.ms/SCIMReferenceCode) published by the Microsoft Entra provisioning team is one such resource that can jump start your development. Build a SCIM endpoint, then test it out by running through the sample requests / responses provided.
 
@@ -1063,7 +1063,7 @@ The solution is composed of two projects, *Microsoft.SCIM* and *Microsoft.SCIM.W
 
 The *Microsoft.SCIM* project is the library that defines the components of the web service that conforms to the SCIM specification. It declares the interface *Microsoft.SCIM.IProvider*, requests are translated into calls to the provider's methods, which would be programmed to operate on an identity store.
 
-![Breakdown: A request translated into calls to the provider's methods](media/use-scim-to-provision-users-and-groups/scim-figure-3.png)
+![Breakdown: A request translated into calls to the provider's methods](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/use-scim-to-provision-users-and-groups/scim-figure-3.png)
 
 The *Microsoft.SCIM.WebHostSample* project is an ASP.NET Core Web Application, based on the *Empty* template. It allows the sample code to be deployed as standalone, hosted in containers or within Internet Information Services. It also implements the *Microsoft.SCIM.IProvider* interface keeping classes in memory as a sample identity store.
 
@@ -1103,7 +1103,7 @@ The .NET Core SDK includes an HTTPS development certificate that is used during 
 - Microsoft.SCIM.WebHostSample: `https://localhost:5001`
 - IIS Express: `https://localhost:44359`
 
-For more information on HTTPS in ASP.NET Core, use the following link: [Enforce HTTPS in ASP.NET Core](/en-us/aspnet/core/security/enforcing-ssl)
+For more information on HTTPS in ASP.NET Core, use the following link: [Enforce HTTPS in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/security/enforcing-ssl)
 
 ### Handling endpoint authentication
 
@@ -1153,7 +1153,7 @@ public void Configure(IApplicationBuilder app)
 
 The sample code uses ASP.NET Core environments to change the authentication options during development stage and enable the use a self-signed token.
 
-For more information on multiple environments in ASP.NET Core, see [Use multiple environments in ASP.NET Core](/en-us/aspnet/core/fundamentals/environments).
+For more information on multiple environments in ASP.NET Core, see [Use multiple environments in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/environments).
 
 The following code enforces that requests to any of the service's endpoints are authenticated using a bearer token signed with a custom key:
 
@@ -1223,7 +1223,7 @@ Microsoft Entra ID queries the service for a user with an `externalId` attribute
 
 Note
 
-This is an example only. Not all users will have a mailNickname attribute, and the value a user has may not be unique in the directory. Also, the attribute used for matching (which in this case is `externalId`) is configurable in the [Microsoft Entra attribute mappings](customize-application-attributes).
+This is an example only. Not all users will have a mailNickname attribute, and the value a user has may not be unique in the directory. Also, the attribute used for matching (which in this case is `externalId`) is configurable in the [Microsoft Entra attribute mappings](customize-application-attributes.md).
 
 ```
 GET https://.../scim/Users?filter=externalId eq jyoung HTTP/1.1
@@ -1427,7 +1427,7 @@ Check with your application provider, or your application provider's documentati
 
 Important
 
-The Microsoft Entra SCIM implementation is built on top of the Microsoft Entra user provisioning service, which is designed to constantly keep users in sync between Microsoft Entra ID and the target application, and implements a very specific set of standard operations. It's important to understand these behaviors to understand the behavior of the Microsoft Entra provisioning service. For more information, see the section [Provisioning cycles: Initial and incremental](how-provisioning-works#provisioning-cycles-initial-and-incremental) in [How provisioning works](how-provisioning-works).
+The Microsoft Entra SCIM implementation is built on top of the Microsoft Entra user provisioning service, which is designed to constantly keep users in sync between Microsoft Entra ID and the target application, and implements a very specific set of standard operations. It's important to understand these behaviors to understand the behavior of the Microsoft Entra provisioning service. For more information, see the section [Provisioning cycles: Initial and incremental](how-provisioning-works.md#provisioning-cycles-initial-and-incremental) in [How provisioning works](how-provisioning-works.md).
 
 ### Getting started
 
@@ -1435,7 +1435,7 @@ Applications that support the SCIM profile described in this article can be conn
 
 **To connect an application that supports SCIM:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. A list of all configured apps is shown, including apps that were added from the gallery.
 4. Select **+ New application** &gt; **+ Create your own application**.
@@ -1443,12 +1443,12 @@ Applications that support the SCIM profile described in this article can be conn
 
     The following screenshot shows the Microsoft Entra application gallery:
 
-    ![Screenshot shows the Microsoft Entra application gallery.](media/use-scim-to-provision-users-and-groups/scim-figure-2b-1.png)
+    ![Screenshot shows the Microsoft Entra application gallery.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/use-scim-to-provision-users-and-groups/scim-figure-2b-1.png)
 6. In the app management screen, select **Provisioning** in the left panel.
 7. Select **+ New configuration**.
 8. If the SCIM endpoint requires an oauth2ClientCredentialsGrant from an issuer other than Microsoft Entra ID, perform the following steps:
 
-    ![Screenshot of showing the new configuration for Oauth2.](media/use-scim-to-provision-users-and-groups/oauth2.png)
+    ![Screenshot of showing the new configuration for Oauth2.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/use-scim-to-provision-users-and-groups/oauth2.png)
 
     1. In the **Tenant URL** field, enter the URL of the application's SCIM endpoint. Example: `https://api.contoso.com/scim/`.
     2. In the **OAuth token endpoint**, input the token endpoint value.
@@ -1461,12 +1461,12 @@ Applications that support the SCIM profile described in this article can be conn
 
     **Test Connection** queries the SCIM endpoint for a user that doesn't exist, using a random GUID as the matching property selected in the Microsoft Entra configuration. The expected correct response is HTTP 200 OK with an empty SCIM ListResponse message.
 10. If the attempt to connect to the application succeeds, then select **Create** to create the provisioning job.
-11. If syncing only assigned users and groups (recommended), select the **Users and groups** tab. Then, assign the users or groups you want to sync. This step is required for provisioning to work when the scope is set to sync only assigned users and groups. If no users or groups are assigned, there's nothing to provision. For detailed instructions on how to assign users and groups, see [Assign users and groups to an application](../enterprise-apps/assign-user-or-group-access-portal).
+11. If syncing only assigned users and groups (recommended), select the **Users and groups** tab. Then, assign the users or groups you want to sync. This step is required for provisioning to work when the scope is set to sync only assigned users and groups. If no users or groups are assigned, there's nothing to provision. For detailed instructions on how to assign users and groups, see [Assign users and groups to an application](../enterprise-apps/assign-user-or-group-access-portal.md).
 
     Important
 
     The Microsoft Entra provisioning service only provisions users and groups that are **assigned** to the application (when the scope is set to **Sync only assigned users and groups**). If you don't assign any users or groups, no provisioning occurs. Make sure to complete this step before you start provisioning.
-12. Select **Attribute mapping** in the left panel. There are two selectable sets of [attribute mappings](customize-application-attributes): one for user objects and one for group objects. Select each one to review the attributes that are synchronized from Microsoft Entra ID to your app. The attributes selected as **Matching** properties are used to match the users and groups in your app for update operations. Select **Save** to commit any changes.
+12. Select **Attribute mapping** in the left panel. There are two selectable sets of [attribute mappings](customize-application-attributes.md): one for user objects and one for group objects. Select each one to review the attributes that are synchronized from Microsoft Entra ID to your app. The attributes selected as **Matching** properties are used to match the users and groups in your app for update operations. Select **Save** to commit any changes.
 
 > 
 > You can optionally disable syncing of group objects by disabling the "groups" mapping.
@@ -1476,7 +1476,7 @@ Applications that support the SCIM profile described in this article can be conn
 16. Select the pencil to edit the properties. Enable notification emails and provide an email to receive quarantine emails. Enable accidental deletions prevention. Click **Apply** to save the changes.
 17. Select **Start provisioning** to start the Microsoft Entra provisioning service.
 
-Once the initial cycle has started, you can select **Provisioning logs** in the left panel to monitor progress, which shows all actions done by the provisioning service on your app. For more information on how to read the Microsoft Entra provisioning logs, see [Reporting on automatic user account provisioning](check-status-user-account-provisioning).
+Once the initial cycle has started, you can select **Provisioning logs** in the left panel to monitor progress, which shows all actions done by the provisioning service on your app. For more information on how to read the Microsoft Entra provisioning logs, see [Reporting on automatic user account provisioning](check-status-user-account-provisioning.md).
 
 Note
 
@@ -1486,13 +1486,13 @@ The initial cycle takes longer to perform than later syncs, which occur approxim
 
 If you're building an application used by more than one tenant, make it available in the Microsoft Entra application gallery so that organizations can discover it and configure provisioning.
 
-Publishing is a self-service process. You validate your own SCIM integration against the Microsoft Entra provisioning service, then submit the results with your gallery submission. To get started, see [Prerequisites to validate and publish your app](../enterprise-apps/v2-howto-app-gallery-listing).
+Publishing is a self-service process. You validate your own SCIM integration against the Microsoft Entra provisioning service, then submit the results with your gallery submission. To get started, see [Prerequisites to validate and publish your app](../enterprise-apps/v2-howto-app-gallery-listing.md).
 
 ### Gallery onboarding requirements
 
-Your SCIM endpoint must meet a set of API, authentication, and publisher requirements before you submit it. For the current list, see [User provisioning requirements for Microsoft Entra App Gallery](../enterprise-apps/app-gallery-user-provisioning-requirements).
+Your SCIM endpoint must meet a set of API, authentication, and publisher requirements before you submit it. For the current list, see [User provisioning requirements for Microsoft Entra App Gallery](../enterprise-apps/app-gallery-user-provisioning-requirements.md).
 
-After your endpoint meets those requirements, validate it and submit the results. For instructions, see [Validate user provisioning for Microsoft Entra App Gallery](../enterprise-apps/validate-user-provisioning-app-gallery).
+After your endpoint meets those requirements, validate it and submit the results. For instructions, see [Validate user provisioning for Microsoft Entra App Gallery](../enterprise-apps/validate-user-provisioning-app-gallery.md).
 
 The rest of this section describes the authentication methods you implement in your endpoint to satisfy those requirements.
 
@@ -1519,7 +1519,7 @@ For more authentication and authorization methods, let us know on [UserVoice](ht
 
 ### OAuth 2.0 client credentials grant flow
 
-The provisioning service supports the [OAuth 2.0 client credentials grant](/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow). Customers provide the following information when they configure provisioning, so make each value available to them in your admin experience:
+The provisioning service supports the [OAuth 2.0 client credentials grant](../../identity-platform/v2-oauth2-client-creds-grant-flow.md). Customers provide the following information when they configure provisioning, so make each value available to them in your admin experience:
 
 - **Tenant URL:** This is the SCIM API endpoint URL provided by your service provider. For example, it could be something like `https://example.test/scim`.
 - **Token Endpoint:** This is the OAuth2 Token URL. It's the endpoint that the provisioning service will use to exchange client credentials for an access token. For example, it could be something like `https://example.test/oauth2/token`.
@@ -1530,7 +1530,7 @@ When using the OAuth 2.0 client credentials grant flow, it's required that you s
 
 #### How to set up client credentials
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select your application and go to **Provisioning**.
 4. For **Admin Credentials &gt; Authentication Method**, select **OAuth2 Client Credentials Grant**.
@@ -1564,7 +1564,7 @@ When using Workload Identity Federation, it's required that each customer establ
 
 #### How to set up Workload Identity Federation
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select your application and go to **Provisioning**.
 4. For **Admin Credentials &gt; Authentication Method**, select **Workload Identity Federation**.

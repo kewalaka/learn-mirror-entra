@@ -46,15 +46,15 @@ Depending on your use case, you can use a managed service account (MSA), a compu
 
 ### Group managed service accounts
 
-For services that run in your on-premises environment, use [group managed service accounts (gMSAs)](service-accounts-group-managed) whenever possible. gMSAs provide a single identity solution for services that run on a server farm or behind a network load balancer. gMSAs can also be used for services that run on a single server. For information about the requirements for gMSAs, see [Get started with group managed service accounts](/en-us/windows-server/security/group-managed-service-accounts/getting-started-with-group-managed-service-accounts).
+For services that run in your on-premises environment, use [group managed service accounts (gMSAs)](service-accounts-group-managed.md) whenever possible. gMSAs provide a single identity solution for services that run on a server farm or behind a network load balancer. gMSAs can also be used for services that run on a single server. For information about the requirements for gMSAs, see [Get started with group managed service accounts](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/getting-started-with-group-managed-service-accounts).
 
 ### Standalone managed service accounts
 
-If you can't use a gMSA, use a [standalone managed service account (sMSA)](service-accounts-standalone-managed). sMSAs require at least Windows Server 2008 R2. Unlike gMSAs, sMSAs run on only one server. They can be used for multiple services on that server.
+If you can't use a gMSA, use a [standalone managed service account (sMSA)](service-accounts-standalone-managed.md). sMSAs require at least Windows Server 2008 R2. Unlike gMSAs, sMSAs run on only one server. They can be used for multiple services on that server.
 
 ### Computer accounts
 
-If you can't use an MSA, consider using a [computer account](service-accounts-computer). The LocalSystem account is a predefined local account that has extensive permissions on the local computer and acts as the computer identity on the network.
+If you can't use an MSA, consider using a [computer account](service-accounts-computer.md). The LocalSystem account is a predefined local account that has extensive permissions on the local computer and acts as the computer identity on the network.
 
 Services that run as a LocalSystem account access network resources by using the credentials of the computer account in the format &lt;domain\_name&gt;\&lt;computer\_name&gt;. Its predefined name is NT AUTHORITY\SYSTEM. You can use it to start a service and provide a security context for that service.
 
@@ -64,7 +64,7 @@ When you use a computer account, you can't determine which service on the comput
 
 ### User accounts
 
-If you can't use an MSA, consider using a [user account](service-accounts-user-on-premises). A user account can be a *domain* user account or a *local* user account.
+If you can't use an MSA, consider using a [user account](service-accounts-user-on-premises.md). A user account can be a *domain* user account or a *local* user account.
 
 A domain user account enables the service to take full advantage of the service security features of Windows and Microsoft Active Directory Domain Services. The service will have local and network permissions granted to the account. It will also have the permissions of any groups of which the account is a member. Domain service accounts support Kerberos mutual authentication.
 
@@ -122,4 +122,4 @@ After you've found the service accounts in your on-premises environment, documen
 - **Permission scopes**: The permissions it has or should have, and any groups it's a member of.
 - **Risk profile**: The risk to your business if this account is compromised. If the risk is high, use an MSA.
 - **Anticipated lifetime and periodic attestation**: How long you anticipate that this account will be live, and how often the owner should review and attest to its ongoing need.
-- **Password security**: For user and local computer accounts, where the password is stored. Ensure that passwords are kept secure, and document who has access. Consider using [Windows LAPS](/en-us/windows-server/identity/laps/laps-scenarios-azure-active-directory) to secure accounts on local computer accounts.
+- **Password security**: For user and local computer accounts, where the password is stored. Ensure that passwords are kept secure, and document who has access. Consider using [Windows LAPS](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-scenarios-azure-active-directory) to secure accounts on local computer accounts.

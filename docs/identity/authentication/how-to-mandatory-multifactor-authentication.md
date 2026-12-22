@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Verify mandatory MFA setup for Microsoft Entra users - Microsoft Entra ID
 
-This topic covers steps to verify that users in your organization are set up to meet Azure's mandatory MFA requirements. For more information about which applications and accounts are affected and how the rollout works, see [Planning for mandatory multifactor authentication for Azure and other admin portals](concept-mandatory-multifactor-authentication).
+This topic covers steps to verify that users in your organization are set up to meet Azure's mandatory MFA requirements. For more information about which applications and accounts are affected and how the rollout works, see [Planning for mandatory multifactor authentication for Azure and other admin portals](concept-mandatory-multifactor-authentication.md).
 
 ## Verify MFA for a personal account
 
@@ -53,11 +53,11 @@ For more information, see [How to use two-step verification with your Microsoft 
 Use the following resources to find users who sign in with and without MFA:
 
 - To export a list of users and their authentication methods, use [PowerShell](https://aka.ms/AzMFA).
-- If you run queries to analyze user sign-ins, use the application IDs of the [applications that require MFA](concept-mandatory-multifactor-authentication#application-ids-and-urls).
+- If you run queries to analyze user sign-ins, use the application IDs of the [applications that require MFA](concept-mandatory-multifactor-authentication.md#application-ids-and-urls).
 
 ## Verify MFA enablement
 
-All users who access [applications that require MFA](concept-mandatory-multifactor-authentication#application-ids-and-urls) must be set up to use MFA. Mandatory MFA isn't restricted to privileged roles.
+All users who access [applications that require MFA](concept-mandatory-multifactor-authentication.md#application-ids-and-urls) must be set up to use MFA. Mandatory MFA isn't restricted to privileged roles.
 
 Use the following steps to verify that MFA is set up for those users, or to enable it if needed.
 
@@ -71,14 +71,14 @@ Use the following steps to verify that MFA is set up for those users, or to enab
 
 ### Verify MFA is enabled for Microsoft Entra ID P1 or Microsoft Entra ID P2 license
 
-If you have a Microsoft Entra ID P1 or Microsoft Entra ID P2 license, you can create a Conditional Access policy to require MFA for users who access [applications that require MFA](concept-mandatory-multifactor-authentication#application-ids-and-urls):
+If you have a Microsoft Entra ID P1 or Microsoft Entra ID P2 license, you can create a Conditional Access policy to require MFA for users who access [applications that require MFA](concept-mandatory-multifactor-authentication.md#application-ids-and-urls):
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Select **New policy**.
 4. Give your policy a name. We recommend that organizations create a meaningful standard for the names of their policies.
 5. Under **Assignments**, select **Users or workload identities**.
-6. Under **Include**, select **All users**, or a group of users who sign in to the [applications that require MFA](concept-mandatory-multifactor-authentication#application-ids-and-urls).
+6. Under **Include**, select **All users**, or a group of users who sign in to the [applications that require MFA](concept-mandatory-multifactor-authentication.md#application-ids-and-urls).
 7. Under **Target resources** &gt; **Cloud apps** &gt; **Include**, **Select apps**, select **Microsoft Admin Portals** and **Windows Azure Service Management API**.
 8. Under **Access controls** &gt; **Grant**, select **Grant access**, **Require authentication strength**, select **Multifactor authentication**, and select **Select**.
 9. Confirm your settings and set **Enable policy** to **Report-only**.
@@ -88,12 +88,12 @@ If you have a Microsoft Entra ID P1 or Microsoft Entra ID P2 license, you can cr
 
     Create the CA Policy in Report-Only mode to understand impact for your tenant so you don't get locked out.
 
-For more information, see [Common Conditional Access policy: Require multifactor authentication for admins accessing Microsoft admin portals](../conditional-access/how-to-policy-mfa-admin-portals).
+For more information, see [Common Conditional Access policy: Require multifactor authentication for admins accessing Microsoft admin portals](https://learn.microsoft.com/en-us/entra/identity/conditional-access/how-to-policy-mfa-admin-portals).
 
 You can use the Conditional Access insights and reporting workbook that contains sign-in logs to understand impact for your tenant. As a prerequisite, you need to:
 
-- [Create a workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace).
-- [Integrate activity logs with Azure Monitor](/en-us/entra/identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs).
+- [Create a workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace).
+- [Integrate activity logs with Azure Monitor](../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md).
 
 Choose the following parameters to see how mandatory MFA affects your tenant:
 
@@ -101,7 +101,7 @@ Choose the following parameters to see how mandatory MFA affects your tenant:
 - Select a time range to evaluate the data
 - Select **Data View** to see results in terms of number of users or number of sign-ins
 
-You can query the sign-in details or download the sign-in logs to dive deeper into the data. For more information, see [Conditional Access insights and reporting](/en-us/entra/identity/conditional-access/howto-conditional-access-insights-reporting).
+You can query the sign-in details or download the sign-in logs to dive deeper into the data. For more information, see [Conditional Access insights and reporting](../conditional-access/howto-conditional-access-insights-reporting.md).
 
 ### Verify MFA is enabled for Microsoft 365 or Microsoft Entra ID Free
 
@@ -109,19 +109,19 @@ If you have a Microsoft 365 or Microsoft Entra ID Free license, you can enable M
 
 To enable security defaults:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Entra ID** &gt; **Overview** &gt; **Properties**.
 3. Select **Manage security defaults**.
 4. Set **Security defaults** to **Enabled**.
 5. Select **Save**.
 
-For more information about security defaults, see [Security defaults in Microsoft Entra ID](../../fundamentals/security-defaults).
+For more information about security defaults, see [Security defaults in Microsoft Entra ID](../../fundamentals/security-defaults.md).
 
 If you don't want to use security defaults, you can enable per-user MFA. When you enable users individually, they perform MFA each time they sign in. An Authentication Administrator can enable some exceptions. To enable per-user MFA:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference#authentication-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Administrator](../role-based-access-control/permissions-reference.md#authentication-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select a user account, and click **Enable MFA**.
 4. Confirm your selection in the pop-up window that opens.
 
-After you enable users, notify them by email. Tell the users that a prompt is displayed to ask them to register the next time they sign in. For more information, see [Enable per-user Microsoft Entra multifactor authentication to secure sign-in events](howto-mfa-userstates).
+After you enable users, notify them by email. Tell the users that a prompt is displayed to ask them to register the next time they sign in. For more information, see [Enable per-user Microsoft Entra multifactor authentication to secure sign-in events](howto-mfa-userstates.md).

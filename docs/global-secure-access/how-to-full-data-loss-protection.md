@@ -42,9 +42,9 @@ This guide provides step-by-step instructions to create custom DLP profiles usin
 
 To complete these steps, make sure you have the following prerequisites:
 
-- All prerequisites listed in [Global Secure Access integration with Netskope's Advanced Threat Protection and Data Loss Prevention](concept-netskope-integration).
+- All prerequisites listed in [Global Secure Access integration with Netskope's Advanced Threat Protection and Data Loss Prevention](concept-netskope-integration.md).
 - An App Administrator role in Microsoft Entra ID to set up DLP integrations.
-- Global Secure Access admins assigned to the app **Netskope GSA SAML SSO**. For more information, see [Manage user and group assignments to an application](../identity/enterprise-apps/assign-user-or-group-access-portal).
+- Global Secure Access admins assigned to the app **Netskope GSA SAML SSO**. For more information, see [Manage user and group assignments to an application](../identity/enterprise-apps/assign-user-or-group-access-portal.md).
 
 ## Create a custom DLP profile
 
@@ -93,7 +93,7 @@ To enable single sign-on (SSO) authentication between Global Secure Access and N
 
 To create a DLP policy with a custom DLP profile, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Secure** &gt; **Data Loss Prevention policies**.
 3. Select **+ Create policy** and select a DLP profile.
 4. Select the link to open the Netskope admin center.
@@ -104,4 +104,4 @@ To create a DLP policy with a custom DLP profile, follow these steps:
 
 ## Activate a Netskope offer
 
-Netskope’s DLP offering is a value-added enhancement to Microsoft Entra Internet Access. For instructions on how to start a free trial or contact Netskope for a private offer, see [Activate a Netskope offer through the Global Secure Access marketplace](concept-netskope-integration#activate-a-netskope-offer-through-the-global-secure-access-marketplace).
+Netskope’s DLP offering is a value-added enhancement to Microsoft Entra Internet Access. For instructions on how to start a free trial or contact Netskope for a private offer, see [Activate a Netskope offer through the Global Secure Access marketplace](concept-netskope-integration.md#activate-a-netskope-offer-through-the-global-secure-access-marketplace).

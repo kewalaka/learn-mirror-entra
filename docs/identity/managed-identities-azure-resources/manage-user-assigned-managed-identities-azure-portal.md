@@ -41,12 +41,12 @@ In this article, you learn how to create, list, delete, or assign a role to a us
 
 ## Prerequisites
 
-- If you're unfamiliar with managed identities for Azure resources, check out the [overview section](overview). Be sure to review the [difference between a system-assigned and user-assigned managed identity](overview#managed-identity-types).
+- If you're unfamiliar with managed identities for Azure resources, check out the [overview section](overview.md). Be sure to review the [difference between a system-assigned and user-assigned managed identity](overview.md#managed-identity-types).
 - If you don't already have an Azure account, [sign up for a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you continue.
 
 ## Create a user-assigned managed identity
 
-To create a user-assigned managed identity, your account needs the [Managed Identity Contributor](/en-us/azure/role-based-access-control/built-in-roles#managed-identity-contributor) role assignment.
+To create a user-assigned managed identity, your account needs the [Managed Identity Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#managed-identity-contributor) role assignment.
 
 1. Sign in to the [Azure portal](https://portal.azure.com).
 2. In the search box, enter **Managed Identities**. Under **Services**, select **Managed Identities**.
@@ -59,36 +59,36 @@ To create a user-assigned managed identity, your account needs the [Managed Iden
 
     Important
 
-    When you create user-assigned managed identities, the name must start with a letter or number, and may include a combination of alphanumeric characters, hyphens (-) and underscores (\_). For the assignment to a virtual machine or virtual machine scale set to work properly, the name is limited to 24 characters. For more information, see [FAQs and known issues](known-issues).
+    When you create user-assigned managed identities, the name must start with a letter or number, and may include a combination of alphanumeric characters, hyphens (-) and underscores (\_). For the assignment to a virtual machine or virtual machine scale set to work properly, the name is limited to 24 characters. For more information, see [FAQs and known issues](known-issues.md).
 
-    ![Screenshot that shows the Create User Assigned Managed Identity pane.](media/how-manage-user-assigned-managed-identities/create-user-assigned-managed-identity-portal.png)
+    ![Screenshot that shows the Create User Assigned Managed Identity pane.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/how-manage-user-assigned-managed-identities/create-user-assigned-managed-identity-portal.png)
 4. Select **Review + create** to review the changes.
 5. Select **Create**.
 
 ## List user-assigned managed identities
 
-To list or read a user-assigned managed identity, your account needs to have either [Managed Identity Operator](/en-us/azure/role-based-access-control/built-in-roles#managed-identity-operator) or [Managed Identity Contributor](/en-us/azure/role-based-access-control/built-in-roles#managed-identity-contributor) role assignments.
+To list or read a user-assigned managed identity, your account needs to have either [Managed Identity Operator](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#managed-identity-operator) or [Managed Identity Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#managed-identity-contributor) role assignments.
 
 1. Sign in to the [Azure portal](https://portal.azure.com).
 2. In the search box, enter **Managed Identities**. Under **Services**, select **Managed Identities**.
 3. A list of the user-assigned managed identities for your subscription is returned. To see the details of a user-assigned managed identity, select its name.
 4. You can now view the details about the managed identity as shown in the image.
 
-    ![Screenshot that shows the list of user-assigned managed identity.](media/how-manage-user-assigned-managed-identities/list-user-assigned-managed-identity-portal.png)
+    ![Screenshot that shows the list of user-assigned managed identity.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/how-manage-user-assigned-managed-identities/list-user-assigned-managed-identity-portal.png)
 
 ## Delete a user-assigned managed identity
 
-To delete a user-assigned managed identity, your account needs the [Managed Identity Contributor](/en-us/azure/role-based-access-control/built-in-roles#managed-identity-contributor) role assignment. Deleting a user-assigned identity doesn't remove it from the resource it was assigned to.
+To delete a user-assigned managed identity, your account needs the [Managed Identity Contributor](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#managed-identity-contributor) role assignment. Deleting a user-assigned identity doesn't remove it from the resource it was assigned to.
 
 1. Sign in to the [Azure portal](https://portal.azure.com).
 2. Select the user-assigned managed identity, and select **Delete**.
 3. Under the confirmation box, select **Yes**.
 
-    ![Screenshot that shows the Delete user-assigned managed identities.](media/how-manage-user-assigned-managed-identities/delete-user-assigned-managed-identity-portal.png)
+    ![Screenshot that shows the Delete user-assigned managed identities.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/how-manage-user-assigned-managed-identities/delete-user-assigned-managed-identity-portal.png)
 
 ## Manage access to user-assigned managed identities
 
-In some environments, administrators choose to limit who can manage user-assigned managed identities. Administrators can implement this limitation using [built-in](/en-us/azure/role-based-access-control/built-in-roles#identity) RBAC roles. You can use these roles to grant a user or group in your organization rights over a user-assigned managed identity.
+In some environments, administrators choose to limit who can manage user-assigned managed identities. Administrators can implement this limitation using [built-in](https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles#identity) RBAC roles. You can use these roles to grant a user or group in your organization rights over a user-assigned managed identity.
 
 1. Sign in to the [Azure portal](https://portal.azure.com).
 2. In the search box, enter **Managed Identities**. Under **Services**, select **Managed Identities**.
@@ -96,6 +96,6 @@ In some environments, administrators choose to limit who can manage user-assigne
 4. Select **Access control (IAM)**.
 5. Choose **Add role assignment**.
 
-    ![Screenshot that shows the user-assigned managed identity access control screen.](media/how-manage-user-assigned-managed-identities/role-assign.png)
+    ![Screenshot that shows the user-assigned managed identity access control screen.](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/media/how-manage-user-assigned-managed-identities/role-assign.png)
 6. In the **Add role assignment** pane, choose the role to assign and choose **Next**.
 7. Choose who should have the role assigned.

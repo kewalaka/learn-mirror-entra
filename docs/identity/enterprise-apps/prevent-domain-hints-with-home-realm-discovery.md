@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 In this article, you learn how to disable auto-acceleration sign-in for certain domains and applications using the Home Realm Discovery (HRD) policy. With this policy configured, administrators can ensure that users always use their managed credentials, improving security and providing a consistent sign-in experience.
 
-Home Realm Discovery (HRD) policy offers administrators multiple ways to control how and where their users authenticate. The `domainHintPolicy` section of the HRD policy is used to help migrate federated users to cloud managed credentials like [FIDO](../authentication/howto-authentication-passwordless-security-key), by ensuring that they always visit the Microsoft Entra sign-in page and aren't auto-accelerated to a federated IDP because of domain hints. To learn more about HRD policy, see [Home Realm Discovery](home-realm-discovery-policy).
+Home Realm Discovery (HRD) policy offers administrators multiple ways to control how and where their users authenticate. The `domainHintPolicy` section of the HRD policy is used to help migrate federated users to cloud managed credentials like [FIDO](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-security-key), by ensuring that they always visit the Microsoft Entra sign-in page and aren't auto-accelerated to a federated IDP because of domain hints. To learn more about HRD policy, see [Home Realm Discovery](home-realm-discovery-policy.md).
 
 This policy is needed in situations where admins can't control or update domain hints during sign-in. For example, `outlook.com/contoso.com` sends the user to a sign-in page with the `&domain_hint=contoso.com` parameter appended, to auto-accelerate the user directly to the federated IDP for the `contoso.com` domain. Users with managed credentials sent to a federated IDP can't sign in using their managed credentials, reducing security, and frustrating users with randomized sign-in experiences. Admins rolling out managed credentials should also set up this policy to ensure that users can always use their managed credentials.
 
@@ -57,7 +57,7 @@ Admins of federated domains should set up this section of the HRD policy in a fo
 
 Pick a domain to initially roll this change out to. This domain is your test domain, so pick one that might be more receptive to changes in UX (For example, seeing a different sign-in page). The following example is configured to ignore all domain hints from all applications that use this domain name. Set this policy in your tenant-default HRD policy:
 
-Run the Connect command to sign in to Microsoft Entra ID with at least the [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) role:
+Run the Connect command to sign in to Microsoft Entra ID with at least the [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role:
 
 ```powershell
 connect-MgGraph -scopes "Policy.ReadWrite.ApplicationConfiguration"
@@ -186,7 +186,7 @@ connect-MgGraph -scopes "Policy.ReadWrite.ApplicationConfiguration"
 
 Admins of federated domains should set up this section of the HRD policy in a four-phase plan. The goal of this plan is to eventually get all users in a tenant to use their managed credentials regardless of domain or application, save those apps that have hard dependencies on `domain_hint` usage. This plan helps admins find those apps, exempt them from the new policy, and continue rolling out the change to the rest of the tenant.
 
-From the Microsoft Graph explorer window, sign in with at least the [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) role.
+From the Microsoft Graph explorer window, sign in with at least the [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role.
 
 Grant consent to the `Policy.ReadWrite.ApplicationConfiguration` permission.
 
@@ -260,7 +260,7 @@ The DomainHintPolicy section of the HRD policy is a JSON object that allows an a
 
 The DomainHintPolicy logic runs on each incoming request that contains a domain hint and accelerates based on two pieces of data in the request – the domain in the domain hint, and the client ID (the app). In short - 'Respect' for a domain or app takes precedence over an instruction to "Ignore" a domain hint for a given domain or application.
 
-- In the absence of any domain hint policy, or if none of the four sections reference the app or domain hint mentioned, [the rest of the HRD policy is evaluated](home-realm-discovery-policy#priority-and-evaluation-of-hrd-policies).
+- In the absence of any domain hint policy, or if none of the four sections reference the app or domain hint mentioned, [the rest of the HRD policy is evaluated](home-realm-discovery-policy.md#priority-and-evaluation-of-hrd-policies).
 - If either one (or both) of `RespectDomainHintForApps` or `RespectDomainHintForDomains` section includes the app or domain hint in the request, then the user is auto-accelerated to the federated IDP as requested.
 - If either one (or both) of `IgnoreDomainHintsForApps` or `IgnoreDomainHintsForDomains` references the app or the domain hint in the request, and they’re not referenced by the “Respect” sections, then the request won't be auto-accelerated, and the user remains at the Microsoft Entra sign-in page to provide a username.
 

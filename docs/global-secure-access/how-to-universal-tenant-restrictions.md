@@ -43,22 +43,22 @@ When you enable UTR, Microsoft Entra ID tenant restrictions policy is applied to
 
 ## Prerequisites
 
-- Administrators who interact with Global Secure Access features must have the [Global Secure Access Administrator role](/en-us/azure/active-directory/roles/permissions-reference) to manage those features.
-- Global Secure Access requires a license. For details, see [Licensing overview](overview-what-is-global-secure-access#licensing-overview).
-- You must enable a [Microsoft traffic profile](concept-microsoft-traffic-profile). Fully qualified domain names (FQDNs) and IP addresses of Entra ID services must be configured to 'Tunnel'.
-- You must deploy [Global Secure Access clients](concept-clients) or configure [remote network connectivity](concept-remote-network-connectivity).
+- Administrators who interact with Global Secure Access features must have the [Global Secure Access Administrator role](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference) to manage those features.
+- Global Secure Access requires a license. For details, see [Licensing overview](overview-what-is-global-secure-access.md#licensing-overview).
+- You must enable a [Microsoft traffic profile](concept-microsoft-traffic-profile.md). Fully qualified domain names (FQDNs) and IP addresses of Entra ID services must be configured to 'Tunnel'.
+- You must deploy [Global Secure Access clients](concept-clients.md) or configure [remote network connectivity](concept-remote-network-connectivity.md).
 
 ## Configure the TRv2 policy
 
 Before you can use UTR, you must configure both the default tenant restrictions and tenant restrictions for any specific partners.
 
-For more information about configuring these policies, see [Set up tenant restrictions v2](/en-us/azure/active-directory/external-identities/tenant-restrictions-v2).
+For more information about configuring these policies, see [Set up tenant restrictions v2](https://learn.microsoft.com/en-us/azure/active-directory/external-identities/tenant-restrictions-v2).
 
 ## Enable Universal Tenant Restrictions
 
-After you create the TRv2 policies, you can use Global Secure Access to apply tagging for TRv2. An administrator who has both the [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference) and [Security Administrator](/en-us/azure/active-directory/roles/permissions-reference#security-administrator) roles must take the following steps to enable enforcement with Global Secure Access:
+After you create the TRv2 policies, you can use Global Secure Access to apply tagging for TRv2. An administrator who has both the [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference) and [Security Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#security-administrator) roles must take the following steps to enable enforcement with Global Secure Access:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Go to **Global Secure Access** &gt; **Settings** &gt; **Session Management**.
 3. On the **Universal Tenant Restrictions** tab, turn on the **Enable Tenant Restrictions for Microsoft Entra ID and Microsoft Graph** toggle.
 
@@ -83,4 +83,4 @@ For example, assume that you work for Contoso. Fabrikam, a partner tenant, is on
 
 If you received the "Access denied" error message for the URL `https://entra.microsoft.com/`, add the feature flag as follows: `https://entra.microsoft.com/?feature.msaljs%253Dtrue%2526exp.msaljsexp%253Dtrue#home`.
 
-For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations).
+For detailed information about known issues and limitations, see [Known limitations for Global Secure Access](reference-current-known-limitations.md).

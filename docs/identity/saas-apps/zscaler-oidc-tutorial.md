@@ -52,7 +52,7 @@ To get started, you need the following items:
 
 To configure the integration of Zscaler into Microsoft Entra ID, you need to add Zscaler from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, enter **Zscaler** in the search box.
 4. Select **Zscaler** in the results panel and then add the app. Wait a few seconds while the app is added to your tenant.
@@ -61,39 +61,39 @@ To configure the integration of Zscaler into Microsoft Entra ID, you need to add
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Zscaler** &gt; **Single sign-on**.
 3. Perform the following steps in the below section:
 
     1. Select **Go to application**.
 
-        ![Screenshot showing the identity configuration.](common/go-to-application.png)
+        ![Screenshot showing the identity configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/go-to-application.png)
     2. Copy **Application (client) ID** and use it later in the Zscaler side configuration.
 
-        ![Screenshot of application client values.](common/application-id.png)
+        ![Screenshot of application client values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-id.png)
     3. Under **Endpoints** tab, copy **OpenID Connect metadata document** link and use it later in the Zscaler side configuration.
 
-        ![Screenshot showing the endpoints on tab.](common/endpoints.png)
+        ![Screenshot showing the endpoints on tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/endpoints.png)
 4. Navigate to **Authentication** tab on the left menu and perform the following steps:
 
     1. In the **Redirect URIs** textbox, paste the **Redirect URI** value, which you have copied from Zscaler side.
 
-        ![Screenshot showing the redirect values.](common/authentication.png)
+        ![Screenshot showing the redirect values.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/authentication.png)
 5. Navigate to **Certificates & secrets** on the left menu and perform the following steps:
 
     1. Go to **Client secrets** tab and select **+New client secret**.
     2. Enter a valid **Description** in the textbox and select **Expires** days from the drop-down as per your requirement and select **Add**.
 
-        ![Screenshot showing the client secrets value.](common/client-secret.png)
+        ![Screenshot showing the client secrets value.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client-secret.png)
     3. Once you add a client secret, **Value** is generated. Copy the value and use it later in the Zscaler side configuration.
 
-        ![Screenshot showing how to add a client secret.](common/client.png)
+        ![Screenshot showing how to add a client secret.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/client.png)
 
 ### Create a Microsoft Entra test user
 
 In this section, you create a test user called B.Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -107,7 +107,7 @@ In this section, you create a test user called B.Simon.
 
 In this section, you enable B.Simon to use single sign-on by granting access to Zscaler.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Zscaler**.
 3. In the app's overview page, select **Users and groups**.
 4. Select **Add user/group**, then select **Users and groups** in the **Add Assignment**dialog.
@@ -122,16 +122,16 @@ Below are the configuration steps to complete the OIDC federation setup:
 1. Sign into the Zscaler site.
 2. Select **ZSLogin Administration** as Microsoft Partner Tenant.
 
-    ![Screenshot showing federation setup.](media/zscaler-oidc-tutorial/admin.png)
+    ![Screenshot showing federation setup.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-oidc-tutorial/admin.png)
 3. Go to **External Identities** in the **Administration**.
 
-    ![Screenshot showing External Identities.](media/zscaler-oidc-tutorial/external-identities.png)
+    ![Screenshot showing External Identities.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-oidc-tutorial/external-identities.png)
 4. In the External Identities, go to **Secondary Identity Providers** and select **+ Add Secondary IdP**.
 
-    ![Screenshot showing Add Secondary Idp.](media/zscaler-oidc-tutorial/add-secondary.png)
+    ![Screenshot showing Add Secondary Idp.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-oidc-tutorial/add-secondary.png)
 5. In the **BASIC** section, perform the following steps in the **GENERAL** tab:
 
-    ![Screenshot showing GENERAL tab.](media/zscaler-oidc-tutorial/basic-configuration.png)
+    ![Screenshot showing GENERAL tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-oidc-tutorial/basic-configuration.png)
 
     a. In the **Name** field, enter the name for identification.
 
@@ -142,7 +142,7 @@ Below are the configuration steps to complete the OIDC federation setup:
     d. Select SAML as a **Protocol** and enable the **Status**.
 6. In the **BASIC** section, perform the following steps in the **OIDC CONFIGURATION** tab:
 
-    ![Screenshot showing oidc configuration tab.](media/zscaler-oidc-tutorial/oidc-configuration.png)
+    ![Screenshot showing oidc configuration tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-oidc-tutorial/oidc-configuration.png)
 
     a. Paste the **Open ID Connect metadata document** value in the **Metadata URL** field, which you have copied from Entra page and select **FETCH**. The values will auto-populate.
 
@@ -157,4 +157,4 @@ Below are the configuration steps to complete the OIDC federation setup:
     f. Select **Update**.
 7. In the **PROVISIONING** section, enable the JIT provisioning and select **Update**.
 
-    ![Screenshot showing PROVISIONING.](media/zscaler-oidc-tutorial/provisioning.png)
+    ![Screenshot showing PROVISIONING.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/zscaler-oidc-tutorial/provisioning.png)

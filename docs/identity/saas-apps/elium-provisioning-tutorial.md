@@ -39,11 +39,11 @@ This article shows how to configure Elium and Microsoft Entra ID to automaticall
 
 Note
 
-This article describes a connector that's built on top of the Microsoft Entra user provisioning service. For important details about what this service does and how it works, and for frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+This article describes a connector that's built on top of the Microsoft Entra user provisioning service. For important details about what this service does and how it works, and for frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 This connector is currently in preview. For more information about previews, see [Universal License Terms For Online Services](https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all).
 
-Elium is available in the following [national cloud deployments](/en-us/graph/deployments).
+Elium is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ Elium is available in the following [national cloud deployments](/en-us/graph/de
 
 - Create users in Elium.
 - Remove users in Elium when they don't require access anymore.
-- [Single sign-on](elium-tutorial) to Elium (recommended).
+- [Single sign-on](elium-tutorial.md) to Elium (recommended).
 - Long lived bearer token authentication supported.
 
 ## Prerequisites
@@ -62,9 +62,9 @@ This article assumes that you already have the following prerequisites:
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - [An Elium tenant](https://www.elium.com/pricing/)
 - A user account in Elium, with admin permissions
@@ -73,7 +73,7 @@ This article assumes that you already have the following prerequisites:
 
 Microsoft Entra ID uses a concept called *assignments* to determine which users receive access to selected apps. In the context of automatic user provisioning, only the users and groups that have been assigned to an application in Microsoft Entra ID are synchronized.
 
-Before you configure and enable automatic user provisioning, decide which users and groups in Microsoft Entra ID need access to Elium. Then, assign those users and groups to Elium by following the steps in [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal).
+Before you configure and enable automatic user provisioning, decide which users and groups in Microsoft Entra ID need access to Elium. Then, assign those users and groups to Elium by following the steps in [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal.md).
 
 ## Important tips for assigning users to Elium
 
@@ -87,28 +87,28 @@ Before configuring Elium for automatic user provisioning with Microsoft Entra ID
 
 1. Sign in to Elium and go to **My Profile** &gt; **Settings**.
 
-    ![Settings menu item in Elium](media/elium-provisioning-tutorial/setting.png)
+    ![Settings menu item in Elium](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/elium-provisioning-tutorial/setting.png)
 2. In the lower-left corner, under **ADVANCED**, select **Security**.
 
-    ![Security link in Elium](media/elium-provisioning-tutorial/security.png)
+    ![Security link in Elium](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/elium-provisioning-tutorial/security.png)
 3. Copy the **Tenant URL** and **Secret token** values. You'll use these values later, in corresponding fields in the **Provisioning** tab of your Elium application.
 
-    ![Tenant URL and Secret token fields in Elium](media/elium-provisioning-tutorial/token.png)
+    ![Tenant URL and Secret token fields in Elium](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/elium-provisioning-tutorial/token.png)
 
 ## Add Elium from the gallery
 
 To configure Elium for automatic user provisioning with Microsoft Entra ID, you must also add Elium from the Microsoft Entra application gallery to your list of managed software-as-a-service (SaaS) applications. Follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 
-    ![Microsoft Entra Enterprise applications blade](common/enterprise-applications.png)
+    ![Microsoft Entra Enterprise applications blade](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. To add a new application, select **New application** at the top of the pane.
 
-    ![New application link](common/add-new-app.png)
+    ![New application link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/add-new-app.png)
 4. In the search box, type **Elium**, select **Elium** in the results list, and then select **Add** to add the application.
 
-    ![Gallery search box](common/search-new-app.png)
+    ![Gallery search box](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 
 ## Configure automatic user provisioning to Elium
 
@@ -116,35 +116,35 @@ This section guides you through the steps to configure the Microsoft Entra provi
 
 Tip
 
-You might also choose to enable single sign-on for Elium based on Security Assertion Markup Language (SAML) by following the instructions in the [Elium single sign-on article](elium-tutorial). You can configure single sign-on independently of automatic user provisioning, although the two features complement each other.
+You might also choose to enable single sign-on for Elium based on Security Assertion Markup Language (SAML) by following the instructions in the [Elium single sign-on article](elium-tutorial.md). You can configure single sign-on independently of automatic user provisioning, although the two features complement each other.
 
 To configure automatic user provisioning for Elium in Microsoft Entra ID, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**
 
-    ![Microsoft Entra Enterprise applications blade](common/enterprise-applications.png)
+    ![Microsoft Entra Enterprise applications blade](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select **Elium**.
 
-    ![Applications list in the Enterprise applications blade](common/all-applications.png)
+    ![Applications list in the Enterprise applications blade](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Provisioning** tab.
 
-    ![Provisioning tab in the Enterprise applications blade](common/provisioning.png)
+    ![Provisioning tab in the Enterprise applications blade](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 5. Select **+ New configuration**.
 
-    ![Screenshot of Provisioning tab automatic.](common/application-provisioning.png)
+    ![Screenshot of Provisioning tab automatic.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 6. In the **Tenant URL** field, enter your Elium Tenant URL and Secret Token. Select **Test Connection** to ensure Microsoft Entra ID can connect to Elium. If the connection fails, ensure your Elium account has the required admin permissions and try again.
 
-    ![Screenshot of Provisioning test connection.](common/provisioning-test-connection.png)
+    ![Screenshot of Provisioning test connection.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-test-connection.png)
 7. Select **Create** to create your configuration.
 8. Select **Properties** on the **Overview** page.
 9. In the **Notification Email** field, enter the email address of a person who should receive the provisioning error notifications and select the **Send an email notification when a failure occurs** check box.
 
-    ![Screenshot of Provisioning properties.](common/provisioning-properties.png)
+    ![Screenshot of Provisioning properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 10. Select **Attribute Mapping** in the left panel and select **users**.
-11. Review the user attributes that are synchronized from Microsoft Entra ID to Elium in the **Attribute-Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Elium for update operations. If you choose to change the [matching target attribute](../app-provisioning/customize-application-attributes), you need to ensure that the Elium API supports filtering users based on that attribute. Select the **Save** button to commit any changes.
+11. Review the user attributes that are synchronized from Microsoft Entra ID to Elium in the **Attribute-Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Elium for update operations. If you choose to change the [matching target attribute](../app-provisioning/customize-application-attributes.md), you need to ensure that the Elium API supports filtering users based on that attribute. Select the **Save** button to commit any changes.
 
-    ![Attribute mappings between Microsoft Entra ID and Elium](media/elium-provisioning-tutorial/userattribute.png)
-12. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-13. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+    ![Attribute mappings between Microsoft Entra ID and Elium](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/elium-provisioning-tutorial/userattribute.png)
+12. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+13. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 14. When you're ready to provision, select **Start Provisioning** from the **Overview** page.

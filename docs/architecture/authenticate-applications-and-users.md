@@ -37,10 +37,10 @@ A primary Microsoft Entra ID function for apps is authentication, the process in
 
 This article describes how applications use Microsoft Entra ID to authenticate users and applications. It's the third in a series of articles on how Independent Software Developers (ISV) can build and optimize their applications for Microsoft Entra ID. In this series, you can learn more about these topics:
 
-- [Microsoft Entra ID for Independent Software Developers](guide-for-independent-software-developers) describes how to use this cloud-based identity and access management service to enable employees to access resources with your application.
-- [Establish applications in the Microsoft Entra ID ecosystem](establish-applications) describes how to use the [Microsoft Entra admin center](https://entra.microsoft.com/) or the Microsoft Graph Application Programming Interface (API) to register apps in a Microsoft Entra ID tenant.
-- [Authorize applications, resources, and workloads](authorize-applications-resources-workloads) discusses authorization when an individual human interacts with and directs an application, when APIs act for a user. In addition, when applications or services work independently.
-- [Customize tokens](customize-tokens) helps you to build security into applications with ID tokens and access tokens from Microsoft Entra ID. It describes the information that you can receive in Microsoft Entra ID tokens and how you can customize them.
+- [Microsoft Entra ID for Independent Software Developers](guide-for-independent-software-developers.md) describes how to use this cloud-based identity and access management service to enable employees to access resources with your application.
+- [Establish applications in the Microsoft Entra ID ecosystem](establish-applications.md) describes how to use the [Microsoft Entra admin center](https://entra.microsoft.com/) or the Microsoft Graph Application Programming Interface (API) to register apps in a Microsoft Entra ID tenant.
+- [Authorize applications, resources, and workloads](authorize-applications-resources-workloads.md) discusses authorization when an individual human interacts with and directs an application, when APIs act for a user. In addition, when applications or services work independently.
+- [Customize tokens](customize-tokens.md) helps you to build security into applications with ID tokens and access tokens from Microsoft Entra ID. It describes the information that you can receive in Microsoft Entra ID tokens and how you can customize them.
 
 ## Request tokens
 
@@ -58,20 +58,20 @@ The best method to reduce or eliminate sign-in prompts is to use Microsoft Authe
 
 For apps running in iOS or Android, mobile platform providers have some functionality to make this experience more seamless. Google has guidance for Android applications with [Chrome Custom Tabs](https://developer.chrome.com/multidevice/android/customtabs). Apple has guidance for [Authenticate a User Through a Web Service](https://developer.apple.com/documentation/authenticationservices/authenticating_a_user_through_a_web_service) in iOS applications. Avoid using embedded WebViews as they might not allow sharing across apps or with the system browser.
 
-The two protocols for user authentication are [Security Assertion Markup Language (SAML)](auth-saml) 2.0 and [OpenID Connect (OIDC)](auth-oidc). Microsoft Entra ID fully supports apps using both protocols, so developers can choose either one based on their requirements.
+The two protocols for user authentication are [Security Assertion Markup Language (SAML)](auth-saml.md) 2.0 and [OpenID Connect (OIDC)](auth-oidc.md). Microsoft Entra ID fully supports apps using both protocols, so developers can choose either one based on their requirements.
 
 These references detail Microsoft Entra ID SAML support.
 
-- [Microsoft identity platform uses the SAML protocol](../identity-platform/saml-protocol-reference) is the starting point for Microsoft Entra ID SAML documentation for developers.
-- [Single sign-on SAML protocol](../identity-platform/single-sign-on-saml-protocol) is the reference for the SAML 2.0 authentication requests and responses that Microsoft Entra ID supports.
-- [Microsoft Entra federation metadata](../identity-platform/federation-metadata) describes the Federation metadata and metadata endpoints for tenant-specific and tenant-independent metadata. It covers metadata for SAML and the older WS-Federation standards. While fully supported, we don't recommend WS-Federation for new applications.
-- [SAML 2.0 token claims reference](../identity-platform/reference-saml-tokens) is the documentation for Microsoft Entra ID SAML tokens (assertions).
+- [Microsoft identity platform uses the SAML protocol](../identity-platform/saml-protocol-reference.md) is the starting point for Microsoft Entra ID SAML documentation for developers.
+- [Single sign-on SAML protocol](../identity-platform/single-sign-on-saml-protocol.md) is the reference for the SAML 2.0 authentication requests and responses that Microsoft Entra ID supports.
+- [Microsoft Entra federation metadata](../identity-platform/federation-metadata.md) describes the Federation metadata and metadata endpoints for tenant-specific and tenant-independent metadata. It covers metadata for SAML and the older WS-Federation standards. While fully supported, we don't recommend WS-Federation for new applications.
+- [SAML 2.0 token claims reference](../identity-platform/reference-saml-tokens.md) is the documentation for Microsoft Entra ID SAML tokens (assertions).
 
 There are some limitations in Microsoft Entra ID SAML support. Specifically, you can't migrate apps that require these protocol capabilities: support for the WS-Trust ActAs pattern and SAML artifact resolution.
 
 While Microsoft Entra ID fully supports SAML for apps built on the SAML protocol, the Microsoft identity platform doesn't provide libraries or other development tools for developing applications with SAML. For new application development, we recommend using OpenID Connect (OIDC) for authentication.
 
-Microsoft Entra ID fully supports OpenID Connect. Microsoft provides MSAL, Microsoft Identity Web, and Azure SDK libraries to ease OIDC application development. [OpenID Connect (OIDC) on the Microsoft identity platform](../identity-platform/v2-protocols-oidc) details Microsoft Entra ID OIDC support. MSAL automatically supports OIDC. MSAL always requests an OIDC ID token with each token request, including authorization requests for an app to access a resource.
+Microsoft Entra ID fully supports OpenID Connect. Microsoft provides MSAL, Microsoft Identity Web, and Azure SDK libraries to ease OIDC application development. [OpenID Connect (OIDC) on the Microsoft identity platform](../identity-platform/v2-protocols-oidc.md) details Microsoft Entra ID OIDC support. MSAL automatically supports OIDC. MSAL always requests an OIDC ID token with each token request, including authorization requests for an app to access a resource.
 
 ## Token lifetime
 
@@ -79,9 +79,9 @@ MSAL caches ID tokens and access tokens based on the access token's expiration t
 
 MSAL doesn't automatically renew ID tokens. MSAL renews access tokens at, or near, the end-of-life for the access token when an application requests the token. At that point, MSAL requests a new ID token. To implement OIDC, use the `exp` (expire) claim in the ID token to schedule an ID token request using the `ForceRefresh` flag in MSAL.
 
-When building on MSAL or a library built on MSAL isn't possible, you can use the OpenID Connect standard to authenticate the current user. Some functionality in native applications may not be possible without using MSAL such as ensuring the native app is running on a managed device. Review [Increase the resilience of authentication and authorization in client applications you develop](resilience-client-app) for guidance when you aren't building on MSAL.
+When building on MSAL or a library built on MSAL isn't possible, you can use the OpenID Connect standard to authenticate the current user. Some functionality in native applications may not be possible without using MSAL such as ensuring the native app is running on a managed device. Review [Increase the resilience of authentication and authorization in client applications you develop](resilience-client-app.md) for guidance when you aren't building on MSAL.
 
-Microsoft Entra ID implements a [*UserInfo*](../identity-platform/userinfo) endpoint as part of Microsoft Entra ID OIDC standards support with a specific Microsoft Graph path (`https://graph.microsoft.com/oidc/userinfo`). It isn't possible to add or customize the information that the `UserInfo` endpoint returns. Because the information in the ID token is a superset of the information returned by calling the `UserInfo` endpoint, we recommend using the ID token instead of calling the `UserInfo` endpoint.
+Microsoft Entra ID implements a [*UserInfo*](../identity-platform/userinfo.md) endpoint as part of Microsoft Entra ID OIDC standards support with a specific Microsoft Graph path (`https://graph.microsoft.com/oidc/userinfo`). It isn't possible to add or customize the information that the `UserInfo` endpoint returns. Because the information in the ID token is a superset of the information returned by calling the `UserInfo` endpoint, we recommend using the ID token instead of calling the `UserInfo` endpoint.
 
 ## Authenticate users
 

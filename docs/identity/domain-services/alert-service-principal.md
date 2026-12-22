@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Resolve service principal alerts in Microsoft Entra Domain Services - Microsoft Entra ID
 
-[Service principals](/en-us/azure/active-directory/develop/app-objects-and-service-principals) are applications that the Azure platform uses to manage, update, and maintain a Microsoft Entra Domain Services managed domain. If a service principal is deleted, functionality in the managed domain is impacted.
+[Service principals](https://learn.microsoft.com/en-us/azure/active-directory/develop/app-objects-and-service-principals) are applications that the Azure platform uses to manage, update, and maintain a Microsoft Entra Domain Services managed domain. If a service principal is deleted, functionality in the managed domain is impacted.
 
 This article helps you troubleshoot and resolve service principal-related configuration alerts.
 
@@ -63,14 +63,14 @@ To check which service principal is missing and must be recreated, complete the 
 
 ### Recreate a missing Service Principal
 
-If application ID *2565bd9d-da50-47d4-8b85-4c97f669dc36* is missing from your Microsoft Entra directory in Azure Global, use Microsoft Graph PowerShell to complete the following steps. For other Azure clouds, use AppId value *6ba9a5d4-8456-4118-b521-9c5ca10cdf84*. For more information, see [Install the Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation).
+If application ID *2565bd9d-da50-47d4-8b85-4c97f669dc36* is missing from your Microsoft Entra directory in Azure Global, use Microsoft Graph PowerShell to complete the following steps. For other Azure clouds, use AppId value *6ba9a5d4-8456-4118-b521-9c5ca10cdf84*. For more information, see [Install the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 
 1. If needed, install the Microsoft Graph PowerShell module and import it as follows:
 
     ```powershell
     Install-Module Microsoft.Graph -Scope CurrentUser
     ```
-2. Now recreate the service principal using the [New-MgServicePrincipal](/en-us/powershell/module/microsoft.graph.applications/new-mgserviceprincipal) cmdlet:
+2. Now recreate the service principal using the [New-MgServicePrincipal](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/new-mgserviceprincipal) cmdlet:
 
     ```powershell
     New-MgServicePrincipal -AppId "2565bd9d-da50-47d4-8b85-4c97f669dc36"
@@ -99,7 +99,7 @@ Domain Services automatically synchronizes user accounts and credentials from Mi
 
 ### Resolution
 
-To recreate the Microsoft Entra application used for credential synchronization, use Microsoft Graph PowerShell to complete the following steps. For more information, see [Install the Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation).
+To recreate the Microsoft Entra application used for credential synchronization, use Microsoft Graph PowerShell to complete the following steps. For more information, see [Install the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 
 1. If needed, install the Microsoft Graph PowerShell module and import it as follows:
 

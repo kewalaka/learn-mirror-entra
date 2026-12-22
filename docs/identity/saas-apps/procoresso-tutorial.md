@@ -41,7 +41,7 @@ In this article, you learn how to integrate Procore SSO with Microsoft Entra ID.
 - Enable your users to be automatically signed-in to Procore SSO with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Procore SSO is available in the following [national cloud deployments](/en-us/graph/deployments).
+Procore SSO is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Procore SSO single sign-on enabled subscription.
 
@@ -69,12 +69,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of Procore SSO into Microsoft Entra ID, you need to add Procore SSO from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Procore SSO** in the search box.
 4. Select **Procore SSO** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Procore SSO
 
@@ -93,33 +93,33 @@ To configure and test Microsoft Entra SSO with Procore SSO, perform the followin
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Procore SSO** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, the user doesn't have to perform any step as the app is already pre-integrated with Azure.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. On the **Set up Procore SSO** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Procore SSO
 
 1. To configure single sign-on on **Procore SSO** side, sign in to your procore company site as an administrator.
 2. From the toolbox drop down, select **Admin** to open the SSO settings page.
 
-    ![Screenshot shows the Procore company site with Directory selected.](media/procoresso-tutorial/admin.png)
+    ![Screenshot shows the Procore company site with Directory selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/procoresso-tutorial/admin.png)
 3. Paste the values in the boxes as described below.
 
-    ![Screenshot shows the Add a Person dialog box.](media/procoresso-tutorial/setting.png)
+    ![Screenshot shows the Add a Person dialog box.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/procoresso-tutorial/setting.png)
 
     a. In the **Single Sign On Issuer URL** text box, paste the value of **Microsoft Entra Identifier** which you copied previously.
 
@@ -136,10 +136,10 @@ Please follow the below steps to create a Procore test user on Procore SSO side.
 1. Sign in to your procore company site as an administrator.
 2. From the toolbox drop down, select **Directory** to open the company directory page.
 
-    ![Screenshot shows the Procore company site with Directory selected from the toolbox.](media/procoresso-tutorial/directory.png)
+    ![Screenshot shows the Procore company site with Directory selected from the toolbox.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/procoresso-tutorial/directory.png)
 3. Select **Add a Person** option to open the form and enter perform following options.
 
-    ![Screenshot shows the Add a person to Boylan Construction where you can enter user information.](media/procoresso-tutorial/user.png)
+    ![Screenshot shows the Add a person to Boylan Construction where you can enter user information.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/procoresso-tutorial/user.png)
 
     a. In the **First Name** textbox, type user's first name like **Britta**.
 
@@ -152,10 +152,10 @@ Please follow the below steps to create a Procore test user on Procore SSO side.
     e. Select **Create**.
 4. Check and update the details for the newly added contact.
 
-    ![Screenshot shows an edit page where you can verify the user settings.](media/procoresso-tutorial/details.png)
+    ![Screenshot shows an edit page where you can verify the user settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/procoresso-tutorial/details.png)
 5. Select **Save and Send Invitation** (if an invite through mail is required) or **Save** (Save directly) to complete the user registration.
 
-    ![Screenshot shows the Current Project Settings where you can Save and Send Invitation.](media/procoresso-tutorial/save.png)
+    ![Screenshot shows the Current Project Settings where you can Save and Send Invitation.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/procoresso-tutorial/save.png)
 
 ## Test SSO
 

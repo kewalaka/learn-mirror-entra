@@ -53,7 +53,7 @@ Note
 
 Hash tracking functionality isn't available for customers with pass-through authentication enabled because authentication happens on-premises and not in the cloud.
 
-Federated deployments that use Active Directory Federation Services (AD FS) 2016 and AD FS 2019 can enable similar benefits by using [AD FS Extranet Lockout and Extranet Smart Lockout](/en-us/windows-server/identity/ad-fs/operations/configure-ad-fs-extranet-smart-lockout-protection). It's recommended to move to [managed authentication](https://www.microsoft.com/security/business/identity-access/upgrade-adfs).
+Federated deployments that use Active Directory Federation Services (AD FS) 2016 and AD FS 2019 can enable similar benefits by using [AD FS Extranet Lockout and Extranet Smart Lockout](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configure-ad-fs-extranet-smart-lockout-protection). It's recommended to move to [managed authentication](https://www.microsoft.com/security/business/identity-access/upgrade-adfs).
 
 Smart lockout is always on for all Microsoft Entra customers, with these default settings that offer the right mix of security and usability. Customizing the smart lockout settings with values specific to your organization requires Microsoft Entra ID P1 or higher licenses for your users.
 
@@ -68,19 +68,19 @@ Using smart lockout doesn't guarantee that a genuine user is never locked out. W
 
 You can integrate smart lockout with hybrid deployments that use password hash sync or pass-through authentication to protect on-premises Active Directory Domain Services (AD DS) accounts from being locked out by attackers. By setting smart lockout policies in Microsoft Entra ID appropriately, you can filter out attacks before they reach on-premises AD DS.
 
-When using [pass-through authentication](../hybrid/connect/how-to-connect-pta), the following considerations apply:
+When using [pass-through authentication](../hybrid/connect/how-to-connect-pta.md), the following considerations apply:
 
 - The Microsoft Entra lockout threshold must be **less** than the AD DS account lockout threshold. Set the values so that the AD DS account lockout threshold is at least two or three times greater than the Microsoft Entra lockout threshold.
 - The Microsoft Entra lockout duration must be **longer** than the AD DS account lockout duration. The Microsoft Entra duration is set in seconds, while the AD DS duration is set in minutes. 
     Tip
 
-    This configuration ensures Microsoft Entra smart lockout stops your on-premises AD DS accounts from being locked out by brute force attacks, like [password spray attacks](../../id-protection/concept-identity-protection-risks#password-spray) on your Microsoft Entra accounts.
+    This configuration ensures Microsoft Entra smart lockout stops your on-premises AD DS accounts from being locked out by brute force attacks, like [password spray attacks](../../id-protection/concept-identity-protection-risks.md#password-spray) on your Microsoft Entra accounts.
 
 For example, if you want your Microsoft Entra smart lockout duration to be higher than AD DS, then Microsoft Entra ID would be 120 seconds (2 minutes) while your on-premises AD is set to 1 minute (60 seconds). If you want your Microsoft Entra lockout threshold to be 10, then you want your on-premises AD DS lockout threshold to 20.
 
 Important
 
-An administrator can unlock a user's cloud account if Smart Lockout has locked them out without waiting for the lockout duration to expire. For more information, see [Reset a user's password](../../fundamentals/users-reset-password-azure-portal).
+An administrator can unlock a user's cloud account if Smart Lockout has locked them out without waiting for the lockout duration to expire. For more information, see [Reset a user's password](../../fundamentals/users-reset-password-azure-portal.md).
 
 ## Verify on-premises account lockout policy
 
@@ -91,7 +91,7 @@ To verify your on-premises AD DS account lockout policy, complete the following 
 3. Browse to **Computer Configuration** &gt; **Policies** &gt; **Windows Settings** &gt; **Security Settings** &gt; **Account Policies** &gt; **Account Lockout Policy**.
 4. Verify your **Account lockout threshold** and **Reset account lockout counter after** values.
 
-![Modify the on-premises Active Directory account lockout policy](media/howto-password-smart-lockout/entra-on-premises-account-lockout-policy.png)
+![Modify the on-premises Active Directory account lockout policy](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-password-smart-lockout/entra-on-premises-account-lockout-policy.png)
 
 ## Manage Microsoft Entra smart lockout values
 
@@ -99,7 +99,7 @@ Based on your organizational requirements, you can customize the Microsoft Entra
 
 To check or modify the smart lockout values for your organization, complete the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference#authentication-policy-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Authentication Policy Administrator](../role-based-access-control/permissions-reference.md#authentication-policy-administrator).
 2. Browse to **Entra ID** &gt; **Authentication methods** &gt; **Password protection**.
 3. Set the **Lockout threshold** based on how many failed sign-ins are allowed on an account before its first lockout.
 
@@ -112,7 +112,7 @@ Note
 
 If the first sign-in after a lockout period has expired also fails, the account locks out again. If an account locks repeatedly, the lockout duration increases.
 
-[![Screenshot that shows how to customize the Microsoft Entra smart lockout policy in the Microsoft Entra admin center.](media/howto-password-smart-lockout/custom-smart-lockout-policy.png)](media/howto-password-smart-lockout/custom-smart-lockout-policy.png#lightbox)
+[![Screenshot that shows how to customize the Microsoft Entra smart lockout policy in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-password-smart-lockout/custom-smart-lockout-policy.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/howto-password-smart-lockout/custom-smart-lockout-policy.png#lightbox)
 
 ## Testing Smart lockout
 
@@ -126,4 +126,4 @@ Smart lockout tracks the last three bad password hashes to avoid incrementing th
 
 ## Default protections
 
-In addition to Smart lockout, Microsoft Entra ID also protects against attacks by analyzing signals including IP traffic and identifying anomalous behavior. Microsoft Entra ID blocks these malicious sign-ins by default and returns [AADSTS50053 - IdsLocked error code](../../identity-platform/reference-error-codes), regardless of the password validity.
+In addition to Smart lockout, Microsoft Entra ID also protects against attacks by analyzing signals including IP traffic and identifying anomalous behavior. Microsoft Entra ID blocks these malicious sign-ins by default and returns [AADSTS50053 - IdsLocked error code](../../identity-platform/reference-error-codes.md), regardless of the password validity.

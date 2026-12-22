@@ -75,11 +75,11 @@ Foreach ($file in $Files) {
 
 Save the script in a file with the ".PS1" extension. Run this script as needed.
 
-To learn more about related Microsoft Entra Connect GDPR requirements, see [this article](reference-connect-user-privacy).
+To learn more about related Microsoft Entra Connect GDPR requirements, see [this article](reference-connect-user-privacy.md).
 
 ### Delete Authentication Agent event logs
 
-This product may also create **Windows Event Logs**. To learn more, please read [this article](/en-us/windows/win32/wes/windows-event-log).
+This product may also create **Windows Event Logs**. To learn more, please read [this article](https://learn.microsoft.com/en-us/windows/win32/wes/windows-event-log).
 
 To view logs related to the Pass-through Authentication Agent, open the **Event Viewer** application on the server and check under **Application and Service Logs\Microsoft\AzureAdConnect\AuthenticationAgent\Admin**.
 
@@ -89,7 +89,7 @@ You should regularly check the contents of **%ProgramData%\Microsoft\Azure AD Co
 
 Important
 
-If the Authentication Agent service is running, you'll not be able to delete the current log file in the folder. Stop the service before trying again. To avoid user sign-in failures, you should have already configured Pass-through Authentication for [high availability](how-to-connect-pta-quick-start#step-4-ensure-high-availability).
+If the Authentication Agent service is running, you'll not be able to delete the current log file in the folder. Stop the service before trying again. To avoid user sign-in failures, you should have already configured Pass-through Authentication for [high availability](how-to-connect-pta-quick-start.md#step-4-ensure-high-availability).
 
 You can either review and delete these files using Windows Explorer or you can use the following script to perform the necessary actions:
 
@@ -116,4 +116,4 @@ To schedule this script to run every 48 hours follow these steps:
 
 ### Note about Domain controller logs
 
-If audit logging is enabled, this product may generate security logs for your Domain Controllers. To learn more about configuring audit policies, read this [article](/en-us/previous-versions/tn-archive/dd277403%28v=technet.10%29).
+If audit logging is enabled, this product may generate security logs for your Domain Controllers. To learn more about configuring audit policies, read this [article](https://learn.microsoft.com/en-us/previous-versions/tn-archive/dd277403%28v=technet.10%29).

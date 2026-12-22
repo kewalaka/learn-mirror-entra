@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Govern agent access to data in Azure Database for PostgreSQL flexible server
 
-Microsoft Entra Agent ID provides a centralized set of tools for managing agent identities and their access to applications across your organization. This guide illustrates how to govern an agent with a Microsoft Entra Agent ID needing access to data in an example application, [Azure Database for PostgreSQL](https://azure.microsoft.com/products/postgresql/). Azure Database for PostgreSQL integrates with Microsoft Entra for authentication and authorization for service principals and agent identities. For more information, see [Use Microsoft Entra ID authentication in Azure Database for PostgreSQL flexible server](/en-us/azure/postgresql/security/security-entra-configure).
+Microsoft Entra Agent ID provides a centralized set of tools for managing agent identities and their access to applications across your organization. This guide illustrates how to govern an agent with a Microsoft Entra Agent ID needing access to data in an example application, [Azure Database for PostgreSQL](https://azure.microsoft.com/products/postgresql/). Azure Database for PostgreSQL integrates with Microsoft Entra for authentication and authorization for service principals and agent identities. For more information, see [Use Microsoft Entra ID authentication in Azure Database for PostgreSQL flexible server](https://learn.microsoft.com/en-us/azure/postgresql/security/security-entra-configure).
 
 In this tutorial, you configure Microsoft Entra and Azure Database for PostgreSQL so that an AI agent authenticates using its own Entra agent identity, and is authorized to interact with the database. You configure Microsoft Entra **Entitlement Management** access packages to set up the security group membership that grants the agent access to a table in the database. This enables additional agents to be able to obtain the same access as this agent, while maintaining their own identities and without needing to make changes to the database security principals.
 
@@ -42,17 +42,17 @@ In this tutorial, you configure Microsoft Entra and Azure Database for PostgreSQ
 
 Microsoft Entra Agent ID is a product within Microsoft Entra that provides the platform for creating and managing agent identities and agent identity blueprints. Agent ID is available for all Microsoft Entra customers.
 
-[Microsoft Agent 365](/en-us/microsoft-agent-365/overview) enables agents to operate across Microsoft 365 services and enterprise workflows, which requires a **Microsoft Agent 365** license for each user. For pricing details, see [Microsoft Agent 365 plans and pricing](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing).
+[Microsoft Agent 365](https://learn.microsoft.com/en-us/microsoft-agent-365/overview) enables agents to operate across Microsoft 365 services and enterprise workflows, which requires a **Microsoft Agent 365** license for each user. For pricing details, see [Microsoft Agent 365 plans and pricing](https://www.microsoft.com/microsoft-agent-365#plans-and-pricing).
 
 Extending Microsoft security features to agents requires Microsoft 365 E7. Agent 365 is included with Microsoft 365 E7 and is available as an add-on to Microsoft E5/A5/Business Premium (or Microsoft Defender Suite + Microsoft Purview Suite). See our latest [Agent 365 product terms for more details](https://www.microsoft.com/licensing/terms/productoffering/Agent365/EAEAS#clause-2755-h3-1).
 
-You'll need to have an Azure Database for PostgreSQL server in an Azure subscription, with a database where you are an administrator. If you don't have one already, see [Quickstart: Create an Azure Database for PostgreSQL flexible server](/en-us/azure/postgresql/configure-maintain/quickstart-create-server).
+You'll need to have an Azure Database for PostgreSQL server in an Azure subscription, with a database where you are an administrator. If you don't have one already, see [Quickstart: Create an Azure Database for PostgreSQL flexible server](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/quickstart-create-server).
 
 You'll also need an agent which has a Microsoft Entra agent ID.
 
 ## Architecture
 
-![Diagram showing the relationship of the agent, Microsoft Entra components, and the Azure Database for PostgreSQL.](media/govern-agent-access-azure-postgresql/database-authorization-components.png)
+![Diagram showing the relationship of the agent, Microsoft Entra components, and the Azure Database for PostgreSQL.](https://learn.microsoft.com/en-us/entra/agent-id/media/govern-agent-access-azure-postgresql/database-authorization-components.png)
 
 ### Authentication interactions
 
@@ -169,9 +169,9 @@ In this section, you'll create the representation of the agent in Microsoft Entr
 6. Change to the **Overview (Preview)** tab, and record the blueprint app ID and blueprint principal object ID.
 7. Change to the **Linked agent identities (Preview)** tab, select the agent identity. Record the object ID.
 
-For identifier meanings, see [Record the identifiers for your scenario](key-concepts#record-the-identifiers-for-your-scenario).
+For identifier meanings, see [Record the identifiers for your scenario](key-concepts.md#record-the-identifiers-for-your-scenario).
 
-For more information on other options for how agent identities are created in Microsoft Entra, see [How are agent identities created?](agent-id-creation-channels).
+For more information on other options for how agent identities are created in Microsoft Entra, see [How are agent identities created?](agent-id-creation-channels.md).
 
 ## Authorize the agent identity using Microsoft Entra entitlement management
 
@@ -195,11 +195,11 @@ You can verify group membership in the Microsoft Entra Admin Center, by changing
 
 Now that the agent's identity is a member of the security group, when it connects to the Azure Database for PostgreSQL server, the server can validate its identity and check its authorization for subsequent SQL calls. In order to connect to the database, the agent first obtains a token for the database as a resource.
 
-![Diagram showing the token sequence of autonomous app token acquisition flow for agents.](media/agent-autonomous-app-oauth-flow/autonomous-app-flow-token-sequence.png)
+![Diagram showing the token sequence of autonomous app token acquisition flow for agents.](https://learn.microsoft.com/en-us/entra/agent-id/media/agent-autonomous-app-oauth-flow/autonomous-app-flow-token-sequence.png)
 
 1. The agent authenticates to Microsoft Entra as the blueprint, and indicates the agent identity.
 
-    In this step, the agent supplies the blueprint credentials and the identity of the agent ID, and receives an intermediate token. For more information on other authentication options, see [Agent autonomous app OAuth flow - App-only protocol](agent-autonomous-app-oauth-flow).
+    In this step, the agent supplies the blueprint credentials and the identity of the agent ID, and receives an intermediate token. For more information on other authentication options, see [Agent autonomous app OAuth flow - App-only protocol](agent-autonomous-app-oauth-flow.md).
 
     ```
     POST https://login.microsoftonline.com/<tenant-id>/oauth2/v2.0/token

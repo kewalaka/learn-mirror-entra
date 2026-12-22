@@ -50,7 +50,7 @@ The configuration for clearing attribute values is consistent across supported p
     - Workday inbound user provisioning to Microsoft Entra ID and on-premises Active Directory.
     - SAP SuccessFactors inbound user provisioning to Microsoft Entra ID and on-premises Active Directory.
 - Clearing attribute values is only supported for single-valued attributes.
-- This feature can be enabled for [custom security attribute provisioning](provision-custom-security-attributes).
+- This feature can be enabled for [custom security attribute provisioning](provision-custom-security-attributes.md).
 - Clearing attribute values isn't currently supported for outbound application provisioning scenarios, including Workday Writeback and SAP SuccessFactors Writeback.
 - Clearing multi-valued attributes is not supported.
 
@@ -74,18 +74,18 @@ Configure attribute value clearing only for attributes where an empty or null so
 
 Before you begin, make sure that:
 
-- You have at least the [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) role.
+- You have at least the [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role.
 - You configured a provisioning application and its attribute mappings.
-- The source attribute exists in the provisioning application schema and has a target attribute mapping. To learn more, see [Customize Microsoft Entra attribute mappings](customize-application-attributes).
+- The source attribute exists in the provisioning application schema and has a target attribute mapping. To learn more, see [Customize Microsoft Entra attribute mappings](customize-application-attributes.md).
 
-For API-driven inbound provisioning to on-premises Active Directory, review the additional [role and server prerequisites](inbound-provisioning-api-configure-app#prerequisites), and then [configure the provisioning agent and Active Directory connection](inbound-provisioning-api-configure-app#configure-api-driven-inbound-provisioning-to-on-premises-ad).
+For API-driven inbound provisioning to on-premises Active Directory, review the additional [role and server prerequisites](inbound-provisioning-api-configure-app.md#prerequisites), and then [configure the provisioning agent and Active Directory connection](inbound-provisioning-api-configure-app.md#configure-api-driven-inbound-provisioning-to-on-premises-ad).
 
 For HR-driven provisioning, first configure one of the supported inbound provisioning apps:
 
-- [Workday to on-premises Active Directory](../saas-apps/workday-inbound-tutorial).
-- [Workday to Microsoft Entra ID](../saas-apps/workday-inbound-cloud-only-tutorial).
-- [SAP SuccessFactors to on-premises Active Directory](../saas-apps/sap-successfactors-inbound-provisioning-tutorial).
-- [SAP SuccessFactors to Microsoft Entra ID](../saas-apps/sap-successfactors-inbound-provisioning-cloud-only-tutorial).
+- [Workday to on-premises Active Directory](../saas-apps/workday-inbound-tutorial.md).
+- [Workday to Microsoft Entra ID](../saas-apps/workday-inbound-cloud-only-tutorial.md).
+- [SAP SuccessFactors to on-premises Active Directory](../saas-apps/sap-successfactors-inbound-provisioning-tutorial.md).
+- [SAP SuccessFactors to Microsoft Entra ID](../saas-apps/sap-successfactors-inbound-provisioning-cloud-only-tutorial.md).
 
 ## Enable null value flow for the source attribute
 
@@ -121,9 +121,9 @@ The following example shows how to configure API-driven inbound provisioning to 
 
 For API-driven provisioning, expand **Advanced options**, and then select **Edit API user attributes**. Locate the **Flow null values** column, and select the source attributes that can send null or empty values. In the example below, **Flow null values** is enabled for the SCIM extension attributes `division` and `department`. This setting instructs the provisioning service to process null or empty values for these attributes and evaluate the target attribute mapping for null flow.
 
-[![Screenshot highlighting the Flow null values column in the API user attribute schema.](media/clear-attribute-values/flow-null-values-column.png)](media/clear-attribute-values/flow-null-values-column.png#lightbox)
+[![Screenshot highlighting the Flow null values column in the API user attribute schema.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/clear-attribute-values/flow-null-values-column.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/clear-attribute-values/flow-null-values-column.png#lightbox)
 
-[![Screenshot of API user attributes with Flow null values selected for the division and department attributes.](media/clear-attribute-values/enable-source-null-flow.png)](media/clear-attribute-values/enable-source-null-flow.png#lightbox)
+[![Screenshot of API user attributes with Flow null values selected for the division and department attributes.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/clear-attribute-values/enable-source-null-flow.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/clear-attribute-values/enable-source-null-flow.png#lightbox)
 
 Note
 
@@ -133,7 +133,7 @@ Enabling the option only on the source attribute doesn't clear the target value;
 
 Open each corresponding target attribute mapping, and select **Flow null values**. The example below maps the source SCIM extension attribute `department` to the Active Directory attribute `department` and enables **Flow null values** so that when the source SCIM attribute is null or empty, the `department` attribute value is cleared in Active Directory.
 
-[![Screenshot of an attribute mapping with Flow null values selected.](media/clear-attribute-values/enable-target-mapping-null-flow.png)](media/clear-attribute-values/enable-target-mapping-null-flow.png#lightbox)
+[![Screenshot of an attribute mapping with Flow null values selected.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/clear-attribute-values/enable-target-mapping-null-flow.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/clear-attribute-values/enable-target-mapping-null-flow.png#lightbox)
 
 ### Send null or empty values
 
@@ -175,7 +175,7 @@ The following excerpt clears the existing `department` and `division` values for
 
 Use the source attribute names from your provisioning app schema. Make sure that the request contains the matching attribute required by your configuration, such as `externalId`.
 
-For instructions to submit the request, see [Quickstart API-driven inbound provisioning with Graph Explorer](inbound-provisioning-api-graph-explorer) or [Quickstart for API-driven inbound provisioning with cURL](inbound-provisioning-api-curl-tutorial).
+For instructions to submit the request, see [Quickstart API-driven inbound provisioning with Graph Explorer](inbound-provisioning-api-graph-explorer.md) or [Quickstart for API-driven inbound provisioning with cURL](inbound-provisioning-api-curl-tutorial.md).
 
 ## Workday and SAP SuccessFactors provisioning
 
@@ -186,15 +186,15 @@ For Workday and SAP SuccessFactors inbound provisioning, the connector retrieves
 3. Select **Flow null values** only for each source attribute whose null or empty value should remove the mapped target value.
 4. Follow the steps in Enable null value flow in the target mapping for each corresponding target attribute.
 5. Clear the value in Workday or SAP SuccessFactors.
-6. Allow the next provisioning cycle to process the source change, or use [provision on demand](provision-on-demand) to test a specific user.
+6. Allow the next provisioning cycle to process the source change, or use [provision on demand](provision-on-demand.md) to test a specific user.
 
 Workday uses XPath expressions and SAP SuccessFactors uses JSONPath expressions to retrieve source attributes. The attribute must be present in the provisioning app schema and retrieved by the connector before the provisioning service can evaluate its null or empty value.
 
 Note
 
-During incremental sync, Workday only returns changes recorded in its transaction log. If a source attribute change isn't detected, see [Some Workday attribute updates are missing](hr-user-update-issues#some-workday-attribute-updates-are-missing).
+During incremental sync, Workday only returns changes recorded in its transaction log. If a source attribute change isn't detected, see [Some Workday attribute updates are missing](hr-user-update-issues.md#some-workday-attribute-updates-are-missing).
 
-If a null or empty value should populate a fallback value or preserve the existing target value instead of clearing it, see [Troubleshoot HR user update issues](hr-user-update-issues#null-and-empty-values-not-processed-as-expected).
+If a null or empty value should populate a fallback value or preserve the existing target value instead of clearing it, see [Troubleshoot HR user update issues](hr-user-update-issues.md#null-and-empty-values-not-processed-as-expected).
 
 ## Verify the attribute was cleared
 
@@ -205,7 +205,7 @@ After the provisioning service processes the source update, verify the result in
 3. Select the **Modified properties** tab.
 4. Confirm that the target attribute shows an empty new value.
 
-    [![Screenshot of modified properties showing empty new values for company and department.](media/clear-attribute-values/verify-cleared-properties.png)](media/clear-attribute-values/verify-cleared-properties.png#lightbox)
+    [![Screenshot of modified properties showing empty new values for company and department.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/clear-attribute-values/verify-cleared-properties.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/clear-attribute-values/verify-cleared-properties.png#lightbox)
 5. Verify that the attribute no longer has a value on the object in the target system.
 
 In this on-premises Active Directory example, the API source attribute `division` maps to the target attribute `company`. For on-premises Active Directory, the provisioning service removes the attribute value instead of writing an empty string.

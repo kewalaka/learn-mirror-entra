@@ -44,7 +44,7 @@ Integration benefits:
 
 - Improved Zero Trust security with SSO, MFA, and Conditional Access:
     - See, [Embrace proactive security with Zero Trust](https://www.microsoft.com/security/business/zero-trust)
-    - See, [What is Conditional Access?](../conditional-access/overview)
+    - See, [What is Conditional Access?](../conditional-access/overview.md)
 - No-code integration with Microsoft Entra ID and web apps:
     - OWA
     - Oracle JD Edwards
@@ -73,11 +73,11 @@ DAP integration architecture includes the following components:
 
 The following diagram illustrates a user flow with DAP in a customer network.
 
-![Screenshot of user flow with DAP in a customer network.](media/datawiza-access-proxy/datawiza-architecture.png)
+![Screenshot of user flow with DAP in a customer network.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-access-proxy/datawiza-architecture.png)
 
 The following diagram illustrates the user flow from user browser to OWA.
 
-![Screenshot of the user flow from user browser to owa.](media/datawiza-access-proxy/datawiza-flow-diagram.png)
+![Screenshot of the user flow from user browser to owa.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-access-proxy/datawiza-flow-diagram.png)
 
 1. The user browser requests access to DAP-protected OWA.
 2. The user browser is directed to Microsoft Entra ID.
@@ -102,14 +102,14 @@ You need the following components. Prior DAP experience isn't necessary.
 - An Azure account
     - If you don't have one, get an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)
 - A Microsoft Entra tenant linked to the Azure account
-    - See, [Quickstart: Create a new tenant in Microsoft Entra ID](../../fundamentals/create-new-tenant)
+    - See, [Quickstart: Create a new tenant in Microsoft Entra ID](../../fundamentals/create-new-tenant.md)
 - Docker and Docker Compose are required to run DAP
     - See, [Get Docker](https://docs.docker.com/get-docker/)
     - See, Install Docker Compose, [Overview](https://docs.docker.com/compose/install/)
 - User identities synchronized from an on-premises directory to Microsoft Entra ID, or created in Microsoft Entra ID and flowed back to your on-premises directory
-    - See, [Microsoft Entra Connect Sync: Understand and customize synchronization](../hybrid/connect/how-to-connect-sync-whatis)
+    - See, [Microsoft Entra Connect Sync: Understand and customize synchronization](../hybrid/connect/how-to-connect-sync-whatis.md)
 - An account with Microsoft Entra Application Administrator permissions
-    - See, Application Administrator and other roles on, [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference)
+    - See, Application Administrator and other roles on, [Microsoft Entra built-in roles](../role-based-access-control/permissions-reference.md)
 - An Exchange Server environment. Supported versions:
     - Microsoft Internet Information Services (IIS) Integrated Windows Authentication (IWA) - IIS 7 or later
     - Microsoft OWA IWA - IIS 7 or later
@@ -123,18 +123,18 @@ You need the following components. Prior DAP experience isn't necessary.
 2. In the Exchange admin center, left navigation, select **servers**.
 3. Select the **virtual directories** tab.
 
-    ![Screenshot shows the virtual directories.](media/datawiza-access-proxy/virtual-directories.png)
+    ![Screenshot shows the virtual directories.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-access-proxy/virtual-directories.png)
 4. From the **select server** dropdown, select a server.
 5. Double-click **owa (Default Web Site)**.
 6. In the **Virtual Directory**, select the **authentication** tab.
 7. On the authentication tab, select **Use one or more standard authentication methods**, and then select **Integrated Windows authentication**.
 8. Select **save**
 
-    ![Screenshot shows the internet-explorer tab.](media/datawiza-access-proxy/internet-explorer.png)
+    ![Screenshot shows the internet-explorer tab.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-access-proxy/internet-explorer.png)
 9. Open a command prompt.
 10. Execute the **iisreset** command.
 
-    ![Screenshot of the IIS reset command.](media/datawiza-access-proxy/iis-reset.png)
+    ![Screenshot of the IIS reset command.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-access-proxy/iis-reset.png)
 
 ## Create a DAP service account
 
@@ -149,12 +149,12 @@ DAP requires known Windows credentials that are used by the instance to configur
 7. For **User logon name**, enter **dap**.
 8. Select **Next**.
 
-    ![Screenshot of the user-logon.](media/datawiza-access-proxy/user-logon.png)
+    ![Screenshot of the user-logon.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-access-proxy/user-logon.png)
 9. In **Password**, enter a password.
 10. Enter it again in **Confirm**.
 11. Check the boxes for **User cannot change password** and **Password never expires**.
 
-    ![Screenshot of the password menu.](media/datawiza-access-proxy/password.png)
+    ![Screenshot of the password menu.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-access-proxy/password.png)
 12. Select **Next**.
 13. Right-click the new user to see the configured properties.
 
@@ -187,18 +187,18 @@ Note
 9. Select **Use any authentication protocol**.
 10. Select **Add**.
 
-    ![Screenshot shows the authentication protocol.](media/datawiza-access-proxy/authentication-protocol.png)
+    ![Screenshot shows the authentication protocol.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-access-proxy/authentication-protocol.png)
 11. On **Add Services**, select **Users or Computers.**
 
-    ![Screenshot shows the add services window.](media/datawiza-access-proxy/add-services.png)
+    ![Screenshot shows the add services window.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-access-proxy/add-services.png)
 12. In **Enter the object names to select**, type in the machine name.
 13. Select **OK**
 
-    ![Screenshot shows the select object names fields.](media/datawiza-access-proxy/object-names.png)
+    ![Screenshot shows the select object names fields.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-access-proxy/object-names.png)
 14. On **Add Services**, in Available services, under Service Type, select **http.**
 15. Select **OK**
 
-    ![Screenshot shows the add http services fields.](media/datawiza-access-proxy/add-http-services.png)
+    ![Screenshot shows the add http services fields.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-access-proxy/add-http-services.png)
 
 ## Integrate OWA with Microsoft Entra ID
 
@@ -208,14 +208,14 @@ Use the following instructions to integrate OWA with Microsoft Entra ID.
 2. The Welcome page appears.
 3. Select the orange **Getting started** button.
 
-    ![Screenshot shows the access proxy screen.](media/datawiza-access-proxy/access-proxy.png)
+    ![Screenshot shows the access proxy screen.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-access-proxy/access-proxy.png)
 
 ### Deployment Name
 
 1. On **Deployment Name**, type a **Name** and a **Description**.
 2. Select **Next**.
 
-    ![Screenshot shows the deployment name screen.](media/datawiza-access-proxy/deployment-name.png)
+    ![Screenshot shows the deployment name screen.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-access-proxy/deployment-name.png)
 
 ### Add Application
 
@@ -226,7 +226,7 @@ Use the following instructions to integrate OWA with Microsoft Entra ID.
 5. For **Upstream Servers**, enter the OWA implementations' URL and port combination.
 6. Select **Next**.
 
-    ![Screenshot shows the add application screen.](media/datawiza-access-proxy/add-application.png)
+    ![Screenshot shows the add application screen.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-access-proxy/add-application.png)
 
 ### Configure IdP
 
@@ -255,7 +255,7 @@ DCMC integration features help complete Microsoft Entra configuration. Instead, 
 10. Enter a service account **Password**.
 11. Select **Save**.
 
-    ![Screenshot shows the configure kerberos.](media/datawiza-access-proxy/kerberos-details.png)
+    ![Screenshot shows the configure kerberos.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-access-proxy/kerberos-details.png)
 
 ### SSL configuration
 
@@ -263,18 +263,18 @@ DCMC integration features help complete Microsoft Entra configuration. Instead, 
 2. Select the **SSL** subtab.
 3. Select **Edit**.
 
-    ![Screenshot shows the datawiza advanced window.](media/datawiza-access-proxy/datawiza-access-proxy.png)
+    ![Screenshot shows the datawiza advanced window.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-access-proxy/datawiza-access-proxy.png)
 4. Select the option to **Enable SSL**.
 5. From **Cert Type**, select a certificate type. You can use the provided self-signed localhost certificate for testing.
 
-    ![Screenshot shows the cert type.](media/datawiza-access-proxy/cert-type.png)
+    ![Screenshot shows the cert type.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/datawiza-access-proxy/cert-type.png)
 6. Select **Save**.
 
 ## Optional: Enable Microsoft Entra multifactor authentication
 
 To provide more sign-in security, you can enforce Microsoft Entra multifactor authentication. The process starts in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Overview** &gt; **Properties** tab.
 3. Under **Security defaults**, select **Manage security defaults**.
 4. On the **Security defaults** pane, toggle the dropdown menu to select **Enabled**.

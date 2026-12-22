@@ -80,7 +80,7 @@ Synced passkeys offer a seamless and convenient user experience where users can 
 - Users are **3x more successful signing-in with synced passkey than legacy authentication methods (95% vs 30%)**
 - Synced passkeys in Microsoft Entra ID bring MFA simplicity at scale for all enterprise users. They're a convenient and low-cost alternative to traditional MFA options like SMS and authenticator apps.
 
-For more information about how to deploy passkeys in your organization, see [How to enable synced passkeys](how-to-authentication-passkeys-fido2).
+For more information about how to deploy passkeys in your organization, see [How to enable synced passkeys](how-to-authentication-passkeys-fido2.md).
 
 **Attestation** verifies the authenticity of the passkey provider or device during registration. When enforced:
 
@@ -100,7 +100,7 @@ For most users—those outside highly regulated environments or without access t
 
 Regardless of type—device-bound or synced—passkeys represent a significant security upgrade over phishable MFA methods.
 
-For more details, see [Get started with phishing-resistant MFA deployment in Microsoft Entra ID](how-to-plan-prerequisites-phishing-resistant-passwordless-authentication).
+For more details, see [Get started with phishing-resistant MFA deployment in Microsoft Entra ID](how-to-plan-prerequisites-phishing-resistant-passwordless-authentication.md).
 
 ## Credential provenance (preview)
 
@@ -116,17 +116,17 @@ On the user's **Authentication methods** page, select a passkey to open its deta
 
 The following illustrative example shows **Employee ID** under **Verified with** and **Temporary Access Pass** under **Derived from**. These edited example values aren't evidence of a live verification or registration event.
 
-[![Illustrative screenshot of John Doe's passkey details showing High assurance, Employee ID under Verified with, and Temporary Access Pass under Derived from.](media/concept-authentication-passkeys-fido2/passkey-credential-provenance.png)](media/concept-authentication-passkeys-fido2/passkey-credential-provenance.png#lightbox)
+[![Illustrative screenshot of John Doe's passkey details showing High assurance, Employee ID under Verified with, and Temporary Access Pass under Derived from.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-passkeys-fido2/passkey-credential-provenance.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-passkeys-fido2/passkey-credential-provenance.png#lightbox)
 
 The user's separate **Identity verification** page shows account-level verification status and history. It isn't part of the authentication method details.
 
-Administrators can overwrite credential provenance. An administrative overwrite is separate from the user completing identity verification and doesn't prove a successful verification ceremony. For administrative operations and entitlements, see [Manage identity verification for a user](concept-authentication-methods-manage#manage-identity-verification-for-a-user) and [Identity verification licensing](../../fundamentals/licensing#identity-verification).
+Administrators can overwrite credential provenance. An administrative overwrite is separate from the user completing identity verification and doesn't prove a successful verification ceremony. For administrative operations and entitlements, see [Manage identity verification for a user](concept-authentication-methods-manage.md#manage-identity-verification-for-a-user) and [Identity verification licensing](../../fundamentals/licensing.md#identity-verification).
 
 Usability is separate from assurance. Method details retain assurance information for an unusable method so that an administrator can investigate it. A displayed assurance label doesn't establish that the passkey can currently sign in or that an access policy will grant access.
 
 If provenance information is missing, don't infer that identity verification succeeded or failed. Check whether the credential and registration path are supported. Missing information isn't the same as a recorded change to a credential's trust context.
 
-For account-level records, see [Identity verification status and history](concept-authentication-methods-manage#identity-verification-status-and-history). For reporting entitlements, see [Identity verification licensing](../../fundamentals/licensing#identity-verification). For investigation guidance, see [Identity verification reporting](howto-authentication-methods-activity#identity-verification-reporting).
+For account-level records, see [Identity verification status and history](concept-authentication-methods-manage.md#identity-verification-status-and-history). For reporting entitlements, see [Identity verification licensing](../../fundamentals/licensing.md#identity-verification). For investigation guidance, see [Identity verification reporting](howto-authentication-methods-activity.md#identity-verification-reporting).
 
 ### Credential assurance classification (preview)
 
@@ -140,7 +140,7 @@ Credential assurance describes how a passkey is tied to identity verification. R
 
 Using an existing passkey with identity verification results in **Medium** assurance. It isn't the same as registering a new **High** assurance passkey through an identity-verified journey.
 
-During preview, this classification and credential provenance apply only to passkeys. An absent classification for another authentication method doesn't establish **Low** assurance. Account-level [identity verification status and history](concept-authentication-methods-manage#identity-verification-status-and-history) are separate from the classification of a particular passkey.
+During preview, this classification and credential provenance apply only to passkeys. An absent classification for another authentication method doesn't establish **Low** assurance. Account-level [identity verification status and history](concept-authentication-methods-manage.md#identity-verification-status-and-history) are separate from the classification of a particular passkey.
 
 Assurance classification is also separate from device or provider attestation, method usability, and the outcome of a Conditional Access policy. A **High** label doesn't by itself grant access.
 
@@ -160,4 +160,4 @@ Use the following table to distinguish identity verification from credential reg
 | Supporting identity verification is invalidated. | Affected **High** and **Medium** assurance passkeys become **Low**. Review the current verification state as well as the passkey's provenance and classification. |
 | The user completes reverification. | A previously **High** assurance passkey returns to **High** without new passkey registration. A previously **Medium** assurance passkey returns to **Medium**, not **High**. |
 
-Review individual passkeys after each change. Don't assume that verifying an account gives every existing passkey **High** assurance, or that a change in assurance means a passkey is unusable. For the account-level evidence, see [Identity verification status and history](concept-authentication-methods-manage#identity-verification-status-and-history).
+Review individual passkeys after each change. Don't assume that verifying an account gives every existing passkey **High** assurance, or that a change in assurance means a passkey is unusable. For the account-level evidence, see [Identity verification status and history](concept-authentication-methods-manage.md#identity-verification-status-and-history).

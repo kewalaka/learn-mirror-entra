@@ -58,8 +58,8 @@ The traditional sharing model has several drawbacks:
 To configure shared accounts, you need the following resources and roles:
 
 - An Enterprise Mobility Suite (EMS) or Microsoft Entra ID P1 or P2 license plan for each user who accesses shared accounts. For more information, see [Microsoft Entra plans and pricing](https://www.microsoft.com/security/business/identity-access-management/azure-ad-pricing).
-- A user account with at least the [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator) role to configure SSO and assign users. The [Application Administrator](../role-based-access-control/permissions-reference#application-administrator) role also works.
-- At least the [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator) role to create security groups. If your tenant allows users to create security groups, this role isn't required.
+- A user account with at least the [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) role to configure SSO and assign users. The [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) role also works.
+- At least the [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator) role to create security groups. If your tenant allows users to create security groups, this role isn't required.
 - An application that supports password-based single sign-on (SSO).
 
 ## Microsoft Entra account sharing
@@ -72,17 +72,17 @@ Users sign in once with their organizational account. This account is the same o
 
 Shared accounts increase oversight, improve usability, and enhance your security. Users with permissions to use the credentials don't see the shared password, but rather get permissions to use the password as part of an orchestrated authentication flow. Further, some password SSO applications give you the option of using Microsoft Entra ID to periodically rollover (update) passwords. The system uses large, complex passwords, which increase account security. The administrator can easily grant or revoke access to an application, knows who has access to the account, and who accessed it in the past.
 
-Microsoft Entra ID supports shared accounts for any Enterprise Mobility Suite (EMS) or Microsoft Entra ID P1 or P2 license plan, across all types of password single sign-on applications. You can share accounts for any of thousands of preintegrated applications in the application gallery and can add your own password-authenticating application with [custom SSO apps](../enterprise-apps/what-is-single-sign-on).
+Microsoft Entra ID supports shared accounts for any Enterprise Mobility Suite (EMS) or Microsoft Entra ID P1 or P2 license plan, across all types of password single sign-on applications. You can share accounts for any of thousands of preintegrated applications in the application gallery and can add your own password-authenticating application with [custom SSO apps](../enterprise-apps/what-is-single-sign-on.md).
 
 Microsoft Entra features that enable account sharing include:
 
-- [Password single sign-on](../enterprise-apps/plan-sso-deployment#single-sign-on-options)
+- [Password single sign-on](../enterprise-apps/plan-sso-deployment.md#single-sign-on-options)
 - Password single sign-on agent
-- [Group assignment](groups-self-service-management)
+- [Group assignment](groups-self-service-management.md)
 - Custom Password apps
-- [Usage and insights reports](../monitoring-health/concept-usage-insights-report)
+- [Usage and insights reports](../monitoring-health/concept-usage-insights-report.md)
 - End-user access portals
-- [App proxy](/en-us/entra/identity/app-proxy)
+- [App proxy](../app-proxy/index.md)
 - [Azure Marketplace](https://azuremarketplace.microsoft.com/marketplace/apps/category/azure-active-directory-apps)
 
 ## Configure a shared account
@@ -91,10 +91,10 @@ To set up a shared account using password-based SSO, complete the following step
 
 ### Step 1: Add the application
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Select **New application**.
-4. Search the gallery for the application you want to add, or select **Create your own application** if the app isn't listed. For more information, see [Add an enterprise application](../enterprise-apps/add-application-portal).
+4. Search the gallery for the application you want to add, or select **Create your own application** if the app isn't listed. For more information, see [Add an enterprise application](../enterprise-apps/add-application-portal.md).
 
 ### Step 2: Configure password-based SSO
 
@@ -103,11 +103,11 @@ To set up a shared account using password-based SSO, complete the following step
 3. Enter the URL for the sign-in page of the application.
 4. Select **Save**.
 
-Microsoft Entra ID parses the HTML of the sign-in page for username and password input fields. If the automatic parsing fails, you can manually configure the sign-in fields. For detailed instructions, see [Add password-based single sign-on to an application](../enterprise-apps/configure-password-single-sign-on-non-gallery-applications).
+Microsoft Entra ID parses the HTML of the sign-in page for username and password input fields. If the automatic parsing fails, you can manually configure the sign-in fields. For detailed instructions, see [Add password-based single sign-on to an application](../enterprise-apps/configure-password-single-sign-on-non-gallery-applications.md).
 
 ### Step 3: Create a security group
 
-Create a security group for each set of users who share the same application credentials. Creating groups requires at least the [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator) role, unless your tenant allows users to create security groups.
+Create a security group for each set of users who share the same application credentials. Creating groups requires at least the [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator) role, unless your tenant allows users to create security groups.
 
 1. Browse to **Entra ID** &gt; **Groups** &gt; **All groups**.
 2. Select **New group**.
@@ -116,7 +116,7 @@ Create a security group for each set of users who share the same application cre
 5. Add the users who need access to the shared account as members.
 6. Select **Create**.
 
-For more information, see [Use a group to manage access to SaaS applications](groups-saasapps).
+For more information, see [Use a group to manage access to SaaS applications](groups-saasapps.md).
 
 ### Step 4: Assign the group and set shared credentials
 
@@ -152,7 +152,7 @@ End users don't see or interact with the shared credentials directly. Microsoft 
 When using shared accounts, keep the following security practices in mind:
 
 - **Credential visibility**: Users with permissions to use the shared credentials don't see the actual password. Microsoft Entra ID brokers the authentication on their behalf.
-- **Multifactor authentication (MFA)**: You can require MFA for users who access shared accounts to provide another layer of protection. For more information, see [How Microsoft Entra multifactor authentication works](../authentication/concept-mfa-howitworks).
-- **Access management**: Use [Microsoft Entra self-service group management](groups-self-service-management) to delegate the ability to manage who has access to the application. Group owners can add or remove members without administrator involvement.
+- **Multifactor authentication (MFA)**: You can require MFA for users who access shared accounts to provide another layer of protection. For more information, see [How Microsoft Entra multifactor authentication works](../authentication/concept-mfa-howitworks.md).
+- **Access management**: Use [Microsoft Entra self-service group management](groups-self-service-management.md) to delegate the ability to manage who has access to the application. Group owners can add or remove members without administrator involvement.
 - **Password complexity**: Set a long, complex password for the shared account since end users don't need to know or type the password.
 - **Audit and monitoring**: Microsoft Entra ID logs sign-in activity, so administrators can see who accessed the application and when.

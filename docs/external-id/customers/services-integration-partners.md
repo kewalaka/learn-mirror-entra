@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Partners for Azure AD B2C to Microsoft Entra External ID migrations - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../tenant-configurations.md))
 
 ## Services and integration partners for Microsoft Entra External ID
 
@@ -64,6 +64,6 @@ Partners listed below can help you plan and execute migrations from Azure AD B2C
 - Contact a partner from the list above to begin your migration
 - Engage your Microsoft account team for alignment and support
 - Review migration guidance for Microsoft Entra External ID:
-    - [Plan your migration from Azure AD B2C to External ID](plan-your-migration-from-b2c-to-external-id)
-    - [Migrate from Azure AD B2C to Microsoft Entra External ID](migrate-from-b2c-to-external-id)
-    - [Enable External ID High Scale Compatibility (HSC) mode](enable-external-id-high-scale-compatibility-mode)
+    - [Plan your migration from Azure AD B2C to External ID](plan-your-migration-from-b2c-to-external-id.md)
+    - [Migrate from Azure AD B2C to Microsoft Entra External ID](migrate-from-b2c-to-external-id.md)
+    - [Enable External ID High Scale Compatibility (HSC) mode](enable-external-id-high-scale-compatibility-mode.md)

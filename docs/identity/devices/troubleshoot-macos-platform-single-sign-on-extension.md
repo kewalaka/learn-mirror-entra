@@ -66,7 +66,7 @@ On macOS 13 Ventura, if there are problems with your device PSSO registration, o
 1. Open the **Company Portal** app and navigate to **Preferences**.
 2. To Deregister the device, select **Deregister**.
 
-If you deregistered your device as a result of an error, refer to [Join a Mac device with Microsoft Entra ID during the out of box experience](device-join-macos-platform-single-sign-on) or [Join a Mac device with Microsoft Entra ID using Company Portal](device-join-microsoft-entra-company-portal) to re-register the device.
+If you deregistered your device as a result of an error, refer to [Join a Mac device with Microsoft Entra ID during the out of box experience](device-join-macos-platform-single-sign-on.md) or [Join a Mac device with Microsoft Entra ID using Company Portal](device-join-microsoft-entra-company-portal.md) to re-register the device.
 
 ---
 
@@ -89,7 +89,7 @@ If the Enterprise SSO plug-in fails to activate after system updates are applied
 
 #### 1. URLs that need to be allowed for PSSO registration flows
 
-Ensure that traffic to the URLs listed **[here](plan-device-deployment#network-requirements-for-device-registration-with-microsoft-entra)** is allowed by default and explicitly exempted from TLS interception or inspection. This is critical for registration and device auth flows that rely on TLS challenges to complete successfully.
+Ensure that traffic to the URLs listed **[here](plan-device-deployment.md#network-requirements-for-device-registration-with-microsoft-entra)** is allowed by default and explicitly exempted from TLS interception or inspection. This is critical for registration and device auth flows that rely on TLS challenges to complete successfully.
 
 #### 2. URLs that need to be exempted for PSSO token acquisition and token refresh flows
 
@@ -110,7 +110,7 @@ Apple's app-site-association domains are critical for SSO extension functioning.
 
 Note
 
-Tenant restrictions v2 doesn't work with the macOS Platform SSO feature with client signaling via corporate proxy if the corporate proxy uses a certificate trust chain outside Apple system root certificates. This is an Apple limitation in which Platform SSO is not compatible with tenant restrictions when an intermediary network solution injects headers using untrusted certificates. Apple does not support customers adding their own PKI certificates to the Apple system trusted root certificates store. TLS inspection for tenant restrictions is compatible with PSSO if the system-provided root certificate authorities (CAs) include the issuer of the TLS certificate. Alternate option is listed in [TRv2 Known limitation](/en-us/entra/external-id/tenant-restrictions-v2#known-limitations)
+Tenant restrictions v2 doesn't work with the macOS Platform SSO feature with client signaling via corporate proxy if the corporate proxy uses a certificate trust chain outside Apple system root certificates. This is an Apple limitation in which Platform SSO is not compatible with tenant restrictions when an intermediary network solution injects headers using untrusted certificates. Apple does not support customers adding their own PKI certificates to the Apple system trusted root certificates store. TLS inspection for tenant restrictions is compatible with PSSO if the system-provided root certificate authorities (CAs) include the issuer of the TLS certificate. Alternate option is listed in [TRv2 Known limitation](../../external-id/tenant-restrictions-v2.md#known-limitations)
 
 Important
 
@@ -148,7 +148,7 @@ Important
 
 There's a known issue with PSSO that's causing registration removal during recovery and may prompt users to re-register after recovery. This is expected behavior.
 
-IT Admins should also enable Keyvault recovery to ensure data can be recovered in case of a forgotten password. To learn more, refer to [Configure Platform SSO for macOS devices in Microsoft Intune](/en-us/mem/intune/configuration/platform-sso-macos#password).
+IT Admins should also enable Keyvault recovery to ensure data can be recovered in case of a forgotten password. To learn more, refer to [Configure Platform SSO for macOS devices in Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/configuration/platform-sso-macos#password).
 
 Note
 
@@ -200,7 +200,7 @@ If you cancel the registration process by closing the SSO auth prompt dialog, yo
 
 ### Per-user MFA causes password sync failure
 
-If a user has per user MFA enabled on the account where PSSO is being set up, you won't be able to enter Microsoft Entra ID credentials in the next steps, causing an error. To avoid this error, admins should ensure they have Conditional Access MFA enabled in accordance with [Microsoft Entra ID recommendations](../monitoring-health/recommendation-turn-off-per-user-mfa). This suppresses MFA during enrollment so that password synchronization can be completed successfully.
+If a user has per user MFA enabled on the account where PSSO is being set up, you won't be able to enter Microsoft Entra ID credentials in the next steps, causing an error. To avoid this error, admins should ensure they have Conditional Access MFA enabled in accordance with [Microsoft Entra ID recommendations](../monitoring-health/recommendation-turn-off-per-user-mfa.md). This suppresses MFA during enrollment so that password synchronization can be completed successfully.
 
 ### PSSO reregistration required after password reset initiated from FileVault recovery or MDM-driven recovery
 
@@ -210,7 +210,7 @@ Because Secure Enclave keys are protected by your local account password, passwo
 
 On a Mac registered with Platform SSO, apps might show sign-in errors such as `4ut1e`, `-42008`, or "Failed to sign the request" after you wake or unlock the device. This can happen when token requests start before macOS unlocks the user's cryptographic keys, causing token decryption or request signing to fail. These errors can also have other causes.
 
-On macOS 14 or later, **Use Shared Device Keys** in the Platform SSO configuration can help prevent these app sign-in errors. Enable it only on Macs that don't rely on on-premises Active Directory (AD) for sign-in at the macOS login window. This setting makes device authentication keys available before the user unlocks the device. For configuration details, see [Configure Platform SSO in Intune](/en-us/intune/device-configuration/settings-catalog/configure-platform-sso-macos#step-2---create-the-platform-sso-policy-in-intune).
+On macOS 14 or later, **Use Shared Device Keys** in the Platform SSO configuration can help prevent these app sign-in errors. Enable it only on Macs that don't rely on on-premises Active Directory (AD) for sign-in at the macOS login window. This setting makes device authentication keys available before the user unlocks the device. For configuration details, see [Configure Platform SSO in Intune](https://learn.microsoft.com/en-us/intune/device-configuration/settings-catalog/configure-platform-sso-macos#step-2---create-the-platform-sso-policy-in-intune).
 
 On AD-bound Macs that require AD sign-in at the login window, leave the setting disabled. Enabling it can block first-time AD sign-in and mobile account creation. Users might also lose administrator rights granted through AD groups. To work around the app sign-in error without changing the setting, unlock the Mac and try signing in to the app again.
 
@@ -273,7 +273,7 @@ If a user has insufficient permissions to complete Microsoft Entra ID join and r
 
 Platform Credential as Passkey option is only available if Secure Enclave is configured as the authentication method for Platform SSO. You should check the following:
 
-1. Ensure that your admin set up your device with Secure Enclave as the authentication method, and [enabled passkeys (FIDO2) for your organization](/en-us/entra/identity/authentication/how-to-enable-passkey-fido2#enable-passkey-authentication-method).
+1. Ensure that your admin set up your device with Secure Enclave as the authentication method, and [enabled passkeys (FIDO2) for your organization](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-enable-passkey-fido2#enable-passkey-authentication-method).
 2. As a user, check that you have enabled Company Portal as a passkey provider in your device settings. Navigate to your **Settings** app, **Passwords** and **Password options**, and ensure that **Company Portal** is enabled.
 
 ### Troubleshoot Microsoft Edge SSO issues
@@ -326,7 +326,7 @@ Important
 
 ### Unable to sign-in – Single sign-on application is missing
 
-![Screenshot of dialog that states Unable to Sign in due to an issue with the extension while registering your account for single sign on.](media/macos-psso/psso-simplified-setup-unable-to-sign-in.png)
+![Screenshot of dialog that states Unable to Sign in due to an issue with the extension while registering your account for single sign on.](https://learn.microsoft.com/en-us/entra/identity/devices/media/macos-psso/psso-simplified-setup-unable-to-sign-in.png)
 
 **Issue summary: Company Portal/SSO extension not available during Setup Assistant**
 

@@ -42,17 +42,17 @@ For the single-instance cloud journey, use the **agent identity's object ID** as
 ## Prerequisites
 
 - A blueprint and the service principal that represents the agent API.
-- The [management permissions and administrator roles for app role configuration and assignment](control-user-access-agents#prerequisites).
-- An agent that validates inbound tokens with the sidecar, as described in [Authenticate users with the Auth SDK sidecar](sidecar-authenticate-users).
+- The [management permissions and administrator roles for app role configuration and assignment](control-user-access-agents.md#prerequisites).
+- An agent that validates inbound tokens with the sidecar, as described in [Authenticate users with the Auth SDK sidecar](sidecar-authenticate-users.md).
 
 ## Define app roles
 
-Use the same [role definition procedure as the ASP.NET Core agent](control-user-access-agents#define-app-roles):
+Use the same [role definition procedure as the ASP.NET Core agent](control-user-access-agents.md#define-app-roles):
 
 - **Single-instance:** Declare `Agent.User` on the blueprint, then publish the same GUID and value directly on the Agent ID service principal, with `allowedMemberTypes` set to `["User"]`. Don't rely on a blueprint-only declaration.
 - **Fleet:** Define the role on the blueprint application and use its blueprint principal for assignments.
 
-[Verify the role on the resource principal](control-user-access-agents#verify-the-role-on-the-resource-principal) before continuing. Save its GUID for `<app-role-id>` below. Role values must stay stable because the agent checks them in the claims returned by the sidecar.
+[Verify the role on the resource principal](control-user-access-agents.md#verify-the-role-on-the-resource-principal) before continuing. Save its GUID for `<app-role-id>` below. Role values must stay stable because the agent checks them in the claims returned by the sidecar.
 
 ## Require an app role assignment
 
@@ -68,7 +68,7 @@ Authorization: Bearer <access-token>
 }
 ```
 
-For more information, see the [Microsoft Graph update API reference](/en-us/graph/api/serviceprincipal-update).
+For more information, see the [Microsoft Graph update API reference](https://learn.microsoft.com/en-us/graph/api/serviceprincipal-update).
 
 ## Assign an app role
 

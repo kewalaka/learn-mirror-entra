@@ -88,18 +88,18 @@ The following settings are configured in Microsoft Entra Connect:
 | --- | --- |
 | SoftMatchOnUpn | Allows objects to join on userPrincipalName in addition to primary SMTP address. |
 | SynchronizeUpnForManagedUsers | Allows the sync engine to update the userPrincipalName attribute for managed/licensed (nonfederated) users. |
-| DeviceWriteback | [Microsoft Entra Connect: Enabling device writeback](how-to-connect-device-writeback) |
-| DirectoryExtensions | [Microsoft Entra Connect Sync: Directory extensions](how-to-connect-sync-feature-directory-extensions) |
+| DeviceWriteback | [Microsoft Entra Connect: Enabling device writeback](how-to-connect-device-writeback.md) |
+| DirectoryExtensions | [Microsoft Entra Connect Sync: Directory extensions](how-to-connect-sync-feature-directory-extensions.md) |
 | DuplicateProxyAddressResiliencyDuplicateUPNResiliency | Allows an attribute to be quarantined when it's a duplicate of another object rather than failing the entire object during export. |
-| Password Hash Sync | [Implementing password hash synchronization with Microsoft Entra Connect Sync](how-to-connect-password-hash-synchronization) |
-| Password Writeback | Not supported. This service feature is discontinued. To configure Password Writeback see [Enable password writeback in Microsoft Entra Connect](../../authentication/tutorial-enable-sspr-writeback#enable-password-writeback-in-microsoft-entra-connect) |
-| Pass-through Authentication | [User sign-in with Microsoft Entra pass-through authentication](how-to-connect-pta) |
+| Password Hash Sync | [Implementing password hash synchronization with Microsoft Entra Connect Sync](how-to-connect-password-hash-synchronization.md) |
+| Password Writeback | Not supported. This service feature is discontinued. To configure Password Writeback see [Enable password writeback in Microsoft Entra Connect](../../authentication/tutorial-enable-sspr-writeback.md#enable-password-writeback-in-microsoft-entra-connect) |
+| Pass-through Authentication | [User sign-in with Microsoft Entra pass-through authentication](how-to-connect-pta.md) |
 | UnifiedGroupWriteback | Group writeback |
 | UserWriteback | Not currently supported. |
 
 ## Duplicate attribute resiliency
 
-Instead of failing to provision objects with duplicate UPNs / proxyAddresses, the duplicated attribute is "quarantined" and a temporary value is assigned. When the conflict is resolved, the temporary UPN is changed to the proper value automatically. For more information, see [Identity synchronization and duplicate attribute resiliency](how-to-connect-syncservice-duplicate-attribute-resiliency).
+Instead of failing to provision objects with duplicate UPNs / proxyAddresses, the duplicated attribute is "quarantined" and a temporary value is assigned. When the conflict is resolved, the temporary UPN is changed to the proper value automatically. For more information, see [Identity synchronization and duplicate attribute resiliency](how-to-connect-syncservice-duplicate-attribute-resiliency.md).
 
 ## UserPrincipalName soft match
 
@@ -150,7 +150,7 @@ Due to hard-match security enforcement, Microsoft Entra ID blocks a hard match w
 
 If remediation isn't possible, temporarily enable the tenant-level feature flag `allowOnPremUpdateOfOnPremisesObjectIdentifierEnabled` to allow the update. The flag is disabled by default and should be used only as a temporary bypass during migration, recovery, or consolidation scenarios. Disable the flag after remediation is complete.
 
-For the enablement steps and guidance on when to use this bypass, see [Temporarily allow onPremisesObjectIdentifier updates](how-to-connect-install-existing-tenant#temporarily-allow-onpremisesobjectidentifier-updates).
+For the enablement steps and guidance on when to use this bypass, see [Temporarily allow onPremisesObjectIdentifier updates](how-to-connect-install-existing-tenant.md#temporarily-allow-onpremisesobjectidentifier-updates).
 
 ## Synchronize userPrincipalName updates
 

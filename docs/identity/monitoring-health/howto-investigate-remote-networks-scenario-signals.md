@@ -39,8 +39,8 @@ Microsoft Entra Health monitoring provides a set of tenant-level health metrics 
 
 To learn more about how Microsoft Entra Health works, see:
 
-- [What is Microsoft Entra Health?](/en-us/entra/identity/monitoring-health/concept-microsoft-entra-health)
-- [How to investigate Microsoft Entra health monitoring signals and alerts](/en-us/entra/identity/monitoring-health/howto-investigate-health-scenario-alerts)
+- [What is Microsoft Entra Health?](concept-microsoft-entra-health.md)
+- [How to investigate Microsoft Entra health monitoring signals and alerts](howto-investigate-health-scenario-alerts.md)
 
 This article describes the health metrics related to remote network connectivity and provides steps to troubleshoot potential problems. Tunnel connectivity and BGP connectivity are separate health scenarios, but this article covers them together because BGP depends on an established IPsec tunnel.
 
@@ -55,17 +55,17 @@ This article covers two scenarios:
 
 ## Prerequisites
 
-There are different roles, permissions, and license requirements to view health monitoring signals and to configure and receive alerts. We recommend using a role with least privilege access to align with the [Zero Trust guidance](/en-us/security/zero-trust/zero-trust-overview).
+There are different roles, permissions, and license requirements to view health monitoring signals and to configure and receive alerts. We recommend using a role with least privilege access to align with the [Zero Trust guidance](https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview).
 
-- A tenant with a [Microsoft Entra P1 or P2 license](/en-us/entra/fundamentals/get-started-premium) is required to *view* the Microsoft Entra health scenario monitoring signals.
-- A tenant with both a non-trial [Microsoft Entra P1 or P2 license](/en-us/entra/fundamentals/get-started-premium)*and* at least 100 monthly active users is required to *view alerts* and *receive alert notifications*.
-- A tenant with a Microsoft Entra Global Secure Access license is required. For details, see the licensing section of [What is Global Secure Access?](/en-us/entra/global-secure-access/overview-what-is-global-secure-access).
-- The [Reports Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#reports-reader) role is the least privileged role required to *view scenario monitoring signals, alerts, and alert configurations*.
-- The [Helpdesk Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#helpdesk-administrator) is the least privileged role required to *update alerts* and *update alert notification configurations*.
+- A tenant with a [Microsoft Entra P1 or P2 license](../../fundamentals/get-started-premium.md) is required to *view* the Microsoft Entra health scenario monitoring signals.
+- A tenant with both a non-trial [Microsoft Entra P1 or P2 license](../../fundamentals/get-started-premium.md)*and* at least 100 monthly active users is required to *view alerts* and *receive alert notifications*.
+- A tenant with a Microsoft Entra Global Secure Access license is required. For details, see the licensing section of [What is Global Secure Access?](../../global-secure-access/overview-what-is-global-secure-access.md).
+- The [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader) role is the least privileged role required to *view scenario monitoring signals, alerts, and alert configurations*.
+- The [Helpdesk Administrator](../role-based-access-control/permissions-reference.md#helpdesk-administrator) is the least privileged role required to *update alerts* and *update alert notification configurations*.
 - The `HealthMonitoringAlert.Read.All` permission is required to *view the alerts using the Microsoft Graph API*.
 - The `HealthMonitoringAlert.ReadWrite.All` permission is required to *view and modify the alerts using the Microsoft Graph API*.
-- For a full list of roles, see [Least privileged role by task](/en-us/entra/identity/role-based-access-control/delegate-by-task#microsoft-entra-health-least-privileged-roles).
-- You must be assigned the [Global Secure Access Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-secure-access-administrator) or [Security Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#security-administrator) role to access remote network logs.
+- For a full list of roles, see [Least privileged role by task](../role-based-access-control/delegate-by-task.md#microsoft-entra-health-least-privileged-roles).
+- You must be assigned the [Global Secure Access Administrator](../role-based-access-control/permissions-reference.md#global-secure-access-administrator) or [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator) role to access remote network logs.
 
 ## Investigate the signals and alerts
 
@@ -73,23 +73,23 @@ Start your investigation by identifying whether the alert is for tunnel connecti
 
 1. View the details of the alert.
 
-    - In the [Microsoft Entra admin center](https://entra.microsoft.com/), review the signal graph, alert timeframe, and affected remote networks. For more information, see [Investigate the signals and alerts](howto-investigate-health-scenario-alerts#investigate-the-signals-and-alerts).
-    - For Microsoft Graph guidance, see [Microsoft Graph health monitoring overview](/en-us/graph/api/resources/healthmonitoring-overview?view=graph-rest-beta&amp;preserve-view=true).
-2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least a [Reports Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#reports-reader).
+    - In the [Microsoft Entra admin center](https://entra.microsoft.com/), review the signal graph, alert timeframe, and affected remote networks. For more information, see [Investigate the signals and alerts](howto-investigate-health-scenario-alerts.md#investigate-the-signals-and-alerts).
+    - For Microsoft Graph guidance, see [Microsoft Graph health monitoring overview](https://learn.microsoft.com/en-us/graph/api/resources/healthmonitoring-overview?view=graph-rest-beta&preserve-view=true).
+2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com/) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 3. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Health**. The page opens to the Service Level Agreement (SLA) Attainment page.
 4. Select the **Health Monitoring** tab.
 5. Select the **Global Secure Access requiring remote network tunnel connectivity** or **Global Secure Access requiring remote network BGP connectivity** scenario, and then select an active alert.
 
-    [![Screenshot of the Global Secure Access remote network BGP connectivity scenario with one active alert.](media/howto-investigate-remote-networks-scenario-signals/remote-network-border-gateway-protocol-alert.png)](media/howto-investigate-remote-networks-scenario-signals/remote-network-border-gateway-protocol-alert.png#lightbox)
-6. Review the [remote network health logs](/en-us/entra/global-secure-access/how-to-remote-network-health-logs?tabs=microsoft-entra-admin-center).
+    [![Screenshot of the Global Secure Access remote network BGP connectivity scenario with one active alert.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-investigate-remote-networks-scenario-signals/remote-network-border-gateway-protocol-alert.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-investigate-remote-networks-scenario-signals/remote-network-border-gateway-protocol-alert.png#lightbox)
+6. Review the [remote network health logs](https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-remote-network-health-logs?tabs=microsoft-entra-admin-center).
 
     - For a tunnel alert, look for **Tunnel disconnected** events for the affected remote network, source IP address, and destination IP address.
     - For a BGP alert, look for **BGP disconnected** events. Review the **BGP Routes Advertised Count** in the corresponding **Remote network alive** events.
     - Use **Remote network alive** events to compare sent and received bytes before and during the alert.
-7. Review the [Global Secure Access audit logs](/en-us/entra/global-secure-access/how-to-access-audit-logs) for recent changes to the affected remote network, device link, IPsec configuration, or traffic profile assignment.
+7. Review the [Global Secure Access audit logs](../../global-secure-access/how-to-access-audit-logs.md) for recent changes to the affected remote network, device link, IPsec configuration, or traffic profile assignment.
 
-    [![Screenshot of audit logs filtered to the Global Secure Access service.](media/howto-investigate-remote-networks-scenario-signals/global-secure-access-audit-logs.png)](media/howto-investigate-remote-networks-scenario-signals/global-secure-access-audit-logs.png#lightbox)
-8. If you need longer retention or correlation, [export the remote network health logs](/en-us/entra/global-secure-access/how-to-remote-network-health-logs#configure-diagnostic-settings-to-export-logs) to Log Analytics and [analyze them with a workbook](/en-us/entra/global-secure-access/how-to-remote-network-health-logs#analyze-logs-with-a-workbook).
+    [![Screenshot of audit logs filtered to the Global Secure Access service.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-investigate-remote-networks-scenario-signals/global-secure-access-audit-logs.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-investigate-remote-networks-scenario-signals/global-secure-access-audit-logs.png#lightbox)
+8. If you need longer retention or correlation, [export the remote network health logs](../../global-secure-access/how-to-remote-network-health-logs.md#configure-diagnostic-settings-to-export-logs) to Log Analytics and [analyze them with a workbook](../../global-secure-access/how-to-remote-network-health-logs.md#analyze-logs-with-a-workbook).
 
 ## Understand the signals
 
@@ -143,4 +143,4 @@ To investigate and mitigate the issue:
 5. Use BGP for dynamic route learning. If your CPE doesn't support BGP, configure static routes with appropriate metrics.
 6. Export remote network health logs to Log Analytics and create alert rules for tunnel and BGP failures.
 
-For redundancy and failover guidance, see [Enhance remote network resilience](/en-us/entra/global-secure-access/remote-network-resilience).
+For redundancy and failover guidance, see [Enhance remote network resilience](../../global-secure-access/remote-network-resilience.md).

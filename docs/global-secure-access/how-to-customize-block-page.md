@@ -39,9 +39,9 @@ The custom block page empowers you to customize the default body of the page fro
 
 ## Prerequisites
 
-- Configure [Transport Layer Security (TLS) inspection](how-to-transport-layer-security).
-- Configure [web content filtering](how-to-configure-web-content-filtering) and/or [threat intelligence filtering](how-to-configure-threat-intelligence).
-- Ensure you have the [Global Secure Access Administrator role](/en-us/azure/active-directory/roles/permissions-reference) or equivalent role in Microsoft Entra ID assigned.
+- Configure [Transport Layer Security (TLS) inspection](how-to-transport-layer-security.md).
+- Configure [web content filtering](how-to-configure-web-content-filtering.md) and/or [threat intelligence filtering](how-to-configure-threat-intelligence.md).
+- Ensure you have the [Global Secure Access Administrator role](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference) or equivalent role in Microsoft Entra ID assigned.
 
 ## Configure a custom block page
 
@@ -52,7 +52,7 @@ The custom block page empowers you to customize the default body of the page fro
 5. Preview the customized message with the **Preview** button.
 6. Select **Save** to save the custom block page.
 
-![Screenshot showing the preview experience in the admin portal](media/how-to-customize-block-page/custom-block-preview.png)
+![Screenshot showing the preview experience in the admin portal](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-customize-block-page/custom-block-preview.png)
 
 Note
 
@@ -63,7 +63,7 @@ A known transient issue could result in the configuration failing. The current m
 1. From a device with the Global Secure Access client installed and the Internet Access traffic forwarding profile enabled, attempt to navigate to a site that your policy blocks.
 2. Observe the block experience and confirm the custom messaging displays.
 
-![Screenshot showing end user experience of the custom block page](media/how-to-customize-block-page/custom-block.png)
+![Screenshot showing end user experience of the custom block page](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-customize-block-page/custom-block.png)
 
 ## Notes and limitations
 

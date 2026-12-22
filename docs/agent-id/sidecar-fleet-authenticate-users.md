@@ -39,15 +39,15 @@ Users call a fleet agent with an access token for the blueprint's `access_agent`
 
 ## Prerequisites
 
-- Complete [Call APIs as an agent in a fleet with the Auth SDK sidecar](sidecar-fleet-call-apis-as-agent).
-- The `access_agent` scope [exposed on the blueprint](set-up-blueprint-agent-fleet#expose-the-inbound-scope).
+- Complete [Call APIs as an agent in a fleet with the Auth SDK sidecar](sidecar-fleet-call-apis-as-agent.md).
+- The `access_agent` scope [exposed on the blueprint](set-up-blueprint-agent-fleet.md#expose-the-inbound-scope).
 - An upstream client that signs in users and requests the scope `api://<agent-identity-blueprint-client-id>/access_agent`.
 
 ## Configure token validation
 
-Token validation is the same as for a single agent. Configure the sidecar with the blueprint client ID and the `access_agent` scope, and validate each inbound token with `GET /Validate`. For details, see [Authenticate users with the Auth SDK sidecar](sidecar-authenticate-users). Keep the fleet's per-request identity overrides from the preceding articles and the shared network namespace for local sidecar requests; don't replace them with the single-instance defaults.
+Token validation is the same as for a single agent. Configure the sidecar with the blueprint client ID and the `access_agent` scope, and validate each inbound token with `GET /Validate`. For details, see [Authenticate users with the Auth SDK sidecar](sidecar-authenticate-users.md). Keep the fleet's per-request identity overrides from the preceding articles and the shared network namespace for local sidecar requests; don't replace them with the single-instance defaults.
 
-To limit which users can call the fleet at all, [require an app role assignment](sidecar-control-user-access-agents) on the blueprint principal. Those app roles apply to every agent in the fleet.
+To limit which users can call the fleet at all, [require an app role assignment](sidecar-control-user-access-agents.md) on the blueprint principal. Those app roles apply to every agent in the fleet.
 
 ## Enforce per-agent access
 

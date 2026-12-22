@@ -49,7 +49,7 @@ Agent identities can be used to:
 
 An account used by an AI agent is referred to as an **agent identity**. Much like your typical user account, an agent identity has a few key components:
 
-![Diagram showing an agent identity illustration.](media/agent-identities/agent-identity.png)
+![Diagram showing an agent identity illustration.](https://learn.microsoft.com/en-us/entra/agent-id/media/agent-identities/agent-identity.png)
 
 - **Identifier**. Each agent identity has an `id` (also known as object ID), such as `aaaaaaaa-1111-2222-3333-bbbbbbbbbb`. Microsoft Entra generates the `id` and uniquely identifies the account within a Microsoft Entra tenant.
 - **Credentials**. Credentials are configured on the blueprint, not the agent identity. Multi-instance identities use blueprint impersonation; single-instance confidential clients use the blueprint credential directly.
@@ -70,7 +70,7 @@ Unlike human users, AI agents don't use passwords, Short Message Service (SMS), 
 - Certificates / cryptographic keys
 - Client secrets
 
-A single-instance confidential client authenticates directly with its shared client ID and a credential configured on the blueprint. A public client instead uses authorization code flow with PKCE and no client credential. For the requests and consent requirements, see [Authenticate a single-instance agent identity](authenticate-single-instance-agent).
+A single-instance confidential client authenticates directly with its shared client ID and a credential configured on the blueprint. A public client instead uses authorization code flow with PKCE and no client credential. For the requests and consent requirements, see [Authenticate a single-instance agent identity](authenticate-single-instance-agent.md).
 
 Agent identities can only be issued tokens in the Microsoft Entra tenant where they're created. They can't access resources or APIs in other tenants.
 
@@ -82,7 +82,7 @@ While agent identities are single-tenant, agent identity blueprints can be confi
 
 A key characteristic of agent identities is that all agent identities are created from a reusable template called an agent identity blueprint. The blueprint establishes the "kind" of agent and records metadata shared across all agent identities of a common kind.
 
-![Diagram showing relationship between agent identity and agent identity blueprint.](media/agent-identities/agent-blueprint.png)
+![Diagram showing relationship between agent identity and agent identity blueprint.](https://learn.microsoft.com/en-us/entra/agent-id/media/agent-identities/agent-blueprint.png)
 
 Imagine that an organization uses an AI agent called a "Sales Assistant Agent." Whether the agent is purchased or built in-house, an agent identity blueprint would be added to the organization's Microsoft Entra tenant. The blueprint captures the following information:
 

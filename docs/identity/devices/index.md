@@ -40,29 +40,29 @@ Learn how to configure and manage device identities in Microsoft Entra ID.
 
 ### Overview
 
-- [What is a device identity?](overview)
-- [What is enterprise state roaming?](enterprise-state-roaming-enable)
-- [Plan your Microsoft Entra device deployment](plan-device-deployment)
+- [What is a device identity?](overview.md)
+- [What is enterprise state roaming?](enterprise-state-roaming-enable.md)
+- [Plan your Microsoft Entra device deployment](plan-device-deployment.md)
 
 ### Concept
 
-- [Microsoft Entra registered devices](concept-device-registration)
-- [Microsoft Entra joined devices](concept-directory-join)
-- [Microsoft Entra hybrid joined devices](concept-hybrid-join)
-- [Single sign-on (SSO) to on-premises resources](device-sso-to-on-premises-resources)
-- [Primary Refresh Tokens](concept-primary-refresh-token)
+- [Microsoft Entra registered devices](concept-device-registration.md)
+- [Microsoft Entra joined devices](concept-directory-join.md)
+- [Microsoft Entra hybrid joined devices](concept-hybrid-join.md)
+- [Single sign-on (SSO) to on-premises resources](device-sso-to-on-premises-resources.md)
+- [Primary Refresh Tokens](concept-primary-refresh-token.md)
 
 ## Configure and manage Microsoft Entra joined devices
 
 ### How-To Guide
 
-- [Plan your Microsoft Entra join implementation](device-join-plan)
-- [Manage the local administrators group on Microsoft Entra joined devices](assign-local-admin)
-- [Find and manage stale devices in Microsoft Entra ID](manage-stale-devices)
+- [Plan your Microsoft Entra join implementation](device-join-plan.md)
+- [Manage the local administrators group on Microsoft Entra joined devices](assign-local-admin.md)
+- [Find and manage stale devices in Microsoft Entra ID](manage-stale-devices.md)
 
 ## Configure and manage Microsoft Entra hybrid joined devices
 
 ### How-To Guide
 
-- [Plan your Microsoft Entra hybrid join implementation](hybrid-join-plan)
-- [Troubleshooting Microsoft Entra hybrid joined devices](troubleshoot-hybrid-join-windows-current)
+- [Plan your Microsoft Entra hybrid join implementation](hybrid-join-plan.md)
+- [Troubleshooting Microsoft Entra hybrid joined devices](troubleshoot-hybrid-join-windows-current.md)

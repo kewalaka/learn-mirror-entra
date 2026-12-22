@@ -74,19 +74,19 @@ If the required controls of a policy weren't previously satisfied, the policy is
 - Country/region location (resolving new IP or GPS coordinates)
 - Authentication strengths
 
-When active, the Backup Authentication Service doesn't evaluate authentication methods required by [authentication strengths](../authentication/concept-authentication-strengths). If you used a non-phishing-resistant authentication method before an outage, during an outage you aren't prompted for multifactor authentication even if accessing a resource protected by a Conditional Access policy with a phishing-resistant authentication strength.
+When active, the Backup Authentication Service doesn't evaluate authentication methods required by [authentication strengths](../authentication/concept-authentication-strengths.md). If you used a non-phishing-resistant authentication method before an outage, during an outage you aren't prompted for multifactor authentication even if accessing a resource protected by a Conditional Access policy with a phishing-resistant authentication strength.
 
 ## Resilience defaults enabled
 
 When resilience defaults are enabled, the Backup Authentication Service uses data collected at the start of the session to evaluate whether the policy applies without real-time data. By default, resilience defaults are enabled for all policies. You can disable the setting for individual policies when real-time policy evaluation is needed to access sensitive applications during an outage.
 
-**Example**: A policy with resilience defaults enabled requires all users assigned a [privileged role](../role-based-access-control/permissions-reference) accessing Microsoft Admin portals to do MFA. Before an outage, if a user without an administrator role accesses the Azure portal, the policy doesn't apply, and the user gets access without an MFA prompt. During an outage, the Backup Authentication Service reevaluates the policy to decide whether the user needs an MFA prompt. **Because the Backup Authentication Service can't evaluate role membership in real-time, it uses data collected at the start of the user’s session to decide that the policy still doesn't apply. As a result, the user is granted access without being prompted for MFA.**
+**Example**: A policy with resilience defaults enabled requires all users assigned a [privileged role](../role-based-access-control/permissions-reference.md) accessing Microsoft Admin portals to do MFA. Before an outage, if a user without an administrator role accesses the Azure portal, the policy doesn't apply, and the user gets access without an MFA prompt. During an outage, the Backup Authentication Service reevaluates the policy to decide whether the user needs an MFA prompt. **Because the Backup Authentication Service can't evaluate role membership in real-time, it uses data collected at the start of the user’s session to decide that the policy still doesn't apply. As a result, the user is granted access without being prompted for MFA.**
 
 ## Resilience defaults disabled
 
 When resilience defaults are disabled, the Backup Authentication Service doesn't use data collected at the beginning of the session to evaluate conditions. During an outage, if a policy condition can't be evaluated in real time, access is denied.
 
-**Example**: A policy with resilience defaults disabled requires all users assigned a [privileged role](../role-based-access-control/permissions-reference) accessing Microsoft Admin portals to complete MFA. Before an outage, if a user who isn't assigned an administrator role accesses the Azure portal, the policy doesn't apply, and the user is granted access without being prompted for MFA. During an outage, the Backup Authentication Service would reevaluate the policy to determine whether the user should be prompted for MFA. **Because the Backup Authentication Service can't evaluate role membership in real time, it blocks the user from accessing the Azure portal.**
+**Example**: A policy with resilience defaults disabled requires all users assigned a [privileged role](../role-based-access-control/permissions-reference.md) accessing Microsoft Admin portals to complete MFA. Before an outage, if a user who isn't assigned an administrator role accesses the Azure portal, the policy doesn't apply, and the user is granted access without being prompted for MFA. During an outage, the Backup Authentication Service would reevaluate the policy to determine whether the user should be prompted for MFA. **Because the Backup Authentication Service can't evaluate role membership in real time, it blocks the user from accessing the Azure portal.**
 
 Warning
 
@@ -102,7 +102,7 @@ Set up Conditional Access resilience defaults using the Microsoft Entra admin ce
 
 ### Microsoft Entra admin center
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access** &gt; **Policies**.
 3. Create a new policy or select an existing policy.
 4. Open the session control settings.
@@ -111,7 +111,7 @@ Set up Conditional Access resilience defaults using the Microsoft Entra admin ce
 
 ### Microsoft Graph APIs
 
-Manage resilience defaults for your Conditional Access policies using the MS Graph API and the [Microsoft Graph Explorer](/en-us/graph/graph-explorer/graph-explorer-overview).
+Manage resilience defaults for your Conditional Access policies using the MS Graph API and the [Microsoft Graph Explorer](https://learn.microsoft.com/en-us/graph/graph-explorer/graph-explorer-overview).
 
 Sample request URL:
 
@@ -162,4 +162,4 @@ Invoke-MgGraphRequest -Method PATCH -Uri https://graph.microsoft.com/beta/identi
 
 Microsoft recommends enabling resilience defaults. While there aren't direct security concerns, evaluate whether to let the Backup Authentication Service evaluate Conditional Access policies during an outage using data collected at the beginning of the session instead of in real time.
 
-It's possible that a user’s role or group membership changed since the beginning of the session. With [Continuous Access Evaluation (CAE)](concept-continuous-access-evaluation), access tokens remain valid for 24 hours but are subject to instant revocation events. The Backup Authentication Service subscribes to the same revocation events CAE. If a user’s token is revoked as part of CAE, the user can't sign in during an outage. When resilience defaults are enabled, sessions that expire during an outage are extended. Sessions are extended even if the policy is configured with a session control to enforce a sign-in frequency. For example, a policy with resilience defaults enabled might require that users reauthenticate every hour to access a SharePoint site. During an outage, the user’s session is extended even though Microsoft Entra ID might not be available to reauthenticate the user.
+It's possible that a user’s role or group membership changed since the beginning of the session. With [Continuous Access Evaluation (CAE)](concept-continuous-access-evaluation.md), access tokens remain valid for 24 hours but are subject to instant revocation events. The Backup Authentication Service subscribes to the same revocation events CAE. If a user’s token is revoked as part of CAE, the user can't sign in during an outage. When resilience defaults are enabled, sessions that expire during an outage are extended. Sessions are extended even if the policy is configured with a session control to enforce a sign-in frequency. For example, a policy with resilience defaults enabled might require that users reauthenticate every hour to access a SharePoint site. During an outage, the user’s session is extended even though Microsoft Entra ID might not be available to reauthenticate the user.

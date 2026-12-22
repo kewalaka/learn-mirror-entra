@@ -38,9 +38,9 @@ The following documentation provides configuration and tutorial information demo
 
 Note
 
-This article only covers provisioning to SAP ECC via the Microsoft Entra provisioning agent. If you are using SAP S/4HANA, including SAP S/4HANA On-Premise, or other SAP SaaS applications, follow the [tutorial to configure SAP Cloud Identity Services for automatic user provisioning](../saas-apps/sap-cloud-platform-identity-authentication-provisioning-tutorial) to provision to those applications via SAP Cloud Identity Services instead. For more information on the SAP integrations, see [manage access to your SAP applications](../../id-governance/sap).
+This article only covers provisioning to SAP ECC via the Microsoft Entra provisioning agent. If you are using SAP S/4HANA, including SAP S/4HANA On-Premise, or other SAP SaaS applications, follow the [tutorial to configure SAP Cloud Identity Services for automatic user provisioning](../saas-apps/sap-cloud-platform-identity-authentication-provisioning-tutorial.md) to provision to those applications via SAP Cloud Identity Services instead. For more information on the SAP integrations, see [manage access to your SAP applications](../../id-governance/sap.md).
 
-![Diagram of provisioning to SAP ECC and SAP S/4HANA On-Premise.](media/on-premises-sap-connector-configure/provisioning-to-sap-on-premises-apps.png)
+![Diagram of provisioning to SAP ECC and SAP S/4HANA On-Premise.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/on-premises-sap-connector-configure/provisioning-to-sap-on-premises-apps.png)
 
 The following video provides an overview of on-premises provisioning using the provisioning agent.
 
@@ -52,7 +52,7 @@ The following video provides an overview of on-premises provisioning using the p
 
 ## Out of scope
 
-- Provisioning other object types including local activity groups, roles, and profiles are not supported. Group membership provisioning is possible by [provisioning users and groups through SAP Cloud Identity Services](../saas-apps/sap-cloud-platform-identity-authentication-provisioning-tutorial) instead of the provisioning agent.
+- Provisioning other object types including local activity groups, roles, and profiles are not supported. Group membership provisioning is possible by [provisioning users and groups through SAP Cloud Identity Services](../saas-apps/sap-cloud-platform-identity-authentication-provisioning-tutorial.md) instead of the provisioning agent.
 - Password operations are not supported. Use the Microsoft Identity Manager to synchronize passwords from AD to SAP ECC if password management is required.
 
 ## Prerequisites for provisioning to SAP ECC with NetWeaver AS ABAP 7.51
@@ -64,7 +64,7 @@ The computer that runs the provisioning agent should have:
 - At least 3 GB of RAM.
 - Windows Server 2016 or a later version of Windows Server.
 - Connectivity to a system with SAP ECC NetWeaver AS ABAP 7.51
-- Outbound connectivity to login.microsoftonline.com, [other Microsoft Online Services](/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges), and [Azure](/en-us/azure/azure-portal/azure-portal-safelist-urls) domains. An example is a Windows Server 2016 virtual machine hosted in Azure IaaS or behind a proxy.
+- Outbound connectivity to login.microsoftonline.com, [other Microsoft Online Services](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges), and [Azure](https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-safelist-urls) domains. An example is a Windows Server 2016 virtual machine hosted in Azure IaaS or behind a proxy.
 - .NET Framework 4.7.2
 
 ### Cloud requirements
@@ -86,31 +86,31 @@ If you have already downloaded the provisioning agent and configured it for anot
 5. Select **Get started**.
 6. On the **Provisioning** page, change the mode to **Automatic**.
 
-[![Screenshot of selecting Automatic.](../../includes/media/app-provisioning-sql/configure-7.png)](../../includes/media/app-provisioning-sql/configure-7.png#lightbox)
+[![Screenshot of selecting Automatic.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-7.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-7.png#lightbox)
 
 1. Under **On-premises Connectivity**, select **Download and install**, and select **Accept terms & download**.
 2. Leave the portal and run the provisioning agent installer, agree to the terms of service, and select **Install**.
 3. Wait for the Microsoft Entra provisioning agent configuration wizard and then select **Next**.
 4. In the **Select Extension** step, select **On-premises application provisioning** and then select **Next**.
 5. The provisioning agent will use the operating system's web browser to display a popup window for you to authenticate to Microsoft Entra ID, and potentially also your organization's identity provider. If you are using Internet Explorer as the browser on Windows Server, then you may need to add Microsoft web sites to your browser's trusted site list to allow JavaScript to run correctly.
-6. Provide credentials for a Microsoft Entra administrator when you're prompted to authorize. The user is required to have at least the [Hybrid Identity Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#hybrid-identity-administrator) role.
+6. Provide credentials for a Microsoft Entra administrator when you're prompted to authorize. The user is required to have at least the [Hybrid Identity Administrator](../role-based-access-control/permissions-reference.md#hybrid-identity-administrator) role.
 7. Select **Confirm** to confirm the setting. Once installation is successful, you can select **Exit**, and also close the Provisioning Agent Package installer.
 
 ## 2. Expose the necessary SAP APIs
 
-Expose the necessary APIs in SAP ECC NetWeaver 7.51 to create, update, and delete users. The [Deploy SAP NetWeaver AS ABAP 7.51](../../id-governance/scenarios/deploy-sap-netweaver) document walks through how you can expose the necessary APIs.
+Expose the necessary APIs in SAP ECC NetWeaver 7.51 to create, update, and delete users. The [Deploy SAP NetWeaver AS ABAP 7.51](../../id-governance/scenarios/deploy-sap-netweaver.md) document walks through how you can expose the necessary APIs.
 
 ## 3. Create a web services connector template
 
 If you are not migrating from an existing Web Services Connector in MIM, then you will need to create a web services connector template for the ECMA host. If you already have a web services connector template from MIM, then continue at the next section.
 
-You can use the [Authoring the SAP ECC 7.51 Web Service connector template for the ECMA2Host](../../id-governance/scenarios/sap-template) document as a reference to build your template. The [Connectors for Microsoft Identity Manager 2016](https://www.microsoft.com/download/details.aspx?id=51495) also provides a template `sapecc.wsconfig` as a reference. Before deploying in production, you will need to customize the template to meet the needs of your specific environment. Make sure that the **ServiceName**, **EndpointName**, and the **OperationName** are correct.
+You can use the [Authoring the SAP ECC 7.51 Web Service connector template for the ECMA2Host](../../id-governance/scenarios/sap-template.md) document as a reference to build your template. The [Connectors for Microsoft Identity Manager 2016](https://www.microsoft.com/download/details.aspx?id=51495) also provides a template `sapecc.wsconfig` as a reference. Before deploying in production, you will need to customize the template to meet the needs of your specific environment. Make sure that the **ServiceName**, **EndpointName**, and the **OperationName** are correct.
 
 ## 4. Configure the On-premises ECMA app
 
 1. In the portal, on the **On-Premises Connectivity** section, select the agent that you deployed and select **Assign Agent(s)**.
 
-    ![Screenshot that shows how to select and assign an agent.](../../includes/media/app-provisioning-sql/configure-7a.png)
+    ![Screenshot that shows how to select and assign an agent.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-7a.png)
 2. Keep this browser window open, as you complete the next step of configuration using the configuration wizard.
 
 ## 5. Configure the Microsoft Entra ECMA Connector Host certificate
@@ -118,7 +118,7 @@ You can use the [Authoring the SAP ECC 7.51 Web Service connector template for t
 1. On the Windows Server where the provisioning agent is installed, right click the **Microsoft ECMA2Host Configuration Wizard** from the start menu, and run as administrator. Running as a Windows administrator is necessary for the wizard to create the necessary Windows event logs.
 2. After the ECMA Connector Host Configuration starts, if it's the first time you have run the wizard, it will ask you to create a certificate. Leave the default port **8585** and select **Generate certificate** to generate a certificate. The autogenerated certificate will be self-signed as part of the trusted root. The certificate SAN matches the host name.
 
-    [![Screenshot that shows configuring your settings.](../../includes/media/app-provisioning-sql/configure-1.png)](../../includes/media/app-provisioning-sql/configure-1.png#lightbox)
+    [![Screenshot that shows configuring your settings.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-1.png#lightbox)
 3. Select **Save**.
 
 ## 6. Configure the generic web services connector
@@ -136,10 +136,10 @@ To connect the Microsoft Entra provisioning agent with SAP ECC, follow these ste
 3. If you haven't already done so, launch the **Microsoft ECMA2Host Configuration Wizard** from the Windows Start menu.
 4. Select **New Connector**.
 
-    [![Screenshot that shows choosing New Connector.](../../includes/media/app-provisioning-sql/sql-3.png)](../../includes/media/app-provisioning-sql/sql-3.png#lightbox)
+    [![Screenshot that shows choosing New Connector.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/sql-3.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/sql-3.png#lightbox)
 5. On the **Properties** page, fill in the boxes with the values specified in the table that follows the image and select **Next**.
 
-    [![Screenshot that shows entering properties.](../../includes/media/app-provisioning-sap/sap-properties-1.png)](../../includes/media/app-provisioning-sap/sap-properties-1.png#lightbox)
+    [![Screenshot that shows entering properties.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sap/sap-properties-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sap/sap-properties-1.png#lightbox)
 
     | Property | Value |
     | --- | --- |
@@ -149,7 +149,7 @@ To connect the Microsoft Entra provisioning agent with SAP ECC, follow these ste
     | Extension DLL | For the web services connector, select **Microsoft.IdentityManagement.MA.WebServices.dll**. |
 6. On the **Connectivity** page, fill in the boxes with the values specified in the table that follows the image and select **Next**.
 
-    [![Screenshot that shows the Connectivity page.](../../includes/media/app-provisioning-sap/sap-connectivity-1.png)](../../includes/media/app-provisioning-sap/sap-connectivity-1.png#lightbox)
+    [![Screenshot that shows the Connectivity page.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sap/sap-connectivity-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sap/sap-connectivity-1.png#lightbox)
 
     | Property | Description |
     | --- | --- |
@@ -196,7 +196,7 @@ If your web services connector template `sapecc.wsconfig` is opened for editing 
 4. On the **Object Types** page, fill in the boxes and select **Next**. Use the table that follows the image for guidance on the individual boxes.
 
     - **Anchor** : The values of this attribute should be unique for each object in the target system. The Microsoft Entra provisioning service will query the ECMA connector host by using this attribute after the initial cycle. This value is defined in the web services connector template.
-    - **DN** : The Autogenerated option should be selected in most cases. If it isn't selected, ensure that the DN attribute is mapped to an attribute in Microsoft Entra ID that stores the DN in this format: `CN = anchorValue, Object = objectType`. For more information on anchors and the DN, see [About anchor attributes and distinguished names](on-premises-application-provisioning-architecture#about-anchor-attributes-and-distinguished-names).
+    - **DN** : The Autogenerated option should be selected in most cases. If it isn't selected, ensure that the DN attribute is mapped to an attribute in Microsoft Entra ID that stores the DN in this format: `CN = anchorValue, Object = objectType`. For more information on anchors and the DN, see [About anchor attributes and distinguished names](on-premises-application-provisioning-architecture.md#about-anchor-attributes-and-distinguished-names).
 
         | Property | Value |
         | --- | --- |
@@ -206,7 +206,7 @@ If your web services connector template `sapecc.wsconfig` is opened for editing 
         | Autogenerated | Checked |
 5. The ECMA connector host discovers the attributes supported by SAP ECC. You can then choose which of the discovered attributes you want to expose to Microsoft Entra ID. These attributes can then be configured in the Microsoft Entra admin center for provisioning. On the **Select Attributes** page, add all the attributes in the dropdown list one at a time. The **Attribute** dropdown list shows any attribute that was discovered in SAP ECC and *wasn't* chosen on the previous **Select Attributes** page. Once all the relevant attributes have been added, select **Next**.
 
-    [![Screenshot that shows the Select Attributes page.](../../includes/media/app-provisioning-sap/sap-select-attributes-1.png)](../../includes/media/app-provisioning-sap/sap-select-attributes-1.png#lightbox)
+    [![Screenshot that shows the Select Attributes page.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sap/sap-select-attributes-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sap/sap-select-attributes-1.png#lightbox)
 6. On the **Deprovisioning** page, under **Disable flow**, select **Delete**. The attributes selected on the previous page won't be available to select on the Deprovisioning page. Select **Finish**.
 
 Note
@@ -221,7 +221,7 @@ On the **Deprovisioning** page, under Disable flow, select None. You will contro
 2. Enter **run** and enter **services.msc** in the box.
 3. In the **Services** list, ensure that **Microsoft ECMA2Host** is present and running. If not, select **Start**.
 
-    [![Screenshot that shows the service is running.](../../includes/media/app-provisioning-sql/configure-2.png)](../../includes/media/app-provisioning-sql/configure-2.png#lightbox)
+    [![Screenshot that shows the service is running.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-2.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-2.png#lightbox)
 4. If you have recently started the service, and have many user objects in the SAP ECC, then wait several minutes for the connector to establish a connection with SAP ECC.
 
 ## 8. Configure the application connection in the Microsoft Entra admin center
@@ -249,7 +249,7 @@ On the **Deprovisioning** page, under Disable flow, select None. You will contro
 4. Select **Test Connection**, and wait one minute.
 5. After the connection test is successful and indicates that the supplied credentials are authorized to enable provisioning, select **Save**.
 
-    ![Screenshot that shows testing an agent.](../../includes/media/app-provisioning-sql/configure-9.png)
+    ![Screenshot that shows testing an agent.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-9.png)
 
 ## 9. Configure attribute mappings
 
@@ -257,16 +257,16 @@ Now you will map attributes between the representation of the user in Microsoft 
 
 You'll use the Microsoft Entra admin center to configure the mapping between the Microsoft Entra user's attributes and the attributes that you previously selected in the ECMA Host configuration wizard.
 
-1. Ensure that the Microsoft Entra schema includes the attributes that are required by SAP ECC. If it requires users to have an attribute, and that attribute is not already part of your Microsoft Entra schema for a user, then you will need to use the [directory extension feature](user-provisioning-sync-attributes-for-mapping) to add that attribute as an extension.
+1. Ensure that the Microsoft Entra schema includes the attributes that are required by SAP ECC. If it requires users to have an attribute, and that attribute is not already part of your Microsoft Entra schema for a user, then you will need to use the [directory extension feature](user-provisioning-sync-attributes-for-mapping.md) to add that attribute as an extension.
 2. In the Microsoft Entra admin center, under **Enterprise applications**, select the **On-premises ECMA app** application, and then the **Provisioning** page.
 3. Select **Edit provisioning**, and wait 10 seconds.
 4. Expand **Mappings** and select **Provision Microsoft Entra users**. If this is the first time you've configured the attribute mappings for this application, there will be only one mapping present, for a placeholder.
 
-    ![Screenshot that shows provisioning a user.](../../includes/media/app-provisioning-sql/configure-10.png)
+    ![Screenshot that shows provisioning a user.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-10.png)
 5. To confirm that the schema of SAP ECC is available in Microsoft Entra ID, select the **Show advanced options** checkbox and select **Edit attribute list for ScimOnPremises**. Ensure that all the attributes selected in the configuration wizard are listed. If not, then wait several minutes for the schema to refresh, and then reload the page. Once you see the attributes listed, then cancel from this page to return to the mappings list.
 6. Now, click on the **userPrincipalName** PLACEHOLDER mapping. This mapping is added by default when you first configure on-premises provisioning.
 
-[![Screenshot of placeholder.](../../includes/media/app-provisioning-sql/configure-11.png)](../../includes/media/app-provisioning-sql/configure-11.png#lightbox)
+[![Screenshot of placeholder.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-11.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-11.png#lightbox)
 
 Change the value to match the following:
 
@@ -300,7 +300,7 @@ Important
 
 If you were signed in using a Hybrid Identity Administrator role, you need to sign out and sign in with an account that has at least the Application Administrator role for this section. The Hybrid Identity Administrator role doesn't have permissions to assign users to applications.
 
-If there are existing users in the SAP ECC, then you should create application role assignments for those existing users. To learn more about how to create application role assignments in bulk, see [governing an application's existing users in Microsoft Entra ID](../../id-governance/identity-governance-applications-existing-users).
+If there are existing users in the SAP ECC, then you should create application role assignments for those existing users. To learn more about how to create application role assignments in bulk, see [governing an application's existing users in Microsoft Entra ID](../../id-governance/identity-governance-applications-existing-users.md).
 
 Otherwise, if there are no current users of the application, then select a test user from Microsoft Entra who will be provisioned to the application.
 
@@ -310,16 +310,16 @@ Otherwise, if there are no current users of the application, then select a test 
 4. On the left, under **Manage**, select **Users and groups**.
 5. Select **Add user/group**.
 
-    [![Screenshot that shows adding a user.](../../includes/media/app-provisioning-sql/app-2.png)](../../includes/media/app-provisioning-sql/app-2.png#lightbox)
+    [![Screenshot that shows adding a user.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-2.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-2.png#lightbox)
 6. Under **Users**, select **None Selected**.
 
-    [![Screenshot that shows None Selected.](../../includes/media/app-provisioning-sql/app-3.png)](../../includes/media/app-provisioning-sql/app-3.png#lightbox)
+    [![Screenshot that shows None Selected.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-3.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-3.png#lightbox)
 7. Select users from the right and select the **Select** button.
 
-    ![Screenshot that shows Select users.](../../includes/media/app-provisioning-sql/app-4.png)
+    ![Screenshot that shows Select users.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-4.png)
 8. Now select **Assign**.
 
-    [![Screenshot that shows Assign users.](../../includes/media/app-provisioning-sql/app-5.png)](../../includes/media/app-provisioning-sql/app-5.png#lightbox)
+    [![Screenshot that shows Assign users.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-5.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/app-5.png#lightbox)
 
 ## 11. Test provisioning
 
@@ -331,14 +331,14 @@ Now that your attributes are mapped and users are assigned, you can test on-dema
 4. Select **Provision on demand**.
 5. Search for one of your test users, and select **Provision**.
 
-    ![Screenshot that shows testing provisioning.](../../includes/media/app-provisioning-sql/configure-13.png)
+    ![Screenshot that shows testing provisioning.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-13.png)
 6. After several seconds, then the message **Successfully created user in target system** will appear, with a list of the user attributes.
 
 ## 12. Start provisioning users
 
 1. After on-demand provisioning is successful, return to the provisioning configuration page. Ensure that the scope is set to only assigned users and groups, turn provisioning **On**, and select **Save**.
 
-    [![Screenshot that shows Start provisioning.](../../includes/media/app-provisioning-sql/configure-14.png)](../../includes/media/app-provisioning-sql/configure-14.png#lightbox)
+    [![Screenshot that shows Start provisioning.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-14.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-sql/configure-14.png#lightbox)
 2. Wait up to 40 minutes for the provisioning service to start. After the provisioning job has been completed, as described in the next section, if you're done testing, you can change the provisioning status to **Off**, and select **Save**. This action stops the provisioning service from running in the future.
 
 ## Troubleshooting provisioning errors

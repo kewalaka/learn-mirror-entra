@@ -38,7 +38,7 @@ The Microsoft Entra team regularly updates Microsoft Entra Connect with new feat
 
 Note
 
-This article contains version reference information about all archived versions of Microsoft Entra ID - 1.5.42.0 and older. For current releases, see the [Microsoft Entra Connect Version release history](reference-connect-version-history).
+This article contains version reference information about all archived versions of Microsoft Entra ID - 1.5.42.0 and older. For current releases, see the [Microsoft Entra Connect Version release history](reference-connect-version-history.md).
 
 ## 1.5.42.0
 
@@ -50,7 +50,7 @@ This article contains version reference information about all archived versions 
 
 Includes a public preview of the functionality to export the configuration of an existing Microsoft Entra Connect server into a .JSON file. This file can be used when installing a new Microsoft Entra Connect server to create a copy of the original server.
 
-A detailed description of this new feature can be found in [this article](how-to-connect-import-export-config)
+A detailed description of this new feature can be found in [this article](how-to-connect-import-export-config.md)
 
 ### Fixed issues
 
@@ -70,7 +70,7 @@ This hotfix build fixes an issue where unselected domains were getting incorrect
 
 Note
 
-This version includes the new Microsoft Entra Connect Sync V2 endpoint API. This new V2 endpoint is currently in public preview. This version or later is required to use the new V2 endpoint API. However, simply installing this version doesn't enable the V2 endpoint. You'll continue to use the V1 endpoint unless you enable the V2 endpoint. You need to follow the steps under [Microsoft Entra Connect Sync V2 endpoint API (public preview)](how-to-connect-sync-endpoint-api-v2) in order to enable it and opt-in to the public preview.
+This version includes the new Microsoft Entra Connect Sync V2 endpoint API. This new V2 endpoint is currently in public preview. This version or later is required to use the new V2 endpoint API. However, simply installing this version doesn't enable the V2 endpoint. You'll continue to use the V1 endpoint unless you enable the V2 endpoint. You need to follow the steps under [Microsoft Entra Connect Sync V2 endpoint API (public preview)](how-to-connect-sync-endpoint-api-v2.md) in order to enable it and opt-in to the public preview.
 
 ## 1.5.29.0
 
@@ -125,7 +125,7 @@ If you have cloned the **In from AD - Group Join** sync rule and haven't cloned 
 
 ### Functional changes ADSyncAutoUpgrade
 
-- Added support for the mS-DS-ConsistencyGuid feature for group objects. Allows you to move groups between forests or reconnect groups in AD to Microsoft Entra ID where the AD group objectID has changed. For more information, see [Moving groups between forests](how-to-connect-migrate-groups).
+- Added support for the mS-DS-ConsistencyGuid feature for group objects. Allows you to move groups between forests or reconnect groups in AD to Microsoft Entra ID where the AD group objectID has changed. For more information, see [Moving groups between forests](how-to-connect-migrate-groups.md).
 - The mS-DS-ConsistencyGuid attribute is automatically set on all synced groups and you don't have to do anything to enable this feature.
 - Removed the Get-ADSyncRunProfile because it's no longer in use.
 - Changed the warning you see when attempting to use an Enterprise Admin or Domain Admin account for the AD DS connector account to provide more context.
@@ -169,11 +169,11 @@ The old CSDelete.exe tool has been removed and replaced with the new Remove-ADSy
 
 Important
 
-Due to an internal schema change in this release of Microsoft Entra Connect, if you manage AD FS trust relationship configuration settings using [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview) then you must update your Microsoft Graph PowerShell module to version 1.1.183.57 or higher.
+Due to an internal schema change in this release of Microsoft Entra Connect, if you manage AD FS trust relationship configuration settings using [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview) then you must update your Microsoft Graph PowerShell module to version 1.1.183.57 or higher.
 
 ### Fixed issues
 
-This version fixes an issue with existing Microsoft Entra hybrid joined devices. This release contains a new device sync rule that corrects this issue. This rule change may cause deletion of obsolete devices from Microsoft Entra ID. These device objects aren't used by Microsoft Entra ID during Conditional Access authorization. For some customers, the number of devices that will be deleted through this rule change can exceed the deletion threshold. If you see the deletion of device objects in Microsoft Entra exceeding the Export Deletion Threshold, see [How to allow deletes to flow when they exceed the deletion threshold](how-to-connect-sync-feature-prevent-accidental-deletes)
+This version fixes an issue with existing Microsoft Entra hybrid joined devices. This release contains a new device sync rule that corrects this issue. This rule change may cause deletion of obsolete devices from Microsoft Entra ID. These device objects aren't used by Microsoft Entra ID during Conditional Access authorization. For some customers, the number of devices that will be deleted through this rule change can exceed the deletion threshold. If you see the deletion of device objects in Microsoft Entra exceeding the Export Deletion Threshold, see [How to allow deletes to flow when they exceed the deletion threshold](how-to-connect-sync-feature-prevent-accidental-deletes.md)
 
 ## 1.4.25.0
 
@@ -197,7 +197,7 @@ We are investigating an incident where some customers are experiencing an issue 
 
 Important
 
-With this version of Microsoft Entra Connect some customers may see some or all of their Windows devices disappear from Microsoft Entra ID. These device identities aren't used by Microsoft Entra ID during Conditional Access authorization. For more information, see [Understanding Microsoft Entra Connect 1.4.xx.x device disappearance](/en-us/troubleshoot/azure/active-directory/reference-connect-device-disappearance)
+With this version of Microsoft Entra Connect some customers may see some or all of their Windows devices disappear from Microsoft Entra ID. These device identities aren't used by Microsoft Entra ID during Conditional Access authorization. For more information, see [Understanding Microsoft Entra Connect 1.4.xx.x device disappearance](https://learn.microsoft.com/en-us/troubleshoot/azure/active-directory/reference-connect-device-disappearance)
 
 ### Release status
 
@@ -280,8 +280,8 @@ To resolve this issue, you need to import the **AdSync** module and then run the
 - Allow database name to be entered during install (default name ADSync)
 - Upgrade to ADAL 3.19.8 to pick up a WS-Trust fix for Ping and add support for new Azure instances
 - Modify Group Sync Rules to flow samAccountName, DomainNetbios and DomainFQDN to cloud - needed for claims
-- Modified Default Sync Rule Handling – read more [here](how-to-connect-fix-default-rules).
-- Added a new agent running as a Windows service. This agent, named “Admin Agent”, enables deeper remote diagnostics of the Microsoft Entra Connect server to help Microsoft Engineers troubleshoot when you open a support case. This agent isn't installed and enabled by default. For more information on how to install and enable the agent, see [What is the Microsoft Entra Connect Admin Agent?](whatis-aadc-admin-agent).
+- Modified Default Sync Rule Handling – read more [here](how-to-connect-fix-default-rules.md).
+- Added a new agent running as a Windows service. This agent, named “Admin Agent”, enables deeper remote diagnostics of the Microsoft Entra Connect server to help Microsoft Engineers troubleshoot when you open a support case. This agent isn't installed and enabled by default. For more information on how to install and enable the agent, see [What is the Microsoft Entra Connect Admin Agent?](whatis-aadc-admin-agent.md).
 - Updated the End User License Agreement (EULA)
 - Added auto upgrade support for deployments that use AD FS as their login type. This also removed the requirement of updating the AD FS Microsoft Entra ID Relying Party Trust as part of the upgrade process.
 - Added a Microsoft Entra ID trust management task that provides two options: analyze/update trust and reset trust.
@@ -312,7 +312,7 @@ To resolve this issue, you need to import the **AdSync** module and then run the
 
 ### Fixed issues
 
-This build updates the non-standard connectors (for example, Generic LDAP Connector and Generic SQL Connector) shipped with Microsoft Entra Connect. For more information on applicable connectors, see version 1.1.911.0 in [Connector Version Release History](/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-version-history).
+This build updates the non-standard connectors (for example, Generic LDAP Connector and Generic SQL Connector) shipped with Microsoft Entra Connect. For more information on applicable connectors, see version 1.1.911.0 in [Connector Version Release History](https://learn.microsoft.com/en-us/microsoft-identity-manager/reference/microsoft-identity-manager-2016-connector-version-history).
 
 ## 1.2.69.0
 
@@ -356,10 +356,10 @@ This hotfix build fixes a regression in the previous build where Password Writeb
 
 - Changed the functionality of attribute write-back to ensure hosted voice-mail is working as expected. Under certain scenarios, Microsoft Entra ID was overwriting the msExchUcVoicemailSettings attribute during write-back with a null value. Microsoft Entra ID will now no longer clear the on-premises value of this attribute if the cloud value isn't set.
 - Added diagnostics in the Microsoft Entra Connect wizard to investigate and identify Connectivity issues to Microsoft Entra ID. These same diagnostics can also be run directly through PowerShell using the Test- AdSyncAzureServiceConnectivity Cmdlet.
-- Added diagnostics in the Microsoft Entra Connect wizard to investigate and identify Connectivity issues to AD. These same diagnostics can also be run directly through PowerShell using the Start-ConnectivityValidation function in the ADConnectivityTools PowerShell module. For more information, see [What is the ADConnectivityTool PowerShell Module?](how-to-connect-adconnectivitytools)
+- Added diagnostics in the Microsoft Entra Connect wizard to investigate and identify Connectivity issues to AD. These same diagnostics can also be run directly through PowerShell using the Start-ConnectivityValidation function in the ADConnectivityTools PowerShell module. For more information, see [What is the ADConnectivityTool PowerShell Module?](how-to-connect-adconnectivitytools.md)
 - Added an AD schema version pre-check for Microsoft Entra hybrid join and device write-back
 - Changed the Directory Extension page attribute search to be non-case sensitive.
-- Added full support for TLS 1.2. This release supports all other protocols being disabled and only TLS 1.2 being enabled on the machine where Microsoft Entra Connect is installed. For more information, see [TLS 1.2 enforcement for Microsoft Entra Connect](reference-connect-tls-enforcement)
+- Added full support for TLS 1.2. This release supports all other protocols being disabled and only TLS 1.2 being enabled on the machine where Microsoft Entra Connect is installed. For more information, see [TLS 1.2 enforcement for Microsoft Entra Connect](reference-connect-tls-enforcement.md)
 
 ### Fixed issues
 
@@ -389,8 +389,8 @@ Microsoft Entra Connect Upgrade fails if SQL Always On Availability is configure
 
 ### New features and improvements
 
-- The Ping Federate integration in Microsoft Entra Connect is now available for General Availability. [Learn more about how to federated Microsoft Entra ID with Ping Federate](plan-connect-user-signin#federation-with-pingfederate)
-- Microsoft Entra Connect now creates the backup of Microsoft Entra ID trust in AD FS every time an update is made and stores it in a separate file for easy restore if required. [Learn more about the new functionality and Microsoft Entra ID trust management in Microsoft Entra Connect](how-to-connect-azure-ad-trust).
+- The Ping Federate integration in Microsoft Entra Connect is now available for General Availability. [Learn more about how to federated Microsoft Entra ID with Ping Federate](plan-connect-user-signin.md#federation-with-pingfederate)
+- Microsoft Entra Connect now creates the backup of Microsoft Entra ID trust in AD FS every time an update is made and stores it in a separate file for easy restore if required. [Learn more about the new functionality and Microsoft Entra ID trust management in Microsoft Entra Connect](how-to-connect-azure-ad-trust.md).
 - New troubleshooting tooling helps troubleshoot changing primary email address and hiding account from global address list
 - Microsoft Entra Connect was updated to include the latest SQL Server 2012 Native Client
 - When you switch user sign-in to Password Hash Synchronization or Pass-through Authentication in the "Change user sign-in" task, the Seamless single sign-on checkbox is enabled by default.
@@ -430,10 +430,10 @@ Microsoft Entra Connect Upgrade fails if SQL Always On Availability is configure
 
 New features and improvements
 
-- This release includes the public preview of the integration of PingFederate in Microsoft Entra Connect. With this release, customers can easily, and reliably configure their Microsoft Entra environment to leverage PingFederate as their federation provider. To learn more about how to use this new feature, please visit our [online documentation](plan-connect-user-signin#federation-with-pingfederate).
-- Updated the Microsoft Entra Connect Wizard Troubleshooting Utility, where it now analyzes more error scenario’s, such as Linked Mailboxes and AD Dynamic Groups. Read more about the troubleshooting utility [here](tshoot-connect-objectsync).
+- This release includes the public preview of the integration of PingFederate in Microsoft Entra Connect. With this release, customers can easily, and reliably configure their Microsoft Entra environment to leverage PingFederate as their federation provider. To learn more about how to use this new feature, please visit our [online documentation](plan-connect-user-signin.md#federation-with-pingfederate).
+- Updated the Microsoft Entra Connect Wizard Troubleshooting Utility, where it now analyzes more error scenario’s, such as Linked Mailboxes and AD Dynamic Groups. Read more about the troubleshooting utility [here](tshoot-connect-objectsync.md).
 - Device Writeback configuration is now managed solely within the Microsoft Entra Connect Wizard.
-- A new PowerShell Module called ADSyncTools.psm1 is added that can be used to troubleshoot SQL Connectivity issues and various other troubleshooting utilities. Read more about the ADSyncTools module [here](tshoot-connect-tshoot-sql-connectivity).
+- A new PowerShell Module called ADSyncTools.psm1 is added that can be used to troubleshoot SQL Connectivity issues and various other troubleshooting utilities. Read more about the ADSyncTools module [here](tshoot-connect-tshoot-sql-connectivity.md).
 - A new additional task “Configure device options” has been added. You can use the task to configure the following two operations:
 - **Microsoft Entra hybrid join**: If your environment has an on-premises AD footprint and you also want benefit from the capabilities provided by Microsoft Entra ID, you can implement Microsoft Entra hybrid joined devices. These are devices that are both, joined to your on-premises Active Directory and your Microsoft Entra ID.
 - **Device writeback**: Device writeback is used to enable Conditional Access based on devices to AD FS (2012 R2 or higher) protected devices
@@ -512,7 +512,7 @@ Note
 #### Fixed issues
 
 - Set-ADSyncAutoUpgrade cmdlet would previously block Autoupgrade if auto-upgrade state is set to Suspended. This functionality has now changed so it doesn't block AutoUpgrade of future builds.
-- Changed the **User Sign-in** page option "Password Synchronization" to "Password Hash Synchronization". Microsoft Entra Connect synchronizes password hashes, not passwords, so this aligns with what is actually occurring. For more information, see [Implement password hash synchronization with Microsoft Entra Connect Sync](how-to-connect-password-hash-synchronization)
+- Changed the **User Sign-in** page option "Password Synchronization" to "Password Hash Synchronization". Microsoft Entra Connect synchronizes password hashes, not passwords, so this aligns with what is actually occurring. For more information, see [Implement password hash synchronization with Microsoft Entra Connect Sync](how-to-connect-password-hash-synchronization.md)
 
 ## 1.1.749.0
 
@@ -535,7 +535,7 @@ When the upgrade to this new version completes, it will automatically trigger a 
 
 #### New features and improvements
 
-- Adding Privacy Settings for the General Data Protection Regulation (GDPR). For more information, see the article [here](reference-connect-user-privacy).
+- Adding Privacy Settings for the General Data Protection Regulation (GDPR). For more information, see the article [here](reference-connect-user-privacy.md).
 
 Note
 
@@ -633,7 +633,7 @@ Set-ADSyncRestrictedPermissions -ObjectDN "CN=TestAccount1,CN=Users,DC=bvtadwbac
 
 To see if this vulnerability was used to compromise your Microsoft Entra Connect configuration you should verify the last password reset date of the service account. If the timestamp in unexpected, further investigation, via the event log, for that password reset event, should be undertaken.
 
-For more information, see [Microsoft Security Advisory 4056318](/en-us/security-updates/securityadvisories/2017/4056318)
+For more information, see [Microsoft Security Advisory 4056318](https://learn.microsoft.com/en-us/security-updates/securityadvisories/2017/4056318)
 
 ## 1.1.649.0
 
@@ -671,7 +671,7 @@ There's a known compatibility issue between Microsoft Entra Connect version 1.1.
 - Previously, Password Synchronization was a pre-requisite for enabling Pass-through Authentication. When you set the user sign-in method as *Pass-through Authentication*, the wizard would enable both Pass-through Authentication and Password Synchronization. Recently, Password Synchronization was removed as a pre-requisite. As part of Microsoft Entra Connect version 1.1.557.0, a change was made to Microsoft Entra Connect to not enable Password Synchronization when you set the user sign-in method as *Pass-through Authentication*. However, the change was only applied to Microsoft Entra Connect installation. With this fix, the same change is also applied to the *Change user sign-in* task.
 - Note that the same issue also occurs if you try to enable/disable Seamless single sign-on. Specifically, you have an existing Microsoft Entra Connect deployment with Password Synchronization disabled and the user sign-in method is already configured as *Pass-through Authentication*. Using the *Change user sign-in* task, you try to check/uncheck the *Enable Seamless single sign-on* option while the user sign-in method remains configured as "Pass-through Authentication". When the change is applied, the wizard enables Password Synchronization. With this fix, the wizard no longer enables Password Synchronization.
 - Fixed an issue that caused Microsoft Entra Connect upgrade to fail with error "*Unable to upgrade the Synchronization Service*". Further, the Synchronization Service can no longer start with event error "*The service was unable to start because the version of the database is newer than the version of the binaries installed*". The issue occurs when the administrator performing the upgrade doesn't have sysadmin privilege to the SQL server that is being used by Microsoft Entra Connect. With this fix, Microsoft Entra Connect only requires the administrator to have db\_owner privilege to the ADSync database during upgrade.
-- Fixed a Microsoft Entra Connect Upgrade issue that affected customers who have enabled [Seamless single sign-on](how-to-connect-sso). After Microsoft Entra Connect is upgraded, Seamless single sign-on incorrectly appears as disabled in Microsoft Entra Connect wizard, even though the feature remains enabled and fully functional. With this fix, the feature now appears correctly as enabled in the wizard.
+- Fixed a Microsoft Entra Connect Upgrade issue that affected customers who have enabled [Seamless single sign-on](how-to-connect-sso.md). After Microsoft Entra Connect is upgraded, Seamless single sign-on incorrectly appears as disabled in Microsoft Entra Connect wizard, even though the feature remains enabled and fully functional. With this fix, the feature now appears correctly as enabled in the wizard.
 - Fixed an issue that caused Microsoft Entra Connect wizard to always show the “*Configure Source Anchor*” prompt on the *Ready to Configure* page, even if no changes related to Source Anchor were made.
 - When performing manual in-place upgrade of Microsoft Entra Connect, the customer is required to provide the Global Administrator credentials of the corresponding Microsoft Entra tenant. Previously, upgrade could proceed even though the Global Administrator's credentials belonged to a different Microsoft Entra tenant. While upgrade appears to complete successfully, certain configurations aren't correctly persisted with the upgrade. With this change, the wizard prevents the upgrade from proceeding if the credentials provided don't match the Microsoft Entra tenant.
 - Removed redundant logic that unnecessarily restarted Microsoft Entra Connect Health service at the beginning of a manual upgrade.
@@ -684,7 +684,7 @@ There's a known compatibility issue between Microsoft Entra Connect version 1.1.
 
 Note
 
-Note: The Synchronization Service has a WMI interface that lets you develop your own custom scheduler. This interface is now deprecated and will be removed from future versions of Microsoft Entra Connect shipped after June 30, 2018. Customers who want to customize synchronization schedule should use the [built-in scheduler](how-to-connect-sync-feature-scheduler).
+Note: The Synchronization Service has a WMI interface that lets you develop your own custom scheduler. This interface is now deprecated and will be removed from future versions of Microsoft Entra Connect shipped after June 30, 2018. Customers who want to customize synchronization schedule should use the [built-in scheduler](how-to-connect-sync-feature-scheduler.md).
 
 #### Fixed issues
 
@@ -700,7 +700,7 @@ Note: The Synchronization Service has a WMI interface that lets you develop your
 
 #### Fixed issue
 
-- Fixed an issue related to the use of [ms-DS-ConsistencyGuid as Source Anchor](plan-connect-design-concepts#using-ms-ds-consistencyguid-as-sourceanchor) feature. This issue affects customers who have configured *Federation with AD FS* as the user sign-in method. When you execute *Configure Source Anchor* task in the wizard, Microsoft Entra Connect switches to using \*ms-DS-ConsistencyGuid as source attribute for immutableId. As part of this change, Microsoft Entra Connect attempts to update the claim rules for ImmutableId in AD FS. However, this step failed because Microsoft Entra Connect didn't have the administrator credentials required to configure AD FS. With this fix, Microsoft Entra Connect now prompts you to enter the administrator credentials for AD FS when you execute the *Configure Source Anchor* task.
+- Fixed an issue related to the use of [ms-DS-ConsistencyGuid as Source Anchor](plan-connect-design-concepts.md#using-ms-ds-consistencyguid-as-sourceanchor) feature. This issue affects customers who have configured *Federation with AD FS* as the user sign-in method. When you execute *Configure Source Anchor* task in the wizard, Microsoft Entra Connect switches to using \*ms-DS-ConsistencyGuid as source attribute for immutableId. As part of this change, Microsoft Entra Connect attempts to update the claim rules for ImmutableId in AD FS. However, this step failed because Microsoft Entra Connect didn't have the administrator credentials required to configure AD FS. With this fix, Microsoft Entra Connect now prompts you to enter the administrator credentials for AD FS when you execute the *Configure Source Anchor* task.
 
 ## 1.1.614.0
 
@@ -711,11 +711,11 @@ Status: September 05 2017
 #### Known issues
 
 - There's a known issue that is causing Microsoft Entra Connect upgrade to fail with error "*Unable to upgrade the Synchronization Service*". Further, the Synchronization Service can no longer start with event error "*The service was unable to start because the version of the database is newer than the version of the binaries installed*". The issue occurs when the administrator performing the upgrade doesn't have sysadmin privilege to the SQL server that is being used by Microsoft Entra Connect. Dbo permissions aren't sufficient.
-- There's a known issue with Microsoft Entra Connect Upgrade that is affecting customers who have enabled [Seamless single sign-on](how-to-connect-sso). After Microsoft Entra Connect is upgraded, the feature appears as disabled in the wizard, even though the feature remains enabled. A fix for this issue will be provided in future release. Customers who are concerned about this display issue can manually fix it by enabling Seamless single sign-on in the wizard.
+- There's a known issue with Microsoft Entra Connect Upgrade that is affecting customers who have enabled [Seamless single sign-on](how-to-connect-sso.md). After Microsoft Entra Connect is upgraded, the feature appears as disabled in the wizard, even though the feature remains enabled. A fix for this issue will be provided in future release. Customers who are concerned about this display issue can manually fix it by enabling Seamless single sign-on in the wizard.
 
 #### Fixed issues
 
-- Fixed an issue that prevented Microsoft Entra Connect from updating the claims rules in on-premises AD FS while enabling the [ms-DS-ConsistencyGuid as Source Anchor](plan-connect-design-concepts#using-ms-ds-consistencyguid-as-sourceanchor) feature. The issue occurs if you try to enable the feature for an existing Microsoft Entra Connect deployment that has AD FS configured as the sign-in method. The issue occurs because the wizard doesn't prompt for ADFS credentials before trying to update the claims rules in AD FS.
+- Fixed an issue that prevented Microsoft Entra Connect from updating the claims rules in on-premises AD FS while enabling the [ms-DS-ConsistencyGuid as Source Anchor](plan-connect-design-concepts.md#using-ms-ds-consistencyguid-as-sourceanchor) feature. The issue occurs if you try to enable the feature for an existing Microsoft Entra Connect deployment that has AD FS configured as the sign-in method. The issue occurs because the wizard doesn't prompt for ADFS credentials before trying to update the claims rules in AD FS.
 - Fixed an issue that caused Microsoft Entra Connect to fail installation if the on-premises AD forest has NTLM disabled. The issue is due to Microsoft Entra Connect wizard not providing fully qualified credentials when creating the security contexts required for Kerberos authentication. This causes Kerberos authentication to fail and Microsoft Entra Connect wizard to fall back to using NTLM.
 
 ### Microsoft Entra Connect Sync
@@ -733,7 +733,7 @@ Status: September 05 2017
 #### New features and improvements
 
 - Added a Troubleshoot task to Microsoft Entra Connect wizard under Additional Tasks. Customers can leverage this task to troubleshoot issues related to password synchronization and collect general diagnostics. In the future, the Troubleshoot task will be extended to include other directory synchronization-related issues.
-- Microsoft Entra Connect now supports a new installation mode called **Use Existing Database**. This installation mode allows customers to install Microsoft Entra Connect that specifies an existing ADSync database. For more information about this feature, refer to article [Use an existing database](how-to-connect-install-existing-database).
+- Microsoft Entra Connect now supports a new installation mode called **Use Existing Database**. This installation mode allows customers to install Microsoft Entra Connect that specifies an existing ADSync database. For more information about this feature, refer to article [Use an existing database](how-to-connect-install-existing-database.md).
 - For improved security, Microsoft Entra Connect now defaults to using TLS1.2 to connect to Microsoft Entra ID for directory synchronization. Previously, the default was TLS1.0.
 - When Microsoft Entra Connect Password Synchronization Agent starts up, it tries to connect to Microsoft Entra well-known endpoint for password synchronization. Upon successful connection, it's redirected to a region-specific endpoint. Previously, the Password Synchronization Agent caches the region-specific endpoint until it's restarted. Now, the agent clears the cache and retries with the well-known endpoint if it encounters connection issue with the region-specific endpoint. This change ensures that password synchronization can failover to a different region-specific endpoint when the cached region-specific endpoint is no longer available.
 - To synchronize changes from an on-premises AD forest, an AD DS account is required. You can either (i) create the AD DS account yourself and provide its credential to Microsoft Entra Connect, or (ii) provide an Enterprise Admin's credentials and let Microsoft Entra Connect create the AD DS account for you. Previously, (i) is the default option in the Microsoft Entra Connect wizard. Now, (ii) is the default option.
@@ -760,7 +760,7 @@ Status: September 05 2017
 
 #### Fixed issues
 
-- Fixed an issue that caused Microsoft Entra Connect wizard to return an error if you try to enable [Seamless single sign-on](how-to-connect-sso). The error message is *“Configuration of Microsoft Entra Connect Authentication Agent failed.”* This issue affects existing customers who had manually upgraded the preview version of the Authentication Agents for [Pass-through Authentication](how-to-connect-sso) based on the steps described in this [article](how-to-connect-pta-upgrade-preview-authentication-agents).
+- Fixed an issue that caused Microsoft Entra Connect wizard to return an error if you try to enable [Seamless single sign-on](how-to-connect-sso.md). The error message is *“Configuration of Microsoft Entra Connect Authentication Agent failed.”* This issue affects existing customers who had manually upgraded the preview version of the Authentication Agents for [Pass-through Authentication](how-to-connect-sso.md) based on the steps described in this [article](how-to-connect-pta-upgrade-preview-authentication-agents.md).
 
 ## 1.1.561.0
 
@@ -772,17 +772,17 @@ Status: July 23 2017
 
 - Fixed an issue that caused the out-of-box synchronization rule “Out to AD - User ImmutableId” to be removed:
 - The issue occurs when Microsoft Entra Connect is upgraded, or when the task option *Update Synchronization Configuration* in the Microsoft Entra Connect wizard is used to update Microsoft Entra Connect synchronization configuration.
-- This synchronization rule is applicable to customers who have enabled the [ms-DS-ConsistencyGuid as Source Anchor feature](plan-connect-design-concepts#using-ms-ds-consistencyguid-as-sourceanchor). This feature was introduced in version 1.1.524.0 and after. When the synchronization rule is removed, Microsoft Entra Connect can no longer populate on-premises AD ms-DS-ConsistencyGuid attribute with the ObjectGuid attribute value. It doesn't prevent new users from being provisioned into Microsoft Entra ID.
+- This synchronization rule is applicable to customers who have enabled the [ms-DS-ConsistencyGuid as Source Anchor feature](plan-connect-design-concepts.md#using-ms-ds-consistencyguid-as-sourceanchor). This feature was introduced in version 1.1.524.0 and after. When the synchronization rule is removed, Microsoft Entra Connect can no longer populate on-premises AD ms-DS-ConsistencyGuid attribute with the ObjectGuid attribute value. It doesn't prevent new users from being provisioned into Microsoft Entra ID.
 - The fix ensures that the synchronization rule will no longer be removed during upgrade, or during configuration change, as long as the feature is enabled. For existing customers who have been affected by this issue, the fix also ensures that the synchronization rule is added back after upgrading to this version of Microsoft Entra Connect.
 - Fixed an issue that causes out-of-box synchronization rules to have precedence value that is less than 100:
 - In general, precedence values 0 - 99 are reserved for custom synchronization rules. During upgrade, the precedence values for out-of-box synchronization rules are updated to accommodate sync rule changes. Due to this issue, out-of-box synchronization rules may be assigned precedence value that is less than 100.
 - The fix prevents the issue from occurring during upgrade. However, it doesn't restore the precedence values for existing customers who have been affected by the issue. A separate fix will be provided in the future to help with the restoration.
-- Fixed an issue where the [Domain and OU Filtering screen](how-to-connect-install-custom#domain-and-ou-filtering) in the Microsoft Entra Connect wizard is showing *Sync all domains and OUs* option as selected, even though OU-based filtering is enabled.
-- Fixed an issue that caused the [Configure Directory Partitions screen](how-to-connect-sync-configure-filtering#organizational-unitbased-filtering) in the Synchronization Service Manager to return an error if the *Refresh* button is clicked. The error message is *“An error was encountered while refreshing domains: Unable to cast object of type ‘System.Collections.ArrayList’ to type ‘Microsoft.DirectoryServices.MetadirectoryServices.UI.PropertySheetBase.MaPropertyPages.PartitionObject.”* The error occurs when new AD domain has been added to an existing AD forest and you're trying to update Microsoft Entra Connect using the Refresh button.
+- Fixed an issue where the [Domain and OU Filtering screen](how-to-connect-install-custom.md#domain-and-ou-filtering) in the Microsoft Entra Connect wizard is showing *Sync all domains and OUs* option as selected, even though OU-based filtering is enabled.
+- Fixed an issue that caused the [Configure Directory Partitions screen](how-to-connect-sync-configure-filtering.md#organizational-unitbased-filtering) in the Synchronization Service Manager to return an error if the *Refresh* button is clicked. The error message is *“An error was encountered while refreshing domains: Unable to cast object of type ‘System.Collections.ArrayList’ to type ‘Microsoft.DirectoryServices.MetadirectoryServices.UI.PropertySheetBase.MaPropertyPages.PartitionObject.”* The error occurs when new AD domain has been added to an existing AD forest and you're trying to update Microsoft Entra Connect using the Refresh button.
 
 #### New features and improvements
 
-- [Automatic Upgrade feature](how-to-connect-install-automatic-upgrade) has been expanded to support customers with the following configurations:
+- [Automatic Upgrade feature](how-to-connect-install-automatic-upgrade.md) has been expanded to support customers with the following configurations:
 - You have enabled the device writeback feature.
 - You have enabled the group writeback feature.
 - The installation isn't an Express settings or a DirSync upgrade.
@@ -794,7 +794,7 @@ Status: July 23 2017
 
 Note
 
-The scope expansion of the Automatic Upgrade feature affects customers with Microsoft Entra Connect build 1.1.105.0 and after. If you don't want your Microsoft Entra Connect server to be automatically upgraded, you must run following cmdlet on your Microsoft Entra Connect server: `Set-ADSyncAutoUpgrade -AutoUpgradeState disabled`. For more information about enabling/disabling Automatic Upgrade, refer to article [Microsoft Entra Connect: Automatic upgrade](how-to-connect-install-automatic-upgrade).
+The scope expansion of the Automatic Upgrade feature affects customers with Microsoft Entra Connect build 1.1.105.0 and after. If you don't want your Microsoft Entra Connect server to be automatically upgraded, you must run following cmdlet on your Microsoft Entra Connect server: `Set-ADSyncAutoUpgrade -AutoUpgradeState disabled`. For more information about enabling/disabling Automatic Upgrade, refer to article [Microsoft Entra Connect: Automatic upgrade](how-to-connect-install-automatic-upgrade.md).
 
 ## 1.1.558.0
 
@@ -804,13 +804,13 @@ Status: won't be released. Changes in this build are included in version 1.1.561
 
 #### Fixed issue
 
-- Fixed an issue that caused the out-of-box synchronization rule “Out to AD - User ImmutableId” to be removed when OU-based filtering configuration is updated. This synchronization rule is required for the [ms-DS-ConsistencyGuid as Source Anchor feature](plan-connect-design-concepts#using-ms-ds-consistencyguid-as-sourceanchor).
-- Fixed an issue where the [Domain and OU Filtering screen](how-to-connect-install-custom#domain-and-ou-filtering) in the Microsoft Entra Connect wizard is showing *Sync all domains and OUs* option as selected, even though OU-based filtering is enabled.
-- Fixed an issue that caused the [Configure Directory Partitions screen](how-to-connect-sync-configure-filtering#organizational-unitbased-filtering) in the Synchronization Service Manager to return an error if the *Refresh* button is clicked. The error message is *“An error was encountered while refreshing domains: Unable to cast object of type ‘System.Collections.ArrayList’ to type ‘Microsoft.DirectoryServices.MetadirectoryServices.UI.PropertySheetBase.MaPropertyPages.PartitionObject.”* The error occurs when new AD domain has been added to an existing AD forest and you're trying to update Microsoft Entra Connect using the Refresh button.
+- Fixed an issue that caused the out-of-box synchronization rule “Out to AD - User ImmutableId” to be removed when OU-based filtering configuration is updated. This synchronization rule is required for the [ms-DS-ConsistencyGuid as Source Anchor feature](plan-connect-design-concepts.md#using-ms-ds-consistencyguid-as-sourceanchor).
+- Fixed an issue where the [Domain and OU Filtering screen](how-to-connect-install-custom.md#domain-and-ou-filtering) in the Microsoft Entra Connect wizard is showing *Sync all domains and OUs* option as selected, even though OU-based filtering is enabled.
+- Fixed an issue that caused the [Configure Directory Partitions screen](how-to-connect-sync-configure-filtering.md#organizational-unitbased-filtering) in the Synchronization Service Manager to return an error if the *Refresh* button is clicked. The error message is *“An error was encountered while refreshing domains: Unable to cast object of type ‘System.Collections.ArrayList’ to type ‘Microsoft.DirectoryServices.MetadirectoryServices.UI.PropertySheetBase.MaPropertyPages.PartitionObject.”* The error occurs when new AD domain has been added to an existing AD forest and you're trying to update Microsoft Entra Connect using the Refresh button.
 
 #### New features and improvements
 
-- [Automatic Upgrade feature](how-to-connect-install-automatic-upgrade) has been expanded to support customers with the following configurations:
+- [Automatic Upgrade feature](how-to-connect-install-automatic-upgrade.md) has been expanded to support customers with the following configurations:
 - You have enabled the device writeback feature.
 - You have enabled the group writeback feature.
 - The installation isn't an Express settings or a DirSync upgrade.
@@ -822,7 +822,7 @@ Status: won't be released. Changes in this build are included in version 1.1.561
 
 Note
 
-The scope expansion of the Automatic Upgrade feature affects customers with Microsoft Entra Connect build 1.1.105.0 and after. If you don't want your Microsoft Entra Connect server to be automatically upgraded, you must run following cmdlet on your Microsoft Entra Connect server: `Set-ADSyncAutoUpgrade -AutoUpgradeState disabled`. For more information about enabling/disabling Automatic Upgrade, refer to article [Microsoft Entra Connect: Automatic upgrade](how-to-connect-install-automatic-upgrade).
+The scope expansion of the Automatic Upgrade feature affects customers with Microsoft Entra Connect build 1.1.105.0 and after. If you don't want your Microsoft Entra Connect server to be automatically upgraded, you must run following cmdlet on your Microsoft Entra Connect server: `Set-ADSyncAutoUpgrade -AutoUpgradeState disabled`. For more information about enabling/disabling Automatic Upgrade, refer to article [Microsoft Entra Connect: Automatic upgrade](how-to-connect-install-automatic-upgrade.md).
 
 ## 1.1.557.0
 
@@ -840,7 +840,7 @@ This build isn't available to customers through the Microsoft Entra Connect Auto
 
 #### New features and improvements
 
-- Password writeback is now available for preview with Microsoft Azure Government cloud and Microsoft Cloud Germany. For more information about Microsoft Entra Connect support for the different service instances, refer to article [Microsoft Entra Connect: Special considerations for instances](reference-connect-instances).
+- Password writeback is now available for preview with Microsoft Azure Government cloud and Microsoft Cloud Germany. For more information about Microsoft Entra Connect support for the different service instances, refer to article [Microsoft Entra Connect: Special considerations for instances](reference-connect-instances.md).
 - The Initialize-ADSyncDomainJoinedComputerSync cmdlet now has a new optional parameter named AzureADDomain. This parameter lets you specify which verified domain to be used for configuring the service connection point.
 
 ### Pass-through Authentication
@@ -856,13 +856,13 @@ Status: June 2017
 
 Important
 
-There are schema and sync rule changes introduced in this build. Microsoft Entra Connect Synchronization Service will trigger Full Import and Full Synchronization steps after upgrade. Details of the changes are described below. To temporarily defer Full Import and Full Synchronization steps after upgrade, refer to article [How to defer full synchronization after upgrade](how-to-upgrade-previous-version#how-to-defer-full-synchronization-after-upgrade).
+There are schema and sync rule changes introduced in this build. Microsoft Entra Connect Synchronization Service will trigger Full Import and Full Synchronization steps after upgrade. Details of the changes are described below. To temporarily defer Full Import and Full Synchronization steps after upgrade, refer to article [How to defer full synchronization after upgrade](how-to-upgrade-previous-version.md#how-to-defer-full-synchronization-after-upgrade).
 
 ### Microsoft Entra Connect Sync
 
 #### Known issue
 
-- There's an issue that affects customers who are using [OU-based filtering](how-to-connect-sync-configure-filtering#organizational-unitbased-filtering) with Microsoft Entra Connect Sync. When you navigate to the [Domain and OU Filtering page](how-to-connect-install-custom#domain-and-ou-filtering) in the Microsoft Entra Connect wizard, the following behavior is expected:
+- There's an issue that affects customers who are using [OU-based filtering](how-to-connect-sync-configure-filtering.md#organizational-unitbased-filtering) with Microsoft Entra Connect Sync. When you navigate to the [Domain and OU Filtering page](how-to-connect-install-custom.md#domain-and-ou-filtering) in the Microsoft Entra Connect wizard, the following behavior is expected:
 - If OU-based filtering is enabled, the **Sync selected domains and OUs** option is selected.
 - Otherwise, the **Sync all domains and OUs** option is selected.
 
@@ -870,24 +870,24 @@ The issue that arises is that the **Sync all domains and OUs option** is always 
 
 #### Fixed issues
 
-- Fixed an issue with Password writeback that allows a Microsoft Entra Administrator to reset the password of an on-premises AD privileged user account. The issue occurs when Microsoft Entra Connect is granted the Reset Password permission over the privileged account. The issue is addressed in this version of Microsoft Entra Connect by not allowing a Microsoft Entra Administrator to reset the password of an arbitrary on-premises AD privileged user account unless the administrator is the owner of that account. For more information, refer to [Security Advisory 4033453](/en-us/security-updates/SecurityAdvisories/2017/4033453).
-- Fixed an issue related to the [ms-DS-ConsistencyGuid as Source Anchor](plan-connect-design-concepts#using-ms-ds-consistencyguid-as-sourceanchor) feature where Microsoft Entra Connect doesn't writeback to on-premises AD ms-DS-ConsistencyGuid attribute. The issue occurs when there are multiple on-premises AD forests added to Microsoft Entra Connect and the *User identities exist across multiple directories option* is selected. When such configuration is used, the resultant synchronization rules don't populate the sourceAnchorBinary attribute in the Metaverse. The sourceAnchorBinary attribute is used as the source attribute for ms-DS-ConsistencyGuid attribute. As a result, writeback to the ms-DSConsistencyGuid attribute doesn't occur. To fix the issue, following sync rules have been updated to ensure that the sourceAnchorBinary attribute in the Metaverse is always populated:
+- Fixed an issue with Password writeback that allows a Microsoft Entra Administrator to reset the password of an on-premises AD privileged user account. The issue occurs when Microsoft Entra Connect is granted the Reset Password permission over the privileged account. The issue is addressed in this version of Microsoft Entra Connect by not allowing a Microsoft Entra Administrator to reset the password of an arbitrary on-premises AD privileged user account unless the administrator is the owner of that account. For more information, refer to [Security Advisory 4033453](https://learn.microsoft.com/en-us/security-updates/SecurityAdvisories/2017/4033453).
+- Fixed an issue related to the [ms-DS-ConsistencyGuid as Source Anchor](plan-connect-design-concepts.md#using-ms-ds-consistencyguid-as-sourceanchor) feature where Microsoft Entra Connect doesn't writeback to on-premises AD ms-DS-ConsistencyGuid attribute. The issue occurs when there are multiple on-premises AD forests added to Microsoft Entra Connect and the *User identities exist across multiple directories option* is selected. When such configuration is used, the resultant synchronization rules don't populate the sourceAnchorBinary attribute in the Metaverse. The sourceAnchorBinary attribute is used as the source attribute for ms-DS-ConsistencyGuid attribute. As a result, writeback to the ms-DSConsistencyGuid attribute doesn't occur. To fix the issue, following sync rules have been updated to ensure that the sourceAnchorBinary attribute in the Metaverse is always populated:
 - In from AD - InetOrgPerson AccountEnabled.xml
 - In from AD - InetOrgPerson Common.xml
 - In from AD - User AccountEnabled.xml
 - In from AD - User Common.xml
 - In from AD - User Join SOAInAAD.xml
-- Previously, even if the [ms-DS-ConsistencyGuid as Source Anchor](plan-connect-design-concepts#using-ms-ds-consistencyguid-as-sourceanchor) feature isn’t enabled, the “Out to AD – User ImmutableId” synchronization rule is still added to Microsoft Entra Connect. The effect is benign and doesn't cause writeback of ms-DS-ConsistencyGuid attribute to occur. To avoid confusion, logic has been added to ensure that the sync rule is only added when the feature is enabled.
+- Previously, even if the [ms-DS-ConsistencyGuid as Source Anchor](plan-connect-design-concepts.md#using-ms-ds-consistencyguid-as-sourceanchor) feature isn’t enabled, the “Out to AD – User ImmutableId” synchronization rule is still added to Microsoft Entra Connect. The effect is benign and doesn't cause writeback of ms-DS-ConsistencyGuid attribute to occur. To avoid confusion, logic has been added to ensure that the sync rule is only added when the feature is enabled.
 - Fixed an issue that caused password hash synchronization to fail with error event 611. This issue occurs after one or more domain controllers have been removed from on-premises AD. At the end of each password synchronization cycle, the synchronization cookie issued by on-premises AD contains Invocation IDs of the removed domain controllers with USN (Update Sequence Number) value of 0. The Password Synchronization Manager is unable to persist synchronization cookie containing USN value of 0 and fails with error event 611. During the next synchronization cycle, the Password Synchronization Manager reuses the last persisted synchronization cookie that doesn't contain USN value of 0. This causes the same password changes to be resynchronized. With this fix, the Password Synchronization Manager persists the synchronization cookie correctly.
 - Previously, even if Automatic Upgrade has been disabled using the Set-ADSyncAutoUpgrade cmdlet, the Automatic Upgrade process continues to check for upgrade periodically, and relies on the downloaded installer to honor disablement. With this fix, the Automatic Upgrade process no longer checks for upgrade periodically. The fix is automatically applied when upgrade installer for this Microsoft Entra Connect version is executed once.
 
 #### New features and improvements
 
-- Previously, the [ms-DS-ConsistencyGuid as Source Anchor](plan-connect-design-concepts#using-ms-ds-consistencyguid-as-sourceanchor) feature was available to new deployments only. Now, it's available to existing deployments. More specifically:
+- Previously, the [ms-DS-ConsistencyGuid as Source Anchor](plan-connect-design-concepts.md#using-ms-ds-consistencyguid-as-sourceanchor) feature was available to new deployments only. Now, it's available to existing deployments. More specifically:
 - To access the feature, start the Microsoft Entra Connect wizard and choose the *Update Source Anchor* option.
 - This option is only visible to existing deployments that are using objectGuid as sourceAnchor attribute.
 - When configuring the option, the wizard validates the state of the ms-DS-ConsistencyGuid attribute in your on-premises Active Directory. If the attribute isn't configured on any user object in the directory, the wizard uses the ms-DS-ConsistencyGuid as the sourceAnchor attribute. If the attribute is configured on one or more user objects in the directory, the wizard concludes the attribute is being used by other applications and isn't suitable as sourceAnchor attribute and doesn't permit the Source Anchor change to proceed. If you're certain that the attribute isn't used by existing applications, you need to contact Support for information on how to suppress the error.
-- Specific to **userCertificate** attribute on Device objects, Microsoft Entra Connect now looks for certificates values required for [Connecting domain-joined devices to Microsoft Entra ID for Windows 10 experience](../../devices/hybrid-join-plan) and filters out the rest before synchronizing to Microsoft Entra ID. To enable this behavior, the out-of-box sync rule “Out to Microsoft Entra ID - Device Join SOAInAD” has been updated.
+- Specific to **userCertificate** attribute on Device objects, Microsoft Entra Connect now looks for certificates values required for [Connecting domain-joined devices to Microsoft Entra ID for Windows 10 experience](../../devices/hybrid-join-plan.md) and filters out the rest before synchronizing to Microsoft Entra ID. To enable this behavior, the out-of-box sync rule “Out to Microsoft Entra ID - Device Join SOAInAD” has been updated.
 - Microsoft Entra Connect now supports writeback of Exchange Online **cloudPublicDelegates** attribute to on-premises AD **publicDelegates** attribute. This enables the scenario where an Exchange Online mailbox can be granted SendOnBehalfTo rights to users with on-premises Exchange mailbox. To support this feature, a new out-of-box sync rule “Out to AD – User Exchange Hybrid PublicDelegates writeback” has been added. This sync rule is only added to Microsoft Entra Connect when Exchange Hybrid feature is enabled.
 - Microsoft Entra Connect now supports synchronizing the **altRecipient** attribute from Microsoft Entra ID. To support this change, following out-of-box sync rules have been updated to include the required attribute flow:
 - In from AD – User Exchange
@@ -1007,8 +1007,8 @@ Microsoft Entra Connect Sync
 - AD attribute **photo** has been removed from default sync rule set.
 - Added **preferredDataLocation** to the Metaverse schema and Microsoft Entra Connector schema. Customers who want to update either attributes in Microsoft Entra ID can implement custom sync rules to do so.
 - Added **userType** to the Metaverse schema and Microsoft Entra Connector schema. Customers who want to update either attributes in Microsoft Entra ID can implement custom sync rules to do so.
-- Microsoft Entra Connect now automatically enables the use of ConsistencyGuid attribute as the Source Anchor attribute for on-premises AD objects. Further, Microsoft Entra Connect populates the ConsistencyGuid attribute with the objectGuid attribute value if it's empty. This feature is applicable to new deployment only. To find out more about this feature, refer to article section [Microsoft Entra Connect: Design concepts - Using ms-DS-ConsistencyGuid as sourceAnchor](plan-connect-design-concepts#using-ms-ds-consistencyguid-as-sourceanchor).
-- New troubleshooting cmdlet Invoke-ADSyncDiagnostics has been added to help diagnose Password Hash Synchronization related issues. For information about using the cmdlet, refer to article [Troubleshoot password hash synchronization with Microsoft Entra Connect Sync](tshoot-connect-password-hash-synchronization).
+- Microsoft Entra Connect now automatically enables the use of ConsistencyGuid attribute as the Source Anchor attribute for on-premises AD objects. Further, Microsoft Entra Connect populates the ConsistencyGuid attribute with the objectGuid attribute value if it's empty. This feature is applicable to new deployment only. To find out more about this feature, refer to article section [Microsoft Entra Connect: Design concepts - Using ms-DS-ConsistencyGuid as sourceAnchor](plan-connect-design-concepts.md#using-ms-ds-consistencyguid-as-sourceanchor).
+- New troubleshooting cmdlet Invoke-ADSyncDiagnostics has been added to help diagnose Password Hash Synchronization related issues. For information about using the cmdlet, refer to article [Troubleshoot password hash synchronization with Microsoft Entra Connect Sync](tshoot-connect-password-hash-synchronization.md).
 - Microsoft Entra Connect now supports synchronizing Mail-Enabled Public Folder objects from on-premises AD to Microsoft Entra ID. You can enable the feature using Microsoft Entra Connect wizard under Optional Features. To find out more about this feature, refer to article [Office 365 Directory Based Edge Blocking support for on-premises Mail Enabled Public Folders](https://techcommunity.microsoft.com/t5/exchange/office-365-directory-based-edge-blocking-support-for-on-premises/m-p/74218).
 - Microsoft Entra Connect requires an AD DS account to synchronize from on-premises AD. Previously, if you installed Microsoft Entra Connect using the Express mode, you could provide the credentials of an Enterprise Admin account and Microsoft Entra Connect would create the AD DS account required. However, for a custom installation and adding forests to an existing deployment, you were required to provide the AD DS account instead. Now, you also have the option to provide the credentials of an Enterprise Admin account during a custom installation and let Microsoft Entra Connect create the AD DS account required.
 - Microsoft Entra Connect now supports SQL AOA. You must enable SQL AOA before installing Microsoft Entra Connect. During installation, Microsoft Entra Connect detects whether the SQL instance provided is enabled for SQL AOA or not. If SQL AOA is enabled, Microsoft Entra Connect further figures out if SQL AOA is configured to use synchronous replication or asynchronous replication. When setting up the Availability Group Listener, it's recommended that you set the RegisterAllProvidersIP property to 0. This recommendation is because Microsoft Entra Connect currently uses SQL Native Client to connect to SQL and SQL Native Client doesn't support the use of MultiSubNetFailover property.
@@ -1074,7 +1074,7 @@ Microsoft Entra Connect Sync
 - On your Microsoft Entra tenant, there's a service configuration which indicates whether Password Synchronization feature is enabled for your tenant or not. Previously, it's easy for the service configuration to be incorrectly configured by Microsoft Entra Connect when you have an active and a staging server. Now, Microsoft Entra Connect will attempt to keep the service configuration consistent with your active Microsoft Entra Connect server only.
 - Microsoft Entra Connect wizard now detects and returns a warning if on-premises AD doesn't have AD Recycle Bin enabled.
 - Previously, Export to Microsoft Entra ID times out and fails if the combined size of the objects in the batch exceeds certain threshold. Now, the Synchronization Service will reattempt to resend the objects in separate, smaller batches if the issue is encountered.
-- The Synchronization Service Key Management application has been removed from Windows Start Menu. Management of encryption key will continue to be supported through command-line interface using miiskmu.exe. For information about managing encryption key, refer to article [Abandoning the Microsoft Entra Connect Sync encryption key](how-to-connect-sync-change-serviceacct-pass#abandoning-the-adsync-service-account-encryption-key).
+- The Synchronization Service Key Management application has been removed from Windows Start Menu. Management of encryption key will continue to be supported through command-line interface using miiskmu.exe. For information about managing encryption key, refer to article [Abandoning the Microsoft Entra Connect Sync encryption key](how-to-connect-sync-change-serviceacct-pass.md#abandoning-the-adsync-service-account-encryption-key).
 - Previously, if you change the Microsoft Entra Connect Sync service account password, the Synchronization Service won't be able start correctly until you have abandoned the encryption key and reinitialized the Microsoft Entra Connect Sync service account password. Now, this process is no longer required.
 
 Desktop SSO
@@ -1145,7 +1145,7 @@ Released: December 2016
 
 **Known issue:**
 
-- The issuerid claim rule for AD FS is missing in this build. The issuerid claim rule is required if you're federating multiple domains with Microsoft Entra ID. If you're using Microsoft Entra Connect to manage your on-premises AD FS deployment, upgrading to this build removes the existing issuerid claim rule from your AD FS configuration. You can work-around the issue by adding the issuerid claim rule after the installation/upgrade. For details on adding the issuerid claim rule, refer to this article on [Multiple domain support for federating with Microsoft Entra ID](how-to-connect-install-multiple-domains).
+- The issuerid claim rule for AD FS is missing in this build. The issuerid claim rule is required if you're federating multiple domains with Microsoft Entra ID. If you're using Microsoft Entra Connect to manage your on-premises AD FS deployment, upgrading to this build removes the existing issuerid claim rule from your AD FS configuration. You can work-around the issue by adding the issuerid claim rule after the installation/upgrade. For details on adding the issuerid claim rule, refer to this article on [Multiple domain support for federating with Microsoft Entra ID](how-to-connect-install-multiple-domains.md).
 
 **Fixed issue:**
 
@@ -1161,7 +1161,7 @@ Released: December 2016
 
 **Known issues:**
 
-- The issuerid claim rule for AD FS is missing in this build. The issuerid claim rule is required if you're federating multiple domains with Microsoft Entra ID. If you're using Microsoft Entra Connect to manage your on-premises AD FS deployment, upgrading to this build removes the existing issuerid claim rule from your AD FS configuration. You can work-around the issue by adding the issuerid claim rule after installation/upgrade. For details on adding issuerid claim rule, refer to this article on [Multiple domain support for federating with Microsoft Entra ID](how-to-connect-install-multiple-domains).
+- The issuerid claim rule for AD FS is missing in this build. The issuerid claim rule is required if you're federating multiple domains with Microsoft Entra ID. If you're using Microsoft Entra Connect to manage your on-premises AD FS deployment, upgrading to this build removes the existing issuerid claim rule from your AD FS configuration. You can work-around the issue by adding the issuerid claim rule after installation/upgrade. For details on adding issuerid claim rule, refer to this article on [Multiple domain support for federating with Microsoft Entra ID](how-to-connect-install-multiple-domains.md).
 - Port 9090 must be open outbound to complete installation.
 
 **New features:**
@@ -1178,7 +1178,7 @@ Released: November 2016
 
 **Known issue:**
 
-- The issuerid claim rule for AD FS is missing in this build. The issuerid claim rule is required if you're federating multiple domains with Microsoft Entra ID. If you're using Microsoft Entra Connect to manage your on-premises AD FS deployment, upgrading to this build removes the existing issuerid claim rule from your AD FS configuration. You can work-around the issue by adding the issuerid claim rule after installation/upgrade. For details on adding issuerid claim rule, refer to this article on [Multiple domain support for federating with Microsoft Entra ID](how-to-connect-install-multiple-domains).
+- The issuerid claim rule for AD FS is missing in this build. The issuerid claim rule is required if you're federating multiple domains with Microsoft Entra ID. If you're using Microsoft Entra Connect to manage your on-premises AD FS deployment, upgrading to this build removes the existing issuerid claim rule from your AD FS configuration. You can work-around the issue by adding the issuerid claim rule after installation/upgrade. For details on adding issuerid claim rule, refer to this article on [Multiple domain support for federating with Microsoft Entra ID](how-to-connect-install-multiple-domains.md).
 
 **Fixed issues:**
 
@@ -1211,7 +1211,7 @@ Released: August 2016
 - Updated the Start-ADSyncSyncCycle cmdlet to indicate whether it's able to successfully start a new sync cycle or not.
 - Added the Stop-ADSyncSyncCycle cmdlet to terminate sync cycle and operation, which are currently in progress.
 - Updated the Stop-ADSyncScheduler cmdlet to terminate sync cycle and operation, which are currently in progress.
-- When configuring [Directory extensions](how-to-connect-sync-feature-directory-extensions) in Microsoft Entra Connect wizard, the Microsoft Entra attribute of type "Teletex string" can now be selected.
+- When configuring [Directory extensions](how-to-connect-sync-feature-directory-extensions.md) in Microsoft Entra Connect wizard, the Microsoft Entra attribute of type "Teletex string" can now be selected.
 
 ## 1.1.189.0
 
@@ -1220,7 +1220,7 @@ Released: June 2016
 **Fixed issues and improvements:**
 
 - Microsoft Entra Connect can now be installed on a FIPS-compliant server.
-- For password synchronization, see [Password hash sync and FIPS](how-to-connect-password-hash-synchronization#password-hash-synchronization-and-fips).
+- For password synchronization, see [Password hash sync and FIPS](how-to-connect-password-hash-synchronization.md#password-hash-synchronization-and-fips).
 - Fixed an issue where a NetBIOS name couldn't be resolved to the FQDN in the Active Directory Connector.
 
 ## 1.1.180.0
@@ -1230,8 +1230,8 @@ Released: May 2016
 **New features:**
 
 - Warns and helps you verify domains if you didn’t do it before running Microsoft Entra Connect.
-- Added support for [Microsoft Cloud Germany](reference-connect-instances#microsoft-cloud-germany).
-- Added support for the latest [Microsoft Azure Government cloud](reference-connect-instances#microsoft-azure-government) infrastructure with new URL requirements.
+- Added support for [Microsoft Cloud Germany](reference-connect-instances.md#microsoft-cloud-germany).
+- Added support for the latest [Microsoft Azure Government cloud](reference-connect-instances.md#microsoft-azure-government) infrastructure with new URL requirements.
 
 **Fixed issues and improvements:**
 
@@ -1246,9 +1246,9 @@ Released: April 2016
 
 **New features:**
 
-- Added support for multi-valued attributes to [Directory extensions](how-to-connect-sync-feature-directory-extensions).
-- Added support for more configuration variations for [automatic upgrade](how-to-connect-install-automatic-upgrade) to be considered eligible for upgrade.
-- Added some cmdlets for [custom scheduler](how-to-connect-sync-feature-scheduler#custom-scheduler).
+- Added support for multi-valued attributes to [Directory extensions](how-to-connect-sync-feature-directory-extensions.md).
+- Added support for more configuration variations for [automatic upgrade](how-to-connect-install-automatic-upgrade.md) to be considered eligible for upgrade.
+- Added some cmdlets for [custom scheduler](how-to-connect-sync-feature-scheduler.md#custom-scheduler).
 
 ## 1.1.119.0
 
@@ -1277,22 +1277,22 @@ Released: February 2016
 
 **New features:**
 
-- [Automatic upgrade](how-to-connect-install-automatic-upgrade) feature for Express settings customers.
+- [Automatic upgrade](how-to-connect-install-automatic-upgrade.md) feature for Express settings customers.
 - Support for the Hybrid Identity Administrator by using Microsoft Entra multifactor authentication and Privileged Identity Management in the installation wizard.
 - You need to allow your proxy to also allow traffic to `https://secure.aadcdn.microsoftonline-p.com` if you use multifactor authentication.
 - You need to add `https://secure.aadcdn.microsoftonline-p.com` to your trusted sites list for multifactor authentication to properly work.
 - Allow changing the user's sign-in method after initial installation.
-- Allow [Domain and OU filtering](how-to-connect-install-custom#domain-and-ou-filtering) in the installation wizard. This also allows connecting to forests where not all domains are available.
-- [Scheduler](how-to-connect-sync-feature-scheduler) is built in to the sync engine.
+- Allow [Domain and OU filtering](how-to-connect-install-custom.md#domain-and-ou-filtering) in the installation wizard. This also allows connecting to forests where not all domains are available.
+- [Scheduler](how-to-connect-sync-feature-scheduler.md) is built in to the sync engine.
 
 **Features promoted from preview to GA:**
 
-- [Device writeback](how-to-connect-device-writeback).
-- [Directory extensions](how-to-connect-sync-feature-directory-extensions).
+- [Device writeback](how-to-connect-device-writeback.md).
+- [Directory extensions](how-to-connect-sync-feature-directory-extensions.md).
 
 **New preview features:**
 
-- The new default sync cycle interval is 30 minutes. Used to be three hours for all earlier releases. Adds support to change the [scheduler](how-to-connect-sync-feature-scheduler) behavior.
+- The new default sync cycle interval is 30 minutes. Used to be three hours for all earlier releases. Adds support to change the [scheduler](how-to-connect-sync-feature-scheduler.md) behavior.
 
 **Fixed issues:**
 
@@ -1324,12 +1324,12 @@ Released: November 2015
 
 **New preview features:**
 
-- [Microsoft Entra Connect Health for sync](how-to-connect-health-sync).
+- [Microsoft Entra Connect Health for sync](how-to-connect-health-sync.md).
 - Support for [Microsoft Entra Domain Services](https://support.microsoft.com/account-billing/reset-your-work-or-school-password-using-security-info-23dde81f-08bb-4776-ba72-e6b72b9dda9e) password synchronization.
 
 **New supported scenario:**
 
-- Supports multiple on-premises Exchange organizations. For more information, see [Hybrid deployments with multiple Active Directory forests](/en-us/Exchange/hybrid-deployment/hybrid-with-multiple-forests).
+- Supports multiple on-premises Exchange organizations. For more information, see [Hybrid deployments with multiple Active Directory forests](https://learn.microsoft.com/en-us/Exchange/hybrid-deployment/hybrid-with-multiple-forests).
 
 **Fixed issues:**
 
@@ -1368,7 +1368,7 @@ Released: August 2015
 
 **Removed preview features:**
 
-- The preview feature [User writeback](how-to-connect-preview#user-writeback) was temporarily removed based on feedback from our preview customers. It will be added again later after we have addressed the provided feedback.
+- The preview feature [User writeback](how-to-connect-preview.md#user-writeback) was temporarily removed based on feedback from our preview customers. It will be added again later after we have addressed the provided feedback.
 
 ## 1.0.8641.0
 
@@ -1380,17 +1380,17 @@ Changed name from Azure AD Sync to Microsoft Entra Connect.
 
 **New features:**
 
-- [Express settings](how-to-connect-install-express) installation
-- Can [configure AD FS](how-to-connect-install-custom#configuring-federation-with-ad-fs)
-- Can [upgrade from DirSync](how-to-dirsync-upgrade-get-started)
-- [Prevent accidental deletes](how-to-connect-sync-feature-prevent-accidental-deletes)
-- Introduced [staging mode](how-to-connect-sync-staging-server)
+- [Express settings](how-to-connect-install-express.md) installation
+- Can [configure AD FS](how-to-connect-install-custom.md#configuring-federation-with-ad-fs)
+- Can [upgrade from DirSync](how-to-dirsync-upgrade-get-started.md)
+- [Prevent accidental deletes](how-to-connect-sync-feature-prevent-accidental-deletes.md)
+- Introduced [staging mode](how-to-connect-sync-staging-server.md)
 
 **New preview features:**
 
-- [User writeback](how-to-connect-preview#user-writeback)
-- [Device writeback](how-to-connect-device-writeback)
-- [Directory extensions](how-to-connect-preview)
+- [User writeback](how-to-connect-preview.md#user-writeback)
+- [Device writeback](how-to-connect-device-writeback.md)
+- [Directory extensions](how-to-connect-preview.md)
 
 ## 1.0.494.0501
 
@@ -1443,7 +1443,7 @@ Released: December 2014
 
 **New features:**
 
-- Password synchronization with attribute-based filtering is now supported. For more information, see [Password synchronization with filtering](how-to-connect-sync-configure-filtering).
+- Password synchronization with attribute-based filtering is now supported. For more information, see [Password synchronization with filtering](how-to-connect-sync-configure-filtering.md).
 - The ms-DS-ExternalDirectoryObjectID attribute is written back to Active Directory. This feature adds support for Microsoft 365 applications. It uses OAuth2 to access online and on-premises mailboxes in a Hybrid Exchange Deployment.
 
 **Fixed upgrade issues:**

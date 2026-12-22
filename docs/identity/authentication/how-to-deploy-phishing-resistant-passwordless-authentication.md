@@ -48,7 +48,7 @@ Determine the user personas relevant for your organization. This step is critica
 
 Microsoft recommends that you broadly deploy phishing-resistant passwordless authentication across your organization. We recommend you start your deployment with one of the user personas first.
 
-Microsoft recommends that you categorize your users based on these personas, and then place users into a Microsoft Entra ID group specifically for that user persona. These groups are used in later steps to [roll out credentials](how-to-deploy-phishing-resistant-passwordless-authentication#drive-usage-of-phishing-resistant-credentials) to different types of users, and when you begin to [enforce the use of phishing-resistant passwordless credentials](how-to-deploy-phishing-resistant-passwordless-authentication#step-4-enforcement-of-phishing-resistance-on-resources).
+Microsoft recommends that you categorize your users based on these personas, and then place users into a Microsoft Entra ID group specifically for that user persona. These groups are used in later steps to [roll out credentials](how-to-deploy-phishing-resistant-passwordless-authentication.md#drive-usage-of-phishing-resistant-credentials) to different types of users, and when you begin to [enforce the use of phishing-resistant passwordless credentials](how-to-deploy-phishing-resistant-passwordless-authentication.md#step-4-enforcement-of-phishing-resistance-on-resources).
 
 Using groups you can continue to onboard new parts of the organization simultaneously. Take the approach of "*don’t let perfect be the enemy of good*" and deploy secure credentials as much as possible. As more users sign in using phishing-resistant passwordless credentials, you reduce the attack surface of your environment.
 
@@ -64,13 +64,13 @@ Devices are an essential aspect of any successful phishing-resistant passwordles
 
 These versions natively integrate with features like passkeys, Windows Hello for Business, and macOS Platform Credential. Older operating systems may require external authenticators, like FIDO2 security keys, to support phishing-resistant passwordless authentication.
 
-For more details, become familiar with [FIDO2 supportability for Microsoft Entra ID](/en-us/entra/identity/authentication/concept-fido2-compatibility). You can use the [phishing-resistant passwordless workbook (Preview)](how-to-deploy-phishing-resistant-passwordless-authentication#driving-readiness-with-the-phishing-resistant-passwordless-workbook-preview) to understand the device readiness within your tenant.
+For more details, become familiar with [FIDO2 supportability for Microsoft Entra ID](concept-fido2-compatibility.md). You can use the [phishing-resistant passwordless workbook (Preview)](how-to-deploy-phishing-resistant-passwordless-authentication.md#driving-readiness-with-the-phishing-resistant-passwordless-workbook-preview) to understand the device readiness within your tenant.
 
 ## Phishing-resistant journey
 
 As part of your phishing resistant credential deployment, you will need to consider how users are onboarded, how they obtain their portable and local credentials, and how phishing resistant credentials are enforced across your organization.
 
-[![Diagram that shows the first three phases of the planning process.](media/how-to-deploy-phishing-resistant-passwordless-authentication/planning-phases.png)](media/how-to-deploy-phishing-resistant-passwordless-authentication/planning-phases.png#lightbox)
+[![Diagram that shows the first three phases of the planning process.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/planning-phases.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/planning-phases.png#lightbox)
 
 ## Register users for phishing-resistant credentials
 
@@ -80,10 +80,10 @@ In the table below you will find the different types of credentials and the asso
 
 | Credentials | Description | Benefits | Authentication Methods |
 | --- | --- | --- | --- |
-| **Portable** | Can be used [across devices](how-to-sign-in-passkey-authenticator). You can use **portable** credentials to sign in to another device, or to register credentials on other devices. | The most important type of credential to register for most users, as they can be used across devices, and provide phishing-resistant authentication in many scenarios. | - Synced passkeys<br>- Passkey in Authenticator<br>- FIDO2 security keys<br>- Certificate based authentication (Smart Card) |
+| **Portable** | Can be used [across devices](how-to-sign-in-passkey-authenticator.md). You can use **portable** credentials to sign in to another device, or to register credentials on other devices. | The most important type of credential to register for most users, as they can be used across devices, and provide phishing-resistant authentication in many scenarios. | - Synced passkeys<br>- Passkey in Authenticator<br>- FIDO2 security keys<br>- Certificate based authentication (Smart Card) |
 | **Local** | You can use **local** credentials to authenticate on a device without needing to rely on external hardware. | Local credentials provide a great user experience as the user doesn't need to leave the device in order to successfully authenticate using the device's own unlock gesture like Face ID or Windows Hello for Business face/fingerprint/PIN. | - Windows Hello For Business<br>- Microsoft Entra passkey on Windows<br>- Platform SSO for Mac<br>- Certificate based authentication |
 
-- For *new users*, the registration and bootstrapping process takes them with no existing enterprise credentials, and verifies their identity. It bootstraps them into their first portable credential, and uses that portable credential to bootstrap other local credentials on each of their computing devices. After registration, the admin may [enforce phishing-resistant authentication for users in Microsoft Entra ID](how-to-deploy-phishing-resistant-passwordless-authentication#step-4-enforcement-of-phishing-resistance-on-resources).
+- For *new users*, the registration and bootstrapping process takes them with no existing enterprise credentials, and verifies their identity. It bootstraps them into their first portable credential, and uses that portable credential to bootstrap other local credentials on each of their computing devices. After registration, the admin may [enforce phishing-resistant authentication for users in Microsoft Entra ID](how-to-deploy-phishing-resistant-passwordless-authentication.md#step-4-enforcement-of-phishing-resistance-on-resources).
 - For *existing users*, they must register for phishing-resistant passwordless on their existing devices, or using existing MFA credentials to bootstrap phishing-resistant passwordless credentials.
 
 The end goal is the same for both types of users - most users should have at least one **portable** credential, and then **local** credentials on each computing device.
@@ -100,16 +100,16 @@ After verifying their identity through the proofing process, new hires are given
 
 Refer to the following guides to enable Microsoft Entra Verified ID onboarding and TAP issuance:
 
-- [Onboard new remote employees using ID verification](../../verified-id/remote-onboarding-new-employees-id-verification)
-- [Using Face Check with Microsoft Entra Verified ID to unlock high assurance verifications at scale](../../verified-id/using-facecheck)
-- [Enable the Temporary Access Pass policy](howto-authentication-temporary-access-pass#enable-the-temporary-access-pass-policy)
+- [Onboard new remote employees using ID verification](../../verified-id/remote-onboarding-new-employees-id-verification.md)
+- [Using Face Check with Microsoft Entra Verified ID to unlock high assurance verifications at scale](../../verified-id/using-facecheck.md)
+- [Enable the Temporary Access Pass policy](howto-authentication-temporary-access-pass.md#enable-the-temporary-access-pass-policy)
 
 Refer to the following links for licensing details for Microsoft Entra Verified ID:
 
-- [Face Check with Microsoft Entra Verified ID pricing](../../verified-id/verified-id-pricing)
+- [Face Check with Microsoft Entra Verified ID pricing](../../verified-id/verified-id-pricing.md)
 - [Microsoft Entra Plans and Pricing](https://www.microsoft.com/security/business/microsoft-entra-pricing)
 
-Some organizations might choose other methods than Microsoft Entra Verified ID to onboard users and issue them their first credential. Microsoft recommends those organizations still use TAPs, or another way that lets a user onboard without a password. For example, you can [provision FIDO2 security keys using Microsoft Graph API](how-to-authentication-passkeys-fido2#provision-fido2-security-keys-using-microsoft-graph-api-preview).
+Some organizations might choose other methods than Microsoft Entra Verified ID to onboard users and issue them their first credential. Microsoft recommends those organizations still use TAPs, or another way that lets a user onboard without a password. For example, you can [provision FIDO2 security keys using Microsoft Graph API](how-to-authentication-passkeys-fido2.md#provision-fido2-security-keys-using-microsoft-graph-api-preview).
 
 ### Step 2: Bootstrap a portable credential
 
@@ -117,7 +117,7 @@ To bootstrap existing users to phishing-resistant passwordless credentials, firs
 
 For new users or users without MFA, go through a process to issue users a TAP. You can issue a TAP the same way you give new users their first credential, or by using Microsoft Entra Verified ID integrations. Once users have a TAP, they're ready to bootstrap their first phishing-resistant credential.
 
-It's important for the user’s first passwordless credential to be a portable credential that can be used to authenticate on other computing devices. For example, passkeys can be used to authenticate locally on an iOS phone, but they can also be used to authenticate on a Windows PC using a cross-device authentication flow. This cross-device capability allows portable passkeys to be used to bootstrap Windows Hello for Business on the Windows PC, when using a device joined to Microsoft Entra ID and [Web sign-in for Windows](/en-us/windows/security/identity-protection/web-sign-in).
+It's important for the user’s first passwordless credential to be a portable credential that can be used to authenticate on other computing devices. For example, passkeys can be used to authenticate locally on an iOS phone, but they can also be used to authenticate on a Windows PC using a cross-device authentication flow. This cross-device capability allows portable passkeys to be used to bootstrap Windows Hello for Business on the Windows PC, when using a device joined to Microsoft Entra ID and [Web sign-in for Windows](https://learn.microsoft.com/en-us/windows/security/identity-protection/web-sign-in).
 
 The following table lists recommended portable credentials for different personas:
 
@@ -126,16 +126,16 @@ The following table lists recommended portable credentials for different persona
 | Admins and highly regulated users | FIDO2 security keys | Passkey for Microsoft Authenticator, Certificate-based authentication (Smart Card) |
 | Any other user | Synced passkey | FIDO2 security key, Passkeys for Microsoft Authenticator App |
 
-The passkey authentication credential can be scoped to specific user groups using [passkey profiles](how-to-authentication-passkeys-fido2). A passkey profile should be set up for each persona with the recommended portable credential selected.
+The passkey authentication credential can be scoped to specific user groups using [passkey profiles](how-to-authentication-passkeys-fido2.md). A passkey profile should be set up for each persona with the recommended portable credential selected.
 
 Use the following guidance to enable recommended and alternative portable credentials for the relevant user personas for your organization:
 
 | Method | Guidance |
 | --- | --- |
-| FIDO2 security keys | - FIDO2 security keys must be turned on in Microsoft Entra ID. You can [enable FIDO2 security keys in the Authentication methods policy](how-to-authentication-passkeys-fido2).<br>- Consider registering keys on behalf of your users with the Microsoft Entra ID provisioning APIs. For more information, see [Provision FIDO2 security keys using Microsoft Graph API](how-to-authentication-passkeys-fido2#provision-fido2-security-keys-using-microsoft-graph-api-preview). |
-| Synced passkey | - Synced passkeys must be turned on in Microsoft Entra ID. You can [enable FIDO2 security keys in the Authentication methods policy](how-to-authentication-passkeys-fido2)<br>- Users can use synced passkeys managed by Apple Keychain and Google cloud or 3rd party passkey managers |
-| Passkey in Microsoft Authenticator | - Passkey in Microsoft Authenticator must be turned on in Microsoft Entra ID. You can [enable FIDO2 security keys in the Authentication methods policy](how-to-authentication-passkeys-fido2)<br>- Users sign in to Microsoft Authenticator App directly to bootstrap a passkey in the app.<br>- Users can use their TAP to sign into Microsoft Authenticator directly on their iOS or Android device. [Register passkeys in Authenticator on Android or iOS devices](how-to-register-passkey-authenticator). |
-| Smart card/certificate-based authentication (CBA) | - Certificate-based authentication is more complicated to configure than passkeys or other methods. Consider only using it if necessary.<br>- [How to configure Microsoft Entra certificate-based authentication](how-to-certificate-based-authentication).<br>- Make sure to configure your on-premises PKI and Microsoft Entra ID CBA policies so that users truly complete multifactor authentication to sign in. The configuration generally requires the smart card Policy Object Identifier (OID) and the necessary affinity binding settings. For more advanced CBA configurations, see [Understanding the authentication binding policy](concept-certificate-based-authentication-technical-deep-dive#authentication-binding-policy). |
+| FIDO2 security keys | - FIDO2 security keys must be turned on in Microsoft Entra ID. You can [enable FIDO2 security keys in the Authentication methods policy](how-to-authentication-passkeys-fido2.md).<br>- Consider registering keys on behalf of your users with the Microsoft Entra ID provisioning APIs. For more information, see [Provision FIDO2 security keys using Microsoft Graph API](how-to-authentication-passkeys-fido2.md#provision-fido2-security-keys-using-microsoft-graph-api-preview). |
+| Synced passkey | - Synced passkeys must be turned on in Microsoft Entra ID. You can [enable FIDO2 security keys in the Authentication methods policy](how-to-authentication-passkeys-fido2.md)<br>- Users can use synced passkeys managed by Apple Keychain and Google cloud or 3rd party passkey managers |
+| Passkey in Microsoft Authenticator | - Passkey in Microsoft Authenticator must be turned on in Microsoft Entra ID. You can [enable FIDO2 security keys in the Authentication methods policy](how-to-authentication-passkeys-fido2.md)<br>- Users sign in to Microsoft Authenticator App directly to bootstrap a passkey in the app.<br>- Users can use their TAP to sign into Microsoft Authenticator directly on their iOS or Android device. [Register passkeys in Authenticator on Android or iOS devices](how-to-register-passkey-authenticator.md). |
+| Smart card/certificate-based authentication (CBA) | - Certificate-based authentication is more complicated to configure than passkeys or other methods. Consider only using it if necessary.<br>- [How to configure Microsoft Entra certificate-based authentication](how-to-certificate-based-authentication.md).<br>- Make sure to configure your on-premises PKI and Microsoft Entra ID CBA policies so that users truly complete multifactor authentication to sign in. The configuration generally requires the smart card Policy Object Identifier (OID) and the necessary affinity binding settings. For more advanced CBA configurations, see [Understanding the authentication binding policy](concept-certificate-based-authentication-technical-deep-dive.md#authentication-binding-policy). |
 
 ### Step 3: Bootstrap local credentials
 
@@ -158,10 +158,10 @@ Use the following guidance to enable the recommended local credentials in your e
 
 | Method | Guidance |
 | --- | --- |
-| Windows Hello for Business | - Use the Cloud Kerberos Trust method to deploy Windows Hello for Business. For more information, see the [Cloud Kerberos trust deployment guide](/en-us/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust?tabs=intune). The Cloud Kerberos Trust method applies to any environment where users are synced from on-premises Active Directory to Microsoft Entra ID. It helps synced users on PCs that are either Microsoft Entra joined or Microsoft Entra hybrid joined.<br>- Windows Hello for Business should only be used when each user on a PC is signing into that PC as themselves. It shouldn't be used on kiosk devices that use a shared user account.<br>- Windows Hello for Business supports up to 10 users per device. If your shared devices need to support more users, then use a portable credential instead, such as security keys.<br>- Biometric is optional, but recommended. For more information, see [Prepare users to provision and use Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/deploy/prepare-users). |
+| Windows Hello for Business | - Use the Cloud Kerberos Trust method to deploy Windows Hello for Business. For more information, see the [Cloud Kerberos trust deployment guide](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/deploy/hybrid-cloud-kerberos-trust?tabs=intune). The Cloud Kerberos Trust method applies to any environment where users are synced from on-premises Active Directory to Microsoft Entra ID. It helps synced users on PCs that are either Microsoft Entra joined or Microsoft Entra hybrid joined.<br>- Windows Hello for Business should only be used when each user on a PC is signing into that PC as themselves. It shouldn't be used on kiosk devices that use a shared user account.<br>- Windows Hello for Business supports up to 10 users per device. If your shared devices need to support more users, then use a portable credential instead, such as security keys.<br>- Biometric is optional, but recommended. For more information, see [Prepare users to provision and use Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/deploy/prepare-users). |
 | Microsoft Entra passkey on Windows | - Users will authenticate with Windows Hello (face, fingerprint, or PIN)<br>- Users can use Microsoft Entra passkey on Windows on devices that are not Microsoft Entra joined or registered<br>- Users can sign in to multiple Microsoft Entra accounts on the same Windows device, with each account registering its own passkey.<br>- Microsoft Entra passkey on Windows are device-bound and do not sync across devices; each device requires separate registration per Microsoft Entra account. |
-| Platform Credential for macOS | - Platform Credential for macOS supports 3 different user authentication methods (Secure Enclave key, smart card, and password). Deploy the Secure Enclave key method to mirror your Windows Hello for Business on your Macs.<br>- Platform Credential for macOS requires that Macs are enrolled in Mobile Device Management (MDM). For specific instructions for Intune, see [Configure Platform Credential for macOS devices in Microsoft Intune](/en-us/mem/intune/configuration/platform-sso-macos).<br>- Refer to your MDM vendor’s documentation if you use another MDM service on your Macs. |
-| Passkey in Microsoft Authenticator | - Use same device registration option to bootstrap passkeys in Microsoft Authenticator.<br>- Users should use their TAP to sign into Microsoft Authenticator directly on their iOS or Android device.<br>- Passkeys need to be enabled in Microsoft Entra ID, in the Authentication methods policy. For more information, see [Enable passkeys in Microsoft Authenticator](how-to-enable-authenticator-passkey).<br>- Register passkeys in Microsoft Authenticator App on Android or iOS devices. |
+| Platform Credential for macOS | - Platform Credential for macOS supports 3 different user authentication methods (Secure Enclave key, smart card, and password). Deploy the Secure Enclave key method to mirror your Windows Hello for Business on your Macs.<br>- Platform Credential for macOS requires that Macs are enrolled in Mobile Device Management (MDM). For specific instructions for Intune, see [Configure Platform Credential for macOS devices in Microsoft Intune](https://learn.microsoft.com/en-us/mem/intune/configuration/platform-sso-macos).<br>- Refer to your MDM vendor’s documentation if you use another MDM service on your Macs. |
+| Passkey in Microsoft Authenticator | - Use same device registration option to bootstrap passkeys in Microsoft Authenticator.<br>- Users should use their TAP to sign into Microsoft Authenticator directly on their iOS or Android device.<br>- Passkeys need to be enabled in Microsoft Entra ID, in the Authentication methods policy. For more information, see [Enable passkeys in Microsoft Authenticator](how-to-enable-authenticator-passkey.md).<br>- Register passkeys in Microsoft Authenticator App on Android or iOS devices. |
 
 ### Persona-specific considerations
 
@@ -169,8 +169,8 @@ Within each persona there may be specific role functions, which will have their 
 
 | Persona | Example roles |
 | --- | --- |
-| Admins | - [Admins and Highly regulated workers](how-to-plan-persona-phishing-resistant-passwordless-authentication#highly-regulated-workers)<br>- IT Dev |
-| Non Admins | - [Information workers](how-to-plan-persona-phishing-resistant-passwordless-authentication#information-workers)<br>- [Frontline workers](how-to-plan-persona-phishing-resistant-passwordless-authentication#frontline-workers) |
+| Admins | - [Admins and Highly regulated workers](how-to-plan-persona-phishing-resistant-passwordless-authentication.md#highly-regulated-workers)<br>- IT Dev |
+| Non Admins | - [Information workers](how-to-plan-persona-phishing-resistant-passwordless-authentication.md#information-workers)<br>- [Frontline workers](how-to-plan-persona-phishing-resistant-passwordless-authentication.md#frontline-workers) |
 
 ## Drive usage of phishing-resistant credentials
 
@@ -182,10 +182,10 @@ Microsoft recommends that you test the deployment strategy created in the previo
 
 - Create a list of test users and early adopters. These users should represent your different user personas, and not just Admins, and using supported device types.
 - Create a Microsoft Entra ID group, and add your test users to the group.
-- Enable your [Authentication methods policies](concept-authentication-methods-manage) in Microsoft Entra ID, and scope the test group to the methods that you enable.
-- Measure the registration rollout for your pilot users by using the [Authentication Methods Activity](howto-authentication-methods-activity) report.
+- Enable your [Authentication methods policies](concept-authentication-methods-manage.md) in Microsoft Entra ID, and scope the test group to the methods that you enable.
+- Measure the registration rollout for your pilot users by using the [Authentication Methods Activity](howto-authentication-methods-activity.md) report.
 - Create Conditional Access policies to enforce the use of phishing-resistant passwordless credentials on each operating system type, and target your pilot group.
-- Measure the success of the enforcement using [Azure Monitor and Workbooks](../monitoring-health/overview-workbooks).
+- Measure the success of the enforcement using [Azure Monitor and Workbooks](../monitoring-health/overview-workbooks.md).
 - Gather feedback from users on the success of the rollout.
 
 ### Plan rollout strategy
@@ -196,9 +196,9 @@ Use the following sections to create end user communications for each persona gr
 
 ### Driving readiness with the Phishing-Resistant Passwordless Workbook (Preview)
 
-Organizations may optionally choose to export their Microsoft Entra ID sign-in logs to [Azure Monitor](../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs) for long-term retention, threat hunting, and other purposes. Microsoft has released a [workbook](../monitoring-health/overview-workbooks) that organizations with logs in Azure Monitor may use to help with various phases of a phishing-resistant passwordless deployment. The Phishing-Resistant Passwordless Workbook can be accessed here: https://aka.ms/PasswordlessWorkbook. Choose the workbook titled ***Phishing-Resistant Passwordless Deployment (Preview)***:
+Organizations may optionally choose to export their Microsoft Entra ID sign-in logs to [Azure Monitor](../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md) for long-term retention, threat hunting, and other purposes. Microsoft has released a [workbook](../monitoring-health/overview-workbooks.md) that organizations with logs in Azure Monitor may use to help with various phases of a phishing-resistant passwordless deployment. The Phishing-Resistant Passwordless Workbook can be accessed here: https://aka.ms/PasswordlessWorkbook. Choose the workbook titled ***Phishing-Resistant Passwordless Deployment (Preview)***:
 
-[![Screenshot of various workbooks in Microsoft Entra ID.](media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-gallery.png)](media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-gallery.png#lightbox)
+[![Screenshot of various workbooks in Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-gallery.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-gallery.png#lightbox)
 
 The workbook has two primary sections:
 
@@ -209,7 +209,7 @@ The workbook has two primary sections:
 
 Use the Enrollment Readiness Phase tab to analyze sign-in logs in your tenant, determining which users are ready for registration and which users may be blocked from registration. For example, with the Enrollment Readiness Phase tab you can select iOS as the OS platform and then passkey in Microsoft Authenticator as the type of credential you would like to assess your readiness for. You can then click on the workbook visualizations to filter down to users who are expected to have registration issues and export the list:
 
-[![Screenshot of the Enrollment phase of the Phishing-Resistant Passwordless workbook.](media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-ios-filter.png)](media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-ios-filter.png#lightbox)
+[![Screenshot of the Enrollment phase of the Phishing-Resistant Passwordless workbook.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-ios-filter.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-ios-filter.png#lightbox)
 
 The Enrollment Readiness Phase tab of the workbook can help you evaluate readiness for the following operating systems and credentials:
 
@@ -253,11 +253,11 @@ Create this policy as early as possible in your rollout, preferably before even 
 
 Next, use the workbook to analyze where user/device pairs are ready for enforcement. Download lists of users who are ready for enforcement and add them to groups created in alignment with your enforcement policies. Begin by selecting the read-only Conditional Access policy in the policy filter:
 
-[![Screenshot of the Enforcement phase of the Phishing-Resistant Passwordless workbook with a report-only Conditional Access policy selected.](media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-enforcement-policy-selection-1.png)](media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-enforcement-policy-selection-1.png#lightbox)
+[![Screenshot of the Enforcement phase of the Phishing-Resistant Passwordless workbook with a report-only Conditional Access policy selected.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-enforcement-policy-selection-1.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-enforcement-policy-selection-1.png#lightbox)
 
 The report will provide you with a list of users who would have been able to successfully pass the phishing-resistant passwordless requirement on each device platform. Download each list and put the appropriate users in an enforcement group that aligns to the device platform.
 
-[![Screenshot of the Enforcement phase of the Phishing-Resistant Passwordless workbook's list of users ready for enforcement.](media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-enforcement-user-lists-1.png)](media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-enforcement-user-lists-1.png#lightbox)
+[![Screenshot of the Enforcement phase of the Phishing-Resistant Passwordless workbook's list of users ready for enforcement.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-enforcement-user-lists-1.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-enforcement-user-lists-1.png#lightbox)
 
 Repeat this process over time, until you reach the point where each enforcement group contains most or all users. Eventually, you should be able to enable the report-only policy to provide enforcement for all users and device platforms in the tenant. Once you have reached this completed state you can remove the individual enforcement policies for each device OS, reducing the number of Conditional Access policies needed.
 
@@ -265,7 +265,7 @@ Repeat this process over time, until you reach the point where each enforcement 
 
 Use the ***Further Data Analysis*** tab to investigate why certain users are not ready for enforcement on various platforms. Select the ***Policy Not Satisfied*** box to filter the data down to user sign-ins that would have been blocked by the report-only Conditional Access policy.
 
-[![Screenshot of the Enforcement phase of the Phishing-Resistant Passwordless workbook's further data analysis tab.](media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-enforcement-further-data-analysis-1.png)](media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-enforcement-further-data-analysis-1.png#lightbox)
+[![Screenshot of the Enforcement phase of the Phishing-Resistant Passwordless workbook's further data analysis tab.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-enforcement-further-data-analysis-1.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/workbook-enforcement-further-data-analysis-1.png#lightbox)
 
 Use the data provided by this report to determine which users would have been blocked, which device operating system they were on, what type of client apps they were using, and what resources they were trying to access. This data should help you target those users for various remediation or enrollment actions, so that they can be effectively moved into scope for enforcement.
 
@@ -293,7 +293,7 @@ Microsoft recommends communicating with users through other channels beyond just
 
 Use the previously covered Phishing-Resistant Passwordless Workbook to assist with monitoring and reporting on your rollout. Additionally, use the reports discussed below, or rely on them if you cannot use the Phishing-Resistant Passwordless Workbook.
 
-Microsoft Entra ID reports (such as [Authentication Methods Activity](howto-authentication-methods-activity) and [Sign-in event details for Microsoft Entra multifactor authentication](howto-mfa-reporting)) provide technical and business insights that can help you measure and drive adoption.
+Microsoft Entra ID reports (such as [Authentication Methods Activity](howto-authentication-methods-activity.md) and [Sign-in event details for Microsoft Entra multifactor authentication](howto-mfa-reporting.md)) provide technical and business insights that can help you measure and drive adoption.
 
 From the Authentication methods activity dashboard, you can view registration and usage.
 
@@ -304,7 +304,7 @@ Business and technical application owners should own and receive reports based o
 
 - Track phishing-resistant passwordless credentials rollout with Authentication Methods registration activity reports.
 - Track user adoption of phishing-resistant passwordless credentials with Authentication Methods sign-in activity reports and sign-in logs.
-- Use the [sign-in activity report](../monitoring-health/concept-sign-ins) to track the authentication methods used to sign in to the various applications. Select the user row; select **Authentication Details** to view the authentication method and its corresponding sign-in activity.
+- Use the [sign-in activity report](../monitoring-health/concept-sign-ins.md) to track the authentication methods used to sign in to the various applications. Select the user row; select **Authentication Details** to view the authentication method and its corresponding sign-in activity.
 
 Microsoft Entra ID adds entries to audit logs when these conditions occur:
 
@@ -336,18 +336,18 @@ As you execute these different phases, you may need to slow down depending on th
 
 The final phase of a phishing-resistant passwordless deployment is enforcing the use of phishing-resistant credentials.
 
-[![Diagram that highlights the enforcement phase of the deployment.](media/how-to-deploy-phishing-resistant-passwordless-authentication/enforcement-phase.png)](media/how-to-deploy-phishing-resistant-passwordless-authentication/enforcement-phase.png#lightbox)
+[![Diagram that highlights the enforcement phase of the deployment.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/enforcement-phase.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/how-to-deploy-phishing-resistant-passwordless-authentication/enforcement-phase.png#lightbox)
 
 ### Step 4: Enforcement of phishing resistance on resources
 
-To enforce phishing-resistant credentials in Microsoft Entra ID the primary mechanism is [Conditional Access authentication strengths](concept-authentication-strengths). Microsoft recommends you approach enforcement for each persona based on a user/device pair methodology. For example, an enforcement rollout could follow this pattern:
+To enforce phishing-resistant credentials in Microsoft Entra ID the primary mechanism is [Conditional Access authentication strengths](concept-authentication-strengths.md). Microsoft recommends you approach enforcement for each persona based on a user/device pair methodology. For example, an enforcement rollout could follow this pattern:
 
 1. Admins on Windows and iOS
 2. Admins on macOS and Android
 3. Any other user on Windows and macOS
 4. Any other user on iOS and Android
 
-Microsoft recommends that you build a report of all your user/device pairs by using sign-in data from your tenant. You can use querying tools like [Azure Monitor and Workbooks](../monitoring-health/overview-workbooks). At a minimum, try to identify all user/device pairs that match these categories.
+Microsoft recommends that you build a report of all your user/device pairs by using sign-in data from your tenant. You can use querying tools like [Azure Monitor and Workbooks](../monitoring-health/overview-workbooks.md). At a minimum, try to identify all user/device pairs that match these categories.
 
 Use the previously covered Phishing-Resistant Passwordless Workbook to assist with the enforcement phase, if possible.
 
@@ -401,13 +401,13 @@ Microsoft Entra ID Protection helps organizations detect, investigate, and remed
 - Suspicious browser
 - Attacker in the middle
 - Possible attempt to access Primary Refresh Token (PRT)
-- And others: [Risk detections mapped to riskEventType](../../id-protection/concept-identity-protection-risks)
+- And others: [Risk detections mapped to riskEventType](../../id-protection/concept-identity-protection-risks.md)
 
 Microsoft recommends that Microsoft Entra ID Protection customers take the following actions to best protect their phishing-resistant passwordless users:
 
-1. Review the Microsoft Entra ID Protection deployment guidance: [Plan an ID Protection deployment](../../id-protection/how-to-deploy-identity-protection)
+1. Review the Microsoft Entra ID Protection deployment guidance: [Plan an ID Protection deployment](../../id-protection/how-to-deploy-identity-protection.md)
 2. Configure your risk logs to export to a SIEM
 3. Investigate and act on any medium **user** risk
 4. Configure a Conditional Access policy to block high-risk users
 
-After you deploy Microsoft Entra ID Protection, consider using [Conditional Access token protection](../conditional-access/concept-token-protection). As users sign in with phishing-resistant passwordless credentials, attacks and detections continue to evolve. For example, when user credentials can no longer be easily phished, attackers may move on to try to exfiltrate tokens from user devices. Token protection helps mitigate this risk by binding tokens to the hardware of the device they were issued to.
+After you deploy Microsoft Entra ID Protection, consider using [Conditional Access token protection](../conditional-access/concept-token-protection.md). As users sign in with phishing-resistant passwordless credentials, attacks and detections continue to evolve. For example, when user credentials can no longer be easily phished, attackers may move on to try to exfiltrate tokens from user devices. Token protection helps mitigate this risk by binding tokens to the hardware of the device they were issued to.

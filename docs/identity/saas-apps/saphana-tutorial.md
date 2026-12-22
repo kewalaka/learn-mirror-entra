@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - A SAP HANA subscription that's single sign-on (SSO) enabled
 - A HANA instance that's running on any public IaaS, on-premises, Azure VM, or SAP large instances in Azure
@@ -79,12 +79,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of SAP HANA into Microsoft Entra ID, you need to add SAP HANA from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **SAP HANA** in the search box.
 4. Select **SAP HANA** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for SAP HANA
 
@@ -103,12 +103,12 @@ To configure and test Microsoft Entra SSO with SAP HANA, perform the following s
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **SAP HANA** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     In the **Reply URL** text box, type a URL using the following pattern: `https://<Customer-SAP-instance-url>/sap/hana/xs/saml/login.xscfunc`
@@ -118,14 +118,14 @@ Follow these steps to enable Microsoft Entra SSO.
     The Reply URL value isn't real. Update the value with the actual Reply URL. Contact [SAP HANA Client support team](https://cloudplatform.sap.com/contact.html) to get the values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. SAP HANA application expects the SAML assertions in a specific format. Configure the following claims for this application. You can manage the values of these attributes from the **User Attributes** section on application integration page. On the **Set up Single Sign-On with SAML** page, select **Edit** button to open **User Attributes** dialog.
 
-    ![Screenshot that shows the &quot;User Attributes&quot; section with the &quot;Edit&quot; icon selected.](common/edit-attribute.png)
+    ![Screenshot that shows the &quot;User Attributes&quot; section with the &quot;Edit&quot; icon selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 7. In the **User attributes** section on the **User Attributes & Claims** dialog, perform the following steps:
 
     a. Select **Edit icon** to open the **Manage user claims** dialog.
 
-    ![Screenshot that shows the &quot;User Attributes &amp; Claims&quot; dialog with the &quot;Edit&quot; icon selected.](media/saphana-tutorial/tutorial_usermail.png)
+    ![Screenshot that shows the &quot;User Attributes &amp; Claims&quot; dialog with the &quot;Edit&quot; icon selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saphana-tutorial/tutorial_usermail.png)
 
-    ![image](media/saphana-tutorial/tutorial_usermailedit.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saphana-tutorial/tutorial_usermailedit.png)
 
     b. From the **Transformation** list, select **ExtractMailPrefix()**.
 
@@ -134,11 +134,11 @@ Follow these steps to enable Microsoft Entra SSO.
     d. Select **Save**.
 8. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure SAP HANA SSO
 
@@ -149,15 +149,15 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     In the default configuration, the URL redirects the request to a sign-in screen, which requires the credentials of an authenticated SAP HANA database user. The user who signs in must have permissions to perform SAML administration tasks.
 2. In the XSA Web Interface, go to **SAML Identity Provider**. From there, select the **+** button on the bottom of the screen to display the **Add Identity Provider Info** pane. Then take the following steps:
 
-    ![Add Identity Provider](media/saphana-tutorial/sap1.png)
+    ![Add Identity Provider](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saphana-tutorial/sap1.png)
 
     a. In the **Add Identity Provider Info** pane, paste the contents of the Metadata XML (which you downloaded) into the **Metadata** box.
 
-    ![Screenshot that shows the &quot;Add Identity Provider Info&quot; pane with the &quot;Metadata&quot; and &quot;Name&quot; boxes highlighted.](media/saphana-tutorial/sap-2.png)
+    ![Screenshot that shows the &quot;Add Identity Provider Info&quot; pane with the &quot;Metadata&quot; and &quot;Name&quot; boxes highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saphana-tutorial/sap-2.png)
 
     b. If the contents of the XML document are valid, the parsing process extracts the information that's required for the **Subject, Entity ID, and Issuer** fields in the **General data** screen area. It also extracts the information that's necessary for the URL fields in the **Destination** screen area, for example, the **Base URL and SingleSignOn URL (\*)** fields.
 
-    ![Add Identity Provider settings](media/saphana-tutorial/sap3.png)
+    ![Add Identity Provider settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saphana-tutorial/sap3.png)
 
     c. In the **Name** box of the **General Data** screen area, enter a name for the new SAML SSO identity provider.
 
@@ -166,10 +166,10 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     The name of the SAML IDP is mandatory and must be unique. It appears in the list of available SAML IDPs that's displayed when you select SAML as the authentication method for SAP HANA XS applications to use. For example, you can do this in the **Authentication** screen area of the XS Artifact Administration tool.
 3. Select **Save** to save the details of the SAML identity provider and to add the new SAML IDP to the list of known SAML IDPs.
 
-    ![Save button](media/saphana-tutorial/sap4.png)
+    ![Save button](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saphana-tutorial/sap4.png)
 4. In HANA Studio, within the system properties of the **Configuration** tab, filter the settings by **saml**. Then adjust the **assertion\_timeout** from **10 sec** to **120 sec**.
 
-    ![assertion_timeout setting](media/saphana-tutorial/sap7.png)
+    ![assertion_timeout setting](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saphana-tutorial/sap7.png)
 
 ### Create SAP HANA test user
 
@@ -191,7 +191,7 @@ You can change the external authentication that the user uses. They can authenti
     You must populate the **External Identity** field for the user, and that value needs to match the **NameID** field in the SAML token from Microsoft Entra ID. The **Any** checkbox shouldn't be checked, as this option requires the IDP to send a **SPProviderID** property in the NameID Field, which is currently not supported by Microsoft Entra ID. For more information, see [Single Sign-On Using SAML 2.0](https://help.sap.com/viewer/b3ee5778bc2e4a089d3299b82ec762a7/2.0.05/en-US/db6db355bb571014b56eb25057daec5f.html).
 5. For testing purposes, assign all **XS** roles to the user.
 
-    ![Assigning roles](media/saphana-tutorial/sap6.png)
+    ![Assigning roles](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/saphana-tutorial/sap6.png)
 
     Tip
 

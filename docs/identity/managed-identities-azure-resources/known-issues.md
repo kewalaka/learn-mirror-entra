@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Known issues with managed identities - Managed identities for Azure resources
 
-This article discusses a couple of issues around managed identities and how to address them. Common questions about managed identities are documented in our [frequently asked questions](managed-identities-faq) article.
+This article discusses a couple of issues around managed identities and how to address them. Common questions about managed identities are documented in our [frequently asked questions](managed-identities-faq.md) article.
 
 ## VM fails to start after being moved
 
@@ -68,7 +68,7 @@ Workaround for managed identities in a subscription that has been moved to anoth
 - For system assigned managed identities: disable and re-enable.
 - For user assigned managed identities: delete, re-create, and attach them again to the necessary resources (for example, virtual machines)
 
-For more information, see [Transfer an Azure subscription to a different Microsoft Entra directory](/en-us/azure/role-based-access-control/transfer-subscription).
+For more information, see [Transfer an Azure subscription to a different Microsoft Entra directory](https://learn.microsoft.com/en-us/azure/role-based-access-control/transfer-subscription).
 
 ## Error during managed identity assignment operations
 
@@ -87,5 +87,5 @@ Note
 
 To assign/unassign Managed identities please follow below links
 
-- [Documentation for VM](qs-configure-portal-windows-vm)
-- [Documentation for VMSS](qs-configure-portal-windows-vmss)
+- [Documentation for VM](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-portal-windows-vm)
+- [Documentation for VMSS](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/qs-configure-portal-windows-vmss)

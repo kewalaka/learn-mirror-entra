@@ -47,7 +47,7 @@ The global PCI-DSS v4.0 establishes a baseline of technical and operational stan
 
 This document serves as a comprehensive guide for technical and business leaders who are responsible for managing identity and access management (IAM) with Microsoft Entra ID in compliance with the Payment Card Industry Data Security Standard (PCI DSS). By following the key requirements, best practices, and approaches outlined in this document, organizations can reduce the scope, complexity, and risk of PCI noncompliance, while promoting security best practices and standards compliance. The guidance provided in this document aims to help organizations configure Microsoft Entra ID in a way that meets the necessary PCI DSS requirements and promotes effective IAM practices.
 
-Technical and business leaders can use the following guidance to fulfill responsibilities for identity and access management (IAM) with Microsoft Entra ID. For more information on PCI-DSS in other Microsoft workloads, see [Overview of the Microsoft cloud security benchmark (v1)](/en-us/security/benchmark/azure/overview).
+Technical and business leaders can use the following guidance to fulfill responsibilities for identity and access management (IAM) with Microsoft Entra ID. For more information on PCI-DSS in other Microsoft workloads, see [Overview of the Microsoft cloud security benchmark (v1)](https://learn.microsoft.com/en-us/security/benchmark/azure/overview).
 
 PCI-DSS requirements and testing procedures consist of 12 principal requirements that ensure the secure handling of payment card information. Together, these requirements are a comprehensive framework that helps organizations secure payment card transactions and protect sensitive cardholder data.
 
@@ -59,11 +59,11 @@ PCI-DSS requirements **3**, **4**, **9**, and **12** aren't addressed or met by 
 
 | PCI Data Security Standard - High Level Overview | Microsoft Entra ID recommended PCI-DSS controls |
 | --- | --- |
-| Build and Maintain Secure Network and Systems | [1. Install and Maintain Network Security Controls](pci-requirement-1)[2. Apply Secure Configurations to All System Components](pci-requirement-2) |
+| Build and Maintain Secure Network and Systems | [1. Install and Maintain Network Security Controls](pci-requirement-1.md)[2. Apply Secure Configurations to All System Components](pci-requirement-2.md) |
 | Protect Account Data | 3. Protect Stored Account Data  4. Protect Cardholder Data with Strong Cryptography During Transmission Over Public Networks |
-| Maintain a Vulnerability Management Program | [5. Protect All Systems and Networks from Malicious Software](pci-requirement-5)[6. Develop and Maintain Secure Systems and Software](pci-requirement-6) |
-| Implement Strong Access Control Measures | [7. Restrict Access to System Components and Cardholder Data by Business Need to Know](pci-requirement-7)[8. Identify and Authenticate Access to System Components](pci-requirement-8) 9. Restrict Physical Access to System Components and Cardholder Data |
-| Regularly Monitor and Test Networks | [10. Log and Monitor All Access to System Components and Cardholder Data](pci-requirement-10)[11. Test Security of Systems and Networks Regularly](pci-requirement-11) |
+| Maintain a Vulnerability Management Program | [5. Protect All Systems and Networks from Malicious Software](pci-requirement-5.md)[6. Develop and Maintain Secure Systems and Software](pci-requirement-6.md) |
+| Implement Strong Access Control Measures | [7. Restrict Access to System Components and Cardholder Data by Business Need to Know](pci-requirement-7.md)[8. Identify and Authenticate Access to System Components](pci-requirement-8.md) 9. Restrict Physical Access to System Components and Cardholder Data |
+| Regularly Monitor and Test Networks | [10. Log and Monitor All Access to System Components and Cardholder Data](pci-requirement-10.md)[11. Test Security of Systems and Networks Regularly](pci-requirement-11.md) |
 | Maintain an Information Security Policy | 12. Support Information Security with Organizational Policies and Programs |
 
 ## PCI-DSS applicability
@@ -141,12 +141,12 @@ Where applications and resources use Microsoft Entra ID for identity and access 
 
 Learn more
 
-- [Introduction to delegated administration and isolated environments](../architecture/secure-introduction)
+- [Introduction to delegated administration and isolated environments](../architecture/secure-introduction.md)
 - [How to use the Microsoft Authenticator app](https://support.microsoft.com/account-billing/how-to-use-the-microsoft-authenticator-app-9783c865-0308-42fb-a519-8cf666fe0acc)
-- [What are managed identities for Azure resources?](../identity/managed-identities-azure-resources/overview)
-- [What are access reviews?](../id-governance/access-reviews-overview)
-- [What is Conditional Access?](../identity/conditional-access/overview)
-- [Audit logs in Microsoft Entra ID](../identity/monitoring-health/concept-audit-logs)
+- [What are managed identities for Azure resources?](../identity/managed-identities-azure-resources/overview.md)
+- [What are access reviews?](../id-governance/access-reviews-overview.md)
+- [What is Conditional Access?](../identity/conditional-access/overview.md)
+- [Audit logs in Microsoft Entra ID](../identity/monitoring-health/concept-audit-logs.md)
 
 ### Establish a responsibility matrix
 
@@ -191,13 +191,13 @@ Typically, web services such as Azure, have a shared infrastructure wherein cust
 - Conditional Access provides an identity-driven control plane and brings signals together, to make decisions, and enforce organizational policies.
 - Privileged role governance - access reviews, just-in-time (JIT) activation, etc.
 
-Learn more: [What is Conditional Access?](../identity/conditional-access/overview)
+Learn more: [What is Conditional Access?](../identity/conditional-access/overview.md)
 
 ### Data residency
 
 PCI-DSS cites no specific geographic location for credit card data storage. However, it requires cardholder data is stored securely, which might include geographic restrictions, depending on the organization's security and regulatory requirements. Different countries and regions have data protection and privacy laws. Consult with a legal or compliance advisor to determine applicable data residency requirements.
 
-Learn more: [Microsoft Entra ID and data residency](../fundamentals/data-residency)
+Learn more: [Microsoft Entra ID and data residency](../fundamentals/data-residency.md)
 
 ### Third-party security risks
 
@@ -211,8 +211,8 @@ Implement accurate logging and monitoring to detect, and respond to, security in
 
 Learn more:
 
-- [What are Microsoft Entra reports?](../identity/monitoring-health/overview-monitoring-health)
-- [Microsoft Entra built-in roles](../identity/role-based-access-control/permissions-reference)
+- [What are Microsoft Entra reports?](../identity/monitoring-health/overview-monitoring-health.md)
+- [Microsoft Entra built-in roles](../identity/role-based-access-control/permissions-reference.md)
 
 ### Multi-application environments: host outside the CDE
 

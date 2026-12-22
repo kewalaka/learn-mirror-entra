@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Call a web API from a mobile app - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 After your app signs in a user and receives tokens, the Microsoft Authentication Library (MSAL) exposes information about the user, the user's environment, and the issued tokens. Your app can use these values to call a web API or display a welcome message to the user.
 
@@ -130,7 +130,7 @@ task.resume()
 To call the same API several times, or call multiple APIs, then consider the following subjects when you build your app:
 
 - **Incremental consent**: The Microsoft identity platform allows apps to get user consent when permissions are required rather than all at the start. Each time your app is ready to call an API, it should request only the scopes that it needs.
-- **Conditional Access**: When you make several API requests, in certain scenarios you might have to meet additional conditional-access requirements. Requirements can increase in this way if the first request has no conditional-access policies and your app attempts to silently access a new API that requires Conditional Access. To handle this problem, be sure to catch errors from silent requests, and be prepared to make an interactive request. For more information, see [Guidance for Conditional Access](v2-conditional-access-dev-guide).
+- **Conditional Access**: When you make several API requests, in certain scenarios you might have to meet additional conditional-access requirements. Requirements can increase in this way if the first request has no conditional-access policies and your app attempts to silently access a new API that requires Conditional Access. To handle this problem, be sure to catch errors from silent requests, and be prepared to make an interactive request. For more information, see [Guidance for Conditional Access](v2-conditional-access-dev-guide.md).
 
 ## Call several APIs by using incremental consent and Conditional Access
 
@@ -147,7 +147,7 @@ result = await app.AcquireTokenSilent("scopeApi2")
 Interaction is required when:
 
 - The user consented for the first API but now needs to consent for more scopes. In this case, you use incremental consent.
-- The first API doesn't require [multifactor authentication](../identity/authentication/concept-mfa-howitworks), but the next API does.
+- The first API doesn't require [multifactor authentication](../identity/authentication/concept-mfa-howitworks.md), but the next API does.
 
 ```csharp
 var result = await app.AcquireTokenXX("scopeApi1")

@@ -43,12 +43,12 @@ After you install the Microsoft Entra provisioning agent, configure Cloud Sync i
 
 | Task | Description |
 | --- | --- |
-| [Configure a new Cloud Sync installation](cloud-sync/how-to-configure) | Configure synchronization for your organization. |
-| [Configure device sync](cloud-sync/device-sync) | Synchronize Active Directory computer objects to Microsoft Entra ID for Microsoft Entra hybrid join. |
-| [Scope provisioning to specific users and groups](cloud-sync/how-to-configure#scope-provisioning-to-specific-users-and-groups) | Scope Cloud Sync to selected users and groups. |
-| [Mapping user and group attributes](cloud-sync/how-to-configure#attribute-mapping) | Map attributes for users and groups. |
-| [Working with directory extensions and custom attributes](cloud-sync/how-to-configure#directory-extensions-and-custom-attribute-mapping) | Use directory extensions and custom attributes |
-| [Configure single sign-on](cloud-sync/how-to-sso) | Set up Cloud Sync single sign-on. |
+| [Configure a new Cloud Sync installation](cloud-sync/how-to-configure.md) | Configure synchronization for your organization. |
+| [Configure device sync](cloud-sync/device-sync.md) | Synchronize Active Directory computer objects to Microsoft Entra ID for Microsoft Entra hybrid join. |
+| [Scope provisioning to specific users and groups](cloud-sync/how-to-configure.md#scope-provisioning-to-specific-users-and-groups) | Scope Cloud Sync to selected users and groups. |
+| [Mapping user and group attributes](cloud-sync/how-to-configure.md#attribute-mapping) | Map attributes for users and groups. |
+| [Working with directory extensions and custom attributes](cloud-sync/how-to-configure.md#directory-extensions-and-custom-attribute-mapping) | Use directory extensions and custom attributes |
+| [Configure single sign-on](cloud-sync/how-to-sso.md) | Set up Cloud Sync single sign-on. |
 
 ## Microsoft Entra Connect
 
@@ -56,10 +56,10 @@ Several of the configuration tasks used with Microsoft Entra Connect are set up 
 
 | Task | Description |
 | --- | --- |
-| [Configure sync features](connect/how-to-connect-install-roadmap#configure-sync-features) | Review the configurable sync features for Microsoft Entra Connect. |
-| [Customize Microsoft Entra Connect Sync](connect/how-to-connect-install-roadmap#customize-azure-ad-connect-sync) | How to customize the default configuration. |
-| [Configure federation](connect/how-to-connect-install-roadmap#configure-federation-features) | How to federate with Microsoft Entra Connect. |
-| [Post installation tasks](connect/how-to-connect-post-installation) | More tasks for managing Microsoft Entra Connect |
-| [Mapping user and group attributes](cloud-sync/how-to-configure#attribute-mapping) | Map attributes for users and groups. |
-| [Device writeback](connect/how-to-connect-device-writeback) | Configure device writeback. |
-| [Configure single sign-on](connect/how-to-connect-sso-quick-start) | Set up Microsoft Entra Connect to use single sign-on. |
+| [Configure sync features](connect/how-to-connect-install-roadmap.md#configure-sync-features) | Review the configurable sync features for Microsoft Entra Connect. |
+| [Customize Microsoft Entra Connect Sync](connect/how-to-connect-install-roadmap.md#customize-azure-ad-connect-sync) | How to customize the default configuration. |
+| [Configure federation](connect/how-to-connect-install-roadmap.md#configure-federation-features) | How to federate with Microsoft Entra Connect. |
+| [Post installation tasks](connect/how-to-connect-post-installation.md) | More tasks for managing Microsoft Entra Connect |
+| [Mapping user and group attributes](cloud-sync/how-to-configure.md#attribute-mapping) | Map attributes for users and groups. |
+| [Device writeback](connect/how-to-connect-device-writeback.md) | Configure device writeback. |
+| [Configure single sign-on](connect/how-to-connect-sso-quick-start.md) | Set up Microsoft Entra Connect to use single sign-on. |

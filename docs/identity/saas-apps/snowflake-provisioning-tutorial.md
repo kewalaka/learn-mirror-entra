@@ -36,9 +36,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure Snowflake for automatic user provisioning with Microsoft Entra ID - Microsoft Entra ID
 
-This article demonstrates the steps that you perform in Snowflake and Microsoft Entra ID to configure Microsoft Entra ID to automatically provision and deprovision users and groups to [Snowflake](https://www.Snowflake.com/pricing/). For important details on what this service does, how it works, and frequently asked questions, see [What is automated SaaS app user provisioning in Microsoft Entra ID?](../app-provisioning/user-provisioning).
+This article demonstrates the steps that you perform in Snowflake and Microsoft Entra ID to configure Microsoft Entra ID to automatically provision and deprovision users and groups to [Snowflake](https://www.Snowflake.com/pricing/). For important details on what this service does, how it works, and frequently asked questions, see [What is automated SaaS app user provisioning in Microsoft Entra ID?](../app-provisioning/user-provisioning.md).
 
-For information about governing access to Snowflake roles, see [Configure Snowflake access governance (Preview)](../../id-governance/entitlement-management-snowflake-configure).
+For information about governing access to Snowflake roles, see [Configure Snowflake access governance (Preview)](../../id-governance/entitlement-management-snowflake-configure.md).
 
 ## Capabilities supported
 
@@ -46,23 +46,23 @@ For information about governing access to Snowflake roles, see [Configure Snowfl
 - Remove users in Snowflake when they don't require access anymore
 - Keep user attributes synchronized between Microsoft Entra ID and Snowflake
 - Provision groups and group memberships in Snowflake
-- Allow [single sign-on](snowflake-tutorial) to Snowflake (recommended)
+- Allow [single sign-on](snowflake-tutorial.md) to Snowflake (recommended)
 - Long lived bearer token authentication supported.
 
 ## Prerequisites
 
 The scenario outlined in this article assumes that you already have the following prerequisites:
 
-- [A Microsoft Entra tenant](../../identity-platform/quickstart-create-new-tenant)
-- One of the following roles: [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator), [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator), or [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+- [A Microsoft Entra tenant](../../identity-platform/quickstart-create-new-tenant.md)
+- One of the following roles: [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator), [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator), or [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 - [A Snowflake tenant](https://www.Snowflake.com/pricing/)
 - At least one user in Snowflake with the **ACCOUNTADMIN** role.
 
 ## Step 1: Plan your provisioning deployment
 
-1. Learn about [how the provisioning service works](../app-provisioning/user-provisioning).
-2. Determine who's in [scope for provisioning](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-3. Determine what data to [map between Microsoft Entra ID and Snowflake](../app-provisioning/customize-application-attributes).
+1. Learn about [how the provisioning service works](../app-provisioning/user-provisioning.md).
+2. Determine who's in [scope for provisioning](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+3. Determine what data to [map between Microsoft Entra ID and Snowflake](../app-provisioning/customize-application-attributes.md).
 
 ## Step 2: Configure Snowflake to support provisioning with Microsoft Entra ID
 
@@ -89,28 +89,28 @@ Before you configure Snowflake for automatic user provisioning with Microsoft En
 
     - Uses the `ACCOUNTADMIN` role.
 
-        ![Screenshot of a worksheet in the Snowflake UI with the SCIM access token called out.](media/snowflake-provisioning-tutorial/step-2.png)
+        ![Screenshot of a worksheet in the Snowflake UI with the SCIM access token called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/snowflake-provisioning-tutorial/step-2.png)
     - Creates the custom role `AAD_PROVISIONER`. The users in Snowflake created by Microsoft Entra ID are owned by the scoped down `AAD_PROVISIONER` role.
 
-        ![Screenshot showing the custom role.](media/snowflake-provisioning-tutorial/step-3.png)
+        ![Screenshot showing the custom role.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/snowflake-provisioning-tutorial/step-3.png)
     - Let the `ACCOUNTADMIN` role create the security integration that uses the `AAD_PROVISIONER` custom role. The value `AAD_PROVISIONER` is case-sensitive and must always be capitalized.
 
-        ![Screenshot showing the security integrations.](media/snowflake-provisioning-tutorial/step-4.png)
+        ![Screenshot showing the security integrations.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/snowflake-provisioning-tutorial/step-4.png)
 3. Create and copy the authorization token to the clipboard and store securely for later use. The access token expires after six months and a new access token can be generated with this statement. For more information, see [SYSTEM$GENERATE_SCIM_ACCESS_TOKEN](https://docs.snowflake.com/en/sql-reference/functions/system_generate_scim_access_token).
 
-    ![Screenshot showing the token generation.](media/snowflake-provisioning-tutorial/step-5.png)
-4. **Optional:** To use [account discovery](../app-provisioning/how-to-account-discovery), follow [Prepare Snowflake for discovery](../../id-governance/entitlement-management-snowflake-configure#prepare-snowflake-for-discovery) to generate a separate discovery token and identify the warehouse. These credentials are separate from the SCIM credentials used for user provisioning.
+    ![Screenshot showing the token generation.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/snowflake-provisioning-tutorial/step-5.png)
+4. **Optional:** To use [account discovery](../app-provisioning/how-to-account-discovery.md), follow [Prepare Snowflake for discovery](../../id-governance/entitlement-management-snowflake-configure.md#prepare-snowflake-for-discovery) to generate a separate discovery token and identify the warehouse. These credentials are separate from the SCIM credentials used for user provisioning.
 
 ## Step 3: Add Snowflake from the Microsoft Entra application gallery
 
-Add Snowflake from the Microsoft Entra application gallery to start managing provisioning to Snowflake. If you previously set up Snowflake for single sign-on (SSO), you can use the same application. However, we recommend that you create a separate app when you're initially testing the integration. [Learn more about adding an application from the gallery](../enterprise-apps/add-application-portal).
+Add Snowflake from the Microsoft Entra application gallery to start managing provisioning to Snowflake. If you previously set up Snowflake for single sign-on (SSO), you can use the same application. However, we recommend that you create a separate app when you're initially testing the integration. [Learn more about adding an application from the gallery](../enterprise-apps/add-application-portal.md).
 
 ## Step 4: Define who is in scope for provisioning
 
-The Microsoft Entra provisioning service allows you to scope who is provisioned based on assignment to the application, or based on attributes of the user or group. If you choose to scope who is provisioned to your app based on assignment, you can use the [steps to assign users and groups to the application](../enterprise-apps/assign-user-or-group-access-portal). If you choose to scope who is provisioned based solely on attributes of the user or group, you can [use a scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
+The Microsoft Entra provisioning service allows you to scope who is provisioned based on assignment to the application, or based on attributes of the user or group. If you choose to scope who is provisioned to your app based on assignment, you can use the [steps to assign users and groups to the application](../enterprise-apps/assign-user-or-group-access-portal.md). If you choose to scope who is provisioned based solely on attributes of the user or group, you can [use a scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
 
-- Start small. Test with a small set of users and groups before rolling out to everyone. When scope for provisioning is set to assigned users and groups, you can control this by assigning one or two users or groups to the app. When scope is set to all users and groups, you can specify an [attribute based scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-- If you need extra roles, you can [update the application manifest](../../identity-platform/howto-add-app-roles-in-apps) to add new roles.
+- Start small. Test with a small set of users and groups before rolling out to everyone. When scope for provisioning is set to assigned users and groups, you can control this by assigning one or two users or groups to the app. When scope is set to all users and groups, you can specify an [attribute based scoping filter](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+- If you need extra roles, you can [update the application manifest](../../identity-platform/howto-add-app-roles-in-apps.md) to add new roles.
 
 ## Step 5: Configure automatic user provisioning to Snowflake
 
@@ -118,19 +118,19 @@ This section guides you through the steps to configure the Microsoft Entra provi
 
 To configure automatic user provisioning for Snowflake in Microsoft Entra ID:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 
-    ![Screenshot that shows the Enterprise applications pane.](common/enterprise-applications.png)
+    ![Screenshot that shows the Enterprise applications pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the list of applications, select **Snowflake**.
 
-    ![Screenshot that shows a list of applications.](common/all-applications.png)
+    ![Screenshot that shows a list of applications.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Provisioning** tab.
 
-    ![Screenshot of the Manage options with the Provisioning option called out.](common/provisioning.png)
+    ![Screenshot of the Manage options with the Provisioning option called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 5. Select **+ New configuration**.
 
-    ![Screenshot of Provisioning tab automatic.](common/application-provisioning.png)
+    ![Screenshot of Provisioning tab automatic.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 6. In the **Admin Credentials** section, enter the SCIM 2.0 base URL and authentication token that you retrieved earlier in the **Tenant URL** and **Secret Token** boxes, respectively.
 
     Note
@@ -138,13 +138,13 @@ To configure automatic user provisioning for Snowflake in Microsoft Entra ID:
     The Snowflake SCIM endpoint consists of the Snowflake account URL appended with `/scim/v2/`. For example, if your Snowflake account name is `acme` and your Snowflake account is in the `east-us-2` Azure region, the **Tenant URL** value is `https://acme.east-us-2.azure.snowflakecomputing.com/scim/v2`.
 7. Select **Test Connection** to ensure Microsoft Entra ID can connect to Snowflake. If the connection fails, ensure your Snowflake account has the required admin permissions and try again.
 
-    ![Screenshot of Provisioning test connection.](common/provisioning-test-connection.png)
+    ![Screenshot of Provisioning test connection.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-test-connection.png)
 8. Select **Create** to create your configuration.
-9. **Optional:** If you prepared discovery credentials, open **Connectivity** in the provisioning configuration. Enter the Snowflake account URL, discovery token, and warehouse as described in [Configure and start discovery](../../id-governance/entitlement-management-snowflake-configure#configure-and-start-discovery). Use the discovery token for **API token**, not the SCIM token entered in **Secret Token**.
+9. **Optional:** If you prepared discovery credentials, open **Connectivity** in the provisioning configuration. Enter the Snowflake account URL, discovery token, and warehouse as described in [Configure and start discovery](../../id-governance/entitlement-management-snowflake-configure.md#configure-and-start-discovery). Use the discovery token for **API token**, not the SCIM token entered in **Secret Token**.
 10. Select **Properties** on the **Overview** page.
 11. Select the **Edit** icon to edit the properties. Enable notification emails and provide an email to receive quarantine emails. Enable accidental deletions prevention. Select **Apply** to save the changes.
 
-    ![Screenshot of Provisioning properties.](common/provisioning-properties.png)
+    ![Screenshot of Provisioning properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 12. Select **Attribute Mapping** in the left panel and select **users**.
 13. Review the user attributes that are synchronized from Microsoft Entra ID to Snowflake in the **Attribute Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Snowflake for update operations. Select the **Save** button to commit any changes.
 
@@ -181,17 +181,17 @@ To configure automatic user provisioning for Snowflake in Microsoft Entra ID:
     | --- | --- |
     | displayName | String |
     | members | Reference |
-16. To configure scoping filters, refer to the following instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-17. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+16. To configure scoping filters, refer to the following instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+17. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 18. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
 ## Step 6: Monitor your deployment
 
 Once you configure provisioning, use the following resources to monitor your deployment:
 
-1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs) to determine which users are provisioned successfully or unsuccessfully
-2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user) to see the status of the provisioning cycle and how close it's to completion
-3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status) article.
+1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs.md) to determine which users are provisioned successfully or unsuccessfully
+2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md) to see the status of the provisioning cycle and how close it's to completion
+3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status.md) article.
 
 ## Connector limitations
 
@@ -206,8 +206,8 @@ With Privileged Identity Management (PIM) for Groups, you can provide just-in-ti
 To set up persistent, non-admin access in Snowflake, complete these steps:
 
 1. Add Snowflake to your tenant, configure it for provisioning as described in the previous steps of this tutorial, and start provisioning.
-2. Configure [single sign-on](snowflake-tutorial) for Snowflake.
-3. Create a [group](/en-us/entra/fundamentals/how-to-manage-groups) that provides all users access to the application.
+2. Configure [single sign-on](snowflake-tutorial.md) for Snowflake.
+3. Create a [group](../../fundamentals/how-to-manage-groups.md) that provides all users access to the application.
 4. Assign the group to the Snowflake application.
 5. Assign your test user as a direct member of the group you created for all-user access, or provide access to the group through an access package. This group provides persistent, non-admin access in Snowflake.
 
@@ -216,13 +216,13 @@ To set up persistent, non-admin access in Snowflake, complete these steps:
 To grant just-in-time admin access, complete these steps:
 
 1. Create a second group in Microsoft Entra ID. This group provides access to admin permissions in Snowflake.
-2. Bring the group under [management in Microsoft Entra PIM](/en-us/azure/active-directory/privileged-identity-management/groups-discover-groups).
-3. Assign your test user as [eligible for the group in PIM](/en-us/azure/active-directory/privileged-identity-management/groups-assign-member-owner) with the role set to member.
+2. Bring the group under [management in Microsoft Entra PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/groups-discover-groups).
+3. Assign your test user as [eligible for the group in PIM](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/groups-assign-member-owner) with the role set to member.
 4. Assign the second group to the Snowflake application.
 5. Use on-demand provisioning to create the group in Snowflake.
 6. Sign in to Snowflake and assign the second group the necessary permissions to perform admin tasks.
 
-Now any end user that was made eligible for the group in PIM can get JIT access to the group in Snowflake by [activating their group membership](/en-us/azure/active-directory/privileged-identity-management/groups-activate-roles#activate-a-role).
+Now any end user that was made eligible for the group in PIM can get JIT access to the group in Snowflake by [activating their group membership](https://learn.microsoft.com/en-us/azure/active-directory/privileged-identity-management/groups-activate-roles#activate-a-role).
 
 **Key considerations**
 
@@ -234,12 +234,12 @@ Now any end user that was made eligible for the group in PIM can get JIT access 
         - For the first five users within a 10-second period activating their group membership for a specific application, group membership is provisioned in the application within 2-10 minutes.
         - For the sixth user and above within a 10-second period activating their group membership for a specific application, group membership is provisioned to the application in the next synchronization cycle. The synchronization cycle runs every 40 minutes. The throttling limits are per enterprise application.
 - If the user can't access the necessary group in Snowflake, review the Troubleshooting tips section, PIM logs, and provisioning logs to confirm that the group membership updated successfully. Depending on how the target application is architected, it might take extra time for the group membership to take effect in the application.
-- You can create alerts for failures using [Azure Monitor](/en-us/entra/identity/app-provisioning/application-provisioning-log-analytics).
+- You can create alerts for failures using [Azure Monitor](../app-provisioning/application-provisioning-log-analytics.md).
 - Deactivation is done during the regular incremental cycle. It isn't processed immediately through on-demand provisioning.
 
 ## Troubleshooting tips
 
-The Microsoft Entra provisioning service currently operates under particular [IP ranges](../app-provisioning/use-scim-to-provision-users-and-groups#ip-ranges). If necessary, you can restrict other IP ranges and add these particular IP ranges to the allow list of your application. That technique will allow traffic flow from the Microsoft Entra provisioning service to your application.
+The Microsoft Entra provisioning service currently operates under particular [IP ranges](../app-provisioning/use-scim-to-provision-users-and-groups.md#ip-ranges). If necessary, you can restrict other IP ranges and add these particular IP ranges to the allow list of your application. That technique will allow traffic flow from the Microsoft Entra provisioning service to your application.
 
 ## Change log
 

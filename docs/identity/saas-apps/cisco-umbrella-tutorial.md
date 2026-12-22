@@ -41,7 +41,7 @@ In this article, you learn how to integrate Cisco Umbrella Admin SSO with Micros
 - Enable your users to be automatically signed-in to Cisco Umbrella Admin SSO with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Cisco Umbrella Admin SSO is available in the following [national cloud deployments](/en-us/graph/deployments).
+Cisco Umbrella Admin SSO is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Cisco Umbrella Admin SSO single sign-on (SSO) enabled subscription.
 
@@ -69,12 +69,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of Cisco Umbrella Admin SSO into Microsoft Entra ID, you need to add Cisco Umbrella Admin SSO from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Cisco Umbrella Admin SSO** in the search box.
 4. Select **Cisco Umbrella Admin SSO** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Cisco Umbrella Admin SSO
 
@@ -93,12 +93,12 @@ To configure and test Microsoft Entra SSO with Cisco Umbrella Admin SSO, perform
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Cisco Umbrella Admin SSO** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows to edit Basic S A M L Configuration.](common/edit-urls.png)
+    ![Screenshot shows to edit Basic S A M L Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, the user doesn't have to perform any step as the app is already pre-integrated with Azure.
 
     a. If you wish to configure the application in **SP** initiated mode, perform the following steps:
@@ -108,36 +108,36 @@ Follow these steps to enable Microsoft Entra SSO.
     c. In the **Sign-on URL** textbox, type the URL: `https://login.umbrella.com/sso`
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Metadata XML** from the given options as per your requirement and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/metadataxml.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. On the **Set up Cisco Umbrella Admin SSO** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Screenshot shows to copy configuration appropriate U R L.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration appropriate U R L.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Cisco Umbrella Admin SSO SSO
 
 1. In a different browser window, sign-on to your Cisco Umbrella Admin SSO company site as administrator.
 2. From the left side of menu, select **Admin** and navigate to **Authentication** and then select **SAML**.
 
-    ![Screenshot shows the Admin menu window.](media/cisco-umbrella-tutorial/admin.png)
+    ![Screenshot shows the Admin menu window.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cisco-umbrella-tutorial/admin.png)
 3. Choose **Other** and select **NEXT**.
 
-    ![Screenshot shows the Other menu window.](media/cisco-umbrella-tutorial/other.png)
+    ![Screenshot shows the Other menu window.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cisco-umbrella-tutorial/other.png)
 4. On the **Cisco Umbrella Admin SSO Metadata**, page, select **NEXT**.
 
-    ![Screenshot shows the metadata file page.](media/cisco-umbrella-tutorial/metadata.png)
+    ![Screenshot shows the metadata file page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cisco-umbrella-tutorial/metadata.png)
 5. On the **Upload Metadata** tab, if you had pre-configured SAML, select **Select here to change them** option and follow the below steps.
 
-    ![Screenshot shows the Next Folder window.](media/cisco-umbrella-tutorial/next.png)
+    ![Screenshot shows the Next Folder window.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cisco-umbrella-tutorial/next.png)
 6. In the **Option A: Upload XML file**, upload the **Federation Metadata XML** file that you downloaded and after uploading metadata the below values get auto populated automatically then select **NEXT**.
 
-    ![Screenshot shows the choosefile from folder.](media/cisco-umbrella-tutorial/choose-file.png)
+    ![Screenshot shows the choosefile from folder.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cisco-umbrella-tutorial/choose-file.png)
 7. Under **Validate SAML Configuration** section, select **TEST YOUR SAML CONFIGURATION**.
 
-    ![Screenshot shows the Test SAML Configuration.](media/cisco-umbrella-tutorial/test.png)
+    ![Screenshot shows the Test SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cisco-umbrella-tutorial/test.png)
 8. Select **SAVE**.
 
 ### Create Cisco Umbrella Admin SSO test user
@@ -149,10 +149,10 @@ To enable Microsoft Entra users to log in to Cisco Umbrella Admin SSO, they must
 1. In a different browser window, sign-on to your Cisco Umbrella Admin SSO company site as administrator.
 2. From the left side of menu, select **Admin** and navigate to **Accounts**.
 
-    ![Screenshot shows the Account of Cisco Umbrella Admin.](media/cisco-umbrella-tutorial/account.png)
+    ![Screenshot shows the Account of Cisco Umbrella Admin.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cisco-umbrella-tutorial/account.png)
 3. On the **Accounts** page, select **Add** on the top right side of the page and perform the following steps.
 
-    ![Screenshot shows the User of Accounts.](media/cisco-umbrella-tutorial/create-user.png)
+    ![Screenshot shows the User of Accounts.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/cisco-umbrella-tutorial/create-user.png)
 
     a. In the **First Name** field, enter the firstname like **Britta**.
 

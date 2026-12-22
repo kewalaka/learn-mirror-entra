@@ -43,7 +43,7 @@ For successful federation between Microsoft Entra ID and Active Directory Federa
 
 Note
 
-This article provides information on managing your federation certificates. For information on emergency rotation see [Emergency Rotation of the AD FS certificates](how-to-connect-emergency-ad-fs-certificate-rotation)
+This article provides information on managing your federation certificates. For information on emergency rotation see [Emergency Rotation of the AD FS certificates](how-to-connect-emergency-ad-fs-certificate-rotation.md)
 
 This article provides you with additional information to manage your token signing certificates and keep them in sync with Microsoft Entra ID, in the following cases:
 
@@ -53,7 +53,7 @@ This article provides you with additional information to manage your token signi
 
 Important
 
-Microsoft highly recommends using a Hardware Security Module (HSM) to protect and secure certificates. For more information see [Hardware Security Module](/en-us/windows-server/identity/ad-fs/deployment/best-practices-securing-ad-fs#hardware-security-module-hsm) under best practices for securing AD FS.
+Microsoft highly recommends using a Hardware Security Module (HSM) to protect and secure certificates. For more information see [Hardware Security Module](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/best-practices-securing-ad-fs#hardware-security-module-hsm) under best practices for securing AD FS.
 
 ## Default configuration of AD FS for token signing certificates
 
@@ -88,7 +88,7 @@ On your AD FS server, open PowerShell. Check that the AutoCertificateRollover va
 Get-Adfsproperties
 ```
 
-![AutoCertificateRollover](media/how-to-connect-fed-o365-certs/autocertrollover.png)
+![AutoCertificateRollover](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-fed-o365-certs/autocertrollover.png)
 
 Note
 
@@ -161,7 +161,7 @@ You may choose to renew the token signing certificates manually. For example, th
 
 Important
 
-If you're migrating an existing federated domain to a new federation service, it is recommended to follow [Emergency Rotation of the AD FS certificates](how-to-connect-emergency-ad-fs-certificate-rotation)
+If you're migrating an existing federated domain to a new federation service, it is recommended to follow [Emergency Rotation of the AD FS certificates](how-to-connect-emergency-ad-fs-certificate-rotation.md)
 
 In these scenarios, every time you update the token signing certificates, you must also update your Microsoft 365 domain by using the PowerShell command, Update-MgDomainFederationConfiguration.
 
@@ -169,7 +169,7 @@ In these scenarios, every time you update the token signing certificates, you mu
 
 **Non-default configuration**
 
-If you're using a non-default configuration of AD FS (where **AutoCertificateRollover** is set to **False**), you're probably using custom certificates (not self-signed). For more information about how to renew the AD FS token signing certificates, see [Certificate requirements for federated servers](/en-us/windows-server/identity/ad-fs/design/certificate-requirements-for-federation-servers).
+If you're using a non-default configuration of AD FS (where **AutoCertificateRollover** is set to **False**), you're probably using custom certificates (not self-signed). For more information about how to renew the AD FS token signing certificates, see [Certificate requirements for federated servers](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/design/certificate-requirements-for-federation-servers).
 
 **Federation metadata is not publicly available**
 
@@ -201,14 +201,14 @@ Update Microsoft 365 with the new token signing certificates to be used for the 
 
     `-InternalDomainFederationId` can be found by running the command `Get-EntraFederationProperty -Domainname your_domain.com`
 
-    ![Screenshot shows output of the Get-EntraFederationProperty cmdlet.](media/how-to-connect-install-multiple-domains/entra-fed-property.png)
+    ![Screenshot shows output of the Get-EntraFederationProperty cmdlet.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-multiple-domains/entra-fed-property.png)
 3. Run `Update-MgDomainFederationConfiguration -DomainId <your_domain.com> -InternalDomainFederationId <hex_domain ID>`. This cmdlet updates the settings from AD FS into the cloud service, and configures the trust relationship between the two.
 
     Note
 
     If you need to support multiple top-level domains, such as contoso.com and fabrikam.com, you must apply the above settings and go domain by domain without the **-SupportMultipleDomain** switch since it's no longer available for **Microsoft.Entra** and **Microsoft.Graph** modules.
 
-For more information, see [Support for Multiple Top Level Domains](how-to-connect-install-multiple-domains).
+For more information, see [Support for Multiple Top Level Domains](how-to-connect-install-multiple-domains.md).
 
 If your tenant is federated with more than one domain, the `Update-MgDomainFederationConfiguration` needs to be run for all the domains, listed in the output from:
 
@@ -222,7 +222,7 @@ This ensures that all of the federated domains are updated to the Token-Signing 
 
 If you configured your AD FS farm and Microsoft Entra ID trust by using Microsoft Entra Connect, you can use Microsoft Entra Connect to detect if you need to take any action for your token signing certificates. If you need to renew the certificates, you can use Microsoft Entra Connect to do so.
 
-For more information, see [Repairing the trust](how-to-connect-fed-management).
+For more information, see [Repairing the trust](how-to-connect-fed-management.md).
 
 ## AD FS and Microsoft Entra certificate update steps
 
@@ -232,4 +232,4 @@ By default, AD FS is configured to generate token signing and token decryption c
 
 Microsoft Entra ID tries to retrieve a new certificate from your federation service metadata 35 days before the expiry of the current certificate. In case a new certificate is not available at that time, Microsoft Entra ID continues to monitor the metadata on regular daily intervals. As soon as the new certificate is available in the metadata, the federation settings for the domain are updated with the new certificate information. You can use `Get-MgDomainFederationConfiguration` to verify if you see the new certificate in the NextSigningCertificate / SigningCertificate.
 
-For more information on Token Signing certificates in AD FS, see [Obtain and Configure Token Signing and Token Decryption Certificates for AD FS](/en-us/windows-server/identity/ad-fs/operations/configure-ts-td-certs-ad-fs)
+For more information on Token Signing certificates in AD FS, see [Obtain and Configure Token Signing and Token Decryption Certificates for AD FS](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configure-ts-td-certs-ad-fs)

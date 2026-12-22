@@ -45,11 +45,11 @@ Refresh tokens replace themselves with a fresh token upon every use. The Microso
 
 Note
 
-Refresh tokens sent to a redirect URI registered as `spa` expire after 24 hours. Additional refresh tokens acquired using the initial refresh token carry over that expiration time, so apps must be prepared to rerun the authorization code flow using an interactive authentication to get a new refresh token every 24 hours. Users don't have to enter their credentials and usually don't even see any related user experience, just a reload of your application. The browser must visit the sign-in page in a top-level frame to show the login session. This is due to [privacy features in browsers that block third party cookies](reference-third-party-cookies-spas).
+Refresh tokens sent to a redirect URI registered as `spa` expire after 24 hours. Additional refresh tokens acquired using the initial refresh token carry over that expiration time, so apps must be prepared to rerun the authorization code flow using an interactive authentication to get a new refresh token every 24 hours. Users don't have to enter their credentials and usually don't even see any related user experience, just a reload of your application. The browser must visit the sign-in page in a top-level frame to show the login session. This is due to [privacy features in browsers that block third party cookies](reference-third-party-cookies-spas.md).
 
 ### Public vs. confidential clients and federated users
 
-The distinction between [public and confidential clients](msal-client-applications#public-client-and-confidential-client-authorization) is their ability to protect application credentials and authenticate securely with the authorization server. Confidential clients run on servers and can protect credentials used to prove their identity. Public clients run on user devices or in browsers and can't safely keep application secrets. A redirect URI's scheme or platform doesn't define whether a client is public or confidential.
+The distinction between [public and confidential clients](msal-client-applications.md#public-client-and-confidential-client-authorization) is their ability to protect application credentials and authenticate securely with the authorization server. Confidential clients run on servers and can protect credentials used to prove their identity. Public clients run on user devices or in browsers and can't safely keep application secrets. A redirect URI's scheme or platform doesn't define whether a client is public or confidential.
 
 | User and federation type | Confidential client | Public client (non-SPA) | Single-page application (SPA) |
 | --- | --- | --- | --- |
@@ -81,7 +81,7 @@ The server can revoke refresh tokens because of a change in credentials, user ac
 | Admin revokes all refresh tokens for a user | Revoked | Revoked | Revoked | Revoked | Revoked |
 | Single sign-out | Revoked | Stays alive | Revoked | Stays alive | Stays alive |
 
-To revoke a user's refresh tokens after an admin password reset, an administrator can select **Revoke sessions** on the user's **Overview** page in the Microsoft Entra admin center. This action revokes all refresh tokens, including tokens issued through non-password authentication. For more information, see [Revoke user access](../identity/users/users-revoke-access).
+To revoke a user's refresh tokens after an admin password reset, an administrator can select **Revoke sessions** on the user's **Overview** page in the Microsoft Entra admin center. This action revokes all refresh tokens, including tokens issued through non-password authentication. For more information, see [Revoke user access](../identity/users/users-revoke-access.md).
 
 Note
 

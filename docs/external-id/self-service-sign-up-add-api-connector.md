@@ -35,32 +35,32 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Add API connectors to self-service sign-up flows - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
-To use an [API connector](api-connectors-overview), you first create the API connector and then enable it in a user flow.
+To use an [API connector](api-connectors-overview.md), you first create the API connector and then enable it in a user flow.
 
 Important
 
-- **As of July 12, 2021**, if Microsoft Entra B2B customers set up new Google integrations for use with self-service sign-up for their custom or line-of-business applications, authentication with Google identities won’t work until authentications are moved to system web-views. [Learn more](google-federation#deprecation-of-web-view-sign-in-support).
-- **On September 30, 2021**, Google [deprecated embedded web-view sign-in support](https://developers.googleblog.com/2016/08/modernizing-oauth-interactions-in-native-apps.html). If your apps authenticate users with an embedded web-view and you're using Google federation with [Azure AD B2C](/en-us/azure/active-directory-b2c/identity-provider-google) or Microsoft Entra B2B for [external user invitations](google-federation) or [self-service sign-up](identity-providers), Google Gmail users can't authenticate. [Learn more](google-federation#deprecation-of-web-view-sign-in-support).
+- **As of July 12, 2021**, if Microsoft Entra B2B customers set up new Google integrations for use with self-service sign-up for their custom or line-of-business applications, authentication with Google identities won’t work until authentications are moved to system web-views. [Learn more](google-federation.md#deprecation-of-web-view-sign-in-support).
+- **On September 30, 2021**, Google [deprecated embedded web-view sign-in support](https://developers.googleblog.com/2016/08/modernizing-oauth-interactions-in-native-apps.html). If your apps authenticate users with an embedded web-view and you're using Google federation with [Azure AD B2C](https://learn.microsoft.com/en-us/azure/active-directory-b2c/identity-provider-google) or Microsoft Entra B2B for [external user invitations](google-federation.md) or [self-service sign-up](identity-providers.md), Google Gmail users can't authenticate. [Learn more](google-federation.md#deprecation-of-web-view-sign-in-support).
 
 ## Create an API connector
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **Overview**.
 3. Select **All API connectors**, and then select **New API connector**.
 
-    ![Screenshot of adding a new API connector to External ID.](media/self-service-sign-up-add-api-connector/api-connector-new.png)
+    ![Screenshot of adding a new API connector to External ID.](https://learn.microsoft.com/en-us/entra/external-id/media/self-service-sign-up-add-api-connector/api-connector-new.png)
 4. Provide a display name for the call. For example, **Check approval status**.
 5. Provide the **Endpoint URL** for the API call.
-6. Choose the **Authentication type** and configure the authentication information for calling your API. Learn how to [Secure your API Connector](self-service-sign-up-secure-api-connector).
+6. Choose the **Authentication type** and configure the authentication information for calling your API. Learn how to [Secure your API Connector](self-service-sign-up-secure-api-connector.md).
 
-    ![Screenshot of configuring an API connector.](media/self-service-sign-up-add-api-connector/api-connector-config.png)
+    ![Screenshot of configuring an API connector.](https://learn.microsoft.com/en-us/entra/external-id/media/self-service-sign-up-add-api-connector/api-connector-config.png)
 7. Select **Save**.
 
 ## The request sent to your API
 
-An API connector materializes as an **HTTP POST** request, sending user attributes ('claims') as key-value pairs in a JSON body. Attributes are serialized similarly to [Microsoft Graph](/en-us/graph/api/resources/user#properties) user properties.
+An API connector materializes as an **HTTP POST** request, sending user attributes ('claims') as key-value pairs in a JSON body. Attributes are serialized similarly to [Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/resources/user#properties) user properties.
 
 **Example request**
 
@@ -94,13 +94,13 @@ Content-type: application/json
 
 Only user properties and custom attributes listed in the **Entra ID** &gt; **External Identities** &gt; **Overview** &gt; **Custom user attributes** experience are available to be sent in the request.
 
-Custom attributes exist in the **extension\_&lt;extensions-app-id&gt;\_AttributeName** format in the directory. Your API should expect to receive claims in this same serialized format. For more information on custom attributes, see [define custom attributes for self-service sign-up flows](user-flow-add-custom-attributes).
+Custom attributes exist in the **extension\_&lt;extensions-app-id&gt;\_AttributeName** format in the directory. Your API should expect to receive claims in this same serialized format. For more information on custom attributes, see [define custom attributes for self-service sign-up flows](user-flow-add-custom-attributes.md).
 
 Additionally, the claims are typically sent in all request:
 
 - **UI Locales ('ui\_locales')** - An end-user's locales as configured on their device, which your API can use to return internationalized responses.
 
-- **Email Address ('email')** or [**identities ('identities')**](/en-us/graph/api/resources/objectidentity) - these claims can be used by your API to identify the end-user that is authenticating to the application.
+- **Email Address ('email')** or [**identities ('identities')**](https://learn.microsoft.com/en-us/graph/api/resources/objectidentity) - these claims can be used by your API to identify the end-user that is authenticating to the application.
 
 Important
 
@@ -110,7 +110,7 @@ If a claim doesn't have a value at the time the API endpoint is called, it isn't
 
 Follow these steps to add an API connector to a self-service sign-up user flow.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **Overview**.
 3. Select **User flows**, and then select the user flow you want to add the API connector to.
 4. Select **API connectors**, and then select the API endpoints you want to invoke at the following steps in the user flow:
@@ -118,7 +118,7 @@ Follow these steps to add an API connector to a self-service sign-up user flow.
     - **After federating with an identity provider during sign-up**
     - **Before creating the user**
 
-    ![Selecting which API connector to use for a step in the user flow like 'Before creating the user'.](media/self-service-sign-up-add-api-connector/api-connectors-user-flow-select.png)
+    ![Selecting which API connector to use for a step in the user flow like 'Before creating the user'.](https://learn.microsoft.com/en-us/entra/external-id/media/self-service-sign-up-add-api-connector/api-connectors-user-flow-select.png)
 5. Select **Save**.
 
 ## After federating with an identity provider during sign-up
@@ -283,7 +283,7 @@ Content-type: application/json
 
 **End-user experience with a blocking response**
 
-![An example image of what the end-user experience looks like after an API returns a blocking response.](media/api-connectors-overview/blocking-page-response.png)
+![An example image of what the end-user experience looks like after an API returns a blocking response.](https://learn.microsoft.com/en-us/entra/external-id/media/api-connectors-overview/blocking-page-response.png)
 
 ### Example of a validation-error response
 
@@ -312,13 +312,13 @@ HTTP status code has to be "400" in addition to the "status" value in the body o
 
 **End-user experience with a validation-error response**
 
-![An example image of what the end-user experience looks like after an API returns a validation-error response.](media/api-connectors-overview/validation-error-postal-code.png)
+![An example image of what the end-user experience looks like after an API returns a validation-error response.](https://learn.microsoft.com/en-us/entra/external-id/media/api-connectors-overview/validation-error-postal-code.png)
 
 ## Best practices and how to troubleshoot
 
 ### Using serverless cloud functions
 
-Serverless functions, like [HTTP triggers in Azure Functions](/en-us/azure/azure-functions/functions-bindings-http-webhook-trigger), provide a way create API endpoints to use with the API connector. You can use the serverless cloud function to, [for example](code-samples-self-service-sign-up#api-connector-azure-function-quickstarts), perform validation logic and limit sign-ups to specific email domains. The serverless cloud function can also call and invoke other web APIs, data stores, and other cloud services for complex scenarios.
+Serverless functions, like [HTTP triggers in Azure Functions](https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-http-webhook-trigger), provide a way create API endpoints to use with the API connector. You can use the serverless cloud function to, [for example](code-samples-self-service-sign-up.md#api-connector-azure-function-quickstarts), perform validation logic and limit sign-ups to specific email domains. The serverless cloud function can also call and invoke other web APIs, data stores, and other cloud services for complex scenarios.
 
 ### Best practices
 
@@ -327,17 +327,17 @@ Ensure that:
 - Your API is following the API request and response contracts as outlined earlier.
 - The **Endpoint URL** of the API connector points to the correct API endpoint.
 - Your API explicitly checks for null values of received claims that it depends on.
-- Your API implements an authentication method outlined in [secure your API Connector](self-service-sign-up-secure-api-connector).
+- Your API implements an authentication method outlined in [secure your API Connector](self-service-sign-up-secure-api-connector.md).
 - Your API responds as quickly as possible to ensure a fluid user experience.
     - Microsoft Entra ID waits for a maximum of *20 seconds* to receive a response. If none is received, it makes *one more attempt (retry)* at calling your API.
-    - If using a serverless function or scalable web service, use a hosting plan that keeps the API "awake" or "warm" in production. For Azure Functions, we recommended using at a minimum the [Premium plan](/en-us/azure/azure-functions/functions-scale#overview-of-plans).
+    - If using a serverless function or scalable web service, use a hosting plan that keeps the API "awake" or "warm" in production. For Azure Functions, we recommended using at a minimum the [Premium plan](https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale#overview-of-plans).
 - Ensure high availability of your API.
 - Monitor and optimize performance of downstream APIs, databases, or other dependencies of your API.
-- Your endpoints must comply with the Microsoft Entra TLS and cipher security requirements. For more information, see [TLS and cipher suite requirements](/en-us/azure/active-directory-b2c/https-cipher-tls-requirements).
+- Your endpoints must comply with the Microsoft Entra TLS and cipher security requirements. For more information, see [TLS and cipher suite requirements](https://learn.microsoft.com/en-us/azure/active-directory-b2c/https-cipher-tls-requirements).
 
 ### Use logging
 
-In general, it's helpful to use the logging tools enabled by your web API service, like [Application insights](/en-us/azure/azure-functions/functions-monitoring), to monitor your API for unexpected error codes, exceptions, and poor performance.
+In general, it's helpful to use the logging tools enabled by your web API service, like [Application insights](https://learn.microsoft.com/en-us/azure/azure-functions/functions-monitoring), to monitor your API for unexpected error codes, exceptions, and poor performance.
 
 - Monitor for HTTP status codes that aren't HTTP 200 or 400.
 - A 401 or 403 HTTP status code typically indicates there's an issue with your authentication. Double-check your API's authentication layer and the corresponding configuration in the API connector.

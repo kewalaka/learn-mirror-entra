@@ -39,7 +39,7 @@ This article shows you how to configure Microsoft Entra ID in Foodee and Microso
 
 Note
 
-The article describes a connector that's built on top of the Microsoft Entra user provisioning service. To learn what this service does and how it works, and to get answers to frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+The article describes a connector that's built on top of the Microsoft Entra user provisioning service. To learn what this service does and how it works, and to get answers to frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 This connector is currently in preview. For more information about previews, see [Universal License Terms For Online Services](https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all).
 
@@ -49,9 +49,9 @@ This article assumes that you've met the following prerequisites:
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - [A Foodee tenant](https://www.food.ee/about-us/)
 - A user account in Foodee with Admin permissions
@@ -60,7 +60,7 @@ This article assumes that you've met the following prerequisites:
 
 Microsoft Entra ID uses a concept called *assignments* to determine which users should receive access to selected apps. In the context of automatic user provisioning, only the users or groups that have been assigned to an application in Microsoft Entra ID are synchronized.
 
-Before you configure and enable automatic user provisioning, you should decide which users or groups in Microsoft Entra ID need access to Foodee. After you've made this determination, you can assign these users or groups to Foodee by following the instructions in [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal).
+Before you configure and enable automatic user provisioning, you should decide which users or groups in Microsoft Entra ID need access to Foodee. After you've made this determination, you can assign these users or groups to Foodee by following the instructions in [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal.md).
 
 ## Important tips for assigning users to Foodee
 
@@ -75,13 +75,13 @@ Before you configure Foodee for automatic user provisioning by using Microsoft E
 
 1. Sign in to [Foodee](https://www.food.ee/login/), and then select your tenant ID.
 
-    ![Screenshot of the main menu of the Foodee enterprise portal. A Tenant ID placeholder is visible in the menu.](media/foodee-provisioning-tutorial/tenant.png)
+    ![Screenshot of the main menu of the Foodee enterprise portal. A Tenant ID placeholder is visible in the menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/foodee-provisioning-tutorial/tenant.png)
 2. Under **Enterprise portal**, select **Single Sign On**.
 
-    ![Screenshot of the Foodee Enterprise Portal left-pane menu.](media/foodee-provisioning-tutorial/scim.png)
+    ![Screenshot of the Foodee Enterprise Portal left-pane menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/foodee-provisioning-tutorial/scim.png)
 3. Copy the value in the **API Token** box for later use. You'll enter it in the **Secret Token** box in the **Provisioning** tab of your Foodee application.
 
-    ![Screenshot of a page in the Foodee enterprise portal. An A P I token value is highlighted.](media/foodee-provisioning-tutorial/token.png)
+    ![Screenshot of a page in the Foodee enterprise portal. An A P I token value is highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/foodee-provisioning-tutorial/token.png)
 
 ## Add Foodee from the gallery
 
@@ -89,16 +89,16 @@ To configure Foodee for automatic user provisioning by using Microsoft Entra ID,
 
 To add Foodee from the Microsoft Entra application gallery, do the following:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 
-    ![Screenshot of The Enterprise applications pane.](common/enterprise-applications.png)
+    ![Screenshot of The Enterprise applications pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. To add a new application, select **New application** at the top of the pane.
 
-    ![Screenshot of the New application button.](common/add-new-app.png)
+    ![Screenshot of the New application button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/add-new-app.png)
 4. In the search box, enter **Foodee**, select **Foodee** in the results pane, and then select **Add** to add the application.
 
-    ![Screenshot of Foodee in the results list.](common/search-new-app.png)
+    ![Screenshot of Foodee in the results list.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 
 ## Configure automatic user provisioning to Foodee
 
@@ -106,40 +106,40 @@ In this section, you configure the Microsoft Entra provisioning service to creat
 
 Tip
 
-You can also enable SAML-based single sign-on for Foodee by following the instructions in the [Foodee single sign-on article](foodee-tutorial). You can configure single sign-on independent of automatic user provisioning, though these two features complement each other.
+You can also enable SAML-based single sign-on for Foodee by following the instructions in the [Foodee single sign-on article](foodee-tutorial.md). You can configure single sign-on independent of automatic user provisioning, though these two features complement each other.
 
 Configure automatic user provisioning for Foodee in Microsoft Entra ID by doing the following:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 
-    ![Screenshot of Enterprise applications pane.](common/enterprise-applications.png)
+    ![Screenshot of Enterprise applications pane.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the **Applications** list, select **Foodee**.
 
-    ![Screenshot of the Foodee link in the Applications list.](common/all-applications.png)
+    ![Screenshot of the Foodee link in the Applications list.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Provisioning** tab.
 
-    ![Screenshot of the Manage options with the Provisioning option called out.](common/provisioning.png)
+    ![Screenshot of the Manage options with the Provisioning option called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 5. Select **+ New configuration**.
 
-    ![Screenshot of the Provisioning Mode dropdown list with the Automatic option called out.](common/application-provisioning.png)
+    ![Screenshot of the Provisioning Mode dropdown list with the Automatic option called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 6. In the **Tenant URL** field, enter your Foodee Tenant URL and Secret Token. Select **Test Connection** to ensure Microsoft Entra ID can connect to Foodee. If the connection fails, ensure your Foodee account has the required admin permissions and try again.
 
-    ![Screenshot of Provisioning test connection.](common/provisioning-test-connection.png)
+    ![Screenshot of Provisioning test connection.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-test-connection.png)
 7. Select **Create** to create your configuration.
 8. Select **Properties** on the **Overview** page.
 9. Select the **Edit** icon to edit the properties. Enable notification emails and provide an email to receive quarantine notifications. Enable **Accidental deletions prevention**. Select **Apply** to save the changes.
 10. In the **Notification Email** field, enter the email address of a person who should receive the provisioning error notifications and select the **Send an email notification when a failure occurs** check box.
 
-    ![Screenshot of Provisioning properties.](common/provisioning-properties.png)
+    ![Screenshot of Provisioning properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 11. Select **Attribute Mapping** in the left panel and select **users**.
 12. Under **Attribute Mappings**, review the user attributes that are synchronized from Microsoft Entra ID to Foodee. The attributes that are selected as **Matching** properties are used to match the *user accounts* in Foodee for update operations.
 
-    ![Screenshot of the Attribute Mappings page. A table lists Microsoft Entra ID and Foodee attributes and the matching precedence.](media/foodee-provisioning-tutorial/userattribute.png)
+    ![Screenshot of the Attribute Mappings page. A table lists Microsoft Entra ID and Foodee attributes and the matching precedence.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/foodee-provisioning-tutorial/userattribute.png)
 13. To commit your changes, select **Save**.
 14. Under **Mappings**, select **Synchronize Microsoft Entra groups to Foodee**.
-15. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-16. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+15. To configure scoping filters, refer to the instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+16. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 17. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
-You can use the **Current Status** section to monitor progress and follow links to your provisioning activity report. The report describes all actions that are performed by the Microsoft Entra provisioning service on Foodee. For more information, see [Check the status of user provisioning](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user). To read the Microsoft Entra provisioning logs, see [Reporting on automatic user account provisioning](../app-provisioning/check-status-user-account-provisioning).
+You can use the **Current Status** section to monitor progress and follow links to your provisioning activity report. The report describes all actions that are performed by the Microsoft Entra provisioning service on Foodee. For more information, see [Check the status of user provisioning](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md). To read the Microsoft Entra provisioning logs, see [Reporting on automatic user account provisioning](../app-provisioning/check-status-user-account-provisioning.md).

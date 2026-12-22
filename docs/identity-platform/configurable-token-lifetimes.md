@@ -32,23 +32,23 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configurable Token Lifetimes - Microsoft identity platform
 
-You can configure the lifetime of access, ID, or Security Assertion Markup Language (SAML) tokens issued by the Microsoft identity platform. Token lifetimes can be set for all apps in your organization, multitenant applications, or specific service principals. Configuring token lifetimes for [managed identity service principals](../identity/managed-identities-azure-resources/overview) isn't supported.
+You can configure the lifetime of access, ID, or Security Assertion Markup Language (SAML) tokens issued by the Microsoft identity platform. Token lifetimes can be set for all apps in your organization, multitenant applications, or specific service principals. Configuring token lifetimes for [managed identity service principals](../identity/managed-identities-azure-resources/overview.md) isn't supported.
 
 In Microsoft Entra ID, policies define rules applied to individual applications or all applications in an organization. Each policy type has unique properties that determine how it is enforced on the object to which it's assigned.
 
 A policy can be designated as the default for your organization, applying to all applications unless overridden by a higher-priority policy. Policies can also be assigned to specific applications, with priority varying by policy type.
 
-For practical guidance, see [examples of how to configure token lifetimes](configure-token-lifetimes).
+For practical guidance, see [examples of how to configure token lifetimes](configure-token-lifetimes.md).
 
 ## Limitations and considerations
 
 Before configuring token lifetime policies, be aware of the following:
 
 - **No portal UI**: Token lifetime policies can only be managed through the Microsoft Graph API and Microsoft Graph PowerShell SDK. There's no configuration surface in the Microsoft Entra admin center.
-- **SharePoint and OneDrive**: Configurable token lifetime policy only applies to mobile and desktop clients accessing SharePoint Online and OneDrive for Business resources. It doesn't apply to web browser sessions. To manage web browser session lifetimes, use [Conditional Access session lifetime](../identity/conditional-access/howto-conditional-access-session-lifetime). See the [SharePoint Online blog](https://techcommunity.microsoft.com/t5/SharePoint-Blog/Introducing-Idle-Session-Timeout-in-SharePoint-and-OneDrive/ba-p/119208) for configuring idle session timeouts.
+- **SharePoint and OneDrive**: Configurable token lifetime policy only applies to mobile and desktop clients accessing SharePoint Online and OneDrive for Business resources. It doesn't apply to web browser sessions. To manage web browser session lifetimes, use [Conditional Access session lifetime](../identity/conditional-access/howto-conditional-access-session-lifetime.md). See the [SharePoint Online blog](https://techcommunity.microsoft.com/t5/SharePoint-Blog/Introducing-Idle-Session-Timeout-in-SharePoint-and-OneDrive/ba-p/119208) for configuring idle session timeouts.
 - **Personal Microsoft accounts**: Token lifetime policies aren't supported for applications developed for personal Microsoft accounts (where `signInAudience` is set to `AzureADandPersonalMicrosoftAccount` or `PersonalMicrosoftAccount`).
-- **Managed identities**: Configuring token lifetimes for [managed identity service principals](../identity/managed-identities-azure-resources/overview) isn't supported.
-- **Refresh & session token lifetimes**: Refresh and session token lifetimes are no longer configurable through token lifetime policies. Microsoft Entra ID uses only the default values described below. To control how frequently users are required to sign in, use [Conditional Access sign-in frequency](../identity/conditional-access/howto-conditional-access-session-lifetime) instead.
+- **Managed identities**: Configuring token lifetimes for [managed identity service principals](../identity/managed-identities-azure-resources/overview.md) isn't supported.
+- **Refresh & session token lifetimes**: Refresh and session token lifetimes are no longer configurable through token lifetime policies. Microsoft Entra ID uses only the default values described below. To control how frequently users are required to sign in, use [Conditional Access sign-in frequency](../identity/conditional-access/howto-conditional-access-session-lifetime.md) instead.
 
 ## Token lifetime policies for access, SAML, and ID tokens
 
@@ -58,9 +58,9 @@ You can set token lifetime policies for access tokens, SAML tokens, and ID token
 
 Clients use access tokens to access a protected resource. An access token can be used only for a specific combination of user, client, and resource. Adjusting the lifetime of an access token is a trade-off between improving system performance and increasing the amount of time that the client retains access after the user's account is disabled. Improved system performance is achieved by reducing the number of times a client needs to acquire a fresh access token.
 
-The default lifetime of an access token is variable. When issued, an access token's default lifetime is assigned a random value ranging between 60-90 minutes (75 minutes on average). The default lifetime also varies depending on the client application requesting the token, the resource the token is issued for, and whether Conditional Access is enabled in the tenant. For more information, see [Access token lifetime](access-tokens#token-lifetime).
+The default lifetime of an access token is variable. When issued, an access token's default lifetime is assigned a random value ranging between 60-90 minutes (75 minutes on average). The default lifetime also varies depending on the client application requesting the token, the resource the token is issued for, and whether Conditional Access is enabled in the tenant. For more information, see [Access token lifetime](access-tokens.md#token-lifetime).
 
-When both the client and the resource support [Continuous Access Evaluation (CAE)](../identity/conditional-access/concept-continuous-access-evaluation), the token lifetime may be automatically extended to 24-28 hours, when it is safe to do so. These long-lived tokens will be revoked in near real time in response to critical events such as account disablement and password changes. Learn more about [how CAE impacts the token lifetime](../identity/conditional-access/concept-continuous-access-evaluation#token-lifetime)
+When both the client and the resource support [Continuous Access Evaluation (CAE)](../identity/conditional-access/concept-continuous-access-evaluation.md), the token lifetime may be automatically extended to 24-28 hours, when it is safe to do so. These long-lived tokens will be revoked in near real time in response to critical events such as account disablement and password changes. Learn more about [how CAE impacts the token lifetime](../identity/conditional-access/concept-continuous-access-evaluation.md#token-lifetime)
 
 ### SAML tokens
 
@@ -82,7 +82,7 @@ A token lifetime policy is a type of policy object that contains token lifetime 
 
 Reducing the Access Token Lifetime helps limit the amount of time that a compromised access token or ID token can be used by a malicious actor. The trade-off is that performance is adversely affected, because the tokens have to be replaced more often.
 
-For an example, see [Create a policy for web sign-in](configure-token-lifetimes).
+For an example, see [Create a policy for web sign-in](configure-token-lifetimes.md).
 
 Token lifetimes for access tokens, ID tokens, and SAML2 tokens are controlled by the following policy property:
 
@@ -117,7 +117,7 @@ A token's validity is evaluated at the time the token is used. The policy with t
 
 Important
 
-As of January 30, 2021, refresh and session token lifetimes are no longer configurable through token lifetime policies. Microsoft Entra ID uses only the default values described below. To control how frequently users are required to sign in, use [Conditional Access sign-in frequency](../identity/conditional-access/howto-conditional-access-session-lifetime) instead.
+As of January 30, 2021, refresh and session token lifetimes are no longer configurable through token lifetime policies. Microsoft Entra ID uses only the default values described below. To control how frequently users are required to sign in, use [Conditional Access sign-in frequency](../identity/conditional-access/howto-conditional-access-session-lifetime.md) instead.
 
 If you have existing policies that set refresh or session token properties, those properties are ignored. New tokens are always issued with the default configuration.
 
@@ -141,13 +141,13 @@ To find existing policies that might still contain retired refresh/session token
 
 Tip
 
-All time durations are formatted using the C# [TimeSpan](/en-us/dotnet/api/system.timespan) format: `hh:mm:ss`. The minimum value of 10 minutes is `00:10:00` and the maximum value is `23:59:59`.
+All time durations are formatted using the C# [TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan) format: `hh:mm:ss`. The minimum value of 10 minutes is `00:10:00` and the maximum value is `23:59:59`.
 
-You can configure token lifetime policies and assign them to apps using Microsoft Graph. For more information, see the [`tokenLifetimePolicy` resource type](/en-us/graph/api/resources/tokenlifetimepolicy) and its associated methods.
+You can configure token lifetime policies and assign them to apps using Microsoft Graph. For more information, see the [`tokenLifetimePolicy` resource type](https://learn.microsoft.com/en-us/graph/api/resources/tokenlifetimepolicy) and its associated methods.
 
 ## Cmdlet reference
 
-These are the cmdlets in the [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation).
+These are the cmdlets in the [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 
 ### Manage policies
 
@@ -155,10 +155,10 @@ You can use the following commands to manage policies.
 
 | Cmdlet | Description |
 | --- | --- |
-| [New-MgPolicyTokenLifetimePolicy](/en-us/powershell/module/microsoft.graph.identity.signins/new-mgpolicytokenlifetimepolicy) | Creates a new policy. |
-| [Get-MgPolicyTokenLifetimePolicy](/en-us/powershell/module/microsoft.graph.identity.signins/get-mgpolicytokenlifetimepolicy) | Gets all token lifetime policies or a specified policy. |
-| [Update-MgPolicyTokenLifetimePolicy](/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicytokenlifetimepolicy) | Updates an existing policy. |
-| [Remove-MgPolicyTokenLifetimePolicy](/en-us/powershell/module/microsoft.graph.identity.signins/remove-mgpolicytokenlifetimepolicy) | Deletes the specified policy. |
+| [New-MgPolicyTokenLifetimePolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/new-mgpolicytokenlifetimepolicy) | Creates a new policy. |
+| [Get-MgPolicyTokenLifetimePolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/get-mgpolicytokenlifetimepolicy) | Gets all token lifetime policies or a specified policy. |
+| [Update-MgPolicyTokenLifetimePolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/update-mgpolicytokenlifetimepolicy) | Updates an existing policy. |
+| [Remove-MgPolicyTokenLifetimePolicy](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.signins/remove-mgpolicytokenlifetimepolicy) | Deletes the specified policy. |
 
 ### Application policies
 
@@ -166,6 +166,6 @@ You can use the following cmdlets for application policies.
 
 | Cmdlet | Description |
 | --- | --- |
-| [New-MgApplicationTokenLifetimePolicyByRef](/en-us/powershell/module/microsoft.graph.applications/new-mgapplicationtokenlifetimepolicybyref) | Links the specified policy to an application. |
-| [Get-MgApplicationTokenLifetimePolicyByRef](/en-us/powershell/module/microsoft.graph.applications/get-mgapplicationtokenlifetimepolicybyref) | Gets the policies that are assigned to an application. |
-| [Remove-MgApplicationTokenLifetimePolicyByRef](/en-us/powershell/module/microsoft.graph.applications/remove-mgapplicationtokenlifetimepolicybyref) | Removes a policy from an application. |
+| [New-MgApplicationTokenLifetimePolicyByRef](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/new-mgapplicationtokenlifetimepolicybyref) | Links the specified policy to an application. |
+| [Get-MgApplicationTokenLifetimePolicyByRef](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/get-mgapplicationtokenlifetimepolicybyref) | Gets the policies that are assigned to an application. |
+| [Remove-MgApplicationTokenLifetimePolicyByRef](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/remove-mgapplicationtokenlifetimepolicybyref) | Removes a policy from an application. |

@@ -41,7 +41,7 @@ This article describes how to create a cloud firewall policy for traffic from Gl
 
 Cloud firewall is generally available for Global Secure Access clients on Windows, iOS, and Android. Cloud firewall for the macOS client remains in preview.
 
-For branch-office traffic forwarded through a remote network, see [Configure cloud firewall for remote networks](how-to-configure-cloud-firewall).
+For branch-office traffic forwarded through a remote network, see [Configure cloud firewall for remote networks](how-to-configure-cloud-firewall.md).
 
 ## Understand traffic acquisition and enforcement
 
@@ -52,21 +52,21 @@ Traffic forwarding and cloud firewall policies serve different purposes:
 
 Configure both layers for the traffic you want to protect. Creating a firewall rule doesn't configure the Internet Access profile to acquire that traffic.
 
-The **Default Acquire** policy acquires TCP traffic on ports 80 and 443. To protect other ports or UDP traffic, configure acquisition for the required destinations, ports, and protocols. For more information, see [Manage the Internet Access profile](how-to-manage-internet-access-profile).
+The **Default Acquire** policy acquires TCP traffic on ports 80 and 443. To protect other ports or UDP traffic, configure acquisition for the required destinations, ports, and protocols. For more information, see [Manage the Internet Access profile](how-to-manage-internet-access-profile.md).
 
-Acquisition rules don't override traffic bypass exclusions. For broader acquisition, see [Acquire traffic with wildcard destinations](how-to-manage-internet-access-profile#acquire-traffic-with-wildcard-destinations-preview). Wildcard acquisition and firewall destination matching are separate settings.
+Acquisition rules don't override traffic bypass exclusions. For broader acquisition, see [Acquire traffic with wildcard destinations](how-to-manage-internet-access-profile.md#acquire-traffic-with-wildcard-destinations-preview). Wildcard acquisition and firewall destination matching are separate settings.
 
 Traffic routed through Private Access takes precedence over Internet Access and isn't evaluated by Internet Access cloud firewall rules.
 
 ## Prerequisites
 
-- A [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator) role.
-- A [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) role to create the Conditional Access policy used to assign a security profile.
-- The required Microsoft Entra Internet Access licensing. See [What is Global Secure Access?](overview-what-is-global-secure-access).
-- An enabled [Internet Access traffic forwarding profile](how-to-manage-internet-access-profile), configured to acquire the traffic you intend to filter.
+- A [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator) role.
+- A [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) role to create the Conditional Access policy used to assign a security profile.
+- The required Microsoft Entra Internet Access licensing. See [What is Global Secure Access?](overview-what-is-global-secure-access.md).
+- An enabled [Internet Access traffic forwarding profile](how-to-manage-internet-access-profile.md), configured to acquire the traffic you intend to filter.
 - A supported Global Secure Access client installed on the devices you want to protect.
 
-For client installation instructions, see [Windows](how-to-install-windows-client), [macOS](how-to-install-macos-client), [iOS](how-to-install-ios-client), and [Android](how-to-install-android-client).
+For client installation instructions, see [Windows](how-to-install-windows-client.md), [macOS](how-to-install-macos-client.md), [iOS](how-to-install-ios-client.md), and [Android](how-to-install-android-client.md).
 
 ## Configure acquisition for the examples
 
@@ -83,7 +83,7 @@ The following configuration acquires the traffic used in this article's examples
 | IP subnet | `0.0.0.0/0` | `8080,8081` | TCP | Acquire traffic to any IPv4 destination on the example nonstandard TCP ports. |
 | IP subnet | `0.0.0.0/0` | `3478,19302` | UDP | Acquire traffic to any IPv4 destination on the example UDP service ports. |
 
-[![Screenshot showing Custom Acquire rules for IPv4 TCP ports 8080 and 8081 and UDP ports 3478 and 19302, with Default Acquire enabled for TCP ports 80 and 443.](media/how-to-configure-cloud-firewall-clients/acquisition-rules.png)](media/how-to-configure-cloud-firewall-clients/acquisition-rules.png#lightbox)
+[![Screenshot showing Custom Acquire rules for IPv4 TCP ports 8080 and 8081 and UDP ports 3478 and 19302, with Default Acquire enabled for TCP ports 80 and 443.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall-clients/acquisition-rules.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall-clients/acquisition-rules.png#lightbox)
 
 The `0.0.0.0/0` destination covers all IPv4 destinations, but only on the configured ports and protocol. It doesn't acquire all traffic or include IPv6. You can use more specific destinations when broad acquisition isn't required.
 
@@ -105,7 +105,7 @@ Prepare and review your rules before linking the policy to an active security pr
 
 The **Cloud firewall policies** page lists saved policies and their default actions. The following screenshot shows an earlier preview banner. For current platform availability, see the introduction to this article.
 
-[![Screenshot showing the Cloud firewall policies page, Create firewall policy command, a sample policy with default Allow action, and the client preview banner.](media/how-to-configure-cloud-firewall-clients/cloud-firewall-policies.png)](media/how-to-configure-cloud-firewall-clients/cloud-firewall-policies.png#lightbox)
+[![Screenshot showing the Cloud firewall policies page, Create firewall policy command, a sample policy with default Allow action, and the client preview banner.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall-clients/cloud-firewall-policies.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall-clients/cloud-firewall-policies.png#lightbox)
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
 2. Browse to **Global Secure Access &gt; Secure &gt; Cloud firewall policies**.
@@ -126,7 +126,7 @@ The **Cloud firewall policies** page lists saved policies and their default acti
 
 The policy's **Rules** page shows each rule's priority, action, and status. Review the **Status** column rather than relying on a description to determine whether a rule is enabled.
 
-[![Screenshot showing firewall rule priorities, descriptions, actions, and statuses, with Allow-Cisco-Web enabled at priority 400 and Block-Cisco-Web disabled at priority 410.](media/how-to-configure-cloud-firewall-clients/firewall-rules.png)](media/how-to-configure-cloud-firewall-clients/firewall-rules.png#lightbox)
+[![Screenshot showing firewall rule priorities, descriptions, actions, and statuses, with Allow-Cisco-Web enabled at priority 400 and Block-Cisco-Web disabled at priority 410.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall-clients/firewall-rules.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall-clients/firewall-rules.png#lightbox)
 
 ### Example: Allow a destination on a nonstandard TCP port
 
@@ -142,7 +142,7 @@ To allow an application to connect to a specific IPv4 destination on TCP port 80
 
 The screenshot uses `40.65.90.178` as the sample destination. Replace it with a test endpoint you control.
 
-[![Screenshot showing destination IPv4 40.65.90.178, TCP port 8080, and the Allow action in a cloud firewall rule.](media/how-to-configure-cloud-firewall-clients/allow-ip-tcp-8080.png)](media/how-to-configure-cloud-firewall-clients/allow-ip-tcp-8080.png#lightbox)
+[![Screenshot showing destination IPv4 40.65.90.178, TCP port 8080, and the Allow action in a cloud firewall rule.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall-clients/allow-ip-tcp-8080.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall-clients/allow-ip-tcp-8080.png#lightbox)
 
 To compare Allow and Block behavior on different ports, create a separate **Block** rule for the same destination on TCP port `8081`. The TCP 8080 Allow rule doesn't match TCP 8081, and an unmatched connection isn't evidence of an explicit Block.
 
@@ -162,19 +162,19 @@ Use the following destination matching conditions for the sample `www.cisco.com`
 
 The Allow example uses **Allow-Cisco-Web** at priority `400`, with status **Enabled** and a description of the intended TCP traffic.
 
-[![Screenshot showing the Allow-Cisco-Web rule with its corrected description, priority 400, and Enabled status.](media/how-to-configure-cloud-firewall-clients/allow-fully-qualified-domain-name-rule-settings.png)](media/how-to-configure-cloud-firewall-clients/allow-fully-qualified-domain-name-rule-settings.png#lightbox)
+[![Screenshot showing the Allow-Cisco-Web rule with its corrected description, priority 400, and Enabled status.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall-clients/allow-fully-qualified-domain-name-rule-settings.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall-clients/allow-fully-qualified-domain-name-rule-settings.png#lightbox)
 
 In the destination matching settings, select the FQDN and ports and set the action to **Allow**.
 
-[![Screenshot showing destination FQDN www.cisco.com, TCP ports 80 and 443, and the Allow action.](media/how-to-configure-cloud-firewall-clients/allow-fully-qualified-domain-name.png)](media/how-to-configure-cloud-firewall-clients/allow-fully-qualified-domain-name.png#lightbox)
+[![Screenshot showing destination FQDN www.cisco.com, TCP ports 80 and 443, and the Allow action.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall-clients/allow-fully-qualified-domain-name.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall-clients/allow-fully-qualified-domain-name.png#lightbox)
 
 The Block example uses **Block-Cisco-Web** at priority `410`. Its status is **Disabled** in the sample configuration so that it remains an alternative to the enabled Allow rule.
 
-[![Screenshot showing the Block-Cisco-Web rule with its corrected description, priority 410, and Disabled status.](media/how-to-configure-cloud-firewall-clients/block-fully-qualified-domain-name-rule-settings.png)](media/how-to-configure-cloud-firewall-clients/block-fully-qualified-domain-name-rule-settings.png#lightbox)
+[![Screenshot showing the Block-Cisco-Web rule with its corrected description, priority 410, and Disabled status.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall-clients/block-fully-qualified-domain-name-rule-settings.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall-clients/block-fully-qualified-domain-name-rule-settings.png#lightbox)
 
 Use the same destination matching conditions with the action set to **Block**.
 
-[![Screenshot showing destination FQDN www.cisco.com, TCP ports 80 and 443, and the Block action.](media/how-to-configure-cloud-firewall-clients/block-fully-qualified-domain-name.png)](media/how-to-configure-cloud-firewall-clients/block-fully-qualified-domain-name.png#lightbox)
+[![Screenshot showing destination FQDN www.cisco.com, TCP ports 80 and 443, and the Block action.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall-clients/block-fully-qualified-domain-name.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-cloud-firewall-clients/block-fully-qualified-domain-name.png#lightbox)
 
 Important
 
@@ -256,7 +256,7 @@ If none of the applicable security profiles contains a firewall policy, cloud fi
 
 For UDP, use a service that returns a verifiable response. A timeout alone doesn't establish that the firewall blocked the connection. Correlate the request with a logged Block decision.
 
-For more information, see [Global Secure Access network traffic logs](how-to-view-traffic-logs).
+For more information, see [Global Secure Access network traffic logs](how-to-view-traffic-logs.md).
 
 ## Troubleshoot unexpected results
 

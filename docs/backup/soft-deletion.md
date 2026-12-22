@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Soft deletion is a foundational data protection capability in Microsoft Entra that helps organizations recover from accidental or malicious deletions. Instead of immediately and permanently removing an object, soft deletion places the object into a recoverable state for a limited retention period. During this time, the object can be restored with its properties and relationships intact.
 
-Soft deletion is a core building block of Microsoft Entra Backup and Recovery, enabling reliable recovery without recreating objects or reconfiguring access models. For an overview of deletion and recovery concepts, see [Recover from deletions](/en-us/entra/architecture/recover-from-deletions).
+Soft deletion is a core building block of Microsoft Entra Backup and Recovery, enabling reliable recovery without recreating objects or reconfiguring access models. For an overview of deletion and recovery concepts, see [Recover from deletions](../architecture/recover-from-deletions.md).
 
 This article explains what soft deletion is, how it relates to Backup and Recovery, and what recovery can, and can't, do.
 
@@ -53,7 +53,7 @@ Microsoft Entra Backup and Recovery builds on soft deletion to provide a compreh
 
 ### How backup works
 
-Microsoft Entra continuously records changes to supported directory objects. If an object is soft deleted, the backup captures the change and restores the object when you use that backup for recovery. To learn which objects support soft deletion, see [Recover from deletions in Microsoft Entra ID](/en-us/entra/architecture/recover-from-deletions#properties-maintained-with-soft-delete).
+Microsoft Entra continuously records changes to supported directory objects. If an object is soft deleted, the backup captures the change and restores the object when you use that backup for recovery. To learn which objects support soft deletion, see [Recover from deletions in Microsoft Entra ID](../architecture/recover-from-deletions.md#properties-maintained-with-soft-delete).
 
 These backups are Microsoft-managed and don't require you to export or manage your own copies. Backups capture object state over time, enabling recovery to a known-good point.
 
@@ -87,7 +87,7 @@ Understanding the difference between soft deletion and hard deletion is critical
 
 If an object is **hard deleted**, it's permanently removed and **can't be recovered**. The only option is to create a new object, which results in a new object ID and loss of prior configuration and relationships.
 
-Microsoft Entra Backup and Recovery **doesn't support recovery of hard-deleted objects**. To block permanent deletion of a supported object during the first seven days after it's soft deleted, [configure Hard Deletion Protection](configure-hard-deletion-protection). You can also use Microsoft Entra Conditional Access to protect sensitive permissions, including hard deletion of directory objects. For more information, see [What are protected actions in Microsoft Entra ID?](/en-us/entra/identity/role-based-access-control/protected-actions-overview).
+Microsoft Entra Backup and Recovery **doesn't support recovery of hard-deleted objects**. To block permanent deletion of a supported object during the first seven days after it's soft deleted, [configure Hard Deletion Protection](configure-hard-deletion-protection.md). You can also use Microsoft Entra Conditional Access to protect sensitive permissions, including hard deletion of directory objects. For more information, see [What are protected actions in Microsoft Entra ID?](../identity/role-based-access-control/protected-actions-overview.md).
 
 ### Why soft deletion matters
 

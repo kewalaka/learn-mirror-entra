@@ -52,9 +52,9 @@ You can configure the SAP SuccessFactors Writeback app to write specific attribu
 
 Note
 
-This app doesn't have any dependency on the SuccessFactors inbound user provisioning integration apps. You can configure it independent of [SuccessFactors to on-premises AD](sap-successfactors-inbound-provisioning-tutorial) provisioning app or [SuccessFactors to Microsoft Entra ID](sap-successfactors-inbound-provisioning-cloud-only-tutorial) provisioning app.
+This app doesn't have any dependency on the SuccessFactors inbound user provisioning integration apps. You can configure it independent of [SuccessFactors to on-premises AD](sap-successfactors-inbound-provisioning-tutorial.md) provisioning app or [SuccessFactors to Microsoft Entra ID](sap-successfactors-inbound-provisioning-cloud-only-tutorial.md) provisioning app.
 
-Refer to the [Writeback scenarios section](../app-provisioning/sap-successfactors-integration-reference#writeback-scenarios) of the SAP SuccessFactors integration reference guide for more details on the supported scenarios, known issues and limitations.
+Refer to the [Writeback scenarios section](../app-provisioning/sap-successfactors-integration-reference.md#writeback-scenarios) of the SAP SuccessFactors integration reference guide for more details on the supported scenarios, known issues and limitations.
 
 ### Who is this user provisioning solution best suited for?
 
@@ -82,17 +82,17 @@ Perform the following steps to create an API permissions role in SuccessFactors:
 1. Log in to SAP SuccessFactors with a user account that has access to the Admin Center.
 2. Search for *Manage Permission Roles*, then select **Manage Permission Roles** from the search results.
 
-    ![Manage Permission Roles](media/sap-successfactors-inbound-provisioning/manage-permission-roles.png)
+    ![Manage Permission Roles](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/manage-permission-roles.png)
 3. From the Permission Role List, select **Create New**.
 
-![Create New Permission Role](media/sap-successfactors-inbound-provisioning/create-new-permission-role-1.png)
+![Create New Permission Role](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/create-new-permission-role-1.png)
 4. Add a **Role Name** and **Description** for the new permission role. The name and description should indicate that the role is for API usage permissions.
 5. Under Permission settings, select **Permission...**, then scroll down the permission list and select **Manage Integration Tools**. Check the box for **Allow Admin to Access to OData API through Basic Authentication**.
 
-![Manage integration tools](media/sap-successfactors-inbound-provisioning/manage-integration-tools.png)
+![Manage integration tools](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/manage-integration-tools.png)
 6. Scroll down in the same box and select **Employee Central API**. Add permissions as shown below to read using ODATA API and edit using ODATA API. Select the edit option if you plan to use the same account for the write-back to SuccessFactors scenario.
 
-![Read write permissions](media/sap-successfactors-inbound-provisioning/odata-read-write-perm.png)
+![Read write permissions](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/odata-read-write-perm.png)
 7. Select **Done**. Select **Save Changes**.
 
 ### Create a Permission Group for the API user
@@ -101,16 +101,16 @@ Perform the following steps to create a permission group for the API user:
 
 1. In the SuccessFactors Admin Center, search for *Manage Permission Groups*, then select **Manage Permission Groups** from the search results.
 
-![Manage permission groups](media/sap-successfactors-inbound-provisioning/manage-permission-groups.png)
+![Manage permission groups](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/manage-permission-groups.png)
 2. From the Manage Permission Groups window, select **Create New**.
 
-![Add new group](media/sap-successfactors-inbound-provisioning/create-new-group.png)
+![Add new group](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/create-new-group.png)
 3. Add a Group Name for the new group. The group name should indicate that the group is for API users.
 
-![Permission group name](media/sap-successfactors-inbound-provisioning/permission-group-name.png)
+![Permission group name](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/permission-group-name.png)
 4. Add members to the group. For example, you could select **Username** from the People Pool drop-down menu and then enter the username of the API account that's used for the integration.
 
-![Add group members](media/sap-successfactors-inbound-provisioning/add-group-members.png)
+![Add group members](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/add-group-members.png)
 5. Select **Done** to finish creating the Permission Group.
 
 ### Grant Permission Role to the Permission Group
@@ -138,19 +138,19 @@ In SAP SuccessFactors, a *picklist* is a configurable set of options from which 
 
 1. In SuccessFactors Admin Center, search for *Manage business configuration*.
 
-![Manage business configuration](media/sap-successfactors-inbound-provisioning/manage-business-config.png)
+![Manage business configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/manage-business-config.png)
 2. Under **HRIS Elements**, select **emailInfo** and select the *Details* for the **email-type** field.
 
-![Get email info](media/sap-successfactors-inbound-provisioning/get-email-info.png)
+![Get email info](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/get-email-info.png)
 3. On the **email-type** details page, note down the name of the picklist associated with this field. By default, it's **ecEmailType**. However it may be different in your tenant.
 
-![Identify email picklist](media/sap-successfactors-inbound-provisioning/identify-email-picklist.png)
+![Identify email picklist](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/identify-email-picklist.png)
 4. Under **HRIS Elements**, select **phoneInfo** and select the *Details* for the **phone-type** field.
 
-![Get phone info](media/sap-successfactors-inbound-provisioning/get-phone-info.png)
+![Get phone info](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/get-phone-info.png)
 5. On the **phone-type** details page, note down the name of the picklist associated with this field. By default, it's **ecPhoneType**. However it may be different in your tenant.
 
-![Identify phone picklist](media/sap-successfactors-inbound-provisioning/identify-phone-picklist.png)
+![Identify phone picklist](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/identify-phone-picklist.png)
 
 ### Retrieve constant value for emailType
 
@@ -159,16 +159,16 @@ Perform the following steps to retrieve the constant value for emailType:
 1. In SuccessFactors Admin Center, search and open *Picklist Center*.
 2. Use the name of the email picklist captured in Identify Email and Phone Number picklist names (such as ecEmailType) to find the email picklist.
 
-![Find email type picklist](media/sap-successfactors-inbound-provisioning/find-email-type-picklist.png)
+![Find email type picklist](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/find-email-type-picklist.png)
 3. Open the active email picklist.
 
-![Open active email type picklist](media/sap-successfactors-inbound-provisioning/open-active-email-type-picklist.png)
+![Open active email type picklist](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/open-active-email-type-picklist.png)
 4. On the email type picklist page, select the *Business* email type.
 
-![Select business email type](media/sap-successfactors-inbound-provisioning/select-business-email-type.png)
+![Select business email type](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/select-business-email-type.png)
 5. Note down the **Option ID** associated with the *Business* email. This is the code that we use with *emailType* in the attribute-mapping table.
 
-![Get email type code](media/sap-successfactors-inbound-provisioning/get-email-type-code.png)
+![Get email type code](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/get-email-type-code.png)
 
     Note
 
@@ -181,19 +181,19 @@ Perform the following steps to retrieve the constant value for phoneType:
 1. In SuccessFactors Admin Center, search and open *Picklist Center*.
 2. Use the name of the phone picklist captured in Identify Email and Phone Number picklist names to find the phone picklist.
 
-![Find phone type picklist](media/sap-successfactors-inbound-provisioning/find-phone-type-picklist.png)
+![Find phone type picklist](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/find-phone-type-picklist.png)
 3. Open the active phone picklist.
 
-![Open active phone type picklist](media/sap-successfactors-inbound-provisioning/open-active-phone-type-picklist.png)
+![Open active phone type picklist](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/open-active-phone-type-picklist.png)
 4. On the phone type picklist page, review the different phone types listed under **Picklist Values**.
 
-![Review phone types](media/sap-successfactors-inbound-provisioning/review-phone-types.png)
+![Review phone types](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/review-phone-types.png)
 5. Note down the **Option ID** associated with the *Business* phone. This is the code that we use with *businessPhoneType* in the attribute-mapping table.
 
-![Get business phone code](media/sap-successfactors-inbound-provisioning/get-business-phone-code.png)
+![Get business phone code](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/get-business-phone-code.png)
 6. Note down the **Option ID** associated with the *Cell* phone. This is the code that we use with *cellPhoneType* in the attribute-mapping table.
 
-![Get cell phone code](media/sap-successfactors-inbound-provisioning/get-cell-phone-code.png)
+![Get cell phone code](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/get-cell-phone-code.png)
 
     Note
 
@@ -211,7 +211,7 @@ To configure the SuccessFactors Writeback app, complete the following procedures
 
 **To configure SuccessFactors Writeback:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. Search for **SuccessFactors Writeback**, and add that app from the gallery.
 4. After the app is added and the app details screen is shown, select **Provisioning**
@@ -225,7 +225,7 @@ To configure the SuccessFactors Writeback app, complete the following procedures
 
     Note
 
-    The Microsoft Entra provisioning service sends email notification if the provisioning job goes into a [provisioning quarantine](../app-provisioning/application-provisioning-quarantine-status) state.
+    The Microsoft Entra provisioning service sends email notification if the provisioning job goes into a [provisioning quarantine](../app-provisioning/application-provisioning-quarantine-status.md) state.
 
     - Select the **Test Connection** button. If the connection test succeeds, select the **Save** button at the top. If it fails, double-check that the SuccessFactors credentials and URL are valid.
     - Once the credentials are saved successfully, the **Mappings** section displays the default mapping. Refresh the page, if the attribute mappings aren't visible.
@@ -250,7 +250,7 @@ Configure how user data flows from Microsoft Entra ID to SAP SuccessFactors by d
     | 3 | 8448 | emailType | This constant value is the SuccessFactors ID value associated with business email. Update this value to match your SuccessFactors environment. See the section Retrieve constant value for emailType for steps to set this value. |
     | 4 | true | emailIsPrimary | Use this attribute to set business email as primary in SuccessFactors. If business email isn't primary, set this flag to false. |
     | 5 | userPrincipalName | [custom01 – custom15] | Using **Add New Mapping**, you can optionally write userPrincipalName or any Microsoft Entra attribute to a custom attribute available in the SuccessFactors User object. |
-    | 6 | On Prem SamAccountName | username | Using **Add New Mapping**, you can optionally map on-premises samAccountName to SuccessFactors username attribute. Use [Microsoft Entra Connect Sync: Directory extensions](../hybrid/connect/how-to-connect-sync-feature-directory-extensions) to sync samAccountName to Microsoft Entra ID. This appears in the source drop down as *extension\_yourTenantGUID\_samAccountName* |
+    | 6 | On Prem SamAccountName | username | Using **Add New Mapping**, you can optionally map on-premises samAccountName to SuccessFactors username attribute. Use [Microsoft Entra Connect Sync: Directory extensions](../hybrid/connect/how-to-connect-sync-feature-directory-extensions.md) to sync samAccountName to Microsoft Entra ID. This appears in the source drop down as *extension\_yourTenantGUID\_samAccountName* |
     | 7 | SSO | loginMethod | If SuccessFactors tenant is setup for partial SSO, then using Add New Mapping, you can optionally set loginMethod to a constant value of "SSO" or "PWD". |
     | 8 | telephoneNumber | businessPhoneNumber | Use this mapping to flow *telephoneNumber* from Microsoft Entra ID to SuccessFactors business / work phone number. |
     | 9 | 10605 | businessPhoneType | This constant value is the SuccessFactors ID value associated with business phone. Update this value to match your SuccessFactors environment. See the section Retrieve constant value for phoneType for steps to set this value. |
@@ -258,7 +258,7 @@ Configure how user data flows from Microsoft Entra ID to SAP SuccessFactors by d
     | 11 | mobile | cellPhoneNumber | Use this mapping to flow *telephoneNumber* from Microsoft Entra ID to SuccessFactors business / work phone number. |
     | 12 | 10606 | cellPhoneType | This constant value is the SuccessFactors ID value associated with cell phone. Update this value to match your SuccessFactors environment. See the section Retrieve constant value for phoneType for steps to set this value. |
     | 13 | false | cellPhoneIsPrimary | Use this attribute to set the primary flag for cell phone number. Valid values are true or false. |
-    | 14 | [extensionAttribute1-15] | userId | Use this mapping to ensure that the active record in SuccessFactors is updated when there are multiple employment records for the same user. For more details refer to [Enabling writeback with UserID](../app-provisioning/sap-successfactors-integration-reference#enabling-writeback-with-userid) |
+    | 14 | [extensionAttribute1-15] | userId | Use this mapping to ensure that the active record in SuccessFactors is updated when there are multiple employment records for the same user. For more details refer to [Enabling writeback with UserID](../app-provisioning/sap-successfactors-integration-reference.md#enabling-writeback-with-userid) |
 5. Validate and review your attribute mappings.
 6. Select **Save** to save the mappings. Next, update the JSON Path API expressions to use the phoneType codes in your SuccessFactors instance.
 7. Select **Show advanced options**.
@@ -270,7 +270,7 @@ Configure how user data flows from Microsoft Entra ID to SAP SuccessFactors by d
 9. The **API expression** column in this view displays the JSON Path expressions used by the connector.
 10. Update the JSON Path expressions for business phone and cell phone to use the ID value (*businessPhoneType* and *cellPhoneType*) corresponding to your environment.
 
-![Phone JSON Path change](media/sap-successfactors-inbound-provisioning/phone-json-path-change.png)
+![Phone JSON Path change](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/phone-json-path-change.png)
 11. Select **Save** to save the mappings.
 
 ## Enable and launch user provisioning
@@ -287,7 +287,7 @@ By default when you turn on the provisioning service, it initiates provisioning 
     - **Sync all users and groups**: Select this option if you plan to write back mapped attributes of all users from Microsoft Entra ID to SuccessFactors, subject to the scoping rules defined under **Mappings** &gt; **Source Object Scope**.
     - **Sync only assigned users and groups**: Select this option if you plan to write back mapped attributes of only users that you have assigned to this application in the **Application** &gt; **Manage** &gt; **Users and groups** menu option. These users are also subject to the scoping rules defined under **Mappings** &gt; **Source Object Scope**.
 
-![Select Writeback scope](media/sap-successfactors-inbound-provisioning/select-writeback-scope.png)
+![Select Writeback scope](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/select-writeback-scope.png)
 
     Note
 
@@ -297,4 +297,4 @@ By default when you turn on the provisioning service, it initiates provisioning 
 5. At any time, check the **Provisioning logs** tab in the Entra admin center to see what actions the provisioning service has performed. The provisioning logs lists all individual sync events performed by the provisioning service.
 6. Once the initial sync is completed, it writes an audit summary report in the **Provisioning** tab, as shown below.
 
-![Provisioning progress bar](media/sap-successfactors-inbound-provisioning/prov-progress-bar-stats.png)
+![Provisioning progress bar](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/sap-successfactors-inbound-provisioning/prov-progress-bar-stats.png)

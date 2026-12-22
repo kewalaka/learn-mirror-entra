@@ -41,7 +41,7 @@ This path supports app-only access. It doesn't authenticate users or perform an 
 
 ## Prerequisites
 
-- An [agent identity blueprint](create-blueprint) and [Agent ID](create-delete-agent-identities).
+- An [agent identity blueprint](create-blueprint.md) and [Agent ID](create-delete-agent-identities.md).
 - A Google Cloud service account attached to the workload.
 - The service account's unique numeric ID.
 - An application permission, app role, or resource role assigned to the Agent ID.
@@ -68,7 +68,7 @@ The values must exactly match the Google token:
 | Subject | `sub` | Service account unique ID |
 | Audience | `aud` | `api://AzureADTokenExchange` |
 
-For the complete Microsoft procedure, see [Federate a Google Cloud workload identity with Microsoft Entra ID](/en-us/entra/workload-id/workload-identity-federation-google-cloud). For blueprint steps, see [Add a federated credential to an agent identity blueprint](manage-agent-blueprint#add-a-federated-credential).
+For the complete Microsoft procedure, see [Federate a Google Cloud workload identity with Microsoft Entra ID](../workload-id/workload-identity-federation-google-cloud.md). For blueprint steps, see [Add a federated credential to an agent identity blueprint](manage-agent-blueprint.md#add-a-federated-credential).
 
 ## Grant access to the Agent ID
 
@@ -148,7 +148,7 @@ The metadata server is available only to supported Google Cloud workloads with a
 
 Verify that the resource call returns the API's expected successful response. If metadata retrieval fails, check the hosting environment and attached service account. If the Microsoft Entra exchange fails, compare the configured issuer, numeric service account subject, and audience with the required trust values. If only the resource call fails, check its scope and the permissions granted to the Agent ID rather than changing the Google service account's permissions.
 
-For the Google token procedure, see [Get an ID token from the metadata server](https://cloud.google.com/docs/authentication/get-id-token#metadata-server). For the Agent ID exchanges, see [Agent autonomous app OAuth flow](agent-autonomous-app-oauth-flow).
+For the Google token procedure, see [Get an ID token from the metadata server](https://cloud.google.com/docs/authentication/get-id-token#metadata-server). For the Agent ID exchanges, see [Agent autonomous app OAuth flow](agent-autonomous-app-oauth-flow.md).
 
 ## Clean up test access
 

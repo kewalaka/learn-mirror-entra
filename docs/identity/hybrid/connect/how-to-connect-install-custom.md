@@ -36,13 +36,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Customize an installation of Microsoft Entra Connect - Microsoft Entra ID
 
-Use *custom settings* in Microsoft Entra Connect when you want more options for the installation. Use these settings, for example, if you have multiple forests or if you want to configure optional features. Use custom settings in all cases where [express installation](how-to-connect-install-express) doesn't satisfy your deployment or topology needs.
+Use *custom settings* in Microsoft Entra Connect when you want more options for the installation. Use these settings, for example, if you have multiple forests or if you want to configure optional features. Use custom settings in all cases where [express installation](how-to-connect-install-express.md) doesn't satisfy your deployment or topology needs.
 
 Prerequisites:
 
 - [Download Microsoft Entra Connect](https://entra.microsoft.com/#view/Microsoft_AAD_Connect_Provisioning/AADConnectMenuBlade/%7E/GetStarted).
-- Complete the prerequisite steps in [Microsoft Entra Connect: Hardware and prerequisites](how-to-connect-install-prerequisites).
-- Make sure you have the accounts described in [Microsoft Entra Connect accounts and permissions](reference-connect-accounts-permissions).
+- Complete the prerequisite steps in [Microsoft Entra Connect: Hardware and prerequisites](how-to-connect-install-prerequisites.md).
+- Make sure you have the accounts described in [Microsoft Entra Connect accounts and permissions](reference-connect-accounts-permissions.md).
 
 ## Custom installation settings
 
@@ -52,9 +52,9 @@ To set up a custom installation for Microsoft Entra Connect, go through the wiza
 
 Transport Layer Security (TLS) protocol version 1.2 is a cryptography protocol that is designed to provide secure communications. The TLS protocol aims primarily to provide privacy and data integrity. TLS has gone through many iterations, with version 1.2 being defined in [RFC 5246](https://tools.ietf.org/html/rfc5246). The latest version of Microsoft Entra Connect Sync fully supports using only TLS 1.2 for communications with Microsoft Entra ID. Before installing the latest versions of Microsoft Entra Connect Sync, be sure to enable TLS 1.2.
 
-[![Screenshot of TLS warning screen.](media/how-to-connect-install-express/install-10.png)](media/how-to-connect-install-express/install-10.png#lightbox)
+[![Screenshot of TLS warning screen.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-express/install-10.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-express/install-10.png#lightbox)
 
-For more information see [TLS 1.2 enforcement for Microsoft Entra Connect Sync](reference-connect-tls-enforcement)
+For more information see [TLS 1.2 enforcement for Microsoft Entra Connect Sync](reference-connect-tls-enforcement.md)
 
 ### Express settings
 
@@ -69,30 +69,30 @@ On the **Express Settings** page, select **Customize** to start a customized-set
 
 When you install the synchronization services, you can leave the optional configuration section unselected. Microsoft Entra Connect sets up everything automatically. It sets up a SQL Server 2019 Express LocalDB instance, creates the appropriate groups, and assign permissions. If you want to change the defaults, select the appropriate boxes. The following table summarizes these options and provides links to additional information.
 
-[![Screenshot of required components screen.](media/how-to-connect-install-custom/connect-sync-custom-install-1.png)](media/how-to-connect-install-custom/connect-sync-custom-install-1.png#lightbox)
+[![Screenshot of required components screen.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-1.png#lightbox)
 
 | Optional configuration | Description |
 | --- | --- |
 | Specify a custom installation location | Allows you to change the default installation path for Microsoft Entra Connect. |
-| Use an existing SQL Server | Allows you to specify the SQL Server name and instance name. Choose this option if you already have a database server that you want to use. For **Instance Name**, enter the instance name, a comma, and the port number if your SQL Server instance doesn't have browsing enabled. Then specify the name of the Microsoft Entra Connect database. Your SQL privileges determine whether a new database can be created or your SQL administrator must create the database in advance. If you have SQL Server administrator (SA) permissions, see [Install Microsoft Entra Connect by using an existing database](how-to-connect-install-existing-database). If you have delegated permissions (DBO), see [Install Microsoft Entra Connect by using SQL delegated administrator permissions](how-to-connect-install-sql-delegation). |
-| Use an existing service account | By default, Microsoft Entra Connect provides a virtual service account for the synchronization services. If you use a remote instance of SQL Server or use a proxy that requires authentication, you can use a *managed service account* or a password-protected service account in the domain. In those cases, enter the account you want to use. To run the installation, you need to be an SA in SQL so you can create sign-in credentials for the service account. For more information, see [Microsoft Entra Connect accounts and permissions](reference-connect-accounts-permissions#adsync-service-account). By using the latest build, the SQL administrator can now provision the database out of band. Then the Microsoft Entra Connect administrator can install it with database owner rights. For more information, see [Install Microsoft Entra Connect by using SQL delegated administrator permissions](how-to-connect-install-sql-delegation). |
+| Use an existing SQL Server | Allows you to specify the SQL Server name and instance name. Choose this option if you already have a database server that you want to use. For **Instance Name**, enter the instance name, a comma, and the port number if your SQL Server instance doesn't have browsing enabled. Then specify the name of the Microsoft Entra Connect database. Your SQL privileges determine whether a new database can be created or your SQL administrator must create the database in advance. If you have SQL Server administrator (SA) permissions, see [Install Microsoft Entra Connect by using an existing database](how-to-connect-install-existing-database.md). If you have delegated permissions (DBO), see [Install Microsoft Entra Connect by using SQL delegated administrator permissions](how-to-connect-install-sql-delegation.md). |
+| Use an existing service account | By default, Microsoft Entra Connect provides a virtual service account for the synchronization services. If you use a remote instance of SQL Server or use a proxy that requires authentication, you can use a *managed service account* or a password-protected service account in the domain. In those cases, enter the account you want to use. To run the installation, you need to be an SA in SQL so you can create sign-in credentials for the service account. For more information, see [Microsoft Entra Connect accounts and permissions](reference-connect-accounts-permissions.md#adsync-service-account). By using the latest build, the SQL administrator can now provision the database out of band. Then the Microsoft Entra Connect administrator can install it with database owner rights. For more information, see [Install Microsoft Entra Connect by using SQL delegated administrator permissions](how-to-connect-install-sql-delegation.md). |
 | Specify custom sync groups | By default, when the synchronization services are installed, Microsoft Entra Connect creates four groups that are local to the server. These groups are Administrators, Operators, Browse, and Password Reset. You can specify your own groups here. The groups must be local on the server. They can't be located in the domain. |
-| Import synchronization settings | Allows you to import settings from other versions of Microsoft Entra Connect. For more information, see [Importing and exporting Microsoft Entra Connect configuration settings](how-to-connect-import-export-config). |
+| Import synchronization settings | Allows you to import settings from other versions of Microsoft Entra Connect. For more information, see [Importing and exporting Microsoft Entra Connect configuration settings](how-to-connect-import-export-config.md). |
 
 ### User sign-in
 
-After installing the required components, select your users' single sign-on method. The following table briefly describes the available options. For a full description of the sign-in methods, see [User sign-in](plan-connect-user-signin).
+After installing the required components, select your users' single sign-on method. The following table briefly describes the available options. For a full description of the sign-in methods, see [User sign-in](plan-connect-user-signin.md).
 
-[![Screenshot of the user sign-in screen.](media/how-to-connect-install-custom/connect-sync-custom-install-2.png)](media/how-to-connect-install-custom/connect-sync-custom-install-2.png#lightbox)
+[![Screenshot of the user sign-in screen.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-2.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-2.png#lightbox)
 
 | Single sign-on option | Description |
 | --- | --- |
-| Password hash synchronization | Users can sign in to Microsoft cloud services, such as Microsoft 365, by using the same password they use in their on-premises network. User passwords are synchronized to Microsoft Entra ID as a password hash. Authentication occurs in the cloud. For more information, see [Password hash synchronization](how-to-connect-password-hash-synchronization). |
+| Password hash synchronization | Users can sign in to Microsoft cloud services, such as Microsoft 365, by using the same password they use in their on-premises network. User passwords are synchronized to Microsoft Entra ID as a password hash. Authentication occurs in the cloud. For more information, see [Password hash synchronization](how-to-connect-password-hash-synchronization.md). |
 | Pass-through authentication | Users can sign in to Microsoft cloud services, such as Microsoft 365, by using the same password they use in their on-premises network. User passwords are validated by being passed through to the on-premises Active Directory domain controller. |
 | Federation with AD FS | Users can sign in to Microsoft cloud services, such as Microsoft 365, by using the same password they use in their on-premises network. Users are redirected to their on-premises Azure Directory Federation Services (AD FS) instance to sign in. Authentication occurs on-premises. |
 | Federation with PingFederate | Users can sign in to Microsoft cloud services, such as Microsoft 365, by using the same password they use in their on-premises network. Users are redirected to their on-premises PingFederate instance to sign in. Authentication occurs on-premises. |
 | Do not configure | No user sign-in feature is installed or configured. Choose this option if you already have a third-party federation server or another solution in place. |
-| Enable single sign-on | This option is available with both password hash sync and pass-through authentication. It provides a single sign-on experience for desktop users on corporate networks. For more information, see [Single sign-on](how-to-connect-sso). **Note:** For AD FS customers, this option is unavailable. AD FS already offers the same level of single sign-on. |
+| Enable single sign-on | This option is available with both password hash sync and pass-through authentication. It provides a single sign-on experience for desktop users on corporate networks. For more information, see [Single sign-on](how-to-connect-sso.md). **Note:** For AD FS customers, this option is unavailable. AD FS already offers the same level of single sign-on. |
 
 ### Connect to Microsoft Entra ID
 
@@ -102,19 +102,19 @@ You might want to use an account in the default *onmicrosoft.com* domain, which 
 
 Note
 
-A best practice is to avoid using on-premises synced accounts for Microsoft Entra role assignments. If the on-premises account is compromised, this can be used to compromise your Microsoft Entra resources as well. For a complete list of best practices refer to [Best practices for Microsoft Entra roles](../../role-based-access-control/best-practices)
+A best practice is to avoid using on-premises synced accounts for Microsoft Entra role assignments. If the on-premises account is compromised, this can be used to compromise your Microsoft Entra resources as well. For a complete list of best practices refer to [Best practices for Microsoft Entra roles](../../role-based-access-control/best-practices.md)
 
-[![Screenshot of the connect to Microsoft Entra ID.](media/how-to-connect-install-custom/connect-sync-custom-install-3.png)](media/how-to-connect-install-custom/connect-sync-custom-install-3.png#lightbox)
+[![Screenshot of the connect to Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-3.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-3.png#lightbox)
 
 If your Hybrid Identity Administrator account has multifactor authentication enabled, you provide the password again in the sign-in window, and you must complete the multifactor authentication challenge. The challenge could be a verification code or a phone call.
 
-[![Screenshot of mfa.](media/how-to-connect-install-custom/connect-sync-custom-install-4.png)](media/how-to-connect-install-custom/connect-sync-custom-install-4.png#lightbox)
+[![Screenshot of mfa.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-4.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-4.png#lightbox)
 
-The Hybrid Identity Administrator account can also have [privileged identity management](../../../id-governance/privileged-identity-management/pim-getting-started) enabled.
+The Hybrid Identity Administrator account can also have [privileged identity management](../../../id-governance/privileged-identity-management/pim-getting-started.md) enabled.
 
 To use authentication support for non-password scenarios such as federated accounts, smartcards and MFA scenarios, you can provide the switch **/InteractiveAuth** when starting the wizard. Using this switch will bypass the Wizard's authentication user interface and use the MSAL library's UI to handle the authentication.
 
-If you see an error or have problems with connectivity, then see [Troubleshoot connectivity problems](tshoot-connect-connectivity).
+If you see an error or have problems with connectivity, then see [Troubleshoot connectivity problems](tshoot-connect-connectivity.md).
 
 ## Sync pages
 
@@ -124,16 +124,16 @@ The following sections describe the pages in the **Sync** section.
 
 To connect to Active Directory Domain Services (AD DS), Microsoft Entra Connect needs the forest name and credentials of an account that has sufficient permissions.
 
-[![Screenshot of the connected directories screen.](media/how-to-connect-install-custom/connect-sync-custom-install-5.png)](media/how-to-connect-install-custom/connect-sync-custom-install-5.png#lightbox)
+[![Screenshot of the connected directories screen.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-5.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-5.png#lightbox)
 
 After you enter the forest name and select **Add Directory**, a window appears. The following table describes your options.
 
 | Option | Description |
 | --- | --- |
 | Create new account | Create the AD DS account that Microsoft Entra Connect needs to connect to the Active Directory forest during directory synchronization. After you select this option, enter the username and password for an enterprise admin account. Microsoft Entra Connect uses the provided enterprise admin account to create the required AD DS account. You can enter the domain part in either NetBIOS format or FQDN format. That is, enter *FABRIKAM\administrator* or *fabrikam.com\administrator*. |
-| Use existing account | Provide an existing AD DS account that Microsoft Entra Connect can use to connect to the Active Directory forest during directory synchronization. You can enter the domain part in either NetBIOS format or FQDN format. That is, enter *FABRIKAM\syncuser* or *fabrikam.com\syncuser*. This account can be a regular user account because it needs only the default read permissions. But depending on your scenario, you might need more permissions. For more information, see [Microsoft Entra Connect accounts and permissions](reference-connect-accounts-permissions#create-the-ad-ds-connector-account). |
+| Use existing account | Provide an existing AD DS account that Microsoft Entra Connect can use to connect to the Active Directory forest during directory synchronization. You can enter the domain part in either NetBIOS format or FQDN format. That is, enter *FABRIKAM\syncuser* or *fabrikam.com\syncuser*. This account can be a regular user account because it needs only the default read permissions. But depending on your scenario, you might need more permissions. For more information, see [Microsoft Entra Connect accounts and permissions](reference-connect-accounts-permissions.md#create-the-ad-ds-connector-account). |
 
-[![Screenshot of the connected directories screen for choosing account.](media/how-to-connect-install-custom/connect-sync-custom-install-6.png)](media/how-to-connect-install-custom/connect-sync-custom-install-6.png#lightbox)
+[![Screenshot of the connected directories screen for choosing account.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-6.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-6.png#lightbox)
 
 Note
 
@@ -143,15 +143,15 @@ As of build 1.4.18.0, you can't use an enterprise admin or domain admin account 
 
 On the **Microsoft Entra sign-in configuration** page, review the user principal name (UPN) domains in on-premises AD DS. These UPN domains have been verified in Microsoft Entra ID. On this page, you configure the attribute to use for the userPrincipalName.
 
-[![Screenshot of the sign-in configuration.](media/how-to-connect-install-custom/connect-sync-custom-install-7.png)](media/how-to-connect-install-custom/connect-sync-custom-install-7.png#lightbox)
+[![Screenshot of the sign-in configuration.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-7.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-7.png#lightbox)
 
-Review every domain that's marked as **Not Added** or **Not Verified**. Make sure that the domains you use have been verified in Microsoft Entra ID. After you verify your domains, select the circular refresh icon. For more information, see [Add and verify the domain](../../../fundamentals/add-custom-domain).
+Review every domain that's marked as **Not Added** or **Not Verified**. Make sure that the domains you use have been verified in Microsoft Entra ID. After you verify your domains, select the circular refresh icon. For more information, see [Add and verify the domain](../../../fundamentals/add-custom-domain.md).
 
 Users use the *userPrincipalName* attribute when they sign in to Microsoft Entra ID and Microsoft 365. Microsoft Entra ID should verify the domains, also known as the UPN-suffix, before users are synchronized. Microsoft recommends that you keep the default attribute userPrincipalName.
 
 If the userPrincipalName attribute is nonroutable and can't be verified, then you can select another attribute. You can, for example, select email as the attribute that holds the sign-in ID. When you use an attribute other than userPrincipalName, it's known as an *alternate ID*.
 
-The alternate ID attribute value must follow the RFC 822 standard. You can use an alternate ID with password hash sync, pass-through authentication, and federation. In Active Directory, the attribute can't be defined as multivalued, even if it has only a single value. For more information about the alternate ID, see [Pass-through authentication: Frequently asked questions](how-to-connect-pta-faq#does-pass-through-authentication-support--alternate-id--as-the-username--instead-of--userprincipalname--).
+The alternate ID attribute value must follow the RFC 822 standard. You can use an alternate ID with password hash sync, pass-through authentication, and federation. In Active Directory, the attribute can't be defined as multivalued, even if it has only a single value. For more information about the alternate ID, see [Pass-through authentication: Frequently asked questions](how-to-connect-pta-faq.md#does-pass-through-authentication-support--alternate-id--as-the-username--instead-of--userprincipalname--).
 
 Note
 
@@ -159,17 +159,17 @@ When you enable pass-through authentication, you must have at least one verified
 
 Warning
 
-Alternate IDs aren't compatible with all Microsoft 365 workloads. For more information, see [Configuring alternate sign-in IDs](/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id).
+Alternate IDs aren't compatible with all Microsoft 365 workloads. For more information, see [Configuring alternate sign-in IDs](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id).
 
 ### Domain and OU filtering
 
 By default, all domains and organizational units (OUs) are synchronized. If you don't want to synchronize some domains or OUs to Microsoft Entra ID, you can clear the appropriate selections.
 
-[![Screenshot of the domain filtering.](media/how-to-connect-install-custom/connect-sync-custom-install-8.png)](media/how-to-connect-install-custom/connect-sync-custom-install-8.png#lightbox)
+[![Screenshot of the domain filtering.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-8.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-8.png#lightbox)
 
-This page configures domain-based and OU-based filtering. If you plan to make changes, then see [Domain-based filtering](how-to-connect-sync-configure-filtering#domain-based-filtering) and [OU-based filtering](how-to-connect-sync-configure-filtering#organizational-unitbased-filtering). Some OUs are essential for functionality, so you should leave them selected.
+This page configures domain-based and OU-based filtering. If you plan to make changes, then see [Domain-based filtering](how-to-connect-sync-configure-filtering.md#domain-based-filtering) and [OU-based filtering](how-to-connect-sync-configure-filtering.md#organizational-unitbased-filtering). Some OUs are essential for functionality, so you should leave them selected.
 
-If you use OU-based filtering with a Microsoft Entra Connect version older than 1.1.524.0, new OUs are synchronized by default. If you don't want new OUs to be synchronized, then you can adjust the default behavior after the [OU-based filtering](how-to-connect-sync-configure-filtering#organizational-unitbased-filtering) step. For Microsoft Entra Connect 1.1.524.0 or later, you can indicate whether you want new OUs to be synchronized.
+If you use OU-based filtering with a Microsoft Entra Connect version older than 1.1.524.0, new OUs are synchronized by default. If you don't want new OUs to be synchronized, then you can adjust the default behavior after the [OU-based filtering](how-to-connect-sync-configure-filtering.md#organizational-unitbased-filtering) step. For Microsoft Entra Connect 1.1.524.0 or later, you can indicate whether you want new OUs to be synchronized.
 
 If you plan to use group-based filtering, then make sure the OU with the group is included and isn't filtered by using OU-filtering. OU filtering is evaluated before group-based filtering is evaluated.
 
@@ -183,13 +183,13 @@ On the **Identifying users** page, choose how to identify users in your on-premi
 
 By using the *Matching across forests* feature, you can define how users from your AD DS forests are represented in Microsoft Entra ID. A user might be represented only once across all forests or might have a combination of enabled and disabled accounts. The user might also be represented as a contact in some forests.
 
-[![Screenshot of uniquely identify your users.](media/how-to-connect-install-custom/connect-sync-custom-install-9.png)](media/how-to-connect-install-custom/connect-sync-custom-install-9.png#lightbox)
+[![Screenshot of uniquely identify your users.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-9.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-9.png#lightbox)
 
 | Setting | Description |
 | --- | --- |
-| [Users are represented only once across all forests](plan-connect-topologies#multiple-forests-single-azure-ad-tenant) | All users are created as individual objects in Microsoft Entra ID. The objects aren't joined in the metaverse. |
-| [Mail attribute](plan-connect-topologies#multiple-forests-single-azure-ad-tenant) | This option joins users and contacts if the mail attribute has the same value in different forests. Use this option when your contacts were created by using GALSync. If you choose this option, user objects whose mail attribute is unpopulated aren't synchronized to Microsoft Entra ID. |
-| [ObjectSID and msExchangeMasterAccountSID/ msRTCSIP-OriginatorSID attributes](plan-connect-topologies#multiple-forests-single-azure-ad-tenant) | This option joins an enabled user in an account forest with a disabled user in a resource forest. In Exchange, this configuration is known as a linked mailbox. You can use this option if you use only Lync and if Exchange isn't present in the resource forest. |
+| [Users are represented only once across all forests](plan-connect-topologies.md#multiple-forests-single-azure-ad-tenant) | All users are created as individual objects in Microsoft Entra ID. The objects aren't joined in the metaverse. |
+| [Mail attribute](plan-connect-topologies.md#multiple-forests-single-azure-ad-tenant) | This option joins users and contacts if the mail attribute has the same value in different forests. Use this option when your contacts were created by using GALSync. If you choose this option, user objects whose mail attribute is unpopulated aren't synchronized to Microsoft Entra ID. |
+| [ObjectSID and msExchangeMasterAccountSID/ msRTCSIP-OriginatorSID attributes](plan-connect-topologies.md#multiple-forests-single-azure-ad-tenant) | This option joins an enabled user in an account forest with a disabled user in a resource forest. In Exchange, this configuration is known as a linked mailbox. You can use this option if you use only Lync and if Exchange isn't present in the resource forest. |
 | SAMAccountName and MailNickName attributes | This option joins on attributes where the sign-in ID for the user is expected to be found. |
 | Choose a specific attribute | This option allows you to select your own attribute. If you choose this option, user objects whose (selected) attribute is unpopulated aren't synchronized to Microsoft Entra ID. **Limitation:** Only attributes that are already in the metaverse are available for this option. |
 
@@ -199,7 +199,7 @@ The *sourceAnchor* attribute is immutable during the lifetime of a user object. 
 
 | Setting | Description |
 | --- | --- |
-| Let Azure manage the source anchor | Select this option if you want Microsoft Entra ID to pick the attribute for you. If you select this option, Microsoft Entra Connect applies the sourceAnchor attribute selection logic that's described in [Using ms-DS-ConsistencyGuid as sourceAnchor](plan-connect-design-concepts#using-ms-ds-consistencyguid-as-sourceanchor). After the custom installation finishes, you see which attribute was picked as the sourceAnchor attribute. |
+| Let Azure manage the source anchor | Select this option if you want Microsoft Entra ID to pick the attribute for you. If you select this option, Microsoft Entra Connect applies the sourceAnchor attribute selection logic that's described in [Using ms-DS-ConsistencyGuid as sourceAnchor](plan-connect-design-concepts.md#using-ms-ds-consistencyguid-as-sourceanchor). After the custom installation finishes, you see which attribute was picked as the sourceAnchor attribute. |
 | Choose a specific attribute | Select this option if you want to specify an existing AD attribute as the sourceAnchor attribute. |
 
 Because the sourceAnchor attribute can't be changed, you must choose an appropriate attribute. A good candidate is objectGUID. This attribute isn't changed unless the user account is moved between forests or domains. Don't choose attributes that can change when a person marries or changes assignments.
@@ -208,7 +208,7 @@ You can't use attributes that include an at sign (@), so you can't use email and
 
 In federation scenarios and some Microsoft Entra ID interfaces, the sourceAnchor attribute is also known as *immutableID*.
 
-For more information about the source anchor, see [Design concepts](plan-connect-design-concepts#sourceanchor).
+For more information about the source anchor, see [Design concepts](plan-connect-design-concepts.md#sourceanchor).
 
 ### Sync filtering based on groups
 
@@ -216,13 +216,13 @@ The filtering-on-groups feature allows you to sync only a small subset of object
 
 All objects that you want to synchronize must be direct members of the group. Users, groups, contacts, and computers or devices must all be direct members. Nested group membership isn't resolved. When you add a group as a member, only the group itself is added. Its members aren't added.
 
-[![Screenshot of the user and device filtering.](media/how-to-connect-install-custom/connect-sync-custom-install-10.png)](media/how-to-connect-install-custom/connect-sync-custom-install-10.png#lightbox)
+[![Screenshot of the user and device filtering.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-10.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-10.png#lightbox)
 
 Warning
 
 This feature is intended to support only a pilot deployment. Don't use it in a full production deployment.
 
-In a full production deployment, it would be hard to maintain a single group and all of its objects to synchronize. Instead of the filtering-on-groups feature, use one of the methods described in [Configure filtering](how-to-connect-sync-configure-filtering).
+In a full production deployment, it would be hard to maintain a single group and all of its objects to synchronize. Instead of the filtering-on-groups feature, use one of the methods described in [Configure filtering](how-to-connect-sync-configure-filtering.md).
 
 ### Optional features
 
@@ -234,7 +234,7 @@ Microsoft Entra Connect versions 1.0.8641.0 and earlier rely on Azure Access Con
 
 If you want to use password writeback, download the [latest version of Microsoft Entra Connect](https://www.microsoft.com/download/details.aspx?id=47594).
 
-[![Screenshot of optional features.](media/how-to-connect-install-custom/connect-sync-custom-install-11.png)](media/how-to-connect-install-custom/connect-sync-custom-install-11.png#lightbox)
+[![Screenshot of optional features.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-11.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-11.png#lightbox)
 
 Warning
 
@@ -242,28 +242,28 @@ If Azure AD Sync or Direct Synchronization (DirSync) are active, don't activate 
 
 | Optional features | Description |
 | --- | --- |
-| Exchange hybrid deployment | The Exchange hybrid deployment feature allows for the coexistence of Exchange mailboxes both on-premises and in Microsoft 365. Microsoft Entra Connect synchronizes a specific set of [attributes](reference-connect-sync-attributes-synchronized#exchange-hybrid-writeback) from Microsoft Entra back into your on-premises directory. |
+| Exchange hybrid deployment | The Exchange hybrid deployment feature allows for the coexistence of Exchange mailboxes both on-premises and in Microsoft 365. Microsoft Entra Connect synchronizes a specific set of [attributes](reference-connect-sync-attributes-synchronized.md#exchange-hybrid-writeback) from Microsoft Entra back into your on-premises directory. |
 | Exchange mail public folders | The Exchange mail public folders feature allows you to synchronize mail-enabled public-folder objects from your on-premises instance of Active Directory to Microsoft Entra ID. Note that it is not supported to sync groups that contain public folders as members, and attempting to do so will result in a synchronization error. |
 | Microsoft Entra app and attribute filtering | By enabling Microsoft Entra app and attribute filtering, you can tailor the set of synchronized attributes. This option adds two more configuration pages to the wizard. For more information, see Microsoft Entra app and attribute filtering. |
-| Password hash synchronization | If you selected federation as the sign-in solution, you can enable password hash synchronization. Then you can use it as a backup option. If you selected pass-through authentication, you can enable this option to ensure support for legacy clients and to provide a backup. For more information, see [Password hash synchronization](how-to-connect-password-hash-synchronization). |
-| Password writeback | Use this option to ensure that password changes that originate in Microsoft Entra ID are written back to your on-premises directory. For more information, see [Getting started with password management](../../authentication/tutorial-enable-sspr). |
-| Group writeback | If you use Microsoft 365 Groups, then you can represent groups in your on-premises instance of Active Directory. This option is available only if you have Exchange in your on-premises instance of Active Directory. For more information, see [Microsoft Entra Connect group writeback](how-to-connect-group-writeback-v2). |
-| Device writeback | For conditional-access scenarios, use this option to write back device objects in Microsoft Entra ID to your on-premises instance of Active Directory. For more information, see [Enabling device writeback in Microsoft Entra Connect](how-to-connect-device-writeback). |
-| Directory extension attribute sync | Select this option to sync specified attributes to Microsoft Entra ID. For more information, see [Directory extensions](how-to-connect-sync-feature-directory-extensions). |
+| Password hash synchronization | If you selected federation as the sign-in solution, you can enable password hash synchronization. Then you can use it as a backup option. If you selected pass-through authentication, you can enable this option to ensure support for legacy clients and to provide a backup. For more information, see [Password hash synchronization](how-to-connect-password-hash-synchronization.md). |
+| Password writeback | Use this option to ensure that password changes that originate in Microsoft Entra ID are written back to your on-premises directory. For more information, see [Getting started with password management](../../authentication/tutorial-enable-sspr.md). |
+| Group writeback | If you use Microsoft 365 Groups, then you can represent groups in your on-premises instance of Active Directory. This option is available only if you have Exchange in your on-premises instance of Active Directory. For more information, see [Microsoft Entra Connect group writeback](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-group-writeback-v2). |
+| Device writeback | For conditional-access scenarios, use this option to write back device objects in Microsoft Entra ID to your on-premises instance of Active Directory. For more information, see [Enabling device writeback in Microsoft Entra Connect](how-to-connect-device-writeback.md). |
+| Directory extension attribute sync | Select this option to sync specified attributes to Microsoft Entra ID. For more information, see [Directory extensions](how-to-connect-sync-feature-directory-extensions.md). |
 
 ### Microsoft Entra app and attribute filtering
 
 If you want to limit which attributes synchronize to Microsoft Entra ID, then start by selecting the services you use. If you change the selections on this page, you have to explicitly select a new service by rerunning the installation wizard.
 
-[![Screenshot of the app features.](media/how-to-connect-install-custom/connect-sync-custom-install-12.png)](media/how-to-connect-install-custom/connect-sync-custom-install-12.png#lightbox)
+[![Screenshot of the app features.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-12.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-12.png#lightbox)
 
 Based on the services you selected in the previous step, this page shows all attributes that are synchronized. This list is a combination of all object types that are being synchronized. If you need some attributes to remain unsynchronized, you can clear the selection from those attributes.
 
-[![Screenshot of the attribute features.](media/how-to-connect-install-custom/connect-sync-custom-install-13.png)](media/how-to-connect-install-custom/connect-sync-custom-install-13.png#lightbox)
+[![Screenshot of the attribute features.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-13.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-13.png#lightbox)
 
 Warning
 
-Removing attributes can affect functionality. For best practices and recommendations, see [Attributes to synchronize](reference-connect-sync-attributes-synchronized#attributes-to-synchronize).
+Removing attributes can affect functionality. For best practices and recommendations, see [Attributes to synchronize](reference-connect-sync-attributes-synchronized.md#attributes-to-synchronize).
 
 ### Directory Extension attribute sync
 
@@ -273,9 +273,9 @@ Note
 
 The **Available Attributes** field is case sensitive.
 
-[![Screenshot of the directory extensions.](media/how-to-connect-install-custom/connect-sync-custom-install-14.png)](media/how-to-connect-install-custom/connect-sync-custom-install-14.png#lightbox)
+[![Screenshot of the directory extensions.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-14.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-14.png#lightbox)
 
-For more information, see [Directory extensions](how-to-connect-sync-feature-directory-extensions).
+For more information, see [Directory extensions](how-to-connect-sync-feature-directory-extensions.md).
 
 ### Enabling single sign-on
 
@@ -288,7 +288,7 @@ On the **Single sign-on** page, you configure single sign-on for use with passwo
 
 For each forest that has been added in Microsoft Entra Connect, you need to supply domain administrator credentials so that the computer account can be created in each forest. The credentials are used only to create the account. They aren't stored or used for any other operation. Add the credentials on the **Enable single sign-on** page, as the following image shows.
 
-[![Screenshot of enabling single sign-on.](media/how-to-connect-install-custom/connect-sync-custom-install-15.png)](media/how-to-connect-install-custom/connect-sync-custom-install-15.png#lightbox)
+[![Screenshot of enabling single sign-on.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-15.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-15.png#lightbox)
 
 Note
 
@@ -305,7 +305,7 @@ On a computer that has Group Policy management tools:
 3. Go to **User Configuration** &gt; **Administrative Templates** &gt; **Windows Components** &gt; **Internet Explorer** &gt; **Internet Control Panel** &gt; **Security Page**. Then select **Site to Zone Assignment List**.
 4. Enable the policy. Then, in the dialog box, enter a value name of `https://autologon.microsoftazuread-sso.com`and `https://aadg.windows.net.nsatc.net` with a value of `1` for both URLs. Your setup should look like the following image.
 
-    ![Screenshot showing intranet zones.](media/how-to-connect-install-custom/site-zone.png)
+    ![Screenshot showing intranet zones.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/site-zone.png)
 5. Select **OK** twice.
 
 ## Configuring federation with AD FS
@@ -322,17 +322,17 @@ You can update a TLS/SSL certificate for your AD FS farm by using Microsoft Entr
 
 ### AD FS configuration prerequisites
 
-To configure your AD FS farm by using Microsoft Entra Connect, ensure that WinRM is enabled on the remote servers. Make sure you've completed the other tasks in [Federation prerequisites](how-to-connect-install-prerequisites#prerequisites-for-federation-installation-and-configuration). Also make sure you follow the ports requirements that are listed in the [Microsoft Entra Connect and Federation/WAP servers](reference-connect-ports#table-3---azure-ad-connect-and-ad-fs-federation-serverswap) table.
+To configure your AD FS farm by using Microsoft Entra Connect, ensure that WinRM is enabled on the remote servers. Make sure you've completed the other tasks in [Federation prerequisites](how-to-connect-install-prerequisites.md#prerequisites-for-federation-installation-and-configuration). Also make sure you follow the ports requirements that are listed in the [Microsoft Entra Connect and Federation/WAP servers](reference-connect-ports.md#table-3---azure-ad-connect-and-ad-fs-federation-serverswap) table.
 
 You're prompted to enter credentials so that the web application server can establish a secure connection to the AD FS server. These credentials must be for a local administrator account on the AD FS server.
 
-[![Screenshot of the AD FS credential page.](media/how-to-connect-install-custom/connect-sync-custom-install-adfs-1.png)](media/how-to-connect-install-custom/connect-sync-custom-install-adfs-1.png#lightbox)
+[![Screenshot of the AD FS credential page.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-adfs-1.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-adfs-1.png#lightbox)
 
 ### Create a new AD FS farm or use an existing AD FS farm
 
 You can use an existing AD FS farm or create a new one. If you choose to create a new one, you must provide the TLS/SSL certificate. If the TLS/SSL certificate is protected by a password, then you're prompted to provide the password.
 
-[![Screenshot of the AD FS server farm page.](media/how-to-connect-install-custom/connect-sync-custom-install-adfs-2.png)](media/how-to-connect-install-custom/connect-sync-custom-install-adfs-2.png#lightbox)
+[![Screenshot of the AD FS server farm page.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-adfs-2.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-adfs-2.png#lightbox)
 
 If you choose to use an existing AD FS farm, you see the page where you can configure the trust relationship between AD FS and Microsoft Entra ID.
 
@@ -350,7 +350,7 @@ Note
 
 Before you set up this configuration, ensure that all of your servers are joined to a Microsoft Entra domain.
 
-[![Screenshot of the federation servers page.](media/how-to-connect-install-custom/connect-sync-custom-install-adfs-3.png)](media/how-to-connect-install-custom/connect-sync-custom-install-adfs-3.png#lightbox)
+[![Screenshot of the federation servers page.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-adfs-3.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-adfs-3.png#lightbox)
 
 ### Specify the Web Application Proxy servers
 
@@ -364,7 +364,7 @@ Note
 - Before you specify Web Application Proxy servers, ensure that there's HTTP/HTTPS connectivity between the Microsoft Entra Connect server and the Web Application Proxy server.
 - Ensure that there's HTTP/HTTPS connectivity between the Web Application Server and the AD FS server to allow authentication requests to flow through.
 
-[![Screenshot of the Web Application Proxy page.](media/how-to-connect-install-custom/connect-sync-custom-install-adfs-4.png)](media/how-to-connect-install-custom/connect-sync-custom-install-adfs-4.png#lightbox)
+[![Screenshot of the Web Application Proxy page.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-adfs-4.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-adfs-4.png#lightbox)
 
 ### Specify the service account for the AD FS service
 
@@ -379,7 +379,7 @@ Note
 
 Microsoft Entra Connect checks whether the AD FS service is already registered as a service principal name (SPN) in the domain. AD DS doesn't allow duplicate SPNs to be registered at the same time. If a duplicate SPN is found, you can't proceed further until the SPN is removed.
 
-[![Screenshot of the AD FS service account.](media/how-to-connect-install-custom/connect-sync-custom-install-adfs-5.png)](media/how-to-connect-install-custom/connect-sync-custom-install-adfs-5.png#lightbox)
+[![Screenshot of the AD FS service account.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-adfs-5.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-adfs-5.png#lightbox)
 
 ### Select the Microsoft Entra domain that you want to federate
 
@@ -389,11 +389,11 @@ On this page, you can configure only a single domain in the initial installation
 
 You're prompted to enter credentials so that the web application server can establish a secure connection to the AD FS server. These credentials must be for a local administrator account on the AD FS server.
 
-[![Screenshot of the Microsoft Entra ID domain page.](media/how-to-connect-install-custom/connect-sync-custom-install-adfs-6.png)](media/how-to-connect-install-custom/connect-sync-custom-install-adfs-6.png#lightbox)
+[![Screenshot of the Microsoft Entra ID domain page.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-adfs-6.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-adfs-6.png#lightbox)
 
 ### Verify the Microsoft Entra domain selected for federation
 
-When you select the domain that you want to federate, Microsoft Entra Connect provides information that you can use to verify an unverified domain. For more information, see [Add and verify the domain](../../../fundamentals/add-custom-domain).
+When you select the domain that you want to federate, Microsoft Entra Connect provides information that you can use to verify an unverified domain. For more information, see [Add and verify the domain](../../../fundamentals/add-custom-domain.md).
 
 Note
 
@@ -416,7 +416,7 @@ Configure PingFederate as the federation server for each federated Azure domain.
 
 You're prompted to enter credentials so that the web application server can establish a secure connection to the AD FS server. These credentials must be for a local administrator account on the AD FS server.
 
-[![Screenshot of the export settings page.](media/how-to-connect-install-custom/connect-sync-custom-install-ping-2.png)](media/how-to-connect-install-custom/connect-sync-custom-install-ping-2.png#lightbox)
+[![Screenshot of the export settings page.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-ping-2.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-custom-install-ping-2.png#lightbox)
 
 Contact your PingFederate administrator to resolve any validation issues. The following image shows information about a PingFederate server that has no valid trust relationship with Azure.
 
@@ -434,7 +434,7 @@ The configuration happens on the **Configure** page.
 
 Note
 
-If you configured federation, then make sure that you have also configured [Name resolution for federation servers](how-to-connect-install-prerequisites#name-resolution-for-federation-servers) before you continue the installation.
+If you configured federation, then make sure that you have also configured [Name resolution for federation servers](how-to-connect-install-prerequisites.md#name-resolution-for-federation-servers) before you continue the installation.
 
 ### Use staging mode
 
@@ -446,7 +446,7 @@ In staging mode, you can make required changes to the sync engine and review wha
 
 Data is now exported to Microsoft Entra ID from the server. Make sure to disable the other server at the same time so only one server is actively exporting.
 
-For more information, see [Staging mode](how-to-connect-sync-staging-server).
+For more information, see [Staging mode](how-to-connect-sync-staging-server.md).
 
 ### Verify your federation configuration
 
@@ -470,7 +470,7 @@ This section contains troubleshooting information that you can use if you have a
 
 When you customize a Microsoft Entra Connect installation, on the **Install required components** page, you can select **Use an existing SQL Server**. You might see the following error: "The ADSync database already contains data and cannot be overwritten. Please remove the existing database and try again."
 
-![Screenshot that shows the &quot;Install required components&quot; page. An error appears at the bottom of the page.](media/how-to-connect-install-custom/connect-sync-install-error-1.png)
+![Screenshot that shows the &quot;Install required components&quot; page. An error appears at the bottom of the page.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-install-error-1.png)
 
 You see this error because a database named *ADSync* already exists on the SQL instance of SQL Server that you specified.
 
@@ -487,6 +487,6 @@ To fix this problem:
     3. On the context menu, select **Delete**.
     4. Select **OK** to delete the database.
 
-![Screenshot showing Microsoft SQL Server Management Studio. A D Sync is selected.](media/how-to-connect-install-custom/connect-sync-install-error-2.png)
+![Screenshot showing Microsoft SQL Server Management Studio. A D Sync is selected.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-custom/connect-sync-install-error-2.png)
 
 After you delete the ADSync database, select **Install** to retry the installation.

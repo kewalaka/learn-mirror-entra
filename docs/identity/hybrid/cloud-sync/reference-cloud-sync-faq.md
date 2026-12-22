@@ -46,7 +46,7 @@ This behavior is expected. The failures are due to the user object not present i
 
 ## What's the difference between Microsoft Entra Connect Sync and cloud sync?
 
-With Microsoft Entra Connect Sync, provisioning runs on the on-premises sync server. Configuration is stored on the on-premises sync server. With Microsoft Entra Cloud Sync, the provisioning configuration is stored in the cloud and runs in the cloud as part of the Microsoft Entra provisioning service. See the detailed article [What is Microsoft Entra Cloud Sync](connect-to-cloud-sync-decision-guide#comparison-between-microsoft-entra-connect-and-cloud-sync) for a detailed comparison.
+With Microsoft Entra Connect Sync, provisioning runs on the on-premises sync server. Configuration is stored on the on-premises sync server. With Microsoft Entra Cloud Sync, the provisioning configuration is stored in the cloud and runs in the cloud as part of the Microsoft Entra provisioning service. See the detailed article [What is Microsoft Entra Cloud Sync](connect-to-cloud-sync-decision-guide.md#comparison-between-microsoft-entra-connect-and-cloud-sync) for a detailed comparison.
 
 ## Can I use cloud sync to sync from multiple Active Directory forests?
 
@@ -82,11 +82,11 @@ When you delete the configuration, cloud sync doesn't automatically remove the s
 
 ## I uninstalled the cloud sync agent. How long until it's removed from the portal?
 
-When you uninstall or stop a cloud sync agent, the agent isn't removed from the Microsoft Entra admin center immediately. After approximately one hour, the agent shows as **Inactive**. After approximately 10 days, the agent is soft-deleted and no longer appears in the portal. The agent is permanently removed when its certificate expires, which prevents any further interaction with Microsoft services. For more information, see [Agent removal from the portal after uninstall](how-to-configure#agent-removal-from-the-portal-after-uninstall).
+When you uninstall or stop a cloud sync agent, the agent isn't removed from the Microsoft Entra admin center immediately. After approximately one hour, the agent shows as **Inactive**. After approximately 10 days, the agent is soft-deleted and no longer appears in the portal. The agent is permanently removed when its certificate expires, which prevents any further interaction with Microsoft services. For more information, see [Agent removal from the portal after uninstall](how-to-configure.md#agent-removal-from-the-portal-after-uninstall).
 
 ## Does cloud sync support Exchange hybrid?
 
-Yes. Cloud sync now supports Exchange hybrid scenarios. For more information, see [Exchange hybrid with cloud sync](exchange-hybrid)
+Yes. Cloud sync now supports Exchange hybrid scenarios. For more information, see [Exchange hybrid with cloud sync](exchange-hybrid.md)
 
 ## Can I install the cloud provisioning agent on Windows Server Core?
 
@@ -126,8 +126,8 @@ No. Only one agent is ever active.
 
 ## Does the cloud provisioning agent require a preferred domain controller list be set?
 
-No. The preferred domain controller list is specified during [agent installation](how-to-install) but it's optional. If no preferred DCs are configured, then the agent uses any available DC in the domain.
+No. The preferred domain controller list is specified during [agent installation](how-to-install.md) but it's optional. If no preferred DCs are configured, then the agent uses any available DC in the domain.
 
 ## I have a multi-forest environment and the network between the two forests is using NAT (Network Address Translation). Is using Microsoft Entra Cloud Sync between these two forests supported?
 
-No, using Microsoft Entra Cloud Sync over NAT isn't supported because it's dependent on Active Directory which does not support NAT. See [support boundaries for Active Directory over NAT](/en-us/troubleshoot/windows-server/active-directory/support-for-active-directory-over-nat).
+No, using Microsoft Entra Cloud Sync over NAT isn't supported because it's dependent on Active Directory which does not support NAT. See [support boundaries for Active Directory over NAT](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/support-for-active-directory-over-nat).

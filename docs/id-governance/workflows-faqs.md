@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Lifecycle workflows FAQs - Microsoft Entra ID Governance
 
-In this article, you find answers to commonly asked questions about [Lifecycle Workflows](what-are-lifecycle-workflows). Check back to this page frequently as changes happen often, and answers are continually being added.
+In this article, you find answers to commonly asked questions about [Lifecycle Workflows](what-are-lifecycle-workflows.md). Check back to this page frequently as changes happen often, and answers are continually being added.
 
 ## Frequently asked questions
 
@@ -51,21 +51,21 @@ For a small portion of our customers, Lifecycle Workflows could still be listed 
 
 Yes, key user properties like employeeHireDate are supported for user provisioning from HR apps like WorkDay. To use these properties in Lifecycle workflows, you need to map them in the provisioning process to ensure the values are set. The following screenshot is an example of the mapping:
 
-![Screenshot showing an example of how mapping is done in a Lifecycle Workflow.](media/workflows-faqs/workflows-mapping.png)
+![Screenshot showing an example of how mapping is done in a Lifecycle Workflow.](https://learn.microsoft.com/en-us/entra/id-governance/media/workflows-faqs/workflows-mapping.png)
 
-For more information on syncing employee attributes in Lifecycle Workflows, see: [How to synchronize attributes for Lifecycle workflows](how-to-lifecycle-workflow-sync-attributes)
+For more information on syncing employee attributes in Lifecycle Workflows, see: [How to synchronize attributes for Lifecycle workflows](how-to-lifecycle-workflow-sync-attributes.md)
 
 ### How do I see more details and parameters of tasks and the attributes that are being updated?
 
-Some tasks do update existing attributes; however, we don’t currently share those specific details. As these tasks are updating attributes related to other Microsoft Entra features, so you can find that info in those docs. For temporary access pass, we're writing to the appropriate attributes listed [here](/en-us/graph/api/resources/temporaryaccesspassauthenticationmethod).
+Some tasks do update existing attributes; however, we don’t currently share those specific details. As these tasks are updating attributes related to other Microsoft Entra features, so you can find that info in those docs. For temporary access pass, we're writing to the appropriate attributes listed [here](https://learn.microsoft.com/en-us/graph/api/resources/temporaryaccesspassauthenticationmethod).
 
 ### Is it possible for me to create new tasks and how? For example, triggering other graph APIs/web hooks?
 
-We currently don’t support the ability to create new tasks outside of the set of tasks supported in the task templates. As an alternative, you can accomplish this by setting up a logic app and then creating a logic apps task in Lifecycle Workflows with the URL. For more information, see [Trigger Logic Apps based on custom task extensions](trigger-custom-task).
+We currently don’t support the ability to create new tasks outside of the set of tasks supported in the task templates. As an alternative, you can accomplish this by setting up a logic app and then creating a logic apps task in Lifecycle Workflows with the URL. For more information, see [Trigger Logic Apps based on custom task extensions](trigger-custom-task.md).
 
 ### Why can’t I see any custom security attributes in the Property list?
 
-Make sure you have active custom security attributes in your tenant as deactivated custom security attributes won't appear in the list. You also need the [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference#attribute-assignment-administrator) or [Attribute Assignment Reader](../identity/role-based-access-control/permissions-reference#attribute-assignment-reader) roles in order for custom security attributes to be visible.
+Make sure you have active custom security attributes in your tenant as deactivated custom security attributes won't appear in the list. You also need the [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-assignment-administrator) or [Attribute Assignment Reader](../identity/role-based-access-control/permissions-reference.md#attribute-assignment-reader) roles in order for custom security attributes to be visible.
 
 ### What does it mean when it says “This rule contains invalid properties.” and there’s a red x icon on the rule expression for an existing workflow?
 

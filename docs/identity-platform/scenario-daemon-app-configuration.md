@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # How to configure daemon apps that call web APIs - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 Learn how to configure the code for your daemon application that calls web APIs.
 
@@ -45,10 +45,10 @@ The following Microsoft libraries support daemon apps:
 
 | Language / framework | Project onGitHub | Package | Gettingstarted | Sign in users | Access web APIs | Generally available (GA)*or*Public preview^1^ |
 | --- | --- | --- | --- | --- | --- | --- |
-| .NET | [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet) | [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client/) | [Quickstart](quickstart-daemon-dotnet-acquire-token) | ![Library cannot request ID tokens for user sign-in.](media/common/no.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | GA |
-| Java | [MSAL4J](https://github.com/AzureAD/microsoft-authentication-library-for-java) | [msal4j](https://javadoc.io/doc/com.microsoft.azure/msal4j/latest/index.html) | — | ![Library cannot request ID tokens for user sign-in.](media/common/no.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | GA |
-| Node | [MSAL Node](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node) | [msal-node](https://www.npmjs.com/package/@azure/msal-node) | [Quickstart](quickstart-console-app-nodejs-acquire-token) | ![Library cannot request ID tokens for user sign-in.](media/common/no.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | GA |
-| Python | [MSAL Python](https://github.com/AzureAD/microsoft-authentication-library-for-python) | [msal-python](https://github.com/AzureAD/microsoft-authentication-library-for-python) | [Quickstart](quickstart-daemon-app-python-acquire-token) | ![Library cannot request ID tokens for user sign-in.](media/common/no.png) | ![Library can request access tokens for protected web APIs.](media/common/yes.png) | GA |
+| .NET | [MSAL.NET](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet) | [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client/) | [Quickstart](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-daemon-dotnet-acquire-token) | ![Library cannot request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | GA |
+| Java | [MSAL4J](https://github.com/AzureAD/microsoft-authentication-library-for-java) | [msal4j](https://javadoc.io/doc/com.microsoft.azure/msal4j/latest/index.html) | — | ![Library cannot request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | GA |
+| Node | [MSAL Node](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node) | [msal-node](https://www.npmjs.com/package/@azure/msal-node) | [Quickstart](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-console-app-nodejs-acquire-token) | ![Library cannot request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | GA |
+| Python | [MSAL Python](https://github.com/AzureAD/microsoft-authentication-library-for-python) | [msal-python](https://github.com/AzureAD/microsoft-authentication-library-for-python) | [Quickstart](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-daemon-app-python-acquire-token) | ![Library cannot request ID tokens for user sign-in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/no.png) | ![Library can request access tokens for protected web APIs.](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/yes.png) | GA |
 
 ^1^[Universal License Terms for Online Services](https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all) apply to libraries in *Public preview*.
 
@@ -96,7 +96,7 @@ Here's an example of defining the configuration in an [*appsettings.json* sample
 
 ```
 
-You provide a certificate instead of the client secret, or [workload identity federation](../workload-id/workload-identity-federation) credentials.
+You provide a certificate instead of the client secret, or [workload identity federation](../workload-id/workload-identity-federation.md) credentials.
 
 # [Java](#tab/java)
 The following example shows the Java configuration constants for a daemon app:
@@ -469,7 +469,7 @@ app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
 #### Advanced scenario: Instantiate the confidential client application with client assertions
 
 # [.NET](#tab/idweb)
-In addition to using a client secret or certificate, confidential client applications can also prove their identity by using client assertions. See [CredentialDescription](/en-us/dotnet/api/microsoft.identity.abstractions.credentialdescription?view=msal-model-dotnet-latest&amp;preserve-view=true) for details.
+In addition to using a client secret or certificate, confidential client applications can also prove their identity by using client assertions. See [CredentialDescription](https://learn.microsoft.com/en-us/dotnet/api/microsoft.identity.abstractions.credentialdescription?view=msal-model-dotnet-latest&preserve-view=true) for details.
 
 # [Java](#tab/java)
 The following Java example creates a confidential client application by using a client assertion:
@@ -528,7 +528,7 @@ MSAL.NET has two methods to provide signed assertions to the confidential client
 - `.WithClientAssertion()`
 - `.WithClientClaims()`
 
-When you use `WithClientAssertion`, provide a signed JWT. This advanced scenario is detailed in [Client assertions](/en-us/entra/msal/dotnet/acquiring-tokens/msal-net-client-assertions).
+When you use `WithClientAssertion`, provide a signed JWT. This advanced scenario is detailed in [Client assertions](https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/msal-net-client-assertions).
 
 ```csharp
 string signedClientAssertion = ComputeAssertion();
@@ -549,6 +549,6 @@ app = ConfidentialClientApplicationBuilder.Create(config.ClientId)
                                           .Build();
 ```
 
-For details, see [Client assertions](/en-us/entra/msal/dotnet/acquiring-tokens/msal-net-client-assertions).
+For details, see [Client assertions](https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/msal-net-client-assertions).
 
 ---

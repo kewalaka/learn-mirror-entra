@@ -47,7 +47,7 @@ Benefits include:
 
 To integrate LOB applications with Microsoft Entra B2B, follow this pattern:
 
-![Screenshot shows the integration of LOB applications.](media/onboard-external-user/integration-flow.png)
+![Screenshot shows the integration of LOB applications.](https://learn.microsoft.com/en-us/entra/architecture/media/onboard-external-user/integration-flow.png)
 
 1. The end user triggers the **invitation** within the LOB application and provides the email address of the external user. The application checks if the user already exists, and if they don't, proceeds to Create and send the invitation|
 2. The application sends a POST to the Microsoft Graph API on behalf of the user. It provides the redirect URL and external user's email that is defined in Confirm the external user is in the directory.
@@ -59,7 +59,7 @@ To integrate LOB applications with Microsoft Entra B2B, follow this pattern:
 8. The application provisions the user to its database or backend user directory using the user object ID attribute as the immutable ID.
 9. The application presents the success or failure status to the end user.
 
-If assignment is required to access the LOB application, the invited guest user is assigned to the application with an application role. Enable this action as another API call adding the invited guest to a group, or automate membership with Microsoft Entra [dynamic membership groups](../identity/users/groups-create-rule). Dynamic membership groups don't require another API call by the application; however, they are updated as quickly as adding a user to a group via user invitation.
+If assignment is required to access the LOB application, the invited guest user is assigned to the application with an application role. Enable this action as another API call adding the invited guest to a group, or automate membership with Microsoft Entra [dynamic membership groups](../identity/users/groups-create-rule.md). Dynamic membership groups don't require another API call by the application; however, they are updated as quickly as adding a user to a group via user invitation.
 
 ## Confirm the external user is in the directory
 
@@ -110,7 +110,7 @@ Content-type: application/json
 
 Note
 
-To see options for the JSON body of the invitation, see [invitation resource type in Microsoft Graph v1.0](/en-us/graph/api/resources/invitation).
+To see options for the JSON body of the invitation, see [invitation resource type in Microsoft Graph v1.0](https://learn.microsoft.com/en-us/graph/api/resources/invitation).
 
 Application developers can onboard external users using Microsoft Entra self-service sign-up or entitlement management access packages. Create an **Invitation** button in your LOB application that triggers a custom email with self-service sign-up URL, or an access package URL. The invited user onboards and accesses the application.
 
@@ -142,7 +142,7 @@ Content-type: application/json
 } 
 ```
 
-For more information, see [Update user in Microsoft Graph v1.0](/en-us/graph/api/user-update).
+For more information, see [Update user in Microsoft Graph v1.0](https://learn.microsoft.com/en-us/graph/api/user-update).
 
 ## (Optional) Assign the invited user to a group
 
@@ -163,11 +163,11 @@ Content-type: application/json
 } 
 ```
 
-For more information, see [Add members in Microsoft Graph v1.0](/en-us/graph/api/group-post-members).
+For more information, see [Add members in Microsoft Graph v1.0](https://learn.microsoft.com/en-us/graph/api/group-post-members).
 
 Alternatively, you can use Microsoft Entra dynamic membership groups that automatically assign users based on specific attributes, such as userType, email, or a custom attribute. However, if user access is time sensitive, this approach isn't recommended because dynamic membership groups can take up to 24 hours to populate.
 
-If you use dynamic membership groups, don't add the users to a group with another API call. Instead, create a group that adds the user as a group member, based on attributes such as userType, email, or a custom attribute. For more information, see [Create or edit a dynamic group and get status](../identity/users/groups-create-rule).
+If you use dynamic membership groups, don't add the users to a group with another API call. Instead, create a group that adds the user as a group member, based on attributes such as userType, email, or a custom attribute. For more information, see [Create or edit a dynamic group and get status](../identity/users/groups-create-rule.md).
 
 ## Provision the invited user to the application
 

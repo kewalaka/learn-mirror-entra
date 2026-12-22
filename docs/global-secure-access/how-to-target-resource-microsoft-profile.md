@@ -44,9 +44,9 @@ This article describes how to apply Conditional Access policies to your Global S
 ## Prerequisites
 
 - Administrators who interact with **Global Secure Access**features must have one or more of the following role assignments depending on the tasks they're performing.
-    - The [Global Secure Access Administrator role](../identity/role-based-access-control/permissions-reference#global-secure-access-administrator) role to manage the Global Secure Access features.
-    - The [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) role to create and interact with Conditional Access policies.
-- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+    - The [Global Secure Access Administrator role](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator) role to manage the Global Secure Access features.
+    - The [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) role to create and interact with Conditional Access policies.
+- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 
 ## Create a Conditional Access policy targeting Global Secure Access internet traffic
 
@@ -54,7 +54,7 @@ This article describes how to apply Conditional Access policies to your Global S
 
 The following example policy targets all users except for your break-glass accounts and guest/external users, requiring multifactor authentication, device compliance, or a Microsoft Entra hybrid joined device for Global Secure Access internet traffic.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator).
 2. Browse to **Entra ID** &gt; **Conditional Access**.
 3. Select **Create new policy**.
 4. Give your policy a name. Create a meaningful standard for the names of your policies.
@@ -68,7 +68,7 @@ The following example policy targets all users except for your break-glass accou
 
     1. Choose **All internet resources with Global Secure Access**.
 
-    ![Screenshot showing a Conditional Access policy targeting a traffic profile.](media/how-to-target-resource-microsoft-profile/target-resource-traffic-profile.png)
+    ![Screenshot showing a Conditional Access policy targeting a traffic profile.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-target-resource-microsoft-profile/target-resource-traffic-profile.png)
 
     Note
 
@@ -79,13 +79,13 @@ The following example policy targets all users except for your break-glass accou
     2. **For multiple controls** select **Require one of the selected controls**.
     3. Select **Select**.
 
-After administrators confirm the policy settings using [report-only mode](../identity/conditional-access/concept-conditional-access-report-only), an administrator can move the **Enable policy** toggle from **Report-only** to **On**.
+After administrators confirm the policy settings using [report-only mode](../identity/conditional-access/concept-conditional-access-report-only.md), an administrator can move the **Enable policy** toggle from **Report-only** to **On**.
 
 ### User exclusions
 
 Conditional Access policies are powerful tools. We recommend excluding the following accounts from your policies:
 
 - **Emergency access** or **break-glass**accounts to prevent lockout due to policy misconfiguration. In the unlikely scenario where all administrators are locked out, your emergency access administrative account can be used to sign in and recover access.
-    - More information can be found in the article, [Manage emergency access accounts in Microsoft Entra ID](../identity/role-based-access-control/security-emergency-access).
+    - More information can be found in the article, [Manage emergency access accounts in Microsoft Entra ID](../identity/role-based-access-control/security-emergency-access.md).
 - **Service accounts** and **Service principals**, such as the Microsoft Entra Connect Sync Account. Service accounts are noninteractive accounts that aren't tied to any specific user. They're typically used by backend services to allow programmatic access to applications, but they're also used to sign in to systems for administrative purposes. Calls made by service principals aren't blocked by Conditional Access policies scoped to users. Use Conditional Access for workload identities to define policies that target service principals.
-    - If your organization uses these accounts in scripts or code, replace them with [managed identities](../identity/managed-identities-azure-resources/overview).
+    - If your organization uses these accounts in scripts or code, replace them with [managed identities](../identity/managed-identities-azure-resources/overview.md).

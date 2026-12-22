@@ -46,9 +46,9 @@ Custom PAC files allow you to:
 
 ## Prerequisites
 
-- A Global Secure Access license. For more information about licensing, see [Global Secure Access licensing](/en-us/entra/global-secure-access/overview-what-is-global-secure-access#licensing).
-- An administrator account with the [Global Secure Access Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-secure-access-administrator) role.
-- Explicit Forward Proxy [enabled and configured](/en-us/entra/global-secure-access/how-to-configure-explicit-forward-proxy) in your tenant.
+- A Global Secure Access license. For more information about licensing, see [Global Secure Access licensing](overview-what-is-global-secure-access.md#licensing).
+- An administrator account with the [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator) role.
+- Explicit Forward Proxy [enabled and configured](how-to-configure-explicit-forward-proxy.md) in your tenant.
 
 ## Create a custom PAC file
 
@@ -56,9 +56,9 @@ Note
 
 While custom PAC file hosting validates basic JavaScript, it does not validate your intent for traffic routing and JavaScript logic that was implemented. We recommend that you approach PAC files as any other custom code artifact and review the code before relying on it in production. One way to achieve this is to use AI tools to review proposed PAC file contents and check it for validity, syntax, and intended logic. Example prompt: "Analyze this custom proxy automatic configuration file for explicit forward proxy. Check for syntax and routing decisions logic. Produce a report that includes details on what conditions influence routing decisions."
 
-1. Sign in to the [Microsoft Entra Admin Center](https://entra.microsoft.com) as at least a [Global Secure Access Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra Admin Center](https://entra.microsoft.com) as at least a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Explicit Forward Proxy**.
-3. In the **Internet Access** section, select the link to download the default PAC file for your tenant. [![Screenshot of the Explicit Forward Proxy configuration page.](media/how-to-custom-proxy-autoconfiguration-files/download-template.png)](media/how-to-custom-proxy-autoconfiguration-files/download-template.png#lightbox)
+3. In the **Internet Access** section, select the link to download the default PAC file for your tenant. [![Screenshot of the Explicit Forward Proxy configuration page.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-custom-proxy-autoconfiguration-files/download-template.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-custom-proxy-autoconfiguration-files/download-template.png#lightbox)
 
 Important
 
@@ -76,9 +76,9 @@ PAC files use JavaScript syntax, which is a case-sensitive language. When you us
 6. Next to **Custom PAC files**, select **Manage**.
 7. Select **+ Add PAC file**.
 8. Enter a unique **Name** for the PAC file. The `.pac` extension is appended automatically.
-9. Select **Load from file**. In the file picker dialog box, find the custom PAC file you modified and select it. [![Screenshot of the Explicit Forward Proxy upload file page.](media/how-to-custom-proxy-autoconfiguration-files/upload-file.png)](media/how-to-custom-proxy-autoconfiguration-files/upload-file.png#lightbox)
+9. Select **Load from file**. In the file picker dialog box, find the custom PAC file you modified and select it. [![Screenshot of the Explicit Forward Proxy upload file page.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-custom-proxy-autoconfiguration-files/upload-file.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-custom-proxy-autoconfiguration-files/upload-file.png#lightbox)
 10. Set the **Enabled** toggle to **On** when you're ready to make the file available to devices.
-11. Select **Save**. [![Screenshot of the Explicit Forward Proxy save configuration page.](media/how-to-custom-proxy-autoconfiguration-files/save-configuration.png)](media/how-to-custom-proxy-autoconfiguration-files/save-configuration.png#lightbox)
+11. Select **Save**. [![Screenshot of the Explicit Forward Proxy save configuration page.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-custom-proxy-autoconfiguration-files/save-configuration.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-custom-proxy-autoconfiguration-files/save-configuration.png#lightbox)
 
 ## Edit a custom PAC file
 

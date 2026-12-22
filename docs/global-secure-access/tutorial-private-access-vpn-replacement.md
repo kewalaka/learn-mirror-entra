@@ -66,7 +66,7 @@ In this tutorial, you configure Quick Access to provide broad network access to 
 
 Note
 
-If you don't want to publish an entire network segment (for example, you're not replacing a VPN), you can jump ahead to [Step 3 in Tutorial: Segment access with per-app assignments](tutorial-private-access-app-segmentation#step-3-create-an-enterprise-application-manually).
+If you don't want to publish an entire network segment (for example, you're not replacing a VPN), you can jump ahead to [Step 3 in Tutorial: Segment access with per-app assignments](tutorial-private-access-app-segmentation.md#step-3-create-an-enterprise-application-manually).
 
 ## Prerequisites
 
@@ -101,7 +101,7 @@ If you don't want to publish an entire network segment (for example, you're not 
     All ports are included for tunneling except port 53, which is for DNS. Private DNS is configured later to tunnel only the DNS traffic that's needed.
 8. Select **Apply**.
 
-    ![Screenshot showing the Quick Access VPN replacement configuration with network segments and port settings.](media/tutorial-private-access-vpn-replacement/quick-access-vpn-replacement-config.png)
+    ![Screenshot showing the Quick Access VPN replacement configuration with network segments and port settings.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-private-access-vpn-replacement/quick-access-vpn-replacement-config.png)
 9. Select **Save**.
 
 ### Step 2: Add private DNS suffixes
@@ -113,13 +113,13 @@ Add DNS suffixes to use for private DNS. These should include all DNS suffixes r
 3. Select **Add DNS suffix**.
 4. Enter one or more DNS suffixes, then select **Add**.
 
-    ![Screenshot showing the Private DNS suffixes configuration panel.](media/tutorial-private-access-vpn-replacement/private-dns-suffixes-config.png)
+    ![Screenshot showing the Private DNS suffixes configuration panel.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-private-access-vpn-replacement/private-dns-suffixes-config.png)
 
     Tip
 
     Once Private DNS is configured, any DNS queries for a fully qualified domain name (FQDN) that ends with the matching suffixes from client devices are sent to the DNS proxy at a GSA edge for resolution. If a cached result is available, DNS responses are returned to the clients. Otherwise, the DNS proxy forwards the request to the Connector, which sends the DNS query to its DNS server for resolution. The Connector then passes the responses back to the edge, which returns the query to the client. The GSA client then assigns a synthetic IP address, and returns it back to the application. The synthetic IP is used to steer the application traffic to GSA edges.
 
-    For a deeper dive to understand how Private DNS works, refer to [Learn about private DNS for Quick Access and per-app access](/en-us/entra/global-secure-access/concept-private-name-resolution).
+    For a deeper dive to understand how Private DNS works, refer to [Learn about private DNS for Quick Access and per-app access](concept-private-name-resolution.md).
 5. Select **Save**.
 
 ### Step 3: Assign users and groups
@@ -155,7 +155,7 @@ Once you have your Quick Access app configured, your private resources added, an
 7. In **Advanced diagnostics**, select **Stop collecting**.
 8. Review the network traffic capture to confirm the traffic is being tunneled through **Global Secure Access**.
 
-    ![Screenshot showing the Advanced diagnostics traffic capture with tunneled traffic.](media/tutorial-private-access-vpn-replacement/quick-access-traffic-capture.png)
+    ![Screenshot showing the Advanced diagnostics traffic capture with tunneled traffic.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/tutorial-private-access-vpn-replacement/quick-access-traffic-capture.png)
 
 Tip
 
@@ -170,7 +170,7 @@ If accessing your app fails, check the following:
 3. **Confirm network segment is received**: In **Advanced diagnostics**, select the **Forwarding profile** tab. Expand the **Private access rules** and verify your network segment is populated. The client automatically pulls the latest ruleset every 5 minutes.
 4. **Check Connector server access**: Verify that the Connector machine has access to the service you want to publish and that it can resolve the DNS names.
 
-For more information on troubleshooting, refer to [Troubleshoot app access issues with Global Secure Access](/en-us/entra/global-secure-access/troubleshoot-app-access).
+For more information on troubleshooting, refer to [Troubleshoot app access issues with Global Secure Access](troubleshoot-app-access.md).
 
 ## What you learned
 

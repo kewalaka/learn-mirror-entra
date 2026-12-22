@@ -33,7 +33,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Verify scopes and app roles protected web API - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](../external-id/tenant-configurations.md))
 
 This article describes how you can add authorization to your web API. This protection ensures that the API is called only by:
 
@@ -65,10 +65,10 @@ But this protection isn't enough. It guarantees only that ASP.NET and ASP.NET Co
 
 ## Verify scopes in APIs called on behalf of users
 
-If a client app calls your API on behalf of a user, the API needs to request a bearer token that has specific scopes for the API. For more information, see [Code configuration | Bearer token](scenario-protected-web-api-app-configuration#bearer-token).
+If a client app calls your API on behalf of a user, the API needs to request a bearer token that has specific scopes for the API. For more information, see [Code configuration | Bearer token](scenario-protected-web-api-app-configuration.md#bearer-token).
 
 # [ASP.NET Core](#tab/aspnetcore)
-In ASP.NET Core, you can use [Microsoft.Identity.Web](/en-us/entra/msal/dotnet/microsoft-identity-web/) to verify scopes in each controller action. You can also verify them at the level of the controller or for the whole application.
+In ASP.NET Core, you can use [Microsoft.Identity.Web](https://learn.microsoft.com/en-us/entra/msal/dotnet/microsoft-identity-web/) to verify scopes in each controller action. You can also verify them at the level of the controller or for the whole application.
 
 #### Verify the scopes on each controller action
 
@@ -173,7 +173,7 @@ You can also verify the scopes for the whole controller
 
 The following code snippet shows the usage of the `[RequiredScope]` attribute with hardcoded scopes on the controller. To use the RequiredScopeAttribute, you need to either:
 
-- Use `AddMicrosoftIdentityWebApi` in *Startup.cs*, as seen in [Code configuration](scenario-protected-web-api-app-configuration)
+- Use `AddMicrosoftIdentityWebApi` in *Startup.cs*, as seen in [Code configuration](scenario-protected-web-api-app-configuration.md)
 - or otherwise add the `ScopeAuthorizationRequirement` to the authorization policies as explained in [authorization policies](https://github.com/AzureAD/microsoft-identity-web/wiki/authorization-policies).
 
 ```csharp
@@ -224,7 +224,7 @@ public class TodoListController : Controller
 
 #### Verify the scopes more globally
 
-Defining granular scopes for your web API and verifying the scopes in each controller action is the recommended approach. However it's also possible to verify the scopes at the level of the application or a controller. For details, see [claim-based authorization](/en-us/aspnet/core/security/authorization/claims) in the ASP.NET Core documentation.
+Defining granular scopes for your web API and verifying the scopes in each controller action is the recommended approach. However it's also possible to verify the scopes at the level of the application or a controller. For details, see [claim-based authorization](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/claims) in the ASP.NET Core documentation.
 
 #### What is verified?
 
@@ -273,7 +273,7 @@ For a full version of `ValidateScopes` for ASP.NET Core, refer to [*ScopesRequir
 
 ## Verify app roles in APIs called by daemon apps
 
-If your web API is called by a [daemon app](scenario-daemon-app-configuration), that app should require an application permission to your web API. As shown in [Exposing application permissions (app roles)](scenario-protected-web-api-expose-scopes#expose-application-permissions-app-roles), your API exposes such permissions. One example is the `access_as_application` app role.
+If your web API is called by a [daemon app](scenario-daemon-app-configuration.md), that app should require an application permission to your web API. As shown in [Exposing application permissions (app roles)](scenario-protected-web-api-expose-scopes.md#expose-application-permissions-app-roles), your API exposes such permissions. One example is the `access_as_application` app role.
 
 You now need to have your API verify that the token it receives contains the `roles` claim and that this claim has the expected value. The verification code is similar to the code that verifies delegated permissions, except that your controller action tests for roles instead of scopes:
 
@@ -303,7 +303,7 @@ MyController : ApiController
 }
 ```
 
-[Role-based authorization in ASP.NET Core](/en-us/aspnet/core/security/authorization/roles) lists several approaches to implement role based authorization. Developers can choose one among them which suits to their respective scenarios.
+[Role-based authorization in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/roles) lists several approaches to implement role based authorization. Developers can choose one among them which suits to their respective scenarios.
 
 For working samples, see the web app incremental tutorial on [authorization by roles and groups](https://github.com/Azure-Samples/active-directory-aspnetcore-webapp-openidconnect-v2/tree/master/5-WebApp-AuthZ).
 
@@ -347,7 +347,7 @@ For a full version of `ValidateAppRole` for ASP.NET Core, refer to [*RolesRequir
 
 ### Verify app roles in APIs called on behalf of users
 
-Users can also use roles claims in user assignment patterns, as shown in [How to add app roles in your application and receive them in the token](howto-add-app-roles-in-apps). If the roles are assignable to both, checking roles will let apps sign in as users and users sign in as apps. We recommend that you declare different roles for users and apps to prevent this confusion.
+Users can also use roles claims in user assignment patterns, as shown in [How to add app roles in your application and receive them in the token](howto-add-app-roles-in-apps.md). If the roles are assignable to both, checking roles will let apps sign in as users and users sign in as apps. We recommend that you declare different roles for users and apps to prevent this confusion.
 
 If you have defined app roles with user/group, then roles claim can also be verified in the API along with scopes. The verification logic of the app roles in this scenario remains the same as if the API is called by the daemon apps since there's no differentiation in the role claim for user/group and application.
 
@@ -365,7 +365,7 @@ Checking the inverse condition allows only apps that sign in a user to call your
 
 ### Using ACL-based authorization
 
-Alternatively to app-roles based authorization, you can protect your web API with an Access Control List (ACL) based authorization pattern to [control tokens without the `roles` claim](v2-oauth2-client-creds-grant-flow#controlling-tokens-without-the-roles-claim).
+Alternatively to app-roles based authorization, you can protect your web API with an Access Control List (ACL) based authorization pattern to [control tokens without the `roles` claim](v2-oauth2-client-creds-grant-flow.md#controlling-tokens-without-the-roles-claim).
 
 If you're using `Microsoft.Identity.Web` on ASP.NET Core, you need to declare that you're using ACL-based authorization, otherwise Microsoft Identity Web throws an exception when neither roles nor scopes are in the claims provided:
 

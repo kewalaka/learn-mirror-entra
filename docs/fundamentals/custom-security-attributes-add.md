@@ -34,40 +34,40 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Add or deactivate custom security attribute definitions in Microsoft Entra ID - Microsoft Entra
 
-[Custom security attributes](custom-security-attributes-overview) in Microsoft Entra ID are business-specific attributes (key-value pairs) that you can define and assign to Microsoft Entra objects. This article describes how to add, edit, or deactivate custom security attribute definitions.
+[Custom security attributes](custom-security-attributes-overview.md) in Microsoft Entra ID are business-specific attributes (key-value pairs) that you can define and assign to Microsoft Entra objects. This article describes how to add, edit, or deactivate custom security attribute definitions.
 
 ## Prerequisites
 
 To add or deactivate custom security attributes definitions, you must have:
 
-- [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference#attribute-definition-administrator)
-- Microsoft.Graph module when using [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation)
+- [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-definition-administrator)
+- Microsoft.Graph module when using [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation)
 
 Important
 
-By default, [Global Administrator](../identity/role-based-access-control/permissions-reference#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
+By default, [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
 
 ## Add an attribute set
 
 An attribute set is a collection of related attributes. All custom security attributes must be part of an attribute set. Attribute sets cannot be renamed or deleted.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference#attribute-definition-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-definition-administrator).
 2. Browse to **Entra ID** &gt; **Custom security attributes**.
 3. Select **Add attribute set** to add a new attribute set.
 
-    If Add attribute set is disabled, make sure you are assigned the Attribute Definition Administrator role. For more information, see [Troubleshoot custom security attributes](custom-security-attributes-troubleshoot).
+    If Add attribute set is disabled, make sure you are assigned the Attribute Definition Administrator role. For more information, see [Troubleshoot custom security attributes](custom-security-attributes-troubleshoot.md).
 4. Enter a name, description, and maximum number of attributes.
 
-    An attribute set name can be 32 characters with no spaces or special characters. Once you've specified a name, you can't rename it. For more information, see [Limits and constraints](custom-security-attributes-overview#limits-and-constraints).
+    An attribute set name can be 32 characters with no spaces or special characters. Once you've specified a name, you can't rename it. For more information, see [Limits and constraints](custom-security-attributes-overview.md#limits-and-constraints).
 
-    [![Screenshot of New attribute set pane in Microsoft Entra admin center.](media/custom-security-attributes-add/attribute-set-add.png)](media/custom-security-attributes-add/attribute-set-add.png#lightbox)
+    [![Screenshot of New attribute set pane in Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-add/attribute-set-add.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-add/attribute-set-add.png#lightbox)
 5. When finished, select **Add**.
 
     The new attribute set appears in the list of attribute sets.
 
 ## Add a custom security attribute definition
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference#attribute-definition-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-definition-administrator).
 2. Browse to **Entra ID** &gt; **Custom security attributes**.
 3. On the Custom security attributes page, find an existing attribute set or select **Add attribute set** to add a new attribute set.
 
@@ -75,10 +75,10 @@ An attribute set is a collection of related attributes. All custom security attr
 4. Select to open the selected attribute set.
 5. Select **Add attribute** to add a new custom security attribute to the attribute set.
 
-    [![Screenshot of New attribute pane in Microsoft Entra admin center.](media/custom-security-attributes-add/attribute-new.png)](media/custom-security-attributes-add/attribute-new.png#lightbox)
+    [![Screenshot of New attribute pane in Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-add/attribute-new.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-add/attribute-new.png#lightbox)
 6. In the **Attribute name** box, enter a custom security attribute name.
 
-    A custom security attribute name can be 32 characters with no spaces or special characters. Once you've specified a name, you can't rename it. For more information, see [Limits and constraints](custom-security-attributes-overview#limits-and-constraints).
+    A custom security attribute name can be 32 characters with no spaces or special characters. Once you've specified a name, you can't rename it. For more information, see [Limits and constraints](custom-security-attributes-overview.md#limits-and-constraints).
 7. In the **Description** box, enter an optional description.
 
     A description can be 128 characters long. If necessary, you can later change the description.
@@ -99,7 +99,7 @@ An attribute set is a collection of related attributes. All custom security attr
 
     An active value is available for assignment to objects. A value that is not active is defined, but not yet available for assignment.
 
-    [![Screenshot of New attribute pane with Add predefined value pane in Microsoft Entra admin center.](media/custom-security-attributes-add/attribute-new-value-add.png)](media/custom-security-attributes-add/attribute-new-value-add.png#lightbox)
+    [![Screenshot of New attribute pane with Add predefined value pane in Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-add/attribute-new-value-add.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-add/attribute-new-value-add.png#lightbox)
 12. When finished, select **Save**.
 
     The new custom security attribute appears in the list of custom security attributes.
@@ -109,20 +109,20 @@ An attribute set is a collection of related attributes. All custom security attr
 
 Once you add a new custom security attribute definition, you can later edit some of the properties. Some properties are immutable and cannot be changed.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference#attribute-definition-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-definition-administrator).
 2. Browse to **Entra ID** &gt; **Custom security attributes**.
 3. Select the attribute set that includes the custom security attribute you want to edit.
 4. In the list of custom security attributes, select the ellipsis for the custom security attribute you want to edit, and then select **Edit attribute**.
 5. Edit the properties that are enabled.
 6. If **Only allow predefined values to be assigned** is **Yes**, select **Add value** to add predefined values. Select an existing predefined value to change the **Is active?** setting.
 
-    [![Screenshot of Add predefined value pane in Microsoft Entra admin center.](media/custom-security-attributes-add/attribute-predefined-value-add.png)](media/custom-security-attributes-add/attribute-predefined-value-add.png#lightbox)
+    [![Screenshot of Add predefined value pane in Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-add/attribute-predefined-value-add.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-add/attribute-predefined-value-add.png#lightbox)
 
 ## Deactivate a custom security attribute definition
 
 Once you add a custom security attribute definition, you can't delete it. However, you can deactivate a custom security attribute definition.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference#attribute-definition-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-definition-administrator).
 2. Browse to **Entra ID** &gt; **Custom security attributes**.
 3. Select the attribute set that includes the custom security attribute you want to deactivate.
 4. In the list of custom security attributes, add a check mark next to the custom security attribute you want to deactivate.
@@ -140,7 +140,7 @@ To manage custom security attribute definitions in your Microsoft Entra organiza
 The following example gets all attribute sets.
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[Get-MgDirectoryAttributeSet](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryattributeset)
+[Get-MgDirectoryAttributeSet](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryattributeset)
 
 ```powershell
 Get-MgDirectoryAttributeSet | Format-List
@@ -159,7 +159,7 @@ AdditionalProperties : {}
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[List attributeSets](/en-us/graph/api/directory-list-attributesets)
+[List attributeSets](https://learn.microsoft.com/en-us/graph/api/directory-list-attributesets)
 
 ```http
 GET https://graph.microsoft.com/v1.0/directory/attributeSets
@@ -172,14 +172,14 @@ GET https://graph.microsoft.com/v1.0/directory/attributeSets
 The following example gets the top attribute sets.
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[Get-MgDirectoryAttributeSet](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryattributeset)
+[Get-MgDirectoryAttributeSet](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryattributeset)
 
 ```powershell
 Get-MgDirectoryAttributeSet -Top 10
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[List attributeSets](/en-us/graph/api/directory-list-attributesets)
+[List attributeSets](https://learn.microsoft.com/en-us/graph/api/directory-list-attributesets)
 
 ```http
 GET https://graph.microsoft.com/v1.0/directory/attributeSets?$top=10
@@ -192,14 +192,14 @@ GET https://graph.microsoft.com/v1.0/directory/attributeSets?$top=10
 The following example gets attribute sets in order.
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[Get-MgDirectoryAttributeSet](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryattributeset)
+[Get-MgDirectoryAttributeSet](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryattributeset)
 
 ```powershell
 Get-MgDirectoryAttributeSet -Sort "Id"
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[List attributeSets](/en-us/graph/api/directory-list-attributesets)
+[List attributeSets](https://learn.microsoft.com/en-us/graph/api/directory-list-attributesets)
 
 ```http
 GET https://graph.microsoft.com/v1.0/directory/attributeSets?$orderBy=id
@@ -214,7 +214,7 @@ The following example gets an attribute set.
 - Attribute set: `Engineering`
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[Get-MgDirectoryAttributeSet](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryattributeset)
+[Get-MgDirectoryAttributeSet](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectoryattributeset)
 
 ```powershell
 Get-MgDirectoryAttributeSet -AttributeSetId "Engineering" | Format-List
@@ -228,7 +228,7 @@ AdditionalProperties : {[@odata.context, https://graph.microsoft.com/v1.0/$metad
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Get attributeSet](/en-us/graph/api/attributeset-get)
+[Get attributeSet](https://learn.microsoft.com/en-us/graph/api/attributeset-get)
 
 ```http
 GET https://graph.microsoft.com/v1.0/directory/attributeSets/Engineering
@@ -243,7 +243,7 @@ The following example adds a new attribute set.
 - Attribute set: `Engineering`
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[New-MgDirectoryAttributeSet](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdirectoryattributeset)
+[New-MgDirectoryAttributeSet](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdirectoryattributeset)
 
 ```powershell
 $params = @{
@@ -261,7 +261,7 @@ Engineering Attributes for engineering team 25
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Create attributeSet](/en-us/graph/api/directory-post-attributesets)
+[Create attributeSet](https://learn.microsoft.com/en-us/graph/api/directory-post-attributesets)
 
 ```http
 POST https://graph.microsoft.com/v1.0/directory/attributeSets 
@@ -281,7 +281,7 @@ The following example updates an attribute set.
 - Attribute set: `Engineering`
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[Update-MgDirectoryAttributeSet](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectoryattributeset)
+[Update-MgDirectoryAttributeSet](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectoryattributeset)
 
 ```powershell
 $params = @{
@@ -292,7 +292,7 @@ Update-MgDirectoryAttributeSet -AttributeSetId "Engineering" -BodyParameter $par
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Update attributeSet](/en-us/graph/api/attributeset-update)
+[Update attributeSet](https://learn.microsoft.com/en-us/graph/api/attributeset-update)
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/directory/attributeSets/Engineering
@@ -309,7 +309,7 @@ PATCH https://graph.microsoft.com/v1.0/directory/attributeSets/Engineering
 The following example gets all custom security attribute definitions.
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[Get-MgDirectoryCustomSecurityAttributeDefinition](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectorycustomsecurityattributedefinition)
+[Get-MgDirectoryCustomSecurityAttributeDefinition](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectorycustomsecurityattributedefinition)
 
 ```powershell
 Get-MgDirectoryCustomSecurityAttributeDefinition | Format-List
@@ -354,7 +354,7 @@ AdditionalProperties    : {}
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[List customSecurityAttributeDefinitions](/en-us/graph/api/directory-list-customsecurityattributedefinitions)
+[List customSecurityAttributeDefinitions](https://learn.microsoft.com/en-us/graph/api/directory-list-customsecurityattributedefinitions)
 
 ```http
 GET https://graph.microsoft.com/v1.0/directory/customSecurityAttributeDefinitions
@@ -369,7 +369,7 @@ The following examples filter custom security attribute definitions.
 - Filter: Attribute name eq 'Project' and status eq 'Available'
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[Get-MgDirectoryCustomSecurityAttributeDefinition](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectorycustomsecurityattributedefinition)
+[Get-MgDirectoryCustomSecurityAttributeDefinition](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectorycustomsecurityattributedefinition)
 
 ```powershell
 Get-MgDirectoryCustomSecurityAttributeDefinition -Filter "name eq 'Project' and status eq 'Available'" | Format-List
@@ -390,7 +390,7 @@ AdditionalProperties    : {}
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[List customSecurityAttributeDefinitions](/en-us/graph/api/directory-list-customsecurityattributedefinitions)
+[List customSecurityAttributeDefinitions](https://learn.microsoft.com/en-us/graph/api/directory-list-customsecurityattributedefinitions)
 
 ```http
 GET https://graph.microsoft.com/v1.0/directory/customSecurityAttributeDefinitions?$filter=name+eq+'Project'%20and%20status+eq+'Available'
@@ -401,7 +401,7 @@ GET https://graph.microsoft.com/v1.0/directory/customSecurityAttributeDefinition
 - Filter: Attribute set eq 'Engineering' and status eq 'Available' and data type eq 'String'
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[Get-MgDirectoryCustomSecurityAttributeDefinition](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectorycustomsecurityattributedefinition)
+[Get-MgDirectoryCustomSecurityAttributeDefinition](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectorycustomsecurityattributedefinition)
 
 ```powershell
 Get-MgDirectoryCustomSecurityAttributeDefinition -Filter "attributeSet eq 'Engineering' and status eq 'Available' and type eq 'String'" | Format-List
@@ -434,7 +434,7 @@ AdditionalProperties    : {}
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[List customSecurityAttributeDefinitions](/en-us/graph/api/directory-list-customsecurityattributedefinitions)
+[List customSecurityAttributeDefinitions](https://learn.microsoft.com/en-us/graph/api/directory-list-customsecurityattributedefinitions)
 
 ```http
 GET https://graph.microsoft.com/v1.0/directory/customSecurityAttributeDefinitions?$filter=attributeSet+eq+'Engineering'%20and%20status+eq+'Available'%20and%20type+eq+'String'
@@ -450,7 +450,7 @@ The following example gets a custom security attribute definition.
 - Attribute: `ProjectDate`
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[Get-MgDirectoryCustomSecurityAttributeDefinition](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectorycustomsecurityattributedefinition)
+[Get-MgDirectoryCustomSecurityAttributeDefinition](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectorycustomsecurityattributedefinition)
 
 ```powershell
 Get-MgDirectoryCustomSecurityAttributeDefinition -CustomSecurityAttributeDefinitionId "Engineering_ProjectDate" | Format-List
@@ -471,7 +471,7 @@ AdditionalProperties    : {[@odata.context, https://graph.microsoft.com/v1.0/$me
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Get customSecurityAttributeDefinition](/en-us/graph/api/customsecurityattributedefinition-get)
+[Get customSecurityAttributeDefinition](https://learn.microsoft.com/en-us/graph/api/customsecurityattributedefinition-get)
 
 ```http
 GET https://graph.microsoft.com/v1.0/directory/customSecurityAttributeDefinitions/Engineering_ProjectDate
@@ -488,7 +488,7 @@ The following example adds a new custom security attribute definition.
 - Attribute data type: String
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[New-MgDirectoryCustomSecurityAttributeDefinition](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdirectorycustomsecurityattributedefinition)
+[New-MgDirectoryCustomSecurityAttributeDefinition](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdirectorycustomsecurityattributedefinition)
 
 ```powershell
 $params = @{
@@ -519,7 +519,7 @@ AdditionalProperties    : {[@odata.context, https://graph.microsoft.com/v1.0/$me
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Create customSecurityAttributeDefinition](/en-us/graph/api/directory-post-customsecurityattributedefinitions)
+[Create customSecurityAttributeDefinition](https://learn.microsoft.com/en-us/graph/api/directory-post-customsecurityattributedefinitions)
 
 ```http
 POST https://graph.microsoft.com/v1.0/directory/customSecurityAttributeDefinitions
@@ -546,7 +546,7 @@ The following example adds a new custom security attribute definition that suppo
 - Attribute data type: Collection of Strings
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[New-MgDirectoryCustomSecurityAttributeDefinition](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdirectorycustomsecurityattributedefinition)
+[New-MgDirectoryCustomSecurityAttributeDefinition](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdirectorycustomsecurityattributedefinition)
 
 ```powershell
 $params = @{
@@ -577,7 +577,7 @@ AdditionalProperties    : {[@odata.context, https://graph.microsoft.com/v1.0/$me
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Create customSecurityAttributeDefinition](/en-us/graph/api/directory-post-customsecurityattributedefinitions)
+[Create customSecurityAttributeDefinition](https://learn.microsoft.com/en-us/graph/api/directory-post-customsecurityattributedefinitions)
 
 ```http
 POST https://graph.microsoft.com/v1.0/directory/customSecurityAttributeDefinitions
@@ -605,7 +605,7 @@ The following example adds a new custom security attribute definition with a lis
 - Predefined values: `Alpine`, `Baker`, `Cascade`
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[New-MgDirectoryCustomSecurityAttributeDefinition](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdirectorycustomsecurityattributedefinition)
+[New-MgDirectoryCustomSecurityAttributeDefinition](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdirectorycustomsecurityattributedefinition)
 
 ```powershell
 $params = @{
@@ -650,7 +650,7 @@ AdditionalProperties    : {[@odata.context, https://graph.microsoft.com/v1.0/$me
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Create customSecurityAttributeDefinition](/en-us/graph/api/directory-post-customsecurityattributedefinitions)
+[Create customSecurityAttributeDefinition](https://learn.microsoft.com/en-us/graph/api/directory-post-customsecurityattributedefinitions)
 
 ```http
 POST https://graph.microsoft.com/v1.0/directory/customSecurityAttributeDefinitions
@@ -690,7 +690,7 @@ The following example updates a custom security attribute definition.
 - Attribute: `ProjectDate`
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[Update-MgDirectoryCustomSecurityAttributeDefinition](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectorycustomsecurityattributedefinition)
+[Update-MgDirectoryCustomSecurityAttributeDefinition](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectorycustomsecurityattributedefinition)
 
 ```powershell
 $params = @{
@@ -700,7 +700,7 @@ Update-MgDirectoryCustomSecurityAttributeDefinition -CustomSecurityAttributeDefi
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Update customSecurityAttributeDefinition](/en-us/graph/api/customsecurityattributedefinition-update)
+[Update customSecurityAttributeDefinition](https://learn.microsoft.com/en-us/graph/api/customsecurityattributedefinition-update)
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/directory/customSecurityAttributeDefinitions/Engineering_ProjectDate
@@ -722,7 +722,7 @@ The following example updates the predefined values for a custom security attrib
 - New predefined value: `Skagit`
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[Invoke-MgGraphRequest](/en-us/powershell/microsoftgraph/authentication-commands#using-invoke-mggraphrequest)
+[Invoke-MgGraphRequest](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-invoke-mggraphrequest)
 
 Note
 
@@ -748,7 +748,7 @@ Invoke-MgGraphRequest -Method PATCH -Uri "https://graph.microsoft.com/v1.0/direc
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Update customSecurityAttributeDefinition](/en-us/graph/api/customsecurityattributedefinition-update)
+[Update customSecurityAttributeDefinition](https://learn.microsoft.com/en-us/graph/api/customsecurityattributedefinition-update)
 
 Note
 
@@ -780,7 +780,7 @@ The following example deactivates a custom security attribute definition.
 - Attribute: `Project`
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[Update-MgDirectoryCustomSecurityAttributeDefinition](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectorycustomsecurityattributedefinition)
+[Update-MgDirectoryCustomSecurityAttributeDefinition](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectorycustomsecurityattributedefinition)
 
 ```powershell
 $params = @{
@@ -790,7 +790,7 @@ Update-MgDirectoryCustomSecurityAttributeDefinition -CustomSecurityAttributeDefi
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Update customSecurityAttributeDefinition](/en-us/graph/api/customsecurityattributedefinition-update)
+[Update customSecurityAttributeDefinition](https://learn.microsoft.com/en-us/graph/api/customsecurityattributedefinition-update)
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/directory/customSecurityAttributeDefinitions/Engineering_Project
@@ -809,7 +809,7 @@ The following example gets all predefined values for a custom security attribute
 - Attribute: `Project`
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[Get-MgDirectoryCustomSecurityAttributeDefinitionAllowedValue](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectorycustomsecurityattributedefinitionallowedvalue)
+[Get-MgDirectoryCustomSecurityAttributeDefinitionAllowedValue](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectorycustomsecurityattributedefinitionallowedvalue)
 
 ```powershell
 Get-MgDirectoryCustomSecurityAttributeDefinitionAllowedValue -CustomSecurityAttributeDefinitionId "Engineering_Project" | Format-List
@@ -834,7 +834,7 @@ AdditionalProperties : {}
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[List allowedValues](/en-us/graph/api/customsecurityattributedefinition-list-allowedvalues)
+[List allowedValues](https://learn.microsoft.com/en-us/graph/api/customsecurityattributedefinition-list-allowedvalues)
 
 ```http
 GET https://graph.microsoft.com/v1.0/directory/customSecurityAttributeDefinitions/Engineering_Project/allowedValues
@@ -851,7 +851,7 @@ The following example gets a predefined value for a custom security attribute de
 - Predefined value: `Alpine`
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[Get-MgDirectoryCustomSecurityAttributeDefinitionAllowedValue](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectorycustomsecurityattributedefinitionallowedvalue)
+[Get-MgDirectoryCustomSecurityAttributeDefinitionAllowedValue](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdirectorycustomsecurityattributedefinitionallowedvalue)
 
 ```powershell
 Get-MgDirectoryCustomSecurityAttributeDefinitionAllowedValue -CustomSecurityAttributeDefinitionId "Engineering_Project" -AllowedValueId "Alpine" | Format-List
@@ -865,7 +865,7 @@ AdditionalProperties : {[@odata.context, https://graph.microsoft.com/v1.0/$metad
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Get allowedValue](/en-us/graph/api/allowedvalue-get)
+[Get allowedValue](https://learn.microsoft.com/en-us/graph/api/allowedvalue-get)
 
 ```http
 GET https://graph.microsoft.com/v1.0/directory/customSecurityAttributeDefinitions/Engineering_Project/allowedValues/Alpine
@@ -884,7 +884,7 @@ You can add predefined values for custom security attributes that have `usePreDe
 - Predefined value: `Alpine`
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[New-MgDirectoryCustomSecurityAttributeDefinitionAllowedValue](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdirectorycustomsecurityattributedefinitionallowedvalue)
+[New-MgDirectoryCustomSecurityAttributeDefinitionAllowedValue](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/new-mgdirectorycustomsecurityattributedefinitionallowedvalue)
 
 ```powershell
 $params = @{
@@ -902,7 +902,7 @@ AdditionalProperties : {[@odata.context, https://graph.microsoft.com/v1.0/$metad
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Create allowedValue](/en-us/graph/api/customsecurityattributedefinition-post-allowedvalues)
+[Create allowedValue](https://learn.microsoft.com/en-us/graph/api/customsecurityattributedefinition-post-allowedvalues)
 
 ```http
 POST https://graph.microsoft.com/v1.0/directory/customSecurityAttributeDefinitions/Engineering_Project/allowedValues
@@ -923,7 +923,7 @@ The following example deactivates a predefined value for a custom security attri
 - Predefined value: `Alpine`
 
 # [Microsoft Graph PowerShell](#tab/ms-powershell)
-[Update-MgDirectoryCustomSecurityAttributeDefinitionAllowedValue](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectorycustomsecurityattributedefinitionallowedvalue)
+[Update-MgDirectoryCustomSecurityAttributeDefinitionAllowedValue](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/update-mgdirectorycustomsecurityattributedefinitionallowedvalue)
 
 ```powershell
 $params = @{
@@ -933,7 +933,7 @@ Update-MgDirectoryCustomSecurityAttributeDefinitionAllowedValue -CustomSecurityA
 ```
 
 # [Microsoft Graph](#tab/ms-graph)
-[Update allowedValue](/en-us/graph/api/allowedvalue-update)
+[Update allowedValue](https://learn.microsoft.com/en-us/graph/api/allowedvalue-update)
 
 ```http
 PATCH https://graph.microsoft.com/v1.0/directory/customSecurityAttributeDefinitions/Engineering_Project/allowedValues/Alpine

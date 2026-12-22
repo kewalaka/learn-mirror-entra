@@ -37,17 +37,17 @@ Microsoft helps you manage the deployment of multifactor authentication (MFA) by
 
 We recommend that you require multifactor authentication for all user sign-ins. [Based on our studies](https://www.microsoft.com/security/security-insider/microsoft-digital-defense-report-2023), your account is more than 99% less likely to be compromised if you use MFA. Even if you don't require MFA all the time, this policy ensures your users are ready when MFA is needed.
 
-For more information, see the article [Common Conditional Access policy: Require MFA for all users](../identity/conditional-access/policy-all-users-mfa-strength).
+For more information, see the article [Common Conditional Access policy: Require MFA for all users](../identity/conditional-access/policy-all-users-mfa-strength.md).
 
 ## Prerequisites
 
 - The Microsoft Entra ID P2 or Microsoft Entra Suite license is required for full access to Microsoft Entra ID Protection features, including modifying the MFA registration policy.
-    - For a detailed list of capabilities for each license tier, see [What is Microsoft Entra ID Protection](overview-identity-protection).
-- The [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) role is the least privileged role required to **create or edit risk-based policies**.
+    - For a detailed list of capabilities for each license tier, see [What is Microsoft Entra ID Protection](overview-identity-protection.md).
+- The [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) role is the least privileged role required to **create or edit risk-based policies**.
 
 ## Policy configuration
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **ID Protection** &gt; **Dashboard** &gt; **Multifactor authentication registration policy**.
     1. Under **Assignments** &gt; **Users**.
         1. Under **Include**, select **All users** or **Select individuals and groups** if limiting your rollout.
@@ -61,4 +61,4 @@ Microsoft Entra ID Protection prompts your users to register the next time they 
 
 For an overview of the related user experience, see the following:
 
-- [Sign-in experiences with Microsoft Entra ID Protection](concept-identity-protection-user-experience).
+- [Sign-in experiences with Microsoft Entra ID Protection](concept-identity-protection-user-experience.md).

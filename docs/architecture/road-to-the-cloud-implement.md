@@ -46,34 +46,34 @@ It's key at this point to identify the internal processes that would lead to add
 You can enrich user attributes in Microsoft Entra ID to make more user attributes available for inclusion. Examples of common scenarios that require rich user attributes include:
 
 - App provisioning: The data source of app provisioning is Microsoft Entra ID, and necessary user attributes must be in there.
-- Application authorization: A token that Microsoft Entra ID issues can include claims generated from user attributes so that applications can make authorization decisions based on the claims in the token. It can also contain attributes coming from external data sources through a [custom claims provider](../identity-platform/custom-claims-provider-overview).
+- Application authorization: A token that Microsoft Entra ID issues can include claims generated from user attributes so that applications can make authorization decisions based on the claims in the token. It can also contain attributes coming from external data sources through a [custom claims provider](../identity-platform/custom-claims-provider-overview.md).
 - Group membership population and maintenance: Dynamic membership groups enable dynamic population of groups based on user attributes, such as department information.
 
 These two links provide guidance on making schema changes:
 
-- [Understand the Microsoft Entra schema and custom expressions](../identity/hybrid/cloud-sync/concept-attributes)
-- [Attributes synchronized by Microsoft Entra Connect](../identity/hybrid/connect/reference-connect-sync-attributes-synchronized)
+- [Understand the Microsoft Entra schema and custom expressions](../identity/hybrid/cloud-sync/concept-attributes.md)
+- [Attributes synchronized by Microsoft Entra Connect](../identity/hybrid/connect/reference-connect-sync-attributes-synchronized.md)
 
 These links provide more information on this topic but aren't specific to changing the schema:
 
-- [Use Microsoft Entra schema extension attributes in claims - Microsoft identity platform](../identity-platform/schema-extensions)
-- [What are custom security attributes in Microsoft Entra ID (preview)?](../fundamentals/custom-security-attributes-overview)
-- [Customize Microsoft Entra attribute mappings in application provisioning](../identity/app-provisioning/customize-application-attributes)
-- [Provide optional claims to Microsoft Entra apps - Microsoft identity platform](../identity-platform/optional-claims)
+- [Use Microsoft Entra schema extension attributes in claims - Microsoft identity platform](../identity-platform/schema-extensions.md)
+- [What are custom security attributes in Microsoft Entra ID (preview)?](../fundamentals/custom-security-attributes-overview.md)
+- [Customize Microsoft Entra attribute mappings in application provisioning](../identity/app-provisioning/customize-application-attributes.md)
+- [Provide optional claims to Microsoft Entra apps - Microsoft identity platform](../identity-platform/optional-claims.md)
 
-- [Attribute-based application provisioning with scoping filters](/en-us/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts) or [What is Microsoft Entra entitlement management](/en-us/entra/id-governance/entitlement-management-overview) (for application access)
+- [Attribute-based application provisioning with scoping filters](../identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md) or [What is Microsoft Entra entitlement management](../id-governance/entitlement-management-overview.md) (for application access)
 
 ## Groups
 
-A cloud-first approach for groups involves creating new groups in the cloud. If you need them on-premises, [provision groups to Active Directory Domain Services (AD DS) by using Microsoft Entra Cloud Sync](/en-us/entra/identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory). Convert the Group Source of Authority (SOA) of existing on-premises groups to manage them from Microsoft Entra.
+A cloud-first approach for groups involves creating new groups in the cloud. If you need them on-premises, [provision groups to Active Directory Domain Services (AD DS) by using Microsoft Entra Cloud Sync](../identity/hybrid/cloud-sync/how-to-configure-entra-to-active-directory.md). Convert the Group Source of Authority (SOA) of existing on-premises groups to manage them from Microsoft Entra.
 
 These links provide more information about groups:
 
-- [Create or edit a dynamic group and get status in Microsoft Entra ID](../identity/users/groups-create-rule)
-- [Use self-service groups for user-initiated group management](../identity/users/groups-self-service-management)
-- [Attribute-based application provisioning with scoping filters](../identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts) or [What is Microsoft Entra entitlement management?](../id-governance/entitlement-management-overview) (for application access)
-- [Compare groups](/en-us/microsoft-365/admin/create-groups/compare-groups)
-- [Restrict guest access permissions in Microsoft Entra ID](../identity/users/users-restrict-guest-permissions)
+- [Create or edit a dynamic group and get status in Microsoft Entra ID](../identity/users/groups-create-rule.md)
+- [Use self-service groups for user-initiated group management](../identity/users/groups-self-service-management.md)
+- [Attribute-based application provisioning with scoping filters](../identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md) or [What is Microsoft Entra entitlement management?](../id-governance/entitlement-management-overview.md) (for application access)
+- [Compare groups](https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/compare-groups)
+- [Restrict guest access permissions in Microsoft Entra ID](../identity/users/users-restrict-guest-permissions.md)
 
 ## Users
 
@@ -83,14 +83,14 @@ If there are users in your organization that do not have application dependencie
 
 Client workstations are traditionally joined to Active Directory and managed via Group Policy objects (GPOs) or device management solutions such as Microsoft Configuration Manager. Your teams will establish a new policy and process to prevent newly deployed workstations from being domain joined. Key points include:
 
-- Mandate [Microsoft Entra join](../identity/devices/concept-directory-join) for new Windows client workstations to achieve "no more domain join."
-- Manage workstations from the cloud by using unified endpoint management (UEM) solutions such as [Intune](/en-us/mem/intune/fundamentals/what-is-intune).
+- Mandate [Microsoft Entra join](../identity/devices/concept-directory-join.md) for new Windows client workstations to achieve "no more domain join."
+- Manage workstations from the cloud by using unified endpoint management (UEM) solutions such as [Intune](https://learn.microsoft.com/en-us/mem/intune/fundamentals/what-is-intune).
 
-[Windows Autopilot](/en-us/autopilot/windows-autopilot) can help you establish a streamlined onboarding and device provisioning, which can enforce these directives.
+[Windows Autopilot](https://learn.microsoft.com/en-us/autopilot/windows-autopilot) can help you establish a streamlined onboarding and device provisioning, which can enforce these directives.
 
-[Windows Local Administrator Password Solution (LAPS)](../identity/devices/howto-manage-local-admin-passwords) enables a cloud-first solution to manage the passwords of local administrator accounts.
+[Windows Local Administrator Password Solution (LAPS)](../identity/devices/howto-manage-local-admin-passwords.md) enables a cloud-first solution to manage the passwords of local administrator accounts.
 
-For more information, see [Learn more about cloud-native endpoints](/en-us/mem/solutions/cloud-native-endpoints/cloud-native-endpoints-overview).
+For more information, see [Learn more about cloud-native endpoints](https://learn.microsoft.com/en-us/mem/solutions/cloud-native-endpoints/cloud-native-endpoints-overview).
 
 ## Applications
 
@@ -98,19 +98,19 @@ Traditionally, application servers are often joined to an on-premises Active Dir
 
 The organization has a process to evaluate Microsoft Entra alternatives when it's considering new services, apps, or infrastructure. Directives for a cloud-first approach to applications should be as follows. (New on-premises applications or legacy applications should be a rare exception when no modern alternative exists.)
 
-- Provide a recommendation to change the procurement policy and application development policy to require modern protocols (OIDC/OAuth2 and SAML) and authenticate by using Microsoft Entra ID. New apps should also support [Microsoft Entra app provisioning](../identity/app-provisioning/what-is-hr-driven-provisioning) and have no dependency on LDAP queries. Exceptions require explicit review and approval.
+- Provide a recommendation to change the procurement policy and application development policy to require modern protocols (OIDC/OAuth2 and SAML) and authenticate by using Microsoft Entra ID. New apps should also support [Microsoft Entra app provisioning](../identity/app-provisioning/what-is-hr-driven-provisioning.md) and have no dependency on LDAP queries. Exceptions require explicit review and approval.
 
     Important
 
-    Depending on the anticipated demands of applications that require legacy protocols, you can choose to deploy [Microsoft Entra Domain Services](/en-us/entra/identity/domain-services/overview) when more current alternatives won't work.
+    Depending on the anticipated demands of applications that require legacy protocols, you can choose to deploy [Microsoft Entra Domain Services](../identity/domain-services/overview.md) when more current alternatives won't work.
 - Provide a recommendation to create a policy to prioritize use of cloud-native alternatives. The policy should limit deployment of new application servers to the domain. Common cloud-native scenarios to replace domain member servers include:
 
     - File servers:
 
         - SharePoint or OneDrive provides collaboration support across Microsoft 365 solutions and built-in governance, risk, security, and compliance.
-        - [Azure Files](/en-us/azure/storage/files/storage-files-introduction) offers fully managed file shares in the cloud that are accessible via the industry-standard SMB or NFS protocol. Customers can use native [Microsoft Entra authentication to Azure Files](/en-us/azure/virtual-desktop/create-profile-container-azure-ad) over the internet without line of sight to a domain controller.
-        - Microsoft Entra ID works with third-party applications in the Microsoft [application gallery](/en-us/microsoft-365/enterprise/integrated-apps-and-azure-ads).
+        - [Azure Files](https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction) offers fully managed file shares in the cloud that are accessible via the industry-standard SMB or NFS protocol. Customers can use native [Microsoft Entra authentication to Azure Files](https://learn.microsoft.com/en-us/azure/virtual-desktop/create-profile-container-azure-ad) over the internet without line of sight to a domain controller.
+        - Microsoft Entra ID works with third-party applications in the Microsoft [application gallery](https://learn.microsoft.com/en-us/microsoft-365/enterprise/integrated-apps-and-azure-ads).
     - Print servers:
 
-        - If your organization has a mandate to procure [Universal Print](/en-us/universal-print/)-compatible printers, see [Partner integrations](/en-us/universal-print/fundamentals/universal-print-partner-integrations).
-        - Bridge with the [Universal Print connector](/en-us/universal-print/fundamentals/universal-print-connector-overview) for incompatible printers.
+        - If your organization has a mandate to procure [Universal Print](https://learn.microsoft.com/en-us/universal-print/)-compatible printers, see [Partner integrations](https://learn.microsoft.com/en-us/universal-print/fundamentals/universal-print-partner-integrations).
+        - Bridge with the [Universal Print connector](https://learn.microsoft.com/en-us/universal-print/fundamentals/universal-print-connector-overview) for incompatible printers.

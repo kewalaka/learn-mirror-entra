@@ -40,48 +40,48 @@ Microsoft Entra tenant governance helps organizations discover and govern tenant
 
 ### Overview
 
-- [What is tenant governance?](overview)
+- [What is tenant governance?](overview.md)
 
 ## Concepts
 
 ### Concept
 
-- [Related tenants](related-tenants)
-- [Signals and metrics](signals-metrics)
-- [Governance relationships](governance-relationships)
-- [Governance policy templates](governance-policy-templates)
-- [Cross-tenant delegated administration](cross-tenant-delegated-administration)
-- [Configuration management](configuration-management)
-- [Resource policy (preview)](resource-policy-overview)
+- [Related tenants](related-tenants.md)
+- [Signals and metrics](signals-metrics.md)
+- [Governance relationships](governance-relationships.md)
+- [Governance policy templates](governance-policy-templates.md)
+- [Cross-tenant delegated administration](cross-tenant-delegated-administration.md)
+- [Configuration management](configuration-management.md)
+- [Resource policy (preview)](resource-policy-overview.md)
 
 ## How-to guides
 
 ### How-To Guide
 
-- [Enable tenant discovery](how-to-enable-tenant-discovery)
-- [Set up a governance relationship](how-to-set-up-governance-relationship)
-- [Manage expiration and renewal (Preview)](how-to-manage-relationship-expiration)
-- [Set up multi-tier relationships (Preview)](how-to-set-up-multi-tier-governance)
-- [Switch between governed tenants (Preview)](how-to-switch-governed-tenants)
-- [Use delegated administration and monitor activity](how-to-delegated-administration)
-- [Configuration management](configuration-management)
-- [Create a tenant](how-to-create-tenant)
+- [Enable tenant discovery](how-to-enable-tenant-discovery.md)
+- [Set up a governance relationship](how-to-set-up-governance-relationship.md)
+- [Manage expiration and renewal (Preview)](how-to-manage-relationship-expiration.md)
+- [Set up multi-tier relationships (Preview)](how-to-set-up-multi-tier-governance.md)
+- [Switch between governed tenants (Preview)](how-to-switch-governed-tenants.md)
+- [Use delegated administration and monitor activity](how-to-delegated-administration.md)
+- [Configuration management](configuration-management.md)
+- [Create a tenant](how-to-create-tenant.md)
 
 ## Resource policy guides (preview)
 
 ### How-To Guide
 
-- [Safely deploy resource policy assignments](resource-policy-safe-deployment)
-- [Manage resource policies in the Microsoft Entra admin center](resource-policy-manage-portal)
-- [Analyze resource policy evaluation audit logs](resource-policy-logs)
+- [Safely deploy resource policy assignments](resource-policy-safe-deployment.md)
+- [Manage resource policies in the Microsoft Entra admin center](resource-policy-manage-portal.md)
+- [Analyze resource policy evaluation audit logs](resource-policy-logs.md)
 
 ### Quickstart
 
-- [Assign a built-in resource policy](resource-policy-quickstart-portal)
+- [Assign a built-in resource policy](resource-policy-quickstart-portal.md)
 
 ## Reference
 
 ### Reference
 
-- [Frequently asked questions](faq)
-- [Resource policy supported resources and actions](resource-policy-supported-resources)
+- [Frequently asked questions](faq.md)
+- [Resource policy supported resources and actions](resource-policy-supported-resources.md)

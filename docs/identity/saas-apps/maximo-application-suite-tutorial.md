@@ -48,7 +48,7 @@ You configure and test Microsoft Entra single sign-on for Maximo Application Sui
 To integrate Microsoft Entra ID with Maximo Application Suite, you need:
 
 - A Microsoft Entra user account. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- One of the following roles: [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator), [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator), or [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+- One of the following roles: [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator), [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator), or [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 - A Microsoft Entra subscription. If you don't have a subscription, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - Maximo Application Suite single sign-on (SSO) enabled subscription.
 
@@ -58,33 +58,33 @@ Before you begin the process of configuring single sign-on, you need to add the 
 
 ### Add Maximo Application Suite from the Microsoft Entra gallery
 
-Add Maximo Application Suite from the Microsoft Entra application gallery to configure single sign-on with Maximo Application Suite. For more information on how to add application from the gallery, see the [Quickstart: Add application from the gallery](../enterprise-apps/add-application-portal).
+Add Maximo Application Suite from the Microsoft Entra application gallery to configure single sign-on with Maximo Application Suite. For more information on how to add application from the gallery, see the [Quickstart: Add application from the gallery](../enterprise-apps/add-application-portal.md).
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) article to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) article to create a test user account called B.Simon.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, and assign roles. The wizard also provides a link to the single sign-on configuration pane. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, and assign roles. The wizard also provides a link to the single sign-on configuration pane. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure Microsoft Entra SSO
 
 Complete the following steps to enable Microsoft Entra single sign-on.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Maximo Application Suite** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows how to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows how to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you have **Service Provider metadata file** then perform the following steps:
 
     a. Select **Upload metadata file**.
 
-    ![Screenshot shows to upload metadata file.](common/upload-metadata.png)
+    ![Screenshot shows to upload metadata file.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/upload-metadata.png)
 
     b. Select **folder logo** to select the metadata file and select **Upload**.
 
-    ![Screenshot shows how to choose metadata file.](common/browse-upload-metadata.png)
+    ![Screenshot shows how to choose metadata file.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/browse-upload-metadata.png)
 
     c. After the metadata file is successfully uploaded, the **Identifier** and **Reply URL** values get auto populated in Basic SAML Configuration section.
 
@@ -97,33 +97,33 @@ Complete the following steps to enable Microsoft Entra single sign-on.
     You get the **Service Provider metadata file** from the **Configure Maximo Application Suite SSO** section, which is explained later in the article. If the **Identifier** and **Reply URL** values don't get auto populated, then fill the values manually according to your requirement. Contact [Maximo Application Suite Client support](https://www.ibm.com/mysupport/) to get these values.
 6. On the **Set-up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/metadataxml.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. On the **Set up Maximo Application Suite** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Screenshot shows to copy configuration appropriate URL.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration appropriate URL.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ## Configure Maximo Application Suite SSO
 
 1. Log in to your Maximo Application Suite company site as an administrator.
 2. Go to the Suite administration and select **Configure SAML**.
 
-    ![Screenshot shows the Maximo administration portal.](media/maximo-application-suite-tutorial/configure.png)
+    ![Screenshot shows the Maximo administration portal.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/maximo-application-suite-tutorial/configure.png)
 3. In the SAML Authentication page, perform the following steps:
 
-    ![Screenshot shows the Authentication page.](media/maximo-application-suite-tutorial/authenticate.png)
+    ![Screenshot shows the Authentication page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/maximo-application-suite-tutorial/authenticate.png)
 
-    1. Select emailAddress as the [name-id format](../../identity-platform/single-sign-on-saml-protocol).
+    1. Select emailAddress as the [name-id format](../../identity-platform/single-sign-on-saml-protocol.md).
     2. Select **Generate file**, wait and then **Download file**. Store this metadata file and upload it in Microsoft Entra ID side.
 4. Download the **Federation Metadata XML file** and upload the Microsoft Entra Federation Metadata XML document to Maximo's SAML configuration panel and save it.
 
-    ![Screenshot shows to upload Federation Metadata file.](media/maximo-application-suite-tutorial/file.png)
+    ![Screenshot shows to upload Federation Metadata file.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/maximo-application-suite-tutorial/file.png)
 
 ### Create Maximo Application Suite test user
 
 1. In a different web browser window, sign into your Maximo Application Suite company site as an administrator.
 2. Create a new user in Suite Administration under **Users** and perform the following steps:
 
-    ![Screenshot shows the new user in Suite Administration.](media/maximo-application-suite-tutorial/users.png)
+    ![Screenshot shows the new user in Suite Administration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/maximo-application-suite-tutorial/users.png)
 
     1. Select Authentication type as **SAML**.
     2. In the **Display Name** textbox, enter the UPN used in Microsoft Entra ID as they must match.
@@ -146,7 +146,7 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 #### IDP initiated:
 
 - Select **Test this application**, in Azure portal to be taken to the Maximo login page where you need to enter in your SAML identity as a fully qualified email address. If the user has already authenticated with the IDP the Maximo Application Suite won't have to login again, and the browser is redirected to the home page.
-- You can also use Microsoft My Apps to test the application in any mode. When you select the Maximo Application Suite tile in the My Apps, if configured in SP mode you would be redirected to the application sign-on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Maximo Application Suite for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+- You can also use Microsoft My Apps to test the application in any mode. When you select the Maximo Application Suite tile in the My Apps, if configured in SP mode you would be redirected to the application sign-on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the Maximo Application Suite for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
 
 Note
 

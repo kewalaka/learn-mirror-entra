@@ -44,7 +44,7 @@ When installing Microsoft Entra Connect, the feature to prevent accidental delet
 
 Common scenarios involving many object deletions include:
 
-- Changes to [filtering](how-to-connect-sync-configure-filtering) where an entire [OU](how-to-connect-sync-configure-filtering#organizational-unitbased-filtering) or [domain](how-to-connect-sync-configure-filtering#domain-based-filtering) is unselected.
+- Changes to [filtering](how-to-connect-sync-configure-filtering.md) where an entire [OU](how-to-connect-sync-configure-filtering.md#organizational-unitbased-filtering) or [domain](how-to-connect-sync-configure-filtering.md#domain-based-filtering) is unselected.
 - All objects in an OU are moved or deleted.
 - An OU is renamed so all its child objects become out of scope for synchronization.
 
@@ -54,7 +54,7 @@ The default value of 500 objects can be changed with PowerShell using `Enable-AD
 
 If there are too many deletes staged to be exported to Microsoft Entra ID, then the export stops before deleting any object and you receive an email like this:
 
-![Prevent Accidental deletes email](media/how-to-connect-sync-feature-prevent-accidental-deletes/email.png)
+![Prevent Accidental deletes email](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-feature-prevent-accidental-deletes/email.png)
 
 | From: | Microsoft SecurityMSSecurity-noreply@microsoft.com |
 | --- | --- |
@@ -67,7 +67,7 @@ If there are too many deletes staged to be exported to Microsoft Entra ID, then 
 
 From [Microsoft Entra Connect Health](https://portal.azure.com/#blade/Microsoft_Azure_ADHybridHealth/AadHealthMenuBlade) portal, navigate to Sync services, select your tenant, then select your active Entra Connect server and select Alerts to see the list of events where the accidental delete threshold is reported.
 
-![Screenshot that shows Microsoft Entra Connect Sync Alerts.](media/how-to-connect-sync-feature-prevent-accidental-deletes/connect-health-alert.png)
+![Screenshot that shows Microsoft Entra Connect Sync Alerts.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-feature-prevent-accidental-deletes/connect-health-alert.png)
 
 From the Application event viewer logs you can see a Warning event ID 116 as the following sample:
 
@@ -86,7 +86,7 @@ Description:   Prevent Accidental Deletes: The number of deletions for this sync
 
 ## Determine which objects are pending deletion
 
-You can see the run profile status `stopped-deletion-threshold-exceeded` when you look in the **Synchronization Service Manager** UI for the Export step. ![Prevent Accidental deletes Sync Service Manager UI](media/how-to-connect-sync-feature-prevent-accidental-deletes/syncservicemanager.png)
+You can see the run profile status `stopped-deletion-threshold-exceeded` when you look in the **Synchronization Service Manager** UI for the Export step. ![Prevent Accidental deletes Sync Service Manager UI](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-feature-prevent-accidental-deletes/syncservicemanager.png)
 
 To see which objects are about to be deleted, do the following steps:
 
@@ -97,13 +97,13 @@ To see which objects are about to be deleted, do the following steps:
 5. In the dropdown box under **Scope**, select **Pending Export** and enable the check box for **Delete**.
 6. Select Search to view a list of all objects about to be deleted. By opening each item, you can get additional information about the object. You can also select Column Settings to add more attributes to be visible in the grid, for instance, the onPremisesDistinguishedName.
 
-    ![Screenshot that shows the Search Connector Space.](media/how-to-connect-sync-feature-prevent-accidental-deletes/searchcs.png)
+    ![Screenshot that shows the Search Connector Space.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sync-feature-prevent-accidental-deletes/searchcs.png)
 
 ### If the deletions are unexpected
 
-If you aren't sure that all deletes are desired, and wish to go down a safer route, you can use a more detailed method to [Verify](/en-us/entra/identity/hybrid/connect/how-to-connect-sync-staging-server) all the objects pending delete from a spreadsheet.
+If you aren't sure that all deletes are desired, and wish to go down a safer route, you can use a more detailed method to [Verify](how-to-connect-sync-staging-server.md) all the objects pending delete from a spreadsheet.
 
-Unexpected deletions are usually caused by changes in the OU structure or [Domain/OU scope filtering](/en-us/entra/identity/hybrid/connect/how-to-connect-sync-configure-filtering), so make sure the objects pending delete are in sync scope. For example, renaming an OU in Active Directory can cause unexpected mass deletions in Microsoft Entra ID unless you re-select the OU in Microsoft Entra Connect Wizard. If you're using attribute scoping filters, adjust the necessary sync rules in the Synchronization Rules Editor to make sure the objects are back in sync scope.
+Unexpected deletions are usually caused by changes in the OU structure or [Domain/OU scope filtering](how-to-connect-sync-configure-filtering.md), so make sure the objects pending delete are in sync scope. For example, renaming an OU in Active Directory can cause unexpected mass deletions in Microsoft Entra ID unless you re-select the OU in Microsoft Entra Connect Wizard. If you're using attribute scoping filters, adjust the necessary sync rules in the Synchronization Rules Editor to make sure the objects are back in sync scope.
 
 Important
 

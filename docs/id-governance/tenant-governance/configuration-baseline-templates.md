@@ -54,7 +54,7 @@ A template doesn't grant permissions or apply settings by itself. A monitor eval
 
 Note
 
-Configuration baseline templates are different from [governance policy templates](governance-policy-templates). Governance policy templates define access through governance relationships, not the desired configuration of workload resources.
+Configuration baseline templates are different from [governance policy templates](governance-policy-templates.md). Governance policy templates define access through governance relationships, not the desired configuration of workload resources.
 
 ## Reuse across tenants
 

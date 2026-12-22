@@ -37,54 +37,54 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article describes how to remove Microsoft Entra role assignments using the Microsoft Entra admin center, Microsoft Graph PowerShell, or Microsoft Graph API.
 
-You can remove both direct and indirect role assignments for a user. If a user is assigned a role by a group membership, remove the user from the group to remove the role assignment. For more information, see [Use Microsoft Entra groups to manage role assignments](groups-concept).
+You can remove both direct and indirect role assignments for a user. If a user is assigned a role by a group membership, remove the user from the group to remove the role assignment. For more information, see [Use Microsoft Entra groups to manage role assignments](groups-concept.md).
 
 ## Microsoft Entra roles in PIM
 
-If you have a Microsoft Entra ID P2 license and [Privileged Identity Management (PIM)](../../id-governance/privileged-identity-management/pim-configure), you have additional capabilities for role assignments. For information about removing Microsoft Entra role assignments in PIM, see these articles:
+If you have a Microsoft Entra ID P2 license and [Privileged Identity Management (PIM)](../../id-governance/privileged-identity-management/pim-configure.md), you have additional capabilities for role assignments. For information about removing Microsoft Entra role assignments in PIM, see these articles:
 
 | Method | Information |
 | --- | --- |
-| Microsoft Entra admin center | [Update or remove an existing role assignment in PIM](../../id-governance/privileged-identity-management/pim-how-to-add-role-to-user#update-or-remove-an-existing-role-assignment) |
-| Microsoft Graph PowerShell | [Remove an eligible assignment](/en-us/powershell/microsoftgraph/tutorial-pim#step-6-admin-removes-an-eligible-assignment) |
-| Microsoft Graph API | [Manage Microsoft Entra role assignments using PIM APIs](/en-us/graph/api/resources/privilegedidentitymanagementv3-overview)[Remove eligible assignment via Microsoft Graph API](../../id-governance/privileged-identity-management/pim-how-to-add-role-to-user?pivots=api#remove-eligible-assignment-via-microsoft-graph-api) |
+| Microsoft Entra admin center | [Update or remove an existing role assignment in PIM](../../id-governance/privileged-identity-management/pim-how-to-add-role-to-user.md#update-or-remove-an-existing-role-assignment) |
+| Microsoft Graph PowerShell | [Remove an eligible assignment](https://learn.microsoft.com/en-us/powershell/microsoftgraph/tutorial-pim#step-6-admin-removes-an-eligible-assignment) |
+| Microsoft Graph API | [Manage Microsoft Entra role assignments using PIM APIs](https://learn.microsoft.com/en-us/graph/api/resources/privilegedidentitymanagementv3-overview)[Remove eligible assignment via Microsoft Graph API](https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-how-to-add-role-to-user?pivots=api#remove-eligible-assignment-via-microsoft-graph-api) |
 
 ## Prerequisites
 
 - Microsoft Entra ID P1 or P2 license
 - Privileged Role Administrator
-- [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/installation) module when using PowerShell
+- [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation) module when using PowerShell
 - Admin consent when using Graph explorer for Microsoft Graph API
 
-For more information, see [Prerequisites to use PowerShell or Graph Explorer](prerequisites).
+For more information, see [Prerequisites to use PowerShell or Graph Explorer](prerequisites.md).
 
 ## Remove Microsoft Entra role assignments
 
 # [Admin center](#tab/admin-center)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference#privileged-role-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Privileged Role Administrator](permissions-reference.md#privileged-role-administrator).
 2. Browse to **Entra ID** &gt; **Roles & admins**.
 3. Select a role name to open the role.
 4. Add a check mark next to the users or groups from which you want to remove the role assignment.
 5. Select **Remove assignment**.
 
-    If your experience is different than the following screenshot, you might have Microsoft Entra ID P2 and PIM. For more information, see [Update or remove an existing role assignment in PIM](../../id-governance/privileged-identity-management/pim-how-to-add-role-to-user#update-or-remove-an-existing-role-assignment).
+    If your experience is different than the following screenshot, you might have Microsoft Entra ID P2 and PIM. For more information, see [Update or remove an existing role assignment in PIM](../../id-governance/privileged-identity-management/pim-how-to-add-role-to-user.md#update-or-remove-an-existing-role-assignment).
 
-    [![Screenshot of Assignments page to remove a role assignment.](media/groups-remove-assignment/remove-assignment.png)](media/groups-remove-assignment/remove-assignment.png#lightbox)
+    [![Screenshot of Assignments page to remove a role assignment.](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/groups-remove-assignment/remove-assignment.png)](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/groups-remove-assignment/remove-assignment.png#lightbox)
 6. When asked to confirm your action, select **Yes**.
 
 # [PowerShell](#tab/ms-powershell)
-Use the [Get-MgRoleManagementDirectoryRoleAssignment](/en-us/powershell/module/microsoft.graph.identity.governance/get-mgrolemanagementdirectoryroleassignment) command to list the role assignment ID you want to remove. For examples, see [List Microsoft Entra role assignments](view-assignments?tabs=ms-powershell).
+Use the [Get-MgRoleManagementDirectoryRoleAssignment](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.governance/get-mgrolemanagementdirectoryroleassignment) command to list the role assignment ID you want to remove. For examples, see [List Microsoft Entra role assignments](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/view-assignments?tabs=ms-powershell).
 
-With the role assignment ID, use the [Remove-MgRoleManagementDirectoryRoleAssignment](/en-us/powershell/module/microsoft.graph.identity.governance/remove-mgrolemanagementdirectoryroleassignment) command to remove the role assignment.
+With the role assignment ID, use the [Remove-MgRoleManagementDirectoryRoleAssignment](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.governance/remove-mgrolemanagementdirectoryroleassignment) command to remove the role assignment.
 
 ```powershell
 Remove-MgRoleManagementDirectoryRoleAssignment -UnifiedRoleAssignmentId $roleAssignment.Id
 ```
 
 # [Graph API](#tab/ms-graph)
-Use the [List unifiedRoleAssignments](/en-us/graph/api/rbacapplication-list-roleassignments) API to list the role assignment ID you want to remove. For examples, see [List Microsoft Entra role assignments](view-assignments?tabs=ms-graph).
+Use the [List unifiedRoleAssignments](https://learn.microsoft.com/en-us/graph/api/rbacapplication-list-roleassignments) API to list the role assignment ID you want to remove. For examples, see [List Microsoft Entra role assignments](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/view-assignments?tabs=ms-graph).
 
-With the role assignment ID, use the [Delete unifiedRoleAssignment](/en-us/graph/api/unifiedroleassignment-delete) API to remove the role assignment.
+With the role assignment ID, use the [Delete unifiedRoleAssignment](https://learn.microsoft.com/en-us/graph/api/unifiedroleassignment-delete) API to remove the role assignment.
 
 ### Remove a role assignment for a user
 

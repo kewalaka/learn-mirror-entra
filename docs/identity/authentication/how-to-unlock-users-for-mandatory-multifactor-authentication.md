@@ -38,7 +38,7 @@ Users might not be able to sign into the Azure portal, Microsoft Entra admin cen
 
 If users are unable to sign in, you can run the following script as a Global Administrator to temporarily postpone the MFA enforcement for your tenant.
 
-For more information about Azure's mandatory MFA requirements, see [Planning for mandatory multifactor authentication for Azure and other admin portals](concept-mandatory-multifactor-authentication). The following script applies only to applications in Phase 1.
+For more information about Azure's mandatory MFA requirements, see [Planning for mandatory multifactor authentication for Azure and other admin portals](concept-mandatory-multifactor-authentication.md). The following script applies only to applications in Phase 1.
 
 ## Script actions
 
@@ -54,8 +54,8 @@ The script takes the following actions:
 
 ## Prerequisites
 
-- [Az PowerShell module](/en-us/powershell/azure/what-is-azure-powershell)
-- [Global Administrator role](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator)
+- [Az PowerShell module](https://learn.microsoft.com/en-us/powershell/azure/what-is-azure-powershell)
+- [Global Administrator role](../role-based-access-control/permissions-reference.md#global-administrator)
 
 ## Script
 

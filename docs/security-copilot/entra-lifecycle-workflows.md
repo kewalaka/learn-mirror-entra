@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Manage lifecycle workflows with Microsoft Security Copilot
 
-Microsoft Entra ID Governance applies the capabilities of [Microsoft Security Copilot](/en-us/security-copilot/microsoft-security-copilot) to save identity administrators time and effort when configuring custom workflows to manage the lifecycle of users across JML scenarios. It also helps you to customize workflows more efficiently using natural language to configure workflow information including custom tasks, execute workflows, and get workflow insights.
+Microsoft Entra ID Governance applies the capabilities of [Microsoft Security Copilot](https://learn.microsoft.com/en-us/security-copilot/microsoft-security-copilot) to save identity administrators time and effort when configuring custom workflows to manage the lifecycle of users across JML scenarios. It also helps you to customize workflows more efficiently using natural language to configure workflow information including custom tasks, execute workflows, and get workflow insights.
 
 This article describes how to work with lifecycle workflows using Security Copilot in the Microsoft Entra admin center for the following use cases:
 
@@ -48,16 +48,16 @@ This article describes how to work with lifecycle workflows using Security Copil
 
 ## Prerequisites
 
-- A tenant with Security Copilot enabled. Refer to [Get started with Microsoft Security Copilot](/en-us/copilot/security/get-started-security-copilot#option-2-provision-capacity-in-azure) for more information.
-- A [Microsoft Entra ID Governance license](/en-us/entra/id-governance/identity-governance-overview#license-requirements).
-- The assigned role of [Lifecycle Workflow Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#lifecycle-workflow-administrator)
+- A tenant with Security Copilot enabled. Refer to [Get started with Microsoft Security Copilot](https://learn.microsoft.com/en-us/copilot/security/get-started-security-copilot#option-2-provision-capacity-in-azure) for more information.
+- A [Microsoft Entra ID Governance license](../id-governance/identity-governance-overview.md#license-requirements).
+- The assigned role of [Lifecycle Workflow Administrator](../identity/role-based-access-control/permissions-reference.md#lifecycle-workflow-administrator)
 
 ## Launch Security Copilot in Microsoft Entra
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) with the appropriate administrative role(s) for your scenario based off the specific use cases.
 2. Launch Security Copilot from the **Copilot** button in the Microsoft Entra admin center.
 
-    ![Screenshot that shows Security Copilot in the Microsoft Entra admin center.](media/copilot-security-entra/security-copilot-entra-admin-center.png)
+    ![Screenshot that shows Security Copilot in the Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/security-copilot/media/copilot-security-entra/security-copilot-entra-admin-center.png)
 3. Refer to the following use cases and prompts to retrieve information or perform actions using natural language queries.
 
 Note
@@ -72,7 +72,7 @@ Security Copilot can give you the steps to guide you in creating a new lifecycle
 
 *Create a lifecycle workflow for new hires in the Marketing department that sends a welcome email and a TAP and adds them to the "All Users in My Tenant" group. Also, provide the option to enable the schedule of the workflow.*
 
-Review the returned results to see what the workflow includes and then follow the steps to [create a new workflow](/en-us/entra/id-governance/create-lifecycle-workflow) in the Microsoft Entra admin center. After the workflow is created, you can perform verification testing before enabling the schedule.
+Review the returned results to see what the workflow includes and then follow the steps to [create a new workflow](../id-governance/create-lifecycle-workflow.md) in the Microsoft Entra admin center. After the workflow is created, you can perform verification testing before enabling the schedule.
 
 ## Explore available workflow configurations
 

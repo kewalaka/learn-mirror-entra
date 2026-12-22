@@ -45,7 +45,7 @@ This article covers how to work with Microsoft Entra recommendations. Each Micro
 
 ## Prerequisites
 
-There are different role requirements for viewing or updating a recommendation. Use the least-privileged role for the type of access needed. For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task#monitoring-and-health---recommendations-least-privileged-roles).
+There are different role requirements for viewing or updating a recommendation. Use the least-privileged role for the type of access needed. For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task.md#monitoring-and-health---recommendations-least-privileged-roles).
 
 | Microsoft Entra role | Access type |
 | --- | --- |
@@ -58,21 +58,21 @@ There are different role requirements for viewing or updating a recommendation. 
 | `DirectoryRecommendations.Read.All` | Read-only in Microsoft Graph |
 | `DirectoryRecommendations.ReadWrite.All` | Update and read in Microsoft Graph |
 
-Some recommendations might require a P2 or other license. For more information, see the [Recommendations overview table](overview-recommendations#recommendations-overview-table).
+Some recommendations might require a P2 or other license. For more information, see the [Recommendations overview table](overview-recommendations.md#recommendations-overview-table).
 
 ## How to read a recommendation
 
 Most recommendations follow the same pattern. You're provided information about how the recommendation works, its value, and some action steps to address the recommendation. This section provides an overview of the details provided in a recommendation, but aren't specific to one recommendation.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Overview** &gt; **Recommendations**.
 3. Select a recommendation from the list.
 
-    ![Screenshot of the list of recommendations.](media/howto-use-recommendations/recommendations-list.png)
+    ![Screenshot of the list of recommendations.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-use-recommendations/recommendations-list.png)
 
 Each recommendation provides the same set of details that explain what the recommendation is, why it's important, and how to fix it. Recommendation data refreshes every 24 hours with a one-day lag. In rare instances, updates may take up to 72 hours to appear.
 
-![Screenshot of a recommendation's status, priority, and impacted resource type.](media/howto-use-recommendations/recommendation-status-risk.png)
+![Screenshot of a recommendation's status, priority, and impacted resource type.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-use-recommendations/recommendation-status-risk.png)
 
 ### Status
 
@@ -98,7 +98,7 @@ The **Priority** of a recommendation could be low, medium, or high. These values
 - The **Action plan** provides step-by-step instructions to implement a recommendation. The Action plan might include links to relevant documentation or direct you to other pages in the Azure portal.
 - Some recommendations might include a **User impact** that describes the user experience when the recommendation is addressed.
 
-![Screenshot of the recommendation status description, description, and value.](media/howto-use-recommendations/status-description-value.png)
+![Screenshot of the recommendation status description, description, and value.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-use-recommendations/status-description-value.png)
 
 ### Impacted resources
 
@@ -108,7 +108,7 @@ For those recommendations where there are separate resources to address, the **I
 
 You can mark individual impacted resources as *dismissed* or *postponed*. The rules and functionality at the resource level are the same as at the recommendation level. In some recommendations, you can select the resource or the **More details** link to access the resource directly.
 
-![Screenshot of the more details link in the impacted resources table.](media/howto-use-recommendations/impacted-resources-more-details.png)
+![Screenshot of the more details link in the impacted resources table.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-use-recommendations/impacted-resources-more-details.png)
 
 In the Microsoft Entra admin enter, the impacted resources are limited to a maximum of 50 resources. To view all impacted resources for a recommendation, use the following Microsoft Graph API request: `GET /directory/recommendations/{recommendationId}/impactedResources`
 
@@ -117,13 +117,13 @@ In the Microsoft Entra admin enter, the impacted resources are limited to a maxi
 You can update the status of a recommendation and any related resource in the Microsoft Entra admin center or using Microsoft Graph.
 
 # [Microsoft Entra admin center](#tab/microsoft-entra-admin-center)
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference#reports-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Reports Reader](../role-based-access-control/permissions-reference.md#reports-reader).
 2. Browse to **Entra ID** &gt; **Overview** &gt; **Recommendations**.
 3. Select a recommendation from the list.
 4. Follow the guidance in the **Action plan**.
 5. If you need to manually change the status of a recommendation, select **Mark as** from the top of the page and select a status.
 
-    ![Screenshot of the Mark as options, to highlight the difference from the resource menu.](media/howto-use-recommendations/recommendation-mark-as-options.png)
+    ![Screenshot of the Mark as options, to highlight the difference from the resource menu.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/howto-use-recommendations/recommendation-mark-as-options.png)
 
     - Mark a recommendation as **Dismissed**if you think the recommendation is irrelevant or the data is wrong.
         - In the panel that opens, select a dismissed reason so we can improve the service.
@@ -142,7 +142,7 @@ Note
 You can't manually mark a recommendation as completed. The system automatically marks a recommendation as completed when all impacted resources are addressed. When the service runs, if no active resources are found, the recommendation is marked as completed.
 
 # [Microsoft Graph API](#tab/microsoft-graph-api)
-Microsoft Entra recommendations can be viewed and managed using Microsoft Graph on the `/beta` endpoint. You can view recommendations along with their impacted resources, postpone a recommendation for later, and more. For more information, see the [Microsoft Graph documentation for recommendations](/en-us/graph/api/resources/recommendations-api-overview).
+Microsoft Entra recommendations can be viewed and managed using Microsoft Graph on the `/beta` endpoint. You can view recommendations along with their impacted resources, postpone a recommendation for later, and more. For more information, see the [Microsoft Graph documentation for recommendations](https://learn.microsoft.com/en-us/graph/api/resources/recommendations-api-overview).
 
 To get started, follow these instructions to work with recommendations using Microsoft Graph in Graph Explorer.
 

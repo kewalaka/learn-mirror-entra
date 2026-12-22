@@ -41,7 +41,7 @@ In this article, you learn how to integrate F5 with Microsoft Entra ID. When you
 - Enable your users to be automatically signed-in to F5 with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-To learn more about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on).
+To learn more about SaaS app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID](../enterprise-apps/what-is-single-sign-on.md).
 
 ## Prerequisites
 
@@ -49,9 +49,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - F5 single sign-on (SSO) enabled subscription.
 
@@ -64,20 +64,20 @@ F5 supports **SP and IDP** initiated SSO.
 F5 SSO can be configured in three different ways:
 
 - Configure F5 single sign-on for Advanced Kerberos application
-- [Configure F5 single sign-on for Header Based application](f5-big-ip-headers-easy-button)
-- [Configure F5 single sign-on for Kerberos application](kerbf5-tutorial)
+- [Configure F5 single sign-on for Header Based application](f5-big-ip-headers-easy-button.md)
+- [Configure F5 single sign-on for Kerberos application](kerbf5-tutorial.md)
 
 ## Adding F5 from the gallery
 
 To configure the integration of F5 into Microsoft Entra ID, you need to add F5 from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. To add new application, select **New application**.
 4. In the **Add from the gallery** section, type **F5** in the search box.
 5. Select **F5** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra single sign-on for F5
 
@@ -96,12 +96,12 @@ To configure and test Microsoft Entra SSO with F5, complete the following buildi
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **F5** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the edit/pen icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, enter the values for the following fields:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<YourCustomFQDN>.f5.com/`
@@ -116,50 +116,50 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign-on URL. Contact [F5 Client support team](https://support.f5.com/csp/knowledge-center/software/BIG-IP?module=BIG-IP%20APM45) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 8. On the **Set up F5** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure F5 SSO
 
-- [Configure F5 single sign-on for Header Based application](f5-big-ip-headers-easy-button)
-- [Configure F5 single sign-on for Kerberos application](kerbf5-tutorial)
+- [Configure F5 single sign-on for Header Based application](f5-big-ip-headers-easy-button.md)
+- [Configure F5 single sign-on for Kerberos application](kerbf5-tutorial.md)
 
 ### Configure F5 single sign-on for Advanced Kerberos application
 
 1. Open a new web browser window and sign into your F5 (Advanced Kerberos) company site as an administrator and perform the following steps:
 2. You need to import the Metadata Certificate into the F5 (Advanced Kerberos) which is used later in the setup process. Go to **System &gt; Certificate Management &gt; Traffic Certificate Management &gt;&gt; SSL Certificate List**. Select **Import** of the right-hand corner.
 
-    ![Screenshot that highlights the Import button for importing the Metadata Certificate.](media/advance-kerbf5-tutorial/configure01.png)
+    ![Screenshot that highlights the Import button for importing the Metadata Certificate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure01.png)
 3. To setup the SAML IDP, go to **Access &gt; Federation &gt; SAML Service Provider &gt; Create &gt; From Metadata**.
 
-    ![Screenshot that highlights how to create the SAML IDP from metadata.](media/advance-kerbf5-tutorial/configure02.png)
+    ![Screenshot that highlights how to create the SAML IDP from metadata.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure02.png)
 
-    ![Screenshot that shows the Create New SAML IdP Connector screen.](media/advance-kerbf5-tutorial/configure03.png)
+    ![Screenshot that shows the Create New SAML IdP Connector screen.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure03.png)
 
-    ![F5 (Advanced Kerberos) configuration](media/advance-kerbf5-tutorial/configure04.png)
+    ![F5 (Advanced Kerberos) configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure04.png)
 
-    ![Screenshot that shows the Single Sign On Service Settings screen.](media/advance-kerbf5-tutorial/configure05.png)
+    ![Screenshot that shows the Single Sign On Service Settings screen.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure05.png)
 4. Specify the Certificate uploaded from Task 3
 
-    ![Screenshot that shows the Edit SAML IdP Connector screen.](media/advance-kerbf5-tutorial/configure06.png)
+    ![Screenshot that shows the Edit SAML IdP Connector screen.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure06.png)
 
-    ![Screenshot that shows the Single Logout Service Settings screen.](media/advance-kerbf5-tutorial/configure07.png)
+    ![Screenshot that shows the Single Logout Service Settings screen.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure07.png)
 5. To setup the SAML SP, go to **Access &gt; Federation &gt; SAML Service Federation &gt; Local SP Services &gt; Create**.
 
-    ![Screenshot that shows the screen where you create a local SP service.](media/advance-kerbf5-tutorial/configure08.png)
+    ![Screenshot that shows the screen where you create a local SP service.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure08.png)
 6. Select **OK**.
 7. Select the SP Configuration and Select **Bind/UnBind IdP Connectors**.
 
-    ![Screenshot that shows the SAML Service Provider.](media/advance-kerbf5-tutorial/configure09.png)
+    ![Screenshot that shows the SAML Service Provider.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure09.png)
 8. Select **Add New Row** and Select the **External IdP connector** created in previous step.
 
-    ![Screenshot that highlights the Add New Row button.](media/advance-kerbf5-tutorial/configure10.png)
+    ![Screenshot that highlights the Add New Row button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure10.png)
 9. For configuring Kerberos SSO, **Access &gt; Single Sign-on &gt; Kerberos**
 
     Note
@@ -169,18 +169,18 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
     - Username Source `session.saml.last.attr.name.http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname`
     - User Realm Source `session.logon.last.domain`
 
-    ![Screenshot that highlights Access &gt; Single Sign On.](media/advance-kerbf5-tutorial/configure11.png)
+    ![Screenshot that highlights Access &gt; Single Sign On.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure11.png)
 10. For configuring Access Profile, **Access &gt; Profile/Policies &gt; Access Profile (per session policies)**.
 
-    ![Screenshot that highlights the Properties tab under the Profiles/Policies menu option.](media/advance-kerbf5-tutorial/configure12.png)
+    ![Screenshot that highlights the Properties tab under the Profiles/Policies menu option.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure12.png)
 
-    ![Screenshot that shows the SSO/Auth Domains tab.](media/advance-kerbf5-tutorial/configure13.png)
+    ![Screenshot that shows the SSO/Auth Domains tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure13.png)
 
     Select the **Access Policy** tab to view **General Properties** and **AAA Servers**. For **Visual Policy Editor**, select a policy for a profile to edit, in this example, **KerbApp200**.
 
-    ![Screenshot that shows the Properties tab on the Access Policy.](media/advance-kerbf5-tutorial/configure15.png)
+    ![Screenshot that shows the Properties tab on the Access Policy.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure15.png)
 
-    ![Screenshot that shows the properties for Variable Assign.](media/advance-kerbf5-tutorial/configure16.png)
+    ![Screenshot that shows the properties for Variable Assign.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure16.png)
 
     - session.logon.last.usernameUPN expr {[mcget {session.saml.last.identity}]}
     - session.ad.lastactualdomain TEXT superdemo.live
@@ -190,26 +190,26 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
         Select **Branch Rules** to add a branch rule and **Properties** to view properties.
 
-    ![Screenshot that shows the custom variable and custom expression text boxes.](media/advance-kerbf5-tutorial/configure19.png)
+    ![Screenshot that shows the custom variable and custom expression text boxes.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure19.png)
 
     - session.logon.last.username expr { "[mcget {session.ad.last.attr.sAMAccountName}]" }
 
-    ![Screenshot that shows the values in the SSO Token Name and SSO Token Password fields.](media/advance-kerbf5-tutorial/configure20.png)
+    ![Screenshot that shows the values in the SSO Token Name and SSO Token Password fields.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure20.png)
 
     - mcget {session.logon.last.username}
     - mcget {session.logon.last.password}
 11. For adding new node, go to **Local Traffic &gt; Nodes &gt; Node List &gt; +**.
 
-    ![Screenshot that highlights Local Traffic &gt; Nodes.](media/advance-kerbf5-tutorial/configure21.png)
+    ![Screenshot that highlights Local Traffic &gt; Nodes.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure21.png)
 12. To create a new Pool, go to **Local Traffic &gt; Pools &gt; Pool List &gt; Create**.
 
-    ![Screenshot that highlights Local Traffic &gt; Pools.](media/advance-kerbf5-tutorial/configure22.png)
+    ![Screenshot that highlights Local Traffic &gt; Pools.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure22.png)
 13. To create a new virtual server, go to **Local Traffic &gt; Virtual Servers &gt; Virtual Server List &gt; +**.
 
-    ![Screenshot that highlights Local Traffic &gt; Virtual Servers.](media/advance-kerbf5-tutorial/configure23.png)
+    ![Screenshot that highlights Local Traffic &gt; Virtual Servers.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure23.png)
 14. Specify the Access Profile Created in Previous Step.
 
-    ![Screenshot that shows where you specify the access profile that you created.](media/advance-kerbf5-tutorial/configure24.png)
+    ![Screenshot that shows where you specify the access profile that you created.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure24.png)
 
 ### Setting up Kerberos Delegation
 
@@ -239,14 +239,14 @@ For more details refer [here](https://www.f5.com/pdf/deployment-guides/kerberos-
     - Set up the appropriate Delegation for the F5 Delegation Account.
     - In the example below, APM Delegation account is being configured for KCD for FRP-App1.superdemo.live app.
 
-        ![Screenshot that shows the APM Delegation Account Properties &gt; Delegation tab.](media/advance-kerbf5-tutorial/configure25.png)
+        ![Screenshot that shows the APM Delegation Account Properties &gt; Delegation tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure25.png)
 
 1. Provide the details as mentioned in the above reference document under [this](https://techdocs.f5.com/kb/en-us/products/big-ip_apm/manuals/product/apm-authentication-single-sign-on-12-1-0/2.html)
 2. Appendix- SAML – F5 BIG-IP Variable mappings shown below:
 
-    ![Screenshot that shows the Overview &gt; Active Sessions tab.](media/advance-kerbf5-tutorial/configure26.png)
+    ![Screenshot that shows the Overview &gt; Active Sessions tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure26.png)
 
-    ![Screenshot that shows the variables and session keys.](media/advance-kerbf5-tutorial/configure27.png)
+    ![Screenshot that shows the variables and session keys.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/advance-kerbf5-tutorial/configure27.png)
 3. Below is the whole list of default SAML Attributes. GivenName is represented using the following string. `session.saml.last.attr.name.http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname`
 
 | Session | Attribute |

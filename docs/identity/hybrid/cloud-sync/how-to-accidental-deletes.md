@@ -52,10 +52,10 @@ For more information and an example, see the following video.
 
 To use the new feature, follow the steps below.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Cloud sync**.
 
-    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](../../../includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
+    [![Screenshot that shows the Microsoft Entra Connect Cloud Sync home page.](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png)](https://learn.microsoft.com/en-us/entra/includes/media/cloud-sync-sign-in/cloud-sync-configurations.png#lightbox)
 
 1. Under **Configuration**, select your configuration.
 2. Select **Properties**.
@@ -69,11 +69,11 @@ To use the new feature, follow the steps below.
 
 If you encounter an accidental delete you see this message on the status of your provisioning agent configuration. It says **Delete threshold exceeded**.
 
-![Accidental delete status](media/how-to-accidental-deletes/delete-1.png)
+![Accidental delete status](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-accidental-deletes/delete-1.png)
 
 By clicking on **Delete threshold exceeded**, you'll see the sync status info. This action will provide more details.
 
-![Sync status](media/how-to-accidental-deletes/delete-2.png)
+![Sync status](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-accidental-deletes/delete-2.png)
 
 By right-clicking on the ellipses, you get the following options:
 
@@ -81,11 +81,11 @@ By right-clicking on the ellipses, you get the following options:
 - View agent
 - Allow deletes
 
-![Right click](media/how-to-accidental-deletes/delete-3.png)
+![Right click](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-accidental-deletes/delete-3.png)
 
 Using **View provisioning log**, you can see the **StagedDelete** entries and review the information provided on the users that have been deleted.
 
-![Provisioning logs](media/how-to-accidental-deletes/delete-7.png)
+![Provisioning logs](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-accidental-deletes/delete-7.png)
 
 ### Allowing deletes
 
@@ -94,11 +94,11 @@ The **Allow deletes** action, deletes the objects that triggered the accidental 
 1. Right-click on the ellipses and select **Allow deletes**.
 2. Click **Yes** on the confirmation to allow the deletions.
 
-![Yes on confirmation](media/how-to-accidental-deletes/delete-4.png)
+![Yes on confirmation](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-accidental-deletes/delete-4.png)
 
 1. You'll see confirmation that the deletions were accepted and the status will return to healthy with the next cycle.
 
-![Accept deletes](media/how-to-accidental-deletes/delete-8.png)
+![Accept deletes](https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/media/how-to-accidental-deletes/delete-8.png)
 
 ### Rejecting deletions
 

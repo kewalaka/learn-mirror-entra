@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - N2F - Expense reports single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of N2F - Expense reports into Microsoft Entra ID, you need to add N2F - Expense reports from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **N2F - Expense reports** in the search box.
 4. Select **N2F - Expense reports** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for N2F - Expense reports
 
@@ -87,45 +87,45 @@ To configure and test Microsoft Entra SSO with N2F - Expense reports, perform th
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **N2F - Expense reports** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, the user doesn't have to perform any steps as the app is already pre-integrated with Azure.
 6. Select **Set additional URLs** and perform the following step if you wish to configure the application in **SP** initiated mode:
 
     In the **Sign-on URL** text box, type the URL: `https://auth.n2f.com/`
 7. On the **Set up Single Sign-On with SAML** page, In the **SAML Signing Certificate** section, select copy button to copy **App Federation Metadata Url** and save it on your computer.
 
-    ![The Certificate download link](common/copy-metadataurl.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 8. On the **Set up myPolicies** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure N2F - Expense reports SSO
 
 1. In a different web browser window, sign in to your N2F - Expense reports company site as an administrator.
 2. Select **Settings** and then select **Advance Settings** from the dropdown.
 
-    ![Screenshot shows Advanced Settings selected.](media/n2f-expensereports-tutorial/profile.png)
+    ![Screenshot shows Advanced Settings selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/n2f-expensereports-tutorial/profile.png)
 3. Select **Account settings** tab.
 
-    ![Screenshot shows Account settings selected.](media/n2f-expensereports-tutorial/account.png)
+    ![Screenshot shows Account settings selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/n2f-expensereports-tutorial/account.png)
 4. Select **Authentication** and then select **+ Add an authentication method** tab.
 
-    ![Screenshot shows Account Setting Authentication where you can add an authentication method.](media/n2f-expensereports-tutorial/general.png)
+    ![Screenshot shows Account Setting Authentication where you can add an authentication method.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/n2f-expensereports-tutorial/general.png)
 5. Select **SAML Microsoft Office 365** as Authentication method.
 
-    ![Screenshot shows Authentication method with SAML Microsoft Office 365 selected.](media/n2f-expensereports-tutorial/method.png)
+    ![Screenshot shows Authentication method with SAML Microsoft Office 365 selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/n2f-expensereports-tutorial/method.png)
 6. On the **Authentication method** section, perform the following steps:
 
-    ![Screenshot shows Authentication method where you can enter the values described.](media/n2f-expensereports-tutorial/metadata.png)
+    ![Screenshot shows Authentication method where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/n2f-expensereports-tutorial/metadata.png)
 
     a. In the **Entity ID** textbox, paste the **Microsoft Entra Identifier** value, which you copied previously.
 
@@ -142,16 +142,16 @@ To enable Microsoft Entra users to log in to N2F - Expense reports, they must be
 1. Log in to your N2F - Expense reports company site as an administrator.
 2. Select **Settings** and then select **Advance Settings** from the dropdown.
 
-    ![Screenshot shows Advanced Settings selected.](media/n2f-expensereports-tutorial/profile.png)
+    ![Screenshot shows Advanced Settings selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/n2f-expensereports-tutorial/profile.png)
 3. Select **Users** tab from left navigation panel.
 
-    ![Screenshot shows Users selected.](media/n2f-expensereports-tutorial/user.png)
+    ![Screenshot shows Users selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/n2f-expensereports-tutorial/user.png)
 4. Select **+ New user** tab.
 
-    ![Screenshot shows the New user option.](media/n2f-expensereports-tutorial/create-user.png)
+    ![Screenshot shows the New user option.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/n2f-expensereports-tutorial/create-user.png)
 5. On the **User** section, perform the following steps:
 
-    ![Screenshot shows the section where you can enter the values described.](media/n2f-expensereports-tutorial/values.png)
+    ![Screenshot shows the section where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/n2f-expensereports-tutorial/values.png)
 
     a. In the **Email address** textbox, enter the email address of user like **brittasimon@contoso.com**.
 
@@ -180,4 +180,4 @@ In this section, you test your Microsoft Entra single sign-on configuration with
 
 - Select **Test this application**, and you should be automatically signed in to the N2F - Expense reports for which you set up the SSO.
 
-You can also use Microsoft My Apps to test the application in any mode. When you select the N2F - Expense reports tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the N2F - Expense reports for which you set up the SSO. For more information, see [Microsoft Entra My Apps](/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).
+You can also use Microsoft My Apps to test the application in any mode. When you select the N2F - Expense reports tile in the My Apps, if configured in SP mode you would be redirected to the application sign on page for initiating the login flow and if configured in IDP mode, you should be automatically signed in to the N2F - Expense reports for which you set up the SSO. For more information, see [Microsoft Entra My Apps](https://learn.microsoft.com/en-us/azure/active-directory/manage-apps/end-user-experiences#azure-ad-my-apps).

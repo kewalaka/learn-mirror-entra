@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 My Apps is a web-based portal that enables a user with a work or school account in Microsoft Entra ID to view and start cloud-based applications that the Microsoft Entra administrator has granted them access to. My Apps is accessed using a web browser at https://myapps.microsoft.com.
 
-To learn more about using Microsoft Entra ID as an identity provider for an app, see the [What is Application Management in Microsoft Entra ID](what-is-application-management). To get up to speed quickly, check out the [Quickstart Series on Application Management](view-applications-portal).
+To learn more about using Microsoft Entra ID as an identity provider for an app, see the [What is Application Management in Microsoft Entra ID](what-is-application-management.md). To get up to speed quickly, check out the [Quickstart Series on Application Management](view-applications-portal.md).
 
 These applications are configured on behalf of the user in the Microsoft Entra admin center. The application must be configured properly and assigned to the user or a group the user is a member of to see the application in My Apps.
 
@@ -50,7 +50,7 @@ The type of apps a user may be seeing fall in the following categories:
 
 Here are some things to check if an app is appearing or not appearing:
 
-- Make sure the app is added to Microsoft Entra ID and make sure the user is assigned. To learn more, see the [Quickstart Series on Application Management](add-application-portal).
+- Make sure the app is added to Microsoft Entra ID and make sure the user is assigned. To learn more, see the [Quickstart Series on Application Management](add-application-portal.md).
 - If an app was recently added, have the user sign out and back in again.
 - If the app requires a license, such as Office, then make sure the user is assigned the appropriate license.
 - The time it takes for licensing changes can vary depending on the size and complexity of the group.
@@ -87,7 +87,7 @@ Access to My Apps can be blocked due to a problem with the user’s account. Fol
 
 To check if a user’s account is present, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Search for the user you're interested in and select the row to view the details of the user.
 4. Check the properties of the user object to be sure that they look as you expect and no data is missing.
@@ -96,7 +96,7 @@ To check if a user’s account is present, follow these steps:
 
 To check a user’s account status, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Search for the user you're interested in and select the row with the user's details.
 4. Select **Profile**.
@@ -106,7 +106,7 @@ To check a user’s account status, follow these steps:
 
 To reset a user’s password, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Search for the user you're interested in and select the row with the user's details.
 4. Select the **Reset password** button at the top of the user pane.
@@ -118,14 +118,14 @@ To reset a user’s password, follow these steps:
 
 To enable self-service password reset, follow these deployment steps:
 
-- [Enable users to reset their Microsoft Entra passwords](../authentication/tutorial-enable-sspr)
-- [Enable users to reset or change their Active Directory on-premises passwords](../authentication/tutorial-enable-sspr)
+- [Enable users to reset their Microsoft Entra passwords](../authentication/tutorial-enable-sspr.md)
+- [Enable users to reset or change their Active Directory on-premises passwords](../authentication/tutorial-enable-sspr.md)
 
 ### Check a user’s multi-factor authentication status
 
 To check a user’s multi-factor authentication status, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select the **Per-user MFA** button at the top of the pane.
 4. Once the **Multi-Factor Authentication** administration portal loads, ensure you are on the **Users** tab.
@@ -139,7 +139,7 @@ To check a user’s multi-factor authentication status, follow these steps:
 
 To check a user’s authentication contact info used for multifactor authentication, Conditional Access, and Password Reset, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Search for the user you're interested in and select the row with the user's details.
 4. Select **Authentication method** under **Manage**.
@@ -149,7 +149,7 @@ To check a user’s authentication contact info used for multifactor authenticat
 
 To check a user’s group memberships, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Search for the user you're interested in and select the row with the user's details.
 4. Select **Groups** to see which groups the user is a member of.
@@ -163,7 +163,7 @@ This is because My Apps currently reads up to 999 app role assignments to determ
 To check if a user has more than 999 app role assignments, follow these steps:
 
 1. Install the [**Microsoft.Graph**](https://github.com/microsoftgraph/msgraph-sdk-powershell) PowerShell module.
-2. Run `Connect-MgGraph -Scopes "User.ReadBasic.All Application.Read.All"`and sign in as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator)..
+2. Run `Connect-MgGraph -Scopes "User.ReadBasic.All Application.Read.All"`and sign in as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator)..
 3. Run `(Get-MgUserAppRoleAssignment -UserId "<user-id>" -PageSize 999).Count` to determine the number of app role assignments the user currently has granted.
 4. If the result is 999, the user likely has more than 999 app roles assignments.
 
@@ -171,7 +171,7 @@ To check if a user has more than 999 app role assignments, follow these steps:
 
 To check a user’s assigned licenses, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Search for the user you're interested in and select the row with the user's details.
 4. Select **Licenses** to see which licenses the user currently has assigned.
@@ -180,7 +180,7 @@ To check a user’s assigned licenses, follow these steps:
 
 To assign a license to a user, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [user administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Search for the user you're interested in and select the row with the user's details.
 4. Select **Licenses** to see which licenses the user currently has assigned.
@@ -197,7 +197,7 @@ Deep links or User access URLs are links your users may use to access their pass
 
 To check if you have the correct deep link, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Enter the name of the existing application in the search box, and then select the application from the search results.
 4. Find the label **User Access URL**. Your deep link should match this URL.

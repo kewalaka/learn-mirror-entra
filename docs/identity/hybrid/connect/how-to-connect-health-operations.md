@@ -55,7 +55,7 @@ Email notifications are enabled by default.
 5. Under **Custom notification emails**, add any other email addresses that should receive notifications. Use **Remove email** to remove an address.
 6. Select **Save**. Changes take effect only after you save them.
 
-[![Screenshot of the Connect Health notification settings panel with callouts for enabling email, choosing recipients, and saving changes.](media/how-to-connect-health-operations/connect-health-notification-settings.png)](media/how-to-connect-health-operations/connect-health-notification-settings.png#lightbox)
+[![Screenshot of the Connect Health notification settings panel with callouts for enabling email, choosing recipients, and saving changes.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-operations/connect-health-notification-settings.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-operations/connect-health-notification-settings.png#lightbox)
 
 Note
 
@@ -80,7 +80,7 @@ When you're deleting a server, be aware of the following:
 
 The service overview separates the two deletion paths. Select a server to open its details before deleting only that server. Use **Delete** on the service-level command bar only when you intend to delete the entire monitored service instance.
 
-[![Screenshot of the Connect Health service overview with callouts for selecting an individual server and using the service-level Delete action.](media/how-to-connect-health-operations/connect-health-delete-server-or-service.png)](media/how-to-connect-health-operations/connect-health-delete-server-or-service.png#lightbox)
+[![Screenshot of the Connect Health service overview with callouts for selecting an individual server and using the service-level Delete action.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-operations/connect-health-delete-server-or-service.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-operations/connect-health-delete-server-or-service.png#lightbox)
 
 ### Delete a server from the Microsoft Entra Connect Health service
 
@@ -125,7 +125,7 @@ When you're deleting a service instance, be aware of the following:
 
 ## Manage access with Azure RBAC
 
-[Azure role-based access control (Azure RBAC)](../../role-based-access-control/permissions-reference) for Microsoft Entra Connect Health provides access to users and groups other than Global Administrators. Azure RBAC assigns roles to the intended users and groups, and provides a mechanism to limit the Global Administrators within your directory.
+[Azure role-based access control (Azure RBAC)](../../role-based-access-control/permissions-reference.md) for Microsoft Entra Connect Health provides access to users and groups other than Global Administrators. Azure RBAC assigns roles to the intended users and groups, and provides a mechanism to limit the Global Administrators within your directory.
 
 ### Roles
 
@@ -160,7 +160,7 @@ To manage access for an individual service instance, open the service and select
 
 The IAM page lets you check existing access, review role assignments and roles, or create an assignment at the selected Connect Health scope.
 
-[![Screenshot of the Connect Health role-based access control page with callouts for adding an assignment, reviewing role information, and granting access at the current scope.](media/how-to-connect-health-operations/connect-health-role-based-access-control.png)](media/how-to-connect-health-operations/connect-health-role-based-access-control.png#lightbox)
+[![Screenshot of the Connect Health role-based access control page with callouts for adding an assignment, reviewing role information, and granting access at the current scope.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-operations/connect-health-role-based-access-control.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-health-operations/connect-health-role-based-access-control.png#lightbox)
 
 #### Step 2: Add users and groups, and assign roles
 

@@ -35,7 +35,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial for bulk inviting B2B collaboration users - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 If you use Microsoft Entra B2B collaboration to work with external partners, you can invite multiple guest users to your organization at the same time via the portal or PowerShell. In this tutorial, you learn how to use PowerShell to send bulk invitations to external users. Specifically, you do the following:
 
@@ -87,7 +87,7 @@ In Microsoft Excel, create a CSV file with the list of invitee usernames and ema
 
 For example, create a worksheet in the following format:
 
-![Screenshot that shows the csv file columns of Name and InvitedUserEmailAddress.](media/tutorial-bulk-invite/addusersexcel.png)
+![Screenshot that shows the csv file columns of Name and InvitedUserEmailAddress.](https://learn.microsoft.com/en-us/entra/external-id/media/tutorial-bulk-invite/addusersexcel.png)
 
 Save the file as **C:\BulkInvite\Invitations.csv**.
 
@@ -128,7 +128,7 @@ foreach ($email in $invitations) {
 
 The script sends an invitation to the email addresses in the *invitations.csv* file. You see output similar to the following for each user:
 
-![Screenshot that shows PowerShell output that includes pending user acceptance.](media/tutorial-bulk-invite/b2bbulkimport.png)
+![Screenshot that shows PowerShell output that includes pending user acceptance.](https://learn.microsoft.com/en-us/entra/external-id/media/tutorial-bulk-invite/b2bbulkimport.png)
 
 ## Verify users exist in the directory
 

@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - EasySSO for Confluence single sign-on (SSO) enabled subscription.
 
@@ -64,12 +64,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of EasySSO for Confluence into Microsoft Entra ID, you need to add EasySSO for Confluence from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **EasySSO for Confluence** in the search box.
 4. Select **EasySSO for Confluence** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for EasySSO for Confluence
 
@@ -88,12 +88,12 @@ To configure and test Microsoft Entra SSO with EasySSO for Confluence, perform t
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **EasySSO for Confluence** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, enter the values for the following fields:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<server-base-url>/plugins/servlet/easysso/saml`
@@ -108,7 +108,7 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign-on URL. Contact [EasySSO support team](mailto:support@techtime.co.nz) to get these values if in doubt. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. EasySSO for Confluence application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 8. In addition to above, EasySSO for Confluence application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -122,28 +122,28 @@ Follow these steps to enable Microsoft Entra SSO.
     In case your Microsoft Entra users have **sAMAccountName** configured you would have to map **urn:oid:0.9.2342.19200300.100.1.1** onto **sAMAccountName** attribute.
 9. On the **Set up single sign-on with SAML** page, In the **SAML Signing Certificate** section, select **Download** links for **Certificate (Base64)** or **Federation Metadata XML** options and save either or all to your computer. You need it later to configure Confluence EasySSO.
 
-    ![The Certificate download link](media/easysso-for-confluence-tutorial/certificate.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/easysso-for-confluence-tutorial/certificate.png)
 
     If you plan to perform EasySSO for Confluence configuration manually with certificate, you also need to copy **Login URL** and **Microsoft Entra Identifier** from the section below and save those on your computer.
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure EasySSO for Confluence SSO
 
 1. In a different web browser window, sign in to your EasySSO for Confluence company site as an administrator and navigate to the **Manage Apps** section.
 
-    ![Manage Apps](media/easysso-for-confluence-tutorial/confluence-admin-1.png)
+    ![Manage Apps](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/easysso-for-confluence-tutorial/confluence-admin-1.png)
 2. On the left side locate **EasySSO** and select it. Then select **Configure** button.
 
-    ![Easy SSO](media/easysso-for-confluence-tutorial/confluence-admin-2.png)
+    ![Easy SSO](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/easysso-for-confluence-tutorial/confluence-admin-2.png)
 3. Select **SAML** option. This will take you to SAML configuration section.
 
-    ![SAML](media/easysso-for-confluence-tutorial/confluence-admin-3.png)
+    ![SAML](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/easysso-for-confluence-tutorial/confluence-admin-3.png)
 4. Select **Certificates** tab on the top and you be presented with the following screen:
 
-    ![Metadata URL](media/easysso-for-confluence-tutorial/confluence-admin-4.png)
+    ![Metadata URL](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/easysso-for-confluence-tutorial/confluence-admin-4.png)
 5. Now, locate **Certificate (Base64)** or **Metadata File** you have saved in the earlier steps of **Microsoft Entra SSO** configuration. You have following options on how to proceed:
 
     a. Use the App Federation **Metadata File** you downloaded to local file on your computer. Select **Upload** radio button and follow the upload file dialog specific to your operating system
@@ -158,7 +158,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 6. Select **Save** button on the bottom of the page. You see the content of the Metadata or Certificate files is parsed into the configuration fields. EasySSO for Confluence configuration is complete.
 7. For the best testing experience, navigate to **Look & Feel** tab and check the **SAML Login Button** option on. This will enable separate button on the Confluence login screen specifically to test your Microsoft Entra SAML integration end to end. You can leave this button on and configure its placement, color and translation for production mode, too.
 
-    ![Look &amp; Feel](media/easysso-for-confluence-tutorial/confluence-admin-5.png)
+    ![Look &amp; Feel](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/easysso-for-confluence-tutorial/confluence-admin-5.png)
 
     Note
 
@@ -170,7 +170,7 @@ In this section, a user called Britta Simon is created in Confluence. EasySSO fo
 
 However, if you don't wish to enable automatic user provisioning on the user first login, users must exist in backend User Directories the Confluence instance make use of, such as LDAP or Atlassian Crowd.
 
-![User provisioning](media/easysso-for-confluence-tutorial/confluence-admin-6.png)
+![User provisioning](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/easysso-for-confluence-tutorial/confluence-admin-6.png)
 
 ## Test SSO
 
@@ -184,13 +184,13 @@ When you select the EasySSO for Confluence tile in the My Apps, you should be au
 
 In this section, you test your Microsoft Entra single sign-on configuration using Confluence **SAML Login** button.
 
-![User SAML login](media/easysso-for-confluence-tutorial/confluence-admin-7.png)
+![User SAML login](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/easysso-for-confluence-tutorial/confluence-admin-7.png)
 
 This scenario presumes you have enabled **SAML Login Button** in **Look & Feel** tab in your Confluence EasySSO configuration page (see above). Open your Confluence login URL in browser incognito mode to avoid any interference with your existing sessions. Select **SAML Login** button and you get redirected to Microsoft Entra user authentication flow. Once successfully completed you be redirected back to your Confluence instance as authenticated user via SAML.
 
 There's a possibility you may encounter the following screen after getting redirected back from Microsoft Entra ID
 
-![EasySSO failure screen](media/easysso-for-confluence-tutorial/confluence-admin-8.png)
+![EasySSO failure screen](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/easysso-for-confluence-tutorial/confluence-admin-8.png)
 
 In this case you have to follow the [instructions on this page](https://techtime.co.nz/display/TECHTIME/EasySSO+How+to+get+the+logs#EasySSOHowtogetthelogs-RETRIEVINGTHELOGS) to get access to **atlassian-confluence.log** file. Details of the error is available by the reference ID found on EasySSO error page.
 

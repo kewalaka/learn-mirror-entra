@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Reconciliation is an identity governance capability that helps ensure access to applications, groups, and directories stays aligned with your governance policies.
 
-In Microsoft Entra ID Governance, [access policies](identity-governance-applications-define) define who should have access to resources through access packages and entitlement management assignments. Changes can still occur outside those policies when administrators assign users directly to groups, when application owners create local accounts, or when scripts modify directory permissions. Reconciliation helps administrators understand where access is out of alignment, prevent drift where enforcement is available, and determine how to bring access back under governance.
+In Microsoft Entra ID Governance, [access policies](identity-governance-applications-define.md) define who should have access to resources through access packages and entitlement management assignments. Changes can still occur outside those policies when administrators assign users directly to groups, when application owners create local accounts, or when scripts modify directory permissions. Reconciliation helps administrators understand where access is out of alignment, prevent drift where enforcement is available, and determine how to bring access back under governance.
 
 ## Access drift
 
@@ -72,7 +72,7 @@ Account discovery evaluates target applications to find existing user accounts c
 - **Unassigned users**: Accounts that match a Microsoft Entra ID user who isn't currently assigned to the application.
 - **Assigned users**: Accounts that match a Microsoft Entra ID user who is assigned and managed by the provisioning service.
 
-Categorizing discovered accounts helps administrators onboard unmanaged accounts into governance workflows or remove obsolete access. For details on configuring account discovery, see [Discover identities in target applications with account discovery](../identity/app-provisioning/how-to-account-discovery).
+Categorizing discovered accounts helps administrators onboard unmanaged accounts into governance workflows or remove obsolete access. For details on configuring account discovery, see [Discover identities in target applications with account discovery](../identity/app-provisioning/how-to-account-discovery.md).
 
 ### Access package drift detection
 
@@ -82,7 +82,7 @@ Access package drift detection evaluates entitlement management policies against
 - Applications with application role assignments that lack a corresponding access package assignment.
 - Active access package assignments where the expected group membership or application assignment is missing.
 
-Administrators can review drift summaries in the Microsoft Entra admin center or export detailed reports for tenant-wide analysis. To learn how to review drift reports, see [View reports and logs in entitlement management](entitlement-management-reports#view-access-package-drift).
+Administrators can review drift summaries in the Microsoft Entra admin center or export detailed reports for tenant-wide analysis. To learn how to review drift reports, see [View reports and logs in entitlement management](entitlement-management-reports.md#view-access-package-drift).
 
 ## Enforcement and remediation capabilities
 
@@ -101,4 +101,4 @@ When group enforcement is configured:
 - Unauthorized modifications to marked groups are blocked in Enforced mode or logged in Audit mode.
 - Changes to designated groups must originate from the Microsoft Entra provisioning service.
 
-Preventing direct modifications eliminates drift for protected on-premises groups. For configuration requirements, see [Configure Active Directory group enforcement in Microsoft Entra Cloud Sync](../identity/hybrid/cloud-sync/how-to-ad-group-enforcement).
+Preventing direct modifications eliminates drift for protected on-premises groups. For configuration requirements, see [Configure Active Directory group enforcement in Microsoft Entra Cloud Sync](../identity/hybrid/cloud-sync/how-to-active-directory-object-enforcement.md).

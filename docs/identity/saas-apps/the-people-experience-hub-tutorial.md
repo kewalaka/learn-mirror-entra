@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - The People Experience Hub single sign-on (SSO) enabled subscription.
 
@@ -67,12 +67,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of The People Experience Hub into Microsoft Entra ID, you need to add The People Experience Hub from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **The People Experience Hub** in the search box.
 4. Select **The People Experience Hub** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for The People Experience Hub
 
@@ -91,12 +91,12 @@ To configure and test Microsoft Entra SSO with The People Experience Hub, perfor
 
 Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin center.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **The People Experience Hub** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows how to edit Basic SAML Configuration.](common/edit-urls.png)
+    ![Screenshot shows how to edit Basic SAML Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** textbox, type the URL: `https://app.pxhub.io`
@@ -111,24 +111,24 @@ Follow these steps to enable Microsoft Entra SSO in the Microsoft Entra admin ce
     These values aren't real. Update these values with the actual Reply URL and Sign on URL. Contact [The People Experience Hub support team](mailto:it@pxhub.io) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section in the Microsoft Entra admin center.
 7. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![Screenshot shows the Certificate download link](common/certificatebase64.png)
+    ![Screenshot shows the Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. On the **Set up The People Experience Hub** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Screenshot shows to copy configuration appropriate URL.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration appropriate URL.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure The People Experience Hub SSO
 
 1. Log in to The People Experience Hub company site as an administrator.
 2. Go to **Admin Settings** &gt; **Integrations** &gt; **Single Sign-On** and select **Manage**.
 
-    ![Screenshot shows settings of the configuration.](media/the-people-experience-hub-tutorial/settings.png)
+    ![Screenshot shows settings of the configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/the-people-experience-hub-tutorial/settings.png)
 3. In the **SAML 2.0 Single sign-on** page, perform the following steps:
 
-    ![Screenshot shows configuration of the page.](media/the-people-experience-hub-tutorial/values.png)
+    ![Screenshot shows configuration of the page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/the-people-experience-hub-tutorial/values.png)
 
     1. **Enable SAML 2.0 Single sign-on** toggle on.
     2. Copy **EntityID** value, paste this value into the **Identifier** textbox in the **Basic SAML Configuration** section in Microsoft Entra admin center.
@@ -143,10 +143,10 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 1. In a different web browser window, sign into The People Experience Hub website as an administrator.
 2. Navigate to **Admin Settings** &gt; **Users** and select **Create**.
 
-    ![Screenshot shows how to create users in application.](media/the-people-experience-hub-tutorial/create.png)
+    ![Screenshot shows how to create users in application.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/the-people-experience-hub-tutorial/create.png)
 3. In the **Create a new admin users** section, perform the following steps:
 
-    ![Screenshot shows how to create new users in the page.](media/the-people-experience-hub-tutorial/details.png)
+    ![Screenshot shows how to create new users in the page.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/the-people-experience-hub-tutorial/details.png)
 
     1. In the **Email** textbox, enter a valid email address of the user.
     2. In the **First Name** textbox, enter the first name of the user.

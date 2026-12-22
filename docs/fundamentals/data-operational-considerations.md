@@ -59,7 +59,7 @@ Microsoft personnel can execute operations only from a secure access workstation
 
 Physical access to servers that comprise the Microsoft Entra service, and access to Microsoft Entra back-end systems, is restricted by Azure facility, premises, and physical security. Microsoft Entra customers have no access to physical assets or locations, therefore they can't bypass the logical role-based access control (RBAC) policy checks. Personnel with operator access are authorized to run approved workflows for maintenance.
 
-Learn more: [Azure facilities, premises, and physical security](/en-us/azure/security/fundamentals/physical-security)
+Learn more: [Azure facilities, premises, and physical security](https://learn.microsoft.com/en-us/azure/security/fundamentals/physical-security)
 
 ## Change control process
 
@@ -69,4 +69,4 @@ To roll out changes to the service across datacenters, the Microsoft Entra team 
 
 - [Microsoft Service Trust Documents](https://servicetrust.microsoft.com/Documents/TrustDocuments)
 - [Microsoft Azure Trusted Cloud](https://azure.microsoft.com/explore/trusted-cloud/)
-- [Microsoft 365 data locations](/en-us/microsoft-365/enterprise/o365-data-locations)
+- [Microsoft 365 data locations](https://learn.microsoft.com/en-us/microsoft-365/enterprise/o365-data-locations)

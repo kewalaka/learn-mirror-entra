@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # On-premises password writeback with self-service password reset - Microsoft Entra ID
 
-Microsoft Entra self-service password reset (SSPR) lets users reset their passwords in the cloud. For users managed in on-premises Active Directory Domain Services (AD DS) and synchronized to Microsoft Entra ID, password writeback sends supported password resets and changes from Microsoft Entra ID to AD DS in real time. Use [Microsoft Entra Connect](../hybrid/whatis-hybrid-identity) or [Microsoft Entra Cloud Sync](tutorial-enable-cloud-sync-sspr-writeback) for this flow.
+Microsoft Entra self-service password reset (SSPR) lets users reset their passwords in the cloud. For users managed in on-premises Active Directory Domain Services (AD DS) and synchronized to Microsoft Entra ID, password writeback sends supported password resets and changes from Microsoft Entra ID to AD DS in real time. Use [Microsoft Entra Connect](../hybrid/whatis-hybrid-identity.md) or [Microsoft Entra Cloud Sync](tutorial-enable-cloud-sync-sspr-writeback.md) for this flow.
 
 Important
 
@@ -44,17 +44,17 @@ This conceptual article explains to an administrator how self-service password r
 
 If your IT team hasn't enabled the ability to reset your own password, reach out to your helpdesk for additional assistance.
 
-Cloud-managed users provisioned from Microsoft Entra ID to AD use the same Cloud Sync password writeback component. See [Configure password writeback for Microsoft Entra ID users provisioned to AD](../hybrid/cloud-sync/how-to-configure-password-writeback) for guidance on that flow.
+Cloud-managed users provisioned from Microsoft Entra ID to AD use the same Cloud Sync password writeback component. See [Configure password writeback for Microsoft Entra ID users provisioned to AD](../hybrid/cloud-sync/how-to-configure-password-writeback.md) for guidance on that flow.
 
 For AD-managed users synchronized to Microsoft Entra ID, password writeback is supported with the following hybrid identity models:
 
-- [Password hash synchronization](../hybrid/connect/how-to-connect-password-hash-synchronization)
-- [Pass-through authentication](../hybrid/connect/how-to-connect-pta)
-- [Active Directory Federation Services](../hybrid/connect/how-to-connect-fed-management)
+- [Password hash synchronization](../hybrid/connect/how-to-connect-password-hash-synchronization.md)
+- [Pass-through authentication](../hybrid/connect/how-to-connect-pta.md)
+- [Active Directory Federation Services](../hybrid/connect/how-to-connect-fed-management.md)
 
 Note
 
-SSPR with password writeback is supported for users in [password hash synchronization (PHS) staged rollout](../hybrid/connect/how-to-connect-staged-rollout#supported-scenarios) when you use [Microsoft Entra Cloud Sync](tutorial-enable-cloud-sync-sspr-writeback). Password writeback through Microsoft Entra Connect Sync isn't supported for users in staged rollout.
+SSPR with password writeback is supported for users in [password hash synchronization (PHS) staged rollout](../hybrid/connect/how-to-connect-staged-rollout.md#supported-scenarios) when you use [Microsoft Entra Cloud Sync](tutorial-enable-cloud-sync-sspr-writeback.md). Password writeback through Microsoft Entra Connect Sync isn't supported for users in staged rollout.
 
 For users synchronized from AD to Microsoft Entra ID, password writeback provides the following features:
 
@@ -63,20 +63,20 @@ For users synchronized from AD to Microsoft Entra ID, password writeback provide
 - **Supports password changes from the access panel and Microsoft 365**: When federated or password hash synchronized users come to change their expired or non-expired passwords, those passwords are written back to AD DS.
 - **Supports password writeback when an admin resets them from the Microsoft Entra admin center**: When an admin resets a user's password in the [Microsoft Entra admin center](https://entra.microsoft.com), if that user is federated or password hash synchronized, the password is written back to on-premises. This functionality is currently not supported in the Office admin portal.
 - **Doesn't require any inbound firewall rules**: Password writeback uses an Azure Service Bus relay as an underlying communication channel. All communication is outbound over port 443.
-- **Supports side-by-side domain-level deployment** using [Microsoft Entra Connect](tutorial-enable-sspr-writeback) or [cloud sync](tutorial-enable-cloud-sync-sspr-writeback) to target different sets of users depending on their needs, including users who are in disconnected domains.
+- **Supports side-by-side domain-level deployment** using [Microsoft Entra Connect](tutorial-enable-sspr-writeback.md) or [cloud sync](tutorial-enable-cloud-sync-sspr-writeback.md) to target different sets of users depending on their needs, including users who are in disconnected domains.
 
 Note
 
-The on-premises service account that handles password write-back requests cannot change the passwords for users that belong to protected groups. Administrators can change their password in the cloud but they cannot use password write-back to reset a forgotten password for their on-premises user. For more information about protected groups, see [Protected accounts and groups in AD DS](/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory).
+The on-premises service account that handles password write-back requests cannot change the passwords for users that belong to protected groups. Administrators can change their password in the cloud but they cannot use password write-back to reset a forgotten password for their on-premises user. For more information about protected groups, see [Protected accounts and groups in AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory).
 
 To get started with SSPR writeback, complete either one or both of the following tutorials:
 
-- [Tutorial: Enable self-service password reset (SSPR) writeback](tutorial-enable-sspr-writeback)
-- [Tutorial: Enable Microsoft Entra Connect cloud sync self-service password reset writeback to an on-premises environment](tutorial-enable-cloud-sync-sspr-writeback)
+- [Tutorial: Enable self-service password reset (SSPR) writeback](tutorial-enable-sspr-writeback.md)
+- [Tutorial: Enable Microsoft Entra Connect cloud sync self-service password reset writeback to an on-premises environment](tutorial-enable-cloud-sync-sspr-writeback.md)
 
 ## Microsoft Entra Connect and cloud sync side-by-side deployment
 
-You can deploy Microsoft Entra Connect and cloud sync side-by-side in different domains to target different sets of users. This helps existing users continue to writeback password changes while adding the option in cases where users are in disconnected domains because of a company merger or split. Microsoft Entra Connect and cloud sync can be configured in different domains so users from one domain can use Microsoft Entra Connect while users in another domain use cloud sync. Cloud sync can also provide higher availability because it doesn't rely on a single instance of Microsoft Entra Connect. For a feature comparison between the two deployment options, see [Comparison between Microsoft Entra Connect and cloud sync](../hybrid/cloud-sync/connect-to-cloud-sync-decision-guide#comparison-between-microsoft-entra-connect-and-cloud-sync).
+You can deploy Microsoft Entra Connect and cloud sync side-by-side in different domains to target different sets of users. This helps existing users continue to writeback password changes while adding the option in cases where users are in disconnected domains because of a company merger or split. Microsoft Entra Connect and cloud sync can be configured in different domains so users from one domain can use Microsoft Entra Connect while users in another domain use cloud sync. Cloud sync can also provide higher availability because it doesn't rely on a single instance of Microsoft Entra Connect. For a feature comparison between the two deployment options, see [Comparison between Microsoft Entra Connect and cloud sync](../hybrid/cloud-sync/connect-to-cloud-sync-decision-guide.md#comparison-between-microsoft-entra-connect-and-cloud-sync).
 
 Note
 
@@ -164,7 +164,7 @@ The size of each of the message described previously is typically under 1 KB. Ev
 
 ## Supported writeback operations
 
-For AD-managed users synchronized to Microsoft Entra ID, passwords write back in the following situations. For Cloud Sync, see the [password operation support matrix](tutorial-enable-cloud-sync-sspr-writeback#password-operation-support-matrix).
+For AD-managed users synchronized to Microsoft Entra ID, passwords write back in the following situations. For Cloud Sync, see the [password operation support matrix](tutorial-enable-cloud-sync-sspr-writeback.md#password-operation-support-matrix).
 
 - **Supported end-user operations**
 
@@ -177,7 +177,7 @@ For AD-managed users synchronized to Microsoft Entra ID, passwords write back in
     - Any administrator self-service force change password operation, for example, password expiration.
     - Any administrator self-service password reset that originates from the [password reset portal](https://passwordreset.microsoftonline.com).
     - Any administrator-initiated end-user password reset from the Microsoft Entra admin center.
-    - Any administrator-initiated end-user password reset from the [Microsoft Graph API](/en-us/graph/api/authenticationmethod-resetpassword).
+    - Any administrator-initiated end-user password reset from the [Microsoft Graph API](https://learn.microsoft.com/en-us/graph/api/authenticationmethod-resetpassword).
 
 ## Unsupported writeback operations
 

@@ -37,24 +37,24 @@ Managed identities for Azure resources provide Azure services with an identity i
 
 Note
 
-The tokens your application receives are cached by the underlying infrastructure. This means that any changes to the managed identity's roles can take significant time to process. For more information, see [Limitation of using managed identities for authorization](managed-identity-best-practice-recommendations#limitation-of-using-managed-identities-for-authorization).
+The tokens your application receives are cached by the underlying infrastructure. This means that any changes to the managed identity's roles can take significant time to process. For more information, see [Limitation of using managed identities for authorization](managed-identity-best-practice-recommendations.md#limitation-of-using-managed-identities-for-authorization).
 
-In this article, you'll learn how to assign a managed identity to an application role exposed by another application using the [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/overview) or [Azure CLI](/en-us/cli/azure/what-is-azure-cli).
+In this article, you'll learn how to assign a managed identity to an application role exposed by another application using the [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview) or [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/what-is-azure-cli).
 
 ## Prerequisites
 
-- If you're unfamiliar with managed identities for Azure resources, see [Managed identity for Azure resources overview](overview).
-- Review the [difference between a system-assigned and user-assigned managed identity](/en-us/azure/logic-apps/authenticate-with-managed-identity).
+- If you're unfamiliar with managed identities for Azure resources, see [Managed identity for Azure resources overview](overview.md).
+- Review the [difference between a system-assigned and user-assigned managed identity](https://learn.microsoft.com/en-us/azure/logic-apps/authenticate-with-managed-identity).
 - If you don't already have an Azure account, [sign up for a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before continuing.
 
 ## Assign a managed identity access to another application's app role using PowerShell
 
 To run the example scripts, you have two options:
 
-- Use the [Azure Cloud Shell](/en-us/azure/cloud-shell/overview), which you can open using the **Try It** button on the top-right corner of code blocks.
-- Run scripts locally by installing the latest version of the [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/get-started).
+- Use the [Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/overview), which you can open using the **Try It** button on the top-right corner of code blocks.
+- Run scripts locally by installing the latest version of the [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/get-started).
 
-1. Enable managed identity on an Azure resource, [such as an Azure VM](how-to-configure-managed-identities).
+1. Enable managed identity on an Azure resource, [such as an Azure VM](how-to-configure-managed-identities.md).
 2. Find the object ID of the managed identity's service principal.
 
     **For a system-assigned managed identity**, you can find the object ID on the Azure portal on the resource's **Identity** page. You can also use the following PowerShell script to find the object ID. You'll need the resource ID of the resource you created in step 1, which is available in the Azure portal on the resource's **Properties** page.
@@ -70,7 +70,7 @@ To run the example scripts, you have two options:
     $userManagedIdentityResourceId = '/subscriptions/{my subscription ID}/resourceGroups/{my resource group name}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{my managed identity name}'
     (Get-AzResource -ResourceId $userManagedIdentityResourceId).Properties.PrincipalId
     ```
-3. [Create a new application registration](/en-us/entra/identity-platform/quickstart-register-app) to represent the service that you want your managed identity to send a request to.
+3. [Create a new application registration](../../identity-platform/quickstart-register-app.md) to represent the service that you want your managed identity to send a request to.
 
     - If the API or service that exposes the app role grant to the managed identity already has a service principal in your Microsoft Entra tenant, skip this step. For example, in the case that you want to grant the managed identity access to the Microsoft Graph API.
 4. Find the object ID of the service application's service principal. You can find this using the [Microsoft Entra admin center](https://entra.microsoft.com/).
@@ -86,7 +86,7 @@ To run the example scripts, you have two options:
     Note
 
     Display names for applications aren't unique, so you should verify that you obtain the correct application's service principal.
-5. Add an [app role](../../identity-platform/howto-add-app-roles-in-apps) to the application you created in the previous step. You can then create the role using the Azure portal or by using Microsoft Graph. For example, you could add an app role by running the following query in [Graph explorer](https://developer.microsoft.com/graph/graph-explorer):
+5. Add an [app role](../../identity-platform/howto-add-app-roles-in-apps.md) to the application you created in the previous step. You can then create the role using the Azure portal or by using Microsoft Graph. For example, you could add an app role by running the following query in [Graph explorer](https://developer.microsoft.com/graph/graph-explorer):
 
     ```http
     PATCH /applications/{id}/

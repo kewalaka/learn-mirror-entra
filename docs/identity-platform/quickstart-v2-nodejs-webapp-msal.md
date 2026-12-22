@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 Welcome! This probably isn't the page you were expecting. While we work on a fix, this link should take you to the right article:
 
 > 
-> [Quickstart: Add authentication to a Node.js web app with MSAL Node](quickstart-web-app-nodejs-sign-in)
+> [Quickstart: Add authentication to a Node.js web app with MSAL Node](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-web-app-nodejs-sign-in)
 
 We apologize for the inconvenience and appreciate your patience while we work to get this resolved.
 
@@ -56,7 +56,7 @@ This quickstart uses the Microsoft Authentication Library for Node.js (MSAL Node
 
 For the code sample for this quickstart to work, you need to create a client secret and add the following reply URL: `http:/> /localhost:3000/redirect`.
 
-![Already configured](media/quickstart-v2-windows-desktop/green-check.png) Your application is configured with these &gt; attributes.
+![Already configured](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-v2-windows-desktop/green-check.png) Your application is configured with these &gt; attributes.
 
 #### Step 2: Download the project
 

@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft’s Microsoft Entra Verified ID (Microsoft Entra VC) service enables you to trust proofs of user identity without expanding your trust boundary. With Microsoft Entra VC, you create accounts or federate with another identity provider. When a solution implements a verification exchange using verifiable credentials, it enables applications to request credentials that aren't bound to a specific domain. This approach makes it easier to request and verify credentials at scale.
 
-If you haven’t already, review the [Microsoft Entra Verified ID architecture overview](introduction-to-verifiable-credentials-architecture). Also review [Plan your Microsoft Entra Verified ID issuance solution](plan-issuance-solution).
+If you haven’t already, review the [Microsoft Entra Verified ID architecture overview](introduction-to-verifiable-credentials-architecture.md). Also review [Plan your Microsoft Entra Verified ID issuance solution](plan-issuance-solution.md).
 
 ## Scope of guidance
 
@@ -45,13 +45,13 @@ This content covers the technical aspects of planning for a verifiable credentia
 
 Supporting technologies that aren't specific to verification solutions are out of scope. For example, websites are used in a verifiable credential verification solution but planning a website deployment isn't covered in detail.
 
-As you plan your verification solution, you must consider what business capability is being added or modified. You must also consider what IT capabilities can be reused, and what capabilities must be added to create the solution. Also consider what training is needed for the people involved in the business process and the people that support the end users and staff of the solution. These topics aren't covered in this content. For more information, review the [Microsoft Azure Well-Architected Framework](/en-us/azure/well-architected/).
+As you plan your verification solution, you must consider what business capability is being added or modified. You must also consider what IT capabilities can be reused, and what capabilities must be added to create the solution. Also consider what training is needed for the people involved in the business process and the people that support the end users and staff of the solution. These topics aren't covered in this content. For more information, review the [Microsoft Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/).
 
 ## Components of the solution
 
 As part of your plan for a verification solution, you must enable the interactions between the verifier, the subject, and the issuer. In this article, the terms relying party and verifier are used interchangeably. The following diagram shows the components of your verification architecture.
 
-![Diagram of the components of a verification solution.](media/plan-verification-solution/plan-verification-solution-architecture.png)
+![Diagram of the components of a verification solution.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-verification-solution/plan-verification-solution-architecture.png)
 
 ### Microsoft Entra Verified ID service
 
@@ -63,31 +63,31 @@ The service requires a Microsoft Entra tenant that provides an Identity and Acce
 
 ### Azure Key Vault
 
-![Diagram of the components of a verification solution with Azure Key Vault highlighted.](media/plan-verification-solution/plan-verification-solution-key-vault.png)
+![Diagram of the components of a verification solution with Azure Key Vault highlighted.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-verification-solution/plan-verification-solution-key-vault.png)
 
 The Azure Key Vault service stores your verifier keys, which are generated when you enable the Microsoft Entra Verified ID issuance service. The keys are used to provide message security. Each verifier has a single key set used for signing, updating, and recovering VCs. Verified ID uses this key set each time you service a verification request. Microsoft key set currently uses Elliptic Curve Cryptography (ECC) [SECP256k1](https://en.bitcoin.it/wiki/Secp256k1). Other cryptographic signature schemas adopted by the broader DID community are also being evaluated.
 
 ### Request Service API
 
-![Diagram of the components of a verification solution with request Service API highlighted.](media/plan-verification-solution/plan-verification-solution-apis.png)
+![Diagram of the components of a verification solution with request Service API highlighted.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-verification-solution/plan-verification-solution-apis.png)
 
 Application programming interfaces (APIs) provide developers a method to abstract interactions between components of the solution to execute verification operations.
 
 ### Trust system
 
-![Diagram of the components of a verification solution with the trust system highlighted.](media/plan-verification-solution/plan-verification-solution-ion.png)
+![Diagram of the components of a verification solution with the trust system highlighted.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-verification-solution/plan-verification-solution-ion.png)
 
 Microsoft Entra Verified ID currently supports [DID Web](https://w3c-ccg.github.io/did-method-web/) as a trust system, where the DID document is hosted on the issuers webserver.
 
 ### Microsoft Authenticator application
 
-![Diagram of the components of a verification solution with Microsoft Authenticator application highlighted.](media/plan-verification-solution/plan-verification-solution-authenticator.png)
+![Diagram of the components of a verification solution with Microsoft Authenticator application highlighted.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-verification-solution/plan-verification-solution-authenticator.png)
 
 **Microsoft Authenticator** is the mobile application. **Authenticator** orchestrates the interactions between the user, the Microsoft Entra VC service and the contract used to issue VCs. It acts as a digital wallet in which the holder of the VC stores the VC, including the private key of the subject of the VC. **Authenticator** is also the mechanism used to present VCs for verification.
 
 ### Relying party (RP)
 
-![Diagram of the components of a verification solution with Relying party components highlighted.](media/plan-verification-solution/plan-verification-solution-relying-party.png)
+![Diagram of the components of a verification solution with Relying party components highlighted.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-verification-solution/plan-verification-solution-relying-party.png)
 
 #### Web front end
 
@@ -105,7 +105,7 @@ The following are examples of designs to satisfy specific use cases. The first i
 
 Verifiable credentials can be used to enable faster onboarding by replacing some human interactions. VCs can be used to onboard employees, students, citizens, or others to access services. For example, rather than an employee needing to go to a central office to activate an employee badge, they can use a VC to verify their identity to activate a badge that is delivered to them remotely. Rather than a citizen receiving a code they must redeem to access governmental services, they can use a VC to prove their identity and gain access.
 
-![Diagram showing the account onboarding scenario.](media/plan-verification-solution/plan-verification-solution-onboarding.png)
+![Diagram showing the account onboarding scenario.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-verification-solution/plan-verification-solution-onboarding.png)
 
 #### Other elements
 
@@ -131,13 +131,13 @@ Verifiable credentials can be used to enable faster onboarding by replacing some
 
     - To create a new user in Microsoft Entra ID, the RP website can use a service principal that is granted the MS Graph scope of `User.ReadWrite.All` to create users, and the scope `UserAuthenticationMethod.ReadWrite.All` to reset their authentication method.
     - To invite users to Microsoft Entra ID using B2B collaboration, the RP website can use a service principal that is granted the MS Graph scope of `User.Invite.All` to create invitations.
-    - If your RP is running in Azure, use Managed Identities to call Microsoft Graph. Using managed identities removes the risks of managing service principal credentials in code or configuration files. To learn more about Managed identities, go to [Managed identities for Azure resources.](../identity/managed-identities-azure-resources/overview)
+    - If your RP is running in Azure, use Managed Identities to call Microsoft Graph. Using managed identities removes the risks of managing service principal credentials in code or configuration files. To learn more about Managed identities, go to [Managed identities for Azure resources.](../identity/managed-identities-azure-resources/overview.md)
 
 ### Accessing high-value applications inside organizations
 
 Verifiable credentials can be used as other proof to access to sensitive applications inside the organization. For example, VCs can also be used to provide employees with access to line-of-business applications based on achieving specific criteria, such as a certification.
 
-![Diagram of the components of a verification solution with other elements included.](media/plan-verification-solution/plan-verification-solution-inside-trust-boundary-access.png)
+![Diagram of the components of a verification solution with other elements included.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-verification-solution/plan-verification-solution-inside-trust-boundary-access.png)
 
 #### Other elements
 
@@ -165,7 +165,7 @@ Verifiable credentials can also be used by relying parties that want to grant ac
 
 The decentralized nature of verifiable credentials enables this scenario without establishing federation relationships.
 
-![Diagram of the components of a verification solution showing that access is taking place from outside of the trust boundary.](media/plan-verification-solution/plan-verification-solution-outside-trust-boundary-access.png)
+![Diagram of the components of a verification solution showing that access is taking place from outside of the trust boundary.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-verification-solution/plan-verification-solution-outside-trust-boundary-access.png)
 
 #### Other elements
 
@@ -192,7 +192,7 @@ Note
 
 While the scenario described in this section is specific to recovering Microsoft Entra accounts, this approach can also be used to recover accounts in other systems.
 
-![Diagram of the components of a verification solution showing the account recovery scenario.](media/plan-verification-solution/plan-verification-solution-account-recovery.png)
+![Diagram of the components of a verification solution showing the account recovery scenario.](https://learn.microsoft.com/en-us/entra/verified-id/media/plan-verification-solution/plan-verification-solution-account-recovery.png)
 
 #### Other elements
 
@@ -217,7 +217,7 @@ Similarly, you can use a VC to generate a temporary access pass that allows user
 **Interaction with Microsoft Entra ID**: The service-to-service communication between the web front end and Microsoft Entra ID must be secured as a highly privileged system because it can reset employees’ credentials. Grant the web front end the least privileged roles possible. Some examples include:
 
 - Grant the RP website the ability to use a service principal granted the MS Graph scope `UserAuthenticationMethod.ReadWrite.All` to reset authentication methods. Don’t grant `User.ReadWrite.All`, which enables the ability to create and delete users.
-- If your RP is running in Azure, use Managed Identities to call Microsoft Graph. Managed Identities removes the risks around managing service principal credentials in code or configuration files. For more information, see [Managed identities for Azure resources.](../identity/managed-identities-azure-resources/overview)
+- If your RP is running in Azure, use Managed Identities to call Microsoft Graph. Managed Identities removes the risks around managing service principal credentials in code or configuration files. For more information, see [Managed identities for Azure resources.](../identity/managed-identities-azure-resources/overview.md)
 
 ## Plan for identity management
 
@@ -259,16 +259,16 @@ The following items provide areas to consider when planning for performance:
 - The Microsoft Entra Verified ID issuance service is deployed in West Europe, North Europe, West US 2, and West Central US Azure regions. To limit latency, deploy your verification front end (website) and key vault in the closest region.
 - Model based on throughput:
 
-    - VC verification capacity is subject to [Azure Key Vault service limits](/en-us/azure/key-vault/general/service-limits).
+    - VC verification capacity is subject to [Azure Key Vault service limits](https://learn.microsoft.com/en-us/azure/key-vault/general/service-limits).
     - Each verification of a VC requires one Key Vault signature operation.
-    - You can't control throttling; however, review the [Azure Key Vault throttling guidance](/en-us/azure/key-vault/general/overview-throttling) to understand how throttling might affect performance.
+    - You can't control throttling; however, review the [Azure Key Vault throttling guidance](https://learn.microsoft.com/en-us/azure/key-vault/general/overview-throttling) to understand how throttling might affect performance.
 
 ## Plan for reliability
 
 To best plan for high availability and disaster recovery, consider the following items:
 
 - Microsoft Entra Verified ID service is deployed in the West Europe, North Europe, West US 2, and West Central US, Australia, and Japan Azure regions. Consider deploying your supporting web servers and supporting applications in one of those regions, specifically in the ones from which you expect most of your validation traffic to originate.
-- Review and incorporate best practices from [Azure Key Vault availability and redundancy](/en-us/azure/key-vault/general/disaster-recovery-guidance) as you design for your availability and redundancy goals.
+- Review and incorporate best practices from [Azure Key Vault availability and redundancy](https://learn.microsoft.com/en-us/azure/key-vault/general/disaster-recovery-guidance) as you design for your availability and redundancy goals.
 
 ## Plan for security
 
@@ -277,7 +277,7 @@ As you're designing for security, consider the following:
 - All relying parties (RPs) in a single tenant have the same trust boundary since they share the same DID.
 - Define a dedicated service principal for a website accessing the Key Vault.
 - Only the Microsoft Entra Verified ID service and the website service principals should have permissions to use Key Vault to sign messages with the private key.
-- Don't assign any human identity administrative permissions to the Key Vault. For more information on Key Vault best practices, see [Azure Security Baseline for Key Vault](/en-us/security/benchmark/azure/baselines/key-vault-security-baseline).
+- Don't assign any human identity administrative permissions to the Key Vault. For more information on Key Vault best practices, see [Azure Security Baseline for Key Vault](https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/key-vault-security-baseline).
 - Review [Securing Azure environments with Microsoft Entra ID](https://azure.microsoft.com/resources/securing-azure-environments-with-azure-active-directory/) for best practices for managing the supporting services for your solution.
 - Mitigate spoofing risks by:
 
@@ -298,8 +298,8 @@ As part of your operational planning, consider monitoring the following:
 - **For reliability and dependencies**:
 
     - Monitor underlying dependencies used by the verification solution.
-    - Follow [Azure Key Vault monitoring and alerting](/en-us/azure/key-vault/general/alert).
+    - Follow [Azure Key Vault monitoring and alerting](https://learn.microsoft.com/en-us/azure/key-vault/general/alert).
 - **For security**:
 
-    - Enable logging for Key Vault to track signing operations, and to monitor and alert on configuration changes. Refer to [How to enable Key Vault logging](/en-us/azure/key-vault/general/howto-logging) for more information.
+    - Enable logging for Key Vault to track signing operations, and to monitor and alert on configuration changes. Refer to [How to enable Key Vault logging](https://learn.microsoft.com/en-us/azure/key-vault/general/howto-logging) for more information.
     - Archive logs in a security information and event management (SIEM) systems, such as [Microsoft Sentinel](https://azure.microsoft.com/services/azure-sentinel/) for long-term retention.

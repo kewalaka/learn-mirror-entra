@@ -39,8 +39,8 @@ Microsoft Entra ID integrates with several non-Microsoft services to provision u
 
 Two other activity logs are also available to help monitor the health of your tenant:
 
-- **[Sign-ins](concept-sign-ins)** – Information about sign-ins and how your resources are used by your users.
-- **[Audit](concept-audit-logs)** – Information about changes applied to your tenant such as users and group management or updates applied to your tenant’s resources.
+- **[Sign-ins](concept-sign-ins.md)** – Information about sign-ins and how your resources are used by your users.
+- **[Audit](concept-audit-logs.md)** – Information about changes applied to your tenant such as users and group management or updates applied to your tenant’s resources.
 
 This article gives you an overview of the logs that capture user provisioning through non-Microsoft services.
 
@@ -60,14 +60,14 @@ Entries in the provisioning logs are system generated and can't be changed or de
 
 The logs display the identity, action taken, source system, target system, and the status of the provisioning event. Other columns can be added for further troubleshooting, but the following details are standard.
 
-[![Screenshot of the provisioning logs showing a variety of details.](media/concept-provisioning-logs/provisioning-logs.png)](media/concept-provisioning-logs/provisioning-logs-expanded.png#lightbox)
+[![Screenshot of the provisioning logs showing a variety of details.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-provisioning-logs/provisioning-logs.png)](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-provisioning-logs/provisioning-logs-expanded.png#lightbox)
 
 - **Identity**: The display name and source ID of the identity being provisioned appear in this column.
 - **Action**: Possible values include Create, Update, Delete, Disable, StagedDelete, and Other.
     - Examples of Other include if the source and target system details already match, so no change was made.
 - **Source System** and **Target System**: Paired together, these details show which system the identity is coming from and where it's being provisioned.
 - **Status**: Possible values include Success, Failure, Skipped, and Warning.
-    - There are several scenarios that could trigger the Skipped status. For details on these scenarios, see [No users are being provisioned](../app-provisioning/application-provisioning-config-problem-no-users-provisioned)
+    - There are several scenarios that could trigger the Skipped status. For details on these scenarios, see [No users are being provisioned](../app-provisioning/application-provisioning-config-problem-no-users-provisioned.md)
 
 Select an item from the provisioning logs to see more details about this item, such as the steps taken to provision the user and tips for troubleshooting issues. The details are grouped into four tabs.
 
@@ -79,22 +79,22 @@ Select an item from the provisioning logs to see more details about this item, s
     - Evaluate the object before synchronization.
     - Provision the object (create, update, delete, or disable).
 
-    ![Screenshot shows the provisioning steps on the Steps tab.](media/concept-provisioning-logs/steps.png)
+    ![Screenshot shows the provisioning steps on the Steps tab.](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/media/concept-provisioning-logs/steps.png)
 - **Troubleshooting & Recommendations**: If there was an error, this tab provides the error code and reason. In many cases, a detailed description of the error is provided. Review this information to understand the issue and follow the guidance provided to resolve it. Review the following troubleshooting articles:
 
-    - [Troubleshoot HR user creation issues](../app-provisioning/hr-user-creation-issues)
-    - [Troubleshoot HR user update issues](../app-provisioning/hr-user-update-issues)
-    - [Troubleshoot insufficient access rights error](../app-provisioning/insufficient-access-rights-error-troubleshooting)
+    - [Troubleshoot HR user creation issues](../app-provisioning/hr-user-creation-issues.md)
+    - [Troubleshoot HR user update issues](../app-provisioning/hr-user-update-issues.md)
+    - [Troubleshoot insufficient access rights error](../app-provisioning/insufficient-access-rights-error-troubleshooting.md)
 - **Modified Properties**: If there were changes, this tab shows the old value and the new value.
 - **Summary**: Provides an overview of what happened and identifiers for the object in the source and target systems.
 
 ## Using provisioning logs workbooks and Log Analytics
 
-With the querying and alerting capabilities of Log Analytics and workbooks, you can create custom reports and alerts. To get started, you need to [create a Log Analytics workspace](tutorial-configure-log-analytics-workspace#create-a-log-analytics-workspace). Once you have a workspace, you can stream your logs to that workspace, which allows you to query and analyze the data in Log Analytics and workbooks.
+With the querying and alerting capabilities of Log Analytics and workbooks, you can create custom reports and alerts. To get started, you need to [create a Log Analytics workspace](tutorial-configure-log-analytics-workspace.md#create-a-log-analytics-workspace). Once you have a workspace, you can stream your logs to that workspace, which allows you to query and analyze the data in Log Analytics and workbooks.
 
-For more information, see [Integrating provisioning logs with Azure Monitor logs](../app-provisioning/application-provisioning-log-analytics).
+For more information, see [Integrating provisioning logs with Azure Monitor logs](../app-provisioning/application-provisioning-log-analytics.md).
 
 There are two workbook templates available for provisioning logs:
 
 - **Provisioning Analysis** provides a high-level overview of the provisioning events in your tenant.
-- **Provisioning Insights** provides details on events related to syncing users from other sources so you can see analyze these events in one place. For more information, see [Provisioning insights workbook](../app-provisioning/provisioning-workbook).
+- **Provisioning Insights** provides details on events related to syncing users from other sources so you can see analyze these events in one place. For more information, see [Provisioning insights workbook](../app-provisioning/provisioning-workbook.md).

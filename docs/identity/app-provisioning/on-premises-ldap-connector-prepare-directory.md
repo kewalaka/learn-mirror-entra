@@ -34,13 +34,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Preparing for Microsoft Entra provisioning to Active Directory Lightweight Directory Services - Microsoft Entra ID
 
-The following documentation provides tutorial information demonstrating how to prepare an Active Directory Lightweight Directory Services (AD LDS) installation. This can be used as an example LDAP directory for troubleshooting or to demonstrate [how to provision users from Microsoft Entra ID into an LDAP directory](on-premises-ldap-connector-configure).
+The following documentation provides tutorial information demonstrating how to prepare an Active Directory Lightweight Directory Services (AD LDS) installation. This can be used as an example LDAP directory for troubleshooting or to demonstrate [how to provision users from Microsoft Entra ID into an LDAP directory](on-premises-ldap-connector-configure.md).
 
 ## Prepare the LDAP directory
 
-If you don't already have a directory server, the following information is provided to help create a test AD LDS environment. This setup uses PowerShell and the ADAMInstall.exe with an answers file. This document doesn't cover in-depth information on AD LDS. For more information, see [Active Directory Lightweight Directory Services](/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh831593%28v=ws.11%29).
+If you don't already have a directory server, the following information is provided to help create a test AD LDS environment. This setup uses PowerShell and the ADAMInstall.exe with an answers file. This document doesn't cover in-depth information on AD LDS. For more information, see [Active Directory Lightweight Directory Services](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh831593%28v=ws.11%29).
 
-If you already have AD LDS or another directory server, you can skip this content, and continue at the [Tutorial: ECMA Connector Host generic LDAP connector](on-premises-ldap-connector-configure) for installing and configuring the ECMA connector host.
+If you already have AD LDS or another directory server, you can skip this content, and continue at the [Tutorial: ECMA Connector Host generic LDAP connector](on-premises-ldap-connector-configure.md) for installing and configuring the ECMA connector host.
 
 ### Create an SSL certificate, a test directory and install AD LDS.
 
@@ -93,19 +93,19 @@ In order to enable SSL to work, you need to grant the NETWORK SERVICE read permi
 9. Select **Ok**.
 10. Ensure the Network service account has read and read & execute permissions and select **Apply** and **OK**.
 
-For more information, see [Configuring LDAP over SSL Requirements for AD LDS](/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/cc725767%28v=ws.10%29).
+For more information, see [Configuring LDAP over SSL Requirements for AD LDS](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-r2-and-2008/cc725767%28v=ws.10%29).
 
 ### Verify SSL connectivity with AD LDS
 
 Now that we have configured the certificate and granted the network service account permissions, test the connectivity to verify that it's working.
 
 1. Open Server Manager and select AD LDS.
-2. Right-select your instance of AD LDS and select ldp.exe from the pop-up. [![Screenshot that shows the Ldp tool location.](../../includes/media/app-provisioning-ldap/ldp-1.png)](../../includes/media/app-provisioning-ldap/ldp-1.png#lightbox)
+2. Right-select your instance of AD LDS and select ldp.exe from the pop-up. [![Screenshot that shows the Ldp tool location.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-ldap/ldp-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-ldap/ldp-1.png#lightbox)
 3. At the top of ldp.exe, select **Connection** and **Connect**.
 4. Enter the following information and select **OK**.
     - Server: APP3
     - Port: 636
-    - Place a check in the SSL box [![Screenshot that shows the Ldp tool connection configuration.](../../includes/media/app-provisioning-ldap/ldp-2.png)](../../includes/media/app-provisioning-ldap/ldp-2.png#lightbox)
+    - Place a check in the SSL box [![Screenshot that shows the Ldp tool connection configuration.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-ldap/ldp-2.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-ldap/ldp-2.png#lightbox)
 5. At the top, under **Connection** select **Bind**.
 6. Leave the defaults and select **OK**.
 7. You should now successfully bind to the instance.
@@ -120,11 +120,11 @@ Because on-going password sync is not a feature of on-premises LDAP provisioning
 
 1. On the server, select **Start**, **Run**, and then **gpedit.msc**
 2. On the **Local Group Policy editor**, navigate to Computer Configuration &gt; Windows Settings &gt; Security Settings &gt; Account Policies &gt; Password Policy
-3. On the right, double-select **Password must meet complexity requirements** and select **Disabled**. [![Screenshot of the complexity requirements setting.](../../includes/media/app-provisioning-ldap/local-1.png)](../../includes/media/app-provisioning-ldap/local-1.png#lightbox)
+3. On the right, double-select **Password must meet complexity requirements** and select **Disabled**. [![Screenshot of the complexity requirements setting.](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-ldap/local-1.png)](https://learn.microsoft.com/en-us/entra/includes/media/app-provisioning-ldap/local-1.png#lightbox)
 4. Select **Apply** and **Ok**
 5. Close the Local Group Policy editor
 
-Next, continue in the guidance to [provision users from Microsoft Entra ID into an LDAP directory](on-premises-ldap-connector-configure) to download and configure the provisioning agent.
+Next, continue in the guidance to [provision users from Microsoft Entra ID into an LDAP directory](on-premises-ldap-connector-configure.md) to download and configure the provisioning agent.
 
 ## Appendix A - Install AD LDS PowerShell script
 

@@ -40,15 +40,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Microsoft Entra seamless single sign-on (Microsoft Entra seamless SSO) automatically signs users in when they are on their corporate devices connected to your corporate network. When enabled, users don't need to type in their passwords to sign in to Microsoft Entra ID, and usually, even type in their usernames. This feature provides your users easy access to your cloud-based applications without needing any additional on-premises components.
 
-Seamless SSO can be combined with either the [Password Hash Synchronization](how-to-connect-password-hash-synchronization) or [Pass-through Authentication](how-to-connect-pta) sign-in methods. Seamless SSO is *not* applicable to Active Directory Federation Services (ADFS).
+Seamless SSO can be combined with either the [Password Hash Synchronization](how-to-connect-password-hash-synchronization.md) or [Pass-through Authentication](how-to-connect-pta.md) sign-in methods. Seamless SSO is *not* applicable to Active Directory Federation Services (ADFS).
 
-![Seamless single sign-on](media/how-to-connect-sso/sso1.png)
+![Seamless single sign-on](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-sso/sso1.png)
 
 ## SSO via primary refresh token vs. Seamless SSO
 
-For Windows 10, Windows Server 2016, and later versions, it’s recommended to use SSO via primary refresh token (PRT). For Windows 7 and Windows 8.1, it’s recommended to use Seamless SSO. Seamless SSO needs the user's device to be domain-joined, but it isn't used on Windows 10 [Microsoft Entra joined devices](../../devices/concept-directory-join) or [Microsoft Entra hybrid joined devices](../../devices/concept-hybrid-join). SSO on Microsoft Entra joined, Microsoft Entra hybrid joined, and Microsoft Entra registered devices works based on the [Primary Refresh Token (PRT)](../../devices/concept-primary-refresh-token)
+For Windows 10, Windows Server 2016, and later versions, it’s recommended to use SSO via primary refresh token (PRT). For Windows 7 and Windows 8.1, it’s recommended to use Seamless SSO. Seamless SSO needs the user's device to be domain-joined, but it isn't used on Windows 10 [Microsoft Entra joined devices](../../devices/concept-directory-join.md) or [Microsoft Entra hybrid joined devices](../../devices/concept-hybrid-join.md). SSO on Microsoft Entra joined, Microsoft Entra hybrid joined, and Microsoft Entra registered devices works based on the [Primary Refresh Token (PRT)](../../devices/concept-primary-refresh-token.md)
 
-SSO via PRT works once devices are registered with Microsoft Entra ID for Microsoft Entra hybrid joined, Microsoft Entra joined or personal registered devices via Add Work or School Account. For more information on how SSO works with Windows 10 using PRT, see: [Primary Refresh Token (PRT) and Microsoft Entra ID](../../devices/concept-primary-refresh-token)
+SSO via PRT works once devices are registered with Microsoft Entra ID for Microsoft Entra hybrid joined, Microsoft Entra joined or personal registered devices via Add Work or School Account. For more information on how SSO works with Windows 10 using PRT, see: [Primary Refresh Token (PRT) and Microsoft Entra ID](../../devices/concept-primary-refresh-token.md)
 
 ## Key benefits
 
@@ -57,7 +57,7 @@ SSO via PRT works once devices are registered with Microsoft Entra ID for Micros
     - Users don't have to enter their passwords repeatedly.
 - *Easy to deploy & administer*
     - No additional components needed on-premises to make this work.
-    - Works with any method of cloud authentication - [Password Hash Synchronization](how-to-connect-password-hash-synchronization) or [Pass-through Authentication](how-to-connect-pta).
+    - Works with any method of cloud authentication - [Password Hash Synchronization](how-to-connect-password-hash-synchronization.md) or [Pass-through Authentication](how-to-connect-pta.md).
     - Can be rolled out to some or all your users using Group Policy.
     - Register non-Windows 10 devices with Microsoft Entra ID without the need for any AD FS infrastructure. This capability needs you to use version 2.1 or later of the [workplace-join client](https://www.microsoft.com/download/details.aspx?id=53554).
 
@@ -71,7 +71,7 @@ SSO via PRT works once devices are registered with Microsoft Entra ID for Micros
 - Microsoft 365 Win32 clients (Outlook, Word, Excel, and others) with versions 16.0.8730.xxxx and above are supported using a non-interactive flow. For OneDrive, you have to activate the [OneDrive silent config feature](https://techcommunity.microsoft.com/t5/Microsoft-OneDrive-Blog/Previews-for-Silent-Sync-Account-Configuration-and-Bandwidth/ba-p/120894) for a silent sign-on experience.
 - It can be enabled via Microsoft Entra Connect.
 - It's a free feature, and you don't need any paid editions of Microsoft Entra ID to use it.
-- It's supported on web browser-based clients and Office clients that support [modern authentication](/en-us/microsoft-365/enterprise/modern-auth-for-office-2013-and-2016) on platforms and browsers capable of Kerberos authentication:
+- It's supported on web browser-based clients and Office clients that support [modern authentication](https://learn.microsoft.com/en-us/microsoft-365/enterprise/modern-auth-for-office-2013-and-2016) on platforms and browsers capable of Kerberos authentication:
 
 | OS\Browser | Internet Explorer | Microsoft Edge\*\*\*\* | Google Chrome | Mozilla Firefox | Safari |
 | --- | --- | --- | --- | --- | --- |
@@ -89,6 +89,6 @@ Microsoft Edge legacy is no longer supported
 
 \*\*Requires Internet Explorer version 11 or later. Disable Enhanced Protected Mode.
 
-\*\*\*Requires [additional configuration](how-to-connect-sso-quick-start#browser-considerations).
+\*\*\*Requires [additional configuration](how-to-connect-sso-quick-start.md#browser-considerations).
 
 \*\*\*\*Microsoft Edge based on Chromium

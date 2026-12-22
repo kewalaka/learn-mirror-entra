@@ -40,7 +40,7 @@ Identity administrators can use this comparison to choose the plan that meets th
 
 Note
 
-The Premium plan is in preview and must be turned on in the Microsoft 365 admin center. To get started, see [Set up Microsoft 365 Backup](/en-us/microsoft-365/backup/backup-setup?view=o365-worldwide).
+The Premium plan is in preview and must be turned on in the Microsoft 365 admin center. To get started, see [Set up Microsoft 365 Backup](https://learn.microsoft.com/en-us/microsoft-365/backup/backup-setup?view=o365-worldwide).
 
 ## Compare Standard and Premium plans
 
@@ -50,11 +50,11 @@ The following table summarizes the plan differences.
 | --- | --- | --- |
 | **Retention** | Up to 7 days of daily backups. | Up to 30 days of daily backups. |
 | **Backup frequency** | Once a day. | Once a day. |
-| **[Supported objects](scope-supported-objects-limitations)** | All object types supported by Microsoft Entra Backup and Recovery. | The same supported object types as the Standard plan. |
+| **[Supported objects](scope-supported-objects-limitations.md)** | All object types supported by Microsoft Entra Backup and Recovery. | The same supported object types as the Standard plan. |
 | **Difference reports and recovery** | The first operation against an unloaded backup loads the backup data. Later operations against the same backup reuse the loaded data. | Initial processing skips data loading, allowing faster full difference-report generation or recovery. |
 | **Recovery scope** | Recover all supported objects, selected object types, or specific object IDs. | The same recovery scope as the Standard plan. |
 | **Licensing prerequisites** | Included with Microsoft Entra ID P1 and P2 licenses. | Microsoft Entra ID P1 and P2 licenses aren't required. The tenant must have at least one SharePoint license or a license that includes SharePoint. |
-| **Billing model** | Included with Microsoft Entra ID P1 and P2 licenses. | Consumption-based billing at $0.025 USD per protected object per month. For pricing details, see [Microsoft Entra Backup and Recovery Premium pricing](backup-recovery-premium-pricing). |
+| **Billing model** | Included with Microsoft Entra ID P1 and P2 licenses. | Consumption-based billing at $0.025 USD per protected object per month. For pricing details, see [Microsoft Entra Backup and Recovery Premium pricing](backup-recovery-premium-pricing.md). |
 | **Default state** | Available automatically for tenants with Microsoft Entra ID P1 or P2 licenses. | Off by default. |
 
 ## How Premium retention accumulates
@@ -75,11 +75,11 @@ For a tenant without Microsoft Entra ID P1 or P2 licenses, backup history starts
 
 To identify your tenant's current plan, go to **Backup and recovery** &gt; **Settings** in the Microsoft Entra admin center. Under **Plan status**, **Current plan** shows **Standard** or **Premium**.
 
-[![Screenshot of the Backup and recovery Settings page showing Premium as the current plan under Plan status.](media/backup-recovery-plans/plan-status.png)](media/backup-recovery-plans/plan-status.png#lightbox)
+[![Screenshot of the Backup and recovery Settings page showing Premium as the current plan under Plan status.](https://learn.microsoft.com/en-us/entra/backup/media/backup-recovery-plans/plan-status.png)](https://learn.microsoft.com/en-us/entra/backup/media/backup-recovery-plans/plan-status.png#lightbox)
 
 To identify the plan associated with a specific backup, go to **Backups** and check the **Plan** column. Each backup shows **Standard** or **Premium**. Retained Standard and Premium backups can appear together and are sorted by date.
 
-[![Screenshot of the Backups page showing Standard and Premium values in the Plan column.](media/backup-recovery-plans/backup-plan-column.png)](media/backup-recovery-plans/backup-plan-column.png#lightbox)
+[![Screenshot of the Backups page showing Standard and Premium values in the Plan column.](https://learn.microsoft.com/en-us/entra/backup/media/backup-recovery-plans/backup-plan-column.png)](https://learn.microsoft.com/en-us/entra/backup/media/backup-recovery-plans/backup-plan-column.png#lightbox)
 
 ## What happens when Premium stops
 

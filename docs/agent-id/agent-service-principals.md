@@ -45,7 +45,7 @@ This article explains the following concepts:
 
 ## Agent identity blueprint principal
 
-A multi-instance blueprint needs an agent identity blueprint principal in each tenant where it operates. Managed creation experiences can create it automatically. When you create the blueprint through Microsoft Graph, [create an agent blueprint principal](create-blueprint#create-an-agent-blueprint-principal). This service principal provides the runtime *representation* of the blueprint within the tenant's directory and enables it to create Agent IDs and manage their lifecycle. A single-instance blueprint doesn't have this principal.
+A multi-instance blueprint needs an agent identity blueprint principal in each tenant where it operates. Managed creation experiences can create it automatically. When you create the blueprint through Microsoft Graph, [create an agent blueprint principal](create-blueprint.md#create-an-agent-blueprint-principal). This service principal provides the runtime *representation* of the blueprint within the tenant's directory and enables it to create Agent IDs and manage their lifecycle. A single-instance blueprint doesn't have this principal.
 
 The creation process involves consent operations that require permissions like `AgentIdentity.Create` and `ServicePrincipal.Manage.OwnedBy`. The agent identity blueprint principal enables the agent identity blueprint to obtain app-only tokens for Microsoft Graph calls necessary to create and manage agent identities. This process is essential because agent blueprints themselves can't directly obtain tokens for Microsoft Graph operations.
 
@@ -63,7 +63,7 @@ For multi-instance blueprints, the agent identity blueprint principal creates Ag
 
 Before the Microsoft agent identity platform was introduced, some Microsoft applications, including earlier versions of Microsoft Copilot Studio and Azure AI Foundry, used standard application service principals to secure their agents. These service principals appear alongside agent identity objects in the Microsoft Entra admin center.
 
-You can distinguish them by filtering the **All agent identities** list. Agents using standard service principals behave identically to other application service principals and don't have the agent-specific behaviors described in this article. For filtering options, see [Select viewing options](agent-lists#select-viewing-options).
+You can distinguish them by filtering the **All agent identities** list. Agents using standard service principals behave identically to other application service principals and don't have the agent-specific behaviors described in this article. For filtering options, see [Select viewing options](agent-lists.md#select-viewing-options).
 
 ## Key differences
 
@@ -75,13 +75,13 @@ Standard service principals operate using their own credentials and identity. Mu
 
 This separation means the blueprint holds the authentication credentials while the agent identity holds the permissions and the audit identity. A compromise of the blueprint's credentials affects all agent identities under it, which is why blueprint count is a security boundary decision.
 
-A single-instance Agent ID doesn't use this impersonation step. It requests a token with the shared client ID, using a blueprint credential when the flow requires client authentication. For request examples, see [Authenticate a single-instance agent identity](authenticate-single-instance-agent).
+A single-instance Agent ID doesn't use this impersonation step. It requests a token with the shared client ID, using a blueprint credential when the flow requires client authentication. For request examples, see [Authenticate a single-instance agent identity](authenticate-single-instance-agent.md).
 
 ### Multi-instance relationship
 
 In multi-instance mode, the agent app model is one-to-many: a single agent identity blueprint can produce multiple Agent ID service principals within a tenant or across tenants. Each Agent ID sources its protocol properties from the blueprint but can hold its own permissions on downstream resources.
 
-In [single-instance mode](agent-blueprint#instance-modes-preview), the relationship is one-to-one in each tenant. The blueprint and its Agent ID service principals share one OAuth client ID, and no blueprint principal is created.
+In [single-instance mode](agent-blueprint.md#instance-modes-preview), the relationship is one-to-one in each tenant. The blueprint and its Agent ID service principals share one OAuth client ID, and no blueprint principal is created.
 
 ### Credential management
 

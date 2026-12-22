@@ -41,7 +41,7 @@ In this article, you learn how to integrate Elium with Microsoft Entra ID. When 
 - Enable your users to be automatically signed-in to Elium with their Microsoft Entra accounts.
 - Manage your accounts in one central location.
 
-Elium is available in the following [national cloud deployments](/en-us/graph/deployments).
+Elium is available in the following [national cloud deployments](https://learn.microsoft.com/en-us/graph/deployments).
 
 | Global service | US Government | China operated by 21Vianet |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Elium single sign-on (SSO) enabled subscription.
 
@@ -65,18 +65,18 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 - Elium supports **SP and IDP** initiated SSO.
 - Elium supports **Just In Time** user provisioning.
-- Elium supports [Automated user provisioning](elium-provisioning-tutorial).
+- Elium supports [Automated user provisioning](elium-provisioning-tutorial.md).
 
 ## Add Elium from the gallery
 
 To configure the integration of Elium into Microsoft Entra ID, you need to add Elium from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Elium** in the search box.
 4. Select **Elium** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Elium
 
@@ -95,12 +95,12 @@ To configure and test Microsoft Entra SSO with Elium, perform the following step
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Elium** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, if you wish to configure the application in **IDP** initiated mode, perform the following steps:
 
     a. In the **Identifier** text box, type a URL using the following pattern: `https://<platform-domain>.elium.com/login/saml2/metadata`
@@ -115,7 +115,7 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. You get these values from the **SP metadata file** downloadable at `https://<platform-domain>.elium.com/login/saml2/metadata`, which is explained later in this article.
 7. Elium application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes.
 
-    ![image](common/default-attributes.png)
+    ![image](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/default-attributes.png)
 8. In addition to above, Elium application expects few more attributes to be passed back in SAML response which are shown below. These attributes are also pre populated but you can review them as per your requirements.
 
     | Name | Source Attribute |
@@ -131,27 +131,27 @@ Follow these steps to enable Microsoft Entra SSO.
     These are the default claims. **Only email claim is required**. For JIT provisioning also only email claim is mandatory. Other custom claims can vary from one customer platform to another customer platform.
 9. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 10. On the **Set up Elium** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Elium SSO
 
 1. In a different web browser window, sign in to your Elium company site as an administrator
 2. Select the **User profile** from right top corner and then select **Settings**.
 
-    ![Configure Single Sign-On User profile.](media/elium-tutorial/profile.png)
+    ![Configure Single Sign-On User profile.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/elium-tutorial/profile.png)
 3. Select **Security** under **Advanced**.
 
-    ![Configure Single Sign-On Advanced.](media/elium-tutorial/security.png)
+    ![Configure Single Sign-On Advanced.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/elium-tutorial/security.png)
 4. Scroll down to the **Single sign-on (SSO)** section and perform the following steps:
 
-    ![Configure Single Sign-On.](media/elium-tutorial/configuration.png)
+    ![Configure Single Sign-On.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/elium-tutorial/configuration.png)
 
     a. Copy the value of **Verify that SAML2 authentication works for your account** and paste it in the **Sign-on URL** textbox on the **Basic SAML Configuration** section.
 
@@ -167,11 +167,11 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
     e. Search for the **entityID** in the **SP Metadata** file, copy the **entityID** value and paste it in the **Identifier** textbox on the **Basic SAML Configuration** section.
 
-    ![Configure Single Sign-On Configuration.](media/elium-tutorial/metadata.png)
+    ![Configure Single Sign-On Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/elium-tutorial/metadata.png)
 
     f. Search for the **AssertionConsumerService** in the **SP Metadata** file, copy the **Location** value and paste it in the **Reply URL** textbox on the **Basic SAML Configuration** section.
 
-    ![Configure Single Sign-On AssertionConsumerService.](media/elium-tutorial/service.png)
+    ![Configure Single Sign-On AssertionConsumerService.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/elium-tutorial/service.png)
 
     g. Open the downloaded metadata file from Azure portal into notepad, copy the content and paste it into the **IdP Metadata** textbox.
 
@@ -181,7 +181,7 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
 In this section, a user called B.Simon is created in Elium. Elium supports **just-in-time provisioning**, which is enabled by default. There's no action item for you in this section. If a user doesn't already exist in Elium, a new one is created when you attempt to access Elium.
 
-Elium also supports automatic user provisioning, you can find more details [here](elium-provisioning-tutorial) on how to configure automatic user provisioning.
+Elium also supports automatic user provisioning, you can find more details [here](elium-provisioning-tutorial.md) on how to configure automatic user provisioning.
 
 ## Test SSO
 

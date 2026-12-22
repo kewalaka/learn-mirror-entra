@@ -51,7 +51,7 @@ Administrators who work in identity and access management and security need clea
 
 - Indicates a managed experience channel
 
-For fleet blueprints, managed creation experiences also create an **agent identity blueprint principal** in the tenant. An administrator can grant this principal permissions to create agent identities and agents' user accounts. If you create a fleet blueprint directly through Microsoft Graph or a tool that doesn't provision its principal, [create that principal explicitly](create-blueprint#create-an-agent-blueprint-principal). The [cloud and local agent provisioning procedure](create-single-instance-agent) doesn't use a blueprint principal.
+For fleet blueprints, managed creation experiences also create an **agent identity blueprint principal** in the tenant. An administrator can grant this principal permissions to create agent identities and agents' user accounts. If you create a fleet blueprint directly through Microsoft Graph or a tool that doesn't provision its principal, [create that principal explicitly](create-blueprint.md#create-an-agent-blueprint-principal). The [cloud and local agent provisioning procedure](create-single-instance-agent.md) doesn't use a blueprint principal.
 
 In addition to the channels listed in the previous table, any system with an agent identity blueprint principal in your tenant becomes a channel for the agent identity and agent's user account creation:
 
@@ -100,7 +100,7 @@ Creating an agent's user account with these tools requires one of the following 
 | Client creates agent's user account via Microsoft Graph, using delegated permissions | User must have the roles in the previous row. Client must be granted **AgentIdUser.ReadWrite.All** delegated permission. |
 | Client creates agent's user account via Microsoft Graph, using application permissions | Client must be granted **AgentIdUser.ReadWrite.All** application permission. |
 
-Administrators can control agent identity creation via these channels by constraining which users and clients are assigned the permissions in the previous table. For more information, see [Agent identity permissions reference](authorization-agent-id#microsoft-graph-permissions-for-agent-ids).
+Administrators can control agent identity creation via these channels by constraining which users and clients are assigned the permissions in the previous table. For more information, see [Agent identity permissions reference](authorization-agent-id.md#microsoft-graph-permissions-for-agent-ids).
 
 ## Microsoft product integrations
 
@@ -108,9 +108,9 @@ Employees can create agents via many Microsoft products. These products are inte
 
 | Product | Documentation |
 | --- | --- |
-| Microsoft Copilot Studio | [Copilot Studio documentation](/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio) |
-| Microsoft Security Copilot | [Security Copilot documentation](/en-us/copilot/security/microsoft-security-copilot) |
-| Azure AI Foundry | [Azure AI Foundry documentation](/en-us/azure/ai-foundry/what-is-azure-ai-foundry) |
+| Microsoft Copilot Studio | [Copilot Studio documentation](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio) |
+| Microsoft Security Copilot | [Security Copilot documentation](https://learn.microsoft.com/en-us/copilot/security/microsoft-security-copilot) |
+| Azure AI Foundry | [Azure AI Foundry documentation](https://learn.microsoft.com/en-us/azure/ai-foundry/what-is-azure-ai-foundry) |
 
 Administrators can control agent identity creation via these channels by using the administrative tools for each respective product.
 
@@ -127,7 +127,7 @@ An agent identity blueprint principal can't create agent identities or agents' u
 | Agent identity | `AgentIdentity.CreateAsManager` (application permission) | A Microsoft Entra ID administrator must grant this permission to an agent identity blueprint principal. Once granted, the principal can create agent identities, and update and delete the agent identities it creates. The permission can be revoked. Principals are limited to a maximum of 250 agent identity creations. |
 | Agent's user account | `AgentIdUser.ReadWrite.IdentityParentedBy` (application permission) | A Microsoft Entra ID administrator must grant this permission to an agent identity blueprint principal. Once granted, the principal can create agents' user accounts, and update and delete any users it creates. The permission can be revoked. |
 
-Administrators control agent identity creation through this channel by choosing which agent identity blueprint principals receive these permissions. For more information on these permissions, see [Agent identity permissions reference](authorization-agent-id).
+Administrators control agent identity creation through this channel by choosing which agent identity blueprint principals receive these permissions. For more information on these permissions, see [Agent identity permissions reference](authorization-agent-id.md).
 
 ## Auditing and monitoring agent identity creation
 
@@ -135,5 +135,5 @@ All agent identity creations are recorded in Microsoft Entra audit logs. Using a
 
 | Objective | How to Implement | Tooling / Source |
 | --- | --- | --- |
-| Detect new agent identity creations | Subscribe to audit events filtering on agent identity object type / creation operations | [Microsoft Entra audit logs](sign-in-audit-logs-agents) |
+| Detect new agent identity creations | Subscribe to audit events filtering on agent identity object type / creation operations | [Microsoft Entra audit logs](sign-in-audit-logs-agents.md) |
 | Inventory all agent identities | Use Microsoft Graph APIs to query all agent identity objects by object type. | Microsoft Graph docs |

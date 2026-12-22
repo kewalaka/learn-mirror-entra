@@ -36,26 +36,26 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Learn how Provisioning logs integrate with Azure Monitor - Microsoft Entra ID
 
-Provisioning integrates with Azure Monitor logs and Log Analytics. With Azure monitoring you can do things like create workbooks, also known as dashboards, store provisioning logs for 30+ days, and create custom queries and alerts. This article discusses how provisioning logs integrate with Azure Monitor logs. To learn more about how provisioning logs work in general, see [provisioning logs](../monitoring-health/concept-provisioning-logs).
+Provisioning integrates with Azure Monitor logs and Log Analytics. With Azure monitoring you can do things like create workbooks, also known as dashboards, store provisioning logs for 30+ days, and create custom queries and alerts. This article discusses how provisioning logs integrate with Azure Monitor logs. To learn more about how provisioning logs work in general, see [provisioning logs](../monitoring-health/concept-provisioning-logs.md).
 
 ## Enabling provisioning logs integration
 
 If you're not already familiar with Azure Monitor and Log Analytics, explore the following resources and then come back to learn about integrating application provisioning logs with Azure Monitor logs.
 
-- [Azure Monitor overview](/en-us/azure/azure-monitor/overview)
-- [Configure a Log Analytics workspace](../monitoring-health/tutorial-configure-log-analytics-workspace)
-- [Integrate activity logs with Azure Monitor logs](../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs)
+- [Azure Monitor overview](https://learn.microsoft.com/en-us/azure/azure-monitor/overview)
+- [Configure a Log Analytics workspace](../monitoring-health/tutorial-configure-log-analytics-workspace.md)
+- [Integrate activity logs with Azure Monitor logs](../monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs.md)
 
 To integrate provisioning logs with Azure Monitor logs:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference#security-administrator).
-2. [Create a Log Analytics workspace](/en-us/azure/azure-monitor/logs/quick-create-workspace).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../role-based-access-control/permissions-reference.md#security-administrator).
+2. [Create a Log Analytics workspace](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/quick-create-workspace).
 3. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Diagnostic settings**.
 
-    [![Screenshot of accessing diagnostic settings.](media/application-provisioning-log-analytics/diagnostic-settings.png)](media/application-provisioning-log-analytics/diagnostic-settings.png#lightbox)
+    [![Screenshot of accessing diagnostic settings.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/application-provisioning-log-analytics/diagnostic-settings.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/application-provisioning-log-analytics/diagnostic-settings.png#lightbox)
 4. Choose the logs you want to stream, select the **Send to Log Analytics workspace** option, and complete the fields.
 
-    [![Screenshot of enabling application provisioning logs.](media/application-provisioning-log-analytics/enable-log-analytics.png)](media/application-provisioning-log-analytics/enable-log-analytics.png#lightbox)
+    [![Screenshot of enabling application provisioning logs.](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/application-provisioning-log-analytics/enable-log-analytics.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/application-provisioning-log-analytics/enable-log-analytics.png#lightbox)
 5. Browse to **Entra ID** &gt; **Monitoring & health** &gt; **Log Analytics** and begin querying the data.
 
 Note
@@ -64,7 +64,7 @@ It can take some time before logs appear in Log Analytics after first enabling t
 
 ## Understanding the data
 
-The underlying data stream that Provisioning sends log viewers is almost identical. Azure Monitor logs gets nearly the same stream as the Microsoft Entra admin center and the Microsoft Graph API. There are a few differences in the log fields as outlined in the following table. Log Analytics might display more events than the logs in the Microsoft Entra admin center. To learn more about these fields, see [List provisioningObjectSummary](/en-us/graph/api/provisioningobjectsummary-list?preserve-view=true&amp;tabs=http&amp;view=graph-rest-beta).
+The underlying data stream that Provisioning sends log viewers is almost identical. Azure Monitor logs gets nearly the same stream as the Microsoft Entra admin center and the Microsoft Graph API. There are a few differences in the log fields as outlined in the following table. Log Analytics might display more events than the logs in the Microsoft Entra admin center. To learn more about these fields, see [List provisioningObjectSummary](https://learn.microsoft.com/en-us/graph/api/provisioningobjectsummary-list?preserve-view=true&tabs=http&view=graph-rest-beta).
 
 | Azure Monitor logs | Azure portal UI | Azure API |
 | --- | --- | --- |
@@ -74,17 +74,17 @@ The underlying data stream that Provisioning sends log viewers is almost identic
 
 ## Microsoft Entra workbooks
 
-Microsoft Entra identity workbooks provide a flexible canvas for data analysis. They also provide for the creation of rich visual reports within the Azure portal. To learn more, see [Microsoft Entra workbooks](../monitoring-health/overview-workbooks).
+Microsoft Entra identity workbooks provide a flexible canvas for data analysis. They also provide for the creation of rich visual reports within the Azure portal. To learn more, see [Microsoft Entra workbooks](../monitoring-health/overview-workbooks.md).
 
 The **Provisioning Analysis** and **Provisioning Insights** are two of the prebuilt workbooks available. To view the data, ensure that all the filters (timeRange, jobID, appName) are populated. Also confirm the app was provisioned, otherwise there isn't any data in the logs.
 
-[![Application provisioning workbooks](media/application-provisioning-log-analytics/workbooks.png)](media/application-provisioning-log-analytics/workbooks.png#lightbox)
+[![Application provisioning workbooks](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/application-provisioning-log-analytics/workbooks.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/application-provisioning-log-analytics/workbooks.png#lightbox)
 
-[![Application provisioning dashboard](media/application-provisioning-log-analytics/report.png)](media/application-provisioning-log-analytics/report.png#lightbox)
+[![Application provisioning dashboard](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/application-provisioning-log-analytics/report.png)](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/application-provisioning-log-analytics/report.png#lightbox)
 
 ## Custom queries
 
-You can create custom queries and show the data in your workbooks. To learn how, see [Get started with log queries in Azure Monitor](/en-us/azure/azure-monitor/logs/get-started-queries) and [Log queries in Azure Monitor](/en-us/azure/azure-monitor/logs/log-query-overview).
+You can create custom queries and show the data in your workbooks. To learn how, see [Get started with log queries in Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries) and [Log queries in Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-query-overview).
 
 Here are some samples to get started with application provisioning log queries.
 
@@ -167,7 +167,7 @@ AADProvisioningLogs
 
 Azure Monitor lets you configure custom alerts so that you can get notified about key events related to Provisioning. For example, you might want to receive an alert on spikes in failures spikes in disables or deletes. You might also want to be alerted if there's a lack of any provisioning, which indicates something is wrong.
 
-To learn more about alerts, see [Azure Monitor Log Alerts](/en-us/azure/azure-monitor/alerts/alerts-create-new-alert-rule). There are many options and configurations, so review the full documentation. But at a high-level, here's how you can create an alert:
+To learn more about alerts, see [Azure Monitor Log Alerts](https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-create-new-alert-rule). There are many options and configurations, so review the full documentation. But at a high-level, here's how you can create an alert:
 
 1. From Log Analytics, select **+ New alert rule**.
 2. On the **Condition** tab, select the **View result and edit query in Logs** link.

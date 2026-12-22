@@ -39,15 +39,15 @@ This article provides troubleshooting guidance to help you resolve potential iss
 
 Microsoft Entra hybrid join supports the Windows 10 November 2015 update and later.
 
-This article assumes that you have [Microsoft Entra hybrid joined devices](hybrid-join-plan) to support the following scenarios:
+This article assumes that you have [Microsoft Entra hybrid joined devices](hybrid-join-plan.md) to support the following scenarios:
 
 - Device-based Conditional Access
-- [Enterprise state roaming](enterprise-state-roaming-enable)
-- [Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/hello-identity-verification)
+- [Enterprise state roaming](enterprise-state-roaming-enable.md)
+- [Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-identity-verification)
 
 Note
 
-To troubleshoot the common device registration issues, use [Device Registration Troubleshooter Tool](/en-us/samples/azure-samples/dsregtool/dsregtool/).
+To troubleshoot the common device registration issues, use [Device Registration Troubleshooter Tool](https://learn.microsoft.com/en-us/samples/azure-samples/dsregtool/dsregtool/).
 
 ## Troubleshoot join failures
 
@@ -141,9 +141,9 @@ Use Event Viewer logs to locate the phase and error code for the join failures.
 1. In Event Viewer, open the **User Device Registration** event logs. They're stored under **Applications and Services Log** &gt; **Microsoft** &gt; **Windows** &gt; **User Device Registration**.
 2. Look for events with the following event IDs: 304, 305, and 307.
 
-![Screenshot of Event Viewer, with event ID 304 selected, its information displayed, and its error code and phase highlighted.](media/troubleshoot-hybrid-join-windows-current/1.png)
+![Screenshot of Event Viewer, with event ID 304 selected, its information displayed, and its error code and phase highlighted.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-hybrid-join-windows-current/1.png)
 
-![Screenshot of Event Viewer, with event ID 305 selected, its information displayed, and its error code highlighted.](media/troubleshoot-hybrid-join-windows-current/2.png)
+![Screenshot of Event Viewer, with event ID 305 selected, its information displayed, and its error code highlighted.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-hybrid-join-windows-current/2.png)
 
 ### Step 4: Check for possible causes and resolutions
 
@@ -160,7 +160,7 @@ Possible reasons for failure:
 
 - The service connection point object is misconfigured or can't be read from the domain controller.
     - A valid service connection point object is required in the AD forest, to which the device belongs, that points to a verified domain name in Microsoft Entra ID.
-    - For more information, see the "Configure a service connection point" section of [Tutorial: Configure Microsoft Entra hybrid join for federated domains](how-to-hybrid-join).
+    - For more information, see the "Configure a service connection point" section of [Tutorial: Configure Microsoft Entra hybrid join for federated domains](how-to-hybrid-join.md).
 - Failure to connect to and fetch the discovery metadata from the discovery endpoint.
     - The device should be able to access `https://enterpriseregistration.windows.net`, in the system context, to discover the registration and authorization endpoints.
     - If the on-premises environment requires an outbound proxy, the IT admin must ensure that the computer account of the device can discover and silently authenticate to the outbound proxy.
@@ -172,9 +172,9 @@ Possible reasons for failure:
 
 | Error code | Reason | Resolution |
 | --- | --- | --- |
-| **DSREG\_AUTOJOIN\_ADCONFIG\_READ\_FAILED** (0x801c001d/-2145648611) | Unable to read the service connection point (SCP) object and get the Microsoft Entra tenant information. | Refer to the [Configure a service connection point](hybrid-join-manual#configure-a-service-connection-point) section. |
+| **DSREG\_AUTOJOIN\_ADCONFIG\_READ\_FAILED** (0x801c001d/-2145648611) | Unable to read the service connection point (SCP) object and get the Microsoft Entra tenant information. | Refer to the [Configure a service connection point](hybrid-join-manual.md#configure-a-service-connection-point) section. |
 | **DSREG\_AUTOJOIN\_DISC\_FAILED** (0x801c0021/-2145648607) | Generic discovery failure. Failed to get the discovery metadata from the data replication service (DRS). | To investigate further, find the suberror in the next sections. |
-| **DSREG\_AUTOJOIN\_DISC\_WAIT\_TIMEOUT** (0x801c001f/-2145648609) | Operation timed out while performing discovery. | Ensure that `https://enterpriseregistration.windows.net` is accessible in the system context. For more information, see the [Network connectivity requirements](how-to-hybrid-join#prerequisites) section. |
+| **DSREG\_AUTOJOIN\_DISC\_WAIT\_TIMEOUT** (0x801c001f/-2145648609) | Operation timed out while performing discovery. | Ensure that `https://enterpriseregistration.windows.net` is accessible in the system context. For more information, see the [Network connectivity requirements](how-to-hybrid-join.md#prerequisites) section. |
 | **DSREG\_AUTOJOIN\_USERREALM\_DISCOVERY\_FAILED** (0x801c003d/-2145648579) | Generic realm discovery failure. Failed to determine domain type (managed/federated) from STS. | To investigate further, find the suberror in the next sections. |
 
 **Common sub-error codes:**
@@ -210,14 +210,14 @@ Use Event Viewer logs to look for the phase and error code for the join failures
 1. In Event Viewer, open the **User Device Registration** event logs. They're stored under **Applications and Services Log** &gt; **Microsoft** &gt; **Windows** &gt; **User Device Registration**.
 2. Look for event ID 201.
 
-![Screenshot of Event Viewer, with event ID 201 selected, its information displayed, and its error code highlighted.](media/troubleshoot-hybrid-join-windows-current/5.png)
+![Screenshot of Event Viewer, with event ID 201 selected, its information displayed, and its error code highlighted.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-hybrid-join-windows-current/5.png)
 
 **Network errors**:
 
 | Error code | Reason | Resolution |
 | --- | --- | --- |
-| **WININET\_E\_CANNOT\_CONNECT** (0x80072efd/-2147012867) | Connection with the server couldn't be established. | Ensure network connectivity to the required Microsoft resources. For more information, see [Network connectivity requirements](how-to-hybrid-join#prerequisites). |
-| **WININET\_E\_TIMEOUT** (0x80072ee2/-2147012894) | General network timeout. | Ensure network connectivity to the required Microsoft resources. For more information, see [Network connectivity requirements](how-to-hybrid-join#prerequisites). |
+| **WININET\_E\_CANNOT\_CONNECT** (0x80072efd/-2147012867) | Connection with the server couldn't be established. | Ensure network connectivity to the required Microsoft resources. For more information, see [Network connectivity requirements](how-to-hybrid-join.md#prerequisites). |
+| **WININET\_E\_TIMEOUT** (0x80072ee2/-2147012894) | General network timeout. | Ensure network connectivity to the required Microsoft resources. For more information, see [Network connectivity requirements](how-to-hybrid-join.md#prerequisites). |
 | **WININET\_E\_DECODING\_FAILED** (0x80072f8f/-2147012721) | Network stack was unable to decode the response from the server. | Ensure that the network proxy isn't interfering and modifying the server response. |
 
 **HTTP errors**:
@@ -240,7 +240,7 @@ This content applies only to federated domain accounts.
 Reasons for failure:
 
 - Unable to get an access token silently for the DRS resource.
-    - Windows 10 and Windows 11 devices acquire the authentication token from the Federation Service by using integrated Windows authentication to an active WS-Trust endpoint. For more information, see [Federation Service configuration](hybrid-join-manual#set-up-issuance-of-claims).
+    - Windows 10 and Windows 11 devices acquire the authentication token from the Federation Service by using integrated Windows authentication to an active WS-Trust endpoint. For more information, see [Federation Service configuration](hybrid-join-manual.md#set-up-issuance-of-claims).
 
 **Common error codes**:
 
@@ -249,7 +249,7 @@ Use Event Viewer logs to locate the error code, suberror code, server error code
 1. In Event Viewer, open the **User Device Registration** event logs. They're stored under **Applications and Services Log** &gt; **Microsoft** &gt; **Windows** &gt; **User Device Registration**.
 2. Look for event ID 305.
 
-![Screenshot of Event Viewer, with event ID 305 selected, its information displayed, and the ADAL error codes and status highlighted.](media/troubleshoot-hybrid-join-windows-current/3.png)
+![Screenshot of Event Viewer, with event ID 305 selected, its information displayed, and the ADAL error codes and status highlighted.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-hybrid-join-windows-current/3.png)
 
 **Configuration errors**:
 
@@ -263,7 +263,7 @@ Use Event Viewer logs to locate the error code, suberror code, server error code
 
 | Error code | Reason | Resolution |
 | --- | --- | --- |
-| **ERROR\_ADAL\_INTERNET\_TIMEOUT** (0xcaa82ee2/-894947614) | General network timeout. | Ensure that `https://login.microsoftonline.com` is accessible in the system context. Ensure that the on-premises identity provider is accessible in the system context. For more information, see [Network connectivity requirements](how-to-hybrid-join#prerequisites). |
+| **ERROR\_ADAL\_INTERNET\_TIMEOUT** (0xcaa82ee2/-894947614) | General network timeout. | Ensure that `https://login.microsoftonline.com` is accessible in the system context. Ensure that the on-premises identity provider is accessible in the system context. For more information, see [Network connectivity requirements](how-to-hybrid-join.md#prerequisites). |
 | **ERROR\_ADAL\_INTERNET\_CONNECTION\_ABORTED** (0xcaa82efe/-894947586) | Connection with the authorization endpoint was aborted. | Retry the join after a while, or try joining from another stable network location. |
 | **ERROR\_ADAL\_INTERNET\_SECURE\_FAILURE** (0xcaa82f8f/-894947441) | The Transport Layer Security (TLS) certificate (previously known as the Secure Sockets Layer [SSL] certificate) sent by the server couldn't be validated. | Check the client time skew. Retry the join after a while, or try joining from another stable network location. |
 | **ERROR\_ADAL\_INTERNET\_CANNOT\_CONNECT** (0xcaa82efd/-894947587) | The attempt to connect to `https://login.microsoftonline.com` failed. | Check the network connection to `https://login.microsoftonline.com`. |
@@ -309,7 +309,7 @@ Use Event Viewer logs to locate the phase and error code for the join failures.
 1. In Event Viewer, open the **User Device Registration** event logs. They're stored under **Applications and Services Log** &gt; **Microsoft** &gt; **Windows** &gt; **User Device Registration**.
 2. Look for event ID 204.
 
-![Screenshot of Event Viewer, with event ID 204 selected and its error code, H T T P status, and message highlighted.](media/troubleshoot-hybrid-join-windows-current/4.png)
+![Screenshot of Event Viewer, with event ID 204 selected and its error code, H T T P status, and message highlighted.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-hybrid-join-windows-current/4.png)
 
 **HTTP errors returned from DRS server**:
 
@@ -326,7 +326,7 @@ Use Event Viewer logs to locate the phase and error code for the join failures.
 | **NTE\_BAD\_KEYSET** (0x80090016/-2146893802) | The Trusted Platform Module (TPM) operation failed or was invalid. | This error indicates that the keyset doesn't exist. This error happens when the TPM is cleared on the systems, or when there's a bad sysprep image.  Avoid clearing the TPM in BIOS or Windows settings. If the TPM is cleared, users might need to recover by removing and reading accounts to fix the problem, especially when they have multiple WAM accounts. Ensure that the machine from which the sysprep image was created isn't Microsoft Entra joined, Microsoft Entra hybrid joined, or Microsoft Entra registered. |
 | **TPM\_E\_PCP\_INTERNAL\_ERROR** (0x80290407/-2144795641) | Generic TPM error. | Disable TPM on devices with this error. Windows 10 versions 1809 and later automatically detect TPM failures and complete Microsoft Entra hybrid join without using the TPM. |
 | **TPM\_E\_NOTFIPS** (0x80280036/-2144862154) | TPM in FIPS mode isn't currently supported. | Disable TPM on devices with this error. Windows 10 version 1809 automatically detects TPM failures and completes the Microsoft Entra hybrid join without using the TPM. |
-| **NTE\_AUTHENTICATION\_IGNORED** (0x80090031/-2146893775) | TPM is locked out. | Transient error. Wait for the cool-down period. The join attempt should succeed after a while. For more information, see [TPM fundamentals](/en-us/windows/security/hardware-security/tpm/tpm-fundamentals#anti-hammering). |
+| **NTE\_AUTHENTICATION\_IGNORED** (0x80090031/-2146893775) | TPM is locked out. | Transient error. Wait for the cool-down period. The join attempt should succeed after a while. For more information, see [TPM fundamentals](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/tpm-fundamentals#anti-hammering). |
 
 **Network errors**:
 
@@ -408,7 +408,7 @@ Note
 
 The output is available from the Windows 10 May 2021 update (version 21H1).
 
-The "Attempt Status" field under the "AzureAdPrt" field provides the status of the previous PRT attempt, along with other required debug information. For earlier Windows versions, extract the information from the [Microsoft Entra analytics and operational logs](/en-us/troubleshoot/windows-server/networking/diagnostic-logging-troubleshoot-workplace-join-issues#enable-workplace-join-debug-logging-by-using-event-viewer).
+The "Attempt Status" field under the "AzureAdPrt" field provides the status of the previous PRT attempt, along with other required debug information. For earlier Windows versions, extract the information from the [Microsoft Entra analytics and operational logs](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/diagnostic-logging-troubleshoot-workplace-join-issues#enable-workplace-join-debug-logging-by-using-event-viewer).
 
 ```
 +----------------------------------------------------------------------+
@@ -444,7 +444,7 @@ The CloudAP plug-in logs error events in the operational logs, and it logs the i
 1. Event 1006 in the analytics logs denotes the start of the PRT acquisition flow, and event 1007 in the analytics logs denotes the end of the PRT acquisition flow. All events in the Microsoft Entra logs (analytics and operational) that are logged between events 1006 and 1007 were logged as part of the PRT acquisition flow.
 2. Event 1007 logs the final error code.
 
-![Screenshot of Event Viewer, with event IDs 1006 and 1007 selected and the final error code highlighted.](media/troubleshoot-hybrid-join-windows-current/event-viewer-prt-acquire.png)
+![Screenshot of Event Viewer, with event IDs 1006 and 1007 selected and the final error code highlighted.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-hybrid-join-windows-current/event-viewer-prt-acquire.png)
 
 ### Step 3: Troubleshoot further, based on the found error code
 
@@ -453,8 +453,8 @@ The CloudAP plug-in logs error events in the operational logs, and it logs the i
 | **STATUS\_LOGON\_FAILURE** (-1073741715/ 0xc000006d)**STATUS\_WRONG\_PASSWORD** (-1073741718/ 0xc000006a) | - The device is unable to connect to the Microsoft Entra authentication service.<br>- Received an error response (HTTP 400) from the Microsoft Entra authentication service or WS-Trust endpoint.**Note**: WS-Trust is required for federated authentication. | - If the on-premises environment requires an outbound proxy, the IT admin must ensure that the computer account of the device can discover and silently authenticate to the outbound proxy.<br>- Events 1081 and 1088 (Microsoft Entra operational logs) would contain the server error code for errors originating from the Microsoft Entra authentication service and error description for errors originating from the WS-Trust endpoint. Common server error codes and their resolutions are listed in the next section. The first instance of event 1022 (Microsoft Entra analytics logs), preceding events 1081 or 1088, contain the URL that's being accessed. |
 | **STATUS\_REQUEST\_NOT\_ACCEPTED** (-1073741616/ 0xc00000d0) | Received an error response (HTTP 400) from the Microsoft Entra authentication service or WS-Trust endpoint.**Note**: WS-Trust is required for federated authentication. | Events 1081 and 1088 (Microsoft Entra operational logs) would contain the server error code and error description for errors originating from Microsoft Entra authentication service and WS-Trust endpoint, respectively. Common server error codes and their resolutions are listed in the next section. The first instance of event 1022 (Microsoft Entra analytics logs), preceding events 1081 or 1088, contain the URL that's being accessed. |
 | **STATUS\_NETWORK\_UNREACHABLE** (-1073741252/ 0xc000023c)**STATUS\_BAD\_NETWORK\_PATH** (-1073741634/ 0xc00000be)**STATUS\_UNEXPECTED\_NETWORK\_ERROR** (-1073741628/ 0xc00000c4) | - Received an error response (HTTP &gt; 400) from the Microsoft Entra authentication service or WS-Trust endpoint.**Note**: WS-Trust is required for federated authentication.<br>- Network connectivity issue to a required endpoint. | - For server errors, events 1081 and 1088 (Microsoft Entra operational logs) would contain the error code from the Microsoft Entra authentication service and the error description from the WS-Trust endpoint. Common server error codes and their resolutions are listed in the next section.<br>- For connectivity issues, event 1022 (Microsoft Entra analytics logs) contains the URL that's being accessed, and event 1084 (Microsoft Entra operational logs) contains the suberror code from the network stack. |
-| **STATUS\_NO\_SUCH\_LOGON\_SESSION** (-1073741729/ 0xc000005f) | User realm discovery failed because the Microsoft Entra authentication service was unable to find the user's domain. | - The domain of the user's UPN must be added as a custom domain in Microsoft Entra ID. Event 1144 (Microsoft Entra analytics logs) will contain the UPN provided.<br>- If the on-premises domain name is nonroutable (jdoe@contoso.local), configure an Alternate Login ID (AltID). References: [Prerequisites](hybrid-join-plan); [Configure Alternate Login ID](/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id). |
-| **AAD\_CLOUDAP\_E\_OAUTH\_USERNAME\_IS\_MALFORMED** (-1073445812/ 0xc004844c) | The user's UPN isn't in the expected format.**Notes**:- For Microsoft Entra joined devices, the UPN is the text that's entered by the user in the LoginUI.<br>- For Microsoft Entra hybrid joined devices, the UPN is returned from the domain controller during the login process. | - User's UPN should be in the internet-style login name, based on the internet standard RFC 822. Event 1144 (Microsoft Entra analytics logs) contains the UPN provided.<br>- For hybrid-joined devices, ensure that the domain controller is configured to return the UPN in the correct format. In the domain controller, `whoami /upn` should display the configured UPN.<br>- If the on-premises domain name is nonroutable (jdoe@contoso.local), configure Alternate Login ID (AltID). References: [Prerequisites](hybrid-join-plan); [Configure Alternate Login ID](/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id). |
+| **STATUS\_NO\_SUCH\_LOGON\_SESSION** (-1073741729/ 0xc000005f) | User realm discovery failed because the Microsoft Entra authentication service was unable to find the user's domain. | - The domain of the user's UPN must be added as a custom domain in Microsoft Entra ID. Event 1144 (Microsoft Entra analytics logs) will contain the UPN provided.<br>- If the on-premises domain name is nonroutable (jdoe@contoso.local), configure an Alternate Login ID (AltID). References: [Prerequisites](hybrid-join-plan.md); [Configure Alternate Login ID](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id). |
+| **AAD\_CLOUDAP\_E\_OAUTH\_USERNAME\_IS\_MALFORMED** (-1073445812/ 0xc004844c) | The user's UPN isn't in the expected format.**Notes**:- For Microsoft Entra joined devices, the UPN is the text that's entered by the user in the LoginUI.<br>- For Microsoft Entra hybrid joined devices, the UPN is returned from the domain controller during the login process. | - User's UPN should be in the internet-style login name, based on the internet standard RFC 822. Event 1144 (Microsoft Entra analytics logs) contains the UPN provided.<br>- For hybrid-joined devices, ensure that the domain controller is configured to return the UPN in the correct format. In the domain controller, `whoami /upn` should display the configured UPN.<br>- If the on-premises domain name is nonroutable (jdoe@contoso.local), configure Alternate Login ID (AltID). References: [Prerequisites](hybrid-join-plan.md); [Configure Alternate Login ID](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configuring-alternate-login-id). |
 | **AAD\_CLOUDAP\_E\_OAUTH\_USER\_SID\_IS\_EMPTY** (-1073445822/ 0xc0048442) | The user SID is missing in the ID token that's returned by the Microsoft Entra authentication service. | Ensure that the network proxy isn't interfering with and modifying the server response. |
 | **AAD\_CLOUDAP\_E\_WSTRUST\_SAML\_TOKENS\_ARE\_EMPTY** (--1073445695/ 0xc00484c1) | Received an error from the WS-Trust endpoint.**Note**: WS-Trust is required for federated authentication. | - Ensure that the network proxy isn't interfering with and modifying the WS-Trust response.<br>- Event 1088 (Microsoft Entra operational logs) would contain the server error code and error description from the WS-Trust endpoint. Common server error codes and their resolutions are listed in the next section. |
 | **AAD\_CLOUDAP\_E\_HTTP\_PASSWORD\_URI\_IS\_EMPTY** (-1073445749/ 0xc004848b) | The MEX endpoint is incorrectly configured. The MEX response doesn't contain any password URLs. | - Ensure that the network proxy isn't interfering with and modifying the server response.<br>- Fix the MEX configuration to return valid URLs in response. |
@@ -465,7 +465,7 @@ The CloudAP plug-in logs error events in the operational logs, and it logs the i
 
 | Error code | Reason | Resolution |
 | --- | --- | --- |
-| **AADSTS50155: Device authentication failed** | - Microsoft Entra ID is unable to authenticate the device to issue a PRT.<br>- Confirm that the device isn't deleted or disabled. For more information about this issue, see [Microsoft Entra device management FAQ](faq#why-do-my-users-see-an-error-message-saying--your-organization-has-deleted-the-device--or--your-organization-has-disabled-the-device--on-their-windows-10-11-devices). | Follow the instructions for this issue in [Microsoft Entra device management FAQ](faq#i-disabled-or-deleted-my-device--but-the-local-state-on-the-device-says-it-s-registered--what-should-i-do) to re-register the device based on the device join type. |
+| **AADSTS50155: Device authentication failed** | - Microsoft Entra ID is unable to authenticate the device to issue a PRT.<br>- Confirm that the device isn't deleted or disabled. For more information about this issue, see [Microsoft Entra device management FAQ](faq.md#why-do-my-users-see-an-error-message-saying--your-organization-has-deleted-the-device--or--your-organization-has-disabled-the-device--on-their-windows-10-11-devices). | Follow the instructions for this issue in [Microsoft Entra device management FAQ](faq.md#i-disabled-or-deleted-my-device--but-the-local-state-on-the-device-says-it-s-registered--what-should-i-do) to re-register the device based on the device join type. |
 | **AADSTS50034: The user account `Account` does not exist in the `tenant id` directory** | Microsoft Entra ID is unable to find the user account in the tenant. | - Ensure that the user is typing the correct UPN.<br>- Ensure that the on-premises user account is being synced with Microsoft Entra ID.<br>- Event 1144 (Microsoft Entra analytics logs) contains the UPN provided. This error can sometimes be mapped to STATUS\_ACCOUNT\_DISABLED on a Windows client. However, the account is not actually disabled. This usually happens when the Windows client sends a SAM account name to Entra STS instead of a properly formatted UPN. This issue is usually accompanied by a lack of communication with an on-prem Active Directory domain controller in Hybrid deployments. Entra-native deployments do not encounter this issue. |
 | **AADSTS50126: Error validating credentials due to invalid username or password.** | - The username and password entered by the user in the Windows LoginUI are incorrect.<br>- If the tenant has password hash sync enabled, the device is hybrid-joined, and the user just changed the password, it's likely that the new password hasn't synced with Microsoft Entra ID. | To acquire a fresh PRT with the new credentials, wait for the Microsoft Entra password sync to finish. |
 
@@ -473,7 +473,7 @@ The CloudAP plug-in logs error events in the operational logs, and it logs the i
 
 | Error code | Reason | Resolution |
 | --- | --- | --- |
-| **ERROR\_WINHTTP\_TIMEOUT** (12002)**ERROR\_WINHTTP\_NAME\_NOT\_RESOLVED** (12007)**ERROR\_WINHTTP\_CANNOT\_CONNECT** (12029)**ERROR\_WINHTTP\_CONNECTION\_ERROR** (12030) | Common general network-related issues. | - Events 1022 (Microsoft Entra analytics logs) and 1084 (Microsoft Entra operational logs) contain the URL that's being accessed.<br>- If the on-premises environment requires an outbound proxy, the IT admin must ensure that the computer account of the device can discover and silently authenticate to the outbound proxy.Get more [network error codes](/en-us/windows/win32/winhttp/error-messages). |
+| **ERROR\_WINHTTP\_TIMEOUT** (12002)**ERROR\_WINHTTP\_NAME\_NOT\_RESOLVED** (12007)**ERROR\_WINHTTP\_CANNOT\_CONNECT** (12029)**ERROR\_WINHTTP\_CONNECTION\_ERROR** (12030) | Common general network-related issues. | - Events 1022 (Microsoft Entra analytics logs) and 1084 (Microsoft Entra operational logs) contain the URL that's being accessed.<br>- If the on-premises environment requires an outbound proxy, the IT admin must ensure that the computer account of the device can discover and silently authenticate to the outbound proxy.Get more [network error codes](https://learn.microsoft.com/en-us/windows/win32/winhttp/error-messages). |
 
 ### Step 4: Collect logs
 

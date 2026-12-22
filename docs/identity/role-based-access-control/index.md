@@ -40,50 +40,50 @@ Microsoft Entra role-based access control (RBAC) manages access to Microsoft Ent
 
 ### Overview
 
-- [What is Microsoft Entra RBAC?](custom-overview)
-- [What's new in docs](whats-new)
+- [What is Microsoft Entra RBAC?](custom-overview.md)
+- [What's new in docs](whats-new.md)
 
 ### Concept
 
-- [Understand Microsoft Entra roles](concept-understand-roles)
-- [Understand administrative units](administrative-units)
-- [Use groups to manage role assignments](groups-concept)
+- [Understand Microsoft Entra roles](concept-understand-roles.md)
+- [Understand administrative units](administrative-units.md)
+- [Use groups to manage role assignments](groups-concept.md)
 
 ## Choose roles
 
 ### How-To Guide
 
-- [List role definitions](role-definitions-list)
+- [List role definitions](role-definitions-list.md)
 
 ### Reference
 
-- [Built-in roles](permissions-reference)
-- [Least privileged roles by task](delegate-by-task)
+- [Built-in roles](permissions-reference.md)
+- [Least privileged roles by task](delegate-by-task.md)
 
 ## List role assignments
 
 ### How-To Guide
 
-- [List role assignments](view-assignments)
+- [List role assignments](view-assignments.md)
 
 ## Assign roles
 
 ### How-To Guide
 
-- [Assign roles to users and groups](manage-roles-portal)
-- [Create a role-assignable group](groups-create-eligible)
+- [Assign roles to users and groups](manage-roles-portal.md)
+- [Create a role-assignable group](groups-create-eligible.md)
 
 ## Create custom roles
 
 ### How-To Guide
 
-- [Create a custom role](custom-create)
-- [Create custom roles for enterprise apps](custom-enterprise-apps)
+- [Create a custom role](custom-create.md)
+- [Create custom roles for enterprise apps](custom-enterprise-apps.md)
 
 ## Manage scope with administrative units
 
 ### How-To Guide
 
-- [Create administrative units](admin-units-manage)
-- [Add members](admin-units-members-add)
-- [Assign roles with scope](manage-roles-portal)
+- [Create administrative units](admin-units-manage.md)
+- [Add members](admin-units-members-add.md)
+- [Assign roles with scope](manage-roles-portal.md)

@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Configure inheritable permissions on an agent identity blueprint to specify which delegated scopes can be inherited by agent identities. A scope is eligible for inheritance only when the resource app is configured as inheritable and the scope is granted to the blueprint principal.
 
-For conceptual background on how inheritable permissions relate to required resource access and direct permission grants, see [Inheritable permissions and required resource access](concept-inheritable-permissions).
+For conceptual background on how inheritable permissions relate to required resource access and direct permission grants, see [Inheritable permissions and required resource access](concept-inheritable-permissions.md).
 
 ## Prerequisites
 
@@ -49,7 +49,7 @@ For conceptual background on how inheritable permissions relate to required reso
 
 The public Microsoft Graph beta `inheritablePermission` resource documents delegated scope inheritance through `inheritableScopes`. The broader Agent ID permission model also describes application-role inheritance, but the public Graph reference doesn't define an application-role property or payload. Confirm the supported Graph API contract before relying on application-role inheritance.
 
-For inheritance conditions and the distinction between declarations and grants, see [Inheritable permissions and required resource access](concept-inheritable-permissions) and the [Microsoft Graph `inheritablePermission` resource](/en-us/graph/api/resources/inheritablepermission?view=graph-rest-beta&amp;preserve-view=true).
+For inheritance conditions and the distinction between declarations and grants, see [Inheritable permissions and required resource access](concept-inheritable-permissions.md) and the [Microsoft Graph `inheritablePermission` resource](https://learn.microsoft.com/en-us/graph/api/resources/inheritablepermission?view=graph-rest-beta&preserve-view=true).
 
 ## Inheritance patterns
 
@@ -71,7 +71,7 @@ Regularly review the scopes configured on each blueprint and the grants on its b
 
 ## Configure scope inheritance (using Microsoft Graph)
 
-These examples use the Microsoft Graph beta API. Beta APIs are subject to change and aren't supported for production applications. For details, see the Microsoft Graph [create](/en-us/graph/api/agentidentityblueprint-post-inheritablepermissions?view=graph-rest-beta&amp;preserve-view=true), [update](/en-us/graph/api/inheritablepermission-update?view=graph-rest-beta&amp;preserve-view=true), and [delete](/en-us/graph/api/agentidentityblueprint-delete-inheritablepermissions?view=graph-rest-beta&amp;preserve-view=true) operations.
+These examples use the Microsoft Graph beta API. Beta APIs are subject to change and aren't supported for production applications. For details, see the Microsoft Graph [create](https://learn.microsoft.com/en-us/graph/api/agentidentityblueprint-post-inheritablepermissions?view=graph-rest-beta&preserve-view=true), [update](https://learn.microsoft.com/en-us/graph/api/inheritablepermission-update?view=graph-rest-beta&preserve-view=true), and [delete](https://learn.microsoft.com/en-us/graph/api/agentidentityblueprint-delete-inheritablepermissions?view=graph-rest-beta&preserve-view=true) operations.
 
 Use the `inheritablePermissions` navigation property on the `agentIdentityBlueprint` application resource. Each entry specifies scope inheritance for one resource app. When specifying `resourceAppId`, use the resource app's application ID in GUID format.
 

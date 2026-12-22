@@ -55,7 +55,7 @@ If you use Connect with a build from 2017 March or earlier, then you should not 
 
 Important
 
-You can only set the service account on first installation. It isn't supported to change the service account after the installation has been completed. If you need to change the service account password, this is supported and instructions can be found [here](how-to-connect-sync-change-serviceacct-pass).
+You can only set the service account on first installation. It isn't supported to change the service account after the installation has been completed. If you need to change the service account password, this is supported and instructions can be found [here](how-to-connect-sync-change-serviceacct-pass.md).
 
 The following is a table of the default, recommended, and supported options for the sync service account.
 
@@ -66,8 +66,8 @@ Legend:
 - Non-bold - Supported option
 - Local account - Local user account on the server
 - Domain account - Domain user account
-- sMSA - [standalone Managed Service account](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd548356%28v=ws.10%29)
-- gMSA - [group managed service account](/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831782%28v=ws.11%29)
+- sMSA - [standalone Managed Service account](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd548356%28v=ws.10%29)
+- gMSA - [group managed service account](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831782%28v=ws.11%29)
 
 | Machine type | **LocalDB Express** | **LocalDB/LocalSQL Custom** | **Remote SQL Custom** |
 | --- | --- | --- | --- |
@@ -78,19 +78,19 @@ Legend:
 
 A Virtual Service Account is a special type of managed local account that doesn't have a password and is automatically managed by Windows.
 
-![Virtual service account](media/concept-adsync-service-account/account-1.png)
+![Virtual service account](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-adsync-service-account/account-1.png)
 
 The Virtual Service Account is intended to be used with scenarios where the sync engine and SQL are on the same server. If you use remote SQL, then we recommend using a group managed service account instead.
 
-The Virtual Service Account can't be used on a Domain Controller due to [Windows Data Protection API (DPAPI)](/en-us/previous-versions/ms995355%28v=msdn.10%29) issues.
+The Virtual Service Account can't be used on a Domain Controller due to [Windows Data Protection API (DPAPI)](https://learn.microsoft.com/en-us/previous-versions/ms995355%28v=msdn.10%29) issues.
 
 ## Managed Service Account
 
-If you use a remote SQL Server, then we recommend to using a group managed service account. For more information on how to prepare your Active Directory for group managed service account, see [Group Managed Service Accounts Overview](/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831782%28v=ws.11%29).
+If you use a remote SQL Server, then we recommend to using a group managed service account. For more information on how to prepare your Active Directory for group managed service account, see [Group Managed Service Accounts Overview](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/hh831782%28v=ws.11%29).
 
-To use this option, on the [Install required components](how-to-connect-install-custom#install-required-components) page, select **Use an existing service account**, and select **Managed Service Account**.
+To use this option, on the [Install required components](how-to-connect-install-custom.md#install-required-components) page, select **Use an existing service account**, and select **Managed Service Account**.
 
-![managed service account](media/concept-adsync-service-account/account-2.png)
+![managed service account](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-adsync-service-account/account-2.png)
 
 It's also supported to use a standalone managed service account. However, these can only be used on the local machine and there's no benefit to using them over the default Virtual Service Account.
 
@@ -109,7 +109,7 @@ The installation wizard creates a local service account (unless you specify the 
 - You use a remote server running SQL Server
 - You use a proxy that requires authentication
 
-![user account](media/concept-adsync-service-account/account-3.png)
+![user account](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/concept-adsync-service-account/account-3.png)
 
 The account is created with a long complex password that doesn't expire.
 

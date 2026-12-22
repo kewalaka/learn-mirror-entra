@@ -35,13 +35,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Secure APIs used as API connectors in Microsoft Entra External ID self-service sign-up user flows - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
 When integrating a REST API within a Microsoft Entra External ID self-service sign-up user flow, you must protect your REST API endpoint with authentication. The REST API authentication ensures that only services that have proper credentials, such as Microsoft Entra ID, can make calls to your endpoint. This article explores how to secure REST API.
 
 ## Prerequisites
 
-Complete the steps in the [Walkthrough: Add an API connector to a sign-up user flow](self-service-sign-up-add-api-connector) guide.
+Complete the steps in the [Walkthrough: Add an API connector to a sign-up user flow](self-service-sign-up-add-api-connector.md) guide.
 
 You can protect your API endpoint by using either HTTP basic authentication or HTTPS client certificate authentication. In either case, you provide the credentials that Microsoft Entra ID uses when calling your API endpoint. Your API endpoint then checks the credentials and performs authorization decisions.
 
@@ -51,11 +51,11 @@ HTTP basic authentication is defined in [RFC 2617](https://tools.ietf.org/html/r
 
 To configure an API Connector with HTTP basic authentication, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **Overview**.
 3. Select **All API connectors**, and then select the **API Connector** you want to configure.
 4. For the **Authentication type**, select **Basic**.
-5. Provide the **Username**, and **Password** of your REST API endpoint. ![Screenshot of basic authentication configuration for an API connector.](media/secure-api-connector/api-connector-config.png)
+5. Provide the **Username**, and **Password** of your REST API endpoint. ![Screenshot of basic authentication configuration for an API connector.](https://learn.microsoft.com/en-us/entra/external-id/media/secure-api-connector/api-connector-config.png)
 6. Select **Save**.
 
 ## HTTPS client certificate authentication
@@ -70,7 +70,7 @@ In production environments, the certificate must be signed by a certificate auth
 
 #### Option 1: Use Azure Key Vault (recommended)
 
-To create a certificate, you can use [Azure Key Vault](/en-us/azure/key-vault/certificates/create-certificate), which has options for self-signed certificates and integrations with certificate issuer providers for signed certificates. Recommended settings include:
+To create a certificate, you can use [Azure Key Vault](https://learn.microsoft.com/en-us/azure/key-vault/certificates/create-certificate), which has options for self-signed certificates and integrations with certificate issuer providers for signed certificates. Recommended settings include:
 
 - **Subject**: `CN=<yourapiname>.<tenantname>.onmicrosoft.com`
 - **Content Type**: `PKCS #12`
@@ -79,14 +79,14 @@ To create a certificate, you can use [Azure Key Vault](/en-us/azure/key-vault/ce
 - **Key Size**: `2048`
 - **Exportable Private Key**: `Yes` (in order to be able to export `.pfx` file)
 
-You can then [export the certificate](/en-us/azure/key-vault/certificates/how-to-export-certificate).
+You can then [export the certificate](https://learn.microsoft.com/en-us/azure/key-vault/certificates/how-to-export-certificate).
 
 #### Option 2: prepare a self-signed certificate using PowerShell
 
 If you don't already have a certificate, you can use a self-signed certificate. A self-signed certificate is a security certificate that is not signed by a certificate authority (CA) and doesn't provide the security guarantees of a certificate signed by a CA.
 
 # [Windows](#tab/windows)
-On Windows, use the [New-SelfSignedCertificate](/en-us/powershell/module/pki/new-selfsignedcertificate) cmdlet in PowerShell to generate a certificate.
+On Windows, use the [New-SelfSignedCertificate](https://learn.microsoft.com/en-us/powershell/module/pki/new-selfsignedcertificate) cmdlet in PowerShell to generate a certificate.
 
 1. Run the following PowerShell command to generate a self-signed certificate. Modify the `-Subject` argument as appropriate for your application and Azure AD B2C tenant name such as `contosowebapp.contoso.onmicrosoft.com`. You can also adjust the `-NotAfter` date to specify a different expiration for the certificate.
 
@@ -130,17 +130,17 @@ On macOS, use [Certificate Assistant](https://support.apple.com/guide/keychain-a
 
 To configure an API Connector with client certificate authentication, follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **External Identities** &gt; **Overview**.
 3. Select **All API connectors**, and then select the **API Connector** you want to configure.
 4. For the **Authentication type**, select **Certificate**.
 5. In the **Upload certificate** box, select your certificate's .pfx file with a private key.
-6. In the **Enter Password** box, type the certificate's password. ![Screenshot of certificate authentication configuration for an API connector.](media/secure-api-connector/api-connector-upload-cert.png)
+6. In the **Enter Password** box, type the certificate's password. ![Screenshot of certificate authentication configuration for an API connector.](https://learn.microsoft.com/en-us/entra/external-id/media/secure-api-connector/api-connector-upload-cert.png)
 7. Select **Save**.
 
 ### Perform authorization decisions
 
-Your API must implement the authorization based on sent client certificates in order to protect the API endpoints. For Azure App Service and Azure Functions, see [configure TLS mutual authentication](/en-us/azure/app-service/app-service-web-configure-tls-mutual-auth) to learn how to enable and *validate the certificate from your API code*. You can alternatively use Azure API Management as a layer in front of any API service to [check client certificate properties](/en-us/azure/api-management/api-management-howto-mutual-certificates-for-clients) against desired values.
+Your API must implement the authorization based on sent client certificates in order to protect the API endpoints. For Azure App Service and Azure Functions, see [configure TLS mutual authentication](https://learn.microsoft.com/en-us/azure/app-service/app-service-web-configure-tls-mutual-auth) to learn how to enable and *validate the certificate from your API code*. You can alternatively use Azure API Management as a layer in front of any API service to [check client certificate properties](https://learn.microsoft.com/en-us/azure/api-management/api-management-howto-mutual-certificates-for-clients) against desired values.
 
 ### Renewing certificates
 
@@ -148,10 +148,10 @@ We recommend setting reminder alerts for when your certificate expires. You need
 
 To upload a new certificate to an existing API connector, select the API connector under **API connectors** and select on **Upload new certificate**. Microsoft Entra ID automatically uses the most recently uploaded certificate that isn't expired and whose start date has passed.
 
-![Screenshot of a new certificate, when one already exists.](media/secure-api-connector/api-connector-renew-cert.png)
+![Screenshot of a new certificate, when one already exists.](https://learn.microsoft.com/en-us/entra/external-id/media/secure-api-connector/api-connector-renew-cert.png)
 
 ## API key authentication
 
-Some services use an "API key" mechanism to obfuscate access to your HTTP endpoints during development by requiring the caller to include a unique key as an HTTP header or HTTP query parameter. For [Azure Functions](/en-us/azure/azure-functions/functions-bindings-http-webhook-trigger#authorization-keys), include the `code` as a query parameter in the **Endpoint URL** of your API connector. For example, `https://contoso.azurewebsites.net/api/endpoint`**`?code=0123456789`**).
+Some services use an "API key" mechanism to obfuscate access to your HTTP endpoints during development by requiring the caller to include a unique key as an HTTP header or HTTP query parameter. For [Azure Functions](https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-http-webhook-trigger#authorization-keys), include the `code` as a query parameter in the **Endpoint URL** of your API connector. For example, `https://contoso.azurewebsites.net/api/endpoint`**`?code=0123456789`**).
 
 You shouldn't use this mechanism alone in production. Therefore, configuration for basic or certificate authentication is always required. If you don't wish to implement any authentication method (not recommended) for development purposes, you can select 'basic' authentication in the API connector configuration and use temporary values for `username` and `password` that your API can disregard while you implement proper authorization.

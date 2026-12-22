@@ -48,7 +48,7 @@ Now that your users are synchronized to the cloud, you need to assign them a lic
 
 ### To assign a Microsoft Entra ID P1 or P2 or Enterprise Mobility Suite License
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. On the left, select **Active Directory**.
 3. On the **Active Directory** page, double-select the directory that has the users you want to set up.
 4. At the top of the directory page, select **Licenses**.
@@ -61,11 +61,11 @@ Use the [Microsoft Entra admin center](https://entra.microsoft.com) to check the
 
 ### To verify the scheduled synchronization task
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 2. Browse to **Entra ID** &gt; **Entra Connect** &gt; **Connect sync**.
 3. At the top of the page, note the last synchronization.
 
-![Directory sync time](media/how-to-connect-post-installation/verify2.png)
+![Directory sync time](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-post-installation/verify2.png)
 
 ## Start a scheduled synchronization task
 
@@ -79,7 +79,7 @@ If you need to run a synchronization task, you can do this by:
 6. On the **Ready to Configure** screen, ensure that the **Start the synchronization process when configuration completes** box is selected.
 7. Select **Configure**.
 
-For more information on the Microsoft Entra Connect Sync Scheduler, see [Microsoft Entra Connect Scheduler](how-to-connect-sync-feature-scheduler).
+For more information on the Microsoft Entra Connect Sync Scheduler, see [Microsoft Entra Connect Scheduler](how-to-connect-sync-feature-scheduler.md).
 
 ## Additional tasks available in Microsoft Entra Connect
 
@@ -87,7 +87,7 @@ After your initial installation of Microsoft Entra Connect, you can always start
 
 The following table provides a summary of these tasks and a brief description of each task.
 
-![List of additional tasks](media/how-to-connect-post-installation/addtasks2.png)
+![List of additional tasks](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-post-installation/addtasks2.png)
 
 | Additional task | Description |
 | --- | --- |

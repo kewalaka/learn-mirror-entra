@@ -75,7 +75,7 @@ Use `groupMembershipClaims` to control the group memberships considered for the 
 | `ApplicationGroup` | Only groups assigned to the application. |
 | `DirectoryRole` | No optional group SIDs when used by itself. |
 
-Use `ApplicationGroup` when possible. This value limits the memberships considered for the application and helps reduce the likelihood of exceeding the 1,010-group SID limit. For more information, see [Manage users and groups assignment to an application](../enterprise-apps/assign-user-or-group-access-portal?pivots=portal).
+Use `ApplicationGroup` when possible. This value limits the memberships considered for the application and helps reduce the likelihood of exceeding the 1,010-group SID limit. For more information, see [Manage users and groups assignment to an application](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/assign-user-or-group-access-portal?pivots=portal).
 
 Important
 
@@ -119,11 +119,11 @@ Use only the canonical selector names in the preceding table. The pre-release na
     - **Cloud-only group SIDs**
 8. Select **Save**.
 
-[![Screenshot of the Edit groups claim pane with Kerberos group SID category options.](media/configure-optional-group-claims-kerberos/select-kerberos-group-sids.png)](media/configure-optional-group-claims-kerberos/select-kerberos-group-sids.png#lightbox)
+[![Screenshot of the Edit groups claim pane with Kerberos group SID category options.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/configure-optional-group-claims-kerberos/select-kerberos-group-sids.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/configure-optional-group-claims-kerberos/select-kerberos-group-sids.png#lightbox)
 
 After you save the configuration, the `groups` claim appears with the **Kerberos** token type.
 
-[![Screenshot of Token configuration showing a groups claim for the Kerberos token type.](media/configure-optional-group-claims-kerberos/kerberos-groups-claim.png)](media/configure-optional-group-claims-kerberos/kerberos-groups-claim.png#lightbox)
+[![Screenshot of Token configuration showing a groups claim for the Kerberos token type.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/configure-optional-group-claims-kerberos/kerberos-groups-claim.png)](https://learn.microsoft.com/en-us/entra/identity/authentication/media/configure-optional-group-claims-kerberos/kerberos-groups-claim.png#lightbox)
 
 # [Microsoft Graph](#tab/microsoft-graph)
 During preview, use the Microsoft Graph beta endpoint.

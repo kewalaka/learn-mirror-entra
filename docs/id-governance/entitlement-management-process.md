@@ -50,7 +50,7 @@ The catalog, access package, and policy settings control whether an identity can
 
 An identity that needs access to the resources in an access package can submit an access request. Depending on the configuration of the policy, the request might require an approval. When a request is approved, a process begins to assign the user access to each resource in the access package. The following diagram shows an overview of the process and the different states:
 
-![Approval process diagram](media/entitlement-management-process/request-process.png)
+![Approval process diagram](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-process/request-process.png)
 
 | State | Description |
 | --- | --- |
@@ -69,7 +69,7 @@ An identity that needs access to the resources in an access package can submit a
 
 If you're an approver, you're sent email notifications when you need to approve an access request. You also receive notifications when an access request has been completed. You're also sent email notifications that indicate the status of your request if you're a requestor.
 
-The following diagrams show when these email notifications are sent to either the approvers or the requestor. Reference the [email notifications table](entitlement-management-process#email-notifications-table) to find the corresponding number to the email notifications displayed in the diagrams.
+The following diagrams show when these email notifications are sent to either the approvers or the requestor. Reference the [email notifications table](entitlement-management-process.md#email-notifications-table) to find the corresponding number to the email notifications displayed in the diagrams.
 
 Note
 
@@ -79,19 +79,19 @@ If the admin directly assigns a user to an access package, you won't receive an 
 
 The following diagram shows the experience of first approvers and alternate approvers, and the email notifications they receive during the request process:
 
-[![First and alternate approvers process flow](media/entitlement-management-process/first-approvers-and-alternate-with-escalation-flow.png)](media/entitlement-management-process/first-approvers-and-alternate-with-escalation-flow.png#lightbox)
+[![First and alternate approvers process flow](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-process/first-approvers-and-alternate-with-escalation-flow.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-process/first-approvers-and-alternate-with-escalation-flow.png#lightbox)
 
 ### Requestors
 
 The following diagram shows the experience of requestors and the email notifications they receive during the request process:
 
-[![Requestor process flow](media/entitlement-management-process/requestor-approval-request-flow.png)](media/entitlement-management-process/requestor-approval-request-flow.png#lightbox)
+[![Requestor process flow](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-process/requestor-approval-request-flow.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-process/requestor-approval-request-flow.png#lightbox)
 
 ### Multi-stage approval
 
 The following diagram shows the experience of stage-1 and stage-2 approvers and the email notifications they receive during the request process:
 
-[![2-stage approval process flow](media/entitlement-management-process/2stage-approval-with-request-timeout-flow.png)](media/entitlement-management-process/2stage-approval-with-request-timeout-flow.png#lightbox)
+[![2-stage approval process flow](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-process/2stage-approval-with-request-timeout-flow.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-process/2stage-approval-with-request-timeout-flow.png#lightbox)
 
 ### Email notifications table
 
@@ -126,17 +126,17 @@ When a requestor submits an access request for an access package configured to r
 
 The email includes a link approvers can select on to go to My Access to approve or deny the access request. Here's a sample email notification that is sent to an approver to complete an access request:
 
-![Approve request to access package email](media/entitlement-management-shared/approver-request-email.png)
+![Approve request to access package email](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-shared/approver-request-email.png)
 
 Approvers can also receive a reminder email. The email asks the approver to make a decision on the request. Here's a sample email notification the approver receives to remind them to take action:
 
-![Reminder access request email](media/entitlement-management-process/approver-access-request-reminder-email.png)
+![Reminder access request email](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-process/approver-access-request-reminder-email.png)
 
 ### Alternate approvers request emails
 
 If the alternate approvers setting is enabled and the request is still pending, it's forwarded. Alternate approvers receive an email to approve or deny the request. You can enable alternate approvers in stage-1 and stage-2. Here's a sample email of the notification the alternate approvers receive:
 
-![Alternate approvers request email](media/entitlement-management-process/alternate-approver-email-fwd-request.png)
+![Alternate approvers request email](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-process/alternate-approver-email-fwd-request.png)
 
 Both the approver and the alternate approvers can approve or deny the request.
 
@@ -144,15 +144,15 @@ Both the approver and the alternate approvers can approve or deny the request.
 
 When an approver receives an access request submitted by a requestor, they can approve or deny the access request. The approver needs to add a business justification for their decision. Here's a sample email sent to the approvers and alternate approvers after a request is approved:
 
-![Approved request to access package email](media/entitlement-management-process/approver-request-email-approved.png)
+![Approved request to access package email](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-process/approver-request-email-approved.png)
 
 When an access request is approved, and their access is provisioned, an email notification is sent to the requestor that they now have access to the access package. Here's a sample email notification that is sent to a requestor when they're granted access to an access package:
 
-![Approved requestor access request email](media/entitlement-management-process/requestor-email-approved.png)
+![Approved requestor access request email](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-process/requestor-email-approved.png)
 
 When an access request is denied, an email notification is sent to the requestor. Here's a sample email notification that is sent to a requestor when their access request is denied:
 
-![Requestor request denied email](media/entitlement-management-process/requestor-email-denied.png)
+![Requestor request denied email](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-process/requestor-email-denied.png)
 
 ### Multi-stage approval access request emails
 
@@ -170,8 +170,8 @@ When the request reaches its configured expiration date and expires, it can no l
 
 An email notification is sent to the requestor, notifying them that their access request has expired, and that they need to resubmit the access request. The following diagram shows the experience of the requestor and the email notifications they receive when they request to extend access:
 
-[![Requestor extend access process flow](media/entitlement-management-process/requestor-expiration-request-flow.png)](media/entitlement-management-process/requestor-expiration-request-flow.png#lightbox)
+[![Requestor extend access process flow](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-process/requestor-expiration-request-flow.png)](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-process/requestor-expiration-request-flow.png#lightbox)
 
 Here's a sample email notification that is sent to a requestor when their access request has expired:
 
-![Requestor expired access request email](media/entitlement-management-process/requestor-email-request-expired.png)
+![Requestor expired access request email](https://learn.microsoft.com/en-us/entra/id-governance/media/entitlement-management-process/requestor-email-request-expired.png)

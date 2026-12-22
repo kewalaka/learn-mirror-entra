@@ -36,23 +36,23 @@ This article discusses what you need to know about the public keys that are used
 
 ## Overview of signing keys in the Microsoft identity platform
 
-The Microsoft identity platform uses public-key cryptography built on industry standards to establish trust between itself and the applications that use it. In practical terms, this works in the following way: The Microsoft identity platform uses a signing key that consists of a public and private key pair. When a user signs in to an application that uses the Microsoft identity platform for authentication, the Microsoft identity platform creates a security token that contains information about the user. This token is signed by the Microsoft identity platform using its private key before being sent back to the application. To verify that the token is valid and originated from Microsoft identity platform, the application must validate the token’s signature using the public keys exposed by the Microsoft identity platform that is contained in the tenant’s [OpenID Connect discovery document](https://openid.net/specs/openid-connect-discovery-1_0.html) or SAML/WS-Fed [federation metadata document](federation-metadata).
+The Microsoft identity platform uses public-key cryptography built on industry standards to establish trust between itself and the applications that use it. In practical terms, this works in the following way: The Microsoft identity platform uses a signing key that consists of a public and private key pair. When a user signs in to an application that uses the Microsoft identity platform for authentication, the Microsoft identity platform creates a security token that contains information about the user. This token is signed by the Microsoft identity platform using its private key before being sent back to the application. To verify that the token is valid and originated from Microsoft identity platform, the application must validate the token’s signature using the public keys exposed by the Microsoft identity platform that is contained in the tenant’s [OpenID Connect discovery document](https://openid.net/specs/openid-connect-discovery-1_0.html) or SAML/WS-Fed [federation metadata document](federation-metadata.md).
 
-For security purposes, the Microsoft identity platform’s signing key rolls on a periodic basis and, in the case of an emergency, could be rolled over immediately. There's no set or guaranteed time between these key rolls. Any application that integrates with the Microsoft identity platform should be prepared to handle a key rollover event no matter how frequently it may occur. If your application doesn't handle sudden refreshes, and attempts to use an expired key to verify the signature on a token, your application incorrectly rejects the token. It's recommended to use [standard libraries](reference-v2-libraries) to ensure key metadata is correctly refreshed, and kept up to date. In cases where standard libraries aren't used, make sure the implementation follows the best practices section.
+For security purposes, the Microsoft identity platform’s signing key rolls on a periodic basis and, in the case of an emergency, could be rolled over immediately. There's no set or guaranteed time between these key rolls. Any application that integrates with the Microsoft identity platform should be prepared to handle a key rollover event no matter how frequently it may occur. If your application doesn't handle sudden refreshes, and attempts to use an expired key to verify the signature on a token, your application incorrectly rejects the token. It's recommended to use [standard libraries](reference-v2-libraries.md) to ensure key metadata is correctly refreshed, and kept up to date. In cases where standard libraries aren't used, make sure the implementation follows the best practices section.
 
 There's always more than one valid key available in the OpenID Connect discovery document and the federation metadata document. Your application should be prepared to use any and all of the keys specified in the document, since one key may be rolled soon, another may be its replacement, and so forth. The number of keys present can change over time based on the internal architecture of the Microsoft identity platform as we support new platforms, new clouds, or new authentication protocols. Neither the order of the keys in the JSON response nor the order in which they were exposed should be considered meaningful to your application. To learn more about JSON Web Key data structure, you may reference [RFC7517](https://www.rfc-editor.org/rfc/rfc7517).
 
-Applications that support only a single signing key, or applications that require manual updates to the signing keys, are inherently less secure and less reliable. They should be updated to use [standard libraries](reference-v2-libraries) to ensure that they're always using up-to-date signing keys, among other best practices.
+Applications that support only a single signing key, or applications that require manual updates to the signing keys, are inherently less secure and less reliable. They should be updated to use [standard libraries](reference-v2-libraries.md) to ensure that they're always using up-to-date signing keys, among other best practices.
 
 ## Best practices for keys metadata caching and validation
 
-- Discover keys using the tenant-specific endpoint as described in [OpenID Connect (OIDC)](v2-protocols-oidc) and [Federation metadata](federation-metadata)
+- Discover keys using the tenant-specific endpoint as described in [OpenID Connect (OIDC)](v2-protocols-oidc.md) and [Federation metadata](federation-metadata.md)
 - Even if your application is deployed across multiple tenants, it’s recommended to always discover and cache keys independently for each tenant the application serves (using the tenant-specific endpoint). A key that is common across tenants today can become distinct across tenants in the future.
 - Use the caching algorithm below to ensure the caching is resilient and secure
 
 ### Keys metadata caching algorithm:
 
-Our [standard libraries](reference-v2-libraries) implement resilient and secure caching of keys. It’s recommended to use them to avoid subtle defects in the implementation. For custom implementations, here's the rough algorithm:
+Our [standard libraries](reference-v2-libraries.md) implement resilient and secure caching of keys. It’s recommended to use them to avoid subtle defects in the implementation. For custom implementations, here's the rough algorithm:
 
 #### General considerations:
 
@@ -90,7 +90,7 @@ The .NET implementation of this algorithm is available from [BaseConfigurationMa
 
 This procedure uses a global (lastSuccessfulRefreshTime timestamp) to prevent conditions that refresh keys too often.
 
-- [OpenID Connect (OIDC)](v2-protocols-oidc)
+- [OpenID Connect (OIDC)](v2-protocols-oidc.md)
 
 ```csharp
 KeyRefresh(issuer)
@@ -172,7 +172,7 @@ How your application handles key rollover depends on variables such as the type 
 
 This guidance is **not** applicable for:
 
-- Applications added from Microsoft Entra Application Gallery (including Custom) have separate guidance regarding signing keys. [More information.](../identity/enterprise-apps/tutorial-manage-certificates-for-federated-single-sign-on)
+- Applications added from Microsoft Entra Application Gallery (including Custom) have separate guidance regarding signing keys. [More information.](../identity/enterprise-apps/tutorial-manage-certificates-for-federated-single-sign-on.md)
 - On-premises applications published via application proxy don't have to worry about signing keys.
 
 ### Native client applications accessing resources
@@ -285,7 +285,7 @@ If you created a web API application in Visual Studio 2013 using the Web API tem
 
 If you manually configured authentication, follow the instructions below to learn how to configure your web API to automatically update its key information.
 
-The following code snippet demonstrates how to get the latest keys from the federation metadata document, and then uses the [JWT Token Handler](/en-us/previous-versions/dotnet/framework/windows-identity-foundation/json-web-token-handler) to validate the token. The code snippet assumes that you'll use your own caching mechanism for persisting the key to validate future tokens from Microsoft identity platform, whether it be in a database, configuration file, or elsewhere.
+The following code snippet demonstrates how to get the latest keys from the federation metadata document, and then uses the [JWT Token Handler](https://learn.microsoft.com/en-us/previous-versions/dotnet/framework/windows-identity-foundation/json-web-token-handler) to validate the token. The code snippet assumes that you'll use your own caching mechanism for persisting the key to validate future tokens from Microsoft identity platform, whether it be in a database, configuration file, or elsewhere.
 
 ```
 using System;
@@ -377,7 +377,7 @@ namespace JWTValidation
 
 ### Web applications protecting resources and created with Visual Studio 2012
 
-If your application was built in Visual Studio 2012, you probably used the Identity and Access Tool to configure your application. It’s also likely that you're using the [Validating Issuer Name Registry (VINR)](/en-us/previous-versions/dotnet/framework/windows-identity-foundation/validating-issuer-name-registry). The VINR is responsible for maintaining information about trusted identity providers (Microsoft identity platform) and the keys used to validate tokens issued by them. The VINR also makes it easy to automatically update the key information stored in a Web.config file by downloading the latest federation metadata document associated with your directory, checking if the configuration is out of date with the latest document, and updating the application to use the new key as necessary.
+If your application was built in Visual Studio 2012, you probably used the Identity and Access Tool to configure your application. It’s also likely that you're using the [Validating Issuer Name Registry (VINR)](https://learn.microsoft.com/en-us/previous-versions/dotnet/framework/windows-identity-foundation/validating-issuer-name-registry). The VINR is responsible for maintaining information about trusted identity providers (Microsoft identity platform) and the keys used to validate tokens issued by them. The VINR also makes it easy to automatically update the key information stored in a Web.config file by downloading the latest federation metadata document associated with your directory, checking if the configuration is out of date with the latest document, and updating the application to use the new key as necessary.
 
 If you created your application using any of the code samples or walkthrough documentation provided by Microsoft, the key rollover logic is already included in your project. You'll notice that the code below already exists in your project. If your application doesn't already have this logic, follow the steps below to add it and to verify that it’s working correctly.
 

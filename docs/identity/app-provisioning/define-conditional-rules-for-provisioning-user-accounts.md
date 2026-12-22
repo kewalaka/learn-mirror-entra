@@ -46,12 +46,12 @@ You use scoping filters to prevent objects in applications that support automate
 
 Scoping filters can be used differently depending on the type of provisioning connector:
 
-- **Outbound provisioning from Microsoft Entra ID to SaaS applications**. When Microsoft Entra ID is the source system, [user and group assignments](../enterprise-apps/assign-user-or-group-access-portal) are the most common method for determining which users are in scope for provisioning. These assignments also are used for enabling single sign-on and provide a single method to manage access and provisioning. Scoping filters can be used optionally, in addition to assignments or instead of them, to filter users based on attribute values.
+- **Outbound provisioning from Microsoft Entra ID to SaaS applications**. When Microsoft Entra ID is the source system, [user and group assignments](../enterprise-apps/assign-user-or-group-access-portal.md) are the most common method for determining which users are in scope for provisioning. These assignments also are used for enabling single sign-on and provide a single method to manage access and provisioning. Scoping filters can be used optionally, in addition to assignments or instead of them, to filter users based on attribute values.
 
     Tip
 
     The more users and groups in scope for provisioning, the longer the synchronization process can take. Setting the scope to sync assigned users and groups, limiting the number of groups assigned to the app, and limiting the size of the groups will reduce the time it takes to synchronize everyone that is in scope.
-- **Inbound provisioning from HCM applications to Microsoft Entra ID and Active Directory**. When an [HCM application such as Workday](../saas-apps/workday-tutorial) is the source system, scoping filters are the primary method for determining which users should be provisioned from the HCM application to Active Directory or Microsoft Entra ID.
+- **Inbound provisioning from HCM applications to Microsoft Entra ID and Active Directory**. When an [HCM application such as Workday](../saas-apps/workday-tutorial.md) is the source system, scoping filters are the primary method for determining which users should be provisioned from the HCM application to Active Directory or Microsoft Entra ID.
 
 By default, Microsoft Entra provisioning connectors don't have any attribute-based scoping filters configured.
 
@@ -59,7 +59,7 @@ By default, Microsoft Entra provisioning connectors don't have any attribute-bas
 
 ::: zone pivot="cross-tenant-synchronization"
 
-When Microsoft Entra ID is the source system, [user and group assignments](../enterprise-apps/assign-user-or-group-access-portal) are the most common method for determining which users are in scope for provisioning. Reducing the number of users in scope improves performance and synchronizing assigned users and groups instead of synchronizing all users and groups is recommended.
+When Microsoft Entra ID is the source system, [user and group assignments](../enterprise-apps/assign-user-or-group-access-portal.md) are the most common method for determining which users are in scope for provisioning. Reducing the number of users in scope improves performance and synchronizing assigned users and groups instead of synchronizing all users and groups is recommended.
 
 Scoping filters can be used optionally, in addition to scoping by assignment. A scoping filter allows the Microsoft Entra provisioning service to include or exclude any users who have an attribute that matches a specific value. For example, when provisioning users from a sales team, you can specify that only users with a "Department" attribute of "Sales" should be in scope for provisioning.
 
@@ -77,7 +77,7 @@ Each user or group processed by the Microsoft Entra provisioning service is alwa
 
 As an example, consider the following scoping filter:
 
-![Scoping filter](media/define-conditional-rules-for-provisioning-user-accounts/scoping-filter.png)
+![Scoping filter](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/media/define-conditional-rules-for-provisioning-user-accounts/scoping-filter.png)
 
 According to this scoping filter, users must satisfy the following criteria to be provisioned:
 
@@ -88,11 +88,11 @@ According to this scoping filter, users must satisfy the following criteria to b
 
 ## Create scoping filters
 
-Scoping filters are configured as part of the attribute mappings for each Microsoft Entra user provisioning connector. The following procedure assumes that you already set up automatic provisioning for [one of the supported applications](../saas-apps/tutorial-list) and are adding a scoping filter to it.
+Scoping filters are configured as part of the attribute mappings for each Microsoft Entra user provisioning connector. The following procedure assumes that you already set up automatic provisioning for [one of the supported applications](../saas-apps/tutorial-list.md) and are adding a scoping filter to it.
 
 ### Create a scoping filter
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 
 ::: zone pivot="app-provisioning"
 
@@ -116,7 +116,7 @@ Scoping filters are configured as part of the attribute mappings for each Micros
 
     b. **Scope by assignment** — Choose whether to scope users and groups by assignment (recommended).
 
-    c. **Users and groups** — Select the users and groups to include in scope. This option determines which users are assigned to the app. This is the same list of users and groups used for single sign-on. For more information, see [Assign users and groups to an application](../enterprise-apps/assign-user-or-group-access-portal).
+    c. **Users and groups** — Select the users and groups to include in scope. This option determines which users are assigned to the app. This is the same list of users and groups used for single sign-on. For more information, see [Assign users and groups to an application](../enterprise-apps/assign-user-or-group-access-portal.md).
 
     d. **Scope by attribute** — Define attribute-based scoping clauses. Select a source **Attribute Name**, an **Operator**, and an **Attribute Value** to match against.
 
@@ -135,7 +135,7 @@ Scoping filters are configured as part of the attribute mappings for each Micros
 
     f. **Greater\_Than\_OR\_EQUALS.** Clause returns "true" if the evaluated attribute is greater than or equal to the value. The value specified on the scoping filter must be an integer and the attribute on the user must be an integer [0,1,2,...].
 
-    g. **Includes.** Clause returns "true" if the evaluated attribute contains the string value (case sensitive) as described [here](/en-us/dotnet/api/system.string.contains).
+    g. **Includes.** Clause returns "true" if the evaluated attribute contains the string value (case sensitive) as described [here](https://learn.microsoft.com/en-us/dotnet/api/system.string.contains).
 
     h. **IS FALSE**. Clause returns "true" if the evaluated attribute contains a Boolean value of false.
 
@@ -162,7 +162,7 @@ Scoping filters are configured as part of the attribute mappings for each Micros
 
 Important
 
-Saving a new scoping filter triggers a new full sync for the application, where all users in the source system are evaluated again against the new scoping filter. If a user in the application was previously in scope for provisioning, but falls out of scope, their account is disabled or deprovisioned in the application. To override this default behavior, refer to [Skip deletion for user accounts that go out of scope](skip-out-of-scope-deletions).
+Saving a new scoping filter triggers a new full sync for the application, where all users in the source system are evaluated again against the new scoping filter. If a user in the application was previously in scope for provisioning, but falls out of scope, their account is disabled or deprovisioned in the application. To override this default behavior, refer to [Skip deletion for user accounts that go out of scope](skip-out-of-scope-deletions.md).
 
 ## Common scoping filters
 

@@ -39,19 +39,19 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 When signed in to the [Microsoft Entra admin center](https://entra.microsoft.com) and you try to select the **Custom security attributes** &gt; **Add attribute set** option, it's disabled.
 
-[![Screenshot of Add attribute set option disabled in Microsoft Entra admin center.](media/custom-security-attributes-troubleshoot/attribute-set-add-disabled.png)](media/custom-security-attributes-troubleshoot/attribute-set-add-disabled.png#lightbox)
+[![Screenshot of Add attribute set option disabled in Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-troubleshoot/attribute-set-add-disabled.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-troubleshoot/attribute-set-add-disabled.png#lightbox)
 
 **Cause**
 
-You don't have permissions to add an attribute set. To add an attribute set and custom security attributes, you must be assigned the [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference#attribute-definition-administrator) role.
+You don't have permissions to add an attribute set. To add an attribute set and custom security attributes, you must be assigned the [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-definition-administrator) role.
 
 Important
 
-By default, [Global Administrator](../identity/role-based-access-control/permissions-reference#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
+By default, [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
 
 **Solution**
 
-Make sure that you're assigned the [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference#attribute-definition-administrator) role at either the tenant scope or attribute set scope. For more information, see [Manage access to custom security attributes in Microsoft Entra ID](custom-security-attributes-manage).
+Make sure that you're assigned the [Attribute Definition Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-definition-administrator) role at either the tenant scope or attribute set scope. For more information, see [Manage access to custom security attributes in Microsoft Entra ID](custom-security-attributes-manage.md).
 
 ## Symptom - Error when you try to assign a custom security attribute
 
@@ -64,32 +64,32 @@ This account does not have the necessary admin privileges to change custom secur
 
 **Cause**
 
-You don't have permissions to assign custom security attributes. To assign custom security attributes, you must be assigned the [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference#attribute-assignment-administrator) role.
+You don't have permissions to assign custom security attributes. To assign custom security attributes, you must be assigned the [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-assignment-administrator) role.
 
 Important
 
-By default, [Global Administrator](../identity/role-based-access-control/permissions-reference#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
+By default, [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
 
 **Solution**
 
-Make sure that you're assigned the [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference#attribute-assignment-administrator) role at either the tenant scope or attribute set scope. For more information, see [Manage access to custom security attributes in Microsoft Entra ID](custom-security-attributes-manage).
+Make sure that you're assigned the [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-assignment-administrator) role at either the tenant scope or attribute set scope. For more information, see [Manage access to custom security attributes in Microsoft Entra ID](custom-security-attributes-manage.md).
 
 ## Symptom - Can't filter custom security attributes for users or applications
 
 **Cause 1**
 
-You don't have permissions to filter custom security attributes. To read and filter custom security attributes for users or enterprise applications, you must be assigned the [Attribute Assignment Reader](../identity/role-based-access-control/permissions-reference#attribute-assignment-reader) or [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference#attribute-assignment-administrator) role.
+You don't have permissions to filter custom security attributes. To read and filter custom security attributes for users or enterprise applications, you must be assigned the [Attribute Assignment Reader](../identity/role-based-access-control/permissions-reference.md#attribute-assignment-reader) or [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-assignment-administrator) role.
 
 Important
 
-By default, [Global Administrator](../identity/role-based-access-control/permissions-reference#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
+By default, [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
 
 **Solution 1**
 
-Make sure that you're assigned one of the following Microsoft Entra built-in roles at either the tenant scope or attribute set scope. For more information, see [Manage access to custom security attributes in Microsoft Entra ID](custom-security-attributes-manage).
+Make sure that you're assigned one of the following Microsoft Entra built-in roles at either the tenant scope or attribute set scope. For more information, see [Manage access to custom security attributes in Microsoft Entra ID](custom-security-attributes-manage.md).
 
-- [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference#attribute-assignment-administrator)
-- [Attribute Assignment Reader](../identity/role-based-access-control/permissions-reference#attribute-assignment-reader)
+- [Attribute Assignment Administrator](../identity/role-based-access-control/permissions-reference.md#attribute-assignment-administrator)
+- [Attribute Assignment Reader](../identity/role-based-access-control/permissions-reference.md#attribute-assignment-reader)
 
 **Cause 2**
 
@@ -97,7 +97,7 @@ You're assigned the Attribute Assignment Reader or Attribute Assignment Administ
 
 **Solution 2**
 
-You can delegate the management of custom security attributes at the tenant scope or at the attribute set scope. Make sure you have been assigned access to an attribute set at either the tenant scope or attribute set scope. For more information, see [Manage access to custom security attributes in Microsoft Entra ID](custom-security-attributes-manage).
+You can delegate the management of custom security attributes at the tenant scope or at the attribute set scope. Make sure you have been assigned access to an attribute set at either the tenant scope or attribute set scope. For more information, see [Manage access to custom security attributes in Microsoft Entra ID](custom-security-attributes-manage.md).
 
 **Cause 3**
 
@@ -105,7 +105,7 @@ There are no custom security attributes defined and assigned yet for your tenant
 
 **Solution 3**
 
-Add and assign custom security attributes to users or enterprise applications. For more information, see [Add or deactivate custom security attribute definitions in Microsoft Entra ID](custom-security-attributes-add), [Assign, update, list, or remove custom security attributes for a user](../identity/users/users-custom-security-attributes), or [Assign, update, list, or remove custom security attributes for an application](../identity/enterprise-apps/custom-security-attributes-apps).
+Add and assign custom security attributes to users or enterprise applications. For more information, see [Add or deactivate custom security attribute definitions in Microsoft Entra ID](custom-security-attributes-add.md), [Assign, update, list, or remove custom security attributes for a user](../identity/users/users-custom-security-attributes.md), or [Assign, update, list, or remove custom security attributes for an application](../identity/enterprise-apps/custom-security-attributes-apps.md).
 
 ## Symptom - Custom security attributes can't be deleted
 
@@ -115,11 +115,11 @@ You can only activate and deactivate custom security attribute definitions. Dele
 
 **Solution**
 
-Deactivate the custom security attributes you no longer need. For more information, see [Add or deactivate custom security attribute definitions in Microsoft Entra ID](custom-security-attributes-add).
+Deactivate the custom security attributes you no longer need. For more information, see [Add or deactivate custom security attribute definitions in Microsoft Entra ID](custom-security-attributes-add.md).
 
 ## Symptom - Can't add a role assignment at an attribute set scope using PIM
 
-When you try to add an eligible Microsoft Entra role assignment using [Microsoft Entra Privileged Identity Management (PIM)](../id-governance/privileged-identity-management/pim-configure), you can't set the scope to an attribute set.
+When you try to add an eligible Microsoft Entra role assignment using [Microsoft Entra Privileged Identity Management (PIM)](../id-governance/privileged-identity-management/pim-configure.md), you can't set the scope to an attribute set.
 
 **Cause**
 
@@ -127,7 +127,7 @@ PIM currently doesn't support adding an eligible Microsoft Entra role assignment
 
 ## Symptom - Insufficient privileges to complete the operation
 
-When you try to use [Graph Explorer](/en-us/graph/graph-explorer/graph-explorer-overview) to call Microsoft Graph API for custom security attributes, you see a message similar to the following:
+When you try to use [Graph Explorer](https://learn.microsoft.com/en-us/graph/graph-explorer/graph-explorer-overview) to call Microsoft Graph API for custom security attributes, you see a message similar to the following:
 
 ```
 Forbidden - 403. You need to consent to the permissions on the Modify permissions (Preview) tab
@@ -135,7 +135,7 @@ Authorization_RequestDenied
 Insufficient privileges to complete the operation.
 ```
 
-[![Screenshot of Graph Explorer displaying an insufficient privileges error message.](media/custom-security-attributes-troubleshoot/graph-explorer-insufficient-privileges.png)](media/custom-security-attributes-troubleshoot/graph-explorer-insufficient-privileges.png#lightbox)
+[![Screenshot of Graph Explorer displaying an insufficient privileges error message.](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-troubleshoot/graph-explorer-insufficient-privileges.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-troubleshoot/graph-explorer-insufficient-privileges.png#lightbox)
 
 Or when you try to use a PowerShell command, you see a message similar to the following:
 
@@ -153,7 +153,7 @@ You're using Graph Explorer and you haven't consented to the required custom sec
 
 Open the Permissions panel, select the appropriate custom security attribute permission, and select **Consent**. In the Permissions requested window that appears, review the requested permissions.
 
-[![Screenshot of Graph Explorer Permissions panel with CustomSecAttributeDefinition selected.](media/custom-security-attributes-troubleshoot/graph-explorer-permissions-consent.png)](media/custom-security-attributes-troubleshoot/graph-explorer-permissions-consent.png#lightbox)
+[![Screenshot of Graph Explorer Permissions panel with CustomSecAttributeDefinition selected.](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-troubleshoot/graph-explorer-permissions-consent.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-troubleshoot/graph-explorer-permissions-consent.png#lightbox)
 
 **Cause 2**
 
@@ -161,19 +161,19 @@ You aren't assigned the required custom security attribute role to make the API 
 
 Important
 
-By default, [Global Administrator](../identity/role-based-access-control/permissions-reference#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
+By default, [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
 
 **Solution 2**
 
-Make sure that you're assigned the required custom security attribute role. For more information, see [Manage access to custom security attributes in Microsoft Entra ID](custom-security-attributes-manage).
+Make sure that you're assigned the required custom security attribute role. For more information, see [Manage access to custom security attributes in Microsoft Entra ID](custom-security-attributes-manage.md).
 
 **Cause 3**
 
-You're trying to remove a single-valued custom security attribute assignment by setting it to `null` using the [Update-MgUser](/en-us/powershell/module/microsoft.graph.users/update-mguser) or [Update-MgServicePrincipal](/en-us/powershell/module/microsoft.graph.applications/update-mgserviceprincipal) command.
+You're trying to remove a single-valued custom security attribute assignment by setting it to `null` using the [Update-MgUser](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.users/update-mguser) or [Update-MgServicePrincipal](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.applications/update-mgserviceprincipal) command.
 
 **Solution 3**
 
-Use the [Invoke-MgGraphRequest](/en-us/powershell/microsoftgraph/authentication-commands#using-invoke-mggraphrequest) command instead. For more information, see [Remove a single-valued custom security attribute assignment from a user](../identity/users/users-custom-security-attributes#remove-a-single-valued-custom-security-attribute-assignment-from-a-user) or [Remove custom security attribute assignments from applications](../identity/enterprise-apps/custom-security-attributes-apps#remove-custom-security-attribute-assignments-from-applications-using-microsoft-graph-powershell).
+Use the [Invoke-MgGraphRequest](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-invoke-mggraphrequest) command instead. For more information, see [Remove a single-valued custom security attribute assignment from a user](../identity/users/users-custom-security-attributes.md#remove-a-single-valued-custom-security-attribute-assignment-from-a-user) or [Remove custom security attribute assignments from applications](../identity/enterprise-apps/custom-security-attributes-apps.md#remove-custom-security-attribute-assignments-from-applications-using-microsoft-graph-powershell).
 
 ## Symptom - Request\_UnsupportedQuery error
 
@@ -191,6 +191,6 @@ The request isn't formatted correctly.
 
 **Solution**
 
-If required, add `ConsistencyLevel=eventual` in the request or the header. You might also need to include `$count=true` to ensure the request is routed correctly. For more information, see [Examples: Assign, update, list, or remove custom security attribute assignments using the Microsoft Graph API](/en-us/graph/custom-security-attributes-examples).
+If required, add `ConsistencyLevel=eventual` in the request or the header. You might also need to include `$count=true` to ensure the request is routed correctly. For more information, see [Examples: Assign, update, list, or remove custom security attribute assignments using the Microsoft Graph API](https://learn.microsoft.com/en-us/graph/custom-security-attributes-examples).
 
-[![Screenshot of Graph Explorer with ConsistencyLevel header added.](media/custom-security-attributes-troubleshoot/graph-explorer-consistency-level-header.png)](media/custom-security-attributes-troubleshoot/graph-explorer-consistency-level-header.png#lightbox)
+[![Screenshot of Graph Explorer with ConsistencyLevel header added.](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-troubleshoot/graph-explorer-consistency-level-header.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/custom-security-attributes-troubleshoot/graph-explorer-consistency-level-header.png#lightbox)

@@ -56,7 +56,7 @@ You should consider using Domain Services in the following scenarios:
 
 You can use Domain Services as a transitional capability for Azure-hosted workloads that require legacy authentication, rather than as a general replacement for your on-premises Active Directory or a substitute for cloud-native identity services.
 
-Learn more about these scenarios at [Common use-cases and scenarios for Microsoft Entra Domain Services](scenarios).
+Learn more about these scenarios at [Common use-cases and scenarios for Microsoft Entra Domain Services](scenarios.md).
 
 ## Microsoft Entra Domain Services in the cloud journey
 
@@ -69,7 +69,7 @@ Entra Domain Services acts as a bridge in this journey:
 
 This approach avoids the complexity and security burden of manually deploying and managing AD DCs on Azure Virtual Machines (IaaS). By using Domain Services, you gain the compatibility you need for legacy apps while keeping your identity management centralized in Entra ID.
 
-To learn more about Microsoft’s recommended approach, see [Cloud transformation posture](/en-us/entra/architecture/road-to-the-cloud-posture).
+To learn more about Microsoft’s recommended approach, see [Cloud transformation posture](../../architecture/road-to-the-cloud-posture.md).
 
 ## How does Microsoft Entra Domain Services work?
 
@@ -83,7 +83,7 @@ In hybrid environments, identity information from on‑premises AD DS is synchro
 
 Domain Services works with both cloud‑only Microsoft Entra tenants, and tenants synchronized with an on‑premises AD DS environment. The same set of managed domain capabilities is available in both scenarios.
 
-You can also deploy multiple replica sets across Azure regions to improve availability and support disaster recovery scenarios for legacy applications. For more information, see [Replica sets concepts and features for managed domains](concepts-replica-sets).
+You can also deploy multiple replica sets across Azure regions to improve availability and support disaster recovery scenarios for legacy applications. For more information, see [Replica sets concepts and features for managed domains](concepts-replica-sets.md).
 
 ## Microsoft Entra Domain Services features and benefits
 
@@ -97,9 +97,9 @@ The following features of Domain Services simplify deployment and management ope
 - **Use your corporate credentials/passwords:** Passwords for users in Domain Services are the same as in your Microsoft Entra tenant. Users can use their corporate credentials to domain-join machines, sign in interactively or over remote desktop, and authenticate against the managed domain.
 - **Support for NTLM and Kerberos authentication:** With support for NTLM and Kerberos authentication, you can deploy applications that rely on Windows-integrated authentication.
 - **Built‑in High availability:**Domain Services includes multiple domain controllers, which provide high availability for your managed domain. This high availability guarantees service uptime and resilience to failures.
-    - In regions that support [Azure Availability Zones](/en-us/azure/reliability/availability-zones-overview), these domain controllers are also distributed across zones for additional resiliency.
-- **Disaster recovery:** Use [replica sets](concepts-replica-sets) to provide geographical disaster recovery.
+    - In regions that support [Azure Availability Zones](https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview), these domain controllers are also distributed across zones for additional resiliency.
+- **Disaster recovery:** Use [replica sets](concepts-replica-sets.md) to provide geographical disaster recovery.
 
-A managed domain is a stand‑alone domain and isn’t an extension of an on‑premises domain. If required, you can [configure forest trusts](concepts-forest-trust) with on‑premises AD DS environments to support hybrid access scenario.
+A managed domain is a stand‑alone domain and isn’t an extension of an on‑premises domain. If required, you can [configure forest trusts](concepts-forest-trust.md) with on‑premises AD DS environments to support hybrid access scenario.
 
-To learn more about your identity options, [compare Domain Services with Microsoft Entra ID, AD DS on Azure VMs, and AD DS on-premises](compare-identity-solutions).
+To learn more about your identity options, [compare Domain Services with Microsoft Entra ID, AD DS on Azure VMs, and AD DS on-premises](compare-identity-solutions.md).

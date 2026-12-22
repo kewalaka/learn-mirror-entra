@@ -40,7 +40,7 @@ This guide uses the Microsoft Authentication Library (MSAL) for iOS and macOS. I
 
 ## Prerequisites
 
-- [Configure an app for embedded native authentication](how-to-native-authentication-configure-app) in an external tenant. Enable public client and native authentication flows and associate the app with a sign-up and sign-in user flow.
+- [Configure an app for embedded native authentication](how-to-native-authentication-configure-app.md) in an external tenant. Enable public client and native authentication flows and associate the app with a sign-up and sign-in user flow.
 - Record the application (client) ID, tenant subdomain, and directory (tenant) ID. Don't include a client secret in your app.
 - If your app uses browser sign-in or browser fallback, register an iOS redirect URI for your bundle ID and configure the matching URL scheme in your iOS app. Native authentication alone doesn't require a redirect URI.
 - Use Xcode and a Swift project that targets iOS 17 or later. In **Signing & Capabilities**, add **Keychain Sharing** and the `com.microsoft.adalcache` group.
@@ -146,7 +146,7 @@ func signIn(client: MSALNativeAuthPublicClientApplication, username: String,
 
 ### Create an account
 
-Provide any profile values you've already collected. If MSAL requests more [user attributes](concept-native-authentication-user-attributes), build the form from `state.attributes` and submit a `[String: Any]` dictionary.
+Provide any profile values you've already collected. If MSAL requests more [user attributes](concept-native-authentication-user-attributes.md), build the form from `state.attributes` and submit a `[String: Any]` dictionary.
 
 ```swift
 @MainActor
@@ -203,7 +203,7 @@ In `onFlowError`, stop the loading indicator. Show a message the customer can ac
 - For `isInvalidPassword`, `isInvalidCode`, or `isInvalidChallenge`, let the customer correct the input if the state is still usable.
 - For `isInvalidAttributes` after `onAttributesRequired`, keep the form and its metadata. Correct and resubmit the values with the active attribute state. Don't wait for a replacement callback.
 - MSAL can automatically submit values from `parameters.attributes` before calling `onAttributesRequired`. If the service rejects those values and no attribute state was returned, don't try to resubmit through another state. Let the customer correct the values and restart with a new `signUpV2` call and corrected `parameters.attributes`. Alternatively, restart with `parameters.attributes` set to `nil` and collect the values when `onAttributesRequired` returns an attribute state.
-- If the transaction expires or the state is no longer usable, discard it and restart. For `isBrowserRequired`, offer [browser fallback](concept-native-authentication-web-fallback) if you've configured it.
+- If the transaction expires or the state is no longer usable, discard it and restart. For `isBrowserRequired`, offer [browser fallback](concept-native-authentication-web-fallback.md) if you've configured it.
 
 Account creation and password reset don't sign the customer in. Wait for `onFlowCompleted` before showing authenticated content. Retain the `MSALNativeAuthUserAccountResult` and use `getAccessToken(parameters:delegate:)` with a separate `CredentialsDelegate` to request an access token for your API. Handle both success and failure.
 
@@ -219,4 +219,4 @@ On the next launch, call `client.getNativeAuthUserAccount()`. If it returns `nil
 
 If you used a preview of native authentication V2, update MSAL to the latest stable release. Replace the entry parameters with the V2 types shown above, move password collection into the state callbacks, and remove parameters other than the delegate from post-journey sign-in. Replace `onAttributesInvalid` with the `isInvalidAttributes` error check.
 
-If your app uses V1, follow [Migrate embedded native authentication from V1 to V2](how-to-migrate-native-authentication-v1-v2#ios-migration). Updating the package alone doesn't switch your app to V2.
+If your app uses V1, follow [Migrate embedded native authentication from V1 to V2](how-to-migrate-native-authentication-v1-v2.md#ios-migration). Updating the package alone doesn't switch your app to V2.

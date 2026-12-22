@@ -33,9 +33,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Quickstart - Sign in users in a sample mobile app - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
-Before you begin, use the **Choose a tenant type** selector at the top of this page to select tenant type. Microsoft Entra ID provides two tenant configurations, [workforce](../external-id/tenant-configurations#workforce-tenants) and [external](../external-id/tenant-configurations#external-tenants). A workforce tenant configuration is for your employees, internal apps, and other organizational resources. An external tenant is for your customer-facing apps.
+Before you begin, use the **Choose a tenant type** selector at the top of this page to select tenant type. Microsoft Entra ID provides two tenant configurations, [workforce](../external-id/tenant-configurations.md#workforce-tenants) and [external](../external-id/tenant-configurations.md#external-tenants). A workforce tenant configuration is for your employees, internal apps, and other organizational resources. An external tenant is for your customer-facing apps.
 
 ::: zone pivot="workforce"
 
@@ -57,17 +57,17 @@ The quickstart applies to both iOS and macOS apps. Some steps are needed only fo
 - This Azure account must have permissions to manage applications. Any of the following Microsoft Entra roles include the required permissions:
     - Application Administrator
     - Application Developer
-- A workforce tenant. You can use your Default Directory or [set up a new tenant](quickstart-create-new-tenant).
+- A workforce tenant. You can use your Default Directory or [set up a new tenant](quickstart-create-new-tenant.md).
 
 # [Android](#tab/android-workforce)
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in any organizational directory and personal Microsoft accounts*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in any organizational directory and personal Microsoft accounts*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
 - Android Studio
 - Android 16+
 
 # [iOS/macOS](#tab/ios-macos-workforce)
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
 - XCode 10+
@@ -158,7 +158,7 @@ Download the sample project
 
     - `enter_the_signature_hash` and replace it with the **Signature Hash** that you generated earlier when you added the platform redirect URL.
 
-    As this tutorial only demonstrates how to configure an app in Single Account mode, see [single vs. multiple account mode](single-multi-account) and [configuring your app](msal-configuration) for more information
+    As this tutorial only demonstrates how to configure an app in Single Account mode, see [single vs. multiple account mode](https://learn.microsoft.com/en-us/entra/identity-platform/single-multi-account) and [configuring your app](https://learn.microsoft.com/en-us/entra/identity-platform/msal-configuration) for more information
 
 ## Run the sample app
 
@@ -166,7 +166,7 @@ Select your emulator, or physical device, from Android Studio's **available devi
 
 The sample app starts on the **Single Account Mode** screen. A default scope, **user.read**, is provided by default, which is used when reading your own profile data during the Microsoft Graph API call. The URL for the Microsoft Graph API call is provided by default. You can change both of these if you wish.
 
-![Screenshot of the MSAL sample app showing single and multiple account usage.](media/quickstart-v2-android/quickstart-sample-app.png)
+![Screenshot of the MSAL sample app showing single and multiple account usage.](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-v2-android/quickstart-sample-app.png)
 
 Use the app menu to change between single and multiple account modes.
 
@@ -186,13 +186,13 @@ If you selected Option 1 above, you can skip these steps.
     ```swift
     let kClientID = "Enter_the_Application_Id_Here"
     ```
-3. If you're building an app for [Microsoft Entra national clouds](/en-us/graph/deployments#app-registration-and-token-service-root-endpoints), replace the line starting with 'let kGraphEndpoint' and 'let kAuthority' with correct endpoints. For global access, use default values:
+3. If you're building an app for [Microsoft Entra national clouds](https://learn.microsoft.com/en-us/graph/deployments#app-registration-and-token-service-root-endpoints), replace the line starting with 'let kGraphEndpoint' and 'let kAuthority' with correct endpoints. For global access, use default values:
 
     ```swift
     let kGraphEndpoint = "https://graph.microsoft.com/"
     let kAuthority = "https://login.microsoftonline.com/common"
     ```
-4. Other endpoints are documented [here](/en-us/graph/deployments#app-registration-and-token-service-root-endpoints). For example, to run the quickstart with Microsoft Entra Germany, use following:
+4. Other endpoints are documented [here](https://learn.microsoft.com/en-us/graph/deployments#app-registration-and-token-service-root-endpoints). For example, to run the quickstart with Microsoft Entra Germany, use following:
 
     ```swift
     let kGraphEndpoint = "https://graph.microsoft.de/"
@@ -220,7 +220,7 @@ If you selected Option 1 above, you can skip these steps.
 ## How the sample works
 
 # [Android](#tab/android-workforce)
-![Diagram showing how the sample app generated by this quickstart works.](media/quickstart-v2-android/android-intro.svg)
+![Diagram showing how the sample app generated by this quickstart works.](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-v2-android/android-intro.svg)
 
 The code is organized into fragments that show how to write a single and multiple accounts MSAL app. The code files are organized as follows:
 
@@ -237,7 +237,7 @@ The code is organized into fragments that show how to write a single and multipl
 We'll now look at these files in more detail and call out the MSAL-specific code in each.
 
 # [iOS/macOS](#tab/ios-macos-workforce)
-![Diagram showing how the sample app generated by this quickstart works.](media/quickstart-v2-ios/ios-intro.svg)
+![Diagram showing how the sample app generated by this quickstart works.](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-v2-ios/ios-intro.svg)
 
 ---
 
@@ -255,8 +255,8 @@ The quickstart guides you in configuring sample Android, .NET MAUI Android, and 
     - Application Developer
 - An external tenant. To create one, choose from the following methods:
     - Use the [Microsoft Entra External ID extension](https://aka.ms/ciamvscode/samples/marketplace) to set up an external tenant directly in Visual Studio Code. *(Recommended)*
-    - [Create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal) in the Microsoft Entra admin center.
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+    - [Create a new external tenant](../external-id/customers/how-to-create-external-tenant-portal.md) in the Microsoft Entra admin center.
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
 
@@ -264,12 +264,12 @@ The quickstart guides you in configuring sample Android, .NET MAUI Android, and 
 - [Android Studio](https://developer.android.com/studio).
 
 # [Android(.NET MAUI)](#tab/android-netmaui-external)
-- A user flow. For more information, refer to [create self-service sign-up user flows for apps in external tenants](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers). This user flow can be used for multiple applications.
-- [Add your application to the user flow](/en-us/entra/external-id/customers/how-to-user-flow-add-application).
+- A user flow. For more information, refer to [create self-service sign-up user flows for apps in external tenants](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers.md). This user flow can be used for multiple applications.
+- [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application.md).
 - [.NET 7.0 SDK](https://dotnet.microsoft.com/download/dotnet/7.0)
 - [Visual Studio 2022](https://aka.ms/vsdownloads)with the MAUI workload installed:
-    - [Instructions for Windows](/en-us/dotnet/maui/get-started/installation?tabs=vswin)
-    - [Instructions for macOS](/en-us/dotnet/maui/get-started/installation?tabs=vsmac)
+    - [Instructions for Windows](https://learn.microsoft.com/en-us/dotnet/maui/get-started/installation?tabs=vswin)
+    - [Instructions for macOS](https://learn.microsoft.com/en-us/dotnet/maui/get-started/installation?tabs=vsmac)
 
 # [iOS/macOS](#tab/ios-macos-external)
 - [Xcode](https://developer.apple.com/xcode/resources/).
@@ -367,13 +367,13 @@ To enable authentication and access to Microsoft Graph resources, configure the 
 
     - `Enter_the_Application_Id_Here` and replace it with the **Application (client) ID** of the app you registered earlier.
     - `Enter_the_Redirect_Uri_Here` and replace it with the value of *redirect\_uri* in the Microsoft Authentication Library (MSAL) configuration file you downloaded earlier when you added the platform redirect URL.
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't know your tenant subdomain, learn how to [read your tenant details](../external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details).
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't know your tenant subdomain, learn how to [read your tenant details](https://learn.microsoft.com/en-us/entra/external-id/customers/how-to-create-customer-tenant-portal#get-the-customer-tenant-details).
 4. Open */app/src/main/AndroidManifest.xml* file.
 5. Find the placeholder:
 
     - `ENTER_YOUR_SIGNATURE_HASH_HERE` and replace it with the **Signature Hash** that you generated earlier when you added the platform redirect URL.
 6. Open */app/src/main/java/com/azuresamples/msaldelegatedandroidkotlinsampleapp/MainActivity.kt* file.
-7. Find property named `scopes` and set the scopes recorded in [Grant admin consent](quickstart-register-app#grant-admin-consent-external-tenants-only). If you haven't recorded any scopes, you can leave this scope list empty.
+7. Find property named `scopes` and set the scopes recorded in [Grant admin consent](quickstart-register-app.md#grant-admin-consent-external-tenants-only). If you haven't recorded any scopes, you can leave this scope list empty.
 
     ```kotlin
     private const val scopes = "" // Developers should set the respective scopes of their Microsoft Graph resources here. For example, private const val scopes = "api://{clientId}/{ToDoList.Read} api://{clientId}/{ToDoList.ReadWrite}"
@@ -384,7 +384,7 @@ You've configured the app and it's ready to run.
 # [Android(.NET MAUI)](#tab/android-netmaui-external)
 1. In Visual Studio, open *ms-identity-ciam-dotnet-tutorial-main/1-Authentication/2-sign-in-maui/appsettings.json* file.
 2. Find the placeholder:
-    1. `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    1. `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
     2. `Enter_the_Application_Id_Here` and replace it with the **Application (client) ID** of the app you registered earlier.
 3. In Visual Studio, open *ms-identity-ciam-dotnet-tutorial-main/1-Authentication/2-sign-in-maui/Platforms/Android/AndroidManifest.xml* file.
 4. Find the placeholder:
@@ -399,8 +399,8 @@ To enable authentication and access to Microsoft Graph resources, configure the 
 
     - `Enter_the_Application_Id_Here` and replace it with the **Application (client) ID** of the app you registered earlier.
     - `Enter_the_Redirect_URI_Here` and replace it with the value of *kRedirectUri* in the Microsoft Authentication Library (MSAL) configuration file you downloaded earlier when you added the platform redirect URL.
-    - `Enter_the_Protected_API_Scopes_Here` and replace it with the scopes recorded in [Grant admin consent](quickstart-register-app#grant-admin-consent-external-tenants-only). If you haven't recorded any scopes, you can leave this scope list empty.
-    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't know your tenant subdomain, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    - `Enter_the_Protected_API_Scopes_Here` and replace it with the scopes recorded in [Grant admin consent](quickstart-register-app.md#grant-admin-consent-external-tenants-only). If you haven't recorded any scopes, you can leave this scope list empty.
+    - `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't know your tenant subdomain, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
 
 You've configured the app and it's ready to run.
 
@@ -434,14 +434,14 @@ Run the app by pressing *F5* or select the *play button* at the top of Visual St
 
 1. You can now test the sample .NET MAUI Android app. After you run the app, the Android app window appears in an emulator:
 
-    ![Screenshot of the sign-in button in the Android application.](media/how-to-mobile-app-maui-sample-sign-in/maui-android-sign-in.jpg)
+    ![Screenshot of the sign-in button in the Android application.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-mobile-app-maui-sample-sign-in/maui-android-sign-in.jpg)
 2. On the Android window that appears, select the **Sign In** button. A browser window opens, and you're prompted to sign in.
 
-    ![Screenshot of user prompt to enter credential in Android application.](media/how-to-mobile-app-maui-sample-sign-in/maui-android-sign-in-prompt.jpg)
+    ![Screenshot of user prompt to enter credential in Android application.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-mobile-app-maui-sample-sign-in/maui-android-sign-in-prompt.jpg)
 
     During the sign in process, you're prompted to grant various permissions (to allow the application to access your data). Upon successful sign in and consent, the application screen displays the main page.
 
-    ![Screenshot of the main page in the Android application after signing in.](media/how-to-mobile-app-maui-sample-sign-in/maui-android-after-sign-in.png)
+    ![Screenshot of the main page in the Android application after signing in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-mobile-app-maui-sample-sign-in/maui-android-after-sign-in.png)
 
 # [iOS/macOS](#tab/ios-macos-external)
 To build and run your app, follow these steps:
@@ -457,14 +457,14 @@ For more information about calling a protected web API, see our Next steps
 ## Next steps
 
 # [Android](#tab/android-external)
-- [Sign in users and call a protected web API in sample Android (Kotlin) app](../external-id/customers/sample-mobile-app-android-kotlin-sign-in-call-api).
+- [Sign in users and call a protected web API in sample Android (Kotlin) app](https://learn.microsoft.com/en-us/entra/external-id/customers/sample-mobile-app-android-kotlin-sign-in-call-api).
 
 # [Android(.NET MAUI)](#tab/android-netmaui-external)
-- [Customize the default branding](../external-id/customers/how-to-customize-branding-customers).
-- [Configure sign-in with Google](../external-id/customers/how-to-google-federation-customers).
+- [Customize the default branding](../external-id/customers/how-to-customize-branding-customers.md).
+- [Configure sign-in with Google](../external-id/customers/how-to-google-federation-customers.md).
 
 # [iOS/macOS](#tab/ios-macos-external)
-- [Sign in users and call a protected web API in sample iOS (Swift) app](../external-id/customers/sample-mobile-app-ios-swift-sign-in-call-api).
+- [Sign in users and call a protected web API in sample iOS (Swift) app](https://learn.microsoft.com/en-us/entra/external-id/customers/sample-mobile-app-ios-swift-sign-in-call-api).
 
 ---
 

@@ -43,10 +43,10 @@ Two policies determine which authentication methods can be used to access resour
 
 - **Security** &gt; **Authentication methods** &gt; **Policies** is a more modern way to manage authentication methods for specific users and groups. You can specify users and groups for methods. You can also configure parameters to control how a method can be used.
 
-    ![Screenshot of the Policies page for authentication methods.](media/concept-authentication-strengths/authentication-methods-policy.png)
+    ![Screenshot of the Policies page for authentication methods.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-strengths/authentication-methods-policy.png)
 - **Security** &gt; **Multifactor authentication** &gt; **Additional cloud-based multifactor authentication settings** is a legacy way to control multifactor authentication (MFA) methods for all of the users in a tenant.
 
-    ![Screenshot of service settings for multifactor authentication.](media/concept-authentication-strengths/service-settings.png)
+    ![Screenshot of service settings for multifactor authentication.](https://learn.microsoft.com/en-us/entra/identity/authentication/media/concept-authentication-strengths/service-settings.png)
 
 Users can register for authentication methods that they're enabled for. An administrator can also configure a user's device by using a method like certificate-based authentication.
 
@@ -66,7 +66,7 @@ For example, if two authentication strength policies both require a passkey (FID
 
 ### How multiple authentication strength policies are evaluated for registering security info
 
-For [Interrupt mode](/en-us/entra/identity/authentication/concept-registration-mfa-sspr-combined#interrupt-mode) in security info registration, the evaluation of authentication is treated differently. Authentication strengths that target the user action of **Registering security info** are preferred over other authentication strength policies that target **All resources** (formerly **All cloud apps**). All other grant controls (such as **Require device to be marked as compliant**) from other Conditional Access policies that are in scope for the sign-in apply as usual.
+For [Interrupt mode](concept-registration-mfa-sspr-combined.md#interrupt-mode) in security info registration, the evaluation of authentication is treated differently. Authentication strengths that target the user action of **Registering security info** are preferred over other authentication strength policies that target **All resources** (formerly **All cloud apps**). All other grant controls (such as **Require device to be marked as compliant**) from other Conditional Access policies that are in scope for the sign-in apply as usual.
 
 For example, assume that an organization wants to require its users to always sign in with an MFA method and from a compliant device. The organization also wants to allow new employees to register these MFA methods by using a Temporary Access Pass (TAP). Users can't use a TAP on any other resource. To achieve this goal, the admin can take the following steps:
 
@@ -97,7 +97,7 @@ For example, assume that a user signs in by using a combination of password and 
 
 Suppose that the same user next accesses a resource protected by a phishing-resistant MFA authentication strength. At this point, the user is prompted to provide a phishing-resistant authentication method, such as Windows Hello for Business.
 
-If the user didn't register for any methods that satisfy the authentication strength, they're redirected to [combined registration](concept-registration-mfa-sspr-combined#interrupt-mode).
+If the user didn't register for any methods that satisfy the authentication strength, they're redirected to [combined registration](concept-registration-mfa-sspr-combined.md#interrupt-mode).
 
 Users are required to register only one authentication method that satisfies the authentication strength requirement. If the authentication strength doesn't include a method that the user can register and use, Microsoft Entra ID blocks the user from signing in to the resource.
 
@@ -108,12 +108,12 @@ The following authentication methods can't be registered as part of Interrupt mo
 | Method | Registration requirements |
 | --- | --- |
 | [Microsoft Authenticator (phone sign-in)](https://support.microsoft.com/account-billing/add-your-work-or-school-account-to-the-microsoft-authenticator-app-43a73ab5-b4e8-446d-9e54-2a4cb8e4e93c) | Can be registered from the Authenticator app. |
-| [Passkey (FIDO2)](howto-authentication-passwordless-security-key) | Can be registered via [Managed mode in combined registration](/en-us/entra/identity/authentication/concept-registration-mfa-sspr-combined#manage-mode) and enforced by an authentication strength via [Interrupt mode in combined registration](/en-us/entra/identity/authentication/concept-registration-mfa-sspr-combined#interrupt-mode). |
-| [Certificate-based authentication](concept-certificate-based-authentication) | Requires administrator setup. The user can't register it. |
-| [Windows Hello for Business](/en-us/windows/security/identity-protection/hello-for-business/hello-prepare-people-to-use) | Can be registered in the Windows Out of Box Experience (OOBE) or the Windows **Settings** menu. |
+| [Passkey (FIDO2)](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-passwordless-security-key) | Can be registered via [Managed mode in combined registration](concept-registration-mfa-sspr-combined.md#manage-mode) and enforced by an authentication strength via [Interrupt mode in combined registration](concept-registration-mfa-sspr-combined.md#interrupt-mode). |
+| [Certificate-based authentication](concept-certificate-based-authentication.md) | Requires administrator setup. The user can't register it. |
+| [Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/hello-prepare-people-to-use) | Can be registered in the Windows Out of Box Experience (OOBE) or the Windows **Settings** menu. |
 
 ### Federated user experience
 
-For federated domains, an admin can enforce MFA by using Microsoft Entra Conditional Access or by setting `federatedIdpMfaBehavior` for the on-premises federation provider. If `federatedIdpMfaBehavior` is set to `enforceMfaByFederatedIdp`, the user must authenticate on the federated identity provider and can satisfy only the *federated multifactor* combination of the authentication strength requirement. For more information about the federation settings, see [Migrate from federation to cloud authentication](../hybrid/connect/migrate-from-federation-to-cloud-authentication).
+For federated domains, an admin can enforce MFA by using Microsoft Entra Conditional Access or by setting `federatedIdpMfaBehavior` for the on-premises federation provider. If `federatedIdpMfaBehavior` is set to `enforceMfaByFederatedIdp`, the user must authenticate on the federated identity provider and can satisfy only the *federated multifactor* combination of the authentication strength requirement. For more information about the federation settings, see [Migrate from federation to cloud authentication](../hybrid/connect/migrate-from-federation-to-cloud-authentication.md).
 
-If a user from a federated domain has MFA settings in scope for staged rollout, the user can complete multifactor authentication in the cloud and satisfy any of the *federated single-factor plus something the user has* combinations. For more information about staged rollout, see [Enable staged rollout](how-to-mfa-server-migration-utility#enable-staged-rollout).
+If a user from a federated domain has MFA settings in scope for staged rollout, the user can complete multifactor authentication in the cloud and satisfy any of the *federated single-factor plus something the user has* combinations. For more information about staged rollout, see [Enable staged rollout](how-to-mfa-server-migration-utility.md#enable-staged-rollout).

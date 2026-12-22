@@ -42,9 +42,9 @@ This article explains how the phased rollout process works, outlines prerequisit
 
 ## Prerequisites
 
-- You must have at least the [Microsoft Entra ID P1](../identity/conditional-access/overview#license-requirements) license.
-- You must have available [security compute units (SCU)](/en-us/copilot/security/manage-usage).
-- [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) and [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) roles can modify phased rollout settings.
+- You must have at least the [Microsoft Entra ID P1](../identity/conditional-access/overview.md#license-requirements) license.
+- You must have available [security compute units (SCU)](https://learn.microsoft.com/en-us/copilot/security/manage-usage).
+- [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) and [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) roles can modify phased rollout settings.
 - Tenants must have at least five defined groups that are currently used in Conditional Access policies for the agent to generate a phased rollout plan.
 
 ## How it works
@@ -67,28 +67,28 @@ The agent can suggest a phased rollout plan when it creates new policies or to e
 
 - For agent-created policies, look for **Suggested phased rollout** in the **Actions taken by agent** column in the list of suggestions.
 
-    [![Screenshot of the agent suggestions with a phased rollout type highlighted.](media/conditional-access-agent-optimization-phased-rollout/phased-rollout-suggestions.png)](media/conditional-access-agent-optimization-phased-rollout/phased-rollout-suggestions-expanded.png#lightbox)
+    [![Screenshot of the agent suggestions with a phased rollout type highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-phased-rollout/phased-rollout-suggestions.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-phased-rollout/phased-rollout-suggestions-expanded.png#lightbox)
 - For existing report-only policies, browse to the **Phased rollout** tab on the **Conditional Access - Policies** page. This dedicated tab provides a full lifecycle view of your phased rollout process.
 
-    [![Screenshot of the Conditional Access policies page with the Phased rollout menu highlighted.](media/conditional-access-agent-optimization-phased-rollout/phased-rollout-menu-option.png)](media/conditional-access-agent-optimization-phased-rollout/phased-rollout-menu-option.png#lightbox)
+    [![Screenshot of the Conditional Access policies page with the Phased rollout menu highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-phased-rollout/phased-rollout-menu-option.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-phased-rollout/phased-rollout-menu-option.png#lightbox)
 - Use the **Show policies eligible for phased rollout** filter button on the Conditional Access policies list to find policies that qualify for a phased rollout.
 
-    [![Screenshot of policy list with a phased rollout type highlighted.](media/conditional-access-agent-optimization-phased-rollout/phased-rollout-policy-list.png)](media/conditional-access-agent-optimization-phased-rollout/phased-rollout-policy-list.png#lightbox)
+    [![Screenshot of policy list with a phased rollout type highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-phased-rollout/phased-rollout-policy-list.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-phased-rollout/phased-rollout-policy-list.png#lightbox)
 
 ### Administrator reviews, edits, and accepts the rollout plan
 
 Administrators need to review the details of the plan, including the groups included in each phase, the timing of each phase, and how the plan is executed.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator).
 2. Browse to **Conditional Access Optimization Agent** or **Conditional Access - Policies** and select a policy with the phased rollout suggestion.
 
     1. From the **Conditional Access - Policies** page, select **Generate plan** from the panel that opens.
 3. From the Conditional Access Optimization Agent policy details page or after the plan is generated, select **Review phases**.
 
-    [![Screenshot of a phased rollout policy suggestion.](media/conditional-access-agent-optimization-phased-rollout/phased-rollout-review-phases-button.png)](media/conditional-access-agent-optimization-phased-rollout/phased-rollout-review-phases-button.png#lightbox)
+    [![Screenshot of a phased rollout policy suggestion.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-phased-rollout/phased-rollout-review-phases-button.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-phased-rollout/phased-rollout-review-phases-button.png#lightbox)
 4. Select **Edit Groups** to edit the groups included in the phase.
 
-    [![Screenshot of the phases that can be edited with the edit groups button highlighted.](media/conditional-access-agent-optimization-phased-rollout/phased-rollout-edit-groups-button.png)](media/conditional-access-agent-optimization-phased-rollout/phased-rollout-edit-groups-button.png#lightbox)
+    [![Screenshot of the phases that can be edited with the edit groups button highlighted.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-phased-rollout/phased-rollout-edit-groups-button.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-phased-rollout/phased-rollout-edit-groups-button.png#lightbox)
 5. Select the **Start phased rollout** button from either the policy details panel or the phased rollout details page. The agent creates the new policy in report-only mode.
 
 Tip
@@ -105,7 +105,7 @@ You're provided several options to manage the phased rollout during deployment. 
 - Select **Roll back to previous phase** to cancel the current phase and return to the previous phase.
 - Select **Mark rollout as complete** to apply the new policy to all groups and complete the deployment.
 
-[![Screenshot of a phased rollout plan in manual execution mode.](media/conditional-access-agent-optimization-phased-rollout/phased-rollout-manual-details.png)](media/conditional-access-agent-optimization-phased-rollout/phased-rollout-manual-details.png#lightbox)
+[![Screenshot of a phased rollout plan in manual execution mode.](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-phased-rollout/phased-rollout-manual-details.png)](https://learn.microsoft.com/en-us/entra/security-copilot/media/conditional-access-agent-optimization-phased-rollout/phased-rollout-manual-details.png#lightbox)
 
 ## Built-in safeguards
 

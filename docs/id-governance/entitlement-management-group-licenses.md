@@ -33,23 +33,23 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Manage the lifecycle of group-based licenses in Microsoft Entra ID - Microsoft Entra ID Governance
 
-With Microsoft Entra ID, you can use groups to manage the [licenses for your applications](/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&amp;preserve-view=true). You can make the management of these groups even easier by using entitlement management:
+With Microsoft Entra ID, you can use groups to manage the [licenses for your applications](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&preserve-view=true). You can make the management of these groups even easier by using entitlement management:
 
 - Configure periodic access reviews to ensure only authorized users that need the licenses are in the group.
 - Allow other users to request membership to the group.
 
-In this tutorial, you play the role of an IT administrator for Woodgrove Bank. You're asked to create an access package so employees in your organization can easily gain access to Office licenses. (You should already have a group that manages your [Office licenses](/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&amp;preserve-view=true).) You want to be able to review these group members every year. You also want to allow new employees to request Office licenses, pending manager approval.
+In this tutorial, you play the role of an IT administrator for Woodgrove Bank. You're asked to create an access package so employees in your organization can easily gain access to Office licenses. (You should already have a group that manages your [Office licenses](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&preserve-view=true).) You want to be able to review these group members every year. You also want to allow new employees to request Office licenses, pending manager approval.
 
 To use entitlement management, you must have one of these licenses:
 
 - Microsoft Entra ID P2 or Microsoft Entra ID Governance
 - Enterprise Mobility + Security (EMS) E5
 
-For more information, see [License requirements](entitlement-management-overview#license-requirements).
+For more information, see [License requirements](entitlement-management-overview.md#license-requirements).
 
 ## Step 1: Configure basics for your access package
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 
@@ -62,7 +62,7 @@ For more information, see [License requirements](entitlement-management-overview
 ## Step 2: Configure the resources for your access package
 
 1. Select **Next: Resource roles** to go to the **Resource roles** tab.
-2. On this tab, you select the resources and the resource role to include in the access package. In this scenario, select **Groups and Teams** and search for your group that has assigned [Office licenses](/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&amp;preserve-view=true).
+2. On this tab, you select the resources and the resource role to include in the access package. In this scenario, select **Groups and Teams** and search for your group that has assigned [Office licenses](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&preserve-view=true).
 3. In the **Role** list, select **Member**.
 
 ## Step 3: Configure requests for your access package
@@ -89,7 +89,7 @@ For more information, see [License requirements](entitlement-management-overview
 1. Select **Next: Lifecycle** to go to the **Lifecycle** tab.
 2. In the **Expiration** section, for **Access package assignments expire**, select **Number of days**.
 3. In **Assignments expire after**, enter **365**. This box specifies when members who have access to the access package needs to renew their access.
-4. You can also configure access reviews, which allow periodic checks of whether the users still need access to the access package. A review can be a self-review performed by the user themselves. Or you can set a user's manager or another person as the reviewer. For more information, see [Access reviews](entitlement-management-access-reviews-create).
+4. You can also configure access reviews, which allow periodic checks of whether the users still need access to the access package. A review can be a self-review performed by the user themselves. Or you can set a user's manager or another person as the reviewer. For more information, see [Access reviews](entitlement-management-access-reviews-create.md).
 
     In this scenario, you want all employees to review whether they still need a license for Office each year.
 
@@ -111,7 +111,7 @@ For more information, see [License requirements](entitlement-management-overview
 
 In this step, you delete the Office Licenses access package.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference#identity-governance-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Identity Governance Administrator](../identity/role-based-access-control/permissions-reference.md#identity-governance-administrator).
 
     Tip
 

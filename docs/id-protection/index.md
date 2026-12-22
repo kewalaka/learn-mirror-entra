@@ -39,27 +39,27 @@ Learn how to use Microsoft Entra ID Protection to identify and address identity 
 
 ### Overview
 
-- [What is Microsoft Entra ID Protection?](overview-identity-protection)
-- [Plan a Microsoft Entra ID Protection deployment](how-to-deploy-identity-protection)
+- [What is Microsoft Entra ID Protection?](overview-identity-protection.md)
+- [Plan a Microsoft Entra ID Protection deployment](how-to-deploy-identity-protection.md)
 
 ## Investigate risk detections
 
 ### How-To Guide
 
-- [Configure risk policies](howto-identity-protection-configure-risk-policies)
-- [Investigate risk](howto-identity-protection-investigate-risk)
+- [Configure risk policies](howto-identity-protection-configure-risk-policies.md)
+- [Investigate risk](howto-identity-protection-investigate-risk.md)
 
 ### Reference
 
-- [Types of events](concept-identity-protection-risks)
+- [Types of events](concept-identity-protection-risks.md)
 
 ## Microsoft Entra ID Protection experience
 
 ### Concept
 
-- [Microsoft Entra ID Protection dashboard](id-protection-dashboard)
-- [Sign-in experience](concept-identity-protection-user-experience)
+- [Microsoft Entra ID Protection dashboard](id-protection-dashboard.md)
+- [Sign-in experience](concept-identity-protection-user-experience.md)
 
 ### How-To Guide
 
-- [Simulate Risk Detections](howto-identity-protection-simulate-risk)
+- [Simulate Risk Detections](howto-identity-protection-simulate-risk.md)

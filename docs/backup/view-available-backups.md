@@ -52,9 +52,9 @@ To view available backups in your tenant, you must have the **Microsoft Entra Ba
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a **Microsoft Entra Backup Reader**.
 2. Browse to **Backup and recovery**. The **Overview** page shows feature highlights, alerts, and recent activity.
 
-    ![Screenshot of the Backup and recovery Overview page in the Microsoft Entra admin center, showing feature highlights and alerts.](media/view-available-backups/backup-recovery-overview.png#lightbox)
+    ![Screenshot of the Backup and recovery Overview page in the Microsoft Entra admin center, showing feature highlights and alerts.](https://learn.microsoft.com/en-us/entra/backup/media/view-available-backups/backup-recovery-overview.png#lightbox)
 3. Select **Backups** to view the list of available backups for your tenant. Each backup shows its timestamp, backup ID, and plan. You can see up to seven backups with the Standard plan or 30 backups with the Premium plan.
 
-    ![Screenshot of the Backups page showing available Premium backups with their timestamps, backup IDs, and plan.](media/view-available-backups/backups-list.png#lightbox)
+    ![Screenshot of the Backups page showing available Premium backups with their timestamps, backup IDs, and plan.](https://learn.microsoft.com/en-us/entra/backup/media/view-available-backups/backups-list.png#lightbox)
 
-From the **Backups** page, select a backup to [create a difference report](create-review-difference-reports) or [start a recovery](recover-objects).
+From the **Backups** page, select a backup to [create a difference report](create-review-difference-reports.md) or [start a recovery](recover-objects.md).

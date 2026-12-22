@@ -42,7 +42,7 @@ To create a remote network with a custom Internet Key Exchange (IKE) policy, you
 
 - A **Global Secure Access Administrator** role in Microsoft Entra ID.
 - Received the connectivity information from Global Secure Access onboarding.
-- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
+- The product requires licensing. For details, see the licensing section of [What is Global Secure Access](overview-what-is-global-secure-access.md). If needed, you can [purchase licenses or get trial licenses](https://aka.ms/azureadlicense).
 
 ## How to create a remote network with a custom IKE policy
 
@@ -51,7 +51,7 @@ If you prefer to add custom IKE policy details to your remote network, you can d
 # [Microsoft Entra admin center](#tab/microsoft-entra-admin-center)
 To create a remote network with a custom IKE policy in the Microsoft Entra admin center:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Remote networks**.
 3. Select **Create remote network**.
 4. Provide a name and region for your remote network and select **Next: Connectivity**.
@@ -61,7 +61,7 @@ To create a remote network with a custom IKE policy in the Microsoft Entra admin
 
 There are several details to enter on the General tab. Pay close attention to the Peer and Local Border Gateway Protocol (BGP) addresses. *The peer and local details are reversed, depending on where the configuration is completed.*
 
-![Screenshot of the General tab with examples in each field.](media/how-to-create-remote-network-custom-ike-policy/add-device-link.png)
+![Screenshot of the General tab with examples in each field.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-custom-ike-policy/add-device-link.png)
 
 1. Enter the following details:
 
@@ -72,7 +72,7 @@ There are several details to enter on the General tab. Pay close attention to th
         - This address is entered as the *local* BGP IP address on the CPE.
     - **Device ASN**: Provide the autonomous system number (ASN) of the CPE.
         - A BGP-enabled connection between two network gateways requires that they have different ASNs.
-        - Refer to the [valid ASN values](reference-remote-network-configurations#valid-asn) list for reserved values that can't be used.
+        - Refer to the [valid ASN values](reference-remote-network-configurations.md#valid-asn) list for reserved values that can't be used.
     - **Redundancy**: Select either *No redundancy* or *Zone redundancy* for your IPSec tunnel.
     - **Zone redundancy local BGP address**: This optional field shows up only when you select **Zone redundancy**.
         - Enter a BGP IP address that *isn't* part of your on-premises network where your CPE resides *and* is different from **Local BGP address**.
@@ -80,7 +80,7 @@ There are several details to enter on the General tab. Pay close attention to th
     - **Local BGP address**: Enter a BGP IP address that *isn't*part of your on-premises network where your CPE resides.
         - For example, if your on-premises network is 10.1.0.0/16, then you can use 10.2.0.4 as your Local BGP address.
         - This address is entered as the *peer* BGP​​ IP address on your CPE.
-        - Refer to the [valid BGP addresses](reference-remote-network-configurations#valid-bgp-addresses) list for reserved values that can't be used.
+        - Refer to the [valid BGP addresses](reference-remote-network-configurations.md#valid-bgp-addresses) list for reserved values that can't be used.
 2. Select **Next**.
 
 ### Add a link - Details tab
@@ -93,28 +93,28 @@ You must specify both a Phase 1 *and* Phase 2 combination on your CPE.
 2. Change the **IPSec/IKE policy** to **Custom**.
 3. Select your Phase 1 combination details for **Encryption**, **IKEv2 integrity**, and **DHGroup**.
 
-    - The combination of details you select must align with the available options listed in the [Remote network valid configurations](reference-remote-network-configurations) reference article.
+    - The combination of details you select must align with the available options listed in the [Remote network valid configurations](reference-remote-network-configurations.md) reference article.
 4. Select your Phase 2 combinations for **IPsec encryption**, **IPsec integrity**, **PFS group**, and **SA lifetime (seconds)**.
 
-    - The combination of details you select must align with the available options listed in the [Remote network valid configurations](reference-remote-network-configurations) reference article.
+    - The combination of details you select must align with the available options listed in the [Remote network valid configurations](reference-remote-network-configurations.md) reference article.
 5. Whether you choose Default or Custom, the IPSec/IKE policy you specify must match the crypto policy on your CPE.
 6. Select **Next**.
 
-    ![Screenshot of the custom details for the device link.](media/how-to-create-remote-network-custom-ike-policy/device-link-details.png)
+    ![Screenshot of the custom details for the device link.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-custom-ike-policy/device-link-details.png)
 
 ### Add a link Security tab
 
 1. Enter the Pre-shared key (PSK) and Zone Redundancy Pre-shared key (PSK). The same secret key must be used on your respective CPE. The Zone Redundancy Pre-shared key (PSK) field only appears if redundancy is set on the first page in creating the link.
 2. Select **Save**.
 
-![Screenshot of the Security tab for adding a device link.](media/how-to-create-remote-network-custom-ike-policy/pre-shared-key.png)
+![Screenshot of the Security tab for adding a device link.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-create-remote-network-custom-ike-policy/pre-shared-key.png)
 
 # [Microsoft Graph API](#tab/microsoft-graph-api)
 Remote networks with a custom IKE policy can be created using Microsoft Graph on the `/beta` endpoint.
 
 Important
 
-APIs under the `/beta` version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported. For details, see [Microsoft Graph versioning and support](/en-us/graph/versioning-and-support).
+APIs under the `/beta` version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported. For details, see [Microsoft Graph versioning and support](https://learn.microsoft.com/en-us/graph/versioning-and-support).
 
 1. Sign in to [Graph Explorer](https://aka.ms/ge).
 2. Select **POST** as the HTTP method from the dropdown.

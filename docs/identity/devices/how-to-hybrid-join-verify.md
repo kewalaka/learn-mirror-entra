@@ -57,14 +57,14 @@ Follow these steps:
 
 Follow these steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Device Administrator](../role-based-access-control/permissions-reference#cloud-device-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Device Administrator](../role-based-access-control/permissions-reference.md#cloud-device-administrator).
 2. Browse to **Entra ID** &gt; **Devices** &gt; **All devices**.
 3. If the **Registered** column says **Pending**, then Microsoft Entra hybrid join hasn't completed. In federated environments, this state happens only if it failed to register and Microsoft Entra Connect is configured to sync the devices. Wait for Microsoft Entra Connect to complete a sync cycle.
 4. If the **Registered** column contains a **date/time**, then Microsoft Entra hybrid join has completed.
 
 ## Using PowerShell
 
-Verify the device registration state in your Azure tenant by using [Get-MgDevice](/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdevice). This cmdlet is in the [Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/overview).
+Verify the device registration state in your Azure tenant by using [Get-MgDevice](https://learn.microsoft.com/en-us/powershell/module/microsoft.graph.identity.directorymanagement/get-mgdevice). This cmdlet is in the [Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview).
 
 When you use the **Get-MgDevice** cmdlet to check the service details:
 
@@ -73,7 +73,7 @@ When you use the **Get-MgDevice** cmdlet to check the service details:
 - For devices that are used in Conditional Access, the value for **Enabled** is **True** and **DeviceTrustLevel** is **Managed**.
 
 1. Open Windows PowerShell as an administrator.
-2. Enter [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) to connect to your Azure tenant.
+2. Enter [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph) to connect to your Azure tenant.
 
 ### Count all Microsoft Entra hybrid joined devices (excluding **Pending** state)
 

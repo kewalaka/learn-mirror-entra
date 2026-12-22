@@ -39,7 +39,7 @@ The objective of this article is to demonstrate the steps to be performed in Dia
 
 Note
 
-This article describes a connector built on top of the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning).
+This article describes a connector built on top of the Microsoft Entra user provisioning service. For important details on what this service does, how it works, and frequently asked questions, see [Automate user provisioning and deprovisioning to SaaS applications with Microsoft Entra ID](../app-provisioning/user-provisioning.md).
 
 > 
 > This connector is currently in Preview. For more information about previews, see [Universal License Terms For Online Services](https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all).
@@ -54,7 +54,7 @@ This article describes a connector built on top of the Microsoft Entra user prov
 
 The scenario outlined in this article assumes that you already have the following prerequisites:
 
-- A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn). - One of the following roles: - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator) - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator) - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications)..
+- A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn). - One of the following roles: - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator) - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator) - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications)..
 
 - [A Dialpad tenant](https://www.dialpad.com/pricing/).
 - A user account in Dialpad with Admin permissions.
@@ -65,7 +65,7 @@ Microsoft Entra ID uses a concept called assignments to determine which users sh
 
 Before configuring and enabling automatic user provisioning, you should decide which users and/or groups in Microsoft Entra ID need access to Dialpad. Once decided, you can assign these users and/or groups to Dialpad by following the instructions here:
 
-- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal)
+- [Assign a user or group to an enterprise app](../enterprise-apps/assign-user-or-group-access-portal.md)
 
 ## Important tips for assigning users to Dialpad
 
@@ -78,15 +78,15 @@ Before configuring Dialpad for automatic user provisioning with Microsoft Entra 
 
 1. Sign in to your [Dialpad Admin Console](https://dialpadbeta.com/login) and select **Admin settings**. Ensure that **My Company** is selected from the dropdown. Navigate to **Authentication &gt; API Keys**.
 
-    ![Screenshot of the Dialpad admin console, with the settings icon, My Company, Authentication, and A P I keys highlighted, and My Company selected.](media/dialpad-provisioning-tutorial/dialpad01.png)
+    ![Screenshot of the Dialpad admin console, with the settings icon, My Company, Authentication, and A P I keys highlighted, and My Company selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dialpad-provisioning-tutorial/dialpad01.png)
 2. Generate a new key by selecting **Add a key** and configuring the properties of your secret token.
 
-    ![Screenshot of the A P I keys page in the Dialpad admin console. Add a key is highlighted.](media/dialpad-provisioning-tutorial/dialpad02.png)
+    ![Screenshot of the A P I keys page in the Dialpad admin console. Add a key is highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dialpad-provisioning-tutorial/dialpad02.png)
 
-    ![Screenshot of the Edit A P I key page in the Dialpad admin console. The Save button is highlighted.](media/dialpad-provisioning-tutorial/dialpad03.png)
+    ![Screenshot of the Edit A P I key page in the Dialpad admin console. The Save button is highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dialpad-provisioning-tutorial/dialpad03.png)
 3. Select the **Select to show value** button for your recently created API key and copy the value shown. This value is entered in the **Secret Token** field in the Provisioning tab of your Dialpad application.
 
-    ![Dialpad Create Token](media/dialpad-provisioning-tutorial/dialpad04.png)
+    ![Dialpad Create Token](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dialpad-provisioning-tutorial/dialpad04.png)
 
 ## Add Dialpad from the gallery
 
@@ -94,18 +94,18 @@ To configuring Dialpad for automatic user provisioning with Microsoft Entra ID, 
 
 **To add Dialpad from the Microsoft Entra application gallery, perform the following steps:**
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
-3. In the **Add from the gallery** section, type **Dialpad**, select **Dialpad** in the results panel. ![Dialpad in the results list](common/search-new-app.png)
+3. In the **Add from the gallery** section, type **Dialpad**, select **Dialpad** in the results panel. ![Dialpad in the results list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 4. Navigate to the **URL** highlighted below in a separate browser.
 
-    ![Screenshot of a page displaying information about the Dialpad app. Under U R L, an address is listed and is highlighted.](media/dialpad-provisioning-tutorial/dialpad05.png)
+    ![Screenshot of a page displaying information about the Dialpad app. Under U R L, an address is listed and is highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dialpad-provisioning-tutorial/dialpad05.png)
 5. In the top right-hand corner, select **Log In &gt; Use Dialpad online**.
 
-    ![Screenshot of the Dialpad website. Log in is highlighted, and the Log in tab is open. Use Dialpad online is also highlighted.](media/dialpad-provisioning-tutorial/dialpad06.png)
+    ![Screenshot of the Dialpad website. Log in is highlighted, and the Log in tab is open. Use Dialpad online is also highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dialpad-provisioning-tutorial/dialpad06.png)
 6. As Dialpad is an OpenIDConnect app, choose to login to Dialpad using your Microsoft work account.
 
-    ![Screenshot of the Start making calls page in the Dialpad website. The Log in with Office 365 button is highlighted.](media/dialpad-provisioning-tutorial/loginpage.png)
+    ![Screenshot of the Start making calls page in the Dialpad website. The Log in with Office 365 button is highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dialpad-provisioning-tutorial/loginpage.png)
 7. After a successful authentication, accept the consent prompt for the consent page. The application will then be automatically added to your tenant and you be redirected to your Dialpad account.
 
 ## Configure automatic user provisioning to Dialpad
@@ -114,42 +114,42 @@ This section guides you through the steps to configure the Microsoft Entra provi
 
 ### To configure automatic user provisioning for Dialpad in Microsoft Entra ID:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**
 
-    ![Enterprise applications blade](common/enterprise-applications.png)
+    ![Enterprise applications blade](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. In the applications list, select **Dialpad**.
 
-    ![The Dialpad link in the Applications list](common/all-applications.png)
+    ![The Dialpad link in the Applications list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 4. Select the **Provisioning** tab.
 
-    ![Screenshot of the Manage options with the Provisioning option called out.](common/provisioning.png)
+    ![Screenshot of the Manage options with the Provisioning option called out.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning.png)
 5. Set **+ New configuration**.
 
-    ![Screenshot of Provisioning tab automatic.](common/application-provisioning.png)
+    ![Screenshot of Provisioning tab automatic.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/application-provisioning.png)
 6. Under the **Admin Credentials** section, input `https://dialpad.com/scim` in **Tenant URL**. Input the value that you retrieved and saved earlier from Dialpad in **Secret Token**. Select **Test Connection** to ensure Microsoft Entra ID can connect to Dialpad. If the connection fails, ensure your Dialpad account has Admin permissions and try again.
 
-    ![Screenshot of Provisioning test connection.](common/provisioning-test-connection.png)
+    ![Screenshot of Provisioning test connection.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-test-connection.png)
 7. Select **Create** to create your configuration.
 8. Select **Properties** in the **Overview** page.
 9. Select the pencil to edit the properties. Enable notification emails and provide an email to receive quarantine emails. Enable accidental deletions prevention. Select **Apply** to save the changes.
 
-    ![Screenshot of Provisioning properties.](common/provisioning-properties.png)
+    ![Screenshot of Provisioning properties.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/provisioning-properties.png)
 10. Select **Attribute Mapping** in the left panel and select **users**.
 11. Review the user attributes that are synchronized from Microsoft Entra ID to Dialpad in the **Attribute Mapping** section. The attributes selected as **Matching** properties are used to match the user accounts in Dialpad for update operations. Select the **Save** button to commit any changes.
 
-    ![Dialpad User Attributes](media/dialpad-provisioning-tutorial/dialpad07.png)
-12. To configure scoping filters, refer to the following instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
-13. Use [on-demand provisioning](../app-provisioning/provision-on-demand) to validate sync with a small number of users before deploying more broadly in your organization.
+    ![Dialpad User Attributes](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dialpad-provisioning-tutorial/dialpad07.png)
+12. To configure scoping filters, refer to the following instructions provided in the [Scoping filter article](../app-provisioning/define-conditional-rules-for-provisioning-user-accounts.md).
+13. Use [on-demand provisioning](../app-provisioning/provision-on-demand.md) to validate sync with a small number of users before deploying more broadly in your organization.
 14. When you're ready to provision, select **Start Provisioning** from the **Overview** page.
 
 ## Monitor your deployment
 
 Once you configure provisioning, use the following resources to monitor your deployment:
 
-1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs) to determine which users are provisioned successfully or unsuccessfully
-2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user) to see the status of the provisioning cycle and how close it's to completion
-3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status) article.
+1. Use the [provisioning logs](../monitoring-health/concept-provisioning-logs.md) to determine which users are provisioned successfully or unsuccessfully
+2. Check the [progress bar](../app-provisioning/application-provisioning-when-will-provisioning-finish-specific-user.md) to see the status of the provisioning cycle and how close it's to completion
+3. If the provisioning configuration seems to be in an unhealthy state, the application goes into quarantine. Learn more about quarantine states the [application provisioning quarantine status](../app-provisioning/application-provisioning-quarantine-status.md) article.
 
 ## Connector limitations
 

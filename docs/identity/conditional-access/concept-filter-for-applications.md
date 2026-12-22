@@ -53,20 +53,20 @@ Custom security attributes are security sensitive and can only be managed by del
 
 | Role name | Description |
 | --- | --- |
-| [Attribute Assignment Administrator](../role-based-access-control/permissions-reference#attribute-assignment-administrator) | Assign custom security attribute keys and values to supported Microsoft Entra objects. |
-| [Attribute Assignment Reader](../role-based-access-control/permissions-reference#attribute-assignment-reader) | Read custom security attribute keys and values for supported Microsoft Entra objects. |
-| [Attribute Definition Administrator](../role-based-access-control/permissions-reference#attribute-definition-administrator) | Define and manage the definition of custom security attributes. |
-| [Attribute Definition Reader](../role-based-access-control/permissions-reference#attribute-definition-reader) | Read the definition of custom security attributes. |
+| [Attribute Assignment Administrator](../role-based-access-control/permissions-reference.md#attribute-assignment-administrator) | Assign custom security attribute keys and values to supported Microsoft Entra objects. |
+| [Attribute Assignment Reader](../role-based-access-control/permissions-reference.md#attribute-assignment-reader) | Read custom security attribute keys and values for supported Microsoft Entra objects. |
+| [Attribute Definition Administrator](../role-based-access-control/permissions-reference.md#attribute-definition-administrator) | Define and manage the definition of custom security attributes. |
+| [Attribute Definition Reader](../role-based-access-control/permissions-reference.md#attribute-definition-reader) | Read the definition of custom security attributes. |
 
-Assign the appropriate role to the users who manage or report on these attributes at the directory scope. For detailed steps, see [Assign Microsoft Entra roles](../role-based-access-control/manage-roles-portal#assign-roles-with-tenant-scope).
+Assign the appropriate role to the users who manage or report on these attributes at the directory scope. For detailed steps, see [Assign Microsoft Entra roles](../role-based-access-control/manage-roles-portal.md#assign-roles-with-tenant-scope).
 
 Important
 
-By default, [Global Administrator](../role-based-access-control/permissions-reference#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
+By default, [Global Administrator](../role-based-access-control/permissions-reference.md#global-administrator) and other administrator roles do not have permissions to read, define, or assign custom security attributes.
 
 ## Create custom security attributes
 
-Follow the instructions in the article, [Add or deactivate custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-add) to add the following **Attribute set** and **New attributes**.
+Follow the instructions in the article, [Add or deactivate custom security attributes in Microsoft Entra ID](../../fundamentals/custom-security-attributes-add.md) to add the following **Attribute set** and **New attributes**.
 
 - Create an **Attribute set** named *ConditionalAccessTest*.
 - Create **New attributes** named *policyRequirement* that **Allow multiple values to be assigned** and **Only allow predefined values to be assigned**. Add the following predefined values:
@@ -77,7 +77,7 @@ Follow the instructions in the article, [Add or deactivate custom security attri
     - requireHybridJoinedDevice
     - requireCompliantApp
 
-[![A screenshot showing custom security attribute and predefined values in Microsoft Entra ID.](media/concept-filter-for-applications/custom-attributes.png)](media/concept-filter-for-applications/custom-attributes.png#lightbox)
+[![A screenshot showing custom security attribute and predefined values in Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-filter-for-applications/custom-attributes.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-filter-for-applications/custom-attributes.png#lightbox)
 
 Note
 
@@ -85,9 +85,9 @@ Conditional Access filters for applications only work with custom security attri
 
 ## Create a Conditional Access policy
 
-[![A screenshot showing a Conditional Access policy with the edit filter window showing an attribute of require MFA.](media/concept-filter-for-applications/edit-filter-for-applications.png)](media/concept-filter-for-applications/edit-filter-for-applications.png#lightbox)
+[![A screenshot showing a Conditional Access policy with the edit filter window showing an attribute of require MFA.](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-filter-for-applications/edit-filter-for-applications.png)](https://learn.microsoft.com/en-us/entra/identity/conditional-access/media/concept-filter-for-applications/edit-filter-for-applications.png#lightbox)
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator) and [Attribute Definition Reader](../role-based-access-control/permissions-reference#attribute-definition-reader).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator) and [Attribute Definition Reader](../role-based-access-control/permissions-reference.md#attribute-definition-reader).
 2. Browse to **Entra ID** &gt; **Conditional Access**.
 3. Select **New policy**.
 4. Give your policy a name. Create a meaningful standard for the names of your policies.
@@ -108,7 +108,7 @@ Conditional Access filters for applications only work with custom security attri
 8. Confirm your settings and set **Enable policy** to **Report-only**.
 9. Select **Create** to enable your policy.
 
-After confirming your settings using [policy impact or report-only mode](concept-conditional-access-report-only#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
+After confirming your settings using [policy impact or report-only mode](concept-conditional-access-report-only.md#reviewing-results), move the **Enable policy** toggle from **Report-only** to **On**.
 
 ## Configure custom attributes
 
@@ -116,13 +116,13 @@ After confirming your settings using [policy impact or report-only mode](concept
 
 If you already have a test application that makes use of a service principal, you can skip this step.
 
-Set up a sample application that, demonstrates how a job or a Windows service can run with an application identity, instead of a user's identity. Follow the instructions in the article [Quickstart: Get a token and call the Microsoft Graph API by using a console app's identity](../../identity-platform/quickstart-daemon-app-call-api) to create this application.
+Set up a sample application that, demonstrates how a job or a Windows service can run with an application identity, instead of a user's identity. Follow the instructions in the article [Quickstart: Get a token and call the Microsoft Graph API by using a console app's identity](../../identity-platform/quickstart-daemon-app-call-api.md) to create this application.
 
 ### Step 2: Assign a custom security attribute to an application
 
 When you don't have a service principal listed in your tenant, it can't be targeted. The Office 365 suite is an example of one such service principal.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference#conditional-access-administrator) and [Attribute Assignment Administrator](../role-based-access-control/permissions-reference#attribute-assignment-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator) and [Attribute Assignment Administrator](../role-based-access-control/permissions-reference.md#attribute-assignment-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 3. Select the service principal you want to apply a custom security attribute to.
 4. Under **Manage** &gt; **Custom security attributes**, select **Add assignment**.

@@ -38,14 +38,14 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 With Conditional Access, administrators enforce policies on application and user policies in Microsoft Entra ID. Conditional Access brings together identity-driven signals, to make decisions, and enforce organizational policies. Cloudflare Access creates access to self-hosted, software as a service (SaaS), or nonweb applications.
 
-Learn more: [What is Conditional Access?](../conditional-access/overview)
+Learn more: [What is Conditional Access?](../conditional-access/overview.md)
 
 ## Prerequisites
 
 - A Microsoft Entra subscription
     - If you don't have one, get an [Azure free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn)
 - A Microsoft Entra tenant linked to the Microsoft Entra subscription
-    - See, [Quickstart: Create a new tenant in Microsoft Entra ID](../../fundamentals/create-new-tenant)
+    - See, [Quickstart: Create a new tenant in Microsoft Entra ID](../../fundamentals/create-new-tenant.md)
 - One of the following roles: Cloud Application Administrator, or Application Administrator.
 - Configured users in the Microsoft Entra subscription
 - A Cloudflare account
@@ -67,19 +67,19 @@ It's recommended you name the IdP integration in relation to the target applicat
 
 ## Configure Conditional Access
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **App registrations** &gt; **All applications**
 3. Select the application you created.
 4. Go to **Branding & properties**.
 5. For **Home page URL**, enter the application hostname.
 
-    ![Screenshot of options and entries for branding and properties.](media/cloudflare-conditional-access-policies/branding-properties.png)
+    ![Screenshot of options and entries for branding and properties.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/cloudflare-conditional-access-policies/branding-properties.png)
 6. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 7. Select your application.
 8. Select **Properties**.
 9. For **Visible to users**, select **Yes**. This action enables the app to appear in App Launcher and in [My Apps](https://myapplications.microsoft.com/).
 10. Under **Security**, select **Conditional Access**.
-11. See, [Building a Conditional Access policy](../conditional-access/concept-conditional-access-policies).
+11. See, [Building a Conditional Access policy](../conditional-access/concept-conditional-access-policies.md).
 12. Create and enable other policies for the application.
 
 ## Create a Cloudflare Access application

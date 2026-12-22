@@ -51,7 +51,7 @@ Microsoft Security provides a comprehensive agent risk assessment with Dynamic a
 
 ### Local agents
 
-For supported agents that run locally on Windows devices, enable [AI agent runtime protection with Microsoft Defender for Endpoint (preview)](/en-us/defender-endpoint/ai-agent-runtime-protection-overview). It detects malicious prompts and risky actions and raises alerts for investigation.
+For supported agents that run locally on Windows devices, enable [AI agent runtime protection with Microsoft Defender for Endpoint (preview)](https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-runtime-protection-overview). It detects malicious prompts and risky actions and raises alerts for investigation.
 
 ### Licensing
 
@@ -68,9 +68,9 @@ The following roles apply to tasks in the Microsoft Entra admin center:
 
 | Task | Required role |
 | --- | --- |
-| View the Risky agents report. | [Security Reader](../identity/role-based-access-control/permissions-reference#security-reader), [Security Operator](../identity/role-based-access-control/permissions-reference#security-operator), [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator), [Compliance Administrator](../identity/role-based-access-control/permissions-reference#compliance-administrator), [AI Administrator](../identity/role-based-access-control/permissions-reference#ai-administrator), [AI Reader](../identity/role-based-access-control/permissions-reference#ai-reader), [Global Reader](../identity/role-based-access-control/permissions-reference#global-reader), or [Global Administrator](../identity/role-based-access-control/permissions-reference#global-administrator) |
-| Confirm compromise, confirm safe, or dismiss risk. | [Security Administrator](../identity/role-based-access-control/permissions-reference#security-administrator) |
-| Configure risk-based Conditional Access policies. | [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference#conditional-access-administrator) |
+| View the Risky agents report. | [Security Reader](../identity/role-based-access-control/permissions-reference.md#security-reader), [Security Operator](../identity/role-based-access-control/permissions-reference.md#security-operator), [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator), [Compliance Administrator](../identity/role-based-access-control/permissions-reference.md#compliance-administrator), [AI Administrator](../identity/role-based-access-control/permissions-reference.md#ai-administrator), [AI Reader](../identity/role-based-access-control/permissions-reference.md#ai-reader), [Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader), or [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator) |
+| Confirm compromise, confirm safe, or dismiss risk. | [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator) |
+| Configure risk-based Conditional Access policies. | [Conditional Access Administrator](../identity/role-based-access-control/permissions-reference.md#conditional-access-administrator) |
 
 ## How Dynamic agent risk works
 
@@ -159,18 +159,18 @@ Select an agent to view its overall risk, exposure, blast radius, runtime risk, 
 
 ## Risk-based Conditional Access for agents
 
-Use [Conditional Access for agents](../identity/conditional-access/agent-id) to block agent access based on overall risk. Start with the [agent risk policy template](https://aka.ms/CreateAgentRiskPolicy).
+Use [Conditional Access for agents](../identity/conditional-access/agent-id.md) to block agent access based on overall risk. Start with the [agent risk policy template](https://aka.ms/CreateAgentRiskPolicy).
 
 Existing policies now evaluate compounded Dynamic agent risk, so more agents might meet their thresholds. Review results in report-only mode before enforcing policies.
 
 ## Microsoft Graph and export
 
-Use the [Microsoft Graph ID Protection APIs](/en-us/graph/api/resources/identityprotection-overview):
+Use the [Microsoft Graph ID Protection APIs](https://learn.microsoft.com/en-us/graph/api/resources/identityprotection-overview):
 
-- [`/identityProtection/riskyAgents`](/en-us/graph/api/riskyagent-list?view=graph-rest-beta&amp;preserve-view=true): Query Dynamic agent risk.
-- [`/identityProtection/agentRiskDetections`](/en-us/graph/api/identityprotectionroot-list-agentriskdetections?view=graph-rest-beta&amp;preserve-view=true): Query Microsoft Entra ID Protection runtime detections.
+- [`/identityProtection/riskyAgents`](https://learn.microsoft.com/en-us/graph/api/riskyagent-list?view=graph-rest-beta&preserve-view=true): Query Dynamic agent risk.
+- [`/identityProtection/agentRiskDetections`](https://learn.microsoft.com/en-us/graph/api/identityprotectionroot-list-agentriskdetections?view=graph-rest-beta&preserve-view=true): Query Microsoft Entra ID Protection runtime detections.
 
-Configure [diagnostic settings](howto-export-risk-data) to export `RiskyAgents` and `AgentRiskEvents` data to Log Analytics, a storage account, an event hub, or a partner SIEM.
+Configure [diagnostic settings](howto-export-risk-data.md) to export `RiskyAgents` and `AgentRiskEvents` data to Log Analytics, a storage account, an event hub, or a partner SIEM.
 
 Note
 

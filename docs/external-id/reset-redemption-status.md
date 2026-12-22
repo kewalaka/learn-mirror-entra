@@ -36,9 +36,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Reset guest redemption status - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
-In this article, you'll learn how to update the [guest user's](user-properties) sign-in information after they've redeemed your invitation for B2B collaboration. There might be times when you'll need to update their sign-in information, for example when:
+In this article, you'll learn how to update the [guest user's](user-properties.md) sign-in information after they've redeemed your invitation for B2B collaboration. There might be times when you'll need to update their sign-in information, for example when:
 
 - The user wants to sign in using a different email and identity provider
 - The account for the user in their home tenant has been deleted and re-created
@@ -51,12 +51,12 @@ In the past, to manage these scenarios, you had to manually delete the guest use
 
 To reset a user's redemption status, you'll need one of the following roles assigned at the directory scope:
 
-- [Helpdesk Administrator](../identity/role-based-access-control/permissions-reference#helpdesk-administrator) (least privileged)
-- [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator)
+- [Helpdesk Administrator](../identity/role-based-access-control/permissions-reference.md#helpdesk-administrator) (least privileged)
+- [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator)
 
 ## Use the Microsoft Entra admin center to reset redemption status
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../identity/role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. In the list, select the user's name to open their user profile.
 4. (Optional) If the user wants to sign in using a different email:
@@ -67,10 +67,10 @@ To reset a user's redemption status, you'll need one of the following roles assi
     4. Select the **Save** button at the bottom of the page to save all changes.
 5. On the **Overview** tab, under **My Feed**, select the **Reset redemption status** link in the **B2B collaboration** tile.
 
-    [![Screenshot of a guest user profile in the Microsoft Entra admin center, with the Reset redemption status link highlighted in the B2B collaboration tile on the Overview tab.](media/reset-redemption-status/user-profile-b2b-collaboration.png)](media/reset-redemption-status/user-profile-b2b-collaboration.png#lightbox)
+    [![Screenshot of a guest user profile in the Microsoft Entra admin center, with the Reset redemption status link highlighted in the B2B collaboration tile on the Overview tab.](https://learn.microsoft.com/en-us/entra/external-id/media/reset-redemption-status/user-profile-b2b-collaboration.png)](https://learn.microsoft.com/en-us/entra/external-id/media/reset-redemption-status/user-profile-b2b-collaboration.png#lightbox)
 6. Under **Reset redemption status**, select **Reset**.
 
-    ![Screenshot of the Reset redemption status pane showing the Reset action that resends the invitation while keeping the guest user object.](media/reset-redemption-status/reset-status.png)
+    ![Screenshot of the Reset redemption status pane showing the Reset action that resends the invitation while keeping the guest user object.](https://learn.microsoft.com/en-us/entra/external-id/media/reset-redemption-status/reset-status.png)
 
 ## Use PowerShell or Microsoft Graph API to reset redemption status
 
@@ -104,7 +104,7 @@ New-MgInvitation `
 
 ### Use Microsoft Graph API to reset redemption status
 
-To use the [Microsoft Graph invitation API](/en-us/graph/api/resources/invitation), set the `resetRedemption` property to `true` and specify the new email address in the `invitedUserEmailAddress` property.
+To use the [Microsoft Graph invitation API](https://learn.microsoft.com/en-us/graph/api/resources/invitation), set the `resetRedemption` property to `true` and specify the new email address in the `invitedUserEmailAddress` property.
 
 ```json
 POST https://graph.microsoft.com/v1.0/invitations  

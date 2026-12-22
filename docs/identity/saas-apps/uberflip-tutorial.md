@@ -42,7 +42,7 @@ Integrating Uberflip with Microsoft Entra ID provides you with the following ben
 - You can enable your users to be automatically signed in to Uberflip (single sign-on) with their Microsoft Entra accounts.
 - You can manage your accounts in one central location: the Azure portal.
 
-For details about software as a service (SaaS) app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID?](../enterprise-apps/what-is-single-sign-on).
+For details about software as a service (SaaS) app integration with Microsoft Entra ID, see [What is application access and single sign-on with Microsoft Entra ID?](../enterprise-apps/what-is-single-sign-on.md).
 
 ## Prerequisites
 
@@ -64,13 +64,13 @@ Uberflip supports the following features:
 
 To configure the integration of Uberflip into Microsoft Entra ID, you need to add Uberflip from the Azure Marketplace to your list of managed SaaS apps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 
-    ![The New application option](common/add-new-app.png)
+    ![The New application option](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/add-new-app.png)
 3. In the search box, enter **Uberflip**. In the search results, select **Uberflip**, and then select **Add** to add the application.
 
-    ![Uberflip in the results list](common/search-new-app.png)
+    ![Uberflip in the results list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 
 ## Configure and test Microsoft Entra single sign-on
 
@@ -91,23 +91,23 @@ In this section, you enable Microsoft Entra single sign-on.
 
 To configure Microsoft Entra single sign-on with Uberflip, take the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Uberflip** application integration page, select **Single sign-on**.
 
-    ![Configure single sign-on option](common/select-sso.png)
+    ![Configure single sign-on option](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-sso.png)
 3. In the **Select a single sign-on method** pane, select **SAML/WS-Fed** mode to enable single sign-on.
 
-    ![Single sign-on select mode](common/select-saml-option.png)
+    ![Single sign-on select mode](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/select-saml-option.png)
 4. On the **Set up Single Sign-On with SAML** pane, select **Edit** (the pencil icon) to open the **Basic SAML Configuration** pane.
 
-    ![Screenshot shows the Basic SAML Configuration, where you can enter a Reply U R L.](common/edit-urls.png)
+    ![Screenshot shows the Basic SAML Configuration, where you can enter a Reply U R L.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** pane, do one of the following steps, depending on which SSO mode you want to configure:
 
     - To configure the application in IDP-initiated SSO mode, in the **Reply URL (Assertion Consumer Service URL)** box, enter a URL by using the following pattern:
 
         `https://app.uberflip.com/sso/saml2/<IDPID>/<ACCOUNTID>`
 
-        ![Uberflip domain and URLs single sign-on information](common/both-replyurl.png)
+        ![Uberflip domain and URLs single sign-on information](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/both-replyurl.png)
 
         Note
 
@@ -116,17 +116,17 @@ To configure Microsoft Entra single sign-on with Uberflip, take the following st
 
         `https://app.uberflip.com/users/login`
 
-        ![Screenshot shows Set additional U R Ls where you can enter a Sign on U R L.](common/both-signonurl.png)
+        ![Screenshot shows Set additional U R Ls where you can enter a Sign on U R L.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/both-signonurl.png)
 6. On the **Set up Single Sign-On with SAML** pane, in the **SAML Signing Certificate** section, select **Download** to download the **Federation Metadata XML** from the given options and save it on your computer.
 
-    ![The Federation Metadata XML download option](common/metadataxml.png)
+    ![The Federation Metadata XML download option](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 7. In the **Set up Uberflip** pane, copy the URL or URLs that you need:
 
     - **Login URL**
     - **Microsoft Entra Identifier**
     - **Logout URL**
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Configure Uberflip single sign-on
 
@@ -136,7 +136,7 @@ To configure single sign-on on the Uberflip side, you need to send the downloade
 
 In this section, you create a test user named B. Simon.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference#user-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [User Administrator](../role-based-access-control/permissions-reference.md#user-administrator).
 2. Browse to **Entra ID** &gt; **Users**.
 3. Select **New user** &gt; **Create new user**, at the top of the screen.
 4. In the **User**properties, follow these steps:
@@ -152,16 +152,16 @@ In this section, you enable B. Simon to use Azure single sign-on by granting the
 
 1. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Uberflip**.
 
-    ![Enterprise applications pane](common/enterprise-applications.png)
+    ![Enterprise applications pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 2. In the applications list, select **Uberflip**.
 
-    ![Uberflip in the applications list](common/all-applications.png)
+    ![Uberflip in the applications list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/all-applications.png)
 3. In the left pane, under **MANAGE**, select **Users and groups**.
 
-    ![The &quot;Users and groups&quot; option](common/users-groups-blade.png)
+    ![The &quot;Users and groups&quot; option](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/users-groups-blade.png)
 4. Select **+ Add user**, and then select **Users and groups** in the **Add Assignment** pane.
 
-    ![The Add Assignment pane](common/add-assign-user.png)
+    ![The Add Assignment pane](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/add-assign-user.png)
 5. In the **Users and groups** pane, select **B Simon** in the **Users** list, and then choose **Select** at the bottom of the pane.
 6. If you're expecting a role value in the SAML assertion, then in the **Select Role** pane, select the appropriate role for the user from the list. At the bottom of the pane, choose **Select**.
 7. In the **Add Assignment** pane, select **Assign**.

@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft Security Copilot scenarios in Microsoft Entra Internet and Private Access
 
-[Microsoft Security Copilot](/en-us/security-copilot/microsoft-security-copilot) gets insights from your Microsoft Entra data through Global Secure Access network traffic analysis skills, enabling administrators to investigate and monitor network traffic usage and behavior using natural language queries. Network traffic analysis skills allow network administrators and security teams to analyze user, device, and branch network usage, identify network issues, and detect threats or policy violations in real time without the need to write complex queries.
+[Microsoft Security Copilot](https://learn.microsoft.com/en-us/security-copilot/microsoft-security-copilot) gets insights from your Microsoft Entra data through Global Secure Access network traffic analysis skills, enabling administrators to investigate and monitor network traffic usage and behavior using natural language queries. Network traffic analysis skills allow network administrators and security teams to analyze user, device, and branch network usage, identify network issues, and detect threats or policy violations in real time without the need to write complex queries.
 
 ## Microsoft Entra Internet Access and Private Access scenarios supported by Microsoft Security Copilot
 
@@ -44,7 +44,7 @@ Security Copilot is integrated into the Microsoft Entra admin center and works s
 
 | Scenario | Role(s) | License | Tenant |
 | --- | --- | --- | --- |
-| Global Secure Access | [Security Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#security-administrator)[Global Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-reader)[Global Secure Access Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-secure-access-administrator)[Global Secure Access Log Reader](/en-us/entra/identity/role-based-access-control/permissions-reference#global-secure-access-log-reader) | [Microsoft Entra ID P1 or P2 license](/en-us/entra/id-protection/overview-identity-protection#license-requirements)Entra Private Access License (for private access traffic)Entra Internet Access License (for general internet traffic outside Microsoft services) | Global Secure Access configured |
+| Global Secure Access | [Security Administrator](../identity/role-based-access-control/permissions-reference.md#security-administrator)[Global Reader](../identity/role-based-access-control/permissions-reference.md#global-reader)[Global Secure Access Administrator](../identity/role-based-access-control/permissions-reference.md#global-secure-access-administrator)[Global Secure Access Log Reader](../identity/role-based-access-control/permissions-reference.md#global-secure-access-log-reader) | [Microsoft Entra ID P1 or P2 license](../id-protection/overview-identity-protection.md#license-requirements)Entra Private Access License (for private access traffic)Entra Internet Access License (for general internet traffic outside Microsoft services) | Global Secure Access configured |
 
 Using Security Copilot, you can apply its capabilities with Global Secure Access in the following use cases:
 

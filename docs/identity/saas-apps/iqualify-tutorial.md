@@ -47,7 +47,7 @@ To get started, you need the following items:
 
 - A Microsoft Entra subscription. If you don't have a subscription, you can get a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - iQualify LMS single sign-on (SSO) enabled subscription.
-- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference).
+- Along with Cloud Application Administrator, Application Administrator can also add or manage applications in Microsoft Entra ID. For more information, see [Azure built-in roles](../role-based-access-control/permissions-reference.md).
 
 ## Scenario description
 
@@ -60,12 +60,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of iQualify LMS into Microsoft Entra ID, you need to add iQualify LMS from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **iQualify LMS** in the search box.
 4. Select **iQualify LMS** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for iQualify LMS
 
@@ -84,12 +84,12 @@ To configure and test Microsoft Entra SSO with iQualify LMS, perform the followi
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **iQualify LMS** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Screenshot shows to edit Basic S A M L Configuration.](common/edit-urls.png)
+    ![Screenshot shows to edit Basic S A M L Configuration.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier** text box, type a URL using one the following patterns:
@@ -119,7 +119,7 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier, Reply URL and Sign-on URL. Contact [iQualify LMS Client support team](https://www.iqualify.com/) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 7. Your iQualify LMS application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes. Select **Edit** icon to open **User Attributes** dialog.
 
-    ![Screenshot shows User Attributes with the Edit icon selected.](common/edit-attribute.png)
+    ![Screenshot shows User Attributes with the Edit icon selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 8. In the **User Claims** section on the **User Attributes** dialog, edit the claims by using **Edit icon** or add the claims by using **Add new claim** to configure SAML token attribute as shown in the image above and perform the following steps:
 
     | Name | Source Attribute |
@@ -131,9 +131,9 @@ Follow these steps to enable Microsoft Entra SSO.
 
     a. Select **Add new claim** to open the **Manage user claims** dialog.
 
-    ![Screenshot shows User claims with the option to Add new claim.](common/new-save-attribute.png)
+    ![Screenshot shows User claims with the option to Add new claim.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/new-save-attribute.png)
 
-    ![Screenshot shows the Manage user claims dialog box where you can enter the values described.](common/new-attribute-details.png)
+    ![Screenshot shows the Manage user claims dialog box where you can enter the values described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/new-attribute-details.png)
 
     b. In the **Name** textbox, type the attribute name shown for that row.
 
@@ -152,30 +152,30 @@ Follow these steps to enable Microsoft Entra SSO.
     The **person\_id** attribute is **Optional**
 9. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![Screenshot shows the Certificate download link.](common/certificatebase64.png)
+    ![Screenshot shows the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 10. On the **Set up iQualify LMS** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Screenshot shows to copy configuration appropriate U R L.](common/copy-configuration-urls.png)
+    ![Screenshot shows to copy configuration appropriate U R L.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure iQualify LMS SSO
 
 1. Open a new browser window, and then sign in to your iQualify environment as an administrator.
 2. Once you're logged in, select your avatar at the top right, then select **Account settings**
 
-    ![Screenshot shows the Account settings.](media/iqualify-tutorial/settings.png)
+    ![Screenshot shows the Account settings.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/iqualify-tutorial/settings.png)
 3. In the account settings area, select the ribbon menu on the left and select **INTEGRATIONS**
 
-    ![Screenshot shows integration area of the application.](media/iqualify-tutorial/menu.png)
+    ![Screenshot shows integration area of the application.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/iqualify-tutorial/menu.png)
 4. Under INTEGRATIONS, select the **SAML** icon.
 
-    ![Screenshot shows the SAML icon under integrations.](media/iqualify-tutorial/icon.png)
+    ![Screenshot shows the SAML icon under integrations.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/iqualify-tutorial/icon.png)
 5. In the **SAML Authentication Settings** dialog box, perform the following steps:
 
-    ![Screenshot shows the SAML Authentication Settings](media/iqualify-tutorial/details.png)
+    ![Screenshot shows the SAML Authentication Settings](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/iqualify-tutorial/details.png)
 
     a. In the **SAML SINGLE SIGN-ON SERVICE URL** box, paste the **Login URL** value copied from the Microsoft Entra application configuration window.
 
@@ -199,7 +199,7 @@ In this section, you test your Microsoft Entra single sign-on configuration usin
 
 When you select the iQualify LMS tile in the My Apps, you should get login page of your iQualify LMS application.
 
-![Screenshot shows the login page of application.](media/iqualify-tutorial/login.png)
+![Screenshot shows the login page of application.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/iqualify-tutorial/login.png)
 
 Select **Sign in with Microsoft Entra ID** button and you should get automatically signed-on to your iQualify LMS application.
 

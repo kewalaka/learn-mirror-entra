@@ -45,12 +45,12 @@ Note
 
 When a static group is converted to a dynamic membership group, existing members who meet the membership rule remain. Members who don't are removed. Other users who satisfy the membership rule are added automatically. If the group is used to control access to apps or resources, the original members might lose access until the membership rule is fully processed.
 
-Test the new membership rule beforehand to make sure that the new membership in the group is as expected. If you encounter errors during your test, see [Manage group-based licensing errors](/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&amp;preserve-view=true#manage-group-based-licensing-errors).
+Test the new membership rule beforehand to make sure that the new membership in the group is as expected. If you encounter errors during your test, see [Manage group-based licensing errors](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses?view=o365-worldwide&preserve-view=true#manage-group-based-licensing-errors).
 
 ## Prerequisites
 
-- To change the membership type by using the portal, you need an account that has at least the [Groups Administrator](../role-based-access-control/permissions-reference#groups-administrator) role.
-- To change dynamic group properties by using PowerShell, you need to use cmdlets from the Microsoft Graph PowerShell module. For more information, see [Install the Microsoft Graph PowerShell SDK](/en-us/powershell/microsoftgraph/installation).
+- To change the membership type by using the portal, you need an account that has at least the [Groups Administrator](../role-based-access-control/permissions-reference.md#groups-administrator) role.
+- To change dynamic group properties by using PowerShell, you need to use cmdlets from the Microsoft Graph PowerShell module. For more information, see [Install the Microsoft Graph PowerShell SDK](https://learn.microsoft.com/en-us/powershell/microsoftgraph/installation).
 
 ## Change the membership type for a group (portal)
 
@@ -65,16 +65,16 @@ Test the new membership rule beforehand to make sure that the new membership in 
 
     1. For **Membership type**, select **Dynamic User**. In the dialog that explains the changes to the dynamic membership groups, select **Yes** to continue.
 
-        [![Screenshot of selecting a membership type of dynamic user.](media/groups-change-type/select-group-to-convert.png)](media/groups-change-type/select-group-to-convert.png#lightbox)
+        [![Screenshot of selecting a membership type of dynamic user.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-change-type/select-group-to-convert.png)](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-change-type/select-group-to-convert.png#lightbox)
     2. Select **Add dynamic query**, and then provide the rule.
 
-        [![Screenshot of entering a rule for a dynamic group.](media/groups-change-type/enter-rule.png)](media/groups-change-type/enter-rule.png#lightbox)
+        [![Screenshot of entering a rule for a dynamic group.](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-change-type/enter-rule.png)](https://learn.microsoft.com/en-us/entra/identity/users/media/groups-change-type/enter-rule.png#lightbox)
 7. After you create the rule, select **Add query**.
 8. On the **Properties** page for the group, select **Save** to save your changes. The **Membership type** of the group is immediately updated in the group list.
 
 Tip
 
-Group conversion might fail if the membership rule that you entered was incorrect. In the upper-right corner of the portal, a notification explains why the rule can't be accepted. Read it carefully to understand how you can adjust the rule to make it valid. For examples of rule syntax and a complete list of the supported properties, operators, and values for a membership rule, see [Manage rules for dynamic membership groups in Microsoft Entra ID](groups-dynamic-membership).
+Group conversion might fail if the membership rule that you entered was incorrect. In the upper-right corner of the portal, a notification explains why the rule can't be accepted. Read it carefully to understand how you can adjust the rule to make it valid. For examples of rule syntax and a complete list of the supported properties, operators, and values for a membership rule, see [Manage rules for dynamic membership groups in Microsoft Entra ID](groups-dynamic-membership.md).
 
 ## Change the membership type for a group (PowerShell)
 

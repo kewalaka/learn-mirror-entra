@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - AppNeta Performance Manager single sign-on (SSO) enabled subscription.
 
@@ -68,12 +68,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of AppNeta Performance Manager into Microsoft Entra ID, you need to add AppNeta Performance Manager from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **AppNeta Performance Manager** in the search box.
 4. Select **AppNeta Performance Manager** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for AppNeta Performance Manager
 
@@ -92,12 +92,12 @@ To configure and test Microsoft Entra SSO with AppNeta Performance Manager, perf
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **AppNeta Performance Manager** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](media/appneta-tutorial/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/appneta-tutorial/edit-urls.png)
 5. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
     a. In the **Sign on URL** text box, type a URL using the following pattern: `https://<subdomain>.pm.appneta.com`
@@ -109,7 +109,7 @@ Follow these steps to enable Microsoft Entra SSO.
     The Sign-on URL value above is an example. Update this value with the actual Sign-On URL. Contact [AppNeta Performance Manager customer support team](mailto:support@appneta.com) to get this value. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. AppNeta Performance Manager application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes:
 
-    ![Screenshot that shows the default attributes for a SAML token.](media/appneta-tutorial/edit-attribute.png)
+    ![Screenshot that shows the default attributes for a SAML token.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/appneta-tutorial/edit-attribute.png)
 7. In addition to above, AppNeta Performance Manager application expects few more attributes to be passed back in SAML response, which are shown below. These attributes are also pre populated but you can review them as per your requirement.
 
     | Name | Source Attribute |
@@ -120,10 +120,10 @@ Follow these steps to enable Microsoft Entra SSO.
     | Groups | user.assignedroles |
 8. In order to properly pass along your "Groups" SAML assertions, you need to configure App roles and set the value to match the role mappings that are set within AppNeta Performance Manager. Under **Entra ID** &gt; **App registrations**, select **AppNeta Performance Manager**.
 
-    ![Screenshot that shows the App Registrations with Appneta Performance Manager at the bottom.](media/appneta-tutorial/app-registrations.png)
+    ![Screenshot that shows the App Registrations with Appneta Performance Manager at the bottom.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/appneta-tutorial/app-registrations.png)
 9. Select **App roles** in the left pane. The following screen appears:
 
-    ![Screenshot that shows the App Roles with Appneta Performance Manager at the bottom.](media/appneta-tutorial/app-roles.png)
+    ![Screenshot that shows the App Roles with Appneta Performance Manager at the bottom.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/appneta-tutorial/app-roles.png)
 10. Select **Create App role**.
 11. On the **Create app role** screen, follow these steps:
 
@@ -133,17 +133,17 @@ Follow these steps to enable Microsoft Entra SSO.
     4. In the **Description** field, enter a description for the role.
     5. Select **Apply**.
 
-    ![Screenshot of the Create App Role dialog with the fields filled out as described.](media/appneta-tutorial/create-app-role.png)
+    ![Screenshot of the Create App Role dialog with the fields filled out as described.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/appneta-tutorial/create-app-role.png)
 12. After creating the roles, you need to map them to your users/groups. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Appneta Performance Manger** &gt; **Users and groups**.
 13. Select a user/group and then assign your desired App role (created in the previous step).
 14. Once you have mapped the App roles, browse to **Entra ID** &gt; **Enterprise apps** &gt; **Appneta Performance Manager** &gt; **Single sign-on**.
 15. On the **Set up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Federation Metadata XML** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/metadataxml.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/metadataxml.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure AppNeta Performance Manager SSO
 

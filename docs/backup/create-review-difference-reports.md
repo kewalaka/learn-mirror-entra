@@ -56,7 +56,7 @@ Create a difference report before starting recovery so you can review and unders
 
 You need at least the **Microsoft Entra Backup Reader** role to review difference reports. To review and create difference reports, you need the **Microsoft Entra Backup Administrator** role. The **Global Administrator** role also includes these permissions.
 
-The tenant must meet the [Backup and Recovery prerequisites](overview#prerequisites) for the selected plan.
+The tenant must meet the [Backup and Recovery prerequisites](overview.md#prerequisites) for the selected plan.
 
 ## Scope a difference report
 
@@ -73,7 +73,7 @@ You set the scope when you create the report. You can't change it afterward.
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a **Microsoft Entra Backup Administrator**.
 2. Go to **Backup and recovery** &gt; **Backups**. Select a backup from the list, and then select **Create difference report**.
 
-    ![Screenshot of the Backups page with a backup selected and the Create difference report pane open.](media/create-review-difference-reports/create-difference-report-backups-page.png#lightbox)
+    ![Screenshot of the Backups page with a backup selected and the Create difference report pane open.](https://learn.microsoft.com/en-us/entra/backup/media/create-review-difference-reports/create-difference-report-backups-page.png#lightbox)
 
     Backups are created automatically once per day. Only retained backups appear for selection. The report compares the selected backup with the current tenant state.
 3. (Optional) Apply filters to limit the scope of objects included in the report. Choose one of these options:
@@ -90,7 +90,7 @@ Cancel a difference report while it's in progress. Canceled reports don't displa
 1. Go to **Backup and recovery** &gt; **Difference reports**.
 2. Select the in-progress report, and then select **Cancel** in the toolbar.
 
-    ![Screenshot of the Difference Reports page showing an in-progress report selected, a completed report, and the Cancel button highlighted in the toolbar.](media/create-review-difference-reports/cancel-difference-report.png#lightbox)
+    ![Screenshot of the Difference Reports page showing an in-progress report selected, a completed report, and the Cancel button highlighted in the toolbar.](https://learn.microsoft.com/en-us/entra/backup/media/create-review-difference-reports/cancel-difference-report.png#lightbox)
 
 ## Check difference report statuses
 
@@ -111,26 +111,26 @@ A difference report reflects the current tenant state at the time the report was
 1. Go to **Backup and recovery** &gt; **Difference reports**. The list shows each report's status, backup details (ID, timestamp, and availability), and scoping criteria. It also shows creation and completion times, and the number of objects and links in the report.
 2. Select a completed difference report to view its details.
 
-    ![Screenshot of the Difference Reports page showing two completed reports with one report ID highlighted.](media/create-review-difference-reports/difference-reports-completed.png#lightbox)
+    ![Screenshot of the Difference Reports page showing two completed reports with one report ID highlighted.](https://learn.microsoft.com/en-us/entra/backup/media/create-review-difference-reports/difference-reports-completed.png#lightbox)
 3. Review the difference report content. The report lists each object that changed, along with the recovery action that applies during recovery.
 
-    ![Screenshot of a difference report detail page showing user objects with recovery actions and changed attributes.](media/create-review-difference-reports/difference-report-detail-objects.png#lightbox)
+    ![Screenshot of a difference report detail page showing user objects with recovery actions and changed attributes.](https://learn.microsoft.com/en-us/entra/backup/media/create-review-difference-reports/difference-report-detail-objects.png#lightbox)
 
     The report includes this information for each object:
 
     - **Changed attributes**: Select the count in the **Changed Attributes** column to view the attribute differences. The **Report value** column shows the value captured when the difference report was created. The **Backup value** column shows the value as captured in the selected backup.
 
-        ![Screenshot of the View changed attributes panel showing differences between current state and backup values.](media/create-review-difference-reports/difference-report-changed-attributes.png#lightbox)
+        ![Screenshot of the View changed attributes panel showing differences between current state and backup values.](https://learn.microsoft.com/en-us/entra/backup/media/create-review-difference-reports/difference-report-changed-attributes.png#lightbox)
     - **Changed links**: Select the count in the **Changed Links** column to view the relationship differences. The **Report state** column shows the relationship as captured when the difference report was created. The **Backup state** column shows the relationship as captured in the selected backup. The **Recovery action** column indicates the action taken to restore the backup state.
 
-        ![Screenshot of the View changed links panel for a group object, showing group membership changes that would be reverted by recovery.](media/create-review-difference-reports/difference-report-changed-links.png#lightbox)
+        ![Screenshot of the View changed links panel for a group object, showing group membership changes that would be reverted by recovery.](https://learn.microsoft.com/en-us/entra/backup/media/create-review-difference-reports/difference-report-changed-links.png#lightbox)
     - **Recovery action**: The action that applies when the object is recovered. Possible values:
 
         - **Update**: Revert changed attributes, links, or both on an existing object.
         - **Restore**: Restore a soft-deleted object.
         - **Soft delete**: Soft-delete an object that was created after the backup.
 
-        ![Screenshot of the difference report detail page with the Recovery Action column highlighted, showing Update and Restore actions for each object.](media/create-review-difference-reports/difference-report-recovery-action.png#lightbox)
+        ![Screenshot of the difference report detail page with the Recovery Action column highlighted, showing Update and Restore actions for each object.](https://learn.microsoft.com/en-us/entra/backup/media/create-review-difference-reports/difference-report-recovery-action.png#lightbox)
 
 Note
 

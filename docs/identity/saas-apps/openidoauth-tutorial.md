@@ -35,23 +35,23 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Configure an OpenID Connect OAuth application from Microsoft Entra app gallery - Microsoft Entra ID
 
-This article focuses on applications in the application gallery that implement OpenID Connect. For more information on enabling OpenID Connect for other applications, including in-house developed applications, see [OpenID Connect on the Microsoft identity platform](../../identity-platform/v2-protocols-oidc) and [Configure OIDC SSO for custom (non-gallery) applications](../enterprise-apps/add-application-portal-setup-oidc-sso?#configure-oidc-sso-for-custom-non-gallery-applications).
+This article focuses on applications in the application gallery that implement OpenID Connect. For more information on enabling OpenID Connect for other applications, including in-house developed applications, see [OpenID Connect on the Microsoft identity platform](../../identity-platform/v2-protocols-oidc.md) and [Configure OIDC SSO for custom (non-gallery) applications](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/add-application-portal-setup-oidc-sso?#configure-oidc-sso-for-custom-non-gallery-applications).
 
 ## Process of adding an OpenID application from the gallery
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps**.
 
-    ![The Enterprise applications blade](common/enterprise-applications.png)
+    ![The Enterprise applications blade](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/enterprise-applications.png)
 3. Select **New application** on the top of the dialog box.
 
-    ![The New application button](common/add-new-app.png)
+    ![The New application button](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/add-new-app.png)
 4. In the search box, type the application name. Select the desired application from the result panel, and sign up to the application.
 
-    ![Openid in the results list](common/search-new-app.png)
+    ![Openid in the results list](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/search-new-app.png)
 5. In the Application name page, select **Sign up** button.
 
-    ![Add button](media/openidoauth-tutorial/addbutton.png)
+    ![Add button](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/openidoauth-tutorial/addbutton.png)
 
     Note
 
@@ -68,7 +68,7 @@ This article focuses on applications in the application gallery that implement O
 
 The most basic sign-in flow contains the following steps:
 
-![Authentication flow using OpenID Connect](media/openidoauth-tutorial/authenticationflow.png)
+![Authentication flow using OpenID Connect](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/openidoauth-tutorial/authenticationflow.png)
 
 ### Multitenant application
 
@@ -115,30 +115,30 @@ The following steps show you how the consent experience works for the applicatio
 
     a. Select the **App registrations** from the left side of menu and open your application by typing the application name in search box.
 
-    ![Screenshot that shows &quot;App registrations&quot; selected from the left-side menu and the &quot;Application I D&quot; search box highlighted.](media/openidoauth-tutorial/application.png)
+    ![Screenshot that shows &quot;App registrations&quot; selected from the left-side menu and the &quot;Application I D&quot; search box highlighted.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/openidoauth-tutorial/application.png)
 
     b. Select **View API Permissions**.
 
-    ![Screenshot that shows the &quot;Call A P I&quot; page with the &quot;View A P I Permissions&quot; button selected.](media/openidoauth-tutorial/api-permission.png)
+    ![Screenshot that shows the &quot;Call A P I&quot; page with the &quot;View A P I Permissions&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/openidoauth-tutorial/api-permission.png)
 
     c. Select **Add a permission**.
 
-    ![Screenshot that shows the &quot;A P I permissions&quot; section with the &quot;Add a permission&quot; button selected.](media/openidoauth-tutorial/add-permission.png)
+    ![Screenshot that shows the &quot;A P I permissions&quot; section with the &quot;Add a permission&quot; button selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/openidoauth-tutorial/add-permission.png)
 
     d. Select **Microsoft Graph**.
 
     e. Select required options from **Delegated permissions** and **Application Permissions**.
 
-    ![Graph API](media/openidoauth-tutorial/graphapi.png)
+    ![Graph API](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/openidoauth-tutorial/graphapi.png)
 2. Consider that your application's permissions have been updated. The application is running, and a user is about to use it for the first time. First the application needs to get an authorization code from the Microsoft Entra ID /authorize endpoint. The authorization code can then be used to acquire a new access and refresh token.
 3. If the user isn't already authenticated, the Microsoft Entra ID /authorize endpoint prompts for sign-in.
 
-    ![A Screenshot of the sign-in prompt for the account](media/openidoauth-tutorial/authentication.png)
+    ![A Screenshot of the sign-in prompt for the account](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/openidoauth-tutorial/authentication.png)
 4. After the user has signed in, Microsoft Entra ID determines if the user needs to be shown a consent page. This determination is based on whether the user (or their organization's administrator) has already granted the application consent.
 
     If consent has not been granted, Microsoft Entra prompts the user for consent and displays the required permissions that it needs to function. The permissions that are displayed in the consent dialog box match the ones selected in the delegated permissions.
 
-    ![Consent page](media/openidoauth-tutorial/consentpage.png)
+    ![Consent page](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/openidoauth-tutorial/consentpage.png)
 
 A regular user can consent to some permissions. Other permissions require a tenant administrator's consent.
 

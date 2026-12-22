@@ -38,13 +38,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This article describes how to manage a federated identity credential on an application in Microsoft Entra ID. The federated identity credential creates a trust relationship between an application and an external identity provider (IdP).
 
-You can then configure an external software workload to exchange a token from the external IdP for an access token from Microsoft identity platform. The external workload can access Microsoft Entra protected resources without needing to manage secrets (in supported scenarios). To learn more about the token exchange workflow, read about [workload identity federation](workload-identity-federation).
+You can then configure an external software workload to exchange a token from the external IdP for an access token from Microsoft identity platform. The external workload can access Microsoft Entra protected resources without needing to manage secrets (in supported scenarios). To learn more about the token exchange workflow, read about [workload identity federation](workload-identity-federation.md).
 
 In this article, you learn how to create, list, and delete federated identity credentials on an application in Microsoft Entra ID.
 
 ## Important considerations and restrictions
 
-To create, update, or delete a federated identity credential, the account performing the action must be the owner of the application, or have one of these Entra roles: [Application Administrator](../identity/role-based-access-control/permissions-reference#application-administrator), [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator), [Global Administrator](../identity/role-based-access-control/permissions-reference#global-administrator), or [Hybrid Identity Administrator](../identity/role-based-access-control/permissions-reference#hybrid-identity-administrator). The [microsoft.directory/applications/credentials/update permission](../identity/role-based-access-control/custom-available-permissions#microsoftdirectoryapplicationscredentialsupdate) is required to update a federated identity credential.
+To create, update, or delete a federated identity credential, the account performing the action must be the owner of the application, or have one of these Entra roles: [Application Administrator](../identity/role-based-access-control/permissions-reference.md#application-administrator), [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator), [Global Administrator](../identity/role-based-access-control/permissions-reference.md#global-administrator), or [Hybrid Identity Administrator](../identity/role-based-access-control/permissions-reference.md#hybrid-identity-administrator). The [microsoft.directory/applications/credentials/update permission](../identity/role-based-access-control/custom-available-permissions.md#microsoftdirectoryapplicationscredentialsupdate) is required to update a federated identity credential.
 
 A maximum of 20 federated identity credentials can be added to an application or user-assigned managed identity.
 
@@ -67,13 +67,13 @@ When you configure a federated identity credential, there are several important 
 
 Wildcard characters aren't supported in any federated identity credential property value.
 
-To learn more about supported regions, time to propagate federated credential updates, supported issuers and more, read [Important considerations and restrictions for federated identity credentials](workload-identity-federation-considerations).
+To learn more about supported regions, time to propagate federated credential updates, supported issuers and more, read [Important considerations and restrictions for federated identity credentials](workload-identity-federation-considerations.md).
 
 ::: zone pivot="identity-wif-apps-methods-azp"
 
 ## Prerequisites
 
-- [Create an app registration](../identity-platform/quickstart-register-app) or [managed identity](/en-us/entra/identity/managed-identities-azure-resources/overview) in Microsoft Entra ID. Grant your app access to the Azure resources targeted by your external software workload.
+- [Create an app registration](../identity-platform/quickstart-register-app.md) or [managed identity](../identity/managed-identities-azure-resources/overview.md) in Microsoft Entra ID. Grant your app access to the Azure resources targeted by your external software workload.
 - Find the object ID of the app (not the application (client) ID), which you need in the following steps. You can find the object ID of the app in the [Microsoft Entra admin center](https://entra.microsoft.com). Go to the list of app registrations and select your app registration. In **Overview**, you can find the **Object ID**.
 - Get the *subject* and *issuer* information for your external IdP and software workload, which you need in the following steps.
 
@@ -91,7 +91,7 @@ To add a federated identity for GitHub actions, follow these steps:
 6. The **Issuer**, **Audiences**, and **Subject identifier** fields autopopulate based on the values you entered.
 7. Select **Add** to configure the federated credential.
 
-    ![Screenshot of the Add a credential window, showing sample values.](media/workload-identity-federation-create-trust/add-credential.png)
+    ![Screenshot of the Add a credential window, showing sample values.](https://learn.microsoft.com/en-us/entra/workload-id/media/workload-identity-federation-create-trust/add-credential.png)
 
 Use the following values from your Microsoft Entra application registration for your GitHub workflow:
 
@@ -100,7 +100,7 @@ Use the following values from your Microsoft Entra application registration for 
 
     The following screenshot demonstrates how to copy the application ID and tenant ID.
 
-    ![Screenshot that demonstrates how to copy the application ID and tenant ID from Microsoft Entra admin center.](media/workload-identity-federation-create-trust/copy-client-id.png)
+    ![Screenshot that demonstrates how to copy the application ID and tenant ID from Microsoft Entra admin center.](https://learn.microsoft.com/en-us/entra/workload-id/media/workload-identity-federation-create-trust/copy-client-id.png)
 
 #### Entity type examples
 
@@ -171,7 +171,7 @@ Select the **Kubernetes accessing Azure resources** scenario from the dropdown m
 
 Fill in the **Cluster issuer URL**, **Namespace**, **Service account name**, and **Name** fields:
 
-- **Cluster issuer URL** is the [OIDC issuer URL](/en-us/azure/aks/use-oidc-issuer) for the managed cluster or the [OIDC Issuer URL](https://azure.github.io/azure-workload-identity/docs/installation/self-managed-clusters/oidc-issuer.html) for a self-managed cluster.
+- **Cluster issuer URL** is the [OIDC issuer URL](https://learn.microsoft.com/en-us/azure/aks/use-oidc-issuer) for the managed cluster or the [OIDC Issuer URL](https://azure.github.io/azure-workload-identity/docs/installation/self-managed-clusters/oidc-issuer.html) for a self-managed cluster.
 - **Service account name** is the name of the Kubernetes service account, which provides an identity for processes that run in a Pod.
 - **Namespace** is the service account namespace.
 - **Name** is the name of the federated credential, which can't be changed later.
@@ -214,22 +214,22 @@ To delete a federated identity credential, select the **Delete** icon for the cr
 
 - If you don't already have an Azure account, [sign up for a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you continue.
 
-- Use the Bash environment in [Azure Cloud Shell](/en-us/azure/cloud-shell/overview). For more information, see [Get started with Azure Cloud Shell](/en-us/azure/cloud-shell/quickstart).
+- Use the Bash environment in [Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/overview). For more information, see [Get started with Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/quickstart).
 
-    [![](../reusable-content/azure-cli/media/hdi-launch-cloud-shell.png)](https://shell.azure.com)
-- If you prefer to run CLI reference commands locally, [install](/en-us/cli/azure/install-azure-cli) the Azure CLI. If you're running on Windows or macOS, consider running Azure CLI in a Docker container. For more information, see [How to run the Azure CLI in a Docker container](/en-us/cli/azure/run-azure-cli-docker).
+    [![](https://learn.microsoft.com/en-us/entra/reusable-content/azure-cli/media/hdi-launch-cloud-shell.png)](https://shell.azure.com)
+- If you prefer to run CLI reference commands locally, [install](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) the Azure CLI. If you're running on Windows or macOS, consider running Azure CLI in a Docker container. For more information, see [How to run the Azure CLI in a Docker container](https://learn.microsoft.com/en-us/cli/azure/run-azure-cli-docker).
 
-    - If you're using a local installation, sign in to the Azure CLI by using the [az login](/en-us/cli/azure/reference-index#az-login) command. To finish the authentication process, follow the steps displayed in your terminal. For other sign-in options, see [Authenticate to Azure using Azure CLI](/en-us/cli/azure/authenticate-azure-cli).
-    - When you're prompted, install the Azure CLI extension on first use. For more information about extensions, see [Use and manage extensions with the Azure CLI](/en-us/cli/azure/azure-cli-extensions-overview).
-    - Run [az version](/en-us/cli/azure/reference-index?#az-version) to find the version and dependent libraries that are installed. To upgrade to the latest version, run [az upgrade](/en-us/cli/azure/reference-index?#az-upgrade).
+    - If you're using a local installation, sign in to the Azure CLI by using the [az login](https://learn.microsoft.com/en-us/cli/azure/reference-index#az-login) command. To finish the authentication process, follow the steps displayed in your terminal. For other sign-in options, see [Authenticate to Azure using Azure CLI](https://learn.microsoft.com/en-us/cli/azure/authenticate-azure-cli).
+    - When you're prompted, install the Azure CLI extension on first use. For more information about extensions, see [Use and manage extensions with the Azure CLI](https://learn.microsoft.com/en-us/cli/azure/azure-cli-extensions-overview).
+    - Run [az version](https://learn.microsoft.com/en-us/cli/azure/reference-index?#az-version) to find the version and dependent libraries that are installed. To upgrade to the latest version, run [az upgrade](https://learn.microsoft.com/en-us/cli/azure/reference-index?#az-upgrade).
 
-- [Create an app registration](../identity-platform/quickstart-register-app) in Microsoft Entra ID. Grant your app access to the Azure resources targeted by your external software workload.
+- [Create an app registration](../identity-platform/quickstart-register-app.md) in Microsoft Entra ID. Grant your app access to the Azure resources targeted by your external software workload.
 - Find the object ID, app (client) ID, or identifier URI of the app, which you need in the following steps. You can find these values in the [Microsoft Entra admin center](https://entra.microsoft.com). Go to the list of registered applications and select your app registration. In **Overview**-&gt;**Essentials**, get the **Object ID**, **Application (client) ID**, or **Application ID URI** value, which you need in the following steps.
 - Get the *subject* and *issuer* information for your external IdP and software workload, which you need in the following steps.
 
 ## Configure a federated identity credential on an app
 
-Run the [az ad app federated-credential create](/en-us/cli/azure/ad/app/federated-credential) command to create a new federated identity credential on your app.
+Run the [az ad app federated-credential create](https://learn.microsoft.com/en-us/cli/azure/ad/app/federated-credential) command to create a new federated identity credential on your app.
 
 The `id` parameter specifies the identifier URI, application ID, or object ID of the application. The `parameters` parameter specifies the parameters, in JSON format, for creating the federated identity credential.
 
@@ -261,7 +261,7 @@ az ad app federated-credential create --id 00001111-aaaa-2222-bbbb-3333cccc4444 
 
 ### Kubernetes example
 
-The *issuer* is your service account issuer URL (the [OIDC issuer URL](/en-us/azure/aks/use-oidc-issuer) for the managed cluster or the [OIDC Issuer URL](https://azure.github.io/azure-workload-identity/docs/installation/self-managed-clusters/oidc-issuer.html) for a self-managed cluster).
+The *issuer* is your service account issuer URL (the [OIDC issuer URL](https://learn.microsoft.com/en-us/azure/aks/use-oidc-issuer) for the managed cluster or the [OIDC Issuer URL](https://azure.github.io/azure-workload-identity/docs/installation/self-managed-clusters/oidc-issuer.html) for a self-managed cluster).
 
 The *subject* is the subject name in the tokens issued to the service account. Kubernetes uses the following format for subject names: `system:serviceaccount:<SERVICE_ACCOUNT_NAMESPACE>:<SERVICE_ACCOUNT_NAME>`.
 
@@ -309,7 +309,7 @@ az ad app federated-credential create --id 00001111-aaaa-2222-bbbb-3333cccc4444 
 
 ## List federated identity credentials on an app
 
-Run the [az ad app federated-credential list](/en-us/cli/azure/ad/app/federated-credential) command to list the federated identity credentials on your app.
+Run the [az ad app federated-credential list](https://learn.microsoft.com/en-us/cli/azure/ad/app/federated-credential) command to list the federated identity credentials on your app.
 
 The `id` parameter specifies the identifier URI, application ID, or object ID of the application.
 
@@ -319,7 +319,7 @@ az ad app federated-credential list --id 00001111-aaaa-2222-bbbb-3333cccc4444
 
 ## Get a federated identity credential on an app
 
-Run the [az ad app federated-credential show](/en-us/cli/azure/ad/app/federated-credential) command to get a federated identity credential on your app.
+Run the [az ad app federated-credential show](https://learn.microsoft.com/en-us/cli/azure/ad/app/federated-credential) command to get a federated identity credential on your app.
 
 The `id` parameter specifies the identifier URI, application ID, or object ID of the application.
 
@@ -331,7 +331,7 @@ az ad app federated-credential show --id 00001111-aaaa-2222-bbbb-3333cccc4444 --
 
 ## Delete a federated identity credential from an app
 
-Run the [az ad app federated-credential delete](/en-us/cli/azure/ad/app/federated-credential) command to remove a federated identity credential from your app.
+Run the [az ad app federated-credential delete](https://learn.microsoft.com/en-us/cli/azure/ad/app/federated-credential) command to remove a federated identity credential from your app.
 
 The `id` parameter specifies the identifier URI, application ID, or object ID of the application.
 
@@ -348,9 +348,9 @@ az ad app federated-credential delete --id 00001111-aaaa-2222-bbbb-3333cccc4444 
 ## Prerequisites
 
 - To run the example scripts, you have two options:
-    - Use [Azure Cloud Shell](/en-us/azure/cloud-shell/overview), which you can open by using the **Try It** button in the upper-right corner of code blocks.
+    - Use [Azure Cloud Shell](https://learn.microsoft.com/en-us/azure/cloud-shell/overview), which you can open by using the **Try It** button in the upper-right corner of code blocks.
     - Run scripts locally with Azure PowerShell, as described in the next section.
-- [Create an app registration](../identity-platform/quickstart-register-app) in Microsoft Entra ID. Grant your app access to the Azure resources targeted by your external software workload.
+- [Create an app registration](../identity-platform/quickstart-register-app.md) in Microsoft Entra ID. Grant your app access to the Azure resources targeted by your external software workload.
 - Find the object ID of the app (not the application (client) ID), which you need in the following steps. You can find the object ID of the app in the [Microsoft Entra admin center](https://entra.microsoft.com). Go to the list of registered applications and select your app registration. In **Overview**-&gt;**Essentials**, find the **Object ID**.
 - Get the *subject* and *issuer* information for your external IdP and software workload, which you need in the following steps.
 
@@ -358,13 +358,13 @@ az ad app federated-credential delete --id 00001111-aaaa-2222-bbbb-3333cccc4444 
 
 To use Azure PowerShell locally for this article instead of using Cloud Shell:
 
-1. Install [the latest version of Azure PowerShell](/en-us/powershell/azure/install-azure-powershell) if you haven't already.
+1. Install [the latest version of Azure PowerShell](https://learn.microsoft.com/en-us/powershell/azure/install-azure-powershell) if you haven't already.
 2. Sign in to Azure.
 
     ```azurepowershell
     Connect-AzAccount
     ```
-3. Install the [latest version of PowerShellGet](/en-us/powershell/gallery/powershellget/install-powershellget).
+3. Install the [latest version of PowerShellGet](https://learn.microsoft.com/en-us/powershell/gallery/powershellget/install-powershellget).
 
     ```azurepowershell
     Install-Module -Name PowerShellGet -AllowPrerelease
@@ -379,7 +379,7 @@ To use Azure PowerShell locally for this article instead of using Cloud Shell:
 
 ## Configure a federated identity credential on an app
 
-Run the [New-AzADAppFederatedCredential](/en-us/powershell/module/az.resources/new-azadappfederatedcredential) cmdlet to create a new federated identity credential on an application.
+Run the [New-AzADAppFederatedCredential](https://learn.microsoft.com/en-us/powershell/module/az.resources/new-azadappfederatedcredential) cmdlet to create a new federated identity credential on an application.
 
 ### GitHub Actions example
 
@@ -399,7 +399,7 @@ New-AzADAppFederatedCredential -ApplicationObjectId $appObjectId -Audience api:/
 ### Kubernetes example
 
 - *ApplicationObjectId*: the object ID of the app (not the application (client) ID) you previously registered in Microsoft Entra ID.
-- *Issuer* is your service account issuer URL (the [OIDC issuer URL](/en-us/azure/aks/use-oidc-issuer) for the managed cluster or the [OIDC Issuer URL](https://azure.github.io/azure-workload-identity/docs/installation/self-managed-clusters/oidc-issuer.html) for a self-managed cluster).
+- *Issuer* is your service account issuer URL (the [OIDC issuer URL](https://learn.microsoft.com/en-us/azure/aks/use-oidc-issuer) for the managed cluster or the [OIDC Issuer URL](https://azure.github.io/azure-workload-identity/docs/installation/self-managed-clusters/oidc-issuer.html) for a self-managed cluster).
 - *Subject* is the subject name in the tokens issued to the service account. Kubernetes uses the following format for subject names: `system:serviceaccount:<SERVICE_ACCOUNT_NAMESPACE>:<SERVICE_ACCOUNT_NAME>`.
 - *Name* is the name of the federated credential, which can't be changed later.
 - *Audience* lists the audiences that can appear in the `aud` claim of the external token.
@@ -424,7 +424,7 @@ New-AzADAppFederatedCredential -ApplicationObjectId $appObjectId -Audience api:/
 
 ## List federated identity credentials on an app
 
-Run the [Get-AzADAppFederatedCredential](/en-us/powershell/module/az.resources/get-azadappfederatedcredential) cmdlet to list the federated identity credentials for an application.
+Run the [Get-AzADAppFederatedCredential](https://learn.microsoft.com/en-us/powershell/module/az.resources/get-azadappfederatedcredential) cmdlet to list the federated identity credentials for an application.
 
 ```azurepowershell
 Get-AzADApplication -ObjectId $app | Get-AzADAppFederatedCredential
@@ -432,7 +432,7 @@ Get-AzADApplication -ObjectId $app | Get-AzADAppFederatedCredential
 
 ## Get a federated identity credential on an app
 
-Run the [Get-AzADAppFederatedCredential](/en-us/powershell/module/az.resources/get-azadappfederatedcredential) cmdlet to get the federated identity credential by ID from an application.
+Run the [Get-AzADAppFederatedCredential](https://learn.microsoft.com/en-us/powershell/module/az.resources/get-azadappfederatedcredential) cmdlet to get the federated identity credential by ID from an application.
 
 ```azurepowershell
 Get-AzADAppFederatedCredential -ApplicationObjectId $appObjectId -FederatedCredentialId $credentialId
@@ -440,7 +440,7 @@ Get-AzADAppFederatedCredential -ApplicationObjectId $appObjectId -FederatedCrede
 
 ## Delete a federated identity credential from an app
 
-Run the [Remove-AzADAppFederatedCredential](/en-us/powershell/module/az.resources/remove-azadappfederatedcredential) cmdlet to delete a federated identity credential from an application.
+Run the [Remove-AzADAppFederatedCredential](https://learn.microsoft.com/en-us/powershell/module/az.resources/remove-azadappfederatedcredential) cmdlet to delete a federated identity credential from an application.
 
 ```azurepowershell
 Remove-AzADAppFederatedCredential -ApplicationObjectId $appObjectId -FederatedCredentialId $credentialId
@@ -452,19 +452,19 @@ Remove-AzADAppFederatedCredential -ApplicationObjectId $appObjectId -FederatedCr
 
 ## Prerequisites
 
-[Create an app registration](../identity-platform/quickstart-register-app) in Microsoft Entra ID. Grant your app access to the Azure resources targeted by your external software workload.
+[Create an app registration](../identity-platform/quickstart-register-app.md) in Microsoft Entra ID. Grant your app access to the Azure resources targeted by your external software workload.
 
 Find the object ID of the app (not the application (client) ID), which you need in the following steps. You can find the object ID of the app in the [Microsoft Entra admin center](https://entra.microsoft.com). Go to the list of registered applications and select your app registration. In **Overview**-&gt;**Essentials**, find the **Object ID**.
 
 Get the *subject* and *issuer* information for your external IdP and software workload, which you need in the following steps.
 
-The Microsoft Graph endpoint (`https://graph.microsoft.com`) exposes REST APIs to create, update, delete [federatedIdentityCredentials](/en-us/graph/api/resources/federatedidentitycredential) on applications. Launch [Azure Cloud Shell](https://portal.azure.com/#cloudshell/) and sign in to your tenant to run Microsoft Graph commands from AZ CLI.
+The Microsoft Graph endpoint (`https://graph.microsoft.com`) exposes REST APIs to create, update, delete [federatedIdentityCredentials](https://learn.microsoft.com/en-us/graph/api/resources/federatedidentitycredential) on applications. Launch [Azure Cloud Shell](https://portal.azure.com/#cloudshell/) and sign in to your tenant to run Microsoft Graph commands from AZ CLI.
 
 ## Configure a federated identity credential on an app
 
 ### GitHub Actions
 
-Run the following method to [create a new federated identity credential](/en-us/graph/api/application-post-federatedidentitycredentials) on your app (specified by the object ID of the app). The `issuer` identifies GitHub as the external token issuer. `subject` identifies the GitHub organization, repo, and environment for your GitHub Actions workflow. When the GitHub Actions workflow requests Microsoft identity platform to exchange a GitHub token for an access token, the values in the federated identity credential are checked against the provided GitHub token.
+Run the following method to [create a new federated identity credential](https://learn.microsoft.com/en-us/graph/api/application-post-federatedidentitycredentials) on your app (specified by the object ID of the app). The `issuer` identifies GitHub as the external token issuer. `subject` identifies the GitHub organization, repo, and environment for your GitHub Actions workflow. When the GitHub Actions workflow requests Microsoft identity platform to exchange a GitHub token for an access token, the values in the federated identity credential are checked against the provided GitHub token.
 
 ```azurecli
 az rest --method POST --uri 'https://graph.microsoft.com/applications/00001111-aaaa-2222-bbbb-3333cccc4444/federatedIdentityCredentials' --body '{"name":"Testing","issuer":"https://token.actions.githubusercontent.com","subject":"repo:octo-org/octo-repo:environment:Production","description":"Testing","audiences":["api://AzureADTokenExchange"]}'
@@ -500,7 +500,7 @@ In the snippet, the parameters are as follows:
 
 Run the following method to configure a federated identity credential on an app and create a trust relationship with a Kubernetes service account. Specify the following parameters:
 
-- `issuer` is your service account issuer URL (the [OIDC issuer URL](/en-us/azure/aks/use-oidc-issuer) for the managed cluster or the [OIDC Issuer URL](https://azure.github.io/azure-workload-identity/docs/installation/self-managed-clusters/oidc-issuer.html) for a self-managed cluster).
+- `issuer` is your service account issuer URL (the [OIDC issuer URL](https://learn.microsoft.com/en-us/azure/aks/use-oidc-issuer) for the managed cluster or the [OIDC Issuer URL](https://azure.github.io/azure-workload-identity/docs/installation/self-managed-clusters/oidc-issuer.html) for a self-managed cluster).
 - `subject` is the subject name in the tokens issued to the service account. Kubernetes uses the following format for subject names: `system:serviceaccount:<SERVICE_ACCOUNT_NAMESPACE>:<SERVICE_ACCOUNT_NAME>`.
 - `name` is the name of the federated credential, which can't be changed later.
 - `audiences` lists the audiences that can appear in the external token. This field is mandatory. The recommended value is "api://AzureADTokenExchange".
@@ -557,7 +557,7 @@ And you get the response:
 
 ## List federated identity credentials on an app
 
-Run the following method to [list the federated identity credentials](/en-us/graph/api/application-list-federatedidentitycredentials) for an app (specified by the object ID of the app):
+Run the following method to [list the federated identity credentials](https://learn.microsoft.com/en-us/graph/api/application-list-federatedidentitycredentials) for an app (specified by the object ID of the app):
 
 ```azurecli
 az rest -m GET -u 'https://graph.microsoft.com/applications/00001111-aaaa-2222-bbbb-3333cccc4444/federatedIdentityCredentials'
@@ -585,7 +585,7 @@ And you get a response similar to:
 
 ## Get a federated identity credential on an app
 
-Run the following method to [get a federated identity credential](/en-us/graph/api/federatedidentitycredential-get) for an app (specified by the object ID of the app):
+Run the following method to [get a federated identity credential](https://learn.microsoft.com/en-us/graph/api/federatedidentitycredential-get) for an app (specified by the object ID of the app):
 
 ```azurecli
 az rest -m GET -u 'https://graph.microsoft.com/applications/00001111-aaaa-2222-bbbb-3333cccc4444//federatedIdentityCredentials/00aa00aa-bb11-cc22-dd33-44ee44ee44ee'
@@ -613,7 +613,7 @@ And you get a response similar to:
 
 ## Delete a federated identity credential from an app
 
-Run the following method to [delete a federated identity credential](/en-us/graph/api/federatedidentitycredential-delete) from an app (specified by the object ID of the app):
+Run the following method to [delete a federated identity credential](https://learn.microsoft.com/en-us/graph/api/federatedidentitycredential-delete) from an app (specified by the object ID of the app):
 
 ```azurecli
 az rest -m DELETE  -u 'https://graph.microsoft.com/applications/00001111-aaaa-2222-bbbb-3333cccc4444/federatedIdentityCredentials/00aa00aa-bb11-cc22-dd33-44ee44ee44ee'

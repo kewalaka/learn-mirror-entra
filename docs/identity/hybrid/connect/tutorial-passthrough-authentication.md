@@ -36,7 +36,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 This tutorial shows you how to create a hybrid identity environment in Azure by using pass-through authentication and Windows Server Active Directory (Windows Server AD). You can use the hybrid identity environment you create for testing or to get more familiar with how hybrid identity works.
 
-![Diagram that shows how to create a hybrid identity environment in Azure by using pass-through authentication.](media/tutorial-passthrough-authentication/diagram.png)
+![Diagram that shows how to create a hybrid identity environment in Azure by using pass-through authentication.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tutorial-passthrough-authentication/diagram.png)
 
 In this tutorial, you learn how to:
 
@@ -51,11 +51,11 @@ In this tutorial, you learn how to:
 
 ## Prerequisites
 
-- A computer with [Hyper-V](/en-us/windows-server/virtualization/hyper-v/hyper-v-technology-overview) installed. We suggest that you install Hyper-V on a [Windows 10](/en-us/virtualization/hyper-v-on-windows/about/supported-guest-os) or [Windows Server 2025](/en-us/windows-server/virtualization/hyper-v/supported-windows-guest-operating-systems-for-hyper-v-on-windows) computer.
+- A computer with [Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/hyper-v-technology-overview) installed. We suggest that you install Hyper-V on a [Windows 10](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/about/supported-guest-os) or [Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/supported-windows-guest-operating-systems-for-hyper-v-on-windows) computer.
 - An Azure subscription. If you don't have an Azure subscription, create a [free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
-- An [external network adapter](/en-us/virtualization/hyper-v-on-windows/quick-start/connect-to-network), so the virtual machine can connect to the internet.
+- An [external network adapter](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/quick-start/connect-to-network), so the virtual machine can connect to the internet.
 - A copy of Windows Server 2025 or Windows Server 2022.
-- A [custom domain](../../../fundamentals/add-custom-domain) that can be verified.
+- A [custom domain](../../../fundamentals/add-custom-domain.md) that can be verified.
 
 Note
 
@@ -213,7 +213,7 @@ Next, create a test user account. Create this account in your on-premises Active
 
 ## Create a Microsoft Entra tenant
 
-If you don't have one, follow the steps in the article [Create a new tenant in Microsoft Entra ID](../../../fundamentals/create-new-tenant) to create a new tenant.
+If you don't have one, follow the steps in the article [Create a new tenant in Microsoft Entra ID](../../../fundamentals/create-new-tenant.md) to create a new tenant.
 
 ## Create a Hybrid Identity Administrator in Microsoft Entra ID
 
@@ -239,16 +239,16 @@ To add a custom domain name to a directory:
 2. Browse to **Entra ID** &gt; **Domain names**.
 3. Select **Add custom domain**.
 
-    ![Screenshot that shows the Add custom domain button highlighted.](media/tutorial-passthrough-authentication/custom1.png)
+    ![Screenshot that shows the Add custom domain button highlighted.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tutorial-passthrough-authentication/custom1.png)
 4. In **Custom domain names**, enter the name of your custom domain, and then select **Add domain**.
 5. In **Custom domain name**, either TXT or MX information is shown. You must add this information to the DNS information of the domain registrar under your domain. Go to your domain registrar and enter either the TXT or the MX information in the DNS settings for your domain.
 
-    ![Screenshot that shows where you get TXT or MX information.](media/tutorial-passthrough-authentication/custom2.png) Adding this information to your domain registrar allows Azure to verify your domain. Domain verification might take up to 24 hours.
+    ![Screenshot that shows where you get TXT or MX information.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tutorial-passthrough-authentication/custom2.png) Adding this information to your domain registrar allows Azure to verify your domain. Domain verification might take up to 24 hours.
 
-    For more information, see the [add a custom domain](../../../fundamentals/add-custom-domain) documentation.
+    For more information, see the [add a custom domain](../../../fundamentals/add-custom-domain.md) documentation.
 6. To ensure that the domain is verified, select **Verify**.
 
-    ![Screenshot that shows a success message after you select Verify.](media/tutorial-passthrough-authentication/custom3.png)
+    ![Screenshot that shows a success message after you select Verify.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tutorial-passthrough-authentication/custom3.png)
 
 ### Download and install Microsoft Entra Connect
 
@@ -283,7 +283,7 @@ To verify that the users are synced:
 2. Browse to **Entra ID** &gt; **Users**
 3. Verify that the new users appear in your tenant.
 
-    ![Screenshot that shows verifying that users were synced in Microsoft Entra ID.](media/tutorial-passthrough-authentication/sync1.png)
+    ![Screenshot that shows verifying that users were synced in Microsoft Entra ID.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tutorial-passthrough-authentication/sync1.png)
 
 ## Sign in with a user account to test sync
 

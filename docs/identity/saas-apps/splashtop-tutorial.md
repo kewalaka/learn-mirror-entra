@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Splashtop single sign-on (SSO) enabled subscription.
 
@@ -58,7 +58,7 @@ The scenario outlined in this article assumes that you already have the followin
 In this article, you configure and test Microsoft Entra SSO in a test environment.
 
 - Splashtop supports **SP** initiated SSO.
-- Splashtop supports [**automated** user provisioning and deprovisioning](splashtop-provisioning-tutorial) (recommended).
+- Splashtop supports [**automated** user provisioning and deprovisioning](splashtop-provisioning-tutorial.md) (recommended).
 
 Note
 
@@ -68,12 +68,12 @@ Identifier of this application is a fixed string value so only one instance can 
 
 To configure the integration of Splashtop into Microsoft Entra ID, you need to add Splashtop from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Splashtop** in the search box.
 4. Select **Splashtop** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards.](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides)
 
 ## Configure and test Microsoft Entra SSO for Splashtop
 
@@ -92,28 +92,28 @@ To configure and test Microsoft Entra SSO with Splashtop, perform the following 
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Splashtop** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set-up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following step:
 
     In the **Sign-on URL** text box, type the URL: `https://my.splashtop.com/login/sso`
 6. Splashtop application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes, whereas **nameidentifier** is mapped with **user.userprincipalname**. TicketManager application expects **nameidentifier** to be mapped with **user.mail**, so you need to edit the attribute mapping by selecting **Edit** icon and change the attribute mapping.
 
-    ![Screenshot shows User Attributes with the Edit icon selected.](common/edit-attribute.png)
+    ![Screenshot shows User Attributes with the Edit icon selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-attribute.png)
 7. On the **Set-up single sign-on with SAML** page, in the **SAML Signing Certificate** section, find **Certificate (Base64)** and select **Download** to download the certificate and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 8. On the **Set-up Splashtop** section, copy the appropriate URL(s) based on your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Splashtop SSO
 
@@ -121,22 +121,22 @@ In this section, you need to apply for a new SSO method from [Splashtop web port
 
 1. In the Splashtop web portal, go to **Account info** / **Team** tab, scroll down to find **Single Sign On** section. Then select **Apply for new SSO method**.
 
-    ![Screenshot shows the Single Sign On page where you can select Apply for new S S O method.](media/splashtop-tutorial/new-method.png)
+    ![Screenshot shows the Single Sign On page where you can select Apply for new S S O method.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/splashtop-tutorial/new-method.png)
 2. In the **Apply for SSO Method** window, give an **SSO name**, for example, *New Azure*.
 3. Select **Azure** as the IDP type, and insert **Login URL** and **Microsoft Entra Identifier** copied from Splashtop application on Azure portal.
 4. For certificate info, right-select the cert file downloaded from Splashtop application on Azure portal, edit it with Notepad, then copy the contents, paste it in **Download Certificate (Base64)** field.
 
-    ![Screenshot show selecting a certificate file and opening it with Notepad.](media/splashtop-tutorial/certificate.png)![Screenshot shows the contents of the certificate file.](media/splashtop-tutorial/file.png)
+    ![Screenshot show selecting a certificate file and opening it with Notepad.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/splashtop-tutorial/certificate.png)![Screenshot shows the contents of the certificate file.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/splashtop-tutorial/file.png)
 5. That's it! Select **Save** and Splashtop SSO validation team will contact you for the verification info, then activate the SSO method.
 
 ### Create Splashtop test user
 
 1. After SSO method activated, please check the newly created SSO method to enable it in the **Single Sign On** section.
 
-    ![Screenshot shows the Single Sign On page where you can enable the new method.](media/splashtop-tutorial/enable.png)
+    ![Screenshot shows the Single Sign On page where you can enable the new method.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/splashtop-tutorial/enable.png)
 2. Invite the test user, for example, `B.Simon@contoso.com` to your Splashtop team with the newly created SSO method.
 
-    ![Screenshot shows the Invite Users page where you can select your new method.](media/splashtop-tutorial/invite.png)
+    ![Screenshot shows the Invite Users page where you can select your new method.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/splashtop-tutorial/invite.png)
 3. You can also change an existing Splashtop account to an SSO account, see [instructions](https://support-splashtopbusiness.splashtop.com/hc/en-us/articles/360038685691-How-to-associate-SSO-method-to-existing-team-admin-member-).
 4. That's it! You can use the SSO account to log in Splashtop web portal or Splashtop Business app.
 

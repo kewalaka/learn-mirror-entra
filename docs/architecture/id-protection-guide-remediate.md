@@ -35,13 +35,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 The proof-of-concept (PoC) guidance in this series of articles helps you to learn, deploy, and test Microsoft Entra ID Protection to detect, investigate, and remediate identity-based risks.
 
-An overview of the guidance begins with [Introduction to Microsoft Entra ID Protection proof-of-concept guidance](id-protection-guide-introduction).
+An overview of the guidance begins with [Introduction to Microsoft Entra ID Protection proof-of-concept guidance](id-protection-guide-introduction.md).
 
 Detailed guidance continues with these scenarios:
 
-- [Use real-time risk detection to grant access to protected resources](id-protection-guide-detect)
-- [Master risk analysis for effective remediation](id-protection-guide-analyze)
-- [Bring identity risk-related telemetry into security investigations](id-protection-guide-investigate)
+- [Use real-time risk detection to grant access to protected resources](id-protection-guide-detect.md)
+- [Master risk analysis for effective remediation](id-protection-guide-analyze.md)
+- [Bring identity risk-related telemetry into security investigations](id-protection-guide-investigate.md)
 
 This article helps administrators to identify and remediate identity risks for users accessing enterprise-managed resources, including Microsoft 365. Use real-time and offline risk detections to evaluate sign-ins and user behavior. Apply automated responses such as multifactor authentication (MFA), password resets, or block access based on risk levels. Risk-based conditional access policies that scale across large environments enforce these protections.
 
@@ -51,26 +51,26 @@ Configure the following features for user self-remediation of identity risk for 
 - Configure password reset protection and self-service
 - Enforce Conditional Access
 - Configure visibility into account health
-- [Integrate with Microsoft Defender for incident correlation and investigation](/en-us/defender-xdr/incidents-overview)
+- [Integrate with Microsoft Defender for incident correlation and investigation](https://learn.microsoft.com/en-us/defender-xdr/incidents-overview)
 
 ## Configure risky sign-in self-remediation
 
-Prompt Microsoft 365 users that you enroll in Microsoft Entra ID Protection to complete multifactor authentication (MFA) upon [risky sign-in detection](../id-protection/howto-identity-protection-remediate-unblock).
+Prompt Microsoft 365 users that you enroll in Microsoft Entra ID Protection to complete multifactor authentication (MFA) upon [risky sign-in detection](../id-protection/howto-identity-protection-remediate-unblock.md).
 
 ## Configure password reset protection and self-service
 
 Configure password protection features, especially in large Microsoft 365 environments where password hygiene and autonomy are critical.
 
-1. Configure [password protection policies](../identity/authentication/concept-password-ban-bad) that block weak or banned passwords.
-2. To allow users to securely recover access with multiple authentication methods, configure [self-service password reset (SSPR)](../id-protection/howto-identity-protection-configure-risk-policies#user-risk-policy-in-conditional-access).
-3. [Move to phishing-resistant passwordless authentication.](../identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication)
+1. Configure [password protection policies](../identity/authentication/concept-password-ban-bad.md) that block weak or banned passwords.
+2. To allow users to securely recover access with multiple authentication methods, configure [self-service password reset (SSPR)](../id-protection/howto-identity-protection-configure-risk-policies.md#user-risk-policy-in-conditional-access).
+3. [Move to phishing-resistant passwordless authentication.](../identity/authentication/how-to-plan-prerequisites-phishing-resistant-passwordless-authentication.md)
 
 ## Enforce Conditional Access
 
 Configure Conditional Access policies for users with dynamic enforcement based on:
 
-1. [Sign-in risk](../id-protection/concept-identity-protection-risks) such as from an unfamiliar location or device.
-2. [User risk](../id-protection/concept-identity-protection-risks#user-risk-detections) such as leaked credentials or suspicious behavior.
+1. [Sign-in risk](../id-protection/concept-identity-protection-risks.md) such as from an unfamiliar location or device.
+2. [User risk](../id-protection/concept-identity-protection-risks.md#user-risk-detections) such as leaked credentials or suspicious behavior.
 
 Require users to verify their identity or restrict access to sensitive apps until after risk mitigation.
 

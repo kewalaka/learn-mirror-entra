@@ -34,7 +34,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Plan your agent identity architecture - Microsoft Entra Agent ID
 
-Use this guide when you're designing identity boundaries for a platform or several separately managed agents. If you want to build a cloud or local agent, start with [Choose an integration path](choose-agent-integration-path). Its tutorials include the required identity setup; this planning guide isn't a prerequisite.
+Use this guide when you're designing identity boundaries for a platform or several separately managed agents. If you want to build a cloud or local agent, start with [Choose an integration path](choose-agent-integration-path.md). Its tutorials include the required identity setup; this planning guide isn't a prerequisite.
 
 The guide helps you choose the identity type, operation pattern, and blueprint structure that match your access and lifecycle requirements.
 
@@ -48,7 +48,7 @@ For architecture planning, consider:
 - **How many agent identities** to create per blueprint.
 - **Which instance mode** matches that identity relationship.
 
-Earlier choices shape later ones. The selected tutorial sets the instance mode during provisioning; it isn't a separate operating mode your users need to choose. For architecture examples, see [Agent ID design patterns](concept-agent-id-design-patterns).
+Earlier choices shape later ones. The selected tutorial sets the instance mode during provisioning; it isn't a separate operating mode your users need to choose. For architecture examples, see [Agent ID design patterns](concept-agent-id-design-patterns.md).
 
 ## Step 1: Choose an identity type
 
@@ -70,7 +70,7 @@ Service principals are designed for deterministic, static workloads. Microsoft E
 - Blueprint-managed credentials and lifecycle: you create, rotate, and delete agent identities through their parent blueprint, not individually.
 - Support for ephemeral agent identities that are created at runtime with inheritable permissions already granted through the blueprint, and deleted when the task completes.
 
-For a detailed comparison, see [Agent identities, service principals, and applications](agent-service-principals).
+For a detailed comparison, see [Agent identities, service principals, and applications](agent-service-principals.md).
 
 ### Why not a regular user account?
 
@@ -89,13 +89,13 @@ The agent identity is a distinct Microsoft Entra object type (`#Microsoft.Graph.
 
 | Instead of this (standard app registration) | Do this (agent identity) |
 | --- | --- |
-| `az ad app create` | Create an [agent identity blueprint](create-blueprint), then create agent identities from it |
-| `New-MgApplication` or `New-AzADApplication` | Use a supported [creation channel](agent-id-creation-channels) with the **Agent ID Developer** or **Agent ID Administrator** role |
-| An ordinary application creation request | Follow the typed blueprint request in your [scenario tutorial](choose-agent-integration-path), with that procedure's management permissions. |
+| `az ad app create` | Create an [agent identity blueprint](create-blueprint.md), then create agent identities from it |
+| `New-MgApplication` or `New-AzADApplication` | Use a supported [creation channel](agent-id-creation-channels.md) with the **Agent ID Developer** or **Agent ID Administrator** role |
+| An ordinary application creation request | Follow the typed blueprint request in your [scenario tutorial](choose-agent-integration-path.md), with that procedure's management permissions. |
 
-For a cloud ASP.NET Core agent, use the standard `Microsoft.Identity.Web` client APIs in [Call a custom API as an agent](call-api-custom). For a hosting platform with a fleet, use `Microsoft.Identity.Web.AgentIdentities` and explicit child-identity selection in the [fleet tutorials](plan-agent-fleet). For a local public client, use [MSAL](authenticate-local-agent) without a client credential.
+For a cloud ASP.NET Core agent, use the standard `Microsoft.Identity.Web` client APIs in [Call a custom API as an agent](call-api-custom.md). For a hosting platform with a fleet, use `Microsoft.Identity.Web.AgentIdentities` and explicit child-identity selection in the [fleet tutorials](plan-agent-fleet.md). For a local public client, use [MSAL](authenticate-local-agent.md) without a client credential.
 
-For a full comparison, see [Agent identities, service principals, and applications](agent-service-principals).
+For a full comparison, see [Agent identities, service principals, and applications](agent-service-principals.md).
 
 ## Step 2: Choose an operation pattern
 
@@ -124,8 +124,8 @@ Choose **interactive** when your agent:
 
 Some agents need both. For example, an agent might run a nightly background sync using the autonomous pattern and also respond to user chat messages using the interactive pattern. In this case, implement both OAuth flows and select the appropriate token based on the operation.
 
-- For autonomous agents, see [Call a custom API as an agent with ASP.NET Core](call-api-custom).
-- For interactive agents, see [Call a custom API as a user with ASP.NET Core](aspnet-core-call-custom-api-as-user).
+- For autonomous agents, see [Call a custom API as an agent with ASP.NET Core](call-api-custom.md).
+- For interactive agents, see [Call a custom API as a user with ASP.NET Core](aspnet-core-call-custom-api-as-user.md).
 
 ## Step 3: Decide how many agent identity blueprints
 
@@ -147,7 +147,7 @@ The following factors are *not* reasons to add more blueprints:
 - **Scale-out or replicas**: Running multiple instances of the same agent doesn't require multiple blueprints.
 - **Memory or context separation**: Agent memory is typically a shared data store filtered by session ID at retrieval time, which doesn't require separate blueprints.
 
-For more information about blueprints, see [Agent identity blueprints](agent-blueprint).
+For more information about blueprints, see [Agent identity blueprints](agent-blueprint.md).
 
 ## Step 4: Decide how many agent identities per blueprint
 
@@ -164,7 +164,7 @@ The following factors are *not* reasons to add more agent identities:
 - **Horizontal scale-out**: Running replicas or instances of the same agent code doesn't require separate identities. Scale-out is a runtime concern, not an identity concern.
 - **Memory pools and context management**: Agent memory is typically a shared data store filtered by session ID at retrieval time. Separate identities aren't needed for memory or context isolation.
 
-Multi-agent architectures where multiple agent identities are appropriate can include sequential pipelines with distinct agent roles and concurrent orchestrations with specialized domain workers. For more information, see [AI agent orchestration patterns](/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns).
+Multi-agent architectures where multiple agent identities are appropriate can include sequential pipelines with distinct agent roles and concurrent orchestrations with specialized domain workers. For more information, see [AI agent orchestration patterns](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns).
 
 ## Step 5: Choose the instance mode
 
@@ -172,4 +172,4 @@ Choose the blueprint's mode before creating it. Single-instance mode represents 
 
 Registered public-client agents must use single-instance mode. Confidential agents can also use it when one identity is appropriate. If the blueprint needs to provision identities with independent permissions or lifecycles, use multi-instance mode.
 
-Having only one child identity doesn't make an existing multi-instance blueprint single-instance. The setting is fixed at creation. For details, see [Blueprint instance modes](agent-blueprint#instance-modes-preview) and [Create a single-instance agent identity](create-single-instance-agent).
+Having only one child identity doesn't make an existing multi-instance blueprint single-instance. The setting is fixed at creation. For details, see [Blueprint instance modes](agent-blueprint.md#instance-modes-preview) and [Create a single-instance agent identity](create-single-instance-agent.md).

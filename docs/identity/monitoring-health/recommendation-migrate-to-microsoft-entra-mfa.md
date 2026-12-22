@@ -34,13 +34,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Recommendation to migrate to Microsoft Entra MFA - Microsoft Entra ID
 
-[Microsoft Entra recommendations](overview-recommendations) provide you with personalized insights and actionable guidance to align your tenant with recommended best practices.
+[Microsoft Entra recommendations](overview-recommendations.md) provide you with personalized insights and actionable guidance to align your tenant with recommended best practices.
 
 This article covers the recommendation to migrate from MFA server to Microsoft Entra MFA. This recommendation is called `mfaServerDeprecation` in the recommendations API in Microsoft Graph.
 
 ## Prerequisites
 
-There are different role requirements for viewing or updating a recommendation. Use the least-privileged role for the type of access needed. For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task#monitoring-and-health---recommendations-least-privileged-roles).
+There are different role requirements for viewing or updating a recommendation. Use the least-privileged role for the type of access needed. For a full list of roles, see [Least privileged roles by task](../role-based-access-control/delegate-by-task.md#monitoring-and-health---recommendations-least-privileged-roles).
 
 | Microsoft Entra role | Access type |
 | --- | --- |
@@ -53,7 +53,7 @@ There are different role requirements for viewing or updating a recommendation. 
 | `DirectoryRecommendations.Read.All` | Read-only in Microsoft Graph |
 | `DirectoryRecommendations.ReadWrite.All` | Update and read in Microsoft Graph |
 
-Some recommendations might require a P2 or other license. For more information, see the [Recommendations overview table](overview-recommendations#recommendations-overview-table).
+Some recommendations might require a P2 or other license. For more information, see the [Recommendations overview table](overview-recommendations.md#recommendations-overview-table).
 
 ## Description
 
@@ -67,11 +67,11 @@ Cloud-based, Microsoft Entra multifactor authentication offers better resiliency
 
 ## Action plan
 
-1. [Learn how to migrate MFA Server to Microsoft Entra MFA](../authentication/how-to-migrate-mfa-server-to-mfa-user-authentication).
+1. [Learn how to migrate MFA Server to Microsoft Entra MFA](../authentication/how-to-migrate-mfa-server-to-mfa-user-authentication.md).
 2. Migrate MFA user information from on-premises to Microsoft Entra.
 
     - You can either migrate this information manually or use the MFA Server Migration Utility (recommended).
-    - [How to use the MFA Server Migration Utility](../authentication/how-to-mfa-server-migration-utility).
-3. Use [Staged Rollout](../authentication/how-to-mfa-server-migration-utility#enable-staged-rollout) to reroute users to authenticate against Microsoft Entra instead of MFA Server.
-4. Identify and migrate any MFA Server dependencies, such as applications using [RADIUS or LDAP authentication](../authentication/how-to-mfa-server-migration-utility#authentication-services).
+    - [How to use the MFA Server Migration Utility](../authentication/how-to-mfa-server-migration-utility.md).
+3. Use [Staged Rollout](../authentication/how-to-mfa-server-migration-utility.md#enable-staged-rollout) to reroute users to authenticate against Microsoft Entra instead of MFA Server.
+4. Identify and migrate any MFA Server dependencies, such as applications using [RADIUS or LDAP authentication](../authentication/how-to-mfa-server-migration-utility.md#authentication-services).
 5. Update domain federation settings and decommission MFA Server.

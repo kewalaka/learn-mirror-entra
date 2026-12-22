@@ -32,9 +32,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Sign in and sign out of a JavaScript single-page app (SPA) - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
-This tutorial is the final part of a series that demonstrates building a JavaScript single-page application (SPA) and preparing it for authentication using the Microsoft identity platform. In [part 2 of this series](tutorial-single-page-app-javascript-configure-authentication), you added authentication flows to a JavaScript SPA and built a responsive UI. This final step shows you how to test sign-in and sign-out functionality in your app.
+This tutorial is the final part of a series that demonstrates building a JavaScript single-page application (SPA) and preparing it for authentication using the Microsoft identity platform. In [part 2 of this series](tutorial-single-page-app-javascript-configure-authentication.md), you added authentication flows to a JavaScript SPA and built a responsive UI. This final step shows you how to test sign-in and sign-out functionality in your app.
 
 In this tutorial, you:
 
@@ -44,7 +44,7 @@ In this tutorial, you:
 
 ## Prerequisites
 
-- [Tutorial: Prepare a JavaScript single-page application for authentication](tutorial-single-page-app-javascript-prepare-app).
+- [Tutorial: Prepare a JavaScript single-page application for authentication](tutorial-single-page-app-javascript-prepare-app.md).
 
 ## Add code to the *claimUtils.js* file (optional)
 
@@ -293,7 +293,7 @@ Now that all the required code snippets have been added, the application can be 
 3. Sign-in with an account registered to the tenant.
 4. An interface similar to the following screenshot appears, indicating that you have signed in to the application. If you have added the claims table, you can view the claims returned from the ID token.
 
-    [![Screenshot of JavaScript App depicting the results of the API call.](media/tutorial-spa-vanillajs-sign-in-sign-in-out/display-vanillajs-welcome.png)](media/tutorial-spa-vanillajs-sign-in-sign-in-out/display-vanillajs-welcome.png#lightbox)
+    [![Screenshot of JavaScript App depicting the results of the API call.](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-spa-vanillajs-sign-in-sign-in-out/display-vanillajs-welcome.png)](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-spa-vanillajs-sign-in-sign-in-out/display-vanillajs-welcome.png#lightbox)
 
 ## Sign out from the application
 

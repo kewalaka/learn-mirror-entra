@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - Image Relay single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra single sign-on in a test
 
 To configure the integration of Image Relay into Microsoft Entra ID, you need to add Image Relay from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **Image Relay** in the search box.
 4. Select **Image Relay** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for Image Relay
 
@@ -87,12 +87,12 @@ To configure and test Microsoft Entra SSO with Image Relay, perform the followin
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **Image Relay** &gt; **Single sign-on**.
 3. On the **Select a single sign-on method** page, select **SAML**.
 4. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
-    ![Edit Basic SAML Configuration](common/edit-urls.png)
+    ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, perform the following steps:
 
     a. In the **Identifier (Entity ID)** text box, type a URL using the following pattern: `https://<COMPANYNAME>.imagerelay.com/sso/metadata`
@@ -104,36 +104,36 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. Update these values with the actual Identifier and Sign on URL. Contact [Image Relay Client support team](http://support.imagerelay.com/) to get these values. You can also refer to the patterns shown in the **Basic SAML Configuration** section.
 6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-    ![The Certificate download link](common/certificatebase64.png)
+    ![The Certificate download link](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/certificatebase64.png)
 7. On the **Set up Image Relay** section, copy the appropriate URL(s) as per your requirement.
 
-    ![Copy configuration URLs](common/copy-configuration-urls.png)
+    ![Copy configuration URLs](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-configuration-urls.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure Image Relay SSO
 
 1. In another browser window, sign in to your Image Relay company site as an administrator.
 2. In the toolbar on the top, select the **Users & Permissions** workload.
 
-    ![Screenshot shows Users &amp; Permissions selected from the toolbar.](media/imagerelay-tutorial/users.png)
+    ![Screenshot shows Users &amp; Permissions selected from the toolbar.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/imagerelay-tutorial/users.png)
 3. Select **Create New Permission**.
 
-    ![Screenshot shows a text box to enter Permission title and an option to choose Permission Type.](media/imagerelay-tutorial/create-permission.png)
+    ![Screenshot shows a text box to enter Permission title and an option to choose Permission Type.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/imagerelay-tutorial/create-permission.png)
 4. In the **Single Sign On Settings** workload, select the **This Group can only sign-in via Single Sign On** check box, and then select **Save**.
 
-    ![Screenshot shows the Single Sign On Settings where you can select the option.](media/imagerelay-tutorial/save-settings.png)
+    ![Screenshot shows the Single Sign On Settings where you can select the option.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/imagerelay-tutorial/save-settings.png)
 5. Go to **Account Settings**.
 
-    ![Screenshot shows the Account Settings toolbar option.](media/imagerelay-tutorial/account.png)
+    ![Screenshot shows the Account Settings toolbar option.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/imagerelay-tutorial/account.png)
 6. Go to the **Single Sign On Settings** workload.
 
-    ![Screenshot shows the Single Sign On Settings menu option.](media/imagerelay-tutorial/settings.png)
+    ![Screenshot shows the Single Sign On Settings menu option.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/imagerelay-tutorial/settings.png)
 7. On the **SAML Settings** dialog, perform the following steps:
 
-    ![Screenshot shows the SAML Settings dialog box where you can enter the information.](media/imagerelay-tutorial/information.png)
+    ![Screenshot shows the SAML Settings dialog box where you can enter the information.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/imagerelay-tutorial/information.png)
 
     a. In **Login URL** textbox, paste the value of **Login URL**..
 
@@ -145,19 +145,19 @@ Follow the guidelines in the [create and assign a user account](../enterprise-ap
 
     e. Under **x.509 Certificate**, select **Update Certificate**.
 
-    ![Screenshot shows the option to Update Certificate.](media/imagerelay-tutorial/certificate.png)
+    ![Screenshot shows the option to Update Certificate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/imagerelay-tutorial/certificate.png)
 
     f. Open the downloaded certificate in notepad, copy the content, and then paste it into the **x.509 Certificate** textbox.
 
-    ![Screenshot shows the x dot 509 Certificate.](media/imagerelay-tutorial/update-certificate.png)
+    ![Screenshot shows the x dot 509 Certificate.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/imagerelay-tutorial/update-certificate.png)
 
     g. In **Just-In-Time User Provisioning** section, select the **Enable Just-In-Time User Provisioning**.
 
-    ![Screenshot shows the Just-In-Time User Provisioning section with the enable control selected.](media/imagerelay-tutorial/provisioning.png)
+    ![Screenshot shows the Just-In-Time User Provisioning section with the enable control selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/imagerelay-tutorial/provisioning.png)
 
     h. Select the permission group (for example, **SSO Basic**) which is allowed to sign in only through single sign-on.
 
-    ![Screenshot shows the Just-In-Time User Provisioning section with S S O Basic selected.](media/imagerelay-tutorial/user-provisioning.png)
+    ![Screenshot shows the Just-In-Time User Provisioning section with S S O Basic selected.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/imagerelay-tutorial/user-provisioning.png)
 
     i. Select **Save**.
 
@@ -170,10 +170,10 @@ The objective of this section is to create a user called Britta Simon in Image R
 1. Sign-on to your Image Relay company site as an administrator.
 2. Go to **Users & Permissions** and select **Create SSO User**.
 
-    ![Screenshot shows Create S S O User selected from the menu.](media/imagerelay-tutorial/create-user.png)
+    ![Screenshot shows Create S S O User selected from the menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/imagerelay-tutorial/create-user.png)
 3. Enter the **Email**, **First Name**, **Last Name**, and **Company** of the user you want to provision and select the permission group (for example, SSO Basic) which is the group that can sign in only through single sign-on.
 
-    ![Screenshot shows Create a S S O User page where you can enter the required information.](media/imagerelay-tutorial/user-details.png)
+    ![Screenshot shows Create a S S O User page where you can enter the required information.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/imagerelay-tutorial/user-details.png)
 4. Select **Create**.
 
 ## Test SSO

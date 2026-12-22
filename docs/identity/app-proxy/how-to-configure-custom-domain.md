@@ -44,10 +44,10 @@ When you publish an application through Microsoft Entra application proxy, you c
 
 It's a good idea to set up custom domains for your apps whenever possible. Some reasons to use custom domains include:
 
-- Links between apps work even outside the corporate network. Without a custom domain, if your app is hard-coding internal links to targets outside the application proxy, and the links aren't externally resolvable, they break. When your internal and external URLs are the same, you avoid this problem. If you're not able to use custom domains, see [Redirect hardcoded links for apps published with Microsoft Entra application proxy](application-proxy-configure-hard-coded-link-translation) for other ways to address this issue.
+- Links between apps work even outside the corporate network. Without a custom domain, if your app is hard-coding internal links to targets outside the application proxy, and the links aren't externally resolvable, they break. When your internal and external URLs are the same, you avoid this problem. If you're not able to use custom domains, see [Redirect hardcoded links for apps published with Microsoft Entra application proxy](application-proxy-configure-hard-coded-link-translation.md) for other ways to address this issue.
 - Your users have an easier experience, because they get to the app with the same URL from inside or outside your network. There's no need to learn different internal and external URLs, or track their current location.
 - You can control your branding and create the URLs you want. A custom domain can help build your users' confidence, because users see and use a familiar name instead of *`msappproxy.net`*.
-- Some configurations only work with custom domains. For example, you need custom domains for apps that use Security Assertion Markup Language (SAML). You use SAML when you’re using Active Directory Federation Services (AD FS) but can’t use WS-Federation. For more information, see [Work with claims-aware apps in application proxy](application-proxy-configure-for-claims-aware-applications).
+- Some configurations only work with custom domains. For example, you need custom domains for apps that use Security Assertion Markup Language (SAML). You use SAML when you’re using Active Directory Federation Services (AD FS) but can’t use WS-Federation. For more information, see [Work with claims-aware apps in application proxy](application-proxy-configure-for-claims-aware-applications.md).
 
 If you're not able to make the internal and external URLs match, it's not as important to use custom domains. But you can still take advantage of the other benefits.
 
@@ -59,7 +59,7 @@ There are several options for setting up your Domain Name System (DNS) configura
 
 If you don't want your internal users to be directed through the application proxy, you can set up a *split-brain DNS*. A split DNS infrastructure directs name resolution based on host location. It directs internal hosts to an internal domain name server and external hosts to an external domain name server.
 
-![Diagram showing split-brain DNS architecture with internal hosts routing to on-premises server and external hosts routing through application proxy.](media/application-proxy-configure-custom-domain/split-brain-dns.png)
+![Diagram showing split-brain DNS architecture with internal hosts routing to on-premises server and external hosts routing through application proxy.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-custom-domain/split-brain-dns.png)
 
 ### Different internal and external URLs
 
@@ -79,7 +79,7 @@ You're responsible for maintaining DNS records that redirect your custom domains
 
 To create and verify a custom domain:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference#application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least an [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator).
 2. Browse to **Entra ID** &gt; **Domain names**.
 3. Select **Add custom domain**.
 4. Enter your custom domain name and select **Add Domain**.
@@ -87,7 +87,7 @@ To create and verify a custom domain:
 6. Go to your domain registrar and create a new TXT record for your domain, based on your copied DNS information.
 7. After you register the domain, on the domain's page in Microsoft Entra ID, select **Verify**. After the domain status is **Verified**, you can use the domain across all your Microsoft Entra configurations, including application proxy.
 
-For more detailed instructions, see [Add your custom domain name using the Microsoft Entra admin center](../../fundamentals/add-custom-domain).
+For more detailed instructions, see [Add your custom domain name using the Microsoft Entra admin center](../../fundamentals/add-custom-domain.md).
 
 ### Configure an app to use a custom domain
 
@@ -102,13 +102,13 @@ To publish your app through application proxy with a custom domain:
 5. In the **External URL** field, drop down the list and select the custom domain you want to use.
 6. Select **Add**.
 
-    ![Application proxy configuration page showing custom domain field and certificate settings.](media/application-proxy-configure-custom-domain/application-proxy.png)
+    ![Application proxy configuration page showing custom domain field and certificate settings.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-custom-domain/application-proxy.png)
 7. If the domain already has a certificate, the **Certificate** field displays the certificate information. Otherwise, select the **Certificate** field.
 
-    ![Certificate field with upload option in application proxy settings.](media/application-proxy-configure-custom-domain/certificate.png)
-8. On the **SSL certificate** page, browse to and select your PFX certificate file. Enter the password for the certificate, and select **Upload Certificate**. For more information about certificates, see the Certificates for custom domains section. If the certificate isn't valid, or there's a problem with the password, you see an error message. The [Application proxy FAQ](application-proxy-faq) contains some troubleshooting steps you can try.
+    ![Certificate field with upload option in application proxy settings.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-custom-domain/certificate.png)
+8. On the **SSL certificate** page, browse to and select your PFX certificate file. Enter the password for the certificate, and select **Upload Certificate**. For more information about certificates, see the Certificates for custom domains section. If the certificate isn't valid, or there's a problem with the password, you see an error message. The [Application proxy FAQ](application-proxy-faq.md) contains some troubleshooting steps you can try.
 
-    ![SSL certificate upload page with fields for certificate file selection and password.](media/application-proxy-configure-custom-domain/ssl-certificate.png)
+    ![SSL certificate upload page with fields for certificate file selection and password.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-custom-domain/ssl-certificate.png)
 
     Tip
 
@@ -116,8 +116,8 @@ To publish your app through application proxy with a custom domain:
 9. If you added a certificate, on the **Application proxy** page, select **Save**.
 10. In the information bar on the **Application proxy** page, note the CNAME entry you need to add to your DNS zone.
 
-    ![Information bar displaying CNAME entry required for DNS zone configuration.](media/application-proxy-configure-custom-domain/dns-info.png)
-11. Follow the instructions at [Manage DNS records and record sets by using the Microsoft Entra admin center](/en-us/azure/dns/dns-operations-recordsets-portal) to add a DNS record that redirects the new external URL to the *`msappproxy.net`* domain in Azure DNS. If a different DNS provider is used, contact the vendor for the instructions.
+    ![Information bar displaying CNAME entry required for DNS zone configuration.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-custom-domain/dns-info.png)
+11. Follow the instructions at [Manage DNS records and record sets by using the Microsoft Entra admin center](https://learn.microsoft.com/en-us/azure/dns/dns-operations-recordsets-portal) to add a DNS record that redirects the new external URL to the *`msappproxy.net`* domain in Azure DNS. If a different DNS provider is used, contact the vendor for the instructions.
 
     Important
 
@@ -132,7 +132,7 @@ Your application is now set up to use the custom domain. Be sure to assign users
 
 To change the domain for an app, select a different domain from the dropdown list in **External URL** on the app's **Application proxy** page. Upload a certificate for the updated domain, if necessary, and update the DNS record. If you don't see the custom domain you want in the dropdown list in **External URL**, it might not be verified.
 
-For more detailed instructions for application proxy, see [Tutorial: Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application).
+For more detailed instructions for application proxy, see [Tutorial: Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application.md).
 
 ## Certificates for custom domains
 
@@ -144,7 +144,7 @@ You must use a PFX certificate to ensure all required intermediate certificates 
 
 Most common certificate signature methods are supported such as Subject Alternative Name (SAN).
 
-You can use wildcard certificates as long as the wildcard matches the external URL. You must use wildcard certificates for [wildcard applications](application-proxy-wildcard). If you want to use the certificate to also access subdomains, you must add the subdomain wildcards as subject alternative names in the same certificate. For example, a certificate for *\*.adventure-works.com* fails for *\*.apps.adventure-works.com* unless you add *`*.apps.adventure-works.com`* as a subject alternative name.
+You can use wildcard certificates as long as the wildcard matches the external URL. You must use wildcard certificates for [wildcard applications](application-proxy-wildcard.md). If you want to use the certificate to also access subdomains, you must add the subdomain wildcards as subject alternative names in the same certificate. For example, a certificate for *\*.adventure-works.com* fails for *\*.apps.adventure-works.com* unless you add *`*.apps.adventure-works.com`* as a subject alternative name.
 
 You can use certificates issued by your own public key infrastructure (PKI) if the certificate chain is installed on your client devices. Microsoft Intune can deploy these certificates to managed devices. For nonmanaged devices, you must manually install these certificates.
 

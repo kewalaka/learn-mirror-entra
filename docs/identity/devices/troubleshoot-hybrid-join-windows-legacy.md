@@ -41,11 +41,11 @@ This article is applicable only to the following devices:
 - Windows Server 2012
 - Windows Server 2012 R2
 
-For important information about the support of older OS versions, see [Supported versions of Windows client](/en-us/windows/release-health/supported-versions-windows-client) and [Known issues and notifications for Windows 8.1 and Windows Server 2012 R2](/en-us/windows/release-health/status-windows-8.1-and-windows-server-2012-r2).
+For important information about the support of older OS versions, see [Supported versions of Windows client](https://learn.microsoft.com/en-us/windows/release-health/supported-versions-windows-client) and [Known issues and notifications for Windows 8.1 and Windows Server 2012 R2](https://learn.microsoft.com/en-us/windows/release-health/status-windows-8.1-and-windows-server-2012-r2).
 
-For Windows 10 or newer and Windows Server 2016, see [Troubleshooting Microsoft Entra hybrid joined Windows 10 and Windows Server 2016 devices](troubleshoot-hybrid-join-windows-current).
+For Windows 10 or newer and Windows Server 2016, see [Troubleshooting Microsoft Entra hybrid joined Windows 10 and Windows Server 2016 devices](troubleshoot-hybrid-join-windows-current.md).
 
-This article assumes that you [configured Microsoft Entra hybrid joined devices](hybrid-join-plan) to support the following scenarios:
+This article assumes that you [configured Microsoft Entra hybrid joined devices](hybrid-join-plan.md) to support the following scenarios:
 
 - Device-based Conditional Access
 
@@ -72,7 +72,7 @@ This article provides you with troubleshooting guidance on how to resolve potent
 
 This command displays a dialog box that provides you with details about the join status.
 
-![Screenshot of the Workplace Join for Windows dialog box. Text that includes an email address states that a certain device is joined to a workplace.](media/troubleshoot-hybrid-join-windows-legacy/01.png)
+![Screenshot of the Workplace Join for Windows dialog box. Text that includes an email address states that a certain device is joined to a workplace.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-hybrid-join-windows-legacy/01.png)
 
 ## Step 2: Evaluate the Microsoft Entra hybrid join status
 
@@ -82,7 +82,7 @@ If the device wasn't Microsoft Entra hybrid joined, you can attempt to do Micros
 
 - A misconfigured AD FS or Microsoft Entra ID or Network issues
 
-    ![Screenshot of the Workplace Join for Windows dialog box. Text reports that an error occurred during account authentication.](media/troubleshoot-hybrid-join-windows-legacy/02.png)
+    ![Screenshot of the Workplace Join for Windows dialog box. Text reports that an error occurred during account authentication.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-hybrid-join-windows-legacy/02.png)
 
     - Autoworkplace.exe is unable to silently authenticate with Microsoft Entra ID or AD FS. This issue could be caused by missing or misconfigured AD FS (for federated domains) or missing or misconfigured Microsoft Entra seamless single sign-on (for managed domains) or network issues.
     - It could be that multifactor authentication (MFA) is enabled/configured for the user and WIAORMULTIAUTHN isn't configured at the AD FS server.
@@ -94,7 +94,7 @@ If the device wasn't Microsoft Entra hybrid joined, you can attempt to do Micros
     - The internet setting `Do not save encrypted pages to disk` is checked.
 - You aren't signed on as a domain user
 
-    ![Screenshot of the Workplace Join for Windows dialog box. Text reports that an error occurred during account verification.](media/troubleshoot-hybrid-join-windows-legacy/03.png)
+    ![Screenshot of the Workplace Join for Windows dialog box. Text reports that an error occurred during account verification.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-hybrid-join-windows-legacy/03.png)
 
     There are a few different reasons why this issue can occur:
 
@@ -102,10 +102,10 @@ If the device wasn't Microsoft Entra hybrid joined, you can attempt to do Micros
     - The client isn't able to connect to a domain controller.
 - A quota is reached
 
-    ![Screenshot of the Workplace Join for Windows dialog box. Text reports an error because the user reached the maximum number of joined devices.](media/troubleshoot-hybrid-join-windows-legacy/04.png)
+    ![Screenshot of the Workplace Join for Windows dialog box. Text reports an error because the user reached the maximum number of joined devices.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-hybrid-join-windows-legacy/04.png)
 - The service isn't responding
 
-    ![Screenshot of the Workplace Join for Windows dialog box. Text reports that an error occurred because the server didn't respond.](media/troubleshoot-hybrid-join-windows-legacy/05.png)
+    ![Screenshot of the Workplace Join for Windows dialog box. Text reports that an error occurred because the server didn't respond.](https://learn.microsoft.com/en-us/entra/identity/devices/media/troubleshoot-hybrid-join-windows-legacy/05.png)
 
 You can also find the status information in the event log under: **Applications and Services Log\Microsoft-Workplace Join**
 

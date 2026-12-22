@@ -33,12 +33,12 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Use a group managed service account with Microsoft Entra Cloud Sync  - Microsoft Entra ID
 
-A group Managed Service Account is a managed domain account that provides automatic password management, simplified service principal name (SPN) management, the ability to delegate the management to other administrators, and also extends this functionality over multiple servers. Microsoft Entra Cloud Sync supports and uses a gMSA for running the agent. You can choose to allow the installer to create a new account or specify a custom account. You'll be prompted for administrative credentials during setup, in order to create this account or set permissions if using a custom account. If the installer creates the account, the account appears as `domain\provAgentgMSA$`. For more information on a gMSA, see [group Managed Service Accounts](/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview).
+A group Managed Service Account is a managed domain account that provides automatic password management, simplified service principal name (SPN) management, the ability to delegate the management to other administrators, and also extends this functionality over multiple servers. Microsoft Entra Cloud Sync supports and uses a gMSA for running the agent. You can choose to allow the installer to create a new account or specify a custom account. You'll be prompted for administrative credentials during setup, in order to create this account or set permissions if using a custom account. If the installer creates the account, the account appears as `domain\provAgentgMSA$`. For more information on a gMSA, see [group Managed Service Accounts](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview).
 
 ## Prerequisites for gMSA
 
 - The Active Directory schema in the gMSA domain's forest needs to be updated to Windows Server 2012 or later.
-- [PowerShell RSAT modules](/en-us/windows-server/remote/remote-server-administration-tools) on a domain controller.
+- [PowerShell RSAT modules](https://learn.microsoft.com/en-us/windows-server/remote/remote-server-administration-tools) on a domain controller.
 - At least one domain controller in the domain must be running Windows Server 2012 or later.
 - A domain-joined server that runs Windows Server 2022, Windows Server 2019, or Windows Server 2016 for the agent installation.
 
@@ -112,6 +112,6 @@ If the associated forest is hosted in a Windows Server 2016 environment, it incl
 
 If you're creating a custom gMSA account, the installer will set the **ALL** permissions on the custom account.
 
-For steps on how to upgrade an existing agent to use a gMSA account see [group Managed Service Accounts](how-to-install#group-managed-service-accounts).
+For steps on how to upgrade an existing agent to use a gMSA account see [group Managed Service Accounts](how-to-install.md#group-managed-service-accounts).
 
-For more information on how to prepare your Active Directory for group Managed Service Account, see [group Managed Service Accounts Overview](/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview).
+For more information on how to prepare your Active Directory for group Managed Service Account, see [group Managed Service Accounts Overview](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview).

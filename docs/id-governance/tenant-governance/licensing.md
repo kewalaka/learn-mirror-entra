@@ -150,7 +150,7 @@ One administrator enables Related tenants discovery for the tenant. After discov
 
 Secure add-on tenant creation is available with Microsoft Entra Free for paid Microsoft customers. A premium Microsoft Entra license isn't required, but the customer's existing tenant must be associated with a paid Microsoft cloud subscription. Customers who use only a free tenant or trial subscription can't create more tenants from the Microsoft Entra admin center.
 
-For more information about the general tenant creation requirements, see [Create a new tenant in Microsoft Entra ID](../../fundamentals/create-new-tenant).
+For more information about the general tenant creation requirements, see [Create a new tenant in Microsoft Entra ID](../../fundamentals/create-new-tenant.md).
 
 ### Resource policy (preview)
 
@@ -160,4 +160,4 @@ The features-by-license tables list required operations and exceptions for built
 
 An enabled assignment in `doNotEnforce` mode still evaluates requests. Creating or editing that assignment requires the service plan; switching to `doNotEnforce` isn't the same as deactivating it.
 
-For feature behavior and availability, see [What is Microsoft Entra resource policy?](resource-policy-overview). To assign a built-in policy, see the [built-in policy quickstart](resource-policy-quickstart-portal).
+For feature behavior and availability, see [What is Microsoft Entra resource policy?](resource-policy-overview.md). To assign a built-in policy, see the [built-in policy quickstart](resource-policy-quickstart-portal.md).

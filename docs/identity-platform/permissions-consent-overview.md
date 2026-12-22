@@ -40,21 +40,21 @@ To access a protected resource like email or calendar data, your application nee
 
 As an application developer, you must identify how your application accesses data. The application can use delegated access, acting on behalf of a signed-in user, or app-only access, acting only as the application's own identity.
 
-![Image shows illustration of access scenarios.](media/permissions-consent-overview/access-scenarios.png)
+![Image shows illustration of access scenarios.](https://learn.microsoft.com/en-us/entra/identity-platform/media/permissions-consent-overview/access-scenarios.png)
 
 ### Delegated access (access on behalf of a user)
 
-In this access scenario, a user has signed into a client application. The client application accesses the resource on behalf of the user. Delegated access requires delegated permissions. Both the client and the user must be authorized separately to make the request. For more information about the delegated access scenario, see [delegated access scenario](delegated-access-primer).
+In this access scenario, a user has signed into a client application. The client application accesses the resource on behalf of the user. Delegated access requires delegated permissions. Both the client and the user must be authorized separately to make the request. For more information about the delegated access scenario, see [delegated access scenario](delegated-access-primer.md).
 
-For the client app, the correct delegated permissions must be granted. Delegated permissions can also be referred to as scopes. Scopes are permissions for a given resource that represent what a client application can access on behalf of the user. For more information about scopes, see [scopes and permissions](scopes-oidc).
+For the client app, the correct delegated permissions must be granted. Delegated permissions can also be referred to as scopes. Scopes are permissions for a given resource that represent what a client application can access on behalf of the user. For more information about scopes, see [scopes and permissions](scopes-oidc.md).
 
-For the user, the authorization relies on the privileges that the user is granted for them to access the resource. For example, the user could be authorized to access directory resources by [Microsoft Entra role-based access control (RBAC)](../identity/role-based-access-control/custom-overview) or to access mail and calendar resources by Exchange Online RBAC. For more information about RBAC for applications, see [RBAC for applications](custom-rbac-for-developers).
+For the user, the authorization relies on the privileges that the user is granted for them to access the resource. For example, the user could be authorized to access directory resources by [Microsoft Entra role-based access control (RBAC)](../identity/role-based-access-control/custom-overview.md) or to access mail and calendar resources by Exchange Online RBAC. For more information about RBAC for applications, see [RBAC for applications](custom-rbac-for-developers.md).
 
 ### App-only access (Access without a user)
 
-In this access scenario, the application acts on its own with no user signed in. Application access is used in scenarios such as automation, and backup. This scenario includes apps that run as background services or daemons. It's appropriate when it's undesirable to have a specific user signed in, or when the data required can't be scoped to a single user. For more information about the app-only access scenario, see [app-only-access](app-only-access-primer).
+In this access scenario, the application acts on its own with no user signed in. Application access is used in scenarios such as automation, and backup. This scenario includes apps that run as background services or daemons. It's appropriate when it's undesirable to have a specific user signed in, or when the data required can't be scoped to a single user. For more information about the app-only access scenario, see [app-only-access](app-only-access-primer.md).
 
-App-only access uses app roles instead of delegated scopes. When granted through consent, app roles might also be called applications permissions. The client app must be granted appropriate application permissions of the resource app it's calling. Once granted, the client app can access the requested data. For more information about assigning app roles to client applications, see [Assigning app roles to applications](howto-add-app-roles-in-apps#assign-app-roles-to-applications).
+App-only access uses app roles instead of delegated scopes. When granted through consent, app roles might also be called applications permissions. The client app must be granted appropriate application permissions of the resource app it's calling. Once granted, the client app can access the requested data. For more information about assigning app roles to client applications, see [Assigning app roles to applications](howto-add-app-roles-in-apps.md#assign-app-roles-to-applications).
 
 ## Types of permissions
 
@@ -75,7 +75,7 @@ For example, an application granted the Microsoft Graph API's application permis
 | Who can consent | - Users can consent for their data  - Admins can consent for all users | Only admin can consent |
 | Consent methods | - Static: configured list on app registration  - Dynamic: request individual permissions at sign-in | - Static ONLY: configured list on app registration |
 | Other names | - Scopes  - OAuth2 permission scopes | - App roles  - App-only permissions |
-| Result of consent (specific to Microsoft Graph) | [OAuth2PermissionGrant](/en-us/graph/api/resources/oauth2permissiongrant) | [appRoleAssignment](/en-us/graph/api/resources/approleassignment) |
+| Result of consent (specific to Microsoft Graph) | [OAuth2PermissionGrant](https://learn.microsoft.com/en-us/graph/api/resources/oauth2permissiongrant) | [appRoleAssignment](https://learn.microsoft.com/en-us/graph/api/resources/approleassignment) |
 
 ## Consent
 
@@ -85,7 +85,7 @@ One way that applications are granted permissions is through consent. Consent is
 - When the application is coded to specifically prompt for consent during sign-in.
 - When the application uses dynamic consent to ask for new permissions as needed at run time.
 
-The key details of a consent prompt are the list of permissions the application requires and the publisher information. For more information about the consent prompt and the consent experience for both admins and end users, see [application consent experience](application-consent-experience).
+The key details of a consent prompt are the list of permissions the application requires and the publisher information. For more information about the consent prompt and the consent experience for both admins and end users, see [application consent experience](application-consent-experience.md).
 
 ### User consent
 
@@ -95,7 +95,7 @@ User consent happens when a user attempts to sign into an application. The user 
 
 Depending on the permissions they require, some applications might require an administrator to be the one who grants consent. For example, application permissions and many high-privilege delegated permissions can only be consented to by an administrator.
 
-Administrators can grant consent for themselves or for the entire organization. For more information about user and admin consent, see [user and admin consent overview](../identity/enterprise-apps/user-admin-consent-overview).
+Administrators can grant consent for themselves or for the entire organization. For more information about user and admin consent, see [user and admin consent overview](../identity/enterprise-apps/user-admin-consent-overview.md).
 
 Authentication requests are prompted for admin consent if consent wasn't granted and if one of those high-privilege permissions is requested.
 
@@ -103,8 +103,8 @@ Permission requests that contain custom application scopes aren't considered hig
 
 ### Preauthorization
 
-Preauthorization enables a resource application owner to grant permissions to client apps without requiring users to see a consent prompt for the set of permissions that are preauthorized. For more information about preauthorization, see [Scopes and permissions](scopes-oidc#preauthorization).
+Preauthorization enables a resource application owner to grant permissions to client apps without requiring users to see a consent prompt for the set of permissions that are preauthorized. For more information about preauthorization, see [Scopes and permissions](scopes-oidc.md#preauthorization).
 
 ## Other authorization systems
 
-The consent framework is only one way an application or user can be authorized to access protected resources. Admins should be aware of other authorization systems that might grant access to sensitive information. Examples of various authorization systems at Microsoft include [Microsoft Entra built-in roles](/en-us/entra/identity/role-based-access-control/permissions-reference), [Azure RBAC](/en-us/azure/role-based-access-control/overview), [Exchange RBAC](/en-us/exchange/permissions-exo/application-rbac), and [Teams resource-specific consent](/en-us/microsoftteams/platform/graph-api/rsc/resource-specific-consent).
+The consent framework is only one way an application or user can be authorized to access protected resources. Admins should be aware of other authorization systems that might grant access to sensitive information. Examples of various authorization systems at Microsoft include [Microsoft Entra built-in roles](../identity/role-based-access-control/permissions-reference.md), [Azure RBAC](https://learn.microsoft.com/en-us/azure/role-based-access-control/overview), [Exchange RBAC](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac), and [Teams resource-specific consent](https://learn.microsoft.com/en-us/microsoftteams/platform/graph-api/rsc/resource-specific-consent).

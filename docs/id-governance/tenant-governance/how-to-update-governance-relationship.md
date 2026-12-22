@@ -40,7 +40,7 @@ This article describes how to update an existing governance relationship between
 - You must have an active governance relationship between a governing tenant and a governed tenant.
 - You must have access to the governance policy template you used to create the existing relationship. If you deleted the policy template, you need to create a new relationship.
 - You need the **Tenant Governance Administrator** role.
-- Review license requirements for sending governance requests in [Microsoft Entra licensing](../../fundamentals/licensing#microsoft-entra-tenant-governance).
+- Review license requirements for sending governance requests in [Microsoft Entra licensing](../../fundamentals/licensing.md#microsoft-entra-tenant-governance).
 
 ## Update the governance policy template
 
@@ -59,7 +59,7 @@ Note
 
 Updating the governance policy template doesn't automatically update the governance relationship. The tenant admins must complete the governance request and approval process described in the sections that follow for the policy template changes to take effect.
 
-Renewing a time-bound relationship is different from updating its terms. **Request renewal** preserves the existing policy snapshot and lifetime; it doesn't apply template edits. See [Manage relationship expiration and renewal](how-to-manage-relationship-expiration).
+Renewing a time-bound relationship is different from updating its terms. **Request renewal** preserves the existing policy snapshot and lifetime; it doesn't apply template edits. See [Manage relationship expiration and renewal](how-to-manage-relationship-expiration.md).
 
 ## Send a new governance request with the updated template
 

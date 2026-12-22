@@ -45,7 +45,7 @@ Consider the example where the Contoso company has hired people across geographi
 
 To assign a role to a group, you must create a new security or Microsoft 365 group with the `isAssignableToRole` property set to `true`. In the Microsoft Entra admin center, you set the **Microsoft Entra roles can be assigned to the group** option to **Yes**. Either way, you can then assign one or more Microsoft Entra roles to the group in the same way as you assign roles to users.
 
-![Screenshot of the Roles and administrators page](media/groups-concept/role-assignable-group.png)
+![Screenshot of the Roles and administrators page](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/media/groups-concept/role-assignable-group.png)
 
 ## Restrictions for role-assignable groups
 
@@ -73,17 +73,17 @@ Role-assignable groups are designed to help prevent potential breaches by having
 
 ## Delete and restore behavior
 
-When a role-assignable group is deleted, it's soft-deleted and can be restored within 30 days. Group owners can restore a deleted role-assignable group. For information about how to restore a deleted group, see [Restore a deleted Microsoft 365 group or cloud security group in Microsoft Entra ID](../users/groups-restore-deleted).
+When a role-assignable group is deleted, it's soft-deleted and can be restored within 30 days. Group owners can restore a deleted role-assignable group. For information about how to restore a deleted group, see [Restore a deleted Microsoft 365 group or cloud security group in Microsoft Entra ID](../users/groups-restore-deleted.md).
 
 ## Use PIM to make a group eligible for a role assignment
 
-If you don't want members of the group to have standing access to a role, you can use [Microsoft Entra Privileged Identity Management (PIM)](../../id-governance/privileged-identity-management/pim-configure) to make a group eligible for a role assignment. Each member of the group is then eligible to activate the role assignment for a fixed time duration.
+If you don't want members of the group to have standing access to a role, you can use [Microsoft Entra Privileged Identity Management (PIM)](../../id-governance/privileged-identity-management/pim-configure.md) to make a group eligible for a role assignment. Each member of the group is then eligible to activate the role assignment for a fixed time duration.
 
 Note
 
 For groups used for elevating into Microsoft Entra roles, we recommend that you require an approval process for eligible member assignments. Assignments that can be activated without approval can leave you vulnerable to a security risk from less-privileged administrators, who might be able to reset a user's credentials and then activate the assignment on their behalf.
 
-Confirm that groups used for role elevation are created as [role-assignable](groups-concept). You must be assigned at least the Privileged Authentication Administrator role to change the credentials of members and owners of a role-assignable group.
+Confirm that groups used for role elevation are created as [role-assignable](groups-concept.md). You must be assigned at least the Privileged Authentication Administrator role to change the credentials of members and owners of a role-assignable group.
 
 ## Scenarios not supported
 
@@ -96,9 +96,9 @@ The following scenarios aren't supported:
 The following are known issues with role-assignable groups:
 
 - *Microsoft Entra ID P2 licensed customers only*: Even after deleting the group, it's still shown as an eligible member of the role in PIM UI. Functionally there's no problem; it's just a cache issue in the Microsoft Entra admin center.
-- Use the [Exchange admin center](/en-us/exchange/exchange-admin-center) for role assignments via dynamic membership groups. If accessing the old Exchange admin center is required, assign the eligible role directly to the user (not via role-assignable groups). Exchange PowerShell cmdlets work as expected.
-- If an administrator role is assigned to a role-assignable group instead of individual users, members of the group won't be able to access Rules, Organization, or Public Folders in the new [Exchange admin center](/en-us/exchange/exchange-admin-center). The workaround is to assign the role directly to users instead of the group.
-- Azure Information Protection Portal (the classic portal) doesn't recognize role membership via group yet. You can [migrate to the unified sensitivity labeling platform](/en-us/azure/information-protection/configure-policy-migrate-labels) and then use the Microsoft Purview portal to use group assignments to manage roles.
+- Use the [Exchange admin center](https://learn.microsoft.com/en-us/exchange/exchange-admin-center) for role assignments via dynamic membership groups. If accessing the old Exchange admin center is required, assign the eligible role directly to the user (not via role-assignable groups). Exchange PowerShell cmdlets work as expected.
+- If an administrator role is assigned to a role-assignable group instead of individual users, members of the group won't be able to access Rules, Organization, or Public Folders in the new [Exchange admin center](https://learn.microsoft.com/en-us/exchange/exchange-admin-center). The workaround is to assign the role directly to users instead of the group.
+- Azure Information Protection Portal (the classic portal) doesn't recognize role membership via group yet. You can [migrate to the unified sensitivity labeling platform](https://learn.microsoft.com/en-us/azure/information-protection/configure-policy-migrate-labels) and then use the Microsoft Purview portal to use group assignments to manage roles.
 
 ## License requirements
 

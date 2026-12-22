@@ -54,7 +54,7 @@ These are passed to `login.microsoftonline.com` or `login.live.com` as URL param
 | `fluent` | 0/1 | **Note: This feature is deprecated.** Enables the new *Fluent* look and feel for the sign-in flow. To use value 1, apps must be added to an allowlist through a manual process. |
 | `api-version` | “”/”2.0” | When set to `2.0`, this parameter allows the clientid to specify an App ID different from the one registered by the Windows calling app, given that the specified App ID is configured to permit this. |
 | `Clientid/client_id` | `app ID` | App ID for the app invoking the authentication flow. |
-| `Client_uiflow` | `new_account` | Allows apps to add a new account without invoking the [AccountsSettingsPane](/en-us/uwp/api/windows.ui.applicationsettings.accountssettingspane). Requires that you also pass the ForceAuthentication prompt type. Requires that you also pass the [ForceAuthentication](/en-us/uwp/api/windows.security.authentication.web.core.webtokenrequestprompttype) prompt type. |
+| `Client_uiflow` | `new_account` | Allows apps to add a new account without invoking the [AccountsSettingsPane](https://learn.microsoft.com/en-us/uwp/api/windows.ui.applicationsettings.accountssettingspane). Requires that you also pass the ForceAuthentication prompt type. Requires that you also pass the [ForceAuthentication](https://learn.microsoft.com/en-us/uwp/api/windows.security.authentication.web.core.webtokenrequestprompttype) prompt type. |
 
 ## MSA Authorization Token Parameters
 

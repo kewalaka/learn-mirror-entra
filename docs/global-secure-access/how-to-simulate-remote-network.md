@@ -37,21 +37,21 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 ## Overview
 
-Organizations might want to extend the capabilities of Microsoft Entra Internet Access to entire networks, not just individual devices. They can [install the Global Secure Access Client](how-to-install-windows-client) on these devices. This article shows how to extend these capabilities to an Azure virtual network hosted in the cloud. You can apply similar principles to a customer's on-premises network equipment.
+Organizations might want to extend the capabilities of Microsoft Entra Internet Access to entire networks, not just individual devices. They can [install the Global Secure Access Client](how-to-install-windows-client.md) on these devices. This article shows how to extend these capabilities to an Azure virtual network hosted in the cloud. You can apply similar principles to a customer's on-premises network equipment.
 
 ## Prerequisites
 
 To complete the steps in this process, you need the following prerequisites:
 
 - An Azure subscription and permission to create resources in the [Azure portal](https://portal.azure.com).
-- A basic understanding of [site-to-site VPN connections](/en-us/azure/vpn-gateway/tutorial-site-to-site-portal).
-- A Microsoft Entra tenant with the [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator) role assigned.
+- A basic understanding of [site-to-site VPN connections](https://learn.microsoft.com/en-us/azure/vpn-gateway/tutorial-site-to-site-portal).
+- A Microsoft Entra tenant with the [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator) role assigned.
 
 ## Components of the virtual network
 
 When you build this functionality in Azure, your organization can better understand how Microsoft Entra Internet Access works in a broader implementation. The resources you create in Azure correspond to on-premises concepts in the following ways:
 
-[![Diagram showing a virtual network in Azure connected to Microsoft Entra Internet Access simulating a customer's network.](media/how-to-simulate-remote-network/simulate-remote-network.png)](media/how-to-simulate-remote-network/simulate-remote-network.png#lightbox)
+[![Diagram showing a virtual network in Azure connected to Microsoft Entra Internet Access simulating a customer's network.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/simulate-remote-network.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/simulate-remote-network.png#lightbox)
 
 | Azure resource | Traditional on-premises component |
 | --- | --- |
@@ -92,7 +92,7 @@ Create a resource group to contain all of the necessary resources.
 5. Select **Review + create**.
 6. Confirm your details, and then select **Create**.
 
-![Screenshot that shows the create a resource group fields.](media/how-to-simulate-remote-network/create-azure-resource-group.png)
+![Screenshot that shows the create a resource group fields.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/create-azure-resource-group.png)
 
 ## Create a virtual network
 
@@ -106,7 +106,7 @@ Create a virtual network inside your new resource group.
 6. Select **Review + create**.
 7. Select **Create**.
 
-![Screenshot that shows the create a virtual network fields.](media/how-to-simulate-remote-network/create-azure-virtual-network.png)
+![Screenshot that shows the create a virtual network fields.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/create-azure-virtual-network.png)
 
 ## Create a virtual network gateway
 
@@ -117,7 +117,7 @@ Create a virtual network gateway inside your new resource group.
 3. Enter a **Name** for your virtual network gateway and select the appropriate region.
 4. Select your **Virtual network**.
 
-    [![Screenshot of the Azure portal showing configuration settings for a virtual network gateway.](media/how-to-simulate-remote-network/create-azure-virtual-network-gateway.png)](media/how-to-simulate-remote-network/create-azure-virtual-network-gateway-expanded.png#lightbox)
+    [![Screenshot of the Azure portal showing configuration settings for a virtual network gateway.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/create-azure-virtual-network-gateway.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/create-azure-virtual-network-gateway-expanded.png#lightbox)
 5. Create a **Public IP address** and enter a descriptive name.
 
     - **OPTIONAL**: If you want a secondary IPsec tunnel, under the **SECOND PUBLIC IP ADDRESS** section, create another public IP address and enter a name. If you create a second IPsec tunnel, you need to create two device links in the Create a remote network step.
@@ -125,9 +125,9 @@ Create a virtual network gateway inside your new resource group.
     - The sample in this article uses a single IPsec tunnel.
 6. Select an **Availability zone**.
 7. Set **Configure BGP** to **Enabled**.
-8. Set the **Autonomous system number (ASN)** to an appropriate value. Refer to the [valid ASN values](reference-remote-network-configurations#valid-asn) list for reserved values that you can't use.
+8. Set the **Autonomous system number (ASN)** to an appropriate value. Refer to the [valid ASN values](reference-remote-network-configurations.md#valid-asn) list for reserved values that you can't use.
 
-    ![Screenshot of the IP address fields for creating a virtual network gateway.](media/how-to-simulate-remote-network/create-azure-virtual-network-gateway-ip-addresses.png)
+    ![Screenshot of the IP address fields for creating a virtual network gateway.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/create-azure-virtual-network-gateway-ip-addresses.png)
 9. Leave all other settings as their defaults or blank.
 10. Select **Review + create**. Confirm your settings.
 11. Select **Create**.
@@ -138,18 +138,18 @@ It might take several minutes to deploy and create the virtual network gateway. 
 
 To view these IP addresses, browse to the **Configuration** page of your virtual network gateway after it deploys.
 
-![Screenshot that shows how to find the public IP addresses of a virtual network gateway.](media/how-to-simulate-remote-network/virtual-network-gateway-public-ip-addresses.png)
+![Screenshot that shows how to find the public IP addresses of a virtual network gateway.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/virtual-network-gateway-public-ip-addresses.png)
 
 ## Create a remote network
 
 You create a remote network in the Microsoft Entra admin center. Enter the information in two sets of tabs.
 
-![Screenshot of the two sets of tabs used in the process.](media/how-to-simulate-remote-network/remote-network-tabs.png)
+![Screenshot of the two sets of tabs used in the process.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/remote-network-tabs.png)
 
 The following steps provide the basic information needed to create a remote network with Global Secure Access. Two separate articles cover this process in greater detail. To avoid confusion, review these articles:
 
-- [How to create a remote network](how-to-create-remote-networks)
-- [How to manage remote network device links](how-to-manage-remote-network-device-links)
+- [How to create a remote network](how-to-create-remote-networks.md)
+- [How to manage remote network device links](how-to-manage-remote-network-device-links.md)
 
 ### Zone redundancy
 
@@ -171,15 +171,15 @@ Tip
 
 Local BGP address must be a private IP address that is outside the address space of the virtual network associated with your virtual network gateway. For example, if the address space of your virtual network is 10.1.0.0/16, you can use 10.2.0.0 as your Local BGP address.
 
-Refer to the [**valid BGP addresses**](reference-remote-network-configurations#valid-bgp-addresses) list for reserved values that you can't use.
+Refer to the [**valid BGP addresses**](reference-remote-network-configurations.md#valid-bgp-addresses) list for reserved values that you can't use.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as a [Global Secure Access Administrator](https://learn.microsoft.com/en-us/azure/active-directory/roles/permissions-reference#global-secure-access-administrator).
 2. Browse to **Global Secure Access** &gt; **Connect** &gt; **Remote networks**.
 3. Select **Create remote network** and provide the following details on the **Basics**tab:
     - **Name**
     - **Region**
 
-![Screenshot of the basics tab for creating a remote network.](media/how-to-simulate-remote-network/create-basics-tab.png)
+![Screenshot of the basics tab for creating a remote network.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/create-basics-tab.png)
 
 1. On the Connectivity tab, select **Add a link**.
 2. On the **Add a link - General** tab, enter the following details:
@@ -191,7 +191,7 @@ Refer to the [**valid BGP addresses**](reference-remote-network-configurations#v
         - Enter this address as the *local* BGP IP address on the CPE.
     - **Device ASN**: Provide the autonomous system number (ASN) of the CPE.
         - A BGP-enabled connection between two network gateways requires that they have different ASNs.
-        - For more information, see the **Valid ASNs** section of the [Remote network configurations](reference-remote-network-configurations#valid-asn) article.
+        - For more information, see the **Valid ASNs** section of the [Remote network configurations](reference-remote-network-configurations.md#valid-asn) article.
     - **Redundancy**: Select either *No redundancy* or *Zone redundancy* for your IPSec tunnel.
     - **Zone redundancy local BGP address**: This optional field appears only when you select **Zone redundancy**.
         - Enter a BGP IP address that *isn't* part of your on-premises network where your CPE resides and is different from the **Device BGP address**.
@@ -199,9 +199,9 @@ Refer to the [**valid BGP addresses**](reference-remote-network-configurations#v
     - **Local BGP address**: Enter a BGP IP address that *isn't*part of your on-premises network where your CPE resides.
         - For example, if your on-premises network is 10.1.0.0/16, you can use 10.2.0.4 as your Local BGP address.
         - Enter this address as the *peer* BGP​​ IP address on your CPE.
-        - Refer to the [valid BGP addresses](reference-remote-network-configurations#valid-bgp-addresses) list for reserved values that can't be used.
+        - Refer to the [valid BGP addresses](reference-remote-network-configurations.md#valid-bgp-addresses) list for reserved values that can't be used.
 
-    ![Screenshot of the Add a link - General tab with examples in each field.](media/how-to-simulate-remote-network/virtual-network-device-link-details.png)
+    ![Screenshot of the Add a link - General tab with examples in each field.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/virtual-network-device-link-details.png)
 3. On the **Add a link - Details** tab, keep the default values unless you made a different selection previously, and select **Next**.
 4. On the **Add a link - Security** tab, enter the pre-shared key (PSK) and select **Save**. You return to the main **Create a remote network** set of tabs.
 5. On the **Traffic profiles** tab, select the appropriate traffic forwarding profile.
@@ -217,13 +217,13 @@ After you create a remote network and add a device link, you can view the config
 3. Locate and save Microsoft's public IP address `endpoint`, `asn`, and `bgpAddress` from the pane that opens.
 
     - Use these details to set up your connectivity in the next step.
-    - For more information about viewing these details, see [Configure customer premises equipment](how-to-configure-customer-premises-equipment).
+    - For more information about viewing these details, see [Configure customer premises equipment](how-to-configure-customer-premises-equipment.md).
 
-    ![Screenshot that shows the view configuration panel.](media/how-to-simulate-remote-network/view-configuration-details-panel.png)
+    ![Screenshot that shows the view configuration panel.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/view-configuration-details-panel.png)
 
 The following diagram connects the key details of these configuration details to their correlating role in the simulated remote network. A text description of the diagram follows the image.
 
-[![Diagram of the remote network configurations and where the details correlate to the network.](media/how-to-simulate-remote-network/simulate-remote-networks-diagram.png)](media/how-to-simulate-remote-network/simulate-remote-networks-diagram-expanded.png#lightbox)
+[![Diagram of the remote network configurations and where the details correlate to the network.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/simulate-remote-networks-diagram.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/simulate-remote-networks-diagram-expanded.png#lightbox)
 
 The center of the diagram depicts a resource group that contains a virtual machine connected to a virtual network. A virtual network gateway then connects to the local network gateway through a site-to-site redundant VPN connection.
 
@@ -272,7 +272,7 @@ If you select **Zone redundancy**, create two local network gateways. You have t
     - Refer to the **Local network gateway** section of the graphic in the View connectivity configuration section.
 10. Enter the **BGP peer IP address** from the `localConfigurations` section of the **View configuration** details.
 
-    ![Screenshot of the ASN and BGP fields in the local network gateway process.](media/how-to-simulate-remote-network/create-azure-local-network-gateway-bgp.png)
+    ![Screenshot of the ASN and BGP fields in the local network gateway process.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/create-azure-local-network-gateway-bgp.png)
 11. Select **Review + create** and confirm your settings.
 12. Select **Create**.
 
@@ -280,7 +280,7 @@ If you configured zone redundancy when creating device links (which provides two
 
 Go to the **Configurations** to review the details of your local network gateway.
 
-![Screenshot of the Azure portal showing configuration settings for a local network gateway.](media/how-to-simulate-remote-network/local-network-gateway-configuration.png)
+![Screenshot of the Azure portal showing configuration settings for a local network gateway.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/local-network-gateway-configuration.png)
 
 ## Create a site-to-site (S2S) VPN connection
 
@@ -300,7 +300,7 @@ Create a site-to-site VPN connection in the Azure portal. If you configured zone
 
 Repeat these steps to create another connection with second local network gateway.
 
-[![Screenshot of the Azure portal showing configuration settings for a site-to-site connection.](media/how-to-simulate-remote-network/create-site-to-site-connection.png)](media/how-to-simulate-remote-network/create-site-to-site-connection.png#lightbox)
+[![Screenshot of the Azure portal showing configuration settings for a site-to-site connection.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/create-site-to-site-connection.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/create-site-to-site-connection.png#lightbox)
 
 ## Verify connectivity
 
@@ -339,10 +339,10 @@ To avoid asymmetric routing problems with remote networks, use one of these work
 
 - Use Azure Bastion
 
-    [Azure Bastion](/en-us/azure/bastion/bastion-overview) eliminates asymmetric routing for remote management scenarios like RDP. By using Bastion, your PC connects to the Bastion service over HTTPS, and Bastion initiates the RDP session to the VM by using its private IP address. The VM responds directly to Bastion within the virtual network. Because both directions of the connection stay inside the virtual network, traffic never passes through the Global Secure Access gateway, and routing remains symmetric.
+    [Azure Bastion](https://learn.microsoft.com/en-us/azure/bastion/bastion-overview) eliminates asymmetric routing for remote management scenarios like RDP. By using Bastion, your PC connects to the Bastion service over HTTPS, and Bastion initiates the RDP session to the VM by using its private IP address. The VM responds directly to Bastion within the virtual network. Because both directions of the connection stay inside the virtual network, traffic never passes through the Global Secure Access gateway, and routing remains symmetric.
 - Use point-to-site (P2S) VPN with your VNG
 
-    If you configure a virtual network gateway (VNG) for [point-to-site (P2S) connectivity](/en-us/azure/vpn-gateway/point-to-site-about), your client device receives a private IP address from the VNG address pool by using the [Azure VPN Client](/en-us/azure/vpn-gateway/point-to-site-vpn-client-certificate-windows-azure-vpn-client). All traffic to the VM flows through the VNG tunnel and returns the same way, keeping routing symmetric.
+    If you configure a virtual network gateway (VNG) for [point-to-site (P2S) connectivity](https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about), your client device receives a private IP address from the VNG address pool by using the [Azure VPN Client](https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-vpn-client-certificate-windows-azure-vpn-client). All traffic to the VM flows through the VNG tunnel and returns the same way, keeping routing symmetric.
 
 ### Verify connectivity status
 
@@ -352,9 +352,9 @@ After you create the remote networks and connections, it might take a few minute
 2. Each of the connections shows a **Status** of **Connected** once the configuration is applied and successful.
 3. Browse to **BGP peers** under the **Monitoring** section to confirm that BGP peering is successful. Look for the peer addresses provided by Microsoft. Once the configuration is applied and successful, the **Status** shows **Connected**.
 
-[![Screenshot showing how to find the connection status for your virtual network gateway.](media/how-to-simulate-remote-network/verify-connectivity.png)](media/how-to-simulate-remote-network/verify-connectivity.png#lightbox)
+[![Screenshot showing how to find the connection status for your virtual network gateway.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/verify-connectivity.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-simulate-remote-network/verify-connectivity.png#lightbox)
 
-You can use the virtual machine you created to validate that traffic is flowing to Microsoft services. Browsing to resources in SharePoint or Exchange Online should result in traffic on your virtual network gateway. You can see this traffic by browsing to [Metrics on the virtual network gateway](/en-us/azure/vpn-gateway/monitor-vpn-gateway#analyzing-metrics) or by [Configuring packet capture for VPN gateways](/en-us/azure/vpn-gateway/packet-capture).
+You can use the virtual machine you created to validate that traffic is flowing to Microsoft services. Browsing to resources in SharePoint or Exchange Online should result in traffic on your virtual network gateway. You can see this traffic by browsing to [Metrics on the virtual network gateway](https://learn.microsoft.com/en-us/azure/vpn-gateway/monitor-vpn-gateway#analyzing-metrics) or by [Configuring packet capture for VPN gateways](https://learn.microsoft.com/en-us/azure/vpn-gateway/packet-capture).
 
 Tip
 

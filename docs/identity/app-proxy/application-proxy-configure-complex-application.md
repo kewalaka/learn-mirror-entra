@@ -45,11 +45,11 @@ Applications are often made up of multiple individual web applications. These si
 
 The following figure shows an example for complex application domain structure.
 
-![Diagram of domain structure for a complex application showing resource sharing between primary and secondary application.](media/application-proxy-configure-complex-application/complex-app-structure-1.png)
+![Diagram of domain structure for a complex application showing resource sharing between primary and secondary application.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-complex-application/complex-app-structure-1.png)
 
-With [Microsoft Entra application proxy](overview-what-is-app-proxy), you can address these challenges by using complex application publishing that is made up of multiple URLs across various domains.
+With [Microsoft Entra application proxy](overview-what-is-app-proxy.md), you can address these challenges by using complex application publishing that is made up of multiple URLs across various domains.
 
-![Diagram of a Complex application with multiple application segments definition.](media/application-proxy-configure-complex-application/complex-app-flow-1.png)
+![Diagram of a Complex application with multiple application segments definition.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-complex-application/complex-app-flow-1.png)
 
 A complex app has multiple app segments. Each app segment has an internal and external URL. One Conditional Access policy is associated with the app. Access to any of the external URLs works with preauthentication with the same set of policies. These policies are enforced for all app segments.
 
@@ -82,7 +82,7 @@ Application segments for complex applications have the following characteristics
 
 Complete the following prerequisites:
 
-- Enable application proxy and install a connector that has line of sight to your applications. See the tutorial [Add an on-premises application for remote access through application proxy](application-proxy-add-on-premises-application) to learn how to prepare your on-premises environment, install and register a connector, and test the connector.
+- Enable application proxy and install a connector that has line of sight to your applications. See the tutorial [Add an on-premises application for remote access through application proxy](application-proxy-add-on-premises-application.md) to learn how to prepare your on-premises environment, install and register a connector, and test the connector.
 
 ## Configure application segments for complex applications
 
@@ -92,19 +92,19 @@ Two application segments per complex distributed application are supported for [
 
 To publish a complex distributed app through application proxy with application segments:
 
-1. [Create a wildcard application.](application-proxy-wildcard#create-a-wildcard-application)
+1. [Create a wildcard application.](application-proxy-wildcard.md#create-a-wildcard-application)
 2. On the application proxy basic settings page, select **Add application segments**.
 
-    ![Screenshot of link to add an application segment.](media/application-proxy-configure-complex-application/add-application-segments.png)
+    ![Screenshot of link to add an application segment.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-complex-application/add-application-segments.png)
 3. On the manage and configure application segments page, select **+ Add app segment**.
 
-    ![Screenshot of Manage and configure application segment page.](media/application-proxy-configure-complex-application/add-application-segment-1.png)
+    ![Screenshot of Manage and configure application segment page.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-complex-application/add-application-segment-1.png)
 4. Enter the **Internal Url**.
 5. Select a custom domain from the **External Url** drop down the list.
-6. Add CORS Rules (optional). For more information, see [Configuring CORS Rule](/en-us/graph/api/resources/corsconfiguration_v2?view=graph-rest-beta&amp;preserve-view=true).
+6. Add CORS Rules (optional). For more information, see [Configuring CORS Rule](https://learn.microsoft.com/en-us/graph/api/resources/corsconfiguration_v2?view=graph-rest-beta&preserve-view=true).
 7. Select **Create**.
 
-    ![Screenshot of add or edit application segment context pane.](media/application-proxy-configure-complex-application/create-app-segment.png)
+    ![Screenshot of add or edit application segment context pane.](https://learn.microsoft.com/en-us/entra/identity/app-proxy/media/application-proxy-configure-complex-application/create-app-segment.png)
 8. Assign users to the application.
 
 To edit/update an application segment, select the application segment from the list on the manage and configure application segments page. Upload a certificate for the application segment's custom domain, if necessary, and update the Domain Name System (DNS) record.
@@ -142,4 +142,4 @@ If the connector group that is assigned to the Complex App isn't in the region o
 | Europe | `<yourAADTenantId>.eur.tenant.runtime.msappproxy.net` |
 | North America | `<yourAADTenantId>.nam.tenant.runtime.msappproxy.net` |
 
-For more detailed instructions for application proxy, see [Tutorial: Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application).
+For more detailed instructions for application proxy, see [Tutorial: Add an on-premises application for remote access through application proxy in Microsoft Entra ID](application-proxy-add-on-premises-application.md).

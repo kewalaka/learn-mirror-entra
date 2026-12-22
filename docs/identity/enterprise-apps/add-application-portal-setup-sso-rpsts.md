@@ -37,9 +37,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 In this article, you use the Microsoft Entra admin center to enable single sign-on (SSO) for an enterprise application which is dependent upon a relying party security token service (STS). The relying party STS supports the Security Assertion Markup Language (SAML), and can be integrated with Microsoft Entra as an enterprise application. After you configure SSO, your users can sign in to the application by using their Microsoft Entra credentials.
 
-![Diagram showing the trust relationship between an application, a relying party STS, and Microsoft Entra ID as an identity provider.](media/add-application-portal-setup-sso-rpsts/saml-topology.png)
+![Diagram showing the trust relationship between an application, a relying party STS, and Microsoft Entra ID as an identity provider.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/add-application-portal-setup-sso-rpsts/saml-topology.png)
 
-If your application will integrate directly with Microsoft Entra for single sign-on, and does not require a relying party Security Token Service (STS), then see the article [Enable single sign-on for an enterprise application](add-application-portal-setup-sso).
+If your application will integrate directly with Microsoft Entra for single sign-on, and does not require a relying party Security Token Service (STS), then see the article [Enable single sign-on for an enterprise application](add-application-portal-setup-sso.md).
 
 We recommend that you use a nonproduction environment to test the steps in this article, before configuring an application in a production tenant.
 
@@ -62,7 +62,7 @@ This tutorial assumes that there is one Microsoft Entra tenant, one relying part
 
 First, create an enterprise application in Microsoft Entra, which enables Microsoft Entra to generate SAML tokens for the relying party STS to provide to the application.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. If you have already configured an application representing the relying party STS, then enter the name of the existing application in the search box, select the application from the search results, and continue at the next section.
 4. Select **New application**.
@@ -73,7 +73,7 @@ First, create an enterprise application in Microsoft Entra, which enables Micros
 
 1. In the **Manage** section of the left menu, select **Single sign-on** to open the **Single sign-on** pane for editing.
 2. Select **SAML** to open the SSO configuration page.
-3. In the **Basic SAML configuration** box, select **Edit**. The identifier and reply URL must be set before further SAML configuration changes can be made. ![Screenshot showing the required basic SAML configuration for single sign-on for an enterprise application.](media/add-application-portal-setup-sso-rpsts/basic-saml-configuration.png)
+3. In the **Basic SAML configuration** box, select **Edit**. The identifier and reply URL must be set before further SAML configuration changes can be made. ![Screenshot showing the required basic SAML configuration for single sign-on for an enterprise application.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/add-application-portal-setup-sso-rpsts/basic-saml-configuration.png)
 4. In the Basic SAML configuration page, under **Identifier (Entity ID)**, if there's no identifier listed, select **Add identifier**. Type the identifier for the application as provided by the relying party STS. For example, the identifier may be a URL of the form `http://{hostname.domain}/adfs/services/trust`.
 5. In the Basic SAML configuration page, under **Reply URL (Assertion Consumer Service URL)**, select **Add reply URL**. Type the HTTPS URL of the relying party STS Assertion Consumer Service. For example, the URL may be of the form `https://{hostname.domain}/adfs/ls/`.
 6. Optionally, configure the **sign on**, **relay state**, or **logout** URLs, if required by the relying party STS.
@@ -81,18 +81,18 @@ First, create an enterprise application in Microsoft Entra, which enables Micros
 
 ## Download metadata and certificates from Microsoft Entra
 
-Your relying party STS may require the federation metadata from Microsoft Entra as the identity provider in order to complete the configuration. The federation metadata and associated certificates are provided in the **SAML Certificates** section of the **Basic SAML configuration** page. For more information, see [federation metadata](../../identity-platform/federation-metadata).
+Your relying party STS may require the federation metadata from Microsoft Entra as the identity provider in order to complete the configuration. The federation metadata and associated certificates are provided in the **SAML Certificates** section of the **Basic SAML configuration** page. For more information, see [federation metadata](../../identity-platform/federation-metadata.md).
 
-![Screenshot showing the SAML signing certificates and federation metadata download options for an enterprise application.](media/add-application-portal-setup-sso-rpsts/saml-certificates.png)
+![Screenshot showing the SAML signing certificates and federation metadata download options for an enterprise application.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/add-application-portal-setup-sso-rpsts/saml-certificates.png)
 
 - If your relying party STS can download federation metadata from an Internet endpoint, then copy the value next to the **App Federation Metadata Url**.
 - If your relying party STS requires a local XML file containing the federation metadata, then select **Download** next to **Federation Metadata XML**.
 - If your relying party STS requires the certificate of the identity provider, then select **Download** next to either the **Certificate (Base64)** or **Certificate (Raw)**.
-- If your relying party STS does not support federation metadata, then copy the **Login URL** and **MIcrosoft Entra Identifier** to configure your relying party STS. ![Screenshot showing the Microsoft Entra Login URL and identifier for an enterprise application.](media/add-application-portal-setup-sso-rpsts/saml-identifiers.png)
+- If your relying party STS does not support federation metadata, then copy the **Login URL** and **MIcrosoft Entra Identifier** to configure your relying party STS. ![Screenshot showing the Microsoft Entra Login URL and identifier for an enterprise application.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/add-application-portal-setup-sso-rpsts/saml-identifiers.png)
 
 ## Configure claims issued by Microsoft Entra
 
-By default, only a few attributes from Microsoft Entra users are included in the SAML token Microsoft Entra sends to the relying party STS. You can add additional claims which your applications require, and change the attribute provided in the SAML name identifier. For more information on standard claims, see [SAML token claims reference](../../identity-platform/reference-saml-tokens).
+By default, only a few attributes from Microsoft Entra users are included in the SAML token Microsoft Entra sends to the relying party STS. You can add additional claims which your applications require, and change the attribute provided in the SAML name identifier. For more information on standard claims, see [SAML token claims reference](../../identity-platform/reference-saml-tokens.md).
 
 1. In the **Attributes & Claims** box, select **Edit**.
 2. To change which Entra ID attribute is sent as the value of the Name identifier, select the row **Unique User Identifier (Name ID)**. You can change the source attribute to another Microsoft Entra built-in or extension attribute. Then select **Save**.
@@ -128,7 +128,7 @@ Next, import the federation metadata into your relying party STS. The following 
 3. You may need to also provide the certificate of Microsoft Entra to the relying party STS.
 4. When your configuration of Microsoft Entra as an identity provider is complete, confirm that:
     - The claims provider identifier is a URI of the form `https://sts.windows.net/{tenantid}`.
-    - If using the Microsoft Entra ID global service, the endpoints for SAML single sign-on are URI of the form `https://login.microsoftonline.com/{tenantid}/saml2`. For national clouds, see [Microsoft Entra authentication & national clouds](../../identity-platform/authentication-national-cloud).
+    - If using the Microsoft Entra ID global service, the endpoints for SAML single sign-on are URI of the form `https://login.microsoftonline.com/{tenantid}/saml2`. For national clouds, see [Microsoft Entra authentication & national clouds](../../identity-platform/authentication-national-cloud.md).
     - A certificate of Microsoft Entra is recognized by the relying party STS.
     - No encryption is configured.
     - The claims configured in Microsoft Entra are listed as available for claims rule mappings in your relying party STS. If you subsequently added additional claims, you may need to also add them to the configuration of the identity provider in your relying party STS.
@@ -138,15 +138,15 @@ Next, import the federation metadata into your relying party STS. The following 
 Once the claims that Microsoft Entra will send as the identity provider are known to the relying party STS, you'll need to map or transform those claims into the claims required by your application. The following steps are shown using AD FS, but another relying party STS could be used instead.
 
 1. In the claims provider trust list of your relying party STS, select the claims provider trust for Microsoft Entra, and select **Edit Claims Rules**.
-2. For each claim provided by Microsoft Entra and required by your application, select **Add Rule**. In each rule, select [**Pass through or Filter an Incoming Claim**](/en-us/windows-server/identity/ad-fs/operations/create-a-rule-to-pass-through-or-filter-an-incoming-claim), or [**Transform an Incoming Claim**](/en-us/windows-server/identity/ad-fs/operations/create-a-rule-to-transform-an-incoming-claim), based on the requirements of your application.
+2. For each claim provided by Microsoft Entra and required by your application, select **Add Rule**. In each rule, select [**Pass through or Filter an Incoming Claim**](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/create-a-rule-to-pass-through-or-filter-an-incoming-claim), or [**Transform an Incoming Claim**](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/create-a-rule-to-transform-an-incoming-claim), based on the requirements of your application.
 
 ## Test the single sign-on to your application
 
 After the application is configured in Microsoft Entra and your relying party STS, users can sign into it by authenticating to Microsoft Entra, and having a token provided by Microsoft Entra transformed by your relying party STS into the form and claims required by your application.
 
-This tutorial illustrates testing the sign-in flow using a web-based application which implements the relying party initiated single sign-on pattern. For more information, see [Single sign-on SAML protocol](../../identity-platform/single-sign-on-saml-protocol).
+This tutorial illustrates testing the sign-in flow using a web-based application which implements the relying party initiated single sign-on pattern. For more information, see [Single sign-on SAML protocol](../../identity-platform/single-sign-on-saml-protocol.md).
 
-![Diagram showing the web browser redirects between an application, a relying party STS, and Microsoft Entra ID as an identity provider.](media/add-application-portal-setup-sso-rpsts/saml-redirects.png)
+![Diagram showing the web browser redirects between an application, a relying party STS, and Microsoft Entra ID as an identity provider.](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/media/add-application-portal-setup-sso-rpsts/saml-redirects.png)
 
 1. In a web browser private browsing session, connect to the application and initiate the login process. The application redirects the web browser to the relying party STS, and the relying party STS determines the identity providers which can provide appropriate claims.
 2. In the relying party STS, if prompted, select the Microsoft Entra identity provider. The relying party STS redirects the web browser to the Microsoft Entra login endpoint, `https://login.microsoftonline.com` if using the Microsoft Entra ID global service.
@@ -156,5 +156,5 @@ This tutorial illustrates testing the sign-in flow using a web-based application
 ## Complete configuration
 
 1. After testing the initial sign-on configuration, you'll need to ensure that your relying party STS stays up to date as new certificates are added to Microsoft Entra. Some relying party STS may have a built-in process to monitor the federation metadata of the identity provider.
-2. This tutorial illustrated configuring single sign-in. Your relying party STS may also support SAML single sign-out. For more information on this capability, see [Single Sign-Out SAML Protocol](../../identity-platform/single-sign-out-saml-protocol).
-3. You can remove the assignment of the test user to the application. You can use other features such as dynamic groups or entitlement management to assign users to the application. For more information, see [Quickstart: Create and assign a user account](add-application-portal-assign-users).
+2. This tutorial illustrated configuring single sign-in. Your relying party STS may also support SAML single sign-out. For more information on this capability, see [Single Sign-Out SAML Protocol](../../identity-platform/single-sign-out-saml-protocol.md).
+3. You can remove the assignment of the test user to the application. You can use other features such as dynamic groups or entitlement management to assign users to the application. For more information, see [Quickstart: Create and assign a user account](add-application-portal-assign-users.md).

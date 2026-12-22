@@ -84,4 +84,4 @@ Review SMS and voice volume in your provider's usage reports. A sudden increase 
 | Issue | Contact |
 | --- | --- |
 | Fraud, provider account restrictions, delivery, or charges | Your telephony provider. For CYOT, find contact details in the provider's [Microsoft Security Store](https://securitystore.microsoft.com/) listing. For BYOT, use the support details supplied directly by your provider. |
-| Microsoft Entra authentication, code validation, or the handoff to your endpoint | Microsoft Support. See [Find help and get support for Microsoft Entra](/en-us/entra/fundamentals/how-to-get-support). |
+| Microsoft Entra authentication, code validation, or the handoff to your endpoint | Microsoft Support. See [Find help and get support for Microsoft Entra](../../fundamentals/how-to-get-support.md). |

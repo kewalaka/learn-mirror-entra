@@ -36,11 +36,11 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # About B2B Invitations - Microsoft Entra External ID
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](media/common/applies-to-yes.png) Workforce tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ([learn more](tenant-configurations.md))
 
-Invitation emails are key to welcoming partners as Microsoft Entra B2B collaboration users. Although [not mandatory](redemption-experience#redemption-process-through-a-direct-link), these emails give essential information to help recipients decide whether to accept your invitation. They include a link for quick access to your resources later.
+Invitation emails are key to welcoming partners as Microsoft Entra B2B collaboration users. Although [not mandatory](redemption-experience.md#redemption-process-through-a-direct-link), these emails give essential information to help recipients decide whether to accept your invitation. They include a link for quick access to your resources later.
 
-![Screenshot of the B2B invitation email.](media/invitation-email-elements/invitation-email.png)
+![Screenshot of the B2B invitation email.](https://learn.microsoft.com/en-us/entra/external-id/media/invitation-email-elements/invitation-email.png)
 
 ## Explaining the email
 
@@ -58,7 +58,7 @@ Before December 2025, invitations originate from Microsoft Invitations invites@m
 
 Note
 
-For the Azure service operated by [21Vianet in China](/en-us/azure/china/), the sender address is `<primary domain>.partner.onmschina.cn`. For [Microsoft Entra ID for government](/en-us/azure/azure-government/), the sender address is `<primary domain>.onmicrosoft.us`.
+For the Azure service operated by [21Vianet in China](https://learn.microsoft.com/en-us/azure/china/), the sender address is `<primary domain>.partner.onmschina.cn`. For [Microsoft Entra ID for government](https://learn.microsoft.com/en-us/azure/azure-government/), the sender address is `<primary domain>.onmicrosoft.us`.
 
 ### Reply To
 
@@ -68,32 +68,32 @@ The reply-to email is set to the inviter's email when available, so that replyin
 
 The email starts with a brief phishing warning, advising users to accept only expected invitations. It's good practice to let partners know in advance to expect your invitation.
 
-![Screenshot of the phishing warning in the email.](media/invitation-email-elements/phishing-warning.png)
+![Screenshot of the phishing warning in the email.](https://learn.microsoft.com/en-us/entra/external-id/media/invitation-email-elements/phishing-warning.png)
 
 ### Inviter's information and invitation message
 
-The email includes the name and primary domain associated with the organization sending the invitation. This information should help the invitee make an informed decision about accepting the invitation. The inviter can include a message as part of their invitation to the [directory, group, or app](add-users-administrator), or when they [use the invitation API](customize-invitation-api). The message is highlighted in the main section of the email. The inviter's name and profile image are included if available. The message itself is a text area, so for security reasons, it doesn't process HTML tags.
+The email includes the name and primary domain associated with the organization sending the invitation. This information should help the invitee make an informed decision about accepting the invitation. The inviter can include a message as part of their invitation to the [directory, group, or app](add-users-administrator.md), or when they [use the invitation API](customize-invitation-api.md). The message is highlighted in the main section of the email. The inviter's name and profile image are included if available. The message itself is a text area, so for security reasons, it doesn't process HTML tags.
 
-![Screenshot of the invitation message in the email.](media/invitation-email-elements/invitation-message-inviters-info.png)
+![Screenshot of the invitation message in the email.](https://learn.microsoft.com/en-us/entra/external-id/media/invitation-email-elements/invitation-message-inviters-info.png)
 
 ### Accept invitation button or link and redirect URL
 
 The next section of the email shows where the invitee is redirected after accepting the invitation, along with a button or link to proceed. In the future, the invitee can always use this link to return to your resources directly.
 
-![Screenshot of the accept button and redirect URL in the email.](media/invitation-email-elements/accept-button.png)
+![Screenshot of the accept button and redirect URL in the email.](https://learn.microsoft.com/en-us/entra/external-id/media/invitation-email-elements/accept-button.png)
 
 ### Footer section
 
-The footer provides additional details about the invitation. If the organization [configured a privacy statement](../fundamentals/properties-area), the link to the statement is displayed here. Otherwise, a note indicates the organization's privacy statement isn't available.
+The footer provides additional details about the invitation. If the organization [configured a privacy statement](../fundamentals/properties-area.md), the link to the statement is displayed here. Otherwise, a note indicates the organization's privacy statement isn't available.
 
-![Screenshot showing the footer section in the email.](media/invitation-email-elements/footer-section.png)
+![Screenshot showing the footer section in the email.](https://learn.microsoft.com/en-us/entra/external-id/media/invitation-email-elements/footer-section.png)
 
 ## How the language is determined
 
 The following settings determine the language presented to the guest user in the invitation email. The settings are listed in order of precedence. If you don't configure a setting, the next one in the list determines the language.
 
-- The **messageLanguage** property of the [invitedUserMessageInfo](/en-us/graph/api/resources/invitedusermessageinfo) object of the [Create invitation API](/en-us/graph/api/invitation-post)
-- The **preferredLanguage** property specified in the guest's [user object](/en-us/graph/api/resources/user)
+- The **messageLanguage** property of the [invitedUserMessageInfo](https://learn.microsoft.com/en-us/graph/api/resources/invitedusermessageinfo) object of the [Create invitation API](https://learn.microsoft.com/en-us/graph/api/invitation-post)
+- The **preferredLanguage** property specified in the guest's [user object](https://learn.microsoft.com/en-us/graph/api/resources/user)
 - The **Notification language** set in the properties of the guest user's home tenant (for Microsoft Entra tenants only)
 - The **Notification language** set in the properties of the resource tenant
 
@@ -114,7 +114,7 @@ MOERA domains (`.onmicrosoft.com`) are **strongly discouraged** for sending invi
 - MOERA domains are subject to [throttling limits](https://techcommunity.microsoft.com/blog/exchange/limiting-onmicrosoft-domain-usage-for-sending-emails/4292065).
 - Emails sent from MOERA domains have a high likelihood of being filtered as spam.
 
-To avoid these issues, [set a verified custom domain as the default domain for your tenant](/en-us/microsoft-365/admin/setup/add-domain).
+To avoid these issues, [set a verified custom domain as the default domain for your tenant](https://learn.microsoft.com/en-us/microsoft-365/admin/setup/add-domain).
 
 ### DNS configuration (SPF, DKIM, DMARC)
 
@@ -122,8 +122,8 @@ Email authentication records must be configured in DNS based on how your organiz
 
 - **Outbound mail goes directly through Exchange Online** — Configure SPF, DKIM, and DMARC based on Microsoft 365 settings:
 
-    - [Add DNS records to connect your domain](/en-us/microsoft-365/admin/get-started/add-domain)
-    - [Set up SPF, DKIM, and DMARC](/en-us/defender-office-365/email-authentication-about)
+    - [Add DNS records to connect your domain](https://learn.microsoft.com/en-us/microsoft-365/admin/get-started/add-domain)
+    - [Set up SPF, DKIM, and DMARC](https://learn.microsoft.com/en-us/defender-office-365/email-authentication-about)
 - **Outbound mail routes through a third-party gateway** (for example, Proofpoint or Mimecast) — Configure SPF, DKIM, and DMARC based on your third-party provider's requirements, not Microsoft 365. Your SPF record should authorize your provider's sending IPs, and DKIM signing is handled by your provider's infrastructure.
 
 Important

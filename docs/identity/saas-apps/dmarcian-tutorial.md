@@ -47,9 +47,9 @@ The scenario outlined in this article assumes that you already have the followin
 
 - A Microsoft Entra user account with an active subscription. If you don't already have one, you can [Create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
 - One of the following roles:
-    - [Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#application-administrator)
-    - [Cloud Application Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#cloud-application-administrator)
-    - [Application Owner](/en-us/entra/fundamentals/users-default-permissions#owned-enterprise-applications).
+    - [Application Administrator](../role-based-access-control/permissions-reference.md#application-administrator)
+    - [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator)
+    - [Application Owner](../../fundamentals/users-default-permissions.md#owned-enterprise-applications).
 
 - dmarcian single sign-on (SSO) enabled subscription.
 
@@ -63,12 +63,12 @@ In this article, you configure and test Microsoft Entra SSO in a test environmen
 
 To configure the integration of dmarcian into Microsoft Entra ID, you need to add dmarcian from the gallery to your list of managed SaaS apps.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **New application**.
 3. In the **Add from the gallery** section, type **dmarcian** in the search box.
 4. Select **dmarcian** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
 
-Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
+Alternatively, you can also use the [Enterprise App Configuration Wizard](https://portal.office.com/AdminPortal/home?Q=Docs#/azureadappintegration). In this wizard, you can add an application to your tenant, add users/groups to the app, assign roles, and walk through the SSO configuration as well. [Learn more about Microsoft 365 wizards](https://learn.microsoft.com/en-us/microsoft-365/admin/misc/azure-ad-setup-guides).
 
 ## Configure and test Microsoft Entra SSO for dmarcian
 
@@ -87,10 +87,10 @@ To configure and test Microsoft Entra SSO with dmarcian, perform the following s
 
 Follow these steps to enable Microsoft Entra SSO.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **dmarcian** application integration page, find the **Manage** section and select **Single sign-on**.
 3. On the **Select a Single sign-on method** page, select **SAML**.
-4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings. ![Edit Basic SAML Configuration](common/edit-urls.png)
+4. On the **Set up Single Sign-On with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings. ![Edit Basic SAML Configuration](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/edit-urls.png)
 5. On the **Basic SAML Configuration** section, If you wish to configure the application in **IDP** initiated mode, perform the following steps:
 
     1. In the **Identifier** text box, type a URL using the following pattern:
@@ -131,21 +131,21 @@ Follow these steps to enable Microsoft Entra SSO.
     These values aren't real. You update these values with the actual Identifier, Reply URL and Sign-On URL which is explained later in the article.
 7. On the **Set up Single Sign-On with SAML** page, In the **SAML Signing Certificate** section, select copy button to copy **App Federation Metadata Url**, open it in a new browser tab, download the content of the page as an XML file and save it on your computer.
 
-    ![Screenshot of the Certificate download link.](common/copy-metadataurl.png)
+    ![Screenshot of the Certificate download link.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/common/copy-metadataurl.png)
 
 ### Create and assign Microsoft Entra test user
 
-Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users) quickstart to create a test user account called B.Simon.
+Follow the guidelines in the [create and assign a user account](../enterprise-apps/add-application-portal-assign-users.md) quickstart to create a test user account called B.Simon.
 
 ## Configure dmarcian SSO
 
 1. In a different web browser window, sign in to your dmarcian company site as an administrator
 2. Click on the ⚙️ **Cog icon** in the top-right corner and select **Preferences**.
-![Screenshot of the Preferences Menu.](media/dmarcian-tutorial/preferences.png)
+![Screenshot of the Preferences Menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dmarcian-tutorial/preferences.png)
 3. Click on the **SSO** tab.
-![Screenshot of the SSO tab.](media/dmarcian-tutorial/sso-tab.png)
+![Screenshot of the SSO tab.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dmarcian-tutorial/sso-tab.png)
 4. Set the status to **Enabled** if it is not already set and perform the following steps:
-![Screenshot of the Configuration Form.](media/dmarcian-tutorial/configuration.png)
+![Screenshot of the Configuration Form.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dmarcian-tutorial/configuration.png)
     1. Under **Add dmarcian to your Identity Provider** section, click on the **Copy Icon** to copy the **Assertion Consumer Service URL** for your instance and paste it in **Reply URL** textbox in **Basic SAML Configuration section** on Azure portal.
     2. Under **Add dmarcian to your Identity Provider** section, click on the **Copy Icon** to copy the **Entity ID** for your instance and paste it in **Identifier** textbox in **Basic SAML Configuration section** on Azure portal.
     3. Under **Set up Authentication** section, under **Identity Provider Metadata**, click on the "Upload File" button to upload the XML file which you downloaded from the **App Federation Metadata Url**.
@@ -166,12 +166,12 @@ To enable Microsoft Entra users to sign in to dmarcian, they must be provisioned
 
 1. Sign in to dmarcian as a Security Administrator.
 2. Click on the ⚙️ **Cog icon** in the top-right corner and select **Manage Users**.
-![Screenshot of the Manage Users Menu.](media/dmarcian-tutorial/manage-users.png)
+![Screenshot of the Manage Users Menu.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dmarcian-tutorial/manage-users.png)
 3. Click on the **+ Add New Users** button.
-![Screenshot of the add users button.](media/dmarcian-tutorial/add-new-users.png)
+![Screenshot of the add users button.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dmarcian-tutorial/add-new-users.png)
 4. In the **Add New Users** pop-up, perform the following steps:
 
-    ![Screenshot showing the new user.](media/dmarcian-tutorial/new-users-popup.png)
+    ![Screenshot showing the new user.](https://learn.microsoft.com/en-us/entra/identity/saas-apps/media/dmarcian-tutorial/new-users-popup.png)
 
     1. In the **New User Email** textbox, enter the email of the user, such as `email@domain.com` and press **Enter**.
     2. Optionally, you can change the user's permissions and domain group access.

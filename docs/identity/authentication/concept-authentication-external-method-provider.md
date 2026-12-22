@@ -117,7 +117,7 @@ You need admin consent for the application in the tenant that uses the external 
 
 ### Configure optional claims
 
-A provider can configure more claims by using [optional claims for `id_token`](/en-us/entra/identity-platform/optional-claims).
+A provider can configure more claims by using [optional claims for `id_token`](../../identity-platform/optional-claims.md).
 
 Note
 
@@ -135,7 +135,7 @@ Each provider has one entry in the list object of the policy. Each entry needs t
 
 To set the MFA requirement for user sign-in, users with the Conditional Access Administrator role can create a policy with the Require MFA grant. External MFA methods aren't currently supported with authentication strengths.
 
-Learn more about [how to add an external MFA method](how-to-authentication-external-method-manage) in the Microsoft Entra admin center.
+Learn more about [how to add an external MFA method](how-to-authentication-external-method-manage.md) in the Microsoft Entra admin center.
 
 ## Microsoft Entra ID interaction with provider
 
@@ -242,7 +242,7 @@ This cache is refreshed every 24 hours. We recommend that providers follow these
 2. Keep signing in with **Existing Cert** until the Microsoft Entra ID cache is refreshed, expired, or updated (every 2 days).
 3. Switch to signing in with **New Cert**.
 
-We don't publish schedules for key rollovers. The dependent service must be prepared to handle both immediate and periodic rollovers. We suggest using a dedicated library built for this purpose, like [`azure-activedirectory-identitymodel-extensions-for-dotnet`](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet). For more information, see [Signing key rollover in Microsoft Entra ID](/en-us/azure/active-directory/develop/active-directory-signing-key-rollover).
+We don't publish schedules for key rollovers. The dependent service must be prepared to handle both immediate and periodic rollovers. We suggest using a dedicated library built for this purpose, like [`azure-activedirectory-identitymodel-extensions-for-dotnet`](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet). For more information, see [Signing key rollover in Microsoft Entra ID](https://learn.microsoft.com/en-us/azure/active-directory/develop/active-directory-signing-key-rollover).
 
 #### Discovery of Microsoft Entra ID metadata
 
@@ -258,7 +258,7 @@ You can use the public key identifier from the token ([the "kid" from JSON Web S
 
 #### Validating tokens issued by Microsoft Entra ID
 
-For information about how to validate the tokens issued by Microsoft Entra ID, see [Validate an ID token](/en-us/entra/identity-platform/id-tokens#validating-an-id_token). There are no special steps for the consumers of our discovery metadata.
+For information about how to validate the tokens issued by Microsoft Entra ID, see [Validate an ID token](../../identity-platform/id-tokens.md#validating-an-id_token). There are no special steps for the consumers of our discovery metadata.
 
 You can find all the details on token validation in Microsoft's [token validation library](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki). You can also ascertain these details by browsing the source code. For a sample, see [Azure Samples](https://github.com/Azure-Samples/active-directory-dotnet-webapi-manual-jwt-validation).
 
@@ -346,7 +346,7 @@ To prevent the token from being used for anything other than a hint, it's issued
 
 #### Optional claims from Microsoft Entra ID
 
-If a provider needs optional claims from Microsoft Entra ID, you can configure the following optional claims for `id_token`: `given_name`, `family_name`, `preferred_username`, `upn`. For more information, see [Optional claims](/en-us/azure/active-directory/develop/optional-claims).
+If a provider needs optional claims from Microsoft Entra ID, you can configure the following optional claims for `id_token`: `given_name`, `family_name`, `preferred_username`, `upn`. For more information, see [Optional claims](https://learn.microsoft.com/en-us/azure/active-directory/develop/optional-claims).
 
 #### Recommended use of claims
 
@@ -409,7 +409,7 @@ We suggest that external identity providers complete the following items. The li
     - Ensure that the `redirect_uri` is published as described in Microsoft Entra ID call to the external identity provider.
     - Ensure that the configured discovery URL uses HTTPS and ends with `/.well-known/openid-configuration`. Also ensure that it doesn't include query parameters or fragment identifiers. Make sure that the issuer value matches the discovery document exactly.
     - Ensure that the `client_id` has a value assigned to Microsoft Entra ID, such as `ABCD`.
-    - The provider should first [validate](/en-us/entra/identity-platform/id-tokens#validating-an-id_token) the `id_token_hint` that Microsoft Entra ID presents to it.
+    - The provider should first [validate](../../identity-platform/id-tokens.md#validating-an-id_token) the `id_token_hint` that Microsoft Entra ID presents to it.
 - From the claims in the `id_token_hint`:
 
     - (Optional) Make a call to [Microsoft Graph](https://graph.microsoft.com/) to fetch other details about this user. The `oid` and `tid` claims in `id_token_hint` are useful in this regard. For details about the claims provided in `id_token_hint`, see Default `id_token_hint` claims.

@@ -33,13 +33,13 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Microsoft identity platform app types and authentication flows - Microsoft identity platform
 
-The Microsoft identity platform supports authentication for different kinds of modern application architectures. All of the architectures are based on the industry-standard protocols [OAuth 2.0 and OpenID Connect](v2-protocols). By using the [authentication libraries for the Microsoft identity platform](reference-v2-libraries), applications authenticate identities and acquire tokens to access protected APIs.
+The Microsoft identity platform supports authentication for different kinds of modern application architectures. All of the architectures are based on the industry-standard protocols [OAuth 2.0 and OpenID Connect](v2-protocols.md). By using the [authentication libraries for the Microsoft identity platform](reference-v2-libraries.md), applications authenticate identities and acquire tokens to access protected APIs.
 
 This article describes authentication flows and the application scenarios that they're used in.
 
 ## Application categories
 
-[Security tokens](security-tokens) can be acquired from several types of applications, including:
+[Security tokens](security-tokens.md) can be acquired from several types of applications, including:
 
 - Web apps
 - Mobile apps
@@ -54,18 +54,18 @@ The following sections describe the categories of applications.
 
 Authentication scenarios involve two activities:
 
-- **Acquiring security tokens for a protected web API**: We recommend that you use the [Microsoft Authentication Library (MSAL)](msal-overview), developed and supported by Microsoft.
-- **Protecting a web API or a web app**: One challenge of protecting these resources is validating the security token. On some platforms, Microsoft offers [middleware libraries](reference-v2-libraries).
+- **Acquiring security tokens for a protected web API**: We recommend that you use the [Microsoft Authentication Library (MSAL)](msal-overview.md), developed and supported by Microsoft.
+- **Protecting a web API or a web app**: One challenge of protecting these resources is validating the security token. On some platforms, Microsoft offers [middleware libraries](reference-v2-libraries.md).
 
 ### With users or without users
 
 Most authentication scenarios acquire tokens on behalf of signed-in users.
 
-![Scenarios with users](media/scenarios/scenarios-with-users.svg)
+![Scenarios with users](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/scenarios-with-users.svg)
 
 However, there are also daemon apps. In these scenarios, applications acquire tokens on behalf of themselves with no user.
 
-![Scenarios with daemon apps](media/scenarios/daemon-app.svg)
+![Scenarios with daemon apps](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/daemon-app.svg)
 
 ### Single-page, public client, and confidential client applications
 
@@ -87,7 +87,7 @@ Security tokens can be acquired by multiple types of applications. These applica
 
 The available authentication flows differ depending on the sign-in audience. Some flows are available only for work or school accounts. Others are available both for work or school accounts and for personal Microsoft accounts.
 
-For more information, see [Supported account types](v2-supported-account-types#account-type-support-in-authentication-flows).
+For more information, see [Supported account types](v2-supported-account-types.md#account-type-support-in-authentication-flows).
 
 ## Application types
 
@@ -111,64 +111,64 @@ Single-page applications differ from traditional server-side web apps in terms o
 
 | MSAL.js (2.x) | MSAL.js (1.x) |
 | --- | --- |
-| ![A single-page application auth](media/scenarios/spa-app-auth.svg) | ![A single-page application implicit](media/scenarios/spa-app.svg) |
+| ![A single-page application auth](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/spa-app-auth.svg) | ![A single-page application implicit](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/spa-app.svg) |
 
 ### Web app that signs in a user
 
-![A web app that signs in a user](media/scenarios/scenario-webapp-signs-in-users.svg)
+![A web app that signs in a user](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/scenario-webapp-signs-in-users.svg)
 
 To help protect a web app that signs in a user:
 
 - If you develop in .NET, you use ASP.NET or ASP.NET Core with the ASP.NET OpenID Connect middleware. Protecting a resource involves validating the security token, which is done by the [IdentityModel extensions for .NET](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki) and not MSAL libraries.
 - If you develop in Node.js, you use [MSAL Node](https://github.com/AzureAD/microsoft-authentication-library-for-js/tree/dev/lib/msal-node).
 
-For more information, see [Sign in users in a sample web app](quickstart-web-app-sign-in).
+For more information, see [Sign in users in a sample web app](quickstart-web-app-sign-in.md).
 
 ### Web app that signs in a user and calls a web API on behalf of the user
 
-![A web app calling web APIs](media/scenarios/web-app.svg)
+![A web app calling web APIs](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/web-app.svg)
 
 To call a web API from a web app on behalf of a user, use the authorization code flow and store the acquired tokens in the token cache. When needed, MSAL refreshes tokens and the controller silently acquires tokens from the cache.
 
-For more information, see [Web app that calls web APIs](scenario-web-app-call-api-app-configuration).
+For more information, see [Web app that calls web APIs](scenario-web-app-call-api-app-configuration.md).
 
 ### Desktop app that calls a web API on behalf of a signed-in user
 
 For a desktop app to call a web API that signs in users, use the interactive token-acquisition methods of MSAL. With these interactive methods, you can control the sign-in UI experience. MSAL uses a web browser for this interaction.
 
-![A desktop app calling a web API](media/scenarios/desktop-app.svg)
+![A desktop app calling a web API](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/desktop-app.svg)
 
 There's another possibility for Windows-hosted applications on computers joined either to a Windows domain or by Microsoft Entra ID. These applications can silently acquire a token by using [integrated Windows authentication](https://aka.ms/msal-net-iwa).
 
-Applications running on a device without a browser can still call an API on behalf of a user. To authenticate, the user must sign in on another device that has a web browser. This scenario requires that you use the [device code flow](v2-oauth2-device-code).
+Applications running on a device without a browser can still call an API on behalf of a user. To authenticate, the user must sign in on another device that has a web browser. This scenario requires that you use the [device code flow](v2-oauth2-device-code.md).
 
-![Device code flow](media/scenarios/device-code-flow-app.svg)
+![Device code flow](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/device-code-flow-app.svg)
 
-Though we don't recommend that you use it, the [username/password flow](scenario-desktop-acquire-token-username-password) is available in public client applications. This flow is still needed in some scenarios like DevOps.
+Though we don't recommend that you use it, the [username/password flow](scenario-desktop-acquire-token-username-password.md) is available in public client applications. This flow is still needed in some scenarios like DevOps.
 
 Using the username/password flow constrains your applications and is no longer considered secure. For instance, applications can't sign in a user who needs to use multifactor authentication or the Conditional Access tool in Microsoft Entra ID. Your applications also don't benefit from single sign-on. Authentication with the username/password flow goes against the principles of modern authentication and is provided only for legacy reasons.
 
-In desktop apps, if you want the token cache to persist, you can customize the [token cache serialization](/en-us/entra/msal/dotnet/how-to/token-cache-serialization). By implementing dual token cache serialization, you can use backward-compatible and forward-compatible token caches.
+In desktop apps, if you want the token cache to persist, you can customize the [token cache serialization](https://learn.microsoft.com/en-us/entra/msal/dotnet/how-to/token-cache-serialization). By implementing dual token cache serialization, you can use backward-compatible and forward-compatible token caches.
 
-For more information, see [Desktop app that calls web APIs](scenario-desktop-app-configuration).
+For more information, see [Desktop app that calls web APIs](scenario-desktop-app-configuration.md).
 
 ### Mobile app that calls a web API on behalf of an interactive user
 
 Similar to a desktop app, a mobile app calls the interactive token-acquisition methods of MSAL to acquire a token for calling a web API.
 
-![A mobile app calling a web API](media/scenarios/mobile-app.svg)
+![A mobile app calling a web API](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/mobile-app.svg)
 
 MSAL iOS and MSAL Android use the system web browser by default. However, you can direct them to use the embedded web view instead. There are specificities that depend on the mobile platform: iOS, or Android.
 
 Some scenarios, like those that involve Conditional Access related to a device ID or a device enrollment, require a broker to be installed on the device. Examples of brokers are Microsoft Company Portal on Android and Microsoft Authenticator on Android and iOS.
 
-For more information, see [Mobile app that calls web APIs](scenario-mobile-app-configuration).
+For more information, see [Mobile app that calls web APIs](scenario-mobile-app-configuration.md).
 
 Note
 
-A mobile app that uses MSAL iOS or MSAL Android can have app protection policies applied to it. For instance, the policies might prevent a user from copying protected text. The mobile app is managed by Intune and is recognized by Intune as a managed app. For more information, see [Microsoft Intune App SDK overview](/en-us/mem/intune/developer/app-sdk).
+A mobile app that uses MSAL iOS or MSAL Android can have app protection policies applied to it. For instance, the policies might prevent a user from copying protected text. The mobile app is managed by Intune and is recognized by Intune as a managed app. For more information, see [Microsoft Intune App SDK overview](https://learn.microsoft.com/en-us/mem/intune/developer/app-sdk).
 
-The [Intune App SDK](/en-us/mem/intune/developer/app-sdk-get-started) is separate from MSAL libraries and interacts with Microsoft Entra ID on its own.
+The [Intune App SDK](https://learn.microsoft.com/en-us/mem/intune/developer/app-sdk-get-started) is separate from MSAL libraries and interacts with Microsoft Entra ID on its own.
 
 ### Protected web API
 
@@ -176,46 +176,46 @@ You can use the Microsoft identity platform endpoint to secure web services like
 
 If you want to protect your ASP.NET or ASP.NET Core web API, validate the access token. For this validation, you use the ASP.NET JWT middleware. The validation is done by the [IdentityModel extensions for .NET](https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/wiki) library and not by MSAL.NET.
 
-For more information, see [Protected web API](scenario-protected-web-api-expose-scopes).
+For more information, see [Protected web API](scenario-protected-web-api-expose-scopes.md).
 
 ### Web API that calls another web API on behalf of a user
 
 For your protected web API to call another web API on behalf of a user, your app needs to acquire a token for the downstream web API. Such calls are sometimes referred to as *service-to-service* calls. Web APIs that call other web APIs need to provide custom cache serialization.
 
-![A web API calling another web API](media/scenarios/web-api.svg)
+![A web API calling another web API](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/web-api.svg)
 
-For more information, see [Web API that calls web APIs](scenario-web-api-call-api-app-configuration).
+For more information, see [Web API that calls web APIs](scenario-web-api-call-api-app-configuration.md).
 
 ### Daemon app that calls a web API in the daemon's name
 
 Apps that have long-running processes or that operate without user interaction also need a way to access secure web APIs. Such an app can authenticate and get tokens by using the app's identity. The app proves its identity by using a client secret or certificate.
 
-You can write such daemon apps that acquire a token for the calling app by using the [client credential](scenario-daemon-acquire-token#acquiretokenforclient-api) acquisition methods in MSAL. These methods require a client secret that you add to the app registration in Microsoft Entra ID. The app then shares the secret with the called daemon. Examples of such secrets include application passwords, certificate assertion, and client assertion.
+You can write such daemon apps that acquire a token for the calling app by using the [client credential](scenario-daemon-acquire-token.md#acquiretokenforclient-api) acquisition methods in MSAL. These methods require a client secret that you add to the app registration in Microsoft Entra ID. The app then shares the secret with the called daemon. Examples of such secrets include application passwords, certificate assertion, and client assertion.
 
-![A daemon app called by other apps and APIs](media/scenarios/daemon-app.svg)
+![A daemon app called by other apps and APIs](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/daemon-app.svg)
 
-For more information, see [Daemon application that calls web APIs](scenario-daemon-app-configuration).
+For more information, see [Daemon application that calls web APIs](scenario-daemon-app-configuration.md).
 
 ## Scenarios and supported authentication flows
 
 You use authentication flows to implement the application scenarios that are requesting tokens. There isn't a one-to-one mapping between application scenarios and authentication flows.
 
-Scenarios that involve acquiring tokens also map to OAuth 2.0 authentication flows. For more information, see [OAuth 2.0 and OpenID Connect protocols on the Microsoft identity platform](v2-protocols).
+Scenarios that involve acquiring tokens also map to OAuth 2.0 authentication flows. For more information, see [OAuth 2.0 and OpenID Connect protocols on the Microsoft identity platform](v2-protocols.md).
 
 | Scenario | Detailed scenario walk-through | OAuth 2.0 flow and grant | Audience |
 | --- | --- | --- | --- |
-| [![Single-Page App with Auth code](media/scenarios/spa-app-auth.svg)](scenario-spa-app-configuration) | [Single-page app](scenario-spa-app-configuration) | [Authorization code](v2-oauth2-auth-code-flow) with PKCE | Work or school accounts, personal accounts, and Azure Active Directory B2C (Azure AD B2C) |
-| [![Single-Page App with Implicit](media/scenarios/spa-app.svg)](scenario-spa-app-configuration) | [Single-page app](scenario-spa-app-configuration) | [Implicit](v2-oauth2-implicit-grant-flow) | Work or school accounts, personal accounts, and Azure Active Directory B2C (Azure AD B2C) |
-| [![Web app that signs in users](media/scenarios/scenario-webapp-signs-in-users.svg)](quickstart-web-app-sign-in) | [Web app that signs in users](quickstart-web-app-sign-in) | [Authorization code](v2-oauth2-auth-code-flow) | Work or school accounts, personal accounts, and Azure AD B2C |
-| [![Web app that calls web APIs](media/scenarios/web-app.svg)](scenario-web-app-call-api-app-configuration) | [Web app that calls web APIs](scenario-web-app-call-api-app-configuration) | [Authorization code](v2-oauth2-auth-code-flow) | Work or school accounts, personal accounts, and Azure AD B2C |
-| [![Desktop app that calls web APIs](media/scenarios/desktop-app.svg)](scenario-desktop-app-configuration) | [Desktop app that calls web APIs](scenario-desktop-app-configuration) | Interactive by using [authorization code](v2-oauth2-auth-code-flow) with PKCE | Work or school accounts, personal accounts, and Azure AD B2C |
+| [![Single-Page App with Auth code](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/spa-app-auth.svg)](scenario-spa-app-configuration.md) | [Single-page app](scenario-spa-app-configuration.md) | [Authorization code](v2-oauth2-auth-code-flow.md) with PKCE | Work or school accounts, personal accounts, and Azure Active Directory B2C (Azure AD B2C) |
+| [![Single-Page App with Implicit](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/spa-app.svg)](scenario-spa-app-configuration.md) | [Single-page app](scenario-spa-app-configuration.md) | [Implicit](v2-oauth2-implicit-grant-flow.md) | Work or school accounts, personal accounts, and Azure Active Directory B2C (Azure AD B2C) |
+| [![Web app that signs in users](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/scenario-webapp-signs-in-users.svg)](quickstart-web-app-sign-in.md) | [Web app that signs in users](quickstart-web-app-sign-in.md) | [Authorization code](v2-oauth2-auth-code-flow.md) | Work or school accounts, personal accounts, and Azure AD B2C |
+| [![Web app that calls web APIs](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/web-app.svg)](scenario-web-app-call-api-app-configuration.md) | [Web app that calls web APIs](scenario-web-app-call-api-app-configuration.md) | [Authorization code](v2-oauth2-auth-code-flow.md) | Work or school accounts, personal accounts, and Azure AD B2C |
+| [![Desktop app that calls web APIs](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/desktop-app.svg)](scenario-desktop-app-configuration.md) | [Desktop app that calls web APIs](scenario-desktop-app-configuration.md) | Interactive by using [authorization code](v2-oauth2-auth-code-flow.md) with PKCE | Work or school accounts, personal accounts, and Azure AD B2C |
 |  |  | Integrated Windows authentication | Work or school accounts |
-|  |  | [Resource owner password](v2-oauth-ropc) | Work or school accounts and Azure AD B2C |
-| [![Browserless application](media/scenarios/device-code-flow-app.svg)](scenario-desktop-acquire-token-device-code-flow) | [Browserless app](scenario-desktop-acquire-token-device-code-flow) | [Device code](v2-oauth2-device-code) | Work or school accounts, personal accounts, but not Azure AD B2C |
-| [![Mobile app that calls web APIs](media/scenarios/mobile-app.svg)](scenario-mobile-app-configuration) | [Mobile app that calls web APIs](scenario-mobile-app-configuration) | Interactive by using [authorization code](v2-oauth2-auth-code-flow) with PKCE | Work or school accounts, personal accounts, and Azure AD B2C |
-|  |  | [Resource owner password](v2-oauth-ropc) | Work or school accounts and Azure AD B2C |
-| [![Daemon app that calls web APIs](media/scenarios/daemon-app.svg)](scenario-daemon-app-configuration) | [Daemon app that calls web APIs](scenario-daemon-app-configuration) | [Client credentials](v2-oauth2-client-creds-grant-flow) | App-only permissions that have no user and are used only in Microsoft Entra organizations |
-| [![Web API that calls web APIs](media/scenarios/web-api.svg)](scenario-web-api-call-api-app-configuration) | [Web API that calls web APIs](scenario-web-api-call-api-app-configuration) | [On-behalf-of](v2-oauth2-on-behalf-of-flow) | Work or school accounts and personal accounts |
+|  |  | [Resource owner password](v2-oauth-ropc.md) | Work or school accounts and Azure AD B2C |
+| [![Browserless application](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/device-code-flow-app.svg)](scenario-desktop-acquire-token-device-code-flow.md) | [Browserless app](scenario-desktop-acquire-token-device-code-flow.md) | [Device code](v2-oauth2-device-code.md) | Work or school accounts, personal accounts, but not Azure AD B2C |
+| [![Mobile app that calls web APIs](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/mobile-app.svg)](scenario-mobile-app-configuration.md) | [Mobile app that calls web APIs](scenario-mobile-app-configuration.md) | Interactive by using [authorization code](v2-oauth2-auth-code-flow.md) with PKCE | Work or school accounts, personal accounts, and Azure AD B2C |
+|  |  | [Resource owner password](v2-oauth-ropc.md) | Work or school accounts and Azure AD B2C |
+| [![Daemon app that calls web APIs](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/daemon-app.svg)](scenario-daemon-app-configuration.md) | [Daemon app that calls web APIs](scenario-daemon-app-configuration.md) | [Client credentials](v2-oauth2-client-creds-grant-flow.md) | App-only permissions that have no user and are used only in Microsoft Entra organizations |
+| [![Web API that calls web APIs](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/web-api.svg)](scenario-web-api-call-api-app-configuration.md) | [Web API that calls web APIs](scenario-web-api-call-api-app-configuration.md) | [On-behalf-of](v2-oauth2-on-behalf-of-flow.md) | Work or school accounts and personal accounts |
 
 ## Scenarios and supported platforms and languages
 
@@ -237,13 +237,13 @@ In the Windows column of the following table, each time .NET is mentioned, .NET 
 
 | Scenario | Windows | Linux | Mac | iOS | Android |
 | --- | --- | --- | --- | --- | --- |
-| [Single-page app](scenario-spa-app-configuration)[![Single-Page App Auth](media/scenarios/spa-app-auth.svg)](scenario-spa-app-configuration) | ![MSAL.js](media/sample-v2-code/small_logo_js.png)MSAL.js | ![MSAL.js](media/sample-v2-code/small_logo_js.png)MSAL.js | ![MSAL.js](media/sample-v2-code/small_logo_js.png)MSAL.js | ![MSAL.js](media/sample-v2-code/small_logo_js.png) MSAL.js | ![MSAL.js](media/sample-v2-code/small_logo_js.png)MSAL.js |
-| [Single-page app](scenario-spa-app-configuration)[![Single-Page App Implicit](media/scenarios/spa-app.svg)](scenario-spa-app-configuration) | ![MSAL.js](media/sample-v2-code/small_logo_js.png)MSAL.js | ![MSAL.js](media/sample-v2-code/small_logo_js.png)MSAL.js | ![MSAL.js](media/sample-v2-code/small_logo_js.png)MSAL.js | ![MSAL.js](media/sample-v2-code/small_logo_js.png) MSAL.js | ![MSAL.js](media/sample-v2-code/small_logo_js.png)MSAL.js |
-| [Web app that signs in users](quickstart-web-app-sign-in)[![Web app that signs-in users](media/scenarios/scenario-webapp-signs-in-users.svg)](quickstart-web-app-sign-in) | ![ASP.NET Core](media/sample-v2-code/small_logo_netcore.png)ASP.NET Core ![MSAL Node](media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![ASP.NET Core](media/sample-v2-code/small_logo_netcore.png)ASP.NET Core ![MSAL Node](media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![ASP.NET Core](media/sample-v2-code/small_logo_netcore.png)ASP.NET Core ![MSAL Node](media/sample-v2-code/small-logo-nodejs.png)MSAL Node |  |  |
-| [Web app that calls web APIs](scenario-web-api-call-api-app-configuration)[![Web app that calls web APIs](media/scenarios/web-app.svg)](scenario-web-api-call-api-app-configuration) | ![ASP.NET Core](media/sample-v2-code/small_logo_netcore.png)ASP.NET Core + MSAL.NET ![MSAL Java](media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](media/sample-v2-code/small_logo_python.png)Flask + MSAL Python ![MSAL Node](media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![ASP.NET Core](media/sample-v2-code/small_logo_netcore.png)ASP.NET Core + MSAL.NET ![MSAL Java](media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](media/sample-v2-code/small_logo_python.png)Flask + MSAL Python ![MSAL Node](media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![ASP.NET Core](media/sample-v2-code/small_logo_netcore.png)ASP.NET Core + MSAL.NET ![MSAL Java](media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](media/sample-v2-code/small_logo_python.png)Flask + MSAL Python ![MSAL Node](media/sample-v2-code/small-logo-nodejs.png)MSAL Node |  |  |
-| [Desktop app that calls web APIs](scenario-desktop-app-configuration)[![Desktop app that calls web APIs](media/scenarios/desktop-app.svg)](scenario-desktop-app-configuration)![Device code flow](media/scenarios/device-code-flow-app.svg) | ![.NET](media/sample-v2-code/small_logo_netcore.png)MSAL.NET ![MSAL Java](media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![.NET](media/sample-v2-code/small_logo_netcore.png)MSAL.NET ![MSAL Java](media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![.NET](media/sample-v2-code/small_logo_netcore.png)MSAL.NET ![MSAL Java](media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](media/sample-v2-code/small-logo-nodejs.png)MSAL Node![iOS / Objective C or swift](media/sample-v2-code/small_logo_ios.png) MSAL.objc |  |  |
-| [Mobile app that calls web APIs](scenario-mobile-app-configuration)[![Mobile app that calls web APIs](media/scenarios/mobile-app.svg)](scenario-mobile-app-configuration) | ![UWP](media/sample-v2-code/small_logo_windows.png) MSAL.NET |  |  | ![iOS / Objective C or swift](media/sample-v2-code/small_logo_ios.png) MSAL.objc | ![Android](media/sample-v2-code/small_logo_android.png) MSAL.Android |
-| [Daemon app](scenario-daemon-app-configuration)[![Daemon app](media/scenarios/daemon-app.svg)](scenario-daemon-app-configuration) | ![.NET](media/sample-v2-code/small_logo_netcore.png)MSAL.NET ![MSAL Java](media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![.NET](media/sample-v2-code/small_logo_netcore.png) MSAL.NET ![MSAL Java](media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![.NET](media/sample-v2-code/small_logo_netcore.png)MSAL.NET ![MSAL Java](media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](media/sample-v2-code/small-logo-nodejs.png)MSAL Node |  |  |
-| [Web API that calls web APIs](scenario-web-api-call-api-app-configuration)[![Web API that calls web APIs](media/scenarios/web-api.svg)](scenario-web-api-call-api-app-configuration) | ![ASP.NET Core](media/sample-v2-code/small_logo_netcore.png)ASP.NET Core + MSAL.NET ![MSAL Java](media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![.NET](media/sample-v2-code/small_logo_netcore.png)ASP.NET Core + MSAL.NET ![MSAL Java](media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![.NET](media/sample-v2-code/small_logo_netcore.png)ASP.NET Core + MSAL.NET ![MSAL Java](media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](media/sample-v2-code/small-logo-nodejs.png)MSAL Node |  |  |
+| [Single-page app](scenario-spa-app-configuration.md)[![Single-Page App Auth](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/spa-app-auth.svg)](scenario-spa-app-configuration.md) | ![MSAL.js](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_js.png)MSAL.js | ![MSAL.js](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_js.png)MSAL.js | ![MSAL.js](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_js.png)MSAL.js | ![MSAL.js](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_js.png) MSAL.js | ![MSAL.js](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_js.png)MSAL.js |
+| [Single-page app](scenario-spa-app-configuration.md)[![Single-Page App Implicit](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/spa-app.svg)](scenario-spa-app-configuration.md) | ![MSAL.js](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_js.png)MSAL.js | ![MSAL.js](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_js.png)MSAL.js | ![MSAL.js](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_js.png)MSAL.js | ![MSAL.js](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_js.png) MSAL.js | ![MSAL.js](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_js.png)MSAL.js |
+| [Web app that signs in users](quickstart-web-app-sign-in.md)[![Web app that signs-in users](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/scenario-webapp-signs-in-users.svg)](quickstart-web-app-sign-in.md) | ![ASP.NET Core](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_netcore.png)ASP.NET Core ![MSAL Node](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![ASP.NET Core](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_netcore.png)ASP.NET Core ![MSAL Node](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![ASP.NET Core](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_netcore.png)ASP.NET Core ![MSAL Node](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small-logo-nodejs.png)MSAL Node |  |  |
+| [Web app that calls web APIs](scenario-web-api-call-api-app-configuration.md)[![Web app that calls web APIs](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/web-app.svg)](scenario-web-api-call-api-app-configuration.md) | ![ASP.NET Core](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_netcore.png)ASP.NET Core + MSAL.NET ![MSAL Java](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_python.png)Flask + MSAL Python ![MSAL Node](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![ASP.NET Core](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_netcore.png)ASP.NET Core + MSAL.NET ![MSAL Java](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_python.png)Flask + MSAL Python ![MSAL Node](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![ASP.NET Core](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_netcore.png)ASP.NET Core + MSAL.NET ![MSAL Java](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_python.png)Flask + MSAL Python ![MSAL Node](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small-logo-nodejs.png)MSAL Node |  |  |
+| [Desktop app that calls web APIs](scenario-desktop-app-configuration.md)[![Desktop app that calls web APIs](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/desktop-app.svg)](scenario-desktop-app-configuration.md)![Device code flow](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/device-code-flow-app.svg) | ![.NET](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_netcore.png)MSAL.NET ![MSAL Java](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![.NET](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_netcore.png)MSAL.NET ![MSAL Java](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![.NET](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_netcore.png)MSAL.NET ![MSAL Java](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small-logo-nodejs.png)MSAL Node![iOS / Objective C or swift](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_ios.png) MSAL.objc |  |  |
+| [Mobile app that calls web APIs](scenario-mobile-app-configuration.md)[![Mobile app that calls web APIs](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/mobile-app.svg)](scenario-mobile-app-configuration.md) | ![UWP](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_windows.png) MSAL.NET |  |  | ![iOS / Objective C or swift](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_ios.png) MSAL.objc | ![Android](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_android.png) MSAL.Android |
+| [Daemon app](scenario-daemon-app-configuration.md)[![Daemon app](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/daemon-app.svg)](scenario-daemon-app-configuration.md) | ![.NET](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_netcore.png)MSAL.NET ![MSAL Java](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![.NET](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_netcore.png) MSAL.NET ![MSAL Java](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![.NET](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_netcore.png)MSAL.NET ![MSAL Java](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small-logo-nodejs.png)MSAL Node |  |  |
+| [Web API that calls web APIs](scenario-web-api-call-api-app-configuration.md)[![Web API that calls web APIs](https://learn.microsoft.com/en-us/entra/identity-platform/media/scenarios/web-api.svg)](scenario-web-api-call-api-app-configuration.md) | ![ASP.NET Core](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_netcore.png)ASP.NET Core + MSAL.NET ![MSAL Java](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![.NET](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_netcore.png)ASP.NET Core + MSAL.NET ![MSAL Java](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small-logo-nodejs.png)MSAL Node | ![.NET](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_netcore.png)ASP.NET Core + MSAL.NET ![MSAL Java](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_java.png)MSAL Java![MSAL Python](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small_logo_python.png)MSAL Python ![MSAL Node](https://learn.microsoft.com/en-us/entra/identity-platform/media/sample-v2-code/small-logo-nodejs.png)MSAL Node |  |  |
 
-For more information, see [Microsoft identity platform authentication libraries](reference-v2-libraries).
+For more information, see [Microsoft identity platform authentication libraries](reference-v2-libraries.md).

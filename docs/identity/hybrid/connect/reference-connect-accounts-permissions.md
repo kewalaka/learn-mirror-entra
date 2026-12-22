@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Learn about accounts that are used and created and the permissions that are required to install and use Microsoft Entra Connect.
 
-![Diagram that shows an overview of Microsoft Entra Connect required accounts.](media/reference-connect-accounts-permissions/account5.png)
+![Diagram that shows an overview of Microsoft Entra Connect required accounts.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/reference-connect-accounts-permissions/account5.png)
 
 ## Accounts used for Microsoft Entra Connect
 
@@ -51,10 +51,10 @@ You also need the following accounts to *install* Microsoft Entra Connect:
 
 - **Local Administrator account**: The administrator who is installing Microsoft Entra Connect and who has local Administrator permissions on the computer.
 - **AD DS Enterprise Administrator account**: Optionally used to create the required AD DS Connector account.
-- **Microsoft Entra Hybrid Identity Administrator account**: Used to create the Microsoft Entra Connector account and to configure Microsoft Entra ID. You can view Hybrid Identity Administrator in the [Microsoft Entra admin center](https://entra.microsoft.com). See [List Microsoft Entra role assignments](../../role-based-access-control/view-assignments).
+- **Microsoft Entra Hybrid Identity Administrator account**: Used to create the Microsoft Entra Connector account and to configure Microsoft Entra ID. You can view Hybrid Identity Administrator in the [Microsoft Entra admin center](https://entra.microsoft.com). See [List Microsoft Entra role assignments](../../role-based-access-control/view-assignments.md).
 - **SQL SA account (optional)**: Used to create the ADSync database when you use the full version of SQL Server. The instance of SQL Server can be local or remote to the Microsoft Entra Connect installation. This account can be the same account as the Enterprise Administrator account.
 
-    Provisioning the database can now be performed out-of-band by the SQL Server administrator and then installed by the Microsoft Entra Connect administrator if the account has database owner (DBO) permissions. For more information, see [Install Microsoft Entra Connect by using SQL delegated administrator permissions](how-to-connect-install-sql-delegation).
+    Provisioning the database can now be performed out-of-band by the SQL Server administrator and then installed by the Microsoft Entra Connect administrator if the account has database owner (DBO) permissions. For more information, see [Install Microsoft Entra Connect by using SQL delegated administrator permissions](how-to-connect-install-sql-delegation.md).
 
 Important
 
@@ -62,9 +62,9 @@ Beginning in build 1.4.###.#, you no longer can use an Enterprise Administrator 
 
 Note
 
-You can manage the administrative accounts that are used in Microsoft Entra Connect by using an *enterprise access model*. An organization can use an enterprise access model to host administrative accounts, workstations, and groups in an environment that has stronger security controls than a production environment. For more information, see [Enterprise access model](/en-us/security/privileged-access-workstations/privileged-access-access-model#esae-administrative-forest-design-approach).
+You can manage the administrative accounts that are used in Microsoft Entra Connect by using an *enterprise access model*. An organization can use an enterprise access model to host administrative accounts, workstations, and groups in an environment that has stronger security controls than a production environment. For more information, see [Enterprise access model](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model#esae-administrative-forest-design-approach).
 
-The Hybrid Identity Administrator role isn't required after initial setup. After setup, the only required account is the [Directory Synchronization Accounts role](../../role-based-access-control/permissions-reference#directory-synchronization-accounts) account. Instead of removing the account that has the Hybrid Identity Administrator role, we recommend that you change the role to a role that has a lower level of permissions. Completely removing the account might introduce issues if you ever need to run the wizard again. You can add permissions if you need to use the Microsoft Entra Connect wizard again.
+The Hybrid Identity Administrator role isn't required after initial setup. After setup, the only required account is the [Directory Synchronization Accounts role](../../role-based-access-control/permissions-reference.md#directory-synchronization-accounts) account. Instead of removing the account that has the Hybrid Identity Administrator role, we recommend that you change the role to a role that has a lower level of permissions. Completely removing the account might introduce issues if you ever need to run the wizard again. You can add permissions if you need to use the Microsoft Entra Connect wizard again.
 
 ## Microsoft Entra Connect installation
 
@@ -90,7 +90,7 @@ If you're upgrading from DirSync, the AD DS Enterprise Administrator credentials
 
 Credentials for the Microsoft Entra Hybrid Identity Administrator account are used only during installation. The account is used to create the Microsoft Entra Connector account that syncs changes to Microsoft Entra ID. The account also enables sync as a feature in Microsoft Entra ID.
 
-For more information, see [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference#hybrid-identity-administrator).
+For more information, see [Hybrid Identity Administrator](../../role-based-access-control/permissions-reference.md#hybrid-identity-administrator).
 
 ### AD DS Connector account required permissions for express settings
 
@@ -109,7 +109,7 @@ The AD DS Connector account is created to read and write to Windows Server AD. T
 
 In an express settings installation, the wizard creates some accounts and settings for you.
 
-[![Screenshot that shows the Express Settings page in Microsoft Entra Connect Sync.](media/how-to-connect-install-express/install-4.png)](media/how-to-connect-install-express/install-4.png#lightbox)
+[![Screenshot that shows the Express Settings page in Microsoft Entra Connect Sync.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-express/install-4.png)](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/how-to-connect-install-express/install-4.png#lightbox)
 
 The following table is a summary of the express settings wizard pages, the credentials that are collected, and what they're used for:
 
@@ -123,7 +123,7 @@ The following table is a summary of the express settings wizard pages, the crede
 
 In a custom settings installation, you have more choices and options in the wizard.
 
-![Screenshot that shows the Express Settings page in Microsoft Entra Connect, with the Customize button highlighted.](media/reference-connect-accounts-permissions/customize.png)
+![Screenshot that shows the Express Settings page in Microsoft Entra Connect, with the Customize button highlighted.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/reference-connect-accounts-permissions/customize.png)
 
 ### Custom settings wizard
 
@@ -146,7 +146,7 @@ Important
 
 A new PowerShell module named *ADSyncConfig.psm1* was introduced with build 1.1.880.0 (released in August 2018). The module includes a collection of cmdlets that help you configure the correct Windows Server AD permissions for the Microsoft Entra Domain Services Connector account.
 
-For more information, see [Microsoft Entra Connect: Configure AD DS Connector account permission](how-to-connect-configure-ad-ds-connector-account).
+For more information, see [Microsoft Entra Connect: Configure AD DS Connector account permission](how-to-connect-configure-ad-ds-connector-account.md).
 
 The account you specify on the **Connect your directories** page must be created in Windows Server AD as a normal user object (VSA, MSA, or gMSA aren't supported) before installation. Microsoft Entra Connect version 1.1.524.0 and later has the option to let the Microsoft Entra Connect wizard create the AD DS Connector account that's used to connect to Windows Server AD.
 
@@ -156,12 +156,12 @@ Which permissions you require depends on the optional features you enable. If yo
 
 | Feature | Permissions |
 | --- | --- |
-| ms-DS-ConsistencyGuid feature | Write permissions to the `ms-DS-ConsistencyGuid` attribute documented in [Design Concepts - Using ms-DS-ConsistencyGuid as sourceAnchor](plan-connect-design-concepts#using-ms-ds-consistencyguid-as-sourceanchor). |
+| ms-DS-ConsistencyGuid feature | Write permissions to the `ms-DS-ConsistencyGuid` attribute documented in [Design Concepts - Using ms-DS-ConsistencyGuid as sourceAnchor](plan-connect-design-concepts.md#using-ms-ds-consistencyguid-as-sourceanchor). |
 | Password hash sync | - Replicate Directory Changes- Replicate Directory Changes All |
-| Exchange hybrid deployment | Write permissions to the attributes documented in [Exchange hybrid writeback](reference-connect-sync-attributes-synchronized#exchange-hybrid-writeback) for users, groups, and contacts. |
-| Exchange Mail Public Folder | Read permissions to the attributes documented in [Exchange Mail Public Folder](reference-connect-sync-attributes-synchronized#exchange-mail-public-folder) for public folders. |
-| Password writeback | Write permissions to the attributes documented in [Getting started with password management](../../authentication/tutorial-enable-sspr-writeback) for users. |
-| Device writeback | Permissions granted with a PowerShell script as described in [Device writeback](how-to-connect-device-writeback). |
+| Exchange hybrid deployment | Write permissions to the attributes documented in [Exchange hybrid writeback](reference-connect-sync-attributes-synchronized.md#exchange-hybrid-writeback) for users, groups, and contacts. |
+| Exchange Mail Public Folder | Read permissions to the attributes documented in [Exchange Mail Public Folder](reference-connect-sync-attributes-synchronized.md#exchange-mail-public-folder) for public folders. |
+| Password writeback | Write permissions to the attributes documented in [Getting started with password management](../../authentication/tutorial-enable-sspr-writeback.md) for users. |
+| Device writeback | Permissions granted with a PowerShell script as described in [Device writeback](how-to-connect-device-writeback.md). |
 | Group writeback | Allows you to writeback *Microsoft 365 Groups* to a forest that has Exchange installed. |
 
 ## Permissions required to upgrade
@@ -186,7 +186,7 @@ The following sections give you more information about created accounts in Micro
 
 If you use express settings, an account that's used for syncing is created in Windows Server AD. The created account is located in the forest root domain in the Users container. The account name is prefixed with *MSOL\_*. The account is created with a long, complex password that doesn't expire. If you have a password policy in your domain, make sure that long and complex passwords are allowed for this account.
 
-![Screenshot that shows an AD DS Connector account with the MSOL prefix in Microsoft Entra Connect.](media/reference-connect-accounts-permissions/adsyncserviceaccount.png)
+![Screenshot that shows an AD DS Connector account with the MSOL prefix in Microsoft Entra Connect.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/reference-connect-accounts-permissions/adsyncserviceaccount.png)
 
 If you use custom settings, you're responsible for creating the account before you start the installation. See Create the AD DS Connector account.
 
@@ -217,8 +217,8 @@ Legend:
 - Non-bold = A supported option
 - Local account = Local user account on the server
 - Domain account = Domain user account
-- sMSA = [standalone managed service account](../../../architecture/service-accounts-on-premises)
-- gMSA = [group managed service account](/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview)
+- sMSA = [standalone managed service account](../../../architecture/service-accounts-on-premises.md)
+- gMSA = [group managed service account](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview)
 
 | - | Local databaseExpress | Local database/Local SQL ServerCustom | Remote SQL ServerCustom |
 | --- | --- | --- | --- |
@@ -229,7 +229,7 @@ Legend:
 
 A VSA is a special type of account that doesn't have a password and is managed by Windows.
 
-![Screenshot that shows the virtual service account.](media/reference-connect-accounts-permissions/aadsyncvsa.png)
+![Screenshot that shows the virtual service account.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/reference-connect-accounts-permissions/aadsyncvsa.png)
 
 The VSA is intended to be used with scenarios in which the sync engine and SQL Server are on the same server. If you use remote SQL Server, we recommend that you use a gMSA instead of a VSA.
 
@@ -237,13 +237,13 @@ The VSA feature requires Windows Server 2008 R2 or later. If you install Microso
 
 #### gMSA
 
-If you use a remote instance of SQL Server, we recommend that you use a gMSA. For more information about how to prepare Windows Server AD for gMSA, see [Group managed service accounts overview](/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview).
+If you use a remote instance of SQL Server, we recommend that you use a gMSA. For more information about how to prepare Windows Server AD for gMSA, see [Group managed service accounts overview](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview).
 
-To use this option, on the [Install required components](how-to-connect-install-custom#install-required-components) page, select **Use an existing service account**, and then select **Managed Service Account**.
+To use this option, on the [Install required components](how-to-connect-install-custom.md#install-required-components) page, select **Use an existing service account**, and then select **Managed Service Account**.
 
-![Screenshot that shows selecting Managed Service Account in Windows Server.](media/reference-connect-accounts-permissions/serviceaccount.png)
+![Screenshot that shows selecting Managed Service Account in Windows Server.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/reference-connect-accounts-permissions/serviceaccount.png)
 
-You also can use an [sMSA](../../../architecture/service-accounts-on-premises) in this scenario. However, you can use an sMSA only on the local computer, and there's no benefit to using an sMSA instead of the default VSA.
+You also can use an [sMSA](../../../architecture/service-accounts-on-premises.md) in this scenario. However, you can use an sMSA only on the local computer, and there's no benefit to using an sMSA instead of the default VSA.
 
 The sMSA feature requires Windows Server 2012 or later. If you need to use an earlier version of an operating system and you use remote SQL Server, you must use a user account.
 
@@ -254,7 +254,7 @@ A local service account is created by the installation wizard (unless you specif
 - You use a remote server running SQL Server.
 - You use a proxy that requires authentication.
 
-![Screenshot that shows the sync service user account in Windows Server.](media/reference-connect-accounts-permissions/syncserviceaccount.png)
+![Screenshot that shows the sync service user account in Windows Server.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/reference-connect-accounts-permissions/syncserviceaccount.png)
 
 The *AAD\_* service account is created with a long, complex password that doesn't expire.
 
@@ -268,11 +268,11 @@ The account is also granted permissions to files, registry keys, and other objec
 
 An account in Microsoft Entra ID is created for the sync service to use. You can identify this account by its display name.
 
-![Screenshot that shows the Microsoft Entra account with the DC1 prefix.](media/reference-connect-accounts-permissions/aadsyncserviceaccount2.png)
+![Screenshot that shows the Microsoft Entra account with the DC1 prefix.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/reference-connect-accounts-permissions/aadsyncserviceaccount2.png)
 
 The name of the server the account is used on can be identified in the second part of the username. In the preceding figure, the server name is DC1. If you have staging servers, each server has its own account.
 
-A server account is created with a long, complex password that doesn't expire. The account is granted a special [Directory Synchronization Accounts role](../../role-based-access-control/permissions-reference#directory-synchronization-accounts) that has permissions to perform only directory synchronization tasks. This special built-in role can't be granted outside of the Microsoft Entra Connect wizard. The [Microsoft Entra admin center](https://entra.microsoft.com) shows this account with the User role.
+A server account is created with a long, complex password that doesn't expire. The account is granted a special [Directory Synchronization Accounts role](../../role-based-access-control/permissions-reference.md#directory-synchronization-accounts) that has permissions to perform only directory synchronization tasks. This special built-in role can't be granted outside of the Microsoft Entra Connect wizard. The [Microsoft Entra admin center](https://entra.microsoft.com) shows this account with the User role.
 
 Microsoft Entra ID has a limit of 20 sync service accounts.
 
@@ -291,6 +291,6 @@ Microsoft Entra ID has a limit of 20 sync service accounts.
 
 Note
 
-Before you can use these PowerShell commands, you must install the [Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview#install-the-microsoft-graph-powershell-sdk) module and connect to your instance of Microsoft Entra ID by using [Connect-MgGraph](/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph).
+Before you can use these PowerShell commands, you must install the [Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview#install-the-microsoft-graph-powershell-sdk) module and connect to your instance of Microsoft Entra ID by using [Connect-MgGraph](https://learn.microsoft.com/en-us/powershell/microsoftgraph/authentication-commands#using-connect-mggraph).
 
-For more information about how to manage or reset the password for the Microsoft Entra Connect account, see [Manage the Microsoft Entra Connect account](how-to-connect-azureadaccount).
+For more information about how to manage or reset the password for the Microsoft Entra Connect account, see [Manage the Microsoft Entra Connect account](how-to-connect-azureadaccount.md).

@@ -32,7 +32,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Sign-in users to a Python Flask web app by using Microsoft identity platform - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](../external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to workforce tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) Workforce tenants ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
 This tutorial guides you on securing a Python Flask Web app.
 
@@ -46,20 +46,20 @@ In this tutorial, you:
 ## Prerequisites
 
 # [Workforce tenant](#tab/workforce-tenant)
-- A workforce tenant. You can use your [Default Directory](quickstart-create-new-tenant) or set up a new tenant.
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- A workforce tenant. You can use your [Default Directory](quickstart-create-new-tenant.md) or set up a new tenant.
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](how-to-add-credentials?tabs=client-secret).
+- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret).
 
 # [External tenant](#tab/external-tenant)
-- Ensure you have [an app registration](quickstart-register-app) in your tenant. Make sure you have the following from your app registration details:
-- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app) for more details. Record the following values from the application **Overview**page for later use:
+- Ensure you have [an app registration](quickstart-register-app.md) in your tenant. Make sure you have the following from your app registration details:
+- Register a new app in the [Microsoft Entra admin center](https://entra.microsoft.com), configured for *Accounts in this organizational directory only*. Refer to [Register an application](quickstart-register-app.md) for more details. Record the following values from the application **Overview**page for later use:
     - Application (client) ID
     - Directory (tenant) ID
-- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](how-to-add-credentials?tabs=client-secret).
-- Extract the *Directory (tenant) subdomain* where you registered your web app. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
-- Associate your app with a user flow in the Microsoft Entra admin center. This user flow can be used across multiple applications. For more information, see [Create self-service sign-up user flows for apps in external tenants](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers) and [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application).
+- Add a client secret to your app registration. **Do not** use client secrets in production apps. Use certificates or federated credentials instead. For more information, see [add credentials to your application](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret).
+- Extract the *Directory (tenant) subdomain* where you registered your web app. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
+- Associate your app with a user flow in the Microsoft Entra admin center. This user flow can be used across multiple applications. For more information, see [Create self-service sign-up user flows for apps in external tenants](../external-id/customers/how-to-user-flow-sign-up-sign-in-customers.md) and [Add your application to the user flow](../external-id/customers/how-to-user-flow-add-application.md).
 
 ---
 
@@ -121,15 +121,15 @@ Web applications that sign in users by using the Microsoft identity platform are
 | `AUTHORITY` | The URL of the cloud instance where the application is registered. Format: `https://{Instance}/{TenantId}`. Use one of the following Instance values:- `https://login.microsoftonline.com/` (Azure public cloud)- `https://login.microsoftonline.us/` (Azure US government)- `https://login.microsoftonline.de/` (Microsoft Entra Germany)- `https://login.partner.microsoftonline.cn/` (Microsoft Entra China, operated by 21Vianet) |
 | `TENANT_ID` | The identifier of the tenant where the app is registered. Prefer the tenant ID from the app registration, or use one of:- `organizations`: sign in users in any work or school account- `common`: sign in users with any work or school account or Microsoft personal account- `consumers`: sign in users with a Microsoft personal account only |
 | `CLIENT_ID` | Identifier of the application (client) as obtained from the app registration. |
-| `CLIENT_SECRET` | The secret value obtained from [add credentials](how-to-add-credentials) in the Microsoft Entra admin center. |
+| `CLIENT_SECRET` | The secret value obtained from [add credentials](how-to-add-credentials.md) in the Microsoft Entra admin center. |
 | `REDIRECT_URI` | The URI where the Microsoft identity platform sends security tokens after authentication. |
 
 # [External tenant](#tab/external-tenant)
 | Environment variable | Description |
 | --- | --- |
-| `AUTHORITY` | The URL of the external tenant where the application is registered. Format: `https://<tenant_subdomain>.ciamlogin.com/` (or `https://<tenant_subdomain>.onmicrosoft.com/`). See [Create an external tenant](/en-us/entra/external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details) to obtain your tenant subdomain. |
+| `AUTHORITY` | The URL of the external tenant where the application is registered. Format: `https://<tenant_subdomain>.ciamlogin.com/` (or `https://<tenant_subdomain>.onmicrosoft.com/`). See [Create an external tenant](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details) to obtain your tenant subdomain. |
 | `CLIENT_ID` | Identifier of the application (client) from the app registration. |
-| `CLIENT_SECRET` | The client secret value obtained from [add credentials](how-to-add-credentials) in the Microsoft Entra admin center. |
+| `CLIENT_SECRET` | The client secret value obtained from [add credentials](how-to-add-credentials.md) in the Microsoft Entra admin center. |
 | `REDIRECT_URI` | The URI where the Microsoft identity platform sends security tokens after authentication. |
 
 ---
@@ -290,7 +290,7 @@ Create a folder called *templates* in your root folder. In the templates folder,
 
 After you sign in or sign up, you're redirected back to the web app. You see a page that looks similar to the following screenshot:
 
-![Screenshot of flask web app sample after successful authentication.](media/tutorial-web-app-python-flask-sign-in-out/flask-home-page.png)
+![Screenshot of flask web app sample after successful authentication.](https://learn.microsoft.com/en-us/entra/identity-platform/media/tutorial-web-app-python-flask-sign-in-out/flask-home-page.png)
 
 Select **Logout** to sign out of the app. You're prompted to pick an account to sign out from. Select the account you used to sign in.
 
@@ -304,8 +304,8 @@ Use a custom URL domain to fully brand the authentication URL. From a user persp
 
 Use the following steps to use a custom URL domain:
 
-1. Use the steps in [Enable custom URL domains for apps in external tenants](../external-id/customers/how-to-custom-url-domain) to enable custom URL domain for your external tenant.
-2. In your *.env* file, add the variable `OIDC_AUTHORITY` variable and delete the `AUTHORITY` variable. Set its value to *https://Enter\_the\_Custom\_Domain\_Here/Enter\_the\_Tenant\_ID\_Here/v2.0*. Replace `Enter_the_Custom_Domain_Here` with your custom URL domain and `Enter_the_Tenant_ID_Here` with your tenant ID. If you don't have your tenant ID, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+1. Use the steps in [Enable custom URL domains for apps in external tenants](../external-id/customers/how-to-custom-url-domain.md) to enable custom URL domain for your external tenant.
+2. In your *.env* file, add the variable `OIDC_AUTHORITY` variable and delete the `AUTHORITY` variable. Set its value to *https://Enter\_the\_Custom\_Domain\_Here/Enter\_the\_Tenant\_ID\_Here/v2.0*. Replace `Enter_the_Custom_Domain_Here` with your custom URL domain and `Enter_the_Tenant_ID_Here` with your tenant ID. If you don't have your tenant ID, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
 3. In your app\_config.py file, add the following code to read the `OIDC_AUTHORITY` environment variable. You can delete the `AUTHORITY` variable.
 
     ```python
@@ -326,6 +326,6 @@ Use the following steps to use a custom URL domain:
 
 ## Reference material
 
-The [ms_identity_python](https://github.com/azure-samples/ms-identity-python) abstracts the details of the MSAL library. For more information, see [MSAL Python documentation](/en-us/entra/msal/python/). This reference material helps you understand how you initialize an app and acquire tokens using MSAL Python.
+The [ms_identity_python](https://github.com/azure-samples/ms-identity-python) abstracts the details of the MSAL library. For more information, see [MSAL Python documentation](https://learn.microsoft.com/en-us/entra/msal/python/). This reference material helps you understand how you initialize an app and acquire tokens using MSAL Python.
 
 ---

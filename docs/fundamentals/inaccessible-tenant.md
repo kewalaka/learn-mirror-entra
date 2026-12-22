@@ -43,7 +43,7 @@ If you try to access the tenant, you receive a message similar to the example sh
 
 Error message `Error message: AADSTS5000225: This tenant has been blocked due to inactivity. To learn more about ...` is expected for tenants inaccessible due to inactivity.
 
-[![Screenshot showing an error when tenant access blocked due to inactivity.](media/tenant-inaccessible/tenant-block.png)](media/tenant-inaccessible/tenant-block.png#lightbox)
+[![Screenshot showing an error when tenant access blocked due to inactivity.](https://learn.microsoft.com/en-us/entra/fundamentals/media/tenant-inaccessible/tenant-block.png)](https://learn.microsoft.com/en-us/entra/fundamentals/media/tenant-inaccessible/tenant-block.png#lightbox)
 
 Administrators can request a tenant to be reactivated within 20 days of the tenant entering an inactive state. Tenants that remain in this state for longer than 20 days are deleted.
 

@@ -37,7 +37,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 The following document is a technical reference on the required ports and protocols for implementing a hybrid identity solution. Use the following illustration and refer to the corresponding table.
 
-![What is Microsoft Entra Connect](media/reference-connect-ports/required3.png)
+![What is Microsoft Entra Connect](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/reference-connect-ports/required3.png)
 
 ## Table 1 - Microsoft Entra Connect and On-premises AD
 
@@ -49,7 +49,7 @@ This table describes the ports and protocols that are required for communication
 | Kerberos | 88 (TCP/UDP) | Kerberos authentication to the AD forest. |
 | MS-RPC | 135 (TCP) | Used during the initial configuration of the Microsoft Entra Connect wizard when it binds to the AD forest, and also during Password synchronization. |
 | LDAP | 389 (TCP/UDP) | Used for data import from AD. Data is encrypted with Kerberos Sign & Seal. |
-| SMB | 445 (TCP) | Used by Seamless SSO to create a computer account in the AD forest and during password writeback. For more information, see [Change a user account's password](/en-us/openspecs/windows_protocols/ms-adod/d211aaba-d188-4836-8007-8c62f7c9402d). |
+| SMB | 445 (TCP) | Used by Seamless SSO to create a computer account in the AD forest and during password writeback. For more information, see [Change a user account's password](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adod/d211aaba-d188-4836-8007-8c62f7c9402d). |
 | LDAP/SSL | 636 (TCP/UDP) | Used for data import from AD. The data transfer is signed and encrypted. Only used if you are using TLS. |
 | RPC | 49152- 65535 (Random high RPC Port) (TCP) | Used during the initial configuration of Microsoft Entra Connect when it binds to the AD forests, and during Password synchronization. If the dynamic port has been changed, you need to open that port. See [KB929851](https://support.microsoft.com/kb/929851), [KB832017](https://support.microsoft.com/kb/832017), and [KB224196](https://support.microsoft.com/kb/224196) for more information. |
 | WinRM | 5985 (TCP) | Only used if you are installing AD FS with gMSA by Microsoft Entra Connect Wizard |
@@ -65,7 +65,7 @@ This table describes the ports and protocols that are required for communication
 | HTTP | 80 (TCP) | Used to download CRLs (Certificate Revocation Lists) to verify TLS/SSL certificates. |
 | HTTPS | 443 (TCP) | Used to synchronize with Microsoft Entra ID. |
 
-For a list of URLs and IP addresses you need to open in your firewall, see [Office 365 URLs and IP address ranges](https://support.office.com/article/Office-365-URLs-and-IP-address-ranges-8548a211-3fe7-47cb-abb1-355ea5aa88a2) and [Troubleshooting Microsoft Entra Connect connectivity](tshoot-connect-connectivity#connectivity-issues-in-the-installation-wizard).
+For a list of URLs and IP addresses you need to open in your firewall, see [Office 365 URLs and IP address ranges](https://support.office.com/article/Office-365-URLs-and-IP-address-ranges-8548a211-3fe7-47cb-abb1-355ea5aa88a2) and [Troubleshooting Microsoft Entra Connect connectivity](tshoot-connect-connectivity.md#connectivity-issues-in-the-installation-wizard).
 
 ## Table 3 - Microsoft Entra Connect and AD FS Federation Servers/WAP
 
@@ -132,4 +132,4 @@ If 5671 is blocked, the agent falls back to 443, but using 5671 is recommended. 
 
 ### 7b - Endpoints for Microsoft Entra Connect Health agent for (AD FS/Sync) and Microsoft Entra ID
 
-For a list of endpoints, see [the Prerequisites section for the Microsoft Entra Connect Health agent](how-to-connect-health-agent-install#prerequisites).
+For a list of endpoints, see [the Prerequisites section for the Microsoft Entra Connect Health agent](how-to-connect-health-agent-install.md#prerequisites).

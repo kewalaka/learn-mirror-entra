@@ -39,15 +39,15 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 Errors can occur when identity data is synced from Windows Server Active Directory to Microsoft Entra ID. This article provides an overview of different types of sync errors, some of the possible scenarios that cause those errors, and potential ways to fix the errors. This article includes common error types and might not cover all possible errors.
 
-This article assumes you're familiar with the underlying [design concepts of Microsoft Entra ID and Microsoft Entra Connect](plan-connect-design-concepts).
+This article assumes you're familiar with the underlying [design concepts of Microsoft Entra ID and Microsoft Entra Connect](plan-connect-design-concepts.md).
 
 Important
 
-This article attempts to address the most common synchronization errors. Unfortunately, covering every scenario in one document isn't possible. For more information including in-depth troubleshooting steps, see [End-to-end troubleshooting of Microsoft Entra Connect objects and attributes](/en-us/troubleshoot/azure/active-directory/troubleshoot-aad-connect-objects-attributes) and the [User Provisioning and Synchronization](/en-us/troubleshoot/azure/active-directory/welcome-azure-ad) section under the Microsoft Entra troubleshooting documentation.
+This article attempts to address the most common synchronization errors. Unfortunately, covering every scenario in one document isn't possible. For more information including in-depth troubleshooting steps, see [End-to-end troubleshooting of Microsoft Entra Connect objects and attributes](https://learn.microsoft.com/en-us/troubleshoot/azure/active-directory/troubleshoot-aad-connect-objects-attributes) and the [User Provisioning and Synchronization](https://learn.microsoft.com/en-us/troubleshoot/azure/active-directory/welcome-azure-ad) section under the Microsoft Entra troubleshooting documentation.
 
 With the latest version of Microsoft Entra Connect (August 2016 or higher), a Synchronization Errors Report is available in the [Microsoft Entra admin center](https://entra.microsoft.com) as part of Microsoft Entra Connect Health for sync.
 
-Starting September 1, 2016, [Microsoft Entra ID duplicate attribute resiliency](how-to-connect-syncservice-duplicate-attribute-resiliency) is enabled by default for all the *new* Microsoft Entra tenants. This feature is automatically enabled for existing tenants.
+Starting September 1, 2016, [Microsoft Entra ID duplicate attribute resiliency](how-to-connect-syncservice-duplicate-attribute-resiliency.md) is enabled by default for all the *new* Microsoft Entra tenants. This feature is automatically enabled for existing tenants.
 
 Microsoft Entra Connect performs three types of operations from the directories it keeps in sync: Import, Synchronization, and Export. Errors can occur in all three operations. This article mainly focuses on errors during export to Microsoft Entra ID.
 
@@ -55,7 +55,7 @@ Microsoft Entra Connect performs three types of operations from the directories 
 
 The following section describes different types of synchronization errors that can occur during the export operation to Microsoft Entra ID by using the Microsoft Entra connector. You can identify this connector by the name format contoso.*onmicrosoft.com*. Errors during export to Microsoft Entra ID indicate that an operation like add, update, or delete attempted by Microsoft Entra Connect (sync engine) on Microsoft Entra ID failed.
 
-![Diagram that shows the export errors overview.](media/tshoot-connect-sync-errors/export_errors_overview_01.png)
+![Diagram that shows the export errors overview.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-sync-errors/export_errors_overview_01.png)
 
 ## Data mismatch errors
 
@@ -63,7 +63,7 @@ This section discusses data mismatch errors.
 
 ### InvalidHardMatch
 
-An `InvalidHardMatch` error occurs when Microsoft Entra ID blocks a [hard match](how-to-connect-install-existing-tenant#hard-match-vs-soft-match) operation because the target cloud user is protected from takeover or reassociation. This protection helps prevent an on-premises Active Directory object from taking over a cloud account when the target account is privileged or already mapped to an on-premises object.
+An `InvalidHardMatch` error occurs when Microsoft Entra ID blocks a [hard match](how-to-connect-install-existing-tenant.md#hard-match-vs-soft-match) operation because the target cloud user is protected from takeover or reassociation. This protection helps prevent an on-premises Active Directory object from taking over a cloud account when the target account is privileged or already mapped to an on-premises object.
 
 #### Symptoms
 
@@ -122,9 +122,9 @@ Use the following table to choose a recovery path based on the block reason.
 | User is soft-deleted | Restore the user first if needed, then apply the privileged-role recovery. |
 | `onPremisesObjectIdentifier` already set | Clear `onPremisesObjectIdentifier` to `null`, then rerun synchronization. |
 | You can't remediate before enforcement | Temporarily enable `allowOnPremUpdateOfOnPremisesObjectIdentifierEnabled` while you complete remediation. |
-| `BlockCloudObjectTakeoverThroughHardMatchEnabled` is enabled and you need an intentional takeover | Temporarily disable the feature to allow the hard match, then re-enable it. See [Block hard match in Microsoft Entra ID](how-to-connect-install-existing-tenant#block-hard-match-in-microsoft-entra-id). |
+| `BlockCloudObjectTakeoverThroughHardMatchEnabled` is enabled and you need an intentional takeover | Temporarily disable the feature to allow the hard match, then re-enable it. See [Block hard match in Microsoft Entra ID](how-to-connect-install-existing-tenant.md#block-hard-match-in-microsoft-entra-id). |
 
-To clear `onPremisesObjectIdentifier` with Microsoft Graph or ADSyncTools, or to use the temporary bypass feature flag, see [Recover from a blocked hard match](how-to-connect-install-existing-tenant#recover-from-a-blocked-hard-match).
+To clear `onPremisesObjectIdentifier` with Microsoft Graph or ADSyncTools, or to use the temporary bypass feature flag, see [Recover from a blocked hard match](how-to-connect-install-existing-tenant.md#recover-from-a-blocked-hard-match).
 
 #### Validate recovery
 
@@ -144,7 +144,7 @@ If you see an error that ends with `Contact Technical Support`, first follow the
 
 #### Description
 
-- The InvalidSoftMatch error occurs when the hard match doesn't find any matching object *and* the [soft match](how-to-connect-install-existing-tenant#hard-match-vs-soft-match) finds a matching object, but that object has a different **immutableId** value than the incoming object's **sourceAnchor**. This mismatch suggests that the matching object was synced from another object from on-premises Active Directory.
+- The InvalidSoftMatch error occurs when the hard match doesn't find any matching object *and* the [soft match](how-to-connect-install-existing-tenant.md#hard-match-vs-soft-match) finds a matching object, but that object has a different **immutableId** value than the incoming object's **sourceAnchor**. This mismatch suggests that the matching object was synced from another object from on-premises Active Directory.
 
 For the soft match to work, the object to be soft-matched with shouldn't have any value for the **immutableId** attribute. The operation results in an InvalidSoftMatch synchronization error when the object with the **immutableId** attribute set with a value, fails the hard match but satisfies the soft match criteria.
 
@@ -156,7 +156,7 @@ Microsoft Entra schema doesn't allow two or more objects to have the same value 
 - objectId
 - immutableId
 
-[Microsoft Entra attribute duplicate attribute resiliency](how-to-connect-syncservice-duplicate-attribute-resiliency) is also being rolled out as the default behavior of Microsoft Entra ID. This feature reduces the number of synchronization errors seen by Microsoft Entra Connect and other sync clients. It makes Microsoft Entra more resilient in the way it handles duplicated **proxyAddresses** and **userPrincipalName** attributes present in on-premises Active Directory environments.
+[Microsoft Entra attribute duplicate attribute resiliency](how-to-connect-syncservice-duplicate-attribute-resiliency.md) is also being rolled out as the default behavior of Microsoft Entra ID. This feature reduces the number of synchronization errors seen by Microsoft Entra Connect and other sync clients. It makes Microsoft Entra more resilient in the way it handles duplicated **proxyAddresses** and **userPrincipalName** attributes present in on-premises Active Directory environments.
 
 This feature doesn't fix the duplication errors, so the data still needs to be fixed. But it allows provisioning of new objects that are otherwise blocked from being provisioned because of duplicated values in Microsoft Entra ID. This capability also reduces the number of synchronization errors returned to the synchronization client.
 
@@ -199,7 +199,7 @@ If Microsoft Entra attribute duplicate attribute resiliency is enabled for your 
 
 The most common reason for the InvalidSoftMatch error is two objects with different **sourceAnchor** (**immutableId**) attributes that have the same value for the **proxyAddresses** or **userPrincipalName** attributes, which are used during the soft-match process on Microsoft Entra ID. To fix the InvalidSoftMatch error:
 
-1. Identify the duplicated **proxyAddresses**, **userPrincipalName**, or other attribute value that's causing the error. Also identify which two or more objects are involved in the conflict. The report generated by [Microsoft Entra Connect Health for sync](how-to-connect-health-sync) can help you identify the two objects.
+1. Identify the duplicated **proxyAddresses**, **userPrincipalName**, or other attribute value that's causing the error. Also identify which two or more objects are involved in the conflict. The report generated by [Microsoft Entra Connect Health for sync](how-to-connect-health-sync.md) can help you identify the two objects.
 2. Identify which object should continue to have the duplicated value and which object shouldn't.
 3. Remove the duplicated value from the object that should *not* have that value. Make the change in the directory from where the object is sourced. In some cases, you might need to delete one of the objects in conflict.
 4. If you made the change in on-premises Active Directory, let Microsoft Entra Connect Sync the change.
@@ -234,7 +234,7 @@ A mail-enabled security group is created in Microsoft 365. The admin adds a new 
 
 The most common reason for the ObjectTypeMismatch error is that two objects of different type, like user, group, or contact, have the same value for the **proxyAddresses** attribute. To fix the ObjectTypeMismatch error:
 
-1. Identify the duplicated **proxyAddresses** (or other attribute) value that's causing the error. Also identify which two or more objects are involved in the conflict. The report generated by [Microsoft Entra Connect Health for sync](how-to-connect-health-sync) can help you identify the two objects.
+1. Identify the duplicated **proxyAddresses** (or other attribute) value that's causing the error. Also identify which two or more objects are involved in the conflict. The report generated by [Microsoft Entra Connect Health for sync](how-to-connect-health-sync.md) can help you identify the two objects.
 2. Identify which object should continue to have the duplicated value and which object shouldn't.
 3. Remove the duplicated value from the object that should *not* have that value. Make the change in the directory where the object is sourced from. In some cases, you might need to delete one of the objects in conflict.
 4. If you made the change in the on-premises AD, let Microsoft Entra Connect Sync the change. The sync error report in Microsoft Entra Connect Health for sync is updated every 30 minutes. The report includes the errors from the latest synchronization attempt.
@@ -282,7 +282,7 @@ A duplicate value is assigned to an already synced object, which conflicts with 
 
 The most common reason for the AttributeValueMustBeUnique error is that two objects with different **sourceAnchor** (**immutableId**) attributes have the same value for the **proxyAddresses** or **userPrincipalName** attributes. To fix the AttributeValueMustBeUnique error:
 
-1. Identify the duplicated **proxyAddresses**, **userPrincipalName**, or other attribute value that's causing the error. Also identify which two or more objects are involved in the conflict. The report generated by [Microsoft Entra Connect Health for sync](how-to-connect-health-sync) can help you identify the two objects.
+1. Identify the duplicated **proxyAddresses**, **userPrincipalName**, or other attribute value that's causing the error. Also identify which two or more objects are involved in the conflict. The report generated by [Microsoft Entra Connect Health for sync](how-to-connect-health-sync.md) can help you identify the two objects.
 2. Identify which object should continue to have the duplicated value and which object shouldn't.
 3. Remove the duplicated value from the object that should *not* have that value. Make the change in the directory from where the object is sourced. In some cases, you might need to delete one of the objects in conflict.
 4. If you made the change in on-premises Active Directory, let Microsoft Entra Connect Sync the change for the error to get fixed.
@@ -311,7 +311,7 @@ The result of the preceding scenarios is an IdentityDataValidationFailed or Data
 
 #### Fix the IdentityDataValidationFailed and DataValidationFailed errors
 
-Ensure that the **userPrincipalName** attribute has supported characters and the required format. If the **DataValidationFailed** error occurs during a hard match operation, use one of the **Hard match scenarios and recovery paths** described in [Configure Microsoft Entra Connect for an existing tenant](/en-us/entra/identity/hybrid/connect/how-to-connect-install-existing-tenant#hard-match-scenarios-and-recovery-paths)
+Ensure that the **userPrincipalName** attribute has supported characters and the required format. If the **DataValidationFailed** error occurs during a hard match operation, use one of the **Hard match scenarios and recovery paths** described in [Configure Microsoft Entra Connect for an existing tenant](how-to-connect-install-existing-tenant.md#hard-match-scenarios-and-recovery-paths)
 
 #### Related article
 
@@ -330,7 +330,7 @@ Microsoft Entra ID protects cloud-only objects from being updated through Micros
 
 This section discusses potential causes and solutions to resolving the error DeletingCloudOnlyObjectNotAllowed (Error Type 114).
 
-Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](/en-us/entra/identity/role-based-access-control/permissions-reference#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out. These accounts should be created following the [emergency access account recommendations](/en-us/entra/identity/role-based-access-control/security-emergency-access).
+Microsoft recommends that organizations have two cloud-only emergency access accounts permanently assigned the [Global Administrator](../../role-based-access-control/permissions-reference.md#global-administrator) role. These accounts are highly privileged and aren't assigned to specific individuals. The accounts are limited to emergency or "break glass" scenarios where normal accounts can't be used or all other administrators are accidentally locked out. These accounts should be created following the [emergency access account recommendations](../../role-based-access-control/security-emergency-access.md).
 
 #### Description
 
@@ -396,7 +396,7 @@ When an attribute exceeds the allowed size limit, length limit, or count limit s
 - thumbnailPhoto
 - proxyAddresses
 
-Microsoft Entra ID doesn't impose limits per attribute, except for a hard-coded limit of 15 certificates in the **userCertificate** attribute and up to 100 attributes for [Directory extensions](how-to-connect-sync-feature-directory-extensions) with a maximum of 250 characters for each directory extension. There's a size limit for the whole object. When Microsoft Entra Connect tries to sync an object that exceeds this object size limit, an export error is thrown.
+Microsoft Entra ID doesn't impose limits per attribute, except for a hard-coded limit of 15 certificates in the **userCertificate** attribute and up to 100 attributes for [Directory extensions](how-to-connect-sync-feature-directory-extensions.md) with a maximum of 250 characters for each directory extension. There's a size limit for the whole object. When Microsoft Entra Connect tries to sync an object that exceeds this object size limit, an export error is thrown.
 
 All attributes contribute to the object's final size. Some attributes have different weight multipliers because of additional processing overhead. An example is indexed values. Also, different cloud services, service plans, and licenses might be assigned to the account, which consume even more attributes and contribute to the overall size of the object.
 
@@ -404,7 +404,7 @@ It isn't possible to determine exactly how many entries an attribute can hold in
 
 ### Possible scenarios
 
-- Bob's **userCertificate** attribute is storing too many certificates assigned to Bob. These certificates might include older, expired certificates. The hard limit is 15 certificates. For more information on how to handle LargeObject errors with the **userCertificate** attribute, see [Handling LargeObject errors caused by userCertificate attribute](tshoot-connect-largeobjecterror-usercertificate).
+- Bob's **userCertificate** attribute is storing too many certificates assigned to Bob. These certificates might include older, expired certificates. The hard limit is 15 certificates. For more information on how to handle LargeObject errors with the **userCertificate** attribute, see [Handling LargeObject errors caused by userCertificate attribute](tshoot-connect-largeobjecterror-usercertificate.md).
 - Bob's **userSMIMECertificate** attribute is storing too many certificates assigned to Bob. These certificates might include older, expired certificates. The hard limit is 15 certificates.
 - Bob's **thumbnailPhoto** attribute set in Active Directory is too large to be synced in Microsoft Entra ID.
 - During automatic population of the **proxyAddresses** attribute in Active Directory, an object has too many **proxyAddresses** attributes assigned.
@@ -433,9 +433,9 @@ An Existing Admin Role Conflict sync error occurs on a user object during synchr
 - Administrative permissions.
 - The same **userPrincipalName** attribute as an existing Microsoft Entra object.
 
-Microsoft Entra Connect isn't allowed to soft match a user object from on-premises AD with a user object in Microsoft Entra ID that has an administrative role assigned to it. For more information, see [Microsoft Entra userPrincipalName population](plan-connect-userprincipalname).
+Microsoft Entra Connect isn't allowed to soft match a user object from on-premises AD with a user object in Microsoft Entra ID that has an administrative role assigned to it. For more information, see [Microsoft Entra userPrincipalName population](plan-connect-userprincipalname.md).
 
-![Screenshot that shows the number of Existing Admin Role Conflict sync errors.](media/tshoot-connect-sync-errors/existingadmin.png)
+![Screenshot that shows the number of Existing Admin Role Conflict sync errors.](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/media/tshoot-connect-sync-errors/existingadmin.png)
 
 ### Fix the Existing Admin Role Conflict error
 
@@ -452,7 +452,7 @@ You can assign the administrative role to the existing user object again after t
 
 ## Related links
 
-- [Locate Active Directory objects in Active Directory Administrative Center](/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd560661%28v=ws.10%29)
-- [Query Microsoft Entra ID for an object by using Microsoft Graph PowerShell](/en-us/powershell/microsoftgraph/overview)
-- [End-to-end troubleshooting of Microsoft Entra Connect objects and attributes](/en-us/troubleshoot/azure/active-directory/troubleshoot-aad-connect-objects-attributes)
-- [Microsoft Entra Troubleshooting](/en-us/troubleshoot/azure/active-directory/welcome-azure-ad)
+- [Locate Active Directory objects in Active Directory Administrative Center](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/dd560661%28v=ws.10%29)
+- [Query Microsoft Entra ID for an object by using Microsoft Graph PowerShell](https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview)
+- [End-to-end troubleshooting of Microsoft Entra Connect objects and attributes](https://learn.microsoft.com/en-us/troubleshoot/azure/active-directory/troubleshoot-aad-connect-objects-attributes)
+- [Microsoft Entra Troubleshooting](https://learn.microsoft.com/en-us/troubleshoot/azure/active-directory/welcome-azure-ad)

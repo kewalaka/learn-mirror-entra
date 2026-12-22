@@ -38,7 +38,7 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 In this article, you learn how to enable self-service application access using the Microsoft Entra admin center.
 
-Before your users can self-discover applications from the [My Apps portal](myapps-overview), you need to enable **Self-service application access** for the applications. This functionality is available for applications that were added from the Microsoft Entra Gallery. It's also available for [Microsoft Entra application proxy](/en-us/entra/identity/app-proxy), or applications added using [user or admin consent](../../identity-platform/application-consent-experience).
+Before your users can self-discover applications from the [My Apps portal](myapps-overview.md), you need to enable **Self-service application access** for the applications. This functionality is available for applications that were added from the Microsoft Entra Gallery. It's also available for [Microsoft Entra application proxy](../app-proxy/index.md), or applications added using [user or admin consent](../../identity-platform/application-consent-experience.md).
 
 Using this feature, you can:
 
@@ -63,7 +63,7 @@ Self-service application access is a great way to allow users to self-discover a
 
 To enable self-service application access to an application, undertake the following steps:
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference#cloud-application-administrator).
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../role-based-access-control/permissions-reference.md#cloud-application-administrator).
 2. Browse to **Entra ID** &gt; **Enterprise apps** &gt; **All applications**.
 3. Enter the name of the existing application in the search box, and then select the application from the search results.
 4. In the left navigation menu, select **Self-service**.

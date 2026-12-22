@@ -32,9 +32,9 @@ github_feedback_content_git_url: https://github.com/MicrosoftDocs/entra-docs/blo
 
 # Tutorial: Sign in users in .NET MAUI app using an external tenant - Microsoft identity platform
 
-**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](../external-id/media/common/applies-to-yes.png) External tenants ([learn more](/en-us/entra/external-id/tenant-configurations))
+**Applies to**: ![Green circle with a white check mark symbol that indicates the following content applies to external tenants.](https://learn.microsoft.com/en-us/entra/external-id/media/common/applies-to-yes.png) External tenants ([learn more](../external-id/tenant-configurations.md))
 
-This tutorial is the final part of a series that demonstrates building a how to add sign-in and sign-out code in .NET Multi-platform App UI (.NET MAUI) shell and run the app on the Windows platform. In [Part 1 of this series](tutorial-desktop-app-maui-sign-in-prepare-app), you created a .NET MAUI shell app, added MSAL SDK support via MSAL helper classes, installed required libraries, and included an image resource. This final step demonstrates how to add sign-in and sign-out code in .NET MAUI shell and run the app on the Windows platform.
+This tutorial is the final part of a series that demonstrates building a how to add sign-in and sign-out code in .NET Multi-platform App UI (.NET MAUI) shell and run the app on the Windows platform. In [Part 1 of this series](tutorial-desktop-app-maui-sign-in-prepare-app.md), you created a .NET MAUI shell app, added MSAL SDK support via MSAL helper classes, installed required libraries, and included an image resource. This final step demonstrates how to add sign-in and sign-out code in .NET MAUI shell and run the app on the Windows platform.
 
 In this tutorial, you:
 
@@ -46,7 +46,7 @@ In this tutorial, you:
 
 ## Prerequisites
 
-- [Tutorial: Create a .NET MAUI app](tutorial-desktop-app-maui-sign-in-prepare-app)
+- [Tutorial: Create a .NET MAUI app](tutorial-desktop-app-maui-sign-in-prepare-app.md)
 
 ## Add sign-in and sign-out code
 
@@ -225,7 +225,7 @@ To create `appsettings.json`, follow these steps:
     ```
 8. In the `appsettings.json`, find the placeholder:
 
-    1. `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    1. `Enter_the_Tenant_Subdomain_Here` and replace it with the Directory (tenant) subdomain. For example, if your tenant primary domain is `contoso.onmicrosoft.com`, use `contoso`. If you don't have your tenant name, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
     2. `Enter_the_Application_Id_Here` and replace it with the Application (client) ID of the app you registered earlier.
 
 ### Use custom URL domain (Optional)
@@ -234,10 +234,10 @@ Use a custom domain to fully brand the authentication URL. From a user perspecti
 
 Follow these steps to use a custom domain:
 
-1. Use the steps in [Enable custom URL domains for apps in external tenants](../external-id/customers/how-to-custom-url-domain) to enable custom URL domain for your external tenant.
+1. Use the steps in [Enable custom URL domains for apps in external tenants](../external-id/customers/how-to-custom-url-domain.md) to enable custom URL domain for your external tenant.
 2. Open *appsettings.json* file:
 
-    1. Update the value of the `Authority` property to *https://Enter\_the\_Custom\_Domain\_Here/Enter\_the\_Tenant\_ID\_Here*. Replace `Enter_the_Custom_Domain_Here` with your custom URL domain and `Enter_the_Tenant_ID_Here` with your tenant ID. If you don't have your tenant ID, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal#get-the-external-tenant-details).
+    1. Update the value of the `Authority` property to *https://Enter\_the\_Custom\_Domain\_Here/Enter\_the\_Tenant\_ID\_Here*. Replace `Enter_the_Custom_Domain_Here` with your custom URL domain and `Enter_the_Tenant_ID_Here` with your tenant ID. If you don't have your tenant ID, learn how to [read your tenant details](../external-id/customers/how-to-create-external-tenant-portal.md#get-the-external-tenant-details).
     2. Add `knownAuthorities` property with a value *[Enter\_the\_Custom\_Domain\_Here]*.
 
 After you make the changes to your *appsettings.json* file, if your custom URL domain is *login.contoso.com*, and your tenant ID is *aaaabbbb-0000-cccc-1111-dddd2222eeee*, then your file should look similar to the following snippet:
@@ -271,11 +271,11 @@ Run the app by pressing *F5* or select the *play button* at the top of Visual St
 
 1. You can now test the sample .NET MAUI desktop application. After you run the application, the desktop application window appears automatically:
 
-    ![Screenshot of the sign-in button in the desktop application](media/how-to-desktop-app-maui-sample-sign-in/maui-desktop-sign-in-page.jpg)
+    ![Screenshot of the sign-in button in the desktop application](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-desktop-app-maui-sample-sign-in/maui-desktop-sign-in-page.jpg)
 2. On the desktop window that appears, select the **Sign In** button. A browser window opens, and you're prompted to sign in.
 
-    ![Screenshot of user prompt to enter credential in desktop application.](media/how-to-desktop-app-maui-sample-sign-in/maui-desktop-sign-in-prompt.jpg)
+    ![Screenshot of user prompt to enter credential in desktop application.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-desktop-app-maui-sample-sign-in/maui-desktop-sign-in-prompt.jpg)
 
     During the sign in process, you're prompted to grant various permissions (to allow the application to access your data). Upon successful sign in and consent, the application screen displays the main page.
 
-    ![Screenshot of the main page in the desktop application after signing in.](media/how-to-desktop-app-maui-sample-sign-in/maui-desktop-after-sign-in.png)
+    ![Screenshot of the main page in the desktop application after signing in.](https://learn.microsoft.com/en-us/entra/identity-platform/media/how-to-desktop-app-maui-sample-sign-in/maui-desktop-after-sign-in.png)

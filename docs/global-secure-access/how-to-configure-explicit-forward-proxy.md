@@ -39,8 +39,8 @@ With Explicit Forward Proxy, you can use the secure web and AI gateway capabilit
 - Ensure that you have the following Microsoft Entra admin roles:
     - The Global Secure Access Administrator role to manage the Global Secure Access features
     - The Conditional Access Administrator role to create and manage Microsoft Entra Conditional Access policies
-- Complete the [guide for getting started with Global Secure Access](/en-us/entra/global-secure-access/quickstart-access-admin-center).
-- Review the [Explicit Forward Proxy concepts](/en-us/entra/global-secure-access/concept-explicit-forward-proxy) and [Explicit Forward Proxy session management concepts](/en-us/entra/global-secure-access/concept-explicit-forward-proxy-session-management).
+- Complete the [guide for getting started with Global Secure Access](quickstart-access-admin-center.md).
+- Review the [Explicit Forward Proxy concepts](concept-explicit-forward-proxy.md) and [Explicit Forward Proxy session management concepts](concept-explicit-forward-proxy-session-management.md).
 - Enable the Internet Access traffic-forwarding profile.
 - Configure Transport Layer Security (TLS) inspection.
 
@@ -51,10 +51,10 @@ You can enable and manage Explicit Forward Proxy by using the Microsoft Entra ad
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com).
 2. Go to **Global Secure Access** &gt; **Connect** &gt; **Explicit Forward Proxy**.
 3. Set the **Internet Access** toggle to **Enabled**. By default, smart session management is enabled when you enable Explicit Forward Proxy.
-4. Optionally, enable HTTP header session management. For more information, see [Configure HTTP header session management](how-to-configure-explicit-forward-proxy-headers).
+4. Optionally, enable HTTP header session management. For more information, see [Configure HTTP header session management](how-to-configure-explicit-forward-proxy-headers.md).
 
-[![Screenshot of the tab in the Microsoft Entra admin center for configuring Explicit Forward Proxy.](media/how-to-configure-explicit-forward-proxy/enable-explicit-forward-proxy.png)](media/how-to-configure-explicit-forward-proxy/enable-explicit-forward-proxy.png#lightbox)
+[![Screenshot of the tab in the Microsoft Entra admin center for configuring Explicit Forward Proxy.](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-explicit-forward-proxy/enable-explicit-forward-proxy.png)](https://learn.microsoft.com/en-us/entra/global-secure-access/media/how-to-configure-explicit-forward-proxy/enable-explicit-forward-proxy.png#lightbox)
 
 Important
 
-Explicit Forward Proxy session management relies on IP affinity as one of the session management anchors. We recommend that you configure a Conditional Access policy that restricts the use of Explicit Forward Proxy to networks you trust. For more information, see [Explicit Forward Proxy session management](/en-us/entra/global-secure-access/concept-explicit-forward-proxy-session-management) and [Configure a Conditional Access policy for Explicit Forward Proxy](/en-us/entra/global-secure-access/how-to-configure-conditional-access-policy-for-explicit-forward-proxy).
+Explicit Forward Proxy session management relies on IP affinity as one of the session management anchors. We recommend that you configure a Conditional Access policy that restricts the use of Explicit Forward Proxy to networks you trust. For more information, see [Explicit Forward Proxy session management](concept-explicit-forward-proxy-session-management.md) and [Configure a Conditional Access policy for Explicit Forward Proxy](how-to-configure-conditional-access-policy-for-explicit-forward-proxy.md).

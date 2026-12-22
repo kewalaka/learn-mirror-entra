@@ -38,15 +38,15 @@ In this how-to guide, you'll register a web API with the Microsoft identity plat
 ## Prerequisites
 
 - An Azure account with an active subscription. If you don't have one, [create an account for free](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn).
-- An application registered in the [Microsoft Entra admin center](https://entra.microsoft.com/). If you don't have one, [register an application](quickstart-register-app#register-an-application) now.
+- An application registered in the [Microsoft Entra admin center](https://entra.microsoft.com/). If you don't have one, [register an application](quickstart-register-app.md#register-an-application) now.
 
 ## Register the web API
 
 Access to APIs requires configuration of access scopes and roles. If you want to expose your resource application web APIs to client applications, configure access scopes and roles for the API. If you want a client application to access a web API, configure permissions to access the API in the app registration. To provide scoped access to the resources in your web API, you first need to register the API with the Microsoft identity platform.
 
-1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference#cloud-application-administrator).
-2. If you have access to multiple tenants, use the **Settings** icon ![](media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant containing the app registration from the **Directories + subscriptions** menu.
-3. Perform the steps in [register an application](quickstart-register-app#register-an-application) and skip the **Redirect URI (optional)** section. You don't need to configure a redirect URI for a web API since no user is logged in interactively.
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](../identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
+2. If you have access to multiple tenants, use the **Settings** icon ![](https://learn.microsoft.com/en-us/entra/identity-platform/media/common/admin-center-settings-icon.png) in the top menu to switch to the tenant containing the app registration from the **Directories + subscriptions** menu.
+3. Perform the steps in [register an application](quickstart-register-app.md#register-an-application) and skip the **Redirect URI (optional)** section. You don't need to configure a redirect URI for a web API since no user is logged in interactively.
 
 ## Assign application owner
 
@@ -84,7 +84,7 @@ First, follow these steps to create an example scope named `Employees.Read.All`:
 2. At the top of the page, select **Add** next to **Application ID URI**. This defaults to `api://<application-client-id>`. The App ID URI acts as the prefix for the scopes you'll reference in your API's code, and it must be globally unique. Select **Save**.
 3. Select **Add a scope**:
 
-    ![An app registration's Expose an API pane in the Azure portal](media/quickstart-configure-app-expose-web-apis/portal-02-expose-api.png)
+    ![An app registration's Expose an API pane in the Azure portal](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-configure-app-expose-web-apis/portal-02-expose-api.png)
 4. Next, specify the scope's attributes in the **Add a scope** pane. For this walk-through, you can use the example values or specify your own.
 
     | Field | Description | Example |
@@ -125,7 +125,7 @@ To add the `Employees.Write.All` example scope, follow the steps in the Add a sc
 
 If you have successfully added both example scopes described in the previous sections, they'll appear in the **Expose an API** pane of your web API's app registration, similar to the following image:
 
-![Screenshot of the Expose an API pane showing two exposed scopes.](media/quickstart-configure-app-expose-web-apis/portal-03-scopes-list.png)
+![Screenshot of the Expose an API pane showing two exposed scopes.](https://learn.microsoft.com/en-us/entra/identity-platform/media/quickstart-configure-app-expose-web-apis/portal-03-scopes-list.png)
 
 The scope's full string is the concatenation of your web API's **Application ID URI** and the scope's **Scope name**. For example, if your web API's application ID URI is `https://contoso.com/api` and the scope name is `Employees.Read.All`, the full scope is:
 
